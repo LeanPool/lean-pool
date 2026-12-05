@@ -5,6 +5,7 @@ Authors: OpenAI
 -/
 module
 
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ReferenceGeometry
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ReferenceCoordinatesData
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ArcTorus.Manifold
@@ -25,11 +26,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalDifferential
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import LeanPool.ExoticFourSphere.Yamabe.Fredholm.VolumeForm
 
-namespace OAI
-
 /-! The almost-Kähler geometry after arc surgery gives the reference bounds for drilling. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Surgery.ReferenceConstruction
@@ -51,12 +50,13 @@ open Manifolds Filter Topology ArcTorus
 venue X (Rn 4)
 variable {B C η S R r : ℝ} {cap : ExceptionalChart X} (P : InitialReference B C η S R r cap)
 
-open _root_.OAI.Yamabe.Localization
+open _root_.ExoticFourSphere.Yamabe.Localization
 
 def base (D : ℝ) : HybridGeometry X :=
   HybridGeometry.pure (fun x => (P.geometry D x).metric) (fun x => (P.geometry D x).almostKahler)
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X] [RegularModel
     X ⊤] in
 theorem cut (D : ℝ) :
     HardyCutoff P.ι P.wall P.d (base P D).g (fun x => ((base P D).kahlerData x).axis) C := by
@@ -69,7 +69,8 @@ structure Oriented (o : Orientation X) : Prop where
   orientation : o.Regular
   pos (D : ℝ) (x : X) : (o x).PositiveForm (P.geometry D x).volume
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X] in
 theorem exists_oriented : ∃ o, Oriented P o := by
   obtain ⟨o, ho, hv⟩ := CalibrationClass.exists_orien (w := P.geometry) Rn.finrank isConnected_univ
     (fun D _ => P.regularity D) (fun D _ => P.volume D)
@@ -77,13 +78,15 @@ theorem exists_oriented : ∃ o, Oriented P o := by
 
 variable {P} {o : Orientation X}
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X] in
 theorem Oriented.good (h : Oriented P o) : HybridGeometry.RegularFamily o (base P) := by
   intro D x
   have v := (P.regularity D x).fvalid Rn.finrank (h.orientation _ trivial) (h.pos D x)
   exact ⟨v.metric, smoothAt_const, fun _ => v⟩
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X] in
 theorem Oriented.bound (h : Oriented P o) (D : ℝ) : (base P D).Bound B C :=
   HybridGeometry.bound_pure (h.good.good D).g (fun x => (P.bound D x).ak)
 
@@ -111,7 +114,8 @@ lemma linear
       (Smooth.of_contDiff L.contDiff).comp_smoothAt (smoothAt_coord_self x)
     refine (((smoothWithin_inverseCoord (n := ⊤) (f x)).smoothAt (Boundaryless.inside _)).comp_of_eq
       hc center).congr_of_eventuallyEq ?_
-    filter_upwards [(RegularModel.isOpen (n := ⊤) x).mem_nhds (RegularModel.mem (n := ⊤) x)] with y hy
+    filter_upwards [(RegularModel.isOpen (n := ⊤) x).mem_nhds (RegularModel.mem (n :=
+      ⊤) x)] with y hy
     exact (congrArg f (inverseCoord_coord_plain hy)).symm.trans (through _)
   · apply diffWithin_eq (uniqueDiffOnLeaves_univ x trivial)
     apply HasFDerivAt.hasFDerivWithinAt
@@ -175,12 +179,14 @@ section Symmetry
 open Manifolds CornerCoord
 
 def rect (s : ℝ) (z : CornerCoord) : SignedCalibration (TangentFiber CornerCoord) :=
-  SurfaceCalibration.prod (ProductGeometry.pinchedCollar s z.1.1) (ProductGeometry.pinchedCollar s z.2.1)
+  SurfaceCalibration.prod (ProductGeometry.pinchedCollar s z.1.1) (ProductGeometry.pinchedCollar
+    s z.2.1)
 
 variable (s : ℝ)
 
 theorem mirror_pinchedCollar (p : ℝ) :
-    SurfaceCalibration.pull halfMirror (ProductGeometry.pinchedCollar s (-p)) = (ProductGeometry.pinchedCollar s p).flip :=
+    SurfaceCalibration.pull halfMirror (ProductGeometry.pinchedCollar s (-p))
+      = (ProductGeometry.pinchedCollar s p).flip :=
   (ProductGeometry.pinchedCollar_symm p (.inr rfl) (fun v => by
     rw [neg_smul, one_smul, neg_neg]; rfl)).trans (SurfaceCalibration.signed_neg_one _)
 
@@ -190,7 +196,8 @@ theorem deck_rect (z : CornerCoord) :
   exact congrArg₂ SurfaceCalibration.prod (mirror_pinchedCollar s _) (mirror_pinchedCollar s _)
 
 theorem turn_pinchedCollar (p : ℝ) :
-    SurfaceCalibration.pull (-(ContinuousLinearMap.id ℝ _)) (ProductGeometry.pinchedCollar s (-p)) = ProductGeometry.pinchedCollar s p :=
+    SurfaceCalibration.pull (-(ContinuousLinearMap.id ℝ _)) (ProductGeometry.pinchedCollar s
+      (-p)) = ProductGeometry.pinchedCollar s p :=
   (ProductGeometry.pinchedCollar_symm p (.inl rfl) (fun v => by
     rw [one_smul]; rfl)).trans (SurfaceCalibration.signed_one _)
 
@@ -203,7 +210,8 @@ theorem rotate_rect (z : CornerCoord) :
 open DevelopedSector in
 theorem rect_dev {p : DevelopedSector} (hp : p.fan = 4) (z : CornerCoord) :
     SmoothAt ⊤ p.develop z ∧
-    CalibrationClass.pull (diff p.develop z) (rect s (p.develop z)).forgetSign = (rect s z).forgetSign := by
+    CalibrationClass.pull (diff p.develop z) (rect s (p.develop z)).forgetSign
+      = (rect s z).forgetSign := by
   rcases exceptional_cases p hp with rfl|rfl|rfl|rfl
   · rw [show (first 4).develop = id from funext (develop_first _)]
     rw [diff_id, CalibrationClass.pull_id]
@@ -220,7 +228,8 @@ theorem rect_dev {p : DevelopedSector} (hp : p.fan = 4) (z : CornerCoord) :
     have hd := (deck_rule z).1
     refine ⟨hr.comp hd, ?_⟩
     rw [diff_comp (hr.of_le le_top) (hd.of_le le_top), Function.comp_apply,
-      ← SignedCalibration.forgetSign_pull, SignedCalibration.pull_comp, rotate_rect, deck_rect, SignedCalibration.forgetSign_flip]
+      ← SignedCalibration.forgetSign_pull, SignedCalibration.pull_comp, rotate_rect, deck_rect,
+        SignedCalibration.forgetSign_flip]
 
 /-- The normal bounds used to bridge the corner sectors. -/
 theorem rect_bound (hs : 0 < s) (z : CornerCoord) :
@@ -231,7 +240,8 @@ theorem rect_bound (hs : 0 < s) (z : CornerCoord) :
     rw [mul_comm, ToricCorner.ExceptionalProfile.U, div_mul_cancel₀ _ (pow_ne_zero _ hs.ne')]
     exact ToricCorner.ExceptionalProfile.j_le _
   have split (a b : ℝ × ℝ) : (rect s z).forgetSign.metric (a,b) (a,b) =
-      (ProductGeometry.pinchedCollar s z.1.1).metric a a + (ProductGeometry.pinchedCollar s z.2.1).metric b b := rfl
+      (ProductGeometry.pinchedCollar s z.1.1).metric a a + (ProductGeometry.pinchedCollar s
+        z.2.1).metric b b := rfl
   simp only [split, map_zero, add_zero, zero_add]
   exact ⟨cost _, cost _⟩
 
@@ -254,13 +264,15 @@ open Manifolds Filter Topology ArcTorus
 venue X (Rn 4)
 variable {B C η S R r : ℝ} {cap : ExceptionalChart X} (P : InitialReference B C η S R r cap)
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X] [RegularModel
     X ⊤] in
 theorem bridge (D : ℝ) :
     ExceptionalHardyBound P.ι (fun x => (P.geometry D x).metric) R 1600 r := by
   intro s hs z hp hq
   let plot := cutMap P.ι ∘ BlockPoint.sectorMap s
-  have e : CalibrationClass.pullFamily plot P.geometry D z = (rect (ToricCorner.thin R 1) z).forgetSign :=
+  have e : CalibrationClass.pullFamily plot P.geometry D z = (rect (ToricCorner.thin R 1)
+    z).forgetSign :=
     (P.exceptional D hs hp hq).2
   have h := rect_bound (ToricCorner.thin R 1) (ToricCorner.thin_pos ..) z
   rw [← e, CalibrationClass.pullFamily, CalibrationClass.pullField, CalibrationClass.g_pull] at h
@@ -268,10 +280,12 @@ theorem bridge (D : ℝ) :
 
 open CornerCoord BlockPoint
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X] in
 theorem cap_eq (D : ℝ) (z : CornerCoord)
     (hz : z ∈ box r) (hz' : z ∈ box exceptionalChart.width) :
-    CalibrationClass.pullFamily cap P.geometry D z = (rect (ToricCorner.thin R 1) z).forgetSign := by
+    CalibrationClass.pullFamily cap P.geometry D z = (rect (ToricCorner.thin R 1) z).forgetSign
+      := by
   obtain ⟨p, hp, hq⟩ := DevelopedSector.exists_quadrant 4 z
   let plot := cutMap P.ι ∘ sectorMap p.sector
   have germ : cap.map =ᶠ[𝓝 z] plot ∘ p.develop := by
@@ -316,7 +330,8 @@ def profile : Drilling.CornerProfile where
 theorem profile_q (R : ℝ) (z : ℂ) :
     profile.scaledWeight R z =
       weight (z.re / Real.exp (-R)) * weight (z.im / Real.exp (-R)) := by
-  simp only [Drilling.CornerProfile.scaledWeight, profile, Complex.div_ofReal_re, Complex.div_ofReal_im]
+  simp only [Drilling.CornerProfile.scaledWeight, profile, Complex.div_ofReal_re,
+    Complex.div_ofReal_im]
 
 theorem profile_H (R x : ℝ) :
     profile.scaledLength R x = (Real.sqrt (U (Real.exp (-R)) x))⁻¹ := by
@@ -344,13 +359,15 @@ def pot : Form CornerCoord ℝ 1 :=
 
 lemma eval (s p : ℝ) (v : ℝ × ℝ) :
     (ProductGeometry.Profile.frame (ExceptionalProfile.U s) p).to1 v =
-      ⟨Real.sqrt (ExceptionalProfile.U s p) * v.1, (Real.sqrt (ExceptionalProfile.U s p))⁻¹ * v.2⟩ := by
+      ⟨Real.sqrt (ExceptionalProfile.U s p) * v.1, (Real.sqrt (ExceptionalProfile.U s p))⁻¹
+        * v.2⟩ := by
   rw [Alternating.to1_apply, ProductGeometry.Profile.frame, complexPair_apply]
   rfl
 
 lemma pull_eq {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (a : Form CornerCoord F 1) (z : AmbientCapPoint) :
-    pullForm rectangularCoordinates a z = Alternating.pull (diff rectangularCoordinates z) (a (rectangularCoordinates z)) := rfl
+    pullForm rectangularCoordinates a z = Alternating.pull (diff rectangularCoordinates z) (a
+      (rectangularCoordinates z)) := rfl
 
 lemma wedge_eq (R : ℝ) :
     profile.wedge R = (fun z =>
@@ -375,9 +392,12 @@ lemma alpha_eq : Drilling.CornerProfile.alpha = pullForm rectangularCoordinates 
   rfl
 
 lemma rect_q (R : ℝ) (z : AmbientCapPoint) :
-    (rect (thin R 1) (rectangularCoordinates z)).forgetSign.weight = profile.scaledWeight R z.1 := by
-  change (ProductGeometry.pinchedCollar _ z.1.re).weight * (ProductGeometry.pinchedCollar _ z.1.im).weight = _
-  rw [ProductGeometry.pinchedCollar_q (thin_pos ..), ProductGeometry.pinchedCollar_q (thin_pos ..), profile_q, thin, neg_one_mul]
+    (rect (thin R 1) (rectangularCoordinates z)).forgetSign.weight = profile.scaledWeight R z.1
+      := by
+  change (ProductGeometry.pinchedCollar _ z.1.re).weight * (ProductGeometry.pinchedCollar _
+    z.1.im).weight = _
+  rw [ProductGeometry.pinchedCollar_q (thin_pos ..), ProductGeometry.pinchedCollar_q (thin_pos
+    ..), profile_q, thin, neg_one_mul]
 
 lemma frame (R D : ℝ) (w : CornerCoord) :
     SignedCalibration.LocalFrame (fun _ => rect (thin R 1))
@@ -408,32 +428,39 @@ open Fredholm
 def radius (r : ℝ) : ℝ := min r exceptionalChart.width
 
 include P in
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X] [RegularModel
     X ⊤] in
 theorem small : radius r ≤ cap.width := (min_le_left ..).trans P.small
 
 include P in
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X] [RegularModel
     X ⊤] in
 theorem cornerChart_radius (hr : 0 < radius r) : Drilling.DoubleCornerChart (radius r) cap.raw where
   pos := hr
-  fiber v w hv hw := (ExceptionalChart.cornerChart cap).fiber v w (hv.trans_le (small P)) (hw.trans_le (small P))
+  fiber v w hv hw := (ExceptionalChart.cornerChart cap).fiber v w (hv.trans_le (small P))
+    (hw.trans_le (small P))
   la w hw := (ExceptionalChart.cornerChart cap).la w (hw.trans_le (small P))
 
 def data (R : ℝ) : AmbientCapPoint → SignedCalibration (TangentFiber AmbientCapPoint) :=
   SignedCalibration.pullField rectangularCoordinates (rect (ToricCorner.thin R 1))
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X] in
 theorem raw_eq (D : ℝ) {z : AmbientCapPoint} (hz : ‖z.1‖ < radius r) :
     (P.geometry D (cap.raw z)).pull (diff cap.raw z) = (data R z).forgetSign := by
   have e := cap_eq P D (rectangularCoordinates z)
     (in_box (hz.trans_le (min_le_left ..))) (in_box (hz.trans_le (min_le_right ..)))
   have hs := (cap.la (in_box (hz.trans_le (small P)))).smoothAt
-  exact (CalibrationClass.pullFamily_comp hs localDiffeomorphismAt_rectangularCoordinates.smoothAt P.geometry D).trans (congrArg (CalibrationClass.pull _) e)
+  exact (CalibrationClass.pullFamily_comp hs
+    localDiffeomorphismAt_rectangularCoordinates.smoothAt P.geometry D).trans (congrArg
+    (CalibrationClass.pull _) e)
 
 variable {P} {o : Orientation X}
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X] in
 theorem Oriented.corner (h : Oriented P o) (D : ℝ) :
     profile.LocalModel (radius r) R cap.raw o (base P D) where
   presents z hz := by
@@ -447,7 +474,8 @@ theorem Oriented.corner (h : Oriented P o) (D : ℝ) :
       rw [← SignedCalibration.volume_forgetSign, ← raw_eq P D hz, CalibrationClass.volume_pull]
       exact (h.pos D _).pull (LinearOrientation.pos_cmap_symm _ (la.of_le le_top).diff_bijective)
     -- This specific frame presents, giving the connection information too.
-    have present := (((frame R D _).pullFamily (localDiffeomorphismAt_rectangularCoordinates (z := z)).smoothAt).framePresentation_of_localFrame
+    have present := (((frame R D _).pullFamily (localDiffeomorphismAt_rectangularCoordinates (z
+      := z)).smoothAt).framePresentation_of_localFrame
       ok.finrank ok.orient pos).slice
     rw [wedge_eq, alpha_eq]
     have openBox : ∀ᶠ y in 𝓝 z, ‖y.1‖ < radius r :=
@@ -473,19 +501,21 @@ end Corner
 
 section Energy
 
-open Manifolds _root_.OAI.Yamabe.Localization Monopole Set MeasureTheory
+open Manifolds _root_.ExoticFourSphere.Yamabe.Localization Monopole Set MeasureTheory
 
 venues X E
 variable [Boundaryless X]
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X] [RegularModel
     X ⊤] in
 /-- In a pure calibration, convert the sign and ramp conditions. -/
 theorem strong {η C R D ε maxDepth : ℝ} {b : HybridGeometry X}
     (hpure : ∀ x, b.σ x = 1)
     (hvol : b.g.volumeMeasure.real univ = Energy.volumeTarget)
     (hsign : SignInequality b.g univ (fun x => (b.kahlerData x).axis) C (Real.exp (-D * R)))
-    (hramp : HasTransitionBounds b.g {x | η < (TwistedAlmostKahler.torsion (b.g x) (b.kahlerData x)).norm} R D maxDepth ε) :
+    (hramp : HasTransitionBounds b.g {x | η < (TwistedAlmostKahler.torsion (b.g x) (b.kahlerData
+      x)).norm} R D maxDepth ε) :
     let guard := Real.exp (-D * R)
     let slack := Real.exp (-ε * R)
     b.GeometricEstimates η C guard slack ∧
@@ -503,7 +533,8 @@ theorem strong {η C R D ε maxDepth : ℝ} {b : HybridGeometry X}
     rw [integral_const, hvol, smul_eq_mul, mul_one]
   have chi : b.energyCutoff = fun _ => 1 := by
     funext x
-    rw [HybridGeometry.energyCutoff, hpure, HybridGeometry.smoothStep, Real.smoothTransition.one_of_one_le (by norm_num), one_pow]
+    rw [HybridGeometry.energyCutoff, hpure, HybridGeometry.smoothStep,
+      Real.smoothTransition.one_of_one_le (by norm_num), one_pow]
   have marked : b.CutoffEstimates η C guard slack d r := {
     inside := fun x _ => Boundaryless.inside x
     d_nonneg := fun x => (h.b_mem x).1
@@ -537,7 +568,7 @@ the Hardy estimate's constant K (without charging it to B).
 
 section Exists
 
-open Manifolds Filter _root_.OAI.Yamabe.Localization Monopole Set
+open Manifolds Filter _root_.ExoticFourSphere.Yamabe.Localization Monopole Set
 
 venue X (Rn 4)
 
@@ -577,7 +608,8 @@ theorem assembly
     (transfer D).1.mono (le_max_of_le_right (le_max_right ..))
       (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right (by linarith only [hD]) hR))
   have brightDark (D) :
-      HasTransitionBounds (b D).g {x | η < (TwistedAlmostKahler.torsion ((b D).g x) ((b D).kahlerData x)).norm}
+      HasTransitionBounds (b D).g {x | η < (TwistedAlmostKahler.torsion ((b D).g x) ((b
+        D).kahlerData x)).norm}
         R D U.maxDepth U.slack :=
     ramp D _ o (b D).g (b D).kahlerData P.ι P.wall P.d (good D).g
       (valid D) (cut P D) P.depth (P.ramp D)
@@ -619,4 +651,4 @@ public theorem exists_reference :
 end Yamabe.Surgery
 
 end
-end OAI
+end ExoticFourSphere

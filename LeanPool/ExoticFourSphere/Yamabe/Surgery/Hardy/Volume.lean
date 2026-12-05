@@ -18,8 +18,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.Product
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.NullImages
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Bundle
 
-namespace OAI
-
 /-!
 # Volume decomposition
 
@@ -30,7 +28,7 @@ zero mass in the model volume, and the image of the faces has zero
 mass in the target volume.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Surgery.Hardy
@@ -73,7 +71,8 @@ theorem measure_product :
   have : μ = Pants.metric.volumeMeasure.restrict Pants.core :=
     Measure.restrict_congr_set (interior_ae_eq_of_null_frontier Pants.volume_frontier_core)
   have hfin := Pants.metric_good.isLocallyFiniteMeasure
-  have hv : productMetric.volumeMeasure = Pants.metric.volumeMeasure.prod Pants.metric.volumeMeasure :=
+  have hv : productMetric.volumeMeasure = Pants.metric.volumeMeasure.prod
+    Pants.metric.volumeMeasure :=
     Riemannian.volumeMeasure_cross Pants.metric_good Pants.metric_good
   rw [this, Measure.prod_restrict, hv]
 
@@ -144,7 +143,8 @@ theorem diff_chart {b : Bool} {z : Pants × Pants} (hz : z ∈ c.U b) :
     BlockPoint.diff_mk]
   rfl
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X]
     [Boundaryless X] [CompactSpace X] in
 /-- Evaluate the pullback density using compatibility of axes. -/
 theorem den_pull {b : Bool} {z : Pants × Pants} (hz : z ∈ c.U b)
@@ -158,16 +158,19 @@ theorem den_pull {b : Bool} {z : Pants × Pants} (hz : z ∈ c.U b)
   rw [(c.valid _).den_eq hw, Density.col_comp, areaVolume, div_eq_mul_one_div, mul_comm]
   rfl
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X]
     [Boundaryless X] [CompactSpace X] in
 /-- Equality on appended frames implies equality of densities. -/
 theorem den_eq (b : Bool) :
-    EqOn (productMetric.density 4) ((Riemannian.pullWithin (c.chart b) (c.U b) c.g).density 4) (c.U b) := by
+    EqOn (productMetric.density 4) ((Riemannian.pullWithin (c.chart b) (c.U b) c.g).density 4)
+      (c.U b) := by
   intro z hz
   funext e
   have hm := Density.someFrame_bijective dim2
   obtain ⟨A, rfl⟩ := Density.factor _ (Density.append_bijective _ _ hm hm) e
-  rw [Riemannian.density, Riemannian.density, Gram.density_comp, Gram.density_comp, den_append b, c.den_pull hz]
+  rw [Riemannian.density, Riemannian.density, Gram.density_comp, Gram.density_comp,
+    den_append b, c.den_pull hz]
 
 omit [Boundaryless X] [CompactSpace X] in
 theorem chart_map (b : Bool) :
@@ -175,7 +178,8 @@ theorem chart_map (b : Bool) :
   rw [← c.measure_U b]
   have hu := uniqueDiffOnLeaves_of_isOpen (c.isOpen_U b)
   have hs : SmoothOn 1 (c.chart b) (c.U b) :=
-    fun _ hz ↦ ((c.chart_localDiffeomorphismAt (interior_subset hz)).smoothAt.of_le le_top).smoothWithin
+    fun _ hz ↦ ((c.chart_localDiffeomorphismAt (interior_subset hz)).smoothAt.of_le
+      le_top).smoothWithin
   have hi : InjOn (c.chart b) (c.U b) :=
     fun _ hz _ hz' he ↦ (c.chart_eq hz hz' he).2
   apply ChangeOfVariables.map_restrict_one
@@ -198,7 +202,8 @@ theorem image_null (b : Bool) :
     fun _ hz ↦ ((c.chart_localDiffeomorphismAt hz.1).smoothAt.of_le le_top).smoothWithin
   have hg : productMetric.SmoothMetric 0 :=
     Pants.metric_good.cross_zero Pants.metric_good
-  exact Riemannian.volumeMeasure_image_null c.g (dim4.trans c.dim.symm) hs (subset_univ _) MeasurableSet.univ
+  exact Riemannian.volumeMeasure_image_null c.g (dim4.trans c.dim.symm) hs (subset_univ _)
+    MeasurableSet.univ
     (fun x _ ↦ hg x) hn
 
 omit [Boundaryless X] [CompactSpace X] in
@@ -225,14 +230,16 @@ public theorem volume :
     apply IsOpen.measurableSet
     apply isOpen_iff_mem_nhds.mpr
     rintro _ ⟨z, hz, rfl⟩
-    exact (c.chart_localDiffeomorphismAt (interior_subset hz)).localHomeomorphismAt.image_mem ((c.isOpen_U b).mem_nhds hz)
+    exact (c.chart_localDiffeomorphismAt (interior_subset hz)).localHomeomorphismAt.image_mem
+      ((c.isOpen_U b).mem_nhds hz)
   · apply disjoint_left.mpr
     rintro _ ⟨z, hz, rfl⟩ ⟨z', hz', he⟩
     cases (c.chart_eq hz hz' he.symm).1
   · intro b
     rw [← c.measure_U b]
     refine ContinuousOn.aemeasurable ?_ (c.isOpen_U b).measurableSet
-    exact fun z hz ↦ (c.chart_localDiffeomorphismAt (interior_subset hz)).smoothAt.continuousAt.continuousWithinAt
+    exact fun z hz ↦ (c.chart_localDiffeomorphismAt (interior_subset
+      hz)).smoothAt.continuousAt.continuousWithinAt
 
 omit [Boundaryless X] [CompactSpace X] in
 public theorem volume_total : c.g.volumeMeasure.real univ = 8 * Real.pi ^ 2 := by
@@ -247,4 +254,4 @@ end Yamabe.Surgery.Hardy
 
 end
 
-end OAI
+end ExoticFourSphere

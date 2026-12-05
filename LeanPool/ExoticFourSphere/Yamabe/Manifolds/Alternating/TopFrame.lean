@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.TopDegree
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.Frame
 
-namespace OAI
-
 /-! Evaluation in a frame. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -46,4 +46,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

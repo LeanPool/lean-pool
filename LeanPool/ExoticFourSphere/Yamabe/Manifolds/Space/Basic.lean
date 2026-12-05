@@ -9,13 +9,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Local
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Parametric.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 
-namespace OAI
-
 /-!
 # Smoothness on spaces
 
 Basic operations: composition, product, subtype, etc.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -47,7 +47,8 @@ theorem smoothWithin_id : SmoothWithin n id s x := smooth_id.smoothWithin
 
 theorem fits_const : Fits n (fun _ ↦ y) s x where
   continuous := continuousWithinAt_const
-  parameter_map := ⟨fun _ ↦ parameter y, .of_forall fun _ ↦ continuousAt_const, .of_forall fun _ ↦ rfl⟩
+  parameter_map := ⟨fun _ ↦ parameter y, .of_forall fun _ ↦ continuousAt_const,
+    .of_forall fun _ ↦ rfl⟩
   chart _ _ := ⟨fun _ _ ↦ embedding y y, Parametric.const, .of_forall fun _ ↦ rfl⟩
 
 theorem smooth_const : Smooth n (fun _ : X ↦ y) := smooth_iff_fits.mpr fun _ ↦ fits_const
@@ -194,7 +195,8 @@ theorem smoothOn_fst : SmoothOn n Prod.fst u := smooth_fst.smoothOn
 theorem smoothAt_fst : SmoothAt n Prod.fst p := smooth_fst.smoothAt
 theorem smoothWithin_fst : SmoothWithin n Prod.fst u p := smooth_fst.smoothWithin
 
-@[jet] theorem SmoothWithin.fst {f : X → Y × Z} (hf : SmoothWithin n f s x) : SmoothWithin n (fun x ↦ (f x).1) s x :=
+@[jet] theorem SmoothWithin.fst {f : X → Y × Z} (hf : SmoothWithin n f s x)
+  : SmoothWithin n (fun x ↦ (f x).1) s x :=
   smooth_fst.comp_smoothWithin hf
 
 theorem SmoothAt.fst {f : X → Y × Z} (hf : SmoothAt n f x) : SmoothAt n (fun x ↦ (f x).1) x :=
@@ -216,7 +218,8 @@ theorem smoothOn_snd : SmoothOn n Prod.snd u := smooth_snd.smoothOn
 theorem smoothAt_snd : SmoothAt n Prod.snd p := smooth_snd.smoothAt
 theorem smoothWithin_snd : SmoothWithin n Prod.snd u p := smooth_snd.smoothWithin
 
-@[jet] theorem SmoothWithin.snd {f : X → Y × Z} (hf : SmoothWithin n f s x) : SmoothWithin n (fun x ↦ (f x).2) s x :=
+@[jet] theorem SmoothWithin.snd {f : X → Y × Z} (hf : SmoothWithin n f s x)
+  : SmoothWithin n (fun x ↦ (f x).2) s x :=
   smooth_snd.comp_smoothWithin hf
 
 theorem SmoothAt.snd {f : X → Y × Z} (hf : SmoothAt n f x) : SmoothAt n (fun x ↦ (f x).2) x :=
@@ -260,7 +263,8 @@ theorem fits_apply {u : Set (∀ i, V i)} {p : ∀ i, V i} (i : ι) :
 theorem smooth_apply (i : ι) : Smooth n (fun f : ∀ i, V i ↦ f i) :=
   smooth_iff_fits.mpr fun _ ↦ fits_apply i
 
-theorem SmoothWithin.apply (hg : SmoothWithin n g s x) (i : ι) : SmoothWithin n (fun x ↦ g x i) s x :=
+theorem SmoothWithin.apply (hg : SmoothWithin n g s x) (i : ι) : SmoothWithin n (fun x ↦
+  g x i) s x :=
   (smooth_apply i).comp_smoothWithin hg
 
 theorem SmoothAt.apply (hg : SmoothAt n g x) (i : ι) : SmoothAt n (fun x ↦ g x i) x :=
@@ -299,7 +303,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 variable {f : E → F} {s : Set E} {x : E}
 
-theorem SmoothAt.of_eventually_contDiffAt (h : ∀ᶠ y in 𝓝 x, ContDiffAt ℝ n f y) : SmoothAt n f x := by
+theorem SmoothAt.of_eventually_contDiffAt (h : ∀ᶠ y in 𝓝 x, ContDiffAt ℝ n f y) : SmoothAt n f x
+  := by
   rw [smoothAt_iff]
   filter_upwards [eventually_eventually_nhds.mpr h] with y hy
   refine ⟨hy.self_of_nhds.continuousAt.continuousWithinAt,
@@ -327,7 +332,8 @@ theorem SmoothWithin.of_contDiff (h : ContDiff ℝ n f) : SmoothWithin n f s x :
 theorem SmoothWithin.extend (h : SmoothWithin n f s x) {k : ℕ} (hk : ↑k ≤ n) :
     ∃ g, SmoothAt k g x ∧ f =ᶠ[𝓝[insert x s] x] g := by
   obtain ⟨g, hg, he⟩ := h.insert_self.fits.chart k hk
-  exact ⟨g (parameter x), SmoothAt.of_contDiffAt hg.contDiffAt (by simp), he.mono fun _ hy ↦ hy.symm⟩
+  exact ⟨g (parameter x), SmoothAt.of_contDiffAt hg.contDiffAt (by simp), he.mono fun _ hy ↦
+    hy.symm⟩
 
 theorem SmoothWithin.contDiffWithinAt (h : SmoothWithin n f s x) : ContDiffWithinAt ℝ n f s x := by
   have H (k : ℕ) (hk : ↑k ≤ n) : ContDiffWithinAt ℝ (k : ℕ∞) f s x := by
@@ -586,7 +592,8 @@ theorem smooth_reparam_iff {f : Param P → Param Q} : Smooth n f ↔ Continuous
 end
 
 theorem smooth_pos : Smooth n (Y := Param (parameters X)) (parameter (X := X)) :=
-  fun _ ↦ smoothWithin_into_param_iff.mpr ⟨Param.mk, .of_forall fun _ ↦ Param.continuous_mk.continuousAt,
+  fun _ ↦ smoothWithin_into_param_iff.mpr ⟨Param.mk, .of_forall fun _ ↦
+    Param.continuous_mk.continuousAt,
     .of_forall fun _ ↦ rfl⟩
 
 @[jet] theorem SmoothWithin.pos_param (h : SmoothWithin n f s x) :
@@ -597,4 +604,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

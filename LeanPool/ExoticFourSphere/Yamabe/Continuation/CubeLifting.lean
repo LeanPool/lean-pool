@@ -10,14 +10,14 @@ public import Mathlib.Topology.Homotopy.Contractible
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Topology.Homotopy.Lifting
 
-namespace OAI
-
 /-!
 # Cube lift
 
 Maps pinned on the boundary lift through covers, continuously in the
 compact-open topology.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -131,4 +131,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

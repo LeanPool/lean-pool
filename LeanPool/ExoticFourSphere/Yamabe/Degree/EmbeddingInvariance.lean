@@ -8,9 +8,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Cigar.KernelElimination
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Cigar.RowElimination
 
-namespace OAI
+/-!
+# Degree: Embedding Invariance
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 public section
 noncomputable section
@@ -48,7 +51,8 @@ end Yamabe.Degree
 namespace Yamabe.TorusCap.Cigar
 
 /-- Elimination of a regular decoupled cap; also local uniqueness 'near'. -/
-theorem KernelElimination.result {p : BoundaryAction} {w : BoundarySubgroup p} {c : InteriorProblem p}
+theorem KernelElimination.result {p : BoundaryAction} {w : BoundarySubgroup p} {c
+  : InteriorProblem p}
     {req : BoundaryTarget w} {row : p.TraceSpace → req.Target} {z : c.Configurations}
     (hz : KernelElimination c req row z) (hc : c.IsEquivariantProblem) (hr : req.Valid row) :
     KernelElimination.LocalDegree c req row z :=
@@ -60,4 +64,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -10,13 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeMoment
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinAxes
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.FrameConnection
 
-namespace OAI
-
 /-!
 # Ordinary monopole equation
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -48,4 +46,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

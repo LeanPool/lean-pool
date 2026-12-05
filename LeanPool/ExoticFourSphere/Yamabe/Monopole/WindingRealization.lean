@@ -7,7 +7,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeCoverSmooth
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.Winding
 
-namespace OAI
+/-!
+# Monopole: Winding Realization
+-/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Monopole.UniversalGaugeCover
 
@@ -21,4 +25,4 @@ public theorem wind_realize {a b} (ha : toGaugeGroup a = 1) (hb : toGaugeGroup b
 
 end Yamabe.Monopole.UniversalGaugeCover
 
-end OAI
+end ExoticFourSphere

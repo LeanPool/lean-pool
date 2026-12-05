@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Gauge.FredholmPair
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.DeterminantConvergence
 public import Mathlib.Algebra.Module.TransferInstance
 
-namespace OAI
+/-!
+# Gauge: Pair Orientation
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -84,6 +88,7 @@ def isoTransport (Q : OperatorPair G' X' Y') (x : X ≃L[ℝ] X') (y : Y ≃L[�
   (DetOrientation.map P.gaugeFixed (Q.augment B) x (y.toContinuousLinearMap.prodMap g)).trans
     (Q.viaRow B).symm
 
+/-- Conjugation defined by `⟨push g x P.L, push x y P.D⟩`. -/
 def conj (x : X ≃L[ℝ] X') (y : Y ≃L[ℝ] Y') (g : G ≃L[ℝ] G') :
     OperatorPair G' X' Y' :=
   ⟨push g x P.L, push x y P.D⟩
@@ -100,4 +105,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

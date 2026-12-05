@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.AlexanderSpanier
 public import Mathlib.Topology.Separation.Regular
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 
-namespace OAI
-
 /-!
 # Alexander–Spanier cochains with supports
 
@@ -26,6 +24,8 @@ full complex `A X`, all degrees simultaneously. This lets us work locally and
 compose naturally with other operations/preimages etc. even when some intermediate
 cochains don't have compact support.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -44,7 +44,8 @@ theorem supp_mul_right (a b : cochainComplex X) : supp (a * b) ⊆ supp b :=
 
 /-- If the first factor coincides near the support of the second,
 you get equal cup products. -/
-theorem cochainComplex.mul_congr_left {a a' b : cochainComplex X} (h : ∀ x ∈ supp b, GermEq x a a') :
+theorem cochainComplex.mul_congr_left {a a' b : cochainComplex X} (h : ∀ x ∈ supp b,
+  GermEq x a a') :
     a * b = a' * b := by
   rw [← sub_eq_zero, ← sub_mul, ← supp_eq_empty]
   apply eq_empty_of_forall_notMem
@@ -54,7 +55,8 @@ theorem cochainComplex.mul_congr_left {a a' b : cochainComplex X} (h : ∀ x ∈
 
 /-- If the second factor coincides near the support of the first,
 you get equal cup products. -/
-theorem cochainComplex.mul_congr_right {a b b' : cochainComplex X} (h : ∀ x ∈ supp a, GermEq x b b') :
+theorem cochainComplex.mul_congr_right {a b b' : cochainComplex X} (h : ∀ x ∈ supp a,
+  GermEq x b b') :
     a * b = a * b' := by
   rw [← sub_eq_zero, ← mul_sub, ← supp_eq_empty]
   apply eq_empty_of_forall_notMem
@@ -107,7 +109,7 @@ theorem σ (ha : compactSupport a) : compactSupport (cochainComplex.σ a) :=
 theorem d (ha : compactSupport a) : compactSupport ((cochainComplex X).d a) :=
   of_subset ha (supp_d _)
 
-theorem closed [T2Space Y] (ha : compactSupport a) (f : C(X,Y)) :
+theorem closed [T2Space Y] (ha : compactSupport a) (f : C(X, Y)) :
     IsClosed (f '' supp a) :=
   (ha.isCompact.image f.continuous).isClosed
 
@@ -174,7 +176,7 @@ def indicator (s : Set X) : cochainComplex X := embed (s.indicator 1)
 @[simp] theorem is_indicator (s : Set X) : (cochainComplex X).HasDegree 0 (indicator s) :=
   is_embed _
 
-theorem pull_indicator (f : C(Y,X)) (s : Set X) :
+theorem pull_indicator (f : C(Y, X)) (s : Set X) :
     pull f (indicator s) = indicator (f ⁻¹' s) := by
   rw [indicator, pull_embed, indicator]
   congr 1
@@ -201,7 +203,7 @@ end cochainComplex
   ext x
   by_cases h : x ∈ s <;> simp [Function.mem_support, h]
 
-variable {f : C(X,Y)} {a : cochainComplex X} {b : cochainComplex Y}
+variable {f : C(X, Y)} {a : cochainComplex X} {b : cochainComplex Y}
 
 theorem image_supp_pull (hf : IsOpenMap f) (hb : supp b ⊆ range f) :
     f '' supp (cochainComplex.pull f b) = supp b := by
@@ -217,14 +219,15 @@ namespace cochainComplex
 
 /-- Extension by zero along an open embedding, for cochains whose support
 has closed image (normal target space). -/
-def push (f : C(X,Y)) : cochainComplex X →ₗ[ℚ] cochainComplex Y :=
+def push (f : C(X, Y)) : cochainComplex X →ₗ[ℚ] cochainComplex Y :=
   (supported (range f)).subtype ∘ₗ
     ((pull f).toLinearMap ∘ₗ (supported (range f)).subtype).leftInverse
 
-theorem supp_push_subset (f : C(X,Y)) (a : cochainComplex X) :
+theorem supp_push_subset (f : C(X, Y)) (a : cochainComplex X) :
     supp (push f a) ⊆ range f := by
   rw [push, LinearMap.comp_apply]
-  exact (show ∀ y : supported (range f), supp (y : cochainComplex Y) ⊆ range f from fun y => y.property) _
+  exact (show ∀ y : supported (range f), supp (y : cochainComplex Y) ⊆ range f from fun y =>
+    y.property) _
 
 theorem push_pull (hf : IsOpenEmbedding f) (hb : supp b ⊆ range f) :
     push f (pull f b) = b := by
@@ -300,7 +303,8 @@ variable [NormalSpace Y]
 
 theorem supp_push (hf : IsOpenEmbedding f) (ha : IsClosed (f '' supp a)) :
     supp (cochainComplex.push f a) = f '' supp a := by
-  rw [← image_supp_pull hf.isOpenMap (cochainComplex.supp_push_subset f a), cochainComplex.pull_push hf ha]
+  rw [← image_supp_pull hf.isOpenMap (cochainComplex.supp_push_subset f a),
+    cochainComplex.pull_push hf ha]
 
 theorem RationalComplex.HasDegree.A_push {n : ℤ} (hp : (cochainComplex X).HasDegree n a)
     (hf : IsOpenEmbedding f) (ha : IsClosed (f '' supp a)) :
@@ -322,7 +326,7 @@ variable {Z : Type*} [TopologicalSpace Z]
   simpa only [pull_id] using
     push_pull (f := .id X) (b := a) IsOpenEmbedding.id (by simp)
 
-theorem push_comp [NormalSpace Z] {g : C(Y,Z)}
+theorem push_comp [NormalSpace Z] {g : C(Y, Z)}
     (hf : IsOpenEmbedding f) (hg : IsOpenEmbedding g)
     (ha : IsClosed (g.comp f '' supp a)) :
     push (g.comp f) a = push g (push f a) := by
@@ -339,8 +343,8 @@ theorem push_comp [NormalSpace Z] {g : C(Y,Z)}
 
 /-- Base change in a Cartesian square. -/
 theorem pull_push_baseChange [NormalSpace Y] {W : Type*} [TopologicalSpace W]
-    {f' : C(W,Z)} (hf : IsOpenEmbedding f) (hf' : IsOpenEmbedding f')
-    (u : C(W,X)) (v : C(Z,Y))
+    {f' : C(W, Z)} (hf : IsOpenEmbedding f) (hf' : IsOpenEmbedding f')
+    (u : C(W, X)) (v : C(Z, Y))
     (hsq : v.comp f' = f.comp u) (hr : v ⁻¹' range f ⊆ range f')
     (ha : IsClosed (f '' supp a)) :
     pull v (push f a) = push f' (pull u a) := by
@@ -358,4 +362,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -30,8 +30,6 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Marking.LabelBasic
 import LeanPool.ExoticFourSphere.Yamabe.Localization.EquationConstruction
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.CalibrationExistence
 
-namespace OAI
-
 /-!
 # Initial infinitesimal rigidity
 
@@ -40,7 +38,7 @@ infinitesimal gauge action. At the end we export both the uniqueness
 theorem and the infinitesimal one.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Localization.InitialSolution.Exact
 
@@ -104,7 +102,8 @@ private theorem normal_case
   have := hm.isOpenPosMeasure
   refine vanish cal sol par reg (fun s => hz.add (hdz.const_smul s)) lin normal
     (hdz.v.continuous_norm B.isometric_positiveSpinors) ?_ (joint hq hB hz hdz)
-  exact fun s x => Equation.hasDerivAt_operatorWithin_line (mem_univ x) uniqueDiffOnLeaves_univ (hB x)
+  exact fun s x => Equation.hasDerivAt_operatorWithin_line (mem_univ x) uniqueDiffOnLeaves_univ
+    (hB x)
     ((hz x).of_le le_top) ((hdz x).of_le le_top)
     (hq.differentiable_prescription (fun x _ => hB.rotationBundle x) (mem_univ x)) s
 
@@ -125,15 +124,14 @@ public theorem linRigid : LinearRigidity X := by
 
 end Yamabe.Localization.InitialSolution.Exact
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Initial local rigidity
 -/
 
-set_option autoImplicit false
 
 public section
 
@@ -155,15 +153,14 @@ theorem smooth_exact [CompactSpace X] [Boundaryless X] : Exact.LinearRigidity X 
 end Yamabe.Localization.InitialSolution
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Initial canonical solution
 -/
 
-set_option autoImplicit false
 
 public section
 namespace Yamabe.Localization.InitialSolution.Canonical
@@ -187,9 +184,11 @@ theorem exists_canonical_solution [CompactSpace X] [Boundaryless X] [ConnectedSp
     (hθ : Solder.rotate r (Solder.pull j q.solderForm) = θ)
     (hbth : InitialCore o b j θ)
     {W : Bundle X SpinGaugeGroup → Configuration X → Prop}
-    (hw : ∀ (B : Bundle X SpinGaugeGroup), B.Regular ⊤ → B.rotationBundle = P → charge o B.adjointGaugeBundle = target →
+    (hw : ∀ (B : Bundle X SpinGaugeGroup), B.Regular ⊤ → B.rotationBundle = P →
+      charge o B.adjointGaugeBundle = target →
       ∀ z : Configuration X, B.SmoothConfig ⊤ z → q.operator B z = 0 →
-      (W B z ↔ q.nabla B z.A z.v = 0 ∧ ∀ x, (b.kahlerData x).distRegularOrbit (q.solderForm x) (z.v x) = 0)) :
+      (W B z ↔ q.nabla B z.A z.v = 0 ∧ ∀ x, (b.kahlerData x).distRegularOrbit (q.solderForm x)
+        (z.v x) = 0)) :
     OpeningSeed o P j r q W := by
   have hp (x : X) : 0 < b.σ x := (hs x).symm ▸ zero_lt_one
   have hp' (x : X) : 0.4 < b.σ x := by rw [hs]; norm_num
@@ -200,7 +199,8 @@ theorem exists_canonical_solution [CompactSpace X] [Boundaryless X] [ConnectedSp
       equation := hq.good
       valid := fun x => hq.valid hb (hp x)
       alpha := funext fun x => (hq.α_eq_almostKahler hb (hp' x)).eq_of_nhds
-      prescription := fun x => ⟨_, _, _, Calibration.coefficients_good, hq.prescription_eq_almostKahler (hp' x)⟩ }
+      prescription := fun x => ⟨_, _, _, Calibration.coefficients_good,
+        hq.prescription_eq_almostKahler (hp' x)⟩ }
 
   rw [← hq.metric] at hvol
   have hc := h.charge hvol
@@ -208,7 +208,8 @@ theorem exists_canonical_solution [CompactSpace X] [Boundaryless X] [ConnectedSp
   have hreg := dReg_configuration q b.kahlerData
 
   -- Stronger hypotheses for uniqueness and infinitesimal exactness.
-  have he : Exact.Calibrated b.kahlerData Calibration.coefficients t (HybridGeometry.weightFactor A) (HybridGeometry.maxWeight A) q (B P) :=
+  have he : Exact.Calibrated b.kahlerData Calibration.coefficients t
+    (HybridGeometry.weightFactor A) (HybridGeometry.maxWeight A) q (B P) :=
     { bundle := h.good
       equation := by rw [rot_B]; exact h.equation
       almostKahler := h.valid
@@ -246,17 +247,17 @@ theorem exists_canonical_solution [CompactSpace X] [Boundaryless X] [ConnectedSp
 end Yamabe.Localization.InitialSolution.Canonical
 
 end
-end OAI
+end ExoticFourSphere
 
-/-! The fully calibrated initial geometry admits a canonical solution with parallel spinor in the regular orbit. -/
+/-! The fully calibrated initial geometry admits a canonical solution with parallel spinor in
+the regular orbit. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Initial canonical solution
 -/
 
-set_option autoImplicit false
 
 public section
 namespace Yamabe.Localization.InitialSolution
@@ -280,9 +281,11 @@ theorem exists_canonical_solution [CompactSpace X] [Boundaryless X] [ConnectedSp
     (hθ : Solder.rotate r (Solder.pull j q.solderForm) = θ)
     (hbth : InitialCore o b j θ)
     {W : Bundle X SpinGaugeGroup → Configuration X → Prop}
-    (hw : ∀ (B : Bundle X SpinGaugeGroup), B.Regular ⊤ → B.rotationBundle = P → charge o B.adjointGaugeBundle = target →
+    (hw : ∀ (B : Bundle X SpinGaugeGroup), B.Regular ⊤ → B.rotationBundle = P →
+      charge o B.adjointGaugeBundle = target →
       ∀ z : Configuration X, B.SmoothConfig ⊤ z → q.operator B z = 0 →
-      (W B z ↔ q.nabla B z.A z.v = 0 ∧ ∀ x, (b.kahlerData x).distRegularOrbit (q.solderForm x) (z.v x) = 0)) :
+      (W B z ↔ q.nabla B z.A z.v = 0 ∧ ∀ x, (b.kahlerData x).distRegularOrbit (q.solderForm x)
+        (z.v x) = 0)) :
     OpeningSeed o P j r q W :=
   Canonical.exists_canonical_solution ho hP hb hA hC hbound hs hvol hq hj hr hθ hbth hw
 
@@ -290,4 +293,4 @@ end Yamabe.Localization.InitialSolution
 
 end
 
-end OAI
+end ExoticFourSphere

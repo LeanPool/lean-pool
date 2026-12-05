@@ -11,8 +11,6 @@ public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.Algebra.Module.Equiv
 
-namespace OAI
-
 /-!
 # Oriented local models for trace
 
@@ -22,6 +20,8 @@ Different charts may have different (finite-dimensional) targets; varying
 the target will be convenient on moduli spaces presented via kernels of
 stabilized operators.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -71,7 +71,8 @@ theorem locDim (t : TraceAtlas d X) : LocalDimension d X := by
 /-- Local compatibility of an embedding `i` onto an open subset of the zero fiber
 of `g`, for trace naturality. Tangent before normal. Does not assert global injectivity. -/
 def ProductCharts (t : TraceAtlas d X) (u : TraceAtlas d' Y) (i : X → Y)
-    {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] (g : Y → E) (o : LinearOrientation E) :=
+    {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] (g : Y → E) (o
+      : LinearOrientation E) :=
   ∀ x : X, ∃ (F : Type) (_ : NormedAddCommGroup F) (_ : NormedSpace ℝ F)
     (_ : FiniteDimensional ℝ F) (p : LinearOrientation F) (a : X → F) (b : Y → F × E),
     t.positive p a x ∧ u.positive (LinearOrientation.prod p o) b (i x) ∧
@@ -82,4 +83,4 @@ end Yamabe.Cohomology.AlexanderSpanier
 
 end
 
-end OAI
+end ExoticFourSphere

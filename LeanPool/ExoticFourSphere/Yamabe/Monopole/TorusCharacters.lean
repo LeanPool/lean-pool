@@ -7,11 +7,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.CentralizerCoordinates
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.LinearMaps
 
-namespace OAI
-
 /-!
 # Effective diagonal characters
 -/
+
+namespace ExoticFourSphere
+
 public noncomputable section
 namespace Yamabe.Monopole
 open Manifolds
@@ -32,7 +33,8 @@ theorem lift_sa_diag (x : CentralizerGroup ∅) :
       simpa using! ((continuous_const (y := x⁻¹)).mul continuous_id).tendsto x
     filter_upwards [ht.eventually (Lie.exp_log_ee G)] with y hy
     rw [map_mul, hd, SmoothGroupHom.map_exp, show ∀ z, (diag ∅).dLie (R z) = z from
-      fun z => by rw [← diagLieEquiv_apply]; exact diagLieEquiv.apply_symm_apply z, hy, mul_inv_cancel_left]
+      fun z => by rw [← diagLieEquiv_apply]; exact diagLieEquiv.apply_symm_apply z, hy,
+        mul_inv_cancel_left]
 
 variable {Y : Type*} [TopologicalSpace Y] [Space Y]
 
@@ -43,7 +45,8 @@ theorem smooth_diag_iff {f : CentralizerGroup ∅ → Y} {n} :
   refine (h.comp_smoothAt (hg.of_le le_top)).congr_of_eventuallyEq ?_
   filter_upwards [he] with y hy using congrArg f hy.symm
 
-variable [Group Y] (p : DiagonalTorus →G Y) (h₁ : p DiagonalTorus.k1 = 1) (h₂ : p DiagonalTorus.k2 = 1)
+variable [Group Y] (p : DiagonalTorus →G Y) (h₁ : p DiagonalTorus.k1 = 1) (h₂
+  : p DiagonalTorus.k2 = 1)
 include p h₁ h₂
 
 private theorem exists_descend :
@@ -109,4 +112,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

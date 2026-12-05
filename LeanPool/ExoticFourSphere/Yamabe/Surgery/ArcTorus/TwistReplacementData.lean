@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.TorusSurgery.OperationDat
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusCharts
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ArcTorus.MeridianTwist
 
-namespace OAI
+/-!
+# Arc Torus: Twist Replacement Data
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -27,4 +31,4 @@ end Yamabe.Surgery.ArcTorus
 
 end
 
-end OAI
+end ExoticFourSphere

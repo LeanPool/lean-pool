@@ -7,12 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.FramedSurgery
 
-namespace OAI
+/-!
+# Handles: Attach Trace
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -28,7 +31,8 @@ def gluedOnExterior (f : AttachingMaps k h X) (c : X → Y) (x : X) (y : Y) : Pr
 omit [TopologicalSpace X] [SmoothRetract X] [CompactSpace X] [TopologicalSpace Y] [SmoothRetract Y]
     [CompactSpace Y] [Finite I] in
 lemma gluedOnExterior_closedExterior :
-    HasCommonPreimage (Subtype.val : closedExterior f → X) (fun z => c z.val) = gluedOnExterior f c := by
+    HasCommonPreimage (Subtype.val : closedExterior f → X) (fun z => c z.val)
+      = gluedOnExterior f c := by
   funext x y
   exact propext
    ⟨by rintro ⟨z, rfl, d⟩; exact ⟨z.prop, d⟩,
@@ -40,10 +44,13 @@ include a
 
 omit [CompactSpace Y] in
 lemma exists_trace :
-    ∃ u, IsSurgeryTrace (attachingMap f) (attachingMap g) (attachingFaces k h) (beltFaces k h) (gluedOnExterior f c) u := by
-  have : CompactSpace (closedExterior f) := isCompact_iff_compactSpace.mp a.sourceAdmissible.closed.isCompact
+    ∃ u, IsSurgeryTrace (attachingMap f) (attachingMap g) (attachingFaces k h) (beltFaces k h)
+      (gluedOnExterior f c) u := by
+  have : CompactSpace (closedExterior f) := isCompact_iff_compactSpace.mp
+    a.sourceAdmissible.closed.isCompact
   rw [← gluedOnExterior_closedExterior]
-  exact exists_surgeryTrace a.sourceAdmissible.attachment_pushout a.exterior_pushout (gluing_handleFaces k h)
+  exact exists_surgeryTrace a.sourceAdmissible.attachment_pushout a.exterior_pushout
+    (gluing_handleFaces k h)
 
 def trace (a : FramedSurgery f g c) : Trace X Y := a.exists_trace.choose
 
@@ -53,12 +60,15 @@ lemma isSurgeryTrace : IsSurgeryTrace (attachingMap f) (attachingMap g) (attachi
   a.exists_trace.choose_spec
 
 lemma commutesWithCylinder : CommutesWithCylinder a.trace := by
-  have : CompactSpace (closedExterior f) := isCompact_iff_compactSpace.mp a.sourceAdmissible.closed.isCompact
-  exact commutesWithCylinder_of_handleBlocks a.sourceAdmissible.attachment_pushout a.exterior_pushout (by rw [gluedOnExterior_closedExterior]; exact a.isSurgeryTrace)
+  have : CompactSpace (closedExterior f) := isCompact_iff_compactSpace.mp
+    a.sourceAdmissible.closed.isCompact
+  exact commutesWithCylinder_of_handleBlocks a.sourceAdmissible.attachment_pushout
+    a.exterior_pushout (by rw [gluedOnExterior_closedExterior]; exact a.isSurgeryTrace)
 
 omit [CompactSpace Y] in
 lemma trace_eq_of_presentation {u : Trace X Y}
-    (w : IsSurgeryTrace (attachingMap f) (attachingMap g) (attachingFaces k h) (beltFaces k h) (gluedOnExterior f c) u) :
+    (w : IsSurgeryTrace (attachingMap f) (attachingMap g) (attachingFaces k h) (beltFaces k h)
+      (gluedOnExterior f c) u) :
     a.trace = u :=
   a.isSurgeryTrace.unique w
 
@@ -78,8 +88,10 @@ lemma trace_inverse {d : Y → X} (b : FramedSurgery g f d) (inv : LeftInvOn d c
     b.trace = a.trace.reverse := by
   apply b.trace_eq_of_presentation
   have h :
-      IsSurgeryTrace (attachingMap g) (attachingMap f) (attachingFaces h k) (beltFaces h k) (gluedOnExterior g d)
-        (homeomorphTrace (Homeomorph.refl Y) •• a.trace.reverse •• homeomorphTrace (Homeomorph.refl X).symm) := by
+      IsSurgeryTrace (attachingMap g) (attachingMap f) (attachingFaces h k) (beltFaces h k)
+        (gluedOnExterior g d)
+        (homeomorphTrace (Homeomorph.refl Y) •• a.trace.reverse •• homeomorphTrace
+          (Homeomorph.refl X).symm) := by
     rw [a.gluedOnExterior_reverse inv]
     refine a.isSurgeryTrace.swap.iso (.refl _) (.refl _) (swapBlocks h k) (.refl _) (.refl _)
       ?_ ?_ ?_ ?_ ?_ <;> intros <;> rfl
@@ -98,4 +110,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

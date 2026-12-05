@@ -7,16 +7,16 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.OrthogonalSplitting
 
-namespace OAI
+/-! Stereographic coordinates centered at a pole: p.stereographic sends F to sphere, pole (+1
+coordinate) at 0. p.reflect.stereographic is the matching chart for the opposite pole. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Stereographic coordinates centered at a pole: p.stereographic sends F to sphere, pole (+1 coordinate) at 0. p.reflect.stereographic is the matching chart for the opposite pole. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -45,7 +45,8 @@ lemma latitude_range (x : unitSphere E) : p.latitude x ∈ Icc (-1) 1 := by
  constructor <;> nlinarith
 
 lemma latitude_eq {x : unitSphere E} : p.latitude x = 1 ↔ x = p.pole := by
- refine ⟨fun e => p.eq_of_split_eq _ _ (Prod.ext ?_ (e.trans p.latitude_pole.symm)), by rintro rfl; exact latitude_pole _⟩
+ refine ⟨fun e => p.eq_of_split_eq _ _ (Prod.ext ?_ (e.trans p.latitude_pole.symm)),
+   by rintro rfl; exact latitude_pole _⟩
  have h := p.unit_latitude x
  rw [e] at h
  simp only [pole_val, ContinuousLinearEquiv.apply_symm_apply]
@@ -61,7 +62,8 @@ lemma one_latitude {x : unitSphere E} (a : x ≠ p.reflect.pole) : 0<1+p.latitud
  have := mt p.latitude_min.mp a
  exact lt_of_not_ge <| by intro h; apply this; linarith [r.1]
 
-@[fun_prop] lemma smoothAt_latitude (x : unitSphere E) : SmoothAt p.latitude x := by unfold latitude; fun_prop
+@[fun_prop] lemma smoothAt_latitude (x : unitSphere E) : SmoothAt p.latitude x
+  := by unfold latitude; fun_prop
 
 /-- Projection. Undefined at -1 (default value 0). -/
 def projection (x : unitSphere E) : F := (1+p.latitude x)⁻¹ • (p.equiv x.val).1
@@ -80,7 +82,8 @@ def stereographic (v : F) : unitSphere E :=
 @[simp] lemma val_stereographic (v : F) : (p.stereographic v).val =
     p.equiv.symm ((2/(1+‖v‖^2)) • v, (1-‖v‖^2)/(1+‖v‖^2)) := rfl
 @[simp] lemma zero_stereographic : p.stereographic 0 = p.pole := Subtype.ext (by simp)
-@[simp] lemma latitude_stereographic (v : F) : p.latitude (p.stereographic v) = (1-‖v‖^2)/(1+‖v‖^2) := by simp [latitude]
+@[simp] lemma latitude_stereographic (v : F) : p.latitude (p.stereographic v)
+  = (1-‖v‖^2)/(1+‖v‖^2) := by simp [latitude]
 
 lemma stereographic_east (v : F) : 1+p.latitude (p.stereographic v) = 2/(1+‖v‖^2) := by
  rw [latitude_stereographic]
@@ -116,9 +119,11 @@ lemma stereographic_inj : Injective p.stereographic :=
     (show LeftInverse p.projection p.stereographic from p.projection_stereographic).injective
 
 lemma range_stereographic : range p.stereographic = {p.reflect.pole}ᶜ := by
- ext x; exact ⟨by rintro ⟨v, rfl⟩; exact p.stereographic_ne v, fun a => ⟨_, p.stereographic_projection a⟩⟩
+ ext x; exact ⟨by rintro ⟨v, rfl⟩; exact p.stereographic_ne v, fun a => ⟨_,
+   p.stereographic_projection a⟩⟩
 
-@[fun_prop] lemma smoothAt_projection {x : unitSphere E} (a : x ≠ p.reflect.pole) : SmoothAt p.projection x := by
+@[fun_prop] lemma smoothAt_projection {x : unitSphere E} (a : x ≠ p.reflect.pole)
+  : SmoothAt p.projection x := by
  have e := (p.one_latitude a).ne'
  unfold projection; fun_prop
 
@@ -129,7 +134,8 @@ lemma range_stereographic : range p.stereographic = {p.reflect.pole}ᶜ := by
  fun_prop (disch := positivity)
 
 lemma inverseGerms_stereographic (v : F) : InverseGerms p.stereographic p.projection v :=
- ⟨⟨p.smoothAt_stereographic v, p.smoothAt_projection (p.stereographic_ne v), Eventually.of_forall p.projection_stereographic⟩,
+ ⟨⟨p.smoothAt_stereographic v, p.smoothAt_projection (p.stereographic_ne v),
+   Eventually.of_forall p.projection_stereographic⟩,
  (eventually_ne_nhds (p.stereographic_ne v)).mono fun _ h => p.stereographic_projection h⟩
 
 lemma diffeoOn_stereographic : DiffeoOn p.stereographic univ :=
@@ -140,7 +146,8 @@ lemma localDiffeoAt_projection {x : unitSphere E} (a : x ≠ p.reflect.pole) :
  let h := (p.inverseGerms_stereographic (p.projection x)).flip
  p.stereographic_projection a ▸ h.localDiffeoAt
 
-lemma d_stereographic (v : F) : differential p.stereographic 0 v = p.equiv.symm ((2 : ℝ) • v, 0) := by
+lemma d_stereographic (v : F) : differential p.stereographic 0 v = p.equiv.symm ((2 : ℝ) • v, 0)
+  := by
  have e : 1+‖(0 : F)‖^2 ≠ 0 := by positivity
  rw [←differential_comp_embed]
  change differential (fun x : F => (p.stereographic x).val) 0 v = _
@@ -164,22 +171,26 @@ lemma norm_inversion (x : E) : ‖sphereInversion x‖=‖x‖⁻¹ := by
 @[simp] lemma inversion_inversion (x : E) : sphereInversion (sphereInversion x) = x := by
  by_cases h : x = 0
  · simp [h]
- rw [sphereInversion, norm_inversion, inv_pow, inv_inv, sphereInversion, smul_inv_smul₀ (by positivity)]
+ rw [sphereInversion, norm_inversion, inv_pow, inv_inv, sphereInversion,
+   smul_inv_smul₀ (by positivity)]
 
 lemma inversion_ne_zero (n : z ≠ 0) :
     sphereInversion z ≠ 0 := by rw[←norm_pos_iff, norm_inversion]; positivity
 
 lemma inversion_smul (s : ℝ) (z : E) : sphereInversion (s • z) = s⁻¹ • sphereInversion z := by
- rw [sphereInversion, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs, sphereInversion, smul_smul, smul_smul]
+ rw [sphereInversion, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs, sphereInversion, smul_smul,
+   smul_smul]
  congr 1
  by_cases a : s = 0
  · simp [a]
  field_simp
 end Dive
 
-@[fun_prop] lemma smoothAt_inversion (n : z ≠ 0) : SmoothAt sphereInversion z := by unfold sphereInversion; fun_prop (disch := positivity)
+@[fun_prop] lemma smoothAt_inversion (n : z ≠ 0) : SmoothAt sphereInversion z
+  := by unfold sphereInversion; fun_prop (disch := positivity)
 lemma inverseGerms_inversion (n : z ≠ 0) : InverseGerms sphereInversion sphereInversion z :=
- ⟨⟨smoothAt_inversion n, smoothAt_inversion (inversion_ne_zero n), Eventually.of_forall (inversion_inversion ·)⟩,
+ ⟨⟨smoothAt_inversion n, smoothAt_inversion (inversion_ne_zero n),
+   Eventually.of_forall (inversion_inversion ·)⟩,
     Eventually.of_forall (inversion_inversion ·)⟩
 
 namespace OrthogonalSplit
@@ -215,7 +226,8 @@ lemma closed_cap : p.stereographic '' closedBall 0 1 = {x|0 ≤ p.latitude x} :=
  ext x
  simp only [mem_image, mem_ofPred_eq, mem_closedBall_zero_iff]
  refine ⟨by rintro ⟨v, n, rfl⟩; exact (p.latitude_not_neg_stereographic _).mpr n,
-  fun a => ⟨p.projection x, (p.latitude_not_neg_stereographic _).mp ?_, p.stereographic_projection (by intro h; rw [h, p.latitude_op] at a; norm_num at a)⟩⟩
+  fun a => ⟨p.projection x, (p.latitude_not_neg_stereographic _).mp ?_,
+    p.stereographic_projection (by intro h; rw [h, p.latitude_op] at a; norm_num at a)⟩⟩
  rwa [p.stereographic_projection (by intro h; rw [h, p.latitude_op] at a; norm_num at a)]
 
 lemma open_cap : p.stereographic '' ball 0 1 = {x|0<p.latitude x} := by
@@ -238,4 +250,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

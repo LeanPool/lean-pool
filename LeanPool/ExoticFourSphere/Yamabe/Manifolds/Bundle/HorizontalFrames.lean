@@ -14,11 +14,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Constancy
 import Mathlib.Tactic.Group
 
-namespace OAI
-
 /-!
 # Horizontal frames
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -79,14 +79,16 @@ theorem parallelW_iff (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.Regular
   exact ⟨fun h => h.potential.symm, fun h => ⟨hf,h.symm⟩⟩
 
 theorem ParallelWithin.logDerivativeWithin (h : P.ParallelWithin A f s x)
-    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin 1 s x) (hg : P.SmoothFrameWithin 1 g s x) :
+    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin 1 s x) (hg
+      : P.SmoothFrameWithin 1 g s x) :
     Lie.logDerivativeWithin (f⁻¹ * g) s x = P.potentialWithin g A s x :=
   (parallelW_iff hx hs hP h.smoothFrameWithin hg).mp h
 
 theorem ParallelWithin.mul_const (h : P.ParallelWithin A f s x)
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin 1 s x) (c : G) :
     P.ParallelWithin A (fun x => f x * c) s x := by
-  rw [parallelW_iff hx hs hP (h.smoothFrameWithin.mul (smoothWithin_const (y := c))) h.smoothFrameWithin, h.potential]
+  rw [parallelW_iff hx hs hP (h.smoothFrameWithin.mul (smoothWithin_const (y :=
+    c))) h.smoothFrameWithin, h.potential]
   have : (fun x => f x * c)⁻¹ * f = fun _ => c⁻¹ := by
     funext y
     change (f y * c)⁻¹ * f y = _
@@ -129,7 +131,8 @@ theorem Parallel.pullWithin (h : P.Parallel A f s)
 theorem one_parallel_iff (hs : UniqueDiffOnLeaves s) :
     (1 : Bundle X G).Parallel A f s ↔
       SmoothOn 1 f s ∧ EqOn (Lie.logDerivativeWithin f⁻¹ s) A s := by
-  have h1 (x : X) : (1 : Bundle X G).SmoothFrameWithin 1 1 s x := smoothFrameWithin_one.mpr smoothWithin_const
+  have h1 (x : X) : (1 : Bundle X G).SmoothFrameWithin 1 1 s x :=
+    smoothFrameWithin_one.mpr smoothWithin_const
   refine ⟨fun h => ⟨fun x hx => smoothFrameWithin_one.mp (h.smoothFrameOn x hx), ?_⟩, ?_⟩
   · intro x hx
     simpa only [mul_one, one_potentialWithin_one] using
@@ -175,7 +178,8 @@ end Convex
 
 variable {P : Bundle X G} {A : Connection X G} {γ : ℝ → X} {I : Set ℝ} {f : ℝ → G} {a b : ℝ}
 
-@[simp] theorem parallelTransportAlong_self (P : Bundle X G) (A : Connection X G) (γ : ℝ → X) (a : ℝ) :
+@[simp] theorem parallelTransportAlong_self (P : Bundle X G) (A : Connection X G) (γ : ℝ → X) (a
+  : ℝ) :
     P.parallelTransportAlong A γ a a = 1 := by simp [parallelTransportAlong]
 
 theorem uniqueDiffOnLeaves_seg (h : a ≠ b) : UniqueDiffOnLeaves (uIcc a b) :=
@@ -216,8 +220,10 @@ private theorem parallel_change
     eventually_mem_nhdsWithin.mono fun y hy => by
       change (Q.frame x y)⁻¹ * f y = (P.frame x y)⁻¹ * f y
       rw [he x hx hy]
-  refine ⟨SmoothWithin.congr_of_eventuallyEq (hf.smoothFrameOn x hx) e (e.self_of_nhdsWithin hx), ?_⟩
-  rw [potentialWithin_apply, ha hx, Lie.logDerivativeWithin, diffWithin_congr hx e, ← potentialWithin_apply]
+  refine ⟨SmoothWithin.congr_of_eventuallyEq (hf.smoothFrameOn x hx) e (e.self_of_nhdsWithin
+    hx), ?_⟩
+  rw [potentialWithin_apply, ha hx, Lie.logDerivativeWithin, diffWithin_congr hx e,
+    ← potentialWithin_apply]
   exact hf.potential x hx
 
 theorem parallelTransportAlong_congr_aux
@@ -225,7 +231,8 @@ theorem parallelTransportAlong_congr_aux
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     {Q : Bundle Y G} {B : Connection Y G} {δ : ℝ → Y}
     (he : ∀ x ∈ uIcc a b, ∀ y ∈ uIcc a b, P.frame (γ x) (γ y) = Q.frame (δ x) (δ y))
-    (ha : EqOn (Connection.pullWithin γ (uIcc a b) A) (Connection.pullWithin δ (uIcc a b) B) (uIcc a b)) :
+    (ha : EqOn (Connection.pullWithin γ (uIcc a b) A) (Connection.pullWithin δ (uIcc a b) B)
+      (uIcc a b)) :
     P.parallelTransportAlong A γ a b = Q.parallelTransportAlong B δ a b :=
   parallelTransportAlong_congr_horizontal fun _ =>
     ⟨fun h => parallel_change h (fun x hx y hy => (he x hx y hy).symm) ha.symm,
@@ -239,7 +246,8 @@ theorem parallelTransportAlong_congr {B : Connection X G} {δ : ℝ → X}
     P.parallelTransportAlong A γ a b = P.parallelTransportAlong B δ a b := by
   refine parallelTransportAlong_congr_aux (fun x hx y hy => by rw [he hx, he hy]) ?_
   intro x hx
-  rw [Connection.pullWithin_apply, Connection.pullWithin_apply, ha x hx, he hx, diffWithin_congr_on hx he]
+  rw [Connection.pullWithin_apply, Connection.pullWithin_apply, ha x hx, he hx,
+    diffWithin_congr_on hx he]
 
 theorem parallelTransportAlong_pullWithin
     {Y F : Type*} [TopologicalSpace Y] [Space Y] [Model Y F]
@@ -247,11 +255,13 @@ theorem parallelTransportAlong_pullWithin
     {s : Set Y} {j : Y → X} {δ : ℝ → Y}
     (hs : UniqueDiffOnLeaves s) (hj : SmoothOn 1 j s)
     (hδ : SmoothOn 1 δ (uIcc a b)) (hm : MapsTo δ (uIcc a b) s) :
-    (P.pull j).parallelTransportAlong (Connection.pullWithin j s A) δ a b = P.parallelTransportAlong A (j ∘ δ) a b := by
+    (P.pull j).parallelTransportAlong (Connection.pullWithin j s A) δ a b
+      = P.parallelTransportAlong A (j ∘ δ) a b := by
   rcases eq_or_ne a b with rfl | hab
   · simp
   exact parallelTransportAlong_congr_aux (fun _ _ _ _ => rfl) fun _ hx =>
-    (Connection.pullWithin_comp hx (uniqueDiffOnLeaves_seg hab) hs (hj _ (hm hx)) (hδ _ hx) hm A).symm
+    (Connection.pullWithin_comp hx (uniqueDiffOnLeaves_seg hab) hs (hj _ (hm hx)) (hδ _ hx) hm
+      A).symm
 
 theorem Horizontal.comp
     (hf : P.Horizontal A γ f I) (hI : UniqueDiffOnLeaves I) (hγ : SmoothOn 1 γ I)
@@ -272,4 +282,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

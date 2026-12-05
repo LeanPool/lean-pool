@@ -11,20 +11,20 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.SheetOrient
 
 /-! Neighborhoods of the attaching circles accessible through the complement. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
 variable {I : Type} {A : Set I} {d : I → ambientSelfMap} {U V : Set complexTwoSpace}
 
 def doublePointLocus (d : I → ambientSelfMap) (A : Set I) : Set complexTwoSpace :=
- {x|∃ p ∈ diskParameters A,∃ q ∈ diskParameters A, p ≠ q ∧ evaluateDiskFamily d p = x ∧ evaluateDiskFamily d q = x}
+ {x|∃ p ∈ diskParameters A,∃ q ∈ diskParameters A, p ≠ q ∧ evaluateDiskFamily d p = x ∧
+   evaluateDiskFamily d q = x}
 lemma unique_preimage {p q : I× ℂ} {x : complexTwoSpace}
   (u : x ∉ doublePointLocus d A) (i : p ∈ diskParameters A) (j : q ∈ diskParameters A)
   (e : evaluateDiskFamily d p = x) (f : evaluateDiskFamily d q = x) : p = q :=
@@ -35,7 +35,8 @@ lemma GenericDiskFamily.finite_coincidence_pairs {i j} (b : GenericDiskFamily d 
   (s : Disjoint (doublePointLocus d A ∩ Vᶜ) S)
   (u : IsClosed S) :
   {z ∈ closedUnitDisk ×ˢ closedUnitDisk |
-    (i, z.1) ≠ (j, z.2) ∧ diskMap (d i) z.1 ∈ S ∧ diskMap (d i) z.1 = diskMap (d j) z.2}.Finite := by
+    (i, z.1) ≠ (j, z.2) ∧ diskMap (d i) z.1 ∈ S ∧ diskMap (d i) z.1 = diskMap (d j) z.2}.Finite
+      := by
 
  refine (isCompact_closedUnitDisk.prod isCompact_closedUnitDisk).finite_of_locally_unique ?_
  intro z m
@@ -69,7 +70,8 @@ lemma GenericDiskFamily.doublePointLocus_fin (b : GenericDiskFamily d A V) {S : 
     (i.val, z.1) ≠ (j.val, z.2) ∧ diskMap (d i) z.1 ∈ S ∧ diskMap (d i) z.1 = diskMap (d j) z.2}
  refine (finite_iUnion
    (fun i : ↥A => finite_iUnion (fun j : ↥A =>
-     Set.Finite.image (s := bad i j) (diskMap (d i) ∘ Prod.fst) (b.finite_coincidence_pairs i.property j.property s u)))).subset ?_
+     Set.Finite.image (s := bad i j) (diskMap (d i) ∘ Prod.fst) (b.finite_coincidence_pairs
+       i.property j.property s u)))).subset ?_
  rintro _ ⟨⟨p, i, q, j, n, rfl, e⟩, k⟩
  exact mem_iUnion.mpr ⟨⟨_, i.1⟩, mem_iUnion.mpr ⟨⟨_, j.1⟩,
     ⟨(p.2, q.2), ⟨⟨i.2, j.2⟩, n, k, e.symm⟩, rfl⟩⟩⟩
@@ -122,15 +124,18 @@ lemma GenericDiskFamily.locally_represented_by_sheet {p : I× ℂ} (b : GenericD
  exact r.elim
 
 def normalPlaneEquiv : ℂ ≃L[ℝ] coordinatePlane :=
- Classical.choice (FiniteDimensional.nonempty_continuousLinearEquiv_of_finrank_eq (by simp[coordinatePlane]))
+ Classical.choice (FiniteDimensional.nonempty_continuousLinearEquiv_of_finrank_eq (by
+   simp[coordinatePlane]))
 def normalCoordinates : complexTwoSpace → coordinatePlane := normalPlaneEquiv ∘ Prod.snd
 
-lemma normalCoordinates_surjectiveDifferential (w) : SurjectiveDifferential normalCoordinates w := by
+lemma normalCoordinates_surjectiveDifferential (w) : SurjectiveDifferential normalCoordinates w
+  := by
  have h : SmoothAt normalPlaneEquiv w.2 := by fun_prop
  refine SurjectiveDifferential.join (SmoothAt.snd _) h ?_ ?_
  · intro u _; exact ⟨(0, u), by rw[differential_apply_snd, tangentProjection_eq_id]; rfl⟩
  intro u _
- exact ⟨_, Eq.trans (differential_apply_lin normalPlaneEquiv.toContinuousLinearMap _ _) (normalPlaneEquiv.apply_symm_apply u)⟩
+ exact ⟨_, Eq.trans (differential_apply_lin normalPlaneEquiv.toContinuousLinearMap _ _)
+   (normalPlaneEquiv.apply_symm_apply u)⟩
 
 lemma definingSubmersion_of_inverseGerms {c g : complexTwoSpace → complexTwoSpace} {z}
   (e : InverseGerms c g (z, 0))
@@ -138,7 +143,8 @@ lemma definingSubmersion_of_inverseGerms {c g : complexTwoSpace → complexTwoSp
   DefiningSubmersion U (normalCoordinates ∘ g) (c (z, 0)) := by
  have h := e.flip.localDiffeoAt
  have a : SmoothAt normalCoordinates (g (c (z, 0))) := by unfold normalCoordinates; fun_prop
- refine ⟨h.smoothAt.thenComp a, SurjectiveDifferential.join h.smoothAt a h.surjectiveDifferential (normalCoordinates_surjectiveDifferential _),
+ refine ⟨h.smoothAt.thenComp a, SurjectiveDifferential.join h.smoothAt a
+   h.surjectiveDifferential (normalCoordinates_surjectiveDifferential _),
     by simp[normalCoordinates, e.leftInverse_apply],?_⟩
  exact p.mono (by simp [normalCoordinates])
 
@@ -152,7 +158,8 @@ lemma diskExterior_iff {x} (u : x ∈ V) : x ∉ diskExterior d A V ↔ x ∈ di
 
 lemma GenericDiskFamily.exists_definingSubmersion (b : GenericDiskFamily d A V)
     (e : BoundaryOutside d A V) (v : IsOpen V)
- {x} (i : x ∈ V) (m : x ∈ diskImages d A) (n : x ∉ doublePointLocus d A) : ∃ μ, DefiningSubmersion (diskExterior d A V) μ x := by
+ {x} (i : x ∈ V) (m : x ∈ diskImages d A) (n : x ∉ doublePointLocus d A) : ∃ μ,
+   DefiningSubmersion (diskExterior d A V) μ x := by
  obtain ⟨p, t, rfl⟩ := m
  obtain ⟨g, h⟩ := (b.localDiffeoAt _ t).inverseGerms
  refine ⟨_, definingSubmersion_of_inverseGerms h ?_⟩
@@ -161,7 +168,8 @@ lemma GenericDiskFamily.exists_definingSubmersion (b : GenericDiskFamily d A V)
    exact closedUnitDisk_nhds (e _ t i)
  filter_upwards [v.mem_nhds i, h.rightInverseNear,
     h.inverseSmoothAt.continuousAt.fst.eventually r,
-    b.locally_represented_by_sheet t n ((immersionAt_column _).smoothAt.continuousAt.eventually h.leftInverseNear)] with y u a k f
+    b.locally_represented_by_sheet t n ((immersionAt_column _).smoothAt.continuousAt.eventually
+      h.leftInverseNear)] with y u a k f
  rw[diskExterior_iff u]
 
  constructor
@@ -181,11 +189,14 @@ lemma GenericDiskFamily.coveredByPatches (b : GenericDiskFamily d A V)
   {P} (p : IsClosed P) (s : Disjoint P (diskImages d A)) :
  CoveredByPatches (diskExterior d A V) V (regularExterior d A V P) := by
  let clean := V \ diskExterior d A V
- have a (x) (i : x ∈ clean) (m : x ∈ regularExterior d A V P) := b.exists_definingSubmersion e v i.1 ((diskExterior_iff i.1).mp i.2) m.1.2
- refine CoveredByPatches.of_complement_chart ⟨b.trivialMeridian v, v, sdiff_subset, a, 0, (b.parametrized_doublePoints v).subset ?_, by simp⟩
+ have a (x) (i : x ∈ clean) (m : x ∈ regularExterior d A V P) :=
+   b.exists_definingSubmersion e v i.1 ((diskExterior_iff i.1).mp i.2) m.1.2
+ refine CoveredByPatches.of_complement_chart ⟨b.trivialMeridian v, v, sdiff_subset, a, 0,
+   (b.parametrized_doublePoints v).subset ?_, by simp⟩
     ((b.isOpen_compl_doublePoints v).sdiff p) ?_
  · intro x ⟨hx, n⟩
-   exact ⟨hx.1, not_not.mp fun l => n ⟨⟨hx.1, l⟩, disjoint_right.mp s ((diskExterior_iff hx.1).mp hx.2)⟩⟩
+   exact ⟨hx.1, not_not.mp fun l => n ⟨⟨hx.1, l⟩, disjoint_right.mp s ((diskExterior_iff
+     hx.1).mp hx.2)⟩⟩
  intro x t h
  obtain ⟨_, q⟩ := a x t h
  obtain ⟨_, _, _, _, l, w⟩ := q.exists_patchInverse (localDim_complexTwoSpace x)
@@ -197,4 +208,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

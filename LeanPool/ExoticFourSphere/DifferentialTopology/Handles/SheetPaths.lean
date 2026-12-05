@@ -7,15 +7,14 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.FlatComplement
 
-namespace OAI
+/-! Along an incident sheet. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Along an incident sheet. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -42,7 +41,8 @@ lemma eventually_exists_embeddedThickening
  have n := homothety_small isCompact_closedUnitDisk k.near
  simp only [homothety, smul_zero, zero_add] at i n
 
- filter_upwards [i.filter_mono nhdsWithin_le_nhds, n.filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin]
+ filter_upwards [i.filter_mono nhdsWithin_le_nhds, n.filter_mono nhdsWithin_le_nhds,
+   self_mem_nhdsWithin]
    with r i n (d : 0<r)
  have m (x) : e (r • p x) := i.self_of_nhdsSet _ (mem_image_of_mem _ trivial)
  let f := χ ∘ homothety (0 : complexTwoSpace) r ∘ p
@@ -73,9 +73,11 @@ lemma eventually_exists_embeddedThickening
 
 lemma HasInessentialNeighborhood.trivial_boundary_transport {X : Type}[TopologicalSpace X]
     {K V : Set X} {f : unitCircle → X}
-    (s : HasInessentialNeighborhood V K) (i : ContinuousInto f K) : TrivialBoundaryTransport V f := by
+    (s : HasInessentialNeighborhood V K) (i : ContinuousInto f K) : TrivialBoundaryTransport V f
+      := by
  obtain ⟨_, _, v, w, p⟩ := s
- exact ⟨i.mono (v.trans w), fun _ t => p _ t ((i.mono v).continuousInto_circlePath) (by simp [circlePath])⟩
+ exact ⟨i.mono (v.trans w), fun _ t => p _ t ((i.mono v).continuousInto_circlePath) (by simp
+   [circlePath])⟩
 
 def radialTranslation (r d : ℝ) (t : ℝ) (x : unitCircle) : complexTwoSpace :=
     (r • ((1/2 : ℝ) • x.val), ↑(t*d))
@@ -95,30 +97,39 @@ lemma exists_towerStage_of_translation (m : StageType)
     (u : MapsTo F complementaryDisk Uᶜ)
     (a : ∀ z : ℂ, 1/2 ≤‖z‖→‖z‖<1 → F (splitSphere.stereographic z) ∈ U)
     (c : ∀ v ∈ timeInterval,∀ x, SmoothAt χ (radialTranslation r d v x))
-    (start :∀ x : unitCircle, F (splitSphere.stereographic ((1/2 : ℝ) • x.val)) = χ (radialTranslation r d 0 x))
+    (start :∀ x : unitCircle, F (splitSphere.stereographic ((1/2 : ℝ) • x.val))
+      = χ (radialTranslation r d 0 x))
     (rail :∀ v ∈ timeInterval,∀ x, χ (radialTranslation r d v x) ∈ U)
     (hit : HasInessentialNeighborhood U (range (χ ∘ radialTranslation r d 1))) :
-   ∃ z : TowerStage m, SameBoundaryGerm z.surface.attachingBoundary.chart (t ∘ radialScaling r) ∧ z.interiorSupport ⊆ U := by
+   ∃ z : TowerStage m, SameBoundaryGerm z.surface.attachingBoundary.chart (t ∘ radialScaling r)
+     ∧ z.interiorSupport ⊆ U := by
 
- have g : Continuous (fun q : ℝ×unitCircle => radialTranslation r d q.1 q.2) := by unfold radialTranslation; fun_prop
+ have g : Continuous (fun q : ℝ×unitCircle => radialTranslation r d q.1 q.2)
+   := by unfold radialTranslation; fun_prop
  let v := χ ∘ radialTranslation r d 1
- have h : HomotopicOn (fun x : unitCircle => F (splitSphere.stereographic ((1/2 : ℝ) • x.val))) v univ U :=
+ have h : HomotopicOn (fun x : unitCircle => F (splitSphere.stereographic ((1/2
+   : ℝ) • x.val))) v univ U :=
   ⟨_, ⟨show ContinuousOn (χ ∘ fun q : ℝ×unitCircle => radialTranslation r d q.1 q.2) _
-         from fun q y => ((c _ y.1 q.2).continuousAt.comp (f := fun q : ℝ×unitCircle => radialTranslation r d q.1 q.2) g.continuousAt).continuousWithinAt,
+         from fun q y => ((c _ y.1 q.2).continuousAt.comp (f := fun q : ℝ×unitCircle =>
+           radialTranslation r d q.1 q.2) g.continuousAt).continuousWithinAt,
      fun q y => rail _ y.1 q.2, fun _ _ => (start _).symm, fun _ _ => rfl, by simp⟩⟩
- have b := TrivialBoundaryTransport.of_homotopic h (hit.trivial_boundary_transport ⟨continuousOn_univ.mp h.swap.cont, mem_range_self⟩)
+ have b := TrivialBoundaryTransport.of_homotopic h (hit.trivial_boundary_transport
+   ⟨continuousOn_univ.mp h.swap.cont, mem_range_self⟩)
 
  have P : FramedDisk (j ∘ Prod.map splitSphere.stereographic id) univ := by
     refine ⟨?_, by simp⟩
     rintro ⟨x, _⟩ ⟨_, rfl⟩
-    exact ((splitSphere.inverseGerms_stereographic _).localDiffeoAt.prodMap (LocalDiffeoAt.id (0 : ℂ))).join (s _).localDiffeoAt
- obtain ⟨y, w, l⟩ := exists_stage_from_complementary_disk (r := 1/2) (by norm_num) (by norm_num) p o u a b m
+    exact ((splitSphere.inverseGerms_stereographic _).localDiffeoAt.prodMap (LocalDiffeoAt.id (0
+      : ℂ))).join (s _).localDiffeoAt
+ obtain ⟨y, w, l⟩ := exists_stage_from_complementary_disk (r := 1/2) (by norm_num) (by norm_num)
+   p o u a b m
     (fun x _ => s x) P.nullFrameLoop
  exact ⟨_, w.trans k, l⟩
 
 namespace EmbeddedThickening
 lemma half_circle_mem_disk (x : unitCircle) :
-   (1/2 : ℝ) • x.val ∈ closedUnitDisk := mem_closedUnitDisk_iff.mpr (by rw[norm_smul, unitSphere.unit]; norm_num)
+   (1/2 : ℝ) • x.val ∈ closedUnitDisk := mem_closedUnitDisk_iff.mpr (by rw[norm_smul,
+     unitSphere.unit]; norm_num)
 
 lemma exists_towerStage_avoiding (m : StageType)
     (l : EmbeddedThickening F χ t r A L)
@@ -128,13 +139,17 @@ lemma exists_towerStage_avoiding (m : StageType)
     (g : J ⊆ O\M) (free : Disjoint J L)
     (pay : HasInessentialNeighborhood J (range (χ ∘ radialTranslation r d 1)))
     (c : DiffeoOn χ A)
-    (safe :∀ y ∈ timeInterval,∀ x, radialTranslation r d y x ∈ A ∧ χ (radialTranslation r d y x) ∈ O)
+    (safe :∀ y ∈ timeInterval,∀ x, radialTranslation r d y x ∈ A ∧
+      χ (radialTranslation r d y x) ∈ O)
     (wall :∀ z : complexTwoSpace, z ∈ A → z.1 ≠ 0 → 0<z.2.re → χ z ∉ M) :
-   ∃ z : TowerStage m, SameBoundaryGerm z.surface.attachingBoundary.chart (t ∘ radialScaling r) ∧ z.interiorSupport ⊆ O\M := by
+   ∃ z : TowerStage m, SameBoundaryGerm z.surface.attachingBoundary.chart (t ∘ radialScaling r)
+     ∧ z.interiorSupport ⊆ O\M := by
  let V := (O\M) \ (F '' complementaryDisk)
  have o : IsOpen V := u.sdiff
-    (isCompact_complementaryDisk.image_of_continuousOn (l.embeddingOn.cont.mono (subset_univ _))).isClosed
- have w : HasInessentialNeighborhood V (range (χ ∘ radialTranslation r d 1)) := pay.mono Subset.rfl (fun _ h => ⟨g h,
+    (isCompact_complementaryDisk.image_of_continuousOn (l.embeddingOn.cont.mono (subset_univ
+      _))).isClosed
+ have w : HasInessentialNeighborhood V (range (χ ∘ radialTranslation r d 1)) :=
+   pay.mono Subset.rfl (fun _ h => ⟨g h,
     by rintro ⟨_, _, rfl⟩; exact disjoint_left.mp free h (l.mapsTo (mem_univ _))⟩)
 
  have a (z : ℂ) (i : 1/2 ≤‖z‖) (b :‖z‖<1) : F (splitSphere.stereographic z) ∈ V := by
@@ -146,7 +161,8 @@ lemma exists_towerStage_avoiding (m : StageType)
     rintro ⟨q, h, e⟩
     rw[l.embeddingOn.injOn trivial trivial e] at h
     exact h (mem_image_of_mem _ (mem_ball_zero_iff.mpr b))
- have n (x : unitCircle) : F (splitSphere.stereographic ((1/2 : ℝ) • x.val)) = χ (radialTranslation r d 0 x) :=
+ have n (x : unitCircle) : F (splitSphere.stereographic ((1/2 : ℝ) • x.val))
+   = χ (radialTranslation r d 0 x) :=
     (l.agreesOnDisk _ (half_circle_mem_disk x)).trans (by simp [radialTranslation])
 
  have rail :∀ y ∈ timeInterval,∀ x, χ (radialTranslation r d y x) ∈ V := by
@@ -188,7 +204,8 @@ theorem kills_local_meridian
     ∀ᶠr in 𝓝[>] (0:ℝ),
       ∀ M ⊆ W, IsOpen (O\M) →
         (∀ z : ℂ, z ≠ 0 →‖z‖<r → χ (z, 0) ∉ M) →
-        ∃ z : TowerStage m, SameBoundaryGerm z.surface.attachingBoundary.chart (t ∘ radialScaling r) ∧ z.interiorSupport ⊆ O\M := by
+        ∃ z : TowerStage m, SameBoundaryGerm z.surface.attachingBoundary.chart (t ∘
+          radialScaling r) ∧ z.interiorSupport ⊆ O\M := by
  have o : (0 : complexTwoSpace) ∈ A ∧ χ 0 ∈ O := by simpa using p 0 zero_mem_timeInterval
  obtain ⟨L, b, y, g⟩ := exists_mem_nhds_isClosed_subset
     ((e.sdiff v.isClosed).mem_nhds ⟨o.2, h⟩)
@@ -199,7 +216,8 @@ theorem kills_local_meridian
    radialTranslation r d z.1 z.2 ∈ A ∧ χ (radialTranslation r d z.1 z.2) ∈ O := by
    apply (isCompact_Icc.prod isCompact_univ).eventually_uniform_on_compact
    rintro ⟨s, x⟩ ⟨t, _⟩
-   have i : radialTranslation 0 d s x ∈ A ∧ χ (radialTranslation 0 d s x) ∈ O := by simpa [radialTranslation, transversePoint] using p s t
+   have i : radialTranslation 0 d s x ∈ A ∧ χ (radialTranslation 0 d s x) ∈ O
+     := by simpa [radialTranslation, transversePoint] using p s t
    exact (show Continuous (fun z : ℝ×ℝ×unitCircle => radialTranslation z.1 d z.2.1 z.2.2) from by
      unfold radialTranslation; fun_prop).tendsto (0, s, x) |>.eventually <|
      Eventually.and (a.eventually_mem i.1)
@@ -209,10 +227,13 @@ theorem kills_local_meridian
    -- implicit binder
    apply isCompact_univ.eventually_uniform_on_compact
    intro x _
-   have i : radialTranslation 0 d 1 x = transversePoint d := by simp [radialTranslation, transversePoint]
-   exact ((c.smoothAt _ (show radialTranslation 0 d 1 x ∈ A by rw[i]; simpa using (p 1 one_mem_timeInterval).1)).continuousAt.comp
+   have i : radialTranslation 0 d 1 x = transversePoint d := by simp [radialTranslation,
+     transversePoint]
+   exact ((c.smoothAt _ (show radialTranslation 0 d 1 x ∈ A by rw[i]; simpa using (p 1
+     one_mem_timeInterval).1)).continuousAt.comp
      (f := fun z : ℝ×unitCircle => radialTranslation z.1 d 1 z.2)
-     (by unfold radialTranslation; fun_prop)).tendsto (show N ∈ 𝓝 (χ (radialTranslation 0 d 1 x)) from i.symm ▸ n)
+     (by unfold radialTranslation; fun_prop)).tendsto (show N ∈ 𝓝 (χ (radialTranslation 0 d 1
+       x)) from i.symm ▸ n)
 
  filter_upwards [self_mem_nhdsWithin, safe.filter_mono nhdsWithin_le_nhds,
      nw.filter_mono nhdsWithin_le_nhds, eventually_exists_embeddedThickening c (a.mem_nhds o.1) k b]
@@ -236,4 +257,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

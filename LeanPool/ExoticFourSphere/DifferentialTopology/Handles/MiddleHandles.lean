@@ -10,14 +10,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.SortHandles
 
 /-! Eliminating one-handles. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -29,7 +28,8 @@ variable {X A L M N : Type}
  [TopologicalSpace N] [SmoothRetract N] [CompactSpace N]
 
 def MiddleHandleDecomposition (p : Trace X A) :=
-  ∃ (M : CompactLevel) (l : Trace X M) (u : Trace M A), SurgeryBatch 2 l ∧ SurgeryBatch 3 u ∧ p = l •• u
+  ∃ (M : CompactLevel) (l : Trace X M) (u : Trace M A), SurgeryBatch 2 l ∧ SurgeryBatch 3 u ∧ p
+    = l •• u
 
 variable {r : UniformAttachingMaps Unit 4 1 L} {f : UniformAttachingMaps Unit 1 4 A} {d}
     {b : Trace L M} {u : Trace M N}
@@ -43,10 +43,12 @@ lemma cancel_leading_one_handle [Nonempty A]
     (q : SurgeryBatch 3 u) :
     MiddleHandleDecomposition (a.trace.withCylinder.reverse •• b •• u) := by
   obtain ⟨_, n, e, v⟩ := a.swap
-  obtain ⟨l, k, h⟩ := a.sourceAdmissible.exists_embedded_crossing_loop (n.keep_paths y c (by decide)) x
+  obtain ⟨l, k, h⟩ := a.sourceAdmissible.exists_embedded_crossing_loop (n.keep_paths y c (by
+    decide)) x
   obtain ⟨E, W, f, _, _, i, w, _, u, z, t, g⟩ := prescribe_attaching_loop k x m₁ m₂ p
   obtain ⟨_, _, s⟩ := CrossesBeltOnce.cancelingPair (g ▸ h)
-  exact ⟨W, _, _, (s.cancels (by decide) a i).absorb_into_batch u, z.mul q (p.preserves_dimension (by decide) x) (by decide),
+  exact ⟨W, _, _, (s.cancels (by decide) a i).absorb_into_batch u,
+    z.mul q (p.preserves_dimension (by decide) x) (by decide),
     by rw [t]; simp only [trace_assoc]⟩
 
 -- Short notation for complete middle connectivity.
@@ -71,7 +73,8 @@ lemma extract_middle_level {t : ℕ} {z : Trace M N}
       q
 
 lemma remove_one_handles
-    {L M : Type} [TopologicalSpace L] [SmoothRetract L] [CompactSpace L] [TopologicalSpace M] [SmoothRetract M] [CompactSpace M] [Nonempty L] [Nonempty M]
+    {L M : Type} [TopologicalSpace L] [SmoothRetract L] [CompactSpace L] [TopologicalSpace M]
+      [SmoothRetract M] [CompactSpace M] [Nonempty L] [Nonempty M]
     {I : Type} [Finite I]
     (c : SphereExtensionProperty X 1) (d : HasDimension X 4)
     {a : Trace X L} {b : Trace L M} {u : Trace M N}
@@ -101,16 +104,15 @@ end DifferentialTopology.Handles
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -159,7 +161,8 @@ lemma SortedTrace.middle_handle_decomposition
   obtain ⟨A, B, C, D, E, a, b, c, d, e, f, j, s, t, u, w, z, rfl⟩ := v.decompose_by_index
   have i := h 1 (by decide)
   have g := remove_zero_handles j s
-    ((t.extend le_rfl).mul ((u.extend (by decide)).mul ((w.extend (by decide)).mul (z.extend (by decide)))))
+    ((t.extend le_rfl).mul ((u.extend (by decide)).mul ((w.extend (by decide)).mul (z.extend (by
+      decide)))))
     i
   have l := i.rev
   simp only [reverse_mul, trace_assoc] at l
@@ -182,16 +185,20 @@ lemma MiddleHandleDecomposition.exists_middle_pair
     (a : MiddleHandleDecomposition p)
     (x : HasDimension X 4)
     (h : LowDegreeExtension p) :
-    ∃ (M : CompactLevel), HasDimension M 4 ∧ SphereExtensionProperty M 1 ∧ SphereExtensionProperty M 2 ∧
+    ∃ (M : CompactLevel), HasDimension M 4 ∧ SphereExtensionProperty M 1 ∧
+      SphereExtensionProperty M 2 ∧
       ∃ (I J : Type) (_ : Finite I) (_ : Finite J)
       (l : UniformAttachingMaps I 3 2 M) (r : UniformAttachingMaps J 3 2 M),
       ∃ f g, ∃ t : M → X, ∃ u : M → Y,
-      ∃ c : FramedSurgery l f t, ∃ d : FramedSurgery r g u, p = c.trace.withCylinder.reverse •• d.trace.withCylinder := by
+      ∃ c : FramedSurgery l f t, ∃ d : FramedSurgery r g u, p = c.trace.withCylinder.reverse ••
+        d.trace.withCylinder := by
   obtain ⟨M, l, r, L, R, rfl⟩ := a
   have y := L.preserves_dimension (by decide) x
   have q := L.rev (by decide)
-  have e := (h 1 (by decide)).extension_on_level (q.pushOff_of_index_lt (by decide)) (R.pushOff_of_index_lt (by decide))
-  have g := (h 2 (by decide)).extension_on_level (q.pushOff_of_index_lt (by decide)) (R.pushOff_of_index_lt (by decide))
+  have e := (h 1 (by decide)).extension_on_level (q.pushOff_of_index_lt (by decide))
+    (R.pushOff_of_index_lt (by decide))
+  have g := (h 2 (by decide)).extension_on_level (q.pushOff_of_index_lt (by decide))
+    (R.pushOff_of_index_lt (by decide))
   refine ⟨M, y, e, g,?_⟩
   obtain ⟨I, s, _, _, _, c, t⟩ := q
   obtain ⟨J, t', _, _, _, d, rfl⟩ := R
@@ -202,4 +209,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

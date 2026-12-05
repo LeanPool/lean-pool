@@ -9,14 +9,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.ChartCompatibleRetr
 
 /-! The topology and smooth retraction on a space obtained by gluing two charts. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -47,7 +46,8 @@ structure Valid (a : ChartDomain Y) : Prop where
 /-- Two-sided passage and separation, the former given as a one-sided condition. -/
 structure Overlap (a b : ChartDomain Y) : Prop where
   smoothTransition : ∀ x ∈ a.domain, ∀ y ∈ b.domain, a.parametrize x = b.parametrize y →
-    ∃ h : a.sourceSpace → b.sourceSpace, h x = y ∧ LocalDiffeoAt h x ∧ b.parametrize ∘ h =ᶠ[𝓝 x] a.parametrize
+    ∃ h : a.sourceSpace → b.sourceSpace, h x = y ∧ LocalDiffeoAt h x ∧
+      b.parametrize ∘ h =ᶠ[𝓝 x] a.parametrize
   separated : ∀ x ∈ a.domain, ∀ y ∈ b.domain,
     (∃ᶠ z in 𝓝 (x,y), a.parametrize z.1 = b.parametrize z.2) → a.parametrize x = b.parametrize y
 
@@ -57,18 +57,21 @@ lemma Overlap.swap {a b : ChartDomain Y} (p : Overlap a b) : Overlap b a := by
     obtain ⟨g, rfl, t, u⟩ := p.smoothTransition x q y r e.symm
     obtain ⟨h, w⟩ := t.inverseGerms
     refine ⟨h, w.leftInverse_apply, w.flip.localDiffeoAt,?_⟩
-    exact ((w.leftInverse_apply.symm ▸ u).comp_tendsto w.inverseSmoothAt.continuousAt.tendsto).symm.trans (w.rightInverseNear.fun_comp b.parametrize)
+    exact ((w.leftInverse_apply.symm ▸ u).comp_tendsto
+      w.inverseSmoothAt.continuousAt.tendsto).symm.trans (w.rightInverseNear.fun_comp b.parametrize)
   intro y r x q t
   exact (p.separated x q y r ((continuous_swap.tendsto (y, x)).frequently
     (t.mono fun _ e => e.symm))).symm
 
 lemma overlap_self (a : ChartDomain Y) (q : Valid a) : Overlap a a :=
-  ⟨fun _ u _ v e => ⟨id, q.injOn u v e, (InverseGerms.identity _).localDiffeoAt, EventuallyEq.rfl⟩, by
+  ⟨fun _ u _ v e => ⟨id, q.injOn u v e, (InverseGerms.identity _).localDiffeoAt,
+    EventuallyEq.rfl⟩, by
     intro x u y v t
     congr 1
     refine tendsto_nhds_unique_of_frequently_eq (continuous_fst.tendsto (x, y))
       (continuous_snd.tendsto (x, y)) ?_
-    exact ((t.and_eventually ((q.domainOpen.prod q.domainOpen).eventually_mem ⟨u, v⟩))).mono fun _ e =>
+    exact ((t.and_eventually ((q.domainOpen.prod q.domainOpen).eventually_mem ⟨u,
+      v⟩))).mono fun _ e =>
       q.injOn e.2.1 e.2.2 e.1⟩
 
 lemma overlap_disj {a b : ChartDomain Y} (o : IsOpen a.domain) (p : IsOpen b.domain)
@@ -191,4 +194,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

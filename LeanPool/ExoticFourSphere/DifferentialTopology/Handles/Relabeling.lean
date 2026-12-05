@@ -8,12 +8,15 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.AttachTrace
 public import LeanPool.ExoticFourSphere.DifferentialTopology.AmbientIsotopies
 
-namespace OAI
+/-!
+# Handles: Relabeling
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -53,8 +56,10 @@ lemma FramedSurgery.relabel {D : Type} [Finite D] {k' h' : D → ℕ}
     (p : handleBlocks k h ≃ₜ handleBlocks k' h')
     (i : attachingRegions k h ≃ₜ attachingRegions k' h')
     (j : attachingRegions h k ≃ₜ attachingRegions h' k')
-    (u : ∀ r, x (attachingMap f r) = attachingMap m (i r)) (v : ∀ r, y (attachingMap g r) = attachingMap n (j r))
-    (u' : ∀ r, p (attachingFaces k h r) = attachingFaces k' h' (i r)) (v' : ∀ r, p (beltFaces k h r) = beltFaces k' h' (j r))
+    (u : ∀ r, x (attachingMap f r) = attachingMap m (i r)) (v : ∀ r, y (attachingMap g r)
+      = attachingMap n (j r))
+    (u' : ∀ r, p (attachingFaces k h r) = attachingFaces k' h' (i r)) (v' : ∀ r,
+      p (beltFaces k h r) = beltFaces k' h' (j r))
     (e : ∀ z, z ∈ closedExterior f ↔ x z ∈ closedExterior m)
     (q : ∀ z ∈ closedExterior f, y (c z) = d (x z)) :
     b.trace = homeomorphTrace x.symm •• a.trace •• homeomorphTrace y := by
@@ -63,7 +68,8 @@ lemma FramedSurgery.relabel {D : Type} [Finite D] {k' h' : D → ℕ}
     refine b.isSurgeryTrace.iso x y p i j u v u' v' fun z w => ?_
     simp only [gluedOnExterior, ← e]
     exact and_congr_right (fun h => by rw [← q z h, y.injective.eq_iff])
-  rw [eq, trace_assoc, trace_assoc, homeomorphTrace_pair', one_right,← trace_assoc, homeomorphTrace_pair', one_left]
+  rw [eq, trace_assoc, trace_assoc, homeomorphTrace_pair', one_right,← trace_assoc,
+    homeomorphTrace_pair', one_left]
 
 omit [CompactSpace X] [CompactSpace Z] [Finite I] in
 lemma mem_closedExterior_iff {D : Type} [Finite D] {k' h' : D → ℕ} {m : AttachingMaps k' h' Z}
@@ -145,7 +151,8 @@ lemma cast_trace (m : IsDiffeomorphism ⇑e) (n : IsDiffeomorphism ⇑d) :
     (a.cast m n).trace = homeomorphTrace e.symm •• a.trace •• homeomorphTrace d :=
   a.relabel _ _ _ (.refl _) (.refl _) (.refl _)
     (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
-    (Handles.mem_closedExterior_iff a.sourceAdmissible (a.sourceAdmissible.cast m) e (.refl _) (fun _ => rfl) (by simp)) (by simp)
+    (Handles.mem_closedExterior_iff a.sourceAdmissible (a.sourceAdmissible.cast m) e (.refl _)
+      (fun _ => rfl) (by simp)) (by simp)
 
 end FramedSurgery
 end DifferentialTopology.Handles
@@ -154,4 +161,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinCorrectionDef
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerOrbits
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinPositive
 
-namespace OAI
-
 /-!
 # The universal alternation constraints and their naturality
 
@@ -19,7 +17,7 @@ space and changing the solder by a rotation transport solutions of the
 constraints, hence transport `adjust`.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Monopole.TwistedAlmostKahler.Correction
@@ -220,4 +218,4 @@ end Yamabe.Monopole.TwistedAlmostKahler.Correction
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,12 +8,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Elliptic.FirstOrderDef
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevSpace
 
-namespace OAI
-
 /-!
 The Sobolev realization of a first-order differential operator lowers the regularity order by
 one.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -36,7 +36,8 @@ def sobolevOperator (m : ℕ) (P : VectorBundle X V) (Q : VectorBundle X W) (D :
 
 theorem sobolevOperator_def (m : ℕ) (P : VectorBundle X V) (Q : VectorBundle X W)
     (D : (X → V) → X → W) :
-    sobolevOperator m P Q D = fderiv ℝ (fun u : P.SobolevSections (m+1) => Q.toSobolev m (D u.val)) 0 := by rfl
+    sobolevOperator m P Q D = fderiv ℝ (fun u : P.SobolevSections (m+1) =>
+      Q.toSobolev m (D u.val)) 0 := by rfl
 
 end Yamabe.Elliptic
 
@@ -44,4 +45,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

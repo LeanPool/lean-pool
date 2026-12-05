@@ -26,13 +26,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentFrame
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.MetricMeasure
 
-namespace OAI
-
 /-!
 # Curvature cost and sweeps on physical pockets
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -57,7 +55,8 @@ theorem coreModel_orient : coreFrame.orient = Orientation.rn 4 := by
   funext w
   change (Fredholm.LinearOrientation.cmap (.id ℝ E4)).symm _ = _
   rw [Fredholm.LinearOrientation.cmap_id]
-  exact (Fredholm.SignEquiv.refl (Fredholm.LinearOrientation E4)).symm_apply_apply (Fredholm.LinearOrientation.coordinateOrientation 4)
+  exact (Fredholm.SignEquiv.refl (Fredholm.LinearOrientation E4)).symm_apply_apply
+    (Fredholm.LinearOrientation.coordinateOrientation 4)
 
 theorem coreModel_solder : (1 : Bundle E4 SO4).SmoothSolder ⊤ coreFrame := by
   intro x
@@ -163,17 +162,19 @@ structure CoreEmbedding (coreModel : CoreModel) (R : ℝ) (hot : Prop) (o : Orie
   scale : Scale coreModel.radiusFactor coreModel.regularityConstant h M
   sa (w) : w ∈ tube coreModel.radiusFactor → SmoothAt ⊤ (j ∘ coreMap M) w
   pos (w) : w ∈ tube coreModel.radiusFactor →
-    (Fredholm.LinearOrientation.coordinateOrientation 4).Pos (o (j (coreMap M w))) (diff (j ∘ coreMap M) w)
+    (Fredholm.LinearOrientation.coordinateOrientation 4).Pos (o (j (coreMap M w))) (diff (j ∘
+      coreMap M) w)
   model (w) : w ∈ tube coreModel.radiusFactor →
     (coreModel.model i).MatchesAt b (j ∘ coreMap M) w
 
-variable {coreModel : CoreModel} {R h : ℝ} {hot : Prop} {o : Orientation X} {b : HybridGeometry X} {j : DiskBundle → X}
+variable {coreModel : CoreModel} {R h : ℝ} {hot : Prop} {o : Orientation X} {b
+  : HybridGeometry X} {j : DiskBundle → X}
 
 theorem run (good : coreModel.Regular) (p : RescaledCore coreModel R hot o b j h) :
     Nonempty (CoreEmbedding coreModel R hot o b j h) := by
   obtain ⟨hh, i, hi, ha, M, upper, lower, pr⟩ := p
   exact ⟨good, i, M, hi, ha,
-    ⟨good.radius.1, good.radius.2, good.constant, hh.1, hh.2, upper, lower⟩,
+    ⟨good.radius.1, good.radius.2, good.constValue, hh.1, hh.2, upper, lower⟩,
     fun w hw => (pr w hw).1, fun w hw => (pr w hw).2.1, fun w hw => (pr w hw).2.2⟩
 
 namespace CoreEmbedding
@@ -216,7 +217,8 @@ theorem speed {θ : Solder X E4} (hg : θ.metric = b.g) (hj : Smooth ⊤ j)
 open MeasureTheory
 
 theorem boundedHomotopies [CompactSpace X]
-    {q : ℝ → CurvatureProfiles} {L η : ℝ} (hb : SweepBounds q coreModel.radiusFactor coreModel.regularityConstant L η R)
+    {q : ℝ → CurvatureProfiles} {L η : ℝ} (hb : SweepBounds q coreModel.radiusFactor
+      coreModel.regularityConstant L η R)
     {μ : Measure X} [IsFiniteMeasure μ] {sd asd : X → ℝ}
     (hd : DensityBounds μ sd asd b.energyCutoff L R) (nn : ∀ x, 0 ≤ sd x + asd x)
     {θ : Solder X E4} (hg : θ.metric = b.g)
@@ -229,7 +231,8 @@ theorem boundedHomotopies [CompactSpace X]
     (r : DiskBundle → SO4) :
     BoundedHomotopies .old (coreModel.radiusFactor*h/2) (Solder.rotate r (θ.pull j))
       (fun x => sd (j x) + asd (j x)) η :=
-  s.scale.boundedHomotopies (fun _ hw => (s.saCore hw).smoothWithin) (s.speed hg hj r) (fun _ => nn _)
+  s.scale.boundedHomotopies (fun _ hw => (s.saCore hw).smoothWithin) (s.speed hg hj r) (fun _ =>
+    nn _)
     (hb.cost hd s.scale inj s.range s.f rfl
       (fun w hw => (s.sa w hw).continuousAt.continuousWithinAt) hcv s.vanishing_cutoff hq)
 
@@ -267,7 +270,8 @@ private theorem frame_open (hs : IsOpen s) :
   · intro x hx
     have he : (q.pullW f s).rotationConnection x = (q.pull f).rotationConnection x :=
       congrArg (fun d => q.rotationConnection (f x) ∘L d) (diffWithin_of_mem f (hs.mem_nhds hx))
-    exact (Bundle.gaugeWithin_congr_right he).trans (Bundle.gaugeWithin_of_mem_nhds (hs.mem_nhds hx))
+    exact (Bundle.gaugeWithin_congr_right he).trans (Bundle.gaugeWithin_of_mem_nhds (hs.mem_nhds
+      hx))
   · intro x hx; rfl
 
 omit [FiniteDimensional ℝ E] in
@@ -294,7 +298,8 @@ theorem match_cand (hs : IsOpen s) (hf : ∀ x ∈ s, SmoothAt ⊤ f x)
     ⟨hz _, congrFun hop _, hv _, rfl⟩
   have h := hB (f x)
   refine (hz'.pull (hf x hx) (hi x hx) h).act (h.pull (hf x hx))
-    (hq.prescription.eqv _ (mem_univ _)) (Bundle.regular_one _) (ha.smoothBundleMapAt (hs.mem_nhds hx)) hx ?_
+    (hq.prescription.eqv _ (mem_univ _)) (Bundle.regular_one _) (ha.smoothBundleMapAt
+      (hs.mem_nhds hx)) hx ?_
   rw [hw, show (1 : Bundle E4 SpinGaugeGroup).rotationBundle = 1 from Bundle.push_one _]
   exact hm.symm.trans (frame_open hs)
 
@@ -320,12 +325,15 @@ def micro (coreModel : CoreModel) (A T : ℝ) (i : ℝ) :=
 def microClass (coreModel : CoreModel) (A T L : ℝ) (i : ℝ) :=
   cand (max L 0) (micro coreModel A T i)
 
-theorem micro_budget {coreModel : CoreModel} (g : coreModel.Regular) (A T L : ℝ) {η : ℝ} (hη : 0 < η) :
-    ∀ᶠ R in atTop, SweepBounds (microClass coreModel A T L) coreModel.radiusFactor coreModel.regularityConstant L η R := by
+theorem micro_budget {coreModel : CoreModel} (g : coreModel.Regular) (A T L : ℝ) {η : ℝ} (hη : 0
+  < η) :
+    ∀ᶠ R in atTop, SweepBounds (microClass coreModel A T L) coreModel.radiusFactor
+      coreModel.regularityConstant L η R := by
   have hq : Equation.RegularFamily 1 (micro coreModel A T) :=
-    g.smooth.equation Bundle.regular_one coreModel_solder (coreModel_metric g) coreModel_orient A smooth_const
+    g.smooth.equation Bundle.regular_one coreModel_solder (coreModel_metric g) coreModel_orient
+      A smooth_const
   exact ScaleInvariantEstimate.budget (regular hq (fun _ _ => rfl) (le_max_right L 0))
-    g.radius.1 (one_pos.trans_le g.constant) L hη
+    g.radius.1 (one_pos.trans_le g.constValue) L hη
 
 namespace CoreEmbedding
 
@@ -335,7 +343,8 @@ variable {X : MeasuredManifold.{0} E4}
   {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X} {A C t T L ε : ℝ}
 
 theorem micro_associatedEquation (ht : hot → t = T) :
-    (coreModel.model s.i).AssociatedEquation (Orientation.rn 4) 1 (micro coreModel A T s.i) A t := by
+    (coreModel.model s.i).AssociatedEquation (Orientation.rn 4) 1 (micro coreModel A T s.i) A t
+      := by
   have he : micro coreModel A T s.i = (coreModel.model s.i).equation 1 coreFrame A t := by
     unfold micro
     by_cases hi : s.i = 0
@@ -343,7 +352,8 @@ theorem micro_associatedEquation (ht : hot → t = T) :
         HybridGeometry.equation_of_σ_zero (funext s.good.cutoff_zero)]
     · rw [ht (s.active hi).1]
   rw [he]
-  exact (s.good.smooth.good _).associatedEquation Bundle.regular_one coreModel_solder (coreModel_metric s.good _)
+  exact (s.good.smooth.good _).associatedEquation Bundle.regular_one coreModel_solder
+    (coreModel_metric s.good _)
     coreModel_orient A t
 
 theorem micro_candidate
@@ -358,7 +368,8 @@ theorem micro_candidate
     ((hv _).pull (s.saCore (hs hw))).smoothBundleMapWithin
   refine match_cand hU hf (fun w hw => (s.pos w (hs hw)).isInvertible)
     hk ?_ e.associatedEquation.good e.bundle e.config e.op (fun x => le_max_of_le_left (d.spin x))
-  refine (s.micro_associatedEquation ht).match_frame e.associatedEquation (s.good.smooth.good _) e.base
+  refine (s.micro_associatedEquation ht).match_frame e.associatedEquation (s.good.smooth.good _)
+    e.base
     Bundle.regular_one (e.bundle.push SpinGaugeGroup.rot) (uniqueDiffOnLeaves_of_isOpen hU)
     (fun w hw => (hf w hw).smoothWithin) ?_ ?_
   · intro w hw
@@ -417,7 +428,8 @@ private theorem densityBounds (e : Energy.EstimateHypotheses b o q B z A C t)
     d.sd_int.trans hε, d.asd.trans hε⟩
 
 theorem old_trail (g : coreModel.Regular) {δ : ℝ}
-    (hb : SweepBounds (microClass coreModel A T L) coreModel.radiusFactor coreModel.regularityConstant L δ R)
+    (hb : SweepBounds (microClass coreModel A T L) coreModel.radiusFactor
+      coreModel.regularityConstant L δ R)
     (hj : Smooth ⊤ j) (inj : Function.Injective j)
     {v : DiskBundle → SpinGaugeGroup} (hv : (B.pull j).SmoothBundleMap 1 ⊤ v)
     (e : Energy.EstimateHypotheses b o q B z A C t)
@@ -435,7 +447,8 @@ theorem old_trail (g : coreModel.Regular) {δ : ℝ}
   rw [hr]
   have hg : q.metric.SmoothMetric ⊤ := by rw [e.associatedEquation.metric]; exact e.base.g
   have := hg.isLocallyFiniteMeasure
-  exact s.boundedHomotopies hb (densityBounds e d hε) (fun _ => curv_nonneg ..) e.associatedEquation.metric
+  exact s.boundedHomotopies hb (densityBounds e d hε) (fun _ => curv_nonneg ..)
+    e.associatedEquation.metric
     hj inj (image_run s e.associatedEquation.metric) (s.micro_candidate e ht d hv) r
 
 end
@@ -444,4 +457,4 @@ end Yamabe.Localization.Holonomy.CoreEstimates
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -11,14 +11,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Gauge.AffineAction
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.ActionDifferential
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.SmoothGroups
 
-namespace OAI
-
 /-!
 # Restriction of actions
 
 Descend an action on fixed configurations to the quotient group.
 Pass along the hypotheses on the action needed for Fredholm theory.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -63,7 +63,7 @@ private theorem desc {X : Type} [TopologicalSpace X] [Space X]
 
 private theorem rep_mk (f : G → E →L[ℝ] E) (hf : Smooth ⊤ f)
     (hone : ∀ x, f 1 x = x)
-    (hmul : ∀ g g' x, f (g*g') x = f g (f g' x)) :
+    (hmul : ∀ g g' x, f (g * g') x = f g (f g' x)) :
     ∃ ρ : SmoothRepresentation G E, ∀ g x, ρ.lin g x = f g x := by
   let e : G → E ≃L[ℝ] E := fun g =>
     .equivOfInverse (f g) (f g⁻¹)
@@ -95,7 +95,8 @@ theorem exists_repLift (d : CircleQuotient c) (ρ : SmoothRepresentation G E)
   have hu : Function.Involutive u := involutive_lin ρ j hj
   let C : (E →L[ℝ] E) → Fixed u →L[ℝ] Fixed u :=
     fun L => proj u ∘L L ∘L (Fixed u).subtypeL
-  have sC : Smooth ⊤ C := smooth_iff.mpr (contDiff_const.clm_comp (contDiff_id.clm_comp contDiff_const))
+  have sC : Smooth ⊤ C := smooth_iff.mpr (contDiff_const.clm_comp (contDiff_id.clm_comp
+    contDiff_const))
   let F : G → Fixed u →L[ℝ] Fixed u := fun g => C (ρ.lin g)
   have descends (g z) : F (g * c z) = F g := by
     refine ContinuousLinearMap.ext fun x => ?_
@@ -150,7 +151,8 @@ theorem exists_actLift (d : CircleQuotient c) (a : AffineAction G E)
 
 /-! ## CompactDerivative actions -/
 
-variable {d : CircleQuotient c} {ρ : SmoothRepresentation G E} {ρ' : SmoothRepresentation d.H (Fixed u)}
+variable {d : CircleQuotient c} {ρ : SmoothRepresentation G E} {ρ'
+  : SmoothRepresentation d.H (Fixed u)}
   {a : AffineAction G E} {a' : AffineAction d.H (Fixed u)}
 
 omit [LieGroup K] in
@@ -323,4 +325,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

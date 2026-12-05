@@ -11,14 +11,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.ExteriorDis
 
 /-! Collapsing the complement of a normal disk to measure an intersection class. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -48,11 +47,14 @@ lemma AdmissibleAttachingMaps.exists_normalCollapse
     ∃ d, NormalCollapse l i d := by
  have : Nonempty twoSphere := ⟨north⟩
  let p := splitLastAxis 2
- obtain ⟨(g : M → twoSphere×euclidean 2), v⟩ := (a.closedAttachingDomain_diffeoOn i).embeddingOn.exists_leftInverseGerms (compact_closedAttachingDomain 3 2)
+ obtain ⟨(g : M → twoSphere×euclidean 2), v⟩ := (a.closedAttachingDomain_diffeoOn
+   i).embeddingOn.exists_leftInverseGerms (compact_closedAttachingDomain 3 2)
  let t : M → twoSphere := p.stereographic ∘ Prod.snd ∘ g
  have b (x : twoSphere) : InverseGerms (l i) g (x, 0) :=
-   (v _ (by simp [closedAttachingDomain])).inverseGerms_of_dim_eq (a.localDiffeoAt i _ (by simp)).same
- obtain ⟨d, c, m, h⟩ := isolate_preimages (isCompact_range (a.core_embeddingOn i|>.cont|>continuousOn_univ.mp))
+   (v _ (by simp [closedAttachingDomain])).inverseGerms_of_dim_eq (a.localDiffeoAt i _ (by
+     simp)).same
+ obtain ⟨d, c, m, h⟩ := isolate_preimages (isCompact_range (a.core_embeddingOn
+   i|>.cont|>continuousOn_univ.mp))
     (f := t) <| eventually_nhdsSet_iff_forall.mpr (by
        rintro _ ⟨x, rfl⟩
        filter_upwards [(b x).inverseSmoothAt.eventually, (b x).rightInverseNear] with z u w
@@ -102,7 +104,8 @@ lemma AdmissibleAttachingMaps.dual_sphere_degree
       ∀ j d, NormalCollapse l j d → degreeHom d (sphereClass p) = if j = i then 1 else 0 := by
  let r (v : euclidean 2) := l i (north, v)
  have c : ContinuousOn r (closedBall 0 1) :=
-    (a.closedAttachingDomain_diffeoOn i).cont.comp (continuous_const.prodMk continuous_id).continuousOn
+    (a.closedAttachingDomain_diffeoOn i).cont.comp (continuous_const.prodMk
+      continuous_id).continuousOn
      (fun _ h => mem_closedBall_zero_iff.mp h)
  obtain ⟨p, t, z, m⟩ := close_disk_in_exterior w c (fun x =>
     (a.mem_openExterior_iff (z := (north, x.val)) x.unit.le).mpr (unitSphere.ne x))
@@ -126,7 +129,8 @@ lemma AdmissibleAttachingMaps.dual_sphere_degree
  split
  next v =>
    obtain rfl := v
-   have u := ((continuousAt_const (y := north)).prodMk (@continuousAt_id (euclidean 2) _ 0)).eventually
+   have u := ((continuousAt_const (y := north)).prodMk (@continuousAt_id (euclidean 2) _
+     0)).eventually
         (b.normalForm north)
    have e : d ∘ p =ᶠ[𝓝 north] id := by
      have r := ((splitLastAxis 2).inverseGerms_stereographic 0).localDiffeoAt.image_mem_nhds
@@ -138,7 +142,8 @@ lemma AdmissibleAttachingMaps.dual_sphere_degree
      exact t.1
    rw [degree_of_unique_preimage (x := north) (b.continuous.comp t)
      (fun z => ⟨fun h => (n z h).2, fun h => h.symm ▸ e.eq_of_nhds⟩)
-     ((LocalDiffeoAt.id _).congrNear e), localSign, orientationSign_congrNear _ _ e, orientationSign_id]
+     ((LocalDiffeoAt.id _).congrNear e), localSign, orientationSign_congrNear _ _ e,
+       orientationSign_id]
    rfl
  next v => exact degree_eq_zero_of_omitted_point (b.continuous.comp t) (fun x h => v (n x h).1)
 
@@ -151,23 +156,29 @@ omit [CompactSpace M] [Finite I] in
 lemma NormalCollapse.submersion_at_core (b : NormalCollapse l i d)
     (a : AdmissibleAttachingMaps l) (x : twoSphere) :
     SmoothAt d (l i (x, 0)) ∧ SurjectiveDifferential d (l i (x, 0)) := by
- have v := (((SmoothAt.snd (x, (0 : euclidean 2))).thenComp ((splitLastAxis 2).smoothAt_stereographic _)).congrOfEqOnNhd
+ have v := (((SmoothAt.snd (x, (0 : euclidean 2))).thenComp ((splitLastAxis
+   2).smoothAt_stereographic _)).congrOfEqOnNhd
    (b.normalForm x)).descend_localDiffeoAt (a.localDiffeoAt i _ (by simp))
  let f (z : euclidean 2) := l i (x, z)
  have e := (b.normalForm x).comp_tendsto (g := fun v => (x, v))
      (continuousAt_const.prodMk (continuousAt_id (x := (0 : euclidean 2))))
  have k : SmoothAt f 0 := (a.localDiffeoAt i (x, 0) (by simp)).smoothAt.comp (by fun_prop)
- have p : LocalDiffeoAt (d ∘ f) 0 := ((splitLastAxis 2).inverseGerms_stereographic 0).localDiffeoAt.congrNear e
+ have p : LocalDiffeoAt (d ∘ f) 0 := ((splitLastAxis 2).inverseGerms_stereographic
+   0).localDiffeoAt.congrNear e
  exact ⟨v, p.surjectiveDifferential.rev k v⟩
 
 omit [CompactSpace M] [Finite I] in
 lemma NormalCollapse.localDiffeoAt (b : NormalCollapse l i d) (a : AdmissibleAttachingMaps l)
-  {p : twoSphere → M} {x y : twoSphere} (e : TransverseAt p (DifferentialTopology.Handles.coreSphere l i) x y) :
+  {p : twoSphere → M} {x y : twoSphere} (e : TransverseAt p
+    (DifferentialTopology.Handles.coreSphere l i) x y) :
     LocalDiffeoAt (d ∘ p) x := by
- obtain ⟨v, u⟩ : SmoothAt d (p x) ∧ SurjectiveDifferential d (p x) := by rw [e.sameImage]; exact b.submersion_at_core a y
- have h := e.surjective_normal_projection v u (Eventually.of_forall fun z => (b.core_maps_to_north _).trans (b.core_maps_to_north _).symm)
+ obtain ⟨v, u⟩ : SmoothAt d (p x) ∧ SurjectiveDifferential d (p x)
+   := by rw [e.sameImage]; exact b.submersion_at_core a y
+ have h := e.surjective_normal_projection v u (Eventually.of_forall fun z =>
+   (b.core_maps_to_north _).trans (b.core_maps_to_north _).symm)
  have j := e.smoothLeft.thenComp v
- have t : localDim x = localDim ((d ∘ p) x) := by rw [height_euclideanSphere 3 x, height_euclideanSphere 3 _]
+ have t : localDim x = localDim ((d ∘ p) x) := by rw [height_euclideanSphere 3 x,
+   height_euclideanSphere 3 _]
  exact ⟨⟨j, (injective_iff_surjective_of_dim_eq j t).mpr h⟩, h⟩
 
 end DifferentialTopology.Handles
@@ -176,4 +187,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

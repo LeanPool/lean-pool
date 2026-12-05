@@ -9,14 +9,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Orientations
 
 /-! Orientation of an immersion induced by a framing of its normal directions. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -49,7 +48,9 @@ lemma local_frame (x : X) (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
     ∃A:X→E→L[ℝ] Ambient X,∃L:X→Ambient X→L[ℝ] E,
      ContinuousAt A x∧ContinuousAt L x∧∀ᶠy in 𝓝 x, TangentFrame y (A y) (L y):=by
  obtain ⟨f, _, t⟩ := has_chart x E d
- exact ⟨inverseDifferential f, differential f, t.localDiffeoAt.smoothAt_inverseDifferential.continuousAt, t.smoothAt.differential_smooth.continuousAt, t.localDiffeoAt.near.mono fun _ m => m.coordinate⟩
+ exact ⟨inverseDifferential f, differential f,
+   t.localDiffeoAt.smoothAt_inverseDifferential.continuousAt,
+   t.smoothAt.differential_smooth.continuousAt, t.localDiffeoAt.near.mono fun _ m => m.coordinate⟩
 
 end
 
@@ -76,18 +77,22 @@ def Orientation.inducedOrientation (b : Orientation Y (E×G)) (z : G)
       change ContinuousAt (fun u=>(ContinuousLinearMap.prodMapL ℝ _ _ _ _) (A u,(1:G→L[ℝ]G))) _
       fun_prop
    have k := (a x).smoothAt.continuousAt.tendsto.comp n
-   have e := ((a x).smoothAt.differential_smooth.continuousAt.comp (f := fun u => (u, z)) n).tendsto.clm_comp v.tendsto
-   exact ⟨A, L, c, d, w.and <| b.orientation ((w.self_of_nhds.sep (tangentFrame_id z)).forward (a x))
+   have e := ((a x).smoothAt.differential_smooth.continuousAt.comp (f := fun u => (u,
+     z)) n).tendsto.clm_comp v.tendsto
+   exact ⟨A, L, c, d, w.and <| b.orientation ((w.self_of_nhds.sep (tangentFrame_id z)).forward
+     (a x))
      k e (l:=fun u:X=>(L u).prodMap 1 ∘L inverseDifferential f (u,z))
      (w.mono fun _ i => (i.sep (tangentFrame_id z)).forward (a _))⟩
 
 variable {z : G}
     {x:X}{A:E→L[ℝ] Ambient X}{L:Ambient X→L[ℝ] E}
 
-lemma orientationSign_inducedOrientation (b : Orientation Y (E×G)) (a :∀ x, LocalDiffeoAt f (x, z)) :
+lemma orientationSign_inducedOrientation (b : Orientation Y (E×G)) (a :∀ x, LocalDiffeoAt f (x,
+  z)) :
     orientationSign ((b.inducedOrientation z a).prod (.std G)) b f (x, z) = 1 := by
  obtain ⟨V, W, d⟩ := (b.inducedOrientation z a).exists_frame x
- rw[orientationSign_eq _ _ (a _) (d.sep (tangentFrame_id z)), Orientation.sign_prod _ _ d (tangentFrame_id z),
+ rw[orientationSign_eq _ _ (a _) (d.sep (tangentFrame_id z)), Orientation.sign_prod _ _ d
+   (tangentFrame_id z),
     show (Orientation.std G).frameSign z 1 = 1 from detSign_one G, mul_one]
  exact Int.units_mul_self _
 
@@ -97,7 +102,8 @@ lemma iso_iso (p:E≃L[ℝ] F) : (p:E→L[ℝ] F).IsInvertible:=
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 lemma inv_iso (p:E ≃L[ℝ] F) : (p:E→L[ℝ] F).inverse=(p.symm:F→L[ℝ] E) :=
- ContinuousLinearMap.ext fun _ => (iso_iso _).injective (((iso_iso _).self_apply_inverse _).trans (p.apply_symm_apply _).symm)
+ ContinuousLinearMap.ext fun _ => (iso_iso _).injective (((iso_iso _).self_apply_inverse
+   _).trans (p.apply_symm_apply _).symm)
 
 def Orientation.iso (p:F ≃L[ℝ] E): Orientation F E:=
  (Orientation.std F |>.rebase (iso_iso p.symm))
@@ -111,7 +117,8 @@ lemma Orientation.read_iso (p:F ≃L[ℝ] E) (x:F)(A:E→L[ℝ] F):
 
 lemma orientationSign_iso {x:F}{f:F→F} (p:F ≃L[ℝ] E) (a:LocalDiffeoAt f x):
     orientationSign (.iso p) (.iso p) f x = detSign (differential f x) := by
- rw [orientationSign_eq _ _ a ((tangentFrame_id x).rebase (iso_iso p.symm)), Orientation.read_iso, Orientation.read_iso,
+ rw [orientationSign_eq _ _ a ((tangentFrame_id x).rebase (iso_iso p.symm)),
+   Orientation.read_iso, Orientation.read_iso,
     detSign_comm (iso_iso p), detSign_comm (iso_iso p)]
  have i: ((1:F→L[ℝ] F) ∘L (p.symm:E→L[ℝ] F)) ∘L (p:F→L[ℝ] E) =1:=
     ContinuousLinearMap.ext fun _ => p.symm_apply_apply _
@@ -123,4 +130,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -15,18 +15,17 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentFrame
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.Space
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusBasic
 
-namespace OAI
-
 /-!
 The toy geometry on a pocket. Flat metric in physical coordinates,
 fixed twisted almost Kähler frame and potential, varying activation parameter. In the raw
 chart we see exactly this model after scaling.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Surgery.Drilling.CoreGeometry.LocalModel
-open Yamabe.Manifolds Yamabe.TorusCap Yamabe.Localization Yamabe.Localization.Holonomy Yamabe.Monopole
+open Yamabe.Manifolds Yamabe.TorusCap Yamabe.Localization Yamabe.Localization.Holonomy
+  Yamabe.Monopole
 open Filter Topology Set
 open scoped Yamabe.NormedInstances
 
@@ -68,7 +67,8 @@ def coreRadius (R : ℝ) : ℝ := Real.exp (-R) / 40
 /-- Convert physical coordinates into the raw chart. This simple scaling
 is the effect of composing the pocket chart with a local resolution. -/
 def lift (R : ℝ) (x : E4) : ℂ × UnitAddCircle × UnitAddCircle :=
-  (coreRadius R • (channels x).1, ((x 1 / coreRadius R : ℝ) : UnitAddCircle), ((x 3 / coreRadius R : ℝ) : UnitAddCircle))
+  (coreRadius R • (channels x).1, ((x 1 / coreRadius R : ℝ) : UnitAddCircle),
+    ((x 3 / coreRadius R : ℝ) : UnitAddCircle))
 
 end
 
@@ -86,14 +86,16 @@ private theorem curvature (x : E4) :
   rw [deriv]
   ext v
   rw [ContinuousAlternatingMap.alternatizeUncurryFin_apply, Fin.sum_univ_two,
-    TwistedAlmostKahler.omega, ContinuousAlternatingMap.add_apply, Alternating.scalarWedge_one_one, Alternating.scalarWedge_one_one]
+    TwistedAlmostKahler.omega, ContinuousAlternatingMap.add_apply,
+      Alternating.scalarWedge_one_one, Alternating.scalarWedge_one_one]
   simp only [Fin.val_zero, pow_zero, one_smul, Fin.val_one, pow_one, neg_smul]
   change v 0 0 * v 1 1 + v 0 2 * v 1 3 + -(v 1 0 * v 0 1 + v 1 2 * v 0 3) =
     (v 0 0 * v 1 1 - v 1 0 * v 0 1) + (v 0 2 * v 1 3 - v 1 2 * v 0 3)
   ring
 
 public theorem modelPresents (P : CornerProfile) (x : E4) :
-    TwistedAlmostKahler.Presents (Orientation.rn 4) (fun _ => Gram.std E4) (modelAK P) e potential x := by
+    TwistedAlmostKahler.Presents (Orientation.rn 4) (fun _ => Gram.std E4) (modelAK P) e
+      potential x := by
   refine ⟨?_,?_,?_,?_⟩
   · rw [tangentBundle_self]
     show SmoothAt ⊤ e x
@@ -112,7 +114,8 @@ public theorem modelPresents (P : CornerProfile) (x : E4) :
     rw [Fredholm.LinearOrientation.cmap_id]
     exact (Fredholm.SignEquiv.eq_symm_apply _).mpr rfl
 
-private theorem regularFamily_model (P : CornerProfile) : HybridGeometry.RegularFamily (Orientation.rn 4)
+private theorem regularFamily_model (P : CornerProfile) : HybridGeometry.RegularFamily
+  (Orientation.rn 4)
     (model P) := by
   intro i x
   refine ⟨?_,?_, fun _ => ((modelPresents P x).const i).valid⟩
@@ -150,7 +153,8 @@ public theorem lift_smooth (R : ℝ) : Smooth ⊤ (lift R) := by
   exact fst.prodMk ((ang 1).prodMk (ang 3))
 
 private theorem diff_lift (R : ℝ) (x v : E4) :
-    diff (lift R) x v = (coreRadius R • (channels v).1, v 1 / coreRadius R, v 3 / coreRadius R) := by
+    diff (lift R) x v = (coreRadius R • (channels v).1, v 1 / coreRadius R, v 3 / coreRadius R)
+      := by
   let L := coreRadius R • (ContinuousLinearMap.fst ℝ ℂ (ℝ × ℝ) ∘L channels.toContinuousLinearMap)
   let A (i : Fin 4) := (E4.proj i).smulRight (coreRadius R)⁻¹
   let a (i : Fin 4) := (fun t : ℝ => (t : UnitAddCircle)) ∘ (A i)
@@ -196,7 +200,8 @@ private theorem alpha (R : ℝ) (x : E4) :
   change CornerProfile.alpha (lift R x) (fun i => diff (lift R) x (v i)) = _
   rw [CornerProfile.alpha_apply, diff_lift, potential_apply]
   simp only [lift, Complex.smul_re, Complex.smul_im]
-  change coreRadius R * x 0 * (v 0 1 / coreRadius R) + coreRadius R * x 2 * (v 0 3 / coreRadius R) = _
+  change coreRadius R * x 0 * (v 0 1 / coreRadius R) + coreRadius R * x 2
+    * (v 0 3 / coreRadius R) = _
   field_simp
 
 private theorem wedge (P : CornerProfile) (R : ℝ) (hx : x ∈ tube 1) :
@@ -226,7 +231,8 @@ private theorem weight (P : CornerProfile) (R : ℝ) (x : E4) :
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] in
 public theorem liftAK
-    {P : CornerProfile} {raw : ℂ × UnitAddCircle × UnitAddCircle → X} {o : Orientation X} {b : HybridGeometry X}
+    {P : CornerProfile} {raw : ℂ × UnitAddCircle × UnitAddCircle → X} {o : Orientation X} {b
+      : HybridGeometry X}
     (h : P.LocalModel δ R raw o b)
     (hk : coreRadius R ≤ δ) (hx : x ∈ tube 1) (sm : SmoothAt ⊤ raw (lift R x)) :
     TwistedAlmostKahler.mpull (raw ∘ lift R) b.kahlerData x = modelAK P x := by
@@ -239,11 +245,13 @@ public theorem liftAK
     (nh.mono (fun _ hx => (wedge P R hx).symm))
     (Eventually.of_forall (fun y => (alpha R y).symm))
   refine hp'.now.data.trans ?_
-  let q := fun y => (TwistedAlmostKahler.mpull (lift R) (TwistedAlmostKahler.mpull raw b.kahlerData) y).q
+  let q := fun y => (TwistedAlmostKahler.mpull (lift R) (TwistedAlmostKahler.mpull raw
+    b.kahlerData) y).q
   have hq : q =ᶠ[𝓝 x] mass P := by
     filter_upwards [nh] with y hy
     exact (h.weight _ (lift_mem hk hy)).trans (weight P R y)
-  change TwistedAlmostKahler.ofPresentation e potential q x = TwistedAlmostKahler.ofPresentation e potential (mass P) x
+  change TwistedAlmostKahler.ofPresentation e potential q x = TwistedAlmostKahler.ofPresentation
+    e potential (mass P) x
   unfold TwistedAlmostKahler.ofPresentation TwistedAlmostKahler.weighted TwistedAlmostKahler.logDiff
   rw [diff_congr hq, hq.eq_of_nhds]
 
@@ -252,4 +260,4 @@ end Lift
 end
 end Yamabe.Surgery.Drilling.CoreGeometry.LocalModel
 
-end OAI
+end ExoticFourSphere

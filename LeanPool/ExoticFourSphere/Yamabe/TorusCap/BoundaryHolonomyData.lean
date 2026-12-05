@@ -9,11 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryHolonomyLoop
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusCharts
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.HolonomyDef
 
-namespace OAI
-
 /-! # Slice holonomy conditions -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.TorusCap
@@ -42,4 +40,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

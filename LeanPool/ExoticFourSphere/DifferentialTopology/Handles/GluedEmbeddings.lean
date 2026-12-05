@@ -7,21 +7,21 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.ResizeTrace
 
-namespace OAI
+/-! A descent criterion for an open smooth embedding from two pieces. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! A descent criterion for an open smooth embedding from two pieces. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
 variable {X Y Z W : Type}
- [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y] [TopologicalSpace Z] [SmoothRetract Z] [TopologicalSpace W] [SmoothRetract W]
+ [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y] [TopologicalSpace
+   Z] [SmoothRetract Z] [TopologicalSpace W] [SmoothRetract W]
 
 variable {U : Set X} {V : Set Y}
     {a : X → Z} {b : Y → Z}
@@ -49,8 +49,10 @@ lemma glue_open_embeddings [Nonempty W]
   have hy : EqOn (k ∘ b) q V := fun y g => l _ y g rfl
   refine ⟨k, ⟨?_,?_⟩, hx, hy⟩
   · rintro _ (⟨x, g, rfl⟩ | ⟨y, g, rfl⟩)
-    · exact ((e.localDiffeoAt _ g).congrNear (hx.eventuallyEq_of_mem (uo.mem_nhds g))).descend_localDiffeoAt (c.localDiffeoAt _ g)
-    · exact ((f.localDiffeoAt _ g).congrNear (hy.eventuallyEq_of_mem (vo.mem_nhds g))).descend_localDiffeoAt (d.localDiffeoAt _ g)
+    · exact ((e.localDiffeoAt _ g).congrNear (hx.eventuallyEq_of_mem (uo.mem_nhds
+      g))).descend_localDiffeoAt (c.localDiffeoAt _ g)
+    · exact ((f.localDiffeoAt _ g).congrNear (hy.eventuallyEq_of_mem (vo.mem_nhds
+      g))).descend_localDiffeoAt (d.localDiffeoAt _ g)
   · rintro _ (⟨x, g, rfl⟩ | ⟨x, g, rfl⟩) _ (⟨y, t, rfl⟩ | ⟨y, t, rfl⟩) z
     · exact congr_arg a (e.injOn g t ((hx g).symm.trans (z.trans (hx t))))
     · exact (m _ g _ t).mpr ((hx g).symm.trans (z.trans (hy t)))
@@ -79,4 +81,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

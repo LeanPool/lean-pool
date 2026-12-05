@@ -18,8 +18,7 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.SpinFrame
 
 noncomputable section
 
-set_option autoImplicit false
-namespace OAI.Yamabe
+namespace ExoticFourSphere.Yamabe
 
 open Manifolds TorusCap Monopole
 
@@ -27,12 +26,22 @@ open Manifolds TorusCap Monopole
 exterior bundle and the standard cap bundle. The clamp functional bounds
 solutions of the exterior boundary problem along the branch. -/
 structure CountTransfer extends PairedFillings where
+  /-- Exterior bundle of `CountTransfer`, of type `FramedBundle exterior Tor3 SO4`. -/
   exteriorBundle : FramedBundle exterior Tor3 SO4
+  /-- Rotation bundle in the form `∀ p, FramedBundle (filling p) Tor3 SO4`. -/
   rotationBundle : ∀ p, FramedBundle (filling p) Tor3 SO4
+  /-- Exterior gauge in the form `∀ _p : Slope, exterior → SO4`. -/
   exteriorGauge : ∀ _p : Slope, exterior → SO4
+  /-- Cap gauge in the form `∀ _p : Slope, DiskBundle → SO4`. -/
   capGauge : ∀ _p : Slope, DiskBundle → SO4
+  /-- Exterior equation of `CountTransfer`, of type `Equation exterior`. -/
   exteriorEquation : Equation exterior
+  /-- Equation in the form `∀ p, Equation (filling p)`. -/
   equation : ∀ p, Equation (filling p)
+  /--
+  Clamp of `CountTransfer`, of type
+  `Bundle exterior SpinGaugeGroup → Configuration exterior → ℝ`.
+  -/
   clamp : Bundle exterior SpinGaugeGroup → Configuration exterior → ℝ
 
 /-- Rotation bundle gluing data. -/
@@ -43,12 +52,22 @@ abbrev CountTransfer.rotationGluing (s : CountTransfer) (p : Slope) :
 
 /-- Data of a CountTransfer over given PairedFillings. -/
 structure CountTransfer.BundleData (a : PairedFillings) where
+  /-- Exterior bundle of `BundleData`, of type `FramedBundle a.exterior Tor3 SO4`. -/
   exteriorBundle : FramedBundle a.exterior Tor3 SO4
+  /-- Rotation bundle in the form `∀ p, FramedBundle (a.filling p) Tor3 SO4`. -/
   rotationBundle : ∀ p, FramedBundle (a.filling p) Tor3 SO4
+  /-- Exterior gauge in the form `∀ _p : Slope, a.exterior → SO4`. -/
   exteriorGauge : ∀ _p : Slope, a.exterior → SO4
+  /-- Cap gauge in the form `∀ _p : Slope, DiskBundle → SO4`. -/
   capGauge : ∀ _p : Slope, DiskBundle → SO4
+  /-- Exterior equation of `BundleData`, of type `Equation a.exterior`. -/
   exteriorEquation : Equation a.exterior
+  /-- Equation in the form `∀ p, Equation (a.filling p)`. -/
   equation : ∀ p, Equation (a.filling p)
+  /--
+  Clamp of `BundleData`, of type
+  `Bundle a.exterior SpinGaugeGroup → Configuration a.exterior → ℝ`.
+  -/
   clamp : Bundle a.exterior SpinGaugeGroup → Configuration a.exterior → ℝ
 
 /-- Assemble the CountTransfer over given PairedFillings. -/
@@ -57,4 +76,4 @@ abbrev CountTransfer.BundleData.countTransfer {a : PairedFillings}
   ⟨a, f.exteriorBundle, f.rotationBundle, f.exteriorGauge, f.capGauge,
     f.exteriorEquation, f.equation, f.clamp⟩
 
-end OAI.Yamabe
+end ExoticFourSphere.Yamabe

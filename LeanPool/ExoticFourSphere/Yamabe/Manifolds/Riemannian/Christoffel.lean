@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.SmoothMetric
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Connection
 
-namespace OAI
-
 /-!
 # Levi-Civita connection and scalar curvature
 
@@ -20,6 +18,8 @@ without choosing an auxiliary smooth connection.
 Sign: R(u,v) = [∇_u,∇_v] - ∇_[u,v], scalar is
 ∑ᵢⱼ g(R(eᵢ,eⱼ) eⱼ, eᵢ) in an orthonormal basis.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -59,6 +59,7 @@ def christoffel (g : Gram E) (h : E →L[ℝ] Gram E) : E →L[ℝ] E →L[ℝ] 
 def leviCivitaWithin (g : Riemannian X) (s : Set X) : VectorConnection X E :=
   fun x => christoffel (g x) ((tangentBundle X).gram.covariantDerivativeWithin 0 g s x)
 
+/-- Abbreviation for `g.leviCivitaWithin univ`. -/
 abbrev leviCivita (g : Riemannian X) := g.leviCivitaWithin univ
 
 variable [FiniteDimensional ℝ E]
@@ -66,9 +67,11 @@ variable [FiniteDimensional ℝ E]
 /-- Riemann curvature tensor. -/
 @[irreducible]
 def curvatureWithin (g : Riemannian X) (s : Set X) (x : X) : E →L[ℝ] E →L[ℝ] E →L[ℝ] E :=
-  let R : Alternating E (E →L[ℝ] E) 2 := (tangentBundle X).curvatureWithin (g.leviCivitaWithin s) s x
+  let R : Alternating E (E →L[ℝ] E) 2 := (tangentBundle X).curvatureWithin (g.leviCivitaWithin
+    s) s x
   Alternating.equiv1.symm.toContinuousLinearEquiv.toContinuousLinearMap ∘L R.curryLeft
 
+/-- Abbreviation for `g.curvatureWithin univ`. -/
 abbrev curvature (g : Riemannian X) := g.curvatureWithin univ
 
 /-- Ricci curvature (our argument order: `Ric(u,v) = ∑ᵢ g(R(u,eᵢ)eᵢ,v)`). -/
@@ -76,12 +79,14 @@ abbrev curvature (g : Riemannian X) := g.curvatureWithin univ
 def ricciWithin (g : Riemannian X) (s : Set X) (x : X) : Gram E :=
   g x ∘L (g x).trace ∘L g.curvatureWithin s x
 
+/-- Abbreviation for `g.ricciWithin univ`. -/
 abbrev ricci (g : Riemannian X) := g.ricciWithin univ
 
 @[irreducible]
 def scalarWithin (g : Riemannian X) (s : Set X) (x : X) : ℝ :=
   (g x).trace (g.ricciWithin s x)
 
+/-- Abbreviation for `g.scalarWithin univ`. -/
 abbrev scalar (g : Riemannian X) := g.scalarWithin univ
 
 end Riemannian
@@ -91,4 +96,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

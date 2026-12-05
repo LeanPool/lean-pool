@@ -7,11 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.LpBasic
 
-namespace OAI
-
 /-!
 Uniform and interior uniform bounds in Lebesgue spaces.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -80,18 +80,18 @@ lemma subset (h : UniformLpBound l (μ.restrict s) p f) (le : t ⊆ s) : Uniform
     (μ.restrict t) p f :=
   h.mono_measure (Measure.restrict_mono le le_rfl)
 
-lemma constant (c : X → E) (C : ℝ) (h : LpBound μ p c C) :
+lemma constValue (c : X → E) (C : ℝ) (h : LpBound μ p c C) :
     UniformLpBound l μ p (fun _ => c) :=
   ⟨_, .of_forall fun _ => h⟩
 
 lemma zero : UniformLpBound l μ p (fun _ _ => (0:E)) :=
-  constant _ _ LpBound.zero
+  constValue _ _ LpBound.zero
 
 lemma const [IsFiniteMeasure μ] (c : E) : UniformLpBound l μ p (fun _ _ => c) :=
-  constant _ _ (LpBound.const c)
+  constValue _ _ (LpBound.const c)
 
 lemma const_top (c : E) : UniformLpBound l μ ∞ (fun _ _ => c) :=
-  constant _ _ (LpBound.const_top c)
+  constValue _ _ (LpBound.const_top c)
 
 lemma norm (h : UniformLpBound l μ p f) :
     UniformLpBound l μ p (fun i x => ‖f i x‖) := by
@@ -120,7 +120,8 @@ lemma sub [Fact (1 ≤ p)] {g : I → X → E} (h : UniformLpBound l μ p f) (k 
   obtain ⟨_,k⟩ := k
   exact ⟨_, (h.and k).mono fun _ hk => hk.1.sub hk.2⟩
 
-lemma prod [Fact (1 ≤ p)] {g : I → X → F} (h : UniformLpBound l μ p f) (k : UniformLpBound l μ p g) :
+lemma prod [Fact (1 ≤ p)] {g : I → X → F} (h : UniformLpBound l μ p f) (k
+  : UniformLpBound l μ p g) :
     UniformLpBound l μ p (fun i x => (f i x,g i x)) := by
   obtain ⟨_,h⟩ := h
   obtain ⟨_,k⟩ := k
@@ -326,7 +327,8 @@ lemma apply {ι : Type*} [Fintype ι] {E : ι → Type*}
     InteriorLpBound l punc R p (fun i x => f i x j) :=
   fun s a b => (h s a b).apply j
 
-lemma mul_norm {g : I → E4 → F} (h : InteriorLpBound l punc R p f) (k : InteriorLpBound l punc R q g)
+lemma mul_norm {g : I → E4 → F} (h : InteriorLpBound l punc R p f) (k
+  : InteriorLpBound l punc R q g)
     [p.HolderTriple q r] :
     InteriorLpBound l punc R r (fun i x => ‖f i x‖ * ‖g i x‖) :=
   fun s a b => (h s a b).mul_norm (k s a b)
@@ -337,7 +339,8 @@ lemma mul {E : Type*} [NormedRing E] {f g : I → E4 → E}
   fun s a b => (h s a b).mul (k s a b)
 
 lemma smul {K : Type*} [NormedRing K] [MulActionWithZero K E] [IsBoundedSMul K E]
-    {g : I → E4 → K} (h : InteriorLpBound l punc R p g) (k : InteriorLpBound l punc R q f) [p.HolderTriple q r] :
+    {g : I → E4 → K} (h : InteriorLpBound l punc R p g) (k : InteriorLpBound l punc R q f)
+      [p.HolderTriple q r] :
     InteriorLpBound l punc R r (fun i x => g i x • f i x) :=
   fun s a b => (h s a b).smul (k s a b)
 
@@ -405,4 +408,4 @@ end Yamabe.Uhlenbeck.Estimates
 
 end
 
-end OAI
+end ExoticFourSphere

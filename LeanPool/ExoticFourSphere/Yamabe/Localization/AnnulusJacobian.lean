@@ -10,9 +10,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Localization.EnergyHypotheses
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.HolonomyFrameDef
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryHolonomyLoop
 
-namespace OAI
+/-!
+# Localization: Annulus Jacobian
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 @[expose] public noncomputable section
 
@@ -27,7 +30,8 @@ def SmallOnAnnulus (L η R : ℝ) : Prop :=
   ∀ {X : Type} [TopologicalSpace X] [Space X] [Model X E4]
     [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X]
-    {o : Orientation X} {b : HybridGeometry X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X}
+    {o : Orientation X} {b : HybridGeometry X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z
+      : Configuration X}
     {A C t ε : ℝ} {c : TorusAnnulus X} {T : FrameTest X Tor3},
     Energy.EstimateHypotheses b o q B z A C t →
     Energy.EnergyBounds b q B z L ε → ε ≤ Real.exp (-R) →
@@ -42,4 +46,4 @@ end Yamabe.Localization.Holonomy
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,11 +7,11 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
-namespace OAI
-
 /-!
 # Selecting finite representatives in rectangular bins
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 open Set Filter
@@ -27,7 +27,7 @@ private lemma bin_le {L y : ℝ} (hl : Real.exp (-L) ≤ y) : bin y ≤ ⌊2*L�
   rw [Real.log_exp] at h
   linarith
 
-private lemma le_twice {y z : ℝ} (hy : y ∈ Ioc (0:ℝ) 1) (hz : z ∈ Ioc (0:ℝ) 1)
+private lemma le_twice {y z : ℝ} (hy : y ∈ Ioc (0 : ℝ) 1) (hz : z ∈ Ioc (0 : ℝ) 1)
     (h : bin y = bin z) : y ≤ 2*z := by
   have low : (bin y : ℝ) ≤ -2 * Real.log y :=
     Nat.floor_le (mul_nonneg_of_nonpos_of_nonpos (by norm_num) (Real.log_nonpos hy.1.le hy.2))
@@ -43,7 +43,7 @@ private lemma le_twice {y z : ℝ} (hy : y ∈ Ioc (0:ℝ) 1) (hz : z ∈ Ioc (0
 
 private lemma choose_reps {α β : Type} (key : α → β) (keys : Finset β)
     (hk : ∀ a, key a ∈ keys)
-    (w : α → ℝ) (hw : ∀ a, w a ∈ Ioc (0:ℝ) 1) :
+    (w : α → ℝ) (hw : ∀ a, w a ∈ Ioc (0 : ℝ) 1) :
     ∃ reps : Finset α, reps.card ≤ keys.card ∧
       ∀ a, ∃ b ∈ reps, key b = key a ∧ w a ≤ 2*w b := by
   classical
@@ -77,7 +77,7 @@ can vary down to an exponential scale. -/
 public lemma select_rectangles {α ι : Type} [Fintype ι]
     {L : ℝ} (hL : 0 ≤ L)
     (idx : α → ι) (w y : α → ℝ)
-    (hw : ∀ a, w a ∈ Ioc (0:ℝ) 1)
+    (hw : ∀ a, w a ∈ Ioc (0 : ℝ) 1)
     (hy : ∀ a, y a ∈ Icc (Real.exp (-L)) 1) :
     ∃ reps : Finset α,
       (reps.card : ℝ) ≤ (Fintype.card ι : ℝ) * (2*L + 1) ∧
@@ -130,4 +130,4 @@ end Yamabe.Surgery.SectorEstimates
 
 end
 
-end OAI
+end ExoticFourSphere

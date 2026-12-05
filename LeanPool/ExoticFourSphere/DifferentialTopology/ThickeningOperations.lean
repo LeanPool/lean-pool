@@ -8,16 +8,15 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Thickenings
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Homotopies
 
-namespace OAI
+/-! Operations on thickenings. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Operations on thickenings. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -30,9 +29,11 @@ section
 variable {x : X} {f : X → Y} {j : X×E → Y}
 
 def changeNormalFrame (j:X×E→Y)(M:X→F→L[ℝ] E) (p:X×F) : Y:=j (p.1, M p.1 p.2)
-omit [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y] [FiniteDimensional ℝ E]
+omit [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y]
+  [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ F] in
-@[simp] lemma changeNormalFrame_zero (M:X→F→L[ℝ] E)(x:X): changeNormalFrame j M (x,0)=j (x,0):=by simp[changeNormalFrame]
+@[simp] lemma changeNormalFrame_zero (M:X→F→L[ℝ] E)(x:X): changeNormalFrame j M (x,0)=j
+  (x,0):=by simp[changeNormalFrame]
 
 namespace ThickeningAt
 variable (a:ThickeningAt j f x){M:X→F→L[ℝ] E}(m:SmoothAt M x)
@@ -62,7 +63,8 @@ end ThickeningAt
 lemma mix_at {g : X → Y} {b : X → ℝ}
     (a : SmoothAt f x) (d : SmoothAt g x) (e : f x = g x) (q : SmoothAt b x) :
     SmoothAt (fun x => interpolatePoints (b x) (f x) (g x)) x :=
- ((q.mk a).mk d).thenComp (g := interpolateTriple) (by simpa only [e] using mix_smoothAt (g x) (b x))
+ ((q.mk a).mk d).thenComp (g := interpolateTriple) (by simpa only [e] using mix_smoothAt (g x)
+   (b x))
 
 lemma differential_apply_mix_at {g : X → Y} {b : X → ℝ}
     (a : SmoothAt f x) (d : SmoothAt g x) (e : f x = g x) (q : SmoothAt b x) (v : Ambient X) :
@@ -91,7 +93,8 @@ lemma ThickeningAt.combine {h l : X×F → Y} {b : X×F → ℝ}
    apply ContinuousLinearMap.ext; intro v
    rw[frameTransition_eq, verticalDifferential_eq s]
    unfold g
-   rw[differential_apply_mix_at c.smoothAt d.smoothAt i q,←verticalDifferential_eq c.smoothAt,←verticalDifferential_eq d.smoothAt, map_add, map_smul, map_sub,
+   rw[differential_apply_mix_at c.smoothAt d.smoothAt i q,←verticalDifferential_eq
+     c.smoothAt,←verticalDifferential_eq d.smoothAt, map_add, map_smul, map_sub,
       ←frameTransition_eq,←frameTransition_eq, e, sub_self, smul_zero, add_zero]
  exact ⟨a.relative s
        (by filter_upwards[c.agreesOnZero, d.agreesOnZero] with y m n using
@@ -120,12 +123,14 @@ lemma thickeningAt_extend (k : IsCompact K) (l : IsCompact L)
         HomotopicOn M (frameTransition w j) K (isomorphismLocus F E) L := by
  have r := frequently_smooth_with_prescribed_germ k (k.inter l) d (h := frameTransition h j)
     (fun _ i => (c _ i.2).frameTransition_smoothAt (a _ i.1)) (fun _ i => (t i.1).symm)
- obtain ⟨n, ⟨y, z⟩, v⟩ := (r.and_eventually (compactOpenNhds_rel k d isomorphismLocus_open u)).exists
+ obtain ⟨n, ⟨y, z⟩, v⟩ := (r.and_eventually (compactOpenNhds_rel k d isomorphismLocus_open
+   u)).exists
 
  have s:= fun x (m:x∈K∩L)=>show n=ᶠ[𝓝 x] frameTransition h j from nhds_le_nhdsSet m z
  have q := v (fun x m => (y x m).continuousAt.continuousWithinAt) L
    (t.trans (fun x m => (s x m).eq_of_nhds.symm))
- obtain ⟨b, B, i, p⟩ := exists_smooth_cutoff l (p := fun x => x ∈ K → ThickeningAt h f x ∧ n x = frameTransition h j x) (by
+ obtain ⟨b, B, i, p⟩ := exists_smooth_cutoff l (p := fun x => x ∈ K → ThickeningAt h f x ∧ n x
+   = frameTransition h j x) (by
    intro x m; by_cases h : x ∈ K
    · filter_upwards[(c x m).near, s x ⟨h, m⟩] with _ g j _ using ⟨g, j⟩
    filter_upwards[k.isClosed.compl_mem_nhds h] with _ g j using (g j).elim)
@@ -143,7 +148,8 @@ lemma thickeningAt_extend (k : IsCompact K) (l : IsCompact L)
      filter_upwards[(continuousAt_fst (p := (x, (0 : F)))).eventually
         ((isClosed_tsupport b).isOpen_compl.eventually_mem r)] with v d
      simp[w, image_eq_zero_of_notMem_tsupport d]
-   exact ⟨g.congrNear e, (frameTransition_congr_left e _).trans ((a _ m).frameTransition_changeNormalFrame _)⟩
+   exact ⟨g.congrNear e, (frameTransition_congr_left e _).trans ((a _
+     m).frameTransition_changeNormalFrame _)⟩
 
  refine ⟨w, fun _ m => (A _ m).1,?_, q.congrNear (fun _ _ => rfl) (fun _ m => (A _ m).2)⟩
  intro x m
@@ -158,4 +164,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

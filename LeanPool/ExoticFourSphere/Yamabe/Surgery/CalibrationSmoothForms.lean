@@ -10,9 +10,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.LinearMaps
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Wedge
 
-namespace OAI
+/-!
+# Surgery: Calibration Smooth Forms
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public noncomputable section
 namespace Yamabe.Surgery
 open Manifolds Filter Topology
@@ -36,11 +39,13 @@ namespace SmoothFormFamilyAt
 variable {a b : P → Form X U n}
 
 lemma fr_iff :
-    SmoothAt ⊤ (fun z : P × X => (a z.1 z.2).pull ((tangentBundle X).frame x z.2).toContinuousLinearMap) (p, x) ↔
+    SmoothAt ⊤ (fun z : P × X => (a z.1 z.2).pull ((tangentBundle X).frame x
+      z.2).toContinuousLinearMap) (p, x) ↔
       SmoothFormFamilyAt a p x := Iff.rfl
 
 lemma fr (h : SmoothFormFamilyAt a p x) :
-    SmoothAt ⊤ (fun z : P × X => (a z.1 z.2).pull ((tangentBundle X).frame x z.2).toContinuousLinearMap) (p, x) :=
+    SmoothAt ⊤ (fun z : P × X => (a z.1 z.2).pull ((tangentBundle X).frame x
+      z.2).toContinuousLinearMap) (p, x) :=
   fr_iff.mpr h
 
 lemma congr (ha : SmoothFormFamilyAt a p x) (h : ∀ᶠ z in 𝓝 (p, x), b z.1 z.2 = a z.1 z.2) :
@@ -56,7 +61,8 @@ lemma slice (ha : SmoothFormFamilyAt a p x) :
 lemma of_slice {e : Form X U n} (he : ((1 : VectorBundle X U).forms n).SmoothSectionAt ⊤ e x)
     (p : P) :
     SmoothFormFamilyAt (fun _ => e) p x := by
-  change SmoothAt ⊤ (fun y => (e y).pull ((tangentBundle X).frame x y).toContinuousLinearMap) x at he
+  change SmoothAt ⊤ (fun y => (e y).pull ((tangentBundle X).frame x y).toContinuousLinearMap) x
+    at he
   exact he.comp (smoothAt_snd (p := (p, x)))
 
 lemma point (ha : SmoothFormFamilyAt a p x) : SmoothAt ⊤ (fun q => a q x) p := by
@@ -107,18 +113,21 @@ lemma const_smul (ha : SmoothFormFamilyAt a p x) (c : ℝ) : SmoothFormFamilyAt
   ha.smul smoothAt_const
 
 @[jet] lemma map {L : P → X → U →L[ℝ] V} (hL : SmoothAt ⊤ (fun z : P × X => L z.1 z.2) (p, x))
-    (ha : SmoothFormFamilyAt a p x) : SmoothFormFamilyAt (fun p x => Alternating.map (L p x) (a p x)) p x := by
+    (ha : SmoothFormFamilyAt a p x) : SmoothFormFamilyAt (fun p x =>
+      Alternating.map (L p x) (a p x)) p x := by
   exact (hL.clm Alternating.mapL).clm_apply ha.fr
 
 @[jet] lemma of1 {f : P → X → E →L[ℝ] U}
-    (hf : (((tangentBundle X).hom 1).pull Prod.snd).SmoothSectionAt ⊤ (fun z : P × X => f z.1 z.2) (p, x)) :
+    (hf : (((tangentBundle X).hom 1).pull Prod.snd).SmoothSectionAt ⊤ (fun z : P × X =>
+      f z.1 z.2) (p, x)) :
     SmoothFormFamilyAt (fun p x => Alternating.of1 (f p x)) p x := by
   change SmoothAt ⊤ (fun z : P × X =>
     f z.1 z.2 ∘L ((tangentBundle X).frame x z.2).toContinuousLinearMap) (p, x) at hf
   exact hf.clm Alternating.equiv1.toContinuousLinearEquiv.toContinuousLinearMap
 
 lemma to1 {a : P → Form X U 1} (ha : SmoothFormFamilyAt a p x) :
-    (((tangentBundle X).hom 1).pull Prod.snd).SmoothSectionAt ⊤ (fun z : P × X => (a z.1 z.2).to1) (p, x) :=
+    (((tangentBundle X).hom 1).pull Prod.snd).SmoothSectionAt ⊤ (fun z : P × X =>
+      (a z.1 z.2).to1) (p, x) :=
   ha.fr.clm Alternating.equiv1.symm.toContinuousLinearEquiv.toContinuousLinearMap
 
 @[jet] lemma redeg (ha : SmoothFormFamilyAt a p x) (h : n = m) :
@@ -131,7 +140,8 @@ lemma to1 {a : P → Form X U 1} (ha : SmoothFormFamilyAt a p x) :
   simp only [Alternating.pull_wedge]
   exact (ha.fr.clm (Alternating.wedgeL B)).clm_apply hb.fr
 
-@[jet] lemma swedge {a : P → Form X ℝ m} (ha : SmoothFormFamilyAt a p x) (hb : SmoothFormFamilyAt b p x) :
+@[jet] lemma swedge {a : P → Form X ℝ m} (ha : SmoothFormFamilyAt a p x) (hb
+  : SmoothFormFamilyAt b p x) :
     SmoothFormFamilyAt (fun p x => a p x ⋏ᵣ b p x) p x := ha.wedge _ hb
 
 variable {e : P → Form X ℂ n} {a b : P → Form X ℝ n}
@@ -144,19 +154,24 @@ lemma const_csmul (he : SmoothFormFamilyAt e p x) (c : ℂ) : SmoothFormFamilyAt
     (fun p x => c • e p x) p x :=
   he.csmul smoothAt_const
 
-@[jet] lemma complexWedge {f : P → Form X ℂ m} (he : SmoothFormFamilyAt e p x) (hf : SmoothFormFamilyAt f p x) :
+@[jet] lemma complexWedge {f : P → Form X ℂ m} (he : SmoothFormFamilyAt e p x) (hf
+  : SmoothFormFamilyAt f p x) :
     SmoothFormFamilyAt (fun p x => e p x ⋏ᵢ f p x) p x := he.wedge _ hf
 
-@[jet] lemma rePart (he : SmoothFormFamilyAt e p x) : SmoothFormFamilyAt (fun p x => rePart (e p x)) p x :=
+@[jet] lemma rePart (he : SmoothFormFamilyAt e p x) : SmoothFormFamilyAt (fun p x =>
+  rePart (e p x)) p x :=
   he.map (L := fun _ _ => Complex.reCLM) smoothAt_const
 
-@[jet] lemma imPart (he : SmoothFormFamilyAt e p x) : SmoothFormFamilyAt (fun p x => imPart (e p x)) p x :=
+@[jet] lemma imPart (he : SmoothFormFamilyAt e p x) : SmoothFormFamilyAt (fun p x =>
+  imPart (e p x)) p x :=
   he.map (L := fun _ _ => Complex.imCLM) smoothAt_const
 
-@[jet] lemma conjPart (he : SmoothFormFamilyAt e p x) : SmoothFormFamilyAt (fun p x => conjPart (e p x)) p x :=
+@[jet] lemma conjPart (he : SmoothFormFamilyAt e p x) : SmoothFormFamilyAt (fun p x =>
+  conjPart (e p x)) p x :=
   he.map (L := fun _ _ => (Complex.conjCLE : ℂ →L[ℝ] ℂ)) smoothAt_const
 
-@[jet] lemma complex (ha : SmoothFormFamilyAt a p x) : SmoothFormFamilyAt (fun p x => complex (a p x)) p x :=
+@[jet] lemma complex (ha : SmoothFormFamilyAt a p x) : SmoothFormFamilyAt (fun p x =>
+  complex (a p x)) p x :=
   ha.map (L := fun _ _ => Complex.ofRealCLM) smoothAt_const
 
 @[jet] lemma complexPair (ha : SmoothFormFamilyAt a p x) (hb : SmoothFormFamilyAt b p x) :
@@ -165,7 +180,8 @@ lemma const_csmul (he : SmoothFormFamilyAt e p x) (c : ℂ) : SmoothFormFamilyAt
 
 variable {e : P → Form X ℂ 1}
 
-@[jet] lemma complexArea (he : SmoothFormFamilyAt e p x) : SmoothFormFamilyAt (fun p x => complexArea (e p x)) p x :=
+@[jet] lemma complexArea (he : SmoothFormFamilyAt e p x) : SmoothFormFamilyAt (fun p x =>
+  complexArea (e p x)) p x :=
   he.rePart.swedge he.imPart
 
 lemma complexGram (he : SmoothFormFamilyAt e p x) :
@@ -181,4 +197,4 @@ end Yamabe.Surgery
 
 end
 
-end OAI
+end ExoticFourSphere

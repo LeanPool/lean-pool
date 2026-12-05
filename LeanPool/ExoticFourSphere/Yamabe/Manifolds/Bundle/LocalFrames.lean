@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Smoothness
 
-namespace OAI
-
 /-!
 # Principal bundles in local frames
 
@@ -22,6 +20,8 @@ of the local frames to order `n`. In these coordinates, bundle maps act by
 left multiplication.
 -/
 
+namespace ExoticFourSphere
+
 @[expose] public section
 
 open Filter Topology Set
@@ -29,6 +29,7 @@ open Filter Topology Set
 namespace Yamabe.Manifolds
 
 @[ext] structure Bundle (X G : Type*) where
+  /-- Frame of `Bundle`, of type `X → X → G`. -/
   frame : X → X → G
 
 namespace Bundle
@@ -120,4 +121,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

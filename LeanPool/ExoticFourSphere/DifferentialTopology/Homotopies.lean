@@ -7,16 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.SmoothApproximation
 
-namespace OAI
+/-! Homotopies on subsets by total functions. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Homotopies on subsets by total functions. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -46,7 +45,8 @@ lemma RelativeHomotopy.eqOn_fixed (v : RelativeHomotopy a f g K U P) : EqOn f g 
 lemma RelativeHomotopy.swap (v : RelativeHomotopy a f g K U P) : RelativeHomotopy
     (fun z => a (1-z.1, z.2)) g f K U P := by
  have k (t : ℝ) (m : t ∈ timeInterval) : 1-t ∈ timeInterval := ⟨sub_nonneg.2 m.2, sub_le_self _ m.1⟩
- have e := fun z (m : z ∈ timeInterval ×ˢ K) => show (1-z.1, z.2) ∈ timeInterval ×ˢ K from ⟨k _ m.1, m.2⟩
+ have e := fun z (m : z ∈ timeInterval ×ˢ K) => show (1-z.1, z.2) ∈ timeInterval ×ˢ K from ⟨k _
+   m.1, m.2⟩
  exact ⟨v.continuousOn.comp (by fun_prop) e, v.mapsTo.comp e,
     fun _ m => by simp only [sub_zero]; exact v.final m,
     fun _ m => by simp only [sub_self]; exact v.initial m,
@@ -59,7 +59,7 @@ lemma HomotopicOn.refl (a : ContinuousOn f K) (b : MapsTo f K U) : HomotopicOn f
 lemma HomotopicOn.swap (v : HomotopicOn f g K U P) : HomotopicOn g f K U P :=
  ⟨_, v.choose_spec.swap⟩
 
-lemma _root_.OAI.DifferentialTopology.union_prod {I J : Set Z} {f : Z×X → Y}
+lemma _root_.ExoticFourSphere.DifferentialTopology.union_prod {I J : Set Z} {f : Z×X → Y}
     (a : ContinuousOn f (I ×ˢ K)) (b : ContinuousOn f (J ×ˢ K))
     (c : IsClosed I) (d : IsClosed J) : ContinuousOn f ((I ∪ J) ×ˢ K) := by
  have e {L : Set Z} (a : ContinuousOn f (L ×ˢ K)) (c : IsClosed L) (p : Z×X) (m : p.2 ∈ K) :
@@ -112,7 +112,8 @@ lemma HomotopicOn.weaken (v : HomotopicOn f g K U P) (a : L ⊆ K) (b : U ⊆ V)
     HomotopicOn f g L V Q :=
  let ⟨h, w⟩ := v
  ⟨h, w.continuousOn.mono (prod_mono Subset.rfl a),
-    fun _ m => b (w.mapsTo ⟨m.1, a m.2⟩), w.initial.mono a, w.final.mono a, fun _ r _ m n => w.fixedOn _ r _ (a m) (c n)⟩
+    fun _ m => b (w.mapsTo ⟨m.1, a m.2⟩), w.initial.mono a, w.final.mono a, fun _ r _ m n =>
+      w.fixedOn _ r _ (a m) (c n)⟩
 
 lemma HomotopicOn.forget (v : HomotopicOn f g K U P) : HomotopicOn f g K U :=
     v.weaken Subset.rfl Subset.rfl (empty_subset _)
@@ -120,7 +121,8 @@ lemma HomotopicOn.forget (v : HomotopicOn f g K U P) : HomotopicOn f g K U :=
 lemma HomotopicOn.congrNear (v : HomotopicOn f g K U P)
     {f' g'} (c : EqOn f' f K) (d : EqOn g' g K) : HomotopicOn f' g' K U P :=
  let ⟨h, w⟩ := v
- ⟨h, w.continuousOn, w.mapsTo, w.initial.trans c.symm, w.final.trans d.symm, fun _ r _ m n => (w.fixedOn _ r _ m n).trans (c m).symm⟩
+ ⟨h, w.continuousOn, w.mapsTo, w.initial.trans c.symm, w.final.trans d.symm, fun _ r _ m n =>
+   (w.fixedOn _ r _ m n).trans (c m).symm⟩
 
 lemma HomotopicOn.criticalPoint (c : ContinuousOn f K) (m : MapsTo f K U) (e : EqOn f g K) :
     HomotopicOn f g K U P :=
@@ -129,7 +131,8 @@ lemma HomotopicOn.criticalPoint (c : ContinuousOn f K) (m : MapsTo f K U) (e : E
 lemma RelativeHomotopy.continuousOn_mapsTo (v : RelativeHomotopy a f g K U P) :
     ContinuousOn f K ∧ MapsTo f K U :=
  ⟨(v.continuousOn.comp (s := K) (f := fun x => ((0 : ℝ), x)) (by fun_prop)
-    (fun _ m => ⟨zero_mem_timeInterval, m⟩)).congr v.initial.symm, fun _ m => v.initial m ▸ v.mapsTo ⟨zero_mem_timeInterval, m⟩⟩
+    (fun _ m => ⟨zero_mem_timeInterval, m⟩)).congr v.initial.symm, fun _ m =>
+      v.initial m ▸ v.mapsTo ⟨zero_mem_timeInterval, m⟩⟩
 lemma HomotopicOn.cont (v : HomotopicOn f g K U P) : ContinuousOn f K :=
     v.choose_spec.continuousOn_mapsTo.1
 
@@ -151,8 +154,10 @@ lemma HomotopicOn.comp (v : HomotopicOn f g K U P) {h : Z → X} {S R : Set Z}
  obtain ⟨_, a⟩ := v
  let h': ℝ×Z → ℝ×X := fun d => (d.1, h d.2)
  have j : MapsTo h' (timeInterval ×ˢ S) (timeInterval ×ˢ K) := fun _ n => ⟨n.1, m n.2⟩
- exact ⟨_, a.continuousOn.comp (continuousOn_fst.prodMk (c.comp continuousOn_snd (fun _ n => n.2))) j,
-    a.mapsTo.comp j, fun _ n => a.initial (m n), fun _ n => a.final (m n), fun _ r _ n z => a.fixedOn _ r _ (m n) (p z)⟩
+ exact ⟨_, a.continuousOn.comp (continuousOn_fst.prodMk (c.comp continuousOn_snd (fun _ n =>
+   n.2))) j,
+    a.mapsTo.comp j, fun _ n => a.initial (m n), fun _ n => a.final (m n), fun _ r _ n z =>
+      a.fixedOn _ r _ (m n) (p z)⟩
 
 lemma HomotopicOn.front {h : Z → X} {S : Set Z}
     (v : HomotopicOn f g K U) (c : ContinuousOn h S) (m : MapsTo h S K) :
@@ -171,7 +176,8 @@ lemma compactOpenNhds_pull {L : Set Z} (v : Z → X) (c : ContinuousOn v L) (i :
  simp_rw[tendsto_iInf]
  rintro _ ⟨d, C, t, V, w, o, rfl⟩
  exact tendsto_principal.2 <| show ∀ᶠg in compactOpenNhds K f,MapsTo (g∘v) C V from
-    (compactOpenNhds_open (f := f) (w.image_of_continuousOn (c.mono t)) (image_subset_iff.mpr (i.mono_left t)) o
+    (compactOpenNhds_open (f := f) (w.image_of_continuousOn (c.mono t)) (image_subset_iff.mpr
+      (i.mono_left t)) o
       (image_subset_iff.mpr d)).mono fun _ y _ z => y (mem_image_of_mem _ z)
 
 lemma compactOpenNhds_rel {X Y : Type} [TopologicalSpace X] [SmoothRetract X]
@@ -192,10 +198,10 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere
 
 namespace ContinuousOn
 
-export OAI.DifferentialTopology (union_prod)
+export ExoticFourSphere.DifferentialTopology (union_prod)
 
 end ContinuousOn

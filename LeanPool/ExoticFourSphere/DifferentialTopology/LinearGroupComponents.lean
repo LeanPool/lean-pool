@@ -11,14 +11,13 @@ public import LeanPool.ExoticFourSphere.LinearAlgebra.PositiveDeterminant
 
 /-! Paths between linear isomorphisms with the same determinant sign. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -97,7 +96,8 @@ end
 
 variable {X : Type*}[TopologicalSpace X] {K : Set X}
 lemma detSign_along {f:X→E→L[ℝ] E} (a:IsPreconnected K)(c:ContinuousOn f K)
-    (m : MapsTo f K (isomorphismLocus E E)) {s t : X} (i : s ∈ K) (j : t ∈ K) : detSign (f s) = detSign (f t) :=
+    (m : MapsTo f K (isomorphismLocus E E)) {s t : X} (i : s ∈ K) (j : t ∈ K) : detSign (f s)
+      = detSign (f t) :=
  a.induction₂' (fun s t => detSign (f s) = detSign (f t))
    (fun _ u => ((c _ u).eventually (detSign_near (m u))).mono fun _ r => ⟨r.symm, r⟩)
    (fun _ _ _ _ _ _ => Eq.trans) i j
@@ -113,11 +113,13 @@ omit [FiniteDimensional ℝ E] in
 lemma detSign_path {L N:E→L[ℝ] F}
     (a:L.IsInvertible)(b:N.IsInvertible)(h:detSign (N ∘L L.inverse)=1):
     ∃p:ℝ→E→L[ℝ] F, Continuous p ∧ p 0=L ∧ p 1=N ∧∀t,(p t).IsInvertible:=by
- obtain ⟨u, z, i, j, v⟩ := exists_path_positive_det ((detSign_one_iff_det_pos (b.comp a.inverse)).mp h)
+ obtain ⟨u, z, i, j, v⟩ := exists_path_positive_det ((detSign_one_iff_det_pos (b.comp
+   a.inverse)).mp h)
  refine ⟨fun t=>u t ∘L L,z.clm_comp continuous_const,
    by dsimp only; rw[i]; rfl, ?_, fun t => (iso_det.mpr (v t).ne').comp a⟩
  apply ContinuousLinearMap.ext; intro x
- dsimp only; rw[j, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply, a.inverse_apply_self]
+ dsimp only; rw[j, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
+   a.inverse_apply_self]
 
 lemma exists_path_invertible {L N:E→L[ℝ] E}
     (a : L.IsInvertible) (b : N.IsInvertible) (h : detSign N = detSign L) :
@@ -132,7 +134,8 @@ lemma detSign_homotopicOn {L N:E→L[ℝ] E}
     fun _ _ => v _, fun _ _ => r, fun _ _ => s, fun _ _ _ _ i => i.elim⟩
 
 lemma homotopicOn_identity {x:X}{v:X→E→L[ℝ] E}
-    (q : HomotopicOn (fun _ => x) id K K) (a : ContinuousOn v K) (m : MapsTo v K (isomorphismLocus E E))
+    (q : HomotopicOn (fun _ => x) id K K) (a : ContinuousOn v K) (m
+      : MapsTo v K (isomorphismLocus E E))
     (i : (v x).IsInvertible) (h : detSign (v x) = 1) :
     HomotopicOn 1 v K (isomorphismLocus E E) :=
  (detSign_homotopicOn (iso_one E) i (h.trans (detSign_one E).symm)).trans (q.join a m)
@@ -143,4 +146,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

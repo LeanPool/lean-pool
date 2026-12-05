@@ -7,11 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Degree.GaugeDegree
 
-namespace OAI
-
 /-!
 # Conditional compactness/isolation
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -21,7 +21,6 @@ open Yamabe.Degree Yamabe.Gauge Yamabe.Manifolds
 open Set Filter Topology
 open scoped ContDiff
 
-set_option autoImplicit false
 
 variable {G H X Y : Type}
   [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
@@ -44,4 +43,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -12,8 +12,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Gauge.RegularAction
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.PairIndex
 import LeanPool.ExoticFourSphere.Analysis.Fredholm.IndexAlgebra
 
-namespace OAI
-
 /-!
 # Appending a finite-dimensional equation
 
@@ -21,7 +19,7 @@ Goodness and index shift follow by composing with the operator forgetting
 the new equation.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -90,7 +88,8 @@ private theorem global_row_aux (ha : a.Regular)
     (hs : ContDiff ℝ ∞ (fun x => (f x, s x))) :
     FredholmEquation a b f i ↔
       FredholmEquation a (b.prod c) (fun x => (f x, s x)) (i - Module.finrank ℝ V) := by
-  have hD (x v) : (linearization a f x).D v = ((linearization a (fun x => (f x, s x)) x).D v).1 := by
+  have hD (x v) : (linearization a f x).D v = ((linearization a (fun x => (f x, s x)) x).D v).1
+    := by
     have h := ((hs.differentiable (by simp) x).hasFDerivAt.fst).fderiv
     exact DFunLike.congr_fun h v
   have h (x) := row_linear (i := i) _ _ rfl (hD x) (he.compact hb x) (he'.compact hc x)
@@ -106,12 +105,14 @@ private theorem global_row_aux (ha : a.Regular)
 theorem add_row (hf : FredholmEquation a b f i)
     (he : Equivariant a c s) (hs : ContDiff ℝ ∞ s) :
     FredholmEquation a (b.prod c) (fun x => (f x, s x)) (i - Module.finrank ℝ V) :=
-  (global_row_aux hf.aGood hf.bGood ((SmoothRepresentation.compactDerivative_prod_iff ..).mpr ⟨hf.bGood, c.compactDerivative_of_fin'⟩) hf.equiv
+  (global_row_aux hf.aGood hf.bGood ((SmoothRepresentation.compactDerivative_prod_iff ..).mpr
+    ⟨hf.bGood, c.compactDerivative_of_fin'⟩) hf.equiv
     (fun g x => Prod.ext (hf.equiv g x) (he g x)) (hf.sm.prodMk hs)).mp hf
 
 theorem del_row (h : FredholmEquation a (b.prod c) (fun x => (f x, s x)) i) :
     FredholmEquation a b f (i + Module.finrank ℝ V) := by
-  rw [global_row_aux h.aGood ((SmoothRepresentation.compactDerivative_prod_iff ..).mp h.bGood).1 h.bGood
+  rw [global_row_aux h.aGood ((SmoothRepresentation.compactDerivative_prod_iff ..).mp h.bGood).1
+    h.bGood
     (fun g x => congr_arg Prod.fst (h.equiv g x)) h.equiv h.sm, add_sub_cancel_right]
   exact h
 
@@ -121,4 +122,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

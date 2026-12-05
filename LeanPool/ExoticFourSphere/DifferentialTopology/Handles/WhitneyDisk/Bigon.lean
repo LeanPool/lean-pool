@@ -7,15 +7,14 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.AttachingCircle
 
-namespace OAI
+/-! The model bigon. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! The model bigon. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles.WhitneyDisk
 
@@ -45,7 +44,8 @@ lemma boundary_subset_bigon : inFirstPlane bigonBoundary ⊆ inFirstPlane closed
     prod_mono sdiff_subset Subset.rfl
 lemma corner_mem_both_sheets (s) : cornerPoint s ∈ inFirstPlane bigonBoundary ∧ OnUpperSheet
     (cornerPoint s) ∧ OnLowerSheet (cornerPoint s) := by
- simp [mem_inFirstPlane, cornerPoint, closedBigon, openBigon, bigonBoundary, OnUpperSheet, OnLowerSheet]
+ simp [mem_inFirstPlane, cornerPoint, closedBigon, openBigon, bigonBoundary, OnUpperSheet,
+   OnLowerSheet]
 
 def pushRegion (ε : ℝ) : Set complexTwoSpace :=
     {z| z.1.re^2 ≤ 1+ε ∧ z.1.im ∈ Icc (z.1.re^2-ε) (1+2*ε) ∧ ‖z.2‖ ≤ ε}
@@ -55,7 +55,8 @@ lemma pushRegion_closed : IsClosed {p : ℝ×complexTwoSpace|p.2 ∈ pushRegion 
        (g := fun p : ℝ×complexTwoSpace => 1+p.1) (by fun_prop))
     (.inter (.inter (isClosed_le (f := fun p : ℝ×complexTwoSpace => p.2.1.re^2-p.1) (by fun_prop)
       (g := fun p : ℝ×complexTwoSpace => p.2.1.im) (by fun_prop))
-        (isClosed_le (g := fun p : ℝ×complexTwoSpace => 1+2*p.1) (f := fun p : ℝ×complexTwoSpace => p.2.1.im) (by fun_prop) (by fun_prop)))
+        (isClosed_le (g := fun p : ℝ×complexTwoSpace => 1+2*p.1) (f := fun p
+          : ℝ×complexTwoSpace => p.2.1.im) (by fun_prop) (by fun_prop)))
       (isClosed_le (f := fun p : ℝ×complexTwoSpace => ‖p.2.2‖) (by fun_prop) continuous_fst))
 
 lemma pushRegion_zero : pushRegion 0 = inFirstPlane closedBigon := by
@@ -76,24 +77,30 @@ lemma isCompact_pushRegion {ε} (h : ε ≤ 1) : IsCompact (pushRegion ε) :=
 lemma isCompact_planarBigon : IsCompact (inFirstPlane closedBigon) :=
     pushRegion_zero ▸ isCompact_pushRegion (by norm_num : (0 : ℝ) ≤ 1)
 lemma isCompact_planarBoundary : IsCompact (inFirstPlane bigonBoundary) := by
- have := isCompact_planarBigon.inter_right ((isOpen_openBigon.preimage (continuous_fst (Y := ℂ))).isClosed_compl)
- rwa[show inFirstPlane bigonBoundary = inFirstPlane closedBigon ∩ (Prod.fst ⁻¹' openBigon)ᶜ by ext x; simp[mem_inFirstPlane, bigonBoundary]; tauto]
+ have := isCompact_planarBigon.inter_right ((isOpen_openBigon.preimage (continuous_fst (Y :=
+   ℂ))).isClosed_compl)
+ rwa[show inFirstPlane bigonBoundary = inFirstPlane closedBigon ∩ (Prod.fst ⁻¹' openBigon)ᶜ by
+   ext x; simp[mem_inFirstPlane, bigonBoundary]; tauto]
 
 lemma pushRegion_small {U}(h:U∈𝓝ˢ (inFirstPlane closedBigon)):∀ᶠr in 𝓝 (0:ℝ),pushRegion r⊆U:=by
  have k:∀ᶠr:ℝ in 𝓝 0,∀x∈closedBall (0:complexTwoSpace) 6,x∈pushRegion r→x∈U:=
    (isCompact_closedBall ..).eventually_uniform_on_compact fun x _ => by
     by_cases w : x ∈ pushRegion 0
     · rw [pushRegion_zero] at w
-      filter_upwards [continuousAt_snd.eventually (show U ∈ 𝓝 ((0 : ℝ), x).2 from nhds_le_nhdsSet w h)]
+      filter_upwards [continuousAt_snd.eventually (show U ∈ 𝓝 ((0 : ℝ),
+        x).2 from nhds_le_nhdsSet w h)]
         with _ v using fun _ => v
-    exact (pushRegion_closed.isOpen_compl.eventually_mem (x := (0, x)) w).mono fun _ e m => (e m).elim
- filter_upwards[k, eventually_le_nhds zero_lt_one] with r m b using fun _ v => m _ (pushRegion_bound b v) v
+    exact (pushRegion_closed.isOpen_compl.eventually_mem (x := (0, x)) w).mono fun _ e m =>
+      (e m).elim
+ filter_upwards[k, eventually_le_nhds zero_lt_one] with r m b using fun _ v =>
+   m _ (pushRegion_bound b v) v
 
 def verticalDisplacement (ε t : ℝ) := max 0 (1+ε-t^2)
 def localizedDisplacement (ε t : ℝ) (z : ℂ) := verticalDisplacement ε t * max 0 (1-‖z‖/ε)
 def newHeight (ε t : ℝ) (z : ℂ) (s : ℝ) := max s <|min
    (s+localizedDisplacement ε t z + (localizedDisplacement ε t z/ε)*(s-t^2))
-   (s+localizedDisplacement ε t z - (localizedDisplacement ε t z/(ε+verticalDisplacement ε t))*(s-t^2))
+   (s+localizedDisplacement ε t z - (localizedDisplacement ε t z/(ε+verticalDisplacement ε
+     t))*(s-t^2))
 variable {ε : ℝ}
 lemma lt_localizedDisplacement (t z) (p : 0<ε) :
     0 ≤ localizedDisplacement ε t z ∧ localizedDisplacement ε t z<ε+verticalDisplacement ε t := by
@@ -106,7 +113,8 @@ lemma lt_localizedDisplacement (t z) (p : 0<ε) :
 lemma strictMono_newHeight (p : 0<ε) (t z) : StrictMono (newHeight ε t z) := by
  obtain ⟨a, b⟩ := lt_localizedDisplacement t z p
  have u := div_nonneg a p.le
- have w : localizedDisplacement ε t z/(ε+verticalDisplacement ε t)<1 := (div_lt_one (a.trans_lt b)).mpr b
+ have w : localizedDisplacement ε t z/(ε+verticalDisplacement ε t)<1 :=
+   (div_lt_one (a.trans_lt b)).mpr b
  intro _ _ h
  exact max_lt_max h (min_lt_min (by nlinarith) (by nlinarith))
 
@@ -124,7 +132,8 @@ lemma pushMap_fixed {z} (p : 0<ε) (h : z ∉ pushRegion ε) :
  by_cases k : localizedDisplacement ε z.1.re z.2 = 0
  · simp [newHeight, k]
  have a : z.1.re^2<1+ε := by
-    contrapose! k; unfold localizedDisplacement verticalDisplacement; rw [max_eq_left (by linarith), zero_mul]
+    contrapose! k; unfold localizedDisplacement verticalDisplacement; rw [max_eq_left (by
+      linarith), zero_mul]
  have b :‖z.2‖ ≤ ε := by
     contrapose! k
     unfold localizedDisplacement; rw[max_eq_left, mul_zero]
@@ -140,7 +149,8 @@ lemma pushMap_fixed {z} (p : 0<ε) (h : z ∉ pushRegion ε) :
  apply min_le_of_right_le
  nlinarith [div_mul_cancel₀ (localizedDisplacement ε z.1.re z.2) (d.trans_lt e).ne',
     mul_le_mul_of_nonneg_left
-      (show ε+verticalDisplacement ε z.1.re ≤ z.1.im-z.1.re^2 by rw[verticalDisplacement, max_eq_right (by linarith)]; linarith)
+      (show ε+verticalDisplacement ε z.1.re ≤ z.1.im-z.1.re^2 by rw[verticalDisplacement,
+        max_eq_right (by linarith)]; linarith)
       (div_nonneg d (d.trans e.le))]
 
 lemma pushMap_bij (p : 0<ε) : Bijective (pushMap ε) := by
@@ -169,14 +179,16 @@ lemma pushMap_bij (p : 0<ε) : Bijective (pushMap ε) := by
  have c : Continuous (fun s => (pushMap ε (g s)).1.im) := Complex.continuous_im.comp
     (continuous_fst.comp <| (continuous_pushMap p).comp (by unfold g toComplex; fun_prop))
  obtain ⟨r, e⟩ := intermediate_value_univ a b c
-   (show z.1.im ∈ _ by rw[pushMap_fixed p this, pushMap_fixed p v]; exact ⟨min_le_left .., le_max_left ..⟩)
+   (show z.1.im ∈ _ by rw[pushMap_fixed p this, pushMap_fixed p v]; exact ⟨min_le_left ..,
+     le_max_left ..⟩)
  exact ⟨g r, Prod.ext (Complex.ext (z := (pushMap ε (g r)).1) (w := z.1) rfl e) rfl⟩
 
 lemma avoids_opposite_sheet {z} (p : 0<ε) (b : OnLowerSheet z) :¬ OnUpperSheet (pushMap ε z) := by
  rintro ⟨a, w⟩
  have v : z.2 = 0 := Complex.ext b.2 w
  have h : 1<newHeight ε z.1.re z.2 z.1.im := by
-   simp only [v, b.1, newHeight, localizedDisplacement, verticalDisplacement, norm_zero, zero_div, sub_zero, sub_self, mul_zero]
+   simp only [v, b.1, newHeight, localizedDisplacement, verticalDisplacement, norm_zero,
+     zero_div, sub_zero, sub_self, mul_zero]
    rw[max_eq_right (zero_le_one), mul_one, add_zero, min_self]
    exact lt_max_of_lt_right (by linarith [le_max_right 0 (1+ε-z.1.re^2)])
  exact h.ne a.symm
@@ -187,4 +199,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

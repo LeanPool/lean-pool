@@ -6,8 +6,6 @@ Authors: OpenAI
 module
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.ProductOrientation
 
-namespace OAI
-
 /-!
 # Orientations and short exact sequences
 
@@ -16,6 +14,8 @@ namespace OAI
 * `LinearOrientation.exactSequence` can be computed from any splitting.
 * Naturality of `LinearOrientation.exactSequence`.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -32,7 +32,7 @@ variable {U V W U' V' W' : Type*}
   [AddCommGroup W'] [Module ℝ W']
 
 private theorem shear (g : (U × W) ≃ₗ[ℝ] U × W)
-    (hl : ∀ x, g (x,0) = (x,0)) (hr : ∀ x, (g x).2 = x.2)
+    (hl : ∀ x, g (x, 0) = (x, 0)) (hr : ∀ x, (g x).2 = x.2)
     (o : LinearOrientation (U × W)) :
     map g o = o := by
   -- Write shear as a square.
@@ -55,7 +55,7 @@ private theorem shear (g : (U × W) ≃ₗ[ℝ] U × W)
 
 theorem map_prod_upper [FiniteDimensional ℝ U] [FiniteDimensional ℝ W]
     (e : U ≃ₗ[ℝ] U') (f : W ≃ₗ[ℝ] W') (g : (U × W) ≃ₗ[ℝ] U' × W')
-    (hl : ∀ x, g (x,0) = (e x, 0)) (hr : ∀ x, (g x).2 = f x.2)
+    (hl : ∀ x, g (x, 0) = (e x, 0)) (hr : ∀ x, (g x).2 = f x.2)
     (a : LinearOrientation U) (b : LinearOrientation W) :
     map g (prod a b) = prod (map e a) (map f b) := by
   rw [← map_prodCongr]
@@ -68,7 +68,7 @@ theorem map_prod_upper [FiniteDimensional ℝ U] [FiniteDimensional ℝ W]
 theorem fmap_prod_upper [FiniteDimensional ℝ U] [FiniteDimensional ℝ W]
     {e : U →ₗ[ℝ] U'} {f : W →ₗ[ℝ] W'} {g : (U × W) →ₗ[ℝ] U' × W'}
     (he : Bijective e) (hf : Bijective f) (hg : Bijective g)
-    (hl : ∀ x, g (x,0) = (e x, 0)) (hr : ∀ x, (g x).2 = f x.2)
+    (hl : ∀ x, g (x, 0) = (e x, 0)) (hr : ∀ x, (g x).2 = f x.2)
     (a : LinearOrientation U) (b : LinearOrientation W) :
     fmap g (prod a b) = prod (fmap e a) (fmap f b) := by
   rw [fmap_of_bijective he, fmap_of_bijective hf, fmap_of_bijective hg]
@@ -81,7 +81,7 @@ variable {i : U →ₗ[ℝ] V} {p : V →ₗ[ℝ] W}
 theorem bijective_of_ses
     (hi : Injective i) (h : Function.Exact i p)
     (s : (U × W) →ₗ[ℝ] V)
-    (hl : ∀ x, s (x,0) = i x) (hr : ∀ x, p (s x) = x.2) :
+    (hl : ∀ x, s (x, 0) = i x) (hr : ∀ x, p (s x) = x.2) :
     Bijective s := by
   constructor
   · rw [injective_iff_map_eq_zero]
@@ -100,7 +100,7 @@ theorem exists_split (hi : Injective i) (h : Function.Exact i p) (hp : Surjectiv
   exact ⟨e.symm, fun x => by rw [hl]; rfl, fun x => by rw [hr]; simp⟩
 
 theorem seq_eq_map (s : (U × W) ≃ₗ[ℝ] V)
-    (hl : ∀ x, s (x,0) = i x) (hr : ∀ x, p (s x) = x.2)
+    (hl : ∀ x, s (x, 0) = i x) (hr : ∀ x, p (s x) = x.2)
     (a : LinearOrientation U) (b : LinearOrientation W) :
     exactSequence i p a b = map s (prod a b) := by
   let j := Classical.epsilon fun j : W →ₗ[ℝ] V => ∀ w, p (j w) = w
@@ -137,7 +137,7 @@ theorem seq_eq_map (s : (U × W) ≃ₗ[ℝ] V)
 
 theorem seq_eq_fmap (hi : Injective i) (h : Function.Exact i p)
     (s : (U × W) →ₗ[ℝ] V)
-    (hl : ∀ x, s (x,0) = i x) (hr : ∀ x, p (s x) = x.2)
+    (hl : ∀ x, s (x, 0) = i x) (hr : ∀ x, p (s x) = x.2)
     (a : LinearOrientation U) (b : LinearOrientation W) :
     exactSequence i p a b = fmap s (prod a b) := by
   rw [fmap_of_bijective (bijective_of_ses hi h s hl hr)]
@@ -186,4 +186,4 @@ end Yamabe.Fredholm.LinearOrientation
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -10,8 +10,6 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-namespace OAI
-
 /-!
 # A universal pin-lattice profile
 
@@ -21,6 +19,8 @@ Any such profile gives torsion-free **weighted** pins via the Hamiltonian
 partner `V s x`. We use a pinned function *exactly* cuspidal beyond `|x|≥s`.
 Its momentum primitive is also used for fan potentials.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -47,6 +47,7 @@ def f' (z : ℝ) : ℝ := ∫ t in 0..z, j t
 
 @[expose] def a : ℝ := f' 1 + 1
 
+/-- Weight defined by `Real.exp (v z) * Real.sqrt (j z)`. -/
 @[expose] def weight (z : ℝ) : ℝ := Real.exp (v z) * Real.sqrt (j z)
 
 @[expose] def U (s x : ℝ) : ℝ := j (x/s) / s^2
@@ -88,7 +89,9 @@ theorem j_le (z : ℝ) : j z ≤ 1600 := (inv_anti₀ (by norm_num) (d_lower z))
 
 theorem sq_mul_j_le (z : ℝ) : z^2 * j z ≤ 1600 := by
   rcases le_total |z| 1 with h|h
-  · exact (mul_le_of_le_one_left (j_pos z).le (by nlinarith [sq_abs z, abs_nonneg z])).trans (j_le z)
+  · have hsq : z ^ 2 ≤ 1 := by
+      nlinarith [sq_abs z, abs_nonneg z]
+    exact (mul_le_of_le_one_left (j_pos z).le hsq).trans (j_le z)
   · rw [j_tail h, mul_inv_cancel₀ (pow_ne_zero _ (abs_pos.mp (zero_lt_one.trans_le h)))]
     norm_num
 
@@ -264,7 +267,8 @@ theorem V_neg (s x : ℝ) : V s (-x) = V s x := by simp [V, neg_div, v_neg]
 theorem V_tail (hs : 0 < s) {x : ℝ} (hx : s ≤ |x|) : V s x = Real.log x := by
   rw [V, v_tail (scale_tail hs hx), Real.log_div (ne_tail hs hx) hs.ne', sub_add_cancel]
 
-theorem weight_scale (hs : 0 < s) (x : ℝ) : weight (x/s) = Real.exp (V s x) * Real.sqrt (U s x) := by
+theorem weight_scale (hs : 0 < s) (x : ℝ) : weight (x/s) = Real.exp (V s x) * Real.sqrt (U s x)
+  := by
   rw [weight, V, U, Real.exp_add, Real.exp_log hs, Real.sqrt_div (j_pos _).le, Real.sqrt_sq hs.le]
   field_simp
 
@@ -309,4 +313,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

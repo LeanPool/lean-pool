@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Continuation.FiniteChartCover
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 
-namespace OAI
-
 /-!
 # Comparing smooth sections and transports
 
@@ -17,6 +15,8 @@ A section assigns a vector to each point and transport assigns a fiber map to
 each pair of points in a chart. A match of distance zero yields a smooth bundle
 isomorphism preserving the vectors and the transports.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -41,8 +41,11 @@ variable
 variable (X G H V) in
 /-- Setup data: ground, representation, projected group to keep fixed. -/
 structure TransportData where
+  /-- Cover of `TransportData`, of type `FiniteChartCover X`. -/
   cover : FiniteChartCover X
+  /-- Rot of `TransportData`, of type `G →G H`. -/
   rot : G →G H
+  /-- Rep of `TransportData`, of type `G →G (V ≃L[ℝ] V)`. -/
   rep : G →G (V ≃L[ℝ] V)
   iso (g) : Isometry (rep g)
 
@@ -60,8 +63,10 @@ def actionData : IsometricActionData X G V where
   dist_act g := (r.iso g).dist_eq
   continuous_act v := (r.rep.smooth.cle_apply smooth_const).continuous
 
+/-- Abbreviation for `r.cover.μ.prod r.cover.μ`. -/
 abbrev pairMeasure := r.cover.μ.prod r.cover.μ
 
+/-- Abbreviation for `r.actionData.rule.matchingDistance r.pairMeasure`. -/
 abbrev matchingDistance := r.actionData.rule.matchingDistance r.pairMeasure
 
 /-- Smooth transport data on bundle P. -/
@@ -82,7 +87,8 @@ theorem continuous_dist_hom {P Q : Bundle Z G} {f g : Z → G}
   simpa only [dist_mul_right, dist_mul_left] using! h
 
 omit [Model X (Rn 4)] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace
-    X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Boundaryless X] [SmoothGroup G] [IsIsometricSMul G G]
+    X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Boundaryless X] [SmoothGroup G]
+      [IsIsometricSMul G G]
     [IsIsometricSMul Gᵐᵒᵖ G] [SmoothGroup H] [T2Space H] in
 theorem continuous_dist_value {P : Bundle Z G} {f g : Z → V}
     (hf : (P.push r.rep).SmoothSectionAt n f z) (hg : (P.push r.rep).SmoothSectionAt n g z) :
@@ -98,7 +104,8 @@ private theorem hom_frequently {P Q : Bundle Z H} {f g : Z → H}
     (he : ∃ᶠ y in 𝓝 z, f y = g y) :
     f z = g z := by
   have hc := tendsto_nhds_unique_of_frequently_eq
-    (hf.coord Bundle.smoothFrameAt_frame Bundle.smoothFrameAt_frame).continuousAt (hg.coord Bundle.smoothFrameAt_frame Bundle.smoothFrameAt_frame).continuousAt
+    (hf.coord Bundle.smoothFrameAt_frame Bundle.smoothFrameAt_frame).continuousAt (hg.coord
+      Bundle.smoothFrameAt_frame Bundle.smoothFrameAt_frame).continuousAt
     (he.mono fun y hy => by rw [hy])
   exact mul_left_cancel (mul_right_cancel hc)
 
@@ -111,7 +118,8 @@ private theorem value_frequently {P Q : VectorBundle Z V} {f g : Z → V} {a : Z
         (Q.frame z y).symm (a y (f y)) := by
     change (Q.frame z y).symm (a y ((P.frame z y) _)) = _
     rw [ContinuousLinearEquiv.apply_symm_apply]
-  have hf' := ((ha.coord Bundle.smoothFrameAt_frame Bundle.smoothFrameAt_frame).cle_apply hf.smoothAt).continuousAt
+  have hf' := ((ha.coord Bundle.smoothFrameAt_frame Bundle.smoothFrameAt_frame).cle_apply
+    hf.smoothAt).continuousAt
   apply (Q.frame z z).symm.injective
   rw [← e z]
   exact tendsto_nhds_unique_of_frequently_eq hf' hg.smoothAt.continuousAt
@@ -129,14 +137,16 @@ structure Intertwines (r : TransportData X G H V) (a b : TransportValues X G V) 
   edge (T) (h : T ∈ r.cover.charts) (p) (hp : p ∈ T.openBallImage ×ˢ T.openBallImage) :
     g p.2 * a.transport T p = b.transport T p * g p.1
 
-omit [Model X (Rn 4)] [T2Space X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤]
+omit [Model X (Rn 4)] [T2Space X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+  [RegularModel X ⊤]
     [CompactSpace X] [Boundaryless X] [IsIsometricSMul G G] [IsIsometricSMul Gᵐᵒᵖ G] in
 private theorem exact_of_ae (hr : P.push r.rot = Q.push r.rot)
     (ha : r.SmoothTransport P a) (hb : r.SmoothTransport Q b)
     {g : X → G} (hg : P.SmoothBundleMap Q ⊤ g)
     (hf : ∀ᵐ p ∂r.pairMeasure, r.actionData.IntertwinesWithin a b g 0 p) :
     r.Intertwines a b g := by
-  have hf' (p) := frequently_of_ae p (hf.mono fun _ h => IsometricActionData.intertwinesWithin_zero_iff.mp h)
+  have hf' (p) := frequently_of_ae p (hf.mono fun _ h =>
+    IsometricActionData.intertwinesWithin_zero_iff.mp h)
   have hv (x) : ∃ᶠ y in 𝓝 x, r.rot (g y) = 1 ∧ r.rep (g y) (a.vertex y) = b.vertex y := by
     refine (continuous_fst.tendsto (x,x)).frequently ?_
     exact (hf' _).mono fun _ h => ⟨h.1, h.2.1⟩
@@ -153,17 +163,21 @@ private theorem exact_of_ae (hr : P.push r.rot = Q.push r.rot)
     have ha' := ((hg.pull smooth_snd) p).mul (ha.edge T hT p hm)
     have hb' := (hb.edge T hT p hm).mul (hg.pull smooth_fst p)
     refine hom_frequently ha' hb' ?_
-    refine ((hf' p).and_eventually ((T.open_openBallImage.prod T.open_openBallImage).mem_nhds hp)).mono ?_
-    exact fun q h => h.1.2.2 T hT (prod_mono T.openBallImage_closedBallImage T.openBallImage_closedBallImage h.2)
+    refine ((hf' p).and_eventually ((T.open_openBallImage.prod T.open_openBallImage).mem_nhds
+      hp)).mono ?_
+    exact fun q h => h.1.2.2 T hT (prod_mono T.openBallImage_closedBallImage
+      T.openBallImage_closedBallImage h.2)
 
-omit [Model X (Rn 4)] [T2Space X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [Boundaryless
+omit [Model X (Rn 4)] [T2Space X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+  [RegularModel X ⊤] [Boundaryless
     X] in
 /-- Smooth gauge recovery from cost zero. -/
 theorem exact_of_zero [CompactSpace G] (hr : P.push r.rot = Q.push r.rot)
     (ha : r.SmoothTransport P a) (hb : r.SmoothTransport Q b) (h : r.matchingDistance a b = 0) :
     ∃ g, P.SmoothBundleMap Q ⊤ g ∧ r.Intertwines a b g := by
   refine Exists.imp (fun g hg => ⟨hg.1, exact_of_ae hr ha hb hg.1 hg.2⟩)
-    (IsometricActionData.exists_regular_intertwinesWithin (P.SmoothBundleMapAt Q ⊤) (fun hf he => hf.congr_of_eventuallyEq he.symm)
+    (IsometricActionData.exists_regular_intertwinesWithin (P.SmoothBundleMapAt Q ⊤) (fun hf he
+      => hf.congr_of_eventuallyEq he.symm)
       continuous_dist_hom r.cover.cover ?_ h)
   · intro T hT x hx k z hz
     have hm : (x,z) ∈ T.image ×ˢ T.image := ⟨T.openBallImage_image hx, T.openBallImage_image hz⟩
@@ -185,7 +199,8 @@ def Agree (K : Set X) (a b : TransportValues X G V) : Prop :=
   ∃ g, ∀ p, Within r.cover.charts K p → r.actionData.IntertwinesWithin a b g 0 p
 
 omit [Model X (Rn 4)] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace
-    X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Boundaryless X] [SmoothGroup G] [SmoothGroup H] in
+    X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Boundaryless X] [SmoothGroup G]
+      [SmoothGroup H] in
 theorem agree_refl (K : Set X) (a : TransportValues X G V) : r.Agree K a a :=
   ⟨1, fun p _ => r.actionData.rule.refl a p⟩
 
@@ -202,7 +217,8 @@ structure ContinuousTransportAt (P : Bundle X G) (K : Set X) (i : L)
 
 variable {r} {K : Set X} {i : L} {d : L → TransportValues X G V}
 
-omit [Model X (Rn 4)] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+omit [Model X (Rn 4)] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X]
     [RegularModel X ⊤] [CompactSpace X] [Boundaryless X] [SmoothGroup H] in
 theorem ContinuousTransportAt.eventually_intertwinesWithin (h : r.ContinuousTransportAt P K i d)
     {S : Set (X × X)} (hs : IsCompact S) (hw : ∀ p ∈ S, Within r.cover.charts K p)
@@ -220,13 +236,15 @@ theorem ContinuousTransportAt.eventually_intertwinesWithin (h : r.ContinuousTran
       (hv.pull (p := fun y : L × (X × X) => (i, y.2.1)) (y := (i,p)) h₂)
     exact hc
   · intro T hT p hp hm
-    have hs : SmoothAt 0 (fun y : L × (X × X) => (i, y.2)) (i, p) := smoothAt_const.prodMk smoothAt_snd
+    have hs : SmoothAt 0 (fun y : L × (X × X) => (i, y.2)) (i, p) :=
+      smoothAt_const.prodMk smoothAt_snd
     have ht := h.edge T hT p hm ((hw p hp).2 T hT hm)
     have hc := continuous_dist_hom ht
       (ht.pull (a := fun y : L × (X × X) => (i, y.2)) (y := (i,p)) hs)
     exact hc
 
-omit [Model X (Rn 4)] [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [Boundaryless X] [SmoothGroup H] in
+omit [Model X (Rn 4)] [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤]
+  [Boundaryless X] [SmoothGroup H] in
 /-- If a family limits (after matching) away from finite D then costs converge. -/
 theorem tendsto_matchingDistance {I : Type} {l : Filter I} {f : I → L} (hf : Tendsto f l (𝓝 i))
     {D : Set X} (hD : D.Finite) {u : I → TransportValues X G V}
@@ -248,7 +266,8 @@ theorem tendsto_matchingDistance {I : Type} {l : Filter I} {f : I → L} (hf : T
   simpa only [zero_add, add_zero, one_mul] using!
     ((hk p hm).trans (hf p hp)).trans (hg p hm).symm
 
-omit [Model X (Rn 4)] [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [Boundaryless X] [SmoothGroup H] in
+omit [Model X (Rn 4)] [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤]
+  [Boundaryless X] [SmoothGroup H] in
 theorem continuous_matchingDistance (h : ∀ K i, r.ContinuousTransportAt P K i d)
     (w : TransportValues X G V) :
     Continuous (fun i => r.matchingDistance (d i) w) :=
@@ -259,7 +278,8 @@ theorem continuous_matchingDistance (h : ∀ K i, r.ContinuousTransportAt P K i 
 end Limits
 
 omit [Model X (Rn 4)] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace
-    X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Boundaryless X] [SmoothGroup G] [SmoothGroup H] in
+    X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Boundaryless X] [SmoothGroup G]
+      [SmoothGroup H] in
 theorem Agree.matchingDistance_zero (h : r.Agree univ a b) : r.matchingDistance a b = 0 := by
   obtain ⟨g, hg⟩ := h
   exact MatchingRule.matchingDistance_zero_of_intertwinesWithin _ (g := g) fun p =>
@@ -273,4 +293,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

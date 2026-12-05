@@ -9,17 +9,16 @@ public import LeanPool.ExoticFourSphere.Yamabe.Gauge.Configuration
 public import LeanPool.ExoticFourSphere.Yamabe.Dirac.SobolevOperators
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.OperatorPair
 
-namespace OAI
-
 /-!
 # Augmented operator on Sobolev spaces
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 noncomputable section
 
-set_option autoImplicit false
 open scoped Yamabe.NormedInstances
 
 namespace Yamabe.Gauge
@@ -41,7 +40,8 @@ def sobolevDomainIdentification : ConfigurationSpace B m →L[ℝ] diracDomain B
 /-- Output-plus-gauge coordinates → Dirac target coordinates. -/
 def sobolevTargetIdentification :
     OutputSpace B m × B.gaugeAlgebraBundle.SobolevSections m →L[ℝ] diracTarget B m :=
-  (B.equationTarget.sum B.gaugeAlgebraBundle).mapSobolev (B.push fullSymbol.τ) m (fun _ => targetIdentification.toContinuousLinearMap) ∘L
+  (B.equationTarget.sum B.gaugeAlgebraBundle).mapSobolev (B.push fullSymbol.τ) m (fun _ =>
+    targetIdentification.toContinuousLinearMap) ∘L
     B.equationTarget.sumSobolev B.gaugeAlgebraBundle m
 
 /-- Sobolev principal monopole operator. References LC spin and gauge A. -/
@@ -78,4 +78,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

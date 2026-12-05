@@ -12,11 +12,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 
-namespace OAI
-
 /-!
 # Dirac as a first-order operator
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -42,12 +42,14 @@ variable
 
 omit [FiniteDimensional ℝ T] [FiniteDimensional ℝ F] in
 private lemma firstOrder_of_smooth (hP : P.Regular ⊤)
-    (hs : ∀ {x u}, (P.push ρ).SmoothSectionAt ⊤ u x → (P.push τ).SmoothSectionAt ⊤ (operator σ θ ρ P A u) x) :
+    (hs : ∀ {x u}, (P.push ρ).SmoothSectionAt ⊤ u x → (P.push τ).SmoothSectionAt ⊤ (operator σ θ
+      ρ P A u) x) :
     FirstOrder (P.push ρ) (P.push τ) (operator σ θ ρ P A) (principalSymbol σ θ) where
   smooth := hs
   add hu hv := operatorWithin_add (mem_univ _) uniqueDiffOnLeaves_univ hu hv
   leibniz hf hu :=
-    operatorWithin_smul (mem_univ _) uniqueDiffOnLeaves_univ (Bundle.RegularWithin.self (hP _)) hf hu
+    operatorWithin_smul (mem_univ _) uniqueDiffOnLeaves_univ (Bundle.RegularWithin.self (hP _))
+      hf hu
 
 omit [FiniteDimensional ℝ T] in
 theorem EquivariantSymbol.firstOrder (he : EquivariantSymbol rot ρ τ σ)
@@ -129,4 +131,4 @@ end Yamabe.Dirac
 
 end
 end
-end OAI
+end ExoticFourSphere

@@ -8,9 +8,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.CountTransfer.Compatibility
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.EnergyHypotheses
 
-namespace OAI
+/-!
+# Localization: Cylinder Surgery
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 @[expose] public section
 noncomputable section
@@ -23,7 +26,8 @@ structure Surgery (s : CountTransfer) (b : HybridGeometry s.exterior) (A C ε e 
   good : b.Regular s.exteriorOrientation
   bound : b.Bound A C
   strong : b.GeometricEstimates (HybridGeometry.torsionTolerance A) C ε e
-  associatedEquation : b.AssociatedEquation s.exteriorOrientation s.exteriorBundle.bundle s.exteriorEquation A t
+  associatedEquation : b.AssociatedEquation s.exteriorOrientation s.exteriorBundle.bundle
+    s.exteriorEquation A t
   clean : ∀ x ∈ s.exteriorCollar.range, b.σ x = 0
   clamp : s.clamp = fun _ z => Energy.regularOrbitIntegral b s.exteriorEquation z - ε
 
@@ -33,4 +37,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

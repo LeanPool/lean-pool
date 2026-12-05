@@ -25,13 +25,13 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Regularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Bundle
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Curvature
 
-namespace OAI
-
 /-!
 The Weitzenböck identity gives an inequality for the Laplacian of the squared spinor norm. At
 a maximum it implies a uniform bound and, for the ordinary equation on a manifold with
 nonnegative scalar curvature, a vanishing result.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -45,13 +45,16 @@ namespace Yamabe.Monopole.Equation
 unit norm, and infinitesimal positive-spin acts by quaternion scalar
 multiplication. The contractions cost a sum of 4 × 4 terms. -/
 
-private abbrev κ := Dirac.curvatureTerm (V := ImaginaryQuaternion) Spinor.cliff Spinor.cliff' Spinor.spin.dLie
-private abbrev τ := Dirac.twistTerm (V := ImaginaryQuaternion) Spinor.cliff Spinor.cliff' Spinor.spin.dLie
+private abbrev κ := Dirac.curvatureTerm (V := ImaginaryQuaternion) Spinor.cliff Spinor.cliff'
+  Spinor.spin.dLie
+private abbrev τ := Dirac.twistTerm (V := ImaginaryQuaternion) Spinor.cliff Spinor.cliff'
+  Spinor.spin.dLie
 
 private theorem norm_pair (a : ImaginaryQuaternion) (v : Spinor) (i j : Fin 4) :
     ‖Spinor.cliff' (E4.basis i) (Spinor.cliff (E4.basis j) (Spinor.spin.dLie a v))‖ =
       ‖a‖ * ‖v‖ := by
-  rw [Spinor.norm_cliff', Spinor.norm_cliff, Spinor.dLie_spin, Spinor.norm_scalar, ImaginaryQuaternion.norm_quat,
+  rw [Spinor.norm_cliff', Spinor.norm_cliff, Spinor.dLie_spin, Spinor.norm_scalar,
+    ImaginaryQuaternion.norm_quat,
     E4.basis.norm_eq_one, E4.basis.norm_eq_one, one_mul, one_mul]
 
 private theorem sum16 {f : Fin 4 → Fin 4 → Spinor} {C : ℝ}
@@ -88,7 +91,8 @@ variable {X E : Type} [TopologicalSpace X] [Space X] [Model X E]
   {q : Equation X} {x : X} {C : ℝ}
 
 variable [FiniteDimensional ℝ E] [RegularModel X ⊤]
-  {B : Bundle X SpinGaugeGroup} (hB : B.Regular ⊤) (hq : q.RegularBackground B.rotationBundle) {z : Configuration X}
+  {B : Bundle X SpinGaugeGroup} (hB : B.Regular ⊤) (hq : q.RegularBackground B.rotationBundle)
+    {z : Configuration X}
 
 include hB hq
 
@@ -107,7 +111,8 @@ private theorem norm_nabla_le :
 
 private theorem heat_product (hz : B.SmoothConfigAt 2 z x) :
     q.heat z x / 2 =
-      ⟪B.positiveSpinors.laplacian q.metric (Connection.push SpinGaugeGroup.pos (q.conn z.A)) z.v x, z.v x⟫ +
+      ⟪B.positiveSpinors.laplacian q.metric (Connection.push SpinGaugeGroup.pos (q.conn z.A))
+        z.v x, z.v x⟫ +
         q.kineticDensity B z x := by
   have hi := (hq.solder x (Set.mem_univ x)).isInvertible
   have hc : B.SmoothConnectionAt 1 (q.conn z.A) x :=
@@ -149,7 +154,8 @@ private theorem heat_weitzenbock (r : ℝ) :
     q.heat z x / 2 =
       q.kineticDensity B z x + r * q.metric.scalar x / 4 * ‖z.v x‖ ^ 2 +
       ⟪q.prescription x (z.v x), Spinor.moment (z.v x)⟫ +
-      ⟪κ (spinCurvature B.rotationBundle q.solderForm q.rotationConnection x - r • spinCurvature B.rotationBundle q.solderForm (q.solderForm.leviCivita B.rotationBundle) x)
+      ⟪κ (spinCurvature B.rotationBundle q.solderForm q.rotationConnection x - r • spinCurvature
+        B.rotationBundle q.solderForm (q.solderForm.leviCivita B.rotationBundle) x)
         (z.v x), z.v x⟫ -
       ⟪τ (spinDifference B.rotationBundle q.solderForm q.rotationConnection x)
         (q.nabla B z.A z.v x ∘L (q.solderForm x).inverse), z.v x⟫ := by
@@ -176,11 +182,14 @@ theorem heat_ge (hC : 1 ≤ C) (hc : q.ControlAt B.rotationBundle C x) :
 
 /-- Weitzenböck identity in the ordinary case. -/
 theorem heat_ordinary
-    (ha : (q.rotationConnection : Connection X SO4) =ᶠ[𝓝 x] q.solderForm.leviCivita B.rotationBundle) (hr : q.prescription x = Spinor.moment) :
+    (ha : (q.rotationConnection : Connection X SO4) =ᶠ[𝓝 x] q.solderForm.leviCivita
+      B.rotationBundle) (hr : q.prescription x = Spinor.moment) :
     q.kineticDensity B z x + q.metric.scalar x / 4 * ‖z.v x‖ ^ 2 + ‖q.Fplus B z.A x‖ ^ 2 =
       q.heat z x / 2 := by
-  have hd : spinDifference B.rotationBundle q.solderForm q.rotationConnection x = 0 := by simp [spinDifference, ha.eq_of_nhds]
-  have hc : spinCurvature B.rotationBundle q.solderForm q.rotationConnection x = spinCurvature B.rotationBundle q.solderForm (q.solderForm.leviCivita B.rotationBundle) x := by
+  have hd : spinDifference B.rotationBundle q.solderForm q.rotationConnection x = 0
+    := by simp [spinDifference, ha.eq_of_nhds]
+  have hc : spinCurvature B.rotationBundle q.solderForm q.rotationConnection x
+    = spinCurvature B.rotationBundle q.solderForm (q.solderForm.leviCivita B.rotationBundle) x := by
     unfold spinCurvature Bundle.curvature
     rw [Bundle.curvatureWithin_congr (Set.mem_univ x) (ha.filter_mono nhdsWithin_le_nhds)]
   have hF : q.Fplus B z.A x = q.prescription x (z.v x) :=
@@ -247,7 +256,8 @@ theorem bound_of_compact [CompactSpace X]
   exact (hb x hi).trans (le_maxBound hC)
 
 theorem vanish_of_scalar_nonneg [CompactSpace X] [Boundaryless X]
-    (ha : q.rotationConnection = q.solderForm.leviCivita B.rotationBundle) (hr : ∀ x, q.prescription x = Spinor.moment)
+    (ha : q.rotationConnection = q.solderForm.leviCivita B.rotationBundle) (hr : ∀ x,
+      q.prescription x = Spinor.moment)
     (hscalar : ∀ x, 0 ≤ q.metric.scalar x)
     (hz : B.SmoothConfig 2 z) (hs : q.operator B z = 0) :
     z.v = 0 ∧ q.Fplus B z.A = 0 := by
@@ -270,4 +280,4 @@ end Yamabe.Monopole.Equation
 
 end
 end
-end OAI
+end ExoticFourSphere

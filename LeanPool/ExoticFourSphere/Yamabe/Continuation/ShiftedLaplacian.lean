@@ -25,8 +25,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.ConnectionFamilies
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothWithin.PartialDerivative
 import LeanPool.ExoticFourSphere.Yamabe.Continuation.FunctionalCalculus
 
-namespace OAI
-
 /-!
 # The shifted Laplacian on Sobolev spaces
 
@@ -34,6 +32,8 @@ It depends smoothly on auxiliary parameters; moreover modulo compact operators i
 depends only on the metric. This is general to any vector bundle, no need to assume an
 invariant inner product.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -49,7 +49,8 @@ variable [CompactSpace X]
 variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
 /-- Shifted negative Laplacian. -/
-@[expose] def D (P : VectorBundle X V) (g : Riemannian X) (A : VectorConnection X V) (a : ℝ) (u : X → V) : X → V :=
+@[expose] def D (P : VectorBundle X V) (g : Riemannian X) (A : VectorConnection X V) (a : ℝ) (u
+  : X → V) : X → V :=
   a • u - P.laplacian g A u
 
 /-- Its linearization (really, the operator itself). -/
@@ -85,9 +86,11 @@ private theorem mix_trace {x : X} {t : T}
 omit [MeasurableSpace X] [BorelSpace X] [CompactSpace X] in
 private theorem mix_diffOneConn {x : X} {t : T}
     (hP : P.Regular ⊤) (hg : Riemannian.MetricFamilyAt ⊤ g t x) (hA : P.MixedConnection ⊤ m A t x) :
-    ((tangentBundle X).hom P).MixedConnection ⊤ m (fun s => VectorConnection.hom (g s).leviCivita (A s)) t x := by
+    ((tangentBundle X).hom P).MixedConnection ⊤ m (fun s => VectorConnection.hom (g
+      s).leviCivita (A s)) t x := by
   have hlc : (tangentBundle X).ConnectionFamilyAt ⊤ (fun s => (g s).leviCivita) t x :=
-    Riemannian.MetricFamilyWithin.cFam_leviCivitaWithin ⊤ (g := g) (hg.of_le le_top) trivial uniqueDiffOnLeaves_univ
+    Riemannian.MetricFamilyWithin.cFam_leviCivitaWithin ⊤ (g := g) (hg.of_le le_top) trivial
+      uniqueDiffOnLeaves_univ
   exact hlc.mixedConnection.hom hA (regular_tangentBundle X x) (hP x)
 
 omit [MeasurableSpace X] [BorelSpace X] [CompactSpace X] in
@@ -96,11 +99,13 @@ private theorem mix_codiv {x : X} {t : T}
     {α : T → X → Rn 4 →L[ℝ] V}
     (h : ((tangentBundle X).hom P).MixedSection ⊤ (m+1) α t x) :
     P.MixedSection ⊤ m (fun s => P.covariantDivergence (g s) (A s) (α s)) t x :=
-  mix_trace hg ((mix_diffOneConn hP hg hA).covariantDerivative ((regular_tangentBundle X x).hom (hP x)) h)
+  mix_trace hg ((mix_diffOneConn hP hg hA).covariantDerivative ((regular_tangentBundle X x).hom
+    (hP x)) h)
 
 omit [MeasurableSpace X] [BorelSpace X] [CompactSpace X] in
 private theorem mix_D {x : X} {t : T}
-    (hP : P.Regular ⊤) (hg : Riemannian.MetricFamilyAt ⊤ g t x) (hA : P.MixedConnection ⊤ (m+1) A t x)
+    (hP : P.Regular ⊤) (hg : Riemannian.MetricFamilyAt ⊤ g t x) (hA
+      : P.MixedConnection ⊤ (m+1) A t x)
     (hu : P.MixedSection ⊤ (m+2) u t x) :
     P.MixedSection ⊤ m (fun s => D P (g s) (A s) a (u s)) t x :=
   ((hu.lower (show m ≤ m+2 by exact Nat.le_add_right ..)).const_smul a).sub
@@ -115,8 +120,10 @@ private theorem mix_covD_sub {x : X} {t : T}
       (fun s => P.covariantDerivative (A s) (u s) - P.covariantDerivative (B s) (u s)) t x := by
   have h := hA.sub hB
   rw [ad_gl] at h
-  refine MixedSectionWithin.congr (h.clm_flip.clm_apply hu) (Filter.Eventually.of_forall fun z => ?_)
-  rw [Pi.sub_apply, sub_eq_iff_eq_add', covariantDerivative, covariantDerivative, ← covariantDerivativeWithin_add_conn, add_sub_cancel]
+  refine MixedSectionWithin.congr (h.clm_flip.clm_apply hu) (Filter.Eventually.of_forall fun z
+    => ?_)
+  rw [Pi.sub_apply, sub_eq_iff_eq_add', covariantDerivative, covariantDerivative,
+    ← covariantDerivativeWithin_add_conn, add_sub_cancel]
 
 omit [MeasurableSpace X] [BorelSpace X] [CompactSpace X] in
 /-- So do codivergences, with fixed metric. -/
@@ -125,7 +132,8 @@ private theorem mix_codiv_sub {x : X} {t : T}
     (hA : P.MixedConnection ⊤ m A t x) (hB : P.MixedConnection ⊤ m B t x)
     {α : T → X → Rn 4 →L[ℝ] V}
     (h : ((tangentBundle X).hom P).MixedSection ⊤ m α t x) :
-    P.MixedSection ⊤ m (fun s => P.covariantDivergence (g s) (A s) (α s) - P.covariantDivergence (g s) (B s) (α s)) t x := by
+    P.MixedSection ⊤ m (fun s => P.covariantDivergence (g s) (A s) (α s) - P.covariantDivergence
+      (g s) (B s) (α s)) t x := by
   refine MixedSectionWithin.congr (mix_trace hg (P := P)
       (mix_covD_sub (mix_diffOneConn hP hg hA) (mix_diffOneConn hP hg hB) h))
     (Filter.Eventually.of_forall fun z => ?_)
@@ -150,7 +158,8 @@ private theorem mix_D_sub
   have h₃ := ((hu t x).lower (Nat.le_succ m)).const_smul (a-b)
   refine MixedSectionWithin.congr (h₃.sub (h₁.add h₂)) (Filter.Eventually.of_forall fun z => ?_)
   unfold D Bundle.laplacian Bundle.laplacianWithin Bundle.covariantDivergence
-  rw [Bundle.covariantDivergenceWithin_sub uniqueDiffOnLeaves_univ trivial ((hdA z.1 z.2).right (one_reg m))
+  rw [Bundle.covariantDivergenceWithin_sub uniqueDiffOnLeaves_univ trivial ((hdA z.1 z.2).right
+    (one_reg m))
     ((hdB z.1 z.2).right (one_reg m))]
   simp only [Pi.sub_apply, Pi.smul_apply, sub_smul, covariantDerivative]
   abel
@@ -170,11 +179,13 @@ theorem smoothAt_op
     (hA : ∀ t x, P.MixedConnection ⊤ (m+1) A t x) (a : ℝ) (t : T) :
     SmoothAt ⊤ (fun s => op P m (g s) (A s) a) t := by
   have h : SmoothAt ⊤
-      (fun z : T × P.SobolevSections (m+2) => P.toSobolev m (D P (g z.1) (A z.1) a z.2.val)) (t,0) := by
+      (fun z : T × P.SobolevSections (m+2) => P.toSobolev m (D P (g z.1) (A z.1) a z.2.val))
+        (t,0) := by
     refine ((mixedSection_iff (F := fun z : T × P.SobolevSections (m+2) =>
       D P (g z.1) (A z.1) a z.2.val) hP).mp ?_).2
     intro x
-    have hg' : Riemannian.MetricFamilyAt ⊤ (fun z : T × P.SobolevSections (m+2) => g z.1) (t,0) x := by
+    have hg' : Riemannian.MetricFamilyAt ⊤ (fun z : T × P.SobolevSections (m+2) =>
+      g z.1) (t,0) x := by
       have hh := Bundle.SmoothFiberMetricWithin.comp
         (f := fun z : (T × P.SobolevSections (m+2)) × X => (z.1.1,z.2))
         (y := ((t,0),x)) (u := Set.univ)
@@ -202,8 +213,10 @@ omit [MeasurableSpace X] [BorelSpace X] in
 theorem op_val (hP : P.Regular ⊤) (hg : g.SmoothMetric ⊤) (hA : P.SobolevConnection (m+1) A)
     (u : P.SobolevSections (m+2)) :
     (op P m g A a u).val = D P g A a u.val := by
-  have h (v : P.SobolevSections (m+2)) := (mixedSection_iff (F := fun v : P.SobolevSections (m+2) => D P g A a v.val) hP).mp fun x =>
-    mix_D (a := a) hP (rf_const hg v x) hA.mixedConnectionWithin ((smoothAt_iff_mixedSection hP).mp smoothAt_id x)
+  have h (v : P.SobolevSections (m+2)) := (mixedSection_iff (F := fun v
+    : P.SobolevSections (m+2) => D P g A a v.val) hP).mp fun x =>
+    mix_D (a := a) hP (rf_const hg v x) hA.mixedConnectionWithin ((smoothAt_iff_mixedSection
+      hP).mp smoothAt_id x)
   have hh (v : P.SobolevSections (m+2)) := val_toSobolev (h v).1.self_of_nhds
   rw [op, fderiv_homogeneous (h 0).2 _ u, hh]
   intro c v
@@ -223,7 +236,8 @@ theorem compact_op_sub (hP : P.Regular ⊤) (hg : g.SmoothMetric ⊤)
     IsCompactOperator ⇑(op P m g A a - op P m g B b) := by
   let F := fun u : P.SobolevSections (m+1) => D P g A a u.val - D P g B b u.val
   have h (u : P.SobolevSections (m+1)) := (mixedSection_iff (F := F) hP).mp
-    (mix_D_sub hP (rf_const hg) (fun _ _ => hA.mixedConnectionWithin) (fun _ _ => hB.mixedConnectionWithin)
+    (mix_D_sub hP (rf_const hg) (fun _ _ => hA.mixedConnectionWithin) (fun _ _ =>
+      hB.mixedConnectionWithin)
       (fun _ => (smoothAt_iff_mixedSection hP).mp smoothAt_id) u)
   have heq : ⇑(op P m g A a - op P m g B b) =
       (fun u => P.toSobolev m (F u)) ∘ P.lower (m+2) (m+1) := by
@@ -243,4 +257,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

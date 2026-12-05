@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 
-namespace OAI
-
 /-!
 # Smooth dependence on a vector variable; continuous dependence on parameters
 
@@ -16,6 +14,8 @@ namespace OAI
 order `n` exist and are jointly continuous in space and the parameter.
 This is a building block for defining smooth spaces in the project.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -38,4 +38,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

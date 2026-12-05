@@ -11,8 +11,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Model
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BumpExistence
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.BoundarySurjectivity
 
-namespace OAI
-
 /-!
 Component tests for spaces of maps to the gauge group.
 
@@ -21,7 +19,7 @@ and to include smooth families. We use the smooth homotopy theorem
 of the HasSmoothBumps library on a dense subspace.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 
@@ -45,7 +43,8 @@ theorem component_iff
     (lift : ∀ u ∈ A, HomotopicToOne (j u) → Joined u 1)
     (h : H) :
     h ∈ connectedComponent 1 ↔ HomotopicToOne (j h) := by
-  have propagate {u v : H} (hu : HomotopicToOne (j u)) (huv : Joined u v) : HomotopicToOne (j v) := by
+  have propagate {u v : H} (hu : HomotopicToOne (j u)) (huv : Joined u v) : HomotopicToOne (j v)
+    := by
     obtain ⟨p⟩ := huv.symm
     apply hu.of_homotopy (fun z => j (p z.1) z.2)
     · exact hj.comp ((p.continuous.comp continuous_fst).prodMk continuous_snd)
@@ -143,4 +142,4 @@ end Yamabe.TorusCap.Marking.ReferenceSolution
 
 end
 
-end OAI
+end ExoticFourSphere

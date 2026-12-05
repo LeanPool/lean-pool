@@ -13,9 +13,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusOrientation
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.OrthogonalAction
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinAxes
 
-namespace OAI
+/-!
+# Torus Cap: Disk Bundle Coframe Data
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.TorusCap
 
@@ -52,10 +55,11 @@ structure CoframeIdentities : Prop where
     Riemannian.pull (markedPolar p ∘ reverseRadius) (Solder.metric (ambient p)) z =
       Solder.metric Hexagonal.frame z
   collar_pos (p) {z} (hz : 3/5 ≤ (reverseRadius z).1) :
-    ((Orientation.prod Orientation.real threeTorusOrientation) z).Pos orientation (diff (markedPolar p ∘ reverseRadius) z)
+    ((Orientation.prod Orientation.real threeTorusOrientation) z).Pos orientation (diff
+      (markedPolar p ∘ reverseRadius) z)
 
 end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

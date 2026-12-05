@@ -17,14 +17,14 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.RepresentationD
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Tangent
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.ChiralActionLie
 
-namespace OAI
-
 /-!
 # Infinitesimal gauge action
 
 Linearity in the generator, naturality, regularity, and interpretation as
 the derivative along a one-parameter group of gauge transformations.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -46,7 +46,8 @@ variable {B C : Bundle X SpinGaugeGroup} {ξ η : X → Monopole.GaugeAlgebra} {
 
 omit [RegularModel X ⊤] in
 theorem actionDerivativeWithin_A :
-    (B.actionDerivativeWithin ξ z s).A = -B.gaugeAlgebraBundle.covariantDerivativeWithin (Connection.ad AdjointGaugeGroup z.A) ξ s := rfl
+    (B.actionDerivativeWithin ξ z s).A = -B.gaugeAlgebraBundle.covariantDerivativeWithin
+      (Connection.ad AdjointGaugeGroup z.A) ξ s := rfl
 
 omit [RegularModel X ⊤] in
 theorem actionDerivativeWithin_v :
@@ -81,7 +82,8 @@ theorem actionDerivativeWithin_A_one (ξ : X → Monopole.GaugeAlgebra) (z : Con
     (s : Set X) (x : X) (v : E) :
     ((1 : Bundle X SpinGaugeGroup).actionDerivativeWithin ξ z s).A x v =
       -diffWithin ξ s x v + Lie.ad AdjointGaugeGroup (ξ x) (z.A x v) := by
-  rw [actionDerivativeWithin_A, gaugeAlgebraBundle, push_one, Pi.neg_apply, one_covariantDerivativeWithin]
+  rw [actionDerivativeWithin_A, gaugeAlgebraBundle, push_one, Pi.neg_apply,
+    one_covariantDerivativeWithin]
   change -(_ + Lie.ad AdjointGaugeGroup (z.A x v) (ξ x)) = _
   rw [neg_add, Lie.ad_skew, neg_neg]
   rfl
@@ -96,7 +98,8 @@ theorem actionDerivativeWithin_zero : B.actionDerivativeWithin 0 z s = 0 := by
 theorem actionDerivativeWithin_add (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hξ : B.gaugeAlgebraBundle.SmoothSectionWithin 1 ξ s x)
     (hη : B.gaugeAlgebraBundle.SmoothSectionWithin 1 η s x) :
-    B.actionDerivativeWithin (ξ+η) z s x = B.actionDerivativeWithin ξ z s x + B.actionDerivativeWithin η z s x := by
+    B.actionDerivativeWithin (ξ+η) z s x = B.actionDerivativeWithin ξ z s x
+      + B.actionDerivativeWithin η z s x := by
   apply Prod.ext
   · change -B.gaugeAlgebraBundle.covariantDerivativeWithin _ (ξ+η) s x = _
     rw [covariantDerivativeWithin_add hx hs hξ hη, neg_add]; rfl
@@ -127,22 +130,29 @@ theorem actionDerivativeWithin_pullWithin {B : Bundle Y SpinGaugeGroup}
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (ht : UniqueDiffOnLeaves t)
     (hf : SmoothWithin 1 f s x) (hm : MapsTo f s t)
     (hξ : B.gaugeAlgebraBundle.SmoothSectionWithin 1 ξ t (f x)) :
-    (B.pull f).actionDerivativeWithin (ξ ∘ f) (z.pullW f s) s x = (B.actionDerivativeWithin ξ z t).pullW f s x :=
+    (B.pull f).actionDerivativeWithin (ξ ∘ f) (z.pullW f s) s x = (B.actionDerivativeWithin ξ z
+      t).pullW f s x :=
   Prod.ext (congrArg Neg.neg
-    (covariantDerivativeWithin_pullWithin (A := Connection.ad AdjointGaugeGroup z.A) hx hs ht hf hm hξ)) rfl
+    (covariantDerivativeWithin_pullWithin (A := Connection.ad AdjointGaugeGroup z.A) hx hs ht hf
+      hm hξ)) rfl
 
 theorem actionDerivativeWithin_actWithin {k : X → SpinGaugeGroup}
-    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hB : B.RegularWithin 1 s x) (hC : C.RegularWithin 1 s x)
-    (hk : B.SmoothBundleMapWithin C 1 k s x) (hξ : B.gaugeAlgebraBundle.SmoothSectionWithin 1 ξ s x) :
-    C.actionDerivativeWithin (fun y => SpinGaugeGroup.adGauge (k y) (ξ y)) (B.actWithin C k z s) s x =
+    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hB : B.RegularWithin 1 s x) (hC
+      : C.RegularWithin 1 s x)
+    (hk : B.SmoothBundleMapWithin C 1 k s x) (hξ : B.gaugeAlgebraBundle.SmoothSectionWithin 1 ξ
+      s x) :
+    C.actionDerivativeWithin (fun y => SpinGaugeGroup.adGauge (k y) (ξ y)) (B.actWithin C k z s)
+      s x =
       (B.actionDerivativeWithin ξ z s).linAct k x := by
   refine Prod.ext ?_ (SpinGaugeGroup.act_pos _ _ _)
   change -C.gaugeAlgebraBundle.covariantDerivativeWithin (Connection.ad AdjointGaugeGroup _) _ s x =
-    (SpinGaugeGroup.adGauge (k x)).toContinuousLinearMap ∘L (-B.gaugeAlgebraBundle.covariantDerivativeWithin _ ξ s x)
+    (SpinGaugeGroup.adGauge (k x)).toContinuousLinearMap ∘L
+      (-B.gaugeAlgebraBundle.covariantDerivativeWithin _ ξ s x)
   rw [ContinuousLinearMap.comp_neg]
   apply congrArg Neg.neg
   refine (covariantDerivativeWithin_congr hx ?_ EventuallyEq.rfl).trans
-    (covariantDerivativeWithin_gaugeWithin hx hs (hB.push SpinGaugeGroup.adGauge).self (hC.push SpinGaugeGroup.adGauge).self
+    (covariantDerivativeWithin_gaugeWithin hx hs (hB.push SpinGaugeGroup.adGauge).self (hC.push
+      SpinGaugeGroup.adGauge).self
       (hk.push SpinGaugeGroup.adGauge) hξ)
   exact (gaugeWithin_push (Lie.Ad AdjointGaugeGroup) hx hs (hk.push SpinGaugeGroup.adj) z.A).symm
 
@@ -153,14 +163,17 @@ theorem SmoothConfigWithin.actionDerivativeWithin (hz : B.SmoothConfigWithin n z
     (hB : B.RegularWithin (n+1) s x) (hξ : B.gaugeAlgebraBundle.SmoothSectionWithin (n+1) ξ s x) :
     B.configDifferences.SmoothSectionWithin n (B.actionDerivativeWithin ξ z s) s x := by
   have hA := hz.A.ad hx hs ((hB.push SpinGaugeGroup.adj).of_le le_add_self)
-  have ha : (B.gaugeAlgebraBundle.hom (B.positiveSpinors.hom B.positiveSpinors)).SmoothSectionWithin n (fun _ => Spinor.act) s x :=
+  have ha : (B.gaugeAlgebraBundle.hom (B.positiveSpinors.hom
+    B.positiveSpinors)).SmoothSectionWithin n (fun _ => Spinor.act) s x :=
     smoothSectionWithin_intertwiner₂ (fun y => SpinGaugeGroup.act_pos (B.frame x y))
-  exact (hA.covariantDerivativeWithin hx hs (hB.push SpinGaugeGroup.adGauge) hξ).neg.prodMk ((ha.clm_apply (hξ.of_le le_self_add)).clm_apply hz.v)
+  exact (hA.covariantDerivativeWithin hx hs (hB.push SpinGaugeGroup.adGauge) hξ).neg.prodMk
+    ((ha.clm_apply (hξ.of_le le_self_add)).clm_apply hz.v)
 
 theorem SmoothConfig.actionDerivative (hz : B.SmoothConfig n z) (hB : B.Regular (n+1))
     (hξ : B.gaugeAlgebraBundle.SmoothSection (n+1) ξ) :
     B.configDifferences.SmoothSection n (B.actionDerivative ξ z) :=
-  fun x => SmoothConfigWithin.actionDerivativeWithin (hz x) (mem_univ _) uniqueDiffOnLeaves_univ (hB x) (hξ x)
+  fun x => SmoothConfigWithin.actionDerivativeWithin (hz x) (mem_univ _) uniqueDiffOnLeaves_univ
+    (hB x) (hξ x)
 
 section Exponential
 
@@ -179,11 +192,13 @@ private theorem deriv_logDerivativeWithin (hx : x ∈ s) (hs : UniqueDiffOnLeave
     -- Ordinary derivative commutes with constant scalar multiplication:
     -- special case of the covariant derivative for trivial bundle + zero connection.
     have hv' : diffWithin (t • v) s x = t • diffWithin v s x := by
-      rw [← one_covariantDerivativeWithin_zero_conn, covariantDerivativeWithin_const_smul hx hs, one_covariantDerivativeWithin_zero_conn]
+      rw [← one_covariantDerivativeWithin_zero_conn, covariantDerivativeWithin_const_smul hx hs,
+        one_covariantDerivativeWithin_zero_conn]
     rw [← hv']
     exact diffWithin_comp hx hs ((hm.of_le (by decide)) _)
       (smoothWithin_const.smul hv) (mapsTo_univ _ _)
-  have hd : Smooth 1 (Lie.logDerivative (Lie.exp G)) := (Lie.smooth_logDerivative_exp G).of_le le_top
+  have hd : Smooth 1 (Lie.logDerivative (Lie.exp G)) := (Lie.smooth_logDerivative_exp G).of_le
+    le_top
   have h := smooth_iff.mp (hd.comp ((smooth_id (X := ℝ)).smul (smooth_const (y := v x))))
   have d := h.differentiable (by simp) (0 : ℝ)
   simpa [rw1, Function.comp_def, Lie.logDerivative_exp_zero] using
@@ -191,7 +206,8 @@ private theorem deriv_logDerivativeWithin (hx : x ∈ s) (hs : UniqueDiffOnLeave
 
 /-- The negative covariant derivative is the differential of forward gauge action. -/
 theorem hasDerivAt_gaugeWithin_exp {P : Bundle X G}
-    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hv : P.ad.SmoothSectionWithin 1 v s x) (A : Connection X G) :
+    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hv : P.ad.SmoothSectionWithin 1 v s x) (A
+      : Connection X G) :
     HasDerivAt (fun t : ℝ => P.gaugeWithin P (fun y => Lie.exp G (t • v y)) A s x)
       (-P.ad.covariantDerivativeWithin (Connection.ad G A) v s x) 0 := by
   let w y := (P.ad.frame x y).symm (v y)
@@ -208,7 +224,8 @@ theorem hasDerivAt_gaugeWithin_exp {P : Bundle X G}
       Lie.ad G (v x) ∘L A x + diffWithin (fun y => -w y) s x := by
     have hw' : diffWithin (fun y => -w y) s x = -diffWithin w s x := by
       change diffWithin (-w) s x = _
-      rw [← one_covariantDerivativeWithin_zero_conn, covariantDerivativeWithin_neg hx hs, one_covariantDerivativeWithin_zero_conn]
+      rw [← one_covariantDerivativeWithin_zero_conn, covariantDerivativeWithin_neg hx hs,
+        one_covariantDerivativeWithin_zero_conn]
     rw [hw', covariantDerivativeWithin, neg_add_rev]
     congr 1
     ext z
@@ -237,7 +254,8 @@ theorem hasDerivAt_actWithin_exp (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
   refine (hasDerivAt_gaugeWithin_exp (P := B.adjointGaugeBundle) hx hs hξ z.A).prodMk ?_
   have ht (t : ℝ) : t • ((0, ξ x) : Lie SpinGaugeGroup) = (0, t • ξ x) :=
     Prod.ext (smul_zero _) rfl
-  simpa [ht, SpinGaugeGroup.dLie_pos_gauge] using SpinGaugeGroup.pos.hasDerivAt_expGL_apply (0, ξ x) (z.v x)
+  simpa [ht, SpinGaugeGroup.dLie_pos_gauge] using SpinGaugeGroup.pos.hasDerivAt_expGL_apply (0,
+    ξ x) (z.v x)
 
 theorem hasDerivAt_act_exp (hξ : B.gaugeAlgebraBundle.SmoothSectionAt 1 ξ x) (z : Configuration X) :
     HasDerivAt (fun t : ℝ => B.act B (fun y => Lie.exp SpinGaugeGroup (0, t • ξ y)) z x)
@@ -249,4 +267,4 @@ end Yamabe
 
 end
 
-end OAI
+end ExoticFourSphere

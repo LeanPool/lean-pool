@@ -12,9 +12,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.SmoothMetric
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 
-namespace OAI
-
 /-! Regularity of metric density. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -62,19 +62,23 @@ lemma SmoothFiberMetricWithin.rel [FiniteDimensional ℝ E]
   have hs := Gram.smoothAt_relativeDensity (r := r)
     ((is_gram hg).pull (A := (P.frame x x).toContinuousLinearMap) (P.frame x x).injective)
     ((is_gram hh).pull (A := (P.frame x x).toContinuousLinearMap) (P.frame x x).injective)
-  refine (hs.comp_smoothWithin_of_eq ((frame_smoothWithin hg).prodMk (frame_smoothWithin hh)) rfl).congr_of_insert (fun y _ => ?_)
-  exact (Gram.relativeDensity_pull _ _ (p := (P.frame x y).toContinuousLinearMap) (P.frame x y).bijective).symm
+  refine (hs.comp_smoothWithin_of_eq ((frame_smoothWithin hg).prodMk (frame_smoothWithin hh))
+    rfl).congr_of_insert (fun y _ => ?_)
+  exact (Gram.relativeDensity_pull _ _ (p := (P.frame x y).toContinuousLinearMap) (P.frame x
+    y).bijective).symm
 
 lemma SmoothFiberMetricWithin.density (hg : P.SmoothFiberMetricWithin r g s x)
     {e : X → (Fin n → ℝ) →L[ℝ] E}
-    (he : ((1 : VectorBundle X (Fin n → ℝ)).hom P).SmoothSectionWithin r e s x) (hi : Injective (e x)) :
+    (he : ((1 : VectorBundle X (Fin n → ℝ)).hom P).SmoothSectionWithin r e s x) (hi
+      : Injective (e x)) :
     SmoothWithin r (fun y => (g y).density (e y)) s x := by
   let b (y) := (P.frame x y).symm.toContinuousLinearMap.comp (e y)
   have hb : SmoothWithin r b s x := he
   have hs := Gram.smoothAt_density (r := r)
     ((is_gram hg).pull (A := (P.frame x x).toContinuousLinearMap) (P.frame x x).injective)
     (show Injective (b x) from (P.frame x x).symm.injective.comp hi)
-  refine (hs.comp_smoothWithin_of_eq ((frame_smoothWithin hg).prodMk hb) rfl).congr_of_insert (fun y _ => ?_)
+  refine (hs.comp_smoothWithin_of_eq ((frame_smoothWithin hg).prodMk hb) rfl).congr_of_insert
+    (fun y _ => ?_)
   change _ = ((g y).pull (P.frame x y).toContinuousLinearMap).density (b y)
   rw [Gram.density_pull]
   refine congrArg (g y).density ?_
@@ -100,20 +104,23 @@ lemma SmoothMetricOn.smoothOn_relativeDensity [FiniteDimensional ℝ E]
   fun x hx => SmoothMetricWithin.smoothWithin_relativeDensity (hg x hx) (hh x hx)
 
 lemma density_equivAt (g : Riemannian X) (x) : (g.density n).EquivariantAt x := Gram.density_comp _
-lemma density_equivOn (g : Riemannian X) : (g.density n).EquivariantOn s := fun x _ => density_equivAt g x
+lemma density_equivOn (g : Riemannian X) : (g.density n).EquivariantOn s := fun x _ =>
+  density_equivAt g x
 
 lemma SmoothMetricOn.density_goodPosOn (hg : g.SmoothMetricOn r s) (n : ℕ) :
     (g.density n).RegularPositiveOn s := by
   refine ⟨⟨density_equivOn g, fun x hx e => ?_⟩,
     fun x hx _ he => (Bundle.is_gram (hg x hx)).density_pos he.injective⟩
   have hc := Gram.continuous_density.continuousAt.comp_continuousWithinAt
-    ((Bundle.frame_smoothWithin (hg x hx)).continuousWithinAt.prodMk (continuousWithinAt_const (b := e)))
+    ((Bundle.frame_smoothWithin (hg x hx)).continuousWithinAt.prodMk (continuousWithinAt_const
+      (b := e)))
   exact hc.congr (fun y _ => (Gram.density_pull ..).symm) (Gram.density_pull ..).symm
 
 lemma density_pullWithin (g : Riemannian Y) (f : X → Y) (s : Set X) :
     (g.pullWithin f s).density n = (g.density n).pullWithin f s := by
   funext x e
-  change ((g (f x)).pull (diffWithin f s x)).density e = (g (f x)).density ((diffWithin f s x).comp e)
+  change ((g (f x)).pull (diffWithin f s x)).density e = (g (f x)).density ((diffWithin f s
+    x).comp e)
   exact Gram.density_pull ..
 
 lemma ratio_density (hn : Module.finrank ℝ E = n) (g h : Riemannian X) :
@@ -148,4 +155,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

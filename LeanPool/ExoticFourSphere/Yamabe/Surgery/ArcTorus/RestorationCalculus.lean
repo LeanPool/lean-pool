@@ -14,15 +14,6 @@ import Mathlib.Analysis.Calculus.Deriv.Support
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.FormsPullback
 
-namespace OAI
-
-public section
-noncomputable section
-namespace Yamabe.Surgery.ArcTorus.Restoration
-
-open Set Filter Topology
-open scoped ContDiff
-
 /-!
 ## Profiles varying transversely
 
@@ -31,6 +22,15 @@ The shape coordinate d will later depend slowly on a transverse cusp momentum.
 We need estimates uniform through pinching, including control of the d-derivatives
 of log U and V.
 -/
+
+namespace ExoticFourSphere
+
+public section
+noncomputable section
+namespace Yamabe.Surgery.ArcTorus.Restoration
+
+open Set Filter Topology
+open scoped ContDiff
 
 @[expose] section
 
@@ -204,8 +204,10 @@ def UniformProfileBounds (U V : Profile₂) : Prop :=
   ∃ C ≥ 1, ∀ s, 0 < s → s ≤ 1 / 256 → ∀ p, |p| ≤ 1 →
     ProfileBounds U V s p C (C / s)
 
+/-- Size defined by `Real.exp (-d)`. -/
 def size (d : ℝ) : ℝ := Real.exp (-d)
 
+/-- Phase defined by `Real.smoothTransition (d - logCutoff)`. -/
 def phase (d : ℝ) : ℝ := Real.smoothTransition (d - logCutoff)
 
 /-- Blend two radial profiles; same formula for U and V. -/
@@ -474,7 +476,8 @@ theorem inverse (hx : 0 < z 0) (h : ProfileBounds U V (z 0) (z 1) C speed) :
 
 private theorem logWeight (V : Profile₂) (hx : 0 < z 0) (hu : 0 < U (z 0) (z 1)) :
     (mixed U V z).logWeight = V (z 0) (z 1) + Real.log (U (z 0) (z 1)) / 2 := by
-  rw [MetricCoefficients.logWeight, det, Real.log_mul (by positivity) hu.ne', Real.log_inv, Real.log_pow]
+  rw [MetricCoefficients.logWeight, det, Real.log_mul (by positivity) hu.ne', Real.log_inv,
+    Real.log_pow]
   simp only [mixed, MetricCoefficients.pack]
   push_cast
   ring
@@ -599,6 +602,7 @@ theorem grad_le (hx : 0 < z 0) (h : ProfileBounds U V (z 0) (z 1) C speed) :
   rw [abs_div, abs_of_pos (by norm_num : (0:ℝ) < 2)]
   exact add_le_add h.speedV (div_le_div_of_nonneg_right h.speedU (by norm_num))
 
+/-- Mirror defined by `!![1, 0; 0, -1]`. -/
 def mirror : Mat := !![1, 0; 0, -1]
 
 theorem mirror_det : mirror.det = -1 := by
@@ -632,4 +636,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

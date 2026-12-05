@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ProductGeometry.SurfaceProfileData
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.ExceptionalProfile
 
-namespace OAI
+/-!
+# Product Geometry: Surface Corner Profile Data
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -25,4 +29,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -16,11 +16,11 @@ import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Data.Nat.Pairing
 import Mathlib.Tactic.Group
 
-namespace OAI
-
 /-!
 Implementation of principal bundle homotopy invariance by local moves.
 -/
+
+namespace ExoticFourSphere
 
 open Set Filter Topology
 
@@ -55,7 +55,7 @@ lemma schedule {X M : Type*} [TopologicalSpace X] [Nonempty M]
     (step : M → ℝ × X → ℝ)
     (hc : ∀ m, Continuous (step m))
     (hnn : ∀ m p, 0 ≤ step m p)
-    (hm : ∀ p ∈ Icc (0:ℝ) 1 ×ˢ s, ∃ m, 0 < step m p) :
+    (hm : ∀ p ∈ Icc (0 : ℝ) 1 ×ˢ s, ∃ m, 0 < step m p) :
     ∃ sched : ℕ → M, ∀ x ∈ s, ∀ a : ℕ → ℝ, a 0 = 0 →
       (∀ n, a (n+1) = a n + step (sched n) (a n, x)) →
       ∃ n, 1 < a n := by
@@ -93,7 +93,7 @@ lemma schedulePayload {X Y : Type*} [TopologicalSpace X] {s : Set X}
     (hs : IsLindelof s)
     (Regular : (X → ℝ) → (X → Y) → Prop)
     (init : ∃ b, Regular (fun _ => 0) b)
-    (advance : ∀ p ∈ Icc (0:ℝ) 1 ×ˢ s, ∃ f : ℝ × X → ℝ,
+    (advance : ∀ p ∈ Icc (0 : ℝ) 1 ×ˢ s, ∃ f : ℝ × X → ℝ,
       Continuous f ∧ (∀ q, 0 ≤ f q) ∧ 0 < f p ∧
       ∀ a b, Regular a b →
       ∃ c, Regular (fun x => a x + f (a x, x)) c ∧
@@ -488,9 +488,9 @@ public theorem frame_contractible {Q : Bundle X G} {f : ℝ × X → X} {x₀ : 
 
 end Yamabe.Manifolds.Bundle.HomotopyLifting
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Homotopy invariance of principal bundles
@@ -591,4 +591,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,9 +8,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.Shift
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Hexagonal.Frame
 
-namespace OAI
+/-!
+# Disk Bundle: Algebra Data
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.TorusCap
 
@@ -25,10 +28,12 @@ def firstPlaneGenerator : E4 →L[ℝ] E4 :=
 
 lemma firstPlaneGenerator_apply (v) : firstPlaneGenerator v = E4.mk (-v 1) (v 0) 0 0 := rfl
 
+/-- Area 01 defined by `x 0 * y 1 - x 1 * y 0`. -/
 def area01 (x y : E4) : ℝ := x 0 * y 1 - x 1 * y 0
 
 namespace DiskBundle
 
+/-- Abbreviation for `ℝ × ℝ × ℝ × ℝ`. -/
 abbrev PolarVec := ℝ × ℝ × ℝ × ℝ
 
 /-- Derivative in polar coordinates, angular parameter in turns. -/
@@ -104,7 +109,8 @@ structure DiskBundle.DeterminantIdentities : Prop where
   det_cigar (p) {r} (hr : 0 ≤ r) : 0 < (cigar p r).det r
 
 structure CoordinateIdentities :
-    Prop extends DiskBundle.RotationIdentities, DiskBundle.ProfileBounds, DiskBundle.DeterminantIdentities where
+    Prop extends DiskBundle.RotationIdentities, DiskBundle.ProfileBounds,
+      DiskBundle.DeterminantIdentities where
   rd_polar (z) : radius (polar z) = |z.1|
   arg_polar (z) (hz : 0 < z.1) : arg (polar z).1 = z.2.1
   solder_euclidean (d : Radial) (w) (hm : d.mer = 2 * π * radius w) (hv : d.vol = 1)
@@ -138,4 +144,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

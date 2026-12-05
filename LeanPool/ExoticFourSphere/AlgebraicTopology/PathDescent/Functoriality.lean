@@ -8,12 +8,12 @@ module
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.PathDescent.Arrows
 public import Mathlib.Tactic.Group
 
-namespace OAI
+/-! # Basepoints and maps -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! # Basepoints and maps -/
-set_option autoImplicit false
 namespace AlgebraicTopology.PathDescent
 open scoped PathOrder
 open Path.Homotopic.Quotient
@@ -35,10 +35,12 @@ lemma pathClass_two_paths_eq {f : C(W, X)} {g : C(W, Y)} {r : C(X, Z)} {s : C(Y,
   rw [← Path.Homotopic.Quotient.map_comp, ← Path.Homotopic.Quotient.map_comp]
   exact pathClass_map_eq (f := r.comp f) (g := s.comp g) h p
 
+/-- Abbreviation for `⟨f,f.continuous⟩`. -/
 abbrev homeoMap (f : X ≃ₜ Y) : C(X,Y) := ⟨f,f.continuous⟩
 
 lemma pathClass_homeo_inv (f : X ≃ₜ Y) (p : PathClass x y) :
-    (p.map (homeoMap f)).map (homeoMap f.symm) = p.cast (f.symm_apply_apply _) (f.symm_apply_apply _) := by
+    (p.map (homeoMap f)).map (homeoMap f.symm) = p.cast (f.symm_apply_apply _)
+      (f.symm_apply_apply _) := by
   rw [← Path.Homotopic.Quotient.map_comp,
       pathClass_map_eq (g := ContinuousMap.id X) (h := f.symm_apply_apply)]; simp
 
@@ -61,7 +63,8 @@ theorem mapLoops_homeo_bij (f : X ≃ₜ Y) (x : X) :
     apply (pathClassEquiv f x x).injective
     exact congrArg LoopGroup.pathClass h
   · intro p; refine ⟨LoopGroup.mk ((pathClassEquiv f x x).symm (LoopGroup.pathClass p)), ?_⟩
-    apply LoopGroup.ext; rw [map_apply_pathClass, LoopGroup.pathClass_mk]; exact (pathClassEquiv f x x).apply_symm_apply _
+    apply LoopGroup.ext; rw [map_apply_pathClass, LoopGroup.pathClass_mk]; exact (pathClassEquiv
+      f x x).apply_symm_apply _
 
 lemma mapLoops_comp {f : C(X, Y)} {g : C(Y, Z)} {x : X} {u : LoopGroup X x} :
     mapLoops (g.comp f) x u = mapLoops g _ (mapLoops f x u) := by
@@ -75,15 +78,19 @@ lemma map_basedLoop (f : C(X, Y)) {b y z : X} (a : PathClass b y) (d : PathClass
   apply LoopGroup.ext; rw [map_apply_pathClass]; simp
 
 lemma pathClass_map_eq_refl {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f g : C(X, Y)}
-    (h : ∀ x, f x = g x) {a} (p : PathClass a a) (e : p.map f = refl (f a)) : p.map g = refl (g a) := by
+    (h : ∀ x, f x = g x) {a} (p : PathClass a a) (e : p.map f = refl (f a)) : p.map g
+      = refl (g a) := by
   obtain rfl := ContinuousMap.ext h; exact e
 
-lemma changeBasepoint_eq_one (p : PathClass x y) (g : LoopGroup X y) : changeBasepoint p g = 1 ↔ g = 1 := by simp only [(changeBasepoint p).map_eq_one_iff] -- name
+-- name
+lemma changeBasepoint_eq_one (p : PathClass x y) (g : LoopGroup X y) : changeBasepoint p g
+  = 1 ↔ g = 1 := by simp only [(changeBasepoint p).map_eq_one_iff]
 
 lemma mapBasedLoops_triv (f : C(X, Y)) {b a : X} (h : mapLoops f b = 1) (p : PathClass b a) :
     mapLoops f a = 1 := by
   apply MonoidHom.ext; intro x
-  have e (x : LoopGroup X a) : basedLoop (p.map f) (p.map f) ((LoopGroup.pathClass x).map f) = 1 := by
+  have e (x : LoopGroup X a) : basedLoop (p.map f) (p.map f) ((LoopGroup.pathClass x).map f) = 1
+    := by
     rw [←map_basedLoop, h]; rfl
   -- ext chain ends LoopGroup.pathClass or unop... use MonoidHom.ext
   exact (changeBasepoint_eq_one (p.map f) _).1 (e x)
@@ -93,4 +100,4 @@ end AlgebraicTopology.PathDescent
 
 end
 
-end OAI
+end ExoticFourSphere

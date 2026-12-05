@@ -18,13 +18,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Gauge.FramedTrace
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.SobolevEquation
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.TransportProperness
 
-namespace OAI
-
-open Yamabe.TorusCap.Boundary.Collar
-
 /-! Concrete interior problem on a cuff satisfies the abstract axioms. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
+open Yamabe.TorusCap.Boundary.Collar
 
 public section
 noncomputable section
@@ -48,24 +46,31 @@ theorem collarProblem_good : (collarProblem t B q).IsEquivariantProblem :=
       rw [dLie_gaugeTrace h.tube h.bundle]
       borelize X
       exact lieTrace_surjective h.tube h.bundle
-    contDiff_tr := TangentialTrace.coeTrace.symm.contDiff.comp (configurationTrace t B (gaugeOrder+1)).contDiff
+    contDiff_tr := TangentialTrace.coeTrace.symm.contDiff.comp (configurationTrace t B
+      (gaugeOrder+1)).contDiff
     contDiff_f := contDiff_Q B.bundle gaugeOrder h.validEquation
     f_action := Q_act B.bundle gaugeOrder h.validEquation
     tr_action := by
       borelize X
-      intro (g : SobolevGaugeGroup B.bundle (gaugeOrder+2)) (x : ConfigurationSpace B.bundle (gaugeOrder+1))
-      let tr (x : ConfigurationSpace B.bundle (gaugeOrder+1)) := TangentialTrace.coeTrace.symm (configurationTrace t B (gaugeOrder+1) x)
+      intro (g : SobolevGaugeGroup B.bundle (gaugeOrder+2)) (x : ConfigurationSpace B.bundle
+        (gaugeOrder+1))
+      let tr (x : ConfigurationSpace B.bundle (gaugeOrder+1)) :=
+        TangentialTrace.coeTrace.symm (configurationTrace t B (gaugeOrder+1) x)
       let gt := gaugeTrace t B (gaugeOrder+2) g
-      have tr_eval (x) : (tr x : Tor3 → TangentialFiber) = configurationPointwiseTrace t B (configuration x) := funext fun y => by
+      have tr_eval (x) : (tr x : Tor3 → TangentialFiber) = configurationPointwiseTrace t B
+        (configuration x) := funext fun y => by
         dsimp only [tr]; rw [TangentialTrace.coeTrace_symm_apply, h.configurationTrace_eval]
-      have gt_eval : (gt : Tor3 → GaugeGroup) = fun y => SpinGaugeGroup.vert (cutH t B B g.val (0, y)) :=
+      have gt_eval : (gt : Tor3 → GaugeGroup) = fun y => SpinGaugeGroup.vert (cutH t B B g.val
+        (0, y)) :=
         funext (gaugeTrace_apply h.tube h.bundle g)
       have hg : B.bundle.SmoothBundleMap B.bundle 1 g.val := by
         simpa only [Nat.cast_one] using g.hSm (k := 1)
           (by have := high_order (gaugeOrder+2); omega)
-      change tr ((configurationAction B.bundle (gaugeOrder+1)).act g x) = traceGaugeAction.act gt (tr x)
+      change tr ((configurationAction B.bundle (gaugeOrder+1)).act g x)
+        = traceGaugeAction.act gt (tr x)
       refine TangentialTrace.ext fun y => ?_
-      rw [traceGaugeAction_act_eq_onGauge, gt_eval, tr_eval, tr_eval, config_configurationAction_act,
+      rw [traceGaugeAction_act_eq_onGauge, gt_eval, tr_eval, tr_eval,
+        config_configurationAction_act,
         configurationPointwiseTrace_act h.tube h.bundle h.bundle rfl hg g.rot] }
 
 omit [HasBoundaryCharts X ⊤] in
@@ -94,4 +99,4 @@ end Yamabe.TorusCap
 
 end
 end
-end OAI
+end ExoticFourSphere

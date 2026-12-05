@@ -12,11 +12,11 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
 import Mathlib.Analysis.Normed.Operator.Banach
 
-namespace OAI
-
 /-!
 # Functional analytic lemmas for the resolvent
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -76,4 +76,4 @@ end Yamabe.Continuation.ResolventProbe.ShiftedLaplacian
 
 end
 
-end OAI
+end ExoticFourSphere

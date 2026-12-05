@@ -9,14 +9,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.DimensionBounds
 
 /-! Relative perturbations into general position. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -28,12 +27,16 @@ variable {X Y S : Type}
 structure GeneralPosition (f : X → Y) (K L : Set X) (A : Set (ParametrizedMap Y)) : Prop where
  smoothAt : ∀ x ∈ K, SmoothAt f x
  immersive : ∀ x ∈ K, x ∉ L → 2*localDim x ≤ localDim (f x) → ImmersionAt f x
- transversePairs : ∀ x ∈ K,∀ y ∈ K, x ∉ L → x ≠ y → localDim x+localDim y ≤ localDim (f x) → f x = f y → TransverseAt f f x y
- avoidsTriples : ∀ x ∈ K,∀ y ∈ K,∀ z ∈ K, x ∉ L → x ≠ y → x ≠ z → localDim x+localDim y+localDim z<2*localDim (f x) →
+ transversePairs : ∀ x ∈ K,∀ y ∈ K, x ∉ L → x ≠ y → localDim x+localDim y ≤ localDim (f x) → f x
+   = f y → TransverseAt f f x y
+ avoidsTriples : ∀ x ∈ K,∀ y ∈ K,∀ z ∈ K, x ∉ L → x ≠ y → x ≠ z →
+   localDim x+localDim y+localDim z<2*localDim (f x) →
                       TransverseAt f f y z → f x ≠ f y
  transverseFamily : ∀ x ∈ K, x ∉ L →∀ p ∈ A,∀ z : p.source, SmoothAt p.map z →
-                     localDim x+localDim z ≤ localDim (f x) → f x = p.map z → TransverseAt f p.map x z
- avoidsSharedValues : ∀ x ∈ K, x ∉ L →∀ p ∈ A,∀ y ∈ K, x ≠ y →∀ z : p.source, localDim x+localDim y+localDim z<2*localDim (f x) →
+                     localDim x+localDim z ≤ localDim (f x) → f x = p.map z →
+                       TransverseAt f p.map x z
+ avoidsSharedValues : ∀ x ∈ K, x ∉ L →∀ p ∈ A,∀ y ∈ K, x ≠ y →∀ z : p.source,
+   localDim x+localDim y+localDim z<2*localDim (f x) →
                      TransverseAt f p.map y z → f x ≠ f y
 
 /-- First-order agreement on the prescribed set. -/
@@ -43,12 +46,15 @@ structure FixedFirstJet (f g : X → Y) (L : Set X) : Prop where
  sameDifferential : ∀x∈L, differential f x=differential g x
 
 variable {f g h : X → Y} {K L : Set X} {A : Set (ParametrizedMap Y)}
-lemma FixedFirstJet.trans (a : FixedFirstJet f g L) (b : FixedFirstJet g h L) : FixedFirstJet f h L :=
- ⟨a.smoothAt, a.eqOn.trans b.eqOn, fun x m => (a.sameDifferential x m).trans (b.sameDifferential x m)⟩
+lemma FixedFirstJet.trans (a : FixedFirstJet f g L) (b : FixedFirstJet g h L)
+  : FixedFirstJet f h L :=
+ ⟨a.smoothAt, a.eqOn.trans b.eqOn, fun x m => (a.sameDifferential x m).trans (b.sameDifferential
+   x m)⟩
 
 lemma fixedFirstJet_from (a:∀x∈L,SmoothAt g x)(d:f=ᶠ[𝓝ˢ L] g):FixedFirstJet f g L:=by
  have t(x:X)(m:x∈L):f=ᶠ[𝓝 x] g:=d.filter_mono (nhds_le_nhdsSet m)
- exact ⟨fun x m => (a x m).congrOfEqOnNhd (t x m), fun _ m => (t _ m).eq_of_nhds, fun x m => differential_congrNear (t x m)⟩
+ exact ⟨fun x m => (a x m).congrOfEqOnNhd (t x m), fun _ m => (t _ m).eq_of_nhds, fun x m =>
+   differential_congrNear (t x m)⟩
 
 lemma FixedFirstJet.immersionAt
     (a:FixedFirstJet f g L){x:X}(m:x∈L)(j:ImmersionAt g x):ImmersionAt f x:=by
@@ -57,14 +63,19 @@ lemma FixedFirstJet.immersionAt
 
 variable {n:X→S→L[ℝ]Ambient Y}{b:X→ℝ}
 
-@[reducible] def eventuallyPredicate {α : Type*} {l : Filter α} {p : α → Prop} (_h : Filter.Eventually p l) := p
+@[reducible] def eventuallyPredicate {α : Type*} {l : Filter α} {p : α → Prop} (_h
+  : Filter.Eventually p l) := p
 
 lemma perturbedMap_generalPosition (a:A.Countable)(d:PerturbationFamily n)(f:X→Y)(t:support b=Lᶜ):
     ∀ᶠs in genericParameters S,∀K,(∀x∈K,RegularPerturbation f n b s x)→
                GeneralPosition (perturbedMap f n b s) K L A := by
- filter_upwards [genericParameters_immersionAt f d b, genericParameters_self f d b, genericParameters_triples f d b,
-   (eventually_countable_ball a (p := fun s g _ => eventuallyPredicate ((genericParameters_transverseAt f d b g.map).and (genericParameters_triple_transverse f d b g.map)) s)).mpr
-     (fun g _ => (genericParameters_transverseAt f d b g.map).and (genericParameters_triple_transverse f d b g.map))]
+ filter_upwards [genericParameters_immersionAt f d b, genericParameters_self f d b,
+   genericParameters_triples f d b,
+   (eventually_countable_ball a (p := fun s g _ => eventuallyPredicate
+     ((genericParameters_transverseAt f d b g.map).and (genericParameters_triple_transverse f d
+     b g.map)) s)).mpr
+     (fun g _ => (genericParameters_transverseAt f d b g.map).and
+       (genericParameters_triple_transverse f d b g.map))]
    with s i j k l K w
  have r {x : X} (v : x ∉ L) : b x ≠ 0 := by rwa [←mem_support, t]
  exact ⟨fun x m => (w x m).smooth_perturbedMap, fun x m v h => i x (w x m) h (r v),
@@ -79,9 +90,12 @@ lemma fixedFirstJet_perturbedMap
  have v(x:X)(m:x∈L):b x=0:=by simpa using show x∉support b by rwa [r,notMem_compl_iff]
  have p(x:X)(m:x∈L):RegularPerturbation f n b s x:=by
     have : Nonempty Y := ⟨f x⟩
-    exact ⟨c _ m, d.smoothAt _, a _, by rw[ambientPerturbation_of_cutoff_zero _ _ _ (v _ m)]; exact SmoothAt.smooth_retract _,
-                           by rw[ambientPerturbation_of_cutoff_zero _ _ _ (v _ m)]; exact surjectiveDifferential_retract _⟩
- exact ⟨fun x m => (p x m).smooth_perturbedMap, fun _ m => perturbedMap_of_cutoff_zero f n s (v _ m),
+    exact ⟨c _ m, d.smoothAt _, a _, by rw[ambientPerturbation_of_cutoff_zero _ _ _ (v _ m)];
+      exact SmoothAt.smooth_retract _,
+                           by rw[ambientPerturbation_of_cutoff_zero _ _ _ (v _ m)]; exact
+                             surjectiveDifferential_retract _⟩
+ exact ⟨fun x m => (p x m).smooth_perturbedMap, fun _ m => perturbedMap_of_cutoff_zero f n s (v
+   _ m),
         fun x m => (p x m).differential_of_cutoff_zero (v _ m)⟩
 
 def genericNearZero (S : Type) [NormedAddCommGroup S][NormedSpace ℝ S][FiniteDimensional ℝ S] :=
@@ -123,7 +137,8 @@ lemma GeneralPosition.off {R : Set Y} {t : ℕ} (p : GeneralPosition f K L A)
  exact b.not_ge (p.transverseFamily x m v a u _ h b.le e.symm).size_le
 
 lemma GeneralPosition.miss (p : GeneralPosition f K L A)
-    {x y : X} (m : x ∈ K) (d : y ∈ K) (v : x ∉ L) (r : localDim x+localDim y<localDim (f x)) (e : f x = f y) :
+    {x y : X} (m : x ∈ K) (d : y ∈ K) (v : x ∉ L) (r : localDim x+localDim y<localDim (f x)) (e
+      : f x = f y) :
     x = y := by_contra fun h => r.not_ge (p.transversePairs x m y d v h r.le e).size_le
 
 variable {n m : ℕ}
@@ -150,7 +165,8 @@ lemma GeneralPosition.embeddingOn (p : GeneralPosition f K L A) (w : FixedFirstJ
 
 lemma embeddingOn_position (k : IsCompact K) (l : IsCompact L)
     (c : ContinuousOn f K) (g0 : EmbeddingOn g L) (q : EqOn g f (L ∩ K))
-    {t : ℕ} {R : Set Y} (h : CountablyParametrized t R) (dx : HasDimension X n) (dy : HasDimension Y m) (v : 2*n<m) (w : n+t<m) :
+    {t : ℕ} {R : Set Y} (h : CountablyParametrized t R) (dx : HasDimension X n) (dy
+      : HasDimension Y m) (v : 2*n<m) (w : n+t<m) :
     ∃ᶠa in compactOpenNhds K f,
        EmbeddingOn a K ∧ FixedFirstJet a g L ∧ ∀ x ∈ K, x ∉ L → a x ∉ R := by
  obtain ⟨A, u, p⟩ := h
@@ -163,4 +179,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

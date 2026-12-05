@@ -18,15 +18,14 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.GaugeIsomorphisms
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigRegularity
 
-namespace OAI
-
 /-! # One side at the limit -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.Localization.Seam.Frontier
-open Filter Topology Set Manifolds Monopole TorusCap TorusCap.Boundary.Collar TorusCap.Boundary.TemporalGauge
+open Filter Topology Set Manifolds Monopole TorusCap TorusCap.Boundary.Collar
+  TorusCap.Boundary.TemporalGauge
 open scoped Yamabe.NormedInstances
 
 variable {I : Type}
@@ -83,7 +82,8 @@ lemma facts_arrive
 
   have hmid := dir.mono fun _ hi => dir_mid ht side seam hi
   obtain ⟨hv,hf⟩ :=
-    smallEnergy_limitFlat hb.regular_bundle ready.validEquation dlim (smooth.and dim) hw arr.gauge arr.conv
+    smallEnergy_limitFlat hb.regular_bundle ready.validEquation dlim (smooth.and dim) hw
+      arr.gauge arr.conv
   refine ⟨hv,hf,?_⟩
   have z6 : ∀ x ∈ core t, B.bundle.SmoothConfigAt 6 z₀ x :=
     fun x hx => (arr.smooth x (inc hx)).of_le le_top
@@ -129,4 +129,4 @@ end Yamabe.Localization.Seam.Frontier
 
 end
 
-end OAI
+end ExoticFourSphere

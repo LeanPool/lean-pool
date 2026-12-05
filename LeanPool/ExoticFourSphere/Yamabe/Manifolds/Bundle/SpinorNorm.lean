@@ -7,9 +7,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Configurations
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Isometries
 
-namespace OAI
-
 /-! # Spinor norm -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -52,4 +52,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,14 +9,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Elliptic.LargeMassBase
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Modes
 import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Multiplier
 
-namespace OAI
-
 /-!
 # Inverting a constant-coefficient operator
 
 An abstract criterion for uniform right inverses of a pencil acting diagonally
 on Fourier modes.
 -/
+
+namespace ExoticFourSphere
 
 open scoped Yamabe.NormedInstances
 
@@ -35,11 +35,12 @@ variable {ι E V W X Y : Type} [Fintype ι]
 omit [NormedSpace ℝ E] in
 private theorem weight_bound (ht : t = s + 2) {C : ℝ}
     (n : ι → ℤ) (ξ : E) (hn : ‖n‖ ≤ ‖ξ‖)
-    (B : V →L[ℝ] V) (h : ‖B‖ ≤ C / (1 + ‖ξ‖)^2) :
+    (B : V →L[ℝ] V) (h : ‖B‖ ≤ C / (1 + ‖ξ‖) ^ 2) :
     frequencyWeight t n * ‖B‖ ≤ C * frequencyWeight s n := by
   rw [ht, frequencyWeight_add, mul_assoc, mul_comm C]
   refine mul_le_mul_of_nonneg_left ?_ (frequencyWeight_pos s n).le
-  have he : frequencyWeight 2 n = (1 + ‖n‖)^2 := by rw [← one_add_one_eq_two, frequencyWeight_add, frequencyWeight_one, sq]
+  have he : frequencyWeight 2 n = (1 + ‖n‖)^2 := by rw [← one_add_one_eq_two,
+    frequencyWeight_add, frequencyWeight_one, sq]
   rw [he]
   refine le_trans (mul_le_mul_of_nonneg_right
     (pow_le_pow_left₀ (add_nonneg zero_le_one (norm_nonneg n))
@@ -86,4 +87,4 @@ public theorem fourier_uniform [FiniteDimensional ℝ E] [FiniteDimensional ℝ 
 
 end Yamabe.Elliptic.LargeMass
 
-end OAI
+end ExoticFourSphere

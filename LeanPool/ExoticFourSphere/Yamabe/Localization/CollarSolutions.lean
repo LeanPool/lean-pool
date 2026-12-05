@@ -8,11 +8,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Localization.SmallEnergyBounds
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.CollarCutDefinitions
 public import LeanPool.ExoticFourSphere.Yamabe.Rn.Coordinates
 
-namespace OAI
-
 /-! # CollarSolution configurations -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.Localization.Seam
@@ -34,4 +32,4 @@ end Yamabe.Localization.Seam
 
 end
 
-end OAI
+end ExoticFourSphere

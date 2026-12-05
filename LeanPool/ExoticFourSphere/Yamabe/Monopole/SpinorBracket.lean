@@ -8,7 +8,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.LiftedGaugeAdjoint
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.MatrixAdjoint
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Bracket
 
-namespace OAI
+/-!
+# Monopole: Spinor Bracket
+-/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.Monopole.Spinor
@@ -34,4 +38,4 @@ end Yamabe.Monopole.Spinor
 
 end
 
-end OAI
+end ExoticFourSphere

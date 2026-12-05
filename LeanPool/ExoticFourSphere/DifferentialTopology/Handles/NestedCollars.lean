@@ -8,14 +8,17 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.GluedEmbeddings
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.HandleModels
 
-namespace OAI
+/-!
+# Handles: Nested Collars
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -34,7 +37,8 @@ structure CollarComparison {A B I : Type}
 
 abbrev openAttachingDomain (p q : ℕ) (t : ℝ) := {z : attachingChartDomain p q | ‖z.2‖ < t}
 lemma openAttachingDomain_subset {m t}
-    (c : m ≤ t) (p q) : openAttachingDomain p q m ⊆ openAttachingDomain p q t := fun _ u => lt_of_lt_of_le u c
+    (c : m ≤ t) (p q) : openAttachingDomain p q m ⊆ openAttachingDomain p q t := fun _ u =>
+      lt_of_lt_of_le u c
 
 variable {s t : ℝ} [Unique I]
 
@@ -64,10 +68,12 @@ lemma FramedNormalForm.exists_collar_comparison [Nonempty M]
     ∃ U r, IsOpen U ∧
       CollarComparison (resized t (lowerAttachment I p q)) (resized t f) U r ∧
       CollarComparison (resized t (upperAttachment I p q)) (resized t g) U r := by
-  let a' := AdmissibleAttachingMaps.uniform_of_subsingleton (I := I) _ (entryMap_diffeoOn (p := p) (q := q))
+  let a' := AdmissibleAttachingMaps.uniform_of_subsingleton (I := I) _ (entryMap_diffeoOn (p :=
+    p) (q := q))
   have b' : AdmissibleAttachingMaps (upperAttachment I p q) := by
     refine AdmissibleAttachingMaps.uniform_of_subsingleton exitMap ?_
-    have c : IsDiffeomorphism (@Prod.swap (unitEuclideanSphere (p+1)) (unitEuclideanSphere (q+1))) :=
+    have c : IsDiffeomorphism (@Prod.swap (unitEuclideanSphere (p+1)) (unitEuclideanSphere
+      (q+1))) :=
       ⟨fun _ => (inverseGerms_fn _).localDiffeoAt, (Equiv.prodComm _ _).bijective⟩
     exact entryMap_diffeoOn.join (c.diffeoOn _) (mapsTo_univ _ _)
   let C := openAttachingDomain (q+1) p s
@@ -84,23 +90,23 @@ lemma FramedNormalForm.exists_collar_comparison [Nonempty M]
     ((model_framedNormalForm (I := I) (s := s)).normal_form h1.le h2.le).trans
       (h.normal_form h1.le h2.le).symm
   obtain ⟨w, hw, j, k⟩ := glue_open_embeddings o d l v
-    ((a.closedAttachingDomain_diffeoOn default).mono c₀) ((b.closedAttachingDomain_diffeoOn default).mono d₀) i
+    ((a.closedAttachingDomain_diffeoOn default).mono c₀) ((b.closedAttachingDomain_diffeoOn
+      default).mono d₀) i
   exact ⟨_, w, (l.image o).union (v.image d),
     CollarComparison.of subset_union_left hw j m, CollarComparison.of subset_union_right hw k m⟩
 end DifferentialTopology.Handles
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -137,7 +143,8 @@ lemma mem_openExterior_iff {z} (p : z ∈ u) :
     funext fun x => (m.agreesOnAttachments ⟨i, x, 0⟩).symm
   have v : coreImages e = r '' coreImages f := by simp [coreImages, k, range_comp, image_iUnion]
   exact not_congr (show _ by
-    rw [v, m.diffeoOn.injOn.mem_image_iff ((pivot_surjectiveDifferential _).trans m.containsAttachments) p])
+    rw [v, m.diffeoOn.injOn.mem_image_iff ((pivot_surjectiveDifferential _).trans
+      m.containsAttachments) p])
 
 omit [CompactSpace M] [CompactSpace N] [Finite I] in
 lemma mem_closedExterior_iff {z} (a : AdmissibleAttachingMaps f) (b : AdmissibleAttachingMaps e)
@@ -190,12 +197,15 @@ lemma image_of_attachment {z : attachingRegions h k} (w : attachingMap g z ∈ o
           FramedSurgery e l d → d (attachingMap e t) = attachingMap l z := by
   rcases z with ⟨i, x, y⟩
   let t := attachingCoordinates (x, y)
-  have n := (a.targetAdmissible.mem_openExterior_iff (i := i) (z := t) (attachingCoordinates_closedAttachingDomain _)).mp w
+  have n := (a.targetAdmissible.mem_openExterior_iff (i := i) (z :=
+    t) (attachingCoordinates_closedAttachingDomain _)).mp w
   obtain ⟨j, v⟩ := exists_radialCoordinates n
-  have m : ‖t.2‖ ∈ Ioc (0 : ℝ) 1 := ⟨norm_pos_iff.mpr n, attachingCoordinates_closedAttachingDomain _⟩
+  have m : ‖t.2‖ ∈ Ioc (0 : ℝ) 1 := ⟨norm_pos_iff.mpr n,
+    attachingCoordinates_closedAttachingDomain _⟩
   refine ⟨indexedAttachment f i (radialCoordinates j x _) (radialCoordinates_mem _ _ m),
     a.sourceAdmissible.mem_openExterior_of_radius_pos _ _ _ m,?_,?_⟩
-  · rw [attachingMap_indexedAttachment, a.switchesRadialCoordinates _ _ _ m]; exact congr_arg (g i) v.symm
+  · rw [attachingMap_indexedAttachment, a.switchesRadialCoordinates _ _ _ m]; exact congr_arg (g
+    i) v.symm
   · intro d e l b
     exact (b.switchesRadialCoordinates _ _ _ m).trans (congr_arg (l i) v.symm)
 
@@ -249,4 +259,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

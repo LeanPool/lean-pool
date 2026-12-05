@@ -7,16 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.CancelZeroHandles
 
-namespace OAI
+/-! Surgery away from thin cores: preserve path connectivity. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Surgery away from thin cores: preserve path connectivity. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -39,7 +38,7 @@ lemma AdmissibleAttachingMaps.parametrizedDimension (a : AdmissibleAttachingMaps
   exact ⟨_, ⟨i, rfl⟩, u, a.core_smoothAt i u, (height_euclideanSphere _ u).le, rfl⟩
 
 omit [CompactSpace X] in
-lemma _root_.OAI.DifferentialTopology.CountablyParametrized.dense
+lemma _root_.ExoticFourSphere.DifferentialTopology.CountablyParametrized.dense
     {R : Set X} {i} (a : CountablyParametrized i R)
     (e : HasDimension X n) (w : i < n) :
     Dense Rᶜ := by
@@ -56,7 +55,8 @@ lemma FramedSurgery.keep_paths (a : FramedSurgery f g c)
     IsPathConnected (openExterior g) := by
   rw [← a.exteriorImage]
   apply IsPathConnected.image' _ a.diffeoOn.cont
-  simpa [openExterior, Set.sdiff_eq] using a.sourceAdmissible.parametrizedDimension.isPathConnected_complement e small isOpen_univ v
+  simpa [openExterior, Set.sdiff_eq] using
+    a.sourceAdmissible.parametrizedDimension.isPathConnected_complement e small isOpen_univ v
 
 omit [CompactSpace Y] [CompactSpace X] in
 lemma FramedSurgery.connected
@@ -86,4 +86,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

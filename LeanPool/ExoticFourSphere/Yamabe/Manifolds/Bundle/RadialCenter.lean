@@ -6,9 +6,9 @@ Authors: OpenAI
 module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.RadialGauge
 
-namespace OAI
-
 /-! Center of radial frame. -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -54,4 +54,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

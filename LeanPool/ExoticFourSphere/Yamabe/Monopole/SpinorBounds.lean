@@ -7,13 +7,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.MaximumBounds
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorLaplacian
 
-namespace OAI
-
 /-!
 # Spinor bounds
 
 This chain turns the quaternionic Weitzenböck identity into control of
-spinor norm. Namespace `OAI.Yamabe.Monopole.Equation`.
+spinor norm. Namespace `ExoticFourSphere.Yamabe.Monopole.Equation`.
 
 Let `q : Equation X` be a good equation on a good combined bundle.
 
@@ -40,4 +38,6 @@ connection preserving enough control for Weitzenböck. Obtain it by
 `SpinorLaplacian` applies the Weitzenböck formula and the maximum principle.
 -/
 
-end OAI
+namespace ExoticFourSphere
+
+end ExoticFourSphere

@@ -7,15 +7,14 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 
-namespace OAI
-
 /-!
 # Further vector bundle lemmas
 -/
 
+namespace ExoticFourSphere
+
 public section
 noncomputable section
-set_option autoImplicit false
 
 open Filter Topology Set
 open scoped Yamabe.NormedInstances
@@ -49,7 +48,8 @@ theorem smoothSectionAt_of_eventually_forall_nat (hP : P.RegularAt n x)
 
 variable {A : X → E →L[ℝ] F}
 
-@[jet] theorem SmoothSectionWithin.precomp (h : (P.hom Q).SmoothSectionWithin n A s x) (R : VectorBundle X G) :
+@[jet] theorem SmoothSectionWithin.precomp (h : (P.hom Q).SmoothSectionWithin n A s x) (R
+  : VectorBundle X G) :
     ((Q.hom R).hom (P.hom R)).SmoothSectionWithin n
       (fun y => (ContinuousLinearMap.compL ℝ E F G).flip (A y)) s x :=
   (smoothSection_compL P Q R).smoothSectionWithin.clm_flip.clm_apply h
@@ -59,7 +59,8 @@ theorem SmoothSectionAt.precomp (h : (P.hom Q).SmoothSectionAt n A x) (R : Vecto
       (fun y => (ContinuousLinearMap.compL ℝ E F G).flip (A y)) x :=
   SmoothSectionWithin.precomp h R
 
-@[jet] theorem SmoothSectionWithin.postcomp (h : (P.hom Q).SmoothSectionWithin n A s x) (R : VectorBundle X G) :
+@[jet] theorem SmoothSectionWithin.postcomp (h : (P.hom Q).SmoothSectionWithin n A s x) (R
+  : VectorBundle X G) :
     ((R.hom P).hom (R.hom Q)).SmoothSectionWithin n
       (fun y => ContinuousLinearMap.compL ℝ G E F (A y)) s x :=
   (smoothSection_compL R P Q).smoothSectionWithin.clm_apply h
@@ -77,4 +78,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

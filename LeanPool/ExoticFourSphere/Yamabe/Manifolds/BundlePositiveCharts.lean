@@ -15,15 +15,13 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalDifferential
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Orientation.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
-namespace OAI
-
 /-!
 # Small positive charts
 
 Auxiliary to classification on homeomorphic spheres.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 
@@ -45,7 +43,8 @@ private theorem exists_zoom {c : E} {s : Set E} (hs : s ∈ 𝓝 c) :
   refine ⟨e, e.symm, univBall_apply_zero c r, range_subset_iff.mpr (fun x ↦ hr' (h₁ x)), fun x ↦ ?_⟩
   exact
     { smoothAt := SmoothAt.of_contDiff contDiff_univBall
-      inv_smoothAt := SmoothAt.of_contDiffOn contDiffOn_univBall_symm (Metric.isOpen_ball.mem_nhds (h₁ x))
+      inv_smoothAt := SmoothAt.of_contDiffOn contDiffOn_univBall_symm
+        (Metric.isOpen_ball.mem_nhds (h₁ x))
       left := Eventually.of_forall fun _ ↦ e.left_inv (h₀ _)
       right := (e.open_target.eventually_mem (e.map_source (h₀ x))).mono fun _ ↦ e.right_inv }
 
@@ -69,7 +68,8 @@ private theorem exists_correction (p q : LinearOrientation E) :
     rw [hk, pow_one]
   refine ⟨K.reflection.toContinuousLinearEquiv, K.reflection.bijective, ?_⟩
   change LinearOrientation.fmap K.reflection.toLinearMap p = q
-  rw [LinearOrientation.fmap_eq_sign_smul K.reflection.bijective, hdet, LinearOrientation.sign_of_neg (by norm_num), ← h, sdiv_smul]
+  rw [LinearOrientation.fmap_eq_sign_smul K.reflection.bijective, hdet,
+    LinearOrientation.sign_of_neg (by norm_num), ← h, sdiv_smul]
 
 variable {X : Type*} [TopologicalSpace X] [Space X] [Model X E]
   [Unparameterized X] [RegularModel X ⊤] [Boundaryless X]
@@ -94,7 +94,6 @@ theorem Orientation.Regular.exists_pos_chart {o : Orientation X} (ho : o.Regular
   let f := inverseCoord x ∘ u
   let g := v ∘ coord x
   have hf (y) : LocalInverseAt ⊤ f g y := (hu (mem_range_self y)).2.comp (hiu y)
-
   -- The pulled orientation is constant.
   have hsmooth : Smooth 1 f := fun y ↦ (hf y).smoothAt.of_le le_top
   have hb (y) : Function.Bijective (diff f y) :=
@@ -103,7 +102,6 @@ theorem Orientation.Regular.exists_pos_chart {o : Orientation X} (ho : o.Regular
   have hq : (Orientation.const q).PreservesOrientation o f :=
     (Orientation.regular_const q).pos_of_preconnected ho hsmooth hb
       ((o.preservesOrientation_pull hb).apply 0)
-
   obtain ⟨L, hL⟩ := exists_correction p q
   refine ⟨f ∘ L, L.symm ∘ g, ?_, ?_, fun y ↦ (hf _).comp (.cle _), ?_⟩
   · simp [f, h0, inverseCoord_coord_self]
@@ -118,4 +116,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

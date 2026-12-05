@@ -7,11 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.ActionDifferential
 
-namespace OAI
-
 /-!
 # Basic constructions on gauge actions
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -98,6 +98,7 @@ namespace AffineAction
 variable (a : AffineAction G E) (b : AffineAction G F)
 
 variable (G E) in
+/-- Triv defined by `(SmoothRepresentation.triv G E).toAffineAction`. -/
 def triv : AffineAction G E := (SmoothRepresentation.triv G E).toAffineAction
 
 def pull (φ : H →G G) : AffineAction H E where
@@ -115,7 +116,8 @@ def prod : AffineAction G (E × F) where
 def external (b : AffineAction H F) : AffineAction (G × H) (E × F) :=
   (a.pull ⟨MonoidHom.fst G H, smooth_fst⟩).prod (b.pull ⟨MonoidHom.snd G H, smooth_snd⟩)
 
-@[simp] theorem triv_toGRep : (triv G E).toSmoothRepresentation = SmoothRepresentation.triv G E := rfl
+@[simp] theorem triv_toGRep : (triv G E).toSmoothRepresentation = SmoothRepresentation.triv G E
+  := rfl
 @[simp] theorem triv_shift (g : G) : (triv G E).shift g = 0 := rfl
 @[simp] theorem triv_act (g : G) (x : E) : (triv G E).act g x = x := add_zero _
 
@@ -131,7 +133,8 @@ theorem pull_act (φ : H →G G) (h : H) (x : E) :
     (a.pull φ).act h x = a.act (φ h) x := rfl
 
 @[simp]
-theorem prod_toGRep : (a.prod b).toSmoothRepresentation = a.toSmoothRepresentation.prod b.toSmoothRepresentation := rfl
+theorem prod_toGRep : (a.prod b).toSmoothRepresentation = a.toSmoothRepresentation.prod
+  b.toSmoothRepresentation := rfl
 
 @[simp]
 theorem prod_shift (g : G) : (a.prod b).shift g = (a.shift g, b.shift g) := rfl
@@ -142,7 +145,8 @@ theorem prod_act (g : G) (x : E × F) :
 
 @[simp]
 theorem external_toGRep (b : AffineAction H F) :
-    (a.external b).toSmoothRepresentation = a.toSmoothRepresentation.external b.toSmoothRepresentation := rfl
+    (a.external b).toSmoothRepresentation = a.toSmoothRepresentation.external
+      b.toSmoothRepresentation := rfl
 
 @[simp]
 theorem external_shift (b : AffineAction H F) (g : G × H) :
@@ -217,4 +221,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

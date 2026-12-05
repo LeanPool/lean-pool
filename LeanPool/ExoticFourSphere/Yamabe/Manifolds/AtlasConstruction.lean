@@ -9,14 +9,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasCharts
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalCharts
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Model
 
-namespace OAI
-
 /-!
 # Constructing manifolds from atlases
 
 `BasedAtlas.space`, `.model`: the manifold given by a chart choice per point.
 `SmoothAtlas.space`, `.model`: given by a covering atlas.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -49,12 +49,14 @@ theorem fits {q : Patch X Z} (h : p.Compatible n) (hq : q.Compatible n) : p.Fits
   hq.smoothOn_forward.comp (h.smoothOn_inverse.mono inter_subset_left) (fun _ hy ↦ hy.2)
 
 theorem restr (h : p.Compatible n) {s : Set X} (hs : IsOpen s) : (p.restr s).Compatible n :=
-  ⟨h.toTopological.restr hs, h.smoothOn_forward.mono inter_subset_left, h.smoothOn_inverse.mono (image_mono inter_subset_left)⟩
+  ⟨h.toTopological.restr hs, h.smoothOn_forward.mono inter_subset_left,
+    h.smoothOn_inverse.mono (image_mono inter_subset_left)⟩
 
 theorem trans {q : Patch Y Z} (h : p.Compatible n) (hq : q.Compatible n) :
     (p.trans q).Compatible n where
   toTopological := h.toTopological.trans hq.toTopological
-  smoothOn_forward := hq.smoothOn_forward.comp (h.smoothOn_forward.mono inter_subset_left) (fun _ hx ↦ hx.2)
+  smoothOn_forward := hq.smoothOn_forward.comp (h.smoothOn_forward.mono inter_subset_left) (fun
+    _ hx ↦ hx.2)
   smoothOn_inverse := by
     rw [tgt_trans]
     refine h.smoothOn_inverse.comp (hq.smoothOn_inverse.mono (image_mono inter_subset_right)) ?_
@@ -114,7 +116,8 @@ theorem tgt (x : X) :
     leafTarget x = (c x).tgt := by
   let := modelPatches c
   change leafTarget x = _
-  rw [leafTarget, inter_eq_left.mpr (show chartSource x ⊆ leafSet x from fun _ _ ↦ Unparameterized.leaf _ _), src hm]
+  rw [leafTarget, inter_eq_left.mpr (show chartSource x ⊆ leafSet x from fun _ _ ↦
+    Unparameterized.leaf _ _), src hm]
   rfl
 
 variable [NormedAddCommGroup E]
@@ -132,7 +135,8 @@ theorem reg [NormedSpace ℝ E] (hr : ∀ x, (c x).Regular) (hs : ∀ x, (c x).C
     RegularModel X n := by
   let := modelPatches c
   have he (x y : X) : coord x '' (chartSource x ∩ leafSet y) = (c x).tgt := by
-    rw [inter_eq_left.mpr (show chartSource x ⊆ leafSet y from fun _ _ ↦ Unparameterized.leaf _ _), src hm]
+    rw [inter_eq_left.mpr (show chartSource x ⊆ leafSet y from fun _ _ ↦
+      Unparameterized.leaf _ _), src hm]
     rfl
   exact {
     mem x := by rw [src hm]; exact hm x
@@ -215,12 +219,14 @@ end Patch
 section
 variable {M F : Type*} [TopologicalSpace M] [Space M] [Model M F]
 
+/-- Coord patch defined by `⟨chartSource x, coord x, inverseCoord x⟩`. -/
 def coordPatch (x : M) : Patch M F := ⟨chartSource x, coord x, inverseCoord x⟩
 
 variable [Unparameterized M]
 
 theorem tgt_coordPatch (x : M) : (coordPatch x).tgt = leafTarget x := by
-  rw [leafTarget, inter_eq_left.mpr (show chartSource x ⊆ leafSet x from fun _ _ ↦ Unparameterized.leaf _ _)]
+  rw [leafTarget, inter_eq_left.mpr (show chartSource x ⊆ leafSet x from fun _ _ ↦
+    Unparameterized.leaf _ _)]
   rfl
 
 variable [NormedAddCommGroup F] [NormedSpace ℝ F] (n) [RegularModel M n]
@@ -228,10 +234,12 @@ variable [NormedAddCommGroup F] [NormedSpace ℝ F] (n) [RegularModel M n]
 theorem ok_coordPatch (x : M) : (coordPatch x).Compatible n := by
   have hb : SmoothOn n (inverseCoord x) (coordPatch x).tgt := by
     refine (RegularModel.smoothOn_chartInverse x).comp
-      (smooth_const (Y := Param (Space.parameters M)) (y := Space.parameter x) |>.prodMk smooth_id |>.smoothOn) ?_
+      (smooth_const (Y := Param (Space.parameters M)) (y := Space.parameter x) |>.prodMk
+        smooth_id |>.smoothOn) ?_
     rintro _ ⟨y, hy, rfl⟩
     exact ⟨y, hy, Prod.ext (Unparameterized.leaf y x) rfl⟩
-  refine ⟨⟨RegularModel.isOpen n x, ?_, (RegularModel.smoothOn_coord (n := n) x).continuousOn, hb.continuousOn⟩,
+  refine ⟨⟨RegularModel.isOpen n x, ?_, (RegularModel.smoothOn_coord (n := n) x).continuousOn,
+    hb.continuousOn⟩,
     RegularModel.smoothOn_coord x, hb⟩
   intro y hy
   change chartInverse x (Space.parameter x, coord x y) = y
@@ -276,7 +284,8 @@ theorem ok_of_fits {p : Patch X Y} (hp : p.Topological)
   refine ⟨hp, smoothOn_iff.mpr (fun x hx ↦ ?_), smoothOn_iff.mpr (fun y hy ↦ ?_)⟩
   · have hc := h.mem x
     have hm : (c x).forward x ∈ (c x).overlap p :=
-      ⟨(c x).maps_forward hc, by change (c x).inverse ((c x).forward x) ∈ p.source; rwa [(h.regular x).left hc]⟩
+      ⟨(c x).maps_forward hc, by change (c x).inverse ((c x).forward x) ∈ p.source; rwa
+        [(h.regular x).left hc]⟩
     have hf := (h₁ x _ hm).fits
     have ht : Tendsto (c x).forward (𝓝[p.source] x) (𝓝[(c x).overlap p] ((c x).forward x)) :=
       ((h.regular x).tendsto hc).mono_left nhdsWithin_le_nhds |>.mono_right
@@ -298,7 +307,8 @@ theorem ok_of_fits {p : Patch X Y} (hp : p.Topological)
       exact hz
   · let x := p.inverse y
     have hm : y ∈ p.overlap (c x) := ⟨hy, h.mem x⟩
-    have hf := (h₂ x y hm).fits.mono_of_mem_nhdsWithin (hp.overlap_mem (h.regular x).toTopological hm)
+    have hf := (h₂ x y hm).fits.mono_of_mem_nhdsWithin (hp.overlap_mem (h.regular
+      x).toTopological hm)
     exact ⟨hp.continuous_inverse y hy, hf.parameter_map, hf.chart⟩
 
 theorem ok (x : X) :
@@ -343,6 +353,7 @@ namespace SmoothAtlas
 
 variable {A : Set (Patch X E)} (h : SmoothAtlas n A)
 
+/-- Abbreviation for `h.based.space`. -/
 abbrev space : Space X := h.based.space
 theorem plain : letI := h.space; Unparameterized X := h.based.plain
 abbrev model : letI := h.space; Model X E := h.based.model
@@ -368,4 +379,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

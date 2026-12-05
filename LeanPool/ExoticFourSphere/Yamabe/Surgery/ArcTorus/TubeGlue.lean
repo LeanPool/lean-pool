@@ -13,13 +13,13 @@ import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.Collar
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalCharts
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.ArcTorus.ChartDifferential
 
-namespace OAI
-
 /-!
 Matching tube branches. The only joins occur at ear tips: cuffs 1–6 and
 2–7. Near each tip, `mirror` reflects across the tip; the two branches
 match by the corresponding sector transition.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -89,7 +89,8 @@ private theorem exists_validRotation : ∃ a, 0 < a ∧ ValidRotation a := by
     (blockMap_developedSector_germ p.fan_next.symm hcore)] with w hw
   change blockMap (sectorMap p.sector (p.develop (p.undevelop w))) =
     blockMap (sectorMap p.next.sector (p.next.develop (p.undevelop w))) at hw
-  rw [DevelopedSector.sector_next, DevelopedSector.develop_next, DevelopedSector.develop_undevelop] at hw
+  rw [DevelopedSector.sector_next, DevelopedSector.develop_next,
+    DevelopedSector.develop_undevelop] at hw
   exact hw
 
 theorem branch_A (x : ℝ × ℝ) (c : ℝ × UnitAddCircle) :
@@ -190,8 +191,10 @@ theorem Glue.north_other (g : Glue r) {p u : ℝ} (hp : |p| < r) (hu : |u| < r) 
 /-! ## Tube local diffeomorphism -/
 
 theorem localDiffeomorphismAt_branch (b : Bool) {x : ChartDomain}
-    (he : x.1 ∈ Pants.seamDomain) (hc : |x.2.1| < width) : LocalDiffeomorphismAt ⊤ (branch b) x := by
-  have h := (Pants.seamChart_invLocalDiffeomorphismAt 0 he).localDiffeomorphismAt.prodMap (Pants.cuff_invLocalDiffeomorphismAt 0 hc).localDiffeomorphismAt
+    (he : x.1 ∈ Pants.seamDomain) (hc : |x.2.1| < width) : LocalDiffeomorphismAt ⊤ (branch b) x
+      := by
+  have h := (Pants.seamChart_invLocalDiffeomorphismAt 0 he).localDiffeomorphismAt.prodMap
+    (Pants.cuff_invLocalDiffeomorphismAt 0 hc).localDiffeomorphismAt
   cases b
   · exact (localDiffeomorphismAt_mk false _).comp h
   · exact (localDiffeomorphismAt_mk true _).comp (LocalDiffeomorphismAt.swap.comp h)
@@ -217,7 +220,8 @@ private theorem branch_core (b : Bool) {x : ChartDomain}
   · exact ⟨he, hc⟩
   · exact ⟨hc, he⟩
 
-theorem localDiffeomorphismAt_axis {z : Coord} (hz : z ∈ axis) : LocalDiffeomorphismAt ⊤ tube z := by
+theorem localDiffeomorphismAt_axis {z : Coord} (hz : z ∈ axis) : LocalDiffeomorphismAt ⊤ tube z
+  := by
   obtain ⟨r, g⟩ := glue.exists
   obtain ⟨b, x, rfl, hs⟩ := exists_toTubeCoordinates z
   obtain ⟨hp, hu⟩ := (toTubeCoordinates_tubeDomain b x).mp (axis_subset_tubeDomain g.pos hz)
@@ -225,7 +229,8 @@ theorem localDiffeomorphismAt_axis {z : Coord} (hz : z ∈ axis) : LocalDiffeomo
   have hp' := hp.trans g.small
   have hu' := hu.trans g.small
   have hb := localDiffeomorphismAt_branch b (x := x) (Pants.mem_seamDomain hp' hs) hu'
-  have hq := localDiffeomorphismAt_blockMap (branch_core b (x := x) hp' hu' hs ((toTubeCoordinates_axis b x).mp hz).2.ge)
+  have hq := localDiffeomorphismAt_blockMap (branch_core b (x :=
+    x) hp' hu' hs ((toTubeCoordinates_axis b x).mp hz).2.ge)
   exact LocalDiffeomorphismAt.of_comp_right ((hq.comp hb).congr he) (laToTubeCoordinates b x)
 
 theorem localDiffeomorphismAt_small : ∀ᶠ r in 𝓝[>]
@@ -252,4 +257,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

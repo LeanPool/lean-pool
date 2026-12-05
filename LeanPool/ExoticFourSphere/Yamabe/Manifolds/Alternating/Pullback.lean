@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Forms
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Normed.Module.Alternating.Uncurry.Fin
 
-namespace OAI
+/-!
+# Alternating: Pullback
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -33,7 +37,7 @@ private def uncurry :
     (E →L[ℝ] Alternating E V n) →L[ℝ] Alternating E V (n+1) :=
   ((n : ℝ) + 1)⁻¹ • alternatizeUncurryFinCLM ℝ E V
 
-private lemma uncurry_curry (a : Alternating E V (n+1)) :
+private lemma uncurry_curry (a : Alternating E V (n + 1)) :
     uncurry a.curryLeft = a := by
   rw [uncurry, _root_.smul_apply, alternatizeUncurryFinCLM_apply,
     alternatizeUncurryFin_curryLeft, ← Nat.cast_smul_eq_nsmul ℝ]
@@ -42,7 +46,8 @@ private lemma uncurry_curry (a : Alternating E V (n+1)) :
 
 private lemma pullL_succ (f : E →L[ℝ] F) :
     (pullL f : Alternating F V (n+1) →L[ℝ] Alternating E V (n+1)) =
-      uncurry ∘L (ContinuousLinearMap.compL ℝ E (Alternating F V n) (Alternating E V n) (pullL f)) ∘L
+      uncurry ∘L (ContinuousLinearMap.compL ℝ E (Alternating F V n) (Alternating E V n) (pullL
+        f)) ∘L
       (ContinuousLinearMap.compL ℝ E F (Alternating F V n)).flip f ∘L
       (curryLeftLI (𝕜 := ℝ) (E := F) (F := V) (n := n)).toContinuousLinearMap := by
   ext1 a
@@ -74,7 +79,8 @@ theorem contDiff_pullL {k : WithTop ℕ∞} :
     exact h₀.clm_comp (h₁.clm_comp (h₂.clm_comp h₃))
 
 theorem contDiff_pull {k : WithTop ℕ∞} :
-    ContDiff ℝ k (Function.uncurry (pull : (E →L[ℝ] F) → Alternating F V n → Alternating E V n)) := by
+    ContDiff ℝ k (Function.uncurry (pull : (E →L[ℝ] F) → Alternating F V n → Alternating E V n))
+      := by
   change ContDiff ℝ k (fun z : (E →L[ℝ] F) × Alternating F V n => pullL z.1 z.2)
   apply ContDiff.clm_apply
   · exact (contDiff_pullL (E:=E) (F:=F) (V:=V) (n:=n)).comp contDiff_fst
@@ -86,4 +92,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

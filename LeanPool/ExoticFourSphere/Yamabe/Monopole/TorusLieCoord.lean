@@ -8,11 +8,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.CharacterIdentities
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeFactors
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionAd
 
-namespace OAI
-
 /-!
 # Lie algebra coordinates adapted to diagonal subgroup
 -/
+
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.Monopole
 
@@ -266,4 +267,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

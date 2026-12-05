@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.SupportedHomotopy
 import LeanPool.ExoticFourSphere.Yamabe.Cohomology.MatrixDeformation
 import LeanPool.ExoticFourSphere.Yamabe.Fredholm.ProductOrientation
 
-namespace OAI
-
 /-!
 # Local naturality of the Thom cocycle
 
@@ -21,6 +19,8 @@ this handles comparisons of local generators between manifold charts.
 
 `thom_prod` computes the product convention (first-factor-first).
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Cohomology.AlexanderSpanier
@@ -82,7 +82,8 @@ public theorem signedCoord_change (o : LinearOrientation E) (b : Basis (Fin n) �
     rfl
   have hh := (coord_linear L (vec b f) (vec c f) (fun x => by
     simp [vec_apply, L])).sign_smul (o /ₛ LinearOrientation.basis c)
-  rw [hdet, ← LinearOrientation.sdiv_basis, sdiv_comm (LinearOrientation.basis b), ← mul_smul, sdiv_mul_sdiv_cancel] at hh
+  rw [hdet, ← LinearOrientation.sdiv_basis, sdiv_comm (LinearOrientation.basis b), ← mul_smul,
+    sdiv_mul_sdiv_cancel] at hh
   refine hh.mono ?_
   intro x hx
   change b.equivFun (f x) = 0 at hx
@@ -104,7 +105,8 @@ public theorem thom_linear (o : LinearOrientation E) (x : E) (y : F)
     (f : C(X,E)) (g : C(X,F)) (L : E ≃ₗ[ℝ] F)
     (h : ∀ z, g z - y = L (f z - x)) :
     CohomologousOn (f ⁻¹' {x})
-      (cochainComplex.pull f (thom o x)) (cochainComplex.pull g (thom (LinearOrientation.map L o) y)) := by
+      (cochainComplex.pull f (thom o x)) (cochainComplex.pull g (thom (LinearOrientation.map L
+        o) y)) := by
   let b := finBasis ℝ E
   have hv : vec (b.map L) (center g y) = vec b (center f x) :=
     ContinuousMap.ext fun z => by
@@ -154,7 +156,8 @@ private theorem signedCoord_prod (o : LinearOrientation E) (p : LinearOrientatio
     (b : Basis (Fin n) ℝ E) (c : Basis (Fin m) ℝ F) (f : C(X,E)) (g : C(X,F)) :
     signedCoord (LinearOrientation.prod o p) (LinearOrientation.basisProd b c) (f.prodMk g) =
       signedCoord o b f * signedCoord p c g := by
-  rw [signedCoord, signedCoord, signedCoord, smul_mul_smul_comm, ← LinearOrientation.prod_basis, SignEquiv.sdiv₂]
+  rw [signedCoord, signedCoord, signedCoord, smul_mul_smul_comm, ← LinearOrientation.prod_basis,
+    SignEquiv.sdiv₂]
   congr 1
   apply coord_add
   · intro x i
@@ -183,4 +186,4 @@ end Yamabe.Cohomology.AlexanderSpanier
 
 end
 
-end OAI
+end ExoticFourSphere

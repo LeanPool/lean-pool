@@ -16,8 +16,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Basic
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.CompactnessSmooth
 
-namespace OAI
-
 /-! # The tangential field on a collar
 
 Normalize time on each half to distance from boundary. Derive
@@ -25,6 +23,8 @@ the evolution for the tangential component of a solution in
 temporal gauge; also recover the desired smoothness from rapid
 decay of this field.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -35,7 +35,6 @@ open Manifolds Monopole Collar TemporalGauge Sobolev
 open Set Filter
 open scoped Yamabe.NormedInstances
 
-set_option autoImplicit false
 
 /-- The half-collar length. -/
 abbrev len : ℝ := 1/8
@@ -88,7 +87,8 @@ theorem smoothOn_field : SmoothOn 4 (Function.uncurry (field b z)) (span ×ˢ un
     (fun _ _ => (BoundaryFiber.tanL_apply _).symm)
 
 theorem smooth_field (ht : t ∈ span) : Smooth 4 (field b z t) := fun y =>
-  h.smoothOn_field.comp ((smoothOn_const (y := t)).prodMk smoothOn_id) (fun _ hy => ⟨ht, hy⟩) y (mem_univ _)
+  h.smoothOn_field.comp ((smoothOn_const (y := t)).prodMk smoothOn_id) (fun _ hy => ⟨ht,
+    hy⟩) y (mem_univ _)
 
 private theorem pack_eq {x : Cyl} (hx : x ∈ halfOpen (side b)) :
     pack (z x) = BoundaryFiber.ofTan (pack (z x)).tan :=
@@ -145,10 +145,12 @@ theorem TemporalBounds.evol (h : TemporalBounds C (side b) θ z)
   let v (x : ℝ) := u (x,y)
   change diffWithin v s a 1 = -(boundaryHessian 0 (field b z t) y +
     quad (field b z t y) (field b z t y)) at hop
-  have hv : SmoothOn 1 v s := hu.comp (smoothOn_id.prodMk smoothOn_const) (fun _ hx => ⟨hx, mem_univ _⟩)
+  have hv : SmoothOn 1 v s := hu.comp (smoothOn_id.prodMk smoothOn_const) (fun _ hx => ⟨hx,
+    mem_univ _⟩)
   have hd : HasDerivWithinAt v (diffWithin v s a 1) s a := by
     rw [diffWithin_selfModel]
-    exact ((hv a ha).contDiffWithinAt.differentiableWithinAt (by simp)).hasFDerivWithinAt.hasDerivWithinAt
+    exact ((hv a ha).contDiffWithinAt.differentiableWithinAt (by
+      simp)).hasFDerivWithinAt.hasDerivWithinAt
   have hm : HasDerivWithinAt (fun x => sign b * x) (sign b) span t := by
     simpa using ((hasDerivAt_id' t).const_mul (sign b)).hasDerivWithinAt (s := span)
   rw [neg_smul, ← smul_neg, ← hop]
@@ -184,7 +186,8 @@ theorem smooth_of_decay {I : Type*} (l : Ultrafilter I)
   let z₀ : Configuration Cyl := unpack ∘ v ∘ orient b
   have hz : SmoothOn ⊤ (FilterLimit.extend₂ (l := (l : Filter I)) z z₀)
       (univ ×ˢ halfOpen (side b)) := by
-    refine ((hv.comp (smoothOn_fst.prodMk ((smooth_orient b).comp smooth_snd).smoothOn) ?_).clm unpack).congr ?_
+    refine ((hv.comp (smoothOn_fst.prodMk ((smooth_orient b).comp smooth_snd).smoothOn) ?_).clm
+      unpack).congr ?_
     · rintro ⟨p, x⟩ hx
       refine ⟨mem_univ _, ?_, mem_univ _⟩
       apply (toSubdivision (b := b)).mp
@@ -204,4 +207,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

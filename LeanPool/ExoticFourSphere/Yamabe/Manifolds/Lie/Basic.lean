@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.LieData.Construction
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.SmoothGroups
 
-namespace OAI
-
 /-!
 # Basics and topology of Lie groups
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -111,4 +111,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

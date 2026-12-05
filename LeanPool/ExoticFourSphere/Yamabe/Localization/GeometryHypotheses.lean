@@ -8,11 +8,10 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.GeometryPath
 public import LeanPool.ExoticFourSphere.Yamabe.PairedFillings.Compatibility
 
-namespace OAI
-
 /-! # The geometric statement fed into Localization -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 
 open Set Filter
@@ -32,4 +31,4 @@ end Yamabe.Localization
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -11,8 +11,6 @@ import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Topology.EMetricSpace.Paracompact
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 
-namespace OAI
-
 /-!
 # Dugundji extension theorem (metric to normed case)
 
@@ -21,6 +19,8 @@ a metric space. Use local selection with convex constraints on the open
 complement; namely that each value lie in the convex hull of values from
 the closed set on a suitable ball.
 -/
+
+namespace ExoticFourSphere
 
 public section
 open Set Filter Topology Metric
@@ -91,4 +91,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

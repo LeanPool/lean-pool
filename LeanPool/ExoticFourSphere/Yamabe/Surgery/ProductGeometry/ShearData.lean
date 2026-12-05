@@ -10,18 +10,17 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Model
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Forms
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusCharts
 
-namespace OAI
-
 /-!
 # Symplectic seam shears: definitions
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Surgery.ProductGeometry
 
 open Set Filter Manifolds
 open scoped Topology
-open scoped Classical
 
 variable {X E : Type*} [TopologicalSpace X] [Space X] [Model X E]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -33,8 +32,9 @@ namespace Shear
     ∀ t ∈ uIcc 0 tx.1, ∀ᶠ s in 𝓝 t, SmoothAt 1 γ s ∧ diff γ s 1 = V (γ s)
 
 /-- Germ of the flow. Behavior far from time zero not used. -/
-@[expose] public def flow (V : X → E) (tx : ℝ × X) : X :=
-  if h : ∃ y, reaches V tx y then Classical.choose h else tx.2
+@[expose] public def flow (V : X → E) (tx : ℝ × X) : X := by
+  classical
+  exact if h : ∃ y, reaches V tx y then Classical.choose h else tx.2
 
 variable (w : X → Alternating E ℝ 2) (a : X → UnitAddCircle)
 
@@ -70,4 +70,4 @@ end Yamabe.Surgery.ProductGeometry
 
 end
 
-end OAI
+end ExoticFourSphere

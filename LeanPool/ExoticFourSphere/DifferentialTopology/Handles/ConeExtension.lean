@@ -7,14 +7,13 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.Cylinders
 
-namespace OAI
+/-! Compact radial bodies and coning coherent marks on their boundaries. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Compact radial bodies and coning coherent marks on their boundaries. -/
-
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -36,8 +35,10 @@ def CompactRadialBody {Z : Type} [TopologicalSpace Z] (K : Set Z) :=
 
 variable {K : Set X} {p : P → X} {o : X} {c : K × timeParameter → X}
 
+/-- Abbreviation for `Unit ⊕ (P × timeParameter)`. -/
 abbrev ConeParameters (P : Type) := Unit ⊕ (P × timeParameter)
 
+/-- Cone domain defined by `Sum.elim (fun _ => o) (fun z => c (⟨p z.1, f z.1⟩, z.2))`. -/
 def coneDomain {Z : Type} {K : Set Z} {p : P → Z}
     (o : Z) (c : K × timeParameter → Z) (f : ∀ x, p x ∈ K) :
     ConeParameters P → Z :=
@@ -53,7 +54,8 @@ abbrev radialBoundaryPoint (f : ∀ x, p x ∈ K) (z : P × timeParameter) : K �
 omit [CompactSpace P] [T2Space P] [CompactSpace X] [T2Space X] in
 lemma continuous_coneMap (a : RadialGauge K o c) (f : ∀ x, p x ∈ K) (e : Continuous p) :
     Continuous (coneDomain o c f) :=
-  continuous_const.sumElim (a.continuous.comp (((e.comp continuous_fst).subtype_mk _).prodMk continuous_snd))
+  continuous_const.sumElim (a.continuous.comp (((e.comp continuous_fst).subtype_mk _).prodMk
+    continuous_snd))
 
 omit [TopologicalSpace P] [CompactSpace P] [T2Space P] [CompactSpace X] [T2Space X] in
 lemma surjective_coneMap (a : RadialGauge K o c) (f : ∀ x, p x ∈ K) (e : K ⊆ range p) :
@@ -90,10 +92,12 @@ lemma CompactRadialBody.cast {p : P → X} {q : P → Y}
   obtain ⟨-, r, k, w⟩ := b
   have m (x) : p x ∈ range p := ⟨x, rfl⟩
   have n (x) : q x ∈ range q := ⟨x, rfl⟩
-  have : ∀ x y, coneDomain o c m x = coneDomain o c m y ↔ coneDomain r k n x = coneDomain r k n y := by
+  have : ∀ x y, coneDomain o c m x = coneDomain o c m y ↔ coneDomain r k n x
+    = coneDomain r k n y := by
     rintro (_|x) (_|y)
     · exact iff_of_true rfl rfl
-    · exact eq_comm.trans ((h.center_iff _).trans ((w.center_iff (RadialGauge.radialBoundaryPoint n y)).symm.trans eq_comm))
+    · exact eq_comm.trans ((h.center_iff _).trans ((w.center_iff
+      (RadialGauge.radialBoundaryPoint n y)).symm.trans eq_comm))
     · exact (h.center_iff _).trans (w.center_iff (RadialGauge.radialBoundaryPoint n x)).symm
     exact (h.ker m x y).trans ((or_congr Iff.rfl
       (and_congr (e _ _) Iff.rfl)).trans (w.ker n x y).symm)
@@ -136,8 +140,10 @@ lemma compare (k : BoundaryGluing a b l r u) (h : BoundaryGluing a b l' r' v) :
   have m := k.radialBody
   have n := h.radialBody
   rw [← Sum.elim_range,← Sum.elim_range] at m n
-  have c := (k.leftGluing.leftInjection.continuous.sumElim k.rightGluing.leftInjection.continuous).sumElim k.leftGluing.rightInjection.continuous
-  have d := (h.leftGluing.leftInjection.continuous.sumElim h.rightGluing.leftInjection.continuous).sumElim h.leftGluing.rightInjection.continuous
+  have c := (k.leftGluing.leftInjection.continuous.sumElim
+    k.rightGluing.leftInjection.continuous).sumElim k.leftGluing.rightInjection.continuous
+  have d := (h.leftGluing.leftInjection.continuous.sumElim
+    h.rightGluing.leftInjection.continuous).sumElim h.leftGluing.rightInjection.continuous
   have ker : ∀ x y, Sum.elim (Sum.elim l r) u x = Sum.elim (Sum.elim l r) u y ↔
       Sum.elim (Sum.elim l' r') v x = Sum.elim (Sum.elim l' r') v y := by
     rintro ((p|q)|i) ((s|t)|j)
@@ -169,7 +175,9 @@ lemma GluedEmbeddings.iso {a' : K' → L'} {b' : K' → R'}
     (e : L' ≃ₜ L) (f : R' ≃ₜ R) (g : K' ≃ Kt)
     (u : ∀ j, e (a' j) = a (g j)) (v : ∀ j, f (b' j) = b (g j)) :
     GluedEmbeddings a' b' (l ∘ e) (r ∘ f) := by
-  refine ⟨(ContinuousInjection.of_homeomorph e).join d.leftInjection, (ContinuousInjection.of_homeomorph f).join d.rightInjection, fun x y => (d.intersection _ _).trans ?_⟩
+  refine ⟨(ContinuousInjection.of_homeomorph e).join d.leftInjection,
+    (ContinuousInjection.of_homeomorph f).join d.rightInjection, fun x y =>
+    (d.intersection _ _).trans ?_⟩
   constructor
   · rintro ⟨z, h, i⟩
     obtain ⟨w, rfl⟩ := g.surjective z
@@ -205,7 +213,7 @@ lemma swap (d : BoundaryGluing a b l r u) :
   · simp [e, cylinderSlice]
   · simp [e, cylinderSlice]
   rw [union_comm (range r), range_comp]
-  show CompactRadialBody (_ ∪ u '' range e)
+  change CompactRadialBody (_ ∪ u '' range e)
   simpa using d.radialBody
 
 omit [CompactSpace X] [T2Space X] [CompactSpace Y] [T2Space Y] [CompactSpace L] [T2Space L]
@@ -213,10 +221,13 @@ omit [CompactSpace X] [T2Space X] [CompactSpace Y] [T2Space Y] [CompactSpace L] 
 lemma left {m : L × timeParameter → Y} {n : X → Y}
     (w : GluedEmbeddings a b l r) (i : ContinuousInjection a)
     (p : CompactPushout (cylinderSlice L 1) l m n)
-    (e : CompactRadialBody (range (m ∘ cylinderSlice L 0) ∪ range (n ∘ r) ∪ range (m ∘ Prod.map a id))) :
+    (e : CompactRadialBody (range (m ∘ cylinderSlice L 0) ∪ range (n ∘ r) ∪ range (m ∘ Prod.map
+      a id))) :
     BoundaryGluing a b (m ∘ cylinderSlice L 0) (n ∘ r) (m ∘ Prod.map a id) := by
-  refine ⟨?_, ⟨w.rightInjection.join p.rightInjection, (i.prod (.identity _)).join p.leftInjection,?_⟩, ?_, e⟩
-  · refine GluedEmbeddings.comp ⟨cylinderSlice_continuousInjection _ _, i.prod (.identity _),?_⟩ p.leftInjection
+  refine ⟨?_, ⟨w.rightInjection.join p.rightInjection, (i.prod (.identity _)).join
+    p.leftInjection,?_⟩, ?_, e⟩
+  · refine GluedEmbeddings.comp ⟨cylinderSlice_continuousInjection _ _,
+    i.prod (.identity _),?_⟩ p.leftInjection
     intro x ⟨y, s⟩
     simp [cylinderSlice]
     grind
@@ -242,4 +253,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

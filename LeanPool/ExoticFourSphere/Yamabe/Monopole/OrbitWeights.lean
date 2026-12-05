@@ -8,9 +8,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitGrade
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusMatterAct
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitPhases
 
-namespace OAI
-
 /-! Infinitesimal grades and stabilizers act as claimed. -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.Monopole.Orbit
@@ -71,7 +71,8 @@ theorem wrong_grade : Spinor.herm plus.grade minus.v ≠ minus.v := by
   intro h
   have e : (Spinor.herm plus.grade minus.v) (.inr (0,0,1)) = minus.v (.inr (0,0,1)) := by rw [h]
   rw [grade_lie, Spinor.herm_lie] at e
-  simp [coord, CalibratedOrbit.singular, Weight.eval_apply, Weight.coeff, orbitWeightAngles, Fin.sum_univ_four] at e
+  simp [coord, CalibratedOrbit.singular, Weight.eval_apply, Weight.coeff, orbitWeightAngles,
+    Fin.sum_univ_four] at e
   apply (Complex.ofReal_ne_zero.mpr tau_pos.ne')
   linear_combination e / 2
 
@@ -79,4 +80,4 @@ end Yamabe.Monopole.Orbit
 
 end
 
-end OAI
+end ExoticFourSphere

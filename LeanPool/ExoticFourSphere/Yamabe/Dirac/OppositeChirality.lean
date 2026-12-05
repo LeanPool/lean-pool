@@ -8,8 +8,6 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Module
 
-namespace OAI
-
 /-!
 # Clifford trace identities in index notation
 
@@ -17,6 +15,9 @@ Here m_i is Clifford multiplication by the i-th orthonormal basis
 vector, and n_i the opposite-chirality Clifford multiplication. We
 isolate the small algebraic facts needed for the second-order formulas.
 -/
+
+namespace ExoticFourSphere
+
 public section
 namespace Yamabe.Dirac.CliffordIndex
 open Finset
@@ -117,7 +118,8 @@ private lemma triple_trace (h : Law m n) (h' : Law n m) (w : T)
       rw [hf0, zero_smul]
     · simp [d, hij]
   simp only [hd, sum_const_zero, add_zero] at van
-  simp [d] at van
+  simp only [d, ite_smul, smul_ite, one_smul, zero_smul, smul_zero,
+    Finset.sum_ite_eq, Finset.mem_univ, ite_true] at van
   have sw : (∑ i, ∑ j, f i j i • n j w) = -(∑ i, ∑ j, f i j j • n i w) := by
     rw [sum_comm]
     simp_rw [← sum_neg_distrib]
@@ -159,4 +161,4 @@ end Yamabe.Dirac.CliffordIndex
 
 end
 
-end OAI
+end ExoticFourSphere

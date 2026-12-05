@@ -9,12 +9,11 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.SurfaceSpin
 
 /-! Coordinates for a disk with handles near its attaching circles. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles.SurfaceSpine
 open GeometricTopology.EmbeddedArc GeometricTopology.SmoothEmbedding
@@ -49,11 +48,13 @@ lemma extendedPlaneChart_eq_planeInclusion (h : x ∈ C.planeChartSource) :
     C.extendedPlaneChart x = C.planeInclusion x := dite_eq_left h
 
 lemma extendedPlaneChart_on_handle (j : p ∈ C.sites) (u :‖x‖<2) :
- C.extendedPlaneChart (p.parametrize x) = C.torusInclusion p (SurfaceSpine.torusParam (sphereInversion x)) := by
+ C.extendedPlaneChart (p.parametrize x) = C.torusInclusion p (SurfaceSpine.torusParam
+   (sphereInversion x)) := by
 
  by_cases h : p.parametrize x ∈ C.planeChartSource
  · have w : x ∈ openSeamAnnulus := ⟨(C.mem_planeChartSource_iff j u.le).mp h, u⟩
-   rw[C.extendedPlaneChart_eq_planeInclusion h, C.seam_identification j w, torusParam_on_disk (inversion_mem_openSeamAnnulus w).2.le]
+   rw[C.extendedPlaneChart_eq_planeInclusion h, C.seam_identification j w,
+     torusParam_on_disk (inversion_mem_openSeamAnnulus w).2.le]
 
  rw[extendedPlaneChart, dite_eq_right h]
  have z := (C.exists_halfDisk_of_not_mem_chart h).choose_spec
@@ -79,24 +80,33 @@ lemma exists_puncturedDisk_coordinates (h : x ∉ C.planeChartSource) (n : x ∉
     fun e => n ⟨_, j, (e.symm ▸ p.parametrize_zero).symm⟩, rfl⟩
 
 lemma mem_filling_iff_norm_le_one (n : x ∉ C.siteCenters) :
-   LocalDiffeoAt C.extendedPlaneChart x ∧ (C.extendedPlaneChart x ∈ C.surface ↔ ‖x‖ ≤ 1) ∧ C.extendedPlaneChart x ∉ C.axisCircles := by
+   LocalDiffeoAt C.extendedPlaneChart x ∧ (C.extendedPlaneChart x ∈ C.surface ↔ ‖x‖ ≤ 1) ∧
+     C.extendedPlaneChart x ∉ C.axisCircles := by
 
  by_cases a : x ∈ C.planeChartSource
  · rw[C.extendedPlaneChart_eq_planeInclusion a]
-   exact ⟨(C.diffeoOn_planeInclusion.localDiffeoAt _ a).congrNear ((C.open_planeChartSource.eventually_mem a).mono fun _ h => C.extendedPlaneChart_eq_planeInclusion h),
-     (C.planeInclusion_mem_surface_iff a).trans mem_closedUnitDisk_iff, C.planeInclusion_not_mem_axisCircles a⟩
+   exact ⟨(C.diffeoOn_planeInclusion.localDiffeoAt _ a).congrNear
+     ((C.open_planeChartSource.eventually_mem a).mono fun _ h =>
+     C.extendedPlaneChart_eq_planeInclusion h),
+     (C.planeInclusion_mem_surface_iff a).trans mem_closedUnitDisk_iff,
+       C.planeInclusion_not_mem_axisCircles a⟩
 
  obtain ⟨p, z, j, u, d, rfl⟩ := C.exists_puncturedDisk_coordinates a n
  have q := torusParam_mem_chart u d
  rw [extendedPlaneChart_on_handle _ j u]
- refine ⟨?_, iff_of_true (C.torusInclusion_mem_surface j q) (C.norm_lt_one_on_doubleDisk j (p.parametrize_mem_doubleDisk u.le)).le,
+ refine ⟨?_, iff_of_true (C.torusInclusion_mem_surface j q) (C.norm_lt_one_on_doubleDisk j
+   (p.parametrize_mem_doubleDisk u.le)).le,
    mt (C.torusInclusion_axisCircles j q).mp (SurfaceSpine.torusParam_avoids_axes _)⟩
- refine ((p.inverse.diffeo.localDiffeoAt (p.parametrize z)).join (show LocalDiffeoAt (C.torusInclusion p ∘ SurfaceSpine.torusParam ∘ sphereInversion)
+ refine ((p.inverse.diffeo.localDiffeoAt (p.parametrize z)).join (show LocalDiffeoAt
+   (C.torusInclusion p ∘ SurfaceSpine.torusParam ∘ sphereInversion)
      (p.inverse.parametrize (p.parametrize z)) by
        rw[p.op_parametrize]
-       exact (inverseGerms_inversion d).localDiffeoAt.join ((SurfaceSpine.localDiffeoAt_torusParam _).join ((C.diffeoOn_torusInclusion j).localDiffeoAt _ q)))).congrNear ?_
+       exact (inverseGerms_inversion d).localDiffeoAt.join
+         ((SurfaceSpine.localDiffeoAt_torusParam _).join ((C.diffeoOn_torusInclusion
+         j).localDiffeoAt _ q)))).congrNear ?_
  have h :‖p.inverse.parametrize (p.parametrize z)‖<2 := by rwa[p.op_parametrize]
- filter_upwards[(p.inverse.continuous_parametrize.norm.continuousAt.eventually (gt_mem_nhds h))] with x e
+ filter_upwards[(p.inverse.continuous_parametrize.norm.continuousAt.eventually (gt_mem_nhds h))]
+   with x e
  exact (congrArg _ (p.parametrize_op x)).symm.trans (C.extendedPlaneChart_on_handle j e)
 
 lemma unique_disk_preimage (j : p ∈ C.sites) (a : x ∈ C.planeChartSource) (u :‖z‖<2) (d : z ≠ 0)
@@ -112,7 +122,8 @@ lemma diffeoOn_compl_centers : DiffeoOn C.extendedPlaneChart C.siteCentersᶜ :=
  refine ⟨fun _ h => (C.mem_filling_iff_norm_le_one h).1, fun x u y v e =>?_⟩
  by_cases s : x ∈ C.planeChartSource
  · by_cases t : y ∈ C.planeChartSource
-   · rw [extendedPlaneChart_eq_planeInclusion _ s, extendedPlaneChart_eq_planeInclusion _ t] at e; exact C.diffeoOn_planeInclusion.injOn s t e
+   · rw [extendedPlaneChart_eq_planeInclusion _ s, extendedPlaneChart_eq_planeInclusion _ t] at
+     e; exact C.diffeoOn_planeInclusion.injOn s t e
    obtain ⟨_, _, j, k, d, rfl⟩ := C.exists_puncturedDisk_coordinates t v
    exact C.unique_disk_preimage j s k d e
  obtain ⟨p, z, i, l, k, rfl⟩ := C.exists_puncturedDisk_coordinates s u
@@ -129,19 +140,24 @@ lemma image_extendedPlaneChart_eq_compl_axes :
  C.extendedPlaneChart '' (closedUnitDisk \ C.siteCenters) = C.surface \ C.axisCircles := by
  refine Subset.antisymm ?_ ?_
  · rintro _ ⟨x, m, rfl⟩
-   exact ⟨(C.mem_filling_iff_norm_le_one m.2).2.1.mpr (mem_closedUnitDisk_iff.mp m.1), (C.mem_filling_iff_norm_le_one m.2).2.2⟩
+   exact ⟨(C.mem_filling_iff_norm_le_one m.2).2.1.mpr (mem_closedUnitDisk_iff.mp m.1),
+     (C.mem_filling_iff_norm_le_one m.2).2.2⟩
  rintro y ⟨d, n⟩
  rcases C.mem_surface_iff.mp d with ⟨x, u, rfl⟩| ⟨p, j, t, v, rfl⟩
- · exact ⟨_, ⟨u.1, C.planeChartSource_avoids_centers (puncturedDisk_subset_chart C u)⟩, C.extendedPlaneChart_eq_planeInclusion (puncturedDisk_subset_chart C u)⟩
- obtain ⟨x, rfl⟩ := exists_torusParam_off_axes (mt (C.torusInclusion_axisCircles j (puncturedTorus_subset_chart v)).mpr n)
+ · exact ⟨_, ⟨u.1, C.planeChartSource_avoids_centers (puncturedDisk_subset_chart C u)⟩,
+   C.extendedPlaneChart_eq_planeInclusion (puncturedDisk_subset_chart C u)⟩
+ obtain ⟨x, rfl⟩ := exists_torusParam_off_axes (mt (C.torusInclusion_axisCircles j
+   (puncturedTorus_subset_chart v)).mpr n)
 
  have z : 1 ≤‖x‖ := le_of_not_gt (fun e => v
     ⟨_, mem_ball_zero_iff.mpr e, (torusParam_on_disk (e.le.trans one_le_two)).symm⟩)
  have l :‖sphereInversion x‖<2 := by
     rw[norm_inversion]; exact (inv_le_one_of_one_le₀ z).trans_lt one_lt_two
 
- refine ⟨_, ⟨mem_closedUnitDisk_iff.mpr ((C.norm_lt_one_on_doubleDisk j (p.parametrize_mem_doubleDisk l.le)).le),
-    C.disk_ne_center_of_nonzero j l.le (inversion_ne_zero (norm_pos_iff.mp (one_pos.trans_le z)))⟩,?_⟩
+ refine ⟨_, ⟨mem_closedUnitDisk_iff.mpr ((C.norm_lt_one_on_doubleDisk j
+   (p.parametrize_mem_doubleDisk l.le)).le),
+    C.disk_ne_center_of_nonzero j l.le (inversion_ne_zero (norm_pos_iff.mp (one_pos.trans_le
+      z)))⟩,?_⟩
  rw[extendedPlaneChart_on_handle _ j l, inversion_inversion]
 
 end HandleSites
@@ -152,4 +168,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

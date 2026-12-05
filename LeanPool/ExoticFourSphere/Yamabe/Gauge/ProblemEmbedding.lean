@@ -15,8 +15,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Adjoint
 import Mathlib.Analysis.Calculus.FDeriv.Affine
 import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 
-namespace OAI
-
 /-!
 # Embeddings of gauge problems
 
@@ -24,7 +22,7 @@ We deduce from the linear embedding criterion the pointwise gauge sign
 comparison, and hence degree equality by naturality.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -210,7 +208,8 @@ lemma step (g : G) (x) :
 
 include hp
 
-lemma positive_iff (g : G) : PreservesOrientation a b f g ↔ PreservesOrientation a' b' f' (ρ g) := by
+lemma positive_iff (g : G) : PreservesOrientation a b f g ↔ PreservesOrientation a' b' f' (ρ g)
+  := by
   obtain ⟨o, o', ho, ho', match_eq⟩ := e.match_orient hf hf' hp
   rw [hf.positive_iff ho 0, hf'.positive_iff ho' (i 0)]
   unfold InvariantOrientation
@@ -298,4 +297,4 @@ end Yamabe.Degree.EquationEmbedding
 
 end
 
-end OAI
+end ExoticFourSphere

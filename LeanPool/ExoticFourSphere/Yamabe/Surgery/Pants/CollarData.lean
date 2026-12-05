@@ -7,9 +7,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.SurfaceDefinitions
 public import Mathlib.Analysis.Normed.Group.AddCircle
 
-namespace OAI
-
 /-! # Collar coordinates -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -47,6 +47,7 @@ def depth (i : Fin 3) (y : Pants) : ℝ :=
 def boundary (y : Pants) : ℝ :=
   Finset.univ.inf' Finset.univ_nonempty (fun i => depth i y)
 
+/-- The subset of `y` satisfying `depth i y < width`. -/
 def band (i : Fin 3) : Set Pants := {y | depth i y < width}
 
 /-- Ear i runs in the second coordinate from cuff i+1 to cuff i-1.
@@ -64,6 +65,7 @@ def dev (p q : ℝ) : ℝ :=
 def seamDepth (i : Fin 3) (y : Pants) : ℝ :=
   (toSeam i y.coordinate).1
 
+/-- The subset of `y` satisfying `seamDepth i y < width`. -/
 def seamCollar (i : Fin 3) : Set Pants := {y | seamDepth i y < width}
 
 def inverseSeamChart (i : Fin 3) (y : Pants) : ℝ × ℝ :=
@@ -75,4 +77,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -15,13 +15,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.HalfSpace
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.LocalContractions
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 
-namespace OAI
-
 /-!
 # Gauge signature triviality on a spherical base
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Index.GaugeSign
 open Manifolds Monopole RoundSphere
@@ -43,4 +41,4 @@ public theorem chi_gaugeAutomorphism_eq_one_of_spherical
 
 end Yamabe.Index.GaugeSign
 
-end OAI
+end ExoticFourSphere

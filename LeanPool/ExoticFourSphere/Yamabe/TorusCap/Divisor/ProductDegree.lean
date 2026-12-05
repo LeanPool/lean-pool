@@ -11,13 +11,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Gauge.ActionOperations
 public import LeanPool.ExoticFourSphere.Yamabe.Degree.AbsoluteCount
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Divisor.ProductDegreeFormula
 
-namespace OAI
-
 /-!
 # Abstract divisor law for Fredholm local degree
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -59,4 +57,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

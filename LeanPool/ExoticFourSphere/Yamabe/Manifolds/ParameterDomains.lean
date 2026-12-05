@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Model
 
-namespace OAI
-
 /-!
 # Further utilities: parameter domains
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -95,7 +95,8 @@ theorem paramTarget_iff : ParamTarget X ↔
   rw [smooth_iff_fits]
   intro x
   exact ⟨Param.continuous_val.continuousWithinAt,
-    ⟨(parameter : X → parameters X), .of_forall fun _ ↦ (continuous_parameter (X := X)).continuousAt, .of_forall fun _ ↦ rfl⟩,
+    ⟨(parameter : X → parameters X), .of_forall fun _ ↦ (continuous_parameter (X :=
+      X)).continuousAt, .of_forall fun _ ↦ rfl⟩,
     fun _ _ ↦ ⟨fun p _ ↦ embedding x.val p, Parametric.param (h x.val), .of_forall fun _ ↦ rfl⟩⟩
 
 theorem paramTarget_of_smooth_val (h : Smooth n (Param.val : Param X → X)) : ParamTarget X :=
@@ -158,7 +159,8 @@ instance [hz : ∀ i, ParamSource (Z i)] : ParamSource (∀ i, Z i) := by
   intro z
   choose p hp hpe using fun i ↦ paramSource_iff.mp (hz i) (z i)
   refine ⟨fun w i ↦ p i (w i), ?_, ?_⟩
-  · have h (i : ι) : ∀ᶠ w in 𝓝 (parameter z), ContinuousAt (fun v : parameters (∀ i, Z i) ↦ p i (v i)) w :=
+  · have h (i : ι) : ∀ᶠ w in 𝓝 (parameter z), ContinuousAt (fun v : parameters (∀ i, Z i) ↦
+    p i (v i)) w :=
       ((continuous_apply i).continuousAt.eventually (hp i)).mono fun _ h ↦
         h.comp_of_eq (continuous_apply i).continuousAt rfl
     filter_upwards [eventually_all.mpr h] with _ h' using continuousAt_pi.mpr h'
@@ -203,4 +205,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

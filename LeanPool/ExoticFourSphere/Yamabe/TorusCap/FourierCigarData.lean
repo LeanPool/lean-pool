@@ -8,12 +8,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.FullTrace.Identities
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.TraceDecomposition
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.FourierGradient
 
-namespace OAI
-
 /-!
 Lifts from the tangential trace to the full incoming trace, and the soft
 transverse connection projection for cap-boundary duality.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.TorusCap
@@ -37,4 +37,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

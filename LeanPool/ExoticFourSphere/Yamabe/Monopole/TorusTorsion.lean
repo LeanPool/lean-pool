@@ -6,7 +6,11 @@ Authors: OpenAI
 module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusWeights
 
-namespace OAI
+/-!
+# Monopole: Torus Torsion
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -42,4 +46,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,11 +9,11 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.MeasureTheory.Measure.Haar.Basic
 import Mathlib.MeasureTheory.Group.Integral
 
-namespace OAI
-
 /-!
 # Orthogonalization of a representation by averaging
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Manifolds
 open Module
@@ -56,7 +56,7 @@ public theorem invariant_equiv (ρ : G →* (E →L[ℝ] E)) (hρ : Continuous �
     definite x hx := by
       by_contra hn
       have hp : B x x 1 ≠ 0 := by simpa [B] using hn
-      exact (integral_pos_of_integrable_nonneg_nonzero (bc x x) (bi x x) (bn x) hp).ne' hx
+      exact (integral_pos_of_integrable_nonneg_ne_zero (bc x x) (bi x x) (bn x) hp).ne' hx
   }
   obtain ⟨e, he⟩ := invariant_aux c h
   refine ⟨e.toContinuousLinearEquiv, fun g x => ?_⟩
@@ -68,4 +68,4 @@ public theorem invariant_equiv (ρ : G →* (E →L[ℝ] E)) (hρ : Continuous �
 
 end Yamabe.Manifolds
 
-end OAI
+end ExoticFourSphere

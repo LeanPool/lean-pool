@@ -27,8 +27,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.NonlinearMaps
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 
-namespace OAI
-
 /-!
 # Regularity of the monopole operator
 
@@ -42,7 +40,7 @@ the principal part, the remainder is smooth as a nonlinear bundle map;
 test it on tautological families with extra parameters.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 
@@ -75,7 +73,8 @@ private theorem dPlus_polarize (q : Equation X)
       dPlusW_smul (θ := q.solderForm) (A := A) hx hs hB ha (-1)
   have hc : GaugeAlgebra.curvTerm ((-a) x) = GaugeAlgebra.curvTerm (a x) := by
     unfold GaugeAlgebra.curvTerm
-    rw [Pi.neg_apply, Alternating.of1_neg, Alternating.wedge_neg_left, Alternating.wedge_neg_right, neg_neg]
+    rw [Pi.neg_apply, Alternating.of1_neg, Alternating.wedge_neg_left,
+      Alternating.wedge_neg_right, neg_neg]
   have hm : ((tangentBundle X).hom B.gaugeAlgebraBundle).SmoothSectionWithin 1 (-a) s x := ha.neg
   rw [Equation.FplusWithin_add hx hs hB hA ha, Equation.FplusWithin_add hx hs hB hA hm, hn, hc,
     add_sub_add_right_eq_sub, add_sub_add_left_eq_sub, sub_neg_eq_add, ← two_smul ℝ,
@@ -88,7 +87,8 @@ private theorem diracTerm_eq_sub :
   have hc : q.conn (A + a) = q.conn A + joinConn 0 a := by
     simpa only [Equation.conn, add_zero] using joinConn_add q.rotationConnection 0 A a
   unfold Spinor.diracTerm Equation.diracWithin Dirac.operatorWithin
-  rw [hc, Connection.push_add, Bundle.covariantDerivativeWithin_add_conn, map_add, add_sub_cancel_left,
+  rw [hc, Connection.push_add, Bundle.covariantDerivativeWithin_add_conn, map_add,
+    add_sub_cancel_left,
     ← Dirac.contract_apply]
   rfl
 
@@ -115,7 +115,8 @@ theorem Equation.vw_nablaW_fam
       (Prod.snd ⁻¹' s) (p, x) := by
   have hc : B.ConnectionFamilyWithin n (fun t => (q t).conn (A t)) s p x :=
     hα.joinConn hA hx hs (hB.of_le le_top)
-  exact (hc.push SpinGaugeGroup.pos hx hs (hB.of_le le_top)).covariantDerivativeWithin hx hs hB.positiveSpinors hv
+  exact (hc.push SpinGaugeGroup.pos hx hs (hB.of_le le_top)).covariantDerivativeWithin hx hs
+    hB.positiveSpinors hv
 
 theorem Equation.vw_diracWithin_fam
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hB : B.RegularWithin ⊤ s x)
@@ -166,7 +167,8 @@ private theorem prescription_nw_fam (hq : Equation.RegularFamilyOn B.rotationBun
 private theorem out_pair {a : T × X → DualityComponents GaugeAlgebra} {b : T × X → Spinor}
     (ha : (B.selfDualForms.pull Prod.snd).SmoothSectionWithin n a (Prod.snd ⁻¹' s) (p, x))
     (hb : (B.negativeSpinors.pull Prod.snd).SmoothSectionWithin n b (Prod.snd ⁻¹' s) (p, x)) :
-    (B.equationTarget.pull Prod.snd).SmoothSectionWithin n (fun y => (a y, b y)) (Prod.snd ⁻¹' s) (p, x) := by
+    (B.equationTarget.pull Prod.snd).SmoothSectionWithin n (fun y => (a y,
+      b y)) (Prod.snd ⁻¹' s) (p, x) := by
   unfold Bundle.equationTarget
   rw [← Bundle.sum_pull]
   exact ha.prodMk hb
@@ -204,28 +206,35 @@ theorem vw_dPlusW_fam
       (fun y => dPlusW B (θ y.1) (A y.1) (a y.1) s y.2)
       (Prod.snd ⁻¹' s) (p, x) := by
   let q : T → Equation X := fun t => ⟨θ t, 0, 0⟩
-  have hp : B.adjointGaugeBundle.ConnectionFamilyWithin (n+1) (fun t => A t + a t) s p x := hA.add ha
-  have hm : B.adjointGaugeBundle.ConnectionFamilyWithin (n+1) (fun t => A t + (-a t)) s p x := hA.add ha.neg
+  have hp : B.adjointGaugeBundle.ConnectionFamilyWithin (n+1) (fun t => A t + a t) s p x :=
+    hA.add ha
+  have hm : B.adjointGaugeBundle.ConnectionFamilyWithin (n+1) (fun t => A t + (-a t)) s p x :=
+    hA.add ha.neg
   have hvp := Equation.vw_FplusWithin_fam (q := q) hx hs hB hθ hp
   have hvm := Equation.vw_FplusWithin_fam (q := q) hx hs hB hθ hm
   refine ((hvp.sub hvm).const_smul (2⁻¹:ℝ)).congr_of_eventuallyEq_of_mem ?_ hx
-  filter_upwards [eventually_mem_nhdsWithin, hA.eventually hs hB.adjointGaugeBundle, hp.eventually hs hB.adjointGaugeBundle,
+  filter_upwards [eventually_mem_nhdsWithin, hA.eventually hs hB.adjointGaugeBundle,
+    hp.eventually hs hB.adjointGaugeBundle,
       (Bundle.tendsto_snd_famW p).eventually hB.eventually] with y hy hA' hp' hB'
   have ha' := hp'.smoothConnectionWithin.sub hA'.smoothConnectionWithin
   rw [add_sub_cancel_left] at ha'
-  exact dPlus_polarize (q y.1) hy hs hB' (hA'.smoothConnectionWithin.of_le le_add_self) (ha'.of_le le_add_self)
+  exact dPlus_polarize (q y.1) hy hs hB' (hA'.smoothConnectionWithin.of_le le_add_self)
+    (ha'.of_le le_add_self)
 
 omit [RegularModel X ⊤] [FiniteDimensional ℝ E] in
 private theorem configuration_fst
-    (h : (B.configDifferences.pull Prod.snd).SmoothSectionWithin n (fun y => dz y.1 y.2) (Prod.snd ⁻¹' s) (p,x)) :
+    (h : (B.configDifferences.pull Prod.snd).SmoothSectionWithin n (fun y =>
+      dz y.1 y.2) (Prod.snd ⁻¹' s) (p,x)) :
     (((tangentBundle X).hom B.gaugeAlgebraBundle).pull Prod.snd).SmoothSectionWithin n
       (fun y => (dz y.1).A y.2) (Prod.snd ⁻¹' s) (p, x) :=
   SmoothWithin.fst h
 
 omit [RegularModel X ⊤] [FiniteDimensional ℝ E] in
 private theorem configuration_snd
-    (h : (B.configDifferences.pull Prod.snd).SmoothSectionWithin n (fun y => dz y.1 y.2) (Prod.snd ⁻¹' s) (p,x)) :
-    (B.positiveSpinors.pull Prod.snd).SmoothSectionWithin n (fun y => (dz y.1).v y.2) (Prod.snd ⁻¹' s) (p, x) :=
+    (h : (B.configDifferences.pull Prod.snd).SmoothSectionWithin n (fun y =>
+      dz y.1 y.2) (Prod.snd ⁻¹' s) (p,x)) :
+    (B.positiveSpinors.pull Prod.snd).SmoothSectionWithin n (fun y =>
+      (dz y.1).v y.2) (Prod.snd ⁻¹' s) (p, x) :=
   SmoothWithin.snd h
 
 theorem Equation.RegularFamilyOn.vw_linearizationWithin
@@ -239,7 +248,8 @@ theorem Equation.RegularFamilyOn.vw_linearizationWithin
       (Prod.snd ⁻¹' s) (p, x) := by
   have ha := configuration_fst hdz
   have hv := configuration_snd hdz
-  have hA : B.adjointGaugeBundle.ConnectionFamilyWithin n (fun t => (z t).A) s p x := hz.A.of_le le_self_add
+  have hA : B.adjointGaugeBundle.ConnectionFamilyWithin n (fun t => (z t).A) s p x :=
+    hz.A.of_le le_self_add
   have hp : B.adjointGaugeBundle.ConnectionFamilyWithin n (fun t => (z t).A + (dz t).A) s p x :=
     hA.add (ha.of_le le_self_add)
   have hθ := (hq.solder p x hx).of_le (show n ≤ ⊤ from le_top)
@@ -247,13 +257,16 @@ theorem Equation.RegularFamilyOn.vw_linearizationWithin
   have hd := vw_dPlusW_fam (a := fun t => (dz t).A) hx hs (hB x hx) hθ hz.A ha
   have hr := ((prescription_nw_fam hq hx).fiberDeriv_apply (show n+1 ≤ ⊤ from le_top)).apply
     ((hz.v.prodMk hv).of_le le_self_add)
-  have hD := Equation.vw_diracWithin_fam (q := q) (v := fun t => (dz t).v) hx hs (hB x hx) hθ hα hA hv
+  have hD := Equation.vw_diracWithin_fam (q := q) (v := fun t =>
+    (dz t).v) hx hs (hB x hx) hθ hα hA hv
   have ht : (B.negativeSpinors.pull Prod.snd).SmoothSectionWithin n
       (fun y => Spinor.diracTerm ((q y.1).solderForm y.2)
         (ContinuousLinearMap.prod 0 ((dz y.1).A y.2)) ((z y.1).v y.2))
       (Prod.snd ⁻¹' s) (p,x) := by
-    have h1 := Equation.vw_diracWithin_fam (q := q) (v := fun t => (z t).v) hx hs (hB x hx) hθ hα hp hz.v
-    have h2 := Equation.vw_diracWithin_fam (q := q) (v := fun t => (z t).v) hx hs (hB x hx) hθ hα hA hz.v
+    have h1 := Equation.vw_diracWithin_fam (q := q) (v := fun t =>
+      (z t).v) hx hs (hB x hx) hθ hα hp hz.v
+    have h2 := Equation.vw_diracWithin_fam (q := q) (v := fun t =>
+      (z t).v) hx hs (hB x hx) hθ hα hA hz.v
     exact (h1.sub h2).congr_of_mem (fun _ _ => diracTerm_eq_sub) hx
   unfold Equation.linearizationWithin
   exact out_pair (hd.sub hr) (hD.add ht)
@@ -269,7 +282,8 @@ theorem vw_principalWithin_fam
       (Prod.snd ⁻¹' s) (p, x) := by
   let q : T → Equation X := fun t => ⟨θ t, (θ t).leviCivitaWithin B.rotationBundle s, 0⟩
   have hα : B.rotationBundle.ConnectionFamilyWithin n (fun t => (q t).rotationConnection) s p x :=
-    Solder.RegularFamilyWithin.cFam_leviCivitaWithin n (hθ.of_le le_top) SO4.full hx hs hB.rotationBundle
+    Solder.RegularFamilyWithin.cFam_leviCivitaWithin n (hθ.of_le le_top) SO4.full hx hs
+      hB.rotationBundle
   have hθ' := hθ.of_le (show n ≤ ⊤ from le_top)
   have hd := vw_dPlusW_fam (a := fun t => (dz t).A) hx hs hB hθ' hA (configuration_fst hdz)
   have hD := Equation.vw_diracWithin_fam (q := q) (v := fun t => (dz t).v)
@@ -289,14 +303,16 @@ private theorem zero_eval (hq : Equation.RegularFamilyOn B.rotationBundle q s)
       (fun y => (q y.1).zeroW B (A y.1) s y.2 (z y.1 y.2))
       (Prod.snd ⁻¹' s) (p, x) := by
   have hc : B.ConfigFamilyWithin (n+1) (fun t => Configuration.pair (A t) 0 + z t) s p x :=
-    ⟨(hA p x hx).add (configuration_fst hz), Bundle.smoothSectionWithin_zero.add (configuration_snd hz)⟩
+    ⟨(hA p x hx).add (configuration_fst hz), Bundle.smoothSectionWithin_zero.add
+      (configuration_snd hz)⟩
   have hop := hq.vw_operatorWithin hx hs hB hc
   have hp := vw_principalWithin_fam hx hs (hB x hx) (hq.solder p x hx) (hA p x hx) hz
   refine (hop.sub hp).congr_of_eventuallyEq_of_mem ?_ hx
   have hg : (B.configDifferences.pull Prod.snd).RegularWithin (n+1) (Prod.snd ⁻¹' s) (p,x) :=
     ((hB x hx).configDifferences.of_le le_top).pull smoothWithin_snd (fun _ h => h)
   filter_upwards [eventually_mem_nhdsWithin, hz.eventually hg] with y hy hz'
-  rw [Equation.operatorWithin_eq_principalWithin_add (z := z y.1) (show y.2 ∈ s from hy) hs (hB y.2 hy)
+  rw [Equation.operatorWithin_eq_principalWithin_add (z := z y.1) (show y.2 ∈ s from hy) hs (hB
+    y.2 hy)
       ((hA y.1 y.2 hy).smoothConnectionWithin.of_le le_add_self)
       ((fam_slice (p := y.1) (x := y.2) hz').of_le le_add_self),
     add_sub_cancel_left]
@@ -433,7 +449,8 @@ theorem Equation.RegularBackgroundOn.vw_linearizationWithin
     (hz : B.SmoothConfigWithin (n+1) z s x)
     (hdz : B.configDifferences.SmoothSectionWithin (n+1) dz s x) :
     B.equationTarget.SmoothSectionWithin n (q.linearizationWithin B z dz s) s x :=
-  fam_slice ((hq.regularFamilyOn_aux (fun y hy => (hB y hy).rotationBundle) hs).vw_linearizationWithin
+  fam_slice ((hq.regularFamilyOn_aux (fun y hy => (hB y hy).rotationBundle)
+    hs).vw_linearizationWithin
     (dz := fun _ : ℝ => dz) hx hs hB (config_const hz) (fam_const hdz))
 
 theorem Equation.RegularBackgroundOn.no_zeroW (hq : q.RegularBackgroundOn B.rotationBundle s)
@@ -451,12 +468,14 @@ theorem Equation.RegularBackground.vSm_operator (hq : q.RegularBackground B.rota
   fun x => hq.vw_operatorWithin (mem_univ x) uniqueDiffOnLeaves_univ hB.regularOn (hz x)
 
 theorem Equation.RegularBackground.vSm_linearization (hq : q.RegularBackground B.rotationBundle)
-    (hB : B.Regular ⊤) (hz : B.SmoothConfig (n+1) z) (hdz : B.configDifferences.SmoothSection (n+1) dz) :
+    (hB : B.Regular ⊤) (hz : B.SmoothConfig (n+1) z) (hdz : B.configDifferences.SmoothSection
+      (n+1) dz) :
     B.equationTarget.SmoothSection n (q.linearization B z dz) :=
-  fun x => hq.vw_linearizationWithin (mem_univ x) uniqueDiffOnLeaves_univ hB.regularOn (hz x) (hdz x)
+  fun x => hq.vw_linearizationWithin (mem_univ x) uniqueDiffOnLeaves_univ hB.regularOn (hz x)
+    (hdz x)
 
 end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

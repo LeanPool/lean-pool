@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Metric
 public import LeanPool.ExoticFourSphere.Yamabe.Rn.Coordinates
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Forms
 
-namespace OAI
-
 /-!
 # Forms in a solder field
 
@@ -18,6 +16,8 @@ Given a solder field with values in standard Euclidean space, we can evaluate fo
 the solder gauge. This gives the norm of a form, and the scalar coefficient of a top form
 with respect to the induced volume form.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -58,4 +58,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

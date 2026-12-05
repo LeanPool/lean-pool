@@ -10,8 +10,6 @@ public import Mathlib.Analysis.Calculus.ImplicitContDiff
 import LeanPool.ExoticFourSphere.Analysis.Fredholm.LocalIndex
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-namespace OAI
-
 /-!
 # Inverse germ from an exact cone
 
@@ -39,7 +37,7 @@ reference point. Thus `z=0` by implicit uniqueness, as needed
 to lift the root (`no_error`).
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -85,7 +83,7 @@ theorem QuasiIso.bijective_cone
     {B : X →L[ℝ] G} (hB : P.IsLeftInverse B)
     {r : Y' →L[ℝ] Y × X'} (hr : RightInverse r (Q.cokernelCone b))
     (T : X × G' × Y' →L[ℝ] Y × X' × G)
-    (hT : ∀ x k z, T (x,k,z) = (P.D x - (r z).1, a x - Q.L k - (r z).2, B x)) :
+    (hT : ∀ x k z, T (x, k, z) = (P.D x - (r z).1, a x - Q.L k - (r z).2, B x)) :
     Bijective T := by
   have rz (z) : b (r z).1 - Q.D (r z).2 = z := by rw [← cokernelCone_apply]; exact hr z
   constructor
@@ -159,9 +157,9 @@ variable {X Y Z : Type}
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] [CompleteSpace Z]
 
 /-- Local continuous germ inverse for solving the equation at zero. -/
-private theorem implicitWeak {F : X × Z → Y} {x : X} {z : Z} (hz : F (x,z) = 0)
-    (hF : ContDiffAt ℝ ∞ F (x,z))
-    (hi : Bijective (fderiv ℝ (fun w => F (x,w)) z)) :
+private theorem implicitWeak {F : X × Z → Y} {x : X} {z : Z} (hz : F (x, z) = 0)
+    (hF : ContDiffAt ℝ ∞ F (x, z))
+    (hi : Bijective (fderiv ℝ (fun w => F (x, w)) z)) :
     ∃ r : X → Z, Tendsto r (𝓝 x) (𝓝 z) ∧
       (∀ᶠ y in 𝓝 x, F (y,r y) = 0) ∧
       ∀ᶠ w in 𝓝 (x,z), F w = 0 → w.2 = r w.1 := by
@@ -198,10 +196,10 @@ omit [CompleteSpace Y] [CompleteSpace X'] [CompleteSpace G'] in
 /-- A zero near the germ has zero error coordinate. -/
 private theorem no_error
     (hy : F t x = y)
-    (hg : ContDiffAt ℝ ∞ (uncurry g) (t,y))
-    (hF : ContDiffAt ℝ ∞ (uncurry F) (t,x))
+    (hg : ContDiffAt ℝ ∞ (uncurry g) (t, y))
+    (hF : ContDiffAt ℝ ∞ (uncurry F) (t, x))
     (hb : ContDiffAt ℝ ∞ b x)
-    (comm : ∀ᶠ tz in 𝓝 (t,x), g tz.1 (F tz.1 tz.2) = b tz.2 (f tz.1 tz.2))
+    (comm : ∀ᶠ tz in 𝓝 (t, x), g tz.1 (F tz.1 tz.2) = b tz.2 (f tz.1 tz.2))
     (dg : HasFDerivAt (g t) Q.D y)
     (r : Y' →L[ℝ] Y × X') (hr : RightInverse r (Q.cokernelCone (b x))) :
     ∀ᶠ p in 𝓝 ((t,x),(0:Y')), f p.1.1 p.1.2 = (r p.2).1 →
@@ -249,14 +247,14 @@ theorem inverse_germ
     (B : X →L[ℝ] G)
     (hx : f t x = 0)
     (hy : F t x = y)
-    (hf : ContDiffAt ℝ ∞ (uncurry f) (t,x))
-    (hg : ContDiffAt ℝ ∞ (uncurry g) (t,y))
-    (hF : ContDiffAt ℝ ∞ (uncurry F) (t,x))
+    (hf : ContDiffAt ℝ ∞ (uncurry f) (t, x))
+    (hg : ContDiffAt ℝ ∞ (uncurry g) (t, y))
+    (hF : ContDiffAt ℝ ∞ (uncurry F) (t, x))
     (hb : ContDiffAt ℝ ∞ b x)
-    (hρ : ContDiffAt ℝ ∞ (uncurry ρ) (0,y))
+    (hρ : ContDiffAt ℝ ∞ (uncurry ρ) (0, y))
     (hρ0 : ρ 0 y = y)
     (hzero : ∀ᶠ q in 𝓝 t, ∀ y', g q y' = 0 → ∀ k, g q (ρ k y') = 0)
-    (comm : ∀ᶠ tz in 𝓝 (t,x), g tz.1 (F tz.1 tz.2) = b tz.2 (f tz.1 tz.2))
+    (comm : ∀ᶠ tz in 𝓝 (t, x), g tz.1 (F tz.1 tz.2) = b tz.2 (f tz.1 tz.2))
     (hp : P.Free) (hq : Q.Free)
     (df : HasFDerivAt (f t) P.D x)
     (dg : HasFDerivAt (g t) Q.D y)
@@ -321,4 +319,4 @@ end Yamabe.Degree.Naturality.PerturbationLift
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -17,8 +17,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalDifferential
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BumpExistence
 
-namespace OAI
-
 /-!
 ## Transfer of a local solution
 
@@ -27,6 +25,8 @@ From uniform right inverses for the second-order operator on the chart model we 
 local solver: operators G(t) : H^m → H^(m+2) right inverting t + D'D near a given point,
 and tending to zero in operator norm H^m → H^(m+1).
 -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.Elliptic.LargeMass
@@ -57,7 +57,8 @@ abbrev second (m : ℕ) (P : VectorBundle X V) (Q : VectorBundle X W)
   (sobolevOperator m Q P D').comp (sobolevOperator (m+1) P Q D)
 
 /-- Local solution near x. `L` will be D'D. -/
-@[expose] def LocalSolved {m : ℕ} (L : P.SobolevSections (m+2) →L[ℝ] P.SobolevSections m) (x : X) : Prop :=
+@[expose] def LocalSolved {m : ℕ} (L : P.SobolevSections (m+2) →L[ℝ] P.SobolevSections m) (x
+  : X) : Prop :=
   ∃ s ∈ 𝓝 x, SolvesOn (P.lower (m+2) m) L (P.lower (m+2) (m+1))
     (fun u v => ∀ y ∈ s, u y = v y)
 
@@ -82,7 +83,8 @@ private theorem pull {R : VectorBundle Y V} (hP : P.Regular ⊤) (hR : R.Regular
       (∀ᶠ y in 𝓝 x, ∀ v, a y v = P.frame x y ((R.frame (φ x) (φ y)).symm v)) ∧
       ∀ m : ℕ, ∀ [HighOrder m], ∃ T : R.SobolevSections m →L[ℝ] P.SobolevSections m,
         ∀ u y, T u y = a y (u (φ y)) := by
-  let s := {y | LocalDiffeomorphismAt ⊤ φ y ∧ P.SmoothFrameAt ⊤ (P.frame x) y ∧ R.SmoothFrameAt ⊤ (R.frame (φ x)) (φ y)}
+  let s := {y | LocalDiffeomorphismAt ⊤ φ y ∧ P.SmoothFrameAt ⊤ (P.frame x) y ∧
+    R.SmoothFrameAt ⊤ (R.frame (φ x)) (φ y)}
   have hs : s ∈ 𝓝 x := hφ.eventually.and ((hP x).eventually_frame.and
     (hφ.smoothAt.continuousAt.eventually (hR (φ x)).eventually_frame))
   obtain ⟨b, hb, hbs, he, -⟩ := HasSmoothBumps.bump (n := ⊤) hs
@@ -115,7 +117,8 @@ private theorem pull {R : VectorBundle Y V} (hP : P.Regular ⊤) (hR : R.Regular
       change b z.2 • k z.2 (u (φ z.2)) = 0
       change b z.2 = 0 at hz
       rw [hz, zero_smul]
-  exact ⟨HilbertSections.lift (fun y => (a y).comp (HilbertSections.eval (φ y))) hm', fun _ _ => rfl⟩
+  exact ⟨HilbertSections.lift (fun y => (a y).comp (HilbertSections.eval (φ y))) hm', fun _ _ =>
+    rfl⟩
 
 local notation "P₀" => (1 : VectorBundle Y V)
 local notation "Q₀" => (1 : VectorBundle Y W)
@@ -151,7 +154,8 @@ private theorem intertwine_second (m : ℕ) [HighOrder m]
                    intertwine_sobolev m h' hQ hP h₀' he'] with y hy hy' t u u₀ hu
   change t • P.lower _ _ u y + sobolevOperator m Q P D' (sobolevOperator (m+1) P Q D u) y =
     P.frame x y (t • (P₀).lower _ _ u₀ (φ y) + c^2 • second m _ _ _ _ u₀ (φ y))
-  rw [map_add, map_smul, P.lower_apply hP (by omega), (P₀).lower_apply Bundle.regular_one (by omega),
+  rw [map_add, map_smul, P.lower_apply hP (by omega), (P₀).lower_apply Bundle.regular_one (by
+    omega),
     hu.self_of_nhds]
   congr 1
   let v₀ := sobolevOperator (m+1) P₀ Q₀ D₀ u₀
@@ -201,4 +205,4 @@ end Yamabe.Elliptic.LargeMass
 
 end
 
-end OAI
+end ExoticFourSphere

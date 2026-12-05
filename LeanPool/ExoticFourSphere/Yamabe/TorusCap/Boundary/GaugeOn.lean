@@ -9,11 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.GaugeOnData
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.LogDerivative
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 
-namespace OAI
-
 /-! Group law for raw boundary gauge action. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -27,7 +25,8 @@ lemma onGauge_sub (g : Tor3 → GaugeGroup) (u v : Tor3 → TangentialFiber) (y 
   · intro i
     rw [TangentialFiber.a_sub, Pi.sub_apply, onGauge_a, onGauge_a, TangentialFiber.a_uniformAct,
       TangentialFiber.a_sub, Pi.sub_apply, map_sub, add_sub_add_right_eq_sub]
-  · rw [TangentialFiber.v_sub, onGauge_v, onGauge_v, TangentialFiber.v_uniformAct, TangentialFiber.v_sub, map_sub]
+  · rw [TangentialFiber.v_sub, onGauge_v, onGauge_v, TangentialFiber.v_uniformAct,
+    TangentialFiber.v_sub, map_sub]
 
 lemma onGauge_one (u : Tor3 → TangentialFiber) : onGauge 1 u = u := by
   funext y
@@ -52,4 +51,4 @@ end Yamabe.TorusCap.Boundary.Collar
 
 end
 end
-end OAI
+end ExoticFourSphere

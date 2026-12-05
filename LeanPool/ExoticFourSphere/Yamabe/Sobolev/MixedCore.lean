@@ -17,8 +17,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusBasic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ConvexConstraints
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BumpExistence
 
-namespace OAI
-
 /-!
 # Mixed fields: finite vector targets
 
@@ -36,6 +34,8 @@ Key operations:
 * Exhibit a good chart at each point of a domain. With this,
   deduce ordinary regularity from `LocalProfiles`.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -241,7 +241,8 @@ private theorem profile_self (hd : d ≤ 4) (ha : SmoothAt ⊤ a x) :
   obtain ⟨g, hg, he⟩ := hu.cutoff_extension
   let v := modeOf (m : ℝ) g
   have hv : v.eval = g := eval_modeOf (card_ok hd) hg.continuous
-    (weightedSquareSummable_hartleyCoefficient_of_contDiff_infty (hg.comp smooth_torusQuotient).contDiff _)
+    (weightedSquareSummable_hartleyCoefficient_of_contDiff_infty (hg.comp
+      smooth_torusQuotient).contDiff _)
   refine ⟨fun _ => v, fits_const, ?_⟩
   have ht : Tendsto (fun z => a z.2) (𝓝[s ×ˢ univ] (p, x)) (𝓝 (a x)) :=
     ha.continuousAt.tendsto.comp continuous_snd.continuousAt.continuousWithinAt
@@ -286,10 +287,12 @@ variable {D : Type} [Model X D] [NormedAddCommGroup D] [NormedSpace ℝ D]
 public theorem good_coord (e : D ≃L[ℝ] (Fin d → ℝ)) (x : X) :
     IsLocalCoordinateAt (fun y => e (coord x y)) x := by
   have hx : coord x x ∈ leafTarget x := mem_leafTarget x
-  refine ⟨(SmoothAt.of_contDiff e.contDiff).comp (smoothAt_coord_self x), e '' leafTarget x, inverseCoord x ∘ e.symm,
+  refine ⟨(SmoothAt.of_contDiff e.contDiff).comp (smoothAt_coord_self x), e '' leafTarget x,
+    inverseCoord x ∘ e.symm,
     mem_image_of_mem _ hx, ?_, ?_, ?_, ?_⟩
   · exact e.uniqueDiffOn_image (uniqueDiffOn_leafTarget x) _ (mem_image_of_mem _ hx)
-  · refine (smoothWithin_inverseCoord x).comp_of_eq (SmoothWithin.of_contDiff e.symm.contDiff) ?_ (e.symm_apply_apply _)
+  · refine (smoothWithin_inverseCoord x).comp_of_eq (SmoothWithin.of_contDiff e.symm.contDiff)
+    ?_ (e.symm_apply_apply _)
     rintro _ ⟨z, hz, rfl⟩
     rwa [e.symm_apply_apply]
   · filter_upwards [chartSource_mem x] with y hy
@@ -345,4 +348,4 @@ end Yamabe.Sobolev.LocalProfiles
 
 end
 
-end OAI
+end ExoticFourSphere

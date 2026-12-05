@@ -8,7 +8,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinGauge
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Adjoint
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeGroupLie
 
-namespace OAI
+/-!
+# Monopole: Spin Gauge Adjoint Def
+-/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -27,4 +31,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

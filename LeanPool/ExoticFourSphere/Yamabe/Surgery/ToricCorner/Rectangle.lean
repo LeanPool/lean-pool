@@ -7,7 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.PitchBase
 
-namespace OAI
+/-!
+# Toric Corner: Rectangle
+-/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Surgery.ToricCorner
@@ -34,4 +38,4 @@ end Yamabe.Surgery.ToricCorner
 
 end
 
-end OAI
+end ExoticFourSphere

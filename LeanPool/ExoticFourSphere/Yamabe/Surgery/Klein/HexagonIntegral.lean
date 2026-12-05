@@ -12,8 +12,6 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.MeasureTheory.Integral.Prod
 
-namespace OAI
-
 /-!
 # Klein hexagon density integral
 
@@ -21,6 +19,8 @@ The hexagon `|x|, |y|, |x+y| ≤ 1` is regular and right-angled in the Klein mod
 (in skew coordinates with axes at angle 60°). Here we compute its hyperbolic area
 directly as an integral by slicing at fixed x.
 -/
+
+namespace ExoticFourSphere
 
 open MeasureTheory Set
 
@@ -169,9 +169,13 @@ private theorem outer_integral :
     rw [uIcc_of_le (by norm_num)]
     exact outer_cts.comp' (by fun_prop) (fun _ h => ⟨abs_nonneg _, abs_le.mpr h⟩)
   have hl : IntervalIntegrable (fun x => outer |x|) volume (-1) 0 :=
-    hi.mono_set (by simp; exact Icc_subset_Icc le_rfl (by norm_num))
+    hi.mono_set (by
+      rw [uIcc_of_le (by norm_num), uIcc_of_le (by norm_num)]
+      exact Icc_subset_Icc le_rfl (by norm_num))
   have hr : IntervalIntegrable (fun x => outer |x|) volume 0 1 :=
-    hi.mono_set (by simp; exact Icc_subset_Icc (by norm_num) le_rfl)
+    hi.mono_set (by
+      rw [uIcc_of_le (by norm_num), uIcc_of_le (by norm_num)]
+      exact Icc_subset_Icc (by norm_num) le_rfl)
   rw [← intervalIntegral.integral_add_adjacent_intervals hl hr]
   have hpos : ∫ x in (0 : ℝ)..1, outer |x| = Real.pi / 2 := by
     rw [intervalIntegral.integral_eq_sub_of_hasDerivAt
@@ -236,4 +240,4 @@ end Yamabe.Surgery.Klein.HexIntegral
 
 end
 
-end OAI
+end ExoticFourSphere

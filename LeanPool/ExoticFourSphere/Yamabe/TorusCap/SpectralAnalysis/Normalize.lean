@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Boundary.PoissonBlockRate
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.SpectralAnalysis.Physical
 
-namespace OAI
-
 /-!
 # Normalization
 
@@ -18,10 +16,12 @@ operator is a compact perturbation of the normalized principal part,
 hence squares to identity modulo compacts.
 -/
 
+namespace ExoticFourSphere
+
 namespace Yamabe.TorusCap.SpectralAnalysis
 public noncomputable section
 
-open Monopole Manifolds Sobolev OAI.Yamabe.Boundary Spectrum
+open Monopole Manifolds Sobolev ExoticFourSphere.Yamabe.Boundary Spectrum
 open Gauge (gaugeOrder)
 open TangentialTrace (SpectralComponent projection grad energyB)
 open FullTrace (plus minus lowMode ofTan tan reflect)
@@ -124,7 +124,8 @@ lemma sign_mod (t) : plus t - minus t ≈ₖ b₀ :=
   (polar.mod_a t).trans (mod_Q t)
 
 lemma isCompact_bhat_plus (t : TorusAngles) :
-    IsCompactOperator ((1 - bhat BoundaryFiber.sym (gaugeOrder+1) : FullTrace →L[ℝ] FullTrace) ∘L plus t) := by
+    IsCompactOperator ((1 - bhat BoundaryFiber.sym (gaugeOrder+1)
+      : FullTrace →L[ℝ] FullTrace) ∘L plus t) := by
   apply CompactDifference.zero_iff.mp
   calc
     _ ≈ₖ (1 - (plus t - minus t)) ∘L plus t :=
@@ -132,7 +133,8 @@ lemma isCompact_bhat_plus (t : TorusAngles) :
     _ = 0 := ContinuousLinearMap.ext fun x => by simp [plus_plus, minus_plus]
 
 lemma isCompact_bhat_minus (t : TorusAngles) :
-    IsCompactOperator ((1 + bhat BoundaryFiber.sym (gaugeOrder+1) : FullTrace →L[ℝ] FullTrace) ∘L minus t) := by
+    IsCompactOperator ((1 + bhat BoundaryFiber.sym (gaugeOrder+1)
+      : FullTrace →L[ℝ] FullTrace) ∘L minus t) := by
   apply CompactDifference.zero_iff.mp
   calc
     _ ≈ₖ (1 + (plus t - minus t)) ∘L minus t :=
@@ -142,4 +144,4 @@ lemma isCompact_bhat_minus (t : TorusAngles) :
 end
 end Yamabe.TorusCap.SpectralAnalysis
 
-end OAI
+end ExoticFourSphere

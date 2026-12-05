@@ -7,14 +7,18 @@ module
 
 public import LeanPool.ExoticFourSphere.GeometricTopology.TorusSubdivision.Rescaling
 
-namespace OAI
+/-!
+# Torus Subdivision: Simultaneous Plugs
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 namespace GeometricTopology.TorusSubdivision
-open Function Set Topology TopologicalSpace Metric Filter _root_.OAI.GeometricTopology.Shrinking
+open Function Set Topology TopologicalSpace Metric Filter
+  _root_.ExoticFourSphere.GeometricTopology.Shrinking
 open scoped TorusSubdivision InvarianceOfDomain.Point OnePoint
-set_option autoImplicit false
 noncomputable section
 
 lemma exists_rescaling (K : Set ℝ) (p : IsCompact K) {x : ℝ} {U : Set ℝ} (t : U ∈ 𝓝 x) :
@@ -36,7 +40,8 @@ def middleHalf (p : HeightInterval) : Set ℝ := Ioo (p.a + (1/3)*p.length) (p.a
 lemma infinite_middle (p : HeightInterval) : p.middleHalf.Infinite :=
     Set.Ioo_infinite (by linarith [p.pos])
 lemma middle_subset (p : HeightInterval) : p.middleHalf ⊆ p.openInterval := by
-  have q := p.pos; rintro x (t : _ < x ∧ _); constructor; linarith [t.1]; unfold HeightInterval.length at *; linarith [t.2]
+  have q := p.pos; rintro x (t : _ < x ∧ _); constructor; linarith [t.1]; unfold
+    HeightInterval.length at *; linarith [t.2]
 end HeightInterval
 
 variable {ι : Type} [Finite ι] {C : DisjointTori ι} (p : HeightInterval)
@@ -48,16 +53,19 @@ omit [Finite ι] in
 theorem exists_plug_in_heights {x : ℝ} (i : ι) {S : Set ℝ} (s : S ∈ 𝓝 x) (v : S ⊆ p.middleHalf) :
     ∃ T : PlugPlacement p (f i), Prod.snd '' T.plugImage ⊆ S := by
   let g := f i
-  obtain ⟨k, t, v'⟩ := exists_rescaling _ ((g.compact.image continuous_snd).union (isCompact_Icc (a := g.interval.a) (b := g.interval.z))) s
+  obtain ⟨k, t, v'⟩ := exists_rescaling _ ((g.compact.image continuous_snd).union (isCompact_Icc
+    (a := g.interval.a) (b := g.interval.z))) s
   let l : ℝ≃ₜℝ := affineHomeomorph k x t.ne'
   let T : HeightInterval := ⟨l g.interval.a, l g.interval.z, by
      change k*_+x<k*_+x; linarith [mul_lt_mul_of_pos_left g.interval.lt_end t]⟩
   have h : T.a ∈ p.middleHalf := v (v' _ (Or.inr g.interval.low))
   have d : T.z ∈ p.middleHalf := v (v' _ (Or.inr g.interval.high))
   have Z := T.lt_end
-  let e : p.Subinterval := ⟨T, (p.middle_subset h).1, (p.middle_subset d).2, by linarith [h.2, p.pos], by
+  let e : p.Subinterval := ⟨T, (p.middle_subset h).1, (p.middle_subset d).2, by linarith [h.2,
+    p.pos], by
     have i := d.1; dsimp only [HeightInterval.length] at i ⊢; linarith [p.lt_end]⟩
-  refine ⟨⟨e,l,(affineHomeomorph_image_Icc _ x g.interval.a g.interval.z t).symm⟩,?_⟩ -- argument order
+  -- argument order
+  refine ⟨⟨e,l,(affineHomeomorph_image_Icc _ x g.interval.a g.interval.z t).symm⟩,?_⟩
   rintro _ ⟨b, ⟨a, m, u⟩, rfl⟩
   rw [← u]; exact v' _ (Or.inl ⟨a, m, rfl⟩)
 
@@ -78,15 +86,18 @@ theorem exists_disjointPlacements {U : Set ℝ} (s : U.Finite) : Nonempty
   let h := Subtype.val ∘ v
   obtain ⟨H, x, E⟩ := (finite_range h).t2_separation
   let A i := H (h i) ∩ D
-  choose P T using fun i => exists_plug_in_heights p f i ((x (h i)).2.inter (isOpen_Ioo.sdiff s.isClosed) |>.mem_nhds
+  choose P T using fun i => exists_plug_in_heights p f i ((x (h i)).2.inter (isOpen_Ioo.sdiff
+    s.isClosed) |>.mem_nhds
     (show h i ∈ A i from ⟨(x _).1, (v i).prop⟩)) (inter_subset_right.trans sdiff_subset)
-  exact ⟨⟨P, fun i => (T i).trans (inter_subset_right.trans (sdiff_subset_sdiff_left p.middle_subset)),
+  exact ⟨⟨P, fun i => (T i).trans (inter_subset_right.trans (sdiff_subset_sdiff_left
+    p.middle_subset)),
     fun i j k => Disjoint.mono ((T i).trans inter_subset_left) ((T j).trans inter_subset_left)
-      (E (mem_range_self i) (mem_range_self j) (mt (fun e : h i = h j => v.injective (Subtype.ext e)) k))⟩⟩
+      (E (mem_range_self i) (mem_range_self j) (mt (fun e : h i = h j =>
+        v.injective (Subtype.ext e)) k))⟩⟩
 end PlugTemplate
 end
 end GeometricTopology.TorusSubdivision
 
 end
 
-end OAI
+end ExoticFourSphere

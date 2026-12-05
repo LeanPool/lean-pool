@@ -9,9 +9,9 @@ public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
-namespace OAI
-
 /-! # Smooth hinge for depth clamping -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 open scoped ContDiff
@@ -23,6 +23,7 @@ namespace Yamabe.Surgery.ToricCorner.PitchProfile
 
 lemma roundWidth_pos : 0 < roundWidth := by norm_num [roundWidth]
 
+/-- Smooth cutoff defined by `Real.smoothTransition (z / roundWidth)`. -/
 def smoothCutoff (z : ℝ) : ℝ := Real.smoothTransition (z / roundWidth)
 
 lemma smoothCutoff_smooth : ContDiff ℝ ∞ smoothCutoff :=
@@ -132,4 +133,4 @@ end Yamabe.Surgery.ToricCorner.PitchProfile
 
 end
 
-end OAI
+end ExoticFourSphere

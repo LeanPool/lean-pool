@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.AugmentedDefs
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.PrescriptionPullbackBound
 
-namespace OAI
-
 /-! Uniform right-hand-side bound for augmented equations. -/
+
+namespace ExoticFourSphere
 
 open Set Filter Topology
 open scoped Yamabe.NormedInstances
@@ -63,4 +63,4 @@ public theorem RegularBackgroundOn.exists_Fplus_bound {T : Type} [TopologicalSpa
 
 end Yamabe.Uhlenbeck.AugmentedEquation
 
-end OAI
+end ExoticFourSphere

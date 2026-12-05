@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Identification
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Model
 
-namespace OAI
+/-!
+# Tube: Covers
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -24,4 +28,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

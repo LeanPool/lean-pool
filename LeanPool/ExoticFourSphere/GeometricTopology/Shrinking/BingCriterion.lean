@@ -9,7 +9,7 @@ public import LeanPool.ExoticFourSphere.GeometricTopology.Shrinking.BallMaps
 
 /-! A relative form of Bing's shrinking criterion. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -19,7 +19,6 @@ namespace GeometricTopology.Shrinking
 Strong shrinking argument for the favorable-model half of a disc comparison.
 -/
 open Set Function Topology TopologicalSpace Filter Metric
-set_option autoImplicit false
 noncomputable section
 
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y] [CompactSpace X] [CompactSpace Y]
@@ -31,7 +30,8 @@ theorem exists_uniform_tube {f : X → Y} (v : Continuous f) {N : Set (X × Y)} 
   have H : 0 ∉ g '' Nᶜ := by
     rintro ⟨⟨x, y⟩, t, r⟩; exact t (dist_eq_zero.mp (show dist (f x) y = 0 from r) ▸ h x)
   obtain ⟨ε, b, t⟩ := Metric.mem_nhds_iff.mp
-    ((o.isClosed_compl.isCompact.image (show Continuous g from by unfold g; fun_prop)).isClosed.isOpen_compl.mem_nhds
+    ((o.isClosed_compl.isCompact.image (show Continuous g from by unfold g;
+      fun_prop)).isClosed.isOpen_compl.mem_nhds
     (x := 0) H)
   refine ⟨ε, b, fun x y u => ?_⟩
   by_contra d
@@ -53,7 +53,8 @@ theorem BingCondition.approximable (s : Surjective f) (c : Continuous f)
   let V := {z : X × Y | dist (f z.1) z.2 < ε}
   suffices D : ∃ r : CompactGraph (univ : Set X) (univ : Set Y), S ⊆ r.graph ∧ r.graph ⊆ V by
     obtain ⟨v, h, k⟩ := D
-    refine ⟨((Homeomorph.Set.univ _).symm.trans v.map).trans (Homeomorph.Set.univ _), fun x t => ?_, ?_⟩
+    refine ⟨((Homeomorph.Set.univ _).symm.trans v.map).trans (Homeomorph.Set.univ _), fun x t =>
+      ?_, ?_⟩
     · exact v.map_eq (x := ⟨x, mem_univ _⟩) (show v.rel x (f x) from
         h (show (x, f x) ∈ S from ⟨rfl, t⟩))
     · exact fun x => k (a := (x, _)) (v.graph_map ⟨x, mem_univ _⟩)
@@ -72,7 +73,8 @@ theorem BingCondition.approximable (s : Surjective f) (c : Continuous f)
     simpa [h] using b
   case left =>
     intro ε b i N o k
-    obtain ⟨w, g, m⟩ := exists_uniform_tube (c.comp i.val.continuous) o (fun x => k (show (x, _) ∈ R i from rfl))
+    obtain ⟨w, g, m⟩ := exists_uniform_tube (c.comp i.val.continuous) o (fun x => k (show (x,
+      _) ∈ R i from rfl))
     obtain ⟨r, a, r'⟩ := Metric.uniformContinuous_iff.mp
       (CompactSpace.uniformContinuous_of_continuous i.val.symm.continuous) ε b
     obtain ⟨u, v, K, h⟩ := p (min r w) (lt_min a g)
@@ -89,7 +91,8 @@ theorem BingCondition.approximable (s : Surjective f) (c : Continuous f)
     simpa using r' h
 
 omit [CompactSpace X] in
-/-- Also extracting shrinks from any ApproximableByHomeomorphisms relative K (with or without the null-family property).
+/-- Also extracting shrinks from any ApproximableByHomeomorphisms relative K (with or without
+the null-family property).
 We reflect the order of composition here in the estimates on later shrinking steps. -/
 theorem ApproximableByHomeomorphisms.bingCondition (p : ApproximableByHomeomorphisms f K) :
     BingCondition f K := by
@@ -117,4 +120,4 @@ end GeometricTopology.Shrinking
 
 end
 
-end OAI
+end ExoticFourSphere

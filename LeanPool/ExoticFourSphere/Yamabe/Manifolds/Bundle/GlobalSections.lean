@@ -8,15 +8,14 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothBumps
 
-namespace OAI
-
 /-!
 # Globalizing section germs
 -/
 
+namespace ExoticFourSphere
+
 public section
 noncomputable section
-set_option autoImplicit false
 
 open Filter Topology Set
 open scoped Yamabe.NormedInstances
@@ -58,7 +57,8 @@ theorem SmoothSectionWithin.exists_smoothSectionOn_cutoff (hf : P.SmoothSectionW
     ∃ g, P.SmoothSectionOn n g s ∧ g =ᶠ[𝓝 x] f ∧ tsupport g ⊆ u := by
   obtain ⟨r,hr,hs⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp (hf.eventually hP)
   obtain ⟨b,hb,hbu,he,_⟩ := HasSmoothBumps.bump (n := n) (inter_mem hu hr)
-  refine ⟨_, smoothSectionOn_smul_of_tsupport hb.smoothOn (fun y hy hyb => hs ⟨(hbu hyb).2,hy⟩), ?_, ?_⟩
+  refine ⟨_, smoothSectionOn_smul_of_tsupport hb.smoothOn (fun y hy hyb => hs ⟨(hbu hyb).2,hy⟩),
+    ?_, ?_⟩
   · filter_upwards [he] with y hy
     rw [hy, one_smul]
   · exact (tsupport_smul_subset_left b f).trans (hbu.trans inter_subset_left)
@@ -69,9 +69,11 @@ theorem SmoothSectionAt.exists_smoothSection (hf : P.SmoothSectionAt n f x)
   obtain ⟨g,hg,h⟩ := SmoothSectionWithin.exists_smoothSectionOn_cutoff hf hP hu
   exact ⟨g, fun y => hg y (mem_univ _), h⟩
 
-theorem RegularWithin.exists_smoothSectionOn_eq (hP : P.RegularWithin n s x) (v : E) (hu : u ∈ 𝓝 x) :
+theorem RegularWithin.exists_smoothSectionOn_eq (hP : P.RegularWithin n s x) (v : E) (hu
+  : u ∈ 𝓝 x) :
     ∃ g, P.SmoothSectionOn n g s ∧ g x = v ∧ tsupport g ⊆ u := by
-  have hf : P.SmoothSectionWithin n (fun y => P.frame x y v) s x := smoothSectionWithin_frame_apply smoothWithin_const
+  have hf : P.SmoothSectionWithin n (fun y => P.frame x y v) s x :=
+    smoothSectionWithin_frame_apply smoothWithin_const
   obtain ⟨g,hg,he,hs⟩ := hf.exists_smoothSectionOn_cutoff hP hu
   refine ⟨g, hg, he.self_of_nhds.trans ?_, hs⟩
   change P.frame x x v = v
@@ -95,4 +97,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

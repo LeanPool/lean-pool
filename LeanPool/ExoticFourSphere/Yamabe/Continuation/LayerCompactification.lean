@@ -9,9 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Continuation.ParameterFamily
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.AffineAction
 public import Mathlib.Topology.Maps.Proper.Basic
 
-namespace OAI
+/-!
+# Continuation: Layer Compactification
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 @[expose] public section
 noncomputable section
@@ -21,24 +24,33 @@ open Gauge Manifolds
 
 /-- A path problem on one stratum; we work on the quotient of `U`. -/
 structure EquationLayer (I : Type) where
+  /-- G of `EquationLayer`, of type `Type`. -/
   G : Type
   [gGroup : Group G]
   [gTop : TopologicalSpace G]
   [gSpace : Space G]
   [gLie : LieGroup G]
+  /-- X of `EquationLayer`, of type `Type`. -/
   X : Type
   [xAdd : NormedAddCommGroup X]
   [xMod : NormedSpace ℝ X]
   [xCplt : CompleteSpace X]
+  /-- Y of `EquationLayer`, of type `Type`. -/
   Y : Type
   [yAdd : NormedAddCommGroup Y]
   [yMod : NormedSpace ℝ Y]
   [yCplt : CompleteSpace Y]
+  /-- A of `EquationLayer`, of type `AffineAction G X`. -/
   a : AffineAction G X
+  /-- B of `EquationLayer`, of type `SmoothRepresentation G Y`. -/
   b : SmoothRepresentation G Y
+  /-- Differential of `EquationLayer`, of type `ℤ`. -/
   d : ℤ
+  /-- F of `EquationLayer`, of type `ℝ → X → Y`. -/
   f : ℝ → X → Y
+  /-- Probe of `EquationLayer`, of type `I → ℝ → X → Y`. -/
   probe : I → ℝ → X → Y
+  /-- U of `EquationLayer`, of type `Set X`. -/
   U : Set X
 
 namespace EquationLayer
@@ -112,9 +124,12 @@ open Topology TopologicalSpace
 /-- Countably many layer problems on a common parameter set.
 Observations topologize the compactification of their union. -/
 structure LayerFamily (I : Type) where
+  /-- Layer of `LayerFamily`, of type `ℕ → EquationLayer I`. -/
   layer : ℕ → EquationLayer I
+  /-- W of `LayerFamily`, of type `Type`. -/
   W : Type
   [topW : TopologicalSpace W]
+  /-- Observations of `LayerFamily`, of type `(k : ℕ) → (layer k).Configuration → W`. -/
   observations : (k : ℕ) → (layer k).Configuration → W
 
 namespace LayerFamily
@@ -124,8 +139,11 @@ variable {I : Type} (S : LayerFamily I)
 
 /-- Solutions across all strata, forming a coarse compactification. -/
 structure SolutionSpace (s : ParameterStage I) where
+  /-- P of `SolutionSpace`, of type `s.parameters`. -/
   p : s.parameters
+  /-- K of `SolutionSpace`, of type `ℕ`. -/
   k : ℕ
+  /-- X of `SolutionSpace`, of type `(S.layer k).Configuration`. -/
   x : (S.layer k).Configuration
   isSol : (S.layer k).Solution s p x
 
@@ -269,4 +287,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

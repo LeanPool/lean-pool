@@ -15,13 +15,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorLiftLie
 import Mathlib.Analysis.SpecialFunctions.Exponential
 
-namespace OAI
-
 /-!
 Uniform current bounds and final assembly of twisted almost-Kähler defect inequalities.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Monopole.Defect.PointwiseIdentity
@@ -121,4 +119,4 @@ end Yamabe.Monopole.Defect.PointwiseIdentity
 
 end
 
-end OAI
+end ExoticFourSphere

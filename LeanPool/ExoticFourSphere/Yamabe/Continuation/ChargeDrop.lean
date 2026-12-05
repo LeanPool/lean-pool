@@ -22,18 +22,18 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Regularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.MetricMeasure
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Convergence
 
-namespace OAI
-
 /-!
 # Charge drop in smooth Uhlenbeck compactness
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 open Set Filter Topology MeasureTheory
 open scoped Yamabe.NormedInstances
 
 namespace Yamabe.Continuation.PerturbedEquations.Compactness.Uhlenbeck
-open Manifolds Monopole Clutching _root_.OAI.Yamabe.Uhlenbeck
+open Manifolds Monopole Clutching _root_.ExoticFourSphere.Yamabe.Uhlenbeck
 
 venue X (Rn 4)
 variable [CompactSpace X] [Boundaryless X]
@@ -49,7 +49,8 @@ private def profile (o : Orientation X) (q : AugmentedEquation X W)
   minus n x := ‖DualityComponents.node n (q.Fminus B z.A x)‖ ^ 2
   k := charge o B.adjointGaugeBundle
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X] [RegularModel
     X ⊤] [CompactSpace X] [Boundaryless X] [NormedAddCommGroup W] [InnerProductSpace ℝ W]
     [FiniteDimensional ℝ W] in
 private theorem energy_profile (o : Orientation X) (q : AugmentedEquation X W)
@@ -86,9 +87,11 @@ private theorem profile_good (h : ChargeHypotheses P o Canonical)
 variable {T : Type} [TopologicalSpace T]
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
-    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Boundaryless X] [FiniteDimensional ℝ W] in
+    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Boundaryless X]
+      [FiniteDimensional ℝ W] in
 private theorem rsm {q : AugmentedEquation (Param T × X) W}
-    {P : Bundle (Param T × X) SO4} (hq : q.RegularBackgroundOn P ρ univ) : q.metric.SmoothMetric ⊤ :=
+    {P : Bundle (Param T × X) SO4} (hq : q.RegularBackgroundOn P ρ univ)
+      : q.metric.SmoothMetric ⊤ :=
   Solder.Regular.metric (P := P) (fun x => hq.equation.solder x trivial)
 
 omit [Boundaryless X] [FiniteDimensional ℝ W] in
@@ -112,14 +115,17 @@ private theorem continuous_den {q : AugmentedEquation (Param T × X) W}
       let w := profile o (q.slice p) (B.pull (Prod.mk p)) (z ∘ Prod.mk p)
       ∫ x in K, w.density C n x ∂w.vol) := by
   let f (a : Param T × X) := C -
-    (‖DualityComponents.node n (q.Fplus B z.A a)‖ ^ 2 - ‖DualityComponents.node n (q.Fminus B z.A a)‖ ^ 2)
+    (‖DualityComponents.node n (q.Fplus B z.A a)‖ ^ 2 - ‖DualityComponents.node n (q.Fminus B
+      z.A a)‖ ^ 2)
   have hf : ContinuousOn f (univ ×ˢ K) := by
     intro a ha
     obtain ⟨hB, hz⟩ := hgood a ha.2
     have hθ := hq.equation.solder a trivial
     have ha : B.adjointGaugeBundle.RegularAt ⊤ a := hB.push SpinGaugeGroup.adj
-    have h₁ := smoothWithin_norm_node_sd_curvW_sq (mem_univ a) uniqueDiffOnLeaves_univ (hP a) hθ ha hz.A n
-    have h₂ := smoothWithin_norm_node_asd_curvW_sq (mem_univ a) uniqueDiffOnLeaves_univ (hP a) hθ ha hz.A n
+    have h₁ := smoothWithin_norm_node_sd_curvW_sq (mem_univ a) uniqueDiffOnLeaves_univ (hP a) hθ
+      ha hz.A n
+    have h₂ := smoothWithin_norm_node_asd_curvW_sq (mem_univ a) uniqueDiffOnLeaves_univ (hP a)
+      hθ ha hz.A n
     exact continuousWithinAt_const.sub
       ((h₁.continuousWithinAt.sub h₂.continuousWithinAt).mono (subset_univ _))
   refine (Riemannian.continuous_setIntegral (rsm hq) hf hK).congr ?_
@@ -127,14 +133,16 @@ private theorem continuous_den {q : AugmentedEquation (Param T × X) W}
   have hs : (fun x => f (p,x)) =
       (profile o (q.slice p) (B.pull (Prod.mk p)) (z ∘ Prod.mk p)).density C n := by
     funext x
-    dsimp only [f, Equation.Fplus, Equation.FplusWithin, Equation.Fminus, Equation.FminusWithin, Solder.sd, Solder.asd]
+    dsimp only [f, Equation.Fplus, Equation.FplusWithin, Equation.Fminus, Equation.FminusWithin,
+      Solder.sd, Solder.asd]
     rw [B.adjointGaugeBundle.curvatureWithin_slice]
     rfl
   exact congrArg (fun g => ∫ x in K, g x ∂(q.slice p).metric.volumeMeasure) hs
 
 variable {l : Filter I}
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X] [RegularModel
     X ⊤] [Boundaryless X] in
 /-- Eventually uniform bound on the self-dual densities. -/
 private theorem plus_bound {q : AugmentedEquation (FilterLimit l × X) W}
@@ -144,7 +152,8 @@ private theorem plus_bound {q : AugmentedEquation (FilterLimit l × X) W}
     {C : ℝ} (hb : ∀ i x, ‖(z i).v x‖ ≤ C ∧ ‖y i x‖ ≤ C) (o : Orientation X) :
     ∃ M, ∀ᶠ i in l, ∀ n x, (profile o (q.slice (FilterLimit.at i)) (B i) (z i)).plus n x ≤ M := by
   obtain ⟨M, hM⟩ := hq.exists_Fplus_bound
-    (K := {FilterLimit.limitPoint} ×ˢ univ) (isCompact_singleton.prod isCompact_univ) (subset_univ _) C
+    (K := {FilterLimit.limitPoint} ×ˢ univ) (isCompact_singleton.prod isCompact_univ)
+      (subset_univ _) C
   simp only [nhdsWithin_univ] at hM
   refine ⟨M ^ 2, ?_⟩
   have hh := FilterLimit.eventually_forall_of_isCompact isCompact_univ
@@ -186,11 +195,13 @@ private theorem charge_iso (ho : o.Regular)
     {B B' : Bundle X SpinGaugeGroup} (hB : B.Regular ⊤) (hB' : B'.Regular ⊤)
     {u : X → SpinGaugeGroup} (hu : B.Gauge B' ⊤ u) :
     charge o B.adjointGaugeBundle = charge o B'.adjointGaugeBundle :=
-  charge_eq_of_smoothBundleMap Rn.finrank ho (hB.push SpinGaugeGroup.adj) (hB'.push SpinGaugeGroup.adj)
+  charge_eq_of_smoothBundleMap Rn.finrank ho (hB.push SpinGaugeGroup.adj) (hB'.push
+    SpinGaugeGroup.adj)
     ((hu.1.push SpinGaugeGroup.adj).of_le le_top)
 
 open scoped LieCharts in
-omit [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized
+omit [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized
     X] [CompactSpace X] [Boundaryless X] in
 private theorem goodAt {q : AugmentedEquation (FilterLimit l × X) W}
     {B : Bundle (FilterLimit l × X) SpinGaugeGroup}
@@ -206,7 +217,8 @@ private theorem goodAt {q : AugmentedEquation (FilterLimit l × X) W}
   refine ⟨hs.b.regularAt h, ?_, hv.smoothSectionAt h⟩
   -- Connection regularity is local (the potential germ uses leafwise
   -- derivatives only). Spell this out to keep imports small.
-  refine Bundle.SmoothSectionAt.congr_of_eventuallyEq (Bundle.SmoothSectionWithin.smoothSectionAt hA h) ?_
+  refine Bundle.SmoothSectionAt.congr_of_eventuallyEq
+    (Bundle.SmoothSectionWithin.smoothSectionAt hA h) ?_
   filter_upwards [eventually_eventually_nhds.mpr h] with b hb
   unfold Bundle.potentialWithin Bundle.gaugeWithin Lie.logDerivativeWithin
   change univ \ ({.limitPoint} ×ˢ D) ∈ 𝓝 b at hb
@@ -231,7 +243,8 @@ public theorem solution_compact {l : Ultrafilter I}
       Canonical B₀ ∧ B₀.rotationBundle = P ∧ charge o B₀.adjointGaugeBundle ≤ target ∧
       (q.slice FilterLimit.limitPoint).Solves B₀ ρ z₀ y₀ univ ∧
       ChargeDrop l o B z B₀ z₀ := by
-  have hP : (P.pull (Prod.snd : FilterLimit (l : Filter I) × X → X)).Regular ⊤ := h.regular_bundle.pull smooth_snd
+  have hP : (P.pull (Prod.snd : FilterLimit (l : Filter I) × X → X)).Regular ⊤ :=
+    h.regular_bundle.pull smooth_snd
   have hq' (p) : (q.slice p).RegularBackgroundOn P ρ univ :=
     hq.slice isOpen_univ hP.regularOn p
   let ps i := profile o (q.slice (FilterLimit.at i)) (B i) (z i)
@@ -256,7 +269,8 @@ public theorem solution_compact {l : Ultrafilter I}
 
   let B₀ := B'.pull (Prod.mk .limitPoint)
   have hrot₀ : B₀.rotationBundle = P :=
-    congrArg (fun R => Bundle.pull R (Prod.mk (FilterLimit.limitPoint : FilterLimit (l : Filter I)))) hr'
+    congrArg (fun R => Bundle.pull R (Prod.mk (FilterLimit.limitPoint : FilterLimit (l
+      : Filter I)))) hr'
   have hB₀ : B₀.Regular ⊤ := fun x => hs₀.b x trivial
 
   -- Pass the mass accounting to the limit
@@ -268,7 +282,8 @@ public theorem solution_compact {l : Ultrafilter I}
   have hp₀ : p₀.Quantized (8 * Real.pi ^ 2) :=
     profile_good h (hq' _) (hor _) hrot₀ hs₀
   have : IsFiniteMeasure p₀.vol := hp₀.finite
-  have : NullSingletonClass p₀.vol := (q.slice FilterLimit.limitPoint).metric.volumeMeasure_nullSingletonClass
+  have : NullSingletonClass p₀.vol := (q.slice
+    FilterLimit.limitPoint).metric.volumeMeasure_nullSingletonClass
   have hconv (K : Set X) (hK : IsCompact K) (hKD : K ⊆ Dᶜ) (n : Node) :
       Tendsto (fun i => ∫ x in K, (ps i).density M n x ∂(ps i).vol) l
         (𝓝 (∫ x in K, p₀.density M n x ∂p₀.vol)) := by
@@ -289,7 +304,8 @@ public theorem solution_compact {l : Ultrafilter I}
   -- Canonicalize
   obtain ⟨B₁, u, hcanon, hB₁, hr₁, hu⟩ := h.rep B₀ hB₀ hrot₀ hk₀
   have hk₁ := charge_iso h.orient hB₀ hB₁ hu
-  have hq₀ : (q.slice FilterLimit.limitPoint).RegularBackgroundOn B₀.rotationBundle ρ univ := hrot₀ ▸ hq' _
+  have hq₀ : (q.slice FilterLimit.limitPoint).RegularBackgroundOn B₀.rotationBundle ρ univ :=
+    hrot₀ ▸ hq' _
   have hs₁ := hs₀.act isOpen_univ hq₀ hB₁.regularOn (hr₁.trans hrot₀.symm)
     (fun x _ => hu.1 x) hu.2
   refine ⟨B₁, _, _, hcanon, hr₁, hk₁ ▸ hk₀, hs₁, ?_, D, hD, ?_, ?_⟩
@@ -304,4 +320,4 @@ end Yamabe.Continuation.PerturbedEquations.Compactness.Uhlenbeck
 
 end
 
-end OAI
+end ExoticFourSphere

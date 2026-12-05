@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorBlocks
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.ConfigurationBundles
 
-namespace OAI
-
 /-!
 # Resolvent probe fields
 
@@ -18,6 +16,8 @@ Finite-dimensional space of one auxiliary field, and the space of
 a tuple of fields. We hide the product and function Hilbert-space
 implementations to offer cheap instances downstream.
 -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 
@@ -138,9 +138,9 @@ end ProbeTuple
 end Yamabe.Continuation.ResolventProbe
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Auxiliary representations for probes
@@ -174,8 +174,10 @@ abbrev finishRep (ι : Type) [Fintype ι] :
   SpinGaugeGroup.pos.prodGL (manyRep ι)
 
 theorem uRep_apply (g : SpinGaugeGroup) (u : AuxiliaryFiber) :
-    uRep g u = AuxiliaryFiber.mk (SpinGaugeGroup.adGauge g (AuxiliaryFiber.ad u)) (SpinGaugeGroup.pos g (AuxiliaryFiber.pos u)) := by
-  change AuxiliaryFiber.equiv.symm (SpinGaugeGroup.adGauge g (AuxiliaryFiber.equiv u).1, SpinGaugeGroup.pos g (AuxiliaryFiber.equiv u).2) = _
+    uRep g u = AuxiliaryFiber.mk (SpinGaugeGroup.adGauge g (AuxiliaryFiber.ad u))
+      (SpinGaugeGroup.pos g (AuxiliaryFiber.pos u)) := by
+  change AuxiliaryFiber.equiv.symm (SpinGaugeGroup.adGauge g (AuxiliaryFiber.equiv u).1,
+    SpinGaugeGroup.pos g (AuxiliaryFiber.equiv u).2) = _
   rw [AuxiliaryFiber.equiv_apply, AuxiliaryFiber.equiv_symm_apply]
 
 @[simp] theorem ad_uRep (g : SpinGaugeGroup) (u : AuxiliaryFiber) :
@@ -205,4 +207,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,14 +8,17 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.HandleModels
 public import LeanPool.ExoticFourSphere.DifferentialTopology.OrientedSpheres
 
-namespace OAI
+/-!
+# Handles: Upper Model
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -25,8 +28,10 @@ def oppositeStereographicProduct (p q) : euclidean q × euclidean p → centerPa
   Prod.map (splitLastAxis q).reflect.stereographic (splitLastAxis p).reflect.stereographic
 
 lemma diffeoOn_oppositeStereographicProduct : DiffeoOn (oppositeStereographicProduct p q) univ :=
-  ⟨fun _ _ => ((splitLastAxis q).reflect.inverseGerms_stereographic _).localDiffeoAt.prodMap ((splitLastAxis p).reflect.inverseGerms_stereographic _).localDiffeoAt,
-    ((splitLastAxis q).reflect.stereographic_inj.prodMap (splitLastAxis p).reflect.stereographic_inj).injOn⟩
+  ⟨fun _ _ => ((splitLastAxis q).reflect.inverseGerms_stereographic _).localDiffeoAt.prodMap
+    ((splitLastAxis p).reflect.inverseGerms_stereographic _).localDiffeoAt,
+    ((splitLastAxis q).reflect.stereographic_inj.prodMap (splitLastAxis
+      p).reflect.stereographic_inj).injOn⟩
 
 omit [Unique I] in
 lemma upperAttachment_coreSphere (i : I) x : coreSphere (upperAttachment I p q) i x =
@@ -44,8 +49,10 @@ lemma upperAttachment_openExterior :
   exact n (congr_arg Prod.fst j.symm)
 
 lemma oppositeStereographicProduct_eq :
-    oppositeStereographicProduct p q '' univ = openExterior (lowerAttachment I p q) ∩ openExterior (upperAttachment I p q) := by
-  rw [oppositeStereographicProduct, image_univ, lowerAttachment_openExterior, upperAttachment_openExterior, range_prodMap]
+    oppositeStereographicProduct p q '' univ = openExterior (lowerAttachment I p q) ∩
+      openExterior (upperAttachment I p q) := by
+  rw [oppositeStereographicProduct, image_univ, lowerAttachment_openExterior,
+    upperAttachment_openExterior, range_prodMap]
   rw [(splitLastAxis q).reflect.range_stereographic, (splitLastAxis p).reflect.range_stereographic,
     (splitLastAxis p).reflect_reflect, (splitLastAxis q).reflect_reflect]
   ext x
@@ -64,15 +71,18 @@ lemma exchange_overlap_coordinates
     ∃ e : unitEuclideanSphere m ≃ₜ unitEuclideanSphere m, IsDiffeomorphism ⇑e ∧
       ∀ z ∈ K, e (overlapCoordinates P z) = overlapCoordinates Q z.swap := by
   have b := oppositeStereographicProduct_eq (I := I) (p := p) (q := q)
-  obtain ⟨a, s, t⟩ := (diffeoOn_oppositeStereographicProduct (p := p) (q := q)).exists_partialHomeomorph isOpen_univ
+  obtain ⟨a, s, t⟩ := (diffeoOn_oppositeStereographicProduct (p := p) (q :=
+    q)).exists_partialHomeomorph isOpen_univ
   have i : K ⊆ a.target := by rwa [← a.image_source_eq_target, s, t, b]
   obtain ⟨r, c⟩ :=
     (k.image_of_continuousOn (a.continuousOn_symm.mono i)).isBounded.subset_closedBall 0
   let D := closedBall (0 : euclidean q × euclidean p) (max 0 r)
   have F := (lower_model (I := I) P).diffeoOn
   have G := (upper_model (I := I) Q).diffeoOn
-  have m (x) : oppositeStereographicProduct p q x ∈ openExterior (lowerAttachment I p q) ∩ openExterior (upperAttachment I p q) :=
-    b ▸ show oppositeStereographicProduct p q x ∈ oppositeStereographicProduct p q '' univ from ⟨x, trivial, rfl⟩
+  have m (x) : oppositeStereographicProduct p q x ∈ openExterior (lowerAttachment I p q) ∩
+    openExterior (upperAttachment I p q) :=
+    b ▸ show oppositeStereographicProduct p q x ∈ oppositeStereographicProduct p q '' univ from
+      ⟨x, trivial, rfl⟩
   have i₀ : 0 ∈ D := mem_closedBall_self (le_max_left _ _)
   have v := (diffeoOn_oppositeStereographicProduct (p := p) (q := q)).mono (subset_univ D)
   obtain ⟨e, h, l⟩ := unitSphere_star (K := D) (isCompact_closedBall _ _)
@@ -91,4 +101,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

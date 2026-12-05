@@ -8,11 +8,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Pullback
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FilterLimit.Space
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 
-namespace OAI
+/-!
+# Bundle: Uniform Limits
+-/
+
+namespace ExoticFourSphere
 
 public section
 open scoped Yamabe.NormedInstances
-set_option autoImplicit false
 
 namespace Yamabe.Manifolds.Bundle.ConfigConvergence
 
@@ -37,12 +40,14 @@ private theorem gaugeWithin_param
   rw [diffWithin_param]; rfl
 
 private theorem actWithin_param
-    (B C : Bundle X SpinGaugeGroup) (u : Param P × X → SpinGaugeGroup) (z : Configuration (Param P × X))
+    (B C : Bundle X SpinGaugeGroup) (u : Param P × X → SpinGaugeGroup) (z
+      : Configuration (Param P × X))
     (s : Set X) (p : Param P) (x : X) :
     ((B.pull Prod.snd).actWithin (C.pull Prod.snd) u z (Prod.snd ⁻¹' s)) (p,x) =
       B.actWithin C (u ∘ Prod.mk p) (z ∘ Prod.mk p) s x := by
   refine Prod.ext ?_ rfl
-  exact without_expected_type gaugeWithin_param B.adjointGaugeBundle C.adjointGaugeBundle (SpinGaugeGroup.adj ∘ u) z.A s p x
+  exact without_expected_type gaugeWithin_param B.adjointGaugeBundle C.adjointGaugeBundle
+    (SpinGaugeGroup.adj ∘ u) z.A s p x
 
 private theorem pullWithin_param (f : X → Y) (z : Configuration (Param P × Y))
     (s : Set X) (p : Param P) (x : X) :
@@ -71,7 +76,8 @@ theorem extend_actWithin
 theorem extend_pullWithin
     (f : X → Y) (z : I → Configuration Y) (z₀ : Configuration Y)
     (s : Set X) :
-    FilterLimit.extend₂ (l := l) (fun i => Configuration.pullW f (z i) s) (Configuration.pullW f z₀ s) =
+    FilterLimit.extend₂ (l := l) (fun i => Configuration.pullW f (z i) s) (Configuration.pullW f
+      z₀ s) =
       Configuration.pullW (Prod.map id f) (FilterLimit.extend₂ z z₀) (Prod.snd ⁻¹' s) := by
   funext ⟨p,x⟩
   rw [pullWithin_param]
@@ -81,4 +87,4 @@ end Yamabe.Manifolds.Bundle.ConfigConvergence
 
 end
 
-end OAI
+end ExoticFourSphere

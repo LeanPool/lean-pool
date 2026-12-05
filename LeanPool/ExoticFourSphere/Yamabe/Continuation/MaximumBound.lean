@@ -8,7 +8,11 @@ public import Mathlib.Topology.Order.LocalExtr
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Operator
 public import LeanPool.ExoticFourSphere.Yamabe.Rn.Coordinates
 
-namespace OAI
+/-!
+# Continuation: Maximum Bound
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -33,4 +37,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

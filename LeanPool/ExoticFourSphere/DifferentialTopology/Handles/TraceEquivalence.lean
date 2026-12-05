@@ -11,12 +11,11 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.ConeExtensi
 
 /-! Comparison of traces assembled from attachment pieces and an exterior cylinder. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -49,6 +48,7 @@ variable {l : L → X} {r : R → Y} {f : L → Z} {g : R → Z}
   {m' : L → V'} {n' : R → V'} {h' : K × timeParameter → V'}
   {s t : Trace X Y}
 
+/-- Abbreviation for `Prod.map (id : K → K) unitInterval.symm`. -/
 abbrev reverseCylinder (K : Type) := Prod.map (id : K → K) unitInterval.symm
 
 omit [TopologicalSpace L] [CompactSpace L] [T2Space L] [TopologicalSpace R] [CompactSpace R]
@@ -97,15 +97,18 @@ lemma IsSurgeryTrace.thickenedTrace
     ThickenedTrace l r i j ka
       (u ∘ cylinderSlice L 0) (v ∘ g) (u ∘ Prod.map kl id) s.withCylinder := by
   obtain ⟨Q, p, q, d, c, y, z, rfl⟩ := e
-  obtain ⟨W, h1, h2, h⟩ := exists_compactPushout (a.leftInjection.join (cylinderSlice_continuousInjection X 1)) b.rightInterface
-  obtain ⟨t, w, w1, w2⟩ := (CompactPushout.trivial (cylinderSlice_continuousInjection X 1)).assoc h c
+  obtain ⟨W, h1, h2, h⟩ := exists_compactPushout (a.leftInjection.join
+    (cylinderSlice_continuousInjection X 1)) b.rightInterface
+  obtain ⟨t, w, w1, w2⟩ := (CompactPushout.trivial (cylinderSlice_continuousInjection X
+    1)).assoc h c
   obtain ⟨k, x, x1, x2⟩ :=
     (a.swap.expand timeParameter).assoc
       (show CompactPushout (Prod.map l id ∘ cylinderSlice L 1) f h1 h2 from h) b
   replace w : CompactPushout (cylinderSlice X 1) p h1 t := w
   rw [Trace.withCylinder, cylinderTrace, compose_via_pushout w]
   refine ⟨W, h1 ∘ cylinderSlice X 0, t ∘ q, h1 ∘ Prod.map i id, k,
-    (cylinderSlice_continuousInjection X 0).join w.leftInjection, y.leftInjection.join w.rightInjection, x,?_,?_, fun _ => rfl,?_, rfl⟩
+    (cylinderSlice_continuousInjection X 0).join w.leftInjection,
+      y.leftInjection.join w.rightInjection, x,?_,?_, fun _ => rfl,?_, rfl⟩
   · simp [x1, cylinderSlice]
   · simp [x2, y.eqn, w2]
   · intro m
@@ -116,14 +119,13 @@ end DifferentialTopology.Handles
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -153,6 +155,7 @@ variable {l : Sigma L → X} {r : Sigma R → Y}
   {a : ∀ s, K s → L s} {b : ∀ s, K s → R s}
   {u : Trace X Y}
 
+/-- Abbreviation for `⟨x.1.1, m x.1.1 (x.1.2, x.2)⟩`. -/
 abbrev sigmaCollar {L Z : I → Type} (m : ∀ h, L h × timeParameter → Z h)
     (x : Sigma L × timeParameter) : Sigma Z :=
   ⟨x.1.1, m x.1.1 (x.1.2, x.2)⟩
@@ -197,4 +200,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

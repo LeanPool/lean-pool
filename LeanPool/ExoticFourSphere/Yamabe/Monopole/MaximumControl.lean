@@ -7,7 +7,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinControl
 import Mathlib.Tactic.LinearCombination
 
-namespace OAI
+/-!
+# Monopole: Maximum Control
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -87,4 +91,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

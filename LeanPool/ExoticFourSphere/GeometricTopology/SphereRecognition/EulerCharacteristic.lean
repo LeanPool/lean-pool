@@ -8,15 +8,16 @@ module
 public import LeanPool.ExoticFourSphere.GeometricTopology.SphereRecognition.SmoothSphere
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.AugmentedSingular.FourManifold
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # Using the Euler characteristic of the companion filling
 
-For a closed simply connected smooth four-manifold, Euler characteristic two suffices for recognition.
+For a closed simply connected smooth four-manifold, Euler characteristic two suffices for
+recognition.
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
 
 open scoped Manifold Topology ContDiff
 open Yamabe
@@ -30,8 +31,10 @@ omit [IsManifold (𝓡 4) ∞ X] in
 theorem H2_of_euler [SimplyConnectedSpace X]
     (e : AlgebraicTopology.AugmentedSingular.HasEulerCharacteristic ℚ X 2) :
     Subsingleton (AlgebraicTopology.SingularChains.Homology ℤ X 2) := by
-  have p : AlgebraicTopology.AugmentedSingular.LocalHomology.EuclideanAtlas X 4 := AlgebraicTopology.AugmentedSingular.LocalHomology.atlas_of_chartedSpace (𝓡 4) (by simp)
-  exact (AlgebraicTopology.AugmentedSingular.FourManifold.homology_sphere_of_euler_two p e).vanishes 2 (by decide) (by decide)
+  have p : AlgebraicTopology.AugmentedSingular.LocalHomology.EuclideanAtlas X 4 :=
+    AlgebraicTopology.AugmentedSingular.LocalHomology.atlas_of_chartedSpace (𝓡 4) (by simp)
+  exact (AlgebraicTopology.AugmentedSingular.FourManifold.homology_sphere_of_euler_two p
+    e).vanishes 2 (by decide) (by decide)
 
 theorem homeomorphic_of_euler [SimplyConnectedSpace X]
     (e : AlgebraicTopology.AugmentedSingular.HasEulerCharacteristic ℚ X 2) :
@@ -42,4 +45,4 @@ end GeometricTopology.SphereRecognition
 
 end
 
-end OAI
+end ExoticFourSphere

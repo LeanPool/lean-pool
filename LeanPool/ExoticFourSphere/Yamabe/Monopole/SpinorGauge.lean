@@ -7,9 +7,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorLift
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeGroup
 
-namespace OAI
-
 /-! # The effective gauge action on Spinor -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.Monopole.Spinor
@@ -39,7 +39,8 @@ theorem gaugeLift_k2 : gaugeLift GaugeGroup.k2 = 1 := by
   simpa [GaugeGroup.k2] using four_k2
 
 /-- The effective gauge action. -/
-def gauge : GaugeGroup →G (Spinor ≃L[ℝ] Spinor) := GaugeGroup.lift gaugeLift gaugeLift_k1 gaugeLift_k2
+def gauge : GaugeGroup →G (Spinor ≃L[ℝ] Spinor) := GaugeGroup.lift gaugeLift gaugeLift_k1
+  gaugeLift_k2
 
 theorem gauge_proj (g : CoveringGaugeGroup) : gauge (GaugeGroup.proj g) = gaugeLift g :=
   GaugeGroup.lift_proj _ _ _ g
@@ -152,4 +153,4 @@ end Yamabe.Monopole.Spinor
 
 end
 
-end OAI
+end ExoticFourSphere

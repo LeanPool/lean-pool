@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Smoothness
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Parametric.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 
-namespace OAI
-
 /-!
 # Smoothness to a normed space, in terms of Parametric
 
@@ -24,6 +22,8 @@ the parametric component of `Space`. In particular,
 
 This file is low level; it doesn't depend on `Space.Basic`.
 -/
+
+namespace ExoticFourSphere
 
 open Set Filter
 open scoped Topology
@@ -65,7 +65,8 @@ theorem smoothWithin_into_norm_iff {f : X → F} {s : Set X} {x : X} :
 theorem fits_right_iff {f : X × E → F} {s : Set (X × E)} {x : X × E} (hx : x ∈ s) :
     Fits n f s x ↔
       ∀ k : ℕ, ↑k ≤ n →
-        ∃ g : parameters X → ambient X × E → F, Parametric k g (parameter x.1) (embedding x.1 x.1, x.2) ∧
+        ∃ g : parameters X → ambient X × E → F, Parametric k g (parameter x.1) (embedding x.1
+          x.1, x.2) ∧
           ∀ᶠ y in 𝓝[s] x, g (parameter y.1) (embedding x.1 y.1, y.2) = f y := by
   rw [fits_into_norm_iff hx]
   refine forall_congr' fun k => forall_congr' fun hk => ?_
@@ -81,7 +82,8 @@ theorem fits_right_iff {f : X × E → F} {s : Set (X × E)} {x : X × E} (hx : 
 theorem smoothWithin_right_iff {f : X × E → F} {s : Set (X × E)} {x : X × E} :
     SmoothWithin n f s x ↔
       ∀ᶠ y in 𝓝[insert x s] x, ∀ k : ℕ, ↑k ≤ n →
-        ∃ g : parameters X → ambient X × E → F, Parametric k g (parameter y.1) (embedding y.1 y.1, y.2) ∧
+        ∃ g : parameters X → ambient X × E → F, Parametric k g (parameter y.1) (embedding y.1
+          y.1, y.2) ∧
           ∀ᶠ z in 𝓝[insert x s] y, g (parameter z.1) (embedding y.1 z.1, z.2) = f z := by
   refine ⟨fun h => ?_, fun h => ⟨?_⟩⟩
   · filter_upwards [eventually_mem_nhdsWithin, h.test] with y hy
@@ -101,7 +103,8 @@ theorem fits_param_iff (hx : x ∈ s) :
   refine forall_congr' fun k => forall_congr' fun hk => ?_
   constructor
   · rintro ⟨g, hg, he⟩
-    have harg : Parametric k (fun _ z => (embedding x.1 x.1, z)) x.1 x.2 := Parametric.const.prodMk Parametric.id
+    have harg : Parametric k (fun _ z => (embedding x.1 x.1, z)) x.1 x.2 :=
+      Parametric.const.prodMk Parametric.id
     change Parametric k (P := Param P) g x.1 _ at hg
     exact ⟨_, hg.comp (f := fun _ z => (embedding x.1 x.1, z)) harg, he⟩
   · rintro ⟨g, hg, he⟩
@@ -142,4 +145,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

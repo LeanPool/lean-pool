@@ -9,11 +9,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Continuation.CohomologyEquivalenc
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.CohomologyAlgebra
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.DegreeZero
 
-namespace OAI
+/-!
+# Continuation: Vanishing Criterion
+-/
+
+namespace ExoticFourSphere
 
 open Yamabe.Cohomology.AlexanderSpanier
 
-set_option autoImplicit false
 
 public section
 namespace Yamabe.Continuation.RationalCohomology
@@ -28,12 +31,14 @@ theorem CohomologyEquiv.pull_injective {f : C(X,Y)} (h : CohomologyEquiv f) {a b
   (h.iso.inj n).eq ha hb he
 
 theorem CohomologyEquiv.pull_surjective {f : C(X,Y)} (h : CohomologyEquiv f) {a : H X}
-    (ha : (cochainComplex X).ClassHasDegree n a) : ∃ b : H Y, (cochainComplex Y).ClassHasDegree n b ∧ H.pull f b = a :=
+    (ha : (cochainComplex X).ClassHasDegree n a) : ∃ b : H Y, (cochainComplex Y).ClassHasDegree
+      n b ∧ H.pull f b = a :=
   h.iso.surj n a ha
 
 theorem cohomologyEquiv_of_pull (f : C(X,Y))
     (hi : ∀ n (a : H Y), (cochainComplex Y).ClassHasDegree n a → H.pull f a = 0 → a = 0)
-    (hs : ∀ n (a : H X), (cochainComplex X).ClassHasDegree n a → ∃ b, H.pull f b = a) : CohomologyEquiv f :=
+    (hs : ∀ n (a : H X), (cochainComplex X).ClassHasDegree n a → ∃ b, H.pull f b = a)
+      : CohomologyEquiv f :=
   (cohomologyEquiv_iff f).mpr fun n => ⟨hi n, RationalComplex.Hom.surjective_of_exists (hs n)⟩
 
 theorem H_one_ne_zero [Nonempty X] : (1:H X) ≠ 0 := by
@@ -88,7 +93,8 @@ theorem Acyclic.nonempty (h : Acyclic X) : Nonempty X := by
   have hall : (1 : cochainComplex X) = 0 := GermEq.ext fun x => (hx ⟨x⟩).elim
   exact h.one_ne (by rw [← cochainComplex.cl_one, hall, map_zero])
 
-theorem Acyclic.even (h : Acyclic X) : OddVanishes X := fun _ hn => h.zero (by rcases hn with ⟨k,hk⟩; omega)
+theorem Acyclic.even (h : Acyclic X) : OddVanishes X := fun _ hn =>
+  h.zero (by rcases hn with ⟨k,hk⟩; omega)
 
 /-- For connected spaces, only check positive degrees. -/
 theorem acyclic_iff_pos [ConnectedSpace X] :
@@ -106,4 +112,4 @@ theorem acyclic_iff_pos [ConnectedSpace X] :
 end Yamabe.Continuation.RationalCohomology
 end
 
-end OAI
+end ExoticFourSphere

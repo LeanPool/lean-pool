@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothBumps
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Exponential
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 
-namespace OAI
-
 /-!
 # Smooth paths and extension of germs
 
@@ -19,7 +17,7 @@ On a space with bumps, a germ with values in a connected Lie group
 extends with arbitrarily small support.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Manifolds.Lie
 open Set Filter Topology
@@ -60,7 +58,8 @@ theorem extend_germ {n : ℕ∞} {X : Type*} [TopologicalSpace X] [Space X] [Has
   let l := fun y => log G (h y)
   have hl : SmoothAt n l x := ((smoothAt_log G).of_le le_top).comp_of_eq hh hx
   obtain ⟨χ, hχ, hsupp, hχx, -⟩ :=
-    HasSmoothBumps.bump (n := n) (inter_mem hs (show { y | SmoothAt n l y } ∈ 𝓝 x from hl.eventually))
+    HasSmoothBumps.bump (n := n) (inter_mem hs (show { y | SmoothAt n l y } ∈ 𝓝 x from
+      hl.eventually))
   obtain ⟨γ, hγ, hγ0, hγ1⟩ := smooth_path G 1 (f x)
   let g := fun y => γ (χ y) * exp G (χ y • l y)
   have off (y : X) (hy : y ∉ tsupport χ) : g =ᶠ[𝓝 y] 1 := by
@@ -84,4 +83,4 @@ end
 
 end Yamabe.Manifolds.Lie
 
-end OAI
+end ExoticFourSphere

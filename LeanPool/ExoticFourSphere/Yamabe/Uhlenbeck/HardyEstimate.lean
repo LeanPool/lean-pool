@@ -14,11 +14,9 @@ import Mathlib.MeasureTheory.Integral.IntegrableOn
 import Mathlib.Tactic.LinearCombination
 import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.LpPowers
 
-namespace OAI
-
 /-! # Hardy estimate: integration, Sobolev and scalar application -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 open MeasureTheory Filter Set
@@ -400,4 +398,4 @@ end Yamabe.Uhlenbeck.Estimates.Hardy
 
 end
 
-end OAI
+end ExoticFourSphere

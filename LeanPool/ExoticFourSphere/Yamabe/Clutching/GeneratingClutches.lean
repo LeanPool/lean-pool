@@ -12,8 +12,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionLieAdjoint
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.LogDerivative
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Bracket
 
-namespace OAI
-
 /-!
 # Realization of the generating clutches
 
@@ -22,7 +20,7 @@ the curvature of this radial gauge field, Chern–Weil density, and charge.
 Also treats the inverse by a gauge transformation off zero.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Clutching.Normalize
@@ -37,10 +35,12 @@ open scoped ContDiff Quaternion RealInnerProductSpace
 variable {x : E4}
 
 lemma smooth_hat (hx : x ≠ 0) : SmoothAt ⊤ RoundSphere.unitQuaternion x :=
-  Sp1.sw_iff_coe.mpr (SmoothAt.of_contDiffOn RoundSphere.contDiffOn_coe_unitQuaternion (isOpen_ne.mem_nhds hx))
+  Sp1.sw_iff_coe.mpr (SmoothAt.of_contDiffOn RoundSphere.contDiffOn_coe_unitQuaternion
+    (isOpen_ne.mem_nhds hx))
 
 lemma leftD_hat (hx : x ≠ 0) (w : E4) :
-    ImaginaryQuaternion.quat (Lie.logDerivative RoundSphere.unitQuaternion x w) = (u x)⁻¹ * fderiv ℝ u x w := by
+    ImaginaryQuaternion.quat (Lie.logDerivative RoundSphere.unitQuaternion x w) = (u x)⁻¹
+      * fderiv ℝ u x w := by
   let a y := (RoundSphere.unitQuaternion x)⁻¹ * RoundSphere.unitQuaternion y
   let l := Lie.log Sp1 ∘ a
   have ha : SmoothAt ⊤ a x := smoothAt_const.gmul (smooth_hat hx)
@@ -76,14 +76,16 @@ lemma radial_smooth (hx : x ≠ 0) (hc : ContDiff ℝ ∞ χ) :
 lemma smooth_cut (hx : x ≠ 0) (hg : SmoothWithin ⊤ g univ x) (hc : ContDiff ℝ ∞ χ) :
     Bundle.SmoothConnectionWithin T ⊤ (cut g χ) univ x :=
   Bundle.smoothConnectionWithin_one_iff.mpr
-    ((Bundle.smoothConnectionWithin_one_iff.mp (smooth_act hg (smooth_zero x))).smul (radial_smooth hx hc))
+    ((Bundle.smoothConnectionWithin_one_iff.mp (smooth_act hg (smooth_zero x))).smul
+      (radial_smooth hx hc))
 
 /-- Maurer–Cartan. -/
 lemma mc (hg : SmoothWithin ⊤ g univ x) (w z : E4) :
     exteriorDerivativeWithin (fun y => Alternating.of1 (act g 0 y)) univ x ![w, z] =
       -Lie.ad AdjointGaugeGroup (act g 0 x w) (act g 0 x z) := by
   have h : Bundle.curvatureWithin 1 (act g 0) univ x = 0 :=
-    (Bundle.curvatureWithin_potentialWithin (mem_univ _) uniqueDiffOnLeaves_univ Bundle.regularWithin_one Bundle.smoothConnectionWithin_one_zero
+    (Bundle.curvatureWithin_potentialWithin (mem_univ _) uniqueDiffOnLeaves_univ
+      Bundle.regularWithin_one Bundle.smoothConnectionWithin_one_zero
       (Bundle.smoothFrameWithin_one.mpr (hg.of_le le_top))).trans (by simp)
   rw [eq_neg_iff_add_eq_zero, ← Bundle.one_curvatureWithin_apply, h]
   rfl
@@ -104,8 +106,10 @@ lemma curv_cut (hx : x ≠ 0) (hg : SmoothWithin ⊤ g univ x)
       ((χ ‖x‖)^2 - χ ‖x‖) • Lie.ad AdjointGaugeGroup (act g 0 x w) (act g 0 x z) := by
   rw [Bundle.one_curvatureWithin_apply]
   simp only [cut, Alternating.of1_smul]
-  rw [exteriorDerivativeWithin_smul (mem_univ x) uniqueDiffOnLeaves_univ ((radial_smooth hx hc).of_le le_top)
-    ((Bundle.smoothConnectionWithin_one_iff.mp ((smooth_act hg (smooth_zero x)).of_le le_top)).alternatingTensors_of1)]
+  rw [exteriorDerivativeWithin_smul (mem_univ x) uniqueDiffOnLeaves_univ ((radial_smooth hx
+    hc).of_le le_top)
+    ((Bundle.smoothConnectionWithin_one_iff.mp ((smooth_act hg (smooth_zero x)).of_le
+      le_top)).alternatingTensors_of1)]
   simp [Alternating.scalarWedge_one_one, mc hg w z, diff_radial hx hc]
   rw [smul_smul, sub_smul, sq]
   abel
@@ -244,9 +248,11 @@ lemma realized_z (c : Fin 3) (n : ℤ) :
 
 lemma decomp (a : Fin 3 → Sp1) :
     AdjointGaugeGroup.proj (GaugeGroup.proj (CoveringGaugeGroup.mk a 1)) =
-      AdjointGaugeGroup.node 0 (a 0) * AdjointGaugeGroup.node 1 (a 1) * AdjointGaugeGroup.node 2 (a 2) := by
+      AdjointGaugeGroup.node 0 (a 0) * AdjointGaugeGroup.node 1 (a 1)
+        * AdjointGaugeGroup.node 2 (a 2) := by
   have : CoveringGaugeGroup.mk a 1 =
-      CoveringGaugeGroup.incl 0 (a 0) * CoveringGaugeGroup.incl 1 (a 1) * CoveringGaugeGroup.incl 2 (a 2) := by
+      CoveringGaugeGroup.incl 0 (a 0) * CoveringGaugeGroup.incl 1 (a 1)
+        * CoveringGaugeGroup.incl 2 (a 2) := by
     apply CoveringGaugeGroup.ext
     · intro i
       fin_cases i <;> simp
@@ -277,4 +283,4 @@ end Yamabe.Clutching.Normalize
 
 end
 
-end OAI
+end ExoticFourSphere

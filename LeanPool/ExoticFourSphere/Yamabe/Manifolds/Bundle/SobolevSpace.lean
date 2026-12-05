@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.HilbertPredicates
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.MixedSections
 
-namespace OAI
-
 /-!
 Global Sobolev spaces at high integer regularity, definitions.
 -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 
@@ -46,7 +46,8 @@ def toSobolev (V : VectorBundle X E) (m : ℕ) (f : X → E) : V.SobolevSections
 variable {V : VectorBundle X E} {m : ℕ} {f : X → E}
 
 theorem sob_def (V : VectorBundle X E) (m : ℕ) :
-    V.SobolevSection m = fallbackRK (fun f => ∀ x, V.MixedSection ⊤ m (fun (_ : ℝ) => f) 0 x) := by rfl
+    V.SobolevSection m = fallbackRK (fun f => ∀ x, V.MixedSection ⊤ m (fun (_ : ℝ) => f) 0 x)
+      := by rfl
 
 theorem val_toSobolev (hf : V.SobolevSection m f) : (V.toSobolev m f).val = f := by
   classical
@@ -61,7 +62,8 @@ theorem sob_iff_val_toSobolev : V.SobolevSection m f ↔ (V.toSobolev m f).val =
 /-- Lowering map (or zero if undefined). -/
 def lower (V : VectorBundle X E) (m n : ℕ) : V.SobolevSections m →L[ℝ] V.SobolevSections n := by
   classical
-  exact if h : ∀ f, V.SobolevSection m f → V.SobolevSection n f then HilbertSections.inclusion h else 0
+  exact if h : ∀ f, V.SobolevSection m f → V.SobolevSection n f then HilbertSections.inclusion h
+    else 0
 
 theorem lower_spec {n : ℕ} (h : ∀ f, V.SobolevSection m f → V.SobolevSection n f)
     (u : V.SobolevSections m) :
@@ -89,7 +91,8 @@ theorem pullSobolev_spec {f : Y → X}
 variable {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 @[expose] def sobolevSumEquivOf {W : VectorBundle X F}
-    (h : ∀ f, (V.sum W).SobolevSection m f ↔ V.SobolevSection m (fun x => (f x).1) ∧ W.SobolevSection m (fun x => (f x).2)) :
+    (h : ∀ f, (V.sum W).SobolevSection m f ↔ V.SobolevSection m (fun x => (f x).1) ∧
+      W.SobolevSection m (fun x => (f x).2)) :
     (V.SobolevSections m × W.SobolevSections m) ≃L[ℝ] (V.sum W).SobolevSections m :=
   let pair : V.SobolevSections m × W.SobolevSections m →L[ℝ] (V.sum W).SobolevSections m :=
     HilbertSections.lift
@@ -117,7 +120,8 @@ def mapSobolev (V : VectorBundle X E) (W : VectorBundle X F) (m : ℕ) (g : X �
   else 0
 
 theorem mapSobolev_spec {W : VectorBundle X F} {g : X → E →L[ℝ] F}
-    (h : ∀ u : V.SobolevSections m, W.SobolevSection m (fun x => g x (u x))) (u : V.SobolevSections m) (x : X) :
+    (h : ∀ u : V.SobolevSections m, W.SobolevSection m (fun x => g x (u x))) (u
+      : V.SobolevSections m) (x : X) :
     V.mapSobolev W m g u x = g x (u x) := by
   rw [mapSobolev, dite_eq_left h]
   rfl
@@ -126,12 +130,14 @@ theorem mapSobolev_spec {W : VectorBundle X F} {g : X → E →L[ℝ] F}
 def sumSobolev (V : VectorBundle X E) (W : VectorBundle X F) (m : ℕ) :
     V.SobolevSections m × W.SobolevSections m →L[ℝ] (V.sum W).SobolevSections m := by
   classical
-  exact if h : ∀ f, (V.sum W).SobolevSection m f ↔ V.SobolevSection m (fun x => (f x).1) ∧ W.SobolevSection m (fun x => (f x).2) then
+  exact if h : ∀ f, (V.sum W).SobolevSection m f ↔ V.SobolevSection m (fun x => (f x).1) ∧
+    W.SobolevSection m (fun x => (f x).2) then
     (sobolevSumEquivOf h).toContinuousLinearMap
   else 0
 
 theorem sumSobolev_eq {W : VectorBundle X F}
-    (h : ∀ f, (V.sum W).SobolevSection m f ↔ V.SobolevSection m (fun x => (f x).1) ∧ W.SobolevSection m (fun x => (f x).2)) :
+    (h : ∀ f, (V.sum W).SobolevSection m f ↔ V.SobolevSection m (fun x => (f x).1) ∧
+      W.SobolevSection m (fun x => (f x).2)) :
     V.sumSobolev W m = (sobolevSumEquivOf h).toContinuousLinearMap := by
   rw [sumSobolev, dite_eq_left h]
 
@@ -139,12 +145,14 @@ theorem sumSobolev_eq {W : VectorBundle X F}
 def splitSobolev (V : VectorBundle X E) (W : VectorBundle X F) (m : ℕ) :
     (V.sum W).SobolevSections m →L[ℝ] V.SobolevSections m × W.SobolevSections m := by
   classical
-  exact if h : ∀ f, (V.sum W).SobolevSection m f ↔ V.SobolevSection m (fun x => (f x).1) ∧ W.SobolevSection m (fun x => (f x).2) then
+  exact if h : ∀ f, (V.sum W).SobolevSection m f ↔ V.SobolevSection m (fun x => (f x).1) ∧
+    W.SobolevSection m (fun x => (f x).2) then
     (sobolevSumEquivOf h).symm.toContinuousLinearMap
   else 0
 
 theorem splitSobolev_eq {W : VectorBundle X F}
-    (h : ∀ f, (V.sum W).SobolevSection m f ↔ V.SobolevSection m (fun x => (f x).1) ∧ W.SobolevSection m (fun x => (f x).2)) :
+    (h : ∀ f, (V.sum W).SobolevSection m f ↔ V.SobolevSection m (fun x => (f x).1) ∧
+      W.SobolevSection m (fun x => (f x).2)) :
     V.splitSobolev W m = (sobolevSumEquivOf h).symm.toContinuousLinearMap := by
   rw [splitSobolev, dite_eq_left h]
 
@@ -152,4 +160,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

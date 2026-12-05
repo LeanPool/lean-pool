@@ -9,16 +9,15 @@ public import LeanPool.ExoticFourSphere.AlgebraicTopology.PathDescent.Subdivisio
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Analysis.Convex.Contractible
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # Van Kampen via path transport
 
 Square operators give a convenient way to lift to geometric fundamental groupoid morphisms.
 -/
-set_option autoImplicit false
+
+namespace ExoticFourSphere
+
+@[expose] public section
 
 namespace AlgebraicTopology.PathDescent
 open Set unitInterval
@@ -36,6 +35,7 @@ open Path.Homotopic.Quotient
 Kampen theorem by groupoid maps. No simple-connectedness hypotheses on the patches or gluing
 regions. -/
 @[ext] structure Transport (X : Type*) [TopologicalSpace X] (G : Type*) [Group G] where
+  /-- Read of `Transport`, of type `Curve X → G`. -/
   read : Curve X → G
   const : ∀ x : X, read (.const I x) = 1
   split : ∀ (γ : Curve X) (t : I), read γ = read (part γ 0 t) * read (part γ t 1)
@@ -69,7 +69,8 @@ def eval {x y : X} : PathClass x y → G :=
   Quotient.lift (s := Path.Homotopic.setoid x y) (fun p => T.read p.toContinuousMap)
     (fun _ _ h ↦ T.lift_eq h)
 
-@[simp] lemma eval_mk {x y : X} (p : Path x y) : T.eval (Path.Homotopic.Quotient.mk p) = T.read p.toContinuousMap := rfl
+@[simp] lemma eval_mk {x y : X} (p : Path x y) : T.eval (Path.Homotopic.Quotient.mk p)
+  = T.read p.toContinuousMap := rfl
 
 @[simp] lemma eval_refl (x : X) : T.eval (refl x) = 1 := T.const x
 
@@ -88,11 +89,12 @@ lemma eval_cast {x y x' y' : X} (a : PathClass x y) (h : x' = x) (h' : y' = y) :
 
 /-- Homomorphism out of the geometric fundamental group. -/
 def rep (x : X) : LoopGroup X x →* G where
-  toFun a := T.eval a.unop
+  toFun a := T.eval (FundamentalGroup.toPath a.unop)
   map_one' := T.eval_refl x
   map_mul' _ _ := T.eval_trans _ _
 
-@[simp] lemma rep_apply (x : X) (a : LoopGroup X x) : T.rep x a = T.eval a.unop := rfl
+@[simp] lemma rep_apply (x : X) (a : LoopGroup X x) : T.rep x a = T.eval
+  (FundamentalGroup.toPath a.unop) := rfl
 
 /-- The elementary transport from a trivialization, useful when only the underlying graph should
 be read. The `v` can be an arbitrary function. -/
@@ -166,4 +168,4 @@ end AlgebraicTopology.PathDescent
 
 end
 
-end OAI
+end ExoticFourSphere

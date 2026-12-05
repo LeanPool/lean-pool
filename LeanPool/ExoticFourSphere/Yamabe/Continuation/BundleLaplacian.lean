@@ -20,9 +20,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Bundle
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Compatibility
 
-namespace OAI
-
 /-! Laplace laws on associated bundles. -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -92,7 +92,8 @@ private theorem maximum
       real_inner_self_eq_norm_sq] using hmax y
   have hl := laplacian_nonpos (Boundaryless.inside x) hg (hsum.of_le (by decide)) hloc
   have hadd : laplacian g (∑ i, f i) x = ∑ i, laplacian g (f i) x :=
-    Bundle.laplacianWithin_sum uniqueDiffOnLeaves_univ (mem_univ _) Bundle.regularWithin_one (Bundle.smoothConnectionWithin_one_iff.mpr Bundle.smoothSectionWithin_zero)
+    Bundle.laplacianWithin_sum uniqueDiffOnLeaves_univ (mem_univ _) Bundle.regularWithin_one
+      (Bundle.smoothConnectionWithin_one_iff.mpr Bundle.smoothSectionWithin_zero)
       (fun i _ => hf i)
   rw [hadd] at hl
   apply nonpos_of_mul_nonpos_right _ (show (0 : ℝ) < 2 by norm_num)
@@ -112,7 +113,8 @@ public theorem associated_laws
     LaplacianLaws (B.push σ) ((B.push σ).laplacian g (Connection.push σ A)) := by
   have hP : (B.push σ).Regular 2 := (hB.push σ).of_le le_top
   have hD : (B.push σ).SmoothConnection 1 (Connection.push σ A) :=
-    fun x => Bundle.SmoothConnectionWithin.push (hA x) σ (mem_univ _) uniqueDiffOnLeaves_univ (hB.of_le le_top x)
+    fun x => Bundle.SmoothConnectionWithin.push (hA x) σ (mem_univ _) uniqueDiffOnLeaves_univ
+      (hB.of_le le_top x)
   refine {
     regular_bundle := hB.push σ
     ortho := fun x y => ho (B.frame x y)
@@ -148,4 +150,4 @@ end Yamabe.Continuation.ResolventProbe.Saturation
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -10,7 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ProductGeometry.SurfaceCo
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Form.Pullback
 
-namespace OAI
+/-!
+# Toric Corner: Forms Cylinder Forms
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -92,4 +96,4 @@ end Yamabe.Surgery.ToricCorner
 
 end
 
-end OAI
+end ExoticFourSphere

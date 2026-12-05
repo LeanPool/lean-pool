@@ -22,12 +22,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.FamilyCurvature
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinFull
 import Mathlib.Tactic.Module
 
-namespace OAI
-
 /-!
 The moment inequality gives quartic coercivity. The positive-spin projection of the curvature
 controls interpolation and yields uniform estimates over compact parameter spaces.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -144,8 +144,10 @@ private theorem spinCurvature_delta
   apply le_of_eq_of_le _ (bound_delta ht' hC hδ hd (v 0) (v 1))
   congr 1
   simp only [ContinuousAlternatingMap.sub_apply, ContinuousAlternatingMap.add_apply,
-    ContinuousAlternatingMap.smul_apply, spinCurvature, Alternating.map_apply, Alternating.pull_apply, Bundle.curvature]
-  rw [Bundle.curvatureWithin_mix_apply (Set.mem_univ x) uniqueDiffOnLeaves_univ (hP.of_le le_top) ha₀ ha₁ ht]
+    ContinuousAlternatingMap.smul_apply, spinCurvature, Alternating.map_apply,
+      Alternating.pull_apply, Bundle.curvature]
+  rw [Bundle.curvatureWithin_mix_apply (Set.mem_univ x) uniqueDiffOnLeaves_univ (hP.of_le
+    le_top) ha₀ ha₁ ht]
   rw [← SO4.posProj]
   simp only [map_add, map_sub, map_smul, d, diff, ContinuousLinearMap.comp_apply]
   rw [pos_ad]
@@ -204,14 +206,16 @@ private theorem continuous_spin_aux {q : T → Equation X} (hq : RegularFamily P
     (hc : ((P.ad.forms 2).pull Prod.snd).SmoothSectionWithin 0
       (fun z => P.curvature (q z.1).rotationConnection z.2) Set.univ (t,x)) :
     ContinuousAt (fun z : T × X =>
-      max ‖spinDifference P (q z.1).solderForm (q z.1).rotationConnection z.2‖ ‖spinCurvature P (q z.1).solderForm (q z.1).rotationConnection z.2‖) (t,x) := by
+      max ‖spinDifference P (q z.1).solderForm (q z.1).rotationConnection z.2‖ ‖spinCurvature P
+        (q z.1).solderForm (q z.1).rotationConnection z.2‖) (t,x) := by
   let TX := (tangentBundle X).pull (Prod.snd (α := T))
   let Q := P.pull (Prod.snd (α := T))
   let V := Q.push (OrthogonalAction.rot SO4 E4)
   let W := Q.push SO4.adPos
   have hV : V.Isometric := Bundle.isometric_push Q (fun g => (SO4.val g).norm_map)
   have hW : W.Isometric := Bundle.isometric_push Q SO4.norm_adPos
-  have hi : (V.hom TX).SmoothSectionWithin 0 (fun z => ((q z.1).solderForm z.2).inverse) Set.univ (t,x) := by
+  have hi : (V.hom TX).SmoothSectionWithin 0 (fun z => ((q z.1).solderForm z.2).inverse)
+    Set.univ (t,x) := by
     have hs := hq.solder t x (Set.mem_univ x)
     apply Bundle.SmoothSectionWithin.clm_inverse (P := TX) (Q := V) (hs.1.of_le le_top)
     exact hs.2.self_of_nhdsWithin (Set.mem_insert _ _)
@@ -222,7 +226,8 @@ private theorem continuous_spin_aux {q : T → Equation X} (hq : RegularFamily P
     change (TX.hom Q.ad).SmoothSectionWithin _ _ Set.univ _ at hd
     exact Bundle.SmoothSectionAt.continuous_norm (hp.clm_comp (hd.clm_comp hi)) (hV.hom hW)
   · change (TX.alternatingTensors Q.ad 2).SmoothSectionWithin _ _ _ _ at hc
-    refine Bundle.SmoothSectionAt.continuous_norm (hp.alternatingTensors_map (hi.alternatingTensors_pull hc)) ?_
+    refine Bundle.SmoothSectionAt.continuous_norm (hp.alternatingTensors_map
+      (hi.alternatingTensors_pull hc)) ?_
     intro a b v
     change ‖Alternating.map (W.frame a b).toContinuousLinearMap
       (Alternating.pull (V.frame a b).symm.toContinuousLinearMap v)‖ = _
@@ -236,13 +241,15 @@ theorem RegularFamily.exists_spinControl [CompactSpace X]
     {k : Set T} (hk : IsCompact k) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ t ∈ k, ∀ x, SpinControl P (q t).solderForm (q t).rotationConnection C x := by
   let f (z : T × X) :=
-    max ‖spinDifference P (q z.1).solderForm (q z.1).rotationConnection z.2‖ ‖spinCurvature P (q z.1).solderForm (q z.1).rotationConnection z.2‖
+    max ‖spinDifference P (q z.1).solderForm (q z.1).rotationConnection z.2‖ ‖spinCurvature P (q
+      z.1).solderForm (q z.1).rotationConnection z.2‖
   have hf : Continuous f := by
     rw [continuous_iff_continuousAt]
     rintro ⟨t,x⟩
     apply continuous_spin_aux hq t x
     · have hx := Set.mem_univ x
-      exact ((hq.solder t x hx).of_le le_top).cFam_leviCivitaWithin 0 SO4.full hx uniqueDiffOnLeaves_univ (hP x)
+      exact ((hq.solder t x hx).of_le le_top).cFam_leviCivitaWithin 0 SO4.full hx
+        uniqueDiffOnLeaves_univ (hP x)
     · have hx := Set.mem_univ x
       exact ((hq.alpha t x hx).of_le le_top).curvatureWithin 0 hx uniqueDiffOnLeaves_univ (hP x)
   obtain ⟨C, hC⟩ := ((hk.prod isCompact_univ).image hf).bddAbove
@@ -255,4 +262,4 @@ end Yamabe.Monopole.Equation
 
 end
 end
-end OAI
+end ExoticFourSphere

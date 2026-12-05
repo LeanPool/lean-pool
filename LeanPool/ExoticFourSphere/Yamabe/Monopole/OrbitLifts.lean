@@ -7,9 +7,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitGrade
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeCoveringGroup
 
-namespace OAI
-
 /-! Gauge lifts compensating circle and conjugation. -/
+
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -30,4 +30,4 @@ def jLift : CalibratedOrbit → CoveringGaugeGroup
 end Yamabe.Monopole.CalibratedOrbit
 end
 
-end OAI
+end ExoticFourSphere

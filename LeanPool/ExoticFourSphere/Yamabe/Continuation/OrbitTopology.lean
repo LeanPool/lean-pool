@@ -8,14 +8,14 @@ public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.Topology.Metrizable.Basic
 import Mathlib.Topology.MetricSpace.Closeds
 
-namespace OAI
-
 /-!
 # Orbit-quotient topology
 
 Elementary facts about orbit quotient maps with finite stabilizers, as a
 prelude to an Alexander–Spanier cohomological descent lemma.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -52,7 +52,8 @@ theorem compact_fiber (h : AlmostFreeQuotient G p) (b : B) : IsCompact (p ⁻¹'
 private def fibers (h : AlmostFreeQuotient G p) (b : B) : NonemptyCompacts E :=
   ⟨⟨p ⁻¹' {b}, h.compact_fiber b⟩, h.quotient.surjective b⟩
 
-private lemma fiber_ext (h : AlmostFreeQuotient G p) (b : B) : (h.fibers b : Set E) = p ⁻¹' {b} := rfl
+private lemma fiber_ext (h : AlmostFreeQuotient G p) (b : B) : (h.fibers b : Set E) = p ⁻¹' {b}
+  := rfl
 
 private lemma continuous_fibers (h : AlmostFreeQuotient G p) : Continuous h.fibers := by
   apply h.quotient.continuous_iff.mpr
@@ -60,7 +61,8 @@ private lemma continuous_fibers (h : AlmostFreeQuotient G p) : Continuous h.fibe
       (⊤ : NonemptyCompacts G).map (fun g => g • x) (by fun_prop) := by
     funext x
     apply SetLike.coe_injective
-    rw [comp_apply, h.fiber_ext, h.fiber, NonemptyCompacts.coe_map, NonemptyCompacts.coe_top, image_univ]
+    rw [comp_apply, h.fiber_ext, h.fiber, NonemptyCompacts.coe_map, NonemptyCompacts.coe_top,
+      image_univ]
   rw [this]
   exact continuous_const.nonemptyCompacts_map' (by fun_prop)
 
@@ -102,10 +104,12 @@ universe u
 
 /-- A product orbit quotient factors as iterated orbit quotients by each group. -/
 theorem AlmostFreeQuotient.factor {E : Type u} [TopologicalSpace E]
-    [MulAction (G × H) E] [ContinuousSMul (G × H) E] {p : E → B} (hp : AlmostFreeQuotient (G × H) p) :
+    [MulAction (G × H) E] [ContinuousSMul (G × H) E] {p : E → B} (hp
+      : AlmostFreeQuotient (G × H) p) :
     ∃ (_ : MulAction G E) (F : Type u) (_ : TopologicalSpace F) (_ : MulAction H F)
       (q : E → F) (r : F → B),
-      ContinuousSMul G E ∧ ContinuousSMul H F ∧ AlmostFreeQuotient G q ∧ AlmostFreeQuotient H r ∧ r ∘ q = p := by
+      ContinuousSMul G E ∧ ContinuousSMul H F ∧ AlmostFreeQuotient G q ∧ AlmostFreeQuotient H r
+        ∧ r ∘ q = p := by
   let : MulAction G E := MulAction.compHom E (MonoidHom.inl G H)
   have : ContinuousSMul G E := by
     constructor
@@ -121,7 +125,6 @@ theorem AlmostFreeQuotient.factor {E : Type u} [TopologicalSpace E]
     exact (hp.rel x y).mpr ⟨_, hg⟩)
   let act (h : H) : F → F := Quotient.lift (fun x => q (((1,h) : G × H) • x)) (by
     intro x y hxy
-
     obtain ⟨g, rfl⟩ := (heq _ _).mp (Quotient.sound hxy)
     apply (heq _ _).mpr
     exact ⟨g, by simp [← mul_smul, Prod.mk_mul_mk]⟩)
@@ -140,12 +143,12 @@ theorem AlmostFreeQuotient.factor {E : Type u} [TopologicalSpace E]
   refine ⟨inferInstance, F, inferInstance, inferInstance, q, r, inferInstance, ?_,
     ⟨hq.isQuotientMap, heq, ?_⟩, ⟨?_, ?_, ?_⟩, rfl⟩
   · constructor
-    apply (IsOpenQuotientMap.prodMap (f := id) IsOpenQuotientMap.id hq).isQuotientMap.continuous_iff.mpr
+    apply (IsOpenQuotientMap.prodMap (f := id) IsOpenQuotientMap.id
+      hq).isQuotientMap.continuous_iff.mpr
     change Continuous fun x : H × E => q (((1, x.1) : G × H) • x.2)
     exact hq.continuous.comp (by fun_prop)
   · intro x
     exact (hp.finite x).preimage (f := fun g => (g, 1)) (fun _ _ _ _ h => congrArg Prod.fst h)
-
   · have hr : Continuous r := hq.isQuotientMap.continuous_iff.mpr hp.quotient.continuous
     exact IsQuotientMap.of_comp hq.continuous hr hp.quotient
   · intro u v
@@ -199,4 +202,4 @@ end Yamabe.Continuation.RationalCohomology.Orbit
 
 end
 
-end OAI
+end ExoticFourSphere

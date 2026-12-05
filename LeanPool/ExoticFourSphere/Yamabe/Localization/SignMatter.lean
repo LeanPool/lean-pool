@@ -13,15 +13,13 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Exponential
 
-namespace OAI
-
 /-!
 # Profiles on matter space
 
 Their covariance and infinitesimal invariance.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -121,7 +119,8 @@ public lemma invariant (z : Circle) (k : CoveringGaugeGroup) (v : Spinor) :
     let w := (z:ℂ) • Spinor.gaugeLift k v
     p.label w = p.label v ∧ p.orbitCutoff w = p.orbitCutoff v := by
   dsimp only
-  rw [h.stable_label.phase, h.stable_label.gauge, h.stable_orbitCutoff.phase, h.stable_orbitCutoff.gauge]
+  rw [h.stable_label.phase, h.stable_label.gauge, h.stable_orbitCutoff.phase,
+    h.stable_orbitCutoff.gauge]
   exact ⟨rfl,rfl⟩
 
 public lemma flip (z : Circle) (k : CoveringGaugeGroup) (v : Spinor) :
@@ -145,4 +144,4 @@ end Yamabe.Localization.Sign
 
 end
 
-end OAI
+end ExoticFourSphere

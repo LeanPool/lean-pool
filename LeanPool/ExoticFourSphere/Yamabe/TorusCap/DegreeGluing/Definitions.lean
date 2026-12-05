@@ -11,14 +11,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Cigar.TransmissionData
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Cigar.TransmissionInterior
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.SeamBounds
 
-namespace OAI
-
 /-!
 The exterior and cigar equations define interior gauge problems with a common
 boundary action. Their product gives the transmission problem at a fixed axial label.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -26,7 +24,8 @@ noncomputable section
 namespace Yamabe.TorusCap.DegreeGluing
 open Manifolds Monopole Gauge
 
-variable (s : CountTransfer) (e : FramedBundle s.exterior Tor3 SpinGaugeGroup) [Fact (e.bundle.Regular ⊤)]
+variable (s : CountTransfer) (e : FramedBundle s.exterior Tor3 SpinGaugeGroup) [Fact
+  (e.bundle.Regular ⊤)]
 
 /-- Exterior gauge equation on the sector. -/
 abbrev outside : InteriorProblem traceAction :=
@@ -66,4 +65,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

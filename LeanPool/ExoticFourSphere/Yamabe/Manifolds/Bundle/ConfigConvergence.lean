@@ -16,15 +16,14 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConvergentFamilies
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.UniformLimits
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.FilterFamilies
 
-namespace OAI
-
 /-!
 # Basic lemmas on smooth convergence of configurations
 -/
 
+namespace ExoticFourSphere
+
 public section
 
-set_option autoImplicit false
 
 namespace Yamabe.Manifolds.Bundle
 
@@ -66,13 +65,15 @@ omit [FiniteDimensional ℝ E] in
 theorem ConfigConvergesOn.mono (h : B.ConfigConvergesOn l n z z₀ s)
     (hB : B.RegularOn ⊤ s) (hs : UniqueDiffOnLeaves s) (ht : UniqueDiffOnLeaves t) (hts : t ⊆ s) :
     B.ConfigConvergesOn l n z z₀ t :=
-  fun x hx => (h x (hts hx)).mono hx (filterLimit_uniqueDiffOnLeaves l ht) (filterLimit_uniqueDiffOnLeaves l hs)
+  fun x hx => (h x (hts hx)).mono hx (filterLimit_uniqueDiffOnLeaves l ht)
+    (filterLimit_uniqueDiffOnLeaves l hs)
     (preimage_mono hts) ((filterLimit_regular l hB _ (hts hx)).of_le le_top)
 
 omit [FiniteDimensional ℝ E] in
 theorem ConfigConvergesOn.smoothConfigAt (h : B.ConfigConvergesOn l n z z₀ s)
     (hs : IsOpen s) (hx : x ∈ s) :
-    (B.pull (Prod.snd : FilterLimit l × X → X)).SmoothConfigAt n (FilterLimit.extend₂ z z₀) (.limitPoint, x) :=
+    (B.pull (Prod.snd : FilterLimit l × X → X)).SmoothConfigAt n (FilterLimit.extend₂ z z₀)
+      (.limitPoint, x) :=
   (smoothConfigWithin_iff_smoothConfigAt ((hs.preimage continuous_snd).mem_nhds hx)).mp (h x hx)
 
 omit [FiniteDimensional ℝ E] in
@@ -80,7 +81,8 @@ theorem ConfigConvergesOn.of_smoothConfigAt (hs : IsOpen s)
     (h : ∀ x ∈ s, (B.pull (Prod.snd : FilterLimit l × X → X)).SmoothConfigAt n
       (FilterLimit.extend₂ z z₀) (.limitPoint, x)) :
     B.ConfigConvergesOn l n z z₀ s :=
-  fun x hx => (smoothConfigWithin_iff_smoothConfigAt ((hs.preimage continuous_snd).mem_nhds hx)).mpr (h x hx)
+  fun x hx => (smoothConfigWithin_iff_smoothConfigAt ((hs.preimage continuous_snd).mem_nhds
+    hx)).mpr (h x hx)
 
 omit [FiniteDimensional ℝ E] [RegularModel X ⊤] in
 theorem ConfigConvergesOn.limit (h : B.ConfigConvergesOn l n z z₀ s)
@@ -106,13 +108,15 @@ omit [FiniteDimensional ℝ E] [RegularModel X ⊤] in
 theorem ConfigConvergesOn.tendsto (h : B.ConfigConvergesOn l n z z₀ s)
     (_hB : B.RegularOn ⊤ s) (_hs : UniqueDiffOnLeaves s) (hx : x ∈ s) :
     Tendsto (fun i => z i x) l (𝓝 (z₀ x)) :=
-  without_expected_type FilterLimit.continuousAt_limitPoint.mp ((h.configFamilyWithin hx).smoothAt hx).continuousAt
+  without_expected_type FilterLimit.continuousAt_limitPoint.mp ((h.configFamilyWithin
+    hx).smoothAt hx).continuousAt
 
 omit [FiniteDimensional ℝ E] [RegularModel X ⊤] in
 theorem ConfigConvergesOn.const (_hB : B.RegularOn ⊤ s) (_hs : UniqueDiffOnLeaves s)
     (hz : B.SmoothConfigOn n z₀ s) : B.ConfigConvergesOn l n (fun _ => z₀) z₀ s := by
   apply Bundle.configConvergesOn_iff_configFamilyWithin.mpr
-  rw [show FilterLimit.extend (l := l) (fun _ => z₀) z₀ = (fun _ => z₀) by funext p; cases p <;> rfl]
+  rw [show FilterLimit.extend (l := l) (fun _ => z₀) z₀ = (fun _ =>
+    z₀) by funext p; cases p <;> rfl]
   exact fun x hx => (hz x hx).configFamilyWithin
 
 omit [FiniteDimensional ℝ E] [RegularModel X ⊤] in
@@ -120,7 +124,8 @@ theorem ConfigConvergesOn.reindex {J : Type} {l' : Filter J} {f : J → I}
     (h : B.ConfigConvergesOn l n z z₀ s)
     (_hB : B.RegularOn ⊤ s) (_hs : UniqueDiffOnLeaves s) (hf : Tendsto f l' l) :
     B.ConfigConvergesOn l' n (z ∘ f) z₀ s := by
-  let r : FilterLimit l' → FilterLimit l := FilterLimit.extend (FilterLimit.at ∘ f) FilterLimit.limitPoint
+  let r : FilterLimit l' → FilterLimit l := FilterLimit.extend (FilterLimit.at ∘ f)
+    FilterLimit.limitPoint
   have hr : Smooth n r :=
     smooth_reparam_iff.mpr (FilterLimit.continuous_extend.mpr (FilterLimit.tendsto_at.comp hf))
   apply Bundle.configConvergesOn_iff_configFamilyWithin.mpr
@@ -177,9 +182,11 @@ theorem MapConvergesOn.mono (h : B.MapConvergesOn C l n g g₀ s) (hts : t ⊆ s
     B.MapConvergesOn C l n g g₀ t :=
   fun x hx => (h x (hts hx)).mono (preimage_mono hts)
 
-theorem MapConvergesOn.limit (h : B.MapConvergesOn C l n g g₀ s) : B.SmoothBundleMapOn C n g₀ s := by
+theorem MapConvergesOn.limit (h : B.MapConvergesOn C l n g g₀ s) : B.SmoothBundleMapOn C n g₀ s
+  := by
   intro x hx
-  have hi : SmoothWithin n (fun y => ((.limitPoint : FilterLimit l), y)) s x := smoothWithin_const.prodMk smoothWithin_id
+  have hi : SmoothWithin n (fun y => ((.limitPoint : FilterLimit l), y)) s x :=
+    smoothWithin_const.prodMk smoothWithin_id
   exact without_expected_type (h x hx).pull_of_eq hi (fun _ => id) rfl
 
 theorem MapConvergesOn.tendsto (h : B.MapConvergesOn C l n g g₀ s) (hx : x ∈ s) :
@@ -189,7 +196,8 @@ theorem MapConvergesOn.tendsto (h : B.MapConvergesOn C l n g g₀ s) (hx : x ∈
 theorem MapConvergesOn.const (hg : B.SmoothBundleMapOn C n g₀ s) :
     B.MapConvergesOn C l n (fun _ => g₀) g₀ s := by
   intro x hx
-  have hi : SmoothWithin n Prod.snd (Prod.snd ⁻¹' s) ((.limitPoint : FilterLimit l), x) := smoothWithin_snd
+  have hi : SmoothWithin n Prod.snd (Prod.snd ⁻¹' s) ((.limitPoint : FilterLimit l), x) :=
+    smoothWithin_snd
   refine ((hg x hx).pull_of_eq hi (fun _ => id) rfl).congr_of_mem ?_ hx
   rintro ⟨p,y⟩ _
   cases p <;> rfl
@@ -230,7 +238,8 @@ theorem ConfigConvergesOn.act (h : B.ConfigConvergesOn l n z z₀ s)
   have he (u : X → SpinGaugeGroup) (w : Configuration X) :
       EqOn (B.act C u w) (B.actWithin C u w s) s :=
     fun _ hx => (actWithin_of_mem (hs.mem_nhds hx)).symm
-  exact ConfigConvergesOn.congr (ConfigConvergesOn.actWithin h hB hC (uniqueDiffOnLeaves_of_isOpen hs) hg)
+  exact ConfigConvergesOn.congr (ConfigConvergesOn.actWithin h hB hC
+    (uniqueDiffOnLeaves_of_isOpen hs) hg)
     (.of_forall fun _ => he _ _) (he _ _)
 
 omit [FiniteDimensional ℝ E] in
@@ -259,7 +268,8 @@ theorem ConfigConvergesOn.pullWithin (h : B.ConfigConvergesOn l n z z₀ s)
     smoothOn_fst.prodMk (hf.comp smoothOn_snd (fun _ => id))
   exact without_expected_type
     SmoothConfigWithin.pullWithin (x := ((.limitPoint : FilterLimit l), x)) (f := Prod.map id f)
-      (h (f x) (hm hx)) hx (filterLimit_uniqueDiffOnLeaves l hu) (filterLimit_uniqueDiffOnLeaves l hs)
+      (h (f x) (hm hx)) hx (filterLimit_uniqueDiffOnLeaves l hu) (filterLimit_uniqueDiffOnLeaves
+        l hs)
       ((hfp _ hx).of_le le_top) (fun _ hh => hm hh)
       ((filterLimit_regular l hB _ (hm hx)).of_le le_top)
 
@@ -271,16 +281,19 @@ theorem ConfigConvergesOn.pull (h : B.ConfigConvergesOn l n z z₀ s)
       (fun i => Configuration.pull f (z i)) (Configuration.pull f z₀) u := by
   have he (w : Configuration X) : EqOn (Configuration.pull f w) (Configuration.pullW f w u) u :=
     fun _ hx => (Configuration.pullW_of_mem (hu.mem_nhds hx) w).symm
-  exact ConfigConvergesOn.congr (ConfigConvergesOn.pullWithin h hB hs (uniqueDiffOnLeaves_of_isOpen hu) hf hm)
+  exact ConfigConvergesOn.congr (ConfigConvergesOn.pullWithin h hB hs
+    (uniqueDiffOnLeaves_of_isOpen hu) hf hm)
     (.of_forall fun _ => he _) (he _)
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem ConfigConverges.pull (h : B.ConfigConverges l n z z₀)
     (hB : B.Regular ⊤) (hf : Smooth ⊤ f) :
-    (B.pull f).ConfigConverges l n (fun i => Configuration.pull f (z i)) (Configuration.pull f z₀) :=
-  ConfigConvergesOn.pull h hB.regularOn uniqueDiffOnLeaves_univ isOpen_univ hf.smoothOn (mapsTo_univ _ _)
+    (B.pull f).ConfigConverges l n (fun i => Configuration.pull f (z i)) (Configuration.pull f
+      z₀) :=
+  ConfigConvergesOn.pull h hB.regularOn uniqueDiffOnLeaves_univ isOpen_univ hf.smoothOn
+    (mapsTo_univ _ _)
 
 end Yamabe.Manifolds.Bundle
 
 end
-end OAI
+end ExoticFourSphere

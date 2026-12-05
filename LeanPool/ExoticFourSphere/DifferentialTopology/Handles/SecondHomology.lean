@@ -8,16 +8,15 @@ module
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.AugmentedSingular.PuncturedEuclidean
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.DiskCriterion
 
-namespace OAI
+/-! Push-forward on reduced H₂. Integer coefficients. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Push-forward on reduced H₂. Integer coefficients. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 open AlgebraicTopology AlgebraicTopology.AugmentedComplex AlgebraicTopology.AugmentedSingular
 namespace DifferentialTopology.Handles
@@ -65,7 +64,8 @@ lemma inducedMapH₂_homotopicOn
  apply map_eq_of_homotopic (f := ⟨f, v⟩) (g := ⟨g, u⟩)
  exact ⟨{ toFun := fun z => a (z.1.val, z.2)
           continuous_toFun := w.continuousOn.comp_continuous
-             (f := fun z : timeParameter × X => (z.1.val, z.2)) (by fun_prop) (fun z => ⟨z.1.prop, trivial⟩)
+             (f := fun z : timeParameter × X => (z.1.val, z.2)) (by fun_prop) (fun z =>
+               ⟨z.1.prop, trivial⟩)
           map_zero_left := fun _ => w.initial trivial
           map_one_left := fun _ => w.final trivial }⟩
 
@@ -74,7 +74,8 @@ lemma inducedMapH₂_const (y : Y) :
  apply LinearMap.ext; intro x
  let : Subsingleton (reducedH₂ Unit) := vanishes_iff.mp Suspension.vanishes_unit
  exact (inducedMapH₂_comp (X := X) (continuous_const (y := ()))
-      (continuous_const (y := y)) x).symm.trans (by rw [LinearMap.zero_apply, Subsingleton.elim (inducedMapH₂ (fun _ => ()) x) 0, map_zero])
+      (continuous_const (y := y)) x).symm.trans (by rw [LinearMap.zero_apply,
+        Subsingleton.elim (inducedMapH₂ (fun _ => ()) x) 0, map_zero])
 
 abbrev twoSphere := unitEuclideanSphere 3
 
@@ -83,7 +84,8 @@ def puncturedSpaceEquiv : ContinuousMap.HomotopyEquiv (Punct (0 : euclidean 3)) 
  let T := Punct (0 : euclidean 3)
  have v : Continuous (fun x : T => radialDirection x.val) :=
    continuous_iff_continuousAt.mpr fun x =>
-    (SmoothAt.radialDirection_smoothAt (x.prop : x.val ≠ 0)).continuousAt.comp continuous_subtype_val.continuousAt
+    (SmoothAt.radialDirection_smoothAt (x.prop : x.val ≠ 0)).continuousAt.comp
+      continuous_subtype_val.continuousAt
  let r (z : timeParameter × T) := (1-z.1.val) + z.1.val * ‖z.2.val‖
  let g (z : timeParameter × T) : T :=
    ⟨r z • (radialDirection z.2.val).val,
@@ -110,10 +112,12 @@ def sphereHomologyEquiv : reducedH₂ twoSphere ≃ₗ[ℤ] ℤ := by
  let q := Suspension.puncturedHomeomorph
    (EuclideanSpace.equiv (Fin 3) ℝ).symm.toHomeomorph
    (show _ from map_zero ((EuclideanSpace.equiv (Fin 3) ℝ).symm))
- exact Classical.choice ((rankOneAt_iff_of_homotopyEquiv (q.toHomotopyEquiv.trans puncturedSpaceEquiv)).mp Suspension.concentrated_at_origin).rank_one
+ exact Classical.choice ((rankOneAt_iff_of_homotopyEquiv (q.toHomotopyEquiv.trans
+   puncturedSpaceEquiv)).mp Suspension.concentrated_at_origin).rank_one
 
 def sphereGenerator : reducedH₂ twoSphere := sphereHomologyEquiv.symm 1
-@[simp] lemma sphereHomologyEquiv_one : sphereHomologyEquiv sphereGenerator = 1 := sphereHomologyEquiv.apply_symm_apply 1
+@[simp] lemma sphereHomologyEquiv_one : sphereHomologyEquiv sphereGenerator = 1 :=
+  sphereHomologyEquiv.apply_symm_apply 1
 
 lemma sphereHomologyEquiv_all (x : reducedH₂ twoSphere) :
     sphereHomologyEquiv x • sphereGenerator = x :=
@@ -134,9 +138,11 @@ lemma sphereClass_degree (g : twoSphere → twoSphere) :
 
 lemma sphereClass_pre {c : twoSphere → twoSphere} {f : twoSphere → X} (u : Continuous f)
     (v : Continuous c) :
-   sphereClass (f ∘ c) = degree c • sphereClass f := (sphereClass_join v u).symm.trans (sphereClass_all _ _)
+   sphereClass (f ∘ c) = degree c • sphereClass f := (sphereClass_join v u).symm.trans
+     (sphereClass_all _ _)
 
-lemma degree_id : degree id = 1 := by rw [degree, sphereClass, inducedMapH₂_id, sphereHomologyEquiv_one]
+lemma degree_id : degree id = 1 := by rw [degree, sphereClass, inducedMapH₂_id,
+  sphereHomologyEquiv_one]
 
 lemma sphereClass_zero (x : X) : sphereClass
     (fun _ => x) = 0 := by rw [sphereClass, inducedMapH₂_const, LinearMap.zero_apply]
@@ -151,4 +157,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

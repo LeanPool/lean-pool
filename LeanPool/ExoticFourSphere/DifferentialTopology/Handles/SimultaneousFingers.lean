@@ -9,13 +9,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.AxisChords
 
 /-! Performing a finite family of prescribed finger moves simultaneously. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -37,8 +36,10 @@ lemma FingerDomain.exists_pairwise_disjoint_arcs (m : FingerDomain U V R B P T)
    obtain ⟨p, n, e, k⟩ := a.exists_disjoint_framed_arc m
           (L:=L)
           (s.isClosed_biUnion fun j h => (u j h).1.isCompact_arcImage.isClosed)
-          (countablyParametrized_biUnion s.countable fun j h => arcImage_parametrizedDimension (u j h).1.diffeoOn)
-          (by simp only[L, iUnion_sdiff]; exact s.biUnion fun j h => (u j h).1.finite_intersections_outside)
+          (countablyParametrized_biUnion s.countable fun j h => arcImage_parametrizedDimension
+            (u j h).1.diffeoOn)
+          (by simp only[L, iUnion_sdiff]; exact s.biUnion fun j h =>
+            (u j h).1.finite_intersections_outside)
    refine ⟨update g a p,?_,?_⟩
    · rintro j (rfl|b)
      · rw [update_self]; exact ⟨n, e⟩
@@ -87,4 +88,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

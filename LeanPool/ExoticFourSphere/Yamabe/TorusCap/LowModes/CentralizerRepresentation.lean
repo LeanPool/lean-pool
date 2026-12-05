@@ -10,9 +10,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusSmooth
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.AffineAction
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.ActionRestriction
 
-namespace OAI
+/-!
+# Low Modes: Centralizer Representation
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 namespace Yamabe.TorusCap.LowModeAnalysis
 open Yamabe.Manifolds Yamabe.Monopole Yamabe.Gauge LowModes
@@ -44,54 +47,59 @@ private theorem exists_fixed_rep {E : Type*} [NormedAddCommGroup E] [InnerProduc
 
 public theorem exists_XRep (t : TorusAngles) :
     ∃ ρ : SmoothRepresentation (CentralizerGroup t.roots) (axialSpace t),
-      ∀ (g : CentralizerGroup t.roots) (x : axialSpace t), (ρ.lin g x : GaugeAlgebra) = Lie.Ad GaugeGroup g.val (x : GaugeAlgebra) :=
+      ∀ (g : CentralizerGroup t.roots) (x : axialSpace t), (ρ.lin g x : GaugeAlgebra)
+        = Lie.Ad GaugeGroup g.val (x : GaugeAlgebra) :=
   exists_fixed_rep t (axialSpace t) (Lie.Ad GaugeGroup) fun _ => LowModes.mem_axialSpace_iff
 
 public theorem exists_ZRep (t : TorusAngles) :
     ∃ ρ : SmoothRepresentation (CentralizerGroup t.roots) (transverseSpace t),
-      ∀ (g : CentralizerGroup t.roots) (z : transverseSpace t), (ρ.lin g z : ComplexAdjoint) = ComplexAdjoint.gauge g.val z :=
-  exists_fixed_rep t (transverseSpace t) ComplexAdjoint.gauge fun _ => LowModes.mem_transverseSpace_iff
+      ∀ (g : CentralizerGroup t.roots) (z : transverseSpace t), (ρ.lin g z : ComplexAdjoint)
+        = ComplexAdjoint.gauge g.val z :=
+  exists_fixed_rep t (transverseSpace t) ComplexAdjoint.gauge fun _ =>
+    LowModes.mem_transverseSpace_iff
 
 public theorem exists_WRep (t : TorusAngles) :
     ∃ ρ : SmoothRepresentation (CentralizerGroup t.roots) (spinorSpace t),
-      ∀ (g : CentralizerGroup t.roots) (w : spinorSpace t), (ρ.lin g w : Spinor) = Spinor.gauge g.val w :=
+      ∀ (g : CentralizerGroup t.roots) (w : spinorSpace t), (ρ.lin g w : Spinor)
+        = Spinor.gauge g.val w :=
   exists_fixed_rep t (spinorSpace t) Spinor.gauge fun _ => LowModes.mem_spinorSpace_iff
 
 end Yamabe.TorusCap.LowModeAnalysis
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
-set_option autoImplicit false
 
 namespace Yamabe.TorusCap.LowModes
 open Yamabe.Manifolds Yamabe.Monopole Yamabe.Gauge
 
 public theorem exists_axialRepresentation (t : TorusAngles) :
     ∃ ρ : SmoothRepresentation (CentralizerGroup t.roots) (axialSpace t),
-      ∀ (g : CentralizerGroup t.roots) (x : axialSpace t), (ρ.lin g x : GaugeAlgebra) = Lie.Ad GaugeGroup g.val (x : GaugeAlgebra) :=
+      ∀ (g : CentralizerGroup t.roots) (x : axialSpace t), (ρ.lin g x : GaugeAlgebra)
+        = Lie.Ad GaugeGroup g.val (x : GaugeAlgebra) :=
   LowModeAnalysis.exists_XRep t
 
 public theorem exists_transverseRepresentation (t : TorusAngles) :
     ∃ ρ : SmoothRepresentation (CentralizerGroup t.roots) (transverseSpace t),
-      ∀ (g : CentralizerGroup t.roots) (z : transverseSpace t), (ρ.lin g z : ComplexAdjoint) = ComplexAdjoint.gauge g.val z :=
+      ∀ (g : CentralizerGroup t.roots) (z : transverseSpace t), (ρ.lin g z : ComplexAdjoint)
+        = ComplexAdjoint.gauge g.val z :=
   LowModeAnalysis.exists_ZRep t
 
 public theorem exists_spinorRepresentation (t : TorusAngles) :
     ∃ ρ : SmoothRepresentation (CentralizerGroup t.roots) (spinorSpace t),
-      ∀ (g : CentralizerGroup t.roots) (w : spinorSpace t), (ρ.lin g w : Spinor) = Spinor.gauge g.val w :=
+      ∀ (g : CentralizerGroup t.roots) (w : spinorSpace t), (ρ.lin g w : Spinor)
+        = Spinor.gauge g.val w :=
   LowModeAnalysis.exists_WRep t
 
 end Yamabe.TorusCap.LowModes
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Centralizer representations on soft spaces. -/
 
-set_option autoImplicit false
 
 public noncomputable section
 
@@ -102,7 +110,8 @@ def axialRepresentation (t : TorusAngles) : SmoothRepresentation (CentralizerGro
     (axialSpace t) :=
   (exists_axialRepresentation t).choose
 
-theorem axialRepresentation_coe (t : TorusAngles) (g : CentralizerGroup t.roots) (x : axialSpace t) :
+theorem axialRepresentation_coe (t : TorusAngles) (g : CentralizerGroup t.roots) (x
+  : axialSpace t) :
     ((axialRepresentation t).lin g x : GaugeAlgebra) = Lie.Ad GaugeGroup g.val (x : GaugeAlgebra) :=
   (exists_axialRepresentation t).choose_spec g x
 
@@ -128,4 +137,4 @@ end Yamabe.TorusCap.LowModes
 
 end
 
-end OAI
+end ExoticFourSphere

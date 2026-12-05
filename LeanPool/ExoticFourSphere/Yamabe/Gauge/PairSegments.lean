@@ -8,7 +8,14 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.Conjugation
 import LeanPool.ExoticFourSphere.Yamabe.Fredholm.ColumnStabilization
 
-namespace OAI
+/-! ### Segments of good pairs
+
+The additive structure on pairs (and topology) is inherited from
+the product of operator spaces. `P.seg Q t` and `segmentAt P Q t` are
+interchangeable on the unit interval.
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -29,13 +36,6 @@ variable {G X Y : Type*}
     {os : ∀ i, (Ps i).Orientation} {o : P.Orientation}
 
 namespace OperatorPair
-
-/-! ### Segments of good pairs
-
-The additive structure on pairs (and topology) is inherited from
-the product of operator spaces. `P.seg Q t` and `segmentAt P Q t` are
-interchangeable on the unit interval.
--/
 
 theorem mixI_eq (P Q : OperatorPair G X Y) (t : I) : segmentAt P Q t = P.segment Q t := rfl
 
@@ -63,12 +63,14 @@ theorem augment_segment (P Q : OperatorPair G X Y) (B C : X →L[ℝ] G) (t : I)
     (P.segment Q t).augment (segmentAt B C t) = segmentAt (P.augment B) (Q.augment C) t := by
   ext <;> rfl
 
-theorem Admissible.seg (hB : P.Admissible B) (hC : Q.Admissible C) (k : IsCompactOperator (P.L - Q.L))
+theorem Admissible.seg (hB : P.Admissible B) (hC : Q.Admissible C) (k
+  : IsCompactOperator (P.L - Q.L))
     (t : I) : (P.segment Q t).Admissible (segmentAt B C t) := by
   have hk : IsCompactOperator (Q.L - P.L) := by rw [← neg_sub]; exact k.neg
   exact (hB.mix (hC.of_compact hk) t).of_compact (segment_gauge k t)
 
-@[simp] theorem segmentTransport_self (P : OperatorPair G X Y) (o : P.Orientation) : P.segmentTransport P o = o := by
+@[simp] theorem segmentTransport_self (P : OperatorPair G X Y) (o : P.Orientation)
+  : P.segmentTransport P o = o := by
   rw [segmentTransport, dite_eq_left rfl]
   rfl
 
@@ -100,7 +102,8 @@ theorem eventually_isFredholm_segment (h : ∀ t : I, (P.segment Q t).IsFredholm
     ∀ᶠ p in 𝓝 (P, Q),
       IsCompactOperator (p.1.D.comp p.1.L) → IsCompactOperator (p.2.D.comp p.2.L) →
       IsCompactOperator (p.1.L - p.2.L : G →L[ℝ] X) → ∀ t : I, (p.1.segment p.2 t).IsFredholm := by
-  have hc : Continuous (fun p : (OperatorPair G X Y × OperatorPair G X Y) × I => p.1.1.segment p.1.2 p.2) :=
+  have hc : Continuous (fun p : (OperatorPair G X Y × OperatorPair G X Y) × I =>
+    p.1.1.segment p.1.2 p.2) :=
     continuous_segment continuous_fst.fst continuous_fst.snd
       (continuous_subtype_val.comp continuous_snd)
   exact (tube (x := (P, Q)) hc h).mono fun _ hp ha hb k t =>
@@ -109,7 +112,8 @@ theorem eventually_isFredholm_segment (h : ∀ t : I, (P.segment Q t).IsFredholm
 /-- Any two nearby good pairs of common gauge have good segment. -/
 theorem IsFredholm.eventually_isFredholm_segment (hp : P.IsFredholm) :
     ∀ᶠ p in 𝓝 (P, P),
-      p.1.IsFredholm → p.2.IsFredholm → p.1.L = p.2.L → ∀ t : I, (p.1.segment p.2 t).IsFredholm := by
+      p.1.IsFredholm → p.2.IsFredholm → p.1.L = p.2.L → ∀ t : I, (p.1.segment p.2 t).IsFredholm
+        := by
   have h (t : I) : (P.segment P t).IsFredholm := by simpa
   exact (OperatorPair.eventually_isFredholm_segment h).mono fun p h ha hb e =>
     h ha.compact hb.compact (by rw [e, sub_self]; exact isCompactOperator_zero)
@@ -126,7 +130,8 @@ theorem IsFredholm.eventually_isFredholm_triangle (hp : P.IsFredholm) :
       IsCompactOperator (a.L - b.L : G →L[ℝ] X) →
       IsCompactOperator (b.L - c.L : G →L[ℝ] X) →
       ∀ t u : I, (a.segment (b.segment c t) u).IsFredholm := by
-  have hc : Continuous (fun p : (OperatorPair G X Y × OperatorPair G X Y × OperatorPair G X Y) × (I × I) =>
+  have hc : Continuous (fun p : (OperatorPair G X Y × OperatorPair G X Y × OperatorPair G X Y) ×
+    (I × I) =>
       p.1.1.segment (p.1.2.1.segment p.1.2.2 p.2.1) p.2.2) :=
     continuous_segment continuous_fst.fst
       (continuous_segment continuous_fst.snd.fst continuous_fst.snd.snd
@@ -156,7 +161,8 @@ theorem IsFredholm.segmentTransport_eq (hp : P.IsFredholm) (Q : OperatorPair G X
 
 theorem segmentTransport_symm (h : ∀ t : I, (P.segment Q t).IsFredholm) :
     Q.segmentTransport P = (P.segmentTransport Q).symm := by
-  rw [(isFredholm_segment_start h).segmentTransport_eq, (isFredholm_segment_end h).segmentTransport_eq]
+  rw [(isFredholm_segment_start h).segmentTransport_eq, (isFredholm_segment_end
+    h).segmentTransport_eq]
   exact coherent.segmentTransport_symm h
 
 /-- Cocycle law on a triangle of good pairs. -/
@@ -170,7 +176,8 @@ theorem segmentTransport_triangle {R : OperatorPair G X Y}
   exact coherent.segmentTransport_triangle P Q R h o
 
 theorem AgreeModuloCompact.segmentTransport_trans {R : OperatorPair G X Y}
-    (h : P.AgreeModuloCompact Q) (k : Q.AgreeModuloCompact R) (hp : P.IsFredholm) (o : P.Orientation) :
+    (h : P.AgreeModuloCompact Q) (k : Q.AgreeModuloCompact R) (hp : P.IsFredholm) (o
+      : P.Orientation) :
     Q.segmentTransport R (P.segmentTransport Q o) = P.segmentTransport R o :=
   segmentTransport_triangle (fun t u => (h.trans (k.seg t)).isFredholm_segment hp u) o
 
@@ -188,7 +195,8 @@ theorem PairOrientationLimit.segmentTransport (ho : PairOrientationLimit l Ps os
     (hq : Tendsto Qs l (𝓝 Q))
     (h : ∀ t : I, (P.segment Q t).IsFredholm)
     (hs : ∀ᶠ i in l, ∀ t : I, ((Ps i).segment (Qs i) t).IsFredholm) :
-    PairOrientationLimit l Qs (fun i => (Ps i).segmentTransport (Qs i) (os i)) Q (P.segmentTransport Q o) := by
+    PairOrientationLimit l Qs (fun i => (Ps i).segmentTransport (Qs i) (os i)) Q
+      (P.segmentTransport Q o) := by
   rw [ho.isFredholm_operator.segmentTransport_eq]
   refine (coherent.lim_segmentTransport ho hq h hs).congr ?_
   filter_upwards [ho.eventually_isFredholm] with i hi
@@ -197,7 +205,8 @@ theorem PairOrientationLimit.segmentTransport (ho : PairOrientationLimit l Ps os
 theorem PairOrientationLimit.segmentTransport_near (ho : PairOrientationLimit l Ps os P o)
     (hq : Tendsto Qs l (𝓝 Q))
     (h : P.AgreeModuloCompact Q) (hs : ∀ᶠ i in l, (Ps i).AgreeModuloCompact (Qs i)) :
-    PairOrientationLimit l Qs (fun i => (Ps i).segmentTransport (Qs i) (os i)) Q (P.segmentTransport Q o) :=
+    PairOrientationLimit l Qs (fun i => (Ps i).segmentTransport (Qs i) (os i)) Q
+      (P.segmentTransport Q o) :=
   ho.segmentTransport hq (fun t => h.isFredholm_segment ho.isFredholm_operator t)
     ((hs.and ho.eventually_isFredholm).mono fun _ k t => k.1.isFredholm_segment k.2 t)
 
@@ -253,14 +262,16 @@ variable {G' X' Y' : Type*}
 /-- Naturality under change of coordinates. -/
 theorem Iso.isoTransport_segmentTransport (hp : P.Iso P' x y g) (hq : Q.Iso Q' x y g)
     (h : ∀ t : I, (P.segment Q t).IsFredholm) (o : P.Orientation) :
-    Q.isoTransport Q' x y g (P.segmentTransport Q o) = P'.segmentTransport Q' (P.isoTransport P' x y g o) := by
+    Q.isoTransport Q' x y g (P.segmentTransport Q o) = P'.segmentTransport Q' (P.isoTransport P'
+      x y g o) := by
   have e := coherent.segmentTransport_map coherent (f := segmentAt P Q) (g := segmentAt P' Q')
     (by simp) (by simp) h
     (fun t => (segmentAt P Q t).isoTransport (segmentAt P' Q' t) x y g)
     (fun s hs t => PairOrientationLimit.imap (hs t) (hp.seg hq t) (.of_forall fun u => hp.seg hq u)
       tendsto_const_nhds tendsto_const_nhds tendsto_const_nhds)
   rw [mixI_zero, mixI_zero, mixI_one, mixI_one] at e
-  rw [(isFredholm_segment_start h).segmentTransport_eq, (hp.fredholm (isFredholm_segment_start h)).segmentTransport_eq]
+  rw [(isFredholm_segment_start h).segmentTransport_eq, (hp.fredholm (isFredholm_segment_start
+    h)).segmentTransport_eq]
   exact (e o).symm
 
 end OperatorPair
@@ -270,4 +281,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

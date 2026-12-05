@@ -8,20 +8,19 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Thickenings
 public import LeanPool.ExoticFourSphere.DifferentialTopology.LinearGroupComponents
 
-namespace OAI
+/-! Algebra of pointwise frames. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Algebra of pointwise frames. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
-lemma _root_.OAI.DifferentialTopology.clm_comp
+lemma _root_.ExoticFourSphere.DifferentialTopology.clm_comp
     {E F G : Type} [NormedAddCommGroup E][NormedSpace ℝ E][NormedAddCommGroup F][NormedSpace ℝ F]
     [NormedAddCommGroup G][NormedSpace ℝ G]
     {S:Type*}{m:Filter S}{p:S→F→L[ℝ] G}{q:S→E→L[ℝ] F}
@@ -31,7 +30,8 @@ lemma _root_.OAI.DifferentialTopology.clm_comp
     (t.prodMk_nhds u)
 
 variable {X Y Z E F H : Type}
- [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y] [TopologicalSpace Z] [SmoothRetract Z]
+ [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y] [TopologicalSpace
+   Z] [SmoothRetract Z]
  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
  [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensional ℝ H]
@@ -50,13 +50,15 @@ omit [FiniteDimensional ℝ E]
 
 lemma before (v:Ambient X): L
     (tangentProjection x v)=L v:=by rw[←a.tangentProjection_eq,a.leftInverse]
-lemma after (v : E) : tangentProjection x (A v) = A v := by rw[←a.tangentProjection_eq, a.leftInverse]
+lemma after (v : E) : tangentProjection x (A v) = A v := by rw[←a.tangentProjection_eq,
+  a.leftInverse]
 
 lemma same : localDim x = finrank ℝ E := by
  have e:E≃ₗ[ℝ] tangentSpace x :=
    .ofBijective (A.codRestrict _ (fun _ => tangentSpace_eq.mpr (a.after _))).toLinearMap
     ⟨fun _ _ e => LeftInverse.injective a.leftInverse (congrArg Subtype.val e),
-      fun w => ⟨L w.val, Subtype.ext ((a.tangentProjection_eq w.val).trans (tangentSpace_eq.mp w.prop))⟩⟩
+      fun w => ⟨L w.val, Subtype.ext ((a.tangentProjection_eq w.val).trans (tangentSpace_eq.mp
+        w.prop))⟩⟩
  exact e.finrank_eq.symm
 
 variable {B:F→L[ℝ] Ambient X}{M:Ambient X→L[ℝ] F}
@@ -69,7 +71,8 @@ lemma transverse_inv (b : TangentFrame x B M) (v : F) : M
     (A (L (B v))) = v := by rw[a.tangentProjection_eq, b.after, b.leftInverse]
 
 lemma link (b:TangentFrame x B M) : (L ∘L B).IsInvertible:=
- make_iso ⟨LeftInverse.injective (f := fun v => L (B v)) (g := fun u => M (A u)) (a.transverse_inv b),
+ make_iso ⟨LeftInverse.injective (f := fun v => L (B v)) (g := fun u =>
+   M (A u)) (a.transverse_inv b),
    RightInverse.surjective (g := fun u => M (A u)) (b.transverse_inv a)⟩
 
 lemma link_inv (b:TangentFrame x B M) : (L ∘L B).inverse=M ∘L A:=
@@ -81,7 +84,8 @@ lemma sep {B:F→L[ℝ] Ambient Y}{M:Ambient Y→L[ℝ] F}
    (b : TangentFrame y B M) :
     TangentFrame (x, y) (A.prodMap B) (L.prodMap M) :=
  ⟨fun _ => Prod.ext (a.leftInverse _) (b.leftInverse _),
-   fun _ => by rw[tangentProjection_mk]; exact Prod.ext (a.tangentProjection_eq _) (b.tangentProjection_eq _)⟩
+   fun _ => by rw[tangentProjection_mk]; exact Prod.ext (a.tangentProjection_eq _)
+     (b.tangentProjection_eq _)⟩
 
 lemma rebase {P:F→L[ℝ] E}(p:P.IsInvertible) :
     TangentFrame x (A ∘L P) (P.inverse ∘L L):=
@@ -94,10 +98,12 @@ lemma forward {f : X → Y} (m : LocalDiffeoAt f x) :
     TangentFrame (f x) (differential f x ∘L A) (L ∘L inverseDifferential f x):=by
  obtain ⟨g, d⟩ := m.inverseGerms
  rw[d.inverseDifferential_eq]
- exact ⟨fun v => by show L (differential g _ (differential f _ (A v))) = _; rw[d.differential_comp_eq, a.before, a.leftInverse],
+ exact ⟨fun v => by show L (differential g _ (differential f _ (A v)))
+   = _; rw[d.differential_comp_eq, a.before, a.leftInverse],
   fun v => by
     show differential f x (A (L (differential g _ v))) = tangentProjection (f x) v
-    rw[a.tangentProjection_eq, m.smoothAt.differential_project,←d.inverseDifferential_eq, m.inv_right]⟩
+    rw[a.tangentProjection_eq, m.smoothAt.differential_project,←d.inverseDifferential_eq,
+      m.inv_right]⟩
 end TangentFrame
 
 lemma tangentFrame_id (x:E): TangentFrame x (1:E→L[ℝ] E) 1:=
@@ -191,7 +197,8 @@ lemma TangentFrame.glue {B:E→L[ℝ]Ambient X}{M:Ambient X→L[ℝ] E}
     {A:E→L[ℝ]Ambient X}{L:Ambient X→L[ℝ] E}
     (a : TangentFrame x A L) (_ : TangentFrame x B M) (p : LocalDiffeoAt f x) :
    (M ∘L inverseDifferential f x) ∘L differential f x ∘L A=M ∘L A:=
- ContinuousLinearMap.ext fun v => show M (inverseDifferential f x (differential f x (A v))) = M (A v) from by
+ ContinuousLinearMap.ext fun v => show M (inverseDifferential f x (differential f x (A v)))
+   = M (A v) from by
     rw[p.inv_left, a.after]
 
 lemma orientationSign_eq {A:E→L[ℝ]Ambient X}{L:Ambient X→L[ℝ] E} (m:LocalDiffeoAt f x)
@@ -204,14 +211,16 @@ lemma orientationSign_eq {A:E→L[ℝ]Ambient X}{L:Ambient X→L[ℝ] E} (m:Loca
 lemma orientationSign_join (a : LocalDiffeoAt f x) (r : LocalDiffeoAt g (f x)) :
     orientationSign b d (g ∘ f) x = orientationSign b c f x*orientationSign c d g (f x) := by
  obtain ⟨A, L, t⟩ := b.exists_frame x
- rw[orientationSign_eq _ _ (a.join r) t, orientationSign_eq _ _ a t, orientationSign_eq _ _ r (t.forward a),
+ rw[orientationSign_eq _ _ (a.join r) t, orientationSign_eq _ _ a t,
+   orientationSign_eq _ _ r (t.forward a),
     differential_comp a.smoothAt r.smoothAt, comp_apply,
     mul_assoc (b.frameSign ..),←mul_assoc (c.frameSign ..), Int.units_mul_self, one_mul]
  rfl
 
 @[simp] lemma orientationSign_id (x : X) : orientationSign b b id x = 1 := by
  obtain ⟨A, L, t⟩ := b.exists_frame x
- rw[orientationSign_eq _ _ (LocalDiffeoAt.id _) t,show differential id x ∘L A=A from ContinuousLinearMap.ext t.after]
+ rw[orientationSign_eq _ _ (LocalDiffeoAt.id _) t,show differential id x ∘L A=A from
+   ContinuousLinearMap.ext t.after]
  exact Int.units_mul_self _
 
 lemma orientationSign_flat {f : E → E} {x : E} (m : LocalDiffeoAt f x) :
@@ -227,7 +236,8 @@ lemma orientationSign_read {f : E → Y} {x : E} (m : LocalDiffeoAt f x) : orien
  rw[detSign_one, one_mul]; rfl
 
 lemma orientationSign_congrNear {g:X→Y}(e:f =ᶠ[𝓝 x] g):
-    orientationSign b c f x = orientationSign b c g x := by unfold orientationSign; rw[e.eq_of_nhds, differential_congrNear e]
+    orientationSign b c f x = orientationSign b c g x := by unfold orientationSign;
+      rw[e.eq_of_nhds, differential_congrNear e]
 
 lemma orientationSign_tendsto {S : Type*} {m : Filter S}
     {u : S → X} {j : S → X → Y}
@@ -247,7 +257,8 @@ lemma orientationSign_tendsto {S : Type*} {m : Filter S}
 
 lemma LocalDiffeoAt.orientationSign_near
     (a:LocalDiffeoAt f x):∀ᶠy in 𝓝 x,orientationSign b c f y=orientationSign b c f x:=
- orientationSign_tendsto b c (j := fun _ => f) a a.near tendsto_id a.smoothAt.continuousAt a.smoothAt.differential_smooth.continuousAt
+ orientationSign_tendsto b c (j := fun _ => f) a a.near tendsto_id a.smoothAt.continuousAt
+   a.smoothAt.differential_smooth.continuousAt
 
 lemma orientationSign_constant_on {K : Set X} (k : IsPreconnected K) (a :∀ x ∈ K, LocalDiffeoAt f x)
     {x y : X} (u : x ∈ K) (v : y ∈ K) : orientationSign b c f x = orientationSign b c f y :=
@@ -259,10 +270,12 @@ lemma orientationSign_constant_on {K : Set X} (k : IsPreconnected K) (a :∀ x �
 variable {j : Z×X → Y}
 
 lemma orientationSign_track {p : Z×X} (a : LocalDiffeoAt (track j) p) :
-    ∀ᶠq in 𝓝 p,orientationSign b c (fun x=>j (q.1,x)) q.2=orientationSign b c (fun x=>j (p.1,x)) p.2:=
+    ∀ᶠq in 𝓝 p,orientationSign b c (fun x=>j (q.1,x)) q.2=orientationSign b c (fun x=>j (p.1,x))
+      p.2:=
  have t := track_smoothAt.mp a.smoothAt
  orientationSign_tendsto b c (j := fun (q : Z×X) x => j (q.1, x)) a.of_track
-     (a.near.mono fun _ r => r.of_track) continuousAt_snd t.continuousAt t.d_right_smoothAt.continuousAt
+     (a.near.mono fun _ r => r.of_track) continuousAt_snd t.continuousAt
+       t.d_right_smoothAt.continuousAt
 end
 
 end DifferentialTopology
@@ -271,10 +284,10 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere
 
 namespace Filter.Tendsto
 
-export OAI.DifferentialTopology (clm_comp)
+export ExoticFourSphere.DifferentialTopology (clm_comp)
 
 end Filter.Tendsto

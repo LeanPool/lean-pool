@@ -12,11 +12,11 @@ import Mathlib.Tactic.Linarith
 public import Mathlib.Analysis.Calculus.LineDeriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
-namespace OAI
-
 /-!
 Patching observations for lifts to a fixed Banach space with bounded evaluation.
 -/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Sobolev.Atlas
@@ -70,7 +70,8 @@ theorem patch
     obtain ⟨u, huv, hu, hxu⟩ := mem_nhds_iff.mp hv
     let U := (c '' (K \ u))ᶜ
     have hU : U ∈ 𝓝 (c x) := by
-      apply ((hK.diff hu).image_of_continuousOn (hc.mono sdiff_subset)).isClosed.isOpen_compl.mem_nhds
+      apply ((hK.diff hu).image_of_continuousOn (hc.mono
+        sdiff_subset)).isClosed.isOpen_compl.mem_nhds
       rintro ⟨y, ⟨hy, hyu⟩, eq⟩
       exact hyu ((hi hy hx eq).symm ▸ hxu)
     obtain ⟨φ, L, h1, h0, he⟩ := cut _ _ hU
@@ -135,7 +136,7 @@ theorem diff_lift [NormedAddCommGroup P] [NormedSpace ℝ P]
     (ev : X → M →L[ℝ] E) {F : P → X → E}
     (hl : ∀ (r : ℝ) p x, F (r • p) x = r • F p x)
     {g : P → M} (hg : DifferentiableAt ℝ g 0) {x : X}
-    (h : ∀ᶠ z in 𝓝 ((0 : P),x), ev z.2 (g z.1) = F z.1 z.2) :
+    (h : ∀ᶠ z in 𝓝 ((0 : P), x), ev z.2 (g z.1) = F z.1 z.2) :
     ∀ᶠ y in 𝓝 x, ∀ p, ev y (fderiv ℝ g 0 p) = F p y := by
   rw [nhds_prod_eq] at h
   obtain ⟨s, hs, t, ht, H⟩ := mem_prod_iff.mp h
@@ -156,7 +157,7 @@ lemma highReg {m : ℕ} [HighOrder m] (h : Fintype.card ι ≤ 4) :
   linarith
 
 @[expose] noncomputable def mev {s : ℝ}
-    (hs : (Fintype.card ι:ℝ) / 2 < s) (x : UnitAddTorus ι) :
+    (hs : (Fintype.card ι : ℝ) / 2 < s) (x : UnitAddTorus ι) :
     Modes ι E s →L[ℝ] E where
   toFun u := u.eval x
   map_add' u v := congrFun (Modes.eval_add hs u v) x
@@ -170,4 +171,4 @@ end Yamabe.Sobolev.Atlas
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,18 +7,19 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorAct
 public import LeanPool.ExoticFourSphere.Yamabe.MomentMap.Representation
 
-namespace OAI
-
 /-!
 The coefficient representation of the moment map identifies the gauge action and symplectic
 pairing in weight coordinates.
 -/
 
+namespace ExoticFourSphere
+
 public noncomputable section
 namespace Yamabe.Monopole.Spinor
 
 open Yamabe
-open Yamabe.MomentMap (CoefficientSpace pairing normSq J generator direction diagonalCoefficient raise lower circle
+open Yamabe.MomentMap (CoefficientSpace pairing normSq J generator direction diagonalCoefficient
+  raise lower circle
   doublet triplet)
 open scoped ComplexConjugate
 
@@ -32,16 +33,19 @@ def toMomentCoordinates : Spinor ≃L[ℂ] CoefficientSpace := by
     map_smul' := fun c v => funext (smul_apply c v)
   }
 
-@[simp] theorem toMomentCoordinates_apply (v : Spinor) (i : Weight) : toMomentCoordinates v i = v i := by rfl
+@[simp] theorem toMomentCoordinates_apply (v : Spinor) (i : Weight) : toMomentCoordinates v i
+  = v i := by rfl
 
-@[simp] theorem toMomentCoordinates_symm_apply (w : CoefficientSpace) (i : Weight) : toMomentCoordinates.symm w i = w i :=
+@[simp] theorem toMomentCoordinates_symm_apply (w : CoefficientSpace) (i : Weight)
+  : toMomentCoordinates.symm w i = w i :=
   mk_apply w i
 
 @[simp] theorem pairing_toMomentCoordinates (v w : Spinor) :
     pairing (toMomentCoordinates v) (toMomentCoordinates w) = inner ℂ v w := by
   simp [pairing, inner_eq]
 
-@[simp] theorem normSq_toMomentCoordinates (v : Spinor) : normSq (toMomentCoordinates v) = ‖v‖^2 := by
+@[simp] theorem normSq_toMomentCoordinates (v : Spinor) : normSq (toMomentCoordinates v) = ‖v‖^2
+  := by
   simp [normSq, norm_sq_eq, Complex.normSq_eq_norm_sq]
 
 theorem toMomentCoordinates_j (v : Spinor) : toMomentCoordinates (j v) = J
@@ -60,11 +64,13 @@ private theorem coords (r : Fin 3) (i : Axis) :
     -conj (upper r (GaugeAlgebra.basis i)) = Complex.I * lower (generator i) r := by
   rcases i with ⟨k,h⟩ | ⟨⟩
   · fin_cases h <;> by_cases e : r = k <;>
-      simp [cart, upper, diagonalCoefficient, raise, lower, generator, direction, e, eq_comm (a := k) (b := r)]
+      simp [cart, upper, diagonalCoefficient, raise, lower, generator, direction, e, eq_comm (a
+        := k) (b := r)]
   · simp [cart, upper, diagonalCoefficient, raise, lower, generator, direction]
 
 private theorem doublet_coordinates (r : Fin 3) (i : Axis) (u : Fin 2 → ℂ) (a : Fin 2) :
-    ∑ b, doubleMat r (GaugeAlgebra.basis i) a b * u b = Complex.I * doublet (generator i) r u a := by
+    ∑ b, doubleMat r (GaugeAlgebra.basis i) a b * u b = Complex.I * doublet (generator i) r u a
+      := by
   obtain ⟨hc, hu, hl⟩ := coords r i
   unfold doubleMat
   rw [hc, hl, hu]
@@ -84,20 +90,25 @@ private theorem charge_coordinates (i : Axis) (d : Fin 2) :
   · fin_cases d <;> simp [charge, circle, generator, direction, MomentMap.sign]
 
 theorem toMomentCoordinates_act_basis (i : Axis) (v : Spinor) :
-    toMomentCoordinates (act (GaugeAlgebra.basis i) v) = Complex.I • MomentMap.act (generator i) (toMomentCoordinates v) := by
+    toMomentCoordinates (act (GaugeAlgebra.basis i) v) = Complex.I • MomentMap.act (generator i)
+      (toMomentCoordinates v) := by
   funext w
   rcases w with ⟨a,b,c⟩ | ⟨a,b,d⟩
-  · simp only [toMomentCoordinates_apply, act_inl, Pi.smul_apply, smul_eq_mul, MomentMap.act, mul_add]
+  · simp only [toMomentCoordinates_apply, act_inl, Pi.smul_apply, smul_eq_mul, MomentMap.act,
+    mul_add]
     rw [← doublet_coordinates, ← doublet_coordinates, ← doublet_coordinates]
-  · simp only [toMomentCoordinates_apply, act_inr, Pi.smul_apply, smul_eq_mul, MomentMap.act, mul_add]
+  · simp only [toMomentCoordinates_apply, act_inr, Pi.smul_apply, smul_eq_mul, MomentMap.act,
+    mul_add]
     rw [← doublet_coordinates, ← triplet_coordinates, charge_coordinates, mul_assoc]
 
 theorem toMomentCoordinates_herm_basis (i : Axis) (v : Spinor) :
-    toMomentCoordinates (herm (GaugeAlgebra.basis i) v) = MomentMap.act (generator i) (toMomentCoordinates v) := by
-  rw [herm_def, map_smul, toMomentCoordinates_act_basis, smul_smul, neg_mul, Complex.I_mul_I, neg_neg, one_smul]
+    toMomentCoordinates (herm (GaugeAlgebra.basis i) v) = MomentMap.act (generator i)
+      (toMomentCoordinates v) := by
+  rw [herm_def, map_smul, toMomentCoordinates_act_basis, smul_smul, neg_mul, Complex.I_mul_I,
+    neg_neg, one_smul]
 
 end Yamabe.Monopole.Spinor
 
 end
 
-end OAI
+end ExoticFourSphere

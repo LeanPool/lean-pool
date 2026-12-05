@@ -10,12 +10,11 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.VariableCyl
 
 /-! A symmetric cylinder of variable height over a compact space. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -29,7 +28,8 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 lemma exists_variableCylinder
     (b : RadialBody K i r) (c : Continuous (r ∘ i)) :
     ∃ (W : CompactHausdorff) (l n : P → W),
-      GluedEmbeddings (K.domRestrict id) (K.domRestrict id) l n ∧ CompactRadialBody (range l ∪ range n) ∧
+      GluedEmbeddings (K.domRestrict id) (K.domRestrict id) l n ∧
+        CompactRadialBody (range l ∪ range n) ∧
       ∃ f h, VariableCylinder l n f h := by
   let s p := 1-r (i p)
   have d : Continuous s := continuous_const.sub c
@@ -57,8 +57,10 @@ lemma exists_variableCylinder
     apply Subtype.ext
     simp [l, n, Set.domRestrict, s, (b.boundary_iff u.val).mp u.prop]
   refine ⟨compactHausdorff X, l, n, h,?_,?_⟩
-  · apply RadialBody.transport_radialBody ((ContinuousInjection.subtype X).join (b.continuousInjection.prod (ContinuousInjection.identity ℝ)))
-      (h.leftInjection.isClosedEmbedding.isClosed_range.union h.rightInjection.isClosedEmbedding.isClosed_range)
+  · apply RadialBody.transport_radialBody ((ContinuousInjection.subtype X).join
+    (b.continuousInjection.prod (ContinuousInjection.identity ℝ)))
+      (h.leftInjection.isClosedEmbedding.isClosed_range.union
+        h.rightInjection.isClosedEmbedding.isClosed_range)
       (s := fun z => r z.1 + |z.2|)
     · intro ⟨v, t⟩
       rw [add_comm,← le_sub_iff_add_le]
@@ -73,7 +75,7 @@ lemma exists_variableCylinder
       rintro y
       constructor
       · rintro (⟨p, rfl⟩|⟨p, rfl⟩) <;> dsimp [l, n] <;>
-          simp [abs_of_nonneg (q p)] <;> unfold s <;> ring
+          simp only [abs_neg, abs_of_nonneg (q p)] <;> unfold s <;> ring
       rcases y with ⟨⟨p, t⟩, _⟩
       change r (i p) + |t| = 1 → _
       rcases le_total t 0 with w|w
@@ -134,7 +136,8 @@ lemma radialBody_ambientMap (b : RadialBody K i r) (c : Continuous (r ∘ i))
       obtain ⟨d, f⟩ := show l a ∈ range m from (show a ∈ l ⁻¹' range m from by rw [kl]; exact w)
       exact ⟨⟨d, (h' f.symm).2⟩, s.injective ((q _).trans f)⟩
     obtain ⟨e, he⟩ := CompactRadialBody.cast (p := p) (q := fun z : K => z.val)
-      (by rw [pp]; exact b.compactRadialBody) (by rw [Subtype.range_coe_subtype]; exact b.compactRadialBody)
+      (by rw [pp]; exact b.compactRadialBody) (by rw [Subtype.range_coe_subtype]; exact
+        b.compactRadialBody)
       (s.isClosedEmbedding.isEmbedding.continuous_iff.mpr (by
         rw [show l ∘ p = g from funext q]
         exact t.continuous.comp continuous_subtype_val))
@@ -155,7 +158,10 @@ lemma radialBody_ambientMap (b : RadialBody K i r) (c : Continuous (r ∘ i))
       rw [← e.injective (he u _ k)]
       exact ⟨⟨u, (h' k).1⟩, rfl, rfl⟩
     rintro ⟨z, rfl, rfl⟩
-    obtain ⟨u, h⟩ := (show l z.val ∈ range m from (show z.val ∈ l ⁻¹' range m from by rw [kl]; exact z.prop))
+    have hm : z.val ∈ l ⁻¹' range m := by
+      rw [kl]
+      exact z.prop
+    obtain ⟨u, h⟩ := (show l z.val ∈ range m from hm)
     change l z.val = (m ∘ e) (z.val)
     rw [comp_apply, he z.val u h.symm, h]
   have d : CompactRadialBody (range l ∪ range (m ∘ e)) := by simpa [range_comp] using v
@@ -173,4 +179,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

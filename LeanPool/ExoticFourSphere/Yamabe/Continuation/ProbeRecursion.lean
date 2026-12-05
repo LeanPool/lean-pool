@@ -8,11 +8,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Continuation.ProbeRepresentation
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.PrescriptionPullbackDef
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.NonlinearMaps
 
-namespace OAI
-
 /-!
 # Resolvent probe grammar
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -80,7 +80,8 @@ theorem eps_pos (s : IteratedProbe P) : 0 < s.scale := by
 theorem mem_deps (s : IteratedProbe P) : s ∈ s.dependencies := by
   classical cases s <;> simp [dependencies]
 
-theorem tail_mem_deps {s t : IteratedProbe P} (h : t ∈ s.dependencies) : t.tail ∈ s.dependencies := by
+theorem tail_mem_deps {s t : IteratedProbe P} (h : t ∈ s.dependencies) : t.tail ∈ s.dependencies
+  := by
   classical
   induction s with
   | start =>
@@ -100,12 +101,14 @@ theorem rhs_good (s : IteratedProbe P) :
   | start _ f =>
     rw [rhs]
     refine ⟨fun x hx g v => f.regular_source.eqv x hx g v.1, fun x hx => ?_⟩
-    exact (f.regular_source.smooth x hx).comp (Bundle.smoothFiberMapWithin_fst (P := B.push inRep) (Q := B.push uRep))
+    exact (f.regular_source.smooth x hx).comp (Bundle.smoothFiberMapWithin_fst (P :=
+      B.push inRep) (Q := B.push uRep))
   | more _ a _ =>
     rw [rhs]
     refine ⟨fun x _ g v => ?_, fun x _ => ?_⟩
     · exact (map_smul (uRep (SpinGaugeGroup.gauge g)) (a.val x) v.2).symm
-    · exact (Bundle.smoothFiberMapWithin_snd (P := B.push inRep) (Q := B.push uRep)).smul_left (a.property x)
+    · exact (Bundle.smoothFiberMapWithin_snd (P := B.push inRep) (Q :=
+      B.push uRep)).smul_left (a.property x)
 
 end IteratedProbe
 end Yamabe.Continuation.ResolventProbe
@@ -114,4 +117,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

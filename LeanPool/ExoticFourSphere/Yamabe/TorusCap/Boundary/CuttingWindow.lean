@@ -12,8 +12,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Boundary.TraceDef
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Modes
 public import Mathlib.Topology.Algebra.ContinuousAffineMap
 
-namespace OAI
-
 /-!
 Describe one side of the cut using a "window" that sees from global Sobolev
 fields into the equation germs on the cylinder. A window needn't encode any
@@ -22,7 +20,7 @@ piece lets all triangular calculations be done away from bundle internals,
 without manipulating changes of chart or reference fields.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -81,7 +79,8 @@ structure TraceConditions (f : Frame p) : Prop where
   field_regular (x) : SobolevGerm (M+1) a.side (a.fieldsOnCollar x)
   gauge_regular (g) : SobolevGerm (M+2) a.side (a.gaugesOnCollar g)
   lie_regular (ξ) : SobolevGerm (M+2) a.side (a.lieFieldsOnCollar ξ)
-  field_jet_coeff (x) (k) : k < M+1 → (a.configurationJets k x).coef = coeff a.side (a.fieldsOnCollar x) k
+  field_jet_coeff (x) (k) : k < M+1 → (a.configurationJets k x).coef
+    = coeff a.side (a.fieldsOnCollar x) k
   output_jet_coeff (y) (k) : k < M → (a.outputJets k y).coef = coeff a.side (a.outputsOnCollar y) k
   gauge_jet_coeff (g) (k) : k < M+2 → (a.gaugeJets k g).coef = coeff a.side (a.gaugesOnCollar g) k
   lie_jet_coeff (ξ) (k) : k < M+2 → (a.lieJets k ξ).coef = coeff a.side (a.lieFieldsOnCollar ξ) k
@@ -91,9 +90,12 @@ structure TraceConditions (f : Frame p) : Prop where
   gauge_trace (g) : a.gaugeJets 0 g = f.gauge (i.gaugeTrace g)
   lie_trace (ξ) : a.lieJets 0 ξ = f.infinitesimal (i.gaugeTrace.dLie ξ)
   inv (g) : ∀ᶠ z in nb a.side, (a.gaugesOnCollar g z) * (a.gaugesOnCollar (g⁻¹) z) = 1
-  evolution (x) : Evolution BoundaryFiber.tanL f.J f.e f.B a.side (a.fieldsOnCollar x) (a.outputsOnCollar (i.equation x))
-  gauge (x g) : Transport f.σ a.side (a.gaugesOnCollar g) (a.normalField x) (a.normalField (i.action.act g x))
-  velocity (x ξ) : Velocity f.br a.side (a.lieFieldsOnCollar ξ) (a.normalField x) (a.normalVariation x ξ)
+  evolution (x) : Evolution BoundaryFiber.tanL f.J f.e f.B a.side (a.fieldsOnCollar x)
+    (a.outputsOnCollar (i.equation x))
+  gauge (x g) : Transport f.σ a.side (a.gaugesOnCollar g) (a.normalField x) (a.normalField
+    (i.action.act g x))
+  velocity (x ξ) : Velocity f.br a.side (a.lieFieldsOnCollar ξ) (a.normalField x)
+    (a.normalVariation x ξ)
 
 abbrev NormalTrace (k : Fin (M+1)) := Trace (M+1-k.val) GaugeAlgebra
 abbrev TangentialTraceSpace (k : Fin (M+1)) := Trace (M+1-k.val) TangentialFiber
@@ -127,7 +129,8 @@ variable {a} {f : Frame p} (ha : a.TraceConditions f)
 include ha
 
 theorem coefT (x) (k) (hk : k < M+1) :
-    (a.tangentialJet k x).coef = fun u => BoundaryFiber.tanL (coeff a.side (a.fieldsOnCollar x) k u) := by
+    (a.tangentialJet k x).coef = fun u => BoundaryFiber.tanL (coeff a.side (a.fieldsOnCollar x)
+      k u) := by
   rw [a.tangentialJet_coeff, ha.field_jet_coeff x k hk]
   funext u
   rw [BoundaryFiber.tanL_apply]
@@ -145,7 +148,8 @@ theorem regV (x ξ) : SobolevGerm (M+1) a.side (a.normalVariation x ξ) :=
   (ha.regN _).sub (ha.regN _)
 
 theorem coefV (x ξ) (k) (hk : k < M+1) :
-    ((a.normalJet k).contLinear (i.action.velocity x ξ)).coef = coeff a.side (a.normalVariation x ξ) k := by
+    ((a.normalJet k).contLinear (i.action.velocity x ξ)).coef = coeff a.side (a.normalVariation
+      x ξ) k := by
   have e (v) : (a.normalJet k).contLinear v = a.normalJet k v - a.normalJet k 0 := by
     have : (a.normalJet k).contLinear (v - 0) = _ := (a.normalJet k).contLinear_map_vsub v 0
     simpa using this
@@ -153,7 +157,8 @@ theorem coefV (x ξ) (k) (hk : k < M+1) :
   exact ((ha.regN _).coeff_sub (ha.regN _) hk).symm
 
 theorem onto (nt : ∀ k, NormalTrace k) (tt : ∀ k, TangentialTraceSpace k) :
-    ∃ x, (∀ k : Fin (M+1), a.normalJet k.val x = nt k) ∧ (∀ k : Fin (M+1), a.tangentialJet k.val x = tt k) := by
+    ∃ x, (∀ k : Fin (M+1), a.normalJet k.val x = nt k) ∧ (∀ k : Fin (M+1),
+      a.tangentialJet k.val x = tt k) := by
   obtain ⟨x, hx⟩ := ha.field_jet_surjective
     (fun k => Modes.map BoundaryFiber.ofNormal (nt k) + Modes.map BoundaryFiber.ofTan (tt k))
   have eq (k : Fin (M+1)) : a.configurationJets k x = _ := congrFun hx k
@@ -205,4 +210,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

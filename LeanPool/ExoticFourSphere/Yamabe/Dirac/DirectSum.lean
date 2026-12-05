@@ -10,17 +10,16 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 import LeanPool.ExoticFourSphere.Yamabe.Dirac.LowerOrderTerms
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.RepresentationDerivative
 
-namespace OAI
-
 /-!
 # Intertwiners and direct sums of Dirac operators
 -/
+
+namespace ExoticFourSphere
 
 public section
 
 noncomputable section
 
-set_option autoImplicit false
 open scoped Yamabe.NormedInstances
 
 namespace Yamabe.Dirac
@@ -99,7 +98,8 @@ private theorem sumSym_operatorWithin
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     {v : X → S₁ × S₂} (hv : (P.push (ρ₁.prodGL ρ₂)).SmoothSectionWithin 1 v s x) :
     operatorWithin (sumSym σ₁ σ₂) θ (ρ₁.prodGL ρ₂) P A v s x =
-      (operatorWithin σ₁ θ ρ₁ P A (fun y => (v y).1) s x, operatorWithin σ₂ θ ρ₂ P A (fun y => (v y).2) s x) := by
+      (operatorWithin σ₁ θ ρ₁ P A (fun y => (v y).1) s x, operatorWithin σ₂ θ ρ₂ P A (fun y =>
+        (v y).2) s x) := by
   apply Prod.ext
   · exact operatorWithin_intertwine (ρ₂ := ρ₁) (σ₁ := sumSym σ₁ σ₂) (σ₂ := σ₁)
       (.fst ℝ S₁ S₂) (.fst ℝ T₁ T₂) (fun _ _ => rfl) (fun _ _ => rfl) θ A hx hs hv
@@ -112,7 +112,8 @@ theorem CliffordAction.prod_operatorWithin (a : CliffordAction r S₁ T₁) (b :
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     {v : X → S₁ × S₂} (hv : (P.push (a.prod b).ρ).SmoothSectionWithin 1 v s x) :
     (a.prod b).operatorWithin θ P A v s x =
-      (a.operatorWithin θ P A (fun y => (v y).1) s x, b.operatorWithin θ P A (fun y => (v y).2) s x) :=
+      (a.operatorWithin θ P A (fun y => (v y).1) s x, b.operatorWithin θ P A (fun y =>
+        (v y).2) s x) :=
   sumSym_operatorWithin a.ρ b.ρ a.σ b.σ θ A hx hs hv
 
 omit [FiniteDimensional ℝ S₁] [FiniteDimensional ℝ S₂] [FiniteDimensional ℝ F] in
@@ -121,7 +122,8 @@ theorem CliffordAction.prod_oppositeWithin (a : CliffordAction r S₁ T₁) (b :
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     {v : X → T₁ × T₂} (hv : (P.push (a.prod b).τ).SmoothSectionWithin 1 v s x) :
     (a.prod b).oppositeWithin θ P A v s x =
-      (a.oppositeWithin θ P A (fun y => (v y).1) s x, b.oppositeWithin θ P A (fun y => (v y).2) s x) :=
+      (a.oppositeWithin θ P A (fun y => (v y).1) s x, b.oppositeWithin θ P A (fun y =>
+        (v y).2) s x) :=
   sumSym_operatorWithin a.τ b.τ a.ς b.ς θ A hx hs hv
 
 end
@@ -157,4 +159,4 @@ end Yamabe.Dirac
 
 end
 end
-end OAI
+end ExoticFourSphere

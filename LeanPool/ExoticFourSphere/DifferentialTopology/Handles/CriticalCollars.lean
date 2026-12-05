@@ -9,14 +9,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.CriticalNei
 
 /-! The attaching collars for a critical block. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -34,7 +33,8 @@ lemma radialBody_blockBoundary (p q : ℕ) (h : δ ∈ Ioo 0 R) :
  let r (z : morseCoordinates p q) := Real.sqrt (max (radiusSq z/R) (|morseForm z|/δ))
  have a := h.1
  have b := h.1.trans h.2
- have : CompactSpace (criticalBlock p q R δ) := isCompact_iff_compactSpace.mp (criticalBlock_compact _ _ _ _)
+ have : CompactSpace (criticalBlock p q R δ) := isCompact_iff_compactSpace.mp
+   (criticalBlock_compact _ _ _ _)
  refine RadialBody.transport_radialBody (s := r) (ContinuousInjection.subtype _)
      ((isClosed_eq (length_cont.comp continuous_subtype_val) continuous_const).union
        (isClosed_eq (morseForm_cont.abs.comp continuous_subtype_val) continuous_const)) ?_ ?_ ?_ ?_
@@ -81,10 +81,12 @@ def blockEmbedding (g : morseCoordinates p q → X) (R δ : ℝ) (v : criticalBl
 lemma band {z : morseCoordinates p q} (a : MorseBlock f g c R) (w : radiusSq z ≤ R) :
     g z ∈ levelBand f (c-δ) (c+δ) ↔ z ∈ criticalBlock p q R δ := by
  simp only [levelBand, criticalBlock, mem_ofPred, w, true_and, abs_le]
- rw [show f (g z) = _ from (a.localForm z w).eq_of_nhds]; constructor <;> intro ⟨_, _⟩ <;> constructor <;> linarith
+ rw [show f (g z) = _ from (a.localForm z w).eq_of_nhds]; constructor <;> intro ⟨_,
+   _⟩ <;> constructor <;> linarith
 
 lemma rim_eq (a : MorseBlock f g c R) (s : 0 ≤ δ) :
-    endpointOrExterior f (c-δ) (c+δ) (chartExterior g R) (blockEmbedding g R δ) = blockBoundary p q R δ := by
+    endpointOrExterior f (c-δ) (c+δ) (chartExterior g R) (blockEmbedding g R δ)
+      = blockBoundary p q R δ := by
  ext y
  rw [blockBoundary, endpointOrExterior, mem_ofPred, mem_ofPred, blockEmbedding, a.mem y.prop.1,
      show f (g y.val) = _ from (a.localForm y.val y.prop.1).eq_of_nhds,
@@ -103,16 +105,15 @@ end MorseBlock
 end DifferentialTopology.Handles
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -169,7 +170,8 @@ theorem realize_surgery (a : MorseBlock f g c R) (d : δ ∈ Ioo 0 R)
      filter_upwards [a.localForm z m] with w t
      rw [comp_apply] at t; rw [t, add_right_inj])
       a.dimension
- have : CompactSpace (criticalBlock p q R δ) := isCompact_iff_compactSpace.mp (criticalBlock_compact p q R δ)
+ have : CompactSpace (criticalBlock p q R δ) := isCompact_iff_compactSpace.mp
+   (criticalBlock_compact p q R δ)
 
  apply critical_trace_is_surgery (d := blockEmbedding g R δ) a.dimension l t lo hi h j k u'
  · have F : Tendsto (radiusSqAt R δ) (𝓝 1) (𝓝 R) :=
@@ -177,7 +179,8 @@ theorem realize_surgery (a : MorseBlock f g c R) (d : δ ∈ Ioo 0 R)
    filter_upwards [e, b, F.eventually tr] with r i g h n x y
    rw [i, g, h _ _]
    · simp [abs_of_pos d.1]
-   · unfold radiusSqAt; nlinarith [mul_nonneg (show 0 ≤ R-δ by linarith [d.2]) (show 0 ≤ r^2-1 by nlinarith)]
+   · unfold radiusSqAt; nlinarith [mul_nonneg (show 0 ≤ R-δ by linarith [d.2]) (show 0
+     ≤ r^2-1 by nlinarith)]
  · have p := a.diffeoOn
    exact ⟨p.cont.comp_continuous continuous_subtype_val (fun x => x.prop.1),
      fun x y z => Subtype.ext (p.injOn x.prop.1 y.prop.1 z)⟩
@@ -192,8 +195,10 @@ theorem realize_surgery (a : MorseBlock f g c R) (d : δ ∈ Ioo 0 R)
  · rw [← a.side_eq_intersection d]
    congr 1
    funext x
-   have eq : (singleAttachingMap L (attachingEdge x.1)).val = g (cornerParametrization R (-δ) x.1) := by
-     simpa [singleAttachingMap, attachingEdge, attachingCoordinates, radialCoordinates] using e.self_of_nhds x.1.1 x.1.2
+   have eq : (singleAttachingMap L (attachingEdge x.1)).val = g (cornerParametrization R (-δ)
+     x.1) := by
+     simpa [singleAttachingMap, attachingEdge, attachingCoordinates,
+       radialCoordinates] using e.self_of_nhds x.1.1 x.1.2
    have r := affineTime_mem l.le x.2
    have i : |affineTime (c-δ) (c+δ) x.2 - c| ≤ δ := by
       rw [abs_le]; constructor <;> linarith [r.1, r.2]
@@ -252,4 +257,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,8 +9,6 @@ public import Mathlib.Topology.Algebra.Group.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.SmoothHom
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 
-namespace OAI
-
 /-!
 # Descending coordinates to a covering group
 
@@ -18,6 +16,8 @@ At each point of the quotient use ambient coordinates centred on the identity
 of the covering group. Compatibility with the covering map follows directly
 from smoothness of left translations.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -159,7 +159,8 @@ public structure SmoothCover (q : A → B) : Prop where
 namespace SmoothCover
 
 public theorem refl (A : Type*) [TopologicalSpace A] [Space A] : SmoothCover (fun x : A => x) :=
-  ⟨smooth_id, surjective_id, fun _ => ⟨id, smoothAt_id, .of_forall (fun _ => rfl), .of_forall (fun _ => rfl)⟩⟩
+  ⟨smooth_id, surjective_id, fun _ => ⟨id, smoothAt_id, .of_forall (fun _ => rfl),
+    .of_forall (fun _ => rfl)⟩⟩
 
 public theorem prodMap {q : A → B} {p : C → D} (h : SmoothCover q) (k : SmoothCover p) :
     SmoothCover (fun x : A × C => (q x.1, p x.2)) := by
@@ -203,7 +204,8 @@ public theorem descend {f : B → C} (hf : Smooth n (fun x => f (q x))) : Smooth
 public theorem sw {f : C → A} {s : Set C} {x : C} (cf : ContinuousWithinAt f s x)
     (hf : SmoothWithin n (fun y => q (f y)) s x) : SmoothWithin n f s x := by
   obtain ⟨g,ag,lg,-⟩ := h.inverse (f x)
-  refine ((ag.of_le le_top).comp_smoothWithin_of_eq hf rfl).congr_of_eventuallyEq ?_ lg.self_of_nhds.symm
+  refine ((ag.of_le le_top).comp_smoothWithin_of_eq hf rfl).congr_of_eventuallyEq ?_
+    lg.self_of_nhds.symm
   exact (cf.eventually lg).mono fun _ e => e.symm
 
 end SmoothCover
@@ -214,10 +216,12 @@ variable {G Q : Type} [Group G] [TopologicalSpace G] [Space G] [SmoothGroup G]
 public theorem SmoothCover.smoothGroup [Space Q] {q : G →* Q} (h : SmoothCover q) :
     SmoothGroup Q where
   smooth_mul := (h.prodMap h).descend (by
-    simpa only [Function.comp_def, map_mul] using h.smooth.comp (show Smooth ⊤ (fun x : G × G => x.1*x.2) from
+    simpa only [Function.comp_def, map_mul] using h.smooth.comp (show Smooth ⊤ (fun x : G × G =>
+      x.1*x.2) from
       SmoothGroup.smooth_mul))
   smooth_inv := h.descend (by
-    simpa only [Function.comp_def, map_inv] using h.smooth.comp (show Smooth ⊤ (fun x : G => x⁻¹) from
+    simpa only [Function.comp_def, map_inv] using h.smooth.comp (show Smooth ⊤ (fun x : G =>
+      x⁻¹) from
       SmoothGroup.smooth_inv))
 
 namespace FiniteQuotient
@@ -226,12 +230,15 @@ public theorem smoothCover [Unparameterized G] [IsTopologicalGroup Q] {q : G →
     (h : IsLocalHomeomorph q) (hq : Surjective q) :
     letI := space h; SmoothCover q := by
   let := space h
-  have : IsTopologicalGroup G := { continuous_mul := SmoothGroup.smooth_mul.continuous, continuous_inv := SmoothGroup.smooth_inv.continuous }
+  let : IsTopologicalGroup G := {
+    continuous_mul := SmoothGroup.smooth_mul.continuous,
+    continuous_inv := SmoothGroup.smooth_inv.continuous }
   have trans (x : G) : Smooth ⊤ (x*·) := SmoothGroup.smooth_mul.comp (smooth_const.prodMk smooth_id)
   refine ⟨smooth_proj h trans, hq, fun x => ?_⟩
   refine ⟨_, sa_localInverseAt h trans x, ?_, ?_⟩
-  · filter_upwards [(h.localInverseAt x).open_target.eventually_mem h.self_mem_localInverseAt_target]
-      with y hy
+  · have htarget := (h.localInverseAt x).open_target.eventually_mem
+      (h.self_mem_localInverseAt_target (x := x))
+    filter_upwards [htarget] with y hy
     simpa only [h.localInverseAt_symm] using (h.localInverseAt x).right_inv hy
   · filter_upwards [(h.localInverseAt x).open_source.eventually_mem
         h.apply_self_mem_localInverseAt_source] with y hy
@@ -243,4 +250,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

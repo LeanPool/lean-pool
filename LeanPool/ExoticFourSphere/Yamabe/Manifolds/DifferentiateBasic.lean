@@ -7,11 +7,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Differentiate.Engine
 
-namespace OAI
-
 /-!
 # Core `dy` rules
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -134,4 +134,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -10,13 +10,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.StackTowers
 
 /-! Attaching an exterior collar to the incoming circle of a tower. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -68,17 +67,20 @@ lemma collarAgreement : t.collar.support ⊆ t.support := subset_union_left
 lemma image : t.tower.support ⊆ t.support := subset_union_right
 lemma site : t.tower.attachingBoundary.support ⊆ t.collar.support :=
     t.sameBoundary.framedCircle_image_eq.symm ▸ t.collar.containsBoundary
-lemma support_eq : t.support = t.collar.support ∪ t.tower.interiorSupport := by rw[support, t.tower.support_eq_union]; grind [site]
+lemma support_eq : t.support = t.collar.support ∪ t.tower.interiorSupport := by rw[support,
+  t.tower.support_eq_union]; grind [site]
 lemma clear : Disjoint t.tower.interiorSupport t.collar.support :=
     subset_sdiff.mp t.occupiesExterior |>.2
 lemma union_at : t.collar.support ∩ t.tower.support = t.collar.boundary.support := by
- rw[←t.sameBoundary.framedCircle_image_eq, t.tower.support_eq_union, inter_union_distrib_left, t.clear.symm.inter_eq,
+ rw[←t.sameBoundary.framedCircle_image_eq, t.tower.support_eq_union, inter_union_distrib_left,
+   t.clear.symm.inter_eq,
      empty_union, inter_eq_self_of_subset_right t.site]
 lemma collarEnd_disjoint : Disjoint t.collar.interiorSupport t.tower.support := by
  refine disjoint_left.mpr fun _ m q => m.2 ?_
  rw[←t.union_at]; exact ⟨m.1, q⟩
 lemma support_subset_ambient :
-    t.support ⊆ V := by rw[t.support_eq]; exact union_subset t.collar.subset (t.occupiesExterior.trans sdiff_subset)
+    t.support ⊆ V := by rw[t.support_eq]; exact union_subset t.collar.subset
+      (t.occupiesExterior.trans sdiff_subset)
 lemma proper : IsOpen (V\t.support) := by
  rw[support,←sdiff_sdiff]
  exact t.collar.openComplement.sdiff t.tower.compact_support.isClosed
@@ -91,7 +93,8 @@ lemma of_avoiding_neighborhoods (i : t.tower.Terminal) : HasBoundaryModel
  · rw[d.2]
    refine t.collar.boundaryModel.hasBoundaryModel ?_ |>.congrNear t.sameBoundary
    exact disjoint_left.mpr fun _ b c => (mem_ball_zero_iff.mp c).not_ge b
- exact HasBoundaryModel.of_avoiding_neighborhoods fun _ m => mem_of_superset (t.collar.openComplement.mem_nhds (t.occupiesExterior (d m)))
+ exact HasBoundaryModel.of_avoiding_neighborhoods fun _ m => mem_of_superset
+   (t.collar.openComplement.mem_nhds (t.occupiesExterior (d m)))
     (fun _ j => j.2)
 
 lemma hasBoundaryModel (i : t.tower.Terminal) : HasBoundaryModel
@@ -111,13 +114,16 @@ def terminalBoundary (j : G.Terminal) : FramedCircle := (G j.1).tower.terminalBo
 
 def support :=⋃i, (G i).support
 
-omit [Finite I] in lemma wall (i : I) : (G i).support ⊆ G.support := subset_iUnion (fun j => (G j).support) i
-omit [Finite I] in lemma support_subset_ambient : G.support ⊆ V := iUnion_subset fun i => (G i).support_subset_ambient
+omit [Finite I] in lemma wall (i : I) : (G i).support ⊆ G.support := subset_iUnion (fun j =>
+  (G j).support) i
+omit [Finite I] in lemma support_subset_ambient : G.support ⊆ V := iUnion_subset fun i =>
+  (G i).support_subset_ambient
 lemma proper (o : IsOpen V) : IsOpen (V\G.support) := by
  rw [show V\G.support = V ∩ (⋂i, V\(G i).support) by ext; simp [TowerFamily.support]; grind]
  exact o.inter (isOpen_iInter_of_finite fun i => (G i).proper)
 
-omit [Finite I] in lemma outlet_subset (j : G.Terminal) : (G.terminalBoundary j).support ⊆ G.support := ((G j.1).outlet_subset j.2).trans (G.wall _)
+omit [Finite I] in lemma outlet_subset (j : G.Terminal) : (G.terminalBoundary j).support ⊆
+  G.support := ((G j.1).outlet_subset j.2).trans (G.wall _)
 
 def PairwiseDisjoint : Prop := Pairwise (fun i j => Disjoint (G i).support (G j).support)
 variable {G}
@@ -151,4 +157,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

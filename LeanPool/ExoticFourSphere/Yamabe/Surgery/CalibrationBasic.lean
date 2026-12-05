@@ -8,13 +8,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CalibrationPoint
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframeWedgeGeometry
 
-namespace OAI
-
 /-!
 # Basic algebra of representations and volume
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public noncomputable section
 namespace Yamabe.Surgery
 open Manifolds
@@ -37,7 +36,8 @@ lemma flip_ofFrame :
 lemma pull_ofFrame (L : F →L[ℝ] E) :
     pull L (ofFrame e f q l n) =
     ofFrame (e.pull L) (f.pull L) q (l.pull L) (n.pull L) := by
-  simp only [pull, ofFrame, Alternating.pull_add, pull_complexArea, image_pull_phaseOrbit, pull_complexWedge]
+  simp only [pull, ofFrame, Alternating.pull_add, pull_complexArea, image_pull_phaseOrbit,
+    pull_complexWedge]
   rfl
 
 lemma swap_complexWedge : f ⋏ᵢ e = -(e ⋏ᵢ f) := by
@@ -65,7 +65,8 @@ lemma Representable.pull {w : SignedCalibration E} (h : w.Representable) (L : F 
   rw [pull_ofFrame]
   exact rep_ofFrame ..
 
-lemma Representable.flip {w : SignedCalibration E} (h : w.Representable) : w.flip.Representable := by
+lemma Representable.flip {w : SignedCalibration E} (h : w.Representable) : w.flip.Representable
+  := by
   obtain ⟨_, _, _, _, _, rfl⟩ := h
   rw [flip_ofFrame]
   exact rep_ofFrame ..
@@ -79,12 +80,14 @@ variable (w : SignedCalibration E)
   · exact h
   · exact h.flip
 
-@[simp] lemma rep_flip : w.flip.Representable ↔ w.Representable := by rw [← rep_forgetSign, forgetSign_flip, rep_forgetSign]
+@[simp] lemma rep_flip : w.flip.Representable ↔ w.Representable := by rw [← rep_forgetSign,
+  forgetSign_flip, rep_forgetSign]
 @[simp] lemma rep_signed (s : ℤ) : (signed s w).Representable ↔ w.Representable := by
   rw [← rep_forgetSign, forgetSign_signed, rep_forgetSign]
 
 @[simp] lemma volume_flip : w.flip.volume = w.volume := by
-  rw [volume, area_flip, Alternating.scalarWedge_neg_left, Alternating.scalarWedge_neg_right, neg_neg, volume]
+  rw [volume, area_flip, Alternating.scalarWedge_neg_left, Alternating.scalarWedge_neg_right,
+    neg_neg, volume]
 
 @[simp] lemma volume_forgetSign : w.forgetSign.volume = w.volume := by
   have h : (Quot.out w.forgetSign).forgetSign = w.forgetSign := Quot.out_eq _
@@ -127,4 +130,4 @@ end Yamabe.Surgery
 
 end
 
-end OAI
+end ExoticFourSphere

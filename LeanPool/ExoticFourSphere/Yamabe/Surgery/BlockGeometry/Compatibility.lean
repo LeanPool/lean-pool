@@ -17,8 +17,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CalibrationFamilies
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.HardyBlockMetric
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.SectorEstimates.Block
 
-namespace OAI
-
 /-!
 # Geometry positioned on the raw blocks
 
@@ -28,6 +26,8 @@ as germs on the ambient extensions. Thus, after descent, the unsigned
 almost-Kähler data are smooth also around all corner tori. Here we retain a
 signed area choice on each block.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 open Filter Set Topology
@@ -58,7 +58,8 @@ structure UniformBounds (B C η S R radius : ℝ) (w : BlockFamily) : Prop where
   exceptional (D : ℝ) {s : Sector} {z : CornerCoord} : s.fan = 4 →
     z.1.1 ∈ Ico 0 radius → z.2.1 ∈ Ico 0 radius →
     SignedCalibration.pullFamily (sectorMap s) w D z =
-      SurfaceCalibration.prod (pinchedCollar (ToricCorner.thin R 1) z.1.1) (pinchedCollar (ToricCorner.thin R 1) z.2.1)
+      SurfaceCalibration.prod (pinchedCollar (ToricCorner.thin R 1) z.1.1) (pinchedCollar
+        (ToricCorner.thin R 1) z.2.1)
 
 end Yamabe.Surgery.BlockGeometry
 
@@ -66,4 +67,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

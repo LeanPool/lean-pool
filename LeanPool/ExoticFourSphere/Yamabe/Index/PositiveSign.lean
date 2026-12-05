@@ -12,13 +12,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothBumps
 import LeanPool.ExoticFourSphere.Yamabe.Index.FramedExtension
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinGaugeAdjoint
 
-namespace OAI
-
 /-!
 Provides the framed gauge positivity theorem.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Index.GaugeSign
 open Manifolds Monopole
@@ -29,7 +27,8 @@ public noncomputable section
 private lemma fiberAdjointFormula : FiberAdjointFormula := by
   intro s g
   refine ⟨fun i v => ?_, fun v => SpinGaugeGroup.last_adGauge _ _⟩
-  change GaugeAlgebra.pr i (SpinGaugeGroup.adGauge (SpinGaugeGroup.proj (s, GaugeGroup.proj g)) v) = _
+  change GaugeAlgebra.pr i (SpinGaugeGroup.adGauge (SpinGaugeGroup.proj (s,
+    GaugeGroup.proj g)) v) = _
   rw [SpinGaugeGroup.adGauge_proj]
   change GaugeAlgebra.pr i (GaugeGroup.ad (GaugeGroup.proj g) v) = _
   rw [GaugeGroup.ad_proj, CoveringGaugeGroup.pr_ad]
@@ -47,4 +46,4 @@ theorem provide
 end
 end Yamabe.Index.GaugeSign
 
-end OAI
+end ExoticFourSphere

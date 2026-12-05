@@ -9,16 +9,16 @@ public import LeanPool.ExoticFourSphere.Yamabe.MomentMap.Representation
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # Compactness argument for the companion moment
 
 For the curvature gap argument in the companion paper, we isolate as a
 hypothesis that the concrete moment vanishes only at the origin.
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
 
 namespace Yamabe.MomentMap
 
@@ -193,4 +193,4 @@ end Yamabe.MomentMap
 
 end
 
-end OAI
+end ExoticFourSphere

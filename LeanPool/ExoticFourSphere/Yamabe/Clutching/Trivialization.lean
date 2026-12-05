@@ -11,9 +11,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MeasuredManifold
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BumpExistence
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Homotopy
 
-namespace OAI
+/-!
+# Clutching: Trivialization
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 @[expose] public section
 noncomputable section
@@ -32,7 +35,8 @@ theorem SmoothlyContractible.frame (hs : SmoothlyContractible s) (hB : B.Regular
     ∃ f, B.SmoothFrameOn k f s := by
   obtain ⟨y, hy, h, hh, hm, h01⟩ := hs
   let : HasSmoothBumps k X := HasSmoothBumps.of_le le_top
-  exact Bundle.frame_contractible (isLindelof_iff_lindelofSpace.mpr inferInstance) hB (hh.of_le le_top) hm hy
+  exact Bundle.frame_contractible (isLindelof_iff_lindelofSpace.mpr inferInstance) hB (hh.of_le
+    le_top) hm hy
     (fun x hx => (h01 x hx).1) (fun x hx => (h01 x hx).2)
 
 end Yamabe.Clutching.Classification
@@ -41,4 +45,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

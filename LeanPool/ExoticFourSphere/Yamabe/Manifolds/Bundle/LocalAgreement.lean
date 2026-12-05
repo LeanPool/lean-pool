@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.FormCovariantDerivative
 
-namespace OAI
-
 /-!
 # Transfer connection formulas via agreement of bundle germs
 
@@ -18,6 +16,8 @@ Use e.g. when changing base maps of a pullback (`P.agreesWithin_pull`). Importan
 does not require good bundles or connections; the connection/curvature formulas are
 unchanged on the nose.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -40,7 +40,8 @@ theorem AgreesWithin.hom (h : L.AgreesWithin L' s x) (k : M.AgreesWithin M' s x)
   (Eventually.and h k).mono fun _ hy => (hy.1.and hy.2).mono fun _ hz =>
     congrArg₂ ContinuousLinearEquiv.arrowCongr hz.1 hz.2
 
-theorem AgreesWithin.dual (h : L.AgreesWithin L' s x) : L.dual.AgreesWithin L'.dual s x := h.hom .rfl
+theorem AgreesWithin.dual (h : L.AgreesWithin L' s x) : L.dual.AgreesWithin L'.dual s x :=
+  h.hom .rfl
 
 theorem AgreesWithin.sum (h : L.AgreesWithin L' s x) (k : M.AgreesWithin M' s x) :
     (L.sum M).AgreesWithin (L'.sum M') s x :=
@@ -219,7 +220,8 @@ theorem AgreesOn.curvatureWithin (h : P.AgreesOn P' s) : EqOn (P.curvatureWithin
   fun {x} hx => (h x hx).curvatureWithin
 
 theorem AgreesWithin.covariantExteriorWithin_congr (h : L.AgreesWithin L' s x) (hB : B x = B' x)
-    (hω : ω =ᶠ[𝓝[insert x s] x] ω') : L.covariantExteriorWithin B ω s x = L'.covariantExteriorWithin B' ω' s x := by
+    (hω : ω =ᶠ[𝓝[insert x s] x] ω') : L.covariantExteriorWithin B ω s x
+      = L'.covariantExteriorWithin B' ω' s x := by
   unfold covariantExteriorWithin
   rw [hB, hω.eq_of_nhdsWithin (mem_insert _ _)]
   refine congrArg (· + _) (exteriorDerivativeWithin_congr_insert ?_)
@@ -238,4 +240,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

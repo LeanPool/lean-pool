@@ -10,8 +10,6 @@ public import Mathlib.Algebra.Field.Rat
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.Algebra.Module.Projective
 
-namespace OAI
-
 /-! Rational cochain complexes.
 
 `p n` are pairwise orthogonal projectors. Their images form a cochain
@@ -24,7 +22,7 @@ by indices.
 as linear maps. `cl` is arbitrarily extended from cocycles to all cochains.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Cohomology.AlexanderSpanier
@@ -32,10 +30,13 @@ namespace Yamabe.Cohomology.AlexanderSpanier
 universe u v w
 
 public structure RationalComplex where
+  /-- Carrier of `RationalComplex`, of type `Type u`. -/
   carrier : Type u
   [addC : AddCommGroup carrier]
   [modC : Module ℚ carrier]
+  /-- P of `RationalComplex`, of type `ℤ → carrier →ₗ[ℚ] carrier`. -/
   p : ℤ → carrier →ₗ[ℚ] carrier
+  /-- Differential of `RationalComplex`, of type `carrier →ₗ[ℚ] carrier`. -/
   d : carrier →ₗ[ℚ] carrier
   project_comp (m n : ℤ) (x : carrier) : p m (p n x) = if m = n then p m x else 0
   d_comp_d (x : carrier) : d (d x) = 0
@@ -58,16 +59,20 @@ attribute [simp] RationalComplex.d_comp_d
 end
 
 public structure CohomologyModel (X : RationalComplex.{u}) where
+  /-- T of `CohomologyModel`, of type `Type u`. -/
   T : Type u
   [add : AddCommGroup T]
   [mod : Module ℚ T]
+  /-- Cl of `CohomologyModel`, of type `X →ₗ[ℚ] T`. -/
   cl : X →ₗ[ℚ] T
+  /-- Representative of `CohomologyModel`, of type `T →ₗ[ℚ] X`. -/
   representative : T →ₗ[ℚ] X
   closed_rep (a : T) : X.d (representative a) = 0
   class_rep (a : T) : cl (representative a) = a
   ker (x : X) (hx : X.d x = 0) : cl x = 0 ↔ ∃ z, X.d z = x
 
-public opaque representation (X : RationalComplex.{u}) : CohomologyModel X := by
+@[irreducible] public noncomputable def representation (X : RationalComplex.{u})
+  : CohomologyModel X := by
   let W := LinearMap.ker X.d
   let N := Submodule.comap W.subtype (LinearMap.range X.d)
   let a := N.mkQ.exists_extend
@@ -91,6 +96,7 @@ instance : AddCommGroup X.H := X.representation.add
 instance : Module ℚ X.H := X.representation.mod
 
 def cl : X →ₗ[ℚ] X.H := X.representation.cl
+/-- Representative defined by `X.representation.representative`. -/
 def representative : X.H →ₗ[ℚ] X := X.representation.representative
 
 @[simp] theorem dr (a : X.H) : X.d (X.representative a) = 0 := X.representation.closed_rep a
@@ -221,6 +227,7 @@ def BoundedBelow : Prop := ∃ n : ℤ, ∀ i < n, X.Vanishes i
 
 /-- Degree-preserving cochain map. -/
 structure Hom (Y : RationalComplex) where
+  /-- F of `Hom`, of type `X →ₗ[ℚ] Y`. -/
   f : X →ₗ[ℚ] Y
   d (x : X) : Y.d (f x) = f (X.d x)
   p (n : ℤ) (x : X) : Y.p n (f x) = f (X.p n x)
@@ -237,6 +244,7 @@ theorem ext (f g : X.Hom Y) (e : ∀ x, f x = g x) : f = g := by
 
 variable (f : X.Hom Y)
 
+/-- On cohomology defined by `Y.cl ∘ₗ f.f ∘ₗ X.representative`. -/
 def onCohomology : X.H →ₗ[ℚ] Y.H := Y.cl ∘ₗ f.f ∘ₗ X.representative
 
 theorem h_cl {x : X} (hx : X.d x = 0) : f.onCohomology (X.cl x) = Y.cl (f x) :=
@@ -283,6 +291,7 @@ instance : Zero (X.Hom Y) := ⟨⟨0, by simp, by simp⟩⟩
 
 @[simp] theorem zero_h (a : X.H) : (0 : X.Hom Y).onCohomology a = 0 := map_zero Y.cl
 
+/-- The condition `∀ a, X.ClassHasDegree n a → f.onCohomology a = 0 → a = 0`. -/
 def InjectiveAt (n : ℤ) : Prop := ∀ a, X.ClassHasDegree n a → f.onCohomology a = 0 → a = 0
 
 def SurjectiveAt (n : ℤ) : Prop :=
@@ -388,4 +397,4 @@ end Yamabe.Cohomology.AlexanderSpanier
 
 end
 
-end OAI
+end ExoticFourSphere

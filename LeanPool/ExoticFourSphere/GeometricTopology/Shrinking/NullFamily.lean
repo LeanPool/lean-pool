@@ -9,7 +9,7 @@ public import LeanPool.ExoticFourSphere.GeometricTopology.Shrinking.BingCriterio
 
 /-! Local shrinking and collapse maps with control of the other sets in a null family. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -21,7 +21,6 @@ finite filtrations with controlled stratum collapses. Cf. Ancel's squashability
 argument. All levels here refer to homeo control, not merely shape or fundamental group.
 -/
 open Set Function Topology TopologicalSpace Filter Metric
-set_option autoImplicit false
 noncomputable section
 
 variable {X Y Z ι : Type*} [MetricSpace X] [MetricSpace Y] [MetricSpace Z]
@@ -44,11 +43,13 @@ metric). Nothing to do with staying *away* from a limit point of the collection.
 theorem exists_small_neighborhood (d : 0 < δ) (u : U ∈ 𝓝ˢ A) : ∃ V ∈ 𝓝ˢ A, IsOpen V ∧ V ⊆ U ∧
     ∀ u ∈ C, ¬Disjoint V u → HasSmallImage δ id u := by
   let V := (⋃ v ∈ {u : Set X | u ∈ C ∧ ¬HasSmallImage δ id u}, v)ᶜ
-  have h : IsOpen V := ((a.null δ d).isCompact_biUnion (fun i h => a.compact_sets _ h.1)).isClosed.isOpen_compl
+  have h : IsOpen V := ((a.null δ d).isCompact_biUnion (fun i h =>
+    a.compact_sets _ h.1)).isClosed.isOpen_compl
   have i : A ⊆ V := by
     rintro x z v; obtain ⟨u, i⟩ := mem_iUnion.mp v; obtain ⟨b, q⟩ := mem_iUnion.mp i
     exact disjoint_left.mp (a.disjoint_target u b.1) q z
-  refine ⟨V ∩ interior U, inter_mem (h.mem_nhdsSet.mpr i) (isOpen_interior.mem_nhdsSet.mpr (subset_interior_iff_mem_nhdsSet.mpr u)),
+  refine ⟨V ∩ interior U, inter_mem (h.mem_nhdsSet.mpr i) (isOpen_interior.mem_nhdsSet.mpr
+    (subset_interior_iff_mem_nhdsSet.mpr u)),
     h.inter isOpen_interior, inter_subset_right.trans interior_subset, fun s k g => ?_⟩
   by_contra n
   exact g (disjoint_left.mpr (fun x t u => t.1 (mem_iUnion.mpr ⟨s, mem_iUnion.mpr ⟨⟨k, n⟩, u⟩⟩)))
@@ -93,7 +94,8 @@ variable [CompactSpace X] [CompactSpace Y] [CompactSpace Z]
 omit [CompactSpace X] in
 lemma paste_supported_homeomorphisms {p : ι → (X ≃ₜ X)} [Finite ι] {U : ι → Set X}
     (h : Pairwise (Disjoint on U))
-    (b : ∀ i, EqOn (p i) id (U i)ᶜ) : ∃ q : X ≃ₜ X, EqOn q id (⋃ i, U i)ᶜ ∧ ∀ i, EqOn q (p i) (U i) := by
+    (b : ∀ i, EqOn (p i) id (U i)ᶜ) : ∃ q : X ≃ₜ X, EqOn q id (⋃ i, U i)ᶜ ∧ ∀ i,
+      EqOn q (p i) (U i) := by
   classical
   have H (S : Finset ι) : ∃ q : X ≃ₜ X, EqOn q id (⋃ i∈S, U i)ᶜ ∧ ∀ i ∈ S, EqOn q (p i) (U i) := by
     induction S using Finset.induction with
@@ -122,7 +124,8 @@ lemma otherFibers (c : HasNullFibers f) (v : Continuous f) (y : Y) :
   let b (z : Y) := f ⁻¹' {z}
   constructor
   · rintro x ⟨z, f, rfl⟩; exact (isClosed_singleton.preimage v).isCompact
-  · rintro x ⟨z, u, rfl⟩; refine disjoint_left.mpr (fun a h k => ?_); exact u ((show f _ = z from h).symm.trans k)
+  · rintro x ⟨z, u, rfl⟩; refine disjoint_left.mpr (fun a h k => ?_); exact u ((show f _
+    = z from h).symm.trans k)
   intro δ h
   refine Finite.subset ((c δ h).image b) ?_
   rintro a ⟨⟨z, i, rfl⟩, n⟩
@@ -131,20 +134,24 @@ lemma otherFibers (c : HasNullFibers f) (v : Continuous f) (y : Y) :
 
 theorem squeezes_shrink (c : HasNullFibers f) (v : Continuous f) (s : Surjective f)
     (p : ∀ y ∈ nonsingletonFibers f, Shrinkable (f ⁻¹' {y}))
-    {K : Set Y} (k : IsClosed K) (h : Disjoint (nonsingletonFibers f) K) : ApproximableByHomeomorphisms f K := by
+    {K : Set Y} (k : IsClosed K) (h : Disjoint (nonsingletonFibers f) K)
+      : ApproximableByHomeomorphisms f K := by
   apply BingCondition.approximable s v; intro ε e
   let Z : Set Y := largeFibers f ε
   have z : Z.Finite := c _ e
   obtain ⟨U, H, L⟩ := z.t2_separation
   let N (y : Z) := (ball y.val (ε/2) ∩ Kᶜ) ∩ U y.val
   have b (y : Z) : IsOpen (N y) := (isOpen_ball.inter k.isOpen_compl).inter (H _).2
-  have W (y : Z) : y.val ∈ N y := ⟨⟨mem_ball_self (half_pos e), disjoint_left.mp h (big_sub e y.prop)⟩, (H _).1⟩
+  have W (y : Z) : y.val ∈ N y := ⟨⟨mem_ball_self (half_pos e), disjoint_left.mp h (big_sub e
+    y.prop)⟩, (H _).1⟩
   choose q a T r using fun y : Z => p y.val (big_sub e y.prop) _ (otherFibers c v _) (f ⁻¹' N y)
     (((b y).preimage v).mem_nhdsSet.mpr (preimage_mono (singleton_subset_iff.mpr (W y)))) ε e
-  have R : Pairwise (Disjoint on N) := fun i j h => Disjoint.mono inter_subset_right inter_subset_right
+  have R : Pairwise (Disjoint on N) := fun i j h => Disjoint.mono inter_subset_right
+    inter_subset_right
       (L i.prop j.prop (mt Subtype.ext h))
   have : Finite ↥Z := z
-  obtain ⟨Q, S, c⟩ := paste_supported_homeomorphisms (p := q) (U := fun y : Z => f ⁻¹' N y) (fun _ _ h => Disjoint.preimage _ (R h)) a
+  obtain ⟨Q, S, c⟩ := paste_supported_homeomorphisms (p := q) (U := fun y : Z =>
+    f ⁻¹' N y) (fun _ _ h => Disjoint.preimage _ (R h)) a
   refine ⟨Q, fun x h => ?_, fun x => ?_, fun x y e' => ?_⟩
   · exact S (show x ∉ ⋃ z, _ from fun m => by
       obtain ⟨z, f⟩ := mem_iUnion.mp m; exact f.1.2 h)
@@ -174,4 +181,4 @@ end GeometricTopology.Shrinking
 
 end
 
-end OAI
+end ExoticFourSphere

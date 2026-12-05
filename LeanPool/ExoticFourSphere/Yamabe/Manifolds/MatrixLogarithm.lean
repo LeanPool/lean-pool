@@ -9,11 +9,11 @@ public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 
-namespace OAI
-
 /-!
 # Local log on a real Banach algebra
 -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 
@@ -51,4 +51,4 @@ end Yamabe.Manifolds.ExpLog
 
 end
 
-end OAI
+end ExoticFourSphere

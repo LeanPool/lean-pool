@@ -15,8 +15,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevFamilies
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionExistence
 
-namespace OAI
-
 /-!
 # Sobolev configuration calculus
 
@@ -33,6 +31,8 @@ any jointly smooth family into the Sobolev setting. Conversely the identity
 family of Sobolev configurations is locally mixed, hence jointly smooth up
 to (Sobolev order − 3).
 -/
+
+namespace ExoticFourSphere
 
 public section
 open scoped Yamabe.NormedInstances
@@ -83,10 +83,12 @@ theorem MixedConfigWithin.congr (h : B.MixedConfigWithin n m c s z x)
 
 theorem MixedConfigWithin.eventually (h : B.MixedConfigWithin n m c s z x) (hB : B.RegularAt ⊤ x) :
     ∀ᶠ p in 𝓝[insert z s ×ˢ univ] (z, x), B.MixedConfigWithin n m c s p.1 p.2 := by
-  filter_upwards [h.1.eventually hB.adjointGaugeBundle, h.2.eventually (hB.positiveSpinors.of_le le_top)] with p ha hv
+  filter_upwards [h.1.eventually hB.adjointGaugeBundle, h.2.eventually (hB.positiveSpinors.of_le
+    le_top)] with p ha hv
   exact ⟨ha, hv⟩
 
-omit [HighOrder m] [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableTopology X]
+omit [HighOrder m] [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X]
+  [SecondCountableTopology X]
     [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] in
 theorem MixedConfigWithin.reparam {T : Type} [TopologicalSpace T] [Space T]
     {f : T → Z} {u : Set T} {t : T}
@@ -94,7 +96,8 @@ theorem MixedConfigWithin.reparam {T : Type} [TopologicalSpace T] [Space T]
     B.MixedConfigWithin n m (fun v => c (f v)) u t x :=
   ⟨h.1.reparam hf hm, h.2.reparamW hf (mem_of_superset self_mem_nhdsWithin hm)⟩
 
-omit [HighOrder m] [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableTopology X]
+omit [HighOrder m] [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X]
+  [SecondCountableTopology X]
     [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] in
 theorem MixedConfig.reparam {T : Type} [TopologicalSpace T] [Space T]
     {f : T → Z} {t : T}
@@ -106,7 +109,8 @@ theorem MixedConfigWithin.smoothConfigAt (h : B.MixedConfigWithin n m c s z x) :
     B.SmoothConfigAt 2 (c z) x :=
   ⟨h.1.smoothConnectionAt, by simpa using h.2.right (r := 2) (by have := high_order m; omega)⟩
 
-omit [DimensionLEFour E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] [RegularModel X
+omit [DimensionLEFour E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
+  [Unparameterized X] [RegularModel X
     ⊤] in
 theorem MixedConfigWithin.slice (h : B.MixedConfigWithin n m c s z x) :
     B.MixedConfig ⊤ m (fun _ : ℝ => c z) 0 x :=
@@ -138,7 +142,8 @@ omit [Fact (B.Regular ⊤)] in
 private theorem smoothConfig_const {a : Configuration X} (h : B.SmoothConfig ⊤ a) :
     B.MixedConfigWithin n m (fun _ => a) s z x := by
   have hA : B.adjointGaugeBundle.SmoothConnection ⊤ a.A := fun y => (h y).1
-  exact ⟨(hA.cSob (m := m)).mixedConnectionWithin, Bundle.MixedSectionWithin.space ((h x).v.of_le le_top)⟩
+  exact ⟨(hA.cSob (m := m)).mixedConnectionWithin, Bundle.MixedSectionWithin.space ((h
+    x).v.of_le le_top)⟩
 
 theorem xMixW_iff_vMixW :
     B.MixedConfigWithin n m c s z x ↔
@@ -157,7 +162,8 @@ theorem sobolevConfig_iff :
   exact Bundle.sob_iff hB.configDifferences
 
 theorem sobolevConfig_iff_parts :
-    SobolevConfig B m c₀ ↔ B.adjointGaugeBundle.SobolevConnection m c₀.A ∧ B.positiveSpinors.SobolevSection m c₀.v := by
+    SobolevConfig B m c₀ ↔ B.adjointGaugeBundle.SobolevConnection m c₀.A ∧
+      B.positiveSpinors.SobolevSection m c₀.v := by
   have hB : B.Regular ⊤ := Fact.out
   rw [sobolevConfig_iff, Bundle.sob_iff hB.positiveSpinors]
   exact forall_and
@@ -233,9 +239,9 @@ end Gauge
 end Yamabe
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 open scoped Yamabe.NormedInstances
@@ -266,4 +272,4 @@ end Yamabe
 
 end
 
-end OAI
+end ExoticFourSphere

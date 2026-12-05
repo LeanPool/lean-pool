@@ -8,8 +8,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Model
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Dugundji
 
-namespace OAI
-
 /-!
 # C^0 and continuity
 
@@ -28,6 +26,8 @@ Dugundji extension theorem.
 Hypothesis `RegularModel _ 0` must be inferred at application. The downward-closure
 instances live in other files.
 -/
+
+namespace ExoticFourSphere
 
 public section
 open Set Filter Topology
@@ -71,7 +71,8 @@ omit [Unparameterized X] in
 private theorem closedChartBasis_of_locallyCompact [LocallyCompactSpace X] (x : X) :
     ClosedChartBasis x := by
   intro U hU
-  obtain ⟨w,hw,hsub,hc⟩ := LocallyCompactSpace.local_compact_nhds x _ (inter_mem hU (chartSource_nhds x))
+  obtain ⟨w,hw,hsub,hc⟩ := LocallyCompactSpace.local_compact_nhds x _ (inter_mem hU
+    (chartSource_nhds x))
   refine ⟨w, hw, hsub, IsCompact.isClosed (hc.image_of_continuousOn ?_)⟩
   exact (RegularModel.smoothOn_coord (n := 0) x).continuousOn.mono (hsub.trans inter_subset_right)
 
@@ -147,7 +148,8 @@ private theorem smoothOn_of_window (x : X) (y : Y) (hs : s ⊆ chartSource x)
   refine ((smoothOn_inv y).comp hf' hm').congr ?_
   exact fun z hz => (undo y (hm hz)).symm
 
-private theorem smoothWithin_iff_mem (h : ClosedChartBasis x) (hx : x ∈ s) (hs : IsLocallyClosed s) :
+private theorem smoothWithin_iff_mem (h : ClosedChartBasis x) (hx : x ∈ s) (hs
+  : IsLocallyClosed s) :
     SmoothWithin 0 f s x ↔ ∀ᶠ z in 𝓝[s] x, ContinuousWithinAt f s z := by
   constructor
   · intro hf
@@ -231,4 +233,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

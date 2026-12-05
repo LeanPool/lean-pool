@@ -15,9 +15,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 
-namespace OAI
-
 /-! Smoothness in solder fields. -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -67,7 +67,8 @@ lemma smoothWithin_topScalar_one (hθ : θ.RegularWithin 1 n s x)
     SmoothWithin n (θ.topScalar ω) s x :=
   hθ.smoothSectionWithin_topScalar_one hω
 
-lemma smoothWithin_topScalar [OrthogonalAction.Oriented G (Rn d)] (hθ : P.SmoothSolderWithin n θ s x)
+lemma smoothWithin_topScalar [OrthogonalAction.Oriented G (Rn d)] (hθ
+  : P.SmoothSolderWithin n θ s x)
     {ω : Form X V d} (hω : ((1 : VectorBundle X V).forms d).SmoothSectionWithin n ω s x) :
     SmoothWithin n (θ.topScalar ω) s x :=
   hθ.smoothSectionWithin_topScalar hω
@@ -92,4 +93,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

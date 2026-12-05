@@ -11,14 +11,14 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
-namespace OAI
-
 /-!
 # Morrey bound on punctured balls
 
 Average the FTC along a cone avoiding the puncture, parametrizing
 segments quadratically to cancel the L8 scaling singularity.
 -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 
@@ -79,7 +79,8 @@ private lemma ftc (K : Set E4) (hk : IsCompact K)
       exact hd.comp (continuousOn_id.prodMk continuousOn_const) fun _ ht => ⟨ht, hy⟩
     dsimp only
     rw [← hu0 y, ← intervalIntegral.integral_of_le zero_le_one]
-    apply intervalIntegral.integral_eq_sub_of_hasDerivAt (f := fun t => u t y) _ cs.intervalIntegrable
+    apply intervalIntegral.integral_eq_sub_of_hasDerivAt (f := fun t =>
+      u t y) _ cs.intervalIntegrable
     rw [uIcc_of_le zero_le_one]
     exact fun t ht => hder t ht y hy
   rw [integral_integral_swap hpair, setIntegral_congr_fun hk.measurableSet eq,
@@ -232,4 +233,4 @@ end Yamabe.Uhlenbeck.Estimates
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,19 +7,20 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.Configuration
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Operator
 
-namespace OAI
-
 /-!
 # Sobolev monopole equation
 
 `Q B q m` is the nonlinear residual as a map of Sobolev spaces, of order `m+1` in the
-input and order `m` in the output. See `OAI.Yamabe.Gauge.SobolevEquation` for smoothness, equivariance and
+input and order `m` in the output. See `ExoticFourSphere.Yamabe.Gauge.SobolevEquation` for
+smoothness,
+equivariance and
 compact-perturbation results. Definitions can take junk values outside their valid domain.
 -/
 
+namespace ExoticFourSphere
+
 public noncomputable section
 
-set_option autoImplicit false
 
 namespace Yamabe.Gauge
 open Yamabe.Manifolds Yamabe.Sobolev Yamabe.Monopole
@@ -42,4 +43,4 @@ end Yamabe.Gauge
 
 end
 
-end OAI
+end ExoticFourSphere

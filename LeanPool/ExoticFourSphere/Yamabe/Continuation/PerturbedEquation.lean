@@ -13,8 +13,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Gauge.MonopoleMap
 public import LeanPool.ExoticFourSphere.Yamabe.RoundSphere.CanonicalBundles
 public import LeanPool.ExoticFourSphere.Yamabe.Clutching.ChargeLattice
 
-namespace OAI
-
 /-!
 # Compactness interface for stabilized equations
 
@@ -33,6 +31,8 @@ solutions see just the root (strictly smaller charge) and forget all bubbles.
 Also includes nonvanishing of the trilinear spinor.
 -/
 
+namespace ExoticFourSphere
+
 @[expose] public section
 noncomputable section
 
@@ -40,7 +40,6 @@ namespace Yamabe.Continuation.PerturbedEquations
 open Filter Topology Manifolds Sobolev Gauge Monopole RoundSphere Clutching ResolventProbe
 
 open scoped Yamabe.NormedInstances
-set_option autoImplicit false
 
 venue X (Rn 4)
 variable [CompactSpace X] [ConnectedSpace X] [Boundaryless X]
@@ -114,4 +113,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,7 +9,7 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ProductGeometry.SurfaceRe
 
 /-! Coframe identities for cylinder and geodesic collar profiles. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 
@@ -92,4 +92,4 @@ end Yamabe.Surgery.ProductGeometry
 
 end
 
-end OAI
+end ExoticFourSphere

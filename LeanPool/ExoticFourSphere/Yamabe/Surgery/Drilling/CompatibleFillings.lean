@@ -18,8 +18,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Collar
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.GlueCorner
 
-namespace OAI
-
 /-!
 Turn the core replacement into a pair of gluings. We have right-side
 data (cap, tube) in both spaces, which match in marked coordinates.
@@ -28,7 +26,7 @@ Its orientation comes from the old gluing; the orientation on the
 new space then comes from gluing this to the oriented new cap.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Surgery.Drilling
 
@@ -61,7 +59,8 @@ private theorem new_gluing (hc : CornerChart 10 c)
     (hd : (cornerSurgery 10 c).IsSurgeryMarking f)
     (hg : g.Regular) (htube : g.tube = cutTube hc .old)
     (hright : g.right = cap c) :
-    ∃ g' : Glue E DiskBundle Y Tor3, g'.Regular ∧ g'.leftTube = g.leftTube ∧ g'.rightTube = DiskBundle.tube .new := by
+    ∃ g' : Glue E DiskBundle Y Tor3, g'.Regular ∧ g'.leftTube = g.leftTube ∧ g'.rightTube
+      = DiskBundle.tube .new := by
   have hc' := cornerChart_changed hc hd
   obtain ⟨g', hg', hr', _, _, hl', _⟩ :=
     hg.transport (right_cut hc' .new) f.bijective
@@ -77,7 +76,8 @@ private theorem new_gluing (hc : CornerChart 10 c)
 private theorem old_orientation (hc : CornerChart 10 c) (ho : o.Regular)
     (hor : ∀ w : AmbientCapPoint, ‖w.1‖ ≤ 1 → o.pull c w = DiskBundle.orientation)
     (hg : g.Regular) (hr : g.rightTube = DiskBundle.tube .old) (hright : g.right = cap c) :
-    ∃ oE : Orientation E, oE.Regular ∧ DiskBundle.orient.Regular ∧ g.Oriented oE DiskBundle.orient o threeTorusOrientation := by
+    ∃ oE : Orientation E, oE.Regular ∧ DiskBundle.orient.Regular ∧
+      g.Oriented oE DiskBundle.orient o threeTorusOrientation := by
   have hpull : o.pull g.right = DiskBundle.orient := by
     rw [hright]
     funext u
@@ -85,7 +85,8 @@ private theorem old_orientation (hc : CornerChart 10 c) (ho : o.Regular)
       have hs : SmoothAt 1 c (DiskBundle.val u) := (hc.la _ (val_small u)).smoothAt.of_le le_top
       rw [cap, diff_comp hs (DiskBundle.smooth_val u), DiskBundle.diff_val]
       rfl
-    change (Fredholm.LinearOrientation.cmap (diff (cap c) u)).symm (o (cap c u)) = DiskBundle.orientation
+    change (Fredholm.LinearOrientation.cmap (diff (cap c) u)).symm (o (cap c u))
+      = DiskBundle.orientation
     rw [hdiff]
     exact hor (DiskBundle.val u) u.1.2
   have hcut := hg.orien_cut ho
@@ -110,7 +111,8 @@ public theorem stage
     (hk : 0 < k) (hs : k * 10 ≤ r)
     (hor : ∀ w : AmbientCapPoint, ‖w.1‖ ≤ 1 → o.pull (capped k raw) w = DiskBundle.orientation)
     (P : (X Y : MeasuredManifold.{0} (Rn 4)) → Orientation X → (AmbientCapPoint → X) → Prop)
-    (hP : ∀ s : PairedFillings, s.Compatible → ∀ raw : AmbientCapPoint → s.filling .old, ChartCompatibility s (capped k raw) →
+    (hP : ∀ s : PairedFillings, s.Compatible → ∀ raw : AmbientCapPoint → s.filling .old,
+      ChartCompatibility s (capped k raw) →
       P (s.filling .old) (s.filling .new) (s.orientation .old) raw) :
     P X Y o raw := by
   -- Cut and orient the pair at scale k.
@@ -120,7 +122,8 @@ public theorem stage
   obtain ⟨g', hg', hl', hr'⟩ := new_gluing hc hd₀ hg htube hright
   obtain ⟨oE, hE, hD, hp⟩ := old_orientation hc ho hor hg hr hright
   have hlp' : g'.leftTube.Oriented oE threeTorusOrientation := hl'.symm ▸ hp.leftTube
-  have hrp' : g'.rightTube.Oriented DiskBundle.orient threeTorusOrientation := hr'.symm ▸ coframe_identities.tube_pos .new
+  have hrp' : g'.rightTube.Oriented DiskBundle.orient threeTorusOrientation :=
+    hr'.symm ▸ coframe_identities.tube_pos .new
   obtain ⟨o', ho', hp'⟩ := hg'.orien_join hE hD hlp' hrp'
 
   -- Package this as a stage.
@@ -159,4 +162,4 @@ public theorem stage
 
 end Yamabe.Surgery.Drilling
 
-end OAI
+end ExoticFourSphere

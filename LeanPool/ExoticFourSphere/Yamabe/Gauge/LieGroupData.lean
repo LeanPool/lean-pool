@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.SobolevGroup
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Domain
 
-namespace OAI
-
 /-!
 # Group and Lie group laws for Sobolev gauges
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -34,9 +34,11 @@ structure LieGroupLaws (B : Bundle X SpinGaugeGroup) (m : ℕ) : Prop where
   one : SobolevGauge B m 1
   mul (g h : SobolevGaugeGroup B m) : SobolevGauge B m (g.val * h.val)
   inv (g : SobolevGaugeGroup B m) : SobolevGauge B m g.val⁻¹
-  exp (ξ : B.gaugeAlgebraBundle.SobolevSections m) : SobolevGauge B m (fun x => Lie.exp SpinGaugeGroup (0, ξ x))
+  exp (ξ : B.gaugeAlgebraBundle.SobolevSections m) : SobolevGauge B m (fun x =>
+    Lie.exp SpinGaugeGroup (0, ξ x))
 
-  smooth_mul : Smooth ⊤ (fun p : SobolevGaugeGroup B m × SobolevGaugeGroup B m => mk _ (mul p.1 p.2))
+  smooth_mul : Smooth ⊤ (fun p : SobolevGaugeGroup B m × SobolevGaugeGroup B m =>
+    mk _ (mul p.1 p.2))
   smooth_inv : Smooth ⊤ (fun g => mk _ (inv g))
   smooth_exp : Smooth ⊤ (fun ξ => mk _ (exp ξ))
 
@@ -54,4 +56,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

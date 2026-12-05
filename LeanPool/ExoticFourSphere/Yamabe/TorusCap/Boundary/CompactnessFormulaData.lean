@@ -10,17 +10,16 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.CollarEquations
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.CollarPack
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.FourierBase
 
-namespace OAI
-
 /-!
 # Cylinder formula (statement)
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
 namespace Yamabe.TorusCap.Boundary.Compactness
 open scoped Yamabe.NormedInstances
-set_option autoImplicit false
 
 open Yamabe.Manifolds Yamabe.Monopole Collar
 
@@ -31,7 +30,8 @@ open Yamabe.Manifolds Yamabe.Monopole Collar
 
 /-- Identities for the ordinary monopole operator and its linearization. -/
 structure Formula (Q : BoundaryFiber →L[ℝ] BoundaryFiber →L[ℝ] TangentialFiber) : Prop where
-  packOut_opW {s : Set Cyl} (hs : UniqueDiffOnLeaves s) {z : Configuration Cyl} (hz : SmoothOn 1 z s)
+  packOut_opW {s : Set Cyl} (hs : UniqueDiffOnLeaves s) {z : Configuration Cyl} (hz
+    : SmoothOn 1 z s)
       {x : Cyl} (hx : x ∈ s) :
     packOut (cylinderEquation.operatorWithin 1 z s x) =
       firstW (pack ∘ z) s x + Q (pack (z x)) (pack (z x))
@@ -47,4 +47,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

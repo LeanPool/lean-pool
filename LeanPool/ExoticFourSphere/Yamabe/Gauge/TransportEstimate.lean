@@ -12,8 +12,6 @@ import Mathlib.Analysis.LocallyConvex.HahnBanach
 import Mathlib.Analysis.Normed.Module.ContinuousInverse
 import Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension
 
-namespace OAI
-
 /-!
 # Homogeneous bootstrap criterion
 
@@ -28,6 +26,8 @@ representation, so are pointwise bounded).
 Then bounded parameters imply bounded solutions in high norm; and converging parameters
 give subconvergence of solutions in high norm.
 -/
+
+namespace ExoticFourSphere
 
 open Set Filter Topology
 
@@ -229,7 +229,7 @@ private theorem left_parametrix :
     ∃ B : F →L[ℝ] E, IsCompactOperator (B ∘L T - ContinuousLinearMap.id ℝ E : E →L[ℝ] E) := by
   let W := LinearMap.ker T.toLinearMap
   have hfd : FiniteDimensional ℝ W := kernel_fd T hc
-  have : CompleteSpace W := FiniteDimensional.complete ℝ W
+  have : CompleteSpace W := FiniteDimensional.completeSpace ℝ W
   obtain ⟨P, hP⟩ := Submodule.ClosedComplemented.of_finiteDimensional W
   let T' := T.prod P
   have hT' : T'.HasLeftInverse := by
@@ -344,7 +344,9 @@ private theorem act_split [LieGroup G] [RegularSpace G]
   · rw [hz]
     exact (Lie.smoothAt_log G).eventually.mono fun _ hx => hx.continuousAt
 
-@[expose] public def transport (a : AffineAction G E) {H : Type*} (e : G → H) (p : E × E) (u : H) : Prop :=
+/-- The condition `∃ g, a.act g p.1 = p.2 ∧ e g = u`. -/
+@[expose] public def transport (a : AffineAction G E) {H : Type*} (e : G → H) (p : E × E) (u
+  : H) : Prop :=
   ∃ g, a.act g p.1 = p.2 ∧ e g = u
 
 public theorem Estimate.good [LieGroup G] [CompleteSpace E] [Hilbertizable E]
@@ -381,4 +383,4 @@ public theorem Estimate.good [LieGroup G] [CompleteSpace E] [Hilbertizable E]
 
 end Yamabe.Gauge.Proper
 
-end OAI
+end ExoticFourSphere

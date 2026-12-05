@@ -23,13 +23,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Gram
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalDifferential
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundleGeometry.TubeIdentities
 
-namespace OAI
-
 /-!
 # Interpreting Comparison as a homothety germ
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 noncomputable section
 namespace Yamabe.Surgery.Drilling.Taper.Transport
 
@@ -56,12 +55,14 @@ private def wrap : P → ℝ × UnitAddCircle × CoreTorus :=
 
 private lemma wrap_smooth {n : ℕ∞} : Smooth n wrap :=
   smooth_fst.prodMk ((smooth_coe_circle.comp smooth_snd.fst).prodMk
-    ((smooth_coe_circle.comp smooth_snd.snd.fst).prodMk (smooth_coe_circle.comp smooth_snd.snd.snd)))
+    ((smooth_coe_circle.comp smooth_snd.snd.fst).prodMk (smooth_coe_circle.comp
+      smooth_snd.snd.snd)))
 
 private lemma wrap_diff (x : P) : diff wrap x = .id ℝ _ := by
   have hc (u : ℝ) : ∀ᶠ v : ℝ in 𝓝 u, coord (u : UnitAddCircle) v = v - u := by
     filter_upwards [Metric.ball_mem_nhds u (show (0:ℝ) < 1/2 by norm_num)] with v hv
-    rw [coord_circle, ← AddCircle.coe_sub, circleLog_coe (by simpa [Metric.mem_ball, dist_eq_norm] using hv)]
+    rw [coord_circle, ← AddCircle.coe_sub, circleLog_coe (by simpa [Metric.mem_ball,
+      dist_eq_norm] using hv)]
   let z : P := (0,x.2)
   have he : (coord (wrap x) ∘ wrap) =ᶠ[𝓝 x] (fun y ↦ y-z) := by
     filter_upwards [continuousAt_snd.fst.eventually (hc x.2.1),
@@ -150,7 +151,8 @@ private lemma warp_inv (hg : ContDiff ℝ ∞ g) {x : P}
     obtain ⟨he,hf,ha,hb⟩ := hv
     simp [ha,hz] at hf
     exact Prod.ext he (Prod.ext hf (Prod.ext ha hb))
-  exact ⟨(LinearEquiv.ofInjectiveEndo (diff (warp g z d) x).toLinearMap hi).toContinuousLinearEquiv, rfl⟩
+  exact ⟨(LinearEquiv.ofInjectiveEndo (diff (warp g z d) x).toLinearMap
+    hi).toContinuousLinearEquiv, rfl⟩
 
 private lemma match_inPolar (hg : ContDiff ℝ ∞ g) (hz : z ≠ 0)
     {b c : DiskBundle.Radial} {x : P}
@@ -214,11 +216,10 @@ public theorem local_maps (hp : Polar) {R t t' : ℝ} {w : A}
 end Yamabe.Surgery.Drilling.Taper.Transport
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
-set_option autoImplicit false
 noncomputable section
 namespace Yamabe.Surgery.Drilling.Taper.Transport
 
@@ -302,11 +303,10 @@ public theorem initial_volume (hv : Volumes) :
 end Yamabe.Surgery.Drilling.Taper.Transport
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
-set_option autoImplicit false
 
 namespace Yamabe.Surgery.Drilling.Taper.Transport
 
@@ -319,7 +319,8 @@ private lemma rel_pull {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {n : ℕ} (e : F ≃L[ℝ] (Fin n → ℝ)) (p : E ≃L[ℝ] F) (q : E →L[ℝ] F) :
     (g.pull q).relativeDensity (g.pull p) = |(q ∘L p.symm.toContinuousLinearMap).det| := by
   let f := p.symm.toContinuousLinearMap ∘L e.symm.toContinuousLinearMap
-  let A := e.toContinuousLinearMap ∘L (q ∘L p.symm.toContinuousLinearMap) ∘L e.symm.toContinuousLinearMap
+  let A := e.toContinuousLinearMap ∘L (q ∘L p.symm.toContinuousLinearMap) ∘L
+    e.symm.toContinuousLinearMap
   have hf : Function.Bijective f := p.symm.bijective.comp e.symm.bijective
   have hp : p.toContinuousLinearMap ∘L f = e.symm.toContinuousLinearMap := by
     exact ContinuousLinearMap.ext fun _ ↦ p.apply_symm_apply _
@@ -328,7 +329,8 @@ private lemma rel_pull {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   have hd : A.det = (q ∘L p.symm.toContinuousLinearMap).det :=
     LinearMap.det_conj (q ∘L p.symm.toContinuousLinearMap).toLinearMap e.toLinearEquiv
   have hn : 0 < g.density e.symm.toContinuousLinearMap := hg.density_pos e.symm.injective
-  rw [Gram.relativeDensity_eq _ _ hf, Gram.density_pull, Gram.density_pull, hp, hq, Gram.density_comp, hd]
+  rw [Gram.relativeDensity_eq _ _ hf, Gram.density_pull, Gram.density_pull, hp, hq,
+    Gram.density_comp, hd]
   exact mul_div_cancel_right₀ _ hn.ne'
 
 public lemma rel_standard (R t : ℝ) : (geometry R t).relativeDensity standard = jac R t := by
@@ -336,7 +338,8 @@ public lemma rel_standard (R t : ℝ) : (geometry R t).relativeDensity standard 
   rw [jac_eq, ← abs_of_pos (solder_det_pos R t w)]
   exact rel_pull (IsGram.std _) (Rn.equiv 4) DiskBundle.std (solder R t w)
 
-public lemma geometry_smooth {R : ℝ} (hR : 1 ≤ R) (n : ℕ∞) (t : ℝ) : (geometry R t).SmoothMetric n :=
+public lemma geometry_smooth {R : ℝ} (hR : 1 ≤ R) (n : ℕ∞) (t : ℝ)
+  : (geometry R t).SmoothMetric n :=
   Bundle.SmoothFiberMetric.of_le (solder_good hR t).metric_one le_top
 
 public lemma standard_smooth (n : ℕ∞) : standard.SmoothMetric n := by
@@ -358,4 +361,4 @@ public lemma polar_ok : Polar where
 
 end Yamabe.Surgery.Drilling.Taper.Transport
 
-end OAI
+end ExoticFourSphere

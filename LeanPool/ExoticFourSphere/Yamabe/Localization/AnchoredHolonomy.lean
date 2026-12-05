@@ -35,12 +35,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.EquationPullbackDef
 import LeanPool.ExoticFourSphere.Yamabe.Localization.CutoffProperties
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.GaugeIsomorphisms
 
-namespace OAI
+/-! # Preliminary estimates -/
+
+namespace ExoticFourSphere
 
 noncomputable section
-
-
-/-! # Preliminary estimates -/
 
 namespace Yamabe.Localization.Holonomy.DistanceEstimates
 open Set Filter MeasureTheory
@@ -110,7 +109,8 @@ theorem conjugate_free
     (h : ∀ a, Spinor.gauge a (SpinGaugeGroup.pos k v) = SpinGaugeGroup.pos k v → a = 1)
     (he : Spinor.gauge g v = v) : g = 1 := by
   have hfix := h (AdjointGaugeGroup.conj (SpinGaugeGroup.adj k) g) (by
-    rw [← SpinGaugeGroup.pos_gauge, SpinGaugeGroup.gauge_conj, map_mul, map_inv, map_mul, SpinGaugeGroup.pos_gauge]
+    rw [← SpinGaugeGroup.pos_gauge, SpinGaugeGroup.gauge_conj, map_mul, map_inv, map_mul,
+      SpinGaugeGroup.pos_gauge]
     change SpinGaugeGroup.pos k (Spinor.gauge g ((SpinGaugeGroup.pos k).symm _)) = _
     rw [ContinuousLinearEquiv.symm_apply_apply, he])
   have hg := SpinGaugeGroup.gauge_conj k g
@@ -135,7 +135,8 @@ theorem nearly_free
   let c (x : Spinor × SpinGaugeGroup × GaugeGroup) := dist x.2.2 1
   have ha : Continuous a := (hd.comp
     ((SpinGaugeGroup.pos.smooth.comp smooth_snd.fst).cle_apply smooth_fst).continuous).pow 2
-  have hb : Continuous b := (((Spinor.gauge.smooth.comp smooth_snd.snd.ginv).cle_apply smooth_fst).continuous.dist
+  have hb : Continuous b := (((Spinor.gauge.smooth.comp smooth_snd.snd.ginv).cle_apply
+    smooth_fst).continuous.dist
     continuous_fst).pow 2
   have hz : ∀ x ∈ K, a x ≤ 0 → b x ≤ 0 → c x ≤ 0 := by
     rintro ⟨v,k,g⟩ _
@@ -175,7 +176,8 @@ theorem vector_deriv
     (hu : (1 : VectorBundle ℝ V).Parallel D u I) (hv : SmoothOn 1 v I) {x : ℝ} (hx : x ∈ I) :
     HasDerivWithinAt (fun t => (u t).symm (v t))
       ((u x).symm ((1 : VectorBundle ℝ V).covariantDerivativeWithin D v I x 1)) I x := by
-  have he := covariantDerivativeWithin_potentialWithin (A := D) hx ud01 rfl (hu.smoothFrameOn x hx) (smoothSectionWithin_one.mpr (hv x hx))
+  have he := covariantDerivativeWithin_potentialWithin (A := D) hx ud01 rfl (hu.smoothFrameOn x
+    hx) (smoothSectionWithin_one.mpr (hv x hx))
   rw [one_covariantDerivativeWithin, hu.potential x hx] at he
   simp at he
   have hs := (smoothFrameOn_one.mp hu.smoothFrameOn).cle_symm.cle_apply hv
@@ -199,7 +201,8 @@ theorem displacement
     (he : γ 1 = γ 0)
     {w : ℝ → ℝ} (hi : IntervalIntegrable w volume 0 1)
     (hle : ∀ t ∈ I,
-      ‖(1 : VectorBundle X V).covariantDerivativeWithin (Connection.push ρ A) v s (γ t) (diffWithin γ I t 1)‖ ^ 2 ≤ w t) :
+      ‖(1 : VectorBundle X V).covariantDerivativeWithin (Connection.push ρ A) v s (γ t)
+        (diffWithin γ I t 1)‖ ^ 2 ≤ w t) :
     dist (ρ ((1 : Bundle X G).parallelTransport A γ)⁻¹ (v (γ 0))) (v (γ 0)) ^ 2 ≤
       ∫ t in (0:ℝ)..1, w t := by
   have hu := Parallel.push (hj.horizontal (convex_Icc ..) ud01 zero01) ρ ud01
@@ -237,8 +240,10 @@ local notation "I" => Icc (0 : ℝ) 1
 theorem combined (α : Lie SO4) (A : GaugeAlgebra) :
     SpinGaugeGroup.pos.dLie (α,A) =
       Spinor.gauge.dLie A + Spinor.scalar (ImaginaryQuaternion.quat (SO4.posProj α)) := by
-  have hg : Spinor.gauge = SpinGaugeGroup.pos.comp SpinGaugeGroup.gauge := SmoothGroupHom.ext fun g => (SpinGaugeGroup.pos_gauge g).symm
-  have hs : SpinGaugeGroup.pos.comp SpinGaugeGroup.spin = Spinor.spin.comp (SmoothGroupHom.fst _ _) :=
+  have hg : Spinor.gauge = SpinGaugeGroup.pos.comp SpinGaugeGroup.gauge :=
+    SmoothGroupHom.ext fun g => (SpinGaugeGroup.pos_gauge g).symm
+  have hs : SpinGaugeGroup.pos.comp SpinGaugeGroup.spin = Spinor.spin.comp (SmoothGroupHom.fst _
+    _) :=
     SmoothGroupHom.ext SpinGaugeGroup.pos_spin
   rw [hg, ← Spinor.dLie_spin]
   have e : (α,A) = SpinGaugeGroup.gauge.dLie A + SpinGaugeGroup.spin.dLie α := by
@@ -265,11 +270,13 @@ theorem nabla_sq
     (x : X) (e : E) (hv : ‖z.v x‖ ≤ L)
     (ha : ‖SO4.posProj (q.rotationConnection x e)‖ ≤ ε)
     {w : ℝ} (hn : ‖q.nablaW 1 z.A z.v s x e‖ ^ 2 ≤ w) :
-    ‖(1 : VectorBundle X Spinor).covariantDerivativeWithin (Connection.push Spinor.gauge z.A) z.v s x e‖ ^ 2 ≤
+    ‖(1 : VectorBundle X Spinor).covariantDerivativeWithin (Connection.push Spinor.gauge z.A)
+      z.v s x e‖ ^ 2 ≤
       2 * w + 2 * (ε * L) ^ 2 := by
   let r := Spinor.scalar (ImaginaryQuaternion.quat (SO4.posProj (q.rotationConnection x e))) (z.v x)
   have h : q.nablaW 1 z.A z.v s x e =
-      (1 : VectorBundle X Spinor).covariantDerivativeWithin (Connection.push Spinor.gauge z.A) z.v s x e + r := by
+      (1 : VectorBundle X Spinor).covariantDerivativeWithin (Connection.push Spinor.gauge z.A)
+        z.v s x e + r := by
     rw [Equation.nablaW, plus_one_aux, one_covariantDerivativeWithin, one_covariantDerivativeWithin]
     change _ + SpinGaugeGroup.pos.dLie (q.rotationConnection x e, z.A x e) (z.v x) = _
     rw [combined, add_apply, ← add_assoc]
@@ -287,7 +294,8 @@ variable [RegularModel X ⊤] [FiniteDimensional ℝ E]
 
 omit [FiniteDimensional ℝ E] in
 theorem approx_loop
-    (hs : UniqueDiffOnLeaves s) (hz : (1 : Bundle X SpinGaugeGroup).SmoothConfigOn ⊤ z s) (hv : ∀ x, ‖z.v x‖ ≤ L)
+    (hs : UniqueDiffOnLeaves s) (hz : (1 : Bundle X SpinGaugeGroup).SmoothConfigOn ⊤ z s) (hv
+      : ∀ x, ‖z.v x‖ ≤ L)
     {γ : ℝ → X} (hγ : Smooth ⊤ γ) (hm : MapsTo γ I s) (he : γ 1 = γ 0)
     (ha : ∀ t ∈ I, ‖SO4.posProj (q.rotationConnection (γ t) (diff γ t 1))‖ ≤ ε)
     {w : ℝ → ℝ} (hw : ContinuousOn w I)
@@ -394,10 +402,12 @@ venues X E
 venues Y F
 
 def testEqn (T : FrameTest X Y) (B : Bundle X SpinGaugeGroup) (q : Equation X) : Equation Y :=
-  (q.pullW T.f T.dom).frameW (B.pull T.f).rotationBundle (1 : Bundle Y SpinGaugeGroup).rotationBundle
+  (q.pullW T.f T.dom).frameW (B.pull T.f).rotationBundle (1 : Bundle Y
+    SpinGaugeGroup).rotationBundle
     (SpinGaugeGroup.rot ∘ T.k) T.dom
 
-variable {o : Orientation X} {b : HybridGeometry X} {B : Bundle X SpinGaugeGroup} {z : Configuration X}
+variable {o : Orientation X} {b : HybridGeometry X} {B : Bundle X SpinGaugeGroup} {z
+  : Configuration X}
   {q : Equation X} {A C t : ℝ}
   {T : FrameTest X Y}
 
@@ -405,7 +415,8 @@ omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompact
     [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
 theorem rotationConnection_eq_of_cutoff_one (hr : Energy.EstimateHypotheses b o q B z A C t)
     {x : X} (hb : b.σ x = 1) :
-    q.rotationConnection x = TwistedAlmostKahler.conn B.rotationBundle q.solderForm b.kahlerData x := by
+    q.rotationConnection x = TwistedAlmostKahler.conn B.rotationBundle q.solderForm b.kahlerData
+      x := by
   conv_lhs => rw [hr.associatedEquation.equation]
   dsimp only [HybridGeometry.equation]
   rw [HybridGeometry.equationCutoff_one (b := b) (x := x) (by rw [hb]; norm_num), one_smul]
@@ -431,16 +442,19 @@ theorem tiny_frame
   rw [diffWithin_of_mem _ hm] at hi
   have hf := (ht.so _ hd).smoothAt hm
   have hg : B.rotationBundle.RegularAt ⊤ (T.f y) := hr.bundle.push SpinGaugeGroup.rot _
-  have hθ : B.rotationBundle.SmoothSolderAt ⊤ q.solderForm (T.f y) := hr.associatedEquation.good.solder _ (mem_univ _)
+  have hθ : B.rotationBundle.SmoothSolderAt ⊤ q.solderForm (T.f y) :=
+    hr.associatedEquation.good.solder _ (mem_univ _)
   have hp : P.RegularAt ⊤ y := hg.pull hf
   have hs : P.SmoothSolderAt ⊤ σ y :=
-    (Solder.RegularAt.pull hθ (hf.of_le le_top) hi : _) -- inhibit propagation across different defeq bundles
+    (Solder.RegularAt.pull hθ (hf.of_le le_top) hi : _)  -- inhibit propagation across different
+    -- defeq bundles
   have hk : P.SmoothBundleMapAt 1 ⊤ R y := by
     rw [← Bundle.rotationBundle_one]
     exact ((ht.ho _ hd).push SpinGaugeGroup.rot).smoothBundleMapAt hm
 
   have ha : (testEqn T B q).rotationConnection y = TwistedAlmostKahler.conn 1 (σ.rotate R) a y := by
-    change P.gaugeWithin (Bundle.rotationBundle 1) R (Connection.pullWithin T.f T.dom q.rotationConnection) T.dom y = _
+    change P.gaugeWithin (Bundle.rotationBundle 1) R (Connection.pullWithin T.f T.dom
+      q.rotationConnection) T.dom y = _
     rw [Bundle.rotationBundle_one, Bundle.gaugeWithin_of_mem_nhds hm,
       TwistedAlmostKahler.conn_rotate a hp hs Bundle.regularAt_one hk]
     apply Bundle.gaugeWithin_congr_right
@@ -457,15 +471,19 @@ theorem tiny_frame
   rfl
 
 omit [FiniteDimensional ℝ F] [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y]
-    [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤] [FiniteDimensional ℝ E]
+    [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤]
+      [FiniteDimensional ℝ E]
     [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
 theorem exists_frame_guard
-    {y : Y} (hb : b.σ (T.f y) = 1) (B : Bundle X SpinGaugeGroup) (q : Equation X) (z : Configuration X) :
-    ∃ k : SpinGaugeGroup, Spinor.distRegularOrbit (SpinGaugeGroup.pos k ((T.configuration B z).v y)) ^ 2 =
+    {y : Y} (hb : b.σ (T.f y) = 1) (B : Bundle X SpinGaugeGroup) (q : Equation X) (z
+      : Configuration X) :
+    ∃ k : SpinGaugeGroup, Spinor.distRegularOrbit (SpinGaugeGroup.pos k ((T.configuration B z).v
+      y)) ^ 2 =
       Energy.regularOrbitDensity b q z (T.f y) := by
   refine ⟨((b.kahlerData (T.f y)).lift (q.solderForm (T.f y)))⁻¹ * (T.k y)⁻¹, ?_⟩
-  rw [Energy.regularOrbitDensity, HybridGeometry.energyCutoff_one (b := b) (x := T.f y) (by rw [hb]; norm_num),
+  rw [Energy.regularOrbitDensity, HybridGeometry.energyCutoff_one (b := b) (x :=
+    T.f y) (by rw [hb]; norm_num),
     one_mul, map_mul, map_inv SpinGaugeGroup.pos (T.k y)]
 
   change Spinor.distRegularOrbit (SpinGaugeGroup.pos _
@@ -497,7 +515,8 @@ omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompact
 in the test frame, on directions of solder norm ≤ 1. -/
 private theorem nabla_frame
     {B : Bundle X SpinGaugeGroup} {z : Configuration X} {q : Equation X}
-    (hB : B.Regular ⊤) (hz : B.SmoothConfig ⊤ z) (hq : Equation.RegularBackground B.rotationBundle q)
+    (hB : B.Regular ⊤) (hz : B.SmoothConfig ⊤ z) (hq : Equation.RegularBackground
+      B.rotationBundle q)
     {T : FrameTest X Y} (ht : T.Regular B)
     (hi : ∀ y ∈ T.dom, (diffWithin T.f T.dom y).IsInvertible)
     {y : Y} (hy : y ∈ T.dom) {v : F} (hv : ‖T.θ q.solderForm y v‖ ≤ 1) :
@@ -508,9 +527,11 @@ private theorem nabla_frame
   let Q' := testEqn T B q
   have hP : P.RegularOn ⊤ T.dom := hB.pull_smoothOn ht.so
   have hQ : Q.RegularBackgroundOn P.rotationBundle T.dom :=
-    (hq.pullW ht.ud uniqueDiffOnLeaves_univ ht.so (mapsTo_univ ..) hi (hB.push SpinGaugeGroup.rot).regularOn : _)
+    (hq.pullW ht.ud uniqueDiffOnLeaves_univ ht.so (mapsTo_univ ..) hi (hB.push
+      SpinGaugeGroup.rot).regularOn : _)
   have hQ' : Q'.RegularBackgroundOn (1 : Bundle Y SpinGaugeGroup).rotationBundle T.dom :=
-    hQ.frameW ht.ud (hP.push SpinGaugeGroup.rot) (Bundle.regularOn_one.push SpinGaugeGroup.rot) (ht.ho.push SpinGaugeGroup.rot)
+    hQ.frameW ht.ud (hP.push SpinGaugeGroup.rot) (Bundle.regularOn_one.push SpinGaugeGroup.rot)
+      (ht.ho.push SpinGaugeGroup.rot)
   have hz1 : B.SmoothConfigOn 1 z univ := (Bundle.smoothConfigOn_univ.mpr hz).of_le le_top
   have hz' := hz1.pullWithin ht.ud uniqueDiffOnLeaves_univ (ht.so.of_le le_top) (mapsTo_univ ..)
     (hB.regularOn.of_le le_top)
@@ -524,7 +545,8 @@ private theorem nabla_frame
       exact pow_le_one₀ (norm_nonneg _) hv
     _ = Q.kinW P (z.pullW T.f T.dom) T.dom y :=
       Equation.kinW_actW ht.ud hy hP Bundle.regularOn_one hQ hz' ((ht.ho _ hy).of_le le_top)
-    _ = _ := Equation.kinW_pullW uniqueDiffOnLeaves_univ ht.ud hy (mapsTo_univ ..) (ht.so.of_le le_top)
+    _ = _ := Equation.kinW_pullW uniqueDiffOnLeaves_univ ht.ud hy (mapsTo_univ ..) (ht.so.of_le
+      le_top)
       (hi y hy) hB.regularOn hq hz1
 
 end
@@ -550,14 +572,16 @@ theorem FrameTest.anchor (L : ℝ) {η : ℝ} (hη : 0 < η) :
       [NormedAddCommGroup F] [NormedSpace ℝ F] [RegularModel Y ⊤] [FiniteDimensional ℝ F]
       [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y]
       [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y]
-      {o : Orientation X} {b : HybridGeometry X} {B : Bundle X SpinGaugeGroup} {z : Configuration X} {q : Equation X} {A C t : ℝ}
+      {o : Orientation X} {b : HybridGeometry X} {B : Bundle X SpinGaugeGroup} {z
+        : Configuration X} {q : Equation X} {A C t : ℝ}
       (_ : Energy.EstimateHypotheses b o q B z A C t)
       {T : FrameTest X Y} (_ : T.Regular B)
       (_ : ∀ y ∈ T.dom, (diffWithin T.f T.dom y).IsInvertible)
       {γ : ℝ → Y} (_ : Smooth ⊤ γ) (_ : MapsTo γ (Icc 0 1) (interior T.dom)) (_ : γ 1 = γ 0)
       (_ : ∀ u ∈ Icc (0:ℝ) 1, b.σ (T.f (γ u)) = 1)
       (_ : ∀ u ∈ Icc (0:ℝ) 1,
-        SmallSpinRateAt (TwistedAlmostKahler.mpull T.f b.kahlerData) (T.θ q.solderForm) (γ u) (Manifolds.diff γ u 1) ε)
+        SmallSpinRateAt (TwistedAlmostKahler.mpull T.f b.kahlerData) (T.θ q.solderForm) (γ u)
+          (Manifolds.diff γ u 1) ε)
       (_ : ∀ u ∈ Icc (0:ℝ) 1, ‖T.θ q.solderForm (γ u) (Manifolds.diff γ u 1)‖ ≤ 1)
       (_ : ∀ x, ‖z.v x‖ ≤ L)
       (_ : Energy.regularOrbitDensity b q z (T.f (γ 0)) ≤ ε)
@@ -586,4 +610,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

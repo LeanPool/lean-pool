@@ -12,15 +12,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SpaceLocalDiffeomorphis
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.Collar
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 
-namespace OAI
-
 /-!
 # Rotation and shear
 
 For the construction of seam identifications, we need affine circle shears
 on the source pants and rotations of the target pants. We also fix a certain
 signed symmetry identifying source and target transverse pants. See
-`OAI.Yamabe.Surgery.Seam.RotationData`. Here are the results about these auxiliary maps.
+`ExoticFourSphere.Yamabe.Surgery.Seam.RotationData`. Here are the results about these auxiliary
+maps.
 
 * Rotation profile `rotAdd` has smooth potential `rotPhase` supported
   away from the ends.
@@ -33,6 +32,8 @@ signed symmetry identifying source and target transverse pants. See
 * The symmetry (isometry) and rotation are smooth with smooth inverses
   and preserve `bdry`.
 -/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Surgery.Seam
@@ -259,7 +260,8 @@ theorem coe_alphaLift {z : Pants} (hz : z ∈ side false) :
 
 private theorem liftPanel_fc (i : Fin 3) (b : Bool) {p t : ℝ} (hp : |p| < width) :
     liftPanel e b (fromCuff i (p,t)) = affineCuff e b i t := by
-  rw [liftPanel_eq e b i (fromCuff_mem_D i _) (by rw [toCuff_fromCuff]; exact (abs_lt.mp hp).2), toCuff_fromCuff]
+  rw [liftPanel_eq e b i (fromCuff_mem_D i _) (by rw [toCuff_fromCuff]; exact (abs_lt.mp hp).2),
+    toCuff_fromCuff]
 
 theorem alpha_cuff (i : Fin 3) {x : ℝ × A} (hx : |x.1| < width) :
     e.alpha (Pants.cuff i x) = e.twist i • x.2 + (e.shift i : A) := by
@@ -338,7 +340,8 @@ variable (f : Fin 3 → ℝ → ℝ)
 
 private theorem rotateBy_band (j : Fin 3) {z : Pants} (hz : z ∈ band j) :
     rotateBy f z =
-      Pants.cuff j ((inverseCollar j z).1, (inverseCollar j z).2 + (f j (inverseCollar j z).1 : A)) := by
+      Pants.cuff j ((inverseCollar j z).1, (inverseCollar j z).2 + (f j (inverseCollar j z).1
+        : A)) := by
   have h : ∃ k, z ∈ band k := ⟨j,hz⟩
   have he : Classical.choose h = j := by
     by_contra hn
@@ -509,4 +512,4 @@ end Yamabe.Surgery.Seam
 
 end
 
-end OAI
+end ExoticFourSphere

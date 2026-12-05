@@ -7,7 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.FormsPullback
 
-namespace OAI
+/-!
+# Toric Corner: Forms Cholesky
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -17,8 +21,11 @@ namespace Yamabe.Surgery.ToricCorner
 
 namespace MetricCoefficients
 
+/-- Second scale defined by `Real.sqrt (d.matrix 1 1)`. -/
 def secondScale (d : MetricCoefficients) : ℝ := Real.sqrt (d.matrix 1 1)
+/-- First scale defined by `Real.sqrt d.matrix.det / d.secondScale`. -/
 def firstScale (d : MetricCoefficients) : ℝ := Real.sqrt d.matrix.det / d.secondScale
+/-- Shear coefficient defined by `d.matrix 1 0 / d.matrix 1 1`. -/
 def shearCoefficient (d : MetricCoefficients) : ℝ := d.matrix 1 0 / d.matrix 1 1
 
 def lower (d : MetricCoefficients) : Mat :=
@@ -110,20 +117,24 @@ theorem IsPositive.lower_inv (h : d.IsPositive) :
   fin_cases i <;> fin_cases j <;> simp [lower] <;> field_simp
 
 theorem IsPositive.inv_U_explicit (h : d.IsPositive) :
-    d.matrix⁻¹ = !![d.firstScale⁻¹^2, -d.shearCoefficient * d.firstScale⁻¹^2; -d.shearCoefficient * d.firstScale⁻¹^2, d.secondScale⁻¹^2 + d.shearCoefficient^2 * d.firstScale⁻¹^2] := by
+    d.matrix⁻¹ = !![d.firstScale⁻¹^2, -d.shearCoefficient * d.firstScale⁻¹^2;
+      -d.shearCoefficient * d.firstScale⁻¹^2, d.secondScale⁻¹^2 + d.shearCoefficient^2
+      * d.firstScale⁻¹^2] := by
   rw [h.inv_U, ← Matrix.transpose_nonsing_inv, h.lower_inv]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, div_eq_mul_inv] <;>
     ring
 
 theorem IsPositive.momentumNormSq_explicit (h : d.IsPositive) (x : Vec) :
-    d.momentumNormSq x = (d.firstScale * x 0)^2 + (d.secondScale * (x 1 + d.shearCoefficient * x 0))^2 := by
+    d.momentumNormSq x = (d.firstScale * x 0)^2 + (d.secondScale * (x 1 + d.shearCoefficient
+      * x 0))^2 := by
   rw [momentumNormSq, h.U_shear]
   simp [dotProduct, Matrix.mulVec, Fin.sum_univ_two, shearMatrix]
   ring
 
 theorem IsPositive.sq_angularNorm_explicit (h : d.IsPositive) (x : Vec) :
-    d.angularNorm x ^ 2 = (d.firstScale⁻¹ * (x 0 - d.shearCoefficient * x 1))^2 + (d.secondScale⁻¹ * x 1)^2 := by
+    d.angularNorm x ^ 2 = (d.firstScale⁻¹ * (x 0 - d.shearCoefficient * x 1))^2
+      + (d.secondScale⁻¹ * x 1)^2 := by
   rw [h.sq_angularNorm, h.inv_U_explicit]
   simp [dotProduct, Matrix.mulVec, Fin.sum_univ_two]
   ring
@@ -163,4 +174,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,11 +9,11 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Asymptotics.Lemmas
 public import Mathlib.Analysis.Convex.Basic
 
-namespace OAI
-
 /-!
 # Homotopies used with Thom classes
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Cohomology.AlexanderSpanier.ThomCocycle
 
@@ -42,7 +42,6 @@ public lemma near_homotopy (f g : C(X, E))
     · rw [div_le_iff₀ (norm_pos_iff.mpr hfy)]
       dsimp [d]
       linarith only [hy]
-
   have wc : Continuous w := by
     apply continuous_iff_continuousAt.mpr
     intro x
@@ -70,7 +69,6 @@ public lemma near_homotopy (f g : C(X, E))
     rw [← norm_smul, eq_neg_of_add_eq_zero_right h0, norm_neg]
   rw [Real.norm_eq_abs, abs_of_nonneg (div_nonneg t.2.1 (wpos _).le),
     div_mul_eq_mul_div, eq_div_iff (wpos _).ne'] at hz
-
   linarith only [hz, hd, mul_pos p (wpos x), mul_le_mul_of_nonneg_right t.2.2 (norm_nonneg (d x))]
 
 /-- Given open convex U containing x, and K compact, expand centered at
@@ -91,10 +89,10 @@ public lemma expanding_homotopy {U : Set E} (ho : IsOpen U)
   obtain ⟨V, W, hVo, _, hV, hW, hVW⟩ :=
     generalized_tube_lemma isCompact_singleton hK (ho.preimage fc) f0
   obtain ⟨r, rpos, hr⟩ : ∃ r : ℝ, 0 < r ∧ r ∈ V ∩ Iic 1 :=
-    (Eventually.and (show ∀ᶠ r : ℝ in 𝓝[>] 0, 0 < r from self_mem_nhdsWithin) (mem_nhdsWithin_of_mem_nhds
+    (Eventually.and (show ∀ᶠ r : ℝ in 𝓝[>] 0, 0 < r from self_mem_nhdsWithin)
+      (mem_nhdsWithin_of_mem_nhds
       (inter_mem (hVo.mem_nhds (hV rfl)) (Iic_mem_nhds zero_lt_one))) :
         ∀ᶠ r : ℝ in 𝓝[>] 0, 0 < r ∧ r ∈ V ∩ Iic 1).exists
-
   have r1 : r ≤ 1 := hr.2
   let q (t : unitInterval) := 1 - (1 - r)*(t:ℝ)
   have qc : Continuous q := by unfold q; fun_prop
@@ -113,7 +111,6 @@ public lemma expanding_homotopy {U : Set E} (ho : IsOpen U)
     rw [add_sub_cancel_right, smul_inv_smul₀ (qp t).ne', sub_add_cancel]
   refine ⟨h, fun y ↦ ?_, ?_, ?_⟩
   · simp [h, f, q]
-
   · have e : q 1 = r := by simp [q]
     refine ⟨f '' ({r} ×ˢ K), (isCompact_singleton.prod hK).image fc,
       ?_, fun y hy ↦ ⟨(q 1, h (1,y)), ⟨e,hy⟩, inv 1 y⟩⟩
@@ -132,4 +129,4 @@ public lemma expanding_homotopy {U : Set E} (ho : IsOpen U)
 
 end Yamabe.Cohomology.AlexanderSpanier.ThomCocycle
 
-end OAI
+end ExoticFourSphere

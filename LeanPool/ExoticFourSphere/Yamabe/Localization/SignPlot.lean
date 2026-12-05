@@ -14,13 +14,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerValid
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerTorsion
 import LeanPool.ExoticFourSphere.Yamabe.Localization.SignBranches
 
-namespace OAI
-
 /-!
 # Continuity of plotted sign signals up to a cut
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -56,7 +54,8 @@ public theorem plotWithin
   have hc : ContinuousWithinAt (fun y => f (q y) (ω (q y))) K x :=
     ((h.eval _ trivial ω hω hmem).1.continuousAt.comp hq.continuousAt).continuousWithinAt
   let v := pullForm q ω
-  have hv : ((1 : VectorBundle X ℝ).forms 2).SmoothSectionAt ⊤ v x := hω.pullForm_one (hq.smoothAt.of_le le_top)
+  have hv : ((1 : VectorBundle X ℝ).forms 2).SmoothSectionAt ⊤ v x :=
+    hω.pullForm_one (hq.smoothAt.of_le le_top)
   have hinv : ∀ᶠ y in 𝓝 x, Alternating.pull (diff q y).inverse (v y) = ω (q y) := by
     filter_upwards [hq.eventually] with y hy
     change Alternating.pull _ (Alternating.pull _ _) = _
@@ -83,15 +82,14 @@ public theorem plotWithin
 end Yamabe.Localization.Sign
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Continuity of plotted sign signals up to a cut
 -/
 
-set_option autoImplicit false
 
 namespace Yamabe.Localization
 
@@ -104,8 +102,10 @@ venues X E
 venues Y F
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F] [MeasurableSpace Y]
-    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F]
+      [MeasurableSpace Y]
+    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y]
+      [Unparameterized Y] in
 /-- Continuity up to a cut: compatibility of the local axis lift with the target axis
 is assumed only within `K`. -/
 public theorem SignTest.plotWithin
@@ -122,4 +122,4 @@ public theorem SignTest.plotWithin
 
 end Yamabe.Localization
 
-end OAI
+end ExoticFourSphere

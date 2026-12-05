@@ -10,11 +10,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundleSpinAxialSymme
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.CentralizerCoordinates
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.SmoothGroups
 
-namespace OAI
-
 /-! Parallel boundary gauges. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -47,4 +45,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

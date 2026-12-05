@@ -9,13 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Continuation.LocalSplitting
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Algebra.Group.Basic
 
-namespace OAI
-
 /-! Principal bundle utilities for the double-fibration argument. -/
+
+namespace ExoticFourSphere
 
 open Set Topology TopologicalSpace Function
 
-set_option autoImplicit false
 
 public section
 namespace Yamabe.Continuation.RationalCohomology
@@ -50,7 +49,7 @@ theorem oe [TopologicalSpace B] (h : BundleChart p U f) (hp : Continuous p) (hu 
 
 theorem of_inverse (hf : Continuous f) (hfU : ∀ d, p (f d) ∈ U)
     (g : ↥(p ⁻¹' U) → D) (hg : Continuous g)
-    (hl : ∀ d, g ⟨f d,hfU d⟩ = d) (hr : ∀ x, f (g x) = x.val) : BundleChart p U f := by
+    (hl : ∀ d, g ⟨f d, hfU d⟩ = d) (hr : ∀ x, f (g x) = x.val) : BundleChart p U f := by
   let e : D ≃ₜ ↥(p ⁻¹' U) :=
     ⟨⟨_,_,hl,fun x => Subtype.ext (hr x)⟩, hf.subtype_mk _, hg⟩
   exact ⟨show IsEmbedding (Subtype.val ∘ e) from .comp .subtypeVal e.isEmbedding,
@@ -129,9 +128,11 @@ local triviality criterion.
 -/
 structure Principal (G X B : Type) [TopologicalSpace G] [Group G]
     [TopologicalSpace X] [TopologicalSpace B] where
+  /-- P of `Principal`, of type `X → B`. -/
   p : X → B
   cont : Continuous p
   split : HasLocalSections p
+  /-- Act of `Principal`, of type `G → X → X`. -/
   act : G → X → X
   action : Continuous (Function.uncurry act)
   one (x) : act 1 x = x
@@ -151,7 +152,7 @@ theorem act_cont {Z : Type*} [TopologicalSpace Z] {g : Z → G} {x : Z → X}
 
 theorem proj_act (g x) : P.p (P.act g x) = P.p x := ((P.orbit _ _).mpr ⟨g,rfl⟩).symm
 
-theorem frame {U : Set B} (s : C(U,X)) (hs : ∀ u, P.p (s u) = u.val) :
+theorem frame {U : Set B} (s : C(U, X)) (hs : ∀ u, P.p (s u) = u.val) :
     BundleChart P.p U (fun z : U × G => P.act z.2 (s z.1)) := by
   let f (z : U × G) := P.act z.2 (s z.1)
   have hf : ∀ z, P.p (f z) = z.1.val := fun z => (P.proj_act ..).trans (hs _)
@@ -176,4 +177,4 @@ end Principal
 end Yamabe.Continuation.RationalCohomology
 end
 
-end OAI
+end ExoticFourSphere

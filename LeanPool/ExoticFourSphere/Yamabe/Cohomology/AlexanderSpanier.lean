@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.CochainQuotient
 
-namespace OAI
-
 /-!
 # Alexander–Spanier cochains, core
 
@@ -23,6 +21,8 @@ Cochains (`: A X`) form a ℚ-algebra under the cup product, written `*`.
 - `supp`: closed support of a cochain.
 - `A.point`, `A.embed`: from/to all scalar-valued functions (degree 0 cochains).
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -61,11 +61,11 @@ public section
   obtain ⟨b,rfl⟩ := of_surjective a
   exact of b
 
-def pull (f : C(X,Y)) : cochainComplex Y →ₐ[ℚ] cochainComplex X :=
+def pull (f : C(X, Y)) : cochainComplex Y →ₐ[ℚ] cochainComplex X :=
   desc (of.comp (TupleCochain.pull f)) fun _ _ h =>
     of_eq.mpr fun x => ((of_eq.mp h) _).pull (f.continuous.tendsto x)
 
-theorem pull_of (f : C(X,Y)) (a : TupleCochain Y) : pull f (of a) = of (TupleCochain.pull f a) :=
+theorem pull_of (f : C(X, Y)) (a : TupleCochain Y) : pull f (of a) = of (TupleCochain.pull f a) :=
   desc_of _ _ _
 
 def σ : cochainComplex X →ₐ[ℚ] cochainComplex X :=
@@ -81,7 +81,7 @@ theorem σ_of (a : TupleCochain X) : σ (of a) = of (TupleCochain.σ a) :=
   ext x l
   simp
 
-theorem pull_comp (g : C(Y,Z)) (f : C(X,Y)) (a : cochainComplex Z) :
+theorem pull_comp (g : C(Y, Z)) (f : C(X, Y)) (a : cochainComplex Z) :
     pull (g.comp f) a = pull f (pull g a) := by
   induction a using cochainComplex.induction with | of a =>
   rw [pull_of, pull_of, pull_of]
@@ -89,26 +89,27 @@ theorem pull_comp (g : C(Y,Z)) (f : C(X,Y)) (a : cochainComplex Z) :
   ext x l
   simp [TupleCochain.pull_run]
 
-theorem d_pull (f : C(X,Y)) (a : cochainComplex Y) : (cochainComplex X).d (pull f a) = pull f
+theorem d_pull (f : C(X, Y)) (a : cochainComplex Y) : (cochainComplex X).d (pull f a) = pull f
     ((cochainComplex Y).d a) := by
   induction a using cochainComplex.induction with | of a =>
   rw [pull_of, d_of, d_of, pull_of, TupleCochain.pull_d]
 
-theorem p_pull (f : C(X,Y)) (n : ℤ) (a : cochainComplex Y) :
+theorem p_pull (f : C(X, Y)) (n : ℤ) (a : cochainComplex Y) :
     (cochainComplex X).p n (pull f a) = pull f ((cochainComplex Y).p n a) := by
   induction a using cochainComplex.induction with | of a =>
   rw [pull_of, p_of, p_of, pull_of, TupleCochain.pull_p]
 
-theorem σ_pull (f : C(X,Y)) (a : cochainComplex Y) : σ (pull f a) = pull f (σ a) := by
+theorem σ_pull (f : C(X, Y)) (a : cochainComplex Y) : σ (pull f a) = pull f (σ a) := by
   induction a using cochainComplex.induction with | of a =>
   rw [pull_of, σ_of, σ_of, pull_of, TupleCochain.pull_σ]
 
-@[expose] def pullbackHom (f : C(X,Y)) : RationalComplex.Hom (cochainComplex Y) (cochainComplex X) where
+@[expose] def pullbackHom (f : C(X, Y)) : RationalComplex.Hom (cochainComplex Y) (cochainComplex
+  X) where
   f := (pull f).toLinearMap
   d := d_pull f
   p := p_pull f
 
-theorem pullHom_apply (f : C(X,Y)) (a : cochainComplex Y) : pullbackHom f a = pull f a := rfl
+theorem pullHom_apply (f : C(X, Y)) (a : cochainComplex Y) : pullbackHom f a = pull f a := rfl
 
 @[simp] theorem σ_σ (a : cochainComplex X) : σ (σ a) = a := by
   induction a using cochainComplex.induction with | of a =>
@@ -142,13 +143,15 @@ theorem p_negative (n : ℤ) (hn : n < 0) (a : cochainComplex X) : (cochainCompl
   rw [p_of, TupleCochain.p_neg_index hn, map_zero]
 
 theorem p_p_mul (m n : ℤ) (a b : cochainComplex X) :
-    (cochainComplex X).p (m+n) ((cochainComplex X).p m a * b) = (cochainComplex X).p m a * (cochainComplex X).p n b := by
+    (cochainComplex X).p (m+n) ((cochainComplex X).p m a * b) = (cochainComplex X).p m a
+      * (cochainComplex X).p n b := by
   induction a using cochainComplex.induction with | of a =>
   induction b using cochainComplex.induction with | of b =>
   rw [p_of, ← map_mul, p_of, TupleCochain.p_mul_left, add_sub_cancel_left, map_mul, p_of]
 
 theorem p_mul_p (m n : ℤ) (a b : cochainComplex X) :
-    (cochainComplex X).p (m+n) (a * (cochainComplex X).p n b) = (cochainComplex X).p m a * (cochainComplex X).p n b := by
+    (cochainComplex X).p (m+n) (a * (cochainComplex X).p n b) = (cochainComplex X).p m a
+      * (cochainComplex X).p n b := by
   induction a using cochainComplex.induction with | of a =>
   induction b using cochainComplex.induction with | of b =>
   rw [p_of, ← map_mul, p_of, TupleCochain.p_mul_right, add_sub_cancel_right, map_mul, p_of]
@@ -165,8 +168,9 @@ theorem RationalComplex.HasDegree.mul {m n : ℤ} {a b : cochainComplex X}
   simpa only [ha.eq,hb.eq] using cochainComplex.p_p_mul m n a b
 
 theorem RationalComplex.HasDegree.A_pull {n : ℤ} {a : cochainComplex Y}
-    (ha : (cochainComplex Y).HasDegree n a) (f : C(X,Y)) :
-    (cochainComplex X).HasDegree n (cochainComplex.pull f a) := by rw [RationalComplex.HasDegree, cochainComplex.p_pull, ha.eq]
+    (ha : (cochainComplex Y).HasDegree n a) (f : C(X, Y)) :
+    (cochainComplex X).HasDegree n (cochainComplex.pull f a) := by rw
+      [RationalComplex.HasDegree, cochainComplex.p_pull, ha.eq]
 
 theorem RationalComplex.HasDegree.σ_eq {n : ℤ} {a : cochainComplex X}
     (ha : (cochainComplex X).HasDegree n a) :
@@ -189,7 +193,8 @@ theorem trans (h : GermEq x a b) (k : GermEq x b c) : GermEq x a c := TupleCocha
 theorem of_iff {a b : TupleCochain X} : GermEq x (of a) (of b) ↔ TupleCochain.GermEq x a b := by
   have a' := of_eq.mp (of_rep (of a)) x
   have b' := of_eq.mp (of_rep (of b)) x
-  exact ⟨fun h => a'.symm.trans ((TupleCochain.GermEq.trans h) b'), fun h => a'.trans (h.trans b'.symm)⟩
+  exact ⟨fun h => a'.symm.trans ((TupleCochain.GermEq.trans h) b'), fun h =>
+    a'.trans (h.trans b'.symm)⟩
 
 theorem of_zero_iff {a : TupleCochain X} : GermEq x (of a) 0 ↔ TupleCochain.GermEq x a 0 := by
   simpa using (of_iff (x := x) (a := a) (b := 0))
@@ -238,12 +243,12 @@ theorem σ (h : GermEq x a a') : GermEq x (cochainComplex.σ a) (cochainComplex.
   rw [← of_rep a, ← of_rep a', σ_of, σ_of, of_iff]
   exact TupleCochain.GermEq.σ h
 
-theorem pull {y : Y} {f : C(Y,X)} (h : GermEq (f y) a b) :
+theorem pull {y : Y} {f : C(Y, X)} (h : GermEq (f y) a b) :
     GermEq y (cochainComplex.pull f a) (cochainComplex.pull f b) := by
   rw [← of_rep a, ← of_rep b, pull_of, pull_of, of_iff]
   exact TupleCochain.GermEq.pull h (f.continuous.tendsto y)
 
-theorem pull_congr {y : Y} {f g : C(Y,X)} (hfg : f =ᶠ[𝓝 y] g) (a : cochainComplex X) :
+theorem pull_congr {y : Y} {f g : C(Y, X)} (hfg : f =ᶠ[𝓝 y] g) (a : cochainComplex X) :
     GermEq y (cochainComplex.pull f a) (cochainComplex.pull g a) := by
   rw [← of_rep a, pull_of, pull_of, of_iff]
   refine ⟨_, hfg, TupleCochain.agrees_iff.mpr ?_⟩
@@ -253,7 +258,7 @@ theorem pull_congr {y : Y} {f g : C(Y,X)} (hfg : f =ᶠ[𝓝 y] g) (a : cochainC
   rw [TupleCochain.pull_run,TupleCochain.pull_run,h0,h1]
 
 /-- Equality of pullback germs descends along local surjections. -/
-theorem of_pull {y : Y} {f : C(Y,X)}
+theorem of_pull {y : Y} {f : C(Y, X)}
     (hf : ∀ s ∈ 𝓝 y, f '' s ∈ 𝓝 (f y))
     (h : GermEq y (cochainComplex.pull f a) (cochainComplex.pull f b)) :
     GermEq (f y) a b := by
@@ -272,7 +277,7 @@ theorem of_pull {y : Y} {f : C(Y,X)}
   obtain ⟨k,rfl,hk⟩ := hk
   simpa only [TupleCochain.pull_run] using TupleCochain.agrees_iff.mp h w hw k hk
 
-theorem pull_iff {f : C(Y,X)} (hf : IsOpenMap f) (y : Y) :
+theorem pull_iff {f : C(Y, X)} (hf : IsOpenMap f) (y : Y) :
     GermEq y (cochainComplex.pull f a) (cochainComplex.pull f b) ↔ GermEq (f y) a b :=
   ⟨of_pull (fun _ => hf.image_mem_nhds),pull⟩
 
@@ -330,7 +335,7 @@ theorem supp_p (n : ℤ) (a : cochainComplex X) : supp ((cochainComplex X).p n a
     compl_subset_compl.mp fun _ h => notMem_supp.mpr (by simpa using (notMem_supp.mp h).σ)
   exact Subset.antisymm (h a) (by simpa using h (cochainComplex.σ a))
 
-theorem supp_pull (f : C(Y,X)) (a : cochainComplex X) : supp
+theorem supp_pull (f : C(Y, X)) (a : cochainComplex X) : supp
     (cochainComplex.pull f a) ⊆ f ⁻¹' supp a := by
   apply compl_subset_compl.mp
   intro y h
@@ -338,19 +343,19 @@ theorem supp_pull (f : C(Y,X)) (a : cochainComplex X) : supp
   have k := notMem_supp.mp (show f y ∉ supp a from h)
   simpa using k.pull
 
-theorem supp_pull_of_open {f : C(Y,X)} (hf : IsOpenMap f) (a : cochainComplex X) :
+theorem supp_pull_of_open {f : C(Y, X)} (hf : IsOpenMap f) (a : cochainComplex X) :
     supp (cochainComplex.pull f a) = f ⁻¹' supp a := by
   ext y
   simp only [mem_preimage]
   apply not_iff_not.mp
   rw [notMem_supp, notMem_supp, ← GermEq.pull_iff hf y, map_zero]
 
-theorem cochainComplex.pull_eq {f : C(Y,X)} (hf : IsOpenMap f) {a b : cochainComplex X} :
+theorem cochainComplex.pull_eq {f : C(Y, X)} (hf : IsOpenMap f) {a b : cochainComplex X} :
     cochainComplex.pull f a = cochainComplex.pull f b ↔ ∀ y, GermEq (f y) a b :=
   ⟨fun h y => (GermEq.pull_iff hf y).mp (by rw [h]; exact .refl),
    fun h => GermEq.ext fun y => (h y).pull⟩
 
-theorem cochainComplex.pull_surjective (f : C(Y,X)) (hf : Function.Injective f) :
+theorem cochainComplex.pull_surjective (f : C(Y, X)) (hf : Function.Injective f) :
     Function.Surjective (cochainComplex.pull f) := by
   intro a
   rcases isEmpty_or_nonempty Y with h|h
@@ -358,7 +363,8 @@ theorem cochainComplex.pull_surjective (f : C(Y,X)) (hf : Function.Injective f) 
   let g := Function.invFun f
   refine ⟨cochainComplex.of (TupleCochain.pull g (cochainComplex.representative a)), ?_⟩
   have hgf : g ∘ f = id := funext (Function.leftInverse_invFun hf)
-  rw [cochainComplex.pull_of, ← TupleCochain.pull_comp, hgf, TupleCochain.pull_id, cochainComplex.of_rep]
+  rw [cochainComplex.pull_of, ← TupleCochain.pull_comp, hgf, TupleCochain.pull_id,
+    cochainComplex.of_rep]
 
 namespace cochainComplex
 
@@ -382,16 +388,17 @@ theorem point_of (a : TupleCochain X) : point (of a) = fun x => a.run x [] := de
   rw [← of_discrete, point_of]
   rfl
 
-@[simp] theorem embed_point (a : cochainComplex X) : embed (point a) = (cochainComplex X).p 0 a := by
+@[simp] theorem embed_point (a : cochainComplex X) : embed (point a) = (cochainComplex X).p 0 a
+  := by
   induction a using cochainComplex.induction with | of a =>
   rw [point_of,p_of,TupleCochain.p_zero_eq,of_discrete]
 
-theorem point_pull (f : C(X,Y)) (a : cochainComplex Y) : point (pull f a) = point a ∘ f := by
+theorem point_pull (f : C(X, Y)) (a : cochainComplex Y) : point (pull f a) = point a ∘ f := by
   induction a using cochainComplex.induction with | of a =>
   rw [pull_of, point_of, point_of]
   rfl
 
-theorem pull_embed (f : C(X,Y)) (g : Y → ℚ) : pull f (embed g) = embed (g ∘ f) := by
+theorem pull_embed (f : C(X, Y)) (g : Y → ℚ) : pull f (embed g) = embed (g ∘ f) := by
   rw [← of_discrete, pull_of, TupleCochain.pull_discrete, of_discrete]
 
 @[simp] theorem point_d (a : cochainComplex X) : point ((cochainComplex X).d a) = 0 := by
@@ -451,4 +458,4 @@ end Yamabe.Cohomology.AlexanderSpanier
 
 end
 
-end OAI
+end ExoticFourSphere

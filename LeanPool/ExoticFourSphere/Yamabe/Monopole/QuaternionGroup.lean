@@ -11,11 +11,11 @@ import Mathlib.Analysis.Normed.Algebra.QuaternionExponential
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.LieData.Construction
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-namespace OAI
-
 /-!
 # Exponential on Sp(1), in imaginary quaternion coordinates
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -83,11 +83,13 @@ end Sp1
 
 namespace CircleLie
 
+/-- Log defined by `(ExpLog.log (z : ℂ)).im`. -/
 def log (z : Circle) : ℝ := (ExpLog.log (z : ℂ)).im
 
 theorem log_exp : ∀ᶠ t in 𝓝 (0 : ℝ), log (Circle.exp t) = t := by
   have h : Tendsto (fun t : ℝ => (t:ℂ) * Complex.I) (𝓝 (0 : ℝ)) (𝓝 (0 : ℂ)) := by
-    simpa using (Complex.continuous_ofReal.fun_mul continuous_const (g := fun _ => Complex.I)).tendsto 0
+    simpa using (Complex.continuous_ofReal.fun_mul continuous_const (g := fun _ =>
+      Complex.I)).tendsto 0
   filter_upwards [h.eventually ExpLog.log_exp] with t ht
   rw [log, Circle.coe_exp, Complex.exp_eq_exp_ℂ, ht]; simp
 
@@ -107,9 +109,9 @@ end CircleLie
 end Yamabe.Monopole
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Lie group structures on Circle and Sp1
@@ -203,9 +205,11 @@ theorem smooth_coe : Smooth ⊤ (fun z : Circle => (z : ℂ)) :=
   fun x => sa_ambient embed.continuous .id id x (fun _ => rfl) contDiffAt_id
 
 theorem smooth_exp : Smooth ⊤ Circle.exp :=
-  fun x => sa_ambient (Y:=Circle) (f:=Circle.exp) continuous_id embed (fun t : ℝ => NormedSpace.exp ((t:ℂ) * Complex.I)) x
+  fun x => sa_ambient (Y:=Circle) (f:=Circle.exp) continuous_id embed (fun t : ℝ =>
+    NormedSpace.exp ((t:ℂ) * Complex.I)) x
     (by simp [Circle.coe_exp, Complex.exp_eq_exp_ℂ])
-    ((ExpLog.contDiff_exp ω).comp (Complex.ofRealCLM.contDiff.mul (contDiff_const (c := Complex.I)))).contDiffAt
+    ((ExpLog.contDiff_exp ω).comp (Complex.ofRealCLM.contDiff.mul (contDiff_const (c :=
+      Complex.I)))).contDiffAt
 
 theorem sa_log : SmoothAt ⊤ log 1 :=
   sa_ambient embed.continuous .id (Complex.im ∘ ExpLog.log) 1 (fun _ => rfl)
@@ -220,6 +224,7 @@ theorem smooth_diag : Smooth ⊤ diag :=
     Quaternion.ofComplex x (fun _ => rfl)
     Quaternion.ofComplex.toLinearMap.toContinuousLinearMap.contDiff.contDiffAt
 
+/-- Diag g defined by `⟨diag, smooth_diag⟩`. -/
 def diagG : Circle →G Sp1 := ⟨diag, smooth_diag⟩
 
 @[simp] theorem diagG_apply (z : Circle) : diagG z = diag z := rfl
@@ -278,4 +283,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

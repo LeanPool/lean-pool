@@ -12,11 +12,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Sobolev.HartleyPartialDerivatives
 import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Hartley
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-namespace OAI
-
 /-!
 Elementary calculus for the orthonormal frame derivatives on the torus.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -74,8 +74,10 @@ theorem contDiff_lift_of_smooth (hf : Smooth 1 f) :
   have htx : Tendsto torusQuotient (𝓝 x) (𝓝 x₀) := continuous_torusQuotient.continuousAt
   filter_upwards [htx.eventually he, Metric.ball_mem_nhds x (show 0 < (1/2 : ℝ) by norm_num)]
     with z hz h
-  change g (Space.parameter x₀) (torusLog (torusQuotient z - torusQuotient x)) = f (torusQuotient z) at hz
-  rw [← torusQuotient_sub, torusLog_torusQuotient (by simpa [Metric.mem_ball, dist_eq_norm] using h)] at hz
+  change g (Space.parameter x₀) (torusLog (torusQuotient z - torusQuotient x))
+    = f (torusQuotient z) at hz
+  rw [← torusQuotient_sub, torusLog_torusQuotient (by simpa [Metric.mem_ball,
+    dist_eq_norm] using h)] at hz
   exact hz.symm
 
 theorem continuous_of_continuous_lift {X : Type*} [TopologicalSpace X] {f : Tor3 → X}
@@ -200,7 +202,8 @@ private theorem cf_diff_aux (hf : ContDiff ℝ 1 (f ∘ torusQuotient)) (v : Fin
 
 /-- The Hartley coefficient of a derivative. -/
 theorem cf_sliceDerivative (hf : Smooth 1 f) (i) (n) :
-    hartleyCoefficient (sliceDerivative i f) n = -Boundary.freq n (Hexagonal.e i) • hartleyCoefficient f (-n) := by
+    hartleyCoefficient (sliceDerivative i f) n = -Boundary.freq n (Hexagonal.e i) •
+      hartleyCoefficient f (-n) := by
   unfold sliceDerivative
   rw [cf_diff_aux (contDiff_lift_of_smooth hf)]
   simp [Boundary.freq, casFreq_apply, Finset.mul_sum, mul_assoc]
@@ -240,4 +243,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

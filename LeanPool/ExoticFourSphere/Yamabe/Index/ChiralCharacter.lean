@@ -8,11 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Index.LiftedCharacter
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.ChiralAction
 
-namespace OAI
-
 /-! Target character of the matter representation. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -70,7 +68,8 @@ private lemma triple {α β γ : Type} [Fintype α] [Fintype β] [Fintype γ]
 
 private lemma weighted_four (t : ℝ) (a b c : Sp1) :
     ∑ i, entry t i * Spinor.four a b c 1 i i =
-      ((doublet a * doublet b * doublet c + t * (doublet a * (doublet b ^ 2 - 1) * 2) : ℝ) : ℂ) := by
+      ((doublet a * doublet b * doublet c + t * (doublet a * (doublet b ^ 2 - 1) * 2) : ℝ) : ℂ)
+        := by
   simp only [Fintype.sum_sum_type, Fintype.sum_prod_type, Spinor.four,
     Spinor.tensor_ll, Spinor.tensor_rr, entry]
   rw [triple, triple, square_mat]
@@ -128,4 +127,4 @@ end Yamabe.Index.Character
 
 end
 
-end OAI
+end ExoticFourSphere

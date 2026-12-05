@@ -7,9 +7,9 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FilterLimit.Space
 
-namespace OAI
-
 /-! Removing the missing leaf of a cloud product. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -25,7 +25,8 @@ variable {s : Set (FilterLimit l × X)}
 
 theorem regularSlices_subset : regularSlices s ⊆ s := inter_subset_left
 
-@[simp] theorem mem_regularSlices {p : FilterLimit l × X} : p ∈ regularSlices s ↔ p ∈ s ∧ p.1 ≠ .limitPoint := Iff.rfl
+@[simp] theorem mem_regularSlices {p : FilterLimit l × X} : p ∈ regularSlices s ↔ p ∈ s ∧
+  p.1 ≠ .limitPoint := Iff.rfl
 
 @[simp] theorem preimage_regularSlices_at (i : I) :
     Prod.mk (.at i) ⁻¹' regularSlices s = Prod.mk (.at i) ⁻¹' s := by
@@ -50,4 +51,4 @@ end Yamabe.Uhlenbeck.Compactness
 
 end
 
-end OAI
+end ExoticFourSphere

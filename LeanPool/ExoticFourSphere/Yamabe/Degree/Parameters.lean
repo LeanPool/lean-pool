@@ -8,15 +8,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothWithin.PartialDerivative
 public import LeanPool.ExoticFourSphere.Yamabe.Degree.FamilyContinuity
 
-namespace OAI
-
 /-!
 # Parametrized equations
 
 Joint smoothness with parameters, in the extendible sense of Manifolds, is enough
 for continuity in parameters of the Banach vertical derivative.
 -/
-set_option autoImplicit false
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Degree
@@ -42,4 +41,4 @@ end Yamabe.Degree
 
 end
 
-end OAI
+end ExoticFourSphere

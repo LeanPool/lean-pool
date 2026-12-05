@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.RelativeDegree
 public import LeanPool.ExoticFourSphere.Yamabe.Degree.EquationEmbedding
 
-namespace OAI
-
 /-!
 # Gauge problem inclusions and inert caps
 
@@ -19,7 +17,7 @@ The elimination statements use the following hypotheses.
 * `Yamabe.TorusCap.Cigar.KernelElimination.result`: elimination of a regular decoupled cap.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -36,10 +34,12 @@ variable {p : BoundaryAction} {w : BoundarySubgroup p} (c : InteriorProblem p)
 invertibility for an interior linearization. -/
 structure Acyclic {D : Type} [NormedAddCommGroup D] [NormedSpace ℝ D]
     (row : p.TraceSpace → D) (z : c.Configurations) where
+  /-- W of `Acyclic`, of type `Type`. -/
   W : Type
   [wNormedAddCommGroup : NormedAddCommGroup W]
   [wNormedSpace : NormedSpace ℝ W]
   [wCompleteSpace : CompleteSpace W]
+  /-- R of `Acyclic`, of type `c.Configurations →L[ℝ] W`. -/
   r : c.Configurations →L[ℝ] W
   aug : Bijective ((fderiv ℝ (c.equationWithTrace row) z).prod r)
   dir : Bijective ((r ∘L c.action.velocity z).prod c.gaugeTrace.dLie)
@@ -82,4 +82,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

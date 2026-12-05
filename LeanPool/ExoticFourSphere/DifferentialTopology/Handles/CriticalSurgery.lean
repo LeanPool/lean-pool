@@ -11,14 +11,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.GlueSlices
 
 /-! Identifying the change of sublevel at a critical point with a framed surgery. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -99,11 +98,13 @@ lemma radialCollarMap_disjoint_exterior (f : AttachingMaps k h X) : Disjoint
  rw [disjoint_left]
  rintro _ ⟨⟨i, ⟨x, y⟩, r, m, l⟩, rfl⟩ w
  exact w (mem_iUnion.mpr
-   ⟨i, radialCoordinates x y r, mem_ofPred.mpr ((norm_snd_radialCoordinates x y m.le).trans_lt l), rfl⟩)
+   ⟨i, radialCoordinates x y r, mem_ofPred.mpr ((norm_snd_radialCoordinates x y m.le).trans_lt
+     l), rfl⟩)
 
 omit [CompactSpace X] [Finite I] in
 lemma ExtendedAttachingMaps.mem_closedExterior {R : ℝ} (p : ExtendedAttachingMaps f R)
-    (i : I) {z : attachingChartDomain (k i) (h i)} (l : ‖z.2‖ ∈ Icc 1 R) : f i z ∈ closedExterior f := by
+    (i : I) {z : attachingChartDomain (k i) (h i)} (l : ‖z.2‖ ∈ Icc 1 R)
+      : f i z ∈ closedExterior f := by
  intro e
  obtain ⟨j, t, m, q⟩ := mem_iUnion.mp e
  have v := (show ‖t.2‖ < 1 from m).le.trans (l.1.trans l.2)
@@ -121,17 +122,20 @@ theorem assemble_framed_surgery
               c (f i (radialCoordinates x y r)) = g i (radialCoordinates y x r)) :
  ∃ d, FramedSurgery f g d ∧ EqOn d c (closedExterior f) := by
  obtain ⟨d, b, e, w⟩ := glue_extensions p.radialCollarMap_injective
-      (q.radialCollarMap_injective.comp (swapCollars k h).injective) o (radialCollarMap_disjoint_exterior f)
+      (q.radialCollarMap_injective.comp (swapCollars k h).injective) o
+        (radialCollarMap_disjoint_exterior f)
       (by rw [(swapCollars k h).surjective.range_comp]; exact radialCollarMap_disjoint_exterior g)
  rw [(swapCollars k h).surjective.range_comp, p.inset_openExterior, q.inset_openExterior] at b
  obtain ⟨R, hR, P⟩ := p.exists_extension
 
- have eq : ∀ᶠ r in 𝓝 (1:ℝ), ∀ i x y, d (f i (radialCoordinates x y r)) = g i (radialCoordinates y x r) := by
+ have eq : ∀ᶠ r in 𝓝 (1:ℝ), ∀ i x y, d (f i (radialCoordinates x y r))
+   = g i (radialCoordinates y x r) := by
     filter_upwards [m, Ioo_mem_nhds zero_lt_one hR] with r h t
     intro i x y
     rcases lt_or_ge r 1 with a|a
     · exact w ⟨i, (x, y), r, t.1, a⟩
-    exact (e (P.mem_closedExterior _ (by rw [norm_snd_radialCoordinates _ _ t.1.le]; exact ⟨a, t.2.le⟩))).trans (h a i x y)
+    exact (e (P.mem_closedExterior _ (by rw [norm_snd_radialCoordinates _ _ t.1.le]; exact ⟨a,
+      t.2.le⟩))).trans (h a i x y)
  have near (t : ℝ) (n : t ≤ 1) : ∀ᶠ r in 𝓝 t, 0 < r → ∀ i x y,
      d (f i (radialCoordinates x y r)) = g i (radialCoordinates y x r) := by
     rcases n.eq_or_lt with rfl|n
@@ -147,9 +151,11 @@ theorem assemble_framed_surgery
    have N : t.2 ≠ 0 := (p.mem_openExterior_iff (attachingCoordinates_closedAttachingDomain _)).mp r
    have : Nonempty (unitEuclideanSphere (h i)) := ⟨normalize N⟩
    refine LocalDiffeoAt.descend_localDiffeoAt (p := f i) (x := t)
-      (((pivot_localDiffeoAt N).join (q.localDiffeoAt i _ (by rw [norm_swapRadialCoordinates]; exact attachingCoordinates_closedAttachingDomain z))).congrNear ?_)
+      (((pivot_localDiffeoAt N).join (q.localDiffeoAt i _ (by rw [norm_swapRadialCoordinates];
+        exact attachingCoordinates_closedAttachingDomain z))).congrNear ?_)
       (p.localDiffeoAt _ _ (attachingCoordinates_closedAttachingDomain z))
-   filter_upwards [continuousAt_snd.norm.eventually (near ‖t.2‖ (attachingCoordinates_closedAttachingDomain _)),
+   filter_upwards [continuousAt_snd.norm.eventually (near ‖t.2‖
+     (attachingCoordinates_closedAttachingDomain _)),
       continuousAt_snd.eventually_ne N] with z h nz
    have g := norm_pos_iff.mpr nz
    obtain ⟨y, k⟩ := FramedSurgery.exists_radialCoordinates nz
@@ -157,7 +163,8 @@ theorem assemble_framed_surgery
    rw [k, h g, pivot_radialCoordinates _ _ g]
 
  have j : ∀ᶠ z in 𝓝 u, z ∈ closedExterior f :=
-    (p.continuousInjection.isClosedEmbedding.isClosed_range.isOpen_compl.eventually_mem a).mono fun _ h d => by
+    (p.continuousInjection.isClosedEmbedding.isClosed_range.isOpen_compl.eventually_mem a).mono
+      fun _ h d => by
       obtain ⟨i, z, l, rfl⟩ := mem_iUnion.mp d
       exact h (mem_attachingImage f _ _ (show ‖z.2‖ < 1 from l).le)
  exact (s.localDiffeoAt u j.self_of_nhds).congrNear (j.mono fun _ h => e h)
@@ -165,16 +172,15 @@ theorem assemble_framed_surgery
 end DifferentialTopology.Handles
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -189,7 +195,8 @@ variable {f : X → ℝ} {a b : ℝ} [MorseData f]
 
 theorem critical_trace_is_surgery (N : p + q = 5) (l : a < b)
    (t : LevelTrivialization f E u a I) (ia : a ∈ I) (ib : b ∈ I)
-   (h : AdmissibleAttachingMaps (singletonAttachment L)) (r : AdmissibleAttachingMaps (singletonAttachment R))
+   (h : AdmissibleAttachingMaps (singletonAttachment L)) (r : AdmissibleAttachingMaps
+     (singletonAttachment R))
    (lot0 : closedExterior (singletonAttachment L) = levelRestriction E f a)
    (lot1 : closedExterior (singletonAttachment R) = levelRestriction E f b)
    (m : ∀ᶠ r : ℝ in 𝓝 1, 1 ≤ r → ∀ x y,
@@ -207,13 +214,15 @@ theorem critical_trace_is_surgery (N : p + q = 5) (l : a < b)
  rw [← lot1] at z
  obtain ⟨c, n, e⟩ := assemble_framed_surgery h r w z (by
     filter_upwards [m] with r eq s i x y
-    exact (congr_arg (toSubtypeOrDefault (levelSet f b)) (eq s x y)).trans (toSubtypeOrDefault_at _))
+    exact (congr_arg (toSubtypeOrDefault (levelSet f b)) (eq s x y)).trans
+      (toSubtypeOrDefault_at _))
 
  have tr (x) (m : x ∈ closedExterior (singletonAttachment L)) :=
      (congr_arg Subtype.val (e m)).trans (t.end_eq ib (lot0.subset m))
  rw [glue_critical_slices l t ia ib n lot0 tr P goes cover left right stitch brick]
  have D : IndexedSurgeryBatch Unit p n.trace.withCylinder := by
-    change HasSurgeryPresentation (constantIndex Unit p) (constantIndex Unit (complementaryIndex p)) _
+    change HasSurgeryPresentation (constantIndex Unit p) (constantIndex Unit (complementaryIndex
+      p)) _
     rw [show complementaryIndex p = q by unfold complementaryIndex; omega]
     exact n.surgeryPresentation
  exact (SurgeryBatch.mk D).sorted (by omega) levelSet_height
@@ -224,4 +233,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CalibrationData
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerDef
 
-namespace OAI
-
 /-!
 # Pointwise bridge to twisted almost Kähler data
 
@@ -20,7 +18,8 @@ with bare n₀ = n − d log(q) ∧ β as well as weighted n.
 `τ` and `Bound` are the twisted almost Kähler torsion sizes and pointwise bounds of interest.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.Surgery
 open Manifolds Monopole
@@ -73,4 +72,4 @@ end Yamabe.Surgery
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,8 +7,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Boundary.JetOperations
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 
-namespace OAI
-
 /-!
 # Linear jet matching
 
@@ -17,6 +15,8 @@ germs on either or both sides of the seam. Agreement at order 0 means
 pointwise equality. Tangential differentiation preserves agreement to
 order k, normal differentiation shifts it.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Boundary.Jet
 
@@ -197,4 +197,4 @@ end
 
 end Yamabe.Boundary.Jet
 
-end OAI
+end ExoticFourSphere

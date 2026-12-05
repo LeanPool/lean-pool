@@ -7,11 +7,9 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.Presheaf
 
-namespace OAI
-
 /-! Shifting grading, with unchanged differential. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -134,4 +132,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

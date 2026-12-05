@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Smoothness
 
-namespace OAI
-
 /-!
 # Atlases
 
@@ -24,8 +22,10 @@ rough boundaries).
   for each point. The model space `E` is a normed space.
 * `SmoothAtlas n (A : Set (Patch X E))`: atlas with charts in `A`.
 
-See `OAI.Yamabe.Manifolds.AtlasConstruction` for construction of the manifold structure.
+See `ExoticFourSphere.Yamabe.Manifolds.AtlasConstruction` for the manifold construction.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -35,14 +35,18 @@ namespace Yamabe.Manifolds
 
 /-- Raw chart data: source set and maps both directions. Target set derived. -/
 structure Patch (X Y : Type*) where
+  /-- Source of `Patch`, of type `Set X`. -/
   source : Set X
+  /-- Forward of `Patch`, of type `X → Y`. -/
   forward : X → Y
+  /-- Inverse of `Patch`, of type `Y → X`. -/
   inverse : Y → X
 
 variable {X Y Z E : Type*}
 
 namespace Patch
 
+/-- Tgt defined by `p.forward '' p.source`. -/
 def tgt (p : Patch X Y) : Set Y := p.forward '' p.source
 
 /-- Domain of transition. -/
@@ -181,7 +185,8 @@ theorem trans [TopologicalSpace Z] {q : Patch Y Z} (h : p.Topological) (hq : q.T
     (p.trans q).Topological where
   isOpen := h.continuous_forward.isOpen_inter_preimage h.isOpen hq.isOpen
   left x hx := (congrArg p.inverse (hq.left hx.2)).trans (h.left hx.1)
-  continuous_forward := hq.continuous_forward.comp (h.continuous_forward.mono inter_subset_left) (fun _ hx ↦ hx.2)
+  continuous_forward := hq.continuous_forward.comp (h.continuous_forward.mono inter_subset_left)
+    (fun _ hx ↦ hx.2)
   continuous_inverse := by
     rw [tgt_trans]
     refine h.continuous_inverse.comp (hq.continuous_inverse.mono (image_mono inter_subset_right)) ?_
@@ -196,4 +201,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

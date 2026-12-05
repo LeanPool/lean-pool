@@ -10,7 +10,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitStabilizers
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitClassification
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitConjugation
 
-namespace OAI
+/-!
+# Monopole: Orbit Decomposition
+-/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Monopole.CalibratedOrbit
@@ -41,4 +45,4 @@ theorem reg_orbit_act_zero {x : Spinor} (hx : x ∈ regularOrbit.orbit)
 end Yamabe.Monopole.CalibratedOrbit
 
 end
-end OAI
+end ExoticFourSphere

@@ -34,9 +34,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.Volume
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Hexagonal.Identities
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Hexagonal.HexagonalIntegral
 
-namespace OAI
+/-!
+# Localization: Torus Divergence
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 namespace Yamabe.Localization.Seam.ChernWeil.ChargeEstimates
 
@@ -53,7 +56,8 @@ private theorem rn_insert {n : ℕ} (A : Alternating (Rn (n+1)) ℝ (n+1))
     Alternating.contract v A (fun i => Rn.basis (n+1) i.succ) = v 0 := by
   conv_lhs => rw [← Rn.sum_smul_basis v]
   rw [Alternating.contract_sum_left, ContinuousAlternatingMap.sum_apply, Fin.sum_univ_succ]
-  simp only [Alternating.contract_smul_left, ContinuousAlternatingMap.smul_apply, Alternating.contract_apply]
+  simp only [Alternating.contract_smul_left, ContinuousAlternatingMap.smul_apply,
+    Alternating.contract_apply]
   rw [Finset.sum_eq_zero, add_zero]
   · change _ • A (Fin.cons _ (Fin.tail (Rn.basis (n+1)))) = _
     rw [Fin.cons_self_tail, ha, smul_eq_mul, mul_one]
@@ -74,7 +78,8 @@ public theorem insert_at_hex {E : Type}
   obtain ⟨w, rfl⟩ := hU.1.2 v
   have hd : Module.finrank ℝ (ℝ × (Fin 3 → ℝ)) = 4 := by
     simp [Module.finrank_prod]
-  change Alternating.pull U (Alternating.contract (U w) (g.volForm o 4)) (fun i => (0, Hexagonal.e i)) =
+  change Alternating.pull U (Alternating.contract (U w) (g.volForm o 4)) (fun i => (0,
+    Hexagonal.e i)) =
     g.pull U w (1, 0)
   rw [← Alternating.contract_pull, ← Gram.volForm_pull g hd hU, hg,
       Gram.volForm_pull _ hd hF, Alternating.contract_pull, Alternating.pull_apply]
@@ -85,15 +90,14 @@ public theorem insert_at_hex {E : Type}
 
 end Yamabe.Localization.Seam.ChernWeil.ChargeEstimates
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Divergence theorem for a Hexagonal boundary torus
 -/
 
-set_option autoImplicit false
 
 open scoped Yamabe.NormedInstances
 
@@ -106,12 +110,14 @@ venues X E
 variable [CompactSpace X]
 variable {t : Tube X Tor3} {o : Orientation X} {g : Riemannian X}
 variable (ho : o.Regular) (ht : t.Regular) (hc : t.Covers) (hp : t.Oriented o threeTorusOrientation)
-  (hg : g.SmoothMetric ⊤) (hh : EqOn (Riemannian.pullWithin t t.domain g) (Solder.metric Hexagonal.frame) t.domain)
+  (hg : g.SmoothMetric ⊤) (hh : EqOn (Riemannian.pullWithin t t.domain g) (Solder.metric
+    Hexagonal.frame) t.domain)
 include ho ht hc hp hg hh
 
 public theorem integral_divg {V : X → E} (hv : (tangentBundle X).SmoothSection 1 V) :
     (∫ x, divergence g V x ∂g.volumeMeasure) =
-      t.side.boundarySign * ∫ y, g (t.centralSlice y) (V (t.centralSlice y)) (diffWithin t t.domain (0, y) (1, 0)) := by
+      t.side.boundarySign * ∫ y, g (t.centralSlice y) (V (t.centralSlice y)) (diffWithin t
+        t.domain (0, y) (1, 0)) := by
   have hd : Module.finrank ℝ E = 4 := by
     rw [← (LinearEquiv.ofBijective _ (hp _ (t.centralSlice_domain 0)).1).finrank_eq]
     simp [Module.finrank_prod]
@@ -139,7 +145,8 @@ public theorem integral_divg {V : X → E} (hv : (tangentBundle X).SmoothSection
   change α (t.centralSlice y) (fun i => diff t.centralSlice y (Hexagonal.e i)) = _
   rw [hmid]
   exact insert_at_hex (hp _ (t.centralSlice_domain y))
-    (Hexagonal.geometry.frame_pos (0,y)) (hh (t.centralSlice_domain y)) (Gram.volForm_rn_basis 4) (V (t.centralSlice y))
+    (Hexagonal.geometry.frame_pos (0,y)) (hh (t.centralSlice_domain y)) (Gram.volForm_rn_basis
+      4) (V (t.centralSlice y))
 
 public theorem integral_codiv {α : X → E →L[ℝ] ℝ}
     (ha : ((tangentBundle X).hom (1 : VectorBundle X ℝ)).SmoothSection 1 α) :
@@ -149,16 +156,19 @@ public theorem integral_codiv {α : X → E →L[ℝ] ℝ}
   have hv : (tangentBundle X).SmoothSection 1 V :=
     fun x => (Bundle.SmoothFiberMetricWithin.sharp (hg.of_le le_top x)).clm_apply (ha x)
   have he : covariantDivergence g α = divergence g V :=
-    funext fun x => (divergenceWithin_sharp uniqueDiffOnLeaves_univ (mem_univ x) (hg.of_le le_top x) (ha x)).symm
+    funext fun x => (divergenceWithin_sharp uniqueDiffOnLeaves_univ (mem_univ x) (hg.of_le
+      le_top x) (ha x)).symm
   rw [he, integral_divg ho ht hc hp hg hh hv]
   simp only [V, fun x => (hg.isGram x).apply_inverse]
 
 public theorem integral_lap {f : X → ℝ} (hf : Smooth 2 f) :
     (∫ x, laplacian g f x ∂g.volumeMeasure) =
       t.side.boundarySign * ∫ y, diffWithin (f ∘ t) t.domain (0, y) (1, 0) := by
-  have he : laplacian g f = covariantDivergence g (diff f) := laplacianWithin_eq_covariantDivergenceWithin
+  have he : laplacian g f = covariantDivergence g (diff f) :=
+    laplacianWithin_eq_covariantDivergenceWithin
   have hd : ((tangentBundle X).hom (1 : VectorBundle X ℝ)).SmoothSection 1 (diff f) :=
-    fun x => SmoothWithin.smoothSectionWithin_dual_diffWithin (hf x) uniqueDiffOnLeaves_univ (mem_univ _)
+    fun x => SmoothWithin.smoothSectionWithin_dual_diffWithin (hf x) uniqueDiffOnLeaves_univ
+      (mem_univ _)
   rw [he, integral_codiv ho ht hc hp hg hh hd]
   have hu : UniqueDiffOnLeaves t.domain := t.uniqueDiffOnLeaves_domain
   congr 1
@@ -166,20 +176,20 @@ public theorem integral_lap {f : X → ℝ} (hf : Smooth 2 f) :
   apply Filter.Eventually.of_forall
   intro y
   dsimp only
-  rw [diffWithin_comp_smoothAt (t.centralSlice_domain y) hu ((hf _).of_le (by decide)) ((ht.smoothOn _ (t.centralSlice_domain y)).of_le le_top)]
+  rw [diffWithin_comp_smoothAt (t.centralSlice_domain y) hu ((hf _).of_le (by decide))
+    ((ht.smoothOn _ (t.centralSlice_domain y)).of_le le_top)]
   rfl
 
 end Yamabe.Localization.Seam.ChernWeil.ChargeEstimates
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Divergence theorem for a Hexagonal boundary torus
 -/
 
-set_option autoImplicit false
 
 open scoped Yamabe.NormedInstances
 
@@ -192,12 +202,14 @@ venues X E
 variable [CompactSpace X]
 variable {t : Tube X Tor3} {o : Orientation X} {g : Riemannian X}
 variable (ho : o.Regular) (ht : t.Regular) (hc : t.Covers) (hp : t.Oriented o threeTorusOrientation)
-  (hg : g.SmoothMetric ⊤) (hh : EqOn (Riemannian.pullWithin t t.domain g) (Solder.metric Hexagonal.frame) t.domain)
+  (hg : g.SmoothMetric ⊤) (hh : EqOn (Riemannian.pullWithin t t.domain g) (Solder.metric
+    Hexagonal.frame) t.domain)
 include ho ht hc hp hg hh
 
 public theorem integral_divg {V : X → E} (hv : (tangentBundle X).SmoothSection 1 V) :
     (∫ x, divergence g V x ∂g.volumeMeasure) =
-      t.side.boundarySign * ∫ y, g (t.centralSlice y) (V (t.centralSlice y)) (diffWithin t t.domain (0, y) (1, 0)) :=
+      t.side.boundarySign * ∫ y, g (t.centralSlice y) (V (t.centralSlice y)) (diffWithin t
+        t.domain (0, y) (1, 0)) :=
   (ChargeEstimates.integral_divg ho ht hc hp hg hh hv)
 
 public theorem integral_codiv {α : X → E →L[ℝ] ℝ}
@@ -213,4 +225,4 @@ public theorem integral_lap {f : X → ℝ} (hf : Smooth 2 f) :
 
 end Yamabe.Localization.Seam.ChernWeil
 
-end OAI
+end ExoticFourSphere

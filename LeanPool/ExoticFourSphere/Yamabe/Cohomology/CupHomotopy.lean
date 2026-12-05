@@ -9,8 +9,6 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.Abel
 import Mathlib.LinearAlgebra.BilinearMap
 
-namespace OAI
-
 /-!
 # Cup commutation
 
@@ -18,6 +16,8 @@ On raw Alexander-Spanier cochains the cup product is graded commutative up to
 a natural homotopy, the cup-1 product. Use a recursive definition inserting
 one cochain into the other.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Cohomology.AlexanderSpanier.TupleCochain
 
@@ -124,4 +124,4 @@ public theorem d_cupOne (a b : TupleCochain X) :
 end
 end Yamabe.Cohomology.AlexanderSpanier.TupleCochain
 
-end OAI
+end ExoticFourSphere

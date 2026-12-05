@@ -8,11 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.EnergyHypotheses
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorLaplacianDef
 
-namespace OAI
-
 /-! The splice inequalities. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -25,8 +23,10 @@ open scoped Yamabe.NormedInstances
 def SpliceBounds (A C M ρ L : ℝ) : Prop :=
   ∀ {X E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace X] [Space X] [Model X E] [MeasurableSpace X] [T2Space X]
-    [SecondCountableTopology X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X]
-    {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X} {t : ℝ}
+    [SecondCountableTopology X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤]
+      [CompactSpace X]
+    {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z
+      : Configuration X} {t : ℝ}
     {d r : X → ℝ},
     EstimateHypotheses b o q B z A C t → b.CutoffControl (HybridGeometry.torsionTolerance A) C d r →
     (∀ x, ‖z.v x‖ ≤ M) → (∀ x, ‖q.Fplus B z.A x‖ ≤ M) →
@@ -43,4 +43,4 @@ end Yamabe.Localization.Energy
 
 end
 
-end OAI
+end ExoticFourSphere

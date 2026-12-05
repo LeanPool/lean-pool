@@ -8,15 +8,14 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentFrame
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 
-namespace OAI
-
 /-!
 # Tangent bundle of a product
 -/
 
+namespace ExoticFourSphere
+
 public section
 noncomputable section
-set_option autoImplicit false
 
 open Filter Topology Set
 open scoped Yamabe.NormedInstances
@@ -32,7 +31,8 @@ variable {n : ℕ∞} {s : Set X} {x : X}
 variable [RegularModel X 1] [RegularModel Y 1]
 
 theorem tangentBundle_frame_prod {p q : X × Y} (h : q ∈ chartSource p) :
-    (tangentBundle (X × Y)).frame p q = ((tangentBundle X).frame p.1 q.1).prodCongr ((tangentBundle Y).frame p.2 q.2) := by
+    (tangentBundle (X × Y)).frame p q = ((tangentBundle X).frame p.1 q.1).prodCongr
+      ((tangentBundle Y).frame p.2 q.2) := by
   rw [chartSource_prod] at h
   have h₁ : SmoothAt 1 (coord p.1) (Prod.fst q) := smoothAt_coord h.1
   have h₂ : SmoothAt 1 (coord p.2) (Prod.snd q) := smoothAt_coord h.2
@@ -44,9 +44,11 @@ theorem tangentBundle_frame_prod {p q : X × Y} (h : q ∈ chartSource p) :
   rfl
 
 theorem tangentBundle_prod_agreesWithin {s : Set (X × Y)} {p} :
-    (tangentBundle (X × Y)).AgreesWithin (((tangentBundle X).pull Prod.fst).sum ((tangentBundle Y).pull Prod.snd)) s p := by
+    (tangentBundle (X × Y)).AgreesWithin (((tangentBundle X).pull Prod.fst).sum ((tangentBundle
+      Y).pull Prod.snd)) s p := by
   refine Eventually.of_forall fun q => ?_
-  filter_upwards [mem_nhdsWithin_of_mem_nhds (chartSource_mem q)] with z hz using tangentBundle_frame_prod hz
+  filter_upwards [mem_nhdsWithin_of_mem_nhds (chartSource_mem q)] with z hz using
+    tangentBundle_frame_prod hz
 
 end Yamabe.Manifolds
 
@@ -54,4 +56,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

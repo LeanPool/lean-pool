@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalCharts
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 
-namespace OAI
-
 /-!
 # Differential of a local diffeomorphism
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -30,7 +30,8 @@ variable {X Y E F : Type*}
 namespace LocalInverseWithin
 
 variable {s : Set X} {t : Set Y}
-  (h : LocalInverseWithin 1 f g s t x) (hs : UniqueDiffWithinLeaf s x) (ht : UniqueDiffWithinLeaf t (f x))
+  (h : LocalInverseWithin 1 f g s t x) (hs : UniqueDiffWithinLeaf s x) (ht
+    : UniqueDiffWithinLeaf t (f x))
 include h hs ht
 
 omit ht in
@@ -70,7 +71,8 @@ variable (h : LocalInverseAt 1 f g x)
 include h
 
 def diffEquiv : E ≃L[ℝ] F :=
-  h.localInverseWithin.diffEquiv (uniqueDiffOnLeaves_univ x trivial) (uniqueDiffOnLeaves_univ (f x) trivial)
+  h.localInverseWithin.diffEquiv (uniqueDiffOnLeaves_univ x trivial) (uniqueDiffOnLeaves_univ (f
+    x) trivial)
 
 theorem diffEquiv_coe : (h.diffEquiv : E →L[ℝ] F) = diff f x := rfl
 
@@ -92,6 +94,7 @@ namespace LocalDiffeomorphismAt
 variable (h : LocalDiffeomorphismAt 1 f x)
 include h
 
+/-- Diff equiv defined by `h.choose_spec.diffEquiv`. -/
 def diffEquiv : E ≃L[ℝ] F := h.choose_spec.diffEquiv
 
 theorem diffEquiv_coe : (h.diffEquiv : E →L[ℝ] F) = diff f x := rfl
@@ -106,4 +109,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

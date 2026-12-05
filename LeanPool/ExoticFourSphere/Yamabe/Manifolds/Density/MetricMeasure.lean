@@ -9,9 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.Measure
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Riemannian
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
-namespace OAI
-
 /-! Volume of a metric and change of variables. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -46,7 +46,8 @@ lemma Density.UnitFrame.orthonormalBasis (b : OrthonormalBasis (Fin n) ℝ H) :
 variable (H)
 
 /-- For the measure space instance from the inner product space. -/
-lemma Riemannian.volumeMeasure_std : Riemannian.volumeMeasure (fun _ : H => Gram.std H) = volume := by
+lemma Riemannian.volumeMeasure_std : Riemannian.volumeMeasure (fun _ : H => Gram.std H) = volume
+  := by
   let b := stdOrthonormalBasis ℝ H
   exact (Density.UnitFrame.orthonormalBasis b).volume_eq (Riemannian.density_equivOn _) (fun _ =>
     Gram.density_of_orthonormal _ _ (by
@@ -135,7 +136,8 @@ lemma cov_pullWithin_subset (h : Riemannian Y) :
   cov_isometry_subset hdim hs hf ht hm hi (fun _ _ => rfl)
 
 lemma cov_subset (hg : g.SmoothMetricOn r t) (hh : h.SmoothMetricOn r' (f '' t)) :
-    ChangeOfVariables g.volumeMeasure h.volumeMeasure f t ((h.pullWithin f s).relativeDensity g) := by
+    ChangeOfVariables g.volumeMeasure h.volumeMeasure f t ((h.pullWithin f s).relativeDensity g)
+      := by
   rw [←volume_density hdim, ←ratio_density hdim, density_pullWithin]
   exact Density.cov_subset hdim rfl hs hf ht hm hi (hg.density_goodPosOn _)
     (hh.density_goodPosOn _).toRegularOn (fun _ _ _ => Gram.density_nonneg ..)
@@ -147,7 +149,8 @@ lemma continuousOn_relativeDensity_pullWithin (hg : g.SmoothMetricOn r t)
     (hh : h.SmoothMetricOn r' (f '' t)) :
     ContinuousOn ((h.pullWithin f s).relativeDensity g) t := by
   rw [←ratio_density hdim, density_pullWithin]
-  exact ((hh.density_goodPosOn _).toRegularOn.pullWithin_subset rfl hs hf ht (mapsTo_image ..)).continuousOn_ratio
+  exact ((hh.density_goodPosOn _).toRegularOn.pullWithin_subset rfl hs hf ht (mapsTo_image
+    ..)).continuousOn_ratio
     hdim (hg.density_goodPosOn _)
 
 end
@@ -206,7 +209,8 @@ variable (hy : Module.finrank ℝ F = n)
 include hy hs hf ht hm hi
 
 lemma cov_unitFrame_subset (he : Density.UnitFrame μ e) (hh : h.SmoothMetricOn r (f '' t)) :
-    ChangeOfVariables μ h.volumeMeasure f t (fun x => (h (f x)).density ((diffWithin f s x).comp e)) := by
+    ChangeOfVariables μ h.volumeMeasure f t (fun x => (h (f x)).density ((diffWithin f s x).comp
+      e)) := by
   rw [←volume_density hy]
   exact he.cov_subset hy hs hf ht hm hi
     (hh.density_goodPosOn _).toRegularOn (fun _ _ _ => Gram.density_nonneg ..)
@@ -227,7 +231,8 @@ variable (hy : Module.finrank ℝ F = n)
 include hy hs hm hf hi
 
 lemma cov_unitFrame (he : Density.UnitFrame μ e) (hh : h.SmoothMetricOn r (f '' s)) :
-    ChangeOfVariables μ h.volumeMeasure f s (fun x => (h (f x)).density ((diffWithin f s x).comp e)) :=
+    ChangeOfVariables μ h.volumeMeasure f s (fun x => (h (f x)).density ((diffWithin f s x).comp
+      e)) :=
   cov_unitFrame_subset hy hs hf Subset.rfl hm hi he hh
 
 end
@@ -241,7 +246,8 @@ variable {s t : Set (D n)} {f : (D n) → Y}
 lemma cov_fin_subset (hy : Module.finrank ℝ F = n) (hs : UniqueDiffOnLeaves s)
     (hf : SmoothOn 1 f s) (ht : t ⊆ s) (hm : MeasurableSet t) (hi : InjOn f t)
     (hh : h.SmoothMetricOn r (f '' t)) :
-    ChangeOfVariables volume h.volumeMeasure f t (fun x => (h (f x)).density (diffWithin f s x)) := by
+    ChangeOfVariables volume h.volumeMeasure f t (fun x => (h (f x)).density (diffWithin f s x))
+      := by
   have c : ChangeOfVariables volume h.volumeMeasure f t (fun x =>
       (h (f x)).density ((diffWithin f s x).comp (.id ℝ _))) :=
     cov_unitFrame_subset hy hs hf ht hm hi (.id n) hh
@@ -268,7 +274,7 @@ lemma ChangeOfVariables.exists_const_haar (μ ν : Measure E)
   refine ⟨c, NNReal.coe_pos.mpr (Measure.addHaarScalarFactor_pos_of_isAddHaarMeasure _ _),
     .univ, .subtype_coe .univ, measurable_const, fun _ _ => c.coe_nonneg, fun t _ _ => ?_⟩
   rw [image_id, setLIntegral_const, ENNReal.ofReal_coe_nnreal]
-  rw [Measure.isAddLeftInvariant_eq_smul ν μ, Measure.smul_apply]
+  rw [Measure.isAddLeftInvariant_eq_smul ν μ, smul_apply]
   rfl
 
 lemma Riemannian.exists_cov_haar (μ : Measure E) [μ.IsAddHaarMeasure]
@@ -316,4 +322,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

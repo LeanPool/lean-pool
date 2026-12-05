@@ -12,11 +12,9 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryHolonomyPullback
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Domains
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 
-namespace OAI
-
 /-! # Seam and slice restriction -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.TorusCap
@@ -44,8 +42,10 @@ omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableT
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
 theorem slice_seam {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup}
     (ht : t.Regular) (hB : B.Compatible t) (z : Configuration X) :
-    Configuration.pair (sliceConnection (configurationPointwiseTrace t B z)) (fun y => (configurationPointwiseTrace t B z y).spinor)
-      = (B.bundle.pull t.centralSlice).act 1 (fun y => (B.frame (0,y))⁻¹) (Configuration.pull t.centralSlice z) := by
+    Configuration.pair (sliceConnection (configurationPointwiseTrace t B z)) (fun y =>
+      (configurationPointwiseTrace t B z y).spinor)
+      = (B.bundle.pull t.centralSlice).act 1 (fun y => (B.frame (0,y))⁻¹) (Configuration.pull
+        t.centralSlice z) := by
   let f : Tor3 → Cyl := fun y => (0,y)
   refine Eq.trans (b := Configuration.pull f (cutConfig t B z)) ?_
     (pull_cut (f := f) ht hB (smooth_const.prodMk smooth_id) (fun _ _ => t.centralSlice_domain _) z)
@@ -67,10 +67,11 @@ omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableT
 theorem sliceConnection_seam {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup}
     (ht : t.Regular) (hB : B.Compatible t) (z : Configuration X) :
     sliceConnection (configurationPointwiseTrace t B z)
-      = ((B.bundle.pull t.centralSlice).act 1 (fun y => (B.frame (0,y))⁻¹) (Configuration.pull t.centralSlice z)).A := by
+      = ((B.bundle.pull t.centralSlice).act 1 (fun y => (B.frame (0,y))⁻¹) (Configuration.pull
+        t.centralSlice z)).A := by
   exact congrArg Configuration.A (slice_seam ht hB z)
 
 end Yamabe.TorusCap
 
 end
-end OAI
+end ExoticFourSphere

@@ -8,16 +8,15 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.SmoothApproximation
 public import Mathlib.MeasureTheory.Function.Jacobian
 
-namespace OAI
+/-! A filter of generic parameters. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! A filter of generic parameters. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -41,7 +40,8 @@ instance genericParameters_compactOpenNhds (x : S) : (𝓝 x ⊓ genericParamete
  let := borel S
  let : BorelSpace S := ⟨rfl⟩
  refine ⟨fun e =>?_⟩
- obtain ⟨U, u, V, v, h⟩ := mem_inf_iff.mp (show ∅ ∈ 𝓝 x ⊓ genericParameters S from e.symm ▸ (mem_bot))
+ obtain ⟨U, u, V, v, h⟩ := mem_inf_iff.mp (show ∅ ∈ 𝓝 x ⊓ genericParameters S from e.symm ▸
+   (mem_bot))
  obtain ⟨r, b, j⟩ := Metric.mem_nhds_iff.mp u
  have q : ball x r ⊆ Vᶜ := fun t m n => (by
     have : t ∈ U ∩ V := ⟨j m, n⟩; rwa[←h] at this)
@@ -75,7 +75,8 @@ lemma genericParameters_avoid (B : Set (S×X))
     (fun z t => show U z ∈ 𝓝[B] z by
        simpa [U, t] using (a z t).choose_spec.1)
  filter_upwards[(eventually_countable_ball m
-    (p := fun s z _ =>∀ x, (s, x) ∉ U z)).2 (fun z l => by simpa[U, v l] using (a z (v l)).choose_spec.2)] with s d
+    (p := fun s z _ =>∀ x, (s, x) ∉ U z)).2 (fun z l => by simpa[U,
+      v l] using (a z (v l)).choose_spec.2)] with s d
  intro x c
  obtain ⟨z, b, i⟩ := mem_iUnion₂.mp (w c)
  exact d z b _ i
@@ -95,7 +96,8 @@ lemma generic_regular_values (g : S → S) :
     apply mem_ae_iff.mpr
     change Measure.addHaar ((g '' A)ᶜ)ᶜ = 0; rw[compl_compl]
     exact addHaar_image_eq_zero_of_det_fderivWithin_eq_zero
-      _ y fun x d => clm_det_zero _ (fun z => d.2 (SurjectiveDifferential.iff_surjective_of_vectorTarget.2 z))
+      _ y fun x d => clm_det_zero _ (fun z => d.2
+        (SurjectiveDifferential.iff_surjective_of_vectorTarget.2 z))
  exact h.mono fun s p x e t => by_contra fun c => p ⟨_, ⟨t, c⟩, e⟩
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -121,4 +123,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

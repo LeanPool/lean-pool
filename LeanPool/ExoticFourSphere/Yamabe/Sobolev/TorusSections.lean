@@ -17,12 +17,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Sobolev.SobolevEmbedding
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevEmbedding
 import LeanPool.ExoticFourSphere.Yamabe.Sobolev.LocalModes
 
-namespace OAI
-
 /-! # Sobolev sections on the torus = Hartley series
 
 `torusCLE` sends a section to its series, bounded linear equivalence.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Sobolev
@@ -46,12 +46,14 @@ private lemma hhigh : (Fintype.card ι : ℝ)/2 < m := by
 public lemma Modes.sob_eval (a : Modes ι E m) : (V).SobolevSection m a.eval := by
   apply sob_iff.mpr
   intro x
-  exact MixedRegularityWithin.of_eval (c := id) smoothAt_id (by rw [diff_id]; exact Function.surjective_id)
+  exact MixedRegularityWithin.of_eval (c := id) smoothAt_id (by rw [diff_id]; exact
+    Function.surjective_id)
     (smoothWithin_const (y := a))
 
 private lemma equivalence :
     ∃ e : (V).SobolevSections m ≃L[ℝ] Modes ι E m, ∀ u x, (e u).eval x = u x := by
-  obtain ⟨L, hL⟩ := exists_modes_clm_of_mixedRegularity (c := id) (F := fun u : (V).SobolevSections m => u.val)
+  obtain ⟨L, hL⟩ := exists_modes_clm_of_mixedRegularity (c := id) (F := fun u
+    : (V).SobolevSections m => u.val)
     hdim isCompact_univ
     (fun x _ => ⟨smoothAt_id, by rw [diff_id]; exact Function.bijective_id⟩)
     (Function.injective_id.injOn)
@@ -112,4 +114,4 @@ end Yamabe.Sobolev
 
 end
 
-end OAI
+end ExoticFourSphere

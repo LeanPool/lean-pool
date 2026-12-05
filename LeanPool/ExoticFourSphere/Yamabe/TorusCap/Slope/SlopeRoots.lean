@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Slope.SlopeFacts
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Chambers.LabelRoots
 
-namespace OAI
+/-!
+# Slope: Slope Roots
+-/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap.Slope
 open Yamabe.Monopole Yamabe.TorusCap.Chambers
@@ -21,4 +25,4 @@ public theorem root_labels {p : Slope} {t : TorusAngles} (ht : t ∈ p.labels) :
 
 end Yamabe.TorusCap.Slope
 
-end OAI
+end ExoticFourSphere

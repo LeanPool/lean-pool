@@ -15,11 +15,11 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Prod
 
-namespace OAI
-
 /-!
 # Euclidean ODE input for seam shears
 -/
+
+namespace ExoticFourSphere
 
 /-!
 ## Local smooth flows in finite dimensions
@@ -69,7 +69,8 @@ public theorem local_flow (h : ∀ᶠ y in 𝓝 x, ContDiffAt ℝ ∞ V y) :
         (R.isOpen_domain.eventually_mem R.mem_domain),
       continuousAt_fst.eventually (Ioo_mem_nhds (neg_lt_zero.mpr R.radius_pos) R.radius_pos)]
       with p hp ht
-    exact ⟨(R.smooth _ hp _ ht).comp p (by unfold i; fun_prop), R.initial_value _ hp, R.hasDerivAt _ hp _ ht⟩
+    exact ⟨(R.smooth _ hp _ ht).comp p (by unfold i; fun_prop), R.initial_value _ hp,
+      R.hasDerivAt _ hp _ ht⟩
   refine ⟨G, ?_⟩
   have hG := hev.self_of_nhds.1.continuousAt.tendsto
   rw [hev.self_of_nhds.2.1] at hG
@@ -102,6 +103,7 @@ noncomputable section
 open Filter Set Topology
 open scoped ContDiff
 
+/-- Abbreviation for `ℝ × ℝ`. -/
 public abbrev Plane := ℝ × ℝ
 
 /-- Determinant in momentum-angle order. -/
@@ -147,9 +149,9 @@ private lemma symm (h : ContDiffAt ℝ ∞ A x) (u v : Plane) :
 
 variable {F : ℝ × Plane → Plane} {t : ℝ}
 
-private lemma hess_time (hA : ContDiffAt ℝ ∞ A (F (t,x)))
-    (hf : ContDiffAt ℝ ∞ F (t,x))
-    (ht : ∀ᶠ p in 𝓝 (t,x), fderiv ℝ F p (1,0) = ham A (F p))
+private lemma hess_time (hA : ContDiffAt ℝ ∞ A (F (t, x)))
+    (hf : ContDiffAt ℝ ∞ F (t, x))
+    (ht : ∀ᶠ p in 𝓝 (t, x), fderiv ℝ F p (1, 0) = ham A (F p))
     (u : ℝ × Plane) :
     HasDerivAt (fun s => fderiv ℝ F (s,x) u)
       (fderiv ℝ (ham A) (F (t,x)) (fderiv ℝ F (t,x) u)) t := by
@@ -176,7 +178,7 @@ private lemma deriv_det {f g : ℝ → Plane} {u v : Plane}
 
 /-- Fill in the short segment in the time variable when working in germs. -/
 public lemma ev_segment {X : Type*} [TopologicalSpace X] {P : ℝ × X → Prop} {y : X}
-    (h : ∀ᶠ z in 𝓝 (0,y), P z) :
+    (h : ∀ᶠ z in 𝓝 (0, y), P z) :
     ∀ᶠ z in 𝓝 (0,y), ∀ s ∈ uIcc 0 z.1, P (s, z.2) := by
   obtain ⟨u, hu, v, hv, he⟩ := mem_nhds_prod_iff.mp h
   obtain ⟨a,b,hab,he'⟩ := mem_nhds_iff_exists_Ioo_subset.mp hu
@@ -190,8 +192,8 @@ private lemma const_of_deriv {f : ℝ → ℝ} (h : ∀ s ∈ uIcc 0 t, HasDeriv
     left_mem_uIcc right_mem_uIcc
   simpa [sub_eq_zero] using this
 
-private lemma initial (hf : ContDiffAt ℝ ∞ F (0,x)) (hz : ∀ᶠ y in 𝓝 x, F (0,y) = y)
-    (ht : fderiv ℝ F (0,x) (1,0) = ham A (F (0,x))) (u : ℝ × Plane) :
+private lemma initial (hf : ContDiffAt ℝ ∞ F (0, x)) (hz : ∀ᶠ y in 𝓝 x, F (0, y) = y)
+    (ht : fderiv ℝ F (0, x) (1, 0) = ham A (F (0, x))) (u : ℝ × Plane) :
     fderiv ℝ F (0,x) u = u.1 • ham A x + u.2 := by
   have hspace : fderiv ℝ F (0,x) (0,u.2) = u.2 := DFunLike.congr_fun
     (((hf.differentiableAt (by simp)).hasFDerivAt.comp x
@@ -211,9 +213,9 @@ private lemma det_initial (u v : ℝ × Plane) :
 /-- Conservation laws for the local planar Hamiltonian flow.
 The determinant identity is stated on extended phase space (includes time). -/
 public theorem conservation (hA : ∀ᶠ y in 𝓝 x, ContDiffAt ℝ ∞ A y)
-    (h : ∀ᶠ p in 𝓝 (0,x),
-      ContDiffAt ℝ ∞ F p ∧ F (0,p.2) = p.2 ∧
-      HasDerivAt (fun t => F (t,p.2)) (ham A (F p)) p.1) :
+    (h : ∀ᶠ p in 𝓝 (0, x),
+      ContDiffAt ℝ ∞ F p ∧ F (0, p.2) = p.2 ∧
+      HasDerivAt (fun t => F (t, p.2)) (ham A (F p)) p.1) :
     ∀ᶠ p in 𝓝 (0,x), A (F p) = A p.2 ∧
       ∀ u v, det (fderiv ℝ F p u) (fderiv ℝ F p v) =
         det u.2 v.2 - (u.1 * fderiv ℝ A p.2 v.2 - v.1 * fderiv ℝ A p.2 u.2) := by
@@ -251,4 +253,4 @@ public theorem conservation (hA : ∀ᶠ y in 𝓝 x, ContDiffAt ℝ ∞ A y)
 end
 end Yamabe.Surgery.ProductGeometry.Shear
 
-end OAI
+end ExoticFourSphere

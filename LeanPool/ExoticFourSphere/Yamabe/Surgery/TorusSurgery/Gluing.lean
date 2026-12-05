@@ -7,14 +7,14 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.TorusSurgery.OperationConnected
 
-namespace OAI
-
 /-!
 # Two-chart gluing
 
 Gluing the topology from charts. Each chart maps out of an open subset of X.
 For convenience the maps are extended as set-theoretic bijections on all X.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 open Yamabe.Manifolds Set Filter
@@ -23,7 +23,9 @@ open scoped Topology
 namespace Yamabe.Surgery.TorusSurgery.Gluing
 
 structure TwoChartAtlas (X Y : Type) [TopologicalSpace X] [Space X] where
+  /-- Domain of `TwoChartAtlas`, of type `Bool → Set X`. -/
   domain : Bool → Set X
+  /-- Chart equiv of `TwoChartAtlas`, of type `Bool → (X ≃ Y)`. -/
   chartEquiv : Bool → (X ≃ Y)
   isOpen_domain : ∀ i, IsOpen (domain i)
   cover : ∀ y, ∃ i, (chartEquiv i).symm y ∈ domain i
@@ -43,6 +45,7 @@ variable {X Y : Type} [TopologicalSpace X] [Space X] (g : TwoChartAtlas X Y)
     exact mem_of_superset (h _ hu i x hx hy)
       (preimage_mono (subset_sUnion_of_mem hu))
 
+/-- Target defined by `(g.chartEquiv i).symm ⁻¹' g.domain i`. -/
 def target (i : Bool) : Set Y := (g.chartEquiv i).symm ⁻¹' g.domain i
 
 structure ChartCompatibility [TopologicalSpace Y] : Prop where
@@ -56,7 +59,8 @@ theorem ok_top : letI := g.top; g.ChartCompatibility := by
       IsOpen ((g.chartEquiv i).symm ⁻¹' s) := by
     intro j x hx hm
     exact localDiffeomorphismAt_continuous (g.compat j i x hx (sub hm)) (hs.mem_nhds hm)
-  refine ⟨fun i => op i (g.isOpen_domain i) Subset.rfl, fun i x hx => ContinuousAt.continuousWithinAt ?_,
+  refine ⟨fun i => op i (g.isOpen_domain i) Subset.rfl, fun i x hx =>
+    ContinuousAt.continuousWithinAt ?_,
     fun i y hy => ContinuousAt.continuousWithinAt ?_⟩
   · intro s hs
     obtain ⟨t,ts,ot,ht⟩ := mem_nhds_iff.mp hs
@@ -99,14 +103,16 @@ theorem tube_open (h : S.SurgeryConditions) {s : Set Z} (ho : IsOpen s) (sub : s
   exact localDiffeomorphismAt_image_mem (h.tube_localDiffeomorphismAt _ (sub hz)) (ho.mem_nhds hz)
 
 /-- Compactness uses the stable compact neighborhood. -/
-theorem compact [CompactSpace X] (h : S.SurgeryConditions) (d : S.IsSurgeryMarking m) : CompactSpace Y := by
+theorem compact [CompactSpace X] (h : S.SurgeryConditions) (d : S.IsSurgeryMarking m)
+  : CompactSpace Y := by
   obtain ⟨k,sub,hk,ax,b⟩ := h.stable
   let s := S.tube '' interior k
   have os := tube_open h isOpen_interior (interior_subset.trans sub)
   have core : S.core ⊆ s := image_mono ax
   have a : IsCompact (m '' sᶜ) :=
     os.isClosed_compl.isCompact.image_of_continuousOn fun x hx =>
-      (localDiffeomorphismAt_continuous (d.mark_localDiffeomorphismAt x (mt (@core x) hx))).continuousWithinAt
+      (localDiffeomorphismAt_continuous (d.mark_localDiffeomorphismAt x (mt (@core x)
+        hx))).continuousWithinAt
   have c : IsCompact (m '' (S.tube '' k)) := by
     have c := hk.image_of_continuousOn (d.new_continuous.mono sub)
     rwa [image_comp,image_comp,b.image_eq] at c
@@ -132,28 +138,32 @@ private theorem sep_of_chart [T2Space X] {f : X → Y} {s : Set X}
   cases hi hb.2 ha.2 e
   exact disj.notMem_of_mem_left ha.1 hb.1
 
-private theorem sep_core [T2Space X] [T2Space Z] (h : S.SurgeryConditions) (d : S.IsSurgeryMarking m)
+private theorem sep_core [T2Space X] [T2Space Z] (h : S.SurgeryConditions) (d
+  : S.IsSurgeryMarking m)
     {x y : X} (hx : x ∈ S.core) (ne : m x ≠ m y) : sep (m x) (m y) := by
   let f := m ∘ S.tube ∘ S.twist
   have a : m x ∈ f '' S.axis := (h.mark_core m) ▸ mem_image_of_mem m hx
   obtain ⟨z,hz,ez⟩ := a
   rw [← ez] at ne ⊢
-
   obtain ⟨k,sub,hk,ax,b⟩ := h.stable
   have e : f '' k = m '' (S.tube '' k) := by rw [image_comp,image_comp,b.image_eq]
   by_cases hy : y ∈ S.tube '' k
   · obtain ⟨w,hw,ew⟩ : m y ∈ f '' k := e.symm ▸ mem_image_of_mem m hy
     rw [← ew] at ne ⊢
-    exact sep_of_chart h.zone_open d.new_localDiffeomorphismAt (h.new_injective m) (h.axis_sub hz) (sub hw) ne
+    exact sep_of_chart h.zone_open d.new_localDiffeomorphismAt (h.new_injective m) (h.axis_sub
+      hz) (sub hw) ne
   · have yc : y ∉ S.core := fun h => hy (image_mono (ax.trans interior_subset) h)
     have a : f '' k ∈ 𝓝 (f z) :=
-      localDiffeomorphismAt_image_mem (d.new_localDiffeomorphismAt z (h.axis_sub hz)) (mem_interior_iff_mem_nhds.mp (ax hz))
+      localDiffeomorphismAt_image_mem (d.new_localDiffeomorphismAt z (h.axis_sub hz))
+        (mem_interior_iff_mem_nhds.mp (ax hz))
     have c := (hk.image_of_continuousOn (h.tube_continuous.mono sub)).isClosed
     rw [e] at a
-    exact ⟨_, a, _, localDiffeomorphismAt_image_mem (d.mark_localDiffeomorphismAt y yc) (c.isOpen_compl.mem_nhds hy),
+    exact ⟨_, a, _, localDiffeomorphismAt_image_mem (d.mark_localDiffeomorphismAt y yc)
+      (c.isOpen_compl.mem_nhds hy),
       by rw [m.image_compl]; exact disjoint_compl_right⟩
 
-theorem t2 [T2Space X] [T2Space Z] (h : S.SurgeryConditions) (d : S.IsSurgeryMarking m) : T2Space Y := by
+theorem t2 [T2Space X] [T2Space Z] (h : S.SurgeryConditions) (d : S.IsSurgeryMarking m)
+  : T2Space Y := by
   apply t2Space_iff_nhds.mpr
   intro a b ne
   obtain ⟨x,rfl⟩ := m.surjective a
@@ -163,7 +173,8 @@ theorem t2 [T2Space X] [T2Space Z] (h : S.SurgeryConditions) (d : S.IsSurgeryMar
   by_cases hy : y ∈ S.core
   · obtain ⟨u,hu,v,hv,disj⟩ := sep_core h d hy ne.symm
     exact ⟨v,hv,u,hu,disj.symm⟩
-  exact sep_of_chart h.core_compact.isClosed.isOpen_compl d.mark_localDiffeomorphismAt m.injective.injOn hx hy ne
+  exact sep_of_chart h.core_compact.isClosed.isOpen_compl d.mark_localDiffeomorphismAt
+    m.injective.injOn hx hy ne
 
 theorem exists_perm (h : S.SurgeryConditions) :
     ∃ b : Equiv.Perm X, ∀ z ∈ S.zone, b (S.tube z) = S.tube (S.twist z) := by
@@ -185,4 +196,4 @@ end Yamabe.Surgery.TorusSurgery.Gluing
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.PairQuasiIsomorphism
 public import LeanPool.ExoticFourSphere.Yamabe.Degree.GaugeDegree
 
-namespace OAI
+/-!
+# Degree: Transfer
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -51,13 +55,15 @@ structure Transfer : Prop where
 
 def Matches (o : OrientationField a f) (o' : OrientationField a' f') : Prop :=
   ∀ x ∈ K,
-    OperatorPair.quasiTransport (linearization a f x) (linearization a' f' (F x)) (fderiv ℝ F x) (A x) (o x) = o' (F x)
+    OperatorPair.quasiTransport (linearization a f x) (linearization a' f' (F x)) (fderiv ℝ F x)
+      (A x) (o x) = o' (F x)
 
 variable {a K a' K' F}
 
 omit [LieGroup G] [LieGroup H] [CompleteSpace X] [CompleteSpace X'] in
 theorem covers_one
-    (hinj : ∀ x ∈ K, ∀ z ∈ K, a'.orbitProjection (F x) = a'.orbitProjection (F z) → a.orbitProjection x = a.orbitProjection z)
+    (hinj : ∀ x ∈ K, ∀ z ∈ K, a'.orbitProjection (F x) = a'.orbitProjection (F z) →
+      a.orbitProjection x = a.orbitProjection z)
     (hsurj : ∀ y ∈ K', ∃ x ∈ K, a'.orbitProjection (F x) = a'.orbitProjection y) :
     Covers a K a' K' F 1 := by
   intro y hy
@@ -76,4 +82,4 @@ end Yamabe.Degree
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,7 +8,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinGauge
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeGroupLie
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinLie
 
-namespace OAI
+/-!
+# Monopole: Spin Gauge Lie
+-/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -30,17 +34,20 @@ open Yamabe.Manifolds
   simp [this]
 
 @[simp] theorem dLie_rot : rot.dLie = ContinuousLinearMap.fst ℝ (Lie Spin4) GaugeAlgebra := by
-  have : rot.comp proj = Spin4.rot.comp (SmoothGroupHom.fst _ _) := by apply SmoothGroupHom.ext; intro; simp
+  have : rot.comp proj = Spin4.rot.comp (SmoothGroupHom.fst _ _)
+    := by apply SmoothGroupHom.ext; intro; simp
   simpa [Spin4.dLie_rot] using congrArg SmoothGroupHom.dLie this
 
 @[simp] theorem dLie_adj : adj.dLie = ContinuousLinearMap.snd ℝ (Lie Spin4) GaugeAlgebra := by
-  have : adj.comp proj = AdjointGaugeGroup.proj.comp (SmoothGroupHom.snd _ _) := by apply SmoothGroupHom.ext; intro; simp
+  have : adj.comp proj = AdjointGaugeGroup.proj.comp (SmoothGroupHom.snd _ _)
+    := by apply SmoothGroupHom.ext; intro; simp
   simpa using congrArg SmoothGroupHom.dLie this
 
 theorem dLie_splitWith (u : CoveringGaugeGroup) (X : Lie SO4) :
     (splitWith u).dLie X = (X,(diagonal u).dLie X) := by
   have : (splitWith u).comp Spin4.rot =
-      proj.comp ((SmoothGroupHom.id _).prod (GaugeGroup.proj.comp (diagonal u))) := by apply SmoothGroupHom.ext; intro; simp
+      proj.comp ((SmoothGroupHom.id _).prod (GaugeGroup.proj.comp (diagonal u)))
+        := by apply SmoothGroupHom.ext; intro; simp
   simpa [Spin4.dLie_rot] using! DFunLike.congr_fun (congrArg SmoothGroupHom.dLie this) X
 
 @[simp] theorem dLie_split (X : Lie SO4) :
@@ -49,9 +56,11 @@ theorem dLie_splitWith (u : CoveringGaugeGroup) (X : Lie SO4) :
   congr 1
   apply GaugeAlgebra.ext_pr
   · intro i
-    have : (CoveringGaugeGroup.prG i).comp (diagonal 1) = SmoothGroupHom.fst _ _ := by apply SmoothGroupHom.ext; intro; simp
+    have : (CoveringGaugeGroup.prG i).comp (diagonal 1) = SmoothGroupHom.fst _ _
+      := by apply SmoothGroupHom.ext; intro; simp
     simpa using! DFunLike.congr_fun (congrArg SmoothGroupHom.dLie this) X
-  · have : CoveringGaugeGroup.lastG.comp (diagonal 1) = 1 := by apply SmoothGroupHom.ext; intro; simp
+  · have : CoveringGaugeGroup.lastG.comp (diagonal 1) = 1 := by apply SmoothGroupHom.ext; intro;
+    simp
     simpa using! DFunLike.congr_fun (congrArg SmoothGroupHom.dLie this) X
 
 end Yamabe.Monopole.SpinGaugeGroup
@@ -60,4 +69,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -19,9 +19,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Continuation.GaugePuncture
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.SmoothGauges
 import LeanPool.ExoticFourSphere.Yamabe.RoundSphere.PuncturedFrames
 
-namespace OAI
-
 /-! Evaluation in punctured coordinates, for associated vector bundles. -/
+
+namespace ExoticFourSphere
 
 open Set Topology
 
@@ -87,7 +87,8 @@ variable (P : Bundle X K) (R : K →G (A ≃L[ℝ] A)) (t : X → K)
 
 omit [SmoothGroup K] [CompactSpace K] [MeasurableSpace X] [BorelSpace X] in
 public theorem observe_surjective (hP : P.Regular ⊤) (x : X) (a : A) :
-    ∃ d : (P.push R).SobolevSections m, (P.push R).SmoothSection ⊤ d.val ∧ observe P R t x d = a := by
+    ∃ d : (P.push R).SobolevSections m, (P.push R).SmoothSection ⊤ d.val ∧ observe P R t x d = a
+      := by
   obtain ⟨f, hf, hx⟩ := through_value (hP.push R) x ((R (t x)⁻¹).symm a)
   refine ⟨⟨f, hf.sob (hP.push R)⟩, hf, ?_⟩
   change R (t x)⁻¹ (f x) = a
@@ -146,9 +147,9 @@ public theorem observe_cont (hP : P.Regular ⊤)
 end Yamabe.Continuation.RationalCohomology.Puncture
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 Apply the puncture argument to the actual Sobolev gauge group. `SpinGaugeGroup`
@@ -177,10 +178,12 @@ private theorem change_pos (k h : SpinGaugeGroup) :
 
 private def imageMap : C(GaugeGroup, Mat) where
   toFun g := SpinGaugeGroup.pos (SpinGaugeGroup.gauge g)
-  continuous_toFun := (SpinGaugeGroup.pos.smooth.comp SpinGaugeGroup.gauge.smooth).cle_coe.continuous
+  continuous_toFun := (SpinGaugeGroup.pos.smooth.comp
+    SpinGaugeGroup.gauge.smooth).cle_coe.continuous
 
 private theorem fixed_identity (k : SpinGaugeGroup) : changeRep k (imageMap 1) = imageMap 1 := by
-  change changeRep k (SpinGaugeGroup.pos (SpinGaugeGroup.gauge 1) : Mat) = (SpinGaugeGroup.pos (SpinGaugeGroup.gauge 1) : Mat)
+  change changeRep k (SpinGaugeGroup.pos (SpinGaugeGroup.gauge 1) : Mat)
+    = (SpinGaugeGroup.pos (SpinGaugeGroup.gauge 1) : Mat)
   rw [change_pos, map_one, mul_one, mul_inv_cancel]
 
 venue X (Rn 4)
@@ -191,7 +194,8 @@ variable [CompactSpace X]
 variable {P : Bundle X SpinGaugeGroup} [Fact (P.Regular ⊤)] {m : ℕ} [HighOrder m]
 
 omit [Model X (Rn 4)] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Fact (P.Regular ⊤)]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace
+      X] [Fact (P.Regular ⊤)]
     [HighOrder m] in
 private theorem vert_conjugate (g : SobolevGaugeGroup P m) (k : SpinGaugeGroup) (x : X) :
     SpinGaugeGroup.gauge (SpinGaugeGroup.vert (k * g x * k⁻¹)) = k * g x * k⁻¹ := by
@@ -234,7 +238,8 @@ variable (P m)
 omit [MeasurableSpace X] [BorelSpace X] in
 private theorem exists_evaluationModel (b : X) (t : X → SpinGaugeGroup)
     (ht : P.SmoothFrameOn ⊤ t {b}ᶜ) :
-    Nonempty (EvaluationModel b GaugeGroup (SobolevGaugeGroup P m) Mat ((P.push changeRep).SobolevSections m)) := by
+    Nonempty (EvaluationModel b GaugeGroup (SobolevGaugeGroup P m) Mat ((P.push
+      changeRep).SobolevSections m)) := by
   have good : P.Regular ⊤ := Fact.out
   obtain ⟨W, r, R, ho, cr, _, ret, equiv, _, cR, evalR⟩ := SobolevGaugeGroup.exists_retract P m
   have retg (g) : imageMap g ∈ W ∧ r (imageMap g) = SpinGaugeGroup.gauge g :=
@@ -272,7 +277,8 @@ private theorem exists_evaluationModel (b : X) (t : X → SpinGaugeGroup)
     lift_spec := ?_
   }⟩
   intro d hd x
-  change SpinGaugeGroup.vert ((t x)⁻¹ * R d x * _) = SpinGaugeGroup.vert (r (changeRep (t x)⁻¹ (d x)))
+  change SpinGaugeGroup.vert ((t x)⁻¹ * R d x * _) = SpinGaugeGroup.vert (r (changeRep (t x)⁻¹
+    (d x)))
   rw [evalR _ (inside d hd), (eqv _ _ (inside d hd x)).2]
 
 end
@@ -281,7 +287,8 @@ omit [MeasurableSpace X] [BorelSpace X] in
 public theorem gauge_model_proof [CompactSpace X] (b : X) (h : RoundSphere.DiffeomorphicSphere X)
     (P : Bundle X SpinGaugeGroup) [Fact (P.Regular ⊤)] (m : ℕ) [HighOrder m] :
     ∃ p : SobolevGaugeGroup P m →ₜ* GaugeGroup, HasLocalSections p ∧
-      ∃ i : p.ker →ₜ* BasedMap b GaugeGroup, ∃ e : p.ker ≃ₕ BasedMap b GaugeGroup, ∀ a, e a = i a := by
+      ∃ i : p.ker →ₜ* BasedMap b GaugeGroup, ∃ e : p.ker ≃ₕ BasedMap b GaugeGroup, ∀ a, e a
+        = i a := by
   have good : P.Regular ⊤ := Fact.out
   obtain ⟨t, ht⟩ := h.frame_compl b good.regularOn
   obtain ⟨packet⟩ := exists_evaluationModel P m b t ht
@@ -290,9 +297,9 @@ public theorem gauge_model_proof [CompactSpace X] (b : X) (h : RoundSphere.Diffe
 end Yamabe.Continuation.RationalCohomology.Puncture
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 namespace Yamabe.Continuation.RationalCohomology.Puncture
 
@@ -312,4 +319,4 @@ public theorem gauge_model [CompactSpace X] (b : X) (h : RoundSphere.Diffeomorph
 
 end Yamabe.Continuation.RationalCohomology.Puncture
 
-end OAI
+end ExoticFourSphere

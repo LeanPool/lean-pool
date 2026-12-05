@@ -15,13 +15,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusBasic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 
-namespace OAI
-
 /-!
 Hyperbolic pants recipe via Fermi charts.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -50,7 +48,8 @@ theorem pull_injective (h : LocalDiffeomorphismAt ⊤ f x) : Function.Injective
   SurfaceCalibration.pull_injective (inv_diff h)
 
 theorem descend {P : Type} [TopologicalSpace P] [Space P] {r : P}
-    (h : LocalDiffeomorphismAt ⊤ f x) {a : Y → SurfaceCalibration (B)} {b : X → SurfaceCalibration (B)}
+    (h : LocalDiffeomorphismAt ⊤ f x) {a : Y → SurfaceCalibration (B)} {b : X →
+      SurfaceCalibration (B)}
     (he : ∀ᶠ z in 𝓝 x, SurfaceCalibration.pull (diff f z) (a (f z)) = b z)
     (hb : SurfaceCalibration.RegularAt (fun _ => b) r x) :
     SurfaceCalibration.RegularAt (fun _ => a) r (f x) := by
@@ -62,7 +61,8 @@ theorem descend {P : Type} [TopologicalSpace P] [Space P] {r : P}
     with z hz hz'
   symm
   change SurfaceCalibration.pull _ (b (g z.2)) = _
-  rw [← hz', ← SurfaceCalibration.pull_comp, inv_comp hz, SurfaceCalibration.pull_id, hz.left.self_of_nhds]
+  rw [← hz', ← SurfaceCalibration.pull_comp, inv_comp hz, SurfaceCalibration.pull_id,
+    hz.left.self_of_nhds]
 
 end charts
 
@@ -74,7 +74,8 @@ theorem smooth_wrap : Smooth ⊤ wrap := fun z =>
 theorem diff_wrap (z : B) : diff wrap z = ContinuousLinearMap.id ℝ (B) := by
   unfold wrap
   change diff (fun z : B => (z.1, ((fun t : ℝ => (t : UnitAddCircle)) ∘ Prod.snd) z)) z = _
-  rw [diff_prodMk (show SmoothAt 1 Prod.fst z from smoothAt_id.fst) (((smooth_coe_circle z.2).of_le le_top).comp smoothAt_id.snd),
+  rw [diff_prodMk (show SmoothAt 1 Prod.fst z from smoothAt_id.fst) (((smooth_coe_circle
+    z.2).of_le le_top).comp smoothAt_id.snd),
     diff_comp ((smooth_coe_circle z.2).of_le le_top) smoothAt_id.snd, diff_coe_circle,
     diff_prod1, diff_prod2]
   rfl
@@ -86,7 +87,8 @@ private theorem regular_lift {P : Type} [TopologicalSpace P] [Space P] (r : P) (
     SurfaceCalibration.RegularAt (fun _ (z : B) => hyper C z.1) r z := by
   apply ((hyper_regular (x := wrap z) (hyper_pos _) r).pullFamily (smooth_wrap z)).congr
   filter_upwards with y
-  rw [SurfaceCalibration.pullFamily, SurfaceCalibration.pullField, diff_wrap, SurfaceCalibration.pull_id]; rfl
+  rw [SurfaceCalibration.pullFamily, SurfaceCalibration.pullField, diff_wrap,
+    SurfaceCalibration.pull_id]; rfl
 
 private theorem pull_fermi {x : Pants} {L : (B) →L[ℝ] (B)} {p : ℝ}
     (h : L.IsInvertible)
@@ -123,7 +125,8 @@ theorem pantsHyper_flat (x : Pants) : (pantsHyper x).Flat :=
 
 theorem pantsHyper_cuff (i : Fin 3) {z : Cyl} (hz : |z.1| < width) :
     SurfaceCalibration.pull (diff (cuff i) z) (pantsHyper (cuff i z)) = hyper C z.1 :=
-  pull_fermi (inv_diff (cuff_invLocalDiffeomorphismAt i hz).localDiffeomorphismAt) (metric_cuff i hz) (area_cuff i hz)
+  pull_fermi (inv_diff (cuff_invLocalDiffeomorphismAt i hz).localDiffeomorphismAt) (metric_cuff
+    i hz) (area_cuff i hz)
 
 theorem pantsHyper_seamChart (i : Fin 3) {z : B} (hz : z ∈ seamDomain) :
     SurfaceCalibration.pull (diff (seamChart i) z) (pantsHyper (seamChart i z)) = hyper C z.1 :=
@@ -146,7 +149,8 @@ theorem pantsHyper_symm (σ : Equiv.Perm (Fin 3)) (b : Bool) {s : ℤ}
       SurfaceCalibration.signed s (pantsHyper x) := by
   apply SurfaceCalibration.Flat.ext ((pantsHyper_flat _).pull _) ((pantsHyper_flat _).signed _)
     ((pantsHyper_rep _).pull _) ((pantsHyper_rep _).signed _)
-  · refine ContinuousLinearMap.ext fun v => ContinuousLinearMap.ext fun w => ?_; rw [SurfaceCalibration.g_pull, SurfaceCalibration.g_signed]
+  · refine ContinuousLinearMap.ext fun v => ContinuousLinearMap.ext fun w =>
+    ?_; rw [SurfaceCalibration.g_pull, SurfaceCalibration.g_signed]
     exact metric_symm σ b x v w
   · simp [pantsHyper, SurfaceCalibration.flat]
   · simp [pantsHyper, SurfaceCalibration.flat]
@@ -163,9 +167,9 @@ end Yamabe.Surgery.ProductGeometry.PantsCoframes
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 The static recipe overwrites each cuff band of the hyperbolic recipe.
@@ -174,7 +178,6 @@ recipe is unchanged. Uniform metric comparison after paying boundary
 distance squared.
 -/
 
-set_option autoImplicit false
 
 public section
 noncomputable section
@@ -191,7 +194,8 @@ theorem conv_ok (p : ℝ) (hp : 0 < p) :
   converted_ok conv_width (Or.inr hp.ne')
 
 theorem static_band {i : Fin 3} (h : x ∈ band i) :
-    pantsStatic x = SurfaceCalibration.pull (diff (inverseCollar i) x) (converted 0 x.boundary) := by
+    pantsStatic x = SurfaceCalibration.pull (diff (inverseCollar i) x) (converted 0 x.boundary)
+      := by
   have e := Exists.intro i h (p := fun j => x ∈ band j)
   have eq : e.choose = i :=
     by_contra fun hn => Set.disjoint_left.mp (disjoint_band _ _ hn) e.choose_spec h
@@ -208,8 +212,10 @@ theorem cuffInv_localDiffeomorphismAt {i : Fin 3} (h : x ∈ band i) :
 
 theorem hyper_band {i : Fin 3} (h : x ∈ band i) :
     pantsHyper x = SurfaceCalibration.pull (diff (inverseCollar i) x) (hyper C x.boundary) := by
-  rw [← cuffInv_1 h, ← pantsHyper_cuff i (inverseCollar_width _ _ h), ← SurfaceCalibration.pull_comp,
-    inv_comp (cuffInv_localDiffeomorphismAt h), SurfaceCalibration.pull_id, cuff_inverseCollar _ _ h]
+  rw [← cuffInv_1 h, ← pantsHyper_cuff i (inverseCollar_width _ _ h),
+    ← SurfaceCalibration.pull_comp,
+    inv_comp (cuffInv_localDiffeomorphismAt h), SurfaceCalibration.pull_id,
+      cuff_inverseCollar _ _ h]
 
 theorem pantsStatic_cuff (i : Fin 3) {z : Cyl} (hz : |z.1| < width) :
     SurfaceCalibration.pull (diff (cuff i) z) (pantsStatic (cuff i z)) = converted 0 z.1 := by
@@ -238,7 +244,8 @@ theorem pantsStatic_area (h : 0 < x.boundary) :
   change _ = (pantsHyper x).area
   by_cases e : ∃ i, x ∈ band i
   · obtain ⟨i,hi⟩ := e
-    rw [static_band hi, hyper_band hi, SurfaceCalibration.area_pull, SurfaceCalibration.area_pull, converted,
+    rw [static_band hi, hyper_band hi, SurfaceCalibration.area_pull,
+      SurfaceCalibration.area_pull, converted,
       profile_area (conv_ok _ h).pos, hyper_area (hyper_pos _)]
   · rw [pantsStatic, dite_eq_right e]
 
@@ -247,12 +254,14 @@ theorem pantsStatic_regular {P : Type} [TopologicalSpace P] [Space P] (r : P)
     SurfaceCalibration.RegularAt (fun _ => pantsStatic) r x := by
   rcases lt_or_ge x.boundary width with hx | hx
   · obtain ⟨i,hi⟩ := boundary_exists_band x hx
-    have reg : SurfaceCalibration.RegularAt (fun _ (z : Cyl) => converted 0 z.1) r (inverseCollar i x) :=
+    have reg : SurfaceCalibration.RegularAt (fun _ (z : Cyl) => converted 0 z.1) r
+      (inverseCollar i x) :=
       profile_regular (conv_ok _ (by rwa [cuffInv_1 hi])) r
     apply (reg.pullFamily (cuffInv_localDiffeomorphismAt hi).smoothAt).congr
     filter_upwards [continuousAt_snd.eventually ((isOpen_band i).mem_nhds hi)]
       with z hz
-    simp only [SurfaceCalibration.pullFamily, SurfaceCalibration.pullField, static_band hz, cuffInv_1 hz]
+    simp only [SurfaceCalibration.pullFamily, SurfaceCalibration.pullField, static_band hz,
+      cuffInv_1 hz]
   · have hb : 2*convertWidth < x.boundary := lt_of_lt_of_le (by norm_num [width, convertWidth]) hx
     apply (pantsHyper_regular r x).congr
     filter_upwards [continuousAt_snd.eventually
@@ -307,12 +316,14 @@ theorem pantsStatic_bounds : ∃ K : ℝ, 1 ≤ K ∧ ∀ x : Pants, 0 < x.bound
     refine ⟨bk.trans hq₁,hq₂.trans kb,?_,?_⟩
 
     · intro v hv
-      have t : UnitBallBound (converted 0 x.boundary).metric K (converted 0 x.boundary).logDerivative :=
+      have t : UnitBallBound (converted 0 x.boundary).metric K (converted 0
+        x.boundary).logDerivative :=
         profile_l_bound up hs
       exact (t ((diff (inverseCollar i) x) ∘ v) hv).trans kb
     · intro v
       change _ ≤ B * (pantsHyper x).metric v v
-      rw [hyper_band hi, SurfaceCalibration.g_pull, SurfaceCalibration.g_pull, Gram.pull_apply, Gram.pull_apply,
+      rw [hyper_band hi, SurfaceCalibration.g_pull, SurfaceCalibration.g_pull, Gram.pull_apply,
+        Gram.pull_apply,
         hyper_g (hyper_pos _), converted, profile_g up]
       exact metric_compare hp (zero_lt_one.trans_le hK) hu hpu kb (le_max_right _ _) _ _
   · have hh : x.boundary^2 ≤ D :=
@@ -332,4 +343,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

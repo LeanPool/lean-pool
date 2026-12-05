@@ -12,8 +12,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Gauge.ConfigurationAction
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.EquationRestriction
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Domains
 
-namespace OAI
-
 /-!
 # Gluing gauges
 
@@ -23,19 +21,20 @@ pointwise, compatibly with the restrictions. Thus to glue them
 it suffices to glue the matrix sections.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
 
 namespace Yamabe.TorusCap.Boundary.Collar
 open RestrictionCalculus
-open Manifolds Sobolev OAI.Yamabe.Boundary Monopole Gauge
+open Manifolds Sobolev ExoticFourSphere.Yamabe.Boundary Monopole Gauge
 
 /-- Conjugation preserves the property of coming from the gauge group. -/
 private theorem pos_back (k : SpinGaugeGroup) {a : Spinor →L[ℝ] Spinor} {z : SpinGaugeGroup}
     (hz : SpinGaugeGroup.rot z = 1) (e : box k a = (SpinGaugeGroup.pos z : Spinor →L[ℝ] Spinor)) :
-    ∃ z' : SpinGaugeGroup, SpinGaugeGroup.rot z' = 1 ∧ (SpinGaugeGroup.pos z' : Spinor →L[ℝ] Spinor) = a := by
+    ∃ z' : SpinGaugeGroup, SpinGaugeGroup.rot z' = 1 ∧ (SpinGaugeGroup.pos z'
+      : Spinor →L[ℝ] Spinor) = a := by
   refine ⟨k⁻¹ * z * k, ?_, ?_⟩
   · rw [map_mul, map_mul, hz, mul_one, map_inv, inv_mul_cancel]
   · apply (box k).injective
@@ -51,8 +50,10 @@ venues R ER
 include ER
 variable [CompactSpace R] [DimensionLEFour ER]
 
-variable {g : Glue L R X Tor3} {b : BundleGluing L R X Tor3 SpinGaugeGroup} {q : Equation X} {m : ℕ} [HighOrder m]
-variable [Fact (b.left.bundle.Regular ⊤)] [Fact (b.right.bundle.Regular ⊤)] [Fact (b.whole.bundle.Regular ⊤)]
+variable {g : Glue L R X Tor3} {b : BundleGluing L R X Tor3 SpinGaugeGroup} {q : Equation X} {m
+  : ℕ} [HighOrder m]
+variable [Fact (b.left.bundle.Regular ⊤)] [Fact (b.right.bundle.Regular ⊤)] [Fact
+  (b.whole.bundle.Regular ⊤)]
 variable (hg : g.Regular) (hb : b.Compatible g)
 include hg hb
 
@@ -64,12 +65,14 @@ private theorem matrix_split (x : SobolevGaugeGroup b.whole.bundle m) :
   refine Prod.ext (HilbertSections.val_injective ?_) (HilbertSections.val_injective ?_)
   · refine Eq.trans ?_ (BundleGluing.splitSobolev_fst hg (hb.push box) x.matrix).symm
     funext a
-    change (SpinGaugeGroup.pos ((leftRestriction g b).pullbackGauge m x a) : Spinor →L[ℝ] Spinor) = _
+    change (SpinGaugeGroup.pos ((leftRestriction g b).pullbackGauge m x a)
+      : Spinor →L[ℝ] Spinor) = _
     rw [(ok_leftRestriction hg hb).pullbackGauge_val]
     exact (box_pos _ _).symm
   · refine Eq.trans ?_ (BundleGluing.splitSobolev_snd hg (hb.push box) x.matrix).symm
     funext a
-    change (SpinGaugeGroup.pos ((rightRestriction g b).pullbackGauge m x a) : Spinor →L[ℝ] Spinor) = _
+    change (SpinGaugeGroup.pos ((rightRestriction g b).pullbackGauge m x a)
+      : Spinor →L[ℝ] Spinor) = _
     rw [(ok_rightRestriction hg hb).pullbackGauge_val]
     exact (box_pos _ _).symm
 
@@ -80,16 +83,20 @@ theorem gaugeSplitting_injective : Function.Injective (gaugeSplitting g b m) := 
   apply SobolevGaugeGroup.matrix_injective
   apply BundleGluing.splitSobolev_injective hg (hb.push box)
   exact (matrix_split hg hb x).symm.trans
-    ((congrArg (Prod.map SobolevGaugeGroup.matrix SobolevGaugeGroup.matrix) h).trans (matrix_split hg hb y))
+    ((congrArg (Prod.map SobolevGaugeGroup.matrix SobolevGaugeGroup.matrix) h).trans
+      (matrix_split hg hb y))
 
 omit [MeasurableSpace X] [BorelSpace X] [MeasurableSpace L] [BorelSpace L] [MeasurableSpace R]
-    [BorelSpace R] [Fact (b.left.bundle.Regular ⊤)] [Fact (b.right.bundle.Regular ⊤)] [Fact (b.whole.bundle.Regular ⊤)] in
+    [BorelSpace R] [Fact (b.left.bundle.Regular ⊤)] [Fact (b.right.bundle.Regular ⊤)] [Fact
+      (b.whole.bundle.Regular ⊤)] in
 private theorem exists_gauge
     {x : SobolevGaugeGroup b.left.bundle m × SobolevGaugeGroup b.right.bundle m}
     {a : (b.whole.push box).bundle.SobolevSections m}
-    (e : (b.push box).splitSobolev g m a = Prod.map SobolevGaugeGroup.matrix SobolevGaugeGroup.matrix x) :
+    (e : (b.push box).splitSobolev g m a = Prod.map SobolevGaugeGroup.matrix
+      SobolevGaugeGroup.matrix x) :
     ∃ y : SobolevGaugeGroup b.whole.bundle m, y.matrix = a := by
-  have h (p : X) : ∃ z : SpinGaugeGroup, SpinGaugeGroup.rot z = 1 ∧ (SpinGaugeGroup.pos z : Spinor →L[ℝ] Spinor) = a p := by
+  have h (p : X) : ∃ z : SpinGaugeGroup, SpinGaugeGroup.rot z = 1 ∧ (SpinGaugeGroup.pos z
+    : Spinor →L[ℝ] Spinor) = a p := by
     rcases g.cases p with ⟨l, rfl⟩ | ⟨r, rfl⟩
     · have h := BundleGluing.splitSobolev_fst hg (hb.push box) a
       rw [e] at h
@@ -112,7 +119,8 @@ theorem mem_range_gaugeSplitting_iff
     x ∈ Set.range (gaugeSplitting g b m) ↔
       ∀ i < m, gaugeJets g.leftTube b.left m i x.1 = gaugeJets g.rightTube b.right m i x.2 := by
   have main : x ∈ Set.range (gaugeSplitting g b m) ↔
-      Prod.map SobolevGaugeGroup.matrix SobolevGaugeGroup.matrix x ∈ ((b.push box).splitSobolev g m).range := by
+      Prod.map SobolevGaugeGroup.matrix SobolevGaugeGroup.matrix x ∈ ((b.push box).splitSobolev
+        g m).range := by
     constructor
     · rintro ⟨y, rfl⟩
       exact ⟨y.matrix, (matrix_split hg hb y).symm⟩
@@ -135,7 +143,8 @@ omit [Fact (b.right.bundle.Regular ⊤)] ER [MeasurableSpace X] [BorelSpace X] [
     ER] [MeasurableSpace R] [T2Space R] [SecondCountableTopology R] [LocallyCompactSpace R]
     [BorelSpace R] [Unparameterized R] [RegularModel R ⊤] [CompactSpace R] [DimensionLEFour ER] in
 theorem gaugeLocal_pullGG_left (u : SobolevGaugeGroup b.whole.bundle m) :
-    Set.EqOn (gaugeLocal g.leftTube b.left ((leftRestriction g b).pullbackGauge m u)) (gaugeLocal g.tube b.whole u) g.leftTube.domain := by
+    Set.EqOn (gaugeLocal g.leftTube b.left ((leftRestriction g b).pullbackGauge m u))
+      (gaugeLocal g.tube b.whole u) g.leftTube.domain := by
   rw [(ok_leftRestriction hg hb).pullbackGauge_val]
   intro p hp
   let k := b.identifyLeft (g.leftTube p)
@@ -144,20 +153,25 @@ theorem gaugeLocal_pullGG_left (u : SobolevGaugeGroup b.whole.bundle m) :
   rw [g.left_emb hp, ← hb.left_frame p hp]
   simp [k, mul_assoc]
 
-omit [Fact (b.right.bundle.Regular ⊤)] [MeasurableSpace X] [BorelSpace X] [MeasurableSpace L] [BorelSpace
+omit [Fact (b.right.bundle.Regular ⊤)] [MeasurableSpace X] [BorelSpace X] [MeasurableSpace L]
+  [BorelSpace
     L] [NormedAddCommGroup ER] [NormedSpace ℝ ER] [FiniteDimensional ℝ ER] [Model R ER]
     [MeasurableSpace R] [T2Space R] [SecondCountableTopology R] [LocallyCompactSpace R]
-    [BorelSpace R] [Unparameterized R] [RegularModel R ⊤] [CompactSpace R] [DimensionLEFour ER] ER in
+    [BorelSpace R] [Unparameterized R] [RegularModel R ⊤] [CompactSpace R] [DimensionLEFour ER]
+      ER in
 theorem gaugePointwiseTrace_pullGG_left (u : SobolevGaugeGroup b.whole.bundle m) :
-    gaugePointwiseTrace g.leftTube b.left ((leftRestriction g b).pullbackGauge m u) = gaugePointwiseTrace g.tube b.whole u :=
+    gaugePointwiseTrace g.leftTube b.left ((leftRestriction g b).pullbackGauge m u)
+      = gaugePointwiseTrace g.tube b.whole u :=
   funext fun y => gaugeLocal_pullGG_left hg hb u (g.leftTube.centralSlice_domain y)
 
 omit [Fact (b.left.bundle.Regular ⊤)] EL [MeasurableSpace X] [BorelSpace X] [NormedAddCommGroup EL]
     [NormedSpace ℝ EL] [FiniteDimensional ℝ EL] [Model L EL] [MeasurableSpace L] [T2Space L]
-    [SecondCountableTopology L] [LocallyCompactSpace L] [BorelSpace L] [Unparameterized L] [RegularModel L ⊤]
+    [SecondCountableTopology L] [LocallyCompactSpace L] [BorelSpace L] [Unparameterized L]
+      [RegularModel L ⊤]
     [CompactSpace L] [DimensionLEFour EL] [MeasurableSpace R] [BorelSpace R] in
 theorem gaugeLocal_pullGG_right (u : SobolevGaugeGroup b.whole.bundle m) :
-    Set.EqOn (gaugeLocal g.rightTube b.right ((rightRestriction g b).pullbackGauge m u)) (gaugeLocal g.tube b.whole u) g.rightTube.domain := by
+    Set.EqOn (gaugeLocal g.rightTube b.right ((rightRestriction g b).pullbackGauge m u))
+      (gaugeLocal g.tube b.whole u) g.rightTube.domain := by
   rw [(ok_rightRestriction hg hb).pullbackGauge_val]
   intro p hp
   let k := b.identifyRight (g.rightTube p)
@@ -168,10 +182,12 @@ theorem gaugeLocal_pullGG_right (u : SobolevGaugeGroup b.whole.bundle m) :
 
 omit [Fact (b.left.bundle.Regular ⊤)] [MeasurableSpace X] [BorelSpace X] [NormedAddCommGroup EL]
     [NormedSpace ℝ EL] [FiniteDimensional ℝ EL] [Model L EL] [MeasurableSpace L] [T2Space L]
-    [SecondCountableTopology L] [LocallyCompactSpace L] [BorelSpace L] [Unparameterized L] [RegularModel L ⊤]
+    [SecondCountableTopology L] [LocallyCompactSpace L] [BorelSpace L] [Unparameterized L]
+      [RegularModel L ⊤]
     [CompactSpace L] [DimensionLEFour EL] [MeasurableSpace R] [BorelSpace R] EL in
 theorem gaugePointwiseTrace_pullGG_right (u : SobolevGaugeGroup b.whole.bundle m) :
-    gaugePointwiseTrace g.rightTube b.right ((rightRestriction g b).pullbackGauge m u) = gaugePointwiseTrace g.tube b.whole u :=
+    gaugePointwiseTrace g.rightTube b.right ((rightRestriction g b).pullbackGauge m u)
+      = gaugePointwiseTrace g.tube b.whole u :=
   funext fun y => gaugeLocal_pullGG_right hg hb u (g.rightTube.centralSlice_domain y)
 
 end Yamabe.TorusCap.Boundary.Collar
@@ -180,4 +196,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

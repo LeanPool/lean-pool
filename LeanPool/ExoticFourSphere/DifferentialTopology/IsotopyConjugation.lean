@@ -10,39 +10,42 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.IncreasingExtension
 
 /-! Conjugating isotopies by changes of smooth coordinates. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
 variable {X Y : Type}
  [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y]
 
-lemma _root_.OAI.DifferentialTopology.mapsTo_of_eq_id_outside {X : Type} {f : X → X} {U : Set X}
+lemma _root_.ExoticFourSphere.DifferentialTopology.mapsTo_of_eq_id_outside {X : Type} {f : X →
+  X} {U : Set X}
     (a : Injective f) (h :∀ x ∉ U, f x = x) : MapsTo f U U :=
  fun _ m => by_contra fun v => v ((a (h _ v).symm) ▸ m)
 
 lemma DiffeoOn.upper {f : X → Y} {U : Set X} (a : DiffeoOn f U) (o : IsOpen U) : IsOpen (f '' U) :=
- isOpen_iff_mem_nhds.2 <|by rintro _ ⟨x, m, rfl⟩; exact (a.localDiffeoAt _ m).image_mem_nhds (o.mem_nhds m)
+ isOpen_iff_mem_nhds.2 <|by rintro _ ⟨x, m, rfl⟩; exact (a.localDiffeoAt _ m).image_mem_nhds
+   (o.mem_nhds m)
 
 lemma DiffeoOn.transfer {f : X → Y} {U : Set X}
     (a:DiffeoOn f U)(o:IsOpen U){e:X≃ₜX}(b:IsAmbientIsotopyEnd e U):
     ∃d:Y≃ₜY,IsAmbientIsotopyEnd d (f '' U) ∧ ∀x∈U,d (f x)=f (e x):=by
  obtain ⟨p, c, l, m, K, k, i, j⟩ := b
  let F (z : ℝ×X) := f (p z)
- have H (t : ℝ) : MapsTo (fun x => p (t, x)) K K := mapsTo_of_eq_id_outside (c.of_track t).bijective.1 (j t)
+ have H (t : ℝ) : MapsTo (fun x => p (t, x)) K K := mapsTo_of_eq_id_outside (c.of_track
+   t).bijective.1 (j t)
  have w (t : ℝ) : EmbeddingFamily F t K := ⟨
     ((c.of_track t).diffeoOn K).embeddingOn.join a.embeddingOn ((H t).mono_right i),
       fun x n => ((c.smoothAt _).thenComp (SmoothAt.snd _)).thenComp (a.smoothAt _ (i (H t n)))⟩
  let P := (f '' K)ᶜ
  have v (t : ℝ) : FixedGermCondition F t K P := by
-    refine fixedGermCondition_open (fun x m => ((c.of_track t).localDiffeoAt _).same.trans (a.localDiffeoAt _ (i (H t m))).same) ?_
+    refine fixedGermCondition_open (fun x m => ((c.of_track t).localDiffeoAt _).same.trans
+      (a.localDiffeoAt _ (i (H t m))).same) ?_
     exact fun _ _ => Filter.Eventually.of_forall fun z e => by
        have n : z.2 ∉ K := fun m => e (mem_image_of_mem f (H t m))
        simp[F, j _ z.2 n]
@@ -60,16 +63,15 @@ end DifferentialTopology
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -92,7 +94,8 @@ lemma SupportedIsotopy.ambientIsotopy
  (w : SupportedIsotopy p K) (o : IsOpen U) (k : IsCompact K) (i : K ⊆ U)
  {s : ℝ} (y : s ∈ timeInterval) :
  ∃ e : X ≃ₜ X, IsAmbientIsotopyEnd e U ∧ ∀x,e x=p (s,x) := by
- have d t (z : t ∈ timeInterval) : EmbeddingFamily p t K := ⟨((w.diffeo t z).diffeoOn _).embeddingOn, fun x _ => w.jointlySmooth t z x⟩
+ have d t (z : t ∈ timeInterval) : EmbeddingFamily p t K := ⟨((w.diffeo t z).diffeoOn
+   _).embeddingOn, fun x _ => w.jointlySmooth t z x⟩
  have f t (z : t ∈ timeInterval) : FixedGermCondition p t K Kᶜ := by
    refine fixedGermCondition_open (fun x _ => ((w.diffeo t z).localDiffeoAt x).same) ?_
 
@@ -100,7 +103,8 @@ lemma SupportedIsotopy.ambientIsotopy
       let n : u.2 ∉ K := fun h => v (w.maps _ z h)
       (w.supported _ _ n).trans (w.supported _ _ n).symm
  obtain ⟨e, h, a, q⟩ := orbit_embeddingFamily_rel isPreconnected_Icc d f k
-    (U := U) (fun t z => o.mem_nhdsSet.mpr (image_subset_iff.mpr ((w.maps t z).mono_right i))) zero_mem_timeInterval y
+    (U := U) (fun t z => o.mem_nhdsSet.mpr (image_subset_iff.mpr ((w.maps t z).mono_right i)))
+      zero_mem_timeInterval y
  refine ⟨e, h, fun x => ?_⟩
  by_cases m : x ∈ K
  · simpa only [comp_apply, w.initial] using q.self_of_nhdsSet m
@@ -143,15 +147,19 @@ lemma SupportedIsotopy.transfer
      (show ContinuousAt (fun z => g (p z)) ((fun z : ℝ × Y => (z.1, v z.2)) (s, g x))
        from by
          simp only [j.leftInverse_apply]
-         exact (a.smoothAt _ (i (w.maps s d m))).continuousAt.comp (w.jointlySmooth s d x).continuousAt
+         exact (a.smoothAt _ (i (w.maps s d m))).continuousAt.comp (w.jointlySmooth s d
+           x).continuousAt
        ).comp (f := fun z : ℝ×Y => (z.1, v z.2))
-          (continuousAt_fst.prodMk (j.inverseSmoothAt.continuousAt.comp (f := Prod.snd) continuousAt_snd))
+          (continuousAt_fst.prodMk (j.inverseSmoothAt.continuousAt.comp (f :=
+            Prod.snd) continuousAt_snd))
 
    refine e.continuousWithinAt.congr_of_eventuallyEq ?_
       (((h s d).2 _ (i m)).trans (by rw [j.leftInverse_apply]))
-   have t : ∀ᶠ z in 𝓝 (g x), v z∈U := j.inverseSmoothAt.continuousAt.eventually (o.mem_nhds (by rw [j.leftInverse_apply];exact i m))
+   have t : ∀ᶠ z in 𝓝 (g x), v z∈U := j.inverseSmoothAt.continuousAt.eventually (o.mem_nhds (by
+     rw [j.leftInverse_apply];exact i m))
    filter_upwards [self_mem_nhdsWithin,
-     continuousWithinAt_snd.eventually (show ∀ᶠ z in 𝓝 (s,g x).2, g (v z)=z ∧ v z∈U from j.rightInverseNear.and t)]
+     continuousWithinAt_snd.eventually (show ∀ᶠ z in 𝓝 (s,g x).2, g (v z)=z ∧
+       v z∈U from j.rightInverseNear.and t)]
      with ⟨r, m⟩ e ⟨n, z⟩
    exact (congr_arg (fun y => f r y) n).symm.trans ((h r e.1).2 _ z)
  refine continuousWithinAt_snd.congr_of_eventuallyEq ?_ (fixed s d z)
@@ -178,10 +186,12 @@ lemma IsAmbientIsotopyEnd.interpolate_diffeomorphisms {e : ℝ ≃ₜ ℝ} (m : 
  let a := min r (e.symm r)
  let z := max r (e.symm r)
  have u := IncreasingAt.increasing m.increasingAt
- have l : e a ≤ r := (u.monotone (show a ≤ e.symm r from min_le_right ..)).trans_eq (e.apply_symm_apply _)
+ have l : e a ≤ r := (u.monotone (show a ≤ e.symm r from min_le_right ..)).trans_eq
+   (e.apply_symm_apply _)
  have v : r ≤ e z := (e.apply_symm_apply r) ▸
       (u.monotone (show e.symm r ≤ z from le_max_right ..))
- exact intermediate_value_univ a z (continuous_iff_continuousAt.mpr fun _ => (h _).smoothAt.continuousAt)
+ exact intermediate_value_univ a z (continuous_iff_continuousAt.mpr fun _ =>
+   (h _).smoothAt.continuousAt)
     (show a+t*(e a-a) ≤ r ∧ r ≤ z+t*(e z-z) by
        have := (show 0 ≤ t ∧ t ≤ 1 from d)
        have := min_le_left r (e.symm r)
@@ -202,7 +212,8 @@ lemma exists_supported_vertical_isotopy
  obtain ⟨e, m, u⟩ := isAmbientIsotopyEnd_point c (o.mem_nhdsSet.mpr Subset.rfl) v w
  obtain ⟨K, k, i, f⟩ := m.trim
  let p (a : ℝ × (ℝ × X)) := (a.2.1 + a.1 * b a.2.2 * (e a.2.1 - a.2.1), a.2.2)
- refine ⟨p, _, k.prod y.compactSupport, prod_mono i l,?_, fun _ _ => by simp [p, u], fun _ _ _ => rfl⟩
+ refine ⟨p, _, k.prod y.compactSupport, prod_mono i l,?_, fun _ _ => by simp [p, u],
+   fun _ _ _ => rfl⟩
 
  have q := y.smoothAt
  have a := m.smoothAt
@@ -226,10 +237,10 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere
 
 namespace Function.Injective
 
-export OAI.DifferentialTopology (mapsTo_of_eq_id_outside)
+export ExoticFourSphere.DifferentialTopology (mapsTo_of_eq_id_outside)
 
 end Function.Injective

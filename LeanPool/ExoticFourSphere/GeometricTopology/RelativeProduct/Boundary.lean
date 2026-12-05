@@ -8,21 +8,20 @@ module
 public import Mathlib.Topology.Homotopy.Equiv
 public import Mathlib.Topology.Homeomorph.Lemmas
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 A product parametrization induces a homeomorphism between its two ends. The incoming
 parametrization is prescribed and the outgoing end is specified by its image.
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
 
 namespace GeometricTopology
 
 open Set Function Topology TopologicalSpace
 open scoped unitInterval ContinuousMap
 
-set_option autoImplicit false
 noncomputable section
 
 variable {X Y W : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace W]
@@ -36,8 +35,12 @@ theorem slice_embeds (t : I) : IsClosedEmbedding (slice X t) where
     rw [show range (slice X t) = Prod.snd ⁻¹' {t} from ?_]
     · exact isClosed_singleton.preimage continuous_snd
     ext ⟨x, u⟩
-    simp [slice]
-    exact eq_comm
+    simp only [mem_range, mem_preimage, mem_singleton_iff]
+    constructor
+    · rintro ⟨y, hy⟩
+      exact (congrArg Prod.snd hy).symm
+    · intro hu
+      exact ⟨x, Prod.ext rfl hu.symm⟩
 
 /-- Test *both* inclusion equivalences in the coordinate product (in fact any slice works). -/
 def sliceEquiv (X : Type*) [TopologicalSpace X] (t : I) : X ≃ₕ (X × I) where
@@ -66,6 +69,7 @@ theorem slices_disjoint {s t : I} (h : s ≠ t) :
 
 /-- Product relative to incoming end, taking the top slice ONTO the outgoing end. -/
 structure RelativeProduct (incoming : X → W) (outgoing : Y → W) where
+  /-- Homeomorph of `RelativeProduct`, of type `(X × I) ≃ₜ W`. -/
   homeomorph : (X × I) ≃ₜ W
   at_zero (x : X) : homeomorph (x, 0) = incoming x
   range_at_one : range (⇑homeomorph ∘ slice X 1) = range outgoing
@@ -124,4 +128,4 @@ end GeometricTopology
 
 end
 
-end OAI
+end ExoticFourSphere

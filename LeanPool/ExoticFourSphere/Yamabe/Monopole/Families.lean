@@ -19,13 +19,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleParametricSections
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinFull
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeActions
 
-namespace OAI
-
 /-!
 # Families of monopole equations
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 
@@ -137,7 +135,8 @@ theorem regularFamilyOn_ordinaryW_aux {θ : T → Solder X E4} (hP : P.RegularOn
     RegularFamilyOn P (fun p => ordinaryW P (θ p) s) s := by
   refine ⟨hθ, fun p x hx => ?_, ?_⟩
   · exact Solder.RegularFamilyWithin.cFam_leviCivitaWithin ⊤ (hθ p x hx) SO4.full hx hs (hP x hx)
-  · exact Prescription.SmoothEquivariantOn.const SpinGaugeGroup.moment_pos (.of_contDiff Spinor.contDiff_moment)
+  · exact Prescription.SmoothEquivariantOn.const SpinGaugeGroup.moment_pos (.of_contDiff
+    Spinor.contDiff_moment)
 
 theorem regularFamily_ordinary_aux {θ : T → Solder X E4} (hP : P.Regular ⊤)
     (hθ : P.SolderFamily ⊤ θ) :
@@ -160,7 +159,8 @@ omit [RegularModel X ⊤] [FiniteDimensional ℝ E] in
 private theorem alpha_pack {q : Param I → Equation X} {p : Param I} {x : X} :
     (P.pull Prod.snd).SmoothConnectionWithin ⊤ (pack q).rotationConnection (Prod.snd ⁻¹' s) (p, x) ↔
       P.ConnectionFamilyWithin ⊤ (fun i => (q i).rotationConnection) s p x :=
-  (Bundle.connectionFamilyWithin_param_iff_smoothConnectionWithin (P := P) (A := fun i => (q i).rotationConnection)).symm
+  (Bundle.connectionFamilyWithin_param_iff_smoothConnectionWithin (P := P) (A := fun i =>
+    (q i).rotationConnection)).symm
 
 omit [RegularModel X ⊤] [FiniteDimensional ℝ E] in
 theorem goodOn_pack_iff {q : Param I → Equation X} (_hP : P.RegularOn ⊤ s)
@@ -185,4 +185,4 @@ end Equation
 end Yamabe.Monopole
 
 end
-end OAI
+end ExoticFourSphere

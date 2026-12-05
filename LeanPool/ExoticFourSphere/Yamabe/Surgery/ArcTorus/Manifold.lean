@@ -13,7 +13,7 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalCharts
 
 /-! The first torus surgery replaces a tubular neighborhood of the arc torus in the glued blocks. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Manifold after arc surgery
@@ -25,12 +25,12 @@ we won't need any gauge theory on `blockManifold`.
 
 Topology only. `arcFilling` is fixed, including its punctured marking from `blockManifold`
 and its exceptional-corner chart. Geometric constructions on `arcFilling`
-(use `OAI.Yamabe.Surgery.ArcTorus.ReferenceData`) will have additional variable parameters.
+(use `ExoticFourSphere.Yamabe.Surgery.ArcTorus.ReferenceData`) will have additional variable
+parameters.
 -/
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 open Set Function
 
@@ -91,4 +91,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

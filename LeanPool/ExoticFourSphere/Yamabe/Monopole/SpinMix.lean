@@ -9,11 +9,10 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinCore
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinFormsDef
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionAd
 
-namespace OAI
-
 /-! Tensor structure of self-dual components values. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.Monopole.DualityComponents
 
@@ -119,7 +118,8 @@ def axes : DualityComponents ℝ ≃ₗᵢ[ℝ] ImaginaryQuaternion where
   norm_map' := by
     intro t
     change ‖ImaginaryQuaternion.mk _ _ _‖ = _
-    rw [norm_eq_sqrt_real_inner, norm_eq_sqrt_real_inner t, ImaginaryQuaternion.inner_def, inner_eq_sum]
+    rw [norm_eq_sqrt_real_inner, norm_eq_sqrt_real_inner t, ImaginaryQuaternion.inner_def,
+      inner_eq_sum]
     simp [Fin.sum_univ_three]
     ring_nf
 
@@ -212,4 +212,4 @@ end Yamabe.Monopole.DualityComponents
 
 end
 
-end OAI
+end ExoticFourSphere

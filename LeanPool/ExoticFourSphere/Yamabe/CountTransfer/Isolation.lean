@@ -10,18 +10,21 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.SlopeLabels
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Marking.LocalDegree
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Slope.SlopeRoots
 
-namespace OAI
+/-!
+# Count Transfer: Isolation
+-/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.CountTransfer.SectorSum
 
-set_option autoImplicit false
 
 open Yamabe.Manifolds Yamabe.Monopole Yamabe.TorusCap Yamabe.Clutching
 
 variable {s : CountTransfer} {ρ ε : ℝ}
 open Yamabe.TorusCap.Marking
 
-public theorem _root_.OAI.Yamabe.CountTransfer.Hypotheses.isolated_marked_solutions
+public theorem _root_.ExoticFourSphere.Yamabe.CountTransfer.Hypotheses.isolated_marked_solutions
     (hs : s.Hypotheses ρ ε)
     {p : Slope} {t : TorusAngles} (ht : t ∈ p.labels) {B v} (hm : s.Mark p B v) :
     Fredholm.IsolatedLocus (s.equation p) B (gaugeSubgroup (s.glue p).right v)
@@ -32,9 +35,10 @@ public theorem _root_.OAI.Yamabe.CountTransfer.Hypotheses.isolated_marked_soluti
     · exact hs.endpoint.isolatedLocus B hm.regular_bundle hm.rot hm.charge
   have hq : (s.equation p).RegularBackground B.rotationBundle := by
     rw [hm.rot]; exact hs.filling_equation p
-  exact isolatedLocus_marked (hs.glue p).smooth_right hm.regular_bundle hm.isMark (Slope.root_labels ht) hq
+  exact isolatedLocus_marked (hs.glue p).smooth_right hm.regular_bundle hm.isMark
+    (Slope.root_labels ht) hq
     full (fun c hc _ => hs.holonomy p B v hm c hc.1 hc.2)
 
 end Yamabe.CountTransfer.SectorSum
 
-end OAI
+end ExoticFourSphere

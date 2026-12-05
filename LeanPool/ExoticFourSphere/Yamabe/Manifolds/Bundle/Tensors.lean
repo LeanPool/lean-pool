@@ -7,11 +7,12 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 
-namespace OAI
+/-! ## Bundles and frames -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 open Filter Topology Set
 open scoped Yamabe.NormedInstances
@@ -30,8 +31,6 @@ variable {n : ℕ∞} {s : Set X} {x : X}
 namespace Bundle
 
 variable {P : VectorBundle X E} {Q : VectorBundle X F} {R : VectorBundle X G} {S : VectorBundle X H}
-
-/-! ## Bundles and frames -/
 
 private def homρ (E F : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] :
@@ -69,15 +68,18 @@ theorem SmoothFrameWithin.arrowCongr {f : X → E ≃L[ℝ] E} {g : X → F ≃L
 
 theorem SmoothFrameAt.arrowCongr {f : X → E ≃L[ℝ] E} {g : X → F ≃L[ℝ] F}
     (hf : P.SmoothFrameAt n f x) (hg : Q.SmoothFrameAt n g x) :
-    (P.hom Q).SmoothFrameAt n (fun y => (f y).arrowCongr (g y)) x := SmoothFrameWithin.arrowCongr hf hg
+    (P.hom Q).SmoothFrameAt n (fun y => (f y).arrowCongr (g y)) x :=
+      SmoothFrameWithin.arrowCongr hf hg
 
 theorem SmoothFrameOn.arrowCongr {f : X → E ≃L[ℝ] E} {g : X → F ≃L[ℝ] F}
     (hf : P.SmoothFrameOn n f s) (hg : Q.SmoothFrameOn n g s) :
-    (P.hom Q).SmoothFrameOn n (fun y => (f y).arrowCongr (g y)) s := fun x hx => SmoothFrameWithin.arrowCongr (hf x hx) (hg x hx)
+    (P.hom Q).SmoothFrameOn n (fun y => (f y).arrowCongr (g y)) s := fun x hx =>
+      SmoothFrameWithin.arrowCongr (hf x hx) (hg x hx)
 
 theorem SmoothFrame.arrowCongr {f : X → E ≃L[ℝ] E} {g : X → F ≃L[ℝ] F}
     (hf : P.SmoothFrame n f) (hg : Q.SmoothFrame n g) :
-    (P.hom Q).SmoothFrame n (fun y => (f y).arrowCongr (g y)) := fun x => SmoothFrameWithin.arrowCongr (hf x) (hg x)
+    (P.hom Q).SmoothFrame n (fun y => (f y).arrowCongr (g y)) := fun x =>
+      SmoothFrameWithin.arrowCongr (hf x) (hg x)
 
 theorem RegularWithin.sum (hP : P.RegularWithin n s x) (hQ : Q.RegularWithin n s x) :
     (P.sum Q).RegularWithin n s x :=
@@ -99,15 +101,18 @@ theorem SmoothFrameWithin.prodCongr {f : X → E ≃L[ℝ] E} {g : X → F ≃L[
 
 theorem SmoothFrameAt.prodCongr {f : X → E ≃L[ℝ] E} {g : X → F ≃L[ℝ] F}
     (hf : P.SmoothFrameAt n f x) (hg : Q.SmoothFrameAt n g x) :
-    (P.sum Q).SmoothFrameAt n (fun y => (f y).prodCongr (g y)) x := SmoothFrameWithin.prodCongr hf hg
+    (P.sum Q).SmoothFrameAt n (fun y => (f y).prodCongr (g y)) x :=
+      SmoothFrameWithin.prodCongr hf hg
 
 theorem SmoothFrameOn.prodCongr {f : X → E ≃L[ℝ] E} {g : X → F ≃L[ℝ] F}
     (hf : P.SmoothFrameOn n f s) (hg : Q.SmoothFrameOn n g s) :
-    (P.sum Q).SmoothFrameOn n (fun y => (f y).prodCongr (g y)) s := fun x hx => SmoothFrameWithin.prodCongr (hf x hx) (hg x hx)
+    (P.sum Q).SmoothFrameOn n (fun y => (f y).prodCongr (g y)) s := fun x hx =>
+      SmoothFrameWithin.prodCongr (hf x hx) (hg x hx)
 
 theorem SmoothFrame.prodCongr {f : X → E ≃L[ℝ] E} {g : X → F ≃L[ℝ] F}
     (hf : P.SmoothFrame n f) (hg : Q.SmoothFrame n g) :
-    (P.sum Q).SmoothFrame n (fun y => (f y).prodCongr (g y)) := fun x => SmoothFrameWithin.prodCongr (hf x) (hg x)
+    (P.sum Q).SmoothFrame n (fun y => (f y).prodCongr (g y)) := fun x =>
+      SmoothFrameWithin.prodCongr (hf x) (hg x)
 
 theorem SmoothBundleMapWithin.arrowCongr {P' : VectorBundle X E} {Q' : VectorBundle X F}
     {f : X → E ≃L[ℝ] E} {g : X → F ≃L[ℝ] F}
@@ -118,7 +123,8 @@ theorem SmoothBundleMapWithin.arrowCongr {P' : VectorBundle X E} {Q' : VectorBun
 theorem SmoothBundleMapAt.arrowCongr {P' : VectorBundle X E} {Q' : VectorBundle X F}
     {f : X → E ≃L[ℝ] E} {g : X → F ≃L[ℝ] F}
     (hf : P.SmoothBundleMapAt P' n f x) (hg : Q.SmoothBundleMapAt Q' n g x) :
-    (P.hom Q).SmoothBundleMapAt (P'.hom Q') n (fun y => (f y).arrowCongr (g y)) x := SmoothBundleMapWithin.arrowCongr hf hg
+    (P.hom Q).SmoothBundleMapAt (P'.hom Q') n (fun y => (f y).arrowCongr (g y)) x :=
+      SmoothBundleMapWithin.arrowCongr hf hg
 
 theorem SmoothBundleMapOn.arrowCongr {P' : VectorBundle X E} {Q' : VectorBundle X F}
     {f : X → E ≃L[ℝ] E} {g : X → F ≃L[ℝ] F}
@@ -129,7 +135,8 @@ theorem SmoothBundleMapOn.arrowCongr {P' : VectorBundle X E} {Q' : VectorBundle 
 theorem SmoothBundleMap.arrowCongr {P' : VectorBundle X E} {Q' : VectorBundle X F}
     {f : X → E ≃L[ℝ] E} {g : X → F ≃L[ℝ] F}
     (hf : P.SmoothBundleMap P' n f) (hg : Q.SmoothBundleMap Q' n g) :
-    (P.hom Q).SmoothBundleMap (P'.hom Q') n (fun y => (f y).arrowCongr (g y)) := fun x => SmoothBundleMapWithin.arrowCongr (hf x) (hg x)
+    (P.hom Q).SmoothBundleMap (P'.hom Q') n (fun y => (f y).arrowCongr (g y)) := fun x =>
+      SmoothBundleMapWithin.arrowCongr (hf x) (hg x)
 
 omit [TopologicalSpace X] [Space X] in
 theorem hom_pull {Y : Type*} (f : Y → X) (P : VectorBundle X E) (Q : VectorBundle X F) :
@@ -147,7 +154,8 @@ theorem SmoothBundleMapWithin.prodCongr {P' : VectorBundle X E} {Q' : VectorBund
 theorem SmoothBundleMapAt.prodCongr {P' : VectorBundle X E} {Q' : VectorBundle X F}
     {f : X → E ≃L[ℝ] E} {g : X → F ≃L[ℝ] F}
     (hf : P.SmoothBundleMapAt P' n f x) (hg : Q.SmoothBundleMapAt Q' n g x) :
-    (P.sum Q).SmoothBundleMapAt (P'.sum Q') n (fun y => (f y).prodCongr (g y)) x := SmoothBundleMapWithin.prodCongr hf hg
+    (P.sum Q).SmoothBundleMapAt (P'.sum Q') n (fun y => (f y).prodCongr (g y)) x :=
+      SmoothBundleMapWithin.prodCongr hf hg
 
 theorem SmoothBundleMapOn.prodCongr {P' : VectorBundle X E} {Q' : VectorBundle X F}
     {f : X → E ≃L[ℝ] E} {g : X → F ≃L[ℝ] F}
@@ -158,7 +166,8 @@ theorem SmoothBundleMapOn.prodCongr {P' : VectorBundle X E} {Q' : VectorBundle X
 theorem SmoothBundleMap.prodCongr {P' : VectorBundle X E} {Q' : VectorBundle X F}
     {f : X → E ≃L[ℝ] E} {g : X → F ≃L[ℝ] F}
     (hf : P.SmoothBundleMap P' n f) (hg : Q.SmoothBundleMap Q' n g) :
-    (P.sum Q).SmoothBundleMap (P'.sum Q') n (fun y => (f y).prodCongr (g y)) := fun x => SmoothBundleMapWithin.prodCongr (hf x) (hg x)
+    (P.sum Q).SmoothBundleMap (P'.sum Q') n (fun y => (f y).prodCongr (g y)) := fun x =>
+      SmoothBundleMapWithin.prodCongr (hf x) (hg x)
 
 omit [TopologicalSpace X] [Space X] in
 theorem sum_pull {Y : Type*} (f : Y → X) (P : VectorBundle X E) (Q : VectorBundle X F) :
@@ -172,7 +181,8 @@ theorem RegularWithin.dual (hP : P.RegularWithin n s x) : P.dual.RegularWithin n
 
 theorem RegularAt.dual (hP : P.RegularAt n x) : P.dual.RegularAt n x := RegularWithin.dual hP
 
-theorem RegularOn.dual (hP : P.RegularOn n s) : P.dual.RegularOn n s := fun x hx => RegularWithin.dual (hP x hx)
+theorem RegularOn.dual (hP : P.RegularOn n s) : P.dual.RegularOn n s := fun x hx =>
+  RegularWithin.dual (hP x hx)
 
 theorem Regular.dual (hP : P.Regular n) : P.dual.Regular n := fun x => RegularWithin.dual (hP x)
 
@@ -203,7 +213,8 @@ theorem SmoothSectionAt.clm_apply (ha : (P.hom Q).SmoothSectionAt n a x)
 
 theorem SmoothSectionOn.clm_apply (ha : (P.hom Q).SmoothSectionOn n a s)
     (hf : P.SmoothSectionOn n f s) :
-    Q.SmoothSectionOn n (fun y => a y (f y)) s := fun x hx => SmoothSectionWithin.clm_apply (ha x hx) (hf x hx)
+    Q.SmoothSectionOn n (fun y => a y (f y)) s := fun x hx => SmoothSectionWithin.clm_apply (ha
+      x hx) (hf x hx)
 
 theorem SmoothSection.clm_apply (ha : (P.hom Q).SmoothSection n a) (hf : P.SmoothSection n f) :
     Q.SmoothSection n (fun y => a y (f y)) := fun x => SmoothSectionWithin.clm_apply (ha x) (hf x)
@@ -223,22 +234,29 @@ theorem SmoothSectionAt.clm_comp (hb : (Q.hom R).SmoothSectionAt n b x)
 
 theorem SmoothSectionOn.clm_comp (hb : (Q.hom R).SmoothSectionOn n b s)
     (ha : (P.hom Q).SmoothSectionOn n a s) :
-    (P.hom R).SmoothSectionOn n (fun y => b y ∘L a y) s := fun x hx => SmoothSectionWithin.clm_comp (hb x hx) (ha x hx)
+    (P.hom R).SmoothSectionOn n (fun y => b y ∘L a y) s := fun x hx =>
+      SmoothSectionWithin.clm_comp (hb x hx) (ha x hx)
 
-theorem SmoothSection.clm_comp (hb : (Q.hom R).SmoothSection n b) (ha : (P.hom Q).SmoothSection n a) :
-    (P.hom R).SmoothSection n (fun y => b y ∘L a y) := fun x => SmoothSectionWithin.clm_comp (hb x) (ha x)
+theorem SmoothSection.clm_comp (hb : (Q.hom R).SmoothSection n b) (ha
+  : (P.hom Q).SmoothSection n a) :
+    (P.hom R).SmoothSection n (fun y => b y ∘L a y) := fun x => SmoothSectionWithin.clm_comp (hb
+      x) (ha x)
 
-@[jet] theorem SmoothSectionWithin.prodMk (hf : P.SmoothSectionWithin n f s x) (hg : Q.SmoothSectionWithin n g s x) :
-    (P.sum Q).SmoothSectionWithin n (fun y => (f y, g y)) s x := hf.smoothWithin.prodMk hg.smoothWithin
+@[jet] theorem SmoothSectionWithin.prodMk (hf : P.SmoothSectionWithin n f s x) (hg
+  : Q.SmoothSectionWithin n g s x) :
+    (P.sum Q).SmoothSectionWithin n (fun y => (f y, g y)) s x :=
+      hf.smoothWithin.prodMk hg.smoothWithin
 
 theorem SmoothSectionAt.prodMk (hf : P.SmoothSectionAt n f x) (hg : Q.SmoothSectionAt n g x) :
     (P.sum Q).SmoothSectionAt n (fun y => (f y, g y)) x := SmoothSectionWithin.prodMk hf hg
 
 theorem SmoothSectionOn.prodMk (hf : P.SmoothSectionOn n f s) (hg : Q.SmoothSectionOn n g s) :
-    (P.sum Q).SmoothSectionOn n (fun y => (f y, g y)) s := fun x hx => SmoothSectionWithin.prodMk (hf x hx) (hg x hx)
+    (P.sum Q).SmoothSectionOn n (fun y => (f y, g y)) s := fun x hx =>
+      SmoothSectionWithin.prodMk (hf x hx) (hg x hx)
 
 theorem SmoothSection.prodMk (hf : P.SmoothSection n f) (hg : Q.SmoothSection n g) :
-    (P.sum Q).SmoothSection n (fun y => (f y, g y)) := fun x => SmoothSectionWithin.prodMk (hf x) (hg x)
+    (P.sum Q).SmoothSection n (fun y => (f y, g y)) := fun x => SmoothSectionWithin.prodMk (hf
+      x) (hg x)
 
 theorem SmoothSectionWithin.fst (hw : (P.sum Q).SmoothSectionWithin n w s x) :
     P.SmoothSectionWithin n (fun y => (w y).1) s x := hw.smoothWithin.fst
@@ -246,9 +264,11 @@ theorem SmoothSectionWithin.fst (hw : (P.sum Q).SmoothSectionWithin n w s x) :
 theorem SmoothSectionAt.fst (hw : (P.sum Q).SmoothSectionAt n w x) : P.SmoothSectionAt n
     (fun y => (w y).1) x := SmoothSectionWithin.fst hw
 
-theorem SmoothSectionOn.fst (hw : (P.sum Q).SmoothSectionOn n w s) : P.SmoothSectionOn n (fun y => (w y).1) s := fun x hx => SmoothSectionWithin.fst (hw x hx)
+theorem SmoothSectionOn.fst (hw : (P.sum Q).SmoothSectionOn n w s)
+  : P.SmoothSectionOn n (fun y => (w y).1) s := fun x hx => SmoothSectionWithin.fst (hw x hx)
 
-theorem SmoothSection.fst (hw : (P.sum Q).SmoothSection n w) : P.SmoothSection n (fun y => (w y).1) := fun x => SmoothSectionWithin.fst (hw x)
+theorem SmoothSection.fst (hw : (P.sum Q).SmoothSection n w) : P.SmoothSection n (fun y =>
+  (w y).1) := fun x => SmoothSectionWithin.fst (hw x)
 
 theorem SmoothSectionWithin.snd (hw : (P.sum Q).SmoothSectionWithin n w s x) :
     Q.SmoothSectionWithin n (fun y => (w y).2) s x := hw.smoothWithin.snd
@@ -256,9 +276,11 @@ theorem SmoothSectionWithin.snd (hw : (P.sum Q).SmoothSectionWithin n w s x) :
 theorem SmoothSectionAt.snd (hw : (P.sum Q).SmoothSectionAt n w x) : Q.SmoothSectionAt n
     (fun y => (w y).2) x := SmoothSectionWithin.snd hw
 
-theorem SmoothSectionOn.snd (hw : (P.sum Q).SmoothSectionOn n w s) : Q.SmoothSectionOn n (fun y => (w y).2) s := fun x hx => SmoothSectionWithin.snd (hw x hx)
+theorem SmoothSectionOn.snd (hw : (P.sum Q).SmoothSectionOn n w s)
+  : Q.SmoothSectionOn n (fun y => (w y).2) s := fun x hx => SmoothSectionWithin.snd (hw x hx)
 
-theorem SmoothSection.snd (hw : (P.sum Q).SmoothSection n w) : Q.SmoothSection n (fun y => (w y).2) := fun x => SmoothSectionWithin.snd (hw x)
+theorem SmoothSection.snd (hw : (P.sum Q).SmoothSection n w) : Q.SmoothSection n (fun y =>
+  (w y).2) := fun x => SmoothSectionWithin.snd (hw x)
 
 @[jet] theorem SmoothSectionWithin.clm_prod {c : X → E →L[ℝ] G}
     (ha : (P.hom Q).SmoothSectionWithin n a s x) (hc : (P.hom R).SmoothSectionWithin n c s x) :
@@ -271,15 +293,18 @@ theorem SmoothSection.snd (hw : (P.sum Q).SmoothSection n w) : Q.SmoothSection n
 
 theorem SmoothSectionAt.clm_prod {c : X → E →L[ℝ] G}
     (ha : (P.hom Q).SmoothSectionAt n a x) (hc : (P.hom R).SmoothSectionAt n c x) :
-    (P.hom (Q.sum R)).SmoothSectionAt n (fun y => (a y).prod (c y)) x := SmoothSectionWithin.clm_prod ha hc
+    (P.hom (Q.sum R)).SmoothSectionAt n (fun y => (a y).prod (c y)) x :=
+      SmoothSectionWithin.clm_prod ha hc
 
 theorem SmoothSectionOn.clm_prod {c : X → E →L[ℝ] G}
     (ha : (P.hom Q).SmoothSectionOn n a s) (hc : (P.hom R).SmoothSectionOn n c s) :
-    (P.hom (Q.sum R)).SmoothSectionOn n (fun y => (a y).prod (c y)) s := fun x hx => SmoothSectionWithin.clm_prod (ha x hx) (hc x hx)
+    (P.hom (Q.sum R)).SmoothSectionOn n (fun y => (a y).prod (c y)) s := fun x hx =>
+      SmoothSectionWithin.clm_prod (ha x hx) (hc x hx)
 
 theorem SmoothSection.clm_prod {c : X → E →L[ℝ] G}
     (ha : (P.hom Q).SmoothSection n a) (hc : (P.hom R).SmoothSection n c) :
-    (P.hom (Q.sum R)).SmoothSection n (fun y => (a y).prod (c y)) := fun x => SmoothSectionWithin.clm_prod (ha x) (hc x)
+    (P.hom (Q.sum R)).SmoothSection n (fun y => (a y).prod (c y)) := fun x =>
+      SmoothSectionWithin.clm_prod (ha x) (hc x)
 
 private theorem prodMap_eval (a : E →L[ℝ] F) (b : G →L[ℝ] H) (v : E × G) :
     a.prodMap b v = (a v.1, b v.2) := rfl
@@ -296,7 +321,8 @@ private theorem prodMap_eval (a : E →L[ℝ] F) (b : G →L[ℝ] H) (v : E × G
 
 theorem SmoothSectionAt.clm_prodMap {c : X → G →L[ℝ] H}
     (ha : (P.hom Q).SmoothSectionAt n a x) (hc : (R.hom S).SmoothSectionAt n c x) :
-    ((P.sum R).hom (Q.sum S)).SmoothSectionAt n (fun y => (a y).prodMap (c y)) x := SmoothSectionWithin.clm_prodMap ha hc
+    ((P.sum R).hom (Q.sum S)).SmoothSectionAt n (fun y => (a y).prodMap (c y)) x :=
+      SmoothSectionWithin.clm_prodMap ha hc
 
 theorem SmoothSectionOn.clm_prodMap {c : X → G →L[ℝ] H}
     (ha : (P.hom Q).SmoothSectionOn n a s) (hc : (R.hom S).SmoothSectionOn n c s) :
@@ -322,16 +348,19 @@ theorem SmoothSectionAt.clm_flip {c : X → E →L[ℝ] F →L[ℝ] G}
 
 theorem SmoothSectionOn.clm_flip {c : X → E →L[ℝ] F →L[ℝ] G}
     (hc : (P.hom (Q.hom R)).SmoothSectionOn n c s) :
-    (Q.hom (P.hom R)).SmoothSectionOn n (fun y => (c y).flip) s := fun x hx => SmoothSectionWithin.clm_flip (hc x hx)
+    (Q.hom (P.hom R)).SmoothSectionOn n (fun y => (c y).flip) s := fun x hx =>
+      SmoothSectionWithin.clm_flip (hc x hx)
 
 theorem SmoothSection.clm_flip {c : X → E →L[ℝ] F →L[ℝ] G}
     (hc : (P.hom (Q.hom R)).SmoothSection n c) :
-    (Q.hom (P.hom R)).SmoothSection n (fun y => (c y).flip) := fun x => SmoothSectionWithin.clm_flip (hc x)
+    (Q.hom (P.hom R)).SmoothSection n (fun y => (c y).flip) := fun x =>
+      SmoothSectionWithin.clm_flip (hc x)
 
 /-- An invariant vector gives a regular constant section. -/
 theorem smoothSectionWithin_const {v : E} (h : ∀ y, P.frame x y v = v) : P.SmoothSectionWithin n
     (fun _ => v) s x :=
-  smoothSectionWithin_of_coord (g := fun _ => v) smoothWithin_const fun y => (P.frame x y).symm_apply_eq.mpr (h y).symm
+  smoothSectionWithin_of_coord (g := fun _ => v) smoothWithin_const fun y =>
+    (P.frame x y).symm_apply_eq.mpr (h y).symm
 
 /-- An intertwiner gives a regular bundle map. -/
 theorem smoothSectionWithin_intertwiner {L : E →L[ℝ] F}
@@ -365,17 +394,21 @@ theorem smoothSection_intertwiner₂_push {T : E →L[ℝ] F →L[ℝ] G}
 
 end Push
 
-@[jet] theorem smoothSectionWithin_clm_id : (P.hom P).SmoothSectionWithin n (fun _ => ContinuousLinearMap.id ℝ E) s x :=
+@[jet] theorem smoothSectionWithin_clm_id : (P.hom P).SmoothSectionWithin n (fun _ =>
+  ContinuousLinearMap.id ℝ E) s x :=
   smoothSectionWithin_intertwiner (fun _ _ => rfl)
 
 theorem smoothSectionAt_clm_id : (P.hom P).SmoothSectionAt n
     (fun _ => ContinuousLinearMap.id ℝ E) x := smoothSectionWithin_clm_id
 
-theorem smoothSectionOn_clm_id : (P.hom P).SmoothSectionOn n (fun _ => ContinuousLinearMap.id ℝ E) s := fun _ _ => smoothSectionWithin_clm_id
+theorem smoothSectionOn_clm_id : (P.hom P).SmoothSectionOn n (fun _ =>
+  ContinuousLinearMap.id ℝ E) s := fun _ _ => smoothSectionWithin_clm_id
 
-theorem smoothSection_clm_id : (P.hom P).SmoothSection n (fun _ => ContinuousLinearMap.id ℝ E) := fun _ => smoothSectionWithin_clm_id
+theorem smoothSection_clm_id : (P.hom P).SmoothSection n (fun _ => ContinuousLinearMap.id ℝ E)
+  := fun _ => smoothSectionWithin_clm_id
 
-@[jet] theorem smoothSectionWithin_clm_fst : ((P.sum Q).hom P).SmoothSectionWithin n (fun _ => ContinuousLinearMap.fst ℝ E F) s x :=
+@[jet] theorem smoothSectionWithin_clm_fst : ((P.sum Q).hom P).SmoothSectionWithin n (fun _ =>
+  ContinuousLinearMap.fst ℝ E F) s x :=
   smoothSectionWithin_intertwiner (fun _ _ => rfl)
 
 theorem smoothSectionAt_clm_fst : ((P.sum Q).hom P).SmoothSectionAt n
@@ -389,7 +422,8 @@ theorem smoothSection_clm_fst : ((P.sum Q).hom P).SmoothSection n
     (fun _ => ContinuousLinearMap.fst ℝ E F) :=
   fun _ => smoothSectionWithin_clm_fst
 
-@[jet] theorem smoothSectionWithin_clm_snd : ((P.sum Q).hom Q).SmoothSectionWithin n (fun _ => ContinuousLinearMap.snd ℝ E F) s x :=
+@[jet] theorem smoothSectionWithin_clm_snd : ((P.sum Q).hom Q).SmoothSectionWithin n (fun _ =>
+  ContinuousLinearMap.snd ℝ E F) s x :=
   smoothSectionWithin_intertwiner (fun _ _ => rfl)
 
 theorem smoothSectionAt_clm_snd : ((P.sum Q).hom Q).SmoothSectionAt n
@@ -403,7 +437,8 @@ theorem smoothSection_clm_snd : ((P.sum Q).hom Q).SmoothSection n
     (fun _ => ContinuousLinearMap.snd ℝ E F) :=
   fun _ => smoothSectionWithin_clm_snd
 
-@[jet] theorem smoothSectionWithin_clm_inl : (P.hom (P.sum Q)).SmoothSectionWithin n (fun _ => ContinuousLinearMap.inl ℝ E F) s x :=
+@[jet] theorem smoothSectionWithin_clm_inl : (P.hom (P.sum Q)).SmoothSectionWithin n (fun _ =>
+  ContinuousLinearMap.inl ℝ E F) s x :=
   smoothSectionWithin_clm_id.clm_prod smoothSectionWithin_zero
 
 theorem smoothSectionAt_clm_inl : (P.hom (P.sum Q)).SmoothSectionAt n
@@ -417,7 +452,8 @@ theorem smoothSection_clm_inl : (P.hom (P.sum Q)).SmoothSection n
     (fun _ => ContinuousLinearMap.inl ℝ E F) :=
   fun _ => smoothSectionWithin_clm_inl
 
-@[jet] theorem smoothSectionWithin_clm_inr : (Q.hom (P.sum Q)).SmoothSectionWithin n (fun _ => ContinuousLinearMap.inr ℝ E F) s x :=
+@[jet] theorem smoothSectionWithin_clm_inr : (Q.hom (P.sum Q)).SmoothSectionWithin n (fun _ =>
+  ContinuousLinearMap.inr ℝ E F) s x :=
   smoothSectionWithin_zero.clm_prod smoothSectionWithin_clm_id
 
 theorem smoothSectionAt_clm_inr : (Q.hom (P.sum Q)).SmoothSectionAt n
@@ -465,15 +501,18 @@ theorem SmoothSectionWithin.eventually_isInvertible (ha : (P.hom Q).SmoothSectio
     (isOpen_isInvertible.eventually_mem (isInvertible_frame_hom_symm.mpr hx))).mono
     fun y => (isInvertible_frame_hom_symm (P := P) (Q := Q) (x := x) (y := y)).mp
 
-@[jet] theorem SmoothSectionWithin.clm_inverse (ha : (P.hom Q).SmoothSectionWithin n a s x) (hx : (a x).IsInvertible) :
+@[jet] theorem SmoothSectionWithin.clm_inverse (ha : (P.hom Q).SmoothSectionWithin n a s x) (hx
+  : (a x).IsInvertible) :
     (Q.hom P).SmoothSectionWithin n (fun y => (a y).inverse) s x :=
-  smoothSectionWithin_of_coord (ha.smoothWithin.clm_inverse (isInvertible_frame_hom_symm.mpr hx)) (by
+  smoothSectionWithin_of_coord (ha.smoothWithin.clm_inverse (isInvertible_frame_hom_symm.mpr
+    hx)) (by
     intro y
     rw [frame_hom_symm, frame_hom_symm, ContinuousLinearMap.inverse_equiv_comp,
       ContinuousLinearMap.inverse_comp_equiv]
     rfl)
 
-theorem SmoothSectionAt.clm_inverse (ha : (P.hom Q).SmoothSectionAt n a x) (hx : (a x).IsInvertible) :
+theorem SmoothSectionAt.clm_inverse (ha : (P.hom Q).SmoothSectionAt n a x) (hx
+  : (a x).IsInvertible) :
     (Q.hom P).SmoothSectionAt n (fun y => (a y).inverse) x := SmoothSectionWithin.clm_inverse ha hx
 
 theorem SmoothSectionOn.clm_inverse (ha : (P.hom Q).SmoothSectionOn n a s)
@@ -508,7 +547,8 @@ theorem SmoothBundleMap.smoothSection (hu : P.SmoothBundleMap P' n u) :
   fun x => (hu x).smoothSectionAt
 
 theorem smoothBundleMapWithin_iff_smoothSectionWithin [CompleteSpace E] :
-    P.SmoothBundleMapWithin P' n u s x ↔ (P.hom P').SmoothSectionWithin n (fun y => (u y : E →L[ℝ] E)) s x :=
+    P.SmoothBundleMapWithin P' n u s x ↔ (P.hom P').SmoothSectionWithin n (fun y => (u y
+      : E →L[ℝ] E)) s x :=
   smoothWithin_cle_iff
 
 theorem SmoothBundleMapWithin.cle_apply (hu : P.SmoothBundleMapWithin P' n u s x)
@@ -522,10 +562,12 @@ theorem SmoothBundleMapAt.cle_apply (hu : P.SmoothBundleMapAt P' n u x)
 
 theorem SmoothBundleMapOn.cle_apply (hu : P.SmoothBundleMapOn P' n u s)
     (hf : P.SmoothSectionOn n f s) :
-    P'.SmoothSectionOn n (fun y => u y (f y)) s := fun x hx => SmoothBundleMapWithin.cle_apply (hu x hx) (hf x hx)
+    P'.SmoothSectionOn n (fun y => u y (f y)) s := fun x hx => SmoothBundleMapWithin.cle_apply
+      (hu x hx) (hf x hx)
 
 theorem SmoothBundleMap.cle_apply (hu : P.SmoothBundleMap P' n u) (hf : P.SmoothSection n f) :
-    P'.SmoothSection n (fun y => u y (f y)) := fun x => SmoothBundleMapWithin.cle_apply (hu x) (hf x)
+    P'.SmoothSection n (fun y => u y (f y)) := fun x => SmoothBundleMapWithin.cle_apply (hu x)
+      (hf x)
 
 theorem SmoothBundleMapWithin.cle_apply_iff (hu : P.SmoothBundleMapWithin P' n u s x) :
     P'.SmoothSectionWithin n (fun y => u y (f y)) s x ↔ P.SmoothSectionWithin n f s x :=
@@ -539,4 +581,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

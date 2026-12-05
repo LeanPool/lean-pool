@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Gauge.ExactCone
 public import LeanPool.ExoticFourSphere.Yamabe.Degree.Linearization
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-namespace OAI
-
 /-!
 # Lifting a perturbation along a quasi-isomorphism
 
@@ -29,7 +27,7 @@ not converge. Near the isolated solution set it does converge, giving a smooth
 correction as desired.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 open Filter Set Function Topology
 open scoped ContDiff
@@ -208,7 +206,8 @@ theorem newton_local [CompleteSpace X] [CompleteSpace Z]
     simpa [dist_eq_norm, Prod.norm_def] using hp
   obtain ⟨ε, hε, h⟩ := Metric.eventually_nhds_iff.mp hk
   have heq : (fun y => newton (f y)) =ᶠ[𝓝 x] r := by
-    filter_upwards [hrT.norm.eventually (gt_mem_nhds (show ‖(0:Z)‖ < ε/2 by simpa using half_pos hε)),
+    filter_upwards [hrT.norm.eventually (gt_mem_nhds (show ‖(0:Z)‖
+      < ε/2 by simpa using half_pos hε)),
       Metric.eventually_nhds_iff.mpr
         (show ∃ s > 0, ∀ ⦃y⦄, dist y x < s → dist y x < ε from ⟨ε, hε, fun _ => id⟩)]
       with y hy hy'
@@ -387,7 +386,8 @@ variable {G H X Y X' Y' : Type}
     [NormedAddCommGroup X'] [NormedSpace ℝ X'] [CompleteSpace X']
     [NormedAddCommGroup Y'] [NormedSpace ℝ Y'] [CompleteSpace Y']
 
-variable {a : AffineAction G X} {b : SmoothRepresentation G Y} {a' : AffineAction H X'} {b' : SmoothRepresentation H Y'}
+variable {a : AffineAction G X} {b : SmoothRepresentation G Y} {a' : AffineAction H X'} {b'
+  : SmoothRepresentation H Y'}
   {ρ : G →G H} {F : X → X'} {A : X → Y →L[ℝ] Y'} {d : ℕ}
   {f : X → Y} {f' : X' → Y'} {K : Set X} {K' : Set X'}
   {o : OrientationField a f} {o' : OrientationField a' f'}
@@ -520,4 +520,4 @@ end Yamabe.Degree.Naturality
 
 end
 
-end OAI
+end ExoticFourSphere

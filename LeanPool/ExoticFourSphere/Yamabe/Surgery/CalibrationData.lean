@@ -12,19 +12,23 @@ A signed calibration records the metric, weight, signed area and phase orbit of 
 with its weighted torsion. Passing to a calibration class forgets the choice of sign.
 -/
 
-namespace OAI
+namespace ExoticFourSphere
 
-set_option autoImplicit false
 @[expose] public noncomputable section
 namespace Yamabe.Surgery
 open Manifolds
 
 /-- A pointwise recipe, including sign. -/
 @[ext] structure SignedCalibration (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] where
+  /-- Metric of `SignedCalibration`, of type `Gram E`. -/
   metric : Gram E
+  /-- Weight of `SignedCalibration`, of type `ℝ`. -/
   weight : ℝ
+  /-- Log derivative of `SignedCalibration`, of type `Alternating E ℝ 1`. -/
   logDerivative : Alternating E ℝ 1
+  /-- Area of `SignedCalibration`, of type `Alternating E ℝ 2`. -/
   area : Alternating E ℝ 2
+  /-- Phase class of `SignedCalibration`, of type `Set (Alternating E ℂ 2 × Alternating E ℂ 3)`. -/
   phaseClass : Set (Alternating E ℂ 2 × Alternating E ℂ 3)
   deriving Inhabited
 
@@ -38,10 +42,15 @@ def UnitBallBound {n : ℕ} (g : Gram E) (c : ℝ) (a : Alternating E F n) : Pro
 
 namespace SignedCalibration
 
+/--
+Of frame defined by
+`⟨complexGram e + complexGram f, q, l, complexArea e + complexArea f, phaseOrbit (e ⋏ᵢ f) n⟩`.
+-/
 def ofFrame (e f : Alternating E ℂ 1) (q : ℝ) (l : Alternating E ℝ 1) (n : Alternating E ℂ 3) :
     SignedCalibration E :=
   ⟨complexGram e + complexGram f, q, l, complexArea e + complexArea f, phaseOrbit (e ⋏ᵢ f) n⟩
 
+/-- The condition `∃ e f q l n, w = ofFrame e f q l n`. -/
 def Representable (w : SignedCalibration E) : Prop := ∃ e f q l n, w = ofFrame e f q l n
 
 def pull (L : E →L[ℝ] F) (w : SignedCalibration F) : SignedCalibration E :=
@@ -56,6 +65,7 @@ def flip (w : SignedCalibration E) : SignedCalibration E :=
 def signed (s : ℤ) (w : SignedCalibration E) : SignedCalibration E :=
   if 0 ≤ s then w else w.flip
 
+/-- Volume defined by `(1/2 : ℝ) • (w.area ⋏ᵣ w.area)`. -/
 def volume (w : SignedCalibration E) : Alternating E ℝ 4 := (1/2 : ℝ) • (w.area ⋏ᵣ w.area)
 
 lemma pull_flip (L : E →L[ℝ] F) (w : SignedCalibration F) :
@@ -71,9 +81,11 @@ end SignedCalibration
 def CalibrationClass (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] :=
   Quot (fun u v : SignedCalibration E => u.flip = v)
 
+/-- Forget sign defined by `Quot.mk _ w`. -/
 def SignedCalibration.forgetSign (w : SignedCalibration E) : CalibrationClass E := Quot.mk _ w
 
-@[simp] lemma SignedCalibration.forgetSign_flip (w : SignedCalibration E) : w.flip.forgetSign = w.forgetSign := by
+@[simp] lemma SignedCalibration.forgetSign_flip (w : SignedCalibration E) : w.flip.forgetSign
+  = w.forgetSign := by
   symm; exact Quot.sound rfl
 
 namespace CalibrationClass
@@ -84,12 +96,15 @@ instance : Inhabited (CalibrationClass E) := ⟨(default : SignedCalibration E).
     (bolt : ∀ u : SignedCalibration E, motive u.forgetSign) : motive w :=
   Quot.inductionOn w bolt
 
+/-- Lift defined by `Quot.lift f (by rintro a b (h : a.flip = b); exact h ▸ (hf a).symm)`. -/
 def lift {α : Sort*} (f : SignedCalibration E → α) (hf : ∀ w, f w.flip = f w) :
     CalibrationClass E → α :=
   Quot.lift f (by rintro a b (h : a.flip = b); exact h ▸ (hf a).symm)
 
+/-- Metric defined by `lift SignedCalibration.metric (fun _ => rfl)`. -/
 def metric : CalibrationClass E → Gram E := lift SignedCalibration.metric (fun _ => rfl)
 
+/-- Weight defined by `lift SignedCalibration.weight (fun _ => rfl)`. -/
 def weight : CalibrationClass E → ℝ := lift SignedCalibration.weight (fun _ => rfl)
 
 def logDerivative : CalibrationClass E → Alternating E ℝ 1 :=
@@ -100,6 +115,7 @@ def axis : CalibrationClass E → Set (Alternating E ℝ 2) :=
     change {-w.area, - -w.area} = _
     rw [neg_neg, Set.pair_comm]
 
+/-- Volume defined by `SignedCalibration.volume (Quot.out w)`. -/
 def volume (w : CalibrationClass E) : Alternating E ℝ 4 := SignedCalibration.volume (Quot.out w)
 
 def pull (L : E →L[ℝ] F) : CalibrationClass F → CalibrationClass E :=
@@ -113,4 +129,4 @@ end Yamabe.Surgery
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,11 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.DensityChangeOfVariable
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.Background
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.MetricMeasure
 
-namespace OAI
-
 /-! # Volume properties -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.Localization.Seam.Frontier
@@ -33,10 +31,11 @@ lemma cov_pull (g : Riemannian X)
     {f : Y → X} (hf : Smooth ⊤ f) (dim : Module.finrank ℝ F = Module.finrank ℝ E)
     (inj : Function.Injective f) :
     ChangeOfVariables (g.pull f).volumeMeasure g.volumeMeasure f univ (fun _ => 1) := by
-  exact Riemannian.cov_pullWithin dim uniqueDiffOnLeaves_univ MeasurableSet.univ (hf.of_le le_top).smoothOn inj.injOn g
+  exact Riemannian.cov_pullWithin dim uniqueDiffOnLeaves_univ MeasurableSet.univ (hf.of_le
+    le_top).smoothOn inj.injOn g
 
 end Yamabe.Localization.Seam.Frontier
 
 end
 
-end OAI
+end ExoticFourSphere

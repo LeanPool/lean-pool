@@ -9,12 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Currying
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.MeanValue
 
-namespace OAI
-
 /-!
 Smooth currying into the Banach space of continuous functions on
 a compact set.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -56,15 +56,17 @@ theorem hasFDerivWithinAt_curry {s : Set E} {x} (hs : Convex ℝ s) (hx : x ∈ 
   rw [hasFDerivWithinAt_iff_isLittleO, Asymptotics.isLittleO_iff]
   intro e he
   obtain ⟨r, hr, hb⟩ := (Metric.continuousWithinAt_iff (f := f')).mp hc _ he
-  have ht := hs.inter (convex_ball x r)
+  have ht : Convex ℝ (s ∩ Metric.ball x r) := hs.inter (convex_ball x r)
   have ht' : s ∩ Metric.ball x r ∈ 𝓝[s] x :=
     inter_mem self_mem_nhdsWithin (mem_nhdsWithin_of_mem_nhds (Metric.ball_mem_nhds x hr))
   filter_upwards [ht'] with y hy
   refine (ContinuousMap.norm_le _ (mul_nonneg he.le (norm_nonneg (y - x)))).mpr fun k => ?_
   exact ht.norm_image_sub_le_of_norm_hasFDerivWithin_le'
-    (fun z hz => (hd k z hz.1).mono inter_subset_left)
-    (fun z hz => (ContinuousMap.norm_coe_le_norm (f' z - f' x) k).trans <|
-      by rw [← dist_eq_norm]; exact (hb hz.1 hz.2).le)
+    (fun z (hz : z ∈ s ∩ Metric.ball x r) => (hd k z hz.1).mono inter_subset_left)
+    (fun z (hz : z ∈ s ∩ Metric.ball x r) =>
+      (ContinuousMap.norm_coe_le_norm (f' z - f' x) k).trans <| by
+        rw [← dist_eq_norm]
+        exact (hb hz.1 hz.2).le)
     ⟨hx, Metric.mem_ball_self hr⟩ hy
 
 theorem contDiffOn_curry_step {s : Set E} (hs : Convex ℝ s) (n : ℕ)
@@ -76,7 +78,8 @@ theorem contDiffOn_curry_step {s : Set E} (hs : Convex ℝ s) (n : ℕ)
   intro x hx
   refine ⟨s, by simpa only [insert_eq_of_mem hx] using self_mem_nhdsWithin,
     by simp,
-    (fun y => curryOperator (f' y)), fun y hy => hasFDerivWithinAt_curry hs hy hd (hc.continuousOn y hy),
+    (fun y => curryOperator (f' y)), fun y hy => hasFDerivWithinAt_curry hs hy hd
+      (hc.continuousOn y hy),
     ?_⟩
   exact (ContinuousLinearMap.contDiff (𝕜 := ℝ) (E := C(K, E →L[ℝ] F))
     (F := E →L[ℝ] C(K, F)) curryOperator).comp_contDiffOn hc
@@ -103,7 +106,8 @@ theorem contDiffOn_curry_taylor {s : Set E} (hs : Convex ℝ s) {n : ℕ∞}
       rw [Nat.cast_zero, contDiffOn_zero]
       exact continuousOn_toContinuousMap (hc i (by simpa using hi))
     | succ r ih =>
-      let L := (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin i.succ => E) F).toContinuousLinearEquiv
+      let L := (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin i.succ =>
+        E) F).toContinuousLinearEquiv
       let L := L.toContinuousLinearMap
       have hit : (i : ℕ∞) < n :=
         lt_of_lt_of_le (by exact_mod_cast Nat.lt_add_of_pos_right (Nat.succ_pos r)) hi
@@ -143,7 +147,8 @@ theorem contDiffOn_toContinuousMap_eval {s : Set E} {t : Set (E × G)} {f : E ×
       (ContinuousAffineMap.id ℝ E).prod (.const _ _ (g k))
     apply ((T.comp_continuousAffineMap addK).mono ?_).congr
     · intro x hx
-      exact toContinuousMap_eval (hf.continuousOn.comp_continuous (continuous_const.prodMk hg) (hgt x hx)) k
+      exact toContinuousMap_eval (hf.continuousOn.comp_continuous (continuous_const.prodMk hg)
+        (hgt x hx)) k
     · exact fun x hx => hgt x hx k
   · intro i hi
     have := T.cont i (by exact_mod_cast hi)
@@ -159,4 +164,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

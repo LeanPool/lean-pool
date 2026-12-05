@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Wedge
 public import Mathlib.Analysis.Normed.Module.Alternating.Uncurry.Fin
 
-namespace OAI
-
 /-!
 # Algebraic Leibniz identity
 
@@ -18,6 +16,8 @@ derivative to form d) to mixed forms, as a relation IsAlternatingUncurry. This i
 both to avoid dependent casts, and not to need a notion of regularity over
 mixed forms.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -52,7 +52,8 @@ lemma IsAlternatingUncurry.unique {f : E → GradedForm E V} {a b : GradedForm E
   rw [ha, hb]
 
 lemma alternatingUncurry_add (f g : E → GradedForm E V) (v : Fin n → E) :
-    alternatingUncurry (fun x => f x + g x) n v = alternatingUncurry f n v + alternatingUncurry g n v := by
+    alternatingUncurry (fun x => f x + g x) n v = alternatingUncurry f n v
+      + alternatingUncurry g n v := by
   cases n <;> simp [alternatingUncurry, smul_add, Finset.sum_add_distrib]
 
 private lemma remove_cons {A : Type*} (x : A) (v : Fin (n+1) → A) (i : Fin (n+1)) :
@@ -176,7 +177,8 @@ lemma alternatingUncurry_wedge_right (B : U →L[ℝ] V →L[ℝ] W) (a : Altern
   rw [toGraded_smul, toGraded_wedge]
   apply (isAlternatingUncurry _).unique
   simp only [ContinuousLinearMap.comp_apply, wedgeL_apply, toGraded_wedge]
-  simpa only [GradedForm.parity_mix, GradedForm.wedge_smul_left] using (isAlternatingUncurry f).wedge_right B (toGraded a)
+  simpa only [GradedForm.parity_mix, GradedForm.wedge_smul_left] using (isAlternatingUncurry
+    f).wedge_right B (toGraded a)
 
 lemma contract_alternatingUncurry (x : E) (f : E →L[ℝ] Alternating E V (n+1)) :
     contract x (AU f) = f x - AU (contractL x ∘L f) := by
@@ -204,7 +206,8 @@ lemma wedge_one_left (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U 1) (b 
   apply ext_toGraded
   rw [toGraded_wedge, toGraded_castDegree]
   symm; apply (isAlternatingUncurry _).unique
-  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply, mapL_apply, toGraded_map]
+  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply, mapL_apply,
+    toGraded_map]
   simp only [GradedForm.wedge_deg0_left] at h
   exact h
 
@@ -247,4 +250,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -11,8 +11,6 @@ public import Mathlib.Topology.Metrizable.Basic
 import Mathlib.Topology.Metrizable.Uniformity
 import Mathlib.Topology.EMetricSpace.Paracompact
 
-namespace OAI
-
 /-!
 # The Alexander–Spanier complex of sheaves
 
@@ -20,6 +18,8 @@ Basic gluing on a metrizable space, on an arbitrary union of opens:
 `A.patch` assumes everything represented by global cochains.
 Sections over opens also form a flabby sheaf `A.presheaf`.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -53,7 +53,8 @@ private theorem patch_global [MetrizableSpace X] {ι : Type*} (U : ι → Set X)
       (representative (a (idx j))).run y l = (representative (a i)).run y l := by
     by_cases hj : x ∈ closure (W j)
     · have hj' := hVsub j (closure_mono (hWsub j) hj)
-      obtain ⟨t,ht,ha⟩ : TupleCochain.GermEq x (representative (a (idx j))) (representative (a i)) :=
+      obtain ⟨t,ht,ha⟩ : TupleCochain.GermEq x (representative (a (idx j))) (representative (a
+        i)) :=
         GermEq.of_iff.mp (by simpa only [of_rep] using h (idx j) i x hj' hx)
       exact ⟨_,ht,fun y hy => TupleCochain.agrees_iff.mp ha y hy.1⟩
     · exact ⟨_, isClosed_closure.isOpen_compl.mem_nhds hj,
@@ -88,9 +89,11 @@ theorem patch [MetrizableSpace X] {ι : Type*} (U : ι → Set X) (ho : ∀ i, I
 theorem patch_is [MetrizableSpace X] {ι : Type*} (U : ι → Set X) (ho : ∀ i, IsOpen (U i))
     (a : ι → cochainComplex X) (h : ∀ i j x, x ∈ U i → x ∈ U j → GermEq x (a i) (a j))
     {n : ℤ} (ha : ∀ i, (cochainComplex X).HasDegree n (a i)) :
-    ∃ b : cochainComplex X, (cochainComplex X).HasDegree n b ∧ ∀ i x, x ∈ U i → GermEq x b (a i) := by
+    ∃ b : cochainComplex X, (cochainComplex X).HasDegree n b ∧ ∀ i x, x ∈ U i → GermEq x b (a i)
+      := by
   obtain ⟨b,hb⟩ := patch U ho a h
-  exact ⟨_, (cochainComplex X).hasDegree_p n b, fun i x hx => by simpa only [(ha i).eq] using (hb i x hx).p n⟩
+  exact ⟨_, (cochainComplex X).hasDegree_p n b, fun i x hx => by simpa only [(ha i).eq] using
+    (hb i x hx).p n⟩
 
 @[expose] def inc (U : Opens X) : C(U,X) := ⟨_,continuous_subtype_val⟩
 
@@ -103,7 +106,8 @@ theorem patch_is [MetrizableSpace X] {ι : Type*} (U : ι → Set X) (ho : ∀ i
   self _ a := pull_id a
   trans _ _ a := (pull_comp _ _ a).symm
 
-@[expose] def res (U : Opens X) : RationalComplex.Hom (cochainComplex X) ((presheaf X) U) := pullbackHom (inc U)
+@[expose] def res (U : Opens X) : RationalComplex.Hom (cochainComplex X) ((presheaf X) U) :=
+  pullbackHom (inc U)
 
 theorem res_self_surjective (U : Opens X) : Function.Surjective (res U) :=
   pull_surjective _ Subtype.val_injective
@@ -152,4 +156,4 @@ end Yamabe.Cohomology.AlexanderSpanier
 
 end
 
-end OAI
+end ExoticFourSphere

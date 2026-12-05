@@ -11,8 +11,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.CalibrationData
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.CalibrationTorsion
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 
-namespace OAI
-
 /-!
 # Local estimates at graded points
 
@@ -21,7 +19,7 @@ namespace OAI
 * Bounds for the torsion term, including the sharp estimate.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 /-!
 ## Local estimates: Taylor comparisons and globalization of a penalty coefficient
@@ -187,7 +185,8 @@ private theorem estimate_extra (hm : moment o = DualityComponents.single 0 (Gaug
   have hd := hasFDerivAt_moment o
   filter_upwards [compare_sq hd ((proj 0).comp partH) hp, compare_sq hd crossPart hp]
     with ξ h₁ h₂
-  simp only [ContinuousLinearMap.comp_apply, DualityComponents.proj_apply, hm, partH_single, GaugeAlgebra.partH_partB,
+  simp only [ContinuousLinearMap.comp_apply, DualityComponents.proj_apply, hm, partH_single,
+    GaugeAlgebra.partH_partB,
     map_zero, sub_zero] at h₁
   rw [hm, crossPart_single_zero, sub_zero] at h₂
   unfold extra
@@ -195,7 +194,8 @@ private theorem estimate_extra (hm : moment o = DualityComponents.single 0 (Gaug
 
 private theorem grade_shift (hj : herm J o = o) (ξ : Spinor) :
     ⟪moment (o+ξ) 0, J⟫ - ‖o+ξ‖^2 = ⟪moment ξ 0, J⟫ - ‖ξ‖^2 := by
-  rw [moment_add, DualityComponents.add_apply, DualityComponents.add_apply, DualityComponents.smul_apply, inner_add_left,
+  rw [moment_add, DualityComponents.add_apply, DualityComponents.add_apply,
+    DualityComponents.smul_apply, inner_add_left,
     inner_add_left, real_inner_smul_left, inner_moment_zero, inner_momentB_zero,
     hj, real_inner_self_eq_norm_sq, norm_add_sq_real]
   ring
@@ -560,7 +560,8 @@ private theorem relative_sq {x d r : ℝ} (hx : 0 ≤ x) (hr : 0 < r) (hd : r �
 /-- Away from the unit orbit, the secondary estimate holds for trivial
 growth reasons. -/
 public theorem secondary_far {C T r : ℝ} (hc : 0 ≤ C) (ht : 0 ≤ T) (hr : 0 < r) :
-    ∀ᶠ K : ℝ in atTop, ∀ {d : ℝ} {v : Spinor} {F : DualityComponents GaugeAlgebra} {θ : Spinor →L[ℝ] ℝ},
+    ∀ᶠ K : ℝ in atTop, ∀ {d : ℝ} {v : Spinor} {F : DualityComponents GaugeAlgebra} {θ
+      : Spinor →L[ℝ] ℝ},
       ‖F‖ ≤ C * (1 + ‖v‖^2) → ‖θ‖ ≤ T → r ≤ d → ‖v‖ ≤ d + 1 →
       ‖partH F‖^2 ≤ 2 + 2 * θ (act (F 0) v - I • v) + K * (1 + ‖v‖^2) * d^2 := by
   filter_upwards [eventually_ge_atTop
@@ -574,4 +575,4 @@ public theorem secondary_far {C T r : ℝ} (hc : 0 ≤ C) (ht : 0 ≤ T) (hr : 0
 
 end Yamabe.Monopole.Calibration.Construction
 
-end OAI
+end ExoticFourSphere

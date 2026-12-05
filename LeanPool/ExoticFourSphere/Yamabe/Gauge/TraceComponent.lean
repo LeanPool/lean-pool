@@ -11,9 +11,12 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Marking.ReferenceSmooth
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusCharts
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 
-namespace OAI
+/-!
+# Gauge: Trace Component
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 namespace Yamabe.Gauge.GaugeTrace
 open Sobolev Monopole TorusCap
@@ -42,4 +45,4 @@ public theorem mem_component_iff (g : GaugeTrace m) :
 
 end Yamabe.Gauge.GaugeTrace
 
-end OAI
+end ExoticFourSphere

@@ -9,7 +9,11 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import LeanPool.ExoticFourSphere.LinearAlgebra.PositiveDeterminant
 import Mathlib.LinearAlgebra.Transvection.Basic
 
-namespace OAI
+/-!
+# Clutching: Affine Homotopy
+-/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -70,7 +74,8 @@ private theorem pow_R : HomotopicToPower (fun x => R x) := by
 private theorem nz_map {A : ℍ →L[ℝ] ℍ} (ha : A.det ≠ 0) {x : ℍ} (hx : x ≠ 0) :
     A x ≠ 0 := (map_ne_zero_iff _ (A.toLinearMap.equivOfDetNeZero ha).injective).mpr hx
 
-private theorem post_pos {f : S → ℍ} (hf : HomotopicToPower f) (cf : Continuous f) (nf : ∀ x, f x ≠ 0)
+private theorem post_pos {f : S → ℍ} (hf : HomotopicToPower f) (cf : Continuous f) (nf : ∀ x,
+  f x ≠ 0)
     {A : ℍ →L[ℝ] ℍ} (ha : 0 < A.det) : HomotopicToPower (fun x => A (f x)) := by
   obtain ⟨p, hp⟩ := LinearAlgebra.PositiveDeterminant.joinedIn_one ha
   refine hf.deform (fun z => p z.1 (f z.2))
@@ -94,7 +99,10 @@ private theorem linear {A : ℍ →L[ℝ] ℍ} (ha : A.det ≠ 0) :
     rw [eq]
     exact pow_R.post_pos (R.continuous.comp continuous_subtype_val)
       (fun x => nz_map (by rw [det_R]; norm_num) (nz_S x)) h'
-  · have : HomotopicToPower (fun x => x) := ⟨1, by rw [zpow_one]; exact RadiallyHomotopic.refl (ContinuousMap.id S)⟩
+  · have : HomotopicToPower (fun x => x) := by
+      refine ⟨1, ?_⟩
+      rw [zpow_one]
+      exact RadiallyHomotopic.refl (ContinuousMap.id S)
     exact this.post_pos continuous_subtype_val nz_S h
 
 public theorem affine {A : ℍ →L[ℝ] ℍ} (ha : Function.Injective A)
@@ -120,4 +128,4 @@ end Yamabe.Clutching.Hopf
 
 end
 
-end OAI
+end ExoticFourSphere

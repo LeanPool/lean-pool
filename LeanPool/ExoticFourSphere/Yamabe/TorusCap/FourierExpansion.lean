@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryFieldSliceFourie
 import LeanPool.ExoticFourSphere.Yamabe.Boundary.TraceRegular
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 
-namespace OAI
-
 /-!
 # Physical-space interpretation of the block symbols
 
@@ -20,9 +18,11 @@ first construct a bounded map by its block symbol using the first-order
 estimate, then identify it by Fourier uniqueness.
 -/
 
+namespace ExoticFourSphere
+
 noncomputable section
 namespace Yamabe.TorusCap
-open Yamabe Monopole Sobolev OAI.Yamabe.Boundary Manifolds
+open Yamabe Monopole Sobolev ExoticFourSphere.Yamabe.Boundary Manifolds
 open Yamabe.Gauge (gaugeOrder)
 open scoped RealInnerProductSpace
 
@@ -42,7 +42,8 @@ private theorem continuous_covDer (hu : Smooth 1 u) (L : E →L[ℝ] E) (i) :
 
 private theorem cf_covDer (hu : Smooth 1 u) (L : E →L[ℝ] E) (i) (k) :
     cfPair (fun y => sliceDerivative i u y + L (u y)) k =
-      (freq k (Hexagonal.e i) • CoefficientPair.J + CoefficientPair.map L : CoefficientPair E →L[ℝ] CoefficientPair E) (cfPair u k) := by
+      (freq k (Hexagonal.e i) • CoefficientPair.J + CoefficientPair.map L
+        : CoefficientPair E →L[ℝ] CoefficientPair E) (cfPair u k) := by
   change cfPair (sliceDerivative i u + fun y => L (u y)) k = _
   have h : Continuous (fun y => L (u y)) := L.continuous.comp hu.continuous
   rw [cfPair_add (continuous_sliceDerivative hu i) h,
@@ -56,7 +57,8 @@ private theorem continuous_contract (hu : Smooth 1 u) :
 
 private theorem cf_contract (hu : Smooth 1 u) (k) :
     cfPair (fun y => ∑ i, C i (sliceDerivative i u y + A i (u y))) k =
-      (∑ i, CoefficientPair.map (C i) ∘L (freq k (Hexagonal.e i) • CoefficientPair.J + CoefficientPair.map (A i))) (cfPair u k) := by
+      (∑ i, CoefficientPair.map (C i) ∘L (freq k (Hexagonal.e i) • CoefficientPair.J
+        + CoefficientPair.map (A i))) (cfPair u k) := by
   have he : (fun y => ∑ i, C i (sliceDerivative i u y + A i (u y))) =
       ∑ i, (fun y => C i (sliceDerivative i u y + A i (u y))) :=
     funext fun y => by rw [Finset.sum_apply]
@@ -74,13 +76,15 @@ public theorem cfPair_nablaTangentialFiber {u : Tor3 → TangentialFiber} (hu : 
 
 public theorem cfPair_boundaryHessian {u : Tor3 → TangentialFiber} (hu : Smooth 1 u) (t k) :
     cfPair (boundaryHessian t u) k = hessianBlock t k (cfPair u k) :=
-  cf_contract TangentialFiber.sym (fun i => TangentialFiber.adjoint ((flatReference t).connection i)) hu k
+  cf_contract TangentialFiber.sym (fun i => TangentialFiber.adjoint ((flatReference
+    t).connection i)) hu k
 
 public theorem cfPair_boundaryDiv {u : Tor3 → TangentialFiber} (hu : Smooth 1 u) (t k) :
     cfPair (boundaryDiv t u) k = divBlock t k (cfPair u k) := by
   unfold boundaryDiv
   simp only [← TangentialFiber.connectionComponent_apply]
-  exact cf_contract TangentialFiber.connectionComponent (fun i => TangentialFiber.adjoint ((flatReference t).connection i)) hu k
+  exact cf_contract TangentialFiber.connectionComponent (fun i =>
+    TangentialFiber.adjoint ((flatReference t).connection i)) hu k
 
 end FourierIdentities
 
@@ -125,7 +129,8 @@ private theorem ok (t) : Modes.symbolOK (gradBlock t)
   obtain ⟨C, _, h⟩ := gradBlock_bound t
   exact ⟨gradBlock_swap t, C, fun k => by simpa only [Sobolev.frequencyWeight_one] using h k⟩
 
-private def gradient (t : TorusAngles) : Trace (gaugeOrder + 2) GaugeAlgebra →L[ℝ] TangentialTrace :=
+private def gradient (t : TorusAngles) : Trace (gaugeOrder + 2) GaugeAlgebra →L[ℝ]
+  TangentialTrace :=
   coeTrace.symm.toContinuousLinearMap ∘L Modes.mult _ (ok t)
 
 private theorem block_gradient (t k ξ) :
@@ -176,7 +181,8 @@ public theorem block_tan (k u) :
   simp [tan, TangentialTrace.block, Modes.block_map]
 
 public theorem block_ofTan (k u) :
-    Modes.block k (ofTan u) = CoefficientPair.map BoundaryFiber.ofTan (TangentialTrace.block k u) := by
+    Modes.block k (ofTan u) = CoefficientPair.map BoundaryFiber.ofTan (TangentialTrace.block k
+      u) := by
   simp [ofTan, TangentialTrace.block, Modes.block_map]
 
 public theorem block_reflect (k u) :
@@ -189,4 +195,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

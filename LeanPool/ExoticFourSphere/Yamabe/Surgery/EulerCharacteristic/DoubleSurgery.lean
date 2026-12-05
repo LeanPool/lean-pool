@@ -9,11 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ExceptionalCap.Filling
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.EulerCharacteristic.HomologicalFormula
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.EulerCharacteristic.SurgeryInvariance
 
-namespace OAI
-
 /-! Apply torus-surgery invariance twice. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Surgery.EulerCharacteristic
 
@@ -41,4 +39,4 @@ public theorem via_surgeries :
 
 end Yamabe.Surgery.EulerCharacteristic
 
-end OAI
+end ExoticFourSphere

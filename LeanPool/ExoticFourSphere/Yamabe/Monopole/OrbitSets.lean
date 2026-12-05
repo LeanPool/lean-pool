@@ -9,9 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitLifts
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorTensor
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
-namespace OAI
-
 /-! Equality orbits and distance to them. -/
+
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.Monopole
@@ -21,11 +21,12 @@ def CalibratedOrbit.orbit (i : CalibratedOrbit) : Set Spinor :=
 
 def CalibratedOrbit.all : Set Spinor := ⋃ i : CalibratedOrbit, i.orbit
 
-abbrev Spinor.distRegularOrbit (v : Spinor) : ℝ := Metric.infDist v CalibratedOrbit.regularOrbit.orbit
+abbrev Spinor.distRegularOrbit (v : Spinor) : ℝ := Metric.infDist v
+  CalibratedOrbit.regularOrbit.orbit
 
 abbrev Spinor.distCalibratedOrbits (v : Spinor) : ℝ := Metric.infDist v CalibratedOrbit.all
 
 end Yamabe.Monopole
 end
 
-end OAI
+end ExoticFourSphere

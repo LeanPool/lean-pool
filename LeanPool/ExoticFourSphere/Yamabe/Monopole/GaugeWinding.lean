@@ -8,17 +8,18 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionBasic
 public import LeanPool.ExoticFourSphere.Yamabe.Winding.Covering
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeQuotients
 
-namespace OAI
-
 /-!
 The universal cover of Gau, as a topological group.
 Last coordinate is measured in **turns** (but Lie algebra coordinates in **radians**).
 -/
 
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 
 namespace Yamabe.Monopole
 
+/-- Universal gauge cover defined by `(Fin 3 → Sp1) × Multiplicative ℝ`. -/
 def UniversalGaugeCover := (Fin 3 → Sp1) × Multiplicative ℝ
 
 namespace UniversalGaugeCover
@@ -37,6 +38,7 @@ def equiv : UniversalGaugeCover ≃* (Fin 3 → Sp1) × Multiplicative ℝ :=
 
 lemma isometry_equiv : Isometry equiv := fun _ _ => rfl
 
+/-- Constructor defined by `(g, Multiplicative.ofAdd t)`. -/
 def mk (g : Fin 3 → Sp1) (t : ℝ) : UniversalGaugeCover := (g, Multiplicative.ofAdd t)
 
 def pr (i : Fin 3) : UniversalGaugeCover →* Sp1 where
@@ -44,6 +46,7 @@ def pr (i : Fin 3) : UniversalGaugeCover →* Sp1 where
   map_one' := rfl
   map_mul' _ _ := rfl
 
+/-- Last defined by `(equiv g).2.toAdd`. -/
 def last (g : UniversalGaugeCover) : ℝ := (equiv g).2.toAdd
 
 @[ext (iff := false)] lemma ext {g h : UniversalGaugeCover}
@@ -109,9 +112,9 @@ end UniversalGaugeCover
 end Yamabe.Monopole
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.Monopole.UniversalGaugeCover
@@ -133,7 +136,8 @@ def toLift0 : UniversalGaugeCover →* CoveringGaugeGroup where
 lemma toLift0_apply (g : UniversalGaugeCover) :
     toLift0 g = CoveringGaugeGroup.mk (fun i => pr i g) (Circle.exp (2 * π * last g)) := rfl
 
-@[simp] lemma pr_toLift0 (g : UniversalGaugeCover) (i) : CoveringGaugeGroup.pr i (toLift0 g) = pr i g := rfl
+@[simp] lemma pr_toLift0 (g : UniversalGaugeCover) (i) : CoveringGaugeGroup.pr i (toLift0 g)
+  = pr i g := rfl
 
 @[simp] lemma last_toLift0 (g : UniversalGaugeCover) :
     CoveringGaugeGroup.last (toLift0 g) = Circle.exp (2 * π * last g) := rfl
@@ -144,10 +148,11 @@ def toGau0 : UniversalGaugeCover →* GaugeGroup :=
 
 lemma toGau0_apply (g : UniversalGaugeCover) : toGau0 g = GaugeGroup.proj0 (toLift0 g) := rfl
 
+/-- Abbreviation for `Winding.liftedEndpoint toGau0 γ`. -/
 abbrev wind (γ : I → GaugeGroup) : UniversalGaugeCover := Winding.liftedEndpoint toGau0 γ
 
 end Yamabe.Monopole.UniversalGaugeCover
 
 end
 
-end OAI
+end ExoticFourSphere

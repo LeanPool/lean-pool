@@ -11,13 +11,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.ExteriorLoo
 
 /-! Simultaneous disk fillings disjoint from the other prescribed compact sets. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -31,7 +30,8 @@ Commutation relations implying trivial transport around the boundary circle in t
 def BoundaryTransportRelation (U : Set complexTwoSpace) (t : circleMap) (a : Finset circleMap) :
     Prop :=
  ∀ {G : Type}[Group G] (H : (timeParameter → complexTwoSpace) → G), IsPathTransport U H →
-     (∀ x ∈ a,∀ y ∈ a, x 1 = y 1 → Commute (H (circlePath x)) (H (circlePath y))) → H (circlePath t) = 1
+     (∀ x ∈ a,∀ y ∈ a, x 1 = y 1 → Commute (H (circlePath x)) (H (circlePath y))) →
+       H (circlePath t) = 1
 
 def availableOpenSet (O : Set complexTwoSpace) (K : J → Set complexTwoSpace) (j : J) :=
     O \ ⋃k ∈ {m|j ≠ m}, K k
@@ -55,11 +55,13 @@ lemma availableOpenSet_open [Finite J] (w : IsOpen O) (m :∀ k, IsCompact (K k)
  w.sdiff ((toFinite _).isCompact_biUnion fun _ _ => m _).isClosed
 
 lemma availableOpenSet_self (dis : Pairwise (Disjoint on K)) : O ∩ K j ⊆ availableOpenSet O K j :=
-  fun x a => ⟨a.1, fun h => by obtain ⟨_, n, t⟩ := mem_iUnion₂.mp h; exact disjoint_left.mp (dis n) a.2 t⟩
+  fun x a => ⟨a.1, fun h => by obtain ⟨_, n, t⟩ := mem_iUnion₂.mp h; exact disjoint_left.mp (dis
+    n) a.2 t⟩
 lemma availableOpenSet_ne (n : j ≠ k) : Disjoint (availableOpenSet O K j) (K k) :=
  disjoint_left.mpr fun _ i r => i.2 (mem_iUnion₂.mpr ⟨k, n, r⟩)
 
-/-- Construct a disk filling for the chosen index while avoiding the other prescribed compact sets. -/
+/-- Construct a disk filling for the chosen index while avoiding the other prescribed compact
+sets. -/
 theorem RelativeFillingData.exists_disjoint_fillings
   {I : Type}[Finite I][Finite J] {d : I → ambientSelfMap} {A : Set I}
   (h : RelativeFillingData O R t a)
@@ -72,15 +74,18 @@ theorem RelativeFillingData.exists_disjoint_fillings
   (c :∀ x ∈ a j, TrivialBoundaryTransport (availableOpenSet O K j) x) :
  ∃ g W, GenericDiskFamily g A O ∧ RelativeDiskPerturbation d g A (availableOpenSet O K j) ∧
     IsCompact W ∧ R j ⊆ W ∧ W ⊆ R j ∪ O ∧
-    (∀ k : J, j ≠ k → Disjoint W (K k)) ∧ Disjoint W (diskImages g A) ∧ TrivialBoundaryTransport (W ∩ O) (t j) := by
+    (∀ k : J, j ≠ k → Disjoint W (K k)) ∧ Disjoint W (diskImages g A) ∧
+      TrivialBoundaryTransport (W ∩ O) (t j) := by
  let V := availableOpenSet O K j
  let S := O ∩ R j
 
  have s : S ⊆ V ∩ R j := fun _ x => ⟨availableOpenSet_self dis ⟨x.1, inc x.2⟩, x.2⟩
  have dR : Disjoint (R j) (diskImages d A) := p.mono_left inc
  have l : S ⊆ diskExterior d A V := fun _ x => ⟨(s x).1, disjoint_left.mp dR x.2⟩
- obtain ⟨g, b',-, v, x⟩ := kill_exterior_loops (T := {circlePath (t j)}) (b.mono le_rfl sdiff_subset)
-    e (availableOpenSet_open h.openDomain m) (h.compactObstacles _).isClosed dR (h.dimensionBound j) (finite_singleton _)
+ obtain ⟨g, b',-, v, x⟩ := kill_exterior_loops (T := {circlePath (t j)}) (b.mono le_rfl
+   sdiff_subset)
+    e (availableOpenSet_open h.openDomain m) (h.compactObstacles _).isClosed dR
+      (h.dimensionBound j) (finite_singleton _)
     (by rintro _ rfl; exact (h.paths j).continuousInto_circlePath.mono s)
 
     (fun H t b w q =>
@@ -101,7 +106,8 @@ theorem RelativeFillingData.exists_disjoint_fillings
  · exact (v.mono le_rfl sdiff_subset).extend_genericity b b'
  · exact v.mono le_rfl sdiff_subset
  exact disjoint_union_left.mpr
-    ⟨(dis n).mono_left inc, disjoint_left.mpr fun _ w => disjoint_left.mp (availableOpenSet_ne n) (u w).1⟩
+    ⟨(dis n).mono_left inc, disjoint_left.mpr fun _ w => disjoint_left.mp (availableOpenSet_ne
+      n) (u w).1⟩
 
 abbrev auxiliaryIndices (a : J → Finset circleMap) : Type := Σj : J,↥(a j)
 abbrev allDiskIndices (I : Type) (a : J → Finset circleMap) : Type := I ⊕ auxiliaryIndices a
@@ -140,10 +146,12 @@ lemma DisjointBoundaryData.trivialBoundaryTransport (q:DisjointBoundaryData O R 
  obtain ⟨b, c'⟩ := q.fillings j h ⟨x, v⟩
  have c : HomotopicOn x (restrictedFamily (diskMap (d i))) univ (availableOpenSet O K j) :=
    c'.weaken le_rfl (availableOpenSet_self q.disjoint) le_rfl
- refine TrivialBoundaryTransport.of_homotopic c (TrivialBoundaryTransport.of_disk_restriction (fun z u => ⟨b u,?_⟩) (q.genericDisks.continuousOn_diskMap y))
+ refine TrivialBoundaryTransport.of_homotopic c (TrivialBoundaryTransport.of_disk_restriction
+   (fun z u => ⟨b u,?_⟩) (q.genericDisks.continuousOn_diskMap y))
  intro w
  obtain ⟨k, g, r⟩ := mem_iUnion₂.mp w
- exact disjoint_left.mp (q.avoids k) r ⟨(i, z), ⟨show i ∈ activeIndices I a _ from And.intro h g, u⟩, rfl⟩
+ exact disjoint_left.mp (q.avoids k) r ⟨(i, z), ⟨show i ∈ activeIndices I a _ from And.intro h
+   g, u⟩, rfl⟩
 
 lemma DisjointBoundaryData.boundaryOutside_remaining (q : DisjointBoundaryData O R K t a d L)
     (j : J) :
@@ -162,10 +170,12 @@ lemma DisjointBoundaryData.boundaryOutside_remaining (q : DisjointBoundaryData O
 lemma DisjointBoundaryData.remove_one_boundary [Finite I][Finite J]
   (h : RelativeFillingData O R t a)
   (q:DisjointBoundaryData O R K t a d L)(i:j∈L):
- ∃ K' g, DisjointBoundaryData O R K' t a g (L\{j}) ∧ RelativeDiskPerturbation d g (range Sum.inl) O := by
+ ∃ K' g, DisjointBoundaryData O R K' t a g (L\{j}) ∧ RelativeDiskPerturbation d g (range
+   Sum.inl) O := by
  classical
  let A := activeIndices I a (L\{j})
- obtain ⟨g, W, b, y, c, v, w, m, n, s⟩ := h.exists_disjoint_fillings q.compact (q.obstacles_subset j) q.disjoint
+ obtain ⟨g, W, b, y, c, v, w, m, n, s⟩ := h.exists_disjoint_fillings q.compact
+   (q.obstacles_subset j) q.disjoint
     (q.genericDisks.mono (activeIndices_mono sdiff_subset) le_rfl)
     (q.avoids j) (q.boundaryOutside_remaining j) (q.trivialBoundaryTransport i)
  let r := y.mono activeIndices_base sdiff_subset
@@ -193,8 +203,10 @@ lemma DisjointBoundaryData.remove_one_boundary [Finite I][Finite J]
  · intro k; split
    · exact n.mono_right (diskImages_mono _ (activeIndices_mono sdiff_subset))
    rename_i e
-   exact (y.mono (activeIndices_mono sdiff_subset) le_rfl).preserves_disjoint (availableOpenSet_ne (Ne.symm e)).symm
-     ((q.avoids k).mono_right (diskImages_mono _ (activeIndices_mono (E:=(L\{j})\{k}) (L:=L\{k}) fun _ t=>⟨t.1.1,t.2⟩)))
+   exact (y.mono (activeIndices_mono sdiff_subset) le_rfl).preserves_disjoint
+     (availableOpenSet_ne (Ne.symm e)).symm
+     ((q.avoids k).mono_right (diskImages_mono _ (activeIndices_mono (E:=(L\{j})\{k}) (L:=L\{k})
+       fun _ t=>⟨t.1.1,t.2⟩)))
  · exact fun _ u d => q.boundaryOutside _ u ((r.mem_iff u).mp d)
  intro k u x
  have e : k ≠ j := u.2
@@ -224,4 +236,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Model
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Forms
 public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 
-namespace OAI
+/-!
+# Riemannian: Metric
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -83,4 +87,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

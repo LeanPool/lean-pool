@@ -10,13 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Index.PointwiseFactorization
 import Mathlib.Data.Int.Order.Units
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.GermExtension
 
-namespace OAI
-
 /-!
 # Extending gauge factor certificates over the bundle
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Index.GaugeSign
 open Manifolds Monopole
@@ -45,7 +43,8 @@ private lemma cutoff (a : CoveringGaugeGroup) {t : X → CoveringGaugeGroup} (he
     change a * v x = a
     rw [image_eq_one_of_notMem_mulTSupport (fun hm => hx (hs hm)), mul_one]
 
-variable [T1Space X] {B : Bundle X SpinGaugeGroup} {f : X → SpinGaugeGroup} {t : X → CoveringGaugeGroup}
+variable [T1Space X] {B : Bundle X SpinGaugeGroup} {f : X → SpinGaugeGroup} {t : X →
+  CoveringGaugeGroup}
 
 private lemma positive_nodeFactor (had : FiberAdjointFormula) (i : Fin 3)
     (hf : B.SmoothFrameOn ⊤ f {z}ᶜ)
@@ -57,14 +56,16 @@ private lemma positive_nodeFactor (had : FiberAdjointFormula) (i : Fin 3)
     filter_upwards [he] with x hx
     simp [g, hx, nodeFactor_one]
   let h : symbolEndomorphisms B :=
-    ⟨frameConjugation f (nodeHalfAction i ∘ t), isSymbolSymmetry_frameConjugation hf ((smooth_H i).comp ht) (fun _ => H_comm i _)
+    ⟨frameConjugation f (nodeHalfAction i ∘ t), isSymbolSymmetry_frameConjugation hf ((smooth_H
+      i).comp ht) (fun _ => H_comm i _)
       (fun _ => Commute.one_left _) (by
         filter_upwards [he] with x hx
         simp [hx, H_one])⟩
   obtain ⟨u, hu, huz, huk⟩ := cutoff (K i) he
   have kh {v : X → CoveringGaugeGroup} (hv : Smooth ⊤ v) (hvz : v =ᶠ[𝓝 z] 1) :
       IsSymbolSymmetry B (frameConjugation f (conjugatingAction ∘ v)) :=
-    isSymbolSymmetry_frameConjugation hf (smooth_key.comp hv) (fun _ => key_comm _) (key_one_comm had) (hvz.fun_comp conjugatingAction)
+    isSymbolSymmetry_frameConjugation hf (smooth_key.comp hv) (fun _ =>
+      key_comm _) (key_one_comm had) (hvz.fun_comp conjugatingAction)
   let k : SymbolAutomorphisms B := {
     val := ⟨frameConjugation f (conjugatingAction ∘ u), kh hu huz⟩
     inv := ⟨frameConjugation f (conjugatingAction ∘ u⁻¹), kh hu.ginv (by simpa using huz.inv)⟩
@@ -75,7 +76,8 @@ private lemma positive_nodeFactor (had : FiberAdjointFormula) (i : Fin 3)
       rw [← map_mul, ← map_one (frameConjugation f)]
       exact congrArg _ (funext fun _ => key_inv_mul _) }
   refine ⟨hg, fun χ => hk_sign χ (gaugeAutomorphism hg) k h (Subtype.ext ?_)⟩
-  change frameConjugation f _ * frameConjugation f _ * frameConjugation f _ = sectionAction (twist f g) * frameConjugation f _
+  change frameConjugation f _ * frameConjugation f _ * frameConjugation f _
+    = sectionAction (twist f g) * frameConjugation f _
   rw [← frameConjugation_sectionAction, ← map_mul, ← map_mul, ← map_mul]
   exact congrArg _ (funext fun x => H_cert had i (t x) (u x) (huk x))
 
@@ -93,4 +95,4 @@ lemma positive_framed (had : FiberAdjointFormula) (hf : B.SmoothFrameOn ⊤ f {z
 end
 end Yamabe.Index.GaugeSign
 
-end OAI
+end ExoticFourSphere

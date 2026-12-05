@@ -8,13 +8,14 @@ module
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.VanKampen.SubspacePaths
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.VanKampen.UniversalProperty
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # Nested subspaces
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
+
 namespace AlgebraicTopology
 open VanKampen
 open scoped VanKampen unitInterval Function
@@ -38,4 +39,4 @@ end AlgebraicTopology
 
 end
 
-end OAI
+end ExoticFourSphere

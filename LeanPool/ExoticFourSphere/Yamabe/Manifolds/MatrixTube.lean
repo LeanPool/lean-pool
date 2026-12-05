@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.NearestPoint
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MatrixOrthogonalization
 
-namespace OAI
-
 /-!
 # Matrix tube
 
@@ -24,6 +22,8 @@ under linear isometries (for the operator norm), and apply the compact
 orbit tube theorem. This approach also works in a general finite-dimensional
 normed space with an isometric representation.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Manifolds
@@ -249,7 +249,8 @@ public theorem SmoothGroupHom.smoothWithin_iff_matrix (ρ : G →G (E ≃ₗᵢ[
     SmoothWithin n f s x ↔ SmoothWithin n (fun y => ρ.matrix (f y)) s x := by
   refine ⟨ρ.smoothWithin_matrix, fun h => ?_⟩
   let t := MatrixTube.ofInjective ρ hi
-  exact (((t.smooth (t.matrix_mem (f x))).of_le le_top).comp_smoothWithin (f := fun y => ρ.matrix (f y)) h).congr_of_insert
+  exact (((t.smooth (t.matrix_mem (f x))).of_le le_top).comp_smoothWithin (f := fun y =>
+    ρ.matrix (f y)) h).congr_of_insert
     (fun y _ => (t.left_inv (f y)).symm)
 
 public theorem FaithfulMatrixRep.smoothWithin_iff_mat [FaithfulMatrixRep G] :
@@ -260,4 +261,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

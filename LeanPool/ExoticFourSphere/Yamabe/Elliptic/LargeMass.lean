@@ -23,8 +23,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusCharts
 public import LeanPool.ExoticFourSphere.Yamabe.Elliptic.SobolevOperatorDef
 public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 
-namespace OAI
-
 /-!
 ## Putting the massive parametrix together
 
@@ -36,6 +34,8 @@ For a parameter-elliptic pair:
 * Global: combine local solvers with a partition of unity. The cutoff commutators
   drop order, so on local solutions they are o(1).
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Elliptic.LargeMass
@@ -109,7 +109,8 @@ private theorem sobolev_mode (m : ℕ) [HighOrder m] (h : FirstOrder P₀ Q₀ D
     funext (synH_single (m+1) n v), diff_mode, map_smul, principal_apply]
 
 /-- The second-order composition acts diagonally; use the symbol bound. -/
-private theorem frozen (m : ℕ) [HighOrder m] (h : FirstOrder P₀ Q₀ D σ) (h' : FirstOrder Q₀ P₀ D' σ')
+private theorem frozen (m : ℕ) [HighOrder m] (h : FirstOrder P₀ Q₀ D σ) (h'
+  : FirstOrder Q₀ P₀ D' σ')
     (A : (F →L[ℝ] V) →L[ℝ] W) (A' : (F →L[ℝ] W) →L[ℝ] V)
     (he : ∀ u z, D u z = A (diff u z)) (he' : ∀ u z, D' u z = A' (diff u z))
     (hs : ∀ (t : ℝ) η, 0 ≤ t → (0 < t ∨ η ≠ 0) →
@@ -124,7 +125,8 @@ private theorem frozen (m : ℕ) [HighOrder m] (h : FirstOrder P₀ Q₀ D σ) (
       neg_apply, sub_eq_add_neg, map_add, map_add, map_smul, map_smul]
   suffices (P₀).lower (m+2) m (synH (m+2) (Modes.single n v)) =
       synH m (Modes.single n v) by rw [this]
-  exact HilbertSections.ext fun z => by rw [(P₀).lower_apply Bundle.regular_one (by omega), synH_single, synH_single]
+  exact HilbertSections.ext fun z => by rw [(P₀).lower_apply Bundle.regular_one (by omega),
+    synH_single, synH_single]
 
 end Torus
 
@@ -151,7 +153,8 @@ private theorem local_solve (m : ℕ) [HighOrder m]
   let L (r : ℝ) := second m p q (d r) (d' r)
   have hL : Continuous L :=
     continuousOn_univ.mp <|
-      (hd'.sobolevOperator_smooth (m := m) Bundle.regular_one Bundle.regular_one).continuousOn.clm_comp
+      (hd'.sobolevOperator_smooth (m := m) Bundle.regular_one
+        Bundle.regular_one).continuousOn.clm_comp
         (hd.sobolevOperator_smooth (m := m+1) Bundle.regular_one Bundle.regular_one).continuousOn
   have hf : Uniform (p.lower _ _) (L 0) := by
     refine frozen m (hd.op trivial) (hd'.op trivial) A A' hd0 hd0' ?_
@@ -267,9 +270,9 @@ end
 end Yamabe.Elliptic.LargeMass
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 open scoped Yamabe.NormedInstances
 
@@ -315,7 +318,8 @@ theorem transplant (h : FirstOrder P Q D σ) (hP : P.Regular ⊤) (hQ : Q.Regula
     {x : X} (hx : Inside x) (hi : ∀ ξ, ξ ≠ 0 → Function.Injective (σ x ξ)) :
     let T := UnitAddTorus (Fin (Module.finrank ℝ E))
     ∃ (φ : X → T) (ψ : T → X) (c : ℝ), ∃ D' σ',
-      LocalInverseAt ⊤ φ ψ x ∧ 0 < c ∧ FirstOrder (1 : VectorBundle T V) (1 : VectorBundle T W) D' σ' ∧
+      LocalInverseAt ⊤ φ ψ x ∧ 0 < c ∧ FirstOrder (1 : VectorBundle T V) (1
+        : VectorBundle T W) D' σ' ∧
       (∀ z ξ, ξ ≠ 0 → Function.Injective (σ' z ξ)) ∧
       ∀ᶠ y in 𝓝 x, ∀ u : T → V, SmoothAt 1 u (φ y) →
         D (fun p ↦ P.frame x p (u (φ p))) y = Q.frame x y (c • D' u (φ y)) := by
@@ -330,9 +334,9 @@ theorem transplant (h : FirstOrder P Q D σ) (hP : P.Regular ⊤) (hQ : Q.Regula
 end Yamabe.Elliptic.LargeMass
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Large mass surjectivity
@@ -434,7 +438,8 @@ public theorem FirstOrder.transplant (h : FirstOrder P Q D σ) (hP : P.Regular �
     {x : X} (hx : Inside x) (hi : ∀ ξ, ξ ≠ 0 → Function.Injective (σ x ξ)) :
     let T := UnitAddTorus (Fin (Module.finrank ℝ E))
     ∃ (φ : X → T) (ψ : T → X) (c : ℝ), ∃ D' σ',
-      LocalInverseAt ⊤ φ ψ x ∧ 0 < c ∧ FirstOrder (1 : VectorBundle T V) (1 : VectorBundle T W) D' σ' ∧
+      LocalInverseAt ⊤ φ ψ x ∧ 0 < c ∧ FirstOrder (1 : VectorBundle T V) (1
+        : VectorBundle T W) D' σ' ∧
       (∀ z ξ, ξ ≠ 0 → Function.Injective (σ' z ξ)) ∧
       ∀ᶠ y in 𝓝 x, ∀ u : T → V, SmoothAt 1 u (φ y) →
         D (fun p ↦ P.frame x p (u (φ p))) y = Q.frame x y (c • D' u (φ y)) :=
@@ -442,4 +447,4 @@ public theorem FirstOrder.transplant (h : FirstOrder P Q D σ) (hP : P.Regular �
 
 end Yamabe.Elliptic
 
-end OAI
+end ExoticFourSphere

@@ -9,9 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.TaperData
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.TaperInterpolation
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-namespace OAI
+/-!
+# Drilling: Taper Frame
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 namespace Yamabe.Surgery.Drilling.Taper
 
@@ -69,4 +72,4 @@ public theorem frame_core_bounds :
 
 end Yamabe.Surgery.Drilling.Taper
 
-end OAI
+end ExoticFourSphere

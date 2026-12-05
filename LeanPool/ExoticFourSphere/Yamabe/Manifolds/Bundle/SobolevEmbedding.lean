@@ -16,8 +16,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Sobolev.CompactEmbedding
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleLinearEquiv
 
-namespace OAI
-
 /-!
 # High-order Sobolev sections
 
@@ -25,6 +23,8 @@ Local Fourier representations give density of smooth sections and compactness
 of the inclusion at lower orders. Pulling back the local data gives surjectivity
 of restriction along an embedding of equal dimension.
 -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe
@@ -74,30 +74,36 @@ theorem smoothWithin_iff_mixedSectionWithin {g : P → V.SobolevSections m} (hV 
   exact (and_iff_right (Eventually.of_forall fun _ => (g _).property)).symm
 
 theorem smoothAt_iff_mixedSection {g : P → V.SobolevSections m} (hV : V.Regular ⊤) :
-    SmoothAt n g p ↔ ∀ x, V.MixedSection n m (fun q => (g q).val) p x := smoothWithin_iff_mixedSectionWithin hV
+    SmoothAt n g p ↔ ∀ x, V.MixedSection n m (fun q => (g q).val) p x :=
+      smoothWithin_iff_mixedSectionWithin hV
 
 end Manifolds.Bundle
 
 namespace Sobolev
 
 theorem sob_iff :
-    (1 : VectorBundle X E).SobolevSection m f ↔ ∀ x, MixedRegularity ⊤ m (fun (_ : ℝ) => f) 0 x := Bundle.sob_iff Bundle.regular_one
+    (1 : VectorBundle X E).SobolevSection m f ↔ ∀ x, MixedRegularity ⊤ m (fun (_ : ℝ) => f) 0 x
+      := Bundle.sob_iff Bundle.regular_one
 
 theorem mixedRegularityWithin_iff :
     (∀ x, MixedRegularityWithin n m F s p x) ↔
     (∀ᶠ q in 𝓝[insert p s] p, (1 : VectorBundle X E).SobolevSection m (F q)) ∧
-    SmoothWithin n (fun q => (1 : VectorBundle X E).toSobolev m (F q)) s p := Bundle.mixedSectionWithin_iff Bundle.regular_one
+    SmoothWithin n (fun q => (1 : VectorBundle X E).toSobolev m (F q)) s p :=
+      Bundle.mixedSectionWithin_iff Bundle.regular_one
 
 theorem mixedRegularity_iff :
     (∀ x, MixedRegularity n m F p x) ↔
     (∀ᶠ q in 𝓝 p, (1 : VectorBundle X E).SobolevSection m (F q)) ∧
-    SmoothAt n (fun q => (1 : VectorBundle X E).toSobolev m (F q)) p := Bundle.mixedSection_iff Bundle.regular_one
+    SmoothAt n (fun q => (1 : VectorBundle X E).toSobolev m (F q)) p :=
+      Bundle.mixedSection_iff Bundle.regular_one
 
 theorem sw_iff_mixedRegularityWithin {g : P → (1 : VectorBundle X E).SobolevSections m} :
-    SmoothWithin n g s p ↔ ∀ x, MixedRegularityWithin n m (fun q => (g q).val) s p x := Bundle.smoothWithin_iff_mixedSectionWithin Bundle.regular_one
+    SmoothWithin n g s p ↔ ∀ x, MixedRegularityWithin n m (fun q => (g q).val) s p x :=
+      Bundle.smoothWithin_iff_mixedSectionWithin Bundle.regular_one
 
 theorem sa_iff_mixedRegularity {g : P → (1 : VectorBundle X E).SobolevSections m} :
-    SmoothAt n g p ↔ ∀ x, MixedRegularity n m (fun q => (g q).val) p x := Bundle.smoothAt_iff_mixedSection Bundle.regular_one
+    SmoothAt n g p ↔ ∀ x, MixedRegularity n m (fun q => (g q).val) p x :=
+      Bundle.smoothAt_iff_mixedSection Bundle.regular_one
 
 end Sobolev
 end
@@ -134,7 +140,8 @@ theorem smoothSection_of_sob (hV : V.Regular ⊤) (a : ℕ) (hf : ∀ k, a ≤ k
   have ht := (MixedSectionWithin.frame (SmoothWithin.of_le hy le_top)).mp hm
   exact SmoothAt.fits (ht.right (r := k) (by omega))
 
-theorem dense_smoothSection (hV : V.Regular ⊤) : Dense {u : V.SobolevSections m | V.SmoothSection ⊤ u} := by
+theorem dense_smoothSection (hV : V.Regular ⊤) : Dense {u : V.SobolevSections m |
+  V.SmoothSection ⊤ u} := by
   cases domain X
   obtain ⟨ι, κ, _, _, A, ha⟩ := CoordinateCover.exists_good hV
   obtain ⟨L, hL, _, hR⟩ := ha.clm m
@@ -205,7 +212,8 @@ variable {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensiona
   {W : VectorBundle X F}
 
 theorem sob_sum_iff (hV : V.Regular ⊤) (hW : W.Regular ⊤) {f : X → E × F} :
-    (V.sum W).SobolevSection m f ↔ V.SobolevSection m (fun x => (f x).1) ∧ W.SobolevSection m (fun x => (f x).2) := by
+    (V.sum W).SobolevSection m f ↔ V.SobolevSection m (fun x => (f x).1) ∧
+      W.SobolevSection m (fun x => (f x).2) := by
   rw [sob_iff (hV.sum hW), sob_iff hV, sob_iff hW, ← forall_and]
   exact forall_congr' fun x => ⟨fun h => ⟨h.fst,h.snd⟩, fun ⟨a,b⟩ => a.prodMk b⟩
 
@@ -219,7 +227,8 @@ theorem SobolevSection.clm_apply (hg : (V.hom W).SobolevSection m g) (hu : V.Sob
 
 theorem mapSobolev_apply (hV : V.Regular ⊤) (hW : W.Regular ⊤)
     (hg : (V.hom W).SobolevSection m g) (u : V.SobolevSections m) (x : X) :
-    V.mapSobolev W m g u x = g x (u x) := mapSobolev_spec (fun v => SobolevSection.clm_apply hg v.property hV hW) u x
+    V.mapSobolev W m g u x = g x (u x) := mapSobolev_spec (fun v =>
+      SobolevSection.clm_apply hg v.property hV hW) u x
 
 theorem bijective_mapSobolev (hV : V.Regular ⊤) (hW : W.Regular ⊤)
     (hg : (V.hom W).SobolevSection m g) (hb : ∀ x, Function.Bijective (g x)) :
@@ -304,4 +313,4 @@ end Yamabe
 
 end
 
-end OAI
+end ExoticFourSphere

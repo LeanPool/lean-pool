@@ -11,9 +11,8 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Orientation.Standard
 
 /-! The rescaled Euclidean core model determines the local geometry used to estimate holonomy. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
-set_option autoImplicit false
 @[expose] public noncomputable section
 
 namespace Yamabe.Localization.Holonomy
@@ -33,7 +32,7 @@ structure CoreModel where
 
 structure CoreModel.Regular (coreModel : CoreModel) : Prop where
   radius : coreModel.radiusFactor ∈ Ioo 0 1
-  constant : 1 ≤ coreModel.regularityConstant
+  constValue : 1 ≤ coreModel.regularityConstant
   smooth : HybridGeometry.RegularFamily (Orientation.rn 4) coreModel.model
   euclidean (i : ℝ) (w : E4) : (coreModel.model i).g w = Gram.std E4
   cutoff_zero (w : E4) : (coreModel.model 0).σ w = 0
@@ -53,11 +52,12 @@ def RescaledCore (coreModel : CoreModel) (R : ℝ) (hot : Prop)
     h * ‖M.symm.toContinuousLinearMap‖ ≤ coreModel.regularityConstant ∧
     ∀ w ∈ tube coreModel.radiusFactor,
       SmoothAt ⊤ (inc ∘ coreMap M) w ∧
-      (Fredholm.LinearOrientation.coordinateOrientation 4).Pos (o (inc (coreMap M w))) (diff (inc ∘ coreMap M) w) ∧
+      (Fredholm.LinearOrientation.coordinateOrientation 4).Pos (o (inc (coreMap M w))) (diff
+        (inc ∘ coreMap M) w) ∧
       (coreModel.model i).MatchesAt b (inc ∘ coreMap M) w
 
 end Yamabe.Localization.Holonomy
 
 end
 
-end OAI
+end ExoticFourSphere

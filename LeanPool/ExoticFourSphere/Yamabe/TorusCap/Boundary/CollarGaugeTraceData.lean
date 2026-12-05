@@ -8,16 +8,19 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.CollarTraceDefinitions
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.SobolevGroup
 
-namespace OAI
+/-!
+# Boundary: Collar Gauge Trace Data
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public section
 
 noncomputable section
 namespace Yamabe.TorusCap.Boundary.Collar
 open Yamabe.Manifolds Yamabe.Monopole
 
-open Sobolev OAI.Yamabe.Boundary Gauge
+open Sobolev ExoticFourSphere.Yamabe.Boundary Gauge
 
 variable {X EX : Type} [TopologicalSpace X] [Space X] [Model X EX]
   [NormedAddCommGroup EX] [NormedSpace ℝ EX]
@@ -25,7 +28,8 @@ variable {X EX : Type} [TopologicalSpace X] [Space X] [Model X EX]
 variable (t : Tube X Tor3) (B : FramedBundle X Tor3 SpinGaugeGroup) (m i : ℕ)
 
 /-- Matrix entries of gauge on collar. -/
-def cutMatrix (u : X → SpinGaugeGroup) : Cyl → (Spinor →L[ℝ] Spinor) := fun p => SpinGaugeGroup.pos (gaugeLocal t B u p)
+def cutMatrix (u : X → SpinGaugeGroup) : Cyl → (Spinor →L[ℝ] Spinor) := fun p =>
+  SpinGaugeGroup.pos (gaugeLocal t B u p)
 
 /-- Normal jet of all matrix entries. -/
 def gaugeJets : SobolevGaugeGroup B.bundle m → Trace (m - i) (Spinor →L[ℝ] Spinor) :=
@@ -37,4 +41,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

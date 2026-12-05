@@ -8,12 +8,15 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.VariableHeight
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.SurgerySite
 
-namespace OAI
+/-!
+# Handles: Boundary Compatibility
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -42,7 +45,8 @@ lemma VariableCylinder.prod {x y : X → W} {f : W → X × ℝ} {h : X → ℝ}
     (a : VariableCylinder x y f h) (I : Type) [TopologicalSpace I] :
     VariableCylinder (prodMapRight I x) (prodMapRight I y)
       ((Homeomorph.prodAssoc I X ℝ).symm ∘ prodMapRight I f) (fun z => h z.2) := by
-  refine ⟨(continuousInjection_prodMapRight I a.continuousInjection).join (.of_homeomorph _),?_,?_,?_⟩
+  refine ⟨(continuousInjection_prodMapRight I a.continuousInjection).join (.of_homeomorph
+    _),?_,?_,?_⟩
   · intro z t
     rw [range_comp, Homeomorph.image_symm, mem_preimage, range_prodMapRight]
     exact a.range_iff z.2 t
@@ -57,7 +61,8 @@ omit [T2Space U] [CompactSpace P] [T2Space P] [T2Space I] in
 lemma hasCompatibleHomeomorphism_trace
     (d : HasCompatibleHomeomorphism l m)
     (a : SurgerySite (prodMapRight I l) x n) (b : SurgerySite (prodMapRight I m) y n) :
-    ∃ e, IdentifiesOverBase x y e ∧ (a.exteriorInjection.trace b.exteriorInjection).withCylinder = (homeomorphTrace e).withCylinder := by
+    ∃ e, IdentifiesOverBase x y e ∧ (a.exteriorInjection.trace b.exteriorInjection).withCylinder
+      = (homeomorphTrace e).withCylinder := by
   obtain ⟨k, h⟩ := d.1
   obtain ⟨_, _, p⟩ := d.2 k h
   obtain ⟨e, c, u⟩ := a.column
@@ -70,7 +75,8 @@ lemma trace_eq_of_identifiesOverBase
     (d : HasCompatibleHomeomorphism l m)
     (a : SurgerySite (prodMapRight I l) x n) (b : SurgerySite (prodMapRight I m) y n)
     {e : X ≃ₜ Y} (z : IdentifiesOverBase x y e) :
-    (a.exteriorInjection.trace b.exteriorInjection).withCylinder = (homeomorphTrace e).withCylinder := by
+    (a.exteriorInjection.trace b.exteriorInjection).withCylinder
+      = (homeomorphTrace e).withCylinder := by
   obtain ⟨f, h, k⟩ := a.exterior b z
   obtain ⟨u, w⟩ := ((ContinuousInjection.identity P).pair_left (default : I)).exists_homeomorph (by
     rintro ⟨i, p⟩; exact ⟨p, Prod.ext (Subsingleton.elim _ _) rfl⟩)
@@ -92,4 +98,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

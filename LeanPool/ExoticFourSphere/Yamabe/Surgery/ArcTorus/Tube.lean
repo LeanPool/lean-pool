@@ -12,8 +12,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Surgery.CornerFans
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockPoint.SmoothStructure
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalCharts
 
-namespace OAI
-
 /-!
 # An embedded tube about the arc torus
 
@@ -23,6 +21,8 @@ with injective sector charts. Shrinking the tube gives an embedding disjoint
 from the exceptional corner. The fibers of `blockMap` determine all lifts
 of points in this tube to individual blocks.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -349,7 +349,8 @@ private theorem separate {X : Type*} [TopologicalSpace X]
   exact h.eventually (isClosed_diagonal.isOpen_compl.eventually_mem hne)
 
 theorem injective_small : ∀ᶠ r in 𝓝[>] (0 : ℝ), (tubeDomain r).InjOn tube := by
-  suffices h : ∀ᶠ r in 𝓝[>] (0 : ℝ), ∀ z ∈ tubeDomain r, ∀ z' ∈ tubeDomain r, tube z = tube z' → z = z' from h
+  suffices h : ∀ᶠ r in 𝓝[>] (0 : ℝ), ∀ z ∈ tubeDomain r, ∀ z' ∈ tubeDomain r, tube z = tube z' →
+    z = z' from h
   apply tubeDomain_pair
   intro z hz z' hz'
   by_cases he : tube z = tube z'
@@ -359,12 +360,14 @@ theorem injective_small : ∀ᶠ r in 𝓝[>] (0 : ℝ), (tubeDomain r).InjOn tu
     filter_upwards [continuous_fst.continuousAt.eventually h.left,
       continuous_snd.continuousAt.eventually h.left] with w h1 h2 he
     exact h1.symm.trans ((congrArg f he).trans h2)
-  · filter_upwards [separate (localDiffeomorphismAt_axis hz).continuousAt (localDiffeomorphismAt_axis hz').continuousAt he]
+  · filter_upwards [separate (localDiffeomorphismAt_axis hz).continuousAt
+    (localDiffeomorphismAt_axis hz').continuousAt he]
       with _ h he
     exact False.elim (h he)
 
 theorem exceptional_small : ∀ᶠ r in 𝓝[>] (0 : ℝ),
-    ∀ s : Sector, s.fan = 4 → ∀ w ∈ tubeDomain r, ∀ z ∈ tubeDomain r, blockMap (sectorMap s w) ≠ tube z := by
+    ∀ s : Sector, s.fan = 4 → ∀ w ∈ tubeDomain r, ∀ z ∈ tubeDomain r,
+      blockMap (sectorMap s w) ≠ tube z := by
   rw [eventually_all]
   intro s
   by_cases hs : s.fan = 4
@@ -405,7 +408,8 @@ private theorem branch_tipB (i : Bool) {p : ℝ} (hp : |p| < width)
     show (join i).edge.dst = ⟨true, lip i⟩ by cases i <;> rfl]
   exact ⟨((0, angle i p 0), cuff 0 c), ⟨rfl, hc⟩, rfl⟩
 
-private theorem block_branch (b : Bool) (y : ChartDomain) : (branch b y).block = b := by cases b <;> rfl
+private theorem block_branch (b : Bool) (y : ChartDomain) : (branch b y).block = b
+  := by cases b <;> rfl
 
 theorem Glue.preimage {r} (g : Glue r) {z : Coord} (hz : z ∈ tubeDomain r) (hu0 : 0 < z.2.1)
     {x : BlockPoint} (hx : x ∈ core) (heq : blockMap x = tube z) :
@@ -442,13 +446,15 @@ theorem Glue.wall {r} (g : Glue r) {z : Coord} (hz : z ∈ tubeDomain r) (hu : 0
   have hz := (toTubeCoordinates_tubeDomain ..).mp (tubeDomain_mono g.small.le hz)
   have hc := Pants.depth_cuff 0 hz.2
   have he : seamChart 0 y.1 ∉ Pants.band 0 := Set.disjoint_left.mp
-    (Pants.seamCollar_disjoint_band 0) (Pants.seamChart_mem_seamCollar 0 (Pants.mem_seamDomain hz.1 hs))
+    (Pants.seamCollar_disjoint_band 0) (Pants.seamChart_mem_seamCollar 0 (Pants.mem_seamDomain
+      hz.1 hs))
   cases b <;> exact ⟨hc, he⟩
 
 /-! ## Assembly -/
 
 theorem sound_small : ∀ᶠ r in 𝓝[>] (0 : ℝ), TubeConditions r := by
-  filter_upwards [glue, localDiffeomorphismAt_small, injective_small, exceptional_small] with r g hl hi he
+  filter_upwards [glue, localDiffeomorphismAt_small, injective_small,
+    exceptional_small] with r g hl hi he
   exact {
     pos := g.pos
     small := g.small
@@ -485,4 +491,4 @@ end Yamabe.Surgery.ArcTorus
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -18,11 +18,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Model
 import Mathlib.Tactic.Group
 
-namespace OAI
-
 /-! Axial parallel gauge. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -61,7 +59,8 @@ theorem axialSymmetry_zero (t : TorusAngles) (k : GaugeGroup) : axialSymmetry t 
 
 theorem axialSymmetry_real {t : TorusAngles} {k : GaugeGroup}
     (hk : Commute (DiagonalTorus.gauge t.diag) k)
-    (r : ℝ) : axialSymmetry t k (r : UnitAddCircle) = axialTransport t r * k * (axialTransport t r)⁻¹ := by
+    (r : ℝ) : axialSymmetry t k (r : UnitAddCircle) = axialTransport t r * k
+      * (axialTransport t r)⁻¹ := by
   have period : Function.Periodic (fun x => axialTransport t x * k * (axialTransport t x)⁻¹) 1 := by
     intro x
     dsimp only
@@ -94,7 +93,8 @@ theorem smoothOn_axialSymmetry (t : TorusAngles) :
 theorem smooth_axialSymmetry {t : TorusAngles} {k : GaugeGroup}
     (hk : Commute (DiagonalTorus.gauge t.diag) k) : Smooth ⊤ (axialSymmetry t k) := by
   intro a
-  exact (smoothOn_axialSymmetry t (k,a) hk).comp (smoothWithin_const.prodMk smoothWithin_id) (fun _ _ => hk)
+  exact (smoothOn_axialSymmetry t (k,a) hk).comp (smoothWithin_const.prodMk smoothWithin_id)
+    (fun _ _ => hk)
 
 theorem leftD_axialTransport (t : TorusAngles) (r v : ℝ) :
     Lie.logDerivative (axialTransport t) r v = v • ((2 * Real.pi) • TorusAngles.lie t) := by
@@ -118,8 +118,9 @@ theorem leftD_axialSymmetry_inv {t : TorusAngles} {k : GaugeGroup}
   let u (x : UnitAddCircle) := (axialSymmetry t k x)⁻¹
   have su : Smooth 1 u := ((smooth_axialSymmetry hk).of_le le_top).ginv
   have hdec : Lie.logDerivative (fun x : ℝ => u x) r v = Lie.logDerivative u r v := by
-    show Manifolds.diff (u ∘ (fun x : ℝ => (x : UnitAddCircle))) r v = _
-    rw [diff_comp su.smoothAt smooth_coe_circle.smoothAt, ContinuousLinearMap.comp_apply, diff_coe_circle]
+    change Manifolds.diff (u ∘ (fun x : ℝ => (x : UnitAddCircle))) r v = _
+    rw [diff_comp su.smoothAt smooth_coe_circle.smoothAt, ContinuousLinearMap.comp_apply,
+      diff_coe_circle]
     rfl
   let b (x : ℝ) := (axialTransport t x)⁻¹
   have sb : Smooth 1 b := ((smooth_axialTransport t).of_le le_top).ginv
@@ -130,7 +131,8 @@ theorem leftD_axialSymmetry_inv {t : TorusAngles} {k : GaugeGroup}
     group
   have hd := congrArg (fun f => Lie.logDerivative f r v) he
   have hc : Lie.logDerivative (fun _ : ℝ => k⁻¹) r = 0 := diff_const ..
-  rw [Lie.logDerivative_mul_apply sb.smoothAt (show SmoothAt 1 (fun x : ℝ => u x) r from (su.comp smooth_coe_circle).smoothAt), hdec,
+  rw [Lie.logDerivative_mul_apply sb.smoothAt (show SmoothAt 1 (fun x : ℝ =>
+    u x) r from (su.comp smooth_coe_circle).smoothAt), hdec,
       Lie.logDerivative_mul_apply smoothAt_const sb.smoothAt] at hd
   simp only [b, u, leftD_axialTransport_inv, inv_inv, hc, zero_apply, map_zero, zero_add,
     neg_smul, map_neg] at hd
@@ -141,4 +143,4 @@ end Yamabe.TorusCap
 
 end
 end
-end OAI
+end ExoticFourSphere

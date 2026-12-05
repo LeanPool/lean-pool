@@ -8,13 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorBundle
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Local
 
-namespace OAI
-
 /-!
 # Comparing two local lifts
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 
@@ -59,4 +57,4 @@ end Yamabe.Localization.Sign
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -13,8 +13,6 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import LeanPool.ExoticFourSphere.Yamabe.Degree.Linearization
 import LeanPool.ExoticFourSphere.Yamabe.Degree.Deformation
 
-namespace OAI
-
 /-!
 # Transverse paths
 
@@ -30,7 +28,7 @@ small generic parameter makes the path transverse (jointly in time and
 space).
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -54,7 +52,8 @@ local notation "time" => Icc (0 : ℝ) 1
 /-- Smooth family germ for building paths. -/
 private structure LocallySmoothFamily (b : SmoothRepresentation G Y) (c : P → DegreeData a Y)
     (p : P) : Prop where
-  fam : ∀ᶠ q in 𝓝 p, OrientedFamilyAt a b (fun r => (c r).f) (fun r => (c r).isolatedSet) (fun r => (c r).orientation) q
+  fam : ∀ᶠ q in 𝓝 p, OrientedFamilyAt a b (fun r => (c r).f) (fun r =>
+    (c r).isolatedSet) (fun r => (c r).orientation) q
   sm : ∀ x ∈ (c p).isolatedSet, ∀ᶠ w in 𝓝 (p, x), ContDiffAt ℝ ∞ (uncurry (fun r => (c r).f)) w
 
 section
@@ -64,7 +63,8 @@ variable {c : P → DegreeData a Y} {p : P}
 
 omit [CompleteSpace X] [FiniteDimensional ℝ P] in
 private theorem LocallySmoothFamily.atPt (h : LocallySmoothFamily b c p) :
-    OrientedFamilyAt a b (fun r => (c r).f) (fun r => (c r).isolatedSet) (fun r => (c r).orientation) p :=
+    OrientedFamilyAt a b (fun r => (c r).f) (fun r => (c r).isolatedSet) (fun r =>
+      (c r).orientation) p :=
   h.fam.self_of_nhds
 
 omit [FiniteDimensional ℝ P] [CompleteSpace X] in
@@ -102,7 +102,8 @@ private theorem LocallySmoothFamily.near (h : LocallySmoothFamily b c p) :
     filter_upwards [continuousAt_fst.eventually fam] with ⟨r, y⟩ hr
     simpa [A, F] using congrArg (b.lin g).symm (hr.equiv g y).symm
   filter_upwards [(hA.continuous.tendsto (q, x)).eventually sm, eq.eventuallyEq_nhds] with w hw ew
-  exact ((b.lin g).symm.contDiff.comp_contDiffAt w (hw.comp w hA.contDiffAt)).congr_of_eventuallyEq ew
+  exact ((b.lin g).symm.contDiff.comp_contDiffAt w (hw.comp w
+    hA.contDiffAt)).congr_of_eventuallyEq ew
 
 end
 
@@ -164,7 +165,8 @@ private def Joint (c : P × ℝ → DegreeData a Y) : Prop :=
 private theorem regular_path {c : P × ℝ → DegreeData a Y}
     (h : ∀ t ∈ time, LocallySmoothFamily b c (0, t)) (s : Joint c) :
     ∃ p : P,
-      SmoothPath a b (fun t => (c (p, t)).f) (fun t => (c (p, t)).isolatedSet) (fun t => (c (p, t)).orientation) ∧
+      SmoothPath a b (fun t => (c (p, t)).f) (fun t => (c (p, t)).isolatedSet) (fun t => (c (p,
+        t)).orientation) ∧
       ∀ t ∈ time, ∀ x ∈ (c (p, t)).isolatedSet,
         Surjective (fderiv ℝ (uncurry (fun v => (c (p, v)).f)) (t, x)) := by
   let K p := {z : ℝ × X | z.1 ∈ time ∧ z.2 ∈ (c (p, z.1)).isolatedSet}
@@ -330,4 +332,4 @@ end Yamabe.Degree
 
 end
 
-end OAI
+end ExoticFourSphere

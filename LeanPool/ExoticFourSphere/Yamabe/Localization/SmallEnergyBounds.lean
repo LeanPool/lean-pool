@@ -11,13 +11,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.MetricDensit
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MeasuredManifold
 public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 
-namespace OAI
-
 /-!
 Pointwise spinor bounds and integral bounds on the spinor and both curvature components.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.Localization.Seam
@@ -40,7 +38,8 @@ structure SmallEnergyOn (q : Equation X) (B : Bundle X SpinGaugeGroup) (z : Conf
   asd_int (K : Set X) : IsCompact K → K ⊆ s →
     (∫ x in K, ‖q.Fminus B z.A x‖ ^ 2 ∂q.metric.volumeMeasure) ≤ ε
 
-variable {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X} {L ε L' ε' : ℝ} {s t : Set X}
+variable {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X} {L ε L' ε'
+  : ℝ} {s t : Set X}
 
 omit [FiniteDimensional ℝ E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
@@ -55,4 +54,4 @@ end Yamabe.Localization.Seam
 
 end
 
-end OAI
+end ExoticFourSphere

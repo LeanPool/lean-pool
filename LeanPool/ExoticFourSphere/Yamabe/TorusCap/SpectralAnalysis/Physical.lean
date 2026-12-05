@@ -9,16 +9,16 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Spectrum.HodgeBlock
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Spectrum.Reconstruction
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.SpectralAnalysis.FullTrace
 
-namespace OAI
-
 /-!
 # Physical trace splitting
 -/
 
+namespace ExoticFourSphere
+
 namespace Yamabe.TorusCap.SpectralAnalysis
 public noncomputable section
 
-open Monopole Manifolds Sobolev OAI.Yamabe.Boundary Spectrum
+open Monopole Manifolds Sobolev ExoticFourSphere.Yamabe.Boundary Spectrum
 open Gauge (gaugeOrder)
 open TangentialTrace (SpectralComponent projection grad energyB)
 open FullTrace (plus minus lowMode ofTan tan reflect)
@@ -26,7 +26,8 @@ open scoped RealInnerProductSpace Topology NormedInstances
 
 
 lemma slab (k) :
-    Slab (CoefficientPair.map BoundaryFiber.ofTan) (CoefficientPair.map BoundaryFiber.tanL) (CoefficientPair.map BoundaryFiber.normalL)
+    Slab (CoefficientPair.map BoundaryFiber.ofTan) (CoefficientPair.map BoundaryFiber.tanL)
+      (CoefficientPair.map BoundaryFiber.normalL)
       (fun t => hessianBlock t k) (fun t => BoundaryFiber.hessianBlock t k)
       (fun t => divBlock t k) (fun t => gradBlock t k) where
   hj := BoundaryFiber.pair_tan_ofTan
@@ -46,7 +47,8 @@ lemma tr_eq_iff (x y : TangentialTrace) :
   ⟨by rintro rfl _; rfl, TangentialTrace.ext_block⟩
 
 lemma parallel_iff (t) (x : TangentialTrace) : Parallel t x ↔
-    ∀ k, BoundaryFiber.hessianBlock t k (CoefficientPair.map BoundaryFiber.ofTan (TangentialTrace.block k x)) = 0 := by
+    ∀ k, BoundaryFiber.hessianBlock t k (CoefficientPair.map BoundaryFiber.ofTan
+      (TangentialTrace.block k x)) = 0 := by
   unfold Parallel
   simp only [cf_zero (continuous_nabla t _ x), cfPair_nablaTangentialFiber (tr_smooth x),
     TangentialTrace.cfPair_eq_block, BoundaryFiber.hessianBlock_ofTan_zero_iff]
@@ -85,7 +87,8 @@ lemma block_proj (k t s x) : TangentialTrace.block k (projection t s x) = P t k 
   | negative => rw [TangentialTrace.projection_neg_def, block_tr, (slab k).neg t]
   | low => rw [proj_lowMode_eq, block_R]
   | longitudinal =>
-    rw [TangentialTrace.projection_longitudinal_def, ← TangentialTrace.projection_lowMode_def, sub_apply, map_sub,
+    rw [TangentialTrace.projection_longitudinal_def, ← TangentialTrace.projection_lowMode_def,
+      sub_apply, map_sub,
       block_tr, proj_lowMode_eq, block_R, (slab k).longitudinal t, sub_apply]
 
 lemma slots : OrthogonalSplitting projection where
@@ -109,7 +112,8 @@ lemma idem_proj (t s x) : projection t s (projection t s x) = projection t s x :
   rw [proj_proj, ite_eq_left rfl]
 
 lemma proj_split (t : TorusAngles) (u : TangentialTrace) :
-    projection t .positive u + projection t .negative u + projection t .longitudinal u + projection t .low u = u :=
+    projection t .positive u + projection t .negative u + projection t .longitudinal u
+      + projection t .low u = u :=
   slots.total ..
 
 lemma proj_comm_lowMode (t : TorusAngles) (s : SpectralComponent) (r : TorusAngles)
@@ -178,7 +182,8 @@ lemma minus_reflect_minus (t : TorusAngles) (u : FullTrace) :
 
 lemma plus_reflect_sub (t : TorusAngles) (u : FullTrace) :
     plus t (reflect u) - reflect (minus t u) =
-      ofTan (TangentialTrace.projection t .positive (tan u) - TangentialTrace.projection t .negative (tan u)) :=
+      ofTan (TangentialTrace.projection t .positive (tan u) - TangentialTrace.projection t
+        .negative (tan u)) :=
   Modes.ext_block fun k => by
     rw [map_sub, block_plus, FullTrace.block_reflect, FullTrace.block_reflect, block_minus,
       FullTrace.block_ofTan, map_sub, block_proj, block_proj, (slab k).pos, (slab k).neg,
@@ -187,4 +192,4 @@ lemma plus_reflect_sub (t : TorusAngles) (u : FullTrace) :
 end
 end Yamabe.TorusCap.SpectralAnalysis
 
-end OAI
+end ExoticFourSphere

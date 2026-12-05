@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Bundle
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 
-namespace OAI
-
 /-! Local bundle metric lemmas: locality assuming a good bundle; local isometries. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -67,7 +67,8 @@ lemma SmoothFiberMetricWithin.exists_local_iso [FiniteDimensional ℝ E]
     ∃ B, (P.hom Q).SmoothSectionWithin n B s x ∧ B x = A ∧
       ∀ᶠ y in 𝓝[insert x s] x, IsGramIso (g y) (h y) (B y) := by
   let B (y) := (P.hom Q).frame x y (((P.hom Q).frame x x).symm A)
-  have hb : (P.hom Q).SmoothSectionWithin n B s x := smoothSectionWithin_frame_apply smoothWithin_const
+  have hb : (P.hom Q).SmoothSectionWithin n B s x := smoothSectionWithin_frame_apply
+    smoothWithin_const
   have he : B x = A := ContinuousLinearEquiv.apply_symm_apply ..
   have hi (y) : (B y).IsInvertible := by
     apply (isInvertible_frame_hom_symm (P := P) (Q := Q) (x := x) (y := y)).mp
@@ -86,4 +87,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

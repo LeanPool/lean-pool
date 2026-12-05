@@ -8,14 +8,14 @@ module
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
-namespace OAI
-
 /-!
 # Infinitesimal vanishing from an integrated inequality
 
 Keeps track only of a nonnegative test field A manifestly continuous;
 no measurability of residuals is needed, using their uniform bound.
 -/
+
+namespace ExoticFourSphere
 
 public section
 open Filter Set Topology MeasureTheory
@@ -86,7 +86,7 @@ lemma force (μ : Measure X) [IsFiniteMeasure μ] [μ.IsOpenPosMeasure]
     ha.integrable_of_hasCompactSupport (.of_compactSpace _)
   by_contra hx
   have hp : 0 < c * ∫ x, A x ∂μ :=
-    mul_pos cp (integral_pos_of_integrable_nonneg_nonzero ha hai hn hx)
+    mul_pos cp (integral_pos_of_integrable_nonneg_ne_zero ha hai hn hx)
   have ht : Tendsto (fun ε : ℝ => μ.real univ * (C * ε^2))
       (𝓝[>] (0 : ℝ)) (𝓝 0) := by
     have hc : Continuous (fun ε : ℝ => μ.real univ * (C * ε^2)) := by fun_prop
@@ -114,4 +114,4 @@ end Yamabe.Localization.InitialSolution.Exact
 
 end
 
-end OAI
+end ExoticFourSphere

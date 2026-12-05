@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.Rectangle
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.PitchEstimates
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.PitchParameters
 
-namespace OAI
-
 /-!
 # Converting a speed alarm into a rectangle
 
@@ -21,6 +19,8 @@ on delayed pins it is zero, otherwise use narrowness. Thus the product-depth
 margin survives with half the slack. The width of the rectangle is a fixed
 multiple of pitch at the alarm.
 -/
+
+namespace ExoticFourSphere
 
 open Filter
 namespace Yamabe.Surgery.ToricCorner
@@ -100,7 +100,6 @@ lemma close (h : Scale K S R) {r : Ray} (hr : r.Valid) {w : ℝ → ℝ → ℝ}
   have hn := hw.narrow (D := D) (y := z) hs
   rw [max_eq_right hz'] at hn
   have hx' := hxw.trans (mul_le_mul_of_nonneg_left hn h.kpos.le)
-
   have hb : (4 * K) * thin R 0.001 ≤ 1 :=
     (h.absorb (by linarith [h.one]) (by norm_num : (0 : ℝ) + 0.000005 ≤ 0.001)).trans
       (thin_zero R).le
@@ -199,4 +198,4 @@ public theorem rectConversion {K S : ℝ} (hK : 1 ≤ K) (hS : 100 ≤ S) :
 
 end Yamabe.Surgery.ToricCorner
 
-end OAI
+end ExoticFourSphere

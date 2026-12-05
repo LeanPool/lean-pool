@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.E4.Quaternion
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionBasic
 
-namespace OAI
-
 /-!
 # The twelve-component alternation system
 
@@ -20,7 +18,7 @@ correction with prescribed alternations is injective, by evaluating
 on the four basis triples.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -98,4 +96,4 @@ end Yamabe.Monopole.TwistedAlmostKahler.Correction
 
 end
 
-end OAI
+end ExoticFourSphere

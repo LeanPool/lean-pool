@@ -12,9 +12,9 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.WithDensity
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangent
 
-namespace OAI
-
 /-! Density integral and volume. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -48,6 +48,7 @@ variable [NormedAddCommGroup V] [NormedSpace ℝ V]
 def EquivariantAt (ρ : Density X n V) (x : X) : Prop :=
   ∀ (e : (Fin n → ℝ) →L[ℝ] E) A, ρ x (e.comp A) = |A.det| • ρ x e
 
+/-- The condition `∀ x ∈ s, ρ.EquivariantAt x`. -/
 def EquivariantOn (ρ : Density X n V) (s : Set X) : Prop := ∀ x ∈ s, ρ.EquivariantAt x
 
 /-- Equivariant and continuous in tangent coordinates. -/
@@ -60,14 +61,17 @@ structure RegularOn (ρ : Density X n V) (s : Set X) : Prop where
 def ratio (ρ : Density X n V) (d : Density X n ℝ) (x : X) : V :=
   (d x (someFrame E n))⁻¹ • ρ x (someFrame E n)
 
+/-- Is reference density defined by `d.RegularOn univ ∧ d.PositiveOn univ`. -/
 def IsReferenceDensity (d : Density X n ℝ) : Prop := d.RegularOn univ ∧ d.PositiveOn univ
 
 section
 variable (X)
-opaque selectDen (n : ℕ) :
+/-- Select den defined by `⟨Classical.epsilon IsReferenceDensity, Classical.epsilon_spec⟩`. -/
+@[irreducible] noncomputable def selectDen (n : ℕ) :
     {d : Density X n ℝ // (∃ d : Density X n ℝ, d.IsReferenceDensity) → d.IsReferenceDensity} :=
   ⟨Classical.epsilon IsReferenceDensity, Classical.epsilon_spec⟩
 
+/-- Reference density defined by `(selectDen X n).val`. -/
 def referenceDensity (n : ℕ) : Density X n ℝ := (selectDen X n).val
 end
 
@@ -79,7 +83,8 @@ def IsReferenceMeasure (d : Density X n ℝ) (μ : Measure X) : Prop :=
     MeasurableSet s → UniqueDiffOnLeaves s → SmoothOn 1 f s → s.InjOn f →
     ChangeOfVariables volume μ f s (fun u => d (f u) (diffWithin f s u))
 
-opaque selectVolume (d : Density X n ℝ) :
+/-- Select volume defined by `⟨Classical.epsilon d.IsReferenceMeasure, Classical.epsilon_spec⟩`. -/
+@[irreducible] noncomputable def selectVolume (d : Density X n ℝ) :
     {μ : Measure X // (∃ μ, d.IsReferenceMeasure μ) → d.IsReferenceMeasure μ} :=
   ⟨Classical.epsilon d.IsReferenceMeasure, Classical.epsilon_spec⟩
 
@@ -108,4 +113,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

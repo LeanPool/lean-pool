@@ -7,7 +7,11 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
-namespace OAI
+/-!
+# Manifolds: Density Change Of Variables
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -35,4 +39,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -20,8 +20,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Index.DiagonalTwist
 import LeanPool.ExoticFourSphere.Yamabe.Fredholm.MonopoleCount
 import LeanPool.ExoticFourSphere.Yamabe.RoundObstruction.RoundContradiction
 
-namespace OAI
-
 /-!
 # The unconditional absolute-degree-two count
 
@@ -38,7 +36,8 @@ The main predicate of this file is `Calibrated` (enriching `CountTwo`).
 `Calibrated.not_diffeomorphic_sphere` gives the smooth obstruction.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 noncomputable section
 namespace Yamabe.CountTransfer
 
@@ -59,11 +58,13 @@ positivity as well as numerical absolute degree two.
 Use in the context of `Hypotheses`, which also provides compactness and
 freeness at this charge (the `EndpointConditions` property). -/
 structure Certificate (s : CountTransfer) : Prop extends
-    endpoint : DegreeTwoEndpoint (s.orientation .new) (s.rotationBundle .new).bundle (s.equation .new) where
+    endpoint : DegreeTwoEndpoint (s.orientation .new) (s.rotationBundle .new).bundle (s.equation
+      .new) where
   canonical_good : (s.canonical .new).Regular ⊤
   canonical_rot : (s.canonical .new).rotationBundle = (s.rotationBundle .new).bundle
   canonical_charge : charge (s.orientation .new) (s.canonical .new).adjointGaugeBundle = target
-  two (B : Bundle (s.filling .new) SpinGaugeGroup) : B.Regular ⊤ → B.rotationBundle = (s.rotationBundle .new).bundle →
+  two (B : Bundle (s.filling .new) SpinGaugeGroup) : B.Regular ⊤ → B.rotationBundle
+    = (s.rotationBundle .new).bundle →
     charge (s.orientation .new) B.adjointGaugeBundle = target →
     (∃ g, B.Gauge (s.canonical .new) ⊤ g) ∧
     Fredholm.count? (s.equation .new) B Set.univ (fun _ => True) = some 2
@@ -87,15 +88,20 @@ private theorem cap_relativeCharge_eq_zero (p : Slope) :
     MarkedFillings.relativeCharge (DiskBundle.tube p) DiskBundle.orient threeTorusOrientation
       ((DiskBundle.framedTangentBundle p).push SpinGaugeGroup.split) = 0 := by
   let f := SpinGaugeGroup.split ∘ DiskBundle.shift p
-  have eq : (DiskBundle.framedTangentBundle p).push SpinGaugeGroup.split = ⟨1, fun z => f (z.2 1)⟩ :=
+  have eq : (DiskBundle.framedTangentBundle p).push SpinGaugeGroup.split = ⟨1, fun z =>
+    f (z.2 1)⟩ :=
     FramedBundle.ext (Bundle.push_one _) rfl
   rw [eq]
-  exact Localization.Seam.ChernWeil.relativeCharge_zero_of_circle (SpinGaugeGroup.split.smooth.comp (coframe_identities.sm_shift p))
+  exact Localization.Seam.ChernWeil.relativeCharge_zero_of_circle
+    (SpinGaugeGroup.split.smooth.comp (coframe_identities.sm_shift p))
 
 private theorem canonical_fits (ho : s.Compatible) (p : Slope) :
-    MarkedFillings.Fits (s.glue p) (s.rotationGluing p) ((DiskBundle.framedTangentBundle p).push SpinGaugeGroup.split)
-      (s.exteriorBundle.push SpinGaugeGroup.split) (s.canonical p) (SpinGaugeGroup.split ∘ s.capGauge p) := by
-  refine ⟨(s.rotationGluing p).push SpinGaugeGroup.split, ⟨(ho.rotation_gluing p).push SpinGaugeGroup.split, ?_⟩,
+    MarkedFillings.Fits (s.glue p) (s.rotationGluing p) ((DiskBundle.framedTangentBundle p).push
+      SpinGaugeGroup.split)
+      (s.exteriorBundle.push SpinGaugeGroup.split) (s.canonical p) (SpinGaugeGroup.split ∘
+        s.capGauge p) := by
+  refine ⟨(s.rotationGluing p).push SpinGaugeGroup.split, ⟨(ho.rotation_gluing p).push
+    SpinGaugeGroup.split, ?_⟩,
     rfl, rfl, rfl, rfl⟩
   show (s.rotationGluing p).push (SpinGaugeGroup.rot ∘ SpinGaugeGroup.split) = _
   rw [show SpinGaugeGroup.rot ∘ SpinGaugeGroup.split = id from funext SpinGaugeGroup.rot_split]
@@ -104,12 +110,14 @@ private theorem canonical_fits (ho : s.Compatible) (p : Slope) :
 /-- Consequently the canonical charge depends only on the exterior. -/
 private theorem canonical_charge_eq_exterior (ho : s.Compatible) (p : Slope) :
     charge (s.orientation p) (s.canonical p).adjointGaugeBundle =
-      MarkedFillings.relativeCharge s.exteriorCollar s.exteriorOrientation threeTorusOrientation (s.exteriorBundle.push SpinGaugeGroup.split) := by
+      MarkedFillings.relativeCharge s.exteriorCollar s.exteriorOrientation threeTorusOrientation
+        (s.exteriorBundle.push SpinGaugeGroup.split) := by
   rw [ho.add_charge (canonical_fits ho p), cap_relativeCharge_eq_zero, add_zero]
 
 private theorem canonical_charge (h : s.Hypotheses ρ ε) :
     charge (s.orientation .new) (s.canonical .new).adjointGaugeBundle = target := by
-  rw [canonical_charge_eq_exterior h.compatible .new, ← canonical_charge_eq_exterior h.compatible .old]
+  rw [canonical_charge_eq_exterior h.compatible .new, ← canonical_charge_eq_exterior
+    h.compatible .old]
   obtain ⟨a⟩ := h.opening
   obtain ⟨B, _, _, _, hB⟩ := a.seed
   simpa only [hB.deck.push] using hB.charge
@@ -135,7 +143,8 @@ private theorem orientation_preserving_gauges (hs : TopologicalSphere X)
     ChartedSpace.locallyPathConnectedSpace (H := Yamabe.Coord4) (M := _)
   have : LocallyPathConnectedSpace X := e.isOpenEmbedding.locallyPathConnectedSpace
   exact Index.preservesOrientation_of_sectionAction_char hB hq hg
-    (Index.GaugeSign.chi_gaugeAutomorphism_eq_one_of_frames (fun x => hs.frame_compl x hB.regularOn) hg)
+    (Index.GaugeSign.chi_gaugeAutomorphism_eq_one_of_frames (fun x =>
+      hs.frame_compl x hB.regularOn) hg)
 
 end
 
@@ -143,7 +152,8 @@ private theorem isomorphic_at_target_charge (ho : s.Compatible)
     (ht : TopologicalSphere (s.filling .new))
     {B C : Bundle (s.filling .new) SpinGaugeGroup} (hB : B.Regular ⊤) (hC : C.Regular ⊤)
     (r : B.rotationBundle = C.rotationBundle)
-    (c : charge (s.orientation .new) B.adjointGaugeBundle = charge (s.orientation .new) C.adjointGaugeBundle) :
+    (c : charge (s.orientation .new) B.adjointGaugeBundle = charge (s.orientation .new)
+      C.adjointGaugeBundle) :
     ∃ g, B.Gauge C ⊤ g :=
   (ht.classify _ (ho.oriented _) B hB).2 C hC r.symm c.symm
 
@@ -156,25 +166,29 @@ private theorem index_conditions_of_sphere (h : s.Hypotheses ρ ε)
     refine ⟨?_, fun _ hg _ => orientation_preserving_gauges ht hB hq hg⟩
     -- For the index we need only compare with the split structure.
     have hc := (canonical_fits h.compatible .new).closedOK
-    obtain ⟨g, hg⟩ := isomorphic_at_target_charge h.compatible ht hB hc.regular_bundle (r.trans hc.rot.symm)
+    obtain ⟨g, hg⟩ := isomorphic_at_target_charge h.compatible ht hB hc.regular_bundle (r.trans
+      hc.rot.symm)
       (c.trans (canonical_charge h).symm)
     rw [Fredholm.index_iso hB hc.regular_bundle (r.trans hc.rot.symm) hq g hg]
     exact Index.index_twist (h.rotationBundle _).regular_bundle (h.filling_equation _)
 
 /-! ## The certificate -/
 
-private theorem certificate_of_count (h : s.Hypotheses ρ ε) (ht : TopologicalSphere (s.filling .new))
+private theorem certificate_of_count (h : s.Hypotheses ρ ε) (ht : TopologicalSphere (s.filling
+  .new))
     (hw : DegreeTwoEndpoint (s.orientation .new) (s.rotationBundle .new).bundle (s.equation .new)) :
     s.Certificate := by
   have hc := (canonical_fits h.compatible .new).closedOK
   refine ⟨hw, hc.regular_bundle, hc.rot, canonical_charge h, ?_⟩
   intro B hB r c
-  refine ⟨isomorphic_at_target_charge h.compatible ht hB hc.regular_bundle (r.trans hc.rot.symm) (c.trans (canonical_charge h).symm),
+  refine ⟨isomorphic_at_target_charge h.compatible ht hB hc.regular_bundle (r.trans hc.rot.symm)
+    (c.trans (canonical_charge h).symm),
     (Fredholm.count?_eq_some_iff _).mpr ⟨(index_conditions_of_sphere h ht).integral B hB r c _, ?_⟩⟩
   -- The numerical count two follows on any such bundle by transport
   -- from the particular bundle C counted by the cap argument.
   obtain ⟨C, hC, rC, cC, _, _, h2⟩ := hw.degreeTwo
-  obtain ⟨g, hg⟩ := isomorphic_at_target_charge h.compatible ht hB hC (r.trans rC.symm) (c.trans cC.symm)
+  obtain ⟨g, hg⟩ := isomorphic_at_target_charge h.compatible ht hB hC (r.trans rC.symm) (c.trans
+    cC.symm)
   exact Eq.trans (Fredholm.count_iso hB hC (r.trans rC.symm)
     (by rw [r]; exact h.filling_equation _) g hg (.univ _) (.univ _)
     (fun _ _ => Iff.rfl)
@@ -185,14 +199,16 @@ a calibrated full count of absolute degree two. -/
 public theorem calibrated_of_transfer (X : MeasuredManifold.{0} E4) (ht : TopologicalSphere X)
     (H : AdmitsTransfer X) :
     Calibrated X := by
-  have aux : ∀ (s : CountTransfer) (ρ ε : ℝ), s.Hypotheses ρ ε → s.filling .new = X → s.IndexConditions := by
+  have aux : ∀ (s : CountTransfer) (ρ ε : ℝ), s.Hypotheses ρ ε → s.filling .new = X →
+    s.IndexConditions := by
     rintro s ρ ε h rfl
     exact index_conditions_of_sphere h ht
   obtain ⟨s, ρ, ε, rfl, h, hw⟩ := count_two X ht H aux
   exact ⟨s, ρ, ε, h, rfl, certificate_of_count h ht hw⟩
 
 /-- The calibrated count obstructs smooth sphericity. -/
-public theorem Calibrated.not_diffeomorphic_sphere {X : MeasuredManifold.{0} E4} (h : Calibrated X) :
+public theorem Calibrated.not_diffeomorphic_sphere {X : MeasuredManifold.{0} E4} (h
+  : Calibrated X) :
     ¬ DiffeomorphicSphere X := by
   obtain ⟨s, _, _, _, rfl, hc⟩ := h
   exact fun hs => not_degreeTwoEndpoint_of_diffeomorphicSphere hs hc.endpoint
@@ -201,4 +217,4 @@ end Yamabe.CountTransfer
 
 end
 
-end OAI
+end ExoticFourSphere

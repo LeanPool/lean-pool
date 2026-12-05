@@ -10,9 +10,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChangeOfVariables.Subst
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.LocalParametrization
 import Mathlib.MeasureTheory.Function.Jacobian
 
-namespace OAI
-
 /-! Transporting change of variables from Euclidean domains. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -25,7 +25,8 @@ namespace Yamabe.Manifolds
 lemma ChangeOfVariables.euclidean {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     (μ : Measure E) [μ.IsAddHaarMeasure] {s t : Set E} {f : E → E}
-    (hs : UniqueDiffOnLeaves s) (hf : SmoothOn 1 f s) (ht : t ⊆ s) (hm : MeasurableSet t) (hi : InjOn f t) :
+    (hs : UniqueDiffOnLeaves s) (hf : SmoothOn 1 f s) (ht : t ⊆ s) (hm : MeasurableSet t) (hi
+      : InjOn f t) :
     ChangeOfVariables μ μ f t (fun x => |(diffWithin f s x).det|) := by
   simp only [diffWithin_selfModel]
   have hc := hf.contDiffOn.continuousOn_fderivWithin hs.uniqueDiffOn (by simp)
@@ -65,7 +66,8 @@ omit [FiniteDimensional ℝ E] [T2Space X] [SecondCountableTopology X] [LocallyC
 /-- ChangeOfVariables local on the target. -/
 private lemma ChartParametrization.cov (hp : ChartParametrization p c q) (hd : d.EquivariantOn univ)
     (hc : ChangeOfVariables vol μ p c (d.jacobian p c))
-    (hs : UniqueDiffOnLeaves s) (hf : SmoothOn 1 f s) (ht : t ⊆ s) (hm : MeasurableSet t) (hi : InjOn f t) :
+    (hs : UniqueDiffOnLeaves s) (hf : SmoothOn 1 f s) (ht : t ⊆ s) (hm : MeasurableSet t) (hi
+      : InjOn f t) :
     ChangeOfVariables vol μ f (f ⁻¹' (p '' c) ∩ t) (d.jacobian f s) := by
   let u := p '' c
   let a := f ⁻¹' u ∩ s
@@ -95,15 +97,18 @@ private lemma ChartParametrization.cov (hp : ChartParametrization p c q) (hd : d
 
 structure Reference (d : Density X n ℝ) : Prop extends RegularPositiveOn d univ where
   dim : Module.finrank ℝ E = n
-  continuous_jacobian : ∀ {f s}, UniqueDiffOnLeaves s → SmoothOn 1 f s → ContinuousOn (d.jacobian f s) s
+  continuous_jacobian : ∀ {f s}, UniqueDiffOnLeaves s → SmoothOn 1 f s →
+    ContinuousOn (d.jacobian f s) s
 
 variable (h : Reference d)
 include h
 
 omit [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] in
 lemma Reference.cov_of_plaque
-    (hl : ∀ x : X, ∃ p c q, ChartParametrization p c q ∧ x ∈ p '' c ∧ ChangeOfVariables vol μ p c (d.jacobian p c))
-    (hs : UniqueDiffOnLeaves s) (hf : SmoothOn 1 f s) (ht : t ⊆ s) (hm : MeasurableSet t) (hi : InjOn f t) :
+    (hl : ∀ x : X, ∃ p c q, ChartParametrization p c q ∧ x ∈ p '' c ∧
+      ChangeOfVariables vol μ p c (d.jacobian p c))
+    (hs : UniqueDiffOnLeaves s) (hf : SmoothOn 1 f s) (ht : t ⊆ s) (hm : MeasurableSet t) (hi
+      : InjOn f t) :
     ChangeOfVariables vol μ f t (d.jacobian f s) := by
   have hc := hf.continuousOn.mono ht
   refine ChangeOfVariables.glue hm (hc.measurableEmbedding hm hi)
@@ -116,12 +121,14 @@ lemma Reference.cov_of_plaque
 
 omit h [FiniteDimensional ℝ E] [RegularModel X 1] [T2Space X] [SecondCountableTopology X]
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
-lemma IsReferenceMeasure.cov_plaque (hv : d.IsReferenceMeasure μ) (hp : ChartParametrization p c q) :
+lemma IsReferenceMeasure.cov_plaque (hv : d.IsReferenceMeasure μ) (hp
+  : ChartParametrization p c q) :
     ChangeOfVariables vol μ p c (d.jacobian p c) :=
   hv _ _ hp.measurableSet hp.uniqueDiffOnLeaves hp.smoothOn hp.injOn
 
 lemma Reference.cov_subset (hv : d.IsReferenceMeasure μ)
-    (hs : UniqueDiffOnLeaves s) (hf : SmoothOn 1 f s) (ht : t ⊆ s) (hm : MeasurableSet t) (hi : InjOn f t) :
+    (hs : UniqueDiffOnLeaves s) (hf : SmoothOn 1 f s) (ht : t ⊆ s) (hm : MeasurableSet t) (hi
+      : InjOn f t) :
     ChangeOfVariables vol μ f t (d.jacobian f s) := by
   refine h.cov_of_plaque (fun x => ?_) hs hf ht hm hi
   obtain ⟨p, c, q, hp, hx⟩ := exists_plaque h.dim x
@@ -178,7 +185,8 @@ lemma Density.Reference.locallyFinite {d : Density X n ℝ} {μ : Measure X}
   refine ⟨K, mem_interior_iff_mem_nhds.mp hn, ?_⟩
   rw [←(hp.leftInvOn_image.mono hs).image_image,
     ((hv.cov_plaque hp).mono hs' hqK.measurableSet).image_finite_iff]
-  exact ((h.continuous_jacobian hp.uniqueDiffOnLeaves hp.smoothOn).mono hs').integrableOn_compact hqK
+  exact ((h.continuous_jacobian hp.uniqueDiffOnLeaves hp.smoothOn).mono
+    hs').integrableOn_compact hqK
 
 end Yamabe.Manifolds
 
@@ -186,4 +194,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

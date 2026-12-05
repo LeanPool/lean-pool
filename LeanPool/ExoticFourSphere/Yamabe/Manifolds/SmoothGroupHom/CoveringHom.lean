@@ -8,11 +8,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Winding.PathLift
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuotientCharts
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.SmoothGroups
 
-namespace OAI
-
 /-!
 Covering homomorphisms of smooth groups.
 -/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Manifolds.SmoothGroupHom
@@ -42,7 +42,8 @@ theorem smoothCover : SmoothCover p := by
   refine ⟨p.smooth, hp.surj, fun a => ?_⟩
   obtain ⟨g, hg, l, r⟩ := hp.loc
   refine ⟨fun b => a * g ((p a)⁻¹ * b),
-    smoothAt_const.gmul (hg.comp_of_eq (smoothAt_const.gmul smoothAt_id) (inv_mul_cancel _)), ?_, ?_⟩
+    smoothAt_const.gmul (hg.comp_of_eq (smoothAt_const.gmul smoothAt_id) (inv_mul_cancel _)),
+      ?_, ?_⟩
   · have t : Tendsto (fun x => a⁻¹ * x) (𝓝 a) (𝓝 1) := by
       rw [← inv_mul_cancel a]; exact continuousAt_const.mul continuousAt_id
     filter_upwards [t.eventually l] with x hx
@@ -102,7 +103,8 @@ theorem exists_lift_on [SimplyConnectedSpace s] [LocallyPathConnectedSpace s]
     (hg : SmoothOn n g s) :
     ∃ f : X → G, SmoothOn n f s ∧ ∀ x, p (f x) = g x := by
   classical
-  obtain ⟨k, ck, w⟩ := hp.cover.exists_lift (continuousOn_iff_continuous_domRestrict.mp hg.continuousOn)
+  obtain ⟨k, ck, w⟩ := hp.cover.exists_lift (continuousOn_iff_continuous_domRestrict.mp
+    hg.continuousOn)
   choose σ hσ using hp.surj
   let f (x) := if h : x ∈ s then k ⟨x,h⟩ else σ (g x)
   have eq : p ∘ f = g := by
@@ -120,4 +122,4 @@ end Yamabe.Manifolds.SmoothGroupHom
 
 end
 
-end OAI
+end ExoticFourSphere

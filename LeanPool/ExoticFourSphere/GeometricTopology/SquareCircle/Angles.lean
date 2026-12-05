@@ -7,16 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.GeometricTopology.PeriodicCurve.Parametrization
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 Piecewise linear angular coordinates around the boundary of the square.
 -/
 
+namespace ExoticFourSphere
+
+@[expose] public section
+
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace GeometricTopology
 
@@ -35,12 +34,14 @@ def edgeDifference (t : ℝ) (k : ℝ) := edgeParameter k t - edgeParameter (k+2
 def squareCoordinates (t : ℝ) : Plane := (-1+2*edgeDifference t 0,-1+2*edgeDifference t 1)
 
 @[fun_prop] lemma c_clamp : Continuous clamp := by unfold clamp; fun_prop
-@[fun_prop] lemma continuous_edgeParameter : Continuous (uncurry edgeParameter) := by unfold uncurry edgeParameter; fun_prop
+@[fun_prop] lemma continuous_edgeParameter : Continuous (uncurry edgeParameter)
+  := by unfold uncurry edgeParameter; fun_prop
 lemma monotone_edgeParameter (k : ℝ) : Monotone
     (edgeParameter k) := by intro _ _ h; unfold edgeParameter clamp; gcongr
 
 variable {r s t : ℝ}
-@[simp] lemma clamp_left (h : t ≤ 0) : clamp t = 0 := by rw [clamp, max_eq_left h, min_eq_right zero_le_one]
+@[simp] lemma clamp_left (h : t ≤ 0) : clamp t = 0 := by rw [clamp, max_eq_left h,
+  min_eq_right zero_le_one]
 lemma clamp_zero : clamp 0 = 0 := clamp_left le_rfl
 lemma clamp_right (h : 1 ≤ t) : clamp t = 1 := by rw[clamp, min_eq_left (le_max_of_le_right h)]
 lemma clamp_of_mem (h : t ∈ J) : clamp t = t := by rw[clamp, max_eq_right h.1, min_eq_right h.2]
@@ -49,25 +50,30 @@ lemma clamp_mem (t : ℝ) : clamp t ∈ J := ⟨le_min zero_le_one (le_max_left 
 lemma edgeParameter_of_mem {k : ℝ} (h : k ≤ 4*t) (m : 4*t ≤ k+1) : edgeParameter k t = 4*t-k :=
     clamp_of_mem ⟨by linarith, by linarith⟩
 lemma edgeParameter_of_le {k : ℝ} (h : 4*t ≤ k) : edgeParameter k t = 0 := clamp_left (by linarith)
-lemma edgeParameter_of_ge {k : ℝ} (h : k+1 ≤ 4*t) : edgeParameter k t = 1 := clamp_right (by linarith)
+lemma edgeParameter_of_ge {k : ℝ} (h : k+1 ≤ 4*t) : edgeParameter k t = 1 :=
+  clamp_right (by linarith)
 lemma squareCoordinates_bottom (l : 0 ≤ 4*t) (h : 4*t ≤ 1) : squareCoordinates t = (8*t-1,-1) := by
  unfold squareCoordinates edgeDifference
- rw[edgeParameter_of_mem l (by linarith), edgeParameter_of_le (by linarith), edgeParameter_of_le (by linarith), edgeParameter_of_le (by linarith)]
+ rw[edgeParameter_of_mem l (by linarith), edgeParameter_of_le (by linarith),
+   edgeParameter_of_le (by linarith), edgeParameter_of_le (by linarith)]
  congr 1 <;> ring
 
 lemma squareCoordinates_right (l : 1 ≤ 4*t) (h : 4*t ≤ 2) : squareCoordinates t = (1, 8*t-3) := by
  unfold squareCoordinates edgeDifference
- rw[edgeParameter_of_ge (by linarith), edgeParameter_of_le (by linarith), edgeParameter_of_mem (by linarith) (by linarith), edgeParameter_of_le (by linarith)]
+ rw[edgeParameter_of_ge (by linarith), edgeParameter_of_le (by linarith),
+   edgeParameter_of_mem (by linarith) (by linarith), edgeParameter_of_le (by linarith)]
  congr 1 <;> ring
 
 lemma squareCoordinates_top (l : 2 ≤ 4*t) (h : 4*t ≤ 3) : squareCoordinates t = (5-8*t, 1) := by
  unfold squareCoordinates edgeDifference
- rw[edgeParameter_of_ge (by linarith), edgeParameter_of_mem (by linarith) (by linarith), edgeParameter_of_ge (by linarith), edgeParameter_of_le (by linarith)]
+ rw[edgeParameter_of_ge (by linarith), edgeParameter_of_mem (by linarith) (by linarith),
+   edgeParameter_of_ge (by linarith), edgeParameter_of_le (by linarith)]
  congr 1 <;> ring
 
 lemma squareCoordinates_left (l : 3 ≤ 4*t) (h : 4*t ≤ 4) : squareCoordinates t = (-1, 7-8*t) := by
  unfold squareCoordinates edgeDifference
- rw[edgeParameter_of_ge (by linarith), edgeParameter_of_ge (by linarith), edgeParameter_of_ge (by linarith), edgeParameter_of_mem (by linarith) (by linarith)]
+ rw[edgeParameter_of_ge (by linarith), edgeParameter_of_ge (by linarith),
+   edgeParameter_of_ge (by linarith), edgeParameter_of_mem (by linarith) (by linarith)]
  congr 1 <;> ring
 
 lemma parameter_cases (t) (h : t ∈ J) : (0 ≤ 4*t ∧ 4*t ≤ 1) ∨ (1 ≤ 4*t ∧ 4*t ≤ 2) ∨
@@ -81,11 +87,13 @@ lemma squareCoordinates_cases (t) (h : t ∈ J) :
   (3 ≤ 4*t ∧ 4*t ≤ 4 ∧ squareCoordinates t = (-1, 7-8*t)) :=
  (parameter_cases t h).imp (fun ⟨a, b⟩ => ⟨a, b, squareCoordinates_bottom a b⟩)
    fun d => d.imp (fun ⟨a, b⟩ => ⟨a, b, squareCoordinates_right a b⟩)
-    fun m => m.imp (fun ⟨a, b⟩ => ⟨a, b, squareCoordinates_top a b⟩) fun ⟨a, b⟩ => ⟨a, b, squareCoordinates_left a b⟩
+    fun m => m.imp (fun ⟨a, b⟩ => ⟨a, b, squareCoordinates_top a b⟩) fun ⟨a, b⟩ => ⟨a, b,
+      squareCoordinates_left a b⟩
 
 lemma norm_eq_one_iff (u w : ℝ) : ‖((u, w) : Plane)‖= 1 ↔
     ((u = -1 ∨ u = 1) ∧ w ∈ Icc (-1) 1) ∨ ((w = -1 ∨ w = 1) ∧ u ∈ Icc (-1) 1) := by
- simp only[Prod.norm_def, Real.norm_eq_abs, mem_Icc, max_eq_iff, abs_eq (zero_le_one : (0 : ℝ) ≤ 1), abs_le]
+ simp only[Prod.norm_def, Real.norm_eq_abs, mem_Icc, max_eq_iff, abs_eq (zero_le_one : (0 : ℝ)
+   ≤ 1), abs_le]
  grind
 lemma norm_squareCoordinates (h : t ∈ J) :‖squareCoordinates t‖= 1 := by
  rcases squareCoordinates_cases t h with ⟨a, b, c⟩ | ⟨a, b, c⟩ | ⟨a, b, c⟩ | ⟨a, b, c⟩
@@ -106,7 +114,8 @@ lemma squarePath_bottom {x : ℝ} (h : x ∈ Icc (-1) 1) :
  unfold bottomParameter
  rcases h with ⟨u, v⟩
  refine ⟨⟨by linarith, by linarith⟩,?_⟩
- rw[squarePath_apply ⟨by linarith, by linarith⟩, squareCoordinates_bottom (by linarith) (by linarith)]
+ rw[squarePath_apply ⟨by linarith, by linarith⟩, squareCoordinates_bottom (by linarith) (by
+   linarith)]
  congr 1; ring
 
 def rightParameter (x : ℝ) := (3+x)/8
@@ -115,7 +124,8 @@ lemma squarePath_right {x : ℝ} (h : x ∈ Icc (-1) 1) :
  unfold rightParameter
  rcases h with ⟨u, v⟩
  refine ⟨⟨by linarith, by linarith⟩,?_⟩
- rw[squarePath_apply ⟨by linarith, by linarith⟩, squareCoordinates_right (by linarith) (by linarith)]
+ rw[squarePath_apply ⟨by linarith, by linarith⟩, squareCoordinates_right (by linarith) (by
+   linarith)]
  congr 1; ring
 
 def topParameter (x : ℝ) := (5-x)/8
@@ -152,33 +162,39 @@ theorem periodicCurve_squarePath : PeriodicCurve squarePath := by
  exact ⟨_, (squarePath_top h).1, injective_circlePoint (squarePath_top h).2⟩
 
 open DifferentialTopology
-/-- Identify K=SquareBoundary with DifferentialTopology.unitCircle using σ(s) ↦ beat (1/8+s) to put midpoint of I on beat zero. Distinct use from TorusEmbedding.circleEquiv. -/
+/-- Identify K=SquareBoundary with DifferentialTopology.unitCircle using σ(s) ↦ beat (1/8+s) to
+put midpoint of I on beat zero. Distinct use from TorusEmbedding.circleEquiv. -/
 def boundaryEquivCircle : SquareBoundary ≃ₜ DifferentialTopology.unitCircle:=
-    periodicCurve_squarePath.homeomorphOfParametrizations (increasingLift_add (1/8)).periodicCurve_complexCircle
+    periodicCurve_squarePath.homeomorphOfParametrizations (increasingLift_add
+      (1/8)).periodicCurve_complexCircle
 lemma angleEquiv_step (h : t ∈ J) : boundaryEquivCircle (squarePath t) = circleParam (1/8+t) :=
  periodicCurve_squarePath.homeomorph_apply _ h
 
 lemma boundaryEquivCircle_bottom {z : SquareBoundary} {x : ℝ} (h : x ∈ Icc (-1) 1)
     (e : circlePoint z = (x,-1)) : boundaryEquivCircle z = circleParam (1/4+x/8) := by
- rw [← injective_circlePoint ((squarePath_bottom h).2.trans e.symm), angleEquiv_step (squarePath_bottom h).1]
+ rw [← injective_circlePoint ((squarePath_bottom h).2.trans e.symm),
+   angleEquiv_step (squarePath_bottom h).1]
  unfold bottomParameter
  congr 1; ring
 
 lemma boundaryEquivCircle_right {z : SquareBoundary} {x : ℝ} (h : x ∈ Icc (-1) 1)
     (e : circlePoint z = (1, x)) : boundaryEquivCircle z = circleParam (1/2+x/8) := by
- rw [← injective_circlePoint ((squarePath_right h).2.trans e.symm), angleEquiv_step (squarePath_right h).1]
+ rw [← injective_circlePoint ((squarePath_right h).2.trans e.symm),
+   angleEquiv_step (squarePath_right h).1]
  unfold rightParameter
  congr 1; ring
 
 lemma boundaryEquivCircle_top {z : SquareBoundary} {x : ℝ} (h : x ∈ Icc (-1) 1)
     (e : circlePoint z = (x, 1)) : boundaryEquivCircle z = circleParam (3/4-x/8) := by
- rw [← injective_circlePoint ((squarePath_top h).2.trans e.symm), angleEquiv_step (squarePath_top h).1]
+ rw [← injective_circlePoint ((squarePath_top h).2.trans e.symm),
+   angleEquiv_step (squarePath_top h).1]
  unfold topParameter
  congr 1; ring
 
 lemma boundaryEquivCircle_left {z : SquareBoundary} {x : ℝ} (h : x ∈ Icc (-1) 1)
     (e : circlePoint z = (-1, x)) : boundaryEquivCircle z = circleParam (-x/8) := by
- rw [← injective_circlePoint ((squarePath_left h).2.trans e.symm), angleEquiv_step (squarePath_left h).1]
+ rw [← injective_circlePoint ((squarePath_left h).2.trans e.symm),
+   angleEquiv_step (squarePath_left h).1]
  unfold leftParameter
  refine DifferentialTopology.circleParam_eq.mpr ⟨1,?_⟩; rw[Int.cast_one]; ring
 
@@ -194,7 +210,8 @@ lemma angleLift_endpoints (p) : angleLift p 0 = angleLift p 1 := by
 def reparametrize (p : unitInterval) : SquareBoundary → SquareBoundary :=
     periodicCurve_squarePath.push (angleLift p)
 @[fun_prop] lemma reparametrize_ct : Continuous (uncurry reparametrize) :=
- periodicCurve_squarePath.push_family angleLift_endpoints (by unfold uncurry angleLift edgeParameter; fun_prop)
+ periodicCurve_squarePath.push_family angleLift_endpoints (by unfold uncurry angleLift
+   edgeParameter; fun_prop)
 lemma reparametrize_step (p) (i : t ∈ J) : reparametrize p (squarePath t) = squarePath
     (p.val*t+(1-p.val)*edgeParameter 3 t) :=
  periodicCurve_squarePath.push_apply _ (angleLift_endpoints p) i
@@ -208,7 +225,8 @@ lemma reparametrize_left {x : SquareBoundary} (h : reparametrize 0 x ≠ squareP
  rw [reparametrize_step 0 i] at h
  simp at h
  have l : 3<4*t := lt_of_not_ge fun u => h (by rw [edgeParameter_of_le u])
- have k : 4*t<4 := lt_of_not_ge fun u => h (by rw [edgeParameter_of_ge (show 3+1 ≤ 4*t by linarith)]; exact periodicCurve_squarePath.endpoints_eq.symm)
+ have k : 4*t<4 := lt_of_not_ge fun u => h (by rw [edgeParameter_of_ge (show 3+1
+   ≤ 4*t by linarith)]; exact periodicCurve_squarePath.endpoints_eq.symm)
  rw [squarePath_apply i, squareCoordinates_left l.le k.le]
  exact ⟨rfl, abs_lt.mpr (by dsimp; constructor<;>linarith)⟩
 
@@ -220,4 +238,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

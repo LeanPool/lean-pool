@@ -13,13 +13,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.DualSheets
 
 /-! Use framed Whitney neighborhoods and tower disk fillings to cancel paired intersections. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles.WhitneyDisk
 
@@ -35,21 +34,29 @@ variable {I N : Type} [Finite I] [DecidableEq I] [Finite N]
 omit [CompactSpace M] [Finite N] in
 lemma exists_sheetPair (a : AlgebraicallyDual l p D)
     (w :∃ f : M → euclidean 4, DiffeoOn f (openExterior l))
-    (v : FillsExteriorLoops l p) :∃ q, SheetPair (coreImages l) (coreImages p) (distinguishedPoints l x) q := by
+    (v : FillsExteriorLoops l p) :∃ q, SheetPair (coreImages l) (coreImages p)
+      (distinguishedPoints l x) q := by
 
  obtain ⟨h, t⟩ := w
  let r: euclidean 4≃L[ℝ] complexTwoSpace:=(LinearEquiv.ofFinrankEq _ _
-      (by simp[complexTwoSpace, finrank_prod, Complex.finrank_real_complex])).toContinuousLinearEquiv
+      (by simp[complexTwoSpace, finrank_prod,
+        Complex.finrank_real_complex])).toContinuousLinearEquiv
  let q := r ∘ h
  have d : DiffeoOn q (openExterior l) :=
      t.join
-       (⟨fun z _ => LocalDiffeoAt.of_iso (by fun_prop) (by rw[differential_iso]; exact iso_iso _), r.injective.injOn⟩ :
+       (⟨fun z _ => LocalDiffeoAt.of_iso (by fun_prop) (by rw[differential_iso]; exact iso_iso
+         _), r.injective.injOn⟩ :
         DiffeoOn ⇑r univ) (mapsTo_univ ..)
- refine ⟨_, a.leftAdmissible.isCompact_coreImages.isClosed, a.rightAdmissible.isCompact_coreImages.isClosed, distinguishedIntersections_subset, d, inessential_iff_fill.mpr ?_⟩
- obtain ⟨e, l', m⟩ := (d.mono (show CommonExterior l p ⊆ _ from inter_subset_left)).homeoOn.exists_partialHomeomorph
+ refine ⟨_, a.leftAdmissible.isCompact_coreImages.isClosed,
+   a.rightAdmissible.isCompact_coreImages.isClosed, distinguishedIntersections_subset, d,
+   inessential_iff_fill.mpr ?_⟩
+ obtain ⟨e, l', m⟩ := (d.mono (show CommonExterior l p ⊆ _ from
+   inter_subset_left)).homeoOn.exists_partialHomeomorph
     (a.leftAdmissible.isOpen_openExterior.inter a.rightAdmissible.isOpen_openExterior)
- have n : e.target = exteriorImage (coreImages l) (coreImages p) q := by rw [←e.image_source_eq_target, l', m]; rfl
- exact SphereExtensionProperty.of_homeomorph v (((Homeomorph.setCongr l'.symm).trans e.toHomeomorphSourceTarget).trans
+ have n : e.target = exteriorImage (coreImages l) (coreImages p) q
+   := by rw [←e.image_source_eq_target, l', m]; rfl
+ exact SphereExtensionProperty.of_homeomorph v (((Homeomorph.setCongr l'.symm).trans
+   e.toHomeomorphSourceTarget).trans
      (Homeomorph.setCongr n))
 
 omit [Nonempty M] [Finite N] [CompactSpace M] [Finite I] in
@@ -57,11 +64,13 @@ lemma cancelingPair (a : AlgebraicallyDual l p D) (k : IntersectionPairing l p D
    {e:M≃ₜM}(c:SeparatesSheets (coreImages l) (coreImages p) (distinguishedPoints l x) e):
     GeometricCancellation (p := 2) (q := 2) l p e (x ∘ Sum.inl) (y ∘ Sum.inl) := by
 
- have j (i : I) : coreSphere l i (x (.inl i)) = coreSphere p i (y (.inl i)) := k.intersection_eq (.inl i)
+ have j (i : I) : coreSphere l i (x (.inl i)) = coreSphere p i (y (.inl i)) :=
+   k.intersection_eq (.inl i)
  have h(i:I) : ⇑e=ᶠ[𝓝 (coreSphere l i (x (.inl i)))] id:= c.1.filter_mono (nhds_le_nhdsSet ⟨i,rfl⟩)
  refine ⟨fun i => a.transverse _ _ _ _ (j _), h,?_⟩
  intro i r u v m
- obtain ⟨n, q⟩ := c.2 (show coreSphere l i u ∈ _ from ⟨mem_coreImages .., ⟨_, mem_coreImages p r v, m.symm⟩⟩)
+ obtain ⟨n, q⟩ := c.2 (show coreSphere l i u ∈ _ from ⟨mem_coreImages .., ⟨_,
+   mem_coreImages p r v, m.symm⟩⟩)
  change coreSphere l n (x (.inl n)) = _ at q
  obtain rfl := a.leftAdmissible.coreIndex_eq q
  have d : coreSphere p r v = coreSphere p n (y (.inl n)) := by
@@ -80,7 +89,8 @@ theorem exists_whitney_neighborhoods (a : AlgebraicallyDual l p D)
     ∃ (N : Type) (_ : Finite N) (f g : N → I) (x y : intersectionIndex I N → twoSphere),
       IntersectionPairing l p D f g x y ∧
       ∃ (q : M → complexTwoSpace) (H : N → complexTwoSpace → M) (r : ℝ) (U : Set complexTwoSpace)
-       (h : FramedNeighborhood (coreImages l) (coreImages p) (distinguishedPoints l x) q H r U), AmbientTowerDomain h.boundaryCollar := by
+       (h : FramedNeighborhood (coreImages l) (coreImages p) (distinguishedPoints l x) q H r U),
+         AmbientTowerDomain h.boundaryCollar := by
  obtain ⟨N, _, f, g, x, y, k⟩ := a.exists_intersectionPairing
  obtain ⟨_, j⟩ := exists_whitneyNeighborhood a k b
  obtain ⟨_, t⟩ := exists_sheetPair (x := x) a w v
@@ -99,4 +109,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

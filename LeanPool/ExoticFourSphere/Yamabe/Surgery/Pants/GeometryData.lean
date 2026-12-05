@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.SurfaceModel
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Forms
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Metric
 
-namespace OAI
-
 /-!
 # Geometry of the pair of pants: definitions
 
@@ -19,6 +17,8 @@ it has no small collars: in cuff coordinates it has a fixed waist size `Klein.C`
 The metric volume form `area` (positive on the front side regarded in the Klein model)
 is used as a fixed symplectic form throughout calibration.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -55,4 +55,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

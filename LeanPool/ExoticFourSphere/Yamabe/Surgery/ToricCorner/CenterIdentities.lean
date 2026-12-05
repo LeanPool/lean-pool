@@ -11,8 +11,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.BoundsLemmas
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.ShearIdentities
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.ShearScale
 
-namespace OAI
-
 /-!
 # The corner centers
 
@@ -24,6 +22,8 @@ bounded junction we use convexity and compactness. Finally, passing between
 length units is just linear change of coordinates and preserves `P`, `Q`,
 weight, etc.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 open scoped ContDiff Matrix
@@ -88,7 +88,8 @@ private lemma rim_geometry (r : Seam) (hq : rise r p ≠ 0) :
     let q := rise r p
     let m := rate r p
     let u := 1 / q ^ 2
-    MetricCoefficients.pack !![ExceptionalProfile.U (width r) (p 0) - 1 * (accel r p / q) + m^2*u, m*u; m*u, u]
+    MetricCoefficients.pack !![ExceptionalProfile.U (width r) (p 0) - 1 * (accel r p / q)
+      + m^2*u, m*u; m*u, u]
       (ExceptionalProfile.V (width r) (p 0) + Real.log q - 1 * ((p 0*m + p 1 - q)/q))
   have hj := rim_jet r hq
   unfold geometry MetricCoefficients.pack
@@ -319,4 +320,4 @@ end Yamabe.Surgery.ToricCorner
 
 end
 
-end OAI
+end ExoticFourSphere

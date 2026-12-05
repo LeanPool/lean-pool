@@ -8,7 +8,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FilterLimit.Space
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.LocalFrames
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Local
 
-namespace OAI
+/-!
+# Bundle: Filter Families
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -20,10 +24,13 @@ variable {I : Type} {l : Filter I} {X Y : Type} [TopologicalSpace X]
 variable {s : Set X} {x : X} {z z' : I → X → Y} {z₀ z₀' : X → Y}
 
 theorem extend_congrWithin (h : ∀ᶠ i in l, EqOn (z' i) (z i) s) (h₀ : EqOn z₀' z₀ s) (x : X) :
-    FilterLimit.extend₂ z' z₀' =ᶠ[𝓝[Prod.snd ⁻¹' s] ((.limitPoint : FilterLimit l), x)] FilterLimit.extend₂ z z₀ := by
-  have hw : ∀ᶠ p in 𝓝 (.limitPoint : FilterLimit l), EqOn (FilterLimit.extend z' z₀' p) (FilterLimit.extend z z₀ p) s :=
+    FilterLimit.extend₂ z' z₀' =ᶠ[𝓝[Prod.snd ⁻¹' s] ((.limitPoint : FilterLimit l),
+      x)] FilterLimit.extend₂ z z₀ := by
+  have hw : ∀ᶠ p in 𝓝 (.limitPoint : FilterLimit l), EqOn (FilterLimit.extend z' z₀' p)
+    (FilterLimit.extend z z₀ p) s :=
     FilterLimit.eventually_limitPoint.mpr ⟨h₀, h⟩
-  filter_upwards [(continuous_fst.tendsto ((.limitPoint : FilterLimit l), x)).mono_left nhdsWithin_le_nhds |>.eventually hw,
+  filter_upwards [(continuous_fst.tendsto ((.limitPoint : FilterLimit l),
+    x)).mono_left nhdsWithin_le_nhds |>.eventually hw,
     self_mem_nhdsWithin] with p hp hpm
   exact hp hpm
 
@@ -60,7 +67,8 @@ theorem smoothBundleMapWithin_tendsto [Space X] {G : Type} [Group G] [Topologica
     Tendsto (fun i => f i x) l (𝓝 (f₀ x)) := by
   have ht : Tendsto (fun i => (.at i, x)) l
       (𝓝[Prod.snd ⁻¹' s] ((.limitPoint : FilterLimit l), x)) :=
-    tendsto_nhdsWithin_iff.mpr ⟨FilterLimit.tendsto_at.prodMk_nhds tendsto_const_nhds, .of_forall fun _ => hx⟩
+    tendsto_nhdsWithin_iff.mpr ⟨FilterLimit.tendsto_at.prodMk_nhds tendsto_const_nhds,
+      .of_forall fun _ => hx⟩
   have hv : Tendsto (fun i => (C.frame x x)⁻¹ * f i x * B.frame x x) l
       (𝓝 ((C.frame x x)⁻¹ * f₀ x * B.frame x x)) :=
     without_expected_type (SmoothWithin.continuousWithinAt h).tendsto.comp ht
@@ -71,4 +79,4 @@ end Yamabe.Manifolds.Bundle.ConfigConvergence
 
 end
 
-end OAI
+end ExoticFourSphere

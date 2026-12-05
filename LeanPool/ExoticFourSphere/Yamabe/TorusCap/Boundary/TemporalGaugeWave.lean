@@ -12,8 +12,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import Mathlib.Topology.Order.Compact
 
-namespace OAI
-
 /-!
 # Regularity and bounds for wave amplitudes
 
@@ -23,7 +21,8 @@ continuously on C⁵ families (and would even on C⁴ families).
 The cylinder applications below will use the wave after temporal gauge.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 open scoped Yamabe.NormedInstances
 
 noncomputable section
@@ -56,12 +55,15 @@ private theorem smoothOn_covIter {θ : P → TorusAngles} {v : P → Tor3 → Ta
   | succ k ih =>
     rw [Nat.cast_succ, add_comm (k : ℕ∞) 1, ← add_assoc] at hθ hv
     have h := ih hθ hv
-    have ht : SmoothOn n (fun p : P × Tor3 => (flatReference (θ p.1)).connection i) (s ×ˢ univ) := by
+    have ht : SmoothOn n (fun p : P × Tor3 => (flatReference (θ p.1)).connection i) (s ×ˢ univ)
+      := by
       have h' : SmoothOn n θ s := hθ.of_le (le_self_add.trans le_self_add)
       simp_rw [← TangentialFiber.connectionComponent_apply]
-      exact ((h'.comp smoothOn_id.fst (fun _ hp => hp.1)).clm flatReference).clm (TangentialFiber.connectionComponent i)
+      exact ((h'.comp smoothOn_id.fst (fun _ hp => hp.1)).clm flatReference).clm
+        (TangentialFiber.connectionComponent i)
     simp_rw [covIter_succ]
-    exact (smoothOn_sliceDerivative h i).add ((ht.clm TangentialFiber.adjoint).clm_apply (h.of_le le_self_add))
+    exact (smoothOn_sliceDerivative h i).add ((ht.clm TangentialFiber.adjoint).clm_apply
+      (h.of_le le_self_add))
 
 private theorem smoothOn_test {θ : P → TorusAngles} {z : P → Configuration Cyl}
     (hθ : Smooth 5 θ)
@@ -97,13 +99,15 @@ private theorem smoothOn_sample {z : Configuration Cyl} (hz : SmoothOn 5 z (slab
     SmoothOn 1 (fun x : Cyl => covIter θ i k (wave θ z x.1) x.2) (slab side) := by
   have h := smoothOn_test (θ := fun _ : ℝ => θ) (z := fun _ => z) smooth_const
     (hz.comp smoothOn_id.snd (fun _ hp => hp.2)) i hk
-  exact h.comp (f := fun x => (0,x)) (smoothOn_const.prodMk smoothOn_id) (fun _ hx => ⟨mem_univ _,hx⟩)
+  exact h.comp (f := fun x => (0,x)) (smoothOn_const.prodMk smoothOn_id) (fun _ hx =>
+    ⟨mem_univ _,hx⟩)
 
 public theorem smooth_covIter_wave {z : Configuration Cyl} (hz : SmoothOn 5 z (slab side))
     (θ : TorusAngles) (i : Fin 3) {k : ℕ} (hk : k ≤ 4)
     {s : ℝ} (hs : s ∈ times side) :
     Smooth 1 (covIter θ i k (wave θ z s)) :=
-  smoothOn_univ.mp ((smoothOn_sample hz θ i hk).comp (smoothOn_const.prodMk smoothOn_id) (fun _ hy => ⟨hs, hy⟩))
+  smoothOn_univ.mp ((smoothOn_sample hz θ i hk).comp (smoothOn_const.prodMk smoothOn_id) (fun _
+    hy => ⟨hs, hy⟩))
 
 /-! ## Amplitude -/
 
@@ -169,4 +173,4 @@ end Yamabe.TorusCap.Boundary.TemporalGauge.Construction
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,12 +9,11 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.Pushout
 
 /-! Construction of a compact Hausdorff pushout for two embeddings. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -49,7 +48,8 @@ lemma make_gluedEmbeddings (a : ContinuousInjection k) (b : ContinuousInjection 
       separation_of_compatible_functions a b fun f g w => congrFun e (⟨(f, g), w⟩ : D)⟩
   have q : ContinuousInjection j :=
     ⟨continuous_pi fun t => t.val.2.continuous, fun _ _ e =>
-      separation_of_compatible_functions b a fun f g w => congrFun e (⟨(g, f), fun z => (w z).symm⟩ : D)⟩
+      separation_of_compatible_functions b a fun f g w => congrFun e (⟨(g, f), fun z =>
+        (w z).symm⟩ : D)⟩
   have c (z) : i (k z) = j (l z) := funext fun t => t.property z
   refine ⟨W, inferInstance, inferInstance, i, j, p, q, fun x y => ⟨?_,?_⟩⟩
   · intro e
@@ -70,7 +70,8 @@ lemma exists_compactPushout (a : ContinuousInjection k) (b : ContinuousInjection
   obtain ⟨Z, t, h, i, j, w⟩ := make_gluedEmbeddings a b
   let K := range i ∪ range j
   have : CompactSpace K := isCompact_iff_compactSpace.mp
-    ((isCompact_range w.leftInjection.continuous).union (isCompact_range w.rightInjection.continuous))
+    ((isCompact_range w.leftInjection.continuous).union (isCompact_range
+      w.rightInjection.continuous))
   have p (x) : i x ∈ K := .inl ⟨x, rfl⟩
   have q (y) : j y ∈ K := .inr ⟨y, rfl⟩
   refine ⟨compactHausdorff K, fun x => (⟨_, p x⟩ : K), fun y => (⟨_, q y⟩ : K),
@@ -103,7 +104,8 @@ lemma CompactPushout.assoc (a : CompactPushout k l i j)
     intro y z
     simp only [comp_apply, e.intersection (j y) z, a.rightInjection.mem]
   obtain ⟨u, f, u1, u2⟩ := c.into d
-  refine ⟨u, ⟨⟨a.leftInjection.join e.leftInjection, f,?_⟩, a.leftInterface, a.rightInterface.join c.leftInjection,?_⟩, u1, u2⟩
+  refine ⟨u, ⟨⟨a.leftInjection.join e.leftInjection, f,?_⟩, a.leftInterface,
+    a.rightInterface.join c.leftInjection,?_⟩, u1, u2⟩
   · intro x m
     constructor
     · rcases c.cover m with ⟨y, rfl⟩|⟨z, rfl⟩
@@ -127,4 +129,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

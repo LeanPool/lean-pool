@@ -12,8 +12,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.LabelLemmas
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.ShearScale
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.ShearStrip
 
-namespace OAI
-
 /-!
 # The seam core
 
@@ -23,6 +21,8 @@ log-weight gradient estimates are the coordinate invariant ones.
 The angular scale estimates, which remember coordinate directions,
 carry across the shear because of the aspect ratio bound.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 open scoped Matrix ContDiff
@@ -75,7 +75,8 @@ private theorem core_eq (hw : ValidPitch w)
   have hax : p 0 * a.amt + p 1 - a.ax p = 0 := by unfold Seam.ax; ring
   simp only [rayField, tail_eq_recipe, recipe, hq, hm, ha, hax, zero_div, mul_zero, sub_zero,
     pullCoord, ExceptionalProfile.ramp, ExceptionalProfile.rampAt, sh_fst, sh_snd]
-  rw [MetricCoefficients.pull, MetricCoefficients.pack_matrix, sh_mul_diag, det_sh, Real.log_one, sub_zero]
+  rw [MetricCoefficients.pull, MetricCoefficients.pack_matrix, sh_mul_diag, det_sh,
+    Real.log_one, sub_zero]
   rfl
 
 private theorem core_germ (hw : ValidPitch w)
@@ -108,14 +109,16 @@ private theorem ramp_reflect (w : ℝ → ℝ) :
     simp only [Matrix.mul_apply, Fin.sum_univ_two]
     fin_cases i <;> fin_cases j <;> simp [dil]
   funext p
-  simp [pullCoord, ExceptionalProfile.ramp, ExceptionalProfile.rampAt, dil_mulVec, ExceptionalProfile.stretchFactor_neg, ExceptionalProfile.U_neg, ExceptionalProfile.V_neg,
+  simp [pullCoord, ExceptionalProfile.ramp, ExceptionalProfile.rampAt, dil_mulVec,
+    ExceptionalProfile.stretchFactor_neg, ExceptionalProfile.U_neg, ExceptionalProfile.V_neg,
     MetricCoefficients.pull, MetricCoefficients.pack_matrix, he, dil_det]
   rfl
 
 public theorem core_cross (hw : ValidPitch w)
     (hx : |p 0| ≤ 2 * ExceptionalProfile.cut * w (a.ax p)) :
     rayField a w r p = pullCoord a.bend.cross (rayField a.rev w r) p := by
-  have hx' : |(a.bend.cross *ᵥ p) 0| ≤ 2 * ExceptionalProfile.cut * w (a.rev.ax (a.bend.cross *ᵥ p)) := by
+  have hx' : |(a.bend.cross *ᵥ p) 0| ≤ 2 * ExceptionalProfile.cut
+    * w (a.rev.ax (a.bend.cross *ᵥ p)) := by
     simpa [ax_cross] using hx
   rw [pullCoord, core_eq hw (Or.inr hx), core_eq hw (Or.inr hx')]
   change _ = pullCoord _ (pullCoord _ _) p
@@ -137,7 +140,8 @@ private theorem sh_balanced {d : MetricCoefficients} {A X Y C : ℝ}
   have hb' := hb.mono (D := 2*C) (by linarith)
   constructor
   · have he : (d.pull (sh A)).matrix 0 0 = d.matrix 0 0 + d.matrix 1 1 * A^2 := by
-      simp only [MetricCoefficients.pull_matrix, Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply, hd, hd']
+      simp only [MetricCoefficients.pull_matrix, Matrix.mul_apply, Fin.sum_univ_two,
+        Matrix.transpose_apply, hd, hd']
       simp [sh]
       ring
     rw [he, add_mul, mul_assoc, two_mul]
@@ -153,7 +157,8 @@ private theorem sh_balanced {d : MetricCoefficients} {A X Y C : ℝ}
       simp [sh]
       ring
     rw [he, two_mul, add_mul]
-    refine add_le_add hb.angularNormY ((mul_le_mul_of_nonneg_left hb.angularNormX (sq_nonneg A)).trans ?_)
+    refine add_le_add hb.angularNormY ((mul_le_mul_of_nonneg_left hb.angularNormX (sq_nonneg
+      A)).trans ?_)
     rw [mul_left_comm]
     exact mul_le_mul_of_nonneg_left hs hc.le
 
@@ -226,9 +231,9 @@ public theorem cusp_of_core {C : ℝ} (h : CoreLaw C) : CuspLaw C := by
 end Yamabe.Surgery.ToricCorner.Shear
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 noncomputable section
 open scoped Matrix ContDiff
@@ -246,14 +251,16 @@ public theorem tail_plain' (a : Seam) (s corr : ℝ) (p : Vec) (h : corr = 0 ∨
 public theorem plain_cusp {a : Seam} {s : ℝ} {p : Vec} (hs : 0 < s)
     (hx : 3 * ExceptionalProfile.cut * s < p 0) :
     a.plain s p =
-      MetricCoefficients.pack !![((p 0)^2)⁻¹, 0; 0, ((p 1)^2)⁻¹] (Real.log (p 0) + Real.log (p 1)) := by
+      MetricCoefficients.pack !![((p 0)^2)⁻¹, 0; 0, ((p 1)^2)⁻¹] (Real.log (p 0)
+        + Real.log (p 1)) := by
   rw [← tail_plain]
   exact Shear.far_tail a hs hx 0
 
 public theorem rayField_cusp {a w r} {p : Vec} (hw : ValidPitch w)
     (hx : 3 * ExceptionalProfile.cut * w (a.ax p) < p 0) :
     rayField a w r p =
-      MetricCoefficients.pack !![((p 0)^2)⁻¹, 0; 0, ((p 1)^2)⁻¹] (Real.log (p 0) + Real.log (p 1)) :=
+      MetricCoefficients.pack !![((p 0)^2)⁻¹, 0; 0, ((p 1)^2)⁻¹] (Real.log (p 0)
+        + Real.log (p 1)) :=
   Shear.far hw hx
 
 public theorem rayField_cross {a w r} {p : Vec} (hw : ValidPitch w)
@@ -320,4 +327,4 @@ end Yamabe.Surgery.ToricCorner
 
 end
 
-end OAI
+end ExoticFourSphere

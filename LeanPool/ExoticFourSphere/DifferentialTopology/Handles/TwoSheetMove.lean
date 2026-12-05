@@ -10,13 +10,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.LoadedInter
 
 /-! A finger move between two distinguished sheets of a system. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -51,7 +50,8 @@ lemma combine_isotopies_of_disjoint [Finite I]
  ∃e:X≃ₜX, IsAmbientIsotopyEnd e (⋃i,w i) ∧ ∀i, EqOn ⇑e ⇑(d i) (w i):=by
  simpa using combine_isotopies_finite_set h k univ finite_univ
 
-variable {U A C R B V P : Set X} {o : I → FingerChart X} {p : I → FingerMove X} {T : Set (timeParameter → X)}
+variable {U A C R B V P : Set X} {o : I → FingerChart X} {p : I → FingerMove X} {T
+  : Set (timeParameter → X)}
 
 /-- The two sheets and their common exterior. Each specified region avoids the opposite sheet. -/
 structure TwoSheetExterior (A C U R B : Set X) : Prop where
@@ -64,7 +64,8 @@ structure TwoSheetExterior (A C U R B : Set X) : Prop where
 def StandardSheets (A C : Set X) (o : FingerChart X) (Z : Set fingerCoordinates) :=
  A ∩ o.image = sheetImage o fixedPanel ∧ C ∩ o.image = sheetImage o Z
 
-omit [SmoothRetract X] [TopologicalSpace X] in lemma localSheet_eq {o : FingerChart X} {Z : Set fingerCoordinates}
+omit [SmoothRetract X] [TopologicalSpace X] in lemma localSheet_eq {o : FingerChart X} {Z
+  : Set fingerCoordinates}
  (i :∀ q ∈ o.domain, o.chart q ∈ A ↔ q ∈ Z) :
  A ∩ o.image = sheetImage o Z := by
  unfold sheetImage FingerChart.image
@@ -118,12 +119,16 @@ lemma SimultaneousFingers.exists_simultaneous_displacement [Finite I]
  (h : SimultaneousFingers o p U V R B P T)
  (a : TwoSheetExterior A C U R B) :
  ∃e:X≃ₜX, IsAmbientIsotopyEnd e (fingerNeighborhoods o) ∧
-     (∀ i, StandardSheets A (e '' C) (o i) (displacedPanel (p i).height)) ∧ ModifiedExterior o p U (A ∪ e '' C)ᶜ := by
- obtain ⟨e, s, t⟩ := combine_isotopies_of_disjoint h.disjoint (fun i => (h.crossings i).ambientIsotopy)
+     (∀ i, StandardSheets A (e '' C) (o i) (displacedPanel (p i).height)) ∧
+       ModifiedExterior o p U (A ∪ e '' C)ᶜ := by
+ obtain ⟨e, s, t⟩ := combine_isotopies_of_disjoint h.disjoint (fun i =>
+   (h.crossings i).ambientIsotopy)
  have y :∀ i, StandardSheets A (e '' C) (o i) (displacedPanel (p i).height) := fun i =>
-   (h.crossings i).panelIncidence_after_move ((h.admissible i).panelIncidence_before_move a) (h.admissible i).toRegularFingerChart (t i)
+   (h.crossings i).panelIncidence_after_move ((h.admissible i).panelIncidence_before_move a)
+     (h.admissible i).toRegularFingerChart (t i)
  refine ⟨e, s, y, ⟨(a.firstClosed.union (e.isClosedMap C a.secondClosed)).isOpen_compl,
-       fun i => (y i).complement_iff_panel_union (h.admissible i).toRegularFingerChart, agreeOutside_of ?_⟩⟩
+       fun i => (y i).complement_iff_panel_union (h.admissible i).toRegularFingerChart,
+         agreeOutside_of ?_⟩⟩
  intro x i
  rw [a.complement, mem_compl_iff, mem_compl_iff, mem_union, mem_union,
        (show image ⇑e = preimage ⇑e.symm from Homeomorph.image_symm e.symm), mem_preimage,
@@ -143,15 +148,18 @@ lemma SimultaneousFingers.transverse_after_displacement {Y Z : Type}
  by_cases y : f u ∈ fingerNeighborhoods o
  · obtain ⟨i, j⟩ := mem_iUnion.mp y
    have z := h.admissible i
-   exact (h.crossings i).transverse_crossing z.toRegularFingerChart s (t.join (a.localDiffeoAt _).toImmersionAt) l d n
+   exact (h.crossings i).transverse_crossing z.toRegularFingerChart s (t.join (a.localDiffeoAt
+     _).toImmersionAt) l d n
      ((s.smoothAt.continuousAt.eventually (z.isOpen_chartImage.eventually_mem j)).mono fun _ j =>
        (k i).1 ▸ ⟨r (mem_range_self _), j⟩)
      ((((e.continuous.tendsto _).comp t.smoothAt.continuousAt).eventually
-        (z.isOpen_chartImage.eventually_mem (l ▸ j))).mono fun _ b => (k i).2 ▸ ⟨mem_image_of_mem e (w (mem_range_self _)), b⟩)
+        (z.isOpen_chartImage.eventually_mem (l ▸ j))).mono fun _ b =>
+          (k i).2 ▸ ⟨mem_image_of_mem e (w (mem_range_self _)), b⟩)
 
  have z : g v ∉ fingerNeighborhoods o := fun i => y (l.symm ▸ a.mapsTo_support i)
  exact (q (l.trans (a.fixed_outside _ z))).congrNear (.refl ..)
-      (t.smoothAt.continuousAt.eventually (a.germ.filter_mono (nhds_le_nhdsSet (show g v ∈ (fingerNeighborhoods o)ᶜ from z))))
+      (t.smoothAt.continuousAt.eventually (a.germ.filter_mono (nhds_le_nhdsSet (show g v ∈
+        (fingerNeighborhoods o)ᶜ from z))))
 
 end DifferentialTopology.Handles
 
@@ -159,4 +167,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

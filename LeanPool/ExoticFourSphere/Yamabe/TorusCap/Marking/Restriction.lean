@@ -8,14 +8,14 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Pullback
 public import LeanPool.ExoticFourSphere.Yamabe.Clutching.MarkedFilling
 
-namespace OAI
-
 /-!
 # Marking closed monopole problem at a cap
 
 Here D is the cap (`DiskBundle`), j its inclusion, v a marking
 (see `Clutching.MarkedFillings.IsMark`).
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -24,7 +24,6 @@ namespace Yamabe.TorusCap.Marking
 
 open Yamabe.Manifolds Yamabe.Monopole Yamabe.Clutching.MarkedFillings
 open scoped Yamabe.NormedInstances
-set_option autoImplicit false
 
 section
 variable {X : Type} [TopologicalSpace X] [Space X]
@@ -72,4 +71,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

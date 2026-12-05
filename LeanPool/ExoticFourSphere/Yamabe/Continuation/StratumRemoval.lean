@@ -13,8 +13,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Cohomology.DimensionVanishing
 import LeanPool.ExoticFourSphere.Yamabe.Continuation.CompactDetection
 import Mathlib.Topology.GDelta.MetrizableSpace
 
-namespace OAI
-
 /-!
 # Removing a regular stratum by stabilization
 
@@ -39,6 +37,8 @@ This duality argument is implemented directly at cochain level, using
 Alexander-Spanier cochains throughout (no need for comparison to homology).
 -/
 
+namespace ExoticFourSphere
+
 namespace Yamabe.Continuation.StratumInduction
 open Set Topology TopologicalSpace Cohomology.AlexanderSpanier Fredholm
 
@@ -48,7 +48,8 @@ section Pair
 
 variable {X : Type} [TopologicalSpace X] {d : ℤ}
 
-private theorem weaklyLocallyCompactSpace_of_traceAtlas (t : TraceAtlas d X) : WeaklyLocallyCompactSpace X where
+private theorem weaklyLocallyCompactSpace_of_traceAtlas (t : TraceAtlas d X)
+  : WeaklyLocallyCompactSpace X where
   exists_compact_mem_nhds x := by
     obtain ⟨E, _, _, _, -, f, U, hU, hx, hf⟩ := t.locDim x
     have : LocallyCompactSpace U := hf.locallyCompactSpace
@@ -85,7 +86,8 @@ private theorem pair [MetrizableSpace X] (t : TraceAtlas d X) (a : cochainComple
   intro b
   obtain ⟨c, rfl⟩ := hs b
   rw [cochainComplex.d_pull, hℓ]
-  have h : (cochainComplex X).d c * a = (cochainComplex X).d (c * a) := by rw [cochainComplex.d_mul, hz, mul_zero, add_zero]
+  have h : (cochainComplex X).d c * a = (cochainComplex X).d (c * a)
+    := by rw [cochainComplex.d_mul, hz, mul_zero, add_zero]
   rw [h]
   exact t.tr_d (compactSupport.mul_left hc c)
 
@@ -113,7 +115,8 @@ end Pair
 variable {gr : ℕ → ℤ} {s t : StratifiedSpace gr}
 
 /-- Insertion of the old stage, as continuous map on regular strata. -/
-@[expose] public def iMap (m : Stabilization s t) (k : ℕ) : C(s.regularStratum k, t.regularStratum k) :=
+@[expose] public def iMap (m : Stabilization s t) (k : ℕ) : C(s.regularStratum k,
+  t.regularStratum k) :=
   ⟨m.inc k, (m.embedding.continuous.comp continuous_subtype_val).subtype_mk _⟩
 
 private theorem injective (m : Stabilization s t) (k : ℕ) : Function.Injective (iMap m k) :=
@@ -123,11 +126,13 @@ private theorem injective (m : Stabilization s t) (k : ℕ) : Function.Injective
 @[expose] public def fMap (m : Stabilization s t) (k : ℕ) : C(t.regularStratum k, m.E) :=
   ⟨fun x => m.f x.val, m.continuous.comp continuous_subtype_val⟩
 
-private theorem select_move (G : InductionData) (s : StratifiedSpace G.grading) (hs : G.admissible s)
+private theorem select_move (G : InductionData) (s : StratifiedSpace G.grading) (hs
+  : G.admissible s)
     (k : ℕ) (hk : k ≠ 0) (a : cochainComplex (s.regularStratum k))
     (hc : IsCompact (supp a)) (hz : (cochainComplex (s.regularStratum k)).d a = 0) :
     ∃ (t : StratifiedSpace G.grading) (_ : G.admissible t) (m : Stabilization s t),
-      ∀ (hw : 0 ≤ G.grading k) (b : cochainComplex (t.regularStratum k)), (cochainComplex (t.regularStratum k)).HasDegree (G.grading k) b →
+      ∀ (hw : 0 ≤ G.grading k) (b : cochainComplex (t.regularStratum k)),
+        (cochainComplex (t.regularStratum k)).HasDegree (G.grading k) b →
         (cochainComplex (t.regularStratum k)).d b = 0 →
         (s.atlas k hw).trace (cochainComplex.pull (iMap m k) b * a) = 0 := by
   by_cases hw : 0 ≤ G.grading k
@@ -150,13 +155,15 @@ public theorem InductionData.remove_stratum (G : InductionData) (s : StratifiedS
     (k : ℕ) (hk : k ≠ 0) (a : cochainComplex (s.regularStratum k))
     (hc : IsCompact (supp a)) (hz : (cochainComplex (s.regularStratum k)).d a = 0) :
     ∃ (t : StratifiedSpace G.grading) (_ : G.admissible t) (m : Stabilization s t),
-      ∀ b : cochainComplex (t.regularStratum k), (cochainComplex (t.regularStratum k)).HasDegree s.n b →
+      ∀ b : cochainComplex (t.regularStratum k), (cochainComplex (t.regularStratum k)).HasDegree
+        s.n b →
         cochainComplex.pull (iMap m k) b = a →
         Disjoint (supp ((cochainComplex (t.regularStratum k)).d b)) ((fMap m k) ⁻¹' {0}) →
         IsCompact (supp b ∩ (fMap m k) ⁻¹' {0}) →
         supp b ∩ (fMap m k) ⁻¹' {0} ⊆ range (iMap m k) →
         ∃ c : cochainComplex (t.regularStratum k), IsCompact (supp c) ∧
-          (cochainComplex (t.regularStratum k)).d c = b * cochainComplex.pull (fMap m k) (thom m.o 0) := by
+          (cochainComplex (t.regularStratum k)).d c = b * cochainComplex.pull (fMap m k) (thom
+            m.o 0) := by
   obtain ⟨t, ht, m, hm⟩ := select_move G s hs k hk a hc hz
   refine ⟨t, ht, m, ?_⟩
   intro b hbp he hd hb hr
@@ -201,4 +208,4 @@ public theorem InductionData.remove_stratum (G : InductionData) (s : StratifiedS
 
 end Yamabe.Continuation.StratumInduction
 
-end OAI
+end ExoticFourSphere

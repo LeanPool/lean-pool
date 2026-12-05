@@ -7,9 +7,9 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.PitchScale
 
-namespace OAI
-
 /-! The arc twist uses a band in the X cylinder cuff momentum. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -30,4 +30,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

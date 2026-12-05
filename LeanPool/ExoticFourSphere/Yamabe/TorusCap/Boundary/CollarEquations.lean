@@ -18,9 +18,8 @@ The monopole equation in the collar frame must agree with the ordinary flat equa
 hexagonal cylinder.
 -/
 
-namespace OAI
+namespace ExoticFourSphere
 
-set_option autoImplicit false
 @[expose] public section
 
 noncomputable section
@@ -80,4 +79,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

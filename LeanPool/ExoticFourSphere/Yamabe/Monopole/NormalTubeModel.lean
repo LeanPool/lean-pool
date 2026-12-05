@@ -12,11 +12,11 @@ import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 
-namespace OAI
-
 /-!
 # Calibration tubes: general construction
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 open Set Function Filter Metric
@@ -35,6 +35,7 @@ variable {G L E : Type*} [Group G] [TopologicalSpace G]
 variable {ι : Type*} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 variable (R : Representation G L E) (x : ι → E) (f : ι → G → E → F)
 
+/-- Union defined by `⋃ i, R.orbit (x i)`. -/
 @[expose] def union : Set E := ⋃ i, R.orbit (x i)
 
 theorem act_mem_union (i : ι) (g : G) : R.act g (x i) ∈ R.union x :=
@@ -173,7 +174,8 @@ theorem EquivariantGerms.extend (hf : R.EquivariantGerms x f) (hs : R.Separate x
   obtain ⟨u, hu⟩ := exists_raw hs hf
   let K := R.union x
   let d := fun z => infDist z K ^ 2
-  have hloc : K ⊆ interior {y | HasUniqueNearestPoint K y ∧ ContDiffAt ℝ ∞ u y ∧ ContDiffAt ℝ ∞ d y} :=
+  have hloc : K ⊆ interior {y | HasUniqueNearestPoint K y ∧ ContDiffAt ℝ ∞ u y ∧
+    ContDiffAt ℝ ∞ d y} :=
     fun _ hy => mem_interior_iff_mem_nhds.mpr (raw_local hf hu hy)
   have hc : IsCompact K := R.isCompact_union x
   obtain ⟨r, hr, ht⟩ := hc.exists_cthickening_subset_open isOpen_interior hloc
@@ -335,7 +337,7 @@ private theorem second_normal (n m : E) (hn : n ∈ (R.tangent x)ᗮ)
 /-- If the mixed block of `B` agrees with invariance, then Hessian `= B`. -/
 theorem second (A : L → E →L[ℝ] E)
     (hA : ∀ v y, R.differential y v = A v y)
-    (hb : ∀ v y, B (A v x) y = - a (A v y)) :
+    (hb : ∀ v y, B (A v x) y = -a (A v y)) :
     fderiv ℝ (fderiv ℝ f) x = B := by
   have mixed (n : E) (v : L) :
       fderiv ℝ (fderiv ℝ f) x n (R.differential x v) = B n (R.differential x v) := by
@@ -382,28 +384,35 @@ structure Model where
   ad_mul (g h : G) (T : L) : ad (g * h) T = ad g (ad h T)
   ad_inner (g : G) (T U : L) : ⟪ad g T, ad g U⟫ = ⟪T, U⟫
   ad_smooth (T : L) : ContDiff ℝ ∞ (fun v => ad (action.exp v) T)
-  ad_act (g : G) (T : L) (y : E) : infinitesimalAction (ad g T) (action.act g y) = action.act g (infinitesimalAction T y)
+  ad_act (g : G) (T : L) (y : E) : infinitesimalAction (ad g T) (action.act g y)
+    = action.act g (infinitesimalAction T y)
   /-- H-projection. -/
   lieProjection : L →L[ℝ] L
   lieProjection_ad (g : G) (T : L) : lieProjection (ad g T) = ad g (lieProjection T)
   /-- Basepoints. -/
   basepoint : ι → E
   separate : action.Separate basepoint
+  /-- Grade of `Model`, of type `ι → L`. -/
   grade : ι → L
   stab (i : ι) (g : G) : action.act g (basepoint i) = basepoint i → ad g (grade i) = grade i
+  /-- Regular index of `Model`, of type `ι`. -/
   regularIndex : ι
   free : Injective (fun T => infinitesimalAction T (basepoint regularIndex))
   /-- Complex symplectic form. -/
   symplecticForm : E →L[ℝ] E →L[ℝ] ℂ
-  symplecticForm_invariant (g : G) (v w : E) : symplecticForm (action.act g v) (action.act g w) = symplecticForm v w
+  symplecticForm_invariant (g : G) (v w : E) : symplecticForm (action.act g v) (action.act g w)
+    = symplecticForm v w
   moment (i : ι) (T : L) : symplecticForm (basepoint i) (infinitesimalAction T (basepoint i)) = 0
   /-- Twice normal projection (to kernel of moment derivative). -/
   twiceNormalProjection : E →L[ℝ] E
   twiceNormalProjection_comm (u : E →L[ℝ] E) (hu : Isometry u)
-    (hk : ∀ v, (∀ T, symplecticForm (u v) (infinitesimalAction T (basepoint regularIndex)) = 0) ↔ (∀ T, symplecticForm v (infinitesimalAction T (basepoint regularIndex)) = 0))
+    (hk : ∀ v, (∀ T, symplecticForm (u v) (infinitesimalAction T (basepoint regularIndex))
+      = 0) ↔ (∀ T, symplecticForm v (infinitesimalAction T (basepoint regularIndex)) = 0))
     (v : E) : twiceNormalProjection (u v) = u (twiceNormalProjection v)
-  twiceNormalProjection_action (T : L) : twiceNormalProjection (infinitesimalAction T (basepoint regularIndex)) = 0
-  symm (v w : E) : symplecticForm (v - twiceNormalProjection v) w = symplecticForm (w - twiceNormalProjection w) v
+  twiceNormalProjection_action (T : L) : twiceNormalProjection (infinitesimalAction T (basepoint
+    regularIndex)) = 0
+  symm (v w : E) : symplecticForm (v - twiceNormalProjection v) w
+    = symplecticForm (w - twiceNormalProjection w) v
 
 variable {G L E ι}
 
@@ -419,9 +428,13 @@ theorem ad_surj (g : G) : Surjective (D.ad g) :=
 
 /-- A symmetry preserving the data. -/
 structure Symmetry where
+  /-- U of `Symmetry`, of type `E →L[ℝ] E`. -/
   u : E →L[ℝ] E
+  /-- V of `Symmetry`, of type `L →L[ℝ] L`. -/
   v : L →L[ℝ] L
+  /-- Z of `Symmetry`, of type `ℂ →L[ℝ] ℂ`. -/
   z : ℂ →L[ℝ] ℂ
+  /-- S of `Symmetry`, of type `ℝ`. -/
   s : ℝ
   iso : Isometry u
   inner (T U : L) : ⟪v T, v U⟫ = ⟪T, U⟫
@@ -515,8 +528,10 @@ def OnNormal (i : ι) (p : E → Prop) : Prop :=
   ∀ᶠ y in 𝓝 (D.basepoint i), y - D.basepoint i ∈ (D.action.tangent (D.basepoint i))ᗮ → p y
 
 theorem onNormal_iff (i : ι) (p : E → Prop) :
-    D.OnNormal i p ↔ ∀ᶠ y in 𝓝 (D.basepoint i), (∀ T, ⟪D.infinitesimalAction T (D.basepoint i), y - D.basepoint i⟫ = 0) → p y := by
-  have hn (n : E) : n ∈ (D.action.tangent (D.basepoint i))ᗮ ↔ ∀ T, ⟪D.infinitesimalAction T (D.basepoint i), n⟫ = 0 := by
+    D.OnNormal i p ↔ ∀ᶠ y in 𝓝 (D.basepoint i), (∀ T, ⟪D.infinitesimalAction T (D.basepoint i),
+      y - D.basepoint i⟫ = 0) → p y := by
+  have hn (n : E) : n ∈ (D.action.tangent (D.basepoint i))ᗮ ↔ ∀ T,
+    ⟪D.infinitesimalAction T (D.basepoint i), n⟫ = 0 := by
     simp only [← D.diff_eq]
     constructor
     · exact fun h T => h _ ⟨T, rfl⟩
@@ -608,7 +623,8 @@ public structure PrescribedSymplecticJet (u : E → ℂ) : Prop extends Regular 
   equation (S : D.Symmetry) (y : E) : u (S.u y) = S.z (u y)
   first (i : ι) (m : E) : fderiv ℝ u (D.basepoint i) m = D.symplecticForm (D.basepoint i) m
   second (m n : E) :
-    fderiv ℝ (fderiv ℝ u) (D.basepoint D.regularIndex) m n = D.symplecticForm (m - D.twiceNormalProjection m) n
+    fderiv ℝ (fderiv ℝ u) (D.basepoint D.regularIndex) m n = D.symplecticForm (m -
+      D.twiceNormalProjection m) n
 
 variable [DecidableEq ι]
 
@@ -616,7 +632,8 @@ private def prescribedHessian (i : ι) : E →L[ℝ] E →L[ℝ] ℂ :=
   if i = D.regularIndex then D.symplecticForm.comp (.id _ _ - D.twiceNormalProjection) else 0
 
 private theorem prescribedHessian_apply (m n : E) :
-    D.prescribedHessian D.regularIndex m n = D.symplecticForm (m - D.twiceNormalProjection m) n := by
+    D.prescribedHessian D.regularIndex m n = D.symplecticForm (m - D.twiceNormalProjection m) n
+      := by
   rw [prescribedHessian, ite_eq_left rfl]; rfl
 
 private theorem prescribedHessian_symm (i : ι) (m n : E) :
@@ -635,7 +652,8 @@ private theorem patch_smooth (i : ι) (g : G) :
     ContDiff ℝ ∞ (fun z : L × E => D.patch i (D.action.exp z.1 * g) z.2) := by
   have hp : ContDiff ℝ ∞ (D.poly i) :=
     (D.symplecticForm _).contDiff.add
-      ((contDiff_const (c := (2⁻¹ : ℝ))).smul ((D.prescribedHessian i).contDiff.clm_apply contDiff_id))
+      ((contDiff_const (c := (2⁻¹ : ℝ))).smul ((D.prescribedHessian i).contDiff.clm_apply
+        contDiff_id))
   simp only [patch, mul_inv_rev, D.action.act_mul, ← D.action.exp_neg]
   have hn : ContDiff ℝ ∞ (fun z : L × E =>
       D.action.act g⁻¹ (D.action.act (D.action.exp (-z.1)) z.2) - D.basepoint i) :=
@@ -648,7 +666,8 @@ private theorem poly_equiv (i j : ι) (he : i = D.regularIndex ↔ j = D.regular
     (hu : Isometry u) (hv : Surjective v) (hz : Injective z)
     (hx : u (D.basepoint i) = D.basepoint j)
     (hom : ∀ a b, D.symplecticForm (u a) (u b) = z (D.symplecticForm a b))
-    (ha : ∀ T, D.infinitesimalAction (v T) (D.basepoint j) = u (D.infinitesimalAction T (D.basepoint i)))
+    (ha : ∀ T, D.infinitesimalAction (v T) (D.basepoint j) = u (D.infinitesimalAction T
+      (D.basepoint i)))
     (n : E) : D.poly j (u n) = z (D.poly i n) := by
   have hb : D.prescribedHessian j (u n) (u n) = z (D.prescribedHessian i n n) := by
     by_cases hi : i = D.regularIndex
@@ -681,21 +700,26 @@ private theorem patch_equiv (S : D.Symmetry) (i g j h) (hc : TransportsOrbit S i
     simp only [hu, v, comp_apply, D.ad_act, S.act]
 
 private theorem mixed (T : L) (y : E) :
-    D.prescribedHessian D.regularIndex (D.infinitesimalAction T (D.basepoint D.regularIndex)) y = - D.symplecticForm (D.basepoint D.regularIndex) (D.infinitesimalAction T y) := by
+    D.prescribedHessian D.regularIndex (D.infinitesimalAction T (D.basepoint D.regularIndex)) y
+      = - D.symplecticForm (D.basepoint D.regularIndex) (D.infinitesimalAction T y) := by
   have hd := ((D.symplecticForm.hasFDerivAt.comp_hasDerivAt 0 (D.action.hasDerivAt_flow
     (D.basepoint D.regularIndex) T 0)).clm_apply (D.action.hasDerivAt_flow y T 0))
-  simp only [comp_def, D.symplecticForm_invariant, zero_smul, D.action.exp_zero, D.action.act_one, D.diff_eq] at hd
+  simp only [comp_def, D.symplecticForm_invariant, zero_smul, D.action.exp_zero,
+    D.action.act_one, D.diff_eq] at hd
   rw [D.prescribedHessian_apply, D.twiceNormalProjection_action, sub_zero, eq_neg_iff_add_eq_zero]
   exact hd.unique (hasDerivAt_const _ _)
 
 variable [CompactSpace G] [IsTopologicalGroup G] [FiniteDimensional ℝ L]
     [FiniteDimensional ℝ E] [Finite ι] [Nonempty ι]
 
+omit [DecidableEq ι] in
 omit [FiniteDimensional ℝ L] in
 public theorem exists_prescribedSymplecticJet : ∃ u, D.PrescribedSymplecticJet u := by
+  classical
   obtain ⟨u, hr, he, hu⟩ := D.extend D.patch (fun S => S.z) (fun _ => rfl)
     D.patch_equiv D.patch_smooth
-  have jet (i : ι) : D.action.NormalJet u (D.basepoint i) (D.symplecticForm (D.basepoint i)) (D.prescribedHessian i) := by
+  have jet (i : ι) : D.action.NormalJet u (D.basepoint i) (D.symplecticForm (D.basepoint i))
+    (D.prescribedHessian i) := by
     refine ⟨hr.smooth, fun g => he (D.gauge g), D.prescribedHessian_symm i, ?_, ?_⟩
     · intro T
       rw [D.diff_eq, D.moment]
@@ -704,7 +728,8 @@ public theorem exists_prescribedSymplecticJet : ∃ u, D.PrescribedSymplecticJet
   · intro i m
     rw [(jet i).first]
   · intro m n
-    rw [(jet D.regularIndex).second D.infinitesimalAction (fun _ _ => D.diff_eq ..) D.mixed, D.prescribedHessian_apply]
+    rw [(jet D.regularIndex).second D.infinitesimalAction (fun _ _ => D.diff_eq ..) D.mixed,
+      D.prescribedHessian_apply]
 
 end Yamabe.Monopole.NormalTube.Model
 
@@ -728,9 +753,11 @@ variable (D : Model G L E ι)
 public structure GaugeOneForm (θ : E → E →L[ℝ] ℝ) : Prop extends Regular θ where
   equation (S : D.Symmetry) (y n : E) : θ (S.u y) (S.u n) = S.s * θ y n
   normal (I : E → E) (hI : D.Generator I)
-    (hx : D.infinitesimalAction (D.grade D.regularIndex) (D.basepoint D.regularIndex) = I (D.basepoint D.regularIndex)) :
+    (hx : D.infinitesimalAction (D.grade D.regularIndex) (D.basepoint D.regularIndex)
+      = I (D.basepoint D.regularIndex)) :
     D.OnNormal D.regularIndex (fun y => ∀ T,
-      θ y (D.infinitesimalAction T y - I y) = ⟪D.lieProjection (D.grade D.regularIndex), T - D.grade D.regularIndex⟫)
+      θ y (D.infinitesimalAction T y - I y) = ⟪D.lieProjection (D.grade D.regularIndex),
+        T - D.grade D.regularIndex⟫)
 
 private theorem Symmetry.isometry_inner {D : Model G L E ι} (S : D.Symmetry) (a b : E) :
     ⟪S.u a, S.u b⟫ = ⟪a, b⟫ := by
@@ -801,9 +828,12 @@ private theorem dual_exists : ∃ w, D.TangentDual (D.basepoint D.regularIndex)
 
 private structure Weight (v : E → E) : Prop extends Regular v where
   equation (S : D.Symmetry) (y : E) : v (S.u y) = S.s • S.u (v y)
-  normal : D.OnNormal D.regularIndex (fun y => D.TangentDual (D.basepoint D.regularIndex) (D.grade D.regularIndex) (v y))
+  normal : D.OnNormal D.regularIndex (fun y => D.TangentDual (D.basepoint D.regularIndex)
+    (D.grade D.regularIndex) (v y))
 
+omit [DecidableEq ι] in
 private theorem weight_exists : ∃ v, D.Weight v := by
+  classical
   obtain ⟨w, hw⟩ := dual_exists D
   let f : ι → G → E → E := fun i g _ => if i = D.regularIndex then D.action.act g w else 0
   have eqn (S : D.Symmetry) (i g j h) (hc : TransportsOrbit S i g j h) (y : E) :
@@ -881,7 +911,9 @@ private theorem ExtendsOrbitProjection.equation_deriv (hu : D.ExtendsOrbitProjec
 
 variable (D)
 
+omit [DecidableEq ι] in
 public theorem exists_gaugeOneForm : ∃ θ, D.GaugeOneForm θ := by
+  classical
   obtain ⟨u, hu⟩ := exists_orbitProjection_extension D
   obtain ⟨v, hv⟩ := weight_exists D
   let b : E →L[ℝ] E →L[ℝ] ℝ := innerSL ℝ
@@ -908,4 +940,4 @@ end Yamabe.Monopole.NormalTube.Model
 
 end
 
-end OAI
+end ExoticFourSphere

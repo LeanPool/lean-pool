@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusWeights
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
-namespace OAI
-
 /-!
 The spinor representation has twenty complex weight coordinates.
 -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 
@@ -44,6 +44,7 @@ instance : BorelSpace Spinor := ⟨rfl⟩
 def vec : Spinor ≃ₗᵢ[ℂ] EuclideanSpace ℂ Weight :=
   LinearIsometryEquiv.refl _ _
 
+/-- Coeff defined by `vec v i`. -/
 def coeff (v : Spinor) (i : Weight) : ℂ := vec v i
 
 instance : CoeFun Spinor (fun _ => Weight → ℂ) :=
@@ -117,4 +118,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

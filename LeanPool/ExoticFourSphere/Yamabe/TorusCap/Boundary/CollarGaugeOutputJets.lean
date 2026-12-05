@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.CollarGaugeTrac
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FramedBundle.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.CollarJetCalculus
 
-namespace OAI
-
 /-!
 # Jets of outputs and gauges
 
@@ -19,13 +17,13 @@ and similarly the gauge matrix bundle is associated to `pos` acting by
 conjugation.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
 
 namespace Yamabe.TorusCap.Boundary.Collar.RestrictionCalculus
-open Manifolds Sobolev OAI.Yamabe.Boundary Monopole Gauge
+open Manifolds Sobolev ExoticFourSphere.Yamabe.Boundary Monopole Gauge
 
 /-- Action on gauge matrices. -/
 abbrev box := SpinGaugeGroup.pos.arrowGL SpinGaugeGroup.pos
@@ -65,9 +63,11 @@ private theorem coefY (hi : i < m) (x : OutputSpace B.bundle m) :
 
 theorem outputJets_spec (hi : i < m) :
     ∀ x, (outputJets t B m i x).coef = Jet.coeff t.side (outputLocal t B x) i := by
-  apply Classical.epsilon_spec (p := fun f : OutputSpace B.bundle m →L[ℝ] Trace (m-i) TangentialFiber =>
+  apply Classical.epsilon_spec (p := fun f : OutputSpace B.bundle m →L[ℝ] Trace (m-i)
+    TangentialFiber =>
     ∀ x, (f x).coef = Jet.coeff t.side (outputLocal t B x) i)
-  exact ⟨(Modes.mapEquiv packOut).toContinuousLinearMap ∘L (B.push SpinGaugeGroup.out).normalJet t m i,
+  exact ⟨(Modes.mapEquiv packOut).toContinuousLinearMap ∘L (B.push SpinGaugeGroup.out).normalJet
+    t m i,
     coefY ht hB hi⟩
 
 theorem outputJets_eq (hi : i < m) (x : OutputSpace B.bundle m) :
@@ -81,7 +81,8 @@ private theorem coefG (hi : i < m) (x : SobolevGaugeGroup B.bundle m) :
 
 theorem gaugeJets_spec (hi : i < m) :
     ∀ x, (gaugeJets t B m i x).coef = Jet.coeff t.side (cutMatrix t B x) i := by
-  apply Classical.epsilon_spec (p := fun f : SobolevGaugeGroup B.bundle m → Trace (m-i) (Spinor →L[ℝ] Spinor) =>
+  apply Classical.epsilon_spec (p := fun f : SobolevGaugeGroup B.bundle m →
+    Trace (m-i) (Spinor →L[ℝ] Spinor) =>
     ∀ x, (f x).coef = Jet.coeff t.side (cutMatrix t B x) i)
   exact ⟨fun x => (B.push box).normalJet t m i x.matrix, coefG ht hB hi⟩
 
@@ -96,4 +97,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

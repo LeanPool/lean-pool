@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Winding.PathLift
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.Normed.Module.Connected
 
-namespace OAI
+/-!
+# Monopole: Gauge Cover Topology
+-/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Monopole.UniversalGaugeCover
@@ -31,7 +35,8 @@ lemma toLift0_cover : Winding.CoveringHom toLift0 := by
     exact ⟨mk (fun i => CoveringGaugeGroup.pr i g) t, CoveringGaugeGroup.ext (fun _ => rfl) ht⟩
 
 lemma cover0 : Winding.CoveringHom toGau0 :=
-  Winding.CoveringHom.comp (p := GaugeGroup.proj0) ⟨GaugeGroup.proj0_surjective, GaugeGroup.proj0_cover⟩ toLift0_cover
+  Winding.CoveringHom.comp (p := GaugeGroup.proj0) ⟨GaugeGroup.proj0_surjective,
+    GaugeGroup.proj0_cover⟩ toLift0_cover
 
 instance : PathConnectedSpace UniversalGaugeCover := by
   change PathConnectedSpace ((Fin 3 → Sp1) × ℝ)
@@ -65,4 +70,4 @@ end Yamabe.Monopole.UniversalGaugeCover
 
 end
 
-end OAI
+end ExoticFourSphere

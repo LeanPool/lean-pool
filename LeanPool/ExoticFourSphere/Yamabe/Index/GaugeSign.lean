@@ -26,8 +26,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionExistence
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Projections
 
-namespace OAI
-
 /-!
 # Orientation characters of the gauge group
 
@@ -37,7 +35,8 @@ identifies the orientation sign of a gauge with a character of the group of
 invertible symbol symmetries.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 open scoped Yamabe.NormedInstances
 
 namespace Yamabe.Index
@@ -104,7 +103,8 @@ private theorem same_sign (good : P.IsFredholm) (o : P.Orientation)
       P.isoTransport S x y g o /ₛ P.segmentTransport S o := by
   have e₁ : S.segmentTransport R (P.segmentTransport S o) = P.segmentTransport R o :=
     nS.segmentTransport_trans (nS.symm.trans nR) good o
-  have e₂ : S.segmentTransport R (P.isoTransport S x y g o) = Q.isoTransport R x y g (P.segmentTransport Q o) :=
+  have e₂ : S.segmentTransport R (P.isoTransport S x y g o) = Q.isoTransport R x y g
+    (P.segmentTransport Q o) :=
     (i.isoTransport_segmentTransport j (fun t => nQ.isFredholm_segment good t) o).symm
   rw [← e₁, ← e₂, SignEquiv.sdiv_apply]
 
@@ -114,12 +114,15 @@ private theorem exists_character
     (good : P.IsFredholm) (o : P.Orientation)
     (x : H →* (X ≃L[ℝ] X)) (y : H →* (Y ≃L[ℝ] Y)) (g : H →* (G ≃L[ℝ] G))
     (pres : ∀ h, Preserves P (x h) (y h) (g h)) :
-    ∃ χ : H →* ℤˣ, ∀ (h : H) {Q R : OperatorPair G X Y}, P.AgreeModuloCompact Q → P.AgreeModuloCompact R →
+    ∃ χ : H →* ℤˣ, ∀ (h : H) {Q R : OperatorPair G X Y}, P.AgreeModuloCompact Q →
+      P.AgreeModuloCompact R →
       Q.Iso R (x h) (y h) (g h) →
-        Q.isoTransport R (x h) (y h) (g h) (P.segmentTransport Q o) = (χ h) • P.segmentTransport R o := by
+        Q.isoTransport R (x h) (y h) (g h) (P.segmentTransport Q o)
+          = (χ h) • P.segmentTransport R o := by
   choose S nS iso using fun h => exists_iso_base (pres h)
   let σ (h : H) : ℤˣ := P.isoTransport (S h) (x h) (y h) (g h) o /ₛ P.segmentTransport (S h) o
-  have spec (h : H) {Q R : OperatorPair G X Y} (nQ : P.AgreeModuloCompact Q) (nR : P.AgreeModuloCompact R)
+  have spec (h : H) {Q R : OperatorPair G X Y} (nQ : P.AgreeModuloCompact Q) (nR
+    : P.AgreeModuloCompact R)
       (i : Q.Iso R (x h) (y h) (g h)) :
       Q.isoTransport R (x h) (y h) (g h) (P.segmentTransport Q o) = σ h • P.segmentTransport R o :=
     (eq_smul_iff_sdiv_eq ..).mpr (same_sign good o nQ nR (nS h) (iso h) i)
@@ -181,7 +184,8 @@ private theorem positive_of_symbol
   let orient : OrientationField a f := fun z => P.segmentTransport (linearization a f z) o
   have cont : ContinuousOrientation a f orient := by
     intro z
-    exact (pairOrientationLimit_const good _ o).segmentTransport_near (continuousAt_linearization a hf.sm.contDiffAt)
+    exact (pairOrientationLimit_const good _ o).segmentTransport_near
+      (continuousAt_linearization a hf.sm.contDiffAt)
       (near z) (.of_forall near)
   apply (hf.positive_iff cont 0).mpr
   obtain ⟨χ, spec⟩ := exists_character good o x y g pres
@@ -271,7 +275,8 @@ variable [CompactSpace X]
 /-- Commutation modulo compacts. -/
 private theorem Realizes.modK {P : VectorBundle X V} {Q : VectorBundle X W} {m : ℕ} [HighOrder m]
     {f : X → V →L[ℝ] V} {g : X → W →L[ℝ] W}
-    {a : P.SobolevSections (m+1) ≃L[ℝ] P.SobolevSections (m+1)} {b : Q.SobolevSections m ≃L[ℝ] Q.SobolevSections m}
+    {a : P.SobolevSections (m+1) ≃L[ℝ] P.SobolevSections (m+1)} {b
+      : Q.SobolevSections m ≃L[ℝ] Q.SobolevSections m}
     (ha : Realizes P (m+1) f a)
     (hb : Realizes Q m g b)
     {D : (X → V) → X → W} {σ : X → (E →L[ℝ] ℝ) → V → W}
@@ -280,7 +285,8 @@ private theorem Realizes.modK {P : VectorBundle X V} {Q : VectorBundle X W} {m :
     sobolevOperator m P Q D ∘L a.toContinuousLinearMap ≈ₖ
       b.toContinuousLinearMap ∘L sobolevOperator m P Q D := by
   rw [ha.eq_map, hb.eq_map]
-  exact compact_comm ha.regular_bundle hb.regular_bundle ha.regular_bundle hb.regular_bundle hd hd ha.sm hb.sm comm m
+  exact compact_comm ha.regular_bundle hb.regular_bundle ha.regular_bundle hb.regular_bundle hd
+    hd ha.sm hb.sm comm m
 
 end
 
@@ -310,7 +316,8 @@ private theorem principal_shape (θ : Solder X E4) (x : X) (ξ : E4 →L[ℝ] �
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [Boundaryless X] [CompactSpace X] in
 private theorem principal_comm (θ : Solder X E4)
-    {p : X → SymbolAction} (hp : IsSymbolSymmetry B p) (x : X) (ξ : E4 →L[ℝ] ℝ) (u : ConfigurationFiber X) :
+    {p : X → SymbolAction} (hp : IsSymbolSymmetry B p) (x : X) (ξ : E4 →L[ℝ] ℝ) (u
+      : ConfigurationFiber X) :
     principalSymbol θ x ξ (configurationAction p x u) =
       outputAction p x (principalSymbol θ x ξ u) := by
   obtain ⟨e, q, h₁, h₂⟩ := principal_shape θ x ξ
@@ -388,18 +395,22 @@ public theorem preservesOrientation_of_sectionAction_char (hB : B.Regular ⊤)
   subst g
 
   -- Represent the symbol automorphisms on the three spaces in the gauge pair.
-  have hc : B.configDifferences.Regular ⊤ := ((regular_tangentBundle X).hom hB.gaugeAlgebraBundle).sum hB.positiveSpinors
+  have hc : B.configDifferences.Regular ⊤ := ((regular_tangentBundle X).hom
+    hB.gaugeAlgebraBundle).sum hB.positiveSpinors
   obtain ⟨x, hx⟩ := exists_rep hc (fun p : SymbolAutomorphisms B => configurationAction p.val.val)
     rfl (fun _ _ => rfl) (fun p => (symbolAutomorphism_ok p).config_smooth) (gaugeOrder+1)
-  obtain ⟨y, hy⟩ := exists_rep hB.equationTarget (fun p : SymbolAutomorphisms B => outputAction p.val.val)
+  obtain ⟨y, hy⟩ := exists_rep hB.equationTarget (fun p : SymbolAutomorphisms B =>
+    outputAction p.val.val)
     rfl (fun _ _ => rfl) (fun p => (symbolAutomorphism_ok p).out_smooth) gaugeOrder
-  obtain ⟨z, hz⟩ := exists_rep hB.gaugeAlgebraBundle (fun (p : SymbolAutomorphisms B) t => (p.val.val t).1)
+  obtain ⟨z, hz⟩ := exists_rep hB.gaugeAlgebraBundle (fun (p : SymbolAutomorphisms B) t =>
+    (p.val.val t).1)
     rfl (fun _ _ => rfl) (fun p => (symbolAutomorphism_ok p).ga) (gaugeOrder+2)
 
   -- Apply the abstract criterion, taking the principal pair as base.
   obtain ⟨A, hA⟩ := hB.adjointGaugeBundle.exists_conn
   have hθ : B.rotationBundle.SmoothSolder ⊤ q.solderForm := fun t => hq.solder t (Set.mem_univ _)
-  obtain ⟨ex, ey, ez⟩ := realizes_action u hg (hx (gaugeAutomorphism hg)) (hy (gaugeAutomorphism hg)) (hz (gaugeAutomorphism hg))
+  obtain ⟨ex, ey, ez⟩ := realizes_action u hg (hx (gaugeAutomorphism hg)) (hy (gaugeAutomorphism
+    hg)) (hz (gaugeAutomorphism hg))
   exact positive_of_symbol (Fredholm.monopoleMap_index hq)
     (principalPair B q.solderForm A gaugeOrder) (fun v => (near_principalPair hA hq v).symm)
     x y z (fun p => preserves_principalPair hB hθ hA (symbolAutomorphism_ok p) (hx p) (hy p) (hz p))
@@ -407,4 +418,4 @@ public theorem preservesOrientation_of_sectionAction_char (hB : B.Regular ⊤)
 
 end Yamabe.Index
 
-end OAI
+end ExoticFourSphere

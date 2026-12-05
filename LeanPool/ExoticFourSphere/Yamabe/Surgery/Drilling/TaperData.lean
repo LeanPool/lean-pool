@@ -8,13 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.Coframe
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.TaperProfiles
 
-namespace OAI
-
 /-!
 # Taper coframe
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -58,4 +56,4 @@ end Yamabe.Surgery.Drilling.Taper
 
 end
 
-end OAI
+end ExoticFourSphere

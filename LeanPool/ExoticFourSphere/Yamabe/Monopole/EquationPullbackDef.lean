@@ -7,9 +7,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.BackgroundDefs
 
-namespace OAI
-
 /-! # Pullback and change of frame bundle for equations. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 open scoped Yamabe.NormedInstances
@@ -35,7 +35,8 @@ abbrev pull (f : X → Y) (q : Equation Y) : Equation X := pullW f q Set.univ
 def frameW (P Q : Bundle X SO4) (a : X → SO4) (q : Equation X) (s : Set X) : Equation X where
   solderForm := q.solderForm.rotate a
   rotationConnection := P.gaugeWithin Q a q.rotationConnection s
-  prescription x := Prescription.rotate SpinGaugeGroup.pos SpinGaugeGroup.selfDual (a x) (q.prescription x)
+  prescription x := Prescription.rotate SpinGaugeGroup.pos SpinGaugeGroup.selfDual (a x)
+    (q.prescription x)
 
 abbrev frame (P Q : Bundle X SO4) (a : X → SO4) (q : Equation X) : Equation X :=
   frameW P Q a q Set.univ
@@ -46,4 +47,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

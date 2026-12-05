@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.AlgebraicTopology.OpenCell.CompactEngulf
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.Engulfing.HomeomorphismLimit
 public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 
-namespace OAI
+/-!
+# Open Cell: Recognition
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -24,7 +28,8 @@ theorem trunc {f : E → X} (hf : IsOpenEmbedding f) {r : ℝ} (hr : 0 < r) :
     ((OpenPartialHomeomorph.unitBallBall (0 : E) r hr).toHomeomorphSourceTarget)
   let i : ball (0 : E) r → E := Subtype.val
   refine ⟨f ∘ i ∘ H, hf.comp ((isOpen_ball.isOpenEmbedding_subtypeVal).comp H.isOpenEmbedding), ?_⟩
-  rw [range_comp, range_comp, H.surjective.range_eq, image_univ, show range i = _ from Subtype.range_coe]
+  rw [range_comp, range_comp, H.surjective.range_eq, image_univ, show range i
+    = _ from Subtype.range_coe]
 
 -- No exhaustion needed; use σ-compact covering for arbitrary compact K of stage n
 theorem step
@@ -55,7 +60,8 @@ theorem step
     ).trans_lt (lt_add_one _), fun x hx => (F.symm_apply_eq.mpr
         (FF (x := f x) (mem_image_of_mem f hx)).symm).symm, fun x hx => ?_⟩
   obtain ⟨y, rfl⟩ := sub hx
-  exact mem_image_of_mem f' (closedBall_subset_ball ((le_max_right ..).trans_lt (lt_add_one _)) (hR hx))
+  exact mem_image_of_mem f' (closedBall_subset_ball ((le_max_right ..).trans_lt (lt_add_one _))
+    (hR hx))
 
 /-- If every compact lies in the range of an open embedding `E → X`, then
 `X` is homeomorphic to `E`. -/
@@ -91,4 +97,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

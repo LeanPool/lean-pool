@@ -18,8 +18,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.Background
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.Families
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 
-namespace OAI
-
 /-!
 # Comparison with the round metric
 
@@ -29,7 +27,7 @@ bound rule out solutions there. Continuation forces the original count
 to be zero, contradicting absolute degree two.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.RoundObstruction
 
@@ -68,7 +66,8 @@ private theorem maxBound
 omit [ConnectedSpace X] in
 /-- The ordinary round endpoint has no solution even at lower charge. -/
 private theorem no_round_solutions (r : RoundGeometry P) (ho : r.solderForm.orient = o)
-    (B : Bundle X SpinGaugeGroup) (hB : B.Regular ⊤) (rot : B.rotationBundle = P) (hk : charge o B.adjointGaugeBundle ≤ target)
+    (B : Bundle X SpinGaugeGroup) (hB : B.Regular ⊤) (rot : B.rotationBundle = P) (hk
+      : charge o B.adjointGaugeBundle ≤ target)
     (z : Configuration X) (hz : B.SmoothConfig ⊤ z) :
     (Equation.ordinary P r.solderForm).operator B z ≠ 0 := by
   subst P
@@ -76,7 +75,8 @@ private theorem no_round_solutions (r : RoundGeometry P) (ho : r.solderForm.orie
   intro hsol
   have hz' : B.SmoothConfig 2 z := fun x ↦ Bundle.SmoothConfigWithin.of_le (hz x) le_top
   have pos (x : X) : 0 ≤ r.g.scalar x := (r.scalar x).symm ▸ by norm_num
-  have hF := (Equation.vanish_of_scalar_nonneg hB (Equation.good_ordinary r.smoothBundle r.smoothSolder)
+  have hF := (Equation.vanish_of_scalar_nonneg hB (Equation.good_ordinary r.smoothBundle
+    r.smoothSolder)
     rfl (fun _ => rfl) pos hz' hsol).2
   change r.solderForm.sd (B.adjointGaugeBundle.curvature z.A) = 0 at hF
   have adjgood : B.adjointGaugeBundle.Regular ⊤ := hB.push SpinGaugeGroup.adj
@@ -92,8 +92,10 @@ public theorem not_degreeTwoEndpoint_of_diffeomorphicSphere (hs : DiffeomorphicS
   -- Choose a round endpoint and an interpolation.
   have hsolder : P.SmoothSolder ⊤ q.solderForm := fun x => w.regularEquation.solder x (mem_univ x)
   obtain ⟨r, hθ⟩ := hs.roundGeometry w.regularBundle hsolder
-  have hg : r.g.SmoothMetric ⊤ := (Equation.good_ordinary r.smoothBundle r.smoothSolder).metric r.smoothBundle
-  obtain ⟨f, hf, h0, h1, hori, hc⟩ := Deformation.exists_deformation w.regularBundle w.regularEquation w.coercive hg
+  have hg : r.g.SmoothMetric ⊤ := (Equation.good_ordinary r.smoothBundle r.smoothSolder).metric
+    r.smoothBundle
+  obtain ⟨f, hf, h0, h1, hori, hc⟩ := Deformation.exists_deformation w.regularBundle
+    w.regularEquation w.coercive hg
   rw [hθ] at h1
   have h01 : f 1 = Equation.ordinary P r.solderForm := h1 1 le_rfl
   have ho (t) := (hori t).trans w.orientation
@@ -113,11 +115,12 @@ public theorem not_degreeTwoEndpoint_of_diffeomorphicSphere (hs : DiffeomorphicS
   have w' : DegreeTwoEndpoint o P (f 0) := (h0 0 le_rfl).symm ▸ w
   obtain ⟨B, hB, rot, k, isolatedSolutionLocus, integ, count⟩ := w'.degreeTwo
   have zero : Fredholm.count (f 0) B univ (fun _ => True) = 0 := by
-    refine Continuation.count_zero r hor f hf ho hm w'.noLowerSolutions ?_ B hB rot k isolatedSolutionLocus integ
+    refine Continuation.count_zero r hor f hf ho hm w'.noLowerSolutions ?_ B hB rot k
+      isolatedSolutionLocus integ
     rw [h01]
     exact no_round_solutions r hor
   exact (by decide : (2 : ℕ) ≠ 0) (count.symm.trans zero)
 
 end Yamabe.RoundObstruction
 
-end OAI
+end ExoticFourSphere

@@ -7,14 +7,12 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerDef
 
-namespace OAI
-
 /-!
 Sign and phase orbits of the forms in twisted almost-Kähler geometry are preserved by linear
 pullback.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 
@@ -89,7 +87,8 @@ theorem orbit_bar :
   ext t
   simp only [orbit, Set.mem_ofPred_eq, neg_neg, bar_bar, or_comm]
 
-theorem orbit_eq_iff (ω' : Alternating E ℝ 2) (β' : Alternating E ℂ 2) (N₀' N' : Alternating E ℂ 3) :
+theorem orbit_eq_iff (ω' : Alternating E ℝ 2) (β' : Alternating E ℂ 2) (N₀' N'
+  : Alternating E ℂ 3) :
     orbit ω' β' N₀' N' = orbit ω β N₀ N ↔
     (ω', β', N₀', N') ∈ orbit ω β N₀ N := by
   constructor
@@ -102,7 +101,8 @@ theorem orbit_eq_iff (ω' : Alternating E ℝ 2) (β' : Alternating E ℂ 2) (N�
 theorem image_orbit (L : F →L[ℝ] E) :
     (fun t => (Alternating.pull L t.1, Alternating.pull L t.2.1,
       Alternating.pull L t.2.2.1, Alternating.pull L t.2.2.2)) '' orbit ω β N₀ N =
-    orbit (Alternating.pull L ω) (Alternating.pull L β) (Alternating.pull L N₀) (Alternating.pull L N) := by
+    orbit (Alternating.pull L ω) (Alternating.pull L β) (Alternating.pull L N₀)
+      (Alternating.pull L N) := by
   apply Set.Subset.antisymm
   · rintro _ ⟨_, ⟨z, hz, rfl | rfl⟩, rfl⟩
     · exact ⟨z, hz, Or.inl rfl⟩
@@ -163,4 +163,4 @@ end Yamabe.Monopole.TwistedAlmostKahler
 
 end
 
-end OAI
+end ExoticFourSphere

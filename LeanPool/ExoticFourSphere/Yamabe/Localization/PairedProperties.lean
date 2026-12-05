@@ -26,13 +26,11 @@ import Mathlib.Tactic.NormNum
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.TemporalGaugeSobolev
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.BoundaryRegularity
 
-namespace OAI
-
 /-!
 Restriction and gauge action for the paired problem.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Localization.Seam.PairEstimates
 
@@ -96,7 +94,8 @@ public theorem smoothable :
 public theorem memAlcove : P.φ ∈ Chambers.alcove := P.p.labels_subset_alcove P.label
 
 /-- We can run a solo test with an auxiliary cap. -/
-public theorem dummy : ∃ y, P.solvesCap y ∧ P.capTrace y = referenceTrace P.φ ∧ P.capSize y = 0 := by
+public theorem dummy : ∃ y, P.solvesCap y ∧ P.capTrace y = referenceTrace P.φ ∧ P.capSize y = 0
+  := by
   have h := Slope.root_labels P.label
   exact ⟨Cigar.capField P.φ, Cigar.f_capField h, Cigar.tr_capField h,
     DegreeGluing.tubeSize_capField P.label⟩
@@ -154,7 +153,8 @@ theorem clamp_act (g x) : P.clamp (P.actE g x) = P.clamp x :=
 theorem exteriorSize_act {g} (hg : P.dirE g) (θ x) : P.exteriorSize θ
     (P.actE g x) = P.exteriorSize θ x :=
   tubeSize_act P.exteriorEstimates.tube P.widthE P.exteriorEstimates.bundle (θ := θ) (g := g)
-    (fixes ((collarProblem_traceGauge_eq_one_iff P.exteriorEstimates g).mpr hg) (referenceTrace θ)) x
+    (fixes ((collarProblem_traceGauge_eq_one_iff P.exteriorEstimates g).mpr hg) (referenceTrace
+      θ)) x
 
 theorem capSize_act {k} (hk : P.dirC k) (y) : P.capSize (capAct k y) = P.capSize y :=
   tubeSize_act P.capEstimates.tube P.widthC P.capEstimates.bundle (θ := P.φ) (g := k)
@@ -162,16 +162,19 @@ theorem capSize_act {k} (hk : P.dirC k) (y) : P.capSize (capAct k y) = P.capSize
 
 theorem exteriorTrace_act {g} (hg : P.dirE g) (x) : P.exteriorTrace
     (P.actE g x) = P.exteriorTrace x :=
-  trace_act (collarProblem_good P.exteriorEstimates) ((collarProblem_traceGauge_eq_one_iff P.exteriorEstimates g).mpr hg) x
+  trace_act (collarProblem_good P.exteriorEstimates) ((collarProblem_traceGauge_eq_one_iff
+    P.exteriorEstimates g).mpr hg) x
 
 theorem capTrace_act {k} (hk : P.dirC k) (y) : P.capTrace (capAct k y) = P.capTrace y :=
-  trace_act (collarProblem_good P.capEstimates) ((collarProblem_traceGauge_eq_one_iff P.capEstimates k).mpr hk) y
+  trace_act (collarProblem_good P.capEstimates) ((collarProblem_traceGauge_eq_one_iff
+    P.capEstimates k).mpr hk) y
 
 variable {P}
 variable {tx : Bool}
 
 /-- Gauge invariance of the paired test. -/
-public theorem Solves.act {θ h x y g k} (liv : P.Solves tx θ h x y) (hg : P.dirE g) (hk : P.dirC k) :
+public theorem Solves.act {θ h x y g k} (liv : P.Solves tx θ h x y) (hg : P.dirE g) (hk
+  : P.dirC k) :
     P.Solves tx θ h (P.actE g x) (capAct k y) where
   memAlcove := liv.memAlcove
   parameterRange := liv.parameterRange
@@ -207,7 +210,8 @@ public theorem Solves.edges {θ h x y} (liv : P.Solves tx θ h x y) :
   parameterRange := liv.parameterRange
   exteriorTrace := by
     funext z
-    rw [exteriorTrace, TangentialTrace.coeTrace_symm_apply, P.exteriorEstimates.configurationTrace_eval]
+    rw [exteriorTrace, TangentialTrace.coeTrace_symm_apply,
+      P.exteriorEstimates.configurationTrace_eval]
   capTrace := by
     funext z
     rw [capTrace, TangentialTrace.coeTrace_symm_apply, P.capEstimates.configurationTrace_eval]
@@ -215,9 +219,11 @@ public theorem Solves.edges {θ h x y} (liv : P.Solves tx θ h x y) :
   capSize := liv.capSize
 
 public theorem Solves.raw {θ h x y} (liv : P.Solves tx θ h x y) (cl : P.SmoothPair x y) :
-    BoundedSolutions P.s P.e P.p tx P.φ θ h (P.exteriorTrace x) (P.capTrace y) P.ρ (configuration x) (configuration y) where
+    BoundedSolutions P.s P.e P.p tx P.φ θ h (P.exteriorTrace x) (P.capTrace y) P.ρ
+      (configuration x) (configuration y) where
   smoothExterior := cl.1
-  solvesExterior := (Q_eq_zero_iff _ gaugeOrder P.exteriorEstimates.validEquation _).mp liv.solvesExterior
+  solvesExterior := (Q_eq_zero_iff _ gaugeOrder P.exteriorEstimates.validEquation _).mp
+    liv.solvesExterior
   smoothCap := cl.2
   solvesCap := (Q_eq_zero_iff _ gaugeOrder P.capEstimates.validEquation _).mp liv.solvesCap
   edges := liv.edges
@@ -278,7 +284,8 @@ public theorem live_limit {θ : ℕ → TorusAngles} {h : ℕ → ℝ}
     P.Solves tx θ₀ h₀ x₀ y₀ where
   memAlcove := alc
   parameterRange := h01
-  solvesExterior := P.closed_solvesExterior.mem_of_tendsto hx (.of_forall fun i => (liv i).solvesExterior)
+  solvesExterior := P.closed_solvesExterior.mem_of_tendsto hx (.of_forall fun i =>
+    (liv i).solvesExterior)
   solvesCap := P.closed_solvesCap.mem_of_tendsto hy (.of_forall fun i => (liv i).solvesCap)
   test := TraceTest.lim hθ hh
     (apply_lim P.continuous_exteriorTrace hx)
@@ -294,4 +301,4 @@ end PairedProblem
 
 end Yamabe.Localization.Seam.PairEstimates
 
-end OAI
+end ExoticFourSphere

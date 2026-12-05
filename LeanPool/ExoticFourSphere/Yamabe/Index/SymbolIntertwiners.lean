@@ -12,9 +12,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Gauge.DiracRepresentation
 import LeanPool.ExoticFourSphere.Yamabe.Index.ChiralCharacter
 import LeanPool.ExoticFourSphere.Yamabe.Index.TwistedCharacter
 
-namespace OAI
+/-!
+# Index: Symbol Intertwiners
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 namespace Yamabe.Index
 
@@ -33,7 +36,8 @@ variable {E F : Type}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-private lemma Character.ModelCharacter.ofShows {k : K} {r : SymbolData E F} [FiniteDimensional ℝ F] {χ : U → ℝ}
+private lemma Character.ModelCharacter.ofShows {k : K} {r : SymbolData E F} [FiniteDimensional ℝ
+  F] {χ : U → ℝ}
     (h : HasTargetCharacter k r χ) : ModelCharacter (r.symbolModel k) χ :=
   h.pattern _ _ (together_clutch k)
 
@@ -115,10 +119,13 @@ public theorem asdExchange (k : Fin 3 → ℤ) :
   ((asd k).prod scalar.dbl).test (((tri _).prod (tri _)).prod (tri _)) (exchangeD k)
 
 public theorem diagonal :
-    ∃ (a : Spinor ≃L[ℝ] AntiSelfDual.Target GaugeAlgebra) (b : Spinor ≃L[ℝ] AntiSelfDual.Source GaugeAlgebra),
+    ∃ (a : Spinor ≃L[ℝ] AntiSelfDual.Target GaugeAlgebra) (b : Spinor ≃L[ℝ] AntiSelfDual.Source
+      GaugeAlgebra),
       (∀ v x, Gauge.asdSymbol.flip.σ v (a x) = b (spinorCliffordPair.σ v x)) ∧
-      (∀ t x, Gauge.asdSymbol.flip.ρ (SpinGaugeGroup.split t) (a x) = a (spinorCliffordPair.ρ (SpinGaugeGroup.split t) x)) ∧
-      (∀ t x, Gauge.asdSymbol.flip.τ (SpinGaugeGroup.split t) (b x) = b (spinorCliffordPair.τ (SpinGaugeGroup.split t) x)) := by
+      (∀ t x, Gauge.asdSymbol.flip.ρ (SpinGaugeGroup.split t) (a x)
+        = a (spinorCliffordPair.ρ (SpinGaugeGroup.split t) x)) ∧
+      (∀ t x, Gauge.asdSymbol.flip.τ (SpinGaugeGroup.split t) (b x)
+        = b (spinorCliffordPair.τ (SpinGaugeGroup.split t) x)) := by
   let k : K := fun _ => -1
   let w : SO4 → U := fun t => (fun _ => (Spin4.pick t).1, (Spin4.pick t).2)
   have hw (t) : together k (w t) = SpinGaugeGroup.split t := by
@@ -129,4 +136,4 @@ public theorem diagonal :
 
 end Yamabe.Index
 
-end OAI
+end ExoticFourSphere

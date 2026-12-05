@@ -11,9 +11,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleLinearEquiv
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Basic
 import Mathlib.Analysis.SpecialFunctions.Exponential
 
-namespace OAI
-
 /-! Instantiate the tube theorem for the lifted gauge group. -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -69,4 +69,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

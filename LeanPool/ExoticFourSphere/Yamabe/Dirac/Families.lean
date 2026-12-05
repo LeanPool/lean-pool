@@ -12,11 +12,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.FamilyTensors
 
-namespace OAI
-
 /-!
 # Dirac families
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -52,10 +52,11 @@ theorem EquivariantSymbol.vw_operatorWithin_family (he : EquivariantSymbol rot �
       (fun z ↦ operatorWithin σ (θ z.1) ρ P (A z.1) (v z.1) s z.2) (Prod.snd ⁻¹' s) (p,x) := by
   have hc := he.vw_contract (P := P.pull Prod.snd) (R := (tangentBundle X).pull Prod.snd)
     hθ.1 (hθ.2.self_of_nhdsWithin (mem_insert _ _))
-  exact hc.clm_apply ((hA.push ρ hx hs (hP.of_le le_top)).covariantDerivativeWithin hx hs (hP.push ρ) (v := v) hv)
+  exact hc.clm_apply ((hA.push ρ hx hs (hP.of_le le_top)).covariantDerivativeWithin hx hs
+    (hP.push ρ) (v := v) hv)
 
 end Yamabe.Dirac
 
 end
 end
-end OAI
+end ExoticFourSphere

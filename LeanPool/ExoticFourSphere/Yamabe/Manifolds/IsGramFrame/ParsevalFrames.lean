@@ -12,11 +12,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Bundle
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 
-namespace OAI
-
 /-!
 # Local Parseval frames; orthonormal bases
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -40,7 +40,8 @@ theorem extend_frame (hg : P.SmoothFiberMetricWithin n g s x)
   have hi (y) : IsGramIso h₀ (h y) (P.frame x y) := by
     simpa only [h, ContinuousLinearEquiv.symm_apply_apply] using P.isGramIso_frame x y (h y)
   have hh (y) : IsGram (h y) := (hi y).isGram_iff.mp hg.isGram_frame
-  have hv : P.SmoothFiberMetricWithin n h s x := ⟨smoothSectionWithin_frame_apply smoothWithin_const, .of_forall hh⟩
+  have hv : P.SmoothFiberMetricWithin n h s x := ⟨smoothSectionWithin_frame_apply
+    smoothWithin_const, .of_forall hh⟩
   have hi₀ := hi x
   rw [he] at hi₀
   let b₀ := fun i => (P.frame x x).toContinuousLinearMap.inverse (b i)
@@ -115,4 +116,4 @@ end Yamabe.Manifolds.IsGramFrame
 
 end
 
-end OAI
+end ExoticFourSphere

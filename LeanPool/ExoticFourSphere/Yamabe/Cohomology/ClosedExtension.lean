@@ -12,8 +12,6 @@ public import Mathlib.Topology.GDelta.MetrizableSpace
 public import Mathlib.Topology.Sets.Opens
 import LeanPool.ExoticFourSphere.Yamabe.Cohomology.Prism
 
-namespace OAI
-
 /-!
 # Extension near closed subsets
 
@@ -30,6 +28,8 @@ each point of X along its neighbourhood filter in Y. On raw Alexander–Spanier 
 pullback and prism homotopy against the identity. This works modulo locally-zero
 near X. Finally cut off near the desired support.
 -/
+
+namespace ExoticFourSphere
 
 open Set Filter Topology TopologicalSpace
 
@@ -148,7 +148,8 @@ theorem RationalComplex.HasDegree.extend {n : ℤ} (ha : (cochainComplex X).HasD
     (hi : IsClosedEmbedding i) (hu : IsOpen U) (hs : supp a ⊆ i ⁻¹' U) :
     ∃ c : cochainComplex Y, cochainComplex.pull i c = a ∧
       i ⁻¹' supp c ⊆ supp a ∧
-      i ⁻¹' supp ((cochainComplex Y).d c) ⊆ supp ((cochainComplex X).d a) ∧ supp c ⊆ U ∧ (cochainComplex Y).HasDegree n c := by
+      i ⁻¹' supp ((cochainComplex Y).d c) ⊆ supp ((cochainComplex X).d a) ∧ supp c ⊆ U ∧
+        (cochainComplex Y).HasDegree n c := by
   obtain ⟨c, hc, hcs, hcd, hcu⟩ := cochainComplex.extend hi a hu hs
   refine ⟨(cochainComplex Y).p n c, ?_, (preimage_mono (supp_p ..)).trans hcs, ?_,
       (supp_p ..).trans hcu, (cochainComplex Y).hasDegree_p ..⟩
@@ -180,13 +181,15 @@ theorem taut_surjective (hi : IsClosedEmbedding i) (α : H X) :
     ∃ (U : Opens Y) (h : ∀ x, i x ∈ U) (β : H U),
       pull (⟨_, i.continuous.subtype_mk h⟩ : C(X, U)) β = α := by
   obtain ⟨a, ha, rfl⟩ := (cochainComplex X).cl_surjective α
-  obtain ⟨c, hc, hnear, _⟩ := cochainComplex.extend_aux (a := a) (b := 0) hi (by simp [ha]) (by simp)
+  obtain ⟨c, hc, hnear, _⟩ := cochainComplex.extend_aux (a := a) (b :=
+    0) hi (by simp [ha]) (by simp)
   let U : Opens Y := ⟨(supp ((cochainComplex Y).d c))ᶜ, (isClosed_supp _).isOpen_compl⟩
   let j : C(U, Y) := ⟨Subtype.val, continuous_subtype_val⟩
   have hp : (cochainComplex U).d (cochainComplex.pull j c) = 0 := by
     rw [cochainComplex.d_pull, ← map_zero (cochainComplex.pull j)]
     exact GermEq.ext fun y => (notMem_supp.mp y.property).pull
-  refine ⟨U, fun x => notMem_supp.mpr (hnear x), (cochainComplex U).cl (cochainComplex.pull j c), ?_⟩
+  refine ⟨U, fun x => notMem_supp.mpr (hnear x), (cochainComplex U).cl (cochainComplex.pull j
+    c), ?_⟩
   rw [pull_cl _ hp, ← cochainComplex.pull_comp]
   exact congrArg (cochainComplex X).cl hc
 
@@ -196,4 +199,4 @@ end
 
 end Yamabe.Cohomology.AlexanderSpanier
 
-end OAI
+end ExoticFourSphere

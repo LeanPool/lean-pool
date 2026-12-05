@@ -27,12 +27,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Curvature
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ParameterDomains
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 
-namespace OAI
-
 /-! Temporal gauge bounds for Sobolev data. -/
 
+namespace ExoticFourSphere
+
 noncomputable section
-set_option autoImplicit false
 open scoped Yamabe.NormedInstances
 
 namespace Yamabe.TorusCap.Boundary.TemporalGauge
@@ -63,12 +62,14 @@ public theorem continuous_tubeSize (ht : t.Regular) (hw : 1/8 < t.width) (hB : B
 omit [MeasurableSpace X] [BorelSpace X] in
 public theorem tubeSize_act (ht : t.Regular) (hw : 1/8 < t.width) (hB : B.Compatible t)
     {θ : TorusAngles} {g : SobolevGaugeGroup B.bundle (gaugeOrder + 2)}
-    (href : traceGaugeAction.act (gaugeTrace t B (gaugeOrder + 2) g) (referenceTrace θ) = referenceTrace θ)
+    (href : traceGaugeAction.act (gaugeTrace t B (gaugeOrder + 2) g) (referenceTrace θ)
+      = referenceTrace θ)
     (x : ConfigurationSpace B.bundle (gaugeOrder + 1)) :
     tubeSize t B θ (configuration ((configurationAction B.bundle (gaugeOrder + 1)).act g x)) =
       tubeSize t B θ (configuration x) := by
   rw [config_configurationAction_act]
-  have hx : B.bundle.SmoothConfig 6 (configuration x) := (sobolevConfig_config x).xSm_of_le 6 ord_six
+  have hx : B.bundle.SmoothConfig 6 (configuration x) := (sobolevConfig_config x).xSm_of_le 6
+    ord_six
   have hg : B.bundle.GaugeOn B.bundle 7 g.val univ :=
     ⟨fun a _ => g.hSm ord_seven a, fun a _ => g.rot a⟩
   apply (via_cut ht hw hB isOpen_univ (subset_univ _) (fun a _ => hx a) hg).size_eq_of_reference
@@ -89,13 +90,15 @@ private def extendG (u : BoundaryGauges) (x : Cyl) : SpinGaugeGroup :=
 private theorem smooth_uncurry_extendG : Smooth 7 (Function.uncurry extendG) := by
   have hu : Smooth 7 (fun p : BoundaryGauges × Tor3 => p.1 p.2) :=
     GaugeTrace.smooth_apply (k := 7) ord_seven
-  exact (SpinGaugeGroup.gauge.smooth.of_le le_top).comp (hu.comp (smooth_id.fst.prodMk smooth_id.snd.snd))
+  exact (SpinGaugeGroup.gauge.smooth.of_le le_top).comp (hu.comp (smooth_id.fst.prodMk
+    smooth_id.snd.snd))
 
 private theorem gauge_extendG (u : BoundaryGauges) (s : Set Cyl) :
     P0.GaugeOn P0 7 (extendG u) s := by
   have h : SmoothOn 7 (extendG u) s :=
     smooth_uncurry_extendG.comp_smoothOn (smoothOn_const.prodMk smoothOn_id)
-  exact ⟨smoothBundleMapOn_one_left.mpr (smoothFrameOn_one.mpr h), fun _ _ => SpinGaugeGroup.rot_gauge _⟩
+  exact ⟨smoothBundleMapOn_one_left.mpr (smoothFrameOn_one.mpr h), fun _ _ =>
+    SpinGaugeGroup.rot_gauge _⟩
 
 private theorem hConv_extendG {I : Type} {l : Filter I} {τ : I → BoundaryGauges}
     (hτ : Tendsto τ l (𝓝 1)) (s : Set Cyl) :
@@ -138,7 +141,8 @@ public theorem tendsto_size_zero {side : Side} {θ : TorusAngles}
       (by decide : (1 : ℕ∞) ≤ 6)
     rw [curvatureWithin_mono_of_mem_nhdsWithin hx hs hu
       (mem_of_superset self_mem_nhdsWithin hslab)
-      (show P0.adjointGaugeBundle.RegularWithin 2 U x from regularWithin_one.push SpinGaugeGroup.adj) hx'.A,
+      (show P0.adjointGaugeBundle.RegularWithin 2 U x from regularWithin_one.push
+        SpinGaugeGroup.adj) hx'.A,
       curvatureWithin_of_mem_nhds (hU.mem_nhds (hslab hx))]
     exact hflat _ (hslab hx)
   have hc' := hc.actWithin regularOn_one regularOn_one hs (hConv_extendG hτ _)
@@ -160,4 +164,4 @@ public theorem tendsto_size_zero {side : Side} {θ : TorusAngles}
 end Yamabe.TorusCap.Boundary.TemporalGauge
 
 end
-end OAI
+end ExoticFourSphere

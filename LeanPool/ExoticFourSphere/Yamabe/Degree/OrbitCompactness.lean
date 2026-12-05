@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Degree.GaugeDegree
 public import LeanPool.ExoticFourSphere.Yamabe.Degree.UpperCompactness
 public import LeanPool.ExoticFourSphere.Yamabe.Degree.FamilyContinuity
 
-namespace OAI
-
 /-!
 # Persistence of upper compactness for quotient families
 
@@ -20,9 +18,10 @@ up to change of gauge. In particular if one has gauge-invariant local informatio
 it extends uniformly to nearby fibers.
 -/
 
+namespace ExoticFourSphere
+
 public section
 
-set_option autoImplicit false
 
 open Set Filter Topology
 open scoped ContDiff
@@ -43,7 +42,7 @@ omit [LieGroup G] [CompleteSpace X] in
 /-- Transfer information in a neighborhood upstairs to an orbit-space neighborhood,
 using openness of the quotient map. -/
 theorem eventually_rep {p : P} {x : X} {r : P → X → Prop}
-    (h : ∀ᶠ w in 𝓝 (p,x), r w.1 w.2) :
+    (h : ∀ᶠ w in 𝓝 (p, x), r w.1 w.2) :
     ∀ᶠ z in 𝓝 (p,a.orbitProjection x), ∃ y, a.orbitProjection y = z.2 ∧ r z.1 y := by
   obtain ⟨U,hU,V,hV,hUV⟩ := mem_nhds_prod_iff.mp h
   filter_upwards [prod_mem_nhds hU (a.isOpenMap_q.image_mem_nhds hV)]
@@ -53,7 +52,7 @@ theorem eventually_rep {p : P} {x : X} {r : P → X → Prop}
 omit [LieGroup G] [CompleteSpace X] in
 theorem UpperCompact.eventually_exists_rep {p : P} {k : P → Set X} {r : P → X → Prop}
     (h : UpperCompact (fun q => a.orbitProjection '' k q) p)
-    (hr : ∀ x ∈ k p, ∀ᶠ w in 𝓝 (p,x), r w.1 w.2) :
+    (hr : ∀ x ∈ k p, ∀ᶠ w in 𝓝 (p, x), r w.1 w.2) :
     ∀ᶠ q in 𝓝 p, ∀ x ∈ k q, ∃ g, r q (a.act g x) := by
   have hu : ∀ᶠ q in 𝓝 p, ∀ z ∈ a.orbitProjection '' k q, ∃ y, a.orbitProjection y = z ∧ r q y := by
     apply h.eventually_forall
@@ -67,7 +66,7 @@ theorem UpperCompact.eventually_exists_rep {p : P} {k : P → Set X} {r : P → 
 omit [LieGroup G] [CompleteSpace X] in
 theorem UpperCompact.eventually_invariant {p : P} {k : P → Set X} {r : P → X → Prop}
     (h : UpperCompact (fun q => a.orbitProjection '' k q) p)
-    (hr : ∀ x ∈ k p, ∀ᶠ w in 𝓝 (p,x), r w.1 w.2)
+    (hr : ∀ x ∈ k p, ∀ᶠ w in 𝓝 (p, x), r w.1 w.2)
     (hi : ∀ᶠ q in 𝓝 p, ∀ x, r q x → ∀ g, r q (a.act g x)) :
     ∀ᶠ q in 𝓝 p, ∀ x ∈ k q, r q x := by
   filter_upwards [h.eventually_exists_rep hr,hi] with q hq hqi x hx
@@ -104,11 +103,12 @@ theorem IsolatedFamilyAt.eventually_eq
 
 /-- Reorient, by pair-orientation transport along straight segments.
 Mathematically meaningful when segments are good. -/
-@[expose] noncomputable def reorient {f : X → Y} (o : OrientationField a f) (g : X → Y) : OrientationField a g :=
+@[expose] noncomputable def reorient {f : X → Y} (o : OrientationField a f) (g : X → Y)
+  : OrientationField a g :=
   fun x => OperatorPair.segmentTransport (linearization a f x) (linearization a g x) (o x)
 
 end Yamabe.Degree
 
 end
 
-end OAI
+end ExoticFourSphere

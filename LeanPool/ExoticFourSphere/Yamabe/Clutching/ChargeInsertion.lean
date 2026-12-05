@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Curvature
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MeasuredManifold
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Orientation.Standard
 
-namespace OAI
-
 /-!
 # Charge insertion
 
@@ -21,7 +19,7 @@ multiply, adding the weights, by nesting two insertions at disjoint
 radial scales.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.Clutching.Normalize
@@ -36,7 +34,8 @@ venue X E4
 abbrev trivB (X : Type) : Bundle X AdjointGaugeGroup := 1
 
 /-- Change of potential by a frame on the trivial bundle. -/
-abbrev act (g : X → AdjointGaugeGroup) (A : Connection X AdjointGaugeGroup) := (trivB X).potential g A
+abbrev act (g : X → AdjointGaugeGroup) (A : Connection X AdjointGaugeGroup) :=
+  (trivB X).potential g A
 
 variable {A B : Connection X AdjointGaugeGroup} {g h : X → AdjointGaugeGroup} {x : X}
 
@@ -58,7 +57,8 @@ theorem act_mul (hg : SmoothWithin ⊤ g univ x) (hh : SmoothWithin ⊤ h univ x
     act (g * h) A x = act h (act g A) x := by
   unfold act Bundle.potential Bundle.potentialWithin
   rw [mul_inv_rev]
-  exact (Bundle.gaugeWithin_gaugeWithin (mem_univ x) uniqueDiffOnLeaves_univ Bundle.regularWithin_one Bundle.regularWithin_one Bundle.regularWithin_one
+  exact (Bundle.gaugeWithin_gaugeWithin (mem_univ x) uniqueDiffOnLeaves_univ
+    Bundle.regularWithin_one Bundle.regularWithin_one Bundle.regularWithin_one
     (Bundle.smoothFrameWithin_one.mpr (hg.ginv.of_le le_top)).smoothBundleMapWithin
     (Bundle.smoothFrameWithin_one.mpr (hh.ginv.of_le le_top)).smoothBundleMapWithin A).symm
 
@@ -69,17 +69,20 @@ theorem smooth_zero (x : X) : (trivB X).SmoothConnectionWithin ⊤ 0 univ x :=
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] in
-theorem smooth_act (hg : SmoothWithin ⊤ g univ x) (hA : (trivB X).SmoothConnectionWithin ⊤ A univ x) :
+theorem smooth_act (hg : SmoothWithin ⊤ g univ x) (hA : (trivB X).SmoothConnectionWithin ⊤ A
+  univ x) :
     (trivB X).SmoothConnectionWithin ⊤ (act g A) univ x :=
   Bundle.smoothConnectionWithin_one_iff.mpr
-    (hA.potentialWithin (mem_univ x) uniqueDiffOnLeaves_univ Bundle.regularWithin_one (Bundle.smoothFrameWithin_one.mpr (hg.of_le le_top)))
+    (hA.potentialWithin (mem_univ x) uniqueDiffOnLeaves_univ Bundle.regularWithin_one
+      (Bundle.smoothFrameWithin_one.mpr (hg.of_le le_top)))
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] in
 theorem chernWeil_act (hg : SmoothWithin ⊤ g univ x)
     (hA : (trivB X).SmoothConnectionWithin ⊤ A univ x) (i : Node) :
     chernWeil 1 (act g A) i x = chernWeil 1 A i x :=
-  chernWeilWithin_potW (mem_univ x) uniqueDiffOnLeaves_univ Bundle.regularWithin_one (Bundle.smoothFrameWithin_one.mpr (hg.of_le le_top))
+  chernWeilWithin_potW (mem_univ x) uniqueDiffOnLeaves_univ Bundle.regularWithin_one
+    (Bundle.smoothFrameWithin_one.mpr (hg.of_le le_top))
     (hA.of_le le_top) i
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
@@ -156,7 +159,8 @@ lemma Realized.mul {g h : Clutch} {q r : Weight}
     filter_upwards [continuous_norm.continuousAt.eventually (lt_mem_nhds hx)] with y hy
     exact ⟨by simp [C, hBo y hy], hBo y hy⟩
   have patch (x : E4) :
-      Bundle.SmoothConnectionWithin T ⊤ C univ x ∧ ∀ i, chernWeil 1 C i x = chernWeil 1 A i x + chernWeil 1 B i x := by
+      Bundle.SmoothConnectionWithin T ⊤ C univ x ∧ ∀ i, chernWeil 1 C i x = chernWeil 1 A i x
+        + chernWeil 1 B i x := by
     rcases lt_or_ge ‖x‖ a with hx|hx
     · obtain ⟨hc, ha⟩ := inner x hx
       exact ⟨smooth_congr hc (hB x),
@@ -164,7 +168,8 @@ lemma Realized.mul {g h : Clutch} {q r : Weight}
     · obtain ⟨hc, hb⟩ := outer x ((lt_min_iff.mp hb').1.trans_le hx)
       have hhx := hh.1 x (norm_pos_iff.mp (ha.trans_le hx))
       exact ⟨smooth_congr hc (smooth_act hhx (hA x)), fun i => by
-        rw [chernWeil_congr hc, chernWeil_congr hb, chernWeil_act hhx (hA x), chernWeil_act hhx (smooth_zero x),
+        rw [chernWeil_congr hc, chernWeil_congr hb, chernWeil_act hhx (hA x),
+          chernWeil_act hhx (smooth_zero x),
           chernWeil_triv_zero, add_zero]⟩
   refine ⟨C, fun x => (patch x).1,
     (inner 0 (by simpa using ha)).1.trans hBz, ?_, ?_⟩
@@ -205,7 +210,8 @@ private theorem gauge_congr {B C : Connection X AdjointGaugeGroup} {y : X}
   refine ⟨smooth_congr h ?_, fun i => (chernWeil_congr h i).trans ?_⟩
   · exact hB.gaugeWithin (mem_univ _) uniqueDiffOnLeaves_univ Bundle.regularWithin_one
       (hP.regularWithin.of_le le_top) (hf.smoothBundleMapWithin.of_le le_top)
-  · exact chernWeilWithin_gaugeW (mem_univ _) uniqueDiffOnLeaves_univ Bundle.regularWithin_one hP.regularWithin
+  · exact chernWeilWithin_gaugeW (mem_univ _) uniqueDiffOnLeaves_univ Bundle.regularWithin_one
+    hP.regularWithin
       (hf.smoothBundleMapWithin.of_le le_top) (hB.of_le le_top) i
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
@@ -221,14 +227,17 @@ private theorem overlap {y : X}
   have h1 : Connection.pull e' A y = Connection.pull e' (act g 0) y := by
     simp only [Connection.pull, Connection.pullWithin_apply, hA]
   have h2 : Connection.pull e' (act g 0) y = Bundle.gauge 1 1 ((g ∘ e')⁻¹) 0 y := by
-    have hh := Bundle.potentialWithin_pullWithin (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ (he.of_le le_top)
+    have hh := Bundle.potentialWithin_pullWithin (mem_univ _) uniqueDiffOnLeaves_univ
+      uniqueDiffOnLeaves_univ (he.of_le le_top)
       (mapsTo_univ _ _) (Bundle.smoothFrameWithin_one.mpr (hg.of_le le_top)) 0
     rw [Connection.pullWithin_zero] at hh
     exact hh.symm
   have hu : Bundle.SmoothBundleMapWithin 1 1 1 ((g ∘ e')⁻¹) univ y :=
-    (Bundle.smoothFrameWithin_one.mpr ((hg.comp he (mapsTo_univ _ _)).ginv.of_le le_top)).smoothBundleMapWithin
+    (Bundle.smoothFrameWithin_one.mpr ((hg.comp he (mapsTo_univ _ _)).ginv.of_le
+      le_top)).smoothBundleMapWithin
   refine (Bundle.gaugeWithin_congr_right (h1.trans h2)).trans ?_
-  refine (Bundle.gaugeWithin_gaugeWithin (mem_univ _) uniqueDiffOnLeaves_univ Bundle.regularWithin_one Bundle.regularWithin_one
+  refine (Bundle.gaugeWithin_gaugeWithin (mem_univ _) uniqueDiffOnLeaves_univ
+    Bundle.regularWithin_one Bundle.regularWithin_one
     (hP.regularWithin.of_le le_top) hu (hb.smoothBundleMapWithin.of_le le_top) _).trans ?_
   exact Bundle.gaugeWithin_congr (mem_univ _) (by simpa using h) rfl
 
@@ -241,7 +250,8 @@ private theorem transfer {C : Connection X AdjointGaugeGroup} (x : E4)
     (hC : chernWeil P C i (e x) = chernWeil 1 (Connection.pull e' A) i (e x)) :
     pullForm e (chernWeil P C i) x = chernWeil 1 A i x := by
   have eq : chernWeil 1 (Connection.pull e' A) i (e x) = pullForm e' (chernWeil 1 A i) (e x) :=
-    chernWeilWithin_pullW (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ (he'.of_le le_top)
+    chernWeilWithin_pullW (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ
+      (he'.of_le le_top)
       (mapsTo_univ _ _) Bundle.regularWithin_one ((hA _).of_le le_top) i
   have d := diff_comp (g := e') (f := e) (x := x) (he'.of_le le_top) ((he x).of_le le_top)
   rw [show e' ∘ e = id from funext hei, diff_id] at d
@@ -252,7 +262,8 @@ private theorem transfer {C : Connection X AdjointGaugeGroup} (x : E4)
   rw [hei, ← d]
   rfl
 
-omit [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized
+omit [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized
     X] in
 /-- Insert the connection in the chart and continue by zero in the
 exterior frame. -/
@@ -277,7 +288,8 @@ theorem Realized.insert {q : Weight} (hg : Realized g q)
     ((isCompact_closedBall _ _).image he.continuous).isClosed
   have inv {y} (hy : y ∈ range e) : SmoothWithin ⊤ e' univ y :=
     (he' y hy).smoothAt (hop.mem_nhds hy)
-  have bfw {y} (hy : y ∈ range e) : P.SmoothFrameWithin ⊤ b univ y := hb.smoothFrameAt (hop.mem_nhds hy)
+  have bfw {y} (hy : y ∈ range e) : P.SmoothFrameWithin ⊤ b univ y :=
+    hb.smoothFrameAt (hop.mem_nhds hy)
   have high {x : E4} (hx : e x ∉ K) : 1 < ‖x‖ :=
     lt_of_not_ge fun h => hx ⟨x, by simpa using h, rfl⟩
   have ne {x : E4} (hx : e x ∉ K) : x ≠ 0 := norm_pos_iff.mp (one_pos.trans (high hx))
@@ -297,9 +309,11 @@ theorem Realized.insert {q : Weight} (hg : Realized g q)
         exact ha x (high hyK)
     · exact ite_eq_right hy
   have inside {y} (hy : y ∈ range e) :
-      P.SmoothConnectionWithin ⊤ C univ y ∧ ∀ i, chernWeil P C i y = chernWeil 1 (Connection.pull e' A) i y := by
+      P.SmoothConnectionWithin ⊤ C univ y ∧ ∀ i, chernWeil P C i y
+        = chernWeil 1 (Connection.pull e' A) i y := by
     refine gauge_congr hP (bfw hy) ?_ ?_
-    · exact (hA _).pullWithin (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ ((inv hy).of_le le_top)
+    · exact (hA _).pullWithin (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ ((inv
+      hy).of_le le_top)
         (mapsTo_univ _ _) Bundle.regularWithin_one
     · filter_upwards [hop.mem_nhds hy] with z hz
       exact ite_eq_left hz
@@ -326,4 +340,4 @@ end Yamabe.Clutching.Normalize
 
 end
 
-end OAI
+end ExoticFourSphere

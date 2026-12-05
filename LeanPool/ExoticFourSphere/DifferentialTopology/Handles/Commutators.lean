@@ -10,13 +10,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.FramedArcs
 
 /-! Path transport and commutation relations obtained by moving an arc. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -97,7 +96,8 @@ lemma FramedFingerArc.exists_chart_in_neighborhood (v : FramedFingerArc U V R B 
   exact ⟨⟨g, A, r⟩, rfl, ⟨⟨a, b, d, z, f.mono m⟩, fun _ j => (i (m j)).2⟩,
     image_subset_iff.mpr fun _ j => (i (m j)).1⟩
 
-omit [SmoothRetract X] [TopologicalSpace X] in lemma arcImage_eq_range : arcImage g = range (axisPath g) := by
+omit [SmoothRetract X] [TopologicalSpace X] in lemma arcImage_eq_range : arcImage g
+  = range (axisPath g) := by
  ext y
  constructor
  · rintro ⟨⟨p, q⟩, m, rfl⟩
@@ -106,7 +106,8 @@ omit [SmoothRetract X] [TopologicalSpace X] in lemma arcImage_eq_range : arcImag
    exact ⟨(t.val, 0), ⟨t.prop, rfl⟩, rfl⟩
 
 lemma isCompact_axis : IsCompact fingerAxisSegment := isCompact_Icc.prod isCompact_singleton
-lemma FramedFingerArc.isCompact_arcImage (v : FramedFingerArc U V R B P g) : IsCompact (arcImage g) :=
+lemma FramedFingerArc.isCompact_arcImage (v : FramedFingerArc U V R B P g)
+  : IsCompact (arcImage g) :=
  isCompact_axis.image_of_continuousOn v.diffeoOn.cont
 
 lemma FramedFingerArc.finite_intersections_outside (v : FramedFingerArc U V R B P g) :
@@ -118,7 +119,8 @@ lemma FramedFingerArc.finite_intersections_outside (v : FramedFingerArc U V R B 
  · right; exact congr_arg g (Prod.ext j.1 i.2)
 
 lemma spine_parametrizedDimension : CountablyParametrized 1 fingerAxisSegment := by
- refine (countablyParametrized_source (n := 1) (R := timeInterval) (fun t => (t, (0 : normalThreeSpace))) (by fun_prop)
+ refine (countablyParametrized_source (n := 1) (R := timeInterval) (fun t => (t, (0
+   : normalThreeSpace))) (by fun_prop)
     (by simp [localDim_eq_finrank])).subset ?_
  rintro p ⟨x, y⟩
  exact ⟨_, x, Prod.ext rfl (show p.2 = 0 from y).symm⟩
@@ -133,4 +135,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

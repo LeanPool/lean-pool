@@ -11,13 +11,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Localization.DensityRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.MetricMeasure
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.KineticEnergy
 
-namespace OAI
-
 /-!
 Integration of the pointwise estimates on each piece of the decomposition.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -31,11 +29,13 @@ venues X E
 variable [CompactSpace X]
 
 variable {A C ε e t : ℝ}
-variable {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X}
+variable {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B
+  : Bundle X SpinGaugeGroup} {z : Configuration X}
 variable {d r : X → ℝ}
 
 omit [CompactSpace X] [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X]
-    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
+    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+      [RegularModel X ⊤] in
 private theorem cost_le_action (b : HybridGeometry X) (q : Equation X)
     (B : Bundle X SpinGaugeGroup) (z : Configuration X)
     (x : X) :
@@ -80,7 +80,8 @@ public theorem orbits (h : EstimateHypotheses b o q B z A C t)
   obtain ⟨h₁, h₂, h₃⟩ := s.orbit h hm (s.apriori h).spin hs.scale.1 hs.slack.1
   exact ⟨h₁, h₂, h₃⟩
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X] [RegularModel
     X ⊤] [CompactSpace X] in
 public theorem caps (hs : Energy.Small s.η ε e t)
     (hm : b.CutoffEstimates (HybridGeometry.torsionTolerance A) C ε e d r) :
@@ -111,7 +112,8 @@ public theorem clamp (h : EstimateHypotheses b o q B z A C t)
     (hm : b.CutoffEstimates (HybridGeometry.torsionTolerance A) C ε e d r) :
     regularOrbitIntegral b q z ≤ s.H := by
   apply s.clamp h (s.apriori h)
-  exact hm.mass_hi.trans (add_le_add le_rfl ((mul_le_of_le_one_left hs.scale.1.le (hs.slack.2.trans s.le)).trans (hs.scale.2.trans s.le)))
+  exact hm.mass_hi.trans (add_le_add le_rfl ((mul_le_of_le_one_left hs.scale.1.le
+    (hs.slack.2.trans s.le)).trans (hs.scale.2.trans s.le)))
 
 /-! ### Conclusions -/
 
@@ -142,7 +144,8 @@ public theorem free (h : EstimateHypotheses b o q B z A C t)
 public theorem rigid (h : EstimateHypotheses b o q B z A C t)
     (hex : b.FullyCalibrated (HybridGeometry.torsionTolerance A) C ε e)
     (hf : EnergyBounds b q B z s.L 0) :
-    q.nabla B z.A z.v = 0 ∧ ∀ x, (b.kahlerData x).distRegularOrbit (q.solderForm x) (z.v x) = 0 := by
+    q.nabla B z.A z.v = 0 ∧ ∀ x, (b.kahlerData x).distRegularOrbit (q.solderForm x) (z.v x) = 0
+      := by
   have : Measure.IsOpenPosMeasure q.metric.volumeMeasure := by
     rw [h.associatedEquation.metric]
     exact h.base.g.isOpenPosMeasure
@@ -156,7 +159,8 @@ public theorem rigid (h : EstimateHypotheses b o q B z A C t)
   · funext x
     have hi := (h.associatedEquation.good.solder x (mem_univ _)).2
     have hi' := hi.self_of_nhdsWithin (mem_insert ..)
-    exact (Equation.kineticDensity_eq_zero hi').mp (zero R.kineticDensity (q.kineticDensity_nonneg B z) hf.kineticDensity x)
+    exact (Equation.kineticDensity_eq_zero hi').mp (zero R.kineticDensity
+      (q.kineticDensity_nonneg B z) hf.kineticDensity x)
   · intro x
     have hg : regularOrbitIntegral b q z ≤ 0 := hf.clamp.trans (by rw [zero_div])
     have := zero R.regularOrbitDensity (fun y =>
@@ -167,4 +171,4 @@ end Yamabe.Localization.Energy.Bootstrap
 
 end
 
-end OAI
+end ExoticFourSphere

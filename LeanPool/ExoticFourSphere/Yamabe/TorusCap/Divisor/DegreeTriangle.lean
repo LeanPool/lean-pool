@@ -5,11 +5,10 @@ Authors: OpenAI
 -/
 module
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! An unoriented triangle relation on absolute degrees. -/
 
-set_option autoImplicit false
 
 @[expose] public section
 
@@ -24,4 +23,4 @@ end Yamabe.TorusCap.Divisor
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -14,7 +14,7 @@ The hexagonal coframe determines the flat metric and orthonormal frame on the bo
 torus.
 -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 A specific (hexagonal × orthogonal) marked flat 3-torus.
@@ -69,4 +69,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

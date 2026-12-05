@@ -8,7 +8,11 @@ module
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.Analysis.PSeries
 
-namespace OAI
+/-!
+# Sobolev: Modes Defs
+-/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -16,6 +20,7 @@ namespace Yamabe.Sobolev
 
 variable {ι : Type*} [Fintype ι]
 
+/-- Frequency weight defined by `(1 + ‖n‖) ^ s`. -/
 @[expose] def frequencyWeight (s : ℝ) (n : ι → ℤ) : ℝ := (1 + ‖n‖) ^ s
 
 variable {E : Type*} [NormedAddCommGroup E]
@@ -24,6 +29,7 @@ variable {E : Type*} [NormedAddCommGroup E]
   Summable (fun n => (frequencyWeight s n * ‖f n‖) ^ 2)
 
 @[ext] structure Modes (ι E : Type*) [Fintype ι] [NormedAddCommGroup E] (s : ℝ) where
+  /-- Coef of `Modes`, of type `(ι → ℤ) → E`. -/
   coef : (ι → ℤ) → E
   mem : WeightedSquareSummable s coef
 
@@ -32,7 +38,8 @@ lemma frequencyWeight_pos (s : ℝ) (n : ι → ℤ) : 0 < frequencyWeight s n :
 
 @[simp] lemma frequencyWeight_zero (n : ι → ℤ) : frequencyWeight 0 n = 1 := Real.rpow_zero _
 
-@[simp] lemma frequencyWeight_zero_freq (s : ℝ) : frequencyWeight s (0 : ι → ℤ) = 1 := by simp [frequencyWeight]
+@[simp] lemma frequencyWeight_zero_freq (s : ℝ) : frequencyWeight s (0 : ι → ℤ) = 1
+  := by simp [frequencyWeight]
 
 lemma frequencyWeight_mono {s t : ℝ} (h : s ≤ t) (n : ι → ℤ) :
     frequencyWeight s n ≤ frequencyWeight t n :=
@@ -45,7 +52,8 @@ lemma frequencyWeight_add (s t : ℝ) (n : ι → ℤ) : frequencyWeight
 lemma frequencyWeight_neg (s : ℝ) (n : ι → ℤ) : frequencyWeight (-s) n = (frequencyWeight s n)⁻¹ :=
   Real.rpow_neg (by positivity) _
 
-@[simp] lemma frequencyWeight_neg_freq (s : ℝ) (n : ι → ℤ) : frequencyWeight s (-n) = frequencyWeight s n := by simp [frequencyWeight]
+@[simp] lemma frequencyWeight_neg_freq (s : ℝ) (n : ι → ℤ) : frequencyWeight s (-n)
+  = frequencyWeight s n := by simp [frequencyWeight]
 
 @[simp] lemma frequencyWeight_one (n : ι → ℤ) : frequencyWeight 1 n = 1 + ‖n‖ := Real.rpow_one _
 
@@ -92,4 +100,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

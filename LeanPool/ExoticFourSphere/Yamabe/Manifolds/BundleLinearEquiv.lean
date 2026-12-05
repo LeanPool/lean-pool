@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.SmoothHo
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.LinearMaps
 
-namespace OAI
-
 /-!
 # Calculus on the general linear group
 
@@ -21,9 +19,10 @@ operations or their tensor constructions. When the source is complete, it suffic
 to show smoothness for the forward coefficients; see `smoothWithin_cle_iff`.
 -/
 
+namespace ExoticFourSphere
+
 public section
 noncomputable section
-set_option autoImplicit false
 
 open Filter Topology Set
 open scoped Yamabe.NormedInstances
@@ -47,7 +46,8 @@ theorem smoothWithin_cle_iff_pair : SmoothWithin n e s x ↔
   (smoothWithin_induced_iff isEmbedding_clePair.isInducing).trans
     ⟨fun h => ⟨h.fst, h.snd⟩, fun h => h.1.prodMk h.2⟩
 
-@[jet] theorem SmoothWithin.cle_coe (he : SmoothWithin n e s x) : SmoothWithin n (fun y => (e y : E →L[ℝ] F)) s x :=
+@[jet] theorem SmoothWithin.cle_coe (he : SmoothWithin n e s x) : SmoothWithin n (fun y => (e y
+  : E →L[ℝ] F)) s x :=
   (smoothWithin_cle_iff_pair.mp he).1
 
 theorem SmoothAt.cle_coe (he : SmoothAt n e x) : SmoothAt n (fun y => (e y : E →L[ℝ] F)) x :=
@@ -56,19 +56,24 @@ theorem SmoothAt.cle_coe (he : SmoothAt n e x) : SmoothAt n (fun y => (e y : E �
 theorem SmoothOn.cle_coe (he : SmoothOn n e s) : SmoothOn n (fun y => (e y : E →L[ℝ] F)) s :=
   fun x hx => SmoothWithin.cle_coe (he x hx)
 
-theorem Smooth.cle_coe (he : Smooth n e) : Smooth n (fun y => (e y : E →L[ℝ] F)) := fun x => SmoothWithin.cle_coe (he x)
+theorem Smooth.cle_coe (he : Smooth n e) : Smooth n (fun y => (e y : E →L[ℝ] F)) := fun x =>
+  SmoothWithin.cle_coe (he x)
 
-@[jet] theorem SmoothWithin.cle_symm (he : SmoothWithin n e s x) : SmoothWithin n (fun y => (e y).symm) s x :=
+@[jet] theorem SmoothWithin.cle_symm (he : SmoothWithin n e s x) : SmoothWithin n (fun y =>
+  (e y).symm) s x :=
   smoothWithin_cle_iff_pair.mpr (smoothWithin_cle_iff_pair.mp he).symm
 
 theorem SmoothAt.cle_symm (he : SmoothAt n e x) : SmoothAt n (fun y => (e y).symm) x :=
     SmoothWithin.cle_symm he
 
-theorem SmoothOn.cle_symm (he : SmoothOn n e s) : SmoothOn n (fun y => (e y).symm) s := fun x hx => SmoothWithin.cle_symm (he x hx)
+theorem SmoothOn.cle_symm (he : SmoothOn n e s) : SmoothOn n (fun y => (e y).symm) s :=
+  fun x hx => SmoothWithin.cle_symm (he x hx)
 
-theorem Smooth.cle_symm (he : Smooth n e) : Smooth n (fun y => (e y).symm) := fun x => SmoothWithin.cle_symm (he x)
+theorem Smooth.cle_symm (he : Smooth n e) : Smooth n (fun y => (e y).symm) := fun x =>
+  SmoothWithin.cle_symm (he x)
 
-@[jet] theorem SmoothWithin.cle_apply {u : X → E} (he : SmoothWithin n e s x) (hu : SmoothWithin n u s x) :
+@[jet] theorem SmoothWithin.cle_apply {u : X → E} (he : SmoothWithin n e s x) (hu
+  : SmoothWithin n u s x) :
     SmoothWithin n (fun y => e y (u y)) s x := he.cle_coe.clm_apply hu
 
 theorem SmoothAt.cle_apply {u : X → E} (he : SmoothAt n e x) (hu : SmoothAt n u x) :
@@ -80,7 +85,8 @@ theorem SmoothOn.cle_apply {u : X → E} (he : SmoothOn n e s) (hu : SmoothOn n 
 theorem Smooth.cle_apply {u : X → E} (he : Smooth n e) (hu : Smooth n u) :
     Smooth n (fun y => e y (u y)) := fun x => SmoothWithin.cle_apply (he x) (hu x)
 
-@[jet] theorem SmoothWithin.cle_trans {g : X → F ≃L[ℝ] G} (he : SmoothWithin n e s x) (hg : SmoothWithin n g s x) :
+@[jet] theorem SmoothWithin.cle_trans {g : X → F ≃L[ℝ] G} (he : SmoothWithin n e s x) (hg
+  : SmoothWithin n g s x) :
     SmoothWithin n (fun y => (e y).trans (g y)) s x :=
   smoothWithin_cle_iff_pair.mpr ⟨hg.cle_coe.clm_comp he.cle_coe,
     he.cle_symm.cle_coe.clm_comp hg.cle_symm.cle_coe⟩
@@ -89,7 +95,8 @@ theorem SmoothAt.cle_trans {g : X → F ≃L[ℝ] G} (he : SmoothAt n e x) (hg :
     SmoothAt n (fun y => (e y).trans (g y)) x := SmoothWithin.cle_trans he hg
 
 theorem SmoothOn.cle_trans {g : X → F ≃L[ℝ] G} (he : SmoothOn n e s) (hg : SmoothOn n g s) :
-    SmoothOn n (fun y => (e y).trans (g y)) s := fun x hx => SmoothWithin.cle_trans (he x hx) (hg x hx)
+    SmoothOn n (fun y => (e y).trans (g y)) s := fun x hx => SmoothWithin.cle_trans (he x hx)
+      (hg x hx)
 
 theorem Smooth.cle_trans {g : X → F ≃L[ℝ] G} (he : Smooth n e) (hg : Smooth n g) :
     Smooth n (fun y => (e y).trans (g y)) := fun x => SmoothWithin.cle_trans (he x) (hg x)
@@ -107,7 +114,8 @@ theorem SmoothAt.prodCongr (he : SmoothAt n e x) (hf : SmoothAt n f x) :
     SmoothAt n (fun y => (e y).prodCongr (f y)) x := SmoothWithin.prodCongr he hf
 
 theorem SmoothOn.prodCongr (he : SmoothOn n e s) (hf : SmoothOn n f s) :
-    SmoothOn n (fun y => (e y).prodCongr (f y)) s := fun x hx => SmoothWithin.prodCongr (he x hx) (hf x hx)
+    SmoothOn n (fun y => (e y).prodCongr (f y)) s := fun x hx =>
+      SmoothWithin.prodCongr (he x hx) (hf x hx)
 
 theorem Smooth.prodCongr (he : Smooth n e) (hf : Smooth n f) :
     Smooth n (fun y => (e y).prodCongr (f y)) := fun x => SmoothWithin.prodCongr (he x) (hf x)
@@ -135,7 +143,8 @@ theorem SmoothAt.arrowCongr (he : SmoothAt n e x) (hf : SmoothAt n f x) :
     SmoothAt n (fun y => (e y).arrowCongr (f y)) x := SmoothWithin.arrowCongr he hf
 
 theorem SmoothOn.arrowCongr (he : SmoothOn n e s) (hf : SmoothOn n f s) :
-    SmoothOn n (fun y => (e y).arrowCongr (f y)) s := fun x hx => SmoothWithin.arrowCongr (he x hx) (hf x hx)
+    SmoothOn n (fun y => (e y).arrowCongr (f y)) s := fun x hx =>
+      SmoothWithin.arrowCongr (he x hx) (hf x hx)
 
 theorem Smooth.arrowCongr (he : Smooth n e) (hf : Smooth n f) :
     Smooth n (fun y => (e y).arrowCongr (f y)) := fun x => SmoothWithin.arrowCongr (he x) (hf x)
@@ -200,4 +209,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

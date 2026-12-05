@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Boundary.TorusFrequencies
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.ModeDerivatives
 
-namespace OAI
-
 /-!
 Fourier multipliers for the collar Poisson operator.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -122,4 +122,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

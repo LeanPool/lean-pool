@@ -11,16 +11,19 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FramedBundle.NormalJets
 public import Mathlib.Topology.Algebra.ContinuousAffineMap
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Modes
 
-namespace OAI
+/-!
+# Boundary: Collar Trace Definitions
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public section
 
 noncomputable section
 namespace Yamabe.TorusCap.Boundary.Collar
 open Yamabe.Manifolds Yamabe.Monopole
 
-open Sobolev OAI.Yamabe.Boundary Gauge
+open Sobolev ExoticFourSphere.Yamabe.Boundary Gauge
 
 variable {X EX : Type} [TopologicalSpace X] [Space X] [Model X EX]
   [NormedAddCommGroup EX] [NormedSpace ℝ EX]
@@ -29,7 +32,8 @@ variable (t : Tube X Tor3) (B : FramedBundle X Tor3 SpinGaugeGroup) (m i : ℕ)
 
 /-- Normal jet of all physical field components. -/
 def configurationJets : ConfigurationSpace B.bundle m →ᴬ[ℝ] Trace (m - i) BoundaryFiber :=
-  Classical.epsilon fun f => ∀ x, (f x).coef = Jet.coeff t.side (configurationLocal t B (configuration x)) i
+  Classical.epsilon fun f => ∀ x, (f x).coef = Jet.coeff t.side (configurationLocal t B
+    (configuration x)) i
 
 /-- Normal jet of all physical variation components. -/
 def variationJets : ConfigurationSpace B.bundle m →L[ℝ] Trace (m - i) BoundaryFiber :=
@@ -59,4 +63,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

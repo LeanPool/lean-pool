@@ -11,13 +11,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Localization.EnergyPullback
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Differential
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 
-namespace OAI
-
 /-!
 Small energy bounds on the cap.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.Localization.Seam
@@ -41,14 +39,17 @@ theorem SmallEnergyOn.right
     (ready : GluingCompatible g b q)
     (smooth : b.whole.bundle.SmoothConfig ⊤ z) (sub : range g.right ⊆ s) :
     SmallEnergyOn (rightEq g b.rotationBundle q) b.right.bundle
-      ((b.whole.bundle.pull g.right).act b.right.bundle b.identifyRight (Configuration.pull g.right z))
+      ((b.whole.bundle.pull g.right).act b.right.bundle b.identifyRight (Configuration.pull
+        g.right z))
       L ε univ := by
   exact pull_smallEnergy ready.bundle.whole.regular_bundle ready.bundle.right.regular_bundle smooth
-    ready.glue.smooth_right ready.glue.invertible_right g.right_inv.injective ready.bundle.regular_right_map h sub
+    ready.glue.smooth_right ready.glue.invertible_right g.right_inv.injective
+      ready.bundle.regular_right_map h sub
 
 omit [NormedAddCommGroup EA] [NormedSpace ℝ EA] [FiniteDimensional ℝ EA] [Model A EA]
     [MeasurableSpace A] [T2Space A] [SecondCountableTopology A] [LocallyCompactSpace A]
-    [BorelSpace A] [Unparameterized A] [RegularModel A ⊤] EA [MeasurableSpace X] [T2Space X] [SecondCountableTopology
+    [BorelSpace A] [Unparameterized A] [RegularModel A ⊤] EA [MeasurableSpace X] [T2Space X]
+      [SecondCountableTopology
     X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [MeasurableSpace R] [T2Space R]
     [SecondCountableTopology R] [LocallyCompactSpace R] [BorelSpace R] [Unparameterized R]
     [FiniteDimensional ℝ EX] [FiniteDimensional ℝ ER] in
@@ -58,16 +59,19 @@ theorem curvSize_right
     (ready : GluingCompatible g b q)
     (smooth : b.whole.bundle.SmoothConfig ⊤ z) (r : R) :
     let q' := rightEq g b.rotationBundle q
-    let z' := (b.whole.bundle.pull g.right).act b.right.bundle b.identifyRight (Configuration.pull g.right z)
+    let z' := (b.whole.bundle.pull g.right).act b.right.bundle b.identifyRight
+      (Configuration.pull g.right z)
     ‖q'.Fplus b.right.bundle z'.A r‖ + ‖q'.Fminus b.right.bundle z'.A r‖ =
       ‖q.Fplus b.whole.bundle z.A (g.right r)‖ + ‖q.Fminus b.whole.bundle z.A (g.right r)‖ := by
   intro q' z'
-  have m (a : DensityComponent) : a.mag q' b.right.bundle z' r = a.mag q b.whole.bundle z (g.right r) :=
-    pull_mag ready.bundle.whole.regular_bundle ready.bundle.right.regular_bundle smooth ready.glue.smooth_right
+  have m (a : DensityComponent) : a.mag q' b.right.bundle z' r = a.mag q b.whole.bundle z
+    (g.right r) :=
+    pull_mag ready.bundle.whole.regular_bundle ready.bundle.right.regular_bundle smooth
+      ready.glue.smooth_right
       ready.glue.invertible_right ready.bundle.regular_right_map a r
   exact congrArg₂ (· + ·) (m .sd) (m .asd)
 
 end Yamabe.Localization.Seam
 
 end
-end OAI
+end ExoticFourSphere

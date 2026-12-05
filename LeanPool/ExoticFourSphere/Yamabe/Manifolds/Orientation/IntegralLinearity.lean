@@ -10,8 +10,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Fredholm.LinearSign
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
-namespace OAI
-
 /-!
 # Basic linearity and additivity of the integral of a form
 
@@ -19,6 +17,8 @@ Also orientation signs and coefficient maps.
 None of this needs finite dimensionality or continuity: just
 properties of the integral against a fixed reference measure.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -241,4 +241,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

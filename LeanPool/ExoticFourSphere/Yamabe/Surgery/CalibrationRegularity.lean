@@ -15,9 +15,10 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.AlternatingBundle
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframeWedgeIdentities
 
-namespace OAI
+/-! ## The pointwise FrameIdentities and phase comparison -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public noncomputable section
 namespace Yamabe.Surgery
 open Manifolds Filter Topology
@@ -30,8 +31,6 @@ variable {P Q X : Type}
   [TopologicalSpace Q] [Space Q]
   [TopologicalSpace X] [Space X] [Model X E]
   {p : P} {x : X}
-
-/-! ## The pointwise FrameIdentities and phase comparison -/
 
 namespace SignedCalibration
 section
@@ -76,7 +75,8 @@ lemma FrameIdentities.congr (h : FrameIdentities w e f a x)
     exact h.frame
 
 lemma FrameIdentities.l_eq (h : FrameIdentities w e f a x) (h' : FrameIdentities w' e' f' a' x)
-    (hq : ∀ᶠ y in 𝓝 x, (w y).weight = (w' y).weight) : (w x).logDerivative = (w' x).logDerivative := by
+    (hq : ∀ᶠ y in 𝓝 x, (w y).weight = (w' y).weight) : (w x).logDerivative
+      = (w' x).logDerivative := by
   rw [h.logDerivative, h'.logDerivative]
   exact congrArg _ (diff_congr (hq.mono fun _ => congrArg Real.log))
 
@@ -94,11 +94,13 @@ lemma FrameIdentities.unique (h : FrameIdentities w e f a x) (h' : FrameIdentiti
 -- to nearby points. Postcomposition by a *constant isomorphism* behaves
 -- naturally for exterior d even if a derivative falls back to garbage.
 private lemma dr_map_cle {n : ℕ} (L : F ≃L[ℝ] F) (a : Form X F n) (x : X) :
-    exteriorDerivative (fun y => Alternating.map L.toContinuousLinearMap (a y)) x = Alternating.map L.toContinuousLinearMap (exteriorDerivative a x) := by
+    exteriorDerivative (fun y => Alternating.map L.toContinuousLinearMap (a y)) x
+      = Alternating.map L.toContinuousLinearMap (exteriorDerivative a x) := by
   let M : Alternating E F n ≃L[ℝ] Alternating E F n := Alternating.frame 1 L
   let b := fun y => (a y).pull ((tangentBundle X).frame x y).toContinuousLinearMap
   have hd : diff (M ∘ b) x = (M : _ →L[ℝ] _) ∘L diff b x :=
-    M.comp_fderivWithin (f := b ∘ inverseCoord x) (uniqueDiffOnLeaves_univ.uniqueDiffWithinLeaf (Set.mem_univ x))
+    M.comp_fderivWithin (f := b ∘ inverseCoord x) (uniqueDiffOnLeaves_univ.uniqueDiffWithinLeaf
+      (Set.mem_univ x))
   change ContinuousAlternatingMap.alternatizeUncurryFin (diff (M ∘ b) x) =
     Alternating.map L.toContinuousLinearMap (.alternatizeUncurryFin (diff b x))
   rw [hd]
@@ -110,16 +112,19 @@ open Complex (I)
 private lemma weightedTorsion_transport (L : ℂ ≃L[ℝ] ℂ) (s : ℝ)
     (hL : ∀ c, L (I • c) = I • s • L c)
     (ha : a x = s • a' x)
-    (hb : (fun y => e y ⋏ᵢ f y) =ᶠ[𝓝 x] (fun y => Alternating.map L.toContinuousLinearMap (e' y ⋏ᵢ f' y)))
+    (hb : (fun y => e y ⋏ᵢ f y) =ᶠ[𝓝 x] (fun y => Alternating.map L.toContinuousLinearMap (e' y
+      ⋏ᵢ f' y)))
     (l : Alternating E ℝ 1) :
-    weightedTorsion e f a l x = Alternating.map L.toContinuousLinearMap (weightedTorsion e' f' a' l x) := by
+    weightedTorsion e f a l x = Alternating.map L.toContinuousLinearMap (weightedTorsion e' f'
+      a' l x) := by
   have hi (n : Alternating E ℂ 3) : Alternating.map L.toContinuousLinearMap (I • n) =
       I • s • Alternating.map L.toContinuousLinearMap n :=
     ContinuousAlternatingMap.ext fun v => hL (n v)
   have hb' : e x ⋏ᵢ f x = Alternating.map L.toContinuousLinearMap (e' x ⋏ᵢ f' x) := hb.self_of_nhds
   simp only [weightedTorsion]
   rw [dr_congr_aux hb, dr_map_cle L (fun y => e' y ⋏ᵢ f' y) x,
-    hb', ha, Alternating.scalarWedge_smul_left, Alternating.map_add_right, Alternating.map_add_right, hi, Alternating.map_scalarWedge, Alternating.map_scalarWedge]
+    hb', ha, Alternating.scalarWedge_smul_left, Alternating.map_add_right,
+      Alternating.map_add_right, hi, Alternating.map_scalarWedge, Alternating.map_scalarWedge]
 
 lemma weightedTorsion_phase (ha : a x = a' x) {z : ℂ} (hz : z ≠ 0)
     (hb : ∀ᶠ y in 𝓝 x, e y ⋏ᵢ f y = z • (e' y ⋏ᵢ f' y)) (l : Alternating E ℝ 1) :
@@ -128,7 +133,8 @@ lemma weightedTorsion_phase (ha : a x = a' x) {z : ℂ} (hz : z ≠ 0)
   exact weightedTorsion_transport L 1 (fun c => by rw [one_smul]; exact smul_comm z I c)
     (ha.trans (one_smul ℝ _).symm) hb l
 
-lemma FrameIdentities.eq_of_phase (h : FrameIdentities w e f a x) (h' : FrameIdentities w' e' f' a' x)
+lemma FrameIdentities.eq_of_phase (h : FrameIdentities w e f a x) (h'
+  : FrameIdentities w' e' f' a' x)
     (hg : (w x).metric = (w' x).metric) (hs : (w x).area = (w' x).area)
     (ha : a x = a' x)
     (hq : ∀ᶠ y in 𝓝 x, (w y).weight = (w' y).weight)
@@ -207,11 +213,14 @@ lemma RegularAt.logq (h : RegularAt w p x) :
   (log_smoothAt h.pos).comp_of_eq h.q rfl
 
 lemma RegularAt.l_eq' [Manifolds.RegularModel X ⊤] (h : RegularAt w p x) :
-    (w p x).logDerivative = (w p x).weight⁻¹ • Alternating.of1 (diff (fun y => (w p y).weight) x) := by
+    (w p x).logDerivative = (w p x).weight⁻¹ • Alternating.of1 (diff (fun y =>
+      (w p y).weight) x) := by
   have hq : SmoothAt ⊤ (fun y => (w p y).weight) x :=
     h.q.comp (f := Prod.mk p) (smoothAt_const.prodMk smoothAt_id)
-  rw [h.l_eq, show (fun y => Real.log (w p y).weight) = Real.log ∘ (fun y => (w p y).weight) from rfl,
-      diff_comp (f := fun y => (w p y).weight) (x := x) ((log_smoothAt h.pos).of_le le_top) (hq.of_le le_top),
+  rw [h.l_eq, show (fun y => Real.log (w p y).weight) = Real.log ∘ (fun y =>
+    (w p y).weight) from rfl,
+      diff_comp (f := fun y => (w p y).weight) (x := x) ((log_smoothAt h.pos).of_le le_top)
+        (hq.of_le le_top),
       diff_selfModel, (Real.hasDerivAt_log h.pos.ne').hasFDerivAt.fderiv]
   ext v
   exact mul_comm _ _
@@ -220,20 +229,24 @@ lemma RegularAt.g (h : RegularAt w p x) :
     (((tangentBundle X).hom (tangentBundle X).dual).pull Prod.snd).SmoothSectionAt ⊤
       (fun z : P × X => (w z.1 z.2).metric) (p, x) := by
   obtain ⟨_, _, _, h⟩ := h
-  exact (h.smoothFirst.complexGram.add h.smoothSecond.complexGram).congr_of_eventuallyEq (h.laws.mono fun _ hl => hl.g)
+  exact (h.smoothFirst.complexGram.add h.smoothSecond.complexGram).congr_of_eventuallyEq
+    (h.laws.mono fun _ hl => hl.g)
 
 lemma RegularAt.area (h : RegularAt w p x) : SmoothFormFamilyAt (fun p x => (w p x).area) p x := by
   obtain ⟨_, _, _, h⟩ := h
-  exact (h.smoothFirst.complexArea.add h.smoothSecond.complexArea).congr (h.laws.mono fun _ hl => hl.area)
+  exact (h.smoothFirst.complexArea.add h.smoothSecond.complexArea).congr (h.laws.mono fun _ hl
+    => hl.area)
 
 lemma RegularAt.volume (h : RegularAt w p x) : SmoothFormFamilyAt (fun p x => (w p x).volume) p x :=
   (h.area.swedge h.area).const_smul _
 
-lemma LocalFrame.reparam {r : Q → P} {q : Q} (h : LocalFrame w e f a (r q) x) (hr : SmoothAt ⊤ r q) :
+lemma LocalFrame.reparam {r : Q → P} {q : Q} (h : LocalFrame w e f a (r q) x) (hr
+  : SmoothAt ⊤ r q) :
     LocalFrame (fun t => w (r t)) (fun t => e (r t)) (fun t => f (r t)) (fun t => a (r t)) q x := by
   have ht : SmoothAt ⊤ (fun z : Q × X => (r z.1, z.2)) (q, x) :=
     (hr.comp smoothAt_fst).prodMk smoothAt_snd
-  refine ⟨h.smoothWeight.comp_of_eq ht rfl, h.smoothFirst.reparam hr, h.smoothSecond.reparam hr, h.smoothConnection.reparam hr, ?_⟩
+  refine ⟨h.smoothWeight.comp_of_eq ht rfl, h.smoothFirst.reparam hr, h.smoothSecond.reparam hr,
+    h.smoothConnection.reparam hr, ?_⟩
   exact ht.continuousAt.eventually h.laws
 
 lemma RegularAt.reparam {r : Q → P} {q : Q} (h : RegularAt w (r q) x) (hr : SmoothAt ⊤ r q) :
@@ -274,12 +287,14 @@ lemma RegularAt.congr (h : RegularAt w p x)
 /-! ## Changing presentations -/
 
 lemma LocalFrame.swap (h : LocalFrame w e f a p x) : LocalFrame w f e a p x :=
-  ⟨h.smoothWeight, h.smoothSecond, h.smoothFirst, h.smoothConnection, h.laws.mono fun _ hl => hl.swap⟩
+  ⟨h.smoothWeight, h.smoothSecond, h.smoothFirst, h.smoothConnection, h.laws.mono fun _ hl =>
+    hl.swap⟩
 
 lemma LocalFrame.flip (h : LocalFrame w e f a p x) :
     LocalFrame (fun p x => (w p x).flip)
       (fun p x => conjPart (e p x)) (fun p x => conjPart (f p x)) (fun p x => -a p x) p x :=
-  ⟨h.smoothWeight, h.smoothFirst.conjPart, h.smoothSecond.conjPart, h.smoothConnection.neg, h.laws.mono fun _ hl => hl.flip⟩
+  ⟨h.smoothWeight, h.smoothFirst.conjPart, h.smoothSecond.conjPart, h.smoothConnection.neg,
+    h.laws.mono fun _ hl => hl.flip⟩
 
 lemma LocalFrame.eq_of_phase (h : LocalFrame w e f a p x) (h' : LocalFrame w' e' f' a' p x)
     (hg : (w p x).metric = (w' p x).metric) (hs : (w p x).area = (w' p x).area)
@@ -353,7 +368,8 @@ lemma RegularAt.l_eq [Manifolds.RegularModel X ⊤] (h : RegularAt w p x) :
   have hq : (fun y => Real.log (w p y).weight) =ᶠ[𝓝 x] (fun y => Real.log (v p y).weight) :=
     (ht.eventually he).mono fun _ h => congrArg (Real.log ∘ CalibrationClass.weight) h.symm
   rw [diff_congr hq, ← hv.l_eq]
-  exact congrArg CalibrationClass.logDerivative (show (v p x).forgetSign = w p x from he.self_of_nhds).symm
+  exact congrArg CalibrationClass.logDerivative (show (v p x).forgetSign
+    = w p x from he.self_of_nhds).symm
 
 end CalibrationClass
 
@@ -393,4 +409,4 @@ end Yamabe.Surgery
 
 end
 
-end OAI
+end ExoticFourSphere

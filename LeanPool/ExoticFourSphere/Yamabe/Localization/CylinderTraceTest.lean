@@ -7,9 +7,12 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.TraceInterface
 
-namespace OAI
+/-!
+# Localization: Cylinder Trace Test
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 @[expose] public section
 noncomputable section
@@ -32,4 +35,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,9 +7,9 @@ module
 
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-namespace OAI
-
 /-! A finite-dimensional family of forcing coefficients, including path time. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -17,16 +17,22 @@ namespace Yamabe.Continuation
 
 /-- Stabilization stage; `e` is the forward-time unit with no forcing. -/
 structure ParameterStage (I : Type) where
+  /-- Parameters of `ParameterStage`, of type `Type`. -/
   parameters : Type
   [add : NormedAddCommGroup parameters]
   [mod : NormedSpace ℝ parameters]
   [fd : FiniteDimensional ℝ parameters]
+  /-- Time of `ParameterStage`, of type `parameters →L[ℝ] ℝ`. -/
   time : parameters →L[ℝ] ℝ
+  /-- E of `ParameterStage`, of type `parameters`. -/
   e : parameters
   time_e : time e = 1
+  /-- L of `ParameterStage`, of type `Type`. -/
   L : Type
   [fin : Fintype L]
+  /-- Labels of `ParameterStage`, of type `L → I`. -/
   labels : L → I
+  /-- Weight of `ParameterStage`, of type `L → parameters →L[ℝ] ℝ`. -/
   weight : L → parameters →L[ℝ] ℝ
   weight_e : ∀ i, weight i e = 0
 
@@ -70,4 +76,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

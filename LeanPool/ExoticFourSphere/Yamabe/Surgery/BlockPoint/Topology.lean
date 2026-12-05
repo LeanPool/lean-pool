@@ -9,15 +9,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockPoint.PantsProducts
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.CollarTopology
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CornerCoord.Box
 
-namespace OAI
-
 /-!
 # Coordinate charts and boundary decomposition of the blocks
 
 See `Yamabe.Surgery.BlockPoint.PantsProducts` for notation.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -47,7 +45,8 @@ theorem isClosed_core : IsClosed core := isCompact_core.isClosed
 theorem closure_interior : closure (interior core) = core := by
   rw [show interior core = coordinates ⁻¹' (interior Pants.core ×ˢ interior Pants.core)
        from Set.ext fun _ => mem_interior,
-      ← isOpenMap_coordinates.preimage_closure_eq_closure_preimage continuous_coordinates, closure_prod_eq,
+      ← isOpenMap_coordinates.preimage_closure_eq_closure_preimage continuous_coordinates,
+        closure_prod_eq,
       Pants.closure_interior_core, core]
 
 /-! ### The first-factor faces -/
@@ -125,7 +124,8 @@ theorem mem_firstFace {z : BlockPoint} :
     have hb : z.coordinates.1 ∈ Pants.band e.cuff := by
       show Pants.depth e.cuff z.coordinates.1 < width
       rw [h0]; norm_num [width]
-    refine ⟨(Pants.inverseCollar e.cuff z.coordinates.1, z.coordinates.2), ⟨?_, (mem_core.mp hc).2⟩, ?_⟩
+    refine ⟨(Pants.inverseCollar e.cuff z.coordinates.1, z.coordinates.2), ⟨?_,
+      (mem_core.mp hc).2⟩, ?_⟩
     · exact (Pants.inverseCollar_fst _ _ hb).trans h0
     · exact BlockPoint.ext he.symm
         (Prod.ext (Pants.cuff_inverseCollar _ _ hb) rfl)
@@ -218,7 +218,8 @@ theorem mem_secondFace {z : BlockPoint} :
     have hb : z.coordinates.2 ∈ Pants.band e.cuff := by
       show Pants.depth e.cuff z.coordinates.2 < width
       rw [h0]; norm_num [width]
-    refine ⟨(Pants.inverseCollar e.cuff z.coordinates.2, z.coordinates.1), ⟨?_, (mem_core.mp hc).1⟩, ?_⟩
+    refine ⟨(Pants.inverseCollar e.cuff z.coordinates.2, z.coordinates.1), ⟨?_,
+      (mem_core.mp hc).1⟩, ?_⟩
     · exact (Pants.inverseCollar_fst _ _ hb).trans h0
     · exact BlockPoint.ext he.symm
         (Prod.ext rfl (Pants.cuff_inverseCollar _ _ hb))
@@ -380,4 +381,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

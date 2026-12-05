@@ -13,8 +13,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Degree.PathInvariance
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.OrbitSpace
 import LeanPool.ExoticFourSphere.Yamabe.Degree.Families
 
-namespace OAI
-
 /-!
 # Construction and properties of Fredholm degree
 
@@ -23,7 +21,7 @@ along transverse paths (Traversal), and stability of the setup under
 small perturbation of families (Deform).
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -88,8 +86,10 @@ theorem OrientedEquation.degree_single (h : OrientedEquation a b f K o) (hr : Re
   rw [h.degree_eq hr, h.signedCount_eq hr hb]
   simp
 
-private theorem HomotopicData.scale_main {d e : DegreeData a Y} (h : HomotopicData a b d e) (s : ℤˣ) :
-    HomotopicData a b ⟨d.f, d.isolatedSet, s • d.orientation⟩ ⟨e.f, e.isolatedSet, s • e.orientation⟩ := by
+private theorem HomotopicData.scale_main {d e : DegreeData a Y} (h : HomotopicData a b d e) (s
+  : ℤˣ) :
+    HomotopicData a b ⟨d.f, d.isolatedSet, s • d.orientation⟩ ⟨e.f, e.isolatedSet,
+      s • e.orientation⟩ := by
   obtain ⟨p, rfl, rfl, hp⟩ := h
   exact ⟨fun t => ⟨(p t).f, (p t).isolatedSet, s • (p t).orientation⟩, rfl, rfl,
     fun t ht => (hp.familyAt t ht).mono fun _ hu => hu.smul s, hp.smooth⟩
@@ -350,7 +350,8 @@ theorem OrientedEquation.degree_union {K' : Set X} (h : OrientedEquation a b f K
   have ht := family_transverse ((hk.and hl).mono fun _ hq => hq.1.union hq.2) hs hr
   simpa only [reorient_self] using add_frequent hk hl hd (ht.frequently.filter_mono inf_le_left)
 
-theorem OrientedEquation.degree_partition (h : OrientedEquation a b f K o) {ι : Type*} (s : ι → Set X)
+theorem OrientedEquation.degree_partition (h : OrientedEquation a b f K o) {ι : Type*} (s : ι →
+  Set X)
     (hv : ∀ i, IsolatedLocus a f (s i)) (hd : Pairwise fun i j => Disjoint (s i) (s j))
     (he : K = ⋃ i, s i) :
     degree a b f K o = ∑ᶠ i, degree a b f (s i) o := by
@@ -466,4 +467,4 @@ end Yamabe.Degree
 
 end
 end
-end OAI
+end ExoticFourSphere

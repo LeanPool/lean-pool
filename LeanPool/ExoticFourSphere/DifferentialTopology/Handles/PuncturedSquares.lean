@@ -9,26 +9,27 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.ResolveDisk
 
 /-! Computing meridian transport on a transverse square with a single puncture. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
 def centeredSquare := rectangle halfInterval halfInterval
 lemma parameterSquare_eq : centeredSquare = closedBall (0 : coordinatePlane) (1/2) := by
- simpa only[Prod.fst_zero, Prod.snd_zero, zero_sub, zero_add, centeredInterval, centeredSquare, halfInterval] using
+ simpa only[Prod.fst_zero, Prod.snd_zero, zero_sub, zero_add, centeredInterval, centeredSquare,
+   halfInterval] using
      rectangle_round (show (0 : ℝ)<1/2 by norm_num) 0
 lemma compact_square : IsCompact centeredSquare := parameterSquare_eq ▸ isCompact_closedBall ..
 lemma zero_mem_square : (0 : coordinatePlane) ∈ centeredSquare :=
     parameterSquare_eq ▸ mem_closedBall_self (by norm_num)
 lemma square_crossing : PuncturedRectangle (punctureOrigin centeredSquare)
     {0} halfInterval halfInterval :=
-   ⟨by norm_num [halfInterval, openRectangle, Interval.interior], fun _ i => ⟨i.1, by simpa using i.2⟩⟩
+   ⟨by norm_num [halfInterval, openRectangle, Interval.interior], fun _ i => ⟨i.1,
+     by simpa using i.2⟩⟩
 
 structure TransverseSquare (W : Set complexTwoSpace) (x : complexTwoSpace)
     (f : coordinatePlane → complexTwoSpace) : Prop where
@@ -38,7 +39,8 @@ structure TransverseSquare (W : Set complexTwoSpace) (x : complexTwoSpace)
  smoothAt : SmoothAt f 0
  transverse :∃ μ, DefiningSubmersion Wᶜ μ x ∧ LocalDiffeoAt (μ ∘ f) 0
 
-variable {W B A K : Set complexTwoSpace} {x : complexTwoSpace} {f : coordinatePlane → complexTwoSpace}
+variable {W B A K : Set complexTwoSpace} {x : complexTwoSpace} {f : coordinatePlane →
+  complexTwoSpace}
 
 namespace TransverseSquare
 lemma mem_support (p : TransverseSquare W x f) : x ∈ W := by
@@ -65,14 +67,18 @@ lemma trivialMeridian
     exact (not_congr (and_iff_right g)).trans d⟩
  obtain ⟨k, _, _, _, j, v⟩ := d.exists_patchInverse (localDim_complexTwoSpace _)
 
- refine ⟨s, m zero_mem_square, fun h => v.locallyTrivialHolonomy h j d.notMem p.smoothAt z (Eventually.frequently ?_)⟩
+ refine ⟨s, m zero_mem_square, fun h => v.locallyTrivialHolonomy h j d.notMem p.smoothAt z
+   (Eventually.frequently ?_)⟩
  rename_i G _ H
- let l := h.pullback (p.continuousOn.mono (show punctureOrigin centeredSquare ⊆ _ from sdiff_subset))
+ let l := h.pullback (p.continuousOn.mono (show punctureOrigin centeredSquare ⊆ _ from
+   sdiff_subset))
      (fun _ i => ⟨m i.1, p.avoids i⟩)
  have g := t h
- filter_upwards [self_mem_nhdsWithin, (eventually_le_nhds (show (0 : ℝ)<1/2 by norm_num)).filter_mono
+ filter_upwards [self_mem_nhdsWithin, (eventually_le_nhds (show (0
+   : ℝ)<1/2 by norm_num)).filter_mono
     nhdsWithin_le_nhds] with r (b : 0<r) w
- obtain ⟨_, _, q⟩ := contour_transportValue l square_crossing r b ((closedBall_subset_closedBall w).trans (le_of_eq parameterSquare_eq.symm))
+ obtain ⟨_, _, q⟩ := contour_transportValue l square_crossing r b ((closedBall_subset_closedBall
+   w).trans (le_of_eq parameterSquare_eq.symm))
  rw[q] at g
  exact MulEquiv.injective _ (g.trans (map_one _).symm)
 
@@ -100,7 +106,8 @@ lemma finiteDisjointSupports_trivialTransport
    (h : TrivialForAllTransports (K\W) (f ∘ rectangleLoop halfInterval halfInterval)) :
    KillsMeridianAt (K\W) f := fun {_} {_} {_} g =>
     (rectangleLoop_val (g.pullback (p.continuousOn.mono sdiff_subset)
-       (show MapsTo f (punctureOrigin centeredSquare) _ from fun _ t => ⟨m t.1, p.avoids t⟩)) square_crossing.admissibleBoundary).symm.trans
+       (show MapsTo f (punctureOrigin centeredSquare) _ from fun _ t => ⟨m t.1,
+         p.avoids t⟩)) square_crossing.admissibleBoundary).symm.trans
       (h _ g)
 
 lemma exists_complement_chart
@@ -127,7 +134,8 @@ lemma exists_composition_chart {X : Type}[TopologicalSpace X][SmoothRetract X]
    (q : LocalDiffeoAt (μ ∘ e) 0) :
    ∃ n, DefiningSubmersion Wᶜ n (χ (e 0)) ∧ LocalDiffeoAt (n ∘ (χ ∘ e)) 0 := by
  obtain ⟨h, u⟩ := c.inverseGerms
- apply exists_complement_chart (μ := μ ∘ h) (w.thenComp c.smoothAt) (u.inverseSmoothAt.thenComp (u.leftInverse_apply.symm ▸ s))
+ apply exists_complement_chart (μ := μ ∘ h) (w.thenComp c.smoothAt) (u.inverseSmoothAt.thenComp
+   (u.leftInverse_apply.symm ▸ s))
     (show μ (h (χ (e 0))) = 0 by rw[u.leftInverse_apply, z])
  · filter_upwards[u.rightInverseNear, u.inverseSmoothAt.continuousAt.eventually
        (show ∀ᶠy in 𝓝 (h (χ (e 0))), _ from u.leftInverse_apply.symm ▸ v)] with _ e b
@@ -136,10 +144,14 @@ lemma exists_composition_chart {X : Type}[TopologicalSpace X][SmoothRetract X]
 
 end TransverseSquare
 def shiftedCircleParam (s : ℝ) := circleParam (1/2+s)
-@[simp] lemma windingAt_upper : shiftedCircleParam halfInterval.upperEndpoint = 1 := by norm_num [shiftedCircleParam, halfInterval]
-@[simp] lemma windingAt_lower : shiftedCircleParam halfInterval.lowerEndpoint = 1 := by norm_num [shiftedCircleParam, halfInterval]
-@[simp] lemma windingAt_path (t) : shiftedCircleParam (halfInterval.parametrize t) = parametrizeCircle t := by
-   rw[shiftedCircleParam, show 1/2+halfInterval.parametrize t = t.val from by unfold halfInterval Interval.parametrize; ring]
+@[simp] lemma windingAt_upper : shiftedCircleParam halfInterval.upperEndpoint = 1
+  := by norm_num [shiftedCircleParam, halfInterval]
+@[simp] lemma windingAt_lower : shiftedCircleParam halfInterval.lowerEndpoint = 1
+  := by norm_num [shiftedCircleParam, halfInterval]
+@[simp] lemma windingAt_path (t) : shiftedCircleParam (halfInterval.parametrize t)
+  = parametrizeCircle t := by
+   rw[shiftedCircleParam, show 1/2+halfInterval.parametrize t = t.val from by unfold
+     halfInterval Interval.parametrize; ring]
    rfl
 
 namespace TransverseSquare
@@ -173,4 +185,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

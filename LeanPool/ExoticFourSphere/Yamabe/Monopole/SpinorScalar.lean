@@ -8,11 +8,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorBlocks
 public import Mathlib.Analysis.Quaternion
 import Mathlib.Tactic.FinCases
 
-namespace OAI
-
 /-!
 # Quaternionic scalars and complex symplectic pairing on Spinor
 -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 open scoped Quaternion ComplexConjugate
@@ -213,4 +213,4 @@ end Yamabe.Monopole.Spinor
 
 end
 
-end OAI
+end ExoticFourSphere

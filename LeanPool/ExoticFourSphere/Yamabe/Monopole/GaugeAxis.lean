@@ -5,7 +5,7 @@ Authors: OpenAI
 -/
 module
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -33,4 +33,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

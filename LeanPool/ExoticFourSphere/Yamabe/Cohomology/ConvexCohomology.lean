@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.SupportedHomotopy
 import LeanPool.ExoticFourSphere.Yamabe.Cohomology.HomotopyInvariance
 import Mathlib.Analysis.Convex.Contractible
 
-namespace OAI
-
 /-!
 # Compactly supported cohomology of convex opens
 
@@ -25,6 +23,8 @@ as left multiplication by the coboundary of a step function. Then we
 exhaust the whole space, and finally shrink to fit inside our open.
 -/
 
+namespace ExoticFourSphere
+
 noncomputable section
 namespace Yamabe.Cohomology.AlexanderSpanier
 
@@ -38,7 +38,8 @@ variable {X : Type*} [TopologicalSpace X]
 public structure SupportGenerator (K : Set X) (a : cochainComplex X) : Prop where
   supported : supp a ⊆ K
   closed : (cochainComplex X).d a = 0
-  spans : ∀ b : cochainComplex X, supp b ⊆ K → (cochainComplex X).d b = 0 → ∃ q : ℚ, CohomologousOn K b (q • a)
+  spans : ∀ b : cochainComplex X, supp b ⊆ K → (cochainComplex X).d b = 0 → ∃ q : ℚ,
+    CohomologousOn K b (q • a)
   indep : ∀ q : ℚ, CohomologousOn K (q • a) 0 → q = 0
 
 namespace SupportGenerator
@@ -137,7 +138,8 @@ namespace ThomCocycle
 variable {n : ℕ}
 
 private theorem coord_ofFn (f : C(X, Fin n → ℝ)) :
-    coord f = (List.ofFn fun i : Fin n => cochainComplex.pull ((ContinuousMap.eval i).comp f) edge).prod := by
+    coord f = (List.ofFn fun i : Fin n => cochainComplex.pull ((ContinuousMap.eval i).comp f)
+      edge).prod := by
   induction n with
   | zero => simp [coord_zero]
   | succ n ih =>
@@ -164,10 +166,12 @@ private theorem acyclic (f : X ≃ₜ (Fin n → ℝ)) (r : ℝ)
     have hu : f (h (t,x)) i ∈ s := (hb hx).2
     rwa [hf, Function.update_self] at hu
   let g : C(X,X) := h.comp ((ContinuousMap.const X 1).prodMk (.id X))
-  have hg : cochainComplex.pull g b = 0 := supp_eq_empty.mp (eq_empty_of_forall_notMem fun x hx => by
+  have hg : cochainComplex.pull g b = 0 := supp_eq_empty.mp (eq_empty_of_forall_notMem fun x hx
+    => by
     have hx' : g x ∈ supp b := supp_pull _ _ hx
     exact hz (by simpa [q] using hqi 1 x hx'))
-  suffices CohomologousOn (region f r l ∩ {x | f x i ∈ s}) (cochainComplex.pull (.id X) b) (cochainComplex.pull g b)
+  suffices CohomologousOn (region f r l ∩ {x | f x i ∈ s}) (cochainComplex.pull (.id X) b)
+    (cochainComplex.pull g b)
     by simpa only [cochainComplex.pull_id, hg]
   refine CohomologousOn.homotopy _ g h (fun x => ?_) (fun _ => rfl) db ?_
   · apply f.injective
@@ -200,7 +204,8 @@ public theorem coord_box (f : X ≃ₜ (Fin n → ℝ)) (r : ℝ) (hr : 0 ≤ r)
         ext x
         simp [region,U,V]
         tauto
-      have hd : (cochainComplex X).d (cochainComplex.pull (p i) step) = cochainComplex.pull (p i) edge := by rw [cochainComplex.d_pull, d_step]
+      have hd : (cochainComplex X).d (cochainComplex.pull (p i) step)
+        = cochainComplex.pull (p i) edge := by rw [cochainComplex.d_pull, d_step]
       rw [huv, List.map_cons, List.prod_cons, ← hd]
       refine (ih hl).crossing inter_subset_left inter_subset_left ?_ ?_ _ ?_ ?_
       · exact acyclic f r hi (Ici (-r)) (by simpa using convex_Iio (-r)) (-r-1)
@@ -266,7 +271,8 @@ in the ambient space, then there is also one supported inside. -/
 public theorem primitive_in_convex {U : Set E}
     (hU : IsOpen U) (hc : Convex ℝ U) (hne : U.Nonempty)
     (b : cochainComplex E) (hk : IsCompact (supp b)) (hs : supp ((cochainComplex E).d b) ⊆ U) :
-    ∃ c : cochainComplex E, IsCompact (supp c) ∧ supp c ⊆ U ∧ (cochainComplex E).d c = (cochainComplex E).d b := by
+    ∃ c : cochainComplex E, IsCompact (supp c) ∧ supp c ⊆ U ∧ (cochainComplex E).d c
+      = (cochainComplex E).d b := by
   obtain ⟨x,hx⟩ := hne
   obtain ⟨h,h0,⟨K,hK,hKU,h1⟩,hh⟩ := expanding_homotopy hU hc hx hk
   obtain ⟨L,hL,hLU,hd⟩ :=
@@ -285,7 +291,8 @@ public theorem primitive_in_convex {U : Set E}
 without any purity assumption. -/
 public theorem thom_unique (o : LinearOrientation E) (x : E) {U : Set E}
     (hU : IsOpen U) (hc : Convex ℝ U) (hx : x ∈ U)
-    (a : cochainComplex E) (hk : IsCompact (supp a)) (hs : supp a ⊆ U) (hd : (cochainComplex E).d a = 0) :
+    (a : cochainComplex E) (hk : IsCompact (supp a)) (hs : supp a ⊆ U) (hd
+      : (cochainComplex E).d a = 0) :
     ∃! q : ℚ, ∃ b : cochainComplex E, IsCompact (supp b) ∧ supp b ⊆ U ∧
       (cochainComplex E).d b = a - q • thom o x := by
   obtain ⟨_,hi,hK,hgen⟩ := (exhaust o x).2 _ hk
@@ -308,4 +315,4 @@ end Yamabe.Cohomology.AlexanderSpanier
 
 end
 
-end OAI
+end ExoticFourSphere

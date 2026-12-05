@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ExceptionalChart
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockPoint.SmoothStructure
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalCharts
 
-namespace OAI
-
 /-!
 # The exceptional half-turn chart in blockManifold
 
@@ -21,7 +19,7 @@ twice around) cover the normal plane; their only global overlap as
 ambient chart values comes from deck action swapping opposite petals.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -38,7 +36,8 @@ abbrev f : CornerCoord → blockManifold :=
 private theorem f_developedSector :
     f = blockMap ∘ developedSectorMap (DevelopedSector.first 4) := by
   ext x
-  simp only [f, Function.comp_apply, developedSectorMap, DevelopedSector.sector_first, DevelopedSector.develop_first]
+  simp only [f, Function.comp_apply, developedSectorMap, DevelopedSector.sector_first,
+    DevelopedSector.develop_first]
 
 structure IsDevelopedChartAt (x : CornerCoord) : Prop where
   small : x ∈ box Klein.width
@@ -53,7 +52,8 @@ private theorem at_torus (x : CornerCoord) (hx : x.OnCore) :
   have hs : x ∈ box Klein.width := hx.mem_box (by norm_num [Klein.width])
   have hc : sectorMap (Sector.first 4) x ∈ core :=
     firstFace_subset_core _ (sectorMap_onCore _ hx).1
-  have hl : LocalDiffeomorphismAt ⊤ f x := (localDiffeomorphismAt_blockMap hc).comp (localDiffeomorphismAt_sectorMap _ hs)
+  have hl : LocalDiffeomorphismAt ⊤ f x := (localDiffeomorphismAt_blockMap hc).comp
+    (localDiffeomorphismAt_sectorMap _ hs)
   have he : ∀ᶠ y in 𝓝 x, ∀ p : DevelopedSector, p.fan = 4 →
       f y = blockMap (developedSectorMap p y) := by
     apply eventually_all.mpr
@@ -165,4 +165,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

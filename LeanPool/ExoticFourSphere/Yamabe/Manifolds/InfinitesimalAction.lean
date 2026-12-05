@@ -8,9 +8,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Pullback
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorAct
 
-namespace OAI
-
 /-! # Infinitesimal gauge action -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 open scoped Yamabe.NormedInstances
@@ -39,4 +39,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

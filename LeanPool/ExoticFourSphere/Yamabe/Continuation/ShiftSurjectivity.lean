@@ -15,11 +15,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevEmbedding
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Bundle
 
-namespace OAI
-
 /-!
 # Surjectivity with large shift, for a smooth connection
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -65,7 +65,8 @@ theorem exists_surjective (hP : P.Regular ⊤) (hg : g.SmoothMetric ⊤)
   refine ⟨a, ha, fun f => ?_⟩
   obtain ⟨u, rfl⟩ := hs f
   refine ⟨u, HilbertSections.val_injective ?_⟩
-  have hd : (sobolevOperator (m+1) P ((tangentBundle X).hom P) (P.covariantDerivative A) u).val = P.covariantDerivative A u.val :=
+  have hd : (sobolevOperator (m+1) P ((tangentBundle X).hom P) (P.covariantDerivative A) u).val
+    = P.covariantDerivative A u.val :=
     funext (h.sobolevOperator_apply hP hQ u)
   rw [op_val hP hg hA.cSob]
   funext x
@@ -78,4 +79,4 @@ end Yamabe.Continuation.ResolventProbe.ShiftedLaplacian
 
 end
 
-end OAI
+end ExoticFourSphere

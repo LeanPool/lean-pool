@@ -8,17 +8,16 @@ module
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.PathDescent.Transport
 public import Mathlib.Tactic.Group
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # Develop a curve by means of a locally defined transport
 
 Here we prove existence and independence of this choice, including composition for intervals.
 The square argument for homotopy invariance is separate.
 -/
-set_option autoImplicit false
+
+namespace ExoticFourSphere
+
+@[expose] public section
 
 namespace AlgebraicTopology.PathDescent
 open Set unitInterval
@@ -27,9 +26,11 @@ variable {X Y ι G : Type*} [TopologicalSpace X] [TopologicalSpace Y] [Group G]
 
 /-- Gluing data for a transport defined on an open cover. -/
 structure LocalTransports (X ι G : Type*) [TopologicalSpace X] [Group G] where
+  /-- Chart of `LocalTransports`, of type `ι → Set X`. -/
   chart : ι → Set X
   opens : ∀ i, IsOpen (chart i)
   cover : ∀ x : X, ∃ i, x ∈ chart i
+  /-- Read of `LocalTransports`, of type `(i : ι) → Transport (chart i) G`. -/
   read : (i : ι) → Transport (chart i) G
   agree : ∀ i j (γ : Curve (chart i)) (δ : Curve (chart j)), (∀ t : I, (γ t : X) = δ t) →
     (read i).read γ = (read j).read δ
@@ -40,6 +41,7 @@ noncomputable section
 
 variable (D : LocalTransports X ι G) {γ : Curve X}
 
+/-- The condition `∀ t, γ t ∈ D.chart i`. -/
 def InChart (i : ι) (γ : Curve X) : Prop := ∀ t, γ t ∈ D.chart i
 
 /-- Project a patch path into X. -/
@@ -113,12 +115,12 @@ lemma IsPartialTransport.extend {D : LocalTransports X ι G} {v : I → G} {a b 
       simp [e, D.locallyRead_const]
     · rfl
   refine ⟨w, ?_, ?_⟩
-  · show (if _ then _ else _) = _
+  · change (if _ then _ else _) = _
     rw [ite_eq_left (show (0 : I) ≤ a from bot_le)]
     exact h.1
   intro s t j st tb fit
   by_cases ta : t ≤ a
-  · show (if _ then _ else _) = (if _ then _ else _) * _
+  · change (if _ then _ else _) = (if _ then _ else _) * _
     rw [ite_eq_left ta, ite_eq_left (st.trans ta)]
     exact h.2 s t j st ta fit
   replace atle : a ≤ t := le_of_not_ge ta
@@ -177,6 +179,7 @@ def solution (γ : Curve X) := Classical.choose (D.exists_solution γ)
 theorem solution_spec (γ : Curve X) : D.IsPartialTransport γ (D.solution γ) 1 :=
   Classical.choose_spec (D.exists_solution γ)
 
+/-- Read global defined by `D.solution γ 1`. -/
 def readGlobal (γ : Curve X) := D.solution γ 1
 
 theorem global_of_inChart (i : ι) (h : D.InChart i γ) : D.readGlobal γ = D.locallyRead i γ := by
@@ -206,7 +209,8 @@ lemma global_split (a : I) :
 
 lemma readGlobal_consecutive {a b c : I} (h : a ≤ b) (h' : b ≤ c) : D.readGlobal (part γ a b) *
     D.readGlobal (part γ b c) = D.readGlobal (part γ a c) := by
-  rw [D.readGlobal_eq_increment (D.solution_spec γ) h, D.readGlobal_eq_increment (D.solution_spec γ) h',
+  rw [D.readGlobal_eq_increment (D.solution_spec γ) h, D.readGlobal_eq_increment
+    (D.solution_spec γ) h',
     D.readGlobal_eq_increment (D.solution_spec γ) (h.trans h')]
   group
 
@@ -220,4 +224,4 @@ end AlgebraicTopology.PathDescent
 
 end
 
-end OAI
+end ExoticFourSphere

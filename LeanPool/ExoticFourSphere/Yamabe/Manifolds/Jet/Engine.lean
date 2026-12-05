@@ -10,11 +10,11 @@ public meta import Lean.Elab.Tactic.Basic
 public meta import Lean.Meta.Tactic.Intro
 public meta import Lean.Meta.Transform
 
-namespace OAI
-
 /-!
 # Engine of the jet tactic
 -/
+
+namespace ExoticFourSphere
 
 public meta section
 
@@ -49,14 +49,18 @@ def unifyLevels (e v : Expr) : MetaM Unit := do
 
 structure Pattern where
   head : Expr -- predicate
+  /-- Args of `Pattern`, of type `Array Expr`. -/
   args : Array Expr
+  /-- Spec of `Pattern`, of type `GoalSpec`. -/
   spec : GoalSpec
   body : Expr -- focal expression in context extended by `arity` bound variables
 
+/-- Type defined by `mkAppN p.head p.args`. -/
 def Pattern.type (p : Pattern) : Expr := mkAppN p.head p.args
 
 def Pattern.fn (p : Pattern) : Expr := p.args[p.spec.fnIdx]!
 
+/-- Pred defined by `p.head.constName!`. -/
 def Pattern.pred (p : Pattern) : Name := p.head.constName!
 
 def mkPattern? (d : Data) (e : Expr) : Option Pattern := do
@@ -73,9 +77,13 @@ def Pattern.withBinders (p : Pattern) (k : Array Expr → MetaM α) : MetaM α :
       withConfig (fun _ => cfg) (k xs)
 
 structure OpenRule where
+  /-- Fn of `OpenRule`, of type `Expr`. -/
   fn : Expr
+  /-- Xs of `OpenRule`, of type `Array Expr`. -/
   xs : Array Expr
+  /-- Insts of `OpenRule`, of type `Array MVarId`. -/
   insts : Array MVarId
+  /-- Pat of `OpenRule`, of type `Pattern`. -/
   pat : Pattern
 
 /-- Set up proof metavariables. -/
@@ -270,7 +278,8 @@ def prodProj? (e : Expr) : Option (Bool × Expr × Nat) := do
 
 def projVal? (e z : Expr) (fst : Bool) (extra : Nat) : Option Expr := do
   if z.isAppOfArity ``Prod.mk 4 then
-    return mkAppN (z.getArg! (if fst then 2 else 3)) (e.getAppArgs.extract (e.getAppNumArgs - extra))
+    return mkAppN (z.getArg! (if fst then 2 else 3)) (e.getAppArgs.extract (e.getAppNumArgs -
+      extra))
   none
 
 /-- Head normalization including projections.
@@ -288,6 +297,7 @@ where
       else (e,fuel)
     else (e,fuel)
 
+/-- Abbreviation for `List Bool`. -/
 abbrev Access := List Bool
 structure Scan where
   left : Nat := 2048
@@ -353,7 +363,9 @@ where
 /-! ### Candidates -/
 
 structure Candidate where
+  /-- Proof of `Candidate`, of type `Sum FVarId Name`. -/
   proof : Sum FVarId Name
+  /-- Priority of `Candidate`, of type `Nat`. -/
   priority : Nat
 
 def Candidate.le (a b : Candidate) : Bool :=
@@ -370,6 +382,7 @@ abbrev LocalKey := Key × Option (FVarId × Nat)
 def localKey (p : Pattern) : LocalKey :=
   (key p.pred p.body, p.body.getAppFn.fvarId?.map (·, p.body.getAppNumArgs))
 
+/-- Abbreviation for `Std.HashMap LocalKey (List Candidate)`. -/
 abbrev Index := Std.HashMap LocalKey (List Candidate)
 
 def localRules (d : Data) : MetaM Index := do
@@ -494,7 +507,9 @@ def side (goal : MVarId) (ty : Expr) : MetaM Bool := do
 
 /-! ### Recursion and caching -/
 
+/-- Abbreviation for `Array (FVarId × Expr × Option Expr × LocalDeclKind)`. -/
 abbrev ContextKey := Array (FVarId × Expr × Option Expr × LocalDeclKind)
+/-- Abbreviation for `ContextKey × Expr`. -/
 abbrev CacheKey := ContextKey × Expr
 
 def contextKey : MetaM ContextKey := do
@@ -505,6 +520,7 @@ structure State where
   cache : Std.HashMap CacheKey (Option MVarId) := {}
   indices : Std.HashMap ContextKey Index := {}
 
+/-- Abbreviation for `StateRefT State MetaM`. -/
 abbrev M := StateRefT State MetaM
 
 def index (d : Data) (k : ContextKey) : M Index := do
@@ -525,6 +541,7 @@ def exactAssumption (g : MVarId) (ty : Expr) : MetaM Bool := do
         return true
   return false
 
+/-- Run defined by `(ctx, ty)`. -/
 def run (cfg : Config) (d : Data) : Nat → MVarId → M Unit
   | 0, g => leave g
   | fuel+1, g => do
@@ -575,4 +592,4 @@ end Yamabe.Manifolds.Jet.Engine
 
 end
 
-end OAI
+end ExoticFourSphere

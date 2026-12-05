@@ -11,8 +11,6 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.Slice
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.OrbitSpace
 
-namespace OAI
-
 /-!
 # Equivariant bumps
 
@@ -25,7 +23,7 @@ global smooth equivariant perturbation realizing that value, with compact
 derivative under the target representation hypothesis.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -173,4 +171,4 @@ end Yamabe.Degree
 
 end
 
-end OAI
+end ExoticFourSphere

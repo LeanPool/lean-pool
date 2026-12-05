@@ -7,12 +7,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Hexagonal.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
-namespace OAI
-
 /-!
 Frequencies for the marked flat torus and the positive rate
 `mu k` (modified radial frequency) used in the collar Poisson operator.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -112,4 +112,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

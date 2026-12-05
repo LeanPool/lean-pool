@@ -7,14 +7,14 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Combined
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.StrictProjection
 
-namespace OAI
-
 /-! # Refitting combined structures
 
 Given `B`, `P`, and `u` projecting to an isomorphism `B.rot → P`,
 the bundle `B.fit P u` has strict projection `P`, and `u` is an
 isomorphism `B → B.fit P u`.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -49,16 +49,18 @@ theorem SmoothBundleMapWithin.fit
     (hu : B.rotationBundle.SmoothBundleMapWithin P n (SpinGaugeGroup.rot ∘ u) s x)
     (hB : B.RegularWithin n s x) (hP : P.RegularWithin n s x) :
     B.SmoothBundleMapWithin (B.fit P u) n u s x :=
-  SmoothBundleMapWithin.refit (ρ := SpinGaugeGroup.rot) hu hB hP (SpinGaugeGroup.split.smooth.of_le le_top 1)
+  SmoothBundleMapWithin.refit (ρ := SpinGaugeGroup.rot) hu hB hP
+    (SpinGaugeGroup.split.smooth.of_le le_top 1)
 
 @[aos]
 theorem RegularWithin.fit (hB : B.RegularWithin n s x) (hP : P.RegularWithin n s x)
     (hu : B.rotationBundle.SmoothBundleMapWithin P n (SpinGaugeGroup.rot ∘ u) s x) :
     (B.fit P u).RegularWithin n s x :=
-  RegularWithin.refit (ρ := SpinGaugeGroup.rot) hB hP hu (map_one SpinGaugeGroup.split) (SpinGaugeGroup.split.smooth.of_le le_top 1)
+  RegularWithin.refit (ρ := SpinGaugeGroup.rot) hB hP hu (map_one SpinGaugeGroup.split)
+    (SpinGaugeGroup.split.smooth.of_le le_top 1)
 
 end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

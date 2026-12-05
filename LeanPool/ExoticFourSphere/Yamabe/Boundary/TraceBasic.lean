@@ -12,7 +12,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Eval
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Order
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Local
 
-namespace OAI
+/-!
+# Boundary: Trace Basic
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -49,9 +53,9 @@ end Yamabe.Boundary
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 Continuity and algebraic properties of Sobolev traces.
@@ -130,14 +134,16 @@ lemma IsTrace.eval_pack {u : T → E} (hu : IsTrace m u) : (Trace.pack m u).eval
 
 lemma IsTrace.coef_pack {u : T → E} (hu : IsTrace m u) :
     (Trace.pack m u).coef = hartleyCoefficient u :=
-  (Eq.symm ((Trace.pack m u).hartleyCoefficient_eval (Trace.bound m))).trans (congrArg hartleyCoefficient hu.eval_pack)
+  (Eq.symm ((Trace.pack m u).hartleyCoefficient_eval (Trace.bound m))).trans (congrArg
+    hartleyCoefficient hu.eval_pack)
 
 lemma IsTrace.continuous {u : T → E} (hu : IsTrace m u) : Continuous u := by
   obtain ⟨a, rfl⟩ := hu
   exact a.continuous_eval (Trace.bound m)
 
 lemma isTrace_iff {u : T → E} :
-    IsTrace m u ↔ Continuous u ∧ WeightedSquareSummable ((m : ℝ) - 1 / 2) (hartleyCoefficient u) := by
+    IsTrace m u ↔ Continuous u ∧ WeightedSquareSummable ((m : ℝ) - 1 / 2) (hartleyCoefficient u)
+      := by
   constructor
   · intro hu
     exact ⟨hu.continuous, hu.coef_pack ▸ (Trace.pack m u).mem⟩
@@ -199,4 +205,4 @@ end Yamabe.Boundary
 
 end
 
-end OAI
+end ExoticFourSphere

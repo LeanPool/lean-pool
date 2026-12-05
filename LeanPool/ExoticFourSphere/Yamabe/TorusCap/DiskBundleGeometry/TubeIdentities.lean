@@ -13,13 +13,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalCharts
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
-namespace OAI
-
 /-!
 Smooth polar and cylindrical maps; tube chart properties.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 noncomputable section
 namespace Yamabe.TorusCap.DiskBundleGeometry
 open DiskBundle Manifolds Filter Set
@@ -31,7 +30,8 @@ private lemma localDiffeomorphismAt_val {w : DiskBundle} (hw : Inside w) :
     LocalDiffeomorphismAt n val w := by
   have hn : {z : ℂ | ‖z‖ ≤ 1} ∈ 𝓝 w.1.1 :=
     continuous_norm.continuousAt (Iic_mem_nhds ((inside_iff _).mp hw))
-  exact (LocalDiffeomorphismAt.subtype_val (z := w.1) hn).prodMap (LocalDiffeomorphismAt.id (x := w.2))
+  exact (LocalDiffeomorphismAt.subtype_val (z := w.1) hn).prodMap (LocalDiffeomorphismAt.id (x
+    := w.2))
 
 private lemma continuous_rd : Continuous radius := continuous_fst.norm
 
@@ -79,7 +79,8 @@ private lemma invLocalDiffeomorphismAt_polar {z : ℝ × UnitAddCircle × CoreTo
   smoothAt := smooth_polar.smoothAt
   inv_smoothAt := by
     have hr : 0 < radius (polar z) := by simpa [radius, polar, abs_of_pos hz] using hz
-    exact (smoothAt_rd hr).prodMk (((smoothAt_arg (norm_pos_iff.mp hr)).comp smoothAt_fst).prodMk smoothAt_snd)
+    exact (smoothAt_rd hr).prodMk (((smoothAt_arg (norm_pos_iff.mp hr)).comp
+      smoothAt_fst).prodMk smoothAt_snd)
   left := by
     filter_upwards [continuousAt_fst.eventually (lt_mem_nhds hz)] with y hy
     simp [radius, polar, abs_of_pos hy, arg_mul_toCircle _ hy]
@@ -130,7 +131,8 @@ private lemma diff_mark (p z v) :
   have hq : Smooth 1 q := smooth_fst.prodMk (smooth_torusQuotient.comp smooth_snd)
   have dq : diff q x v = v := by
     change diff (fun t => (t.1,(torusQuotient ∘ Prod.snd) t)) x v = _
-    rw [diff_prodMk smoothAt_fst (smooth_torusQuotient.comp smooth_snd).smoothAt, diff_comp smooth_torusQuotient.smoothAt smoothAt_snd,
+    rw [diff_prodMk smoothAt_fst (smooth_torusQuotient.comp smooth_snd).smoothAt,
+      diff_comp smooth_torusQuotient.smoothAt smoothAt_snd,
       diff_prod1, diff_prod2, diff_torusQuotient]
     rfl
   rw [show diff (mark p) (q x) v = diff (mark p ∘ q) x v by
@@ -172,22 +174,26 @@ private lemma invLocalDiffeomorphismAt_cyl (p) {z : ℝ × Tor3} (hz : 0 < z.1) 
   smoothAt := (smooth_cyl p).smoothAt
   inv_smoothAt := smoothAt_uncyl p (by simpa [radius_markedPolar, abs_of_pos hz] using hz)
   left := by
-    filter_upwards [continuousAt_fst.eventually (lt_mem_nhds hz)] with y hy using uncyl_markedPolar p hy
+    filter_upwards [continuousAt_fst.eventually (lt_mem_nhds hz)] with y hy using
+      uncyl_markedPolar p hy
   right := .of_forall (markedPolar_uncyl p)
 
 private lemma diff_cyl (p z v) : diff (markedPolar p) z v = markedPolarTan p z v := by
   change diff (polar ∘ mark p) z v = _
-  rw [diff_comp smooth_polar.smoothAt (smooth_mark p).smoothAt, ContinuousLinearMap.comp_apply, diff_mark,
+  rw [diff_comp smooth_polar.smoothAt (smooth_mark p).smoothAt, ContinuousLinearMap.comp_apply,
+    diff_mark,
     diff_polar]
   rfl
 
 private lemma smoothOn_ann (p) : SmoothOn n (ann p) (Icc 0 1 ×ˢ univ) :=
   smoothOn_iff_val.mpr ((smooth_cyl p).smoothOn.congr fun _ hz => val_ann _ _ hz.1)
 
-private lemma smooth_revR : Smooth n reverseRadius := (smooth_const.sub smooth_fst).prodMk smooth_snd
+private lemma smooth_revR : Smooth n reverseRadius := (smooth_const.sub smooth_fst).prodMk
+  smooth_snd
 
 private lemma invLocalDiffeomorphismAt_revR (z) : LocalInverseAt n reverseRadius reverseRadius z :=
-  ⟨smooth_revR.smoothAt, smooth_revR.smoothAt, .of_forall reverseRadius_reverseRadius, .of_forall reverseRadius_reverseRadius⟩
+  ⟨smooth_revR.smoothAt, smooth_revR.smoothAt, .of_forall reverseRadius_reverseRadius,
+    .of_forall reverseRadius_reverseRadius⟩
 
 private lemma diff_revR (z v) : diff reverseRadius z v = (-v.1,v.2) := by
   let f := fun r : ℝ => 1-r
@@ -201,11 +207,13 @@ private lemma diff_revR (z v) : diff reverseRadius z v = (-v.1,v.2) := by
   rfl
 
 private lemma good (p) : (tube p).Regular where
-  smoothOn := smoothOn_iff_val.mpr (((smooth_cyl p).comp smooth_revR).smoothOn.congr fun _ hz => val_tube hz)
+  smoothOn := smoothOn_iff_val.mpr (((smooth_cyl p).comp smooth_revR).smoothOn.congr fun _ hz =>
+    val_tube hz)
   smoothOn_inv := by
     intro x hx
     have hr := lt_trans (by norm_num : (0:ℝ)<3/4) (mem_tube_range.mp hx)
-    exact smooth_revR.comp_smoothWithin ((smoothAt_uncyl p hr).comp_smoothWithin smooth_val.smoothWithin)
+    exact smooth_revR.comp_smoothWithin ((smoothAt_uncyl p hr).comp_smoothWithin
+      smooth_val.smoothWithin)
   sub := subset_univ _
   nhds := by
     intro x hx
@@ -226,7 +234,8 @@ private lemma diffWithin_tube {p z} (hz : z ∈ (tube p).domain) (v) :
     diffWithin_congr_on (f := val ∘ (tube p)) (g := markedPolar p ∘ reverseRadius) hz
       (fun _ hy => val_tube hy),
     diffWithin_eq_diff hz ud (((smooth_cyl p).comp smooth_revR).smoothAt),
-    diff_comp (smooth_cyl p).smoothAt smooth_revR.smoothAt, ContinuousLinearMap.comp_apply, diff_revR, diff_cyl]
+    diff_comp (smooth_cyl p).smoothAt smooth_revR.smoothAt, ContinuousLinearMap.comp_apply,
+      diff_revR, diff_cyl]
 
 private lemma diff_loopA (t v) : diff CoreTorus.loopA t v = (v,0) := by
   unfold CoreTorus.loopA
@@ -239,16 +248,18 @@ private lemma diff_loopB (t v) : diff CoreTorus.loopB t v = (0,v) := by
   rfl
 
 public theorem tube_identities : TubeIdentities :=
-  ⟨localDiffeomorphismAt_val, diff_loopA, diff_loopB, continuous_rd, smoothAt_rd, smoothAt_arg, smooth_polar, invLocalDiffeomorphismAt_polar,
-    diff_polar, smooth_cyl, smoothAt_uncyl, invLocalDiffeomorphismAt_cyl, diff_cyl, smoothOn_ann, smooth_revR, invLocalDiffeomorphismAt_revR, diff_revR,
+  ⟨localDiffeomorphismAt_val, diff_loopA, diff_loopB, continuous_rd, smoothAt_rd, smoothAt_arg,
+    smooth_polar, invLocalDiffeomorphismAt_polar,
+    diff_polar, smooth_cyl, smoothAt_uncyl, invLocalDiffeomorphismAt_cyl, diff_cyl,
+      smoothOn_ann, smooth_revR, invLocalDiffeomorphismAt_revR, diff_revR,
     good, covers, diffWithin_tube⟩
 
 end Yamabe.TorusCap.DiskBundleGeometry
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap
 
@@ -256,4 +267,4 @@ public theorem tube_identities : TubeIdentities := DiskBundleGeometry.tube_ident
 
 end Yamabe.TorusCap
 
-end OAI
+end ExoticFourSphere

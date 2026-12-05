@@ -7,9 +7,9 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Boundary
 
-namespace OAI
-
 /-! Local half-space chart condition. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -22,7 +22,8 @@ variable {X E : Type*} [TopologicalSpace X] [Space X] [Model X E]
 
 /-- HasBoundaryCharts-space chart at `x`. -/
 def BoundaryChartAt (n : ℕ∞) (x : X) : Prop :=
-  ∃ (f : X → TangentFiber X) (g : E → X) (L : E →L[ℝ] ℝ), LocalInverseWithin n f g univ {z | 0 ≤ L z} x
+  ∃ (f : X → TangentFiber X) (g : E → X) (L : E →L[ℝ] ℝ), LocalInverseWithin n f g univ {z | 0
+    ≤ L z} x
 
 lemma HasBoundaryCharts.halfAt (n : ℕ∞) [h : HasBoundaryCharts X n] (x : X) :
     BoundaryChartAt n x := h.chart _
@@ -34,4 +35,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

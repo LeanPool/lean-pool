@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Continuation.LayerCompactificatio
 public import LeanPool.ExoticFourSphere.Yamabe.Continuation.ScalarSpan
 public import LeanPool.ExoticFourSphere.Yamabe.Degree.GaugeDegree
 
-namespace OAI
+/-!
+# Continuation: Regular Layers
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -54,4 +58,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

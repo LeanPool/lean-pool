@@ -43,11 +43,16 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleParametricSections
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentFrame
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 
-namespace OAI
+/-!
+## Background of the ball estimate
+
+We package a family of augmented equations and solutions, without bounds.
+-/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
-set_option autoImplicit false
 
 open scoped Yamabe.NormedInstances
 
@@ -72,7 +77,8 @@ varying augmented equations on a ball or punctured ball. -/
       ‖(L.slice (FilterLimit.at i)).solderForm.frame x j - E4.basis j‖ ≤ ε) →
     (∀ᶠ i in l, (P i).RegularOn ⊤ (region punc r)) →
     (∀ᶠ i in l,
-      (L.slice (FilterLimit.at i)).Solves ((P i).push SpinGaugeGroup.gauge) ρ (z i) (y i) (region punc r)) →
+      (L.slice (FilterLimit.at i)).Solves ((P i).push SpinGaugeGroup.gauge) ρ (z i) (y i)
+        (region punc r)) →
     (∀ᶠ i in l, ∀ x ∈ region punc r, ‖(z i).v x‖ ≤ C ∧ ‖y i x‖ ≤ C) →
     (∀ᶠ i in l, ∀ j k, LpBound (volume.restrict (region punc r)) 2
       (curvatureComponents (P i) (z i).A j k) ε) →
@@ -83,12 +89,6 @@ varying augmented equations on a ball or punctured ball. -/
       BoundedCovariantJets l P (fun i => (z i).A) (ρ.comp SpinGaugeGroup.gauge) y (region punc s)
 
 end
-
-/-!
-## Background of the ball estimate
-
-We package a family of augmented equations and solutions, without bounds.
--/
 
 variable {ι : Type}
 
@@ -208,8 +208,10 @@ theorem rx_poly (h : d.Valid) {τ : Rho SpinGaugeGroup U} {σ : Rho SpinGaugeGro
     intro t x hx a
     have hsa : SmoothAt ⊤ (Function.uncurry f) ((t, x), L a) :=
       hso.smoothAt ((h.open_base.preimage continuous_fst).mem_nhds hx)
-    have hc : SmoothAt ⊤ (fun p : FilterLimit d.l × E4 × Pair Spinor V => ((p.1, p.2.1), L p.2.2)) (t, x, a) :=
-      (smoothAt_id.fst.prodMk smoothAt_id.snd.fst).prodMk (smoothAt_const.clm_apply smoothAt_id.snd.snd)
+    have hc : SmoothAt ⊤ (fun p : FilterLimit d.l × E4 × Pair Spinor V => ((p.1, p.2.1),
+      L p.2.2)) (t, x, a) :=
+      (smoothAt_id.fst.prodMk smoothAt_id.snd.fst).prodMk (smoothAt_const.clm_apply
+        smoothAt_id.snd.snd)
     exact hsa.comp_of_eq hc rfl
   refine .coeff (b := d.bg) (F := F) ?_
   constructor
@@ -225,7 +227,8 @@ theorem rx_poly (h : d.Valid) {τ : Rho SpinGaugeGroup U} {σ : Rho SpinGaugeGro
 theorem poly_pair (h : d.Valid) :
     d.bg.PolynomialOrder (restr (AugmentedEquation.target d.ρ)) 0 (fun i x =>
       ((d.slice i).operator (d.B i) (d.z i) x,
-        ((d.B i).push d.ρ).laplacian (d.slice i).metric (Connection.push d.ρ (d.joined i)) (d.y i) x)) := by
+        ((d.B i).push d.ρ).laplacian (d.slice i).metric (Connection.push d.ρ (d.joined i)) (d.y
+          i) x)) := by
   refine (h.rx_poly h.equation.add (Pair.cle Spinor V).toContinuousLinearMap
     (fun _ _ => rfl)).congr ?_
   filter_upwards [h.solves] with i hi
@@ -233,16 +236,20 @@ theorem poly_pair (h : d.Valid) :
   exact (sub_eq_zero.mp (hi.zero x hx)).symm
 
 theorem poly_op (h : d.Valid) :
-    d.bg.PolynomialOrder (restr SpinGaugeGroup.out) 0 (fun i => (d.slice i).operator (d.B i) (d.z i)) :=
+    d.bg.PolynomialOrder (restr SpinGaugeGroup.out) 0 (fun i => (d.slice i).operator (d.B i)
+      (d.z i)) :=
   h.poly_pair.lin _ (ContinuousLinearMap.fst ℝ _ _) fun _ _ => rfl
 
 theorem poly_dirac (h : d.Valid) :
-    d.bg.PolynomialOrder (restr SpinGaugeGroup.neg) 0 (fun i => (d.slice i).dirac (d.B i) (d.A i) (d.v i)) :=
+    d.bg.PolynomialOrder (restr SpinGaugeGroup.neg) 0 (fun i => (d.slice i).dirac (d.B i) (d.A
+      i) (d.v i)) :=
   h.poly_op.lin _ (ContinuousLinearMap.snd ℝ _ _) fun _ _ => rfl
 
 theorem poly_Fplus (h : d.Valid) :
-    d.bg.PolynomialOrder (restr SpinGaugeGroup.selfDual) 0 (fun i => (d.slice i).Fplus (d.B i) (d.A i)) := by
-  have hp := h.poly_op.lin (restr SpinGaugeGroup.selfDual) (ContinuousLinearMap.fst ℝ _ _) fun _ _ => rfl
+    d.bg.PolynomialOrder (restr SpinGaugeGroup.selfDual) 0 (fun i =>
+      (d.slice i).Fplus (d.B i) (d.A i)) := by
+  have hp := h.poly_op.lin (restr SpinGaugeGroup.selfDual) (ContinuousLinearMap.fst ℝ _ _) fun _
+    _ => rfl
   have hr := h.rx_poly h.equation.equation.prescription (Pair.fstL Spinor V) (Pair.fst_inter _ _)
   exact (hp.add hr).congr (.of_forall fun _ _ _ => sub_add_cancel _ _)
 
@@ -300,7 +307,8 @@ theorem fields (h : d.Valid) : ∀ᶠ i in d.l,
   have ha := hz.conf.A
   rw [B, Bundle.adjointGaugeBundle_push_gauge] at ha
   refine ⟨⟨isOpen_region _ _, hi, ?_⟩, Pair.sec hz.conf.v hz.aux⟩
-  exact fun x hx => (Bundle.smoothConnectionWithin_gauAdjProj hx (uniqueDiffOnLeaves_of_isOpen (isOpen_region ..))
+  exact fun x hx => (Bundle.smoothConnectionWithin_gauAdjProj hx (uniqueDiffOnLeaves_of_isOpen
+    (isOpen_region ..))
     ((hi x hx).of_le le_top)).mp (ha x hx)
 
 theorem good (h : d.Valid) : d.s.Regular where
@@ -351,7 +359,8 @@ theorem spin_inter (g : GaugeGroup) (a : Lie SO4) (u : W) :
   let σ := τ.comp SpinGaugeGroup.spin
   have e : Intertwines σ σ (restr τ g).toContinuousLinearMap := by
     intro s v
-    change (τ (SpinGaugeGroup.gauge g) * τ (SpinGaugeGroup.spin s)) v = (τ (SpinGaugeGroup.spin s) * τ (SpinGaugeGroup.gauge g)) v
+    change (τ (SpinGaugeGroup.gauge g) * τ (SpinGaugeGroup.spin s)) v
+      = (τ (SpinGaugeGroup.spin s) * τ (SpinGaugeGroup.gauge g)) v
     rw [← map_mul, ← map_mul, SpinGaugeGroup.gauge_mul_spin, SpinGaugeGroup.spin_mul_gauge]
   exact SmoothGroupHom.dLie_link σ σ _ e a u
 
@@ -383,7 +392,8 @@ theorem corr_poly (h : d.Valid)
     (hX : d.bg.PolynomialOrder (SmoothGroupHom.trivialGL GaugeGroup E4) 0 X)
     (hu : d.bg.PolynomialOrder (restr τ) n u) :
     d.bg.PolynomialOrder (restr τ) n (d.corr τ X u) := by
-  have ha := (h.to_base fun _ hp => h.sa_spin hp).field.bil hX (SmoothGroupHom.trivialGL GaugeGroup (Lie SO4))
+  have ha := (h.to_base fun _ hp => h.sa_spin hp).field.bil hX (SmoothGroupHom.trivialGL
+    GaugeGroup (Lie SO4))
     (ContinuousLinearMap.id ℝ _) (fun _ _ _ => rfl)
   exact (ha.bil hu (restr τ) (spinAct τ) (spin_inter τ)).mono (Nat.zero_add n).le
 
@@ -408,7 +418,8 @@ theorem second_corr (h : d.Valid) (hu : d.bg.PolynomialOrder (restr τ) n u) (j 
   have hn := h.nabla_poly (h.frame_poly j) hu
   have hd := h.good.delta hu j
   refine ((h.good.delta hc j).add (h.corr_poly (h.frame_poly j) hn)).congr ?_
-  filter_upwards [h.good.eventually_smoothAtSlice, hc.sec h.good.valid, hd.sec h.good.valid] with i hi hci hdi
+  filter_upwards [h.good.eventually_smoothAtSlice, hc.sec h.good.valid,
+    hd.sec h.good.valid] with i hi hci hdi
   intro x hx
   have hsplit :
       d.s.δ (restr τ) j (d.nabla τ (d.s.X j) u) i x =
@@ -436,14 +447,18 @@ abbrev c' (j : Fin 4) := -Spinor.cliff' (E4.basis j)
 theorem cliff_inter (j : Fin 4) :
     Intertwines (restr SpinGaugeGroup.pos) (restr SpinGaugeGroup.neg) (c j) := by
   intro g u
-  change Spinor.cliff _ (SpinGaugeGroup.pos (SpinGaugeGroup.gauge g) u) = SpinGaugeGroup.neg (SpinGaugeGroup.gauge g) (Spinor.cliff _ _)
-  simp only [SpinGaugeGroup.pos_gauge, SpinGaugeGroup.neg_gauge, Spinor.cliff_apply, Spinor.gauge_scalar]
+  change Spinor.cliff _ (SpinGaugeGroup.pos (SpinGaugeGroup.gauge g) u)
+    = SpinGaugeGroup.neg (SpinGaugeGroup.gauge g) (Spinor.cliff _ _)
+  simp only [SpinGaugeGroup.pos_gauge, SpinGaugeGroup.neg_gauge, Spinor.cliff_apply,
+    Spinor.gauge_scalar]
 
 theorem cliff'_inter (j : Fin 4) :
     Intertwines (restr SpinGaugeGroup.neg) (restr SpinGaugeGroup.pos) (c' j) := by
   intro g u
-  change -Spinor.cliff' _ (SpinGaugeGroup.neg (SpinGaugeGroup.gauge g) u) = SpinGaugeGroup.pos (SpinGaugeGroup.gauge g) (-Spinor.cliff' _ _)
-  simp only [SpinGaugeGroup.pos_gauge, SpinGaugeGroup.neg_gauge, Spinor.cliff'_apply, neg_neg, Spinor.gauge_scalar]
+  change -Spinor.cliff' _ (SpinGaugeGroup.neg (SpinGaugeGroup.gauge g) u)
+    = SpinGaugeGroup.pos (SpinGaugeGroup.gauge g) (-Spinor.cliff' _ _)
+  simp only [SpinGaugeGroup.pos_gauge, SpinGaugeGroup.neg_gauge, Spinor.cliff'_apply, neg_neg,
+    Spinor.gauge_scalar]
 
 theorem diag (j : Fin 4) (u : Spinor) : c' j (c j u) = u := by
   simp [c', c]
@@ -455,7 +470,8 @@ theorem off (j k : Fin 4) (hne : j ≠ k) (u : Spinor) :
     E4.basis.orthonormal.2 hne, mul_zero, zero_smul, neg_zero]
 
 theorem Valid.trace_v (h : d.Valid) (hs : d.s.SelfDualOrderZero) :
-    d.bg.PolynomialOrder (restr SpinGaugeGroup.pos) 1 (d.s.lap₀ (restr SpinGaugeGroup.pos) d.v) := by
+    d.bg.PolynomialOrder (restr SpinGaugeGroup.pos) 1 (d.s.lap₀ (restr SpinGaugeGroup.pos) d.v)
+      := by
   refine h.good.trace_cliff hs c c' diag off cliff_inter cliff'_inter d.poly_v ?_
   have hd : d.bg.PolynomialOrder (restr SpinGaugeGroup.neg) 0
       (fun i x => ∑ j, c j (d.nabla SpinGaugeGroup.pos (d.s.X j) d.v i x)) := by
@@ -504,7 +520,8 @@ theorem Valid.sd (h : d.Valid) : d.s.SelfDualOrderZero := by
     rw [← Bundle.curvatureWithin_of_mem_nhds hn, ← Bundle.curvatureWithin_of_mem_nhds hn]
     exact Bundle.curvatureWithin_gauAdjProj hx (uniqueDiffOnLeaves_of_isOpen ht.1.op)
       ((ht.1.pb x hx).of_le le_top) ((ht.1.conn x hx).of_le le_top)
-  change DualityComponents.plus (Alternating.pull ((d.slice t).solderForm x).inverse ((d.B t).adjointGaugeBundle.curvature (d.A t) x)) i = _
+  change DualityComponents.plus (Alternating.pull ((d.slice t).solderForm x).inverse ((d.B
+    t).adjointGaugeBundle.curvature (d.A t) x)) i = _
   rw [hc, hi, pull_pair, pull_pair]
   rfl
 
@@ -524,8 +541,10 @@ theorem metric (h : d.Valid) {p} (hp : p ∈ d.base) : d.L.metric.SmoothMetricAt
   (h.solder hp).metric_one
 
 theorem sa_leviCivita (h : d.Valid) {p} (hp : p ∈ d.base) : SmoothAt ⊤ d.L.metric.leviCivita p := by
-  have hc := (h.metric hp).smoothConnectionWithin_leviCivitaWithin ⊤ (mem_univ _) uniqueDiffOnLeaves_univ
-  rwa [tb_cloud, Bundle.smoothConnectionWithin_one_iff, tb_cloud, Bundle.hom_one_one, Bundle.smoothSectionWithin_one] at hc
+  have hc := (h.metric hp).smoothConnectionWithin_leviCivitaWithin ⊤ (mem_univ _)
+    uniqueDiffOnLeaves_univ
+  rwa [tb_cloud, Bundle.smoothConnectionWithin_one_iff, tb_cloud, Bundle.hom_one_one,
+    Bundle.smoothSectionWithin_one] at hc
 
 theorem base_accel (h : d.Valid) (j : Fin 4) :
     d.bg.SmoothCoefficient (fun p =>
@@ -543,7 +562,8 @@ theorem accel_poly (h : d.Valid) (j : Fin 4) :
   intro i x hx
   have hlc : (d.slice i).metric.leviCivita x = d.L.metric.leviCivita (.at i, x) :=
     (Riemannian.leviCivita_slice d.L.metric (.at i) x).symm
-  rw [accel, tangentBundle_self, Bundle.covariantDerivative, Bundle.one_covariantDerivativeWithin, hlc,
+  rw [accel, tangentBundle_self, Bundle.covariantDerivative,
+    Bundle.one_covariantDerivativeWithin, hlc,
     show diffWithin (d.s.X j i) univ x = _ from diff_selfModel _ _]
   rfl
 
@@ -569,7 +589,8 @@ theorem gram_frame (h : d.Valid) {i : ι} {x : E4} (hp : (.at i, x) ∈ d.base) 
 theorem ca_spin (h : d.Valid) {i : ι} {x : E4} (hp : (.at i, x) ∈ d.base) :
     (d.B i).rotationBundle.SmoothConnectionAt ⊤ (d.slice i).rotationConnection x := by
   have hrot : (d.B i).rotationBundle = 1 := (d.P i).rotationBundle_push_gauge
-  rw [hrot, Bundle.SmoothConnectionAt, Bundle.smoothConnectionWithin_one_iff, tangentBundle_self, Bundle.hom_one_one, Bundle.smoothSectionWithin_one]
+  rw [hrot, Bundle.SmoothConnectionAt, Bundle.smoothConnectionWithin_one_iff,
+    tangentBundle_self, Bundle.hom_one_one, Bundle.smoothSectionWithin_one]
   exact (h.sa_spin hp).comp (smoothAt_const.prodMk smoothAt_id)
 
 theorem trace_joined (h : d.Valid) :
@@ -586,9 +607,11 @@ theorem trace_joined (h : d.Valid) :
     (Bundle.smoothConnectionAt_joinConn_iff hb1).mpr
       ⟨h.ca_spin (hg x hx), (Bundle.smoothConnectionWithin_of_mem_nhds hn).mp (hz.conf.A x hx)⟩
   rw [← eq_sub_iff_add_eq]
-  exact Bundle.laplacianWithin_expansion (e := fun x j => d.s.X j i x) uniqueDiffOnLeaves_univ (mem_univ _)
+  exact Bundle.laplacianWithin_expansion (e := fun x j => d.s.X j i x) uniqueDiffOnLeaves_univ
+    (mem_univ _)
     ((hb.push d.ρ).of_le le_top)
-    ((Bundle.SmoothConnectionWithin.push hc d.ρ (mem_univ x) uniqueDiffOnLeaves_univ hb1).of_le le_top)
+    ((Bundle.SmoothConnectionWithin.push hc d.ρ (mem_univ x) uniqueDiffOnLeaves_univ hb1).of_le
+      le_top)
     (((hz.aux x hx).smoothSectionAt hn).of_le le_top)
     (fun j => by
       rw [tangentBundle_self, Bundle.smoothSectionWithin_one]
@@ -670,4 +693,4 @@ end Yamabe.Uhlenbeck.Estimates.DiracClosure
 
 end
 
-end OAI
+end ExoticFourSphere

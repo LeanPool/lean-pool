@@ -7,7 +7,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeCoverGroup
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeGroupLie
 
-namespace OAI
+/-!
+# Monopole: Gauge Cover Smooth
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -47,4 +51,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

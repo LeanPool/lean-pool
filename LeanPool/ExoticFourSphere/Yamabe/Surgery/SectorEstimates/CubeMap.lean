@@ -17,8 +17,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChangeOfVariables.Substitution
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Bundle
 
-namespace OAI
-
 /-!
 # A cube Sobolev inequality
 
@@ -26,6 +24,8 @@ We need a 4-dimensional Gagliardo-Nirenberg-Sobolev inequality without
 requiring boundary values around the box. Use Mathlib's grid-lines lemma
 as in the zero-boundary case there, but include an undifferentiated term.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 open Set Filter MeasureTheory
@@ -147,7 +147,8 @@ private lemma grid
   classical
   let M : (Fin 4 → ℝ) → ℝ≥0∞ := (Q).piecewise (fun x ↦ ENNReal.ofReal (m x)) (fun _ ↦ 0)
   have hM : Measurable M :=
-    (ENNReal.continuous_ofReal.comp_continuousOn hm).measurable_piecewise continuousOn_const measurableSet_Icc
+    (ENNReal.continuous_ofReal.comp_continuousOn hm).measurable_piecewise continuousOn_const
+      measurableSet_Icc
   let μ : Measure ℝ := volume.restrict (Icc (0:ℝ) 1)
   have : SigmaFinite μ := inferInstanceAs (SigmaFinite (volume.restrict _))
   have hmInt :
@@ -202,7 +203,8 @@ private lemma grid
   have hm' : ∀ᵐ x ∂(volume.restrict Q), 0 ≤ m x :=
     (ae_restrict_mem measurableSet_Icc).mono hm0
   apply (ENNReal.ofReal_le_ofReal_iff (by positivity)).mp
-  rw [ENNReal.ofReal_pow (integral_nonneg_of_ae hu0), ENNReal.ofReal_pow (integral_nonneg_of_ae hm')]
+  rw [ENNReal.ofReal_pow (integral_nonneg_of_ae hu0), ENNReal.ofReal_pow (integral_nonneg_of_ae
+    hm')]
   calc
     _ ≤ (ENNReal.ofReal (∫ x in Q, m x) ^ (1+1/3 : ℝ)) ^ 3 :=
       pow_le_pow_left' hbound _
@@ -260,9 +262,9 @@ public theorem cube_sobolev
 end Yamabe.Surgery.SectorEstimates
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Moving the cube inequality through a chart
@@ -299,7 +301,8 @@ omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompact
 private lemma continuousOn : ContinuousOn u Q :=
   fun x hx ↦ (h.sa x hx).continuousAt.continuousWithinAt
 
-omit [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X]
+omit [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤]
+  [CompactSpace X]
     [Boundaryless X] in
 public lemma measurableSet : MeasurableSet (u '' Q) :=
   (isCompact_Icc.image_of_continuousOn h.continuousOn).measurableSet
@@ -312,7 +315,8 @@ private lemma change_variables (F : X → ℝ) :
     ∫ p in u '' Q, F p ∂g.volumeMeasure = J * ∫ x in Q, F (u x) := by
   have hc : ChangeOfVariables volume g.volumeMeasure u (interior Q) (fun _ ↦ J) := by
     have hso : SmoothOn 1 u (interior Q) := fun _ hx ↦ (h.sa _ (interior_subset hx)).smoothWithin
-    have hro : Riemannian.SmoothMetricOn 0 g (u '' interior Q) := (hg.of_le le_top).smoothFiberMetricOn
+    have hro : Riemannian.SmoothMetricOn 0 g (u '' interior Q) :=
+      (hg.of_le le_top).smoothFiberMetricOn
     apply (Riemannian.cov_fin Rn.finrank (uniqueDiffOnLeaves_of_isOpen isOpen_interior)
       isOpen_interior.measurableSet hso h.injective hro).congr_weight
     intro x hx
@@ -326,7 +330,8 @@ private lemma change_variables (F : X → ℝ) :
     exact Measure.univ_pi_Ioo_ae_eq_Icc (f := (0 : Fin 4 → ℝ)) (g := 1)
       (μ := fun _ ↦ volume)
   have hnull : g.volumeMeasure (u '' (Q \ interior Q)) = 0 := by
-    exact Riemannian.volumeMeasure_image_null_fin g Rn.finrank (fun x hx ↦ (h.sa x hx.1).smoothWithin)
+    exact Riemannian.volumeMeasure_image_null_fin g Rn.finrank (fun x hx ↦
+      (h.sa x hx.1).smoothWithin)
       ((ae_eq_set.mp hae).2)
   have hae' : u '' Q =ᵐ[g.volumeMeasure] u '' (interior Q) := by
     rw [ae_eq_set, sdiff_eq_empty.mpr (image_mono interior_subset)]
@@ -375,4 +380,4 @@ end Yamabe.Surgery.SectorEstimates
 
 end
 
-end OAI
+end ExoticFourSphere

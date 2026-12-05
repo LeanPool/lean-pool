@@ -11,14 +11,14 @@ import Mathlib.Analysis.Calculus.ContDiff.Comp
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Parametric.HigherDerivatives
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
-namespace OAI
-
 /-!
 # Parametric interval regularity
 
 A continuous family of functions on an interval is `SmoothOn (n+1)` if the
 derivative on the interval is an `SmoothOn n` family.
 -/
+
+namespace ExoticFourSphere
 
 open Filter Set MeasureTheory
 open scoped Topology
@@ -73,7 +73,7 @@ private theorem parametric_prim {p : P} {x : ℝ} {g : P → ℝ → E} (hg : Pa
 
 private theorem ev_uIcc {I : Set ℝ} (hI : I.OrdConnected) {x} (hx : x ∈ I)
     {p : P} {R : P × ℝ → Prop}
-    (h : ∀ᶠ z in 𝓝[univ ×ˢ I] (p,x), R z) :
+    (h : ∀ᶠ z in 𝓝[univ ×ˢ I] (p, x), R z) :
     ∀ᶠ z in 𝓝[univ ×ˢ I] (p,x), ∀ r ∈ uIcc x z.2, R (z.1,r) := by
   rw [eventually_nhdsWithin_iff] at h ⊢
   obtain ⟨u, hu, v, hv, huv⟩ := mem_nhds_prod_iff.mp h
@@ -84,7 +84,7 @@ private theorem ev_uIcc {I : Set ℝ} (hI : I.OrdConnected) {x} (hx : x ∈ I)
 
 theorem SmoothOn_succ_of_ordConnected {I : Set ℝ} (hI : I.OrdConnected)
     {f f' : Param P × ℝ → E} (hf : ContinuousOn f (univ ×ˢ I))
-    (hf' : ∀ p t, t ∈ I → HasDerivWithinAt (fun r => f (p,r)) (f' (p,t)) I t)
+    (hf' : ∀ p t, t ∈ I → HasDerivWithinAt (fun r => f (p, r)) (f' (p, t)) I t)
     (hs : SmoothOn n f' (univ ×ˢ I)) :
     SmoothOn (n + 1) f (univ ×ˢ I) := by
   intro z hz
@@ -123,7 +123,7 @@ theorem SmoothOn_succ_of_ordConnected {I : Set ℝ} (hI : I.OrdConnected)
 
 theorem SmoothOn_succ_of_interval {a b : ℝ} {f f' : Param P × ℝ → E}
     (hf : ContinuousOn f (univ ×ˢ Icc a b))
-    (hf' : ∀ p t, t ∈ Icc a b → HasDerivWithinAt (fun t => f (p,t)) (f' (p,t)) (Icc a b) t)
+    (hf' : ∀ p t, t ∈ Icc a b → HasDerivWithinAt (fun t => f (p, t)) (f' (p, t)) (Icc a b) t)
     (hs : SmoothOn n f' (univ ×ˢ Icc a b)) :
     SmoothOn (n + 1) f (univ ×ˢ Icc a b) :=
   SmoothOn_succ_of_ordConnected ordConnected_Icc hf hf' hs
@@ -132,4 +132,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

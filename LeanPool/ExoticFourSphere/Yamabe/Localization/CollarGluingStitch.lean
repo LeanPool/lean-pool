@@ -18,8 +18,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.GaugeIsomorphisms
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.ConfigurationPullback
 
-namespace OAI
-
 /-!
 # Cutting off a gauge near a set where it's the identity
 
@@ -30,7 +28,7 @@ preserve both low regularity (through the boundary) and high regularity
 (away from the boundary).
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Localization.Seam.Patch.SobolevRegularity
 
@@ -111,7 +109,8 @@ public theorem extendGauge [HasSmoothBumps ⊤ X] [LindelofSpace X]
       apply (haInFrame (hf' hx.1)).mpr
       simpa [v, mul_assoc] using hd
     · change SmoothAt n (fun y => (P.frame x y)⁻¹ * v y * P.frame x y) x
-      apply SmoothAt.congr_of_eventuallyEq (show SmoothAt n (fun _ : X => (1 : G)) x from smoothAt_const)
+      apply SmoothAt.congr_of_eventuallyEq (show SmoothAt n (fun _ : X => (1
+        : G)) x from smoothAt_const)
       filter_upwards [off hx] with y hy
       simp [hy]
   refine ⟨v, fun x => hv (hu x), ?_, ?_, fun _ => hv⟩
@@ -130,9 +129,9 @@ public theorem extendGauge [HasSmoothBumps ⊤ X] [LindelofSpace X]
 
 end Yamabe.Localization.Seam.Patch.SobolevRegularity
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Stitching interior and collar gauges
@@ -144,7 +143,6 @@ smooth inside. Both gauges are C¹ and fix the boundary.
 Then we can stitch to a global C¹ gauge after which it's smooth everywhere.
 -/
 
-set_option autoImplicit false
 open scoped Yamabe.NormedInstances
 
 namespace Yamabe.Localization.Seam.Patch.SobolevRegularity
@@ -184,7 +182,8 @@ private theorem overlap (hV : IsOpen V)
   rw [compose_on hv hw hV z hy, inv_mul_cancel_right]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [HasBoundaryCharts X ⊤] [Fact (B.Regular ⊤)] in
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [HasBoundaryCharts X ⊤] [Fact
+      (B.Regular ⊤)] in
 private theorem smooth_congr (hu_z : B.SmoothConfigOn ⊤ (B.act B u z) V)
     {x : X} (hx : V ∈ 𝓝 x) (e : v =ᶠ[𝓝 x] u) :
     B.SmoothConfigAt ⊤ (B.act B v z) x := by
@@ -213,7 +212,8 @@ public theorem stitch
   have hw_dir (x) (hx : x ∈ K) : (u * v⁻¹) x = 1 := by
     rw [Pi.mul_apply, Pi.inv_apply, hu_dir x hx, hv_dir x hx, mul_inv_cancel]
   obtain ⟨w, hw₁, hw_rot, hw_eq, hw_sm⟩ := extendGauge SpinGaugeGroup.rot hK hV hKV hf
-    (fun x hx => (hw.smoothBundleMapOn x hx).smoothBundleMapAt (hV.mem_nhds hx)) hw.rotationBundle hw_dir
+    (fun x hx => (hw.smoothBundleMapOn x hx).smoothBundleMapAt (hV.mem_nhds hx))
+      hw.rotationBundle hw_dir
   have hw : B.Gauge B 1 w := ⟨hw₁, hw_rot⟩
   -- w * v agrees with u near K.
   have e (x) (hx : x ∈ K) : w * v =ᶠ[𝓝 x] u := by
@@ -235,4 +235,4 @@ public theorem stitch
 
 end Yamabe.Localization.Seam.Patch.SobolevRegularity
 
-end OAI
+end ExoticFourSphere

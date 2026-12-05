@@ -11,11 +11,9 @@ import Mathlib.Topology.EMetricSpace.Paracompact
 import Mathlib.Topology.LocalAtTarget
 import Mathlib.Analysis.Normed.Lp.lpSpace
 
-namespace OAI
-
 /-! Metrizability locally over a metrizable base. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 open Topology TopologicalSpace Function Set Filter lp
 open scoped ENNReal
@@ -129,4 +127,4 @@ public theorem met_of_base {p : X → B} (hp : Continuous p)
 
 end Yamabe.Continuation.RationalCohomology
 
-end OAI
+end ExoticFourSphere

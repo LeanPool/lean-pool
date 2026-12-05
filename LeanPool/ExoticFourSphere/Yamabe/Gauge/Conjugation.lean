@@ -10,7 +10,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Fredholm.DeterminantTransport
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import LeanPool.ExoticFourSphere.Yamabe.Fredholm.ColumnStabilization
 
-namespace OAI
+/-! ### Conjugation -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -42,8 +44,6 @@ variable {G' X' Y' : Type*}
 
 namespace OperatorPair
 
-/-! ### Conjugation -/
-
 theorem push_apply (x : X ≃L[ℝ] X') (g : G ≃L[ℝ] G') (B : X →L[ℝ] G) (v : X') :
     push x g B v = g (B (x.symm v)) := rfl
 
@@ -56,10 +56,12 @@ theorem eq_push (e : ∀ v, B' (x v) = g (B v)) : B' = push x g B := by
   obtain ⟨v, rfl⟩ := x.surjective v
   rw [e, push_apply_apply]
 
-theorem Iso.admissible_push (h : P.Iso P' x y g) (hB : P.Admissible B) : P'.Admissible (push x g B) :=
+theorem Iso.admissible_push (h : P.Iso P' x y g) (hB : P.Admissible B)
+  : P'.Admissible (push x g B) :=
   h.adm hB (push_apply_apply _ _ _)
 
-theorem Iso.left_push (h : P.Iso P' x y g) (hB : P.IsLeftInverse B) : P'.IsLeftInverse (push x g B) :=
+theorem Iso.left_push (h : P.Iso P' x y g) (hB : P.IsLeftInverse B)
+  : P'.IsLeftInverse (push x g B) :=
   h.left hB (push_apply_apply _ _ _)
 
 theorem iso_conj (P : OperatorPair G X Y) (x : X ≃L[ℝ] X') (y : Y ≃L[ℝ] Y') (g : G ≃L[ℝ] G') :
@@ -72,7 +74,8 @@ theorem Iso.eq_conj (h : P.Iso P' x y g) : P' = P.conj x y g :=
 @[simp] theorem conj_refl (P : OperatorPair G X Y) :
     P.conj (.refl ℝ _) (.refl ℝ _) (.refl ℝ _) = P := rfl
 
-@[simp] theorem conj_symm (P : OperatorPair G X Y) (x : X ≃L[ℝ] X') (y : Y ≃L[ℝ] Y') (g : G ≃L[ℝ] G') :
+@[simp] theorem conj_symm (P : OperatorPair G X Y) (x : X ≃L[ℝ] X') (y : Y ≃L[ℝ] Y') (g
+  : G ≃L[ℝ] G') :
     (P.conj x y g).conj x.symm y.symm g.symm = P :=
   (P.iso_conj x y g).symm.eq_conj.symm
 
@@ -143,7 +146,8 @@ theorem Iso.isoTransport_viaRow (h : P.Iso P' x y g) (hp : P.IsFredholm)
     continuous_iff_continuousAt.mpr fun t =>
       tendsto_push tendsto_const_nhds tendsto_const_nhds (cv.tendsto t)
   have hv t : P.Admissible (V t) := hp.fix.mix hB t
-  have ha := (h.fredholm hp).viaRow_cont cw (fun t => h.admissible_push (hv t)) (P.isoTransport P' x y g o)
+  have ha := (h.fredholm hp).viaRow_cont cw (fun t => h.admissible_push (hv t)) (P.isoTransport
+    P' x y g o)
   have q t := h.isQuasi_augment (push_apply_apply x g (V t))
   have hb : determinantBundle.ContinuousSection (fun t => P'.augment (push x g (V t))) (fun t =>
       DetOrientation.map _ _ x (y.toContinuousLinearMap.prodMap g) (P.viaRow (V t) o)) :=
@@ -159,7 +163,8 @@ theorem Iso.isoTransport_viaRow (h : P.Iso P' x y g) (hp : P.IsFredholm)
 theorem IsFredholm.isoTransport_refl (hp : P.IsFredholm) (o : P.Orientation) :
     P.isoTransport P (.refl ℝ _) (.refl ℝ _) (.refl ℝ _) o = o := by
   apply (P.viaRow P.gaugeFixing).injective
-  exact ((Iso.refl P).isoTransport_viaRow hp hp.fix (fun _ => rfl) o).trans (DetOrientation.map_refl _ _)
+  exact ((Iso.refl P).isoTransport_viaRow hp hp.fix (fun _ => rfl) o).trans
+    (DetOrientation.map_refl _ _)
 
 theorem Iso.crossSign_isoTransport (h : P.Iso P' x y g) (hp : P.Free)
     (hi : P.index = 0) (hs : Surjective P.D) (o : P.Orientation) :
@@ -223,4 +228,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

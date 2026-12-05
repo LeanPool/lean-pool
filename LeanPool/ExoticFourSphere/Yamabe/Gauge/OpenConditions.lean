@@ -13,7 +13,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.GlobalSections
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BumpExistence
 
-namespace OAI
+/-!
+# Gauge: Open Conditions
+-/
+
+namespace ExoticFourSphere
 
 public section
 open scoped Yamabe.NormedInstances
@@ -34,7 +38,8 @@ private noncomputable def spinorEvaluation
   (L.comp (ContinuousLinearMap.snd ℝ (E →L[ℝ] GaugeAlgebra) Spinor)).comp (HilbertSections.eval x)
 
 omit [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Fact (B.Regular ⊤)] [HighOrder m] in
+    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Fact
+      (B.Regular ⊤)] [HighOrder m] in
 private theorem eval_isOpen (L : Spinor →L[ℝ] Spinor) :
     IsOpen {z : ConfigurationSpace B m | ∃ x, L ((configuration z).v x) ≠ 0} := by
   rw [ofPred_exists]
@@ -67,12 +72,14 @@ private theorem eval_spike (L : Spinor →L[ℝ] Spinor)
 end
 
 omit [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Fact (B.Regular ⊤)] [HighOrder m] in
+    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Fact
+      (B.Regular ⊤)] [HighOrder m] in
 theorem isOpen_trilinearLocus : IsOpen (trilinearLocus B m) :=
   eval_isOpen B m Spinor.tri
 
 omit [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Fact (B.Regular ⊤)] [HighOrder m] in
+    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Fact
+      (B.Regular ⊤)] [HighOrder m] in
 theorem isOpen_freeLocus : IsOpen (freeLocus B m) :=
   (isOpen_trilinearLocus B m).inter (eval_isOpen B m Spinor.charged)
 
@@ -87,22 +94,24 @@ theorem stable_freeLocus : (configurationAction B m).Stable (freeLocus B m) :=
 theorem contractibleSpace_freeLocus [Infinite X] :
     ContractibleSpace (freeLocus B m) := by
   have hB : B.Regular ⊤ := Fact.out
-  have : SecondCountableTopology (ConfigurationSpace B m) := Bundle.secondCountableTopology_H m hB.configDifferences
+  have : SecondCountableTopology (ConfigurationSpace B m) := Bundle.secondCountableTopology_H m
+    hB.configDifferences
   let v := Spinor.mk (fun _ => 1)
   have ht : Spinor.tri v ≠ 0 := fun h => by
     simpa [v] using congrArg (fun a : Spinor => a (.inl (0,0,0))) h
   have hc : Spinor.charged v ≠ 0 := fun h => by
     simpa [v] using congrArg (fun a : Spinor => a (.inr (0,0,0))) h
-  exact contractible_two_eval (spinorEvaluation B m Spinor.tri) (spinorEvaluation B m Spinor.charged)
+  exact contractible_two_eval (spinorEvaluation B m Spinor.tri) (spinorEvaluation B m
+    Spinor.charged)
     (fun _ => Iff.rfl) (eval_spike B m Spinor.tri v ht)
     (eval_spike B m Spinor.charged v hc) (isOpen_freeLocus B m)
 
 end Yamabe.Gauge
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 open scoped Yamabe.NormedInstances
@@ -118,4 +127,4 @@ end Yamabe.Gauge
 
 end
 
-end OAI
+end ExoticFourSphere

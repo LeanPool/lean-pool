@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.LocalCompactnessDefs
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MeasuredManifold
 
-namespace OAI
-
 /-! # Energy concentration threshold -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -32,7 +32,8 @@ abbrev threshold := ε (SmoothGroupHom.trivialGL SpinGaugeGroup ℝ)
 
 /-- Integral of squared norm of the anti-self-dual curvature components.
 This is twice the 2-form ASD energy. -/
-abbrev energy (q : Equation X) (B : Bundle X SpinGaugeGroup) (z : Configuration X) (K : Set X) : ℝ :=
+abbrev energy (q : Equation X) (B : Bundle X SpinGaugeGroup) (z : Configuration X) (K : Set X)
+  : ℝ :=
   ∫ x in K, ‖q.Fminus B z.A x‖ ^ 2 ∂q.metric.volumeMeasure
 
 end Yamabe.Uhlenbeck.Compactness
@@ -41,4 +42,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

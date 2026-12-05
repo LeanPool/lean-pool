@@ -7,16 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.RegularLevels
 
-namespace OAI
+/-! Assembly of thin slices. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Assembly of thin slices. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -54,7 +53,8 @@ omit [SmoothRetract X] in
 lemma levelBand_pushout (f : X → ℝ) (r : a ≤ b) (s : b ≤ c) :
     CompactPushout (upperInclusion f r) (lowerInclusion f s)
      (inclusion (levelBand_subset_right f a s)) (inclusion (levelBand_subset_left f r c)) := by
- refine ⟨⟨ContinuousInjection.sub _, ContinuousInjection.sub _,?_⟩, ContinuousInjection.sub _, ContinuousInjection.sub _,?_⟩
+ refine ⟨⟨ContinuousInjection.sub _, ContinuousInjection.sub _,?_⟩, ContinuousInjection.sub _,
+   ContinuousInjection.sub _,?_⟩
  · intro x y
    constructor
    · intro i
@@ -70,10 +70,12 @@ lemma levelBand_pushout (f : X → ℝ) (r : a ≤ b) (s : b ≤ c) :
 lemma levelTrace_stacks (f : X → ℝ) [MorseData f] (r : a ≤ b) (s : b ≤ c) :
     levelTrace f r •• levelTrace f s = levelTrace f (r.trans s) := by
  unfold levelTrace
- rw [compose_via_pushout (levelBand_pushout f r s) (ContinuousInjection.sub _) (ContinuousInjection.sub _) (ContinuousInjection.sub _) (ContinuousInjection.sub _)]
+ rw [compose_via_pushout (levelBand_pushout f r s) (ContinuousInjection.sub _)
+   (ContinuousInjection.sub _) (ContinuousInjection.sub _) (ContinuousInjection.sub _)]
 
 def SortedLevelTrace (f : X → ℝ) [MorseData f] (a b : ℝ) :=
- ∀ (_ : RegularLevel f a) (_ : RegularLevel f b), Nonempty (levelSet f a) → Nonempty (levelSet f b) → ∀ r : a < b, SortedTrace (levelTrace f r.le)
+ ∀ (_ : RegularLevel f a) (_ : RegularLevel f b), Nonempty (levelSet f a) →
+   Nonempty (levelSet f b) → ∀ r : a < b, SortedTrace (levelTrace f r.le)
 
 variable [p : MorseData f] [RegularLevel f a] [RegularLevel f b]
 
@@ -132,7 +134,8 @@ lemma sorted_of_local_presentations
  have t : Tendsto (fun s => e-s) (𝓝 e) (𝓝 0) := sub_self e ▸ tendsto_const_nhds.sub tendsto_id
  obtain ⟨s, m, j, k⟩ := (thick.and_eventually ((t.eventually (about e ie)).and
      (((show
-       Tendsto (fun s => e + (e - s)) (𝓝 e) (𝓝 e) by simpa using t.const_add e)).eventually i))).exists
+       Tendsto (fun s => e + (e - s)) (𝓝 e) (𝓝 e) by simpa using t.const_add e)).eventually
+         i))).exists
  have q : s < e := lt_of_le_of_ne (le_csSup w m) fun p => g (p ▸ m)
  have r : e < e + (e-s) := by linarith
  simp only [sub_sub_cancel] at j
@@ -144,4 +147,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

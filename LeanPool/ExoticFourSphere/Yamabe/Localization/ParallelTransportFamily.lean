@@ -12,14 +12,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Pullback
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.GaugeIsomorphisms
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigFamilies
 
-namespace OAI
+/-! # Holonomy in continuous families -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
 
 public section
-
-/-! # Holonomy in continuous families -/
 
 namespace Yamabe.Localization.Holonomy.Transport
 open scoped Yamabe.NormedInstances
@@ -38,7 +38,8 @@ open Bundle
 theorem va_of_cFamA {x : X}
     (h : (1 : Bundle X G).ConnectionFamilyAt 0 A t x) :
     (((tangentBundle X).hom 1).pull Prod.snd).SmoothSectionAt 0 (Function.uncurry A) (t, x) := by
-  simpa [ConnectionFamilyAt, ConnectionFamilyWithin, show (1 : Bundle X G).frame x = 1 from rfl] using! h
+  simpa [ConnectionFamilyAt, ConnectionFamilyWithin, show (1 : Bundle X G).frame x
+    = 1 from rfl] using! h
 
 local notation "I" => Icc (0 : ℝ) 1
 
@@ -47,10 +48,12 @@ Joint SmoothSectionAt regularity is assumed only at the limiting parameter value
 each point of space (not just along path), with no compactness requirement.
 A tube argument yields a fixed neighborhood of all nearby paths. -/
 theorem continuousAt_pt [RegularModel X ⊤]
-    (h : ∀ x, (((tangentBundle X).hom 1).pull Prod.snd).SmoothSectionAt 0 (Function.uncurry A) (t, x))
+    (h : ∀ x, (((tangentBundle X).hom 1).pull Prod.snd).SmoothSectionAt 0 (Function.uncurry A)
+      (t, x))
     {γ : T → ℝ → X} (hγ : SmoothOn 1 (Function.uncurry γ) (univ ×ˢ I)) :
     ContinuousAt (fun p => (1 : Bundle X G).parallelTransport (A p) (γ p)) t := by
-  have ho : IsOpen {z | (((tangentBundle X).hom 1).pull Prod.snd).SmoothSectionAt 0 (Function.uncurry A) z} :=
+  have ho : IsOpen {z | (((tangentBundle X).hom 1).pull Prod.snd).SmoothSectionAt 0
+    (Function.uncurry A) z} :=
     isOpen_smoothSectionAt (((regular_tangentBundle X).hom regular_one).pull smooth_snd)
   have hc : IsCompact (γ t '' I) :=
     isCompact_Icc.image_of_continuousOn
@@ -104,11 +107,13 @@ theorem vert_path (hγ : SmoothOn 1 γ (Icc 0 1)) (hm : MapsTo γ (Icc 0 1) s)
     (hk : (1 : Bundle X SpinGaugeGroup).GaugeOn 1 1 k s) :
     SmoothOn 1 k s ∧
       ContinuousOn (fun t => SpinGaugeGroup.vert (k (γ t))) (Icc 0 1) ∧
-      ∀ t ∈ Icc (0:ℝ) 1, AdjointGaugeGroup.proj (SpinGaugeGroup.vert (k (γ t))) = SpinGaugeGroup.adj (k (γ t)) := by
+      ∀ t ∈ Icc (0:ℝ) 1, AdjointGaugeGroup.proj (SpinGaugeGroup.vert (k (γ t)))
+        = SpinGaugeGroup.adj (k (γ t)) := by
   have hs := Bundle.smoothFrameOn_one.mp hk.smoothBundleMapOn.smoothFrameOn
   refine ⟨hs, SpinGaugeGroup.smooth_vert.continuous.comp_continuousOn
     (hs.continuousOn.comp hγ.continuousOn hm), fun t ht => ?_⟩
-  rw [← SpinGaugeGroup.adj_gauge, SpinGaugeGroup.gauge_vert_of_rot_eq_one (hk.rotationBundle _ (hm ht))]
+  rw [← SpinGaugeGroup.adj_gauge, SpinGaugeGroup.gauge_vert_of_rot_eq_one (hk.rotationBundle _
+    (hm ht))]
 
 variable {T : Type} [TopologicalSpace T] [Space T] {t : T}
 
@@ -124,4 +129,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

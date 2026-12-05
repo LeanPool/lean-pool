@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusWeights
 
-namespace OAI
-
 /-!
 # Arithmetic of the lifted alcove
 
@@ -22,6 +20,8 @@ walls; at a wall point this uses the resonant matter subspace selected by
 `Chamber.plus` and Borel condition selected by `upper`.
 -/
 
+namespace ExoticFourSphere
+
 @[expose] public section
 noncomputable section
 
@@ -34,12 +34,14 @@ def alcove : Set TorusAngles :=
 def strictAlcove : Set TorusAngles :=
   {t | (∀ i : Fin 3, t i.castSucc ∈ Set.Ioo 0 (1/2)) ∧ t 3 ∈ Set.Ioo (-1) 1}
 
+/-- Abbreviation for `Weight → ℤ`. -/
 abbrev Floors := Weight → ℤ
 
 def openCell (f : Floors) : Set TorusAngles :=
   {t | t ∈ strictAlcove ∧ ∀ w : Weight, w.eval t ∈ Set.Ioo (f w : ℝ) ((f w : ℝ) + 1)}
 
 structure Chamber where
+  /-- Floor of `Chamber`, of type `Floors`. -/
   floor : Floors
   inhabited_cell : (openCell floor).Nonempty
 
@@ -65,4 +67,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

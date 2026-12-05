@@ -9,26 +9,27 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.GluingValue
 
 /-! Inserting framed surfaces into the punctures of a larger disk. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
 namespace TowerStage
 variable {m : StageType}
-variable {T : HandleSites} {q : ScaledDisk → TowerStage m} {p l : ScaledDisk} {f : ambientSelfMap} {w : BaseFraming T q}
+variable {T : HandleSites} {q : ScaledDisk → TowerStage m} {p l : ScaledDisk} {f
+  : ambientSelfMap} {w : BaseFraming T q}
 
 abbrev outletTwist := ScaledDisk → TorusFactor → unitCircle → unitCircle
 variable {y : outletTwist} {g : ScaledDisk → FramedSurface}
 
 structure CompatibleTwists (T : HandleSites) (q : ScaledDisk → TowerStage m) (y : outletTwist)
     (g : ScaledDisk → FramedSurface) : Prop where
-   matchesTwists : ∀ p ∈ T.sites,∀ l ∈ (q p).surface.sites.sites, y (p.compose l) = (q p).surface.twists l
+   matchesTwists : ∀ p ∈ T.sites,∀ l ∈ (q p).surface.sites.sites, y (p.compose l)
+     = (q p).surface.twists l
    matchesCaps : ∀ p ∈ T.sites,∀ l ∈ (q p).surface.sites.sites, g (p.compose l) = (q p).cap l
 
 lemma exists_compatibleTwists (T : HandleSites)
@@ -67,13 +68,17 @@ def assembledSurface (c : FramedAttachments.CompatibleCharts T q f w)
     exact (c.outgoing_germ_eq i (⟨_, j⟩, r)).symm.left_nullFrameLoop
 
 lemma cap_matches_outgoingBoundary
-   (c : FramedAttachments.CompatibleCharts T q f w) (b : FramedAttachments T q f) (h : CompatibleTwists T q y g)
+   (c : FramedAttachments.CompatibleCharts T q f w) (b : FramedAttachments T q f) (h
+     : CompatibleTwists T q y g)
    (e : m =.partiallyCapped) (x : (assembledSurface c b h).sites.sites) :
-   SameBoundaryGerm (g x).attachingBoundary.chart ((assembledSurface c b h).outgoingBoundary (x,.first)).chart := by
+   SameBoundaryGerm (g x).attachingBoundary.chart ((assembledSurface c b h).outgoingBoundary
+     (x,.first)).chart := by
  rcases x with ⟨v, z⟩
  obtain ⟨p, i, l, j, rfl⟩ := (T.mem_assembled_sites (insertedSites q)).mp z
- change SameBoundaryGerm _ (w ∘ (assembledSites T q).outletChart (p.compose l) .first (y (p.compose l) .first))
- rw[h.matchesTwists _ i _ j, show g ↑(⟨p.compose l, z⟩ : (assembledSurface c b h).sites.sites) = (q p).cap l from h.matchesCaps _ i _ j]
+ change SameBoundaryGerm _ (w ∘ (assembledSites T q).outletChart (p.compose l) .first (y
+   (p.compose l) .first))
+ rw[h.matchesTwists _ i _ j, show g ↑(⟨p.compose l, z⟩ : (assembledSurface c b h).sites.sites)
+   = (q p).cap l from h.matchesCaps _ i _ j]
  exact ((q p).boundaryMatches e ⟨l, j⟩).trans (c.outgoing_germ_eq i (⟨_, j⟩, TorusFactor.first))
 
 lemma cap_interior_subset (d : TowerStage m) (e : m =.partiallyCapped)
@@ -83,7 +88,8 @@ lemma surface_interior_subset (d : TowerStage m) :
     d.surface.interiorImage ⊆ d.interiorSupport := subset_union_left
 
 lemma disjoint_cap_interior
-   (c : FramedAttachments.CompatibleCharts T q f w) (b : FramedAttachments T q f) (h : CompatibleTwists T q y g)
+   (c : FramedAttachments.CompatibleCharts T q f w) (b : FramedAttachments T q f) (h
+     : CompatibleTwists T q y g)
    (e : m =.partiallyCapped) {x} (a : x ∈ (assembledSurface c b h).sites.sites) :
    Disjoint (assembledSurface c b h).image (g x).interiorImage := by
  obtain ⟨p, i, l, j, rfl⟩ := (T.mem_assembled_sites (insertedSites q)).mp a
@@ -98,7 +104,8 @@ lemma disjoint_cap_interior
  exact disjoint_left.mp ((b.disjoint v i t).mono_right ((q p).cap_interior_subset e j)) (Or.inl d)
 
 def assemble
-   (c : FramedAttachments.CompatibleCharts T q f w) (b : FramedAttachments T q f) (h : CompatibleTwists T q y g) : TowerStage m where
+   (c : FramedAttachments.CompatibleCharts T q f w) (b : FramedAttachments T q f) (h
+     : CompatibleTwists T q y g) : TowerStage m where
    surface := assembledSurface c b h
    cap := g
    freeFactorUntwisted := by
@@ -124,11 +131,15 @@ def assemble
    disjointFromSurface e _ := disjoint_cap_interior c b h e
 
 lemma assembled_interior_eq_union
-   (c : FramedAttachments.CompatibleCharts T q f w) (b : FramedAttachments T q f) (h : CompatibleTwists T q y g) :
-   (assemble c b h).interiorSupport = f '' zeroSlice (T.puncturedDisk \ unitCircleSet) ∪ ⋃p ∈ T.sites, (q p).interiorSupport := by
- have n : (assemble c b h).surface.interiorImage = f '' zeroSlice (T.puncturedDisk \ unitCircleSet) ∪ ⋃p ∈ T.sites, (q p).surface.interiorImage := by
+   (c : FramedAttachments.CompatibleCharts T q f w) (b : FramedAttachments T q f) (h
+     : CompatibleTwists T q y g) :
+   (assemble c b h).interiorSupport = f '' zeroSlice (T.puncturedDisk \ unitCircleSet) ∪ ⋃p ∈
+     T.sites, (q p).interiorSupport := by
+ have n : (assemble c b h).surface.interiorImage = f '' zeroSlice (T.puncturedDisk \
+   unitCircleSet) ∪ ⋃p ∈ T.sites, (q p).surface.interiorImage := by
    rw[FramedSurface.interiorImage, FramedSurface.image_eq, FramedCircle.support,
-     (show SameBoundaryGerm (assemble c b h).surface.attachingBoundary.chart f from c.attaching_germ_eq).image_attachingCircle_eq]
+     (show SameBoundaryGerm (assemble c b h).surface.attachingBoundary.chart f from
+       c.attaching_germ_eq).image_attachingCircle_eq]
    exact c.interior_eq_union b
 
  rw [interiorSupport, n, union_assoc]
@@ -141,13 +152,16 @@ lemma assembled_interior_eq_union
    obtain ⟨p, i, l, j, rfl⟩ := (T.mem_assembled_sites (insertedSites q)).mp a
    exact ⟨p, i, e, _, j, h.matchesCaps _ i _ j ▸ show x ∈ (g (p.compose l)).interiorImage from u⟩
  rintro ⟨p, i, e, l, j, u⟩
- exact ⟨e, _, T.continuousInto (insertedSites q) i j, show x ∈ (g _).interiorImage from (h.matchesCaps _ i _ j).symm ▸ u⟩
+ exact ⟨e, _, T.continuousInto (insertedSites q) i j, show x ∈ (g _).interiorImage from
+   (h.matchesCaps _ i _ j).symm ▸ u⟩
 
 /-- Attach framed stages to the punctures in a larger disk. -/
 theorem FramedAttachments.exists_assembled_stage (b : FramedAttachments T q f) :
    ∃ r : TowerStage m, SameBoundaryGerm r.surface.attachingBoundary.chart f ∧
-    r.interiorSupport = f '' zeroSlice (T.puncturedDisk \ unitCircleSet) ∪ ⋃p ∈ T.sites, (q p).interiorSupport ∧
-    ∀ i : r.surface.Outlet,∃ p ∈ T.sites, (r.surface.outgoingBoundary i).support ⊆ (q p).interiorSupport := by
+    r.interiorSupport = f '' zeroSlice (T.puncturedDisk \ unitCircleSet) ∪ ⋃p ∈ T.sites,
+      (q p).interiorSupport ∧
+    ∀ i : r.surface.Outlet,∃ p ∈ T.sites, (r.surface.outgoingBoundary i).support ⊆ (q
+      p).interiorSupport := by
  obtain ⟨y, g, h⟩ := exists_compatibleTwists T q
  obtain ⟨w, c⟩ := b.exists_compatibleCharts
  refine ⟨assemble c b h, c.attaching_germ_eq, assembled_interior_eq_union c b h,?_⟩
@@ -156,7 +170,8 @@ theorem FramedAttachments.exists_assembled_stage (b : FramedAttachments T q f) :
  refine ⟨p, i,?_⟩
  have a : SameBoundaryGerm ((((q p).surface).outgoingBoundary (⟨l, j⟩, s)).chart)
     (((assemble c b h).surface).outgoingBoundary (⟨_, z⟩, s)).chart := by
-    change SameBoundaryGerm _ (w ∘ (assembledSites T q).outletChart (p.compose l) s (y (p.compose l) s))
+    change SameBoundaryGerm _ (w ∘ (assembledSites T q).outletChart (p.compose l) s (y
+      (p.compose l) s))
     rw[h.matchesTwists _ i _ j]; exact c.outgoing_germ_eq i (⟨_, j⟩, s)
  rw[←SameBoundaryGerm.framedCircle_image_eq a]
  exact ((q p).surface.outgoingBoundary_subset_interior _).trans (q p).surface_interior_subset
@@ -169,4 +184,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

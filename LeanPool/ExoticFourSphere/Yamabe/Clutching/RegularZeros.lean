@@ -8,7 +8,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Clutching.AffineHomotopy
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Topology.DiscreteSubset
 
-namespace OAI
+/-!
+# Clutching: Regular Zeros
+-/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -127,4 +131,4 @@ end Yamabe.Clutching.Hopf
 
 end
 
-end OAI
+end ExoticFourSphere

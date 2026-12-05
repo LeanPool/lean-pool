@@ -8,14 +8,13 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.SeparatingTransport
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.PathValues
 
-namespace OAI
+/-! Extension of path transport across a subset of small dimension. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Extension of path transport across a subset of small dimension. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -86,7 +85,8 @@ lemma KillsAmbientTrivialLoops.eq_of_transportEquivalent (a : KillsAmbientTrivia
   have y := j.precomp unitInterval.continuous_symm
   have w := i.link y (by simpa using r)
   have e := a.vanishes w (by simpa using l) (fun K k => by
-      rw[k.map_concat (i.mono t) (y.mono t) (by simpa using r), k.map_reverse (j.mono t), m K k, mul_inv_cancel])
+      rw[k.map_concat (i.mono t) (y.mono t) (by simpa using r), k.map_reverse (j.mono t), m K k,
+        mul_inv_cancel])
   rwa [h.map_concat i y (by simpa using r), h.map_reverse j, mul_inv_eq_one] at e
 
 variable {z : timeParameter → X}
@@ -98,7 +98,8 @@ lemma ReplacementPath.self (t : U ⊆ V) (a : EndpointPaths U V d)
  specialize l (i.mapsInto _)
  specialize r (i.mapsInto _)
  exact ⟨i, by rw[l], by rw [r], fun _ h => by
-       rw [l, r, h.const _ (t (i.mapsInto 0)), h.const _ (t (i.mapsInto 1)), inv_one, one_mul, mul_one]⟩
+       rw [l, r, h.const _ (t (i.mapsInto 0)), h.const _ (t (i.mapsInto 1)), inv_one, one_mul,
+         mul_one]⟩
 
 lemma ReplacementPath.cons (t : KillsAmbientTrivialLoops U V H)
    (x : ContinuousInto p V)
@@ -114,11 +115,12 @@ lemma ReplacementPath.transport_eq_of_replacements (t : KillsAmbientTrivialLoops
    (v : U ⊆ V)
    (i : ReplacementPath U V d p q) (j : ReplacementPath U V d p z) :
     H q = H z := t.eq_of_transportEquivalent h v i.liesIn j.liesIn (i.start.trans j.start.symm)
-      (i.finish.trans j.finish.symm) (fun F b => (i.transport_eq F b).trans (j.transport_eq F b).symm)
+      (i.finish.trans j.finish.symm) (fun F b => (i.transport_eq F b).trans (j.transport_eq F
+        b).symm)
 
 lemma square_relation
   (t : KillsAmbientTrivialLoops U V H) (h : IsPathTransport U H) (v : U ⊆ V)
-  {s : timeParameter×timeParameter → X} (i : ContinuousInto s V)
+  {s : timeParameter × timeParameter → X} (i : ContinuousInto s V)
   {o m e f : timeParameter → X}
   (a : ReplacementPath U V d (fun t => s (t, 0)) o)
   (b : ReplacementPath U V d (fun t => s (1, t)) m)
@@ -132,7 +134,8 @@ lemma square_relation
       (by simpa using a.start.trans c.start.symm)
       (by simpa using b.finish.trans l.finish.symm) ?_
    intro K _ J w
-   rw [w.map_concat (a.liesIn.mono v) (b.liesIn.mono v) j, w.map_concat (c.liesIn.mono v) (l.liesIn.mono v) k]
+   rw [w.map_concat (a.liesIn.mono v) (b.liesIn.mono v) j, w.map_concat (c.liesIn.mono v)
+     (l.liesIn.mono v) k]
    rw [a.transport_eq J w, b.transport_eq J w, c.transport_eq J w, l.transport_eq J w]
    simp only [mul_assoc]
    rw[mul_inv_cancel_left, mul_inv_cancel_left]
@@ -153,7 +156,8 @@ lemma TransportExtensionDomain.extend
     exact ⟨p, fun j => (i j).elim⟩
  choose x y using w
  refine ⟨H ∘ x, ⟨fun b c => show H (x _) = _ from (y _ (.const c)).cons l (.const c) rfl,?_⟩,
-    ⟨fun i => (y _ (i.mono t.subset)).transport_eq_of_replacements l h t.subset (.self t.subset a i)⟩⟩
+    ⟨fun i => (y _ (i.mono t.subset)).transport_eq_of_replacements l h t.subset (.self t.subset
+      a i)⟩⟩
  intro s i
  refine square_relation l h t.subset i (y _ ?_) (y _ ?_) (y _ ?_) (y _ ?_)
  exact i.precomp (show Continuous (fun r => (r, 0)) by fun_prop)
@@ -167,4 +171,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

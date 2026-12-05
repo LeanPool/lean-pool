@@ -10,12 +10,15 @@ public import LeanPool.ExoticFourSphere.Yamabe.CountTransfer.Holonomy
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DegreeTransport
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.ClosedEquations
 
-namespace OAI
+/-!
+# Count Transfer: Sector Law
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace Yamabe.CountTransfer
 open Yamabe.Manifolds Yamabe.Monopole Yamabe.TorusCap Yamabe.Clutching
@@ -42,7 +45,8 @@ def SectorLaw (s : CountTransfer) : Prop :=
 count is defined and equals two. -/
 def HasDegreeTwo (s : CountTransfer) : Prop :=
   ∃ B : Bundle (s.filling .new) SpinGaugeGroup,
-    B.Regular ⊤ ∧ B.rotationBundle = (s.rotationBundle .new).bundle ∧ charge (s.orientation .new) B.adjointGaugeBundle = target ∧
+    B.Regular ⊤ ∧ B.rotationBundle = (s.rotationBundle .new).bundle ∧
+      charge (s.orientation .new) B.adjointGaugeBundle = target ∧
     Fredholm.count? (s.equation .new) B Set.univ (fun _ => True) = some 2
 
 end Yamabe.CountTransfer
@@ -51,4 +55,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

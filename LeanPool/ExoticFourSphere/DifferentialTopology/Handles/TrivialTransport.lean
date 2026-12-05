@@ -7,12 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.LocalizeContour
 
-namespace OAI
+/-!
+# Handles: Trivial Transport
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -37,28 +40,36 @@ lemma convex_inessentialIn {V : Set E} (a : Convex ℝ V) : InessentialIn V V :=
   simpa[f, h.const _ (i.mapsInto 0)] using d
 
 lemma diff_singleton_mem_nhdsWithin {X : Type}[TopologicalSpace X] {x : X} {A : Set X}
-   (u:A∈𝓝 x):A\{x}∈𝓝[≠]x:=eventually_punctured_iff.mpr ((show ∀ᶠy in 𝓝 x,y∈A from u).mono fun _ i j=>⟨i,j⟩)
+   (u:A∈𝓝 x):A\{x}∈𝓝[≠]x:=eventually_punctured_iff.mpr ((show ∀ᶠy in 𝓝 x,y∈A from u).mono fun _
+     i j=>⟨i,j⟩)
 
 lemma concentric_loops_conjugate (h : IsPathTransport U H) (k : U ∈ 𝓝[≠] (0 : coordinatePlane)) :
-    ∀ᶠr in 𝓝[>]0,∀ᶠs in 𝓝[>]0, ∃g∈transportValues U H (localSquareLoop 0 r 0) (localSquareLoop 0 s 0),
-       H (localSquareLoop 0 r) = g ◩ H (localSquareLoop 0 s) := by
+    ∀ᶠr in 𝓝[>]0,∀ᶠs in 𝓝[>]0, ∃g∈transportValues U H (localSquareLoop 0 r 0) (localSquareLoop 0
+      s 0),
+       H (localSquareLoop 0 r) = g ◁ₘ H (localSquareLoop 0 s) := by
     obtain ⟨δ, m, j⟩ := nhds_basis_closedBall.mem_iff.mp (eventually_punctured_iff.mp k)
-    filter_upwards[self_mem_nhdsWithin, (eventually_le_nhds m).filter_mono nhdsWithin_le_nhds] with r (d : 0<r) a
-    filter_upwards[self_mem_nhdsWithin, (eventually_le_nhds d).filter_mono nhdsWithin_le_nhds] with s (e : 0<s) b
-    have w : PuncturedRectangle U {0} (centeredInterval (0 : coordinatePlane).1 r d) (centeredInterval (0 : coordinatePlane).2 r d) := by
+    filter_upwards[self_mem_nhdsWithin, (eventually_le_nhds m).filter_mono nhdsWithin_le_nhds]
+      with r (d : 0<r) a
+    filter_upwards[self_mem_nhdsWithin, (eventually_le_nhds d).filter_mono nhdsWithin_le_nhds]
+      with s (e : 0<s) b
+    have w : PuncturedRectangle U {0} (centeredInterval (0 : coordinatePlane).1 r d)
+      (centeredInterval (0 : coordinatePlane).2 r d) := by
        constructor
        · simp [openRectangle, round_interior, d]
        rw [rectangle_round]
        intro x i
        exact j (closedBall_subset_closedBall a i.1) (by simpa using i.2)
     simp only [localSquareLoop]
-    rw [rectangleLoop_rescaleSquare _ d, rectangleLoop_zero, rectangleLoop_val h w.admissibleBoundary]
-    exact contour_transportValue h w s e (by rw [rectangle_round]; exact closedBall_subset_closedBall b)
+    rw [rectangleLoop_rescaleSquare _ d, rectangleLoop_zero, rectangleLoop_val h
+      w.admissibleBoundary]
+    exact contour_transportValue h w s e (by rw [rectangle_round]; exact
+      closedBall_subset_closedBall b)
 
 def punctureOrigin (U : Set coordinatePlane) := U\{0}
 lemma definingSubmersion_id (u : U ∈ 𝓝 (0 : coordinatePlane)) : DefiningSubmersion
     (punctureOrigin U) id 0 := by
-   exact ⟨SmoothAt.id _, (InverseGerms.identity (0 : coordinatePlane)).localDiffeoAt.surjectiveDifferential, rfl, by
+   exact ⟨SmoothAt.id _, (InverseGerms.identity (0 :
+     coordinatePlane)).localDiffeoAt.surjectiveDifferential, rfl, by
      filter_upwards [u] with x i
      simp[punctureOrigin, i]⟩
 
@@ -80,7 +91,8 @@ lemma Pin.trivialHolonomy (o : IsOpen U) (w : (0 : coordinatePlane) ∈ U) (v : 
   have y:∀ᶠr in 𝓝[>]0,H (localSquareLoop 0 r)=1:= (concentric_loops_conjugate h u).mono fun r d=>
     let ⟨_, l, m, _, j⟩ := (a.and_eventually d).exists
     by rw [j, l, map_one]
-  refine mem_singleton_iff.mp (loop_value_generated_by_meridians h (pinP_thinDifference o w) singleton_one ?_ i rfl e.symm
+  refine mem_singleton_iff.mp (loop_value_generated_by_meridians h (pinP_thinDifference o w)
+    singleton_one ?_ i rfl e.symm
       (InessentialIn.trivialTransport (convex_inessentialIn v) (i.mono sdiff_subset) e.symm))
   intro f z j m
   have eq : f z = 0 := j.1
@@ -97,4 +109,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

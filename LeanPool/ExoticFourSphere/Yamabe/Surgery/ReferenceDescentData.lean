@@ -9,11 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockAssembly
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CalibrationFamilies
 
-namespace OAI
-
 /-! # Geometry descends -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 namespace Yamabe.Surgery
@@ -33,4 +31,4 @@ end Yamabe.Surgery
 
 end
 
-end OAI
+end ExoticFourSphere

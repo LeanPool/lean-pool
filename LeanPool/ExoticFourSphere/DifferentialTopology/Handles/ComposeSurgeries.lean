@@ -7,14 +7,13 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.SurgeryTraces
 
-namespace OAI
+/-! Composing independent transitions. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Composing independent transitions. -/
-
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -37,11 +36,13 @@ variable {X Y Z W A B U V K L M N R J : Type}
 lemma ContinuousInjection.elim {x : K → X} {y : L → X}
     (p : ContinuousInjection x) (q : ContinuousInjection y)
     (e : ∀ u v, x u ≠ y v) :
-    ContinuousInjection (Sum.elim x y) := ⟨p.continuous.sumElim q.continuous, p.injective.sumElim q.injective e⟩
+    ContinuousInjection (Sum.elim x y) := ⟨p.continuous.sumElim q.continuous,
+      p.injective.sumElim q.injective e⟩
 
 lemma ContinuousInjection.sum {x : K → X} {y : L → Y} (p : ContinuousInjection x)
     (q : ContinuousInjection y) :
-    ContinuousInjection (Sum.map x y) := ⟨p.continuous.sumMap q.continuous, p.injective.sumMap q.injective⟩
+    ContinuousInjection (Sum.map x y) := ⟨p.continuous.sumMap q.continuous,
+      p.injective.sumMap q.injective⟩
 
 /-- If B is Y + K A and W is X + Y B then W is X + K A. -/
 lemma CompactPushout.paste_pushouts {p : Y → X} {q : Y → B}
@@ -49,7 +50,8 @@ lemma CompactPushout.paste_pushouts {p : Y → X} {q : Y → B}
     {u : X → W} {v : B → W}
     (a : CompactPushout r s q t) (b : CompactPushout p q u v) :
     CompactPushout (p ∘ r) s u (v ∘ t) := by
-  refine ⟨⟨b.leftInjection, a.rightInjection.join b.rightInjection,?_⟩, a.leftInterface.join b.leftInterface, a.rightInterface,?_⟩
+  refine ⟨⟨b.leftInjection, a.rightInjection.join b.rightInjection,?_⟩,
+    a.leftInterface.join b.leftInterface, a.rightInterface,?_⟩
   · intro x y
     constructor
     · intro e
@@ -72,7 +74,8 @@ variable {k : K → X} {f : K → Y} {l : L → X} {g : L → Z}
 lemma CompactPushout.double (a : CompactPushout k f p q) (b : CompactPushout (p ∘ l) g m n)
     (v : ContinuousInjection (Sum.elim k l)) :
     CompactPushout (Sum.elim k l) (Sum.map f g) (m ∘ p) (Sum.elim (m ∘ q) n) := by
-  refine ⟨⟨a.leftInjection.join b.leftInjection, (a.rightInjection.join b.leftInjection).elim b.rightInjection ?_, ?_⟩, v, a.rightInterface.sum b.rightInterface,?_⟩
+  refine ⟨⟨a.leftInjection.join b.leftInjection, (a.rightInjection.join b.leftInjection).elim
+    b.rightInjection ?_, ?_⟩, v, a.rightInterface.sum b.rightInterface,?_⟩
   · intro y z e
     obtain ⟨x, h, _⟩ := (b.intersection _ _).mp e
     obtain ⟨w, d, _⟩ := (a.intersection _ _).mp h
@@ -161,4 +164,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

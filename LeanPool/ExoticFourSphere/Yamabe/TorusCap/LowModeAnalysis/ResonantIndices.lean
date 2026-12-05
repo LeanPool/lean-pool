@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.LowModes.Signs
 
-namespace OAI
-
 /-!
 # Indexing the displacement calculation
 
@@ -18,7 +16,7 @@ A probe indexes a complex coordinate. Each has:
   gives the character exponent, except on axial probes (zero shift).
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -59,6 +57,7 @@ def Keep (c : Chamber) (t : TorusAngles) : ModeTest → Prop
 | .transverse a => a ∉ lows t
 | .spin j => j ∉ t.res \ c.plus t
 
+/-- Resonant defined by `i.char t.diag = 1`. -/
 def Resonant (i : ModeTest) (t : TorusAngles) : Prop := i.char t.diag = 1
 
 def Nearby (r t : TorusAngles) : Prop :=
@@ -99,4 +98,4 @@ end Yamabe.TorusCap.LowModeAnalysis
 
 end
 
-end OAI
+end ExoticFourSphere

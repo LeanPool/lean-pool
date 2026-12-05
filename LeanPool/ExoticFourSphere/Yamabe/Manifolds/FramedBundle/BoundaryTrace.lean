@@ -15,8 +15,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Boundary.JetComposition
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FramedBundle.NormalJets
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Domain
 
-namespace OAI
-
 /-!
 # Splitting Sobolev sections at a torus boundary
 
@@ -25,6 +23,8 @@ A pair of sections extends to a global section precisely when these jets
 match at the seam. This description of the range shows that the splitting
 map is a closed embedding.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Manifolds.BundleGluing
 
@@ -55,7 +55,8 @@ private lemma exists_restriction {V : VectorBundle X E} {W : VectorBundle A E}
   · exact (Bundle.bijective_mapSobolev hV' hW hb (fun a => (e a).bijective)).2.comp
       (Bundle.surjective_pullSobolev hV hf hd hi)
   · funext a
-    rw [ContinuousLinearMap.comp_apply, Bundle.mapSobolev_apply hV' hW hb, Bundle.pullSobolev_apply hV hf hd]
+    rw [ContinuousLinearMap.comp_apply, Bundle.mapSobolev_apply hV' hW hb,
+      Bundle.pullSobolev_apply hV hf hd]
     rfl
 
 end
@@ -73,17 +74,21 @@ section Split
 include hg hP
 
 private lemma exists_restrictions :
-    (∃ L : P.whole.bundle.SobolevSections m →L[ℝ] P.left.bundle.SobolevSections m, Function.Surjective L ∧
+    (∃ L : P.whole.bundle.SobolevSections m →L[ℝ] P.left.bundle.SobolevSections m,
+      Function.Surjective L ∧
       ∀ u, (L u).val = P.leftSection g u) ∧
-    (∃ R : P.whole.bundle.SobolevSections m →L[ℝ] P.right.bundle.SobolevSections m, Function.Surjective R ∧
+    (∃ R : P.whole.bundle.SobolevSections m →L[ℝ] P.right.bundle.SobolevSections m,
+      Function.Surjective R ∧
       ∀ u, (R u).val = P.rightSection g u) := by
   cases domain X
   cases domain A
   cases domain B
   have hl (a) : Function.Bijective (diff g.left a) := (hg.invertible_left a).bijective
   have hr (b) : Function.Bijective (diff g.right b) := (hg.invertible_right b).bijective
-  exact ⟨exists_restriction hP.whole.regular_bundle hP.left.regular_bundle hg.smooth_left hl g.left_inj hP.regular_left_map,
-    exists_restriction hP.whole.regular_bundle hP.right.regular_bundle hg.smooth_right hr g.right_inj hP.regular_right_map⟩
+  exact ⟨exists_restriction hP.whole.regular_bundle hP.left.regular_bundle hg.smooth_left hl
+    g.left_inj hP.regular_left_map,
+    exists_restriction hP.whole.regular_bundle hP.right.regular_bundle hg.smooth_right hr
+      g.right_inj hP.regular_right_map⟩
 
 private lemma split_rule : P.splitSpec g m (P.splitSobolev g m) := by
   obtain ⟨⟨L,-,hL⟩,⟨R,-,hR⟩⟩ := exists_restrictions (m := m) hg hP
@@ -114,14 +119,16 @@ include hP
 omit [FiniteDimensional ℝ E] [Domain X] [CompactSpace X] [Domain A] [CompactSpace A] [Domain B]
     [CompactSpace B] in
 private lemma near_left (s : X → E) :
-    P.left.inTubeFrame g.leftTube (P.leftSection g s) =ᶠ[nb g.leftTube.side] P.whole.inTubeFrame g.tube s := by
+    P.left.inTubeFrame g.leftTube (P.leftSection g s) =ᶠ[nb g.leftTube.side] P.whole.inTubeFrame
+      g.tube s := by
   filter_upwards [dom_mem_nb g.leftTube] with z hz
   exact hP.rep_leftSection s hz
 
 omit [FiniteDimensional ℝ E] [Domain X] [CompactSpace X] [Domain A] [CompactSpace A] [Domain B]
     [CompactSpace B] in
 private lemma near_right (s : X → E) :
-    P.right.inTubeFrame g.rightTube (P.rightSection g s) =ᶠ[nb g.rightTube.side] P.whole.inTubeFrame g.tube s := by
+    P.right.inTubeFrame g.rightTube (P.rightSection g s) =ᶠ[nb g.rightTube.side]
+      P.whole.inTubeFrame g.tube s := by
   filter_upwards [dom_mem_nb g.rightTube] with z hz
   exact hP.rep_rightSection s hz
 
@@ -137,14 +144,17 @@ private lemma no_jump (u : P.whole.bundle.SobolevSections m) (s : Side) :
 public theorem left_jetL_splitSobolev (hi : i < m) (u : P.whole.bundle.SobolevSections m) :
     P.left.normalJet g.leftTube m i (P.splitSobolev g m u).1 = P.whole.normalJet g.tube m i u := by
   apply Modes.coef_injective
-  rw [FramedBundle.coef_normalJet hg.regular_leftTube hP.left hi, FramedBundle.coef_normalJet hg.tube hP.whole hi,
+  rw [FramedBundle.coef_normalJet hg.regular_leftTube hP.left hi,
+    FramedBundle.coef_normalJet hg.tube hP.whole hi,
     splitSobolev_fst hg hP, coeff_congr (near_left hP u.val)]
   exact no_jump hg hP u _ i hi
 
 public theorem right_jetL_splitSobolev (hi : i < m) (u : P.whole.bundle.SobolevSections m) :
-    P.right.normalJet g.rightTube m i (P.splitSobolev g m u).2 = P.whole.normalJet g.tube m i u := by
+    P.right.normalJet g.rightTube m i (P.splitSobolev g m u).2 = P.whole.normalJet g.tube m i u
+      := by
   apply Modes.coef_injective
-  rw [FramedBundle.coef_normalJet hg.regular_rightTube hP.right hi, FramedBundle.coef_normalJet hg.tube hP.whole hi,
+  rw [FramedBundle.coef_normalJet hg.regular_rightTube hP.right hi,
+    FramedBundle.coef_normalJet hg.tube hP.whole hi,
     splitSobolev_snd hg hP, coeff_congr (near_right hP u.val)]
   exact no_jump hg hP u _ i hi
 
@@ -188,7 +198,8 @@ private lemma locally_seam {V : FramedVectorBundle X T E} {t : Tube X T}
 include hg hP
 
 private lemma sob_join {l : P.left.bundle.SobolevSections m} {r : P.right.bundle.SobolevSections m}
-    (h : MatchingJets m m .neg (P.left.inTubeFrame g.leftTube l) .pos (P.right.inTubeFrame g.rightTube r))
+    (h : MatchingJets m m .neg (P.left.inTubeFrame g.leftTube l) .pos (P.right.inTubeFrame
+      g.rightTube r))
     {s : X → E} (hl : P.leftSection g s = l.val) (hr : P.rightSection g s = r.val) :
     P.whole.bundle.SobolevSection m s := by
   obtain ⟨⟨L,hL,eL⟩,⟨R,hR,eR⟩⟩ := exists_restrictions (m := m) hg hP
@@ -216,8 +227,10 @@ private lemma sob_join {l : P.left.bundle.SobolevSections m} {r : P.right.bundle
     rw [g.tube_side]
     exact reg_both_of_match (h.congr el.symm er.symm)
 
-private lemma range_of_match {v : P.left.bundle.SobolevSections m × P.right.bundle.SobolevSections m}
-    (h : MatchingJets m m .neg (P.left.inTubeFrame g.leftTube v.1) .pos (P.right.inTubeFrame g.rightTube v.2)) :
+private lemma range_of_match {v : P.left.bundle.SobolevSections m ×
+  P.right.bundle.SobolevSections m}
+    (h : MatchingJets m m .neg (P.left.inTubeFrame g.leftTube v.1) .pos (P.right.inTubeFrame
+      g.rightTube v.2)) :
     v ∈ (P.splitSobolev g m).range := by
   obtain ⟨s,hl,hr⟩ := hP.exists_sect (h.seam (lt_of_lt_of_le (by decide) (high_order m)))
   let u : P.whole.bundle.SobolevSections m := ⟨s, sob_join hg hP h hl hr⟩
@@ -226,19 +239,24 @@ private lemma range_of_match {v : P.left.bundle.SobolevSections m × P.right.bun
     (HilbertSections.val_injective ((splitSobolev_snd hg hP u).trans hr))⟩
 
 omit [Domain X] [CompactSpace X] in
-private lemma match_iff {l : P.left.bundle.SobolevSections m} {r : P.right.bundle.SobolevSections m} :
-    MatchingJets m m .neg (P.left.inTubeFrame g.leftTube l) .pos (P.right.inTubeFrame g.rightTube r) ↔
+private lemma match_iff {l : P.left.bundle.SobolevSections m} {r
+  : P.right.bundle.SobolevSections m} :
+    MatchingJets m m .neg (P.left.inTubeFrame g.leftTube l) .pos (P.right.inTubeFrame
+      g.rightTube r) ↔
       ∀ i < m, P.left.normalJet g.leftTube m i l = P.right.normalJet g.rightTube m i r := by
   rw [← g.leftTube_side, ← g.rightTube_side]
   constructor
   · intro h i hi
     apply Modes.coef_injective
-    rw [FramedBundle.coef_normalJet hg.regular_leftTube hP.left hi, FramedBundle.coef_normalJet hg.regular_rightTube hP.right hi]
+    rw [FramedBundle.coef_normalJet hg.regular_leftTube hP.left hi,
+      FramedBundle.coef_normalJet hg.regular_rightTube hP.right hi]
     exact h.agrees i hi
   · intro h
-    refine ⟨FramedBundle.regGerm hg.regular_leftTube hP.left l, FramedBundle.regGerm hg.regular_rightTube hP.right r, le_rfl,
+    refine ⟨FramedBundle.regGerm hg.regular_leftTube hP.left l, FramedBundle.regGerm
+      hg.regular_rightTube hP.right r, le_rfl,
       fun i hi => ?_⟩
-    rw [← FramedBundle.coef_normalJet hg.regular_leftTube hP.left hi, ← FramedBundle.coef_normalJet hg.regular_rightTube hP.right hi, h i hi]
+    rw [← FramedBundle.coef_normalJet hg.regular_leftTube hP.left hi,
+      ← FramedBundle.coef_normalJet hg.regular_rightTube hP.right hi, h i hi]
 
 public theorem mem_range_splitSobolev_iff
     (v : P.left.bundle.SobolevSections m × P.right.bundle.SobolevSections m) :
@@ -252,13 +270,15 @@ public theorem mem_range_splitSobolev_iff
 public theorem mem_range_splitSobolev_iff_match
     (v : P.left.bundle.SobolevSections m × P.right.bundle.SobolevSections m) :
     v ∈ (P.splitSobolev g m).range ↔
-      MatchingJets m m .neg (P.left.inTubeFrame g.leftTube v.1) .pos (P.right.inTubeFrame g.rightTube v.2) := by
+      MatchingJets m m .neg (P.left.inTubeFrame g.leftTube v.1) .pos (P.right.inTubeFrame
+        g.rightTube v.2) := by
   rw [mem_range_splitSobolev_iff hg hP, match_iff hg hP]
 
 public theorem isClosedEmbedding_splitSobolev :
     IsClosedEmbedding (P.splitSobolev g m) := by
   have he : range (P.splitSobolev g m) =
-      ⋂ i, ⋂ (_ : i < m), {v | P.left.normalJet g.leftTube m i v.1 = P.right.normalJet g.rightTube m i v.2} := by
+      ⋂ i, ⋂ (_ : i < m), {v | P.left.normalJet g.leftTube m i v.1
+        = P.right.normalJet g.rightTube m i v.2} := by
     ext v
     simp only [mem_iInter, mem_ofPred_eq]
     exact mem_range_splitSobolev_iff hg hP v
@@ -274,4 +294,4 @@ public theorem isClosedEmbedding_splitSobolev :
 
 end Yamabe.Manifolds.BundleGluing
 
-end OAI
+end ExoticFourSphere

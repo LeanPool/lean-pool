@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeSDNode
 
-namespace OAI
-
 /-!
 # Projections in the calibration formula
 
@@ -17,11 +15,12 @@ Two orthogonal splittings:
 * `DualityComponents.realPart` + `DualityComponents.crossPart`, the first (Kähler form) coordinate
   versus the other two.
 
-Use `GaugeAlgebra.parts`, `DualityComponents.parts` and `DualityComponents.cuts` for the corresponding projection
+Use `GaugeAlgebra.parts`, `DualityComponents.parts` and `DualityComponents.cuts` for the
+corresponding projection
 pair API (add, inner_add, norm_sq_add, norm_left_le, adj_left, ...).
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.Monopole
@@ -159,7 +158,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 def realPart : DualityComponents E →L[ℝ] DualityComponents E := (single 0).comp (proj 0)
 
 /-- Projection to the second and third coordinates. -/
-def crossPart : DualityComponents E →L[ℝ] DualityComponents E := ContinuousLinearMap.id ℝ _ - realPart
+def crossPart : DualityComponents E →L[ℝ] DualityComponents E :=
+  ContinuousLinearMap.id ℝ _ - realPart
 
 theorem realPart_eq (x : DualityComponents E) : realPart x = single 0 (x 0) := rfl
 
@@ -181,7 +181,8 @@ theorem cuts : Calibration.OrthogonalSplitting realPart (crossPart (E := E)) whe
   cuts.left_right x
 @[simp] theorem crossPart_realPart (x : DualityComponents E) : crossPart (realPart x) = 0 :=
   cuts.right_left x
-@[simp] theorem crossPart_crossPart (x : DualityComponents E) : crossPart (crossPart x) = crossPart x :=
+@[simp] theorem crossPart_crossPart (x : DualityComponents E) : crossPart (crossPart x)
+  = crossPart x :=
   cuts.right_right x
 
 @[simp] theorem crossPart_apply (x : DualityComponents E) (i : Fin 3) :
@@ -282,4 +283,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

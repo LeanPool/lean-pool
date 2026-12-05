@@ -16,9 +16,12 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.SpinCompatibility
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.SpinSolution
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevConfigs
 
-namespace OAI
+/-!
+# Degree Gluing: Reference Size
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 public section
 noncomputable section
@@ -28,13 +31,15 @@ open Manifolds Monopole Gauge Boundary.TemporalGauge
 
 /-- The reference cap solution has zero temporal size. -/
 theorem tubeSize_capField {p : Slope} {t : TorusAngles} (ht : t ∈ p.labels) :
-    tubeSize (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) t (configuration (Cigar.capField t)) = 0 := by
+    tubeSize (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) t (configuration
+      (Cigar.capField t)) = 0 := by
   have h := Slope.root_labels ht
   have ready := DiskBundle.collar_compatible h
   refine tubeSize_eq_zero ready.tube ?_ ready.bundle ?_ ?_ ?_ ?_
   · norm_num [DiskBundle.tube_width]
   · intro x _
-    exact (sobolevConfig_config (Cigar.capField t)).xSm_of_le 6 (by norm_num [gaugeOrder, baseOrder_eq]) x
+    exact (sobolevConfig_config (Cigar.capField t)).xSm_of_le 6 (by norm_num [gaugeOrder,
+      baseOrder_eq]) x
   · intro x _
     rw [Cigar.cfg_capField]
     rfl
@@ -50,4 +55,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

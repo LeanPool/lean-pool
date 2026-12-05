@@ -7,12 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.Traces
 
-namespace OAI
+/-!
+# Handles: Product Trace
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -31,7 +34,8 @@ lemma homeomorphTrace_symm (e : X ≃ₜ Y) : homeomorphTrace e =
     (ContinuousInjection.identity X).trace (ContinuousInjection.of_homeomorph e.symm) :=
   trace_iff.mpr ⟨e.symm, e.symm_apply_apply, fun _ => rfl⟩
 
-@[simp] lemma reverse_homeomorphTrace (e : X ≃ₜ Y) : (homeomorphTrace e).reverse = homeomorphTrace e.symm := by
+@[simp] lemma reverse_homeomorphTrace (e : X ≃ₜ Y) : (homeomorphTrace e).reverse
+  = homeomorphTrace e.symm := by
   rw [homeomorphTrace_symm, reverse_trace]; rfl
 
 omit [CompactSpace X] [T2Space X] [CompactSpace Z] [T2Space Z] in
@@ -42,7 +46,8 @@ lemma homeomorphTrace_left (e : X ≃ₜ Y) (a : ContinuousInjection i) (b : Con
 
 omit [CompactSpace Y] [T2Space Y] in
 lemma homeomorphTrace_right (e : Z ≃ₜ X) (a : ContinuousInjection i) (b : ContinuousInjection j) :
-    a.trace b •• homeomorphTrace e = a.trace ((ContinuousInjection.of_homeomorph e.symm).join b) := by
+    a.trace b •• homeomorphTrace e = a.trace ((ContinuousInjection.of_homeomorph e.symm).join b)
+      := by
   rw [homeomorphTrace_symm, compose_via_pushout (CompactPushout.trivial b)]
 
 omit [CompactSpace X] [T2Space X] in
@@ -66,10 +71,12 @@ omit [CompactSpace X] [T2Space X] in
   obtain ⟨_, _, _, a, b, rfl⟩ := exists_representative s
   exact homeomorphTrace_right (.refl Y) a b
 
-@[simp] lemma homeomorphTrace_pair (e : X ≃ₜ Y) : homeomorphTrace e •• homeomorphTrace e.symm = identityTrace X := by
+@[simp] lemma homeomorphTrace_pair (e : X ≃ₜ Y) : homeomorphTrace e •• homeomorphTrace e.symm
+  = identityTrace X := by
   rw [homeomorphTrace_mul, Homeomorph.self_trans_symm, homeomorphTrace_id]
 
-@[simp] lemma homeomorphTrace_pair' (e : X ≃ₜ Y) : homeomorphTrace e.symm •• homeomorphTrace e = identityTrace Y :=
+@[simp] lemma homeomorphTrace_pair' (e : X ≃ₜ Y) : homeomorphTrace e.symm •• homeomorphTrace e
+  = identityTrace Y :=
   homeomorphTrace_pair e.symm
 
 omit [CompactSpace Z] [T2Space Z] in
@@ -87,4 +94,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

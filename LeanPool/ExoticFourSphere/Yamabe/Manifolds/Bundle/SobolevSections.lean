@@ -6,7 +6,11 @@ Authors: OpenAI
 module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevEmbedding
 
-namespace OAI
+/-!
+# Bundle: Sobolev Sections
+-/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.Manifolds.Bundle
@@ -31,4 +35,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

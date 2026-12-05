@@ -11,11 +11,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.OneParameter
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
-namespace OAI
-
 /-!
 Lie group structure on the universal covering group of the gauge group.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -34,12 +34,14 @@ variable {X : Type*} [TopologicalSpace X] [Space X]
   {n : ℕ∞} {s : Set X} {x : X} {f : X → UniversalGaugeCover}
 
 theorem sw_iff :
-    SmoothWithin n f s x ↔ (∀ i, SmoothWithin n (fun y => pr i (f y)) s x) ∧ SmoothWithin n (fun y => last (f y)) s x := by
+    SmoothWithin n f s x ↔ (∀ i, SmoothWithin n (fun y => pr i (f y)) s x) ∧
+      SmoothWithin n (fun y => last (f y)) s x := by
   change SmoothWithin n (fun y => (fun i => pr i (f y), last (f y))) s x ↔ _
   constructor
   · exact fun h => ⟨h.fst.apply, h.snd⟩
   · rintro ⟨h, h'⟩
-    have hg : SmoothWithin n (fun y => ((fun i => pr i (f y), last (f y))).1) s x := smoothWithin_pi.mpr h
+    have hg : SmoothWithin n (fun y => ((fun i => pr i (f y), last (f y))).1) s x :=
+      smoothWithin_pi.mpr h
     exact hg.prodMk h'
 
 theorem smooth_iff :
@@ -60,7 +62,8 @@ theorem smooth_last : Smooth n last :=
     SmoothWithin n (fun y => last (f y)) s x := (sw_iff.mp hf).2
 
 @[jet] theorem sw_mk {g : X → Fin 3 → Sp1} {c : X → ℝ}
-    (hg : SmoothWithin n g s x) (hc : SmoothWithin n c s x) : SmoothWithin n (fun y => mk (g y) (c y)) s x :=
+    (hg : SmoothWithin n g s x) (hc : SmoothWithin n c s x) : SmoothWithin n (fun y =>
+      mk (g y) (c y)) s x :=
   sw_iff.mpr ⟨smoothWithin_pi.mp hg, hc⟩
 
 instance : SmoothGroup UniversalGaugeCover where
@@ -86,7 +89,8 @@ def prG (i : Fin 3) : UniversalGaugeCover →G Sp1 := ⟨pr i, smooth_pr i⟩
 theorem smooth_ex : Smooth ⊤ ex := by
   have h : Smooth ⊤ (fun x => GaugeAlgebra.last x / (2 * π)) :=
     .of_contDiff (GaugeAlgebra.last.contDiff.div_const _)
-  exact smooth_iff.mpr ⟨fun i => (Lie.smooth_exp Sp1).comp (.of_contDiff (GaugeAlgebra.pr i).contDiff), h⟩
+  exact smooth_iff.mpr ⟨fun i => (Lie.smooth_exp Sp1).comp (.of_contDiff (GaugeAlgebra.pr
+    i).contDiff), h⟩
 
 theorem sa_lg : SmoothAt ⊤ lg 1 := by
   have h : SmoothAt ⊤ (fun g i => Lie.log Sp1 (pr i g)) 1 := by
@@ -97,7 +101,8 @@ theorem sa_lg : SmoothAt ⊤ lg 1 := by
   exact (Smooth.of_contDiff GaugeAlgebra.equiv.symm.contDiff).comp_smoothAt (h.prodMk h')
 
 theorem lg_ex : ∀ᶠ x in 𝓝 0, lg (ex x) = x := by
-  have h : ∀ᶠ x in 𝓝 (0:GaugeAlgebra), ∀ i, Lie.log Sp1 (Lie.exp Sp1 (GaugeAlgebra.pr i x)) = GaugeAlgebra.pr i x :=
+  have h : ∀ᶠ x in 𝓝 (0:GaugeAlgebra), ∀ i, Lie.log Sp1 (Lie.exp Sp1 (GaugeAlgebra.pr i x))
+    = GaugeAlgebra.pr i x :=
     eventually_all.mpr fun i =>
       ((GaugeAlgebra.pr i).continuous.tendsto 0).eventually (Lie.log_exp_ee Sp1)
   refine h.mono fun x hx => GaugeAlgebra.ext_pr hx ?_
@@ -134,8 +139,10 @@ theorem ex_add_smul (r t : ℝ) (x : GaugeAlgebra) :
 
 example : Lie UniversalGaugeCover = GaugeAlgebra := by with_reducible rfl
 
-@[simp] theorem pr_exp (i : Fin 3) (x : GaugeAlgebra) : pr i (Lie.exp UniversalGaugeCover x) = Lie.exp Sp1 (GaugeAlgebra.pr i x) := by rfl
-@[simp] theorem last_exp (x : GaugeAlgebra) : last (Lie.exp UniversalGaugeCover x) = GaugeAlgebra.last x / (2 * π) := by rfl
+@[simp] theorem pr_exp (i : Fin 3) (x : GaugeAlgebra) : pr i (Lie.exp UniversalGaugeCover x)
+  = Lie.exp Sp1 (GaugeAlgebra.pr i x) := by rfl
+@[simp] theorem last_exp (x : GaugeAlgebra) : last (Lie.exp UniversalGaugeCover x)
+  = GaugeAlgebra.last x / (2 * π) := by rfl
 
 @[simp] theorem pr_log (i : Fin 3) (g : UniversalGaugeCover) :
     GaugeAlgebra.pr i (Lie.log UniversalGaugeCover g) = Lie.log Sp1 (pr i g) := by rfl
@@ -161,14 +168,16 @@ theorem dLie_lastG : lastG.dLie = (2 * π)⁻¹ • GaugeAlgebra.last :=
 
 def toLift : UniversalGaugeCover →G CoveringGaugeGroup := ⟨toLift0, by
   have lin : Smooth ⊤ (fun x => 2 * π * x) := .of_contDiff (by fun_prop)
-  exact CoveringGaugeGroup.smooth_iff.mpr ⟨fun i => smooth_pr i, CircleLie.smooth_exp.comp (lin.comp smooth_last)⟩⟩
+  exact CoveringGaugeGroup.smooth_iff.mpr ⟨fun i => smooth_pr i,
+    CircleLie.smooth_exp.comp (lin.comp smooth_last)⟩⟩
 
 theorem toLift_apply (g : UniversalGaugeCover) : toLift g = toLift0 g := rfl
 
 theorem toLift_cover : toLift.IsCover :=
   .of_cover toLift0_cover
 
-@[simp] theorem pr_toLift (g : UniversalGaugeCover) (i) : CoveringGaugeGroup.pr i (toLift g) = pr i g := rfl
+@[simp] theorem pr_toLift (g : UniversalGaugeCover) (i) : CoveringGaugeGroup.pr i (toLift g)
+  = pr i g := rfl
 
 @[simp] theorem last_toLift (g : UniversalGaugeCover) :
     CoveringGaugeGroup.last (toLift g) = Circle.exp (2 * π * last g) := rfl
@@ -208,4 +217,4 @@ end Yamabe.Monopole.CircleLie
 
 end
 
-end OAI
+end ExoticFourSphere

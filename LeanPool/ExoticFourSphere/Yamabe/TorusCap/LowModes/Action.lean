@@ -14,9 +14,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusLie
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusMatter
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.Representation
 
-namespace OAI
+/-!
+# Low Modes: Action
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 namespace Yamabe.TorusCap.LowModeAnalysis
 open Yamabe.Monopole Yamabe.Manifolds LowModes
@@ -39,23 +42,30 @@ private theorem fixed_support {E I : Type*} (q : I → E → ℂ)
     exact mul_right_cancel₀ h ((hy i).symm.trans (one_mul _).symm)
 
 private theorem gauge_exists :
-    ∃ ρ : GaugeGroup →G (ComplexAdjoint ≃L[ℝ] ComplexAdjoint), ∀ (g : GaugeGroup) (x y : GaugeAlgebra),
-      ρ g (ComplexAdjoint.mk x y) = ComplexAdjoint.mk (Lie.Ad GaugeGroup g x) (Lie.Ad GaugeGroup g y) := by
+    ∃ ρ : GaugeGroup →G (ComplexAdjoint ≃L[ℝ] ComplexAdjoint), ∀ (g : GaugeGroup) (x y
+      : GaugeAlgebra),
+      ρ g (ComplexAdjoint.mk x y) = ComplexAdjoint.mk (Lie.Ad GaugeGroup g x) (Lie.Ad GaugeGroup
+        g y) := by
   -- Transport the product action along mkL.
   refine ⟨((Lie.Ad GaugeGroup).prodGL (Lie.Ad GaugeGroup)).conjGL ComplexAdjoint.mkL, ?_⟩
   intro g x y
-  rw [SmoothGroupHom.conjGL_apply_apply, SmoothGroupHom.prodGL_apply_apply, ComplexAdjoint.mkL_symm_apply,
+  rw [SmoothGroupHom.conjGL_apply_apply, SmoothGroupHom.prodGL_apply_apply,
+    ComplexAdjoint.mkL_symm_apply,
     ComplexAdjoint.re_mk, ComplexAdjoint.im_mk, ComplexAdjoint.mkL_apply]
 
 public theorem exists_gauge :
     ∃ ρ : GaugeGroup →G (ComplexAdjoint ≃L[ℝ] ComplexAdjoint),
-      (∀ (g : GaugeGroup) (x y : GaugeAlgebra), ρ g (ComplexAdjoint.mk x y) = ComplexAdjoint.mk (Lie.Ad GaugeGroup g x) (Lie.Ad GaugeGroup g y)) ∧
+      (∀ (g : GaugeGroup) (x y : GaugeAlgebra), ρ g (ComplexAdjoint.mk x y)
+        = ComplexAdjoint.mk (Lie.Ad GaugeGroup g x) (Lie.Ad GaugeGroup g y)) ∧
       (∀ (a : Axis) (d : DiagonalTorus) (z : ComplexAdjoint),
-        ComplexAdjoint.root a (ρ (DiagonalTorus.gauge d) z) = (a.char d : ℂ) * ComplexAdjoint.root a z) ∧
-      (∀ (t : TorusAngles) (z : ComplexAdjoint), z ∈ LowModes.transverseSpace t ↔ ρ (DiagonalTorus.gauge t.diag) z = z) := by
+        ComplexAdjoint.root a (ρ (DiagonalTorus.gauge d) z) = (a.char d : ℂ)
+          * ComplexAdjoint.root a z) ∧
+      (∀ (t : TorusAngles) (z : ComplexAdjoint), z ∈ LowModes.transverseSpace t ↔ ρ
+        (DiagonalTorus.gauge t.diag) z = z) := by
   obtain ⟨ρ,hρ⟩ := gauge_exists
   have hroot (a : Axis) (d : DiagonalTorus) (z : ComplexAdjoint) :
-      ComplexAdjoint.root a (ρ (DiagonalTorus.gauge d) z) = (a.char d : ℂ) * ComplexAdjoint.root a z := by
+      ComplexAdjoint.root a (ρ (DiagonalTorus.gauge d) z) = (a.char d : ℂ)
+        * ComplexAdjoint.root a z := by
     rw [← ComplexAdjoint.mk_eta z, hρ, ComplexAdjoint.root_mk, ComplexAdjoint.root_mk,
       GaugeAlgebra.root_ad_gauge, GaugeAlgebra.root_ad_gauge]
     ring
@@ -74,21 +84,23 @@ public theorem mem_spinorSpace_iff {t : TorusAngles} {w : Spinor} :
 
 end Yamabe.TorusCap.LowModeAnalysis
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
-set_option autoImplicit false
 
 namespace Yamabe.TorusCap
 open Yamabe.Monopole Yamabe.Manifolds
 
 public theorem ComplexAdjoint.exists_gauge :
     ∃ ρ : GaugeGroup →G (ComplexAdjoint ≃L[ℝ] ComplexAdjoint),
-      (∀ (g : GaugeGroup) (x y : GaugeAlgebra), ρ g (ComplexAdjoint.mk x y) = ComplexAdjoint.mk (Lie.Ad GaugeGroup g x) (Lie.Ad GaugeGroup g y)) ∧
+      (∀ (g : GaugeGroup) (x y : GaugeAlgebra), ρ g (ComplexAdjoint.mk x y)
+        = ComplexAdjoint.mk (Lie.Ad GaugeGroup g x) (Lie.Ad GaugeGroup g y)) ∧
       (∀ (a : Axis) (d : DiagonalTorus) (z : ComplexAdjoint),
-        ComplexAdjoint.root a (ρ (DiagonalTorus.gauge d) z) = (a.char d : ℂ) * ComplexAdjoint.root a z) ∧
-      (∀ (t : TorusAngles) (z : ComplexAdjoint), z ∈ LowModes.transverseSpace t ↔ ρ (DiagonalTorus.gauge t.diag) z = z) :=
+        ComplexAdjoint.root a (ρ (DiagonalTorus.gauge d) z) = (a.char d : ℂ)
+          * ComplexAdjoint.root a z) ∧
+      (∀ (t : TorusAngles) (z : ComplexAdjoint), z ∈ LowModes.transverseSpace t ↔ ρ
+        (DiagonalTorus.gauge t.diag) z = z) :=
   LowModeAnalysis.exists_gauge
 
 public theorem LowModes.mem_axialSpace_iff {t : TorusAngles} {x : GaugeAlgebra} :
@@ -101,13 +113,12 @@ public theorem LowModes.mem_spinorSpace_iff {t : TorusAngles} {w : Spinor} :
 
 end Yamabe.TorusCap
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Gauge action on transverse values; soft spaces as fixed-point spaces. -/
 
-set_option autoImplicit false
 
 public noncomputable section
 
@@ -144,13 +155,16 @@ theorem mem_transverseSpace_iff {t : TorusAngles} {z : ComplexAdjoint} :
   ComplexAdjoint.exists_gauge.choose_spec.2.2 t z
 
 theorem mem_transverseSpace_iff_re_im {t : TorusAngles} {z : ComplexAdjoint} :
-    z ∈ transverseSpace t ↔ ComplexAdjoint.re z ∈ axialSpace t ∧ ComplexAdjoint.im z ∈ axialSpace t := by
-  rw [mem_transverseSpace_iff, mem_axialSpace_iff, mem_axialSpace_iff, ← ComplexAdjoint.re_gauge, ← ComplexAdjoint.im_gauge]
-  exact ⟨fun h => ⟨congrArg ComplexAdjoint.re h, congrArg ComplexAdjoint.im h⟩, fun h => ComplexAdjoint.ext_re_im h.1 h.2⟩
+    z ∈ transverseSpace t ↔ ComplexAdjoint.re z ∈ axialSpace t ∧
+      ComplexAdjoint.im z ∈ axialSpace t := by
+  rw [mem_transverseSpace_iff, mem_axialSpace_iff, mem_axialSpace_iff,
+    ← ComplexAdjoint.re_gauge, ← ComplexAdjoint.im_gauge]
+  exact ⟨fun h => ⟨congrArg ComplexAdjoint.re h, congrArg ComplexAdjoint.im h⟩, fun h =>
+    ComplexAdjoint.ext_re_im h.1 h.2⟩
 
 end LowModes
 end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

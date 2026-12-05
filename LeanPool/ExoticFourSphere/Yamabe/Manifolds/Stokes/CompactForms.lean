@@ -9,9 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Orientation.Integral
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Orientation.IntegralLinearity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Form.Pullback
 
-namespace OAI
-
 /-! # Reduction lemmas for Stokes' theorem -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -67,20 +67,25 @@ theorem CompactForm.exteriorDerivative_supp {x : X} (hx : x ∈ s) (hn : x ∉ K
   exact h.zero_off y hy hy'
 
 theorem CompactForm.intable_exteriorDerivative
-    (hx : Module.finrank ℝ E = n + 1) (ho : o.RegularOn s) (hs : UniqueDiffOnLeaves s) (hm : MeasurableSet s) :
+    (hx : Module.finrank ℝ E = n + 1) (ho : o.RegularOn s) (hs : UniqueDiffOnLeaves s) (hm
+      : MeasurableSet s) :
     o.IntegrableForm s (exteriorDerivativeWithin ω s) :=
-  ho.integrableForm_of_compact hx (fun x hx => Bundle.SmoothSectionWithin.exteriorDerivativeWithin (h.smoothOn x hx) hx hs) hm h.compact h.subset_domain
+  ho.integrableForm_of_compact hx (fun x hx =>
+    Bundle.SmoothSectionWithin.exteriorDerivativeWithin (h.smoothOn x hx) hx hs) hm h.compact
+    h.subset_domain
     (fun _ => h.exteriorDerivative_supp)
 
 theorem CompactForm.integralForm_split
-    (hx : Module.finrank ℝ E = n + 1) (ho : o.RegularOn s) (hs : UniqueDiffOnLeaves s) (hm : MeasurableSet s)
+    (hx : Module.finrank ℝ E = n + 1) (ho : o.RegularOn s) (hs : UniqueDiffOnLeaves s) (hm
+      : MeasurableSet s)
     {χ : X → ℝ} (hc : SmoothOn 1 χ s) :
     o.integralForm s (exteriorDerivativeWithin ω s) =
       o.integralForm s (exteriorDerivativeWithin (fun x => χ x • ω x) s) +
         o.integralForm s (exteriorDerivativeWithin (fun x => (1 - χ x) • ω x) s) := by
   have h₁ := h.cut hc
   have h₂ := h.cut (show SmoothOn 1 (fun x => 1 - χ x) s from smoothOn_const.sub hc)
-  rw [← Orientation.integralForm_add (h₁.intable_exteriorDerivative hx ho hs hm) (h₂.intable_exteriorDerivative hx ho hs hm)]
+  rw [← Orientation.integralForm_add (h₁.intable_exteriorDerivative hx ho hs hm)
+    (h₂.intable_exteriorDerivative hx ho hs hm)]
   apply o.integralForm_congr_form hm
   intro x hx
   rw [Pi.add_apply, ← exteriorDerivativeWithin_add hx hs (h₁.smoothOn x hx) (h₂.smoothOn x hx)]
@@ -90,9 +95,12 @@ omit [FiniteDimensional ℝ E] [SecondCountableTopology X] [LocallyCompactSpace 
     [Unparameterized X] in
 theorem CompactForm.shrink {t : Set X} (ht : UniqueDiffOnLeaves t) (hts : t ⊆ s) (hkt : K ⊆ t)
     (hm : MeasurableSet s) (htm : MeasurableSet t) :
-    o.integralForm s (exteriorDerivativeWithin ω s) = o.integralForm t (exteriorDerivativeWithin ω t) := by
-  rw [← o.integralForm_subset_of_zero hm hts (fun _ hx => h.exteriorDerivative_supp hx.1 (mt (@hkt _) hx.2))]
-  exact o.integralForm_congr_form htm fun x hx => (exteriorDerivativeWithin_subset hx ht hts (h.smoothOn x (hts hx))).symm
+    o.integralForm s (exteriorDerivativeWithin ω s) = o.integralForm t (exteriorDerivativeWithin
+      ω t) := by
+  rw [← o.integralForm_subset_of_zero hm hts (fun _ hx => h.exteriorDerivative_supp hx.1 (mt
+    (@hkt _) hx.2))]
+  exact o.integralForm_congr_form htm fun x hx => (exteriorDerivativeWithin_subset hx ht hts
+    (h.smoothOn x (hts hx))).symm
 
 venues.{a, b} Y F
 
@@ -104,7 +112,8 @@ theorem CompactForm.transport
     (hmaps : MapsTo f t s)
     {g : X → Y} (hg : ContinuousOn g K) (hg' : MapsTo g K t) (hfg : RightInvOn g f K) :
     CompactForm t (g '' K) (pullFormWithin f t ω) ∧
-      o.integralForm s (exteriorDerivativeWithin ω s) = p.integralForm t (exteriorDerivativeWithin (pullFormWithin f t ω) t) := by
+      o.integralForm s (exteriorDerivativeWithin ω s) = p.integralForm t
+        (exteriorDerivativeWithin (pullFormWithin f t ω) t) := by
   constructor
   · refine ⟨(fun y hy =>
       (h.smoothOn _ (hmaps hy)).pullFormWithin hy ht ((hf y hy).of_le le_top) hmaps),
@@ -118,10 +127,11 @@ theorem CompactForm.transport
       hp.integralForm_image hy hx ht htm (hf.of_le le_top) hi]
     apply p.integralForm_congr_form htm
     intro y hy
-    exact (exteriorDerivativeWithin_pullFormWithin hy ht (h.smoothOn _ (hmaps hy)) ((hf y hy).of_le le_top) hmaps).symm
+    exact (exteriorDerivativeWithin_pullFormWithin hy ht (h.smoothOn _ (hmaps hy)) ((hf y
+      hy).of_le le_top) hmaps).symm
 
 end Yamabe.Manifolds.Stokes
 
 end
 
-end OAI
+end ExoticFourSphere

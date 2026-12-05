@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.LowModes.Flag
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorAct
 
-namespace OAI
+/-!
+# Complex Adjoint: Cubic Data
+-/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 
@@ -79,20 +83,24 @@ def lowModeTrilinear : ComplexAdjoint →L[ℂ] Spinor →L[ℂ] Spinor →L[ℂ
 
 theorem lowModeTrilinear_apply (z : ComplexAdjoint) (w v : Spinor) :
     lowModeTrilinear z w v = -Spinor.omega w
-      (Spinor.act (ComplexAdjoint.re z) v + Complex.I • Spinor.act (ComplexAdjoint.im z) v) := by rfl
+      (Spinor.act (ComplexAdjoint.re z) v + Complex.I • Spinor.act (ComplexAdjoint.im z) v)
+        := by rfl
 
+/-- Low mode cubic defined by `(lowModeTrilinear z w w).re`. -/
 @[expose] def lowModeCubic (z : ComplexAdjoint) (w : Spinor) : ℝ := (lowModeTrilinear z w w).re
 
 theorem continuous_lowModeCubic : Continuous (Function.uncurry lowModeCubic) :=
   Complex.continuous_re.comp
-    (((lowModeTrilinear.continuous.comp continuous_fst).clm_apply continuous_snd).clm_apply continuous_snd)
+    (((lowModeTrilinear.continuous.comp continuous_fst).clm_apply continuous_snd).clm_apply
+      continuous_snd)
 
 @[simp] theorem lowModeCubic_zero_left (w : Spinor) : lowModeCubic 0 w = 0 := by simp [lowModeCubic]
 
-@[simp] theorem lowModeCubic_zero_right (z : ComplexAdjoint) : lowModeCubic z 0 = 0 := by simp [lowModeCubic]
+@[simp] theorem lowModeCubic_zero_right (z : ComplexAdjoint) : lowModeCubic z 0 = 0
+  := by simp [lowModeCubic]
 
 end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

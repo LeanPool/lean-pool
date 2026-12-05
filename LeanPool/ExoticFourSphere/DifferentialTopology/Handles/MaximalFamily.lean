@@ -9,13 +9,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.MultipleDis
 
 /-! Maximal sets of regular points admitting finite disjoint families of meridian supports. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -67,7 +66,8 @@ lemma MaximalMeridianSupport.subset_of_enlargeable
     (a : MaximalMeridianSupport V W S P)
     (d : RegularSheetGerm W D)
     (e : HasFiniteDisjointSupports V W S (P ∪ D)) : D ⊆ P :=
-   subset_union_right.trans (a.2 (show SupportsFiniteMeridians V W S (P ∪ D) from ⟨a.regularSheetGerm.union d, e⟩)
+   subset_union_right.trans (a.2 (show SupportsFiniteMeridians V W S (P ∪ D) from
+     ⟨a.regularSheetGerm.union d, e⟩)
      subset_union_left)
 
 lemma MaximalMeridianSupport.locally_constant_on_regularLocus
@@ -75,9 +75,11 @@ lemma MaximalMeridianSupport.locally_constant_on_regularLocus
    ∀x∈regularLocus W,∀ᶠy in 𝓝 x, y∈regularLocus W→(x∈P ↔ y∈P):=by
   intro x i
   obtain ⟨D, q, t,-,-, u⟩ :=
-    RegularSheetPoint.pathConnected_diff_finite i (h.ambientOpen.mem_nhds (h.contained (regularLocus_sub i))) univ_mem
+    RegularSheetPoint.pathConnected_diff_finite i (h.ambientOpen.mem_nhds (h.contained
+      (regularLocus_sub i))) univ_mem
   have e : IsPreconnected D := by simpa using (u ∅ finite_empty).isConnected.isPreconnected
-  have k (r : (P ∩ D).Nonempty) : D ⊆ P := a.subset_of_enlargeable q (a.hasFiniteDisjointSupports.propagate_connected h a.regularSheetGerm q r e)
+  have k (r : (P ∩ D).Nonempty) : D ⊆ P := a.subset_of_enlargeable q
+    (a.hasFiniteDisjointSupports.propagate_connected h a.regularSheetGerm q r e)
   filter_upwards[q.2 _ t] with y z r
   let n := z.mp (regularLocus_sub r)
   exact ⟨fun j => k ⟨_, j, t⟩ n, fun j => k ⟨_, j, n⟩ t⟩
@@ -88,4 +90,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

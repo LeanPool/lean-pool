@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorBundle
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Model
 
-namespace OAI
+/-!
+# Manifolds: Bundle Tangent
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -30,4 +34,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

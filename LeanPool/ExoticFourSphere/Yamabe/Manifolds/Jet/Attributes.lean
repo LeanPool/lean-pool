@@ -7,15 +7,15 @@ module
 
 public meta import Lean.Meta.WHNF
 
-namespace OAI
-
 /-!
 # Attributes for the jet smoothness tactic
 
-See `OAI.Yamabe.Manifolds.Jet.Basic` for documentation. This file is independent of
+See `ExoticFourSphere.Yamabe.Manifolds.Jet.Basic` for documentation. This file is independent of
 the geometric definitions; in particular, it need not change as
 the tactic evolves.
 -/
+
+namespace ExoticFourSphere
 
 public meta section
 
@@ -23,38 +23,49 @@ namespace Yamabe.Manifolds.Jet
 open Lean Meta
 
 /-- Marks a predicate supported by the jet tactic. -/
-syntax (name := _root_.jet_goal) &"jet_goal" ppSpace ident (ppSpace num)? : attr
+syntax (name := _root_.jetGoal) &"jet_goal" ppSpace ident (ppSpace num)? : attr
 /-- Marks a definitional wrapper of a jet predicate. -/
-syntax (name := _root_.jet_abbrev) &"jet_abbrev" : attr
+syntax (name := _root_.jetAbbrev) &"jet_abbrev" : attr
 /-- Adds a rule to the jet tactic. -/
 syntax (name := _root_.jet) &"jet" (ppSpace prio)? : attr
 /-- A rule to split at a function composition. -/
-syntax (name := _root_.jet_split) &"jet_split" ppSpace ident ppSpace ident (ppSpace num)? : attr
+syntax (name := _root_.jetSplit) &"jet_split" ppSpace ident ppSpace ident (ppSpace num)? : attr
 
 structure GoalSpec where
+  /-- Fn idx of `GoalSpec`, of type `Nat`. -/
   fnIdx : Nat
+  /-- Arity of `GoalSpec`, of type `Nat`. -/
   arity : Nat
   deriving Inhabited
 
 /-- Discrimination key used for retrieval of jet rules.
 Rigid head uses the full name; generic pattern uses `none`. -/
 structure Key where
+  /-- Pred of `Key`, of type `Name`. -/
   pred : Name
   head? : Option Name := none
   arity : Nat := 0
   deriving Inhabited, BEq, Hashable
 
 structure Rule where
+  /-- Name of `Rule`, of type `Name`. -/
   name : Name
+  /-- Key of `Rule`, of type `Key`. -/
   key : Key
+  /-- Priority of `Rule`, of type `Nat`. -/
   priority : Nat
   deriving Inhabited
 
 structure SplitRule where
+  /-- Name of `SplitRule`, of type `Name`. -/
   name : Name
+  /-- Pred of `SplitRule`, of type `Name`. -/
   pred : Name
+  /-- Inner idx of `SplitRule`, of type `Nat`. -/
   innerIdx : Nat
+  /-- Outer idx of `SplitRule`, of type `Nat`. -/
   outerIdx : Nat
+  /-- Outer prefix of `SplitRule`, of type `Nat`. -/
   outerPrefix : Nat
   deriving Inhabited
 
@@ -115,7 +126,8 @@ where
     let info ← getConstInfo c
     unless info.hasValue do
       throwError "jet: wrapper {c} must be exposed"
-    go n (mkAppN (info.value!.instantiateLevelParams info.levelParams e.getAppFn.constLevels!) e.getAppArgs)
+    go n (mkAppN (info.value!.instantiateLevelParams info.levelParams e.getAppFn.constLevels!)
+      e.getAppArgs)
 
 /-- Compute the conclusion and binder names. -/
 def conclusion (d : Data) (ty : Expr) : MetaM (Expr × Array Name) :=
@@ -159,7 +171,7 @@ private def forDecl (name : Name) (kind : AttributeKind)
     ext.add (← mk d ty names) kind
 
 initialize registerBuiltinAttribute {
-  name := `jet_goal
+  name := `jetGoal
   descr := "Marks a predicate supported by the jet tactic"
   applicationTime := .afterCompilation
   add name stx kind :=
@@ -169,7 +181,7 @@ initialize registerBuiltinAttribute {
 }
 
 initialize registerBuiltinAttribute {
-  name := `jet_abbrev
+  name := `jetAbbrev
   descr := "Marks a definitional wrapper of a jet predicate"
   applicationTime := .afterCompilation
   add name _ kind := ext.add (.wrapper name) kind
@@ -188,12 +200,13 @@ initialize registerBuiltinAttribute {
 }
 
 initialize registerBuiltinAttribute {
-  name := `jet_split
+  name := `jetSplit
   descr := "A jet rule to split at a function composition"
   applicationTime := .afterCompilation
   add name stx kind :=
     forDecl name kind fun d ty names => do
-      let `(attr| jet_split $g:ident $h:ident $[$a:num]?) := stx | throwError "jet: unexpected syntax"
+      let `(attr| jet_split $g:ident $h:ident $[$a:num]?) := stx | throwError
+        "jet: unexpected syntax"
       let some (pred,_,_) := goal? d ty
         | throwError "jet: expected conclusion to be a [jet_goal] predicate"
       return .split ⟨name, pred,
@@ -205,4 +218,4 @@ end Yamabe.Manifolds.Jet
 
 end
 
-end OAI
+end ExoticFourSphere

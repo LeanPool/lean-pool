@@ -32,8 +32,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.IsGram.Orientation
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Index.ChargeRelations
 
-namespace OAI
-
 /-!
 # Index formulae on a smooth S⁴
 
@@ -49,6 +47,8 @@ For the full and fixed Dirac symbols.
    Then classify the bundle.
 -/
 
+namespace ExoticFourSphere
+
 public section
 
 namespace Yamabe.Index.ChargeFormula
@@ -56,7 +56,6 @@ namespace Yamabe.Index.ChargeFormula
 open Manifolds Monopole Dirac Gauge RoundSphere Clutching
 open scoped Yamabe.NormedInstances
 
-set_option autoImplicit false
 
 venue X (Rn 4)
 variable [CompactSpace X] [Boundaryless X]
@@ -161,10 +160,12 @@ private theorem ind_eq_value
     refine ContinuousLinearMap.ext fun v => ?_
     exact congrArg (ξ ∘L a) ((hinv hθ x).self_apply_inverse v)
 
-  suffices (fun v => (1 - t) • r.principalSymbol θ x ξ v + t • r.principalSymbol sp.solderForm x ξ v) = r.principalSymbol θ x η from
+  suffices (fun v => (1 - t) • r.principalSymbol θ x ξ v + t • r.principalSymbol sp.solderForm x
+    ξ v) = r.principalSymbol θ x η from
     this.symm ▸ he.bij x η hn
   funext v
-  simp only [CliffordAction.principalSymbol, principalSymbol, e, a, comp_add, comp_smul, map_add, map_smul,
+  simp only [CliffordAction.principalSymbol, principalSymbol, e, a, comp_add, comp_smul,
+    map_add, map_smul,
     add_apply, smul_apply]
 
 end Transport
@@ -195,11 +196,12 @@ theorem formula (hs : DiffeomorphicSphere X)
   dsimp only
   unfold fullSymbol fixedSymbol
   rw [asdSymbol.index_prod spinorCliffordPair hB hθ, asdSymbol.index_prod trilinearSymbol hB hθ,
-      asd, ind_eq_value hB hθ sp hv hg spinorCliffordPair, ind_eq_value hB hθ sp hv hg trilinearSymbol]
+      asd, ind_eq_value hB hθ sp hv hg spinorCliffordPair, ind_eq_value hB hθ sp hv hg
+        trilinearSymbol]
   exact (relations sp).total n (ch 0) (ch 1) (ch 2)
 
 end Yamabe.Index.ChargeFormula
 
 end
 
-end OAI
+end ExoticFourSphere

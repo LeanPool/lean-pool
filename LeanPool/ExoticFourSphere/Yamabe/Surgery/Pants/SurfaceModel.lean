@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.SurfaceDefinitions
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Model
 
-namespace OAI
-
 /-!
 # The smooth model on pants
 
@@ -18,9 +16,12 @@ This file only sets up data for the smooth structure. Base coordinates at
 `a` when it lies on both sides. The panel extends to an open neighbourhood
 of its entire side by reflection.
 
-See `OAI.Yamabe.Surgery.Pants.Surface` for theorems, in particular that both panel charts
+See `ExoticFourSphere.Yamabe.Surgery.Pants.Surface` for theorems, in particular that both panel
+charts
 are local diffeomorphisms on their extended domains.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -66,4 +67,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

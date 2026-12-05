@@ -13,8 +13,6 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Add
 
-namespace OAI
-
 /-!
 # Tests constructed from matter profiles
 
@@ -23,7 +21,7 @@ details. We prescribe one pointwise lift and matter representative (no regularit
 to define the signals, then evaluate and differentiate in local smooth frames.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Localization.Sign
@@ -112,15 +110,25 @@ variable (X V)
 
 /-- Fields and the chosen pointwise representatives. -/
 public structure TestFields where
+  /-- G of `TestFields`, of type `Riemannian X`. -/
   g : Riemannian X
+  /-- U of `TestFields`, of type `Set X`. -/
   U : Set X
+  /-- Axis of `TestFields`, of type `X → Set (Alternating E ℝ 2)`. -/
   axis : X → Set (Alternating E ℝ 2)
+  /-- Lift of `TestFields`, of type `Form X ℝ 2`. -/
   lift : Form X ℝ 2
+  /-- Rep of `TestFields`, of type `X → V`. -/
   rep : X → V
+  /-- P of `TestFields`, of type `Profiles V`. -/
   p : Profiles V
+  /-- Chi of `TestFields`, of type `X → ℝ`. -/
   chi : X → ℝ
+  /-- Reg of `TestFields`, of type `X → ℝ`. -/
   reg : X → ℝ
+  /-- Dist of `TestFields`, of type `X → ℝ`. -/
   dist : X → ℝ
+  /-- Kinetic density of `TestFields`, of type `X → ℝ`. -/
   kineticDensity : X → ℝ
 
 end
@@ -131,11 +139,16 @@ variable (S : TestFields X V)
 
 @[expose] public section
 
+/-- Regular orbit error defined by `S.chi x * S.reg x ^ 2`. -/
 def regularOrbitError (x : X) := S.chi x * S.reg x ^ 2
+/-- Distance error defined by `S.chi x * S.dist x ^ 2`. -/
 def distanceError (x : X) := S.chi x * S.dist x ^ 2
+/-- Label error defined by `errL (S.chi x) (S.dist x) (S.kineticDensity x)`. -/
 def labelError (x : X) := errL (S.chi x) (S.dist x) (S.kineticDensity x)
+/-- Cutoff error defined by `errA (S.chi x) (S.reg x) (S.kineticDensity x)`. -/
 def cutoffError (x : X) := errA (S.chi x) (S.reg x) (S.kineticDensity x)
 
+/-- Label sq defined by `(ψ (S.chi x) * S.p.label (S.rep x)) ^ 2`. -/
 def labelSq (x : X) := (ψ (S.chi x) * S.p.label (S.rep x)) ^ 2
 
 open Classical in
@@ -143,6 +156,7 @@ def signal (x : X) (z : Alternating E ℝ 2) :=
   let a := ψ (S.chi x) * S.p.label (S.rep x)
   if z = S.lift x then a else -a
 
+/-- Orbit cutoff defined by `ψ (S.chi x) * S.p.orbitCutoff (S.rep x)`. -/
 def orbitCutoff (x : X) := ψ (S.chi x) * S.p.orbitCutoff (S.rep x)
 
 def Bounds (C ρ L : ℝ) (x : X) (z : V) :=
@@ -194,7 +208,8 @@ variable {S} {x : X} {C ρ L : ℝ}
 section
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [NormedAddCommGroup V] [NormedSpace
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤]
+      [NormedAddCommGroup V] [NormedSpace
     ℝ V]
 
 lemma signalSq (z : Alternating E ℝ 2) : S.signal x z ^ 2 = S.labelSq x := by
@@ -260,7 +275,8 @@ lemma slowLabel {w} (hw : ((1 : VectorBundle X ℝ).forms 2).SmoothSectionAt ⊤
     DerivativeBound S.g x (L * S.labelError x) (fun y => S.signal y (w y)) := by
   by_cases hx : x ∈ tsupport S.chi
   · obtain ⟨om, m, hf⟩ := h.frame x hx
-    have hs : DerivativeBound S.g x (L * S.labelError x) (fun y => ψ (S.chi y) * S.p.label (m y)) := by
+    have hs : DerivativeBound S.g x (L * S.labelError x) (fun y => ψ (S.chi y)
+      * S.p.label (m y)) := by
       apply DerivativeBound.of_speed h.label_smooth (h.chi x) hf.field hf.bounds.label_speed
         (h.metric x) (h.slope x)
       intro v
@@ -324,8 +340,10 @@ public lemma orbitCutoffDerivative (x : X) : DerivativeBound S.g x
     (L * S.cutoffError x) S.orbitCutoff := by
   by_cases hx : x ∈ tsupport S.chi
   · obtain ⟨om, m, hf⟩ := h.frame x hx
-    have hs : DerivativeBound S.g x (L * S.cutoffError x) (fun y => ψ (S.chi y) * S.p.orbitCutoff (m y)) := by
-      apply DerivativeBound.of_speed h.orbitCutoff_smooth (h.chi x) hf.field hf.bounds.orbitCutoff_speed
+    have hs : DerivativeBound S.g x (L * S.cutoffError x) (fun y => ψ (S.chi y)
+      * S.p.orbitCutoff (m y)) := by
+      apply DerivativeBound.of_speed h.orbitCutoff_smooth (h.chi x) hf.field
+        hf.bounds.orbitCutoff_speed
         (h.metric x) (h.slope x)
       intro v
       obtain ⟨u, h1, _, h2⟩ := hf.corrected v
@@ -345,4 +363,4 @@ end Yamabe.Localization.Sign
 
 end
 
-end OAI
+end ExoticFourSphere

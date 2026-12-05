@@ -9,9 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SectionComposition
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigRegularity
 
-namespace OAI
-
 /-! # Infinite regularity from finite regularity -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -27,7 +27,8 @@ variable {X : Type*} [TopologicalSpace X] [Space X]
 
 theorem smoothConnectionWithin_top (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hP : P.RegularWithin ⊤ s x) :
-    P.SmoothConnectionWithin ⊤ A s x ↔ ∀ᶠ y in 𝓝[s] x, ∀ k : ℕ, P.SmoothConnectionWithin k A s y := by
+    P.SmoothConnectionWithin ⊤ A s x ↔ ∀ᶠ y in 𝓝[s] x, ∀ k : ℕ, P.SmoothConnectionWithin k A s y
+      := by
   constructor
   · exact fun h => (h.eventually hs hP).mono fun _ hy _ => hy.of_le le_top
   intro h
@@ -37,11 +38,13 @@ theorem smoothConnectionWithin_top (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
   filter_upwards [h, self_mem_nhdsWithin, hP.eventually, hP.eventually_frame, hQ.eventually_frame]
     with y hA hy hPy hfr hfr'
   exact fits_top.mpr fun k =>
-    (((hA k).potentialWithin hy hs (hPy.of_le le_top) (hfr.of_le le_top)).coord (hfr'.of_le le_top)).fits
+    (((hA k).potentialWithin hy hs (hPy.of_le le_top) (hfr.of_le le_top)).coord (hfr'.of_le
+      le_top)).fits
 
 theorem smoothConnectionAt_top (hP : P.RegularAt ⊤ x) :
     P.SmoothConnectionAt ⊤ A x ↔ ∀ᶠ y in 𝓝 x, ∀ k : ℕ, P.SmoothConnectionAt k A y := by
-  simpa only [SmoothConnectionAt, nhdsWithin_univ] using smoothConnectionWithin_top (A := A) (mem_univ x) uniqueDiffOnLeaves_univ hP
+  simpa only [SmoothConnectionAt, nhdsWithin_univ] using smoothConnectionWithin_top (A :=
+    A) (mem_univ x) uniqueDiffOnLeaves_univ hP
 
 theorem smoothConnectionOn_top (hs : UniqueDiffOnLeaves s) (hP : P.RegularOn ⊤ s) :
     P.SmoothConnectionOn ⊤ A s ↔ ∀ k : ℕ, P.SmoothConnectionOn k A s :=
@@ -57,9 +60,9 @@ theorem smoothConnection_top (hP : P.Regular ⊤) :
 end Yamabe.Manifolds.Bundle
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! # Infinite regularity from all finite orders -/
 
@@ -76,16 +79,19 @@ variable {X : Type} [TopologicalSpace X] [Space X]
   [RegularModel X ⊤]
   {P : Bundle X SpinGaugeGroup} {a : Configuration X} {s : Set X} {x : X}
 
-theorem smoothConfigWithin_top (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin ⊤ s x) :
+theorem smoothConfigWithin_top (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP
+  : P.RegularWithin ⊤ s x) :
     P.SmoothConfigWithin ⊤ a s x ↔ ∀ᶠ y in 𝓝[s] x, ∀ k : ℕ, P.SmoothConfigWithin k a s y :=
   ⟨fun h => (h.eventually hs hP).mono fun _ hy _ => hy.of_le le_top,
    fun h => SmoothConfigWithin.mk
     ((smoothConnectionWithin_top hx hs hP.adjointGaugeBundle).mpr (h.mono fun _ hy k => (hy k).A))
-    (smoothSectionWithin_of_eventually_forall_nat hx hP.positiveSpinors (h.mono fun _ hy k _ => (hy k).v))⟩
+    (smoothSectionWithin_of_eventually_forall_nat hx hP.positiveSpinors (h.mono fun _ hy k _ =>
+      (hy k).v))⟩
 
 theorem smoothConfigAt_top (hP : P.RegularAt ⊤ x) :
     P.SmoothConfigAt ⊤ a x ↔ ∀ᶠ y in 𝓝 x, ∀ k : ℕ, P.SmoothConfigAt k a y := by
-  simpa only [smoothConfigWithin_univ, nhdsWithin_univ] using smoothConfigWithin_top (a := a) (mem_univ x) uniqueDiffOnLeaves_univ hP
+  simpa only [smoothConfigWithin_univ, nhdsWithin_univ] using smoothConfigWithin_top (a :=
+    a) (mem_univ x) uniqueDiffOnLeaves_univ hP
 
 theorem smoothConfigOn_top (hs : UniqueDiffOnLeaves s) (hP : P.RegularOn ⊤ s) :
     P.SmoothConfigOn ⊤ a s ↔ ∀ k : ℕ, P.SmoothConfigOn k a s :=
@@ -96,10 +102,11 @@ theorem smoothConfigOn_top (hs : UniqueDiffOnLeaves s) (hP : P.RegularOn ⊤ s) 
 
 theorem smoothConfig_top (hP : P.Regular ⊤) :
     P.SmoothConfig ⊤ a ↔ ∀ k : ℕ, P.SmoothConfig k a := by
-  simpa only [smoothConfigOn_univ] using smoothConfigOn_top (a := a) uniqueDiffOnLeaves_univ hP.regularOn
+  simpa only [smoothConfigOn_univ] using smoothConfigOn_top (a :=
+    a) uniqueDiffOnLeaves_univ hP.regularOn
 
 end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

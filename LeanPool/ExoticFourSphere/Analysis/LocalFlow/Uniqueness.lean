@@ -17,7 +17,7 @@ open scoped Topology ContDiff unitInterval
 
 noncomputable section
 
-namespace OAI.Analysis.LocalFlow
+namespace ExoticFourSphere.Analysis.LocalFlow
 
 universe u
 
@@ -94,7 +94,9 @@ theorem hasDerivAt_scaled (m : residual W H ((x, t), p) = 0) {u : ℝ} (hu : u �
     have v : clampTime u = ⟨u, Ioo_subset_Icc_self hu⟩ :=
       Set.projIcc_of_mem (by norm_num) (Ioo_subset_Icc_self hu)
     change W _ = W _
-    exact congrArg W (by simp [rescaledGraph, extendCurve, v]; exact ⟨rfl, rfl⟩)
+    apply congrArg W
+    simp [rescaledGraph, extendCurve, v]
+    constructor <;> rfl
   rw [← v]
   refine (((hasDerivAt_primitive L u).const_smul t).const_add x.2.2).congr_of_eventuallyEq ?_
   filter_upwards [Ioo_mem_nhds hu.1 hu.2] with v hv using integral_eq m (Ioo_subset_Icc_self hv)
@@ -111,7 +113,8 @@ theorem rescale (a : residual W H ((x, t), p) = 0) (b : residual W H ((x, s), q)
     extendCurve q r = extendCurve p (u * r) := by
   refine eqOn_of_initial_value
     (show ContDiff ℝ ∞ (fun z : ℝ × E => s • W (x.1, x.2.1 + s * z.1, z.2)) from
-      contDiff_const.smul (H.comp (f := fun z : ℝ × E => (x.1, x.2.1 + s * z.1, z.2)) (by fun_prop)))
+      contDiff_const.smul (H.comp (f := fun z : ℝ × E => (x.1, x.2.1 + s * z.1,
+        z.2)) (by fun_prop)))
     isOpen_Ioo isPreconnected_Ioo
     (fun r k => hasDerivAt_scaled b k) (g := fun r => extendCurve p (u * r)) ?_
     (show (0 : ℝ) ∈ Ioo (-2 : ℝ) 2 by norm_num) ?_ k
@@ -131,4 +134,4 @@ theorem rescale (a : residual W H ((x, t), p) = 0) (b : residual W H ((x, s), q)
 
 end IntegralEquation
 
-end OAI.Analysis.LocalFlow
+end ExoticFourSphere.Analysis.LocalFlow

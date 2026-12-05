@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ProductGeometry.ShearForm
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.ProductGeometry.ShearMap
 
-namespace OAI
-
 /-!
 # Symplectic seam shears
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Surgery.ProductGeometry
 open Manifolds
@@ -23,4 +23,4 @@ public instance instShearGeometry (X : Type*) [TopologicalSpace X] [Space X] [Mo
 
 end Yamabe.Surgery.ProductGeometry
 
-end OAI
+end ExoticFourSphere

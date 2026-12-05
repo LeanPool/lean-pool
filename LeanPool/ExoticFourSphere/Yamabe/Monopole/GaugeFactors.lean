@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeAlgebra
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionBasic
 
-namespace OAI
+/-!
+# Monopole: Gauge Factors
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -154,4 +158,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

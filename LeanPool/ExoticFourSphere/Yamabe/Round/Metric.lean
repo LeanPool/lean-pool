@@ -5,16 +5,13 @@ Authors: OpenAI
 -/
 module
 
+import Mathlib.Analysis.InnerProductSpace.Calculus
 public import LeanPool.ExoticFourSphere.Yamabe.FourSphere
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.Calculus.Deriv.Inv
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
-
-namespace OAI
-
-@[expose] public section
 
 /-!
 # The Euclidean metric induced on the unit four-sphere
@@ -24,13 +21,19 @@ In Mathlib's standard chart at `p`, the pole of stereographic projection is
 The factors of four come from the normalization of Mathlib's projection.
 -/
 
+namespace ExoticFourSphere
+
+@[expose] public section
+
 namespace Yamabe.Round
 
 open scoped ContDiff InnerProductSpace
 
 noncomputable section
 
+/-- Abbreviation for `EuclideanSpace ℝ (Fin (4 + 1))`. -/
 abbrev Ambient := EuclideanSpace ℝ (Fin (4 + 1))
+/-- Abbreviation for `Coord4 → Matrix (Fin 4) (Fin 4) ℝ`. -/
 abbrev CoordMetric := Coord4 → Matrix (Fin 4) (Fin 4) ℝ
 
 /-- Standard coordinate directions. -/
@@ -143,4 +146,4 @@ end Yamabe.Round
 
 end
 
-end OAI
+end ExoticFourSphere

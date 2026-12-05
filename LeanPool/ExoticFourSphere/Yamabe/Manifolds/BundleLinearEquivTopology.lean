@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-namespace OAI
-
 /-!
 # Topology on real continuous linear equivalences
 
@@ -16,6 +14,8 @@ We view a continuous linear equivalence as specified by its linear coefficients 
 directions. This file adds the corresponding topology instance in the category of normed
 spaces. We make no completeness assumption.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -25,9 +25,10 @@ namespace Yamabe.Manifolds
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
+/-- Cle pair defined by `(e, e.symm)`. -/
 def clePair (e : E ≃L[ℝ] F) : (E →L[ℝ] F) × (F →L[ℝ] E) := (e, e.symm)
 
-instance : TopologicalSpace (E ≃L[ℝ] F) :=
+instance instTopologicalSpaceContinuousLinearEquivRealId : TopologicalSpace (E ≃L[ℝ] F) :=
   TopologicalSpace.induced clePair inferInstance
 
 theorem isEmbedding_clePair : IsEmbedding (clePair (E := E) (F := F)) where
@@ -60,4 +61,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

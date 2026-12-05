@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Hexagonal.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusCharts
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ThreeTorus
 
-namespace OAI
+/-!
+# Torus Cap: Boundary Field Slice Data
+-/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -29,4 +33,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

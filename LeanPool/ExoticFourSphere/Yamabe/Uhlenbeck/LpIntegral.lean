@@ -8,11 +8,11 @@ module
 public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 public import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.LpBasic
 
-namespace OAI
-
 /-!
 # Lp bounds, integrals, and limits
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -111,7 +111,7 @@ lemma indicator {s : Set X} (h : LpBound (μ.restrict s) p f C) (hs : Measurable
   obtain ⟨g, hfg, hg, hle⟩ := h
   have bd : LpBound μ p (s.indicator g) C := by
     apply of_eLpNorm ((aestronglyMeasurable_indicator_iff hs).mpr hg.aestronglyMeasurable) hC
-    rw [eLpNorm_indicator_eq_eLpNorm_restrict hs]
+    rw [eLpNorm_indicator_eq_eLpNorm_restrict hs.nullMeasurableSet]
     exact (of_memLp hg hle).eLpNorm_le hg.aestronglyMeasurable
   apply bd.mono_ae'
   filter_upwards [(ae_restrict_iff' hs).mp hfg] with x hx
@@ -132,16 +132,18 @@ lemma fatou {seq : ℕ → X → F} (hp : p ≠ 0) (h : ∀ n, LpBound μ p (seq
     LpBound μ p f C := by
   choose u hm hu hseq using fun n => (h n).majorant
   let G (x : X) := liminf (fun n => ‖u n x‖ₑ) atTop
-  have fin : ∀ᵐ x ∂μ, G x < ∞ :=
-    ae_bdd_liminf_atTop_of_eLpNorm_bdd (R := C.toNNReal) hp fun n => (hu n).eLpNorm_le (hm n).aestronglyMeasurable
-  have mG : Measurable G := Measurable.liminf fun n => (hm n).enorm
+  have fin : ∀ᵐ x ∂μ, G x < ∞ := by
+    apply ae_bdd_liminf_atTop_of_eLpNorm_bdd hp
+    exact (iSup_le fun n => (hu n).eLpNorm_le (hm n).aestronglyMeasurable).trans_lt
+      ENNReal.ofReal_lt_top
+  have mG : Measurable G := Measurable.liminf fun n => (hm n).eNorm
   let v (n : ℕ) (x : X) := (min (G x) ‖u n x‖ₑ).toReal
   have mv (n : ℕ) : AEStronglyMeasurable (v n) μ :=
-    (mG.min (hm n).enorm).ennreal_toReal.aestronglyMeasurable
+    (mG.min (hm n).eNorm).ennreal_toReal.aestronglyMeasurable
   have hv (n : ℕ) : LpBound μ p (v n) C := by
     apply (hu n).mono
     intro x
-    rw [Real.norm_of_nonneg (show 0 ≤ v n x from ENNReal.toReal_nonneg), ← toReal_enorm]
+    rw [Real.norm_of_nonneg (show 0 ≤ v n x from ENNReal.toReal_nonneg), ← toReal_eNorm]
     exact ENNReal.toReal_mono (by simp) (min_le_right ..)
   have hG : LpBound μ p (fun x => (G x).toReal) C := by
     apply of_eLpNorm mG.ennreal_toReal.aestronglyMeasurable (h 0).nonneg
@@ -158,10 +160,10 @@ lemma fatou {seq : ℕ → X → F} (hp : p ≠ 0) (h : ∀ n, LpBound μ p (seq
       exact Eventually.of_forall fun n => (min_le_left ..).trans_lt hb
   apply hG.mono_ae'
   filter_upwards [lim, fin, ae_all_iff.mpr hseq] with x hl hx hxu
-  rw [← toReal_enorm]
+  rw [← toReal_eNorm]
   apply ENNReal.toReal_mono hx.ne
   refine hl.trans (liminf_le_liminf ?_)
-  exact Eventually.of_forall fun n => enorm_le_iff_norm_le.mpr ((hxu n).trans (le_abs_self _))
+  exact Eventually.of_forall fun n => eNorm_le_iff_norm_le.mpr ((hxu n).trans (le_abs_self _))
 
 lemma of_tendsto {seq : ℕ → X → F} (hp : p ≠ 0) (h : ∀ n, LpBound μ p (seq n) C)
     (lim : ∀ᵐ x ∂μ, Tendsto (fun n => ‖seq n x‖) atTop (𝓝 ‖f x‖)) :
@@ -228,4 +230,4 @@ end Yamabe.Uhlenbeck.Estimates.LpBound
 
 end
 
-end OAI
+end ExoticFourSphere

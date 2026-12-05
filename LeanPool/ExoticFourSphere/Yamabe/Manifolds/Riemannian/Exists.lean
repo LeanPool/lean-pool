@@ -11,12 +11,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.GramLocal
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConvexSections
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 
-namespace OAI
-
 /-!
 Metrics exist on finite-dimensional vector bundles on smooth-bump Lindelöf spaces.
 In particular on their tangent bundles.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -71,4 +71,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

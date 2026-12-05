@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.FiberMaps
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothWithin.PartialDerivative
 
-namespace OAI
-
 /-!
 # Smooth nonlinear vector bundle maps
 
@@ -31,6 +29,8 @@ region in the base. Statements using these predicates work for continuous
 families as in Manifolds.Space.
 -/
 
+namespace ExoticFourSphere
+
 public section
 
 open Set Filter Topology
@@ -40,7 +40,8 @@ variable {X Y : Type*} [TopologicalSpace X] [Space X] [TopologicalSpace Y] [Spac
 variable {E F H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup H] [NormedSpace ℝ H]
-variable {n m : ℕ∞} {P : VectorBundle X E} {Q : VectorBundle X F} {R : VectorBundle X H} {s t : Set X} {x : X}
+variable {n m : ℕ∞} {P : VectorBundle X E} {Q : VectorBundle X F} {R : VectorBundle X H} {s t
+  : Set X} {x : X}
 variable {f f' : X → E → F}
 
 /-! ## Locality -/
@@ -54,7 +55,8 @@ theorem SmoothFiberMapWithin.of_le (h : P.SmoothFiberMapWithin Q n f s x) (hm : 
     P.SmoothFiberMapWithin Q m f s x :=
   Eventually.mono h (fun _ hy v => (hy v).of_le hm)
 
-@[simp] theorem smoothFiberMapWithin_insert : P.SmoothFiberMapWithin Q n f (insert x s) x ↔ P.SmoothFiberMapWithin Q n f s x := by
+@[simp] theorem smoothFiberMapWithin_insert : P.SmoothFiberMapWithin Q n f (insert x s) x ↔
+  P.SmoothFiberMapWithin Q n f s x := by
   unfold SmoothFiberMapWithin
   rw [insert_idem]
 
@@ -106,7 +108,8 @@ theorem SmoothFiberMapWithin.smoothWithin (h : P.SmoothFiberMapWithin Q n f s x)
     SmoothWithin n (P.inFrames Q x f) (Prod.fst ⁻¹' s) (x, v) :=
   (h.smoothWithin_insert v).mono (preimage_mono (subset_insert ..))
 
-@[simp] theorem smoothFiberMapWithin_univ : P.SmoothFiberMapWithin Q n f univ x ↔ P.SmoothFiberMapAt Q n f x := Iff.rfl
+@[simp] theorem smoothFiberMapWithin_univ : P.SmoothFiberMapWithin Q n f univ x ↔
+  P.SmoothFiberMapAt Q n f x := Iff.rfl
 
 theorem SmoothFiberMapAt.smoothFiberMapWithin (h : P.SmoothFiberMapAt Q n f x) :
     P.SmoothFiberMapWithin Q n f s x := SmoothFiberMapWithin.mono h (subset_univ _)
@@ -144,7 +147,8 @@ theorem SmoothFiberMap.smoothFiberMapAt (h : P.SmoothFiberMap Q n f) :
 theorem SmoothFiberMap.smoothFiberMapWithin (h : P.SmoothFiberMap Q n f) :
     P.SmoothFiberMapWithin Q n f s x := (h _).smoothFiberMapWithin
 
-theorem SmoothFiberMap.smoothFiberMapOn (h : P.SmoothFiberMap Q n f) : P.SmoothFiberMapOn Q n f s := fun _ _ => h.smoothFiberMapWithin
+theorem SmoothFiberMap.smoothFiberMapOn (h : P.SmoothFiberMap Q n f)
+  : P.SmoothFiberMapOn Q n f s := fun _ _ => h.smoothFiberMapWithin
 
 @[simp] theorem smoothFiberMapOn_univ : P.SmoothFiberMapOn Q n f univ ↔ P.SmoothFiberMap Q n f :=
   ⟨fun h x => h x (mem_univ x), SmoothFiberMap.smoothFiberMapOn⟩
@@ -158,7 +162,8 @@ theorem SmoothFiberMapWithin.apply (h : P.SmoothFiberMapWithin Q n f s x) {u : X
     (hu : P.SmoothSectionWithin n u s x) :
     Q.SmoothSectionWithin n (fun y => f y (u y)) s x := by
   unfold SmoothSectionWithin at *
-  have hs := (h.smoothWithin ((P.frame x x).symm (u x))).comp_of_eq (smoothWithin_id.prodMk hu) (fun _ hi => hi) rfl
+  have hs := (h.smoothWithin ((P.frame x x).symm (u x))).comp_of_eq (smoothWithin_id.prodMk hu)
+    (fun _ hi => hi) rfl
   simpa only [Function.comp_def, id_eq, inFrames, ContinuousLinearEquiv.apply_symm_apply] using hs
 
 theorem SmoothFiberMapOn.apply (h : P.SmoothFiberMapOn Q n f s) {u : X → E}
@@ -173,7 +178,8 @@ theorem SmoothFiberMapWithin.comp {g : X → F → H} (hg : Q.SmoothFiberMapWith
     P.SmoothFiberMapWithin R n (fun y v => g y (f y v)) s x := by
   unfold SmoothFiberMapWithin at *
   filter_upwards [hf, hg] with y hy hy' v
-  have hs := (hy' (P.inFrames Q x f (y, v))).comp_of_eq (smoothWithin_fst.prodMk (hy v)) (fun _ hi => hi) rfl
+  have hs := (hy' (P.inFrames Q x f (y, v))).comp_of_eq (smoothWithin_fst.prodMk (hy v)) (fun _
+    hi => hi) rfl
   simpa only [Function.comp_def, inFrames, ContinuousLinearEquiv.apply_symm_apply] using! hs
 
 theorem SmoothFiberMapOn.comp {g : X → F → H} (hg : Q.SmoothFiberMapOn R n g s)
@@ -182,7 +188,8 @@ theorem SmoothFiberMapOn.comp {g : X → F → H} (hg : Q.SmoothFiberMapOn R n g
 
 theorem SmoothFiberMap.comp {g : X → F → H} (hg : Q.SmoothFiberMap R n g)
     (hf : P.SmoothFiberMap Q n f) :
-    P.SmoothFiberMap R n (fun y v => g y (f y v)) := fun x => SmoothFiberMapWithin.comp (hg x) (hf x)
+    P.SmoothFiberMap R n (fun y v => g y (f y v)) := fun x => SmoothFiberMapWithin.comp (hg x)
+      (hf x)
 
 /-! ## Pullback -/
 
@@ -230,7 +237,8 @@ theorem smoothFiberMapWithin_const_equivariant {G : Type*} (B : Bundle X G)
   smoothFiberMapWithin_of_inFrames_const smooth_id (fun _ _ => rfl)
 
 @[jet] theorem smoothFiberMapWithin_zero : P.SmoothFiberMapWithin Q n (fun _ _ => 0) s x :=
-  smoothFiberMapWithin_of_inFrames_const (g := fun _ => 0) smooth_const (fun _ _ => (map_zero _).symm)
+  smoothFiberMapWithin_of_inFrames_const (g := fun _ => 0) smooth_const (fun _ _ =>
+    (map_zero _).symm)
 
 theorem SmoothSectionWithin.smoothFiberMapWithin_const {u : X → F}
     (hu : Q.SmoothSectionWithin n u s x) :
@@ -245,52 +253,63 @@ theorem smoothFiberMapWithin_fst : (P.sum Q).SmoothFiberMapWithin P n (fun _ => 
 theorem smoothFiberMapWithin_snd : (P.sum Q).SmoothFiberMapWithin Q n (fun _ => Prod.snd) s x :=
   smoothFiberMapWithin_of_inFrames_const smooth_snd (fun _ _ => rfl)
 
-theorem SmoothFiberMapWithin.fst {g : X → E → F × H} (h : P.SmoothFiberMapWithin (Q.sum R) n g s x) :
+theorem SmoothFiberMapWithin.fst {g : X → E → F × H} (h : P.SmoothFiberMapWithin (Q.sum R) n g s
+  x) :
     P.SmoothFiberMapWithin Q n (fun y v => (g y v).1) s x :=
   smoothFiberMapWithin_fst.comp h
 
-theorem SmoothFiberMapWithin.snd {g : X → E → F × H} (h : P.SmoothFiberMapWithin (Q.sum R) n g s x) :
+theorem SmoothFiberMapWithin.snd {g : X → E → F × H} (h : P.SmoothFiberMapWithin (Q.sum R) n g s
+  x) :
     P.SmoothFiberMapWithin R n (fun y v => (g y v).2) s x :=
   smoothFiberMapWithin_snd.comp h
 
-@[jet] theorem SmoothFiberMapWithin.prodMk {g : X → E → H} (hf : P.SmoothFiberMapWithin Q n f s x) (hg : P.SmoothFiberMapWithin R n g s x) :
+@[jet] theorem SmoothFiberMapWithin.prodMk {g : X → E → H} (hf : P.SmoothFiberMapWithin Q n f s
+  x) (hg : P.SmoothFiberMapWithin R n g s x) :
     P.SmoothFiberMapWithin (Q.sum R) n (fun y v => (f y v, g y v)) s x := by
   unfold SmoothFiberMapWithin at *
   filter_upwards [hf, hg] with _ hy hy' v using (hy v).prodMk (hy' v)
 
-@[jet] theorem SmoothFiberMapWithin.add (hf : P.SmoothFiberMapWithin Q n f s x) (hg : P.SmoothFiberMapWithin Q n f' s x) :
+@[jet] theorem SmoothFiberMapWithin.add (hf : P.SmoothFiberMapWithin Q n f s x) (hg
+  : P.SmoothFiberMapWithin Q n f' s x) :
     P.SmoothFiberMapWithin Q n (fun y v => f y v + f' y v) s x := by
   have hh : (Q.sum Q).SmoothFiberMapWithin Q n (fun _ p => p.1 + p.2) s x :=
     smoothFiberMapWithin_of_inFrames_const (g := fun p => p.1 + p.2)
-      (Smooth.of_contDiff (contDiff_fst.add contDiff_snd)) (fun y v => (map_add (Q.frame x y) v.1 v.2).symm)
+      (Smooth.of_contDiff (contDiff_fst.add contDiff_snd)) (fun y v =>
+        (map_add (Q.frame x y) v.1 v.2).symm)
   exact hh.comp (hf.prodMk hg)
 
-@[jet] theorem SmoothFiberMapWithin.neg (hf : P.SmoothFiberMapWithin Q n f s x) : P.SmoothFiberMapWithin Q n (fun y v => -f y v) s x := by
+@[jet] theorem SmoothFiberMapWithin.neg (hf : P.SmoothFiberMapWithin Q n f s x)
+  : P.SmoothFiberMapWithin Q n (fun y v => -f y v) s x := by
   have hh : Q.SmoothFiberMapWithin Q n (fun _ w => -w) s x :=
     smoothFiberMapWithin_of_inFrames_const (g := fun w => -w)
       (Smooth.of_contDiff contDiff_id.neg) (fun _ _ => (map_neg ..).symm)
   exact hh.comp hf
 
-@[jet] theorem SmoothFiberMapWithin.sub (hf : P.SmoothFiberMapWithin Q n f s x) (hg : P.SmoothFiberMapWithin Q n f' s x) :
+@[jet] theorem SmoothFiberMapWithin.sub (hf : P.SmoothFiberMapWithin Q n f s x) (hg
+  : P.SmoothFiberMapWithin Q n f' s x) :
     P.SmoothFiberMapWithin Q n (fun y v => f y v - f' y v) s x := by
   simp only [sub_eq_add_neg]
   exact hf.add hg.neg
 
-@[jet] theorem SmoothFiberMapWithin.smul {a : X → E → ℝ} (ha : P.SmoothFiberMapWithin 1 n a s x) (hf : P.SmoothFiberMapWithin Q n f s x) :
+@[jet] theorem SmoothFiberMapWithin.smul {a : X → E → ℝ} (ha : P.SmoothFiberMapWithin 1 n a s x)
+  (hf : P.SmoothFiberMapWithin Q n f s x) :
     P.SmoothFiberMapWithin Q n (fun y v => a y v • f y v) s x := by
   have hh : ((1 : VectorBundle X ℝ).sum Q).SmoothFiberMapWithin Q n (fun _ p => p.1 • p.2) s x :=
     smoothFiberMapWithin_of_inFrames_const (g := fun p => p.1 • p.2)
-      (Smooth.of_contDiff (contDiff_fst.smul contDiff_snd)) (fun y v => (map_smul (Q.frame x y) v.1 v.2).symm)
+      (Smooth.of_contDiff (contDiff_fst.smul contDiff_snd)) (fun y v =>
+        (map_smul (Q.frame x y) v.1 v.2).symm)
   exact hh.comp (ha.prodMk hf)
 
-@[jet high] theorem SmoothFiberMapWithin.smul_left {a : X → ℝ} (hf : P.SmoothFiberMapWithin Q n f s x) (ha : SmoothWithin n a s x) :
+@[jet high] theorem SmoothFiberMapWithin.smul_left {a : X → ℝ} (hf
+  : P.SmoothFiberMapWithin Q n f s x) (ha : SmoothWithin n a s x) :
     P.SmoothFiberMapWithin Q n (fun y v => a y • f y v) s x := by
   have ha' : (1 : VectorBundle X ℝ).SmoothSectionWithin n a s x := ha
   exact ha'.smoothFiberMapWithin_const.smul hf
 
 theorem SmoothFiberMapWithin.clm_apply {g : X → E → F →L[ℝ] H}
     (hg : P.SmoothFiberMapWithin (Q.hom R) n g s x)
-    (hf : P.SmoothFiberMapWithin Q n f s x) : P.SmoothFiberMapWithin R n (fun y v => g y v (f y v)) s x := by
+    (hf : P.SmoothFiberMapWithin Q n f s x) : P.SmoothFiberMapWithin R n (fun y v =>
+      g y v (f y v)) s x := by
   have hh : ((Q.hom R).sum Q).SmoothFiberMapWithin R n (fun _ p => p.1 p.2) s x := by
     apply smoothFiberMapWithin_of_inFrames_const (g := fun p => p.1 p.2)
       (Smooth.of_contDiff (contDiff_fst.clm_apply contDiff_snd))
@@ -306,7 +325,8 @@ theorem SmoothSectionWithin.nl {g : X → E →L[ℝ] F} (h : (P.hom Q).SmoothSe
 theorem SmoothFiberMapWithin.fiber_smooth (h : P.SmoothFiberMapWithin Q n f s x) : Smooth n
     (f x) := by
   have hk : Smooth n (fun v => P.inFrames Q x f (x, v)) := fun v =>
-    (h.smoothWithin_insert v).comp (smoothWithin_const.prodMk smoothWithin_id) (fun _ _ => mem_insert ..)
+    (h.smoothWithin_insert v).comp (smoothWithin_const.prodMk smoothWithin_id) (fun _ _ =>
+      mem_insert ..)
   have hp : Smooth n (P.frame x x).symm := Smooth.of_contDiff (P.frame x x).symm.contDiff
   have hq : Smooth n (Q.frame x x) := Smooth.of_contDiff (Q.frame x x).contDiff
   simpa only [Function.comp_def, inFrames, ContinuousLinearEquiv.apply_symm_apply] using
@@ -368,13 +388,16 @@ variable {P' : VectorBundle X E} {Q' : VectorBundle X F}
 
 theorem SmoothBundleMapWithin.nl {g : X → (E ≃L[ℝ] E)} (h : P.SmoothBundleMapWithin P' n g s x) :
     P.SmoothFiberMapWithin P' n (fun y v => g y v) s x := by
-  suffices hV : (P.hom P').SmoothSectionWithin n (fun y => (g y).toContinuousLinearMap) s x from hV.nl
+  suffices hV : (P.hom P').SmoothSectionWithin n (fun y => (g y).toContinuousLinearMap) s x from
+    hV.nl
   unfold SmoothBundleMapWithin at h
   exact ((smoothWithin_induced_iff isEmbedding_clePair.isInducing).mp h).fst
 
-theorem SmoothBundleMapWithin.nl_symm {g : X → (E ≃L[ℝ] E)} (h : P.SmoothBundleMapWithin P' n g s x) :
+theorem SmoothBundleMapWithin.nl_symm {g : X → (E ≃L[ℝ] E)} (h : P.SmoothBundleMapWithin P' n g
+  s x) :
     P'.SmoothFiberMapWithin P n (fun y v => (g y).symm v) s x := by
-  suffices hV : (P'.hom P).SmoothSectionWithin n (fun y => (g y).symm.toContinuousLinearMap) s x from hV.nl
+  suffices hV : (P'.hom P).SmoothSectionWithin n (fun y => (g y).symm.toContinuousLinearMap) s x
+    from hV.nl
   unfold SmoothBundleMapWithin at h
   exact ((smoothWithin_induced_iff isEmbedding_clePair.isInducing).mp h).snd
 
@@ -392,7 +415,8 @@ private theorem smoothFrameWithin_to_smoothBundleMapWithin_nl {g : X → (E ≃L
 theorem smoothFiberMapWithin_frame_iff {a : X → (E ≃L[ℝ] E)} {b : X → (F ≃L[ℝ] F)}
     (ha : P.SmoothFrameWithin n a s x) (hb : Q.SmoothFrameWithin n b s x) :
     P.SmoothFiberMapWithin Q n f s x ↔
-      (1 : VectorBundle X E).SmoothFiberMapWithin 1 n (fun y v => (b y).symm (f y (a y v))) s x := by
+      (1 : VectorBundle X E).SmoothFiberMapWithin 1 n (fun y v => (b y).symm (f y (a y v))) s x
+        := by
   have ha' := smoothFrameWithin_to_smoothBundleMapWithin_nl ha
   have hb' := smoothFrameWithin_to_smoothBundleMapWithin_nl hb
   refine ⟨fun h => hb'.nl_symm.comp (h.comp ha'.nl), fun h => ?_⟩
@@ -409,13 +433,15 @@ theorem SmoothFiberMapWithin.eventually (h : P.SmoothFiberMapWithin Q n f s x)
     (eventually_eventually_nhdsWithin.mpr h).filter_mono
       (nhdsWithin_mono _ (subset_insert x s))] with y hyP hyQ hym hy
   suffices P.SmoothFiberMapWithin Q n f (insert x s) y from this.mono (subset_insert ..)
-  rw [smoothFiberMapWithin_frame_iff hyP.2 hyQ.2, SmoothFiberMapWithin, insert_eq_of_mem (show y ∈ insert x s from Or.inr hym)]
+  rw [smoothFiberMapWithin_frame_iff hyP.2 hyQ.2, SmoothFiberMapWithin,
+    insert_eq_of_mem (show y ∈ insert x s from Or.inr hym)]
   exact hy
 
 theorem SmoothFiberMapAt.eventually (h : P.SmoothFiberMapAt Q n f x) (hP : P.RegularAt n x)
     (hQ : Q.RegularAt n x) :
     ∀ᶠ y in 𝓝 x, P.SmoothFiberMapAt Q n f y := by
-  simpa only [nhdsWithin_univ, smoothFiberMapWithin_univ] using SmoothFiberMapWithin.eventually h hP hQ
+  simpa only [nhdsWithin_univ, smoothFiberMapWithin_univ] using SmoothFiberMapWithin.eventually
+    h hP hQ
 
 theorem smoothFiberMapOn_one_iff : (1 : VectorBundle X E).SmoothFiberMapOn 1 n f s ↔
     SmoothOn n (Function.uncurry f) (Prod.fst ⁻¹' s) := by
@@ -434,4 +460,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

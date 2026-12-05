@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Connection
 public import Mathlib.Analysis.Convex.Basic
 
-namespace OAI
-
 /-!
 # Parallel transport: definitions
 
@@ -22,6 +20,8 @@ element is on the left.
 Transport requires a C¹ path on the closed interval. Use products to
 express transport along piecewise C¹ paths.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -60,7 +60,8 @@ abbrev parallelTransport (P : Bundle X G) (A : Connection X G) (γ : ℝ → X) 
 /-- Standard hypotheses for parallel transport on an interval. -/
 structure AdmissiblePath (P : Bundle X G) (A : Connection X G) (γ : ℝ → X) (I : Set ℝ) : Prop where
   smooth_path : SmoothOn 1 γ I
-  exists_connection_domain : ∃ s, UniqueDiffOnLeaves s ∧ P.RegularOn 1 s ∧ P.SmoothConnectionOn 0 A s ∧ MapsTo γ I s
+  exists_connection_domain : ∃ s, UniqueDiffOnLeaves s ∧ P.RegularOn 1 s ∧
+    P.SmoothConnectionOn 0 A s ∧ MapsTo γ I s
 
 /-- Radial gauge based at `c` (in a vector space). -/
 def radial (P : Bundle E G) (A : Connection E G) (c x : E) : G :=
@@ -72,4 +73,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

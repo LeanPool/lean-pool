@@ -9,7 +9,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Gauge.RegularAction
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-namespace OAI
+/-!
+# Torus Cap: Relative Degree Identities
+-/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.TorusCap
@@ -36,13 +40,15 @@ theorem actionF_action {w : BoundarySubgroup p} (g : i.Group w) (x : i.Configura
 
 theorem representationF_lin {w : BoundarySubgroup p} (r : BoundaryTarget w) (g : i.Group w)
     (y : i.EquationSpace × r.Target) :
-    (i.constrainedRepresentation r).lin g y = (i.representation.lin g.fst y.1, r.representation.lin g.snd y.2) := rfl
+    (i.constrainedRepresentation r).lin g y = (i.representation.lin g.fst y.1,
+      r.representation.lin g.snd y.2) := rfl
 
 theorem actionF_velocity (w : BoundarySubgroup p) (x : i.Configurations) :
     (i.constrainedAction w).velocity x = i.action.velocity x ∘L (i.gi w).dLie :=
   AffineAction.pull_velocity ..
 
-theorem actionF_velocity_apply {w : BoundarySubgroup p} (x : i.Configurations) (ξ : Lie (i.Group w)) :
+theorem actionF_velocity_apply {w : BoundarySubgroup p} (x : i.Configurations) (ξ
+  : Lie (i.Group w)) :
     (i.constrainedAction w).velocity x ξ = i.action.velocity x ξ.1.1 := by
   rw [actionF_velocity, ContinuousLinearMap.comp_apply, gi, LiePullback.dLie_fstG]
 
@@ -73,7 +79,8 @@ theorem contDiff_equationWithTrace {row : p.TraceSpace → D} (hr : ContDiff ℝ
     ContDiff ℝ ∞ (i.equationWithTrace row) :=
   hi.contDiff_f.prodMk (hr.comp hi.contDiff_tr)
 
-theorem fderiv_equationWithTrace {row : p.TraceSpace → D} (hr : ContDiff ℝ ∞ row) (x : i.Configurations) :
+theorem fderiv_equationWithTrace {row : p.TraceSpace → D} (hr : ContDiff ℝ ∞ row) (x
+  : i.Configurations) :
     fderiv ℝ (i.equationWithTrace row) x = (fderiv ℝ i.equation x).prod
       ((fderiv ℝ row (i.traceMap x)) ∘L (fderiv ℝ i.traceMap x)) :=
   ((hi.contDiff_f.differentiable (by simp) x).hasFDerivAt.prodMk
@@ -83,15 +90,18 @@ theorem fderiv_equationWithTrace {row : p.TraceSpace → D} (hr : ContDiff ℝ �
 end
 
 theorem equivariant {r : BoundaryTarget w} {row : p.TraceSpace → r.Target} (hv : r.Valid row) :
-    Yamabe.Degree.Equivariant (i.constrainedAction w) (i.constrainedRepresentation r) (i.equationWithTrace row) := by
+    Yamabe.Degree.Equivariant (i.constrainedAction w) (i.constrainedRepresentation r)
+      (i.equationWithTrace row) := by
   intro g x
   rw [equationWithTrace_apply, actionF_action, hi.f_action, hi.tr_action, g.cond, hv.equiv]
   rfl
 
 theorem velocity_tr (x : i.Configurations) (ξ : Lie i.GaugeGroup) :
-    fderiv ℝ i.traceMap x (i.action.velocity x ξ) = p.action.velocity (i.traceMap x) (i.gaugeTrace.dLie ξ) := by
+    fderiv ℝ i.traceMap x (i.action.velocity x ξ) = p.action.velocity (i.traceMap x)
+      (i.gaugeTrace.dLie ξ) := by
   -- Differentiate trace covariance along the gauge orbit.
-  have h : HasFDerivAt i.traceMap (fderiv ℝ i.traceMap x) (i.action.act (Lie.exp i.GaugeGroup 0) x) := by
+  have h : HasFDerivAt i.traceMap (fderiv ℝ i.traceMap x) (i.action.act (Lie.exp i.GaugeGroup 0)
+    x) := by
     simpa using (hi.contDiff_tr.differentiable (by simp) x).hasFDerivAt
   have hl := h.comp 0 (i.action.hasFDerivAt_velocity x)
   have hr := (p.action.pull i.gaugeTrace).hasFDerivAt_velocity (i.traceMap x)
@@ -118,7 +128,8 @@ theorem prod {j : InteriorProblem q} (hj : j.IsEquivariantProblem) :
 
 private theorem actionF_split (w : BoundarySubgroup p) :
     ∃ B : i.Configurations →L[ℝ] Lie (i.Group w),
-      IsCompactOperator (B ∘L (i.constrainedAction w).velocity 0 - ContinuousLinearMap.id ℝ (Lie (i.Group w))) := by
+      IsCompactOperator (B ∘L (i.constrainedAction w).velocity 0 - ContinuousLinearMap.id ℝ (Lie
+        (i.Group w))) := by
   obtain ⟨P, hP⟩ := LiePullback.lieSub_complemented i.gaugeTrace w.traceHom
   obtain ⟨B, hB⟩ := hi.action.split
   let I := ContinuousLinearMap.inl ℝ (Lie i.GaugeGroup) (Lie w.GroupType)
@@ -130,10 +141,12 @@ private theorem actionF_split (w : BoundarySubgroup p) :
       ((isCompactOperator_of_locallyCompactSpace_dom (i.gw w).dLie).clm_comp J)
   refine ⟨P ∘L I ∘L B, ?_⟩
   have he : P ∘L Z =
-      (P ∘L I ∘L B) ∘L (i.constrainedAction w).velocity 0 - ContinuousLinearMap.id ℝ (Lie (i.Group w)) := by
+      (P ∘L I ∘L B) ∘L (i.constrainedAction w).velocity 0 - ContinuousLinearMap.id ℝ (Lie
+        (i.Group w)) := by
     apply ContinuousLinearMap.ext
     intro ξ
-    change P (I (B (i.action.velocity 0 ((i.gi w).dLie ξ)) - (i.gi w).dLie ξ) - J ((i.gw w).dLie ξ)) =
+    change P (I (B (i.action.velocity 0 ((i.gi w).dLie ξ)) - (i.gi w).dLie ξ) - J ((i.gw w).dLie
+      ξ)) =
       P (I (B ((i.constrainedAction w).velocity 0 ξ))) - ξ
     have hsum : I ξ.1.1 + J ξ.1.2 = ξ.1 := Prod.ext (add_zero _) (zero_add _)
     rw [actionF_velocity_apply, dLie_gi, dLie_gw, map_sub I, sub_sub, hsum, map_sub, hP]
@@ -160,7 +173,8 @@ theorem constrainedAction (w : BoundarySubgroup p) : (i.constrainedAction w).Reg
   split := actionF_split hi w
   has_bumps := hi.action.has_bumps
 
-theorem constrainedRepresentation (r : BoundaryTarget w) : (i.constrainedRepresentation r).CompactDerivative :=
+theorem constrainedRepresentation (r : BoundaryTarget w) : (i.constrainedRepresentation
+  r).CompactDerivative :=
   (hi.representation.pull _).prod (r.representation.compactDerivative_of_fin.pull _)
 
 end IsEquivariantProblem
@@ -169,4 +183,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

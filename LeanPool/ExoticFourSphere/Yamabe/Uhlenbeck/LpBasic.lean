@@ -7,7 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.LpDefs
 
-namespace OAI
+/-!
+# Uhlenbeck: Lp Basic
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -287,4 +291,4 @@ end Yamabe.Uhlenbeck.Estimates
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,12 +7,12 @@ module
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.UnitInterval
 
-namespace OAI
-
 /-!
 A choice of lift and winding element. Definitions do not require a proof of covering-map
 properties or even continuity. See Wind for lemmas.
 -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 
@@ -40,4 +40,4 @@ end Yamabe.Winding
 
 end
 
-end OAI
+end ExoticFourSphere

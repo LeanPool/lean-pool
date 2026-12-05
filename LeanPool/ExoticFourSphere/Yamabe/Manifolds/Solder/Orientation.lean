@@ -9,9 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.InducedOrientati
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.OrthogonalAction.OrientationAction
 import LeanPool.ExoticFourSphere.Yamabe.Fredholm.OrientationMaps
 
-namespace OAI
-
 /-! Orientation in a solder field: pointwise identities. -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -99,4 +99,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

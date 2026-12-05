@@ -7,11 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionBasic
 
-namespace OAI
-
 /-!
 # Adjoint action of unit quaternions
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -30,7 +30,7 @@ theorem re_mul_comm (q r : ℍ) : (q*r).re = (r*q).re := by simp [mul_comm]
 
 @[simp] theorem star_mul_self : star (g : ℍ) * (g : ℍ) = 1 := by simp [Quaternion.star_mul_self]
 
-@[simp] theorem re_conjugate : ((g : ℍ) * q * star (g : ℍ)).re = q.re := by
+theorem re_conjugate : ((g : ℍ) * q * star (g : ℍ)).re = q.re := by
   rw [re_mul_comm, ← mul_assoc, star_mul_self, one_mul]
 
 def adL (g : Sp1) : ImaginaryQuaternion →ₗ[ℝ] ImaginaryQuaternion where
@@ -69,7 +69,8 @@ def ad : Sp1 →* (ImaginaryQuaternion ≃ₗᵢ[ℝ] ImaginaryQuaternion) where
   map_mul' := by intros; ext v : 1; exact adL_mul _ _ _
 
 theorem quat_ad :
-    ImaginaryQuaternion.quat (ad g v) = (g : ℍ) * ImaginaryQuaternion.quat v * star (g : ℍ) := quat_adL ..
+    ImaginaryQuaternion.quat (ad g v) = (g : ℍ) * ImaginaryQuaternion.quat v * star (g : ℍ) :=
+      quat_adL ..
 
 theorem ad_apply :
     ad g v = ImaginaryQuaternion.im ((g : ℍ) * ImaginaryQuaternion.quat v * star (g : ℍ)) := rfl
@@ -118,12 +119,14 @@ theorem add_Z_ne {v : ImaginaryQuaternion} (hv : v ≠ -Z) : quat v + quat Z ≠
   fun h => hv (quat_injective (by rw [map_neg]; exact eq_neg_of_add_eq_zero_left h))
 
 theorem continuousAt_versor {v : ImaginaryQuaternion} (hv : v ≠ -Z) : ContinuousAt versor v :=
-  ((continuousAt_normalize (add_Z_ne hv)).comp (f := fun v => quat v + quat Z) (quat.continuous.continuousAt.add_const _)).mul
+  ((continuousAt_normalize (add_Z_ne hv)).comp (f := fun v => quat v
+    + quat Z) (quat.continuous.continuousAt.add_const _)).mul
     continuousAt_const
 
 theorem ad_mul : ad (g*h) v = ad g (ad h v) := adL_mul ..
 
-theorem ad_versor_Z {v : ImaginaryQuaternion} (hn : ‖v‖ = 1) (hv : v ≠ -Z) : ad (versor v) Z = v := by
+theorem ad_versor_Z {v : ImaginaryQuaternion} (hn : ‖v‖ = 1) (hv : v ≠ -Z) : ad (versor v) Z = v
+  := by
   have hm : ad i⁻¹ Z = Z := by
     rw [ad_eq_iff]
     simp
@@ -154,7 +157,8 @@ def fixed (g : Sp1) : Submodule ℝ ImaginaryQuaternion :=
 @[simp] theorem mem_fixed : v ∈ fixed g ↔ ad g v = v := sub_eq_zero
 
 theorem mem_fixed_comm : v ∈ fixed g ↔
-    quat (ImaginaryQuaternion.im (g : ℍ)) * quat v = quat v * quat (ImaginaryQuaternion.im (g : ℍ)) := by
+    quat (ImaginaryQuaternion.im (g : ℍ)) * quat v = quat v * quat (ImaginaryQuaternion.im (g
+      : ℍ)) := by
   have e : quat (ImaginaryQuaternion.im (g : ℍ)) = (g : ℍ) - ((g : ℍ).re : ℍ) := by ext <;> simp
   rw [mem_fixed, ad_eq_iff, e, mul_sub, sub_mul, Quaternion.coe_commutes, sub_left_inj]
 
@@ -197,4 +201,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

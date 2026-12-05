@@ -7,14 +7,18 @@ module
 
 public import LeanPool.ExoticFourSphere.GeometricTopology.TorusSubdivision.Refinement
 
-namespace OAI
+/-!
+# Torus Subdivision: Rescaling
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 namespace GeometricTopology.TorusSubdivision
-open Function Set Topology TopologicalSpace Metric Filter _root_.OAI.GeometricTopology.Shrinking
+open Function Set Topology TopologicalSpace Metric Filter
+  _root_.ExoticFourSphere.GeometricTopology.Shrinking
 open scoped TorusSubdivision InvarianceOfDomain.Point OnePoint
-set_option autoImplicit false
 noncomputable section
 
 variable {ι : Type} [Finite ι] {C : DisjointTori ι} {p : HeightInterval} {i j : ι}
@@ -36,7 +40,8 @@ lemma shrinkable_plugImage {U : BandSpace → CompactifiedSpace} (k : IsOpenEmbe
     Shrinkable (U '' f.plugImage) := by
   unfold plugImage; rw [← image_comp]
   have m := k.toIsEmbedding.comp f.embedding
-  refine (Collapsible.local_of m f.profile.compact ?_ f.profile.avoids_rim ?_ (f.profile.collapsible f.radius_pos f.radius_lt_one)).shrinkable
+  refine (Collapsible.local_of m f.profile.compact ?_ f.profile.avoids_rim ?_
+    (f.profile.collapsible f.radius_pos f.radius_lt_one)).shrinkable
   · exact ⟨center, f.profile.contains_centralDisk _ (by simpa [center] using f.radius_pos.le) rfl⟩
   rw [image_comp]; exact k.isOpenMap _ f.open_all
 
@@ -64,7 +69,8 @@ lemma height_image (v : ℝ ≃ₜ ℝ) (B : Set BandSpace) : Prod.snd '' (chang
   rw [image_image, image_image]; rfl
 
 /-- Transport a plug template into a specified BAND; individually. -/
-structure PlugPlacement (p : HeightInterval) {C : DisjointTori ι} {i : ι} (f : PlugTemplate C i) where
+structure PlugPlacement (p : HeightInterval) {C : DisjointTori ι} {i : ι} (f
+  : PlugTemplate C i) where
   t : HeightInterval.Subinterval p
   η : ℝ ≃ₜ ℝ
   image_interval : t.q.closedInterval = η '' f.interval.closedInterval
@@ -90,15 +96,20 @@ omit [Finite ι] in
 lemma exists_boundary_point : ∃ x ∈ v.half, x ∈
     (C.charts i).boundaryImage ×ˢ v.t.q.openInterval ∧ x ∈ frontier v.plugImage := by
   obtain ⟨x, ⟨t, v'⟩, a⟩ := f.boundary_control
-  have V : v.η x.2 ∈ v.t.q.openInterval := by rw [← HeightInterval.interior_interval, v.image_interval, ← Homeomorph.image_interior, HeightInterval.interior_interval]; exact mem_image_of_mem _ v'
-  exact ⟨changeHeight v.η x, ⟨(C.charts i).boundary_subset t, Ioo_subset_Icc_self V⟩, ⟨t, V⟩, maps_frontier a (changeHeight _).isEmbedding⟩
+  have V : v.η x.2 ∈ v.t.q.openInterval := by rw [← HeightInterval.interior_interval,
+    v.image_interval, ← Homeomorph.image_interior, HeightInterval.interior_interval]; exact
+    mem_image_of_mem _ v'
+  exact ⟨changeHeight v.η x, ⟨(C.charts i).boundary_subset t, Ioo_subset_Icc_self V⟩, ⟨t, V⟩,
+    maps_frontier a (changeHeight _).isEmbedding⟩
 
 omit [Finite ι] in
-lemma finite_exceptional_heights (j : ι) : (Prod.snd '' (((C.charts j).solidImage ×ˢ (univ : Set ℝ)) ∩
+lemma finite_exceptional_heights (j : ι) : (Prod.snd '' (((C.charts j).solidImage ×ˢ (univ
+  : Set ℝ)) ∩
     (v.plugImage \ v.half))).Finite := by
   convert! ((f.height_control j).image v.η) using 1; unfold half plugImage
   rw [v.image_interval, transport_img, ← image_sdiff (changeHeight _).injective,
-    ← height_image, image_inter (changeHeight _).injective, ← transport_img, image_univ, v.η.surjective.range_eq]
+    ← height_image, image_inter (changeHeight _).injective, ← transport_img, image_univ,
+      v.η.surjective.range_eq]
 
 -- Lean area helpers
 omit [Finite ι] in
@@ -112,4 +123,4 @@ end GeometricTopology.TorusSubdivision
 
 end
 
-end OAI
+end ExoticFourSphere

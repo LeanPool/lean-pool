@@ -10,9 +10,9 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
 
-namespace OAI
-
 /-! # Klein hexagon calculations -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Surgery.Klein
@@ -332,8 +332,10 @@ public lemma fromCuff_mem_D (i : I) (w : B) : fromCuff i w ∈ D := by
   exact ((hf_upper w).fromLorentz_ok i).1
 
 lemma S_fromCuff (i : I) (w : B) : S i (fromCuff i w) = sf w := ((hf_upper w).fromLorentz_ok i).2.1
-lemma H_fromCuff (i : I) (w : B) : H i (fromCuff i w) = hf w := ((hf_upper w).fromLorentz_ok i).2.2.1
-lemma Y_fromCuff (i : I) (w : B) : Y i (fromCuff i w) = yf w := ((hf_upper w).fromLorentz_ok i).2.2.2
+lemma H_fromCuff (i : I) (w : B) : H i (fromCuff i w) = hf w := ((hf_upper w).fromLorentz_ok
+  i).2.2.1
+lemma Y_fromCuff (i : I) (w : B) : Y i (fromCuff i w) = yf w := ((hf_upper w).fromLorentz_ok
+  i).2.2.2
 
 public lemma toCuff_fromCuff (i : I) (w : B) : toCuff i (fromCuff i w) = w := by
   rw [toCuff, S_fromCuff, Y_fromCuff]
@@ -384,13 +386,15 @@ public lemma toSeam_sym (σ : Perm I) (i : I) (x : B) : toSeam (σ i) (sym σ x)
 
 public lemma sym_fromCuff (σ : Perm I) (i : I) (w : B) : sym σ (fromCuff i w) = fromCuff (σ i)
     (w.1, sg σ * w.2) := by
-  rw [← fromCuff_toCuff (σ i) ((sym_mem_D σ _).mpr (fromCuff_mem_D i w)), toCuff_sym,toCuff_fromCuff]
+  rw [← fromCuff_toCuff (σ i) ((sym_mem_D σ _).mpr (fromCuff_mem_D i w)),
+    toCuff_sym,toCuff_fromCuff]
 
 public lemma sym_fromSeam (σ : Perm I) (i : I) (w : B) : sym σ (fromSeam i w) = fromSeam (σ i)
     (w.1, sg σ * w.2) := by
   rw [fromSeam,sym_neg,sym_fromCuff,fromSeam]
 
-public lemma sym_reflect (σ : Perm I) (i : I) (x : B) : sym σ (reflect i x) = reflect (σ i) (sym σ x) := by
+public lemma sym_reflect (σ : Perm I) (i : I) (x : B) : sym σ (reflect i x)
+  = reflect (σ i) (sym σ x) := by
   rw [reflect,reflect,sym_fromSeam, toSeam_sym]
 
 /-! ## Smoothness -/
@@ -428,7 +432,8 @@ lemma smooth_rad : ContDiff ℝ ∞ rad :=
 lemma smooth_hf : ContDiff ℝ ∞ hf := smooth_rad.mul (by fun_prop)
 lemma smooth_yf : ContDiff ℝ ∞ yf := smooth_rad.neg.mul (by fun_prop)
 
-lemma smooth_fromEdgeCoords (i : I) {a b : (ℝ × ℝ) → ℝ} (ha : ContDiff ℝ ∞ a) (hb : ContDiff ℝ ∞ b) :
+lemma smooth_fromEdgeCoords (i : I) {a b : (ℝ × ℝ) → ℝ} (ha : ContDiff ℝ ∞ a) (hb
+  : ContDiff ℝ ∞ b) :
     ContDiff ℝ ∞ (fun x => fromEdgeCoords i (a x) (b x)) := by
   unfold fromEdgeCoords
   fin_cases i <;> simp +decide only [↓reduceIte] <;> fun_prop
@@ -484,20 +489,24 @@ lemma S_prev (i : I) (x : B) :
   field_simp
   linear_combination T x * q_sum i x
 
-public lemma toSeam_fromCuff_next (i : I) (w : B) : (toSeam (i+1) (fromCuff i w)).1 = bd w.1 w.2 := by
+public lemma toSeam_fromCuff_next (i : I) (w : B) : (toSeam (i+1) (fromCuff i w)).1 = bd w.1 w.2
+  := by
   simp only [toSeam,toCuff]
   rw [S_next,H_fromCuff,Y_fromCuff,bd_form,rad_mul,hf,yf]
   ring
 
-public lemma toSeam_fromCuff_prev (i : I) (w : B) : (toSeam (i-1) (fromCuff i w)).1 = bd w.1 (-w.2) := by
+public lemma toSeam_fromCuff_prev (i : I) (w : B) : (toSeam (i-1) (fromCuff i w)).1
+  = bd w.1 (-w.2) := by
   simp only [toSeam,toCuff]
   rw [S_prev,H_fromCuff,Y_fromCuff,bd_form,rad_mul,hf,yf,mul_neg C,cosh_neg,sinh_neg]
   ring
 
-public lemma toCuff_fromSeam_next (i : I) (w : B) : (toCuff (i+1) (fromSeam i w)).1 = bd w.1 w.2 := by
+public lemma toCuff_fromSeam_next (i : I) (w : B) : (toCuff (i+1) (fromSeam i w)).1 = bd w.1 w.2
+  := by
   exact toSeam_fromCuff_next i w
 
-public lemma toCuff_fromSeam_prev (i : I) (w : B) : (toCuff (i-1) (fromSeam i w)).1 = bd w.1 (-w.2) := by
+public lemma toCuff_fromSeam_prev (i : I) (w : B) : (toCuff (i-1) (fromSeam i w)).1
+  = bd w.1 (-w.2) := by
   exact toSeam_fromCuff_prev i w
 
 public lemma bd_neg (p t : ℝ) : bd (-p) t = bd p t := by
@@ -520,7 +529,8 @@ public lemma bd_eq_zero (p t : ℝ) : bd p t = 0 ↔ t = 1/4 := by
 public lemma reflect_mem_D (i : I) (x : B) : reflect i x ∈ D := by
   exact fromSeam_mem_D _ _
 
-public lemma reflect_fromSeam (i : I) (w : B) : reflect i (fromSeam i w) = fromSeam i (-w.1,w.2) := by
+public lemma reflect_fromSeam (i : I) (w : B) : reflect i (fromSeam i w) = fromSeam i (-w.1,w.2)
+  := by
   rw [reflect,toSeam_fromSeam]
 
 public lemma reflect_reflect (i : I) {x : B} (h : x ∈ D) : reflect i (reflect i x) = x := by
@@ -534,13 +544,14 @@ lemma bd_injective (p : ℝ) : Function.Injective (bd p) := by
   have h2 := mul_left_cancel₀ C_pos.ne' h1
   linarith
 
-public lemma bd_eq_iff (p t q : ℝ) : bd p t = q ↔ t = 1/4 - Real.arsinh (q / Real.sqrt (p^2 + C^2)) / C := by
+public lemma bd_eq_iff (p t q : ℝ) : bd p t = q ↔ t = 1/4 - Real.arsinh (q / Real.sqrt (p^2
+  + C^2)) / C := by
   have b := (bd_fac_pos p).ne'
   have inv : bd p (1/4 - arsinh (q / √(p^2 + C^2)) / C) = q := by
     rw [bd, sub_sub_cancel, mul_div_cancel₀ _ C_pos.ne', sinh_arsinh, mul_div_cancel₀ _ b]
   exact ⟨fun h => bd_injective p (h.trans inv.symm), fun e => e.symm ▸ inv⟩
 
-lemma reflect_by_momenta (j i : I) (neigh : i = j+1 ∨ i = j-1)
+lemma reflect_by_momenta (j i : I) (neigh : i = j + 1 ∨ i = j - 1)
     {x y : B} (hx : x ∈ D) (hy : y ∈ D)
     (p : -(toSeam j x).1 = (toSeam j y).1)
     (q : (toCuff i x).1 = (toCuff i y).1) :
@@ -588,7 +599,7 @@ public lemma toCuff_zero (i : I) {x : B} (h : x ∈ D) : (toCuff i x).1 = 0 ↔ 
 public lemma toSeam_zero (i : I) {x : B} (h : x ∈ D) : (toSeam i x).1 = 0 ↔ q i x = -1 := by
   rw [toSeam,toCuff_zero i ((neg_mem_D _).mpr h),q_neg,neg_eq_iff_eq_neg]
 
-lemma q_big (i : I) {x : B} (hd : x ∈ D) (p : (toCuff i x).1 ≤ 1/4) : 3/4 < q i x := by
+lemma q_big (i : I) {x : B} (hd : x ∈ D) (p : (toCuff i x).1 ≤ 1 / 4) : 3/4 < q i x := by
   simp only [toCuff,S, ← mul_assoc] at p
   have : 1 < C * T x := lt_of_lt_of_le C_gt (le_mul_of_one_le_right C_pos.le (T_ge hd))
   by_contra! h
@@ -599,7 +610,7 @@ lemma q_lower (i : I) {x : B} (hd : x ∈ D) : -3/2 < q i x := by
   rw [dot_coord i] at hd
   nlinarith
 
-public lemma toCuff_apart' {i : I} {x : B} (hd : x ∈ D) (h : (toCuff i x).1 < 1/4) : 1/4 <
+public lemma toCuff_apart' {i : I} {x : B} (hd : x ∈ D) (h : (toCuff i x).1 < 1 / 4) : 1/4 <
     (toSeam i x).1 ∧ ∀ j ≠ i, 1/4 < (toCuff j x).1 := by
   have big := q_big i hd h.le
   constructor
@@ -613,7 +624,7 @@ public lemma toCuff_apart' {i : I} {x : B} (hd : x ∈ D) (h : (toCuff i x).1 < 
     rcases (tri i j).resolve_left hj with rfl|rfl <;>
       linarith [q_sum i x,q_lower (i+1) hd,q_lower (i-1) hd]
 
-public lemma toSeam_apart' {i : I} {x : B} (hd : x ∈ D) (h : (toSeam i x).1 < 1/4) : 1/4 <
+public lemma toSeam_apart' {i : I} {x : B} (hd : x ∈ D) (h : (toSeam i x).1 < 1 / 4) : 1/4 <
     (toCuff i x).1 ∧ ∀ j ≠ i, 1/4 < (toSeam j x).1 := by
   simpa only [toSeam,neg_neg] using
     toCuff_apart' (i := i) ((neg_mem_D _).mpr hd) h
@@ -652,7 +663,7 @@ public lemma isCompact_hex : IsCompact hex := by
     ⟨abs_le.mp (h 0), abs_le.mp (h 1)⟩
 
 lemma hex_bound_aux (a b : ℝ) (ha : |a| ≤ 1) (hb : |b| ≤ 1)
-    (hab : |-a-b| ≤ 1) : a^2 + a*b + b^2 ≤ 1 := by
+    (hab : |-a - b| ≤ 1) : a^2 + a*b + b^2 ≤ 1 := by
   rw [abs_le] at ha hb hab
   rcases le_total 0 (a*b) with hp|hp
   · nlinarith
@@ -749,7 +760,8 @@ public lemma fromSeam_mem_half (i : I) {w : B} (h : w.1 < width) :
 
 public lemma fromCuff_mem_hex (i : I) {w : B} (h : w.1 < width) :
     fromCuff i w ∈ hex ↔ 0 ≤ w.1 ∧ |w.2| ≤ 1/4 := by
-  simp only [hex,Set.mem_ofPred_eq,abs_le,forall_and,(fromCuff_bounds i h).1,(fromCuff_bounds i h).2]
+  simp only [hex,Set.mem_ofPred_eq,abs_le,forall_and,(fromCuff_bounds i h).1,(fromCuff_bounds i
+    h).2]
   exact and_comm
 
 public lemma fromSeam_mem_hex (i : I) {w : B} (h : w.1 < width) :
@@ -857,7 +869,8 @@ lemma compare_der_aux (i : I) {w : ℝ → B} {u : B} (h : HasDerivAt w u 0) :
     let x := fromCuff i (w 0)
     let v := fderiv ℝ (fromCuff i) (w 0) u
     dS i x v = sf u ∧ dY i x v = dy (w 0) u ∧ dH i x v = dh (w 0) u := by
-  have dx := (((contDiff_fromCuff i).differentiable (by simp) (w 0)).hasFDerivAt).comp_hasDerivAt 0 h
+  have dx := (((contDiff_fromCuff i).differentiable (by simp) (w
+    0)).hasFDerivAt).comp_hasDerivAt 0 h
   obtain ⟨a,b,c⟩ := disk_der dx (fromCuff_mem_D _ _) i
   simp only [Function.comp_apply, S_fromCuff,Y_fromCuff,H_fromCuff] at a b c
   obtain ⟨d,e,f⟩ := fermi_der h
@@ -970,4 +983,4 @@ end Yamabe.Surgery.Klein
 
 end
 
-end OAI
+end ExoticFourSphere

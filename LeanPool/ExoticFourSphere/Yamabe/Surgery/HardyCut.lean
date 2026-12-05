@@ -13,11 +13,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SpaceLocalDiffeomorphis
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.PitchScale
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.MetricDensity
 
-namespace OAI
-
 /-!
 # Hardy transfer hypotheses after arc-surgery
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 namespace Yamabe.Surgery
@@ -46,7 +46,8 @@ structure HardyCutoff (ι : blockManifold ≃ X) (wall : Set X) (d : ℝ) (g : R
   slit {x : BlockPoint} : x ∈ BlockPoint.core → cutMap ι x ∈ wall →
     let z := if x.block then x.coordinates.swap else x.coordinates
     z.2.depth 0 = d ∧ z.1 ∉ Pants.band 0
-  la {x : BlockPoint} : x ∈ BlockPoint.core → cutMap ι x ∉ wall → LocalDiffeomorphismAt ⊤ (cutMap ι) x
+  la {x : BlockPoint} : x ∈ BlockPoint.core → cutMap ι x ∉ wall →
+    LocalDiffeomorphismAt ⊤ (cutMap ι) x
   area {x : BlockPoint} : x ∈ BlockPoint.core → cutMap ι x ∉ wall →
     BlockPoint.area x ∈ Alternating.pull (diff (cutMap ι) x) '' axis (cutMap ι x)
   hardy {x : BlockPoint} : x ∈ BlockPoint.core → cutMap ι x ∉ wall →
@@ -67,4 +68,4 @@ end Yamabe.Surgery
 
 end
 
-end OAI
+end ExoticFourSphere

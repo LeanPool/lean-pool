@@ -8,14 +8,14 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.DensityChangeOfVariables
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
-namespace OAI
-
 /-! Elementary calculus of change-of-variable `ChangeOfVariables`.
 
 * Pass to measurable subsets/image subsets.
 * Convert to equality of measures.
 * Integrals on images, no regularity on integrand required.
 * Composition. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -156,7 +156,8 @@ lemma integrableOn_image (g : Y → V) :
       rw [ENNReal.toReal_ofReal (h.nonneg x hx)]; rfl) h.measurableSet
 
 omit h in
-lemma comp (hg : ChangeOfVariables ν κ g u v) (hf : ChangeOfVariables μ ν f s w) (hm : MapsTo f s u) :
+lemma comp (hg : ChangeOfVariables ν κ g u v) (hf : ChangeOfVariables μ ν f s w) (hm
+  : MapsTo f s u) :
     ChangeOfVariables μ κ (g ∘ f) s (fun x => w x * v (f x)) := by
   have ef : MeasurableEmbedding (hm.restrict f s u) :=
     embedding_cancel hg.subtype hf.embedding
@@ -297,4 +298,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

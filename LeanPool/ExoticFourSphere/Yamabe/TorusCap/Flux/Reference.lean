@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Flux.BoundaryIntegrals
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryFieldSliceCalculus
 
-namespace OAI
-
 /-! Vanishing on axial reference traces. -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -28,7 +28,8 @@ theorem chargeD_referenceTrace (t : TorusAngles) (i : Node) (y : Tor3) :
     chargeD (referenceTrace t) i y = 0 := by
   simp [chargeD, boundaryHessian_zero_referenceTrace]
 
-@[simp] theorem charge_referenceTrace (t : TorusAngles) (i : Node) : charge (referenceTrace t) i = 0 := by
+@[simp] theorem charge_referenceTrace (t : TorusAngles) (i : Node) : charge (referenceTrace t) i
+  = 0 := by
   simp [charge, chargeD_referenceTrace]
 
 @[simp] theorem spin_referenceTrace (t : TorusAngles) : spin (referenceTrace t) = 0 := by
@@ -46,4 +47,4 @@ end Yamabe.TorusCap.Flux
 
 end
 
-end OAI
+end ExoticFourSphere

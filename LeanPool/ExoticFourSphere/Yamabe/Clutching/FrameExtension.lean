@@ -10,8 +10,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 
-namespace OAI
-
 /-!
 # Extending a frame from half a tube
 
@@ -23,6 +21,8 @@ functions followed by exp. The result extends the given map near time zero,
 so glue with the given map on the positive half tube.
 -/
 
+namespace ExoticFourSphere
+
 public section
 
 noncomputable section
@@ -33,7 +33,6 @@ namespace Yamabe.Clutching.MarkedFillings.SeamGluing
 
 open Yamabe.Manifolds
 
-set_option autoImplicit false
 
 variable {A B X Y G : Type*} [TopologicalSpace Y] [Space Y] [CompactSpace Y]
   [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
@@ -53,7 +52,7 @@ private theorem clip {r : ℝ} (hr : 0 < r) :
       simp [hb, hr.le]
 
 private theorem clip_tube
-    (s : Set (ℝ × Y)) (hs : ∀ y, s ∈ 𝓝[g.rightTube.domain] (0,y)) :
+    (s : Set (ℝ × Y)) (hs : ∀ y, s ∈ 𝓝[g.rightTube.domain] (0, y)) :
     ∃ p : ℝ × Y → ℝ × Y, Smooth ⊤ p ∧ (∀ y, p =ᶠ[𝓝 (0,y)] id) ∧
       MapsTo p (Ici 0 ×ˢ univ) (g.rightTube.domain ∩ s) := by
   obtain ⟨r, hr, hrw, h⟩ := g.rightTube.strip_of_nhds hs
@@ -73,7 +72,7 @@ variable (seeley : ∀ F : ℝ × Y → Lie G, SmoothOn ⊤ F (Ici 0 ×ˢ univ) 
   ∃ F', Smooth ⊤ F' ∧ EqOn F' F (Ici 0 ×ˢ univ))
 include seeley
 
-private theorem extend_seam (hf : SmoothOn ⊤ f g.rightTube.domain) (hf0 : ∀ y, f (0,y) = 1) :
+private theorem extend_seam (hf : SmoothOn ⊤ f g.rightTube.domain) (hf0 : ∀ y, f (0, y) = 1) :
     ∃ k : ℝ × Y → G, Smooth ⊤ k ∧ ∀ y, k =ᶠ[𝓝[g.rightTube.domain] (0,y)] f := by
   let s : Set (ℝ × Y) :=
     {z | SmoothAt ⊤ (Lie.log G) (f z) ∧ Lie.exp G (Lie.log G (f z)) = f z}
@@ -95,7 +94,7 @@ private theorem extend_seam (hf : SmoothOn ⊤ f g.rightTube.domain) (hf0 : ∀ 
       exact (hm hz').2.2
     _ = f z := congrArg f he
 
-private theorem extend_norm (hf : SmoothOn ⊤ f g.rightTube.domain) (hf0 : ∀ y, f (0,y) = 1) :
+private theorem extend_norm (hf : SmoothOn ⊤ f g.rightTube.domain) (hf0 : ∀ y, f (0, y) = 1) :
     ∃ k, SmoothOn ⊤ k g.tube.domain ∧ EqOn k f g.rightTube.domain := by
   classical
   obtain ⟨k, hk, he⟩ := extend_seam seeley hf hf0
@@ -123,7 +122,8 @@ private theorem extend_group (hf : SmoothOn ⊤ f g.rightTube.domain) :
     ∃ k, SmoothOn ⊤ k g.tube.domain ∧ EqOn k f g.rightTube.domain := by
   let b (z : ℝ × Y) := f (0,z.2)
   have hb : Smooth ⊤ b :=
-    smoothOn_univ.mp (hf.comp (smoothOn_const.prodMk smoothOn_id.snd) (fun _ _ => g.rightTube.centralSlice_domain _))
+    smoothOn_univ.mp (hf.comp (smoothOn_const.prodMk smoothOn_id.snd) (fun _ _ =>
+      g.rightTube.centralSlice_domain _))
   obtain ⟨k,hk,he⟩ := extend_norm seeley (hf.gmul hb.ginv.smoothOn)
     (fun y => mul_inv_cancel (f (0,y)))
   refine ⟨_, hk.gmul hb.smoothOn, fun z hz => ?_⟩
@@ -133,7 +133,8 @@ theorem extend_frame (P : Bundle (ℝ × Y) G) (hf : P.SmoothFrameOn ⊤ f g.rig
     (href : ∃ b, P.SmoothFrameOn ⊤ b g.tube.domain) :
     ∃ k, P.SmoothFrameOn ⊤ k g.tube.domain ∧ EqOn k f g.rightTube.domain := by
   obtain ⟨b,hb⟩ := href
-  have hb' : P.SmoothFrameOn ⊤ b g.rightTube.domain := hb.mono (fun z hz => (g.rightTube_dom.mp hz).1)
+  have hb' : P.SmoothFrameOn ⊤ b g.rightTube.domain := hb.mono (fun z hz =>
+    (g.rightTube_dom.mp hz).1)
   obtain ⟨k,hk,he⟩ := extend_group seeley (hb'.inv_mul hf)
   exact ⟨_, hb.mul hk, fun z hz => by simpa using (congrArg (b z * ·) (he hz))⟩
 
@@ -142,7 +143,8 @@ theorem extend_by_homotopy (T : Bundle (ℝ × Y) G) (hf : T.SmoothFrameOn ⊤ f
     (pull : ∀ H : ℝ × (ℝ × Y) → ℝ × Y,
       SmoothOn ⊤ H (Icc 0 1 ×ˢ g.tube.domain) →
       MapsTo H (Icc 0 1 ×ˢ g.tube.domain) g.tube.domain →
-      ∃ k, (T.pull fun z => H (0,z)).SmoothBundleMapOn (T.pull fun z => H (1,z)) ⊤ k g.tube.domain) :
+      ∃ k, (T.pull fun z => H (0,z)).SmoothBundleMapOn (T.pull fun z =>
+        H (1,z)) ⊤ k g.tube.domain) :
     ∃ k, T.SmoothFrameOn ⊤ k g.tube.domain ∧ EqOn k f g.rightTube.domain := by
   apply extend_frame seeley T hf
   let H (p : ℝ × (ℝ × Y)) := (p.1 * p.2.1, p.2.2)
@@ -168,4 +170,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

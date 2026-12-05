@@ -42,14 +42,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ParameterDomains
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.HalfSpace
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Marking.ReferenceSmooth
 
-namespace OAI
-
 /-!
 Proof of the closed-cut count comparison.
 The main argument is in namespace `MarkedSolution` (the data at one sector fit).
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -59,7 +57,7 @@ open Manifolds Monopole Cigar DegreeGluing Filter
 open scoped Topology
 
 section
-open Gauge Fredholm _root_.OAI.Yamabe.TorusCap.Boundary
+open Gauge Fredholm _root_.ExoticFourSphere.Yamabe.TorusCap.Boundary
 open scoped Yamabe.NormedInstances
 
 -- Shortcut to keep instance search small.
@@ -77,7 +75,8 @@ ensures the marking and (for sliced points) slice smallness.
 
 structure HolonomyBounds (p : Slope) (t : TorusAngles) (ε : ℝ) : Prop where
   mark {y : dX} : dist y (capField t) < ε → Label.MarkedConfiguration p t (configuration y)
-  small {u : TangentialTrace} : dist u (referenceTrace t) < ε → TangentialTrace.longitudinalProjection t (u - referenceTrace t) = 0 → smallTrace t u
+  small {u : TangentialTrace} : dist u (referenceTrace t) < ε →
+    TangentialTrace.longitudinalProjection t (u - referenceTrace t) = 0 → smallTrace t u
 
 theorem eventually_holonomyBounds :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ (p : Slope), ∀ t ∈ p.labels, HolonomyBounds p t ε := by
@@ -86,13 +85,15 @@ theorem eventually_holonomyBounds :
   have hm : {y : dX | Label.MarkedConfiguration p t (configuration y)} ∈ 𝓝 (capField t) := by
     let i := Param.mk (capField t)
     have sm : SmoothAt ⊤ (Param.val : Param dX → dX) i := smooth_param_val _
-    refine Label.mark_open (p := p) (t := t) (i := i) (n := 0) (c := fun j => configuration j.val) ?_ ?_
+    refine Label.mark_open (p := p) (t := t) (i := i) (n := 0) (c := fun j =>
+      configuration j.val) ?_ ?_
     · intro x
       exact (sa_iff_xMix.mp sm x).configFamilyAt 0 le_top (by unfold gaugeOrder; omega)
     · change Label.MarkedConfiguration p t (configuration (capField t))
       rw [cfg_capField]
       exact Label.mark_reference p t
-  have hu : {u | TangentialTrace.longitudinalProjection t (u - referenceTrace t) = 0 → smallTrace t u} ∈ 𝓝 (referenceTrace t) :=
+  have hu : {u | TangentialTrace.longitudinalProjection t (u - referenceTrace t) = 0 →
+    smallTrace t u} ∈ 𝓝 (referenceTrace t) :=
     (smallTrace_referenceTrace t).eventually
   filter_upwards [eventually_ball_subset hm, eventually_ball_subset hu]
     with ε hm' hu'
@@ -107,21 +108,25 @@ open scoped LieCharts in
 /-- Nullity criterion for the disk bundle gauge component. -/
 theorem component_dG (g : dG) :
     g ∈ connectedComponent 1 ↔ HomotopicToOne g.val := by
-  refine comb_component_iff SobolevGaugeGroup.val SobolevGaugeGroup.val_injective (SobolevGaugeGroup.continuous_eval_one _)
+  refine comb_component_iff SobolevGaugeGroup.val SobolevGaugeGroup.val_injective
+    (SobolevGaugeGroup.continuous_eval_one _)
     (fun _ => rfl) (fun u => u.rot) ?_ ?_ g
   · simpa only [Bundle.smoothBundleMap_one_left, Bundle.smoothFrame_one] using
       SobolevGaugeGroup.dense_smooth (1 : Bundle DiskBundle SpinGaugeGroup) (gaugeOrder+2)
   · intro F hF hrot
-    obtain ⟨w, hw, sm⟩ := SobolevGaugeGroup.exists_smooth_family (1 : Bundle DiskBundle SpinGaugeGroup) (gaugeOrder+2)
+    obtain ⟨w, hw, sm⟩ := SobolevGaugeGroup.exists_smooth_family (1
+      : Bundle DiskBundle SpinGaugeGroup) (gaugeOrder+2)
       (u := fun t x => F (t,x)) (fun t x => hrot (t,x))
       (Bundle.smoothBundleMap_one_left.mpr (Bundle.smoothFrame_one.mpr hF))
     exact ⟨w, sm.continuous, hw⟩
 
 /-- Trace component criterion. -/
 theorem trace_dG {p : Slope} {t : TorusAngles}
-    (ht : (DiskBundle.tube p).Regular) (hb : (DiskBundle.framedSpinBundle p t).Compatible (DiskBundle.tube p))
+    (ht : (DiskBundle.tube p).Regular) (hb : (DiskBundle.framedSpinBundle p t).Compatible
+      (DiskBundle.tube p))
     (g : dG) :
-    gaugeTrace (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) (gaugeOrder+2) g ∈ connectedComponent 1 ↔
+    gaugeTrace (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) (gaugeOrder+2) g ∈
+      connectedComponent 1 ↔
       HomotopicToOne g.val := by
   rw [GaugeTrace.mem_component_iff, ← cNull_mid_iff p g.val (continuous_dG g)]
   simp only [comb_gaugeTrace ht hb g]
@@ -131,7 +136,8 @@ theorem trace_dG {p : Slope} {t : TorusAngles}
 
 /-- Invariance under null gauges (in particular Dirichlet gauges). -/
 theorem mark_act (p : Slope) (t : TorusAngles) (g : dG) (hn : HomotopicToOne g.val) (y : dX) :
-    Label.MarkedConfiguration p t (configuration (dAct.act g y)) ↔ Label.MarkedConfiguration p t (configuration y) := by
+    Label.MarkedConfiguration p t (configuration (dAct.act g y)) ↔ Label.MarkedConfiguration p t
+      (configuration y) := by
   rw [dAct, config_configurationAction_act]
   refine Label.mark_act_null ?_ ⟨?_, g.rot⟩ hn
   · exact (sobolevConfig_config y).xSm_of_le 0 (by unfold gaugeOrder; omega)
@@ -248,7 +254,8 @@ theorem gluing_compatible : Collar.GluingCompatible d.gl d.pb d.q :=
 
 theorem q_good : d.q.RegularBackground d.B.rotationBundle := d.gluing_compatible.validEquation
 theorem cut_good : IsOpenGaugeCondition d.B d.S :=
-  isOpenGaugeCondition_gaugeSubgroup d.gluing_compatible.glue.smooth_right d.mark.regular_bundle d.mark.isMark
+  isOpenGaugeCondition_gaugeSubgroup d.gluing_compatible.glue.smooth_right d.mark.regular_bundle
+    d.mark.isMark
 
 theorem closed_good : d.closed.IsEquivariantProblem :=
   good_cut (collarProblem_good d.gluing_compatible.whole) d.sub
@@ -258,13 +265,16 @@ theorem raw : d.s.markedCount d.p d.t d.B d.v =
   Fredholm.count?_eq_raw (W := d.W) d.q_good d.cut_good
 
 theorem isolatedSolutionLocus : Degree.IsolatedLocus d.closed.action d.closed.equation d.U :=
-  Fredholm.IsolatedLocus.sobolev_isolatedLocus d.q_good d.cut_good (d.see.isolated_marked_solutions d.label d.mark)
+  Fredholm.IsolatedLocus.sobolev_isolatedLocus d.q_good d.cut_good
+    (d.see.isolated_marked_solutions d.label d.mark)
 
 /-! ### Torus cap restriction and gauges -/
 
-abbrev r : Restriction (1 : Bundle DiskBundle SpinGaugeGroup) d.B := Collar.rightRestriction d.gl d.pb
+abbrev r : Restriction (1 : Bundle DiskBundle SpinGaugeGroup) d.B :=
+  Collar.rightRestriction d.gl d.pb
 
-theorem r_ok : d.r.Regular := Collar.ok_rightRestriction d.gluing_compatible.glue d.gluing_compatible.bundle
+theorem r_ok : d.r.Regular := Collar.ok_rightRestriction d.gluing_compatible.glue
+  d.gluing_compatible.bundle
 
 abbrev rightGauge : SobolevGaugeGroup d.B (gaugeOrder+2) →G dG := d.r.pullbackGauge (gaugeOrder+2)
 
@@ -287,7 +297,8 @@ theorem compress (g : d.closed.GaugeGroup) :
   -- Keep the derivative statement syntactically aligned with Collar
   -- (expensive defeq otherwise).
   have h := lift_component ((Collar.rightRestriction d.gl d.pb).pullbackGauge (gaugeOrder+2))
-    (Collar.dLie_surjective_right (m := gaugeOrder+2) d.gluing_compatible.glue d.gluing_compatible.bundle)
+    (Collar.dLie_surjective_right (m := gaugeOrder+2) d.gluing_compatible.glue
+      d.gluing_compatible.bundle)
     d.sub g ((component_dG _).mpr hc)
   exact h
 
@@ -300,7 +311,8 @@ theorem trace_sub (g : SobolevGaugeGroup d.B (gaugeOrder+2)) :
   have hb := d.gluing_compatible.right.bundle
   have hr : d.gl.rightTube = DiskBundle.tube d.p := d.see.right_collar d.p
   rw [hr] at h ht hb
-  change gaugeTrace (DiskBundle.tube d.p) (DiskBundle.framedSpinBundle d.p d.t) (gaugeOrder+2) (d.rightGauge g) =
+  change gaugeTrace (DiskBundle.tube d.p) (DiskBundle.framedSpinBundle d.p d.t) (gaugeOrder+2)
+    (d.rightGauge g) =
     d.whole.gaugeTrace g at h
   rw [← h]
   exact trace_dG ht hb _
@@ -326,7 +338,8 @@ guards by a gauge in the identity component — in particular, also allowed.
 -/
 
 theorem into (x : d.closed.Configurations) (hx : x ∈ d.U) :
-    ∃ g, TangentialTrace.longitudinalProjection d.t (d.closed.traceMap (d.closed.action.act g x) - referenceTrace d.t) = 0 ∧
+    ∃ g, TangentialTrace.longitudinalProjection d.t (d.closed.traceMap (d.closed.action.act g x)
+      - referenceTrace d.t) = 0 ∧
       d.spl (d.closed.action.act g x) ∈ d.V := by
   obtain ⟨z, hz, hw, g, hx⟩ := hx
   let y := toConfigurationSpace d.B (gaugeOrder+1) z
@@ -404,8 +417,10 @@ theorem count :
       OrientationReflection d.t d.outer d.cap 1 := by
   rw [d.raw]
   have tx := d.works.transmission d.p d.t d.label
-  exact DegreeComparison.joint d.t (Slope.res_labels d.label) d.closed d.outer d.cap d.spl d.gauge d.U d.V
-    d.closed_good tx.good tx.regular.good d.matching ⟨_, Fredholm.restricted_monopoleMap_index d.q_good d.S⟩
+  exact DegreeComparison.joint d.t (Slope.res_labels d.label) d.closed d.outer d.cap d.spl
+    d.gauge d.U d.V
+    d.closed_good tx.good tx.regular.good d.matching ⟨_, Fredholm.restricted_monopoleMap_index
+      d.q_good d.S⟩
     (tx.fredholm 1) d.isolatedSolutionLocus (tx.isolatedSolutionLocus ⟨zero_le_one, le_rfl⟩)
     d.compress d.into d.back
 
@@ -417,7 +432,8 @@ degree and the transmission problem satisfies the orientation reflection test. -
 public theorem markedCount_eq_transmissionDegree :
     ∀ᶠ ρ in 𝓝[>] (0 : ℝ), ∀ᶠ ε in 𝓝[>] (0 : ℝ),
     ∀ s : CountTransfer, s.Hypotheses ρ ε →
-    ∀ (e : FramedBundle s.exterior Tor3 SpinGaugeGroup) [Fact (e.bundle.Regular ⊤)], s.Sector e → CompatibleProblems s e ρ →
+    ∀ (e : FramedBundle s.exterior Tor3 SpinGaugeGroup) [Fact (e.bundle.Regular ⊤)], s.Sector e
+      → CompatibleProblems s e ρ →
     ∀ (p : Slope), ∀ t ∈ p.labels,
     ∀ B v, s.Mark p B v → s.AdmitsMatching p t e B v →
       s.markedCount p t B v =
@@ -435,4 +451,4 @@ public theorem markedCount_eq_transmissionDegree :
 end Yamabe.TorusCap.Marking.ReferenceSolution
 
 end
-end OAI
+end ExoticFourSphere

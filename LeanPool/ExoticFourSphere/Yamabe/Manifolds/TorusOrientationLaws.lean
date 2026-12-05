@@ -9,9 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusOrientation
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusBasic
 import LeanPool.ExoticFourSphere.Yamabe.Fredholm.LinearSign
 
-namespace OAI
-
 /-! Continuity of standard torus orientations. -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -48,7 +48,8 @@ theorem pos_coe_circle : Orientation.real.PreservesOrientation circleOrientation
   exact LinearOrientation.pos_id _
 
 theorem pos_torusQuotient (n : ℕ) :
-    (Orientation.const (LinearOrientation.standard n)).PreservesOrientation (torusOrientation n) torusQuotient := by
+    (Orientation.const (LinearOrientation.standard n)).PreservesOrientation (torusOrientation n)
+      torusQuotient := by
   intro x _
   change LinearOrientation.Pos _ _ (diff _ _)
   rw [diff_torusQuotient]
@@ -58,4 +59,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

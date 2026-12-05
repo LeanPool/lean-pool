@@ -10,12 +10,11 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.LocalPathsI
 
 /-! Local meridian values along a sheet with a defining submersion. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -32,7 +31,8 @@ lemma DefiningSubmersion.exists_product_chart (a : DefiningSubmersion U μ x) (d
  rw[localDim_split, localDim_coordinatePlane _, localDim_eq_finrank, d] at w
 
  let e := ContinuousLinearEquiv.ofFinrankEq (F := coordinatePlane)
-     (show _ = finrank ℝ coordinatePlane from (add_left_cancel (a := 2) (by rw[←w]; simp[coordinatePlane])))
+     (show _ = finrank ℝ coordinatePlane from (add_left_cancel (a :=
+       2) (by rw[←w]; simp[coordinatePlane])))
  have i : LocalDiffeoAt (fun p : coordinatePlane×_ => (e p.2, p.1)) (μ x, l x) :=
     ((InverseGerms.identity (μ x)).localDiffeoAt.prodMap (LocalDiffeoAt.lin e _)).join
        (InverseGerms.localDiffeoAt (f := Prod.swap) (g := Prod.swap)
@@ -48,7 +48,8 @@ lemma DefiningSubmersion.exists_patchInverse (a : DefiningSubmersion U μ x) (d 
  obtain ⟨f, v⟩ := n.inverseGerms
  have e : q x = (k x, 0) := Prod.ext rfl a.zero
  have s : InverseGerms f q (k x, 0) := e ▸ v.flip
- have r := (v.inverseSmoothAt.continuousAt.eventually (show ∀ᶠt in 𝓝 (f (q x)), t∉U↔μ t=0 from v.leftInverse_apply.symm ▸ a.exterior_iff)).and
+ have r := (v.inverseSmoothAt.continuousAt.eventually (show ∀ᶠt in 𝓝 (f (q x)),
+   t∉U↔μ t=0 from v.leftInverse_apply.symm ▸ a.exterior_iff)).and
        v.flip.leftInverseNear
  have w:∀ᶠp in 𝓝 (k x,0),f p∉U↔p.2=0:=by
    rw [←e]
@@ -64,7 +65,8 @@ lemma DefiningSubmersion.exists_patchInverse (a : DefiningSubmersion U μ x) (d 
    ⟨fun _ t => (h (y t)).2.localDiffeoAt, fun _ t _ i e =>
      (h (y t)).2.leftInverse_apply.symm.trans ((congr_arg q e).trans (h (y i)).2.leftInverse_apply)⟩
  exact ⟨k, f, A, B, ⟨(k x, 0), ⟨mem_ball_self b, mem_ball_self b⟩, e ▸ v.leftInverse_apply⟩,
-       ⟨isOpen_ball, isOpen_ball, convex_ball .., convex_ball .., mem_ball_self b, S, fun _ i => (h (y i)).1⟩,
+       ⟨isOpen_ball, isOpen_ball, convex_ball .., convex_ball .., mem_ball_self b, S, fun _ i =>
+         (h (y i)).1⟩,
        (by rintro _ ⟨z, i, rfl⟩; change q (f z) ∈ _; rw[(h (y i)).2.leftInverse_apply]; exact i),
        fun _ i => (h (y i)).2,
        (by rintro _ ⟨_, i, rfl⟩; exact (h (y i)).2.flip)⟩
@@ -92,7 +94,8 @@ lemma LocalMeridianValue.eventually_localSquareLoop {f : coordinatePlane → X}
 lemma LocalMeridianValue.unique (a : DefiningSubmersion U μ x) (c : LocalMeridianValue μ H x g)
     (d : LocalMeridianValue μ H x l) : g = l := by
  obtain ⟨f, w, q⟩ := a.exists_local_section
- obtain ⟨_, p, t⟩ := ((c.eventually_localSquareLoop w q).and (d.eventually_localSquareLoop w q)).exists
+ obtain ⟨_, p, t⟩ := ((c.eventually_localSquareLoop w q).and (d.eventually_localSquareLoop w
+   q)).exists
  exact p.symm.trans t
 
 lemma DefiningSubmersion.localMeridianValue_local (a : DefiningSubmersion U μ x)
@@ -102,7 +105,8 @@ lemma DefiningSubmersion.localMeridianValue_local (a : DefiningSubmersion U μ x
  obtain ⟨z, u, w⟩ := ix
  let b := transverseSlice p z.1
  have t := m.toProductPatch.puncturedSlice_mapsTo u.1
- have r := concentric_loops_conjugate (h.pullback t.1 (MapsTo.mono t.2 Subset.rfl inter_subset_left))
+ have r := concentric_loops_conjugate (h.pullback t.1 (MapsTo.mono t.2 Subset.rfl
+   inter_subset_left))
       (diff_singleton_mem_nhdsWithin (m.openFiber.mem_nhds m.containsZero))
  obtain ⟨v, e⟩ := r.exists
  have y:∀ᶠu in 𝓝 x,u∈patchImage p A B:=m.toProductPatch.productPatch.isOpen.mem_nhds
@@ -141,7 +145,8 @@ lemma exists_common_value {S : Set X}
    filter_upwards[v.filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin] with z t u
    have w1 : LocalMeridianValue μ H y q := v.self_of_nhds (a y j).notMem
    have w2 : LocalMeridianValue μ H z q := t (a z u).notMem
-   exact ⟨fun n => LocalMeridianValue.unique (a _ j) w1 n ▸ w2, fun n => LocalMeridianValue.unique (a _ u) w2 n ▸ w1⟩
+   exact ⟨fun n => LocalMeridianValue.unique (a _ j) w1 n ▸ w2, fun n =>
+     LocalMeridianValue.unique (a _ u) w2 n ▸ w1⟩
 
 lemma LocalMeridianValue.locallyTrivialHolonomy (a : DefiningSubmersion U μ x) (d : localDim x = 4)
    (h : IsPathTransport U H) (t : LocalMeridianValue μ H x 1) : LocallyTrivialHolonomy U H x := by
@@ -158,4 +163,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

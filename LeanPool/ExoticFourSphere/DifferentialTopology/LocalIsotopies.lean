@@ -9,14 +9,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.AmbientIsotopies
 
 /-! Compactly supported deformation starting at identity. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -42,20 +41,24 @@ lemma CompactDeformation.diffeoOn_track_at_base (a : CompactDeformation p s K) (
 
 lemma CompactDeformation.diffeo (a : CompactDeformation p s K) :
     ∀ᶠt in 𝓝 s, IsDiffeomorphism (fun x=>p (t,x))∧∀x,SmoothAt p (t,x):=by
- obtain ⟨V, o, h, d⟩ := (a.diffeoOn_track_at_base K).extends_to_open (isCompact_singleton.prod a.compact)
+ obtain ⟨V, o, h, d⟩ := (a.diffeoOn_track_at_base K).extends_to_open (isCompact_singleton.prod
+   a.compact)
  have v (x : X) (m : x ∈ K) : V ∈ 𝓝 (s, x) := o.mem_nhds (h ⟨rfl, m⟩)
- have b := a.compact.eventually_uniform_on_compact (q := fun t x => (t, x) ∈ V ∧ track p (t, x) ∈ V ∧ (t, x) ∈ range (track p))
+ have b := a.compact.eventually_uniform_on_compact (q := fun t x => (t, x) ∈ V ∧ track p (t,
+   x) ∈ V ∧ (t, x) ∈ range (track p))
     (by
        intro x m
        have i := d.localDiffeoAt (s, x) (h ⟨rfl, m⟩)
        have e : track p (s, x) = (s, x) := Prod.ext rfl (a.initial _)
        exact (o.eventually_mem (h (a := (s, x)) ⟨rfl, m⟩)).and
-        ((i.smoothAt.continuousAt.eventually (e.symm ▸ v x m)).and (e ▸ (mem_of_superset (i.image_mem_nhds (v x m)) (image_subset_range ..)))) )
+        ((i.smoothAt.continuousAt.eventually (e.symm ▸ v x m)).and (e ▸ (mem_of_superset
+          (i.image_mem_nhds (v x m)) (image_subset_range ..)))) )
  filter_upwards[b] with t y
  have j (x) : LocalDiffeoAt (track p) (t, x) := by
     by_cases m : x ∈ K
     · exact d.localDiffeoAt _ (y _ m).1
-    exact (InverseGerms.identity _).localDiffeoAt.congrNear (((continuousAt_snd (p := (t, x))).eventually (a.compact.isClosed.isOpen_compl.eventually_mem m)).mono
+    exact (InverseGerms.identity _).localDiffeoAt.congrNear (((continuousAt_snd (p := (t,
+      x))).eventually (a.compact.isClosed.isOpen_compl.eventually_mem m)).mono
        (fun _ g => Prod.ext rfl (a.identityOutside _ _ g)))
  refine ⟨⟨fun x => (j x).of_track,?_,?_⟩, fun _ => (j _).smoothAt.thenComp (SmoothAt.snd _)⟩
  · have i :∀ x ∈ K,∀ u, p (t, x) = p (t, u) → x = u := by
@@ -78,15 +81,18 @@ lemma CompactDeformation.diffeo (a : CompactDeformation p s K) :
    exact ⟨x, a.identityOutside _ _ m⟩
 
 lemma exists_time_cutoff :∃ b : ℝ → ℝ, SmoothCutoff b ∧ b 0 = 0 ∧ b 1 = 1 := by
- obtain ⟨b, c, w, j⟩ := exists_smooth_cutoff (isCompact_singleton (x := (1 : ℝ))) (p := fun x => x ≠ 0)
+ obtain ⟨b, c, w, j⟩ := exists_smooth_cutoff (isCompact_singleton (x := (1 : ℝ))) (p := fun x =>
+   x ≠ 0)
                          (by simp [eventually_ne_nhds])
- exact ⟨b, c, by_contra fun m => j _ (subset_closure (mem_support.2 m)) rfl, w.self_of_nhdsSet _ rfl⟩
+ exact ⟨b, c, by_contra fun m => j _ (subset_closure (mem_support.2 m)) rfl,
+   w.self_of_nhdsSet _ rfl⟩
 
 lemma CompactDeformation.ambientIsotopy {U : Set X} (a : CompactDeformation p s K) (u : K ⊆ U) :
    ∀ᶠt in 𝓝 s,∃e:X≃ₜX,IsAmbientIsotopyEnd e U∧∀x,e x=p (t,x):=by
  obtain ⟨V, v, g⟩ := eventually_iff_exists_mem.mp a.diffeo
  have h := isCompact_Icc.eventually_uniform_on_compact
-   (K := Icc (0 : ℝ) 1) (y := s) (q := fun t r => SmoothAt interpolateTriple ((r, s), t) ∧ interpolatePoints r s t ∈ V)
+   (K := Icc (0 : ℝ) 1) (y := s) (q := fun t r => SmoothAt interpolateTriple ((r, s), t) ∧
+     interpolatePoints r s t ∈ V)
    (fun r _ => by
       have j := mix_smoothAt s r
       have c : ContinuousAt (fun u : S×ℝ => ((u.2, s), u.1)) (s, r) := by fun_prop
@@ -102,7 +108,8 @@ lemma CompactDeformation.ambientIsotopy {U : Set X} (a : CompactDeformation p s 
      (h := fun d : ℝ×X => p (q d.1, d.2))
      (fun l => (i l).1)
      (fun x => (((SmoothAt.fst _).thenComp (e _)).mk (SmoothAt.snd _)).thenComp ((i _).2 _))
- refine ⟨T.1.toHomeomorph, ⟨_, R,?_,?_, K, a.compact, u, fun _ _ m => a.identityOutside _ _ m⟩, fun _ => rfl⟩
+ refine ⟨T.1.toHomeomorph, ⟨_, R,?_,?_, K, a.compact, u, fun _ _ m => a.identityOutside _ _ m⟩,
+   fun _ => rfl⟩
  · simp [q, y, a.initial]
  intro; simp [q, z]
  rfl
@@ -111,16 +118,15 @@ end DifferentialTopology
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -146,7 +152,8 @@ lemma LocalDeformation.exists_compact_deformation (a : LocalDeformation g s K P)
     intro x m
     have h : ContinuousAt (fun x => (s, x)) x := by fun_prop
     exact (show ∀ᶠy in 𝓝 x,y∈U from nhds_le_nhdsSet m u).and
-       ((a.initial.filter_mono (nhds_le_nhdsSet m)).and ((h.eventually (a.smoothAt x m).eventually).and
+       ((a.initial.filter_mono (nhds_le_nhdsSet m)).and ((h.eventually (a.smoothAt x
+         m).eventually).and
        (h.eventually (eventually_eventually_nhds.2 (a.fixesNear x m)))))
  obtain ⟨r, c, h, i⟩ := exists_smooth_cutoff k b
  let p (z : S×X) := interpolatePoints (r z.2) z.2 (g z)
@@ -167,7 +174,8 @@ lemma LocalDeformation.exists_compact_deformation (a : LocalDeformation g s K P)
    · simp[p, (i _ m).2.1]
    exact off _ _ m
  · exact h.mono fun _ e _ => by simp[p, e]
- filter_upwards[c.compactSupport.isCompact.eventually_uniform_on_compact (q := fun s x => x ∈ P → g (s, x) = x) (y := s)
+ filter_upwards[c.compactSupport.isCompact.eventually_uniform_on_compact (q := fun s x => x ∈ P
+   → g (s, x) = x) (y := s)
     (fun x m => (i _ m).2.2.2)] with t j
  intro x m
  by_cases y : x ∈ tsupport r
@@ -188,4 +196,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

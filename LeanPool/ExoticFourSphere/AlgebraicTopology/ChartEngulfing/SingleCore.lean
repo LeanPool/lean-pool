@@ -7,10 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.OpenCell.PuncturedSphere
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # One-core simplification of puncture recognition
 
@@ -19,6 +15,10 @@ chart neighborhood of the puncture, not all compacta. No regularity at boundary
 of either cell. Thus for instance one could take as core the compact manifold
 outside a much smaller chart. No uniform Freedman recognition asserted here.
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
 
 noncomputable section
 namespace AlgebraicTopology.ChartEngulfing
@@ -43,7 +43,8 @@ theorem single_core_suffices {e : E → X} (he : IsOpenEmbedding e)
   have hp : e 0 ∉ i '' K := by
     rintro ⟨x, _, r⟩
     exact x.property r
-  obtain ⟨r, hr, hrK⟩ := Metric.isOpen_iff.mp (((hK.image hi.continuous).isClosed.isOpen_compl).preimage he.continuous)
+  obtain ⟨r, hr, hrK⟩ := Metric.isOpen_iff.mp (((hK.image
+    hi.continuous).isClosed.isOpen_compl).preimage he.continuous)
     0 (show e 0 ∉ i '' K from hp)
   obtain ⟨b, hb, br⟩ := exists_between hr
   obtain ⟨a, ha, ab⟩ := exists_between hb
@@ -97,4 +98,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -10,17 +10,15 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.AnnulusCoordinat
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.Reference
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.FlatAnnulus
 
-namespace OAI
-
 /-! # TaperedCorner for the holonomy corridor -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.Surgery.Drilling.HolonomyTransfer
 
 open Filter Topology
-open Manifolds Monopole _root_.OAI.Yamabe.Localization
+open Manifolds Monopole _root_.ExoticFourSphere.Yamabe.Localization
 open scoped Yamabe.NormedInstances
 
 open TorusCap Set Real
@@ -52,7 +50,8 @@ structure TaperedCorner (X : Type) [TopologicalSpace X] [Space X] [Model X E4] w
   CM : ℝ
   profile : ProfileBound P C
   mer (r : ℝ) : r ∈ Icc 0 10 → r ≤ Cm * (Taper.profile R cornerChart r).mer
-  frame (r : ℝ) : ‖(Taper.profile R cornerChart r).frame‖^2 ≤ CM * (Taper.profile R cornerChart r).frame.det
+  frame (r : ℝ) : ‖(Taper.profile R cornerChart r).frame‖^2 ≤ CM
+    * (Taper.profile R cornerChart r).frame.det
   large : ScaleConditions δ C Cm CM R
 
 namespace TaperedCorner
@@ -167,7 +166,8 @@ end
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] in
 lemma Fits.presents (h : s.Fits z) (hz : 8 < z.1) {v : Cyl → AmbientCapPoint} (hv : Lift cyl v z) :
-    TwistedAlmostKahler.Presents (s.o.pull s.ann) (s.b.g.pull s.ann) (TwistedAlmostKahler.mpull s.ann s.b.kahlerData)
+    TwistedAlmostKahler.Presents (s.o.pull s.ann) (s.b.g.pull s.ann) (TwistedAlmostKahler.mpull
+      s.ann s.b.kahlerData)
       ((s.P.wedge s.R).pull (back s.R v)) (pullForm (back s.R v) CornerProfile.alpha) z := by
   rw [s.aug.ak]
   exact (hv.presents s.reference s.doubleChart (s.radius_iff.mp h.cyl_in)).congr
@@ -196,7 +196,8 @@ lemma taper_orient {w : AmbientCapPoint} (hw : ‖w.1‖ < 10) : s.o.pull s.cap 
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
-lemma taper_metric {w : AmbientCapPoint} (hw : ‖w.1‖ < 10) : s.b.g.pull s.cap w = s.taper.metric w :=
+lemma taper_metric {w : AmbientCapPoint} (hw : ‖w.1‖ < 10) : s.b.g.pull s.cap w
+  = s.taper.metric w :=
   s.aug.pull w hw
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
@@ -209,4 +210,4 @@ end Yamabe.Surgery.Drilling.HolonomyTransfer
 
 end
 
-end OAI
+end ExoticFourSphere

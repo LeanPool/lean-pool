@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.LinearSign
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.Frame
 
-namespace OAI
-
 /-! Frame sign conventions for bases and products. -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -96,4 +96,4 @@ end Yamabe.Fredholm.LinearOrientation
 
 end
 
-end OAI
+end ExoticFourSphere

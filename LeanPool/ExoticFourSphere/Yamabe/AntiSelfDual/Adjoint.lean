@@ -8,9 +8,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.AntiSelfDual.Representations
 import LeanPool.ExoticFourSphere.Yamabe.AntiSelfDual.Algebra
 
-namespace OAI
+/-!
+# Anti Self Dual: Adjoint
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public section
 namespace Yamabe.AntiSelfDual.OperatorIdentities
 open Monopole Manifolds
@@ -23,7 +26,8 @@ variable (g : Gram W) (hg : IsGram g) (hρ : ∀ k x y, g (ρ k x) (ρ k y) = g 
 include hg hρ
 
 theorem block_adj :
-    Dirac.AdjointSymbols (SO4.gl.comp r) (sourceRepresentation r ρ) (targetRepresentation r ρ) symbol dual (sourceGram g) (targetGram g) where
+    Dirac.AdjointSymbols (SO4.gl.comp r) (sourceRepresentation r ρ) (targetRepresentation r ρ)
+      symbol dual (sourceGram g) (targetGram g) where
   orth := orth r
   equiv := symbol_equiv r ρ
   sym' := {
@@ -37,7 +41,8 @@ theorem block_adj :
   skew := skew_symbol g
 
 theorem grad_adj :
-    Dirac.AdjointSymbols (SO4.gl.comp r) ρ (sourceRepresentation r ρ) grad div g (sourceGram g) where
+    Dirac.AdjointSymbols (SO4.gl.comp r) ρ (sourceRepresentation r ρ) grad div g (sourceGram g)
+      where
   orth := orth r
   equiv k := grad_arrow _ _ (orth r k)
   sym' := {
@@ -53,11 +58,10 @@ theorem grad_adj :
 end Yamabe.AntiSelfDual.OperatorIdentities
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
-set_option autoImplicit false
 public section
 
 namespace Yamabe.AntiSelfDual
@@ -70,7 +74,8 @@ variable (r : K →G SO4) (ρ : K →G (W ≃L[ℝ] W))
 omit [FiniteDimensional ℝ W] in
 theorem block_adj (g : Gram W) (hg : IsGram g)
     (hρ : ∀ k x y, g (ρ k x) (ρ k y) = g x y) :
-    Dirac.AdjointSymbols (SO4.gl.comp r) (sourceRepresentation r ρ) (targetRepresentation r ρ) symbol dual (sourceGram g) (targetGram g) :=
+    Dirac.AdjointSymbols (SO4.gl.comp r) (sourceRepresentation r ρ) (targetRepresentation r ρ)
+      symbol dual (sourceGram g) (targetGram g) :=
   OperatorIdentities.block_adj r ρ g hg hρ
 
 omit [FiniteDimensional ℝ W] in
@@ -83,4 +88,4 @@ end Yamabe.AntiSelfDual
 
 end
 
-end OAI
+end ExoticFourSphere

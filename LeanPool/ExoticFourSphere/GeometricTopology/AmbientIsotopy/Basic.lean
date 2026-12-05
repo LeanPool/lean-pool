@@ -7,24 +7,24 @@ module
 
 public import LeanPool.ExoticFourSphere.GeometricTopology.RelativeProduct.Boundary
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 Ambient isotopies and their associated cylinder homeomorphisms.
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
 
 namespace GeometricTopology
 open Set Function Topology TopologicalSpace
 open scoped unitInterval
 
-set_option autoImplicit false
 noncomputable section
 
 variable {M : Type*} [TopologicalSpace M]
 
-/-- Use time last; record both ways continuity. We don't require `AmbientIsotopy` to start at the identity
+/-- Use time last; record both ways continuity. We don't require `AmbientIsotopy` to start at
+the identity
 (this will be a separate condition). -/
 structure AmbientIsotopy (M : Type*) [TopologicalSpace M] where
   move (t : I) : M ≃ₜ M
@@ -56,7 +56,7 @@ def trans (q : AmbientIsotopy M) : AmbientIsotopy M where
   continuous_forward := q.continuous_forward.comp (p.continuous_forward.prodMk continuous_snd)
   continuous_inverse := p.continuous_inverse.comp (q.continuous_inverse.prodMk continuous_snd)
 
-def constant (f : M ≃ₜ M) : AmbientIsotopy M where
+def constValue (f : M ≃ₜ M) : AmbientIsotopy M where
   move _ := f
   continuous_forward := f.continuous.comp continuous_fst
   continuous_inverse := f.symm.continuous.comp continuous_fst
@@ -96,4 +96,4 @@ end GeometricTopology
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,14 +8,14 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframeWedgePoint
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.ScalarWedge
 
-namespace OAI
-
 /-! # Complex wedge products
 
 The generic wedges are bilinear over ℝ; here we collect the
 additional complex-linear properties and formulas for real
 and imaginary parts.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -31,9 +31,11 @@ section
 variable (e e' : Alternating E ℂ m) (f f' : Alternating E ℂ n)
 local notation "M" => ContinuousLinearMap.mul ℝ ℂ
 
-@[simp] theorem complexWedge_zero_left : (0 : Alternating E ℂ m) ⋏ᵢ f = 0 := Alternating.wedge_zero_left M f
+@[simp] theorem complexWedge_zero_left : (0 : Alternating E ℂ m) ⋏ᵢ f = 0 :=
+  Alternating.wedge_zero_left M f
 
-@[simp] theorem complexWedge_zero_right : e ⋏ᵢ (0 : Alternating E ℂ n) = 0 := Alternating.wedge_zero_right M e
+@[simp] theorem complexWedge_zero_right : e ⋏ᵢ (0 : Alternating E ℂ n) = 0 :=
+  Alternating.wedge_zero_right M e
 
 theorem complexWedge_add_left : (e + e') ⋏ᵢ f = e ⋏ᵢ f + e' ⋏ᵢ f :=
     Alternating.wedge_add_left M e e' f
@@ -152,4 +154,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

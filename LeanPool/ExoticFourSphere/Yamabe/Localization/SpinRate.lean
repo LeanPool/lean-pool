@@ -10,14 +10,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Localization.SpinRateDef
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MeasuredManifold
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerValid
 
-namespace OAI
+/-! # Locality for tiny spin rate -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
 
 public section
-
-/-! # Locality for tiny spin rate -/
 
 namespace Yamabe.Localization.Holonomy
 open scoped Yamabe.NormedInstances
@@ -54,9 +54,9 @@ end Yamabe.Localization.Holonomy
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! # Locality for tiny spin rate -/
 
@@ -81,4 +81,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

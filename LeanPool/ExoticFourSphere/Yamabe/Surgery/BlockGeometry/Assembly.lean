@@ -22,7 +22,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockPoint.SeamStep
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusDifferential
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Differentiate.Rules
 
-namespace OAI
+/-!
+# Block Geometry: Assembly
+-/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Surgery.BlockGeometry
@@ -31,7 +35,6 @@ open Set Filter Topology
 open Manifolds hiding pullForm
 open scoped Yamabe.NormedInstances
 
-set_option autoImplicit false
 
 open BlockPoint ProductGeometry
 open Klein (width)
@@ -95,7 +98,8 @@ private theorem affine_crossed (s : Sector) :
     all_goals ring
   angle z v := by
     ext i; fin_cases i <;>
-      simp [diff_crossed, angularComponent, Matrix.mulVec, dotProduct, Fin.sum_univ_two, ToricCorner.Bend.cross]
+      simp [diff_crossed, angularComponent, Matrix.mulVec, dotProduct, Fin.sum_univ_two,
+        ToricCorner.Bend.cross]
     all_goals ring
 
 end
@@ -153,7 +157,8 @@ private theorem seamCompatibility_fit (e : Seam) {x : CollarProduct} (hx : x ∈
   have hface : firstMap e y ∈ firstFace e :=
     firstMap_mem_firstFace e hy.1 (interior_subset hy.2)
   exact fit_via hc.localDiffeomorphismAt hmap.1
-    (localDiffeomorphismAt_secondMap e.dst (width_zero hmap.2.1)).smoothAt (invLocalDiffeomorphismAt_step hface).smoothAt
+    (localDiffeomorphismAt_secondMap e.dst (width_zero hmap.2.1)).smoothAt
+      (invLocalDiffeomorphismAt_step hface).smoothAt
     (hc.left.mono fun _ h => congrArg (secondMap e.dst ∘ seam e) h) hu hv fit
 
 private def onEdge2 : Set CornerCoord := {z | z.1.1 = 0 ∧ 0 ≤ z.2.1}
@@ -186,8 +191,10 @@ private theorem cornerCompatibility_fit (s : Sector) {z : CornerCoord} (hz : z.O
   ] with ⟨R, y⟩ hu hv hy hyt sq spec he
   have hface : sectorMap s y ∈ firstFace s.edge :=
     (sectorMap_mem_firstFace s _ hy).mpr ⟨rfl, he⟩
-  exact fit_via (localDiffeomorphismAt_sectorMap s hy) (sa y) (localDiffeomorphismAt_sectorMap s.next hyt).smoothAt
-    (invLocalDiffeomorphismAt_step hface).smoothAt sq hu hv (toric_turn spec s (affine_crossed s) he.1 he.2)
+  exact fit_via (localDiffeomorphismAt_sectorMap s hy) (sa y) (localDiffeomorphismAt_sectorMap
+    s.next hyt).smoothAt
+    (invLocalDiffeomorphismAt_step hface).smoothAt sq hu hv (toric_turn spec s (affine_crossed
+      s) he.1 he.2)
 
 include hw in
 /-- Agreement up to sign across seams, as ambient germs. -/
@@ -335,7 +342,8 @@ private theorem inside_estimate :
   have slope := SurfaceCalibration.testBound_l_prod (pantsStatic_rep _) (pantsStatic_rep _) sl sl'
   have tiny : ∀ n ∈ (bulk R D x).phaseClass, UnitBallBound (bulk R D x).metric 0 n.2 := by
     intro n hn
-    rw [SurfaceCalibration.Flat.prod (pantsStatic_flat x.coordinates.1) (pantsStatic_flat x.coordinates.2) n hn]
+    rw [SurfaceCalibration.Flat.prod (pantsStatic_flat x.coordinates.1) (pantsStatic_flat
+      x.coordinates.2) n hn]
     exact UnitBallBound.zero
   obtain ⟨bound, norm⟩ := tiny_bound (C := 25*c) reg.rep ha hb weight slope tiny
     (by norm_num) (by linarith)
@@ -402,7 +410,8 @@ private theorem cornerCompatibility_control (hb : 40000 * p.C ≤ B) (he : 20000
   obtain ⟨r, rpos, hr, cov⟩ := hw.covered
   refine ⟨40000*p.C, by linarith [p.hC], ?_⟩
   have hzw := hz.mem_box width_pos
-  apply via (localDiffeomorphismAt_sectorMap s hzw).map_nhds_eq ((sector_maps s hzw).mono fun _ => Iff.mp)
+  apply via (localDiffeomorphismAt_sectorMap s hzw).map_nhds_eq ((sector_maps s hzw).mono fun _
+    => Iff.mp)
   filter_upwards [space (around_box (hz.mem_box rpos)),
     time cov, time p.toric,
     time (ToricCorner.eventually_mul_thin (by norm_num : (0 : ℝ) < 0.9) 2 rpos), here]
@@ -466,7 +475,8 @@ since it only appears in a hypothesis with individual R thresholds. -/
 public theorem block_construction : ∃ B : ℝ, 1 ≤ B ∧ ∀ η : ℝ, 0 < η →
     ∀ S : ℝ, 100 ≤ S →
     ∃ C : ℝ, 1 ≤ C ∧ ∃ radius : ℝ, 0 < radius ∧
-      ∀ᶠ R in atTop, ∃ w : BlockFamily, UniformBounds B C η S R radius w ∧ ArcTorus.PreBand S R w := by
+      ∀ᶠ R in atTop, ∃ w : BlockFamily, UniformBounds B C η S R radius w ∧
+        ArcTorus.PreBand S R w := by
   obtain ⟨A, hA, inside⟩ := inside_estimate
   obtain ⟨loom⟩ := CollarSystem.Estimates.exists_system
   obtain ⟨c, hc, tor⟩ := ToricCorner.toric_construction
@@ -488,4 +498,4 @@ end Yamabe.Surgery.BlockGeometry
 
 end
 
-end OAI
+end ExoticFourSphere

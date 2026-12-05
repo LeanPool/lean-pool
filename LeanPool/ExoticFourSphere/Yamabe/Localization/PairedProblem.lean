@@ -9,13 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Localization.ExteriorConditions
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.GuardedSolutions
 public import LeanPool.ExoticFourSphere.Yamabe.CountTransfer.Compatibility
 
-namespace OAI
-
 /-!
 The exterior and cap boundary conditions are combined in a single transmission problem.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Localization.Seam.PairEstimates
 
@@ -115,4 +113,4 @@ end
 
 end Yamabe.Localization.Seam.PairEstimates
 
-end OAI
+end ExoticFourSphere

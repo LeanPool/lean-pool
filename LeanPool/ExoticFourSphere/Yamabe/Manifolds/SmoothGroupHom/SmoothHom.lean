@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Smoothness
 public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 
-namespace OAI
-
 /-!
 # Smooth groups and smooth homomorphisms
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -76,4 +76,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

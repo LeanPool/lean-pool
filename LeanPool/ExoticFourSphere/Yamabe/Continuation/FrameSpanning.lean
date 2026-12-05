@@ -10,8 +10,6 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Normed.Operator.Bilinear
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
-namespace OAI
-
 /-!
 # Spanning a bundle by fixed probes: the frame argument
 
@@ -31,6 +29,8 @@ making the probe map split surjective as required.
 The hypotheses on section spaces are packaged in `Frame.Sections`;
 we verify them separately using the Sobolev spaces API.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -222,4 +222,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

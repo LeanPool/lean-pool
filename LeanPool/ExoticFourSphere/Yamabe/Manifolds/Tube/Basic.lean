@@ -11,13 +11,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SpaceLocalDiffeomorphism
 import Mathlib.Topology.Connected.TotallyDisconnected
 
-namespace OAI
-
 /-!
 # Smooth Tube and Glue API
 
 Topological facts, local diffeomorphisms, smooth gluing criterion.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -77,7 +77,8 @@ variable (t : Tube X Y)
 
 /-- Restrict to smaller width, unchanged maps. -/
 def shrink {r : ℝ} (hr : 0 < r) (le : r ≤ t.width) : Tube X Y :=
-  { t with width := r, width_pos := hr, left_inv := t.left_inv.mono (prod_mono (t.side.mono le) Subset.rfl) }
+  { t with width := r, width_pos := hr, left_inv := t.left_inv.mono (prod_mono (t.side.mono le)
+    Subset.rfl) }
 
 lemma shrink_domain_subset {r : ℝ} (hr : 0 < r) (le : r ≤ t.width) :
     (t.shrink hr le).domain ⊆ t.domain :=
@@ -204,7 +205,8 @@ lemma map_nhdsWithin {z} (hz : z ∈ t.domain) :
     (le_antisymm (nhdsWithin_mono _ h.sub) (nhdsWithin_le_of_mem (h.nhds (t.mapsTo hz))))
 
 lemma shrink {r : ℝ} (hr : 0 < r) (le : r ≤ t.width) : (t.shrink hr le).RegularOn s := by
-  refine ⟨h.smoothOn.mono (t.shrink_domain_subset hr le), h.smoothOn_inv.mono (t.shrink_range_subset hr le),
+  refine ⟨h.smoothOn.mono (t.shrink_domain_subset hr le), h.smoothOn_inv.mono
+    (t.shrink_range_subset hr le),
     (t.shrink_range_subset hr le).trans h.sub, ?_⟩
   rintro _ ⟨z, hz, rfl⟩
   obtain ⟨hz, hz'⟩ := (t.shrink_domain _ _).mp hz
@@ -232,7 +234,8 @@ lemma exists_shrink [CompactSpace Y] {u : Set X} (hu : ∀ y, u ∈ 𝓝[s] (t.c
   exact hsub _ hz h'z.le
 
 lemma smooth_centralSlice : Smooth ⊤ t.centralSlice :=
-  smoothOn_univ.mp (h.smoothOn.comp (smoothOn_const.prodMk smoothOn_id) (fun y _ => t.centralSlice_domain y))
+  smoothOn_univ.mp (h.smoothOn.comp (smoothOn_const.prodMk smoothOn_id) (fun y _ =>
+    t.centralSlice_domain y))
 
 lemma compact_seam [CompactSpace Y] : IsCompact t.seam :=
   isCompact_range h.smooth_centralSlice.continuous
@@ -254,7 +257,8 @@ lemma smoothWithin_iff [Space Z] {f : X → Z} {z} (hz : z ∈ t.domain) :
   refine ⟨fun hf => hf.comp ((h.smoothOn _ hz).of_le le_top) (fun _ hz => h.sub (t.mapsTo hz)),
     fun hf => ?_⟩
   have hx := t.mapsTo hz
-  exact ((hf.comp_of_eq ((h.smoothOn_inv _ hx).of_le le_top) t.mapsTo_inv (t.inv_embedding hz)).congr_of_mem
+  exact ((hf.comp_of_eq ((h.smoothOn_inv _ hx).of_le le_top) t.mapsTo_inv (t.inv_embedding
+    hz)).congr_of_mem
       (fun _ hx => congrArg f (t.embedding_inv hx).symm) hx).mono_of_mem_nhdsWithin (h.nhds hx)
 
 lemma seam_closure_neg {u : Set X} (hs : t.side ≠ .pos)
@@ -262,7 +266,8 @@ lemma seam_closure_neg {u : Set X} (hs : t.side ≠ .pos)
   rintro _ ⟨y, rfl⟩
   have sub : Ioo (-t.width) 0 ×ˢ univ ⊆ t.domain := by
     rintro z ⟨⟨hz, hz'⟩, _⟩
-    exact t.mem_domain_iff.mpr ⟨abs_lt.mpr ⟨hz, hz'.trans t.width_pos⟩, fun _ => hz'.le, fun e => (hs e).elim⟩
+    exact t.mem_domain_iff.mpr ⟨abs_lt.mpr ⟨hz, hz'.trans t.width_pos⟩, fun _ => hz'.le,
+      fun e => (hs e).elim⟩
   refine ((h.continuousOn _ (t.centralSlice_domain y)).mono sub).mem_closure ?_
     (fun z hz => hu z (sub hz) hz.1.2)
   rw [closure_prod_eq, closure_univ, closure_Ioo (neg_lt_zero.mpr t.width_pos).ne]
@@ -356,7 +361,8 @@ lemma localDiffeomorphismAt_left {a} (ha : a ∉ g.leftTube.seam) :
     LocalDiffeomorphismAt ⊤ g.left a := ⟨_, h.localInverseAt_left ha⟩
 
 lemma localInverseWithin_left (a) : LocalInverseWithin ⊤ g.left g.leftInv univ (range g.left) a :=
-  ⟨mem_univ _, h.smooth_left _, h.smoothOn_left _ (mem_range_self a), Eventually.of_forall mem_range_self,
+  ⟨mem_univ _, h.smooth_left _, h.smoothOn_left _ (mem_range_self a),
+    Eventually.of_forall mem_range_self,
     Eventually.of_forall fun _ => mem_univ _, Eventually.of_forall g.left_inv,
     eventually_nhdsWithin_of_forall fun _ hx => g.left_leftInv hx⟩
 
@@ -376,15 +382,18 @@ lemma nhds_right {b} (hb : b ∉ g.rightTube.seam) : range g.right ∈ 𝓝 (g.r
 lemma smoothAt_rightInv {b} (hb : b ∉ g.rightTube.seam) : SmoothAt ⊤ g.rightInv (g.right b) :=
   h.smoothOn_right.smoothAt (h.nhds_right hb)
 
-lemma localInverseAt_right {b} (hb : b ∉ g.rightTube.seam) : LocalInverseAt ⊤ g.right g.rightInv b :=
+lemma localInverseAt_right {b} (hb : b ∉ g.rightTube.seam) : LocalInverseAt ⊤ g.right g.rightInv
+  b :=
   ⟨h.smooth_right _, h.smoothAt_rightInv hb, Eventually.of_forall g.right_inv,
     (eventually_mem_set.mpr (h.nhds_right hb)).mono fun _ hx => g.right_rightInv hx⟩
 
 lemma localDiffeomorphismAt_right {b} (hb : b ∉ g.rightTube.seam) :
     LocalDiffeomorphismAt ⊤ g.right b := ⟨_, h.localInverseAt_right hb⟩
 
-lemma localInverseWithin_right (b) : LocalInverseWithin ⊤ g.right g.rightInv univ (range g.right) b :=
-  ⟨mem_univ _, h.smooth_right _, h.smoothOn_right _ (mem_range_self b), Eventually.of_forall mem_range_self,
+lemma localInverseWithin_right (b) : LocalInverseWithin ⊤ g.right g.rightInv univ (range
+  g.right) b :=
+  ⟨mem_univ _, h.smooth_right _, h.smoothOn_right _ (mem_range_self b),
+    Eventually.of_forall mem_range_self,
     Eventually.of_forall fun _ => mem_univ _, Eventually.of_forall g.right_inv,
     eventually_nhdsWithin_of_forall fun _ hx => g.right_rightInv hx⟩
 
@@ -392,7 +401,8 @@ lemma smoothAt_right [Space Z] {f : X → Z} {b} (hb : b ∉ g.rightTube.seam)
     (hf : SmoothAt n (f ∘ g.right) b) :
     SmoothAt n f (g.right b) :=
   (hf.comp_of_eq ((h.smoothAt_rightInv hb).of_le le_top) (g.right_inv b)).congr_of_eventuallyEq
-    ((eventually_mem_set.mpr (h.nhds_right hb)).mono fun _ hx => congrArg f (g.right_rightInv hx).symm)
+    ((eventually_mem_set.mpr (h.nhds_right hb)).mono fun _ hx =>
+      congrArg f (g.right_rightInv hx).symm)
 
 lemma localDiffeomorphismAt_tube {z} (hz : z ∈ g.tube.domain) :
     LocalDiffeomorphismAt ⊤ g.tube.embedding z :=
@@ -416,7 +426,8 @@ lemma continuous {f : X → Z} (hl : Continuous (f ∘ g.left)) (hr : Continuous
       (fun _ hx => congrArg f (g.right_rightInv hx).symm)
 
 lemma continuous_join {p : A → Z} {q : B → Z} (hp : Continuous p) (hq : Continuous q)
-    (hm : ∀ y, p (g.leftTube.centralSlice y) = q (g.rightTube.centralSlice y)) : Continuous (g.join p q) :=
+    (hm : ∀ y, p (g.leftTube.centralSlice y) = q (g.rightTube.centralSlice y))
+      : Continuous (g.join p q) :=
   h.continuous (hp.congr fun _ => (g.join_left ..).symm)
     (hq.congr fun _ => (g.join_right hm _).symm)
 
@@ -439,9 +450,9 @@ lemma connected_left [PreconnectedSpace X] [ConnectedSpace Y] : ConnectedSpace A
   intro p hp a b
   let q : B → Bool := fun _ => p (g.leftTube.centralSlice y)
   have hm : ∀ z, p (g.leftTube.centralSlice z) = q (g.rightTube.centralSlice z) := fun _ =>
-    PreconnectedSpace.constant inferInstance (hp.comp h.regular_leftTube.smooth_centralSlice.continuous)
+    (hp.comp h.regular_leftTube.smooth_centralSlice.continuous).isConst_of_preconnectedSpace _ _
   rw [← g.join_left p q a, ← g.join_left p q b]
-  exact PreconnectedSpace.constant inferInstance (h.continuous_join hp continuous_const hm)
+  exact (h.continuous_join hp continuous_const hm).isConst_of_preconnectedSpace _ _
 
 lemma connected_right [PreconnectedSpace X] [ConnectedSpace Y] : ConnectedSpace B := by
   let y := Classical.ofNonempty (α := Y)
@@ -450,9 +461,9 @@ lemma connected_right [PreconnectedSpace X] [ConnectedSpace Y] : ConnectedSpace 
   intro q hq a b
   let p : A → Bool := fun _ => q (g.rightTube.centralSlice y)
   have hm : ∀ z, p (g.leftTube.centralSlice z) = q (g.rightTube.centralSlice z) := fun _ =>
-    PreconnectedSpace.constant inferInstance (hq.comp h.regular_rightTube.smooth_centralSlice.continuous)
+    (hq.comp h.regular_rightTube.smooth_centralSlice.continuous).isConst_of_preconnectedSpace _ _
   rw [← g.join_right hm a, ← g.join_right hm b]
-  exact PreconnectedSpace.constant inferInstance (h.continuous_join continuous_const hq hm)
+  exact (h.continuous_join continuous_const hq hm).isConst_of_preconnectedSpace _ _
 
 lemma closure_compl_right : closure (range g.right)ᶜ = range g.left := by
   refine Subset.antisymm
@@ -482,4 +493,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

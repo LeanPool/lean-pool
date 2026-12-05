@@ -9,13 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Clutching.ChargeSplitting
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.DualityActionLaws
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionRegularity
 
-namespace OAI
-
 /-!
 # Charge of the canonical bundle
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 
 namespace Yamabe.Localization.InitialSolution.Canonical
@@ -27,7 +26,8 @@ open MeasureTheory Clutching
 open scoped Real
 
 private lemma grade_norm (i : Node) :
-    ‖DualityComponents.node i (DualityComponents.single 0 (-regularOrbit.grade))‖ ^ 2 = -target i := by
+    ‖DualityComponents.node i (DualityComponents.single 0 (-regularOrbit.grade))‖ ^ 2
+      = -target i := by
   rw [DualityComponents.norm_sq_eq_sum, Fin.sum_univ_three]
   simp +decide
   cases i with
@@ -39,7 +39,8 @@ private lemma grade_norm (i : Node) :
 venue X E4
 
 theorem AlmostKahlerEndpoint.charge [CompactSpace X] [Boundaryless X]
-    {P : Bundle X SO4} {q : Equation X} {a : X → TwistedAlmostKahler E4} (h : AlmostKahlerEndpoint P q a)
+    {P : Bundle X SO4} {q : Equation X} {a : X → TwistedAlmostKahler E4} (h
+      : AlmostKahlerEndpoint P q a)
     (vol : (∫ _x, (1 : ℝ) ∂q.solderForm.metric.volumeMeasure) = 8 * π ^ 2) :
     Clutching.charge q.solderForm.orient (B P).adjointGaugeBundle = target := by
   funext i
@@ -48,8 +49,10 @@ theorem AlmostKahlerEndpoint.charge [CompactSpace X] [Boundaryless X]
   apply mul_left_cancel₀ nz
   rw [mul_charge_energy h.bundle h.theta hb (h.smooth.A.of_le le_top)]
   change
-    (∫ x, ‖DualityComponents.node i (q.Fplus (B P) (configuration q a).A x)‖ ^ 2 ∂q.solderForm.metric.volumeMeasure) -
-    (∫ x, ‖DualityComponents.node i (q.Fminus (B P) (configuration q a).A x)‖ ^ 2 ∂q.solderForm.metric.volumeMeasure) = _
+    (∫ x, ‖DualityComponents.node i (q.Fplus (B P) (configuration q a).A x)‖ ^ 2
+      ∂q.solderForm.metric.volumeMeasure) -
+    (∫ x, ‖DualityComponents.node i (q.Fminus (B P) (configuration q a).A x)‖ ^ 2
+      ∂q.solderForm.metric.volumeMeasure) = _
   have hp (x : X) : ‖DualityComponents.node i (q.Fplus (B P) (configuration q a).A x)‖ ^ 2 =
       -target i * 1 := by
     obtain ⟨r, _, he, _⟩ := h.curvature x
@@ -63,4 +66,4 @@ end Yamabe.Localization.InitialSolution.Canonical
 
 end
 
-end OAI
+end ExoticFourSphere

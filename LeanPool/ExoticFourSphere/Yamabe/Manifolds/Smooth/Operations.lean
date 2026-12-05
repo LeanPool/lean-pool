@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-namespace OAI
-
 /-! Smoothness of vector space and ring operations. -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -351,4 +351,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

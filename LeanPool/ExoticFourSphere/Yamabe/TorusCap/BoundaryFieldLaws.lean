@@ -8,10 +8,10 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryFieldOps
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorBracket
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeBracket
 
-namespace OAI
-
 /-! Fiber algebra: symbol Clifford identities, skew adjoints,
 commutation with gauge. -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.TorusCap.TangentialFiber
@@ -85,7 +85,8 @@ theorem adjoint_vec (b i c) :
   · simp
 
 theorem inner_adjoint (b w v) : ⟪adjoint b w, v⟫ = -⟪w, adjoint b v⟫ := by
-  simp only [inner_eq, a_adjoint, v_adjoint, GaugeAlgebra.inner_bracket, Spinor.real_inner_act, neg_add, Finset.sum_neg_distrib]
+  simp only [inner_eq, a_adjoint, v_adjoint, GaugeAlgebra.inner_bracket, Spinor.real_inner_act,
+    neg_add, Finset.sum_neg_distrib]
 
 theorem adjoint_bracket (b c w) :
     adjoint (GaugeAlgebra.bracket b c) w = adjoint b (adjoint c w) - adjoint c (adjoint b w) := by
@@ -115,4 +116,4 @@ end Yamabe.TorusCap.TangentialFiber
 
 end
 
-end OAI
+end ExoticFourSphere

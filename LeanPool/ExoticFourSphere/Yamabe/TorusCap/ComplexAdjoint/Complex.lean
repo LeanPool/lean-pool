@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusLieCoord
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
-namespace OAI
-
 /-!
 # Complexified gauge algebra in root coordinates
 
@@ -19,6 +17,8 @@ transverse connection components are `a1 a2 : GaugeAlgebra`, we combine them int
 complex-linear extensions of `GaugeAlgebra.root`. In particular, `re`, `im` are
 with respect to the original real form, not root-coordinate-wise.
 -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 
@@ -103,7 +103,8 @@ theorem real_inner_mk (x y x' y' : GaugeAlgebra) :
   rw [real_inner_eq]
   simp [mk, inner_add_left, inner_add_right, inner_smul_left, inner_smul_right, inner_inc]
 
-private def mkLin : (GaugeAlgebra × GaugeAlgebra) →ₗ[ℝ] ComplexAdjoint := inc.coprod (Complex.I • inc)
+private def mkLin : (GaugeAlgebra × GaugeAlgebra) →ₗ[ℝ] ComplexAdjoint :=
+  inc.coprod (Complex.I • inc)
 
 private theorem mkLin_bijective : Function.Bijective mkLin := by
   have hi : Function.Injective mkLin := by
@@ -165,4 +166,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

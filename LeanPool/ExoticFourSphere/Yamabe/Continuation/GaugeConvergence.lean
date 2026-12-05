@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Pullback
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FilterLimit.Space
 
-namespace OAI
+/-!
+# Continuation: Gauge Convergence
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 open scoped Yamabe.NormedInstances
@@ -23,7 +27,8 @@ variable {X E : Type} [TopologicalSpace X] [Space X] [Model X E]
 /-- Smooth gauge convergence on compacta away from `D`. The gauges may
 depend on the compactum, as may the leafwise-smooth extension `d`. -/
 def GaugeConvergenceOff {I : Type} (l : Filter I)
-    (B : I → Bundle X SpinGaugeGroup) (z : I → Configuration X) (B₀ : Bundle X SpinGaugeGroup) (z₀ : Configuration X)
+    (B : I → Bundle X SpinGaugeGroup) (z : I → Configuration X) (B₀
+      : Bundle X SpinGaugeGroup) (z₀ : Configuration X)
     (D : Set X) : Prop :=
   ∀ (K : Set X), IsCompact K → K ⊆ Dᶜ →
     ∃ (U : Set X) (V : Set (FilterLimit l)) (d : Configuration (FilterLimit l × X)),
@@ -38,4 +43,4 @@ end Yamabe.Continuation.PerturbedEquations.Compactness
 
 end
 
-end OAI
+end ExoticFourSphere

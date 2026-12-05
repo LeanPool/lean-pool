@@ -7,9 +7,12 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorBundle
 
-namespace OAI
+/-!
+# Bundle: Line Subbundle
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 @[expose] public section
 
@@ -29,4 +32,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

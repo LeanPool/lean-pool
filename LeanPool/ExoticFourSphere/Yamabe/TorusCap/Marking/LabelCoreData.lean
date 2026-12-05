@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeWinding
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusWeights
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.Basic
 
-namespace OAI
-
 /-!
 Lifted holonomy labels and permitted winding shifts.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -39,7 +39,8 @@ def base (t : TorusAngles) : LiftedPair := (liftedExponential t, 1)
 abbrev coverProjection : UniversalGaugeCover →* GaugeGroup := UniversalGaugeCover.toGau0
 
 /-- Projection on pairs. -/
-def pairProjection : LiftedPair →* GaugeGroup × GaugeGroup := coverProjection.prodMap coverProjection
+def pairProjection : LiftedPair →* GaugeGroup × GaugeGroup := coverProjection.prodMap
+  coverProjection
 
 /-- CoreHolonomy condition on ordinary pairs. -/
 def CoreHolonomy (p : Slope) (x : GaugeGroup × GaugeGroup) : Prop :=
@@ -48,7 +49,8 @@ def CoreHolonomy (p : Slope) (x : GaugeGroup × GaugeGroup) : Prop :=
 /-- Separation radius for conjugacy classes above core. -/
 def separationRadius (p : Slope) : ℝ :=
   Classical.epsilon fun r =>
-    0 < r ∧ ∀ x y : LiftedPair, CoreHolonomy p (pairProjection x) → CoreHolonomy p (pairProjection y) →
+    0 < r ∧ ∀ x y : LiftedPair, CoreHolonomy p (pairProjection x) →
+      CoreHolonomy p (pairProjection y) →
       dist x y < 4 * r → IsConj x y
 
 /-- Open neighborhood of core locus. -/
@@ -69,4 +71,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

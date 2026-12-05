@@ -8,10 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.GeometricTopology.BallPair.Basic
 public import Mathlib.Topology.GDelta.Basic
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # A relative shrinking program: set up the ball-to-ball theorem
 
@@ -28,11 +24,15 @@ exact replication of *a whole decomposition*, not trying to classify its element
 ball. One simplification is that we can maintain level equality over the *whole* coordinator
 ball (also over the prepared region).
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
+
 namespace GeometricTopology.Shrinking
 
 open Set Function Topology TopologicalSpace Filter Metric
 
-set_option autoImplicit false
 -- All spaces used here have compatible metrics.
 noncomputable section
 
@@ -53,7 +53,8 @@ lemma big_sub {ε : ℝ} (h : 0 < ε) : largeFibers f ε ⊆ nonsingletonFibers 
 
 omit [MetricSpace Z] in
 theorem HasNullFibers.countable (p : HasNullFibers f) : (nonsingletonFibers f).Countable := by
-  refine Set.Countable.mono ?_ (countable_iUnion (fun n : ℕ => (p (1 / (n+1)) (by positivity)).countable))
+  refine Set.Countable.mono ?_ (countable_iUnion (fun n : ℕ => (p (1 / (n+1)) (by
+    positivity)).countable))
   rintro z ⟨x, y, a, b, e⟩
   obtain ⟨n, h⟩ := exists_nat_one_div_lt (dist_pos.mpr e)
   exact mem_iUnion.mpr ⟨n, x, y, a, b, h.le⟩
@@ -76,8 +77,10 @@ structure QuotientComparison (bX : Set X) (bY : Set Y) (bZ : Set Z) where
   fixed_closed : IsClosed fixedSet
   regular_frontier_left : Disjoint (frontier fixedSet) (nonsingletonFibers left.q)
   regular_frontier_right : Disjoint (frontier fixedSet) (nonsingletonFibers right.q)
-  separateLeft (z : Z) : z ∉ fixedSet → z ∈ nonsingletonFibers left.q → z ∉ closure (nonsingletonFibers right.q)
-  separateRight (z : Z) : z ∉ fixedSet → z ∈ nonsingletonFibers right.q → z ∉ closure (nonsingletonFibers left.q)
+  separateLeft (z : Z) : z ∉ fixedSet → z ∈ nonsingletonFibers left.q →
+    z ∉ closure (nonsingletonFibers right.q)
+  separateRight (z : Z) : z ∉ fixedSet → z ∈ nonsingletonFibers right.q →
+    z ∉ closure (nonsingletonFibers left.q)
   fixedGraph : CompactGraph (left.q ⁻¹' fixedSet) (right.q ⁻¹' fixedSet)
   commutes (x : X) (y : Y) : fixedGraph.rel x y → left.q x = right.q y
 
@@ -129,7 +132,8 @@ theorem graph_closed : IsClosed p.graph := by
   by_cases h : p.left.q x ∈ p.fixedSet
   · obtain ⟨w, a⟩ := p.fixedGraph.source_iff.mpr h
     rcases eq_or_ne y w with rfl|e; exact Or.inl a
-    exact False.elim (disjoint_left.mp p.regular_frontier_right (show p.left.q x ∈ frontier p.fixedSet from ⟨subset_closure h, k⟩)
+    exact False.elim (disjoint_left.mp p.regular_frontier_right (show p.left.q x ∈ frontier
+      p.fixedSet from ⟨subset_closure h, k⟩)
       ⟨y, w, Eq.symm (show p.left.q x = _ from d), (p.commutes x w a).symm, e⟩)
   exact Or.inr ⟨h, d⟩
 
@@ -146,7 +150,8 @@ lemma fiber_diameter_bound {ε : ℝ} (h : largeFibers p.left.q ε ⊆ p.fixedSe
     ∀ x w y, p.corresponds x y → p.corresponds w y → dist x w < ε := by
   intro x u y b a
   by_cases k : p.right.q y ∈ p.fixedSet
-  · rwa [p.fixedGraph.unique_left (p.mem_fixedGraph b ((p.quotient_eq b).symm ▸ k)) (p.mem_fixedGraph a ((p.quotient_eq a).symm ▸ k)), dist_self]
+  · rwa [p.fixedGraph.unique_left (p.mem_fixedGraph b ((p.quotient_eq b).symm ▸ k))
+    (p.mem_fixedGraph a ((p.quotient_eq a).symm ▸ k)), dist_self]
   exact lt_of_not_ge (fun t => k (h ⟨x, u, p.quotient_eq b, p.quotient_eq a, t⟩))
 
 end QuotientComparison
@@ -156,4 +161,4 @@ end GeometricTopology.Shrinking
 
 end
 
-end OAI
+end ExoticFourSphere

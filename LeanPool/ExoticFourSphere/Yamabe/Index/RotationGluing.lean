@@ -15,7 +15,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.SmoothGroups
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleLinearEquiv
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 
-namespace OAI
+/-!
+# Index: Rotation Gluing
+-/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -104,15 +108,14 @@ end Yamabe.Index.BlockRotation
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Index.BlockRotation
 open Manifolds Filter Topology
 open scoped Yamabe.NormedInstances
-set_option autoImplicit false
 
 section Smooth
 
@@ -184,7 +187,8 @@ variable (k l : Fin 3 → ℤ) (q : Sp1)
 def gamma : SpinGaugeGroup := SpinGaugeGroup.gauge (GaugeGroup.proj (clutchLift k q))
 
 theorem smooth_gamma : Smooth ⊤ (gamma k) := by
-  have h : Smooth ⊤ (clutchLift k) := CoveringGaugeGroup.smooth_iff.mpr ⟨fun i => smooth_id.gzpow (-k i), smooth_const⟩
+  have h : Smooth ⊤ (clutchLift k) := CoveringGaugeGroup.smooth_iff.mpr ⟨fun i =>
+    smooth_id.gzpow (-k i), smooth_const⟩
   exact SpinGaugeGroup.gauge.smooth.comp (GaugeGroup.proj.smooth.comp h)
 
 theorem rot_gamma (x : E4) : SpinGaugeGroup.rotRep (gamma k q) x = x := by
@@ -247,7 +251,8 @@ variable [CompactSpace X] [Boundaryless X] {P : Bundle X SO4}
 omit [Boundaryless X] [MeasurableSpace X] [BorelSpace X] in
 /-- Rotate the sum of two clutch symbols. -/
 theorem varTest (sp : RoundGeometry P) (r : SymbolData E F) (k l : Fin 3 → ℤ) :
-    ((r.symbolModel k).prod (r.symbolModel l)).BundleEquivalence ((r.symbolModel (k + l)).prod (r.symbolModel 0)) sp := by
+    ((r.symbolModel k).prod (r.symbolModel l)).BundleEquivalence ((r.symbolModel (k
+      + l)).prod (r.symbolModel 0)) sp := by
   have u : IsOpen sp.positiveChart.region := isClosed_singleton.isOpen_compl
   have v : IsOpen sp.negativeChart.region := isClosed_singleton.isOpen_compl
   obtain ⟨w, hw, supp, w₁, -⟩ := cutoff ⊤ u.isClosed_compl
@@ -279,4 +284,4 @@ end Yamabe.Index.BlockRotation
 
 end
 
-end OAI
+end ExoticFourSphere

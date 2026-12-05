@@ -7,11 +7,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusCentralizers
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeGroup
 
-namespace OAI
-
 /-!
 # Smooth diagonal inclusion and smooth centralizer groups
 -/
+
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.Monopole
 open Manifolds
@@ -20,8 +21,10 @@ namespace DiagonalTorus
 
 def liftG : DiagonalTorus →G CoveringGaugeGroup :=
   ⟨lift, by
-    change Smooth ⊤ (fun d : DiagonalTorus => CoveringGaugeGroup.mk (fun i => Sp1.diagG (d i.castSucc)) (d 3))
-    exact CoveringGaugeGroup.smooth_iff.mpr ⟨fun i => Sp1.diagG.smooth.comp (smooth_apply i.castSucc), smooth_apply 3⟩⟩
+    change Smooth ⊤ (fun d : DiagonalTorus => CoveringGaugeGroup.mk (fun i =>
+      Sp1.diagG (d i.castSucc)) (d 3))
+    exact CoveringGaugeGroup.smooth_iff.mpr ⟨fun i => Sp1.diagG.smooth.comp (smooth_apply
+      i.castSucc), smooth_apply 3⟩⟩
 
 @[simp] theorem liftG_apply (d : DiagonalTorus) : liftG d = lift d := rfl
 
@@ -82,8 +85,10 @@ def mk (g : GaugeGroup) (h : g ∈ Centralizer s) : CentralizerGroup s := ⟨g,h
 @[simp] theorem val_mul : ((x * y : CentralizerGroup s) : GaugeGroup) = (x : GaugeGroup) * y := rfl
 @[simp] theorem val_inv : ((x⁻¹ : CentralizerGroup s) : GaugeGroup) = (x : GaugeGroup)⁻¹ := rfl
 @[simp] theorem val_div : ((x / y : CentralizerGroup s) : GaugeGroup) = (x : GaugeGroup) / y := rfl
-@[simp] theorem val_pow (n : ℕ) : ((x ^ n : CentralizerGroup s) : GaugeGroup) = (x : GaugeGroup)^n := rfl
-@[simp] theorem val_zpow (n : ℤ) : ((x ^ n : CentralizerGroup s) : GaugeGroup) = (x : GaugeGroup)^n := rfl
+@[simp] theorem val_pow (n : ℕ) : ((x ^ n : CentralizerGroup s) : GaugeGroup) = (x
+  : GaugeGroup)^n := rfl
+@[simp] theorem val_zpow (n : ℤ) : ((x ^ n : CentralizerGroup s) : GaugeGroup) = (x
+  : GaugeGroup)^n := rfl
 
 theorem isometry_val : Isometry (val (s := s)) := fun _ _ => rfl
 
@@ -129,7 +134,8 @@ def incl (h : s ⊆ s') : CentralizerGroup s →G CentralizerGroup s' :=
 def diag (s) : DiagonalTorus →G CentralizerGroup s :=
     lift DiagonalTorus.gauG (fun d => DiagonalTorus.gauge_mem d s)
 
-@[simp] theorem val_diag (d : DiagonalTorus) : (diag s d : GaugeGroup) = DiagonalTorus.gauge d := rfl
+@[simp] theorem val_diag (d : DiagonalTorus) : (diag s d : GaugeGroup) = DiagonalTorus.gauge d
+  := rfl
 
 theorem diag_surjective : Function.Surjective (diag ∅) := by
   intro x
@@ -155,4 +161,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -6,8 +6,6 @@ Authors: OpenAI
 module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.RelativeDegree
 
-namespace OAI
-
 /-!
 # Interface for the cut-open comparison.
 
@@ -16,6 +14,8 @@ on the two pieces (where tangential trace matches). The completion includes high
 this comparison handles all normal-jet jumps, both in closed-solution detection and in matching
 determinant signs and absolute degrees.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -54,13 +54,15 @@ def Rows (r : BoundaryTarget w) (s : BoundaryTarget w.diag)
 /-- Conclusions for fixed row pair. -/
 structure DegreeComparison (c : InteriorProblem p) (j : InteriorProblem (p.prod p))
     (cfg : c.Configurations → j.Configurations) (gau : c.GaugeGroup → j.GaugeGroup)
-    (r : BoundaryTarget w) (s : BoundaryTarget w.diag) (b : p.TraceSpace → r.Target) (t : (p.prod p).TraceSpace → s.Target)
+    (r : BoundaryTarget w) (s : BoundaryTarget w.diag) (b : p.TraceSpace → r.Target) (t
+      : (p.prod p).TraceSpace → s.Target)
     : Prop where
   positive (g : c.Group w) (h : j.Group w.diag) :
     gau g.fst = h.fst → g.snd = h.snd →
       (c.Positive r b g ↔ j.Positive s t h)
   all_positive : (∀ g, c.Positive r b g) ↔ (∀ h, j.Positive s t h)
-  count_eq (K : Set j.Configurations) : j.IsIsolatedSolutionLocus w.diag t K → c.IsIsolatedSolutionLocus w b (cfg ⁻¹' K) →
+  count_eq (K : Set j.Configurations) : j.IsIsolatedSolutionLocus w.diag t K →
+    c.IsIsolatedSolutionLocus w b (cfg ⁻¹' K) →
     c.count? r b (cfg ⁻¹' K) = j.count? s t K
 
 /-- Match between closed and cut-open interior, along restriction on fields and gauges. -/
@@ -77,12 +79,15 @@ structure Match (c : InteriorProblem p) (j : InteriorProblem (p.prod p))
     DegreeComparison c j cfg gau r s b t
 
 theorem Match.sol_iff {c : InteriorProblem p} {j : InteriorProblem (p.prod p)}
-    {cfg : c.Configurations → j.Configurations} {gau : c.GaugeGroup → j.GaugeGroup} (h : Match c j cfg gau)
-    {r : BoundaryTarget w} {s : BoundaryTarget w.diag} {b : p.TraceSpace → r.Target} {t : (p.prod p).TraceSpace → s.Target}
+    {cfg : c.Configurations → j.Configurations} {gau : c.GaugeGroup → j.GaugeGroup} (h
+      : Match c j cfg gau)
+    {r : BoundaryTarget w} {s : BoundaryTarget w.diag} {b : p.TraceSpace → r.Target} {t
+      : (p.prod p).TraceSpace → s.Target}
     (rows : Rows r s b t) (x) :
     c.equationWithTrace b x = 0 ↔ j.equationWithTrace t (cfg x) = 0 := by
   obtain ⟨ι,_,inj,_,_,diag,_⟩ := rows
-  change (c.equation x,b (c.traceMap x)) = (0,0) ↔ (j.equation (cfg x),t (j.traceMap (cfg x))) = (0,0)
+  change (c.equation x,b (c.traceMap x)) = (0,0) ↔ (j.equation (cfg x),t (j.traceMap (cfg x)))
+    = (0,0)
   rw [Prod.mk.injEq, Prod.mk.injEq, h.sol, h.tr_configuration, ← diag,
       ← show ι 0 = 0 from map_zero ι, inj.eq_iff]
 
@@ -93,4 +98,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

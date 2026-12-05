@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.ChartRestriction
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.ThomClass
 
-namespace OAI
+/-!
+# Cohomology: Trace
+-/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -51,4 +55,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

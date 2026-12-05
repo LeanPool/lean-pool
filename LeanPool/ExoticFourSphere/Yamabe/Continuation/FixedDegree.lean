@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Continuation.Involution
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.OperatorPair
 
-namespace OAI
+/-!
+# Continuation: Fixed Degree
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -30,4 +34,4 @@ end Yamabe.Continuation.PerturbedEquations
 
 end
 
-end OAI
+end ExoticFourSphere

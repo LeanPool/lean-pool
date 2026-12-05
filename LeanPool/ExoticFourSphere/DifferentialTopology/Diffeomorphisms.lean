@@ -9,19 +9,19 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.SmoothApproximation
 
 /-! Global diffeomorphisms of smooth retracts. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
 variable {X Y Z W : Type}
- [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y] [TopologicalSpace Z] [SmoothRetract Z] [TopologicalSpace W] [SmoothRetract W]
+ [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y] [TopologicalSpace
+   Z] [SmoothRetract Z] [TopologicalSpace W] [SmoothRetract W]
 
 /-- A global diffeomorphism given by its forward map. -/
 structure IsDiffeomorphism (g : X → Y) : Prop where
@@ -77,7 +77,8 @@ lemma IsDiffeomorphism.of_track {h : Z×X → Y} (a : IsDiffeomorphism (track h)
  localDiffeoAt x := (a.localDiffeoAt _).of_track
  bijective := by
    constructor
-   · intro x y e; exact Prod.mk.inj (a.bijective.1 (show track h (z, x) = track h (z, y) from Prod.ext rfl e)) |>.2
+   · intro x y e; exact Prod.mk.inj (a.bijective.1 (show track h (z, x) = track h (z,
+     y) from Prod.ext rfl e)) |>.2
    intro y; obtain ⟨⟨w, x⟩, e⟩ := a.bijective.2 (z, y)
    obtain ⟨rfl, q⟩ := Prod.mk.inj e; exact ⟨_, q⟩
 
@@ -87,7 +88,8 @@ lemma IsDiffeomorphism.track {h : Z×X → Y} (b :∀ z, IsDiffeomorphism (fun x
  localDiffeoAt _:=LocalDiffeoAt.track ((b _).localDiffeoAt _) (a _)
  bijective := by
    constructor
-   · rintro ⟨z, x⟩ ⟨w, y⟩ e; obtain ⟨rfl, q⟩ := Prod.mk.inj e; exact Prod.ext rfl ((b z).bijective.1 q)
+   · rintro ⟨z, x⟩ ⟨w, y⟩ e; obtain ⟨rfl, q⟩ := Prod.mk.inj e; exact Prod.ext rfl ((b
+     z).bijective.1 q)
    rintro ⟨z, y⟩; obtain ⟨x, e⟩ := (b z).bijective.2 y; exact ⟨(z, x), Prod.ext rfl e⟩
 
 end DifferentialTopology
@@ -96,4 +98,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

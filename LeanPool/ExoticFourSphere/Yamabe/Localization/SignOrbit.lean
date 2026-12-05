@@ -19,15 +19,13 @@ import LeanPool.ExoticFourSphere.Yamabe.Localization.EquationConstruction
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Basic
 
-namespace OAI
-
 /-!
 # Orbit bounds from sign and ramp tests
 
 Realizing the abstract scene on an energy piece.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Localization.Sign
@@ -39,7 +37,8 @@ open scoped Topology Yamabe.NormedInstances
 venues X E
 variable [CompactSpace X]
 variable {A C H ρ L : ℝ} {p : Profiles Spinor}
-variable {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X}
+variable {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B
+  : Bundle X SpinGaugeGroup} {z : Configuration X}
     {t ν ε e : ℝ} {d r : X → ℝ} {x : X}
 
 def cost (C : ℝ) := (HybridGeometry.cutoffBound * C)^2
@@ -58,7 +57,8 @@ def om (q : Equation X) (s : X → SpinGaugeGroup) : Form X ℝ 2 :=
 def field (z : Configuration X) (s : X → SpinGaugeGroup) (x : X) : Spinor :=
   SpinGaugeGroup.pos (s x)⁻¹ (z.v x)
 
-def scene (b : HybridGeometry X) (q : Equation X) (B : Bundle X SpinGaugeGroup) (z : Configuration X)
+def scene (b : HybridGeometry X) (q : Equation X) (B : Bundle X SpinGaugeGroup) (z
+  : Configuration X)
     (p : Profiles Spinor) : TestFields X Spinor where
   g := q.metric
   U := {x | 0 < b.σ x}
@@ -78,20 +78,23 @@ variable (h : EstimateHypotheses b o q B z A C t) (hp : OrbitProfiles p H (cost 
     (hH : ∀ x, ‖z.v x‖ ≤ H)
 
 omit [CompactSpace X] [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X]
-    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
+    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+      [RegularModel X ⊤] in
 lemma chi_mem (b : HybridGeometry X) (x : X) : b.energyCutoff x ∈ Icc (0:ℝ) 1 :=
   ⟨b.energyCutoff_nonneg x, b.energyCutoff_le_one x⟩
 
 include hH in
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] in
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace
+      X] in
 lemma field_bound (s : X → SpinGaugeGroup) (x : X) : ‖field z s x‖ ≤ H := by
   rw [field, SpinGaugeGroup.norm_pos]
   exact hH x
 
 include hp hH in
 omit [CompactSpace X] [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X]
-    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
+    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+      [RegularModel X ⊤] in
 lemma bounds_canon (x : X) : (S).Bounds (cost C) ρ L x ((S).rep x) :=
   hp.estimates (field_bound hH (canon b q) x) (chi_mem b x) (q.kineticDensity_nonneg B z x)
 
@@ -124,14 +127,17 @@ lemma support (hx : x ∈ tsupport b.energyCutoff) : 0.4 < b.σ x := by
     fun y hy => le_of_not_gt (fun he => hy (HybridGeometry.energyCutoff_zero he.le))
   exact (show (0.4:ℝ) < 0.6 by norm_num).trans_le (closure_minimal hs hclosed hx)
 
-local notation "P" => TwistedAlmostKahler.Presents q.solderForm.orient q.metric b.kahlerData (coframe q s) α x
+local notation "P" => TwistedAlmostKahler.Presents q.solderForm.orient q.metric b.kahlerData
+  (coframe q s) α x
 
 include hp hH in
 omit [CompactSpace X] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
 lemma bounds_frame (hf : P) : (S).Bounds (cost C) ρ L x (field z s x) := by
-  have ha : TwistedAlmostKahler.Adapted (b.kahlerData x) (q.solderForm x) (SpinGaugeGroup.rot (s x)) := hf.adapted rfl
-  have hr : TwistedAlmostKahler.Regular (b.kahlerData x) (q.solderForm x) := hf.valid.regular (invertible h x)
+  have ha : TwistedAlmostKahler.Adapted (b.kahlerData x) (q.solderForm x) (SpinGaugeGroup.rot (s
+    x)) := hf.adapted rfl
+  have hr : TwistedAlmostKahler.Regular (b.kahlerData x) (q.solderForm x) :=
+    hf.valid.regular (invertible h x)
   change Estimates p (field z s x) (b.energyCutoff x)
     ((b.kahlerData x).distRegularOrbit _ _) ((b.kahlerData x).distCalibratedOrbits _ _) _ _ _ _
   rw [hr.distRegularOrbit_eq ha, hr.distCalibratedOrbits_eq ha]
@@ -147,9 +153,12 @@ lemma compat (hf : P) : (S).CompatibleFrames x (om q s x) (field z s x) := by
     rfl
   have hne : om q s x ≠ -om q s x :=
     ne_neg_of_ne_zero (TwistedAlmostKahler.omega_ne_zero _ hf.inv)
-  have hr : TwistedAlmostKahler.Regular (b.kahlerData x) (q.solderForm x) := hf.valid.regular (invertible h x)
-  have ha : TwistedAlmostKahler.Adapted (b.kahlerData x) (q.solderForm x) (SpinGaugeGroup.rot (s x)) := hf.adapted rfl
-  have hc : TwistedAlmostKahler.Adapted (b.kahlerData x) (q.solderForm x) (SpinGaugeGroup.rot (canon b q x)) := by
+  have hr : TwistedAlmostKahler.Regular (b.kahlerData x) (q.solderForm x) :=
+    hf.valid.regular (invertible h x)
+  have ha : TwistedAlmostKahler.Adapted (b.kahlerData x) (q.solderForm x) (SpinGaugeGroup.rot (s
+    x)) := hf.adapted rfl
+  have hc : TwistedAlmostKahler.Adapted (b.kahlerData x) (q.solderForm x) (SpinGaugeGroup.rot
+    (canon b q x)) := by
     rw [canon, TwistedAlmostKahler.lift, SpinGaugeGroup.rot_split]
     apply Classical.epsilon_spec
     exact ⟨_,ha⟩
@@ -182,7 +191,8 @@ lemma frame (hs : B.SmoothFrameAt ⊤ s x) (hf : P) (hx : 0.4 < b.σ x) :
     · rw [SpinGaugeGroup.norm_pos]
       exact Equation.sq_norm_nabla_le (invertible h x) v
     · exact hp.deriv_corrected (Defect.nabla_frame h.bundle h.associatedEquation.good
-        (h.associatedEquation.α_eq_almostKahler h.base hx).self_of_nhds ((h.config x).v.of_le le_top) hs hf v)
+        (h.associatedEquation.α_eq_almostKahler h.base hx).self_of_nhds ((h.config x).v.of_le
+          le_top) hs hf v)
 
 end
 
@@ -237,7 +247,8 @@ include h in
 lemma budget (m : b.CutoffEstimates ν C ε e d r) :
     (S).LocalBounds C ρ ε e (actionDensity b q B z) d r where
   action x := by
-    refine (mul_le_of_le_one_left (q.kineticDensity_nonneg B z x) (b.energyCutoff_le_one x)).trans ?_
+    refine (mul_le_of_le_one_left (q.kineticDensity_nonneg B z x) (b.energyCutoff_le_one
+      x)).trans ?_
     exact le_add_of_nonneg_right (mul_nonneg (sub_nonneg.mpr (b.energyCutoff_le_one x))
       (add_nonneg (pow_nonneg (norm_nonneg _) _) (sq_nonneg _)))
   cutoffError := cutoffError m.toCutoffControl
@@ -267,21 +278,21 @@ lemma orbitBounds (A : ℝ) (hL : 1 ≤ L) : OrbitBounds A C H ρ (finalBound C 
 
 public theorem orbit (_hA : 1 ≤ A) (_hC : A ≤ C) (H : ℝ) (hρ : 0 < ρ) :
     ∃ L ≥ (1:ℝ), OrbitBounds A C H ρ L := by
-  obtain ⟨p, L, hL, hp⟩ := OrbitProfiles.of_tube CalibratedOrbit.exists_smooth_infDist_sq H (cost C) hρ
+  obtain ⟨p, L, hL, hp⟩ := OrbitProfiles.of_tube CalibratedOrbit.exists_smooth_infDist_sq H
+    (cost C) hρ
   exact ⟨_, finalBound_ge C hL, orbitBounds hp A hL⟩
 
 end Yamabe.Localization.Sign
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Uniform orbit estimates
 -/
 
-set_option autoImplicit false
 
 namespace Yamabe.Localization
 
@@ -299,4 +310,4 @@ end Energy
 
 end Yamabe.Localization
 
-end OAI
+end ExoticFourSphere

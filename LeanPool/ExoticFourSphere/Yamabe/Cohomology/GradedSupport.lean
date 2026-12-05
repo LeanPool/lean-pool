@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.Cosheaf
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.CochainComplex
 
-namespace OAI
-
 /-!
 # Subcomplexes organized by open sets
 -/
+
+namespace ExoticFourSphere
 
 open TopologicalSpace
 
@@ -45,4 +45,4 @@ end Yamabe.Cohomology.AlexanderSpanier.SupportCosheaf
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -10,8 +10,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Surgery.Hardy.OppositeSeams
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.Hardy.Volume
 import LeanPool.ExoticFourSphere.Yamabe.Localization.PantsSignEstimate
 
-namespace OAI
-
 /-!
 # Applying the propagation theorem
 
@@ -19,7 +17,7 @@ The widths, cost constants, sign inequality constant and thresholds
 are chosen independently of all other geometric data.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Surgery.Hardy
@@ -104,4 +102,4 @@ end Yamabe.Surgery.Hardy
 
 end
 
-end OAI
+end ExoticFourSphere

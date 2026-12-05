@@ -7,14 +7,13 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.ConeExtension
 
-namespace OAI
+/-! Compact bodies presented via coordinates in a normed space and positive radial gauge. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Compact bodies presented via coordinates in a normed space and positive radial gauge. -/
-
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -92,7 +91,8 @@ lemma compactRadialBody : CompactRadialBody K := by
   have d : r ((r (i x))⁻¹ • i x) = 1 := by
     rw [b.homogeneous _ _ (by positivity), inv_mul_cancel₀ m.ne']
   obtain ⟨z, z0⟩ := (b.mem_iff _).mpr d.le
-  refine ⟨(⟨z, (b.boundary_iff _).mpr (by rwa [z0])⟩, ⟨_, m.le, b.inside x⟩), b.continuousInjection.injective ?_⟩
+  refine ⟨(⟨z, (b.boundary_iff _).mpr (by rwa [z0])⟩, ⟨_, m.le, b.inside x⟩),
+    b.continuousInjection.injective ?_⟩
   rw [e]
   simp [z0, smul_smul, m.ne']
 
@@ -100,7 +100,8 @@ omit [CompactSpace X] [T2Space X] [CompactSpace Y] [T2Space Y] in
 lemma prod (a : RadialBody L j s) :
     RadialBody {z : X × Y | z.1 ∈ K ∨ z.2 ∈ L} (Prod.map i j)
       (fun z => max (r z.1) (s z.2)) := by
-  refine ⟨b.continuousInjection.prod a.continuousInjection, fun z => ?_, fun z => ?_,?_, fun z h => ?_, fun z t h => ?_⟩
+  refine ⟨b.continuousInjection.prod a.continuousInjection, fun z => ?_, fun z => ?_,?_,
+    fun z h => ?_, fun z t h => ?_⟩
   · simp only [max_le_iff,← b.mem_iff,← a.mem_iff]
     rw [Set.range_prodMap]; rfl
   · change _ ∨ _ ↔ max (r (i z.1)) (s (j z.2)) = 1
@@ -154,4 +155,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

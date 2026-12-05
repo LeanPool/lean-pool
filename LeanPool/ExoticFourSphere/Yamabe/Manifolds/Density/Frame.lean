@@ -7,9 +7,9 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.FrameEvaluation
 
-namespace OAI
-
 /-! Frames for density evaluation. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -117,6 +117,7 @@ lemma splitCons_symm_apply (x) :
 def realEquiv : (Fin 1 → ℝ) ≃L[ℝ] ℝ := .funUnique _ _ _
 
 lemma realEquiv_apply (x) : realEquiv x = x 0 := rfl
+/-- Real frame defined by `realEquiv.toContinuousLinearMap`. -/
 def realFrame := realEquiv.toContinuousLinearMap
 
 lemma realFrame_bijective : Bijective realFrame := realEquiv.bijective
@@ -184,6 +185,7 @@ lemma col_cons : col (cons e) = Fin.cons (1, 0) (fun i => (0, col e i)) := by
   · rw [col_cons_zero, Fin.cons_zero]
   · intro; rw [col_cons_succ, Fin.cons_succ]
 
+/-- Cast frame defined by `h ▸ e`. -/
 def castFrame (h : n = m) (e : (Fin n → ℝ) →L[ℝ] E) : (Fin m → ℝ) →L[ℝ] E := h ▸ e
 
 lemma castFrame_apply (h : n = m) (x) :
@@ -209,4 +211,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

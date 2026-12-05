@@ -21,13 +21,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Form.Pullback
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Regularity
 
-namespace OAI
-
 /-!
 A nonpositive integral majorizes the error from a normal perturbation of a regular spinor.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Localization.InitialSolution.Exact.Calibrated
@@ -44,7 +42,8 @@ variable [CompactSpace X] [Boundaryless X] [Nonempty X]
 include h
 
 omit [FiniteDimensional ℝ E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
-    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Boundaryless X] [Nonempty X] [IsFiniteMeasure
+    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Boundaryless X]
+      [Nonempty X] [IsFiniteMeasure
     q.metric.volumeMeasure] in
 lemma solder : B.rotationBundle.SmoothSolder ⊤ q.solderForm :=
   fun x => h.equation.solder x (mem_univ x)
@@ -69,11 +68,13 @@ private lemma cost (hz : B.SmoothConfig ⊤ z) :
     Integrable (fun x => ‖DualityComponents.partB (q.Fplus B z.A x)‖ ^ 2) q.metric.volumeMeasure ∧
       q.metric.volumeMeasure.real univ ≤
         ∫ x, ‖DualityComponents.partB (q.Fplus B z.A x)‖ ^ 2 ∂q.metric.volumeMeasure := by
-  have reg (n) : B.adjointGaugeBundle.SmoothConnection n z.A := fun x => SmoothWithin.of_le (hz.A x) le_top
+  have reg (n) : B.adjointGaugeBundle.SmoothConnection n z.A := fun x =>
+    SmoothWithin.of_le (hz.A x) le_top
   constructor
   · exact Clutching.integrable_norm_node_sd_curv_sq h.bundle.rotationBundle h.solder
       h.bundle.adjointGaugeBundle (reg 1) (some 1)
-  · have e := Clutching.mul_charge_energy h.bundle.rotationBundle h.solder h.bundle.adjointGaugeBundle (reg 2) (some 1)
+  · have e := Clutching.mul_charge_energy h.bundle.rotationBundle h.solder
+    h.bundle.adjointGaugeBundle (reg 2) (some 1)
     rw [h.target, Clutching.target_some, mul_neg_one, neg_mul, neg_neg] at e
     rw [h.volume]
     exact e.le.trans (sub_le_self _ (integral_nonneg fun _ => sq_nonneg _))
@@ -86,7 +87,8 @@ lemma integralBound :
         (∀ x, NormalToGaugeOrbit (v x) (w x)) →
         (∀ x, ‖w x‖ < r) →
         B.SmoothConfig ⊤ z → (∀ x, z.v x = v x + w x) →
-        NonpositiveMajorant q.metric.volumeMeasure (fun x => c * (q.kineticDensity B z x + ‖w x‖ ^ 2) -
+        NonpositiveMajorant q.metric.volumeMeasure (fun x => c * (q.kineticDensity B z x
+          + ‖w x‖ ^ 2) -
           C * ‖q.operator B z x‖ ^ 2) := by
   have hL := (h.low (Classical.arbitrary X)).trans (h.high _)
   obtain ⟨C, hC, est⟩ := Defect.exists_estimates h.good hL 2
@@ -120,4 +122,4 @@ end Yamabe.Localization.InitialSolution.Exact.Calibrated
 
 end
 
-end OAI
+end ExoticFourSphere

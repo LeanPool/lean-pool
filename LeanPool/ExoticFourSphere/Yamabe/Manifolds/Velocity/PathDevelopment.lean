@@ -11,8 +11,6 @@ public import Mathlib.Topology.UnitInterval
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
-namespace OAI
-
 /-!
 An inverse-function-theorem trick for development of paths with
 prescribed velocity. The unknown is the ordinary velocity `z = y'`,
@@ -22,6 +20,8 @@ functions. In particular it follows that, for prescribed continuous
 velocity sufficiently small, there is a solution whose endpoint depends
 smoothly on that velocity. We only need existence, not uniqueness here.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -165,7 +165,8 @@ private theorem inv_local {f : E → E} (hf : ContDiff ℝ ∞ f)
   have hy : e 0 ∈ e.target := e.map_source h0
   have t : Tendsto e.symm (𝓝 (e 0)) (𝓝 0) := by
     simpa only [ContinuousAt, e.left_inv h0] using e.symm.continuousAt hy
-  have hn' : ∀ᶠ x in 𝓝 0, fderiv ℝ f x ∈ range (ContinuousLinearEquiv.toContinuousLinearMap (R₁ := ℝ)) := by
+  have hn' : ∀ᶠ x in 𝓝 0, fderiv ℝ f x ∈ range (ContinuousLinearEquiv.toContinuousLinearMap (R₁
+    := ℝ)) := by
     apply (hf.continuous_fderiv hn).continuousAt
     apply ContinuousLinearEquiv.isOpen.mem_nhds
     exact ⟨_, hd.fderiv.symm⟩
@@ -194,7 +195,6 @@ theorem solve {w : E → E →L[ℝ] E} (hw : ContDiff ℝ ∞ w)
   let k : C(E, E →L[ℝ] E) := ⟨w, hw.continuous⟩
   let u : C(I, E) →L[ℝ] C(I, E) := primitiveCLM
   let φ (z : C(I, E)) := applyCLM (k.comp (u z))
-
   have hc : ContDiff ℝ ∞ φ := by
     have hu : ContDiff ℝ ∞ u := ContinuousLinearMap.contDiff _
     have ha : ContDiff ℝ ∞ (applyCLM (E := E) (F := E) (K := I)) :=
@@ -222,4 +222,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

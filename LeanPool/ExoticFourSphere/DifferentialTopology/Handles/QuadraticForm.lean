@@ -10,14 +10,17 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.SurgeryPiec
 public import LeanPool.ExoticFourSphere.DifferentialTopology.OrthogonalSplitting
 public import Mathlib.LinearAlgebra.QuadraticForm.Real
 
-namespace OAI
+/-!
+# Handles: Quadratic Form
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -54,7 +57,8 @@ theorem standard_quadratic_form {n : ℕ} {w : Fin n → ℝ} (a : ∀ i, w i = 
  refine ⟨_, _, e.trans (iA.toLinearEquiv.prodCongr iB.toLinearEquiv), fun x => ?_⟩
  change _ = ‖iB (r x).2‖ ^ 2 - ‖iA (r x).1‖ ^ 2
  rw [iA.norm_map, iB.norm_map, EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq,
-     weightedSumSquares_apply,← Fintype.sum_subtype_add_sum_subtype P, sub_eq_neg_add,← Finset.sum_neg_distrib]
+     weightedSumSquares_apply,← Fintype.sum_subtype_add_sum_subtype P,
+       sub_eq_neg_add,← Finset.sum_neg_distrib]
  congr 1
  · apply Finset.sum_congr rfl
    rintro ⟨j, d⟩ _
@@ -63,7 +67,8 @@ theorem standard_quadratic_form {n : ℕ} {w : Fin n → ℝ} (a : ∀ i, w i = 
    rintro ⟨j, d⟩ _
    simp [(a j).resolve_left d, r, pow_two]; rfl
 
-lemma normalize_quadratic_form {H : BilinearForm E} (i : H.IsInvertible) (s : ∀ u v, H u v = H v u) :
+lemma normalize_quadratic_form {H : BilinearForm E} (i : H.IsInvertible) (s : ∀ u v, H u v
+  = H v u) :
  ∃ (p q : ℕ) (u : E ≃L[ℝ] euclidean p × euclidean q),
      ∀ x, H x x = ‖(u x).2‖^2 - ‖(u x).1‖^2 := by
  let B : LinearMap.BilinMap ℝ E ℝ :=
@@ -91,4 +96,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,11 +7,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinGaugeAdjointDef
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.DualityRepresentations
 
-namespace OAI
-
 /-!
 # Spin and gauge actions on adjoint-valued self-dual and anti-self-dual forms
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -37,4 +37,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

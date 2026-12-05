@@ -9,11 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DegreeGluing.Definitions
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.ExteriorConditions
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Cigar.TransmissionIdentities
 
-namespace OAI
-
 /-! Translating guarded solutions between the transmission and localization problems. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -24,11 +22,14 @@ open Manifolds Monopole Gauge Cigar
 theorem mem_txSol_iff {E C : InteriorProblem traceAction} {t : TorusAngles} {h : ℝ}
     {U : Set (E.Configurations × C.Configurations)} {z : E.Configurations × C.Configurations} :
     z ∈ transmissionSolutions t E C h U ↔
-      z ∈ U ∧ E.equation z.1 = 0 ∧ C.equation z.2 = 0 ∧ transmissionRow t h (E.traceMap z.1, C.traceMap z.2) = 0 := by
-  change z ∈ U ∧ ((E.equation z.1, C.equation z.2), transmissionRow t h (E.traceMap z.1, C.traceMap z.2)) = ((0, 0), 0) ↔ _
+      z ∈ U ∧ E.equation z.1 = 0 ∧ C.equation z.2 = 0 ∧ transmissionRow t h (E.traceMap z.1,
+        C.traceMap z.2) = 0 := by
+  change z ∈ U ∧ ((E.equation z.1, C.equation z.2), transmissionRow t h (E.traceMap z.1,
+    C.traceMap z.2)) = ((0, 0), 0) ↔ _
   rw [Prod.mk.injEq, Prod.mk.injEq, and_assoc]
 
-variable {s : CountTransfer} {e : FramedBundle s.exterior Tor3 SpinGaugeGroup} [Fact (e.bundle.Regular ⊤)]
+variable {s : CountTransfer} {e : FramedBundle s.exterior Tor3 SpinGaugeGroup} [Fact
+  (e.bundle.Regular ⊤)]
 variable {ρ : ℝ} {t : TorusAngles}
 
 theorem admitted_iff {x : (outside s e).Configurations} :
@@ -57,4 +58,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

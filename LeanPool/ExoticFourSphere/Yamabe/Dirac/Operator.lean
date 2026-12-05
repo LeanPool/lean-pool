@@ -8,8 +8,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Dirac.Symbol
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Metric
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Connection
 
-namespace OAI
-
 /-!
 # Chiral Dirac operator
 
@@ -27,6 +25,8 @@ inducing LC).
 
 Also abbreviations with a `CR` or `CliffordAction`.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -53,6 +53,7 @@ def operatorWithin [CompleteSpace S] (σ : E →L[ℝ] S →L[ℝ] T) (θ : Sold
     X → T :=
   fun x ↦ contract σ (θ x) ((P.push ρ).covariantDerivativeWithin (Connection.push ρ A) v s x)
 
+/-- Abbreviation for `operatorWithin σ θ ρ P A v univ`. -/
 abbrev operator [CompleteSpace S] (σ : E →L[ℝ] S →L[ℝ] T) (θ : Solder X E)
     (ρ : K →G (S ≃L[ℝ] S)) (P : Bundle X K) (A : Connection X K) (v : X → S) :=
   operatorWithin σ θ ρ P A v univ
@@ -92,4 +93,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

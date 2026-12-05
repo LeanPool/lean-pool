@@ -17,9 +17,12 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Flux.Reference
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Chambers.Chamber
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigRegularity
 
-namespace OAI
+/-!
+# Localization: Boundary Charge
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 namespace Yamabe.Localization.Seam.ChernWeil.ChargeEstimates
 
@@ -35,7 +38,8 @@ omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableT
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
 public theorem trace_close {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup}
     (ht : t.Regular) (hw : 1/8 < t.width) (hB : B.Compatible t)
-    {z : Configuration X} (hz : B.bundle.SmoothConfig ⊤ z) {u : TangentialTrace} (he : ⇑u = configurationPointwiseTrace t B z)
+    {z : Configuration X} (hz : B.bundle.SmoothConfig ⊤ z) {u : TangentialTrace} (he : ⇑u
+      = configurationPointwiseTrace t B z)
     {θ : TorusAngles} {ρ : ℝ} (hs : tubeSize t B θ z ≤ ρ) (y : Tor3) :
     ‖u y - flatReference θ‖ ≤ ρ := by
   rw [he]
@@ -66,4 +70,4 @@ public theorem eventually_good {η : ℝ} (hη : 0 < η) :
 
 end Yamabe.Localization.Seam.ChernWeil.ChargeEstimates
 
-end OAI
+end ExoticFourSphere

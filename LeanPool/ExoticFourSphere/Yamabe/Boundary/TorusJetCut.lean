@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Eval
 import LeanPool.ExoticFourSphere.Yamabe.Sobolev.HartleyPartialDerivatives
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-namespace OAI
-
 /-!
 # A step cutoff for splicing
 
@@ -20,6 +18,8 @@ is a smooth function minus a unit delta at 0. We work with smooth
 approximants to justify this statement on fields vanishing on the seam,
 where the delta drops out.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 open Set Filter MeasureTheory Yamabe.Sobolev Yamabe.Manifolds
@@ -240,7 +240,7 @@ public lemma continuous_cut {f : T4 → E} (hf : Continuous f)
     · simpa [h0 x hx] using (hf.norm.tendsto x)
   · exact (continuousAt_q hx).smul hf.continuousAt
 
-public lemma q_near {t : ℝ} (ht : |t| < 1/4) {x : T4} (hx : x 0 = t) :
+public lemma q_near {t : ℝ} (ht : |t| < 1 / 4) {x : T4} (hx : x 0 = t) :
     q x = if t ≤ 0 then 1 else 0 := by
   rw [q, hx, circleLog_coe (by linarith), front, one_of_one_le (by linarith [abs_lt.mp ht])]
   rcases le_or_gt t 0 with h|h
@@ -258,7 +258,7 @@ public lemma contDiff_slope (i : I4) : ContDiff ℝ ∞ (slope i ∘ torusQuotie
   simp only [Function.comp_def, slope, torusQuotient_apply]
   split
   · exact (contDiff_clog small_front (slope_smooth front_smooth)).comp
-      (contDiff_apply ℝ ℝ 0)
+      (contDiff_apply ℝ ℝ (0 : I4))
   · exact contDiff_const
 
 private lemma continuous_spike (i : I4) (n : ℕ) : Continuous (spike i n) := by
@@ -310,7 +310,8 @@ private lemma prodN_le (n : ℕ) (f : T4 → E) (x : T4) : ‖prodN n f x‖ ≤
   exact mul_le_of_le_one_left (norm_nonneg _) (qN_bound ..)
 
 private lemma tends_prodN {f : T4 → E} (hf : Continuous f) (k : K4) :
-    Tendsto (fun n => hartleyCoefficient (prodN n f) k) atTop (𝓝 (hartleyCoefficient (fun x => q x • f x) k)) := by
+    Tendsto (fun n => hartleyCoefficient (prodN n f) k) atTop (𝓝 (hartleyCoefficient (fun x =>
+      q x • f x) k)) := by
   obtain ⟨C,h⟩ := isCompact_univ.exists_bound_of_continuousOn hf.continuousOn
   refine tends_hartleyCoefficient (fun n => continuous_prodN n hf) C
     (fun n x => (prodN_le ..).trans (h x (mem_univ _))) (fun x => ?_) k
@@ -354,9 +355,9 @@ private lemma tends_spike {f : T4 → E} (hf : Continuous f) {B : ℝ} (hB : 0 �
 
 /-! ## Bounded multiplication on level zero -/
 
-private def rough (f : C(T4,E)) := hartleyCoefficient (fun x => q x • f x)
+private def rough (f : C(T4, E)) := hartleyCoefficient (fun x => q x • f x)
 
-private lemma rough_add (f g : C(T4,E)) : rough (f+g) = rough f + rough g := by
+private lemma rough_add (f g : C(T4, E)) : rough (f+g) = rough f + rough g := by
   funext k
   refine tendsto_nhds_unique (tends_prodN (f+g).continuous k) ?_
   refine ((tends_prodN f.continuous k).add (tends_prodN g.continuous k)).congr' ?_
@@ -368,7 +369,7 @@ private lemma rough_add (f g : C(T4,E)) : rough (f+g) = rough f + rough g := by
   rfl
 
 omit [FiniteDimensional ℝ E] in
-private lemma rough_smul (r : ℝ) (f : C(T4,E)) : rough (r • f) = r • rough f := by
+private lemma rough_smul (r : ℝ) (f : C(T4, E)) : rough (r • f) = r • rough f := by
   unfold rough
   rw [← hartleyCoefficient_smul]
   exact congrArg hartleyCoefficient (funext fun _ => smul_comm _ r _)
@@ -386,7 +387,8 @@ private lemma rough_bound :
   calc
     _ ≤ ‖modeOfL g‖^2 := by
       rw [Modes.norm_sq, coef_modeOfL]
-      exact Summable.sum_le_tsum s (fun _ _ => sq_nonneg _) (weightedSquareSummable_zero_hartleyCoefficient g.continuous)
+      exact Summable.sum_le_tsum s (fun _ _ => sq_nonneg _)
+        (weightedSquareSummable_zero_hartleyCoefficient g.continuous)
     _ ≤ C * ∫ x, ‖g x‖^2 := (h g.continuous (coef_modeOfL _)).1
     _ ≤ C * ∫ x, ‖f x‖^2 := mul_le_mul_of_nonneg_left
       (integral_mono (integrable_torus (by fun_prop)) (integrable_torus (by fun_prop))
@@ -428,7 +430,8 @@ public lemma commutator {f g : T4 → E} (hf : Continuous f) (hg : Continuous g)
   let c n x := spike i n x • f x
   have hbc : Continuous b := (continuous_slope i).smul hf
   have hcc n : Continuous (c n) := (continuous_spike i n).smul hf
-  have hlim := (tends_prodN hg k).add_const (hartleyCoefficient b k) |>.sub (tends_spike hf hB hb i k)
+  have hlim := (tends_prodN hg k).add_const (hartleyCoefficient b k) |>.sub (tends_spike hf hB
+    hb i k)
   rw [sub_zero] at hlim
   refine tendsto_nhds_unique hlim ?_
   refine ((tends_prodN hf (-k)).const_smul _).congr fun n => ?_
@@ -443,4 +446,4 @@ end Yamabe.Boundary.TorusJet.Cut
 
 end
 
-end OAI
+end ExoticFourSphere

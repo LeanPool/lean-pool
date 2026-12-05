@@ -9,9 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Connection
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionSlice
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 
-namespace OAI
-
 /-! Smoothness iff slice smoothness at an isolated parameter. -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -64,7 +64,8 @@ theorem smoothFrameAt_iff_slice (ht : IsOpen ({t} : Set T)) :
 
 theorem smoothBundleMapWithin_iff_slice (ht : IsOpen ({t} : Set T)) :
     P.SmoothBundleMapWithin Q n k s (t, x) ↔
-      (P.pull (Prod.mk t)).SmoothBundleMapWithin (Q.pull (Prod.mk t)) n (k ∘ Prod.mk t) (Prod.mk t ⁻¹' s) x :=
+      (P.pull (Prod.mk t)).SmoothBundleMapWithin (Q.pull (Prod.mk t)) n (k ∘ Prod.mk t) (Prod.mk
+        t ⁻¹' s) x :=
   smoothWithin_iff_slice ht
 
 theorem smoothBundleMapAt_iff_slice (ht : IsOpen ({t} : Set T)) :
@@ -87,7 +88,8 @@ theorem regularWithin_iff_slice (ht : IsOpen ({t} : Set T)) :
   unfold RegularWithin
   rw [eventually_iff_slice ht]
   refine and_congr .rfl (eventually_congr (.of_forall fun y => and_congr .rfl ?_))
-  rw [smoothFrameWithin_iff_slice ht, show Prod.mk t ⁻¹' insert (t, x) s = insert x (Prod.mk t ⁻¹' s) by
+  rw [smoothFrameWithin_iff_slice ht, show Prod.mk t ⁻¹' insert (t, x) s
+    = insert x (Prod.mk t ⁻¹' s) by
     ext; simp]
   rfl
 
@@ -116,4 +118,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

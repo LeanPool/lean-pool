@@ -7,11 +7,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.CovariantJets
 public import Mathlib.Analysis.Convex.Star
 
-namespace OAI
-
 /-! Predicates for radial gauge estimates. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -41,4 +39,4 @@ end Yamabe.Uhlenbeck.RadialGauge
 
 end
 
-end OAI
+end ExoticFourSphere

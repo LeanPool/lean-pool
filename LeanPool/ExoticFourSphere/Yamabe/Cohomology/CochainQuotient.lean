@@ -13,8 +13,6 @@ import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.Algebra.Module.Projective
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 
-namespace OAI
-
 /-!
 # Alexander–Spanier cochains, as a quotient
 
@@ -28,6 +26,8 @@ degrees avoids transports.
 We do *not* use the assertion that every cochain is the sum of its homogeneous
 components.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -66,7 +66,9 @@ lemma agrees_iff :
     unfold Agrees
     ext x l
     simp only [pull_run]
-    exact h x x.property _ (by simp; exact fun _ hy _ => hy)
+    exact h x x.property _ (by
+      simp only [List.map_subtype, List.map_id_fun', id_eq, List.mem_unattach, forall_exists_index]
+      exact fun _ hy _ => hy)
 
 lemma Agrees.mono (h : Agrees s a b) (ht : t ⊆ s) : Agrees t a b :=
   agrees_iff.mpr fun x hx l hl => agrees_iff.mp h x (ht hx) l (fun y hy => ht (hl y hy))
@@ -284,4 +286,4 @@ end Yamabe.Cohomology.AlexanderSpanier
 
 end
 
-end OAI
+end ExoticFourSphere

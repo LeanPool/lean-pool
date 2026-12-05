@@ -11,7 +11,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SpaceLocalDiffeomorphis
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Local
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Parametric.Basic
 
-namespace OAI
+/-!
+# Pants: Surface
+-/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Surgery.Pants
 
@@ -68,7 +72,7 @@ public theorem continuousAt_unpanel (ha : a ∈ panel b '' W) :
   intro t ht
   obtain ⟨s, hst, ho, ha'⟩ := mem_nhds_iff.mp ht
   have h := isOpen_image_panel b inter_subset_left (isOpen_W.inter ho)
-  show (unpanel b) ⁻¹' t ∈ 𝓝 a
+  change (unpanel b) ⁻¹' t ∈ 𝓝 a
   refine mem_of_superset (h.mem_nhds ⟨_, ⟨unpanel_mem ha, ha'⟩, panel_unpanel ha⟩) ?_
   rintro _ ⟨x, ⟨hx, hs⟩, rfl⟩
   rw [mem_preimage, unpanel_panel b hx]
@@ -211,4 +215,4 @@ public instance : Boundaryless Pants :=
 
 end Yamabe.Surgery.Pants
 
-end OAI
+end ExoticFourSphere

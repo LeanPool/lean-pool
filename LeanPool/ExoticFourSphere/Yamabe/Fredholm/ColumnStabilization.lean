@@ -4,11 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: OpenAI
 -/
 module
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.OrientationLimits
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.IteratedAugmentation
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.SubspaceLimits
-
-namespace OAI
 
 /-!
 # Column stabilization
@@ -18,6 +17,8 @@ to convergence of oriented kernels, prove invariance under quasi-isomorphism and
 column addition. Then for general Fredholm operators, surjectify by column addition.
 The key step is independence of stabilization, proved using double stabilization.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 public section
@@ -38,7 +39,8 @@ namespace DetOrientation
 /-- Convergence of orientations via kernel convergence on the surjective locus. -/
 @[expose] def KernelOrientationLimit (l : Filter X) (f : X → E →L[ℝ] F)
     (s : ∀ i, DetOrientation (f i)) (L : E →L[ℝ] F) (o : DetOrientation L) : Prop :=
-  SubspaceLimit l (fun i => (f i).ker) (fun i => kernelOrientation _ (s i)) L.ker (kernelOrientation L o)
+  SubspaceLimit l (fun i => (f i).ker) (fun i => kernelOrientation _ (s i)) L.ker
+    (kernelOrientation L o)
 
 variable {s t : ∀ i, DetOrientation (f i)} {o : DetOrientation L}
 
@@ -53,7 +55,8 @@ theorem KernelOrientationLimit.ev_eq (h : KernelOrientationLimit l f s L o)
   filter_upwards [h, SubspaceLimit.eventually_eq ht c] with i hi ht
   exact (kernelOrientation (f i)).injective (hi.symm.trans ht)
 
-theorem kernelOrientationLimit_congr {p : DetOrientation L} (hp : o = p) (e : ∀ᶠ i in l, s i = t i) :
+theorem kernelOrientationLimit_congr {p : DetOrientation L} (hp : o = p) (e : ∀ᶠ i in l, s i
+  = t i) :
     KernelOrientationLimit l f s L o ↔ KernelOrientationLimit l f t L p := by
   subst p
   exact ⟨fun h => h.congr e, fun h => h.congr (e.mono fun _ => Eq.symm)⟩
@@ -66,10 +69,12 @@ theorem KernelOrientationLimit.smul (h : KernelOrientationLimit l f s L o) (a : 
 section Slim
 variable [CompleteSpace E] [CompleteSpace F]
 
-theorem exists_kernelOrientationLimit (hL : L.IsFredholm) (hs : Surjective L) (hf : Tendsto f l (𝓝 L))
+theorem exists_kernelOrientationLimit (hL : L.IsFredholm) (hs : Surjective L) (hf
+  : Tendsto f l (𝓝 L))
     (o : DetOrientation L) : ∃ s, KernelOrientationLimit l f s L o := by
   obtain ⟨c⟩ := has_chart hL hs hf
-  refine ⟨fun i => (kernelOrientation _).symm (LinearOrientation.fmap (c.map i) (kernelOrientation L o)), c, ?_⟩
+  refine ⟨fun i => (kernelOrientation _).symm (LinearOrientation.fmap (c.map i)
+    (kernelOrientation L o)), c, ?_⟩
   exact Eventually.of_forall fun i => (SignEquiv.apply_symm_apply ..).symm
 
 theorem kernelOrientationLimit_iff_row [CompleteSpace W] {r : E →L[ℝ] W} {g : X → E →L[ℝ] W}
@@ -79,7 +84,8 @@ theorem kernelOrientationLimit_iff_row [CompleteSpace W] {r : E →L[ℝ] W} {g 
       ∀ᶠ i in l, LinearOrientation.fmap (row (f i) (g i)) (kernelOrientation _ (s i)) =
         LinearOrientation.fmap (row L r) (kernelOrientation L o) := by
   obtain ⟨c, e⟩ := row_chart hL hb hf hg
-  refine Iff.trans (b := ∀ᶠ i in l, LinearOrientation.fmap (c.map i) (kernelOrientation L o) = kernelOrientation _ (s i))
+  refine Iff.trans (b := ∀ᶠ i in l, LinearOrientation.fmap (c.map i) (kernelOrientation L o)
+    = kernelOrientation _ (s i))
     ⟨fun h => SubspaceLimit.eventually_eq h c, fun h => ⟨c,h⟩⟩ ?_
   apply eventually_congr
   filter_upwards [e, c.bijective, (hf.clmProdBlock hg).eventually (bijective_eventually hb)]
@@ -97,7 +103,8 @@ theorem kernelOrientationLimit_map_iff (hL : L.IsFredholm) (hs : Surjective L)
     (hf : Tendsto f l (𝓝 L))
     (hp : JointConvergence l p P)
     (hq : L.IsQuasiIso L' P Q) (he : ∀ᶠ i in l, (f i).IsQuasiIso (f' i) (p i) (q i)) :
-    KernelOrientationLimit l f' (fun i => map _ _ (p i) (q i) (s i)) L' (map L L' P Q o) ↔ KernelOrientationLimit l f s L o := by
+    KernelOrientationLimit l f' (fun i => map _ _ (p i) (q i) (s i)) L' (map L L' P Q o) ↔
+      KernelOrientationLimit l f s L o := by
   have push (t) (h : KernelOrientationLimit l f t L o) :
       KernelOrientationLimit l f' (fun i => map _ _ (p i) (q i) (t i)) L' (map L L' P Q o) := by
     rw [KernelOrientationLimit, kernelOrientation_map hs]
@@ -108,7 +115,8 @@ theorem kernelOrientationLimit_map_iff (hL : L.IsFredholm) (hs : Surjective L)
       change Tendsto _ _ (𝓝 (L.kerMap L' P y).val)
       rw [kerMap_apply hq.comm]
       exact (hp hxy).congr' <| he.mono fun i hi => (kerMap_apply hi.comm (x i)).symm
-    · exact (hf.eventually (hL.eventually_surjective hs)).mono fun _ hi => (kernelOrientation_map hi _).symm
+    · exact (hf.eventually (hL.eventually_surjective hs)).mono fun _ hi =>
+      (kernelOrientation_map hi _).symm
   refine ⟨fun h => ?_, push s⟩
   obtain ⟨t, ht⟩ := exists_kernelOrientationLimit hL hs hf o
   exact ht.congr (((push t ht).ev_eq h).mono fun i hi => (map _ _ _ _).injective hi)
@@ -139,7 +147,8 @@ the parameter orientation. -/
 theorem frameOrientation_kernelOrientation [FiniteDimensional ℝ V] (hL : L.IsFredholm)
     {r : E →L[ℝ] W} (hb : Bijective (L.prod r)) (C : V →L[ℝ] F)
     (o : DetOrientation L) (v : LinearOrientation V) :
-    LinearOrientation.fmap (row (L.coprod C) (r.prodMap (.id ℝ V))) (kernelOrientation _ (augment L C o v)) =
+    LinearOrientation.fmap (row (L.coprod C) (r.prodMap (.id ℝ V))) (kernelOrientation _
+      (augment L C o v)) =
       LinearOrientation.prod (LinearOrientation.fmap (row L r) (kernelOrientation L o)) v := by
   have := hL.ker_finiteDimensional
   have hb₀ := bijective_row hb
@@ -158,7 +167,8 @@ theorem frameOrientation_kernelOrientation [FiniteDimensional ℝ V] (hL : L.IsF
     LinearOrientation.fmap_of_bijective hb₀, LinearOrientation.fmap_of_bijective hb₁]
   change LinearOrientation.map e' _ = LinearOrientation.prod (LinearOrientation.map e _) _
   unfold k
-  rw [LinearOrientation.map_trans_apply, LinearOrientation.map_map_symm, LinearOrientation.map_prodCongr, LinearOrientation.map_refl]
+  rw [LinearOrientation.map_trans_apply, LinearOrientation.map_map_symm,
+    LinearOrientation.map_prodCongr, LinearOrientation.map_refl]
   rfl
 
 /-- Convergence of determinant orientations by adding columns. -/
@@ -208,7 +218,8 @@ theorem test_kernelOrientation (hL : L.IsFredholm) (hf : Tendsto f l (𝓝 L))
   have hb := prod_defaultRow hL hs
   rw [kernelOrientationLimit_iff_row hL hb hf tendsto_const_nhds]
   unfold ColumnTest
-  rw [kernelOrientationLimit_iff_row (hL.coprod C) (augment_border hb C) (hf.clmCoprodBlock hc) tendsto_const_nhds]
+  rw [kernelOrientationLimit_iff_row (hL.coprod C) (augment_border hb C) (hf.clmCoprodBlock hc)
+    tendsto_const_nhds]
   apply eventually_congr
   filter_upwards [eventually_fredholm hL hf,
     (hf.clmProdBlock tendsto_const_nhds).eventually (bijective_eventually hb)]
@@ -230,7 +241,8 @@ theorem test_map
     {c' : X → W →L[ℝ] F'} {C' : W →L[ℝ] F'}
     (r : V →L[ℝ] W) (hr : Bijective r)
     (hC : ∀ x, C' (r x) = Q (C x))
-    (hec : ∀ᶠ i in l, ∀ x, c' i (r x) = q i (c i x)) (v : LinearOrientation V) (w : LinearOrientation W) :
+    (hec : ∀ᶠ i in l, ∀ x, c' i (r x) = q i (c i x)) (v : LinearOrientation V) (w
+      : LinearOrientation W) :
     ColumnTest l f' (fun i => map _ _ (p i) (q i) (s i)) L' (map _ _ P Q o) c' C' w ↔
       ColumnTest l f s L o c C v := by
   have he' := (he.and hec).mono fun _ ⟨h,e⟩ => h.coprod hr e
@@ -267,7 +279,8 @@ theorem test_double
     (v : LinearOrientation V) (w : LinearOrientation W) :
     ColumnTest l (fun i => (f i).coprod (c i)) (fun i => augment _ _ (s i) v)
       (L.coprod C) (augment L C o v) d D w ↔
-    ColumnTest l f s L o (fun i => (c i).coprod (d i)) (C.coprod D) (LinearOrientation.prod v w) := by
+    ColumnTest l f s L o (fun i => (c i).coprod (d i)) (C.coprod D) (LinearOrientation.prod v w)
+      := by
   unfold ColumnTest
   refine (kernelOrientationLimit_map_iff ((hL.coprod C).coprod D) hs
     ((hf.clmCoprodBlock hc).clmCoprodBlock hd) JointConvergence.const (quasi_assoc L C D)
@@ -281,7 +294,8 @@ theorem test_extend
     (hc : Tendsto c l (𝓝 C)) (hd : Tendsto d l (𝓝 D))
     (v : LinearOrientation V) (w : LinearOrientation W) :
     ColumnTest l f s L o c C v ↔
-    ColumnTest l f s L o (fun i => (c i).coprod (d i)) (C.coprod D) (LinearOrientation.prod v w) := by
+    ColumnTest l f s L o (fun i => (c i).coprod (d i)) (C.coprod D) (LinearOrientation.prod v w)
+      := by
   rw [← test_double hL hf (surjective_coprod hC D) hc hd,
     test_kernelOrientation (hL.coprod C) (hf.clmCoprodBlock hc) hC hd]
   rfl
@@ -317,8 +331,10 @@ theorem iff_test (hL : L.IsFredholm) (hf : Tendsto f l (𝓝 L))
     DeterminantLimit l f s L o ↔ ColumnTest l f s L o c C v := by
   have h := defaultColumn_spec hL
   have hb := prod_defaultRow (hL.coprod _) h
-  have hi := test_indep (s := s) (o := o) hL hf hs h hc tendsto_const_nhds v (LinearOrientation.pos _)
-  have hr := test_row (s := s) (o := o) hL hf tendsto_const_nhds hb tendsto_const_nhds (LinearOrientation.pos _)
+  have hi := test_indep (s := s) (o := o) hL hf hs h hc tendsto_const_nhds v
+    (LinearOrientation.pos _)
+  have hr := test_row (s := s) (o := o) hL hf tendsto_const_nhds hb tendsto_const_nhds
+    (LinearOrientation.pos _)
   have e : DeterminantLimit l f s L o ↔ ∀ᶠ i in l, frameIdentification L (f i) (s i) = o :=
     ⟨ev_rel, rel hL hf⟩
   refine e.trans (Iff.trans ?_ (hi.trans hr).symm)
@@ -328,21 +344,24 @@ theorem iff_chart [CompleteSpace W] (hL : L.IsFredholm) (hf : Tendsto f l (𝓝 
     (hc : Tendsto c l (𝓝 C))
     {r : E × V →L[ℝ] W} {g : X → E × V →L[ℝ] W}
     (hb : Bijective ((L.coprod C).prod r)) (hg : Tendsto g l (𝓝 r)) (v : LinearOrientation V) :
-    DeterminantLimit l f s L o ↔ ∀ᶠ i in l, frameOrientation (f i) (c i) (g i) v (s i) = frameOrientation L C r v o :=
+    DeterminantLimit l f s L o ↔ ∀ᶠ i in l, frameOrientation (f i) (c i) (g i) v (s i)
+      = frameOrientation L C r v o :=
   (iff_test hL hf ((bijective_prod_iff _).mp hb).1 hc v).trans (test_row hL hf hc hb hg v)
 
 /-- On the surjective locus, convergence is equivalent to convergence of
 kernel orientations under any continuous trivialization of the kernels. -/
 theorem surjective_iff (hL : L.IsFredholm) (hf : Tendsto f l (𝓝 L)) (hs : Surjective L) :
     DeterminantLimit l f s L o ↔
-      SubspaceLimit l (fun i => (f i).ker) (fun i => kernelOrientation _ (s i)) L.ker (kernelOrientation L o) := by
+      SubspaceLimit l (fun i => (f i).ker) (fun i => kernelOrientation _ (s i)) L.ker
+        (kernelOrientation L o) := by
   obtain ⟨_,D,hD⟩ := hL.exists_column
   have hi := iff_test (s := s) (o := o) hL hf hD tendsto_const_nhds (LinearOrientation.pos _)
   have he := hi.trans (test_kernelOrientation hL hf hs tendsto_const_nhds _)
   exact he
 
 theorem kernel (h : DeterminantLimit l f s L o) (hs : Surjective L) :
-    SubspaceLimit l (fun i => (f i).ker) (fun i => kernelOrientation _ (s i)) L.ker (kernelOrientation L o) :=
+    SubspaceLimit l (fun i => (f i).ker) (fun i => kernelOrientation _ (s i)) L.ker
+      (kernelOrientation L o) :=
   (surjective_iff h.fred h.tends hs).mp h
 
 theorem row_iff [CompleteSpace W] (hL : L.IsFredholm) (hf : Tendsto f l (𝓝 L))
@@ -402,11 +421,13 @@ namespace DetOrientation
 
 theorem germ [CompleteSpace W] (hL : L.IsFredholm)
     {r : E × V →L[ℝ] W} (hb : Bijective ((L.coprod C).prod r)) (v : LinearOrientation V) :
-    ∀ᶠ M in 𝓝 L, ∀ p, frameOrientation L C r v (frameIdentification L M p) = frameOrientation M C r v p := by
+    ∀ᶠ M in 𝓝 L, ∀ p, frameOrientation L C r v (frameIdentification L M p)
+      = frameOrientation M C r v p := by
   let o := plus L
   filter_upwards [(DeterminantLimit.of_rel hL tendsto_id o).ev_chart tendsto_const_nhds hb
     tendsto_const_nhds v] with M h
-  have e : (frameIdentification L M).trans (frameOrientation L C r v) = frameOrientation M C r v := by
+  have e : (frameIdentification L M).trans (frameOrientation L C r v) = frameOrientation M C r v
+    := by
     apply SignEquiv.ext_at ((frameIdentification L M).symm o)
     rw [SignEquiv.trans_apply, SignEquiv.apply_symm_apply]
     exact h.symm
@@ -422,7 +443,8 @@ theorem germ_near [CompleteSpace W] (hL : L.IsFredholm)
   exact germ h.1 hb v
 
 theorem rel_triangle (hL : L.IsFredholm) :
-    ∀ᶠ M in 𝓝 L, ∀ᶠ N in 𝓝 M, ∀ p, frameIdentification L M (frameIdentification M N p) = frameIdentification L N p := by
+    ∀ᶠ M in 𝓝 L, ∀ᶠ N in 𝓝 M, ∀ p, frameIdentification L M (frameIdentification M N p)
+      = frameIdentification L N p := by
   let C := (defaultColumn L).2
   let r := defaultRow (L.coprod C)
   have hb := prod_defaultRow (hL.coprod C) (defaultColumn_spec hL)
@@ -453,7 +475,8 @@ theorem map_joint_iff (hL : L.IsFredholm) (hf : Tendsto f l (𝓝 L))
     (hf' : Tendsto f' l (𝓝 L')) (hp : JointConvergence l p P)
     (hq : ∀ y, Tendsto (fun i => q i y) l (𝓝 (Q y)))
     (h : L.IsQuasiIso L' P Q) (he : ∀ᶠ i in l, (f i).IsQuasiIso (f' i) (p i) (q i)) :
-    DeterminantLimit l f' (fun i => DetOrientation.map _ _ (p i) (q i) (s i)) L' (DetOrientation.map _ _ P Q o) ↔
+    DeterminantLimit l f' (fun i => DetOrientation.map _ _ (p i) (q i) (s i)) L'
+      (DetOrientation.map _ _ P Q o) ↔
     DeterminantLimit l f s L o := by
   obtain ⟨n,D,hD⟩ := hL.exists_column
   let r := ContinuousLinearMap.id ℝ (Fin n → ℝ)
@@ -470,13 +493,15 @@ theorem map_joint_iff (hL : L.IsFredholm) (hf : Tendsto f l (𝓝 L))
 theorem map_joint (ho : DeterminantLimit l f s L o) (hf' : Tendsto f' l (𝓝 L'))
     (hp : JointConvergence l p P) (hq : JointConvergence l q Q)
     (h : L.IsQuasiIso L' P Q) (he : ∀ᶠ i in l, (f i).IsQuasiIso (f' i) (p i) (q i)) :
-    DeterminantLimit l f' (fun i => DetOrientation.map _ _ (p i) (q i) (s i)) L' (DetOrientation.map _ _ P Q o) :=
+    DeterminantLimit l f' (fun i => DetOrientation.map _ _ (p i) (q i) (s i)) L'
+      (DetOrientation.map _ _ P Q o) :=
   (map_joint_iff ho.fred ho.tends hf' hp (fun _ => hq tendsto_const_nhds) h he).mpr ho
 
 theorem map_iff (hL : L.IsFredholm) (hf : Tendsto f l (𝓝 L)) (hf' : Tendsto f' l (𝓝 L'))
     (hp : Tendsto p l (𝓝 P)) (hq : Tendsto q l (𝓝 Q))
     (h : L.IsQuasiIso L' P Q) (he : ∀ᶠ i in l, (f i).IsQuasiIso (f' i) (p i) (q i)) :
-    DeterminantLimit l f' (fun i => DetOrientation.map _ _ (p i) (q i) (s i)) L' (DetOrientation.map _ _ P Q o) ↔
+    DeterminantLimit l f' (fun i => DetOrientation.map _ _ (p i) (q i) (s i)) L'
+      (DetOrientation.map _ _ P Q o) ↔
     DeterminantLimit l f s L o :=
   map_joint_iff hL hf hf' (jointCL hp) (fun _ => tendsto_applyL hq tendsto_const_nhds) h he
 
@@ -484,7 +509,8 @@ theorem map_iff (hL : L.IsFredholm) (hf : Tendsto f l (𝓝 L)) (hf' : Tendsto f
 theorem map (ho : DeterminantLimit l f s L o) (hf' : Tendsto f' l (𝓝 L'))
     (hp : Tendsto p l (𝓝 P)) (hq : Tendsto q l (𝓝 Q))
     (h : L.IsQuasiIso L' P Q) (he : ∀ᶠ i in l, (f i).IsQuasiIso (f' i) (p i) (q i)) :
-    DeterminantLimit l f' (fun i => DetOrientation.map _ _ (p i) (q i) (s i)) L' (DetOrientation.map _ _ P Q o) :=
+    DeterminantLimit l f' (fun i => DetOrientation.map _ _ (p i) (q i) (s i)) L'
+      (DetOrientation.map _ _ P Q o) :=
   ho.map_joint hf' (jointCL hp) (jointCL hq) h he
 
 end DeterminantLimit
@@ -501,4 +527,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,16 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.DualSheets
 
-namespace OAI
+/-! Testing each algebraic intersection with a pushed parallel blue sphere. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Testing each algebraic intersection with a pushed parallel blue sphere. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -46,7 +45,8 @@ lemma DualExteriors.exists_parallel_map (w : DualExteriors l p) (j : I) :
        self_mem_nhdsWithin).exists
  have u : b ≠ 0 := u
  refine ⟨fun x => p j (e x, b), t.trans ?_,
-   fun _ _ => (w.rightAdmissible.mem_openExterior_iff (z := (_, b)) (mem_closedBall_zero_iff.mp h₂)).mpr u,
+   fun _ _ => (w.rightAdmissible.mem_openExterior_iff (z := (_, b)) (mem_closedBall_zero_iff.mp
+     h₂)).mpr u,
    by beta_reduce; rw[a]; exact h₁⟩
 
  let f : ℝ×twoSphere → attachingChartDomain 3 2 := fun z => (e z.2, z.1 • b)
@@ -76,7 +76,8 @@ lemma DualExteriors.exists_parallelSphere (w : DualExteriors l p)
     ((compactOpenNhds_rel isCompact_univ a.swap.cont w.rightAdmissible.isOpen_openExterior b).and
     (compactOpenNhds_open isCompact_singleton (subset_univ _) w.leftAdmissible.isOpen_openExterior
       (mapsTo_singleton.mpr r)))).exists
- have h : Continuous q := continuous_iff_continuousAt.mpr fun x => (m.smoothAt x trivial).continuousAt
+ have h : Continuous q := continuous_iff_continuousAt.mpr fun x =>
+   (m.smoothAt x trivial).continuousAt
  have v := n h.continuousOn ∅ (by simp)
  refine ⟨q, a.trans (v.weaken Subset.rfl (subset_univ _) Subset.rfl),
       fun x => m.smoothAt x trivial, t (mem_singleton _), fun _ => v.swap.maps trivial,
@@ -113,13 +114,16 @@ lemma ParallelSphere.exists_meridian_test {q : twoSphere → M} (s : ParallelSph
 
  · have u : sphereParam z ∈ K := (n _).mp t
    exact ((inverseGerms_sphereParam z).localDiffeoAt.join (h.localDiffeoAt _ u)).join
-      (localDiffeoAt_stereographicCoords (ne_of_eq_of_ne ((h.northPreimage _).mpr u) north_ne_south))
+      (localDiffeoAt_stereographicCoords (ne_of_eq_of_ne ((h.northPreimage _).mpr u)
+        north_ne_south))
  rw[Finset.sum_image (show InjOn stereographicCoords ↑K from
-     (show LeftInvOn sphereParam stereographicCoords ↑K from fun _ t => sphereParam_stereographicCoords (r t)).injOn),
+     (show LeftInvOn sphereParam stereographicCoords ↑K from fun _ t =>
+       sphereParam_stereographicCoords (r t)).injOn),
       h.degree_eq_sum_localSigns]
  refine Finset.sum_congr rfl fun x a =>?_
  have b : sphereParam (stereographicCoords x) ∈ K := by rwa[sphereParam_stereographicCoords (r a)]
- rw [show (stereographicCoords ∘ d) ∘ q ∘ sphereParam = stereographicCoords ∘ (d ∘ q) ∘ sphereParam from rfl,
+ rw [show (stereographicCoords ∘ d) ∘ q ∘ sphereParam = stereographicCoords ∘ (d ∘ q) ∘
+   sphereParam from rfl,
      localSign_stereographicCoordinates (h.localDiffeoAt _ b) ((h.northPreimage _).mpr b),
      sphereParam_stereographicCoords (r a)]
 
@@ -129,4 +133,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

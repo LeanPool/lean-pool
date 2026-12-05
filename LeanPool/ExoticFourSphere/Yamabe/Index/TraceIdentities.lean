@@ -8,9 +8,9 @@ module
 public import Mathlib.Analysis.Quaternion
 public import Mathlib.LinearAlgebra.Trace
 
-namespace OAI
-
 /-! Some elementary real trace identities for the coefficient computation. -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Index.Character
 
@@ -76,7 +76,7 @@ public lemma tr_complex (f : End ℝ M) (e : M ≃ₗ[ℝ] (ι → ℂ)) (a : ι
   rw [← LinearMap.trace_conj' f e, tr_pi, Complex.re_sum, Finset.mul_sum]
   exact Finset.sum_congr rfl fun i _ => h' _ _ (h i)
 
-private lemma tracial (t : ℍ[ℝ] →ₗ[ℝ] ℝ) (tc : ∀ a b, t (a*b) = t (b*a)) (q : ℍ[ℝ]) :
+private lemma tracial (t : ℍ[ℝ] →ₗ[ℝ] ℝ) (tc : ∀ a b, t (a * b) = t (b * a)) (q : ℍ[ℝ]) :
     t q = q.re * t 1 := by
   let i : ℍ[ℝ] := ⟨0,1,0,0⟩
   let j : ℍ[ℝ] := ⟨0,0,1,0⟩
@@ -121,4 +121,4 @@ public lemma tr_quat (f : End ℝ ℍ) (a b : ℍ)
 
 end Yamabe.Index.Character
 
-end OAI
+end ExoticFourSphere

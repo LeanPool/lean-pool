@@ -8,13 +8,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.CovariantJets
 import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.RadialFlat
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.CovariantDerivative
 
-namespace OAI
-
 /-! Basic operations and chain rule for gauge-covariant coordinate derivatives. -/
+
+namespace ExoticFourSphere
 
 public section
 
-set_option autoImplicit false
 
 namespace Yamabe.Uhlenbeck.RadialGauge
 
@@ -118,7 +117,8 @@ theorem RegularConnection.pot_smooth (hn : RegularConnection P A s) (hg : P.Smoo
   apply SmoothOn.contDiffOn
   intro y hy
   have h := (smoothConnectionWithin_univ hn hy).potentialWithin (mem_univ _) univ_ud
-    ((bundle_regularWithin_univ hn hy).of_le le_top) ((frame_smoothWithin_univ hn.op hg hy).of_le le_top)
+    ((bundle_regularWithin_univ hn hy).of_le le_top) ((frame_smoothWithin_univ hn.op hg
+      hy).of_le le_top)
   rw [tb] at h
   exact h.mono (subset_univ _)
 
@@ -150,7 +150,8 @@ theorem RegularConnection.normal_frame (hn : RegularConnection P A s) (hx : x �
     ∃ t ⊆ s, IsOpen t ∧ x ∈ t ∧
       ∃ g, P.SmoothFrameOn ⊤ g t ∧ g x = 1 ∧ P.potential g A x = 0 := by
   obtain ⟨g, hg, hxg, ha⟩ := P.normal_frame ⊤ (mem_univ x) univ_ud (hn.pb.self hx) A
-  obtain ⟨u, hu, hgu⟩ := Bundle.SmoothFrameAt.exists_smoothFrameOn hg (bundle_regularWithin_univ hn hx)
+  obtain ⟨u, hu, hgu⟩ := Bundle.SmoothFrameAt.exists_smoothFrameOn hg (bundle_regularWithin_univ
+    hn hx)
   obtain ⟨t, hts, ht, hxt⟩ := mem_nhds_iff.mp (inter_mem (hn.op.mem_nhds hx) hu)
   exact ⟨t, hts.trans inter_subset_left, ht, hxt, g,
     hgu.mono (hts.trans inter_subset_right), hxg, ha⟩
@@ -289,4 +290,4 @@ end Yamabe.Uhlenbeck.RadialGauge
 
 end
 
-end OAI
+end ExoticFourSphere

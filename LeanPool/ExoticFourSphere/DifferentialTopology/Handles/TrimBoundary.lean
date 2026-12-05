@@ -9,13 +9,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.ReplaceBase
 
 /-! Restriction of a tower along a smaller attaching circle. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -35,20 +34,25 @@ structure LocalSheetModel (t : FramedSurface) (z : ScaledDisk) (f : ambientSelfM
   fixed:∀x∈t.sites.axisCircles,w=ᶠ[𝓝 (x,0)]t.chart
   image_eq : w '' t.sites.zeroSectionOver z.closedDisk = A
 
-variable {z : ScaledDisk} {A : Set complexTwoSpace} {t : FramedSurface} {f : ambientSelfMap} {w : t.sites.ambientSurface × ℂ → complexTwoSpace}
+variable {z : ScaledDisk} {A : Set complexTwoSpace} {t : FramedSurface} {f : ambientSelfMap} {w
+  : t.sites.ambientSurface × ℂ → complexTwoSpace}
 
 lemma realize_pattern
     (y : LocalSheetModel t z f A w) :
-    ∃ r : FramedSurface, t.Reparametrization r z.compose ∧ r.image = A ∧ SameBoundaryGerm r.attachingBoundary.chart f := by
+    ∃ r : FramedSurface, t.Reparametrization r z.compose ∧ r.image = A ∧
+      SameBoundaryGerm r.attachingBoundary.chart f := by
  obtain ⟨C, h⟩ := t.sites.exists_rescaled_handleSites _ y.fits
- have d : BijOn z.compose C.sites t.sites.sites := by rw [←h]; exact z.injective_compose.injOn.bijOn_image
+ have d : BijOn z.compose C.sites t.sites.sites := by rw [←h]; exact
+   z.injective_compose.injOn.bijOn_image
 
  have g := HandleSites.CompatibleSites.compatible_of_image_eq h
  let link := Prod.map (C.inclusion t.sites z) (id (α := ℂ))
  let v := w ∘ link
  have c : DiffeoOn link C.zeroSection := g.diffeoOn_surface.prodMap (DiffeoOn.id _)
  have j : link '' C.zeroSection = t.sites.zeroSectionOver z.closedDisk := by
-   rw[HandleSites.zeroSection, HandleSites.zeroSectionOver,←HandleSites.image_surface_eq_surfaceOver h, show link = Prod.map (C.inclusion t.sites z) id from rfl,
+   rw[HandleSites.zeroSection,
+     HandleSites.zeroSectionOver,←HandleSites.image_surface_eq_surfaceOver h, show link
+     = Prod.map (C.inclusion t.sites z) id from rfl,
     prodMap_image_prod, image_id]
 
  have E : SameBoundaryGerm (v ∘ C.thickenedBase) f := by
@@ -66,7 +70,8 @@ lemma realize_pattern
    have n := d.mapsTo i
    have s := t.smoothTwists _ n u
    have a := C.inclusion_outletChart g i u s
-   have m := t.sites.relative_outlet_framing (⟨_, n⟩, u) s (fun x => y.fixed _ (t.sites.generatingCircle_axisCircles n u x))
+   have m := t.sites.relative_outlet_framing (⟨_, n⟩, u) s (fun x =>
+     y.fixed _ (t.sites.generatingCircle_axisCircles n u x))
    exact SameBoundaryGerm.trans (a.fun_comp w) m
  let r : FramedSurface := ⟨C, v,
      c.join y.chart (Set.mapsTo_iff_image_subset.mpr j.subset),
@@ -82,7 +87,8 @@ end FramedSurface
 namespace Tower
 variable {m : StageType} (r : TowerStage m)
    (h : r.Outlet → Tower)
-   {A B : Set complexTwoSpace} {z : ScaledDisk} {f : ambientSelfMap} {w : r.surface.sites.ambientSurface × ℂ → complexTwoSpace}
+   {A B : Set complexTwoSpace} {z : ScaledDisk} {f : ambientSelfMap} {w
+     : r.surface.sites.ambientSurface × ℂ → complexTwoSpace}
 lemma replace_stage_pattern (o : (attach r h).Admissible)
      (p : r.surface.LocalSheetModel z f A w)
      (safe : Disjoint A (upperStages r h)) :
@@ -96,15 +102,14 @@ end Tower
 end DifferentialTopology.Handles
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -123,7 +128,8 @@ variable {s : ℝ}
 def ScaledDisk.centered (d : 0<s) : ScaledDisk := ⟨0, s, d⟩
 lemma ScaledDisk.validScales_rescaled (d : 0<s) : (centered d).extendNormal = radialScaling s := by
   ext x <;> simp [extendNormal, parametrize, centered, radialScaling_eq]
-lemma ScaledDisk.closedDisk_centered (d : 0<s) : (centered d).closedDisk = Handles.closedDisk s := by
+lemma ScaledDisk.closedDisk_centered (d : 0<s) : (centered d).closedDisk = Handles.closedDisk s
+  := by
   ext x
   rw[closedDisk, mem_image_iff, mem_closedUnitDisk_iff, closedDisk_mem]
   simp [inverse, parametrize, centered, abs_of_pos d]
@@ -160,18 +166,23 @@ lemma trimmed_margin :
       (show x ∈ (ball 0 1)ᶜ from fun q => (mem_ball_zero_iff.mp q).ne (mem_unitCircleSet.mp i))
       C.puncturedPlane_mem_nhds_exterior
    filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds e,
-      (C.diffeoOn_planeInclusion.smoothAt _ (C.puncturedDisk_subset_chart (C.unitCircle_subset_puncturedDisk i))).continuousAt.continuousWithinAt
-         (s := closedUnitDisk) (C.isCompact_handles.isClosed.isOpen_compl.mem_nhds n)] with y a b e using ⟨⟨a, b⟩, e⟩
+      (C.diffeoOn_planeInclusion.smoothAt _ (C.puncturedDisk_subset_chart
+        (C.unitCircle_subset_puncturedDisk i))).continuousAt.continuousWithinAt
+         (s := closedUnitDisk) (C.isCompact_handles.isClosed.isOpen_compl.mem_nhds n)] with y a
+           b e using ⟨⟨a, b⟩, e⟩
 
 lemma trimmed_interior
    (m :∀ z ∈ closedUnitAnnulus s, z ∈ C.puncturedDisk ∧ C.planeInclusion z ∉ C.handles)
-   {z : ℂ} (a : z ∈ closedUnitAnnulus s) (v : C.planeInclusion z ∈ C.surfaceOver (closedDisk s)) :‖z‖ ≤ s := by
+   {z : ℂ} (a : z ∈ closedUnitAnnulus s) (v : C.planeInclusion z ∈ C.surfaceOver (closedDisk s))
+     :‖z‖ ≤ s := by
    rcases v with ⟨y, ⟨i, h⟩, w⟩|e
-   · exact C.diffeoOn_planeInclusion.injOn (C.puncturedPlane_subset_chart h) (C.puncturedDisk_subset_chart (m z a).1) w ▸ closedDisk_mem.mp i
+   · exact C.diffeoOn_planeInclusion.injOn (C.puncturedPlane_subset_chart h)
+     (C.puncturedDisk_subset_chart (m z a).1) w ▸ closedDisk_mem.mp i
    exact ((m z a).2 e).elim
 
 lemma trimmed_cover {y : C.ambientSurface × ℂ} (v : y ∈ C.zeroSection) :
-     y ∈ C.zeroSectionOver (closedDisk s) ∨ ∃ x ∈ zeroSlice (closedUnitAnnulus s), C.thickenedBase x = y := by
+     y ∈ C.zeroSectionOver (closedDisk s) ∨ ∃ x ∈ zeroSlice (closedUnitAnnulus s),
+       C.thickenedBase x = y := by
  obtain ⟨u, r⟩ := v
  rcases u with ⟨z, h, b⟩|t
  · rcases le_total ‖z‖ s with e|e
@@ -190,9 +201,11 @@ lemma shrink
    (v : SameBoundaryGerm r.surface.attachingBoundary.chart f)
    (d : 0<s) (l : s ≤ 1)
    (c : r.surface.sites.FitsInside (ScaledDisk.centered d))
-   (e :∀ z ∈ closedUnitAnnulus s, z ∈ r.surface.sites.puncturedDisk ∧ r.surface.sites.planeInclusion z ∉ r.surface.sites.handles)
+   (e :∀ z ∈ closedUnitAnnulus s, z ∈ r.surface.sites.puncturedDisk ∧
+     r.surface.sites.planeInclusion z ∉ r.surface.sites.handles)
    (n:∀x∈zeroSlice (closedUnitAnnulus s),r.surface.attachingBoundary.chart=ᶠ[𝓝 x] f):
-   ∃ y : Tower, y.Admissible ∧ (attach r h).BoundaryRestriction y f s ∧ (attach r h).PreservesLevels y := by
+   ∃ y : Tower, y.Admissible ∧ (attach r h).BoundaryRestriction y f s ∧
+     (attach r h).PreservesLevels y := by
  let A := r.surface.chart '' r.surface.sites.zeroSectionOver (closedDisk s)
  have a : A ⊆ r.surface.image := by
     rw[r.surface.image_eq]; exact image_mono (r.surface.sites.zeroSectionOver_sub l)
@@ -201,13 +214,17 @@ lemma shrink
  have stamp : DiffeoOn f K :=
    (((r.surface.sites.thickenedBase_diffeoOn.mono i).join r.surface.diffeoOn
       (r.surface.sites.thickenedBase_maps.mono_left i))).congrNear (fun z h => (n z h).symm)
- have p : r.surface.LocalSheetModel (ScaledDisk.centered d) (f ∘ radialScaling s) A r.surface.chart := by
+ have p : r.surface.LocalSheetModel (ScaledDisk.centered d) (f ∘ radialScaling s) A
+   r.surface.chart := by
 
-    refine ⟨c, ScaledDisk.closedDisk_centered d ▸ r.surface.diffeoOn.mono (r.surface.sites.zeroSectionOver_sub l),
-      ((v.symm).left_nullFrameLoop.nullFrameLoop_after_scaling d l stamp.localDiffeoAt), ?_, fun _ _ => EventuallyEq.rfl,
+    refine ⟨c, ScaledDisk.closedDisk_centered d ▸ r.surface.diffeoOn.mono
+      (r.surface.sites.zeroSectionOver_sub l),
+      ((v.symm).left_nullFrameLoop.nullFrameLoop_after_scaling d l stamp.localDiffeoAt), ?_,
+        fun _ _ => EventuallyEq.rfl,
       by rw[ScaledDisk.closedDisk_centered]⟩
     rw[ScaledDisk.validScales_rescaled]; apply eventually_nhdsSet_iff_forall.mpr
-    exact fun x h => (n _ (mem_trimmedDisk d l h)).comp_tendsto (radialScaling s).continuous.continuousAt
+    exact fun x h => (n _ (mem_trimmedDisk d l h)).comp_tendsto (radialScaling
+      s).continuous.continuousAt
 
  obtain ⟨y, b, w, o, r'⟩ := replace_stage_pattern r h u p ((dis_upperStages r h u).mono_left a)
  rw[before] at o
@@ -230,7 +247,8 @@ lemma shrink
  rintro _ ⟨k, z⟩ ⟨x, m, rfl⟩
  rw[o] at k
  rcases k with ⟨v, p, h⟩|a
- · have t := r.surface.diffeoOn.injOn (r.surface.sites.zeroSectionOver_sub l p) (r.surface.sites.thickenedBase_maps (i m))
+ · have t := r.surface.diffeoOn.injOn (r.surface.sites.zeroSectionOver_sub l p)
+   (r.surface.sites.thickenedBase_maps (i m))
        (h.trans (n _ m).eq_of_nhds.symm)
    subst v
    have d' := r.surface.sites.trimmed_interior e m.1 p.1
@@ -247,12 +265,14 @@ lemma Admissible.trim {x : Tower} (a : x.Admissible) (b :¬x.IsTerminal)
  | terminal g => exact False.elim (b (by simp [IsTerminal]))
  | attach r d =>
     have n :
-      ∀ᶠs in 𝓝 (1:ℝ),∀x∈zeroSlice (closedUnitAnnulus s),r.surface.attachingBoundary.chart=ᶠ[𝓝 x]f:=by
+      ∀ᶠs in 𝓝 (1:ℝ),∀x∈zeroSlice (closedUnitAnnulus s),r.surface.attachingBoundary.chart=ᶠ[𝓝
+        x]f:=by
         apply eventually_zeroSlice_subset
         erw[mem_nhdsSet_iff_forall]
         intro x i
         exact eventually_eventually_nhds.mpr (h.compactOpenNhds i)
-    filter_upwards [r.surface.sites.fitsInside_near.filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin,
+    filter_upwards [r.surface.sites.fitsInside_near.filter_mono nhdsWithin_le_nhds,
+      self_mem_nhdsWithin,
       r.surface.sites.trimmed_margin.filter_mono nhdsWithin_le_nhds,
       n.filter_mono nhdsWithin_le_nhds]
     with z u (d : z<1) e p
@@ -266,4 +286,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusOrientation
 public import LeanPool.ExoticFourSphere.Yamabe.Clutching.MarkedFilling
 public import LeanPool.ExoticFourSphere.Yamabe.Clutching.RelativeCharge
 
-namespace OAI
-
 /-!
 # Sector representatives at target charge
 
@@ -25,6 +23,8 @@ Analogously closed data `B` (combined bundle) and `v` (cap trivialization) are
 a `Mark` if globally admissible and smooth, regardless of any exterior sector.
 -/
 
+namespace ExoticFourSphere
+
 @[expose] public section
 noncomputable section
 
@@ -34,7 +34,8 @@ open Yamabe.Manifolds Yamabe.Monopole Yamabe.TorusCap Yamabe.Clutching
 /-- Valid exterior sector. -/
 structure Sector (s : CountTransfer) (e : FramedBundle s.exterior Tor3 SpinGaugeGroup) : Prop
     extends MarkedFillings.SectorBundle s.exteriorCollar s.exteriorBundle e where
-  charge : MarkedFillings.relativeCharge s.exteriorCollar s.exteriorOrientation threeTorusOrientation e = target
+  charge : MarkedFillings.relativeCharge s.exteriorCollar s.exteriorOrientation
+    threeTorusOrientation e = target
 
 /-- Valid marking on a closed combined structure at target charge. -/
 structure Mark (s : CountTransfer) (p : Slope) (B : Bundle (s.filling p) SpinGaugeGroup)
@@ -49,4 +50,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

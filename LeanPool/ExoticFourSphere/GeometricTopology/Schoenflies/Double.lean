@@ -9,7 +9,7 @@ public import LeanPool.ExoticFourSphere.GeometricTopology.Schoenflies.CollarColl
 
 /-! Folding the two sides of a collared double gives a quotient with two exceptional values. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 namespace GeometricTopology.Schoenflies
@@ -54,12 +54,16 @@ theorem continuous_extend {r : ℝ} (g : Continuous gamma)
  by_cases t : v ∈ range e.ray
  · obtain ⟨x, rfl⟩ := t
    unfold ContinuousAt Tendsto
-   rw [← e.openEmbedding.map_nhds_eq x, map_map, extend_apply, show e.extend gamma z ∘ e.ray = gamma from funext (fun y => extend_apply e gamma z y)]
+   rw [← e.openEmbedding.map_nhds_eq x, map_map, extend_apply, show e.extend gamma z ∘ e.ray
+     = gamma from funext (fun y => extend_apply e gamma z y)]
    exact g.continuousAt
  apply (continuousAt_const (y := z)).congr_of_eventuallyEq
- filter_upwards [(isCompact_strip (E := E) r|>.image e.openEmbedding.continuous).isClosed.isOpen_compl.mem_nhds (x := v) (fun u => t (image_subset_range _ _ u))] with x hx
+ filter_upwards [(isCompact_strip (E := E) r|>.image
+   e.openEmbedding.continuous).isClosed.isOpen_compl.mem_nhds (x := v) (fun u =>
+   t (image_subset_range _ _ u))] with x hx
  by_cases i : x ∈ range e.ray
- · obtain ⟨y, rfl⟩ := i; exact (extend_apply ..).trans (h _ (le_of_lt (lt_of_not_ge (fun j => hx (mem_image_of_mem _ j)))))
+ · obtain ⟨y, rfl⟩ := i; exact (extend_apply ..).trans (h _ (le_of_lt (lt_of_not_ge (fun j =>
+   hx (mem_image_of_mem _ j)))))
  exact extend_outside _ _ _ i
 
 variable (J : Set V)
@@ -68,11 +72,14 @@ theorem exists_depth_disjoint (k : IsCompact J) (dis : ∀ x ∈ e.boundary, x �
  ∃ r > 0, ∀ x : UnitSphere E × Ray, e.ray x ∈ J → r ≤ x.2.val := by
  let := isCompact_iff_compactSpace.mp (isCompact_sphere (0 : E) 1)
  let C : Set Ray := {⟨0, (show (0 : ℝ) ≤ 0 from le_rfl)⟩}
- obtain ⟨U, W,-, w, v, l, P⟩ := generalized_tube_lemma (isCompact_univ (X := UnitSphere E)) (isCompact_singleton (x :=
-    (⟨0, (show (0 : ℝ) ≤ 0 from le_rfl)⟩ : Ray))) (k.isClosed.isOpen_compl.preimage e.openEmbedding.continuous)
+ obtain ⟨U, W,-, w, v, l, P⟩ := generalized_tube_lemma (isCompact_univ (X :=
+   UnitSphere E)) (isCompact_singleton (x :=
+    (⟨0, (show (0 : ℝ) ≤ 0 from le_rfl)⟩ : Ray))) (k.isClosed.isOpen_compl.preimage
+      e.openEmbedding.continuous)
     (by rintro ⟨s, t⟩ ⟨h, e'⟩
         obtain rfl : t = (⟨0, (show (0 : ℝ) ≤ 0 from le_rfl)⟩ : Ray) := e'
-        exact dis _ (show e.ray (zeroSection E s)∈e.boundary from mem_range_self _)) -- no [nonempty]? use explicit
+        -- no [nonempty]? use explicit
+        exact dis _ (show e.ray (zeroSection E s)∈e.boundary from mem_range_self _))
  let m : Ray := ⟨0, (show (0 : ℝ) ≤ 0 from le_rfl)⟩
  have c : m ∈ W := l (mem_singleton _)
  obtain ⟨r, g, L⟩ := Metric.mem_nhds_iff.mp (w.mem_nhds c)
@@ -99,7 +106,8 @@ variable {e : Collar V E} (j : Double e Q)
 theorem mem_left_or_right (q : Q) : q ∈ range j.l ∪ range j.r := j.cover ▸ mem_univ _
 abbrev foldMap (q : Sum V V) : Q := Sum.elim j.l j.r q
 theorem surjective_foldMap : Surjective j.foldMap := by
- intro q; rcases j.mem_left_or_right q with ⟨x, rfl⟩|⟨x, rfl⟩; exact ⟨.inl _, rfl⟩; exact ⟨.inr _, rfl⟩
+ intro q; rcases j.mem_left_or_right q with ⟨x, rfl⟩|⟨x, rfl⟩; exact ⟨.inl _,
+   rfl⟩; exact ⟨.inr _, rfl⟩
 variable [T2Space Q] [CompactSpace V]
 def continuousFold : C(Sum V V, Q) :=
     ⟨j.foldMap, j.closedEmbedding_left.continuous.sumElim j.closedEmbedding_right.continuous⟩
@@ -126,7 +134,8 @@ abbrev collapseRight : V → OnePoint E := e.extend (inward u) origin
 include p in
 omit [T2Space Q] [CompactSpace V] [ProperSpace E] in
 lemma collapse_respects_overlap (a b : Sum V V) (h : j.foldMap a = j.foldMap b) :
-  Sum.elim (@collapseLeft V E _ _ e _ u) (@collapseRight V E _ _ e _ u) a = Sum.elim (@collapseLeft V E _ _ e _ u) (@collapseRight V E _ _ e _ u) b := by
+  Sum.elim (@collapseLeft V E _ _ e _ u) (@collapseRight V E _ _ e _ u) a
+    = Sum.elim (@collapseLeft V E _ _ e _ u) (@collapseRight V E _ _ e _ u) b := by
  cases a with
  | inl a =>
   cases b with
@@ -134,23 +143,29 @@ lemma collapse_respects_overlap (a b : Sum V V) (h : j.foldMap a = j.foldMap b) 
   | inr b =>
      obtain ⟨m, c, k⟩ := (j.overlap_iff a b).mp h
      subst b; subst a
-     exact (e.extend_apply _ _ _).trans ((outward_zero p c).trans ((inward_zero p c).symm.trans (e.extend_apply _ _ _).symm))
+     exact (e.extend_apply _ _ _).trans ((outward_zero p c).trans ((inward_zero p c).symm.trans
+       (e.extend_apply _ _ _).symm))
  | inr a =>
    cases b with
    | inr b => obtain rfl : a = b := j.closedEmbedding_right.injective h; rfl
    | inl b =>
      obtain ⟨m, c, k⟩ := ((j.overlap_iff b a).mp h.symm)
      subst a; subst b
-     exact (e.extend_apply _ _ _).trans ((inward_zero p c).trans ((outward_zero p c).symm.trans (e.extend_apply _ _ _).symm))
+     exact (e.extend_apply _ _ _).trans ((inward_zero p c).trans ((outward_zero p c).symm.trans
+       (e.extend_apply _ _ _).symm))
 
 include p j in
 theorem descend_collapse : ∃ f : C(Q, OnePoint E),
-  (∀ v, f (j.l v) =@collapseLeft _ _ _ _ e _ u v) ∧ (∀ v, f (j.r v) =@collapseRight _ _ _ _ e _ u v) := by
+  (∀ v, f (j.l v) =@collapseLeft _ _ _ _ e _ u v) ∧ (∀ v, f (j.r v) =@collapseRight _ _ _ _ e _
+    u v) := by
  let : T2Space V := j.closedEmbedding_left.toIsEmbedding.t2Space
- let g : C(Sum V V, OnePoint E) := ⟨_, (e.continuous_extend (outward u) pointAtInfinity (continuous_outward p) (constant_tail_outward ·) ).sumElim
+ let g : C(Sum V V, OnePoint E) := ⟨_, (e.continuous_extend (outward u) pointAtInfinity
+   (continuous_outward p) (constant_tail_outward ·) ).sumElim
     (e.continuous_extend (inward u) origin continuous_inward (constant_tail_inward p))⟩
- have H : FactorsThrough (g : Sum V V → OnePoint E) j.continuousFold := fun _ _ h => j.collapse_respects_overlap p _ _ h
- exact ⟨j.isQuotientMap_fold.lift g H, fun v => DFunLike.congr_fun (j.isQuotientMap_fold.lift_comp g H) (.inl v),
+ have H : FactorsThrough (g : Sum V V → OnePoint E) j.continuousFold := fun _ _ h =>
+   j.collapse_respects_overlap p _ _ h
+ exact ⟨j.isQuotientMap_fold.lift g H, fun v => DFunLike.congr_fun
+   (j.isQuotientMap_fold.lift_comp g H) (.inl v),
      fun v => DFunLike.congr_fun (j.isQuotientMap_fold.lift_comp g H) (.inr v)⟩
 
 include p j in
@@ -160,22 +175,29 @@ theorem exists_properQuotient [Nonempty (UnitSphere E)] : ∃ c : ProperQuotient
     ({origin, pointAtInfinity} : Set (OnePoint E)),
    c.fiber pointAtInfinity ⊆ j.leftInterior ∧
    (∀ x, c.f (j.l (e.ray (zeroSection E x))) = OnePoint.some x.val) ∧
-   (∀ y : V, (∀ x : UnitSphere E×Ray, e.ray x = y → u ≤ x.2.val) → c.f (j.l y) = pointAtInfinity) := by
- let : CompactSpace Q := ⟨j.surjective_foldMap.range_eq ▸ isCompact_range j.continuousFold.continuous⟩
+   (∀ y : V, (∀ x : UnitSphere E×Ray, e.ray x = y → u ≤ x.2.val) → c.f (j.l y)
+     = pointAtInfinity) := by
+ let : CompactSpace Q := ⟨j.surjective_foldMap.range_eq ▸ isCompact_range
+   j.continuousFold.continuous⟩
  obtain ⟨f, w, v⟩ := j.descend_collapse p
  have rN (x : V) : f (j.r x) ≠ pointAtInfinity := by
    rw [v]; by_cases t : x ∈ range e.ray
-   · obtain ⟨x, rfl⟩ := t; rw [show collapseRight _ = inward .. from e.extend_apply ..]; exact inward_ne_infty x
-   rw [show collapseRight _ (u := u) = origin from e.extend_outside _ _ t]; exact OnePoint.coe_ne_infty _
- have lOff (x : V) (k : f (j.l x) ≠ pointAtInfinity) : ∃ h : UnitSphere E × Ray, e.ray h = x ∧ f (j.l x) = outward u h := by
+   · obtain ⟨x, rfl⟩ := t; rw [show collapseRight _ = inward .. from e.extend_apply ..]; exact
+     inward_ne_infty x
+   rw [show collapseRight _ (u := u) = origin from e.extend_outside _ _ t]; exact
+     OnePoint.coe_ne_infty _
+ have lOff (x : V) (k : f (j.l x) ≠ pointAtInfinity) : ∃ h : UnitSphere E × Ray, e.ray h = x ∧
+   f (j.l x) = outward u h := by
    by_cases t : x ∈ range e.ray
    · obtain ⟨x, rfl⟩ := t; exact ⟨_, rfl, (w _).trans (e.extend_apply ..)⟩
    exact (k ((w _).trans (e.extend_outside _ _ t))).elim
- have rOff (x : V) (k : f (j.r x) ≠ origin) : ∃ h : UnitSphere E × Ray, e.ray h = x ∧ f (j.r x) = inward u h := by
+ have rOff (x : V) (k : f (j.r x) ≠ origin) : ∃ h : UnitSphere E × Ray, e.ray h = x ∧ f (j.r x)
+   = inward u h := by
    by_cases t : x ∈ range e.ray
    · obtain ⟨x, rfl⟩ := t; exact ⟨_, rfl, (v _).trans (e.extend_apply ..)⟩
    exact (k ((v _).trans (e.extend_outside _ _ t))).elim
- have cross (x y : V) (h : f (j.l x) = f (j.r y)) (n : f (j.l x) ∉ ({origin, pointAtInfinity} : Set (OnePoint E))) : j.l x = j.r y := by
+ have cross (x y : V) (h : f (j.l x) = f (j.r y)) (n : f (j.l x) ∉ ({origin, pointAtInfinity}
+   : Set (OnePoint E))) : j.l x = j.r y := by
    have l : f (j.l x) ≠ pointAtInfinity := fun k => n (k ▸ mem_insert_of_mem _ (mem_singleton _))
    have r : f (j.r y) ≠ origin := fun k => n ((h.trans k) ▸ mem_insert _ _)
    obtain ⟨g, rfl, g1⟩ := lOff x l; obtain ⟨b, rfl, b1⟩ := rOff y r
@@ -191,8 +213,10 @@ theorem exists_properQuotient [Nonempty (UnitSphere E)] : ∃ c : ProperQuotient
              exact f.continuous.isProperMap
            injective_off := by
              intro x y h n
-             rcases j.mem_left_or_right x with ⟨x, rfl⟩|⟨x, rfl⟩ <;> rcases j.mem_left_or_right y with ⟨y, rfl⟩|⟨y, rfl⟩
-             · have l : f (j.l x) ≠ pointAtInfinity := fun k => n (k ▸ mem_insert_of_mem _ (mem_singleton _))
+             rcases j.mem_left_or_right x with ⟨x, rfl⟩|⟨x, rfl⟩ <;> rcases j.mem_left_or_right
+               y with ⟨y, rfl⟩|⟨y, rfl⟩
+             · have l : f (j.l x) ≠ pointAtInfinity := fun k => n (k ▸ mem_insert_of_mem _
+               (mem_singleton _))
                obtain ⟨g, rfl, g1⟩ := lOff x l; obtain ⟨b, rfl, b1⟩ := lOff y (h ▸ l)
                rw [outward_inj p (g1.symm.trans (h.trans b1)) (g1 ▸ l)]
              · exact cross _ _ h n
@@ -204,7 +228,8 @@ theorem exists_properQuotient [Nonempty (UnitSphere E)] : ∃ c : ProperQuotient
    rintro _ k ⟨x, rfl⟩; exact rN x k
  · intro x; exact (w _).trans ((e.extend_apply ..).trans (outward_zero p x))
  intro y h; by_cases s : y ∈ range e.ray
- · obtain ⟨x, rfl⟩ := s; exact (w _).trans ((e.extend_apply ..).trans (constant_tail_outward _ (h _ rfl)))
+ · obtain ⟨x, rfl⟩ := s; exact (w _).trans ((e.extend_apply ..).trans (constant_tail_outward _
+   (h _ rfl)))
  exact (w _).trans (e.extend_outside _ _ s)
 end
 end Double
@@ -212,4 +237,4 @@ end GeometricTopology.Schoenflies
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -13,11 +13,15 @@ public import LeanPool.ExoticFourSphere.Yamabe.CountTransfer.Calibration
 import LeanPool.ExoticFourSphere.Yamabe.Localization.CountTransfer
 import LeanPool.ExoticFourSphere.Yamabe.RoundSphere.Diffeomorphism
 
+/-!
+# Yamabe: Exotic Sphere
+-/
+
 public section
 
 open scoped Manifold
 
-namespace OAI.Yamabe
+namespace ExoticFourSphere.Yamabe
 
 open Surgery Manifolds
 
@@ -32,7 +36,7 @@ instance : CompatibleCharts (𝓡 4) filling :=
 /-- The prescribed surgery realizes an exotic four-sphere with calibrated absolute degree two. -/
 theorem filling_has_degree_two_and_is_exotic :
     Nonempty (DoubleFilling filling) ∧
-      CountTransfer.Calibrated filling ∧ ExoticFourSphere filling := by
+      CountTransfer.Calibrated filling ∧ IsExoticSphere filling := by
   have topo := filling_homeomorphic
   have degree := CountTransfer.calibrated_of_transfer filling topo
     (Localization.count_transfer_hypotheses filling_calibration)
@@ -45,4 +49,4 @@ theorem filling_has_degree_two_and_is_exotic :
 theorem exotic_four_sphere_exists : ExoticFourSphereExists :=
   ⟨filling, inferInstance, inferInstance, filling_has_degree_two_and_is_exotic.2.2⟩
 
-end OAI.Yamabe
+end ExoticFourSphere.Yamabe

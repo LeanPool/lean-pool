@@ -13,8 +13,8 @@ public import LeanPool.ExoticFourSphere.Geometry.SmoothPoincare
 Source: url:https://github.com/openai/math/blob/14ea6cac63e09eabec378c78c21b8c106640cc33/lean/docs/381.md
 Authors: OpenAI
 Status: verified
-Main declarations: `OAI.Yamabe.exotic_four_sphere_exists`,
-  `OAI.Geometry.SmoothPoincare.smooth_dimension_four_false`
+Main declarations: `ExoticFourSphere.Yamabe.exotic_four_sphere_exists`,
+  `ExoticFourSphere.Geometry.SmoothPoincare.smooth_dimension_four_false`
 Tags: differential-topology, four-manifolds, smooth-poincare-conjecture
 MSC: 57R60, 57K40
 -/

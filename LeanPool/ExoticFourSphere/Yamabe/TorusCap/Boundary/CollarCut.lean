@@ -18,9 +18,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusFlat
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinGaugeAdjoint
 
-namespace OAI
+/-!
+# Boundary: Collar Cut
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public section
 
 noncomputable section
@@ -49,7 +52,8 @@ theorem configurationLocal_add (t : Tube X Tor3) (B : FramedBundle X Tor3 SpinGa
     (z v : Configuration X) :
     configurationLocal t B (z + v) = configurationLocal t B z + variationLocal t B v := by
   funext p
-  simp only [configurationLocal, variationLocal, cutConfig_add, Function.comp_apply, Pi.add_apply, map_add]
+  simp only [configurationLocal, variationLocal, cutConfig_add, Function.comp_apply,
+    Pi.add_apply, map_add]
 
 omit [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
@@ -116,7 +120,8 @@ theorem cutConfig_eq_iff (hp : p ∈ t.domain) :
   rwa [t.inv_embedding hp]
 
 theorem xw_cutConfig_iff (hp : p ∈ t.domain) :
-    (1 : Bundle Cyl SpinGaugeGroup).SmoothConfigWithin n (cutConfig t B z) t.domain p ↔ B.bundle.SmoothConfigAt n z (t p) := by
+    (1 : Bundle Cyl SpinGaugeGroup).SmoothConfigWithin n (cutConfig t B z) t.domain p ↔
+      B.bundle.SmoothConfigAt n z (t p) := by
   refine ⟨fun h => ?_, (passCut ht hB).xw hp⟩
   have hx := t.mapsTo hp
   have h' := (passBack ht hB).xw (z := cutConfig t B z) (n := n) hx (by rwa [t.inv_embedding hp])
@@ -139,7 +144,8 @@ theorem smoothOn_configurationLocal (hz : B.bundle.SmoothConfig n z) : SmoothOn 
   fun _ hp => (smoothWithinAt_configurationLocal_iff ht hB hp).mpr (hz _)
 
 theorem vo_cutVar (hv : B.bundle.configDifferences.SmoothSection n v) :
-    (1 : Bundle Cyl SpinGaugeGroup).configDifferences.SmoothSectionOn n (cutVar t B v) t.domain := by
+    (1 : Bundle Cyl SpinGaugeGroup).configDifferences.SmoothSectionOn n (cutVar t B v) t.domain
+      := by
   intro p hp
   have h := passCut ht hB
   exact ((hv (t p)).configDifferences_pullWithin hp h.uds ((h.so _ hp).of_le le_top) h.maps).linAct
@@ -162,7 +168,8 @@ theorem smoothOn_outputLocal {f : Output X} (hf : B.bundle.equationTarget.Smooth
   let e := B.bundle.equationTarget
   have hp : (e.pull t.embedding).SmoothSectionOn n (f ∘ t.embedding) t.domain :=
     hf.smoothSectionOn.pull (ht.smoothOn.of_le le_top) (mapsTo_univ ..)
-  have h := (hp.coord ((hB.smooth_frame.push SpinGaugeGroup.out).of_le le_top)).clm packOut.toContinuousLinearMap
+  have h := (hp.coord ((hB.smooth_frame.push SpinGaugeGroup.out).of_le le_top)).clm
+    packOut.toContinuousLinearMap
   refine h.congr ?_
   intro p _
   change packOut (SpinGaugeGroup.out ((B.frame p)⁻¹) _) = _
@@ -213,14 +220,17 @@ omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompact
 
 private theorem cov_both (h : CollarCompatible t B q) (hz : B.bundle.SmoothConfig 1 z)
     (hv : B.bundle.configDifferences.SmoothSection 1 v) (hp : p ∈ t.domain) :
-    packOut (cylinderEquation.operatorWithin 1 (cutConfig t B z) t.domain p) = outputLocal t B (q.operator B.bundle z) p ∧
+    packOut (cylinderEquation.operatorWithin 1 (cutConfig t B z) t.domain p)
+      = outputLocal t B (q.operator B.bundle z) p ∧
     packOut (cylinderEquation.linearizationWithin 1 (cutConfig t B z) (cutVar t B v) t.domain p) =
       outputLocal t B (q.linearization B.bundle z v) p := by
   let q₁ := q.pullW t.embedding t.domain
   let B₁ := B.bundle.pull t.embedding
   have hw : cylinderEquation.AgreesOn
-      (q₁.frameW B₁.rotationBundle (1 : Bundle Cyl SpinGaugeGroup).rotationBundle (SpinGaugeGroup.rot ∘ B.frame⁻¹) t.domain) t.domain := by
-    have he : SpinGaugeGroup.rot ∘ B.frame⁻¹ = B.rotationBundle.frame⁻¹ := funext fun _ => map_inv _ _
+      (q₁.frameW B₁.rotationBundle (1 : Bundle Cyl SpinGaugeGroup).rotationBundle
+        (SpinGaugeGroup.rot ∘ B.frame⁻¹) t.domain) t.domain := by
+    have he : SpinGaugeGroup.rot ∘ B.frame⁻¹ = B.rotationBundle.frame⁻¹ := funext fun _ =>
+      map_inv _ _
     rw [he, Bundle.rotationBundle_one]
     exact Equation.AgreesOn.symm h.equation_on_collar
   -- At source
@@ -238,25 +248,30 @@ private theorem cov_both (h : CollarCompatible t B q) (hz : B.bundle.SmoothConfi
   have hc := (k.dst p hp).of_le (show (2 : ℕ∞) ≤ ⊤ from le_top)
   have hk := (k.hom p hp).of_le (show (2 : ℕ∞) ≤ ⊤ from le_top)
   constructor
-  · have ep := Equation.operatorWithin_pullW (q := q) hp k.uds k.udt hs k.maps hi (hb.of_le le_top) (hz _)
-    have eg := Equation.operatorWithin_gaugeW (q := q₁) (r := cylinderEquation) (k := B.frame⁻¹) hp k.uds
+  · have ep := Equation.operatorWithin_pullW (q := q) hp k.uds k.udt hs k.maps hi (hb.of_le
+    le_top) (hz _)
+    have eg := Equation.operatorWithin_gaugeW (q := q₁) (r := cylinderEquation) (k :=
+      B.frame⁻¹) hp k.uds
       (hw.theta hp) (hw.alpha hp) hr hb₁ hc hk (hw.prescription hp) hz₁
     exact congrArg packOut (eg.trans (congrArg (SpinGaugeGroup.out _) ep))
   · have ep := Equation.linearizationWithin_pullW (q := q) hp k.uds k.udt hs k.maps hi he
       (hb.of_le le_top) (hz _) (hv _)
-    have eg := Equation.linearizationWithin_gaugeW (q := q₁) (r := cylinderEquation) (k := B.frame⁻¹)
+    have eg := Equation.linearizationWithin_gaugeW (q := q₁) (r := cylinderEquation) (k :=
+      B.frame⁻¹)
       (z := Configuration.pullW t.embedding z t.domain) hp k.uds
       (hw.theta hp) (hw.alpha hp) (hw.prescription hp) hr he hb₁ hc hk hz₁ hv₁
     exact congrArg packOut (eg.trans (congrArg (SpinGaugeGroup.out _) ep))
 
 theorem operatorWithin_cutConfig (h : CollarCompatible t B q) (hz : B.bundle.SmoothConfig 1 z)
     (hp : p ∈ t.domain) :
-    packOut (cylinderEquation.operatorWithin 1 (cutConfig t B z) t.domain p) = outputLocal t B (q.operator B.bundle z) p := by
+    packOut (cylinderEquation.operatorWithin 1 (cutConfig t B z) t.domain p)
+      = outputLocal t B (q.operator B.bundle z) p := by
   exact (cov_both h hz (v := 0) Bundle.smoothSection_zero hp).1
 
 theorem operatorWithin_cutConfig_zero_iff (h : CollarCompatible t B q)
     (hz : B.bundle.SmoothConfig 1 z) (hp : p ∈ t.domain) :
-    cylinderEquation.operatorWithin 1 (cutConfig t B z) t.domain p = 0 ↔ q.operator B.bundle z (t p) = 0 := by
+    cylinderEquation.operatorWithin 1 (cutConfig t B z) t.domain p
+      = 0 ↔ q.operator B.bundle z (t p) = 0 := by
   rw [← map_eq_zero_iff packOut packOut.injective, operatorWithin_cutConfig h hz hp]
   change packOut (SpinGaugeGroup.out _ _) = 0 ↔ _
   rw [map_eq_zero_iff _ packOut.injective, map_eq_zero_iff _ (SpinGaugeGroup.out _).injective]
@@ -281,4 +296,4 @@ end Yamabe.TorusCap.Boundary.Collar
 
 end
 end
-end OAI
+end ExoticFourSphere

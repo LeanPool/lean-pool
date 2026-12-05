@@ -7,8 +7,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeCoveringGroup
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinCore
 
-namespace OAI
-
 /-!
 # Quaternion offsets
 
@@ -16,7 +14,8 @@ Central calculations with the `Sp1` elements needed in constructing the
 canonical `Pin`-invariant spinor and the core model's special rotations.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 
 namespace Yamabe.Localization.InitialSolution.Canonical
@@ -102,4 +101,4 @@ end Yamabe.Localization.InitialSolution.Canonical
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Chambers.LabelFacts
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusCentralizers
 
-namespace OAI
-
 /-!
 # Labels as roots in the effective gauge group
 
@@ -20,6 +18,8 @@ ordinary dominant-angles description.
 At p=2 we also check that no auxiliary label used by the transport
 argument duplicates the active conjugacy class.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap.Chambers
 open Yamabe.Monopole
@@ -40,13 +40,15 @@ structure CentralTwoTorsionExtension (q : G →* H) : Prop where
 
 variable {q : G →* H} {x y : G}
 
-theorem CentralTwoTorsionExtension.sq_eq (hq : CentralTwoTorsionExtension q) (h : q x = q y) : x ^ 2 = y ^ 2 := by
+theorem CentralTwoTorsionExtension.sq_eq (hq : CentralTwoTorsionExtension q) (h : q x = q y)
+  : x ^ 2 = y ^ 2 := by
   have hk : q (x * y⁻¹) = 1 := by rw [map_mul, map_inv, h, mul_inv_cancel]
   calc
     _ = (x * y⁻¹ * y) ^ 2 := by rw [inv_mul_cancel_right]
     _ = y ^ 2 := by rw [(hq.central hk y).mul_pow, hq.sq hk, one_mul]
 
-theorem CentralTwoTorsionExtension.cube_lift (hq : CentralTwoTorsionExtension q) (b : H) (z : G) (h : b ^ 3 = q z) :
+theorem CentralTwoTorsionExtension.cube_lift (hq : CentralTwoTorsionExtension q) (b : H) (z
+  : G) (h : b ^ 3 = q z) :
     ∃ a : G, q a = b ∧ a ^ 3 = z := by
   obtain ⟨a, rfl⟩ := hq.surjective b
   let k := z * (a ^ 3)⁻¹
@@ -57,7 +59,8 @@ theorem CentralTwoTorsionExtension.cube_lift (hq : CentralTwoTorsionExtension q)
   rw [(hq.central hk a).mul_pow, show k ^ 3 = k ^ 2 * k from pow_succ k 2, hq.sq hk, one_mul]
   exact inv_mul_cancel_right _ _
 
-theorem CentralTwoTorsionExtension.lift_conj (hq : CentralTwoTorsionExtension q) (h : IsConj (q x) (q y)) :
+theorem CentralTwoTorsionExtension.lift_conj (hq : CentralTwoTorsionExtension q) (h
+  : IsConj (q x) (q y)) :
     ∃ x', IsConj x x' ∧ q x' = q y := by
   obtain ⟨b, hb⟩ := isConj_iff.mp h
   obtain ⟨a, rfl⟩ := hq.surjective b
@@ -71,7 +74,8 @@ theorem central_power {z : G} {n : ℕ} (hz : ∀ a, Commute z a) (h : IsConj x 
     (hx : x ^ n = z) : y ^ n = z :=
   central_eq hz (hx ▸ h.pow n)
 
-theorem CentralTwoTorsionExtension.lift_cube_conj (hq : CentralTwoTorsionExtension q) {z : G} (hz : ∀ a, Commute z a)
+theorem CentralTwoTorsionExtension.lift_cube_conj (hq : CentralTwoTorsionExtension q) {z
+  : G} (hz : ∀ a, Commute z a)
     (hx : x ^ 3 = z) (hy : y ^ 3 = z) (h : IsConj (q x) (q y)) : IsConj x y := by
   obtain ⟨x', hc, he⟩ := hq.lift_conj h
   have hc3 : x' ^ 3 = z := central_power hz hc hx
@@ -126,8 +130,8 @@ theorem diag_active₂ : active₂.diag ^ 2 = sign := by
   · rw [show active₂ 3 = 0 from rfl]
     norm_num
 
-theorem quarter {x : ℝ} (hx : x ∈ Set.Icc 0 (1/2))
-    (h : ∃ k : ℤ, 2*x = k + (1/2 : ℝ)) : x = 1/4 := by
+theorem quarter {x : ℝ} (hx : x ∈ Set.Icc 0 (1 / 2))
+    (h : ∃ k : ℤ, 2 * x = k + (1 / 2 : ℝ)) : x = 1/4 := by
   obtain ⟨k, hk⟩ := h
   have hl : (-1 : ℝ) < k := by linarith only [hx.1, hk]
   have hu : (k : ℝ) < 1 := by linarith only [hx.2, hk]
@@ -153,7 +157,7 @@ theorem diag_labels₃ (ht : t ∈ labels₃) : t.diag ^ 3 = sign := by
   push_cast
   exact ⟨labels₃_half_simple ht, labels₃_integral_last ht⟩
 
-theorem normalize_labels₃ (ht : t.Dominant) (hd : t 3 ∈ Set.Ioc (-1/2) (1/2))
+theorem normalize_labels₃ (ht : t.Dominant) (hd : t 3 ∈ Set.Ioc (-1 / 2) (1 / 2))
     (h : t.diag ^ 3 = sign) : t ∈ labels₃ := by
   rw [diag_power_iff] at h
   push_cast at h
@@ -248,7 +252,8 @@ public theorem root_labels₃ (ht : t ∈ labels₃) : DiagonalTorus.gauge t.dia
 
 public theorem labels₃_complete (x : GaugeGroup) (hx : x ^ 3 = GaugeGroup.z) :
     ∃ t ∈ labels₃, IsConj x (DiagonalTorus.gauge t.diag) := by
-  obtain ⟨a, ha, hc⟩ := centralTwoTorsionExtension_proj.cube_lift x (DiagonalTorus.lift sign) (hx.trans gauge_sign.symm)
+  obtain ⟨a, ha, hc⟩ := centralTwoTorsionExtension_proj.cube_lift x (DiagonalTorus.lift sign)
+    (hx.trans gauge_sign.symm)
   obtain ⟨t, ht, hd, hconj⟩ := TorusAngles.exists_dominant a
   have ht3 := central_power central_sign hconj hc
   refine ⟨t, normalize_labels₃ ht hd ((lift_pow_eq ..).mp ht3), ?_⟩
@@ -258,11 +263,12 @@ public theorem labels₃_complete (x : GaugeGroup) (hx : x ^ 3 = GaugeGroup.z) :
 public theorem labels₃_unique (ht : t ∈ labels₃) (hu : u ∈ labels₃)
     (hc : IsConj (DiagonalTorus.gauge t.diag) (DiagonalTorus.gauge u.diag)) : t = u := by
   exact TorusAngles.Dominant.unique (labels₃_subset ht).1.1 (labels₃_subset hu).1.1
-    (centralTwoTorsionExtension_proj.lift_cube_conj central_sign ((lift_pow_eq ..).mpr (diag_labels₃ ht))
+    (centralTwoTorsionExtension_proj.lift_cube_conj central_sign ((lift_pow_eq ..).mpr
+      (diag_labels₃ ht))
       ((lift_pow_eq ..).mpr (diag_labels₃ hu)) hc)
     (labels₃_last ht) (labels₃_last hu)
 
 end
 end Yamabe.TorusCap.Chambers
 
-end OAI
+end ExoticFourSphere

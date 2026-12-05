@@ -8,11 +8,11 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import LeanPool.ExoticFourSphere.Analysis.Fredholm.CompactOperators
 
-namespace OAI
-
 /-!
 # Linear stabilization
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -42,7 +42,7 @@ private theorem expand_image (p : I → Y)
       rintro _ ⟨i, rfl⟩
       exact Submodule.subset_span ⟨i, rfl⟩
     exact closure_minimal (t := Q ⁻¹' S) h
-      (S.closed_of_finiteDimensional.preimage Q.continuous) (hd y)
+      (S.isClosed_of_finiteDimensional.preimage Q.continuous) (hd y)
   obtain ⟨J, b, hb⟩ : ∃ (J : Type) (b : Module.Basis J ℝ q.range),
       ∀ j, ∃ i, Q (p i) = b j :=
     ⟨_, Module.Basis.ofSpan h, fun j => Module.Basis.ofSpan_subset h (mem_range_self j)⟩
@@ -130,4 +130,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

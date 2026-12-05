@@ -11,11 +11,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Sobolev.MixedCore
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-namespace OAI
-
 /-!
 Algebra and locality of mixed Sobolev regularity.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -407,7 +407,8 @@ theorem of_joint_normed {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     MixedRegularityWithin n m g s p x := by
   constructor
   filter_upwards [hg.eventually, eventually_mem_nhdsWithin] with z hg hz k hk
-  exact (MixedGerm.iff_localProfiles hz.1).mpr (LocalProfiles.of_joint hz.1 (hg.fits.of_le (add_le_add_left hk _)))
+  exact (MixedGerm.iff_localProfiles hz.1).mpr (LocalProfiles.of_joint hz.1 (hg.fits.of_le
+    (add_le_add_left hk _)))
 
 theorem space_id : MixedRegularityWithin n m (fun (_ : P) (x : X) => x) s p x := by
   obtain ⟨d, _, t, ht, b, u, _, _, hu, he, _⟩ := LocalProfiles.exists_good x
@@ -450,7 +451,8 @@ theorem mixedRegularityWithin (hf : MixedRegularity n m f p x) :
 
 theorem continuousAt (hf : MixedRegularity n m f p x) :
     ContinuousAt (fun z : P × X => f z.1 z.2) (p, x) := by
-  simpa only [univ_prod_univ, continuousWithinAt_univ] using MixedRegularityWithin.continuousWithinAt hf
+  simpa only [univ_prod_univ, continuousWithinAt_univ] using
+    MixedRegularityWithin.continuousWithinAt hf
 
 omit [HighOrder m] [Domain X] in
 theorem eventually (hf : MixedRegularity n m f p x) :
@@ -504,4 +506,4 @@ end Yamabe.Sobolev.MixedRegularityWithin
 
 end
 
-end OAI
+end ExoticFourSphere

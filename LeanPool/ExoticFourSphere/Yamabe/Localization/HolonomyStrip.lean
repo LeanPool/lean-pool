@@ -22,12 +22,11 @@ import Mathlib.Analysis.Calculus.MeanValue
 import LeanPool.ExoticFourSphere.Yamabe.Localization.HolonomyDef
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.TransportLaws
 
-namespace OAI
+/-! # Integrating velocity bounds on metric groups -/
+
+namespace ExoticFourSphere
 
 noncomputable section
-
-
-/-! # Integrating velocity bounds on metric groups -/
 
 namespace Yamabe.Localization.Holonomy.Transport
 open scoped Yamabe.NormedInstances
@@ -80,7 +79,8 @@ theorem dist_le_int [IsIsometricSMul G G]
     dist (g b) (g a) ≤ C * (∫ x in a..b, w x) := by
   rw [← intervalIntegral.integral_const_mul]
   apply fence hab (f := fun t => dist (g t) (g a))
-    ((continuous_id.dist continuous_const).comp_continuousOn hg.continuousOn) (dist_self _) (continuousOn_const.mul hw)
+    ((continuous_id.dist continuous_const).comp_continuousOn hg.continuousOn) (dist_self _)
+      (continuousOn_const.mul hw)
   intro x hx r hr
   have hxi := Ico_subset_Icc_self hx
   have hm : Icc a b ∈ 𝓝[>] x :=
@@ -161,7 +161,8 @@ of any gauge `p`, expressed in the `u` frame, is just the left logarithmic
 derivative of the conjugated gauge. -/
 theorem leftDW_conj
     {s : Set ℝ} (hs : UniqueDiffOnLeaves s)
-    {A : Connection ℝ GaugeGroup} {u : ℝ → GaugeGroup} (hu : (1 : Bundle ℝ GaugeGroup).Parallel A u s)
+    {A : Connection ℝ GaugeGroup} {u : ℝ → GaugeGroup} (hu : (1 : Bundle ℝ GaugeGroup).Parallel
+      A u s)
     {p : ℝ → GaugeGroup} (hp : SmoothOn 1 p s) {x : ℝ} (hx : x ∈ s) :
     Lie.logDerivativeWithin (u⁻¹ * (p * u)) s x 1 =
       Lie.Ad GaugeGroup (u x)⁻¹ (((1 : Bundle ℝ GaugeGroup).potentialWithin p A s x - A x) 1) := by
@@ -180,11 +181,13 @@ theorem dist_center_estimate
     (hlog : ∀ᶠ y in 𝓝 (1:GaugeGroup), dist y 1 ≤ C * ‖Lie.log GaugeGroup y‖)
     (hAd : ∀ (g : GaugeGroup) ξ, ‖Lie.Ad GaugeGroup g ξ‖ = ‖ξ‖)
     {a b : ℝ} (hab : a < b)
-    {A : Connection ℝ GaugeGroup} {u : ℝ → GaugeGroup} (hu : (1 : Bundle ℝ GaugeGroup).Parallel A u (Icc a b))
+    {A : Connection ℝ GaugeGroup} {u : ℝ → GaugeGroup} (hu : (1 : Bundle ℝ GaugeGroup).Parallel
+      A u (Icc a b))
     {p : ℝ → GaugeGroup} (hp : SmoothOn 1 p (Icc a b))
     {c : GaugeGroup} (hc : ∀ g, Commute c g)
     {w : ℝ → ℝ} (hw : ContinuousOn w (Icc a b))
-    (hle : ∀ x ∈ Icc a b, ‖((1 : Bundle ℝ GaugeGroup).potentialWithin p A (Icc a b) x - A x) 1‖ ≤ w x) :
+    (hle : ∀ x ∈ Icc a b, ‖((1 : Bundle ℝ GaugeGroup).potentialWithin p A (Icc a b) x - A x) 1‖
+      ≤ w x) :
     |dist (p b) c - dist (p a) c| ≤ C * (∫ x in a..b, w x) := by
   have hs := smoothFrameOn_one.mp hu.smoothFrameOn
   have hs' : SmoothOn 1 (u⁻¹ * (p * u)) (Icc a b) := hs.ginv.gmul (hp.gmul hs)
@@ -240,8 +243,10 @@ variable [RegularModel X ⊤] [FiniteDimensional ℝ E]
 
 omit [RegularModel X ⊤] [FiniteDimensional ℝ E] in
 private theorem curv_adj (A : X → TangentFiber X →L[ℝ] GaugeAlgebra) (s : Set X) (x : X) (u v : E) :
-    (1 : Bundle X GaugeGroup).curvatureWithin A s x ![u,v] = (1 : Bundle X AdjointGaugeGroup).curvatureWithin A s x ![u,v] := by
-  rw [one_curvatureWithin_apply, one_curvatureWithin_apply, GaugeGroup.lie_ad, AdjointGaugeGroup.lie_ad]
+    (1 : Bundle X GaugeGroup).curvatureWithin A s x ![u,v] = (1 : Bundle X
+      AdjointGaugeGroup).curvatureWithin A s x ![u,v] := by
+  rw [one_curvatureWithin_apply, one_curvatureWithin_apply, GaugeGroup.lie_ad,
+    AdjointGaugeGroup.lie_ad]
 
 omit [FiniteDimensional ℝ E] in
 private theorem loop_variation
@@ -276,7 +281,8 @@ theorem strip :
     ∀ {X E : Type} [TopologicalSpace X] [Space X] [Model X E]
       [NormedAddCommGroup E] [NormedSpace ℝ E] [RegularModel X ⊤] [FiniteDimensional ℝ E]
       {s : Set X} (_ : UniqueDiffOnLeaves s)
-      {A : X → TangentFiber X →L[ℝ] GaugeAlgebra} (_ : (1 : Bundle X AdjointGaugeGroup).SmoothConnectionOn ⊤ A s)
+      {A : X → TangentFiber X →L[ℝ] GaugeAlgebra} (_ : (1 : Bundle X
+        AdjointGaugeGroup).SmoothConnectionOn ⊤ A s)
       {a b : ℝ} (_ : a ≤ b)
       {γ : ℝ × ℝ → X} (_ : SmoothOn ⊤ γ (Icc a b ×ˢ Icc (0:ℝ) 1))
       (_ : MapsTo γ (Icc a b ×ˢ Icc (0:ℝ) 1) s)
@@ -312,7 +318,8 @@ theorem strip :
     (hj.horizontal (convex_Icc ..) hS (left_mem_Icc.mpr hab.le))
     hp hc (cont_slice hw) ?_
   intro r hr
-  have ha2 : (1 : Bundle X GaugeGroup).SmoothConnectionOn 2 A s := fun _ hx => (ha _ hx).of_le le_top
+  have ha2 : (1 : Bundle X GaugeGroup).SmoothConnectionOn 2 A s := fun _ hx =>
+    (ha _ hx).of_le le_top
   refine le_trans (congrArg norm (loop_variation hs ha2 hS (γ := g)
     (hγ.of_le le_top) hm he hr)).le ?_
   have hw' : ContinuousOn (fun t => w (r,t)) I :=
@@ -328,4 +335,4 @@ end Yamabe.Localization.Holonomy
 
 end
 end
-end OAI
+end ExoticFourSphere

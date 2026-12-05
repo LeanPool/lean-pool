@@ -4,12 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: OpenAI
 -/
 module
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.RelativeDegreeIdentities
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.RegularAction
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.PairIndex
 import LeanPool.ExoticFourSphere.Yamabe.Degree.Linearization
-
-namespace OAI
 
 /-!
 # Interior problem ellipticity from an augmented linear problem
@@ -17,10 +16,11 @@ namespace OAI
 This internal file handles independent-of-geometry steps in the bridge.
 -/
 
+namespace ExoticFourSphere
+
 @[expose] public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace Yamabe.TorusCap.Boundary.BoundaryProblem
 
@@ -84,7 +84,8 @@ def Joint (b : LinearizedModel i) (c : LinearizedModel j) (u : IncomingSpace p)
     (r ∘L u.traceMap.prodMap u'.traceMap).IsFredholm →
     ((b.aug.prodMap c.aug).prod (r ∘L b.t.prodMap c.t)).IsFredholm
 
-variable {b : LinearizedModel i} {c : LinearizedModel j} {u : IncomingSpace p} {u' : IncomingSpace q}
+variable {b : LinearizedModel i} {c : LinearizedModel j} {u : IncomingSpace p} {u'
+  : IncomingSpace q}
 
 /-! ## Helpers on rearranging operators and products -/
 
@@ -318,4 +319,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

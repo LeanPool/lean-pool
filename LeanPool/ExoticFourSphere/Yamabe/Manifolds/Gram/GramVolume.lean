@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.FrameEvaluation
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Forms
 
-namespace OAI
+/-!
+# Gram: Gram Volume
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -19,6 +23,7 @@ namespace Gram
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
+/-- Gram matrix defined by `.of fun i j => g (Density.col e i) (Density.col e j)`. -/
 def gramMatrix {n : ℕ} (g : Gram E) (e : (Fin n → ℝ) →L[ℝ] E) :
     Matrix (Fin n) (Fin n) ℝ :=
   .of fun i j => g (Density.col e i) (Density.col e j)
@@ -40,4 +45,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

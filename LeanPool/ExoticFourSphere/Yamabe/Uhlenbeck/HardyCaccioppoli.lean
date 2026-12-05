@@ -9,11 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.LpDefs
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.HardyEstimate
 
-namespace OAI
-
 /-! # Scalar Caccioppoli -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 open MeasureTheory Filter Set
@@ -47,4 +45,4 @@ public theorem caccioppoli {I : Type*}
 end Yamabe.Uhlenbeck.Estimates
 
 end
-end OAI
+end ExoticFourSphere

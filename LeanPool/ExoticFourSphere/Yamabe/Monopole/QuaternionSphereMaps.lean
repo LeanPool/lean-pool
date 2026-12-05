@@ -11,11 +11,11 @@ public import Mathlib.Topology.Instances.AddCircle.Real
 public import Mathlib.Topology.ContinuousMap.Algebra
 import LeanPool.ExoticFourSphere.Yamabe.Clutching.SimpleConnectivity
 
-namespace OAI
-
 /-!
 Maps into the quaternion sphere.
 -/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Monopole.Sp1
@@ -45,4 +45,4 @@ end Yamabe.Monopole.Sp1
 
 end
 
-end OAI
+end ExoticFourSphere

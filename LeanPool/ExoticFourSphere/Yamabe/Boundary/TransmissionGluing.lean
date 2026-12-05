@@ -27,14 +27,14 @@ import LeanPool.ExoticFourSphere.Yamabe.Elliptic.SobolevOperator
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevSections
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FramedBundle.BoundaryTrace
 
-namespace OAI
-
 /-!
 Apply cut-and-paste formally. Choose a smooth connection on the whole
 with zero potential near the seam, and restrict via bundle identifications.
 This yields a CompatibleOperators. The input connections differ by compact perturbations
 at these Sobolev orders.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -54,7 +54,8 @@ variable
   [DimensionLEFour ER] [CompactSpace R]
   [DimensionLEFour EX] [CompactSpace X]
   {g : Glue L R X Tor3} {b : BundleGluing L R X Tor3 SpinGaugeGroup} {q : Equation X}
-  {AL : Connection L SpinGaugeGroup} {AR : Connection R SpinGaugeGroup} {AX : Connection X SpinGaugeGroup}
+  {AL : Connection L SpinGaugeGroup} {AR : Connection R SpinGaugeGroup} {AX
+    : Connection X SpinGaugeGroup}
   {S T : Type}
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup T] [NormedSpace ℝ T] [FiniteDimensional ℝ T]
@@ -63,15 +64,18 @@ variable {σ : E4 →L[ℝ] S →L[ℝ] T}
   {ρ : SpinGaugeGroup →G (S ≃L[ℝ] S)} {τ : SpinGaugeGroup →G (T ≃L[ℝ] T)}
 
 omit [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [DimensionLEFour EX] [CompactSpace X] in
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤]
+      [DimensionLEFour EX] [CompactSpace X] in
 private lemma theta {P : FramedBundle X Tor3 SpinGaugeGroup} {t : Tube X Tor3}
     (h : CollarCompatible t P q) :
     q.solderForm.Regular (P.bundle.push SpinGaugeGroup.rotRep) ⊤ :=
   fun x => h.validEquation.solder x (Set.mem_univ x)
 
 private abbrev D (_hs : EquivariantSymbol SpinGaugeGroup.rotRep ρ τ σ)
-    (m : ℕ) (q : Equation X) (P : FramedBundle X Tor3 SpinGaugeGroup) (A : Connection X SpinGaugeGroup) :=
-  Elliptic.sobolevOperator m (P.bundle.push ρ) (P.bundle.push τ) (operator σ q.solderForm ρ P.bundle A)
+    (m : ℕ) (q : Equation X) (P : FramedBundle X Tor3 SpinGaugeGroup) (A
+      : Connection X SpinGaugeGroup) :=
+  Elliptic.sobolevOperator m (P.bundle.push ρ) (P.bundle.push τ) (operator σ q.solderForm ρ
+    P.bundle A)
 
 include EX in
 omit [MeasurableSpace X] [BorelSpace X] in
@@ -139,11 +143,14 @@ private lemma D_restrict
   funext y
   have hus := sob_one (h.bundle.regular_bundle.push _) s
   have hf' : Smooth 1 f := hf.of_le le_top
-  apply (hs.operatorWithin_gaugeW (P := P.bundle.pull f) (θ := Solder.pull f q.solderForm) (v := s.val ∘ f)
-    (mem_univ y) uniqueDiffOnLeaves_univ (h.bundle.regular_bundle.self _) (h'.bundle.regular_bundle.self _)
+  apply (hs.operatorWithin_gaugeW (P := P.bundle.pull f) (θ := Solder.pull f q.solderForm) (v :=
+    s.val ∘ f)
+    (mem_univ y) uniqueDiffOnLeaves_univ (h.bundle.regular_bundle.self _)
+      (h'.bundle.regular_bundle.self _)
     ((hu y).of_le le_top)
     (ContinuousLinearMap.ext (ht y)) (hus.pull hf' y)).trans
-  exact congrArg (τ _) <| operatorWithin_pullW (mem_univ y) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ
+  exact congrArg (τ _) <| operatorWithin_pullW (mem_univ y) uniqueDiffOnLeaves_univ
+    uniqueDiffOnLeaves_univ
     (hf' y) (Eventually.of_forall fun _ => trivial) (hinv y) (hus _)
 
 section Build
@@ -167,12 +174,14 @@ private lemma build
   · apply HilbertSections.val_injective
     apply Eq.trans _ (BundleGluing.splitSobolev_fst h.glue hW _).symm
     exact D_restrict hs h.whole ha h.left hL
-      h.glue.smooth_left h.glue.invertible_left h.bundle.regular_left_map (leftEq_theta g b.rotationBundle q) rfl
+      h.glue.smooth_left h.glue.invertible_left h.bundle.regular_left_map (leftEq_theta g
+        b.rotationBundle q) rfl
       (BundleGluing.splitSobolev_fst h.glue hV s)
   · apply HilbertSections.val_injective
     apply Eq.trans _ (BundleGluing.splitSobolev_snd h.glue hW _).symm
     exact D_restrict hs h.whole ha h.right hR
-      h.glue.smooth_right h.glue.invertible_right h.bundle.regular_right_map (rightEq_theta g b.rotationBundle q) rfl
+      h.glue.smooth_right h.glue.invertible_right h.bundle.regular_right_map (rightEq_theta g
+        b.rotationBundle q) rfl
       (BundleGluing.splitSobolev_snd h.glue hV s)
   · exact D_flat hs h.left hL hδ (fun z hz' hz'' =>
       (h.bundle.potential_leftConn h.glue AX hz').trans
@@ -196,7 +205,8 @@ private lemma compact_lap_sub
     (r : CliffordAction SpinGaugeGroup.rotRep S T) (m : ℕ) [HighOrder m]
     {P : Bundle X SpinGaugeGroup} {θ : Solder X E4}
     (hP : P.Regular ⊤) (ht : θ.Regular (P.push SpinGaugeGroup.rotRep) ⊤)
-    {A A' : Connection X SpinGaugeGroup} (ha : P.SmoothConnection ⊤ A) (ha' : P.SmoothConnection ⊤ A') :
+    {A A' : Connection X SpinGaugeGroup} (ha : P.SmoothConnection ⊤ A) (ha'
+      : P.SmoothConnection ⊤ A') :
     IsCompactOperator ⇑(r.sobolevLaplacian m θ P A - r.sobolevLaplacian m θ P A') :=
   compact_comp_sub
     (r.compact_H_sub (m+1) hP ht ha ha') (r.compact_oppositeSobolev_sub m hP ht ha ha')
@@ -274,4 +284,4 @@ end Yamabe.Boundary.Transmission.TransmissionIndex
 
 end
 
-end OAI
+end ExoticFourSphere

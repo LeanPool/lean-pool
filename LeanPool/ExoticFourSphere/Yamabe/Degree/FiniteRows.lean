@@ -9,13 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Degree.GaugeDegree
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.ActionOperations
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Divisor.AddedEquation
 
-namespace OAI
-
 /-!
 # Appending a finite dimensional equation
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -51,4 +49,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

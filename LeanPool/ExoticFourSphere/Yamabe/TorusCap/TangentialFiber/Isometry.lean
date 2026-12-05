@@ -9,9 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryFieldLaws
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeGroupAd
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorGaugeLie
 
-namespace OAI
-
 /-! Metric and infinitesimal properties of the gauge action on tangential fields. -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.TorusCap.TangentialFiber
@@ -68,4 +68,4 @@ end Yamabe.TorusCap.TangentialFiber
 
 end
 
-end OAI
+end ExoticFourSphere

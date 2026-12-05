@@ -8,13 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Metric
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinFormsDef
 
-namespace OAI
-
 /-!
 # Self-dual components via a coframe / solder
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -69,4 +67,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

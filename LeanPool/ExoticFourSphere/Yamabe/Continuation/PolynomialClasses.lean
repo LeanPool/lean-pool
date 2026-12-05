@@ -7,7 +7,11 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
-namespace OAI
+/-!
+# Continuation: Polynomial Classes
+-/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Continuation.RationalCohomology
 
@@ -16,4 +20,4 @@ public abbrev sphereEucl (n : ℕ) := ↥(Metric.sphere (0 : EuclideanSpace ℝ 
 
 end Yamabe.Continuation.RationalCohomology
 
-end OAI
+end ExoticFourSphere

@@ -7,8 +7,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ThreeTorus
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusQuotient
 
-namespace OAI
-
 /-!
 # Integral-slope torus loops
 
@@ -17,6 +15,8 @@ The angular coordinates are turns mod one. Travel in the positive
 direction specified by the slope vector. The path map extends to all
 real times; holonomy uses its restriction to [0,1].
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -53,4 +53,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

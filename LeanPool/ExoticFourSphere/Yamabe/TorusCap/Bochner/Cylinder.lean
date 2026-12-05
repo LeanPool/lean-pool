@@ -18,11 +18,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Differential
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 
-namespace OAI
-
 /-! Dirac in tubular frame and physical vectors. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -41,17 +39,20 @@ variable
   {ρ : SpinGaugeGroup →G (S ≃L[ℝ] S)} {τ : SpinGaugeGroup →G (T ≃L[ℝ] T)}
   {σ : E4 →L[ℝ] S →L[ℝ] T}
 
-variable {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup} {q : Equation X} {A : Connection X SpinGaugeGroup}
+variable {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup} {q : Equation X} {A
+  : Connection X SpinGaugeGroup}
 
 /-- Frame coefficient of a covariant derivative along a physical vector. -/
 @[expose] public def colD
     (t : Tube X Tor3) (B : FramedBundle X Tor3 SpinGaugeGroup) (ρ : SpinGaugeGroup →G (S ≃L[ℝ] S))
     (A : Connection X SpinGaugeGroup) (u : X → S) (z : Cyl) (i : Fin 4) : S :=
   (ρ (B.frame z)).symm
-    ((B.bundle.push ρ).covariantDerivative (Connection.push ρ A) u (t z) (diffWithin t t.domain z (Hexagonal.col i)))
+    ((B.bundle.push ρ).covariantDerivative (Connection.push ρ A) u (t z) (diffWithin t t.domain
+      z (Hexagonal.col i)))
 
 omit [FiniteDimensional ℝ T] [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X]
-    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
+    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+      [RegularModel X ⊤] in
 /-- Contraction in the physical frame. -/
 public theorem rep_op (hs : EquivariantSymbol SpinGaugeGroup.rotRep ρ τ σ)
     (h : CollarCompatible t B q)
@@ -80,7 +81,8 @@ public theorem rep_op (hs : EquivariantSymbol SpinGaugeGroup.rotRep ρ τ σ)
   exact congrArg delta (by rw [← hi.inverse_apply_self (diffWithin _ _ _ _), hw]; rfl)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ S] in
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤]
+      [FiniteDimensional ℝ S] in
 public theorem smoothWithinAt_rep (h : CollarCompatible t B q)
     {u : X → S} (hu : (B.bundle.push ρ).SmoothSection 1 u)
     (z : Cyl) (hz : z ∈ t.domain) :
@@ -95,19 +97,24 @@ public theorem colD_eq (h : CollarCompatible t B q)
     (A : Connection X SpinGaugeGroup) (z : Cyl) (hz : z ∈ t.domain) (i : Fin 4) :
     colD t B ρ A u z i =
       diffWithin ((B.push ρ).inTubeFrame t u) t.domain z (Hexagonal.col i) +
-        ρ.dLie ((B.bundle.pull t.embedding).potentialWithin B.frame (Connection.pullWithin t.embedding t.domain A)
+        ρ.dLie ((B.bundle.pull t.embedding).potentialWithin B.frame (Connection.pullWithin
+          t.embedding t.domain A)
           t.domain z (Hexagonal.col i)) ((B.push ρ).inTubeFrame t u z) := by
   have ht : SmoothWithin 1 t.embedding t.domain z := (h.tube.smoothOn z hz).of_le le_top
   have hu' : (B.bundle.push ρ).SmoothSectionWithin 1 u Set.univ (t z) := hu _
   have hB := h.bundle.push ρ
   have hf : ((B.bundle.push ρ).pull t.embedding).SmoothFrameWithin 1 (ρ ∘ B.frame) t.domain z :=
     (hB.smooth_frame z hz).of_le le_top
-  have hpot := Bundle.covariantDerivativeWithin_potentialWithin (A := Connection.pullWithin t.embedding t.domain (Connection.push ρ A))
-    hz t.uniqueDiffOnLeaves_domain (show ((B.bundle.push ρ).pull t.embedding).frame z z = 1 from hB.regular_bundle.self (t z))
+  have hpot := Bundle.covariantDerivativeWithin_potentialWithin (A :=
+    Connection.pullWithin t.embedding t.domain (Connection.push ρ A))
+    hz t.uniqueDiffOnLeaves_domain (show ((B.bundle.push ρ).pull t.embedding).frame z z
+      = 1 from hB.regular_bundle.self (t z))
     hf (hu'.pull ht (Set.mapsTo_univ _ _))
-  rw [Bundle.covariantDerivativeWithin_pullWithin hz t.uniqueDiffOnLeaves_domain uniqueDiffOnLeaves_univ ht (Set.mapsTo_univ _ _) hu',
+  rw [Bundle.covariantDerivativeWithin_pullWithin hz t.uniqueDiffOnLeaves_domain
+    uniqueDiffOnLeaves_univ ht (Set.mapsTo_univ _ _) hu',
     Bundle.one_covariantDerivativeWithin, Connection.pullWithin_push] at hpot
-  have hp := Bundle.potentialWithin_push ρ hz t.uniqueDiffOnLeaves_domain ((h.bundle.smooth_frame z hz).of_le le_top)
+  have hp := Bundle.potentialWithin_push ρ hz t.uniqueDiffOnLeaves_domain
+    ((h.bundle.smooth_frame z hz).of_le le_top)
     (Connection.pullWithin t.embedding t.domain A)
   change ((B.bundle.push ρ).pull t.embedding).potentialWithin _ _ _ _ = _ at hp
   rw [hp] at hpot
@@ -115,13 +122,16 @@ public theorem colD_eq (h : CollarCompatible t B q)
 
 omit [FiniteDimensional ℝ T] [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X]
     [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
-public theorem _root_.OAI.Yamabe.TorusCap.Bochner.rep_op_flat (hs : EquivariantSymbol SpinGaugeGroup.rotRep ρ τ σ)
+public theorem _root_.ExoticFourSphere.Yamabe.TorusCap.Bochner.rep_op_flat (hs
+  : EquivariantSymbol SpinGaugeGroup.rotRep ρ τ σ)
     (h : CollarCompatible t B q)
     {u : X → S} (hu : (B.bundle.push ρ).SmoothSection 1 u)
     (z : Cyl) (hz : z ∈ t.domain)
-    (hflat : (B.bundle.pull t.embedding).potentialWithin B.frame (Connection.pullWithin t.embedding t.domain A) t.domain z = 0) :
+    (hflat : (B.bundle.pull t.embedding).potentialWithin B.frame (Connection.pullWithin
+      t.embedding t.domain A) t.domain z = 0) :
     (B.push τ).inTubeFrame t (operator σ q.solderForm ρ B.bundle A u) z =
-    ∑ i : Fin 4, σ (E4.basis i) (diffWithin ((B.push ρ).inTubeFrame t u) t.domain z (Hexagonal.col i)) := by
+    ∑ i : Fin 4, σ (E4.basis i) (diffWithin ((B.push ρ).inTubeFrame t u) t.domain z
+      (Hexagonal.col i)) := by
   rw [rep_op hs h A u z hz]
   simp only [colD_eq h hu A z hz, hflat, zero_apply, map_zero, add_zero]
 
@@ -129,4 +139,4 @@ end Yamabe.TorusCap.Bochner.KernelIdentity
 
 end
 
-end OAI
+end ExoticFourSphere

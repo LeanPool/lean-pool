@@ -14,11 +14,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.CovariantJets
 import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.GaugeCalculus
 import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.GaugeCommutators
 
-namespace OAI
-
 /-! # Dirac specialization via pairings and commutator -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 open MeasureTheory Filter Set
@@ -218,7 +216,6 @@ end
 
 public section
 
-set_option autoImplicit false
 
 namespace Yamabe.Uhlenbeck.Estimates
 
@@ -297,7 +294,8 @@ theorem hardy
     (InteriorLpBound l punc r 2 u → InteriorLpBound l punc r 2 h →
       InteriorLpBound l punc r 4 u ∧
       (∀ j, InteriorLpBound l punc r 2 (fun i => dv (P i) (A i) ρ j (u i)))) ∧
-    (InteriorLpBound l punc r 4 u → InteriorLpBound l punc r 4 h → InteriorLpBound l punc r 8 u) := by
+    (InteriorLpBound l punc r 4 u → InteriorLpBound l punc r 4 h → InteriorLpBound l punc r 8 u)
+      := by
   have F : ∀ᶠ i in l, Fields (region punc r) c (u i)
       (fun j => dv (P i) (A i) ρ j (u i))
       (fun j k => dv (P i) (A i) ρ j (dv (P i) (A i) ρ k (u i)))
@@ -310,4 +308,4 @@ theorem hardy
 end Yamabe.Uhlenbeck.Estimates
 
 end
-end OAI
+end ExoticFourSphere

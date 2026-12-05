@@ -9,11 +9,11 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.WeightedModes
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.EvalDefs
 
-namespace OAI
-
 /-!
 Tangential Fourier coefficients encode the trace of each normal derivative on the three-torus.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -60,7 +60,7 @@ def traceL (m i : ℕ) : Bulk m E →L[ℝ] Edge (m-i) E :=
   then h.choose else 0
 
 theorem coef_traceL_of_exists {m i : ℕ}
-    (h : ∃ L : Bulk m E →L[ℝ] Edge (m-i) E, ∀ u, (L u).coef = traceCoefficient u.coef i)
+    (h : ∃ L : Bulk m E →L[ℝ] Edge (m - i) E, ∀ u, (L u).coef = traceCoefficient u.coef i)
     (u : Bulk m E) : (traceL m i u).coef = traceCoefficient u.coef i := by
   rw [traceL, dite_eq_left h]
   exact h.choose_spec u
@@ -79,4 +79,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

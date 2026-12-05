@@ -10,13 +10,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.SheetPaths
 
 /-! Extending a family of towers by attaching new towers at their outgoing circles. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -29,8 +28,10 @@ lemma HasInessentialNeighborhood.smaller {X : Type}[TopologicalSpace X] {U V K :
 def HasInessentialNeighborhoods (V X : Set complexTwoSpace) :
     Prop :=∀ K, K ⊆ X → IsCompact K → HasInessentialNeighborhood V K
 
-lemma HasInessentialNeighborhoods.sub (w : HasInessentialNeighborhoods V X) (y : Y ⊆ X) : HasInessentialNeighborhoods V Y := fun k j => w k (j.trans y)
-lemma HasInessentialNeighborhood.hasInessentialNeighborhoods (w : HasInessentialNeighborhood V X) : HasInessentialNeighborhoods V X := fun _ v _ => w.smaller v
+lemma HasInessentialNeighborhoods.sub (w : HasInessentialNeighborhoods V X) (y : Y ⊆ X)
+  : HasInessentialNeighborhoods V Y := fun k j => w k (j.trans y)
+lemma HasInessentialNeighborhood.hasInessentialNeighborhoods (w : HasInessentialNeighborhood V
+  X) : HasInessentialNeighborhoods V X := fun _ v _ => w.smaller v
 
 lemma proper_inter
    (p : IsOpen (V\X)) (k : IsCompact K) (u : K ⊆ V) :
@@ -48,7 +49,8 @@ lemma HasInessentialNeighborhoods.adjoin
  have h : IsCompact P := proper_inter p (k'.union k)
    (union_subset (m.trans (union_subset v t)) t)
  have e : P ∩ K = X ∩ K := by grind
- exact (HasInessentialNeighborhood.union h k (e.symm ▸ i) (w _ inter_subset_right h) a).smaller (by grind)
+ exact (HasInessentialNeighborhood.union h k (e.symm ▸ i) (w _ inter_subset_right h) a).smaller
+   (by grind)
 
 lemma HasInessentialNeighborhoods.union (p : IsOpen (V\X)) (v : X ⊆ V)
     (w : HasInessentialNeighborhoods V X)
@@ -78,7 +80,8 @@ lemma HasInessentialNeighborhoods.join
    have r := subset_insert i S
    have c j u := k j (r u)
    rw[biUnion_insert, union_left_comm, union_comm]
-   refine HasInessentialNeighborhoods.adjoin ?_ (union_subset v (iUnion₂_subset fun j u => l j (r u)))
+   refine HasInessentialNeighborhoods.adjoin ?_ (union_subset v (iUnion₂_subset fun j u =>
+     l j (r u)))
      (ih c (fun j u => l j (r u)) (fun j u => a j (r u)) (fun j u y z => d j (r u) y (r z))
         (fun j u => t j (r u))) (k i m) (a i m) ?_
    · rw[←sdiff_sdiff]
@@ -120,7 +123,8 @@ lemma entry (j : G.Terminal) : (a j).attachingBoundary.support ⊆ G.support :=
     (b.compatible j).framedCircle_image_eq.symm ▸ G.outlet_subset j
 lemma child_subset_ambient (j : G.Terminal) : (a j).support ⊆ V := by
  rw[(a j).support_eq_union]
- exact union_subset ((b.avoidsBase j).trans sdiff_subset) ((b.entry j).trans G.support_subset_ambient)
+ exact union_subset ((b.avoidsBase j).trans sdiff_subset) ((b.entry j).trans
+   G.support_subset_ambient)
 
 lemma pack : (G i).tower.DisjointExtensions (extensionAt a i) :=
  ⟨(G i).admissible, fun _ => b.admissible _, fun _ => b.compatible _, fun _ =>
@@ -146,7 +150,8 @@ lemma collaredTower : (b.extend i).support = (G i).support ∪ ⋃j : (G i).towe
 lemma fits : b.extend.PairwiseDisjoint := by
  intro l j n
  rw[b.collaredTower, b.collaredTower, disjoint_union_left, disjoint_union_right]
- refine ⟨⟨b.disjoint n, disjoint_iUnion_right.mpr fun k => (b.interior_disjoint _).symm.mono_left (G.wall _)⟩,?_⟩
+ refine ⟨⟨b.disjoint n, disjoint_iUnion_right.mpr fun k => (b.interior_disjoint
+   _).symm.mono_left (G.wall _)⟩,?_⟩
  apply disjoint_iUnion_left.mpr
  intro i
  rw[disjoint_union_right]
@@ -156,7 +161,8 @@ lemma fits : b.extend.PairwiseDisjoint := by
 lemma wall_eq : b.extend.support = G.support ∪ ⋃j : G.Terminal, (a j).interiorSupport := by
  unfold TowerFamily.support
  rw [show (⋃j : G.Terminal, (a j).interiorSupport) =
-    ⋃i : I,⋃l : (G i).tower.Terminal, (a ⟨i, l⟩).interiorSupport from iUnion_sigma (fun j : Σi : I, (G i).tower.Terminal => (a j).interiorSupport)]
+    ⋃i : I,⋃l : (G i).tower.Terminal, (a ⟨i, l⟩).interiorSupport from iUnion_sigma (fun j : Σi
+      : I, (G i).tower.Terminal => (a j).interiorSupport)]
  simp_rw[b.collaredTower]
  rw[iUnion_union_distrib]
 
@@ -191,7 +197,8 @@ lemma hasInessentialNeighborhoods [Finite I]
 lemma grade {l k : List StageType}
    (g : (G i).tower.HasLevels l)
    (h :∀ j : G.Terminal, (a j).HasLevels k) :
-   (b.extend i).tower.HasLevels (l++k) := Tower.depth_graft (a := extensionAt a i) g (fun j => h ⟨_, j⟩)
+   (b.extend i).tower.HasLevels (l++k) := Tower.depth_graft (a := extensionAt a i) g (fun j =>
+     h ⟨_, j⟩)
 
 end CompatibleExtensions
 
@@ -203,4 +210,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

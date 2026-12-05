@@ -12,12 +12,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Boundary.TransmissionAlgebra
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FramedBundle.BoundaryTrace
 import LeanPool.ExoticFourSphere.Yamabe.Boundary.PoissonExtension
 
-namespace OAI
-
 /-!
 Three operators (whole, left, right) compatible with cutting,
 exactly flat in the product collar.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -54,7 +54,8 @@ structure CompatibleOperators
   right : Flat σ g.rightTube V.right W.right DR
 
 @[expose] def cut (g : Glue L R X Y) (V : VectorBundleGluing L R X Y E) (m : ℕ) :
-    Cut m E (V.whole.bundle.SobolevSections m) (V.left.bundle.SobolevSections m × V.right.bundle.SobolevSections m) where
+    Cut m E (V.whole.bundle.SobolevSections m) (V.left.bundle.SobolevSections m ×
+      V.right.bundle.SobolevSections m) where
   res := V.splitSobolev g m
   jump i := jump (V.left.normalJet g.leftTube m i) (V.right.normalJet g.rightTube m i)
 
@@ -80,7 +81,8 @@ theorem cut_below (u : V.left.bundle.SobolevSections m × V.right.bundle.Sobolev
 
 omit [Domain X] [CompactSpace X] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [HighOrder m] in
 theorem Flat.germ {t : Tube X Y} {V : FramedVectorBundle X Y E} {W : FramedVectorBundle X Y F}
-    {D : V.bundle.SobolevSections (m+1) →L[ℝ] W.bundle.SobolevSections m} (h : Flat σ t V W D) (u : V.bundle.SobolevSections (m+1)) :
+    {D : V.bundle.SobolevSections (m+1) →L[ℝ] W.bundle.SobolevSections m} (h
+      : Flat σ t V W D) (u : V.bundle.SobolevSections (m+1)) :
     W.inTubeFrame t (D u) =ᶠ[nb t.side] flatD σ t.side (V.inTubeFrame t u) := by
   obtain ⟨δ, hδ, hf⟩ := h.formula
   filter_upwards [dom_mem_nb t, (nb_basis t.side).mem_of_mem hδ] with z hz hz'
@@ -129,7 +131,8 @@ omit [Domain X] [CompactSpace X] in
 private theorem match_of_below (hg : g.Regular) (hv : V.Compatible g)
     {i : ℕ} (hi : i ≤ m)
     {u} (hu : (cut g V m).VanishingJumpsBelow i u) :
-    MatchingJets m i g.leftTube.side (V.left.inTubeFrame g.leftTube u.1) g.rightTube.side (V.right.inTubeFrame g.rightTube u.2) where
+    MatchingJets m i g.leftTube.side (V.left.inTubeFrame g.leftTube u.1) g.rightTube.side
+      (V.right.inTubeFrame g.rightTube u.2) where
   left := FramedBundle.regGerm hg.regular_leftTube hv.left _
   right := FramedBundle.regGerm hg.regular_rightTube hv.right _
   le := hi
@@ -208,7 +211,8 @@ theorem CompatibleOperators.dirichlet (h : CompatibleOperators g V W (m+1) σ PX
     (hστ : CliffordRelation σ τ)
     (hd : HasIndex (NX ∘L PX) k) :
     HasIndex (((NL ∘L normalChart).prodMap (NR ∘L PR)).prod
-        ((V.left.boundaryTrace g.leftTube (m+2)).prodMap (V.right.boundaryTrace g.rightTube (m+2)))) k := by
+        ((V.left.boundaryTrace g.leftTube (m+2)).prodMap (V.right.boundaryTrace g.rightTube
+          (m+2)))) k := by
   obtain ⟨pL, hLt, hLn, hLc⟩ := poisson_two (r := 1) h.good.regular_leftTube
     (by simp [g.leftTube_side]) (by simp [g.leftTube_side])
     h.source.left h.target.left h.left h'.left hστ
@@ -243,7 +247,8 @@ theorem CompatibleOperators.transmission (h : CompatibleOperators g V W m σ DX 
     {j b : ℤ}
     (hj : HasIndex (aL - aR) j) (hb : HasIndex (B ∘L aL.prod aR) b) :
     HasIndex ((DL.prodMap DR).prod
-        (B ∘L (V.left.boundaryTrace g.leftTube (m+1)).prodMap (V.right.boundaryTrace g.rightTube (m+1))))
+        (B ∘L (V.left.boundaryTrace g.leftTube (m+1)).prodMap (V.right.boundaryTrace g.rightTube
+          (m+1))))
       (k + b - j) := by
   let β (i : Fin 3) := (-τ 0) ∘L σ i.succ
   have hβ (i : Fin 3) (v) : σ 0 (β i v) = σ i.succ v := by
@@ -265,4 +270,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

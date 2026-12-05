@@ -13,8 +13,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.RadialGauge
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentFrame
 
-namespace OAI
-
 /-!
 # Gauge removability under derivative bounds
 
@@ -31,7 +29,7 @@ the old gauge wherever the entire segment misses the first slit, thus by density
 overlap. For this full frame, the remaining conclusions follow by continuity.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 open Set Filter Topology Metric
@@ -44,7 +42,8 @@ variable {G : Type} [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
   {P : Bundle E4 G} {A : Connection E4 G} {s : Set E4}
 
 omit [T2Space G] [CompactSpace G] [FiniteDimensional ℝ (Lie G)] in
-private theorem regularConnection_one (o : IsOpen s) (h : SmoothOn ⊤ A s) : RegularConnection 1 A s := by
+private theorem regularConnection_one (o : IsOpen s) (h : SmoothOn ⊤ A s)
+  : RegularConnection 1 A s := by
   refine ⟨o, Bundle.regularOn_one, fun x hx => ?_⟩
   rw [Bundle.smoothConnectionWithin_one_iff, tangentBundle_self]
   exact h x hx
@@ -79,7 +78,8 @@ private theorem rad_pot {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   apply transfer
   simpa only [Bundle.radial, AffineMap.lineMap_apply_one, AffineMap.lineMap_apply_zero,
     Pi.inv_apply] using
-    Bundle.parallelTransport_gaugeWithin (uniqueDiffOnLeaves_of_isOpen op) (pb.of_le le_top) Bundle.regularOn_one conn hg e hd.smoothOn
+    Bundle.parallelTransport_gaugeWithin (uniqueDiffOnLeaves_of_isOpen op) (pb.of_le le_top)
+      Bundle.regularOn_one conn hg e hd.smoothOn
       (fun _ ht => seg (lineMap_mem_segment ℝ z y ht))
 
 omit [CompactSpace G] [FiniteDimensional ℝ (Lie G)] in
@@ -195,4 +195,4 @@ end Yamabe.Uhlenbeck.RadialGauge
 
 end
 
-end OAI
+end ExoticFourSphere

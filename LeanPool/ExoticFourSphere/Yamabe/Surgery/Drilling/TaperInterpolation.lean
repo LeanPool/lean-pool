@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.TaperProfiles
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-namespace OAI
-
 /-! Elementary estimates, identities, smoothness. -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -40,15 +40,15 @@ theorem phases_one (ht : 1 ≤ t) :
   ⟨smoothTransition.one_of_one_le (by linarith), smoothTransition.one_of_one_le (by linarith),
     smoothTransition.one_of_one_le (by linarith)⟩
 
-theorem cigarTime_one (ht : 1 ≤ 3*t) : cigarTime t = 1 := smoothTransition.one_of_one_le ht
+theorem cigarTime_one (ht : 1 ≤ 3 * t) : cigarTime t = 1 := smoothTransition.one_of_one_le ht
 
-theorem stretchTime_zero (ht : 3*t ≤ 1) : stretchTime t = 0 :=
+theorem stretchTime_zero (ht : 3 * t ≤ 1) : stretchTime t = 0 :=
   smoothTransition.zero_of_nonpos (sub_nonpos.mpr ht)
 
-theorem stretchTime_one (ht : 2 ≤ 3*t) : stretchTime t = 1 :=
+theorem stretchTime_one (ht : 2 ≤ 3 * t) : stretchTime t = 1 :=
   smoothTransition.one_of_one_le (by linarith)
 
-theorem expansionTime_zero (ht : 3*t ≤ 2) : expansionTime t = 0 :=
+theorem expansionTime_zero (ht : 3 * t ≤ 2) : expansionTime t = 0 :=
   smoothTransition.zero_of_nonpos (sub_nonpos.mpr ht)
 
 theorem blend_mem (t r : ℝ) : blend t r ∈ Icc 0 1 :=
@@ -83,7 +83,7 @@ theorem axial_mem (R t r : ℝ) : axial R t r ∈ Icc 1 (1 + exp (0.75*R)) := by
 theorem smoothPosPart_zero {y : ℝ} (hy : y ≤ 0) : smoothPosPart y = 0 := by
   rw [smoothPosPart, smoothTransition.zero_of_nonpos (by linarith), mul_zero]
 
-theorem smoothPosPart_linear {y : ℝ} (hy : 1/4 ≤ y) : smoothPosPart y = y := by
+theorem smoothPosPart_linear {y : ℝ} (hy : 1 / 4 ≤ y) : smoothPosPart y = y := by
   rw [smoothPosPart, smoothTransition.one_of_one_le (by linarith), mul_one]
 
 theorem smoothPosPart_mem {y : ℝ} (hy : 0 ≤ y) : smoothPosPart y ∈ Icc 0 y :=
@@ -235,4 +235,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

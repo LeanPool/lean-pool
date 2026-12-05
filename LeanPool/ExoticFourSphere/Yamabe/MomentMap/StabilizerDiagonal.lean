@@ -7,16 +7,16 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.MomentMap.StabilizerRotation
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # Equivariance of the companion moment equations
 
 A basis rotation conjugates the chosen simple generator and acts trivially
 on the other three factors. The formulas apply to all complex generators.
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
 
 namespace Yamabe.MomentMap.Stabilizer
 
@@ -28,7 +28,8 @@ noncomputable section
 def conjugateBlock (k : Fin 3) (g : SpecialUnitaryRotation) (T : LieCoordinates) (h : Fin 3) : ℂ :=
   let a : ℂ := g.a
   let b := g.b
-  if h = 0 then (a ^ 2 - b * conj b) * diagonalCoefficient T k + a * conj b * raise T k + a * b * lower T k
+  if h = 0 then (a ^ 2 - b * conj b) * diagonalCoefficient T k + a * conj b * raise T k + a * b
+    * lower T k
   else if h = 1 then a ^ 2 * raise T k - 2 * a * b * diagonalCoefficient T k - b ^ 2 * lower T k
   else a ^ 2 * lower T k - 2 * a * conj b * diagonalCoefficient T k - conj b ^ 2 * raise T k
 
@@ -52,7 +53,8 @@ theorem raw_act (k : Fin 3) (g : SpecialUnitaryRotation) (T : LieCoordinates)
       ((g.a : ℂ) ^ 2 + g.b * conj g.b) * turn k g (act T v) w := by
   rcases w with ⟨a, b, c⟩ | ⟨a, b, c⟩ <;>
     fin_cases k <;> fin_cases a <;> fin_cases b <;> fin_cases c <;>
-    simp [act, raw, conjugateBlock, turn, doublet, triplet, diagonalCoefficient, raise, lower, circle, sign,
+    simp [act, raw, conjugateBlock, turn, doublet, triplet, diagonalCoefficient, raise, lower,
+      circle, sign,
       spin2, spin3] <;> ring_nf <;> rw [sqrt2_sq] <;> ring
 
 theorem conjugate_act (k : Fin 3) (g : SpecialUnitaryRotation) (T : LieCoordinates)
@@ -87,9 +89,9 @@ end
 end Yamabe.MomentMap.Stabilizer
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -162,7 +164,8 @@ theorem conjugate_fixed (k : Fin 3) (g : SpecialUnitaryRotation) (x : Diagonal)
   rcases i with ⟨l,h⟩ | ⟨⟩
   · by_cases hl : l = k
     · subst l
-      simp [conjugate, conjugateBlock, diagonalLieCoordinates, diagonalCoefficient, raise, lower, hx]
+      simp [conjugate, conjugateBlock, diagonalLieCoordinates, diagonalCoefficient, raise,
+        lower, hx]
     · simp [conjugate, hl]
   · rfl
 
@@ -179,4 +182,4 @@ end Yamabe.MomentMap.Stabilizer
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -14,8 +14,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusBasic
 import LeanPool.ExoticFourSphere.Yamabe.Sobolev.SobolevEmbedding
 import LeanPool.ExoticFourSphere.Yamabe.Sobolev.MixedTrace
 
-namespace OAI
-
 /-!
 # Spatial differentiation
 
@@ -27,6 +25,8 @@ chart at the base point. Then derivative in the tangent frame matches the
 continuous linear operation of taking the gradient in the torus coordinates,
 an operator independent of the germ.
 -/
+
+namespace ExoticFourSphere
 
 open Filter Topology Set Yamabe.Manifolds
 open scoped ENat
@@ -95,7 +95,8 @@ def grad : Modes ι F ((m + 1 : ℕ) : ℝ) →L[ℝ] Modes ι (E →L[ℝ] F) m
   (Modes.map ((ContinuousLinearMap.compL ℝ E _ F).flip L.toContinuousLinearMap)).comp
     (Modes.spatial (succ_le m))
 
-omit [DimensionLEFour E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] in
+omit [DimensionLEFour E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
+  [Unparameterized X] in
 lemma eval_grad (hm : (Fintype.card ι : ℝ) / 2 < m) (hy : y ∈ chartSource x)
     (v : Modes ι F ((m + 1 : ℕ) : ℝ)) :
     (grad L v).eval (chartT L x y) =
@@ -103,7 +104,8 @@ lemma eval_grad (hm : (Fintype.card ι : ℝ) / 2 < m) (hy : y ∈ chartSource x
   have hg : Smooth 1 (v.eval ∘ torusQuotient) :=
     Smooth.of_contDiff (by simpa using v.contDiff_eval (k := 1) (by simpa using hm))
   change _ = (diff ((v.eval ∘ torusQuotient) ∘ vec L x) y).comp _
-  rw [diff_comp hg.smoothAt (sa_vec L hy), diff_selfModel, v.hasFDerivAt_eval (succ_le m) hm _ |>.fderiv,
+  rw [diff_comp hg.smoothAt (sa_vec L hy), diff_selfModel, v.hasFDerivAt_eval (succ_le m) hm _
+    |>.fderiv,
     ContinuousLinearMap.comp_assoc, dvec_fr L hy, grad, ContinuousLinearMap.comp_apply,
     Modes.eval_map hm]
   rfl
@@ -112,10 +114,12 @@ include L in
 omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] in
 lemma core [HighOrder m] {k : ℕ} (hm : (Fintype.card ι : ℝ) / 2 < m)
     (hp : p ∈ s) (hy : y ∈ chartSource x) (hf : MixedGerm k (m + 1) f s p y) :
-    MixedGerm k m (fun p z => (diff (f p) z).comp ((tangentBundle X).frame x z).toContinuousLinearMap) s p y := by
+    MixedGerm k m (fun p z => (diff (f p) z).comp ((tangentBundle X).frame x
+      z).toContinuousLinearMap) s p y := by
   obtain ⟨g, hg, he⟩ := hf.lift hp (sa_chartT L hy) (bij_chartT L hy)
   have hd : Space.Fits k (grad L ∘ g) s p :=
-    (Smooth.of_contDiff (grad L).contDiff).smoothAt.fits.comp hg (Eventually.of_forall fun _ => trivial) hp
+    (Smooth.of_contDiff (grad L).contDiff).smoothAt.fits.comp hg (Eventually.of_forall fun _ =>
+      trivial) hp
   apply MixedGerm.of_lift hp (sa_chartT L hy) (bij_chartT L hy).2 hd
   have hec : ∀ᶠ w in 𝓝[s ×ˢ univ] (p, y), w.2 ∈ chartSource x :=
     continuous_snd.continuousAt.continuousWithinAt.eventually ((isOpen_chartSource x).mem_nhds hy)
@@ -136,7 +140,8 @@ variable [HighOrder m]
 omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] in
 /-- Spatial derivative, precomposed with the local frame. -/
 @[jet] theorem MixedRegularityWithin.dx_fr (hf : MixedRegularityWithin n (m + 1) f s p x) :
-    MixedRegularityWithin n m (fun p y => (diff (f p) y).comp ((tangentBundle X).frame x y).toContinuousLinearMap) s p x := by
+    MixedRegularityWithin n m (fun p y => (diff (f p) y).comp ((tangentBundle X).frame x
+      y).toContinuousLinearMap) s p x := by
   refine ⟨?_⟩
   have he : ∀ᶠ z in 𝓝[insert p s ×ˢ univ] (p, x), z.2 ∈ chartSource x :=
     continuous_snd.continuousAt.continuousWithinAt.eventually (chartSource_mem x)
@@ -153,7 +158,8 @@ omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] in
 omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] in
 /-- Spatial derivative is mixed as a section of the cotangent-type bundle. -/
 @[jet] theorem MixedRegularityWithin.dx (hf : MixedRegularityWithin n (m + 1) f s p x) :
-    ((tangentBundle X).hom (1 : VectorBundle X F)).MixedSectionWithin n m (fun p y => diff (f p) y) s p x :=
+    ((tangentBundle X).hom (1 : VectorBundle X F)).MixedSectionWithin n m (fun p y =>
+      diff (f p) y) s p x :=
   hf.dx_fr
 
 end
@@ -162,4 +168,4 @@ end Yamabe.Sobolev
 
 end
 
-end OAI
+end ExoticFourSphere

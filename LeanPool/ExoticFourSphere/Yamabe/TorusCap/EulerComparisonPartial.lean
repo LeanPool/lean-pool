@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.EulerComparisonSplit
 public import LeanPool.ExoticFourSphere.Yamabe.Degree.GaugeDegree
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.ActionOperations
 
-namespace OAI
-
 /-!
 # Partial gauge fixing
 
@@ -20,7 +18,7 @@ is directed by the split quotient p, in that the orbit derivative
 of r is p modulo compact operators.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -55,4 +53,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

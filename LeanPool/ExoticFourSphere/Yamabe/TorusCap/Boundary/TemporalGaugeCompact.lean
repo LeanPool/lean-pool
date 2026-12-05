@@ -23,8 +23,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.EquationLocal
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Differential
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 
-namespace OAI
-
 /-!
 # Local compactness at the seam
 
@@ -35,7 +33,8 @@ Thus the smoothing theorem applies. In gauges fixing the seam we get
 convergence right up to it.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 open scoped Yamabe.NormedInstances
 
 noncomputable section
@@ -78,7 +77,8 @@ private theorem trace_rep (hz : B.bundle.SmoothConfig 6 z) (y : Tor3) :
   (temp_start (regular hR hw hz) y).symm
 
 private theorem op_rep (hz : B.bundle.SmoothConfig 6 z) (hop : q.operator B.bundle z = 0) :
-    EqOn (cylinderEquation.operatorWithin P0 (rep t B z) (halfOpen t.side)) 0 (halfOpen t.side) := by
+    EqOn (cylinderEquation.operatorWithin P0 (rep t B z) (halfOpen t.side)) 0 (halfOpen t.side)
+      := by
   intro p hp
   have hs := halfOpen_subset_slab hp
   have hd := slab_subset_domain hw hs
@@ -90,9 +90,11 @@ private theorem op_rep (hz : B.bundle.SmoothConfig 6 z) (hop : q.operator B.bund
       regularWithin_one (((xo_temp hr).of_le (by decide : (1 : ℕ∞) ≤ 5)) p hs),
     temp,
     Equation.operatorWithin_actW hs (ud_slab _)
-      (good_cylinderEquation.prescription.eqv p (mem_univ _)) regularWithin_one regularWithin_one (hg.smoothBundleMapOn p hs) rfl
+      (good_cylinderEquation.prescription.eqv p (mem_univ _)) regularWithin_one
+        regularWithin_one (hg.smoothBundleMapOn p hs) rfl
       (eventually_nhdsWithin_of_forall hg.rotationBundle) (regular hR hw hz1 p hs),
-    Equation.operatorWithin_mono hs (slab_subset_domain hw) (ud_slab _) t.uniqueDiffOnLeaves_domain regularWithin_one
+    Equation.operatorWithin_mono hs (slab_subset_domain hw) (ud_slab _)
+      t.uniqueDiffOnLeaves_domain regularWithin_one
       (xo_cutConfig hR.tube hR.bundle hz1 p hd),
     hR.operatorWithin_cutConfig_zero hz1 hop hd]
   exact map_zero _
@@ -174,7 +176,8 @@ private theorem xo_of_cut {z : Configuration X} {Z : Configuration Cyl}
   have ha := (xw_cutConfig_iff hR.tube hR.bundle hd).mp
     ((hc _ hp).mono_of_mem_nhdsWithin hd t.uniqueDiffOnLeaves_domain (ud_halfOpen _)
       (halfOpen_mem_nhdsWithin hw hp) regularWithin_one)
-  exact ha.smoothConfigWithin ⟨p,hp,rfl⟩ (uniqueDiffOnLeaves_of_isOpen (isOpen_image_halfOpen hR.tube hw))
+  exact ha.smoothConfigWithin ⟨p,hp,rfl⟩ (uniqueDiffOnLeaves_of_isOpen (isOpen_image_halfOpen
+    hR.tube hw))
     ((hR.bundle.regular_bundle _).of_le le_top)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
@@ -205,8 +208,10 @@ private theorem finish {side : Side} (hs : t.side = side)
 end Tube
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ E'] [MeasurableSpace X']
-    [T2Space X'] [SecondCountableTopology X'] [LocallyCompactSpace X'] [BorelSpace X'] [Unparameterized X']
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ E']
+      [MeasurableSpace X']
+    [T2Space X'] [SecondCountableTopology X'] [LocallyCompactSpace X'] [BorelSpace X']
+      [Unparameterized X']
     in
 public theorem compact_edges {n : ℕ∞} (hn : 6 ≤ n)
     {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup} {q : Equation X}
@@ -243,4 +248,4 @@ public theorem compact_edges {n : ℕ∞} (hn : 6 ≤ n)
 end Yamabe.TorusCap.Boundary.TemporalGauge
 
 end
-end OAI
+end ExoticFourSphere

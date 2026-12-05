@@ -17,12 +17,15 @@ import LeanPool.ExoticFourSphere.Yamabe.Gauge.EquationRestriction
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.FramedTrace
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.BoundarySurjectivity
 
-namespace OAI
+/-!
+# Localization: Boundary Gauge Lift
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace Yamabe.Localization.Seam.SeamRestriction
 
@@ -35,7 +38,8 @@ variable [CompactSpace X]
 variable {ρ : ℝ} {t : TorusAngles}
 
 section
-variable {T : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup} [Fact (B.bundle.Regular ⊤)] {q : Equation X}
+variable {T : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup} [Fact (B.bundle.Regular ⊤)]
+  {q : Equation X}
 
 open scoped Manifolds.LieCharts in
 omit [MeasurableSpace X] [BorelSpace X] in
@@ -56,10 +60,12 @@ theorem lift_gaugedTrace (ht : T.Regular) (hside : T.side = .both) (hw : T.width
     (hB : B.Compatible T) (x : ConfigurationSpace B.bundle (gaugeOrder + 1))
     (h : HasGaugedTrace cuffCore ρ t (cutConfig T B (configuration x))) :
     ∃ g : SobolevGaugeGroup B.bundle (gaugeOrder + 2), g ∈ connectedComponent 1 ∧
-      SmallCoulombTrace ρ t (cutConfig T B (configuration ((configurationAction B.bundle (gaugeOrder+1)).act g x))) := by
+      SmallCoulombTrace ρ t (cutConfig T B (configuration ((configurationAction B.bundle
+        (gaugeOrder+1)).act g x))) := by
   obtain ⟨k,hk,hfine⟩ := h
   obtain ⟨g,hg,he⟩ := lift_gauge ht hB hk
-  have hsm : B.bundle.Gauge B.bundle 7 g.val := ⟨g.hSm (k := 7) (by rw [gaugeOrder, baseOrder_eq]; decide), g.rot⟩
+  have hsm : B.bundle.Gauge B.bundle 7 g.val := ⟨g.hSm (k := 7) (by rw [gaugeOrder,
+    baseOrder_eq]; decide), g.rot⟩
   have hdom : cuffCore ⊆ T.domain := by
     rw [Tube.domain, Tube.span, hside, hw]
     exact Set.prod_mono (Side.mono .both (by norm_num : (1:ℝ)/5 ≤ 1/4)) Set.Subset.rfl
@@ -73,7 +79,8 @@ theorem lift_gaugedTrace (ht : T.Regular) (hside : T.side = .both) (hw : T.width
 omit [Fact (B.bundle.Regular ⊤)] [MeasurableSpace X] [BorelSpace X] in
 theorem coulomb (hr : CollarCompatible T B q) {x : ConfigurationSpace B.bundle (gaugeOrder + 1)}
     (h : SmallCoulombTrace ρ t (cutConfig T B (configuration x))) :
-    TangentialTrace.longitudinalProjection t (TangentialTrace.coeTrace.symm (configurationTrace T B (gaugeOrder + 1) x) - referenceTrace t) = 0 := by
+    TangentialTrace.longitudinalProjection t (TangentialTrace.coeTrace.symm (configurationTrace
+      T B (gaugeOrder + 1) x) - referenceTrace t) = 0 := by
   obtain ⟨v,hv,hc⟩ := h.coulomb
   have he : TangentialTrace.coeTrace.symm (configurationTrace T B (gaugeOrder + 1) x) = v := by
     apply TangentialTrace.ext
@@ -88,38 +95,49 @@ venues D ED
 variable [Sobolev.DimensionLEFour EA] [Sobolev.DimensionLEFour ED]
 variable [CompactSpace A] [CompactSpace D]
 variable {m : Glue A D X Tor3} {b : BundleGluing A D X Tor3 SpinGaugeGroup}
-variable [Fact (b.left.bundle.Regular ⊤)] [Fact (b.right.bundle.Regular ⊤)] [Fact (b.whole.bundle.Regular ⊤)]
+variable [Fact (b.left.bundle.Regular ⊤)] [Fact (b.right.bundle.Regular ⊤)] [Fact
+  (b.whole.bundle.Regular ⊤)]
 
 omit [MeasurableSpace X] [BorelSpace X] [MeasurableSpace A] [BorelSpace A] [MeasurableSpace D]
     [BorelSpace D] in
 theorem split_size (hm : m.Regular) (hb : b.Compatible m) (hw : 1/8 < m.tube.width)
     {x : ConfigurationSpace b.whole.bundle (gaugeOrder + 1)}
     (h : SmallCoulombTrace ρ t (cutConfig m.tube b.whole (configuration x))) :
-    tubeSize m.leftTube b.left t (configuration (configurationSplitting m b (gaugeOrder+1) x).1) < ρ ∧
-    tubeSize m.rightTube b.right t (configuration (configurationSplitting m b (gaugeOrder+1) x).2) < ρ := by
+    tubeSize m.leftTube b.left t (configuration (configurationSplitting m b (gaugeOrder+1) x).1)
+      < ρ ∧
+    tubeSize m.rightTube b.right t (configuration (configurationSplitting m b (gaugeOrder+1)
+      x).2) < ρ := by
   unfold tubeSize
   constructor
-  · have hsub : slab m.leftTube.side ⊆ m.leftTube.domain := slab_subset_domain (by rwa [m.leftTube_width])
+  · have hsub : slab m.leftTube.side ⊆ m.leftTube.domain := slab_subset_domain (by rwa
+    [m.leftTube_width])
     have he := configurationLocal_pullXC_left hm hb x
     calc
       _ = size m.leftTube.side t (cutConfig m.tube b.whole (configuration x)) :=
         size_congr (fun _ hp => pack.injective (he (hsub hp)))
       _ < _ := by rw [m.leftTube_side]; exact h.neg
-  · have hsub : slab m.rightTube.side ⊆ m.rightTube.domain := slab_subset_domain (by rwa [m.rightTube_width])
+  · have hsub : slab m.rightTube.side ⊆ m.rightTube.domain := slab_subset_domain (by rwa
+    [m.rightTube_width])
     have he := configurationLocal_pullXC_right hm hb x
     calc
       _ = size m.rightTube.side t (cutConfig m.tube b.whole (configuration x)) :=
         size_congr (fun _ hp => pack.injective (he (hsub hp)))
       _ < _ := by rw [m.rightTube_side]; exact h.pos
 
-omit [Fact (b.right.bundle.Regular ⊤)] [MeasurableSpace X] [BorelSpace X] [MeasurableSpace A] [BorelSpace
+omit [Fact (b.right.bundle.Regular ⊤)] [MeasurableSpace X] [BorelSpace X] [MeasurableSpace A]
+  [BorelSpace
     A] [FiniteDimensional ℝ ED] [MeasurableSpace D] [T2Space D] [SecondCountableTopology D]
-    [LocallyCompactSpace D] [BorelSpace D] [Unparameterized D] [RegularModel D ⊤] [Sobolev.DimensionLEFour ED] [CompactSpace D] in
+    [LocallyCompactSpace D] [BorelSpace D] [Unparameterized D] [RegularModel D ⊤]
+      [Sobolev.DimensionLEFour ED] [CompactSpace D] in
 theorem split_clamp (hm : m.Regular) (hb : b.Compatible m) (c : Configuration A → ℝ)
-    (hc : ∀ g x, c (configuration ((configurationAction b.left.bundle (gaugeOrder+1)).act g x)) = c (configuration x))
-    (x : ConfigurationSpace b.whole.bundle (gaugeOrder + 1)) (g : SobolevGaugeGroup b.whole.bundle (gaugeOrder + 2)) :
-    c (configuration (configurationSplitting m b (gaugeOrder+1) ((configurationAction b.whole.bundle (gaugeOrder+1)).act g x)).1) =
-      c ((b.whole.bundle.pull m.left).act b.left.bundle b.identifyLeft (Configuration.pull m.left (configuration x))) := by
+    (hc : ∀ g x, c (configuration ((configurationAction b.left.bundle (gaugeOrder+1)).act g x))
+      = c (configuration x))
+    (x : ConfigurationSpace b.whole.bundle (gaugeOrder + 1)) (g : SobolevGaugeGroup
+      b.whole.bundle (gaugeOrder + 2)) :
+    c (configuration (configurationSplitting m b (gaugeOrder+1) ((configurationAction
+      b.whole.bundle (gaugeOrder+1)).act g x)).1) =
+      c ((b.whole.bundle.pull m.left).act b.left.bundle b.identifyLeft (Configuration.pull
+        m.left (configuration x))) := by
   have hr := ok_leftRestriction hm hb
   change c (configuration ((leftRestriction m b).pullbackConfig _ _)) = _
   rw [hr.pullbackConfig_act, hc, hr.config_pullbackConfig]
@@ -131,4 +149,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

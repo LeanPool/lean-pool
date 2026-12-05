@@ -6,8 +6,8 @@ Authors: OpenAI
 module
 
 public import Mathlib.Analysis.Convex.Topology
-
-namespace OAI
+import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Topology.Connected.TotallyDisconnected
 
 /-!
 Two propagation lemmas used for parallel transport:
@@ -15,6 +15,8 @@ Two propagation lemmas used for parallel transport:
 * a locally solvable continuation problem on an interval, with uniqueness,
   is globally solvable (functions not assumed continuous).
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -24,7 +26,7 @@ namespace Yamabe.Manifolds.Continue
 
 variable {X : Type*} [TopologicalSpace X]
 
-theorem constant {s : Set X} (hs : IsPreconnected s) {P : X → Prop}
+theorem constValue {s : Set X} (hs : IsPreconnected s) {P : X → Prop}
     (hloc : ∀ x ∈ s, ∀ᶠ y in 𝓝[s] x, P x ↔ P y)
     {x y : X} (hx : x ∈ s) (hy : y ∈ s) (h : P x) :
     P y := by
@@ -34,14 +36,15 @@ theorem constant {s : Set X} (hs : IsPreconnected s) {P : X → Prop}
     refine (continuousWithinAt_const (b := decide (P x))).congr_of_eventuallyEq ?_ rfl
     filter_upwards [hloc x hx] with y hy
     simp [hy]
-  simpa [h] using hs.constant hc hy hx
+  have eq := (hs.image _ hc).subsingleton (mem_image_of_mem _ hy) (mem_image_of_mem _ hx)
+  simpa [h] using eq
 
 theorem pairs {s : Set X} (hs : IsPreconnected s) {R : X → X → Prop}
     (htrans : ∀ ⦃x⦄, x ∈ s → ∀ ⦃y⦄, y ∈ s → ∀ ⦃z⦄, z ∈ s → R x y → R y z → R x z)
     (hloc : ∀ x ∈ s, ∀ᶠ y in 𝓝[s] x, R x y ∧ R y x)
     {x y : X} (hx : x ∈ s) (hy : y ∈ s) :
     R x y := by
-  refine constant (P := R x) hs ?_ hx hy (((hloc x hx).self_of_nhdsWithin hx).1)
+  refine constValue (P := R x) hs ?_ hx hy (((hloc x hx).self_of_nhdsWithin hx).1)
   intro z hz
   filter_upwards [hloc z hz, self_mem_nhdsWithin] with w h hw
   exact ⟨fun a => htrans hx hz hw a h.1, fun a => htrans hx hw hz a h.2⟩
@@ -87,7 +90,6 @@ theorem global_extension {α : Type*} {P : (ℝ → α) → ℝ → Prop} (hs : 
     f x = b ∧ ∀ z ∈ u, P f z
   have hR (z) (hz : z ∈ s) : R p z := by
     refine pairs hs.isPreconnected ?_ ?_ hp hz
-
     · intro x _ y _ z _ h₁ h₂ b
       obtain ⟨u, f, hu, hx, hy₁, he, hf⟩ := h₁ b
       obtain ⟨v, g, hv, hy₂, hz, h, hg⟩ := h₂ (f y)
@@ -112,7 +114,6 @@ theorem global_extension {α : Type*} {P : (ℝ → α) → ℝ → Prop} (hs : 
       exact ⟨hr _ _ hx hy, hr _ _ hy hx⟩
   have : Nonempty α := ⟨a⟩
   choose! u f hu hp' hx he hf using fun x hx => hR x hx a
-
   refine ⟨fun x => f x x, he p hp, ?_⟩
   intro y hy
   refine hgerm y hy (f y) _ ?_ (hf y hy y (hx y hy))
@@ -125,4 +126,4 @@ end Yamabe.Manifolds.Continue
 
 end
 
-end OAI
+end ExoticFourSphere

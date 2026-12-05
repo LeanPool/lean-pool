@@ -7,17 +7,16 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.DiracRepresentation
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Linearization
 
-namespace OAI
-
 /-!
 # Raw augmented operator
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 noncomputable section
 
-set_option autoImplicit false
 open scoped Yamabe.NormedInstances
 
 namespace Yamabe.Gauge
@@ -41,7 +40,8 @@ open ContinuousLinearEquiv in
 /-- Reorder outputs to Dirac triple. -/
 def targetIdentification : (EquationFiber × GaugeAlgebra) ≃L[ℝ] AugmentedTarget :=
   ((prodAssoc ℝ (DualityComponents GaugeAlgebra) Spinor GaugeAlgebra).trans
-    ((ContinuousLinearEquiv.refl ℝ (DualityComponents GaugeAlgebra)).prodCongr (prodComm ℝ Spinor GaugeAlgebra))).trans
+    ((ContinuousLinearEquiv.refl ℝ (DualityComponents GaugeAlgebra)).prodCongr (prodComm ℝ
+      Spinor GaugeAlgebra))).trans
     (prodAssoc ℝ (DualityComponents GaugeAlgebra) GaugeAlgebra Spinor).symm
 
 /-- Combined connection for principal operators:
@@ -58,7 +58,8 @@ def augmentedOperator (u : Configuration X) (x : X) : EquationFiber × GaugeAlge
 
 /-- Orbit tangent operator at `(A,0)`. -/
 def orbitDerivative (v : X → GaugeAlgebra) : Configuration X :=
-  Configuration.pair (- B.gaugeAlgebraBundle.covariantDerivative (Connection.ad AdjointGaugeGroup A) v) 0
+  Configuration.pair (- B.gaugeAlgebraBundle.covariantDerivative (Connection.ad
+    AdjointGaugeGroup A) v) 0
 
 /-- Principal symbol of `augmentedOperator`. -/
 def augmentedSymbol (x : X) (ξ : E →L[ℝ] ℝ) (u : ConfigurationFiber X) :
@@ -94,4 +95,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

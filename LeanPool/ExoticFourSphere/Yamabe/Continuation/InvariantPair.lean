@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Continuation.FixedDegree
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.FredholmPair
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.PairIndex
 
-namespace OAI
-
 /-!
 # Fredholm pairs and fixed points
 
@@ -18,6 +16,8 @@ Restricting to the fixed subspaces preserves the Fredholm condition.
 We also track the one-unit index shift when removing a one-dimensional
 gauge factor.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -124,4 +124,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

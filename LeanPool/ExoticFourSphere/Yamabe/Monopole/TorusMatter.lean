@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusMatterAct
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusMatterTensor
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorGauge
 
-namespace OAI
-
 /-!
 # Diagonal action on Spinor
 -/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Monopole.Spinor
@@ -48,4 +48,4 @@ end Yamabe.Monopole.Spinor
 
 end
 
-end OAI
+end ExoticFourSphere

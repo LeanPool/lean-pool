@@ -32,14 +32,13 @@ import LeanPool.ExoticFourSphere.Yamabe.Dirac.CliffordIndex
 import LeanPool.ExoticFourSphere.Yamabe.Index.SymbolCharges
 import LeanPool.ExoticFourSphere.Yamabe.Index.CompressedPair
 
-namespace OAI
-
 /-! Index formula on the circle-fixed block, for a manifold diffeomorphic to the 4-sphere.
 -/
 
+namespace ExoticFourSphere
+
 public section
 
-set_option autoImplicit false
 
 namespace Yamabe.Index.ChargeFormula
 
@@ -111,8 +110,10 @@ private lemma toTri_smooth
   intro V W s i
   have hV : V.Regular ⊤ := hB.push ρ
   have hW : W.Regular ⊤ := hB.push τ
-  have hp : (V.hom W).SmoothSection ⊤ (fun _ => toTrilinear) := Bundle.smoothSection_intertwiner_push ep
-  have hi : (W.hom V).SmoothSection ⊤ (fun _ => includeTrilinear) := Bundle.smoothSection_intertwiner_push ei
+  have hp : (V.hom W).SmoothSection ⊤ (fun _ => toTrilinear) :=
+    Bundle.smoothSection_intertwiner_push ep
+  have hi : (W.hom V).SmoothSection ⊤ (fun _ => includeTrilinear) :=
+    Bundle.smoothSection_intertwiner_push ei
   have s_apply (z : V.SobolevSections m) (x : X) : s z x = toTrilinear (z x) :=
     Bundle.mapSobolev_apply hV hW (hp.sob (hV.hom hW)) z x
   have i_apply (z : W.SobolevSections m) (x : X) : i z x = includeTrilinear (z x) :=
@@ -178,7 +179,8 @@ private lemma fixed_bridge [Fact (B.Regular ⊤)] (hq : q.RegularBackground B.ro
   · -- Splitting corresponds to averaging (source).
     intro z
     refine Sobolev.HilbertSections.ext fun x => ?_
-    rw [ep, sobolevDomainIdentification_apply hB hθ, sobolevDomainIdentification_apply hB hθ, cfgProj]
+    rw [ep, sobolevDomainIdentification_apply hB hθ, sobolevDomainIdentification_apply hB hθ,
+      cfgProj]
     rfl
   · -- ... and target.
     intro z a
@@ -188,7 +190,8 @@ private lemma fixed_bridge [Fact (B.Regular ⊤)] (hq : q.RegularBackground B.ro
     rw [eqProj]
     rfl
   · -- Symbols intertwine by construction.
-    apply compact_comm he.domainBundle_regular he.rangeBundle_regular he'.domainBundle_regular he'.rangeBundle_regular hop hop' hf hg
+    apply compact_comm he.domainBundle_regular he.rangeBundle_regular he'.domainBundle_regular
+      he'.rangeBundle_regular hop hop' hf hg
     exact fun x ξ v => Prod.ext rfl (trilinearSymbol_σ_pr _ v.2).symm
 
 theorem sphere_fixed_index (hs : DiffeomorphicSphere X)
@@ -205,16 +208,15 @@ theorem sphere_fixed_index (hs : DiffeomorphicSphere X)
 end Yamabe.Index.ChargeFormula
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Index formula on the circle-fixed block, for a manifold diffeomorphic to the 4-sphere.
 -/
 
 public section
 
-set_option autoImplicit false
 
 namespace Yamabe.Index
 
@@ -238,4 +240,4 @@ end Yamabe.Index
 
 end
 
-end OAI
+end ExoticFourSphere

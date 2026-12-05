@@ -25,8 +25,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Gauge.Restriction
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.ConfigurationAction
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.EquationRestriction
 
-namespace OAI
-
 /-!
 # Installing the window on a manifold
 
@@ -34,7 +32,7 @@ Here all the hypotheses on one side of the seam are discharged by the
 collar bundle trivialization, ordinary cylinder equation, and Sobolev theory.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -62,7 +60,8 @@ def frame (R : Bil) : Frame traceAction where
 venues X E
 include E
 variable [CompactSpace X] [DimensionLEFour E] [HasBoundaryCharts X ⊤]
-variable (t : Tube X Tor3) (B : FramedBundle X Tor3 SpinGaugeGroup) [Fact (B.bundle.Regular ⊤)] (q : Equation X)
+variable (t : Tube X Tor3) (B : FramedBundle X Tor3 SpinGaugeGroup) [Fact (B.bundle.Regular ⊤)]
+  (q : Equation X)
 
 def collarJetTraces : JetTraces (collarProblem t B q) where
   side := t.side
@@ -82,7 +81,8 @@ structure CompatibleTraces : Prop where
 
 omit E [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace X]
     [Space X] [Model X E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [DimensionLEFour E] [HasBoundaryCharts X
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace
+      X] [DimensionLEFour E] [HasBoundaryCharts X
     ⊤] in
 private theorem first_sym (R : Bil) {z : Cyl} (hz : z ∈ t.domain) (u : Cyl → BoundaryFiber) :
     Compactness.firstW u t.domain z =
@@ -97,7 +97,8 @@ omit [MeasurableSpace X] [BorelSpace X] [HasBoundaryCharts X ⊤] in
 private theorem evolution (h : CollarCompatible t B q) {R : Bil} (hR : Compactness.Formula R)
     (x : ConfigurationSpace B.bundle (M+1)) :
     Evolution BoundaryFiber.tanL (frame R).J (frame R).e R t.side
-      (configurationLocal t B (configuration x)) (outputLocal t B (monopoleMap B.bundle q M x)) := by
+      (configurationLocal t B (configuration x)) (outputLocal t B (monopoleMap B.bundle q M x))
+        := by
   have reg : B.bundle.SmoothConfig 1 (configuration x) :=
     (sobolevConfig_config x).xSm_of_le 1 (by have := high_order M; omega)
   have reg' : SmoothOn 1 (cutConfig t B (configuration x)) t.domain := by
@@ -116,7 +117,8 @@ private theorem normal (x : ConfigurationSpace B.bundle (M+1)) (z : Cyl) :
 
 omit [MeasurableSpace X] [BorelSpace X] [HasBoundaryCharts X ⊤] in
 private theorem velocity (x : ConfigurationSpace B.bundle (M+1)) (z : Cyl) :
-    (collarJetTraces t B q).normalField x z - (collarJetTraces t B q).normalField 0 z = (variationLocal t B x z).normal := by
+    (collarJetTraces t B q).normalField x z - (collarJetTraces t B q).normalField 0 z
+      = (variationLocal t B x z).normal := by
   rw [normal, normal]
   have e := config_add 0 x
   rw [zero_add] at e
@@ -128,7 +130,8 @@ private theorem inverse (g : SobolevGaugeGroup B.bundle (M+2)) (z : Cyl) :
   have e : gaugeLocal t B g z * gaugeLocal t B (g⁻¹ : SobolevGaugeGroup _ _) z = 1 := by
     simp [gaugeLocal, mul_assoc]
   exact congrArg (fun u : Spinor ≃L[ℝ] Spinor => u.toContinuousLinearMap)
-    (show SpinGaugeGroup.pos (gaugeLocal t B g z) * SpinGaugeGroup.pos (gaugeLocal t B (g⁻¹ : SobolevGaugeGroup _ _) z) = 1 by
+    (show SpinGaugeGroup.pos (gaugeLocal t B g z) * SpinGaugeGroup.pos (gaugeLocal t B (g⁻¹
+      : SobolevGaugeGroup _ _) z) = 1 by
       rw [← map_mul, e, map_one])
 
 omit [HasBoundaryCharts X ⊤] [MeasurableSpace X] [BorelSpace X] in
@@ -162,11 +165,10 @@ end Yamabe.TorusCap.Boundary.Cutting
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
-set_option autoImplicit false
 
 public section
 noncomputable section
@@ -186,15 +188,19 @@ include ER
 variable [CompactSpace R] [HasBoundaryCharts R ⊤] [DimensionLEFour ER]
 
 variable {g : Glue L R X Tor3} {b : BundleGluing L R X Tor3 SpinGaugeGroup} {q : Equation X}
-  [Fact (b.left.bundle.Regular ⊤)] [Fact (b.right.bundle.Regular ⊤)] [Fact (b.whole.bundle.Regular ⊤)]
+  [Fact (b.left.bundle.Regular ⊤)] [Fact (b.right.bundle.Regular ⊤)] [Fact
+    (b.whole.bundle.Regular ⊤)]
 
-omit [HasBoundaryCharts X ⊤] [HasBoundaryCharts L ⊤] [HasBoundaryCharts R ⊤] [MeasurableSpace X] [BorelSpace X] [MeasurableSpace L]
+omit [HasBoundaryCharts X ⊤] [HasBoundaryCharts L ⊤] [HasBoundaryCharts R ⊤] [MeasurableSpace X]
+  [BorelSpace X] [MeasurableSpace L]
     [BorelSpace L] [MeasurableSpace R] [BorelSpace R] in
 theorem splice (h : GluingCompatible g b q)
     (left : ∀ u : SobolevGaugeGroup b.whole.bundle (M+2),
-      gaugeTrace g.leftTube b.left _ ((leftRestriction g b).pullbackGauge _ u) = gaugeTrace g.tube b.whole _ u)
+      gaugeTrace g.leftTube b.left _ ((leftRestriction g b).pullbackGauge _ u)
+        = gaugeTrace g.tube b.whole _ u)
     (right : ∀ u : SobolevGaugeGroup b.whole.bundle (M+2),
-      gaugeTrace g.rightTube b.right _ ((rightRestriction g b).pullbackGauge _ u) = gaugeTrace g.tube b.whole _ u) :
+      gaugeTrace g.rightTube b.right _ ((rightRestriction g b).pullbackGauge _ u)
+        = gaugeTrace g.tube b.whole _ u) :
     JetTraces.Splice
       (collarJetTraces g.leftTube b.left (leftEq g b.rotationBundle q))
       (collarJetTraces g.rightTube b.right (rightEq g b.rotationBundle q))
@@ -214,8 +220,10 @@ theorem splice (h : GluingCompatible g b q)
     ((ok_leftRestriction h.glue h.bundle).pullbackOutput_lin M u y)
     ((ok_rightRestriction h.glue h.bundle).pullbackOutput_lin M u y)
   chain x := Prod.ext
-    ((ok_leftRestriction h.glue h.bundle).Q_pullbackConfig (fits_leftRestriction g b q) h.validEquation M x)
-    ((ok_rightRestriction h.glue h.bundle).Q_pullbackConfig (fits_rightRestriction g b q) h.validEquation M x)
+    ((ok_leftRestriction h.glue h.bundle).Q_pullbackConfig (fits_leftRestriction g b q)
+      h.validEquation M x)
+    ((ok_rightRestriction h.glue h.bundle).Q_pullbackConfig (fits_rightRestriction g b q)
+      h.validEquation M x)
   rangeX := h.mem_range_configurationSplitting_iff
   rangeY := mem_range_outputSplitting_iff h.glue h.bundle
   rangeG := mem_range_gaugeSplitting_iff h.glue h.bundle
@@ -227,4 +235,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

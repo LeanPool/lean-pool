@@ -15,8 +15,6 @@ import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.Topology.EMetricSpace.Paracompact
 
-namespace OAI
-
 /-!
 # A contractible complement
 
@@ -32,6 +30,8 @@ by deleting finitely many closed subspaces of infinite codimension:
 Used for configurations with two spinor projections nonvanishing
 (as sections).
 -/
+
+namespace ExoticFourSphere
 
 open Set Filter TopologicalSpace Metric Module
 open scoped Topology unitInterval
@@ -61,7 +61,7 @@ private theorem ManyTests.thin {K : Submodule ℝ E} (h : ManyTests K)
       exact N.zero_mem
     · exact Submodule.le_comap_map _ _
   apply IsNowhereDense.mono (s := (P : Set E)) hle
-  have hc : IsClosed (P : Set E) := N.closed_of_finiteDimensional.preimage T.continuous
+  have hc : IsClosed (P : Set E) := N.isClosed_of_finiteDimensional.preimage T.continuous
   rw [IsNowhereDense, hc.closure_eq, ← not_nonempty_iff_eq_empty]
   intro hinter
   have htop := P.eq_top_of_nonempty_interior' hinter
@@ -213,4 +213,4 @@ public theorem contractible_two_eval [CompleteSpace E] [SeparableSpace E]
 end Contract
 end Yamabe.Gauge
 
-end OAI
+end ExoticFourSphere

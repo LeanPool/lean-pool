@@ -21,12 +21,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.FormsCalibrationRegu
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductDifferential
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusBasic
 
-namespace OAI
-
-set_option autoImplicit false
-
-noncomputable section
-
 /-!
 ## Toric bridge: source side
 
@@ -35,6 +29,11 @@ angle. Thus even the *cutoff* metrics agree, not just their deep-seam
 specializations. We check this via the lower-triangular frame of the
 toric model in normal-first coordinates.
 -/
+
+namespace ExoticFourSphere
+
+
+noncomputable section
 
 namespace Yamabe.Surgery.ProductGeometry.CollarSystem.Estimates
 
@@ -69,21 +68,26 @@ theorem plainFrame (hs : 0 < s) (hq : 0 < shift a s p) :
   have hm := inv_pos.mpr hq
   have hl := Real.sqrt_pos.mpr hu
   have he : (a.plain s p).matrix =
-      ToricCorner.MetricCoefficients.shearMatrix (Real.sqrt (ToricCorner.ExceptionalProfile.U s (p 0))) (shift a s p)⁻¹
+      ToricCorner.MetricCoefficients.shearMatrix (Real.sqrt (ToricCorner.ExceptionalProfile.U s
+        (p 0))) (shift a s p)⁻¹
         (a.amt * deriv ToricCorner.wave (p 0 / s)) := by
     let q := shift a s p
     let m := a.amt * deriv ToricCorner.wave (p 0 / s)
-    change !![ToricCorner.ExceptionalProfile.U s (p 0) + m ^ 2 / q ^ 2, m / q ^ 2; m / q ^ 2, 1 / q ^ 2] =
+    change !![ToricCorner.ExceptionalProfile.U s (p 0) + m ^ 2 / q ^ 2, m / q ^ 2; m / q ^ 2,
+      1 / q ^ 2] =
       ToricCorner.MetricCoefficients.shearMatrix _ q⁻¹ m
     simp only [ToricCorner.MetricCoefficients.shearMatrix, Real.sq_sqrt hu.le,
       div_eq_mul_inv, one_mul, inv_pow, mul_comm]
-  exact ⟨ToricCorner.MetricCoefficients.good_shear hl hm he, ToricCorner.MetricCoefficients.l_shear hl hm he,
-    ToricCorner.MetricCoefficients.secondScale_shear hm he, ToricCorner.MetricCoefficients.shearCoefficient_shear hm he⟩
+  exact ⟨ToricCorner.MetricCoefficients.good_shear hl hm he,
+    ToricCorner.MetricCoefficients.l_shear hl hm he,
+    ToricCorner.MetricCoefficients.secondScale_shear hm he,
+      ToricCorner.MetricCoefficients.shearCoefficient_shear hm he⟩
 
 theorem plain_contDiffAt (hq : 0 < shift a s p) :
     ContDiffAt ℝ ∞ (a.plain s) p := by
   have hw := (contDiff_infty_iff_deriv.mp ToricCorner.wave_contDiff).2
-  have hc : ContDiffAt ℝ ∞ (fun v : Vec => a.amt * deriv ToricCorner.wave (v 0 / s)) p := by fun_prop
+  have hc : ContDiffAt ℝ ∞ (fun v : Vec => a.amt * deriv ToricCorner.wave (v 0 / s)) p
+    := by fun_prop
   have hj := ToricCorner.ExceptionalProfile.j_contDiff
   have hv := ToricCorner.ExceptionalProfile.v_contDiff
   have hU : ContDiffAt ℝ ∞ (fun v : Vec => ToricCorner.ExceptionalProfile.U s (v 0)) p := by
@@ -111,7 +115,8 @@ theorem weight_plain (hs : 0 < s) (hq : 0 < shift a s p) :
   have fr := plainFrame hs hq
   rw [fr.good.weight_eq, fr.good.sqrt_det, fr.l, fr.m]
   change Real.exp (ToricCorner.ExceptionalProfile.V s (p 0) + Real.log (shift a s p)) * _ =
-    Real.exp (ToricCorner.ExceptionalProfile.V s (p 0)) * Real.sqrt (ToricCorner.ExceptionalProfile.U s (p 0))
+    Real.exp (ToricCorner.ExceptionalProfile.V s (p 0)) * Real.sqrt
+      (ToricCorner.ExceptionalProfile.U s (p 0))
   rw [Real.exp_add, Real.exp_log hq]
   field_simp
 
@@ -251,7 +256,8 @@ theorem Change.pull {a b b' : SurfaceCalibration F} {K η : ℝ}
   area := congrArg (Alternating.pull L) h.area
   q := h.q
   metric v := h.metric (L v)
-  slope := h.slope.imp (fun he => by simp [SurfaceCalibration.pull, he]) (congrArg (SurfaceCalibration.pull L))
+  slope := h.slope.imp (fun he => by simp [SurfaceCalibration.pull,
+    he]) (congrArg (SurfaceCalibration.pull L))
   tiny := by
     rintro _ ⟨n, hn, rfl⟩
     exact (h.tiny n hn).pull L
@@ -310,7 +316,8 @@ theorem variation_good {v : Variation} (hv : VariationBounds v)
   · exact fun t => (hp t).pair (ht' t)
   · change (axial s x).area + (v s x).area = _
     rw [hch.area]
-    change Alternating.pull _ (pinchedCollar s x.1.1).area + Alternating.pull _ (pantsStatic x.2).area = _
+    change Alternating.pull _ (pinchedCollar s x.1.1).area + Alternating.pull _ (pantsStatic
+      x.2).area = _
     rw [pinchedCollar_area hs.1, pantsStatic_area ((Pants.interior_boundary _).mp hx)]
     rfl
   · change (P * Q)⁻¹ ≤ (axial s x).weight * (v s x).weight
@@ -580,13 +587,16 @@ lemma cover (hx : x.2 ∈ interior Pants.core) :
     (∃ i, LocalCollarCoordinates i x) ∨ Away x := by
   rcases lt_or_ge Seam.rotHi x.2.boundary with h | h
   · exact Or.inr h
-  obtain ⟨i, hi⟩ := Pants.boundary_exists_band _ (h.trans_lt (by norm_num [Seam.rotHi, Klein.width]))
+  obtain ⟨i, hi⟩ := Pants.boundary_exists_band _ (h.trans_lt (by norm_num [Seam.rotHi,
+    Klein.width]))
   rw [Pants.boundary_band i _ hi] at h
   exact Or.inl ⟨i, (Pants.interior_iff _).mp hx i,
     h.trans_lt (by norm_num [Seam.rotHi, convertWidth])⟩
 
-lemma LocalCollarCoordinates.smoothAt (h : LocalCollarCoordinates i x) : SmoothAt ⊤ (chart i) x := by
-  have hs := (Pants.cuff_invLocalDiffeomorphismAt i (Pants.inverseCollar_width _ _ h.mem_band)).inv_smoothAt
+lemma LocalCollarCoordinates.smoothAt (h : LocalCollarCoordinates i x) : SmoothAt ⊤ (chart i) x
+  := by
+  have hs := (Pants.cuff_invLocalDiffeomorphismAt i (Pants.inverseCollar_width _ _
+    h.mem_band)).inv_smoothAt
   rw [Pants.cuff_inverseCollar _ _ h.mem_band] at hs
   exact (hs.comp smoothAt_snd).prodMk smoothAt_fst
 
@@ -613,7 +623,8 @@ lemma LocalCollarCoordinates.transport (h : LocalCollarCoordinates i x)
       SurfaceCalibration.pullField k pantsStatic x := by
   have hw := (abs_of_pos hp).trans_lt (hq.trans width_lt)
   rw [← cuff_cusp i hp hq, ← SurfaceCalibration.pullField_congr hk]
-  have hc : SmoothAt ⊤ (Pants.cuff i) ((f ∘ chart i) x) := (Pants.cuff_invLocalDiffeomorphismAt i hw).smoothAt
+  have hc : SmoothAt ⊤ (Pants.cuff i) ((f ∘ chart i) x) := (Pants.cuff_invLocalDiffeomorphismAt
+    i hw).smoothAt
   rw [SurfaceCalibration.pullField_comp hc (hf.comp h.smoothAt),
     SurfaceCalibration.pullField_comp hf h.smoothAt]
   rfl
@@ -635,7 +646,8 @@ lemma LocalCollarCoordinates.rest (h : LocalCollarCoordinates i x) :
 
 lemma LocalCollarCoordinates.radial (h : LocalCollarCoordinates i x) (s : ℝ) :
     SurfaceCalibration.pullField (chart i) (radialLine s) x = axial s x := by
-  have hc := SurfaceCalibration.pullField_comp smoothAt_snd h.smoothAt (fun z : Cyl => pinchedCollar s z.1)
+  have hc := SurfaceCalibration.pullField_comp smoothAt_snd h.smoothAt (fun z : Cyl =>
+    pinchedCollar s z.1)
   rw [show Prod.snd ∘ chart i = Prod.fst from rfl] at hc
   unfold SurfaceCalibration.pullField at hc
   rw [diff_prod1, diff_prod2] at hc
@@ -734,8 +746,10 @@ lemma target_endpoint (e : Seam) {s : ℝ} (hs : s ∈ Set.Ioo 0 1)
   change blend s =ᶠ[𝓝 y.1.1] fun _ => 1 at hy
   rw [withVariation, spinVariation_one e s hy.self_of_nhds
     (hy.deriv_eq.trans (deriv_const ..)) hi]
-  rw [SurfaceCalibration.pullField_comp (e.smooth_rotInv _) smoothAt_snd, SurfaceCalibration.pullField, SurfaceCalibration.pullField, diff_prod2]
-  rw [SignedCalibration.pullField, static, diff_prodMap smoothAt_id ((e.smooth_rotInv _).of_le le_top),
+  rw [SurfaceCalibration.pullField_comp (e.smooth_rotInv _) smoothAt_snd,
+    SurfaceCalibration.pullField, SurfaceCalibration.pullField, diff_prod2]
+  rw [SignedCalibration.pullField, static, diff_prodMap smoothAt_id ((e.smooth_rotInv _).of_le
+    le_top),
     SurfaceCalibration.pull_prodMap, diff_id, SurfaceCalibration.pull_id]
   rfl
 
@@ -753,7 +767,8 @@ lemma target_cuff (e : Seam) (s : ℝ) (i : Fin 3)
       SurfaceCalibration.prod (pinchedCollar s z.1.1) (pantsStatic (Pants.cuff i z.2)) := by
     rw [withVariation, hi.rest_of e s (Or.inr (Or.inl (hd.trans_lt hq)))]
     rfl
-  rw [SignedCalibration.pullField, he, diff_prodMap smoothAt_id ((Pants.cuff_invLocalDiffeomorphismAt i hw).smoothAt.of_le le_top),
+  rw [SignedCalibration.pullField, he, diff_prodMap smoothAt_id
+    ((Pants.cuff_invLocalDiffeomorphismAt i hw).smoothAt.of_le le_top),
     SurfaceCalibration.pull_prodMap, diff_id, SurfaceCalibration.pull_id, ← cuff_cusp i hp hc]
   rfl
 
@@ -765,7 +780,8 @@ lemma target_toric (e : Seam) :
   filter_upwards [tendsto_fst.eventually eventually_small,
     tendsto_snd.eventually ht.eventually_nhds] with sx hs hx
   filter_upwards [hx] with y hy
-  rw [target_cuff _ _ _ hy.1 hy.2, weave_plain hs.1 (show 0 < ToricCorner.momentum y 1 from hy.1) ha]
+  rw [target_cuff _ _ _ hy.1 hy.2, weave_plain hs.1 (show 0 < ToricCorner.momentum y 1 from
+    hy.1) ha]
   rfl
 
 theorem exists_target :
@@ -773,7 +789,8 @@ theorem exists_target :
       CollarConditions w B ∧
       ToricConditions w (fun _ => 0) ∧
       ∀ {s : ℝ}, s ∈ Set.Ioo 0 1 → ∀ {x : Face}, x.1.1 = 0 → x.2 ∈ interior Pants.core →
-        w s =ᶠ[𝓝 x] SignedCalibration.pullField (Prod.map id e.rotInv : Face → Face) (static s) := by
+        w s =ᶠ[𝓝 x] SignedCalibration.pullField (Prod.map id e.rotInv : Face → Face) (static s)
+          := by
   obtain ⟨B, hB, h⟩ := variation_ok
   exact ⟨B, hB, fun e =>
     ⟨_, h _ (spinVariation_ok e), target_toric e, target_endpoint e⟩⟩
@@ -807,7 +824,8 @@ theorem pullField_seamFlip (e : Seam) (s : ℝ) (x : Face) :
     apply pantsStatic_symm
     rw [e.sign_cast]
     split <;> simp
-  rw [diff_prodMap ((invLocalDiffeomorphismAt_mirror e _).smoothAt.of_le le_top) ((e.smooth_iso _).of_le le_top),
+  rw [diff_prodMap ((invLocalDiffeomorphismAt_mirror e _).smoothAt.of_le le_top) ((e.smooth_iso
+    _).of_le le_top),
     SurfaceCalibration.pull_prodMap]
   change SurfaceCalibration.prod (SurfaceCalibration.pull _ (pinchedCollar s (mirror e x.1).1))
     (SurfaceCalibration.pull _ (pantsStatic (e.iso x.2))) = _
@@ -838,7 +856,8 @@ theorem fits (e : Seam) {s : ℝ} {x : Face} (hz : x.1.1 = 0)
           (SignedCalibration.pullField_comp (hr _) hey _).symm
     _ = SignedCalibration.pullField u (SignedCalibration.pullField (seamFlip e) (static s)) y := by
           rw [hc]
-          exact SignedCalibration.pullField_comp (invLocalDiffeomorphismAt_seamFlip e _).smoothAt huy _
+          exact SignedCalibration.pullField_comp (invLocalDiffeomorphismAt_seamFlip e
+            _).smoothAt huy _
     _ = (SignedCalibration.pullField u (static s) y).signed e.sign := by
           rw [SignedCalibration.pullField, pullField_seamFlip e s, SignedCalibration.pull_signed]
           rfl
@@ -871,4 +890,4 @@ end Yamabe.Surgery.ProductGeometry.CollarSystem.Estimates
 
 end
 
-end OAI
+end ExoticFourSphere

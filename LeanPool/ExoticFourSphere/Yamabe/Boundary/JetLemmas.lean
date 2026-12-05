@@ -8,9 +8,9 @@ public import Mathlib.Analysis.Calculus.TangentCone.Real
 public import LeanPool.ExoticFourSphere.Yamabe.Boundary.JetCylinder
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Order
 
-namespace OAI
-
 /-! Elementary lemmas on the seam neighborhood and regularity order. -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Boundary.Jet.NormalDerivatives
 public section
@@ -18,7 +18,7 @@ open Manifolds Set Filter Topology
 
 variable {s : Side} {P : TorusCylinder → Prop}
 
-lemma nb_of_seam (h : ∀ y, ∀ᶠ z in 𝓝[slab s] (0,y), P z) :
+lemma nb_of_seam (h : ∀ y, ∀ᶠ z in 𝓝[slab s] (0, y), P z) :
     ∀ᶠ z in nb s, P z := by
   have h' := isCompact_univ.eventually_forall_of_forall_eventually
     (P := fun t y => (t,y) ∈ slab s → P (t,y))
@@ -33,7 +33,7 @@ lemma eventually_eventually_nb (h : ∀ᶠ z in nb s, P z) :
 
 lemma slab_both : slab .both = univ := by simp [slab, times]
 
-lemma nb_of_seam_both (h : ∀ y, ∀ᶠ z in 𝓝 (0,y), P z) :
+lemma nb_of_seam_both (h : ∀ y, ∀ᶠ z in 𝓝 (0, y), P z) :
     ∀ᶠ z in nb .both, P z :=
   nb_of_seam fun y => (h y).filter_mono nhdsWithin_le_nhds
 
@@ -61,4 +61,4 @@ lemma half_lt (m : ℕ) [HighOrder m] :
 end
 end Yamabe.Boundary.Jet.NormalDerivatives
 
-end OAI
+end ExoticFourSphere

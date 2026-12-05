@@ -14,7 +14,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.FormsCalibrat
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CalibrationFamilies
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusCharts
 
-namespace OAI
+/-!
+# Toric Corner: Forms Calibration Regularity
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -46,7 +50,8 @@ variable {x : Z}
 namespace HasExteriorDerivative
 variable {a b : Form Z U n} {da db : Alternating CornerTangent U (n+1)}
 
-lemma conv (ha : HasExteriorDerivative a da x) (h : da = db) : HasExteriorDerivative a db x := h ▸ ha
+lemma conv (ha : HasExteriorDerivative a da x) (h : da = db) : HasExteriorDerivative a db x :=
+  h ▸ ha
 
 lemma va1 (ha : HasExteriorDerivative a da x) : (Bundle.forms 1 n).SmoothSectionAt 1 a x :=
   ha.smooth.slice.of_le le_top
@@ -70,12 +75,14 @@ lemma complexWedge11 {p q : Form Z ℂ 1} {dp dq : Alternating CornerTangent ℂ
     HasExteriorDerivative (fun y => p y ⋏ᵢ q y) (dp ⋏ᵢ q x - p x ⋏ᵢ dq) x := by
   refine ⟨hp.smooth.complexWedge hq.smooth, ?_⟩
   unfold complexWedge
-  rw [exteriorDerivative_wedge hp.va1 hq.va1, hp.dr_eq, hq.dr_eq, pow_one, neg_one_smul, sub_eq_add_neg]
+  rw [exteriorDerivative_wedge hp.va1 hq.va1, hp.dr_eq, hq.dr_eq, pow_one, neg_one_smul,
+    sub_eq_add_neg]
   rfl
 
 lemma scale (ha : HasExteriorDerivative a da x) {c : Z → ℝ} (hc : SmoothAt ⊤ c x)
     {dc : Alternating CornerTangent ℝ 1} (hdc : Alternating.of1 (diff c x) = dc) :
-    HasExteriorDerivative (fun y => c y • a y) ((dc ⋏ᵣ a x).castDegree (add_comm ..) + c x • da) x := by
+    HasExteriorDerivative (fun y => c y • a y) ((dc ⋏ᵣ a x).castDegree (add_comm ..)
+      + c x • da) x := by
   refine ⟨ha.smooth.smul (c := fun _ => c) (hc.comp smoothAt_snd), ?_⟩
   rw [exteriorDerivative_smul (hc.of_le le_top) ha.va1, hdc, ha.dr_eq]
 
@@ -105,14 +112,16 @@ lemma hasDr_alpha (x : Z) :
   all_goals
     ext1 v
     change diff (fun y => momentum y _) x (v 0) = _
-    rw [diff_pi_apply ((smooth_momentum x).of_le le_top), ContinuousLinearMap.comp_apply, diff_momentum]
+    rw [diff_pi_apply ((smooth_momentum x).of_le le_top), ContinuousLinearMap.comp_apply,
+      diff_momentum]
     rfl
 
 lemma diff_scalar {s : Vec → ℝ} (hs : SmoothAt ⊤ s (momentum x)) :
     Alternating.of1 (diff (fun y => s (momentum y)) x) = pform (grad2 s (momentum x)) := by
   ext1 v
   change diff (s ∘ momentum) x (v 0) = _
-  rw [diff_comp (hs.of_le le_top) ((smooth_momentum x).of_le le_top), ContinuousLinearMap.comp_apply,
+  rw [diff_comp (hs.of_le le_top) ((smooth_momentum x).of_le le_top),
+    ContinuousLinearMap.comp_apply,
     diff_selfModel s, diff_momentum, fderiv_eq_dot_grad2, pform_v, dotProduct_comm]
 
 variable {f : Vec → MetricCoefficients}
@@ -140,9 +149,9 @@ end Yamabe.Surgery.ToricCorner.FrameCalculus
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -183,7 +192,8 @@ lemma diff_factor {u s : Vec → ℝ} {x : Z} (hu : SmoothAt ⊤ u (momentum x))
       pform (grad2 g (momentum x)) v = fderiv ℝ g (momentum x) (momentumComponent (v 0)) := by
     rw [pform_v, dotProduct_comm, ← fderiv_eq_dot_grad2]
   rw [hv, hv, hv]
-  exact DFunLike.congr_fun ((du.hasFDerivAt.sub ds.hasFDerivAt).exp.fderiv) (momentumComponent (v 0))
+  exact DFunLike.congr_fun ((du.hasFDerivAt.sub ds.hasFDerivAt).exp.fderiv) (momentumComponent
+    (v 0))
 
 namespace RegularCoefficients
 variable {f : Vec → MetricCoefficients} {x : Z}
@@ -198,7 +208,8 @@ lemma smoothAt_log (h : RegularCoefficients f x) : SmoothAt ⊤ (fun p => (f p).
 
 lemma smoothAt_factor (h : RegularCoefficients f x) : SmoothAt ⊤
     (fun y => factor (f (momentum y))) x :=
-  ((smooth_iff.mpr Real.contDiff_exp).comp_smoothAt (h.smooth.snd.sub h.smoothAt_log)).comp (smooth_momentum x)
+  ((smooth_iff.mpr Real.contDiff_exp).comp_smoothAt (h.smooth.snd.sub h.smoothAt_log)).comp
+    (smooth_momentum x)
 
 lemma log_l (h : RegularCoefficients f x) :
     (signedCalibration f (momentum x)).logDerivative =
@@ -216,10 +227,12 @@ lemma dr_beta (h : RegularCoefficients f x) :
     filter_upwards [continuous_momentum.continuousAt.eventually h.near] with y hy
     rw [frame_beta hy, factor_eq hy]
   have hd : Alternating.of1 (diff (fun y => factor (f (momentum y))) x) =
-      factor (f (momentum x)) • (pform (grad2 (fun p => (f p).2) (momentum x)) - pform (slopeVec f (momentum x))) :=
+      factor (f (momentum x)) • (pform (grad2 (fun p => (f p).2) (momentum x)) - pform (slopeVec
+        f (momentum x))) :=
     diff_factor h.smooth.snd h.smoothAt_log
   rw [exteriorDerivative_congr hc, ((hasDr_zz h.smooth).scale h.smoothAt_factor hd).dr_eq,
-    factor_eq h.good, Alternating.scalarWedge_smul_left, frame_beta h.good, Alternating.scalarWedge_smul_right]
+    factor_eq h.good, Alternating.scalarWedge_smul_left, frame_beta h.good,
+      Alternating.scalarWedge_smul_right]
   rfl
 
 lemma alpha_beta (d : MetricCoefficients) (p : Vec) (hg : d.IsPositive) :
@@ -231,7 +244,8 @@ lemma alpha_beta (d : MetricCoefficients) (p : Vec) (hg : d.IsPositive) :
   blade
 
 lemma torsion (h : RegularCoefficients f x) :
-    SignedCalibration.weightedTorsion (fun y => (f (momentum y)).firstForm) (fun y => (f (momentum y)).secondForm)
+    SignedCalibration.weightedTorsion (fun y => (f (momentum y)).firstForm) (fun y =>
+      (f (momentum y)).secondForm)
       (fun y => alpha (momentum y)) (pform (slopeVec f (momentum x))) x =
     (f (momentum x)).nPiece (defectVec f (momentum x)) (curlVec f (momentum x)) := by
   simp only [SignedCalibration.weightedTorsion]
@@ -249,7 +263,8 @@ lemma law (h : RegularCoefficients f x) :
   weight_pos := (f (momentum x)).weight_pos
   logDerivative := h.log_l
   curvature := by
-    rw [(hasDr_alpha x).dr_eq, signedCalibration_area h.good, productArea, Cyl.area, Alternating.pull_scalarWedge, Alternating.pull_scalarWedge]
+    rw [(hasDr_alpha x).dr_eq, signedCalibration_area h.good, productArea, Cyl.area,
+      Alternating.pull_scalarWedge, Alternating.pull_scalarWedge]
     rfl
   frame := by
     conv_lhs =>
@@ -262,9 +277,9 @@ end Yamabe.Surgery.ToricCorner.FrameCalculus
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 
@@ -288,7 +303,8 @@ theorem signedCalibration_shows {f : ℝ → Vec → MetricCoefficients} {r : �
   have hs : SmoothAt ⊤ (Function.uncurry f) (r, momentum x) := smoothAt_from hf
   have momFam : SmoothAt ⊤ (fun z : ℝ × (Cyl × Cyl) => (z.1,momentum z.2)) (r,x) :=
     smoothAt_fst.prodMk (smooth_momentum.comp_smoothAt smoothAt_snd)
-  have coeff (c : MetricCoefficients → ℝ) (hc : ∀ d : MetricCoefficients, d.IsPositive → ContDiffAt ℝ ∞ c d) :
+  have coeff (c : MetricCoefficients → ℝ) (hc : ∀ d : MetricCoefficients, d.IsPositive →
+    ContDiffAt ℝ ∞ c d) :
       SmoothAt ⊤ (fun z : ℝ × (Cyl × Cyl) => c (f z.1 (momentum z.2))) (r,x) := by
     have hh : SmoothAt ⊤ (c ∘ Function.uncurry f) (r, momentum x) := by
       apply smoothAt_from
@@ -304,14 +320,17 @@ theorem signedCalibration_shows {f : ℝ → Vec → MetricCoefficients} {r : �
     · exact SmoothFormFamilyAt.smul hsL (SmoothFormFamilyAt.of_slice (vsm_dp₀ x) r)
     · apply SmoothFormFamilyAt.smul
       · exact hsL.inv hg.self_of_nhds.l_pos.ne'
-      · exact (SmoothFormFamilyAt.of_slice (vsm_dt₀ x) r).sub (SmoothFormFamilyAt.smul hsC (SmoothFormFamilyAt.of_slice (vsm_dt₁ x) r))
+      · exact (SmoothFormFamilyAt.of_slice (vsm_dt₀ x) r).sub (SmoothFormFamilyAt.smul hsC
+        (SmoothFormFamilyAt.of_slice (vsm_dt₁ x) r))
   · have hsM := coeff MetricCoefficients.secondScale (fun _ h => h.m_contDiffAt)
     unfold MetricCoefficients.secondForm
     apply SmoothFormFamilyAt.complexPair
     · apply SmoothFormFamilyAt.smul
       · exact hsM
-      · exact (SmoothFormFamilyAt.of_slice (vsm_dp₁ x) r).add (SmoothFormFamilyAt.smul hsC (SmoothFormFamilyAt.of_slice (vsm_dp₀ x) r))
-    · exact SmoothFormFamilyAt.smul (hsM.inv hg.self_of_nhds.m_pos.ne') (SmoothFormFamilyAt.of_slice (vsm_dt₁ x) r)
+      · exact (SmoothFormFamilyAt.of_slice (vsm_dp₁ x) r).add (SmoothFormFamilyAt.smul hsC
+        (SmoothFormFamilyAt.of_slice (vsm_dp₀ x) r))
+    · exact SmoothFormFamilyAt.smul (hsM.inv hg.self_of_nhds.m_pos.ne')
+      (SmoothFormFamilyAt.of_slice (vsm_dt₁ x) r)
   · exact SmoothFormFamilyAt.of_slice (hasDr_alpha x).smooth.slice r
   · filter_upwards [momFam.continuousAt.eventually hs.eventually,
       momFam.continuousAt.eventually hg.eventually_nhds] with z hz hg'
@@ -333,4 +352,4 @@ theorem signedCalibration_law {f : Vec → MetricCoefficients} {x : Cyl × Cyl}
 end Yamabe.Surgery.ToricCorner
 
 end
-end OAI
+end ExoticFourSphere

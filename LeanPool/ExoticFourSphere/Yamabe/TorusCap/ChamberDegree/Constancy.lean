@@ -18,8 +18,6 @@ import Mathlib.Topology.Connected.LocallyPathConnected
 import Mathlib.Topology.LocallyConstant.Basic
 import Mathlib.Topology.Algebra.Module.LocallyConvex
 
-namespace OAI
-
 /-!
 # Flag degree over a closed chamber
 
@@ -28,7 +26,7 @@ with linear parts represented by a continuous family of projectors (same kernel)
 identify targets locally by composing projections and apply homotopy invariance.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap.ChamberDegree.Projected
 
@@ -140,14 +138,16 @@ noncomputable def fixed (c t : T) : i.Configurations → i.EquationSpace × (d.r
 
 lemma post (c t : T) (hd : dist (d.P c) (d.P t) < 1) :
     ∃ e : (i.EquationSpace × (d.req t).Target) ≃L[ℝ] (i.EquationSpace × (d.req c).Target),
-      (∀ g y, e ((i.constrainedRepresentation (d.req t)).lin g y) = (i.constrainedRepresentation (d.req c)).lin g (e y)) ∧
+      (∀ g y, e ((i.constrainedRepresentation (d.req t)).lin g y)
+        = (i.constrainedRepresentation (d.req c)).lin g (e y)) ∧
       d.fixed c t = e ∘ i.equationWithTrace (d.row t) := by
   rw [d.P_eq, d.P_eq] at hd
   obtain ⟨f, hf⟩ := exists_equiv (d.split c) (d.split t) hd
   refine ⟨(ContinuousLinearEquiv.refl ℝ i.EquationSpace).prodCongr f, ?_, ?_⟩
   · rintro g ⟨y, z⟩
     refine Prod.ext rfl ?_
-    change f ((d.req t).representation.lin (i.gw w g) z) = (d.req c).representation.lin (i.gw w g) (f z)
+    change f ((d.req t).representation.lin (i.gw w g) z) = (d.req c).representation.lin (i.gw w
+      g) (f z)
     rw [hf, hf, d.equiv_J, d.equiv_L]
   · funext x
     refine Prod.ext rfl ?_
@@ -190,7 +190,7 @@ lemma isolatedFamilyAt_fixed (c : T) (a : I → T) (ha : Continuous a)
     exact ha.continuousAt.eventually ((d.upper (a s)).2 U hU hsub)
 
 /-- A walk transports definedness and absolute degree along the parameter space. -/
-theorem constant [PreconnectedSpace T] [LocallyPathConnectedSpace T] :
+theorem constValue [PreconnectedSpace T] [LocallyPathConnectedSpace T] :
     ∀ t u, i.deg? (d.req t) (d.row t) (d.K t) = i.deg? (d.req u) (d.row u) (d.K u) := by
   apply const_of_paths (deg := fun t => i.deg? (d.req t) (d.row t) (d.K t)) d.continuous_P
   intro c a ha hd
@@ -252,8 +252,8 @@ public theorem flagDegree_const {D : ExteriorData} (hD : D.DegreeHypotheses) (c 
   }
   have := Subtype.preconnectedSpace c.convex_cell.isPreconnected
   have := c.convex_cell.locallyPathConnectedSpace
-  exact d.constant ⟨t, ht⟩ ⟨u, hu⟩
+  exact d.constValue ⟨t, ht⟩ ⟨u, hu⟩
 
 end Yamabe.TorusCap.ChamberDegree.ExteriorData.DegreeHypotheses
 
-end OAI
+end ExoticFourSphere

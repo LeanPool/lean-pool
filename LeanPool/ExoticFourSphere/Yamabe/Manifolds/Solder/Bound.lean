@@ -10,9 +10,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Form.ExteriorDerivative
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.ScalarWedge
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Basic
 
-namespace OAI
-
 /-! Pointwise form estimates in soldered norms. -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -84,4 +84,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,13 +8,13 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.GramMatrix
 
-namespace OAI
-
 /-!
 # Constant rank in a trace medium
 
 Abstraction used for probe saturation.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -41,7 +41,8 @@ structure LaplacianData (X V : Type) [TopologicalSpace X]
   /-- Vector Laplace operator, negative semidefinite convention -/
   laplacian : (X → V) → X → V
   lap_cnt {s} : s ∈ regularSections → laplacian s ∈ continuousSections
-  lap_add {s t} : s ∈ regularSections → t ∈ regularSections → laplacian (s + t) = laplacian s + laplacian t
+  lap_add {s t} : s ∈ regularSections → t ∈ regularSections → laplacian (s + t) = laplacian s
+    + laplacian t
   lap_smul {s} : s ∈ regularSections → ∀ a : ℝ, laplacian (a • s) = a • laplacian s
   /-- Weak maximum principle for tuples -/
   maximum_principle {k : ℕ} (s : Fin k → X → V) (hs : ∀ i, s i ∈ regularSections) (x : X)
@@ -512,4 +513,4 @@ end Yamabe.Continuation.ResolventProbe.Saturation
 
 end
 
-end OAI
+end ExoticFourSphere

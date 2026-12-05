@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ProductGeometry.ShearData
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SpaceLocalDiffeomorphism
 
-namespace OAI
-
 /-!
 # Interface: seam shears
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 namespace Yamabe.Surgery.ProductGeometry
@@ -52,4 +52,4 @@ end Yamabe.Surgery.ProductGeometry
 
 end
 
-end OAI
+end ExoticFourSphere

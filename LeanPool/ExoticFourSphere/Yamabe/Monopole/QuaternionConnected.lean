@@ -11,11 +11,11 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 import Mathlib.Analysis.Normed.Module.Connected
 
-namespace OAI
-
 /-!
 # Path connectedness and measurability instances
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.Monopole
@@ -27,13 +27,14 @@ instance : PathConnectedSpace Sp1 :=
     (Module.one_lt_rank_of_one_lt_finrank (by rw [Quaternion.finrank_eq_four]; decide))
     (0 : ℍ) zero_le_one)
 
-instance : MeasurableSpace ℍ := borel ℍ
+instance instMeasurableSpaceQuaternionReal : MeasurableSpace ℍ := borel ℍ
 instance : BorelSpace ℍ := ⟨rfl⟩
 
 instance : MeasurableSpace Sp1 := inferInstanceAs (MeasurableSpace (sphere (0:ℍ) 1))
 instance : BorelSpace Sp1 := inferInstanceAs (BorelSpace (sphere (0:ℍ) 1))
 
-instance : MeasurableSpace Circle := inferInstanceAs (MeasurableSpace (sphere (0:ℂ) 1))
+instance instMeasurableSpaceCircle : MeasurableSpace Circle :=
+  inferInstanceAs (MeasurableSpace (sphere (0 : ℂ) 1))
 instance : BorelSpace Circle := inferInstanceAs (BorelSpace (sphere (0:ℂ) 1))
 
 instance : MeasurableSpace ImaginaryQuaternion :=
@@ -44,4 +45,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

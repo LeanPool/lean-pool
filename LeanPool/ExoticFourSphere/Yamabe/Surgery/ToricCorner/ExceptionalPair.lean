@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.ExceptionalProfile
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.FormsBasic
 
-namespace OAI
+/-!
+# Toric Corner: Exceptional Pair
+-/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 
@@ -25,4 +29,4 @@ end Yamabe.Surgery.ToricCorner
 
 end
 
-end OAI
+end ExoticFourSphere

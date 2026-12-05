@@ -7,13 +7,13 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Structure
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Model
 
-namespace OAI
-
 /-!
 # Lie group manifold model (definitions)
 
 Use `open scoped LieCharts` for model instance.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -58,4 +58,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

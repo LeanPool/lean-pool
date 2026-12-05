@@ -8,14 +8,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.CohomologyAlgebra
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.IntervalSlant
 public import Mathlib.Topology.Homotopy.Contractible
 
-namespace OAI
-
 /-!
 # Slant product, homotopy invariance
 
 Absolute cohomology is homotopy invariant (`H.pull_homotopic`), and we
 exhibit a natural cochain homotopy with support control.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Cohomology.AlexanderSpanier
 
@@ -126,4 +126,4 @@ end
 end
 end Yamabe.Cohomology.AlexanderSpanier
 
-end OAI
+end ExoticFourSphere

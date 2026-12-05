@@ -10,8 +10,6 @@ public import Mathlib.MeasureTheory.Group.Integral
 public import Mathlib.MeasureTheory.Integral.Average
 public import Mathlib.MeasureTheory.Integral.Prod
 
-namespace OAI
-
 /-!
 # Sampling a pair of radial strips
 
@@ -19,6 +17,8 @@ A Fubini lemma for a small continuous density on the product of a positive
 interval with a compact torus (here any compact additive group). Find a
 basepoint with small density, small loop integrals and small strip integrals.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -157,7 +157,8 @@ theorem sample (ha : 0 < a) (hab : a ≤ b / 2)
   have hI : (∫ r in Icc a b, F (r, y)) ≤ 3 * E := by
     apply hy.trans
     dsimp only [F]
-    rw [integral_add (int μ (show ContinuousOn (fun x => f x + loopAvg f e₁ x) _ from hf.add c₁)) (int μ c₂),
+    rw [integral_add (int μ (show ContinuousOn (fun x => f x + loopAvg f e₁ x) _ from hf.add
+      c₁)) (int μ c₂),
         integral_add (int μ hf) (int μ c₁),
         integral_loopAvg μ hf h₁, integral_loopAvg μ hf h₂]
     linarith
@@ -205,7 +206,7 @@ theorem anchor_le {r j d : ℝ} (hr : 0 < r) (hd : 0 ≤ d)
   rw [← Real.exp_add, show 0.9 * R + -0.9 * R = 0 by ring, Real.exp_zero]
 
 private theorem young {c d u v : ℝ} (hc : 0 ≤ c) (hd : 0 ≤ d)
-    (h : v^2 ≤ c*d) :
+    (h : v ^ 2 ≤ c * d) :
     u*v ≤ c * (u^2 / 2) + d := by
   have hs : (u*v)^2 ≤ (c * (u^2 / 2) + d)^2 := by
     calc
@@ -217,9 +218,9 @@ private theorem young {c d u v : ℝ} (hc : 0 ≤ c) (hd : 0 ≤ d)
 /-- The strip distortion is permitted to grow rapidly. Where plausible excess
 curvature isn't included in the sampled density, the corridor is thin. -/
 theorem strip_le (hR : 0 ≤ R) {r j d vr vt F₁ F₂ : ℝ} (hr : 0 < r) (hj : 0 ≤ j) (hd : 0 ≤ d)
-    (hdist : r * vr^2 * vt^2 ≤ exp (0.79 * R) * j)
-    (h : (F₁^2 + F₂^2 ≤ d) ∨
-         (F₁^2 + F₂^2 ≤ d + L^2 ∧ r * j ≤ exp (-0.86 * R))) :
+    (hdist : r * vr ^ 2 * vt ^ 2 ≤ exp (0.79 * R) * j)
+    (h : (F₁ ^ 2 + F₂ ^ 2 ≤ d) ∨
+         (F₁ ^ 2 + F₂ ^ 2 ≤ d + L ^ 2 ∧ r * j ≤ exp (-0.86 * R))) :
     (F₁ + F₂) * vr * vt ≤ cost R L r (j * d) := by
   let c := exp (0.825 * R)
   let s := exp (-0.035 * R) * r⁻¹
@@ -324,4 +325,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

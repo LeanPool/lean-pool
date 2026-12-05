@@ -7,11 +7,10 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.CalibrationConditions
 
-namespace OAI
-
 /-! Calibration constants selected from pre-precision bound B. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 
 namespace Yamabe.Localization.HybridGeometry
@@ -32,4 +31,4 @@ end Yamabe.Localization.HybridGeometry
 
 end
 
-end OAI
+end ExoticFourSphere

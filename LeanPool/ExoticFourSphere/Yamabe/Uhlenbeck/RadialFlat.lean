@@ -9,13 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionRegularity
 
-namespace OAI
-
 /-! Utilities for implementing the Euclidean-coordinate gauge calculus. -/
+
+namespace ExoticFourSphere
 
 public section
 
-set_option autoImplicit false
 
 namespace Yamabe.Uhlenbeck.RadialGauge.Calculus
 
@@ -34,7 +33,8 @@ theorem sec_iff :
   simp only [map_inv]
   rfl
 
-theorem ud (hs : IsOpen s) : UniqueDiffOnLeaves s := uniqueDiffOnLeaves_selfModel.mpr hs.uniqueDiffOn
+theorem ud (hs : IsOpen s) : UniqueDiffOnLeaves s := uniqueDiffOnLeaves_selfModel.mpr
+  hs.uniqueDiffOn
 theorem univ_ud : UniqueDiffOnLeaves (univ : Set E4) := ud isOpen_univ
 
 theorem bundle_regularWithin_univ (hn : RegularConnection P A s) (hx : x ∈ s) :
@@ -47,7 +47,8 @@ theorem smoothConnectionWithin_univ (hn : RegularConnection P A s) (hx : x ∈ s
     (mem_nhdsWithin_of_mem_nhds (hn.op.mem_nhds hx)) ((hn.pb x hx).of_le le_top)
 
 omit [LieGroup G] in
-theorem frame_smoothWithin_univ {g : E4 → G} (hs : IsOpen s) (hg : P.SmoothFrameOn ⊤ g s) (hx : x ∈ s) :
+theorem frame_smoothWithin_univ {g : E4 → G} (hs : IsOpen s) (hg : P.SmoothFrameOn ⊤ g s) (hx
+  : x ∈ s) :
     P.SmoothFrameWithin ⊤ g univ x :=
   (hg x hx).smoothFrameAt (hs.mem_nhds hx)
 
@@ -80,4 +81,4 @@ end Yamabe.Uhlenbeck.RadialGauge.Calculus
 
 end
 
-end OAI
+end ExoticFourSphere

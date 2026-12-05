@@ -10,8 +10,6 @@ import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Isomorphisms
 import Mathlib.Topology.LocallyConstant.Basic
 
-namespace OAI
-
 /-!
 # Slant product with the unit interval
 
@@ -19,6 +17,8 @@ We integrate the prism homotopy over "infinitesimal" intervals in the unit
 interval. For the integral we use an algebraic extension of the functional
 `(fun (s,t) ↦ f t - f s) ↦ f 1 - f 0` on germs along the diagonal.
 -/
+
+namespace ExoticFourSphere
 
 open unitInterval Filter Topology
 
@@ -87,7 +87,7 @@ private lemma L_smul_one (f : I × I → ℚ) :
   rw [smul_run, one_run]
   split
   · simp
-  · simp
+  · simp only [mul_zero]
     exact intervalIntegral.map_zero
 
 private lemma L_sub (a b : I × I → TupleCochain X) :
@@ -155,7 +155,7 @@ theorem slant_pull_snd (a : TupleCochain X) : slant (pull Prod.snd a) = 0 := by
   exact liftIntegral.map_zero
 
 theorem vanish_slant_nhds [TopologicalSpace X] {a : TupleCochain (I × X)} {x : X}
-    (h : ∀ t, ∃ U ∈ 𝓝 (t,x), a.vanish U) : ∃ U ∈ 𝓝 x, (slant a).vanish U := by
+    (h : ∀ t, ∃ U ∈ 𝓝 (t, x), a.vanish U) : ∃ U ∈ 𝓝 x, (slant a).vanish U := by
   have hbox (t : I) :
       ∃ V : Set I, ∃ W : Set X,
         IsOpen V ∧ t ∈ V ∧ W ∈ 𝓝 x ∧ a.vanish (V ×ˢ W) := by
@@ -190,4 +190,4 @@ end Yamabe.Cohomology.AlexanderSpanier.TupleCochain
 
 end
 
-end OAI
+end ExoticFourSphere

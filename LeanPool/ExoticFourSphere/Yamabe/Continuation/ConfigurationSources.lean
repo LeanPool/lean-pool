@@ -11,18 +11,17 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.FamilyDef
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.ConfigurationAction
 import LeanPool.ExoticFourSphere.Yamabe.Continuation.SourceRegularity
 
-namespace OAI
-
 /-!
 # Resolvent probe sources on configuration space
 -/
+
+namespace ExoticFourSphere
 
 public section
 
 namespace Yamabe.Continuation.ResolventProbe.Source
 open Manifolds Sobolev Monopole Gauge
 open scoped Yamabe.NormedInstances
-set_option autoImplicit false
 open scoped ContDiff
 
 venue X (Rn 4)
@@ -54,7 +53,8 @@ theorem mul_configurationOperator_apply (hB : B.Regular ⊤) (hr : B.rotationBun
 omit [MeasurableSpace X] [BorelSpace X] in
 theorem configurationOperator_contDiff (hB : B.Regular ⊤) (hr : B.rotationBundle = P)
     {f : ℝ → Equation X} (hf : Equation.RegularFamily P f) :
-    ContDiff ℝ ∞ (fun z : ℝ × ConfigurationSpace B (m+1) => σ.configurationOperator (f z.1) B m z.2) :=
+    ContDiff ℝ ∞ (fun z : ℝ × ConfigurationSpace B (m+1) => σ.configurationOperator (f z.1) B m
+      z.2) :=
   configurationOperator_contDiff_aux σ hB hr hf
 
 omit [MeasurableSpace X] [BorelSpace X] in
@@ -84,4 +84,4 @@ end Yamabe.Continuation.ResolventProbe.Source
 
 end
 
-end OAI
+end ExoticFourSphere

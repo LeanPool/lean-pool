@@ -13,10 +13,13 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevConfigs
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ParameterDomains
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SmoothConfigs
 
-namespace OAI
+/-!
+# Gauge: Family Regularity
+-/
+
+namespace ExoticFourSphere
 
 public section
-set_option autoImplicit false
 open scoped Yamabe.NormedInstances
 namespace Yamabe.Gauge
 open Manifolds Sobolev Monopole Filter Topology
@@ -39,7 +42,8 @@ theorem xfamA_top_of_tendsto (hB : B.Regular ⊤)
     (hs : ∀ᶠ i in l, B.SmoothConfig ⊤ (c i))
     (hs₀ : B.SmoothConfig ⊤ c₀)
     (m : ℕ)
-    (ht : ∀ n ≥ m, Tendsto (fun i => toConfigurationSpace B (n+1) (c i)) l (𝓝 (toConfigurationSpace B (n+1) c₀))) :
+    (ht : ∀ n ≥ m, Tendsto (fun i => toConfigurationSpace B (n+1) (c i)) l (𝓝
+      (toConfigurationSpace B (n+1) c₀))) :
     ∀ x, B.ConfigFamilyAt ⊤ (FilterLimit.extend c c₀) (.limitPoint : FilterLimit l) x := by
   let : Fact (B.Regular ⊤) := ⟨hB⟩
   let f : FilterLimit l → Configuration X := FilterLimit.extend c c₀
@@ -60,4 +64,4 @@ theorem xfamA_top_of_tendsto (hB : B.Regular ⊤)
 end Yamabe.Gauge
 
 end
-end OAI
+end ExoticFourSphere

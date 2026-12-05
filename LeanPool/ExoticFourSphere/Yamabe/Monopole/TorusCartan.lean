@@ -7,11 +7,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionAd
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 
-namespace OAI
-
 /-!
 Diagonal subgroup of Sp(1), normalizer and conjugacy.
 -/
+
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.Monopole.Sp1
 
@@ -153,7 +154,7 @@ theorem exists_dominant :
   · rw [isConj_iff_re, diag_cos, mul_div_cancel₀ _ hp.ne', cos_arccos]
     all_goals nlinarith [norm_re_im g]
 
-theorem dominant_unique {s t : ℝ} (hs : s ∈ Set.Icc 0 (1/2)) (ht : t ∈ Set.Icc 0 (1/2))
+theorem dominant_unique {s t : ℝ} (hs : s ∈ Set.Icc 0 (1 / 2)) (ht : t ∈ Set.Icc 0 (1 / 2))
     (h : IsConj (diag (fourierChar s)) (diag (fourierChar t))) : s = t := by
   rw [isConj_iff_re, diag_cos, diag_cos] at h
   have hp : 0 < 2 * π := by positivity
@@ -198,4 +199,4 @@ end Yamabe.Monopole.Sp1
 
 end
 
-end OAI
+end ExoticFourSphere

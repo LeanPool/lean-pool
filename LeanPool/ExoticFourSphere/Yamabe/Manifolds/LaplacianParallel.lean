@@ -13,11 +13,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionTransport
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothVariants
 
-namespace OAI
-
 /-!
 # Parallel bundle maps commute with Laplacian and divergence
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -39,7 +39,8 @@ variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimension
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] in
 @[aos A] theorem Bundle.covariantDivergenceWithin_parallel
-    (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (hP : P.RegularWithin 1 s x) (hQ : Q.RegularWithin 1 s x)
+    (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (hP : P.RegularWithin 1 s x) (hQ
+      : Q.RegularWithin 1 s x)
     (hL : (P.hom Q).SmoothSectionWithin 1 L s x)
     (hd : (P.hom Q).covariantDerivativeWithin (A.hom B) L s x = 0)
     {α : X → E →L[ℝ] V} (hα : ((tangentBundle X).hom P).SmoothSectionWithin 1 α s x) :
@@ -50,7 +51,8 @@ omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] in
 
 omit [FiniteDimensional ℝ W] in
 theorem Bundle.laplacianWithin_parallel
-    (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (hP : P.RegularWithin 2 s x) (hQ : Q.RegularWithin 1 s x)
+    (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (hP : P.RegularWithin 2 s x) (hQ
+      : Q.RegularWithin 1 s x)
     (hA : P.SmoothConnectionWithin 1 A s x) (hL : (P.hom Q).SmoothSectionWithin 1 L s x)
     (hd : (P.hom Q).covariantDerivativeWithin (A.hom B) L s =ᶠ[𝓝[s] x] 0)
     {v : X → V} (hv : P.SmoothSectionWithin 2 v s x) :
@@ -102,28 +104,33 @@ variable {U' : Bundle X G} {u : X → G} {K : Connection X G}
 
 omit [FiniteDimensional ℝ E] in
 @[aos A] theorem Bundle.covariantDerivativeWithin_gaugeWithin_push_zero
-    (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (hU : U.RegularWithin 1 s x) (hU' : U'.RegularWithin 1 s x)
+    (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (hU : U.RegularWithin 1 s x) (hU'
+      : U'.RegularWithin 1 s x)
     (hu : U.SmoothBundleMapWithin U' 1 u s x) :
     ((U.push ρ).hom (U'.push ρ)).covariantDerivativeWithin
       (VectorConnection.hom (Connection.push ρ K) (Connection.push ρ (U.gaugeWithin U' u K s)))
       (fun x => (ρ (u x)).toContinuousLinearMap) s x = 0 := by
   refine (Bundle.covariantDerivativeWithin_congr hx ?_ .rfl).trans
-    (Bundle.covariantDerivativeWithin_gaugeWithin_eq_zero (A := Connection.push ρ K) (u := ρ ∘ u) hx hs
+    (Bundle.covariantDerivativeWithin_gaugeWithin_eq_zero (A := Connection.push ρ K) (u :=
+      ρ ∘ u) hx hs
       (hU.push ρ).self (hU'.push ρ).self (hu.push ρ))
   simp only [VectorConnection.hom, Bundle.gaugeWithin_push ρ hx hs hu]
 
 @[aos A] theorem Bundle.covariantDivergenceWithin_gaugeWithin
-    (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (hU : U.RegularWithin 1 s x) (hU' : U'.RegularWithin 1 s x)
+    (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (hU : U.RegularWithin 1 s x) (hU'
+      : U'.RegularWithin 1 s x)
     (hu : U.SmoothBundleMapWithin U' 1 u s x)
     {α : X → E →L[ℝ] V} (hα : ((tangentBundle X).hom (U.push ρ)).SmoothSectionWithin 1 α s x) :
     (U'.push ρ).covariantDivergenceWithin g (Connection.push ρ (U.gaugeWithin U' u K s))
       (fun x => (ρ (u x)).toContinuousLinearMap ∘L α x) s x =
       ρ (u x) ((U.push ρ).covariantDivergenceWithin g (Connection.push ρ K) α s x) :=
-  Bundle.covariantDivergenceWithin_parallel hs hx (hU.push ρ) (hU'.push ρ) (hu.push ρ).smoothSectionWithin
+  Bundle.covariantDivergenceWithin_parallel hs hx (hU.push ρ) (hU'.push ρ) (hu.push
+    ρ).smoothSectionWithin
     (Bundle.covariantDerivativeWithin_gaugeWithin_push_zero hs hx hU hU' hu) hα
 
 @[aos A] theorem Bundle.laplacianWithin_gaugeWithin
-    (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (hU : U.RegularWithin 2 s x) (hU' : U'.RegularWithin 1 s x)
+    (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (hU : U.RegularWithin 2 s x) (hU'
+      : U'.RegularWithin 1 s x)
     (hK : U.SmoothConnectionWithin 1 K s x) (hu : U.SmoothBundleMapWithin U' 1 u s x)
     {v : X → V} (hv : (U.push ρ).SmoothSectionWithin 2 v s x) :
     (U'.push ρ).laplacianWithin g (Connection.push ρ (U.gaugeWithin U' u K s))
@@ -144,4 +151,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

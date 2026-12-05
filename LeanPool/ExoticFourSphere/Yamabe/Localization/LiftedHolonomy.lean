@@ -12,14 +12,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeWinding
 import LeanPool.ExoticFourSphere.Yamabe.Localization.ParallelTransport
 import Mathlib.Topology.Homotopy.Lifting
 
-namespace OAI
+/-! # Lifted gauge holonomy -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
 
 public section
-
-/-! # Lifted gauge holonomy -/
 
 namespace Yamabe.Localization.Holonomy
 open scoped Yamabe.NormedInstances
@@ -38,7 +38,8 @@ omit [RegularModel X ⊤] [FiniteDimensional ℝ E] in
 /-- For using the universal gauge cover PT API: continuity or other regularity of the connection,
 by default stated in adjoint gauge group. -/
 theorem co_gauUniv (_hs : UniqueDiffOnLeaves s) (n : ℕ∞) :
-    (1 : Bundle X UniversalGaugeCover).SmoothConnectionOn n A s ↔ (1 : Bundle X AdjointGaugeGroup).SmoothConnectionOn n A s := by
+    (1 : Bundle X UniversalGaugeCover).SmoothConnectionOn n A s ↔ (1
+      : Bundle X AdjointGaugeGroup).SmoothConnectionOn n A s := by
   rw [Bundle.smoothConnectionOn_one_iff, Bundle.smoothConnectionOn_one_iff]
 
 omit [RegularModel X ⊤] [FiniteDimensional ℝ E] [RegularModel Y ⊤] [FiniteDimensional ℝ F] in
@@ -87,13 +88,17 @@ theorem liftedHolonomy_gaugeW
     (hγ : SmoothOn 1 γ (Icc 0 1)) (hm : MapsTo γ (Icc 0 1) s)
     {u : X → AdjointGaugeGroup} (hu : SmoothOn 1 u s)
     {g : ℝ → UniversalGaugeCover} (hg : ContinuousOn g (Icc 0 1))
-    (hp : ∀ t ∈ Icc (0:ℝ) 1, AdjointGaugeGroup.proj (UniversalGaugeCover.toGaugeGroup (g t)) = u (γ t)) :
-    liftedHolonomy ((1 : Bundle X AdjointGaugeGroup).gaugeWithin 1 u A s) γ = g 1 * liftedHolonomy A γ * (g 0)⁻¹ := by
-  refine pt_cover _ (AdjointGaugeGroup.proj_isCover.comp UniversalGaugeCover.cover).isCoveringMap hs (fun a => a) ?_
+    (hp : ∀ t ∈ Icc (0:ℝ) 1, AdjointGaugeGroup.proj (UniversalGaugeCover.toGaugeGroup (g t))
+      = u (γ t)) :
+    liftedHolonomy ((1 : Bundle X AdjointGaugeGroup).gaugeWithin 1 u A s) γ = g 1
+      * liftedHolonomy A γ * (g 0)⁻¹ := by
+  refine pt_cover _ (AdjointGaugeGroup.proj_isCover.comp
+    UniversalGaugeCover.cover).isCoveringMap hs (fun a => a) ?_
     (fun _ => (co_gauUniv hs _).mpr) hA hγ hm hu hg hp
   intro a
   funext x
-  rw [Connection.push_apply, SmoothGroupHom.dLie_comp, AdjointGaugeGroup.dLie_proj, UniversalGaugeCover.dLie_toGau]
+  rw [Connection.push_apply, SmoothGroupHom.dLie_comp, AdjointGaugeGroup.dLie_proj,
+    UniversalGaugeCover.dLie_toGau]
   rfl
 
 omit [FiniteDimensional ℝ E] in
@@ -102,7 +107,8 @@ theorem liftedHolonomy_repeat
     (hs : UniqueDiffOnLeaves s) (hA : (1 : Bundle X AdjointGaugeGroup).SmoothConnectionOn 0 A s)
     (hγ : Smooth 1 γ) (hm : ∀ t, γ t ∈ s) (hp : Function.Periodic γ 1) (n : ℤ) :
     liftedHolonomy A (fun t => γ ((n:ℝ) * t)) = liftedHolonomy A γ ^ n :=
-  pt_repeat (((co_gauUniv hs _).mpr hA).admissiblePath hs Bundle.regularOn_one hγ.smoothOn (fun t _ => hm t)) hp n
+  pt_repeat (((co_gauUniv hs _).mpr hA).admissiblePath hs Bundle.regularOn_one hγ.smoothOn (fun
+    t _ => hm t)) hp n
 
 omit [FiniteDimensional ℝ E] in
 /-- Projection of lifted holonomy. -/
@@ -140,7 +146,8 @@ theorem liftedHolonomy_gaugeW_loop
   have hf : Continuous f := d.continuous.comp continuous_projIcc
   have ef t (ht : t ∈ Icc (0:ℝ) 1) : f t = d ⟨t,ht⟩ := by
     simp [f, projIcc_of_mem _ ht]
-  have hpf t (ht : t ∈ Icc (0:ℝ) 1) : AdjointGaugeGroup.proj (UniversalGaugeCover.toGaugeGroup (f t)) = u (γ t) := by
+  have hpf t (ht : t ∈ Icc (0:ℝ) 1) : AdjointGaugeGroup.proj (UniversalGaugeCover.toGaugeGroup
+    (f t)) = u (γ t) := by
     rw [ef t ht, ← hp t ht]
     exact congrArg AdjointGaugeGroup.proj (congrFun hd ⟨t,ht⟩)
   rw [liftedHolonomy_gaugeW hs hA hγ hm hu hf.continuousOn hpf, ef 0 zero01, ef 1 one01,
@@ -152,4 +159,4 @@ end Yamabe.Localization.Holonomy
 
 end
 end
-end OAI
+end ExoticFourSphere

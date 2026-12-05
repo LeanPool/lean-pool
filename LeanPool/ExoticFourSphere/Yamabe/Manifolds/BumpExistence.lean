@@ -9,14 +9,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.PartitionOfUnity
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Model
 public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
-namespace OAI
-
 /-!
 # Manifolds are HasSmoothBumps
 
 Use point bumps on the model space. Instance via `HasContDiffBump`
 as on finite-dimensional spaces and Hilbert spaces.
 -/
+
+namespace ExoticFourSphere
 
 public section
 open Filter Set Topology
@@ -68,7 +68,8 @@ lemma HasSmoothBumps.manifold [HasSmoothBumps n E] : HasSmoothBumps n X where
           (mem_of_superset ht fun _ hz => indicator_of_mem hz _)
       · have : y ∉ tsupport g := fun h => hy (hsupp h)
         exact smoothAt_const.congr_of_eventuallyEq (notMem_tsupport_iff_eventuallyEq.mp this)
-    · filter_upwards [hc, ((RegularModel.smoothOn_coord (n := n) x).smoothAt hc).continuousAt.eventually hfx]
+    · filter_upwards [hc, ((RegularModel.smoothOn_coord (n := n) x).smoothAt
+      hc).continuousAt.eventually hfx]
         with y hy he
       exact (indicator_of_mem hy _).trans he
     · intro y
@@ -86,4 +87,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

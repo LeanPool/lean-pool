@@ -14,8 +14,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Degree.IsolatingZeros
 import LeanPool.ExoticFourSphere.Yamabe.Degree.UpperCompactness
 import LeanPool.ExoticFourSphere.Yamabe.Degree.FamilyContinuity
 
-namespace OAI
-
 /-!
 # Tests for the character product law
 
@@ -23,6 +21,8 @@ We strip the soft traces down to the relevant scalar observables (`Line`).
 A `DegreeProblem` problem has compact control of the solutions *subject to an extra constraint*.
 All tests append rows strong enough to force that constraint.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -32,7 +32,6 @@ open Yamabe.Degree Yamabe.Gauge Yamabe.Manifolds
 open Set Filter Topology
 open scoped ContDiff
 
-set_option autoImplicit false
 
 variable {G H X Y : Type}
   [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
@@ -96,7 +95,8 @@ theorem isolatedLocus (ht : F.ContainsZeros) : IsolatedLocus a F.equation
 
 theorem post {Y' : Type} [NormedAddCommGroup Y'] [NormedSpace ℝ Y'] [CompleteSpace Y']
     {b' : SmoothRepresentation G Y'} {f' : X → Y'}
-    (ht : F.ContainsZeros) (e : Y ≃L[ℝ] Y') (he : ∀ g y, e (F.representation.lin g y) = b'.lin g (e y))
+    (ht : F.ContainsZeros) (e : Y ≃L[ℝ] Y') (he : ∀ g y, e (F.representation.lin g y)
+      = b'.lin g (e y))
     (hf : ∀ x, e (F.equation x) = f' x) :
     F.absoluteDegree? = absDegree? a b' f' (zeros f' F.region) :=
   absDegree?_zeros_post F.exists_index.choose_spec (F.isolatedLocus ht) e he hf
@@ -277,4 +277,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

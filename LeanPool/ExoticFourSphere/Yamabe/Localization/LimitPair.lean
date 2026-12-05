@@ -38,11 +38,9 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Slope.SlopeFacts
 import LeanPool.ExoticFourSphere.Yamabe.Localization.CylinderTraceLimit
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundleGeometry.TubeIdentities
 
-namespace OAI
-
 /-! # Passing sampled holonomies to limits -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.Localization.Seam.Frontier
@@ -58,7 +56,8 @@ private lemma family {X : Type} [TopologicalSpace X] [Space X]
   intro p
   refine Holonomy.continuousAt_holonomy_family (A := A) ?_ hγ.smoothOn
   intro x
-  rw [Bundle.ConnectionFamilyAt, Bundle.connectionFamilyWithin_one_iff, tangentBundle_flat, Bundle.hom_one_one, Bundle.pull_one, Bundle.smoothSectionWithin_one]
+  rw [Bundle.ConnectionFamilyAt, Bundle.connectionFamilyWithin_one_iff, tangentBundle_flat,
+    Bundle.hom_one_one, Bundle.pull_one, Bundle.smoothSectionWithin_one]
   exact hA.smoothWithin
 
 lemma continuous_sliceHol (v : Fin 3 → ℤ) :
@@ -87,23 +86,24 @@ theorem sampled_lim {I : Type} {U : Ultrafilter I} {δ : I → ℝ} {u : I → T
   obtain ⟨x, _, hx⟩ := pick_limit (U := U) isCompact_univ o (Eventually.of_forall fun _ => trivial)
   refine ⟨x, fun i hi => ?_⟩
   exact le_of_tendsto_of_tendsto
-    (((continuous_sliceHol _).continuousAt.tendsto.comp (hu.prodMk_nhds hx)).dist tendsto_const_nhds)
+    (((continuous_sliceHol _).continuousAt.tendsto.comp (hu.prodMk_nhds hx)).dist
+      tendsto_const_nhds)
     hδ (ho.mono fun _ h => h i hi)
 
 end Yamabe.Localization.Seam.Frontier
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! # torus cap limit -/
 
-set_option autoImplicit false
 
 @[expose] public noncomputable section
 namespace Yamabe.Localization.Seam.Frontier
-open Filter Topology Set Manifolds Monopole TorusCap Gauge TorusCap.Boundary.Collar TorusCap.Boundary.TemporalGauge
+open Filter Topology Set Manifolds Monopole TorusCap Gauge TorusCap.Boundary.Collar
+  TorusCap.Boundary.TemporalGauge
 open scoped Yamabe.NormedInstances
 
 local notation "overlap" => (1 : Bundle DiskBundle SpinGaugeGroup)
@@ -124,7 +124,8 @@ variable {p : Slope} {φ : TorusAngles} {I : Type} {l : Filter I} [l.NeBot]
 omit [l.NeBot] in
 private theorem approaches_of_arrive {u : I → DiskBundle → SpinGaugeGroup}
     {z₀ : Configuration DiskBundle}
-    (arr : Patch.SmoothGaugeLimit l (DiskBundle.equation p) overlap (fun i => configuration (z i)) u z₀ univ)
+    (arr : Patch.SmoothGaugeLimit l (DiskBundle.equation p) overlap (fun i =>
+      configuration (z i)) u z₀ univ)
     (dir : ∀ᶠ i in l, ∀ y, u i ((DiskBundle.tube p).centralSlice y) = 1)
     {g : DiskBundle → SpinGaugeGroup} (hg : (overlap).Gauge overlap ⊤ g)
     (hgdir : ∀ y, g ((DiskBundle.tube p).centralSlice y) = 1)
@@ -137,7 +138,8 @@ private theorem approaches_of_arrive {u : I → DiskBundle → SpinGaugeGroup}
     have good : (overlap).Regular ⊤ := Fact.out
     exact arr.conv.act good.regularOn good.regularOn isOpen_univ
       (Bundle.MapConvergesOn.const (hg.smoothBundleMap.of_le le_top).smoothBundleMapOn)
-  have lim' : Tendsto (fun i => toConfigurationSpace overlap (gaugeOrder+1) (r i)) l (𝓝 (Cigar.capField φ)) :=
+  have lim' : Tendsto (fun i => toConfigurationSpace overlap (gaugeOrder+1) (r i)) l (𝓝
+    (Cigar.capField φ)) :=
     lim.tendsto_toXC _
   obtain ⟨k,hk⟩ := into_GG hg
 
@@ -146,13 +148,16 @@ private theorem approaches_of_arrive {u : I → DiskBundle → SpinGaugeGroup}
   refine ⟨k * j, ?_, ?_⟩
   · intro y
     simp [hk, hj, hd, hgdir]
-  · have hr : r i = configuration ((configurationAction overlap (gaugeOrder+1)).act (k*j) (z i)) := by
-      rw [AffineAction.mul_act, config_configurationAction_act, config_configurationAction_act, hk, hj]
+  · have hr : r i = configuration ((configurationAction overlap (gaugeOrder+1)).act (k*j) (z i))
+    := by
+      rw [AffineAction.mul_act, config_configurationAction_act, config_configurationAction_act,
+        hk, hj]
     rw [hr, toConfigurationSpace_cfg] at hdist
     exact hdist
 
 lemma collarCompatible_cap (label : φ ∈ p.labels) :
-    CollarCompatible (DiskBundle.tube p) (DiskBundle.framedSpinBundle p φ) (DiskBundle.equation p) :=
+    CollarCompatible (DiskBundle.tube p) (DiskBundle.framedSpinBundle p φ) (DiskBundle.equation
+      p) :=
   DiskBundle.collar_compatible (Slope.root_labels label)
 
 lemma wide_cap (p : Slope) : 1/8 < (DiskBundle.tube p).width := by
@@ -162,12 +167,17 @@ lemma wide_cap (p : Slope) : 1/8 < (DiskBundle.tube p).width := by
 theorem facts_cap (label : φ ∈ p.labels)
     {L ρ : ℝ} {δ : I → ℝ} (dlim : Tendsto δ l (𝓝 0)) {r : I → TangentialTrace}
     (smooth : ∀ᶠ i in l, (overlap).SmoothConfig ⊤ (configuration (z i)))
-    (dim : ∀ᶠ i in l, SmallEnergyOn (DiskBundle.equation p) overlap (configuration (z i)) L (δ i) univ)
-    (hs : ∀ᶠ i in l, tubeSize (DiskBundle.tube p) (DiskBundle.framedSpinBundle p φ) φ (configuration (z i)) ≤ ρ)
-    (ht : ∀ᶠ i in l, ⇑(r i) = configurationPointwiseTrace (DiskBundle.tube p) (DiskBundle.framedSpinBundle p φ) (configuration (z i)))
-    (compact : Patch.DirichletCompactOn l (DiskBundle.equation p) overlap (fun i => configuration (z i))) :
+    (dim : ∀ᶠ i in l, SmallEnergyOn (DiskBundle.equation p) overlap (configuration (z i)) L (δ
+      i) univ)
+    (hs : ∀ᶠ i in l, tubeSize (DiskBundle.tube p) (DiskBundle.framedSpinBundle p φ) φ
+      (configuration (z i)) ≤ ρ)
+    (ht : ∀ᶠ i in l, ⇑(r i) = configurationPointwiseTrace (DiskBundle.tube p)
+      (DiskBundle.framedSpinBundle p φ) (configuration (z i)))
+    (compact : Patch.DirichletCompactOn l (DiskBundle.equation p) overlap (fun i =>
+      configuration (z i))) :
     ∃ r₀ : TangentialTrace,
-      TraceLimitProperties l r r₀ φ ρ (fun i => tubeSize (DiskBundle.tube p) (DiskBundle.framedSpinBundle p φ) φ (configuration (z i))) ∧
+      TraceLimitProperties l r r₀ φ ρ (fun i => tubeSize (DiskBundle.tube p)
+        (DiskBundle.framedSpinBundle p φ) φ (configuration (z i))) ∧
       MeridionalHolonomy p.nat r₀ ∧
       (r₀ = referenceTrace φ → ∀ ε > 0, ∀ᶠ i in l, Approaches p φ ε (z i)) := by
   have root := Slope.root_labels label
@@ -185,7 +195,8 @@ theorem facts_cap (label : φ ∈ p.labels)
     exact DiskBundle.meridionalHolonomy sm f0 root
   · intro heq
     have he : configurationPointwiseTrace (DiskBundle.tube p) (DiskBundle.framedSpinBundle p φ) z₀ =
-        configurationPointwiseTrace (DiskBundle.tube p) (DiskBundle.framedSpinBundle p φ) (DiskBundle.referenceConfiguration φ) := by
+        configurationPointwiseTrace (DiskBundle.tube p) (DiskBundle.framedSpinBundle p φ)
+          (DiskBundle.referenceConfiguration φ) := by
       rw [←hr, heq]
       rw [DiskBundle.trX0_referenceConfiguration root]
       exact funext (referenceTrace_apply _)
@@ -193,24 +204,25 @@ theorem facts_cap (label : φ ∈ p.labels)
     rw [he, slice_seam ready.tube ready.bundle] at both
     obtain ⟨g,hg,hrot,hdir,hact⟩ := DiskBundle.exists_gauge_rel (p := p) (t := φ) sm f0 v0
       (funext (fun y => Bundle.actWithin_inj.mp (congrFun both y)))
-    have gauge : (overlap).Gauge overlap ⊤ g := ⟨(Bundle.smoothFrame_one.mpr hg).smoothBundleMap,hrot⟩
+    have gauge : (overlap).Gauge overlap ⊤ g := ⟨(Bundle.smoothFrame_one.mpr
+      hg).smoothBundleMap,hrot⟩
     apply approaches_of_arrive arr _ gauge hdir hact
     exact dir.mono (fun _ => dir_mid ready.tube side (subset_univ _))
 
 end Yamabe.Localization.Seam.Frontier
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! # Uniform improvement on a fixed pair of domains -/
 
-set_option autoImplicit false
 
 @[expose] public noncomputable section
 namespace Yamabe.Localization.Seam.Frontier
-open Filter Topology Set Manifolds Monopole TorusCap Gauge TorusCap.Boundary.Collar TorusCap.Boundary.TemporalGauge
+open Filter Topology Set Manifolds Monopole TorusCap Gauge TorusCap.Boundary.Collar
+  TorusCap.Boundary.TemporalGauge
 open scoped Yamabe.NormedInstances
 
 local notation "overlap" => (1 : Bundle DiskBundle SpinGaugeGroup)
@@ -240,7 +252,8 @@ structure Valid (δ : ℝ) (T : SeamData X) : Prop where
   smoothC : (overlap).SmoothConfig ⊤ (configuration T.y)
   solvesC : (DiskBundle.equation p).operator overlap (configuration T.y) = 0
   capEnergyBound : SmallEnergyOn (DiskBundle.equation p) overlap (configuration T.y) L δ univ
-  edges : BoundaryConditions tx φ T.angles T.h T.u T.v ρ t B T.x (DiskBundle.tube p) (DiskBundle.framedSpinBundle p φ) (configuration T.y)
+  edges : BoundaryConditions tx φ T.angles T.h T.u T.v ρ t B T.x (DiskBundle.tube p)
+    (DiskBundle.framedSpinBundle p φ) (configuration T.y)
   sampled : Sampled δ T.u
 
 def ImprovedTubeBound (ε : ℝ) (T : SeamData X) : Prop :=
@@ -273,7 +286,8 @@ private theorem better_limit (rigid : RigidityRadius K p tx φ ρ)
   -- Compactness on both fixed domains.
   obtain ⟨compact, compactC⟩ :
       Patch.DirichletCompactOn U q B.bundle (fun i => (T i).x) ∧
-      Patch.DirichletCompactOn U (DiskBundle.equation p) overlap (fun i => configuration (T i).y) := by
+      Patch.DirichletCompactOn U (DiskBundle.equation p) overlap (fun i =>
+        configuration (T i).y) := by
 
     apply Patch.compact_pair (L := L) (ρ := ρ) (tx := tx) (φ := φ)
       (θ := fun i => (T i).angles)
@@ -283,7 +297,8 @@ private theorem better_limit (rigid : RigidityRadius K p tx φ ρ)
     filter_upwards [hv,dlim.eventually (gt_mem_nhds Patch.curvatureThreshold_pos)] with i v d
     have de : δ i ≤ Patch.curvatureThreshold := le_of_lt d
     exact ⟨curvatureControlled_of_smallEnergy de v.smooth v.solves v.smallEnergy,
-      curvatureControlled_of_smallEnergy de v.smoothC v.solvesC v.capEnergyBound, v.mem, _, _, _, v.edges⟩
+      curvatureControlled_of_smallEnergy de v.smoothC v.solvesC v.capEnergyBound, v.mem, _, _,
+        _, v.edges⟩
 
   -- Consequences at limiting traces.
   obtain ⟨u, hu⟩ := facts_side (r := fun i => (T i).u) (ρ := ρ) (L := L)
@@ -353,4 +368,4 @@ end Yamabe.Localization.Seam.Frontier
 
 end
 
-end OAI
+end ExoticFourSphere

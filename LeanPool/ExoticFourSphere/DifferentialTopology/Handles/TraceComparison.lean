@@ -7,12 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.SphericalCollars
 
-namespace OAI
+/-!
+# Handles: Trace Comparison
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -34,7 +37,8 @@ def lowerCapEmbedding (v : capMaps p) (z : I × handleBlock (euclidean p) (eucli
 def MatchesModel (f : uniformAttachingRegions I (q+1) p → M)
     (g : uniformAttachingRegions I (p+1) q → M)
     (u : capMaps p) (v : capMaps q) :=
-  ∀ (i j : I) (x : unitEuclideanSphere (p+1)) (y : unitEuclideanSphere (q+1)) (z : unitEuclideanDisk p) (w : unitEuclideanDisk q),
+  ∀ (i j : I) (x : unitEuclideanSphere (p+1)) (y : unitEuclideanSphere (q+1)) (z
+    : unitEuclideanDisk p) (w : unitEuclideanDisk q),
     f ⟨i, y, z⟩ = g ⟨j, x, w⟩ ↔ i = j ∧ x = u z ∧ y = v w
 
 variable {f : uniformAttachingRegions I (q+1) p → M} {g : uniformAttachingRegions I (p+1) q → M}
@@ -69,8 +73,10 @@ lemma MatchesModel.trace (h : MatchesModel f g u v)
     (fit : CompatibleCollar 0 u eu) (feet : CompatibleCollar 1 v ev)
     (a : IsSurgeryTrace f fx (attachingFaces _ _) (beltFaces _ _) i r)
     (b : IsSurgeryTrace g gy (attachingFaces _ _) (beltFaces _ _) j s) :
-    (∃ d, IdentifiesRelations i j d ∧ (r.reverse •• s).withCylinder = (homeomorphTrace d).withCylinder) ∧
-    ∀ [Unique I], ∀ d, IdentifiesRelations i j d → (r.reverse •• s).withCylinder = (homeomorphTrace d).withCylinder := by
+    (∃ d, IdentifiesRelations i j d ∧ (r.reverse •• s).withCylinder
+      = (homeomorphTrace d).withCylinder) ∧
+    ∀ [Unique I], ∀ d, IdentifiesRelations i j d → (r.reverse •• s).withCylinder
+      = (homeomorphTrace d).withCylinder := by
   obtain ⟨A, m, x, t, ax, bx, jx, rfl⟩ := a
   obtain ⟨B, o, y, w, ay, by', jy, rfl⟩ := b
   obtain ⟨W, s, r, k⟩ := exists_compactPushout ax.leftInjection ay.leftInjection
@@ -111,4 +117,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

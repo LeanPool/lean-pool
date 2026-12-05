@@ -7,13 +7,11 @@ module
 
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 
-namespace OAI
-
 /-!
 A split short exact sequence of Banach spaces.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -34,4 +32,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

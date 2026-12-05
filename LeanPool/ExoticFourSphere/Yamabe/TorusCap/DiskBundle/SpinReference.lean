@@ -9,9 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusCharts
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.ConfigurationFiber
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusLieCoord
 
-namespace OAI
+/-!
+# Disk Bundle: Spin Reference
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 @[expose] public section
 noncomputable section
@@ -20,7 +23,8 @@ open Yamabe.Manifolds Yamabe.Monopole
 open scoped Yamabe.NormedInstances
 
 /-- Reference connection in global disk bundle frame. -/
-def referenceConnection (t : TorusAngles) : DiskBundle → TangentFiber DiskBundle →L[ℝ] GaugeAlgebra :=
+def referenceConnection (t : TorusAngles) : DiskBundle → TangentFiber DiskBundle →L[ℝ]
+  GaugeAlgebra :=
   let da : (ℂ × ℝ × ℝ) →L[ℝ] ℝ :=
     ContinuousLinearMap.fst ℝ ℝ ℝ ∘L ContinuousLinearMap.snd ℝ _ _
   fun _ => da.smulRight ((-(2 * Real.pi)) • TorusAngles.lie t)
@@ -42,4 +46,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -36,15 +36,14 @@ import LeanPool.ExoticFourSphere.Yamabe.Continuation.FixedStratum
 import LeanPool.ExoticFourSphere.Yamabe.Continuation.FixedEquations
 import LeanPool.ExoticFourSphere.Yamabe.Continuation.Stabilizers
 
-namespace OAI
-
 /-!
 # Application of the layer comparison argument
 -/
 
+namespace ExoticFourSphere
+
 noncomputable section
 
-set_option autoImplicit false
 
 namespace Yamabe.Continuation.DegreeComparison
 open Manifolds Monopole RoundSphere Clutching Fredholm Set Gauge ResolventProbe PerturbedEquations
@@ -88,7 +87,8 @@ theorem negative (t : ℝ) (i : Fin 3) : charge (q t).solderForm.orient (B).adjo
 
 omit [ConnectedSpace X] in
 theorem fredholmEquation (t : ℝ) :
-    Degree.FredholmEquation (configurationAction B (m+1)) (outputRepresentation B m) (monopoleMap B (q t) m) k.expectedDimension := by
+    Degree.FredholmEquation (configurationAction B (m+1)) (outputRepresentation B m)
+      (monopoleMap B (q t) m) k.expectedDimension := by
   have hi : monopoleIndex (q t) B = k.expectedDimension := by
     apply Int.cast_injective (α := ℝ)
     rw [Index.sphere_index r.spherical (r.canonical_good _) (H.goodEq k t)]
@@ -120,16 +120,19 @@ theorem regular_equation : (L r q k).RegularEquation where
 /-- Configuration space in this layer has no rational cohomology
 in the parametrized virtual dimension: it is odd! -/
 theorem acyclic :
-    (Cohomology.AlexanderSpanier.cochainComplex (L r q k).Configuration).Vanishes (L r q k).index := by
+    (Cohomology.AlexanderSpanier.cochainComplex (L r q k).Configuration).Vanishes (L r q
+      k).index := by
   have h := H.regular_equation k
   exact RationalCohomology.even_config r.spherical B (m+1) (configurationAction B (m+1))
-    (h.fredholmEquation 0).aGood h.openU h.stable h.free (k.expectedDimension + 1) k.dim_even.add_one
+    (h.fredholmEquation 0).aGood h.openU h.stable h.free (k.expectedDimension
+      + 1) k.dim_even.add_one
 
 omit [ConnectedSpace X] in
 /-- The fixed locus for the gauge circle has low virtual dimension. -/
 theorem fixed_index_bound :
     (fixedPair (cfgSign B (m+1)) (eqSign B m)
-      (Degree.linearization (configurationAction B (m+1)) (monopoleMap B (q 0) m) 0)).index ≤ -3 := by
+      (Degree.linearization (configurationAction B (m+1)) (monopoleMap B (q 0) m) 0)).index ≤ -3
+        := by
   apply (Int.cast_le (R := ℝ)).mp
   rw [Index.sphere_fixed_index r.spherical (H.goodEq k 0)]
   have a := H.negative k 0 0
@@ -147,7 +150,8 @@ theorem circle_act (x : Fixed (cfgSign B (m+1))) (z : Circle) :
 omit [ConnectedSpace X] [MeasurableSpace X] [BorelSpace X] in
 theorem proj_probe (σ : Source P) (t : ℝ)
     (x : Fixed (cfgSign B (m+1))) :
-    (proj (eqSign B m) (σ.configurationOperator (q t) B m x)).val = σ.configurationOperator (q t) B m x := by
+    (proj (eqSign B m) (σ.configurationOperator (q t) B m x)).val
+      = σ.configurationOperator (q t) B m x := by
   apply coe_proj_of_fix (eqSign_involutive B m)
   have h := σ.configurationOperator_equivariant (r.canonical_rot k.val) (H.goodP t)
     (gaugeCircle B (m+2) (-1)) x
@@ -211,14 +215,18 @@ theorem to_raw {B B' : Bundle X SpinGaugeGroup} [Fact (B.Regular ⊤)] [Fact (B'
     {q : Equation X} (rot : B.rotationBundle = B'.rotationBundle)
     (hq : q.RegularBackground B.rotationBundle) (u) (hu : B.Gauge B' ⊤ u)
     (hi : IsolatedLocus q B univ (fun _ => True)) (hint : HasIntegralCount q B univ)
-    (hr : Degree.FredholmEquation (configurationAction B' (m+1)) (outputRepresentation B' m) (monopoleMap B' q m) 0) :
-    Degree.IsolatedLocus (configurationAction B' (m+1)) (monopoleMap B' q m) {x | monopoleMap B' q m x = 0} ∧
+    (hr : Degree.FredholmEquation (configurationAction B' (m+1)) (outputRepresentation B' m)
+      (monopoleMap B' q m) 0) :
+    Degree.IsolatedLocus (configurationAction B' (m+1)) (monopoleMap B' q m) {x | monopoleMap B'
+      q m x = 0} ∧
     count q B univ (fun _ => True) =
-      Degree.absoluteDegree (configurationAction B' (m+1)) (outputRepresentation B' m) (monopoleMap B' q m) {x | monopoleMap B' q m x = 0} := by
+      Degree.absoluteDegree (configurationAction B' (m+1)) (outputRepresentation B' m)
+        (monopoleMap B' q m) {x | monopoleMap B' q m x = 0} := by
   obtain ⟨e⟩ := monopoleMap_iso rot hq u hu
   obtain ⟨hg,ho⟩ := (integrality_iff_monopoleMap hq).mp hint
   have hs := monopole_isolatedLocus hq hi
-  have he (x) : x ∈ sobolevLocus q B univ (fun _ => True) ↔ e.domainEquiv x ∈ {y | monopoleMap B' q m y = 0} := by
+  have he (x) : x ∈ sobolevLocus q B univ (fun _ => True) ↔ e.domainEquiv x ∈ {y | monopoleMap
+    B' q m y = 0} := by
     rw [sobolevLocus_true hq, mem_ofPred, mem_ofPred, ← e.map_f]
     exact (map_eq_zero_iff _ e.targetEquiv.injective).symm
   rw [count_eq_monopoleMap hq hint hi]
@@ -254,7 +262,8 @@ public theorem count_zero
 
   -- At this charge all start solutions are in the principal stratum.
   have hU (x : l.X) (hx : l.f 0 x = 0) : x ∈ l.U :=
-    ComparisonData.mem_of_free NegativeCharge.top (roots_tri c NegativeCharge.top x hx) (hK.free x hx)
+    ComparisonData.mem_of_free NegativeCharge.top (roots_tri c NegativeCharge.top x hx) (hK.free
+      x hx)
   have hKe : K = l.roots 0 :=
     Set.ext fun x => ⟨fun hx => ⟨hU x hx,hx⟩,fun hx => hx.2⟩
   rw [he,hKe]
@@ -282,9 +291,9 @@ public theorem count_zero
 end Yamabe.Continuation.DegreeComparison
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Path comparison theorem
@@ -292,7 +301,6 @@ namespace OAI
 Specialized to the setting under contradiction where the filling has a sphere pack.
 -/
 
-set_option autoImplicit false
 
 namespace Yamabe.Continuation
 open Manifolds Monopole RoundSphere Clutching Fredholm Set
@@ -325,4 +333,4 @@ public theorem count_zero
 
 end Yamabe.Continuation
 
-end OAI
+end ExoticFourSphere

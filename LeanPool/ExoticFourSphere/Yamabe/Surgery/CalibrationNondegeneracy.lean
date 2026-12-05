@@ -10,13 +10,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CalibrationAlmostKahlerPo
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframeWedgeGeometry
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerTorsion
 
-namespace OAI
-
 /-!
 # Twisted almost Kähler data: pullback and the frame prescription
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public noncomputable section
 namespace Yamabe.Surgery
 open Manifolds
@@ -31,13 +30,16 @@ lemma SignedCalibration.almostKahler_pull (L : E →L[ℝ] F) (w : SignedCalibra
     (w.pull L).almostKahler = w.almostKahler.pull L := by
   refine TwistedAlmostKahler.ext rfl ?_
   rw [tripod_almostKahler, ← pull_flip]
-  simp only [TwistedAlmostKahler.pull, tripod_almostKahler, Set.image_union, trio, pull, Set.image_image,
+  simp only [TwistedAlmostKahler.pull, tripod_almostKahler, Set.image_union, trio, pull,
+    Set.image_image,
     Alternating.pull_sub, Alternating.pull_scalarWedge]
 
 lemma CalibrationClass.almostKahler_pull (L : E →L[ℝ] F) (w : CalibrationClass F) :
     (w.pull L).almostKahler = w.almostKahler.pull L := by
   induction w using CalibrationClass.inductionOn with
-  | bolt w => rw [← SignedCalibration.forgetSign_pull, SignedCalibration.almostKahler_forgetSign, SignedCalibration.almostKahler_pull, SignedCalibration.almostKahler_forgetSign]
+  | bolt w => rw [← SignedCalibration.forgetSign_pull,
+    SignedCalibration.almostKahler_forgetSign, SignedCalibration.almostKahler_pull,
+    SignedCalibration.almostKahler_forgetSign]
 
 namespace SignedCalibration
 variable (e f : Alternating E ℂ 1) (q : ℝ) (l : Alternating E ℝ 1) (n : Alternating E ℂ 3)
@@ -54,18 +56,21 @@ lemma mem_trio_ofFrame {t} :
     simp [swedge_smul_complex, smul_sub]
 
 lemma almostKahler_ofFrame :
-    (ofFrame e f q l n).almostKahler = TwistedAlmostKahler.ofFrame (mkQuad e f) q (n - l ⋏ᵣ (e ⋏ᵢ f)) n := by
+    (ofFrame e f q l n).almostKahler = TwistedAlmostKahler.ofFrame (mkQuad e f) q (n - l ⋏ᵣ (e
+      ⋏ᵢ f)) n := by
   refine TwistedAlmostKahler.ext rfl ?_
   rw [tripod_almostKahler, flip_ofFrame]
   ext t : 1
   have bar {k : ℕ} (u : Alternating E ℂ k) : TwistedAlmostKahler.bar u = conjPart u := rfl
-  simp only [bar, Set.mem_union, mem_trio_ofFrame, TwistedAlmostKahler.ofFrame, TwistedAlmostKahler.orbit,
+  simp only [bar, Set.mem_union, mem_trio_ofFrame, TwistedAlmostKahler.ofFrame,
+    TwistedAlmostKahler.orbit,
     omega_mkQuad, beta_mkQuad, Set.mem_ofPred_eq, complexArea_conjPart,
     neg_add, conjPart_sub, conjPart_swedge, conjPart_complexWedge,
     and_or_left, exists_or]
 
 lemma represents_ofFrame (h : (mkQuad e f).IsInvertible) :
-    TwistedAlmostKahler.Represents (ofFrame e f q l n).metric (ofFrame e f q l n).almostKahler (mkQuad e f)
+    TwistedAlmostKahler.Represents (ofFrame e f q l n).metric (ofFrame e f q l n).almostKahler
+      (mkQuad e f)
       (n - l ⋏ᵣ (e ⋏ᵢ f)) n where
   inv := h
   metric := by simp
@@ -75,9 +80,9 @@ end SignedCalibration
 end Yamabe.Surgery
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Nondegeneracy
@@ -86,7 +91,6 @@ For represented recipes in four dimensions, the metric is positive
 definite iff the area square is nonzero iff the coframe has full rank.
 -/
 
-set_option autoImplicit false
 public noncomputable section
 namespace Yamabe.Surgery
 open Manifolds
@@ -178,4 +182,4 @@ end Yamabe.Surgery
 
 end
 
-end OAI
+end ExoticFourSphere

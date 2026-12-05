@@ -7,11 +7,9 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Degree.GaugeDegree
 
-namespace OAI
-
 /-! ## Equivariant perturbations spanning the cokernel -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -45,4 +43,4 @@ end Yamabe.Degree
 
 end
 
-end OAI
+end ExoticFourSphere

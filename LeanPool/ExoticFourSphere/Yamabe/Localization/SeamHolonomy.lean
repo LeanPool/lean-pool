@@ -14,12 +14,15 @@ import LeanPool.ExoticFourSphere.Yamabe.Localization.BoundaryCompactness
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.Tube
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.Space
 
-namespace OAI
+/-!
+# Localization: Seam Holonomy
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace Yamabe.Localization.Seam.SeamRestriction
 
@@ -33,7 +36,8 @@ abbrev capB : Bundle DiskBundle SpinGaugeGroup := 1
 structure CapAndCollarData (L : ℝ) (p : Slope) (t : TorusAngles) (δ : ℝ)
     (w : Configuration Cyl) (y : Configuration DiskBundle) : Prop where
   collar : CollarSolution L δ w
-  overlap : EqOn (cutConfig (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) y) w (DiskBundle.tube p).domain
+  overlap : EqOn (cutConfig (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) y) w
+    (DiskBundle.tube p).domain
   smooth : capB.SmoothConfig ⊤ y
   solves : (DiskBundle.equation p).operator capB y = 0
   bound : SmallEnergyOn (DiskBundle.equation p) capB y L δ univ
@@ -52,7 +56,8 @@ structure MatchingCollars (p : Slope) (t : TorusAngles) (l : Ultrafilter ℕ)
   gauges : ∀ᶠ i in l, capB.Gauge capB ⊤ (u i)
   conv : capB.ConfigConverges l ⊤ (fun i => capB.act capB (u i) (y i)) d
   seam :
-    let unc := uncutH (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) (DiskBundle.framedSpinBundle p t)
+    let unc := uncutH (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t)
+      (DiskBundle.framedSpinBundle p t)
     ∃ b, GaugeOnCollar cuffCore ⊤ b ∧
       ∀ᶠ i in l, ∀ x ∈ (DiskBundle.tube p).seam, u i x = (unc b x)⁻¹ * unc (a i) x
 
@@ -83,7 +88,8 @@ theorem patch_pair (ht : t ∈ p.labels)
     (.of_forall fun i => (h i).overlap)
   -- Patch the cap with prescribed boundary gauge.
   have htame : ∀ᶠ i in l, Patch.CurvatureControlled (DiskBundle.equation p) capB (y i) L :=
-    (hδ.eventually (gt_mem_nhds Patch.curvatureThreshold_pos)).mono fun i hi => (h i).curvatureControlled hi.le
+    (hδ.eventually (gt_mem_nhds Patch.curvatureThreshold_pos)).mono fun i hi =>
+      (h i).curvatureControlled hi.le
   have hex := Patch.Uhlenbeck hd.bundle.regular_bundle hd.validEquation htame hV
     (fun x hx => hVs ((seam_iff p x).mpr hx)) hVg hVc isCompact_univ
   obtain ⟨j, hj, W, -, hW, u, d, harr, he⟩ := (ha.and hex).exists
@@ -99,4 +105,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

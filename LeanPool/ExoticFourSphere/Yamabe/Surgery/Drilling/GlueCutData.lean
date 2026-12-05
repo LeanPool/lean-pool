@@ -13,13 +13,11 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Abel
 
-namespace OAI
-
 /-!
 Cut-and-paste identifications, at the level of sets, charts and smooth maps.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -27,6 +25,7 @@ namespace Yamabe.Surgery.Drilling.CornerGluing
 
 open Manifolds TorusCap Set
 
+/-- Untwist defined by `(w.1, w.2.1 - DiskBundle.arg w.1, w.2.2)`. -/
 def untwist (w : AmbientCapPoint) : AmbientCapPoint := (w.1, w.2.1 - DiskBundle.arg w.1, w.2.2)
 
 theorem untwist_left (w : AmbientCapPoint) : untwist (cornerTwist w) = w := by
@@ -53,6 +52,7 @@ theorem twist_cyl (v : ℝ × Tor3) (hv : 0 < v.1) :
 
 /-! ## Rescaling -/
 
+/-- Scale defined by `((k : ℂ) * w.1, w.2)`. -/
 def scale (k : ℝ) (w : AmbientCapPoint) : AmbientCapPoint := ((k : ℂ) * w.1, w.2)
 
 theorem scale_axis (k : ℝ) (w : AmbientCapPoint) (hw : w.1 = 0) : scale k w = w := by
@@ -102,6 +102,7 @@ theorem range_cap (c : AmbientCapPoint → X) :
   · rintro ⟨w, hw, rfl⟩
     exact ⟨(⟨w.1, hw⟩, w.2), rfl⟩
 
+/-- Cut dom defined by `Ioo (-(1/4)) (1/4) ×ˢ univ`. -/
 def cutDom : Set (ℝ × Tor3) := Ioo (-(1/4)) (1/4) ×ˢ univ
 
 theorem cut_pos {v} (hv : v ∈ cutDom) : 0 < (DiskBundle.reverseRadius v).1 :=
@@ -122,7 +123,8 @@ theorem cut_small (p : Slope) {v} (hv : v ∈ cutDom) :
 theorem cut_injective (p : Slope) : InjOn (cutCoords p) cutDom := by
   apply LeftInvOn.injOn (f₁':=DiskBundle.reverseRadius ∘ DiskBundle.uncyl p)
   intro v hv
-  simp only [cutCoords, Function.comp_apply, DiskBundle.uncyl_markedPolar p (cut_pos hv), DiskBundle.reverseRadius_reverseRadius]
+  simp only [cutCoords, Function.comp_apply, DiskBundle.uncyl_markedPolar p (cut_pos hv),
+    DiskBundle.reverseRadius_reverseRadius]
 
 variable [TopologicalSpace X] [Space X] {c : AmbientCapPoint → X}
 
@@ -146,7 +148,8 @@ def cutTube (ht : CornerChart 10 c) (p : Slope) : Tube X Tor3 where
   left_inv := (cutEmb_injective ht p).leftInvOn_invFunOn
 
 theorem cutTube_agrees (ht : CornerChart 10 c) (p : Slope) :
-    EqOn (cap c ∘ (DiskBundle.tube p).embedding) (cutTube ht p).embedding (DiskBundle.tube p).domain :=
+    EqOn (cap c ∘ (DiskBundle.tube p).embedding) (cutTube ht p).embedding (DiskBundle.tube
+      p).domain :=
   fun _ hv => congrArg c (DiskBundle.val_tube hv)
 
 theorem cutTube_no (ht : CornerChart 10 c) (p : Slope) {v} (hv : v ∈ cutDom) (hne : v.1 < 0) :
@@ -215,7 +218,8 @@ open Filter Topology
 theorem localDiffeomorphismAt_rev (v : ℝ × Tor3) :
     LocalDiffeomorphismAt ⊤ DiskBundle.reverseRadius v := by
   have h : Smooth ⊤ DiskBundle.reverseRadius := (smooth_const.sub smooth_fst).prodMk smooth_snd
-  exact ⟨DiskBundle.reverseRadius, h.smoothAt, h.smoothAt, .of_forall DiskBundle.reverseRadius_reverseRadius, .of_forall DiskBundle.reverseRadius_reverseRadius⟩
+  exact ⟨DiskBundle.reverseRadius, h.smoothAt, h.smoothAt, .of_forall
+    DiskBundle.reverseRadius_reverseRadius, .of_forall DiskBundle.reverseRadius_reverseRadius⟩
 
 theorem localDiffeomorphismAt_scale {k : ℝ} (hk : 0 < k) (w : AmbientCapPoint) :
     LocalDiffeomorphismAt ⊤ (scale k) w := by
@@ -236,15 +240,19 @@ theorem scale_done {r k : ℝ} {raw : AmbientCapPoint → X}
   new_localDiffeomorphismAt w hw := by
     change LocalDiffeomorphismAt ⊤ (f ∘ capped k raw ∘ cornerTwist) w
     rw [scale_chart hk]
-    exact (hd.new_localDiffeomorphismAt _ (scale_small hk hs w hw)).comp (localDiffeomorphismAt_scale hk w)
+    exact (hd.new_localDiffeomorphismAt _ (scale_small hk hs w hw)).comp
+      (localDiffeomorphismAt_scale hk w)
 
-def CylLocal : Prop := ∀ (p : Slope) (v : ℝ × Tor3), 0 < v.1 → LocalDiffeomorphismAt ⊤ (DiskBundle.markedPolar p) v
+/-- The condition `∀ (p : Slope) (v : ℝ × Tor3), 0 < v.1 → LocalDiffeomorphismAt ⊤`. -/
+def CylLocal : Prop := ∀ (p : Slope) (v : ℝ × Tor3), 0 < v.1 → LocalDiffeomorphismAt ⊤
+  (DiskBundle.markedPolar p) v
 
 theorem localDiffeomorphismAt_twist (hc : CylLocal) (w : AmbientCapPoint) (hw : w.1 ≠ 0) :
     LocalDiffeomorphismAt ⊤ cornerTwist w := by
   let v := DiskBundle.uncyl .new w
   have hv : 0 < v.1 := norm_pos_iff.mpr hw
-  suffices LocalDiffeomorphismAt ⊤ cornerTwist (DiskBundle.markedPolar .new (DiskBundle.uncyl .new w)) by
+  suffices LocalDiffeomorphismAt ⊤ cornerTwist (DiskBundle.markedPolar .new (DiskBundle.uncyl
+    .new w)) by
     rwa [DiskBundle.markedPolar_uncyl] at this
   apply (hc .new v hv).comp_right_iff.mp
   apply (hc .old v hv).congr
@@ -341,4 +349,4 @@ end Yamabe.Surgery.Drilling.CornerGluing
 
 end
 
-end OAI
+end ExoticFourSphere

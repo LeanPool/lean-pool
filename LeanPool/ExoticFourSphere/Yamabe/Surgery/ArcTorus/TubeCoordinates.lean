@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ArcTorus.TubeParametrization
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.CollarTopology
 
-namespace OAI
-
 /-! Small belts, branch overlaps, ear endpoint arithmetic. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -43,7 +43,8 @@ theorem tubeDomain_pair {P : Coord → Coord → Prop}
   apply eventually_nhdsWithin_of_eventually_nhds
   filter_upwards [he, gt_mem_nhds zero_lt_one] with r hr hr1 x hx y hy
   exact hr (x, y)
-    ⟨tubeDomain_subset_closedTubeDomain _ (tubeDomain_mono hr1.le hx), tubeDomain_subset_closedTubeDomain _ (tubeDomain_mono hr1.le hy)⟩
+    ⟨tubeDomain_subset_closedTubeDomain _ (tubeDomain_mono hr1.le hx),
+      tubeDomain_subset_closedTubeDomain _ (tubeDomain_mono hr1.le hy)⟩
     (tubeDomain_subset_closedTubeDomain _ hx) (tubeDomain_subset_closedTubeDomain _ hy)
 
 theorem tubeDomain_single {P : Coord → Prop}
@@ -79,7 +80,8 @@ theorem toTubeCoordinates_mirror (i : Bool) (x : ℝ × ℝ) (c : ℝ × UnitAdd
     rw [show 1/2 - (2 * (1/4) - x.2) = x.2 by ring]
 
 theorem toTubeCoordinates_tip (i : Bool) (p : ℝ) (c : ℝ × UnitAddCircle) :
-    toTubeCoordinates false ((p, edgeEndpoint i), c) = toTubeCoordinates true ((-p, edgeEndpoint i), c) := by
+    toTubeCoordinates false ((p, edgeEndpoint i), c) = toTubeCoordinates true ((-p,
+      edgeEndpoint i), c) := by
   rw [toTubeCoordinates_mirror i, show mirror i (p, edgeEndpoint i) = (-p, edgeEndpoint i) by
     simp only [mirror]
     rw [two_mul, add_sub_cancel_right]]
@@ -255,4 +257,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

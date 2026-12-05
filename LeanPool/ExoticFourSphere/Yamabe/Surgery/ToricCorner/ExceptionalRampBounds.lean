@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.ExceptionalSt
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.Pitch
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.Bounds
 
-namespace OAI
-
 /-!
 # Diagonal ramp geometry
 
@@ -19,6 +17,8 @@ In model coordinates z=x/s and speed d=d log s/d log y. We compute the
 torsion and log-weight-gradient costs here. All derivatives are in the
 frame scaled by s,y.
 -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 
@@ -185,9 +185,9 @@ theorem ramp_P {w : ℝ → ℝ} (hw : ValidPitch w) {p : Vec} (hy : 0 < p 1) :
 end Yamabe.Surgery.ToricCorner.ExceptionalProfile
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Ramp estimates
@@ -357,4 +357,4 @@ end Yamabe.Surgery.ToricCorner.ExceptionalProfile
 
 end
 
-end OAI
+end ExoticFourSphere

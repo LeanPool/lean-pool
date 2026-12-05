@@ -13,9 +13,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Isometry
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.TopDegree
 
-namespace OAI
-
 /-! Naturality under pullback and behavior under rotations. -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -97,7 +97,8 @@ lemma frame_rotate (x : X) (i : Fin d) :
 
 lemma unsolder_rotate (ω : Form X V p) (x : X) :
     (θ.rotate k).unsolder ω x =
-      Alternating.pull (OrthogonalAction.rot G (Rn d) (k x)⁻¹).toContinuousLinearMap (θ.unsolder ω x) := by
+      Alternating.pull (OrthogonalAction.rot G (Rn d) (k x)⁻¹).toContinuousLinearMap (θ.unsolder
+        ω x) := by
   rw [unsolder, rotate, ContinuousLinearMap.inverse_equiv_comp, map_inv]
   rfl
 
@@ -125,4 +126,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

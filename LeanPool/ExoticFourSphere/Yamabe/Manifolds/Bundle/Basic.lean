@@ -8,19 +8,22 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.LocalFrames
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.SmoothGroups
 
-namespace OAI
-
 /-!
 # Basic principal bundle calculus
 
-API convention: `mul` stays with the kind of the left factor (SmoothFrameWithin * SmoothWithin, SmoothBundleMapWithin * SmoothBundleMapWithin).
-Use `act` for SmoothBundleMapWithin * SmoothFrameWithin. Use `.inv_mul`, `.mul_inv` to compare frames (output SmoothWithin and SmoothBundleMapWithin
-respectively). For SmoothBundleMapWithin one can also use `.inv`. `coord` explicitly gives SmoothWithin in other
+API convention: `mul` stays with the kind of the left factor (SmoothFrameWithin * SmoothWithin,
+SmoothBundleMapWithin * SmoothBundleMapWithin).
+Use `act` for SmoothBundleMapWithin * SmoothFrameWithin. Use `.inv_mul`, `.mul_inv` to compare
+frames (output SmoothWithin and SmoothBundleMapWithin
+respectively). For SmoothBundleMapWithin one can also use `.inv`. `coord` explicitly gives
+SmoothWithin in other
 frames. The group operations don't need good bundles at all.
 `eventually` of SmoothFrameWithin, SmoothBundleMapWithin needs good bundles.
 
 Statements written in pointwise form (`fun x => f x * g x`) or `∘` for pullback.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -153,10 +156,12 @@ theorem SmoothBundleMapWithin.mono (h : P.SmoothBundleMapWithin Q n f s x) (ht :
 theorem RegularWithin.mono (h : P.RegularWithin n s x) (ht : t ⊆ s) : P.RegularWithin n t x :=
   h.mono_of_mem_nhdsWithin (mem_of_superset self_mem_nhdsWithin ht)
 
-@[simp] theorem smoothFrameWithin_insert : P.SmoothFrameWithin n f (insert x s) x ↔ P.SmoothFrameWithin n f s x :=
+@[simp] theorem smoothFrameWithin_insert : P.SmoothFrameWithin n f (insert x s) x ↔
+  P.SmoothFrameWithin n f s x :=
   ⟨fun h => h.mono (subset_insert _ _), SmoothFrameWithin.insert_self⟩
 
-@[simp] theorem smoothBundleMapWithin_insert : P.SmoothBundleMapWithin Q n f (insert x s) x ↔ P.SmoothBundleMapWithin Q n f s x :=
+@[simp] theorem smoothBundleMapWithin_insert : P.SmoothBundleMapWithin Q n f (insert x s) x ↔
+  P.SmoothBundleMapWithin Q n f s x :=
   ⟨fun h => h.mono (subset_insert _ _), SmoothBundleMapWithin.insert_self⟩
 
 @[simp] theorem regularWithin_insert : P.RegularWithin n (insert x s) x ↔ P.RegularWithin n s x :=
@@ -183,9 +188,11 @@ theorem SmoothBundleMapWithin.smoothBundleMapAt (h : P.SmoothBundleMapWithin Q n
 theorem RegularWithin.regularAt (h : P.RegularWithin n s x) (hs : s ∈ 𝓝 x) : P.RegularAt n x :=
   h.mono_of_mem_nhdsWithin (by rwa [nhdsWithin_univ])
 
-@[simp] theorem smoothFrameWithin_univ : P.SmoothFrameWithin n f univ x ↔ P.SmoothFrameAt n f x := .rfl
+@[simp] theorem smoothFrameWithin_univ : P.SmoothFrameWithin n f univ x ↔ P.SmoothFrameAt n f x
+  := .rfl
 
-@[simp] theorem smoothBundleMapWithin_univ : P.SmoothBundleMapWithin Q n f univ x ↔ P.SmoothBundleMapAt Q n f x := .rfl
+@[simp] theorem smoothBundleMapWithin_univ : P.SmoothBundleMapWithin Q n f univ x ↔
+  P.SmoothBundleMapAt Q n f x := .rfl
 
 @[simp] theorem regularWithin_univ : P.RegularWithin n univ x ↔ P.RegularAt n x := .rfl
 
@@ -233,9 +240,11 @@ theorem SmoothBundleMap.smoothBundleMapWithin (h : P.SmoothBundleMap Q n f) :
 
 theorem Regular.regularWithin (h : P.Regular n) : P.RegularWithin n s x := (h x).regularWithin
 
-theorem SmoothFrame.smoothFrameOn (h : P.SmoothFrame n f) : P.SmoothFrameOn n f s := fun _ _ => h.smoothFrameWithin
+theorem SmoothFrame.smoothFrameOn (h : P.SmoothFrame n f) : P.SmoothFrameOn n f s := fun _ _ =>
+  h.smoothFrameWithin
 
-theorem SmoothBundleMap.smoothBundleMapOn (h : P.SmoothBundleMap Q n f) : P.SmoothBundleMapOn Q n f s := fun _ _ => h.smoothBundleMapWithin
+theorem SmoothBundleMap.smoothBundleMapOn (h : P.SmoothBundleMap Q n f)
+  : P.SmoothBundleMapOn Q n f s := fun _ _ => h.smoothBundleMapWithin
 
 theorem Regular.regularOn (h : P.Regular n) : P.RegularOn n s := fun _ _ => h.regularWithin
 
@@ -283,7 +292,8 @@ theorem SmoothBundleMapOn.of_le (h : P.SmoothBundleMapOn Q n f s) (hm : m ≤ n)
     P.SmoothBundleMapOn Q m f s :=
   fun x hx => SmoothBundleMapWithin.of_le (h x hx) hm
 
-theorem SmoothBundleMap.of_le (h : P.SmoothBundleMap Q n f) (hm : m ≤ n) : P.SmoothBundleMap Q m f :=
+theorem SmoothBundleMap.of_le (h : P.SmoothBundleMap Q n f) (hm : m ≤ n)
+  : P.SmoothBundleMap Q m f :=
   fun x => SmoothBundleMapWithin.of_le (h x) hm
 
 theorem RegularAt.of_le (h : P.RegularAt n x) (hm : m ≤ n) : P.RegularAt m x :=
@@ -377,7 +387,8 @@ theorem smoothFrameAt_frame : P.SmoothFrameAt n (P.frame x) x := smoothFrameWith
 
 /-! ## Basic algebra -/
 
-@[simp] theorem smoothFrameWithin_one : (1 : Bundle X G).SmoothFrameWithin n f s x ↔ SmoothWithin n f s x := by
+@[simp] theorem smoothFrameWithin_one : (1 : Bundle X G).SmoothFrameWithin n f s x ↔
+  SmoothWithin n f s x := by
   simp [SmoothFrameWithin]
 
 @[simp] theorem smoothFrameAt_one : (1 : Bundle X G).SmoothFrameAt n f x ↔ SmoothAt n f x := by
@@ -389,13 +400,16 @@ theorem smoothFrameAt_frame : P.SmoothFrameAt n (P.frame x) x := smoothFrameWith
 @[simp] theorem smoothFrame_one : (1 : Bundle X G).SmoothFrame n f ↔ Smooth n f := by
   exact forall_congr' (fun _ => smoothFrameAt_one)
 
-@[simp] theorem smoothBundleMapWithin_one_left : SmoothBundleMapWithin 1 P n f s x ↔ P.SmoothFrameWithin n f s x := by
+@[simp] theorem smoothBundleMapWithin_one_left : SmoothBundleMapWithin 1 P n f s x ↔
+  P.SmoothFrameWithin n f s x := by
   simp [SmoothBundleMapWithin, SmoothFrameWithin]
 
-@[simp] theorem smoothBundleMapAt_one_left : SmoothBundleMapAt 1 P n f x ↔ P.SmoothFrameAt n f x := by
+@[simp] theorem smoothBundleMapAt_one_left : SmoothBundleMapAt 1 P n f x ↔ P.SmoothFrameAt n f x
+  := by
   exact smoothBundleMapWithin_one_left
 
-@[simp] theorem smoothBundleMapOn_one_left : SmoothBundleMapOn 1 P n f s ↔ P.SmoothFrameOn n f s := by
+@[simp] theorem smoothBundleMapOn_one_left : SmoothBundleMapOn 1 P n f s ↔ P.SmoothFrameOn n f s
+  := by
   exact forall₂_congr (fun _ _ => smoothBundleMapWithin_one_left)
 
 @[simp] theorem smoothBundleMap_one_left : SmoothBundleMap 1 P n f ↔ P.SmoothFrame n f := by
@@ -501,7 +515,8 @@ theorem RegularWithin.pull (h : P.RegularWithin n s (a y)) (ha : SmoothWithin n 
     (P.pull a).RegularWithin n u y :=
   h.pull' ha (eventually_nhdsWithin_of_forall fun _ h => hs h)
 
-theorem SmoothFrameAt.pull_smoothWithin (h : P.SmoothFrameAt n f (a y)) (ha : SmoothWithin n a u y) :
+theorem SmoothFrameAt.pull_smoothWithin (h : P.SmoothFrameAt n f (a y)) (ha
+  : SmoothWithin n a u y) :
     (P.pull a).SmoothFrameWithin n (f ∘ a) u y :=
   SmoothFrameWithin.pull h ha (mapsTo_univ _ _)
 
@@ -714,11 +729,13 @@ theorem SmoothBundleMapWithin.mul (hf : Q.SmoothBundleMapWithin R n f s x)
     P.SmoothBundleMapWithin R n (fun x => f x * g x) s x :=
   by simpa [SmoothBundleMapWithin, mul_assoc] using hf.smoothWithin.gmul hg.smoothWithin
 
-theorem SmoothBundleMapAt.mul (hf : Q.SmoothBundleMapAt R n f x) (hg : P.SmoothBundleMapAt Q n g x) :
+theorem SmoothBundleMapAt.mul (hf : Q.SmoothBundleMapAt R n f x) (hg
+  : P.SmoothBundleMapAt Q n g x) :
     P.SmoothBundleMapAt R n (fun x => f x * g x) x :=
   SmoothBundleMapWithin.mul hf hg
 
-theorem SmoothBundleMapOn.mul (hf : Q.SmoothBundleMapOn R n f s) (hg : P.SmoothBundleMapOn Q n g s) :
+theorem SmoothBundleMapOn.mul (hf : Q.SmoothBundleMapOn R n f s) (hg
+  : P.SmoothBundleMapOn Q n g s) :
     P.SmoothBundleMapOn R n (fun x => f x * g x) s :=
   fun x hx => SmoothBundleMapWithin.mul (hf x hx) (hg x hx)
 
@@ -851,12 +868,14 @@ theorem smoothBundleMapWithin_iff {u : X → G} (hf : Q.SmoothFrameWithin n f s 
   ⟨fun h => h.coord hf hg, fun h => by
     simpa [mul_assoc] using (hf.mul h).mul_inv hg⟩
 
-theorem smoothBundleMapAt_iff {u : X → G} (hf : Q.SmoothFrameAt n f x) (hg : P.SmoothFrameAt n g x) :
+theorem smoothBundleMapAt_iff {u : X → G} (hf : Q.SmoothFrameAt n f x) (hg
+  : P.SmoothFrameAt n g x) :
     P.SmoothBundleMapAt Q n u x ↔ SmoothAt n (fun x => (f x)⁻¹ * u x * g x) x :=
   ⟨fun h => h.coord hf hg, fun h => by
     simpa [mul_assoc] using (hf.mul h).mul_inv hg⟩
 
-theorem smoothBundleMapOn_iff {u : X → G} (hf : Q.SmoothFrameOn n f s) (hg : P.SmoothFrameOn n g s) :
+theorem smoothBundleMapOn_iff {u : X → G} (hf : Q.SmoothFrameOn n f s) (hg
+  : P.SmoothFrameOn n g s) :
     P.SmoothBundleMapOn Q n u s ↔ SmoothOn n (fun x => (f x)⁻¹ * u x * g x) s :=
   ⟨fun h => h.coord hf hg, fun h => by
     simpa [mul_assoc] using (hf.mul h).mul_inv hg⟩
@@ -924,7 +943,8 @@ theorem Regular.transport (h : P.Regular n) (hw : P.SmoothBundleMap Q n f)
     (norm : ∀ x, Q.frame x x = 1) : Q.Regular n :=
   regularOn_univ.mp (h.regularOn.transport hw.smoothBundleMapOn (fun x _ => norm x))
 
-theorem SmoothFrameWithin.eventually (h : P.SmoothFrameWithin n f s x) (hP : P.RegularWithin n s x) :
+theorem SmoothFrameWithin.eventually (h : P.SmoothFrameWithin n f s x) (hP
+  : P.RegularWithin n s x) :
     ∀ᶠ y in 𝓝[s] x, P.SmoothFrameWithin n f s y := by
   filter_upwards [hP.eventually_frame, h.smoothWithin.eventually] with y hy h
   exact hy.iff.mpr h
@@ -932,7 +952,8 @@ theorem SmoothFrameWithin.eventually (h : P.SmoothFrameWithin n f s x) (hP : P.R
 theorem SmoothBundleMapWithin.eventually (h : P.SmoothBundleMapWithin Q n f s x)
     (hP : P.RegularWithin n s x) (hQ : Q.RegularWithin n s x) :
     ∀ᶠ y in 𝓝[s] x, P.SmoothBundleMapWithin Q n f s y := by
-  filter_upwards [hP.eventually_frame, hQ.eventually_frame, h.smoothWithin.eventually] with y hf hg h
+  filter_upwards [hP.eventually_frame, hQ.eventually_frame, h.smoothWithin.eventually] with y hf
+    hg h
   exact (smoothBundleMapWithin_iff hg hf).mpr h
 
 theorem RegularWithin.eventually (h : P.RegularWithin n s x) :
@@ -1029,7 +1050,8 @@ theorem SmoothFrameWithin.exists_smoothFrameOn_insert (h : P.SmoothFrameWithin n
   h.insert_self.exists_smoothFrameOn hP.insert_self
 
 theorem SmoothBundleMapWithin.exists_smoothBundleMapOn_insert
-    (h : P.SmoothBundleMapWithin Q n f s x) (hP : P.RegularWithin n s x) (hQ : Q.RegularWithin n s x) :
+    (h : P.SmoothBundleMapWithin Q n f s x) (hP : P.RegularWithin n s x) (hQ
+      : Q.RegularWithin n s x) :
     ∃ t ∈ 𝓝[insert x s] x, P.SmoothBundleMapOn Q n f t :=
   h.insert_self.exists_smoothBundleMapOn hP.insert_self hQ.insert_self
 
@@ -1071,7 +1093,8 @@ theorem AgreesWithin.trans (h : P.AgreesWithin Q s x) (g : Q.AgreesWithin R s x)
     P.AgreesWithin R s x :=
   (Eventually.and h g).mono fun _ hy => hy.1.trans hy.2
 
-theorem AgreesWithin.frame (h : P.AgreesWithin Q s x) : P.frame x =ᶠ[𝓝[insert x s] x] Q.frame x := by
+theorem AgreesWithin.frame (h : P.AgreesWithin Q s x) : P.frame x =ᶠ[𝓝[insert x s] x] Q.frame x
+  := by
   unfold AgreesWithin at h
   rw [nhdsWithin_insert, eventually_sup, eventually_pure] at h
   exact h.1
@@ -1234,4 +1257,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

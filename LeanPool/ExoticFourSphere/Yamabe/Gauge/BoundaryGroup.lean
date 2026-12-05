@@ -14,8 +14,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleLinearEquiv
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MatrixRepresentations
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MatrixTube
 
-namespace OAI
-
 /-!
 # Boundary gauge group
 
@@ -25,6 +23,8 @@ formulas. Smoothness of operations, exponential and logarithm reduces to
 Nemytskii estimates. We avoid local patching by using a global matrix embedding
 of the fiber and a tubular-neighborhood retract.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -188,11 +188,13 @@ lemma plotA_mul (p : GaugeTrace m × GaugeTrace m) :
     TraceFamilyAt ⊤ m (fun q : GaugeTrace m × GaugeTrace m =>
       fun y => rep (q.1 y * q.2 y)) p := by
   simp_rw [← retract_mat]
-  refine plotA_comp (TraceFamilyWithin.prodMk (traceFamilyWithin_eval ((smooth_mat.comp smooth_id.fst) p))
+  refine plotA_comp (TraceFamilyWithin.prodMk (traceFamilyWithin_eval ((smooth_mat.comp
+    smooth_id.fst) p))
     (traceFamilyWithin_eval ((smooth_mat.comp smooth_id.snd) p)))
     (φ := fun z => rep (retract z.1 * retract z.2)) ?_
   intro y
-  exact (smooth_rep _).comp (SmoothAt.gmul ((p.1.smoothAt_retract_mat y).comp_of_eq smoothAt_id.fst rfl)
+  exact (smooth_rep _).comp (SmoothAt.gmul ((p.1.smoothAt_retract_mat y).comp_of_eq
+    smoothAt_id.fst rfl)
     ((p.2.smoothAt_retract_mat y).comp_of_eq smoothAt_id.snd rfl))
 
 lemma plotA_inv (g : GaugeTrace m) :
@@ -253,7 +255,8 @@ def toprodComplex (g : GaugeTrace m) : C(T, GaugeGroup) := ⟨g, g.continuous⟩
 /-! ## Lie group -/
 
 lemma plotA_exp (x : Trace m GaugeAlgebra) :
-    TraceFamilyAt ⊤ m (fun z : Trace m GaugeAlgebra => fun y => rep (Lie.exp GaugeGroup (z.eval y))) x :=
+    TraceFamilyAt ⊤ m (fun z : Trace m GaugeAlgebra => fun y => rep (Lie.exp GaugeGroup (z.eval
+      y))) x :=
   plotA_comp (traceFamilyWithin_eval smoothAt_id) (φ := rep ∘ Lie.exp GaugeGroup)
     (fun _ => smooth_rep.comp (Lie.smooth_exp GaugeGroup) _)
 
@@ -295,7 +298,8 @@ lemma continuous_eval_joint :
   smooth_exp x := smoothAt_plot_iff.mpr (plotA_exp x)
   smoothAt_log := plotA_log.pack
   exp_log_eventually := by
-    have he : ∀ᶠ g : GaugeTrace m in 𝓝 1, ∀ y, Lie.exp GaugeGroup (Lie.log GaugeGroup (g y)) = g y :=
+    have he : ∀ᶠ g : GaugeTrace m in 𝓝 1, ∀ y, Lie.exp GaugeGroup (Lie.log GaugeGroup (g y))
+      = g y :=
       ee_all continuous_apply (p := fun z => Lie.exp GaugeGroup (Lie.log GaugeGroup z) = z)
         (fun _ => Lie.exp_log_ee GaugeGroup)
     filter_upwards [ee_localLog, he] with g hg h
@@ -368,4 +372,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

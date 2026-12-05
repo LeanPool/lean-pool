@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.TensorConnection
 
-namespace OAI
-
 /-!
 # Transport along a vector bundle isomorphism
 
@@ -19,6 +17,8 @@ condition (`transportWithin_eq_iff`). It coincides with gauge action when
 the fiber models agree (`transportWithin_eq_gaugeWithin`). We also compute the
 covariant derivative of an inverse Hom section.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -38,7 +38,8 @@ variable {X : Type*} [TopologicalSpace X] [Space X]
 
 namespace Bundle
 
-variable {P : VectorBundle X V} {Q : VectorBundle X W} {A : VectorConnection X V} {B : VectorConnection X W}
+variable {P : VectorBundle X V} {Q : VectorBundle X W} {A : VectorConnection X V} {B
+  : VectorConnection X W}
     {u : X → V ≃L[ℝ] W} {v : X → V} {n : ℕ∞} {s : Set X} {x : X}
 
 /-- Defect of connection preservation, applied to a vector. -/
@@ -51,7 +52,8 @@ theorem covariantDerivativeWithin_of_cle (z : E) :
 
 theorem transportWithin_eq_iff :
     P.transportWithin Q u A s x = B x ↔
-      (P.hom Q).covariantDerivativeWithin (A.hom B) (fun y => (u y).toContinuousLinearMap) s x = 0 := by
+      (P.hom Q).covariantDerivativeWithin (A.hom B) (fun y => (u y).toContinuousLinearMap) s x
+        = 0 := by
   constructor
   · intro h
     ext z
@@ -114,7 +116,8 @@ theorem SmoothConnectionWithin.transportWithin [RegularModel X (n + 1)]
     (hu : (P.hom Q).SmoothSectionWithin (n + 1) (fun y => (u y).toContinuousLinearMap) s x) :
     Q.SmoothConnectionWithin n (P.transportWithin Q u A s) s x := by
   obtain ⟨(B : VectorConnection X W), hB⟩ := hQ.exists_smoothConnectionWithin hx hs
-  have hD := (hA.hom hB hx hs (hP.of_le le_add_self) (hQ.of_le le_add_self)).covariantDerivativeWithin
+  have hD := (hA.hom hB hx hs (hP.of_le le_add_self) (hQ.of_le
+    le_add_self)).covariantDerivativeWithin
     hx hs (hP.hom hQ) hu
   let D := (P.hom Q).covariantDerivativeWithin (A.hom B) (fun y => (u y).toContinuousLinearMap) s
   have he : B - P.transportWithin Q u A s =
@@ -137,8 +140,10 @@ theorem covariantDerivativeWithin_inverse {f : X → V →L[ℝ] W}
     (hf : (P.hom Q).SmoothSectionWithin 1 f s x) (hi : (f x).IsInvertible)
     (z : E) :
     (Q.hom P).covariantDerivativeWithin (B.hom A) (fun y => (f y).inverse) s x z =
-      -((f x).inverse ∘L ((P.hom Q).covariantDerivativeWithin (A.hom B) f s x z) ∘L (f x).inverse) := by
-  have hzero : (Q.hom Q).covariantDerivativeWithin (B.hom B) (fun y => f y ∘L (f y).inverse) s x = 0 := by
+      -((f x).inverse ∘L ((P.hom Q).covariantDerivativeWithin (A.hom B) f s x z) ∘L (f
+        x).inverse) := by
+  have hzero : (Q.hom Q).covariantDerivativeWithin (B.hom B) (fun y => f y ∘L (f y).inverse) s x
+    = 0 := by
     rw [← covariantDerivativeWithin_id (P := Q) (A := B) (s := s) (x := x)]
     apply covariantDerivativeWithin_congr hx rfl
     filter_upwards [hf.eventually_isInvertible hi] with y hy
@@ -155,4 +160,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

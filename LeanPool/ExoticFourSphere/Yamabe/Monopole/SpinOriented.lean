@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinAxes
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.OrthogonalAction.OrientationAction
 
-namespace OAI
+/-!
+# Monopole: Spin Oriented
+-/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Monopole.SO4
 open Manifolds
@@ -17,4 +21,4 @@ public instance : OrthogonalAction.Oriented SO4 E4 := ⟨fun R => SO4.det R⟩
 
 end Yamabe.Monopole.SO4
 
-end OAI
+end ExoticFourSphere

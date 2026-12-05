@@ -18,9 +18,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Gauge.EquationRestriction
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.GaugeIsomorphisms
 import LeanPool.ExoticFourSphere.Yamabe.Degree.AffineInverse
 
-namespace OAI
+/-!
+# Fredholm: Gauge Isomorphism
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 noncomputable section
 
@@ -34,8 +37,10 @@ variable [DimensionLEFour E] [Boundaryless X] [CompactSpace X]
 
 public abbrev FullIso (q : Equation X)
     (B B' : Bundle X SpinGaugeGroup) [Fact (B.Regular ⊤)] [Fact (B'.Regular ⊤)] :=
-  Degree.EquationIso (configurationAction B (gaugeOrder+1)) (outputRepresentation B gaugeOrder) (monopoleMap B q gaugeOrder)
-    (configurationAction B' (gaugeOrder+1)) (outputRepresentation B' gaugeOrder) (monopoleMap B' q gaugeOrder)
+  Degree.EquationIso (configurationAction B (gaugeOrder+1)) (outputRepresentation B gaugeOrder)
+    (monopoleMap B q gaugeOrder)
+    (configurationAction B' (gaugeOrder+1)) (outputRepresentation B' gaugeOrder) (monopoleMap B'
+      q gaugeOrder)
 
 omit [Boundaryless X] [MeasurableSpace X] [BorelSpace X] in
 public theorem exists_iso [Fact (B.Regular ⊤)] [Fact (B'.Regular ⊤)]
@@ -50,30 +55,39 @@ public theorem exists_iso [Fact (B.Regular ⊤)] [Fact (B'.Regular ⊤)]
   have hf : f.Regular := Restriction.ok_vertical hu.smoothBundleMap
   have hr : r.Regular := Restriction.ok_vertical hu.inv.smoothBundleMap
   have hfits : f.Fits q q := Restriction.fits_vertical hu hrot q
-  have hl : f.comp r = Restriction.id B := by ext <;> simp [f, r, Restriction.vertical, Restriction.comp, Restriction.id]
-  have hr' : r.comp f = Restriction.id B' := by ext <;> simp [f, r, Restriction.vertical, Restriction.comp, Restriction.id]
+  have hl : f.comp r = Restriction.id B := by ext <;> simp [f, r, Restriction.vertical,
+    Restriction.comp, Restriction.id]
+  have hr' : r.comp f = Restriction.id B' := by ext <;> simp [f, r, Restriction.vertical,
+    Restriction.comp, Restriction.id]
   let e : FullIso q B B' :=
     { groupHom := f.pullbackGauge _
       inverseHom := r.pullbackGauge _
       left_inv := fun _ => by
-        rw [← SmoothGroupHom.comp_apply, ← hf.pullbackGauge_comp hr, hl, Restriction.pullbackGauge_id]
+        rw [← SmoothGroupHom.comp_apply, ← hf.pullbackGauge_comp hr, hl,
+          Restriction.pullbackGauge_id]
         rfl
       right_inv := fun _ => by
-        rw [← SmoothGroupHom.comp_apply, ← hr.pullbackGauge_comp hf, hr', Restriction.pullbackGauge_id]
+        rw [← SmoothGroupHom.comp_apply, ← hr.pullbackGauge_comp hf, hr',
+          Restriction.pullbackGauge_id]
         rfl
-      domainEquiv := Degree.ChangeOfVariables.affineOfInverse (f.pullbackConfig _) (r.pullbackConfig _)
+      domainEquiv := Degree.ChangeOfVariables.affineOfInverse (f.pullbackConfig _)
+        (r.pullbackConfig _)
         (fun _ => by
-          rw [← ContinuousAffineMap.comp_apply, ← hf.pullbackConfig_comp hr, hl, Restriction.pullbackConfig_id]
+          rw [← ContinuousAffineMap.comp_apply, ← hf.pullbackConfig_comp hr, hl,
+            Restriction.pullbackConfig_id]
           rfl)
         (fun _ => by
-          rw [← ContinuousAffineMap.comp_apply, ← hr.pullbackConfig_comp hf, hr', Restriction.pullbackConfig_id]
+          rw [← ContinuousAffineMap.comp_apply, ← hr.pullbackConfig_comp hf, hr',
+            Restriction.pullbackConfig_id]
           rfl)
       targetEquiv := ContinuousLinearEquiv.equivOfInverse (f.pullbackOutput _) (r.pullbackOutput _)
         (fun _ => by
-          rw [← ContinuousLinearMap.comp_apply, ← hf.pullbackOutput_comp hr, hl, Restriction.pullbackOutput_id]
+          rw [← ContinuousLinearMap.comp_apply, ← hf.pullbackOutput_comp hr, hl,
+            Restriction.pullbackOutput_id]
           rfl)
         (fun _ => by
-          rw [← ContinuousLinearMap.comp_apply, ← hr.pullbackOutput_comp hf, hr', Restriction.pullbackOutput_id]
+          rw [← ContinuousLinearMap.comp_apply, ← hr.pullbackOutput_comp hf, hr',
+            Restriction.pullbackOutput_id]
           rfl)
       map_action := hf.pullbackConfig_act _
       map_representation := hf.pullbackOutput_lin _
@@ -83,15 +97,19 @@ public theorem exists_iso [Fact (B.Regular ⊤)] [Fact (B'.Regular ⊤)]
   change f.pullbackConfig (gaugeOrder+1) (toConfigurationSpace B (gaugeOrder+1) z) = _
   apply config_injective
   rw [Restriction.config_pullbackConfig_vertical hu.smoothBundleMap,
-    config_toConfigurationSpace (sobolevConfig_of_xSm hz.1), config_toConfigurationSpace (sobolevConfig_of_xSm (hz.act hq hrot hu).1)]
+    config_toConfigurationSpace (sobolevConfig_of_xSm hz.1), config_toConfigurationSpace
+      (sobolevConfig_of_xSm (hz.act hq hrot hu).1)]
 
 omit [Boundaryless X] [MeasurableSpace X] [BorelSpace X] in
 /-- Isomorphic bundles give isomorphic Sobolev gauge problems. -/
-public theorem _root_.OAI.Yamabe.Fredholm.monopoleMap_iso [Fact (B.Regular ⊤)] [Fact (B'.Regular ⊤)]
+public theorem _root_.ExoticFourSphere.Yamabe.Fredholm.monopoleMap_iso [Fact (B.Regular ⊤)]
+  [Fact (B'.Regular ⊤)]
     (hrot : B.rotationBundle = B'.rotationBundle) (hq : q.RegularBackground B.rotationBundle)
     (u : X → SpinGaugeGroup) (hu : B.Gauge B' ⊤ u) :
-    Nonempty (Degree.EquationIso (configurationAction B (gaugeOrder+1)) (outputRepresentation B gaugeOrder) (monopoleMap B q gaugeOrder)
-      (configurationAction B' (gaugeOrder+1)) (outputRepresentation B' gaugeOrder) (monopoleMap B' q gaugeOrder)) := by
+    Nonempty (Degree.EquationIso (configurationAction B (gaugeOrder+1)) (outputRepresentation B
+      gaugeOrder) (monopoleMap B q gaugeOrder)
+      (configurationAction B' (gaugeOrder+1)) (outputRepresentation B' gaugeOrder) (monopoleMap
+        B' q gaugeOrder)) := by
   obtain ⟨e, _⟩ := exists_iso hrot hq u hu
   exact ⟨e⟩
 
@@ -99,4 +117,4 @@ end Yamabe.Fredholm.Monopoles
 
 end
 
-end OAI
+end ExoticFourSphere

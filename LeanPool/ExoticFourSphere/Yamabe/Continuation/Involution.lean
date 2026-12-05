@@ -7,14 +7,14 @@ module
 
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 
-namespace OAI
-
 /-!
 # The fixed part of a real Banach-space involution
 
 We use this construction for both configuration and equation spaces in
 isolating the stratum whose charged spinor part vanishes.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -46,7 +46,7 @@ open Classical in
 noncomputable def proj : X →L[ℝ] Fixed u :=
   if h : Function.Involutive u then
     ((2⁻¹ : ℝ) • (ContinuousLinearMap.id ℝ X + u)).codRestrict (Fixed u) (fun x => by
-      show u ((2⁻¹ : ℝ) • (x + u x)) = _
+      change u ((2⁻¹ : ℝ) • (x + u x)) = _
       rw [map_smul, map_add, h, add_comm]; rfl)
   else 0
 
@@ -84,4 +84,4 @@ end Yamabe.Continuation.PerturbedEquations
 
 end
 
-end OAI
+end ExoticFourSphere

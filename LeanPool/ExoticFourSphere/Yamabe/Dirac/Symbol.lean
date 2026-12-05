@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.SmoothHom
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleLinearEquivCharts
 
-namespace OAI
-
 /-!
 # Equivariant chiral symbols
 
@@ -20,6 +18,8 @@ lead to `CliffordAction` and `CliffordPair`, convenient for equivariant elliptic
 Intended setting: finite-dimensional spaces throughout (but not required
 for these definitions).
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -65,7 +65,9 @@ structure CliffordAction (rot : K →G (E ≃L[ℝ] E)) (S T : Type)
   τ : K →G (T ≃L[ℝ] T)
   σ : E →L[ℝ] S →L[ℝ] T
   ς : E →L[ℝ] T →L[ℝ] S
+  /-- G of `CliffordAction`, of type `Gram S`. -/
   g : Gram S
+  /-- H of `CliffordAction`, of type `Gram T`. -/
   h : Gram T
   adj : AdjointSymbols rot ρ τ σ ς g h
   cliff : Clifford σ ς
@@ -85,7 +87,8 @@ variable
 
 variable {g : Gram S} {h : Gram T}
 
-lemma AdjointSymbols.flip (a : AdjointSymbols rot ρ τ σ ς g h) : AdjointSymbols rot τ ρ ς σ h g where
+lemma AdjointSymbols.flip (a : AdjointSymbols rot ρ τ σ ς g h) : AdjointSymbols rot τ ρ ς σ h g
+  where
   toEquivariantSymbol := a.sym'
   sym' := a.toEquivariantSymbol
   gram := a.gram'
@@ -146,4 +149,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

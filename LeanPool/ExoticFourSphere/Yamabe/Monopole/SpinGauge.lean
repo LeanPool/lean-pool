@@ -7,7 +7,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeGroup
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinSmooth
 
-namespace OAI
+/-!
+# Monopole: Spin Gauge
+-/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -87,11 +91,13 @@ def adj : SpinGaugeGroup →G AdjointGaugeGroup :=
     lift (AdjointGaugeGroup.proj.comp (SmoothGroupHom.snd _ _)) (by simp)
 
 @[simp] theorem rot_proj (x : Spin4 × GaugeGroup) : rot (proj x) = Spin4.rot x.1 := lift_proj _ _ _
-@[simp] theorem adj_proj (x : Spin4 × GaugeGroup) : adj (proj x) = AdjointGaugeGroup.proj x.2 := lift_proj _ _ _
+@[simp] theorem adj_proj (x : Spin4 × GaugeGroup) : adj (proj x) = AdjointGaugeGroup.proj x.2 :=
+  lift_proj _ _ _
 @[simp] theorem rot_spin (s : Spin4) : rot (spin s) = Spin4.rot s := rot_proj (s,1)
 @[simp] theorem rot_gauge (g : GaugeGroup) : rot (gauge g) = 1 := (rot_proj (1,g)).trans (map_one _)
 @[simp] theorem adj_spin (s : Spin4) : adj (spin s) = 1 := (adj_proj (s,1)).trans (map_one _)
-@[simp] theorem adj_gauge (g : GaugeGroup) : adj (gauge g) = AdjointGaugeGroup.proj g := adj_proj (1,g)
+@[simp] theorem adj_gauge (g : GaugeGroup) : adj (gauge g) = AdjointGaugeGroup.proj g :=
+  adj_proj (1,g)
 
 theorem gauge_conj (x : SpinGaugeGroup) (g : GaugeGroup) :
     gauge (AdjointGaugeGroup.conj (adj x) g) = x * gauge g * x⁻¹ := by
@@ -188,7 +194,8 @@ theorem vert_proj (x : Spin4 × GaugeGroup) :
 @[simp] theorem vert_one : vert 1 = 1 :=
   gauge_injective (by simp [gauge_vert])
 
-@[simp] theorem vert_gauge_mul (g : GaugeGroup) (x : SpinGaugeGroup) : vert (gauge g * x) = g * vert x :=
+@[simp] theorem vert_gauge_mul (g : GaugeGroup) (x : SpinGaugeGroup) : vert (gauge g * x) = g
+  * vert x :=
   gauge_injective (by simp [gauge_vert, mul_assoc])
 
 theorem gauge_vert_of_rot_eq_one {x : SpinGaugeGroup} (h : rot x = 1) : gauge (vert x) = x := by
@@ -209,4 +216,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

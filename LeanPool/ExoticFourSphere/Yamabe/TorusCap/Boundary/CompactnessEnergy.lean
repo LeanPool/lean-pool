@@ -15,8 +15,6 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Mathlib.Analysis.Calculus.Deriv.Prod
 
-namespace OAI
-
 /-!
 # A rapid decay bootstrap on a collar
 
@@ -25,6 +23,8 @@ flux sign and a pair of scalar energies on hard modes (`collar_energy`),
 plus a Volterra equation for longitudinal modes. With a tame estimate
 for the forcing at truncated weights we obtain `rapid_decay`.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -551,4 +551,4 @@ end Yamabe.TorusCap.Boundary.Compactness
 
 end
 
-end OAI
+end ExoticFourSphere

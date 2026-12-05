@@ -10,11 +10,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.FormCurvature
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.TensorCurvature
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 
-namespace OAI
-
 /-!
 # Curvature along parallel maps
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -24,7 +24,6 @@ namespace Yamabe.Manifolds
 open Filter Set Topology
 open scoped Yamabe.NormedInstances
 
-set_option autoImplicit false
 
 variable {X : Type*} [TopologicalSpace X] [Space X]
   {E : Type*} [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -49,7 +48,8 @@ lemma curvatureWithin_apply_eq_zero_of_parallel (hx : x ∈ s) (hs : UniqueDiffO
   have he : (fun y => Alternating.of1 (P.covariantDerivativeWithin A a s y)) =ᶠ[𝓝[s] x] 0 := by
     filter_upwards [hp] with y hy
     rw [hy, Alternating.of1_zero, Pi.zero_apply]
-  rw [← covariantExteriorWithin_covariantDerivativeWithin hx hs hP hA ha, covariantExteriorWithin_congr _ _ hx he, covariantExteriorWithin_zero]
+  rw [← covariantExteriorWithin_covariantDerivativeWithin hx hs hP hA ha,
+    covariantExteriorWithin_congr _ _ hx he, covariantExteriorWithin_zero]
   rfl
 
 omit [FiniteDimensional ℝ E] in
@@ -72,7 +72,8 @@ lemma curvatureWithin_metric (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hp : ∀ᶠ y in 𝓝[s] x, P.gram.covariantDerivativeWithin A.gram g s y = 0)
     (v : Fin 2 → E) (w z : V) :
     g x (P.curvatureWithin A s x v w) z + g x w (P.curvatureWithin A s x v z) = 0 := by
-  have h0 : (1 : VectorBundle X ℝ).SmoothConnectionWithin 1 0 s x := smoothConnectionWithin_one_iff.mpr smoothSectionWithin_zero
+  have h0 : (1 : VectorBundle X ℝ).SmoothConnectionWithin 1 0 s x :=
+    smoothConnectionWithin_one_iff.mpr smoothSectionWithin_zero
   have h := curvatureWithin_parallel hx hs hP (hP.hom regularWithin_one) hA
     (hA.hom h0 hx hs (hP.of_le (by decide)) regularWithin_one) hg hp v w
   rw [← h, curvatureWithin_hom hx hs hP regularWithin_one hA h0, curvatureWithin_zero_one]
@@ -86,4 +87,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

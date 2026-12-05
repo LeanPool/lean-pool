@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.ScalarWedge
 
-namespace OAI
-
 /-!
 # Block triangular rule for exterior products
 
@@ -17,6 +15,8 @@ as being pulled back along a map killing that block), evaluation
 on the concatenated tuple is the product of the two evaluations.
 In particular this treats products of vector spaces.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -94,4 +94,4 @@ end Yamabe.Manifolds.Alternating
 
 end
 
-end OAI
+end ExoticFourSphere

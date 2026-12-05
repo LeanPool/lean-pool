@@ -8,14 +8,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothVariants
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.FrameAdjustment
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 
-namespace OAI
-
 /-!
 # Preservation of regularity under frame adjustment
 
 The adjusted bundle projects to the prescribed bundle and remains isomorphic
 to the original one. We also prove local versions of both statements.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -71,7 +71,8 @@ theorem SmoothBundleMapWithin.refit (hu : (B.push ρ).SmoothBundleMapWithin P n 
   have hd : SmoothWithin n δ s x := by
     have h : SmoothWithin n (fun _ => ρ (u x)) s x := smoothWithin_const
     simpa [δ, mul_assoc] using h.gmul hu.smoothWithin.ginv
-  have hk : SmoothWithin n (σ ∘ δ) s x := (show SmoothAt n σ (δ x) by rw [hx]; exact hs).comp_smoothWithin hd
+  have hk : SmoothWithin n (σ ∘ δ) s x := (show SmoothAt n σ (δ x) by rw [hx]; exact
+    hs).comp_smoothWithin hd
   -- Therefore the correction to frames is smooth.
   have h : SmoothWithin n (fun _ => u x) s x := smoothWithin_const
   unfold SmoothBundleMapWithin
@@ -93,4 +94,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

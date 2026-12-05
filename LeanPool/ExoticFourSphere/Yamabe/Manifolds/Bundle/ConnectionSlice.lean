@@ -11,13 +11,13 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleParametricSections
 
-namespace OAI
-
 /-!
 Restriction to slices in the case where the base is a product of a
 topological parameter space with a manifold. Connection operations
 are leafwise by construction; no regularity hypotheses needed.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -35,7 +35,8 @@ variable {X : Type*} [TopologicalSpace X] [Space X]
 namespace Bundle
 
 section Principal
-variable (P Q : Bundle (Param T × X) G) (u : (Param T × X) → G) (A : Connection (Param T × X) G) (s : Set (Param T × X))
+variable (P Q : Bundle (Param T × X) G) (u : (Param T × X) → G) (A
+  : Connection (Param T × X) G) (s : Set (Param T × X))
   (t : Param T) (x : X)
 
 open scoped LieCharts in
@@ -67,7 +68,8 @@ theorem potential_slice :
 theorem curvatureWithin_slice :
     P.curvatureWithin A s (t,x) =
       (P.pull (Prod.mk t)).curvatureWithin (A ∘ Prod.mk t) (Prod.mk t ⁻¹' s) x := by
-  simp only [curvatureWithin, exteriorDerivativeWithin_param, Function.comp_def, potentialWithin_slice]
+  simp only [curvatureWithin, exteriorDerivativeWithin_param, Function.comp_def,
+    potentialWithin_slice]
   rfl
 
 theorem curvature_slice :
@@ -80,17 +82,18 @@ variable {P A s t x} {n : ℕ∞}
 theorem smoothConnectionWithin_slice_iff :
     (P.pull (Prod.mk t)).SmoothConnectionWithin n (A ∘ Prod.mk t) (Prod.mk t ⁻¹' s) x ↔
     SmoothWithin n ((fun y : (Param T × X) =>
-      (((tangentBundle (Param T × X)).hom (1 : VectorBundle (Param T × X) (Lie G))).frame (t,x) y).symm
+      (((tangentBundle (Param T × X)).hom (1 : VectorBundle (Param T × X) (Lie G))).frame (t,x)
+        y).symm
         (P.potentialWithin (P.frame (t,x)) A s y)) ∘ Prod.mk t) (Prod.mk t ⁻¹' s) x := by
   simp only [tangentBundle_param, Function.comp_def, potentialWithin_slice]
   rfl
 
-theorem SmoothConnectionWithin.slice (h : P.SmoothConnectionWithin n A s (t,x)) :
+theorem SmoothConnectionWithin.slice (h : P.SmoothConnectionWithin n A s (t, x)) :
     (P.pull (Prod.mk t)).SmoothConnectionWithin n (A ∘ Prod.mk t) (Prod.mk t ⁻¹' s) x := by
   rw [smoothConnectionWithin_slice_iff]
   exact SmoothWithin.comp h (smoothWithin_const.prodMk smoothWithin_id) (fun _ h => h)
 
-theorem SmoothConnectionAt.slice (h : P.SmoothConnectionAt n A (t,x)) :
+theorem SmoothConnectionAt.slice (h : P.SmoothConnectionAt n A (t, x)) :
     (P.pull (Prod.mk t)).SmoothConnectionAt n (A ∘ Prod.mk t) x :=
   SmoothConnectionWithin.slice (s := Set.univ) h
 
@@ -105,8 +108,10 @@ theorem SmoothConnection.slice (h : P.SmoothConnection n A) (t : Param T) :
 end Principal
 
 section Vector
-variable (P : VectorBundle (Param T × X) V) (Q : VectorBundle (Param T × X) W) (φ : (Param T × X) → V ≃L[ℝ] W)
-  (A : VectorConnection (Param T × X) V) (v : (Param T × X) → V) (s : Set (Param T × X)) (t : Param T) (x : X)
+variable (P : VectorBundle (Param T × X) V) (Q : VectorBundle (Param T × X) W) (φ
+  : (Param T × X) → V ≃L[ℝ] W)
+  (A : VectorConnection (Param T × X) V) (v : (Param T × X) → V) (s : Set (Param T × X)) (t
+    : Param T) (x : X)
 
 theorem covariantDerivativeWithin_slice :
     P.covariantDerivativeWithin A v s (t,x) =
@@ -160,4 +165,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

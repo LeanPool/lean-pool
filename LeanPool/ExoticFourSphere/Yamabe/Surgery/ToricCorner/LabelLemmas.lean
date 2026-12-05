@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.Labels
 import Mathlib.Data.Int.Interval
 
-namespace OAI
-
 /-! Basic identities for sector labels. -/
+
+namespace ExoticFourSphere
 
 public section
 open scoped Matrix
@@ -163,9 +163,12 @@ lemma Valid.det_basis {s : Sector} (h : s.Valid) : |s.basis.det| = 1 := by
   exact_mod_cast h.det
 
 lemma Valid.swap {s : Sector} (h : s.Valid) : s.swap.Valid := by
-  refine ⟨h.y, h.x, h.deep_y_of_special_x, h.deep_x_of_special_y, h.exceptionalY, h.exceptionalX, ?_, ?_⟩
+  refine ⟨h.y, h.x, h.deep_y_of_special_x, h.deep_x_of_special_y, h.exceptionalY,
+    h.exceptionalX, ?_, ?_⟩
   · intro i j
-    fin_cases j <;> simp [switchZ, Matrix.mul_apply, Fin.sum_univ_two] <;> exact h.small _ _
+    fin_cases j
+    · simpa [swap_frame, switchZ, Matrix.mul_apply, Fin.sum_univ_two] using h.small i 1
+    · simpa [swap_frame, switchZ, Matrix.mul_apply, Fin.sum_univ_two] using h.small i 0
   · rw [← Matrix.det_fin_two, swap_frame, Matrix.det_mul, abs_mul, h.det_frame]
     simp
 
@@ -196,4 +199,4 @@ end Yamabe.Surgery.ToricCorner
 
 end
 
-end OAI
+end ExoticFourSphere

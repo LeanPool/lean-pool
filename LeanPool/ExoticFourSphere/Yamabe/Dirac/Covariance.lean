@@ -10,11 +10,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.CovariantDerivative
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.RepresentationDerivative
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 
-namespace OAI
-
 /-!
 # Dirac: first-order laws and covariance
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -103,7 +103,8 @@ theorem operatorWithin_neg (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) :
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ T] [FiniteDimensional ℝ F] in
 theorem operatorWithin_sum {ι : Type} {t : Finset ι} {w : ι → X → S}
-    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hw : ∀ i ∈ t, (P.push ρ).SmoothSectionWithin 1 (w i) s x) :
+    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hw : ∀ i ∈ t, (P.push ρ).SmoothSectionWithin 1 (w
+      i) s x) :
     operatorWithin σ θ ρ P A (∑ i ∈ t, w i) s x =
       ∑ i ∈ t, operatorWithin σ θ ρ P A (w i) s x := by
   simp only [operatorWithin]
@@ -160,7 +161,8 @@ theorem operatorWithin_pullW (hy : y ∈ t) (ht : UniqueDiffOnLeaves t) (hs : Un
     (hf : SmoothWithin 1 f t y) (hm : ∀ᶠ z in 𝓝[t] y, f z ∈ s)
     (hi : (diffWithin f t y).IsInvertible)
     (hv : (P.push ρ).SmoothSectionWithin 1 v s (f y)) :
-    operatorWithin σ (Solder.pullWithin f t θ) ρ (P.pull f) (Connection.pullWithin f t A) (v ∘ f) t y =
+    operatorWithin σ (Solder.pullWithin f t θ) ρ (P.pull f) (Connection.pullWithin f t A) (v ∘
+      f) t y =
       operatorWithin σ θ ρ P A v s (f y) := by
   simp only [operatorWithin]
   rw [show (P.pull f).push ρ = (P.push ρ).pull f from rfl,
@@ -180,7 +182,8 @@ theorem EquivariantSymbol.vw_contract (he : EquivariantSymbol rot ρ τ σ)
     {R : VectorBundle X F} {θ : X → F →L[ℝ] E}
     (hθ : (R.hom (P.push rot)).SmoothSectionWithin n θ s x) (hi : (θ x).IsInvertible) :
     ((R.hom (P.push ρ)).hom (P.push τ)).SmoothSectionWithin n (fun y ↦ contract σ (θ y)) s x := by
-  have hc : (((P.push rot).hom (P.push ρ)).hom (P.push τ)).SmoothSectionWithin n (fun _ ↦ contractSymbol σ) s x := by
+  have hc : (((P.push rot).hom (P.push ρ)).hom (P.push τ)).SmoothSectionWithin n (fun _ ↦
+    contractSymbol σ) s x := by
     apply Bundle.smoothSectionWithin_intertwiner
     intro y a
     rw [Bundle.frame_hom, Bundle.frame_push, Bundle.frame_push, Bundle.frame_push]
@@ -197,10 +200,10 @@ variable [RegularModel X ⊤]
 omit [FiniteDimensional ℝ T] in
 theorem EquivariantSymbol.vw_operatorWithin (he : EquivariantSymbol rot ρ τ σ)
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
-    (hP : P.RegularWithin (n+1) s x)
+    (hP : P.RegularWithin (n + 1) s x)
     (hθ : Solder.RegularWithin (P.push rot) n θ s x)
     (hA : P.SmoothConnectionWithin n A s x)
-    (hv : (P.push ρ).SmoothSectionWithin (n+1) v s x) :
+    (hv : (P.push ρ).SmoothSectionWithin (n + 1) v s x) :
     (P.push τ).SmoothSectionWithin n (operatorWithin σ θ ρ P A v s) s x := by
   have hc := EquivariantSymbol.vw_contract he hθ.1
     (hθ.2.self_of_nhdsWithin (mem_insert _ _))
@@ -217,4 +220,4 @@ end Yamabe.Dirac
 
 end
 end
-end OAI
+end ExoticFourSphere

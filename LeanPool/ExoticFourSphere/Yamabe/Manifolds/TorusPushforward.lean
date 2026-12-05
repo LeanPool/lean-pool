@@ -8,12 +8,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusQuotient
 public import Mathlib.Analysis.Fourier.AddCircleMulti
 
-namespace OAI
-
 /-!
 Comparison of the ambient `volume` instance on `UnitAddTorus` with the local measure convention
 in Mathlib Fourier analysis. In particular the cube integral formula with ambient volume.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -33,8 +33,10 @@ theorem periodBox_eq (a : ι → ℝ) :
     periodBox a = univ.pi (fun i => Ioc (a i) (a i + 1)) := by
   ext; simp [periodBox, Set.mem_pi]
 
-theorem measurableSet_periodBox (a : ι → ℝ) : MeasurableSet (periodBox a) :=
-  MeasurableSet.univ_pi' (fun _ => measurableSet_Ioc)
+omit [Fintype ι] in
+theorem measurableSet_periodBox [Finite ι] (a : ι → ℝ) : MeasurableSet (periodBox a) := by
+  let := Fintype.ofFinite ι
+  exact MeasurableSet.univ_pi' (fun _ => measurableSet_Ioc)
 
 omit [Fintype ι] in
 theorem injOn_torusQuotient (a : ι → ℝ) : InjOn torusQuotient (periodBox a) := by
@@ -48,7 +50,8 @@ theorem injOn_torusQuotient (a : ι → ℝ) : InjOn torusQuotient (periodBox a)
 omit [Fintype ι] in
 theorem image_torusQuotient (a : ι → ℝ) : torusQuotient '' periodBox a = univ := by
   refine eq_univ_of_forall fun x => ?_
-  exact ⟨fun i => AddCircle.equivIoc 1 (a i) (x i), fun i => (AddCircle.equivIoc 1 (a i) (x i)).property,
+  exact ⟨fun i => AddCircle.equivIoc 1 (a i) (x i), fun i => (AddCircle.equivIoc 1 (a i) (x
+    i)).property,
     funext fun _ => AddCircle.coe_equivIoc⟩
 
 theorem measurePreserving_torusQuotient (a : ι → ℝ) :
@@ -74,4 +77,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

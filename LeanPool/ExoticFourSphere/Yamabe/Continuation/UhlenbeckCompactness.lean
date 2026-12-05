@@ -10,14 +10,18 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.InducedOrientati
 public import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.AugmentedDefs
 import LeanPool.ExoticFourSphere.Yamabe.Continuation.ChargeDrop
 
-namespace OAI
+/-!
+# Continuation: Uhlenbeck Compactness
+-/
+
+namespace ExoticFourSphere
 
 public section
 open scoped Yamabe.NormedInstances
 open Set Filter
 
 namespace Yamabe.Continuation.PerturbedEquations.Compactness
-open Manifolds Monopole Clutching _root_.OAI.Yamabe.Uhlenbeck
+open Manifolds Monopole Clutching _root_.ExoticFourSphere.Yamabe.Uhlenbeck
 
 venue X (Rn 4)
 variable [CompactSpace X] [Boundaryless X]
@@ -48,4 +52,4 @@ end Yamabe.Continuation.PerturbedEquations.Compactness
 
 end
 
-end OAI
+end ExoticFourSphere

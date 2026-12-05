@@ -9,19 +9,19 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.UniformRadi
 
 /-! Replacing intersecting disks by disjoint towers using meridian supports. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
 namespace TowerFamily
 
-variable {I : Type} {V Y : Set complexTwoSpace} {G : TowerFamily I V} {d : G.Terminal → ambientSelfMap}
+variable {I : Type} {V Y : Set complexTwoSpace} {G : TowerFamily I V} {d : G.Terminal →
+  ambientSelfMap}
          {g : CrossingResolution G d Y} {l : StageType} {r : ℝ} {T : G.Terminal → HandleSites}
 
 namespace CrossingResolution
@@ -29,19 +29,24 @@ namespace CrossingResolution
 def availableRegion (g : CrossingResolution G d Y) (T : G.Terminal → HandleSites)
     (j : G.Terminal) : Set complexTwoSpace :=
   baseInteriors d T j ∪ (⋃b ∈ g.incidentCrossings j, g.regions b \ resolvedSupport d T)
-lemma neighborhood_diff_subset (b : G.Crossing d) : g.regions b \ resolvedSupport d T ⊆ V\G.support :=
+lemma neighborhood_diff_subset (b : G.Crossing d) : g.regions b \ resolvedSupport d T ⊆
+  V\G.support :=
   sdiff_subset_sdiff ((g.inessentialRegions b).subset_ambient) subset_union_left
-lemma subset_ambient (m : G.TerminalDisks d) (j : G.Terminal) : g.availableRegion T j ⊆ V\G.support :=
-  union_subset (remainder_subset_complement m j) (iUnion₂_subset fun _ _ => g.neighborhood_diff_subset _)
+lemma subset_ambient (m : G.TerminalDisks d) (j : G.Terminal) : g.availableRegion T j ⊆
+  V\G.support :=
+  union_subset (remainder_subset_complement m j) (iUnion₂_subset fun _ _ =>
+    g.neighborhood_diff_subset _)
 lemma disjoint_remainder (j) (b : G.Crossing d) : Disjoint (g.regions b\resolvedSupport d T)
     (baseInteriors d T j) :=
    disjoint_left.mpr fun _ a z => a.2 <| remainder_subset _ z
-lemma CompatibleSurfaces.pairwise_disjoint (e : g.CompatibleSurfaces l r T) (m : G.TerminalDisks d) :
+lemma CompatibleSurfaces.pairwise_disjoint (e : g.CompatibleSurfaces l r T) (m
+  : G.TerminalDisks d) :
     Pairwise (Disjoint on g.availableRegion T) := by
  intro j k n
  change Disjoint (g.availableRegion T j) (g.availableRegion T k)
  rw[availableRegion, availableRegion, disjoint_union_left, disjoint_union_right]
- refine ⟨⟨e.pairwise_disjoint_remainders m n, disjoint_iUnion₂_right.mpr fun _ _ => (g.disjoint_remainder _ _).symm⟩,
+ refine ⟨⟨e.pairwise_disjoint_remainders m n, disjoint_iUnion₂_right.mpr fun _ _ =>
+   (g.disjoint_remainder _ _).symm⟩,
      disjoint_iUnion₂_left.mpr fun a i => disjoint_union_right.mpr
        ⟨g.disjoint_remainder _ _, disjoint_iUnion₂_right.mpr fun b h =>?_⟩⟩
  cases eq_or_ne a b
@@ -52,7 +57,8 @@ lemma CompatibleSurfaces.pairwise_disjoint (e : g.CompatibleSurfaces l r T) (m :
 namespace CompatibleSurfaces
 lemma exists_disjoint_towers [Finite I]
     (e : g.CompatibleSurfaces l r T) (m : G.TerminalDisks d) (o : IsOpen V) :
-    ∀ j : G.Terminal,∃ w : TowerStage l, SameBoundaryGerm w.surface.attachingBoundary.chart (G.terminalBoundary j).chart ∧
+    ∀ j : G.Terminal,∃ w : TowerStage l, SameBoundaryGerm w.surface.attachingBoundary.chart
+      (G.terminalBoundary j).chart ∧
        w.interiorSupport ⊆ g.availableRegion T j ∧ HasInessentialNeighborhood V w.support := by
  choose z h f using fun b => e.transferSupport b _ resolvedSupport_sub
    (small_proper (proper m o) (g.regionsOpen b) (g.inessentialRegions b).subset_ambient)
@@ -60,16 +66,20 @@ lemma exists_disjoint_towers [Finite I]
  intro j
 
  -- ScaledDisk assignment on this disk
- have p : InjOn (g.aperture e.pos) (g.incidentCrossings j) := fun _ i _ v y => g.inj j i v (congrArg ScaledDisk.center y)
- obtain ⟨q, c⟩ :∃ q : ScaledDisk → TowerStage l,∀ b ∈ g.incidentCrossings j, q (g.aperture e.pos b) = z b := by
+ have p : InjOn (g.aperture e.pos) (g.incidentCrossings j) := fun _ i _ v y =>
+   g.inj j i v (congrArg ScaledDisk.center y)
+ obtain ⟨q, c⟩ :∃ q : ScaledDisk → TowerStage l,∀ b ∈ g.incidentCrossings j,
+   q (g.aperture e.pos b) = z b := by
    classical
-   let q (p : ScaledDisk) := if m : p ∈ g.aperture e.pos '' g.incidentCrossings j then z (Classical.choose m) else Classical.arbitrary _
+   let q (p : ScaledDisk) := if m : p ∈ g.aperture e.pos '' g.incidentCrossings j then z
+     (Classical.choose m) else Classical.arbitrary _
    refine ⟨q, fun b i =>?_⟩
    have x := mem_image_of_mem i (f := g.aperture e.pos)
    obtain ⟨u, v⟩ := Classical.choose_spec x
    unfold q; rw[dite_eq_left x, p u i v]
 
- have y {p : ScaledDisk} (t : p ∈ (T j).sites) : p ∈ g.aperture e.pos '' g.incidentCrossings j := e.sites j ▸ t
+ have y {p : ScaledDisk} (t : p ∈ (T j).sites) : p ∈ g.aperture e.pos '' g.incidentCrossings j
+   := e.sites j ▸ t
  have a : TowerStage.FramedAttachments (T j) q (d j) := by
    refine ⟨e.embedded_puncturedDisk m j, (m.boundaryMatches j).left_nullFrameLoop,?_,?_,?_⟩
    · intro _ t
@@ -107,7 +117,8 @@ lemma exists_disjoint_towers [Finite I]
  have r : range (w.outletCircle v).circle ⊆ g.regions b := by
    rw[←FramedCircle.image_eq_range_circle]
    exact (z.trans (f b)).trans sdiff_subset
- exact (g.inessentialRegions b).trivial_boundary_transport ⟨(w.outletCircle v).continuous_circle, fun _ => r (mem_range_self _)⟩
+ exact (g.inessentialRegions b).trivial_boundary_transport ⟨(w.outletCircle
+   v).continuous_circle, fun _ => r (mem_range_self _)⟩
 end CompatibleSurfaces
 
 end CrossingResolution
@@ -132,7 +143,8 @@ lemma LiftsMeridians.trans {U V A}
  ⟨d.subset.trans e.subset, fun _ i r => d.transport _ i (e.transport _ (i.mono d.subset) r)⟩
 
 namespace TowerFamily.CrossingResolution
-variable {I : Type} {V Y : Set complexTwoSpace} {G : TowerFamily I V} {d : G.Terminal → ambientSelfMap}
+variable {I : Type} {V Y : Set complexTwoSpace} {G : TowerFamily I V} {d : G.Terminal →
+  ambientSelfMap}
          {g : CrossingResolution G d Y} {l : StageType} {r : ℝ} {T : G.Terminal → HandleSites}
 
 variable {H : TowerFamily I V}
@@ -146,16 +158,20 @@ lemma strong_of_inessential [Finite I]
    (q :∀ i, (H i).collar.interiorSupport = (G i).collar.interiorSupport)
    (o : IsOpen V) (u : IsOpen (V\Y))
    (l : H.support ⊆ G.cappedSupport d ∪⋃b, g.regions b)
-   (y : Disjoint (G.cappedSupport d) Y) (d : LiftsMeridians (V\Y) V) (w : HasInessentialNeighborhoods V H.support) :
+   (y : Disjoint (G.cappedSupport d) Y) (d : LiftsMeridians (V\Y) V) (w
+     : HasInessentialNeighborhoods V H.support) :
    H.ExteriorCondition Y := by
- have v : Disjoint H.support Y := (disjoint_union_left.mpr ⟨y, disjoint_iUnion_left.mpr g.avoidsObstacles⟩).mono_left l
- refine ⟨k, u, v, w, LiftsMeridians.trans (k.propagates.pulls u (small_proper (H.proper o) u sdiff_subset)
+ have v : Disjoint H.support Y := (disjoint_union_left.mpr ⟨y, disjoint_iUnion_left.mpr
+   g.avoidsObstacles⟩).mono_left l
+ refine ⟨k, u, v, w, LiftsMeridians.trans (k.propagates.pulls u (small_proper (H.proper o) u
+   sdiff_subset)
     (subset_sdiff.mpr ⟨H.support_subset_ambient, v⟩) ?_) d⟩
 
  intro i
  obtain ⟨x, t, K, h, e, f⟩ := g.retained i
  rw[q i]
- refine ⟨x, MeridianSupport.trivialMeridian (V := V) ?_ u (subset_sdiff.mpr ⟨h.inessentialNeighborhood.subset_ambient, f⟩), t⟩
+ refine ⟨x, MeridianSupport.trivialMeridian (V := V) ?_ u (subset_sdiff.mpr
+   ⟨h.inessentialNeighborhood.subset_ambient, f⟩), t⟩
  have b := k.propagates.area i
  rw[q i] at b
  refine h.transfer_of_inter_subset ?_ (m.proper o) (H.proper o) ?_
@@ -180,19 +196,23 @@ theorem TerminalDisks.exists_resolved_family {I : Type}[Finite I] {V} {G : Tower
     (p : HasFiniteDisjointSupports V (G.cappedSupport d) S (regularLocus (G.cappedSupport d)))
     (a :∀ Y ∈ S, LiftsMeridians (V\Y) V)
     (l : StageType) :
-    ∃ Y ∈ S,∃ z : G.Terminal → Tower,∃ b : G.CompatibleExtensions z, (∀ j, (z j).HasLevels [l]) ∧ b.extend.ExteriorCondition Y := by
+    ∃ Y ∈ S,∃ z : G.Terminal → Tower,∃ b : G.CompatibleExtensions z, (∀ j, (z j).HasLevels [l])
+      ∧ b.extend.ExteriorCondition Y := by
  obtain ⟨Y, v, ⟨g⟩⟩ := m.exists_meridian_family h p
  obtain ⟨r, T, e⟩ := g.exists_disjoint_cuts m l
  choose t w f d1 using e.exists_disjoint_towers m h.ambientOpen
  let z j := Tower.singleStage (t j)
- have i j : (z j).interiorSupport ⊆ g.availableRegion T j := (Tower.singleStage_interiorSupport (t j)).symm ▸ f j
+ have i j : (z j).interiorSupport ⊆ g.availableRegion T j := (Tower.singleStage_interiorSupport
+   (t j)).symm ▸ f j
  have b : G.CompatibleExtensions z := ⟨m.disjoint, fun _ => Tower.singleStage_ok _, w,
      fun j => (i _).trans (g.subset_ambient m j),
      fun _ _ n => (e.pairwise_disjoint m n).mono (i _) (i _)⟩
 
  refine ⟨Y, v, z, b, fun _ => Tower.singleStage_hasLevels _,
-    g.strong_of_inessential m b.fits (fun _ => rfl) h.ambientOpen (h.complementsOpen _ v) ?_ (h.disjoint _ v) (a _ v)
-     (b.hasInessentialNeighborhoods h.ambientOpen old (fun j => (Tower.singleStage_W (t j)).symm ▸ d1 j))⟩
+    g.strong_of_inessential m b.fits (fun _ => rfl) h.ambientOpen (h.complementsOpen _ v) ?_
+      (h.disjoint _ v) (a _ v)
+     (b.hasInessentialNeighborhoods h.ambientOpen old (fun j => (Tower.singleStage_W (t j)).symm
+       ▸ d1 j))⟩
  rw[b.wall_eq]
  exact union_subset (subset_union_left.trans subset_union_left)
     (iUnion_subset fun _ => (i _).trans (g.subset_enlarged_support _))
@@ -205,4 +225,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

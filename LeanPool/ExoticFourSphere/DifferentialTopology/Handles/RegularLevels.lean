@@ -11,14 +11,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.RetractionGerms
 
 /-! Smooth structure and tangent spaces of regular level sets. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -36,14 +35,16 @@ lemma smooth_of_subtype_val
  SmoothAt g y := by
  obtain ⟨p, q⟩ := i.exists_leftInverseGerm
  refine (h.thenComp q.inverseSmoothAt).congrOfEqOnNhd ?_
- exact (q.leftInverseNear.comp_tendsto ((IsEmbedding.subtypeVal.tendsto_nhds_iff.mpr h.continuousAt.tendsto)
+ exact (q.leftInverseNear.comp_tendsto ((IsEmbedding.subtypeVal.tendsto_nhds_iff.mpr
+   h.continuousAt.tendsto)
    : Tendsto g _ _)).symm
 
 lemma immersion_of_subtype_val (i : ImmersionAt (Subtype.val : K → X) (g y))
     (h : ImmersionAt (Subtype.val ∘ g) y) :
     ImmersionAt g y :=
  let d := smooth_of_subtype_val i h.smoothAt
- ⟨d, fun v m e => h.injectiveDifferential _ m (by rw [differential_apply_comp d i.smoothAt, e, map_zero])⟩
+ ⟨d, fun v m e => h.injectiveDifferential _ m (by rw [differential_apply_comp d i.smoothAt, e,
+   map_zero])⟩
 end
 
 open Classical in
@@ -63,9 +64,11 @@ lemma exists_smooth_retract_on_level {K : Set X} {p : X → X}
      retract_embed := fun _ => by simp [u]
      smoothProjection := fun x => by
        have : Nonempty X := ⟨x.val⟩
-       have s := ((SmoothAt.smooth_retract x.val).thenComp (by rw [SmoothRetract.retract_embed]; exact a _ x.prop)).thenComp (SmoothAt.smooth_embed _)
+       have s := ((SmoothAt.smooth_retract x.val).thenComp (by rw [SmoothRetract.retract_embed];
+         exact a _ x.prop)).thenComp (SmoothAt.smooth_embed _)
        refine smoothAt_iff.mp (s.congrOfEqOnNhd ?_)
-       filter_upwards [(DifferentialTopology.tendsto_retract x.val).eventually (m _ x.prop)] with z e
+       filter_upwards [(DifferentialTopology.tendsto_retract x.val).eventually (m _ x.prop)]
+         with z e
        simp [w, e] }
 
  use g
@@ -159,11 +162,13 @@ lemma levelSet_size (x : levelSet f s) {l : X → Y}
      i.mono fun y w => toSubtypeOrDefault_eq (congr_arg Prod.fst w)
  have a : InverseGerms (l ∘ Subtype.val) j x :=
    { smoothAt := (levelSet_immersionAt x).smoothAt.thenComp (p.smoothAt.thenComp (SmoothAt.snd _))
-     inverseSmoothAt := smooth_of_subtype_val (levelSet_immersionAt _) ((SmoothAt.right (e ▸ b.inverseSmoothAt)).congrOfEqOnNhd z)
+     inverseSmoothAt := smooth_of_subtype_val (levelSet_immersionAt _) ((SmoothAt.right (e ▸
+       b.inverseSmoothAt)).congrOfEqOnNhd z)
      leftInverseNear := by
        filter_upwards [continuous_subtype_val.continuousAt.eventually b.leftInverseNear] with y w
        have d : (s, l y.val) = (f y.val, l y.val) := Prod.ext y.prop.symm rfl
-       exact (congr_arg _ ((congr_arg r d).trans (show _ = y.val from w))).trans (toSubtypeOrDefault_at (K := levelSet f s) y)
+       exact (congr_arg _ ((congr_arg r d).trans (show _ = y.val from w))).trans
+         (toSubtypeOrDefault_at (K := levelSet f s) y)
      rightInverseNear := z.and i |>.mono fun _ w =>
          (congr_arg l w.1).trans (congr_arg Prod.snd w.2) }
  exact a.localDiffeoAt.same
@@ -181,4 +186,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -10,9 +10,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ThreeTorus
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Hexagonal.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.TopDegree
 
-namespace OAI
-
 /-! Computing oriented form integrals in the unit-determinant hexagonal frame. -/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.TorusCap
@@ -38,4 +38,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

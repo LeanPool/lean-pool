@@ -8,9 +8,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorGauge
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorLiftLie
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeGroupLie
 
-namespace OAI
-
 /-! # Derivative of the effective gauge action -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.Monopole.Spinor
@@ -35,4 +35,4 @@ end Yamabe.Monopole.Spinor
 
 end
 
-end OAI
+end ExoticFourSphere

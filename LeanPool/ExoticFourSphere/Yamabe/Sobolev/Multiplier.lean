@@ -7,9 +7,9 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.ModeDerivatives
 
-namespace OAI
-
 /-! # Diagonal Hartley Fourier multipliers -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 
@@ -21,7 +21,8 @@ variable {ι E F : Type*} [Fintype ι] [NormedAddCommGroup E] [NormedSpace ℝ E
 
 lemma le_frequencyWeight_sub_iff {x C : ℝ} {n : ι → ℤ} :
     x ≤ C * frequencyWeight (s - t) n ↔ frequencyWeight t n * x ≤ C * frequencyWeight s n := by
-  rw [← mul_le_mul_iff_right₀ (frequencyWeight_pos t n), mul_left_comm _ C, ← frequencyWeight_add, add_sub_cancel]
+  rw [← mul_le_mul_iff_right₀ (frequencyWeight_pos t n), mul_left_comm _ C,
+    ← frequencyWeight_add, add_sub_cancel]
 
 section diag
 variable (σ : (ι → ℤ) → E →L[ℝ] F)
@@ -46,7 +47,8 @@ def diag (h : ∃ C : ℝ, ∀ n, ‖σ n‖ ≤ C * frequencyWeight (s - t) n) 
     h.choose (fun a => norm_le_of_weighted_coef_le a _ (est_nonneg σ h.choose_spec)
       (est σ h.choose_spec a))
 
-@[simp] lemma coef_diag (h : ∃ C : ℝ, ∀ n, ‖σ n‖ ≤ C * frequencyWeight (s - t) n) (a : Modes ι E s) :
+@[simp] lemma coef_diag (h : ∃ C : ℝ, ∀ n, ‖σ n‖ ≤ C * frequencyWeight (s - t) n) (a
+  : Modes ι E s) :
     (diag σ (s := s) (t := t) h a).coef = fun n => σ n (a.coef n) := by rfl
 
 lemma norm_diag_le {C : ℝ} (h : ∀ n, ‖σ n‖ ≤ C * frequencyWeight (s - t) n) :
@@ -59,11 +61,13 @@ end diag
 section diagS
 variable (σ : (ι → ℤ) → ℝ)
 
+/-- Diag s defined by `byScalar σ (by simpa only [le_frequencyWeight_sub_iff] using h)`. -/
 def diagS (h : ∃ C : ℝ, ∀ n, |σ n| ≤ C * frequencyWeight (s - t) n) :
     Modes ι E s →L[ℝ] Modes ι E t :=
   byScalar σ (by simpa only [le_frequencyWeight_sub_iff] using h)
 
-@[simp] lemma coef_diagS (h : ∃ C : ℝ, ∀ n, |σ n| ≤ C * frequencyWeight (s - t) n) (a : Modes ι E s) :
+@[simp] lemma coef_diagS (h : ∃ C : ℝ, ∀ n, |σ n| ≤ C * frequencyWeight (s - t) n) (a
+  : Modes ι E s) :
     (diagS σ (t := t) h a).coef = fun n => σ n • a.coef n := coef_byScalar _ _ _
 
 lemma norm_diagS_le {C : ℝ} (h : ∀ n, |σ n| ≤ C * frequencyWeight (s - t) n) :
@@ -90,4 +94,4 @@ end Yamabe.Sobolev.Modes
 
 end
 
-end OAI
+end ExoticFourSphere

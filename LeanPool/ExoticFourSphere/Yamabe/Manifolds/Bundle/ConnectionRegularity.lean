@@ -12,12 +12,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Tangent
 
-namespace OAI
-
 /-!
 # Connection regularity
 
-Tests in local frames (`smoothConnectionWithin_iff_smoothSectionWithin_potentialWithin`), propagation of regularity
+Tests in local frames (`smoothConnectionWithin_iff_smoothSectionWithin_potentialWithin`),
+propagation of regularity
 (`SmoothConnectionWithin.eventually`), and preservation by gauge, pullback and change of
 structure group. Regularity also transfers backwards if the morphism on
 Lie algebras has a continuous linear left inverse (`smoothConnectionWithin_push_iff`).
@@ -26,6 +25,8 @@ The difference of two smooth connections is a smooth adjoint-valued
 one-form, and adding a smooth one-form preserves smoothness.
 See Exists for global existence of smooth connections.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -74,7 +75,8 @@ theorem SmoothConnectionWithin.congr_of_eventuallyEq (hA : P.SmoothConnectionWit
 
 @[aos]
 theorem smoothConnectionWithin_one_iff :
-    (1 : Bundle X G).SmoothConnectionWithin n A s x ↔ ((tangentBundle X).hom 1).SmoothSectionWithin n A s x := by
+    (1 : Bundle X G).SmoothConnectionWithin n A s x ↔ ((tangentBundle X).hom
+      1).SmoothSectionWithin n A s x := by
   rw [SmoothConnectionWithin, show (1 : Bundle X G).frame x = 1 by rfl, one_potentialWithin_one]
 
 @[aos, jet]
@@ -84,7 +86,8 @@ theorem smoothConnectionWithin_one_zero :
 
 private theorem smoothSectionWithin_adSub_iff :
     ((tangentBundle X).hom P.ad).SmoothSectionWithin n (A - B) s x ↔
-      ((tangentBundle X).hom 1).SmoothSectionWithin n (P.potentialWithin (P.frame x) A s - P.potentialWithin (P.frame x) B s) s x := by
+      ((tangentBundle X).hom 1).SmoothSectionWithin n (P.potentialWithin (P.frame x) A s -
+        P.potentialWithin (P.frame x) B s) s x := by
   unfold SmoothSectionWithin
   apply iff_of_eq
   congr 1
@@ -113,7 +116,8 @@ theorem SmoothConnectionWithin.add (hA : P.SmoothConnectionWithin n A s x)
 
 theorem SmoothConnectionWithin.mono_of_mem_nhdsWithin [RegularModel X 1]
     (hA : P.SmoothConnectionWithin n A s x)
-    {r : Set X} (hx : x ∈ r) (hr : UniqueDiffOnLeaves r) (hs : UniqueDiffOnLeaves s) (hrs : s ∈ 𝓝[r] x)
+    {r : Set X} (hx : x ∈ r) (hr : UniqueDiffOnLeaves r) (hs : UniqueDiffOnLeaves s) (hrs
+      : s ∈ 𝓝[r] x)
     (hP : P.RegularWithin 1 s x) : P.SmoothConnectionWithin n A r x := by
   have heq : P.potentialWithin (P.frame x) A r =ᶠ[𝓝[r] x] P.potentialWithin (P.frame x) A s := by
     have hfr := hP.eventually_frame.filter_mono (nhdsWithin_le_of_mem hrs)
@@ -170,8 +174,10 @@ private theorem smoothSectionWithin_potentialWithin_change (hx : x ∈ s) (hs : 
 theorem smoothConnectionWithin_iff_smoothSectionWithin_potentialWithin (hx : x ∈ s)
     (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin (n + 1) s x)
     (hg : P.SmoothFrameWithin (n + 1) g s x) :
-    P.SmoothConnectionWithin n A s x ↔ ((tangentBundle X).hom 1).SmoothSectionWithin n (P.potentialWithin g A s) s x :=
-  ⟨smoothSectionWithin_potentialWithin_change hx hs hP smoothFrameWithin_frame hg, smoothSectionWithin_potentialWithin_change hx hs hP hg smoothFrameWithin_frame⟩
+    P.SmoothConnectionWithin n A s x ↔ ((tangentBundle X).hom 1).SmoothSectionWithin n
+      (P.potentialWithin g A s) s x :=
+  ⟨smoothSectionWithin_potentialWithin_change hx hs hP smoothFrameWithin_frame hg,
+    smoothSectionWithin_potentialWithin_change hx hs hP hg smoothFrameWithin_frame⟩
 
 @[aos, jet]
 theorem SmoothConnectionWithin.potentialWithin (hA : P.SmoothConnectionWithin n A s x)
@@ -196,7 +202,8 @@ theorem SmoothConnectionWithin.gaugeWithin (hA : P.SmoothConnectionWithin n A s 
     (hP : P.RegularWithin (n + 1) s x) (hQ : Q.RegularWithin (n + 1) s x)
     (hu : P.SmoothBundleMapWithin Q (n + 1) u s x) :
     Q.SmoothConnectionWithin n (P.gaugeWithin Q u A s) s x := by
-  apply (smoothConnectionWithin_iff_smoothSectionWithin_potentialWithin hx hs hQ (hu.act smoothFrameWithin_frame)).mpr
+  apply (smoothConnectionWithin_iff_smoothSectionWithin_potentialWithin hx hs hQ (hu.act
+    smoothFrameWithin_frame)).mpr
   have heq : Q.potentialWithin (u * P.frame x) (P.gaugeWithin Q u A s) s
       =ᶠ[𝓝[s] x] P.potentialWithin (P.frame x) A s := by
     filter_upwards [eventually_mem_nhdsWithin, hP.eventually, hQ.eventually,
@@ -220,7 +227,8 @@ theorem smoothConnectionWithin_gaugeWithin_iff (hx : x ∈ s) (hs : UniqueDiffOn
 theorem RegularWithin.exists_smoothConnectionWithin (hP : P.RegularWithin (n + 1) s x)
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) :
     ∃ A, P.SmoothConnectionWithin n A s x :=
-  ⟨_, smoothConnectionWithin_one_zero.gaugeWithin hx hs regularWithin_one hP smoothFrameWithin_frame.smoothBundleMapWithin⟩
+  ⟨_, smoothConnectionWithin_one_zero.gaugeWithin hx hs regularWithin_one hP
+    smoothFrameWithin_frame.smoothBundleMapWithin⟩
 
 end
 
@@ -271,7 +279,8 @@ theorem SmoothConnectionWithin.pullWithin' (hA : P.SmoothConnectionWithin n A s 
       eventually_eventually_nhdsWithin.mpr hm,
       hft.eventually hP.eventually_frame] with z hz hf hm hfr
     exact potentialWithin_pullWithin' hz ht hs (hf.of_le one_le_succ) hm hfr A
-  exact (SmoothSectionWithin.connPullW hA hy ht hf hm).congr_of_eventuallyEq heq (heq.eq_of_nhdsWithin hy)
+  exact (SmoothSectionWithin.connPullW hA hy ht hf hm).congr_of_eventuallyEq heq
+    (heq.eq_of_nhdsWithin hy)
 
 @[aos]
 theorem SmoothConnectionWithin.pullWithin (hA : P.SmoothConnectionWithin n A s (f y))
@@ -287,7 +296,8 @@ end
 theorem smoothConnectionWithin_push_iff [RegularModel X 1] (ρ : G →G H)
     (hsplit : ∃ l : Lie H →L[ℝ] Lie G, Function.LeftInverse l ρ.dLie)
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin 1 s x) :
-    (P.push ρ).SmoothConnectionWithin n (Connection.push ρ A) s x ↔ P.SmoothConnectionWithin n A s x := by
+    (P.push ρ).SmoothConnectionWithin n (Connection.push ρ A) s x ↔ P.SmoothConnectionWithin n A
+      s x := by
   refine ⟨?_, fun h => h.push ρ hx hs hP⟩
   rintro h
   obtain ⟨l, hl⟩ := hsplit
@@ -314,7 +324,8 @@ theorem SmoothConnectionAt.eventually [RegularModel X 1] [RegularModel X (n + 1)
     (hA : P.SmoothConnectionAt n A x)
     (hP : P.RegularAt (n + 1) x) :
     ∀ᶠ y in 𝓝 x, P.SmoothConnectionAt n A y := by
-  simpa only [nhdsWithin_univ, SmoothConnectionAt] using SmoothConnectionWithin.eventually hA uniqueDiffOnLeaves_univ hP
+  simpa only [nhdsWithin_univ, SmoothConnectionAt] using SmoothConnectionWithin.eventually hA
+    uniqueDiffOnLeaves_univ hP
 
 variable [RegularModel X 1]
 
@@ -334,7 +345,8 @@ theorem SmoothConnection.smoothConnectionWithin (hA : P.SmoothConnection n A)
   (hA x).smoothConnectionWithin hx hs (hP x)
 
 theorem SmoothConnectionOn.mono (hA : P.SmoothConnectionOn n A s)
-    {r : Set X} (hr : UniqueDiffOnLeaves r) (hs : UniqueDiffOnLeaves s) (hrs : r ⊆ s) (hP : P.RegularOn 1 s) :
+    {r : Set X} (hr : UniqueDiffOnLeaves r) (hs : UniqueDiffOnLeaves s) (hrs : r ⊆ s) (hP
+      : P.RegularOn 1 s) :
     P.SmoothConnectionOn n A r :=
   fun x hx => (hA x (hrs hx)).mono hx hr hs hrs (hP x (hrs hx))
 
@@ -361,4 +373,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

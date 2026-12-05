@@ -9,19 +9,19 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.LocalDiffeomorphism
 
 /-! Differentials of parameterized maps and their restrictions to slices. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
 variable {X Y Z W E F : Type}
- [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y] [TopologicalSpace Z] [SmoothRetract Z] [TopologicalSpace W] [SmoothRetract W]
+ [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y] [TopologicalSpace
+   Z] [SmoothRetract Z] [TopologicalSpace W] [SmoothRetract W]
  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
@@ -35,7 +35,8 @@ lemma SurjectiveDifferential.slice (h : SurjectiveDifferential f x) (a : SmoothA
  obtain ⟨r, e⟩ := split_left (LinearMap.ker a.tangentMap).subtype (by exact Subtype.val_injective)
  let l u := r (projectTangent x (embed u))
  have b : SmoothAt l x := by unfold l; fun_prop
- refine ⟨l, ImmersionAt.localDiffeoAt_of_dim_eq ⟨a.mk b,?_⟩ (by rw [localDim_split, localDim_eq_finrank]; exact d.symm)⟩
+ refine ⟨l, ImmersionAt.localDiffeoAt_of_dim_eq ⟨a.mk b,?_⟩ (by rw [localDim_split,
+   localDim_eq_finrank]; exact d.symm)⟩
  intro v m w
  rw [differential_apply_mk a b] at w
  have o := congrArg Prod.fst w
@@ -44,7 +45,8 @@ lemma SurjectiveDifferential.slice (h : SurjectiveDifferential f x) (a : SmoothA
  have j : differential l x v = u := by
    have g : projectTangent x v = p := Subtype.ext (tangentSpace_eq.1 m)
    calc
-    differential l x v = r (projectTangent x v) := by simp [differentialProc, l, tangentSpace_eq.1 m]
+    differential l x v = r (projectTangent x v) := by simp [differentialProc, l,
+      tangentSpace_eq.1 m]
     _ = u := by rw[g]; exact e u
  rw[j, Prod.mk.injEq] at w
  exact congrArg (fun u => u.val.val) w.2
@@ -66,7 +68,8 @@ lemma SurjectiveDifferential.near (h:SurjectiveDifferential f x)(a:SmoothAt f x)
     ∀ᶠ u in 𝓝 x, SurjectiveDifferential f u:=by
  obtain ⟨l, z⟩ := h.slice a
  filter_upwards [z.near] with u p
- exact p.surjectiveDifferential.fst (p.smoothAt.thenComp (SmoothAt.fst _)) (p.smoothAt.thenComp (SmoothAt.snd _))
+ exact p.surjectiveDifferential.fst (p.smoothAt.thenComp (SmoothAt.fst _)) (p.smoothAt.thenComp
+   (SmoothAt.snd _))
 
 section
 variable {g : Z×X → Y} {z : Z}
@@ -95,7 +98,8 @@ lemma differential_apply_track (a : SmoothAt g (z, x)) (v : Ambient (Z×X)) :
  unfold track; simp only [differentialProc]
 
 lemma differential_apply_sum (a : SmoothAt g (z, x)) (v : Ambient (Z×X)) :
-    differential g (z, x) v = differential (fun u => g (u, x)) z v.1 + differential (fun u => g (z, u)) x v.2 := by
+    differential g (z, x) v = differential (fun u => g (u, x)) z v.1 + differential (fun u =>
+      g (z, u)) x v.2 := by
  rw[differential_apply_left a, differential_apply_right a,←map_add]; simp
 
 lemma track_injectiveDifferential (a : SmoothAt g (z, x)) :
@@ -103,7 +107,8 @@ lemma track_injectiveDifferential (a : SmoothAt g (z, x)) :
  constructor
  · intro h v w d
    have m := h (0, v) (tangentSpace_split.mpr ⟨zero_mem _, w⟩) (by
-     rw[differential_apply_track a]; exact Prod.ext (map_zero _) ((differential_apply_right a v).symm.trans d))
+     rw[differential_apply_track a]; exact Prod.ext (map_zero _) ((differential_apply_right a
+       v).symm.trans d))
    exact congrArg Prod.snd m
  · intro h v q e
    obtain ⟨i, j⟩ := tangentSpace_split.mp q
@@ -160,10 +165,12 @@ lemma LocalDiffeoAt.track (a : LocalDiffeoAt (fun u => g (z, u)) x) (b : SmoothA
  ⟨a.toImmersionAt.track b, (track_surjectiveDifferential b).2 a.surjectiveDifferential⟩
 lemma ImmersionAt.of_track (a : ImmersionAt (DifferentialTopology.track g) (z, x)) :
     ImmersionAt (fun u => g (z, u)) x :=
- ⟨(track_smoothAt.1 a.smoothAt).right, (track_injectiveDifferential (track_smoothAt.1 a.smoothAt)).1 a.injectiveDifferential⟩
+ ⟨(track_smoothAt.1 a.smoothAt).right, (track_injectiveDifferential (track_smoothAt.1
+   a.smoothAt)).1 a.injectiveDifferential⟩
 lemma LocalDiffeoAt.of_track (a : LocalDiffeoAt (DifferentialTopology.track g) (z, x)) :
     LocalDiffeoAt (fun u => g (z, u)) x :=
- ⟨a.toImmersionAt.of_track, (track_surjectiveDifferential (track_smoothAt.1 a.smoothAt)).1 a.surjectiveDifferential⟩
+ ⟨a.toImmersionAt.of_track, (track_surjectiveDifferential (track_smoothAt.1 a.smoothAt)).1
+   a.surjectiveDifferential⟩
 end
 
 end DifferentialTopology
@@ -172,4 +179,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

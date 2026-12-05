@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Model
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusQuotient
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-namespace OAI
-
 /-!
 # Circle and torus, instances
 
@@ -20,6 +18,8 @@ are identity.
 
 `UnitAddTorus ι` inherits via Pi instances when `[Fintype ι]`.
 -/
+
+namespace ExoticFourSphere
 
 open Filter Set Topology
 
@@ -101,7 +101,7 @@ private lemma smoothWithin_ctor {X Y : Type*} [TopologicalSpace X] [Space X]
     refine Eventually.of_forall fun t => ⟨(hg _).contDiffAt, fun m _ => ?_⟩
     exact (((hg m).continuous_iteratedFDeriv le_rfl).comp continuous_snd).continuousAt
 
-lemma smoothWithin_coord_circle {x y : UnitAddCircle} {s} (h : ‖y-x‖ < 1/2) :
+lemma smoothWithin_coord_circle {x y : UnitAddCircle} {s} (h : ‖y - x‖ < 1 / 2) :
     SmoothWithin n (coord x) s y := by
   apply smoothWithin_ctor
   filter_upwards [((continuous_id.sub continuous_const).norm.continuousAt (x := y)).eventually
@@ -120,11 +120,14 @@ private lemma smoothWithin_chartInverse_circle (x : UnitAddCircle) (s y) :
     SmoothWithin n (chartInverse x) s y := by
   apply smoothWithin_ctor
   refine Eventually.of_forall fun z => ⟨?_, fun w => w.2 - z.2, ?_, ?_⟩
-  · exact (((AddCircle.continuous_mk' (1 : ℝ)).comp continuous_snd).add continuous_const).continuousAt
+  · exact (((AddCircle.continuous_mk' (1 : ℝ)).comp continuous_snd).add
+    continuous_const).continuousAt
   · exact fun _ => contDiff_snd.sub contDiff_const
-  · filter_upwards [continuousAt_snd.eventually (Metric.ball_mem_nhds _ (show 0 < (1 : ℝ)/2 by norm_num))] with w hw
+  · filter_upwards [continuousAt_snd.eventually (Metric.ball_mem_nhds _ (show 0 < (1
+    : ℝ)/2 by norm_num))] with w hw
     change w.2 - z.2 = circleLog (w.2+x-(z.2+x))
-    rw [add_sub_add_right_eq_sub, ← AddCircle.coe_sub, circleLog_coe (by simpa [Metric.mem_ball, Real.dist_eq] using hw)]
+    rw [add_sub_add_right_eq_sub, ← AddCircle.coe_sub, circleLog_coe (by simpa [Metric.mem_ball,
+      Real.dist_eq] using hw)]
 
 lemma smooth_coe_circle : Smooth n (fun x : ℝ => (x : UnitAddCircle)) := by
   intro x
@@ -143,7 +146,8 @@ instance : RegularModel UnitAddCircle n where
     intro y _
     change (circleLog (y-x) : UnitAddCircle) + x = y
     simp
-  smoothOn_coord x y hy := smoothWithin_coord_circle (by simpa [chartSource_circle, Metric.mem_ball, dist_eq_norm] using hy)
+  smoothOn_coord x y hy := smoothWithin_coord_circle (by simpa [chartSource_circle,
+    Metric.mem_ball, dist_eq_norm] using hy)
   smoothOn_chartInverse x y _ := smoothWithin_chartInverse_circle x _ y
   uniqueDiff x y := by rw [leafTarget_circle_aux]; exact Metric.isOpen_ball.uniqueDiffOn
   denseInterior x y := by
@@ -174,7 +178,8 @@ lemma leafTarget_torus (x : UnitAddTorus ι) :
   · intro t ht
     have hs : ‖t‖ < 1/2 := by simpa [Metric.mem_ball] using ht
     refine ⟨torusQuotient t + x, ⟨?_, Unparameterized.leaf _ _⟩, ?_⟩
-    · rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_right, ← norm_torusLog, torusLog_torusQuotient hs]
+    · rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_right, ← norm_torusLog,
+      torusLog_torusQuotient hs]
       exact hs
     · rw [coord_torus, add_sub_cancel_right, torusLog_torusQuotient hs]
 
@@ -184,4 +189,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

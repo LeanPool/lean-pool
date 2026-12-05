@@ -12,13 +12,13 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothPaths
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentFrame
 import Mathlib.Analysis.ODE.ExistUnique
 
-namespace OAI
-
 /-!
 # Parallel determination
 
 A parallel section on a connected half-manifold is determined by its value anywhere.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -43,7 +43,7 @@ private theorem ode_zero_iff
     change f =ᶠ[𝓝 t] fun _ => 0
     obtain ⟨K, hK⟩ := exists_gt ‖A t‖₊
     apply ODE_solution_unique_of_eventually (v := fun s => A s) (K := K) (s := fun _ => univ)
-    · filter_upwards [hA.nnnorm.eventually (gt_mem_nhds hK)] with s hs
+    · filter_upwards [hA.nnNorm.eventually (gt_mem_nhds hK)] with s hs
       exact ((A s).lipschitzWith.weaken hs.le).lipschitzOnWith
     · simpa using hf
     · filter_upwards with s
@@ -73,7 +73,8 @@ private theorem zero_on_line {P : VectorBundle ℝ V} {A : VectorConnection ℝ 
   have hd : ∀ᶠ s in 𝓝 t, HasDerivAt f ((-(B s 1)) (f s)) s := by
     filter_upwards [hf.eventually, (hP t).eventually_frame] with s hs hfr
     have eq : (1 : VectorBundle ℝ V).covariantDerivative B f s = 0 := by
-      refine (Bundle.covariantDerivativeWithin_potentialWithin (A := A) (mem_univ s) uniqueDiffOnLeaves_univ (hP s).self hfr (hv s)).trans ?_
+      refine (Bundle.covariantDerivativeWithin_potentialWithin (A :=
+        A) (mem_univ s) uniqueDiffOnLeaves_univ (hP s).self hfr (hv s)).trans ?_
       rw [show P.covariantDerivativeWithin A v univ s = 0 from congrFun h s]
       simp
     rw [Bundle.covariantDerivative, Bundle.one_covariantDerivativeWithin] at eq
@@ -110,11 +111,12 @@ theorem Bundle.Regular.ext_covariantDerivative (hP : P.Regular 1) (hA : P.Smooth
   apply sub_eq_zero.mp
   refine hP.parallel_zero hA (hv.sub hw) ?_ (x := x) (by simp [hx])
   funext y
-  exact (Bundle.covariantDerivativeWithin_sub (mem_univ y) uniqueDiffOnLeaves_univ (hv _) (hw _)).trans
+  exact (Bundle.covariantDerivativeWithin_sub (mem_univ y) uniqueDiffOnLeaves_univ (hv _) (hw
+    _)).trans
     (sub_eq_zero.mpr (congrFun h y))
 
 end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

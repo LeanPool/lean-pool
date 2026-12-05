@@ -4,14 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: OpenAI
 -/
 module
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockGeometry.Formulas
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ProductGeometry.SurfaceCalibration
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframePairIdentities
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ArcTorus.RestorationBand
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ProductGeometry.SurfacePants
-
-namespace OAI
 
 /-!
 # Gluing the recipes
@@ -34,6 +33,8 @@ R tends to infinity, uniformly with respect to threshold.
 This allows the `glue` result of `Germ` to be applied.
 -/
 
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.Surgery.BlockGeometry
 
@@ -41,7 +42,6 @@ open Set Filter Topology
 open Manifolds hiding pullForm
 open scoped Yamabe.NormedInstances
 
-set_option autoImplicit false
 
 open ProductGeometry BlockPoint
 open Klein (width)
@@ -68,7 +68,8 @@ theorem toric_first (hf : ToricCorner.SectorConditions C S R ε δ f)
     (hamt : a.x.seam.amt = 0)
     (edge : δ ≤ z.2.1 ∨ (a.x.pace = .special ∧ thin R (0.55*S) ≤ z.2.1)) :
     Same z (toric f a)
-      (fun _ y => SurfaceCalibration.prod (pinchedCollar (a.x.pace.base S R) y.1.1) (cusp y.2.1)) := by
+      (fun _ y => SurfaceCalibration.prod (pinchedCollar (a.x.pace.base S R) y.1.1) (cusp
+        y.2.1)) := by
   apply (toric_plain hf ha hz edge).trans
   unfold Same
   filter_upwards [(continuous_snd.fst.tendsto z).eventually (lt_mem_nhds hy)] with y hy D
@@ -79,7 +80,8 @@ theorem toric_second (hf : ToricCorner.SectorConditions C S R ε δ f) (s : Sect
     (hx : 0 < z.1.1)
     (edge : δ ≤ z.1.1 ∨ (s.prev.ray.pace = .special ∧ thin R (0.55*S) ≤ z.1.1)) :
     Same z (toric f s.toricLabel)
-      (fun _ y => SurfaceCalibration.prod (cusp y.1.1) (pinchedCollar (s.prev.ray.pace.base S R) y.2.1)) := by
+      (fun _ y => SurfaceCalibration.prod (cusp y.1.1) (pinchedCollar (s.prev.ray.pace.base S R)
+        y.2.1)) := by
   apply (toric_swap hf s.valid_toricLabel hz).trans
   have h := toric_first hf s.valid_toricLabel.swap (swap_quad hz) hx rfl edge
   apply (h.pull (show ContinuousAt Prod.swap z from continuous_swap.continuousAt)).trans
@@ -110,8 +112,10 @@ theorem Parameters.cusp_corner (p : Parameters) (s : Sector)
 theorem Parameters.exceptional (p : Parameters) {R : ℝ}
     (hf : ToricCorner.SectorConditions p.C p.S R p.ε (p.δ R) (p.f R))
     {s : Sector} (hs : s.fan = 4) (D : ℝ) (hz : z ∈ quad) :
-    p.piece s.toricLabel R D z = SurfaceCalibration.prod (pinchedCollar (thin R 1) z.1.1) (pinchedCollar (thin R 1) z.2.1) := by
-  have eq := (hf.point D s.valid_toricLabel (p := ToricCorner.momentum z) hz.1 hz.2).exceptional (by simp [hs])
+    p.piece s.toricLabel R D z = SurfaceCalibration.prod (pinchedCollar (thin R 1) z.1.1)
+      (pinchedCollar (thin R 1) z.2.1) := by
+  have eq := (hf.point D s.valid_toricLabel (p := ToricCorner.momentum z) hz.1 hz.2).exceptional
+    (by simp [hs])
   unfold Parameters.piece BlockGeometry.toric
   rw [eq]
   exact weave_pairPin (ToricCorner.thin_pos ..)
@@ -131,7 +135,8 @@ def cylinder (i : Fin 3) : CornerCoord → CollarProduct :=
 
 theorem cylinder_localDiffeomorphismAt (i : Fin 3) {z : CornerCoord} (hz : |z.2.1| < width) :
     LocalDiffeomorphismAt ⊤ (cylinder i) z :=
-  LocalDiffeomorphismAt.prodMap (x := z.1) LocalDiffeomorphismAt.id (Pants.cuff_invLocalDiffeomorphismAt i hz).localDiffeomorphismAt
+  LocalDiffeomorphismAt.prodMap (x := z.1) LocalDiffeomorphismAt.id
+    (Pants.cuff_invLocalDiffeomorphismAt i hz).localDiffeomorphismAt
 
 namespace Parameters
 
@@ -140,7 +145,8 @@ variable (p : Parameters) {z : CornerCoord}
 /-- The toric formula is plain for standard positive second momentum. -/
 theorem eventually_plain {a : ToricCorner.Sector} (ha : a.Valid) (hy : 0 < z.2.1) :
     ∀ᶠ t in near quad z, Same t.2 (p.piece a t.1)
-      (fun _ y => ToricCorner.signedCalibration (a.x.seam.plain (a.x.pace.base p.S t.1)) (ToricCorner.momentum y)) := by
+      (fun _ y => ToricCorner.signedCalibration (a.x.seam.plain (a.x.pace.base p.S t.1))
+        (ToricCorner.momentum y)) := by
   obtain ⟨b, bp, by'⟩ := exists_between hy
   filter_upwards [time p.toric, here, time (p.shrink.eventually (gt_mem_nhds bp)),
     space ((continuous_snd.fst.tendsto z).eventually (lt_mem_nhds by'))]
@@ -201,7 +207,8 @@ theorem overlap_second (s : Sector)
       (p.collars.target_toric _) rfl ⟨hz.2, hz.1⟩ hy hx hs
   apply (ov.pull LocalDiffeomorphismAt.swap.smoothAt (.of_forall fun _ => swap_quad)).trans
   have hg : SmoothAt ⊤ (sectorMap s ∘ Prod.swap) z.swap :=
-    SmoothAt.comp_of_eq (localDiffeomorphismAt_sectorMap s hz).smoothAt LocalDiffeomorphismAt.swap.smoothAt rfl
+    SmoothAt.comp_of_eq (localDiffeomorphismAt_sectorMap s hz).smoothAt
+      LocalDiffeomorphismAt.swap.smoothAt rfl
   exact along_along _ LocalDiffeomorphismAt.swap.smoothAt hg
 
 end Parameters
@@ -218,7 +225,8 @@ theorem face_cusped (E : Edge) {x : CollarProduct} (hx : x.2 ∈ interior Pants.
   filter_upwards [p.change_pitch E.cut ((p.panels_ok E).band hx)] with t h ht
   exact Eventually.mono (h ht) fun _ h _ => h
 
-theorem agree_cusped (E : Edge) {x : CollarProduct} (h : 0 < x.1.1) (hx : x.2 ∈ interior Pants.core) :
+theorem agree_cusped (E : Edge) {x : CollarProduct} (h : 0 < x.1.1) (hx
+  : x.2 ∈ interior Pants.core) :
     Agrees half x (p.face E) (fun _ _ => CollarSystem.cusped) := by
   have ht : Tendsto (fun R => p.pitch E.cut R ^ (0.6 : ℝ)) atTop (𝓝 0) := by
     exact (p.pitch_small E.cut).rpow_const_nhds_zero (by norm_num)
@@ -262,7 +270,8 @@ private theorem edge_cusp (E : Edge) (R D : ℝ) (x : CollarProduct) (hx : x.1.1
       ContinuousLinearMap.ext (diff_secondMap e hw)
     change SignedCalibration.pull (diff (secondMap e) x)
       (SurfaceCalibration.prod (pantsStatic x.2) (pantsStatic (Pants.cuff e.cuff x.1))) = _
-    rw [h, SignedCalibration.pull_comp, SurfaceCalibration.pull_prod_swap, SurfaceCalibration.pull_prodMap, SurfaceCalibration.pull_id,
+    rw [h, SignedCalibration.pull_comp, SurfaceCalibration.pull_prod_swap,
+      SurfaceCalibration.pull_prodMap, SurfaceCalibration.pull_id,
       cuff_cusp _ hx]
     rfl
 
@@ -276,7 +285,8 @@ private theorem sector_cusp (s : Sector) (R D : ℝ) (z : CornerCoord)
       (diff (Pants.cuff s.edge.cuff) z.1).prodMap (diff (Pants.cuff s.cuff) z.2) :=
     ContinuousLinearMap.ext (diff_sectorMap s hw)
   change SignedCalibration.pull (diff (sectorMap s) z)
-    (SurfaceCalibration.prod (pantsStatic (Pants.cuff s.edge.cuff z.1)) (pantsStatic (Pants.cuff s.cuff z.2))) = _
+    (SurfaceCalibration.prod (pantsStatic (Pants.cuff s.edge.cuff z.1)) (pantsStatic (Pants.cuff
+      s.cuff z.2))) = _
   rw [h, SurfaceCalibration.pull_prodMap, cuff_cusp _ hx, cuff_cusp _ hy]
 
 namespace Parameters
@@ -367,7 +377,8 @@ theorem build : ∃ w, Assembled p w := by
     have hzw := hz.mem_box width_pos
     have h := hw _ ((sectorMap_mem_core s hzw).mpr ⟨hz.1.ge, hz.2.ge⟩)
     rw [part_tip s hz] at h
-    exact ((agree_chart (invLocalDiffeomorphismAt_sectorMap s hzw) (sector_maps s hzw)).mp h.symm).symm
+    exact ((agree_chart (invLocalDiffeomorphismAt_sectorMap s hzw) (sector_maps s hzw)).mp
+      h.symm).symm
 
 end Parameters
 
@@ -509,4 +520,4 @@ end Yamabe.Surgery.BlockGeometry
 
 end
 
-end OAI
+end ExoticFourSphere

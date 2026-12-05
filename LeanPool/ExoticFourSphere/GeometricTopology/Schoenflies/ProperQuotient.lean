@@ -8,9 +8,10 @@ module
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.OpenCell.Recognition
 
-/-! A proper surjection is a homeomorphism away from its exceptional fibers. A neighborhood embedding lifts across an isolated fiber. -/
+/-! A proper surjection is a homeomorphism away from its exceptional fibers. A neighborhood
+embedding lifts across an isolated fiber. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 /-!
@@ -24,15 +25,18 @@ namespace GeometricTopology.Schoenflies
 open Topology Filter Set Function TopologicalSpace Metric
 noncomputable section
 structure ProperQuotient (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y] (S : Set Y) where
+ /-- F of `ProperQuotient`, of type `X → Y`. -/
  f : X → Y
  surjective : Surjective f
  proper : IsProperMap f
  injective_off : ∀ x x', f x = f x' → f x ∉ S → x = x'
 
 namespace ProperQuotient
-variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {S : Set Y} (c : ProperQuotient X Y S)
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {S : Set Y} (c
+  : ProperQuotient X Y S)
+/-- Abbreviation for `c.f ⁻¹' {y}`. -/
 abbrev fiber (y : Y) := c.f ⁻¹' {y}
-@[simp] theorem mem_fiber (x : X) (y : Y) : x ∈ c.fiber y ↔ c.f x = y := Iff.rfl
+theorem mem_fiber (x : X) (y : Y) : x ∈ c.fiber y ↔ c.f x = y := Iff.rfl
 theorem fiber_nonempty (y : Y) : (c.fiber y).Nonempty := c.surjective y
 variable (N : Set X) (a : Y)
 theorem exists_preimage_subset (oN : IsOpen N) (na : c.fiber a ⊆ N) :
@@ -44,8 +48,11 @@ theorem exists_preimage_subset (oN : IsOpen N) (na : c.fiber a ⊆ N) :
  by_contra h
  exact hx (mem_image_of_mem _ h)
 
+/-- Regular target defined by `Sᶜ`. -/
 def regularTarget : Set Y := Sᶜ
+/-- Abbreviation for `c.f ⁻¹' Sᶜ`. -/
 abbrev regularSource : Set X := c.f ⁻¹' Sᶜ
+/-- Abbreviation for `(Sᶜ).restrictPreimage c.f`. -/
 abbrev regularMap : c.regularSource → (Sᶜ : Set Y) := (Sᶜ).restrictPreimage c.f
 
 theorem proper_regularMap : IsProperMap c.regularMap := c.proper.restrictPreimage _
@@ -56,7 +63,8 @@ theorem bijective_regularMap : Bijective c.regularMap := by
  obtain ⟨x, e⟩ := c.surjective y.val
  exact ⟨⟨x, mem_preimage.mpr (e ▸ y.prop)⟩, Subtype.ext e⟩
 def regularHomeomorph : c.regularSource ≃ₜ (Sᶜ:Set Y) :=
- (Equiv.ofBijective _ c.bijective_regularMap).toHomeomorphOfContinuousClosed c.proper_regularMap.continuous
+ (Equiv.ofBijective _ c.bijective_regularMap).toHomeomorphOfContinuousClosed
+   c.proper_regularMap.continuous
   c.proper_regularMap.isClosedMap
 
 lemma map_regularHomeomorph_symm (y : (Sᶜ : Set Y)) : c.f (c.regularHomeomorph.symm y) = y :=
@@ -65,6 +73,7 @@ end ProperQuotient
 
 -- plunging between chutes.
 structure NeighborhoodEmbedding {Y : Type*} [TopologicalSpace Y] (S : Set Y) (a : Y) where
+ /-- H of `NeighborhoodEmbedding`, of type `Y → Y`. -/
  h : Y → Y
  openEmbedding : IsOpenEmbedding h
  locally_id : h =ᶠ[𝓝 a] id
@@ -76,8 +85,10 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {S : Set Y} {a 
 @[simp] theorem fixes_point : p.h a = a := p.locally_id.eq_of_nhds
 
 open scoped Classical in
+/-- Lift defined by `if t : c.f x = a then x else`. -/
 def lift (x : X) : X := if t : c.f x = a then x else
- ((c.regularHomeomorph.symm (⟨p.h (c.f x), fun u => t (p.avoids_other_fibers _ u)⟩ : (Sᶜ : Set Y))) : X)
+ ((c.regularHomeomorph.symm (⟨p.h (c.f x), fun u => t (p.avoids_other_fibers _ u)⟩ : (Sᶜ
+   : Set Y))) : X)
 
 theorem lift_eq_self {x : X} (e : c.f x = a) : p.lift c x = x := dite_eq_left e
 theorem map_lift (x : X) : c.f (p.lift c x) = p.h (c.f x) := by
@@ -105,15 +116,18 @@ theorem continuous_lift [T1Space Y] : Continuous (p.lift c) := by
    unfold ContinuousAt at t
    rw [e] at t
    filter_upwards [t q] with z w
-   rcases eq_or_ne (c.f z) a with E|E; exact p.lift_eq_self c E
-   exact c.injective_off _ _ ((p.map_lift ..).trans w.1) (by
-     rw [p.map_lift, w.1]; exact fun s => E (sE ⟨w.2, s⟩))
+   rcases eq_or_ne (c.f z) a with E | E
+   · exact p.lift_eq_self c E
+   · exact c.injective_off _ _ ((p.map_lift ..).trans w.1) (by
+       rw [p.map_lift, w.1]
+       exact fun s => E (sE ⟨w.2, s⟩))
  -- off f⁻¹'a open domain
  let U : Set X := c.f ⁻¹' (({a} : Set Y)ᶜ)
  let e' (x : U) : (Sᶜ : Set Y) := ⟨p.h (c.f x), fun s => x.prop (p.avoids_other_fibers _ s)⟩
  have v : Continuous (fun z : U => p.lift c z.val) := by
    have h (z : U) : p.lift c z.val = (c.regularHomeomorph.symm (e' z)).val := dite_eq_right z.prop
-   simpa [h, Function.comp_def, e'] using (continuous_subtype_val.comp (c.regularHomeomorph.symm.continuous.comp
+   simpa [h, Function.comp_def, e'] using (continuous_subtype_val.comp
+     (c.regularHomeomorph.symm.continuous.comp
      ((p.openEmbedding.continuous.comp (c.proper.continuous.comp continuous_subtype_val)).subtype_mk
       (fun x : U => (e' x).prop))))
  have q : ContinuousOn (p.lift c) U := continuousOn_iff_continuous_domRestrict.mpr v
@@ -121,10 +135,12 @@ theorem continuous_lift [T1Space Y] : Continuous (p.lift c) := by
    (x := x) e)
 
 omit aO oE sE
+/-- Abbreviation for `c.f ⁻¹' range p.h`. -/
 abbrev localizedSource := c.f ⁻¹' range p.h
 theorem isOpen_localizedSource : IsOpen (c.localizedSource p) :=
     p.openEmbedding.isOpen_range.preimage c.proper.continuous
 
+/-- Localize defined by `⟨p.lift c x, ⟨c.f x, (p.map_lift c x).symm⟩⟩`. -/
 def localize (x : X) : c.localizedSource p := ⟨p.lift c x, ⟨c.f x, (p.map_lift c x).symm⟩⟩
 
 include oE aO sE
@@ -162,4 +178,4 @@ end GeometricTopology.Schoenflies
 
 end
 
-end OAI
+end ExoticFourSphere

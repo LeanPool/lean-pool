@@ -10,14 +10,14 @@ import Mathlib.Topology.Metrizable.Uniformity
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Tactic.Linarith
 
-namespace OAI
-
 /-!
 ## Approximate neighbourhood retraction
 
 A nonempty closed subspace of a metrizable space admits a (possibly discontinuous)
 retraction continuous at *each point in the subspace*. Use a near-minimizer of distance.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -62,4 +62,4 @@ end Yamabe.Cohomology.AlexanderSpanier
 
 end
 
-end OAI
+end ExoticFourSphere

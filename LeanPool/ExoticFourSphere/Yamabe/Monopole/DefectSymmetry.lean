@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeMoment
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorTensor
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
-namespace OAI
-
 /-!
 The pointwise (algebraic) part of two exterior derivative identities:
 
@@ -21,7 +19,7 @@ The pointwise (algebraic) part of two exterior derivative identities:
 Both with gauge curvature splitting in the self-dual components.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -135,7 +133,8 @@ lemma delta_lower {C : ℝ} (B : Spinor → Spinor →L[ℝ] ℝ)
     (neg_le_abs _).trans (norm_skew_le h p q)
   linear_combination hh (w 0) (w 1) + hh (w 2) (w 3)
 
-/-! Matching the connection equation right-hand sides after taking self-dual components components. -/
+/-! Matching the connection equation right-hand sides after taking self-dual components
+components. -/
 
 lemma rhs_sum_delta (B : Spinor → Spinor →L[ℝ] ℝ)
     (v : Spinor) (w : Fin 4 → Spinor) (F : DualityComponents GaugeAlgebra)
@@ -160,16 +159,15 @@ lemma rhs_sum_gamma (B : Spinor → Spinor →L[ℝ] ℂ)
 end Yamabe.Monopole.Defect.PointwiseIdentity
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 Gauge and phase equivariance of the currents, including the resulting
 infinitesimal equivariance used in the exterior derivative calculation.
 -/
 
-set_option autoImplicit false
 
 @[expose] public noncomputable section
 namespace Yamabe.Monopole.Defect.PointwiseIdentity
@@ -226,7 +224,8 @@ lemma NaturalReal.infEq [InfinitesimalGaugePaths] {B : Spinor → Spinor →L[�
     (hB : NaturalReal B) (T : GaugeAlgebra) (r : ℝ) :
     InfinitesimallyEquivariant B (both T r) (fun _ => 0) := by
   obtain ⟨z, g, ha, da, _⟩ := bothPath T r
-  refine InfinitesimallyEquivariant.of_path hB.smooth _ (fun _ y => y) ha da (fun _ => hasDerivAt_const ..) ?_
+  refine InfinitesimallyEquivariant.of_path hB.smooth _ (fun _ y => y) ha da (fun _ =>
+    hasDerivAt_const ..) ?_
   intro t v w
   simp only [hB.phase, hB.gauge]
 
@@ -234,7 +233,8 @@ lemma NaturalComplex.infEq [InfinitesimalGaugePaths] {B : Spinor → Spinor →L
     (hB : NaturalComplex B) (T : GaugeAlgebra) (r : ℝ) :
     InfinitesimallyEquivariant B (both T r) (fun y => -I * r * y) := by
   obtain ⟨z, g, ha, da, dz⟩ := bothPath T r
-  refine InfinitesimallyEquivariant.of_path hB.smooth _ (fun t y => (z t : ℂ)^2 * y) ha da dz.mul_const ?_
+  refine InfinitesimallyEquivariant.of_path hB.smooth _ (fun t y => (z t : ℂ)^2
+    * y) ha da dz.mul_const ?_
   intro t v w
   simp only [hB.phase, hB.gauge]
 
@@ -301,4 +301,4 @@ end Yamabe.Monopole.Defect.PointwiseIdentity
 
 end
 
-end OAI
+end ExoticFourSphere

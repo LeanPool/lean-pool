@@ -11,12 +11,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorCoordinates
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.PositivityCertificates
 import LeanPool.ExoticFourSphere.Yamabe.MomentMap.RepresentationTangent
 
-namespace OAI
-
 /-!
 The quadratic bounds in weight coordinates give intrinsic Hessian estimates on the spinor
 space.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Monopole.Calibration.Hessian
@@ -158,7 +158,8 @@ theorem weight_sum (x : GaugeAlgebra) :
 
 theorem weight_cross (x : DualityComponents GaugeAlgebra) :
     ∑ a, weight a*((x 1 a)^2 + (x 2 a)^2) =
-    ‖DualityComponents.partB (DualityComponents.crossPart x)‖^2 + 256*‖DualityComponents.partH (DualityComponents.crossPart x)‖^2 := by
+    ‖DualityComponents.partB (DualityComponents.crossPart x)‖^2 + 256*‖DualityComponents.partH
+      (DualityComponents.crossPart x)‖^2 := by
   simp only [mul_add, Finset.sum_add_distrib, weight_sum]
   simp [DualityComponents.norm_sq_eq_sum, Fin.sum_univ_three]
   ring
@@ -180,7 +181,8 @@ public theorem hessian (i : CalibratedOrbit) (ξ : Spinor)
 
 theorem sharp_dn (ξ : Spinor)
     (hn : ∀ T, inner ℂ (act T CalibratedOrbit.regularOrbit.v) ξ = 0) :
-    59/16 * ‖ξ‖^2 ≤ ‖DualityComponents.partB (dn ξ)‖^2 + 256 * ‖DualityComponents.partH (dn ξ)‖^2 := by
+    59/16 * ‖ξ‖^2 ≤ ‖DualityComponents.partB (dn ξ)‖^2 + 256 * ‖DualityComponents.partH (dn
+      ξ)‖^2 := by
   have hn' (a : Axis) : pairing (response (modl .regularOrbit) a) (toMomentCoordinates ξ) = 0 := by
     rw [rsp, pairing_toMomentCoordinates, herm_def, inner_smul_left, hn, mul_zero]
   have h := sharpEstimate (toMomentCoordinates ξ) hn'
@@ -191,7 +193,8 @@ theorem sharp_dn (ξ : Spinor)
 theorem basis_test (Y : Spinor)
     (h : ∀ a, omega Y (herm (GaugeAlgebra.basis a) CalibratedOrbit.regularOrbit.v) = 0)
     (T : GaugeAlgebra) : omega Y (herm T CalibratedOrbit.regularOrbit.v) = 0 := by
-  let L : GaugeAlgebra →L[ℝ] ℂ := ((omega Y).restrictScalars ℝ).comp (herm.flip CalibratedOrbit.regularOrbit.v)
+  let L : GaugeAlgebra →L[ℝ] ℂ := ((omega Y).restrictScalars ℝ).comp (herm.flip
+    CalibratedOrbit.regularOrbit.v)
   have h' : ∀ a, L (GaugeAlgebra.basis a) = 0 := h
   change L T = 0
   rw [← GaugeAlgebra.basis.sum_repr' T]
@@ -199,7 +202,8 @@ theorem basis_test (Y : Spinor)
 
 theorem tangent_iso (T U : GaugeAlgebra) :
     omega (act T CalibratedOrbit.regularOrbit.v) (act U CalibratedOrbit.regularOrbit.v) = 0 := by
-  have h : omega (herm T CalibratedOrbit.regularOrbit.v) (herm U CalibratedOrbit.regularOrbit.v) = 0 := by
+  have h : omega (herm T CalibratedOrbit.regularOrbit.v) (herm U CalibratedOrbit.regularOrbit.v)
+    = 0 := by
     refine basis_test _ (fun b => ?_) U
     rw [omega_skew, neg_eq_zero]
     refine basis_test _ (fun a => ?_) T
@@ -292,7 +296,8 @@ public theorem r_isom (g : Spinor →L[ℝ] Spinor) (hg : Isometry g)
     exact starProjection_inner_eq_zero ξ w ((h w).mp hw)
 
 public theorem r_bound (ξ : Spinor) :
-    ‖regA ξ‖^2 ≤ 1.1 * ‖DualityComponents.partB (dn ξ)‖^2 + 300 * ‖DualityComponents.partH (dn ξ)‖^2 := by
+    ‖regA ξ‖^2 ≤ 1.1 * ‖DualityComponents.partB (dn ξ)‖^2 + 300 * ‖DualityComponents.partH (dn
+      ξ)‖^2 := by
   have hx := (mem_K _).mp (para ξ)
   rw [map_sub, sub_eq_zero] at hx
   rw [proj_eq, norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0:ℝ)<2), hx]
@@ -335,4 +340,4 @@ end Yamabe.Monopole.Calibration.Hessian
 
 end
 
-end OAI
+end ExoticFourSphere

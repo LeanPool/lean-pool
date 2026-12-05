@@ -7,9 +7,12 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Clutching.CanonicalBundle
 
-namespace OAI
+/-!
+# Round Sphere: Canonical Bundles
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 public section
 
@@ -28,4 +31,4 @@ end Yamabe.RoundSphere.RoundGeometry
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -12,8 +12,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalCharts
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.FrameHolonomy.SeamCrossings
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockPoint.Topology
 
-namespace OAI
-
 /-!
 # Horizontal sections, III: descent and assembly
 
@@ -23,9 +21,10 @@ a `Clutch`, or quotient model. Finally we apply the analysis to the
 concrete block gluings.
 -/
 
+namespace ExoticFourSphere
+
 noncomputable section
 
-set_option autoImplicit false
 
 namespace Yamabe.Surgery.FrameHolonomy
 
@@ -233,7 +232,8 @@ theorem horizontal_patch : Horizontal (pull A R.q) (core ∩ R.q ⁻¹' R.S) L.p
 theorem patch_mark (e : Seam) :
     L.patch (markSource e) = L.seam e * L.patch (markTarget e) := by
   have hm := R.aw_mem e 0 basepoint_mem
-  have hf := (L.sections e.block).sewn_firstSection (hp _) e.cuff false (0, 0) basepoint (ribbon_zero _)
+  have hf := (L.sections e.block).sewn_firstSection (hp _) e.cuff false (0,
+    0) basepoint (ribbon_zero _)
     basepoint_mem.1.1.2 hm.1
   have hg := (L.sections e.dst.block).sewn_secondSection (hp _) e.dst.cuff e.flip (e.iso basepoint)
     (0, aw e 0 basepoint) (iso_side e basepoint_mem) (ribbon_zero _) hm.2
@@ -413,8 +413,10 @@ def assemble (K : Clutch (scene hS)) (L : BlockSections (scene hS) A)
     continuousOn_fst continuousOn_snd (fun _ hz =>
       ⟨hz.1.1.2, hz.1.2, ⟨hz.1.1.1, ribbon_core _ hz.1.2⟩, hz.2⟩)
   cornerSection_period s := (L.sections s.edge.block).cornerSection_period s.edge.cuff s.cuff
-  cornerSection_eq_firstSection s := (L.sections s.edge.block).cornerSection_firstSection s.edge.cuff s.cuff
-  cornerSection_eq_secondSection s := (L.sections s.edge.block).cornerSection_secondSection s.edge.cuff s.cuff
+  cornerSection_eq_firstSection s := (L.sections s.edge.block).cornerSection_firstSection
+    s.edge.cuff s.cuff
+  cornerSection_eq_secondSection s := (L.sections s.edge.block).cornerSection_secondSection
+    s.edge.cuff s.cuff
   cornerSection_arrival s := (scene hS).cornerSection_arrival s.edge s.cuff
   cornerSection_mem s a q b hq ha := (scene hS).cornerSection_mem s.edge s.cuff a q b hq
     (fun h => ha (slit_true h))
@@ -432,4 +434,4 @@ end Yamabe.Surgery.FrameHolonomy
 
 end
 
-end OAI
+end ExoticFourSphere

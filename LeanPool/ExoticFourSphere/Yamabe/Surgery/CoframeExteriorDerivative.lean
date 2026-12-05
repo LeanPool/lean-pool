@@ -9,17 +9,19 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ComplexWedge
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FormWedge
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Differentiate.Attributes
 
-namespace OAI
-
 /-! # Exterior derivative of complex wedge operations
 
-Also `dy` registrations (to use the tactic import `OAI.Yamabe.Manifolds.Differentiate.Rules` as well).
+Also `dy` registrations (to use the tactic import
+`ExoticFourSphere.Yamabe.Manifolds.Differentiate.Rules` as
+well).
 `open scoped Yamabe.Surgery.TopJet` here gives `jet` high priority rules to
-try for `SmoothSectionWithin ⊤` when asking for `SmoothSectionWithin 1` or `SmoothSectionWithin 2` (common `dy`
+try for `SmoothSectionWithin ⊤` when asking for `SmoothSectionWithin 1` or `SmoothSectionWithin
+2` (common `dy`
 side goals).
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public noncomputable section
 namespace Yamabe.Surgery
 open Manifolds Bundle
@@ -32,22 +34,27 @@ variable {X E : Type*}
 
 @[dy, aos A] lemma drW_rePart (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (h : (forms 1 m).SmoothSectionWithin 1 e s x) :
-    exteriorDerivativeWithin (fun y => rePart (e y)) s x = rePart (exteriorDerivativeWithin e s x) :=
+    exteriorDerivativeWithin (fun y => rePart (e y)) s x = rePart (exteriorDerivativeWithin e s
+      x) :=
   exteriorDerivativeWithin_map_const hx hs h Complex.reCLM
 
 @[dy, aos A] lemma drW_imPart (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (h : (forms 1 m).SmoothSectionWithin 1 e s x) :
-    exteriorDerivativeWithin (fun y => imPart (e y)) s x = imPart (exteriorDerivativeWithin e s x) :=
+    exteriorDerivativeWithin (fun y => imPart (e y)) s x = imPart (exteriorDerivativeWithin e s
+      x) :=
   exteriorDerivativeWithin_map_const hx hs h Complex.imCLM
 
 @[dy, aos A] lemma drW_complex (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (h : (forms 1 m).SmoothSectionWithin 1 a s x) :
-    exteriorDerivativeWithin (fun y => complex (a y)) s x = complex (exteriorDerivativeWithin a s x) :=
+    exteriorDerivativeWithin (fun y => complex (a y)) s x = complex (exteriorDerivativeWithin a
+      s x) :=
   exteriorDerivativeWithin_map_const hx hs h Complex.ofRealCLM
 
-@[dy, aos A := exteriorDerivative_conjPart] lemma drW_conjPart (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
+@[dy, aos A := exteriorDerivative_conjPart] lemma drW_conjPart (hx : x ∈ s) (hs
+  : UniqueDiffOnLeaves s)
     (h : (forms 1 m).SmoothSectionWithin 1 e s x) :
-    exteriorDerivativeWithin (fun y => conjPart (e y)) s x = conjPart (exteriorDerivativeWithin e s x) :=
+    exteriorDerivativeWithin (fun y => conjPart (e y)) s x = conjPart (exteriorDerivativeWithin
+      e s x) :=
   exteriorDerivativeWithin_map_const hx hs h Complex.conjCLE.toContinuousLinearMap
 
 @[dy 1100, aos A] lemma drW_const_csmul (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
@@ -64,14 +71,16 @@ variable {X E : Type*}
 
 @[dy, aos A] lemma drW_complexPair (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (ha : (forms 1 m).SmoothSectionWithin 1 a s x) (hb : (forms 1 m).SmoothSectionWithin 1 b s x) :
-    exteriorDerivativeWithin (fun y => complexPair (a y) (b y)) s x = complexPair (exteriorDerivativeWithin a s x) (exteriorDerivativeWithin b s x) := by
+    exteriorDerivativeWithin (fun y => complexPair (a y) (b y)) s x
+      = complexPair (exteriorDerivativeWithin a s x) (exteriorDerivativeWithin b s x) := by
   unfold complexPair
   rw [exteriorDerivativeWithin_add hx hs ha.complex
     (hb.complex.alternatingTensors_csmul (c := fun _ => Complex.I) smoothWithin_const),
     drW_const_csmul hx hs hb.complex,
     drW_complex hx hs ha, drW_complex hx hs hb]
 
-@[dy, aos A := exteriorDerivative_complexWedge] lemma drW_complexWedge (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
+@[dy, aos A := exteriorDerivative_complexWedge] lemma drW_complexWedge (hx : x ∈ s) (hs
+  : UniqueDiffOnLeaves s)
     (he : (forms 1 m).SmoothSectionWithin 1 e s x) (hf : (forms 1 n).SmoothSectionWithin 1 f s x) :
     exteriorDerivativeWithin (fun y => e y ⋏ᵢ f y) s x =
       Alternating.castDegree (add_right_comm m 1 n) (exteriorDerivativeWithin e s x ⋏ᵢ f x) +
@@ -81,9 +90,11 @@ variable {X E : Type*}
 @[dy, aos A] lemma drW_complexArea (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     {u : Form X ℂ 1} (hu : (forms 1 1).SmoothSectionWithin 1 u s x) :
     exteriorDerivativeWithin (fun y => complexArea (u y)) s x =
-      rePart (exteriorDerivativeWithin u s x) ⋏ᵣ imPart (u x) - rePart (u x) ⋏ᵣ imPart (exteriorDerivativeWithin u s x) := by
+      rePart (exteriorDerivativeWithin u s x) ⋏ᵣ imPart (u x) - rePart (u x) ⋏ᵣ imPart
+        (exteriorDerivativeWithin u s x) := by
   unfold complexArea
-  rw [exteriorDerivativeWithin_scalarWedge hx hs hu.rePart hu.imPart, drW_rePart hx hs hu, drW_imPart hx hs hu,
+  rw [exteriorDerivativeWithin_scalarWedge hx hs hu.rePart hu.imPart, drW_rePart hx hs hu,
+    drW_imPart hx hs hu,
     pow_one, neg_one_smul, sub_eq_add_neg]
   rfl
 
@@ -107,4 +118,4 @@ end Yamabe.Surgery.TopJet
 
 end
 
-end OAI
+end ExoticFourSphere

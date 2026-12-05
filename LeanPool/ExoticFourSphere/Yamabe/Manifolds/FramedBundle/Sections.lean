@@ -7,11 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FramedBundle.Collar
 
-namespace OAI
-
 /-!
 # Framed vector bundles
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -59,7 +59,8 @@ def leftSectionL (P : VectorBundleGluing A B X Y E) (g : Glue A B X Y) :
   map_add' := by intros; funext; simp [leftSection]
   map_smul' := by intros; funext; simp [leftSection]
 
-@[simp] theorem leftSectionL_apply (P : VectorBundleGluing A B X Y E) (g : Glue A B X Y) (s : X → E) :
+@[simp] theorem leftSectionL_apply (P : VectorBundleGluing A B X Y E) (g : Glue A B X Y) (s : X
+  → E) :
     P.leftSectionL g s = P.leftSection g s := rfl
 
 /-- Restrict a section to the right half using the bundle identification. -/
@@ -72,7 +73,8 @@ def rightSectionL (P : VectorBundleGluing A B X Y E) (g : Glue A B X Y) :
   map_add' := by intros; funext; simp [rightSection]
   map_smul' := by intros; funext; simp [rightSection]
 
-@[simp] theorem rightSectionL_apply (P : VectorBundleGluing A B X Y E) (g : Glue A B X Y) (s : X → E) :
+@[simp] theorem rightSectionL_apply (P : VectorBundleGluing A B X Y E) (g : Glue A B X Y) (s : X
+  → E) :
     P.rightSectionL g s = P.rightSection g s := rfl
 
 end BundleGluing
@@ -83,4 +85,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -18,17 +18,22 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.Basic
 
 noncomputable section
 
-namespace OAI.Yamabe
+namespace ExoticFourSphere.Yamabe
 
 open Manifolds TorusCap
 
 /-- Each filling glues the exterior to the disk bundle at the prescribed slope.
 `PairedFillings.Compatible` imposes the collar and orientation conditions. -/
 structure PairedFillings where
+  /-- Exterior of `PairedFillings`, of type `MeasuredManifold.{0} (Rn 4)`. -/
   exterior : MeasuredManifold.{0} (Rn 4)
+  /-- Filling of `PairedFillings`, of type `Slope → MeasuredManifold.{0} (Rn 4)`. -/
   filling : Slope → MeasuredManifold.{0} (Rn 4)
+  /-- Exterior orientation of `PairedFillings`, of type `Orientation exterior`. -/
   exteriorOrientation : Orientation exterior
+  /-- Orientation in the form `∀ p, Orientation (filling p)`. -/
   orientation : ∀ p, Orientation (filling p)
+  /-- Exterior collar of `PairedFillings`, of type `Tube exterior Tor3`. -/
   exteriorCollar : Tube exterior Tor3
   glue (p : Slope) : Glue exterior DiskBundle (filling p) Tor3
   compact_exterior : CompactSpace exterior
@@ -39,6 +44,7 @@ structure PairedFillings where
   boundaryless (p : Slope) : Boundaryless (filling p)
 
 attribute [instance] PairedFillings.compact_exterior PairedFillings.connected_exterior
-  PairedFillings.boundary_charts PairedFillings.compact PairedFillings.connected PairedFillings.boundaryless
+  PairedFillings.boundary_charts PairedFillings.compact PairedFillings.connected
+    PairedFillings.boundaryless
 
-end OAI.Yamabe
+end ExoticFourSphere.Yamabe

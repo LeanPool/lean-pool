@@ -9,7 +9,11 @@ public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import Mathlib.Topology.Instances.AddCircle.Real
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ArcTorus.TubeParametrization
 
-namespace OAI
+/-! Arc torus surgery scalar functions. The unit twist `gain` runs from 0 to 1,
+with `p d gain` admitting the compact primitive `phase`. The punctured-meridian
+angle `wind` collapses that twist onto a cone near the origin. -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -19,15 +23,13 @@ noncomputable section
 
 namespace Yamabe.Surgery.ArcTorus.MeridianTwist
 
-/-! Arc torus surgery scalar functions. The unit twist `gain` runs from 0 to 1,
-with `p d gain` admitting the compact primitive `phase`. The punctured-meridian
-angle `wind` collapses that twist onto a cone near the origin. -/
-
 private def potential (w : ℝ) (p : ℝ) : ℝ :=
   p * Real.smoothTransition (32 * p / w)
 
+/-- The derivative given by `deriv (potential w)`. -/
 def gain (w : ℝ) : ℝ → ℝ := deriv (potential w)
 
+/-- Phase defined by `p * gain w p - potential w p`. -/
 def phase (w p : ℝ) : ℝ := p * gain w p - potential w p
 
 variable {w p u : ℝ}
@@ -166,9 +168,9 @@ end Yamabe.Surgery.ArcTorus.MeridianTwist
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 open Set Filter Topology
@@ -276,4 +278,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

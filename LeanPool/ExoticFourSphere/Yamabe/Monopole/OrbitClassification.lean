@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.MomentMapSharpBound
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitSets
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusMatterTensor
 
-namespace OAI
-
 /-!
 Phase and rotation operations in the weight coordinates are realized by the group action.
 -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.Monopole.Orbit
@@ -34,11 +34,13 @@ private theorem triplet (g : SpecialUnitaryRotation) (u : Fin 3 → ℂ) (a) :
   fin_cases a <;> simp [spin3, spin, square, Fin.sum_univ_three] <;> ring
 
 private theorem toMomentCoordinates_turn (x : Spinor) (k : Fin 3) (g : SpecialUnitaryRotation) :
-    toMomentCoordinates (gaugeLift0 (CoveringGaugeGroup.incl k (spin g)) x) = turn k g (toMomentCoordinates x) := by
+    toMomentCoordinates (gaugeLift0 (CoveringGaugeGroup.incl k (spin g)) x)
+      = turn k g (toMomentCoordinates x) := by
   have de (d) : diagEntry 1 d = 1 := by fin_cases d <;> simp [diagEntry]
   funext w
   rcases w with ⟨a,b,c⟩ | ⟨a,b,c⟩ <;> fin_cases k <;>
-    simp [-Fin.sum_univ_two, gaugeLift0_inl, gaugeLift0_inr, turn, de, Matrix.one_apply, doublet, triplet]
+    simp [-Fin.sum_univ_two, gaugeLift0_inl, gaugeLift0_inr, turn, de, Matrix.one_apply,
+      doublet, triplet]
 
 private theorem comp (g h : CoveringGaugeGroup) (x : Spinor) :
     gaugeLift0 (g*h) x = gaugeLift0 g (gaugeLift0 h x) := by rw [map_mul]; rfl
@@ -78,11 +80,13 @@ theorem classify (x : Spinor)
 
 /-- Phase compensation follows by exponentiating the grade. -/
 theorem phase_lift (i : CalibratedOrbit) (t : ℝ) :
-    i.phaseLift (Real.fourierChar t) = DiagonalTorus.lift (TorusAngles.diag (t • orbitWeightAngles i)) := by
+    i.phaseLift (Real.fourierChar t) = DiagonalTorus.lift (TorusAngles.diag (t •
+      orbitWeightAngles i)) := by
   apply CoveringGaugeGroup.ext
   · intro k; cases i <;> fin_cases k <;>
       simp [CalibratedOrbit.phaseLift, orbitWeightAngles, TorusAngles.diag_apply]
-  · cases i <;> simp [CalibratedOrbit.phaseLift, orbitWeightAngles, TorusAngles.diag_apply, AddChar.map_neg_eq_inv]
+  · cases i <;> simp [CalibratedOrbit.phaseLift, orbitWeightAngles, TorusAngles.diag_apply,
+    AddChar.map_neg_eq_inv]
 
 theorem phase_v0 (i : CalibratedOrbit) (z : Circle) :
     gaugeLift0 (i.phaseLift z) i.v = (z:ℂ) • i.v := by
@@ -97,4 +101,4 @@ end Yamabe.Monopole.Orbit
 
 end
 
-end OAI
+end ExoticFourSphere

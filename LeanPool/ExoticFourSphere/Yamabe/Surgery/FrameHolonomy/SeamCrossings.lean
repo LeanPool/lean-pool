@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.FrameHolonomy.BlockPaths
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Seam.RotationData
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Holonomy.PathWeights
 
-namespace OAI
-
 /-!
 # Horizontal sections, II: transitions across seams
 
@@ -25,10 +23,11 @@ This gives the seam weights (`BlockSections.seam`) and the jump formula for the
 frames in the collars (`BlockSections.cornerSection_jump`).
 -/
 
+namespace ExoticFourSphere
+
 @[expose] public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace Yamabe.Surgery.FrameHolonomy
 
@@ -400,7 +399,8 @@ variable (L : BlockSections R A)
 theorem aw_jump (e : Seam) (a : ℝ) {x : Pants}
     (hx : x ∈ thick rotHi) :
     (L.sections e.block).firstSection e.cuff false (0, a) x =
-      L.seam e * (L.sections e.dst.block).secondSection e.dst.cuff e.flip (e.iso x) (0, aw e a x) := by
+      L.seam e * (L.sections e.dst.block).secondSection e.dst.cuff e.flip (e.iso x) (0,
+        aw e a x) := by
   let d : Set (ℝ × Pants) := univ ×ˢ thick rotHi
   let u (z : ℝ × Pants) : ℝ × ℝ := (0, z.1)
   let v (z : ℝ × Pants) : ℝ × ℝ := (0, aw e z.1 z.2)
@@ -410,7 +410,8 @@ theorem aw_jump (e : Seam) (a : ℝ) {x : Pants}
   have uc : ContinuousOn u d := continuousOn_const.prodMk continuousOn_fst
   have vc : ContinuousOn v d := continuousOn_const.prodMk <| continuousOn_const.mul
     (continuousOn_fst.add ((R.signs.alpha_continuous e).comp continuousOn_snd (fun _ h => h.2)))
-  have hf := (L.sections e.block).horizontal_firstSection e.cuff false u Prod.snd uc continuousOn_snd
+  have hf := (L.sections e.block).horizontal_firstSection e.cuff false u Prod.snd uc
+    continuousOn_snd
     (fun _ h => ⟨ribbon_zero _, h.2.1.1.2, (R.aw_mem e _ h.2).1⟩)
   have hg := (L.sections e.dst.block).horizontal_secondSection e.dst.cuff e.flip y v
     ((continuous_iso e).comp continuous_snd).continuousOn vc
@@ -738,4 +739,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

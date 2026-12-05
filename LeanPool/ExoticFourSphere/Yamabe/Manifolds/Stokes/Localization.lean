@@ -10,9 +10,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Collar
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Differential
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Basic
 
-namespace OAI
-
 /-! # Localization near tubes -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -36,7 +36,8 @@ private lemma in_tube (h : CompactForm s K ω)
     (hx : Module.finrank ℝ E = n + 1) (hy : Module.finrank ℝ F = n)
     (ho : o.RegularOn s) (hm : MeasurableSet s) (ht : t.RegularOn s)
     (hp : t.Oriented o p) (hsub : K ⊆ t.range) :
-    o.integralForm s (exteriorDerivativeWithin ω s) = t.side.boundarySign • p.integralForm univ (pullForm t.centralSlice ω) := by
+    o.integralForm s (exteriorDerivativeWithin ω s) = t.side.boundarySign • p.integralForm univ
+      (pullForm t.centralSlice ω) := by
   obtain ⟨h', eq⟩ := h.transport hx (cyl_finrank hy) hm t.uniqueDiffOnLeaves_domain
     ((measurable_span _ _).prod MeasurableSet.univ)
     hp ht.smoothOn t.injOn (fun _ hz => ht.sub (t.mapsTo hz))
@@ -44,15 +45,18 @@ private lemma in_tube (h : CompactForm s K ω)
     (fun _ hk => t.mapsTo_inv (hsub hk)) (fun _ hk => t.embedding_inv (hsub hk))
   have e : pullForm t.centralSlice ω = part (pullFormWithin t.embedding t.domain ω) 0 :=
     funext fun y => pullFormWithin_comp (f := Prod.mk 0) (mem_univ y) uniqueDiffOnLeaves_univ
-      ((ht.smoothOn _ (t.centralSlice_domain y)).of_le le_top) (smoothWithin_const.prodMk smoothWithin_id)
+      ((ht.smoothOn _ (t.centralSlice_domain y)).of_le le_top) (smoothWithin_const.prodMk
+        smoothWithin_id)
       (fun y _ => t.centralSlice_domain y) ω
   rw [eq, e]
   exact h'.stokes_cyl hy (hp.regular ht ho) t.width_pos
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ F]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤]
+      [FiniteDimensional ℝ F]
     [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y]
-    [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤] [CompleteSpace V] [CompactSpace Y] [Boundaryless Y] in
+    [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤] [CompleteSpace V] [CompactSpace Y]
+      [Boundaryless Y] in
 private lemma pullForm_cut (t : Tube X Y) (ω : Form X V n)
     {χ : X → ℝ} (h : ∀ x ∈ t.seam, χ x = 1) :
     pullForm t.centralSlice (fun x => χ x • ω x) = pullForm t.centralSlice ω := by
@@ -64,7 +68,8 @@ lemma CompactForm.stokes (h : CompactForm s K ω)
     (ho : o.RegularOn s) (hs : UniqueDiffOnLeaves s) (hm : MeasurableSet s)
     (ht : t.RegularOn s) (hp : t.Oriented o p)
     (hcov : ∀ x ∈ K, (Inside x ∧ s ∈ 𝓝 x) ∨ x ∈ t.seam) :
-    o.integralForm s (exteriorDerivativeWithin ω s) = t.side.boundarySign • p.integralForm univ (pullForm t.centralSlice ω) := by
+    o.integralForm s (exteriorDerivativeWithin ω s) = t.side.boundarySign • p.integralForm univ
+      (pullForm t.centralSlice ω) := by
   -- Split off the piece supported in the tube.
   let u := {x | x ∈ s → x ∈ t.range}
   have hu (x) (hx : x ∈ t.seam) : u ∈ 𝓝 x := by
@@ -120,4 +125,4 @@ end Yamabe.Manifolds.Stokes
 
 end
 
-end OAI
+end ExoticFourSphere

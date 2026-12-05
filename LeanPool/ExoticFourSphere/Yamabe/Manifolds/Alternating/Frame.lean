@@ -7,7 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Forms
 
-namespace OAI
+/-!
+# Alternating: Frame
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -73,4 +77,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

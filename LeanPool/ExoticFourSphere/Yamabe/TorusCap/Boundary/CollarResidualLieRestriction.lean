@@ -16,8 +16,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.CollarGaugeOutputJets
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FramedBundle.SectionGluing
 
-namespace OAI
-
 /-!
 # Restrictions in the glued setting
 
@@ -28,14 +26,14 @@ directly to the gauge Lie algebra as well as the target
 bundle of the equations.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
 
 namespace Yamabe.TorusCap.Boundary.Collar
 open RestrictionCalculus
-open Manifolds Sobolev OAI.Yamabe.Boundary Monopole Gauge
+open Manifolds Sobolev ExoticFourSphere.Yamabe.Boundary Monopole Gauge
 
 venues X EX
 include EX
@@ -47,7 +45,8 @@ venues R ER
 include ER
 variable [CompactSpace R] [DimensionLEFour ER]
 
-variable {g : Glue L R X Tor3} {b : BundleGluing L R X Tor3 SpinGaugeGroup} {q : Equation X} {m : ℕ} [HighOrder m]
+variable {g : Glue L R X Tor3} {b : BundleGluing L R X Tor3 SpinGaugeGroup} {q : Equation X} {m
+  : ℕ} [HighOrder m]
 
 omit ER [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [CompactSpace X] [DimensionLEFour EX]
@@ -57,15 +56,18 @@ omit ER [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCounta
     [MeasurableSpace R] [T2Space R] [SecondCountableTopology R] [LocallyCompactSpace R]
     [BorelSpace R] [Unparameterized R] [RegularModel R ⊤] [CompactSpace R] [DimensionLEFour ER] in
 theorem ok_leftRestriction (hg : g.Regular) (hb : b.Compatible g) : (leftRestriction g b).Regular :=
-  ⟨hg.smooth_left, fun x => (hg.diffEquiv_left x).bijective, hb.regular_left_map⟩
+  ⟨hg.smooth_left, fun x => (hg.diffEquivLeft x).bijective, hb.regular_left_map⟩
 
 omit ER [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [DimensionLEFour EX]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace
+      X] [DimensionLEFour EX]
     [FiniteDimensional ℝ EL] [MeasurableSpace L] [T2Space L] [SecondCountableTopology L]
-    [LocallyCompactSpace L] [BorelSpace L] [Unparameterized L] [RegularModel L ⊤] [CompactSpace L] [DimensionLEFour EL]
+    [LocallyCompactSpace L] [BorelSpace L] [Unparameterized L] [RegularModel L ⊤] [CompactSpace
+      L] [DimensionLEFour EL]
     [NormedAddCommGroup ER] [NormedSpace ℝ ER] [FiniteDimensional ℝ ER] [TopologicalSpace R]
     [Space R] [Model R ER] [MeasurableSpace R] [T2Space R] [SecondCountableTopology R]
-    [LocallyCompactSpace R] [BorelSpace R] [Unparameterized R] [RegularModel R ⊤] [CompactSpace R] [DimensionLEFour ER] in
+    [LocallyCompactSpace R] [BorelSpace R] [Unparameterized R] [RegularModel R ⊤] [CompactSpace
+      R] [DimensionLEFour ER] in
 theorem fits_leftRestriction (g : Glue L R X Tor3) (b : BundleGluing L R X Tor3 SpinGaugeGroup)
     (q : Equation X) :
     (leftRestriction g b).Fits (leftEq g b.rotationBundle q) q := by
@@ -75,25 +77,31 @@ omit EL [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCounta
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [CompactSpace X] [DimensionLEFour EX]
     [NormedAddCommGroup EL] [NormedSpace ℝ EL] [FiniteDimensional ℝ EL] [Model L EL]
     [MeasurableSpace L] [T2Space L] [SecondCountableTopology L] [LocallyCompactSpace L]
-    [BorelSpace L] [Unparameterized L] [RegularModel L ⊤] [CompactSpace L] [DimensionLEFour EL] [FiniteDimensional ℝ ER]
+    [BorelSpace L] [Unparameterized L] [RegularModel L ⊤] [CompactSpace L] [DimensionLEFour EL]
+      [FiniteDimensional ℝ ER]
     [MeasurableSpace R] [T2Space R] [SecondCountableTopology R] [LocallyCompactSpace R]
     [BorelSpace R] [Unparameterized R] [CompactSpace R] [DimensionLEFour ER] in
-theorem ok_rightRestriction (hg : g.Regular) (hb : b.Compatible g) : (rightRestriction g b).Regular :=
-  ⟨hg.smooth_right, fun x => (hg.diffEquiv_right x).bijective, hb.regular_right_map⟩
+theorem ok_rightRestriction (hg : g.Regular) (hb : b.Compatible g)
+  : (rightRestriction g b).Regular :=
+  ⟨hg.smooth_right, fun x => (hg.diffEquivRight x).bijective, hb.regular_right_map⟩
 
 omit EL [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [DimensionLEFour EX]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace
+      X] [DimensionLEFour EX]
     [NormedAddCommGroup EL] [NormedSpace ℝ EL] [FiniteDimensional ℝ EL] [TopologicalSpace L]
     [Space L] [Model L EL] [MeasurableSpace L] [T2Space L] [SecondCountableTopology L]
-    [LocallyCompactSpace L] [BorelSpace L] [Unparameterized L] [RegularModel L ⊤] [CompactSpace L] [DimensionLEFour EL]
+    [LocallyCompactSpace L] [BorelSpace L] [Unparameterized L] [RegularModel L ⊤] [CompactSpace
+      L] [DimensionLEFour EL]
     [FiniteDimensional ℝ ER] [MeasurableSpace R] [T2Space R] [SecondCountableTopology R]
-    [LocallyCompactSpace R] [BorelSpace R] [Unparameterized R] [RegularModel R ⊤] [CompactSpace R] [DimensionLEFour ER] in
+    [LocallyCompactSpace R] [BorelSpace R] [Unparameterized R] [RegularModel R ⊤] [CompactSpace
+      R] [DimensionLEFour ER] in
 theorem fits_rightRestriction (g : Glue L R X Tor3) (b : BundleGluing L R X Tor3 SpinGaugeGroup)
     (q : Equation X) :
     (rightRestriction g b).Fits (rightEq g b.rotationBundle q) q := by
   rfl
 
-variable [Fact (b.left.bundle.Regular ⊤)] [Fact (b.right.bundle.Regular ⊤)] [Fact (b.whole.bundle.Regular ⊤)]
+variable [Fact (b.left.bundle.Regular ⊤)] [Fact (b.right.bundle.Regular ⊤)] [Fact
+  (b.whole.bundle.Regular ⊤)]
 variable (hg : g.Regular) (hb : b.Compatible g)
 include hg hb
 
@@ -130,22 +138,27 @@ theorem mem_range_outputSplitting_iff
     (Modes.mapEquiv packOut).injective.eq_iff]
   rfl
 
-omit [Fact (b.right.bundle.Regular ⊤)] [MeasurableSpace X] [BorelSpace X] [MeasurableSpace L] [BorelSpace
+omit [Fact (b.right.bundle.Regular ⊤)] [MeasurableSpace X] [BorelSpace X] [MeasurableSpace L]
+  [BorelSpace
     L] [NormedAddCommGroup ER] [NormedSpace ℝ ER] [FiniteDimensional ℝ ER] [Model R ER]
     [MeasurableSpace R] [T2Space R] [SecondCountableTopology R] [LocallyCompactSpace R]
-    [BorelSpace R] [Unparameterized R] [RegularModel R ⊤] [CompactSpace R] [DimensionLEFour ER] ER in
+    [BorelSpace R] [Unparameterized R] [RegularModel R ⊤] [CompactSpace R] [DimensionLEFour ER]
+      ER in
 theorem outputLocal_pullYC_left (x : OutputSpace b.whole.bundle m) :
-    Set.EqOn (outputLocal g.leftTube b.left ((leftRestriction g b).pullbackOutput m x)) (outputLocal g.tube b.whole x) g.leftTube.domain := by
+    Set.EqOn (outputLocal g.leftTube b.left ((leftRestriction g b).pullbackOutput m x))
+      (outputLocal g.tube b.whole x) g.leftTube.domain := by
   rw [outputLocal_rep, outputLocal_rep, (ok_leftRestriction hg hb).pullbackOutput_val]
   intro p hp
   exact congrArg packOut ((hb.push SpinGaugeGroup.out).rep_leftSection x hp)
 
 omit [Fact (b.left.bundle.Regular ⊤)] [MeasurableSpace X] [BorelSpace X] [NormedAddCommGroup EL]
     [NormedSpace ℝ EL] [FiniteDimensional ℝ EL] [Model L EL] [MeasurableSpace L] [T2Space L]
-    [SecondCountableTopology L] [LocallyCompactSpace L] [BorelSpace L] [Unparameterized L] [RegularModel L ⊤]
+    [SecondCountableTopology L] [LocallyCompactSpace L] [BorelSpace L] [Unparameterized L]
+      [RegularModel L ⊤]
     [CompactSpace L] [DimensionLEFour EL] [MeasurableSpace R] [BorelSpace R] EL in
 theorem outputLocal_pullYC_right (x : OutputSpace b.whole.bundle m) :
-    Set.EqOn (outputLocal g.rightTube b.right ((rightRestriction g b).pullbackOutput m x)) (outputLocal g.tube b.whole x) g.rightTube.domain := by
+    Set.EqOn (outputLocal g.rightTube b.right ((rightRestriction g b).pullbackOutput m x))
+      (outputLocal g.tube b.whole x) g.rightTube.domain := by
   rw [outputLocal_rep, outputLocal_rep, (ok_rightRestriction hg hb).pullbackOutput_val]
   intro p hp
   exact congrArg packOut ((hb.push SpinGaugeGroup.out).rep_rightSection x hp)
@@ -156,7 +169,8 @@ omit [MeasurableSpace X] [BorelSpace X] [MeasurableSpace L] [BorelSpace L] [Meas
     [BorelSpace R] hg hb in
 private theorem lieSplitting_each :
     lieSplitting g b m =
-      ((leftRestriction g b).pullbackGauge m).dLie.prod ((rightRestriction g b).pullbackGauge m).dLie :=
+      ((leftRestriction g b).pullbackGauge m).dLie.prod ((rightRestriction g b).pullbackGauge
+        m).dLie :=
   SmoothGroupHom.dLie_prod _ _
 
 section
@@ -181,25 +195,29 @@ theorem lieSplitting_injective : Function.Injective (lieSplitting g b m) := by
   exact BundleGluing.splitSobolev_injective hg (glue_ok_ga hg hb)
 
 theorem mem_range_lieSplitting_iff
-    (x : b.left.bundle.gaugeAlgebraBundle.SobolevSections m × b.right.bundle.gaugeAlgebraBundle.SobolevSections m) :
+    (x : b.left.bundle.gaugeAlgebraBundle.SobolevSections m ×
+      b.right.bundle.gaugeAlgebraBundle.SobolevSections m) :
     x ∈ Set.range (lieSplitting g b m) ↔
       ∀ i < m, lieJets g.leftTube b.left m i x.1 = lieJets g.rightTube b.right m i x.2 := by
   rw [lieSplitting_as hg hb]
   exact BundleGluing.mem_range_splitSobolev_iff hg (glue_ok_ga hg hb) x
 
 theorem lieTrace_dLie_left (ξ : b.whole.bundle.gaugeAlgebraBundle.SobolevSections m) :
-    lieTrace g.leftTube b.left m (((leftRestriction g b).pullbackGauge m).dLie ξ) = lieTrace g.tube b.whole m ξ := by
+    lieTrace g.leftTube b.left m (((leftRestriction g b).pullbackGauge m).dLie ξ)
+      = lieTrace g.tube b.whole m ξ := by
   have h := BundleGluing.left_jetL_splitSobolev hg (glue_ok_ga hg hb) level_pos ξ
   rw [← lieSplitting_as hg hb, lieSplitting_each] at h
   exact h
 
 theorem lieTrace_dLie_right (ξ : b.whole.bundle.gaugeAlgebraBundle.SobolevSections m) :
-    lieTrace g.rightTube b.right m (((rightRestriction g b).pullbackGauge m).dLie ξ) = lieTrace g.tube b.whole m ξ := by
+    lieTrace g.rightTube b.right m (((rightRestriction g b).pullbackGauge m).dLie ξ)
+      = lieTrace g.tube b.whole m ξ := by
   have h := BundleGluing.right_jetL_splitSobolev hg (glue_ok_ga hg hb) level_pos ξ
   rw [← lieSplitting_as hg hb, lieSplitting_each] at h
   exact h
 
-theorem dLie_surjective_left : Function.Surjective ((leftRestriction g b).pullbackGauge m).dLie := by
+theorem dLie_surjective_left : Function.Surjective ((leftRestriction g b).pullbackGauge m).dLie
+  := by
   intro ξ
   have ha := glue_ok_ga hg hb
   obtain ⟨y, hy⟩ := FramedBundle.exists_jets hg.regular_rightTube ha.right
@@ -227,4 +245,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

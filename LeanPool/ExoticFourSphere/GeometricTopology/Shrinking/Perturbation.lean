@@ -10,14 +10,17 @@ public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.Baire.CompleteMetrizable
 public import Mathlib.Topology.Baire.Lemmas
 
-namespace OAI
+/-!
+# Shrinking: Perturbation
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 namespace GeometricTopology.Shrinking
 open Set Function Topology TopologicalSpace Filter Metric
 
-set_option autoImplicit false
 noncomputable section
 variable {X : Type*} [MetricSpace X] [CompactSpace X]
 
@@ -29,10 +32,12 @@ theorem aut_closed (U : Set X) : IsClosed (SupportedHomeomorphisms U) := by
   apply IsClosed.inter
   · simp_rw [ofPred_forall]
     refine isClosed_iInter (fun x => ?_)
-    exact (isClosed_eq (continuous_fst.eval ((continuous_snd).eval continuous_const)) continuous_const).inter
+    exact (isClosed_eq (continuous_fst.eval ((continuous_snd).eval continuous_const))
+      continuous_const).inter
       (isClosed_eq (continuous_snd.eval (continuous_fst.eval continuous_const)) continuous_const)
   simp_rw [ofPred_forall]
-  exact isClosed_iInter fun x => isClosed_iInter fun _ => (isClosed_eq (continuous_fst.eval continuous_const)
+  exact isClosed_iInter fun x => isClosed_iInter fun _ => (isClosed_eq (continuous_fst.eval
+    continuous_const)
     continuous_const).inter (isClosed_eq (continuous_snd.eval continuous_const) continuous_const)
 
 def act {S : Set X} (p : SupportedHomeomorphisms S) : X ≃ₜ X := {
@@ -69,7 +74,8 @@ theorem exists_local_perturbation {U A B : Set X} (w : CanDisplace U) (a : A.Cou
       (min r ε) (lt_min k h)
     let s := ofAct (S := U) ((act p).trans q) (fun x h => by
       rw [Homeomorph.trans_apply, show act p x = x from (p.prop.2 x h).1]; exact d _ h)
-    refine ⟨s, c, max_lt ((ContinuousMap.dist_lt_iff h).mpr ?_) ((ContinuousMap.dist_lt_iff h).mpr ?_)⟩
+    refine ⟨s, c, max_lt ((ContinuousMap.dist_lt_iff h).mpr ?_) ((ContinuousMap.dist_lt_iff
+      h).mpr ?_)⟩
     · exact fun z => (v (act p z)).trans_le (min_le_right ..)
     intro x; change dist ((act p).symm x) ((act p).symm (q.symm x)) < _
     apply i; simpa [dist_comm] using (v (q.symm x)).trans_le (min_le_left r ε)
@@ -123,4 +129,4 @@ end GeometricTopology.Shrinking
 
 end
 
-end OAI
+end ExoticFourSphere

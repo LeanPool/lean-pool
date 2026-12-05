@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.FormsBasic
 
-namespace OAI
-
 /-!
 # Size and torsion bounds in toric corner coordinates
 
@@ -17,6 +15,8 @@ both short angular circles and bounded radial plot derivatives when
 one uses the indicated scales also to rescale the momentum coordinates
 on each chart.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -51,4 +51,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

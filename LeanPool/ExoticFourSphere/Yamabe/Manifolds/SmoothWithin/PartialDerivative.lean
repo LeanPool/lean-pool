@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SpaceParameters
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Parametric.HigherDerivatives
 
-namespace OAI
-
 /-!
 # Taking partial derivatives in the right variable
 
@@ -21,6 +19,8 @@ the result will still be smooth. No chart regularity on `X` is assumed.
 In particular this handles spatial derivatives in the presence of
 parameters and is useful in building a manifold theory.
 -/
+
+namespace ExoticFourSphere
 
 open Set Filter
 open scoped Topology
@@ -127,8 +127,9 @@ public theorem SmoothAt.iteratedFDeriv_right {k : ℕ} (hf : SmoothAt n f x)
     (hm : m + k ≤ n) :
     SmoothAt m (fun y => iteratedFDeriv ℝ k (fun z => f (y.1, z)) y.2) x := by
   simpa only [preimage_univ, iteratedFDerivWithin_univ, SmoothAt] using
-    SmoothWithin.iteratedFDerivWithin_right (s := univ) hf hm (fun _ => uniqueDiffOn_univ) (mem_univ _)
+    SmoothWithin.iteratedFDerivWithin_right (s := univ) hf hm (fun _ =>
+      uniqueDiffOn_univ) (mem_univ _)
 
 end Yamabe.Manifolds
 
-end OAI
+end ExoticFourSphere

@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.ShearTail
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.BoundsLemmas
 
-namespace OAI
-
 /-! Basic properties of the ray field, including smoothness. -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -162,9 +162,9 @@ end Yamabe.Surgery.ToricCorner
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Diagonal rescaling rule for the shear model. -/
 
@@ -211,12 +211,14 @@ theorem recipe_dil (hx : X ≠ 0) (hy : Y ≠ 0) (hs : s ≠ 0)
     unfold ExceptionalProfile.V; rw [hr, Real.log_div hs hx]; ring
   simp only [recipe, disp_dil hx hy, hm, ha, hu, hv]
   apply MetricCoefficients.ext_matrix
-  · rw [MetricCoefficients.pull_matrix, MetricCoefficients.pack_matrix, MetricCoefficients.pack_matrix]
+  · rw [MetricCoefficients.pull_matrix, MetricCoefficients.pack_matrix,
+    MetricCoefficients.pack_matrix]
     exact pull_matrix hx hy hq _ _ _ _ _
   · have eq (m q : ℝ) (hne : q ≠ 0) :
         (p 0 * (m*X/Y) + p 1 - q/Y) / (q/Y) = (P 0 * m + P 1 - q) / q := by
       rw [px, py]; field_simp
-    simp only [MetricCoefficients.pull, MetricCoefficients.pack, dil_det, Real.log_mul hx hy, Real.log_div hq hy, eq _ _ hq]
+    simp only [MetricCoefficients.pull, MetricCoefficients.pack, dil_det, Real.log_mul hx hy,
+      Real.log_div hq hy, eq _ _ hq]
     dsimp only [P]
     ring
 
@@ -238,4 +240,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

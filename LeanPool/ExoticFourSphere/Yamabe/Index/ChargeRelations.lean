@@ -14,18 +14,19 @@ import Mathlib.Data.Fintype.Fin
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 
-namespace OAI
-
-public section
-
-namespace Yamabe.Index.ChargeFormula
-
 /-! The arithmetic step: consequences of the representation identities and
 of index additivity for each block as a function of the three charges.
 Kept abstract so integer arithmetic does not have to look at huge analytic
 terms during automation.
 -/
 
+namespace ExoticFourSphere
+
+public section
+
+namespace Yamabe.Index.ChargeFormula
+
+/-- Abbreviation for `Fin 3 → ℤ`. -/
 abbrev Charges := Fin 3 → ℤ
 
 /-- The relations live over ℤ; `s` is adjoint scalar ASD, `A` adjoint full ASD,
@@ -106,4 +107,4 @@ end Yamabe.Index.ChargeFormula
 
 end
 
-end OAI
+end ExoticFourSphere

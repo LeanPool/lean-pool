@@ -11,10 +11,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.MomentMap.RepresentationWeights
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # Infinitesimal identities for the companion coefficient representation
 
@@ -22,6 +18,10 @@ These are the commutator and symplectic identities used in the orbit arguments
 of the companion paper. All actions and forms refer to the weight coordinates
 of `MomentMap`.
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
 
 namespace Yamabe.MomentMap.Stabilizer
 
@@ -34,14 +34,16 @@ theorem sqrt2_sq : (Real.sqrt 2 : ℂ) ^ 2 = 2 := by
 
 /-- The adjoint of a complexified generator. -/
 def adj (T : LieCoordinates) : LieCoordinates
-  | .inl (k, h) => conj (if h = 0 then diagonalCoefficient T k else if h = 1 then lower T k else raise T k)
+  | .inl (k, h) => conj (if h = 0 then diagonalCoefficient T k else if h
+    = 1 then lower T k else raise T k)
   | .inr _ => conj (circle T)
 
 /-- Complex matrix commutator in the defining representations. -/
 def bracket (T U : LieCoordinates) : LieCoordinates
   | .inl (k, h) =>
       if h = 0 then raise T k * lower U k - raise U k * lower T k
-      else if h = 1 then 2 * (diagonalCoefficient T k * raise U k - diagonalCoefficient U k * raise T k)
+      else if h = 1 then 2 * (diagonalCoefficient T k * raise U k - diagonalCoefficient U k
+        * raise T k)
       else 2 * (diagonalCoefficient U k * lower T k - diagonalCoefficient T k * lower U k)
   | .inr _ => 0
 
@@ -82,7 +84,8 @@ theorem pairing_adj (T : LieCoordinates) (v w : CoefficientSpace) :
 theorem J_act (T : LieCoordinates) (v : CoefficientSpace) : J (act T v) = -act (adj T) (J v) := by
   funext i
   rcases i with ⟨a, b, c⟩ | ⟨a, b, c⟩ <;> fin_cases a <;> fin_cases b <;> fin_cases c <;>
-    simp [J, act, adj, doublet, triplet, sign, diagonalCoefficient, raise, lower, circle, map_ofNat] <;> ring
+    simp [J, act, adj, doublet, triplet, sign, diagonalCoefficient, raise, lower, circle,
+      map_ofNat] <;> ring
 
 theorem pairing_swap (v w : CoefficientSpace) : conj (pairing v w) = pairing w v := by
   simp only [pairing, map_sum, map_mul, conj_conj, mul_comm]
@@ -133,9 +136,9 @@ end
 end Yamabe.MomentMap.Stabilizer
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -262,9 +265,9 @@ end
 end Yamabe.MomentMap.Stabilizer
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -375,4 +378,4 @@ end Yamabe.MomentMap.Stabilizer
 
 end
 
-end OAI
+end ExoticFourSphere

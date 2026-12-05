@@ -11,7 +11,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Sobolev.ModeDerivatives
 import Mathlib.Analysis.Calculus.BumpFunction.Normed
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
-namespace OAI
+/-!
+# Sobolev: Cone Operator
+-/
+
+namespace ExoticFourSphere
 
 open Filter Set MeasureTheory
 open scoped Topology Real ContDiff
@@ -26,16 +30,18 @@ variable {ι : Type*} [Fintype ι]
   {k : (ι → ℝ) → E →L[ℝ] F} {w : ℝ → ℝ}
   {s t : ℝ}
 
-private lemma KernelConditions.exists_diag (h : KernelConditions k w) (hst : t ≤ s+1) (a : ℝ) :
+private lemma KernelConditions.exists_diag (h : KernelConditions k w) (hst : t ≤ s + 1) (a : ℝ) :
     ∃ A : Modes ι E s →L[ℝ] Modes ι F t,
       ∀ u n, (A u).coef n = symbol k w n a (u.coef n) := by
   obtain ⟨C, hC, hb⟩ := h.estimate
   have hbound (u : Modes ι E s) (n : ι → ℤ) :
-      frequencyWeight t n * ‖symbol k w n a (u.coef n)‖ ≤ C * (frequencyWeight s n * ‖u.coef n‖) := by
+      frequencyWeight t n * ‖symbol k w n a (u.coef n)‖ ≤ C * (frequencyWeight s n * ‖u.coef n‖)
+        := by
     refine (mul_le_mul (frequencyWeight_mono hst _) ((symbol k w n a).le_opNorm _) (norm_nonneg _)
       (frequencyWeight_pos ..).le).trans ?_
     rw [frequencyWeight_add, frequencyWeight_one, mul_assoc, ← mul_assoc (1 + ‖n‖), mul_left_comm]
-    exact mul_le_mul_of_nonneg_right (hb n a) (mul_nonneg (frequencyWeight_pos ..).le (norm_nonneg _))
+    exact mul_le_mul_of_nonneg_right (hb n a) (mul_nonneg (frequencyWeight_pos ..).le
+      (norm_nonneg _))
   let A : Modes ι E s →ₗ[ℝ] Modes ι F t :=
     { toFun := fun u => ⟨_, u.mem.of_le C (hbound u)⟩
       map_add' := fun _ _ => Modes.ext (funext fun n => map_add (symbol k w n a) _ _)
@@ -45,14 +51,14 @@ private lemma KernelConditions.exists_diag (h : KernelConditions k w) (hst : t �
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 
-private lemma eval_sum (u : Modes ι E s) (hs : (Fintype.card ι : ℝ)/2 < s) (x : UnitAddTorus ι) :
+private lemma eval_sum (u : Modes ι E s) (hs : (Fintype.card ι : ℝ) / 2 < s) (x : UnitAddTorus ι) :
     HasSum (fun n => cas n x • u.coef n) (u.eval x) :=
   (((u.summable_norm_coef hs).mul_left 2).of_norm_bounded (fun n => by
     rw [norm_smul]
     exact mul_le_mul_of_nonneg_right (abs_cas_le ..) (norm_nonneg _))).hasSum
 
 private lemma KernelConditions.average (h : KernelConditions k w)
-    (hs : (Fintype.card ι : ℝ)/2 < s) (hst : t = s+1) :
+    (hs : (Fintype.card ι : ℝ) / 2 < s) (hst : t = s + 1) :
     ∃ A : Modes ι E s →L[ℝ] Modes ι F t,
       ∀ u x, (A u).eval x = ∫ z, carrier k w z (u.eval (shift x z)) ∂measure ι := by
   have ht : (Fintype.card ι : ℝ)/2 < t := by linarith
@@ -88,7 +94,7 @@ private lemma exists_bump (L : (ι → ℝ) →L[ℝ] ℝ) {r : ℝ} (hr : 0 < r
 
 /-- Local order -1 parametrix on a halfspace, including possibly degenerate (full-space) case. -/
 public lemma parametrix (L : (ι → ℝ) →L[ℝ] ℝ) (K : F →L[ℝ] (ι → ℝ) →L[ℝ] E)
-    (hs : (Fintype.card ι : ℝ)/2 < s) (hst : t = s+1)
+    (hs : (Fintype.card ι : ℝ) / 2 < s) (hst : t = s + 1)
     {x : ι → ℝ} {U : Set (ι → ℝ)} (hU : U ∈ 𝓝[{y | 0 ≤ L y}] x) :
     ∃ A : Modes ι E s × Modes ι F s →L[ℝ] Modes ι E t,
       ∀ᶠ y in 𝓝[{y | 0 ≤ L y}] x, ∀ u : Modes ι E s, ∀ g : Modes ι F s,
@@ -122,4 +128,4 @@ end Yamabe.Sobolev.Cone
 
 end
 
-end OAI
+end ExoticFourSphere

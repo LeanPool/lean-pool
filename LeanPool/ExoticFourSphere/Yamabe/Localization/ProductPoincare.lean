@@ -8,8 +8,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Localization.PropagationDefs
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.MeasureTheory.Integral.Average
 
-namespace OAI
-
 /-!
 # Poincaré inequalities for localization
 
@@ -23,6 +21,8 @@ All functions are bounded, but the bound is irrelevant in the estimates. Everyth
 formulated on the ambient space (whole surface, whole coordinate plane) with domains
 implemented by measure restrictions.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -152,7 +152,7 @@ variable [IsFiniteMeasure μ] [IsFiniteMeasure ν]
 variable {F E : X × Y → ℝ} {c K L : ℝ}
 
 private lemma horizontal (reg : Regular F E)
-    (h : ∀ᵐ y ∂ν, Concentrated μ (fun x => F (x,y)) (K * ∫ x, E (x,y) ∂μ)) :
+    (h : ∀ᵐ y ∂ν, Concentrated μ (fun x => F (x, y)) (K * ∫ x, E (x, y) ∂μ)) :
     let cost (x : X) := ∫ y, ∫ z, (F (z,y) - F (x,y))^2 ∂μ ∂ν
     Integrable cost μ ∧
     (∫ x, cost x ∂μ) ≤ 4 * μ.real univ * K * ∫ p, E p ∂μ.prod ν := by
@@ -175,8 +175,8 @@ estimates give an integrated bound on horizontal separation. Choose one good ver
 both low-energy and horizontally well-placed, anchor the constant there, and apply triangle. -/
 theorem tensor (reg : Regular F E) (hc : 0 < c) {s : Set X} (hs : c ≤ μ.real s)
     (hL : 0 ≤ L)
-    (hh : ∀ᵐ y ∂ν, Concentrated μ (fun x => F (x,y)) (K * ∫ x, E (x,y) ∂μ))
-    (hv : ∀ᵐ x ∂μ.restrict s, Concentrated ν (fun y => F (x,y)) (L * ∫ y, E (x,y) ∂ν)) :
+    (hh : ∀ᵐ y ∂ν, Concentrated μ (fun x => F (x, y)) (K * ∫ x, E (x, y) ∂μ))
+    (hv : ∀ᵐ x ∂μ.restrict s, Concentrated ν (fun y => F (x, y)) (L * ∫ y, E (x, y) ∂ν)) :
     Concentrated (μ.prod ν) F
       (2 * c⁻¹ * μ.real univ * (4 * K + L) * ∫ p, E p ∂μ.prod ν) := by
   let cost (x : X) := ∫ y, ∫ z, (F (z,y) - F (x,y))^2 ∂μ ∂ν
@@ -234,9 +234,9 @@ private lemma flux_deriv {t c r : ℝ} (hf : DifferentiableAt ℝ f t) :
   ring
 
 private lemma flux_estimate (hab : a < b) {c r u v : ℝ}
-    (hi : Integrable (fun t => (f t - c)^2) (volume.restrict (Ioo a b)))
+    (hi : Integrable (fun t => (f t - c) ^ 2) (volume.restrict (Ioo a b)))
     (he : Integrable e (volume.restrict (Ioo a b)))
-    (hf : ∀ t ∈ Ioo a b, DifferentiableAt ℝ f t ∧ ((t-r) * deriv f t)^2 ≤ C * e t)
+    (hf : ∀ t ∈ Ioo a b, DifferentiableAt ℝ f t ∧ ((t - r) * deriv f t) ^ 2 ≤ C * e t)
     (ha : Tendsto (flux f c r) (𝓝[>] a) (𝓝 u))
     (hb : Tendsto (flux f c r) (𝓝[<] b) (𝓝 v)) :
     |v - u - (∫ t in Ioo a b, (f t - c)^2)| ≤
@@ -287,10 +287,10 @@ lemma shrunk_deriv {x y d : ℝ} (h : |x| ≤ y) : (x * d)^2 ≤ (y * d)^2 := by
 
 /-- Endpoint trace estimate for seams. -/
 lemma short_trace {ρ c w : ℝ} (hρ : 0 < ρ) (bound : PairBound f e)
-    (hi : Integrable (fun t => (f t - c)^2) (volume.restrict (Ioo 0 ρ)))
+    (hi : Integrable (fun t => (f t - c) ^ 2) (volume.restrict (Ioo 0 ρ)))
     (he : Integrable e (volume.restrict (Ioo 0 ρ)))
     (hw : Tendsto f (𝓝[>] 0) (𝓝 w))
-    (hf : ∀ t ∈ Ioo 0 ρ, DifferentiableAt ℝ f t ∧ (ρ * deriv f t)^2 ≤ C * e t) :
+    (hf : ∀ t ∈ Ioo 0 ρ, DifferentiableAt ℝ f t ∧ (ρ * deriv f t) ^ 2 ≤ C * e t) :
     ρ * (w-c)^2 ≤
       2 * (∫ t in Ioo 0 ρ, (f t - c)^2) + 2 * C * ∫ t in Ioo 0 ρ, e t := by
   have ht : Tendsto (fun t => t) (𝓝[>] (0:ℝ)) (𝓝 0) := tendsto_id.mono_left nhdsWithin_le_nhds
@@ -316,7 +316,7 @@ private lemma glue_Ioo {d : ℝ} (hl : a < d) (hr : d < b)
 
 /-- One-dimensional Poincaré charging derivatives times boundary distance. -/
 lemma hardy (hab : a < b) (reg : Regular f e)
-    (hf : ∀ t ∈ Ioo a b, DifferentiableAt ℝ f t ∧ ((t-a) * deriv f t)^2 ≤ C * e t) :
+    (hf : ∀ t ∈ Ioo a b, DifferentiableAt ℝ f t ∧ ((t - a) * deriv f t) ^ 2 ≤ C * e t) :
     Concentrated (volume.restrict (Ioo a b)) f (4 * C * ∫ t in Ioo a b, e t) := by
   let m := (a+b)/2
   have hl : a < m := by dsimp [m]; linarith only [hab]
@@ -368,7 +368,7 @@ private lemma majorant {ν : Measure Z} [IsProbabilityMeasure ν]
     {γ : Z × ℝ → P × P} {w : Z → ℝ}
     (side : GoodSide μ C ρ f e ν γ w) (reg : Regular f e)
     (hC : 0 ≤ C) (hρ : 0 < ρ)
-    (ha : (∫ x, (f x - a)^2 ∂μ.prod μ) ≤ M * ∫ x, e x ∂μ.prod μ) :
+    (ha : (∫ x, (f x - a) ^ 2 ∂μ.prod μ) ≤ M * ∫ x, e x ∂μ.prod μ) :
     ∃ F : Z → ℝ, Integrable F ν ∧
       (∫ z, F z ∂ν) ≤ 2 * C * (M + C) * (∫ x, e x ∂μ.prod μ) ∧
       ∀ᵐ z ∂ν, ρ * (w z - a)^2 ≤ F z := by
@@ -388,10 +388,10 @@ private lemma majorant {ν : Measure Z} [IsProbabilityMeasure ν]
     exact short_trace hρ ⟨B, fun t => hB (γ (z,t))⟩ hi he hz.1 hz.2
 
 lemma GoodBridge.close {s : ℝ} (bridge : GoodBridge μ C ρ f e g d s)
-    (hs : s^2 = 1) (rf : Regular f e) (rg : Regular g d)
+    (hs : s ^ 2 = 1) (rf : Regular f e) (rg : Regular g d)
     (hC : 0 ≤ C) (hρ : 0 < ρ)
-    (ha : (∫ x, (f x - a)^2 ∂μ.prod μ) ≤ M * ∫ x, e x ∂μ.prod μ)
-    (hb : (∫ x, (g x - b)^2 ∂μ.prod μ) ≤ M * ∫ x, d x ∂μ.prod μ) :
+    (ha : (∫ x, (f x - a) ^ 2 ∂μ.prod μ) ≤ M * ∫ x, e x ∂μ.prod μ)
+    (hb : (∫ x, (g x - b) ^ 2 ∂μ.prod μ) ≤ M * ∫ x, d x ∂μ.prod μ) :
     ρ * (s * a - b)^2 ≤ 4 * C * (M + C) *
       ((∫ x, e x ∂μ.prod μ) + ∫ x, d x ∂μ.prod μ) := by
   obtain ⟨T, mT, ν, γ, γ', w, hp, hf, hg⟩ := bridge
@@ -413,8 +413,8 @@ variable {slice : (P → ℝ) → (P → ℝ) → Prop} {c : ℝ}
 upgrades the signal squared norm to order of the energy. -/
 lemma GoodBlock.bootstrap (block : GoodBlock μ slice C c f e)
     (hC : 0 ≤ C)
-    (ha : (∫ x, (f x - a)^2 ∂μ.prod μ) ≤ M * ∫ x, e x ∂μ.prod μ)
-    (small : |a| ≤ 1/4) :
+    (ha : (∫ x, (f x - a) ^ 2 ∂μ.prod μ) ≤ M * ∫ x, e x ∂μ.prod μ)
+    (small : |a| ≤ 1 / 4) :
     (∫ x, (f x)^2 ∂μ.prod μ) ≤ (4 * M + C) * ∫ x, e x ∂μ.prod μ := by
   have point : ∀ᵐ x ∂μ.prod μ, (f x)^2 ≤ 4 * (f x - a)^2 + C * e x := by
     filter_upwards [block.near_zero] with x hx
@@ -429,8 +429,8 @@ lemma GoodBlock.bootstrap (block : GoodBlock μ slice C c f e)
   linarith only [h, ha]
 
 private lemma small_of_both {T : ℝ} (hρ : 0 < ρ)
-    (hp : ρ * (1 * a - b)^2 ≤ T)
-    (hn : ρ * (-1 * a - b)^2 ≤ T) (hT : 16 * T ≤ ρ) :
+    (hp : ρ * (1 * a - b) ^ 2 ≤ T)
+    (hn : ρ * (-1 * a - b) ^ 2 ≤ T) (hT : 16 * T ≤ ρ) :
     |a| ≤ 1/4 ∧ |b| ≤ 1/4 := by
   have h : a^2 + b^2 ≤ (1/4)^2 := by
     apply le_of_mul_le_mul_left _ hρ
@@ -570,4 +570,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

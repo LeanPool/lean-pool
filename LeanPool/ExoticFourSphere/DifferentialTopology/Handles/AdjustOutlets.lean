@@ -9,13 +9,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.LocalFramin
 
 /-! Independent changes of the framing at the outgoing circles. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -66,15 +65,18 @@ lemma exists_framedParametrization_singleton (k : DiffeoOn j C.zeroSection) (i :
    simp only[comp_apply] at h
    simp [t, changeNormalFrame, h]
 
- refine ⟨t, ⟨?_, k.injOn.congr e⟩, e, by simpa using v, mem_nhdsSet_iff_forall.mpr ?_, fun i n x => r (m i n x)⟩
+ refine ⟨t, ⟨?_, k.injOn.congr e⟩, e, by simpa using v, mem_nhdsSet_iff_forall.mpr ?_,
+   fun i n x => r (m i n x)⟩
  · rintro ⟨x, _⟩ ⟨u, rfl⟩
    exact (ThickeningAt.tilt ⟨k.localDiffeoAt _ (show (x, 0) ∈ C.zeroSection from ⟨u, rfl⟩),
            Eventually.of_forall fun _ => rfl⟩
         ((a x).thenComp (planeRotation_smoothAt _)) (planeRotation_invertible _)).localDiffeoAt
  rintro _ ⟨x, rfl⟩
  exact EventuallyEq.comp_tendsto (r (w _
-      (C.sphereChartSource_stereographic.mpr (C.puncturedDisk_subset_chart (C.unitCircle_subset_puncturedDisk x.prop)))))
-      (C.diffeoOn_thickenedBase_attachingCircle.localDiffeoAt _ (circleInPlane_attachingCircle x)).smoothAt.continuousAt
+      (C.sphereChartSource_stereographic.mpr (C.puncturedDisk_subset_chart
+        (C.unitCircle_subset_puncturedDisk x.prop)))))
+      (C.diffeoOn_thickenedBase_attachingCircle.localDiffeoAt _ (circleInPlane_attachingCircle
+        x)).smoothAt.continuousAt
 
 lemma exists_framedParametrization (k : DiffeoOn j C.zeroSection) (A : Set C.Outlet) :
  ∃ t, C.FramedParametrization j t A := by
@@ -94,4 +96,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

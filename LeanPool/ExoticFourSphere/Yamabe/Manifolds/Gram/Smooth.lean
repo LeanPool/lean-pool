@@ -11,9 +11,9 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import Mathlib.Analysis.Normed.Module.HahnBanach
 
-namespace OAI
-
 /-! Pointwise smoothness of Gram operations. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -109,7 +109,7 @@ private lemma smooth_inverse {x : E} {f : E → E} {f' : E →L[ℝ] E}
   obtain ⟨e, rfl⟩ := Gram.isInvertible_of_injective rfl ((injective_iff_map_eq_zero f').mpr hi)
   have hn : (ω : WithTop ℕ∞) ≠ 0 := by simp
   exact ⟨_, hf.to_localInverse hd hn, hf.localInverse_apply_image hd hn,
-    (hf.hasStrictFDerivAt' hd hn).eventually_right_inverse⟩
+    (hf.hasStrictFDerivAt hd hn).eventually_right_inverse⟩
 
 private lemma smooth_root (hg : IsGram g) {A : E →L[ℝ] E} (ha : IsGram (g ∘L A)) :
     ∃ r, ContDiffAt ℝ ω r (A ∘L A) ∧ r (A ∘L A) = A ∧
@@ -146,4 +146,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

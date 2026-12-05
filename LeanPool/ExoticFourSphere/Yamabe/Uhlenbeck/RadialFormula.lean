@@ -6,8 +6,6 @@ Authors: OpenAI
 module
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 
-namespace OAI
-
 /-!
 # Coordinate calculations at a normal point; radial reconstruction
 
@@ -15,7 +13,7 @@ Purely Banach-space calculations needed for commutator/Bianchi in normal frames.
 No Jacobi identity is needed since we work at a point with zero potential.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public noncomputable section
 
@@ -162,4 +160,4 @@ end Yamabe.Uhlenbeck.RadialGauge.Formula
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -15,8 +15,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Homotopy
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BumpExistence
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalCharts
 
-namespace OAI
-
 /-!
 # Lifting a bundle via two frames
 
@@ -25,7 +23,7 @@ the associated transition on the overlap, we lift the bundle along the
 group homomorphism. By refitting, the lift projects strictly to the given bundle.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 
@@ -84,9 +82,9 @@ theorem Regular.clutchLift (hP : P.Regular n)
 end Yamabe.Manifolds.Bundle
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Lift along a covering group on a sphere-like manifold
@@ -96,7 +94,6 @@ A bundle has frames on the two pieces. The overlap is a punctured vector space:
 simply connected in dimension ≥ 3. So the transition function lifts.
 -/
 
-set_option autoImplicit false
 
 public section
 
@@ -137,7 +134,8 @@ theorem Bundle.Regular.exists_lift_spherelike (hd : 3 ≤ Module.finrank ℝ E)
     (hm : MapsTo h (Icc 0 1 ×ˢ {x}ᶜ) {x}ᶜ)
     (h01 : ∀ y, y ≠ x → h (0, y) = y₀ ∧ h (1, y) = y) :
     (∃ e : E → X, ∃ e' : X → E, e 0 = x ∧ Function.LeftInverse e' e ∧
-      Smooth ⊤ e ∧ SmoothOn ⊤ e' (range e) ∧ IsOpen (range e) ∧ (Orientation.const p).PreservesOrientation o e) ∧
+      Smooth ⊤ e ∧ SmoothOn ⊤ e' (range e) ∧ IsOpen (range e) ∧ (Orientation.const
+        p).PreservesOrientation o e) ∧
     ∃ Q : Bundle X G, Q.Regular ⊤ ∧ Q.push ρ = P := by
   have : Nontrivial E := Module.nontrivial_of_finrank_pos (show 0 < Module.finrank ℝ E by omega)
   obtain ⟨e, e', rfl, hsub, he, hpos⟩ :=
@@ -149,23 +147,22 @@ theorem Bundle.Regular.exists_lift_spherelike (hd : 3 ≤ Module.finrank ℝ E)
     exact (he y).inv_smoothAt.smoothWithin
   have heo : IsOpenEmbedding e :=
     isOpenEmbedding_iff_continuous_injective_isOpenMap.mpr
-      ⟨he_sm.continuous, hi.injective, fun _ ho ↦ LocalHomeomorphismAt.isOpen_image ho fun y _ ↦ (he y).localHomeomorphismAt⟩
+      ⟨he_sm.continuous, hi.injective, fun _ ho ↦ LocalHomeomorphismAt.isOpen_image ho fun y _ ↦
+        (he y).localHomeomorphismAt⟩
   refine ⟨⟨e, e', rfl, hi, he_sm, he', heo.isOpen_range, hpos⟩, ?_⟩
-
   -- Frames on chart and punctured manifold.
   let f := P.frame (e 0)
-  have hf : P.SmoothFrameOn ⊤ f (range e) := fun _ hx ↦ Bundle.SmoothFrameAt.smoothFrameWithin (hsub hx)
+  have hf : P.SmoothFrameOn ⊤ f (range e) := fun _ hx ↦ Bundle.SmoothFrameAt.smoothFrameWithin
+    (hsub hx)
   obtain ⟨g, hg⟩ := Bundle.frame_contractible (HereditarilyLindelofSpace.isLindelof _)
     hP.regularOn hs hm hy (fun y hy ↦ (h01 y hy).1) (fun y hy ↦ (h01 y hy).2)
   have hc : range e ∪ {e 0}ᶜ = univ :=
     eq_univ_of_forall fun y ↦ (em (y = e 0)).elim (fun h ↦ Or.inl ⟨0, h.symm⟩) Or.inr
-
   -- Lift the transition.
   obtain ⟨hsc, hl⟩ := RoundSphere.punctured_range hd heo.isEmbedding
   have : SimplyConnectedSpace ↥(range e ∩ {e 0}ᶜ) := hsc
   obtain ⟨u, hu, hu'⟩ := hρ.exists_lift_on
     ((hg.mono inter_subset_right).inv_mul (hf.mono inter_subset_left))
-
   -- Lift the bundle by clutching.
   obtain ⟨σ, hσ, h1, hsa⟩ := right_inverse hρ
   obtain ⟨Q, hQ, hp, -⟩ := hP.clutchLift heo.isOpen_range isOpen_compl_singleton hc
@@ -176,4 +173,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,17 +9,15 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.OuterAnnulus
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.TorusAnnulus
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.CoreGeometry
 
-namespace OAI
-
 /-! # TorusAnnulus estimates and validity -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.Surgery.Drilling.HolonomyTransfer
 
 open Filter Topology
-open Manifolds Monopole _root_.OAI.Yamabe.Localization
+open Manifolds Monopole _root_.ExoticFourSphere.Yamabe.Localization
 open scoped Yamabe.NormedInstances
 
 open Set Real
@@ -65,7 +63,8 @@ omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompact
     [BorelSpace X] [Unparameterized X] in
 lemma Fits.tiny (h : s.Fits z) (hp : 8 < z.1) (hz : z.1 ≤ reach s.R)
     (i : Fin 3) (hi : i ≠ 0) :
-    Holonomy.SmallSpinRateAt (TwistedAlmostKahler.mpull s.ann s.b.kahlerData) s.tau z (ang i) (exp (-0.01 * s.R)) := by
+    Holonomy.SmallSpinRateAt (TwistedAlmostKahler.mpull s.ann s.b.kahlerData) s.tau z (ang i)
+      (exp (-0.01 * s.R)) := by
   obtain ⟨v, hv⟩ := exists_lift (cyl_inv h.pos).localDiffeomorphismAt
   refine ⟨_, _, outerMat v, (h.presents hp hv).congr
     (h.eventually.mono fun _ hy => hy.frame.orient.symm)
@@ -88,7 +87,8 @@ theorem valid {r : ℝ} (hr : exp (-2 * s.R) ≤ r) (hr1 : r ≤ 1) :
   have hrp := (exp_pos _).trans_le hr
   have hl := s.large.reaches
   have hu : UniqueDiffOnLeaves (s.annulus r).domain :=
-    (uniqueDiffOnLeaves_selfModel.mpr (uniqueDiffOn_Icc (by linarith : r < reach s.R))).prod uniqueDiffOnLeaves_univ
+    (uniqueDiffOnLeaves_selfModel.mpr (uniqueDiffOn_Icc (by linarith : r
+      < reach s.R))).prod uniqueDiffOnLeaves_univ
 
   have fit {z} (hz : z ∈ (s.annulus r).domain) : s.Fits z :=
     s.fits_of_reach (hrp.trans_le hz.1.1) hz.1.2
@@ -128,7 +128,8 @@ theorem valid {r : ℝ} (hr : exp (-2 * s.R) ≤ r) (hr1 : r ≤ 1) :
     rw [d hz]
     change Fredholm.LinearOrientation.Pos (s.tau.orient z) (s.o (s.ann z)) _
     rw [← (fit hz).frame.orient]
-    exact ⟨(inv_diff (fit hz).localDiffeomorphismAt).bijective, Fredholm.SignEquiv.apply_symm_apply _ _⟩
+    exact ⟨(inv_diff (fit hz).localDiffeomorphismAt).bijective,
+      Fredholm.SignEquiv.apply_symm_apply _ _⟩
   · intro z hz
     change _ ≤ z.1 * jac (s.tau z)
     rw [(fit' hz).jac_eq (hb hz)]
@@ -141,19 +142,18 @@ end TaperedCorner
 end Yamabe.Surgery.Drilling.HolonomyTransfer
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! # The terminal torus -/
 
-set_option autoImplicit false
 
 @[expose] public noncomputable section
 namespace Yamabe.Surgery.Drilling.HolonomyTransfer
 
 open Filter Topology
-open Manifolds Monopole _root_.OAI.Yamabe.Localization
+open Manifolds Monopole _root_.ExoticFourSphere.Yamabe.Localization
 open scoped Yamabe.NormedInstances
 
 open TorusCap Set Real
@@ -184,7 +184,8 @@ theorem seam (tube : Tube X Tor3)
     have hcap : ‖(cyl z).1‖ ≤ 5/4 := by rw [norm_cyl (by linarith)]; linarith
     rw [s.tau_near_apply (by linarith), taper, Taper.solder_end s.large.one ht hcap]
     unfold cyl
-    rw [tube_identities.diff_cyl, coordinate_identities.shift_cyl _ _ (by linarith), DiskBundle.shift, coordinate_identities.rot_old,
+    rw [tube_identities.diff_cyl, coordinate_identities.shift_cyl _ _ (by linarith),
+      DiskBundle.shift, coordinate_identities.rot_old,
       mul_one, coordinate_identities.val_rot01SO, rot01_cancel]
     simp
 
@@ -202,7 +203,8 @@ private lemma capture_coframe {z : Cyl} (hp : 0 < z.1) (hz : z.1 < 1) :
   apply ContinuousLinearMap.ext
   intro u
   change s.taper (DiskBundle.val _) (diff DiskBundle.val _ (diff _ _ u)) = rot01 _ (s.tau z u)
-  rw [DiskBundle.diff_val, hv, ← DiskBundle.diff_val_comp, diff_congr he, s.tau_near_apply (by linarith)]
+  rw [DiskBundle.diff_val, hv, ← DiskBundle.diff_val_comp, diff_congr he,
+    s.tau_near_apply (by linarith)]
   simpa using (rot01_cancel (-z.2 1) (s.taper (cyl z) (diff cyl z u))).symm
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
@@ -222,7 +224,8 @@ theorem physical_core (inc : DiskBundle → X) (he : inc = s.cap ∘ DiskBundle.
     Holonomy.CoreHolonomy toy s.R hot s.o s.b inc (s.taper.pull DiskBundle.val) := by
   subst inc
   have hr1 : toy.radiusFactor * h / 2 < 1 := by
-    have hc : toy.radiusFactor * h ≤ toy.radiusFactor := mul_le_of_le_one_right ht.radius.1.le hp.1.2
+    have hc : toy.radiusFactor * h ≤ toy.radiusFactor := mul_le_of_le_one_right ht.radius.1.le
+      hp.1.2
     linarith [ht.radius.2]
   exact ⟨h, hp, _, rfl, s.valid hr hr1.le, s.connects ((exp_pos _).trans_le hr) hr1⟩
 
@@ -231,4 +234,4 @@ end Yamabe.Surgery.Drilling.HolonomyTransfer
 
 end
 
-end OAI
+end ExoticFourSphere

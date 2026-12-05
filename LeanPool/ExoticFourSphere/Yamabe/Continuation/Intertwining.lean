@@ -8,14 +8,15 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Continuation.MeasurableIntertwining
 public import LeanPool.ExoticFourSphere.Yamabe.Continuation.TransportCharts
 
-namespace OAI
-
 /-!
 # Data for intertwining
 
-The transport data consists of vertex values and edge values. Two transport data fit (up to some tolerance)
+The transport data consists of vertex values and edge values. Two transport data fit (up to some
+tolerance)
 when related by a single system of changes of frame.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -26,16 +27,22 @@ namespace Yamabe.Continuation.PerturbedEquations.Observations
 
 /-- Data produced from a configuration. -/
 structure TransportValues (X : Type) [TopologicalSpace X] (G V : Type) where
+  /-- Vertex of `TransportValues`, of type `X → V`. -/
   vertex : X → V
+  /-- Transport of `TransportValues`, of type `ConvexChart X → X × X → G`. -/
   transport : ConvexChart X → X × X → G
 
-/-- Data for comparing transport data: convex charts, permitted changes of frame, action on vertex values. -/
+/-- Data for comparing transport data: convex charts, permitted changes of frame, action on
+vertex values. -/
 structure IsometricActionData (X : Type) [TopologicalSpace X] (G V : Type) [Group G]
     [MetricSpace G] [MetricSpace V]
     where
+  /-- Charts of `IsometricActionData`, of type `Set (ConvexChart X)`. -/
   charts : Set (ConvexChart X)
+  /-- Structure group of `IsometricActionData`, of type `Subgroup G`. -/
   structureGroup : Subgroup G
   closed_structureGroup : IsClosed (structureGroup : Set G)
+  /-- Act of `IsometricActionData`, of type `G → V → V`. -/
   act : G → V → V
   one (v : V) : act 1 v = v
   mul (g h : G) (v : V) : act (g * h) v = act g (act h v)
@@ -49,7 +56,8 @@ variable {X : Type} [TopologicalSpace X] {G V : Type}
   (l : IsometricActionData X G V)
 
 /-- Test for matching data on a pair. -/
-structure IntertwinesWithin (a b : TransportValues X G V) (g : X → G) (e : ℝ) (p : X × X) : Prop where
+structure IntertwinesWithin (a b : TransportValues X G V) (g : X → G) (e : ℝ) (p : X × X)
+  : Prop where
   mem_structureGroup : g p.1 ∈ l.structureGroup
   vertex : dist (l.act (g p.1) (a.vertex p.1)) (b.vertex p.1) ≤ e
   edge (T : ConvexChart X) : T ∈ l.charts → p ∈ T.pairs →
@@ -137,7 +145,8 @@ theorem closed_intertwinesWithin :
   have ev (x : X) : Tendsto (fun y => y.1 x) (𝓝 ge) (𝓝 (ge.1 x)) :=
     ((continuous_apply x).comp continuous_fst).tendsto ge
   refine ⟨?_, ?_, ?_⟩
-  · exact l.closed_structureGroup.mem_of_frequently_of_tendsto (h.mono fun _ hy => hy.mem_structureGroup) (ev p.1)
+  · exact l.closed_structureGroup.mem_of_frequently_of_tendsto (h.mono fun _ hy =>
+    hy.mem_structureGroup) (ev p.1)
   · have ha := ((l.continuous_act (a.vertex p.1)).tendsto (ge.1 p.1)).comp (ev p.1)
     exact le_of_tendsto_of_tendsto_of_frequently
       (ha.dist tendsto_const_nhds) (continuous_snd.tendsto ge)
@@ -171,7 +180,8 @@ theorem exists_regular_intertwinesWithin [CompactSpace G]
         (T.open_openBallImage.mem_nhds hz)).exists
     refine ⟨T.openBallImage, T.open_openBallImage, hz, _, hrad T hT x hxT (g x), ?_⟩
     refine hx.mono fun y hfit hy => Eq.symm (eq_mul_inv_iff_mul_eq.mpr ?_)
-    exact (intertwinesWithin_zero_iff.mp hfit).2.2 T hT ⟨T.openBallImage_closedBallImage hxT, T.openBallImage_closedBallImage hy⟩
+    exact (intertwinesWithin_zero_iff.mp hfit).2.2 T hT ⟨T.openBallImage_closedBallImage hxT,
+      T.openBallImage_closedBallImage hy⟩
   obtain ⟨v, hv, hvg⟩ := hreg
   refine ⟨v, hv, ?_⟩
   filter_upwards [hg, Measure.quasiMeasurePreserving_fst.ae hvg,
@@ -212,4 +222,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -15,11 +15,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.IsGram.EndomorphismTrace
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothVariants
 
-namespace OAI
-
 /-!
 # Product rules
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -40,20 +40,26 @@ variable {α : X → E →L[ℝ] V} {Y : X → E} {f : X → ℝ}
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] in
 @[aos A] theorem Bundle.derivativeOneFormWithin_apply_field (hs : UniqueDiffOnLeaves s) (hx : x ∈ s)
     (hP : P.RegularWithin 1 s x)
-    (hα : ((tangentBundle X).hom P).SmoothSectionWithin 1 α s x) (hY : (tangentBundle X).SmoothSectionWithin 1 Y s x) (u : E) :
-    P.derivativeOneFormWithin g A α s x u (Y x) = P.covariantDerivativeWithin A (fun y => α y (Y y)) s x u -
+    (hα : ((tangentBundle X).hom P).SmoothSectionWithin 1 α s x) (hY
+      : (tangentBundle X).SmoothSectionWithin 1 Y s x) (u : E) :
+    P.derivativeOneFormWithin g A α s x u (Y x) = P.covariantDerivativeWithin A (fun y =>
+      α y (Y y)) s x u -
       α x ((tangentBundle X).covariantDerivativeWithin (g.leviCivitaWithin s) Y s x u) :=
   eq_sub_of_add_eq <|
-    (Bundle.covariantDerivativeWithin_apply hx hs (tangentBundle_frame_self x) hP.self hα hY (g.leviCivitaWithin s) A u).symm
+    (Bundle.covariantDerivativeWithin_apply hx hs (tangentBundle_frame_self x) hP.self hα hY
+      (g.leviCivitaWithin s) A u).symm
 
 omit [FiniteDimensional ℝ E] in
 @[aos A] theorem Bundle.hessianWithin_apply_field (hs : UniqueDiffOnLeaves s) (hx : x ∈ s)
     (hP : P.RegularWithin 2 s x) (hA : P.SmoothConnectionWithin 1 A s x) {v : X → V}
-    (hv : P.SmoothSectionWithin 2 v s x) (hY : (tangentBundle X).SmoothSectionWithin 1 Y s x) (u : E) :
+    (hv : P.SmoothSectionWithin 2 v s x) (hY : (tangentBundle X).SmoothSectionWithin 1 Y s x) (u
+      : E) :
     P.hessianWithin g A v s x u (Y x) =
       P.covariantDerivativeWithin A (fun y => P.covariantDerivativeWithin A v s y (Y y)) s x u -
-        P.covariantDerivativeWithin A v s x ((tangentBundle X).covariantDerivativeWithin (g.leviCivitaWithin s) Y s x u) :=
-  Bundle.derivativeOneFormWithin_apply_field hs hx (hP.of_le (by decide)) (hA.covariantDerivativeWithin hx hs hP hv) hY u
+        P.covariantDerivativeWithin A v s x ((tangentBundle X).covariantDerivativeWithin
+          (g.leviCivitaWithin s) Y s x u) :=
+  Bundle.derivativeOneFormWithin_apply_field hs hx (hP.of_le (by decide))
+    (hA.covariantDerivativeWithin hx hs hP hv) hY u
 
 @[aos A] theorem Bundle.laplacianWithin_expansion
     {ι : Type*} [Fintype ι] {e : X → ι → E}
@@ -63,8 +69,10 @@ omit [FiniteDimensional ℝ E] in
     (he : ∀ i, (tangentBundle X).SmoothSectionWithin 1 (fun y => e y i) s x)
     (hb : IsGramFrame (g x) (e x)) :
     P.laplacianWithin g A v s x =
-      (∑ i, P.covariantDerivativeWithin A (fun y => P.covariantDerivativeWithin A v s y (e y i)) s x (e x i)) -
-      ∑ i, P.covariantDerivativeWithin A v s x ((tangentBundle X).covariantDerivativeWithin (g.leviCivitaWithin s) (fun y => e y i) s x (e x i)) := by
+      (∑ i, P.covariantDerivativeWithin A (fun y => P.covariantDerivativeWithin A v s y (e y i))
+        s x (e x i)) -
+      ∑ i, P.covariantDerivativeWithin A v s x ((tangentBundle X).covariantDerivativeWithin
+        (g.leviCivitaWithin s) (fun y => e y i) s x (e x i)) := by
   rw [Bundle.laplacianWithin_eq_trace, hb.trace, ← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun i _ =>
     Bundle.hessianWithin_apply_field hs hx hP hA hv (he i) _
@@ -85,7 +93,8 @@ private theorem trace_post_add (g : Gram E) (L : V →L[ℝ] W)
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] in
 @[aos A] theorem Bundle.covariantDivergenceWithin_comp (A : VectorConnection X V)
-    (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (hP : P.RegularWithin 1 s x) (hQ : Q.RegularWithin 1 s x)
+    (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (hP : P.RegularWithin 1 s x) (hQ
+      : Q.RegularWithin 1 s x)
     (hL : (P.hom Q).SmoothSectionWithin 1 L s x)
     (hα : ((tangentBundle X).hom P).SmoothSectionWithin 1 α s x) :
     Q.covariantDivergenceWithin g B (fun x => L x ∘L α x) s x =
@@ -95,7 +104,8 @@ omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] in
   unfold Bundle.covariantDivergenceWithin Bundle.derivativeOneFormWithin
   refine trace_post_add (g x) (L x) ?_
   intro u v
-  rw [Bundle.covariantDerivativeWithin_comp hx hs (tangentBundle_frame_self x) hP.self hQ.self hL hα (g.leviCivitaWithin s) A B u]
+  rw [Bundle.covariantDerivativeWithin_comp hx hs (tangentBundle_frame_self x) hP.self hQ.self
+    hL hα (g.leviCivitaWithin s) A B u]
   exact add_comm _ _
 
 end
@@ -103,7 +113,8 @@ end
 /-! ## Scalar multiplication -/
 
 @[aos A] theorem divergenceWithin_smul
-    (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (hf : SmoothWithin 1 f s x) (hY : (tangentBundle X).SmoothSectionWithin 1 Y s x) :
+    (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (hf : SmoothWithin 1 f s x) (hY
+      : (tangentBundle X).SmoothSectionWithin 1 Y s x) :
     divergenceWithin g (f • Y) s x = f x * divergenceWithin g Y s x + diffWithin f s x (Y x) := by
   change divergenceWithin g (fun y => f y • Y y) s x = _
   unfold divergenceWithin
@@ -120,7 +131,8 @@ omit [FiniteDimensional ℝ V] in
       f x • P.covariantDivergenceWithin g A α s x + α x (gradientWithin g f s x) := by
   change P.covariantDivergenceWithin g A (fun y => f y • α y) s x = _
   unfold Bundle.covariantDivergenceWithin Bundle.derivativeOneFormWithin
-  rw [Bundle.covariantDerivativeWithin_smul hx hs ((regular_tangentBundle X x).regularWithin.hom hP).self hf hα, map_add, map_smul]
+  rw [Bundle.covariantDerivativeWithin_smul hx hs ((regular_tangentBundle X x).regularWithin.hom
+    hP).self hf hα, map_add, map_smul]
   refine congrArg (HAdd.hAdd _) ?_
   refine hg.trace_smul _ (diffWithin f s x) (α x) ?_
   intro a
@@ -141,8 +153,10 @@ private theorem covariantDerivativeWithin_line
     ((1 : VectorBundle X ℝ).hom P).covariantDerivativeWithin (VectorConnection.hom 0 A)
       (fun y => (ContinuousLinearMap.id ℝ ℝ).smulRight (v y)) s x u r =
       r • P.covariantDerivativeWithin A v s x u := by
-  have hone : (1 : VectorBundle X ℝ).SmoothSectionWithin 1 (fun _ => 1) s x := Bundle.smoothSectionWithin_one.mpr smoothWithin_const
-  have h := Bundle.covariantDerivativeWithin_apply hx hs rfl hP.self (smoothSectionWithin_line hv) hone 0 A u
+  have hone : (1 : VectorBundle X ℝ).SmoothSectionWithin 1 (fun _ => 1) s x :=
+    Bundle.smoothSectionWithin_one.mpr smoothWithin_const
+  have h := Bundle.covariantDerivativeWithin_apply hx hs rfl hP.self (smoothSectionWithin_line
+    hv) hone 0 A u
   rw [Bundle.one_covariantDerivativeWithin_zero_conn, diffWithin_const,
     zero_apply, map_zero, add_zero] at h
   change P.covariantDerivativeWithin A (fun y => (1 : ℝ) • v y) s x u = _ at h
@@ -155,16 +169,20 @@ omit [FiniteDimensional ℝ V] in
     {β : X → E →L[ℝ] ℝ} {v : X → V}
     (hβ : (tangentBundle X).dual.SmoothSectionWithin 1 β s x) (hv : P.SmoothSectionWithin 1 v s x) :
     P.covariantDivergenceWithin g A (fun x => (β x).smulRight (v x)) s x =
-      covariantDivergenceWithin g β s x • v x + P.covariantDerivativeWithin A v s x ((g x).inverse (β x)) := by
-  change P.covariantDivergenceWithin g A (fun x => (ContinuousLinearMap.id ℝ ℝ).smulRight (v x) ∘L β x) s x = _
-  rw [Bundle.covariantDivergenceWithin_comp 0 hs hx Bundle.regularWithin_one hP (smoothSectionWithin_line hv) hβ]
+      covariantDivergenceWithin g β s x • v x + P.covariantDerivativeWithin A v s x ((g
+        x).inverse (β x)) := by
+  change P.covariantDivergenceWithin g A (fun x => (ContinuousLinearMap.id ℝ ℝ).smulRight (v x)
+    ∘L β x) s x = _
+  rw [Bundle.covariantDivergenceWithin_comp 0 hs hx Bundle.regularWithin_one hP
+    (smoothSectionWithin_line hv) hβ]
   refine congrArg (_ + ·) (hg.trace_smul _ (β x) (P.covariantDerivativeWithin A v s x) ?_)
   intro a
   exact covariantDerivativeWithin_line hs hx hP hv a (β x a)
 
 @[aos A] theorem Bundle.laplacianWithin_smul
     (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (hP : P.RegularWithin 2 s x) (hg : IsGram (g x))
-    (hA : P.SmoothConnectionWithin 1 A s x) (hf : SmoothWithin 2 f s x) {v : X → V} (hv : P.SmoothSectionWithin 2 v s x) :
+    (hA : P.SmoothConnectionWithin 1 A s x) (hf : SmoothWithin 2 f s x) {v : X → V} (hv
+      : P.SmoothSectionWithin 2 v s x) :
     P.laplacianWithin g A (f • v) s x =
       f x • P.laplacianWithin g A v s x + laplacianWithin g f s x • v x +
       (2 : ℝ) • P.covariantDerivativeWithin A v s x (gradientWithin g f s x) := by
@@ -177,18 +195,23 @@ omit [FiniteDimensional ℝ V] in
     have e : diffWithin f s = (1 : VectorBundle X ℝ).covariantDerivativeWithin 0 f s :=
       funext fun _ => Bundle.one_covariantDerivativeWithin_zero_conn.symm
     rw [e]
-    exact Bundle.SmoothConnectionWithin.covariantDerivativeWithin (Bundle.smoothConnectionWithin_one_iff.mpr Bundle.smoothSectionWithin_zero) hx hs Bundle.regularWithin_one hf
+    exact Bundle.SmoothConnectionWithin.covariantDerivativeWithin
+      (Bundle.smoothConnectionWithin_one_iff.mpr Bundle.smoothSectionWithin_zero) hx hs
+      Bundle.regularWithin_one hf
   have he : P.covariantDerivativeWithin A (f • v) s =ᶠ[𝓝[s] x]
       f • P.covariantDerivativeWithin A v s + (fun y => (diffWithin f s y).smulRight (v y)) := by
     filter_upwards [eventually_mem_nhdsWithin, hP1.eventually, hf1.eventually,
       hv1.eventually hP1] with y hy hPy hfy hvy
     exact Bundle.covariantDerivativeWithin_smul hy hs hPy.self hfy hvy
-  have hu : ((tangentBundle X).hom P).SmoothSectionWithin 1 (f • P.covariantDerivativeWithin A v s) s x := hd.smul hf1
-  have hw : ((tangentBundle X).hom P).SmoothSectionWithin 1 (fun y => (diffWithin f s y).smulRight (v y)) s x :=
+  have hu : ((tangentBundle X).hom P).SmoothSectionWithin 1 (f • P.covariantDerivativeWithin A v
+    s) s x := hd.smul hf1
+  have hw : ((tangentBundle X).hom P).SmoothSectionWithin 1 (fun y =>
+    (diffWithin f s y).smulRight (v y)) s x :=
     (smoothSectionWithin_line hv1).clm_comp hdf
   rw [laplacianWithin_eq_covariantDivergenceWithin]
   unfold Bundle.laplacianWithin
-  rw [Bundle.covariantDivergenceWithin_congr hx .rfl rfl he, Bundle.covariantDivergenceWithin_add hs hx hu hw,
+  rw [Bundle.covariantDivergenceWithin_congr hx .rfl rfl he,
+    Bundle.covariantDivergenceWithin_add hs hx hu hw,
     Bundle.covariantDivergenceWithin_smul hs hx hP1 hg hf1 hd,
     Bundle.covariantDivergenceWithin_smulRight hs hx hP1 hg hdf hv1, two_smul]
   exact add_add_add_comm _ _ _ _
@@ -200,7 +223,8 @@ omit [FiniteDimensional ℝ V] in
       f x * laplacianWithin g k s x + laplacianWithin g f s x * k x +
       2 * diffWithin k s x (gradientWithin g f s x) := by
   rw [← Bundle.one_covariantDerivativeWithin_zero_conn]
-  exact Bundle.laplacianWithin_smul hs hx Bundle.regularWithin_one hg (Bundle.smoothConnectionWithin_one_iff.mpr Bundle.smoothSectionWithin_zero)
+  exact Bundle.laplacianWithin_smul hs hx Bundle.regularWithin_one hg
+    (Bundle.smoothConnectionWithin_one_iff.mpr Bundle.smoothSectionWithin_zero)
     hf (Bundle.smoothSectionWithin_one.mpr hk)
 
 /-! ## Pairing -/
@@ -214,7 +238,8 @@ omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] in
     (hd : P.gram.covariantDerivativeWithin (VectorConnection.gram A) h s x = 0)
     (hv : P.SmoothSectionWithin 1 v s x)
     (u : E) :
-    P.dual.covariantDerivativeWithin (A.hom 0) (fun x => h x (v x)) s x u = h x (P.covariantDerivativeWithin A v s x u) := by
+    P.dual.covariantDerivativeWithin (A.hom 0) (fun x => h x (v x)) s x u
+      = h x (P.covariantDerivativeWithin A v s x u) := by
   rw [Bundle.covariantDerivativeWithin_apply hx hs hP.self hP.dual.self hh hv A, hd]
   simp
 
@@ -231,7 +256,8 @@ and covariant divergence, paired in a compatible metric. -/
       h x (v x) (P.covariantDivergenceWithin g A α s x) +
         Gram.hom (g x) (h x) (P.covariantDerivativeWithin A v s x) (α x) := by
   unfold covariantDivergenceWithin
-  rw [Bundle.covariantDivergenceWithin_comp A hs hx hP Bundle.regularWithin_one (hh.clm_apply hv) hα]
+  rw [Bundle.covariantDivergenceWithin_comp A hs hx hP Bundle.regularWithin_one (hh.clm_apply
+    hv) hα]
   refine congrArg (_ + ·) ?_
   rw [Gram.hom_apply]
   congr 1
@@ -248,18 +274,21 @@ omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] in
     diffWithin (fun x => h x (v x) (v x)) s x =
       (2 : ℝ) • (h x (v x) ∘L P.covariantDerivativeWithin A v s x) := by
   ext u
-  rw [← Bundle.one_covariantDerivativeWithin_zero_conn, Bundle.covariantDerivativeWithin_apply hx hs hP.self rfl (hh.clm_apply hv) hv A,
+  rw [← Bundle.one_covariantDerivativeWithin_zero_conn, Bundle.covariantDerivativeWithin_apply
+    hx hs hP.self rfl (hh.clm_apply hv) hv A,
     Bundle.covariantDerivativeWithin_flat hs hx hP hh hd hv, hhx.symm _ (v x),
     smul_apply, ContinuousLinearMap.comp_apply, two_smul]
 
 theorem Bundle.laplacianWithin_pair_self
-    (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (hP : P.RegularWithin 2 s x) (hA : P.SmoothConnectionWithin 1 A s x)
+    (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (hP : P.RegularWithin 2 s x) (hA
+      : P.SmoothConnectionWithin 1 A s x)
     (hh : P.SmoothFiberMetricWithin 1 h s x)
     (hd : P.gram.covariantDerivativeWithin (VectorConnection.gram A) h s =ᶠ[𝓝[s] x] 0)
     (hv : P.SmoothSectionWithin 2 v s x) :
     laplacianWithin g (fun x => h x (v x) (v x)) s x =
       2 * (h x (v x) (P.laplacianWithin g A v s x) +
-        Gram.hom (g x) (h x) (P.covariantDerivativeWithin A v s x) (P.covariantDerivativeWithin A v s x)) := by
+        Gram.hom (g x) (h x) (P.covariantDerivativeWithin A v s x) (P.covariantDerivativeWithin
+          A v s x)) := by
   have hP1 := hP.of_le (show (1 : ℕ∞) ≤ 2 by decide)
   have hv1 := hv.of_le (show (1 : ℕ∞) ≤ 2 by decide)
   have he : diffWithin (fun x => h x (v x) (v x)) s =ᶠ[𝓝[s] x]
@@ -271,8 +300,10 @@ theorem Bundle.laplacianWithin_pair_self
     exact Bundle.diffWithin_pair_self hs hy hPy hhy hh' hdy hvy
   rw [laplacianWithin_eq_covariantDivergenceWithin]
   unfold covariantDivergenceWithin
-  rw [Bundle.covariantDivergenceWithin_congr hx .rfl rfl he, Bundle.covariantDivergenceWithin_const_smul hs hx, smul_eq_mul]
-  exact congrArg (2 * ·) (Bundle.covariantDivergenceWithin_pair hs hx hP1 hh.1 (hd.eq_of_nhdsWithin hx)
+  rw [Bundle.covariantDivergenceWithin_congr hx .rfl rfl he,
+    Bundle.covariantDivergenceWithin_const_smul hs hx, smul_eq_mul]
+  exact congrArg (2 * ·) (Bundle.covariantDivergenceWithin_pair hs hx hP1 hh.1
+    (hd.eq_of_nhdsWithin hx)
     hv1 (hA.covariantDerivativeWithin hx hs hP hv))
 
 theorem Bundle.laplacian_pair_self
@@ -283,7 +314,8 @@ theorem Bundle.laplacian_pair_self
     laplacian g (fun x => h x (v x) (v x)) x =
       2 * (h x (v x) (P.laplacian g A v x) +
         Gram.hom (g x) (h x) (P.covariantDerivative A v x) (P.covariantDerivative A v x)) :=
-  Bundle.laplacianWithin_pair_self uniqueDiffOnLeaves_univ (mem_univ _) hP hA hh (hd.filter_mono nhdsWithin_le_nhds) hv
+  Bundle.laplacianWithin_pair_self uniqueDiffOnLeaves_univ (mem_univ _) hP hA hh (hd.filter_mono
+    nhdsWithin_le_nhds) hv
 
 end Yamabe.Manifolds
 
@@ -291,4 +323,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

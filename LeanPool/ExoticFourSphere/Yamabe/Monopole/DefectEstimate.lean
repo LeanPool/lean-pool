@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.CalibrationConditions
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.DefectDefs
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.UniformCurrentBounds
 
-namespace OAI
+/-!
+# Monopole: Defect Estimate
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -24,4 +28,4 @@ end Yamabe.Monopole.Defect
 
 end
 
-end OAI
+end ExoticFourSphere

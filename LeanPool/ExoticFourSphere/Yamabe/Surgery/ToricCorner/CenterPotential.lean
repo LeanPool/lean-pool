@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.CenterHessian
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.ShearStatic
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.LabelLemmas
 
-namespace OAI
-
 /-!
 # Potentials at a resolved corner
 
@@ -37,6 +35,8 @@ for both the max construction and the scalar companion.
 Here we package this extension step in a lemma; the requisite positivity of
 the exterior Hessian is shown separately.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -78,7 +78,8 @@ lemma width_bounds (r : Seam) : 1/2 ≤ width r ∧ width r ≤ 2 := r.bend.scal
 
 lemma width_pos (r : Seam) : 0 < width r := lt_of_lt_of_le (by norm_num) (width_bounds r).1
 
-lemma outerCutoff_large : 1 ≤ outerCutoff := by unfold outerCutoff; linarith [ExceptionalProfile.cut_one]
+lemma outerCutoff_large : 1 ≤ outerCutoff := by unfold outerCutoff; linarith
+  [ExceptionalProfile.cut_one]
 
 lemma F_smooth (s : ℝ) : ContDiff ℝ ∞ (ExceptionalProfile.F s) :=
   (ExceptionalProfile.f_contDiff.comp (contDiff_id.div_const s)).sub contDiff_const
@@ -218,8 +219,10 @@ lemma innerPotential_curved (M : ℝ) {s : Sector} (hs : s.Valid) (p : Vec) :
     (ContinuousLinearMap.proj i).comp (matrixMap s.basis)
   have h (i : Fin 2) :=
     (Jet.linear (p := p) (pro i)).then_scalar ExceptionalProfile.f_contDiff.contDiffAt
-  have hf : deriv ExceptionalProfile.f = ExceptionalProfile.f' := funext fun x => (ExceptionalProfile.f_hasDerivAt x).deriv
-  have hj : deriv ExceptionalProfile.f' = ExceptionalProfile.j := funext fun x => (ExceptionalProfile.f'_hasDerivAt x).deriv
+  have hf : deriv ExceptionalProfile.f = ExceptionalProfile.f' := funext fun x =>
+    (ExceptionalProfile.f_hasDerivAt x).deriv
+  have hj : deriv ExceptionalProfile.f' = ExceptionalProfile.j := funext fun x =>
+    (ExceptionalProfile.f'_hasDerivAt x).deriv
   intro v hv
   change 0 < fderiv ℝ (fderiv ℝ (fun q =>
     M + 1/24 * (ExceptionalProfile.f (pro 0 q) + ExceptionalProfile.f (pro 1 q)))) p v v
@@ -353,7 +356,8 @@ variable {M R : ℝ} {s t : Sector} {p : Vec}
 private lemma potential_low (h : Starts M R) (hs : s.Valid) (hp : p ∈ square R) :
     potential M s =ᶠ[𝓝 p] fun q => innerPotential M s q + bend 0 :=
   ((outer_smooth s).continuous.continuousAt.eventually_lt
-    (innerPotential_smooth M s).continuous.continuousAt (h s hs p hp)).mono fun _ hz => smoothMax_left hz.le
+    (innerPotential_smooth M s).continuous.continuousAt (h s hs p hp)).mono fun _ hz =>
+      smoothMax_left hz.le
 
 lemma potential_cross (hR : outerCutoff ≤ R) (h : Starts M R)
     (hs : s.Valid) (ht : t.Valid) (hm : s.Match t) (hx : p 0 = 0) (hy : 0 ≤ p 1) :
@@ -401,4 +405,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

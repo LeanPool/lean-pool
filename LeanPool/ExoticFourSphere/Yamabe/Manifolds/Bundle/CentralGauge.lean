@@ -8,11 +8,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Pullback
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.PointwiseStabilizers
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 
-namespace OAI
-
 /-!
 # Action of central gauges on configurations
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -86,12 +86,15 @@ theorem act_circle_fixed (z : Circle) (h : ∀ x, Spinor.charged (c.v x) = 0) :
   Configuration.ext (act_A_circle B c z) (funext fun x => SpinGaugeGroup.pos_circle_fixed z (h x))
 
 theorem act_circle_fixed_iff {z : Circle} (hz : z ≠ 1) :
-    B.act B (fun _ => SpinGaugeGroup.gauge (GaugeGroup.circle z)) c = c ↔ ∀ x, Spinor.charged (c.v x) = 0 :=
-  ⟨fun h x => (SpinGaugeGroup.pos_circle_fixed_iff hz _).mp (congrFun (congrArg Configuration.v h) x),
+    B.act B (fun _ => SpinGaugeGroup.gauge (GaugeGroup.circle z)) c = c ↔ ∀ x,
+      Spinor.charged (c.v x) = 0 :=
+  ⟨fun h x => (SpinGaugeGroup.pos_circle_fixed_iff hz _).mp (congrFun (congrArg Configuration.v
+    h) x),
     act_circle_fixed B c z⟩
 
 theorem act_triFlip_fixed_iff :
-    B.act B (fun _ => SpinGaugeGroup.gauge GaugeGroup.triFlip) c = c ↔ ∀ x, Spinor.tri (c.v x) = 0 :=
+    B.act B (fun _ => SpinGaugeGroup.gauge GaugeGroup.triFlip) c = c ↔ ∀ x, Spinor.tri (c.v x)
+      = 0 :=
   ⟨fun h x => (SpinGaugeGroup.pos_triFlip_fixed_iff _).mp (congrFun (congrArg Configuration.v h) x),
     fun h => Configuration.ext (act_A_triFlip B c) (funext fun x =>
       (SpinGaugeGroup.pos_triFlip_fixed_iff _).mpr (h x))⟩
@@ -102,4 +105,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

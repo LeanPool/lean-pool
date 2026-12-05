@@ -7,7 +7,11 @@ module
 public import LeanPool.ExoticFourSphere.Analysis.Hilbert.Hilbertizable
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.WeightedModes
 
-namespace OAI
+/-!
+# Sobolev: Modes
+-/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -20,7 +24,8 @@ variable {s t : ℝ}
 namespace Modes
 
 lemma norm_le_of_weighted_coef_le (a : Modes ι E s) (b : Modes ι F t) {C : ℝ} (hC : 0 ≤ C)
-    (h : ∀ n, frequencyWeight t n * ‖b.coef n‖ ≤ C * (frequencyWeight s n * ‖a.coef n‖)) : ‖b‖ ≤ C * ‖a‖ := by
+    (h : ∀ n, frequencyWeight t n * ‖b.coef n‖ ≤ C * (frequencyWeight s n * ‖a.coef n‖)) : ‖b‖
+      ≤ C * ‖a‖ := by
   refine le_of_sq_le_sq ?_ (by positivity)
   rw [mul_pow, norm_sq, norm_sq, ← tsum_mul_left]
   refine Summable.tsum_le_tsum (fun n => ?_) b.mem (Summable.mul_left _ a.mem)
@@ -110,7 +115,8 @@ private lemma weighted_single (n : ι → ℤ) (x : E) :
   dsimp only
   rw [← weighted_apply, weighted_single, lp.single_apply, Pi.single_eq_of_ne h, smul_zero]
 
-@[simp] lemma norm_single (n : ι → ℤ) (x : E) : ‖single (s:=s) n x‖ = frequencyWeight s n * ‖x‖ := by
+@[simp] lemma norm_single (n : ι → ℤ) (x : E) : ‖single (s:=s) n x‖ = frequencyWeight s n * ‖x‖
+  := by
   classical
   rw [← weighted.norm_map, weighted_single, lp.norm_single (by norm_num), norm_smul,
     Real.norm_of_nonneg (frequencyWeight_pos _ _).le]
@@ -122,7 +128,8 @@ lemma hasSum_single (a : Modes ι E s) : HasSum (fun n => single n (a.coef n)) a
     apply weighted.injective
     rw [weighted_single, weighted.apply_symm_apply, weighted_apply]
   simpa only [Function.comp_def, he, weighted.symm_apply_apply] using
-    (lp.hasSum_single (by norm_num) (weighted a)).map (weighted (s:=s)).symm (weighted (s:=s)).symm.continuous
+    (lp.hasSum_single (by norm_num) (weighted a)).map (weighted (s:=s)).symm (weighted
+      (s:=s)).symm.continuous
 
 private lemma summable_inv_sq (hs : (Fintype.card ι : ℝ) / 2 < s) :
     Summable (fun n : ι → ℤ => (frequencyWeight (-s) n)^2) := by
@@ -134,7 +141,8 @@ lemma sum_norm_coef_le (a : Modes ι E s) (hs : (Fintype.card ι : ℝ) / 2 < s)
     (∑ n ∈ u, ‖a.coef n‖) ≤ Real.sqrt (∑' n : ι → ℤ, (frequencyWeight (-s) n)^2) * ‖a‖ := by
   apply le_of_sq_le_sq _ (by positivity)
   rw [mul_pow, Real.sq_sqrt (by positivity), norm_sq]
-  have h := Finset.sum_mul_sq_le_sq_mul_sq u (frequencyWeight (-s)) (fun n => frequencyWeight s n * ‖a.coef n‖)
+  have h := Finset.sum_mul_sq_le_sq_mul_sq u (frequencyWeight (-s)) (fun n =>
+    frequencyWeight s n * ‖a.coef n‖)
   simp_rw [← mul_assoc, ← frequencyWeight_add, neg_add_cancel, frequencyWeight_zero, one_mul] at h
   exact h.trans (mul_le_mul
     ((summable_inv_sq hs).sum_le_tsum _ (fun _ _ => sq_nonneg _))
@@ -165,4 +173,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

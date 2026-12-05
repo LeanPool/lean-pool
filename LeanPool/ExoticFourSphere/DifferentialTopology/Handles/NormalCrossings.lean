@@ -9,12 +9,11 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.StableTrans
 
 /-! Loop transport in the complement of two transverse coordinate planes has abelian holonomy. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -33,13 +32,15 @@ lemma AbelianHolonomy.restrict (m : AbelianHolonomy U H) (s : S ⊆ U) : Abelian
 
 lemma AbelianHolonomy.comp {L : Set Y} {J : (timeParameter → Y) → G} {f : X → Y}
   (m : AbelianHolonomy L J) (c : ContinuousOn f U) (d : MapsTo f U L) :
-  AbelianHolonomy U (fun p => J (f ∘ p)) := ⟨fun a b => m.commute (transportValues_place c d a) (transportValues_place c d b)⟩
+  AbelianHolonomy U (fun p => J (f ∘ p)) := ⟨fun a b => m.commute (transportValues_place c d a)
+    (transportValues_place c d b)⟩
 
 lemma AbelianHolonomy.hasChordRelation {f : timeParameter → X}
    (m : AbelianHolonomy (U ∩ S) H) (h : IsPathTransport U H) (i : IsOpen S)
    (w :∀ t, f t ∈ S) (b : ExteriorChord U f) : HasChordRelation U H f := by
  let a : timeParameter := ⟨1/2, by norm_num⟩
- have d : a ∈ interiorTimes := ⟨unitInterval.coe_pos.mp (by simp[a]), unitInterval.coe_lt_one.mp (by simp[a]; norm_num)⟩
+ have d : a ∈ interiorTimes := ⟨unitInterval.coe_pos.mp (by simp[a]),
+   unitInterval.coe_lt_one.mp (by simp[a]; norm_num)⟩
  refine ⟨_, i.mem_nhds (w _), _, i.mem_nhds (w _), a, a, ⟨d, fun z _ => w z⟩,
     ⟨d, fun z _ => w z⟩, ⟨⟨fun {_ _} p q =>?_⟩⟩⟩
  simp only[comp_def, intervalSegment_self, h.const _ (b.interiorMapsTo d), conj_one_left]
@@ -78,7 +79,8 @@ lemma AbelianHolonomy.recover {N : Set Y} {g : Y → X}
   have t := (h.comp c u).commute (x := _)
      (show H (g ∘ (f ∘ p)) ∈ _ from ⟨_, i, r, s, rfl⟩)
      (show H (g ∘ (f ∘ q)) ∈ _ from ⟨_, j, l, m, rfl⟩)
-  rw[show g ∘ (f ∘ p) = p from funext fun x => e (i.mapsInto x), show g ∘ (f ∘ q) = q from funext fun x => e (j.mapsInto x)] at t
+  rw[show g ∘ (f ∘ p) = p from funext fun x => e (i.mapsInto x), show g ∘ (f ∘ q)
+    = q from funext fun x => e (j.mapsInto x)] at t
   exact t
 
 abbrev coordinatePlanePair := coordinatePlane×coordinatePlane
@@ -87,14 +89,17 @@ def coordinateAxesComplement : Set coordinatePlanePair := {z|z.1 ≠ 0 ∧ z.2 �
 variable {J : (timeParameter → coordinatePlanePair) → G}
 
 lemma coordinateAxesComplement.abelianHolonomy
-    (k : IsPathTransport coordinateAxesComplement J) : AbelianHolonomy coordinateAxesComplement J := by
+    (k : IsPathTransport coordinateAxesComplement J) : AbelianHolonomy coordinateAxesComplement
+      J := by
   let e := Complex.equivRealProdCLM
   let g : complexPlanePair → coordinatePlanePair := Prod.map e e
   let f : coordinatePlanePair → complexPlanePair := Prod.map e.symm e.symm
   have l := k.pullback (U := complexAxesComplement) (f := g)
-    (show ContinuousOn g complexAxesComplement by exact Continuous.continuousOn (by unfold g; fun_prop))
+    (show ContinuousOn g complexAxesComplement by exact Continuous.continuousOn (by unfold g;
+      fun_prop))
     (fun x i => ⟨(e.map_ne_zero_iff).mpr i.1, e.map_ne_zero_iff.mpr i.2⟩)
-  exact AbelianHolonomy.recover (N := complexAxesComplement) (g := g) (f := f) (Continuous.continuousOn (by unfold f; fun_prop))
+  exact AbelianHolonomy.recover (N := complexAxesComplement) (g := g) (f :=
+    f) (Continuous.continuousOn (by unfold f; fun_prop))
    (fun x i => ⟨e.symm.map_ne_zero_iff.mpr i.1, e.symm.map_ne_zero_iff.mpr i.2⟩)
    (fun x _ => show g (f x) = x by simp [g, f, Prod.map]) (abelianHolonomy_complexAxesComplement l)
 
@@ -102,7 +107,8 @@ lemma coordinateAxesComplement.abelianHolonomy
 def retractBall (r : ℝ) (x : coordinatePlanePair) := (r/max r ‖x‖) • x
 lemma rescaling_mapsTo {r : ℝ} (v : 0<r) :
   Continuous (retractBall r) ∧ (∀ x, retractBall r x ∈ closedBall 0 r) ∧
-  EqOn (retractBall r) id (closedBall 0 r) ∧ MapsTo (retractBall r) coordinateAxesComplement coordinateAxesComplement := by
+  EqOn (retractBall r) id (closedBall 0 r) ∧ MapsTo (retractBall r) coordinateAxesComplement
+    coordinateAxesComplement := by
   have z (x : coordinatePlanePair) : 0<max r ‖x‖ := lt_max_of_lt_left v
   refine ⟨by unfold retractBall; fun_prop (disch := intro x; exact (z x).ne'),?_,?_,?_⟩
   · intro x
@@ -123,7 +129,8 @@ theorem transverse_abelianHolonomy {x : X} {f : X → coordinatePlanePair}
   obtain ⟨t, v, d⟩ := nhds_basis_closedBall.mem_iff.mp (show
    {z|SmoothAt g z ∧ (z ∈ coordinateAxesComplement → g z ∈ U)} ∈ 𝓝 (0 : coordinatePlanePair) from by
     rw [←e]
-    filter_upwards [i.inverseSmoothAt.eventually, i.inverseSmoothAt.continuousAt.eventually (i.toLeftInverseGerm.leftInverse_apply.symm ▸ l), i.rightInverseNear]
+    filter_upwards [i.inverseSmoothAt.eventually, i.inverseSmoothAt.continuousAt.eventually
+      (i.toLeftInverseGerm.leftInverse_apply.symm ▸ l), i.rightInverseNear]
         with z m r s
     exact ⟨m, fun u => r.mpr (by rwa[show f (g z) = z from s])⟩)
   obtain ⟨a, b, c, r⟩ := rescaling_mapsTo v
@@ -131,9 +138,11 @@ theorem transverse_abelianHolonomy {x : X} {f : X → coordinatePlanePair}
     (show ContinuousOn (g ∘ retractBall t) coordinateAxesComplement from fun y m =>
      ((d (b y)).1.continuousAt.comp (a.continuousAt)).continuousWithinAt)
     fun y m => (d (b y)).2 (r m))
-  have k : {z|SmoothAt f z ∧ (z ∈ U → f z ∈ coordinateAxesComplement) ∧ g (retractBall t (f z)) = z} ∈ 𝓝 x := by
+  have k : {z|SmoothAt f z ∧ (z ∈ U → f z ∈ coordinateAxesComplement) ∧ g (retractBall t (f z))
+    = z} ∈ 𝓝 x := by
     filter_upwards[n.smoothAt.eventually, l, n.smoothAt.continuousAt.eventually
-     (show closedBall (0 : coordinatePlanePair) t ∈ 𝓝 (f x) by rw [e]; exact closedBall_mem_nhds _ v), i.leftInverseNear] with y k l a b
+     (show closedBall (0 : coordinatePlanePair) t ∈ 𝓝 (f x) by rw [e]; exact closedBall_mem_nhds
+       _ v), i.leftInverseNear] with y k l a b
     exact ⟨k, l.mp, by rw[c a]; exact b⟩
   obtain ⟨T, p, m, u⟩ := mem_nhds_iff.mp k
   refine ⟨T, m, u,
@@ -147,4 +156,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

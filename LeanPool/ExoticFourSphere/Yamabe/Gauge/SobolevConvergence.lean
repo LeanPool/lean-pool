@@ -6,14 +6,13 @@ Authors: OpenAI
 module
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.SmoothRows
 
-namespace OAI
-
 /-!
 # Upgrade convergence to higher Sobolev orders
 -/
 
+namespace ExoticFourSphere
+
 public noncomputable section
-set_option autoImplicit false
 open scoped Yamabe.NormedInstances
 namespace Yamabe.Gauge.Regularity
 open Manifolds Sobolev Monopole Filter Topology
@@ -31,7 +30,8 @@ private abbrev up (n : ℕ) (x : ConfigurationSpace B (m+1)) : ConfigurationSpac
 omit [HighOrder m] [Boundaryless X] in
 private theorem up_val (n : ℕ) [HighOrder n] {x : ConfigurationSpace B (m+1)}
     (hs : B.SmoothConfig ⊤ (configuration x)) : (up n x).val = x.val := by
-  rw [← configDifference_config (up n x), config_toConfigurationSpace (sobolevConfig_of_xSm hs), configDifference_config]
+  rw [← configDifference_config (up n x), config_toConfigurationSpace (sobolevConfig_of_xSm hs),
+    configDifference_config]
 
 omit [Boundaryless X] in
 private theorem lower_up (n : ℕ) [HighOrder n] {x : ConfigurationSpace B (m+1)}
@@ -45,7 +45,8 @@ private theorem lower_row (hq : q.RegularBackground B.rotationBundle)
     (hA : B.adjointGaugeBundle.SmoothConnection ⊤ A)
     (n : ℕ) [HighOrder n] {x : ConfigurationSpace B (m+1)}
     (hn : m ≤ n) (hs : B.SmoothConfig ⊤ (configuration x)) :
-    B.gaugeAlgebraBundle.lower n m (Row B q.solderForm A n (up n x)) = Row B q.solderForm A m x := by
+    B.gaugeAlgebraBundle.lower n m (Row B q.solderForm A n (up n x)) = Row B q.solderForm A m x
+      := by
   have hB : B.Regular ⊤ := Fact.out
   apply HilbertSections.val_injective
   rw [Bundle.lower_val hB.gaugeAlgebraBundle hn]
@@ -69,7 +70,8 @@ private theorem principal_up (hq : q.RegularBackground B.rotationBundle)
   rw [Principal_apply hB (solder hq) hA, up_val _ hs]
 
 omit [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Fact (B.Regular ⊤)] [Boundaryless X] in
+    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Fact
+      (B.Regular ⊤)] [Boundaryless X] in
 theorem solder_fam
     {P : Type} [TopologicalSpace P] [Space P] {f : P → Equation X}
     (hf : Equation.RegularFamily B.rotationBundle f) :
@@ -90,7 +92,8 @@ theorem upgrade
     (hfd : FiniteDimensional ℝ K)
     (hmem : ∀ᶠ i in l, Row B (f (p i)).solderForm A m (x i) - Row B (f p₀).solderForm A m x₀ ∈ K) :
     (∀ᶠ i in l, B.SmoothConfig ⊤ (configuration (x i))) ∧
-    ∀ n ≥ m, Tendsto (fun i => toConfigurationSpace B (n+1) (configuration (x i))) l (𝓝 (toConfigurationSpace B (n+1) (configuration x₀))) := by
+    ∀ n ≥ m, Tendsto (fun i => toConfigurationSpace B (n+1) (configuration (x i))) l (𝓝
+      (toConfigurationSpace B (n+1) (configuration x₀))) := by
   have hB : B.Regular ⊤ := Fact.out
   have hq (p : P) : (f p).RegularBackground B.rotationBundle := hf.apply p hB.rotationBundle
 
@@ -126,9 +129,11 @@ theorem upgrade
     -- in a fixed finite-dimensional direction.
     have hr : Tendsto (fun i => Row B (f (p i)).solderForm A (n+1) (up (n+1) (x i))) l
         (𝓝 (Row B (f p₀).solderForm A (n+1) (up (n+1) x₀))) := by
-      refine finite_lift (B.gaugeAlgebraBundle.lower (n+1) m) (Bundle.injective_lower hB.gaugeAlgebraBundle hn')
+      refine finite_lift (B.gaugeAlgebraBundle.lower (n+1) m) (Bundle.injective_lower
+        hB.gaugeAlgebraBundle hn')
         K hfd ?_ hmem ?_ (lower_row (hq _) hA (n+1) hn' hs₀)
-      · have h : Continuous (fun z : P × ConfigurationSpace B (m+1) => Row B (f z.1).solderForm A m z.2) :=
+      · have h : Continuous (fun z : P × ConfigurationSpace B (m+1) =>
+        Row B (f z.1).solderForm A m z.2) :=
           ((smooth_Row hB (solder_fam hf) (cfam_const hA)).continuous.comp continuous_fst).clm_apply
             continuous_snd
         exact (h.tendsto _).comp (hp.prodMk_nhds ht)
@@ -138,8 +143,10 @@ theorem upgrade
     -- Augmented operator is Fredholm, so we can upgrade convergence.
     have hfred := fredholm_sobolevAugmentedOperator (m := n+1) (solder (hq p₀)) hA
     refine converge_strong _ hfred.isClosed_range hfred.1
-      (B.configDifferences.lower (n+1+1) (m+1)) (Bundle.injective_lower hB.configDifferences (by omega))
-      (((smooth_sobolevAugmentedOperator hB (solder_fam hf) (cfam_const hA)).continuous.tendsto _).comp hp)
+      (B.configDifferences.lower (n+1+1) (m+1)) (Bundle.injective_lower hB.configDifferences (by
+        omega))
+      (((smooth_sobolevAugmentedOperator hB (solder_fam hf) (cfam_const hA)).continuous.tendsto
+        _).comp hp)
       (hp'.prodMk_nhds hr) ?_
     rw [lower_up (n+1) hn' hs₀]
     exact ht.congr' (hs.mono fun _ hi => (lower_up (n+1) hn' hi).symm)
@@ -148,4 +155,4 @@ end Yamabe.Gauge.Regularity
 
 end
 
-end OAI
+end ExoticFourSphere

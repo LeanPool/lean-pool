@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Form.ExteriorDerivative
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 
-namespace OAI
+/-!
+# Bundle: Form Covariant Derivative
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -54,4 +58,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

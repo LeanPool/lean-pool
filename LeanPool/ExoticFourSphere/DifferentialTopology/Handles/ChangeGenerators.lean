@@ -9,14 +9,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.MoveSphere
 
 /-! Transforming the homology generators represented by attaching spheres. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -39,7 +38,8 @@ lemma AdmissibleAttachingMaps.sphereClass_parallel_core (a : AdmissibleAttaching
     have h : MapsTo s (timeInterval ×ˢ univ) (closedAttachingDomain 3 2) := by
       intro z n
       change ‖z.1 • (r • v.val)‖ ≤ 1
-      rw[norm_smul, norm_smul, unitSphere.unit, mul_one, Real.norm_of_nonneg n.1.1, Real.norm_of_nonneg w.1.le]
+      rw[norm_smul, norm_smul, unitSphere.unit, mul_one, Real.norm_of_nonneg n.1.1,
+        Real.norm_of_nonneg w.1.le]
       exact (mul_le_of_le_one_left w.1.le n.1.2).trans w.2
     exact ⟨L i ∘ s, (a.closedAttachingDomain_diffeoOn i).cont.comp (by unfold s; fun_prop) h,
        mapsTo_univ _ _, fun x _ => by simp[s, coreSphere],
@@ -80,7 +80,7 @@ def TwoAttachmentTrace (s : Trace X Y) (f : FramedTwoSpheres I X) (z : FramedTwo
      ∃ a : FramedSurgery (sumAttachingMaps f z) (sumAttachingMaps g l) c, s = a.trace.withCylinder
 
 def sumIndexIsometry (n:ℕ) (z:I⊕J) : euclidean
-    ((constantIndex I n ✣ constantIndex J n) z) ≃ₗᵢ[ℝ] euclidean n :=
+    ((constantIndex I n ⊕ᵢ constantIndex J n) z) ≃ₗᵢ[ℝ] euclidean n :=
    match z with
    | .inl _ => LinearIsometryEquiv.refl _ _
    | .inr _ => LinearIsometryEquiv.refl _ _
@@ -90,16 +90,20 @@ def combineSphereFamilies (L : FramedTwoSpheres I X) (P : FramedTwoSpheres J X) 
  fun t =>@Sum.elim I J (attachingChartDomain 3 2 → X) L P t
 
 omit [CompactSpace Y] in
-lemma TwoAttachmentTrace.trace_withCylinder (r : AttachingMaps (constantIndex I 3 ✣ constantIndex J 3)
-      (constantIndex I 2 ✣ constantIndex J 2) X)
-    (t : AttachingMaps (constantIndex I 2 ✣ constantIndex J 2) (constantIndex I 3 ✣ constantIndex J 3) Y)
-    (c : X → Y) (a : FramedSurgery r t c) : TwoAttachmentTrace a.trace.withCylinder (leftFamily r) (rightFamily r) := by
+lemma TwoAttachmentTrace.trace_withCylinder (r : AttachingMaps (constantIndex I 3 ⊕ᵢ
+  constantIndex J 3)
+      (constantIndex I 2 ⊕ᵢ constantIndex J 2) X)
+    (t : AttachingMaps (constantIndex I 2 ⊕ᵢ constantIndex J 2) (constantIndex I 3 ⊕ᵢ
+      constantIndex J 3) Y)
+    (c : X → Y) (a : FramedSurgery r t c) : TwoAttachmentTrace a.trace.withCylinder (leftFamily
+      r) (rightFamily r) := by
    revert a
    rw[rewrite_sumAttachingMaps r, rewrite_sumAttachingMaps t]
    exact fun a => ⟨_, _, _, a, rfl⟩
 
 lemma TwoAttachmentTrace.iff_realizesAttachingSpheres {s : Trace X Y} :
-   TwoAttachmentTrace s L P ↔ RealizesAttachingSpheres s (J := I⊕J) (combineSphereFamilies L P) := by
+   TwoAttachmentTrace s L P ↔ RealizesAttachingSpheres s (J := I⊕J) (combineSphereFamilies L P)
+     := by
  constructor
  · rintro ⟨g, h, c, b, rfl⟩
    have T := b.reframe (e :=.refl _) (k' := constantIndex (I⊕J) 3) (h' := constantIndex (I⊕J) 2)
@@ -108,11 +112,11 @@ lemma TwoAttachmentTrace.iff_realizesAttachingSpheres {s : Trace X Y} :
    convert y using 1
    ext (x|x) <;>rfl
  · rintro ⟨g, c, b, rfl⟩
-   have T := b.reframe (e :=.refl _) (k' := constantIndex I 3 ✣ constantIndex J 3)
-      (h' := constantIndex I 2 ✣ constantIndex J 2)
+   have T := b.reframe (e :=.refl _) (k' := constantIndex I 3 ⊕ᵢ constantIndex J 3)
+      (h' := constantIndex I 2 ⊕ᵢ constantIndex J 2)
       (sumIndexIsometry 3) (sumIndexIsometry 2)
-   rw [←b.trace_reframe (e :=.refl _) (k' := constantIndex I 3 ✣ constantIndex J 3)
-      (h' := constantIndex I 2 ✣ constantIndex J 2)
+   rw [←b.trace_reframe (e :=.refl _) (k' := constantIndex I 3 ⊕ᵢ constantIndex J 3)
+      (h' := constantIndex I 2 ⊕ᵢ constantIndex J 2)
       (sumIndexIsometry 3) (sumIndexIsometry 2)]
    exact TwoAttachmentTrace.trace_withCylinder _ _ _ T
 variable {Z : Type}
@@ -127,11 +131,13 @@ lemma TwoAttachmentTrace.exists_transported_attachments (a : FramedSurgery L l c
     ∃ L' P', TwoAttachmentTrace (a.trace.withCylinder •• s) L' P' ∧
        coreSphere L' = coreSphere L ∧ ∀ j, coreSphere P' j = d ∘ coreSphere p j := by
  obtain ⟨z, h', n, rfl⟩ := t
- obtain ⟨r, m, k⟩ := exists_scale (a.targetAdmissible.disjoint_after_resizing n.sourceAdmissible h.symm)
+ obtain ⟨r, m, k⟩ := exists_scale (a.targetAdmissible.disjoint_after_resizing n.sourceAdmissible
+   h.symm)
  obtain ⟨_, _, g, j, _, e⟩ := (a.resize m).compose_independent (n.resize m) k
  have y : LeftInvOn d c (openExterior (resized r L)) := by simpa using inv
  refine ⟨_, _, ⟨_, _, _, g,?_⟩, resized_coreSphere _ _,?_⟩
- · rw[e, (a.resize m).commutesWithCylinder.mul_withCylinder, a.resize_withCylinder m, n.resize_withCylinder m]
+ · rw[e, (a.resize m).commutesWithCylinder.mul_withCylinder, a.resize_withCylinder m,
+   n.resize_withCylinder m]
  · intro q
    rw [← (j.swap (b.resize m) y).map_coreSphere, resized_coreSphere]
 
@@ -141,4 +147,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

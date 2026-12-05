@@ -9,11 +9,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.CountTransfer.Matching
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Marking.Marker
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.SmallEnergyBounds
 
-namespace OAI
+/-!
+# Localization: Seam Matching Input
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace Yamabe.Localization.Seam
 
@@ -22,8 +25,10 @@ open Manifolds Monopole TorusCap TorusCap.Marking
 /-- Energy and core estimates needed on closed solutions to capture
 them in the surgery guard. -/
 def RestrictionData (s : CountTransfer) (L δ : ℝ) : Prop :=
-  ∀ {p : Slope} {t : TorusAngles} {e : FramedBundle s.exterior Tor3 SpinGaugeGroup} {B : Bundle (s.filling p) SpinGaugeGroup}
-    {v : DiskBundle → SpinGaugeGroup} {u : s.exterior → SpinGaugeGroup} {fr : ℝ × Tor3 → SpinGaugeGroup},
+  ∀ {p : Slope} {t : TorusAngles} {e : FramedBundle s.exterior Tor3 SpinGaugeGroup} {B
+    : Bundle (s.filling p) SpinGaugeGroup}
+    {v : DiskBundle → SpinGaugeGroup} {u : s.exterior → SpinGaugeGroup} {fr : ℝ × Tor3 →
+      SpinGaugeGroup},
   t ∈ p.labels → s.Sector e → s.Mark p B v → s.Matching p t e B v u fr →
   ∀ z, B.SmoothConfig ⊤ z → (s.equation p).operator B z = 0 →
     SmallEnergyOn (s.equation p) B z L δ ((s.glue p).tube.range ∪ Set.range (s.glue p).right) ∧
@@ -38,4 +43,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

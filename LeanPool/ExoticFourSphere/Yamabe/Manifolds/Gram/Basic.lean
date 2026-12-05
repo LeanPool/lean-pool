@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Forms
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 
-namespace OAI
-
 /-! Basic operations on `Gram`, inverse (sharp), length and adjoint. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -284,4 +284,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

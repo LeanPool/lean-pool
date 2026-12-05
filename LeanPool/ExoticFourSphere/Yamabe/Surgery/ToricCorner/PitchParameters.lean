@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.PitchProperti
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.PitchFunctions
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
-namespace OAI
-
 /-!
 # Existence of schedules
 
@@ -19,6 +17,8 @@ as a function of transverse momentum. See Graph for the moving pause.
 All estimates are uniform in the product-depth threshold, including beyond
 both ends of the sweep.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 open Filter Topology
@@ -71,7 +71,6 @@ lemma plans (hS : 100 ≤ S) : ∀ᶠ R in atTop, ∀ b p, Nonempty (ProfilePara
     cases p <;> simp [PitchClass.base, hbase.le]
   have hs : (1 : ℝ)/2 ≤ b.scale ∧ b.scale ≤ 3 := by
     cases b <;> norm_num [Bend.scale, Bend.d]
-
   let a := time S R (p.base S R)
   let c := time S R (b.scale * thin R S)
   have hlen := thin_pos R S
@@ -143,7 +142,6 @@ lemma width_smooth : ContDiff ℝ ∞ (Function.uncurry P.width) := by
   · have hd := P.endpoints.d_smooth.contDiffAt.comp z
       (contDiffAt_fst.prodMk ((time_smooth (S := S) (R := R) hz).comp z contDiffAt_snd))
     exact (hd.neg.mul contDiffAt_const).exp
-
   have hz' : z.2 < thin R (0.9 * S) := (not_lt.mp hz).trans_lt (thin_pos _ _)
   refine (contDiffAt_const (c := thin R P.endpoints.c)).congr_of_eventuallyEq ?_
   filter_upwards [continuousAt_snd (eventually_lt_nhds hz')] with z' hz'
@@ -311,4 +309,4 @@ end Yamabe.Surgery.ToricCorner
 
 end
 
-end OAI
+end ExoticFourSphere

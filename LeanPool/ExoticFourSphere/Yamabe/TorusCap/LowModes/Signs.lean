@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.LowModes.Labels
 
-namespace OAI
-
 /-!
 # Signs for soft-mode displacement
 
@@ -23,6 +21,8 @@ difference of turns. The chamber specifies an interval `[k,k+1]` for the
 label's evaluation at each reference. Softness corresponds to endpoints;
 we accept at `k` and reject at `k+1`.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -174,4 +174,4 @@ end Yamabe.TorusCap.LowModes.Signs
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionGroup
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionAd
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Adjoint
 
-namespace OAI
-
 /-!
 # Identification of adjoint and bracket
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Monopole.Sp1
 
@@ -95,4 +95,4 @@ public theorem inner_lie_ad (v w x : ImaginaryQuaternion) :
 
 end Yamabe.Monopole.Sp1
 
-end OAI
+end ExoticFourSphere

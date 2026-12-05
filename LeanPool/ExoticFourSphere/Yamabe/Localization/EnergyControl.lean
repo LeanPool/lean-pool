@@ -7,13 +7,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.SmallEnergyBounds
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.CollarGluingDef
 
-namespace OAI
-
 /-!
 Upper bounds on the spinor and curvature supply the hypotheses of the compactness theorem.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.Localization.Seam.Frontier
@@ -39,4 +37,4 @@ end Yamabe.Localization.Seam.Frontier
 
 end
 
-end OAI
+end ExoticFourSphere

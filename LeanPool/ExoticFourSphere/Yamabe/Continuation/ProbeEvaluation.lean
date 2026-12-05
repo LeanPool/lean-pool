@@ -26,8 +26,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Continuation.ResolventEstimates
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Regularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.SmoothFamilies
 
-namespace OAI
-
 /-!
 # Proofs: evaluation properties of resolvent probes
 
@@ -48,7 +46,7 @@ we show covariance, pointwise bound and uniqueness. These statements do not
 require existence of classical solutions to all the resolvent equations.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Continuation.ResolventProbe
 
@@ -57,7 +55,8 @@ open Manifolds Monopole Gauge Sobolev
 
 venue X (Rn 4)
 variable [Boundaryless X] [CompactSpace X]
-variable {P : Bundle X SO4} {B B' : Bundle X SpinGaugeGroup} {q : Equation X} {c : Configuration X} {m : ℕ} [HighOrder m]
+variable {P : Bundle X SO4} {B B' : Bundle X SpinGaugeGroup} {q : Equation X} {c
+  : Configuration X} {m : ℕ} [HighOrder m]
 variable {T : Type} [TopologicalSpace T] [Space T]
 
 /-! ## Bounds and uniqueness -/
@@ -97,7 +96,8 @@ public theorem IteratedProbe.bdd_eval (s : IteratedProbe P) :
     obtain ⟨C, hC⟩ := (isCompact_range a.property.continuous.norm).bddAbove
     refine ⟨C * M, fun B q c hB hr hq hc => ?_⟩
     rw [IteratedProbe.eval]
-    refine R_bound norm_uRep hB (metric_smooth hq) (conn_smooth hB hr hq hc) ε.property.le (fun x => ?_)
+    refine R_bound norm_uRep hB (metric_smooth hq) (conn_smooth hB hr hq hc) ε.property.le (fun
+      x => ?_)
     rw [norm_smul]
     have hx : ‖a.val x‖ ≤ C := hC (Set.mem_range_self x)
     exact mul_le_mul hx (hM B q c hB hr hq hc x) (norm_nonneg _) ((norm_nonneg _).trans hx)
@@ -145,7 +145,8 @@ private theorem cmix_conn
     (hc : ∀ t x, B.MixedConfig ⊤ (m+1) c t x)
     (t : T) (x : X) :
     B.MixedConnection ⊤ (m+1) (fun p => (q p).conn (c p).A) t x := by
-  refine Bundle.MixedConnectionWithin.of_push₂ (hB x) SpinGaugeGroup.rot SpinGaugeGroup.adj (ContinuousLinearMap.id ℝ _) ?_ ?_ ?_
+  refine Bundle.MixedConnectionWithin.of_push₂ (hB x) SpinGaugeGroup.rot SpinGaugeGroup.adj
+    (ContinuousLinearMap.id ℝ _) ?_ ?_ ?_
   · intro v
     rw [SpinGaugeGroup.dLie_rot, SpinGaugeGroup.dLie_adj]
     rfl
@@ -155,7 +156,8 @@ private theorem cmix_conn
     exact (hc t x).1
 
 omit [TopologicalSpace X] [Space X] [Model X (Rn 4)] [MeasurableSpace X] [T2Space X]
-    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [Boundaryless
+    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+      [RegularModel X ⊤] [Boundaryless
     X] [CompactSpace X] in
 private theorem push_inRep : B.push inRep = B.selfDualForms.sum B.positiveSpinors := rfl
 
@@ -168,16 +170,19 @@ private theorem mixedSection_input
   have : Fact (B.Regular ⊤) := ⟨hB⟩
   have hv : B.positiveSpinors.MixedSection ⊤ m (fun p => (c p).v) t x :=
     hc.2.lower (Nat.le_succ m)
-  have hrx : B.selfDualForms.MixedSection ⊤ m (fun p x => (q p).prescription x ((c p).v x)) t x := by
+  have hrx : B.selfDualForms.MixedSection ⊤ m (fun p x => (q p).prescription x ((c p).v x)) t x
+    := by
     refine Bundle.MixedSection.postFam (h := fun p => (q p).prescription) hv ?_
     rw [top_add]
-    exact Prescription.SmoothEquivariantOn.smooth_comb (B := B.pull Prod.snd) hq.prescription (t,x) (Set.mem_univ x)
+    exact Prescription.SmoothEquivariantOn.smooth_comb (B := B.pull Prod.snd) hq.prescription
+      (t,x) (Set.mem_univ x)
   have hF : B.selfDualForms.MixedSection ⊤ m (fun p => (q p).Fplus B (c p).A) t x := by
     have he : (fun p x => ((q p).operator B (c p) x).1 + (q p).prescription x ((c p).v x))
         = (fun p => (q p).Fplus B (c p).A) :=
       funext fun p => funext fun x => sub_add_cancel ((q p).Fplus B (c p).A x) _
     rw [← he]
-    exact (Bundle.MixedSectionWithin.fst (b := B.selfDualForms) (c := B.negativeSpinors) (Gauge.mixedSection_op B m hq hc)).add hrx
+    exact (Bundle.MixedSectionWithin.fst (b := B.selfDualForms) (c :=
+      B.negativeSpinors) (Gauge.mixedSection_op B m hq hc)).add hrx
   rw [push_inRep]
   exact Bundle.MixedSectionWithin.prodMk hF hv
 
@@ -189,7 +194,8 @@ private theorem mixedSection_rhs (s : IteratedProbe B.rotationBundle)
     (uBundle B).MixedSection ⊤ m
       (fun p x => s.rhs x (input (q p) B (c p) x, u p x)) t x := by
   refine Bundle.MixedSectionWithin.post (h := s.rhs)
-    (Bundle.MixedSectionWithin.prodMk (mixedSection_input hB hq hc) (hu.lower (Nat.le_add_right m 2))) ?_
+    (Bundle.MixedSectionWithin.prodMk (mixedSection_input hB hq hc) (hu.lower (Nat.le_add_right
+      m 2))) ?_
   rw [top_add]
   exact Prescription.SmoothEquivariantOn.smooth_comb (B := B) s.rhs_good x (Set.mem_univ x)
 
@@ -242,10 +248,13 @@ public theorem Source.mixedSection_eval (s : Source P)
       (fun p y => ProbeTuple.mk (fun i => i.val.eval (q p) B (c p) y)) t x := by
     refine mixedSection_many fun i => ?_
     simp only [ProbeTuple.mk_apply]
-    exact Bundle.MixedSectionWithin.lower (IteratedProbe.mixedSection_eval i.val hB rfl hq hc t x) (Nat.le_succ _)
-  refine Bundle.MixedSectionWithin.post (h := s.finish.f) (Bundle.MixedSectionWithin.prodMk (hc t x).2 hz) ?_
+    exact Bundle.MixedSectionWithin.lower (IteratedProbe.mixedSection_eval i.val hB rfl hq hc t
+      x) (Nat.le_succ _)
+  refine Bundle.MixedSectionWithin.post (h := s.finish.f) (Bundle.MixedSectionWithin.prodMk (hc
+    t x).2 hz) ?_
   rw [top_add]
-  exact Prescription.SmoothEquivariantOn.smooth_comb (B := B) s.finish.regular_output x (Set.mem_univ x)
+  exact Prescription.SmoothEquivariantOn.smooth_comb (B := B) s.finish.regular_output x
+    (Set.mem_univ x)
 
 /-! ## Single configurations and equation -/
 
@@ -260,7 +269,8 @@ public theorem IteratedProbe.sobolev_eval (s : IteratedProbe P)
   subst P
   have : Fact (B.Regular ⊤) := ⟨hB⟩
   exact (Bundle.sob_iff (hB.push uRep)).mpr fun x =>
-    IteratedProbe.mixedSection_eval (c := fun _ => c) s hB rfl (hq.regularFamily_aux (T := ℝ) (hB.push SpinGaugeGroup.rot))
+    IteratedProbe.mixedSection_eval (c := fun _ => c) s hB rfl (hq.regularFamily_aux (T :=
+      ℝ) (hB.push SpinGaugeGroup.rot))
       (fun _ _ => hc.xMixW) 0 x
 
 public theorem IteratedProbe.smoothSection_eval (s : IteratedProbe P)
@@ -280,7 +290,8 @@ public theorem Source.sobolev_eval (s : Source P)
   subst P
   have : Fact (B.Regular ⊤) := ⟨hB⟩
   exact (Bundle.sob_iff (hB.push SpinGaugeGroup.out)).mpr fun x =>
-    Source.mixedSection_eval (c := fun _ => c) s hB rfl (hq.regularFamily_aux (T := ℝ) (hB.push SpinGaugeGroup.rot))
+    Source.mixedSection_eval (c := fun _ => c) s hB rfl (hq.regularFamily_aux (T :=
+      ℝ) (hB.push SpinGaugeGroup.rot))
       (fun _ _ => hc.xMixW) 0 x
 
 public theorem Source.smoothSection_eval (s : Source P)
@@ -314,7 +325,8 @@ public theorem IteratedProbe.helm_eval (s : IteratedProbe P)
   rw [IteratedProbe.eval_eq]
   refine (R_solution norm_uRep hB (metric_smooth hq) ha s.eps_pos ?_).2
   refine (Bundle.sob_iff (hB.push uRep)).mpr fun x => ?_
-  exact mixedSection_rhs s hB hq' (hc' 0 x) (IteratedProbe.mixedSection_eval s.tail hB rfl hq' hc' 0 x)
+  exact mixedSection_rhs s hB hq' (hc' 0 x) (IteratedProbe.mixedSection_eval s.tail hB rfl hq'
+    hc' 0 x)
 
 public theorem IteratedProbe.helm_eval_smooth (s : IteratedProbe P)
     (hB : B.Regular ⊤) (hr : B.rotationBundle = P)
@@ -333,11 +345,13 @@ omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompact
 private theorem input_act
     (hB : B.Regular ⊤) (hB' : B'.Regular ⊤)
     (hc : B.SmoothConfig 1 c)
-    {k : X → SpinGaugeGroup} (hk : B.SmoothBundleMap B' 2 k) (hv : ∀ x, SpinGaugeGroup.rot (k x) = 1)
+    {k : X → SpinGaugeGroup} (hk : B.SmoothBundleMap B' 2 k) (hv : ∀ x, SpinGaugeGroup.rot (k x)
+      = 1)
     (x : X) :
     input q B' (B.act B' k c) x = inRep (k x) (input q B c x) := by
   refine Prod.ext ?_ rfl
-  exact Equation.FplusWithin_gaugeW (Set.mem_univ x) uniqueDiffOnLeaves_univ (Equation.vertical_θ (q := q) (hv x))
+  exact Equation.FplusWithin_gaugeW (Set.mem_univ x) uniqueDiffOnLeaves_univ
+    (Equation.vertical_θ (q := q) (hv x))
     ((hB x).of_le le_top) ((hB' x).of_le le_top) (hk x) (hc.A x)
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
@@ -351,7 +365,8 @@ public theorem IteratedProbe.eval_act (s : IteratedProbe P)
     s.eval q B' (B.act B' k c) =
       fun x => uRep (k x) (s.eval q B c x) := by
   have he : q.conn (B.act B' k c).A = B.gauge B' k (q.conn c.A) :=
-    (Bundle.gauge_joinConn_fixed (hr.trans hr'.symm) ⟨hk.of_le (by decide), hv⟩ q.rotationConnection c.A).symm
+    (Bundle.gauge_joinConn_fixed (hr.trans hr'.symm) ⟨hk.of_le (by decide),
+      hv⟩ q.rotationConnection c.A).symm
   have step (ε : {ε : ℝ // 0 < ε}) {f f' : X → AuxiliaryFiber}
       (hf : ∀ x, f' x = uRep (k x) (f x)) :
       resolvent (uBundle B') q.metric (uConn q (B.act B' k c)) ε f' =
@@ -390,4 +405,4 @@ public theorem Source.eval_act (s : Source P)
 
 end Yamabe.Continuation.ResolventProbe
 
-end OAI
+end ExoticFourSphere

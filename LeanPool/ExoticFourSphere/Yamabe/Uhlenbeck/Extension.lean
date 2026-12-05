@@ -19,9 +19,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 
-namespace OAI
-
 /-! Extending monopole data from a dense open set. -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -138,7 +138,8 @@ private theorem extend_general {s u : Set X}
   obtain ⟨B', z', y', hr, hreg, e⟩ := extend_config hs hu hd ho can
     (fun _ hx => h.b.regularAt (hu.mem_nhds hx))
     (fun _ hx => hP.regularAt (hs.mem_nhds hx))
-    (fun _ hx => (Bundle.smoothConnectionWithin_of_mem_nhds (hs.mem_nhds hx)).mp (hq.equation.alpha _ hx))
+    (fun _ hx => (Bundle.smoothConnectionWithin_of_mem_nhds (hs.mem_nhds hx)).mp
+      (hq.equation.alpha _ hx))
     (fun _ hx => h.conf.smoothConfigAt (hu.mem_nhds hx))
     (fun _ hx => h.aux.smoothSectionAt (hu.mem_nhds hx)) hl
   refine ⟨B', z', y', hr, ?_, e⟩
@@ -148,7 +149,8 @@ private theorem extend_general {s u : Set X}
     (fun x hx => (eu x hx).2.1) (fun x hx => (eu x hx).2.2)
   exact AugmentedEquation.solves_of_dense hs
     (fun x hx => (hreg x hx).1.regularWithin) (by rwa [hr])
-    (fun x hx => (Bundle.smoothConfigWithin_iff_smoothConfigAt (hs.mem_nhds hx)).mpr (hreg x hx).2.1)
+    (fun x hx => (Bundle.smoothConfigWithin_iff_smoothConfigAt (hs.mem_nhds hx)).mpr (hreg x
+      hx).2.1)
     (fun x hx => (hreg x hx).2.2.smoothSectionWithin)
     hd h'.zero
 
@@ -161,7 +163,8 @@ theorem extend_cloud_aug [Unparameterized X] {s : Set F} (hs : IsOpen s)
     {B : Bundle F SpinGaugeGroup} (hrot : B.rotationBundle = P)
     {z : Configuration F} {y : F → W}
     (h : q.Solves B ρ z y (regularSlices s))
-    (hl : ∀ x, (.limitPoint, x) ∈ s → AugmentedLimitFrame B ρ z y (regularSlices s) (.limitPoint, x)) :
+    (hl : ∀ x, (.limitPoint, x) ∈ s → AugmentedLimitFrame B ρ z y (regularSlices s)
+      (.limitPoint, x)) :
     ∃ (B' : Bundle F SpinGaugeGroup) (z' : Configuration F) (y' : F → W),
       B'.rotationBundle = P ∧ q.Solves B' ρ z' y' s ∧
       ∀ p : F, p.1 ≠ .limitPoint → B'.frame p = B.frame p ∧ z' p = z p ∧ y' p = y p := by
@@ -205,12 +208,14 @@ theorem extend_cloud [Unparameterized X] {s : Set F} (hs : IsOpen s)
     (he : Set.EqOn (q.operator B z) 0 (regularSlices s))
     (hl : ∀ x, (.limitPoint, x) ∈ s → LimitFrame B z (regularSlices s) (.limitPoint, x)) :
     ∃ (B' : Bundle F SpinGaugeGroup) (z' : Configuration F),
-      B'.rotationBundle = P ∧ B'.RegularOn ⊤ s ∧ B'.SmoothConfigOn ⊤ z' s ∧ Set.EqOn (q.operator B' z') 0 s ∧
+      B'.rotationBundle = P ∧ B'.RegularOn ⊤ s ∧ B'.SmoothConfigOn ⊤ z' s ∧
+        Set.EqOn (q.operator B' z') 0 s ∧
       ∀ p : F, p.1 ≠ .limitPoint → B'.frame p = B.frame p ∧ z' p = z p := by
   subst P
   have hqa := AugmentedEquation.goodOn_plain hs hP hq
   have hu := regularSlices_open hs
-  have hs0 := AugmentedEquation.solves_plain (q := q) hu hb (hqa.mono hu regularSlices_subset).equation hz (fun x hx => he hx)
+  have hs0 := AugmentedEquation.solves_plain (q := q) hu hb (hqa.mono hu
+    regularSlices_subset).equation hz (fun x hx => he hx)
   obtain ⟨B', z', y', hr, h', e⟩ := extend_cloud_aug hs hf hP hqa rfl hs0 (by
     intro x hx
     obtain ⟨k, w, hw, he⟩ := hl x hx
@@ -227,7 +232,8 @@ theorem frame_of_iso {x : X} {u : Set X} {B C : Bundle X SpinGaugeGroup}
     (hu : IsOpen u) (hb : B.RegularOn ⊤ u)
     (hc : C.RegularAt ⊤ x) (hw : C.SmoothConfigAt ⊤ w x)
     (hr : B.rotationBundle = C.rotationBundle)
-    (hk : ∀ᶠ a in 𝓝[u] x, B.SmoothBundleMapAt C ⊤ k a ∧ SpinGaugeGroup.rot (k a) = 1 ∧ B.act C k z a = w a) :
+    (hk : ∀ᶠ a in 𝓝[u] x, B.SmoothBundleMapAt C ⊤ k a ∧ SpinGaugeGroup.rot (k a) = 1 ∧
+      B.act C k z a = w a) :
     LimitFrame B z u x :=
   iso_to_frame (fun _ hx => hb.regularAt (hu.mem_nhds hx)) hc hw hr hk
 
@@ -242,11 +248,13 @@ theorem extend_iso_cloud [Unparameterized X] {s : Set F} (hs : IsOpen s)
     {k : F → SpinGaugeGroup} (hk : B.SmoothBundleMapOn C ⊤ k (regularSlices s))
     (kr : ∀ p ∈ regularSlices s, SpinGaugeGroup.rot (k p) = 1)
     (kz : Set.EqOn (B.act C k z) w (regularSlices s)) :
-    ∃ k' : F → SpinGaugeGroup, B.SmoothBundleMapOn C ⊤ k' s ∧ (∀ p ∈ s, SpinGaugeGroup.rot (k' p) = 1) ∧
+    ∃ k' : F → SpinGaugeGroup, B.SmoothBundleMapOn C ⊤ k' s ∧ (∀ p ∈ s,
+      SpinGaugeGroup.rot (k' p) = 1) ∧
       Set.EqOn (B.act C k' z) w s ∧
       ∀ p : F, (p.1 ≠ .limitPoint ∨ p ∉ s) → k' p = k p := by
   subst P
-  obtain ⟨g, hg, gr, gz, e⟩ := extend_iso hs (regularSlices_open hs) (subset_closure_regularSlices hs)
+  obtain ⟨g, hg, gr, gz, e⟩ := extend_iso hs (regularSlices_open hs)
+    (subset_closure_regularSlices hs)
     (fillable_cloud hs hf)
     (fun _ hx => hb.regularAt (hs.mem_nhds hx))
     (fun _ hx => hc.regularAt (hs.mem_nhds hx)) cr.symm
@@ -268,7 +276,8 @@ private theorem solves_regularSlices {s : Set F} (hs : IsOpen s)
     (h : ∀ i : I, (q.slice (FilterLimit.at i)).Solves (B.pull (Prod.mk (.at i))) ρ
       (z ∘ Prod.mk (.at i)) (y ∘ Prod.mk (.at i)) (Prod.mk (.at i) ⁻¹' s)) :
     q.Solves B ρ z y (regularSlices s) := by
-  have hreg : ∀ p ∈ regularSlices s, B.RegularAt ⊤ p ∧ B.SmoothConfigAt ⊤ z p ∧ (B.push ρ).SmoothSectionAt ⊤ y p := by
+  have hreg : ∀ p ∈ regularSlices s, B.RegularAt ⊤ p ∧ B.SmoothConfigAt ⊤ z p ∧
+    (B.push ρ).SmoothSectionAt ⊤ y p := by
     rintro ⟨_ | ⟨i⟩, x⟩ hp
     · exact (hp.2 rfl).elim
     have hn : Prod.mk (.at i) ⁻¹' s ∈ 𝓝 x :=
@@ -278,8 +287,10 @@ private theorem solves_regularSlices {s : Set F} (hs : IsOpen s)
       va_cloud (((h i).aux x hp.1).smoothSectionAt hn)⟩
   have hl := regularSlices_open hs
   have hb : B.RegularOn ⊤ (regularSlices s) := fun p hp => (hreg p hp).1.regularWithin
-  have hz : B.SmoothConfigOn ⊤ z (regularSlices s) := fun p hp => (Bundle.smoothConfigWithin_iff_smoothConfigAt (hl.mem_nhds hp)).mpr (hreg p hp).2.1
-  have hy : (B.push ρ).SmoothSectionOn ⊤ y (regularSlices s) := fun p hp => (hreg p hp).2.2.smoothSectionWithin
+  have hz : B.SmoothConfigOn ⊤ z (regularSlices s) := fun p hp =>
+    (Bundle.smoothConfigWithin_iff_smoothConfigAt (hl.mem_nhds hp)).mpr (hreg p hp).2.1
+  have hy : (B.push ρ).SmoothSectionOn ⊤ y (regularSlices s) := fun p hp =>
+    (hreg p hp).2.2.smoothSectionWithin
   refine ⟨hb, hz, hy, ?_⟩
   rintro ⟨_ | ⟨i⟩, x⟩ hp
   · exact (hp.2 rfl).elim
@@ -298,7 +309,8 @@ theorem pack {s : Set F} (hs : IsOpen s)
       B'.rotationBundle = P ∧ q.Solves B' ρ z' y' (regularSlices s) ∧
       ∀ i, B'.pull (Prod.mk (.at i)) = B i ∧ z' ∘ Prod.mk (.at i) = z i ∧
         y' ∘ Prod.mk (.at i) = y i := by
-  obtain ⟨B', hr', eb⟩ := pack_bundle (ρ := SpinGaugeGroup.rot) (fun r => ⟨_, SpinGaugeGroup.rot_split r⟩) hr
+  obtain ⟨B', hr', eb⟩ := pack_bundle (ρ := SpinGaugeGroup.rot) (fun r => ⟨_,
+    SpinGaugeGroup.rot_split r⟩) hr
   change B'.rotationBundle = P at hr'
   let z' : Configuration F := FilterLimit.extend₂ z 0
   let y' : F → W := FilterLimit.extend₂ y 0
@@ -317,10 +329,12 @@ theorem repack {s : Set F} (hs : IsOpen s)
     {B₀ : Bundle X SpinGaugeGroup} {z₀ : Configuration X} {y₀ : X → W}
     (hr₀ : B₀.rotationBundle = P.pull (Prod.mk .limitPoint))
     (h₀ : ∀ x, (.limitPoint, x) ∈ s →
-      B₀.frame x = (B.pull (Prod.mk .limitPoint)).frame x ∧ z₀ x = z (.limitPoint, x) ∧ y₀ x = y (.limitPoint, x)) :
+      B₀.frame x = (B.pull (Prod.mk .limitPoint)).frame x ∧ z₀ x = z (.limitPoint, x) ∧ y₀ x
+        = y (.limitPoint, x)) :
     ∃ (B' : Bundle F SpinGaugeGroup) (z' : Configuration F) (y' : F → W),
       B'.rotationBundle = P ∧ q.Solves B' ρ z' y' s ∧
-      B'.pull (Prod.mk .limitPoint) = B₀ ∧ z' ∘ Prod.mk .limitPoint = z₀ ∧ y' ∘ Prod.mk .limitPoint = y₀ ∧
+      B'.pull (Prod.mk .limitPoint) = B₀ ∧ z' ∘ Prod.mk .limitPoint = z₀ ∧
+        y' ∘ Prod.mk .limitPoint = y₀ ∧
       ∀ p : F, p.1 ≠ .limitPoint → B'.frame p = B.frame p ∧ z' p = z p ∧ y' p = y p := by
   subst P
   obtain ⟨B', hr', eb, eB⟩ := replace_bundle (ρ := SpinGaugeGroup.rot) (B := B) hr₀
@@ -344,4 +358,4 @@ theorem repack {s : Set F} (hs : IsOpen s)
 end Yamabe.Uhlenbeck.Compactness
 
 end
-end OAI
+end ExoticFourSphere

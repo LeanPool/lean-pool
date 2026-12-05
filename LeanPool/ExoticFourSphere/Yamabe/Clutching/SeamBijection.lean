@@ -17,7 +17,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BumpExistence
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinGaugeLie
 
-namespace OAI
+/-!
+# Clutching: Seam Bijection
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -43,7 +47,8 @@ theorem Fits.rebase (h : Fits g Q cap s B v) (hg : g.Regular)
     {u : X → SpinGaugeGroup} (hu : B.Gauge B' ⊤ u) :
     Fits g Q cap s B' (fun d => v d * (u (g.right d))⁻¹) := by
   obtain ⟨P,hp,rfl,rfl,rfl,rfl⟩ := h
-  obtain ⟨P',ho,hr,hl,hc,hw,hv⟩ := rebase_over hg hp.compatible hp.rot hB'.regular_bundle hB'.rot hu.1 hu.2
+  obtain ⟨P',ho,hr,hl,hc,hw,hv⟩ := rebase_over hg hp.compatible hp.rot hB'.regular_bundle
+    hB'.rot hu.1 hu.2
   exact ⟨P', ⟨ho,hr⟩, hl,hc,hw,hv⟩
 
 /-- Every exterior sector representative fills. -/
@@ -76,7 +81,8 @@ open scoped LieCharts in
 theorem GluingData.same_iff (h : GluingData g Q cap)
     {XD : Type} [Model X XD] [NormedAddCommGroup XD] [NormedSpace ℝ XD]
     [RegularModel X ⊤] [Unparameterized X] [T2Space X] [LocallyCompactSpace X]
-    {EquationFiber : Type} [Model D EquationFiber] [NormedAddCommGroup EquationFiber] [NormedSpace ℝ EquationFiber]
+    {EquationFiber : Type} [Model D EquationFiber] [NormedAddCommGroup EquationFiber]
+      [NormedSpace ℝ EquationFiber]
     [RegularModel D ⊤] [Unparameterized D] [T2Space D] [LocallyCompactSpace D]
     (h1 : Fits g Q cap s B v) (h2 : Fits g Q cap s' B' v') :
     EquivalentMarkings g.right B v B' v' ↔ EquivalentSectors g.leftTube s s' := by
@@ -95,4 +101,4 @@ theorem GluingData.same_iff (h : GluingData g Q cap)
 end Yamabe.Clutching.MarkedFillings
 
 end
-end OAI
+end ExoticFourSphere

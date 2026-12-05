@@ -17,9 +17,10 @@ import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Index.SymbolInvariance
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 
-namespace OAI
+/-! ## Additivity -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 open scoped Yamabe.NormedInstances
 
 public noncomputable section
@@ -38,8 +39,6 @@ variable [CompactSpace X] [Boundaryless X]
 variable {P : Bundle X SO4} {sp : RoundGeometry P}
 
 namespace Index.SymbolModel
-
-/-! ## Additivity -/
 
 variable {m : SymbolModel E F} {n : SymbolModel G H} {z w : ℤ}
 
@@ -72,7 +71,8 @@ theorem HasIndex.prod (hm : m.HasIndex sp z) (hn : n.HasIndex sp w) :
 /-! ## Invariance under equivalence -/
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ G] [Model X (Rn 4)] [MeasurableSpace X] [T2Space
-    X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤]
+    X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+      [RegularModel X ⊤]
     [CompactSpace X] [Boundaryless X] in
 private theorem va_of_frame {U : VectorBundle X E} {V : VectorBundle X G}
     {s : Set X} (hs : IsOpen s)
@@ -90,7 +90,8 @@ private theorem va_of_frame {U : VectorBundle X E} {V : VectorBundle X G}
   rw [ht y hy, ContinuousLinearEquiv.symm_apply_apply]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ G] [MeasurableSpace X] [T2Space X]
-    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤]
+    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+      [RegularModel X ⊤]
     [CompactSpace X] [Boundaryless X] in
 private theorem ClutchedBundle.glueIso {f : Sp1 → E ≃L[ℝ] E} {g : Sp1 → G ≃L[ℝ] G}
     (p : ClutchedBundle sp f) (q : ClutchedBundle sp g)
@@ -109,11 +110,13 @@ private theorem ClutchedBundle.glueIso {f : Sp1 → E ≃L[ℝ] E} {g : Sp1 → 
       (p.northFrame x).symm.trans ((a x).trans (q.northFrame x))
     else
       (p.southFrame x).symm.trans ((b x).trans (q.southFrame x))
-  have hpos : ∀ x ∈ sp.positiveChart.region, ∀ v, t x (p.northFrame x v) = q.northFrame x (a x v) := by
+  have hpos : ∀ x ∈ sp.positiveChart.region, ∀ v, t x (p.northFrame x v)
+    = q.northFrame x (a x v) := by
     intro x hx v
     simp only [t, ite_eq_left hx, ContinuousLinearEquiv.trans_apply,
       ContinuousLinearEquiv.symm_apply_apply]
-  have hneg : ∀ x ∈ sp.negativeChart.region, ∀ v, t x (p.southFrame x v) = q.southFrame x (b x v) := by
+  have hneg : ∀ x ∈ sp.negativeChart.region, ∀ v, t x (p.southFrame x v)
+    = q.southFrame x (b x v) := by
     intro x hx v
     by_cases h : x ∈ sp.positiveChart.region
     · obtain ⟨v, rfl⟩ := (f (sp.eqQuat x)).surjective v
@@ -172,7 +175,8 @@ private def bundle (sp : RoundGeometry P) (k : Fin 3 → ℤ) (ρ : SpinGaugeGro
   clutch x hx v := by rw [sp.canonical_transition k hx, map_mul]; rfl
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [MeasurableSpace X] [T2Space X]
-    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤]
+    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+      [RegularModel X ⊤]
     [CompactSpace X] [Boundaryless X] in
 private theorem principalSymbol_coeff (r : SymbolData E F) (sp : RoundGeometry P)
     {a : SpinGaugeGroup} {t : Spin4} (h : SpinGaugeGroup.rot a = Spin4.rot t)
@@ -202,4 +206,4 @@ end Dirac.CliffordPair
 end Yamabe
 
 end
-end OAI
+end ExoticFourSphere

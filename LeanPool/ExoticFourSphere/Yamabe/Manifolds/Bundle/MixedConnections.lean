@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Connection
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.MixedSections
 
-namespace OAI
-
 /-!
 # Mixed Sobolev regularity of connection families
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -28,6 +28,7 @@ def MixedConnectionWithin (P : Bundle X G) (n : ℕ∞) (m : ℕ) (A : T → Con
     (t : Set T) (p : T) (x : X) : Prop :=
   ((tangentBundle X).hom 1).MixedSectionWithin n m (fun q ↦ P.potential (P.frame x) (A q)) t p x
 
+/-- Abbreviation for `P.MixedConnectionWithin n m A Set.univ p x`. -/
 abbrev MixedConnection (P : Bundle X G) (n : ℕ∞) (m : ℕ) (A : T → Connection X G) (p : T)
     (x : X) : Prop :=
   P.MixedConnectionWithin n m A Set.univ p x
@@ -42,4 +43,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

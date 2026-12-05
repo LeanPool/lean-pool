@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.LocalFrames
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Gluing
 
-namespace OAI
-
 /-!
 # Framed bundles
 
@@ -23,6 +21,8 @@ All the bundles and identifications are raw: regularity/compatibility
 conditions `FramedBundle.Compatible`, `BundleGluing.Compatible` separately.
 -/
 
+namespace ExoticFourSphere
+
 @[expose] public section
 
 noncomputable section
@@ -31,7 +31,9 @@ namespace Yamabe.Manifolds
 
 /-- Raw bundle on X equipped with frame on tube with section Y. -/
 @[ext] structure FramedBundle (X Y G : Type*) where
+  /-- Bundle of `FramedBundle`, of type `Bundle X G`. -/
   bundle : Bundle X G
+  /-- Frame of `FramedBundle`, of type `ℝ × Y → G`. -/
   frame : ℝ × Y → G
 
 namespace FramedBundle
@@ -83,10 +85,15 @@ end FramedBundle
 /-- Raw gluing diagram of bundles. `u` maps the whole bundle to the left
 bundle at corresponding points over A; similarly `v` for B. -/
 @[ext] structure BundleGluing (A B X Y G : Type*) where
+  /-- Left of `BundleGluing`, of type `FramedBundle A Y G`. -/
   left : FramedBundle A Y G
+  /-- Right of `BundleGluing`, of type `FramedBundle B Y G`. -/
   right : FramedBundle B Y G
+  /-- Whole of `BundleGluing`, of type `FramedBundle X Y G`. -/
   whole : FramedBundle X Y G
+  /-- Identify left of `BundleGluing`, of type `A → G`. -/
   identifyLeft : A → G
+  /-- Identify right of `BundleGluing`, of type `B → G`. -/
   identifyRight : B → G
 
 namespace BundleGluing
@@ -164,8 +171,10 @@ structure Compatible [Group G] [TopologicalSpace G] [Space G]
   whole : P.whole.Compatible g.tube
   regular_left_map : (P.whole.bundle.pull g.left).SmoothBundleMap P.left.bundle ⊤ P.identifyLeft
   regular_right_map : (P.whole.bundle.pull g.right).SmoothBundleMap P.right.bundle ⊤ P.identifyRight
-  left_frame : ∀ z ∈ g.leftTube.domain, P.identifyLeft (g.leftTube.embedding z) * P.whole.frame z = P.left.frame z
-  right_frame : ∀ z ∈ g.rightTube.domain, P.identifyRight (g.rightTube.embedding z) * P.whole.frame z = P.right.frame z
+  left_frame : ∀ z ∈ g.leftTube.domain, P.identifyLeft (g.leftTube.embedding z)
+    * P.whole.frame z = P.left.frame z
+  right_frame : ∀ z ∈ g.rightTube.domain, P.identifyRight (g.rightTube.embedding z)
+    * P.whole.frame z = P.right.frame z
 
 end BundleGluing
 
@@ -175,4 +184,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,14 +7,14 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockAssembly
 
-namespace OAI
-
 /-!
 # Positive-inclusion hypotheses for the exterior
 
 These suffice for all hexagon-frame bookkeeping. In particular we don't
 need to characterize the corner points remaining in the exterior.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -42,4 +42,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

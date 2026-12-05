@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.OrientationGram
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Form.ExteriorDerivative
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.MetricDensity
 
-namespace OAI
+/-!
+# Riemannian: Metric Volume
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -44,4 +48,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

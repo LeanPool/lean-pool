@@ -7,11 +7,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.NullHomotopy
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.Tube
 
-namespace OAI
-
 /-!
 The seam detects nullity of a cap gauge.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -76,8 +76,10 @@ theorem cNull_mid_iff (p : Slope) (f : DiskBundle → G) (cf : Continuous f) :
       refine congrArg f ?_
       change H (1,d) = (DiskBundle.tube p) (0, seam d)
       apply DiskBundle.val_injective
-      rw [DiskBundle.val_tube (DiskBundle.mem_tube_domain.mpr ⟨le_rfl, (DiskBundle.tube p).width_pos⟩)]
-      simp [H, disk, DiskBundle.val, DiskBundle.diskCoordinate, markedPolar, reverseRadius, polar, seam]
+      rw [DiskBundle.val_tube (DiskBundle.mem_tube_domain.mpr ⟨le_rfl,
+        (DiskBundle.tube p).width_pos⟩)]
+      simp [H, disk, DiskBundle.val, DiskBundle.diskCoordinate, markedPolar, reverseRadius,
+        polar, seam]
   · intro h
     apply h.comp
     change Continuous (fun y => ann p (reverseRadius (0,y)))
@@ -89,4 +91,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

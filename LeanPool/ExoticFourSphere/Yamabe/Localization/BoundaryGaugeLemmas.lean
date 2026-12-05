@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.CollarGluingDef
 
-namespace OAI
-
 /-!
 # Steps of the patching theorem
 
@@ -21,10 +19,11 @@ namespace OAI
   bundle (`RelativeGaugeLimit`).
 -/
 
+namespace ExoticFourSphere
+
 @[expose] public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace Yamabe.Localization.Seam.Patch.BoundaryCompactness
 
@@ -42,7 +41,8 @@ in UH we reduce to this by changing z on an ultrafilter-null set.
 -/
 structure Extended (U : Ultrafilter I) (q : Equation X) (B : Bundle X SpinGaugeGroup)
     (z : I → Configuration X)
-    (D : Bundle (FilterLimit U.toFilter × X) SpinGaugeGroup) (w : Configuration (FilterLimit U.toFilter × X)) : Prop where
+    (D : Bundle (FilterLimit U.toFilter × X) SpinGaugeGroup) (w : Configuration (FilterLimit
+      U.toFilter × X)) : Prop where
   good : D.Regular ⊤
   rot : D.rotationBundle = B.rotationBundle.pull Prod.snd
   smooth : D.SmoothConfig ⊤ w
@@ -54,8 +54,10 @@ structure Extended (U : Ultrafilter I) (q : Equation X) (B : Bundle X SpinGaugeG
 its limit bundle. On the boundary g restricted to each finite leaf
 is v i up to a fixed post-multiplier (composed *after* it). -/
 structure Trivializes (U : Ultrafilter I) (D : Bundle (FilterLimit U.toFilter × X) SpinGaugeGroup)
-    (v : I → X → SpinGaugeGroup) (K : Set X) (g : FilterLimit U.toFilter × X → SpinGaugeGroup) : Prop where
-  ha : ∀ x ∈ K, D.SmoothBundleMapAt ((D.pull (Prod.mk .limitPoint)).pull Prod.snd) ⊤ g (.limitPoint, x)
+    (v : I → X → SpinGaugeGroup) (K : Set X) (g : FilterLimit U.toFilter × X → SpinGaugeGroup)
+      : Prop where
+  ha : ∀ x ∈ K, D.SmoothBundleMapAt ((D.pull (Prod.mk .limitPoint)).pull Prod.snd) ⊤ g
+    (.limitPoint, x)
   rot : ∀ a, SpinGaugeGroup.rot (g a) = 1
   boundary : ∀ x, ¬Inside x → ∀ i j, (g (.at j, x))⁻¹ * g (.at i, x) =
     (v j x)⁻¹ * v i x
@@ -74,4 +76,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

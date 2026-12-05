@@ -14,7 +14,7 @@ The exceptional chart has a deck involution combining a half-turn in the normal 
 period translation on the torus.
 -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 Coordinates at the exceptional corner. `CornerChart` and `DoubleCornerChart` express topological
@@ -22,7 +22,6 @@ compatibility with the ambient manifold (single-valued charts and double-
 cover charts, respectively).
 -/
 
-set_option autoImplicit false
 
 @[expose] public noncomputable section
 
@@ -36,7 +35,8 @@ abbrev AmbientCapPoint := ℂ × UnitAddCircle × UnitAddCircle
 namespace Drilling
 
 /-- Deck involution in the raw half-corner model. -/
-def deck (w : AmbientCapPoint) : AmbientCapPoint := (-w.1, w.2.1, w.2.2 + ((1/2 : ℝ) : UnitAddCircle))
+def deck (w : AmbientCapPoint) : AmbientCapPoint := (-w.1, w.2.1, w.2.2 + ((1/2 : ℝ)
+  : UnitAddCircle))
 
 /-- Double the first short angle. -/
 def doubleAngle (w : AmbientCapPoint) : AmbientCapPoint := (w.1, (2:ℕ) • w.2.1, w.2.2)
@@ -74,4 +74,4 @@ end Yamabe.Surgery
 
 end
 
-end OAI
+end ExoticFourSphere

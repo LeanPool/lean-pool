@@ -7,13 +7,13 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframeWedgeIdentities
 
-namespace OAI
-
 /-! # Geometry of a single complex one-form
 
 We use the metric (possibly degenerate) and area of a complex
 one-form. Together these determine the one-form up to phase.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -38,7 +38,8 @@ theorem to1_complexPair (a b : Alternating E ℝ 1) (x : E) :
     (complexPair a b).to1 x = ⟨a.to1 x,b.to1 x⟩ :=
   complexPair_apply _ _ _
 
-theorem to1_smul_complex (c : ℂ) (e : Alternating E ℂ 1) : Alternating.to1 (c • e) = c • e.to1 := rfl
+theorem to1_smul_complex (c : ℂ) (e : Alternating E ℂ 1) : Alternating.to1 (c • e) = c • e.to1
+  := rfl
 
 theorem complexGram_inner (x y : E) : complexGram e x y = inner ℝ (e.to1 x) (e.to1 y) := rfl
 
@@ -149,4 +150,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,8 +7,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.RadialGauge
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.TemporalGauge
 
-namespace OAI
-
 /-!
 # The derivative of a connection in PT gauge
 
@@ -16,6 +14,8 @@ Over a strip of paths parametrized by T, PT from time a to time t
 identifies the endpoint pullback bundles. In this temporal gauge,
 the time derivative of the slice connection is F_{t,space}.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -42,7 +42,8 @@ omit [RegularModel T 2] in
 theorem potentialWithin_gaugeWithin_at {P Q : Bundle T G} (h : Q.frame x x = 1) (u : T → G)
     (A : Connection T G) (S : Set T) :
     P.potentialWithin (u * Q.frame x) A S x = P.gaugeWithin Q u⁻¹ A S x := by
-  simp only [potentialWithin_apply, gaugeWithin, Pi.mul_apply, Pi.inv_apply, h, mul_one, inv_inv, mul_assoc]
+  simp only [potentialWithin_apply, gaugeWithin, Pi.mul_apply, Pi.inv_apply, h, mul_one,
+    inv_inv, mul_assoc]
 
 @[expose] public section
 
@@ -68,7 +69,8 @@ omit [RegularModel X 3] [RegularModel T 2] in
 theorem sliceParallelTransport_self : P.sliceParallelTransport A γ S a a = Connection.pullWithin
     (fun x => γ x a) S A := by
   unfold sliceParallelTransport
-  rw [show (fun x => P.parallelTransportAlong A (γ x) a a) = 1 from funext fun x => parallelTransportAlong_self ..,
+  rw [show (fun x => P.parallelTransportAlong A (γ x) a a) = 1 from funext fun x =>
+    parallelTransportAlong_self ..,
     inv_one, gaugeWithin_one]
 
 private def refFrame (P : Bundle X G) (A : Connection X G) (γ : T → ℝ → X)
@@ -100,9 +102,11 @@ private theorem smoothFrameWithin_ref
 private theorem potential_comp {Y J : Type*} [TopologicalSpace Y] [Space Y] [Model Y J]
     [NormedAddCommGroup J] [NormedSpace ℝ J] [RegularModel Y 1]
     {i : Y → T × ℝ} {y : Y} {s' : Set Y}
-    (hγ : SmoothOn 3 (uncurry γ) D) (hD : UniqueDiffOnLeaves D) (hy : y ∈ s') (hs : UniqueDiffOnLeaves s')
+    (hγ : SmoothOn 3 (uncurry γ) D) (hD : UniqueDiffOnLeaves D) (hy : y ∈ s') (hs
+      : UniqueDiffOnLeaves s')
     (hi : SmoothWithin 1 i s' y) (hm : MapsTo i s' D) (hf : (Q).SmoothFrameWithin 1 f D (i y)) :
-    (P.pull (uncurry γ ∘ i)).potentialWithin (f ∘ i) (Connection.pullWithin (uncurry γ ∘ i) s' A) s' y =
+    (P.pull (uncurry γ ∘ i)).potentialWithin (f ∘ i) (Connection.pullWithin (uncurry γ ∘ i) s'
+      A) s' y =
       b (i y) ∘L diffWithin i s' y := by
   rw [potentialWithin_congr_right (Connection.pullWithin_comp hy hs hD
       ((hγ _ (hm hy)).of_le (by decide)) hi hm A)]
@@ -166,7 +170,8 @@ theorem SmoothConnectionOn.sliceParallelTransport_deriv
   have hzB := hzA.pullWithin hz hD hs hzγ hm (hzP.of_le (by decide))
   obtain ⟨hb, hd⟩ := temporal hx ht hS hI (hzB.potentialWithin hz hD hzQ hf)
     (temporal_coeff hA hs hP hγ hm hS hc hI ha hx ht) v
-  rw [curvatureWithin_potentialWithin hz hD hzQ hzB hf, curvatureWithin_pullWithin hz hD hs hzγ hm hzP hzA] at hd
+  rw [curvatureWithin_potentialWithin hz hD hzQ hzB hf, curvatureWithin_pullWithin hz hD hs hzγ
+    hm hzP hzA] at hd
   have he (t) (ht : t ∈ I) := spatial_coeff hA hs hP hγ hm hS hc hI ha hx ht v
   refine ⟨hb.congr he (he _ ht), ?_⟩
   have hfx : f (x,t) = P.parallelTransportAlong A (γ x) a t := by
@@ -185,4 +190,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

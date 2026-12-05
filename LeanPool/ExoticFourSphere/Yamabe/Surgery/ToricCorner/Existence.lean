@@ -14,8 +14,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.ShearIdentities
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.CenterProperties
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.CenterIdentities
 
-namespace OAI
-
 /-!
 # Finishing the toric construction
 
@@ -26,6 +24,8 @@ results to meet the SectorConditions. See especially:
 * `Parameters.fits`, `Parameters.plain`: compatibility across seams and on large edges.
 * `toric_construction`: main theorem.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -279,7 +279,8 @@ structure Parameters where
   -- Pair of independent pins
   Cpair : ℝ
   pair (s : ℝ) (hs : 0 < s) (p : Vec) :
-    Bounds (pairPinchedCollar s) p Cpair (max |p 0| s) (max |p 1| s) ∧ SmallDefects (pairPinchedCollar s) p 0
+    Bounds (pairPinchedCollar s) p Cpair (max |p 0| s) (max |p 1| s) ∧
+      SmallDefects (pairPinchedCollar s) p 0
 
   -- Ray models
   Cray : ℝ
@@ -551,7 +552,8 @@ lemma double (a : g.eligible s D p) (b : g.eligible s.swap D (switch *ᵥ p)) :
   rw [rayField_cusp (g.pitch_good _ _) hx, rayField_cusp (g.pitch_good _ _) hy,
     switch_mulVec_zero, switch_mulVec_one]
   apply MetricCoefficients.ext_matrix
-  · rw [MetricCoefficients.pull_matrix, MetricCoefficients.pack_matrix, MetricCoefficients.pack_matrix]
+  · rw [MetricCoefficients.pull_matrix, MetricCoefficients.pack_matrix,
+    MetricCoefficients.pack_matrix]
     ext i j
     fin_cases i <;> fin_cases j <;> simp [switch, Matrix.mul_apply, Fin.sum_univ_two]
   · simp [MetricCoefficients.pull, MetricCoefficients.pack, add_comm]
@@ -562,14 +564,16 @@ lemma swap (s : Sector) (D : ℝ) :
   · funext p
     unfold pullCoord field
     have h' : ¬s.exceptional = true := by simp [h]
-    rw [Sector.swap_exceptional, ite_eq_right h', ite_eq_right h', Sector.swap_x, Sector.swap_y, Sector.swap_swap,
+    rw [Sector.swap_exceptional, ite_eq_right h', ite_eq_right h', Sector.swap_x, Sector.swap_y,
+      Sector.swap_swap,
       switch_twice]
     by_cases a : g.eligible s D p
     · by_cases b : g.eligible s.swap D (switch *ᵥ p)
       · rw [ite_eq_left a, ite_eq_left b]
         exact g.double a b
       · rw [ite_eq_left a, ite_eq_right b, ite_eq_left a, pullCoord, switch_twice]
-        rw [MetricCoefficients.pull_pull _ (by simp) (by simp), switch_mul_switch, MetricCoefficients.pull_one]
+        rw [MetricCoefficients.pull_pull _ (by simp) (by simp), switch_mul_switch,
+          MetricCoefficients.pull_one]
     · by_cases b : g.eligible s.swap D (switch *ᵥ p)
       · rw [ite_eq_right a, ite_eq_left b, ite_eq_left b, pullCoord]
       · rw [ite_eq_right a, ite_eq_right b, ite_eq_right b, ite_eq_right a]
@@ -922,7 +926,8 @@ end Parameters
 /-- The toric geometry construction. Uniform constant comes first, then
 large-scale depth and small error and edge requirements, then it suffices
 to take the exponential scale parameter large. -/
-public theorem _root_.OAI.Yamabe.Surgery.ToricCorner.toric_construction : ToricConstruction := by
+public theorem _root_.ExoticFourSphere.Yamabe.Surgery.ToricCorner.toric_construction
+  : ToricConstruction := by
   obtain ⟨F, B, Ccore, _, _, core⟩ := exists_center
   obtain ⟨Cray, _, rays⟩ := rayField_bounds
   obtain ⟨Cpair, pair_one, pair⟩ := ExceptionalProfile.pair_stats
@@ -967,4 +972,4 @@ end Yamabe.Surgery.ToricCorner.Assembly
 
 end
 
-end OAI
+end ExoticFourSphere

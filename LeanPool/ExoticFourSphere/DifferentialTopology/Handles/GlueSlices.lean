@@ -7,14 +7,17 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.SingleSurgery
 
-namespace OAI
+/-!
+# Handles: Glue Slices
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -30,7 +33,8 @@ lemma ContinuousInjection.lift_through_embedding (a : ContinuousInjection d)
     (b : ContinuousInjection p) (w : ∀ x, p x ∈ range d) :
  ∃ k, ContinuousInjection k ∧ ∀ x, d (k x) = p x := by
  choose k e using w
- exact ⟨k, ⟨a.isClosedEmbedding.isEmbedding.continuous_iff.mpr ((show d ∘ k = p from funext e).symm ▸ b.continuous), fun _ _ v =>
+ exact ⟨k, ⟨a.isClosedEmbedding.isEmbedding.continuous_iff.mpr ((show d ∘ k
+   = p from funext e).symm ▸ b.continuous), fun _ _ v =>
     b.injective ((e _).symm.trans ((congr_arg d v).trans (e _)))⟩, e⟩
 end
 
@@ -53,7 +57,8 @@ variable {a b : ℝ} {f : X → ℝ}
  {E : Set X} {u : ℝ × X → X} {I : Set ℝ}
 
 def movingBoundary (u : ℝ × X → X) (a b : ℝ) (f : X → ℝ)
-    (L : SingleAttachingMap p q (levelSet f a)) (w : commonBoundary (euclidean p) (euclidean q) × timeParameter) : X :=
+    (L : SingleAttachingMap p q (levelSet f a)) (w : commonBoundary (euclidean p) (euclidean q)
+      × timeParameter) : X :=
   u (affineTime a b w.2, (singleAttachingMap L (attachingEdge w.1)).val)
 
 variable {V : Type} [TopologicalSpace V] [CompactSpace V] [T2Space V]
@@ -80,10 +85,13 @@ theorem glue_critical_slices (l : a < b)
  obtain ⟨e, W, w, e0⟩ := t.exists_level_trivialization (ContinuousInjection.subtype A)
       (Subtype.range_val.trans lot0) l ia ib
 
- have Z0 (z) : ↑(e ((singleEdgeInExterior n.sourceAdmissible z.1), z.2)) = movingBoundary u a b f L z := e0 _ _
- obtain ⟨i, m, h⟩ := P.lift_through_embedding (l1.leftInjection.join (ContinuousInjection.subtype _)) fun z =>
+ have Z0 (z) : ↑(e ((singleEdgeInExterior n.sourceAdmissible z.1), z.2))
+   = movingBoundary u a b f L z := e0 _ _
+ obtain ⟨i, m, h⟩ := P.lift_through_embedding (l1.leftInjection.join
+   (ContinuousInjection.subtype _)) fun z =>
      (left _).mpr (mem_range_self _)
- obtain ⟨j, r, y⟩ := P.lift_through_embedding (r1.leftInjection.join (ContinuousInjection.subtype _)) fun z =>
+ obtain ⟨j, r, y⟩ := P.lift_through_embedding (r1.leftInjection.join
+   (ContinuousInjection.subtype _)) fun z =>
      (right _).mpr (mem_range_self _)
  let J := Prod.map (singleEdgeInExterior n.sourceAdmissible) (id : timeParameter → timeParameter)
  have JJ : ContinuousInjection J := l1.rightInterface.prod (ContinuousInjection.identity _)
@@ -122,7 +130,8 @@ theorem glue_critical_slices (l : a < b)
 
  have coat : BoundaryGluing attachingEdge beltEdge i j k :=
    ⟨glue_over_cylinder m b0
-       (fun x => P.injective (by rw [h, q]; exact (low (singleEdgeInExterior n.sourceAdmissible x)).symm))
+       (fun x => P.injective (by rw [h, q]; exact (low (singleEdgeInExterior n.sourceAdmissible
+         x)).symm))
        (fun x z v => affineTime_inj l (by rw [affineTime_left,← h2,←v, h0])),
     glue_over_cylinder r b0
        (fun x => P.injective (by
@@ -159,4 +168,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

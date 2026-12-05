@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Continuation.RegularLayers
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.AlexanderSpanier
 
-namespace OAI
+/-!
+# Continuation: Lifting Problem
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -29,11 +33,12 @@ structure Comparison : Prop where
 
 end Yamabe.Continuation.LayerFamily
 
--- Output: Yamabe.Continuation.LayerFamily.Comparison.count_eq_zero {S : LayerFamily I} (h : S.Comparison) :
+-- Output: Yamabe.Continuation.LayerFamily.Comparison.count_eq_zero {S : LayerFamily I} (h :
+-- S.Comparison) :
 --   (S.layer 0).count = 0
 
 end
 
 end
 
-end OAI
+end ExoticFourSphere

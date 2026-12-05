@@ -6,12 +6,12 @@ Authors: OpenAI
 module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Exponential
 
-namespace OAI
-
 /-!
 # Product Lie groups
 The Lie algebra and exponential chart are products definitionally.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -136,4 +136,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

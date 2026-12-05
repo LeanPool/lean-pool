@@ -10,7 +10,11 @@ public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleLinearEquivCharts
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Structure
 
-namespace OAI
+/-!
+# Gauge: Affine Action
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -25,11 +29,13 @@ def HasBumps (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] : Prop :=
 /-- Smooth linear action. -/
 structure SmoothRepresentation (G E : Type*) [Group G] [TopologicalSpace G] [Space G]
     [NormedAddCommGroup E] [NormedSpace ℝ E] where
+  /-- Lin of `SmoothRepresentation`, of type `G →G (E ≃L[ℝ] E)`. -/
   lin : G →G (E ≃L[ℝ] E)
 
 /-- Smooth affine action. -/
 structure AffineAction (G E : Type*) [Group G] [TopologicalSpace G] [Space G]
     [NormedAddCommGroup E] [NormedSpace ℝ E] extends SmoothRepresentation G E where
+  /-- Shift of `AffineAction`, of type `G → E`. -/
   shift : G → E
   smooth_shift : Smooth ⊤ shift
   shift_mul (g h : G) : shift (g*h) = lin g (shift h) + shift g
@@ -48,10 +54,13 @@ namespace AffineAction
 
 variable (a : AffineAction G E)
 
+/-- Act defined by `a.lin g x + a.shift g`. -/
 def act (g : G) (x : E) : E := a.lin g x + a.shift g
 
+/-- The condition `∀ g, MapsTo (a.act g) s s`. -/
 def Stable (s : Set E) : Prop := ∀ g, MapsTo (a.act g) s s
 
+/-- The condition `∀ ⦃g⦄, a.act g x = x → g = 1`. -/
 def Free (x : E) : Prop := ∀ ⦃g⦄, a.act g x = x → g = 1
 
 @[simp]
@@ -140,7 +149,9 @@ structure Regular : Prop where
 
 /-- A slice in a neighborhood of a free orbit. -/
 structure Slice (x : E) (B : E →L[ℝ] Lie G) where
+  /-- U of `Slice`, of type `Set E`. -/
   U : Set E
+  /-- Gauge of `Slice`, of type `E → G`. -/
   gauge : E → G
   isOpen : IsOpen U
   stable : a.Stable U
@@ -151,6 +162,7 @@ structure Slice (x : E) (B : E →L[ℝ] Lie G) where
   aligned {y : E} (hy : y ∈ U) : B (a.act (gauge y)⁻¹ y - x) = 0
   left : B ∘L a.velocity x = .id ℝ _
 
+/-- Projection defined by `a.act (s.gauge y)⁻¹ y`. -/
 def Slice.proj {a : AffineAction G E} {x : E} {B : E →L[ℝ] Lie G}
     (s : a.Slice x B) (y : E) : E := a.act (s.gauge y)⁻¹ y
 
@@ -161,4 +173,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

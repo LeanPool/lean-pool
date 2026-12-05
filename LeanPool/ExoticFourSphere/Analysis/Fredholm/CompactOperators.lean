@@ -16,7 +16,7 @@ Peetre's lemma, parametrices modulo compacts and stability under compact perturb
 noncomputable section
 public section
 
-namespace OAI.Analysis.Fredholm
+namespace ExoticFourSphere.Analysis.Fredholm
 
 open _root_.ContinuousLinearMap
 
@@ -48,7 +48,8 @@ theorem Peetre.finiteDimensional_ker (h : Peetre L) : FiniteDimensional ℝ L.ke
     change ‖x n‖ ≤ 1
     simpa [Metric.mem_closedBall] using hx n
   have ht : Tendsto (fun n => L (s n)) atTop (𝓝 0) :=
-    tendsto_const_nhds.congr' (Eventually.of_forall fun n => (show L (s n) = 0 from (x n).property).symm)
+    tendsto_const_nhds.congr' (Eventually.of_forall fun n => (show L (s n)
+      = 0 from (x n).property).symm)
   obtain ⟨a, φ, hφ, ha⟩ := h s hs 0 ht
   have hker : a ∈ L.ker :=
     L.isClosed_ker.mem_of_tendsto ha (Eventually.of_forall fun n => (x (φ n)).property)
@@ -73,7 +74,8 @@ theorem Peetre.isClosed_range (h : Peetre L) : IsClosed (L.range : Set F) := by
     rw [norm_smul, Real.norm_of_nonneg (ht n).le, ← mul_one_add]
     exact inv_mul_cancel₀ (by positivity)
   obtain ⟨r, _, φ, hφ, hr⟩ := (isCompact_Icc (a := (0 : ℝ)) (b := 1)).tendsto_subseq
-    (x := t) (fun n => ⟨(ht n).le, by rw [← normed n]; exact le_add_of_nonneg_right (norm_nonneg _)⟩)
+    (x := t) (fun n => ⟨(ht n).le, by rw [← normed n]; exact le_add_of_nonneg_right (norm_nonneg
+      _)⟩)
   have hz : Tendsto (fun n => L (z (φ n))) atTop (𝓝 (r • b)) :=
     (hr.smul (hb.comp hφ.tendsto_atTop)).congr'
       (Eventually.of_forall fun n => by simp [z, hx])
@@ -161,7 +163,8 @@ theorem isFredholm_of_parametrix (R : F →L[ℝ] E)
 theorem finiteDimensional_cok_of_parametrix (R : F →L[ℝ] E)
     (h : IsCompactOperator (L.comp R - .id ℝ F : F →L[ℝ] F)) :
     FiniteDimensional ℝ (F ⧸ L.range) :=
-  finiteDimensional_cok_left_of_comp (isFredholm_of_parametrix (L := L.comp R) (.id ..) h h).cok_finiteDimensional
+  finiteDimensional_cok_left_of_comp (isFredholm_of_parametrix (L :=
+    L.comp R) (.id ..) h h).cok_finiteDimensional
 
 theorem compact_of_finiteDimensional_range (h : FiniteDimensional ℝ L.range) :
     IsCompactOperator L := by
@@ -202,26 +205,27 @@ theorem IsFredholm.index_eq_of_compact_sub (h : L.IsFredholm) {K : E →L[ℝ] F
     (hk : IsCompactOperator (K - L : E →L[ℝ] F)) : K.index = L.index := by
   simpa only [add_sub_cancel] using h.index_add_compact hk
 
-end OAI.Analysis.Fredholm
+end ExoticFourSphere.Analysis.Fredholm
 
 namespace ContinuousLinearMap
 
-export OAI.Analysis.Fredholm
+export ExoticFourSphere.Analysis.Fredholm
   (Peetre peetre_of_estimate peetre_of_parametrix finiteDimensional_cok_of_parametrix_closed
-    isFredholm_of_parametrices isFredholm_of_parametrix finiteDimensional_cok_of_parametrix compact_of_finiteDimensional_range)
+    isFredholm_of_parametrices isFredholm_of_parametrix finiteDimensional_cok_of_parametrix
+      compact_of_finiteDimensional_range)
 
 end ContinuousLinearMap
 
 namespace ContinuousLinearMap.Peetre
 
-export OAI.Analysis.Fredholm.Peetre
+export ExoticFourSphere.Analysis.Fredholm.Peetre
   (finiteDimensional_ker isClosed_range)
 
 end ContinuousLinearMap.Peetre
 
 namespace ContinuousLinearMap.IsFredholm
 
-export OAI.Analysis.Fredholm.IsFredholm
+export ExoticFourSphere.Analysis.Fredholm.IsFredholm
   (compact_parametrix peetre add_compact index_add_compact of_compact_sub index_eq_of_compact_sub)
 
 end ContinuousLinearMap.IsFredholm

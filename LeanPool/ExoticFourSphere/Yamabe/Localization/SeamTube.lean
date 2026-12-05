@@ -8,11 +8,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Localization.HybridGeometry
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Gluing
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.CoreBaseTube
 
-namespace OAI
-
 /-! Compatibility of the left seam tube. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 open Yamabe.Manifolds
 open scoped Yamabe.NormedInstances
@@ -27,11 +25,14 @@ include EB
 
 omit [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB] [Model B EB]
     [MeasurableSpace B] [T2Space B] [SecondCountableTopology B] [LocallyCompactSpace B]
-    [BorelSpace B] [Unparameterized B] [RegularModel B ⊤] [FiniteDimensional ℝ EA] [MeasurableSpace A] [T2Space A]
+    [BorelSpace B] [Unparameterized B] [RegularModel B ⊤] [FiniteDimensional ℝ EA]
+      [MeasurableSpace A] [T2Space A]
     [SecondCountableTopology A] [LocallyCompactSpace A] [BorelSpace A] [Unparameterized A] EB
     [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ EY] [MeasurableSpace Y]
-    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ EY]
+      [MeasurableSpace Y]
+    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y]
+      [Unparameterized Y] in
 public theorem matchesTube_left
     {g : Glue A B X Y}
     {bA : HybridGeometry A} {bX : HybridGeometry X} {bY : HybridGeometry (ℝ × Y)}
@@ -39,9 +40,10 @@ public theorem matchesTube_left
     (ht : ∀ x ∈ g.tube.domain, bY.MatchesAt bX g.tube.embedding x)
     (hl : bA.Matches bX g.left) :
     ∀ x ∈ g.leftTube.domain,
-      bY.MatchesUnderLinearMap bA x (g.leftTube x) (diffWithin g.leftTube.embedding g.leftTube.domain x) :=
+      bY.MatchesUnderLinearMap bA x (g.leftTube x) (diffWithin g.leftTube.embedding
+        g.leftTube.domain x) :=
   Yamabe.Surgery.Drilling.CoreGeometry.matchesTube_left good ht hl
 
 end Yamabe.Localization.HybridGeometry
 
-end OAI
+end ExoticFourSphere

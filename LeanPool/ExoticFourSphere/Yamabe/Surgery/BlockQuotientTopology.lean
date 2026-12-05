@@ -11,8 +11,6 @@ public import Mathlib.Topology.Metrizable.Basic
 import Mathlib.Topology.Metrizable.Uniformity
 import Mathlib.Topology.MetricSpace.Thickening
 
-namespace OAI
-
 /-!
 # Gluing with closed domain
 
@@ -28,6 +26,8 @@ whole ambient space and étale at points of K, intertwining identification germs
 extension exists; we derive its properties, then construct it.
 -/
 
+namespace ExoticFourSphere
+
 @[expose] public section
 noncomputable section
 
@@ -36,13 +36,17 @@ open Set Filter Topology TopologicalSpace Yamabe.Manifolds
 namespace Yamabe.Surgery
 
 structure StarGlue (Z : Type) [TopologicalSpace Z] where
+  /-- K of `StarGlue`, of type `Set Z`. -/
   K : Set Z
   closedK : IsClosed K
+  /-- Label of `StarGlue`, of type `Type`. -/
   Label : Type
   [finite_label : Finite Label]
+  /-- Differential of `StarGlue`, of type `Label → Set Z`. -/
   d : Label → Set Z
   sub : ∀ l, d l ⊆ K
   closed : ∀ l, IsClosed (d l)
+  /-- F of `StarGlue`, of type `Label → Z → Z`. -/
   f : Label → Z → Z
   reverse : ∀ {l x}, x ∈ d l → ∃ k, f l x ∈ d k ∧ f k (f l x) = x
 
@@ -52,8 +56,10 @@ attribute [instance] finite_label
 
 variable {Z : Type} [TopologicalSpace Z] (G : StarGlue Z)
 
+/-- The condition `∃ l, x ∈ G.d l ∧ G.f l x = y`. -/
 def Edge (x y : Z) : Prop := ∃ l, x ∈ G.d l ∧ G.f l x = y
 
+/-- Abbreviation for `Relation.ReflTransGen G.Edge`. -/
 abbrev Rel := Relation.ReflTransGen G.Edge
 
 theorem rel_symm {x y} (h : G.Rel x y) : G.Rel y x := by
@@ -67,8 +73,10 @@ def setoid : Setoid G.K where
   r x y := G.Rel x y
   iseqv := ⟨fun _ => .refl, fun h => G.rel_symm h, fun h h' => h.trans h'⟩
 
+/-- Abbreviation for `Quotient G.setoid`. -/
 abbrev M := Quotient G.setoid
 
+/-- Projection defined by `Quotient.mk _`. -/
 def proj : G.K → G.M := Quotient.mk _
 
 theorem proj_eq_iff {x y} : G.proj x = G.proj y ↔ G.Rel x y :=
@@ -76,11 +84,15 @@ theorem proj_eq_iff {x y} : G.proj x = G.proj y ↔ G.Rel x y :=
 
 /-- Local certificate for the quotient. -/
 structure Star where
+  /-- U of `Star`, of type `Type`. -/
   U : Type
   [top : TopologicalSpace U]
+  /-- T of `Star`, of type `U`. -/
   t : U
+  /-- I of `Star`, of type `Type`. -/
   I : Type
   [finite : Finite I]
+  /-- H of `Star`, of type `I → U → Z`. -/
   h : I → U → Z
   lh : ∀ i, LocalHomeomorphismAt (h i) t
   mem : ∀ i, h i t ∈ G.K
@@ -220,7 +232,8 @@ theorem chart (s : G.Star) (i) : LocalHomeomorphismAt (q ∘ s.h i) s.t := by
     filter_upwards [tendsto_fst.eventually (e.open_source.eventually_mem he),
       tendsto_snd.eventually (e.open_source.eventually_mem he)] with uv hu hv
     exact e.injOn hu hv))
-  have he : ∀ᶠ u in 𝓝 s.t, ∀ a, LocalHomeomorphismAt (s.h a) u := eventually_all.2 fun a => (s.lh a).eventually
+  have he : ∀ᶠ u in 𝓝 s.t, ∀ a, LocalHomeomorphismAt (s.h a) u := eventually_all.2 fun a =>
+    (s.lh a).eventually
   obtain ⟨V, hV, hVo, ht⟩ := mem_nhds_iff.1 (inter_mem hW (he.and (g.fiber s)))
   apply LocalHomeomorphismAt.iff_isOpenEmbedding_restrict.mpr
   refine ⟨V, hVo.mem_nhds ht,
@@ -290,7 +303,8 @@ theorem second [SecondCountableTopology Z] : SecondCountableTopology G.M := by
   let V := {x | LocalHomeomorphismAt q x}
   have hv : IsOpen V := isOpen_iff_mem_nhds.mpr fun _ hx => LocalHomeomorphismAt.eventually hx
   have hf : IsLocalHomeomorph (V.domRestrict q) :=
-    fun x => LocalHomeomorphismAt.comp (f := Subtype.val) x.2 (hv.isOpenEmbedding_subtypeVal.isLocalHomeomorph x)
+    fun x => LocalHomeomorphismAt.comp (f := Subtype.val) x.2
+      (hv.isOpenEmbedding_subtypeVal.isLocalHomeomorph x)
   have hs : Function.Surjective (V.domRestrict q) := by
     intro m
     obtain ⟨x, hx, rfl⟩ := g.surjective m
@@ -454,7 +468,6 @@ theorem Star.move_small (s : G.Star) :
   by_cases hx : s.h i s.t ∈ G.d l
   · obtain ⟨j, hj⟩ := s.step i l hx
     exact Eventually.of_forall fun _ => hj.mono fun _ he _ => ⟨j, he.symm⟩
-
   · rw [← (G.closed l).closure_eq, Metric.closure_eq_iInter_cthickening] at hx
     simp only [mem_iInter, not_forall] at hx
     obtain ⟨δ, hδ, hx⟩ := hx
@@ -510,7 +523,8 @@ end
 /-- There exists an extension of the quotient map with the local behavior
 prescribed by every star. -/
 public theorem Full.exists_good {Z : Type} [TopologicalSpace Z] [MetrizableSpace Z]
-    {G : StarGlue Z} (full : G.Full) (hne : G.K.Nonempty) : ∃ q : Z → G.M, QuotientConditions q := by
+    {G : StarGlue Z} (full : G.Full) (hne : G.K.Nonempty) : ∃ q : Z → G.M, QuotientConditions q
+      := by
   classical
   let := metrizableSpaceMetric Z
   obtain ⟨x, hx⟩ := hne
@@ -521,4 +535,4 @@ public theorem Full.exists_good {Z : Type} [TopologicalSpace Z] [MetrizableSpace
 
 end Yamabe.Surgery.StarGlue
 
-end OAI
+end ExoticFourSphere

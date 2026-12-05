@@ -13,9 +13,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Differential
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryHolonomySeam
 
-namespace OAI
+/-!
+# Localization: Sampled Holonomy
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 namespace Yamabe.Localization.Holonomy.Transfer
 open Set Filter
@@ -35,7 +38,8 @@ private noncomputable def seam (w : Tube X Tor3) (B : FramedBundle X Tor3 SpinGa
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
 private lemma regular_seam (h : CollarCompatible w B q) : (seam w B).Regular B.bundle :=
-  ⟨uniqueDiffOnLeaves_univ, h.tube.smooth_centralSlice.smoothOn, h.bundle.frame_mid.smoothBundleMap.inv.smoothBundleMapOn⟩
+  ⟨uniqueDiffOnLeaves_univ, h.tube.smooth_centralSlice.smoothOn,
+    h.bundle.frame_mid.smoothBundleMap.inv.smoothBundleMapOn⟩
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] in
@@ -43,7 +47,8 @@ private lemma seam_solder (h : CollarCompatible w B q) (y : Tor3) (v : Fin 3 →
     (seam w B).θ q.solderForm y v = Hexagonal.frameL (0, v) := by
   have hw : (cutQ w B.rotationBundle q).AgreesOn cylinderEquation w.domain := h.equation_on_collar
   rw [FrameTest.θ_apply]
-  change SO4.gl (SpinGaugeGroup.rot (B.frame (0, y))⁻¹) (q.solderForm (w.centralSlice y) (Manifolds.diff w.centralSlice y v)) = _
+  change SO4.gl (SpinGaugeGroup.rot (B.frame (0, y))⁻¹) (q.solderForm (w.centralSlice y)
+    (Manifolds.diff w.centralSlice y v)) = _
   rw [map_inv, h.tube.diff_centralSlice]
   change (cutQ w B.rotationBundle q).solderForm (0, y) (0, v) = _
   rw [hw.theta (w.centralSlice_domain y)]
@@ -70,9 +75,9 @@ public theorem exterior_sampled (L : ℝ) {η : ℝ} (hη : 0 < η) :
 
 end Yamabe.Localization.Holonomy.Transfer
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 namespace Yamabe.Localization.Holonomy
 open Filter
@@ -84,4 +89,4 @@ public theorem ExteriorHolonomy.sampled (L : ℝ) {η : ℝ} (hη : 0 < η) :
 
 end Yamabe.Localization.Holonomy
 
-end OAI
+end ExoticFourSphere

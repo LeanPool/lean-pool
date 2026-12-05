@@ -12,17 +12,16 @@ import LeanPool.ExoticFourSphere.Yamabe.Elliptic.SobolevOperator
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevSections
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigRegularity
 
-namespace OAI
-
 /-!
 # Augmentation identities on Sobolev spaces
 -/
+
+namespace ExoticFourSphere
 
 public section
 
 noncomputable section
 
-set_option autoImplicit false
 open scoped Yamabe.NormedInstances
 
 namespace Yamabe.Gauge
@@ -46,24 +45,30 @@ variable {θ : Solder X E4} {A : Connection X AdjointGaugeGroup}
   (hθ : B.rotationBundle.SmoothSolder ⊤ θ) (hA : B.adjointGaugeBundle.SmoothConnection ⊤ A)
 
 private theorem sobolev_targetIdentification :
-    ((B.equationTarget.sum B.gaugeAlgebraBundle).hom (B.push fullSymbol.τ)).SobolevSection m (fun _ => targetIdentification.toContinuousLinearMap) :=
-  (targetIdentification_vSm (B := B)).sob ((hB.equationTarget.sum hB.gaugeAlgebraBundle).hom (hB.push _))
+    ((B.equationTarget.sum B.gaugeAlgebraBundle).hom (B.push fullSymbol.τ)).SobolevSection m
+      (fun _ => targetIdentification.toContinuousLinearMap) :=
+  (targetIdentification_vSm (B := B)).sob ((hB.equationTarget.sum hB.gaugeAlgebraBundle).hom
+    (hB.push _))
 
 private theorem out_sumH_eq :
-    B.equationTarget.sumSobolev B.gaugeAlgebraBundle m = (Bundle.sobolevSumEquiv hB.equationTarget hB.gaugeAlgebraBundle m).toContinuousLinearMap :=
+    B.equationTarget.sumSobolev B.gaugeAlgebraBundle m = (Bundle.sobolevSumEquiv
+      hB.equationTarget hB.gaugeAlgebraBundle m).toContinuousLinearMap :=
   Bundle.sumSobolev_eq _
 
 theorem bijective_sobolevTargetIdentification :
     Bijective (sobolevTargetIdentification B m) := by
   rw [sobolevTargetIdentification, out_sumH_eq hB]
-  exact (Bundle.bijective_mapSobolev (hB.equationTarget.sum hB.gaugeAlgebraBundle) (hB.push _) (sobolev_targetIdentification hB)
-    (fun _ => targetIdentification.bijective)).comp (Bundle.sobolevSumEquiv hB.equationTarget hB.gaugeAlgebraBundle m).bijective
+  exact (Bundle.bijective_mapSobolev (hB.equationTarget.sum hB.gaugeAlgebraBundle) (hB.push _)
+    (sobolev_targetIdentification hB)
+    (fun _ => targetIdentification.bijective)).comp (Bundle.sobolevSumEquiv hB.equationTarget
+      hB.gaugeAlgebraBundle m).bijective
 
 theorem sobolevTargetIdentification_apply
     (v : OutputSpace B m × B.gaugeAlgebraBundle.SobolevSections m) (x : X) :
     sobolevTargetIdentification B m v x = targetIdentification (v.1 x, v.2 x) := by
   rw [sobolevTargetIdentification, ContinuousLinearMap.comp_apply,
-    Bundle.mapSobolev_apply (hB.equationTarget.sum hB.gaugeAlgebraBundle) (hB.push _) (sobolev_targetIdentification hB),
+    Bundle.mapSobolev_apply (hB.equationTarget.sum hB.gaugeAlgebraBundle) (hB.push _)
+      (sobolev_targetIdentification hB),
     out_sumH_eq hB]
   rfl
 
@@ -75,7 +80,8 @@ private theorem sobolev_domainIdentification :
 
 theorem bijective_sobolevDomainIdentification :
     Bijective (sobolevDomainIdentification B θ m) :=
-  Bundle.bijective_mapSobolev hB.configDifferences (hB.push _) (sobolev_domainIdentification hB hθ) (bijective_domainIdentification hθ)
+  Bundle.bijective_mapSobolev hB.configDifferences (hB.push _) (sobolev_domainIdentification hB
+    hθ) (bijective_domainIdentification hθ)
 
 theorem sobolevDomainIdentification_apply (u : ConfigurationSpace B m) (x : X) :
     sobolevDomainIdentification B θ m u x = domainIdentification θ x (u x) :=
@@ -105,7 +111,8 @@ theorem full_aug :
   have hu := u.property.smoothSection hB.configDifferences order_one
   rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
     fullDirac, fullSymbol.H_apply m hB hθ (joinedConnection_cSm hB hθ hA),
-    funext (sobolevDomainIdentification_apply hB hθ u), full_augmentedOperator (A := A) hB hθ (hu x),
+    funext (sobolevDomainIdentification_apply hB hθ u), full_augmentedOperator (A :=
+      A) hB hθ (hu x),
     sobolevTargetIdentification_apply hB, sobolevAugmentedOperator, ContinuousLinearMap.prod_apply,
     Principal_apply hB hθ hA, Row_apply hB hθ hA]
   rfl
@@ -138,11 +145,13 @@ include hθ hA
 
 theorem smooth_Principal :
     Smooth ⊤ (fun t => Principal B (θ t) (A t) m) :=
-  smoothOn_univ.mp ((isOpFamily_principal hB hθ hA).sobolevOperator_smooth hB.configDifferences hB.equationTarget)
+  smoothOn_univ.mp ((isOpFamily_principal hB hθ hA).sobolevOperator_smooth hB.configDifferences
+    hB.equationTarget)
 
 theorem smooth_Row :
     Smooth ⊤ (fun t => Row B (θ t) (A t) m) :=
-  smoothOn_univ.mp ((isOpFamily_row hB hθ hA).sobolevOperator_smooth hB.configDifferences hB.gaugeAlgebraBundle)
+  smoothOn_univ.mp ((isOpFamily_row hB hθ hA).sobolevOperator_smooth hB.configDifferences
+    hB.gaugeAlgebraBundle)
 
 theorem smooth_sobolevAugmentedOperator :
     Smooth ⊤ (fun t => sobolevAugmentedOperator B (θ t) (A t) m) :=
@@ -154,4 +163,4 @@ end Yamabe.Gauge
 
 end
 end
-end OAI
+end ExoticFourSphere

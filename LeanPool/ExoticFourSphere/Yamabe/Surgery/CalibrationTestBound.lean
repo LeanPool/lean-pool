@@ -8,9 +8,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CalibrationData
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframeWedgePoint
 
-namespace OAI
+/-!
+# Surgery: Calibration Test Bound
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public noncomputable section
 namespace Yamabe.Surgery
 open Manifolds
@@ -135,4 +138,4 @@ end Yamabe.Surgery
 
 end
 
-end OAI
+end ExoticFourSphere

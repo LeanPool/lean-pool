@@ -10,11 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinSD
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorScalar
 public import Mathlib.Analysis.Calculus.FDeriv.Defs
 
-/-! The calibration data specify self-dual curvature, a correction to the complex symplectic potential and an auxiliary one-form. The bounds depend on a weight and an error tolerance. -/
+/-! The calibration data specify self-dual curvature, a correction to the complex symplectic
+potential and an auxiliary one-form. The bounds depend on a weight and an error tolerance. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
-set_option autoImplicit false
 
 @[expose] public noncomputable section
 namespace Yamabe.Monopole.Calibration
@@ -56,4 +56,4 @@ end Yamabe.Monopole.Calibration
 
 end
 
-end OAI
+end ExoticFourSphere

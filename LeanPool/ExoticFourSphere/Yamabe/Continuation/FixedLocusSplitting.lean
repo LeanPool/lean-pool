@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Continuation.LiftingProblem
 public import LeanPool.ExoticFourSphere.Yamabe.Continuation.FixedStratum
 import LeanPool.ExoticFourSphere.Yamabe.Continuation.LayerComparison
 
-namespace OAI
-
 /-!
 # Splitting the fixed loci
 
@@ -19,6 +17,8 @@ Here we apply `LayerFamily.Comparison`, splitting each cost into two strata
 (called the free and fixed strata). We work abstractly, assuming
 a `FixedStratum` layer for the fixed stratum.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -50,9 +50,12 @@ theorem properFamily {S : LayerFamily I} [MetrizableSpace S.W] {s : ParameterSta
     rfl
   have := emb.metrizableSpace
   have hp : Continuous (SolutionSpace.p : S.SolutionSpace s → s.parameters) := emb.continuous.fst
-  have extract (u : Ultrafilter (S.SolutionSpace s)) (p : s.parameters) (ht : Tendsto (SolutionSpace.p : S.SolutionSpace s → s.parameters) u (𝓝 p)) :
-      ∃ z : S.SolutionSpace s, z.p = p ∧ Tendsto id u (𝓝 z) ∧ ∀ᶠ y : S.SolutionSpace s in u, y.k ≤ z.k := by
-    obtain ⟨k,x,hx,ht',hk⟩ := h.extract u SolutionSpace.k SolutionSpace.p p SolutionSpace.x SolutionSpace.isSol ht
+  have extract (u : Ultrafilter (S.SolutionSpace s)) (p : s.parameters) (ht
+    : Tendsto (SolutionSpace.p : S.SolutionSpace s → s.parameters) u (𝓝 p)) :
+      ∃ z : S.SolutionSpace s, z.p = p ∧ Tendsto id u (𝓝 z) ∧ ∀ᶠ y : S.SolutionSpace s in u, y.k
+        ≤ z.k := by
+    obtain ⟨k,x,hx,ht',hk⟩ := h.extract u SolutionSpace.k SolutionSpace.p p SolutionSpace.x
+      SolutionSpace.isSol ht
     exact ⟨⟨p,k,x,hx⟩, rfl, emb.tendsto_nhds_iff.mpr (ht.prodMk_nhds ht'), hk⟩
   exact {
     metrizable := inferInstance
@@ -107,7 +110,8 @@ private theorem toHost_accepts (s : ParameterStage I) {p : s.parameters} {b : Bo
     exact ⟨x,hx,hx'⟩
   · exact (d.solution s p v).mp hv
 
-private theorem toHost_mem (hl : l.RegularEquation) (b : Bool) (v : (selectLayer d b).Configuration) :
+private theorem toHost_mem (hl : l.RegularEquation) (b : Bool) (v
+  : (selectLayer d b).Configuration) :
     toSampleDomain d b v ∈ l.a.orbitProjection '' l.U ↔ b = false := by
   cases b
   · exact iff_of_true v.property rfl
@@ -271,4 +275,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

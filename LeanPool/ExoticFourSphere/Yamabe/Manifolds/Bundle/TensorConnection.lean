@@ -13,7 +13,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.RepresentationD
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Product
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.CovariantDerivative
 
-namespace OAI
+/-!
+# Bundle: Tensor Connection
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -84,11 +88,13 @@ theorem push_prodGL (A : Connection X G) :
 variable (A : VectorConnection X V) (B : VectorConnection X W)
 
 theorem push_prod_arrowGL :
-    push ((SmoothGroupHom.fst (V ≃L[ℝ] V) (W ≃L[ℝ] W)).arrowGL (SmoothGroupHom.snd _ _)) (prod A B) = A.hom B := by
+    push ((SmoothGroupHom.fst (V ≃L[ℝ] V) (W ≃L[ℝ] W)).arrowGL (SmoothGroupHom.snd _ _)) (prod A
+      B) = A.hom B := by
   rw [push_arrowGL, push_fst, push_snd]
 
 theorem push_prod_prodGL :
-    push ((SmoothGroupHom.fst (V ≃L[ℝ] V) (W ≃L[ℝ] W)).prodGL (SmoothGroupHom.snd _ _)) (prod A B) = A.sum B := by
+    push ((SmoothGroupHom.fst (V ≃L[ℝ] V) (W ≃L[ℝ] W)).prodGL (SmoothGroupHom.snd _ _)) (prod A
+      B) = A.sum B := by
   rw [push_prodGL, push_fst, push_snd]
 
 end Connection
@@ -107,10 +113,12 @@ theorem gaugeWithin_prod {P' : Bundle X G} {Q' : Bundle X H}
     (P.prod Q).gaugeWithin (P'.prod Q') (fun y => (g y, h y)) (Connection.prod A B) s x =
       Connection.prod (P.gaugeWithin P' g A s) (Q.gaugeWithin Q' h B s) x := by
   ext z
-  · have h := (gaugeWithin_push (SmoothGroupHom.fst G H) hx hs (hg.prod hh) (Connection.prod A B)).symm
+  · have h := (gaugeWithin_push (SmoothGroupHom.fst G H) hx hs (hg.prod hh) (Connection.prod A
+    B)).symm
     rw [Connection.push_fst, Connection.push_apply, SmoothGroupHom.dLie_fst] at h
     exact DFunLike.congr_fun h z
-  · have h := (gaugeWithin_push (SmoothGroupHom.snd G H) hx hs (hg.prod hh) (Connection.prod A B)).symm
+  · have h := (gaugeWithin_push (SmoothGroupHom.snd G H) hx hs (hg.prod hh) (Connection.prod A
+    B)).symm
     rw [Connection.push_snd, Connection.push_apply, SmoothGroupHom.dLie_snd] at h
     exact DFunLike.congr_fun h z
 
@@ -131,7 +139,8 @@ theorem SmoothConnectionWithin.prod (hA : P.SmoothConnectionWithin n A s x)
   let pot := Connection.prod (P.potentialWithin (P.frame x) A s) (Q.potentialWithin (Q.frame x) B s)
   have hp : ((tangentBundle X).hom 1).SmoothSectionWithin n pot s x :=
     SmoothWithin.clm_prod hA hB
-  have he : (P.prod Q).potentialWithin ((P.prod Q).frame x) (Connection.prod A B) s =ᶠ[𝓝[s] x] pot := by
+  have he : (P.prod Q).potentialWithin ((P.prod Q).frame x) (Connection.prod A B) s =ᶠ[𝓝[s] x]
+    pot := by
     filter_upwards [eventually_mem_nhdsWithin, hP.eventually_frame,
       hQ.eventually_frame] with y hy hp hq
     exact potentialWithin_prod hy hs hp hq
@@ -160,7 +169,8 @@ theorem covariantDerivativeWithin_apply (hx : x ∈ s) (hs : UniqueDiffOnLeaves 
     (ha : (P.hom Q).SmoothSectionWithin 1 a s x) (hv : P.SmoothSectionWithin 1 v s x)
     (A : VectorConnection X V) (B : VectorConnection X W) (z : E) :
     Q.covariantDerivativeWithin B (fun y => a y (v y)) s x z =
-      (P.hom Q).covariantDerivativeWithin (A.hom B) a s x z (v x) + a x (P.covariantDerivativeWithin A v s x z) := by
+      (P.hom Q).covariantDerivativeWithin (A.hom B) a s x z (v x)
+        + a x (P.covariantDerivativeWithin A v s x z) := by
   rw [covariantDerivativeWithin, covariantDerivativeWithin, covariantDerivativeWithin,
     show (fun y => (Q.frame x y).symm (a y (v y))) =
       (fun y => (((P.hom Q).frame x y).symm (a y)) ((P.frame x y).symm (v y))) by
@@ -174,7 +184,8 @@ theorem covariantDerivativeWithin_eq_of_apply (hx : x ∈ s) (hs : UniqueDiffOnL
     (hP : P.frame x x = 1) (hQ : Q.frame x x = 1)
     (ha : (P.hom Q).SmoothSectionWithin 1 a s x)
     {z : E} {L : V →L[ℝ] W}
-    (h : ∀ v, P.SmoothSectionWithin 1 v s x → Q.covariantDerivativeWithin B (fun y => a y (v y)) s x z =
+    (h : ∀ v, P.SmoothSectionWithin 1 v s x → Q.covariantDerivativeWithin B (fun y =>
+      a y (v y)) s x z =
       L (v x) + a x (P.covariantDerivativeWithin A v s x z)) :
     (P.hom Q).covariantDerivativeWithin (A.hom B) a s x z = L := by
   ext v
@@ -183,12 +194,14 @@ theorem covariantDerivativeWithin_eq_of_apply (hx : x ∈ s) (hs : UniqueDiffOnL
     unfold SmoothSectionWithin
     simp only [f, ContinuousLinearEquiv.symm_apply_apply]
     exact smoothWithin_const
-  have := add_right_cancel ((covariantDerivativeWithin_apply hx hs hP hQ ha hf A B z).symm.trans (h f hf))
+  have := add_right_cancel ((covariantDerivativeWithin_apply hx hs hP hQ ha hf A B z).symm.trans
+    (h f hf))
   simpa [f, hP] using this
 
 omit [RegularModel X 1] in
 theorem covariantDerivativeWithin_id :
-    (P.hom P).covariantDerivativeWithin (A.hom A) (fun _ => ContinuousLinearMap.id ℝ V) s x = 0 := by
+    (P.hom P).covariantDerivativeWithin (A.hom A) (fun _ => ContinuousLinearMap.id ℝ V) s x = 0
+      := by
   have : (fun y => ((P.hom P).frame x y).symm (ContinuousLinearMap.id ℝ V)) =
       fun _ => ContinuousLinearMap.id ℝ V := by
     ext; simp
@@ -214,7 +227,8 @@ theorem covariantDerivativeWithin_intertwiner (hx : x ∈ s) (hs : UniqueDiffOnL
     (L : V →L[ℝ] W) (hv : P.SmoothSectionWithin 1 v s x)
     (h : ∀ y a, L (P.frame x y a) = Q.frame x y (L a))
     (hAB : ∀ z a, L (A x z a) = B x z (L a)) (z : E) :
-    Q.covariantDerivativeWithin B (fun y => L (v y)) s x z = L (P.covariantDerivativeWithin A v s x z) := by
+    Q.covariantDerivativeWithin B (fun y => L (v y)) s x z = L (P.covariantDerivativeWithin A v
+      s x z) := by
   have hL : SmoothWithin 1 (fun _ => L) s x := smoothWithin_const
   have he : (fun y => (Q.frame x y).symm (L (v y))) =
       fun y => L ((P.frame x y).symm (v y)) := by
@@ -245,7 +259,8 @@ theorem covariantDerivativeWithin_precomp (hx : x ∈ s) (hs : UniqueDiffOnLeave
       (ContinuousLinearMap.compL ℝ V W U).flip
         ((P.hom Q).covariantDerivativeWithin (A.hom B) a s x z) := by
   apply covariantDerivativeWithin_eq_of_apply hx hs (by rw [frame_hom, hQ, hR]; rfl)
-    (by rw [frame_hom, hP, hR]; rfl) ((smoothSection_compL P Q R).smoothSectionWithin.clm_flip.clm_apply ha)
+    (by rw [frame_hom, hP, hR]; rfl) ((smoothSection_compL P Q
+      R).smoothSectionWithin.clm_flip.clm_apply ha)
   intro b hb
   rw [add_comm]
   exact covariantDerivativeWithin_comp hx hs hP hQ hR hb ha A B C z
@@ -272,7 +287,8 @@ theorem SmoothConnectionWithin.hom (hA : P.SmoothConnectionWithin n A s x)
     (hP : P.RegularWithin 1 s x) (hQ : Q.RegularWithin 1 s x) :
     (P.hom Q).SmoothConnectionWithin n (A.hom B) s x := by
   rw [← Connection.push_prod_arrowGL]
-  exact (hA.prod hB hx hs hP hQ).push ((SmoothGroupHom.fst _ _).arrowGL (SmoothGroupHom.snd _ _)) hx hs (hP.prod hQ)
+  exact (hA.prod hB hx hs hP hQ).push ((SmoothGroupHom.fst _ _).arrowGL (SmoothGroupHom.snd _
+    _)) hx hs (hP.prod hQ)
 
 @[aos, jet]
 theorem SmoothConnectionWithin.sum (hA : P.SmoothConnectionWithin n A s x)
@@ -281,7 +297,8 @@ theorem SmoothConnectionWithin.sum (hA : P.SmoothConnectionWithin n A s x)
     (hP : P.RegularWithin 1 s x) (hQ : Q.RegularWithin 1 s x) :
     (P.sum Q).SmoothConnectionWithin n (A.sum B) s x := by
   rw [← Connection.push_prod_prodGL]
-  exact (hA.prod hB hx hs hP hQ).push ((SmoothGroupHom.fst _ _).prodGL (SmoothGroupHom.snd _ _)) hx hs (hP.prod hQ)
+  exact (hA.prod hB hx hs hP hQ).push ((SmoothGroupHom.fst _ _).prodGL (SmoothGroupHom.snd _ _))
+    hx hs (hP.prod hQ)
 
 omit [TopologicalSpace X] [Space X] in
 theorem ad_gl (P : VectorBundle X V) : P.ad = P.hom P := by
@@ -362,7 +379,8 @@ theorem covariantDerivativeWithin_equiv₂ (s : Set X)
     (L : V →L[ℝ] W →L[ℝ] U)
     (h : ∀ g v w, L (ρ g v) (σ g w) = τ g (L v w)) :
     ((P.push ρ).hom ((P.push σ).hom (P.push τ))).covariantDerivativeWithin
-      (VectorConnection.hom (Connection.push ρ A) (VectorConnection.hom (Connection.push σ A) (Connection.push τ A)))
+      (VectorConnection.hom (Connection.push ρ A) (VectorConnection.hom (Connection.push σ A)
+        (Connection.push τ A)))
       (fun _ => L) s = 0 := by
   rw [← Connection.push_arrowGL]
   refine covariantDerivativeWithin_equiv P A ρ (σ.arrowGL τ) s L ?_
@@ -379,21 +397,25 @@ theorem covariantDerivativeWithin_equiv_apply (hx : x ∈ s) (hs : UniqueDiffOnL
       L ((P.push ρ).covariantDerivativeWithin (Connection.push ρ A) v s x z) := by
   have hl : ((P.push ρ).hom (P.push σ)).SmoothSectionWithin 1 (fun _ => L) s x :=
     smoothSectionWithin_intertwiner fun y => h _
-  rw [covariantDerivativeWithin_apply hx hs (by simp [hP]) (by simp [hP]) hl hv (Connection.push ρ A),
+  rw [covariantDerivativeWithin_apply hx hs (by simp [hP]) (by simp [hP]) hl hv (Connection.push
+    ρ A),
     covariantDerivativeWithin_equiv P A ρ σ s L h]
   exact zero_add _
 
 theorem covariantDerivativeWithin_equiv₂_apply (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hP : P.frame x x = 1)
     (L : V →L[ℝ] W →L[ℝ] U) (h : ∀ g v w, L (ρ g v) (σ g w) = τ g (L v w))
-    (hv : (P.push ρ).SmoothSectionWithin 1 v s x) (hw : (P.push σ).SmoothSectionWithin 1 w s x) (z : E) :
+    (hv : (P.push ρ).SmoothSectionWithin 1 v s x) (hw : (P.push σ).SmoothSectionWithin 1 w s x)
+      (z : E) :
     (P.push τ).covariantDerivativeWithin (Connection.push τ A) (fun y => L (v y) (w y)) s x z =
       L ((P.push ρ).covariantDerivativeWithin (Connection.push ρ A) v s x z) (w x) +
         L (v x) ((P.push σ).covariantDerivativeWithin (Connection.push σ A) w s x z) := by
   have hl : ((P.push ρ).hom ((P.push σ).hom (P.push τ))).SmoothSectionWithin 1 (fun _ => L) s x :=
     smoothSectionWithin_intertwiner₂ fun y => h _
-  rw [covariantDerivativeWithin_apply hx hs (by simp [hP]) (by simp [hP]) (hl.clm_apply hv) hw (Connection.push σ A),
-    covariantDerivativeWithin_apply hx hs (by simp [hP]) (by simp [frame_hom, hP]; rfl) hl hv (Connection.push ρ A),
+  rw [covariantDerivativeWithin_apply hx hs (by simp [hP]) (by simp [hP]) (hl.clm_apply hv) hw
+    (Connection.push σ A),
+    covariantDerivativeWithin_apply hx hs (by simp [hP])
+      (by simp [frame_hom, hP]; rfl) hl hv (Connection.push ρ A),
     covariantDerivativeWithin_equiv₂ P A ρ σ τ s L h]
   simp
 
@@ -402,4 +424,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

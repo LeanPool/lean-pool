@@ -8,14 +8,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.FourierBase
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
-namespace OAI
-
 /-!
 # Boundary spectral projections
 
 Intrinsic definitions via the pointwise eigenproblem. For properties and
-center-motion see `OAI.Yamabe.TorusCap.FullTrace.Identities`.
+center-motion see `ExoticFourSphere.Yamabe.TorusCap.FullTrace.Identities`.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap
 public noncomputable section
@@ -51,8 +51,10 @@ def projection (t : TorusAngles) : SpectralComponent → TangentialTrace →L[�
   | .low => parallelProjection t
   | .longitudinal => spectral t {0} - parallelProjection t
 
-lemma projection_pos_def (t : TorusAngles) : projection t .positive = spectral t (Set.Ioi 0) := by rfl
-lemma projection_neg_def (t : TorusAngles) : projection t .negative = spectral t (Set.Iio 0) := by rfl
+lemma projection_pos_def (t : TorusAngles) : projection t .positive = spectral t (Set.Ioi 0)
+  := by rfl
+lemma projection_neg_def (t : TorusAngles) : projection t .negative = spectral t (Set.Iio 0)
+  := by rfl
 lemma projection_lowMode_def (t : TorusAngles) : projection t .low = parallelProjection t := by rfl
 lemma projection_longitudinal_def (t : TorusAngles) : projection t .longitudinal = spectral t
     {0} - parallelProjection t := by rfl
@@ -69,8 +71,11 @@ namespace FullTrace
   closedSpanProjection
     {u : FullTrace | ∃ μ ∈ s, ∀ y, BoundaryFiber.boundaryHessian t u.eval y = μ • u.eval y}
 
+/-- Plus defined by `spectral t (Set.Ioi 0)`. -/
 def plus (t : TorusAngles) := spectral t (Set.Ioi 0)
+/-- Minus defined by `spectral t (Set.Iio 0)`. -/
 def minus (t : TorusAngles) := spectral t (Set.Iio 0)
+/-- Low mode defined by `spectral t {0}`. -/
 def lowMode (t : TorusAngles) := spectral t {0}
 
 lemma plus_def (t : TorusAngles) : plus t = spectral t (Set.Ioi 0) := by rfl
@@ -82,4 +87,4 @@ end FullTrace
 end
 end Yamabe.TorusCap
 
-end OAI
+end ExoticFourSphere

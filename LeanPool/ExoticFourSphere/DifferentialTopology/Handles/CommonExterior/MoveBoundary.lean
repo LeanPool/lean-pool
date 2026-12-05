@@ -12,16 +12,17 @@ Normalizing the attaching collar and transporting a disk filling back to the ori
 coordinates.
 -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles.CommonExterior
-open GeometricTopology.InvarianceOfDomain Point GeometricTopology.TorusSubdivision GeometricTopology.TorusSubdivision.InitialBand
-open GeometricTopology.TorusEmbedding (TorusParametrization compactify isOpenEmbedding_compactify squareCoordinates)
+open GeometricTopology.InvarianceOfDomain Point GeometricTopology.TorusSubdivision
+  GeometricTopology.TorusSubdivision.InitialBand
+open GeometricTopology.TorusEmbedding (TorusParametrization compactify
+  isOpenEmbedding_compactify squareCoordinates)
 open scoped GeometricTopology.TorusSubdivision GeometricTopology.InvarianceOfDomain.Point OnePoint
 open TowerModel
 
@@ -29,7 +30,8 @@ lemma exists_thickening {Q:complexTwoSpace→Prop}(h:∀ᶠx in 𝓝ˢ attaching
     ∃ d : ℝ, 0<d ∧∀ x ∈ closedAnnularBlock (1-d) (1+d) d, Q x := by
  obtain ⟨V, o, m, p⟩ := mem_nhdsSet_iff_exists.mp h
  obtain ⟨d, l, e⟩ := isCompact_attachingCircle.exists_cthickening_subset_open o m
- refine ⟨_, l, fun x v => p (e (mem_cthickening_of_dist_le _ _ _ _ (circleInPlane_attachingCircle (radialDirection x.1)) ?_))⟩
+ refine ⟨_, l, fun x v => p (e (mem_cthickening_of_dist_le _ _ _ _
+   (circleInPlane_attachingCircle (radialDirection x.1)) ?_))⟩
  rw[closedAnnularBlock_iff] at v
  rw[Prod.dist_eq, circleInPlane, max_le_iff]
  refine ⟨?_, by simpa using v.2.2⟩
@@ -46,8 +48,10 @@ lemma normalize_boundary
     (s : SameBoundaryGerm x.attachingBoundary.chart id)
     (a : x.Admissible) (t : x.HasLevels Tower.cappingPattern)
     (o : IsOpen U) (e : InwardBoundary x.attachingBoundary U) (h : x.interiorSupport ⊆ U) :
-    ∃ (r d : ℝ) (f : RadialChange r d) (Y : Tower), Y.Admissible ∧ Y.HasLevels Tower.cappingPattern ∧
-       AgreesOnCollar identityChart Y.attachingBoundary.chart ∧ AdmissibleNeighborhood Y (f.radialHomeomorph '' U) := by
+    ∃ (r d : ℝ) (f : RadialChange r d) (Y : Tower), Y.Admissible ∧
+      Y.HasLevels Tower.cappingPattern ∧
+       AgreesOnCollar identityChart Y.attachingBoundary.chart ∧ AdmissibleNeighborhood Y
+         (f.radialHomeomorph '' U) := by
  have i:∀ᶠz in 𝓝ˢ attachingCircle,(z∈U ↔ ‖z.1‖<1) ∧ (z∈x.support→ ‖z.1‖≤1 ∧ z.2=0):=by
     apply eventually_nhdsSet_iff_forall.mpr
     intro z m
@@ -84,10 +88,12 @@ lemma normalize_boundary
     rintro _ ⟨z, w, rfl⟩
     have p :‖(radialScaling r z).1‖= r := by
       rw[radialScaling_eq, norm_smul_of_nonneg c.pos.le, (attachingCircle_iff.mp w).1, mul_one]
-    have g : radialScaling r z ∈ closedAnnularBlock r (1+d) d := by rw [closedAnnularBlock_iff, p]; simp [radialScaling_eq, (attachingCircle_iff.mp w).2]; grind
+    have g : radialScaling r z ∈ closedAnnularBlock r (1+d) d := by rw [closedAnnularBlock_iff,
+      p]; simp [radialScaling_eq, (attachingCircle_iff.mp w).2]; grind
     exact (u _ (k g)).1.mpr (p.trans_lt q)
 
- refine ⟨_, _, f, _, b.admissible_image f.ambientEquiv, Tower.hasLevels_map (m _ t) _,?_, ⟨f.radialHomeomorph.isOpenMap _ o,?_,?_,?_⟩⟩
+ refine ⟨_, _, f, _, b.admissible_image f.ambientEquiv, Tower.hasLevels_map (m _ t) _,?_,
+   ⟨f.radialHomeomorph.isOpenMap _ o,?_,?_,?_⟩⟩
  · rw[y.map_attachingBoundary]
    exact f.agreesOnCollar.transfer (EventuallyEq.fun_comp c.finalBoundary f.radialHomeomorph)
  · intro z h
@@ -104,7 +110,8 @@ lemma exists_filling_of_normalization
     (s : SameBoundaryGerm x.attachingBoundary.chart id)
     (a : x.Admissible) (t : x.HasLevels Tower.cappingPattern)
     (o : IsOpen U) (e : InwardBoundary x.attachingBoundary U) (h : x.interiorSupport ⊆ U) :
-    ∃u:complexTwoSpace ≃ₜ complexTwoSpace,SameBoundaryGerm u id ∧ MapsTo (diskMap u) (ball 0 1) U:=by
+    ∃u:complexTwoSpace ≃ₜ complexTwoSpace,SameBoundaryGerm u id ∧
+      MapsTo (diskMap u) (ball 0 1) U:=by
  obtain ⟨_, _, f, y, b, c, m, w⟩ := normalize_boundary s a t o e h
  obtain ⟨u, _, l, r⟩ := transfer_from_compactification b c m w
  refine ⟨(f.radialHomeomorph.trans u).trans f.radialHomeomorph.symm,
@@ -120,7 +127,8 @@ lemma exists_filling_of_normalization
  change u _ ∈ f.radialHomeomorph.symm ⁻¹' _
  rw [←Homeomorph.image_eq_preimage_symm]
  have v := f.radial_bound_iff (z := (z, 0))
- rw[show f.radialHomeomorph (z, 0) = ((f.radialHomeomorph (z, 0)).1, 0) from Prod.ext rfl (f.snd_eq_zero rfl)]
+ rw[show f.radialHomeomorph (z, 0) = ((f.radialHomeomorph (z, 0)).1,
+   0) from Prod.ext rfl (f.snd_eq_zero rfl)]
  exact l (mem_ball_zero_iff.mpr (v.mpr (mem_ball_zero_iff.mp w)))
 
 end DifferentialTopology.Handles.CommonExterior
@@ -129,4 +137,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

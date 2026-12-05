@@ -8,8 +8,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryFieldSliceCalcul
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 import Mathlib.Tactic.NoncommRing
 
-namespace OAI
-
 /-!
 # Slice uniqueness calculation
 
@@ -21,6 +19,8 @@ two implies DQ=0. Indeed DQ=Qa−bQ implies ∆Q=(DQ)a−b(DQ).
 Generalize to DQ=Qa−bQ−w: div w=0 iff DQ=0. This also handles infinitesimal
 gauge transformations in the slice transversality argument.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -61,7 +61,8 @@ private theorem D_sub (hU : Smooth 1 U) (hV : Smooth 1 V) (i) (y) :
 
 private theorem D_mul (hU : Smooth 1 U) (hV : Smooth 1 V) (i) (y) :
     D c i (U * V) y = D c i U y * V y + U y * D c i V y := by
-  have h : sliceDerivative i (U * V) y = sliceDerivative i U y * V y + U y * sliceDerivative i V y :=
+  have h : sliceDerivative i (U * V) y = sliceDerivative i U y * V y + U y
+    * sliceDerivative i V y :=
     sliceDerivative_bilin hU hV (ContinuousLinearMap.mul ℝ R) i y
   simp only [D, h, Pi.mul_apply]
   noncomm_ring
@@ -128,4 +129,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

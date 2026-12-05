@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Index.RealCharacters
 public import LeanPool.ExoticFourSphere.Yamabe.Index.SymbolModel
 public import LeanPool.ExoticFourSphere.Yamabe.Index.SymbolData
 
-namespace OAI
-
 /-!
 # Detecting equivalence via target characters
 
@@ -19,7 +17,7 @@ The joint clutch and symbol rely only on one representation of U —
 that on the target. Thus equality of its character suffices.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -54,7 +52,8 @@ variable {χ χ' : U → ℝ}
 lemma RealizesCharacter.matching {α : Type} {w : α → U}
     {src : α → (E ≃L[ℝ] E)} {tgt : α → (F ≃L[ℝ] F)} {sig : E4 → E →L[ℝ] F}
     {src' : α → (G ≃L[ℝ] G)} {tgt' : α → (H ≃L[ℝ] H)} {sig' : E4 → G →L[ℝ] H}
-    (h : RealizesCharacter w src tgt sig χ) (h' : RealizesCharacter w src' tgt' sig' χ') (eqn : χ = χ') :
+    (h : RealizesCharacter w src tgt sig χ) (h' : RealizesCharacter w src' tgt' sig' χ') (eqn
+      : χ = χ') :
     ∃ (a : E ≃L[ℝ] G) (c : F ≃L[ℝ] H),
       (∀ v x, sig' v (a x) = c (sig v x)) ∧
       (∀ t x, src' t (a x) = a (src t x)) ∧
@@ -95,13 +94,12 @@ lemma ModelCharacter.dbl (h : ModelCharacter m χ) : ModelCharacter (m.prod m) (
 end Yamabe.Index.Character
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Reading characters via lift. -/
 
-set_option autoImplicit false
 
 @[expose] public noncomputable section
 
@@ -213,4 +211,4 @@ end Yamabe.Index.Character
 
 end
 
-end OAI
+end ExoticFourSphere

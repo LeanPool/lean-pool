@@ -12,8 +12,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.ConfigurationPullback
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionRegularity
 
-namespace OAI
-
 /-!
 # Extending monopole fields
 
@@ -21,6 +19,8 @@ Given limiting frames, extend configurations (`extend_config`) and
 relative gauges (`extend_iso`). Uses a rotation connection for forming
 the combined connection.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Uhlenbeck.Compactness.Extension
 open Manifolds Monopole Filter Topology Set
@@ -68,8 +68,10 @@ theorem undo_act (hb : B.RegularAt ⊤ x)
     (hk : B.SmoothBundleMapAt 1 ⊤ k x) (e : B.act 1 k z x = w x)
     (hj : j =ᶠ[𝓝 x] k⁻¹) :
     (1 : Bundle X SpinGaugeGroup).act C j w x = z x := by
-  have row' : C.adjointGaugeBundle.frame x = B.adjointGaugeBundle.frame x := congrArg (SpinGaugeGroup.adj ∘ ·) row
-  have rep : (1 : Bundle X SpinGaugeGroup).act C j w x = (1 : Bundle X SpinGaugeGroup).act B j w x := by
+  have row' : C.adjointGaugeBundle.frame x = B.adjointGaugeBundle.frame x :=
+    congrArg (SpinGaugeGroup.adj ∘ ·) row
+  have rep : (1 : Bundle X SpinGaugeGroup).act C j w x = (1 : Bundle X SpinGaugeGroup).act B j w
+    x := by
     refine Prod.ext ?_ (Eq.refl (SpinGaugeGroup.pos (j x) (w.v x)))
     change (1 : Bundle X SpinGaugeGroup).adjointGaugeBundle.gauge C.adjointGaugeBundle _ _ x =
            (1 : Bundle X SpinGaugeGroup).adjointGaugeBundle.gauge B.adjointGaugeBundle _ _ x
@@ -77,7 +79,8 @@ theorem undo_act (hb : B.RegularAt ⊤ x)
     rw [row']
   rw [rep]
   exact (Bundle.actWithin_congr (mem_univ x) (by rwa [nhdsWithin_univ]) e.symm).trans
-    (Bundle.actWithin_inv_actWithin (mem_univ x) uniqueDiffOnLeaves_univ (hb.of_le le_top) Bundle.regularWithin_one
+    (Bundle.actWithin_inv_actWithin (mem_univ x) uniqueDiffOnLeaves_univ (hb.of_le le_top)
+      Bundle.regularWithin_one
       (hk.of_le le_top) z)
 
 omit [FiniteDimensional ℝ E] [RegularModel X ⊤] in
@@ -118,7 +121,8 @@ theorem frame_rotation (hp : P.RegularAt ⊤ x) (ha : P.SmoothConnectionAt ⊤ �
       P.gauge (1 : Bundle X SpinGaugeGroup).rotationBundle (P.frame x)⁻¹ α = β := by
   rw [Bundle.rotationBundle_one]
   exact ⟨_, Bundle.SmoothConnectionWithin.gaugeWithin ha (mem_univ x) uniqueDiffOnLeaves_univ
-    (hp.of_le le_top) Bundle.regularWithin_one Bundle.smoothFrameAt_frame.smoothBundleMapAt.inv, rfl⟩
+    (hp.of_le le_top) Bundle.regularWithin_one Bundle.smoothFrameAt_frame.smoothBundleMapAt.inv,
+      rfl⟩
 
 end
 
@@ -145,7 +149,8 @@ theorem chart_old (hb : B.RegularAt ⊤ x)
   · filter_upwards [hb.eventually_frame.filter_mono nhdsWithin_le_nhds]
       with y hy using hy.smoothBundleMapAt.inv
   · exact .of_forall fun y => map_inv SpinGaugeGroup.rot _
-  · exact ⟨_, xa_act hb Bundle.regularAt_one Bundle.smoothFrameAt_frame.smoothBundleMapAt.inv hz, .rfl⟩
+  · exact ⟨_, xa_act hb Bundle.regularAt_one Bundle.smoothFrameAt_frame.smoothBundleMapAt.inv
+    hz, .rfl⟩
   · refine ⟨fun y => (ρ (B.frame x y)).symm (v y), hv, .of_forall fun y => ?_⟩
     rw [Pi.inv_apply, map_inv]
     rfl
@@ -188,7 +193,8 @@ theorem Chart.config_ext (hk : Chart B ρ z v u x (k x))
     (hx : x ∈ s) (hc : IsExtension SpinGaugeGroup.rot s u B C k) :
     ∃ w, C.SmoothConfigAt ⊤ w x ∧ w =ᶠ[𝓝[u] x] z := by
   obtain ⟨w, hw, ew⟩ := hk.config
-  refine ⟨_, xa_act Bundle.regularAt_one (hc.good hx) Bundle.smoothFrameAt_frame.smoothBundleMapAt hw, ?_⟩
+  refine ⟨_, xa_act Bundle.regularAt_one (hc.good hx)
+    Bundle.smoothFrameAt_frame.smoothBundleMapAt hw, ?_⟩
   filter_upwards [hk.gauge, germ_open hu (hc.frame hx), ew, eventually_mem_nhdsWithin]
     with y h e ew hy
   exact undo_act (hb y hy) (hc.preserved fun h => h.2 hy) h ew e
@@ -257,7 +263,8 @@ public theorem iso_to_frame
     (hb : ∀ y ∈ u, B.RegularAt ⊤ y)
     (hc : C.RegularAt ⊤ x) (hw : C.SmoothConfigAt ⊤ w x)
     (hr : B.rotationBundle = C.rotationBundle)
-    (hk : ∀ᶠ y in 𝓝[u] x, B.SmoothBundleMapAt C ⊤ k y ∧ SpinGaugeGroup.rot (k y) = 1 ∧ B.act C k z y = w y) :
+    (hk : ∀ᶠ y in 𝓝[u] x, B.SmoothBundleMapAt C ⊤ k y ∧ SpinGaugeGroup.rot (k y) = 1 ∧
+      B.act C k z y = w y) :
     LimitFrame B z u x := by
   refine ⟨(C.frame x)⁻¹ * k, _,
     xa_act hc Bundle.regularAt_one Bundle.smoothFrameAt_frame.smoothBundleMapAt.inv hw, ?_⟩
@@ -305,7 +312,8 @@ public theorem extend_iso
   have eu (x) (hx : x ∈ u) : g x = k x := eg x (fun h => h.2 hx)
   refine ⟨g, hg, ?_, ?_, eg⟩
   · intro x hx
-    have h : B.rotationBundle.SmoothBundleMapAt C.rotationBundle ⊤ (fun _ => 1) x := by rw [hr]; exact Bundle.smoothBundleMapAt_one
+    have h : B.rotationBundle.SmoothBundleMapAt C.rotationBundle ⊤ (fun _ => 1) x
+      := by rw [hr]; exact Bundle.smoothBundleMapAt_one
     apply eq_gauge_dense (hd hx) ((hg x hx).push SpinGaugeGroup.rot) h
     filter_upwards [eventually_mem_nhdsWithin] with y hy
     rw [eu y hy, kr y hy]
@@ -319,4 +327,4 @@ end ExtendIso
 
 end Yamabe.Uhlenbeck.Compactness.Extension
 
-end OAI
+end ExoticFourSphere

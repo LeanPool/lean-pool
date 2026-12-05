@@ -9,9 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.TransitionFuncti
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.SmoothHom
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 
-namespace OAI
+/-!
+# Bundle: Clutching
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 public section
 
@@ -54,4 +57,4 @@ theorem clutch_regular : (clutch s u).Regular k := by
 end Yamabe.Manifolds.Bundle
 
 end
-end OAI
+end ExoticFourSphere

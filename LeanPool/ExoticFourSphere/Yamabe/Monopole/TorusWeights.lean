@@ -7,14 +7,14 @@ module
 public import Mathlib.Analysis.Complex.Circle
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeAxis
 
-namespace OAI
-
 /-!
 # Matter and Lie indices, diagonal torus weights
 
 The lifted gauge group is SU(2)^3 × Circle. Its diagonal subgroup is four circles
 `DiagonalTorus`. Angles in turns. Lie algebra axes Z,X,Y in that order.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 namespace Yamabe.Monopole
@@ -29,7 +29,8 @@ abbrev TorusAngles := Fin 4 → ℝ
 abbrev DiagonalTorus := Fin 4 → Circle
 
 /-- Exponentiate turns. -/
-noncomputable def TorusAngles.diag (t : TorusAngles) : DiagonalTorus := fun i => Real.fourierChar (t i)
+noncomputable def TorusAngles.diag (t : TorusAngles) : DiagonalTorus := fun i =>
+  Real.fourierChar (t i)
 
 /-- Opposite weight index. -/
 def Weight.flip : Weight → Weight
@@ -78,4 +79,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

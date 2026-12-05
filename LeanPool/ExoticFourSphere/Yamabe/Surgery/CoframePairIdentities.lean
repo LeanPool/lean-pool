@@ -5,14 +5,15 @@ Authors: OpenAI
 -/
 module
 
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframePair
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframeLineIdentities
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockPointAreaProduct
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframeWedgeCalculus
 
-namespace OAI
-
 /-! # Pairing of Lines: pointwise algebra -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -92,7 +93,8 @@ private lemma pair_subset_swap : (a.pair b).phaseClass ⊆ (b.pair a).phaseClass
   simp
 
 lemma pair_comm : a.pair b = b.pair a :=
-  SignedCalibration.ext (add_comm a.metric b.metric) (mul_comm a.weight b.weight) (add_comm a.logDerivative b.logDerivative) (add_comm a.area b.area)
+  SignedCalibration.ext (add_comm a.metric b.metric) (mul_comm a.weight b.weight) (add_comm
+    a.logDerivative b.logDerivative) (add_comm a.area b.area)
     (Set.Subset.antisymm (pair_subset_swap _ _) (pair_subset_swap _ _))
 
 lemma pull_pair (L : F →L[ℝ] E) (a b : SurfaceCalibration E) :
@@ -148,7 +150,8 @@ variable (a : SurfaceCalibration E) (b : SurfaceCalibration F)
 @[simp] lemma g_prod : (a.prod b).metric = Gram.cross a.metric b.metric := rfl
 @[simp] lemma q_prod : (a.prod b).weight = a.weight * b.weight := rfl
 @[simp] lemma l_prod :
-    (a.prod b).logDerivative = a.logDerivative.pull (fst ℝ E F) + b.logDerivative.pull (snd ℝ E F) := rfl
+    (a.prod b).logDerivative = a.logDerivative.pull (fst ℝ E F) + b.logDerivative.pull (snd ℝ E
+      F) := rfl
 @[simp] lemma area_prod : (a.prod b).area = productArea a.area b.area := rfl
 
 lemma Representable.prod {a : SurfaceCalibration E} {b : SurfaceCalibration F}
@@ -170,7 +173,8 @@ lemma pull_prodMap (L : G →L[ℝ] E) (M : H →L[ℝ] F) (a : SurfaceCalibrati
     (b : SurfaceCalibration F) :
     SignedCalibration.pull (L.prodMap M) (a.prod b) = (a.pull L).prod (b.pull M) := by
   rw [show L.prodMap M = (L ∘L fst ℝ G H).prod (M ∘L snd ℝ G H) from rfl]
-  simpa only [SurfaceCalibration.prod,pull_comp] using pull_prod (L ∘L fst ℝ G H) (M ∘L snd ℝ G H) a b
+  simpa only [SurfaceCalibration.prod,pull_comp] using pull_prod (L ∘L fst ℝ G H) (M ∘L snd ℝ G
+    H) a b
 
 lemma pull_prod_swap :
     SignedCalibration.pull (ContinuousLinearEquiv.prodComm ℝ F E).toContinuousLinearMap
@@ -192,4 +196,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

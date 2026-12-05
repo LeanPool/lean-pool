@@ -8,11 +8,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Dirac.LeviCivitaDef
 public import LeanPool.ExoticFourSphere.Yamabe.Dirac.SymbolAlgebra
 import Mathlib.Tactic.FinCases
 
-namespace OAI
-
 /-!
 # Lower-order terms in an orthonormal frame
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -70,4 +70,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

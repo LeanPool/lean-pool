@@ -7,11 +7,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Model
 
-namespace OAI
-
 /-!
 # Differentiation in local coordinates
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -67,7 +67,8 @@ lemma uniqueDiffWithinLeaf_selfModel {z : E} {t : Set E} :
 lemma uniqueDiffOnLeaves_selfModel {t : Set E} : UniqueDiffOnLeaves t ↔ UniqueDiffOn ℝ t :=
   forall₂_congr fun _ _ => uniqueDiffWithinLeaf_selfModel
 
-alias ⟨UniqueDiffOnLeaves.uniqueDiffOn, uniqueDiffOnLeaves_of_uniqueDiffOn⟩ := uniqueDiffOnLeaves_selfModel
+alias ⟨UniqueDiffOnLeaves.uniqueDiffOn, uniqueDiffOnLeaves_of_uniqueDiffOn⟩ :=
+  uniqueDiffOnLeaves_selfModel
 
 instance (priority := 20) Boundaryless.self : Boundaryless E :=
   ⟨fun z => by rw [Inside, leafTarget_selfModel]; exact univ_mem⟩
@@ -212,7 +213,8 @@ lemma smoothOn_inverseCoord (x : X) : SmoothOn n (inverseCoord x) (leafTarget x)
   have hm : MapsTo f (leafTarget x) (chartImage x) := by
     rintro _ ⟨y,⟨hy,h⟩,rfl⟩
     exact ⟨y, hy, Prod.ext h rfl⟩
-  exact fun z hz => (RegularModel.smoothOn_chartInverse x (f z) (hm hz)).comp (smoothWithin_const.prodMk smoothWithin_id) hm
+  exact fun z hz => (RegularModel.smoothOn_chartInverse x (f z) (hm hz)).comp
+    (smoothWithin_const.prodMk smoothWithin_id) hm
 
 lemma smoothWithin_inverseCoord (x : X) : SmoothWithin n (inverseCoord x) (leafTarget x)
     (coord x x) := by
@@ -307,7 +309,8 @@ lemma UniqueDiffWithinLeaf.mono_of_mem (hs : UniqueDiffWithinLeaf s x) (h : t �
   UniqueDiffWithinAt.mono_nhds hs (nhdsWithin_le_of_mem (leafTargetOn_mem h))
 
 lemma uniqueDiffWithinLeaf_of_mem (hs : s ∈ 𝓝 x) : UniqueDiffWithinLeaf s x :=
-  (uniqueDiffOnLeaves_univ.uniqueDiffWithinLeaf (mem_univ _)).mono_of_mem (mem_nhdsWithin_of_mem_nhds hs)
+  (uniqueDiffOnLeaves_univ.uniqueDiffWithinLeaf (mem_univ _)).mono_of_mem
+    (mem_nhdsWithin_of_mem_nhds hs)
 
 lemma uniqueDiffOnLeaves_of_isOpen (hs : IsOpen s) : UniqueDiffOnLeaves s :=
   fun _ hx => uniqueDiffWithinLeaf_of_mem (hs.mem_nhds hx)
@@ -361,7 +364,8 @@ variable [RegularModel X 0]
 lemma diffWithin_id_uniqueDiffWithinLeaf (hs : UniqueDiffWithinLeaf s x) :
     diffWithin id s x = .id ℝ E :=
   diffWithin_eq hs <| (hasFDerivWithinAt_id ..).congr
-    (fun _ hz => coord_inverseCoord (leafTargetOn_subset _ _ hz)) (coord_inverseCoord (mem_leafTarget x))
+    (fun _ hz => coord_inverseCoord (leafTargetOn_subset _ _ hz)) (coord_inverseCoord
+      (mem_leafTarget x))
 
 lemma diffWithin_id (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) : diffWithin id s x = .id ℝ E :=
   diffWithin_id_uniqueDiffWithinLeaf (hs.uniqueDiffWithinLeaf hx)
@@ -428,7 +432,8 @@ lemma diffWithin_mono_uniqueDiffWithinLeaf (hs : UniqueDiffWithinLeaf s x) {t}
 lemma diffWithin_mono (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) {t} (hf : SmoothWithin 1 f t x)
     (hst : s ⊆ t) :
     diffWithin f s x = diffWithin f t x :=
-  diffWithin_mono_uniqueDiffWithinLeaf (hs.uniqueDiffWithinLeaf hx) hf (mem_of_superset self_mem_nhdsWithin hst)
+  diffWithin_mono_uniqueDiffWithinLeaf (hs.uniqueDiffWithinLeaf hx) hf (mem_of_superset
+    self_mem_nhdsWithin hst)
 
 lemma diffWithin_eq_diff (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hf : SmoothAt 1 f x) :
     diffWithin f s x = diff f x :=
@@ -496,7 +501,8 @@ lemma diffWithin_inverseCoord_self [RegularModel X 0] (x : X) :
   rw [diffWithin, inverseCoord_coord_self, leafTargetOn_selfModel]
   change fderivWithin ℝ (coord x ∘ inverseCoord x) _ (coord x x) = _
   exact ((hasFDerivWithinAt_id ..).congr (fun _ hz => coord_inverseCoord hz)
-    (coord_inverseCoord (mem_leafTarget x))).fderivWithin (uniqueDiffOn_leafTarget x _ (mem_leafTarget x))
+    (coord_inverseCoord (mem_leafTarget x))).fderivWithin (uniqueDiffOn_leafTarget x _
+      (mem_leafTarget x))
 
 end Yamabe.Manifolds
 
@@ -504,4 +510,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

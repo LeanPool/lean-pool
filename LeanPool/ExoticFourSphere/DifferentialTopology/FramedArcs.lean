@@ -11,14 +11,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Homotheties
 
 /-! Thickening an arc with prescribed germs at its endpoints. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -55,15 +54,18 @@ lemma interval_nhds {x:ℝ} {p:ℝ→Prop}(a:∀ᶠy in 𝓝 x, p y):
 lemma smoothAt_bridge (a : SmoothAt f 0) (b : SmoothAt g 1)
     (c :∀ x y : Y, Joined x y) :
     ∃ h:ℝ→Y,ContinuousOn h timeInterval ∧ h=ᶠ[𝓝 0]f ∧ h=ᶠ[𝓝 1]g:=by
- obtain ⟨l, m, t, u, p⟩ := interval_nhds (a.eventually.and (Iio_mem_nhds (show (0 : ℝ)<1/2 by norm_num)))
- obtain ⟨n, r, v, w, q⟩ := interval_nhds (b.eventually.and (Ioi_mem_nhds (show 1/2<(1 : ℝ) by norm_num)))
+ obtain ⟨l, m, t, u, p⟩ := interval_nhds (a.eventually.and (Iio_mem_nhds (show (0
+   : ℝ)<1/2 by norm_num)))
+ obtain ⟨n, r, v, w, q⟩ := interval_nhds (b.eventually.and (Ioi_mem_nhds (show 1/2<(1
+   : ℝ) by norm_num)))
  have y := t.le.trans u.le
  have z := v.le.trans w.le
  have h : m<n := lt_trans (p _ ⟨y, le_rfl⟩).2 (q _ ⟨le_rfl, z⟩).2
  obtain ⟨d⟩ := c (f m) (g n)
  have u': n-m ≠ 0 := sub_ne_zero.mpr h.ne.symm
  obtain ⟨k, cc, A, B, _⟩ := glue_over_intervals (f := f) (g := g) y h z
-   (fun i j => (p i j).1.continuousAt.continuousWithinAt) (fun i j => (q i j).1.continuousAt.continuousWithinAt)
+   (fun i j => (p i j).1.continuousAt.continuousWithinAt) (fun i j =>
+     (q i j).1.continuousAt.continuousWithinAt)
    (j := fun s => d.extend ((s-m)/(n-m)))
    (by fun_prop) (by simp) (by simp [u'])
  exact ⟨k, cc.mono (Icc_subset_Icc t.le w.le),
@@ -87,7 +89,8 @@ lemma arc_position (c : ContinuousOn f timeInterval)
  have t : EmbeddingOn f K := ⟨fun x i => by rcases i with rfl|rfl; exact a; exact b,
     by rintro _ (rfl|rfl) _ (rfl|rfl) <;>simp[e, e.symm]⟩
  obtain ⟨U, o, kU, T⟩ := t.extends_to_open k
- obtain ⟨L, h, hk, jl⟩ := k.exists_compact_nhdsSet_forall (p := fun x => x ∈ U ∧ MeetsOnlyAtEnds f R x)
+ obtain ⟨L, h, hk, jl⟩ := k.exists_compact_nhdsSet_forall (p := fun x => x ∈ U ∧
+   MeetsOnlyAtEnds f R x)
    (fun x hx => Eventually.and (o.eventually_mem (kU hx))
                          (by rcases hx with rfl|rfl; exact l; exact r))
  have y := embeddingOn_position (k := isCompact_Icc) h c (T.mono (fun _ i => (jl _ i).1))
@@ -114,7 +117,8 @@ lemma EmbeddingOn.exists_framed_arc (p : EmbeddingOn f timeInterval)
    (homotopicOn_star ((convex_Icc _ _).starConvex zero_mem_timeInterval))
  obtain ⟨N, tc, q, n, U, V⟩ := extend_frames_up_to_twist isCompact_Icc r
       isCompact_singleton isCompact_singleton
-      (singleton_subset_iff.mpr zero_mem_timeInterval) (singleton_subset_iff.mpr one_mem_timeInterval)
+      (singleton_subset_iff.mpr zero_mem_timeInterval) (singleton_subset_iff.mpr
+        one_mem_timeInterval)
       rfl rfl (by simp) (homotopicOn_star (starConvex_singleton _))
                         (homotopicOn_star (starConvex_singleton _))
       (by rintro _ rfl; exact a) (by rintro _ rfl; exact b) c
@@ -142,4 +146,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

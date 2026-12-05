@@ -20,15 +20,15 @@ import LeanPool.ExoticFourSphere.Yamabe.Sobolev.MixedComposition
 import LeanPool.ExoticFourSphere.Yamabe.Sobolev.MixedTrace
 import LeanPool.ExoticFourSphere.Yamabe.Sobolev.MixedDerivatives
 
-namespace OAI
-
 /-!
 # Mixed Sobolev regularity of connections
 -/
 
+namespace ExoticFourSphere
+
 public section
 namespace Yamabe.Manifolds.Bundle
-open OAI.Yamabe.Sobolev Set Filter Topology
+open ExoticFourSphere.Yamabe.Sobolev Set Filter Topology
 
 sobModels X E
 variable {G : Type} [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
@@ -41,14 +41,18 @@ variable {P : Bundle X G} {A A' : T → Connection X G}
 open scoped Yamabe.NormedInstances
 
 omit [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ (Lie G)] [HighOrder m] in
+    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ (Lie G)]
+      [HighOrder m] in
 private theorem mixedConnectionWithin_iff :
-    P.MixedConnectionWithin n m A s p x ↔ MixedRegularityWithin n m (fun t => P.connectionCoefficient x (A t) univ) s p x :=
+    P.MixedConnectionWithin n m A s p x ↔ MixedRegularityWithin n m (fun t =>
+      P.connectionCoefficient x (A t) univ) s p x :=
   Iff.rfl
 
 omit [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ (Lie G)] [HighOrder m] in
-private theorem MixedConnectionWithin.coefficient_regular (h : P.MixedConnectionWithin n m A s p x) :
+    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ (Lie G)]
+      [HighOrder m] in
+private theorem MixedConnectionWithin.coefficient_regular (h : P.MixedConnectionWithin n m A s p
+  x) :
     MixedRegularityWithin n m (fun t => P.connectionCoefficient x (A t) univ) s p x :=
   mixedConnectionWithin_iff.mp h
 
@@ -63,7 +67,8 @@ omit [FiniteDimensional ℝ (Lie G)] [HighOrder m] in
 theorem MixedConnection.connectionFamilyAt (h : P.MixedConnection n m A p x)
     (i : ℕ) (hin : (i : ℕ∞) ≤ n) (him : i + 3 ≤ m) :
     P.ConnectionFamilyAt i A p x :=
-  connectionFamilyWithin_iff_connectionCoefficient.mpr <| MixedRegularity.joint h.coefficient_regular hin him
+  connectionFamilyWithin_iff_connectionCoefficient.mpr <| MixedRegularity.joint
+    h.coefficient_regular hin him
 
 omit [FiniteDimensional ℝ (Lie G)] in
 theorem SmoothConnection.cSob {a : Connection X G} (h : P.SmoothConnection ⊤ a) :
@@ -71,13 +76,15 @@ theorem SmoothConnection.cSob {a : Connection X G} (h : P.SmoothConnection ⊤ a
   fun x => ConnectionFamilyAt.mixedConnection (SmoothConnectionWithin.connectionFamilyWithin (h x))
 
 omit [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ (Lie G)] [HighOrder m] in
+    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ (Lie G)]
+      [HighOrder m] in
 theorem MixedConnectionWithin.of_le {n' : ℕ∞} {m' : ℕ} [HighOrder m']
     (h : P.MixedConnectionWithin n m A s p x) (hn : n' ≤ n) (hm : m' ≤ m) :
     P.MixedConnectionWithin n' m' A s p x :=
   mixedConnectionWithin_iff.mpr <| (h.coefficient_regular.of_le hn).lower hm
 
-omit [FiniteDimensional ℝ (Lie G)] [HighOrder m] [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X]
+omit [FiniteDimensional ℝ (Lie G)] [HighOrder m] [FiniteDimensional ℝ E] [DimensionLEFour E]
+  [T2Space X]
     [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] in
 theorem MixedConnectionWithin.mono {s' : Set T} (h : P.MixedConnectionWithin n m A s p x)
     (hs : s' ⊆ s) :
@@ -85,21 +92,26 @@ theorem MixedConnectionWithin.mono {s' : Set T} (h : P.MixedConnectionWithin n m
   mixedConnectionWithin_iff.mpr <| h.coefficient_regular.mono hs
 
 omit [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ (Lie G)] [HighOrder m] in
+    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ (Lie G)]
+      [HighOrder m] in
 theorem MixedConnectionWithin.congr (h : P.MixedConnectionWithin n m A s p x)
     (he : ∀ᶠ z in 𝓝[insert p s ×ˢ univ] (p,x), A' z.1 z.2 = A z.1 z.2) :
     P.MixedConnectionWithin n m A' s p x :=
-  mixedConnectionWithin_iff.mpr <| h.coefficient_regular.congr <| he.mono fun _ hz => connectionCoefficient_congr hz
+  mixedConnectionWithin_iff.mpr <| h.coefficient_regular.congr <| he.mono fun _ hz =>
+    connectionCoefficient_congr hz
 
-omit [FiniteDimensional ℝ (Lie G)] [HighOrder m] [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X]
+omit [FiniteDimensional ℝ (Lie G)] [HighOrder m] [FiniteDimensional ℝ E] [DimensionLEFour E]
+  [T2Space X]
     [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] in
 theorem MixedConnectionWithin.reparam {f : T' → T} {q : T'} {t : Set T'}
     (h : P.MixedConnectionWithin n m A s (f q) x) (hf : SmoothWithin n f t q)
     (hm : MapsTo f t s) :
     P.MixedConnectionWithin n m (fun y => A (f y)) t q x :=
-  mixedConnectionWithin_iff.mpr <| h.coefficient_regular.reparamW hf (eventually_nhdsWithin_of_forall hm)
+  mixedConnectionWithin_iff.mpr <| h.coefficient_regular.reparamW hf
+    (eventually_nhdsWithin_of_forall hm)
 
-omit [FiniteDimensional ℝ (Lie G)] [HighOrder m] [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X]
+omit [FiniteDimensional ℝ (Lie G)] [HighOrder m] [FiniteDimensional ℝ E] [DimensionLEFour E]
+  [T2Space X]
     [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] in
 theorem MixedConnection.reparam {f : T' → T} {q : T'}
     (h : P.MixedConnection n m A (f q) x) (hf : SmoothAt n f q) :
@@ -109,15 +121,18 @@ theorem MixedConnection.reparam {f : T' → T} {q : T'}
 omit [FiniteDimensional ℝ (Lie G)] in
 theorem MixedConnectionWithin.smoothConnectionAt (h : P.MixedConnectionWithin n m A s p x) :
     P.SmoothConnectionAt 2 (A p) x :=
-  smoothConnectionWithin_iff_connectionCoefficient.mpr <| h.coefficient_regular.right (r := 2) (le_trans (by decide) (high_order m))
+  smoothConnectionWithin_iff_connectionCoefficient.mpr <| h.coefficient_regular.right (r :=
+    2) (le_trans (by decide) (high_order m))
 
-omit [DimensionLEFour E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] [RegularModel X
+omit [DimensionLEFour E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
+  [Unparameterized X] [RegularModel X
     ⊤] in
 theorem MixedConnectionWithin.slice (h : P.MixedConnectionWithin n m A s p x) :
     P.MixedConnection ⊤ m (fun _ : ℝ => A p) 0 x :=
   mixedConnectionWithin_iff.mpr h.coefficient_regular.slice
 
-omit [DimensionLEFour E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] [RegularModel X
+omit [DimensionLEFour E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
+  [Unparameterized X] [RegularModel X
     ⊤] in
 theorem SobolevConnection.mixedConnectionWithin {a : Connection X G}
     (h : P.SobolevConnection m a) :
@@ -137,7 +152,8 @@ omit [FiniteDimensional ℝ (Lie G)] in
 theorem MixedConnectionWithin.add (h : P.MixedConnectionWithin n m A s p x)
     (h' : ((tangentBundle X).hom P.ad).MixedSectionWithin n m A' s p x) :
     P.MixedConnectionWithin n m (fun t => A t + A' t) s p x :=
-  mixedConnectionWithin_iff.mpr <| (h.coefficient_regular.add h'.localFrame).congr (Eventually.of_forall fun _ => connectionCoefficient_add)
+  mixedConnectionWithin_iff.mpr <| (h.coefficient_regular.add h'.localFrame).congr
+    (Eventually.of_forall fun _ => connectionCoefficient_add)
 
 /-! ### Potential in a fixed frame and locality -/
 
@@ -168,7 +184,8 @@ private theorem changePotential
   have ht := spatial s p x
   filter_upwards [ht.eventually hP.eventually, ht.eventually (hu.eventually hP),
       ht.eventually (hv.eventually hP)] with z hP hu hv
-  rw [potential, potentialWithin_change (mem_univ z.2) uniqueDiffOnLeaves_univ (hP.of_le le_top) (hu.of_le le_top) (hv.of_le le_top),
+  rw [potential, potentialWithin_change (mem_univ z.2) uniqueDiffOnLeaves_univ (hP.of_le le_top)
+    (hu.of_le le_top) (hv.of_le le_top),
     one_gaugeWithin]
 
 omit [FiniteDimensional ℝ (Lie G)] in
@@ -203,7 +220,8 @@ theorem MixedConnectionWithin.pull {y : Y} {f : Y → X}
   have hdf := hf.smoothSectionWithin_diffWithin (m := ⊤) le_top trivial uniqueDiffOnLeaves_univ
   unfold SmoothSectionWithin at hdf
   refine (hc.clm_comp (MixedRegularityWithin.space (hdf.of_le le_top))).congr ?_
-  filter_upwards [(spatialWithin s p y).eventually (connectionCoefficient_pullWithin uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ (hf.of_le le_top)
+  filter_upwards [(spatialWithin s p y).eventually (connectionCoefficient_pullWithin
+    uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ (hf.of_le le_top)
       (Eventually.of_forall fun _ => trivial) (hP.of_le le_top))] with z hz using hz _
 
 end
@@ -217,7 +235,8 @@ theorem MixedConnectionWithin.push (h : P.MixedConnectionWithin n m A s p x)
     (P.push ρ).MixedConnectionWithin n m (fun t => Connection.push ρ (A t)) s p x := by
   refine mixedConnectionWithin_iff.mpr ?_
   refine ((MixedRegularityWithin.const (y := ρ.dLie)).clm_comp h.coefficient_regular).congr ?_
-  filter_upwards [(spatialWithin s p x).eventually (connectionCoefficient_push ρ uniqueDiffOnLeaves_univ (hP.of_le le_top))]
+  filter_upwards [(spatialWithin s p x).eventually (connectionCoefficient_push ρ
+    uniqueDiffOnLeaves_univ (hP.of_le le_top))]
     with z hz using hz _
 
 omit [FiniteDimensional ℝ (Lie G)] [FiniteDimensional ℝ (Lie H)] in
@@ -230,10 +249,13 @@ theorem MixedConnectionWithin.of_push₂
     (h₂ : (P.push σ).MixedConnectionWithin n m (fun t => Connection.push σ (A t)) s p x) :
     P.MixedConnectionWithin n m A s p x := by
   refine mixedConnectionWithin_iff.mpr ?_
-  refine ((MixedRegularityWithin.const (y := l)).clm_comp (h₁.coefficient_regular.clm_prod h₂.coefficient_regular)).congr ?_
+  refine ((MixedRegularityWithin.const (y := l)).clm_comp (h₁.coefficient_regular.clm_prod
+    h₂.coefficient_regular)).congr ?_
   have ht := spatialWithin s p x
-  filter_upwards [ht.eventually (connectionCoefficient_push ρ uniqueDiffOnLeaves_univ (hP.of_le le_top)),
-      ht.eventually (connectionCoefficient_push σ uniqueDiffOnLeaves_univ (hP.of_le le_top))] with z h₁ h₂
+  filter_upwards [ht.eventually (connectionCoefficient_push ρ uniqueDiffOnLeaves_univ (hP.of_le
+    le_top)),
+      ht.eventually (connectionCoefficient_push σ uniqueDiffOnLeaves_univ (hP.of_le le_top))]
+        with z h₁ h₂
   rw [h₁, h₂]
   apply ContinuousLinearMap.ext
   exact fun _ => (hl _).symm
@@ -259,26 +281,31 @@ theorem MixedConnectionWithin.curvature (h : P.MixedConnectionWithin n (m+1) A s
     chartSource_mem x
   filter_upwards [ht.eventually hc, ht.eventually hP.eventually, ht.eventually hP.eventually_frame,
       h.eventually hP, hα.eventually] with z hc hP hf h hα
-  exact curvatureWithin_connectionCoefficient (mem_univ z.2) uniqueDiffOnLeaves_univ hc (hP.of_le le_top) (hf.of_le le_top)
-    (h.smoothConnectionAt.of_le (by decide)) (hα.right (r := 1) (le_trans (by decide) (high_order (m+1))))
+  exact curvatureWithin_connectionCoefficient (mem_univ z.2) uniqueDiffOnLeaves_univ hc
+    (hP.of_le le_top) (hf.of_le le_top)
+    (h.smoothConnectionAt.of_le (by decide)) (hα.right (r := 1) (le_trans (by decide)
+      (high_order (m+1))))
 
 /-! ### Operations on vector bundles -/
 
 variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
-variable {Q : VectorBundle X V} {Q' : VectorBundle X W} {B : T → VectorConnection X V} {B' : T → VectorConnection X W}
+variable {Q : VectorBundle X V} {Q' : VectorBundle X W} {B : T → VectorConnection X V} {B' : T →
+  VectorConnection X W}
 
 theorem MixedConnectionWithin.covariantDerivative (h : Q.MixedConnectionWithin n m B s p x)
     (hQ : Q.RegularAt ⊤ x)
     {u : T → X → V} (hu : Q.MixedSectionWithin n (m+1) u s p x) :
-    ((tangentBundle X).hom Q).MixedSectionWithin n m (fun t => Q.covariantDerivative (B t) (u t)) s p x := by
+    ((tangentBundle X).hom Q).MixedSectionWithin n m (fun t => Q.covariantDerivative (B t) (u
+      t)) s p x := by
   unfold MixedSectionWithin
   refine (hu.localFrame.dx_fr.add
       (h.coefficient_regular.clm_flip.clm_apply (hu.localFrame.lower (Nat.le_succ m)))).congr ?_
   have ht := spatial s p x
   filter_upwards [ht.eventually hQ.eventually, ht.eventually hQ.eventually_frame,
       hu.eventually (hQ.of_le le_top)] with z hQ hf hu
-  exact covariantDerivativeWithin_connectionCoefficient (mem_univ z.2) uniqueDiffOnLeaves_univ hQ.self (hf.of_le le_top) _
+  exact covariantDerivativeWithin_connectionCoefficient (mem_univ z.2) uniqueDiffOnLeaves_univ
+    hQ.self (hf.of_le le_top) _
     (hu.right (r := 1) (le_trans (by decide) (high_order (m+1))))
 
 theorem MixedConnectionWithin.hom (h : Q.MixedConnectionWithin n m B s p x)
@@ -286,8 +313,10 @@ theorem MixedConnectionWithin.hom (h : Q.MixedConnectionWithin n m B s p x)
     (hQ : Q.RegularAt ⊤ x) (hQ' : Q'.RegularAt ⊤ x) :
     (Q.hom Q').MixedConnectionWithin n m (fun t => VectorConnection.hom (B t) (B' t)) s p x := by
   refine mixedConnectionWithin_iff.mpr ?_
-  refine (((MixedRegularityWithin.const (y := ContinuousLinearMap.compL ℝ V W W)).clm_comp h'.coefficient_regular).sub
-      ((MixedRegularityWithin.const (y := (ContinuousLinearMap.compL ℝ V V W).flip)).clm_comp h.coefficient_regular))
+  refine (((MixedRegularityWithin.const (y := ContinuousLinearMap.compL ℝ V W W)).clm_comp
+    h'.coefficient_regular).sub
+      ((MixedRegularityWithin.const (y := (ContinuousLinearMap.compL ℝ V V W).flip)).clm_comp
+        h.coefficient_regular))
     |>.congr ?_
   filter_upwards [(spatialWithin s p x).eventually
       (connectionCoefficient_hom uniqueDiffOnLeaves_univ (hQ.of_le le_top) (hQ'.of_le le_top))]
@@ -296,4 +325,4 @@ theorem MixedConnectionWithin.hom (h : Q.MixedConnectionWithin n m B s p x)
 end Yamabe.Manifolds.Bundle
 
 end
-end OAI
+end ExoticFourSphere

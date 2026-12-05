@@ -10,13 +10,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.HalfSpaceChart
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalDifferential
 import Mathlib.Analysis.Calculus.TangentCone.Real
 
-namespace OAI
-
 /-!
 # HasBoundaryCharts-space charts
 
 Includes intervals as instances of `RegularModel` and `HasBoundaryCharts`.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -101,10 +101,12 @@ lemma half_subtype_open [HasBoundaryCharts X n] (hs : IsOpen s) : HasBoundaryCha
 private lemma inside_inv [RegularModel X n] [Unparameterized X] (h : InsideWithin s x) :
     LocalInverseWithin n (coord x) (inverseCoord x) s univ x := by
   have := reg_zero X n
-  refine ⟨h.mem, (smoothAt_coord_self x).smoothWithin, (h.inside.smoothAt_inverseCoord).smoothWithin, .of_forall fun _ => trivial,
+  refine ⟨h.mem, (smoothAt_coord_self x).smoothWithin,
+    (h.inside.smoothAt_inverseCoord).smoothWithin, .of_forall fun _ => trivial,
     ?_, ?_, ?_⟩
   · exact mem_nhdsWithin_of_mem_nhds (mem_of_superset h (mapsTo_invcoordOn x s))
-  · exact mem_nhdsWithin_of_mem_nhds (mem_of_superset (chartSource_mem x) (fun _ => inverseCoord_coord_plain))
+  · exact mem_nhdsWithin_of_mem_nhds (mem_of_superset (chartSource_mem x) (fun _ =>
+    inverseCoord_coord_plain))
   · exact mem_nhdsWithin_of_mem_nhds (mem_of_superset h.inside (fun _ => coord_inverseCoord))
 
 lemma InsideWithin.halfWithin [RegularModel X n] [Unparameterized X] (h : InsideWithin s x) :
@@ -286,7 +288,8 @@ variable [CompleteSpace E]
 
 /-- Centered boundary chart with prescribed normal. -/
 lemma BoundaryChartWithin.centered_of_boundary (h : BoundaryChartWithin n s x)
-    (hn : 1 ≤ n) (hs : UniqueDiffWithinLeaf s x) (hx : ¬ InsideWithin s x) (L : E →L[ℝ] ℝ) (hL : L ≠ 0) :
+    (hn : 1 ≤ n) (hs : UniqueDiffWithinLeaf s x) (hx : ¬ InsideWithin s x) (L : E →L[ℝ] ℝ) (hL
+      : L ≠ 0) :
     ∃ (f : X → E) (g : E → X), LocalInverseWithin n f g s {z | 0 ≤ L z} x ∧ f x = 0 := by
   obtain ⟨f,g,K,h,hf⟩ := h.centered
   have hK : K ≠ 0 := by
@@ -371,4 +374,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,11 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Smoothness
 
-namespace OAI
-
 /-!
 # Spaces admitting smooth bump functions
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 open Set Filter Topology
@@ -33,4 +33,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

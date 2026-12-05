@@ -11,12 +11,12 @@ import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 
-namespace OAI
-
 /-!
 One-dimensional Fourier coefficients for functions supported in (−½,½)
 and the scaled profiles used in extension operators.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -35,7 +35,7 @@ lemma Cut.der (hf : Cut f) : Cut (deriv f) where
   smooth := ContDiff.deriv' (by simpa using hf.smooth)
   sub := (tsupport_deriv_subset).trans hf.sub
 
-lemma Cut.zero (hf : Cut f) {t} (ht : t ∉ Ioo (-(1/2)) (1/2)) : f t = 0 := by
+lemma Cut.zero (hf : Cut f) {t} (ht : t ∉ Ioo (-(1 / 2)) (1 / 2)) : f t = 0 := by
   by_contra h
   exact ht (hf.sub (subset_tsupport _ h))
 
@@ -57,7 +57,7 @@ private lemma lift_ct (hf : Cut f) : Continuous (lift f) := by
     (hf.ct.continuousOn)
   rw [a_add, hf.zero (t := a) (by simp [a]), hf.zero (t := 1/2) (by simp)]
 
-private lemma lift_coe {t} (ht : t ∈ Ioc a (a+1)) :
+private lemma lift_coe {t} (ht : t ∈ Ioc a (a + 1)) :
     lift f t = (f t : ℂ) :=
   AddCircle.liftIoc_coe_apply ht
 
@@ -124,7 +124,7 @@ private lemma coeff_summable (hf : Cut f) : Summable (coeff f) := by
   rw [← sq_abs (n : ℝ), one_div, ← inv_pow]
   nlinarith [sq_nonneg (|(n : ℝ)|⁻¹ - ‖coeff (deriv f) n‖)]
 
-lemma Cut.synth (hf : Cut f) {t : ℝ} (ht : |t| < 1/2) :
+lemma Cut.synth (hf : Cut f) {t : ℝ} (ht : |t| < 1 / 2) :
     HasSum (fun n : ℤ => coeff f n *
       ((Real.cos (2*π*n*t) : ℂ) + (Real.sin (2*π*n*t) : ℂ) * Complex.I)) (f t : ℂ) := by
   let F : C(AddCircle (1 : ℝ), ℂ) := ⟨lift f, lift_ct hf⟩
@@ -246,6 +246,7 @@ private lemma Profile.integrable (hφ : Profile φ) : Integrable (fun t => φ t 
     dsimp only
     rw [h _ (by linarith), mul_pow, ← e, mul_neg, neg_mul]
 
+/-- Profile at defined by `χ t * φ (r*t)`. -/
 @[expose] def profileAt (χ φ : ℝ → ℝ) (r t : ℝ) : ℝ := χ t * φ (r*t)
 
 lemma cut_profileAt (hc : Cut χ) (hp : Profile φ) (r) :
@@ -303,4 +304,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

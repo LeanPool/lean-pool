@@ -12,11 +12,11 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import Mathlib.Topology.MetricSpace.Thickening
 
-namespace OAI
-
 /-!
 Smooth nearest-point projections near compact group orbits.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -76,7 +76,8 @@ theorem HasUniqueNearestPoint.dist_eq (h : HasUniqueNearestPoint S y) : dist y
 
 theorem hasUniqueNearestPoint_of_mem (hx : x ∈ S) : HasUniqueNearestPoint S x :=
   ⟨x, near_self hx, fun p hp => by
-    exact dist_eq_zero.mp (le_antisymm (by simpa using IsNearestPoint.dist_base_le hp hx) dist_nonneg)⟩
+    exact dist_eq_zero.mp (le_antisymm (by simpa using IsNearestPoint.dist_base_le hp hx)
+      dist_nonneg)⟩
 
 theorem nearestPoint_eq_self (hx : x ∈ S) : nearestPoint S x = x :=
   (hasUniqueNearestPoint_of_mem hx).nearestPoint_eq (near_self hx)
@@ -131,7 +132,9 @@ in exponential coordinates on the group. -/
 structure Representation (G L E : Type*) [Group G] [TopologicalSpace G]
     [NormedAddCommGroup L] [NormedSpace ℝ L]
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] where
+  /-- Act of `Representation`, of type `G →* E →L[ℝ] E`. -/
   act : G →* E →L[ℝ] E
+  /-- Exp of `Representation`, of type `L → G`. -/
   exp : L → G
   isometry (g : G) : Isometry (act g)
   continuous : Continuous (act : G → E →L[ℝ] E)
@@ -379,7 +382,6 @@ private theorem localInverse {E : Type*} [NormedAddCommGroup E]
   let I := ContinuousLinearEquiv.refl ℝ E
   change HasFDerivAt F (I : E →L[ℝ] E) 0 at hd
   have hn : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
   let e := h.contDiffAt.toOpenPartialHomeomorph F hd hn
   have hs : 0 ∈ e.source := h.contDiffAt.mem_toOpenPartialHomeomorph_source hd hn
   have ht : F 0 ∈ e.target := e.map_source hs
@@ -563,7 +565,8 @@ theorem eventually_nearestPoint_normal (x : E) :
   rw [hy.2.2.1, hy.2.2.2 hn, R.exp_zero, R.act_one]
 
 theorem eventually_contDiffAt_nearestPoint (x : E) :
-    ∀ᶠ y in 𝓝 x, HasUniqueNearestPoint (R.orbit x) y ∧ ContDiffAt ℝ ∞ (nearestPoint (R.orbit x)) y := by
+    ∀ᶠ y in 𝓝 x, HasUniqueNearestPoint (R.orbit x) y ∧ ContDiffAt ℝ ∞ (nearestPoint (R.orbit x))
+      y := by
   obtain ⟨a, -, h⟩ := R.tube x
   filter_upwards [h.eventually_nhds] with y hy
   refine ⟨hy.self_of_nhds.2.1, ?_⟩
@@ -600,4 +603,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

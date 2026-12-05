@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.HardyBlockMetric
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.Geometry
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Basic
 
-namespace OAI
-
 /-!
 # Pointwise bounds for the metric
 -/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Surgery.HardyPoint
@@ -49,4 +49,4 @@ end Yamabe.Surgery.HardyPoint
 
 end
 
-end OAI
+end ExoticFourSphere

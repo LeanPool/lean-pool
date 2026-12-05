@@ -8,14 +8,17 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.TraceComparison
 public import LeanPool.ExoticFourSphere.DifferentialTopology.StereographicCharts
 
-namespace OAI
+/-!
+# Handles: Cap Embedding
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -72,8 +75,10 @@ lemma stereographicCap_comp (h : 0 < r) :
       (by rintro ⟨v,-, d⟩; exact P.stereographic_ne v d)
   obtain ⟨v, rfl⟩ : x ∈ range P.stereographic := by rw [P.range_stereographic]; exact k'
   have n : v ≠ 0 := by rintro rfl; exact k P.zero_stereographic
-  rw [mem_compl_iff, P.stereographic_inj.mem_set_image,← P.reflect_stereographic n, P.reflect.stereographic_inj.mem_set_image,
-     mem_closedBall_zero_iff, mem_ball_zero_iff, norm_inversion, inv_le_inv₀ (by positivity) h, not_lt]
+  rw [mem_compl_iff, P.stereographic_inj.mem_set_image,← P.reflect_stereographic n,
+    P.reflect.stereographic_inj.mem_set_image,
+     mem_closedBall_zero_iff, mem_ball_zero_iff, norm_inversion, inv_le_inv₀ (by positivity) h,
+       not_lt]
 
 lemma stereographicCap_sphereToDisk (h : 0 < r) (x : unitEuclideanSphere p) :
     stereographicCap P r (sphereToDisk x) = stereographicCap P.reflect r⁻¹ (sphereToDisk x) := by
@@ -83,10 +88,12 @@ lemma stereographicCap_sphereToDisk (h : 0 < r) (x : unitEuclideanSphere p) :
   rfl
 
 lemma stereographicCap_compactPushout (h : 0 < r) :
-    CompactPushout sphereToDisk sphereToDisk (stereographicCap P r) (stereographicCap P.reflect r⁻¹) := by
+    CompactPushout sphereToDisk sphereToDisk (stereographicCap P r) (stereographicCap P.reflect
+      r⁻¹) := by
   have u := stereographicCap_continuousInjection P h
   have v := stereographicCap_continuousInjection P.reflect (inv_pos.mpr h)
-  refine ⟨⟨u, v,?_⟩, continuousInjection_sphereToDisk _, continuousInjection_sphereToDisk _, fun z => ?_⟩
+  refine ⟨⟨u, v,?_⟩, continuousInjection_sphereToDisk _, continuousInjection_sphereToDisk _,
+    fun z => ?_⟩
   · intro x y
     constructor
     · intro d
@@ -109,4 +116,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

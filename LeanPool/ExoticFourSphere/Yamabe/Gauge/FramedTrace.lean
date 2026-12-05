@@ -9,9 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.CollarGaugeTrac
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.CollarGaugeTrace
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.CollarCut
 
-namespace OAI
-
 /-! # Gauge trace along a framing -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -42,22 +42,27 @@ private lemma mat_eq (g : SobolevGaugeGroup B.bundle m) (u : GaugeTrace m)
     (eval_jetsG ht hb g y (u y) (hu y)).symm)
 
 private lemma exists_trace :
-    ∃ f : SobolevGaugeGroup B.bundle m →G GaugeTrace m, ∀ g y, SpinGaugeGroup.gauge (f g y) = gaugePointwiseTrace t B g y := by
+    ∃ f : SobolevGaugeGroup B.bundle m →G GaugeTrace m, ∀ g y, SpinGaugeGroup.gauge (f g y)
+      = gaugePointwiseTrace t B g y := by
   borelize X
   let val (g : SobolevGaugeGroup B.bundle m) y := SpinGaugeGroup.vert (gaugePointwiseTrace t B g y)
-  have hv (g : SobolevGaugeGroup B.bundle m) y : SpinGaugeGroup.gauge (val g y) = gaugePointwiseTrace t B g y :=
+  have hv (g : SobolevGaugeGroup B.bundle m) y : SpinGaugeGroup.gauge (val g y)
+    = gaugePointwiseTrace t B g y :=
     SpinGaugeGroup.gauge_vert_of_rot_eq_one (by
-      rw [gaugePointwiseTrace, gaugeLocal, map_mul, map_mul, map_inv, SobolevGaugeGroup.rot, mul_one, inv_mul_cancel])
+      rw [gaugePointwiseTrace, gaugeLocal, map_mul, map_mul, map_inv, SobolevGaugeGroup.rot,
+        mul_one, inv_mul_cancel])
   let f (g : SobolevGaugeGroup B.bundle m) : GaugeTrace m :=
     ⟨val g, gaugeJets t B m 0 g, funext fun y => eval_jetsG ht hb g y _ (hv g y)⟩
-  have hf (g : SobolevGaugeGroup B.bundle m) y : SpinGaugeGroup.gauge (f g y) = gaugePointwiseTrace t B g y := hv g y
+  have hf (g : SobolevGaugeGroup B.bundle m) y : SpinGaugeGroup.gauge (f g y)
+    = gaugePointwiseTrace t B g y := hv g y
   refine ⟨{
     toFun := f
     map_one' := GaugeTrace.ext fun y => SpinGaugeGroup.gauge_injective ?_
     map_mul' g h := GaugeTrace.ext fun y => SpinGaugeGroup.gauge_injective ?_
     smooth' := ?_
   }, hf⟩
-  · rw [GaugeTrace.one_apply, map_one, hf, gaugePointwiseTrace, gaugeLocal, SobolevGaugeGroup.val_one,
+  · rw [GaugeTrace.one_apply, map_one, hf, gaugePointwiseTrace, gaugeLocal,
+    SobolevGaugeGroup.val_one,
       Pi.one_apply, mul_one, inv_mul_cancel]
   · rw [GaugeTrace.mul_apply, map_mul, hf, hf, hf]
     exact congrFun (gaugeLocal_mul t B g h) (0,y)
@@ -88,8 +93,10 @@ lemma dLie_gaugeTrace : (gaugeTrace t B m).dLie = lieTrace t B m := by
   apply GaugeTrace.ext
   intro y
   apply SpinGaugeGroup.gauge_injective
-  rw [comb_gaugeTrace ht hb, GaugeTrace.exp_apply, lieTrace_eval ht hb, SmoothGroupHom.map_exp, SpinGaugeGroup.dLie_gauge]
-  exact congrFun (gaugeLocal_exp t B (show B.bundle.gaugeAlgebraBundle.SobolevSections m from ξ)) (0,y)
+  rw [comb_gaugeTrace ht hb, GaugeTrace.exp_apply, lieTrace_eval ht hb, SmoothGroupHom.map_exp,
+    SpinGaugeGroup.dLie_gauge]
+  exact congrFun (gaugeLocal_exp t B (show B.bundle.gaugeAlgebraBundle.SobolevSections m from
+    ξ)) (0,y)
 
 end Yamabe.Gauge
 
@@ -97,4 +104,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

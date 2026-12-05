@@ -13,8 +13,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Cohomology.MappingCone
 import LeanPool.ExoticFourSphere.Yamabe.Cohomology.FlabbyDescent
 import LeanPool.ExoticFourSphere.Yamabe.Cohomology.DualPresheaf
 
-namespace OAI
-
 /-!
 # A local-to-global duality criterion for Alexander–Spanier cohomology
 
@@ -23,6 +21,8 @@ cochains. Assume locally this pairing gives the correct homology (one copy
 of ℚ, pairing with the unit). Assuming also a vanishing bound on all opens,
 we deduce a global nondegeneracy conclusion.
 -/
+
+namespace ExoticFourSphere
 
 open TopologicalSpace
 noncomputable section
@@ -45,19 +45,23 @@ public structure Duality : Prop where
   basis (x : X) (U : Opens X) (hx : x ∈ U) :
     ∃ V : Opens X, x ∈ V ∧ V ≤ U ∧
       (∃ t ∈ s.subspace V, E.HasDegree D t ∧ E.d t = 0 ∧ B t 1 ≠ 0) ∧
-      (∀ n v, v ∈ s.subspace V → E.HasDegree n v → E.d v = 0 → B v 1 = 0 → ∃ w ∈ s.subspace U, E.d w = v)
+      (∀ n v, v ∈ s.subspace V → E.HasDegree n v → E.d v = 0 → B v 1 = 0 → ∃ w ∈ s.subspace U,
+        E.d w = v)
 
 namespace Duality
 variable {s D B} (h : s.Duality D B)
 
-private lemma surj (U : Opens X) : Function.Surjective (cochainComplex.pull (cochainComplex.inc U)) :=
+private lemma surj (U : Opens X) : Function.Surjective (cochainComplex.pull (cochainComplex.inc
+  U)) :=
   cochainComplex.pull_surjective _ Subtype.val_injective
 
 -- The pairing induces a map on every open, by extension and locality.
 private lemma hom (U : Opens X) :
     ∃ f : (cochainComplex U).Hom ((h.graded.sub U).dual D),
-      ∀ a (v : s.subspace U), (show s.subspace U →ₗ[ℚ] ℚ from f (cochainComplex.pull (cochainComplex.inc U) a)) v = B v a := by
-  obtain ⟨g,hg⟩ := (cochainComplex.pull (cochainComplex.inc U)).toLinearMap.exists_rightInverse_of_surjective
+      ∀ a (v : s.subspace U), (show s.subspace U →ₗ[ℚ] ℚ from f (cochainComplex.pull
+        (cochainComplex.inc U) a)) v = B v a := by
+  obtain ⟨g,hg⟩ := (cochainComplex.pull (cochainComplex.inc
+    U)).toLinearMap.exists_rightInverse_of_surjective
     (LinearMap.range_eq_top.mpr (surj U))
   let f := ((B.comp (s.subspace U).subtype).flip).comp g
   have hf (a) (v : s.subspace U) : f (cochainComplex.pull (cochainComplex.inc U) a) v = B v a := by
@@ -88,19 +92,22 @@ private lemma gen (U : Opens X) (a : ((cochainComplex.presheaf X) U).H) (x : X) 
   obtain ⟨a,ha,rfl⟩ := ((cochainComplex.presheaf X) U).cl_surjective a
   obtain ⟨b,rfl⟩ := cochainComplex.res_self_surjective U a
   obtain ⟨y,hy⟩ := cochainComplex.local_exact x (cochainComplex.res_self_eq.mp
-    (show cochainComplex.res U ((cochainComplex X).d b) = cochainComplex.res U 0 by rw [← (cochainComplex.res U).d,ha,map_zero]) x hx)
+    (show cochainComplex.res U ((cochainComplex X).d b) = cochainComplex.res U 0 by rw [←
+      (cochainComplex.res U).d,ha,map_zero]) x hx)
   obtain ⟨t,ht,ot,xt⟩ := mem_nhds_iff.mp hy.eventually
   let V : Opens X := ⟨t,ot⟩ ⊓ U
   have e : V ≤ U := inf_le_right
   let c := cochainComplex.point b x
   refine ⟨V,⟨xt,hx⟩,e,c,?_⟩
-  have hc : ((cochainComplex.presheaf X) V).d (cochainComplex.res V y) = cochainComplex.res V b - c • cochainComplex.res V 1 := by
+  have hc : ((cochainComplex.presheaf X) V).d (cochainComplex.res V y)
+    = cochainComplex.res V b - c • cochainComplex.res V 1 := by
     rw [(cochainComplex.res V).d, ← map_smul, ← map_sub, cochainComplex.res_self_eq]
     exact fun _ hz => ht hz.1
   have eq := ((cochainComplex.presheaf X) V).cl_d (cochainComplex.res V y)
   rw [hc,map_sub,map_smul,sub_eq_zero] at eq
   rw [((cochainComplex.presheaf X).res e).h_cl ha, cochainComplex.res_nested, eq]
-  exact congrArg (fun w : cochainComplex V => c • (cochainComplex V).cl w) (map_one (cochainComplex.pull (cochainComplex.inc V)))
+  exact congrArg (fun w : cochainComplex V => c • (cochainComplex V).cl w) (map_one
+    (cochainComplex.pull (cochainComplex.inc V)))
 
 private lemma one_nonzero (U : Opens X) (x : X) (hx : x ∈ U)
     (f : (cochainComplex U).Hom ((h.graded.sub U).dual D))
@@ -135,7 +142,8 @@ private lemma germ_surjective
   have ct : c * B t 1 = ℓ (i ⟨t,ht⟩) := div_mul_cancel₀ _ nz
   let r : ((h.graded.sub U).dual D).Hom ((h.graded.sub V).dual D) :=
     (h.graded.dualPresheaf D).res e
-  have dp : (cochainComplex V).HasDegree n ((cochainComplex V).p n (c • 1)) := (cochainComplex V).hasDegree_p _ _
+  have dp : (cochainComplex V).HasDegree n ((cochainComplex V).p n (c • 1)) :=
+    (cochainComplex V).hasDegree_p _ _
   have dd : (cochainComplex V).d ((cochainComplex V).p n (c • 1)) = 0 := by
     rw [RationalComplex.d_project,map_smul,cochainComplex.d_one,smul_zero,map_zero]
   refine ⟨V,hV,e,_,dp.cl dd,?_⟩
@@ -156,7 +164,8 @@ private lemma germ_surjective
     · rw [hn,sub_zero]
       exact tp.smul _
     have : B v 1 = 0 := by
-      rw [← vp'.eq, h.p _ _ (s.mono le_top v.prop), ← (cochainComplex.is_one (X := X)).eq, RationalComplex.project_comp,
+      rw [← vp'.eq, h.p _ _ (s.mono le_top v.prop), ← (cochainComplex.is_one (X := X)).eq,
+        RationalComplex.project_comp,
         ite_eq_right (by omega), map_zero]
     rw [show q = 0 by dsimp [q]; rw [this, zero_div], zero_smul]
     exact E.hasDegree_zero _
@@ -177,7 +186,8 @@ private lemma localIso {F : Presheaf X} {G : Presheaf X} (f : F.Map G)
     (inj : ∀ U a, (f U).onCohomology a = 0 → ∀ x ∈ U,
       ∃ V, x ∈ V ∧ ∃ e : V ≤ U, (F.res e).onCohomology a = 0)
     (sur : ∀ n U a, (G U).ClassHasDegree n a → ∀ x ∈ U,
-      ∃ V, x ∈ V ∧ ∃ e : V ≤ U, ∃ b, (F V).ClassHasDegree n b ∧ (f V).onCohomology b = (G.res e).onCohomology a) :
+      ∃ V, x ∈ V ∧ ∃ e : V ≤ U, ∃ b, (F V).ClassHasDegree n b ∧ (f V).onCohomology b
+        = (G.res e).onCohomology a) :
     f.QuasiIso := by
   suffices ∀ n, f.cone.Vanishes n from fun U => (f U).iso_iff_cone.mpr (fun n => this n U)
   intro n
@@ -192,13 +202,16 @@ private lemma localIso {F : Presheaf X} {G : Presheaf X} (f : F.Map G)
 
 private lemma iso [MetrizableSpace X] :
     ∃ f : (cochainComplex ↥(⊤ : Opens X)).Hom ((h.graded.sub ⊤).dual D), f.QuasiIso ∧
-      ∀ a (v : s.subspace ⊤), (show s.subspace ⊤ →ₗ[ℚ] ℚ from f (cochainComplex.pull (cochainComplex.inc ⊤) a)) v = B v a := by
+      ∀ a (v : s.subspace ⊤), (show s.subspace ⊤ →ₗ[ℚ] ℚ from f (cochainComplex.pull
+        (cochainComplex.inc ⊤) a)) v = B v a := by
   choose f hf using h.hom
   let F : (cochainComplex.presheaf X).Map (h.graded.dualPresheaf D) := ⟨f, by
     intro U V e a
     obtain ⟨a,rfl⟩ := surj U a
-    have hr : (cochainComplex.presheaf X).res e (cochainComplex.pull (cochainComplex.inc U) a) = cochainComplex.pull (cochainComplex.inc V) a :=
-      (cochainComplex.pull_comp (cochainComplex.inc U) (⟨Set.inclusion e, continuous_inclusion e⟩ : C(V,U)) a).symm
+    have hr : (cochainComplex.presheaf X).res e (cochainComplex.pull (cochainComplex.inc U) a)
+      = cochainComplex.pull (cochainComplex.inc V) a :=
+      (cochainComplex.pull_comp (cochainComplex.inc U) (⟨Set.inclusion e,
+        continuous_inclusion e⟩ : C(V,U)) a).symm
     rw [hr]
     exact LinearMap.ext fun v =>
       (hf U a ⟨v.val,s.mono e v.prop⟩).trans (hf V a v).symm
@@ -249,7 +262,8 @@ public theorem primitive [MetrizableSpace X]
   rw [← eq]
   let j : C(X, ↥(⊤ : Opens X)) := ⟨fun x => ⟨x,trivial⟩, by fun_prop⟩
   have eval := hf (cochainComplex.pull j a) ⟨v,hv⟩
-  rw [← cochainComplex.pull_comp, show j.comp (cochainComplex.inc ⊤) = .id _ from rfl, cochainComplex.pull_id] at eval
+  rw [← cochainComplex.pull_comp, show j.comp (cochainComplex.inc ⊤) = .id _ from rfl,
+    cochainComplex.pull_id] at eval
   exact eval.trans (hz _ (ap.A_pull j) (by rw [cochainComplex.d_pull, ad, map_zero]))
 
 end Duality
@@ -257,4 +271,4 @@ end Yamabe.Cohomology.AlexanderSpanier.SupportCosheaf
 
 end
 
-end OAI
+end ExoticFourSphere

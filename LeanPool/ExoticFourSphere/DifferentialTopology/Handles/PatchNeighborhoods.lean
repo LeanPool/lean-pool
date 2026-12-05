@@ -10,12 +10,11 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.AvoidancePaths
 
 /-! Paths and neighborhoods in product patches around a codimension-two sheet. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -23,7 +22,8 @@ variable {X : Type}
  [TopologicalSpace X] [SmoothRetract X]
 variable {U : Set X} {G : Type} [Group G] {H : (timeParameter → X) → G}
 
-variable {W V : Set X} {x y : X} {f : coordinatePlane×coordinatePlane → X} {A B : Set coordinatePlane}
+variable {W V : Set X} {x y : X} {f : coordinatePlane×coordinatePlane → X} {A B
+  : Set coordinatePlane}
 lemma IsProductPatch.joinedIn_inter (m : IsProductPatch U W)
    (a : x ∈ U ∩ W) (b : y ∈ U ∩ W) :
    JoinedIn (U ∩ W) x y := by
@@ -33,17 +33,20 @@ lemma IsProductPatch.joinedIn_inter (m : IsProductPatch U W)
    have v := p.reversed b
    have w : IsPathConnected (puncturedProduct A B) :=
      (n.convexBase.isPathConnected ⟨_, t.1⟩).prod
-       (CountablyParametrized.isPathConnected_complement ((countable_singleton (0 : coordinatePlane)).countablyParametrized (n := 0))
+       (CountablyParametrized.isPathConnected_complement ((countable_singleton (0
+         : coordinatePlane)).countablyParametrized (n := 0))
          (m := 2) localDim_coordinatePlane (by decide) n.openFiber
          ⟨⟨_, n.containsZero⟩, n.convexFiber.isPreconnected⟩)
    have z := ((w.joinedIn _ t _ v).map (n.diffeoOn.cont.mono puncturedProduct_sub)).mono
         (image_subset_iff.mpr n.image)
-   rwa[(p.rightInverse x a.2).toLeftInverseGerm.leftInverse_apply, (p.rightInverse _ b.2).toLeftInverseGerm.leftInverse_apply] at z
+   rwa[(p.rightInverse x a.2).toLeftInverseGerm.leftInverse_apply,
+     (p.rightInverse _ b.2).toLeftInverseGerm.leftInverse_apply] at z
 
 lemma ProductPatch.infinite_diff (n : ProductPatch f U A B) (u : A.Nonempty) :
     (patchImage f A B \ U).Infinite := by
    let h := fun y => f (y, 0)
-   have j : InjOn h A := fun x i y j e => congr_arg Prod.fst (n.diffeoOn.injOn ⟨i, n.containsZero⟩ ⟨j, n.containsZero⟩ e)
+   have j : InjOn h A := fun x i y j e => congr_arg Prod.fst (n.diffeoOn.injOn ⟨i,
+     n.containsZero⟩ ⟨j, n.containsZero⟩ e)
    obtain ⟨x, r⟩ := u
    refine ((infinite_of_mem_nhds x (n.openBase.mem_nhds r)).image j).mono ?_
    rintro _ ⟨w, r, rfl⟩
@@ -76,7 +79,8 @@ lemma IsProductPatch.shrink (m : IsProductPatch U W) (u : x ∈ W) (h : x ∉ U)
   obtain ⟨⟨z, w⟩, i, rfl⟩ := u
   obtain rfl : w = 0 := (n.zeroSection_iff _ i).1 h
   obtain ⟨C, D, r, s, a⟩ := patchData_of_chart (n.diffeoOn.localDiffeoAt _ i)
-     ((show ∀ᶠq in 𝓝 (z,0),q∈A×ˢB from (n.openBase.prod n.openFiber).mem_nhds i).mono fun w j=>n.zeroSection_iff w j)
+     ((show ∀ᶠq in 𝓝 (z,0),q∈A×ˢB from (n.openBase.prod n.openFiber).mem_nhds i).mono fun w
+       j=>n.zeroSection_iff w j)
      v
   exact ⟨_, s.productPatch, ⟨_, ⟨mem_of_mem_nhds r, s.containsZero⟩, rfl⟩, a⟩
 
@@ -86,4 +90,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframeLine
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CalibrationData
 
-namespace OAI
-
 /-! # Pairing of two rank-one recipes -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -43,4 +43,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

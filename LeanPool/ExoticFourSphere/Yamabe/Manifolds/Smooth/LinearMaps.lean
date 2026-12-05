@@ -9,15 +9,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-namespace OAI
-
 /-!
 # Continuous linear maps
 -/
 
+namespace ExoticFourSphere
+
 public section
 noncomputable section
-set_option autoImplicit false
 
 open Filter Topology Set
 open scoped Yamabe.NormedInstances
@@ -94,7 +93,8 @@ theorem SmoothAt.clm_prod {f : X → E →L[ℝ] F} {g : X → E →L[ℝ] G}
 
 theorem SmoothOn.clm_prod {f : X → E →L[ℝ] F} {g : X → E →L[ℝ] G}
     (hf : SmoothOn n f s) (hg : SmoothOn n g s) :
-    SmoothOn n (fun y => (f y).prod (g y)) s := fun x hx => SmoothWithin.clm_prod (hf x hx) (hg x hx)
+    SmoothOn n (fun y => (f y).prod (g y)) s := fun x hx => SmoothWithin.clm_prod (hf x hx) (hg
+      x hx)
 
 theorem Smooth.clm_prod {f : X → E →L[ℝ] F} {g : X → E →L[ℝ] G}
     (hf : Smooth n f) (hg : Smooth n g) :
@@ -113,7 +113,8 @@ theorem SmoothAt.clm_prodMap {f : X → E →L[ℝ] F} {g : X → G →L[ℝ] H}
 
 theorem SmoothOn.clm_prodMap {f : X → E →L[ℝ] F} {g : X → G →L[ℝ] H}
     (hf : SmoothOn n f s) (hg : SmoothOn n g s) :
-    SmoothOn n (fun y => (f y).prodMap (g y)) s := fun x hx => SmoothWithin.clm_prodMap (hf x hx) (hg x hx)
+    SmoothOn n (fun y => (f y).prodMap (g y)) s := fun x hx => SmoothWithin.clm_prodMap (hf x
+      hx) (hg x hx)
 
 theorem Smooth.clm_prodMap {f : X → E →L[ℝ] F} {g : X → G →L[ℝ] H}
     (hf : Smooth n f) (hg : Smooth n g) :
@@ -138,4 +139,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

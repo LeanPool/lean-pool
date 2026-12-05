@@ -11,11 +11,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Gauge.ConfigurationAction
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.TraceHomomorphism
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.MonopoleMap
 
-namespace OAI
-
 /-! Interior problem gauge problem with restriction to torus boundary. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -43,4 +41,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

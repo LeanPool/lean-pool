@@ -9,14 +9,15 @@ public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.ChartEngulfing.SingleCore
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 A Euclidean chart of dimension at least two exhausts a connected noncompact manifold when its
 complement is locally finite.
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
+
 namespace AlgebraicTopology.SphereEngulfing
 open Set Filter Metric Function _root_.Topology TopologicalSpace
 
@@ -28,7 +29,9 @@ lemma exterior (p : 1 < Module.rank ℝ E) (r : ℝ) (z : 0 ≤ r) :
   let f : ℝ × E → E := fun x => x.1 • x.2
   let S : Set (ℝ × E) := Ioi r ×ˢ sphere (0 : E) 1
   have W : IsConnected S := isConnected_Ioi.prod (isConnected_sphere p _ zero_le_one)
-  rw [show (closedBall (0 : E) r)ᶜ = f '' S from ?_]; exact W.image f (by fun_prop)
+  suffices h : (closedBall (0 : E) r)ᶜ = f '' S by
+    rw [h]
+    exact W.image f (by fun_prop)
   ext x
   simp only [mem_compl_iff, mem_closedBall, dist_zero_right, not_le]
   constructor
@@ -58,9 +61,11 @@ lemma isolate (finiteOnCompact : ∀ C : Set X, IsCompact C → ((range f)ᶜ �
   obtain ⟨C, hC, hxC, basepoint⟩ := exists_compact_subset u xU
   let F := ((range f)ᶜ ∩ C) \ {x}
   have small : F.Finite := (finiteOnCompact C hC).subset sdiff_subset
-  obtain ⟨K, hK, hxK, n⟩ := exists_compact_subset (isOpen_interior.inter small.isClosed.isOpen_compl)
+  obtain ⟨K, hK, hxK, n⟩ := exists_compact_subset (isOpen_interior.inter
+    small.isClosed.isOpen_compl)
     (show x ∈ interior C ∩ Fᶜ from ⟨hxC, fun h => h.2 rfl⟩)
-  refine ⟨K, hK, hxK, n.trans (inter_subset_left.trans (interior_subset.trans basepoint)), fun y hy => ?_⟩
+  refine ⟨K, hK, hxK, n.trans (inter_subset_left.trans (interior_subset.trans basepoint)),
+    fun y hy => ?_⟩
   by_contra H
   exact (n hy.1).2 ⟨⟨H, interior_subset (n hy.1).1⟩, hy.2⟩
 
@@ -90,7 +95,8 @@ lemma dense (finiteOnCompact : ∀ C : Set X, IsCompact C → ((range f)ᶜ ∩ 
     exact H ⟨y, n (interior_subset h), k ⟨interior_subset h, q⟩⟩
   obtain ⟨y, m⟩ := outside ({x} : Set X) isCompact_singleton
   exact m (show y ∈ ({x} : Set X) from (show ({x} : Set X) = univ from
-    IsClopen.eq_univ ⟨isClosed_singleton, only ▸ isOpen_interior⟩ (singleton_nonempty _)) ▸ mem_univ y)
+    IsClopen.eq_univ ⟨isClosed_singleton, only ▸ isOpen_interior⟩ (singleton_nonempty _)) ▸
+      mem_univ y)
 
 /-- Any open chart from `ℝ^n (n>1)` with locally finite complement is already global.
 This applies to a puncture carrying the given homology classes.
@@ -125,14 +131,16 @@ theorem chart_surjective
     rintro y ⟨w, hW, rfl⟩
     by_cases e : f w ∈ interior K
     · exact Or.inl e
-    exact Or.inr fun t => hW (closedBall_subset_closedBall (le_max_left r 0) (L (show w ∈ B from ⟨t, e⟩)))
+    exact Or.inr fun t => hW (closedBall_subset_closedBall (le_max_left r 0) (L (show w ∈ B from
+      ⟨t, e⟩)))
   have inside : (S ∩ interior K).Nonempty := by
     obtain ⟨y, ⟨hy, miss⟩, w, rfl⟩ := _root_.mem_closure_iff.mp (D x) (interior K ∩ (f '' I)ᶜ)
       (isOpen_interior.inter hI.isClosed.isOpen_compl) ⟨hxK, fun h => q (image_subset_range _ _ h)⟩
     exact ⟨_, ⟨w, fun h => miss ⟨w, h, rfl⟩, rfl⟩, hy⟩
   obtain ⟨z, hz⟩ := outside _ (hK.union hI)
   have out : (S ∩ Kᶜ).Nonempty := by
-    obtain ⟨y, hy, w, rfl⟩ := _root_.mem_closure_iff.mp (D z) _ (hK.union hI).isClosed.isOpen_compl hz
+    obtain ⟨y, hy, w, rfl⟩ := _root_.mem_closure_iff.mp (D z) _ (hK.union
+      hI).isClosed.isOpen_compl hz
     exact ⟨_, ⟨w, fun h => hy (Or.inr ⟨w, h, rfl⟩), rfl⟩, fun h => hy (Or.inl h)⟩
   obtain ⟨y, _, h, h'⟩ := Sconn.2 _ _ isOpen_interior hK.isClosed.isOpen_compl cover inside out
   exact h' (interior_subset h)
@@ -213,11 +221,11 @@ theorem connectedRemainder (p : 1 < Module.rank ℝ E) (hf : IsOpenEmbedding f) 
 end AlgebraicTopology.SphereEngulfing
 
 end
-end OAI
+end ExoticFourSphere
 
 /-! Engulfing a single chart boundary in the punctured manifold suffices for sphere recognition. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -228,7 +236,7 @@ variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E
   [TopologicalSpace X] [CompactSpace X] [T2Space X] [PreconnectedSpace X]
 
 /-- Necessarily engulfing that sphere in the puncture engulfs the whole exterior of `e`.
-No assumptions on frontier of the new chart.-/
+The frontier of the new chart is unrestricted. -/
 theorem core_engulfed_of_boundary_in_chart (p : 1 < Module.rank ℝ E)
     {e : E → X} (he : IsOpenEmbedding e) (r : ℝ) (z : 0 < r)
     {f : E → away (e 0)} (hf : IsOpenEmbedding f)
@@ -292,4 +300,4 @@ end AlgebraicTopology.SphereEngulfing
 
 end
 
-end OAI
+end ExoticFourSphere

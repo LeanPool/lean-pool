@@ -13,8 +13,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import LeanPool.ExoticFourSphere.Yamabe.Localization.SignPlot
 
-namespace OAI
-
 /-!
 # Lifting a sign test
 
@@ -24,7 +22,7 @@ pair for the block propagation lemma, since no slit or boundary is seen
 on the slices where the lemma asks for derivative control.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -107,7 +105,8 @@ theorem value_sq {x} (hx : x ∈ c.domain) : u.value x ^ 2 = u.s (c.q x) := by
 
 section
 
-omit [Boundaryless X] [CompactSpace X] [FiniteDimensional ℝ E] [T2Space X] [SecondCountableTopology X]
+omit [Boundaryless X] [CompactSpace X] [FiniteDimensional ℝ E] [T2Space X]
+  [SecondCountableTopology X]
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
 
 theorem continuous_reading : ContinuousOn u.reading c.domain := by
@@ -126,7 +125,8 @@ theorem regular {x} (hx : x ∈ interior c.domain) :
   have hx := interior_subset hx
   have hp : SmoothAt 1 u.reading x ∧ ∀ v,
       diff u.reading x v ^ 2 ≤ Riemannian.pull c.q c.g x v v * u.e (c.q x) := by
-    apply u.test.plot (w := BlockPoint.area) trivial (c.localDiffeomorphismAt hx) (BlockPoint.vsm_area x)
+    apply u.test.plot (w := BlockPoint.area) trivial (c.localDiffeomorphismAt hx)
+      (BlockPoint.vsm_area x)
     filter_upwards [hn] with y hy using c.cut.area hy.1 hy.2
   have he : u.value =ᶠ[𝓝 x] u.reading := by
     filter_upwards [hn] with y hy using u.value_eq hy
@@ -153,7 +153,8 @@ omit [FiniteDimensional ℝ E] [T2Space X] [SecondCountableTopology X] [LocallyC
 theorem energyDensity_nonneg : ∀ x, 0 ≤ u.energyDensity x :=
   indicator_nonneg (fun _ _ ↦ u.test.e_nonneg _)
 
-omit [Boundaryless X] [CompactSpace X] [FiniteDimensional ℝ E] [T2Space X] [SecondCountableTopology X]
+omit [Boundaryless X] [CompactSpace X] [FiniteDimensional ℝ E] [T2Space X]
+  [SecondCountableTopology X]
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
 /-- Scaled directional estimate usable along both the pants and the bridges. -/
 theorem scaled {x} (hx : x ∈ interior c.domain) {v} {b K : ℝ}
@@ -202,7 +203,8 @@ def slice (C : ℝ) (f e : Pants → ℝ) : Prop :=
   ∀ x ∈ interior Pants.core, SmoothAt 1 f x ∧ ∀ v,
     (x.boundary * diff f x v) ^ 2 ≤ C * e x * Pants.metric x v v
 
-omit [Boundaryless X] [CompactSpace X] [FiniteDimensional ℝ E] [T2Space X] [SecondCountableTopology X]
+omit [Boundaryless X] [CompactSpace X] [FiniteDimensional ℝ E] [T2Space X]
+  [SecondCountableTopology X]
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
 theorem slice_fiber (b i : Bool) (y : Pants)
     (hm : ∀ x ∈ interior Pants.core, fiber b i y x ∈ interior c.domain) :
@@ -260,4 +262,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

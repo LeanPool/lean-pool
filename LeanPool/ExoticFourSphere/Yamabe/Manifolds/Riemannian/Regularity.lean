@@ -11,11 +11,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Bundle
 
-namespace OAI
-
 /-!
 # Regularity of metrics and solder fields
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -25,7 +25,6 @@ namespace Yamabe.Manifolds
 open Filter Set Topology
 open scoped Yamabe.NormedInstances
 
-set_option autoImplicit false
 
 variable {X : Type*} [TopologicalSpace X] [Space X]
   {E : Type*} [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -57,7 +56,8 @@ lemma pullWithin_comp
     {Z : Type*} [TopologicalSpace Z] [Space Z]
     {H : Type*} [Model Z H] [NormedAddCommGroup H] [NormedSpace ℝ H]
     [RegularModel X 1] [RegularModel Y 1] [RegularModel Z 1] {g : Y → Z}
-    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hg : SmoothWithin 1 g t (f x)) (hf : SmoothWithin 1 f s x)
+    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hg : SmoothWithin 1 g t (f x)) (hf
+      : SmoothWithin 1 f s x)
     (hm : ∀ᶠ y in 𝓝[s] x, f y ∈ t) (h : Riemannian Z) :
     pullWithin (g ∘ f) s h x = pullWithin f s (pullWithin g t h) x := by
   ext
@@ -154,7 +154,8 @@ lemma RegularWithin.eventually [RegularModel X ⊤] [CompleteSpace E]
     ∀ᶠ y in 𝓝[s] x, θ.RegularWithin P n s y := by
   have hi : ∀ᶠ y in 𝓝[s] x, (θ y).IsInvertible :=
     h.2.filter_mono (nhdsWithin_mono _ (subset_insert _ _))
-  filter_upwards [h.smoothSectionWithin.eventually ((regular_tangentBundle X).regularWithin.hom hP), hi] with y hv hi'
+  filter_upwards [h.smoothSectionWithin.eventually ((regular_tangentBundle X).regularWithin.hom
+    hP), hi] with y hv hi'
   exact regularWithin_of_invertible hv hi'
 
 lemma RegularWithin.smoothSectionWithin_inverse [CompleteSpace E]
@@ -166,10 +167,11 @@ lemma RegularWithin.pullWithin [RegularModel X ⊤] [RegularModel Y ⊤]
     [CompleteSpace E]
     {Q : VectorBundle Y V} {θ : Solder Y V} (h : θ.RegularWithin Q n t (f x))
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
-    (hf : SmoothWithin (n+1) f s x) (hm : ∀ᶠ y in 𝓝[s] x, f y ∈ t)
+    (hf : SmoothWithin (n + 1) f s x) (hm : ∀ᶠ y in 𝓝[s] x, f y ∈ t)
     (hi : (diffWithin f s x).IsInvertible) :
     (θ.pullWithin f s).RegularWithin (Q.pull f) n s x := by
-  have hv := Bundle.SmoothSectionWithin.pull' (p := f) h.smoothSectionWithin (hf.of_le (le_self_add)) hm
+  have hv := Bundle.SmoothSectionWithin.pull' (p := f) h.smoothSectionWithin (hf.of_le
+    (le_self_add)) hm
   rw [← Bundle.hom_pull] at hv
   exact regularWithin_of_invertible (hv.clm_comp (hf.smoothSectionWithin_diffWithin le_rfl hx hs))
     (h.isInvertible.comp hi)
@@ -177,9 +179,10 @@ lemma RegularWithin.pullWithin [RegularModel X ⊤] [RegularModel Y ⊤]
 lemma RegularAt.pull [RegularModel X ⊤] [RegularModel Y ⊤]
     [CompleteSpace E]
     {Q : VectorBundle Y V} {θ : Solder Y V} (h : θ.RegularAt Q n (f x))
-    (hf : SmoothAt (n+1) f x) (hi : (diff f x).IsInvertible) :
+    (hf : SmoothAt (n + 1) f x) (hi : (diff f x).IsInvertible) :
     (θ.pull f).RegularAt (Q.pull f) n x :=
-  RegularWithin.pullWithin h (mem_univ _) uniqueDiffOnLeaves_univ hf (.of_forall fun _ => mem_univ _) hi
+  RegularWithin.pullWithin h (mem_univ _) uniqueDiffOnLeaves_univ hf (.of_forall fun _ =>
+    mem_univ _) hi
 
 end Vector
 
@@ -210,7 +213,8 @@ lemma metric_rotate (k : X → G) (θ : Solder X V) :
 
 lemma RegularWithin.metric [FiniteDimensional ℝ E]
     (h : P.SmoothSolderWithin n θ s x) : θ.metric.SmoothMetricWithin n s x :=
-  (OrthogonalAction.smoothFiberMetric P V).smoothFiberMetricWithin.pull h.smoothSectionWithin h.isInvertible.injective
+  (OrthogonalAction.smoothFiberMetric P V).smoothFiberMetricWithin.pull h.smoothSectionWithin
+    h.isInvertible.injective
 
 lemma RegularWithin.rotate
     (h : P.SmoothSolderWithin n θ s x) (hk : P.SmoothBundleMapWithin Q n k s x) :
@@ -222,7 +226,8 @@ lemma RegularWithin.rotate
 lemma RegularWithin.metric_one [FiniteDimensional ℝ E]
     {θ : Solder X V} (h : θ.RegularWithin 1 n s x) :
     θ.metric.SmoothMetricWithin n s x :=
-  (Bundle.smoothFiberMetricWithin_const (.std V)).pull h.smoothSectionWithin h.isInvertible.injective
+  (Bundle.smoothFiberMetricWithin_const (.std V)).pull h.smoothSectionWithin
+    h.isInvertible.injective
 
 lemma Regular.metric [FiniteDimensional ℝ E]
     (h : P.SmoothSolder n θ) : θ.metric.SmoothMetric n :=
@@ -256,7 +261,8 @@ lemma RegularWithin.rotate_one
     (h : θ.RegularWithin 1 n s x) (hk : SmoothWithin n k s x) :
     (θ.rotate k).RegularWithin 1 n s x := by
   have h1 : (1 : Bundle X G).SmoothSolderWithin n θ s x := smoothSolderWithin_one.mpr h
-  exact smoothSolderWithin_one.mp (h1.rotate (Bundle.smoothFrameWithin_one.mpr hk).smoothBundleMapWithin)
+  exact smoothSolderWithin_one.mp (h1.rotate (Bundle.smoothFrameWithin_one.mpr
+    hk).smoothBundleMapWithin)
 
 lemma RegularAt.rotate_one
     (h : θ.RegularAt 1 n x) (hk : SmoothAt n k x) :
@@ -271,7 +277,7 @@ lemma Solder.RegularWithin.solder_pullWithin [RegularModel X ⊤] [RegularModel 
     {P : Bundle Y G} {θ : Solder Y V}
     (h : P.SmoothSolderWithin n θ t (f x))
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
-    (hf : SmoothWithin (n+1) f s x) (hm : ∀ᶠ y in 𝓝[s] x, f y ∈ t)
+    (hf : SmoothWithin (n + 1) f s x) (hm : ∀ᶠ y in 𝓝[s] x, f y ∈ t)
     (hi : (diffWithin f s x).IsInvertible) :
     (P.pull f).SmoothSolderWithin n (θ.pullWithin f s) s x :=
   h.pullWithin hx hs hf hm hi
@@ -281,31 +287,39 @@ namespace Bundle
 variable [RegularModel X ⊤] [RegularModel Y ⊤]
   {g : Riemannian X} {h : Riemannian Y}
 
-lemma SmoothFiberMetricWithin.pullWithin [FiniteDimensional ℝ E] (hh : h.SmoothMetricWithin n t (f x))
+lemma SmoothFiberMetricWithin.pullWithin [FiniteDimensional ℝ E] (hh
+  : h.SmoothMetricWithin n t (f x))
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
-    (hf : SmoothWithin (n+1) f s x) (hm : ∀ᶠ y in 𝓝[s] x, f y ∈ t)
+    (hf : SmoothWithin (n + 1) f s x) (hm : ∀ᶠ y in 𝓝[s] x, f y ∈ t)
     (hi : Function.Injective (diffWithin f s x)) :
     (h.pullWithin f s).SmoothMetricWithin n s x :=
   (hh.comp' (hf.of_le le_self_add) hm).pull (hf.smoothSectionWithin_diffWithin le_rfl hx hs) hi
 
 lemma SmoothFiberMetricAt.pullRiem [FiniteDimensional ℝ E] (hh : h.SmoothMetricAt n (f x))
-    (hf : SmoothAt (n+1) f x) (hi : Function.Injective (diff f x)) :
+    (hf : SmoothAt (n + 1) f x) (hi : Function.Injective (diff f x)) :
     (h.pull f).SmoothMetricAt n x :=
-  SmoothFiberMetricWithin.pullWithin hh (mem_univ _) uniqueDiffOnLeaves_univ hf (.of_forall fun _ => mem_univ _) hi
+  SmoothFiberMetricWithin.pullWithin hh (mem_univ _) uniqueDiffOnLeaves_univ hf (.of_forall fun
+    _ => mem_univ _) hi
 
 lemma SmoothFiberMetricWithin.crossRiem {y : Y} (hg : g.SmoothMetricWithin n s x)
     (hh : h.SmoothMetricWithin n t y) :
     (g.cross h).SmoothMetricWithin n (s ×ˢ t) (x,y) := by
-  have g₁ := SmoothFiberMetricWithin.comp (f := Prod.fst) (u := s ×ˢ t) (y := (x,y)) hg smoothWithin_fst (fun _ h => h.1)
-  have g₂ := SmoothFiberMetricWithin.comp (f := Prod.snd) (u := s ×ˢ t) (y := (x,y)) hh smoothWithin_snd (fun _ h => h.2)
+  have g₁ := SmoothFiberMetricWithin.comp (f := Prod.fst) (u := s ×ˢ t) (y :=
+    (x,y)) hg smoothWithin_fst (fun _ h => h.1)
+  have g₂ := SmoothFiberMetricWithin.comp (f := Prod.snd) (u := s ×ˢ t) (y :=
+    (x,y)) hh smoothWithin_snd (fun _ h => h.2)
   refine ⟨?_, (g₁.2.and g₂.2).mono (fun _ h => h.1.cross h.2)⟩
-  have π₁ := (smoothWithin_fst : SmoothWithin (n+1) _ _ _).smoothSectionWithin_diffWithin le_rfl (mem_univ (x,y)) uniqueDiffOnLeaves_univ
-  have π₂ := (smoothWithin_snd : SmoothWithin (n+1) _ _ _).smoothSectionWithin_diffWithin le_rfl (mem_univ (x,y)) uniqueDiffOnLeaves_univ
+  have π₁ := (smoothWithin_fst : SmoothWithin (n+1) _ _ _).smoothSectionWithin_diffWithin le_rfl
+    (mem_univ (x,y)) uniqueDiffOnLeaves_univ
+  have π₂ := (smoothWithin_snd : SmoothWithin (n+1) _ _ _).smoothSectionWithin_diffWithin le_rfl
+    (mem_univ (x,y)) uniqueDiffOnLeaves_univ
   rw [show diffWithin Prod.fst univ = _ from funext (diff_prod1 (X := X) (Y := Y))] at π₁
   rw [show diffWithin Prod.snd univ = _ from funext (diff_prod2 (X := X) (Y := Y))] at π₂
-  exact (g₁.smoothSectionWithin.gram_pull (π₁.mono (subset_univ _))).add (g₂.smoothSectionWithin.gram_pull (π₂.mono (subset_univ _)))
+  exact (g₁.smoothSectionWithin.gram_pull (π₁.mono (subset_univ _))).add
+    (g₂.smoothSectionWithin.gram_pull (π₂.mono (subset_univ _)))
 
-lemma SmoothFiberMetricAt.crossRiem {y : Y} (hg : g.SmoothMetricAt n x) (hh : h.SmoothMetricAt n y) :
+lemma SmoothFiberMetricAt.crossRiem {y : Y} (hg : g.SmoothMetricAt n x) (hh
+  : h.SmoothMetricAt n y) :
     (g.cross h).SmoothMetricAt n (x,y) := by
   have hg' : g.SmoothMetricWithin n univ x := hg
   have hh' : h.SmoothMetricWithin n univ y := hh
@@ -321,4 +335,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

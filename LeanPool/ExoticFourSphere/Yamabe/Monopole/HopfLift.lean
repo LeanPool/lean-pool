@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeCoverGroup
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-namespace OAI
+/-!
+# Monopole: Hopf Lift
+-/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Monopole.UniversalGaugeCover
 open Manifolds
@@ -79,4 +83,4 @@ public theorem smooth_homotopy_quot
 
 end Yamabe.Monopole.UniversalGaugeCover
 
-end OAI
+end ExoticFourSphere

@@ -25,11 +25,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Riemannian
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.MetricMeasure
 
-namespace OAI
-
 /-!
 Local compactness and extension over a puncture follow from the estimates in radial gauge.
 -/
+
+namespace ExoticFourSphere
 
 open scoped Yamabe.NormedInstances
 
@@ -139,7 +139,8 @@ theorem SmallEnergySolution.split {ε C : ℝ} {q : AugmentedEquation E4 W}
   have he : (base B).push SpinGaugeGroup.gauge = B := Bundle.push_gauge_vert h.rot
   refine ⟨he, ⟨hs, hpb, ?_⟩, ?_, ?_⟩
   · intro x hx
-    rw [← Bundle.smoothConnectionWithin_gauAdjProj hx (uniqueDiffOnLeaves_of_isOpen hs) ((hpb x hx).of_le le_top)]
+    rw [← Bundle.smoothConnectionWithin_gauAdjProj hx (uniqueDiffOnLeaves_of_isOpen hs) ((hpb x
+      hx).of_le le_top)]
     rw [← Bundle.adjointGaugeBundle_push_gauge, he]
     exact h.solves.conf.A x hx
   · change ((base B).push SpinGaugeGroup.gauge).positiveSpinors.SmoothSectionOn _ _ _
@@ -156,7 +157,8 @@ theorem LiftedFields.curvature (h : LiftedFields ρ B z y s) {x : E4} (hx : x �
   rw [adj_eq h]
   exact (Bundle.curvatureWithin_gauAdjProj (mem_univ x) uniqueDiffOnLeaves_univ
     (((h.regularConnection.pb x hx).of_le le_top).regularAt hn)
-    ((Bundle.smoothConnectionWithin_of_mem_nhds hn).mp ((h.regularConnection.conn x hx).of_le le_top))).symm
+    ((Bundle.smoothConnectionWithin_of_mem_nhds hn).mp ((h.regularConnection.conn x hx).of_le
+      le_top))).symm
 
 omit [FiniteDimensional ℝ W] in
 theorem LiftedFields.inGauge (h : LiftedFields ρ B z y s)
@@ -173,7 +175,8 @@ theorem LiftedFields.inGauge (h : LiftedFields ρ B z y s)
     exact this
   · intro x hx
     apply Prod.ext _ (hv hx)
-    have hu := ((hg' x hx).of_le (show 1 ≤ ⊤ from le_top)).smoothBundleMapAt (h.regularConnection.op.mem_nhds hx)
+    have hu := ((hg' x hx).of_le (show 1 ≤ ⊤ from le_top)).smoothBundleMapAt
+      (h.regularConnection.op.mem_nhds hx)
     have := Bundle.gaugeWithin_gauAdjProj (mem_univ x) uniqueDiffOnLeaves_univ hu z.A
     rw [← adj_eq h, Bundle.push_one, ← Bundle.adjointGaugeBundle_one] at this
     have eq : AdjointGaugeGroup.proj ∘ (fun x ↦ (g x)⁻¹) = SpinGaugeGroup.adj ∘ backGauge g :=
@@ -229,7 +232,8 @@ lemma near {X : Type} [TopologicalSpace X] [Space X] [Model X E4]
     have z : ‖θ.frame x j - E4.basis j‖ < d := by
       simpa [Solder.frame, h0] using hd
     exact (hcj.sub continuousAt_const).norm.eventually (ge_mem_nhds z)
-  · have hc := (h.metric_one.smoothWithin_relativeDensity (standard_rw ht)).continuousWithinAt.continuousAt hs
+  · have hc := (h.metric_one.smoothWithin_relativeDensity (standard_rw
+    ht)).continuousWithinAt.continuousAt hs
     have e : θ.metric x = Gram.std E4 := by
       change (Gram.std E4).pull (θ x) = _
       rw [h0]
@@ -259,7 +263,8 @@ lemma eventually_frameBounds
 lemma cov_rel {s : Set E4} {g : Riemannian E4} (hs : IsOpen s) (hg : g.SmoothMetricOn ⊤ s) :
     ChangeOfVariables volume g.volumeMeasure id s (g.relativeDensity fun _ ↦ Gram.std E4) := by
   refine (Riemannian.volumeMeasure_std E4) ▸ ?_
-  exact Riemannian.cov_relativeDensity hs.measurableSet (fun _ _ ↦ standard_rw (tangentBundle_self _)) hg
+  exact Riemannian.cov_relativeDensity hs.measurableSet (fun _ _ ↦
+    standard_rw (tangentBundle_self _)) hg
 
 omit [FiniteDimensional ℝ W] in
 lemma energy_transfer {s : Set E4} {q : AugmentedEquation E4 W}
@@ -293,7 +298,8 @@ lemma continuousOn_minus {s : Set E4} {q : AugmentedEquation E4 W}
   intro x hx
   have hn := hs.mem_nhds hx
   have ha : B.antiSelfDualForms.SmoothSectionAt ⊤ (q.Fminus B z.A) x := by
-    refine Equation.vw_FminusWithin (mem_univ x) uniqueDiffOnLeaves_univ (h.solves.b.regularAt hn) ?_ ?_
+    refine Equation.vw_FminusWithin (mem_univ x) uniqueDiffOnLeaves_univ (h.solves.b.regularAt
+      hn) ?_ ?_
     · rw [h.rot]
       exact (hq.equation.solder x hx).regularAt hn
     · exact (Bundle.smoothConnectionWithin_of_mem_nhds hn).mp (h.solves.conf.A x hx)
@@ -552,7 +558,8 @@ theorem finish_cloud
     (h : UniformJetBounds ρ U B z y (ball 0 r)) :
     ∃ (z' : Configuration (FilterLimit U.toFilter × E4)) (y' : FilterLimit U.toFilter × E4 → W)
       (k : I → E4 → SpinGaugeGroup),
-      (1 : Bundle _ SpinGaugeGroup).SmoothConfigAt ⊤ z' (.limitPoint, 0) ∧ SmoothAt ⊤ y' (.limitPoint, 0) ∧
+      (1 : Bundle _ SpinGaugeGroup).SmoothConfigAt ⊤ z' (.limitPoint, 0) ∧
+        SmoothAt ⊤ y' (.limitPoint, 0) ∧
       ∀ᶠ i in (U : Filter I),
         InGauge ρ (B i) (z i) (y i) (k i)
           (z' ∘ (.at i, ·)) (y' ∘ (.at i, ·)) (ball 0 r) := by
@@ -592,4 +599,4 @@ end Yamabe.Uhlenbeck.LocalCompactness
 
 end
 
-end OAI
+end ExoticFourSphere

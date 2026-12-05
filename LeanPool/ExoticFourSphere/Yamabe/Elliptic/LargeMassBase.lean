@@ -12,8 +12,6 @@ import Mathlib.Analysis.Normed.Ring.Units
 import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 
-namespace OAI
-
 /-!
 # Functional analytic tools for the massive parametrix
 
@@ -28,6 +26,8 @@ gives smallness even in the intermediate norm H^(m+1), by compactness. This make
 cutoff errors [L,χ] (of order only 1) small when patching to produce the global
 approximate right inverse.
 -/
+
+namespace ExoticFourSphere
 
 open scoped Yamabe.NormedInstances
 
@@ -360,4 +360,4 @@ end Yamabe.Elliptic.LargeMass
 
 end
 
-end OAI
+end ExoticFourSphere

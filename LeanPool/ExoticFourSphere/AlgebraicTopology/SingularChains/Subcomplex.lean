@@ -7,12 +7,14 @@ module
 
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.SingularChains.ExactSequence
 
-namespace OAI
-
-@[expose] public section
 /-!
 Subcomplexes and those commuting squares needed for inclusion/excision.
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
+
 namespace AlgebraicTopology.SingularChains
 open Set Function
 noncomputable section
@@ -27,7 +29,9 @@ instance : PartialOrder (Subcomplex C) := PartialOrder.lift scope (fun _ _ t => 
 lemma le_p {A B : Subcomplex C} : A ≤ B ↔ ∀ n, A.scope n ≤ B.scope n := Iff.rfl
 
 instance : Max (Subcomplex C) := ⟨fun A B => ⟨fun n => A.scope n ⊔ B.scope n, fun n x l => by
- obtain ⟨y, hy, z, hz, rfl⟩ := Submodule.mem_sup.mp l; rw [map_add]; exact Submodule.add_mem _ ((show A.scope n ≤ A.scope n⊔B.scope n from le_sup_left) (A.domain hy)) ((show B.scope n ≤ A.scope n⊔B.scope n from le_sup_right) (B.domain hz))⟩⟩
+ obtain ⟨y, hy, z, hz, rfl⟩ := Submodule.mem_sup.mp l; rw [map_add]; exact Submodule.add_mem _
+   ((show A.scope n ≤ A.scope n⊔B.scope n from le_sup_left) (A.domain hy)) ((show B.scope n
+   ≤ A.scope n⊔B.scope n from le_sup_right) (B.domain hz))⟩⟩
 instance : Min (Subcomplex C) :=
     ⟨fun A B => ⟨fun n => A.scope n ⊓ B.scope n, fun _ _ t => ⟨A.domain t.1, B.domain t.2⟩⟩⟩
 instance : Lattice (Subcomplex C) where
@@ -53,10 +57,12 @@ def quotientComplex : ChainComplex R where
  M n := C.M n ⧸ A.scope n
  d n := (A.scope (n+1)).mapQ (A.scope n) (C.d n) (fun _ h => A.domain h)
  sq n x := by
-   obtain ⟨z, rfl⟩ := Submodule.mkQ_surjective (A.scope _) x; change (A.scope n).mkQ (C.d n (C.d (n+1) z)) = 0; rw [C.sq, map_zero]
+   obtain ⟨z, rfl⟩ := Submodule.mkQ_surjective (A.scope _) x; change (A.scope n).mkQ (C.d n (C.d
+     (n+1) z)) = 0; rw [C.sq, map_zero]
 def quotientMap : ChainMap C A.quotientComplex := ⟨fun _ => (A.scope _).mkQ, fun _ _ => rfl⟩
 theorem shortExact : ShortExact A.inclusion A.quotientMap :=
-    ⟨fun _ => Subtype.val_injective, fun n => (A.scope n).mkQ_surjective, fun _ => LinearMap.exact_subtype_mkQ _⟩
+    ⟨fun _ => Subtype.val_injective, fun n => (A.scope n).mkQ_surjective, fun _ =>
+      LinearMap.exact_subtype_mkQ _⟩
 /-- preimage in co classes in chain coordinates. -/
 lemma quotient_eq_zero_iff {n x} : A.quotientMap.f n x = 0 ↔ x ∈ A.scope n :=
     Submodule.Quotient.mk_eq_zero _
@@ -64,11 +70,13 @@ lemma quotientMap_eq_iff {n x y} :
     A.quotientMap.f n x = A.quotientMap.f n y ↔ x-y ∈ A.scope n := Submodule.Quotient.eq _
 
 lemma relative_cycle_iff {n x} : A.quotientMap.f (n+1) x ∈ A.quotientComplex.Z
-    (n+1) ↔ C.d n x ∈ A.scope n := by rw [ChainComplex.cycle_succ_iff, ← A.quotientMap.comm, A.quotient_eq_zero_iff]
+    (n+1) ↔ C.d n x ∈ A.scope n := by rw [ChainComplex.cycle_succ_iff, ← A.quotientMap.comm,
+      A.quotient_eq_zero_iff]
 lemma relative_boundary_iff {n x} :
     A.quotientMap.f n x ∈ A.quotientComplex.boundarySubmodule n ↔ ∃ y, x-C.d n y ∈ A.scope n := by
  constructor; rintro ⟨t, b⟩
- · obtain ⟨y, rfl⟩ := A.shortExact.sur _ t; rw [← A.quotientMap.comm] at b; exact ⟨_, A.quotientMap_eq_iff.mp b.symm⟩
+ · obtain ⟨y, rfl⟩ := A.shortExact.sur _ t; rw [← A.quotientMap.comm] at b; exact ⟨_,
+   A.quotientMap_eq_iff.mp b.symm⟩
  rintro ⟨y, h⟩; exact ⟨_, (A.quotientMap.comm n y).symm.trans (A.quotientMap_eq_iff.mpr h).symm⟩
 
 variable {A B}
@@ -100,4 +108,4 @@ end AlgebraicTopology.SingularChains
 
 end
 
-end OAI
+end ExoticFourSphere

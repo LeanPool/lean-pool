@@ -16,11 +16,9 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic.LinearCombination
 
-namespace OAI
-
 /-! # Hardy estimate: currents, cutoff and pointwise inequality -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 open MeasureTheory Filter Set
@@ -161,8 +159,8 @@ private theorem form_lower {b : ℝ} (b0 : 0 ≤ b) (b1 : b ≤ 1) (x y : ℝ) :
   linear_combination (1-b) * h0 + b * h1 + (0.84*b*(1-b)) * sq_nonneg x
 
 private theorem wt_term (x p q : ℝ) {u d w dw : ℝ}
-    (un : 0 ≤ u) (dn : 0 ≤ d) (disc : (p-q)^2 ≤ u*d)
-    (weight : (w = 1 ∧ dw = 0) ∨ (w = u ∧ dw = 2*p)) :
+    (un : 0 ≤ u) (dn : 0 ≤ d) (disc : (p - q) ^2 ≤ u * d)
+    (weight : (w = 1 ∧ dw = 0) ∨ (w = u ∧ dw = 2 * p)) :
     0 ≤ dw*(q+x*u) + w*(0.6*x^2*u + 3*d) := by
   rcases weight with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
   · rw [zero_mul, zero_add]
@@ -171,7 +169,7 @@ private theorem wt_term (x p q : ℝ) {u d w dw : ℝ}
       sq_nonneg (p-3*(p-q)) / 3 + 3 * disc + 5 * sq_nonneg (p+0.6*x*w) / 3
 
 private theorem cutoff_cost (y t p q : ℝ) {u d : ℝ}
-    (un : 0 ≤ u) (dn : 0 ≤ d) (disc : (p-q)^2 ≤ u*d) :
+    (un : 0 ≤ u) (dn : 0 ≤ d) (disc : (p - q) ^2 ≤ u * d) :
     0 ≤ 2*t*y*(q-p) + 0.05*y^2*u + 20*t^2*d := by
   rcases eq_or_lt_of_le un with hz | hp
   · have : q-p = 0 := by
@@ -184,10 +182,10 @@ private theorem cutoff_cost (y t p q : ℝ) {u d : ℝ}
     linear_combination 0.05 * sq_nonneg (y*u-20*t*(p-q)) + (20*t^2)*disc
 
 private theorem slot {x y t p q u d w dw b E : ℝ}
-    (un : 0 ≤ u) (dn : 0 ≤ d) (disc : (p-q)^2 ≤ u*d)
+    (un : 0 ≤ u) (dn : 0 ≤ d) (disc : (p - q) ^2 ≤ u * d)
     (b0 : 0 ≤ b) (b1 : b ≤ 1)
-    (weight : (w = 1 ∧ dw = 0) ∨ (w = u ∧ dw = 2*p))
-    (herr : |y - b*(t*x)| ≤ E)
+    (weight : (w = 1 ∧ dw = 0) ∨ (w = u ∧ dw = 2 * p))
+    (herr : |y - b * (t *x)| ≤ E)
     (wn : 0 ≤ w) :
     w*(2*t*(t*x+y)*p + 0.78*(t*x+y)^2*u)
       + 0.01*w*u*y^2 ≤
@@ -212,12 +210,12 @@ and error data are in squared units as in `Jet`. -/
 public theorem estimate
     {x y p q dw : Fin 4 → ℝ} {t w u v d Q f k b E : ℝ}
     (jet : Jet u v d p q)
-    (dir : d ≤ f + 10^(-6:ℤ)*v)
-    (div : v ≤ Q + d + k*u)
+    (dir : d ≤ f + 10 ^ (-6 :ℤ)*v)
+    (div : v ≤ Q + d + k * u)
     (wn : 0 ≤ w)
-    (wt : ∀ i, (w = 1 ∧ dw i = 0) ∨ (w = u ∧ dw i = 2*p i))
+    (wt : ∀ i, (w = 1 ∧ dw i = 0) ∨ (w = u ∧ dw i = 2 * p i))
     (b0 : 0 ≤ b) (b1 : b ≤ 1)
-    (cutoff : ∀ i, |y i - b*(t*x i)| ≤ E) :
+    (cutoff : ∀ i, |y i - b * (t *x i)| ≤ E) :
     0.005 * w * (t^2*v + u * ∑ i, y i ^ 2) ≤
     (∑ i, (2*t*y i*w + t^2*dw i)*(q i+x i*u)) +
     t^2*w*(Q + ∑ i, (2*x i^2*u + x i*(2*p i))) +
@@ -263,7 +261,8 @@ private theorem integrate_d {s K : Set E4} {f : E4 → ℝ}
   have hcpt : HasCompactSupport f :=
     .of_support_subset_isCompact hK (fun x hx => by_contra fun h => hx (hz x h))
   have hd : Integrable (d i f) := by
-    exact ((hc.continuous_fderiv one_ne_zero).clm_apply continuous_const).integrable_of_hasCompactSupport
+    exact ((hc.continuous_fderiv one_ne_zero).clm_apply
+      continuous_const).integrable_of_hasCompactSupport
       (hcpt.fderiv_apply ℝ (E4.basis i))
   refine ⟨hd.restrict, ?_⟩
   rw [setIntegral_eq_integral_of_forall_compl_eq_zero]
@@ -652,7 +651,7 @@ private lemma test_diverg (hx : x ∈ region true r) :
     d_mul (dφ.fun_pow 2) dw, d_sq dφ, d_add dq (dr.fun_mul du), d_mul dr du]
 
 omit h hc in
-private lemma weight {i : Fin 4} {p : ℝ} (hp : d i u x = 2*p) :
+private lemma weight {i : Fin 4} {p : ℝ} (hp : d i u x = 2 * p) :
     (w x = 1 ∧ d i w x = 0) ∨ (w x = u x ∧ d i w x = 2*p) := by
   rcases hw with rfl | rfl
   · left; simp [d]
@@ -680,8 +679,8 @@ public lemma energy_le (hx : x ∈ region true r) :
 
 omit h hc hw in
 private lemma grad_sq {a p b w dw : ℝ} (t y : ℝ)
-    (ha : 0 ≤ a) (hb : 0 ≤ b) (hp : p^2 ≤ a*b)
-    (weight : (w = 1 ∧ dw = 0) ∨ (w = a ∧ dw = 2*p)) :
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hp : p ^ 2 ≤ a * b)
+    (weight : (w = 1 ∧ dw = 0) ∨ (w = a ∧ dw = 2 * p)) :
     ((2*t*y*w + t^2*dw)*a + t^2*w*(2*p))^2 ≤
     (t^2*w*a) * (64 * (w * (t^2*b + a*y^2))) := by
   have p4 : (dw*a + w*(2*p))^2 ≤ 16*w^2*a*b := by
@@ -724,4 +723,4 @@ end Yamabe.Uhlenbeck.Estimates.Hardy
 
 end
 
-end OAI
+end ExoticFourSphere

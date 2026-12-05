@@ -11,8 +11,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Forms
 public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
-namespace OAI
-
 /-!
 # Pointwise geometry of the shear metric interpolation
 
@@ -20,6 +18,8 @@ namespace OAI
 The metric uses the tangent maps tilt and d(drift) with the normal
 and transverse recipes, respectively.
 -/
+
+namespace ExoticFourSphere
 
 /-!
 ## Estimates for turning off a shear
@@ -253,7 +253,8 @@ private def subCLM (d : ℝ) : Plane →L[ℝ] ℝ :=
 public lemma smoothAt_corrected (d : ℝ) (hf : ContDiff ℝ ∞ f) (z : Collar Cyl) :
     SmoothAt ⊤ (corrected d f) z :=
   ((SmoothAt.of_contDiff (subCLM d).contDiff).comp
-    (smoothAt_snd.fst.prodMk ((SmoothAt.of_contDiff hf).comp smoothAt_momentum))).prodMk smoothAt_snd.snd
+    (smoothAt_snd.fst.prodMk ((SmoothAt.of_contDiff hf).comp smoothAt_momentum))).prodMk
+      smoothAt_snd.snd
 
 public lemma diff_corrected (d : ℝ) (hf : ContDiff ℝ ∞ f) (z : Collar Cyl) (v : Four) :
     diff (corrected d f) z v =
@@ -329,7 +330,8 @@ variable {w : X → Alternating (ℝ × ℝ) ℝ 2} {a : X → UnitAddCircle}
 
 variable {f : ℝ → ℝ} {z : Collar X} {m g : X → Gram Plane} {K L : ℝ}
 
-@[expose] public noncomputable def driftMetric (w : X → Alternating Plane ℝ 2) (a : X → UnitAddCircle)
+@[expose] public noncomputable def driftMetric (w : X → Alternating Plane ℝ 2) (a : X →
+  UnitAddCircle)
     (g : X → Gram Plane) (f : ℝ → ℝ) (z : Collar X) : Gram Four :=
   (g (drift w a f z)).pull (diff (drift w a f) z)
 
@@ -355,7 +357,7 @@ public lemma DriftBounds.hardy_normal {B : ℝ} (hd : DriftBounds w a f z)
     (hk : 1 ≤ K) (hm : Moving w a m g K (probe f z))
     (hf : Warp s C f) (hp : |z.1.1| ≤ 1)
     (he : g₀ = gN.pull (tilt a (deriv f z.1.1) z) + driftMetric w a g f z)
-    (hN : ∀ v, z.1.1 ^ 2 * gN v v ≤ B * ‖v‖^2) (v : Plane) :
+    (hN : ∀ v, z.1.1 ^ 2 * gN v v ≤ B * ‖v‖ ^2) (v : Plane) :
     z.1.1 ^ 2 * g₀ (v,0) (v,0) ≤ (B + K * C^2) * ‖v‖^2 := by
   have hv : tilt a (deriv f z.1.1) z (v,0) = v := by simp [tilt_apply]
   rw [he, add_mul, metric_split, hv, mul_add]
@@ -365,7 +367,8 @@ public lemma DriftBounds.hardy_normal {B : ℝ} (hd : DriftBounds w a f z)
   have hk0 : 0 ≤ K := zero_le_one.trans hk
   apply (mul_le_mul_of_nonneg_left h (sq_nonneg _)).trans
   rw [mul_pow, mul_assoc K (C^2)]
-  apply (mul_le_of_le_one_left (by positivity) (by simpa using sq_le_sq.mpr (hp.trans (le_abs_self 1)))).trans
+  apply (mul_le_of_le_one_left (by positivity) (by simpa using sq_le_sq.mpr (hp.trans
+    (le_abs_self 1)))).trans
   exact mul_le_mul_of_nonneg_left
     (mul_le_mul (sq_le_sq.mpr ((hf.slope _).trans (le_abs_self _)))
       (sq_le_sq.mpr ((norm_fst_le v).trans (le_abs_self _)))
@@ -382,7 +385,7 @@ public lemma DriftBounds.hardy_transverse (hd : DriftBounds w a f z)
     (hm : Moving w a m g K (probe f z)) (ha : HasAngularDerivativeBound a g L (drift w a f z))
     (hf : Warp s C f)
     (he : g₀ = gN.pull (tilt a (deriv f z.1.1) z) + driftMetric w a g f z)
-    (hN : ∀ r, gN (0,r) (0,r) ≤ 2 * r^2) (v : Plane) :
+    (hN : ∀ r, gN (0, r) (0, r) ≤ 2 * r ^2) (v : Plane) :
     g₀ (0,v) (0,v) ≤ (2 * C^2 * L * K + K) * m z.2 v v := by
   have hv : tilt a (deriv f z.1.1) z (0,v) = (0, deriv f z.1.1 * da a z (0,v)) := by
     rw [tilt_apply]; exact Prod.ext rfl (zero_add _)
@@ -400,4 +403,4 @@ public lemma DriftBounds.hardy_transverse (hd : DriftBounds w a f z)
 
 end Yamabe.Surgery.ProductGeometry.Shear
 
-end OAI
+end ExoticFourSphere

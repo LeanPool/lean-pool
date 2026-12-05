@@ -10,14 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.CliffordSymbol
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeSDNode
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-namespace OAI
-
-@[expose] public section
-
-noncomputable section
-
-namespace Yamabe.Monopole
-
 /-!
 The quadratic moment map, with values in self-dual gauge components.
 In coordinate order `01+23, 02−13, 03+12`, the components are `m, re n, im n`
@@ -25,6 +17,14 @@ with `m` evaluated on a gauge generator by the real quadratic form
 of the corresponding Hermitian generator; and `n` by the conjugate of
 `Ω(v, t·v)`. This file also treats its symmetric polarization.
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
+
+noncomputable section
+
+namespace Yamabe.Monopole
 
 namespace Spinor
 
@@ -41,9 +41,9 @@ theorem act_cliff' (t : GaugeAlgebra) (x : E4) (v : Spinor) :
     (LinearMap.toContinuousLinearMap.toLinearMap.comp
       (LinearMap.mk₂ ℝ (fun v w => DualityComponents.ofFun fun i => GaugeAlgebra.ofFun fun a =>
         -⟪cliff (E4.basis i.succ) (act (GaugeAlgebra.basis a) v), w⟫) ?_ ?_ ?_ ?_))
-  · intros; ext; simp [inner_add_left]; exact add_comm ..
+  · intros; ext; simp [inner_add_left, add_comm]
   · intros; ext; simp [real_inner_smul_left]
-  · intros; ext; simp [inner_add_right]; exact add_comm ..
+  · intros; ext; simp [inner_add_right, add_comm]
   · intros; ext; simp [real_inner_smul_right]
 
 /-- The quadratic moment map. -/
@@ -59,7 +59,8 @@ theorem momentB_apply :
 theorem inner_momentB :
     ⟪momentB v w i, t⟫ = ⟪-(cliff (E4.basis i.succ) (act t v)), w⟫ := by
   rw [← GaugeAlgebra.basis.sum_repr' t]
-  simp only [inner_sum, real_inner_smul_right, GaugeAlgebra.inner_basis_right, momentB_apply, map_sum,
+  simp only [inner_sum, real_inner_smul_right, GaugeAlgebra.inner_basis_right, momentB_apply,
+    map_sum,
     map_smul, _root_.sum_apply, _root_.smul_apply, inner_neg_left, sum_inner,
     real_inner_smul_left, mul_neg, Finset.sum_neg_distrib]
 
@@ -147,4 +148,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

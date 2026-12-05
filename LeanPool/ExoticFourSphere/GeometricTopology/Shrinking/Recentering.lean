@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.GeometricTopology.Shrinking.Diagram
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
 
-namespace OAI
+/-!
+# Shrinking: Recentering
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -16,7 +20,6 @@ namespace GeometricTopology.Shrinking
 open Set Function Topology TopologicalSpace Metric Filter
 open scoped NNReal
 
-set_option autoImplicit false
 noncomputable section
 
 variable {X E : Type*} [TopologicalSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -50,7 +53,8 @@ theorem push {x y : E} (d : dist y x < r) :
     rw [ContinuousLinearMap.nnnorm_id, inv_one]; exact_mod_cast f
   refine ⟨g.toHomeomorph F k, ?_, fun z b => ?_⟩
   · change x + θ x • m = y; rw [show θ x = r by simp [θ, h.le]]; simp [m, h.ne']
-  change z + θ z • _ = _; rw [show θ z = 0 from max_eq_right (sub_nonpos.mpr (le_of_not_gt b))]; simp
+  change z + θ z • _ = _; rw [show θ z = 0 from max_eq_right (sub_nonpos.mpr (le_of_not_gt b))];
+    simp
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
 theorem preserves_box {U : Set E} (t : E ≃ₜ E) (h : U ⊆ closedUnitBall E)
@@ -65,7 +69,8 @@ The map in `push` is only TOP. In the `center` case this also recenters as far a
 theorem recenter (h : ball b.val r ⊆ closedUnitBall E) (d : dist a b < r) :
     ∃ t : Ball E ≃ₜ Ball E, t b = a ∧ ∀ x, r ≤ dist x b → t x = x := by
   obtain ⟨t, u, v⟩ := push (x := b.val) (y := a.val) (r := r) d
-  exact ⟨t.subtype (preserves_box t h v), Subtype.ext u, fun x k => Subtype.ext (v x.val (not_lt.mpr k))⟩
+  exact ⟨t.subtype (preserves_box t h v), Subtype.ext u, fun x k =>
+    Subtype.ext (v x.val (not_lt.mpr k))⟩
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
 lemma dist_zero (x : Ball E) :
@@ -81,13 +86,15 @@ theorem recenter_all (x : Ball E) (h : x ∉ rim) :
 omit [FiniteDimensional ℝ E] in
 lemma some_radius (u : b ∉ rim) : ∀ᶠ r : ℝ in 𝓝 0, ball b.val r ⊆ closedUnitBall E := by
   have V : (closedUnitBall E) ∈ 𝓝 b.val := mem_interior_iff_mem_nhds.mp (by
-    rw [closedUnitBall, interior_closedBall _ one_ne_zero]; exact mem_ball_zero_iff.mpr ((within_ball b).1 u))
+    rw [closedUnitBall, interior_closedBall _ one_ne_zero]; exact mem_ball_zero_iff.mpr
+      ((within_ball b).1 u))
   obtain ⟨r, j, k⟩ := Metric.mem_nhds_iff.mp V
-  exact ((gt_mem_nhds j) : {x : ℝ | _} ∈ 𝓝 _).mono fun t a => subset_trans (ball_subset_ball (show t < r from a).le) k
+  exact ((gt_mem_nhds j) : {x : ℝ | _} ∈ 𝓝 _).mono fun t a => subset_trans (ball_subset_ball
+    (show t < r from a).le) k
 
 end
 end GeometricTopology.Shrinking
 
 end
 
-end OAI
+end ExoticFourSphere

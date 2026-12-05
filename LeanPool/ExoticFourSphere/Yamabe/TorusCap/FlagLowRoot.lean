@@ -9,9 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.FlagEuler
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.LowModes.LowRepresentation
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.ActionOperations
 
-namespace OAI
+/-!
+# Torus Cap: Flag Low Root
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 public section
 open Yamabe.Manifolds Yamabe.Monopole Yamabe.Gauge
@@ -28,7 +31,8 @@ variable
 /-- Euler comparison for the low-root row. -/
 theorem FlagSide.eulerZLow
     (side : FlagSide πb inc τ) :
-    Nonempty (EulerProblem inc ((LowModes.lowTransverseRepresentation t).pull τ) (2 ^ t.roots.card)) := by
+    Nonempty (EulerProblem inc ((LowModes.lowTransverseRepresentation t).pull τ) (2 ^
+      t.roots.card)) := by
   refine side.euler _ (.refl ..) (fun i => (LowModes.lowerAxis t i).coeff) ?_ 2 (.inr rfl) ?_ ?_
   · intro i j h
     have : j.val ≠ i.val := fun e => h (Subtype.ext e)
@@ -39,10 +43,11 @@ theorem FlagSide.eulerZLow
   · intro h d hd v i
     change ((LowModes.lowTransverseRepresentation t).lin (τ h) v) i = _ * v i
     rw [hd]
-    simp [LowModes.lowTransverseRepresentation, LowModes.transverseCharacter, Axis.tchar_diag, Axis.char]
+    simp [LowModes.lowTransverseRepresentation, LowModes.transverseCharacter, Axis.tchar_diag,
+      Axis.char]
 
 end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

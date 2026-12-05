@@ -8,18 +8,18 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.E4.Quaternion
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorScalar
 
-namespace OAI
+/-! The Clifford symbol in positive and negative chirality of the coupled Dirac operator.
+Both matter spaces are identified with `Spinor` in local frames. Our quaternion basis
+is `1,i,j,ji`; in particular the symbol acts by left multiplication. The symbol
+from negative to positive spinors is the negative adjoint. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 noncomputable section
 
 namespace Yamabe.Monopole
-
-/-! The Clifford symbol in positive and negative chirality of the coupled Dirac operator.
-Both matter spaces are identified with `Spinor` in local frames. Our quaternion basis
-is `1,i,j,ji`; in particular the symbol acts by left multiplication. The symbol
-from negative to positive spinors is the negative adjoint. -/
 
 open scoped Quaternion RealInnerProductSpace
 
@@ -158,7 +158,8 @@ theorem trace_apply (P : E4 →L[ℝ] Spinor) :
   symbolTrace_smulRight ..
 
 @[simp] theorem cliff'_tri : cliff' x (tri v) = tri (cliff' x v) := by simp [cliff'_apply]
-@[simp] theorem cliff'_charged : cliff' x (charged v) = charged (cliff' x v) := by simp [cliff'_apply]
+@[simp] theorem cliff'_charged : cliff' x (charged v) = charged (cliff' x v)
+  := by simp [cliff'_apply]
 
 /-- Trace of a 1-form against Clifford multiplication. -/
 def «trace'» : (E4 →L[ℝ] Spinor) →L[ℝ] Spinor := symbolTrace E4.basis cliff'
@@ -183,4 +184,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,9 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.LowModes.Flag
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusCharacters
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DivisorCharacter
 
-namespace OAI
+/-!
+# Low Modes: Low Representation
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 public noncomputable section
 
@@ -37,4 +40,4 @@ end Yamabe.TorusCap.LowModes
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -29,8 +29,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.OrientationRegularity
 import Mathlib.Tactic.Choose
 import Mathlib.Order.Filter.Ultrafilter.Basic
 
-namespace OAI
-
 /-!
 # Compactification on canonical bundles
 
@@ -40,13 +38,14 @@ convergence with bubbles forgotten. Negative charge on node C also
 forces the trilinear spinor to be nonzero in every solution.
 -/
 
+namespace ExoticFourSphere
+
 noncomputable section
 
 namespace Yamabe.Continuation.PerturbedEquations.CompactificationProof
 open Filter Topology Manifolds Sobolev Gauge Monopole RoundSphere Clutching ResolventProbe
 
 open scoped Yamabe.NormedInstances
-set_option autoImplicit false
 
 venue X (Rn 4)
 variable [CompactSpace X] [ConnectedSpace X] [Boundaryless X]
@@ -61,7 +60,8 @@ variable {q : Equation X} {g : L → Source P} {w : L → ℝ}
 private theorem rk_val_sum {A E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {p : (A → E) → Prop} [HilbertSections.Linear p] (f : L → HilbertSections p) :
     (∑ i, f i).val = ∑ i, (f i).val :=
-  map_sum (⟨⟨HilbertSections.val, HilbertSections.val_zero⟩, HilbertSections.val_add⟩ : HilbertSections p →+ (A → E)) f _
+  map_sum (⟨⟨HilbertSections.val, HilbertSections.val_zero⟩, HilbertSections.val_add⟩
+    : HilbertSections p →+ (A → E)) f _
 
 omit [ConnectedSpace X] [MeasurableSpace X] [BorelSpace X] in
 theorem forced_iff (hr : B.rotationBundle = P) (hq : q.RegularBackground P)
@@ -70,7 +70,8 @@ theorem forced_iff (hr : B.rotationBundle = P) (hq : q.RegularBackground P)
   subst P
   rw [← HilbertSections.val_injective.eq_iff, HilbertSections.val_zero]
   have hB : B.Regular ⊤ := Fact.out
-  simp only [forced, perturb, HilbertSections.val_add, Q_val B m hq, rk_val_sum, HilbertSections.val_smul,
+  simp only [forced, perturb, HilbertSections.val_add, Q_val B m hq, rk_val_sum,
+    HilbertSections.val_smul,
     Source.configurationOperator_val _ hB rfl hq]
 
 omit [ConnectedSpace X] [MeasurableSpace X] [BorelSpace X] in
@@ -131,7 +132,8 @@ theorem orbit_eq {c d : Configuration X} (hc : B.SmoothConfig ⊤ c)
     ⟨a, SobolevGaugeGroup.sobolevGauge_of_smooth B (m+2) ha.2 (ha.1.of_le le_top)⟩
   apply (configurationAction B (m+1)).q_eq_q.mpr
   refine ⟨b, ?_⟩
-  have h : configuration ((configurationAction B (m+1)).act b (toConfigurationSpace B (m+1) c)) = d := by
+  have h : configuration ((configurationAction B (m+1)).act b (toConfigurationSpace B (m+1) c))
+    = d := by
     rw [config_configurationAction_act, config_toConfigurationSpace (sobolevConfig_of_xSm hc)]
     exact hd
   rw [← h, toConfigurationSpace_cfg]
@@ -151,13 +153,15 @@ theorem orbit_tendsto {I : Type} {l : Filter I} {c : I → Configuration X} {c�
     cases p with
     | limitPoint => exact (hd₀ (Set.mem_univ x)).symm
     | «at» => rfl
-  have hx (x : X) : B.ConfigFamilyAt ⊤ (FilterLimit.extend c' c₀) (.limitPoint : FilterLimit l) x := by
+  have hx (x : X) : B.ConfigFamilyAt ⊤ (FilterLimit.extend c' c₀) (.limitPoint
+    : FilterLimit l) x := by
     rw [ext]
     have hxa := hd.smoothConfigAt (x := (.limitPoint, x))
       ((hV.prod isOpen_univ).mem_nhds ⟨hm, Set.mem_univ x⟩)
     exact ⟨Bundle.connectionFamilyWithin_param_iff_smoothConnectionWithin.mpr hxa.A, hxa.v⟩
   have ht : Tendsto (fun i => orbit B m (c' i)) l (𝓝 (orbit B m c₀)) :=
-    ((configurationAction B (m+1)).continuous_q.tendsto _).comp (tendsto_toConfigurationSpace Fact.out _ hx)
+    ((configurationAction B (m+1)).continuous_q.tendsto _).comp (tendsto_toConfigurationSpace
+      Fact.out _ hx)
   refine ht.congr' (heav.mono ?_)
   rintro i ⟨a, ha, har, e⟩
   exact (orbit_eq (hc i) ⟨fun _ => ha.smoothBundleMapAt univ_mem, har⟩
@@ -167,14 +171,16 @@ theorem orbit_tendsto {I : Type} {l : Filter I} {c : I → Configuration X} {c�
 
 omit [ConnectedSpace X] in
 theorem tri_nonzero (hr : B.rotationBundle = P)
-    {q : Equation X} (hq : q.RegularBackground P) (hk : charge q.solderForm.orient B.adjointGaugeBundle ≤ target)
+    {q : Equation X} (hq : q.RegularBackground P) (hk : charge q.solderForm.orient
+      B.adjointGaugeBundle ≤ target)
     {g : L → Source P} {w : L → ℝ} {x : ConfigurationSpace B (m+1)} (hs : forced g q w x = 0) :
     x ∈ trilinearLocus B (m+1) := by
   by_contra hx
   subst P
   have hB : B.Regular ⊤ := Fact.out
   have hz : monopoleMap B q m x = 0 := by
-    simpa only [forced, Source.configurationOperator_zero _ hB rfl hq hx, smul_zero, Finset.sum_const_zero,
+    simpa only [forced, Source.configurationOperator_zero _ hB rfl hq hx, smul_zero,
+      Finset.sum_const_zero,
       add_zero] using hs
   have hop := (Q_eq_zero_iff B m hq x).mp hz
   apply (negative_of_le_target hk 2).not_ge
@@ -200,19 +206,22 @@ section
 variable {r : RoundGeometry P} (G : Observations.SeparatingFamily P (Set.range r.canonical) m)
 
 def obs (k : K) : Orbit r m k → ℕ → ℝ :=
-  Quotient.lift (fun x : ConfigurationSpace (r.canonical k) (m+1) => G.values (r.canonical k) (configuration x)) (by
+  Quotient.lift (fun x : ConfigurationSpace (r.canonical k) (m+1) =>
+    G.values (r.canonical k) (configuration x)) (by
     rintro x _ ⟨a, rfl⟩
     exact (G.invariant (r.canonical_rot k) a x).symm)
 
 omit [MeasurableSpace X] [BorelSpace X] [ConnectedSpace X] [Boundaryless X] in
 theorem continuous_obs (k : K) : Continuous (obs G k) := by
-  have h : IsQuotientMap (configurationAction (r.canonical k) (m+1)).orbitProjection := isQuotientMap_quotient_mk'
+  have h : IsQuotientMap (configurationAction (r.canonical k) (m+1)).orbitProjection :=
+    isQuotientMap_quotient_mk'
   exact h.continuous_iff.mpr (G.continuous (r.canonical_rot k))
 
 omit [MeasurableSpace X] [BorelSpace X] [ConnectedSpace X] [Boundaryless X] in
 theorem obs_orbit (k : K) {c : Configuration X} (hc : (r.canonical k).SmoothConfig ⊤ c) :
     obs G k (orbit (r.canonical k) m c) = G.values (r.canonical k) c :=
-  congrArg (G.values (r.canonical k)) (config_toConfigurationSpace (sobolevConfig_of_xSm (m := m+1) hc))
+  congrArg (G.values (r.canonical k)) (config_toConfigurationSpace (sobolevConfig_of_xSm (m :=
+    m+1) hc))
 
 omit [ConnectedSpace X] in
 /-- Bundle-theoretic setting up to canonicalization. -/
@@ -251,7 +260,8 @@ end
 
 section
 variable {r : RoundGeometry P} {q : ℝ → Equation X}
-  (hq : Equation.RegularFamily P q) (ho : ∀ t, (q t).solderForm.orient = r.solderForm.orient) (hm : UniformMaximumBound P q)
+  (hq : Equation.RegularFamily P q) (ho : ∀ t, (q t).solderForm.orient
+    = r.solderForm.orient) (hm : UniformMaximumBound P q)
   {g : L → Source P} {I : Type} {l : Ultrafilter I}
   {t : I → ℝ} {w : I → L → ℝ} {t₀ : ℝ} {w₀ : L → ℝ}
   (ht : Tendsto t l (𝓝 t₀)) (hw : Tendsto w l (𝓝 w₀))
@@ -350,7 +360,8 @@ public theorem exists_compactification (r : RoundGeometry P) (q : ℝ → Equati
     (hm : UniformMaximumBound P q)
     (m : ℕ) [HighOrder m] :
     Nonempty (Compactification r q m) := by
-  obtain ⟨G⟩ := Observations.exists_separatingFamily m r.smoothBundle (Set.countable_range r.canonical)
+  obtain ⟨G⟩ := Observations.exists_separatingFamily m r.smoothBundle (Set.countable_range
+    r.canonical)
   exact ⟨{
     obs := obs G
     continuous_obs := continuous_obs G
@@ -370,4 +381,4 @@ end Yamabe.Continuation.PerturbedEquations.CompactificationProof
 
 end
 
-end OAI
+end ExoticFourSphere

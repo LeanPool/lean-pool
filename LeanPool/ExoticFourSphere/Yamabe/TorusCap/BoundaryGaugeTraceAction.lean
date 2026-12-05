@@ -7,9 +7,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryGauge.Action
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.InteriorProblem
 
-namespace OAI
+/-!
+# Torus Cap: Boundary Gauge Trace Action
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 public noncomputable section
 namespace Yamabe.TorusCap
@@ -25,4 +28,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

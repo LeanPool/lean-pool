@@ -8,8 +8,6 @@ module
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-namespace OAI
-
 /-!
 # Fiberwise metric algebra: definitions
 
@@ -18,6 +16,8 @@ a separate positivity predicate, to describe (Euclidean) metrics on fibers.
 Operations are total, without finite-dimensionality or positivity
 arguments; their mathematical properties can require both.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -95,4 +95,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

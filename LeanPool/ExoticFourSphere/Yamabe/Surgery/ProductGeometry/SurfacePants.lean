@@ -7,15 +7,13 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ProductGeometry.SurfaceStatic
 
-namespace OAI
-
 /-!
 Symmetry of the static recipe. On bands we differentiate the affine
 formula in cuff coordinates (lifted angle). Off all bands reduce to
 symmetry of the hyperbolic pants.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Surgery.ProductGeometry
@@ -30,7 +28,8 @@ local notation "B" => ℝ × ℝ
 theorem static_lift (i : Fin 3) {z : B} (hz : |z.1| < width) :
     SurfaceCalibration.pull (diff (cuffL i) z) (pantsStatic (cuffL i z)) = converted 0 z.1 := by
   change SurfaceCalibration.pull (diff (cuff i ∘ wrap) z) (pantsStatic (cuff i (wrap z))) = _
-  rw [diff_comp ((cuff_invLocalDiffeomorphismAt i hz).smoothAt.of_le le_top) ((smooth_wrap z).of_le le_top),
+  rw [diff_comp ((cuff_invLocalDiffeomorphismAt i hz).smoothAt.of_le le_top) ((smooth_wrap
+    z).of_le le_top),
     diff_wrap, SurfaceCalibration.pull_comp, SurfaceCalibration.pull_id]
   exact pantsStatic_cuff i hz
 
@@ -61,12 +60,14 @@ theorem static_symm_lift (σ : Equiv.Perm (Fin 3)) (b : Bool) {s : ℤ}
     rw [Function.comp_apply, Function.comp_apply, ty]
     exact symm_cuff i b σ y.1 y.2 hy
   have d := diff_congr e
-  rw [diff_comp ((smooth_symm σ b _).of_le le_top) ((cuffL_localDiffeomorphismAt i hz).smoothAt.of_le le_top),
+  rw [diff_comp ((smooth_symm σ b _).of_le le_top) ((cuffL_localDiffeomorphismAt i
+    hz).smoothAt.of_le le_top),
     diff_comp ((cuffL_localDiffeomorphismAt (σ i) hT).smoothAt.of_le le_top) sa, dT] at d
 
   -- Compare after pulling along the invertible derivative of this chart.
   apply pull_injective (cuffL_localDiffeomorphismAt i hz)
-  rw [SurfaceCalibration.pull_signed, static_lift i hz, ← SurfaceCalibration.pull_comp, d, SurfaceCalibration.pull_comp,
+  rw [SurfaceCalibration.pull_signed, static_lift i hz, ← SurfaceCalibration.pull_comp, d,
+    SurfaceCalibration.pull_comp,
     show symm σ b (cuffL i z) = _ from e.eq_of_nhds, Function.comp_apply, static_lift _ hT, T1]
   exact profile_turn _ (sign σ b hs) (fun v => by simp [L])
 
@@ -114,4 +115,4 @@ end Yamabe.Surgery.ProductGeometry
 
 end
 
-end OAI
+end ExoticFourSphere

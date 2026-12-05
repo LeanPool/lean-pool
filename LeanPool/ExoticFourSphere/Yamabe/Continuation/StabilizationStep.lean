@@ -14,8 +14,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Degree.Linearization
 import LeanPool.ExoticFourSphere.Yamabe.Degree.FamilyContinuity
 import Mathlib.Analysis.Convex.Contractible
 
-namespace OAI
-
 /-!
 # Producing states and moves from a stack
 
@@ -27,7 +25,8 @@ then on strata use the bridge from gauge-Fredholm orientation to
 atlas (`OrientedFamily.atlas`).
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 noncomputable section
 
 namespace Yamabe.Continuation
@@ -136,7 +135,8 @@ omit h
 
 /-- Position at a stage with oriented parameter space. -/
 @[expose, implicit_reducible] public def state
-    (h : S.Comparison) (s : ParameterStage I) (o : LinearOrientation s.parameters) : StratumInduction.StratifiedSpace S.grade where
+    (h : S.Comparison) (s : ParameterStage I) (o : LinearOrientation s.parameters)
+      : StratumInduction.StratifiedSpace S.grade where
   X := S.SolutionSpace s
   met := (h.properFamily s).metrizable
   lc := (h.properFamily s).locallyCompactSpace
@@ -159,8 +159,10 @@ public theorem reg_enlarge {J : Type} [Fintype J] (j : J → I) (z : S.SolutionS
 
 /-- Product orientation on extended stage (written with transport). -/
 @[expose] public def extended (s : ParameterStage I) (o : LinearOrientation s.parameters) {J : Type}
-    [Fintype J] (j : J → I) (o' : LinearOrientation (J → ℝ)) : LinearOrientation (s.extend j).parameters :=
-  LinearOrientation.map (ContinuousLinearEquiv.refl ℝ (s.parameters × (J → ℝ))).toLinearEquiv (LinearOrientation.prod o o')
+    [Fintype J] (j : J → I) (o' : LinearOrientation (J → ℝ)) : LinearOrientation (s.extend
+      j).parameters :=
+  LinearOrientation.map (ContinuousLinearEquiv.refl ℝ (s.parameters × (J →
+    ℝ))).toLinearEquiv (LinearOrientation.prod o o')
 
 /-- Extension of stage gives a stabilization. -/
 @[expose, implicit_reducible] public def move
@@ -195,4 +197,4 @@ end Yamabe.Continuation
 
 end
 
-end OAI
+end ExoticFourSphere

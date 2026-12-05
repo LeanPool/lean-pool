@@ -12,13 +12,13 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SectionTests
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.AlternatingBundle
 
-namespace OAI
-
 /-!
 # Algebra of the curvature tensor
 
 These lemmas are about raw operations; no LC properties needed.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -28,7 +28,6 @@ namespace Yamabe.Manifolds
 open Filter Set Topology
 open scoped Yamabe.NormedInstances
 
-set_option autoImplicit false
 
 variable {X : Type*} [TopologicalSpace X] [Space X]
   {E : Type*} [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -38,7 +37,8 @@ lemma Bundle.SmoothFiberMetricWithin.eventually_smoothMetricWithin [RegularModel
     {g : Riemannian X} {n : ℕ∞} (hg : g.SmoothMetricWithin n s x) :
     ∀ᶠ y in 𝓝[s] x, g.SmoothMetricWithin n s y := by
   have hT : (tangentBundle X).RegularWithin n s x := (regular_tangentBundle X).regularWithin
-  filter_upwards [hg.smoothSectionWithin.eventually (hT.hom (hT.hom regularWithin_one)), eventually_mem_nhdsWithin,
+  filter_upwards [hg.smoothSectionWithin.eventually (hT.hom (hT.hom regularWithin_one)),
+    eventually_mem_nhdsWithin,
     eventually_eventually_nhdsWithin.mpr hg.eventually_isGram] with y hy hys hg'
   refine ⟨hy, ?_⟩
   rw [insert_eq_of_mem hys]
@@ -62,19 +62,22 @@ lemma IsGram.trace_scaled
 namespace Riemannian
 
 lemma curvatureWithin_eq (g : Riemannian X) (s : Set X) (x : X) (u : E) :
-    g.curvatureWithin s x u = Alternating.to1 (Alternating.contract u ((tangentBundle X).curvatureWithin (g.leviCivitaWithin s) s x)) := by
+    g.curvatureWithin s x u = Alternating.to1 (Alternating.contract u ((tangentBundle
+      X).curvatureWithin (g.leviCivitaWithin s) s x)) := by
   rw [curvatureWithin]
   rfl
 
 lemma curvatureWithin_apply (g : Riemannian X) (s : Set X) (x : X) (u v : E) :
-    g.curvatureWithin s x u v = (tangentBundle X).curvatureWithin (g.leviCivitaWithin s) s x ![u,v] := by
+    g.curvatureWithin s x u v = (tangentBundle X).curvatureWithin (g.leviCivitaWithin s) s x
+      ![u,v] := by
   rw [curvatureWithin_eq, Alternating.to1_apply, Alternating.contract_apply]
   congr 1
   ext i; fin_cases i <;> rfl
 
 lemma curvatureWithin_swap (g : Riemannian X) (s : Set X) (x : X) (u v : E) :
     g.curvatureWithin s x u v = -g.curvatureWithin s x v u := by
-  rw [curvatureWithin_eq, curvatureWithin_eq, ← Alternating.to0_contract, ← Alternating.to0_contract,
+  rw [curvatureWithin_eq, curvatureWithin_eq, ← Alternating.to0_contract,
+    ← Alternating.to0_contract,
     Alternating.contract_swap, Alternating.to0_neg]
 
 lemma curvature_apply (g : Riemannian X) (x : X) (u v : E) :
@@ -144,4 +147,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

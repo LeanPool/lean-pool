@@ -10,10 +10,10 @@ public import Mathlib.RepresentationTheory.Semisimple
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import Mathlib.Basic.Real.Basic
 
-namespace OAI
-
 /-! Brauer–Nesbitt argument over the reals.
 Finite-dimensional orthogonal representations are determined by their character. -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Index.Character
 
@@ -122,7 +122,7 @@ private lemma split (f : M →ₗ[A] N) :
 
 private lemma iso (h : χ A M = χ A N) : Nonempty (M ≃ₗ[A] N) := by
   induction hn : finrank ℝ M using Nat.strong_induction_on generalizing M N with
-  | h n ih =>
+  | ind n ih =>
   rcases Nat.eq_zero_or_pos (finrank ℝ M) with hz | pos
   · have hdim := LinearMap.congr_fun h 1
     rw [χ_one, χ_one, Nat.cast_inj, hz] at hdim
@@ -171,7 +171,7 @@ public lemma orthogonal (B : LinearMap.BilinForm ℝ M)
   intro g x hx
   rw [LinearMap.BilinForm.mem_orthogonal_iff] at hx ⊢
   intro y hy
-  rw [← inv g⁻¹, ← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one]
+  rw [← inv g⁻¹, ← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one]
   exact hx _ (S.apply_mem_toSubmodule _ hy)
 
 omit [Module.Finite ℝ M] in
@@ -230,4 +230,4 @@ public lemma product (hρ : Representation.IsSemisimpleRepresentation ρ)
 
 end Yamabe.Index.Character
 
-end OAI
+end ExoticFourSphere

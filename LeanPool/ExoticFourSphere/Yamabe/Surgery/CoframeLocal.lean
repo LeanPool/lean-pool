@@ -12,9 +12,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CalibrationSmoothForms
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Form.Linearity
 
-namespace OAI
+/-!
+# Surgery: Coframe Local
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public noncomputable section
 namespace Yamabe.Surgery
 open Manifolds Filter Topology
@@ -62,7 +65,8 @@ lemma pullFamily_congr (hf : f =ᶠ[𝓝 x] f') (w : P → Y → SurfaceCalibrat
 
 variable [Manifolds.RegularModel Y ⊤] [Manifolds.RegularModel Z ⊤]
 
-lemma pullField_comp (hg : SmoothAt ⊤ g (f x)) (hf : SmoothAt ⊤ f x) (w : Z → SurfaceCalibration G) :
+lemma pullField_comp (hg : SmoothAt ⊤ g (f x)) (hf : SmoothAt ⊤ f x) (w : Z →
+  SurfaceCalibration G) :
     pullField (g ∘ f) w x = pullField f (pullField g w) x := by
   unfold pullField; rw [diff_comp (hg.of_le le_top) (hf.of_le le_top), pull_comp]; rfl
 
@@ -75,9 +79,9 @@ end SurfaceCalibration
 end Yamabe.Surgery
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Regularity of recipes
@@ -88,7 +92,6 @@ and how a presentation determines the recipe.
 `.congr` lemmas take germ equalities (new = old).
 -/
 
-set_option autoImplicit false
 public noncomputable section
 namespace Yamabe.Surgery
 open Manifolds Filter Topology
@@ -110,7 +113,8 @@ section
 
 variable {w w' : X → SurfaceCalibration E} {e e' : Form X ℂ 1} {a a' : Form X ℝ 1}
 
-lemma FrameIdentities.rep (h : FrameIdentities w e a x) : (w x).Representable := ⟨_, _, _, _, h.frame⟩
+lemma FrameIdentities.rep (h : FrameIdentities w e a x) : (w x).Representable := ⟨_, _, _, _,
+  h.frame⟩
 
 lemma FrameIdentities.g (h : FrameIdentities w e a x) : (w x).metric = complexGram (e x) :=
   congrArg SurfaceCalibration.metric h.frame
@@ -137,7 +141,8 @@ lemma FrameIdentities.congr (h : FrameIdentities w e a x)
     exact h.frame
 
 lemma FrameIdentities.l_eq (h : FrameIdentities w e a x) (h' : FrameIdentities w' e' a' x)
-    (hq : ∀ᶠ y in 𝓝 x, (w y).weight = (w' y).weight) : (w x).logDerivative = (w' x).logDerivative := by
+    (hq : ∀ᶠ y in 𝓝 x, (w y).weight = (w' y).weight) : (w x).logDerivative
+      = (w' x).logDerivative := by
   rw [h.logDerivative,h'.logDerivative]
   exact congrArg Alternating.of1 (diff_congr (hq.mono fun _ h => congrArg Real.log h))
 
@@ -168,7 +173,8 @@ lemma RegularAt.pos (h : RegularAt w p x) : 0 < (w p x).weight := by
   obtain ⟨_, _, h⟩ := h
   exact h.law.weight_pos
 
-lemma RegularAt.q (h : RegularAt w p x) : SmoothAt ⊤ (fun z : P × X => (w z.1 z.2).weight) (p,x) := by
+lemma RegularAt.q (h : RegularAt w p x) : SmoothAt ⊤ (fun z : P × X => (w z.1 z.2).weight) (p,x)
+  := by
   obtain ⟨_, _, h⟩ := h
   exact h.smoothWeight
 
@@ -206,7 +212,8 @@ lemma LocalFrame.congr (h : LocalFrame w e a p x)
     (he : ∀ᶠ z in 𝓝 (p,x), e' z.1 z.2 = e z.1 z.2)
     (ha : ∀ᶠ z in 𝓝 (p,x), a' z.1 z.2 = a z.1 z.2) :
     LocalFrame w' e' a' p x := by
-  refine ⟨h.smoothWeight.congr_of_eventuallyEq (hw.mono fun _ h => congrArg _ h), h.smoothFirst.congr he,
+  refine ⟨h.smoothWeight.congr_of_eventuallyEq (hw.mono fun _ h => congrArg _ h),
+    h.smoothFirst.congr he,
     h.smoothConnection.congr ha, ?_⟩
   filter_upwards [h.laws, hw.eventually_nhds, he.eventually_nhds, ha.eventually_nhds]
     with z hl hw he ha
@@ -229,4 +236,4 @@ end Yamabe.Surgery
 
 end
 
-end OAI
+end ExoticFourSphere

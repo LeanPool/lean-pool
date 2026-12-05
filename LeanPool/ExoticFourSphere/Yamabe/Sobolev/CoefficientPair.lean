@@ -7,24 +7,26 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
 
-namespace OAI
-
 /-!
 # The real two-slot coefficient space for ± Hartley Fourier frequencies
 
 `CoefficientPair.J` is the positive quarter turn, `CoefficientPair.swap` exchanges slots.
 -/
 
+namespace ExoticFourSphere
+
 public noncomputable section
 
 namespace Yamabe.Sobolev
 
+/-- Abbreviation for `WithLp 2 (E × E)`. -/
 abbrev CoefficientPair (E : Type*) := WithLp 2 (E × E)
 
 namespace CoefficientPair
 
 variable {E F : Type*}
 
+/-- Constructor defined by `WithLp.toLp 2 (x, y)`. -/
 @[expose] def mk (x y : E) : CoefficientPair E := WithLp.toLp 2 (x, y)
 
 @[simp] theorem fst_mk (x y : E) : (mk x y).fst = x := rfl
@@ -70,7 +72,8 @@ theorem J_swap (v : CoefficientPair E) : J (swap v) = -swap (J v) := by
 open ContinuousLinearMap in
 def map : (E →L[ℝ] F) →L[ℝ] CoefficientPair E →L[ℝ] CoefficientPair F :=
   let pre := (compL ℝ (CoefficientPair E) E F).flip
-  compL ℝ (CoefficientPair E) _ (CoefficientPair F) (WithLp.prodContinuousLinearEquiv 2 ℝ F F).symm.toContinuousLinearMap ∘L
+  compL ℝ (CoefficientPair E) _ (CoefficientPair F) (WithLp.prodContinuousLinearEquiv 2 ℝ F
+    F).symm.toContinuousLinearMap ∘L
     (prodL ℝ).toContinuousLinearMap ∘L
     (pre (WithLp.fstL 2 ℝ E E)).prod (pre (WithLp.sndL 2 ℝ E E))
 
@@ -102,4 +105,4 @@ end Yamabe.Sobolev
 
 end
 
-end OAI
+end ExoticFourSphere

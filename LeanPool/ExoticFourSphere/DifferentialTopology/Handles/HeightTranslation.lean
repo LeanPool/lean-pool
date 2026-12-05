@@ -7,15 +7,14 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.NewCap
 
-namespace OAI
+/-! Height translation germs, and disjoint push-offs. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Height translation germs, and disjoint push-offs. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -46,18 +45,22 @@ lemma agrees.symm (h : q.agrees r x) : r.agrees q x := ⟨h.1.symm, h.2.symm⟩
 lemma agrees.trans (h : q.agrees r x) (i : r.agrees p x) : q.agrees p x :=
     ⟨h.1.trans i.1, h.2.trans i.2⟩
 
-@[simp] lemma LocalTranslation.zero (b : q.LocalTranslation x) : q.flow (0, x) = x := b.identityAtZero.self_of_nhds
+@[simp] lemma LocalTranslation.zero (b : q.LocalTranslation x) : q.flow (0, x) = x :=
+  b.identityAtZero.self_of_nhds
 
 lemma LocalTranslation.congrNear (b : q.LocalTranslation x) (d : r.agrees q x) :
     r.LocalTranslation x := by
- refine ⟨b.smoothAt.congrOfEqOnNhd d.2, (d.2.comp_tendsto (tendsto_const_nhds.prodMk_nhds tendsto_id)).trans b.identityAtZero,?_⟩
- filter_upwards[b.heightShift, d.2, (show Tendsto q.flow (𝓝 (0, x)) (𝓝 x) by nth_rewrite 2 [←b.zero]; exact b.smoothAt.continuousAt).eventually d.1,
+ refine ⟨b.smoothAt.congrOfEqOnNhd d.2, (d.2.comp_tendsto (tendsto_const_nhds.prodMk_nhds
+   tendsto_id)).trans b.identityAtZero,?_⟩
+ filter_upwards[b.heightShift, d.2, (show Tendsto q.flow (𝓝 (0, x)) (𝓝 x) by nth_rewrite 2
+   [←b.zero]; exact b.smoothAt.continuousAt).eventually d.1,
     tendsto_id.snd_nhds.eventually d.1] with z g h t u
  simp only[id] at u; rw[h, t, u, g]
 
 lemma TranslatesNear.congrNear (s : q.TranslatesNear K L) (e :∀ x ∈ K, r.agrees q x) :
     r.TranslatesNear K L :=
- ⟨fun x m => (s.translates x m).congrNear (e x m), fun x m => ((s.heightZero x m).and (e x m).1).mono
+ ⟨fun x m => (s.translates x m).congrNear (e x m), fun x m => ((s.heightZero x m).and (e x
+   m).1).mono
      fun _ h i => h.2.trans (h.1 i)⟩
 
 def SameGerm (r q : HeightTranslation) (K : Set complexTwoSpace) : Prop :=∀ x ∈ K, r.agrees q x
@@ -86,7 +89,8 @@ lemma TranslatesNear.combine (s : q.TranslatesNear K L) (h : q.TranslatesNear A 
    by_cases g : x ∈ B
    · exact h.heightZero x (t.elim (fun a => m ⟨a, g⟩) id)
    filter_upwards[b.compl_mem_nhds g] with y r t using False.elim (r t)
- exact ⟨fun x e => e.elim (s.translates x) (h.translates x), fun x e => ((w x e).and (z x e)).mono fun _ ⟨a, b⟩ f => f.elim a b⟩
+ exact ⟨fun x e => e.elim (s.translates x) (h.translates x), fun x e =>
+   ((w x e).and (z x e)).mono fun _ ⟨a, b⟩ f => f.elim a b⟩
 
 lemma TranslatesNear.glue (s : q.TranslatesNear K L) (h : r.TranslatesNear A B)
  (k : IsCompact K) (l : IsCompact L) (a : IsCompact A) (b : IsCompact B)
@@ -102,7 +106,8 @@ lemma bundle {I : Type}[Finite I] {T U : I → Set complexTwoSpace} {g : I → H
   (m :∀ i j, T i ∩ U j ⊆ T j)
   (e :∀ i j,∀ x ∈ T i ∩ T j, (g i).agrees (g j) x) :
   ∃ p : HeightTranslation, p.TranslatesNear (⋃i, T i) (⋃i, U i) ∧ ∀ i, p.SameGerm (g i) (T i) := by
- suffices ∀ A : Set I,∃ p : HeightTranslation, p.TranslatesNear (⋃i ∈ A, T i) (⋃i ∈ A, U i) ∧ ∀ i ∈ A, p.SameGerm (g i) (T i) by
+ suffices ∀ A : Set I,∃ p : HeightTranslation, p.TranslatesNear (⋃i ∈ A, T i) (⋃i ∈ A, U i) ∧
+   ∀ i ∈ A, p.SameGerm (g i) (T i) by
     simpa using this univ
  intro A
  induction A, A.toFinite using Set.Finite.induction_on with
@@ -115,9 +120,11 @@ lemma bundle {I : Type}[Finite I] {T U : I → Set complexTwoSpace} {g : I → H
    obtain ⟨p, w, d, f⟩ := (s j).glue a (k j) (l j)
      ((toFinite A).isCompact_biUnion (fun i _ => k i))
      ((toFinite A).isCompact_biUnion (fun i _ => l i))
-     (fun y ⟨u, v⟩ => by obtain ⟨t, c, h⟩ := mem_iUnion₂.mp v; exact mem_iUnion₂.mpr ⟨t, c, m j t ⟨u, h⟩⟩)
+     (fun y ⟨u, v⟩ => by obtain ⟨t, c, h⟩ := mem_iUnion₂.mp v; exact mem_iUnion₂.mpr ⟨t, c,
+       m j t ⟨u, h⟩⟩)
      (fun _ ⟨u, v⟩ => by obtain ⟨t, c, h⟩ := mem_iUnion₂.mp u; exact m t j ⟨h, v⟩)
-     (fun y ⟨u, v⟩ => by obtain ⟨t, c, h⟩ := mem_iUnion₂.mp v; exact (e j t y ⟨u, h⟩).trans (i t c y h).symm)
+     (fun y ⟨u, v⟩ => by obtain ⟨t, c, h⟩ := mem_iUnion₂.mp v; exact (e j t y ⟨u,
+       h⟩).trans (i t c y h).symm)
    exact ⟨p, w, forall_mem_insert.mpr ⟨d, fun r g x h =>
        (f x (mem_iUnion₂.mpr ⟨r, g, h⟩)).trans (i r g x h)⟩⟩
 
@@ -154,7 +161,8 @@ lemma GlobalTranslation.smooth_step (h : q.GlobalTranslation) (s : ℝ) (x : com
 lemma LocalTranslation.read_push
  (s : q.TranslatesNear K L) (a : x ∈ K) :
     ∀ᶠz in 𝓝 (0,x),z.2∈L→q.height (q.flow z)=z.1:=by
- filter_upwards[(s.translates x a).heightShift, continuous_snd.continuousAt.eventually (s.heightZero x a)] with z h g t
+ filter_upwards[(s.translates x a).heightShift, continuous_snd.continuousAt.eventually
+   (s.heightZero x a)] with z h g t
  rw[h, g t, zero_add]
 
 lemma GlobalTranslation.tendsto_push (h : q.GlobalTranslation) (x : complexTwoSpace) :
@@ -179,10 +187,12 @@ lemma TranslatesNear.separate (s : q.TranslatesNear K L) (h : q.GlobalTranslatio
    exact tendsto_id.fst_nhds.snd_nhds.prodMk_nhds tendsto_id.snd_nhds.snd_nhds
  by_cases g : x = y
  · subst y
-   filter_upwards[α.eventually (LocalTranslation.read_push s (t ⟨l, m⟩)), β.eventually (LocalTranslation.read_push s (t ⟨l, m⟩))]
+   filter_upwards[α.eventually (LocalTranslation.read_push s (t ⟨l, m⟩)),
+     β.eventually (LocalTranslation.read_push s (t ⟨l, m⟩))]
       with z b c w j
    exact (b (u w.1)).symm.trans ((congrArg q.height j).trans (c (v w.2)))
- filter_upwards[(((h.tendsto_push x).comp α).sub ((h.tendsto_push y).comp β)).eventually_ne (sub_ne_zero.mpr g)]
+ filter_upwards[(((h.tendsto_push x).comp α).sub ((h.tendsto_push y).comp β)).eventually_ne
+   (sub_ne_zero.mpr g)]
    with z n _ j using False.elim (n (sub_eq_zero.2 j))
 
 end HeightTranslation
@@ -192,4 +202,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

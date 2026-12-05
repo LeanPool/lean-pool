@@ -18,8 +18,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Sobolev.LocalModes
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Prod
 
-namespace OAI
-
 /-!
 Smooth superposition with two matching inputs preserves matching through
 the same order k.
@@ -32,6 +30,8 @@ the same order k.
 * Approximate the two inputs simultaneously by smooth fields still matching
   through k, and pass to the limit.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Boundary.Jet
 
@@ -134,7 +134,8 @@ public theorem SobolevGerm.comp (hf : SobolevGerm m s f)
 
 public theorem sobolevGerm_of_sa (s : Side) (hf : ∀ y, SmoothAt ⊤ f (0,y)) :
     SobolevGerm m s f :=
-  (sobolevGerm_zero (E := ℝ) m s).post_aux (φ := f ∘ Prod.fst) (fun y => (hf y).comp_of_eq smoothAt_fst rfl)
+  (sobolevGerm_zero (E := ℝ) m s).post_aux (φ := f ∘ Prod.fst) (fun y =>
+    (hf y).comp_of_eq smoothAt_fst rfl)
 
 private theorem continuous_coeff_post {u : Bulk m E} (h : SmoothNearSeam φ (field u)) {i}
     (hi : i < m) :
@@ -313,9 +314,9 @@ public theorem MatchingJets.comp (h : MatchingJets m k s f t g)
 end
 end Yamabe.Boundary.Jet
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Smooth superposition preserves matching jets. -/
 
@@ -355,4 +356,4 @@ end
 
 end Yamabe.Boundary.Jet
 
-end OAI
+end ExoticFourSphere

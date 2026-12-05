@@ -11,8 +11,6 @@ import Mathlib.Topology.Algebra.Group.Quotient
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.LocallyConvex.HahnBanach
 
-namespace OAI
-
 /-!
 # Quotient by a central circle
 
@@ -20,6 +18,8 @@ Given an embedding of a circle group in the center of a Banach Lie group,
 we construct the quotient Lie group and split off the circle on Lie algebras.
 We use logarithms to write a local section explicitly.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -102,7 +102,8 @@ lemma plain : letI := d.space; Unparameterized Y := by
   let := d.space
   exact ⟨fun y z => Unparameterized.leaf (d.s y y) (d.s z z)⟩
 
-private theorem fits_self {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [Space X] [Space Y]
+private theorem fits_self {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [Space X]
+  [Space Y]
     {f : X → Y} {x} (h : SmoothAt ⊤ f x) : Fits ⊤ f Set.univ x := by
   have := h.test
   rw [Set.insert_eq_of_mem (Set.mem_univ _), nhdsWithin_univ] at this
@@ -169,7 +170,8 @@ private theorem smooth_descent
       ∀ h, ∃ t, SmoothAt ⊤ t h ∧ ∀ᶠ y in 𝓝 h, q (t y) = y := by
   suffices h : Nonempty (Sections q) by
     obtain ⟨d⟩ := h
-    exact ⟨d.space, d.plain, d.smooth_q, fun h => ⟨d.s h, d.smoothAt_s h, (d.event h).mono fun _ hy => hy.1⟩⟩
+    exact ⟨d.space, d.plain, d.smooth_q, fun h => ⟨d.s h, d.smoothAt_s h,
+      (d.event h).mono fun _ hy => hy.1⟩⟩
   choose r hr using surj
   refine ⟨⟨cont, fun h y => r h * s (h⁻¹ * y), ?_⟩⟩
   intro h
@@ -327,7 +329,8 @@ private theorem log_mul_c (c : K →G G) (hc : ∀ z g, c z * g = g * c z) :
       Tendsto (fun z => Lie.log G z.1 + c.dLie (Lie.log K z.2)) (𝓝 (1, 1)) (𝓝 0) := by
     have h : ContinuousAt (fun z : G × K => Lie.log G z.1 + c.dLie (Lie.log K z.2)) (1, 1) :=
       ((Lie.smoothAt_log G).continuousAt.comp (x := (1,1)) (f := Prod.fst) continuousAt_fst).add
-        (c.dLie.continuous.continuousAt.comp ((Lie.smoothAt_log K).continuousAt.comp (x := (1,1)) (f := Prod.snd) continuousAt_snd))
+        (c.dLie.continuous.continuousAt.comp ((Lie.smoothAt_log K).continuousAt.comp (x :=
+          (1,1)) (f := Prod.snd) continuousAt_snd))
     simpa only [Lie.log_one, map_zero, add_zero] using h.tendsto
   filter_upwards [tend.eventually (Lie.log_exp_ee G),
     continuousAt_fst.eventually (Lie.exp_log_ee G),
@@ -381,4 +384,4 @@ end Yamabe.Continuation.PerturbedEquations.CentralQuotient
 
 end
 
-end OAI
+end ExoticFourSphere

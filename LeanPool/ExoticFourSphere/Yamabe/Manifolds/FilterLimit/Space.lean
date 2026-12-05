@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Smoothness
 
-namespace OAI
-
 /-!
 # A parameter space for convergence along a filter
 
@@ -17,6 +15,8 @@ to `limitPoint` along `l`. This construction need not be Hausdorff or locally
 compact. Giving the limiting function as the value at the added point expresses
 smooth convergence as regularity of a single parameterized family.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -245,4 +245,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

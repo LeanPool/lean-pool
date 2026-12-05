@@ -5,9 +5,8 @@ Authors: OpenAI
 -/
 module
 
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.ColumnAugmentation
-
-namespace OAI
 
 /-!
 # Associativity of finite-column augmentation
@@ -24,6 +23,8 @@ their sum must be corrected by a shear. This is the correction enforcing:
 This construction gives `augment_assoc` after accounting for the sign when permuting parameters.
 We deduce `augment_swap`, interchanging two batches of columns.
 -/
+
+namespace ExoticFourSphere
 
 open Module ContinuousLinearMap
 
@@ -43,7 +44,8 @@ open LinearEquiv in
 public theorem map_prodProdProdComm
     [FiniteDimensional ℝ A] [FiniteDimensional ℝ B]
     [FiniteDimensional ℝ C] [FiniteDimensional ℝ D]
-    (a : LinearOrientation A) (b : LinearOrientation B) (c : LinearOrientation C) (d : LinearOrientation D) :
+    (a : LinearOrientation A) (b : LinearOrientation B) (c : LinearOrientation C) (d
+      : LinearOrientation D) :
     map (.prodProdProdComm ℝ A B C D) (prod (prod a b) (prod c d)) =
       ((-1 : ℤˣ) ^ (finrank ℝ B * finrank ℝ C)) • prod (prod a c) (prod b d) := by
   have e : prodProdProdComm ℝ A B C D =
@@ -85,8 +87,10 @@ private def up (e : X ≃ₗ[ℝ] A) (f : Y ≃ₗ[ℝ] B) (g : Y →ₗ[ℝ] A)
     simp
 
 private theorem map_up [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y]
-    (e : X ≃ₗ[ℝ] A) (f : Y ≃ₗ[ℝ] B) (g : Y →ₗ[ℝ] A) (x : LinearOrientation X) (y : LinearOrientation Y) :
-    LinearOrientation.map (up e f g) (LinearOrientation.prod x y) = LinearOrientation.prod (LinearOrientation.map e x) (LinearOrientation.map f y) := by
+    (e : X ≃ₗ[ℝ] A) (f : Y ≃ₗ[ℝ] B) (g : Y →ₗ[ℝ] A) (x : LinearOrientation X) (y
+      : LinearOrientation Y) :
+    LinearOrientation.map (up e f g) (LinearOrientation.prod x y)
+      = LinearOrientation.prod (LinearOrientation.map e x) (LinearOrientation.map f y) := by
   apply LinearOrientation.map_prod_upper
   · intro x
     change (e x + g 0, f 0) = _
@@ -122,7 +126,8 @@ local notation "H" => quasi_assoc L C C'
 namespace ColumnSplitting
 
 private def totalKernel : (L.ker × U × U') ≃ₗ[ℝ] (Lₐ).ker :=
-  (LinearEquiv.prodAssoc ..).symm ≪≫ₗ s.kernelEquiv.prodCongr (.refl ..) ≪≫ₗ t.kernelEquiv ≪≫ₗ (H).kerEquiv
+  (LinearEquiv.prodAssoc ..).symm ≪≫ₗ s.kernelEquiv.prodCongr (.refl ..) ≪≫ₗ t.kernelEquiv ≪≫ₗ
+    (H).kerEquiv
 
 private def totalCokernel : ((D × D') × (F ⧸ (Lₐ).range)) ≃ₗ[ℝ] (F ⧸ L.range) :=
   LinearEquiv.prodCongr (.refl ..) (H).cokEquiv.symm ≪≫ₗ LinearEquiv.prodAssoc .. ≪≫ₗ
@@ -138,7 +143,8 @@ private def shiftD : D' →ₗ[ℝ] V :=
       t.columnEquiv.toLinearMap ∘ₗ LinearMap.inr ..)
 
 private def totalColumns : ((U × U') × (D × D')) ≃ₗ[ℝ] (V × W) :=
-  LinearEquiv.prodProdProdComm .. ≪≫ₗ up s.columnEquiv t.columnEquiv ((shiftU t).coprod (shiftD s t))
+  LinearEquiv.prodProdProdComm .. ≪≫ₗ up s.columnEquiv t.columnEquiv ((shiftU t).coprod (shiftD
+    s t))
 
 private theorem vTot_apply (u : U) (u' : U') (d : D) (d' : D') :
     totalColumns s t ((u, u'), (d, d')) =
@@ -147,13 +153,15 @@ private theorem vTot_apply (u : U) (u' : U') (d : D) (d' : D') :
 private theorem projTot (x : L.ker) (uu : U × U') :
     (totalKernel s t (x, uu)).val.2 = totalColumns s t (uu, 0) := by
   obtain ⟨u, w⟩ := uu
-  change ((H).kerEquiv (t.kernelEquiv (s.kernelEquiv (x, u), w))).val.2 = totalColumns s t ((u, w), (0, 0))
+  change ((H).kerEquiv (t.kernelEquiv (s.kernelEquiv (x, u), w))).val.2 = totalColumns s t ((u,
+    w), (0, 0))
   rw [kerEquiv_apply, vTot_apply, map_zero, add_zero]
   refine Prod.ext ?_ (t.proj _ w)
   change (t.kernelEquiv (s.kernelEquiv (x, u), w)).val.1.2 = _
   rw [show (s.kernelEquiv (x, u), w) = (s.kernelEquiv (x, u), 0) + (0, w) from
     Prod.ext (add_zero _).symm (zero_add _).symm, map_add]
-  change (t.kernelEquiv (s.kernelEquiv (x, u), 0)).val.1.2 + shiftU t w = s.columnEquiv (u, 0) + shiftU t w
+  change (t.kernelEquiv (s.kernelEquiv (x, u), 0)).val.1.2 + shiftU t w = s.columnEquiv (u, 0)
+    + shiftU t w
   rw [t.inc, s.proj]
 
 private theorem shiftD_spec (d' : D') :
@@ -164,7 +172,8 @@ private theorem shiftD_spec (d' : D') :
   have hz : (s.cokernelEquiv.symm z).2 = t.cokernelEquiv (d', 0) :=
     (s.out _).trans (t.bdry 0 d')
   rw [map_neg, map_neg, s.bdry, ← hz, neg_add_eq_iff_eq_add, ← map_add,
-      show ((s.cokernelEquiv.symm z).1, 0) + (0, (s.cokernelEquiv.symm z).2) = s.cokernelEquiv.symm z from
+      show ((s.cokernelEquiv.symm z).1, 0) + (0, (s.cokernelEquiv.symm z).2)
+        = s.cokernelEquiv.symm z from
         Prod.ext (add_zero _) (zero_add _),
       LinearEquiv.apply_symm_apply]
 
@@ -181,7 +190,8 @@ private theorem bdryTot (u : U × U') (dd : D × D') :
   rw [vTot_apply, map_zero, zero_add, map_zero]
   change L.range.mkQ (C (s.columnEquiv (0, d) + shiftD s t d') + C' (t.columnEquiv (0, d'))) = _
   rw [map_add C, map_add, map_add, s.bdry, add_assoc, shiftD_spec, ← map_add,
-    show (d, 0) + (0, t.cokernelEquiv (d', 0)) = (d, t.cokernelEquiv (d', 0)) from Prod.ext (add_zero _) (zero_add _)]
+    show (d, 0) + (0, t.cokernelEquiv (d', 0)) = (d, t.cokernelEquiv (d',
+      0)) from Prod.ext (add_zero _) (zero_add _)]
 
 private def total : ColumnSplitting L (C.coprod C') (U × U') (D × D') where
   kernelEquiv := totalKernel s t
@@ -204,38 +214,48 @@ variable [FiniteDimensional ℝ V] [FiniteDimensional ℝ W]
 
 private theorem kOrientation (hl : L.IsFredholm) (k : LinearOrientation L.ker)
     (u : LinearOrientation U) (u' : LinearOrientation U') :
-    LinearOrientation.map (total s t).kernelEquiv (LinearOrientation.prod k (LinearOrientation.prod u u')) =
-      LinearOrientation.map (H).kerEquiv (LinearOrientation.map t.kernelEquiv (LinearOrientation.prod (LinearOrientation.map s.kernelEquiv (LinearOrientation.prod k u)) u')) := by
+    LinearOrientation.map (total s t).kernelEquiv (LinearOrientation.prod k
+      (LinearOrientation.prod u u')) =
+      LinearOrientation.map (H).kerEquiv (LinearOrientation.map t.kernelEquiv
+        (LinearOrientation.prod (LinearOrientation.map s.kernelEquiv (LinearOrientation.prod k
+        u)) u')) := by
   have := hl.ker_finiteDimensional
   have := s.fdU
   have := t.fdU
   dsimp only [total, totalKernel]
-  simp only [LinearOrientation.map_trans_apply, LinearOrientation.map_prodAssoc_symm, LinearOrientation.map_prodCongr,
+  simp only [LinearOrientation.map_trans_apply, LinearOrientation.map_prodAssoc_symm,
+    LinearOrientation.map_prodCongr,
     LinearOrientation.map_refl, SignEquiv.refl_apply]
 
 private theorem qOrientation (hl : L.IsFredholm)
     (d : LinearOrientation D) (d' : LinearOrientation D') (c : LinearOrientation (F ⧸ (L₂).range)) :
-    LinearOrientation.map (total s t).cokernelEquiv (LinearOrientation.prod (LinearOrientation.prod d d') (LinearOrientation.map (H).cokEquiv c)) =
-      LinearOrientation.map s.cokernelEquiv (LinearOrientation.prod d (LinearOrientation.map t.cokernelEquiv (LinearOrientation.prod d' c))) := by
+    LinearOrientation.map (total s t).cokernelEquiv (LinearOrientation.prod
+      (LinearOrientation.prod d d') (LinearOrientation.map (H).cokEquiv c)) =
+      LinearOrientation.map s.cokernelEquiv (LinearOrientation.prod d (LinearOrientation.map
+        t.cokernelEquiv (LinearOrientation.prod d' c))) := by
   have := s.fdD
   have := t.fdD
   have := ((hl.coprod C).coprod C').cok_finiteDimensional
   have := (hl.coprod (C.coprod C')).cok_finiteDimensional
   dsimp only [total, totalCokernel]
-  simp only [LinearOrientation.map_trans_apply, LinearOrientation.map_prodCongr, LinearOrientation.map_symm_map,
+  simp only [LinearOrientation.map_trans_apply, LinearOrientation.map_prodCongr,
+    LinearOrientation.map_symm_map,
     LinearOrientation.map_refl, SignEquiv.refl_apply, LinearOrientation.map_prodAssoc]
 
 private theorem vOrientation (u : LinearOrientation U) (u' : LinearOrientation U')
     (d : LinearOrientation D) (d' : LinearOrientation D') :
-    LinearOrientation.map (total s t).columnEquiv (LinearOrientation.prod (LinearOrientation.prod u u') (LinearOrientation.prod d d')) =
+    LinearOrientation.map (total s t).columnEquiv (LinearOrientation.prod
+      (LinearOrientation.prod u u') (LinearOrientation.prod d d')) =
       ((-1 : ℤˣ) ^ (finrank ℝ U' * finrank ℝ D)) •
-        LinearOrientation.prod (LinearOrientation.map s.columnEquiv (LinearOrientation.prod u d)) (LinearOrientation.map t.columnEquiv (LinearOrientation.prod u' d')) := by
+        LinearOrientation.prod (LinearOrientation.map s.columnEquiv (LinearOrientation.prod u
+          d)) (LinearOrientation.map t.columnEquiv (LinearOrientation.prod u' d')) := by
   have := s.fdU
   have := s.fdD
   have := t.fdU
   have := t.fdD
   dsimp only [total, totalColumns]
-  rw [LinearOrientation.map_trans_apply, LinearOrientation.map_prodProdProdComm, SignEquiv.map_smul, map_up]
+  rw [LinearOrientation.map_trans_apply, LinearOrientation.map_prodProdProdComm,
+    SignEquiv.map_smul, map_up]
 
 include s t in
 private theorem signs (hl : L.IsFredholm) :
@@ -270,7 +290,8 @@ private theorem assoc_aux (hl : L.IsFredholm) (o : DetOrientation L) (v : Linear
   rw [SignEquiv.flip_apply] at hw
   subst w
   -- The single augmentation formula, on the RHS up to the shuffle sign.
-  have ht := augment_pair hl (s.total t) k (LinearOrientation.prod u u') (LinearOrientation.prod d d')
+  have ht := augment_pair hl (s.total t) k (LinearOrientation.prod u u') (LinearOrientation.prod
+    d d')
     (LinearOrientation.map (H).cokEquiv c)
   rw [s.kOrientation t hl, s.qOrientation t hl, s.vOrientation t, SignEquiv.map_smul] at ht
   -- Two augmentations and map on LHS. Equality since signs match.
@@ -348,4 +369,4 @@ end DetOrientation
 end
 end Yamabe.Fredholm
 
-end OAI
+end ExoticFourSphere

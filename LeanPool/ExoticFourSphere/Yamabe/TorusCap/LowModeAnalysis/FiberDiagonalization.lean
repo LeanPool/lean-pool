@@ -14,8 +14,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusLie
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusMatter
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 
-namespace OAI
-
 /-!
 # Fiber diagonalization for displacement
 
@@ -25,7 +23,7 @@ to coordinate evaluation, extended to parallel traces. They are actual
 eigentraces for the boundary operator at every other reference.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -37,14 +35,16 @@ open scoped Real RealInnerProductSpace
 public def coord : ModeTest → TangentialFiber →L[ℝ] ℂ
 | .axial a => GaugeAlgebra.root a ∘L TangentialFiber.connectionComponent 0
 | .transverse a => (ComplexAdjoint.root a).restrictScalars ℝ ∘L
-    (ComplexAdjoint.mkL : _ →L[ℝ] _) ∘L (TangentialFiber.connectionComponent 1).prod (TangentialFiber.connectionComponent 2)
+    (ComplexAdjoint.mkL : _ →L[ℝ] _) ∘L (TangentialFiber.connectionComponent 1).prod
+      (TangentialFiber.connectionComponent 2)
 | .spin j => (Spinor.proj j).restrictScalars ℝ ∘L TangentialFiber.vL
 
 public theorem coord_axial (a : Axis) (v : TangentialFiber) :
     (axial a).coord v = GaugeAlgebra.root a (v.connection 0) := by simp [coord]
 
 public theorem coord_transverse (a : Axis) (v : TangentialFiber) :
-    (transverse a).coord v = ComplexAdjoint.root a (ComplexAdjoint.mk (v.connection 1) (v.connection 2)) := by
+    (transverse a).coord v = ComplexAdjoint.root a (ComplexAdjoint.mk (v.connection 1)
+      (v.connection 2)) := by
   simp [coord, ComplexAdjoint.mkL_apply]
 
 public theorem coord_spin (j : Weight) (v : TangentialFiber) :
@@ -57,10 +57,12 @@ private def L (d : TorusAngles) : TangentialFiber →L[ℝ] TangentialFiber :=
 private theorem boundaryHessian_parallel {r : TorusAngles} {u : TangentialTrace} (hu : Parallel r u)
     (t : TorusAngles) (y : Tor3) :
     boundaryHessian t u y = L (t-r) (u y) := by
-  have h (i) : nablaTangentialFiber t i u y = TangentialFiber.adjoint ((flatReference (t-r)).connection i) (u y) := by
+  have h (i) : nablaTangentialFiber t i u y = TangentialFiber.adjoint ((flatReference
+    (t-r)).connection i) (u y) := by
     have hh := hu i y
     rw [nablaTangentialFiber, add_eq_zero_iff_eq_neg] at hh
-    rw [map_sub, TangentialFiber.a_sub, Pi.sub_apply, map_sub, sub_apply, nablaTangentialFiber, hh, add_comm,
+    rw [map_sub, TangentialFiber.a_sub, Pi.sub_apply, map_sub, sub_apply, nablaTangentialFiber,
+      hh, add_comm,
       ← sub_eq_add_neg]
   rw [boundaryHessian, Finset.sum_eq_single 0]
   · rw [h, a_center, Pi.single_eq_same]
@@ -72,12 +74,14 @@ private theorem boundaryHessian_parallel {r : TorusAngles} {u : TangentialTrace}
 private theorem L_symm (d : TorusAngles) (v w : TangentialFiber) :
     ⟪L d v, w⟫ = ⟪v, L d w⟫ := by
   simp only [L, ContinuousLinearMap.comp_apply]
-  rw [TangentialFiber.inner_sym, TangentialFiber.inner_adjoint, neg_neg, ← TangentialFiber.sym_adjoint]
+  rw [TangentialFiber.inner_sym, TangentialFiber.inner_adjoint, neg_neg,
+    ← TangentialFiber.sym_adjoint]
 
 private theorem coord_ad (i : ModeTest) (d : TorusAngles) (v : TangentialFiber) :
     i.coord (TangentialFiber.adjoint (TorusAngles.lie d) v) = I * i.weight d * i.coord v := by
   cases i <;> simp only [coord_axial, coord_transverse, coord_spin, weight, ComplexAdjoint.root_mk,
-    TangentialFiber.a_adjoint, TangentialFiber.v_adjoint, GaugeAlgebra.root_bracket_lift, Spinor.act_lie]
+    TangentialFiber.a_adjoint, TangentialFiber.v_adjoint, GaugeAlgebra.root_bracket_lift,
+      Spinor.act_lie]
   ring
 
 private theorem coord_L (i : ModeTest) (d : TorusAngles) (v : TangentialFiber) :
@@ -109,17 +113,21 @@ private theorem inner_gauge (d : DiagonalTorus) (v w : TangentialFiber) :
     ⟪TangentialFiber.uniformAct (DiagonalTorus.gauge d) v, w⟫ =
       ⟪v, TangentialFiber.uniformAct (DiagonalTorus.gauge (d⁻¹)) w⟫ := by
   rw [← TangentialFiber.inner_uniformAct (DiagonalTorus.gauge d) v, map_inv, map_inv,
-    show ∀ a : TangentialFiber ≃L[ℝ] TangentialFiber, a (a⁻¹ w) = w from fun a => a.apply_symm_apply w]
+    show ∀ a : TangentialFiber ≃L[ℝ] TangentialFiber, a (a⁻¹ w) = w from fun a =>
+      a.apply_symm_apply w]
 
 private theorem coord_gauge (i : ModeTest) (d : DiagonalTorus) (v : TangentialFiber) :
-    i.coord (TangentialFiber.uniformAct (DiagonalTorus.gauge d) v) = (i.char d : ℂ) * i.coord v := by
+    i.coord (TangentialFiber.uniformAct (DiagonalTorus.gauge d) v) = (i.char d : ℂ) * i.coord v
+      := by
   cases i with
   | axial a =>
       rw [coord_axial, coord_axial, TangentialFiber.a_uniformAct, char]
-      simpa only [ComplexAdjoint.gauge_mk, ComplexAdjoint.root_mk, map_zero, mul_zero, add_zero] using
+      simpa only [ComplexAdjoint.gauge_mk, ComplexAdjoint.root_mk, map_zero, mul_zero,
+        add_zero] using
         ComplexAdjoint.root_gauge_gauge a d (ComplexAdjoint.mk (v.connection 0) 0)
   | transverse a =>
-      rw [coord_transverse, coord_transverse, TangentialFiber.a_uniformAct, TangentialFiber.a_uniformAct,
+      rw [coord_transverse, coord_transverse, TangentialFiber.a_uniformAct,
+        TangentialFiber.a_uniformAct,
         ← ComplexAdjoint.gauge_mk, ComplexAdjoint.root_gauge_gauge, char]
   | spin j =>
       rw [coord_spin, coord_spin, TangentialFiber.v_uniformAct, Spinor.gauge_gauge, char]
@@ -168,4 +176,4 @@ end Yamabe.TorusCap.LowModeAnalysis.ModeTest
 
 end
 
-end OAI
+end ExoticFourSphere

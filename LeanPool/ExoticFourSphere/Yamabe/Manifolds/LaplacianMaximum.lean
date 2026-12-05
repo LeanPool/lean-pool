@@ -13,11 +13,11 @@ import Mathlib.Analysis.Calculus.DerivativeTest
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.Calculus.Deriv.Comp
 
-namespace OAI
-
 /-!
 # Sign at a local maximum
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -115,4 +115,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

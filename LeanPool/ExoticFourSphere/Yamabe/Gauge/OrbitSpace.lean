@@ -10,13 +10,13 @@ import Mathlib.Topology.ContinuousMap.Bounded.Basic
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Tactic.Linarith
 
-namespace OAI
-
 /-!
 # Metrizability of the gauge orbit quotient
 
 We embed it using distance-to-orbit functions with uniform convergence on bounded sets.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -66,7 +66,8 @@ private theorem profile_lip {a : AffineAction G E} (h : a.BoundedSlope) (n : ℕ
   obtain ⟨C,hC⟩ := h (R + n + n)
   let D := C.toNNReal
   have h₁ (x y : E) (hx : ‖x‖ ≤ R) (hy : ‖y‖ ≤ R) (z : {x : E // ‖x‖ ≤ n}) :
-      a.profile (a.orbitProjection x) n z - a.profile (a.orbitProjection y) n z ≤ (D : ℝ) * dist x y := by
+      a.profile (a.orbitProjection x) n z - a.profile (a.orbitProjection y) n z ≤ (D : ℝ)
+        * dist x y := by
     change infDist z.val _ - infDist z.val _ ≤ _
     rw [sub_le_comm]
     refine (le_infDist (s:=a.orbitProjection ⁻¹' {a.orbitProjection y}) ⟨y,rfl⟩).mpr ?_
@@ -77,14 +78,16 @@ private theorem profile_lip {a : AffineAction G E} (h : a.BoundedSlope) (n : ℕ
     · have hD := (hC g y (by linarith [norm_nonneg z.val]) hy').trans (Real.le_coe_toNNReal C)
       rw [sub_le_iff_le_add]
       calc
-        _ ≤ dist z.val (a.act g x) := infDist_le_dist_of_mem (s:=a.orbitProjection ⁻¹' {a.orbitProjection x}) (a.q_act g x)
+        _ ≤ dist z.val (a.act g x) := infDist_le_dist_of_mem (s:=a.orbitProjection ⁻¹'
+          {a.orbitProjection x}) (a.q_act g x)
         _ ≤ dist z.val (a.act g y) + dist (a.act g y) (a.act g x) := dist_triangle ..
         _ ≤ _ := by
           apply add_le_add le_rfl
           rw [act, act, dist_add_right, dist_comm, dist_eq_norm, ← map_sub, dist_eq_norm]
           exact ContinuousLinearMap.le_of_opNorm_le_of_le _ hD le_rfl
     · apply le_trans (sub_le_self _ (mul_nonneg D.coe_nonneg dist_nonneg))
-      refine le_trans (infDist_le_dist_of_mem (s:=a.orbitProjection ⁻¹' {a.orbitProjection x}) (y:=x) rfl) ?_
+      refine le_trans (infDist_le_dist_of_mem (s:=a.orbitProjection ⁻¹' {a.orbitProjection x})
+        (y:=x) rfl) ?_
       apply (dist_le_norm_add_norm ..).trans
       have t := dist_triangle (0 : E) z.val (a.act g y)
       rw [dist_zero_left, dist_zero_left] at t
@@ -118,7 +121,8 @@ private theorem inducing_profile {a : AffineAction G E} (h : a.BoundedSlope) :
       rwa [infDist_zero_of_mem (by rfl)]
     · exact (continuous_apply n).eval continuous_const
   · rintro y (hy : infDist x (a.orbitProjection ⁻¹' {y}) < ε)
-    obtain ⟨z,hz,d⟩ := (infDist_lt_iff (a.surjective_q y)).mp hy
+    have hnonempty : (a.orbitProjection ⁻¹' {y}).Nonempty := a.surjective_q y
+    obtain ⟨z,hz,d⟩ := (infDist_lt_iff hnonempty).mp hy
     have hmem : a.orbitProjection z ∈ s := b (mem_ball'.mpr d)
     rwa [show a.orbitProjection z = y from hz] at hmem
 
@@ -136,4 +140,4 @@ end Yamabe.Gauge.AffineAction
 
 end
 
-end OAI
+end ExoticFourSphere

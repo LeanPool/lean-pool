@@ -10,14 +10,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.UnitFrame
 public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 
-namespace OAI
-
 /-! Density integration and change of variables.
 
 All main results concern top-degree densities (dimension hypotheses `hx`, `hy`).
 Change of variables requires a smooth injective map on a UniqueDiffOnLeaves measurable set;
 `_subset` variants allow computing the derivative on a larger set, with UniqueDiffOnLeaves and
 smoothness there, injectivity and measurability needed only on the smaller set. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -121,7 +121,8 @@ lemma RegularOn.volume_lt_top (hd : d.RegularOn s) (hs : IsCompact s) : d.volume
   rw [volume, withDensity_apply _ hs.measurableSet]
   exact MeasureTheory.Integrable.lintegral_lt_top (hd.integrable_compact hx hs)
 
-lemma RegularOn.isLocallyFiniteMeasure (hd : d.RegularOn univ) : IsLocallyFiniteMeasure d.volume := by
+lemma RegularOn.isLocallyFiniteMeasure (hd : d.RegularOn univ) : IsLocallyFiniteMeasure d.volume
+  := by
   refine ⟨fun x => ?_⟩
   obtain ⟨K,hK,hn⟩ := exists_compact_mem_nhds x
   exact ⟨K,hn,(hd.mono (subset_univ _)).volume_lt_top hx hK⟩
@@ -138,7 +139,8 @@ variable (hx : Module.finrank ℝ E = n) (hy : Module.finrank ℝ F = n)
 include hx hy hs hf ht hm hi
 
 lemma cov_ref_subset :
-    ChangeOfVariables (referenceMeasure X n) (referenceMeasure Y n) f t (((referenceDensity Y n).pullWithin f s).ratio (referenceDensity X n)) := by
+    ChangeOfVariables (referenceMeasure X n) (referenceMeasure Y n) f t (((referenceDensity Y
+      n).pullWithin f s).ratio (referenceDensity X n)) := by
   have := vol_polishSpace X
   have hd := ref_goodPosOn X n
   have hb := ref_goodPosOn Y n
@@ -186,7 +188,8 @@ lemma integrable_pullWithin_subset (h : σ.EquivariantOn (f '' t)) :
   exact integrableOn_congr_fun (fun x hx' =>
     (ref_goodPosOn Y n).ratio_pullWithin hy (mem_univ _) (h _ (mem_image_of_mem _ hx')) _ _) hm
 
-lemma cov_of_eq_pullWithin_subset (hb : b.EquivariantOn (f '' t)) (he : EqOn d (b.pullWithin f s) t) :
+lemma cov_of_eq_pullWithin_subset (hb : b.EquivariantOn (f '' t)) (he
+  : EqOn d (b.pullWithin f s) t) :
     ChangeOfVariables d.volume b.volume f t (fun _ => 1) := by
   have h := cov_ref_subset hx hy hs hf ht hm hi
   refine ⟨hm, h.embedding, measurable_const, fun _ _ => zero_le_one, fun u hu mu => ?_⟩
@@ -240,7 +243,8 @@ lemma cov (hd : d.RegularPositiveOn s) (hb : b.RegularOn (f '' s))
   cov_subset hx hy hs hf Subset.rfl hm hi hd hb hp
 
 lemma cov_ref :
-    ChangeOfVariables (referenceMeasure X n) (referenceMeasure Y n) f s (((referenceDensity Y n).pullWithin f s).ratio (referenceDensity X n)) :=
+    ChangeOfVariables (referenceMeasure X n) (referenceMeasure Y n) f s (((referenceDensity Y
+      n).pullWithin f s).ratio (referenceDensity X n)) :=
   cov_ref_subset hx hy hs hf Subset.rfl hm hi
 
 end
@@ -265,7 +269,8 @@ lemma UnitFrame.cov_ref (hm : MeasurableSet s) :
     (.subtype_coe MeasurableSet.univ)
     (h.toRegularOn.continuousOn_normed e).domRestrict.measurable
     (fun _ hx => (h.positiveOn _ hx _ he.bijective).le) ?_
-  refine (refVolume E he.finrank e univ .univ uniqueDiffOnLeaves_univ (Smooth.of_contDiff e.contDiff).smoothOn
+  refine (refVolume E he.finrank e univ .univ uniqueDiffOnLeaves_univ (Smooth.of_contDiff
+    e.contDiff).smoothOn
     he.bijective.injective.injOn).congr_weight fun x _ => ?_
   beta_reduce
   rw [one_mul, diffWithin_selfModel, fderivWithin_univ, e.fderiv]
@@ -307,7 +312,8 @@ lemma UnitFrame.cov (hy : Module.finrank ℝ F = n) (hs : UniqueDiffOnLeaves s)
 lemma UnitFrame.volume_apply (hm : MeasurableSet s) (h : d.EquivariantOn s) :
     d.volume s = ∫⁻ x in s, ENNReal.ofReal (d x e) ∂μ := by
   have hr := ref_goodPosOn E n
-  have H := (he.cov_ref hm).lintegral_image (fun x => ENNReal.ofReal (d.ratio (referenceDensity E n) x))
+  have H := (he.cov_ref hm).lintegral_image (fun x => ENNReal.ofReal (d.ratio (referenceDensity
+    E n) x))
   rw [image_id] at H
   rw [volume, withDensity_apply _ hm, H]
   refine setLIntegral_congr_fun hm fun x hx => ?_
@@ -328,4 +334,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

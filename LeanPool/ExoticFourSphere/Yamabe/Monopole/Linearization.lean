@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinAxes
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.FrameConnection
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.FormCovariantDerivative
 
-namespace OAI
-
 /-!
 # Linearization of the monopole equations
 
@@ -21,7 +19,7 @@ zeroth-order term. The whole nonlinear operator (after centering at the
 gauge connection) is the principal operator plus a zeroth-order term.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -37,14 +35,16 @@ variable {X : Type} [TopologicalSpace X] [Space X]
 /-- The self-dual components covariant exterior derivative. -/
 def dPlusW (B : Bundle X SpinGaugeGroup) (θ : Solder X E4) (A : Connection X AdjointGaugeGroup)
     (a : X → TangentFiber X →L[ℝ] GaugeAlgebra) (s : Set X) : X → DualityComponents GaugeAlgebra :=
-  θ.sd (B.gaugeAlgebraBundle.covariantExteriorWithin (Connection.ad AdjointGaugeGroup A) (fun x => Alternating.of1 (a x)) s)
+  θ.sd (B.gaugeAlgebraBundle.covariantExteriorWithin (Connection.ad AdjointGaugeGroup A) (fun x
+    => Alternating.of1 (a x)) s)
 
 abbrev dPlus (B : Bundle X SpinGaugeGroup) (θ : Solder X E4) (A : Connection X AdjointGaugeGroup)
     (a : X → TangentFiber X →L[ℝ] GaugeAlgebra) := dPlusW B θ A a univ
 
 /-- Spin+gauge connection contribution to the Dirac operator. -/
 def Spinor.diracTerm (θ : E →L[ℝ] E4) (a : E →L[ℝ] Lie SpinGaugeGroup) (v : Spinor) : Spinor :=
-  Dirac.contractSymbol Spinor.cliff (((SpinGaugeGroup.pos.dLie : _ →L[ℝ] Spinor →L[ℝ] Spinor) ∘L a).flip v
+  Dirac.contractSymbol Spinor.cliff (((SpinGaugeGroup.pos.dLie : _ →L[ℝ] Spinor →L[ℝ] Spinor) ∘L
+    a).flip v
     ∘L θ.inverse)
 
 namespace Equation
@@ -68,7 +68,8 @@ def principalWithin (B : Bundle X SpinGaugeGroup) (θ : Solder X E4)
     (z : Configuration X) (s : Set X) : Output X :=
   fun x =>
     (dPlusW B θ A z.A s x,
-      Dirac.operatorWithin Spinor.cliff θ SpinGaugeGroup.pos B (joinConn (θ.leviCivitaWithin B.rotationBundle s) A) z.v s x)
+      Dirac.operatorWithin Spinor.cliff θ SpinGaugeGroup.pos B (joinConn (θ.leviCivitaWithin
+        B.rotationBundle s) A) z.v s x)
 
 abbrev principalOp (B : Bundle X SpinGaugeGroup) (θ : Solder X E4)
     (A : Connection X AdjointGaugeGroup) (z : Configuration X) :=
@@ -84,8 +85,10 @@ namespace Equation
 def zeroW (q : Equation X) (B : Bundle X SpinGaugeGroup) (A : Connection X AdjointGaugeGroup)
     (s : Set X) (x : X)
     (z : ConfigurationFiber X) : EquationFiber :=
-  (q.FplusWithin B A s x + DualityComponents.plusVia (q.solderForm x) (GaugeAlgebra.curvTerm z.1) - q.prescription x z.2,
-    Spinor.diracTerm (q.solderForm x) ((q.rotationConnection x - q.solderForm.leviCivitaWithin B.rotationBundle s x).prod z.1) z.2)
+  (q.FplusWithin B A s x + DualityComponents.plusVia (q.solderForm x) (GaugeAlgebra.curvTerm
+    z.1) - q.prescription x z.2,
+    Spinor.diracTerm (q.solderForm x) ((q.rotationConnection x - q.solderForm.leviCivitaWithin
+      B.rotationBundle s x).prod z.1) z.2)
 
 abbrev zero (q : Equation X) (B : Bundle X SpinGaugeGroup)
     (A : Connection X AdjointGaugeGroup) := q.zeroW B A univ
@@ -98,4 +101,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

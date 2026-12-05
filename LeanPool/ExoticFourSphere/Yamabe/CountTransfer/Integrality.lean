@@ -7,11 +7,14 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.CountTransfer.SectorLaw
 
-namespace OAI
+/-!
+# Count Transfer: Integrality
+-/
+
+namespace ExoticFourSphere
 
 public section
 
-set_option autoImplicit false
 
 namespace Yamabe.CountTransfer
 
@@ -28,4 +31,4 @@ end Yamabe.CountTransfer
 
 end
 
-end OAI
+end ExoticFourSphere

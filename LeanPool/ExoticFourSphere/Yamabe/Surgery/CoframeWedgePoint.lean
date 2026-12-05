@@ -7,9 +7,9 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframeWedge
 
-namespace OAI
-
 /-! # Complex forms: real and imaginary parts; phase orbits -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -27,7 +27,8 @@ variable {E F : Type*}
 @[simp] theorem complex_apply (v : Fin n → E) : complex a v = ↑(a v) := rfl
 @[simp] theorem conjPart_apply (v : Fin n → E) : conjPart e v = conj (e v) := rfl
 
-theorem complex_ext {e f : Alternating E ℂ n} (hr : rePart e = rePart f) (hi : imPart e = imPart f) :
+theorem complex_ext {e f : Alternating E ℂ n} (hr : rePart e = rePart f) (hi : imPart e
+  = imPart f) :
     e = f :=
   ContinuousAlternatingMap.ext fun _ =>
     Complex.ext (DFunLike.congr_fun hr _) (DFunLike.congr_fun hi _)
@@ -212,4 +213,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

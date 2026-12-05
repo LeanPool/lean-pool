@@ -27,8 +27,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.HalfSpace
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Regularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.SolderConnection
 
-namespace OAI
-
 /-!
 # Reference indices on the round sphere
 
@@ -43,7 +41,8 @@ forms, and 12/4 on spinors. Every kernel section is parallel with curvature
 action zero, so only the scalar summand contributes.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 open scoped Yamabe.NormedInstances
 
 /-! ## From Bochner conclusions to Dirac kernels
@@ -145,7 +144,8 @@ section Ker
 -- scalar direction in the source of the adjoint anti-self-dual block.
 
 private theorem scalar_inv (k : SpinGaugeGroup) : scalarSymbol.ρ k (0, 1) = (0, 1) := by
-  change (AntiSelfDual.selfDualRepresentation SpinGaugeGroup.rot 1 k (0 : DualityComponents ℝ), (1 : ℝ)) = _
+  change (AntiSelfDual.selfDualRepresentation SpinGaugeGroup.rot 1 k (0 : DualityComponents ℝ),
+    (1 : ℝ)) = _
   rw [map_zero]
 
 private theorem scalar_pos (v : AntiSelfDual.Target ℝ) :
@@ -176,7 +176,8 @@ private theorem dim_one
     (hB : B.Regular ⊤) (hθ : B.rotationBundle.SmoothSolder ⊤ θ) (hA : B.SmoothConnection ⊤ A)
     (hlc : LeviCivitaCompatible SpinGaugeGroup.rotRep θ B A)
     (hR : ∀ (x : X) (v : AntiSelfDual.Target ℝ),
-      scalarSymbol.curvatureTerm (Alternating.pull (θ x).inverse (B.curvature A x)) v = ((4 : ℝ) • v.1, 0)) :
+      scalarSymbol.curvatureTerm (Alternating.pull (θ x).inverse (B.curvature A x)) v = ((4
+        : ℝ) • v.1, 0)) :
     Module.finrank ℝ (smoothKernel (B.push scalarSymbol.ρ) (scalarSymbol.operator θ B A)) = 1 := by
   rw [ker_of_curv scalarSymbol.toCliffordAction hB hθ hA hlc (0, 1) scalar_inv]
   · obtain ⟨x⟩ : Nonempty X := inferInstance
@@ -200,11 +201,13 @@ omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompact
     [BorelSpace X] [Unparameterized X] [CompactSpace X] [Boundaryless X] in
 private theorem rotation_curvature
     (hB : B.Regular ⊤) {A : Connection X SpinGaugeGroup} (hA : B.SmoothConnection ⊤ A)
-    (hlc : Connection.push SpinGaugeGroup.rot A = r.solderForm.leviCivita B.rotationBundle) (x : X) (v w z : E4) :
+    (hlc : Connection.push SpinGaugeGroup.rot A = r.solderForm.leviCivita B.rotationBundle) (x
+      : X) (v w z : E4) :
     (SO4.gl.comp SpinGaugeGroup.rot).dLie
       (Alternating.pull (r.solderForm x).inverse (B.curvature A x) ![v,w]) z =
     ⟪w,z⟫ • v - ⟪v,z⟫ • w := by
-  have hc : B.rotationBundle.curvature (r.solderForm.leviCivita B.rotationBundle) x = Alternating.map SpinGaugeGroup.rot.dLie (B.curvature A x) := by
+  have hc : B.rotationBundle.curvature (r.solderForm.leviCivita B.rotationBundle) x
+    = Alternating.map SpinGaugeGroup.rot.dLie (B.curvature A x) := by
     rw [← hlc]
     exact congrFun (Bundle.curvature_push SpinGaugeGroup.rot (hB.of_le le_top) (hA.of_le le_top)) x
   have hi := r.smoothSolder.isInvertible x
@@ -218,7 +221,8 @@ private theorem rotation_curvature
   exact h
 
 variable (hB : B.Regular ⊤) [ConnectedSpace X]
-variable {A : Connection X SpinGaugeGroup} (hA : B.SmoothConnection ⊤ A) (hlc : Connection.push SpinGaugeGroup.rot A = r.solderForm.leviCivita B.rotationBundle)
+variable {A : Connection X SpinGaugeGroup} (hA : B.SmoothConnection ⊤ A) (hlc
+  : Connection.push SpinGaugeGroup.rot A = r.solderForm.leviCivita B.rotationBundle)
 include hB hA hlc
 
 private theorem scalar_index_aux : scalarSymbol.index B r.solderForm = 1 := by
@@ -266,7 +270,8 @@ private theorem base_indices {P : Bundle X SO4} (r : RoundGeometry P)
       ⟨r.smoothSolder.smoothConnection_leviCivita ⊤ SO4.full r.smoothBundle, ?_⟩
     rw [ha]
     exact fun _ => Bundle.smoothConnectionWithin_one_zero
-  have hlc : Connection.push SpinGaugeGroup.rot A = r.solderForm.leviCivita B.rotationBundle := push_rot_joinConn _ _
+  have hlc : Connection.push SpinGaugeGroup.rot A = r.solderForm.leviCivita B.rotationBundle :=
+    push_rot_joinConn _ _
   refine ⟨scalar_index_aux r hB hA hlc, matter_index_aux r hB hA hlc (fun x => ?_)⟩
   unfold A
   rw [ha, push_adj_joinConn]
@@ -292,4 +297,4 @@ public theorem matter_index_zero_charge (sp : RoundGeometry P) :
 
 end Yamabe.Index
 
-end OAI
+end ExoticFourSphere

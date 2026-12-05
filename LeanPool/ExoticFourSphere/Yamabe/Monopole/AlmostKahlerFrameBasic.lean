@@ -9,11 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerAdapted
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerValidDef
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerOrbits
 
-namespace OAI
-
 /-! Adaptation from matching a frame, pointwise. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Monopole.TwistedAlmostKahler
@@ -45,4 +43,4 @@ end Yamabe.Monopole.TwistedAlmostKahler
 
 end
 
-end OAI
+end ExoticFourSphere

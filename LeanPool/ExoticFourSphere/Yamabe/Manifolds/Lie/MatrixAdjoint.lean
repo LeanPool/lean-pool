@@ -7,9 +7,9 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Adjoint
 
-namespace OAI
-
 /-! Adjoint and bracket in GL or Banach algebra units. -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -88,4 +88,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

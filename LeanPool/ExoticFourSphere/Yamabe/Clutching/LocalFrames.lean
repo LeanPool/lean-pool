@@ -9,13 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothBumps
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 
-namespace OAI
-
-set_option autoImplicit false
-
 /-! Clutch transitions up to smooth homotopy.
 No goodness of the bundles needed here.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -110,8 +108,8 @@ private theorem adjustCore (h : HasTransition P s t u)
 theorem adjust [T1Space X] [HasSmoothBumps ⊤ X] {p : X} (h : HasTransition P s {p}ᶜ u)
     (hs : IsOpen s) (hp : p ∈ s)
     {H : ℝ × X → G} (hH : SmoothOn ⊤ H (Icc 0 1 ×ˢ (s ∩ {p}ᶜ)))
-    (h₀ : ∀ x ∈ s ∩ {p}ᶜ, H (0,x) = u x)
-    (h₁ : ∀ x ∈ s ∩ {p}ᶜ, H (1,x) = v x) :
+    (h₀ : ∀ x ∈ s ∩ {p}ᶜ, H (0, x) = u x)
+    (h₁ : ∀ x ∈ s ∩ {p}ᶜ, H (1, x) = v x) :
     HasTransition P s {p}ᶜ v := by
   obtain ⟨f, hf, hfsub, hfp, hfr⟩ := HasSmoothBumps.bump (n := ⊤) (hs.mem_nhds hp)
   refine adjustCore (w := fun x => H (1 - f x, x))
@@ -148,4 +146,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

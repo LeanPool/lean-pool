@@ -13,8 +13,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MeasuredManifold
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.Geometry
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Local
 
-namespace OAI
-
 /-!
 # Setting for sign and volume transfer
 
@@ -23,7 +21,7 @@ consequences of the shape of the slit allowed in the hypotheses.
 We use the interior pants measure for propagation.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -168,7 +166,8 @@ section
 omit [FiniteDimensional ℝ E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [Boundaryless X] [CompactSpace X]
 
-theorem localDiffeomorphismAt {x : BlockPoint} (hx : x ∈ c.domain) : LocalDiffeomorphismAt ⊤ c.q x :=
+theorem localDiffeomorphismAt {x : BlockPoint} (hx : x ∈ c.domain)
+  : LocalDiffeomorphismAt ⊤ c.q x :=
   c.cut.la hx.1 hx.2
 
 theorem continuousAt {x : BlockPoint} (hx : x ∈ c.domain) : ContinuousAt c.q x := by
@@ -234,4 +233,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

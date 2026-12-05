@@ -7,11 +7,10 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.CochainComplex
 
-namespace OAI
-
 /-! The connecting homomorphism and long exact sequence. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public section
 noncomputable section
 
@@ -171,7 +170,7 @@ theorem natural {X' : RationalComplex} {Y' : RationalComplex} {Z' : RationalComp
   rw [hs.δ_eq h, i.h_cl (hs.dx h), k.h_cl (hs.dgy h), hg,
     hs'.δ_eq (by rw [j.d, h, hf])]
 
-theorem injective_f (hz : Z.Vanishes (n-1)) : f.InjectiveAt n := by
+theorem injective_f (hz : Z.Vanishes (n - 1)) : f.InjectiveAt n := by
   intro a ha h
   obtain ⟨c,hc,rfl⟩ := (hs.atX_classHasDegree ha).mp h
   rw [hz c hc,map_zero]
@@ -185,17 +184,17 @@ theorem injective_g (hx : X.Vanishes n) : g.InjectiveAt n := by
   obtain ⟨a,ha,rfl⟩ := (hs.atY_classHasDegree hb).mp h
   rw [hx a ha,map_zero]
 
-theorem surjective_g (hx : X.Vanishes (n+1)) : g.SurjectiveAt n := by
+theorem surjective_g (hx : X.Vanishes (n + 1)) : g.SurjectiveAt n := by
   intro c hc
   exact (hs.atZ_classHasDegree hc).mp (hx _ (hs.maps_classHasDegree hc))
 
-theorem zX (hy : Y.Vanishes n) (hz : Z.Vanishes (n-1)) : X.Vanishes n :=
+theorem zX (hy : Y.Vanishes n) (hz : Z.Vanishes (n - 1)) : X.Vanishes n :=
   fun _ ha => hs.injective_f hz _ ha (hy _ (f.maps_classHasDegree ha))
 
 theorem zY (hx : X.Vanishes n) (hz : Z.Vanishes n) : Y.Vanishes n :=
   fun _ hb => hs.injective_g hx _ hb (hz _ (g.maps_classHasDegree hb))
 
-theorem zZ (hx : X.Vanishes (n+1)) (hy : Y.Vanishes n) : Z.Vanishes n := by
+theorem zZ (hx : X.Vanishes (n + 1)) (hy : Y.Vanishes n) : Z.Vanishes n := by
   intro c hc
   obtain ⟨b,hb,rfl⟩ := hs.surjective_g hx c hc
   rw [hy b hb,map_zero]
@@ -227,4 +226,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

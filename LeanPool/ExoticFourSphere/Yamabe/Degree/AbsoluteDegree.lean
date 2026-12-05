@@ -10,16 +10,15 @@ import LeanPool.ExoticFourSphere.Yamabe.Degree.SignedDegree
 import LeanPool.ExoticFourSphere.Yamabe.Degree.IsomorphismInvariance
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 
-namespace OAI
-
 /-!
 # Optional degree in families and under target isomorphisms
 -/
 
+namespace ExoticFourSphere
+
 public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace Yamabe.Degree
 open Yamabe.Gauge Yamabe.Manifolds
@@ -119,4 +118,4 @@ end Yamabe.Degree
 
 end
 end
-end OAI
+end ExoticFourSphere

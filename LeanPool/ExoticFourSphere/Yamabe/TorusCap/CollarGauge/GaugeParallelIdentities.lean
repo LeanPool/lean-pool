@@ -18,15 +18,14 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Constancy
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.SpinGeometry.SpinAxialIdentities
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.ActionDifferential
 
-namespace OAI
+/-! ## Auxiliary facts -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 noncomputable section
 namespace Yamabe.TorusCap
 open Manifolds Monopole Gauge Filter Topology Set
-
-/-! ## Auxiliary facts -/
 
 lemma mem_range_dLie_iff {G H : Type*}
     [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
@@ -139,14 +138,16 @@ lemma leftD_eq_iff {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     let d (x : E) := f x * (g x)⁻¹
     have hz (x : E) : Lie.logDerivative d x = 0 := by
       dsimp only [d]
-      rw [Lie.logDerivative_mul (hf x) (hg x).ginv, Lie.logDerivative_inv (hg x), inv_inv, h, add_neg_cancel]
+      rw [Lie.logDerivative_mul (hf x) (hg x).ginv, Lie.logDerivative_inv (hg x), inv_inv, h,
+        add_neg_cancel]
     have hd : Smooth 1 d := hf.gmul hg.ginv
     refine ⟨d 0, fun x => mul_inv_eq_iff_eq_mul.mp ?_⟩
     exact diffWithin_zero_const (s := univ) (f := d) convex_univ subset_rfl uniqueDiffOnLeaves_univ
       (fun y _ => hd y) (fun y _ => hz y) (mem_univ x) (mem_univ 0)
   · rintro ⟨k, hk⟩ x
     have dz : Lie.logDerivative (fun _ => k) x = 0 := diff_const ..
-    rw [funext hk, Lie.logDerivative_mul smoothAt_const (hg x), dz, ContinuousLinearMap.comp_zero, zero_add]
+    rw [funext hk, Lie.logDerivative_mul smoothAt_const (hg x), dz,
+      ContinuousLinearMap.comp_zero, zero_add]
 
 lemma range_in_cc {X Y : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] [PreconnectedSpace X]
@@ -165,19 +166,22 @@ public lemma parallelGauge_twrap {t : TorusAngles} {k} (h : Commute (DiagonalTor
 
 public lemma parallelGauge_zero (t) (k) : parallelGauge t k 0 = k := axialSymmetry_zero t k
 
-public lemma parallelGauge_smooth {t : TorusAngles} {k} (h : Commute (DiagonalTorus.gauge t.diag) k) :
+public lemma parallelGauge_smooth {t : TorusAngles} {k} (h : Commute (DiagonalTorus.gauge
+  t.diag) k) :
     Smooth ⊤ (parallelGauge t k) :=
   (smooth_axialSymmetry h).comp (smooth_apply 0)
 
 def mkPara (t : TorusAngles) : CentralizerGroup t.roots →G BoundaryGauges where
-  toFun k := GaugeTrace.ofSmooth _ (parallelGauge t k.val) (parallelGauge_smooth (t.comm_cen k.val_mem))
+  toFun k := GaugeTrace.ofSmooth _ (parallelGauge t k.val) (parallelGauge_smooth (t.comm_cen
+    k.val_mem))
   map_one' := GaugeTrace.ext fun y => axialSymmetry_one t (y 0)
   map_mul' a b := GaugeTrace.ext fun y => axialSymmetry_mul t a.val b.val (y 0)
   smooth' := by
     apply GaugeTrace.smooth_of_uncurry
     have h : Smooth ⊤ (fun z : CentralizerGroup t.roots × Tor3 => (z.1.val, z.2 0)) :=
       (CentralizerGroup.smooth_val.comp smooth_fst).prodMk (smooth_snd.apply 0)
-    exact smoothOn_univ.mp ((smoothOn_axialSymmetry t).comp h.smoothOn (fun z _ => t.comm_cen z.1.val_mem))
+    exact smoothOn_univ.mp ((smoothOn_axialSymmetry t).comp h.smoothOn (fun z _ =>
+      t.comm_cen z.1.val_mem))
 
 def mkTorusInclusion : CentralizerGroup ∅ →G BoundaryGauges where
   toFun k := GaugeTrace.ofSmooth _ (fun _ => k.val) smooth_const
@@ -204,13 +208,15 @@ public lemma parallelInclusion_incl (t) (k) :
     (s • t).comm_cen (Centralizer.mono (Finset.empty_subset _) k.val_mem)
   apply GaugeTrace.ext
   intro y
-  rw [parallelInclusion_eval, torusInclusion_eval, CentralizerGroup.val_incl, parallelGauge, axialSymmetry]
+  rw [parallelInclusion_eval, torusInclusion_eval, CentralizerGroup.val_incl, parallelGauge,
+    axialSymmetry]
   exact mul_inv_eq_iff_eq_mul.mpr (h _)
 
 public lemma parallelInclusion_injective (t) : Function.Injective (parallelInclusion t) := by
   intro a b e
   apply CentralizerGroup.ext
-  rw [← parallelGauge_zero t a.val, ← parallelGauge_zero t b.val, ← parallelInclusion_eval, e, parallelInclusion_eval]
+  rw [← parallelGauge_zero t a.val, ← parallelGauge_zero t b.val, ← parallelInclusion_eval, e,
+    parallelInclusion_eval]
 
 public lemma torusInclusion_injective : Function.Injective torusInclusion := by
   intro a b e
@@ -229,7 +235,8 @@ lemma smooth_u (t : TorusAngles) : Smooth 1 (u t) :=
 open scoped LieCharts in
 lemma leftD_u (t : TorusAngles) (x : R3) (i : Fin 3) :
     Lie.logDerivative (u t) x (Hexagonal.e i) = (flatReference t).connection i := by
-  have hPT : Smooth 1 (fun s => (axialTransport t s)⁻¹) := (smooth_axialTransport t).ginv.of_le le_top
+  have hPT : Smooth 1 (fun s => (axialTransport t s)⁻¹) := (smooth_axialTransport t).ginv.of_le
+    le_top
   change diff ((fun s => (axialTransport t s)⁻¹) ∘ (fun y => y 0)) x _ = _
   rw [diff_comp (hPT _) (smooth_apply 0 x), diff_proj]
   change Lie.logDerivative (fun s => (axialTransport t s)⁻¹) (x 0) (Hexagonal.e i 0) = _
@@ -244,13 +251,15 @@ lemma smooth_v (g : BoundaryGauges) : Smooth 1 (v g) := g.smooth_one.ginv.comp s
 open scoped LieCharts in
 lemma leftD_v (g : BoundaryGauges) (x : R3) :
     Lie.logDerivative (v g) x = Lie.logDerivative (fun z => (g z)⁻¹) (torusQuotient x) := by
-  rw [v, Lie.logDerivative, diff_comp g.smooth_one.ginv.smoothAt smooth_torusQuotient.smoothAt, diff_torusQuotient]
+  rw [v, Lie.logDerivative, diff_comp g.smooth_one.ginv.smoothAt smooth_torusQuotient.smoothAt,
+    diff_torusQuotient]
   rfl
 
 lemma leftD_uv (t) (g : BoundaryGauges) (x : R3) (i : Fin 3) :
     Lie.logDerivative (fun y => u t y * v g y) x (Hexagonal.e i) =
       (traceGaugeAction.act g (referenceTrace t) (torusQuotient x)).connection i := by
-  rw [Lie.logDerivative_mul_apply (smooth_u t x) (smooth_v g x), leftD_u, leftD_v, act_a, referenceTrace_apply,
+  rw [Lie.logDerivative_mul_apply (smooth_u t x) (smooth_v g x), leftD_u, leftD_v, act_a,
+    referenceTrace_apply,
     show (v g x)⁻¹ = g (torusQuotient x) from inv_inv _]
 
 lemma stabilizer_iff_leftD (t) (g : BoundaryGauges) :
@@ -305,7 +314,8 @@ public lemma torusInclusion_act_reference (t) (k) : traceGaugeAction.act (torusI
 /-! ## Identity component restriction -/
 
 lemma in_Cen (t : TorusAngles) {g : BoundaryGauges} (hg : g ∈ connectedComponent 1)
-    {k : GaugeGroup} (hc : Commute (DiagonalTorus.gauge t.diag) k) (h : ∀ y, g y = parallelGauge t k y) :
+    {k : GaugeGroup} (hc : Commute (DiagonalTorus.gauge t.diag) k) (h : ∀ y, g y
+      = parallelGauge t k y) :
     k ∈ Centralizer t.roots := by
   let ev : BoundaryGauges →* Tor3 → GaugeGroup :=
     { toFun := fun g y => g y
@@ -319,7 +329,8 @@ lemma in_Cen (t : TorusAngles) {g : BoundaryGauges} (hg : g ∈ connectedCompone
   have e (s) : ev g (r s) = GaugeGroup.proj0 (p s) * k * (GaugeGroup.proj0 (p s))⁻¹ :=
     (h _).trans (parallelGauge_twrap hc (fun _ => s))
   obtain ⟨K, proj, comm⟩ := loop_lift_commutes ev GaugeTrace.continuous_apply
-    GaugeGroup.proj0 GaugeGroup.proj0_cover hg r hr 0 1 hab k p hp (by simp [p, TorusAngles.diag_zero]) e
+    GaugeGroup.proj0 GaugeGroup.proj0_cover hg r hr 0 1 hab k p hp (by simp [p,
+      TorusAngles.diag_zero]) e
   rw [← proj, ← TorusAngles.comm_proj]
   simpa only [p, one_smul] using comm
 
@@ -328,7 +339,8 @@ public lemma range_parallelInclusion_iff (t) (g : BoundaryGauges) :
     traceGaugeAction.act g (referenceTrace t) = referenceTrace t ∧ g ∈ connectedComponent 1 := by
   constructor
   · rintro ⟨k, rfl⟩
-    exact ⟨parallelInclusion_act_reference t k, range_in_cc (parallelInclusion t).smooth.continuous 1 (map_one _) k⟩
+    exact ⟨parallelInclusion_act_reference t k, range_in_cc (parallelInclusion
+      t).smooth.continuous 1 (map_one _) k⟩
   · rintro ⟨e, hg⟩
     obtain ⟨k, hc, h⟩ := (stabilizer_reference_iff t g).mp e
     refine ⟨CentralizerGroup.mk k (in_Cen t hg hc h), GaugeTrace.ext fun y => ?_⟩
@@ -338,7 +350,8 @@ public lemma range_parallelInclusion_iff (t) (g : BoundaryGauges) :
 
 public lemma parallelInclusion_range_dLie (t) :
     (parallelInclusion t).dLie.range = (traceGaugeAction.velocity (referenceTrace t)).ker := by
-  have he := ((parallelInclusion t).smooth.continuous.isClosedEmbedding (parallelInclusion_injective t)).isEmbedding
+  have he := ((parallelInclusion t).smooth.continuous.isClosedEmbedding
+    (parallelInclusion_injective t)).isEmbedding
   refine Submodule.ext fun ξ => ?_
   change _ ↔ traceGaugeAction.velocity (referenceTrace t) ξ = 0
   rw [mem_range_dLie_iff _ he.isInducing, traceGaugeAction.velocity_eq_zero_iff]
@@ -349,4 +362,4 @@ public lemma parallelInclusion_range_dLie (t) :
 end Yamabe.TorusCap
 
 end
-end OAI
+end ExoticFourSphere

@@ -7,9 +7,9 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.ShearScale
 
-namespace OAI
-
 /-! The cuspidal end of a ray. -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -36,7 +36,8 @@ variable {s : ℝ} {p : Vec}
 /-- At zero shear and outside the unit pin core, we are exactly cuspidal. -/
 theorem recipe_zero (hs : 0 < s) (hx : s ≤ |p 0|) (c : ℝ) :
     recipe 0 s c 1 p = cusp p := by
-  simp [recipe, disp, slope, accel, ExceptionalProfile.U_tail hs hx, ExceptionalProfile.V_tail hs hx, cusp]
+  simp [recipe, disp, slope, accel, ExceptionalProfile.U_tail hs hx,
+    ExceptionalProfile.V_tail hs hx, cusp]
 
 private theorem farWave {x : ℝ} (hs : 0 < s) (hx : 3 * ExceptionalProfile.cut * s < x) :
     wave =ᶠ[𝓝 (x / s)] fun _ => 0 :=
@@ -48,7 +49,8 @@ theorem far_disp (hs : 0 < s) (hx : 3 * ExceptionalProfile.cut * s < p 0) (A : �
 
 theorem cut_lt_far {x : ℝ} (hs : 0 < s) (hx : 3 * ExceptionalProfile.cut * s < x) :
     ExceptionalProfile.cut * s < x :=
-  (mul_le_mul_of_nonneg_right (by linarith [cut_pos] : ExceptionalProfile.cut ≤ 3 * ExceptionalProfile.cut) hs.le).trans_lt hx
+  (mul_le_mul_of_nonneg_right (by linarith [cut_pos] : ExceptionalProfile.cut ≤ 3
+    * ExceptionalProfile.cut) hs.le).trans_lt hx
 
 theorem lt_far {x : ℝ} (hs : 0 < s) (hx : 3 * ExceptionalProfile.cut * s < x) : s < x :=
   (le_mul_of_one_le_left hs.le ExceptionalProfile.cut_one).trans_lt (cut_lt_far hs hx)
@@ -66,7 +68,8 @@ variable {a : Seam} {w : ℝ → ℝ} {r : ℝ}
 theorem far (hw : ValidPitch w) (hx : 3 * ExceptionalProfile.cut * w (a.ax p) < p 0) :
     rayField a w r p = cusp p := by
   have hs := hw.pos (a.ax p)
-  rw [rayField, ExceptionalProfile.stretchFactor_tail hs _ ((cut_lt_far hs hx).le.trans (le_abs_self _))]
+  rw [rayField, ExceptionalProfile.stretchFactor_tail hs _ ((cut_lt_far hs hx).le.trans
+    (le_abs_self _))]
   exact far_tail a hs hx _
 
 theorem far_germ (hw : ValidPitch w) (hx : 3 * ExceptionalProfile.cut * w (a.ax p) < p 0) :
@@ -83,4 +86,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

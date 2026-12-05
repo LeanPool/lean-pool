@@ -10,8 +10,6 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import Mathlib.Topology.Subpath
 import Mathlib.Topology.Connected.LocallyPathConnected
 
-namespace OAI
-
 /-!
 # Detecting simple connectivity by flat connections
 
@@ -20,6 +18,8 @@ classes. Local parallel transport is unambiguous on simply connected opens.
 If such a connection admits a global section, any two paths with the same
 endpoints are homotopic.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 open Set Filter Path.Homotopic.Quotient
@@ -39,8 +39,8 @@ private abbrev wtGroup := (FundamentalGroup X b)ᵐᵒᵖ
 
 /-- Path weight in (opposite) fundamental group; faithful by definition. -/
 private def wt (p : Path x y) : wtGroup b :=
-  MulOpposite.op ((rootPath b x).trans
-    ((Path.Homotopic.Quotient.mk p).trans (rootPath b y).symm))
+  MulOpposite.op (FundamentalGroup.fromPath ((rootPath b x).trans
+    ((Path.Homotopic.Quotient.mk p).trans (rootPath b y).symm)))
 
 private theorem wt_refl (x : X) : wt b (.refl x) = 1 := by
   unfold wt
@@ -55,7 +55,7 @@ private theorem wt_trans (p : Path x y) (q : Path y z) :
       (rootPath b x).trans ((p.trans q).trans (rootPath b z).symm) =
         ((rootPath b x).trans (p.trans (rootPath b y).symm)).trans
           ((rootPath b y).trans (q.trans (rootPath b z).symm)) from
-    congrArg MulOpposite.op (this _ _)
+    congrArg (fun p => MulOpposite.op (FundamentalGroup.fromPath p)) (this _ _)
   intro p q
   rw [trans_assoc p q, trans_assoc (rootPath b x), trans_assoc p (rootPath b y).symm,
     ← trans_assoc (rootPath b y).symm, symm_trans, refl_trans]
@@ -64,7 +64,8 @@ private theorem wt_eq {p q : Path x y} : wt b p = wt b q ↔ p.Homotopic q := by
   rw [← Path.Homotopic.Quotient.eq]
   constructor
   · let read (w : wtGroup b) :=
-      ((rootPath b x).symm.trans (show Path.Homotopic.Quotient b b from w.unop)).trans (rootPath b y)
+      ((rootPath b x).symm.trans (FundamentalGroup.toPath w.unop)).trans (rootPath
+        b y)
     have aux (p : Path x y) : read (wt b p) = Path.Homotopic.Quotient.mk p := by
       change (((rootPath b x).symm.trans
         ((rootPath b x).trans ((Path.Homotopic.Quotient.mk p).trans (rootPath b y).symm))).trans
@@ -178,4 +179,4 @@ end Yamabe.Surgery.DiscreteConnection.Monodromy
 
 end
 
-end OAI
+end ExoticFourSphere

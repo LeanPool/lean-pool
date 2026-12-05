@@ -24,11 +24,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.InducedOrientati
 public import LeanPool.ExoticFourSphere.Yamabe.RoundSphere.Spherical
 public import LeanPool.ExoticFourSphere.Yamabe.Continuation.MatterSign
 
-namespace OAI
-
 /-!
 # Scalar span criterion from pointwise hitting (Sobolev sections)
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -81,7 +81,8 @@ theorem sobolev_sections (hV : V.Regular ⊤)
   obtain ⟨g,hg⟩ := hV.exists_smoothFiberMetric
   obtain ⟨hsm,hgram⟩ := Bundle.smoothFiberMetric_iff.mp hg
   have h1 : (1 : VectorBundle X ℝ).Regular ⊤ := Bundle.regular_one
-  have hd (u : V.SobolevSections m) : (V.hom (1 : VectorBundle X ℝ)).SobolevSection m (fun x => g x (u x)) :=
+  have hd (u : V.SobolevSections m) : (V.hom (1 : VectorBundle X ℝ)).SobolevSection m (fun x =>
+    g x (u x)) :=
     (hsm.sob (hV.hom (hV.hom h1))).clm_apply u.property hV (hV.hom h1)
   refine ⟨fun _ _ h => HilbertSections.val_injective (funext h), hi, ?_, g,
     (fun x y => (hgram x).self_eq_zero.mp),
@@ -120,9 +121,9 @@ end Yamabe.Continuation.StratumInduction.Lifting
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Scalar span condition in the concrete gauge problem (implementation)
@@ -167,7 +168,8 @@ theorem fixed_span_of_probes {Z : Type} {U : Set Z}
   have hB : B.Regular ⊤ := Fact.out
   refine Frame.sobolev_span hB.equationTarget (outSign_smooth B) (fun _ => outSign_involutive)
     (Fixed (eqSign B m)).subtypeL _ (proj_coe (eqSign_involutive B m)) ?_ ?_ ?_
-  · exact fun y x => (eqSign_apply B m y x).symm.trans (congrArg (HilbertSections.eval x) y.property)
+  · exact fun y x => (eqSign_apply B m y x).symm.trans (congrArg (HilbertSections.eval x)
+    y.property)
   · intro σ a ha
     refine ⟨σ.mul ha, fun t z hz x => ?_⟩
     change (p _ t z).val x = _ • (p σ t z).val x
@@ -182,9 +184,9 @@ end Yamabe.Continuation.StratumInduction.Lifting
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Scalar span condition in the concrete gauge problem
@@ -227,4 +229,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

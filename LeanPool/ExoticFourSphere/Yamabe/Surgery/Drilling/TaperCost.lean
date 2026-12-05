@@ -19,9 +19,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.MetricDensit
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Christoffel
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
-namespace OAI
+/-!
+# Drilling: Taper Cost
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 namespace Yamabe.Surgery.Drilling.Taper.Transport
 
@@ -32,18 +35,18 @@ public lemma volumes_ok : Volumes where
   finite := Riemannian.SmoothMetric.isLocallyFiniteMeasure (standard_smooth 0)
   integral_eq hR t f := by
     have h := Riemannian.cov_relativeDensity measurable_region
-      (Bundle.SmoothFiberMetric.smoothFiberMetricOn (standard_smooth 0)) (Bundle.SmoothFiberMetric.smoothFiberMetricOn (geometry_smooth hR 0 t))
+      (Bundle.SmoothFiberMetric.smoothFiberMetricOn (standard_smooth 0))
+        (Bundle.SmoothFiberMetric.smoothFiberMetricOn (geometry_smooth hR 0 t))
     have he := h.integral_image f
     rw [Set.image_id, rel_standard] at he
     exact he
 
 end Yamabe.Surgery.Drilling.Taper.Transport
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
-set_option autoImplicit false
 
 namespace Yamabe.Surgery.Drilling.Taper.Transport
 
@@ -65,7 +68,8 @@ private lemma scale {R t t' z d : ℝ} {g : ℝ → ℝ} {w : ℂ × CoreTorus}
     _ = Riemannian.scalar (z^2 • (geometry 1 t').pull G) x :=
       Riemannian.scalar_congr he
     _ = ((geometry 1 t').pull G).scalar x / z^2 :=
-      Riemannian.scalar_smul (Bundle.SmoothFiberMetricAt.pullRiem (geometry_smooth le_rfl 2 t' _) hG3 iG.injective) hz
+      Riemannian.scalar_smul (Bundle.SmoothFiberMetricAt.pullRiem (geometry_smooth le_rfl 2 t'
+        _) hG3 iG.injective) hz
     _ = scalar 1 t' (G x) / z^2 :=
       congrArg (· / z^2) (Riemannian.scalar_pull hG3 iG (geometry_smooth le_rfl 2 t' _))
 
@@ -84,11 +88,10 @@ public theorem scalars_ok : Scalars scalar where
 
 end Yamabe.Surgery.Drilling.Taper.Transport
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
-set_option autoImplicit false
 
 namespace Yamabe.Surgery.Drilling.Taper
 
@@ -115,4 +118,4 @@ public theorem volume_flat :
 
 end Yamabe.Surgery.Drilling.Taper
 
-end OAI
+end ExoticFourSphere

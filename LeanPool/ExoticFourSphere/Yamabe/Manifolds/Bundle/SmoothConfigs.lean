@@ -8,9 +8,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigFamilies
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.InfiniteOrderConfigs
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SmoothConnections
 
-namespace OAI
-
 /-! # Families of configurations -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -32,7 +32,8 @@ variable {X : Type} [TopologicalSpace X] [Space X]
   {P : Bundle X SpinGaugeGroup} {m n : ℕ∞} {A B : T → Configuration X}
   {s : Set X} {p : T} {x : X}
 
-@[simp] theorem configFamilyWithin_univ : P.ConfigFamilyWithin n A univ p x ↔ P.ConfigFamilyAt n A p x := Iff.rfl
+@[simp] theorem configFamilyWithin_univ : P.ConfigFamilyWithin n A univ p x ↔ P.ConfigFamilyAt n
+  A p x := Iff.rfl
 
 @[simp] theorem configFamilyOn_univ : P.ConfigFamilyOn n A univ ↔ P.ConfigFamily n A := by
   simp [ConfigFamilyOn, ConfigFamily]
@@ -56,7 +57,8 @@ theorem ConfigFamily.of_le (h : P.ConfigFamily n A) (hm : m ≤ n) : P.ConfigFam
 @[aos A]
 theorem ConfigFamilyWithin.smoothConfigWithin (h : P.ConfigFamilyWithin n A s p x) :
     P.SmoothConfigWithin n (A p) s x :=
-  ⟨h.A.smoothConnectionWithin, h.v.pull (p := fun x => (p, x)) (y := x) (smoothWithin_const.prodMk smoothWithin_id) (fun ⦃_⦄ => id)⟩
+  ⟨h.A.smoothConnectionWithin, h.v.pull (p := fun x => (p, x)) (y :=
+    x) (smoothWithin_const.prodMk smoothWithin_id) (fun ⦃_⦄ => id)⟩
 
 theorem ConfigFamilyOn.smoothConfigOn (h : P.ConfigFamilyOn n A s) (p : T) : P.SmoothConfigOn n
     (A p) s :=
@@ -70,7 +72,8 @@ variable {a : Configuration X}
 @[aos A]
 theorem SmoothConfigWithin.configFamilyWithin (h : P.SmoothConfigWithin n a s x) :
     P.ConfigFamilyWithin n (fun _ => a) s p x :=
-  ⟨h.A.connectionFamilyWithin, h.v.pull (p := Prod.snd) (y := (p, x)) smoothWithin_snd (fun ⦃_⦄ => id)⟩
+  ⟨h.A.connectionFamilyWithin, h.v.pull (p := Prod.snd) (y := (p,
+    x)) smoothWithin_snd (fun ⦃_⦄ => id)⟩
 
 theorem SmoothConfigOn.configFamilyOn (h : P.SmoothConfigOn n a s) : P.ConfigFamilyOn n
     (fun _ : T => a) s :=
@@ -129,13 +132,16 @@ open Function (uncurry)
 theorem smoothSectionWithin_configDifferences_pull_iff {f : T → X}
     {v : T → ConfigurationFiber X} {r : Set T} :
     (P.configDifferences.pull f).SmoothSectionWithin n v r p ↔
-      (((tangentBundle X).hom P.gaugeAlgebraBundle).pull f).SmoothSectionWithin n (fun t => (v t).1) r p ∧
+      (((tangentBundle X).hom P.gaugeAlgebraBundle).pull f).SmoothSectionWithin n (fun t =>
+        (v t).1) r p ∧
       (P.positiveSpinors.pull f).SmoothSectionWithin n (fun t => (v t).2) r p := by
-  change ((((tangentBundle X).hom P.gaugeAlgebraBundle).pull f).sum (P.positiveSpinors.pull f)).SmoothSectionWithin n v r p ↔ _
+  change ((((tangentBundle X).hom P.gaugeAlgebraBundle).pull f).sum (P.positiveSpinors.pull
+    f)).SmoothSectionWithin n v r p ↔ _
   exact ⟨fun h => ⟨h.fst, h.snd⟩, fun h => h.1.prodMk h.2⟩
 
 theorem ConfigFamilyWithin.add (h : P.ConfigFamilyWithin n A s p x)
-    (h' : (P.configDifferences.pull Prod.snd).SmoothSectionWithin n (uncurry B) (Prod.snd ⁻¹' s) (p, x)) :
+    (h' : (P.configDifferences.pull Prod.snd).SmoothSectionWithin n (uncurry B) (Prod.snd ⁻¹' s)
+      (p, x)) :
     P.ConfigFamilyWithin n (A + B) s p x := by
   obtain ⟨ha, hv⟩ := smoothSectionWithin_configDifferences_pull_iff.mp h'
   rw [gaugeAlgebraBundle_eq_ad] at ha
@@ -143,12 +149,14 @@ theorem ConfigFamilyWithin.add (h : P.ConfigFamilyWithin n A s p x)
 
 theorem ConfigFamilyWithin.sub (h : P.ConfigFamilyWithin n A s p x)
     (h' : P.ConfigFamilyWithin n B s p x) :
-    (P.configDifferences.pull Prod.snd).SmoothSectionWithin n (uncurry (A - B)) (Prod.snd ⁻¹' s) (p, x) := by
+    (P.configDifferences.pull Prod.snd).SmoothSectionWithin n (uncurry (A - B)) (Prod.snd ⁻¹' s)
+      (p, x) := by
   rw [smoothSectionWithin_configDifferences_pull_iff, gaugeAlgebraBundle_eq_ad]
   exact ⟨h.A.sub h'.A, h.v.sub h'.v⟩
 
 theorem ConfigFamilyWithin.of_sub (h : P.ConfigFamilyWithin n A s p x)
-    (h' : (P.configDifferences.pull Prod.snd).SmoothSectionWithin n (uncurry (B - A)) (Prod.snd ⁻¹' s) (p, x)) :
+    (h' : (P.configDifferences.pull Prod.snd).SmoothSectionWithin n (uncurry (B - A)) (Prod.snd
+      ⁻¹' s) (p, x)) :
     P.ConfigFamilyWithin n B s p x := by
   simpa using h.add h'
 
@@ -176,7 +184,8 @@ theorem ConfigFamilyOn.sub (h : P.ConfigFamilyOn n A s) (h' : P.ConfigFamilyOn n
   fun q hx => (h q.1 q.2 hx).sub (h' q.1 q.2 hx)
 
 theorem ConfigFamilyOn.of_sub (h : P.ConfigFamilyOn n A s)
-    (h' : (P.configDifferences.pull Prod.snd).SmoothSectionOn n (uncurry (B - A)) (Prod.snd ⁻¹' s)) :
+    (h' : (P.configDifferences.pull Prod.snd).SmoothSectionOn n (uncurry (B - A)) (Prod.snd ⁻¹'
+      s)) :
     P.ConfigFamilyOn n B s := by
   simpa using h.add h'
 
@@ -223,14 +232,17 @@ theorem ConfigFamily.smooth (h : P.ConfigFamily n A) (x : X) :
 
 theorem configFamilyWithin_one_iff_smoothSectionWithin :
     (1 : Bundle X SpinGaugeGroup).ConfigFamilyWithin n A s p x ↔
-      ((1 : Bundle X SpinGaugeGroup).configDifferences.pull Prod.snd).SmoothSectionWithin n (uncurry A) (Prod.snd ⁻¹' s) (p, x) := by
+      ((1 : Bundle X SpinGaugeGroup).configDifferences.pull Prod.snd).SmoothSectionWithin n
+        (uncurry A) (Prod.snd ⁻¹' s) (p, x) := by
   have h : (1 : Bundle X SpinGaugeGroup).ConfigFamilyWithin n (0 : T → Configuration X) s p x :=
     smoothConfigWithin_one_zero.configFamilyWithin
   exact ⟨fun h' => by simpa using h'.sub h, fun h' => by simpa using h.add h'⟩
 
 theorem configFamilyWithin_one_iff (ht : tangentBundle X = 1) :
-    (1 : Bundle X SpinGaugeGroup).ConfigFamilyWithin n A s p x ↔ SmoothWithin n (uncurry A) (Prod.snd ⁻¹' s) (p, x) := by
-  rw [configFamilyWithin_one_iff_smoothSectionWithin, configDifferences_one ht, pull_one, smoothSectionWithin_one]
+    (1 : Bundle X SpinGaugeGroup).ConfigFamilyWithin n A s p x ↔ SmoothWithin n (uncurry A)
+      (Prod.snd ⁻¹' s) (p, x) := by
+  rw [configFamilyWithin_one_iff_smoothSectionWithin, configDifferences_one ht, pull_one,
+    smoothSectionWithin_one]
 
 theorem configFamilyAt_one_iff (ht : tangentBundle X = 1) :
     (1 : Bundle X SpinGaugeGroup).ConfigFamilyAt n A p x ↔ SmoothAt n (uncurry A) (p, x) :=
@@ -283,9 +295,11 @@ theorem configFamilyWithin_iff_configFamilyAt (hs : s ∈ 𝓝 x) :
   constructor
   · intro h
     apply (h.smoothConfigWithin.smoothConfigAt hs).configFamilyAt.of_sub
-    exact (h.sub h.smoothConfigWithin.configFamilyWithin).smoothSectionAt (continuous_snd.continuousAt.preimage_mem_nhds hs)
+    exact (h.sub h.smoothConfigWithin.configFamilyWithin).smoothSectionAt
+      (continuous_snd.continuousAt.preimage_mem_nhds hs)
   · intro h
-    apply ((smoothConfigWithin_iff_smoothConfigAt hs).mpr h.smoothConfigAt).configFamilyWithin.of_sub
+    apply ((smoothConfigWithin_iff_smoothConfigAt hs).mpr
+      h.smoothConfigAt).configFamilyWithin.of_sub
     exact (h.sub h.smoothConfigAt.configFamilyAt).smoothSectionWithin
 
 theorem ConfigFamilyWithin.configFamilyAt (h : P.ConfigFamilyWithin n A s p x) (hs : s ∈ 𝓝 x) :
@@ -298,7 +312,8 @@ theorem ConfigFamilyOn.configFamilyAt (h : P.ConfigFamilyOn n A s) (hs : s ∈ �
 
 variable [RegularModel X (n+1)]
 
-theorem ConfigFamilyWithin.eventually (h : P.ConfigFamilyWithin n A s p x) (hs : UniqueDiffOnLeaves s)
+theorem ConfigFamilyWithin.eventually (h : P.ConfigFamilyWithin n A s p x) (hs
+  : UniqueDiffOnLeaves s)
     (hP : P.RegularWithin (n+1) s x) :
     ∀ᶠ q in 𝓝[Prod.snd ⁻¹' s] (p, x), P.ConfigFamilyWithin n A s q.1 q.2 := by
   have hcfg : (P.configDifferences.pull Prod.snd).RegularWithin n (Prod.snd ⁻¹' s) (p, x) :=
@@ -320,7 +335,8 @@ end
 section top
 variable [RegularModel X ⊤]
 
-theorem configFamilyWithin_top (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin ⊤ s x) :
+theorem configFamilyWithin_top (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP
+  : P.RegularWithin ⊤ s x) :
     P.ConfigFamilyWithin ⊤ A s p x ↔
       ∀ᶠ q in 𝓝[Prod.snd ⁻¹' s] (p, x), ∀ k : ℕ, P.ConfigFamilyWithin k A s q.1 q.2 := by
   constructor
@@ -330,7 +346,8 @@ theorem configFamilyWithin_top (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : 
     (continuous_const.prodMk continuous_id).continuousAt.continuousWithinAt.tendsto_nhdsWithin
       (fun ⦃_⦄ => id)
   have hbase : P.ConfigFamilyWithin ⊤ (fun _ : T => A p) s p x :=
-    ((smoothConfigWithin_top hx hs hP).mpr ((ht.eventually h).mono fun _ hq k => (hq k).smoothConfigWithin)).configFamilyWithin
+    ((smoothConfigWithin_top hx hs hP).mpr ((ht.eventually h).mono fun _ hq k =>
+      (hq k).smoothConfigWithin)).configFamilyWithin
   have hcfg : (P.configDifferences.pull Prod.snd).RegularWithin ⊤ (Prod.snd ⁻¹' s) (p, x) :=
     hP.configDifferences.pull smoothWithin_snd (mapsTo_preimage _ _)
   apply hbase.of_sub
@@ -351,7 +368,8 @@ theorem configFamilyOn_top (hs : UniqueDiffOnLeaves s) (hP : P.RegularOn ⊤ s) 
 
 theorem configFamily_top (hP : P.Regular ⊤) :
     P.ConfigFamily ⊤ A ↔ ∀ k : ℕ, P.ConfigFamily k A := by
-  simpa only [configFamilyOn_univ] using configFamilyOn_top (A := A) uniqueDiffOnLeaves_univ hP.regularOn
+  simpa only [configFamilyOn_univ] using configFamilyOn_top (A :=
+    A) uniqueDiffOnLeaves_univ hP.regularOn
 
 end top
 
@@ -362,10 +380,12 @@ variable [RegularModel X 1]
 @[aos A]
 theorem ConnectionFamilyWithin.joinConn {α : T → Connection X SO4}
     {a : T → Connection X AdjointGaugeGroup}
-    (hα : P.rotationBundle.ConnectionFamilyWithin n α s p x) (ha : P.adjointGaugeBundle.ConnectionFamilyWithin n a s p x)
+    (hα : P.rotationBundle.ConnectionFamilyWithin n α s p x) (ha
+      : P.adjointGaugeBundle.ConnectionFamilyWithin n a s p x)
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin 1 s x) :
     P.ConnectionFamilyWithin n (fun t => joinConn (α t) (a t)) s p x := by
-  refine ConnectionFamilyWithin.of_push₂ SpinGaugeGroup.rot SpinGaugeGroup.adj (ContinuousLinearMap.id ℝ _) ?_ ?_ ?_ hx hs hP
+  refine ConnectionFamilyWithin.of_push₂ SpinGaugeGroup.rot SpinGaugeGroup.adj
+    (ContinuousLinearMap.id ℝ _) ?_ ?_ ?_ hx hs hP
   · rw [SpinGaugeGroup.dLie_rot, SpinGaugeGroup.dLie_adj]; exact fun _ => rfl
   · simp only [push_rot_joinConn]
     exact hα
@@ -374,12 +394,14 @@ theorem ConnectionFamilyWithin.joinConn {α : T → Connection X SO4}
 
 theorem ConnectionFamilyOn.joinConn {α : T → Connection X SO4}
     {a : T → Connection X AdjointGaugeGroup}
-    (hα : P.rotationBundle.ConnectionFamilyOn n α s) (ha : P.adjointGaugeBundle.ConnectionFamilyOn n a s)
+    (hα : P.rotationBundle.ConnectionFamilyOn n α s) (ha :
+      P.adjointGaugeBundle.ConnectionFamilyOn n a s)
     (hs : UniqueDiffOnLeaves s) (hP : P.RegularOn 1 s) :
     P.ConnectionFamilyOn n (fun t => joinConn (α t) (a t)) s :=
   fun p x hx => (hα p x hx).joinConn (ha p x hx) hx hs (hP x hx)
 
-theorem ConnectionFamily.joinConn {α : T → Connection X SO4} {a : T → Connection X AdjointGaugeGroup}
+theorem ConnectionFamily.joinConn {α : T → Connection X SO4} {a : T →
+  Connection X AdjointGaugeGroup}
     (hα : P.rotationBundle.ConnectionFamily n α) (ha : P.adjointGaugeBundle.ConnectionFamily n a)
     (hP : P.Regular 1) :
     P.ConnectionFamily n (fun t => joinConn (α t) (a t)) :=
@@ -389,4 +411,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.LowModeAnalysis.FiberDia
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.FullTrace.Identities
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.TangentialFiber.Isometry
 
-namespace OAI
-
 /-!
 # Moving the soft projection
 
@@ -21,7 +19,7 @@ resonance with unchanged weight evaluation; its dual mode works at both
 references, and the coefficients agree.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public noncomputable section
 
@@ -49,7 +47,8 @@ private theorem by_dual {m : TangentialTrace} (hm : Parallel r m) {k : ℂ}
     ⟪i.coeff r u, k⟫ = ∫ y, ⟪u y, m y⟫ := by
   have h (y) : ⟪projection r .low u y, m y⟫ = ⟪i.coeff r u, k⟫ := by
     obtain ⟨_,hg⟩ := parallel_transport_exists r y
-    rw [hg _ (parallel_projection_lowMode r u), hg m hm, TangentialFiber.inner_uniformAct, hd, coeff_eq]
+    rw [hg _ (parallel_projection_lowMode r u), hg m hm, TangentialFiber.inner_uniformAct, hd,
+      coeff_eq]
   have hh := l2inner_projection r .low u m
   rw [(projection_lowMode_eq_self_iff r m).mpr hm] at hh
   simp_rw [h] at hh
@@ -105,4 +104,4 @@ end Yamabe.TorusCap.LowModeAnalysis.ModeTest
 
 end
 
-end OAI
+end ExoticFourSphere

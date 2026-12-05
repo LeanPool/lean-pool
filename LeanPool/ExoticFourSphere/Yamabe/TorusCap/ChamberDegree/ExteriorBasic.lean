@@ -10,15 +10,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.ChamberDegree.RowWeakCon
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.TraceInterface
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Chambers.Basic
 
-namespace OAI
-
 /-!
 # Relative-degree tests on an abstract exterior
 
 See also Flag for tests with Borel reduction.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -53,8 +51,10 @@ structure DegreeHypotheses : Prop where
   good : e.i.IsEquivariantProblem
   elliptic (t : TorusAngles) : e.i.Elliptic (incoming t)
   openU : IsOpen {p : alcove × e.i.Configurations | p.2 ∈ e.U p.1}
-  stable {t : TorusAngles} (ht : t ∈ alcove) : (e.i.constrainedAction (parallelSubgroup t)).Stable (e.U t)
-  free {t : TorusAngles} {x : e.i.Configurations} (hx : e.Admitted t x) : (e.i.constrainedAction (parallelSubgroup t)).Free x
+  stable {t : TorusAngles} (ht : t ∈ alcove) : (e.i.constrainedAction (parallelSubgroup
+    t)).Stable (e.U t)
+  free {t : TorusAngles} {x : e.i.Configurations} (hx : e.Admitted t x)
+    : (e.i.constrainedAction (parallelSubgroup t)).Free x
   compact (t : ℕ → TorusAngles) (x : ℕ → e.i.Configurations) (hx : ∀ n, e.Admitted (t n) (x n)) :
     ∃ t' x', e.Admitted t' x' ∧
     ∃ s : ℕ → ℕ, StrictMono s ∧ Tendsto (t ∘ s) atTop (𝓝 t') ∧
@@ -77,4 +77,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

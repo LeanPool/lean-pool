@@ -7,9 +7,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Pullback
 
-namespace OAI
-
 /-! # Pointwise algebra of pullback and gauge actions -/
+
+namespace ExoticFourSphere
 
 public section
 open scoped Yamabe.NormedInstances
@@ -88,10 +88,12 @@ end Monopole.Configuration
 
 namespace Manifolds.Bundle
 
-variable (B C : Bundle X SpinGaugeGroup) (k : X → SpinGaugeGroup) (z z' : Configuration X) (s : Set X)
+variable (B C : Bundle X SpinGaugeGroup) (k : X → SpinGaugeGroup) (z z' : Configuration X) (s
+  : Set X)
 
 theorem actWithin_A :
-    (B.actWithin C k z s).A = B.adjointGaugeBundle.gaugeWithin C.adjointGaugeBundle (SpinGaugeGroup.adj ∘ k) z.A s := rfl
+    (B.actWithin C k z s).A = B.adjointGaugeBundle.gaugeWithin C.adjointGaugeBundle
+      (SpinGaugeGroup.adj ∘ k) z.A s := rfl
 
 theorem actWithin_v :
     (B.actWithin C k z s).v = fun x => SpinGaugeGroup.pos (k x) (z.v x) := rfl
@@ -101,7 +103,8 @@ theorem actWithin_eq_linAct_add :
   apply Configuration.ext
   · funext x
     rw [Configuration.add_A, Configuration.linAct_A, Pi.add_apply, actWithin_A, actWithin_A,
-        gaugeWithin, gaugeWithin, Configuration.zero_A, Pi.zero_apply, ContinuousLinearMap.comp_zero,
+        gaugeWithin, gaugeWithin, Configuration.zero_A, Pi.zero_apply,
+          ContinuousLinearMap.comp_zero,
         zero_add]
     rfl
   · funext x
@@ -109,12 +112,14 @@ theorem actWithin_eq_linAct_add :
 
 theorem actWithin_add :
     B.actWithin C k (z + z') s = B.actWithin C k z s + Configuration.linAct k z' := by
-  rw [B.actWithin_eq_linAct_add C k z s, B.actWithin_eq_linAct_add C k (z + z') s, Configuration.linAct_add,
+  rw [B.actWithin_eq_linAct_add C k z s, B.actWithin_eq_linAct_add C k (z + z') s,
+    Configuration.linAct_add,
     add_right_comm]
 
 theorem actWithin_sub_actWithin :
     B.actWithin C k z s - B.actWithin C k z' s = Configuration.linAct k (z-z') := by
-  rw [B.actWithin_eq_linAct_add C k z s, B.actWithin_eq_linAct_add C k z' s, Configuration.linAct_sub,
+  rw [B.actWithin_eq_linAct_add C k z s, B.actWithin_eq_linAct_add C k z' s,
+    Configuration.linAct_sub,
     add_sub_add_right_eq_sub]
 
 theorem actWithin_eq {z z' : Configuration X} {x : X} (h : z x = z' x) :
@@ -160,4 +165,4 @@ end Yamabe
 
 end
 
-end OAI
+end ExoticFourSphere

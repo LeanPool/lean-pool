@@ -11,8 +11,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.ModeDerivatives
 import LeanPool.ExoticFourSphere.Yamabe.Sobolev.CompactEmbedding
 import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 
-namespace OAI
-
 /-!
 # Sobolev embedding with derivatives, and smooth functions
 
@@ -20,9 +18,12 @@ namespace OAI
   with the actual derivative
 * `Modes.contDiff_evalAt`, `Modes.contDiff_eval_joint`: regularity with
   parameters
-* `weightedSquareSummable_hartleyCoefficient_of_contDiff`, `weightedSquareSummable_hartleyCoefficient_of_contDiff_infty`: a smooth
+* `weightedSquareSummable_hartleyCoefficient_of_contDiff`,
+`weightedSquareSummable_hartleyCoefficient_of_contDiff_infty`: a smooth
   function is Sobolev
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -50,7 +51,8 @@ lemma weightedSquareSummable_hartleyCoefficient_of_partial [DecidableEq ι]
     {f : UnitAddTorus ι → E} {g : ι → UnitAddTorus ι → E}
     (hf : Continuous f) (hg : ∀ i, Continuous (g i))
     (hd : ∀ i x, HasDerivAt (fun r : ℝ => f (x + torusQuotient (Pi.single i r))) (g i x) 0)
-    (hma : WeightedSquareSummable t (hartleyCoefficient f)) (hmb : ∀ i, WeightedSquareSummable t (hartleyCoefficient (g i)))
+    (hma : WeightedSquareSummable t (hartleyCoefficient f)) (hmb : ∀ i,
+      WeightedSquareSummable t (hartleyCoefficient (g i)))
     (hle : s ≤ t + 1) :
     WeightedSquareSummable s (hartleyCoefficient f) := by
   let a : Modes ι E t := ⟨_,hma⟩
@@ -66,7 +68,8 @@ lemma weightedSquareSummable_hartleyCoefficient_of_contDiff [FiniteDimensional �
   classical
   induction k generalizing f s with
   | zero =>
-    exact (weightedSquareSummable_zero_hartleyCoefficient (continuous_of_comp_twrap hf.continuous)).mono (by simpa using hs)
+    exact (weightedSquareSummable_zero_hartleyCoefficient (continuous_of_comp_twrap
+      hf.continuous)).mono (by simpa using hs)
   | succ k ih =>
     rw [Nat.cast_succ] at hf hs
     obtain ⟨hd, -, hcd⟩ := contDiff_succ_iff_fderiv_apply.mp hf
@@ -78,7 +81,8 @@ lemma weightedSquareSummable_hartleyCoefficient_of_contDiff [FiniteDimensional �
     have hg (i : ι) : ContDiff ℝ k (g i ∘ torusQuotient) := by
       simp only [Function.comp_def, eg]
       exact hcd _
-    refine weightedSquareSummable_hartleyCoefficient_of_partial (continuous_of_comp_twrap hf.continuous)
+    refine weightedSquareSummable_hartleyCoefficient_of_partial (continuous_of_comp_twrap
+      hf.continuous)
       (fun i => continuous_of_comp_twrap (hg i).continuous) ?_
       (ih (hf.of_le (le_self_add)) le_rfl) (fun i => ih (hg i) le_rfl) hs
     intro i x
@@ -342,4 +346,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

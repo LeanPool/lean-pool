@@ -17,27 +17,27 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.IndexDecomp
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.LocalHomology.Orientation
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.HomotopySphere.Recognition
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # Recognition of smooth homotopy four-spheres
 
 We use the topological recognition theorem with the given smooth atlas.
 -/
 
+namespace ExoticFourSphere
+
+@[expose] public section
+
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped Manifold ContDiff
 open GeometricTopology.SmoothEmbedding DifferentialTopology DifferentialTopology.Handles
 open scoped Levels
 
-set_option autoImplicit false
 
 namespace GeometricTopology.SphereRecognition
 
 theorem recognize_doubled_level : SphereRecognition :=
-  sphere_recognition_of_handle_moves handle_slide_principle finger_move_principle (WhitneyDisk.whitney_move_of_tower_filling CommonExterior.fill_tower_disk)
+  sphere_recognition_of_handle_moves handle_slide_principle finger_move_principle
+    (WhitneyDisk.whitney_move_of_tower_filling CommonExterior.fill_tower_disk)
 
 variable {X : Type} [TopologicalSpace X] [ChartedSpace Yamabe.Coord4 X]
 
@@ -101,7 +101,8 @@ theorem homeomorphic_of_homotopy
   change ContinuousMap.HomotopyEquiv X (unitEuclideanSphere 5) at v
   have : Nonempty X := (unitEuclideanSphere_ne (by decide)).map v.symm
   exact homeomorphic_of_disk_extensions
-    ⟨SphereExtensionProperty.of_homotopyEquiv _ v (fill_euclideanSphere (by decide)), SphereExtensionProperty.of_homotopyEquiv _ v (fill_euclideanSphere (by decide)),
+    ⟨SphereExtensionProperty.of_homotopyEquiv _ v (fill_euclideanSphere (by decide)),
+      SphereExtensionProperty.of_homotopyEquiv _ v (fill_euclideanSphere (by decide)),
       SphereExtensionProperty.of_homotopyEquiv _ v (fill_euclideanSphere (by decide))⟩
 
 open AlgebraicTopology AlgebraicTopology.SingularChains in
@@ -133,4 +134,4 @@ end GeometricTopology.SphereRecognition
 
 end
 
-end OAI
+end ExoticFourSphere

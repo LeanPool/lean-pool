@@ -7,8 +7,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.SmoothHom
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 
-namespace OAI
-
 /-!
 # Smooth group API
 
@@ -16,6 +14,8 @@ namespace OAI
 * Smoothness rules for group operations.
 * Operations on smooth homomorphisms (`SmoothGroupHom`).
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -252,4 +252,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

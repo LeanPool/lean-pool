@@ -14,13 +14,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentFrame
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SpaceFiniteDimensional
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 
-namespace OAI
-
 /-!
 Smoothness of radial coframes and orientation.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 noncomputable section
 namespace Yamabe.TorusCap.DiskBundleGeometry
 open DiskBundle Manifolds Filter Set
@@ -32,7 +31,8 @@ open Fredholm
 variable {X : Type} [TopologicalSpace X] [Space X] {n : ℕ∞} {s : Set X} {x : X}
 
 private lemma smoothWithinAt_mk {f g h i : X → ℝ}
-    (hf : SmoothWithin n f s x) (hg : SmoothWithin n g s x) (hh : SmoothWithin n h s x) (hi : SmoothWithin n i s x) :
+    (hf : SmoothWithin n f s x) (hg : SmoothWithin n g s x) (hh : SmoothWithin n h s x) (hi
+      : SmoothWithin n i s x) :
     SmoothWithin n (fun y => E4.mk (f y) (g y) (h y) (i y)) s x := by
   have ha : SmoothWithin n (fun y => ![f y,g y,h y,i y]) s x := by
     refine smoothWithin_pi.mpr fun j => ?_
@@ -51,8 +51,10 @@ private lemma smooth_rot01 : Smooth n rot01 := by
   refine smoothWithin_clm_iff.mpr fun v => ?_
   simp only [rot01_apply]
   exact smoothWithinAt_mk
-    ((smooth_rotCos.smoothWithin.mul smoothWithin_const).sub (smooth_rotSin.smoothWithin.mul smoothWithin_const))
-    ((smooth_rotSin.smoothWithin.mul smoothWithin_const).add (smooth_rotCos.smoothWithin.mul smoothWithin_const))
+    ((smooth_rotCos.smoothWithin.mul smoothWithin_const).sub (smooth_rotSin.smoothWithin.mul
+      smoothWithin_const))
+    ((smooth_rotSin.smoothWithin.mul smoothWithin_const).add (smooth_rotCos.smoothWithin.mul
+      smoothWithin_const))
     smoothWithin_const smoothWithin_const
 
 private lemma smooth_rot12 : Smooth n rot12 := by
@@ -60,8 +62,10 @@ private lemma smooth_rot12 : Smooth n rot12 := by
   refine smoothWithin_clm_iff.mpr fun v => ?_
   simp only [rot12_apply]
   exact smoothWithinAt_mk smoothWithin_const
-    ((smooth_rotCos.smoothWithin.mul smoothWithin_const).sub (smooth_rotSin.smoothWithin.mul smoothWithin_const))
-    ((smooth_rotSin.smoothWithin.mul smoothWithin_const).add (smooth_rotCos.smoothWithin.mul smoothWithin_const))
+    ((smooth_rotCos.smoothWithin.mul smoothWithin_const).sub (smooth_rotSin.smoothWithin.mul
+      smoothWithin_const))
+    ((smooth_rotSin.smoothWithin.mul smoothWithin_const).add (smooth_rotCos.smoothWithin.mul
+      smoothWithin_const))
     smoothWithin_const
 
 variable {d : X → Radial} {w : X → ℂ × CoreTorus}
@@ -75,7 +79,8 @@ private lemma smoothWithinAt_block {r : X → ℝ} (hr : SmoothWithin n r s x) (
   have h0 : SmoothWithin n (fun y => (d y).d0 (r y)) s x :=
     hv.congr_of_eventuallyEq_insert (hne.mono fun _ hy => ite_eq_right hy)
   have h1 : SmoothWithin n (fun y => (d y).d1 (r y)) s x :=
-    (hm.div (smoothWithin_const.mul hr) (show 2 * π * r x ≠ 0 by positivity)).congr_of_eventuallyEq_insert
+    (hm.div (smoothWithin_const.mul hr) (show 2 * π * r x ≠ 0 by
+      positivity)).congr_of_eventuallyEq_insert
       (hne.mono fun _ hy => ite_eq_right hy)
   refine smoothWithin_clm_iff.mpr fun v => ?_
   simp only [Radial.block_apply, Radial.d2_apply]
@@ -101,7 +106,8 @@ private lemma smoothWithinAt_flat (hw : SmoothWithin n w s x)
       std (v.1 + π * Complex.I * (w y).1 * v.2.1, (d y).frame (v.2.1 / 2, v.2.2))) s x :=
     ((smoothWithin_const.add ((smoothWithin_const.mul hw.fst).mul smoothWithin_const)).prodMk
       (hf.clm_apply smoothWithin_const)).clm std.toContinuousLinearMap
-  exact h.congr_of_eventuallyEq_insert (he.mono fun _ hy => coordinate_identities.solder_flat _ _ hy.1 hy.2 _)
+  exact h.congr_of_eventuallyEq_insert (he.mono fun _ hy => coordinate_identities.solder_flat _
+    _ hy.1 hy.2 _)
 
 private lemma smooth_ambient (p) : Smooth n (ambient p) := by
   intro w
@@ -109,11 +115,13 @@ private lemma smooth_ambient (p) : Smooth n (ambient p) := by
   by_cases hw : 0 < radius w
   · have hs : Smooth ⊤ (profile p) := smooth_iff.mpr (coordinate_identities.profile_spec p).smooth
     exact smoothWithinAt_coframeMap smoothWithin_id hw
-      ((hs.of_le le_top).comp_smoothAt (tube_identities.sa_rd hw)).smoothWithin smoothWithin_const smoothWithin_const
+      ((hs.of_le le_top).comp_smoothAt (tube_identities.sa_rd hw)).smoothWithin
+        smoothWithin_const smoothWithin_const
   · refine smoothWithinAt_flat smoothWithin_id ?_ smoothWithin_const
     have hr : radius w < 1/100 := (not_lt.mp hw).trans_lt (by norm_num)
     rw [insert_eq_of_mem (mem_univ _), nhdsWithin_univ]
-    filter_upwards [tube_identities.continuous_rd.continuousAt.eventually (gt_mem_nhds hr)] with y hy
+    filter_upwards [tube_identities.continuous_rd.continuousAt.eventually (gt_mem_nhds hr)] with
+      y hy
     exact ⟨(coordinate_identities.profile_spec p).small hy.le, rfl⟩
 
 private lemma std_pos : orientation.Pos (LinearOrientation.coordinateOrientation 4) std :=
@@ -158,9 +166,9 @@ public theorem radial_identities : RadialIdentities where
 end Yamabe.TorusCap.DiskBundleGeometry
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap
 
@@ -168,4 +176,4 @@ public theorem radial_identities : RadialIdentities := DiskBundleGeometry.radial
 
 end Yamabe.TorusCap
 
-end OAI
+end ExoticFourSphere

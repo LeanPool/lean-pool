@@ -10,11 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Pullback
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FilterLimit.Space
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.MetricDensity
 
-namespace OAI
-
 /-!
 Two local estimates control convergence modulo gauge on balls and extension over a puncture.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -69,7 +69,8 @@ structure Estimates (ρ : SpinGaugeGroup →G (W ≃L[ℝ] W)) (ε : ℝ) : Prop
       SmallEnergySolution ρ ε C (q.slice (FilterLimit.at i)) (B i) (z i) (y i) (ball 0 r)) :
     ∃ (r' : ℝ) (z' : Configuration (FilterLimit U.toFilter × E4))
       (y' : FilterLimit U.toFilter × E4 → W) (k : I → E4 → SpinGaugeGroup),
-      0 < r' ∧ r' ≤ r ∧ (1 : Bundle _ SpinGaugeGroup).SmoothConfigAt ⊤ z' (.limitPoint, 0) ∧ SmoothAt ⊤ y' (.limitPoint, 0) ∧
+      0 < r' ∧ r' ≤ r ∧ (1 : Bundle _ SpinGaugeGroup).SmoothConfigAt ⊤ z' (.limitPoint, 0) ∧
+        SmoothAt ⊤ y' (.limitPoint, 0) ∧
       ∀ᶠ i in (U : Filter I),
         InGauge ρ (B i) (z i) (y i) (k i)
           (z' ∘ (.at i, ·)) (y' ∘ (.at i, ·)) (ball 0 r')
@@ -97,4 +98,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,9 +8,9 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Normed.Operator.Basic
 
-namespace OAI
-
 /-! # Clifford symbols -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Uhlenbeck.Estimates
 
@@ -25,4 +25,4 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 end Yamabe.Uhlenbeck.Estimates
 
-end OAI
+end ExoticFourSphere

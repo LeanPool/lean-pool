@@ -20,11 +20,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Continuation.KernelAcyclicity
 import Mathlib.Topology.Algebra.Group.Quotient
 import Mathlib.Topology.Algebra.IsUniformGroup.Defs
 
-namespace OAI
-
 /-!
 # Connected-kernel factorization
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Continuation.RationalCohomology.Deck
 
@@ -44,7 +44,8 @@ theorem slc {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
       (map_nhds_subtype_val u).trans (nhdsWithin_eq_nhds.mpr hU)
     rw [← eq, mem_map] at ht
     obtain ⟨s, ⟨hs, hc⟩, hst⟩ := (contractible_basis u).mem_iff.mp ht
-    refine ⟨Subtype.val '' s, ?_, (IsEmbedding.subtypeVal.homeomorphImage s).contractibleSpace_iff.mp hc,
+    refine ⟨Subtype.val '' s, ?_, (IsEmbedding.subtypeVal.homeomorphImage
+      s).contractibleSpace_iff.mp hc,
       image_subset_iff.mpr hst⟩
     rw [← eq, mem_map]
     exact mem_of_superset hs (subset_preimage_image _ _)
@@ -188,7 +189,8 @@ theorem factor [MetrizableSpace E] [PathConnectedSpace E] [T1Space G]
     exact IsOpen.pathComponent _
   obtain ⟨sq, hf⟩ := charts p hp q f lift quot.surjective QuotientGroup.isOpenMap_coe openKer
   refine ⟨A, inferInstance, inferInstance, inferInstance, met A,
-    quot.surjective.pathConnectedSpace quot.continuous, q, f, lift, sq, QuotientGroup.isOpenMap_coe, hf, ?_⟩
+    quot.surjective.pathConnectedSpace quot.continuous, q, f, lift, sq,
+      QuotientGroup.isOpenMap_coe, hf, ?_⟩
   rw [ker, pathComponent_eq_connectedComponent]
   exact ⟨IsEmbedding.subtypeVal.homeomorphImage (connectedComponent (1 : p.ker))⟩
 
@@ -223,7 +225,8 @@ theorem covering_surjective {X G : Type}
       map_one_left x := by change x * γ 1 = _; rw [γ.target]; exact central f hf g x
     }
     refine ⟨cochainComplex.slant (cochainComplex.pull F.toContinuousMap a), ?_, fun h hh => ?_⟩
-    · simpa only [ha, map_zero, add_zero, cochainComplex.pull_id] using cochainComplex.d_slant_pull F a
+    · simpa only [ha, map_zero, add_zero, cochainComplex.pull_id] using
+      cochainComplex.d_slant_pull F a
     · have eq : F.toContinuousMap.comp (.prodMap (.id _) (t h)) = (t h).comp F.toContinuousMap :=
         ContinuousMap.ext fun w => mul_assoc h.val w.2 (γ w.1)
       rw [cochainComplex.pull_slant, ← cochainComplex.pull_comp, eq, cochainComplex.pull_comp, hh]
@@ -282,9 +285,9 @@ public theorem result {E G : Type}
 
 end Yamabe.Continuation.RationalCohomology.Deck
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Vanishing for a loop component, via covering groups
@@ -322,4 +325,4 @@ public theorem acyclic_ker₀ {E G : Type}
 
 end Yamabe.Continuation.RationalCohomology
 
-end OAI
+end ExoticFourSphere

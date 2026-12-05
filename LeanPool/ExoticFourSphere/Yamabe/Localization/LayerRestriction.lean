@@ -30,11 +30,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.EquationPullback
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.OperatorNaturality
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigRegularity
 
-namespace OAI
-
 /-! # The layer domain -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.Localization.Seam.Frontier
@@ -125,13 +123,12 @@ end Layer
 end Yamabe.Localization.Seam.Frontier
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! # Layer tube -/
 
-set_option autoImplicit false
 
 public noncomputable section
 namespace Yamabe.Localization.Seam.Frontier
@@ -157,13 +154,12 @@ end Layer
 end Yamabe.Localization.Seam.Frontier
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! # Layer venue -/
 
-set_option autoImplicit false
 
 public noncomputable section
 namespace Yamabe.Localization.Seam.Frontier
@@ -194,13 +190,12 @@ end Layer
 end Yamabe.Localization.Seam.Frontier
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! # Restrict to a layer -/
 
-set_option autoImplicit false
 
 @[expose] public noncomputable section
 namespace Yamabe.Localization.Seam.Frontier
@@ -216,8 +211,10 @@ theorem collarCompatible (s : Side) : CollarCompatible (tube s) 1 (equation s) :
   refine ⟨good s, FramedBundle.Compatible.one, ?_, ?_⟩
   · rw [FramedBundle.bundle_one, Bundle.rotationBundle_one]
     exact good_cylinderEquation.pull (smooth_val s) (invertible_val s) Bundle.regular_one
-  have rot : (1 : FramedBundle (Layer s) Tor3 SpinGaugeGroup).rotationBundle = 1 := FramedBundle.push_one _
-  rw [rot, StandardEquation, cutQ, FramedBundle.bundle_one, FramedBundle.frame_one, inv_one, Bundle.pull_one, Equation.frameW_one]
+  have rot : (1 : FramedBundle (Layer s) Tor3 SpinGaugeGroup).rotationBundle = 1 :=
+    FramedBundle.push_one _
+  rw [rot, StandardEquation, cutQ, FramedBundle.bundle_one, FramedBundle.frame_one, inv_one,
+    Bundle.pull_one, Equation.frameW_one]
   have ud := (tube s).uniqueDiffOnLeaves_domain
   have e : EqOn (Subtype.val ∘ (tube s).embedding) id (tube s).domain :=
     fun _ hx => val_emb hx
@@ -230,10 +227,12 @@ venues X E
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
 lemma equation_restrict {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup} {q : Equation X}
-    (ok : CollarCompatible t B q) {s : Side} (hm : MapsTo (Subtype.val : Layer s → Cyl) univ t.domain) :
+    (ok : CollarCompatible t B q) {s : Side} (hm : MapsTo (Subtype.val : Layer s →
+      Cyl) univ t.domain) :
     let f := t.embedding ∘ (Subtype.val : Layer s → Cyl)
     let k := B.frame⁻¹ ∘ (Subtype.val : Layer s → Cyl)
-    equation s = (q.pull f).frame (B.bundle.pull f).rotationBundle (1 : Bundle (Layer s) SpinGaugeGroup).rotationBundle (SpinGaugeGroup.rot ∘ k) := by
+    equation s = (q.pull f).frame (B.bundle.pull f).rotationBundle (1
+      : Bundle (Layer s) SpinGaugeGroup).rotationBundle (SpinGaugeGroup.rot ∘ k) := by
   intro f k
   have a : SpinGaugeGroup.rot ∘ k = B.rotationBundle.frame⁻¹ ∘ Subtype.val := by
     funext x
@@ -247,7 +246,8 @@ lemma equation_restrict {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGrou
   refine (Equation.agreesOn_univ.mp
     (Equation.pullW_frameW uniqueDiffOnLeaves_univ t.uniqueDiffOnLeaves_domain sv hm hi _)).trans ?_
   have comp : q.pull f = (q.pullW t.embedding t.domain).pull Subtype.val :=
-    Equation.agreesOn_univ.mp <| Equation.pullW_comp uniqueDiffOnLeaves_univ t.uniqueDiffOnLeaves_domain
+    Equation.agreesOn_univ.mp <| Equation.pullW_comp uniqueDiffOnLeaves_univ
+      t.uniqueDiffOnLeaves_domain
       (ok.tube.smoothOn.of_le le_top) sv hm q
   rw [comp]
   rfl
@@ -275,7 +275,8 @@ theorem restrict {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup} {q :
     exact (ok.tube.invertible (hv x)).comp (invertible_val s x)
   have inj : Function.Injective f :=
     fun x y h => Subtype.ext (t.injOn (hv x) (hv y) h)
-  have hk : (B.bundle.pull f).SmoothBundleMap 1 ⊤ k := Bundle.smoothBundleMapOn_univ.mp (ok.bundle.smooth_frame.smoothBundleMapOn.inv.pull sv.smoothOn hm)
+  have hk : (B.bundle.pull f).SmoothBundleMap 1 ⊤ k := Bundle.smoothBundleMapOn_univ.mp
+    (ok.bundle.smooth_frame.smoothBundleMapOn.inv.pull sv.smoothOn hm)
   let w := (B.bundle.pull f).act 1 k (Configuration.pull f z)
   refine ⟨w, ?_, ?_, ?_, ?_⟩
   · exact (smooth.pull (sf.of_le le_top) (ok.bundle.regular_bundle.of_le le_top)).act
@@ -284,9 +285,11 @@ theorem restrict {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup} {q :
     have qb : (q.pull f).RegularBackground (B.bundle.pull f).rotationBundle :=
       ok.validEquation.pull sf hi (ok.bundle.regular_bundle.push SpinGaugeGroup.rot)
     have zb := smooth.pull (sf.of_le le_top) (ok.bundle.regular_bundle.of_le le_top)
-    refine (Equation.operator_frame qb ((ok.bundle.regular_bundle.pull sf).of_le le_top) Bundle.regular_one
+    refine (Equation.operator_frame qb ((ok.bundle.regular_bundle.pull sf).of_le le_top)
+      Bundle.regular_one
       (hk.of_le le_top) (zb.of_le le_top)).trans ?_
-    rw [Equation.operator_pull (sf.of_le le_top) hi (ok.bundle.regular_bundle.of_le le_top) (smooth.of_le le_top), sol]
+    rw [Equation.operator_pull (sf.of_le le_top) hi (ok.bundle.regular_bundle.of_le le_top)
+      (smooth.of_le le_top), sol]
     funext y
     exact map_zero (SpinGaugeGroup.out (k y))
   · rw [equation_restrict ok hm]
@@ -306,4 +309,4 @@ end Yamabe.Localization.Seam.Frontier
 
 end
 
-end OAI
+end ExoticFourSphere

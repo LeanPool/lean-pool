@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.CompactSupports
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.CoverInduction
 
-namespace OAI
-
 /-!
 # Compact Alexander–Spanier cochains as a cosheaf
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -29,7 +29,8 @@ theorem within_union {s t : Set X} (hs : IsOpen s) (ht : IsOpen t) :
   have h : supp a \ t ⊆ s := fun _ hx => (ha.2 hx.1).resolve_right hx.2
   obtain ⟨U,hU,hsub,hcl⟩ := normal_exists_closure_subset ((isClosed_supp a).sdiff ht) hs h
   refine Submodule.mem_sup.mpr
-    ⟨cochainComplex.indicator U * a, ⟨ha.1.mul_left _, ?_⟩, cochainComplex.indicator Uᶜ * a, ⟨ha.1.mul_left _, ?_⟩, ?_⟩
+    ⟨cochainComplex.indicator U * a, ⟨ha.1.mul_left _, ?_⟩, cochainComplex.indicator Uᶜ * a,
+      ⟨ha.1.mul_left _, ?_⟩, ?_⟩
   · apply (supp_mul_left ..).trans
     rw [supp_indicator]
     exact hcl
@@ -82,4 +83,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

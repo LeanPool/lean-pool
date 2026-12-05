@@ -6,8 +6,6 @@ Authors: OpenAI
 module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FramedBundle.Basic
 
-namespace OAI
-
 /-!
 # Constructing bundles by gluing
 
@@ -16,6 +14,8 @@ on the whole space together with compatible frames and isomorphisms on
 restriction to either side. This file treats general structure group;
 a subsequent file addresses the prescribed projection of structure group.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -82,7 +82,8 @@ private theorem good_of_cover (hg : g.Regular) {P : Bundle X G}
     P.Regular ⊤ := by
   intro x
   rcases cover hg x with hx|hx|hx
-  · exact (good_descend ht hg.tube.smoothOn_inv g.tube.mapsTo_inv (fun _ h => g.tube.embedding_inv h)).regularAt hx
+  · exact (good_descend ht hg.tube.smoothOn_inv g.tube.mapsTo_inv (fun _ h =>
+    g.tube.embedding_inv h)).regularAt hx
   · exact (good_descend (s := univ) hl.regularOn hg.smoothOn_left (mapsTo_univ ..)
       (fun _ h => g.left_leftInv h)).regularAt hx
   · exact (good_descend (s := univ) hr.regularOn hg.smoothOn_right (mapsTo_univ ..)
@@ -92,11 +93,13 @@ omit [SmoothGroup G] in
 private theorem smoothBundleMap_of_cover (hg : g.Regular) {P Q : Bundle X G} {f : X → G}
     (hl : (P.pull g.left).SmoothBundleMap (Q.pull g.left) ⊤ (f ∘ g.left))
     (hr : (P.pull g.right).SmoothBundleMap (Q.pull g.right) ⊤ (f ∘ g.right))
-    (ht : (P.pull g.tube.embedding).SmoothBundleMapOn (Q.pull g.tube.embedding) ⊤ (f ∘ g.tube.embedding) g.tube.domain) :
+    (ht : (P.pull g.tube.embedding).SmoothBundleMapOn (Q.pull g.tube.embedding) ⊤ (f ∘
+      g.tube.embedding) g.tube.domain) :
     P.SmoothBundleMap Q ⊤ f := by
   intro x
   rcases cover hg x with hx|hx|hx
-  · exact (ho_descend ht hg.tube.smoothOn_inv g.tube.mapsTo_inv (fun _ h => g.tube.embedding_inv h)).smoothBundleMapAt hx
+  · exact (ho_descend ht hg.tube.smoothOn_inv g.tube.mapsTo_inv (fun _ h =>
+    g.tube.embedding_inv h)).smoothBundleMapAt hx
   · exact (ho_descend (s := univ) hl.smoothBundleMapOn hg.smoothOn_left (mapsTo_univ ..)
       (fun _ h => g.left_leftInv h)).smoothBundleMapAt hx
   · exact (ho_descend (s := univ) hr.smoothBundleMapOn hg.smoothOn_right (mapsTo_univ ..)
@@ -108,8 +111,8 @@ variable {L : FramedBundle A Y G} {R : FramedBundle B Y G} {F : ℝ × Y → G} 
 may have chosen different local frames on the whole, but the identity
 between the resulting bundles is a smooth isomorphism. -/
 theorem whole_unique {P P' : Bundle X G} (hg : g.Regular)
-    (hp : (BundleGluing.mk L R ⟨P,F⟩ u v).Compatible g)
-    (hp' : (BundleGluing.mk L R ⟨P',F⟩ u v).Compatible g) :
+    (hp : (BundleGluing.mk L R ⟨P, F⟩ u v).Compatible g)
+    (hp' : (BundleGluing.mk L R ⟨P', F⟩ u v).Compatible g) :
     P.SmoothBundleMap P' ⊤ (fun _ => 1) := by
   apply smoothBundleMap_of_cover hg
   · simpa [Function.comp_def] using hp'.regular_left_map.inv.mul hp.regular_left_map
@@ -142,14 +145,16 @@ private theorem smoothBundleMap_of_transport {t : Tube A Y} {P : Bundle A G}
     (hout : ∀ a ∉ t.range, ∀ b,
       P.frame a b = (u b)⁻¹ * L.bundle.frame a b * u a) :
     P.SmoothBundleMap L.bundle ⊤ u := by
-  have h : (P.pull t.embedding).SmoothBundleMapOn (L.bundle.pull t.embedding) ⊤ (u ∘ t.embedding) t.domain := by
+  have h : (P.pull t.embedding).SmoothBundleMapOn (L.bundle.pull t.embedding) ⊤ (u ∘
+    t.embedding) t.domain := by
     apply (hL.smooth_frame.mul_inv hF).congr
     intro z hz
     rw [← hu z hz, mul_inv_cancel_right]
     rfl
   intro a
   by_cases ha : a ∈ t.range
-  · exact (ho_descend h ht.smoothOn_inv t.mapsTo_inv (fun _ h => t.embedding_inv h)).smoothBundleMapAt (range_nhds ht ha)
+  · exact (ho_descend h ht.smoothOn_inv t.mapsTo_inv (fun _ h =>
+    t.embedding_inv h)).smoothBundleMapAt (range_nhds ht ha)
   · have he (b : A) :
         (L.bundle.frame a b)⁻¹ * u b * P.frame a b = u a := by
       rw [hout a ha]
@@ -221,11 +226,13 @@ theorem exists_whole (hg : g.Regular)
   choose f hn ht hl hr using choose_local_frame g hL hR F u v
   refine ⟨⟨f⟩, ok_of_criteria hg hL hR hu hv hn ?_ ?_ ?_⟩
   · exact fo_tube (fun z hz => ht _ z hz rfl)
-  · refine smoothBundleMap_of_transport hg.regular_leftTube hL hu (fo_tube ?_) (fun a ha => hl _ a ha rfl)
+  · refine smoothBundleMap_of_transport hg.regular_leftTube hL hu (fo_tube ?_) (fun a ha =>
+    hl _ a ha rfl)
     intro z hz w hw
     rw [Bundle.frame_pull, g.left_emb hz, g.left_emb hw]
     exact ht _ z (g.leftTube_dom.mp hz).1 rfl w (g.leftTube_dom.mp hw).1
-  · refine smoothBundleMap_of_transport hg.regular_rightTube hR hv (fo_tube ?_) (fun b hb => hr _ b hb rfl)
+  · refine smoothBundleMap_of_transport hg.regular_rightTube hR hv (fo_tube ?_) (fun b hb =>
+    hr _ b hb rfl)
     intro z hz w hw
     rw [Bundle.frame_pull, g.right_emb hz, g.right_emb hw]
     exact ht _ z (g.rightTube_dom.mp hz).1 rfl w (g.rightTube_dom.mp hw).1
@@ -250,7 +257,8 @@ theorem rebase_ok (hg : g.Regular) {P : BundleGluing A B X Y G}
 theorem rebase_one_ok (hg : g.Regular) {P : BundleGluing A B X Y G}
     (hP : P.Compatible g) {W : Bundle X G} (hW : W.Regular ⊤)
     (hw : P.whole.bundle.SmoothBundleMap W ⊤ (fun _ => 1)) :
-    (BundleGluing.mk P.left P.right ⟨W, P.whole.frame⟩ P.identifyLeft P.identifyRight).Compatible g := by
+    (BundleGluing.mk P.left P.right ⟨W, P.whole.frame⟩ P.identifyLeft
+      P.identifyRight).Compatible g := by
   simpa using rebase_ok hg hP hW hw
 
 end Yamabe.Clutching.MarkedFillings.SeamGluing
@@ -259,4 +267,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -15,12 +15,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Identification
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.InducedOrientation
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.SmoothMetric
 
-namespace OAI
-
 /-!
 A family of parallel tori connects a calibrated region to the surgery seam. Its distortion and
 volume bounds control the variation of holonomy along this family.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -34,18 +34,22 @@ structure TorusAnnulus (X : Type) where
   innerRadius : ℝ
   /-- Outermost radius. -/
   outerRadius : ℝ
+  /-- Parametrization of `TorusAnnulus`, of type `ℝ × Tor3 → X`. -/
   parametrization : ℝ × Tor3 → X
+  /-- Coframe of `TorusAnnulus`, of type `Solder (ℝ × Tor3) E4`. -/
   coframe : Solder (ℝ × Tor3) E4
 
 namespace TorusAnnulus
 
 variable {X : Type}
 
+/-- Domain defined by `Set.Icc c.innerRadius c.outerRadius ×ˢ (Set.univ : Set Tor3)`. -/
 def domain (c : TorusAnnulus X) := Set.Icc c.innerRadius c.outerRadius ×ˢ (Set.univ : Set Tor3)
 
 def outerBand (c : TorusAnnulus X) :=
     Set.Ioo (c.outerRadius / 2) c.outerRadius ×ˢ (Set.univ : Set Tor3)
 
+/-- Angular defined by `(0,Pi.single i 1)`. -/
 def angular (i : Fin 3) : ℝ × (Fin 3 → ℝ) := (0,Pi.single i 1)
 
 /-- Coordinate basis, radial direction first. -/
@@ -55,6 +59,7 @@ def basis : (Fin 4 → ℝ) ≃L[ℝ] (ℝ × (Fin 3 → ℝ)) :=
 def det (L : (ℝ × (Fin 3 → ℝ)) →L[ℝ] E4) : ℝ :=
   (E4.equiv.toContinuousLinearMap ∘L L ∘L basis.toContinuousLinearMap).toLinearMap.det
 
+/-- Jacobian defined by `|det (c.coframe x)|`. -/
 def jacobian (c : TorusAnnulus X) (x : ℝ × Tor3) := |det (c.coframe x)|
 
 /-- The unit exterior cut is the terminal slice. -/
@@ -86,7 +91,8 @@ structure Valid (c : TorusAnnulus X) (o : Orientation X) (b : HybridGeometry X) 
   thick : ∀ x ∈ c.outerBand, Real.exp (-0.90 * R) ≤ x.1 * c.jacobian x
   speed : ∀ x ∈ c.outerBand, ∀ i : Fin 3, i ≠ 0 → ‖c.coframe x (angular i)‖ ≤ 1
   tiny : ∀ x ∈ c.outerBand, ∀ i : Fin 3, i ≠ 0 →
-    SmallSpinRateAt (Yamabe.Monopole.TwistedAlmostKahler.mpull c.parametrization b.kahlerData) c.coframe x (angular i) (Real.exp (-0.01 * R))
+    SmallSpinRateAt (Yamabe.Monopole.TwistedAlmostKahler.mpull c.parametrization b.kahlerData)
+      c.coframe x (angular i) (Real.exp (-0.01 * R))
 
 end TorusAnnulus
 
@@ -101,4 +107,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

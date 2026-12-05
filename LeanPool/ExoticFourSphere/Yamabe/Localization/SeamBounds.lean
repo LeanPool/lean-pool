@@ -9,9 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.CountTransfer.FramedEquations
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.SpinCollar
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.TemporalGaugeData
 
-namespace OAI
+/-!
+# Localization: Seam Bounds
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 @[expose] public section
 noncomputable section
@@ -37,4 +40,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

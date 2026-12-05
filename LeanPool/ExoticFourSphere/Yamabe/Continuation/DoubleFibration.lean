@@ -16,9 +16,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Gauge.OrbitSpace
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Topology.Separation.Connected
 
-namespace OAI
+/-!
+# Continuation: Double Fibration
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 noncomputable section
 
 namespace Yamabe.Continuation.RationalCohomology
@@ -62,11 +65,10 @@ public theorem cover_gau : SphericalCover GaugeGroup := by
 end Yamabe.Continuation.RationalCohomology
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
-set_option autoImplicit false
 
 namespace Yamabe.Continuation.RationalCohomology
 
@@ -98,7 +100,8 @@ public theorem oddVanishes_orbitImage_of_diffeomorphicSphere
     (m : ℕ) [HighOrder m] (U : Set (W.SobolevSections m)) (a : AffineAction H (W.SobolevSections m))
     (ha : a.Regular) (ho : IsOpen U) (hs : a.Stable U)
     (slices : ∀ z ∈ U, ∃ B, Nonempty (a.Slice z B))
-    (mem : ∀ z : W.SobolevSections m, ((∃ x, Spinor.tri (z x).2 ≠ 0) ∧ ∃ x, Spinor.charged (z x).2 ≠ 0) →
+    (mem : ∀ z : W.SobolevSections m, ((∃ x, Spinor.tri (z x).2 ≠ 0) ∧ ∃ x,
+      Spinor.charged (z x).2 ≠ 0) →
       z ∈ U)
     (model : ∀ b : X, ∃ p : H →ₜ* GaugeGroup, HasLocalSections p ∧
       ∃ i : p.ker →ₜ* BasedMap b GaugeGroup, ∃ e : p.ker ≃ₕ BasedMap b GaugeGroup, ∀ x, e x = i x) :
@@ -115,4 +118,4 @@ public theorem oddVanishes_orbitImage_of_diffeomorphicSphere
 
 end Yamabe.Continuation.RationalCohomology
 
-end OAI
+end ExoticFourSphere

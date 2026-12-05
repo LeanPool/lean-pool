@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Degree.AbsoluteCount
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.EulerComparisonPartial
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.EulerComparisonIdentities
 
-namespace OAI
-
 /-!
 The Euler law for a pair of gauge problems. For a local degree,
 the count after flagging is the count before flagging times
@@ -19,7 +17,8 @@ the Euler number of an associated bundle on H\G.
 
 Compare the flag-Gysin step at walls in the manuscript.
 -/
-set_option autoImplicit false
+
+namespace ExoticFourSphere
 
 public section
 
@@ -118,4 +117,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,8 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Gauge.ContinuousGaugeFixing
 public import LeanPool.ExoticFourSphere.Analysis.Fredholm.CompactOperators
 public import LeanPool.ExoticFourSphere.Analysis.Fredholm.QuasiIsomorphism
 import Mathlib.Analysis.LocallyConvex.HahnBanach
+import Mathlib.Topology.Algebra.Module.Equiv.Prod
 
-namespace OAI
+/-! ### Free pairs and exact gauge fixing -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -32,8 +35,6 @@ variable {G X Y : Type*}
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     {P Q : OperatorPair G X Y} {B C : X →L[ℝ] G}
 
-/-! ### Free pairs and exact gauge fixing -/
-
 /-- An injective operator admitting a left inverse modulo compact operators
 admits a true left inverse. -/
 theorem exists_leftInverse [CompleteSpace G] {L : G →L[ℝ] X}
@@ -45,7 +46,7 @@ theorem exists_leftInverse [CompleteSpace G] {L : G →L[ℝ] X}
   have hf : T.IsFredholm := isFredholm_id.of_compact_sub h
   have := hf.ker_finiteDimensional
   let V := T.ker.map L.toLinearMap
-  have : CompleteSpace V := FiniteDimensional.complete ℝ V
+  have : CompleteSpace V := FiniteDimensional.completeSpace ℝ V
   obtain ⟨R,hR⟩ := Submodule.ClosedComplemented.of_finiteDimensional V
   have inj : Injective (T.prod (R.comp L)) := by
     refine (injective_iff_map_eq_zero _).mpr (fun g e => hi ?_)
@@ -113,7 +114,8 @@ theorem IsFredholm.gaugeFixed_fredholm (h : P.IsFredholm) : P.gaugeFixed.IsFredh
 theorem IsFredholm.index_augment (h : P.IsFredholm) (hC : P.Admissible C) :
     (P.augment C).index = P.index := by
   obtain ⟨hs,i⟩ := h.fix.fredholm_shear hC
-  have e := h.gaugeFixed_fredholm.index_eq_of_compact_sub (compact_augment_shear h.compact hC P.gaugeFixing)
+  have e := h.gaugeFixed_fredholm.index_eq_of_compact_sub (compact_augment_shear h.compact hC
+    P.gaugeFixing)
   rw [(h.augmentation_fredholm hC).index_comp hs, i, add_zero] at e
   exact e
 
@@ -123,7 +125,8 @@ theorem isFredholm_iff (hc : IsCompactOperator (P.D.comp P.L)) (hB : P.Admissibl
 
 theorem Free.bijective_augment (h : P.Free) (hB : P.IsLeftInverse B) (i : P.index = 0)
     (hs : Surjective P.D) : Bijective (P.augment B) :=
-  (h.fredholm.augmentation_fredholm hB.adm).bijective_of_surjective ((h.fredholm.index_augment hB.adm).trans i)
+  (h.fredholm.augmentation_fredholm hB.adm).bijective_of_surjective ((h.fredholm.index_augment
+    hB.adm).trans i)
     ((h.surjective_augment_iff hB).mpr hs)
 
 theorem Free.surjective_iff (h : P.Free) (i : P.index = 0) :
@@ -135,7 +138,8 @@ theorem Free.surjective_iff (h : P.Free) (i : P.index = 0) :
 /-! ### Behavior in families -/
 
 theorem IsFredholm.eventually_index (h : P.IsFredholm) : ∀ᶠ Q in 𝓝 P, Q.index = P.index :=
-  (h.continuousAt_gaugeFixed.tendsto.eventually h.gaugeFixed_fredholm.eventually).mono fun _ k => k.2
+  (h.continuousAt_gaugeFixed.tendsto.eventually h.gaugeFixed_fredholm.eventually).mono fun _ k
+    => k.2
 
 theorem IsFredholm.eventually (h : P.IsFredholm) :
     ∀ᶠ Q in 𝓝 P, IsCompactOperator (Q.D.comp Q.L) → Q.IsFredholm ∧ Q.index = P.index := by
@@ -181,8 +185,10 @@ theorem index_constant [PreconnectedSpace T] (hc : Continuous Ps)
 
 /-! ### Compact perturbations -/
 
-theorem AgreeModuloCompact.fredholm (h : P.AgreeModuloCompact Q) (hp : P.IsFredholm) : Q.IsFredholm :=
-  ⟨h.compact hp.compact, P.gaugeFixing, h.admissible_iff.mp hp.fix, hp.gaugeFixed_fredholm.of_compact_sub (h.symm.aug _)⟩
+theorem AgreeModuloCompact.fredholm (h : P.AgreeModuloCompact Q) (hp : P.IsFredholm)
+  : Q.IsFredholm :=
+  ⟨h.compact hp.compact, P.gaugeFixing, h.admissible_iff.mp hp.fix,
+    hp.gaugeFixed_fredholm.of_compact_sub (h.symm.aug _)⟩
 
 theorem AgreeModuloCompact.isFredholm_iff (h : P.AgreeModuloCompact Q) :
     P.IsFredholm ↔ Q.IsFredholm :=
@@ -284,7 +290,8 @@ theorem IsFredholm.row (hp : P.IsFredholm) (h : (V.comp P.L).IsFredholm) :
   obtain ⟨B,hB,U,hU,_,e⟩ := normalize h
   exact hU.comp_left_iff.mp (e.symm ▸ hp.augmentation_fredholm hB)
 
-theorem isFredholm_iff_of_row (hc : IsCompactOperator (P.D.comp P.L)) (h : (V.comp P.L).IsFredholm) :
+theorem isFredholm_iff_of_row (hc : IsCompactOperator (P.D.comp P.L)) (h
+  : (V.comp P.L).IsFredholm) :
     P.IsFredholm ↔ (P.D.prod V).IsFredholm :=
   ⟨fun hp => hp.row h, isFredholm_of_row hc h⟩
 
@@ -300,4 +307,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

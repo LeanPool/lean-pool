@@ -7,14 +7,17 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.AttachmentHomology
 
-namespace OAI
+/-!
+# Handles: Basis Change
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -75,18 +78,22 @@ lemma selectComponents_empty [Nonempty X] (a : D) (d : SphereExtensionProperty X
 lemma inducedMap_selectComponents [Nonempty X] (a : D) (d : SphereExtensionProperty X 1)
     (c : ∀ i, Continuous (f i)) (s : Finset I)
     (y : reducedH₂ (indexedCopies I D)) :
- inducedMapH₂ (selectComponents f a s) y = ∑ i ∈ s, inducedMapH₂ (f i) (inducedMapH₂ (selectComponent a i) y) := by
+ inducedMapH₂ (selectComponents f a s) y = ∑ i ∈ s, inducedMapH₂ (f i) (inducedMapH₂
+   (selectComponent a i) y) := by
  induction s using Finset.induction with
  | empty => simp [selectComponents_empty a d]
  | @insert i s n e =>
-    rw [Finset.sum_insert n,←e,←sub_eq_iff_eq_add, inducedMapH₂_comp (selectComponent_cont a i) (c _)]
-    convert! inducedMap_sub_eq_on_cover ?_ (selectComponents_cont c a (insert i s)) (selectComponents_cont c a s)
+    rw [Finset.sum_insert n,←e,←sub_eq_iff_eq_add, inducedMapH₂_comp (selectComponent_cont a i)
+      (c _)]
+    convert! inducedMap_sub_eq_on_cover ?_ (selectComponents_cont c a (insert i s))
+      (selectComponents_cont c a s)
        ((c i).comp (selectComponent_cont a i))
        (continuous_const (y := f i a))
        (A := {z : indexedCopies I D | z.1 ∈ ({i} : Set I)ᶜ})
        (B := {z : indexedCopies I D | z.1 ∈ ({i} : Set I)}) ?_ ?_ ?_ ?_ y using 1
     · simp [inducedMapH₂_const]
-    · rw [(isOpen_sigma_index _).interior_eq, (isOpen_sigma_index _).interior_eq]; exact fun _ _ => or_comm.mp (Classical.em _)
+    · rw [(isOpen_sigma_index _).interior_eq, (isOpen_sigma_index _).interior_eq]; exact fun _ _
+      => or_comm.mp (Classical.em _)
     · exact fun z m => by simp [selectComponents, show z.1 ≠ i from m]
     · exact fun z m => by simp [selectComponent, show z.1 ≠ i from m]
     · rintro z e; simp [selectComponents, selectComponent, show z.1 = i from e]
@@ -95,7 +102,8 @@ lemma inducedMap_selectComponents [Nonempty X] (a : D) (d : SphereExtensionPrope
 lemma inducedMap_sigma_eq_sum [Nonempty X] [Fintype I] (d : SphereExtensionProperty X 1)
      {p : indexedCopies I D → X} (c : Continuous p) (a : D)
      (y : reducedH₂ (indexedCopies I D)) :
- inducedMapH₂ p y = ∑ i, inducedMapH₂ (fun z => p ⟨i, z⟩) (inducedMapH₂ (selectComponent a i) y) := by
+ inducedMapH₂ p y = ∑ i, inducedMapH₂ (fun z => p ⟨i, z⟩) (inducedMapH₂ (selectComponent a i) y)
+   := by
  convert! inducedMap_selectComponents a d (continuous_sigma_iff.mp c) Finset.univ y using 3
  exact funext fun z => by simp [selectComponents]
 
@@ -105,4 +113,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

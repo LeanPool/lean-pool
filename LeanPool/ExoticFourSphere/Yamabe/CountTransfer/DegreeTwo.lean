@@ -13,13 +13,11 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Slope.SlopeFacts
 import LeanPool.ExoticFourSphere.Yamabe.CountTransfer.Gluing
 import LeanPool.ExoticFourSphere.Yamabe.Clutching.NullRestriction
 
-namespace OAI
-
 /-!
 # Realizing the absolute-degree-two count
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -36,9 +34,11 @@ def CountTwo (X : MeasuredManifold.{0} (Rn 4)) : Prop :=
 
 /-- Auxiliary index and bundle conditions for the count transfer. -/
 structure IndexConditions (s : CountTransfer) : Prop where
-  grid : ∀ B : Bundle (s.filling .new) SpinGaugeGroup, B.Regular ⊤ → B.rotationBundle = (s.rotationBundle .new).bundle →
+  grid : ∀ B : Bundle (s.filling .new) SpinGaugeGroup, B.Regular ⊤ → B.rotationBundle
+    = (s.rotationBundle .new).bundle →
     chargeLattice (charge (s.orientation .new) B.adjointGaugeBundle)
-  integral : ∀ B : Bundle (s.filling .new) SpinGaugeGroup, B.Regular ⊤ → B.rotationBundle = (s.rotationBundle .new).bundle →
+  integral : ∀ B : Bundle (s.filling .new) SpinGaugeGroup, B.Regular ⊤ → B.rotationBundle
+    = (s.rotationBundle .new).bundle →
     charge (s.orientation .new) B.adjointGaugeBundle = target → ∀ S,
     Fredholm.HasIntegralCount (s.equation .new) B S
 
@@ -74,7 +74,8 @@ private theorem certified_count {s : CountTransfer} {ρ ε : ℝ} (h : s.Hypothe
 index and bundle control yield the count. -/
 public theorem count_two (X : MeasuredManifold.{0} (Rn 4)) (ht : TopologicalSphere X)
     (H : AdmitsTransfer X)
-    (aux : ∀ (s : CountTransfer) (ρ ε : ℝ), s.Hypotheses ρ ε → s.filling .new = X → s.IndexConditions) :
+    (aux : ∀ (s : CountTransfer) (ρ ε : ℝ), s.Hypotheses ρ ε → s.filling .new = X →
+      s.IndexConditions) :
     CountTwo X := by
   unfold AdmitsTransfer at H
   obtain ⟨ρ, hρ, kρ⟩ := (H.and TorusCap.exceptional_filling_degree).exists
@@ -84,4 +85,4 @@ public theorem count_two (X : MeasuredManifold.{0} (Rn 4)) (ht : TopologicalSphe
 
 end Yamabe.CountTransfer
 
-end OAI
+end ExoticFourSphere

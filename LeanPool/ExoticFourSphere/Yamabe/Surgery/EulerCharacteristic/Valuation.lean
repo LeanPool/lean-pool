@@ -9,9 +9,12 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.Instances.AddCircle.Real
 import Mathlib.Analysis.Convex.GaugeRescale
 
-namespace OAI
+/-!
+# Euler Characteristic: Valuation
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 public section
 
@@ -42,7 +45,8 @@ forming products and transporting to a quotient. -/
 inductive EulerValuation {X : Type} [TopologicalSpace X] : Set X → ℤ → Prop where
   | empty : EulerValuation ∅ 0
   | union {s t : Set X} {e e' : ℤ} :
-      EulerValuation s e → EulerValuation t e' → Disjoint (closure s) t → EulerValuation (s ∪ t) (e + e')
+      EulerValuation s e → EulerValuation t e' → Disjoint (closure s) t →
+        EulerValuation (s ∪ t) (e + e')
   | cell {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
       {f : E → X} (hf : Cell f) :
       EulerValuation (f '' ball 0 1) ((-1) ^ Module.finrank ℝ E)
@@ -215,7 +219,7 @@ lemma circle : EulerValuation (univ : Set T) 0 := by
     · exact (AddCircle.coe_eq_coe_iff_of_mem_Ico (Ioo_subset_Ico_self hx)
         ⟨hy.1, h.trans_lt hp⟩).mp he
   have cover : {q 0} ∪ q '' Ioo 0 p = univ := by
-    rw [← image_singleton, ← image_union, singleton_union, Ioo_insert_left hp]
+    rw [← image_singleton, ← image_union, singleton_union, insert_left_Ioo hp]
     exact AddCircle.coe_image_Ico_eq 1 0
   rw [← cover]
   refine union (singleton (q 0)) ((interval hp).image cq.continuousOn inj) ?_
@@ -287,4 +291,4 @@ end Yamabe.Surgery.EulerCharacteristic
 
 end
 
-end OAI
+end ExoticFourSphere

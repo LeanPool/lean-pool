@@ -12,9 +12,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusOrientation
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.FrameConnection
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinAxes
 
-namespace OAI
+/-!
+# Hexagonal: Geometry Identities
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.TorusCap.Hexagonal
 
@@ -22,7 +25,8 @@ open Fredholm Manifolds Monopole
 open scoped Yamabe.NormedInstances
 
 structure GeometryIdentities : Prop where
-  frame_pos (z) : ((Orientation.prod Orientation.real threeTorusOrientation) z).Pos (LinearOrientation.coordinateOrientation 4) (frame z)
+  frame_pos (z) : ((Orientation.prod Orientation.real threeTorusOrientation) z).Pos
+    (LinearOrientation.coordinateOrientation 4) (frame z)
   orient : Solder.orient frame = Orientation.prod Orientation.real threeTorusOrientation
   goodVB {n} : Solder.Regular 1 n frame
   good {n} : (1 : Bundle _ SO4).SmoothSolder n frame
@@ -38,4 +42,4 @@ end Yamabe.TorusCap.Hexagonal
 
 end
 
-end OAI
+end ExoticFourSphere

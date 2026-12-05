@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Chambers.Basic
 public import Mathlib.Analysis.Convex.Basic
 
-namespace OAI
-
 /-! # Polytope properties -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -29,7 +29,8 @@ theorem isCompact_alcove : IsCompact alcove := by
   apply (isCompact_Icc (a := fun _ => -1) (b := fun _ => 1)).of_isClosed_subset
   · unfold alcove
     rw [Set.ofPred_and, Set.ofPred_forall]
-    exact (isClosed_iInter fun (i : Fin 3) => isClosed_Icc.preimage (continuous_apply i.castSucc)).inter
+    exact (isClosed_iInter fun (i : Fin 3) => isClosed_Icc.preimage (continuous_apply
+      i.castSucc)).inter
       (isClosed_Icc.preimage (continuous_apply 3))
   · exact fun t ht => ⟨fun i => (alcove_coord ht i).1, fun i => (alcove_coord ht i).2⟩
 
@@ -58,7 +59,7 @@ namespace Chamber
 variable (c : Chamber)
 
 theorem isCompact_cell : IsCompact c.cell := by
-  apply isCompact_alcove.of_isClosed_subset _ (fun t h => h.1)
+  refine isCompact_alcove.of_isClosed_subset ?_ (fun t (h : t ∈ c.cell) => h.1)
   unfold cell
   rw [Set.ofPred_and, Set.ofPred_forall]
   exact isCompact_alcove.isClosed.inter
@@ -108,4 +109,4 @@ end Yamabe.TorusCap.Chambers
 
 end
 
-end OAI
+end ExoticFourSphere

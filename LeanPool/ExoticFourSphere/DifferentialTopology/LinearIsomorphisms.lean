@@ -7,16 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Families
 
-namespace OAI
+/-! The open set of isomorphisms. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! The open set of isomorphisms. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -40,10 +39,12 @@ lemma make_iso (i : Bijective M) : M.IsInvertible :=
 
 lemma LocalDiffeoAt.of_iso {f : E → F} {x : E} (s : SmoothAt f x)
     (i : (differential f x).IsInvertible) : LocalDiffeoAt f x :=
- ⟨⟨s, InjectiveDifferential.iff_injective_of_vectorSource.2 i.injective⟩, SurjectiveDifferential.iff_surjective_of_vectorTarget.2 i.surjective⟩
+ ⟨⟨s, InjectiveDifferential.iff_injective_of_vectorSource.2 i.injective⟩,
+   SurjectiveDifferential.iff_surjective_of_vectorTarget.2 i.surjective⟩
 lemma LocalDiffeoAt.iso {f : E → F} {x : E} (a : LocalDiffeoAt f x) :
     (differential f x).IsInvertible :=
- make_iso ⟨InjectiveDifferential.iff_injective_of_vectorSource.1 a.injectiveDifferential, SurjectiveDifferential.iff_surjective_of_vectorTarget.1 a.surjectiveDifferential⟩
+ make_iso ⟨InjectiveDifferential.iff_injective_of_vectorSource.1 a.injectiveDifferential,
+   SurjectiveDifferential.iff_surjective_of_vectorTarget.1 a.surjectiveDifferential⟩
 
 variable {L:E→L[ℝ] E}
 lemma iso_inj (h : Injective L) : L.IsInvertible :=
@@ -76,7 +77,8 @@ lemma isomorphismLocus_open : IsOpen (isomorphismLocus E F) := by
  exact ContinuousLinearMap.isInvertible_comp_equiv.mp h
 lemma smoothAt_inv_iso (h : M.IsInvertible) :
    SmoothAt (fun a:E→L[ℝ] F=>a.inverse) M:=
- smoothAt_iff.2 <| Eventually.mono (isomorphismLocus_open.mem_nhds h) fun _ t => (mem_isomorphismLocus.mp t).contDiffAt_map_inverse
+ smoothAt_iff.2 <| Eventually.mono (isomorphismLocus_open.mem_nhds h) fun _ t =>
+   (mem_isomorphismLocus.mp t).contDiffAt_map_inverse
 end
 
 end DifferentialTopology
@@ -85,4 +87,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

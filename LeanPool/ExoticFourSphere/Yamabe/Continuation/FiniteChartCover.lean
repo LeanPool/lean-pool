@@ -11,14 +11,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-namespace OAI
-
 /-!
 # A finite cover by convex charts
 
 Control the pairs of points whose joining segment passes through a prescribed
 point.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -44,6 +44,7 @@ structure FiniteChartCover (X : Type) [TopologicalSpace X] [MeasurableSpace X] [
   [finite_μ : IsFiniteMeasure μ]
   [positive : μ.IsOpenPosMeasure]
   curve {f : ℝ → X} {s : Set ℝ} (hf : SmoothOn ⊤ f s) : μ (f '' s) = 0
+  /-- Charts of `FiniteChartCover`, of type `Set (ConvexChart X)`. -/
   charts : Set (ConvexChart X)
   finite : charts.Finite
   cover (x) : ∃ T ∈ charts, x ∈ T.openBallImage
@@ -172,4 +173,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -12,9 +12,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.SpinEquation
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Chambers.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Operator
 
-namespace OAI
+/-!
+# Localization: Guarded Solutions
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 @[expose] public section
 noncomputable section
@@ -34,7 +37,8 @@ structure BoundedSolutions (s : CountTransfer) (e : FramedBundle s.exterior Tor3
   solvesExterior : s.exteriorEquation.operator e.bundle x = 0
   smoothCap : (1 : Bundle DiskBundle SpinGaugeGroup).SmoothConfig ⊤ y
   solvesCap : (DiskBundle.equation p).operator 1 y = 0
-  edges : BoundaryConditions tx φ θ h u v ρ s.exteriorCollar e x (DiskBundle.tube p) (DiskBundle.framedSpinBundle p φ) y
+  edges : BoundaryConditions tx φ θ h u v ρ s.exteriorCollar e x (DiskBundle.tube p)
+    (DiskBundle.framedSpinBundle p φ) y
   clamp : s.clamp e.bundle x ≤ 0
   memAlcove : θ ∈ Chambers.alcove
 
@@ -44,4 +48,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Forms
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
-namespace OAI
-
 /-!
 # Finite-dimensionality of Alternating
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -31,7 +31,7 @@ variable {E F G U V W : Type*}
   {m n : ℕ}
 
 lemma expand {ι : Type*} [Fintype ι] (b : Module.Basis ι ℝ E)
-    (f : MultilinearMap ℝ (fun _ : Fin n => E) V) (x : Fin n → E) :
+    (f : (Fin n → E) →ₘₗ[ℝ] V) (x : Fin n → E) :
     f x = ∑ j : Fin n → ι, (∏ i, (b.coord (j i)) (x i)) • f (fun i => b (j i)) := by
   calc
     _ = f (fun i => ∑ k, b.coord k (x i) • b k) :=
@@ -41,7 +41,7 @@ lemma expand {ι : Type*} [Fintype ι] (b : Module.Basis ι ℝ E)
       exact Finset.sum_congr rfl (fun _ _ => f.map_smul_univ ..)
 
 lemma continuous_multilinear [FiniteDimensional ℝ E]
-    (f : MultilinearMap ℝ (fun _ : Fin n => E) V) : Continuous f := by
+    (f : (Fin n → E) →ₘₗ[ℝ] V) : Continuous f := by
   let b := Module.finBasis ℝ E
   rw [funext (expand b f)]
   exact continuous_finsetSum _ fun j _ => (continuous_finsetProd _ fun i _ =>
@@ -85,4 +85,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

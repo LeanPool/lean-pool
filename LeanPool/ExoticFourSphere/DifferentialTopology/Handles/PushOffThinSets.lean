@@ -8,16 +8,15 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.DiskCriterion
 public import LeanPool.ExoticFourSphere.DifferentialTopology.AvoidancePaths
 
-namespace OAI
+/-! Low-dimensional pushing-off, robust under pushout. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Low-dimensional pushing-off, robust under pushout. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -68,7 +67,8 @@ lemma ContinuousInjection.lifts {f : Z → Y} (c : ContinuousInjection k)
     (m : range f ⊆ range k) :
     ∃ g, Continuous g ∧ k ∘ g = f := by
   choose g d using fun x => m (mem_range_self x)
-  exact ⟨g, c.isClosedEmbedding.isInducing.continuous_iff.mpr ((funext d : k ∘ g = f).symm ▸ t), funext d⟩
+  exact ⟨g, c.isClosedEmbedding.isInducing.continuous_iff.mpr ((funext d : k ∘ g = f).symm ▸ t),
+    funext d⟩
 
 omit [CompactSpace Y] [T2Space Y] in
 lemma glue_continuous {S T : Set X}
@@ -82,7 +82,8 @@ lemma glue_continuous {S T : Set X}
   have : CompactSpace ↥T := isCompact_iff_compactSpace.mp d.isCompact
   have D : JointlySurjective (Subtype.val : S → X) (Subtype.val : T → X) :=
     fun w => (v w).imp (fun i => ⟨⟨_, i⟩, rfl⟩) (fun j => ⟨⟨_, j⟩, rfl⟩)
-  obtain ⟨l, n, m⟩ := descend_continuous (continuous_subtype_val.sumElim continuous_subtype_val) D.surj
+  obtain ⟨l, n, m⟩ := descend_continuous (continuous_subtype_val.sumElim continuous_subtype_val)
+    D.surj
     (a.sumElim b)
     (by
       rintro (x|x) (y|y) e
@@ -110,7 +111,8 @@ lemma CompactPushout.pushOff {a : L → Y} {b : L → Z}
   obtain ⟨v, q, h₂⟩ := p.rightInjection.lifts (h.comp (ContinuousInjection.subtype T).continuous)
     (range_subset_iff.mpr fun x => x.prop)
   obtain ⟨t, o, v'⟩ := e ((ContinuousInjection.subtype T).join d) q
-  obtain ⟨g, l, w, _⟩ := glue_continuous c y (fun z => p.cover (f z)) m (p.leftInterface.continuous.comp o)
+  obtain ⟨g, l, w, _⟩ := glue_continuous c y (fun z => p.cover (f z)) m
+    (p.leftInterface.continuous.comp o)
     (fun x y h => by
       obtain ⟨z, z₁, z₂⟩ := (p.intersection (u x) (v y)).mp <|
         (congr_fun h₁ x).trans ((congr_arg f h).trans (congr_fun h₂ y).symm)
@@ -119,7 +121,8 @@ lemma CompactPushout.pushOff {a : L → Y} {b : L → Z}
   let t : S := ⟨z, x, a.symm⟩
   exact (w t).trans (p.leftInjection.injective ((congr_fun h₁ t).trans a))
 
-lemma height_euclidean (n : ℕ) : HasDimension (euclidean n) n := fun x => (localDim_eq_finrank x).trans (euclidean_rank n)
+lemma height_euclidean (n : ℕ) : HasDimension (euclidean n) n := fun x =>
+  (localDim_eq_finrank x).trans (euclidean_rank n)
 
 variable {m : ℕ}
 omit [T2Space X] in
@@ -132,11 +135,14 @@ lemma ContinuousInjection.perturb_avoiding_origin
     TietzeExtension.of_homeo (EuclideanSpace.equiv _ _).toHomeomorph
   obtain ⟨t, h⟩ := ContinuousMap.exists_extension c.isClosedEmbedding (⟨_, d⟩ : C(X, euclidean m))
   have e : ∀ᶠ a in compactOpenNhds (range j) ⇑t, ∀ x∈range j, ‖a x-t x‖ < 1/4 :=
-    compactOpenNhds_uniform (u := fun z => ‖z.2-t z.1‖ < 1/4) (isCompact_range c.continuous) t.continuous.continuousOn
+    compactOpenNhds_uniform (u := fun z => ‖z.2-t z.1‖ < 1/4) (isCompact_range c.continuous)
+      t.continuous.continuousOn
       (fun x _ => (isOpen_lt (continuous_snd.sub (t.continuous.comp continuous_fst)).norm
         continuous_const).mem_nhds (by simp))
-  obtain ⟨a, ⟨r, i⟩, t'⟩ := ((frequently_smooth_avoiding (isCompact_range c.continuous) t.continuous.continuousOn
-    (countable_singleton (0 : euclidean m) |>.countablyParametrized (n := 0)) (height_euclidean _) (height_euclidean _) q).and_eventually e).exists
+  obtain ⟨a, ⟨r, i⟩, t'⟩ := ((frequently_smooth_avoiding (isCompact_range c.continuous)
+    t.continuous.continuousOn
+    (countable_singleton (0 : euclidean m) |>.countablyParametrized (n :=
+      0)) (height_euclidean _) (height_euclidean _) q).and_eventually e).exists
   let b := fun x => min 1 (max 0 (2-‖g x‖ * 2))
   have b₀ x : 0 ≤ b x := le_min zero_le_one (le_max_left _ _)
   have u : Continuous (a ∘ j) :=
@@ -185,4 +191,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -10,8 +10,6 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import LeanPool.ExoticFourSphere.Yamabe.Rn.Coordinates
 
-namespace OAI
-
 /-!
 # Lp bounds without measurability assumptions
 
@@ -24,6 +22,8 @@ estimation; only when integrating do we need measurability.
 The wrapper `UniformLpBound l μ p f` for a family asks for a single real constant C
 which works eventually.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -49,7 +49,9 @@ def region (punc : Bool) (r : ℝ) : Set E4 :=
   {x | ‖x‖ < r ∧ (punc = true → x ≠ 0)}
 
 lemma isOpen_region (punc : Bool) (r : ℝ) : IsOpen (region punc r) := by
-  apply (isOpen_lt continuous_norm continuous_const).inter
+  change IsOpen ({x : E4 | ‖x‖ < r} ∩ {x : E4 | punc = true → x ≠ 0})
+  refine (isOpen_lt (continuous_norm : Continuous (fun x : E4 => ‖x‖))
+    (continuous_const (y := r))).inter ?_
   change IsOpen {x : E4 | punc = true → x ≠ 0}
   cases punc
   · simp
@@ -74,4 +76,4 @@ end Yamabe.Uhlenbeck.Estimates
 
 end
 
-end OAI
+end ExoticFourSphere

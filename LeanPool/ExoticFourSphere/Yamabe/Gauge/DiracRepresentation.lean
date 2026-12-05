@@ -10,17 +10,16 @@ public import LeanPool.ExoticFourSphere.Yamabe.Dirac.Matter
 public import LeanPool.ExoticFourSphere.Yamabe.AntiSelfDual.DiracBlock
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Basic
 
-namespace OAI
-
 /-!
 # The Dirac representation for augmented gauge-fixed equations
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 noncomputable section
 
-set_option autoImplicit false
 open scoped Yamabe.NormedInstances
 
 namespace Yamabe.Gauge
@@ -34,13 +33,15 @@ abbrev AugmentedTarget := AntiSelfDual.Target GaugeAlgebra × Spinor
 @[implicit_reducible]
 def asdSymbol : CliffordPair SpinGaugeGroup.rotRep (AntiSelfDual.Source GaugeAlgebra)
     (AntiSelfDual.Target GaugeAlgebra) :=
-  AntiSelfDual.block SpinGaugeGroup.rot SpinGaugeGroup.adGauge (Gram.std GaugeAlgebra) (IsGram.std GaugeAlgebra) SpinGaugeGroup.inner_adGauge
+  AntiSelfDual.block SpinGaugeGroup.rot SpinGaugeGroup.adGauge (Gram.std GaugeAlgebra)
+    (IsGram.std GaugeAlgebra) SpinGaugeGroup.inner_adGauge
 
 /-- Its negative-gradient slice. Formal adjoint gives Coulomb row. -/
 @[implicit_reducible]
 def gradientSymbol : CliffordAction SpinGaugeGroup.rotRep GaugeAlgebra
     (AntiSelfDual.Source GaugeAlgebra) :=
-  AntiSelfDual.gradBlock SpinGaugeGroup.rot SpinGaugeGroup.adGauge (Gram.std GaugeAlgebra) (IsGram.std GaugeAlgebra) SpinGaugeGroup.inner_adGauge
+  AntiSelfDual.gradBlock SpinGaugeGroup.rot SpinGaugeGroup.adGauge (Gram.std GaugeAlgebra)
+    (IsGram.std GaugeAlgebra) SpinGaugeGroup.inner_adGauge
 
 /-- The full Dirac representation: anti-self-dual plus matter. -/
 @[implicit_reducible]
@@ -53,4 +54,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

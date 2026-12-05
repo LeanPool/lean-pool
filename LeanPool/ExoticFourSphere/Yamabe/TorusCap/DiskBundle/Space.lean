@@ -15,9 +15,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalCharts
 import Mathlib.Analysis.Calculus.TangentCone.Real
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-namespace OAI
+/-!
+# Disk Bundle: Space
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 noncomputable section
 namespace Yamabe.TorusCap
 open Manifolds Set Filter
@@ -132,7 +135,8 @@ private lemma neg_iso {z : ℂ} (hz : ‖z‖ ≤ 1) :
 
 public instance : HasBoundaryCharts Disk n where
   chart x := by
-    obtain ⟨g,hg⟩ := LocalInverseWithin.exists_subtype_val (n := n) (s := {w : ℂ | ‖w‖ ≤ 1}) (z := x)
+    obtain ⟨g,hg⟩ := LocalInverseWithin.exists_subtype_val (n := n) (s := {w : ℂ | ‖w‖ ≤ 1}) (z
+      := x)
     by_cases hx : 1 + x.1 = 0
     · have hx' : 1 + -x.1 ≠ 0 := by
         have : x.1 = -1 := by rw [eq_neg_iff_add_eq_zero, add_comm]; exact hx
@@ -226,4 +230,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

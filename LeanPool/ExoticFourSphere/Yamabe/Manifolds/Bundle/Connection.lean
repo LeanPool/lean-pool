@@ -11,8 +11,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Form.ExteriorDerivative
 public import Mathlib.Analysis.Normed.Operator.Prod
 
-namespace OAI
-
 /-!
 # Connections in pointwise trivializations
 
@@ -23,6 +21,8 @@ type as a Lie-valued one-form, but a different regularity condition because
 of the affine transformation law involving derivatives of transition
 functions.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -55,6 +55,7 @@ def Connection.pullWithin (f : X → Y) (s : Set X) (A : Y → F →L[ℝ] V) (x
     E →L[ℝ] V :=
   A (f x) ∘L diffWithin f s x
 
+/-- Abbreviation for `Connection.pullWithin f Set.univ A`. -/
 abbrev Connection.pull (f : X → Y) (A : Y → F →L[ℝ] V) := Connection.pullWithin f Set.univ A
 
 /-- Product of connections. -/
@@ -87,7 +88,8 @@ abbrev gauge (P Q : Bundle X G) (u : X → G) (A : Connection X G) :=
   P.gaugeWithin Q u A Set.univ
 
 /-- Potential (the connection one-form) in the gauge g. -/
-def potentialWithin (P : Bundle X G) (g : X → G) (A : Connection X G) (s : Set X) : Connection X G :=
+def potentialWithin (P : Bundle X G) (g : X → G) (A : Connection X G) (s : Set X)
+  : Connection X G :=
   P.gaugeWithin 1 g⁻¹ A s
 
 abbrev potential (P : Bundle X G) (g : X → G) (A : Connection X G) :=
@@ -131,6 +133,7 @@ def curvatureWithin (P : Bundle X G) (A : Connection X G) (s : Set X) : Form X (
     let a : Form X (Lie G) 1 := fun y => Alternating.of1 (P.potentialWithin (P.frame x) A s y)
     exteriorDerivativeWithin a s x + (2⁻¹ : ℝ) • Alternating.wedge (Lie.ad G) (a x) (a x)
 
+/-- Abbreviation for `P.curvatureWithin A Set.univ`. -/
 abbrev curvature (P : Bundle X G) (A : Connection X G) := P.curvatureWithin A Set.univ
 
 end Bundle
@@ -153,6 +156,7 @@ def Bundle.transportWithin (P : VectorBundle X V) (Q : VectorBundle X W) (φ : X
       (φ x).symm.toContinuousLinearMap) ∘L
     (P.hom Q).covariantDerivativeWithin (A.hom 0) (fun y => (φ y).toContinuousLinearMap) s x)
 
+/-- Abbreviation for `P.transportWithin Q φ A Set.univ`. -/
 abbrev Bundle.transport (P : VectorBundle X V) (Q : VectorBundle X W) (φ : X → V ≃L[ℝ] W)
     (A : VectorConnection X V) :=
   P.transportWithin Q φ A Set.univ
@@ -163,4 +167,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

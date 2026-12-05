@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.TraceCharts
 public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Topology.Sets.Opens
 
-namespace OAI
-
 /-!
 # Restricting charts
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -56,4 +56,4 @@ end Yamabe.Cohomology.AlexanderSpanier
 
 end
 
-end OAI
+end ExoticFourSphere

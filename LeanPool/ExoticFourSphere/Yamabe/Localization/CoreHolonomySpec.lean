@@ -12,13 +12,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.Localization.SmallEnergyBounds
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.EnergyHypotheses
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.CoreGeometry
 
-/-! The energy bounds constrain powers of the core holonomies at the endpoints and along the original closed path. -/
+/-! The energy bounds constrain powers of the core holonomies at the endpoints and along the
+original closed path. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Core holonomy statements. -/
 
-set_option autoImplicit false
 @[expose] public noncomputable section
 
 namespace Yamabe.Localization.Holonomy
@@ -31,7 +31,8 @@ open Monopole TorusCap.Marking
 /-- At the endpoints, small-energy conditions including surgery-region
 control imply core power estimates and membership in the label window. -/
 def EndpointHolonomyBounds (L η δ R : ℝ) : Prop :=
-  ∀ {s : CountTransfer} {p : Slope} {b : HybridGeometry (s.filling p)} {B : Bundle (s.filling p) SpinGaugeGroup} {v : DiskBundle → SpinGaugeGroup}
+  ∀ {s : CountTransfer} {p : Slope} {b : HybridGeometry (s.filling p)} {B
+    : Bundle (s.filling p) SpinGaugeGroup} {v : DiskBundle → SpinGaugeGroup}
     {z : Configuration (s.filling p)} {A C t ε : ℝ},
     s.Compatible → s.Mark p B v →
     Energy.EstimateHypotheses b (s.orientation p) (s.equation p) B z A C t →
@@ -46,7 +47,8 @@ region. Small energy still implies window membership. -/
 def CoreHolonomyBounds (coreModel : CoreModel) (A T L R : ℝ) : Prop :=
   ∀ {X : MeasuredManifold.{0} E4} [CompactSpace X] [ConnectedSpace X] [Boundaryless X]
     {o : Orientation X} {b : HybridGeometry X} {j : DiskBundle → X} {r : DiskBundle → SO4}
-    {q : Equation X} {B : Bundle X SpinGaugeGroup} {v : DiskBundle → SpinGaugeGroup} {z : Configuration X}
+    {q : Equation X} {B : Bundle X SpinGaugeGroup} {v : DiskBundle → SpinGaugeGroup} {z
+      : Configuration X}
     {C t ε : ℝ} {hot : Prop},
     Smooth ⊤ j → Function.Injective j → Clutching.MarkedFillings.IsMark j r B v →
     Energy.EstimateHypotheses b o q B z A C t →
@@ -58,4 +60,4 @@ end Yamabe.Localization.Holonomy
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -19,13 +19,11 @@ import Mathlib.Analysis.Calculus.TangentCone.Prod
 import Mathlib.Analysis.Calculus.TangentCone.Real
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundleGeometry.Algebra
 
-namespace OAI
-
 /-!
 # Geometry and sweeps
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -222,7 +220,8 @@ lemma val_inj : Function.Injective DiskBundle.val :=
 
 private lemma core_start (M : TangentialFrame) {r : ℝ} (hr : r ∈ Ico (0 : ℝ) 1) (x y z : ℝ) :
     coreMap M (start M r x y z) =
-      DiskBundle.ann .old (r, ![(x : UnitAddCircle), (y : UnitAddCircle), (z : UnitAddCircle)]) := by
+      DiskBundle.ann .old (r, ![(x : UnitAddCircle), (y : UnitAddCircle), (z : UnitAddCircle)])
+        := by
   apply val_inj
   have htube : start M r x y z ∈ tube 1 := by
     unfold tube
@@ -389,7 +388,8 @@ theorem end_sweeps (p : Slope) :
     apply val_inj
     simp [endCover, endPre, straight, v]
     rw [DiskBundle.val_ann _ _ (by simp)]
-    simp [DiskBundle.markedPolar, DiskBundle.polar, target, DiskBundle.val, DiskBundle.diskCoordinate, DiskBundle.core]
+    simp [DiskBundle.markedPolar, DiskBundle.polar, target, DiskBundle.val,
+      DiskBundle.diskCoordinate, DiskBundle.core]
   · intro s
     simp [endCover, endPre, straight, v, ha0, hb0]
 
@@ -659,7 +659,8 @@ theorem attached_end {p : Slope}
     {c : TorusAnnulus X} {t : Tube X Tor3} (hc : c.Matches t)
     (hs : SmoothOn ⊤ (DiskBundle.tube p) (DiskBundle.tube p).domain)
     (hshift : ∀ y v,
-      Solder.pullWithin (DiskBundle.tube p) (DiskBundle.tube p).domain (DiskBundle.coframe p) (0, y) (0, v) =
+      Solder.pullWithin (DiskBundle.tube p) (DiskBundle.tube p).domain (DiskBundle.coframe p)
+        (0, y) (0, v) =
         SO4.val (DiskBundle.shift p (y 1)) (Hexagonal.frameL (0, v)))
     {j : DiskBundle → X} (hm : ∀ y, j ((DiskBundle.tube p).centralSlice y) = t.centralSlice y) :
     Attached p 1 c j (DiskBundle.coframe p) where
@@ -673,4 +674,4 @@ end Yamabe.Localization.Holonomy.CoreEstimates
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,15 +9,15 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeMomentActions
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.ChiralAction
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.DualityActionLaws
 
-namespace OAI
+/-! Combined equivariance of Clifford multiplication and moment. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 noncomputable section
 
 namespace Yamabe.Monopole
-
-/-! Combined equivariance of Clifford multiplication and moment. -/
 
 open Manifolds
 
@@ -78,4 +78,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

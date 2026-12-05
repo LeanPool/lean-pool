@@ -10,11 +10,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Cohomology.ThomNaturality
 import LeanPool.ExoticFourSphere.Yamabe.Cohomology.ClosedExtension
 import LeanPool.ExoticFourSphere.Yamabe.Cohomology.LocalDuality
 
-namespace OAI
-
 /-!
 # Duality and Gysin compatibility for Alexander–Spanier trace
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -61,7 +61,8 @@ private abbrev twist : RationalComplex where
   p := (cochainComplex X).p
   d := (cochainComplex X).d.comp (F D)
   project_comp := (cochainComplex X).project_comp
-  d_comp_d a := by rw [LinearMap.comp_apply, LinearMap.comp_apply, dF, (cochainComplex X).d_comp_d, map_zero, neg_zero]
+  d_comp_d a := by rw [LinearMap.comp_apply, LinearMap.comp_apply, dF,
+    (cochainComplex X).d_comp_d, map_zero, neg_zero]
   d_project n a := by rw [LinearMap.comp_apply, Fp, (cochainComplex X).d_project]; rfl
 
 private lemma td (a : cochainComplex X) :
@@ -98,7 +99,8 @@ private lemma adjoint_d (v : cochainComplex X) (hv : compactSupport v) (a : coch
     t.trace (a * (cochainComplex X).d (F D v)) = t.trace ((cochainComplex X).d a * v) := by
   have z := h.tr_spec.coboundary (hv.mul_left a)
   rw [cochainComplex.d_mul, map_add] at z
-  have e : a * F D ((cochainComplex X).d v) = F D (cochainComplex.σ a * (cochainComplex X).d v) := by
+  have e : a * F D ((cochainComplex X).d v) = F D (cochainComplex.σ a * (cochainComplex X).d v)
+    := by
     rw [F_eq, F_eq, map_mul, cochainComplex.σ_σ, mul_smul_comm]
   rw [dF, mul_neg, map_neg, e, trF h, eq_comm, eq_neg_iff_add_eq_zero]
   exact z
@@ -159,7 +161,8 @@ private lemma dual :
 
 theorem Oriented.pd {n : ℤ} {a : cochainComplex X} (hn : (cochainComplex X).HasDegree n a)
     (hc : compactSupport a) (hz : (cochainComplex X).d a = 0)
-    (hvan : ∀ b : cochainComplex X, (cochainComplex X).HasDegree (D - n) b → (cochainComplex X).d b = 0 → t.trace (b * a) = 0) :
+    (hvan : ∀ b : cochainComplex X, (cochainComplex X).HasDegree (D - n) b →
+      (cochainComplex X).d b = 0 → t.trace (b * a) = 0) :
     ∃ c : cochainComplex X, compactSupport c ∧ (cochainComplex X).d c = a := by
   obtain ⟨c, hmem, e⟩ := (texact D ⊤ a).mp ((dual h).primitive n a
     (Ac.mem_spread_top.mpr hc) hn ((td_zero D a).mpr hz) hvan)
@@ -372,7 +375,8 @@ structure LocalLift (i : C(X,Y)) (g : C(Y,E)) (x : X)
   embed : IsOpenEmbedding c
   chart : ∀ y, c y = b y.val
   snd : ∀ y, (c y).2 = g y.val
-  eq : cochainComplex.pull (incl V) B = cochainComplex.pull ((ContinuousMap.fst).comp c) (thom p (a x))
+  eq : cochainComplex.pull (incl V) B = cochainComplex.pull ((ContinuousMap.fst).comp c) (thom p
+    (a x))
   supp_at : supp B ∩ g ⁻¹' {0} ⊆ {i x}
 
 omit [MetrizableSpace X] [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
@@ -441,12 +445,14 @@ lemma product (hb : u.positive (LinearOrientation.prod p o) b (i x))
     (hprod : CohomologousOn {(a x, (0 : E))}
       (thom (LinearOrientation.prod p o) (a x, 0))
       (cochainComplex.pull .fst (thom p (a x)) * cochainComplex.pull .snd (thom o 0))) :
-    ∃ d, u.LocalGenerator (i x) d ∧ CohomologousOn {i x} d (B * cochainComplex.pull g (thom o 0)) := by
+    ∃ d, u.LocalGenerator (i x) d ∧ CohomologousOn {i x} d (B * cochainComplex.pull g (thom o
+      0)) := by
   obtain ⟨d, hd, ed⟩ := exists_localGenerator_chart hb L.mem L.chart L.embed
   refine ⟨d, hd, exact_point L.mem hd.1 ((supp_gysin ..).trans L.supp_at) ?_⟩
   have eg : g.comp (incl V) = ContinuousMap.snd.comp c :=
     (ContinuousMap.ext L.snd).symm
-  rw [ed, h0, map_mul, L.eq, ← cochainComplex.pull_comp, eg, cochainComplex.pull_comp, cochainComplex.pull_comp, ← map_mul]
+  rw [ed, h0, map_mul, L.eq, ← cochainComplex.pull_comp, eg, cochainComplex.pull_comp,
+    cochainComplex.pull_comp, ← map_mul]
   apply (hprod.pull c).mono
   intro z hz
   have he : c z = c ⟨i x, L.mem⟩ :=
@@ -493,8 +499,10 @@ variable (hX : t.Oriented) (hY : u.Oriented)
 include h hi in
 omit [MetrizableSpace X] in
 private theorem gysin_exact {b : cochainComplex Y} (hb : GoodLift i g b)
-    {a : cochainComplex X} (ha : compactSupport a) (he : (cochainComplex X).d a = cochainComplex.pull i b) :
-    ∃ p : cochainComplex Y, compactSupport p ∧ (cochainComplex Y).d p = b * cochainComplex.pull g (thom o 0) := by
+    {a : cochainComplex X} (ha : compactSupport a) (he : (cochainComplex X).d a
+      = cochainComplex.pull i b) :
+    ∃ p : cochainComplex Y, compactSupport p ∧ (cochainComplex Y).d p = b
+      * cochainComplex.pull g (thom o 0) := by
   let a' := cochainComplex.push h.lift a
   have ha' : compactSupport a' := ha.push (h.lift_open hi)
   have e : (cochainComplex _).d a' = cochainComplex.pull (fiberIncl g) b := by
@@ -581,4 +589,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

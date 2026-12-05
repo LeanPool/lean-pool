@@ -10,8 +10,6 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 import Mathlib.Analysis.Normed.Operator.Banach
 
-namespace OAI
-
 /-!
 # Hilbert spaces of sections
 
@@ -20,7 +18,7 @@ a membership predicate on E-valued functions. The only data needed are that the 
 representable as the image of a Hilbert space by a pointwise continuous linear map. This
 determines a Hilbert topology on the space of such functions.
 
-- `OAI.Yamabe.Sobolev.HilbertSections p`: subtype for the predicate `p`
+- `ExoticFourSphere.Yamabe.Sobolev.HilbertSections p`: subtype for the predicate `p`
 - `[Yamabe.Sobolev.HasHilbertTopology p]`: induces the Hilbert instances
 - `Yamabe.Sobolev.HasHilbertTopology.of_range`: constructor from an image
 - `Yamabe.Sobolev.HilbertSections.eval`: continuous linear evaluation
@@ -29,6 +27,8 @@ determines a Hilbert topology on the space of such functions.
 Definitional guarantees: pointwise linear operations and projection (`.val` is also CoeFun).
 No guarantees about the norm; it is only canonical up to equivalence.
 -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 
@@ -102,7 +102,8 @@ class HasHilbertTopology [NormedAddCommGroup E] [NormedSpace ℝ E] (p : (X → 
 namespace HilbertSections
 variable [NormedAddCommGroup E] [NormedSpace ℝ E] {p : (X → E) → Prop} [HasHilbertTopology p]
 
-@[implicit_reducible] def core (p : (X → E) → Prop) [HasHilbertTopology p] : InnerProductSpace.Core ℝ (HilbertSections p) :=
+@[implicit_reducible] def core (p : (X → E) → Prop) [HasHilbertTopology p]
+  : InnerProductSpace.Core ℝ (HilbertSections p) :=
   (HasHilbertTopology.witness (p := p)).choose
 
 @[implicit_reducible]
@@ -268,10 +269,11 @@ lemma of_range (ev : X → P →L[ℝ] E)
     fun x => (ev x).continuous.comp continuous_subtype_val
 
 lemma of_pi {P : Type*} [NormedAddCommGroup P] [InnerProductSpace ℝ P]
-    [CompleteSpace P] {ι : Type*} [Fintype ι]
+    [CompleteSpace P] {ι : Type*} [Finite ι]
     (ev : X → (ι → P) →L[ℝ] E)
     (hp : ∀ f, p f ↔ ∃ a, ∀ x, ev x a = f x) :
     HasHilbertTopology p := by
+  let := Fintype.ofFinite ι
   let e := PiLp.continuousLinearEquiv 2 ℝ (fun _ : ι => P)
   exact of_range _ (fun x => (ev x).comp e.toContinuousLinearMap)
     fun f => (hp f).trans e.surjective.exists
@@ -292,9 +294,10 @@ lemma split_hilbert {P : Type*} [NormedAddCommGroup P] [InnerProductSpace ℝ P]
 
 lemma split_hilbert_pi {P : Type*} [NormedAddCommGroup P] [InnerProductSpace ℝ P]
     [CompleteSpace P] [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-    {ι : Type*} [Fintype ι]
+    {ι : Type*} [Finite ι]
     (f : (ι → P) →L[ℝ] E) (hf : Function.Surjective f) :
     ∃ g : E →L[ℝ] (ι → P), Function.RightInverse g f := by
+  let := Fintype.ofFinite ι
   let e := PiLp.continuousLinearEquiv 2 ℝ (fun _ : ι => P)
   obtain ⟨g, hg⟩ := split_hilbert (f.comp e.toContinuousLinearMap) (hf.comp e.surjective)
   exact ⟨e.toContinuousLinearMap.comp g, hg⟩
@@ -303,4 +306,4 @@ end Yamabe.Sobolev
 
 end
 
-end OAI
+end ExoticFourSphere

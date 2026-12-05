@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.AntiSelfDual.Gram
 
-namespace OAI
-
 /-!
 # The zeroth order Weitzenböck action for the anti-self-dual symbol
 
@@ -28,7 +26,8 @@ We also provide a useful intertwining property: the projections obtained for
 plane 01 commute with any infinitesimal rotation in plane 01 (and twist).
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public noncomputable section
 open scoped RealInnerProductSpace
 namespace Yamabe.AntiSelfDual.Curvature
@@ -195,7 +194,8 @@ theorem sourceP_apply (a : Source W) (v : E4) :
 /-- Projection to self-dual components 1 and 2 (last two). -/
 def targetP : Target W →L[ℝ] Target W :=
   let Q : DualityComponents W →L[ℝ] DualityComponents W :=
-    ContinuousLinearMap.id ℝ (DualityComponents W) - (DualityComponents.single 0).comp (DualityComponents.proj (E := W) 0)
+    ContinuousLinearMap.id ℝ (DualityComponents W) - (DualityComponents.single 0).comp
+      (DualityComponents.proj (E := W) 0)
   (Q.comp (ContinuousLinearMap.fst ℝ (DualityComponents W) W)).prod 0
 
 theorem targetP_fst (b : Target W) (k : Fin 3) :
@@ -316,4 +316,4 @@ end Yamabe.AntiSelfDual.Curvature
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -11,7 +11,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.ContractibleBase
 import LeanPool.ExoticFourSphere.Yamabe.Fredholm.DeterminantTransport
 import LeanPool.ExoticFourSphere.Yamabe.Fredholm.ColumnStabilization
 
-namespace OAI
+/-!
+# Gauge: Orientation Cover
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -33,10 +37,12 @@ variable {G X Y : Type*}
     {T : Type*} {l : Filter T} {Ps : T → OperatorPair G X Y}
     {os : ∀ i, (Ps i).Orientation} {o : P.Orientation}
 
-theorem PairOrientationLimit.isFredholm_operator (ho : PairOrientationLimit l Ps os P o) : P.IsFredholm :=
+theorem PairOrientationLimit.isFredholm_operator (ho : PairOrientationLimit l Ps os P o)
+  : P.IsFredholm :=
     ho.admissible
 
-theorem PairOrientationLimit.eventually_isFredholm (ho : PairOrientationLimit l Ps os P o) : ∀ᶠ i in l,
+theorem PairOrientationLimit.eventually_isFredholm (ho : PairOrientationLimit l Ps os P o)
+  : ∀ᶠ i in l,
     (Ps i).IsFredholm :=
   ho.eventually_admissible
 
@@ -59,12 +65,14 @@ variable [CompleteSpace G] [CompleteSpace X] [CompleteSpace Y]
 
 theorem PairOrientationLimit.main (ho : PairOrientationLimit l Ps os P o) :
     DeterminantLimit l (fun i => (Ps i).gaugeFixed) os P.gaugeFixed o :=
-  ⟨ho.isFredholm_operator.gaugeFixed_fredholm, ho.eventually_isFredholm.mono fun _ h => h.gaugeFixed_fredholm,
+  ⟨ho.isFredholm_operator.gaugeFixed_fredholm, ho.eventually_isFredholm.mono fun _ h =>
+    h.gaugeFixed_fredholm,
     ho.isFredholm_operator.continuousAt_gaugeFixed.tendsto.comp ho.tends, ho.agrees⟩
 
 theorem pairOrientationLimit_iff (hp : Tendsto Ps l (𝓝 P)) (hg : P.IsFredholm)
     (he : ∀ᶠ i in l, (Ps i).IsFredholm) :
-    PairOrientationLimit l Ps os P o ↔ DeterminantLimit l (fun i => (Ps i).gaugeFixed) os P.gaugeFixed o :=
+    PairOrientationLimit l Ps os P o ↔ DeterminantLimit l (fun i =>
+      (Ps i).gaugeFixed) os P.gaugeFixed o :=
   ⟨PairOrientationLimit.main, fun h => ⟨hg, he, hp, h.agrees⟩⟩
 
 /-! ### The orientation covering of the good locus -/
@@ -75,7 +83,8 @@ theorem OperatorPair.coherent : (orientationBundle (G := G) (X := X) (Y := Y)).C
   local_trans := by
     intro P hp
     change P.IsFredholm at hp
-    filter_upwards [hp.continuousAt_gaugeFixed.tendsto.eventually (doriCoherent.local_trans hp.gaugeFixed_fredholm)]
+    filter_upwards [hp.continuousAt_gaugeFixed.tendsto.eventually (doriCoherent.local_trans
+      hp.gaugeFixed_fredholm)]
       with Q h hq
     change Q.IsFredholm at hq
     filter_upwards [hq.continuousAt_gaugeFixed.tendsto.eventually (h hq.gaugeFixed_fredholm)]
@@ -119,7 +128,8 @@ theorem IsFredholm.viaRow_eq (hp : P.IsFredholm) (hB : P.Admissible B) (hC : P.A
     (o : P.Orientation) :
     DetOrientation.segmentTransport _ _ (P.viaRow B o) = P.viaRow C o :=
   doriCoherent.segmentTransport_triangle (P.augment P.gaugeFixing) (P.augment B) (P.augment C)
-    (fun t u => by rw [mix_augment, mix_augment]; exact hp.augmentation_fredholm (hp.fix.mix (hB.mix hC t) u)) o
+    (fun t u => by rw [mix_augment, mix_augment]; exact hp.augmentation_fredholm (hp.fix.mix
+      (hB.mix hC t) u)) o
 
 end OperatorPair
 
@@ -153,7 +163,8 @@ theorem pairOrientationLimit_via_symm (hp : Tendsto Ps l (𝓝 P)) (hg : P.IsFre
     (hB : P.Admissible B) (hBs : ∀ᶠ i in l, (Ps i).Admissible (Bs i))
     {us : ∀ i, DetOrientation ((Ps i).augment (Bs i))} {u : DetOrientation (P.augment B)}
     (hu : DeterminantLimit l (fun i => (Ps i).augment (Bs i)) us (P.augment B) u) :
-    PairOrientationLimit l Ps (fun i => ((Ps i).viaRow (Bs i)).symm (us i)) P ((P.viaRow B).symm u) := by
+    PairOrientationLimit l Ps (fun i => ((Ps i).viaRow (Bs i)).symm (us i)) P ((P.viaRow B).symm
+      u) := by
   rw [pairOrientationLimit_iff_determinantLimit_via hp hg he hb hB hBs]
   simpa only [SignEquiv.apply_symm_apply]
 
@@ -163,7 +174,8 @@ theorem OperatorPair.IsFredholm.viaRow_cont [TopologicalSpace T] (hp : P.IsFredh
   fun t => (pairOrientationLimit_const hp (𝓝 t) o).via (hb.tendsto t) (hBs t) (.of_forall hBs)
 
 theorem PairOrientationLimit.via_lift (ho : PairOrientationLimit l Ps os P o) (hp : P.Free) :
-    DeterminantLimit l (fun i => (Ps i).augment (Ps i).leftInverse) (fun i => (Ps i).viaRow (Ps i).leftInverse (os i))
+    DeterminantLimit l (fun i => (Ps i).augment (Ps i).leftInverse) (fun i =>
+      (Ps i).viaRow (Ps i).leftInverse (os i))
       (P.augment P.leftInverse) (P.viaRow P.leftInverse o) :=
   ho.via (hp.continuousAt_lift.tendsto.comp ho.tends) hp.lift.adm
     ((ho.tends.eventually (OperatorPair.lift_spec ⟨_, hp.lift⟩).1).mono fun _ h => h.adm)
@@ -188,7 +200,8 @@ theorem Free.viaRow_left (hp : P.Free) (hB : P.IsLeftInverse B) (hC : P.IsLeftIn
       continuous_const.add ((continuous_const.sub cv).const_clm_comp P.L)
     have q t := hp.isQuasi_shear hB (hv t)
     intro t
-    exact DeterminantLimit.map (doriCoherent.const (hp.fredholm.augmentation_fredholm hB.adm) _ (P.viaRow B o))
+    exact DeterminantLimit.map (doriCoherent.const (hp.fredholm.augmentation_fredholm hB.adm) _
+      (P.viaRow B o))
       (ha t).tends (cs.tendsto t) tendsto_const_nhds (q t) (.of_forall q)
   have vz : V 0 = B := mixI_zero ..
   have vo : V 1 = C := mixI_one ..
@@ -199,7 +212,8 @@ theorem Free.crossSign_eq (hp : P.Free) (hi : P.index = 0) (hs : Surjective P.D)
     (hB : P.IsLeftInverse B) (o : P.Orientation) :
     P.crossSign o = P.viaRow B o /ₛ DetOrientation.plus _ := by
   rw [crossSign_apply,
-    ← (DetOrientation.map (P.augment P.leftInverse) (P.augment B) (P.shear P.leftInverse B) Id).sdiv_apply,
+    ← (DetOrientation.map (P.augment P.leftInverse) (P.augment B) (P.shear P.leftInverse B)
+      Id).sdiv_apply,
     hp.viaRow_left hp.lift hB, DetOrientation.map_plus (hp.bijective_augment hp.lift hi hs)]
 
 end OperatorPair
@@ -218,4 +232,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

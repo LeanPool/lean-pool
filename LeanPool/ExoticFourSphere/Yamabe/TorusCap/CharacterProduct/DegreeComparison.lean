@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.CharacterProduct.Admissi
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.EulerDegreeComparison
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Divisor.ProductDegree
 
-namespace OAI
-
 /-!
 # Degree comparison for character products
 
@@ -18,6 +16,8 @@ The two key calculations for the wall law are middle (divisor)
 and endpoint (Euler). We formulate a diagram of line rows
 and assemble the result.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -27,7 +27,6 @@ open Yamabe.Degree Yamabe.Gauge Yamabe.Manifolds
 open Set Filter Topology
 open scoped ContDiff
 
-set_option autoImplicit false
 
 variable {G H X Y : Type}
   [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
@@ -84,7 +83,8 @@ theorem middle (z v w : Line a)
     (hp : ∀ x, F.equation x = 0 →
       0 ≤ (κ * z.r x * v.r x * w.r x).re → x ∈ F.constraintSet) :
     (F.line z).ContainsZeros ∧ (F.line v).ContainsZeros ∧
-    Divisor.DegreeTriangle (F.line z).absoluteDegree? (F.line v).absoluteDegree? (F.line w).absoluteDegree? := by
+    Divisor.DegreeTriangle (F.line z).absoluteDegree? (F.line v).absoluteDegree? (F.line
+      w).absoluteDegree? := by
   refine ⟨F.line_test z fun x h hz => hp x h (by simp [hz]),
     F.line_test v fun x h hv => hp x h (by simp [hv]), ?_⟩
   let m := v.times w
@@ -157,7 +157,8 @@ theorem end_sync (hz : EulerConditions inc z)
     (hd : Descends inc d)
     (hp : ∀ x, F.equation x = 0 → band d x = 0 → x ∈ F.constraintSet) :
     ((F.up hz).close d z).ContainsZeros ∧ ((F.up hz).close d v).ContainsZeros ∧
-    SameVanishingAndFiniteness ((F.up hz).close d z).absoluteDegree? ((F.up hz).close d v).absoluteDegree? := by
+    SameVanishingAndFiniteness ((F.up hz).close d z).absoluteDegree? ((F.up hz).close d
+      v).absoluteDegree? := by
   have test (w : Line (a.pull inc)) : ((F.up hz).close d w).ContainsZeros :=
     (F.up hz).close_test _ _ fun x hf hd' _ => hp x hf hd'
   refine ⟨test z, test v, ?_⟩
@@ -231,7 +232,8 @@ def problem (k : Fin (n+1)) := (F.up h.initial_eulerConditions).close (d k) z
 
 def D (k : Fin (n+1)) := (h.problem k).absoluteDegree?
 
-def B (j : Fin n) := ((F.up h.initial_eulerConditions).close (d j.castSucc) (d j.succ j)).absoluteDegree?
+def B (j : Fin n) := ((F.up h.initial_eulerConditions).close (d j.castSucc) (d j.succ
+  j)).absoluteDegree?
 
 theorem left_edge (k : Fin (n+1)) (i : Fin n) (hi : i.val + 1 = k.val)
     (ht : ((F.up h.initial_eulerConditions).close (d k) (d i.castSucc i)).ContainsZeros) :
@@ -296,4 +298,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

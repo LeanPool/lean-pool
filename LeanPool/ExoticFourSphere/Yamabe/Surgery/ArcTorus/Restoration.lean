@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ArcTorus.RestorationBand
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockGeometry.Compatibility
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.ArcTorus.UniformRestoration
 
-namespace OAI
+/-!
+# Arc Torus: Restoration
+-/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Surgery.ArcTorus
 open Filter
@@ -23,4 +27,4 @@ public theorem exists_restored :
 
 end Yamabe.Surgery.ArcTorus
 
-end OAI
+end ExoticFourSphere

@@ -8,13 +8,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.SignIsomorphism
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.PathLifting
 public import Mathlib.Analysis.Convex.Segment
 
-namespace OAI
-
 /-!
 # Transport between fibers of a sign local system
 
 Totalized; has the expected properties for continuous paths in the good locus.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -27,10 +27,12 @@ open unitInterval
 def segmentAt {B : Type*} [AddCommGroup B] [Module ℝ B] (x y : B) (t : I) :=
   (1 - (t : ℝ)) • x + (t : ℝ) • y
 
-@[simp] theorem mixI_zero {B : Type*} [AddCommGroup B] [Module ℝ B] (x y : B) : segmentAt x y 0 = x := by
+@[simp] theorem mixI_zero {B : Type*} [AddCommGroup B] [Module ℝ B] (x y : B) : segmentAt x y 0
+  = x := by
   simp [segmentAt]
 
-@[simp] theorem mixI_one {B : Type*} [AddCommGroup B] [Module ℝ B] (x y : B) : segmentAt x y 1 = y := by
+@[simp] theorem mixI_one {B : Type*} [AddCommGroup B] [Module ℝ B] (x y : B) : segmentAt x y 1
+  = y := by
   simp [segmentAt]
 
 namespace SignBundle
@@ -75,4 +77,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,11 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Chambers.Basic
 
-namespace OAI
-
 /-!
 # The labels required for the two cap tests
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -32,6 +32,7 @@ def inactive₂ : Set TorusAngles :=
   {t | t ∈ grid ∧ (∃ i : Fin 3, t i.castSucc ≠ 1/4) ∧
     ∀ w : Weight, ∃ n : ℤ, 2 * w.eval t = n + (1/2 : ℝ)}
 
+/-- Labels defined by `insert active₂ inactive₂`. -/
 def labels₂ : Set TorusAngles := insert active₂ inactive₂
 
 /-- 24 conjugacy representatives of axial labels in the final filling. -/
@@ -45,4 +46,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

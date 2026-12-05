@@ -7,15 +7,14 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.WhitneyDisk.RightEndpoint
 
-namespace OAI
+/-! Extension across the bigon. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Extension across the bigon. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles.WhitneyDisk
 
@@ -44,21 +43,26 @@ lemma agrees_on_disk [Nonempty M]
     rintro x ⟨u, y, ⟨n, w⟩, rfl⟩
     have f : y ∈ attachingCircle := attachingCircle_iff.mpr ⟨antisymm (mem_closedUnitDisk_iff.mp n)
           ((scaledDiskChart_truncatedBigon h.radius_pos).mp u).1, w⟩
-    refine mem_of_superset ((inverseGerms_scaledDiskChart h.radius_pos y).localDiffeoAt.image_mem_nhds (inter_mem (c.compactOpenNhds f)
+    refine mem_of_superset ((inverseGerms_scaledDiskChart h.radius_pos
+      y).localDiffeoAt.image_mem_nhds (inter_mem (c.compactOpenNhds f)
       <| ((inverseGerms_scaledDiskChart h.radius_pos y).smoothAt.continuousAt.eventually <|
-          (isOpen_modelExterior h.openDomain).eventually_mem (h.collar_subset_modelExterior (h.mapsTo_collar f))))) ?_
+          (isOpen_modelExterior h.openDomain).eventually_mem (h.collar_subset_modelExterior
+            (h.mapsTo_collar f))))) ?_
 
     rintro _ ⟨z, ⟨u, t⟩, rfl⟩
     show e.symm (d (inverseDiskChart r _)) = _
     change d z = q (J i (scaledDiskChart r z)) at u
-    rw [inverseDiskChart_scaledDiskChart h.radius_pos, u,←l, e.left_inv (a.symm ▸ h.mapsTo_commonExterior i t)]
-  obtain ⟨H, L, R⟩ := glue_germs (isCompact_truncatedBigon r) ((isCompact_zeroSlice isCompact_closedUnitDisk).image_of_continuousOn
+    rw [inverseDiskChart_scaledDiskChart h.radius_pos, u,←l, e.left_inv (a.symm ▸
+      h.mapsTo_commonExterior i t)]
+  obtain ⟨H, L, R⟩ := glue_germs (isCompact_truncatedBigon r) ((isCompact_zeroSlice
+    isCompact_closedUnitDisk).image_of_continuousOn
       (diffeoOn_scaledDiskChart h.radius_pos _).cont) (fun _ s => (j _ s).symm)
   refine ⟨_, L, fun z m =>?_⟩
   have u : d (z, 0) ∈ exteriorImage A B q := by
     rcases eq_or_lt_of_le (mem_closedUnitDisk_iff.mp m) with t | t
     · have w : (z, 0) ∈ attachingCircle := attachingCircle_iff.mpr ⟨t, rfl⟩
-      rw [c.eqOn_attachingCircle w]; exact h.mapsTo_exteriorImage i (h.collar_subset_modelExterior (h.mapsTo_collar w))
+      rw [c.eqOn_attachingCircle w]; exact h.mapsTo_exteriorImage i
+        (h.collar_subset_modelExterior (h.mapsTo_collar w))
     exact v (mem_ball_zero_iff.mpr t)
   have n := h.radius_pos
   have r' : H=ᶠ[𝓝 (scaledDiskChart r (z,0))] g:=
@@ -102,18 +106,22 @@ lemma extend_sheetNeighborhood (b : TowerDiskFilling) : ∃ H :
    obtain ⟨d, y,-⟩ := w i z (ball_subset_closedBall b)
    refine ⟨d,?_⟩
    filter_upwards[d.cont.eventually (h.sheets.isOpen_commonExterior.eventually_mem y),
-       continuousAt_fst.eventually (isOpen_openBigon.eventually_mem <| scaledDiskChart_fst_mem (r := r) (z, 0))]
+       continuousAt_fst.eventually (isOpen_openBigon.eventually_mem <| scaledDiskChart_fst_mem
+         (r := r) (z, 0))]
       with x u t
-   exact ⟨iff_of_false u.1 (openBigon_avoids_sheets t).1, iff_of_false u.2 (openBigon_avoids_sheets t).2,
+   exact ⟨iff_of_false u.1 (openBigon_avoids_sheets t).1, iff_of_false u.2
+     (openBigon_avoids_sheets t).2,
       fun c => u.1 (h.sheets.subset c)⟩
- have k (i j : N) {x} (t : x ∈ truncatedBigon r) {z} (v : z ∈ ball 0 1) : H i x ≠ H j (scaledDiskChart r (z, 0)) := by
+ have k (i j : N) {x} (t : x ∈ truncatedBigon r) {z} (v : z ∈ ball 0 1)
+   : H i x ≠ H j (scaledDiskChart r (z, 0)) := by
     rw[M i t]
     obtain ⟨e, l⟩ := (w j z (ball_subset_closedBall v)).2
     intro r'
     exact ((a j).2 v).2 <| mem_iUnion.mpr ⟨i, x, (h.mem_collar_iff i t).mpr (r'.symm ▸ e),
         (congr_arg q r').trans l⟩
 
- have unique (i j : N) {x y} (s : x ∈ inFirstPlane closedBigon) (t : y ∈ inFirstPlane closedBigon) (e : H i x = H j y) :
+ have unique (i j : N) {x y} (s : x ∈ inFirstPlane closedBigon) (t
+   : y ∈ inFirstPlane closedBigon) (e : H i x = H j y) :
       i = j ∧ x = y := by
     rcases mem_collar_or_inner_disk h.radius_pos s with l|⟨v, v1, rfl⟩ <;>
       rcases mem_collar_or_inner_disk h.radius_pos t with g|⟨z, b, rfl⟩
@@ -151,4 +159,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

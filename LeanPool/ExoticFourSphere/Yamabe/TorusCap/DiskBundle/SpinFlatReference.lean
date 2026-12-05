@@ -16,11 +16,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Curvature
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Model
 
-namespace OAI
-
 /-! Flat reference configuration and its symmetry. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -41,7 +39,8 @@ private theorem referenceConfiguration_pull (t : TorusAngles) :
   rfl
 
 private theorem smoothConnectionWithin_circleAngleConnection (t : TorusAngles) (x : UnitAddCircle) :
-    (1 : Bundle UnitAddCircle AdjointGaugeGroup).SmoothConnectionWithin ⊤ (circleAngleConnection t) Set.univ x := by
+    (1 : Bundle UnitAddCircle AdjointGaugeGroup).SmoothConnectionWithin ⊤ (circleAngleConnection
+      t) Set.univ x := by
   rw [Bundle.smoothConnectionWithin_one_iff, tangentBundle_circle]
   change SmoothWithin ⊤ (circleAngleConnection t) Set.univ x
   unfold circleAngleConnection
@@ -65,18 +64,23 @@ theorem xSm_referenceConfiguration (t : TorusAngles) :
   rw [nadj, referenceConfiguration_pull]
   intro x
   have sa : Smooth ⊤ firstAngle := smooth_snd.fst
-  exact (smoothConnectionWithin_circleAngleConnection t (firstAngle x)).pullWithin (Set.mem_univ x) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ
+  exact (smoothConnectionWithin_circleAngleConnection t (firstAngle x)).pullWithin (Set.mem_univ
+    x) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ
     sa.smoothWithin (Set.mapsTo_univ ..) Bundle.regularWithin_one
 
 theorem curvature_referenceConfiguration (t : TorusAngles) :
-    (1 : Bundle DiskBundle SpinGaugeGroup).adjointGaugeBundle.curvature (referenceConfiguration t).A = 0 := by
+    (1 : Bundle DiskBundle SpinGaugeGroup).adjointGaugeBundle.curvature (referenceConfiguration
+      t).A = 0 := by
   rw [nadj, referenceConfiguration_pull]
   funext x
   have sa : Smooth 2 firstAngle := smooth_snd.fst
-  have cw := (smoothConnectionWithin_circleAngleConnection t (firstAngle x)).of_le (show 1 ≤ (⊤ : ℕ∞) from le_top)
-  refine (Bundle.curvatureWithin_pullWithin (Set.mem_univ x) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ sa.smoothWithin
+  have cw := (smoothConnectionWithin_circleAngleConnection t (firstAngle x)).of_le (show 1 ≤ (⊤
+    : ℕ∞) from le_top)
+  refine (Bundle.curvatureWithin_pullWithin (Set.mem_univ x) uniqueDiffOnLeaves_univ
+    uniqueDiffOnLeaves_univ sa.smoothWithin
     (Set.mapsTo_univ ..) Bundle.regularWithin_one cw).trans ?_
-  rw [pullFormWithin, alt_circle ((1 : Bundle UnitAddCircle AdjointGaugeGroup).curvatureWithin (circleAngleConnection t) Set.univ (firstAngle x))]
+  rw [pullFormWithin, alt_circle ((1 : Bundle UnitAddCircle AdjointGaugeGroup).curvatureWithin
+    (circleAngleConnection t) Set.univ (firstAngle x))]
   rfl
 
 theorem sym_one (t : TorusAngles) : sym t 1 = 1 := by
@@ -97,7 +101,8 @@ theorem smoothOn_sym (t : TorusAngles) :
       {x | Commute (DiagonalTorus.gauge t.diag) x.1} := by
   let f (z : GaugeGroup × DiskBundle) := (z.1, firstAngle z.2)
   have mp : Smooth ⊤ f := smooth_fst.prodMk (smooth_a.comp smooth_snd)
-  have hm : Set.MapsTo f {x | Commute (DiagonalTorus.gauge t.diag) x.1} {x | Commute (DiagonalTorus.gauge t.diag) x.1} :=
+  have hm : Set.MapsTo f {x | Commute (DiagonalTorus.gauge t.diag) x.1} {x | Commute
+    (DiagonalTorus.gauge t.diag) x.1} :=
     fun _ h => h
   have so := (smoothOn_axialSymmetry t).comp mp.smoothOn hm
   exact SpinGaugeGroup.gauge.smooth.comp_smoothOn so
@@ -114,7 +119,8 @@ theorem act_sym_referenceConfiguration {t : TorusAngles} {k : GaugeGroup}
   funext x
   rw [Bundle.gauge, Bundle.one_gaugeWithin]
   refine ContinuousLinearMap.ext fun v => ?_
-  have du : Lie.logDerivativeWithin (g ∘ firstAngle)⁻¹ Set.univ x v = Lie.logDerivative g⁻¹ (firstAngle x) v.2.1 := by
+  have du : Lie.logDerivativeWithin (g ∘ firstAngle)⁻¹ Set.univ x v
+    = Lie.logDerivative g⁻¹ (firstAngle x) v.2.1 := by
     show Manifolds.diff ((fun y => (g y)⁻¹) ∘ firstAngle) x v = _
     rw [diff_comp sg.ginv.smoothAt sa.smoothAt, ContinuousLinearMap.comp_apply, diff_a]
     rfl
@@ -122,7 +128,8 @@ theorem act_sym_referenceConfiguration {t : TorusAngles} {k : GaugeGroup}
   change Lie.Ad GaugeGroup (g (firstAngle x)) ((referenceConfiguration t).A x v) +
       Lie.logDerivative (fun y => (axialSymmetry t k y)⁻¹) (firstAngle x) v.2.1 = _
   dsimp [g]
-  rw [leftD_axialSymmetry_inv hk, referenceConfiguration_A, referenceConnection_apply, neg_smul, smul_neg, map_neg]
+  rw [leftD_axialSymmetry_inv hk, referenceConfiguration_A, referenceConnection_apply, neg_smul,
+    smul_neg, map_neg]
   dsimp
   abel
 
@@ -130,4 +137,4 @@ end Yamabe.TorusCap.DiskBundle
 
 end
 end
-end OAI
+end ExoticFourSphere

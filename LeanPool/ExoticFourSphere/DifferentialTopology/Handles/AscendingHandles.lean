@@ -9,14 +9,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.LevelStretc
 
 /-! Handle presentation of a sublevel set in increasing order of the critical values. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -59,9 +58,11 @@ end
 variable [CompactSpace X] {g : euclidean 4 → X}
 
 lemma PuncturedSublevel.regular_lifted_levels (h : PuncturedSublevel f a b g) :
-  MorseData (quadraticLift f) ∧ RegularLevel (quadraticLift f) a ∧ RegularLevel (quadraticLift f) b :=
+  MorseData (quadraticLift f) ∧ RegularLevel (quadraticLift f) a ∧
+    RegularLevel (quadraticLift f) b :=
   ⟨⟨h.morsePresentation.quadraticLift, OpenSublevelChart.quadraticLift h.morsePresentation,
-    fun z => by rw [localDim_split, h.dimension _, localDim_eq_finrank, finrank_self]⟩, ⟨h.lowerRegular⟩, ⟨h.upperRegular⟩⟩
+    fun z => by rw [localDim_split, h.dimension _, localDim_eq_finrank, finrank_self]⟩,
+      ⟨h.lowerRegular⟩, ⟨h.upperRegular⟩⟩
 
 omit [CompactSpace X] in
 lemma PuncturedSublevel.levels_nonempty (h : PuncturedSublevel f a b g) :
@@ -88,4 +89,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

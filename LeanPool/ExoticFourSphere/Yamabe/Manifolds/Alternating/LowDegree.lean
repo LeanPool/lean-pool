@@ -7,11 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.ScalarWedge
 
-namespace OAI
-
 /-!
 # Small-degree evaluations
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -93,7 +93,8 @@ lemma wedge_three_one (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U 3) (b
       B (a ![v 0, v 2, v 3]) (to1 b (v 1)) -
       B (a ![v 1, v 2, v 3]) (to1 b (v 0)) := by
   rw [wedge_comm, castDegree_rfl, ContinuousAlternatingMap.smul_apply, wedge_one_three]
-  simp only [Nat.mul_one, (by norm_num : (-1:ℝ)^3 = -1), neg_one_smul, ContinuousLinearMap.flip_apply]
+  simp only [Nat.mul_one, (by norm_num : (-1:ℝ)^3 = -1), neg_one_smul,
+    ContinuousLinearMap.flip_apply]
   abel
 
 lemma wedge_two_two (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U 2) (b : Alternating E V 2)
@@ -161,4 +162,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

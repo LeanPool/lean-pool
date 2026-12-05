@@ -11,15 +11,14 @@ import LeanPool.ExoticFourSphere.Yamabe.Gauge.SmoothGauges
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.DualityActionLaws
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 
-namespace OAI
+/-! ## The involution on matter -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Continuation.PerturbedEquations.CircleFixed
 
 open Yamabe Manifolds Gauge Sobolev Monopole
 open scoped Yamabe.NormedInstances
-
-
-/-! ## The involution on matter -/
 
 private theorem sign_inv (v : Spinor) :
     Spinor.tri (Spinor.tri v - Spinor.charged v) -
@@ -69,8 +68,10 @@ variable [CompactSpace X] (B : Bundle X SpinGaugeGroup) [Fact (B.Regular ⊤)]
     (m : ℕ) [HighOrder m]
 include E
 
-omit E [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [DimensionLEFour E]
-    [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤]
+omit E [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [DimensionLEFour E]
+    [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X]
+      [RegularModel X ⊤]
     [CompactSpace X] [Fact (B.Regular ⊤)] in
 public theorem outSign_smooth : (B.equationTarget.hom B.equationTarget).SmoothSection ⊤
     (fun _ => outSign) := by
@@ -84,12 +85,15 @@ public theorem outSign_smooth : (B.equationTarget.hom B.equationTarget).SmoothSe
 
 /-! ## Circle of constant gauges -/
 
-omit E [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [DimensionLEFour E]
-    [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤]
+omit E [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [DimensionLEFour E]
+    [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X]
+      [RegularModel X ⊤]
     [CompactSpace X] [Fact (B.Regular ⊤)] in
 private theorem fam :
     (B.pull Prod.snd).SmoothBundleMap (B.pull Prod.snd) ⊤ (fun p : Circle × X => κ p.1) := by
-  apply (Bundle.smoothBundleMap_iff_of_commute _ (fun p g => SpinGaugeGroup.commute_circle g p.1)).mpr
+  apply (Bundle.smoothBundleMap_iff_of_commute _ (fun p g => SpinGaugeGroup.commute_circle g
+    p.1)).mpr
   exact (κ).smooth.comp smooth_fst
 
 private theorem gaugeCircle_exists : ∃ c : Circle →G SobolevGaugeGroup B m, ∀ z x, c z x = κ z := by
@@ -209,4 +213,4 @@ public theorem eqSign_fixed_circle (v : Fixed (eqSign B m)) (z : Circle) :
 
 end Yamabe.Continuation.PerturbedEquations.CircleFixed
 
-end OAI
+end ExoticFourSphere

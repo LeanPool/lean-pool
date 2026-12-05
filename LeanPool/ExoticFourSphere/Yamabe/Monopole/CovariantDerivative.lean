@@ -13,9 +13,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinCorrectionDef
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.FrameCovariance
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 
-namespace OAI
+/-!
+# Monopole: Covariant Derivative
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 public section
 namespace Yamabe.Monopole.Defect
@@ -58,4 +61,4 @@ theorem nabla_frame
 end Yamabe.Monopole.Defect
 
 end
-end OAI
+end ExoticFourSphere

@@ -10,9 +10,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Localization.CylinderTraceTest
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.ConfigurationAction
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.SpinCollar
 
-namespace OAI
+/-!
+# Localization: Cap Regularity
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 @[expose] public section
 noncomputable section
@@ -30,7 +33,8 @@ structure NearCap (p : Slope) (φ : TorusAngles) (ε : ℝ) (u v : TangentialTra
   capTrace : dist v (referenceTrace φ) < ε
   cap : ∃ g : SobolevGaugeGroup (1 : Bundle DiskBundle SpinGaugeGroup) (gaugeOrder + 2),
     (∀ z, g ((DiskBundle.tube p).centralSlice z) = 1) ∧
-      dist ((configurationAction (1 : Bundle DiskBundle SpinGaugeGroup) (gaugeOrder + 1)).act g y) (Cigar.capField φ) < ε
+      dist ((configurationAction (1 : Bundle DiskBundle SpinGaugeGroup) (gaugeOrder
+        + 1)).act g y) (Cigar.capField φ) < ε
 
 end Yamabe.Localization.Seam
 
@@ -38,4 +42,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

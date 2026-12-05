@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Chambers.Wall
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Chambers.Labels
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Chambers.Chamber
 
-namespace OAI
-
 /-!
 # Certified arithmetic transport
 
@@ -26,6 +24,8 @@ earlier entries. This suffices for the degree-three goal labels.
 Everything is checked in units 1/24 turn. We specify each chamber
 by a single explicit interior sample (specifying also its floors).
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap.Chambers.Certificate
 open Yamabe.Monopole
@@ -94,7 +94,7 @@ def Crossing.axial (c : Crossing) : Bool :=
       ((if c.z.coord c.axis.castSucc == 0 then (1 : ℤ) else -1) *
         ((c.n : ℤ) - 1 - 2 * i.val)))
 
-def Crossing.constant (c : Crossing) : Bool :=
+def Crossing.constValue (c : Crossing) : Bool :=
   allFin (fun k => k == c.axis.castSucc ||
     allFin (fun i => allFin fun j => (c.weight i).coeff k == (c.weight j).coeff k))
 
@@ -114,12 +114,12 @@ def Crossing.resonant (c : Crossing) : Bool :=
   allWeights (fun w => (c.z.numerator w % 24 == 0) ==
     anyFin (fun i => sameWeight w (c.weight i) || sameWeight w (c.weight i).flip))
 
-def Crossing.plus (c : Crossing) (k : Fin (c.n+1)) (x : Sample) : Bool :=
+def Crossing.plus (c : Crossing) (k : Fin (c.n + 1)) (x : Sample) : Bool :=
   allWeights (fun w => (c.z.numerator w == 24 * x.floors w) ==
     anyFin (fun i => sameWeight w (if i.val < k.val then c.weight i else (c.weight i).flip)))
 
-def Crossing.check (c : Crossing) (x : Fin (c.n+1) → Sample) : Bool :=
-  c.z.onGrid && (c.n == 2 || c.n == 3) && c.axial && c.constant && c.moving &&
+def Crossing.check (c : Crossing) (x : Fin (c.n + 1) → Sample) : Bool :=
+  c.z.onGrid && (c.n == 2 || c.n == 3) && c.axial && c.constValue && c.moving &&
   c.roots && c.resonant && allFin (fun k => (x k).incident c.z && c.plus k (x k))
 
 /-! ## WallTable -/
@@ -448,7 +448,7 @@ theorem resonant_true (h : c.resonant = true) (w : Weight) :
   simpa only [beq_iff_eq, anyFin_true, Bool.or_eq_true, sameWeight_true]
     using Bool.eq_iff_iff.mp (beq_iff_eq.mp (h w))
 
-theorem plus_true (k : Fin (c.n+1)) (x : Sample) (hx : x.inside = true)
+theorem plus_true (k : Fin (c.n + 1)) (x : Sample) (hx : x.inside = true)
     (h : c.plus k x = true) (w : Weight) :
     w ∈ (x.chamber hx).plus c.z.turns ↔
       ∃ i, w = if i.val < k.val then c.weight i else (c.weight i).flip := by
@@ -462,7 +462,7 @@ theorem wallLaw (d : Chamber → Option ℕ)
     (wall : ∀ w : Wall, WallLaw (fun k => d (w.sector k)))
     (x : Fin (c.n+1) → Sample) (hx : ∀ k, (x k).inside = true) (h : c.check x = true) :
     WallLaw (fun k => d ((x k).chamber (hx k))) := by
-  simp only [check, axial, constant, moving, Bool.and_eq_true, Bool.or_eq_true,
+  simp only [check, axial, constValue, moving, Bool.and_eq_true, Bool.or_eq_true,
     allFin_true, anyFin_true, beq_iff_eq, bne_iff_ne] at h
   rcases h with ⟨⟨⟨⟨⟨⟨⟨hz, hn⟩, ha⟩, hc⟩, hm⟩, hr⟩, hw⟩, hs⟩
   let w : Wall := {
@@ -475,7 +475,7 @@ theorem wallLaw (d : Chamber → Option ℕ)
     axial i := by
       rw [Sample.upper_turns]
       simpa only [beq_iff_eq] using ha i
-    constant k hk := (hc k).resolve_left hk
+    constValue k hk := (hc k).resolve_left hk
     moving := hm
     roots := c.roots_true hr
     resonant := c.resonant_true hw
@@ -491,8 +491,8 @@ end Crossing
 
 def Vanishes (v : Option ℕ) : Prop := v ≠ none → v = some 0
 
-theorem propagate {n} {v : Fin (n+1) → Option ℕ} (hw : WallLaw v)
-    (i : Fin (n+1)) (h : ∀ j, j ≠ i → Vanishes (v j)) : Vanishes (v i) := by
+theorem propagate {n} {v : Fin (n + 1) → Option ℕ} (hw : WallLaw v)
+    (i : Fin (n + 1)) (h : ∀ j, j ≠ i → Vanishes (v j)) : Vanishes (v i) := by
   intro hi
   exact hw.2 i (fun j hj => h j hj (mt (hw.1 j i) hi)) hi
 
@@ -585,9 +585,9 @@ public theorem active_transfer :
 end
 end Yamabe.TorusCap.Chambers.Certificate
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Arithmetic transport
@@ -612,4 +612,4 @@ public theorem active_transfer :
 
 end Yamabe.TorusCap.Chambers
 
-end OAI
+end ExoticFourSphere

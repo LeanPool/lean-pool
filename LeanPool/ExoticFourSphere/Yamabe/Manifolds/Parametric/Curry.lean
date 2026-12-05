@@ -11,8 +11,6 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothCurrying
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-namespace OAI
-
 /-!
 # Currying a compact parameter of a Parametric family
 
@@ -24,6 +22,8 @@ The finite dimension assumption for uncurrying comes from differentiating
 in operator norm: continuity of the evaluation on `C(K,F)` would only give
 strong operator continuity.
 -/
+
+namespace ExoticFourSphere
 
 open Set Filter
 open scoped Topology
@@ -68,7 +68,8 @@ private theorem continuous_in_parameter
 
 private theorem continuousAt_curried (h : ∀ k, Parametric n (reorderedParameters f) (p, k) x) :
     ContinuousAt (fun y : P × E => toContinuousMap (f y.1 y.2)) (p, x) := by
-  refine tendsto_toContinuousMap ((eventually_parametric h).mono fun _ hy => continuous_in_parameter hy) (continuous_in_parameter h) (fun k => ?_)
+  refine tendsto_toContinuousMap ((eventually_parametric h).mono fun _ hy =>
+    continuous_in_parameter hy) (continuous_in_parameter h) (fun k => ?_)
   rw [← nhds_prod_eq]
   exact (h k).continuousAt.comp (x := ((p,x),k)) (f := fun z : (P×E)×K => ((z.1.1, z.2), z.1.2))
     ((continuousAt_fst.fst.prodMk continuousAt_snd).prodMk continuousAt_fst.snd)
@@ -82,7 +83,8 @@ private theorem parametric_spatialDerivative
     Parametric n (reorderedParameters (spatialDerivative f)) (p, k) x := (h k).fderiv le_rfl
 
 private theorem hasFDerivAt_curried (h : ∀ k, Parametric (n + 1) (reorderedParameters f) (p, k) x) :
-    HasFDerivAt (fun y => toContinuousMap (f p y)) (curryOperator (toContinuousMap (spatialDerivative f p x))) x := by
+    HasFDerivAt (fun y => toContinuousMap (f p y)) (curryOperator (toContinuousMap
+      (spatialDerivative f p x))) x := by
   obtain ⟨r, hr, hr'⟩ := Metric.eventually_nhds_iff.mp <|
     (tendsto_const_nhds.prodMk_nhds tendsto_id).eventually (eventually_parametric h)
   dsimp at hr'
@@ -92,7 +94,8 @@ private theorem hasFDerivAt_curried (h : ∀ k, Parametric (n + 1) (reorderedPar
   · intro k y hy
     rw [toContinuousMap_eval (continuous_in_parameter (parametric_spatialDerivative (hr' hy)))]
     exact (((hr' hy k).contDiffAt.differentiableAt (by simp)).hasFDerivAt.hasFDerivWithinAt).congr
-      (fun _ hz => toContinuousMap_eval (continuous_in_parameter (hr' hz)) _) (toContinuousMap_eval (continuous_in_parameter (hr' hy)) _)
+      (fun _ hz => toContinuousMap_eval (continuous_in_parameter (hr' hz)) _)
+        (toContinuousMap_eval (continuous_in_parameter (hr' hy)) _)
   · exact ((continuousAt_curried (parametric_spatialDerivative h)).comp (f := fun y => (p, y))
       (continuousAt_const.prodMk continuousAt_id)).continuousWithinAt
 
@@ -105,7 +108,8 @@ private theorem curry_succ (h : ∀ k, Parametric (n + 1) (reorderedParameters f
     Parametric (n + 1) (fun q y => toContinuousMap (f q y)) p x := by
   have hh := (hd.post (ContinuousLinearMap.contDiff (𝕜 := ℝ) (E := C(K,E →L[ℝ] F))
     (F := E →L[ℝ] C(K,F)) curryOperator))
-  exact hh.of_succ ((eventually_parametric h).mono fun _ hy => ⟨hasFDerivAt_curried hy, continuousAt_curried hy⟩)
+  exact hh.of_succ ((eventually_parametric h).mono fun _ hy => ⟨hasFDerivAt_curried hy,
+    continuousAt_curried hy⟩)
 
 private theorem curry_aux {G : Type (max u v)} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {f : P → E → K → G} {m : ℕ} (h : ∀ k, Parametric m (reorderedParameters f) (p, k) x) :
@@ -132,7 +136,7 @@ theorem Parametric.curry_toContinuousMap
     rw [Nat.cast_succ] at h' ⊢
     exact curry_succ h' (curry_aux (parametric_spatialDerivative h'))
 
-theorem Parametric.curry_C {f : P → E → C(K,F)}
+theorem Parametric.curry_C {f : P → E → C(K, F)}
     (h : ∀ k, Parametric n (fun z : P × K => fun y => f z.1 y z.2) (p, k) x) :
     Parametric n f p x := by
   simpa only [toContinuousMap_coe] using Parametric.curry_toContinuousMap (f := fun q y => f q y) h
@@ -153,7 +157,7 @@ theorem continuousAt_cmm_of_apply {m : ℕ} {A : P → E [×m]→L[ℝ] F}
     refine continuousAt_clm_apply.mpr fun x => ih fun v => ?_
     exact h (Fin.cons x v)
 
-theorem Parametric.eval_C {f : P → E → C(K,F)} (hf : Parametric n f p x)
+theorem Parametric.eval_C {f : P → E → C(K, F)} (hf : Parametric n f p x)
     {k : P → K} (hk : ∀ᶠ q in 𝓝 p, ContinuousAt k q) :
     Parametric n (fun q y => f q y (k q)) p x := by
   let L q := ContinuousMap.evalCLM (M := F) ℝ (k q)
@@ -171,7 +175,7 @@ theorem Parametric.eval_C {f : P → E → C(K,F)} (hf : Parametric n f p x)
     rw [(L z.1).iteratedFDeriv_comp_left hz.contDiffAt (by exact_mod_cast hm)]
     rfl
 
-theorem Parametric.uncurry_C {f : P → E → C(K,F)} (hf : Parametric n f p x) (k : K) :
+theorem Parametric.uncurry_C {f : P → E → C(K, F)} (hf : Parametric n f p x) (k : K) :
     Parametric n (fun z : P × K => fun y => f z.1 y z.2) (p, k) x :=
   (hf.reparam (q := (p, k)) (φ := Prod.fst) (Eventually.of_forall fun _ => continuousAt_fst))
     |>.eval_C (k := Prod.snd) (Eventually.of_forall fun _ => continuousAt_snd)
@@ -180,4 +184,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

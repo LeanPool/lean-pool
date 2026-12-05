@@ -18,11 +18,10 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.SmoothFamilies
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.CalibrationExistence
 
-namespace OAI
-
 /-! Construction of smooth systems. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 noncomputable section
 open Set Filter Topology
 
@@ -61,7 +60,8 @@ private theorem blendNA (hm : SmoothAt ⊤ m z) (hz : ¬ U → m =ᶠ[𝓝 z] 0)
   · exact Bundle.SmoothFiberMapWithin.smul_left hf (smoothAt_const.sub hm)
   by_cases hu : U
   · exact Bundle.SmoothFiberMapWithin.smul_left (hg hu) hm
-  refine Bundle.SmoothFiberMapWithin.congr_of_eventuallyEq_insert Bundle.smoothFiberMapWithin_zero ?_
+  refine Bundle.SmoothFiberMapWithin.congr_of_eventuallyEq_insert
+    Bundle.smoothFiberMapWithin_zero ?_
   rw [insert_eq_of_mem (mem_univ _), nhdsWithin_univ]
   filter_upwards [hz hu] with y (hy : m y = 0)
   funext v
@@ -86,7 +86,8 @@ public theorem RegularFamily.evolve {c : S → HybridGeometry X} {θ : S → Sol
       with z (hy : (c z.1).σ z.2 < 0.2)
     exact equationCutoff_zero hy.le
   have hv (s : S) (x : X) (hx : 0 < (c s).σ x) :
-      TwistedAlmostKahler.FrameValidity o (fun y => (θ y).metric) (fun y => (c y).kahlerData) s x := by
+      TwistedAlmostKahler.FrameValidity o (fun y => (θ y).metric) (fun y =>
+        (c y).kahlerData) s x := by
     rw [funext hg]
     exact h.almostKahler hx
   have ori (s : S) (x : X) :
@@ -102,12 +103,14 @@ public theorem RegularFamily.evolve {c : S → HybridGeometry X} {θ : S → Sol
       (hv s x hpos).va_adjust (ori s x) (hp x) (hθ s x)
   · rintro ⟨s,x⟩ hx
     exact ((ord.prescription.eqv (s,x) hx).smul (1 - m (s,x))).add
-      ((TwistedAlmostKahler.geq_prescription Calibration.coefficients_good (t s) (weightFactor B) ((c s).kahlerData x) (θ s x)).smul (m (s,x)))
+      ((TwistedAlmostKahler.geq_prescription Calibration.coefficients_good (t s) (weightFactor
+        B) ((c s).kahlerData x) (θ s x)).smul (m (s,x)))
   · rintro ⟨s,x⟩ hx
     exact blendNA (hm (s,x)) (hz s x)
       (f := fun z => (Equation.ordinary P (θ z.1)).prescription z.2)
       (g := fun z =>
-        TwistedAlmostKahler.prescription Calibration.coefficients (t z.1) (weightFactor B) ((c z.1).kahlerData z.2) (θ z.1 z.2))
+        TwistedAlmostKahler.prescription Calibration.coefficients (t z.1) (weightFactor B) ((c
+          z.1).kahlerData z.2) (θ z.1 z.2))
       (ord.prescription.smooth (s,x) hx) fun hpos =>
       (hv s x hpos).na_prescription (ori s x) Calibration.coefficients_good (hp x) (hθ s x)
         (ht.comp_smoothAt smoothAt_fst) smoothAt_const
@@ -136,13 +139,12 @@ public theorem Regular.associatedEquation (h : b.Regular o)
 end Yamabe.Localization.HybridGeometry
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Construction of smooth systems. -/
 
-set_option autoImplicit false
 public section
 open Set Filter Topology
 
@@ -159,4 +161,4 @@ end Yamabe.Localization.HybridGeometry
 
 end
 
-end OAI
+end ExoticFourSphere

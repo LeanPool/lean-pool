@@ -8,9 +8,9 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 
-namespace OAI
-
 /-! # Logarithmic speed of a varying pin pitch -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 open scoped ContDiff
@@ -32,4 +32,4 @@ end Yamabe.Surgery.ToricCorner
 
 end
 
-end OAI
+end ExoticFourSphere

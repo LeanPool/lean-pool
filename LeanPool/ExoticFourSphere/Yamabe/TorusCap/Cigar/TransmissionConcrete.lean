@@ -16,8 +16,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Gauge.FramedTrace
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Domains
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.SobolevEquation
 
-namespace OAI
-
 /-! ## Reference flat as a regular solution
 
 Reducing to the elliptic linearization theorem `AcyclicAtReference`.
@@ -25,7 +23,8 @@ Crucially the allowed boundary gauges - parallel gauges at the
 chosen center - extend to symmetries of this solution.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 open scoped Yamabe.NormedInstances
 
 noncomputable section
@@ -50,7 +49,8 @@ public theorem solution :
   have h := DiskBundle.collar_compatible ht
   change monopoleMap trivialBundle (DiskBundle.equation p) gaugeOrder (capField t) = 0
   refine (Q_eq_zero_iff _ _ h.validEquation _).mpr ?_
-  exact (congrArg ((DiskBundle.equation p).operator 1) (cfg_capField t)).trans (DiskBundle.op_referenceConfiguration p t)
+  exact (congrArg ((DiskBundle.equation p).operator 1) (cfg_capField t)).trans
+    (DiskBundle.op_referenceConfiguration p t)
 
 include ht in
 public theorem trace :
@@ -58,8 +58,10 @@ public theorem trace :
   have h := DiskBundle.collar_compatible ht
   apply TangentialTrace.ext
   intro y
-  change TangentialTrace.coeTrace.symm (configurationTrace (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) (gaugeOrder + 1) (capField t)) y = _
-  rw [TangentialTrace.coeTrace_symm_apply, h.configurationTrace_eval, cfg_capField, DiskBundle.trX0_referenceConfiguration ht, referenceTrace_apply]
+  change TangentialTrace.coeTrace.symm (configurationTrace (DiskBundle.tube p)
+    (DiskBundle.framedSpinBundle p t) (gaugeOrder + 1) (capField t)) y = _
+  rw [TangentialTrace.coeTrace_symm_apply, h.configurationTrace_eval, cfg_capField,
+    DiskBundle.trX0_referenceConfiguration ht, referenceTrace_apply]
 
 private lemma comm_cen (t : TorusAngles) (k : CentralizerGroup t.roots) :
     Commute (DiagonalTorus.gauge t.diag) k.val :=
@@ -67,10 +69,12 @@ private lemma comm_cen (t : TorusAngles) (k : CentralizerGroup t.roots) :
 
 private theorem extension (t : TorusAngles) :
     ∃ ψ : CentralizerGroup t.roots →G TorusCapGG, ∀ k, (ψ k).val = DiskBundle.sym t k.val := by
-  have sm : Smooth ⊤ (fun z : CentralizerGroup t.roots × DiskBundle => DiskBundle.sym t z.1.val z.2) := by
+  have sm : Smooth ⊤ (fun z : CentralizerGroup t.roots × DiskBundle =>
+    DiskBundle.sym t z.1.val z.2) := by
     have hf : Smooth ⊤ (fun z : CentralizerGroup t.roots × DiskBundle => (z.1.val, z.2)) :=
       (CentralizerGroup.smooth_val.comp smooth_fst).prodMk smooth_snd
-    have hs := (DiskBundle.smoothOn_sym t).comp (s := Set.univ) hf.smoothOn (by intro z hz; exact comm_cen t z.1)
+    have hs := (DiskBundle.smoothOn_sym t).comp (s := Set.univ) hf.smoothOn (by intro z hz;
+      exact comm_cen t z.1)
     exact smoothOn_univ.mp hs
   obtain ⟨ψ, hψ, hsm⟩ :=
     SobolevGaugeGroup.exists_smooth_family trivialBundle (gaugeOrder + 2)
@@ -95,14 +99,16 @@ private theorem boundary (k : CentralizerGroup t.roots) (g : TorusCapGG)
   have h := DiskBundle.collar_compatible ht
   apply GaugeTrace.ext
   intro y
-  change gaugeTrace (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) (gaugeOrder + 2) g y = parallelInclusion t k y
+  change gaugeTrace (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) (gaugeOrder + 2) g y
+    = parallelInclusion t k y
   rw [gaugeTrace_apply h.tube h.bundle, hg, gaugePointwiseTrace,
     DiskBundle.cutG_sym ht (comm_cen t k) ((DiskBundle.tube p).centralSlice_domain y),
     SpinGaugeGroup.vert_gauge, parallelInclusion_eval, parallelGauge]
 
 public theorem reference_regular {p : Slope} {t : TorusAngles}
     (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
-    (good : (capInteriorProblem p t).IsEquivariantProblem) (ac : AcyclicAtReference t (capInteriorProblem p t) (capField t)) :
+    (good : (capInteriorProblem p t).IsEquivariantProblem) (ac : AcyclicAtReference t
+      (capInteriorProblem p t) (capField t)) :
     Regular t (capInteriorProblem p t) (capField t) where
   zero := by
     refine Prod.ext (solution ht) ?_
@@ -122,11 +128,10 @@ public theorem reference_regular {p : Slope} {t : TorusAngles}
 end Yamabe.TorusCap.Cigar.TransmissionEquations
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
-set_option autoImplicit false
 
 public section
 noncomputable section
@@ -149,7 +154,8 @@ theorem tr_capField {p : Slope} {t : TorusAngles}
 
 theorem reference_regular {p : Slope} {t : TorusAngles}
     (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
-    (good : (capInteriorProblem p t).IsEquivariantProblem) (ac : AcyclicAtReference t (capInteriorProblem p t) (capField t)) :
+    (good : (capInteriorProblem p t).IsEquivariantProblem) (ac : AcyclicAtReference t
+      (capInteriorProblem p t) (capField t)) :
     Regular t (capInteriorProblem p t) (capField t) :=
   TransmissionEquations.reference_regular ht good ac
 
@@ -159,4 +165,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

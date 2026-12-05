@@ -11,14 +11,13 @@ public import Mathlib.Analysis.Normed.Module.Connected
 
 /-! Orientations and isometries of Euclidean spheres. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -32,7 +31,8 @@ lemma diffeo_sphereIsometry {F : Type}
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     (t : E ≃ₗᵢ[ℝ] F) :
     IsDiffeomorphism (sphereIsometry t) :=
-  ⟨fun x => (inverseGerms_sphereIsometry t x).localDiffeoAt, ⟨(show LeftInverse _ _ from sphereIsometry_symm t).injective,
+  ⟨fun x => (inverseGerms_sphereIsometry t x).localDiffeoAt, ⟨(show LeftInverse _ _ from
+    sphereIsometry_symm t).injective,
     (show LeftInverse _ _ from sphereIsometry_symm t.symm).surjective⟩⟩
 
 lemma connected_unitSphere (h : 1 < finrank ℝ E) : ConnectedSpace (unitSphere E) :=
@@ -61,9 +61,12 @@ lemma unitSphere_star
     exact ⟨w, (detSign_minus h).trans e.symm⟩
   let j := diffeo_sphereIsometry w
   let c := a.join (j.diffeoOn univ) (mapsTo_univ _ _)
-  have eq : r.frameSign ((sphereIsometry w ∘ f) x) (differential (sphereIsometry w ∘ f) x) = r.frameSign (g x) (differential g x) := by
-    rw [← orientationSign_read _ (b.localDiffeoAt _ m),← orientationSign_read _ (c.localDiffeoAt _ m),
-      orientationSign_join _ r _ (a.localDiffeoAt _ m) (inverseGerms_sphereIsometry _ _).localDiffeoAt,
+  have eq : r.frameSign ((sphereIsometry w ∘ f) x) (differential (sphereIsometry w ∘ f) x)
+    = r.frameSign (g x) (differential g x) := by
+    rw [← orientationSign_read _ (b.localDiffeoAt _ m),← orientationSign_read _ (c.localDiffeoAt
+      _ m),
+      orientationSign_join _ r _ (a.localDiffeoAt _ m) (inverseGerms_sphereIsometry _
+        _).localDiffeoAt,
       show r = outward t from rfl, orientationSign_sphereIsometry, z,← mul_assoc]
     change l*l*u = u
     rw [Int.units_mul_self, one_mul]
@@ -77,4 +80,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

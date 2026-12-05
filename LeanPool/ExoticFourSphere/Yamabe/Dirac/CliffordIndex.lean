@@ -24,9 +24,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Domain
 import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Index.SymbolInvariance
 
-namespace OAI
+/-!
+# Dirac: Clifford Index
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 open scoped Yamabe.NormedInstances
 
 public section
@@ -61,7 +64,8 @@ omit [MeasurableSpace X] [BorelSpace X] in
 /-- Compute the index using smooth kernels of Dirac and its adjoint. -/
 theorem index_kernel {A : Connection X SpinGaugeGroup}
     (hB : B.Regular ⊤) (hθ : B.rotationBundle.SmoothSolder ⊤ θ)
-    (hA : B.SmoothConnection ⊤ A) (hlc : Connection.push SpinGaugeGroup.rot A = θ.leviCivita B.rotationBundle) :
+    (hA : B.SmoothConnection ⊤ A) (hlc : Connection.push SpinGaugeGroup.rot A
+      = θ.leviCivita B.rotationBundle) :
     r.index B θ =
       (Module.finrank ℝ (smoothKernel (B.push r.ρ) (r.operator θ B A)) : ℤ) -
       Module.finrank ℝ (smoothKernel (B.push r.τ) (r.flip.operator θ B A)) := by
@@ -83,7 +87,8 @@ theorem symbolIndex_flip
 
 omit [MeasurableSpace X] [BorelSpace X] in
 theorem index_eq_of_iso {C : Bundle X SpinGaugeGroup} {u : X → SpinGaugeGroup}
-    (hB : B.Regular ⊤) (hC : C.Regular ⊤) (hθ : B.rotationBundle.SmoothSolder ⊤ θ) (hθ' : C.rotationBundle.SmoothSolder ⊤ θ)
+    (hB : B.Regular ⊤) (hC : C.Regular ⊤) (hθ : B.rotationBundle.SmoothSolder ⊤ θ) (hθ'
+      : C.rotationBundle.SmoothSolder ⊤ θ)
     (hu : B.SmoothBundleMap C ⊤ u) (hurot : ∀ x, SpinGaugeGroup.rot (u x) = 1) :
     r.index B θ = r.index C θ := by
   apply (r.ellSym hB hθ).symbolIndex_iso (r.ellSym hC hθ')
@@ -110,4 +115,4 @@ end Dirac.CliffordPair
 end Yamabe
 
 end
-end OAI
+end ExoticFourSphere

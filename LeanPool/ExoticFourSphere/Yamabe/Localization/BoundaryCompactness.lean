@@ -19,8 +19,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Localization.BoundaryCompactnessStable
 import LeanPool.ExoticFourSphere.Yamabe.Localization.LimitGauges
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.HalfSpace
 
-namespace OAI
-
 /-!
 # limiting parameter extension
 
@@ -34,9 +32,10 @@ This answers how local limits glue globally (up to change of bundle).
 We also extend the given gauges on the collar through the missing leaf.
 -/
 
+namespace ExoticFourSphere
+
 noncomputable section
 
-set_option autoImplicit false
 open scoped Yamabe.NormedInstances
 
 namespace Yamabe.Localization.Seam.Patch.BoundaryCompactness
@@ -95,11 +94,13 @@ private theorem liveSmooth (hB : B.Regular ⊤) (hz : ∀ i, CurvatureControlled
     (bun U B).SmoothConfigOn ⊤ (inputs U z) (regularSlices univ) := by
   intro p hp
   obtain ⟨i, x, rfl⟩ := liveCases hp
-  apply Bundle.SmoothConfigAt.smoothConfigWithin _ hp missUD ((regular_inducedBundle hB _).of_le le_top)
+  apply Bundle.SmoothConfigAt.smoothConfigWithin _ hp missUD ((regular_inducedBundle hB _).of_le
+    le_top)
   apply xa_cloud
   exact (hz i).smooth x
 
-omit [FiniteDimensional ℝ E] [RegularModel X ⊤] [HasBoundaryCharts X ⊤] [T2Space X] [SecondCountableTopology X]
+omit [FiniteDimensional ℝ E] [RegularModel X ⊤] [HasBoundaryCharts X ⊤] [T2Space X]
+  [SecondCountableTopology X]
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
 private theorem liveSolves (hz : ∀ i, CurvatureControlled q B (z i) L) :
     EqOn ((equation U q).operator (bun U B) (inputs U z)) 0 (regularSlices univ) := by
@@ -180,7 +181,8 @@ private theorem collar
 
 variable {d : Configuration (F U X)}
 
-omit [FiniteDimensional ℝ E] [RegularModel X ⊤] [HasBoundaryCharts X ⊤] [MeasurableSpace X] [T2Space X]
+omit [FiniteDimensional ℝ E] [RegularModel X ⊤] [HasBoundaryCharts X ⊤] [MeasurableSpace X]
+  [T2Space X]
     [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
 /-- Behavior of the gauges on the live set.
 This holds both in the constant bundle and in the extended bundle. -/
@@ -202,7 +204,8 @@ private theorem active
   · rw [Bundle.act_slice, hD, hw]
     exact hl.configuration i x
 
-omit [FiniteDimensional ℝ E] [HasBoundaryCharts X ⊤] [MeasurableSpace X] [T2Space X] [SecondCountableTopology
+omit [FiniteDimensional ℝ E] [HasBoundaryCharts X ⊤] [MeasurableSpace X] [T2Space X]
+  [SecondCountableTopology
     X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
 private theorem frameCollar
     (hB : B.Regular ⊤)
@@ -264,13 +267,12 @@ public theorem extend
 end Yamabe.Localization.Seam.Patch.BoundaryCompactness
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! # Boundary-relative Uhlenbeck convergence: conclusion -/
 
-set_option autoImplicit false
 
 namespace Yamabe.Localization.Seam.Patch.BoundaryCompactness
 
@@ -370,9 +372,9 @@ public theorem uhlenbeck_interior [Boundaryless X]
 
 end Yamabe.Localization.Seam.Patch.BoundaryCompactness
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Boundary-relative Uhlenbeck convergence
@@ -383,7 +385,6 @@ for cut manifolds and fixed pieces of varying geometry.
 
 public section
 
-set_option autoImplicit false
 
 namespace Yamabe.Localization.Seam.Patch
 
@@ -421,4 +422,4 @@ end Yamabe.Localization.Seam.Patch
 
 end
 
-end OAI
+end ExoticFourSphere

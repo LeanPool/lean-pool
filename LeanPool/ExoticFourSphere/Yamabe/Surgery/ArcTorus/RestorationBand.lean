@@ -10,14 +10,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframePair
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ProductGeometry.SurfacePantsData
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockPoint.BasicInstances
 
-namespace OAI
-
 /-!
 # Arc torus band specifications
 
 `PreBand` from M raw geometry: products on X band, including across join cuffs.
 `PostBand` for surgery: exact geodesic transverse on plateau.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -76,4 +76,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

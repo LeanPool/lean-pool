@@ -11,14 +11,13 @@ public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
 /-! Smooth interpolation and extension preserving a prescribed germ on a closed set. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -39,9 +38,12 @@ lemma exists_smooth_cutoff (k:IsCompact K){p:X→Prop}(e:∀x∈K,∀ᶠ y in �
  obtain ⟨V, m, o, d⟩ := mem_nhdsSet.mp (eventually_nhdsSet_iff_forall.mpr e)
  obtain ⟨W, w, q, c, l⟩ := exists_open_between_and_isCompact_closure k o d
  obtain ⟨U, u, a⟩ := (SmoothRetract.isEmbedding (X := X)).isInducing.isOpen_iff.mp w
- obtain ⟨b, h, j, _, g, r⟩ := GeometricTopology.SmoothEmbedding.exists_smooth_cutoff (k.image (continuous_embed X)) u (image_subset_iff.2 (a.symm ▸ q))
- have s : tsupport (b ∘ embed) ⊆ W := a ▸ ((tsupport_comp_subset_preimage _ (continuous_embed X)).trans (preimage_mono j))
- refine ⟨b ∘ embed, ⟨fun x => (SmoothAt.smooth_embed x).thenComp (SmoothAt.of_contDiff h), fun x => r _,
+ obtain ⟨b, h, j, _, g, r⟩ := GeometricTopology.SmoothEmbedding.exists_smooth_cutoff (k.image
+   (continuous_embed X)) u (image_subset_iff.2 (a.symm ▸ q))
+ have s : tsupport (b ∘ embed) ⊆ W := a ▸ ((tsupport_comp_subset_preimage _ (continuous_embed
+   X)).trans (preimage_mono j))
+ refine ⟨b ∘ embed, ⟨fun x => (SmoothAt.smooth_embed x).thenComp (SmoothAt.of_contDiff h),
+   fun x => r _,
     l.of_isClosed_subset (isClosed_tsupport _) (s.trans subset_closure)⟩,
     eventually_nhdsSet_iff_forall.mpr (fun x n => (continuous_embed X).continuousAt.eventually
        (eventually_nhdsSet_iff_forall.mp g _ ⟨x, n, rfl⟩)),
@@ -51,7 +53,8 @@ lemma trivialMeridian (o : IsOpen U) :
     ∃ b : X → ℝ, (∀ x, SmoothAt b x) ∧ (∀ x, b x ∈ Icc 0 1) ∧ support b = U := by
  obtain ⟨V, v, rfl⟩ := (SmoothRetract.isEmbedding (X := X)).isInducing.isOpen_iff.mp o
  obtain ⟨g, k, h, w⟩ := v.exists_contDiff_support_eq (n :=⊤)
- exact ⟨g ∘ embed, fun x => (SmoothAt.smooth_embed x).thenComp (SmoothAt.of_contDiff h), fun _ => w (mem_range_self _), by rw[←k]; rfl⟩
+ exact ⟨g ∘ embed, fun x => (SmoothAt.smooth_embed x).thenComp (SmoothAt.of_contDiff h),
+   fun _ => w (mem_range_self _), by rw[←k]; rfl⟩
 
 def interpolateWith (b : X → ℝ) (f g : X → E) (x : X) := f x + b x • (g x-f x)
 
@@ -86,7 +89,8 @@ lemma exists_smooth_selection (k : IsCompact K)
     ∃ f, (∀ x, SmoothAt f x) ∧ ∀ x ∈ K, f x ∈ P x := by
  -- Choose local sections and smooth cutoff functions.
  choose g b d i j using show ∀ x : K,∃ g : X → E,∃ b : X → ℝ,
-    SmoothCutoff b ∧ {y|b y = 1} ∈ 𝓝 x.val ∧ ∀ y ∈ tsupport b, SmoothAt g y ∧ (y ∈ K → g y ∈ P y) from fun ⟨x, n⟩ => by
+    SmoothCutoff b ∧ {y|b y = 1} ∈ 𝓝 x.val ∧ ∀ y ∈ tsupport b, SmoothAt g y ∧ (y ∈ K →
+      g y ∈ P y) from fun ⟨x, n⟩ => by
       obtain ⟨g, q, t⟩ := a x n
       obtain ⟨b, s, r, h⟩ := exists_smooth_cutoff (isCompact_singleton (x := x)) (by
           rintro _ rfl; exact q.eventually.and (eventually_nhdsWithin_iff.mp t))
@@ -100,7 +104,8 @@ lemma exists_smooth_selection (k : IsCompact K)
  | empty => exact ⟨fun _ => 0, fun _ => SmoothAt.const _ _, by simp⟩
  | @insert y A _ H =>
     obtain ⟨f, s, r⟩ := H
-    refine ⟨interpolateWith (b y) f (g y), fun x => (d y).interpolateWith_off_smoothAt (s x) _ (fun k => (j y _ k).1),?_⟩
+    refine ⟨interpolateWith (b y) f (g y), fun x => (d y).interpolateWith_off_smoothAt (s x) _
+      (fun k => (j y _ k).1),?_⟩
     rintro x m z h w
     rcases Finset.mem_insert.mp h with rfl|n
     · have t : x ∈ tsupport (b z) := subset_closure (show x ∈ support (b z) by simp [w])
@@ -130,11 +135,13 @@ lemma extend_relative_smooth_germ (k : IsCompact K)
  rcases K.eq_empty_or_nonempty with rfl|⟨x, _⟩
  · exact ⟨f, by simp, fun _ _ => rfl⟩
  have : Nonempty Y := ⟨f x⟩
- obtain ⟨u, q, h⟩ := exists_smooth_selection k (P := fun y => {embed (f y)}) (fun _ _ => convex_singleton _) (by
+ obtain ⟨u, q, h⟩ := exists_smooth_selection k (P := fun y => {embed (f y)}) (fun _ _ =>
+   convex_singleton _) (by
     intro x m
     obtain ⟨g, r, d⟩ := a x m
     exact ⟨embed ∘ g, r.thenComp (.smooth_embed _), d.mono fun _ e => congrArg embed e⟩)
- refine ⟨retract ∘ u, fun x m => (q x).thenComp ((show u x = embed (f x) from h x m).symm ▸ SmoothAt.smooth_retract (f x)),?_⟩
+ refine ⟨retract ∘ u, fun x m => (q x).thenComp ((show u x = embed (f x) from h x m).symm ▸
+   SmoothAt.smooth_retract (f x)),?_⟩
 
  intro x m
  rw[comp_apply, show u x = embed (f x) from h x m, SmoothRetract.retract_embed]
@@ -142,7 +149,7 @@ lemma extend_relative_smooth_germ (k : IsCompact K)
 omit [SmoothRetract X] [SmoothRetract Y] in
 /-- On a compact source, if a property holds near a fiber then it holds
 across a neighborhood in the target. -/
-lemma _root_.OAI.DifferentialTopology.eventually_forall_fiber [T2Space Y]
+lemma _root_.ExoticFourSphere.DifferentialTopology.eventually_forall_fiber [T2Space Y]
     {y : Y} {p : X → Prop}
     (k : IsCompact K)
     (c : ContinuousOn f K)
@@ -160,7 +167,8 @@ lemma _root_.OAI.DifferentialTopology.eventually_forall_fiber [T2Space Y]
 
 lemma EmbeddingOn.exists_leftInvOn [Nonempty X] (a : EmbeddingOn f K) (k : IsCompact K) :
     ∃ g, (∀ x ∈ K, SmoothAt g (f x)) ∧ LeftInvOn g f K := by
- obtain ⟨g, d, h⟩ := extend_relative_smooth_germ (k.image_of_continuousOn a.cont) (f := invFunOn f K) (by
+ obtain ⟨g, d, h⟩ := extend_relative_smooth_germ (k.image_of_continuousOn a.cont) (f :=
+   invFunOn f K) (by
     rintro _ ⟨x, m, rfl⟩
     obtain ⟨g, r⟩ := (a.immersionAt x m).exists_leftInverseGerm
     refine ⟨g, r.inverseSmoothAt, eventually_nhdsWithin_iff.2 ?_⟩
@@ -176,7 +184,8 @@ lemma EmbeddingOn.exists_leftInvOn [Nonempty X] (a : EmbeddingOn f K) (k : IsCom
 lemma EmbeddingOn.exists_leftInverseGerms [Nonempty X] (a : EmbeddingOn f K) (k : IsCompact K) :
     ∃ g,∀ x ∈ K, LeftInverseGerm f g x := by
  obtain ⟨U, o, m, b⟩ := a.extends_to_open k
- obtain ⟨L, l, h, u⟩ := k.exists_compact_nhdsSet_forall (p := fun x => x ∈ U) (fun _ p => o.mem_nhds (m p))
+ obtain ⟨L, l, h, u⟩ := k.exists_compact_nhdsSet_forall (p := fun x => x ∈ U) (fun _ p =>
+   o.mem_nhds (m p))
  obtain ⟨g, d, t⟩ := (b.mono (fun x => u x)).exists_leftInvOn l
  exact ⟨g, fun x p => ⟨a.smoothAt x p, d _ (subset_of_mem_nhdsSet h p),
      mem_of_superset (mem_nhdsSet_iff_forall.mp h x p) (fun _ q => t q)⟩⟩
@@ -187,10 +196,10 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere
 
 namespace IsCompact
 
-export OAI.DifferentialTopology (eventually_forall_fiber)
+export ExoticFourSphere.DifferentialTopology (eventually_forall_fiber)
 
 end IsCompact

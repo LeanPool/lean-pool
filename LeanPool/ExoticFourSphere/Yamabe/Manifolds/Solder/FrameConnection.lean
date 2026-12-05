@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.OrthogonalAction
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Christoffel
 
-namespace OAI
-
 /-!
 # Levi-Civita connection on solder frames
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -59,8 +59,10 @@ open ContinuousLinearMap in
 def vectorLeviCivitaWithin (P : VectorBundle X V) (θ : Solder X V) (s : Set X) :
     VectorConnection X V :=
   fun x => -((compL ℝ V E V).flip (θ x).inverse ∘L
-    (((tangentBundle X).hom P).covariantDerivativeWithin ((θ.metric.leviCivitaWithin s).hom 0) θ s x))
+    (((tangentBundle X).hom P).covariantDerivativeWithin ((θ.metric.leviCivitaWithin s).hom 0) θ
+      s x))
 
+/-- Abbreviation for `θ.vectorLeviCivitaWithin P univ`. -/
 abbrev vectorLeviCivita (P : VectorBundle X V) (θ : Solder X V) := θ.vectorLeviCivitaWithin P univ
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
@@ -69,8 +71,10 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
 /-- Solder Levi-Civita connection, for full axes. -/
 @[irreducible]
 def leviCivitaWithin (P : Bundle X G) (θ : Solder X V) (s : Set X) : Connection X G :=
-  fun x => OrthogonalAction.inverseActionDerivative G V ∘L (θ.vectorLeviCivitaWithin (P.push (OrthogonalAction.rot G V)) s x)
+  fun x => OrthogonalAction.inverseActionDerivative G V ∘L (θ.vectorLeviCivitaWithin (P.push
+    (OrthogonalAction.rot G V)) s x)
 
+/-- Abbreviation for `θ.leviCivitaWithin P univ`. -/
 abbrev leviCivita (P : Bundle X G) (θ : Solder X V) := θ.leviCivitaWithin P univ
 
 end Solder
@@ -80,4 +84,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,9 +7,9 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Forms
 
-namespace OAI
-
 /-! # Basic operations on homogeneous forms -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -32,7 +32,8 @@ variable {E F G U V W : Type*}
 @[expose] def castDegreeL (h : m = n) : Alternating E V m ≃ₗᵢ[ℝ] Alternating E V n :=
   h ▸ LinearIsometryEquiv.refl ℝ _
 
-@[simp] lemma castDegreeL_apply (h : m = n) (a : Alternating E V m) : castDegreeL h a = castDegree h a := by subst h; rfl
+@[simp] lemma castDegreeL_apply (h : m = n) (a : Alternating E V m) : castDegreeL h a
+  = castDegree h a := by subst h; rfl
 
 @[simp] lemma of0_zero : of0 (E := E) (0 : V) = 0 := rfl
 
@@ -149,16 +150,20 @@ lemma map_sum_right (f : U →L[ℝ] V) {ι : Type*} (s : Finset ι) (a : ι →
 @[simp] lemma contract_zero_left (a : Alternating E V (n + 1)) : contract (0 : E) a = 0 :=
   map_zero a.curryLeft
 
-@[simp] lemma contract_add_left (x x' : E) (a : Alternating E V (n + 1)) : contract (x + x') a = contract x a + contract x' a :=
+@[simp] lemma contract_add_left (x x' : E) (a : Alternating E V (n + 1)) : contract (x + x') a
+  = contract x a + contract x' a :=
   map_add a.curryLeft x x'
 
-@[simp] lemma contract_neg_left (x : E) (a : Alternating E V (n + 1)) : contract (-x) a = -contract x a :=
+@[simp] lemma contract_neg_left (x : E) (a : Alternating E V (n + 1)) : contract (-x) a
+  = -contract x a :=
   map_neg a.curryLeft x
 
-@[simp] lemma contract_sub_left (x x' : E) (a : Alternating E V (n + 1)) : contract (x - x') a = contract x a - contract x' a :=
+@[simp] lemma contract_sub_left (x x' : E) (a : Alternating E V (n + 1)) : contract (x - x') a
+  = contract x a - contract x' a :=
   map_sub a.curryLeft x x'
 
-@[simp] lemma contract_smul_left (c : ℝ) (x : E) (a : Alternating E V (n + 1)) : contract (c • x) a = c • contract x a :=
+@[simp] lemma contract_smul_left (c : ℝ) (x : E) (a : Alternating E V (n + 1))
+  : contract (c • x) a = c • contract x a :=
   map_smul a.curryLeft c x
 
 lemma contract_sum_left {ι : Type*} (s : Finset ι) (x : ι → E) (a : Alternating E V (n + 1)) :
@@ -170,7 +175,8 @@ lemma contract_sum_left {ι : Type*} (s : Finset ι) (x : ι → E) (a : Alterna
 @[simp] lemma contract_add_right (x : E) (a a' : Alternating E V (n + 1)) :
     contract x (a + a') = contract x a + contract x a' := rfl
 
-@[simp] lemma contract_neg_right (x : E) (a : Alternating E V (n + 1)) : contract x (-a) = -contract x a := rfl
+@[simp] lemma contract_neg_right (x : E) (a : Alternating E V (n + 1)) : contract x (-a)
+  = -contract x a := rfl
 
 @[simp] lemma contract_sub_right (x : E) (a a' : Alternating E V (n + 1)) :
     contract x (a - a') = contract x a - contract x a' := rfl
@@ -182,12 +188,14 @@ lemma contract_sum_right (x : E) {ι : Type*} (s : Finset ι) (a : ι → Altern
     contract x (∑ i ∈ s, a i) = ∑ i ∈ s, contract x (a i) :=
   map_sum (contractL x) a s
 
-@[simp] lemma castDegree_zero (h : m = n) : castDegree h (0 : Alternating E V m) = 0 := by subst h; rfl
+@[simp] lemma castDegree_zero (h : m = n) : castDegree h (0 : Alternating E V m) = 0
+  := by subst h; rfl
 
 @[simp] lemma castDegree_add (h : m = n) (a a' : Alternating E V m) :
     castDegree h (a + a') = castDegree h a + castDegree h a' := by subst h; rfl
 
-@[simp] lemma castDegree_neg (h : m = n) (a : Alternating E V m) : castDegree h (-a) = -castDegree h a := by subst h; rfl
+@[simp] lemma castDegree_neg (h : m = n) (a : Alternating E V m) : castDegree h (-a)
+  = -castDegree h a := by subst h; rfl
 
 @[simp] lemma castDegree_sub (h : m = n) (a a' : Alternating E V m) :
     castDegree h (a - a') = castDegree h a - castDegree h a' := by subst h; rfl
@@ -296,35 +304,39 @@ lemma norm_map_le (f : U →L[ℝ] V) (a : Alternating E U n) : ‖map f a‖ �
 
 /-! ### Insertion -/
 
-@[simp] lemma contractL_apply (x : E) (a : Alternating E V (n+1)) : contractL x a = contract x a := rfl
+@[simp] lemma contractL_apply (x : E) (a : Alternating E V (n + 1)) : contractL x a = contract x a
+  := rfl
 
-@[simp] lemma contract_apply (x : E) (a : Alternating E V (n+1)) (v : Fin n → E) :
+@[simp] lemma contract_apply (x : E) (a : Alternating E V (n + 1)) (v : Fin n → E) :
     contract x a v = a (Fin.cons x v) := rfl
 
-lemma apply_eq_contract (a : Alternating E V (n+1)) (v : Fin (n+1) → E) :
+lemma apply_eq_contract (a : Alternating E V (n + 1)) (v : Fin (n + 1) → E) :
     a v = contract (v 0) a (fun i => v i.succ) :=
   congrArg a (Fin.cons_self_tail v).symm
 
-lemma ext_contract {a b : Alternating E V (n+1)} (h : ∀ x, contract x a = contract x b) : a = b := by
+lemma ext_contract {a b : Alternating E V (n + 1)} (h : ∀ x, contract x a = contract x b) : a = b
+  := by
   ext v
   rw [apply_eq_contract a, apply_eq_contract b, h]
 
-@[simp] lemma contract_contract (x : E) (a : Alternating E V (n+2)) : contract x (contract x a) = 0 :=
+@[simp] lemma contract_contract (x : E) (a : Alternating E V (n + 2)) : contract x (contract x a)
+  = 0 :=
   a.curryLeft_same x
 
-lemma contract_swap (x y : E) (a : Alternating E V (n+2)) : contract x
+lemma contract_swap (x y : E) (a : Alternating E V (n + 2)) : contract x
     (contract y a) = -contract y (contract x a) := by
   rw [eq_neg_iff_add_eq_zero]
   have h := contract_contract (x + y) a
-  rw [contract_add_left, contract_add_left, contract_add_right, contract_add_right, contract_contract, contract_contract,
+  rw [contract_add_left, contract_add_left, contract_add_right, contract_add_right,
+    contract_contract, contract_contract,
     zero_add, add_zero] at h
   exact h
 
-lemma contract_pull (x : E) (f : E →L[ℝ] F) (a : Alternating F V (n+1)) :
+lemma contract_pull (x : E) (f : E →L[ℝ] F) (a : Alternating F V (n + 1)) :
     contract x (pull f a) = pull f (contract (f x) a) :=
   a.curryLeft_compContinuousLinearMap f x
 
-lemma contract_map (x : E) (f : U →L[ℝ] V) (a : Alternating E U (n+1)) :
+lemma contract_map (x : E) (f : U →L[ℝ] V) (a : Alternating E U (n + 1)) :
     contract x (map f a) = map f (contract x a) := rfl
 
 @[simp] lemma contract_of1 (x : E) (f : E →L[ℝ] V) : contract x (of1 f) = of0 (f x) := rfl
@@ -332,7 +344,7 @@ lemma contract_map (x : E) (f : U →L[ℝ] V) (a : Alternating E U (n+1)) :
 lemma to0_contract (x : E) (a : Alternating E V 1) : to0 (contract x a) = to1 a x :=
   apply_eq_to1 a _
 
-lemma norm_contract_le (x : E) (a : Alternating E V (n+1)) : ‖contract x a‖ ≤ ‖a‖ * ‖x‖ := by
+lemma norm_contract_le (x : E) (a : Alternating E V (n + 1)) : ‖contract x a‖ ≤ ‖a‖ * ‖x‖ := by
   simpa only [ContinuousAlternatingMap.norm_curryLeft, contract] using a.curryLeft.le_opNorm x
 
 /-! ### Degree casts -/
@@ -345,7 +357,8 @@ lemma norm_contract_le (x : E) (a : Alternating E V (n+1)) : ‖contract x a‖ 
 @[simp] lemma castDegree_apply (h : m = n) (a : Alternating E V m) (v : Fin n → E) :
     castDegree h a v = a (fun i => v (i.cast h)) := by subst h; rfl
 
-@[simp] lemma norm_castDegree (h : m = n) (a : Alternating E V m) : ‖castDegree h a‖ = ‖a‖ := by subst h; rfl
+@[simp] lemma norm_castDegree (h : m = n) (a : Alternating E V m) : ‖castDegree h a‖ = ‖a‖
+  := by subst h; rfl
 
 lemma pull_castDegree (f : E →L[ℝ] F) (h : m = n) (a : Alternating F V m) :
     pull f (castDegree h a) = castDegree h (pull f a) := by subst h; rfl
@@ -353,7 +366,7 @@ lemma pull_castDegree (f : E →L[ℝ] F) (h : m = n) (a : Alternating F V m) :
 lemma map_castDegree (f : U →L[ℝ] V) (h : m = n) (a : Alternating E U m) :
     map f (castDegree h a) = castDegree h (map f a) := by subst h; rfl
 
-lemma contract_castDegree (x : E) (h : m+1 = n+1) (a : Alternating E V (m+1)) :
+lemma contract_castDegree (x : E) (h : m + 1 = n + 1) (a : Alternating E V (m + 1)) :
     contract x (castDegree h a) = castDegree (Nat.succ.inj h) (contract x a) := by
   obtain rfl := Nat.succ.inj h
   rfl
@@ -373,4 +386,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

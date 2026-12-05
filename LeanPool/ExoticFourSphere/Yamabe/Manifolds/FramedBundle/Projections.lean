@@ -8,9 +8,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.ConfigurationBundles
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FramedBundle.Sections
 
-namespace OAI
+/-!
+# Framed Bundle: Projections
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public section
 
 noncomputable section
@@ -30,8 +33,10 @@ def rotationBundle : FramedBundle X Y SO4 := B.push SpinGaugeGroup.rot
 def gaugeAlgebraBundle : FramedVectorBundle X Y GaugeAlgebra := B.push SpinGaugeGroup.adGauge
 
 @[simp] theorem bundle_rotationBundle : B.rotationBundle.bundle = B.bundle.rotationBundle := rfl
-@[simp] theorem frame_rotationBundle (p : ℝ × Y) : B.rotationBundle.frame p = SpinGaugeGroup.rot (B.frame p) := rfl
-@[simp] theorem bundle_gaugeAlgebraBundle : B.gaugeAlgebraBundle.bundle = B.bundle.gaugeAlgebraBundle := rfl
+@[simp] theorem frame_rotationBundle (p : ℝ × Y) : B.rotationBundle.frame p
+  = SpinGaugeGroup.rot (B.frame p) := rfl
+@[simp] theorem bundle_gaugeAlgebraBundle : B.gaugeAlgebraBundle.bundle
+  = B.bundle.gaugeAlgebraBundle := rfl
 
 end FramedBundle
 
@@ -45,9 +50,12 @@ def gaugeAlgebraBundle : VectorBundleGluing L R X Y GaugeAlgebra := b.push SpinG
 @[simp] theorem left_rotationBundle : b.rotationBundle.left = b.left.rotationBundle := rfl
 @[simp] theorem right_rotationBundle : b.rotationBundle.right = b.right.rotationBundle := rfl
 @[simp] theorem whole_rotationBundle : b.rotationBundle.whole = b.whole.rotationBundle := rfl
-@[simp] theorem left_gaugeAlgebraBundle : b.gaugeAlgebraBundle.left = b.left.gaugeAlgebraBundle := rfl
-@[simp] theorem right_gaugeAlgebraBundle : b.gaugeAlgebraBundle.right = b.right.gaugeAlgebraBundle := rfl
-@[simp] theorem whole_gaugeAlgebraBundle : b.gaugeAlgebraBundle.whole = b.whole.gaugeAlgebraBundle := rfl
+@[simp] theorem left_gaugeAlgebraBundle : b.gaugeAlgebraBundle.left = b.left.gaugeAlgebraBundle
+  := rfl
+@[simp] theorem right_gaugeAlgebraBundle : b.gaugeAlgebraBundle.right
+  = b.right.gaugeAlgebraBundle := rfl
+@[simp] theorem whole_gaugeAlgebraBundle : b.gaugeAlgebraBundle.whole
+  = b.whole.gaugeAlgebraBundle := rfl
 
 end BundleGluing
 
@@ -57,4 +65,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

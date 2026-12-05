@@ -16,8 +16,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.CovariantExterior
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Regularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.SolderConnection
 
-namespace OAI
-
 /-!
 # Locality
 
@@ -27,7 +25,7 @@ Levi-Civita) through the expressions in the monopole operators. All other
 operations are pointwise.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 
@@ -102,7 +100,8 @@ theorem dPlusW_congr (hx : x ∈ s) (hst : s =ᶠ[𝓝 x] t)
     dPlusW B θ A a s x = dPlusW B θ' A' a' t x := by
   unfold dPlusW Solder.sd
   rw [hθ, ← Bundle.covariantExteriorWithin_congr_set _ _ hst]
-  refine congrArg (DualityComponents.plusVia (θ' x)) (Bundle.AgreesWithin.rfl.covariantExteriorWithin_congr ?_ ?_)
+  refine congrArg (DualityComponents.plusVia (θ' x))
+    (Bundle.AgreesWithin.rfl.covariantExteriorWithin_congr ?_ ?_)
   · unfold Connection.ad Connection.push
     rw [hA]
   · rw [insert_eq_of_mem hx]
@@ -160,37 +159,49 @@ theorem Equation.linearizationWithin_eq_linearization (hs : s ∈ 𝓝 x) :
 
 /-! ## Bundle germ -/
 
-theorem _root_.OAI.Yamabe.Manifolds.Bundle.AgreesWithin.nablaW (h : B.AgreesWithin C s x)
+theorem _root_.ExoticFourSphere.Yamabe.Manifolds.Bundle.AgreesWithin.nablaW (h
+  : B.AgreesWithin C s x)
     (_hx : x ∈ s) :
     q.nablaW B A v s x = q.nablaW C A v s x := by
   exact (h.push SpinGaugeGroup.pos).covariantDerivativeWithin
 
-theorem _root_.OAI.Yamabe.Manifolds.Bundle.AgreesWithin.diracW (h : B.AgreesWithin C s x)
+theorem _root_.ExoticFourSphere.Yamabe.Manifolds.Bundle.AgreesWithin.diracW (h
+  : B.AgreesWithin C s x)
     (hx : x ∈ s) :
     q.diracWithin B A v s x = q.diracWithin C A v s x := by
   rw [diracWithin_apply, diracWithin_apply, h.nablaW hx]
 
-theorem _root_.OAI.Yamabe.Manifolds.Bundle.AgreesWithin.FplusW (h : B.AgreesWithin C s x)
+theorem _root_.ExoticFourSphere.Yamabe.Manifolds.Bundle.AgreesWithin.FplusW (h
+  : B.AgreesWithin C s x)
     (_hx : x ∈ s) :
     q.FplusWithin B A s x = q.FplusWithin C A s x := by
-  exact congrArg (DualityComponents.plusVia (q.solderForm x)) (h.push SpinGaugeGroup.adj).curvatureWithin
+  exact congrArg (DualityComponents.plusVia (q.solderForm x)) (h.push
+    SpinGaugeGroup.adj).curvatureWithin
 
-theorem _root_.OAI.Yamabe.Manifolds.Bundle.AgreesWithin.FminusW (h : B.AgreesWithin C s x)
+theorem _root_.ExoticFourSphere.Yamabe.Manifolds.Bundle.AgreesWithin.FminusW (h
+  : B.AgreesWithin C s x)
     (_hx : x ∈ s) :
     q.FminusWithin B A s x = q.FminusWithin C A s x := by
-  exact congrArg (DualityComponents.minusVia (q.solderForm x)) (h.push SpinGaugeGroup.adj).curvatureWithin
+  exact congrArg (DualityComponents.minusVia (q.solderForm x)) (h.push
+    SpinGaugeGroup.adj).curvatureWithin
 
-theorem _root_.OAI.Yamabe.Manifolds.Bundle.AgreesWithin.opW (h : B.AgreesWithin C s x) (hx : x ∈ s) :
+theorem _root_.ExoticFourSphere.Yamabe.Manifolds.Bundle.AgreesWithin.opW (h
+  : B.AgreesWithin C s x) (hx
+  : x ∈ s) :
     q.operatorWithin B z s x = q.operatorWithin C z s x := by
   unfold Equation.operatorWithin
   rw [h.FplusW hx, h.diracW hx]
 
-theorem _root_.OAI.Yamabe.Manifolds.Bundle.AgreesWithin.dPlusW (h : B.AgreesWithin C s x)
+theorem _root_.ExoticFourSphere.Yamabe.Manifolds.Bundle.AgreesWithin.dPlusW (h
+  : B.AgreesWithin C s x)
     (_hx : x ∈ s) :
     dPlusW B θ A a s x = dPlusW C θ A a s x := by
-  exact congrArg (DualityComponents.plusVia (θ x)) (h.push SpinGaugeGroup.adGauge).covariantExteriorWithin
+  exact congrArg (DualityComponents.plusVia (θ x)) (h.push
+    SpinGaugeGroup.adGauge).covariantExteriorWithin
 
-theorem _root_.OAI.Yamabe.Manifolds.Bundle.AgreesWithin.linW (h : B.AgreesWithin C s x) (hx : x ∈ s) :
+theorem _root_.ExoticFourSphere.Yamabe.Manifolds.Bundle.AgreesWithin.linW (h
+  : B.AgreesWithin C s x) (hx
+  : x ∈ s) :
     q.linearizationWithin B z dz s x = q.linearizationWithin C z dz s x := by
   unfold Equation.linearizationWithin
   rw [h.dPlusW hx, h.diracW hx]
@@ -209,7 +220,8 @@ theorem Equation.nablaW_mono (hx : x ∈ s) (hst : s ⊆ t) (hs : UniqueDiffOnLe
     (hv : B.positiveSpinors.SmoothSectionWithin 1 v t x) :
     q.nablaW B A v s x = q.nablaW B A v t x := by
   unfold Equation.nablaW
-  exact Bundle.covariantDerivativeWithin_mono_of_mem_nhdsWithin hv hx hs ht (mem_of_superset self_mem_nhdsWithin hst)
+  exact Bundle.covariantDerivativeWithin_mono_of_mem_nhdsWithin hv hx hs ht (mem_of_superset
+    self_mem_nhdsWithin hst)
 
 theorem Equation.diracWithin_mono (hx : x ∈ s) (hst : s ⊆ t) (hs : UniqueDiffOnLeaves s)
     (ht : UniqueDiffOnLeaves t)
@@ -224,7 +236,8 @@ theorem Equation.FplusWithin_mono (hx : x ∈ s) (hst : s ⊆ t) (hs : UniqueDif
     (hA : B.adjointGaugeBundle.SmoothConnectionWithin 1 A t x) :
     q.FplusWithin B A s x = q.FplusWithin B A t x := by
   unfold Equation.FplusWithin Solder.sd
-  rw [Bundle.curvatureWithin_mono_of_mem_nhdsWithin hx hs ht (mem_of_superset self_mem_nhdsWithin hst)
+  rw [Bundle.curvatureWithin_mono_of_mem_nhdsWithin hx hs ht (mem_of_superset
+    self_mem_nhdsWithin hst)
     (hB.adjointGaugeBundle.of_le le_top) hA]
 
 theorem Equation.FminusWithin_mono (hx : x ∈ s) (hst : s ⊆ t) (hs : UniqueDiffOnLeaves s)
@@ -233,7 +246,8 @@ theorem Equation.FminusWithin_mono (hx : x ∈ s) (hst : s ⊆ t) (hs : UniqueDi
     (hA : B.adjointGaugeBundle.SmoothConnectionWithin 1 A t x) :
     q.FminusWithin B A s x = q.FminusWithin B A t x := by
   unfold Equation.FminusWithin Solder.asd
-  rw [Bundle.curvatureWithin_mono_of_mem_nhdsWithin hx hs ht (mem_of_superset self_mem_nhdsWithin hst)
+  rw [Bundle.curvatureWithin_mono_of_mem_nhdsWithin hx hs ht (mem_of_superset
+    self_mem_nhdsWithin hst)
     (hB.adjointGaugeBundle.of_le le_top) hA]
 
 theorem Equation.operatorWithin_mono (hx : x ∈ s) (hst : s ⊆ t) (hs : UniqueDiffOnLeaves s)
@@ -250,14 +264,16 @@ theorem dPlusW_mono (hx : x ∈ s) (hst : s ⊆ t) (hs : UniqueDiffOnLeaves s)
     (_hB : B.RegularWithin ⊤ t x)
     (ha : ((tangentBundle X).hom B.gaugeAlgebraBundle).SmoothSectionWithin 1 a t x) :
     dPlusW B θ A a s x = dPlusW B θ A a t x := by
-  exact congrArg (DualityComponents.plusVia (θ x)) (Bundle.covariantExteriorWithin_subset _ _ hx hs hst ha.alternatingTensors_of1)
+  exact congrArg (DualityComponents.plusVia (θ x)) (Bundle.covariantExteriorWithin_subset _ _ hx
+    hs hst ha.alternatingTensors_of1)
 
 theorem Equation.linearizationWithin_mono (hx : x ∈ s) (hst : s ⊆ t) (hs : UniqueDiffOnLeaves s)
     (ht : UniqueDiffOnLeaves t)
     (hB : B.RegularWithin ⊤ t x)
     (hdz : B.configDifferences.SmoothSectionWithin 1 dz t x) :
     q.linearizationWithin B z dz s x = q.linearizationWithin B z dz t x := by
-  have hA : ((tangentBundle X).hom B.gaugeAlgebraBundle).SmoothSectionWithin 1 dz.A t x := SmoothWithin.fst hdz
+  have hA : ((tangentBundle X).hom B.gaugeAlgebraBundle).SmoothSectionWithin 1 dz.A t x :=
+    SmoothWithin.fst hdz
   have hv : B.positiveSpinors.SmoothSectionWithin 1 dz.v t x := SmoothWithin.snd hdz
   unfold Equation.linearizationWithin
   rw [dPlusW_mono hx hst hs ht hB hA,
@@ -299,7 +315,8 @@ theorem principalWithin_eq_principalOp (hs : s ∈ 𝓝 x) :
     EventuallyEq.rfl rfl EventuallyEq.rfl
 
 omit [FiniteDimensional ℝ E] in
-theorem _root_.OAI.Yamabe.Manifolds.Bundle.AgreesWithin.principalW (h : B.AgreesWithin C s x)
+theorem _root_.ExoticFourSphere.Yamabe.Manifolds.Bundle.AgreesWithin.principalW (h
+  : B.AgreesWithin C s x)
     (hx : x ∈ s) :
     principalWithin B θ A dz s x = principalWithin C θ A dz s x := by
   rw [principal_apply, principal_apply, h.dPlusW hx, h.diracW hx]
@@ -307,7 +324,8 @@ theorem _root_.OAI.Yamabe.Manifolds.Bundle.AgreesWithin.principalW (h : B.Agrees
   · rfl
   · change θ.leviCivitaWithin B.rotationBundle s x = θ.leviCivitaWithin C.rotationBundle s x
     have hb : B.rotationBundle.AgreesWithin C.rotationBundle s x := h.push SpinGaugeGroup.rot
-    have ha := Bundle.AgreesWithin.hom (Bundle.AgreesWithin.rfl (P := tangentBundle X)) (hb.push (OrthogonalAction.rot SO4 E4))
+    have ha := Bundle.AgreesWithin.hom (Bundle.AgreesWithin.rfl (P :=
+      tangentBundle X)) (hb.push (OrthogonalAction.rot SO4 E4))
     unfold Solder.leviCivitaWithin Solder.vectorLeviCivitaWithin
     rw [ha.covariantDerivativeWithin]
 
@@ -317,7 +335,8 @@ theorem principalWithin_mono (hx : x ∈ s) (hst : s ⊆ t) (hs : UniqueDiffOnLe
     (hθ : B.rotationBundle.SmoothSolderWithin ⊤ θ t x)
     (hdz : B.configDifferences.SmoothSectionWithin 1 dz t x) :
     principalWithin B θ A dz s x = principalWithin B θ A dz t x := by
-  have hA : ((tangentBundle X).hom B.gaugeAlgebraBundle).SmoothSectionWithin 1 dz.A t x := SmoothWithin.fst hdz
+  have hA : ((tangentBundle X).hom B.gaugeAlgebraBundle).SmoothSectionWithin 1 dz.A t x :=
+    SmoothWithin.fst hdz
   have hv : B.positiveSpinors.SmoothSectionWithin 1 dz.v t x := SmoothWithin.snd hdz
   rw [principal_apply, principal_apply, dPlusW_mono hx hst hs ht hB hA,
     Equation.diracWithin_mono hx hst hs ht hB hv]
@@ -330,4 +349,4 @@ theorem principalWithin_mono (hx : x ∈ s) (hst : s ⊆ t) (hs : UniqueDiffOnLe
 end Yamabe.Monopole
 
 end
-end OAI
+end ExoticFourSphere

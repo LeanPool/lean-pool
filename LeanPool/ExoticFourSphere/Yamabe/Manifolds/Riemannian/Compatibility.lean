@@ -12,11 +12,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Bundle
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Exponential
 
-namespace OAI
-
 /-!
 # Metric compatibility of vector bundle connections
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -26,7 +26,6 @@ namespace Yamabe.Manifolds
 open Filter Set Topology
 open scoped Yamabe.NormedInstances
 
-set_option autoImplicit false
 
 variable {X : Type*} [TopologicalSpace X] [Space X]
   {E : Type*} [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -34,7 +33,8 @@ variable {X : Type*} [TopologicalSpace X] [Space X]
   {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
   {x : X} {s : Set X}
 
-lemma VectorConnection.gram_apply (A : VectorConnection X V) (x : X) (z : E) (h : Gram V) (u v : V) :
+lemma VectorConnection.gram_apply (A : VectorConnection X V) (x : X) (z : E) (h : Gram V) (u v
+  : V) :
     A.gram x z h u v = -(h (A x z u) v + h u (A x z v)) := by
   change (0 : ℝ) - h u (A x z v) - h (A x z u) v = _
   abel
@@ -61,7 +61,8 @@ lemma covariantDerivativeWithin_gram (P : VectorBundle X V) (A : VectorConnectio
     P.gram.covariantDerivativeWithin A.gram g s x z u v =
       P.gram.covariantDerivativeWithin 0 g s x z u v - (g x (A x z u) v + g x u (A x z v)) := by
   nth_rw 1 [← zero_add A.gram]
-  rw [covariantDerivativeWithin_add_conn, add_apply, add_apply, add_apply, ContinuousLinearMap.flip_apply,
+  rw [covariantDerivativeWithin_add_conn, add_apply, add_apply, add_apply,
+    ContinuousLinearMap.flip_apply,
     VectorConnection.gram_apply, sub_eq_add_neg]
 
 private lemma exists_section_with_value (P : VectorBundle X V) (s : Set X) (x : X) (v : V) :
@@ -75,11 +76,13 @@ variable [RegularModel X 1]
 
 lemma diffWithin_pairing {v w : X → V}
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.frame x x = 1)
-    (hg : P.gram.SmoothSectionWithin 1 g s x) (hv : P.SmoothSectionWithin 1 v s x) (hw : P.SmoothSectionWithin 1 w s x)
+    (hg : P.gram.SmoothSectionWithin 1 g s x) (hv : P.SmoothSectionWithin 1 v s x) (hw
+      : P.SmoothSectionWithin 1 w s x)
     (A : VectorConnection X V) (z : E) :
     diffWithin (fun y => g y (v y) (w y)) s x z =
       P.gram.covariantDerivativeWithin A.gram g s x z (v x) (w x) +
-      g x (P.covariantDerivativeWithin A v s x z) (w x) + g x (v x) (P.covariantDerivativeWithin A w s x z) := by
+      g x (P.covariantDerivativeWithin A v s x z) (w x) + g x (v x) (P.covariantDerivativeWithin
+        A w s x z) := by
   have hd : P.dual.frame x x = 1 := by
     rw [frame_hom, hP]
     ext; rfl
@@ -100,7 +103,8 @@ lemma covariantDerivativeWithin_gram_pull {a : X → V →L[ℝ] W}
   obtain ⟨V, hV, rfl⟩ := exists_section_with_value P s x v
   have h1 := diffWithin_pairing hx hs hP (hh.gram_pull ha) hU hV A z
   have h2 := diffWithin_pairing hx hs hQ hh (ha.clm_apply hU) (ha.clm_apply hV) B z
-  rw [covariantDerivativeWithin_apply hx hs hP hQ ha hU A B z, covariantDerivativeWithin_apply hx hs hP hQ ha hV A B z,
+  rw [covariantDerivativeWithin_apply hx hs hP hQ ha hU A B z, covariantDerivativeWithin_apply
+    hx hs hP hQ ha hV A B z,
     map_add, add_apply, map_add] at h2
   have aux {p q r s t u : ℝ} (e : p + q + r = s + (t + q) + (u + r)) : p = s + t + u := by
     linarith
@@ -110,7 +114,8 @@ lemma covariantDerivativeWithin_gram_symm
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.frame x x = 1)
     (hg : P.SmoothFiberMetricWithin 1 g s x)
     (A : VectorConnection X V) (z : E) (u v : V) :
-    P.gram.covariantDerivativeWithin A.gram g s x z u v = P.gram.covariantDerivativeWithin A.gram g s x z v u := by
+    P.gram.covariantDerivativeWithin A.gram g s x z u v = P.gram.covariantDerivativeWithin
+      A.gram g s x z v u := by
   obtain ⟨U, hU, rfl⟩ := exists_section_with_value P s x u
   obtain ⟨V, hV, rfl⟩ := exists_section_with_value P s x v
   have e := diffWithin_congr hx (f := fun y => g y (U y) (V y))
@@ -156,7 +161,8 @@ lemma gram_parallel_pullWithin
     (hf : SmoothWithin 1 f t y) (hm : ∀ᶠ z in 𝓝[t] y, f z ∈ s)
     (hg : P.gram.SmoothSectionWithin 1 g s (f y))
     (hmtr : P.gram.covariantDerivativeWithin A.gram g s (f y) = 0) :
-    (P.pull f).gram.covariantDerivativeWithin (VectorConnection.gram (Connection.pullWithin f t A)) (g ∘ f) t y = 0 := by
+    (P.pull f).gram.covariantDerivativeWithin (VectorConnection.gram (Connection.pullWithin f t
+      A)) (g ∘ f) t y = 0 := by
   have h := covariantDerivativeWithin_pullWithin' (A := A.gram) hy ht hs hf hm hg
   rw [Connection.pullWithin, hmtr, ContinuousLinearMap.zero_comp] at h
   exact h
@@ -167,7 +173,8 @@ lemma covariantDerivativeWithin_gram_equiv
     [CompleteSpace V]
     (P : Bundle X G) (A : Connection X G) (ρ : G →G (V ≃L[ℝ] V))
     (s : Set X) (g : Gram V) (hρ : ∀ a u v, g (ρ a u) (ρ a v) = g u v) :
-    (P.push ρ).gram.covariantDerivativeWithin (VectorConnection.gram (Connection.push ρ A)) (fun _ => g) s = 0 := by
+    (P.push ρ).gram.covariantDerivativeWithin (VectorConnection.gram (Connection.push ρ A)) (fun
+      _ => g) s = 0 := by
   have h := covariantDerivativeWithin_equiv₂ P A ρ ρ 1 s g hρ
   have h0 : Connection.push (1 : G →G (ℝ ≃L[ℝ] ℝ)) A = 0 := by
     funext y
@@ -192,4 +199,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

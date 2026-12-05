@@ -10,9 +10,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Localization.EnergyDensity
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.GeometricBounds
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.EquationConstructionDef
 
-namespace OAI
+/-!
+# Localization: Energy Hypotheses
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 @[expose] public noncomputable section
 
@@ -39,4 +42,4 @@ end Yamabe.Localization.Energy
 
 end
 
-end OAI
+end ExoticFourSphere

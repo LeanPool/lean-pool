@@ -6,11 +6,11 @@ Authors: OpenAI
 module
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.FiberTransport
 
-namespace OAI
-
 /-!
 # Computation and continuity of transport
 -/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Fredholm.SignBundle
@@ -37,8 +37,8 @@ theorem Converges.congr_cast {l : Filter X} {f g : X → B} {s : ∀ i, P (f i)}
     rwa [← he.choose]
   filter_upwards [e, hs.agrees] with i he hi
   rw [← he.choose_spec]
-
-  have aux {a c : B} (h : a = c) (x : P a) : D.identify b c (signCast P h x) = D.identify b a x := by
+  have aux {a c : B} (h : a = c) (x : P a) : D.identify b c (signCast P h x) = D.identify b a x
+    := by
     subst c; rfl
   exact (aux _ _).trans hi
 
@@ -77,7 +77,8 @@ theorem lim_transportBetween {l : Filter X} {F : X → I → B}
     (h : ∀ i, Tendsto (Function.uncurry F) (l ×ˢ 𝓝 i) (𝓝 (f i)))
     (a b : I) {o : P (f a)} {s : ∀ x, P (F x a)}
     (hs : D.Converges l (F · a) s (f a) o) :
-    D.Converges l (F · b) (fun x => D.transportBetween (F x) a b (s x)) (f b) (D.transportBetween f a b o) := by
+    D.Converges l (F · b) (fun x => D.transportBetween (F x) a b (s x)) (f b)
+      (D.transportBetween f a b o) := by
   refine lift_lim hd l F f h (fun x i => D.transportBetween (F x) a i (s x)) _ ?_
     (hd.transportBetween hf hg a o) a b ?_
   · exact hF.mono fun x h => hd.transportBetween h.1 h.2 a _
@@ -120,7 +121,8 @@ theorem Coherent.segmentTransport_self (hd : D.Coherent) {a : B} (ha : D.admissi
 variable [ContinuousAdd B] [ContinuousSMul ℝ B]
 
 omit [∀ b, Torsor ℤˣ (P b)] in
-theorem _root_.OAI.Yamabe.Fredholm.mixI_continuous (x y : B) : Continuous (segmentAt x y) := by
+theorem _root_.ExoticFourSphere.Yamabe.Fredholm.mixI_continuous (x y : B)
+  : Continuous (segmentAt x y) := by
   unfold segmentAt
   fun_prop
 
@@ -130,7 +132,8 @@ theorem Coherent.lim_segmentTransport (hd : D.Coherent)
     (hg : Tendsto g l (𝓝 y))
     (h : ∀ t, D.admissible (segmentAt x y t))
     (hfg : ∀ᶠ i in l, ∀ t, D.admissible (segmentAt (f i) (g i) t)) :
-    D.Converges l g (fun i => D.segmentTransport (f i) (g i) (s i)) y (D.segmentTransport x y o) := by
+    D.Converges l g (fun i => D.segmentTransport (f i) (g i) (s i)) y (D.segmentTransport x y o)
+      := by
   have hc (t : I) : Tendsto (Function.uncurry fun i => segmentAt (f i) (g i))
       (l ×ˢ 𝓝 t) (𝓝 (segmentAt x y t)) := by
     have ht : Tendsto (fun p : X × I => (p.2 : ℝ)) (l ×ˢ 𝓝 t) (𝓝 (t : ℝ)) :=
@@ -138,7 +141,8 @@ theorem Coherent.lim_segmentTransport (hd : D.Coherent)
     exact ((tendsto_const_nhds.sub ht).smul (hs.tends.comp tendsto_fst)).add
       (ht.smul (hg.comp tendsto_fst))
   have h0 := hs.cast (fun i => (mixI_zero (f i) (g i)).symm) (mixI_zero x y).symm
-  have h1 := hd.lim_pathTransport (mixI_continuous x y) h (hfg.mono fun i e => ⟨mixI_continuous _ _,e⟩)
+  have h1 := hd.lim_pathTransport (mixI_continuous x y) h (hfg.mono fun i e =>
+    ⟨mixI_continuous _ _,e⟩)
     hc h0
   exact h1.cast (fun i => mixI_one (f i) (g i)) (mixI_one x y)
 
@@ -156,7 +160,8 @@ theorem Coherent.segmentTransport_triangle (hd : D.Coherent) (a b c : B)
   have ha : D.admissible a := by simpa using h 0 0
   have he := (on_univ_iff.mp (hd.radial o ha (mixI_continuous b c).continuousOn
       (fun i _ => h i))).segmentTransport hd (a := b) (b := c) rfl
-  have hc {x y : B} (h : x = y) : signCast P h (D.segmentTransport a x o) = D.segmentTransport a y o := by
+  have hc {x y : B} (h : x = y) : signCast P h (D.segmentTransport a x o)
+    = D.segmentTransport a y o := by
     subst y; rfl
   rwa [hc, hc] at he
 
@@ -166,4 +171,4 @@ end Yamabe.Fredholm.SignBundle
 
 end
 
-end OAI
+end ExoticFourSphere

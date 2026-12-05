@@ -7,16 +7,16 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.SpectralAnalysis.Spectral
 
-namespace OAI
-
 /-!
 # Full trace spectral splitting
 -/
 
+namespace ExoticFourSphere
+
 namespace Yamabe.TorusCap.SpectralAnalysis
 public noncomputable section
 
-open Monopole Manifolds Sobolev OAI.Yamabe.Boundary Spectrum
+open Monopole Manifolds Sobolev ExoticFourSphere.Yamabe.Boundary Spectrum
 open Gauge (gaugeOrder)
 open TangentialTrace (SpectralComponent projection grad energyB)
 open FullTrace (plus minus lowMode ofTan tan reflect)
@@ -35,7 +35,8 @@ lemma ft_twice (t s u) :
 lemma ft_disjoint (t) {s r} (h : Disjoint s r) (u) :
     FullTrace.spectral t s (FullTrace.spectral t r u) = 0 :=
   Modes.ext_block fun k => by
-    rw [block_ft, block_ft, spectralProjection_disjoint (BoundaryFiber.hessianBlock_symm t k) h, map_zero]
+    rw [block_ft, block_ft, spectralProjection_disjoint (BoundaryFiber.hessianBlock_symm t k) h,
+      map_zero]
 
 lemma ft_l2inner (t s) (u v : FullTrace) :
     (∫ y, ⟪(FullTrace.spectral t s u).eval y, v.eval y⟫) =
@@ -115,10 +116,12 @@ lemma lowMode_plus (t : TorusAngles) (u : FullTrace) : lowMode t (plus t u) = 0 
 lemma lowMode_minus (t : TorusAngles) (u : FullTrace) : lowMode t (minus t u) = 0 := by
   rw [FullTrace.lowMode_def, FullTrace.minus_def, ft_disjoint t ms.symm]
 
-lemma lowMode_lowMode (t : TorusAngles) (u : FullTrace) : lowMode t (lowMode t u) = lowMode t u := by
+lemma lowMode_lowMode (t : TorusAngles) (u : FullTrace) : lowMode t (lowMode t u) = lowMode t u
+  := by
   rw [FullTrace.lowMode_def, ft_twice]
 
-lemma plus_minus_lowMode (t : TorusAngles) (u : FullTrace) : plus t u + minus t u + lowMode t u = u :=
+lemma plus_minus_lowMode (t : TorusAngles) (u : FullTrace) : plus t u + minus t u + lowMode t u
+  = u :=
   Modes.ext_block fun k => by
     rw [map_add, map_add, block_plus, block_minus, block_lowMode,
       spectralProjection_pos_neg_zero (BoundaryFiber.hessianBlock_symm t k)]
@@ -134,4 +137,4 @@ lemma lowMode_eq_self_iff (t : TorusAngles) (u : FullTrace) :
 end
 end Yamabe.TorusCap.SpectralAnalysis
 
-end OAI
+end ExoticFourSphere

@@ -17,7 +17,7 @@ open scoped Topology ContDiff unitInterval
 
 noncomputable section
 
-namespace OAI.Analysis.LocalFlow
+namespace ExoticFourSphere.Analysis.LocalFlow
 
 universe u v
 
@@ -29,10 +29,13 @@ abbrev timeInterval := Icc (-2 : ℝ) 2
 
 instance : Fact ((0 : ℝ) ∈ Ioo (-2 : ℝ) 2) := ⟨by simp⟩
 
+/-- Clamp time defined by `⟨projIcc (-2 : ℝ) 2 (by norm_num), continuous_projIcc⟩`. -/
 def clampTime : C(ℝ, ↥timeInterval) := ⟨projIcc (-2 : ℝ) 2 (by norm_num), continuous_projIcc⟩
 
+/-- Abbreviation for `C(timeInterval, E)`. -/
 abbrev Curve (E : Type*) [TopologicalSpace E] := C(timeInterval, E)
 
+/-- Extend curve defined by `P.comp clampTime`. -/
 def extendCurve (P : Curve E) : ℝ → E := P.comp clampTime
 
 omit [NormedSpace ℝ E] in
@@ -53,6 +56,7 @@ section
 
 variable [CompleteSpace E] [CompleteSpace F]
 
+/-- Primitive defined by `∫ u in (0 : ℝ)..x, extendCurve P u`. -/
 def primitive (P : Curve E) (x : ℝ) := ∫ u in (0 : ℝ)..x, extendCurve P u
 
 lemma hasDerivAt_primitive (P : Curve E) (x : ℝ) : HasDerivAt (primitive P) (extendCurve P x) x :=
@@ -88,6 +92,7 @@ lemma primitive_zero (P : Curve E) : primitive P 0 = 0 := by simp [primitive]
 
 end
 
+/-- Const curve defined by `ContinuousLinearMap.const _ _`. -/
 def constCurve : E →L[ℝ] Curve E := ContinuousLinearMap.const _ _
 
 lemma constCurve_apply (e : E) (t) : constCurve e t = e := rfl
@@ -109,4 +114,4 @@ def pairCurves : Curve E × Curve F →L[ℝ] Curve (E × F) :=
 lemma pairCurves_apply (p : Curve E × Curve F) (x : timeInterval) :
     pairCurves p x = (p.1 x, p.2 x) := rfl
 
-end OAI.Analysis.LocalFlow
+end ExoticFourSphere.Analysis.LocalFlow

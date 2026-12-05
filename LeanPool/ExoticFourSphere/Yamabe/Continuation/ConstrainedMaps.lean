@@ -8,8 +8,6 @@ public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import Mathlib.Topology.Metrizable.ContinuousMap
 public import Mathlib.Topology.UnitInterval
 
-namespace OAI
-
 /-!
 # Maps pinned on a subspace
 
@@ -18,6 +16,8 @@ This file defines `RelativeMap S G` and its specializations `BasedMap`, `BasedPa
 allow the rational cohomology calculation around the based gauge group
 to exploit ordinary principal bundles.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -30,6 +30,7 @@ variable {X : Type*} [TopologicalSpace X]
 
 /-- Continuous maps sending `S` to the identity; compact-open topology below. -/
 structure RelativeMap (S : Set X) (G : Type*) [TopologicalSpace G] [Group G] where
+  /-- Val of `RelativeMap`, of type `C(X, G)`. -/
   val : C(X, G)
   eq_one_on : ∀ x ∈ S, val x = 1
 
@@ -166,7 +167,8 @@ def BasedPath.endpoint : BasedPath G →ₜ* G :=
 /-- Forget one of the two loop endpoint conditions. -/
 def Loop.incl : Loop G →ₜ* BasedPath G where
   toFun f := ⟨f.val, by rintro _ rfl; exact f.apply_zero⟩
-  continuous_toFun := RelativeMap.continuous_of_uncurry (show Continuous (fun p : Loop G × I => p.1 p.2)
+  continuous_toFun := RelativeMap.continuous_of_uncurry (show Continuous (fun p : Loop G × I =>
+    p.1 p.2)
     from continuous_eval)
   map_one' := rfl
   map_mul' _ _ := rfl
@@ -198,4 +200,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

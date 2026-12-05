@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ExtensionDomains
 public import Mathlib.Analysis.Calculus.TangentCone.Real
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ExtensionSeeley
 
-namespace OAI
-
 /-!
 # Wedges and extension from them
 
@@ -23,6 +21,8 @@ wrong side of that face, moving along the common inward vector to a sample
 on the right side automatically preserves the other inequalities. No
 assumption that faces are linearly independent.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -162,7 +162,8 @@ theorem prod {s' : Set F} {x' : F} (hs : IsWedgeAt s x) (hs' : IsWedgeAt s' x') 
 
 end IsWedgeAt
 
-theorem ParametricOn.inter (hf : ParametricOn n f u s) (ht : IsOpen t) : ParametricOn n f u (s ∩ t) :=
+theorem ParametricOn.inter (hf : ParametricOn n f u s) (ht : IsOpen t)
+  : ParametricOn n f u (s ∩ t) :=
   ⟨fun p hp => (hf.1 p hp).mono inter_subset_left, fun k hk =>
     ((hf.2 k hk).mono (prod_mono Subset.rfl inter_subset_left)).congr
       (fun _ hz => iteratedFDerivWithin_inter_open ht hz.2.2)⟩
@@ -260,4 +261,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -23,8 +23,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentFrame
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinFull
 import Mathlib.Tactic.Module
 
-namespace OAI
-
 /-!
 # round sphere curvature
 
@@ -36,6 +34,8 @@ metric has sectional curvature 1. By naturality, so does any metric from a
 sphere package on X. Finally read off the associated solder Levi Civita
 curvature form and take the scalar trace.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -128,7 +128,8 @@ theorem curvatureW_normed [FiniteDimensional ℝ E] (g : Riemannian E)
       fderivWithin ℝ A s x u v w - fderivWithin ℝ A s x v u w +
       (A x u (A x v w) - A x v (A x u w)) := by
   dsimp only
-  rw [Riemannian.curvatureWithin_apply, tangentBundle_self, Bundle.one_curvatureWithin_apply, drW_normed_of1 _ hs, Lie.ad_gl]
+  rw [Riemannian.curvatureWithin_apply, tangentBundle_self, Bundle.one_curvatureWithin_apply,
+    drW_normed_of1 _ hs, Lie.ad_gl]
   rfl
 
 end Yamabe.RoundSphere.ConformalGeometry
@@ -172,7 +173,8 @@ variable {X : Type} [TopologicalSpace X] [Space X] [Model X E4] [RegularModel X 
   {P : Bundle X SO4} (r : RoundGeometry P)
 
 theorem localCurv (p : StereographicCharts X)
-    (h : ∀ x : E4, ∃ a : SO4, ∀ v, r.solderForm (p.f x) (diff p.f x v) = conformalFactor x • SO4.val a v)
+    (h : ∀ x : E4, ∃ a : SO4, ∀ v, r.solderForm (p.f x) (diff p.f x v)
+      = conformalFactor x • SO4.val a v)
     (x : X) (hx : x ∈ p.region) (u v w : E4) :
     r.g.curvature x u v w = r.g x v w • u - r.g x u w • v := by
   have hi (y : E4) : (diff p.f y).IsInvertible :=
@@ -188,7 +190,8 @@ theorem localCurv (p : StereographicCharts X)
   have hs : gₛ.SmoothMetric 1 := by
     rw [← he]
     intro y
-    exact Bundle.SmoothFiberMetricAt.pullRiem ((hg _).of_le le_top) ((p.smooth y).of_le le_top) (hi y).injective
+    exact Bundle.SmoothFiberMetricAt.pullRiem ((hg _).of_le le_top) ((p.smooth y).of_le le_top)
+      (hi y).injective
   rw [← p.range] at hx
   obtain ⟨y, rfl⟩ := hx
   obtain ⟨u, rfl⟩ := (hi y).surjective u
@@ -229,9 +232,9 @@ public theorem scalar (x : X) : r.g.scalar x = 12 := by
 end Yamabe.RoundSphere.ConformalGeometry
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 
@@ -259,4 +262,4 @@ end Yamabe.RoundSphere.RoundGeometry
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,14 +7,13 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.Pushout
 
-namespace OAI
+/-! Finite batches of pieces. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Finite batches of pieces. -/
-
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -45,7 +44,8 @@ variable {g : ∀ i, A i → U i} {x : ∀ i, B i → V i} {y : ∀ i, U i → V
 omit [∀ i, TopologicalSpace (A i)] in
 lemma GluedEmbeddings.sigmaMap (p : ∀ i, GluedEmbeddings (f i) (g i) (x i) (y i)) :
     GluedEmbeddings (sigmaMap f) (sigmaMap g) (sigmaMap x) (sigmaMap y) := by
-  refine ⟨ContinuousInjection.sigmaMap fun i => (p i).leftInjection, ContinuousInjection.sigmaMap fun i => (p i).rightInjection,?_⟩
+  refine ⟨ContinuousInjection.sigmaMap fun i => (p i).leftInjection,
+    ContinuousInjection.sigmaMap fun i => (p i).rightInjection,?_⟩
   rintro ⟨i, u⟩ ⟨j, v⟩
   constructor
   · intro e
@@ -59,7 +59,8 @@ lemma GluedEmbeddings.sigmaMap (p : ∀ i, GluedEmbeddings (f i) (g i) (x i) (y 
 lemma CompactPushout.sigmaMap (p : ∀ i, CompactPushout (f i) (g i) (x i) (y i)) :
     CompactPushout (sigmaMap f) (sigmaMap g) (sigmaMap x) (sigmaMap y) := by
   refine ⟨GluedEmbeddings.sigmaMap fun i => (p i).toGluedEmbeddings,
-    ContinuousInjection.sigmaMap fun i => (p i).leftInterface, ContinuousInjection.sigmaMap fun i => (p i).rightInterface,?_⟩
+    ContinuousInjection.sigmaMap fun i => (p i).leftInterface, ContinuousInjection.sigmaMap fun
+      i => (p i).rightInterface,?_⟩
   rintro ⟨i, t⟩
   rcases (p i).cover t with ⟨u, rfl⟩|⟨v, rfl⟩
   · exact .inl ⟨⟨i, u⟩, rfl⟩
@@ -93,4 +94,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

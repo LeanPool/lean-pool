@@ -8,9 +8,9 @@ module
 public import Mathlib.Topology.Separation.Hausdorff
 public import LeanPool.ExoticFourSphere.Yamabe.Degree.IsolatedClusters
 
-namespace OAI
-
 /-! Upper compactness of moving solution sets. -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -41,7 +41,7 @@ theorem comp {q : Q} {g : Q → P} (h : UpperCompact k (g q)) (hg : ContinuousAt
 
 /-- From local data along one compact fiber to a neighborhood of the fiber. -/
 theorem eventually_forall {r : P → X → Prop} (h : UpperCompact k p)
-    (hr : ∀ x ∈ k p, ∀ᶠ w in 𝓝 (p,x), r w.1 w.2) :
+    (hr : ∀ x ∈ k p, ∀ᶠ w in 𝓝 (p, x), r w.1 w.2) :
     ∀ᶠ q in 𝓝 p, ∀ x ∈ k q, r q x := by
   let W := interior {w : P × X | r w.1 w.2}
   have hin : {p} ×ˢ k p ⊆ W := by
@@ -52,7 +52,8 @@ theorem eventually_forall {r : P → X → Prop} (h : UpperCompact k p)
     generalized_tube_lemma isCompact_singleton h.1 isOpen_interior hin
   filter_upwards [hu.mem_nhds (hp (mem_singleton p)), h.2 v hv hk] with q hq hq'
   intro x hx
-  exact (interior_subset (hsub (show (q,x) ∈ u ×ˢ v from ⟨hq,hq' hx⟩)) : (q,x) ∈ {w : P × X | r w.1 w.2})
+  exact (interior_subset (hsub (show (q,x) ∈ u ×ˢ v from ⟨hq,hq' hx⟩)) : (q,x) ∈ {w
+    : P × X | r w.1 w.2})
 
 theorem image {f : P → X → Y} (h : UpperCompact k p)
     (hf : ∀ x ∈ k p, ContinuousAt (fun w : P × X => f w.1 w.2) (p,x)) :
@@ -68,7 +69,7 @@ theorem image {f : P → X → Y} (h : UpperCompact k p)
 /-- Closed conditions near the compact fiber cut out upper compact subfamilies.
 The hypothesis says non-membership is open at all relevant points. -/
 theorem inter {s : P → Set X} (h : UpperCompact k p)
-    (hs : ∀ x ∈ k p, x ∉ s p → ∀ᶠ w in 𝓝 (p,x), w.2 ∉ s w.1) :
+    (hs : ∀ x ∈ k p, x ∉ s p → ∀ᶠ w in 𝓝 (p, x), w.2 ∉ s w.1) :
     UpperCompact (fun q => k q ∩ s q) p := by
   have hs' : k p ∩ s p = k p ∩ closure (s p) := by
     apply Subset.antisymm (inter_subset_inter_right _ subset_closure)
@@ -106,7 +107,8 @@ theorem biUnion_finset {ι : Type*} (t : Finset ι) {k : ι → P → Set X}
     exact const p isCompact_empty
   | @insert i t _ ih =>
     simpa only [Finset.set_biUnion_insert] using
-      union (hk i (Finset.mem_insert_self _ _)) (ih (fun j hj => hk j (Finset.mem_insert_of_mem hj)))
+      union (hk i (Finset.mem_insert_self _ _)) (ih (fun j hj =>
+        hk j (Finset.mem_insert_of_mem hj)))
 
 /-- The total space over a compact set is compact. -/
 theorem compact_biUnion {K : Set P} (hK : IsCompact K) (h : ∀ q ∈ K, UpperCompact k q) :
@@ -184,4 +186,4 @@ end Yamabe.Degree
 
 end
 
-end OAI
+end ExoticFourSphere

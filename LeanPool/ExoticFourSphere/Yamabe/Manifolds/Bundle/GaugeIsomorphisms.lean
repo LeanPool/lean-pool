@@ -8,9 +8,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothVariants
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Combined
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 
-namespace OAI
-
 /-! # Rotation/adjoint projections and Gauge API -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -21,12 +21,14 @@ variable {X Y : Type}
 
 section
 
-@[simp] theorem rotationBundle_one : (1 : Bundle X SpinGaugeGroup).rotationBundle = 1 := push_one SpinGaugeGroup.rot
+@[simp] theorem rotationBundle_one : (1 : Bundle X SpinGaugeGroup).rotationBundle = 1 :=
+  push_one SpinGaugeGroup.rot
 
 theorem rotationBundle_pull (B : Bundle X SpinGaugeGroup) (f : Y → X) :
     (B.pull f).rotationBundle = B.rotationBundle.pull f := rfl
 
-@[simp] theorem adjointGaugeBundle_one : (1 : Bundle X SpinGaugeGroup).adjointGaugeBundle = 1 := push_one SpinGaugeGroup.adj
+@[simp] theorem adjointGaugeBundle_one : (1 : Bundle X SpinGaugeGroup).adjointGaugeBundle = 1 :=
+  push_one SpinGaugeGroup.adj
 
 theorem adjointGaugeBundle_pull (B : Bundle X SpinGaugeGroup) (f : Y → X) :
     (B.pull f).adjointGaugeBundle = B.adjointGaugeBundle.pull f := rfl
@@ -51,7 +53,8 @@ theorem RegularWithin.adjointGaugeBundle (h : B.RegularWithin n s x) :
 
 @[aos]
 theorem SmoothBundleMapWithin.adjointGaugeBundle (h : B.SmoothBundleMapWithin C n u s x) :
-    B.adjointGaugeBundle.SmoothBundleMapWithin C.adjointGaugeBundle n (SpinGaugeGroup.adj ∘ u) s x :=
+    B.adjointGaugeBundle.SmoothBundleMapWithin C.adjointGaugeBundle n (SpinGaugeGroup.adj ∘ u) s
+      x :=
   h.push SpinGaugeGroup.adj
 
 end
@@ -88,11 +91,13 @@ theorem GaugeOn.one : B.GaugeOn B n (fun _ => 1) s :=
 
 theorem Gauge.mul (hu : C.Gauge D n u) (hv : B.Gauge C n v) :
     B.Gauge D n (fun x => u x * v x) :=
-  ⟨hu.smoothBundleMap.mul hv.smoothBundleMap, fun x => by simp [hu.rotationBundle, hv.rotationBundle]⟩
+  ⟨hu.smoothBundleMap.mul hv.smoothBundleMap, fun x => by simp [hu.rotationBundle,
+    hv.rotationBundle]⟩
 
 theorem GaugeOn.mul (hu : C.GaugeOn D n u s) (hv : B.GaugeOn C n v s) :
     B.GaugeOn D n (fun x => u x * v x) s :=
-  ⟨hu.smoothBundleMapOn.mul hv.smoothBundleMapOn, fun x hx => by simp [hu.rotationBundle x hx, hv.rotationBundle x hx]⟩
+  ⟨hu.smoothBundleMapOn.mul hv.smoothBundleMapOn, fun x hx => by simp [hu.rotationBundle x hx,
+    hv.rotationBundle x hx]⟩
 
 theorem Gauge.inv (hu : B.Gauge C n u) :
     C.Gauge B n (fun x => (u x)⁻¹) :=
@@ -123,4 +128,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

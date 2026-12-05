@@ -13,8 +13,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Fredholm.LinearSign
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 
-namespace OAI
-
 /-!
 Comparison of solder fields by rotations. Two invertible solder
 fields inducing the same oriented metric differ by a unique rotation.
@@ -23,6 +21,8 @@ bundles) give a regular bundle isomorphism, without needing further
 assumptions on the bundles. This characterization also works if one
 or both bundles are trivial.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -42,7 +42,8 @@ def compare (θ σ : Solder X E4) (x : X) : SO4 :=
   Classical.epsilon fun k ↦ SO4.mat k ∘L θ x = σ x
 
 private lemma exists_mat {A : E4 →L[ℝ] E4} (ha : IsGramIso (Gram.std E4) (Gram.std E4) A)
-    (hp : LinearOrientation.Pos (LinearOrientation.coordinateOrientation 4) (LinearOrientation.coordinateOrientation 4) A) : ∃ k : SO4, SO4.mat k = A := by
+    (hp : LinearOrientation.Pos (LinearOrientation.coordinateOrientation 4)
+      (LinearOrientation.coordinateOrientation 4) A) : ∃ k : SO4, SO4.mat k = A := by
   have hn (x) : ‖A x‖ = ‖x‖ := by
     rw [← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _),
       ← real_inner_self_eq_norm_sq, ← real_inner_self_eq_norm_sq]
@@ -60,7 +61,8 @@ lemma rotate_compare (θ σ : Solder X E4)
     simp only [A, ContinuousLinearMap.comp_apply, hθ.inverse_apply_self]
   have hu : IsGramIso (θ.metric x) (Gram.std E4) (θ x) := .of_pull _ hθ
   have hv : IsGramIso (θ.metric x) (Gram.std E4) (σ x) := hm.symm ▸ IsGramIso.of_pull _ hσ
-  have hp : LinearOrientation.Pos (θ.orient x) (LinearOrientation.coordinateOrientation 4) (A ∘L θ x) := by
+  have hp : LinearOrientation.Pos (θ.orient x) (LinearOrientation.coordinateOrientation 4) (A ∘L
+    θ x) := by
     rw [he, ho]
     exact σ.pos_orient hσ
   obtain ⟨k, hk⟩ := exists_mat (hv.comp hu.inverse) (hp.of_comp_right (θ.pos_orient hθ))
@@ -80,7 +82,8 @@ local notation "ρ" => OrthogonalAction.rot SO4 E4
 
 omit [Model X E] in
 lemma smoothBundleMapWithin_iff_smoothSectionWithin_mat (P Q : Bundle X SO4) {k : X → SO4} :
-    P.SmoothBundleMapWithin Q n k s x ↔ ((P.push ρ).hom (Q.push ρ)).SmoothSectionWithin n (fun y ↦ SO4.mat (k y)) s x := by
+    P.SmoothBundleMapWithin Q n k s x ↔ ((P.push ρ).hom (Q.push ρ)).SmoothSectionWithin n (fun y
+      ↦ SO4.mat (k y)) s x := by
   rw [Bundle.SmoothBundleMapWithin, SO4.sw_iff]
   rfl
 
@@ -118,12 +121,15 @@ lemma RegularWithin.smoothBundleMapWithin_compare (hθ : P.SmoothSolderWithin n 
   filter_upwards [hθ.2, hσ.2, hm, ho] with y hy hy' he he'
     using θ.rotate_compare σ hy hy' he he'
 
-lemma RegularAt.smoothBundleMapAt_compare (hθ : P.SmoothSolderAt n θ x) (hσ : Q.SmoothSolderAt n σ x)
+lemma RegularAt.smoothBundleMapAt_compare (hθ : P.SmoothSolderAt n θ x) (hσ
+  : Q.SmoothSolderAt n σ x)
     (hm : θ.metric =ᶠ[𝓝 x] σ.metric) (ho : θ.orient =ᶠ[𝓝 x] σ.orient) :
     P.SmoothBundleMapAt Q n (θ.compare σ) x :=
-  hθ.smoothBundleMapWithin_compare hσ (hm.filter_mono nhdsWithin_le_nhds) (ho.filter_mono nhdsWithin_le_nhds)
+  hθ.smoothBundleMapWithin_compare hσ (hm.filter_mono nhdsWithin_le_nhds) (ho.filter_mono
+    nhdsWithin_le_nhds)
 
-lemma RegularOn.smoothBundleMapOn_compare (hθ : P.SmoothSolderOn n θ s) (hσ : Q.SmoothSolderOn n σ s)
+lemma RegularOn.smoothBundleMapOn_compare (hθ : P.SmoothSolderOn n θ s) (hσ
+  : Q.SmoothSolderOn n σ s)
     (hm : EqOn θ.metric σ.metric s) (ho : EqOn θ.orient σ.orient s) :
     P.SmoothBundleMapOn Q n (θ.compare σ) s := by
   intro x hx
@@ -143,7 +149,8 @@ lemma RegularOn.exists_rotate_eq_one (hθ : θ.RegularOn 1 n s) (hσ : σ.Regula
     (hm : EqOn θ.metric σ.metric s) (ho : EqOn θ.orient σ.orient s) :
     ∃ k : X → SO4, SmoothOn n k s ∧ EqOn (θ.rotate k) σ s := by
   obtain ⟨k, hk, he⟩ := hθ.exists_rotate_eq (P := 1) (Q := 1) hσ hm ho
-  exact ⟨k, by simpa [Bundle.SmoothBundleMapOn, Bundle.SmoothBundleMapWithin, SmoothOn] using hk, he⟩
+  exact ⟨k, by simpa [Bundle.SmoothBundleMapOn, Bundle.SmoothBundleMapWithin,
+    SmoothOn] using hk, he⟩
 
 end
 
@@ -170,7 +177,8 @@ lemma RegularFamilyWithin.smoothBundleMapWithin_compare (hθ : P.SolderFamilyWit
       (θ z.1).metric z.2 = (σ z.1).metric z.2)
     (ho : ∀ᶠ z in 𝓝[insert (t, x) (Prod.snd ⁻¹' s)] (t, x),
       (θ z.1).orient z.2 = (σ z.1).orient z.2) :
-    (P.pull Prod.snd).SmoothBundleMapWithin (Q.pull Prod.snd) n (fun z ↦ (θ z.1).compare (σ z.1) z.2)
+    (P.pull Prod.snd).SmoothBundleMapWithin (Q.pull Prod.snd) n (fun z ↦
+      (θ z.1).compare (σ z.1) z.2)
       (Prod.snd ⁻¹' s) (t, x) := by
   refine hθ.smoothBundleMapWithin_of_rotate_eq hσ ?_
   filter_upwards [hθ.2, hσ.2, hm, ho] with z h h' he he'
@@ -180,15 +188,18 @@ lemma RegularFamilyAt.smoothBundleMapAt_compare (hθ : P.SolderFamilyAt n θ t x
     (hσ : Q.SolderFamilyAt n σ t x)
     (hm : ∀ᶠ z in 𝓝 (t, x), (θ z.1).metric z.2 = (σ z.1).metric z.2)
     (ho : ∀ᶠ z in 𝓝 (t, x), (θ z.1).orient z.2 = (σ z.1).orient z.2) :
-    (P.pull Prod.snd).SmoothBundleMapAt (Q.pull Prod.snd) n (fun z ↦ (θ z.1).compare (σ z.1) z.2) (t, x) :=
-  hθ.smoothBundleMapWithin_compare hσ (hm.filter_mono nhdsWithin_le_nhds) (ho.filter_mono nhdsWithin_le_nhds)
+    (P.pull Prod.snd).SmoothBundleMapAt (Q.pull Prod.snd) n (fun z ↦
+      (θ z.1).compare (σ z.1) z.2) (t, x) :=
+  hθ.smoothBundleMapWithin_compare hσ (hm.filter_mono nhdsWithin_le_nhds) (ho.filter_mono
+    nhdsWithin_le_nhds)
 
 lemma RegularFamilyAt.smoothFrameAt_compare (hθ : RegularFamilyAt 1 n θ t x)
     (hσ : Q.SolderFamilyAt n σ t x)
     (hm : ∀ᶠ z in 𝓝 (t, x), (θ z.1).metric z.2 = (σ z.1).metric z.2)
     (ho : ∀ᶠ z in 𝓝 (t, x), (θ z.1).orient z.2 = (σ z.1).orient z.2) :
     (Q.pull Prod.snd).SmoothFrameAt n (fun z ↦ (θ z.1).compare (σ z.1) z.2) (t, x) := by
-  simpa [Bundle.SmoothBundleMapAt, Bundle.SmoothBundleMapWithin, Bundle.SmoothFrameAt, Bundle.SmoothFrameWithin] using hθ.smoothBundleMapAt_compare (P := 1) hσ hm ho
+  simpa [Bundle.SmoothBundleMapAt, Bundle.SmoothBundleMapWithin, Bundle.SmoothFrameAt,
+    Bundle.SmoothFrameWithin] using hθ.smoothBundleMapAt_compare (P := 1) hσ hm ho
 
 end
 
@@ -198,4 +209,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

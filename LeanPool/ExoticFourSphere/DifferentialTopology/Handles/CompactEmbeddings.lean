@@ -8,12 +8,15 @@ module
 public import Mathlib.Topology.TietzeExtension
 public import Mathlib.Topology.UnitInterval
 
-namespace OAI
+/-!
+# Handles: Compact Embeddings
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -50,7 +53,8 @@ lemma isClosedEmbedding [CompactSpace X] [T2Space Y] (p : ContinuousInjection f)
 
 lemma mem {x y : X} (p : ContinuousInjection f) : f x = f y ↔ x = y := p.injective.eq_iff
 
-lemma pointwise (p : ContinuousInjection f) {f' : X → Y} (h : ∀ x, f x = f' x) : ContinuousInjection f' := funext h ▸ p
+lemma pointwise (p : ContinuousInjection f) {f' : X → Y} (h : ∀ x, f x = f' x)
+  : ContinuousInjection f' := funext h ▸ p
 
 lemma subtype (K : Set X) : ContinuousInjection ((↑) : ↥K → X) :=
   ⟨continuous_subtype_val, Subtype.val_injective⟩
@@ -69,13 +73,15 @@ lemma codRestrict {K : Set Y} (p : ContinuousInjection f) (h : ∀ x, f x ∈ K)
     ContinuousInjection (fun x => (⟨f x, h x⟩ : K)) :=
   ⟨p.continuous.subtype_mk _, fun _ _ e => p.injective (congr_arg Subtype.val e)⟩
 
-lemma exists_homeomorph [CompactSpace X] [T2Space Y] (p : ContinuousInjection f) (s : Surjective f) :
+lemma exists_homeomorph [CompactSpace X] [T2Space Y] (p : ContinuousInjection f) (s
+  : Surjective f) :
     ∃ e : X ≃ₜ Y, ⇑e = f :=
   ⟨Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective _ ⟨p.injective, s⟩) p.continuous, rfl⟩
 
 end ContinuousInjection
 
 structure CompactHausdorff where
+  /-- Space of `CompactHausdorff`, of type `Type`. -/
   space : Type
   topology : TopologicalSpace space
   compact : CompactSpace space
@@ -84,6 +90,7 @@ structure CompactHausdorff where
 instance : CoeSort CompactHausdorff Type := ⟨CompactHausdorff.space⟩
 attribute [instance] CompactHausdorff.topology CompactHausdorff.compact CompactHausdorff.hausdorff
 
+/-- Compact hausdorff defined by `⟨X, t, k, s⟩`. -/
 def compactHausdorff (X : Type) [t : TopologicalSpace X] [k : CompactSpace X] [s : T2Space X] :
     CompactHausdorff :=
   ⟨X, t, k, s⟩
@@ -125,4 +132,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

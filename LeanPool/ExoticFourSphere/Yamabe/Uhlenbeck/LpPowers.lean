@@ -7,7 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.LpIntegral
 
-namespace OAI
+/-!
+# Uhlenbeck: Lp Powers
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -26,7 +30,8 @@ lemma norm_rpow (h : LpBound μ p f C) {r : ℝ} (hr : 0 < r)
   have bd : LpBound μ q (fun x => ‖g x‖ ^ r) (C ^ r) := by
     apply of_eLpNorm (mg.norm.pow_const r).aestronglyMeasurable
       (Real.rpow_nonneg h.nonneg _)
-    rw [eLpNorm_norm_rpow g mg.aestronglyMeasurable hr, hq, ← ENNReal.ofReal_rpow_of_nonneg h.nonneg hr.le]
+    rw [eLpNorm_norm_rpow g mg.aestronglyMeasurable hr, hq, ← ENNReal.ofReal_rpow_of_nonneg
+      h.nonneg hr.le]
     exact ENNReal.rpow_le_rpow (hg.eLpNorm_le mg.aestronglyMeasurable) hr.le
   apply bd.mono_ae'
   filter_upwards [hfg] with x hx
@@ -52,4 +57,4 @@ end Yamabe.Uhlenbeck.Estimates.LpBound
 
 end
 
-end OAI
+end ExoticFourSphere

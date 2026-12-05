@@ -7,7 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Modes
 
-namespace OAI
+/-!
+# Boundary: Trace Def
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -22,4 +26,4 @@ end Yamabe.Boundary
 
 end
 
-end OAI
+end ExoticFourSphere

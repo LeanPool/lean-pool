@@ -5,10 +5,9 @@ Authors: OpenAI
 -/
 module
 
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import LeanPool.ExoticFourSphere.Yamabe.Rn.Coordinates
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionBasic
-
-namespace OAI
 
 /-!
 # Mock symbol models
@@ -18,7 +17,7 @@ the two clutching maps in terms of a unit quaternion. This lets us
 derive index identities by largely pointwise algebra.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -56,15 +55,17 @@ def Test : Prop :=
 
 /-- Direct sum. -/
 def prod : SymbolModel (E × G) (F × H) where
-  sourceAction u := (m.sourceAction u).prodCongr (n.sourceAction u)
-  targetAction u := (m.targetAction u).prodCongr (n.targetAction u)
+  sourceAction u := ContinuousLinearEquiv.prodCongr (m.sourceAction u) (n.sourceAction u)
+  targetAction u := ContinuousLinearEquiv.prodCongr (m.targetAction u) (n.targetAction u)
   symbol v := (m.symbol v).prodMap (n.symbol v)
 
 theorem prod_src (u : Sp1) :
-    (m.prod n).sourceAction u = (m.sourceAction u).prodCongr (n.sourceAction u) := rfl
+    (m.prod n).sourceAction u =
+      ContinuousLinearEquiv.prodCongr (m.sourceAction u) (n.sourceAction u) := rfl
 
 theorem prod_tgt (u : Sp1) :
-    (m.prod n).targetAction u = (m.targetAction u).prodCongr (n.targetAction u) := rfl
+    (m.prod n).targetAction u =
+      ContinuousLinearEquiv.prodCongr (m.targetAction u) (n.targetAction u) := rfl
 
 theorem prod_sig (v : Rn 4) :
     (m.prod n).symbol v = (m.symbol v).prodMap (n.symbol v) := rfl
@@ -84,4 +85,4 @@ end Yamabe.Index
 
 end
 
-end OAI
+end ExoticFourSphere

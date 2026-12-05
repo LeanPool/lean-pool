@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Trace
 public import Mathlib.LinearAlgebra.Trace
 
-namespace OAI
-
 /-! Gram trace and endomorphism trace. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -58,4 +58,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

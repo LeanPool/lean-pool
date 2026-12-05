@@ -9,14 +9,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionFamili
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionSlice
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleParametricSections
 
-namespace OAI
-
 /-!
 # Families with topological parameter
 
 For purely continuous parameters, a family of connections is the
 same as a single connection on the pullback bundle over the product.
 -/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Manifolds.Bundle
@@ -47,4 +47,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

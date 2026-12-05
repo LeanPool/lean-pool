@@ -8,9 +8,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryFieldLaws
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryFieldSliceCalculus
 import LeanPool.ExoticFourSphere.Yamabe.Sobolev.TorusDerivatives
 
-namespace OAI
-
 /-! Trace regularity and Green identity. -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.TorusCap
@@ -47,7 +47,8 @@ def sliceDerivativeL (i : Fin 3) : TangentialTrace →L[ℝ] C(Tor3, TangentialF
 
 def nablaL (t : TorusAngles) (i : Fin 3) : TangentialTrace →L[ℝ] C(Tor3, TangentialFiber) :=
   sliceDerivativeL i +
-    (TangentialFiber.adjoint ((flatReference t).connection i)).compLeftContinuous ℝ Tor3 ∘L toContinuous
+    (TangentialFiber.adjoint ((flatReference t).connection i)).compLeftContinuous ℝ Tor3 ∘L
+      toContinuous
 
 def bL (t : TorusAngles) : TangentialTrace →L[ℝ] C(Tor3, TangentialFiber) :=
   ∑ i, (TangentialFiber.sym i).compLeftContinuous ℝ Tor3 ∘L nablaL t i
@@ -56,9 +57,11 @@ def divL (t : TorusAngles) : TangentialTrace →L[ℝ] C(Tor3, GaugeAlgebra) :=
   ∑ i, (TangentialFiber.connectionComponent i).compLeftContinuous ℝ Tor3 ∘L nablaL t i
 
 @[simp] theorem nablaL_apply (t i u y) :
-    nablaL t i u y = nablaTangentialFiber t i u y := by simp [AddMonoidHom.compLeftContinuous, nablaL, nablaTangentialFiber]
+    nablaL t i u y = nablaTangentialFiber t i u y := by simp [AddMonoidHom.compLeftContinuous,
+      nablaL, nablaTangentialFiber]
 @[simp] theorem bL_apply (t u y) :
-    bL t u y = boundaryHessian t u y := by simp [AddMonoidHom.compLeftContinuous, bL, boundaryHessian]
+    bL t u y = boundaryHessian t u y := by simp [AddMonoidHom.compLeftContinuous, bL,
+      boundaryHessian]
 @[simp] theorem divL_apply (t u y) :
     divL t u y = boundaryDiv t u y := by simp [AddMonoidHom.compLeftContinuous, divL, boundaryDiv]
 
@@ -68,12 +71,14 @@ def divL (t : TorusAngles) : TangentialTrace →L[ℝ] C(Tor3, GaugeAlgebra) :=
   rfl
 
 @[simp] protected theorem sliceDerivative_add (i) (u v : TangentialTrace) (y) :
-    sliceDerivative i (u + v : TangentialTrace) y = sliceDerivative i u y + sliceDerivative i v y := by
+    sliceDerivative i (u + v : TangentialTrace) y = sliceDerivative i u y
+      + sliceDerivative i v y := by
   simp_rw [← sliceDerivativeL_apply, map_add]
   rfl
 
 @[simp] protected theorem sliceDerivative_sub (i) (u v : TangentialTrace) (y) :
-    sliceDerivative i (u - v : TangentialTrace) y = sliceDerivative i u y - sliceDerivative i v y := by
+    sliceDerivative i (u - v : TangentialTrace) y = sliceDerivative i u y - sliceDerivative i v
+      y := by
   simp_rw [← sliceDerivativeL_apply, map_sub]
   rfl
 
@@ -93,12 +98,14 @@ def divL (t : TorusAngles) : TangentialTrace →L[ℝ] C(Tor3, GaugeAlgebra) :=
   rfl
 
 @[simp] theorem nabla_add (t i) (u v : TangentialTrace) (y) :
-    nablaTangentialFiber t i (u + v : TangentialTrace) y = nablaTangentialFiber t i u y + nablaTangentialFiber t i v y := by
+    nablaTangentialFiber t i (u + v : TangentialTrace) y = nablaTangentialFiber t i u y
+      + nablaTangentialFiber t i v y := by
   simp_rw [← nablaL_apply, map_add]
   rfl
 
 @[simp] theorem nabla_sub (t i) (u v : TangentialTrace) (y) :
-    nablaTangentialFiber t i (u - v : TangentialTrace) y = nablaTangentialFiber t i u y - nablaTangentialFiber t i v y := by
+    nablaTangentialFiber t i (u - v : TangentialTrace) y = nablaTangentialFiber t i u y -
+      nablaTangentialFiber t i v y := by
   simp_rw [← nablaL_apply, map_sub]
   rfl
 
@@ -118,12 +125,14 @@ def divL (t : TorusAngles) : TangentialTrace →L[ℝ] C(Tor3, GaugeAlgebra) :=
   rfl
 
 @[simp] theorem b_add (t) (u v : TangentialTrace) (y) :
-    boundaryHessian t (u + v : TangentialTrace) y = boundaryHessian t u y + boundaryHessian t v y := by
+    boundaryHessian t (u + v : TangentialTrace) y = boundaryHessian t u y
+      + boundaryHessian t v y := by
   simp_rw [← bL_apply, map_add]
   rfl
 
 @[simp] theorem b_sub (t) (u v : TangentialTrace) (y) :
-    boundaryHessian t (u - v : TangentialTrace) y = boundaryHessian t u y - boundaryHessian t v y := by
+    boundaryHessian t (u - v : TangentialTrace) y = boundaryHessian t u y - boundaryHessian t v
+      y := by
   simp_rw [← bL_apply, map_sub]
   rfl
 
@@ -172,13 +181,15 @@ theorem continuous_nablaTangentialFiber (hu : Smooth 1 u) (t i) :
 
 theorem continuous_boundaryHessian (hu : Smooth 1 u) (t) :
     Continuous (boundaryHessian t u) :=
-  continuous_finsetSum _ (fun i _ => (TangentialFiber.sym i).continuous.comp (continuous_nablaTangentialFiber hu t i))
+  continuous_finsetSum _ (fun i _ => (TangentialFiber.sym i).continuous.comp
+    (continuous_nablaTangentialFiber hu t i))
 
 theorem continuous_boundaryDiv (hu : Smooth 1 u) (t) :
     Continuous (boundaryDiv t u) := by
   unfold boundaryDiv
   simp_rw [← TangentialFiber.connectionComponent_apply]
-  exact continuous_finsetSum _ (fun i _ => (TangentialFiber.connectionComponent i).continuous.comp (continuous_nablaTangentialFiber hu t i))
+  exact continuous_finsetSum _ (fun i _ => (TangentialFiber.connectionComponent
+    i).continuous.comp (continuous_nablaTangentialFiber hu t i))
 
 theorem integral_inner_nablaTangentialFiber (hu : Smooth 1 u) (hv : Smooth 1 v) (t i) :
     (∫ y, ⟪nablaTangentialFiber t i u y, v y⟫) = -∫ y, ⟪u y, nablaTangentialFiber t i v y⟫ := by
@@ -188,7 +199,8 @@ theorem integral_inner_nablaTangentialFiber (hu : Smooth 1 u) (hv : Smooth 1 v) 
     (hf.inner hg).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have ha : Continuous (fun y => TangentialFiber.adjoint ((flatReference t).connection i) (v y)) :=
     (TangentialFiber.adjoint _).continuous.comp hv.continuous
-  have hb : Integrable (fun y => -⟪u y, TangentialFiber.adjoint ((flatReference t).connection i) (v y)⟫) :=
+  have hb : Integrable (fun y => -⟪u y, TangentialFiber.adjoint ((flatReference t).connection i)
+    (v y)⟫) :=
     (h hu.continuous ha).neg
   rw [integral_add (h (continuous_sliceDerivative hu i) hv.continuous) hb,
     integral_add (h hu.continuous (continuous_sliceDerivative hv i)) (h hu.continuous ha),
@@ -216,11 +228,12 @@ theorem parallel_referenceTrace (t r) : Parallel t (referenceTrace r) := by
   rw [nablaTangentialFiber, sliceDerivative_const, zero_add]
   apply TangentialFiber.ext
   · intro j
-    rw [TangentialFiber.a_adjoint, TangentialFiber.bracket_center, TangentialFiber.a_zero, Pi.zero_apply]
+    rw [TangentialFiber.a_adjoint, TangentialFiber.bracket_center, TangentialFiber.a_zero,
+      Pi.zero_apply]
   · simp
 
 end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

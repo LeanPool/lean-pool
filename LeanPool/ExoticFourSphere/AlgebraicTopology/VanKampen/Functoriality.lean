@@ -7,19 +7,20 @@ module
 
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.VanKampen.Paths
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # Change of spaces in the based van Kampen data
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
 
 noncomputable section
 namespace AlgebraicTopology.VanKampen
 
 open Topology TopologicalSpace
-variable {X Y U V : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace U] [TopologicalSpace V]
+variable {X Y U V : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace U]
+  [TopologicalSpace V]
 variable {x x' : X} {y y' : Y} {u u' : U} {v v' : V}
 
 lemma map_congr_cast (p : Arrow x x') {f g : C(X, Y)} (h : f = g) :
@@ -65,11 +66,14 @@ abbrev continuousMapOfHomeomorph {X Y : Type*} [TopologicalSpace X] [Topological
 
 def arrowIso (f : X ≃ₜ Y) (x x' : X) : Arrow x x' ≃ Arrow (f x) (f x') where
   toFun p := p.map (continuousMapOfHomeomorph f)
-  invFun p := (p.map (continuousMapOfHomeomorph f.symm)).cast (f.left_inv x).symm (f.left_inv x').symm
-  left_inv p := (map_comp_eq_id (continuousMapOfHomeomorph f) (continuousMapOfHomeomorph f.symm) f.left_inv p).symm
+  invFun p := (p.map (continuousMapOfHomeomorph f.symm)).cast (f.left_inv x).symm (f.left_inv
+    x').symm
+  left_inv p := (map_comp_eq_id (continuousMapOfHomeomorph f) (continuousMapOfHomeomorph f.symm)
+    f.left_inv p).symm
   right_inv p := by
     dsimp only; erw [Path.Homotopic.Quotient.map_cast]
-    exact (map_comp_eq_id (continuousMapOfHomeomorph f.symm) (continuousMapOfHomeomorph f) f.right_inv p).symm
+    exact (map_comp_eq_id (continuousMapOfHomeomorph f.symm) (continuousMapOfHomeomorph f)
+      f.right_inv p).symm
 
 def groupIso (f : X ≃ₜ Y) (x : X) : Loops X x ≃* Loops Y (f x) :=
   .ofBijective (mapLoops (continuousMapOfHomeomorph f) x) (by
@@ -77,12 +81,14 @@ def groupIso (f : X ≃ₜ Y) (x : X) : Loops X x ≃* Loops Y (f x) :=
     · intro p q h
       apply toPathClass_injective x; apply (arrowIso f x x).injective
       have e := congrArg toPathClass h
-      change (toPathClass p).map (continuousMapOfHomeomorph f) = (toPathClass q).map (continuousMapOfHomeomorph f)
+      change (toPathClass p).map (continuousMapOfHomeomorph f) = (toPathClass q).map
+        (continuousMapOfHomeomorph f)
       simpa [mapLoops] using e
     intro y
     obtain ⟨p, h⟩ := (arrowIso f x x).surjective (toPathClass y)
     refine ⟨toLoop p, toPathClass_injective (f x) ?_⟩
-    erw [mapLoops, toPathClass_mapBasedLoops, toPathClass_toLoop, rev_refl, Path.Homotopic.Quotient.refl_trans,
+    erw [mapLoops, toPathClass_mapBasedLoops, toPathClass_toLoop, rev_refl,
+      Path.Homotopic.Quotient.refl_trans,
       Path.Homotopic.Quotient.trans_refl]; exact h)
 
 end AlgebraicTopology.VanKampen
@@ -91,4 +97,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

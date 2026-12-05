@@ -10,11 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ParallelTranspor
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.RadialGauge
 
-namespace OAI
-
 /-!
 # Edge transports
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -71,8 +71,10 @@ private theorem ha_PT {z : Z} {f g : Z → Y}
   have hmaps : MapsTo (Function.uncurry γ) (S ×ˢ J) U := fun _ h => h.1.2 h.2
   have h : (P.pull (fun z => γ z 0)).SmoothBundleMapOn (P.pull (fun z => γ z 1)) n
       (fun z => P.parallelTransport A (γ z)) S := by
-    exact hA.smoothBundleMapOn_parallelTransport (uniqueDiffOnLeaves_of_isOpen hU) (hP.of_le le_top).regularOn (hsm.of_le le_top) hmaps
-  exact ((P.agreesOn_pull (hf.mono hsub)).smoothBundleMapOn (P.agreesOn_pull (hg.mono hsub)) h).smoothBundleMapAt hn
+    exact hA.smoothBundleMapOn_parallelTransport (uniqueDiffOnLeaves_of_isOpen hU) (hP.of_le
+      le_top).regularOn (hsm.of_le le_top) hmaps
+  exact ((P.agreesOn_pull (hf.mono hsub)).smoothBundleMapOn (P.agreesOn_pull (hg.mono hsub))
+    h).smoothBundleMapAt hn
 
 end Smooth
 
@@ -81,7 +83,8 @@ namespace TransportData
 variable (r : TransportData X G H V) {P : Bundle X G}
 
 omit [SmoothGroup H] [T2Space H] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
-    [BorelSpace X] [Unparameterized X] [CompactSpace X] [Boundaryless X] [IsIsometricSMul G G] [IsIsometricSMul Gᵐᵒᵖ
+    [BorelSpace X] [Unparameterized X] [CompactSpace X] [Boundaryless X] [IsIsometricSMul G G]
+      [IsIsometricSMul Gᵐᵒᵖ
     G] in
 /-- Smooth parallel transport from smooth fields. -/
 theorem smoothTransport_emit {A : Connection X G} {v : X → V}
@@ -93,15 +96,18 @@ theorem smoothTransport_emit {A : Connection X G} {v : X → V}
     (fun _ h => T.start h) (fun _ h => T.finish h)
 
 omit [SmoothGroup H] [T2Space H] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
-    [BorelSpace X] [Unparameterized X] [CompactSpace X] [Boundaryless X] [IsIsometricSMul G G] [IsIsometricSMul Gᵐᵒᵖ
+    [BorelSpace X] [Unparameterized X] [CompactSpace X] [Boundaryless X] [IsIsometricSMul G G]
+      [IsIsometricSMul Gᵐᵒᵖ
     G] in
 /-- Family version, with continuous parameters. -/
 theorem continuousTransportAt_emit {L : Type} [TopologicalSpace L]
     {A : Connection (Param L × X) G} {v : Param L × X → V}
     {U : Set (Param L × X)} {i : Param L} {K : Set X}
     (hP : P.Regular ⊤) (hU : IsOpen U) (hi : ∀ x ∈ K, (i, x) ∈ U)
-    (hA : (P.pull Prod.snd).SmoothConnectionOn 0 A U) (hv : ((P.push r.rep).pull Prod.snd).SmoothSectionOn 0 v U) :
-    r.ContinuousTransportAt P K i (fun l => transportValues P (fun x => A (l,x)) (fun x => v (l,x))) := by
+    (hA : (P.pull Prod.snd).SmoothConnectionOn 0 A U) (hv : ((P.push r.rep).pull
+      Prod.snd).SmoothSectionOn 0 v U) :
+    r.ContinuousTransportAt P K i (fun l => transportValues P (fun x => A (l,x)) (fun x =>
+      v (l,x))) := by
   refine ⟨fun x hx => hv.smoothSectionAt (hU.mem_nhds (hi x hx)), fun T hT p hp hm => ?_⟩
   let s : Set (Param L × (X × X)) := Prod.snd ⁻¹' (T.image ×ˢ T.image)
   have hs : s ∈ 𝓝 (i, p) := continuousAt_snd.preimage_mem_nhds
@@ -117,13 +123,15 @@ theorem continuousTransportAt_emit {L : Type} [TopologicalSpace L]
   have hg : EqOn (fun z => γ z 1) (fun z => (z.1, z.2.2)) s :=
     fun _ h => Prod.ext rfl (T.finish h)
   have h := ha_PT (hP.pull smooth_snd) hU hA hs hγ (fun t ht => hi _ (hm ht)) hf hg
-  -- Combined and sliced parallelTransport agree definitionally since diff ignores the parameter component.
+  -- Combined and sliced parallelTransport agree definitionally since diff ignores the parameter
+  -- component.
   exact h
 
 variable {Q : Bundle X G} {A B : Connection X G} {g : X → G} {U : Set X} {n : ℕ∞}
 
 omit [IsIsometricSMul G G] [IsIsometricSMul Gᵐᵒᵖ G] [SmoothGroup H] [T2Space H] [T2Space X]
-    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [CompactSpace X]
+    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+      [CompactSpace X]
     [Boundaryless X] in
 /-- Naturality for any edge in the working region U. -/
 theorem edge_gauge (hP : P.Regular ⊤) (hQ : Q.Regular ⊤) (hU : IsOpen U)
@@ -131,17 +139,21 @@ theorem edge_gauge (hP : P.Regular ⊤) (hQ : Q.Regular ⊤) (hU : IsOpen U)
     (he : EqOn (P.gaugeWithin Q g A U) B U)
     {T} (hT : T ∈ r.cover.charts) {p} (hp : p ∈ T.image ×ˢ T.image)
     (hm : MapsTo (T.chartSegment p) J U) :
-    g p.2 * P.parallelTransport A (T.chartSegment p) = Q.parallelTransport B (T.chartSegment p) * g p.1 := by
+    g p.2 * P.parallelTransport A (T.chartSegment p) = Q.parallelTransport B (T.chartSegment p)
+      * g p.1 := by
   have hγ := ((r.cover.smooth hT).smoothOn_edge hp).of_le (show 1 ≤ (⊤ : ℕ∞) from le_top)
   rw [← uIcc_of_le zero_le_one] at hγ hm
   have h : Q.parallelTransport B (T.chartSegment p) =
-      g (T.chartSegment p 1) * P.parallelTransport A (T.chartSegment p) * (g (T.chartSegment p 0))⁻¹ := by
-    exact Bundle.parallelTransportAlong_gaugeWithin (uniqueDiffOnLeaves_of_isOpen hU) (hP.of_le le_top).regularOn
+      g (T.chartSegment p 1) * P.parallelTransport A (T.chartSegment p)
+        * (g (T.chartSegment p 0))⁻¹ := by
+    exact Bundle.parallelTransportAlong_gaugeWithin (uniqueDiffOnLeaves_of_isOpen hU) (hP.of_le
+      le_top).regularOn
       (hQ.of_le le_top).regularOn hA hg he.symm hγ hm
   rw [h, T.finish hp, T.start hp, inv_mul_cancel_right]
 
 omit [IsIsometricSMul G G] [IsIsometricSMul Gᵐᵒᵖ G] [SmoothGroup H] [T2Space X]
-    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [CompactSpace X]
+    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+      [CompactSpace X]
     [Boundaryless X] in
 /-- Agreement after a local gauge change. -/
 theorem agree_gauge {a b : X → V} {K : Set X}
@@ -164,4 +176,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -12,8 +12,6 @@ import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.Tactic.LinearCombination
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.AreaPairing.AreaPair
 
-namespace OAI
-
 /-!
 # Volume algebra
 
@@ -22,6 +20,8 @@ two area forms it gives product volume in dimension four. Even without
 dimension assumptions we have the mixed-frame evaluation, giving nonvanishing
 if neither input vanishes.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Surgery
 
@@ -93,4 +93,4 @@ public theorem areaVolume_productArea_ne_zero {a : Alternating E ℝ 2} {b : Alt
 
 end Yamabe.Surgery
 
-end OAI
+end ExoticFourSphere

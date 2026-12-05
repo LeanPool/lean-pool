@@ -9,17 +9,16 @@ import LeanPool.ExoticFourSphere.Yamabe.Localization.LimitPair
 import LeanPool.ExoticFourSphere.Yamabe.Localization.LayerRestriction
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.TemporalGaugeIdentities
 
-namespace OAI
-
 /-! # Uniform frontier confinement -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.Localization.Seam
 
 open Frontier
-open Monopole Filter Topology Manifolds TorusCap TorusCap.Boundary.Collar TorusCap.Boundary.TemporalGauge
+open Monopole Filter Topology Manifolds TorusCap TorusCap.Boundary.Collar
+  TorusCap.Boundary.TemporalGauge
 
 theorem eventually_clearFrontier (K : Set TorusAngles) (hK : IsCompact K) (L : ℝ) :
     ∀ᶠ ρ in 𝓝[>] (0 : ℝ), ∀ ε > 0, ∃ δ > 0, UniformTraceImprovement K L ρ ε δ := by
@@ -40,7 +39,8 @@ theorem eventually_clearFrontier (K : Set TorusAngles) (hK : IsCompact K) (L : �
     refine ⟨edges.test, edges.parameterRange, edges.exteriorTrace.trans ?_, edges.capTrace,
       size_eq.trans_le edges.exteriorSize, edges.capSize⟩
     funext y
-    simp only [configurationPointwiseTrace, configurationLocal, Function.comp_apply, cut ((Layer.tube .neg).centralSlice_domain y)]
+    simp only [configurationPointwiseTrace, configurationLocal, Function.comp_apply,
+      cut ((Layer.tube .neg).centralSlice_domain y)]
 
   rw [← size_eq]
   exact b p tx φ label ⟨θ,h,u,v,w,y⟩
@@ -49,4 +49,4 @@ theorem eventually_clearFrontier (K : Set TorusAngles) (hK : IsCompact K) (L : �
 end Yamabe.Localization.Seam
 
 end
-end OAI
+end ExoticFourSphere

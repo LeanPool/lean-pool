@@ -8,11 +8,10 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.MappingCone
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.FlabbyDescent
 
-namespace OAI
-
 /-! Local quasi-isomorphism criterion. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public section
 namespace Yamabe.Cohomology.AlexanderSpanier.Presheaf.Map
 open TopologicalSpace
@@ -52,4 +51,4 @@ end Yamabe.Cohomology.AlexanderSpanier.Presheaf.Map
 
 end
 
-end OAI
+end ExoticFourSphere

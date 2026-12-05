@@ -11,11 +11,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Gluing
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Differential
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductDifferential
 
-namespace OAI
-
 /-!
 # Orientations on collars and glued manifolds
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -59,7 +59,8 @@ private theorem orien_seam [RegularModel Y 1] [FiniteDimensional ℝ F]
   rw [← h.2, ← hd, orien, orien, SignEquiv.apply_symm_apply, SignEquiv.apply_symm_apply]
   exact hz
 
-variable [RegularModel X ⊤] [RegularModel Y ⊤] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] {s : Set X}
+variable [RegularModel X ⊤] [RegularModel Y ⊤] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
+  {s : Set X}
 
 theorem Oriented.regular (hp : t.Oriented o p) (ht : t.RegularOn s) (ho : o.RegularOn s) :
     p.Regular := by
@@ -75,7 +76,8 @@ theorem RegularOn.pos_orien (ht : t.RegularOn s) (hs : UniqueDiffOnLeaves s)
   have hm : MapsTo t.embedding t.domain s := fun _ hz => ht.sub (t.mapsTo hz)
   have hb : ∀ z ∈ t.domain, Bijective (diffWithin t.embedding t.domain z) :=
     fun z hz => (((ht.localInverseWithin hz).of_le le_top).diffEquiv
-      (t.uniqueDiffOnLeaves_domain.uniqueDiffWithinLeaf hz) (hs.uniqueDiffWithinLeaf (hm hz))).bijective
+      (t.uniqueDiffOnLeaves_domain.uniqueDiffWithinLeaf hz) (hs.uniqueDiffWithinLeaf (hm
+        hz))).bijective
   have hr := ho.pullWithin (ht.smoothOn.of_le le_top) hm t.uniqueDiffOnLeaves_domain hb
   have hp := Orientation.regular_real.prod (orien_seam hr)
   rintro ⟨r, y⟩ hz
@@ -108,7 +110,8 @@ namespace Glue
 variable {A B G H : Type*}
   [TopologicalSpace A] [Space A] [Model A G] [NormedAddCommGroup G] [NormedSpace ℝ G]
   [TopologicalSpace B] [Space B] [Model B H] [NormedAddCommGroup H] [NormedSpace ℝ H]
-  [RegularModel A ⊤] [RegularModel B ⊤] [RegularModel X ⊤] [RegularModel Y ⊤] [FiniteDimensional ℝ G] [FiniteDimensional ℝ H]
+  [RegularModel A ⊤] [RegularModel B ⊤] [RegularModel X ⊤] [RegularModel Y ⊤] [FiniteDimensional
+    ℝ G] [FiniteDimensional ℝ H]
   [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
   {g : Glue A B X Y} {oa : Orientation A} {ob : Orientation B}
 
@@ -118,17 +121,23 @@ theorem Regular.orien_cut (hg : g.Regular) (ho : o.Regular) :
     g.Oriented (o.pull g.left) (o.pull g.right) o (g.tube.orien o) := by
   have hf := hg.smooth_left.of_le (show 1 ≤ (⊤ : ℕ∞) from le_top)
   have hk := hg.smooth_right.of_le (show 1 ≤ (⊤ : ℕ∞) from le_top)
-  have hl := Orientation.preservesOrientation_pull o (f := g.left) (fun a => (hg.diffEquiv_left a).bijective)
-  have hr := Orientation.preservesOrientation_pull o (f := g.right) (fun b => (hg.diffEquiv_right b).bijective)
+  have hl := Orientation.preservesOrientation_pull o (f := g.left) (fun a =>
+    (hg.diffEquivLeft a).bijective)
+  have hr := Orientation.preservesOrientation_pull o (f := g.right) (fun b =>
+    (hg.diffEquivRight b).bijective)
   have ht := hg.tube.pos_orien ho
   refine ⟨hl.regular ho hf, hr.regular ho hk, hl, hr, ht, ?_, ?_⟩
-  · apply Orientation.PreservesOrientationOn.of_comp_left _ hl hf.smoothOn (hg.regular_leftTube.smoothOn.of_le le_top)
+  · apply Orientation.PreservesOrientationOn.of_comp_left _ hl hf.smoothOn
+      (hg.regular_leftTube.smoothOn.of_le le_top)
       g.leftTube.uniqueDiffOnLeaves_domain uniqueDiffOnLeaves_univ (mapsTo_univ ..)
-    exact (Orientation.PreservesOrientationOn.mono ht (hg.tube.smoothOn.of_le le_top) g.tube.uniqueDiffOnLeaves_domain g.leftTube.uniqueDiffOnLeaves_domain
+    exact (Orientation.PreservesOrientationOn.mono ht (hg.tube.smoothOn.of_le le_top)
+      g.tube.uniqueDiffOnLeaves_domain g.leftTube.uniqueDiffOnLeaves_domain
       (fun _ hz => (g.leftTube_dom.mp hz).1)).congr_f g.left_eq
-  · apply Orientation.PreservesOrientationOn.of_comp_left _ hr hk.smoothOn (hg.regular_rightTube.smoothOn.of_le le_top)
+  · apply Orientation.PreservesOrientationOn.of_comp_left _ hr hk.smoothOn
+      (hg.regular_rightTube.smoothOn.of_le le_top)
       g.rightTube.uniqueDiffOnLeaves_domain uniqueDiffOnLeaves_univ (mapsTo_univ ..)
-    exact (Orientation.PreservesOrientationOn.mono ht (hg.tube.smoothOn.of_le le_top) g.tube.uniqueDiffOnLeaves_domain g.rightTube.uniqueDiffOnLeaves_domain
+    exact (Orientation.PreservesOrientationOn.mono ht (hg.tube.smoothOn.of_le le_top)
+      g.tube.uniqueDiffOnLeaves_domain g.rightTube.uniqueDiffOnLeaves_domain
       (fun _ hz => (g.rightTube_dom.mp hz).1)).congr_f g.right_eq
 
 theorem Regular.orien_cut_left (hg : g.Regular) (ho : o.Regular)
@@ -145,9 +154,9 @@ theorem Regular.orien_join (hg : g.Regular) (ha : oa.Regular) (hb : ob.Regular)
   let l a := LinearOrientation.cmap (diff g.left a) (oa a)
   let r b := LinearOrientation.cmap (diff g.right b) (ob b)
   have pl a : LinearOrientation.Pos (oa a) (l a) (diff g.left a) :=
-    ⟨(hg.diffEquiv_left a).bijective, rfl⟩
+    ⟨(hg.diffEquivLeft a).bijective, rfl⟩
   have pr b : LinearOrientation.Pos (ob b) (r b) (diff g.right b) :=
-    ⟨(hg.diffEquiv_right b).bijective, rfl⟩
+    ⟨(hg.diffEquivRight b).bijective, rfl⟩
   -- The two orientations pushed forward agree all along the seam.
   have hm (y : Y) : l (g.leftTube.centralSlice y) = r (g.rightTube.centralSlice y) := by
     have hz := g.leftTube.centralSlice_domain y
@@ -167,14 +176,20 @@ theorem Regular.orien_join (hg : g.Regular) (ha : oa.Regular) (hb : ob.Regular)
     rw [show o (g.right b) = _ from g.join_right hm b]
     exact pr b
   -- Check continuity on each closed piece.
-  have h₁ := Orientation.PreservesOrientationOn.inverse hla (hg.smooth_left.smoothOn.of_le le_top) (hg.smoothOn_left.of_le le_top)
-    uniqueDiffOnLeaves_univ hg.uniqueDiffOnLeaves_left (mapsTo_univ ..) (fun _ hx => g.left_leftInv hx)
-  have h₂ := Orientation.PreservesOrientationOn.inverse hrb (hg.smooth_right.smoothOn.of_le le_top) (hg.smoothOn_right.of_le le_top)
-    uniqueDiffOnLeaves_univ hg.uniqueDiffOnLeaves_right (mapsTo_univ ..) (fun _ hx => g.right_rightInv hx)
+  have h₁ := Orientation.PreservesOrientationOn.inverse hla (hg.smooth_left.smoothOn.of_le
+    le_top) (hg.smoothOn_left.of_le le_top)
+    uniqueDiffOnLeaves_univ hg.uniqueDiffOnLeaves_left (mapsTo_univ ..) (fun _ hx =>
+      g.left_leftInv hx)
+  have h₂ := Orientation.PreservesOrientationOn.inverse hrb (hg.smooth_right.smoothOn.of_le
+    le_top) (hg.smoothOn_right.of_le le_top)
+    uniqueDiffOnLeaves_univ hg.uniqueDiffOnLeaves_right (mapsTo_univ ..) (fun _ hx =>
+      g.right_rightInv hx)
   have ho : o.Regular := by
     rw [Orientation.Regular, ← g.cover]
-    exact (h₁.regularOn ha (hg.smoothOn_left.of_le le_top) (mapsTo_univ ..) hg.uniqueDiffOnLeaves_left).union
-      (h₂.regularOn hb (hg.smoothOn_right.of_le le_top) (mapsTo_univ ..) hg.uniqueDiffOnLeaves_right)
+    exact (h₁.regularOn ha (hg.smoothOn_left.of_le le_top) (mapsTo_univ ..)
+      hg.uniqueDiffOnLeaves_left).union
+      (h₂.regularOn hb (hg.smoothOn_right.of_le le_top) (mapsTo_univ ..)
+        hg.uniqueDiffOnLeaves_right)
       hg.closed_left hg.closed_right
   refine ⟨o, ho, ?_⟩
   rw [hla.eq_pull]
@@ -185,4 +200,4 @@ end Glue
 end Yamabe.Manifolds
 
 end
-end OAI
+end ExoticFourSphere

@@ -9,21 +9,21 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.LowModeAnalysis.Parallel
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.FullTrace.Identities
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.TangentialFiber.Isometry
 
-namespace OAI
-
 /-! Parallel products; pointwise bounds for soft projection. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap.LowModeAnalysis
 open Yamabe.Monopole Yamabe.Manifolds TangentialTrace MeasureTheory
 open scoped InnerProductSpace
 
 public theorem parallel_apply₂ (F : TangentialFiber → TangentialFiber → TangentialFiber)
-    (hF : ∀ g x y, F (TangentialFiber.uniformAct g x) (TangentialFiber.uniformAct g y) = TangentialFiber.uniformAct g (F x y))
+    (hF : ∀ g x y, F (TangentialFiber.uniformAct g x) (TangentialFiber.uniformAct g y)
+      = TangentialFiber.uniformAct g (F x y))
     {t : TorusAngles} {u v : TangentialTrace} (hu : Parallel t u) (hv : Parallel t v) :
     ∃ s : TangentialTrace, Parallel t s ∧ ∀ y, s y = F (u y) (v y) := by
-  have h : TangentialFiber.uniformAct (DiagonalTorus.gauge t.diag) (F (u 0) (v 0)) = F (u 0) (v 0) := by
+  have h : TangentialFiber.uniformAct (DiagonalTorus.gauge t.diag) (F (u 0) (v 0))
+    = F (u 0) (v 0) := by
     rw [← hF, parallel_holonomy hu, parallel_holonomy hv]
   obtain ⟨s,hs,h0⟩ := parallel_exists h
   refine ⟨s,hs, fun y => ?_⟩
@@ -31,7 +31,8 @@ public theorem parallel_apply₂ (F : TangentialFiber → TangentialFiber → Ta
   rw [hg s hs, hg u hu, hg v hv, h0, hF]
 
 public theorem integral_inner_apply₂ (F : TangentialFiber → TangentialFiber → TangentialFiber)
-    (hF : ∀ g x y, F (TangentialFiber.uniformAct g x) (TangentialFiber.uniformAct g y) = TangentialFiber.uniformAct g (F x y))
+    (hF : ∀ g x y, F (TangentialFiber.uniformAct g x) (TangentialFiber.uniformAct g y)
+      = TangentialFiber.uniformAct g (F x y))
     {t : TorusAngles} {u v : TangentialTrace} (hu : Parallel t u) (hv : Parallel t v)
     {w : TangentialTrace} (hw : projection t .low w = 0) :
     (∫ y, ⟪F (u y) (v y), w y⟫_ℝ) = 0 := by
@@ -90,26 +91,27 @@ public theorem norm_proj_lowMode_le (t : TorusAngles) (u : TangentialTrace) {c :
 
 end Yamabe.TorusCap.LowModeAnalysis
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Soft products against complementary modes; pointwise bounds. -/
 
-set_option autoImplicit false
 
 namespace Yamabe.TorusCap.TangentialTrace
 open Yamabe.Monopole Yamabe.Manifolds MeasureTheory
 open scoped InnerProductSpace
 
 public theorem parallel_apply₂ (F : TangentialFiber → TangentialFiber → TangentialFiber)
-    (hF : ∀ g x y, F (TangentialFiber.uniformAct g x) (TangentialFiber.uniformAct g y) = TangentialFiber.uniformAct g (F x y))
+    (hF : ∀ g x y, F (TangentialFiber.uniformAct g x) (TangentialFiber.uniformAct g y)
+      = TangentialFiber.uniformAct g (F x y))
     {t : TorusAngles} {u v : TangentialTrace} (hu : Parallel t u) (hv : Parallel t v) :
     ∃ s : TangentialTrace, Parallel t s ∧ ∀ y, s y = F (u y) (v y) :=
   LowModeAnalysis.parallel_apply₂ F hF hu hv
 
 public theorem integral_inner_apply₂ (F : TangentialFiber → TangentialFiber → TangentialFiber)
-    (hF : ∀ g x y, F (TangentialFiber.uniformAct g x) (TangentialFiber.uniformAct g y) = TangentialFiber.uniformAct g (F x y))
+    (hF : ∀ g x y, F (TangentialFiber.uniformAct g x) (TangentialFiber.uniformAct g y)
+      = TangentialFiber.uniformAct g (F x y))
     {t : TorusAngles} {u v : TangentialTrace} (hu : Parallel t u) (hv : Parallel t v)
     {w : TangentialTrace} (hw : projection t .low w = 0) :
     (∫ y, ⟪F (u y) (v y), w y⟫_ℝ) = 0 :=
@@ -126,4 +128,4 @@ public theorem norm_projection_lowMode_le (t : TorusAngles) (u : TangentialTrace
 
 end Yamabe.TorusCap.TangentialTrace
 
-end OAI
+end ExoticFourSphere

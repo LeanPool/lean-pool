@@ -17,8 +17,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.MaurerCartan
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Form.Pullback
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FormWedge
 
-namespace OAI
-
 /-!
 # Curvature
 
@@ -34,6 +32,8 @@ We also compute naturality for pullback (`curvatureWithin_pullWithin`) and chang
 structure group (`curvatureWithin_push`). We give the Taylor expansion (quadratic)
 in the connection (`curvatureWithin_add`). See Forms for Bianchi.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -70,9 +70,11 @@ private theorem half_bracket (G : Type*) [Group G] [TopologicalSpace G] [Space G
 
 theorem curvatureWithin_frame_apply (h : P.frame x x = 1) (v w : E) :
     P.curvatureWithin A s x ![v, w] =
-      exteriorDerivativeWithin (fun y => Alternating.of1 (P.potentialWithin (P.frame x) A s y)) s x ![v, w] +
+      exteriorDerivativeWithin (fun y => Alternating.of1 (P.potentialWithin (P.frame x) A s y))
+        s x ![v, w] +
         Lie.ad G (A x v) (A x w) := by
-  simp only [curvatureWithin, ContinuousAlternatingMap.add_apply, potentialWithin_frame_self h, half_bracket]
+  simp only [curvatureWithin, ContinuousAlternatingMap.add_apply, potentialWithin_frame_self h,
+    half_bracket]
 
 theorem one_curvatureWithin :
     (1 : Bundle X G).curvatureWithin A s x =
@@ -81,7 +83,8 @@ theorem one_curvatureWithin :
   simp only [curvatureWithin, show (1 : Bundle X G).frame x = 1 from rfl, one_potentialWithin_one]
 
 theorem curvatureWithin_eq_one :
-    P.curvatureWithin A s x = (1 : Bundle X G).curvatureWithin (P.potentialWithin (P.frame x) A s) s x := by
+    P.curvatureWithin A s x = (1 : Bundle X G).curvatureWithin (P.potentialWithin (P.frame x) A
+      s) s x := by
   rw [one_curvatureWithin]; rfl
 
 variable [RegularModel X 2]
@@ -89,7 +92,8 @@ variable [RegularModel X 2]
 omit [RegularModel X 2] in
 theorem one_curvatureWithin_apply (v w : E) :
     (1 : Bundle X G).curvatureWithin A s x ![v, w] =
-      exteriorDerivativeWithin (fun y => Alternating.of1 (A y)) s x ![v, w] + Lie.ad G (A x v) (A x w) := by
+      exteriorDerivativeWithin (fun y => Alternating.of1 (A y)) s x ![v, w]
+        + Lie.ad G (A x v) (A x w) := by
   rw [one_curvatureWithin, ContinuousAlternatingMap.add_apply, half_bracket]
 
 omit [RegularModel X 2] in
@@ -97,14 +101,16 @@ omit [RegularModel X 2] in
     (1 : Bundle X G).curvatureWithin 0 s x = 0 := by
   rw [one_curvatureWithin]
   simp only [Pi.zero_apply, Alternating.of1_zero]
-  rw [show exteriorDerivativeWithin (fun _ => (0 : Alternating E (Lie G) 1)) s x = _ from exteriorDerivativeWithin_zero s x]
+  rw [show exteriorDerivativeWithin (fun _ => (0 : Alternating E (Lie G) 1)) s x
+    = _ from exteriorDerivativeWithin_zero s x]
   simp
 
 theorem curvatureWithin_congr (hx : x ∈ s) (h : A =ᶠ[𝓝[s] x] B) :
     P.curvatureWithin A s x = P.curvatureWithin B s x := by
   simp only [curvatureWithin, potentialWithin_congr_right (h.eq_of_nhdsWithin hx)]
   congr 1
-  exact exteriorDerivativeWithin_congr hx (h.mono fun y hy => congrArg _ (potentialWithin_congr_right hy))
+  exact exteriorDerivativeWithin_congr hx (h.mono fun y hy => congrArg _
+    (potentialWithin_congr_right hy))
 
 theorem curvatureWithin_mono_of_mem_nhdsWithin {r : Set X}
     (hx : x ∈ r) (hr : UniqueDiffOnLeaves r) (hs : UniqueDiffOnLeaves s) (hrs : s ∈ 𝓝[r] x)
@@ -112,9 +118,11 @@ theorem curvatureWithin_mono_of_mem_nhdsWithin {r : Set X}
     P.curvatureWithin A r x = P.curvatureWithin A s x := by
   refine extTwo fun v w => ?_
   rw [curvatureWithin_frame_apply hP.self, curvatureWithin_frame_apply hP.self,
-    ← exteriorDerivativeWithin_mono_uniqueDiffWithinLeaf (hr.uniqueDiffWithinLeaf hx) hrs (SmoothSectionWithin.alternatingTensors_of1 hA)]
+    ← exteriorDerivativeWithin_mono_uniqueDiffWithinLeaf (hr.uniqueDiffWithinLeaf hx) hrs
+      (SmoothSectionWithin.alternatingTensors_of1 hA)]
   suffices heq : (fun y => Alternating.of1 (P.potentialWithin (P.frame x) A r y)) =ᶠ[𝓝[r] x]
-      fun y => Alternating.of1 (P.potentialWithin (P.frame x) A s y) by rw [exteriorDerivativeWithin_congr hx heq]
+      fun y => Alternating.of1 (P.potentialWithin (P.frame x) A s y) by rw
+        [exteriorDerivativeWithin_congr hx heq]
   have hfr := hP.eventually_frame.filter_mono (nhdsWithin_le_of_mem hrs)
   filter_upwards [eventually_mem_nhdsWithin,
     eventually_eventually_nhdsWithin.mpr hrs, hfr] with y hy hyrs hfr
@@ -123,7 +131,8 @@ theorem curvatureWithin_mono_of_mem_nhdsWithin {r : Set X}
 theorem one_curvatureWithin_gaugeWithin (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hA : ((tangentBundle X).hom 1).SmoothSectionWithin 1 A s x) (hu : SmoothWithin 2 u s x) :
     (1 : Bundle X G).curvatureWithin ((1 : Bundle X G).gaugeWithin 1 u A s) s x =
-      Alternating.map (Lie.Ad G (u x)).toContinuousLinearMap ((1 : Bundle X G).curvatureWithin A s x) := by
+      Alternating.map (Lie.Ad G (u x)).toContinuousLinearMap ((1
+        : Bundle X G).curvatureWithin A s x) := by
   let a : Form X (Lie G) 1 := fun y => Alternating.of1 (A y)
   let F := fun y => Lie.Ad G (u y)
   let f := fun y => (F y).toContinuousLinearMap
@@ -134,7 +143,8 @@ theorem one_curvatureWithin_gaugeWithin (hx : x ∈ s) (hs : UniqueDiffOnLeaves 
   have ha : (forms 1 1).SmoothSectionWithin 1 a s x := hA.alternatingTensors_of1
   have : RegularModel X (1 + 1) := inferInstanceAs (RegularModel X 2)
   have hu' : SmoothWithin 2 u⁻¹ s x := hu.ginv
-  have hb : ((tangentBundle X).hom 1).SmoothSectionWithin 1 b s x := hu'.logDerivativeWithin (n := 1) hx hs
+  have hb : ((tangentBundle X).hom 1).SmoothSectionWithin 1 b s x := hu'.logDerivativeWithin (n
+    := 1) hx hs
   have d (v : E) (z : Lie G) : diffWithin f s x v z = -Lie.ad G (b x v) (f x z) := by
     unfold b f
     rw [Lie.diffWithin_gl hx hs hF,
@@ -147,11 +157,14 @@ theorem one_curvatureWithin_gaugeWithin (hx : x ∈ s) (hs : UniqueDiffOnLeaves 
   refine extTwo fun v w => ?_
   rw [one_curvatureWithin_apply, Alternating.map_apply, one_curvatureWithin_apply]
   simp only [one_gaugeWithin]
-  change exteriorDerivativeWithin (fun y => Alternating.map (f y) (a y) + Alternating.of1 (b y)) s x ![v, w] +
+  change exteriorDerivativeWithin (fun y => Alternating.map (f y) (a y)
+    + Alternating.of1 (b y)) s x ![v, w] +
     Lie.ad G (f x (A x v) + b x v) (f x (A x w) + b x w) =
     f x (exteriorDerivativeWithin a s x ![v, w] + Lie.ad G (A x v) (A x w))
-  rw [exteriorDerivativeWithin_add hx hs (ha.alternatingTensors_map_one hf) hb.alternatingTensors_of1, exteriorDerivativeWithin_map hx hs hf ha,
-      ContinuousAlternatingMap.add_apply, Lie.exteriorDerivativeWithin_logDerivativeWithin hx hs hu',
+  rw [exteriorDerivativeWithin_add hx hs (ha.alternatingTensors_map_one hf)
+    hb.alternatingTensors_of1, exteriorDerivativeWithin_map hx hs hf ha,
+      ContinuousAlternatingMap.add_apply, Lie.exteriorDerivativeWithin_logDerivativeWithin hx hs
+        hu',
       Alternating.castDegree_rfl, ContinuousAlternatingMap.add_apply,
       Alternating.wedge_one_one, Alternating.map_apply]
   change _ + (diffWithin f s x v (A x w) - diffWithin f s x w (A x v))
@@ -169,21 +182,25 @@ theorem curvatureWithin_gaugeWithin (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
       Alternating.map (Lie.Ad G (u x)).toContinuousLinearMap (P.curvatureWithin A s x) := by
   have hPQ : SmoothWithin 2 ((Q.frame x)⁻¹ * u * P.frame x) s x := hu
   have heq : Q.potentialWithin (Q.frame x) (P.gaugeWithin Q u A s) s =ᶠ[𝓝[s] x]
-      (1 : Bundle X G).gaugeWithin 1 ((Q.frame x)⁻¹ * u * P.frame x) (P.potentialWithin (P.frame x) A s) s := by
+      (1 : Bundle X G).gaugeWithin 1 ((Q.frame x)⁻¹ * u * P.frame x) (P.potentialWithin (P.frame
+        x) A s) s := by
     have hle : 1 ≤ (2 : ℕ∞) := by decide
     filter_upwards [eventually_mem_nhdsWithin, hP.eventually, hQ.eventually,
       hP.eventually_frame, hQ.eventually_frame, hu.eventually hP hQ]
       with y hy hp hq gp gq hu
     exact potentialWithin_gaugeWithin_change hy hs (hp.of_le hle) (hq.of_le hle)
       (hu.of_le hle) (gp.of_le hle) (gq.of_le hle) A
-  rw [curvatureWithin_eq_one, curvatureWithin_congr hx heq, one_curvatureWithin_gaugeWithin hx hs hA hPQ, ← curvatureWithin_eq_one]
+  rw [curvatureWithin_eq_one, curvatureWithin_congr hx heq, one_curvatureWithin_gaugeWithin hx
+    hs hA hPQ, ← curvatureWithin_eq_one]
   simp [hP.self, hQ.self]
 
 theorem curvatureWithin_potentialWithin (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
-    (hP : P.RegularWithin 2 s x) (hA : P.SmoothConnectionWithin 1 A s x) (hg : P.SmoothFrameWithin 2 g s x) :
+    (hP : P.RegularWithin 2 s x) (hA : P.SmoothConnectionWithin 1 A s x) (hg
+      : P.SmoothFrameWithin 2 g s x) :
     (1 : Bundle X G).curvatureWithin (P.potentialWithin g A s) s x =
       Alternating.map ((Lie.Ad G (g x)).symm.toContinuousLinearMap) (P.curvatureWithin A s x) := by
-  rw [potentialWithin, curvatureWithin_gaugeWithin hx hs hP regularWithin_one hA (u := g⁻¹) hg.smoothBundleMapWithin.inv,
+  rw [potentialWithin, curvatureWithin_gaugeWithin hx hs hP regularWithin_one hA (u :=
+    g⁻¹) hg.smoothBundleMapWithin.inv,
     Pi.inv_apply, Lie.Ad_inv]
 
 theorem curvatureWithin_push (ρ : G →G H) (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
@@ -191,14 +208,18 @@ theorem curvatureWithin_push (ρ : G →G H) (hx : x ∈ s) (hs : UniqueDiffOnLe
     (P.push ρ).curvatureWithin (Connection.push ρ A) s x =
       Alternating.map ρ.dLie (P.curvatureWithin A s x) := by
   have hfr : (P.push ρ).frame x x = 1 := by simp [hP.self]
-  have heq : (fun y => Alternating.of1 ((P.push ρ).potentialWithin ((P.push ρ).frame x) (Connection.push ρ A) s y)) =ᶠ[𝓝[s] x]
+  have heq : (fun y => Alternating.of1 ((P.push ρ).potentialWithin ((P.push ρ).frame x)
+    (Connection.push ρ A) s y)) =ᶠ[𝓝[s] x]
       fun y => Alternating.map ρ.dLie (Alternating.of1 (P.potentialWithin (P.frame x) A s y)) := by
     filter_upwards [eventually_mem_nhdsWithin, hP.eventually_frame] with y hy hg
-    rw [show (P.push ρ).frame x = ρ ∘ P.frame x by rfl, potentialWithin_push ρ hy hs (hg.of_le (by decide))]
+    rw [show (P.push ρ).frame x = ρ ∘ P.frame x by rfl, potentialWithin_push ρ hy hs (hg.of_le
+      (by decide))]
     rfl
   refine extTwo fun v w => ?_
-  rw [curvatureWithin_frame_apply hfr, exteriorDerivativeWithin_congr hx heq, exteriorDerivativeWithin_map_const hx hs (SmoothSectionWithin.alternatingTensors_of1 hA) ρ.dLie,
-    Alternating.map_apply, Alternating.map_apply, curvatureWithin_frame_apply hP.self, map_add, ρ.dLie_ad]
+  rw [curvatureWithin_frame_apply hfr, exteriorDerivativeWithin_congr hx heq,
+    exteriorDerivativeWithin_map_const hx hs (SmoothSectionWithin.alternatingTensors_of1 hA) ρ.dLie,
+    Alternating.map_apply, Alternating.map_apply, curvatureWithin_frame_apply hP.self, map_add,
+      ρ.dLie_ad]
   rfl
 
 theorem curvatureWithin_add (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
@@ -219,8 +240,10 @@ theorem curvatureWithin_add (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
   refine extTwo fun v w => ?_
   rw [curvatureWithin_frame_apply hP.self, ContinuousAlternatingMap.add_apply,
     ContinuousAlternatingMap.add_apply, curvatureWithin_frame_apply hP.self,
-    heq, exteriorDerivativeWithin_add hx hs (SmoothSectionWithin.alternatingTensors_of1 hA) hb, half_bracket, covariantExteriorWithin]
-  simp only [ContinuousAlternatingMap.add_apply, Alternating.castDegree_rfl, Alternating.wedge_one_one, Pi.add_apply,
+    heq, exteriorDerivativeWithin_add hx hs (SmoothSectionWithin.alternatingTensors_of1 hA) hb,
+      half_bracket, covariantExteriorWithin]
+  simp only [ContinuousAlternatingMap.add_apply, Alternating.castDegree_rfl,
+    Alternating.wedge_one_one, Pi.add_apply,
     add_apply, map_add]
   change _ = _ + (exteriorDerivativeWithin b s x ![v, w] +
     (Lie.ad G (A x v) (B x w) - Lie.ad G (A x w) (B x v))) + _
@@ -241,13 +264,16 @@ theorem SmoothConnectionWithin.curvatureWithin (n : ℕ∞) [RegularModel X (n +
       ((1 : Bundle X G).curvatureWithin (P.potentialWithin (P.frame x) A s) s) s x := by
     simp only [show (1 : Bundle X G).curvatureWithin (P.potentialWithin (P.frame x) A s) s =
       fun y => _ from funext fun _ => one_curvatureWithin]
-    exact (ha.exteriorDerivativeWithin hx hs).add ((ha'.alternatingTensors_wedge_one ha' (smoothWithin_const (y := Lie.ad G))).const_smul _)
-  have heq : (fun y => Alternating.map (P.ad.frame x y).symm.toContinuousLinearMap (P.curvatureWithin A s y)) =ᶠ[𝓝[s] x]
+    exact (ha.exteriorDerivativeWithin hx hs).add ((ha'.alternatingTensors_wedge_one ha'
+      (smoothWithin_const (y := Lie.ad G))).const_smul _)
+  have heq : (fun y => Alternating.map (P.ad.frame x y).symm.toContinuousLinearMap
+    (P.curvatureWithin A s y)) =ᶠ[𝓝[s] x]
       (1 : Bundle X G).curvatureWithin (P.potentialWithin (P.frame x) A s) s := by
     filter_upwards [eventually_mem_nhdsWithin, hp.eventually, hp.eventually_frame,
       hA.eventually hs hP] with y hy hp g ha
     exact (curvatureWithin_potentialWithin hy hs hp (ha.of_le le_add_self) g).symm
-  exact smoothSectionWithin_alternatingTensors_frame_iff.mpr (hc.congr_of_eventuallyEq heq (heq.eq_of_nhdsWithin hx))
+  exact smoothSectionWithin_alternatingTensors_frame_iff.mpr (hc.congr_of_eventuallyEq heq
+    (heq.eq_of_nhdsWithin hx))
 
 variable [RegularModel Y 2] {f : Y → X} {y : Y} {t : Set Y}
 
@@ -260,17 +286,20 @@ theorem curvatureWithin_pullWithin' (hy : y ∈ t) (ht : UniqueDiffOnLeaves t)
   have hft : Tendsto f (𝓝[t] y) (𝓝[s] (f y)) :=
     tendsto_nhdsWithin_iff.mpr ⟨hf.continuousWithinAt, hm⟩
   have heq : (fun z => Alternating.of1
-      ((P.pull f).potentialWithin ((P.pull f).frame y) (Connection.pullWithin f t A) t z)) =ᶠ[𝓝[t] y]
+      ((P.pull f).potentialWithin ((P.pull f).frame y) (Connection.pullWithin f t A) t z))
+        =ᶠ[𝓝[t] y]
       pullFormWithin f t (fun z => Alternating.of1 (P.potentialWithin (P.frame (f y)) A s z)) := by
     have hle : 1 ≤ (2 : ℕ∞) := by decide
     filter_upwards [eventually_mem_nhdsWithin, hf.eventually,
       eventually_eventually_nhdsWithin.mpr hm,
       hft.eventually hP.eventually_frame] with z hz hf hm hfr
-    exact congrArg Alternating.of1 (potentialWithin_pullWithin' hz ht hs (hf.of_le hle) hm (hfr.of_le hle) A)
+    exact congrArg Alternating.of1 (potentialWithin_pullWithin' hz ht hs (hf.of_le hle) hm
+      (hfr.of_le hle) A)
   have hg : (P.pull f).frame y y = 1 := hP.self
   refine extTwo fun v w => ?_
   rw [curvatureWithin_frame_apply hg, exteriorDerivativeWithin_congr hy heq,
-    exteriorDerivativeWithin_pullFormWithin' hy ht (SmoothSectionWithin.alternatingTensors_of1 hA) hf hm]
+    exteriorDerivativeWithin_pullFormWithin' hy ht (SmoothSectionWithin.alternatingTensors_of1
+      hA) hf hm]
   simp only [pullFormWithin, Alternating.pull_apply]
   rw [show (fun i => diffWithin f t y (![v, w] i)) =
     ![diffWithin f t y v, diffWithin f t y w] by ext i; fin_cases i <;> rfl,
@@ -291,7 +320,8 @@ theorem curvatureWithin_congr_set {r : Set X} (h : s =ᶠ[𝓝 x] r) :
   simp only [curvatureWithin, potentialWithin_congr_set h]
   rw [exteriorDerivativeWithin_congr_set h]
   congr 1
-  refine exteriorDerivativeWithin_congr_insert ((h.eventuallyEq_nhds.filter_mono nhdsWithin_le_nhds).mono ?_)
+  refine exteriorDerivativeWithin_congr_insert ((h.eventuallyEq_nhds.filter_mono
+    nhdsWithin_le_nhds).mono ?_)
   intro y hy
   exact congrArg Alternating.of1 (potentialWithin_congr_set hy)
 
@@ -302,7 +332,8 @@ theorem curvatureWithin_of_mem_nhds (hs : s ∈ 𝓝 x) :
 theorem curvature_pull (hf : Smooth 2 f)
     (hP : P.Regular 2) (hA : P.SmoothConnection 1 A) :
     (P.pull f).curvature (Connection.pull f A) = pullForm f (P.curvature A) :=
-  funext fun y => curvatureWithin_pullWithin (mem_univ y) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ (hf y) (mapsTo_univ ..) (hP _) (hA _)
+  funext fun y => curvatureWithin_pullWithin (mem_univ y) uniqueDiffOnLeaves_univ
+    uniqueDiffOnLeaves_univ (hf y) (mapsTo_univ ..) (hP _) (hA _)
 
 theorem curvature_push (ρ : G →G H) (hP : P.Regular 2) (hA : P.SmoothConnection 1 A) :
     (P.push ρ).curvature (Connection.push ρ A) =
@@ -314,11 +345,12 @@ theorem curvature_gauge
     (hA : P.SmoothConnection 1 A) (hu : P.SmoothBundleMap Q 2 u) :
     Q.curvature (P.gauge Q u A) =
       fun x => Alternating.map (Lie.Ad G (u x)).toContinuousLinearMap (P.curvature A x) :=
-  funext fun x => curvatureWithin_gaugeWithin (mem_univ x) uniqueDiffOnLeaves_univ (hP x) (hQ x) (hA x) (hu x)
+  funext fun x => curvatureWithin_gaugeWithin (mem_univ x) uniqueDiffOnLeaves_univ (hP x) (hQ x)
+    (hA x) (hu x)
 
 end Bundle
 end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

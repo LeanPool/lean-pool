@@ -8,12 +8,14 @@ module
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.OpenCell.RadialCompression
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-namespace OAI
-
-@[expose] public section
 /-!
 Local-to-ambient compression and Brown engulfing.
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
+
 noncomputable section
 namespace AlgebraicTopology.OpenCell
 open Filter Set Function Topology Metric Bornology
@@ -98,7 +100,8 @@ theorem chart_compress (he : IsOpenEmbedding e) {K : Set X}
   refine ⟨H, ?_, ?_, fun x hx => hoff x fun h => hx (image_subset_range _ _ h)⟩
   · intro x hx
     obtain ⟨x, rfl⟩ := hke hx
-    exact ⟨F x, Fcomp (closedBall_subset_closedBall (le_max_right r R) (hR hx)), (congr_fun heq x).symm⟩
+    exact ⟨F x, Fcomp (closedBall_subset_closedBall (le_max_right r R) (hR hx)),
+      (congr_fun heq x).symm⟩
   · rintro _ ⟨x, hx, rfl⟩
     change H (e x) = e x
     simpa [Fa x (by simpa using hx)] using (show H (e x) = e (F x) from congrFun heq x)
@@ -160,4 +163,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

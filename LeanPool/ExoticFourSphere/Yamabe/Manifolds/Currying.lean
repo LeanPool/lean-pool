@@ -7,11 +7,11 @@ module
 
 public import Mathlib.Topology.ContinuousMap.Compact
 
-namespace OAI
-
 /-!
 Utilities for continuous currying out of a compact parameter.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -35,9 +35,11 @@ theorem toContinuousMap_eval (h : Continuous f) (k : K) :
 
 theorem toContinuousMap_eq_iff (h : Continuous f) (g : C(K, F)) :
     toContinuousMap f = g ↔ ∀ k, f k = g k :=
-  ⟨fun e k => by rw [← e, toContinuousMap_eval h], fun e => by ext k; rw [toContinuousMap_eval h, e]⟩
+  ⟨fun e k => by rw [← e, toContinuousMap_eval h], fun e => by ext k; rw [toContinuousMap_eval
+    h, e]⟩
 
-@[simp] theorem toContinuousMap_coe (g : C(K, F)) : toContinuousMap g = g := by ext k; rw [toContinuousMap_eval g.continuous]
+@[simp] theorem toContinuousMap_coe (g : C(K, F)) : toContinuousMap g = g
+  := by ext k; rw [toContinuousMap_eval g.continuous]
 
 end
 
@@ -45,7 +47,7 @@ section
 variable [TopologicalSpace F]
 
 /-- Exponential law, local form. No separation assumption is needed. -/
-theorem tendsto_curry {I : Type*} {l : Filter I} {f : I → C(K,F)} {g : C(K,F)}
+theorem tendsto_curry {I : Type*} {l : Filter I} {f : I → C(K, F)} {g : C(K, F)}
     (h : ∀ k, Tendsto (fun p : I × K => f p.1 p.2) (l ×ˢ 𝓝 k) (𝓝 (g k))) :
     Tendsto f l (𝓝 g) := by
   refine ContinuousMap.tendsto_nhds_compactOpen.mpr ?_
@@ -72,7 +74,7 @@ section
 
 variable [TopologicalSpace F] {X : Type*} [TopologicalSpace X] {s : Set X}
 
-theorem continuousOn_curry {f : X → C(K,F)}
+theorem continuousOn_curry {f : X → C(K, F)}
     (h : ContinuousOn (fun p : X × K => f p.1 p.2) (s ×ˢ univ)) :
     ContinuousOn f s := by
   intro x hx
@@ -99,4 +101,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

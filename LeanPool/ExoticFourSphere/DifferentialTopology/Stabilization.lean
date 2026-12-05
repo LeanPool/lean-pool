@@ -11,15 +11,14 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.CircleCoordinates
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Orientations
 public import LeanPool.ExoticFourSphere.DifferentialTopology.ContinuousExtensions
 
-namespace OAI
+/-! Delete a column, up to homotopy of loops in GL. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Delete a column, up to homotopy of loops in GL. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -32,7 +31,8 @@ variable {X : Type}
 
 omit [FiniteDimensional ℝ E] in
 lemma HomotopicOn.linspace {K : Set X} {A : Set E} {f g : X → E}
-   (c : ContinuousOn f K) (d : ContinuousOn g K) (m :∀ x ∈ K,∀ t ∈ timeInterval, f x+t • (g x-f x) ∈ A) :
+   (c : ContinuousOn f K) (d : ContinuousOn g K) (m :∀ x ∈ K,∀ t ∈ timeInterval,
+     f x+t • (g x-f x) ∈ A) :
    HomotopicOn f g K A := by
  refine HomotopicOn.intro (fun z => f z.2+z.1 • (g z.2-f z.2)) ?_ (fun _ w => m _ w.2 _ w.1)
    (fun _ _ => by simp) (fun _ _ => by simp)
@@ -47,7 +47,8 @@ def secondBlock (A:E×F →L[ℝ] E×F) : F→L[ℝ] F:=
  ContinuousLinearMap.snd ℝ E F ∘L (A ∘L ContinuousLinearMap.inr ℝ E F)
 
 omit [FiniteDimensional ℝ E][FiniteDimensional ℝ F] in
-@[fun_prop] lemma continuous_secondBlock : Continuous (secondBlock (E := E) (F := F)) := by unfold secondBlock; fun_prop
+@[fun_prop] lemma continuous_secondBlock : Continuous (secondBlock (E := E) (F := F))
+  := by unfold secondBlock; fun_prop
 
 omit [FiniteDimensional ℝ E][FiniteDimensional ℝ F] in
 lemma snd_eq_secondBlock {B:E→L[ℝ] E}(h:∀r,A (r,0)=(B r,0))(v:E×F):(A v).2=secondBlock A v.2:=by
@@ -112,7 +113,8 @@ lemma exists_nonvanishing_shear {f : unitCircle → ℝ×F} (a :∀ x, SmoothAt 
  let C := {x|(f x).1 ≠ 0}
  let p := fun x =>-(f x).1⁻¹ • (f x).2
  have z : CountablyParametrized 1 (p '' C) := by
-    refine countablyParametrized_source _ (fun x (h : (f x).1 ≠ 0) =>?_) (fun _ _ => le_of_eq <| size_unitCircle _)
+    refine countablyParametrized_source _ (fun x (h : (f x).1 ≠ 0) =>?_) (fun _ _ =>
+      le_of_eq <| size_unitCircle _)
     unfold p; fun_prop
  obtain ⟨w, _, j⟩ := z.point localDim_eq_finrank d isOpen_univ univ_nonempty
  refine ⟨w, fun x b =>?_⟩
@@ -134,7 +136,8 @@ lemma homotopic_shear (v : X → F) (c : Continuous v) :
      (by intro x u; simp), fun x p => Prod.ext (add_zero _) rfl⟩
 
 lemma col_homotopicOn (c : Continuous f) (n :∀ x, (f x).2 ≠ 0) :
-   ∃ M : X → EL, HomotopicOn (fun _ => 1) M univ (isomorphismLocus _ _) ∧ ∀ x, M x (f x) = (1, 0) := by
+   ∃ M : X → EL, HomotopicOn (fun _ => 1) M univ (isomorphismLocus _ _) ∧ ∀ x, M x (f x) = (1,
+     0) := by
  obtain ⟨g, s, h⟩ := exists_continuous_dualFamily c.snd n
  let Q:X→EL := fun x=>inl .. ∘L ((1-(f x).1) • g x) ∘L snd ..
  have u x : (1+ Q x) (f x) = (1, (f x).2) := by
@@ -142,7 +145,8 @@ lemma col_homotopicOn (c : Continuous f) (n :∀ x, (f x).2 ≠ 0) :
     simp [Prod.ext_iff, h]
 
  obtain ⟨M, p, b⟩ := homotopic_shear (fun x =>-(f x).2) (by fun_prop)
- refine ⟨_, p.composeLinearMap (homotopy_one_add_squareZero (N := Q) (by unfold Q; fun_prop) (by intro x u; unfold Q; simp)),?_⟩
+ refine ⟨_, p.composeLinearMap (homotopy_one_add_squareZero (N :=
+   Q) (by unfold Q; fun_prop) (by intro x u; unfold Q; simp)),?_⟩
  intro x
  rw[ContinuousLinearMap.comp_apply, u, b]
  simp
@@ -159,7 +163,8 @@ lemma drop_column {A : unitCircle → EL}
  have j := q (fun _ m => (b _ m).continuousAt.continuousWithinAt) ∅ (fun _ w => w.2.elim)
  let r : ℝ×F := (1, (0 : F))
  have h := fun x => mem_isomorphismLocus.mp (j.swap.maps (mem_univ x))
- obtain ⟨v, z⟩ := exists_nonvanishing_shear (f := fun x => (B x r)) (by intro x; have := b x trivial; fun_prop)
+ obtain ⟨v, z⟩ := exists_nonvanishing_shear (f := fun x => (B x r)) (by intro x; have :=
+   b x trivial; fun_prop)
     (fun x => (map_ne_zero_iff _ (h x).injective).mpr (by simp [r, Prod.ext_iff])) d
  obtain ⟨L, y, e⟩ := homotopic_shear (fun _ : unitCircle => v) continuous_const
  have cB := continuousOn_univ.mp j.swap.cont
@@ -185,4 +190,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

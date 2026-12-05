@@ -5,18 +5,18 @@ Authors: OpenAI
 -/
 module
 
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import LeanPool.ExoticFourSphere.DifferentialTopology.PlaneRotations
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.DiskSystems
 
-namespace OAI
+/-! Rotations represent oriented loops of 4-frames. Spin adjustment. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Rotations represent oriented loops of 4-frames. Spin adjustment. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -38,17 +38,20 @@ lemma normalRotation_eq_prodMap (x:unitCircle) : conjugateOperator realCoordinat
 lemma homotopic_to_normalRotation {A:unitCircle→complexTwoSpace→L[ℝ] complexTwoSpace}
     (c : Continuous A) (a :∀ x, (A x).IsInvertible) (u : detSign (A 1) = 1)
     {U : Set unitCircle} (o : IsOpen U) (w : U.Nonempty) :
-   ∃f:unitCircle→unitCircle, (∀x,SmoothAt f x) ∧ f =ᶠ[𝓝ˢ Uᶜ] (fun _=>1) ∧ HomotopicOn A (normalRotation ∘ f) univ (isomorphismLocus _ _):=by
+   ∃f:unitCircle→unitCircle, (∀x,SmoothAt f x) ∧ f =ᶠ[𝓝ˢ Uᶜ] (fun _=>1) ∧
+     HomotopicOn A (normalRotation ∘ f) univ (isomorphismLocus _ _):=by
  let B := conjugateOperator realCoordinates ∘ A
  obtain ⟨p, b, i, h⟩ := drop_column (A := B) (cont_conjugateOperator.comp c)
-   (fun x => conjugateOperator_invertible (a x)) (by simp [Complex.finrank_real_complex, finrank_prod])
+   (fun x => conjugateOperator_invertible (a x)) (by simp [Complex.finrank_real_complex,
+     finrank_prod])
 
  obtain ⟨q, d, j, r⟩ := drop_column b i (le_of_eq Complex.finrank_real_complex.symm)
  have t : detSign (q 1) = 1 := by
    have e := h.detSign_eq (mem_univ 1)
    have g := r.detSign_eq (mem_univ 1)
    unfold B at e
-   rw [ Function.comp_apply, detSign_conjugateOperator, u, detSign_prod (iso_one _) (i _), detSign_one, one_mul, g,
+   rw [ Function.comp_apply, detSign_conjugateOperator, u, detSign_prod (iso_one _) (i _),
+     detSign_one, one_mul, g,
         detSign_prod (iso_one _) (j _), detSign_one, one_mul] at e
    exact e.symm
  obtain ⟨f, S, T, P⟩ := planeRotation_loop d j t o w
@@ -66,8 +69,10 @@ variable {E : Type}
 lemma nullhomotopic_frame_composite
    {U:Set unitCircle}{T:unitCircle→E→L[ℝ] E}
    (h:∀{A:unitCircle→E→L[ℝ] E},Continuous A → (∀x,(A x).IsInvertible) → detSign (A 1)=1→
-      ∃f:unitCircle→unitCircle, (∀x,SmoothAt f x) ∧ f =ᶠ[𝓝ˢ Uᶜ] (fun _=>1) ∧ HomotopicOn A (T ∘ f) univ (isomorphismLocus _ _))
-   {B C:unitCircle→E→L[ℝ] E} (c:Continuous B)(d:Continuous C)(b:∀x,(B x).IsInvertible)(a:∀x,(C x).IsInvertible):
+      ∃f:unitCircle→unitCircle, (∀x,SmoothAt f x) ∧ f =ᶠ[𝓝ˢ Uᶜ] (fun _=>1) ∧
+        HomotopicOn A (T ∘ f) univ (isomorphismLocus _ _))
+   {B C:unitCircle→E→L[ℝ] E} (c:Continuous B)(d:Continuous C)(b:∀x,(B x).IsInvertible)(a:∀x,(C
+     x).IsInvertible):
    ∃f:unitCircle→unitCircle, (∀x,SmoothAt f x) ∧ f =ᶠ[𝓝ˢ Uᶜ] (fun _=>1) ∧
      NullhomotopicIn (isomorphismLocus _ _) (fun x=>B x ∘L T (f x) ∘L C x):=by
  let L:=B 1 ∘L C 1
@@ -79,10 +84,14 @@ lemma nullhomotopic_frame_composite
 
  have e : N 1 = 1 := ContinuousLinearMap.ext fun _ => by
     simp [N, L, (b 1).inverse_apply_self, (a 1).self_apply_inverse]
- obtain ⟨f, S, T, q⟩ := h cn (fun x => (b x).inverse.comp (l.comp (a x).inverse)) (e ▸ detSign_one _)
- refine ⟨f, S, T, L, l, ((HomotopicOn.refl c.continuousOn (fun x _ => show B x ∈ isomorphismLocus _ _ from b x)).composeLinearMap
-    (q.swap.composeLinearMap (HomotopicOn.refl d.continuousOn (fun x _ => a x)))).congrNear (fun _ _ => rfl) fun x _ =>?_⟩
- exact ContinuousLinearMap.ext fun _ => by simp [N, (b x).self_apply_inverse, (a x).inverse_apply_self]
+ obtain ⟨f, S, T, q⟩ := h cn (fun x => (b x).inverse.comp (l.comp (a x).inverse)) (e ▸
+   detSign_one _)
+ refine ⟨f, S, T, L, l, ((HomotopicOn.refl c.continuousOn (fun x _ =>
+   show B x ∈ isomorphismLocus _ _ from b x)).composeLinearMap
+    (q.swap.composeLinearMap (HomotopicOn.refl d.continuousOn (fun x _ =>
+      a x)))).congrNear (fun _ _ => rfl) fun x _ =>?_⟩
+ exact ContinuousLinearMap.ext fun _ => by simp [N, (b x).self_apply_inverse,
+   (a x).inverse_apply_self]
 
 lemma nullhomotopic_conjugated_planeRotation {U:Set unitCircle}{B C:unitCircle→ℂ→L[ℝ] ℂ}
    (o : IsOpen U) (w : U.Nonempty)
@@ -105,4 +114,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

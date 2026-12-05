@@ -12,7 +12,7 @@ public import Mathlib.Analysis.Normed.Module.Alternating.Basic
 
 /-! Scoped instances for the algebraic structures of normed spaces. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Optional instance shortcuts for normed hierarchies
@@ -49,35 +49,43 @@ namespace Yamabe.NormedInstances
 section
 variable {E : Type*} [n : NormedAddCommGroup E]
 include n
-@[reducible] scoped instance (priority := 5000) : SeminormedAddCommGroup E := inferInstance
-@[reducible] scoped instance (priority := 5000) : AddCommGroup E := inferInstance
-@[reducible] scoped instance (priority := 5000) : AddGroup E := inferInstance
-@[reducible] scoped instance (priority := 5000) : SubNegMonoid E := inferInstance
-@[reducible] scoped instance (priority := 5000) : Neg E := inferInstance
-@[reducible] scoped instance (priority := 5000) : Sub E := inferInstance
-@[reducible] scoped instance (priority := 5000) : AddCommMonoid E := inferInstance
-@[reducible] scoped instance (priority := 5000) : AddMonoid E := inferInstance
-@[reducible] scoped instance (priority := 5000) : AddZeroClass E := inferInstance
-@[reducible] scoped instance (priority := 5000) : Add E := inferInstance
-@[reducible] scoped instance (priority := 5000) : Zero E := inferInstance
-@[reducible] scoped instance (priority := 5000) : PseudoMetricSpace E := inferInstance
-@[reducible] scoped instance (priority := 5000) : UniformSpace E := inferInstance
-@[reducible] scoped instance (priority := 5000) : TopologicalSpace E := inferInstance
-@[reducible] scoped instance (priority := 5000) : Norm E := inferInstance
-@[reducible] scoped instance (priority := 5000) : Dist E := inferInstance
+@[reducible] scoped instance (priority := 5000) instSeminormedAddCommGroup :
+    SeminormedAddCommGroup E := inferInstance
+@[reducible] scoped instance (priority := 5000) instAddCommGroup : AddCommGroup E := inferInstance
+@[reducible] scoped instance (priority := 5000) instAddGroup : AddGroup E := inferInstance
+@[reducible] scoped instance (priority := 5000) instSubNegMonoid : SubNegMonoid E := inferInstance
+@[reducible] scoped instance (priority := 5000) instNeg : Neg E := inferInstance
+@[reducible] scoped instance (priority := 5000) instSub : Sub E := inferInstance
+@[reducible] scoped instance (priority := 5000) instAddCommMonoid : AddCommMonoid E := inferInstance
+@[reducible] scoped instance (priority := 5000) instAddMonoid : AddMonoid E := inferInstance
+@[reducible] scoped instance (priority := 5000) instAddZeroClass : AddZeroClass E := inferInstance
+@[reducible] scoped instance (priority := 5000) instAdd : Add E := inferInstance
+@[reducible] scoped instance (priority := 5000) instZero : Zero E := inferInstance
+@[reducible] scoped instance (priority := 5000) instPseudoMetricSpace :
+    PseudoMetricSpace E := inferInstance
+@[reducible] scoped instance (priority := 5000) instUniformSpace : UniformSpace E := inferInstance
+@[reducible] scoped instance (priority := 5000) instTopologicalSpace :
+    TopologicalSpace E := inferInstance
+@[reducible] scoped instance (priority := 5000) instNorm : Norm E := inferInstance
+@[reducible] scoped instance (priority := 5000) instDist : Dist E := inferInstance
 variable [v : NormedSpace ℝ E]
 include v
-@[reducible] scoped instance (priority := 5000) : Module ℝ E := inferInstance
-@[reducible] scoped instance (priority := 5000) : DistribMulAction ℝ E := inferInstance
-@[reducible] scoped instance (priority := 5000) : MulAction ℝ E := inferInstance
-@[reducible] scoped instance (priority := 5000) : SemigroupAction ℝ E := inferInstance
-@[reducible] scoped instance (priority := 5000) : SMul ℝ E := inferInstance
+@[reducible] scoped instance (priority := 5000) instModuleReal : Module ℝ E := inferInstance
+@[reducible] scoped instance (priority := 5000) instDistribMulActionReal :
+    DistribMulAction ℝ E := inferInstance
+@[reducible] scoped instance (priority := 5000) instMulActionReal : MulAction ℝ E := inferInstance
+@[reducible] scoped instance (priority := 5000) instSemigroupActionReal :
+    SemigroupAction ℝ E := inferInstance
+@[reducible] scoped instance (priority := 5000) instSMulReal : SMul ℝ E := inferInstance
 end
 
 section
-variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
-scoped instance (priority := 6000) : NormedAddCommGroup (E →L[ℝ] F) := inferInstance
-scoped instance (priority := 6000) : NormedSpace ℝ (E →L[ℝ] F) := inferInstance
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
+  [NormedSpace ℝ F]
+scoped instance (priority := 6000) instNormedAddCommGroupContinuousLinearMapRealId :
+    NormedAddCommGroup (E →L[ℝ] F) := inferInstance
+scoped instance (priority := 6000) instNormedSpaceRealContinuousLinearMapId :
+    NormedSpace ℝ (E →L[ℝ] F) := inferInstance
 
 scoped instance (priority := 6000) [CompleteSpace F] :
     CompleteSpace (E →L[ℝ] F) := inferInstance
@@ -85,9 +93,9 @@ scoped instance (priority := 6000) [FiniteDimensional ℝ E] [FiniteDimensional 
     FiniteDimensional ℝ (E →L[ℝ] F) := inferInstance
 
 variable {ι : Type*} [Fintype ι]
-scoped instance (priority := 6000) :
+scoped instance (priority := 6000) instNormedAddCommGroupContinuousAlternatingMapReal :
     NormedAddCommGroup (E [⋀^ι]→L[ℝ] F) := inferInstance
-scoped instance (priority := 6000) :
+scoped instance (priority := 6000) instNormedSpaceRealContinuousAlternatingMap :
     NormedSpace ℝ (E [⋀^ι]→L[ℝ] F) := inferInstance
 scoped instance (priority := 6000) [CompleteSpace F] :
     CompleteSpace (E [⋀^ι]→L[ℝ] F) := inferInstance
@@ -99,4 +107,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

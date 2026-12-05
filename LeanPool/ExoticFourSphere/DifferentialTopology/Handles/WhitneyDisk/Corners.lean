@@ -10,13 +10,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.TorusCoordi
 
 /-! Local quadrant coordinates at the two corners of the Whitney bigon. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles.WhitneyDisk
 
@@ -51,12 +50,14 @@ def cornerChart (s : Bool) (z : complexTwoSpace) : complexTwoSpace :=
     (toComplex (endpointSign s * Real.sqrt (1-z.1.re-z.2.re)) (1-z.2.re),
       toComplex z.1.im z.2.im)
 
-@[simp] lemma cornerChart_zero (s) : cornerChart s 0 = cornerPoint s := by simp [cornerChart, cornerPoint]
+@[simp] lemma cornerChart_zero (s) : cornerChart s 0 = cornerPoint s := by simp [cornerChart,
+  cornerPoint]
 lemma inverse_chart_at_corner (s) : LeftInverseGerm (cornerChart s) cornerCoordinates 0 := by
    refine ⟨?_, by unfold cornerCoordinates; fun_prop,?_⟩
    · have : 0<1-(0 : complexTwoSpace).1.re-(0 : complexTwoSpace).2.re := by norm_num
      unfold cornerChart; fun_prop (disch := first|assumption|positivity)
-   filter_upwards [(by fun_prop : ContinuousAt (fun z : complexTwoSpace => 1-z.1.re-z.2.re) 0).eventually
+   filter_upwards [(by fun_prop : ContinuousAt (fun z : complexTwoSpace =>
+     1-z.1.re-z.2.re) 0).eventually
       (eventually_ge_nhds (b := (0 : ℝ)) (by norm_num))] with z h
    ext<;>simp[cornerChart, cornerCoordinates, mul_pow, Real.sq_sqrt h]
 
@@ -65,7 +66,8 @@ lemma cornerChart_localDiffeoAt (s) : LocalDiffeoAt (cornerChart s) 0 :=
 -- The corner chart is a local diffeomorphism at the intersection.
 lemma cornerCoordinates_localDiffeoAt (s) : LocalDiffeoAt cornerCoordinates (cornerPoint s) := by
  rw [←cornerChart_zero]
- exact ((LocalDiffeoAt.id _).congrNear (inverse_chart_at_corner s).leftInverseNear).of_comp_localDiffeoAt (cornerChart_localDiffeoAt s)
+ exact ((LocalDiffeoAt.id _).congrNear (inverse_chart_at_corner
+   s).leftInverseNear).of_comp_localDiffeoAt (cornerChart_localDiffeoAt s)
 
 lemma eventually_bidisk_subset{U}(h:U∈𝓝 (0:complexTwoSpace)):∀ᶠr in 𝓝[>] 0,puncturedBidisk r⊆U:= by
  obtain ⟨u, w, q⟩ := Metric.mem_nhds_iff.mp h
@@ -86,13 +88,15 @@ lemma cornerChart_avoids_sheets (s) {r} (p : 0<r) :
     cornerChart s z ∉ scaledDiskChart r '' attachingCircle := by
 
  have j : IsClosed (scaledDiskChart r '' zeroSlice closedUnitDisk) :=
-   ((isCompact_zeroSlice isCompact_closedUnitDisk).image_of_continuousOn (diffeoOn_scaledDiskChart p _).cont).isClosed
+   ((isCompact_zeroSlice isCompact_closedUnitDisk).image_of_continuousOn
+     (diffeoOn_scaledDiskChart p _).cont).isClosed
  have y : cornerPoint s ∉ scaledDiskChart r '' zeroSlice closedUnitDisk := by
    rintro ⟨x, _, e⟩
    exact (corner_mem_both_sheets s).1.1.2 (e ▸ scaledDiskChart_fst_mem x)
  filter_upwards [eventually_on_bidisk ((inverse_chart_at_corner s).leftInverseNear.and
     ((cornerChart_localDiffeoAt s).smoothAt.continuousAt.eventually
-        (j.isOpen_compl.eventually_mem <| show cornerChart s 0 ∉ _ from (cornerChart_zero s).symm ▸ y)))]
+        (j.isOpen_compl.eventually_mem <| show cornerChart s 0 ∉ _ from (cornerChart_zero
+          s).symm ▸ y)))]
      with d k
  intro z w
  obtain ⟨l, m⟩ := k z w
@@ -104,8 +108,10 @@ lemma cornerChart_avoids_sheets (s) {r} (p : 0<r) :
  refine ⟨norm_pos_iff.mp w.2.1, norm_pos_iff.mp w.1.1,?_, fun w => m ?_⟩
  · rw [openCollar_side, mem_inFirstPlane]
    exact ⟨fun l => ⟨l.2, l.1.2⟩, fun l =>
-      ⟨Or.resolve_right (show _ ∨ _ from (scaledDiskChart_closedBigon p).ge ⟨openBigon_closedBigon l.1, l.2⟩) m, l.1⟩⟩
- exact image_mono (t := zeroSlice closedUnitDisk) (fun x h => ⟨mem_closedUnitDisk_iff.mpr (attachingCircle_iff.mp h).1.le, (attachingCircle_iff.mp h).2⟩) w
+      ⟨Or.resolve_right (show _ ∨ _ from (scaledDiskChart_closedBigon p).ge
+        ⟨openBigon_closedBigon l.1, l.2⟩) m, l.1⟩⟩
+ exact image_mono (t := zeroSlice closedUnitDisk) (fun x h => ⟨mem_closedUnitDisk_iff.mpr
+   (attachingCircle_iff.mp h).1.le, (attachingCircle_iff.mp h).2⟩) w
 
 end DifferentialTopology.Handles.WhitneyDisk
 
@@ -113,4 +119,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

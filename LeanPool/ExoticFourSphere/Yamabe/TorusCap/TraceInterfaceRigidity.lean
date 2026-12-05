@@ -16,8 +16,6 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.LowModeAnalysis.Parallel
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.TraceInterfaceMotion
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryGauge.Rigidity
 
-namespace OAI
-
 /-!
 Rigidity at a flat trace.
 
@@ -30,6 +28,8 @@ Support kills the axial modes. In the transmission version, we
 instead use matching of transverse modes and meridional holonomy
 on the cap.
 -/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.TorusCap
@@ -57,7 +57,8 @@ private theorem holonomy_twist {A : Connection Tor3 GaugeGroup} {γ : ℝ → To
     rw [Lie.logDerivative_mul_apply ((he a) s) ((he b) s),
       Lie.logDerivative_exp_smul_apply, Lie.logDerivative_exp_smul_apply, one_smul, one_smul,
       ← Lie.exp_neg, h, neg_smul, add_comm]
-  have hf' := hf.mono uniqueDiffOnLeaves_univ hγ.smoothOn (Bundle.uniqueDiffOnLeaves_seg zero_ne_one) (Set.subset_univ _)
+  have hf' := hf.mono uniqueDiffOnLeaves_univ hγ.smoothOn (Bundle.uniqueDiffOnLeaves_seg
+    zero_ne_one) (Set.subset_univ _)
   unfold holonomy Bundle.parallelTransport
   rw [Bundle.parallelTransportAlong_of_horizontal Bundle.regularOn_one hf']
   rw [Lie.exp_neg, Lie.exp_neg]
@@ -88,7 +89,8 @@ private theorem parallel_yLoop {r} {d : TangentialTrace} (hd : Parallel r d) (v 
     d (yLoop v o s) = TangentialFiber.uniformAct
       (Lie.exp GaugeGroup (-s • velocity v (flatReference r))) (d o) := by
   obtain ⟨x, rfl⟩ := torusQuotient_surjective o
-  have h (x) : d (torusQuotient x) = TangentialFiber.uniformAct (DiagonalTorus.gauge ((x 0 • r : TorusAngles).diag)) (d 0) :=
+  have h (x) : d (torusQuotient x) = TangentialFiber.uniformAct (DiagonalTorus.gauge ((x 0 • r
+    : TorusAngles).diag)) (d 0) :=
     parallel_transport hd x
   rw [yLoop, add_comm (torusQuotient x), ← torusQuotient_add, h, h, exp_neg_velocity_center]
   simp [add_smul, TorusAngles.diag_add]
@@ -106,7 +108,8 @@ private theorem velocity_crit (v) :
       velocity v ((u - referenceTrace t : TangentialTrace) 0) = 0 := by
   let S := {x : GaugeAlgebra | Lie.log GaugeGroup (Lie.exp GaugeGroup x) = x}
   have hS : S ∈ 𝓝 (0 : GaugeAlgebra) := Lie.log_exp_ee GaugeGroup
-  have hinj : S.InjOn (Lie.exp GaugeGroup) := Set.LeftInvOn.injOn (f₁' := Lie.log GaugeGroup) (fun _ hx => hx)
+  have hinj : S.InjOn (Lie.exp GaugeGroup) := Set.LeftInvOn.injOn (f₁' :=
+    Lie.log GaugeGroup) (fun _ hx => hx)
   have hn : Tendsto (fun w => -velocity v w) (𝓝 0) (𝓝 0) := by
     simpa using! ((velocity v).continuous.neg.tendsto 0)
   obtain ⟨δ, hδ, hsmall⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (hn hS)
@@ -254,4 +257,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

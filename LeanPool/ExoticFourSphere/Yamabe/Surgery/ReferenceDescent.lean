@@ -15,8 +15,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Surgery.CalibrationPullback
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.CalibrationTorsion
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalDifferential
 
-namespace OAI
-
 /-!
 # Descend unsigned geometry on blocks
 
@@ -24,7 +22,7 @@ Use core lifts pointwise; to see this works on a neighbourhood of the core,
 use germ compatibility through the prescribed seam charts, even at corners.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Surgery.ReferenceConstruction
@@ -72,7 +70,8 @@ theorem transfer
       ∀ᶠ z in 𝓝 x, good z = good (stepInv e z) := by
     have hh := mapsTo_stepInv e hx
     have h := invLocalDiffeomorphismAt_stepInv (e := e) hx
-    filter_upwards [h.localDiffeomorphismAt.continuousAt.eventually (fw e _ hh), h.left] with z hz hleft
+    filter_upwards [h.localDiffeomorphismAt.continuousAt.eventually (fw e _ hh),
+      h.left] with z hz hleft
     exact (hz.trans (congrArg good hleft)).symm
   -- Hence compatible for all lifts near core.
   refine ⟨fun D y => (pick D y).choose, fun x hx => ?_⟩
@@ -111,7 +110,8 @@ public theorem BlockGeometry.UniformBounds.exists_descends
   · intro zero
     apply areaVolume_ne_zero z
     have eq := congrArg CalibrationClass.volume key.symm
-    rw [SignedCalibration.volume_forgetSign, SignedCalibration.volume, point.area, CalibrationClass.volume_pull, zero] at eq
+    rw [SignedCalibration.volume_forgetSign, SignedCalibration.volume, point.area,
+      CalibrationClass.volume_pull, zero] at eq
     exact eq
   · apply (CalibrationClass.bound_pull (block_iso hz) _).mp
     rw [key]
@@ -120,4 +120,4 @@ public theorem BlockGeometry.UniformBounds.exists_descends
 end Yamabe.Surgery
 
 end
-end OAI
+end ExoticFourSphere

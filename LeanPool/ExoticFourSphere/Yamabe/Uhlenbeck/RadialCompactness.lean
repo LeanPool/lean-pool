@@ -10,14 +10,13 @@ import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.RadialEstimates
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FilterLimit.Ascoli
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.RadialGauge
 
-namespace OAI
-
 /-! Compactness in radial gauge on bounded star domains,
 from bounds on covariant jets of curvature and fields. -/
 
+namespace ExoticFourSphere
+
 public section
 
-set_option autoImplicit false
 
 namespace Yamabe.Uhlenbeck.RadialGauge
 
@@ -44,7 +43,8 @@ private theorem limits_of_uniform
     change Tendsto (fun i => f i x) u (𝓝 b) at hb
     rwa [show w x = b from hb.limUnder_eq]
   refine ⟨w, fun _ hx =>
-    FilterLimit.smoothAt_of_bounded (l := (u : Filter I)) (n := ⊤) (f := FilterLimit.extend₂ f w) hs ?_ ?_ ?_ hx⟩
+    FilterLimit.smoothAt_of_bounded (l := (u : Filter I)) (n := ⊤) (f :=
+      FilterLimit.extend₂ f w) hs ?_ ?_ ?_ hx⟩
   · simp only [top_add, FilterLimit.extend₂_at]
     exact hf.smooth
   · simp only [FilterLimit.extend₂_at, FilterLimit.extend₂_limitPoint]
@@ -89,4 +89,4 @@ theorem exists_limits [CompactSpace G] [FiniteDimensional ℝ (Lie G)]
 end Yamabe.Uhlenbeck.RadialGauge
 
 end
-end OAI
+end ExoticFourSphere

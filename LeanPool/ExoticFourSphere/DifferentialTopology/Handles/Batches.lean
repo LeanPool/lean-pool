@@ -7,16 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.IntermediateLevels
 
-namespace OAI
+/-! A uniform group of surgeries of given index (in dimension five). -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! A uniform group of surgeries of given index (in dimension five). -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -24,7 +23,8 @@ variable {X Y Z : Type}
  [TopologicalSpace X] [SmoothRetract X] [CompactSpace X]
  [TopologicalSpace Y] [SmoothRetract Y] [CompactSpace Y]
  [TopologicalSpace Z] [SmoothRetract Z] [CompactSpace Z]
-variable {u : Trace X Y} {v : Trace Y Z} {w : Trace X Z} {n m : ℕ} {I J : Type} [Finite I] [Finite J]
+variable {u : Trace X Y} {v : Trace Y Z} {w : Trace X Z} {n m : ℕ} {I J
+  : Type} [Finite I] [Finite J]
 
 abbrev constantIndex (I : Type) (n : ℕ) : I → ℕ := fun _ => n
 abbrev complementaryIndex := fun n : ℕ => 5-n
@@ -56,7 +56,8 @@ lemma SurgeryBatch.of_diffeomorphism {e : X ≃ₜ Y} (a : IsDiffeomorphism ⇑e
 lemma SurgeryBatch.cylinder (n : ℕ) (X : Type)
     [TopologicalSpace X] [SmoothRetract X] [CompactSpace X] :
     SurgeryBatch n (cylinderTrace X) := by
-  simpa [Trace.withCylinder] using SurgeryBatch.of_diffeomorphism (e :=.refl X) (IsDiffeomorphism.identity X) n
+  simpa [Trace.withCylinder] using SurgeryBatch.of_diffeomorphism (e :=.refl X)
+    (IsDiffeomorphism.identity X) n
 
 lemma SurgeryBatch.commutesWithCylinder (b : SurgeryBatch n u) : CommutesWithCylinder u := by
   obtain ⟨_, _, p⟩ := b
@@ -76,12 +77,14 @@ omit [CompactSpace Y] in
 lemma SurgeryBatch.preserves_dimension (b : SurgeryBatch n u) (h : n ≤ 5)
     (e : HasDimension X 4) : HasDimension Y 4 := by
   obtain ⟨_, _, p⟩ := b
-  exact p.preserves_dimension _ e (fun _ => show n+complementaryIndex n = 5 from by unfold complementaryIndex; omega)
+  exact p.preserves_dimension _ e (fun _ => show n+complementaryIndex n
+    = 5 from by unfold complementaryIndex; omega)
 
 variable [Nonempty X] [Nonempty Y]
 
 lemma constantIndex_sum (I J : Type) (n : ℕ) :
-    constantIndex I n ✣ constantIndex J n = constantIndex (I ⊕ J) n := funext (by rintro (_|_) <;> rfl)
+    constantIndex I n ⊕ᵢ constantIndex J n = constantIndex (I ⊕ J) n :=
+      funext (by rintro (_|_) <;> rfl)
 
 lemma IndexedSurgeryBatch.mul (a : IndexedSurgeryBatch I n u) (b : IndexedSurgeryBatch J n v)
     (e : HasDimension Y 4) (m : n ≤ 5) :
@@ -99,7 +102,8 @@ lemma SurgeryBatch.mul (a : SurgeryBatch n u) (b : SurgeryBatch n v) (e : HasDim
 
 lemma SurgeryBatch.exchange_order (a : SurgeryBatch n u) (b : SurgeryBatch m v)
     (e : HasDimension Y 4) (p : m < n) (q : n ≤ 5) :
-    ∃ (W : CompactLevel) (r : Trace X W) (s : Trace W Z), SurgeryBatch m r ∧ SurgeryBatch n s ∧ u •• v = r •• s := by
+    ∃ (W : CompactLevel) (r : Trace X W) (s : Trace W Z), SurgeryBatch m r ∧ SurgeryBatch n s ∧
+      u •• v = r •• s := by
   obtain ⟨_, _, a⟩ := a
   obtain ⟨_, _, b⟩ := b
   obtain ⟨_, _, _, w, d, t⟩ := a.exchange_order e
@@ -113,4 +117,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

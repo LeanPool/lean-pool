@@ -7,9 +7,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Connection
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FramedBundle.Collar
 
-namespace OAI
-
 /-! Tubular potentials and connection restriction for framed bundles. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -26,7 +26,8 @@ variable {G : Type} [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
 /-- Potential in the tubular frame. -/
 abbrev FramedBundle.potential (P : FramedBundle X Y G) (t : Tube X Y) (A : Connection X G) :
     Connection (ℝ × Y) G :=
-  (P.bundle.pull t.embedding).potentialWithin P.frame (Connection.pullWithin t.embedding t.domain A) t.domain
+  (P.bundle.pull t.embedding).potentialWithin P.frame (Connection.pullWithin t.embedding
+    t.domain A) t.domain
 
 variable {L EL R ER : Type}
   [TopologicalSpace L] [Space L] [Model L EL]
@@ -50,4 +51,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -15,8 +15,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.GaugeTransform
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothWithin.PartialDerivative
 
-namespace OAI
-
 /-!
 # A bootstrap criterion for transport equations
 
@@ -42,6 +40,8 @@ which also holds for limits; now use the local criterion for Sobolev regularity
 in terms of that of the derivative.
 -/
 
+namespace ExoticFourSphere
+
 noncomputable section
 
 namespace Yamabe.Gauge.Proper
@@ -58,7 +58,8 @@ omit [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableT
     [LocallyCompactSpace X] [Unparameterized X] [FiniteDimensional ℝ F] in
 private theorem diff_smul (r : ℝ) (f : X → F) (x : X) :
     diff (r • f) x = r • diff f x :=
-  fderivWithin_const_smul_field (f := f ∘ inverseCoord x) r (uniqueDiffOnLeaves_univ.uniqueDiffWithinLeaf (Set.mem_univ x))
+  fderivWithin_const_smul_field (f := f ∘ inverseCoord x) r
+    (uniqueDiffOnLeaves_univ.uniqueDiffWithinLeaf (Set.mem_univ x))
 
 variable {Q : Type} [NormedAddCommGroup Q] [NormedSpace ℝ Q]
 
@@ -69,7 +70,8 @@ private theorem continuous_partial {f : Q → X → F} {q : Q} {x : X}
     ContinuousAt (fun w => diff (f w) x) q := by
   have h : SmoothWithin 1 (fun z : Q × E => (z.1, inverseCoord x z.2)) (Prod.snd ⁻¹' leafTarget x)
       (q, coord x x) :=
-    smoothWithin_fst.prodMk ((smoothWithin_inverseCoord x).comp (x := (q, coord x x)) (f := Prod.snd) smoothWithin_snd (fun _ hz => hz))
+    smoothWithin_fst.prodMk ((smoothWithin_inverseCoord x).comp (x := (q, coord x x)) (f :=
+      Prod.snd) smoothWithin_snd (fun _ hz => hz))
   have h' := hf.comp_smoothWithin_of_eq h (Prod.ext rfl (inverseCoord_coord_self x))
   have hd := h'.fderivWithin_right (m := 0) (by simp)
     (fun _ => uniqueDiffOn_leafTarget x) (mem_leafTarget x)
@@ -134,14 +136,17 @@ private def scaled (B : VectorBundle X F) (m : ℕ) (sol : P → (X → F) → P
 private def target (z : Z B m P) : X → F :=
   (z.1 • z.2.2).val
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] [FiniteDimensional
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X]
+  [FiniteDimensional
     ℝ F] [HighOrder m] [CompactSpace X] in
 private theorem framed_smul (x : X) (u : B.SobolevSections m) (a : ℝ) :
     framed B x (a • u).val = a • framed B x u.val :=
   funext fun y => map_smul (B.frame x y).symm a (u y)
 
-omit [HasBoundaryCharts X ⊤] [CompactSpace X] [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X]
-    [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] [FiniteDimensional ℝ F] in
+omit [HasBoundaryCharts X ⊤] [CompactSpace X] [FiniteDimensional ℝ E] [DimensionLEFour E]
+  [T2Space X]
+    [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] [FiniteDimensional ℝ
+      F] in
 private theorem partialFr_smul (x y : X) (u : X → F) (a : ℝ) :
     frameDerivative x (a • u) y = a • frameDerivative x u y := by
   rw [frameDerivative, diff_smul, map_smul]
@@ -162,11 +167,14 @@ private theorem upgrade (h : Bootstrap B m sol)
       MixedRegularity.reparam (r := fun _ => 0) (hC _) smoothAt_const
     have hr : MixedRegularity ⊤ m (fun w _ => w.1) z x := MixedRegularity.param smoothAt_fst
     have hu : MixedRegularity ⊤ m (fun w => framed B x w.2.2.val) z x :=
-      (Bundle.smoothAt_iff_mixedSection (g := fun w : Z B m P => w.2.2) h.regular_bundle).mp smoothAt_snd.snd x
-    refine MixedRegularityWithin.post (MixedRegularityWithin.prodMk (MixedRegularityWithin.prodMk hCp (MixedRegularityWithin.prodMk hr hCz)) hu)
+      (Bundle.smoothAt_iff_mixedSection (g := fun w : Z B m P =>
+        w.2.2) h.regular_bundle).mp smoothAt_snd.snd x
+    refine MixedRegularityWithin.post (MixedRegularityWithin.prodMk
+      (MixedRegularityWithin.prodMk hCp (MixedRegularityWithin.prodMk hr hCz)) hu)
       (g := fun t => (t.1.1 + (t.1.2.1 - 1) • t.1.2.2) t.2) ?_
     exact smooth_iff.mpr ((contDiff_fst.fst.add
-      ((contDiff_fst.snd.fst.sub contDiff_const).smul contDiff_fst.snd.snd)).clm_apply contDiff_snd) _
+      ((contDiff_fst.snd.fst.sub contDiff_const).smul contDiff_fst.snd.snd)).clm_apply
+        contDiff_snd) _
   refine closure_upgrade hz ht hg ?_
   filter_upwards [he] with y hy
   rintro _ ⟨p, u, r, a, hu, rfl⟩
@@ -187,8 +195,10 @@ private theorem step (h : Bootstrap B m sol)
   rw [one_smul] at ht'
   exact ht'
 
-omit [FiniteDimensional ℝ F] [HasBoundaryCharts X ⊤] [CompactSpace X] [FiniteDimensional ℝ E] [DimensionLEFour E]
-    [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [HighOrder m]
+omit [FiniteDimensional ℝ F] [HasBoundaryCharts X ⊤] [CompactSpace X] [FiniteDimensional ℝ E]
+  [DimensionLEFour E]
+    [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X]
+      [RegularModel X ⊤] [HighOrder m]
     in
 private theorem mono (h : Bootstrap B m sol) {n : ℕ} [HighOrder n] (hle : n ≤ m) :
     Bootstrap B n sol := by
@@ -229,7 +239,8 @@ public theorem estimate (h : Bootstrap B m sol)
       by_contra! hx
       exact hv (HilbertSections.ext hx)
     obtain ⟨C, hC⟩ := hb x
-    refine ⟨(fun u => ‖HilbertSections.eval x u‖), C, (HilbertSections.eval x).continuous.norm, norm_pos_iff.mpr hx, ?_, ?_⟩
+    refine ⟨(fun u => ‖HilbertSections.eval x u‖), C, (HilbertSections.eval x).continuous.norm,
+      norm_pos_iff.mpr hx, ?_, ?_⟩
     · intro a ha w
       simp only [map_smul, norm_smul, Real.norm_of_nonneg ha]
     · intro p u hu
@@ -245,7 +256,8 @@ public theorem estimate (h : Bootstrap B m sol)
     refine ⟨(fun z => B.toSobolev (m+1) (target z)),
       ContinuousOn.mono ?_ (closure_mono hsub), ?_⟩
     · intro z hz
-      exact ((Bundle.mixedSectionWithin_iff h.regular_bundle).mp (h.upgrade hz)).2.continuousWithinAt
+      exact ((Bundle.mixedSectionWithin_iff h.regular_bundle).mp (h.upgrade
+        hz)).2.continuousWithinAt
     · intro p u r a _
       change B.toSobolev (m+1) (r • a • (B.lower (m+1) m u).val) = _
       rw [Bundle.lower_val h.regular_bundle (Nat.le_succ _)]
@@ -269,7 +281,8 @@ private def commOp (ρ : Lie G →L[ℝ] gl) :
   half (compL ℝ V V V) ∘L .fst ℝ _ _ - half (compL ℝ V V V).flip ∘L .snd ℝ _ _
 
 omit [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [HasBoundaryCharts X ⊤] [CompactSpace X] in
+    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [HasBoundaryCharts X ⊤]
+      [CompactSpace X] in
 private theorem affine_framed_pot (T : Bundle X G) {A : P → Connection X G}
     (ha : ∀ (r : ℝ) p, A (r • p) - A 0 = r • (A p - A 0))
     (x y : X) (r : ℝ) (p : P) :
@@ -278,7 +291,8 @@ private theorem affine_framed_pot (T : Bundle X G) {A : P → Connection X G}
   intro C
   rw [sub_smul, one_smul, ← add_sub_assoc, add_sub_right_comm, ← eq_sub_iff_add_eq, ← smul_sub]
   unfold C framed Bundle.potential
-  rw [← map_sub, ← map_sub, ← map_smul, Bundle.potentialWithin_sub_potentialWithin, Bundle.potentialWithin_sub_potentialWithin]
+  rw [← map_sub, ← map_sub, ← map_smul, Bundle.potentialWithin_sub_potentialWithin,
+    Bundle.potentialWithin_sub_potentialWithin]
   rw [show A (r • p) y - A 0 y = r • (A p y - A 0 y) from congrFun (ha r p) y]
   rw [ContinuousLinearMap.comp_smul]
 
@@ -303,10 +317,12 @@ public theorem Bootstrap.of_pots
   · intro p
     have hp₁ : MixedRegularity ⊤ m (fun q => C q.1) p x := (hC _).reparam smoothAt_fst
     have hp₂ : MixedRegularity ⊤ m (fun q => C q.2) p x := (hC _).reparam smoothAt_snd
-    exact MixedRegularityWithin.post (MixedRegularityWithin.prodMk hp₁ hp₂) (smooth_iff.mpr op.contDiff _)
+    exact MixedRegularityWithin.post (MixedRegularityWithin.prodMk hp₁ hp₂) (smooth_iff.mpr
+      op.contDiff _)
   · intro y r p
     rw [← map_smul, ← map_add, ← map_smul]
-    exact congrArg op (Prod.ext (affine_framed_pot T ha x y r p.1) (affine_framed_pot T ha x y r p.2))
+    exact congrArg op (Prod.ext (affine_framed_pot T ha x y r p.1) (affine_framed_pot T ha x y r
+      p.2))
   · filter_upwards [he x] with y hy
     intro p u hs
     apply ContinuousLinearMap.ext
@@ -318,4 +334,4 @@ end Yamabe.Gauge.Proper
 
 end
 
-end OAI
+end ExoticFourSphere

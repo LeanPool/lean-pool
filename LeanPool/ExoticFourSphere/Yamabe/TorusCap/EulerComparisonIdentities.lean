@@ -19,8 +19,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Degree.CokernelSpanning
 import LeanPool.ExoticFourSphere.Yamabe.Degree.TransversePaths
 import LeanPool.ExoticFourSphere.Yamabe.Degree.PathInvariance
 
-namespace OAI
-
 /-!
 # Euler law
 
@@ -31,7 +29,7 @@ ensures regularity in flag directions and computes the degree
 multiplier.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -290,7 +288,8 @@ private theorem at_point (ha : a.Regular) (x : X) (hx : a.Free x)
     intro y
     by_cases hy : y ∈ tsupport φ
     · apply φsm.contDiffAt.smul
-      exact SmoothAt.contDiffAt (e.sm.comp_smoothAt (c.smooth.smoothAt (c.isOpen.mem_nhds (supp hy).2)))
+      exact SmoothAt.contDiffAt (e.sm.comp_smoothAt (c.smooth.smoothAt (c.isOpen.mem_nhds (supp
+        hy).2)))
     · apply (contDiffAt_const (c := (0 : V))).congr_of_eventuallyEq
       exact (notMem_tsupport_iff_eventuallyEq.mp hy).mono fun z hz => by
         change φ z = 0 at hz
@@ -522,4 +521,4 @@ end Yamabe.TorusCap.EulerComparison
 
 end
 
-end OAI
+end ExoticFourSphere

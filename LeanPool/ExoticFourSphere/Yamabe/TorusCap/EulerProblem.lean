@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Gauge.AffineAction
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Adjoint
 public import Mathlib.Topology.Connected.PathConnected
 
-namespace OAI
-
 /-!
 # Euler number data
 
@@ -31,7 +29,7 @@ The Euler number we need will always come equipped with a
 a list of its zeros, each with positive relative orientation.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -54,7 +52,8 @@ structure FlagSplit (η : H →G G) (V : Type) [NormedAddCommGroup V] [NormedSpa
 variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-- Data certifying Euler number N (for V finite dimensional). -/
-structure EulerProblem (η : H →G G) (σ : SmoothRepresentation H V) (N : ℕ) extends FlagSplit η V where
+structure EulerProblem (η : H →G G) (σ : SmoothRepresentation H V) (N
+  : ℕ) extends FlagSplit η V where
   /-- The quotient is compact. -/
   cocompact : ∃ K : Set G, IsCompact K ∧ ∀ g : G, ∃ h : H, ∃ k ∈ K, g = η h * k
   /-- Every component of G comes from H. -/
@@ -78,4 +77,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

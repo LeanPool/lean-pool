@@ -7,16 +7,16 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.SpectralAnalysis.Normalize
 
-namespace OAI
-
 /-!
 # L² energies
 -/
 
+namespace ExoticFourSphere
+
 namespace Yamabe.TorusCap.SpectralAnalysis
 public noncomputable section
 
-open Monopole Manifolds Sobolev OAI.Yamabe.Boundary Spectrum
+open Monopole Manifolds Sobolev ExoticFourSphere.Yamabe.Boundary Spectrum
 open Gauge (gaugeOrder)
 open TangentialTrace (SpectralComponent projection grad energyB)
 open FullTrace (plus minus lowMode ofTan tan reflect)
@@ -24,7 +24,8 @@ open scoped RealInnerProductSpace Topology NormedInstances
 
 
 lemma hasSum_l2 (u v : TangentialTrace) :
-    HasSum (fun k => ⟪TangentialTrace.block k u, TangentialTrace.block k v⟫ / 2) (∫ y, ⟪u y, v y⟫) := by
+    HasSum (fun k => ⟪TangentialTrace.block k u, TangentialTrace.block k v⟫ / 2) (∫ y, ⟪u y,
+      v y⟫) := by
   simpa only [TangentialTrace.cfPair_eq_block] using hasSum_cfPair_inner u.continuous v.continuous
 
 lemma l2inner_proj (t : TorusAngles) (s : SpectralComponent) (u v : TangentialTrace) :
@@ -35,7 +36,8 @@ lemma l2inner_proj (t : TorusAngles) (s : SpectralComponent) (u v : TangentialTr
   rw [block_proj, block_proj, (slab k).inner_P]
 
 lemma hasSum_energyB (t) (u v : TangentialTrace) :
-    HasSum (fun k => ⟪hessianBlock t k (TangentialTrace.block k u), TangentialTrace.block k v⟫ / 2) (energyB t u v) := by
+    HasSum (fun k => ⟪hessianBlock t k (TangentialTrace.block k u),
+      TangentialTrace.block k v⟫ / 2) (energyB t u v) := by
   simpa only [cf_B, TangentialTrace.cfPair_eq_block, energyB] using
     hasSum_cfPair_inner (continuous_B t u) v.continuous
 
@@ -55,7 +57,8 @@ lemma energyB_proj_lowMode (t r : TorusAngles) (u v : TangentialTrace) :
 
 lemma energy_gap (r s) (ε : ℝ)
     (hs : (s = SpectralComponent.positive ∧ ε = 1) ∨ (s = SpectralComponent.negative ∧ ε = -1)) :
-    ∃ c : ℝ, 0 < c ∧ ∀ᶠ t in 𝓝 r, ∀ u : TangentialTrace, projection t s u = u → projection r .low u = 0 →
+    ∃ c : ℝ, 0 < c ∧ ∀ᶠ t in 𝓝 r, ∀ u : TangentialTrace, projection t s u = u →
+      projection r .low u = 0 →
       c * (∫ y, ‖u y‖ ^ 2) ≤ ε * energyB t u u := by
   obtain ⟨c, hc, h⟩ := polar.gap r (fun k => inv_le_one_of_one_le₀ (one_le_mu k))
   refine ⟨c, hc, ?_⟩
@@ -103,7 +106,8 @@ lemma energy_nonneg {t : TorusAngles} {u : FullTrace} (hu : minus t u = 0) :
     (by norm_num)
 
 lemma energy_nonpos {t : TorusAngles} {u : FullTrace}
-    (hp : TangentialTrace.projection t .positive (tan u) = 0) (hl : TangentialTrace.projection t .longitudinal (tan u) = 0) :
+    (hp : TangentialTrace.projection t .positive (tan u) = 0) (hl
+      : TangentialTrace.projection t .longitudinal (tan u) = 0) :
     (∫ y, ⟪BoundaryFiber.boundaryHessian t u.eval y, u.eval y⟫) ≤ 0 := by
   refine hasSum_le ?_ (hasSum_aug t u) hasSum_zero
   intro k
@@ -115,4 +119,4 @@ lemma energy_nonpos {t : TorusAngles} {u : FullTrace}
 end
 end Yamabe.TorusCap.SpectralAnalysis
 
-end OAI
+end ExoticFourSphere

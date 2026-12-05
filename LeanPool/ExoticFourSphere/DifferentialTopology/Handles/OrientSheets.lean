@@ -10,12 +10,11 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.TrivialTran
 
 /-! Consistency of meridian orientations on a regular sheet. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -58,4 +57,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

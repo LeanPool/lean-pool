@@ -7,9 +7,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import Mathlib.Analysis.Calculus.TangentCone.Pi
 
-namespace OAI
-
 /-! # Finite products of manifolds -/
+
+namespace ExoticFourSphere
 
 public section
 open Set Filter Topology
@@ -74,7 +74,8 @@ instance RegularModel.pi {n : ℕ∞} [∀ i, RegularModel (Y i) n] : RegularMod
     funext fun i => RegularModel.leftInv n (p i) (mem_chartSource_pi.mp h i)
   smoothOn_coord p q h := by
     refine SmoothWithin.pi (fun i => ?_)
-    exact (smoothAt_coord (mem_chartSource_pi.mp h i)).comp_smoothWithin (smooth_apply i).smoothWithin
+    exact (smoothAt_coord (mem_chartSource_pi.mp h i)).comp_smoothWithin (smooth_apply
+      i).smoothWithin
   smoothOn_chartInverse p w hw := by
     refine SmoothWithin.pi (fun i => ?_)
     exact smoothOn_back_projected p (fun q => q i) (fun _ h => mem_chartSource_pi.mp h i)
@@ -128,4 +129,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

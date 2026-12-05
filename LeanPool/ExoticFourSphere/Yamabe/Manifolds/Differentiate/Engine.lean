@@ -10,13 +10,13 @@ public meta import Lean.Elab.Tactic.Conv.Basic
 public meta import Lean.Elab.Tactic.Config
 public meta import Std.Data.HashMap.AdditionalOperations
 
-namespace OAI
-
 /-!
 # The `dy` derivative computation tactic (core engine)
 
 This module defines `dy_core`, for use without a default side-condition discharger.
 -/
+
+namespace ExoticFourSphere
 
 public meta section
 
@@ -63,7 +63,9 @@ No delta reduction to compute that body.
 -/
 
 structure Op where
+  /-- Fn idx of `Op`, of type `Nat`. -/
   fnIdx : Nat
+  /-- Arity of `Op`, of type `Nat`. -/
   arity : Nat
   deriving Inhabited
 
@@ -73,7 +75,9 @@ structure Ops where
   deriving Inhabited
 
 structure Shape where
+  /-- Op of `Shape`, of type `Name`. -/
   op : Name
+  /-- Nargs of `Shape`, of type `Nat`. -/
   nargs : Nat
   coes : List Nat := [] -- outermost first
   deriving Inhabited, Hashable, BEq
@@ -121,8 +125,11 @@ where
     else !(List.range arity).any body.hasLooseBVar
 
 structure Focus where
+  /-- Shape of `Focus`, of type `Shape`. -/
   shape : Shape
+  /-- Op of `Focus`, of type `Op`. -/
   op : Op
+  /-- Fn of `Focus`, of type `Expr`. -/
   fn : Expr
   /-- Whole expression with wrappers normalized along the path to the operator. -/
   norm : Expr
@@ -149,7 +156,8 @@ where
     else if name == `DFunLike.coe && 4 < e.getAppNumArgs then
       let p ← go fuel (e.getArg! 4)
       let norm := mkAppN e.getAppFn (e.getAppArgs.set! 4 p.norm)
-      return { p with norm, root := e, shape := { p.shape with coes := e.getAppNumArgs :: p.shape.coes } }
+      return { p with norm, root := e, shape := { p.shape with coes :=
+        e.getAppNumArgs :: p.shape.coes } }
     else none
 
 inductive Source where
@@ -163,13 +171,16 @@ instance : ToMessageData Source where
     | .hyp i => m!"{mkFVar i}"
 
 structure Rule where
+  /-- Source of `Rule`, of type `Source`. -/
   source : Source
+  /-- Priority of `Rule`, of type `Nat`. -/
   priority : Nat
   /-- For chain/eval, indices of the two named theorem arguments. -/
   params? : Option (Nat × Nat) := none
   deriving Inhabited
 
 structure Context extends Ops where
+  /-- Config of `Context`, of type `Config`. -/
   config : Config
   rules : Std.HashMap (Shape × Key) (List Rule) := {}
   deriving Inhabited
@@ -273,15 +284,19 @@ inductive Arg where
   deriving Inhabited
 
 structure Step where
+  /-- Source of `Step`, of type `Source`. -/
   source : Source
+  /-- Proof of `Step`, of type `Expr`. -/
   proof : Expr
+  /-- Args of `Step`, of type `Array Arg`. -/
   args : Array Arg
   rhs : Expr
   deriving Inhabited
 
 def exportArg (e : Expr) : MetaM Expr := do
   let e ← instantiateMVars e
-  if e.hasExprMVar || (← hasAssignableMVar e) then throwError "unresolved metavariable in{indentExpr e}"
+  if e.hasExprMVar || (← hasAssignableMVar e) then throwError
+    "unresolved metavariable in{indentExpr e}"
   return e
 
 def tryRule (ctx : Context) (p : Focus) (rule : Rule)
@@ -399,6 +414,7 @@ def trans (old : Expr) (r : Rewrite) (s? : Option Rewrite) : MetaM Rewrite := do
   let c := mkConst ``Eq.trans [← getLevel type]
   return ⟨s.rhs, mkApp6 c type old r.rhs s.rhs r.proof s.proof⟩
 
+/-- Abbreviation for `Option FVarId × Expr`. -/
 abbrev CacheKey := Option FVarId × Expr
 
 inductive Status where
@@ -413,6 +429,7 @@ structure State where
   goals : Array MVarId := #[]
   steps : Nat := 0
 
+/-- Abbreviation for `StateRefT State MetaM`. -/
 abbrev M := StateRefT State MetaM
 
 def scopeId : M (Option FVarId) := do
@@ -446,6 +463,7 @@ def sideGoal (type : Expr) : M Expr := do
   modify fun s => { s with goals := s.goals.push proof.mvarId!, side := s.side.insert key proof }
   return proof
 
+/-- Abbreviation for `Expr → M (Option Rewrite)`. -/
 abbrev Visit := Expr → M (Option Rewrite)
 
 def useStep (ctx : Context) (visit : Visit) (e : Expr) (step : Step) : M Rewrite := do
@@ -619,4 +637,4 @@ end Yamabe.Manifolds.Differentiate
 
 end
 
-end OAI
+end ExoticFourSphere

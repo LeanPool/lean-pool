@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.LieIsometryTopology
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleLinearEquivCharts
 
-namespace OAI
-
 /-! Real linear isometries are a Space, induced by GL. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -38,4 +38,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

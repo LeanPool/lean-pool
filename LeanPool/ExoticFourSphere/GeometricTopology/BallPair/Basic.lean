@@ -9,28 +9,35 @@ public import LeanPool.ExoticFourSphere.GeometricTopology.CompactGraph.Basic
 public import LeanPool.ExoticFourSphere.GeometricTopology.CubeModels
 public import Mathlib.Analysis.Convex.GaugeRescale
 
-namespace OAI
+/-!
+# Ball Pair: Basic
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 namespace GeometricTopology
 
 open Set Function Topology TopologicalSpace Metric
-set_option autoImplicit false
 noncomputable section
 
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
   {U A : Set X} {V B : Set Y} {W : Set Z} {n n' : ℕ}
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
+/-- The closed ball given by `Metric.closedBall (0 : E) 1`. -/
 abbrev closedUnitBall (E : Type*) [NormedAddCommGroup E] := Metric.closedBall (0 : E) 1
+/-- The metric sphere given by `Metric.sphere (0 : E) 1`. -/
 abbrev unitSphereSet (E : Type*) [NormedAddCommGroup E] := Metric.sphere (0 : E) 1
+/-- Abbreviation for `Fin n → ℝ`. -/
 abbrev CoordinateSpace (n : ℕ) := Fin n → ℝ
 
 /-- A TOP n-cell with specified boundary (not making a claim about local flatness or a
 regular neighborhood in its ambient X). -/
 def BallPair (n : ℕ) (C D : Set X) : Prop := D ⊆ C ∧
-    ∃ p : CompactGraph (closedUnitBall (CoordinateSpace n)) C, p.Matches (unitSphereSet (CoordinateSpace n)) D
+    ∃ p : CompactGraph (closedUnitBall (CoordinateSpace n)) C, p.Matches (unitSphereSet
+      (CoordinateSpace n)) D
 
 namespace BallPair
 
@@ -60,7 +67,8 @@ theorem image [T2Space X] {f : X → Y} (h : BallPair n U A) (c : ContinuousOn f
 orders/choices of model space factors of Euclidean space. -/
 theorem convex {B : Set E} (dim : Module.finrank ℝ E = n) (h : Convex ℝ B)
     (c : IsCompact B) (k : (interior B).Nonempty) : BallPair n B (frontier B) := by
-  let i : E ≃L[ℝ] CoordinateSpace n := ContinuousLinearEquiv.ofFinrankEq (dim.trans (by simp [CoordinateSpace]))
+  let i : E ≃L[ℝ] CoordinateSpace n := ContinuousLinearEquiv.ofFinrankEq (dim.trans (by simp
+    [CoordinateSpace]))
   have f : Convex ℝ (i '' B) := h.linear_image (i : E →ₗ[ℝ] CoordinateSpace n)
   have e : i '' interior B = interior (i '' B) := i.toHomeomorph.image_interior _
   have d : IsCompact (i '' B) := c.image i.continuous
@@ -79,14 +87,19 @@ theorem convex {B : Set E} (dim : Module.finrank ℝ E = n) (h : Convex ℝ B)
   rw [← l, G.injective.mem_set_image]
 
 theorem cube (dim : Module.finrank ℝ E = n) : BallPair n (closedUnitBall E) (unitSphereSet E) := by
-  have h : 0 ∈ interior (closedUnitBall E) := by rw [closedUnitBall, interior_closedBall _ one_ne_zero]; simp
-  rw [show unitSphereSet E = frontier (closedUnitBall E) from (frontier_closedBall _ one_ne_zero).symm]
+  have h : 0 ∈ interior (closedUnitBall E) := by
+    rw [closedUnitBall, interior_closedBall _ one_ne_zero]
+    simp
+  rw [show unitSphereSet E = frontier (closedUnitBall E) from (frontier_closedBall _
+    one_ne_zero).symm]
   exact convex dim (convex_closedBall ..) (isCompact_closedBall ..) ⟨0, h⟩
 
 theorem full (dim : Module.finrank ℝ E = n) : BallPair n (univ : Set (Ball E)) rim := by
-  let p := CompactGraph.ofInjection (X := Ball E) isCompact_univ Subtype.val continuous_subtype_val.continuousOn
-    (show Subtype.val '' (univ : Set (Ball E)) = closedUnitBall E from by change Subtype.val '' (univ : Set (closedUnitBall E)) = _; rw [image_univ, Subtype.range_coe])
-    Subtype.val_injective.injOn
+  have himage : Subtype.val '' (univ : Set (Ball E)) = closedUnitBall E := by
+    change Subtype.val '' (univ : Set (closedUnitBall E)) = _
+    rw [image_univ, Subtype.range_coe]
+  let p := CompactGraph.ofInjection (X := Ball E) isCompact_univ Subtype.val
+    continuous_subtype_val.continuousOn himage Subtype.val_injective.injOn
   apply (cube dim).copy (subset_univ _) p.symm (p.matchesSymm ?_)
   rintro x y h
   obtain ⟨-, rfl⟩ := CompactGraph.ofInjection_iff.mp (show p.rel x y from h)
@@ -95,11 +108,13 @@ theorem full (dim : Module.finrank ℝ E = n) : BallPair n (univ : Set (Ball E))
 /-- Product, including the exact (cornered) boundary. -/
 theorem prod (h : BallPair n U A) (k : BallPair n' V B) :
     BallPair (n + n') (U ×ˢ V) ((A ×ˢ V) ∪ (U ×ˢ B)) := by
-  let C : Set (CoordinateSpace n × CoordinateSpace n') := closedUnitBall (CoordinateSpace n) ×ˢ closedUnitBall (CoordinateSpace n')
+  let C : Set (CoordinateSpace n × CoordinateSpace n') := closedUnitBall (CoordinateSpace n) ×ˢ
+    closedUnitBall (CoordinateSpace n')
   let p := h.2.choose
   let q := k.2.choose
   have a : BallPair (n+n') C (unitSphereSet _) := by
-    unfold C; unfold closedUnitBall; rw [closedBall_prod_same]; apply cube (E := CoordinateSpace n × CoordinateSpace n')
+    unfold C; unfold closedUnitBall; rw [closedBall_prod_same]; apply cube (E :=
+      CoordinateSpace n × CoordinateSpace n')
     simp [CoordinateSpace]
   apply a.copy (union_subset (prod_mono h.1 Subset.rfl) (prod_mono Subset.rfl k.1)) (p.prod q)
   unfold unitSphereSet; rw [sphere_prod]
@@ -118,8 +133,9 @@ def radial (p : CompactGraph (unitSphereSet E) (unitSphereSet E)) (x y : E) := x
 omit [FiniteDimensional ℝ E] in
 theorem radius {p : CompactGraph (unitSphereSet E) (unitSphereSet E)} {x y : E}
     (h : radial p x y) : ‖x‖ = ‖y‖ := by
-  rcases h with ⟨rfl, rfl⟩|⟨a, b, r, t, ht, rfl, rfl⟩; rfl
-  exact (ray _ _ (p.mem_source r) ht.1).trans (ray _ _ (p.mem_target r) ht.1).symm
+  rcases h with ⟨rfl, rfl⟩ | ⟨a, b, r, t, ht, rfl, rfl⟩
+  · rfl
+  · exact (ray _ _ (p.mem_source r) ht.1).trans (ray _ _ (p.mem_target r) ht.1).symm
 
 omit [FiniteDimensional ℝ E] in
 theorem reverse_radial {p : CompactGraph (unitSphereSet E) (unitSphereSet E)} {x y : E} :
@@ -136,8 +152,10 @@ theorem has_radial {p : CompactGraph (unitSphereSet E) (unitSphereSet E)} {x : E
     · simp [closedUnitBall]
     exact mem_closedBall_zero_iff.mpr (le_of_eq_of_le (ray _ _ (p.mem_source h) u.1) u.2)
   intro u
-  rcases eq_or_ne x 0 with rfl|m; exact ⟨0, Or.inl ⟨rfl, rfl⟩⟩
-  obtain ⟨b, k⟩ := p.source_iff.mpr (show ‖x‖⁻¹ • x ∈ unitSphereSet E from mem_sphere_zero_iff_norm.mpr (by
+  rcases eq_or_ne x 0 with rfl | m
+  · exact ⟨0, Or.inl ⟨rfl, rfl⟩⟩
+  obtain ⟨b, k⟩ := p.source_iff.mpr (show ‖x‖⁻¹ • x ∈ unitSphereSet E from
+    mem_sphere_zero_iff_norm.mpr (by
     rw [norm_smul, norm_inv, Real.norm_eq_abs, abs_norm, inv_mul_cancel₀ (norm_ne_zero_iff.mpr m)]))
   exact ⟨_, Or.inr ⟨_, b, k, ‖x‖, ⟨norm_nonneg _, mem_closedBall_zero_iff.mp u⟩,
     (smul_inv_smul₀ (norm_ne_zero_iff.mpr m) x).symm, rfl⟩⟩
@@ -147,11 +165,12 @@ theorem radial_unique {p : CompactGraph (unitSphereSet E) (unitSphereSet E)} {x 
     (h : radial p x a) (k : radial p x b) : a = b := by
   by_cases v : ‖x‖ = 0
   · rw [norm_eq_zero.mp ((radius h).symm.trans v), norm_eq_zero.mp ((radius k).symm.trans v)]
-  rcases h with ⟨m, r⟩|⟨A, y, q, t, tt, h, rfl⟩; exact (v (m ▸ norm_zero)).elim
-  rcases k with ⟨m, r⟩|⟨B, w, r, u, ut, k, rfl⟩; exact (v (m ▸ norm_zero)).elim
+  rcases h with ⟨m, r⟩ | ⟨A, y, q, t, tt, h, rfl⟩
+  · exact (v (m ▸ norm_zero)).elim
+  rcases k with ⟨m, r⟩ | ⟨B, w, r, u, ut, k, rfl⟩
+  · exact (v (m ▸ norm_zero)).elim
   have g : ‖x‖ = t := (congrArg Norm.norm h).trans (ray _ _ (p.mem_source q) tt.1)
   obtain rfl : u = t := ((congrArg _ k).trans (ray _ _ (p.mem_source r) ut.1)).symm.trans g
-
   rw [p.unique_right q (show p.rel A w from
     (smul_right_injective E (show u ≠ 0 from g ▸ v) (k.symm.trans h)) ▸ r)]
 
@@ -165,15 +184,19 @@ theorem extendBox (p : CompactGraph (unitSphereSet E) (unitSphereSet E)) :
     target_iff := ?_
     injective_iff := fun u v => ⟨fun e => radial_unique (e ▸ u) v, fun e =>
       radial_unique (p := p.symm) (e ▸ reverse_radial.mpr u) (reverse_radial.mpr v)⟩
-  }, fun ⟨x, y⟩ h => Or.inr ⟨x, y, h, 1, ⟨zero_le_one, le_rfl⟩, (one_smul ℝ _).symm, (one_smul ℝ _).symm⟩⟩
+  }, fun ⟨x, y⟩ h => Or.inr ⟨x, y, h, 1, ⟨zero_le_one, le_rfl⟩, (one_smul ℝ _).symm,
+    (one_smul ℝ _).symm⟩⟩
   · let f (x : (E × E) × ℝ) := x.2 • x.1
     have e : {r : E × E | radial p r.1 r.2} = {(0, 0)} ∪ f '' (p.graph ×ˢ Icc (0 : ℝ) 1) := by
       ext ⟨x, y⟩
       apply or_congr (show (x = 0 ∧ y = 0) ↔ (x, y) = (0, 0) from by simp)
       constructor
       · rintro ⟨a, b, h, z, u, rfl, rfl⟩; exact ⟨((a, b), z), ⟨h, u⟩, rfl⟩
-      rintro ⟨⟨⟨a, b⟩, t⟩, ⟨h, u⟩, e⟩; exact ⟨a, b, h, t, u, congrArg Prod.fst e.symm, congrArg Prod.snd e.symm⟩
-    rw [e]; exact isCompact_singleton.union ((p.compact.prod isCompact_Icc).image (by unfold f; fun_prop))
+      rintro ⟨⟨⟨a, b⟩, t⟩, ⟨h, u⟩, e⟩; exact ⟨a, b, h, t, u, congrArg Prod.fst e.symm,
+        congrArg Prod.snd e.symm⟩
+    rw [e]
+    apply isCompact_singleton.union
+    exact (p.compact.prod isCompact_Icc).image (by unfold f; fun_prop)
   · simp_rw [← reverse_radial (p := p)]; exact has_radial -- maybe intro
 
 /-- Can extend any map of the boundaries. -/
@@ -189,7 +212,8 @@ theorem extend [T2Space X] [T2Space Y] (a : BallPair n U A) (b : BallPair n V B)
   obtain ⟨u, v⟩ := F.target_iff.mpr (e.mem_source (show e.rel x y from r))
   obtain ⟨t, w⟩ := G.target_iff.mpr (e.mem_target (show e.rel x y from r))
   exact ⟨t, ⟨u, (show f.rel u x ∧ _ from v).1,
-    L.maps (show ((F.trans e).trans G.symm).rel u t from ⟨y, ⟨x, v, r⟩, w⟩)⟩, (show g.rel t y ∧ _ from w).1⟩
+    L.maps (show ((F.trans e).trans G.symm).rel u t from ⟨y, ⟨x, v, r⟩, w⟩)⟩, (show g.rel t y ∧
+      _ from w).1⟩
 
 end BallPair
 
@@ -198,4 +222,4 @@ end GeometricTopology
 
 end
 
-end OAI
+end ExoticFourSphere

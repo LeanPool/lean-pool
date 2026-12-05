@@ -9,12 +9,11 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.Cylinders
 
 /-! Traces induced by replacing an attaching region while identifying the exteriors. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -101,6 +100,7 @@ lemma IsSurgeryTrace.iso
 
 variable {kl : K → L} {kr : K → R} {ka : K → A} {i : A → X} {j : A → Y}
 
+/-- The condition `∃ a, i a = x ∧ j a = y`. -/
 def HasCommonPreimage (i : A → X) (j : A → Y) (x : X) (y : Y) := ∃ a, i a = x ∧ j a = y
 
 omit [T2Space L] [CompactSpace X] [CompactSpace Z] [T2Space Z] [CompactSpace K] [T2Space K]
@@ -138,7 +138,8 @@ lemma exists_surgeryTrace
     (a : CompactPushout kl ka l i) (b : CompactPushout kr ka r j)
     (w : GluedEmbeddings kl kr f g) :
     ∃ s, IsSurgeryTrace l r f g (HasCommonPreimage i j) s := by
-  obtain ⟨W, p, q, h⟩ := exists_compactPushout a.rightInterface (a.leftInterface.join w.leftInjection)
+  obtain ⟨W, p, q, h⟩ := exists_compactPushout a.rightInterface (a.leftInterface.join
+    w.leftInjection)
   obtain ⟨t, u, u1⟩ := part a w.leftInjection (fun _ => rfl) h
   obtain ⟨s, v, v1⟩ := part b w.rightInjection w.swap.eqn h
   refine ⟨_, IsSurgeryTrace.mk u v ?_⟩
@@ -163,4 +164,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

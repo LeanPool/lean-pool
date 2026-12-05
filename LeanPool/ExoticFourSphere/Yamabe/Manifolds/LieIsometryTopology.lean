@@ -7,12 +7,12 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 
-namespace OAI
-
 /-!
 Real linear isometries `E ≃ₗᵢ F` carry operator metric; compact if finite dimensional.
 Defines submodule `skew E` of their Lie algebra (Hilbert case).
 -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 
@@ -29,7 +29,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem injective_isom : Function.Injective (fun f : E ≃ₗᵢ[ℝ] F => (f : E →L[ℝ] F)) :=
   fun _ _ h => LinearIsometryEquiv.ext fun x => congrArg (fun l : E →L[ℝ] F => l x) h
 
-instance : MetricSpace (E ≃ₗᵢ[ℝ] F) :=
+instance instMetricSpaceLinearIsometryEquivRealId : MetricSpace (E ≃ₗᵢ[ℝ] F) :=
   MetricSpace.induced _ injective_isom inferInstance
 
 theorem isometry_isom : Isometry (fun f : E ≃ₗᵢ[ℝ] F => (f : E →L[ℝ] F)) := fun _ _ => rfl
@@ -116,4 +116,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

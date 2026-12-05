@@ -33,8 +33,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FramedBundle.NormalJets
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Domain
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.CollarEquations
 
-namespace OAI
-
 /-!
 # Cigar kernels
 
@@ -44,11 +42,12 @@ lemma. The remaining parallel values are eliminated by the intertwining
 of world and collar frames.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.TorusCap.Bochner.KernelIdentity
-open Manifolds Monopole Gauge _root_.OAI.Yamabe.TorusCap.Boundary Sobolev Dirac MeasureTheory
+open Manifolds Monopole Gauge _root_.ExoticFourSphere.Yamabe.TorusCap.Boundary Sobolev Dirac
+  MeasureTheory
 open scoped RealInnerProductSpace Yamabe.NormedInstances
 
 variable {p : Slope} {t : TorusAngles}
@@ -62,7 +61,8 @@ local notation "bt" => BoundaryFiber.boundaryHessian t
 
 private theorem pot_eq (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z) (y : Tor3)
     (i : Fin 3) :
-    ((F).bundle.pull (I).embedding).potentialWithin (F).frame (Connection.pullWithin (I).embedding (I).domain K)
+    ((F).bundle.pull (I).embedding).potentialWithin (F).frame (Connection.pullWithin
+      (I).embedding (I).domain K)
       (I).domain (0,y) (Hexagonal.col i.succ) =
         (0, (flatReference t).connection i) := by
   have he : K = (DiskBundle.equation p).conn (DiskBundle.referenceConfiguration t).A := by
@@ -84,7 +84,8 @@ private theorem slice_eq (f : Boundary.Collar.Cyl → S)
     (e : S ≃L[ℝ] BoundaryFiber) (y : Tor3) (i : Fin 3) :
     sliceDerivative i (fun y => e (f (0,y))) y =
       e (diffWithin f (I).domain (0,y) (Hexagonal.col i.succ)) := by
-  have him : Set.MapsTo (Prod.mk (0 : ℝ)) Set.univ (I).domain := fun z _ => (I).centralSlice_domain z
+  have him : Set.MapsTo (Prod.mk (0 : ℝ)) Set.univ (I).domain := fun z _ =>
+    (I).centralSlice_domain z
   have hi (z : Tor3) : SmoothAt 1 (Prod.mk (0 : ℝ)) z := smoothWithin_const.prodMk smoothWithin_id
   have hs : Smooth 1 (f ∘ Prod.mk 0) := fun z => (hf z).comp (hi z) him
   refine (sliceDerivative_clm hs e.toContinuousLinearMap i y).trans (congrArg e ?_)
@@ -104,7 +105,8 @@ private theorem tan_eq (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
   have h := DiskBundle.collar_compatible ht
   rw [colD_eq h hu K _ ((I).centralSlice_domain y), map_add, pot_eq ht, hg]
   unfold BoundaryFiber.nabla
-  rw [funext hv, slice_eq (p := p) _ (fun z => smoothWithinAt_rep h hu _ ((I).centralSlice_domain z))]
+  rw [funext hv, slice_eq (p := p) _ (fun z => smoothWithinAt_rep h hu _
+    ((I).centralSlice_domain z))]
 
 omit [FiniteDimensional ℝ T] in
 /-- Integration-by-parts sign needed for the Bochner argument. We
@@ -134,7 +136,8 @@ private theorem flux (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
     have hz : ((F).push r.τ).inTubeFrame I (r.operator θ (F).bundle K u) (0,y) = 0 := by
       rw [hop]
       exact map_zero (r.τ (k y)).symm
-    rw [rep_op r.sym (DiskBundle.collar_compatible ht) K u _ ((I).centralSlice_domain y), Fin.sum_univ_succ] at hz
+    rw [rep_op r.sym (DiskBundle.collar_compatible ht) K u _ ((I).centralSlice_domain y),
+      Fin.sum_univ_succ] at hz
     have h := congrArg f hz
     rw [map_add, map_sum, map_zero f] at h
     simp_rw [hi, tan_eq ht r.ρ e hg (hu.of_le (by decide)) hv] at h
@@ -188,7 +191,9 @@ public theorem capKer_packConfiguration (ht : DiagonalTorus.gauge t.diag ^ p.nat
     (hx : fullSymbol.sobolevOperator gaugeOrder θ P K x = 0)
     (hb :
       let u := configurationTrace _ (((F).push fullSymbol.ρ).boundaryTrace I _ x)
-      TangentialTrace.positiveProjection t (FullTrace.tan u) = 0 ∧ TangentialTrace.longitudinalProjection t (FullTrace.tan u) = 0 ∧ TangentialTrace.transverseProjection t (FullTrace.tan u) = 0) :
+      TangentialTrace.positiveProjection t (FullTrace.tan u) = 0 ∧
+        TangentialTrace.longitudinalProjection t (FullTrace.tan u) = 0 ∧
+        TangentialTrace.transverseProjection t (FullTrace.tan u) = 0) :
     x = 0 := by
   have h := DiskBundle.collar_compatible ht
   have ha := (DiskBundle.xSm_referenceConfiguration t).A
@@ -198,9 +203,11 @@ public theorem capKer_packConfiguration (ht : DiagonalTorus.gauge t.diag ^ p.nat
   let v := configurationTrace _ (((F).push fullSymbol.ρ).boundaryTrace I _ x)
   have hv : ∀ y, v.eval y = packConfiguration (((F).push fullSymbol.ρ).inTubeFrame I x (0,y)) :=
     trace_eval h fullSymbol.ρ packConfiguration x
-  obtain ⟨hflux, hz⟩ := flux ht fullSymbol.toCliffordAction packConfiguration packEquation 1 one_ne_zero
+  obtain ⟨hflux, hz⟩ := flux ht fullSymbol.toCliffordAction packConfiguration packEquation 1
+    one_ne_zero
     (fun u => (one_smul ℝ _).trans (packEquation_sigma_zero u)) packEquation_sigma_succ
-    inner_packConfiguration packConfiguration_dLie hr2 hop hv (by rw [one_mul]; exact FullTrace.primal_flux hb.1 hb.2.1)
+    inner_packConfiguration packConfiguration_dLie hr2 hop hv (by rw [one_mul]; exact
+      FullTrace.primal_flux hb.1 hb.2.1)
   obtain ⟨hd, hc, he⟩ := area_cc p ha (DiskBundle.curvature_referenceConfiguration t) hr2 hop hflux
   obtain ⟨h0, h1⟩ := tilt_DiskBundle p t
   exact HilbertSections.val_injective (he ((I).centralSlice 0) (tilt_packConfiguration _ h0 h1 _
@@ -223,7 +230,8 @@ public theorem capKer_packEquation (ht : DiagonalTorus.gauge t.diag ^ p.nat = Ga
     trace_eval h fullSymbol.τ packEquation x
   have hσ (u) : (-1 : ℝ) • packConfiguration (fullSymbol.ς (E4.basis 0) u) = packEquation u := by
     rw [packConfiguration_neg_zero, neg_one_smul, neg_neg]
-  obtain ⟨hflux, hz⟩ := flux ht fullSymbol.flip.toCliffordAction packEquation packConfiguration (-1) (neg_ne_zero.mpr one_ne_zero)
+  obtain ⟨hflux, hz⟩ := flux ht fullSymbol.flip.toCliffordAction packEquation packConfiguration
+    (-1) (neg_ne_zero.mpr one_ne_zero)
     hσ packConfiguration_neg_succ inner_packEquation packEquation_dLie hr2 hop hv
     (by rw [neg_one_mul]; exact neg_nonpos.mpr (FullTrace.dual_flux hb))
   obtain ⟨hd, hc, he⟩ := area_dd p ha (DiskBundle.curvature_referenceConfiguration t) hr2 hop hflux
@@ -234,21 +242,20 @@ public theorem capKer_packEquation (ht : DiagonalTorus.gauge t.diag ^ p.nat = Ga
 end Yamabe.TorusCap.Bochner.KernelIdentity
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Symbols and boundary injectivity
 -/
 
-set_option autoImplicit false
 
 public section
 
 namespace Yamabe.TorusCap.Bochner
 
-open Yamabe Manifolds Monopole Gauge OAI.Yamabe.Boundary Sobolev Boundary.Collar
+open Yamabe Manifolds Monopole Gauge ExoticFourSphere.Yamabe.Boundary Sobolev Boundary.Collar
 open scoped RealInnerProductSpace Yamabe.NormedInstances
 
 theorem packEquation_sigma_zero (x : ConfigurationFiber) :
@@ -277,12 +284,15 @@ variable [CompactSpace X] [DimensionLEFour E]
 and dual boundary traces are L²-orthogonal. -/
 theorem ker_left {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup} {q : Equation X}
     {A : Connection X AdjointGaugeGroup}
-    (h : CollarCompatible t B q) (hc : t.Covers) (hs : t.side = .neg) (ha : B.bundle.adjointGaugeBundle.SmoothConnection ⊤ A)
+    (h : CollarCompatible t B q) (hc : t.Covers) (hs : t.side = .neg) (ha
+      : B.bundle.adjointGaugeBundle.SmoothConnection ⊤ A)
     (m : ℕ) [HighOrder m]
     (x : (B.bundle.push fullSymbol.ρ).SobolevSections (m+1))
     (y : (B.bundle.push fullSymbol.τ).SobolevSections (m+1))
-    (hx : fullSymbol.sobolevOperator m q.solderForm B.bundle (joinedConnection B.bundle q.solderForm A) x = (B.bundle.push fullSymbol.τ).lower _ _ y)
-    (hy : fullSymbol.oppositeSobolev m q.solderForm B.bundle (joinedConnection B.bundle q.solderForm A) y = -(B.bundle.push fullSymbol.ρ).lower _ _ x)
+    (hx : fullSymbol.sobolevOperator m q.solderForm B.bundle (joinedConnection B.bundle
+      q.solderForm A) x = (B.bundle.push fullSymbol.τ).lower _ _ y)
+    (hy : fullSymbol.oppositeSobolev m q.solderForm B.bundle (joinedConnection B.bundle
+      q.solderForm A) y = -(B.bundle.push fullSymbol.ρ).lower _ _ x)
     (ht :
       let u := configurationTrace _ ((B.push fullSymbol.ρ).boundaryTrace t _ x)
       let v := equationTrace _ ((B.push fullSymbol.τ).boundaryTrace t _ y)
@@ -302,10 +312,14 @@ theorem capKer_packConfiguration (ht : DiagonalTorus.gauge t.diag ^ p.nat = Gaug
     (x : ((P).push fullSymbol.ρ).SobolevSections (gaugeOrder+1))
     (hx :
       let θ := (DiskBundle.equation p).solderForm
-      fullSymbol.sobolevOperator gaugeOrder θ P (joinedConnection P θ (DiskBundle.referenceConnection t)) x = 0)
+      fullSymbol.sobolevOperator gaugeOrder θ P (joinedConnection P θ
+        (DiskBundle.referenceConnection t)) x = 0)
     (hb :
-      let u := configurationTrace _ (((DiskBundle.framedSpinBundle p t).push fullSymbol.ρ).boundaryTrace (DiskBundle.tube p) _ x)
-      TangentialTrace.positiveProjection t (FullTrace.tan u) = 0 ∧ TangentialTrace.longitudinalProjection t (FullTrace.tan u) = 0 ∧ TangentialTrace.transverseProjection t (FullTrace.tan u) = 0) :
+      let u := configurationTrace _ (((DiskBundle.framedSpinBundle p t).push
+        fullSymbol.ρ).boundaryTrace (DiskBundle.tube p) _ x)
+      TangentialTrace.positiveProjection t (FullTrace.tan u) = 0 ∧
+        TangentialTrace.longitudinalProjection t (FullTrace.tan u) = 0 ∧
+        TangentialTrace.transverseProjection t (FullTrace.tan u) = 0) :
     x = 0 :=
   KernelIdentity.capKer_packConfiguration ht hr x hx hb
 
@@ -314,9 +328,11 @@ theorem capKer_packEquation (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGrou
     (y : ((P).push fullSymbol.τ).SobolevSections (gaugeOrder+1))
     (hy :
       let θ := (DiskBundle.equation p).solderForm
-      fullSymbol.oppositeSobolev gaugeOrder θ P (joinedConnection P θ (DiskBundle.referenceConnection t)) y = 0)
+      fullSymbol.oppositeSobolev gaugeOrder θ P (joinedConnection P θ
+        (DiskBundle.referenceConnection t)) y = 0)
     (hb :
-      let v := equationTrace _ (((DiskBundle.framedSpinBundle p t).push fullSymbol.τ).boundaryTrace (DiskBundle.tube p) _ y)
+      let v := equationTrace _ (((DiskBundle.framedSpinBundle p t).push
+        fullSymbol.τ).boundaryTrace (DiskBundle.tube p) _ y)
       FullTrace.plus t v + FullTrace.lowModeZ t v = v) :
     y = 0 :=
   KernelIdentity.capKer_packEquation ht y hy hb
@@ -325,4 +341,4 @@ end Yamabe.TorusCap.Bochner
 
 end
 
-end OAI
+end ExoticFourSphere

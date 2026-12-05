@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleLinearEquivTopology
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Smoothness
 
-namespace OAI
+/-!
+# Manifolds: Bundle Linear Equiv Charts
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -29,4 +33,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

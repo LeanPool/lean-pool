@@ -13,8 +13,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.LinearMaps
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothWithin.PartialDerivative
 import Mathlib.Tactic.Group
 
-namespace OAI
-
 /-!
 # Existence of parallel transport
 
@@ -23,6 +21,8 @@ over any interval on which the hypotheses hold. We also prepare for
 smooth dependence by proving a parameter regularity lemma for the
 Lie-algebra-valued coefficients in the local development problem.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -98,9 +98,10 @@ structure TransportFamily (P : Bundle X G) (n : ℕ∞)
   smooth_paths : SmoothOn (n+1) (uncurry γ) (S ×ˢ I)
   maps : MapsTo (uncurry γ) (S ×ˢ I) s
 
-theorem SmoothConnectionOn.transportFamily_const {A : Connection X G} (hA : P.SmoothConnectionOn n A s)
-    (hs : UniqueDiffOnLeaves s) (hP : P.RegularOn (n+1) s)
-    (hγ : SmoothOn (n+1) (uncurry γ) (S ×ˢ I))
+theorem SmoothConnectionOn.transportFamily_const {A : Connection X G} (hA
+  : P.SmoothConnectionOn n A s)
+    (hs : UniqueDiffOnLeaves s) (hP : P.RegularOn (n + 1) s)
+    (hγ : SmoothOn (n + 1) (uncurry γ) (S ×ˢ I))
     (hm : MapsTo (uncurry γ) (S ×ˢ I) s) :
     P.TransportFamily n (fun _ => A) γ s S I := by
   refine ⟨hs,hP,?_,hγ,hm⟩
@@ -115,7 +116,8 @@ include h
 
 theorem smoothConnectionOn (hp : p ∈ S) : P.SmoothConnectionOn n (A p) s :=
   fun x hx => SmoothWithin.comp (x := x) (s := s) (f := fun y => (p,y))
-    (h.smooth_potentials p hp x hx) (smoothWithin_const.prodMk smoothWithin_id) (fun _ hy => ⟨hp,hy⟩)
+    (h.smooth_potentials p hp x hx) (smoothWithin_const.prodMk smoothWithin_id) (fun _ hy =>
+      ⟨hp,hy⟩)
 
 theorem admissiblePath (hp : p ∈ S) : P.AdmissiblePath (A p) (γ p) I := by
   have hm : MapsTo (γ p) I s := fun t ht => h.maps (x := (p,t)) ⟨hp,ht⟩
@@ -138,7 +140,8 @@ theorem eventually_smoothFrameWithin_ray (hp : p ∈ S) (ht : t ∈ I) :
     ∀ᶠ z in 𝓝[S ×ˢ I] (p,t),
       (P.pull (γ z.1)).SmoothFrameWithin 1 (P.frame (γ p t) ∘ γ z.1) I z.2 := by
   filter_upwards [h.eventually_smoothFrameWithin hp ht, self_mem_nhdsWithin] with z hz hz'
-  exact (hz.of_le le_add_self).pull ((h.admissiblePath hz'.1).smooth_path _ hz'.2) (h.maps_slice hz'.1)
+  exact (hz.of_le le_add_self).pull ((h.admissiblePath hz'.1).smooth_path _ hz'.2) (h.maps_slice
+    hz'.1)
 
 omit h in
 private theorem tangentBundle_inv [RegularModel X 1] {x y : X} (hy : y ∈ chartSource x) (w : E) :
@@ -165,13 +168,13 @@ theorem smoothWithin_radialVelocity [RegularModel X 1] [RegularModel X (n+1)]
       (smoothWithin_fst.prodMk ((h.smooth_paths _ hpt).of_le (le_self_add)))
       (fun _ hz => ⟨hz.1, h.maps hz⟩)
   let d (z : T × ℝ) := coord x (γ z.1 z.2)
-  have hd : SmoothWithin (n+1) d (S ×ˢ I) (p,t) := (smoothAt_coord_self x).comp_smoothWithin (f := uncurry γ) (x := (p,t)) (h.smooth_paths _ hpt)
+  have hd : SmoothWithin (n+1) d (S ×ˢ I) (p,t) := (smoothAt_coord_self x).comp_smoothWithin (f
+    := uncurry γ) (x := (p,t)) (h.smooth_paths _ hpt)
   have hsl (q : T) : UniqueDiffOn ℝ (Prod.mk q ⁻¹' S ×ˢ I) := by
     by_cases hq : q ∈ S
     · rw [mk_preimage_prod_right hq]
       exact hu.uniqueDiffOn
     · exact fun _ hz => False.elim (hq hz.1)
-
   have hz := hc'.clm_apply ((hd.fderivWithin_right le_rfl hsl hpt).clm_apply
     (smoothWithin_const (y := (1 : ℝ))))
   suffices he : (fun z : T × ℝ => P.radialVelocity (A z.1) (γ z.1) I x z.2)
@@ -207,11 +210,13 @@ theorem step (h : P.AdmissiblePath A γ I) (S : Solver G) (hu : UniqueDiffOnLeav
     (hm : stretch (P.radialVelocity A γ I x) a b ∈ S.velocities) :
     ∃ f, (∀ t ∈ uIcc a b, (P.pull γ).ParallelWithin (Connection.pullWithin γ I A) f I t) ∧
       f a = P.frame x (γ a) ∧
-      (a ≠ b → f b = P.frame x (γ b) * (S.endpoint (stretch (P.radialVelocity A γ I x) a b))⁻¹) := by
+      (a ≠ b → f b = P.frame x (γ b) * (S.endpoint (stretch (P.radialVelocity A γ I x) a b))⁻¹)
+        := by
   obtain ⟨g,hg,hga,hgb,hd⟩ := S.solve _ a b hv hm
   refine ⟨fun t => (P.frame x ∘ γ) t * (g t)⁻¹, ?_, by simp [hga], fun ne => by simp [hgb ne]⟩
   intro t ht
-  rw [parallelW_iff (hab ht) hu (h.regular t (hab ht)) ((hf t ht).mul hg.ginv.smoothWithin) (hf t ht)]
+  rw [parallelW_iff (hab ht) hu (h.regular t (hab ht)) ((hf t ht).mul hg.ginv.smoothWithin) (hf
+    t ht)]
   rw [show (fun t => (P.frame x ∘ γ) t * (g t)⁻¹)⁻¹ * (P.frame x ∘ γ) = g by
         ext
         simp,
@@ -233,11 +238,13 @@ private theorem local_reg (h : P.AdmissiblePath A γ I) (hu : UniqueDiffOnLeaves
   have hp : (0 : ℝ) ∈ univ := trivial
   have hv := g.smoothWithin_radialVelocity hu hp ht
   have hv' : SmoothWithin 0 (P.radialVelocity A γ I (γ t)) I t :=
-    SmoothWithin.comp (f := fun r => (0,r)) hv (smoothWithin_const.prodMk smoothWithin_id) (fun _ hr => ⟨hp,hr⟩)
+    SmoothWithin.comp (f := fun r => (0,r)) hv (smoothWithin_const.prodMk smoothWithin_id) (fun
+      _ hr => ⟨hp,hr⟩)
   have hm' : Tendsto (fun r => ((0 : ℝ),r)) (𝓝[I] t) (𝓝[univ ×ˢ I] (0,t)) := by
     rw [nhdsWithin_prod_eq, nhdsWithin_univ]
     exact tendsto_const_nhds.prodMk tendsto_id
-  filter_upwards [hv'.eventually, hm'.eventually (g.eventually_smoothFrameWithin_ray hp ht)] with r hr hf
+  filter_upwards [hv'.eventually, hm'.eventually (g.eventually_smoothFrameWithin_ray hp ht)]
+    with r hr hf
   exact ⟨hf,hr.continuousWithinAt⟩
 
 /-- Horizontal lift with prescribed value, on an arbitrary interval. -/
@@ -259,7 +266,6 @@ theorem exists_horizontal (h : P.AdmissiblePath A γ I)
     obtain ⟨a,b,hab,hm,hs⟩ := exists_stretch_mem ((convex_ball _ _).inter hc) hr' hh S.mem_nhds_zero
     obtain ⟨f,hf,-⟩ := h.step S hu (hab.trans inter_subset_right)
       (fun _ hq => (hl (hab hq)).1) (hh.mono hab) hs
-
     have hb : Metric.ball r ε ∩ I ∈ 𝓝[I] r :=
       inter_mem (mem_nhdsWithin_of_mem_nhds (Metric.ball_mem_nhds r hε)) self_mem_nhdsWithin
     obtain ⟨δ,hδ,hs⟩ := Metric.mem_nhdsWithin_iff.mp (nhdsWithin_le_of_mem hb hm)
@@ -280,4 +286,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,12 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Clutching.ChernWeil
 import LeanPool.ExoticFourSphere.Yamabe.Clutching.Transgression
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeGroupAd
 
-namespace OAI
-
 /-!
 Form identities for `AdjointGaugeGroup`. Thin layer instantiating generic
 Chern–Weil theory with the pairing on a gauge node.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -32,9 +32,11 @@ theorem cwPair_symm (i x y) : chargePairing i x y = chargePairing i y x := by
   rw [cwPair_apply, cwPair_apply, real_inner_comm]
 
 theorem cwPair_Ad (i) (g : AdjointGaugeGroup) (x y : GaugeAlgebra) :
-    chargePairing i (Lie.Ad AdjointGaugeGroup g x) (Lie.Ad AdjointGaugeGroup g y) = chargePairing i x y := by
+    chargePairing i (Lie.Ad AdjointGaugeGroup g x) (Lie.Ad AdjointGaugeGroup g y)
+      = chargePairing i x y := by
   change chargePairing i (AdjointGaugeGroup.ad g x) (AdjointGaugeGroup.ad g y) = _
-  rw [cwPair_apply, cwPair_apply, AdjointGaugeGroup.node_ad, AdjointGaugeGroup.node_ad, AdjointGaugeGroup.inner_ad]
+  rw [cwPair_apply, cwPair_apply, AdjointGaugeGroup.node_ad, AdjointGaugeGroup.node_ad,
+    AdjointGaugeGroup.inner_ad]
 
 private def nodePair (i : Node) : Pairing AdjointGaugeGroup where
   pair := chargePairing i
@@ -42,12 +44,14 @@ private def nodePair (i : Node) : Pairing AdjointGaugeGroup where
   invariant := cwPair_Ad i
 
 theorem cwPair_ad (i) (x y z : GaugeAlgebra) :
-    chargePairing i (Lie.ad AdjointGaugeGroup x y) z = chargePairing i x (Lie.ad AdjointGaugeGroup y z) :=
+    chargePairing i (Lie.ad AdjointGaugeGroup x y) z = chargePairing i x (Lie.ad
+      AdjointGaugeGroup y z) :=
   (nodePair i).pair_ad x y z
 
 variable {X E : Type} [TopologicalSpace X] [Space X] [Model X E]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
-variable {s : Set X} {x : X} {B : Bundle X AdjointGaugeGroup} {A A₀ A₁ A₂ : Connection X AdjointGaugeGroup}
+variable {s : Set X} {x : X} {B : Bundle X AdjointGaugeGroup} {A A₀ A₁ A₂
+  : Connection X AdjointGaugeGroup}
 
 theorem connectionSquare_apply (a : Form X GaugeAlgebra 1) (x) (v : Fin 2 → E) :
     connectionSquare a x v = Lie.ad AdjointGaugeGroup (a x ![v 0]) (a x ![v 1]) :=
@@ -110,7 +114,8 @@ theorem smoothSection_chernWeil (hB : B.Regular ⊤) {n : ℕ∞}
 
 omit [FiniteDimensional ℝ E] in
 theorem vw_chernSimonsWithin (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hB : B.RegularWithin ⊤ s x)
-    {n : ℕ∞} (h0 : B.SmoothConnectionWithin (n+1) A₀ s x) (h1 : B.SmoothConnectionWithin (n+1) A₁ s x) (i) :
+    {n : ℕ∞} (h0 : B.SmoothConnectionWithin (n+1) A₀ s x) (h1 : B.SmoothConnectionWithin (n+1)
+      A₁ s x) (i) :
     ((1 : VectorBundle X ℝ).forms 3).SmoothSectionWithin n (chernSimonsWithin B A₀ A₁ s i) s x :=
   (nodePair i).vw_edge ⟨hx, hs, hB⟩ h0 h1
 
@@ -124,7 +129,8 @@ omit [FiniteDimensional ℝ E] in
 /-- Chern–Simons transgression identity. -/
 theorem drW_chernSimonsWithin (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hB : B.RegularWithin ⊤ s x)
     (h0 : B.SmoothConnectionWithin 2 A₀ s x) (h1 : B.SmoothConnectionWithin 2 A₁ s x) (i) :
-    exteriorDerivativeWithin (chernSimonsWithin B A₀ A₁ s i) s x = chernWeilWithin B A₁ s i x - chernWeilWithin B A₀ s i x :=
+    exteriorDerivativeWithin (chernSimonsWithin B A₀ A₁ s i) s x
+      = chernWeilWithin B A₁ s i x - chernWeilWithin B A₀ s i x :=
   (nodePair i).dr_edge ⟨hx, hs, hB⟩ h0 h1
 
 omit [FiniteDimensional ℝ E] in
@@ -136,16 +142,20 @@ theorem dr_chernSimons (hB : B.Regular ⊤) (h0 : B.SmoothConnection 2 A₀)
 omit [FiniteDimensional ℝ E] [RegularModel X ⊤] in
 theorem vw_cornerTransgression (_hx : x ∈ s) (_hs : UniqueDiffOnLeaves s)
     (_hB : B.RegularWithin ⊤ s x)
-    {n : ℕ∞} (h0 : B.SmoothConnectionWithin n A₀ s x) (h1 : B.SmoothConnectionWithin n A₁ s x) (h2 : B.SmoothConnectionWithin n A₂ s x) (i) :
+    {n : ℕ∞} (h0 : B.SmoothConnectionWithin n A₀ s x) (h1 : B.SmoothConnectionWithin n A₁ s x)
+      (h2 : B.SmoothConnectionWithin n A₂ s x) (i) :
     ((1 : VectorBundle X ℝ).forms 2).SmoothSectionWithin n (cornerTransgression A₀ A₁ A₂ i) s x :=
   (nodePair i).vw_corner h0 h1 h2
 
 omit [FiniteDimensional ℝ E] in
 /-- Chern–Simons triangle identity. -/
-theorem drW_cornerTransgression (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hB : B.RegularWithin ⊤ s x)
-    (h0 : B.SmoothConnectionWithin 1 A₀ s x) (h1 : B.SmoothConnectionWithin 1 A₁ s x) (h2 : B.SmoothConnectionWithin 1 A₂ s x) (i) :
+theorem drW_cornerTransgression (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hB
+  : B.RegularWithin ⊤ s x)
+    (h0 : B.SmoothConnectionWithin 1 A₀ s x) (h1 : B.SmoothConnectionWithin 1 A₁ s x) (h2
+      : B.SmoothConnectionWithin 1 A₂ s x) (i) :
     exteriorDerivativeWithin (cornerTransgression A₀ A₁ A₂ i) s x =
-      chernSimonsWithin B A₀ A₁ s i x + chernSimonsWithin B A₁ A₂ s i x - chernSimonsWithin B A₀ A₂ s i x :=
+      chernSimonsWithin B A₀ A₁ s i x + chernSimonsWithin B A₁ A₂ s i x - chernSimonsWithin B A₀
+        A₂ s i x :=
   (nodePair i).dr_corner ⟨hx, hs, hB⟩ h0 h1 h2
 
 variable {B' : Bundle X AdjointGaugeGroup} {u : X → AdjointGaugeGroup}
@@ -155,7 +165,8 @@ section
 omit [FiniteDimensional ℝ E]
 
 theorem chernWeilWithin_gaugeW (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
-    (hB : B.RegularWithin ⊤ s x) (hB' : B'.RegularWithin ⊤ s x) (hu : B.SmoothBundleMapWithin B' 2 u s x)
+    (hB : B.RegularWithin ⊤ s x) (hB' : B'.RegularWithin ⊤ s x) (hu
+      : B.SmoothBundleMapWithin B' 2 u s x)
     (hA : B.SmoothConnectionWithin 1 A s x) (i) :
     chernWeilWithin B' (B.gaugeWithin B' u A s) s i x = chernWeilWithin B A s i x :=
   (nodePair i).four_gauge hx hs hB hB' hu hA
@@ -163,7 +174,8 @@ theorem chernWeilWithin_gaugeW (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
 theorem chernWeil_gauge (hB : B.Regular ⊤) (hB' : B'.Regular ⊤) (hu : B.SmoothBundleMap B' 2 u)
     (hA : B.SmoothConnection 1 A) (i) :
     chernWeil B' (B.gauge B' u A) i = chernWeil B A i :=
-  funext fun x => chernWeilWithin_gaugeW (mem_univ x) uniqueDiffOnLeaves_univ (hB x) (hB' x) (hu x) (hA x) i
+  funext fun x => chernWeilWithin_gaugeW (mem_univ x) uniqueDiffOnLeaves_univ (hB x) (hB' x) (hu
+    x) (hA x) i
 
 theorem chernWeilWithin_potW (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hB : B.RegularWithin ⊤ s x) (hu : B.SmoothFrameWithin 2 u s x)
@@ -177,26 +189,31 @@ theorem chernWeil_pot (hB : B.Regular ⊤) (hu : B.SmoothFrame 2 u)
   funext fun x => chernWeilWithin_potW (mem_univ x) uniqueDiffOnLeaves_univ (hB x) (hu x) (hA x) i
 
 theorem chernSimonsWithin_gaugeW (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
-    (hB : B.RegularWithin ⊤ s x) (hB' : B'.RegularWithin ⊤ s x) (hu : B.SmoothBundleMapWithin B' 2 u s x)
+    (hB : B.RegularWithin ⊤ s x) (hB' : B'.RegularWithin ⊤ s x) (hu
+      : B.SmoothBundleMapWithin B' 2 u s x)
     (h0 : B.SmoothConnectionWithin 1 A₀ s x) (h1 : B.SmoothConnectionWithin 1 A₁ s x) (i) :
-    chernSimonsWithin B' (B.gaugeWithin B' u A₀ s) (B.gaugeWithin B' u A₁ s) s i x = chernSimonsWithin B A₀ A₁ s i x :=
+    chernSimonsWithin B' (B.gaugeWithin B' u A₀ s) (B.gaugeWithin B' u A₁ s) s i x
+      = chernSimonsWithin B A₀ A₁ s i x :=
   (nodePair i).edge_gauge hx hs hB hB' hu h0 h1
 
 theorem chernSimons_gauge (hB : B.Regular ⊤) (hB' : B'.Regular ⊤) (hu : B.SmoothBundleMap B' 2 u)
     (h0 : B.SmoothConnection 1 A₀) (h1 : B.SmoothConnection 1 A₁) (i) :
     chernSimons B' (B.gauge B' u A₀) (B.gauge B' u A₁) i = chernSimons B A₀ A₁ i :=
-  funext fun x => chernSimonsWithin_gaugeW (mem_univ x) uniqueDiffOnLeaves_univ (hB x) (hB' x) (hu x) (h0 x) (h1 x) i
+  funext fun x => chernSimonsWithin_gaugeW (mem_univ x) uniqueDiffOnLeaves_univ (hB x) (hB' x)
+    (hu x) (h0 x) (h1 x) i
 
 theorem chernSimonsWithin_potW (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hB : B.RegularWithin ⊤ s x) (hu : B.SmoothFrameWithin 2 u s x)
     (h0 : B.SmoothConnectionWithin 1 A₀ s x) (h1 : B.SmoothConnectionWithin 1 A₁ s x) (i) :
-    chernSimonsWithin 1 (B.potentialWithin u A₀ s) (B.potentialWithin u A₁ s) s i x = chernSimonsWithin B A₀ A₁ s i x :=
+    chernSimonsWithin 1 (B.potentialWithin u A₀ s) (B.potentialWithin u A₁ s) s i x
+      = chernSimonsWithin B A₀ A₁ s i x :=
   chernSimonsWithin_gaugeW hx hs hB Bundle.regularWithin_one hu.smoothBundleMapWithin.inv h0 h1 i
 
 theorem chernSimons_pot (hB : B.Regular ⊤) (hu : B.SmoothFrame 2 u)
     (h0 : B.SmoothConnection 1 A₀) (h1 : B.SmoothConnection 1 A₁) (i) :
     chernSimons 1 (B.potential u A₀) (B.potential u A₁) i = chernSimons B A₀ A₁ i :=
-  funext fun x => chernSimonsWithin_potW (mem_univ x) uniqueDiffOnLeaves_univ (hB x) (hu x) (h0 x) (h1 x) i
+  funext fun x => chernSimonsWithin_potW (mem_univ x) uniqueDiffOnLeaves_univ (hB x) (hu x) (h0
+    x) (h1 x) i
 
 end
 
@@ -216,26 +233,30 @@ omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem chernWeil_pull (hf : Smooth 2 f) (hB : B.Regular ⊤)
     (hA : B.SmoothConnection 1 A) (i) :
     chernWeil (B.pull f) (Connection.pull f A) i = pullForm f (chernWeil B A i) :=
-  funext fun y => chernWeilWithin_pullW (mem_univ y) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ (hf y) (mapsTo_univ _ _)
+  funext fun y => chernWeilWithin_pullW (mem_univ y) uniqueDiffOnLeaves_univ
+    uniqueDiffOnLeaves_univ (hf y) (mapsTo_univ _ _)
     (hB (f y)) (hA (f y)) i
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem chernSimonsWithin_pullW (hy : y ∈ t) (ht : UniqueDiffOnLeaves t) (hs : UniqueDiffOnLeaves s)
     (hf : SmoothWithin 2 f t y) (hm : MapsTo f t s) (hB : B.RegularWithin ⊤ s (f y))
     (h0 : B.SmoothConnectionWithin 1 A₀ s (f y)) (h1 : B.SmoothConnectionWithin 1 A₁ s (f y)) (i) :
-    chernSimonsWithin (B.pull f) (Connection.pullWithin f t A₀) (Connection.pullWithin f t A₁) t i y =
+    chernSimonsWithin (B.pull f) (Connection.pullWithin f t A₀) (Connection.pullWithin f t A₁) t
+      i y =
       pullFormWithin f t (chernSimonsWithin B A₀ A₁ s i) y :=
   (nodePair i).edge_pull hy ht hs hf hm hB h0 h1
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem chernSimons_pull (hf : Smooth 2 f) (hB : B.Regular ⊤)
     (h0 : B.SmoothConnection 1 A₀) (h1 : B.SmoothConnection 1 A₁) (i) :
-    chernSimons (B.pull f) (Connection.pull f A₀) (Connection.pull f A₁) i = pullForm f (chernSimons B A₀ A₁ i) :=
-  funext fun y => chernSimonsWithin_pullW (mem_univ y) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ (hf y) (mapsTo_univ _ _)
+    chernSimons (B.pull f) (Connection.pull f A₀) (Connection.pull f A₁) i
+      = pullForm f (chernSimons B A₀ A₁ i) :=
+  funext fun y => chernSimonsWithin_pullW (mem_univ y) uniqueDiffOnLeaves_univ
+    uniqueDiffOnLeaves_univ (hf y) (mapsTo_univ _ _)
     (hB (f y)) (h0 (f y)) (h1 (f y)) i
 
 end Yamabe.Clutching
 
 end
 end
-end OAI
+end ExoticFourSphere

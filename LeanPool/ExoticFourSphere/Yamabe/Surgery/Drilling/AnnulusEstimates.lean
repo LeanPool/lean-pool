@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.AnnulusScales
 public import LeanPool.ExoticFourSphere.Yamabe.Rn.Coordinates
 
-namespace OAI
-
 /-! # The radial corridor coframe, pointwise
 For gluing we characterize its value, a CLM, by an explicit formula.
 Rather than package that formula as a CLM separately, we show certain
@@ -19,7 +17,7 @@ This file provides linear algebra and all pointwise analytic estimates,
 without manifold dependencies.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 open Set
@@ -72,7 +70,7 @@ lemma Block.signedJac_eq (h : Block N T S) (h0 : N 0 0 = 0) :
   rw [signedJac, ← LinearMap.det_toMatrix', block_det]
   all_goals simp [LinearMap.toMatrix'_apply, h, concat, annBasis_val, h0, complexArea, areaR]
 
-lemma Block.rad_sq (h : Block N T S) (h0 : T 0 0 = (0,0)) :
+lemma Block.rad_sq (h : Block N T S) (h0 : T 0 0 = (0, 0)) :
     ‖S (1,0)‖^2 = ‖N 1 0‖^2 := by
   rw [h _, concat_sq]; simp [h0, sqr]
 
@@ -102,7 +100,7 @@ lemma AlmostKahlerBlock.unique (h : AlmostKahlerBlock P R r z S)
     (h' : AlmostKahlerBlock P R r z S') : S = S' :=
   Block.unique h h'
 
-lemma AlmostKahlerBlock.change (h : AlmostKahlerBlock P R r z S) (hz : z'^2 = z^2) :
+lemma AlmostKahlerBlock.change (h : AlmostKahlerBlock P R r z S) (hz : z' ^ 2 = z ^ 2) :
     AlmostKahlerBlock P R r z' S := by
   rcases sq_eq_sq_iff_eq_or_eq_neg.mp hz with rfl | rfl
   · exact h
@@ -161,7 +159,7 @@ lemma CornerChartBlock.jac_eq (h : CornerChartBlock β m M S) (hb : 0 ≤ β) (h
 lemma CornerChartBlock.distortion (h : CornerChartBlock β m M S)
     (hl : ScaleConditions δ C Cm CM R) (hr : 0 ≤ r)
     (hb : 0 ≤ β) (hm : 0 ≤ m) (hd : 0 ≤ M.det)
-    (hv : β ≤ 1 + exp (0.75 * R)) (hrm : r ≤ Cm * m) (hM : ‖M‖^2 ≤ CM * M.det) :
+    (hv : β ≤ 1 + exp (0.75 * R)) (hrm : r ≤ Cm * m) (hM : ‖M‖ ^ 2 ≤ CM * M.det) :
     Distortion R r S := by
   intro i hi
   rw [h.jac_eq hb hm hd, Block.rad_sq h (map_zero M), Block.ang_sq h (n_zero ..) hi]
@@ -171,8 +169,8 @@ lemma CornerChartBlock.distortion (h : CornerChartBlock β m M S)
   exact hl.distortion_taper hr hb hm hd hv hrm hM (ang_axis hi)
 
 /-- Overlap of the two formulas on the flat part of the taper. -/
-lemma CornerChartBlock.ak (h : CornerChartBlock 1 (2*π*r) M S)
-    (hM : ∀ u v, M (u,v) = (k R * mixC u v, k R * mixF u v))
+lemma CornerChartBlock.ak (h : CornerChartBlock 1 (2 * π * r) M S)
+    (hM : ∀ u v, M (u, v) = (k R * mixC u v, k R * mixF u v))
     (hr : 0 ≤ r) (hs : r ≤ 10) (hz : ‖z‖ = 1) : AlmostKahlerBlock P R r z S := by
   intro v
   simp only [h v, hM, normal_flat hr hs hz, short_flat hr hs hz,
@@ -203,7 +201,7 @@ lemma lifted_dp (R r dr vx vy : ℝ) (eA eNY : ℂ) :
     ring
 
 lemma normalize (P : CornerProfile) (R r : ℝ) (z p dp : ℂ) (dr vx u v : ℝ)
-    (hp : p = k R • (r • z)) (hdp : dp = k R • (z * Complex.mk dr (π*r*vx))) :
+    (hp : p = k R • (r • z)) (hdp : dp = k R • (z * Complex.mk dr (π * r * vx))) :
     concat (z * Complex.mk (-(dp.re / P.scaledLength R p.re)) (dp.im / P.scaledLength R p.im))
       (P.scaledLength R p.re * mixC u v, P.scaledLength R p.im * mixF u v) =
     concat (normal P r z dr vx) (short P R r z u v) := by
@@ -219,7 +217,7 @@ lemma alpha_lift (R r : ℝ) (z p : ℂ) (u v : ℝ) (hp : p = k R • (r • z)
 
 open scoped ComplexConjugate in
 lemma flat_normal (R : ℝ) (eA ζ dζ dp : ℂ) (dA : ℝ) (he : ‖eA‖ = 1)
-    (hdp : dp = (k R:ℂ) * eA * (dζ + (↑(2*π):ℂ) * Complex.I * ζ * dA)) :
+    (hdp : dp = (k R : ℂ) * eA * (dζ + (↑(2 * π) : ℂ) * Complex.I * ζ * dA)) :
     eA * Complex.mk (-(dp.re / k R)) (dp.im / k R) =
       -conj dζ + Complex.I * (π:ℂ) * conj ζ * ((2*dA:ℝ):ℂ) := by
   have he' : eA * conj eA = 1 := by
@@ -240,4 +238,4 @@ end Yamabe.Surgery.Drilling.HolonomyTransfer
 
 end
 
-end OAI
+end ExoticFourSphere

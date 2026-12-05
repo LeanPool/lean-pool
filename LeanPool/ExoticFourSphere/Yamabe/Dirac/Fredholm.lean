@@ -16,8 +16,6 @@ import LeanPool.ExoticFourSphere.Analysis.Fredholm.CompactOperators
 import LeanPool.ExoticFourSphere.Yamabe.Elliptic.FredholmTheory
 import LeanPool.ExoticFourSphere.Yamabe.Elliptic.SobolevOperator
 
-namespace OAI
-
 /-!
 # Dirac operators on Sobolev spaces
 
@@ -29,6 +27,7 @@ reverses sign under chirality exchange. None of these statements
 require a Levi-Civita compatibility hypothesis.
 -/
 
+namespace ExoticFourSphere
 
 public section
 
@@ -68,12 +67,14 @@ theorem oppositeSobolev_apply (u : (P.push r.τ).SobolevSections (m+1)) :
 theorem compact_H_sub (hA' : P.SmoothConnection ⊤ A') :
     IsCompactOperator ⇑(r.sobolevOperator m θ P A - r.sobolevOperator m θ P A') := by
   borelize X
-  exact (r.sym.firstOrder hP hθ hA).sobolevOperator_compact_sub (m := m) (r.sym.firstOrder hP hθ hA') (hP.push _) (hP.push _)
+  exact (r.sym.firstOrder hP hθ hA).sobolevOperator_compact_sub (m :=
+    m) (r.sym.firstOrder hP hθ hA') (hP.push _) (hP.push _)
 
 theorem compact_oppositeSobolev_sub (hA' : P.SmoothConnection ⊤ A') :
     IsCompactOperator ⇑(r.oppositeSobolev m θ P A - r.oppositeSobolev m θ P A') := by
   borelize X
-  exact (r.sym'.firstOrder hP hθ hA).sobolevOperator_compact_sub (m := m) (r.sym'.firstOrder hP hθ hA') (hP.push _) (hP.push _)
+  exact (r.sym'.firstOrder hP hθ hA).sobolevOperator_compact_sub (m :=
+    m) (r.sym'.firstOrder hP hθ hA') (hP.push _) (hP.push _)
 
 theorem lap_fredholm [Boundaryless X] :
     (r.sobolevLaplacian m θ P A).IsFredholm ∧ (r.sobolevLaplacian m θ P A).index = 0 := by
@@ -120,7 +121,8 @@ theorem index_flip :
   borelize X
   have he : (r.sobolevOperator m θ P A).index = (r.sobolevOperator (m+1) θ P A).index := by
     obtain ⟨_, _, _, _, _, h⟩ := (r.sym.firstOrder hP hθ hA).exists_adjoint (hP.push _) (hP.push _)
-    exact (h.index (r.principalSymbol_bij hθ) m).trans (h.index (r.principalSymbol_bij hθ) (m+1)).symm
+    exact (h.index (r.principalSymbol_bij hθ) m).trans (h.index (r.principalSymbol_bij hθ)
+      (m+1)).symm
   rw [he]
   apply eq_neg_of_add_eq_zero_left
   exact ((fredholm r.flip m hP hθ hA).index_comp (fredholm r (m+1) hP hθ hA)).symm.trans
@@ -136,4 +138,4 @@ end CliffordPair
 end Yamabe.Dirac
 
 end
-end OAI
+end ExoticFourSphere

@@ -10,12 +10,11 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.FreeLoops
 
 /-! Conjugated transport around a rectangle is controlled by the meridians of its punctures. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -50,23 +49,28 @@ omit [SmoothRetract X] in
 /-- Subdivision of a rectangle with transport from an exterior basepoint. -/
 lemma rectangle_holonomy_mem
  {K : Finset coordinatePlane} {D : Finset coordinatePlane → Set G}
- (h : IsPathTransport U H) (c : ContinuousOn f (rectangle x y)) (p : PuncturedRectangle (f ⁻¹' U) K x y)
+ (h : IsPathTransport U H) (c : ContinuousOn f (rectangle x y)) (p
+   : PuncturedRectangle (f ⁻¹' U) K x y)
  (t : DisjointProductRule K D)
- (a:∀z∈K,∀ᶠr in 𝓝[>]0,∀g∈transportValues U H b (f (localSquareLoop z r 0)), (g ◩ H (f∘localSquareLoop z r))∈D {z}) :
- ∀ g ∈ transportValues U H b (f (lowerLeft x y)), (g ◩ H (f ∘ rectangleLoop x y)) ∈ D K := by
+ (a:∀z∈K,∀ᶠr in 𝓝[>]0,∀g∈transportValues U H b (f (localSquareLoop z r 0)),
+   (g ◁ₘ H (f∘localSquareLoop z r))∈D {z}) :
+ ∀ g ∈ transportValues U H b (f (lowerLeft x y)), (g ◁ₘ H (f ∘ rectangleLoop x y)) ∈ D K := by
   intro g i
   let S := rectangle x y \ ↑K
   have q : PuncturedRectangle S K x y := ⟨p.puncturesInterior, Subset.rfl⟩
   have c': ContinuousOn f S := c.mono sdiff_subset
   have v : MapsTo f S U := p.complementSubset
   let h' := h.pullback c' v
-  rw[show H (f ∘ rectangleLoop x y) = boundaryTransport (fun p => H (f ∘ p)) x y from rectangleLoop_val h' q.admissibleBoundary]
-  let B : Finset coordinatePlane → Set G := fun I => {r|g ◩ r ∈ D I}
-  have d : DisjointProductRule K B := ⟨show (g ◩ 1) ∈ D ∅ from by simpa using t.one,
-     fun {l m e f} u v d r s => show (g ◩ (e*f)) ∈ D (l ∪ m) by rw [map_mul]; exact t.mul u v d r s⟩
+  rw[show H (f ∘ rectangleLoop x y) = boundaryTransport (fun p =>
+    H (f ∘ p)) x y from rectangleLoop_val h' q.admissibleBoundary]
+  let B : Finset coordinatePlane → Set G := fun I => {r|g ◁ₘ r ∈ D I}
+  have d : DisjointProductRule K B := ⟨show (g ◁ₘ 1) ∈ D ∅ from by simpa using t.one,
+     fun {l m e f} u v d r s => show (g ◁ₘ (e*f)) ∈ D (l ∪ m) by rw [map_mul]; exact t.mul u v d
+       r s⟩
   have w := rectangle_holonomy_small (b := lowerLeft x y) h' d (fun z m =>
-          (a z m).mono fun r j n k => show (g ◩ n ◩ H (f ∘ localSquareLoop z r)) ∈ D {z} from
-           conj_mul g n _ ▸ j _ (h.chain i (transportValues_place c' v k))) q 1 (h'.one_mem q.admissibleBoundary.base)
+          (a z m).mono fun r j n k => show (g ◁ₘ n ◁ₘ H (f ∘ localSquareLoop z r)) ∈ D {z} from
+           conj_mul g n _ ▸ j _ (h.chain i (transportValues_place c' v k))) q 1 (h'.one_mem
+             q.admissibleBoundary.base)
   rw[conj_one_left] at w; exact w
 
 variable {D : Set G}
@@ -77,7 +81,8 @@ structure ConjugationClosedSubmonoid (D : Set G) : Prop where
 
 def AllowedMeridians (R U : Set X) (D : Set G) (H : (timeParameter → X) → G) (b : X) : Prop :=
  ∀ {f : coordinatePlane → X} {z}, f z ∈ R → TransversePuncture U f z →
-      ∀ᶠr in 𝓝[>]0, ∀g∈transportValues U H b (f (localSquareLoop z r 0)),(g ◩ H (f∘localSquareLoop z r))∈D
+      ∀ᶠr in 𝓝[>]0, ∀g∈transportValues U H b (f (localSquareLoop z r 0)),(g ◁ₘ H
+        (f∘localSquareLoop z r))∈D
 
 variable {R V : Set X}
 
@@ -86,13 +91,14 @@ lemma rectangle_holonomy_mem_of_transverse
  (k : MapsTo f (rectangleBoundary x y) U) (o : IsOpen U)
  (v :∀ z ∈ rectangle x y, f z ∉ U → f z ∈ R ∧ TransversePuncture U f z)
  (d : ConjugationClosedSubmonoid D) (l : AllowedMeridians R U D H b) :
- ∀ g ∈ transportValues U H b (f (lowerLeft x y)), (g ◩ H (f ∘ rectangleLoop x y)) ∈ D := by
+ ∀ g ∈ transportValues U H b (f (lowerLeft x y)), (g ◁ₘ H (f ∘ rectangleLoop x y)) ∈ D := by
  let i := finite_punctures (rectangle_compact x y) o c (fun z a m => (v z a m).2)
  have e (z : coordinatePlane) : z ∈ i.toFinset ↔ z ∈ rectangle x y ∧ f z ∉ U := i.mem_toFinset
  have p : PuncturedRectangle (f ⁻¹' U) i.toFinset x y :=
    ⟨fun z m => not_not.mp (fun j => ((e z).mp m).2 (k ⟨((e z).mp m).1, j⟩)),
     fun z s => not_not.mp (fun j => s.2 ((e z).mpr ⟨s.1, j⟩))⟩
- exact rectangle_holonomy_mem (D := fun _ => D) h c p ⟨d.one_mem, fun _ _ _ => d.mul_mem⟩ (fun z a =>
+ exact rectangle_holonomy_mem (D := fun _ => D) h c p ⟨d.one_mem, fun _ _ _ =>
+   d.mul_mem⟩ (fun z a =>
     let q := v z ((e z).mp a).1 ((e z).mp a).2
     l q.1 q.2)
 
@@ -101,14 +107,15 @@ lemma rectangle_holonomy_mem_of_thinDifference
  (c : ContinuousOn f (rectangle x y)) (v : MapsTo f (rectangle x y) V)
  (k : MapsTo f (rectangleBoundary x y) U)
  (d : ConjugationClosedSubmonoid D) (l : AllowedMeridians (R ∩ V) U D H b) :
- ∀ g ∈ transportValues U H b (f (lowerLeft x y)), (g ◩ H (f ∘ rectangleLoop x y)) ∈ D := by
+ ∀ g ∈ transportValues U H b (f (lowerLeft x y)), (g ◁ₘ H (f ∘ rectangleLoop x y)) ∈ D := by
    let F : rectangleBoundary x y ⊆ rectangle x y := sdiff_subset
    obtain ⟨r, ⟨s, t, j⟩, e⟩ := ((a.pierce (rectangle_compact x y) v c).and_eventually
         ((compactOpenNhds_rel (rectangleBoundary_compact x y) (c.mono F) a.innerOpen k).filter_mono
             (compactOpenNhds_mono F (fun _ _ => rfl)))).exists
    have i : ContinuousOn r (rectangle x y) := fun z w => (s z w).continuousAt.continuousWithinAt
    have o := e (i.mono F) ∅ (by simp)
-   obtain ⟨n, u, y⟩ := Quiver.conjugate_of_homotopy h o (rectangleLoop_rectangleBoundary x y) (by simp)
+   obtain ⟨n, u, y⟩ := Quiver.conjugate_of_homotopy h o (rectangleLoop_rectangleBoundary x y)
+     (by simp)
    intro g m
    rw[y,←conj_mul]
    rw [rectangleLoop_zero] at u
@@ -119,7 +126,8 @@ def unitParameterInterval : Interval := ⟨0, 1, zero_lt_one⟩
 def clampT := (projIcc (0 : ℝ) 1 zero_le_one)
 
 lemma clampUnit_walk (t : timeParameter) : clampT
-    (unitParameterInterval.parametrize t) = t := by simp[Interval.parametrize, unitParameterInterval, clampT]
+    (unitParameterInterval.parametrize t) = t := by simp[Interval.parametrize,
+      unitParameterInterval, clampT]
 variable {p : timeParameter → X}
 
 /--
@@ -142,11 +150,16 @@ theorem loop_value_generated_by_meridians
   have p0 : clampT 0 = 0 := by simp[clampT]
   have p1 : clampT 1 = 1 := by simp[clampT]
 
-  have a1 : f ∘ horizontalPath unitParameterInterval 0 = p := by funext; simp[horizontalPath, f, p0, clampUnit_walk, t.left]
-  have a2 : f ∘ verticalPath unitParameterInterval 1 = W := by funext; simp[verticalPath, f, p1, t.endFixed, W, n]
-  have a3 : f ∘ horizontalPath unitParameterInterval 1 = W := by funext; simp[horizontalPath, f, p1, t.right, W]
-  have a4 : f ∘ verticalPath unitParameterInterval 0 = W := by funext; simp[verticalPath, f, p0, t.startFixed, W, m]
-  have a5 : f (lowerLeft unitParameterInterval unitParameterInterval) = b := by simp[f, lowerLeft, unitParameterInterval, p0, t.startFixed, m]
+  have a1 : f ∘ horizontalPath unitParameterInterval 0 = p := by funext; simp[horizontalPath, f,
+    p0, clampUnit_walk, t.left]
+  have a2 : f ∘ verticalPath unitParameterInterval 1 = W := by funext; simp[verticalPath, f, p1,
+    t.endFixed, W, n]
+  have a3 : f ∘ horizontalPath unitParameterInterval 1 = W := by funext; simp[horizontalPath, f,
+    p1, t.right, W]
+  have a4 : f ∘ verticalPath unitParameterInterval 0 = W := by funext; simp[verticalPath, f, p0,
+    t.startFixed, W, m]
+  have a5 : f (lowerLeft unitParameterInterval unitParameterInterval) = b := by simp[f,
+    lowerLeft, unitParameterInterval, p0, t.startFixed, m]
   have j : MapsTo f (rectangleBoundary unitParameterInterval unitParameterInterval) U := by
      intro u w
      rcases eq_or_lt_of_le w.1.1.1 with i|i
@@ -158,9 +171,11 @@ theorem loop_value_generated_by_meridians
      rcases eq_or_lt_of_le w.1.2.2 with h₃|h₃
      · unfold f; erw[h₃, p1, t.right]; exact z
      exact (w.2 ⟨⟨i, h₁⟩, ⟨h₂, h₃⟩⟩).elim
-  have i := rectangle_holonomy_mem_of_thinDifference h a cf.continuousOn (fun _ _ => t.mapsInto _) j d l 1 (a5.symm ▸ h.one_mem z)
+  have i := rectangle_holonomy_mem_of_thinDifference h a cf.continuousOn (fun _ _ =>
+    t.mapsInto _) j d l 1 (a5.symm ▸ h.one_mem z)
   have h0 := h.pullback cf.continuousOn j
-  have q := rectangleLoop_val h0 (admissibleBoundary_rectangleBoundary unitParameterInterval unitParameterInterval)
+  have q := rectangleLoop_val h0 (admissibleBoundary_rectangleBoundary unitParameterInterval
+    unitParameterInterval)
   unfold boundaryTransport at q
   rw [conj_one_left, q] at i
   dsimp only at i
@@ -173,4 +188,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

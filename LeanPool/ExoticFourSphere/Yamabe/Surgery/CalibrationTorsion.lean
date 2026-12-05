@@ -10,9 +10,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CalibrationBounds
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerTorsion
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframeWedgeIdentities
 
-namespace OAI
+/-!
+# Surgery: Calibration Torsion
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public noncomputable section
 namespace Yamabe.Surgery
 open Manifolds
@@ -52,7 +55,8 @@ open scoped RealInnerProductSpace
 lemma UnitBallBound.torque {θ : E →L[ℝ] E4} {n : Alternating E ℂ 3}
     (hn : UnitBallBound (TwistedAlmostKahler.gram θ) C n) (hi : θ.IsInvertible) :
     ‖TwistedAlmostKahler.wedgeCoefficients θ n‖ ≤ 2 * C := by
-  have unit (i : Fin 4) : TwistedAlmostKahler.gram θ (TwistedAlmostKahler.frame θ i) (TwistedAlmostKahler.frame θ i) ≤ 1 := by
+  have unit (i : Fin 4) : TwistedAlmostKahler.gram θ (TwistedAlmostKahler.frame θ i)
+    (TwistedAlmostKahler.frame θ i) ≤ 1 := by
     change ⟪θ (TwistedAlmostKahler.frame θ i), θ (TwistedAlmostKahler.frame θ i)⟫ ≤ 1
     simp [TwistedAlmostKahler.apply_frame _ hi]
   have entry (i : Fin 4) : ‖TwistedAlmostKahler.wedgeCoefficients θ n i‖ ≤ C := by
@@ -84,7 +88,8 @@ lemma torsion_norm_nonneg (w : SignedCalibration E) : 0 ≤ w.torsion.norm :=
 lemma torsion_p_le_norm (w : SignedCalibration E) : w.torsion.p ≤ w.torsion.norm :=
     w.forgetSign.torsion_p_le_norm
 
-variable {w : SignedCalibration E} {e f : Alternating E ℂ 1} {q : ℝ} {l : Alternating E ℝ 1} {n : Alternating E ℂ 3}
+variable {w : SignedCalibration E} {e f : Alternating E ℂ 1} {q : ℝ} {l : Alternating E ℝ 1} {n
+  : Alternating E ℂ 3}
 
 lemma torsion_eq_sizes (hw : w = ofFrame e f q l n) (hi : (mkQuad e f).IsInvertible) :
     w.torsion = TwistedAlmostKahler.sizes (mkQuad e f) (n - l ⋏ᵣ (e ⋏ᵢ f)) n := by
@@ -126,13 +131,17 @@ lemma torsion_bare_le (hw : w = ofFrame e f q l n)
   · rw [torsion_eq_zero hw hi]; exact mul_nonneg (by norm_num) hn.nonneg
 
 private lemma torque_sub (θ : E →L[ℝ] E4) (a b : Alternating E ℂ 3) :
-    TwistedAlmostKahler.wedgeCoefficients θ (a - b) = TwistedAlmostKahler.wedgeCoefficients θ a - TwistedAlmostKahler.wedgeCoefficients θ b := by
+    TwistedAlmostKahler.wedgeCoefficients θ (a - b) = TwistedAlmostKahler.wedgeCoefficients θ a
+      - TwistedAlmostKahler.wedgeCoefficients θ b := by
   ext i : 1
-  change _ = TwistedAlmostKahler.wedgeCoefficients θ a i - TwistedAlmostKahler.wedgeCoefficients θ b i
-  simp only [TwistedAlmostKahler.wedgeCoefficients_apply, Alternating.scalarWedge_sub_right, ContinuousAlternatingMap.sub_apply]
+  change _ = TwistedAlmostKahler.wedgeCoefficients θ a i - TwistedAlmostKahler.wedgeCoefficients
+    θ b i
+  simp only [TwistedAlmostKahler.wedgeCoefficients_apply, Alternating.scalarWedge_sub_right,
+    ContinuousAlternatingMap.sub_apply]
   ring
 
-lemma Representable.τ_bare_le (hw : w.Representable) (hl : UnitBallBound w.metric C w.logDerivative) :
+lemma Representable.τ_bare_le (hw : w.Representable) (hl : UnitBallBound w.metric C
+  w.logDerivative) :
     w.torsion.bare ≤ w.torsion.norm + 12 * C := by
   obtain ⟨e, f, q, l, n, hw⟩ := hw
   by_cases hi : (mkQuad e f).IsInvertible
@@ -159,9 +168,11 @@ lemma short_torque_mkQuad (e f : Alternating E ℂ 1) (m : Alternating E ℂ 3) 
   have h (i j : Fin 4) (z : Alternating E ℂ 1)
       (hi : TwistedAlmostKahler.co (mkQuad e f) i = rePart z)
       (hj : TwistedAlmostKahler.co (mkQuad e f) j = imPart z) :
-      TwistedAlmostKahler.wedgeCoefficients (mkQuad e f) m i + I * TwistedAlmostKahler.wedgeCoefficients (mkQuad e f) m j =
+      TwistedAlmostKahler.wedgeCoefficients (mkQuad e f) m i + I
+        * TwistedAlmostKahler.wedgeCoefficients (mkQuad e f) m j =
       -((z ⋏ᵢ m) (TwistedAlmostKahler.frame (mkQuad e f))) := by
-    rw [TwistedAlmostKahler.wedgeCoefficients_apply, TwistedAlmostKahler.wedgeCoefficients_apply, hi, hj, complexWedge_decomp_left,
+    rw [TwistedAlmostKahler.wedgeCoefficients_apply,
+      TwistedAlmostKahler.wedgeCoefficients_apply, hi, hj, complexWedge_decomp_left,
         ContinuousAlternatingMap.add_apply, ContinuousAlternatingMap.smul_apply,
         smul_eq_mul, mul_neg, neg_add]
   rw [Calibration.short, h 0 1 e, h 2 3 f, norm_neg, norm_neg]
@@ -177,14 +188,16 @@ private lemma complexWedge_cancel (d e f : Alternating E ℂ 1) :
     refine (complexWedge_assoc e e f).symm.trans ?_
     rw [sq, complexWedge_zero_left]
   refine (complexWedge_assoc e d (e ⋏ᵢ f)).symm.trans ?_
-  rw [swap_complexWedge d e, complexWedge_neg_left, complexWedge_assoc, van, complexWedge_zero_right]
+  rw [swap_complexWedge d e, complexWedge_neg_left, complexWedge_assoc, van,
+    complexWedge_zero_right]
   simp
 
 lemma short_torque_sub (e f d : Alternating E ℂ 1) (m : Alternating E ℂ 3) :
     Calibration.short (TwistedAlmostKahler.wedgeCoefficients (mkQuad e f) (m - d ⋏ᵢ (e ⋏ᵢ f))) =
     Calibration.short (TwistedAlmostKahler.wedgeCoefficients (mkQuad e f) m) := by
   have van : f ⋏ᵢ (d ⋏ᵢ (e ⋏ᵢ f)) = 0 := by
-    rw [swap_complexWedge f e, complexWedge_neg_right, complexWedge_neg_right, complexWedge_cancel, neg_zero]
+    rw [swap_complexWedge f e, complexWedge_neg_right, complexWedge_neg_right,
+      complexWedge_cancel, neg_zero]
   rw [short_torque_mkQuad, short_torque_mkQuad, complexWedge_sub_right, complexWedge_sub_right,
       complexWedge_cancel, van, sub_zero, sub_zero]
 
@@ -210,4 +223,4 @@ end Yamabe.Surgery
 
 end
 
-end OAI
+end ExoticFourSphere

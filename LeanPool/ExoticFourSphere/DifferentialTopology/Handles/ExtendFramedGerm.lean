@@ -7,21 +7,21 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.FrameDisk
 
-namespace OAI
+/-! Extending a prescribed thick germ along a symplectic curve. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Extending a prescribed thick germ along a symplectic curve. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
 namespace HandleSites
 variable (C : HandleSites)
-variable {p : ScaledDisk} {a b : C.ambientSurface × ℂ → complexTwoSpace} {f : C.ambientSurface → complexTwoSpace}
+variable {p : ScaledDisk} {a b : C.ambientSurface × ℂ → complexTwoSpace} {f : C.ambientSurface →
+  complexTwoSpace}
 variable {R : Set C.ambientSurface}
 
 lemma prescribe_normal_germs
@@ -37,7 +37,8 @@ lemma prescribe_normal_germs
  let g := C.generatingCircle p r
  let V := planeRotation_loop (A := frameTransition b a ∘ g)
    (continuous_iff_continuousAt.mpr fun x =>
-     ((c x).frameTransition_smoothAt (h _)).continuousAt.comp ((C.generatingCircle_embeddingOn i r).immersionAt _ trivial).smoothAt.continuousAt)
+     ((c x).frameTransition_smoothAt (h _)).continuousAt.comp ((C.generatingCircle_embeddingOn i
+       r).immersionAt _ trivial).smoothAt.continuousAt)
    (fun x => (c x).invert (h _)) s isOpen_quarterTurnArc quarterTurnArc_nonempty
  obtain ⟨j, t, m, e⟩ := V
  obtain ⟨u, d, z, v, o⟩ := C.extend_circle_map_from_generator i r t m
@@ -48,10 +49,12 @@ lemma prescribe_normal_germs
    · exact (v _ i').eq_of_nhds
 
    obtain ⟨q, m, j, w, rfl⟩ := C.axisCircles_iff.mp d
-   have t': p ≠ q := fun e => disjoint_left.mp l y (e ▸ ⟨_, puncturedTorus_subset_chart (axes_subset_puncturedTorus (coordinateCircle_axes j w)), rfl⟩)
+   have t': p ≠ q := fun e => disjoint_left.mp l y (e ▸ ⟨_, puncturedTorus_subset_chart
+     (axes_subset_puncturedTorus (coordinateCircle_axes j w)), rfl⟩)
    exact (o q m j (Or.inl t') w).eq_of_nhds
 
- have x : IsCompact (range g) := isCompact_range (continuousOn_univ.mp (C.generatingCircle_embeddingOn i r).cont)
+ have x : IsCompact (range g) := isCompact_range (continuousOn_univ.mp
+   (C.generatingCircle_embeddingOn i r).cont)
  have y : Disjoint R (range g) := l.mono_right (by rintro _ ⟨h, rfl⟩; exact
      ⟨_, puncturedTorus_subset_chart (axes_subset_puncturedTorus (coordinateCircle_axes _ h)), rfl⟩)
  obtain ⟨D, F, G⟩ := glue_germs (f := a) (g := b)
@@ -63,14 +66,17 @@ lemma prescribe_normal_germs
 
  have q : HomotopicOn U (frameTransition D a) (R ∪ range g) (isomorphismLocus _ _) := by
    apply HomotopicOn.disj k x y
-   · exact ((HomotopicOn.refl (f := fun _ => 1) continuousOn_const (fun _ _ => iso_one _))).congrNear
-         (fun _ g => E g) fun _ i => (frameTransition_congr_left (A _ i) a).trans ((h _).frameTransition_self)
+   · exact ((HomotopicOn.refl (f := fun _ => 1) continuousOn_const (fun _ _ =>
+     iso_one _))).congrNear
+         (fun _ g => E g) fun _ i => (frameTransition_congr_left (A _ i) a).trans ((h
+           _).frameTransition_self)
    have pg := C.generatingCircle_embeddingOn i r
    rw [←z, show planeRotation ∘ u ∘ C.generatingCircle p r = U ∘ g from rfl] at e
    rw [←image_univ]
    have ⟨inv, m, l⟩ := invFunOn_spec isCompact_univ pg.cont pg.injOn
    refine (e.swap.front inv m).congrNear (fun x i => congr_arg U (l i))
-       (fun x i => (congr_arg (frameTransition D a) (l i)).trans (frameTransition_congr_left (B _) a))
+       (fun x i => (congr_arg (frameTransition D a) (l i)).trans (frameTransition_congr_left (B
+         _) a))
 
  have o :∀ u ∈ R ∪ range g, ThickeningAt D f u := by
    rintro _ (w|⟨j, rfl⟩)
@@ -78,8 +84,11 @@ lemma prescribe_normal_germs
    exact (c j).congrNear (B j)
 
  obtain ⟨_, T, Q⟩ := HomotopicOn.extend isCompact_univ (k.union x)
-     (show ContinuousOn U univ from fun _ _ => ((d _).thenComp (planeRotation_smoothAt _)).continuousAt.continuousWithinAt) isomorphismLocus_open (v := fun _ _ => planeRotation_invertible _) (fun _ _ => rfl) q
- obtain ⟨w, I, Y, _⟩ := thickeningAt_extend isCompact_univ (k.union x) (fun x _ => h x) o T.swap.cont
+     (show ContinuousOn U univ from fun _ _ => ((d _).thenComp (planeRotation_smoothAt
+       _)).continuousAt.continuousWithinAt) isomorphismLocus_open (v := fun _ _ =>
+       planeRotation_invertible _) (fun _ _ => rfl) q
+ obtain ⟨w, I, Y, _⟩ := thickeningAt_extend isCompact_univ (k.union x) (fun x _ =>
+   h x) o T.swap.cont
      T.swap.maps (Q.mono inter_subset_right)
  exact ⟨w, fun v => I v trivial, fun v i => (Y _ <| Or.inl i).trans (A _ i),
    fun y => (Y _ (Or.inr (mem_range_self _))).trans (B y)⟩
@@ -90,7 +99,8 @@ lemma prescribe_up_to_frame_change
     (c :∀ v, ThickeningAt b f (C.generatingCircle p r v))
     (k : IsCompact R) (n : R ⊆ C.sphereInclusion '' C.sphereChartSource ∪ C.axisCircles)
     (l : Disjoint R (C.torusInclusion p '' torusChartSource)) :
-    ∃M∈({1,Complex.conjCLE.toContinuousLinearMap}:Set (ℂ→L[ℝ] ℂ)),∃w:C.ambientSurface × ℂ→complexTwoSpace,
+    ∃M∈({1,Complex.conjCLE.toContinuousLinearMap}:Set (ℂ→L[ℝ] ℂ)),∃w:C.ambientSurface ×
+      ℂ→complexTwoSpace,
       (∀ v, ThickeningAt w f v) ∧
       (∀v∈R, w=ᶠ[𝓝 (v,0)]a)∧
       ∀v,w=ᶠ[𝓝 (C.generatingCircle p r v,0)] changeNormalFrame b (fun _=>M):=by
@@ -109,4 +119,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

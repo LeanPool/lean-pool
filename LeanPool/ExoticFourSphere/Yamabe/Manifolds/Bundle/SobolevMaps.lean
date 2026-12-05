@@ -15,8 +15,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevFamilies
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleLinearEquiv
 
-namespace OAI
-
 /-!
 # Principal bundle mixed Sobolev calculus
 
@@ -29,13 +27,13 @@ point in a neighborhood, involves multiplication by smooth functions.
 The group needn't have a chosen Lie model for these arguments.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 
 namespace Yamabe.Manifolds.Bundle
 
-open OAI.Yamabe.Sobolev Set Filter Topology
+open ExoticFourSphere.Yamabe.Sobolev Set Filter Topology
 
 section
 sobDomain X
@@ -227,15 +225,15 @@ theorem MixedMapWithin.pull {f : Y → X} {y : Y}
 end Yamabe.Manifolds.Bundle
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 
 namespace Yamabe.Manifolds.Bundle
 
-open OAI.Yamabe.Sobolev Set Filter Topology
+open ExoticFourSphere.Yamabe.Sobolev Set Filter Topology
 
 section
 sobDomain X
@@ -276,4 +274,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

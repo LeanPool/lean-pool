@@ -11,8 +11,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.Reference
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.CoreGeometry
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.InnerAnnulus
 
-namespace OAI
-
 /-! # Holonomy-transfer corridor in the drilled geometry
 
 The proof proceeds in the following steps.
@@ -29,7 +27,7 @@ The proof proceeds in the following steps.
 * Terminal: What happens at the inner end.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Surgery.Drilling
@@ -37,7 +35,7 @@ namespace Yamabe.Surgery.Drilling
 open Yamabe.Surgery.Drilling.HolonomyTransfer
 
 open Filter
-open Manifolds TorusCap _root_.OAI.Yamabe.Localization
+open Manifolds TorusCap _root_.ExoticFourSphere.Yamabe.Localization
 open scoped Yamabe.NormedInstances
 
 /-- The radial corridors required on the old filling:
@@ -46,7 +44,8 @@ open scoped Yamabe.NormedInstances
 -/
 theorem annulus (P : CornerProfile) {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ R in atTop, ∀ s : PairedFillings,
-      ∀ raw : AmbientCapPoint → s.filling .old, DoubleCornerChart δ raw → ChartCompatibility s (capped (Real.exp (-R) / 40) raw) →
+      ∀ raw : AmbientCapPoint → s.filling .old, DoubleCornerChart δ raw →
+        ChartCompatibility s (capped (Real.exp (-R) / 40) raw) →
       ∀ b b₂ : HybridGeometry (s.filling .old), P.LocalModel δ R raw (s.orientation .old) b →
       ∀ act tap, Augmented (capped (Real.exp (-R) / 40) raw) act tap
         (Taper.solder R tap) b b₂ →
@@ -87,4 +86,4 @@ theorem annulus (P : CornerProfile) {δ : ℝ} (hδ : 0 < δ) :
 end Yamabe.Surgery.Drilling
 
 end
-end OAI
+end ExoticFourSphere

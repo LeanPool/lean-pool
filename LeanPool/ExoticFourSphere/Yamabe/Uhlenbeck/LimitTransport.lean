@@ -33,8 +33,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.Augmented
 import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.LocalCompactness
 import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.Extension
 
-namespace OAI
-
 /-!
 # local limiting frames for small anti-self-dual energy
 
@@ -48,6 +46,8 @@ the output frames back. The conclusions are in the frame condition of
 Here the gauges and configuration bundles must project to the prescribed
 data on the rotation side.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -181,7 +181,8 @@ public abbrev en [MeasurableSpace X] (d : EquationSolution X W) : Set X → ℝ 
 /-- A map preserving densities, for changing variables. -/
 private structure Compare {Y F : Type} [TopologicalSpace Y] [Space Y] [Model Y F]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (d : EquationSolution X W) (u : Set X) (e : EquationSolution Y W) (v : Set Y) (f : X → Y) : Prop where
+    (d : EquationSolution X W) (u : Set X) (e : EquationSolution Y W) (v : Set Y) (f : X → Y)
+      : Prop where
   sm : SmoothOn ⊤ f u
   dim : Module.finrank ℝ E = Module.finrank ℝ F
   maps : MapsTo f u v
@@ -209,10 +210,12 @@ variable [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [RegularModel X ⊤]
 
 private theorem density_continuous {q : Equation X} {z : Configuration X}
-    (hu : IsOpen u) (hB : B.RegularOn ⊤ u) (hq : q.RegularBackgroundOn B.rotationBundle u) (hz : B.SmoothConfigOn ⊤ z u) :
+    (hu : IsOpen u) (hB : B.RegularOn ⊤ u) (hq : q.RegularBackgroundOn B.rotationBundle u) (hz
+      : B.SmoothConfigOn ⊤ z u) :
     ContinuousOn (fun x => ‖q.Fminus B z.A x‖ ^ 2) u := by
   have hw : B.antiSelfDualForms.SmoothSectionOn ⊤ (q.FminusWithin B z.A u) u :=
-    fun x hx => Equation.vw_FminusWithin hx (uniqueDiffOnLeaves_of_isOpen hu) (hB x hx) (hq.solder x hx)
+    fun x hx => Equation.vw_FminusWithin hx (uniqueDiffOnLeaves_of_isOpen hu) (hB x hx)
+      (hq.solder x hx)
       (hz x hx).A
   have h : B.antiSelfDualForms.SmoothSectionOn ⊤ (q.Fminus B z.A) u :=
     hw.congr fun _ hx => (Equation.FminusWithin_eq_Fminus (hu.mem_nhds hx)).symm
@@ -230,7 +233,8 @@ venues Y F
 
 private theorem density_integrable {q : Equation X} {B : Bundle X SpinGaugeGroup}
     {z : Configuration X} {u : Set X}
-    (hu : IsOpen u) (hB : B.RegularOn ⊤ u) (hq : q.RegularBackgroundOn B.rotationBundle u) (hz : B.SmoothConfigOn ⊤ z u)
+    (hu : IsOpen u) (hB : B.RegularOn ⊤ u) (hq : q.RegularBackgroundOn B.rotationBundle u) (hz
+      : B.SmoothConfigOn ⊤ z u)
     {K : Set X} (hK : IsCompact K) (hKu : K ⊆ u) :
     IntegrableOn (fun x => ‖q.Fminus B z.A x‖ ^ 2) K q.metric.volumeMeasure := by
   have hc := density_continuous hu hB hq hz
@@ -240,7 +244,8 @@ private theorem density_integrable {q : Equation X} {B : Bundle X SpinGaugeGroup
 
 public theorem energy_mono {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X}
     {u : Set X}
-    (hu : IsOpen u) (hB : B.RegularOn ⊤ u) (hq : q.RegularBackgroundOn B.rotationBundle u) (hz : B.SmoothConfigOn ⊤ z u)
+    (hu : IsOpen u) (hB : B.RegularOn ⊤ u) (hq : q.RegularBackgroundOn B.rotationBundle u) (hz
+      : B.SmoothConfigOn ⊤ z u)
     {K L : Set X} (hL : IsCompact L) (hLu : L ⊆ u)
     (hKL : K ⊆ L) :
     energy q B z K ≤ energy q B z L :=
@@ -276,7 +281,8 @@ private theorem density_slice (p : Param T) (x : X) :
   congrArg (fun a => ‖a‖ ^ 2) (Equation.FminusWithin_slice d.q.toEquation d.B d.z.A univ p x).symm
 
 omit [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W] [FiniteDimensional ℝ
-    E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+    E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+      [Unparameterized X]
     [RegularModel X ⊤] in
 private theorem en_slice (p : Param T) (K : Set X) :
     (d.slice p).en K =
@@ -287,8 +293,10 @@ end slices
 
 omit [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W] [FiniteDimensional ℝ
     E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
-    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ F] [MeasurableSpace Y] [T2Space Y]
-    [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤] in
+    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ F]
+      [MeasurableSpace Y] [T2Space Y]
+    [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y]
+      [RegularModel Y ⊤] in
 private theorem Compare.slice {T : Type} [TopologicalSpace T]
     {d : EquationSolution (Param T × X) W} {u}
     {e : EquationSolution (Param T × Y) W} {v}
@@ -349,7 +357,8 @@ private theorem BoundedSolutionOn.en_mono (h : d.BoundedSolutionOn ρ C s u)
 public theorem BoundedSolutionOn.en_tendsto {I : Type} {l : Filter I}
     {d : EquationSolution (FilterLimit l × X) W} {s u} (h : d.BoundedSolutionOn ρ C s u)
     {K : Set X} (hK : IsCompact K) (hKu : K ⊆ Prod.mk FilterLimit.limitPoint ⁻¹' u) :
-    Tendsto (fun i => (d.slice (FilterLimit.at i)).en K) l (𝓝 ((d.slice FilterLimit.limitPoint).en K)) := by
+    Tendsto (fun i => (d.slice (FilterLimit.at i)).en K) l (𝓝 ((d.slice
+      FilterLimit.limitPoint).en K)) := by
   have hc : ContinuousOn d.density u :=
     density_continuous h.uo h.sol.b (h.coeff.mono h.uo h.sub).equation h.sol.conf
   have ht := Riemannian.continuousAt_setIntegral h.uo h.geom hc hK hKu
@@ -417,7 +426,8 @@ private theorem compare_pull (he : e.BoundedSolutionOn ρ C t v) (hu : IsOpen u)
   dens x hx := by
     have hy := he.uo.mem_nhds (hn hx)
     exact congrArg (fun a => ‖a‖ ^ 2) <|
-      Equation.FminusWithin_pullW (q := e.q.toEquation) (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ
+      Equation.FminusWithin_pullW (q := e.q.toEquation) (mem_univ _) uniqueDiffOnLeaves_univ
+        uniqueDiffOnLeaves_univ
         ((hf.smoothAt (hu.mem_nhds hx)).of_le le_top) (mapsTo_univ ..) (hd x hx)
         ((he.sol.b.regularAt hy).of_le le_top) ((he.sol.conf.smoothConfigAt hy).A.of_le le_top)
 
@@ -474,7 +484,8 @@ private theorem lim_of_pull {a : X} (hf : LocalDiffeomorphismAt ⊤ f a) (hs : s
     have hk'' : e.B.SmoothBundleMapAt 1 ⊤ (k ∘ g) (f (g b)) := by rwa [h.eq]
     have hw : w.pull f (g b) = z' (g b) := calc
       _ = (e.B.pull f).act 1 ((k ∘ g) ∘ f) (e.z.pull f) (g b) :=
-        Bundle.pullWithin_actWithin (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ (h.inv_smoothAt.of_le le_top)
+        Bundle.pullWithin_actWithin (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ
+          (h.inv_smoothAt.of_le le_top)
           (mapsTo_univ ..) (hk''.of_le le_top) e.z
       _ = (e.B.pull f).act 1 k (e.z.pull f) (g b) :=
         Bundle.actWithin_congr (mem_univ _)
@@ -524,7 +535,8 @@ private theorem density_changeFrame (he : e.BoundedSolutionOn ρ C s u)
     ∀ x ∈ u, (e.changeFrame ρ D k).density x = e.density x := by
   intro x hx
   have hu := he.uo.mem_nhds hx
-  have hf := Equation.FminusWithin_gaugeW (q := e.q.toEquation) (r := (e.changeFrame ρ D k).q.toEquation)
+  have hf := Equation.FminusWithin_gaugeW (q := e.q.toEquation) (r :=
+    (e.changeFrame ρ D k).q.toEquation)
     (mem_univ _) uniqueDiffOnLeaves_univ rfl ((he.sol.b.regularAt hu).of_le le_top)
     ((hD.regularAt hu).of_le le_top) ((hk.smoothBundleMapAt hu).of_le le_top)
     ((he.sol.conf.smoothConfigAt hu).A.of_le le_top)
@@ -550,7 +562,8 @@ private theorem lim_of_changeFrame (he : e.BoundedSolutionOn ρ C s u)
   · exact (Bundle.actWithin_mul (mem_univ _) uniqueDiffOnLeaves_univ
       ((he.sol.b.regularAt hu).of_le le_top)
       ((hD.regularAt hu).of_le le_top)
-      Bundle.regularWithin_one ((hk.smoothBundleMapAt hu).of_le le_top) (hl.of_le le_top) e.z).trans hz'
+      Bundle.regularWithin_one ((hk.smoothBundleMapAt hu).of_le le_top) (hl.of_le le_top)
+        e.z).trans hz'
   · rw [Pi.mul_apply, map_mul]
     exact hy'
 
@@ -582,10 +595,12 @@ private theorem trivialize (he : e.BoundedSolutionOn ρ C s u)
       hD (by rwa [hd]) hk
   refine ⟨_, hg, hd, ?_, ?_, density_changeFrame he hD hk,
     lim_of_changeFrame he hD hk hd hr⟩
-  · change (OrthogonalAction.rot SO4 E4 ((SpinGaugeGroup.rot ∘ k) a)).toContinuousLinearMap.comp _ = _
+  · change (OrthogonalAction.rot SO4 E4 ((SpinGaugeGroup.rot ∘ k) a)).toContinuousLinearMap.comp
+    _ = _
     rw [hr, Pi.inv_apply, he.rot.self ha, inv_one, map_one]
     rfl
-  · exact Equation.metric_frameW (q := e.q.toEquation) (P := e.B.rotationBundle) (Q := D.rotationBundle)
+  · exact Equation.metric_frameW (q := e.q.toEquation) (P := e.B.rotationBundle) (Q :=
+    D.rotationBundle)
       (a := SpinGaugeGroup.rot ∘ k) (s := univ)
 
 end trivialize
@@ -663,7 +678,8 @@ private theorem BoundedSolutionOn.family_chart
     {T : Type} [TopologicalSpace T]
     {e : EquationSolution (Param T × Y) W} {t v} (he : e.BoundedSolutionOn ρ C t v)
     {p : Param T} {x : Y} (hx : (p, x) ∈ t) (hint : Inside x) :
-    ∃ f : E4 → Y, f 0 = x ∧ LocalDiffeomorphismAt ⊤ f 0 ∧ LocalDiffeomorphismAt ⊤ (Prod.map id f) (p, 0) ∧
+    ∃ f : E4 → Y, f 0 = x ∧ LocalDiffeomorphismAt ⊤ f 0 ∧ LocalDiffeomorphismAt ⊤ (Prod.map id
+      f) (p, 0) ∧
       (e.q.solderForm (p, f 0)).comp (Manifolds.diff (Prod.map id f) (p, 0)) = .id ℝ E4 := by
   have hi : (e.q.solderForm (p,x)).IsInvertible :=
     (he.coeff.equation.solder _ hx).2.self_of_nhdsWithin (mem_insert ..)
@@ -761,9 +777,11 @@ public theorem BoundedSolutionOn.lim_puncture
 variable {I : Type} {U : Ultrafilter I}
 
 private theorem eventually_regularSlices
-    {s : Set (FilterLimit U.toFilter × E4)} {P : FilterLimit U.toFilter × E4 → Prop} {b : Set E4} {a : E4}
+    {s : Set (FilterLimit U.toFilter × E4)} {P : FilterLimit U.toFilter × E4 → Prop} {b
+      : Set E4} {a : E4}
     (hb : b ∈ 𝓝 a)
-    (h : ∀ᶠ i in (U : Filter I), ∀ x ∈ b, (FilterLimit.at i, x) ∈ regularSlices s → P (FilterLimit.at i, x)) :
+    (h : ∀ᶠ i in (U : Filter I), ∀ x ∈ b, (FilterLimit.at i, x) ∈ regularSlices s →
+      P (FilterLimit.at i, x)) :
     ∀ᶠ p in 𝓝[regularSlices s] (FilterLimit.limitPoint, a), P p := by
   have he : ∀ᶠ p in 𝓝 (FilterLimit.limitPoint : FilterLimit U.toFilter),
       ∀ x ∈ b, (p, x) ∈ regularSlices s → P (p, x) :=
@@ -777,7 +795,8 @@ private theorem eventually_regularSlices
 by the local theorem assemble into a gauge witnessing the frame condition.
 This just uses that those parameters are isolated. -/
 private theorem lim_normal
-    {d : EquationSolution (FilterLimit U.toFilter × E4) W} {s} (hd : d.BoundedSolutionOn ρ C s (regularSlices s))
+    {d : EquationSolution (FilterLimit U.toFilter × E4) W} {s} (hd
+      : d.BoundedSolutionOn ρ C s (regularSlices s))
     (orth : ∀ k w, ‖ρ k w‖ = ‖w‖)
     (ha : (FilterLimit.limitPoint, 0) ∈ s) (hrot : d.B.rotationBundle = 1)
     (hθ : d.q.solderForm (FilterLimit.limitPoint, 0) = .id ℝ E4)
@@ -813,7 +832,8 @@ public theorem eventually_slice_subset {X : Type} [TopologicalSpace X]
 /-- Existence of a limiting frame at any interior point where energy
 is small on a compact neighborhood. -/
 public theorem BoundedSolutionOn.lim_cloud
-    {e : EquationSolution (FilterLimit U.toFilter × X) W} {t} (he : e.BoundedSolutionOn ρ C t (regularSlices t))
+    {e : EquationSolution (FilterLimit U.toFilter × X) W} {t} (he
+      : e.BoundedSolutionOn ρ C t (regularSlices t))
     (orth : ∀ k w, ‖ρ k w‖ = ‖w‖)
     {x : X} (hx : (FilterLimit.limitPoint, x) ∈ t) (hint : Inside x)
     {N : Set X} (hNc : IsCompact N) (hNt : N ⊆ Prod.mk FilterLimit.limitPoint ⁻¹' t)
@@ -852,4 +872,4 @@ end Yamabe.Uhlenbeck.Compactness.GlobalLimit
 
 end
 
-end OAI
+end ExoticFourSphere

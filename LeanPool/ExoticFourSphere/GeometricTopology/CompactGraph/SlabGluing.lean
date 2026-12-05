@@ -7,16 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.GeometricTopology.ModelTori.Meridians
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 Gluing parametrizations of four adjacent slabs while preserving the interval coordinate.
 -/
 
+namespace ExoticFourSphere
+
+@[expose] public section
+
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace GeometricTopology
 
@@ -46,7 +45,8 @@ lemma agrees_union_right {j : CompactGraph U'' V''} (e : g.Agrees j) (a : f.Agre
 end CompactGraph
 
 namespace CubicalShelling
-variable {X Y : Type}[TopologicalSpace X][TopologicalSpace Y][CubicalPartition X][CubicalPartition Y]
+variable {X Y : Type}[TopologicalSpace X][TopologicalSpace Y][CubicalPartition
+  X][CubicalPartition Y]
 abbrev Correspondence (p : EncodedSet X) (q : EncodedSet Y) := CompactGraph p.s q.s
 -- type abbrev?
 lemma agrees_of_match {u u' u'': EncodedSet X} {v v' v'': EncodedSet Y} {p : Correspondence u v}
@@ -58,7 +58,8 @@ lemma agrees_of_match {u u' u'': EncodedSet X} {v v' v'': EncodedSet Y} {p : Cor
 lemma agrees_of_disjoint {u u': EncodedSet X} {v v': EncodedSet Y} (p : Correspondence u v)
     (q : Correspondence u' v')
     (h : (u ∩ u').bits = 0) (k : (v ∩ v').bits = 0) : CompactGraph.Agrees p q :=
-   agrees_of_match (u := u) (v := v) (u' := u') (v' := v') (u'' := EncodedSet.empty _) (v'' := EncodedSet.empty _)
+   agrees_of_match (u := u) (v := v) (u' := u') (v' := v') (u'' := EncodedSet.empty _) (v'' :=
+     EncodedSet.empty _)
       (CompactGraph.empty X Y) (by rintro ⟨_, _⟩ t; cases t) (by rintro ⟨_, _⟩ t; cases t) h k
 end CubicalShelling
 
@@ -66,7 +67,8 @@ namespace ModelTori
 open CubicalShelling
 def identifySeam : Correspondence seam squareBoundary :=
     (CompactGraph.ofInjection squarePair.edge_compact outerFaceMap (Continuous.continuousOn
-      (by unfold outerFaceMap rightParam; fun_prop)) outer_boundary_image outerFace_injective.injOn).symm
+      (by unfold outerFaceMap rightParam; fun_prop)) outer_boundary_image
+        outerFace_injective.injOn).symm
 
 -- vertical product with identity on an edge cup (or vertex)
 variable {U V : EncodedSet planePair}
@@ -97,30 +99,38 @@ theorem exists_relative_identification (r : Bool) (f : Correspondence firstEndFa
  let top := productIdentification g (upperVertex r) (isCompact_upperVertex r)
  let side := productIdentification identifySeam (verticalEdge r) (isCompact_edge r)
  have bs : bot.Agrees side :=
-    CubicalShelling.agrees_of_match (productIdentification identifySeam (lowerVertex r) (isCompact_lowerVertex r))
+    CubicalShelling.agrees_of_match (productIdentification identifySeam (lowerVertex r)
+      (isCompact_lowerVertex r))
       (CompactGraph.enlarge_tensor α (fun _ => id))
-      (CompactGraph.enlarge_tensor (fun _ => id) (CompactGraph.enlarge_refl ((lowerVertex r).sub (verticalEdge r)
+      (CompactGraph.enlarge_tensor (fun _ => id) (CompactGraph.enlarge_refl ((lowerVertex r).sub
+        (verticalEdge r)
          (by cases r <;> decide +kernel))))
       (by cases r <;> decide +kernel)
       (by cases r <;> decide +kernel)
  have ts : top.Agrees side :=
-    CubicalShelling.agrees_of_match (productIdentification identifySeam (upperVertex r) (isCompact_upperVertex r))
+    CubicalShelling.agrees_of_match (productIdentification identifySeam (upperVertex r)
+      (isCompact_upperVertex r))
       (CompactGraph.enlarge_tensor β (fun _ => id))
-      (CompactGraph.enlarge_tensor (fun _ => id) (CompactGraph.enlarge_refl ((upperVertex r).sub (verticalEdge r)
+      (CompactGraph.enlarge_tensor (fun _ => id) (CompactGraph.enlarge_refl ((upperVertex r).sub
+        (verticalEdge r)
          (by cases r <;> decide +kernel))))
       (by cases r <;> decide +kernel)
       (by cases r <;> decide +kernel)
 
- have p := CubicalShelling.agrees_of_disjoint bot top (by cases r <;> decide +kernel) (by cases r <;> decide +kernel)
+ have p := CubicalShelling.agrees_of_disjoint bot top (by cases r <;> decide +kernel) (by cases
+   r <;> decide +kernel)
  have q := CompactGraph.agrees_union_left p bs ts
  let rimW := (bot.glueUnion top p).glueUnion side q
 
- let boundary := (square ×ⁿ lowerVertex r ∪ square ×ⁿ upperVertex r) ∪ squareBoundary ×ⁿ verticalEdge r
+ let boundary := (square ×ⁿ lowerVertex r ∪ square ×ⁿ upperVertex r) ∪ squareBoundary ×ⁿ
+   verticalEdge r
  have k : BallPair 3 (square ×ⁿ verticalEdge r).s boundary.s := by
     cases r
-    · exact ((segmentBall ⊠ᵒ segmentBall) ⊠ᵒ (negativeEndpoint ⊠ᵒ segmentBall)).ballPair_of_eq (square ×ⁿ verticalEdge false) boundary
+    · exact ((segmentBall ⊠ᵒ segmentBall) ⊠ᵒ (negativeEndpoint ⊠ᵒ segmentBall)).ballPair_of_eq
+      (square ×ⁿ verticalEdge false) boundary
         (by decide +kernel) (by decide +kernel)
-    exact ((segmentBall ⊠ᵒ segmentBall) ⊠ᵒ (positiveEndpoint ⊠ᵒ segmentBall)).ballPair_of_eq (square ×ⁿ verticalEdge true) boundary
+    exact ((segmentBall ⊠ᵒ segmentBall) ⊠ᵒ (positiveEndpoint ⊠ᵒ segmentBall)).ballPair_of_eq
+      (square ×ⁿ verticalEdge true) boundary
         (by decide +kernel) (by decide +kernel)
  obtain ⟨W, v⟩ := (slabPair r).extend k rimW
  exact ⟨W, v.trans fun _ t => Or.inl (Or.inl t),
@@ -131,14 +141,17 @@ lemma isCompact_top : IsCompact topEdge.s := isCompact_Icc.prod isCompact_single
 lemma agrees_bottom {r} {f : Correspondence firstEndFace square}
     {W : Correspondence (edgeSlab r) (square ×ⁿ verticalEdge r)}
    (t : W.Enlarges (productIdentification f (lowerVertex r) (isCompact_lowerVertex r))) :
-   (productIdentification f bottomEdge isCompact_bottom).Agrees W := CubicalShelling.agrees_of_match (productIdentification f (lowerVertex r) (isCompact_lowerVertex r))
+   (productIdentification f bottomEdge isCompact_bottom).Agrees W :=
+     CubicalShelling.agrees_of_match (productIdentification f (lowerVertex r)
+     (isCompact_lowerVertex r))
    (CompactGraph.enlarge_tensor (by exact fun _ => id) (CompactGraph.enlarge_refl
        ((lowerVertex r).sub bottomEdge (by cases r <;>decide +kernel)))) t
    (by cases r <;> decide +kernel) (by cases r <;> decide +kernel)
 lemma agrees_top {r} {f : Correspondence secondEndFace square}
     {W : Correspondence (edgeSlab r) (square ×ⁿ verticalEdge r)}
    (t : W.Enlarges (productIdentification f (upperVertex r) (isCompact_upperVertex r))) :
-   (productIdentification f topEdge isCompact_top).Agrees W := CubicalShelling.agrees_of_match (productIdentification f (upperVertex r) (isCompact_upperVertex r))
+   (productIdentification f topEdge isCompact_top).Agrees W := CubicalShelling.agrees_of_match
+     (productIdentification f (upperVertex r) (isCompact_upperVertex r))
    (CompactGraph.enlarge_tensor (by exact fun _ => id) (CompactGraph.enlarge_refl
        ((upperVertex r).sub topEdge (by cases r <;>decide +kernel)))) t
    (by cases r <;> decide +kernel) (by cases r <;> decide +kernel)
@@ -170,11 +183,14 @@ theorem cube_lock : Nonempty RelativeIdentification := by
  have h := CubicalShelling.agrees_of_disjoint m n (by decide +kernel) (by decide +kernel)
  have q := CubicalShelling.agrees_of_disjoint e w (by decide +kernel) (by decide +kernel)
  let M := firstEndFace ×ⁿ bottomEdge ∪ secondEndFace ×ⁿ topEdge ∪ (edgeSlab true ∪ edgeSlab false)
- let N := square ×ⁿ bottomEdge ∪ square ×ⁿ topEdge ∪ (square ×ⁿ verticalEdge true ∪ square ×ⁿ verticalEdge false)
+ let N := square ×ⁿ bottomEdge ∪ square ×ⁿ topEdge ∪ (square ×ⁿ verticalEdge true ∪ square ×ⁿ
+   verticalEdge false)
  let B : Correspondence M N := (m.glueUnion n h).glueUnion (e.glueUnion w q)
-     (CompactGraph.agrees_union_right q (CompactGraph.agrees_union_left h (agrees_bottom eb) (agrees_top et))
+     (CompactGraph.agrees_union_right q (CompactGraph.agrees_union_left h (agrees_bottom eb)
+       (agrees_top et))
           (CompactGraph.agrees_union_left h (agrees_bottom wb) (agrees_top wt)))
- refine ⟨B.cast (M.eq filledComplement (by decide +kernel)) (N.eq solidTorus (by decide +kernel)), ?_, ?_⟩
+ refine ⟨B.cast (M.eq filledComplement (by decide +kernel)) (N.eq solidTorus (by decide
+   +kernel)), ?_, ?_⟩
  · intro p x
    have a : identifySeam.rel (outerFaceMap p.1) p.1 := ⟨p.1, x.1, rfl, rfl⟩
    have u : p.2 ∈ squareBoundary.s := x.2
@@ -199,4 +215,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

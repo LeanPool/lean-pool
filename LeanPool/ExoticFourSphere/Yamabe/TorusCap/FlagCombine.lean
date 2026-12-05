@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.EulerProblem
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionLieAdjoint
 import Mathlib.Analysis.Calculus.Deriv.Prod
 
-namespace OAI
-
 /-!
 # Flag Euler certificate
 
@@ -23,7 +21,7 @@ is an explicit section per character; zeros are precisely the poles,
 with differential calibrated at all pole representatives.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.TorusCap.FlagComparison
@@ -649,7 +647,8 @@ theorem sec_deriv (q : ℝ → Q) (r : s → Fin m) (v : s → ℂ)
     rw [P.abs]
     have := P.hm
     omega
-  have da : HasDerivAt (fun t => atom (P.k i (ax i)) (q t (ax i))) (sgn (P.k i (ax i)) (v i)) 0 := by
+  have da : HasDerivAt (fun t => atom (P.k i (ax i)) (q t (ax i))) (sgn (P.k i (ax i)) (v i)) 0
+    := by
     refine atom_deriv _ (fun t => (q t (ax i)).1) (fun t => (q t (ax i)).2) _ _ _ hz hw ?_
     split at h
     · exact .inl h
@@ -889,7 +888,8 @@ theorem F_deriv (r : s → Fin m) (ξ : GaugeAlgebra) :
   refine P.sec_deriv (fun t : ℝ => coords (Lie.exp CoveringGaugeGroup (t • ξ) * tip r)) r
     (fun i => off i ξ) ?_ ?_ ?_
   · have h : Smooth ⊤ (fun t : ℝ => t • ξ) := Smooth.of_contDiff (by fun_prop)
-    exact (smooth_coords.comp (((Lie.smooth_exp CoveringGaugeGroup).comp h).gmul smooth_const)).contDiff
+    exact (smooth_coords.comp (((Lie.smooth_exp CoveringGaugeGroup).comp h).gmul
+      smooth_const)).contDiff
       |>.differentiable (by simp) 0
   · intro j hj
     simpa using tip_inactive r j hj
@@ -954,11 +954,13 @@ theorem diagIncl_tangent (ξ : Lie (CentralizerGroup s)) :
     exact ⟨(⟨_, h⟩ : CentralizerAlgebra ∅), rfl⟩
 
 theorem proj_exp (ξ : Lie (CentralizerGroup s)) :
-    GaugeGroup.proj (Lie.exp CoveringGaugeGroup (embedGA s ξ)) = CentralizerGroup.sub s (Lie.exp (CentralizerGroup s) ξ) := by
+    GaugeGroup.proj (Lie.exp CoveringGaugeGroup (embedGA s ξ)) = CentralizerGroup.sub s (Lie.exp
+      (CentralizerGroup s) ξ) := by
   rfl
 
 theorem proj_diag (d : DiagonalTorus) :
-    GaugeGroup.proj (DiagonalTorus.lift d) = CentralizerGroup.sub ∅ (CentralizerGroup.diag ∅ d) := by rfl
+    GaugeGroup.proj (DiagonalTorus.lift d) = CentralizerGroup.sub ∅ (CentralizerGroup.diag ∅ d)
+      := by rfl
 
 theorem ker_diag (g : CoveringGaugeGroup) (hg : GaugeGroup.proj g = 1) :
     ∃ d : DiagonalTorus, g = DiagonalTorus.lift d ∧ CentralizerGroup.diag ∅ d = 1 := by
@@ -978,7 +980,8 @@ theorem lift_mem (x : CentralizerGroup s) :
   exact x.val_mem
 
 theorem coset (x y : CentralizerGroup s) (g k : CoveringGaugeGroup)
-    (hx : GaugeGroup.proj g = CentralizerGroup.sub s x) (hy : GaugeGroup.proj k = CentralizerGroup.sub s y) :
+    (hx : GaugeGroup.proj g = CentralizerGroup.sub s x) (hy : GaugeGroup.proj k
+      = CentralizerGroup.sub s y) :
     x * y⁻¹ ∈ range (diagIncl s) ↔ g * k⁻¹ ∈ LiftedCentralizer ∅ := by
   rw [diagIncl_range, ← proj_mem]
   rw [map_mul, map_mul, map_inv, map_inv, hx, hy]
@@ -1108,4 +1111,4 @@ end Yamabe.TorusCap.FlagComparison
 
 end
 
-end OAI
+end ExoticFourSphere

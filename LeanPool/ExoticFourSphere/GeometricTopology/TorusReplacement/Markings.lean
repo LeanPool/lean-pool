@@ -9,17 +9,16 @@ public import LeanPool.ExoticFourSphere.GeometricTopology.CoreParametrization.Co
 public import LeanPool.ExoticFourSphere.GeometricTopology.AngleCompression.Coordinates
 public import LeanPool.ExoticFourSphere.GeometricTopology.CompactGraph.Evaluation
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 Changes of meridian and longitude coordinates realize the boundary markings of a torus
 replacement.
 -/
 
+namespace ExoticFourSphere
+
+@[expose] public section
+
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace GeometricTopology
 
@@ -46,14 +45,17 @@ variable {ι X : Type} [Finite ι] [TopologicalSpace X]
 structure MarkedReplacement (L : AttachingMaps ι X) (C : TorusReplacement ι)
     (m : BoundaryMarkings ι) : Prop where
     exists_marked_correspondence : ∃ b : CompactGraph C.drilledTorus L.boundarySet,
-      (∀ x y : SquareBoundary, b.rel (circlePoint (m.outerMeridian x), m.outerLongitude y) (L.outerMap x y)) ∧
-      ∀ i x y, b.rel (C.e i (circlePoint (m.innerMeridian i x), m.innerLongitude i y)) (L.innerMaps i x y)
+      (∀ x y : SquareBoundary, b.rel (circlePoint (m.outerMeridian x),
+        m.outerLongitude y) (L.outerMap x y)) ∧
+      ∀ i x y, b.rel (C.e i (circlePoint (m.innerMeridian i x), m.innerLongitude i y))
+        (L.innerMaps i x y)
 
 abbrev ExactReplacement (L : AttachingMaps ι X) (C : TorusReplacement ι) : Prop :=
     MarkedReplacement L C (identityMarkings _)
 def AdmitsTilt (L : AttachingMaps ι X) : Prop :=∀ a b : ℝ, a<b → b<a+1 → ∀ ε>0, ∃ C :
     TorusReplacement ι,
-   ExactReplacement L C ∧ ∀ i, AngularControl a b ε (C.restrictedTori.charts i) ∨ AngularControl b (a+1) ε (C.restrictedTori.charts i)
+   ExactReplacement L C ∧ ∀ i, AngularControl a b ε (C.restrictedTori.charts i) ∨
+     AngularControl b (a+1) ε (C.restrictedTori.charts i)
 
 /-- Model supply. Perfect if this is a pivot/stop tile. -/
 structure TiltData (L : AttachingMaps ι X) (b : Prop) : Prop where
@@ -81,11 +83,14 @@ def changeCoordinates : TorusReplacement ι where
   e i := v.outer ∘ C.e i ∘ v.innerChange i
   mapsTo_interior i := mapsTo_iff_image_subset.mpr (by
     rw[image_comp, image_comp, v.innerChange_image_solid]
-    exact (image_mono (mapsTo_iff_image_subset.mp (C.mapsTo_interior _))).trans (by rw [v.outer.image_interior, v.outer_image_solid]))
+    exact (image_mono (mapsTo_iff_image_subset.mp (C.mapsTo_interior _))).trans (by rw
+      [v.outer.image_interior, v.outer_image_solid]))
   inj i := v.outer.injective.injOn.comp
-    ((C.inj i).comp (v.innerChange i).injective.injOn (mapsTo_iff_image_subset.mpr (v.innerChange_image_solid _).le))
+    ((C.inj i).comp (v.innerChange i).injective.injOn (mapsTo_iff_image_subset.mpr
+      (v.innerChange_image_solid _).le))
     (mapsTo_image ..)
-  cont i := v.outer.continuous.comp_continuousOn ((C.cont i).comp (v.innerChange i).continuous.continuousOn
+  cont i := v.outer.continuous.comp_continuousOn ((C.cont i).comp (v.innerChange
+    i).continuous.continuousOn
      (mapsTo_iff_image_subset.mpr (v.innerChange_image_solid _).le))
   disjoint_images := by
     intro i j n
@@ -114,7 +119,8 @@ lemma changeCoordinates_stop (h :∀ i, Nonempty (CoreParametrization (C.e i))) 
        (by rw[v.outer.image_interior, v.outer_image_solid])
  obtain ⟨w⟩ : Nonempty (CoreParametrization (v.outer ∘ C.e i)) := (h i).some.of_postcomposition
      v.outer.continuous.continuousOn p v.outer.injective.injOn (fun _ _ => rfl)
- exact w.exists_plugTemplate (by rw [solidImage_restricted]; unfold changeCoordinates; rw [image_comp, image_comp, v.innerChange_image_inner, image_comp])
+ exact w.exists_plugTemplate (by rw [solidImage_restricted]; unfold changeCoordinates; rw
+   [image_comp, image_comp, v.innerChange_image_inner, image_comp])
 
 end TorusReplacement
 
@@ -126,14 +132,17 @@ variable {L : AttachingMaps ι X} {C : TorusReplacement ι} {m : BoundaryMarking
 structure RealizesMarkings (v : TorusReplacement.CoordinateChanges ι) (m : BoundaryMarkings ι) :
     Prop where
  on_outer x y : v.outer (circlePoint (m.outerMeridian x), m.outerLongitude y) = (circlePoint x, y)
- on_inner i x y : v.innerChange i (circlePoint x, y) = (circlePoint (m.innerMeridian i x), m.innerLongitude i y)
+ on_inner i x y : v.innerChange i (circlePoint x, y) = (circlePoint (m.innerMeridian i x),
+   m.innerLongitude i y)
 
 omit [Finite ι] in
 lemma exact_of_matching_markings (j : MarkedReplacement L C m) {v} (k : RealizesMarkings v m) :
     ExactReplacement L (C.changeCoordinates v) := by
- let t := CompactGraph.ofInjection C.drilledTorus_compact v.outer v.outer.continuous.continuousOn (C.changeCoordinates_drilledTorus v)
+ let t := CompactGraph.ofInjection C.drilledTorus_compact v.outer
+   v.outer.continuous.continuousOn (C.changeCoordinates_drilledTorus v)
       v.outer.injective.injOn
- have turn {x} (h : x ∈ C.drilledTorus) : t.rel x (v.outer x) := CompactGraph.ofInjection_iff.mpr ⟨h, rfl⟩
+ have turn {x} (h : x ∈ C.drilledTorus) : t.rel x (v.outer x) :=
+   CompactGraph.ofInjection_iff.mpr ⟨h, rfl⟩
  obtain ⟨b, e, g⟩ := j.exists_marked_correspondence
  refine ⟨t.symm.trans b, ?_,?_⟩
  · intro x y
@@ -188,7 +197,8 @@ lemma BoundaryMarkings.realizesMarkings (m : BoundaryMarkings ι) :
  constructor
  · intro x y
    change (radialExtension _ _, m.outerLongitude.symm _) = _
-   rw [radialExtension_circlePoint, m.outerMeridian.symm_apply_apply, m.outerLongitude.symm_apply_apply]
+   rw [radialExtension_circlePoint, m.outerMeridian.symm_apply_apply,
+     m.outerLongitude.symm_apply_apply]
  · intro i x y
    exact Prod.ext (radialExtension_circlePoint _ _) rfl
 
@@ -198,4 +208,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

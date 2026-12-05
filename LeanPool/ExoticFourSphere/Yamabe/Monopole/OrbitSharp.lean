@@ -8,13 +8,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.MomentMap.Calibration
 public import Mathlib.Analysis.Complex.Basic
 import Mathlib.Tactic.LinearCombination
 
-namespace OAI
-
 /-!
 Equality in the sharp moment inequality reduces to three possible supports for the spinor. The
 proof splits its coordinates into two matrices and four triplets and analyzes the constraints
 using cross products.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.Monopole.Orbit
@@ -47,7 +47,8 @@ def sqS (x : S) : ℝ := (x 0).normSq + (x 1).normSq + (x 2).normSq
 def high (x : S) : Prop := x 1 = 0 ∧ x 2 = 0
 
 theorem sqS_nonneg (x : S) : 0 ≤ sqS x :=
-  add_nonneg (add_nonneg (Complex.normSq_nonneg _) (Complex.normSq_nonneg _)) (Complex.normSq_nonneg _)
+  add_nonneg (add_nonneg (Complex.normSq_nonneg _) (Complex.normSq_nonneg _))
+    (Complex.normSq_nonneg _)
 
 theorem cross_triple (x y z : S) :
     cross (cross x y) z = sym x z • y - sym y z • x := by
@@ -128,8 +129,10 @@ theorem highB {x v : S} (hxv : sym x v = 0)
   simpa [high, hx, hv] using (show x 1 = 0 ∨ v 1 = 0 by simpa [sym, hx, hv] using hxv)
 
 theorem sqS_eq_zero {x : S} : sqS x = 0 ↔ x = 0 := by
-  rw [sqS, add_eq_zero_iff_of_nonneg (add_nonneg (Complex.normSq_nonneg _) (Complex.normSq_nonneg _))
-    (Complex.normSq_nonneg _), add_eq_zero_iff_of_nonneg (Complex.normSq_nonneg _) (Complex.normSq_nonneg _)]
+  rw [sqS, add_eq_zero_iff_of_nonneg (add_nonneg (Complex.normSq_nonneg _)
+    (Complex.normSq_nonneg _))
+    (Complex.normSq_nonneg _), add_eq_zero_iff_of_nonneg (Complex.normSq_nonneg _)
+      (Complex.normSq_nonneg _)]
   simp only [Complex.normSq_eq_zero]
   constructor
   · rintro ⟨⟨h0, h1⟩, h2⟩
@@ -169,7 +172,8 @@ theorem omega_expansion (z : CoefficientSpace) (T : LieCoordinates) :
       lower T 1 * (det (triB z 0) + Real.sqrt 2 * wedge z 0) -
       raise T 1 * (det (triB z 1) + Real.sqrt 2 * wedge z 2) -
       diagonalCoefficient T 1 * (mixed (triB z 0) (triB z 1) + 2 * wedge z 1) +
-      lower T 2 * det (P z) - raise T 2 * det (Q z) - diagonalCoefficient T 2 * mixed (P z) (Q z)) := by
+      lower T 2 * det (P z) - raise T 2 * det (Q z) - diagonalCoefficient T 2
+        * mixed (P z) (Q z)) := by
   simp [omega, pairing, act, J, Fintype.sum_sum_type, Fintype.sum_prod_type,
     Fin.sum_univ_three, Fin.sum_univ_two,
     sign, doublet, triplet, P, Q, triA, triB, det, mixed, sym, wedge, cross, x, u, y, v]
@@ -189,7 +193,8 @@ theorem norm_expansion (z : CoefficientSpace) :
 private theorem realPart {z : ℂ} {a : ℝ} (h : z = a) : z.re = a := by rw [h, Complex.ofReal_re]
 
 local macro "coordinates" : tactic =>
-  `(tactic| (simp [pairing, act, doublet, triplet, sign, generator, direction, diagonalCoefficient, raise, lower, circle,
+  `(tactic| (simp [pairing, act, doublet, triplet, sign, generator, direction,
+    diagonalCoefficient, raise, lower, circle,
       Fintype.sum_sum_type, Fintype.sum_prod_type, Fin.sum_univ_three, Fin.sum_univ_two,
       sqP, sqS, gap, triA, triB, P, Q, x, u, y, v, ← Complex.mul_conj]; ring))
 
@@ -231,7 +236,8 @@ theorem zeroLow (p q : ℂ) : ∃ g : SpecialUnitaryRotation, -conj g.b * p + g.
   · exact ⟨⟨0, 1, by norm_num⟩, by simp [h]⟩
   obtain ⟨g, hg⟩ := unit_ratio (conj (q / p))
   refine ⟨g, ?_⟩
-  rw [hg, map_mul, Complex.conj_ofReal, starRingEnd_self_apply, neg_mul, mul_assoc, div_mul_cancel₀ _ h]
+  rw [hg, map_mul, Complex.conj_ofReal, starRingEnd_self_apply, neg_mul, mul_assoc,
+    div_mul_cancel₀ _ h]
   simp
 
 theorem zeroHigh (p q : ℂ) : ∃ g : SpecialUnitaryRotation, g.a * p + g.b * q = 0 := by
@@ -312,7 +318,8 @@ private theorem detQ {z : CoefficientSpace} (hz : constrained z) : det (Q z) = 0
     omega_constrained hz (direction (.inl (2, 1)))
 
 private theorem sqP_zero {p : Fin 2 → Fin 2 → ℂ} (h : sqP p = 0) : ∀ i j, p i j = 0 := by
-  simp (disch := repeat' first | apply Complex.normSq_nonneg | apply add_nonneg) [sqP, add_eq_zero_iff_of_nonneg] at h
+  simp (disch := repeat' first | apply Complex.normSq_nonneg | apply add_nonneg) [sqP,
+    add_eq_zero_iff_of_nonneg] at h
   intro i j
   rcases h with ⟨⟨⟨h0, h1⟩, h2⟩, h3⟩
   fin_cases i <;> fin_cases j <;> assumption
@@ -327,7 +334,8 @@ private theorem shape_of_Q {z : CoefficientSpace} (hz : constrained z)
       exact ⟨this _ _, this _ _⟩
     constructor
     · simpa [value, pairingC, h₁, h₂, h₃, h] using value_vanish hz (.inl (2, 2)) (by simp [isB])
-    · simpa [omega_expansion, diagonalCoefficient, raise, lower, circle, direction, mixed, h₁, h₂, h₃, h] using
+    · simpa [omega_expansion, diagonalCoefficient, raise, lower, circle, direction, mixed, h₁,
+      h₂, h₃, h] using
         omega_constrained hz (direction (.inl (2, 0)))
   refine ⟨hz, h.1, h.2, h₁, h₂, h₃, ?_, ?_⟩
   · simpa [omega_expansion, diagonalCoefficient, raise, lower, circle, direction, det, h.1] using
@@ -396,7 +404,8 @@ def triZero (z : CoefficientSpace) : Prop := ∀ i j k : Fin 2, z (.inl (i, j, k
 
 theorem triZero_turn {z : CoefficientSpace} {k : Fin 3} {g : SpecialUnitaryRotation} :
     triZero (turn k g z) ↔ triZero z := by
-  have h {w : CoefficientSpace} {k : Fin 3} {g : SpecialUnitaryRotation} (hw : triZero w) : triZero (turn k g w) := by
+  have h {w : CoefficientSpace} {k : Fin 3} {g : SpecialUnitaryRotation} (hw : triZero w)
+    : triZero (turn k g w) := by
     have h₂ : ∀ i : Fin 2, ![(0:ℂ), 0] i = 0 := by intro i; fin_cases i <;> rfl
     intro i j l
     unfold triZero at hw
@@ -409,7 +418,8 @@ theorem CoordinateNormalForm.c_ne {z : CoefficientSpace} (s : CoordinateNormalFo
     (ha : a z ≠ 0 ∨ b z ≠ 0) : c z ≠ 0 := by
   intro hc
   have h := s.sq.symm
-  rw [hc, map_zero, add_eq_zero_iff_of_nonneg (Complex.normSq_nonneg _) (Complex.normSq_nonneg _)] at h
+  rw [hc, map_zero, add_eq_zero_iff_of_nonneg (Complex.normSq_nonneg _) (Complex.normSq_nonneg
+    _)] at h
   simp at h
   exact ha.elim (· h.1) (· h.2)
 
@@ -449,12 +459,14 @@ namespace CoordinateNormalForm
 
 theorem sym_xy (s : CoordinateNormalForm z) : sym (x z) (y z) = a z * c z := by
   have h := omega_constrained s.constrained (direction (.inl (0, 2)))
-  simp [omega_expansion, diagonalCoefficient, raise, lower, circle, direction, det, ta0, ta1, s.p00] at h
+  simp [omega_expansion, diagonalCoefficient, raise, lower, circle, direction, det, ta0, ta1,
+    s.p00] at h
   unfold a c
   linear_combination h
 
 theorem sym_uv (s : CoordinateNormalForm z) : sym (u z) (v z) = 0 := by
-  simpa [omega_expansion, diagonalCoefficient, raise, lower, circle, direction, det, ta1, s.q10, s.q11] using
+  simpa [omega_expansion, diagonalCoefficient, raise, lower, circle, direction, det, ta1, s.q10,
+    s.q11] using
     omega_constrained s.constrained (direction (.inl (0, 1)))
 
 theorem sym_xv_uy (s : CoordinateNormalForm z) : sym (x z) (v z) = 0 ∧ sym (u z) (y z) = 0 := by
@@ -467,17 +479,20 @@ theorem sym_xv_uy (s : CoordinateNormalForm z) : sym (x z) (v z) = 0 ∧ sym (u 
 
 theorem wedge0 (s : CoordinateNormalForm z) : Real.sqrt 2 * wedge z 0 = b z * c z := by
   have h := omega_constrained s.constrained (direction (.inl (1, 2)))
-  simp [omega_expansion, diagonalCoefficient, raise, lower, circle, direction, det, tb0, tb1, s.p00] at h
+  simp [omega_expansion, diagonalCoefficient, raise, lower, circle, direction, det, tb0, tb1,
+    s.p00] at h
   unfold b c
   linear_combination h
 
-private theorem root_ne : (Real.sqrt 2 : ℂ) ≠ 0 := by exact_mod_cast (by positivity : Real.sqrt 2 ≠ 0)
+private theorem root_ne : (Real.sqrt 2 : ℂ) ≠ 0 := by exact_mod_cast (by positivity
+  : Real.sqrt 2 ≠ 0)
 
 theorem wedge_high (s : CoordinateNormalForm z) : high (wedge z) := by
   constructor
   · simpa [omega_expansion, diagonalCoefficient, raise, lower, circle, direction, mixed, tb0, tb1,
       s.p11, s.q01, s.q10, s.q11] using omega_constrained s.constrained (direction (.inl (1, 0)))
-  · simpa [omega_expansion, diagonalCoefficient, raise, lower, circle, direction, det, tb1, s.q01, s.q11, root_ne] using
+  · simpa [omega_expansion, diagonalCoefficient, raise, lower, circle, direction, det, tb1,
+    s.q01, s.q11, root_ne] using
       omega_constrained s.constrained (direction (.inl (1, 1)))
 
 theorem wedge_zero (s : CoordinateNormalForm z) (hb : b z = 0) : wedge z = 0 := by
@@ -523,7 +538,8 @@ end
 
 section
 
-structure NonzeroLeadingCoefficient (z : CoefficientSpace) : Prop extends CoordinateNormalForm z where
+structure NonzeroLeadingCoefficient (z : CoefficientSpace) : Prop extends CoordinateNormalForm z
+  where
   a_ne : a z ≠ 0
   x_low : x z 2 = 0
   y_low : y z 2 = 0
@@ -550,7 +566,8 @@ private theorem uv_ne (s : CoordinateNormalForm z) (ha : a z ≠ 0) : u z ≠ 0 
   have h : 0 < (a z).normSq := Complex.normSq_pos.mpr ha
   unfold Ne
   rw [← sqS_eq_zero, ← sqS_eq_zero, s.charges.1, s.charges.2]
-  exact ⟨(add_pos_of_nonneg_of_pos (sqS_nonneg _) h).ne', (add_pos_of_nonneg_of_pos (sqS_nonneg _) h).ne'⟩
+  exact ⟨(add_pos_of_nonneg_of_pos (sqS_nonneg _) h).ne', (add_pos_of_nonneg_of_pos (sqS_nonneg
+    _) h).ne'⟩
 
 private theorem isotropic (s : CoordinateNormalForm z) (ha : a z ≠ 0) :
     sym (v z) (v z) = 0 ∧ sym (y z) (v z) = 0 := by
@@ -603,7 +620,8 @@ private theorem xv_zero_iff (s : CoordinateNormalForm z) (ha : a z = 0) : v z = 
   rw [← sqS_eq_zero, s.charges.2, ha]
   simp [sqS_eq_zero]
 
-private theorem isotropic_B (s : CoordinateNormalForm z) (ha : a z = 0) (hc : cross (x z) (v z) = 0) :
+private theorem isotropic_B (s : CoordinateNormalForm z) (ha : a z = 0) (hc : cross (x z) (v z)
+  = 0) :
     sym (v z) (v z) = 0 := by
   by_cases hx : x z = 0
   · simp [sym, (s.xv_zero_iff ha).mpr hx]
@@ -672,7 +690,8 @@ private theorem gap_high {t : S} (h : high t) : gap t = 2*sqS t := by
 theorem NonzeroLeadingCoefficient.defect (s : NonzeroLeadingCoefficient z) :
     mz z = normSq z + 2*((x z 0).normSq + (y z 0).normSq) := by
   obtain ⟨hu, hv⟩ := s.toCoordinateNormalForm.charges
-  rw [mz, s.toCoordinateNormalForm.B, s.toCoordinateNormalForm.norm, s.b_zero, gap_high s.u_high, gap_high s.v_high, hu, hv]
+  rw [mz, s.toCoordinateNormalForm.B, s.toCoordinateNormalForm.norm, s.b_zero,
+    gap_high s.u_high, gap_high s.v_high, hu, hv]
   simp [gap, s.x_low, s.y_low]
   ring
 
@@ -683,7 +702,8 @@ theorem ZeroLeadingCoefficient.defect (s : ZeroLeadingCoefficient z) :
   simp [s.a_zero] at hv
   have gs : gap 0 = 0 := by simp [gap]
   have ss : sqS 0 = 0 := by simp [sqS]
-  rw [mz, s.toCoordinateNormalForm.B, s.toCoordinateNormalForm.norm, s.a_zero, s.u_zero, s.y_zero, gs, ss]
+  rw [mz, s.toCoordinateNormalForm.B, s.toCoordinateNormalForm.norm, s.a_zero, s.u_zero,
+    s.y_zero, gs, ss]
   constructor <;> intro h <;> rw [gap_high h, hv]
   · simp [gap, s.v_low]; ring
   · simp [gap, s.x_low]; ring
@@ -725,7 +745,8 @@ theorem calibrated_of (hc : constrained z) (hn : normSq z = 1)
 
 inductive RotationEquivalent (z : CoefficientSpace) : CoefficientSpace → Prop where
   | refl : RotationEquivalent z z
-  | step {w} : RotationEquivalent z w → (k : Fin 3) → (g : SpecialUnitaryRotation) → RotationEquivalent z (turn k g w)
+  | step {w} : RotationEquivalent z w → (k : Fin 3) → (g : SpecialUnitaryRotation) →
+    RotationEquivalent z (turn k g w)
 
 variable {w : CoefficientSpace}
 
@@ -795,7 +816,8 @@ theorem NonzeroLeadingCoefficient.regular_support (s : NonzeroLeadingCoefficient
     exact s.u_high.2
     exact s.v_high.2
 
-private theorem support_plus (s : ZeroLeadingCoefficient z) (h : mz z = normSq z) (hx : high (x z)) :
+private theorem support_plus (s : ZeroLeadingCoefficient z) (h : mz z = normSq z) (hx
+  : high (x z)) :
     z = singular 0 (c z) (b z) (x z 0) (v z 1) := by
   rw [s.defect.1 hx, add_eq_left] at h
   simp at h
@@ -826,7 +848,8 @@ private theorem support_plus (s : ZeroLeadingCoefficient z) (h : mz z = normSq z
 
 private def flip : SpecialUnitaryRotation := ⟨0, 1, by norm_num⟩
 
-private theorem support_minus (s : ZeroLeadingCoefficient z) (h : mz z = normSq z) (hv : high (v z)) :
+private theorem support_minus (s : ZeroLeadingCoefficient z) (h : mz z = normSq z) (hv
+  : high (v z)) :
     turn 2 flip (turn 0 flip z) = singular 1 (-b z) (-c z) (v z 0) (-x z 1) := by
   rw [s.defect.2 hv, add_eq_left] at h
   simp at h
@@ -865,4 +888,4 @@ end
 end Yamabe.Monopole.Orbit
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,16 +9,15 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.SumFamilies
 public import LeanPool.ExoticFourSphere.DifferentialTopology.AmbientTransversality
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.ResizeTrace
 
-namespace OAI
+/-! Disjoint attaching data move. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Disjoint attaching data move. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -54,7 +53,8 @@ lemma AdmissibleAttachingMaps.move_to_disjoint_cores (a : AdmissibleAttachingMap
     (b : AdmissibleAttachingMaps z) {n}
     (u : HasDimension X n) (p : ∀ i j, k i + s j ≤ n+1) :
     ∃ᶠ g in compactOpenNhds (univ : Set X) id,
-      ∃ e : X ≃ₜ X, ⇑e = g ∧ IsAmbientIsotopyEnd e univ ∧ Disjoint (coreImages (mapAttachingFamily e f)) (coreImages z) := by
+      ∃ e : X ≃ₜ X, ⇑e = g ∧ IsAmbientIsotopyEnd e univ ∧ Disjoint (coreImages
+        (mapAttachingFamily e f)) (coreImages z) := by
   refine (a.transverse_core_spheres b).mono ?_
   rintro _ ⟨e, rfl, d, w⟩
   refine ⟨_, rfl, d, disjoint_left.mpr ?_⟩
@@ -70,17 +70,21 @@ lemma AdmissibleAttachingMaps.move_to_disjoint_cores (a : AdmissibleAttachingMap
   omega
 
 omit [CompactSpace X] in
-lemma AdmissibleAttachingMaps.small (a : AdmissibleAttachingMaps f) {U} (w : U ∈ 𝓝ˢ (coreImages f)) :
+lemma AdmissibleAttachingMaps.small (a : AdmissibleAttachingMaps f) {U} (w
+  : U ∈ 𝓝ˢ (coreImages f)) :
     ∀ᶠ r in 𝓝 (0:ℝ), range (attachingMap (resized r f)) ⊆ U := by
   have d : ∀ᶠ r in 𝓝 (0:ℝ), ∀ i z, attachingMap (resized r f) ⟨i,z⟩ ∈ U := by
     rw [eventually_all]
     intro i
-    suffices v : ∀ᶠ r in 𝓝 (0:ℝ), ∀ x ∈ closedAttachingDomain (k i) (h i), f i (rescaleNormal r x) ∈ U from
+    suffices v : ∀ᶠ r in 𝓝 (0:ℝ), ∀ x ∈ closedAttachingDomain (k i) (h i),
+      f i (rescaleNormal r x) ∈ U from
       v.mono fun _ h z => h _ (attachingCoordinates_closedAttachingDomain z)
     apply (compact_closedAttachingDomain _ _).eventually_uniform_on_compact
     intro z _
     exact (((smooth_rescaleNormal 0).thenComp (g := f i)
-        (a.localDiffeoAt i (rescaleNormal 0 z) (by simp [rescaleNormal])).smoothAt).continuousAt.tendsto) (show U ∈ 𝓝 (f i (rescaleNormal 0 z)) from by
+        (a.localDiffeoAt i (rescaleNormal 0 z) (by simp
+          [rescaleNormal])).smoothAt).continuousAt.tendsto) (show U ∈ 𝓝 (f i (rescaleNormal 0
+          z)) from by
       simp only [rescaleNormal, zero_smul]
       exact nhds_le_nhdsSet (mem_coreImages f i z.1) w)
   exact d.mono fun _ v => range_subset_iff.mpr fun z => v _ _
@@ -90,7 +94,8 @@ lemma AdmissibleAttachingMaps.disjoint_after_resizing (a : AdmissibleAttachingMa
     (b : AdmissibleAttachingMaps z)
     (v : Disjoint (coreImages f) (coreImages z)) :
     ∀ᶠ r in 𝓝 (0:ℝ), DisjointAttachments (resized r f) (resized r z) := by
-  obtain ⟨U, V, s, t, m, n, d⟩ := normal_separation a.isCompact_coreImages.isClosed b.isCompact_coreImages.isClosed v
+  obtain ⟨U, V, s, t, m, n, d⟩ := normal_separation a.isCompact_coreImages.isClosed
+    b.isCompact_coreImages.isClosed v
   filter_upwards [a.small (s.mem_nhdsSet.mpr m), b.small (t.mem_nhdsSet.mpr n)]
     with r p q x y e
   exact disjoint_left.mp d (p ⟨x, e⟩) (q ⟨y, rfl⟩)
@@ -101,4 +106,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

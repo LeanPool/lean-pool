@@ -7,17 +7,16 @@ module
 
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.PathDescent.Development
 
-namespace OAI
-
-@[expose] public section
-
 /-! # A van Kampen theorem via subdivision of the square
 
 For **group-valued** transports, we prove unrestricted descent over an open cover.
 We use this to justify that the bar passages contribute *free group* generators,
 and to justify some of our fundamental group presentations.
 -/
-set_option autoImplicit false
+
+namespace ExoticFourSphere
+
+@[expose] public section
 
 namespace AlgebraicTopology.PathDescent
 open Set unitInterval
@@ -142,4 +141,4 @@ end AlgebraicTopology.PathDescent
 
 end
 
-end OAI
+end ExoticFourSphere

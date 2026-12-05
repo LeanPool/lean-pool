@@ -10,13 +10,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Operator
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.LaplacianOperators
 public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 
-namespace OAI
-
 /-!
 The augmented monopole equation couples the spinor and gauge connection to a field in an
 associated bundle. The additional field satisfies a covariant Laplace equation with a smooth
 right-hand side.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -36,7 +36,8 @@ variable {X E : Type} [TopologicalSpace X] [Space X] [Model X E]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {W : Type}
 
-theorem ext {q q' : AugmentedEquation X W} (he : q.toEquation = q'.toEquation) (ha : q.add = q'.add) :
+theorem ext {q q' : AugmentedEquation X W} (he : q.toEquation = q'.toEquation) (ha : q.add
+  = q'.add) :
     q = q' := by
   cases q; cases q'; congr
 
@@ -110,4 +111,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

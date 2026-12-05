@@ -10,13 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.FullTrace.Identities
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.LowModeAnalysis.Parallel
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.LowModes.Action
 
-namespace OAI
-
 /-!
 # Identification of soft modes via value at zero
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.TorusCap.LowModeAnalysis
@@ -62,7 +60,8 @@ def axialComponent : TangentialTrace →L[ℝ] axialSpace t :=
   (TangentialFiber.connectionComponent 0 ∘L valAtZero t).codRestrict _ (by simp [valAtZero_a])
 
 def transverseComponent : TangentialTrace →L[ℝ] transverseSpace t :=
-  ((ComplexAdjoint.mkL : _ →L[ℝ] _) ∘L (TangentialFiber.connectionComponent 1).prod (TangentialFiber.connectionComponent 2) ∘L valAtZero t).codRestrict _
+  ((ComplexAdjoint.mkL : _ →L[ℝ] _) ∘L (TangentialFiber.connectionComponent 1).prod
+    (TangentialFiber.connectionComponent 2) ∘L valAtZero t).codRestrict _
     (by simp [ComplexAdjoint.mkL_apply, mem_transverseSpace_iff_re_im, valAtZero_a])
 
 def spinorComponent : TangentialTrace →L[ℝ] spinorSpace t :=
@@ -74,19 +73,23 @@ def p : TangentialTrace →L[ℝ] ModeCoordinates t :=
   (axialComponent t).prod ((transverseComponent t).prod (spinorComponent t))
 
 theorem x (u : TangentialTrace) :
-    ((p t u).1 : GaugeAlgebra) = (projection t .low u 0).connection 0 := by simp [p, axialComponent, valAtZero_apply]
+    ((p t u).1 : GaugeAlgebra) = (projection t .low u 0).connection 0 := by simp [p,
+      axialComponent, valAtZero_apply]
 
 theorem z (u : TangentialTrace) :
     ((p t u).2.1 : ComplexAdjoint) =
-      ComplexAdjoint.mk ((projection t .low u 0).connection 1) ((projection t .low u 0).connection 2) := by
+      ComplexAdjoint.mk ((projection t .low u 0).connection 1) ((projection t .low u
+        0).connection 2) := by
   simp [p, transverseComponent, ComplexAdjoint.mkL_apply, valAtZero_apply]
 
 theorem w (u : TangentialTrace) :
-    ((p t u).2.2 : Spinor) = (projection t .low u 0).spinor := by simp [p, spinorComponent, valAtZero_apply]
+    ((p t u).2.2 : Spinor) = (projection t .low u 0).spinor := by simp [p, spinorComponent,
+      valAtZero_apply]
 
 theorem load_p (u : TangentialTrace) : load t (p t u) = projection t .low u 0 := by
   rw [load, x, z, w, ComplexAdjoint.re_mk, ComplexAdjoint.im_mk]
-  exact TangentialFiber.ext (fun i => by rw [TangentialFiber.a_mk]; fin_cases i <;> rfl) (TangentialFiber.v_mk _ _)
+  exact TangentialFiber.ext (fun i => by rw [TangentialFiber.a_mk]; fin_cases i <;> rfl)
+    (TangentialFiber.v_mk _ _)
 
 theorem surjective : Function.Surjective (p t) := by
   intro d
@@ -117,11 +120,13 @@ end Identify
 open Identify
 
 public theorem exists_lowModeCoord :
-    ∃ (p : TangentialTrace →L[ℝ] LowModes.ModeCoordinates t) (i : LowModes.ModeCoordinates t →L[ℝ] TangentialTrace),
+    ∃ (p : TangentialTrace →L[ℝ] LowModes.ModeCoordinates t) (i : LowModes.ModeCoordinates t
+      →L[ℝ] TangentialTrace),
       (∀ v, p (i v) = v) ∧ (∀ u, i (p u) = projection t .low u) ∧
       (∀ u, ((p u).1 : GaugeAlgebra) = (projection t .low u 0).connection 0) ∧
       (∀ u, ((p u).2.1 : ComplexAdjoint) =
-        ComplexAdjoint.mk ((projection t .low u 0).connection 1) ((projection t .low u 0).connection 2)) ∧
+        ComplexAdjoint.mk ((projection t .low u 0).connection 1) ((projection t .low u
+          0).connection 2)) ∧
       (∀ u, ((p u).2.2 : Spinor) = (projection t .low u 0).spinor) := by
   obtain ⟨g,h⟩ := (p t).toLinearMap.exists_rightInverse_of_surjective
     (LinearMap.range_eq_top.mpr (surjective t))
@@ -136,31 +141,31 @@ public theorem exists_lowModeCoord :
 end Yamabe.TorusCap.LowModeAnalysis
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
-set_option autoImplicit false
 
 namespace Yamabe.TorusCap.TangentialTrace
 open Yamabe.Monopole
 
 public theorem exists_lowModeCoord (t : TorusAngles) :
-    ∃ (p : TangentialTrace →L[ℝ] LowModes.ModeCoordinates t) (i : LowModes.ModeCoordinates t →L[ℝ] TangentialTrace),
+    ∃ (p : TangentialTrace →L[ℝ] LowModes.ModeCoordinates t) (i : LowModes.ModeCoordinates t
+      →L[ℝ] TangentialTrace),
       (∀ v, p (i v) = v) ∧ (∀ u, i (p u) = projection t .low u) ∧
       (∀ u, ((p u).1 : GaugeAlgebra) = (projection t .low u 0).connection 0) ∧
       (∀ u, ((p u).2.1 : ComplexAdjoint) =
-        ComplexAdjoint.mk ((projection t .low u 0).connection 1) ((projection t .low u 0).connection 2)) ∧
+        ComplexAdjoint.mk ((projection t .low u 0).connection 1) ((projection t .low u
+          0).connection 2)) ∧
       (∀ u, ((p u).2.2 : Spinor) = (projection t .low u 0).spinor) :=
   LowModeAnalysis.exists_lowModeCoord t
 
 end Yamabe.TorusCap.TangentialTrace
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
-set_option autoImplicit false
 
 public noncomputable section
 
@@ -169,7 +174,8 @@ open Yamabe.Monopole
 
 variable (t : TorusAngles)
 
-def lowModeCoord : TangentialTrace →L[ℝ] LowModes.ModeCoordinates t := (exists_lowModeCoord t).choose
+def lowModeCoord : TangentialTrace →L[ℝ] LowModes.ModeCoordinates t :=
+  (exists_lowModeCoord t).choose
 
 def lowModeIncl : LowModes.ModeCoordinates t →L[ℝ] TangentialTrace :=
     (exists_lowModeCoord t).choose_spec.choose
@@ -196,7 +202,8 @@ theorem lowModeCoord_axialProjection (u : TangentialTrace) :
 
 theorem lowModeCoord_transverseProjection (u : TangentialTrace) :
     ((lowModeCoord t u).2.1 : ComplexAdjoint) =
-      ComplexAdjoint.mk ((projection t .low u 0).connection 1) ((projection t .low u 0).connection 2) :=
+      ComplexAdjoint.mk ((projection t .low u 0).connection 1) ((projection t .low u
+        0).connection 2) :=
   (exists_lowModeCoord t).choose_spec.choose_spec.2.2.2.1 u
 
 theorem lowModeCoord_spinorProjection (u : TangentialTrace) :
@@ -207,4 +214,4 @@ end Yamabe.TorusCap.TangentialTrace
 
 end
 
-end OAI
+end ExoticFourSphere

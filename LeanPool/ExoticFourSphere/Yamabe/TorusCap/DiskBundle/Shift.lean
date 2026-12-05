@@ -9,9 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.Coframe
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.RotationGroup
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionBasic
 
-namespace OAI
+/-!
+# Disk Bundle: Shift
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.TorusCap
 open Monopole
@@ -21,11 +24,14 @@ open scoped Real
 def gen01 : ImaginaryQuaternion × ImaginaryQuaternion :=
     ((-1/2 : ℝ) • ImaginaryQuaternion.Z, (1/2 : ℝ) • ImaginaryQuaternion.Z)
 
+/-- Rot 01 so defined by `Function.invFun SO4.mat (rot01 u)`. -/
 def rot01SO (u : UnitAddCircle) : SO4 := Function.invFun SO4.mat (rot01 u)
+/-- Rot 12 so defined by `Function.invFun SO4.mat (rot12 u)`. -/
 def rot12SO (u : UnitAddCircle) : SO4 := Function.invFun SO4.mat (rot12 u)
 
 namespace DiskBundle
 
+/-- Rot defined by `rot12SO (delta p)`. -/
 def rot (p : Slope) : SO4 := rot12SO (delta p)
 
 /-- Transition from cylinder frame to cap frame. Argument: marked y coordinate. -/
@@ -60,4 +66,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

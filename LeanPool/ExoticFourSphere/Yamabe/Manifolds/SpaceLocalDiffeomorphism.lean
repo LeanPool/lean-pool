@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Smoothness
 
-namespace OAI
-
 /-!
 # Pointwise local diffeomorphisms
 
@@ -16,8 +14,10 @@ namespace OAI
 `LocalDiffeomorphismAt n f x`: `f` has such a local inverse. `LocalInverseWithin n f g s t x`: same,
 as germs relative to `s` and `t`, with center `x ∈ s`.
 
-See `OAI.Yamabe.Manifolds.AtlasLocalCharts` for API.
+See `ExoticFourSphere.Yamabe.Manifolds.AtlasLocalCharts` for API.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -54,4 +54,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

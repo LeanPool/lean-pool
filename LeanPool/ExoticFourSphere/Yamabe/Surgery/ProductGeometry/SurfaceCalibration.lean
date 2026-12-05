@@ -13,11 +13,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.ExceptionalPa
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframePairIdentities
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 
-namespace OAI
-
 /-! Scalar identities for toric data split along the axes. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -126,9 +124,9 @@ end Yamabe.Surgery.ProductGeometry.DiagonalCoframe
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 The diagonal toric profile is a product of surface profiles.
@@ -138,7 +136,6 @@ profiles. In particular both curl terms and both momentum defects
 vanish; this yields equality of the *full* recipes, not just metrics.
 -/
 
-set_option autoImplicit false
 
 namespace Yamabe.Surgery.ProductGeometry.SurfaceCoframes
 
@@ -183,10 +180,12 @@ private theorem piece :
   simp [MetricCoefficients.nPiece, pform, MetricCoefficients.curlPiece]
 
 private theorem match_diag :
-    signedCalibration g p = SurfaceCalibration.prod (profile U0 V0 (p 0)) (profile U1 V1 (p 1)) := by
+    signedCalibration g p = SurfaceCalibration.prod (profile U0 V0 (p 0)) (profile U1 V1 (p 1))
+      := by
   simp only [signedCalibration]
   rw [frame0 h0 h1, frame1, sl h0 h1, piece h0 h1, weight h0.pos h1.pos]
-  simp [SurfaceCalibration.prod, profile, Profile.q, SurfaceCalibration.pull_ofFrame, SurfaceCalibration.pair_ofFrame]
+  simp [SurfaceCalibration.prod, profile, Profile.q, SurfaceCalibration.pull_ofFrame,
+    SurfaceCalibration.pair_ofFrame]
 
 end
 
@@ -197,18 +196,22 @@ namespace Yamabe.Surgery.ProductGeometry
 open Manifolds ToricCorner DiagonalCoframe SurfaceCoframes Filter Topology
 open scoped Matrix
 
-public theorem weave_profile {U0 V0 U1 V1 : ℝ → ℝ} {p : ToricCorner.Vec} {f : ToricCorner.Vec → ToricCorner.MetricCoefficients}
+public theorem weave_profile {U0 V0 U1 V1 : ℝ → ℝ} {p : ToricCorner.Vec} {f : ToricCorner.Vec →
+  ToricCorner.MetricCoefficients}
     (h0 : Profile.Valid U0 V0 (p 0)) (h1 : Profile.Valid U1 V1 (p 1))
     (he : f =ᶠ[𝓝 p] (fun z =>
       ToricCorner.MetricCoefficients.pack !![U0 (z 0),0;0,U1 (z 1)] (V0 (z 0)+V1 (z 1)))) :
-    ToricCorner.signedCalibration f p = SurfaceCalibration.prod (profile U0 V0 (p 0)) (profile U1 V1 (p 1)) :=
+    ToricCorner.signedCalibration f p = SurfaceCalibration.prod (profile U0 V0 (p 0)) (profile
+      U1 V1 (p 1)) :=
   (signedCalibration_congr he).trans (match_diag h0 h1)
 
 public theorem weave_plain {a : ToricCorner.Seam} {s : ℝ} {p : ToricCorner.Vec}
     (hs : 0 < s) (hp : 0 < p 1) (ha : a.amt = 0) :
-    ToricCorner.signedCalibration (a.plain s) p = SurfaceCalibration.prod (pinchedCollar s (p 0)) (cusp (p 1)) :=
+    ToricCorner.signedCalibration (a.plain s) p = SurfaceCalibration.prod (pinchedCollar s (p
+      0)) (cusp (p 1)) :=
   by
-    have hg : a.plain s = diag (ToricCorner.ExceptionalProfile.U s) (hyperU 0) (ToricCorner.ExceptionalProfile.V s) (hyperV 0) := by
+    have hg : a.plain s = diag (ToricCorner.ExceptionalProfile.U s) (hyperU 0)
+      (ToricCorner.ExceptionalProfile.V s) (hyperV 0) := by
       funext z
       simp [Seam.plain, ha, diag, hyperU_zero, hyperV_zero]
     have h : 0 < (p 1)^2 + (0:ℝ)^2 := by positivity
@@ -216,9 +219,10 @@ public theorem weave_plain {a : ToricCorner.Seam} {s : ℝ} {p : ToricCorner.Vec
     rfl
 
 public theorem weave_pairPin {s : ℝ} {p : ToricCorner.Vec} (hs : 0 < s) :
-    ToricCorner.signedCalibration (ToricCorner.pairPinchedCollar s) p = SurfaceCalibration.prod (pinchedCollar s (p 0)) (pinchedCollar s (p 1)) :=
+    ToricCorner.signedCalibration (ToricCorner.pairPinchedCollar s) p
+      = SurfaceCalibration.prod (pinchedCollar s (p 0)) (pinchedCollar s (p 1)) :=
   match_diag (pinchedCollar_ok hs) (pinchedCollar_ok hs)
 
 end Yamabe.Surgery.ProductGeometry
 
-end OAI
+end ExoticFourSphere

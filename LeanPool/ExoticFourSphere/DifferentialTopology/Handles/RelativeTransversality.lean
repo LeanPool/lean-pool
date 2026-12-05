@@ -12,13 +12,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.NormalProjections
 
 /-! Perturbations into general position with fixed boundary data. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -30,7 +29,8 @@ variable {K L : Set X} {V : Set complexTwoSpace}
 structure GenericImmersion (f : X → complexTwoSpace) (K : Set X) (V : Set complexTwoSpace) :
     Prop where
  immersionAt :∀ x ∈ K, ImmersionAt f x
- doublePoints :∀ x ∈ K,∀ y ∈ K, x ≠ y → f x ∈ V → f x = f y → TransverseAt f f x y ∧ (∀ z ∈ K, f z = f x → z = x ∨ z = y)
+ doublePoints :∀ x ∈ K,∀ y ∈ K, x ≠ y → f x ∈ V → f x = f y → TransverseAt f f x y ∧ (∀ z ∈ K,
+   f z = f x → z = x ∨ z = y)
 
 lemma GenericImmersion.of_fixed_jet (b : GenericImmersion g L V) (j : FixedFirstJet f g L) :
     GenericImmersion f L V := by
@@ -70,7 +70,8 @@ lemma GenericImmersion.of_general_position (j : FixedFirstJet f g L) (m : Genera
 lemma frequently_genericImmersion (k : IsCompact K) (l : IsCompact L)
  (a : ContinuousOn f K) (d : HasDimension X 2) (m : GenericImmersion g L V) (e : EqOn g f (L ∩ K)) :
  ∃ᶠh in compactOpenNhds K f, FixedFirstJet h g L ∧ GenericImmersion h K V:=
- (generalPosition_position k l countable_empty a (fun _ i => (m.immersionAt _ i).smoothAt) e).mono fun _ q =>
+ (generalPosition_position k l countable_empty a (fun _ i => (m.immersionAt _ i).smoothAt)
+   e).mono fun _ q =>
      ⟨q.1, GenericImmersion.of_general_position q.1 q.2 m d⟩
 
 section
@@ -78,7 +79,8 @@ variable {I : Type} {A : Set I} {d : I → ambientSelfMap}
 
 variable [TopologicalSpace I][SmoothRetract I][DiscreteTopology I]
 
-lemma dimension_indexed_planes : HasDimension (I× ℂ) 2 := fun x => by rw[localDim_split, dimension_discrete, localDim_complex]
+lemma dimension_indexed_planes : HasDimension (I× ℂ) 2 := fun x => by rw[localDim_split,
+  dimension_discrete, localDim_complex]
 
 lemma GenericImmersion.of_generic_immersion
     (c : GenericImmersion (evaluateDiskFamily d) (diskParameters A) V)
@@ -87,17 +89,23 @@ lemma GenericImmersion.of_generic_immersion
      obtain ⟨a, b⟩ := c.doublePoints _ i _ j n u v
      have z := inverseGerms_prod_discrete p.1 p.2
      have w := inverseGerms_prod_discrete q.1 q.2
-     exact ⟨(show TransverseAt ((evaluateDiskFamily d) ∘ fun u => (p.1, u)) ((evaluateDiskFamily d) ∘ fun u => (q.1, u)) _ _ from ((a.front z.smoothAt z.localDiffeoAt.surjectiveDifferential).swap.front w.smoothAt w.localDiffeoAt.surjectiveDifferential).swap), b⟩⟩
+     exact ⟨(show TransverseAt ((evaluateDiskFamily d) ∘ fun u => (p.1,
+       u)) ((evaluateDiskFamily d) ∘ fun u => (q.1, u)) _ _ from ((a.front z.smoothAt
+       z.localDiffeoAt.surjectiveDifferential).swap.front w.smoothAt
+       w.localDiffeoAt.surjectiveDifferential).swap), b⟩⟩
 
 lemma GenericDiskFamily.genericImmersion_of_diskFamily (b : GenericDiskFamily d A V) :
     GenericImmersion (evaluateDiskFamily d) (diskParameters A) V := by
- refine ⟨fun p i => immersionAt_discrete_slice_iff.mpr (show ImmersionAt (diskMap (d p.1)) p.2 from b.immersionAt i.1 i.2),
+ refine ⟨fun p i => immersionAt_discrete_slice_iff.mpr (show ImmersionAt (diskMap (d p.1)) p.2
+   from b.immersionAt i.1 i.2),
     fun p i q j n u e =>?_⟩
  obtain ⟨a, t⟩ := b.doublePoints i j n u e
- have z :∀ s : I× ℂ, InverseGerms Prod.snd (fun x => (s.1, x)) s := fun s => (inverseGerms_prod_discrete ..).flip
+ have z :∀ s : I× ℂ, InverseGerms Prod.snd (fun x => (s.1, x)) s := fun s =>
+   (inverseGerms_prod_discrete ..).flip
  have w:∀s,evaluateDiskFamily d=ᶠ[𝓝 s] diskMap (d s.1) ∘ Prod.snd:=
     fun s => ((z s).leftInverseNear.mono fun _ h => congr_arg (evaluateDiskFamily d) h.symm)
- exact ⟨((a.front (z p).smoothAt (z p).localDiffeoAt.surjectiveDifferential).swap.front (z q).smoothAt (z q).localDiffeoAt.surjectiveDifferential).swap.congrNear (w _) (w _), t⟩
+ exact ⟨((a.front (z p).smoothAt (z p).localDiffeoAt.surjectiveDifferential).swap.front (z
+   q).smoothAt (z q).localDiffeoAt.surjectiveDifferential).swap.congrNear (w _) (w _), t⟩
 
 variable {R : I× ℂ → complexTwoSpace}
 lemma GenericImmersion.of_extension (c : GenericImmersion R (diskParameters A) V)
@@ -112,7 +120,8 @@ end
 
 lemma closedUnitDisk_homotopicOn : HomotopicOn (fun _ => 0) id closedUnitDisk closedUnitDisk := by
 
- refine ⟨fun w => w.1 • w.2, by fun_prop, fun w i => ?_, fun _ _ => zero_smul .., fun _ _ => one_smul ..,
+ refine ⟨fun w => w.1 • w.2, by fun_prop, fun w i => ?_, fun _ _ => zero_smul .., fun _ _ =>
+   one_smul ..,
     fun _ _ _ _ h => h.elim⟩
  rw [mem_closedUnitDisk_iff, norm_smul, Real.norm_eq_abs, abs_of_nonneg i.1.1]
  exact (mul_le_of_le_one_left (norm_nonneg _) i.1.2).trans (mem_closedUnitDisk_iff.mp i.2)
@@ -128,4 +137,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

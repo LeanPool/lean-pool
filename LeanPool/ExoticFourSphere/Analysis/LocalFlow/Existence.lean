@@ -22,7 +22,7 @@ open scoped ContDiff Topology
 
 noncomputable section
 
-namespace OAI.Analysis.LocalFlow
+namespace ExoticFourSphere.Analysis.LocalFlow
 
 universe u
 
@@ -32,11 +32,14 @@ variable {E K : Type u}
 
 /-- A smooth family of solutions on a common time interval for initial data near `z`. -/
 structure LocalSolution (W : InitialData E K → E) (z : InitialData E K) where
+  /-- Radius of `LocalSolution`, of type `ℝ`. -/
   radius : ℝ
   radius_pos : 0 < radius
+  /-- Domain of `LocalSolution`, of type `Set (InitialData E K)`. -/
   domain : Set (InitialData E K)
   mem_domain : z ∈ domain
   isOpen_domain : IsOpen domain
+  /-- Solution of `LocalSolution`, of type `TimedData E K → E`. -/
   solution : TimedData E K → E
   initial_value (x) : x ∈ domain → solution (x, 0) = x.2.2
   smooth (x : InitialData E K) (hx : x ∈ domain) (t : ℝ) (ht : t ∈ Ioo (-radius) radius) :
@@ -100,4 +103,4 @@ theorem exists_smooth_local_solution {W : InitialData E K → E} (H : ContDiff �
     exact (hasDerivAt_of_rescaled_solution hδ (local_eq x hx δ endpoint).2 ht)
       |>.congr_of_eventuallyEq (eventuallyEq_of_mem (isOpen_Ioo.mem_nhds ht) (scaled x hx))
 
-end OAI.Analysis.LocalFlow
+end ExoticFourSphere.Analysis.LocalFlow

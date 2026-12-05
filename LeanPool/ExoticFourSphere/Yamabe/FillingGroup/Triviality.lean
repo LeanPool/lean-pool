@@ -8,16 +8,16 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.FillingGroup.Orbits
 public import Mathlib.Tactic.Abel
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # Triviality of the group for X(3,4,0)
 
 The nonabelian part of the proof is `center_top`. After that step an
 integral linear combination of relators kills the normal generator a.
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
 
 namespace Yamabe.FillingGroup
 
@@ -49,4 +49,4 @@ end Yamabe.FillingGroup
 
 end
 
-end OAI
+end ExoticFourSphere

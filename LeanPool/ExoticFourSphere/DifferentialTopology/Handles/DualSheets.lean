@@ -10,16 +10,15 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.MiddleReduc
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.OrientSheets
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.TransportTests
 
-namespace OAI
+/-! The two systems of sheets in the middle. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! The two systems of sheets in the middle. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -62,7 +61,9 @@ lemma DualExteriors.isConnected_puncturedCore (w : DualExteriors l p) (i : I) : 
    exact ⟨mem_range_self _, fun h => u.2 ⟨mem_coreImages l i y, h⟩⟩
 
  rw[e]
- have a : CountablyParametrized 0 A := (w.finiteIntersection.preimage ((w.leftAdmissible.core_embeddingOn i).injOn.mono (subset_univ _))).countable.countablyParametrized
+ have a : CountablyParametrized 0 A := (w.finiteIntersection.preimage
+   ((w.leftAdmissible.core_embeddingOn i).injOn.mono (subset_univ
+   _))).countable.countablyParametrized
  have := unitEuclideanSphere_ne (n := 3) (by decide)
  exact ((a.isPathConnected_complement (height_euclideanSphere 3) (by decide) isOpen_univ
     (fill_euclideanSphere (n := 1) (m := 3) (by decide)).isPathConnected.isConnected).image'
@@ -72,7 +73,9 @@ omit [CompactSpace M] in
 lemma DualExteriors.isPathConnected_commonExterior [Nonempty M] (w : DualExteriors l p)
     (a : SphereExtensionProperty M 1) : IsPathConnected (CommonExterior l p) := by
  simpa [CommonExterior, openExterior, sdiff_eq] using
-  (w.leftAdmissible.parametrizedDimension.union w.rightAdmissible.parametrizedDimension).isPathConnected_complement w.dimension (by decide) isOpen_univ a.isPathConnected.isConnected
+  (w.leftAdmissible.parametrizedDimension.union
+    w.rightAdmissible.parametrizedDimension).isPathConnected_complement w.dimension (by decide)
+    isOpen_univ a.isPathConnected.isConnected
 
 omit [CompactSpace M] in
 lemma DualExteriors.isOpen_commonExterior (w : DualExteriors l p) : IsOpen (CommonExterior l p) :=
@@ -95,7 +98,8 @@ lemma DualExteriors.normalCollapse_definingSubmersion (w : DualExteriors l p)
  obtain ⟨⟨y, rfl⟩, j⟩ := v
  obtain ⟨m, n⟩ := h.submersion_at_core w.leftAdmissible y
  have b : d (l i (y, 0)) = north := h.core_maps_to_north y
- have a : LocalDiffeoAt stereographicCoords (d (l i (y, 0))) := by rw[b]; exact localDiffeoAt_stereographicCoords north_ne_south
+ have a : LocalDiffeoAt stereographicCoords (d (l i (y, 0))) := by rw[b]; exact
+   localDiffeoAt_stereographicCoords north_ne_south
  refine ⟨m.thenComp a.smoothAt, SurjectiveDifferential.join m a.smoothAt n a.surjectiveDifferential,
     Eq.trans (congr_arg stereographicCoords b) stereographicCoords_north,?_⟩
  filter_upwards[w.rightAdmissible.isOpen_openExterior.mem_nhds j,
@@ -106,13 +110,15 @@ lemma DualExteriors.normalCollapse_definingSubmersion (w : DualExteriors l p)
  rw [image_univ] at h'
  rw [CommonExterior, mem_inter_iff, and_iff_left in_p, openExterior, notMem_compl_iff, comp_apply]
  have e : stereographicCoords (d z) = 0 ↔ d z = north :=
-  ⟨fun h => by rw [←sphereParam_stereographicCoords ne, h, sphereParam_zero], fun h => by rw[h, stereographicCoords_north]⟩
+  ⟨fun h => by rw [←sphereParam_stereographicCoords ne, h, sphereParam_zero], fun h => by rw[h,
+    stereographicCoords_north]⟩
  rw[e, h.polePreimage]
  exact ⟨h', fun t => mem_iUnion.mpr ⟨i, t⟩⟩
 
 omit [CompactSpace M] in
 lemma DualExteriors.exists_definingSubmersion (w : DualExteriors l p)
-  (v : x ∈ openExterior p \ CommonExterior l p) :∃ μ, DefiningSubmersion (CommonExterior l p) μ x := by
+  (v : x ∈ openExterior p \ CommonExterior l p) :∃ μ, DefiningSubmersion (CommonExterior l p) μ
+    x := by
  rw [puncturedCore_union] at v
  obtain ⟨i, h⟩ := mem_iUnion.mp v
  obtain ⟨_, a⟩ := w.leftAdmissible.exists_normalCollapse i
@@ -128,15 +134,18 @@ lemma DualExteriors.hasProductPatch (w : DualExteriors l p)
 omit [CompactSpace M] in
 lemma DualExteriors.thinDifference (w : DualExteriors l p) (q : (coreImages l ∩ P).Finite) :
  ThinDifference (CommonExterior l p) (openExterior p) (openExterior p \ P) :=
- ⟨w.isOpen_commonExterior, w.rightAdmissible.isOpen_openExterior, inter_subset_right, fun _ i _ => w.exists_definingSubmersion i, 0,
-   show CountablyParametrized 0 _ from q.countable.countablyParametrized.subset (by simp only [CommonExterior, openExterior]; grind),
+ ⟨w.isOpen_commonExterior, w.rightAdmissible.isOpen_openExterior, inter_subset_right,
+   fun _ i _ => w.exists_definingSubmersion i, 0,
+   show CountablyParametrized 0 _ from q.countable.countablyParametrized.subset (by simp only
+     [CommonExterior, openExterior]; grind),
    fun x _ => by rw[w.dimension]; decide⟩
 
 omit [CompactSpace M] in
 lemma DualExteriors.coveredByPatches (w : DualExteriors l p) (q : (coreImages l ∩ P).Finite)
     (p_ : IsClosed P) :
  CoveredByPatches (CommonExterior l p) (openExterior p) (openExterior p \ P) :=
- .of_complement_chart (w.thinDifference q) (w.rightAdmissible.isOpen_openExterior.sdiff p_) fun _ i _ => w.hasProductPatch i
+ .of_complement_chart (w.thinDifference q) (w.rightAdmissible.isOpen_openExterior.sdiff p_) fun
+   _ i _ => w.hasProductPatch i
 
 variable {X : Type}[TopologicalSpace X] {V : Set X}
 lemma inessential_iff_fill : InessentialIn V V ↔ SphereExtensionProperty ↥V 2 := by
@@ -160,8 +169,10 @@ omit [CompactSpace M] in
 lemma DualExteriors.inessential (w : DualExteriors l p)
     (g : SphereExtensionProperty ↥(openExterior p) 2)
    (h : IsPathTransport (CommonExterior l p) H)
-   (z :∀ i,∃ x ∈ puncturedCore l p i, LocallyTrivialHolonomy (CommonExterior l p) H x) : TrivialHolonomyOn H (CommonExterior l p) := by
- refine trivialHolonomyOn_of_local_meridians h (w.thinDifference (P :=∅) (by simp)) (inessential_iff_fill.mpr g) fun x t _ =>?_
+   (z :∀ i,∃ x ∈ puncturedCore l p i, LocallyTrivialHolonomy (CommonExterior l p) H x)
+     : TrivialHolonomyOn H (CommonExterior l p) := by
+ refine trivialHolonomyOn_of_local_meridians h (w.thinDifference (P :=∅) (by simp))
+   (inessential_iff_fill.mpr g) fun x t _ =>?_
  rw[puncturedCore_union] at t
  obtain ⟨i, r⟩ := mem_iUnion.mp t
  obtain ⟨y, a, d⟩ := z i
@@ -175,4 +186,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

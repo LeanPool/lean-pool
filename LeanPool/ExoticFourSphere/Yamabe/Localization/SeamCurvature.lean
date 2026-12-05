@@ -13,12 +13,15 @@ import LeanPool.ExoticFourSphere.Yamabe.CountTransfer.Gluing
 import LeanPool.ExoticFourSphere.Yamabe.Localization.CapEnergyBounds
 import LeanPool.ExoticFourSphere.Yamabe.Localization.FlatLimit
 
-namespace OAI
+/-!
+# Localization: Seam Curvature
+-/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace Yamabe.Localization.Seam.SeamRestriction
 
@@ -34,13 +37,15 @@ private theorem tiny_cap (L : ℝ) {δ : ℝ} (hδ : 0 < δ) :
       ‖(DiskBundle.equation p).Fminus capB y.A r‖ ≤ δ)
   intro p t ht l ε w y hε hs
   obtain ⟨a,u,z,d,h⟩ := patch_pair ht hε hs
-  exact (smallEnergy_limitSmall Bundle.regular_one (DiskBundle.collar_compatible (Slope.root_labels ht)).validEquation hε
+  exact (smallEnergy_limitSmall Bundle.regular_one (DiskBundle.collar_compatible
+    (Slope.root_labels ht)).validEquation hε
     (.of_forall fun i => ⟨(hs i).smooth, (hs i).bound⟩) isOpen_univ
     (h.gauges.mono fun _ hi => hi.gaugeOn) h.conv
       _ isCompact_univ (Set.subset_univ _) δ hδ).mono fun _ hi r => hi r trivial
 
 theorem cap_small (L : ℝ) {δ : ℝ} (hδ : 0 < δ) :
-    ∃ ε > 0, ∀ (s : CountTransfer) (p : Slope) (B : Bundle (s.filling p) SpinGaugeGroup) (v : DiskBundle → SpinGaugeGroup) (z : Configuration (s.filling p)),
+    ∃ ε > 0, ∀ (s : CountTransfer) (p : Slope) (B : Bundle (s.filling p) SpinGaugeGroup) (v
+      : DiskBundle → SpinGaugeGroup) (z : Configuration (s.filling p)),
       s.Compatible → s.Mark p B v → B.SmoothConfig ⊤ z → (s.equation p).operator B z = 0 →
       SmallEnergyOn (s.equation p) B z L ε ((s.glue p).tube.range ∪ Set.range (s.glue p).right) →
       ∀ w : DiskBundle,
@@ -60,12 +65,11 @@ end Yamabe.Localization.Seam.SeamRestriction
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
-set_option autoImplicit false
 
 namespace Yamabe.Localization.Seam
 
@@ -74,7 +78,8 @@ open Manifolds Monopole TorusCap
 /-- Uniform pointwise smallness on the cap, given small collar and cap energies.
 Used in control of endpoint holonomies. -/
 theorem exists_cap_small (L : ℝ) {δ : ℝ} (hδ : 0 < δ) :
-    ∃ ε > 0, ∀ (s : CountTransfer) (p : Slope) (B : Bundle (s.filling p) SpinGaugeGroup) (v : DiskBundle → SpinGaugeGroup) (z : Configuration (s.filling p)),
+    ∃ ε > 0, ∀ (s : CountTransfer) (p : Slope) (B : Bundle (s.filling p) SpinGaugeGroup) (v
+      : DiskBundle → SpinGaugeGroup) (z : Configuration (s.filling p)),
       s.Compatible → s.Mark p B v → B.SmoothConfig ⊤ z → (s.equation p).operator B z = 0 →
       SmallEnergyOn (s.equation p) B z L ε ((s.glue p).tube.range ∪ Set.range (s.glue p).right) →
       ∀ w : DiskBundle,
@@ -86,4 +91,4 @@ end Yamabe.Localization.Seam
 
 end
 
-end OAI
+end ExoticFourSphere

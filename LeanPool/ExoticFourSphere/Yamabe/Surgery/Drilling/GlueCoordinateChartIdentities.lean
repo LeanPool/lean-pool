@@ -13,8 +13,6 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
-namespace OAI
-
 /-!
 The adapted coordinates give a bijection of disks
 times torus onto the raw half-corner, via a double-angle chart.
@@ -23,7 +21,7 @@ can pass to this double-angle chart, which is a local diffeomorphism;
 the same formulas let us compute differentials.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -134,7 +132,8 @@ public theorem bijective_halfBack {k : ℝ} (hk : 0 < k) :
 
 variable {X : Type} [TopologicalSpace X] [Space X] {raw : AmbientCapPoint → X} {δ : ℝ}
 
-public theorem DoubleCornerChart.capped_doubleAngle (ht : DoubleCornerChart δ raw) (k : ℝ) (w : AmbientCapPoint)
+public theorem DoubleCornerChart.capped_doubleAngle (ht : DoubleCornerChart δ raw) (k : ℝ) (w
+  : AmbientCapPoint)
     (hw : ‖(halfBack k w).1‖ < δ) :
     capped k raw (doubleAngle w) = raw (halfBack k w) := by
   let v := halve (doubleAngle w)
@@ -162,13 +161,15 @@ private theorem capped_injective {r k : ℝ} (ht : DoubleCornerChart δ raw)
   obtain ⟨w, rfl⟩ := surjective_doubleAngle w
   have hv' := halfBack_small hk hs v hv
   have hw' := halfBack_small hk hs w hw
-  rw [DoubleCornerChart.capped_doubleAngle ht _ _ hv', DoubleCornerChart.capped_doubleAngle ht _ _ hw'] at eq
+  rw [DoubleCornerChart.capped_doubleAngle ht _ _ hv', DoubleCornerChart.capped_doubleAngle ht _
+    _ hw'] at eq
   rcases (ht.fiber _ _ hv' hw').mp eq with h|h
   · rw [(bijective_halfBack hk).injective h]
   rw [← halfBack_swap] at h
   rw [(bijective_halfBack hk).injective h, doubleAngle_swap]
 
-public theorem DoubleCornerChart.mono (ht : DoubleCornerChart δ raw) {r : ℝ} (hr : 0 < r) (h : r ≤ δ) :
+public theorem DoubleCornerChart.mono (ht : DoubleCornerChart δ raw) {r : ℝ} (hr : 0 < r) (h : r
+  ≤ δ) :
     DoubleCornerChart r raw :=
   ⟨hr, fun v w hv hw => ht.fiber v w (hv.trans_le h) (hw.trans_le h),
     fun w hw => ht.la w (hw.trans_le h)⟩
@@ -196,7 +197,8 @@ private theorem localDiffeomorphismAt_double_angle (a : UnitAddCircle) :
 
 public theorem localDiffeomorphismAt_doubleAngle (w : AmbientCapPoint) :
     LocalDiffeomorphismAt ⊤ doubleAngle w :=
-  LocalDiffeomorphismAt.id.prodMap ((localDiffeomorphismAt_double_angle w.2.1).prodMap LocalDiffeomorphismAt.id)
+  LocalDiffeomorphismAt.id.prodMap ((localDiffeomorphismAt_double_angle w.2.1).prodMap
+    LocalDiffeomorphismAt.id)
 
 public theorem localDiffeomorphismAt_halfBack {k : ℝ} (hk : 0 < k) (w : AmbientCapPoint) :
     LocalDiffeomorphismAt ⊤ (halfBack k) w := by
@@ -244,4 +246,4 @@ public theorem diff_halfBack (k : ℝ) (w : AmbientCapPoint) (v : ℂ × ℝ × 
 end Yamabe.Surgery.Drilling
 
 end
-end OAI
+end ExoticFourSphere

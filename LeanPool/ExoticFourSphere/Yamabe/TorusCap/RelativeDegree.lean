@@ -10,7 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Gauge.LiePullback
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.ActionOperations
 public import LeanPool.ExoticFourSphere.Yamabe.Degree.AbsoluteCount
 
-namespace OAI
+/-!
+# Torus Cap: Relative Degree
+-/
+
+namespace ExoticFourSphere
 
 public section
 @[expose] section
@@ -25,9 +29,12 @@ variable (i : InteriorProblem p) (w : BoundarySubgroup p)
 
 /-- Pullback gauge group for interior with this boundary subgroup. -/
 abbrev Group := LiePullback i.gaugeTrace w.traceHom
+/-- Abbreviation for `LiePullback.fstG _ _`. -/
 abbrev gi : i.Group w →G i.GaugeGroup := LiePullback.fstG _ _
+/-- Abbreviation for `LiePullback.sndG _ _`. -/
 abbrev gw : i.Group w →G w.GroupType := LiePullback.sndG _ _
 
+/-- Abbreviation for `i.action.pull (i.gi w)`. -/
 abbrev constrainedAction : AffineAction (i.Group w) i.Configurations := i.action.pull (i.gi w)
 
 variable {w} (r : BoundaryTarget w)
@@ -73,9 +80,9 @@ end Yamabe.TorusCap
 end
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 @[expose] section
@@ -85,6 +92,7 @@ open Yamabe.Gauge Analysis.Hilbert Yamabe.Manifolds
 
 variable {p : BoundaryAction} {w : BoundarySubgroup p}
 
+/-- The condition `∀ t, ((fderiv ℝ row t) ∘L m.traceMap).IsFredholm`. -/
 def IncomingSpace.Admissible (m : IncomingSpace p) {D : Type} [NormedAddCommGroup D]
     [NormedSpace ℝ D] [CompleteSpace D] (row : p.TraceSpace → D) :=
   ∀ t, ((fderiv ℝ row t) ∘L m.traceMap).IsFredholm
@@ -93,11 +101,13 @@ namespace InteriorProblem
 variable (i : InteriorProblem p)
 
 abbrev Fredholm (r : BoundaryTarget w) (row : p.TraceSpace → r.Target) :=
-  ∃ n, Yamabe.Degree.FredholmEquation (i.constrainedAction w) (i.constrainedRepresentation r) (i.equationWithTrace row) n
+  ∃ n, Yamabe.Degree.FredholmEquation (i.constrainedAction w) (i.constrainedRepresentation r)
+    (i.equationWithTrace row) n
 
 /-- Interior problem Fredholm property with respect to an incoming space. -/
 def Elliptic (m : IncomingSpace p) :=
-  ∀ {w : BoundarySubgroup p} (r : BoundaryTarget w) (row : p.TraceSpace → r.Target), r.Valid row → m.Admissible row →
+  ∀ {w : BoundarySubgroup p} (r : BoundaryTarget w) (row : p.TraceSpace → r.Target), r.Valid row
+    → m.Admissible row →
     i.Fredholm r row
 
 /-- Absolute degree of an isolated free compact zero set K with this row.
@@ -105,20 +115,29 @@ None when index is nonzero or the raw gauge-determinant is nonorientable.
 -/
 abbrev deg? (r : BoundaryTarget w) (row : p.TraceSpace → r.Target) (K : Set i.Configurations) :
     Option ℕ :=
-  Yamabe.Degree.absDegree? (i.constrainedAction w) (i.constrainedRepresentation r) (i.equationWithTrace row) K
+  Yamabe.Degree.absDegree? (i.constrainedAction w) (i.constrainedRepresentation r)
+    (i.equationWithTrace row) K
 
 abbrev Positive (r : BoundaryTarget w) (row : p.TraceSpace → r.Target) (g : i.Group w) :=
-  Yamabe.Degree.PreservesOrientation (i.constrainedAction w) (i.constrainedRepresentation r) (i.equationWithTrace row) g
+  Yamabe.Degree.PreservesOrientation (i.constrainedAction w) (i.constrainedRepresentation r)
+    (i.equationWithTrace row) g
 
+/-- Abbreviation for `Yamabe.Degree.zeros (i.equationWithTrace row) U`. -/
 abbrev sol {D : Type} [NormedAddCommGroup D] [NormedSpace ℝ D] [CompleteSpace D]
     (row : p.TraceSpace → D) (U : Set i.Configurations) : Set i.Configurations :=
   Yamabe.Degree.zeros (i.equationWithTrace row) U
 
+/-- Abbreviation for `i.deg? r row (i.sol row U)`. -/
 abbrev count? (r : BoundaryTarget w) (row : p.TraceSpace → r.Target)
     (U : Set i.Configurations) : Option ℕ :=
   i.deg? r row (i.sol row U)
 
-abbrev IsIsolatedSolutionLocus (w : BoundarySubgroup p) {D : Type} [NormedAddCommGroup D] [NormedSpace ℝ D]
+/--
+Abbreviation for
+`Yamabe.Degree.IsolatedLocus (i.constrainedAction w) (i.equationWithTrace row) (i.sol row U)`.
+-/
+abbrev IsIsolatedSolutionLocus (w : BoundarySubgroup p) {D : Type} [NormedAddCommGroup D]
+  [NormedSpace ℝ D]
     [CompleteSpace D] (row : p.TraceSpace → D) (U : Set i.Configurations) :=
   Yamabe.Degree.IsolatedLocus (i.constrainedAction w) (i.equationWithTrace row) (i.sol row U)
 
@@ -131,4 +150,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -12,9 +12,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MeasuredManifold
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Domain
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.CollarPacked
 
-namespace OAI
+/-!
+# Boundary: Collar Trace Maps
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public section
 
 noncomputable section
@@ -22,7 +25,7 @@ namespace Yamabe.TorusCap.Boundary.Collar
 open RestrictionCalculus
 open Yamabe.Manifolds Yamabe.Monopole
 
-open Gauge Sobolev OAI.Yamabe.Boundary
+open Gauge Sobolev ExoticFourSphere.Yamabe.Boundary
 
 venues X EX
 include EX
@@ -37,11 +40,12 @@ theorem CollarCompatible.variationTrace_pack (h : CollarCompatible t B q)
     variationTrace t B m x =
       Modes.map BoundaryFiber.tanL
         (Bochner.configurationTrace m
-          ((B.push fullSymbol.ρ).boundaryTrace t m (sobolevDomainIdentification B.bundle q.solderForm m x))) := by
+          ((B.push fullSymbol.ρ).boundaryTrace t m (sobolevDomainIdentification B.bundle
+            q.solderForm m x))) := by
   rw [variationTrace_apply, variationJets_eq h level_pos]; rfl
 
 end Yamabe.TorusCap.Boundary.Collar
 
 end
 end
-end OAI
+end ExoticFourSphere

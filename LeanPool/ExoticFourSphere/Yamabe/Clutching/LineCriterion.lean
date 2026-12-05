@@ -14,8 +14,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Clutching.EquatorialRetraction
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.LineSubbundle
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 
-namespace OAI
-
 /-! A continuous real line field would nullify the unit quaternion clutch map.
 
 For lines varying continuously in one parameter t over compact X, the
@@ -32,7 +30,7 @@ two frames, must preserve the fixed line; in particular it misses a point
 of the sphere Spin(3), hence is nullhomotopic.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -46,7 +44,8 @@ public section
 
 /-- A continuous field of unoriented lines in the imaginary quaternions. Local generators need
 only be continuous at their own center. -/
-@[expose] def Line {X : Type} [TopologicalSpace X] (L : X → Submodule ℝ ImaginaryQuaternion) : Prop :=
+@[expose] def Line {X : Type} [TopologicalSpace X] (L : X → Submodule ℝ ImaginaryQuaternion)
+  : Prop :=
   ∀ x, ∃ u : X → ImaginaryQuaternion, ContinuousAt u x ∧ u x ≠ 0 ∧ ∀ᶠ y in 𝓝 x, L y = ℝ ∙ u y
 
 end
@@ -97,7 +96,8 @@ private theorem null_of_avoids (f : C(X, Sp1)) (b : Sp1) (hb : ∀ x, f x ≠ b)
     simp [w]
 
 private theorem continuous_starProjection {Y : Type} [TopologicalSpace Y]
-    {L : Y → Submodule ℝ ImaginaryQuaternion} (hL : Line L) {f : X → Y} {v : X → ImaginaryQuaternion}
+    {L : Y → Submodule ℝ ImaginaryQuaternion} (hL : Line L) {f : X → Y} {v : X →
+      ImaginaryQuaternion}
     (hf : Continuous f) (hv : Continuous v) :
     Continuous fun x => (L (f x)).starProjection (v x) := by
   rw [continuous_iff_continuousAt]; intro x
@@ -125,7 +125,8 @@ private theorem norm_cont {v : ImaginaryQuaternion} (hv : v ≠ 0) :
 private def alignRotation (v : ImaginaryQuaternion) : Sp1 := Sp1.versor (NormedSpace.normalize v)
 
 private def RegularRotation (v : ImaginaryQuaternion) : Prop :=
-  ContinuousAt alignRotation v ∧ alignRotation v ≠ -1 ∧ Sp1.ad (alignRotation v) Z = NormedSpace.normalize v
+  ContinuousAt alignRotation v ∧ alignRotation v ≠ -1 ∧ Sp1.ad (alignRotation v) Z
+    = NormedSpace.normalize v
 
 private theorem eventually_regularRotation : ∀ᶠ v in 𝓝 Z, RegularRotation v := by
   have nZ := NormedSpace.normalize_eq_self_of_norm_eq_one normZ
@@ -209,7 +210,8 @@ private theorem hasAligningFrame_one [CompactSpace X] [Nonempty X]
     ⟨isOpen_compl_iff.mp (isOpen_iff_mem_nhds.mpr fun t ht =>
         (hn t).mono fun t' hd ht' => ht (hasAligningFrame_of_close hL hsub
           (by rwa [dist_comm]) ht')),
-      isOpen_iff_mem_nhds.mpr fun t ht => (hn t).mono fun _ hd => hasAligningFrame_of_close hL hsub hd ht⟩
+      isOpen_iff_mem_nhds.mpr fun t ht => (hn t).mono fun _ hd =>
+        hasAligningFrame_of_close hL hsub hd ht⟩
   exact show 1 ∈ {t | HasAligningFrame L t} from cl.eq_univ ⟨0, h⟩ ▸ mem_univ _
 
 private theorem line_eq {L : X → Submodule ℝ ImaginaryQuaternion} (hL : Line L)
@@ -239,7 +241,8 @@ public theorem null_of_line {X : Type} [TopologicalSpace X] [CompactSpace X] [No
   obtain ⟨f, hf, hfZ⟩ := hasAligningFrame_one hL L0
   obtain ⟨g, hg, hgZ⟩ := hasAligningFrame_one hR R0
   have h : (g⁻¹ * (c * f)).Nullhomotopic := by
-    obtain ⟨q, hq⟩ := Sp1.exists_ad_Z (v := ImaginaryQuaternion.X) (ImaginaryQuaternion.basis.norm_eq_one _)
+    obtain ⟨q, hq⟩ := Sp1.exists_ad_Z (v := ImaginaryQuaternion.X)
+      (ImaginaryQuaternion.basis.norm_eq_one _)
     apply null_of_avoids _ q
     intro x hx
     rw [ContinuousMap.mul_apply, ContinuousMap.inv_apply, ContinuousMap.mul_apply,
@@ -252,13 +255,12 @@ public theorem null_of_line {X : Type} [TopologicalSpace X] [CompactSpace X] [No
 end Yamabe.Clutching.LineField
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Projective sections and the adjoint clutch test. -/
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section
@@ -343,4 +345,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

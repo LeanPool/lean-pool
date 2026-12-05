@@ -9,14 +9,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.MayerVietor
 
 /-! Homology of the punctured region around an attaching sphere. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -84,7 +83,8 @@ def meridianSphere {K : Set euclideanThree} {r : ℝ} (w : 0<r) (k : closedBall 
 @[fun_prop] lemma continuous_radialFrom :
    Continuous (radialFrom p ∘ (Subtype.val : puncturedSet K p → euclideanThree)) :=
  continuous_iff_continuousAt.mpr fun z =>
-    (radialFrom_smoothAt (show z.val ≠ p from z.prop.2)).continuousAt.comp continuous_subtype_val.continuousAt
+    (radialFrom_smoothAt (show z.val ≠ p from z.prop.2)).continuousAt.comp
+      continuous_subtype_val.continuousAt
 
 lemma puncturedSet_kernel
    (x : reducedH₂ (puncturedSet K p)) (e : ∀ z, (i z).val = z.val)
@@ -115,9 +115,11 @@ lemma puncturedSet_kernel
  have qu := homotopicOn_of_unitInterval
     (f := (meridianSphere w k ∘ (radialFrom p ∘ Subtype.val)) ∘ Subtype.val)
     (g := Subtype.val) h (by intro x; apply Subtype.ext; simp [hom, meridianSphere, v]; rfl)
-    (by intro x; apply Subtype.ext; simp [hom, meridianSphere, v, radialFrom, sphereOfRadius, scale_radialDirection]; simp [q])
+    (by intro x; apply Subtype.ext; simp [hom, meridianSphere, v, radialFrom, sphereOfRadius,
+      scale_radialDirection]; simp [q])
  obtain ⟨y, rfl⟩ := puncturedSet_cover _ _ x e u w
- rw [inducedMapH₂_comp continuous_radialFrom (continuous_meridian _ _), inducedMapH₂_comp continuous_subtype_val
+ rw [inducedMapH₂_comp continuous_radialFrom (continuous_meridian _ _),
+   inducedMapH₂_comp continuous_subtype_val
      ((continuous_meridian _ _).comp continuous_radialFrom), inducedMapH₂_homotopicOn qu]
 
 lemma outer_projection_homotopic_id (e : ‖p‖ < r) :
@@ -131,7 +133,8 @@ lemma outer_projection_homotopic_id (e : ‖p‖ < r) :
    exact e.not_ge (i.trans_le (mul_le_of_le_one_left (norm_nonneg _) (by simpa using z.1.prop.1)))
  apply homotopicOn_of_unitInterval (a := radialDirection ∘ f)
  · exact continuous_iff_continuousAt.mpr fun z =>
-      (SmoothAt.radialDirection_smoothAt (w z)).continuousAt.comp (f := f) (by unfold f sphereOfRadius; fun_prop)
+      (SmoothAt.radialDirection_smoothAt (w z)).continuousAt.comp (f :=
+        f) (by unfold f sphereOfRadius; fun_prop)
  · intro x; simp [f, radialFrom]
  intro x; simp [f]
  exact radialDirection_fromPolar (q := (x, r)) ((norm_nonneg p).trans_lt e)
@@ -147,13 +150,15 @@ lemma inner_projection_nullHomotopic (e : r < ‖p‖) (l : 0 < r) :
    exact e.not_ge (i.symm.trans_le (mul_le_of_le_one_left l.le (by simpa using z.1.prop.1)))
  exact ⟨radialDirection (-p), homotopicOn_of_unitInterval (a := radialDirection ∘ f)
    (continuous_iff_continuousAt.mpr fun z =>
-      (SmoothAt.radialDirection_smoothAt (w z)).continuousAt.comp (f := f) (by unfold f sphereOfRadius; fun_prop))
+      (SmoothAt.radialDirection_smoothAt (w z)).continuousAt.comp (f :=
+        f) (by unfold f sphereOfRadius; fun_prop))
    (by simp [f, radialFrom]) (by simp [f])⟩
 
 lemma norm_twoSphere (r : ℝ) (d : 0 < r) (x : twoSphere) :
     ‖sphereOfRadius r x‖ = r := by simp [sphereOfRadius, norm_smul, abs_of_pos d]
 
-@[fun_prop] lemma continuous_sphereOfRadius (r : ℝ) : Continuous (sphereOfRadius r) := by unfold sphereOfRadius; fun_prop
+@[fun_prop] lemma continuous_sphereOfRadius (r : ℝ) : Continuous (sphereOfRadius r)
+  := by unfold sphereOfRadius; fun_prop
 
 lemma InteriorPuncture.sphereClass_sub_eq_meridian (h : InteriorPuncture a b p) (w : 0 < r)
     (k : closedBall p r ⊆ sphericalShell a b)
@@ -163,12 +168,15 @@ lemma InteriorPuncture.sphereClass_sub_eq_meridian (h : InteriorPuncture a b p) 
  let T := sphericalShell a b
  let S := puncturedSet T p
  let O (x : twoSphere) : S := ⟨sphereOfRadius b x,
-    ⟨(h.inner_lt_norm.trans h.norm_lt_outer).le.trans (norm_twoSphere _ (lt_of_le_of_lt (norm_nonneg _) h.norm_lt_outer) _).symm.le,
+    ⟨(h.inner_lt_norm.trans h.norm_lt_outer).le.trans (norm_twoSphere _ (lt_of_le_of_lt
+      (norm_nonneg _) h.norm_lt_outer) _).symm.le,
        (norm_twoSphere _ (lt_of_le_of_lt (norm_nonneg _) h.norm_lt_outer) _).le⟩,
     show sphereOfRadius .. ≠ p from fun e => h.norm_lt_outer.ne
-      ((congr_arg norm e.symm).trans (norm_twoSphere _ (lt_of_le_of_lt (norm_nonneg _) h.norm_lt_outer) _))⟩
+      ((congr_arg norm e.symm).trans (norm_twoSphere _ (lt_of_le_of_lt (norm_nonneg _)
+        h.norm_lt_outer) _))⟩
  let I (x : twoSphere) : S := ⟨sphereOfRadius a x,
-    ⟨(norm_twoSphere _ h.innerPositive _).symm.le, (norm_twoSphere _ h.innerPositive _).le.trans (h.inner_lt_norm.trans h.norm_lt_outer).le⟩,
+    ⟨(norm_twoSphere _ h.innerPositive _).symm.le, (norm_twoSphere _ h.innerPositive _).le.trans
+      (h.inner_lt_norm.trans h.norm_lt_outer).le⟩,
     show sphereOfRadius .. ≠ p from fun e => h.inner_lt_norm.ne'
       ((congr_arg norm e.symm).trans (norm_twoSphere _ h.innerPositive _))⟩
  let i : S → T := fun z => ⟨_, z.prop.1⟩
@@ -184,23 +192,29 @@ lemma InteriorPuncture.sphereClass_sub_eq_meridian (h : InteriorPuncture a b p) 
        (sub_nonneg.mpr u.prop.2) u.prop.1 (by ring)
     apply homotopicOn_of_unitInterval (a := fun z =>
       ⟨sphereOfRadius (l z.1) z.2,
-        show ‖_‖ ∈ Icc a b from (norm_twoSphere _ (h.innerPositive.trans_le (l' z.1).1) _).symm ▸ l' z.1⟩)
+        show ‖_‖ ∈ Icc a b from (norm_twoSphere _ (h.innerPositive.trans_le (l' z.1).1) _).symm
+          ▸ l' z.1⟩)
     · unfold sphereOfRadius l; fun_prop
     · simp [l, I, i]
     · simp [l, O, i]
  have s := puncturedSet_kernel (sphereClass O - sphereClass I) (i := i) (fun _ => rfl)
-     (by rw [map_sub, sphereClass_join n ci, sphereClass_join m ci, sphereClass, sphereClass, inducedMapH₂_homotopicOn t, sub_self]) w k
- have omega' : inducedMapH₂ (radialFrom p ∘ Subtype.val) (sphereClass O - sphereClass I) = sphereGenerator := by
+     (by rw [map_sub, sphereClass_join n ci, sphereClass_join m ci, sphereClass, sphereClass,
+       inducedMapH₂_homotopicOn t, sub_self]) w k
+ have omega' : inducedMapH₂ (radialFrom p ∘ Subtype.val) (sphereClass O - sphereClass I)
+   = sphereGenerator := by
     rw [map_sub, sphereClass_join n continuous_radialFrom, sphereClass_join m continuous_radialFrom]
-    change sphereClass (radialFrom p ∘ sphereOfRadius b) - sphereClass (radialFrom p ∘ sphereOfRadius a) = _
+    change sphereClass (radialFrom p ∘ sphereOfRadius b) - sphereClass (radialFrom p ∘
+      sphereOfRadius a) = _
     obtain ⟨x, g⟩ := inner_projection_nullHomotopic h.inner_lt_norm h.innerPositive
-    rw [sphereClass, sphereClass, inducedMapH₂_homotopicOn g, inducedMapH₂_const, inducedMapH₂_homotopicOn (outer_projection_homotopic_id h.norm_lt_outer)]
+    rw [sphereClass, sphereClass, inducedMapH₂_homotopicOn g, inducedMapH₂_const,
+      inducedMapH₂_homotopicOn (outer_projection_homotopic_id h.norm_lt_outer)]
     simp
  rw [omega'] at s
  let v : S → X := f ∘ Subtype.val
  have cv : Continuous v := continuousOn_iff_continuous_domRestrict.mp c
  have u := congr_arg (inducedMapH₂ v) s
- rw [map_sub, sphereClass_join n cv, sphereClass_join m cv, inducedMapH₂_comp (continuous_meridian ..) cv] at u
+ rw [map_sub, sphereClass_join n cv, sphereClass_join m cv, inducedMapH₂_comp
+   (continuous_meridian ..) cv] at u
  exact u.symm
 
 end DifferentialTopology.Handles
@@ -209,4 +223,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

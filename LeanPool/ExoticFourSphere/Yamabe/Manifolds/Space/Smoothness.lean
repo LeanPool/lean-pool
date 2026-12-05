@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Parametric.SpatialDerivatives
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Jet.Attributes
 
-namespace OAI
-
 /-!
 # Smoothness with parameters
 
@@ -22,6 +20,8 @@ Compatibility and local invertibility of the charts are imposed separately
 in `RegularModel`.
 -/
 
+namespace ExoticFourSphere
+
 @[expose] public section
 noncomputable section
 open Set Filter Topology
@@ -33,17 +33,22 @@ universe u v
 function `parameter` (constant on ordinary spaces; for parametrized families
 the variable of `parameter` is topological, not differentiated). -/
 class Space (X : Type u) [outParam (TopologicalSpace X)] where
+  /-- Ambient of `Space`, of type `Type u`. -/
   ambient : Type u
   [ambientGroup : NormedAddCommGroup ambient]
   [ambientNormedSpace : NormedSpace ℝ ambient]
+  /-- Embedding of `Space`, of type `X → X → ambient`. -/
   embedding : X → X → ambient
   continuousAt_embedding : ∀ x, ContinuousAt (embedding x) x
+  /-- Parameters of `Space`, of type `Type u`. -/
   parameters : Type u
   [parameterTopology : TopologicalSpace parameters]
+  /-- Parameter of `Space`, of type `X → parameters`. -/
   parameter : X → parameters
   continuous_parameter : Continuous parameter
 
-attribute [implicit_reducible, instance] Space.ambientGroup Space.ambientNormedSpace Space.parameterTopology
+attribute [implicit_reducible, instance] Space.ambientGroup Space.ambientNormedSpace
+  Space.parameterTopology
 attribute [implicit_reducible] Space.ambient Space.parameters Space.embedding Space.parameter
 
 open Space
@@ -65,7 +70,8 @@ locally from a continuous function on the parameter space, and the target
 coordinates from a parametric smooth function on the ambient. -/
 structure Space.Fits (n : ℕ∞) (f : X → Y) (s : Set X) (x : X) : Prop where
   continuous : ContinuousWithinAt f s x
-  parameter_map : ∃ p : Space.parameters X → Space.parameters Y, (∀ᶠ i in 𝓝 (parameter x), ContinuousAt p i) ∧
+  parameter_map : ∃ p : Space.parameters X → Space.parameters Y, (∀ᶠ i in 𝓝 (parameter x),
+    ContinuousAt p i) ∧
     ∀ᶠ y in 𝓝[s] x, p (parameter y) = parameter (f y)
   chart : ∀ k : ℕ, (k : ℕ∞) ≤ n →
     ∃ g : Space.parameters X → ambient X → ambient Y, Parametric k g (parameter x) (embedding x x) ∧
@@ -113,7 +119,8 @@ instance [Space X] [Space Y] : Space (X × Y) where
       ((continuousAt_embedding z.2).comp continuousAt_snd)
   parameters := parameters X × parameters Y
   parameter z := (parameter z.1, parameter z.2)
-  continuous_parameter := (continuous_parameter.comp continuous_fst).prodMk (continuous_parameter.comp continuous_snd)
+  continuous_parameter := (continuous_parameter.comp continuous_fst).prodMk
+    (continuous_parameter.comp continuous_snd)
 
 instance [Space X] [Space Y] [Unparameterized X] [Unparameterized Y] : Unparameterized (X × Y) :=
   ⟨fun _ _ ↦ Prod.ext (Unparameterized.leaf _ _) (Unparameterized.leaf _ _)⟩
@@ -175,4 +182,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

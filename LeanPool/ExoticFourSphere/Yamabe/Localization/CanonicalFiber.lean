@@ -21,8 +21,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerTorsion
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeAdjointIdentities
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.DualityComponents
 
-namespace OAI
-
 /-!
 # Sheet symmetry
 
@@ -31,7 +29,8 @@ of our AK structure, because it centralizes split transitions preserving
 the AK axis up to sign.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 
 namespace Yamabe.Localization.InitialSolution.Canonical
@@ -61,7 +60,8 @@ lemma pin_generated (P : Spin4 → Prop)
 theorem commute_deck₀ {s : Spin4} (hs : s.1.Pin2) :
     Commute (SpinGaugeGroup.split (Spin4.rot s)) deck₀ := by
   have reduce (s : Spin4)
-      (h : Commute (GaugeGroup.proj (CoveringGaugeGroup.mk (fun _ => s.1) 1)) (GaugeGroup.proj sheet)) :
+      (h : Commute (GaugeGroup.proj (CoveringGaugeGroup.mk (fun _ =>
+        s.1) 1)) (GaugeGroup.proj sheet)) :
       Commute (SpinGaugeGroup.split (Spin4.rot s)) deck₀ := by
     rw [SpinGaugeGroup.split_rot, ← SpinGaugeGroup.spin_mul_gauge, deck₀]
     exact (SpinGaugeGroup.commute _ _).mul_left (h.map SpinGaugeGroup.gauge)
@@ -91,9 +91,9 @@ theorem commute_deck₀ {s : Spin4} (hs : s.1.Pin2) :
 end Yamabe.Localization.InitialSolution.Canonical
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # The `Pin`-invariant regular spinor
@@ -102,7 +102,6 @@ For the gauge-compensated diagonal action, i.e. the splitting
 SO(4) → combined spin and gauge group. Regularity here names the principal calibration orbit.
 -/
 
-set_option autoImplicit false
 @[expose] public noncomputable section
 
 namespace Yamabe.Localization.InitialSolution.Canonical
@@ -179,15 +178,14 @@ theorem dLie_v₀ (ξ : Lie SO4) (a : ℝ)
 end Yamabe.Localization.InitialSolution.Canonical
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Canonical objects on twisted almost-Kähler fibers
 -/
 
-set_option autoImplicit false
 @[expose] public noncomputable section
 
 namespace Yamabe.Localization.InitialSolution.Canonical
@@ -287,17 +285,20 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private lemma sd_omega (F : Alternating E GaugeAlgebra 2) {e : E →L[ℝ] E4}
     (he : e.IsInvertible)
     (h : ∀ v, F v = (-TwistedAlmostKahler.omega e v / 2) • regularOrbit.grade) :
-    DualityComponents.plusVia e F = DualityComponents.single 0 (-regularOrbit.grade) ∧ DualityComponents.minusVia e F = 0 := by
+    DualityComponents.plusVia e F = DualityComponents.single 0 (-regularOrbit.grade) ∧
+      DualityComponents.minusVia e F = 0 := by
   have hcoord (v : Fin 2 → E4) : Alternating.pull e.inverse F v =
       (-TwistedAlmostKahler.omega (ContinuousLinearMap.id ℝ E4) v / 2) • regularOrbit.grade := by
     change F (e.inverse ∘ v) = _
     rw [h, TwistedAlmostKahler.omega_apply, TwistedAlmostKahler.omega_apply]
     simp [he.self_apply_inverse]
   have hdouble :
-      (-1 / 2 : ℝ) • regularOrbit.grade + (-1 / 2 : ℝ) • regularOrbit.grade = -regularOrbit.grade := by
+      (-1 / 2 : ℝ) • regularOrbit.grade + (-1 / 2 : ℝ) • regularOrbit.grade
+        = -regularOrbit.grade := by
     rw [← add_smul]
     norm_num
-  rw [DualityComponents.plusVia_apply, DualityComponents.minusVia_apply, DualityComponents.plus_apply, DualityComponents.minus_apply]
+  rw [DualityComponents.plusVia_apply, DualityComponents.minusVia_apply,
+    DualityComponents.plus_apply, DualityComponents.minus_apply]
   simp only [hcoord, TwistedAlmostKahler.omega_apply]
   simp +decide
   rw [hdouble]
@@ -310,13 +311,16 @@ lemma sd_curvature [FiniteDimensional ℝ E]
     (r : SO4) (Ω : Alternating E (Manifolds.Lie SO4) 2) (F : Alternating E GaugeAlgebra 2)
     (hΩ : ∀ v,
       SO4.posProj (Lie.Ad SO4 r⁻¹ (Ω v)) =
-        (-TwistedAlmostKahler.omega (TwistedAlmostKahler.inFrame θ r) v / 2) • ImaginaryQuaternion.Z)
+        (-TwistedAlmostKahler.omega (TwistedAlmostKahler.inFrame θ r) v / 2) •
+          ImaginaryQuaternion.Z)
     (hF : ∀ v, F v = diagonal.dLie (Ω v)) :
-    SpinGaugeGroup.selfDual (SpinGaugeGroup.split r)⁻¹ (DualityComponents.plusVia θ F) = DualityComponents.single 0 (-regularOrbit.grade) ∧
+    SpinGaugeGroup.selfDual (SpinGaugeGroup.split r)⁻¹ (DualityComponents.plusVia θ F)
+      = DualityComponents.single 0 (-regularOrbit.grade) ∧
     DualityComponents.minusVia θ F = 0 := by
   let g := SpinGaugeGroup.adGauge (SpinGaugeGroup.split r)⁻¹
   have hrot : ∀ v, Alternating.map g.toContinuousLinearMap F v =
-      (-TwistedAlmostKahler.omega (TwistedAlmostKahler.inFrame θ r) v / 2) • regularOrbit.grade := by
+      (-TwistedAlmostKahler.omega (TwistedAlmostKahler.inFrame θ r) v / 2) • regularOrbit.grade
+        := by
     intro v
     have heq : g = Lie.Ad AdjointGaugeGroup (diagonal r⁻¹) := by
       unfold g diagonal
@@ -327,7 +331,8 @@ lemma sd_curvature [FiniteDimensional ℝ E]
     exact diagonal_dLie _ (hΩ v)
   obtain ⟨hp, hm⟩ := sd_omega _ (TwistedAlmostKahler.inv_inFrame hi r) hrot
   constructor
-  · rw [SpinGaugeGroup.selfDual_apply, map_inv, SpinGaugeGroup.rot_split, ← DualityComponents.plusVia_gauge]
+  · rw [SpinGaugeGroup.selfDual_apply, map_inv, SpinGaugeGroup.rot_split,
+    ← DualityComponents.plusVia_gauge]
     exact hp
   · apply (DualityComponents.rotMapAnti (r⁻¹, g)).injective
     rw [map_zero, ← DualityComponents.minusVia_gauge]
@@ -338,4 +343,4 @@ end Yamabe.Localization.InitialSolution.Canonical
 
 end
 
-end OAI
+end ExoticFourSphere

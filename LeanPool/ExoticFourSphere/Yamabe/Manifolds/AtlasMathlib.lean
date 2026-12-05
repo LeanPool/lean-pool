@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasConstruction
 public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
-namespace OAI
-
 /-!
 # Comparing with mathlib manifolds
 
@@ -26,6 +24,8 @@ Constructions for boundaryless manifolds:
 * `spaceMathlib`: mathlib to Manifolds.
 * `charted`: Manifolds to mathlib.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -72,7 +72,8 @@ variable {F K : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSp
 
 theorem ok_mathPatch (x : X) : (mathPatch I x).Compatible ⊤ := CompatibleCharts.compatible x
 
-theorem CompatibleCharts.smoothOn_ext (x : X) : SmoothOn ⊤ (extChartAt I x) (extChartAt I x).source :=
+theorem CompatibleCharts.smoothOn_ext (x : X) : SmoothOn ⊤ (extChartAt I x) (extChartAt I
+  x).source :=
   (ok_mathPatch I x).smoothOn_forward
 
 theorem CompatibleCharts.smoothOn_ext_symm (x : X) : SmoothOn ⊤ (extChartAt I x).symm
@@ -84,13 +85,13 @@ instance : CompatibleCharts (I.prod J) (X × Y) := by
   refine ⟨fun x ↦ ⟨topo_mathPatch _ x, ?_, ?_⟩⟩
   · change SmoothOn ⊤ (extChartAt (I.prod J) x) (extChartAt (I.prod J) x).source
     rw [extChartAt_prod]
-    exact ((CompatibleCharts.smoothOn_ext I x.1).comp smoothOn_fst (fun _ hx ↦ hx.1)).prodMk
-      ((CompatibleCharts.smoothOn_ext J x.2).comp smoothOn_snd (fun _ hx ↦ hx.2))
+    exact ((CompatibleCharts.smoothOn_ext I x.1).comp smoothOn_fst Set.mapsTo_fst_prod).prodMk
+      ((CompatibleCharts.smoothOn_ext J x.2).comp smoothOn_snd Set.mapsTo_snd_prod)
   · rw [tgt_mathPatch]
     change SmoothOn ⊤ (extChartAt (I.prod J) x).symm _
     rw [extChartAt_prod]
-    exact ((CompatibleCharts.smoothOn_ext_symm I x.1).comp smoothOn_fst (fun _ hx ↦ hx.1)).prodMk
-      ((CompatibleCharts.smoothOn_ext_symm J x.2).comp smoothOn_snd (fun _ hx ↦ hx.2))
+    exact ((CompatibleCharts.smoothOn_ext_symm I x.1).comp smoothOn_fst Set.mapsTo_fst_prod).prodMk
+      ((CompatibleCharts.smoothOn_ext_symm J x.2).comp smoothOn_snd Set.mapsTo_snd_prod)
 
 variable {n : ℕ∞} {f : X → Y} {x : X} {s : Set X}
 
@@ -127,10 +128,12 @@ theorem smoothAt_of_chart (hc : ContinuousAt f x)
     have h' : SmoothAt n ((q.forward ∘ f ∘ p.inverse) ∘ p.forward) x :=
       h.comp ((hp.smoothAt hx).of_le le_top).smoothWithin (fun _ _ ↦ mem_range_self _)
     refine h'.congr_of_eventuallyEq ?_
-    filter_upwards [hp.isOpen.mem_nhds hx] with z hz using congrArg (q.forward ∘ f) (hp.left hz).symm
+    filter_upwards [hp.isOpen.mem_nhds hx] with z hz using congrArg (q.forward ∘ f) (hp.left
+      hz).symm
   have hm := hc.eventually (hq.isOpen.eventually_mem hy)
   have hs' : SmoothAt n (q.inverse ∘ q.forward ∘ f) x :=
-    ((hq.smoothOn_inverse.smoothWithin (q.maps_forward hy)).of_le le_top).comp'_of_eq hs.smoothWithin
+    ((hq.smoothOn_inverse.smoothWithin (q.maps_forward hy)).of_le le_top).comp'_of_eq
+      hs.smoothWithin
       ((hm.mono (fun _ hz ↦ q.maps_forward hz)).filter_mono nhdsWithin_le_nhds) rfl
   exact hs'.congr_of_eventuallyEq (hm.mono (fun _ hz ↦ (hq.left hz).symm))
 
@@ -139,7 +142,8 @@ variable {I J} [I.Boundaryless]
 theorem SmoothAt.of_contMDiffAt (h : ContMDiffAt I J n f x) (hn : n ≠ ⊤) : SmoothAt n f x := by
   obtain ⟨hc, h'⟩ := contMDiffAt_iff.mp h
   exact smoothAt_of_chart I J hc
-    (SmoothAt.of_contDiffAt (h'.contDiffAt (by rw [I.range_eq_univ]; exact univ_mem)) hn).smoothWithin
+    (SmoothAt.of_contDiffAt (h'.contDiffAt (by rw [I.range_eq_univ]; exact univ_mem))
+      hn).smoothWithin
 
 theorem SmoothAt.of_eventually_contMDiffAt (h : ∀ᶠ y in 𝓝 x, ContMDiffAt I J n f y) :
     SmoothAt n f x := by
@@ -173,6 +177,7 @@ theorem based_mathPatch : BasedAtlas ⊤ (mathPatch I (X := X)) where
     · exact (continuousOn_extChartAt_symm x).isOpen_inter_preimage
         (isOpen_extChartAt_target x) (isOpen_extChartAt_source y)
 
+/-- Space mathlib defined by `(based_mathPatch I X).space`. -/
 @[implicit_reducible] def spaceMathlib : Space X := (based_mathPatch I X).space
 
 @[implicit_reducible] def modelMathlib :
@@ -205,10 +210,12 @@ theorem LocalDiffeomorphismAt.exists_partialHomeomorph {X Y : Type*} [Topologica
     ∃ a : OpenPartialHomeomorph X Y,
       x ∈ a.source ∧ f = a ∧ SmoothOn n a a.source ∧ SmoothOn n a.symm a.target := by
   obtain ⟨a, hx, hs, rfl⟩ := h.localHomeomorphismAt.exists_subset h.eventually
-  refine ⟨a, hx, rfl, fun z hz ↦ (show LocalDiffeomorphismAt _ _ _ from hs hz).smoothAt.smoothWithin, ?_⟩
+  refine ⟨a, hx, rfl, fun z hz ↦ (show LocalDiffeomorphismAt _ _ _ from hs
+    hz).smoothAt.smoothWithin, ?_⟩
   intro y hy
   obtain ⟨z, hz, rfl⟩ := a.surjOn hy
-  exact ((show LocalDiffeomorphismAt _ _ _ from hs hz).of_left (a.eventually_left_inverse hz)).inv_smoothAt.smoothWithin
+  exact ((show LocalDiffeomorphismAt _ _ _ from hs hz).of_left (a.eventually_left_inverse
+    hz)).inv_smoothAt.smoothWithin
 
 section
 variable (X : Type*) {E F : Type*} [TopologicalSpace X] [Space X] [Model X E]
@@ -255,4 +262,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

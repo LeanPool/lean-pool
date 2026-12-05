@@ -5,7 +5,7 @@ Authors: OpenAI
 -/
 module
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 The global Sobolev estimates use orders of at least sixteen.
@@ -31,4 +31,4 @@ end Yamabe.Sobolev
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -10,11 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.FormsBasic
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.ShearStatic
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.ExceptionalPair
 
-namespace OAI
-
 /-!
 Bounds for the metric and calibration on the toric corner sectors.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -79,4 +79,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

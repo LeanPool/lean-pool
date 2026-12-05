@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.MixedDef
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorBundle
 
-namespace OAI
+/-!
+# Bundle: Mixed Sections
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -26,7 +30,8 @@ def MixedSectionWithin (b : VectorBundle X E) (n : ℕ∞) (m : ℕ) (f : P → 
     (p : P) (x : X) : Prop :=
   MixedRegularityWithin n m (fun q y => (b.frame x y).symm (f q y)) s p x
 
-abbrev MixedSection (b : VectorBundle X E) n m (f : P → X → E) := b.MixedSectionWithin n m f Set.univ
+abbrev MixedSection (b : VectorBundle X E) n m (f : P → X → E) :=
+  b.MixedSectionWithin n m f Set.univ
 
 attribute [jet_goal f 2] MixedSectionWithin
 attribute [jet_abbrev] MixedSection
@@ -35,4 +40,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

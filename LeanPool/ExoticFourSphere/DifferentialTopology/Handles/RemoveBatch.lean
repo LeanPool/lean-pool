@@ -9,14 +9,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.PushOffThin
 
 /-! Removing a batch of handle attachments from a trace with a disk extension property. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -28,7 +27,8 @@ variable {X Y Z W L : Type}
  [TopologicalSpace L] [CompactSpace L] [T2Space L]
 
 def TraceExtensionProperty (n : ℕ) (u : Trace X Y) : Prop :=
-  ∃ (B : CompactHausdorff) (i : X → B) (j : Y → B) (a : ContinuousInjection i) (b : ContinuousInjection j),
+  ∃ (B : CompactHausdorff) (i : X → B) (j : Y → B) (a : ContinuousInjection i) (b
+    : ContinuousInjection j),
     u = a.trace b ∧ SphereExtensionProperty B n
 
 variable {i : X → W} {j : Y → W} {n : ℕ}
@@ -54,7 +54,8 @@ lemma TraceExtensionProperty.rev (c : TraceExtensionProperty n u) :
   exact TraceExtensionProperty.mk b a h
 
 def TracePushOff (n : ℕ) (u : Trace X Y) :=
-  ∃ (B : CompactHausdorff) (i : X → B) (j : Y → B) (a : ContinuousInjection i) (b : ContinuousInjection j),
+  ∃ (B : CompactHausdorff) (i : X → B) (j : Y → B) (a : ContinuousInjection i) (b
+    : ContinuousInjection j),
     u = a.trace b ∧ RelativePushOff n i
 
 omit [CompactSpace X] [T2Space X] [CompactSpace Y] [T2Space Y] in
@@ -78,7 +79,8 @@ lemma TracePushOff.of_composition (f : TracePushOff n v) (h : TraceExtensionProp
   obtain ⟨_, _, _, c, d, rfl, q⟩ := f
   obtain ⟨_, _, _, e⟩ := exists_compactPushout b c
   rw [compose_via_pushout e] at h
-  exact TraceExtensionProperty.mk _ _ (RelativePushOff.fill (e.pushOff q) e.leftInjection.continuous h.extension_of_trace)
+  exact TraceExtensionProperty.mk _ _ (RelativePushOff.fill (e.pushOff q)
+    e.leftInjection.continuous h.extension_of_trace)
 
 omit [CompactSpace X] [T2Space X] [CompactSpace Y] [T2Space Y] in
 lemma TracePushOff.fill (f : TracePushOff n u) (h : TraceExtensionProperty n u) :
@@ -105,8 +107,11 @@ def interchangeFactors (Z : Type) (L : Type) (I : Type) [TopologicalSpace Z] [To
 lemma RelativePushOff.attachingFaces_pushOff {k d : ℕ} {I : Type} [Finite I]
     (p : n < k) :
     RelativePushOff n (attachingFaces (constantIndex I k) (constantIndex I d)) :=
-  RelativePushOff.comp (RelativePushOff.of_homeomorph n (interchangeFactors (unitEuclideanSphere k) (unitEuclideanDisk d) I).symm)
-    (RelativePushOff.comp (RelativePushOff.prod (RelativePushOff.sphereToDisk_pushOff p) ((_ : I) × unitEuclideanDisk d)) (RelativePushOff.of_homeomorph n (interchangeFactors (unitEuclideanDisk k) (unitEuclideanDisk d) I)))
+  RelativePushOff.comp (RelativePushOff.of_homeomorph n (interchangeFactors (unitEuclideanSphere
+    k) (unitEuclideanDisk d) I).symm)
+    (RelativePushOff.comp (RelativePushOff.prod (RelativePushOff.sphereToDisk_pushOff p) ((_
+      : I) × unitEuclideanDisk d)) (RelativePushOff.of_homeomorph n (interchangeFactors
+      (unitEuclideanDisk k) (unitEuclideanDisk d) I)))
 
 variable {P Q : Type}
  [TopologicalSpace P] [SmoothRetract P] [CompactSpace P]
@@ -132,4 +137,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

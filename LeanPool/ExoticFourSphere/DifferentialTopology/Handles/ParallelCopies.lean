@@ -9,13 +9,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.ShiftAttach
 
 /-! Disjoint meridian supports obtained from parallel copies of a collared tower. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -47,7 +46,8 @@ structure DisjointSupports (t : CollaredTower V) (W T : Set complexTwoSpace) (P 
 def BoundaryHomotopy (t : CollaredTower V) (T : Set complexTwoSpace) (P : circleMap) :=
     HomotopicOn P t.collar.boundary.circle univ T
 
-variable {P : circleMap} {h : J×Bool → ambientSelfMap} {x : J → complexTwoSpace} {L : J → Set complexTwoSpace}
+variable {P : circleMap} {h : J×Bool → ambientSelfMap} {x : J → complexTwoSpace} {L : J →
+  Set complexTwoSpace}
 namespace DisjointSupports
 variable {Y : Set complexTwoSpace} {K : J×Bool → Set complexTwoSpace}
 
@@ -91,8 +91,10 @@ lemma surgeryPresentation (s : t.DisjointSupports W T P h x L)
          (subset_sdiff.mpr ⟨ki _, (y _).symm⟩))
    · dsimp only [R]
      rw[←biUnion_univ]
-     refine HasInessentialNeighborhood.iUnion (s.neighborhoods j).compact finite_univ (fun i _ => f _)
-       (fun i _ => by rw[lk, s.allowedOverlaps]; exact isPreconnected_range (continuousOn_univ.mp (qu _).cont))
+     refine HasInessentialNeighborhood.iUnion (s.neighborhoods j).compact finite_univ (fun i _
+       => f _)
+       (fun i _ => by rw[lk, s.allowedOverlaps]; exact isPreconnected_range
+         (continuousOn_univ.mp (qu _).cont))
        (fun i _ v _ n z r => False.elim (disjoint_left.mp
           (a (show (j, i) ≠ (j, v) from mt (congrArg Prod.snd) n)) r.1 r.2))
        (s.neighborhoods j).inessentialNeighborhood (fun _ _ => w _)
@@ -107,7 +109,7 @@ lemma surgeryPresentation (s : t.DisjointSupports W T P h x L)
     disjoint_union_right.mpr ⟨(m _ _ n.symm).symm, disjoint_iUnion_left.mpr fun i =>
        disjoint_iUnion_right.mpr fun v => a (show (j, i) ≠ (k, v) from mt (congrArg Prod.fst) n)⟩⟩
 
-lemma _root_.OAI.DifferentialTopology.Handles.RelativeDiskPerturbation.second_diskImages
+lemma _root_.ExoticFourSphere.DifferentialTopology.Handles.RelativeDiskPerturbation.second_diskImages
    {I : Type} {d g : I → ambientSelfMap} {A : Set I}
    (a : RelativeDiskPerturbation d g A U) : diskImages g A ⊆ diskImages d A ∪ U := by
   rintro _ ⟨p, m, rfl⟩
@@ -115,7 +117,7 @@ lemma _root_.OAI.DifferentialTopology.Handles.RelativeDiskPerturbation.second_di
   · exact Or.inr e
   exact Or.inl ⟨p, m, (a.movesInside _ m e).eval_eq⟩
 
-lemma _root_.OAI.DifferentialTopology.Handles.RelativeDiskPerturbation.support_subset_union
+lemma _root_.ExoticFourSphere.DifferentialTopology.Handles.RelativeDiskPerturbation.support_subset_union
    {I : Type} {G : TowerFamily I V} {d g : G.Terminal → ambientSelfMap}
    (a : RelativeDiskPerturbation d g univ U) : G.cappedSupport g ⊆ G.cappedSupport d ∪ U := by
   unfold TowerFamily.cappedSupport; rw [union_assoc G.support]
@@ -157,7 +159,8 @@ lemma exists_injective_supports [Finite J] (s : t.DisjointSupports W T P h x L)
  have y : t.AdmissibleCaps h' := ⟨a, m.uncappedRoot, _, u, by
     exact union_subset (support_subset_cappedSupport.trans i)
        (b.second_diskImages.trans (union_subset (subset_union_right.trans i) ON)), nv, q⟩
- have member : t.singletonFamily.cappedSupport h' ∈ admissibleObstacles t W := ⟨h', y, rfl, (disjoint_union_right.mpr
+ have member : t.singletonFamily.cappedSupport h' ∈ admissibleObstacles t W := ⟨h', y, rfl,
+   (disjoint_union_right.mpr
     ⟨z, wn.mono_right ON⟩).mono_right b.support_subset_union⟩
  have ks i : K i ⊆ N := (j i).2.1.trans (union_subset ((plate i).trans sdiff_subset) ON)
  refine s.surgeryPresentation p g L0 (fun i l => (dv i l).mono_right (image_mono subset_union_left))
@@ -178,4 +181,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

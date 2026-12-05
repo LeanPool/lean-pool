@@ -5,17 +5,21 @@ Authors: OpenAI
 -/
 module
 
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.MorsePerturbation
 public import LeanPool.ExoticFourSphere.DifferentialTopology.RadialCompression
 
-namespace OAI
+/-!
+# Handles: Extrema
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -28,11 +32,13 @@ lemma criticalPoint_of_min (a : ∀ y, f x ≤ f y) : CriticalPoint f x := by
  have : Nonempty X := ⟨x⟩
  apply IsLocalMin.fderiv_eq_zero (f := ambientMap f) (a := embed x)
 
- exact Eventually.of_forall fun u => by rw [ambientMap_embed, ambientMap_eq_comp]; exact a (retract u)
+ exact Eventually.of_forall fun u => by rw [ambientMap_embed, ambientMap_eq_comp]; exact a
+   (retract u)
 
 lemma MorsePresentation.bottom (a : MorsePresentation f) (m : ∀ y, f x ≤ f y) (l : f y ≤ f x) :
     y = x :=
- a.distinctCriticalValues (criticalPoint_of_min fun z => l.trans (m z)) (criticalPoint_of_min m) (l.antisymm (m y))
+ a.distinctCriticalValues (criticalPoint_of_min fun z => l.trans (m z)) (criticalPoint_of_min m)
+   (l.antisymm (m y))
 
 def RegularValue (f : X → ℝ) (s : ℝ) : Prop := ∀ x, f x = s → SurjectiveDifferential f x
 
@@ -48,25 +54,29 @@ lemma HasMorseChart.neg (h : HasMorseChart f x) : HasMorseChart (-f) x := by
  obtain ⟨p, q, g, b, e, j⟩ := h
  let u := ContinuousLinearEquiv.prodComm ℝ (euclidean q) (euclidean p)
  refine ⟨q, p, g ∘ u, (LocalDiffeoAt.lin u _).join (by simpa), by simpa,?_⟩
- filter_upwards [j.comp_tendsto (show Tendsto u (𝓝 0) (𝓝 0) by simpa using u.continuous.tendsto 0)] with z k
+ filter_upwards [j.comp_tendsto (show Tendsto u (𝓝 0) (𝓝 0) by simpa using u.continuous.tendsto
+   0)] with z k
  change - f (g (u z)) = - f x + _
  simp [comp_apply, u] at k ⊢; linarith
 
 lemma neg_criticalPoint (b : SmoothAt f x) : CriticalPoint (-f) x ↔ CriticalPoint f x := by
  unfold CriticalPoint
- rw [show differential (-f) x = -differential f x from ContinuousLinearMap.ext (differential_apply_neg b)]
+ rw [show differential (-f) x = -differential f x from ContinuousLinearMap.ext
+   (differential_apply_neg b)]
  exact neg_eq_zero
 
 lemma MorsePresentation.neg (a : MorsePresentation f) : MorsePresentation (-f) where
  smoothAt x := (a.smoothAt x).neg
  hasMorseChart _ k := (a.hasMorseChart ((neg_criticalPoint (a.smoothAt _)).mp k)).neg
  distinctCriticalValues _ u _ v e :=
-    a.distinctCriticalValues ((neg_criticalPoint (a.smoothAt _)).mp u) ((neg_criticalPoint (a.smoothAt _)).mp v)
+    a.distinctCriticalValues ((neg_criticalPoint (a.smoothAt _)).mp u) ((neg_criticalPoint
+      (a.smoothAt _)).mp v)
       (neg_injective e)
  finiteCriticalSet := a.finiteCriticalSet.subset fun x k => (neg_criticalPoint (a.smoothAt x)).mp k
 
 lemma neg_regularValue (a : MorsePresentation f) (m : RegularValue (-f) (-s)) : RegularValue f s :=
-    fun x e => regular fun k => (m x (congrArg Neg.neg e)).not_critical_of_submersion ((neg_criticalPoint (a.smoothAt x)).mpr k)
+    fun x e => regular fun k => (m x (congrArg Neg.neg e)).not_critical_of_submersion
+      ((neg_criticalPoint (a.smoothAt x)).mpr k)
 
 lemma MorsePresentation.relabel {Y : Type} [TopologicalSpace Y] [SmoothRetract Y] {i : Y ≃ₜ X}
    (a : MorsePresentation f) (r : IsDiffeomorphism ⇑i) : MorsePresentation (f ∘ i) := by
@@ -85,7 +95,8 @@ theorem exists_morse_maximum [CompactSpace X] (p : IsPreconnected (univ : Set X)
     ∃ f, MorsePresentation f ∧ ∀ y, f y ≤ f x := by
  obtain ⟨f, a⟩ := morsePresentation X
  obtain ⟨z,-, m⟩ := isCompact_univ.exists_isMaxOn ⟨x, mem_univ _⟩ a.cont.continuousOn
- obtain ⟨i, b, d⟩ := isAmbientIsotopyEnd_point p (show univ ∈ _ from univ_mem) (mem_univ x) (mem_univ z)
+ obtain ⟨i, b, d⟩ := isAmbientIsotopyEnd_point p (show univ ∈ _ from univ_mem) (mem_univ x)
+   (mem_univ z)
  exact ⟨_, a.relabel b.diffeo, fun y => (by simpa [d] using m (mem_univ (i y)))⟩
 
 lemma local_form_at_minimum {n : ℕ} (h : localDim x = n) (a : MorsePresentation f)
@@ -105,7 +116,8 @@ lemma local_form_at_minimum {n : ℕ} (h : localDim x = n) (a : MorsePresentatio
    exact (smul_eq_zero.mp (norm_eq_zero.mp d)).resolve_left l
  have : Subsingleton (euclidean p) := ⟨fun v w => (k v).trans (k w).symm⟩
  have u := b.same
- rw [localDim_split, localDim_eq_finrank, localDim_eq_finrank, finrank_zero_iff.mpr (inferInstance : Subsingleton (euclidean p)), euclidean_rank, d, h, zero_add] at u
+ rw [localDim_split, localDim_eq_finrank, localDim_eq_finrank, finrank_zero_iff.mpr
+   (inferInstance : Subsingleton (euclidean p)), euclidean_rank, d, h, zero_add] at u
 
  rw [←u]
  let j : euclidean q → euclidean p × euclidean q := fun z => (0, z)
@@ -122,4 +134,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

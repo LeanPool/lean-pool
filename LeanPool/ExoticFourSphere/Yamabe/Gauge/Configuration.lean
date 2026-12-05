@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorBlocks
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Configurations
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevSpace
 
-namespace OAI
-
 /-!
 # Sobolev configurations
 
@@ -21,6 +19,8 @@ Use `configuration` to get the actual (raw affine) configuration.
 
 Typically the equation has source `ConfigurationSpace B (m+1)` and target `OutputSpace B m`.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 open scoped Yamabe.NormedInstances
@@ -98,7 +98,8 @@ omit [FiniteDimensional ℝ E] in
 omit [FiniteDimensional ℝ E] in
 theorem config_injective : Function.Injective
     (configuration : ConfigurationSpace B m → Configuration X) :=
-  Function.LeftInverse.injective (g := toConfigurationSpace B m) (fun z => toConfigurationSpace_cfg z)
+  Function.LeftInverse.injective (g := toConfigurationSpace B m) (fun z =>
+    toConfigurationSpace_cfg z)
 
 omit [FiniteDimensional ℝ E] in
 theorem config_toConfigurationSpace (hc : SobolevConfig B m c) :
@@ -132,4 +133,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

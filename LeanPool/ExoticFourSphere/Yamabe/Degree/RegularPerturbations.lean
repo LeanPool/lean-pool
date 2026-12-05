@@ -13,8 +13,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Degree.UpperCompactness
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.PairIndex
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.Slice
 
-namespace OAI
-
 /-!
 # Equivariant Sard
 
@@ -22,7 +20,7 @@ At jointly transverse parameters, apply the sliced version. Saturate the
 resulting neighborhood and use upper compactness to return to the quotient.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -222,4 +220,4 @@ end Yamabe.Degree
 
 end
 
-end OAI
+end ExoticFourSphere

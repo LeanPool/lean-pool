@@ -13,11 +13,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentFrame
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Basic
 
-namespace OAI
-
 /-!
 # Volume forms of oriented metrics
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -96,7 +96,8 @@ theorem SmoothSection_volumeForm (hx : Module.finrank ℝ E = n)
   fun x => SmoothSectionWithin_volumeForm hx (ho x trivial) (hg x)
 
 theorem SmoothSectionWithin_ratio (hx : Module.finrank ℝ E = n)
-    (ho : o.RegularWithin s x) (hg : g.SmoothMetricWithin k s x) (hω : (Q.forms n).SmoothSectionWithin k ω s x) :
+    (ho : o.RegularWithin s x) (hg : g.SmoothMetricWithin k s x) (hω
+      : (Q.forms n).SmoothSectionWithin k ω s x) :
     Q.SmoothSectionWithin k (g.ratio o ω) s x := by
   let A y := ((tangentBundle X).frame x y).toContinuousLinearMap
   let B y := (Q.frame x y).symm.toContinuousLinearMap
@@ -130,8 +131,10 @@ theorem smooth_ratio (hx : Module.finrank ℝ E = n)
 
 omit [FiniteDimensional ℝ E] in
 private theorem frame_eventually_posAlt {ν : Form X ℝ n}
-    (hν : ((1 : VectorBundle X ℝ).forms n).SmoothSectionWithin 0 ν s x) (hp : (o x).PositiveForm (ν x)) :
-    ∀ᶠ y in 𝓝[s] x, (o x).PositiveForm (Alternating.pull ((tangentBundle X).frame x y).toContinuousLinearMap (ν y)) := by
+    (hν : ((1 : VectorBundle X ℝ).forms n).SmoothSectionWithin 0 ν s x) (hp
+      : (o x).PositiveForm (ν x)) :
+    ∀ᶠ y in 𝓝[s] x, (o x).PositiveForm (Alternating.pull ((tangentBundle X).frame x
+      y).toContinuousLinearMap (ν y)) := by
   let a y := Alternating.pull ((tangentBundle X).frame x y).toContinuousLinearMap (ν y)
   have hc : SmoothWithin 0 a s x := hν
   have h : (o x).PositiveForm (a x) := by
@@ -155,7 +158,8 @@ theorem regularOn_of_posAlt (hx : Module.finrank ℝ E = n)
   apply regularWithin_iff_frame.mpr
   filter_upwards [Riemannian.frame_eventually_posAlt (hν x hxs) (hp x hxs),
     self_mem_nhdsWithin] with y hy hys
-  exact (LinearOrientation.pos_of_positiveForm_pull hx (hp y hys) hy ((tangentBundle X).frame x y).bijective).2
+  exact (LinearOrientation.pos_of_positiveForm_pull hx (hp y hys) hy ((tangentBundle X).frame x
+    y).bijective).2
 
 theorem exists_regularOn_of_ne_zero (hx : Module.finrank ℝ E = n)
     (hν : ((1 : VectorBundle X ℝ).forms n).SmoothSectionOn 0 ν s) (hn : ∀ x ∈ s, ν x ≠ 0) :
@@ -166,9 +170,11 @@ theorem exists_regularOn_of_ne_zero (hx : Module.finrank ℝ E = n)
   exact ⟨o, regularOn_of_posAlt hx hν h, h⟩
 
 theorem RegularWithin.eventually_posAlt (ho : o.RegularWithin s x) (_hx : Module.finrank ℝ E = n)
-    (hν : ((1 : VectorBundle X ℝ).forms n).SmoothSectionWithin 0 ν s x) (hp : (o x).PositiveForm (ν x)) :
+    (hν : ((1 : VectorBundle X ℝ).forms n).SmoothSectionWithin 0 ν s x) (hp
+      : (o x).PositiveForm (ν x)) :
     ∀ᶠ y in 𝓝[s] x, (o y).PositiveForm (ν y) := by
-  filter_upwards [Riemannian.frame_eventually_posAlt hν hp, regularWithin_iff_frame.mp ho] with y hy ho'
+  filter_upwards [Riemannian.frame_eventually_posAlt hν hp, regularWithin_iff_frame.mp ho] with
+    y hy ho'
   let e := (tangentBundle X).frame x y
   have h : LinearOrientation.Pos (o x) (o y) e.toContinuousLinearMap := ⟨e.bijective, ho'⟩
   have hh : Alternating.pull e.symm.toContinuousLinearMap
@@ -182,4 +188,4 @@ end Orientation
 end Yamabe.Manifolds
 
 end
-end OAI
+end ExoticFourSphere

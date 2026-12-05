@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Index.SquareCriterion
 import LeanPool.ExoticFourSphere.Yamabe.Index.SymmetryOperators
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 
-namespace OAI
-
 /-!
 # From framed coordinates to bundle gauges and patterns
 
@@ -18,7 +16,7 @@ A frame of B away from a point lets us transfer gauges and patterns,
 supported away from that point, from trivial coordinates to B.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Index.GaugeSign
 open Manifolds Monopole
@@ -96,7 +94,8 @@ def conjugateAction (k : SpinGaugeGroup) : SymbolAction →* SymbolAction where
     simp only [mul_assoc]
 
 private lemma conjugateAction_fst (k : SpinGaugeGroup) (p : SymbolAction) :
-    (conjugateAction k p).1 = ((SpinGaugeGroup.adGauge k).arrowCongr (SpinGaugeGroup.adGauge k)) p.1 := by
+    (conjugateAction k p).1 = ((SpinGaugeGroup.adGauge k).arrowCongr (SpinGaugeGroup.adGauge k))
+      p.1 := by
   change (SpinGaugeGroup.adGauge k).toContinuousLinearMap * p.1 *
     (SpinGaugeGroup.adGauge k⁻¹).toContinuousLinearMap = _
   rw [map_inv]
@@ -122,12 +121,14 @@ lemma frameConjugation_sectionAction (f : X → SpinGaugeGroup) (g : X → Gauge
     fiberAction (f x * SpinGaugeGroup.gauge (g x) * (f x)⁻¹)
   rw [map_mul, map_mul]
 
-variable [TopologicalSpace X] [Space X] [T1Space X] {z : X} {f : X → SpinGaugeGroup} {B : Bundle X SpinGaugeGroup}
+variable [TopologicalSpace X] [Space X] [T1Space X] {z : X} {f : X → SpinGaugeGroup} {B
+  : Bundle X SpinGaugeGroup}
 
 /-- Transfer smoothness and commutation; allows a general invariant value near z. -/
 lemma isSymbolSymmetry_frameConjugation (hf : B.SmoothFrameOn ⊤ f {z}ᶜ) {p : X → SymbolAction}
     (hp : Smooth ⊤ p) (hc : ∀ x q, Commute (p x).2 (Spinor.scalar q))
-    {d : SymbolAction} (hd : ∀ k : SpinGaugeGroup, Commute d (fiberAction k)) (he : p =ᶠ[𝓝 z] fun _ => d) :
+    {d : SymbolAction} (hd : ∀ k : SpinGaugeGroup, Commute d (fiberAction k)) (he
+      : p =ᶠ[𝓝 z] fun _ => d) :
     IsSymbolSymmetry B (frameConjugation f p) := by
   have fixed (k) : conjugateAction k d = d := by
     change fiberAction k * d * fiberAction k⁻¹ = d
@@ -138,7 +139,8 @@ lemma isSymbolSymmetry_frameConjugation (hf : B.SmoothFrameOn ⊤ f {z}ᶜ) {p :
     rw [hy, fixed]
   refine ⟨fun x => ?_, fun x => ?_, fun x q => ?_⟩
   · obtain rfl | h := eq_or_ne x z
-    · have hcst : (B.gaugeAlgebraBundle.hom B.gaugeAlgebraBundle).SmoothSectionAt ⊤ (fun _ => d.1) x := by
+    · have hcst : (B.gaugeAlgebraBundle.hom B.gaugeAlgebraBundle).SmoothSectionAt ⊤ (fun _ =>
+      d.1) x := by
         apply Bundle.smoothSectionWithin_const
         intro y
         exact (conjugateAction_fst (B.frame x y) d).symm.trans (congrArg Prod.fst (fixed _))
@@ -164,4 +166,4 @@ lemma isSymbolSymmetry_frameConjugation (hf : B.SmoothFrameOn ⊤ f {z}ᶜ) {p :
 end
 end Yamabe.Index.GaugeSign
 
-end OAI
+end ExoticFourSphere

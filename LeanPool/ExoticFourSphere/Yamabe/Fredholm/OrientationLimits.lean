@@ -10,14 +10,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.ContinuousTransport
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.KernelOrientation
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-namespace OAI
-
 /-!
 # Basics of determinant convergence
 
 Kernel trivializations, preliminary continuity tools, and orientation convergence lemmas not
 requiring coherence.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 public section
@@ -165,7 +165,8 @@ theorem tendsto_clm_finiteDimensional (h : ∀ v, Tendsto (fun i => c i v) l (�
     tendsto_finsetSum _ fun j _ => ((a j).continuous.tendsto _).comp (h (b j))
   simpa only [eq] using ht
 
-theorem JointConvergence.tendsto_finiteDimensional (h : JointConvergence l c C) : Tendsto c l (𝓝 C) :=
+theorem JointConvergence.tendsto_finiteDimensional (h : JointConvergence l c C)
+  : Tendsto c l (𝓝 C) :=
   tendsto_clm_finiteDimensional fun _ => h tendsto_const_nhds
 
 end
@@ -219,7 +220,8 @@ theorem converges_iff (h : DeterminantLimit l f s L o) :
 variable {g : X → E →L[ℝ] F} {M : E →L[ℝ] F}
 
 theorem cast_detOrientation (h : DeterminantLimit l f s L o) (e : ∀ i, f i = g i) (e' : L = M) :
-    DeterminantLimit l g (fun i => DetOrientation.cast (e i) (s i)) M (DetOrientation.cast e' o) := by
+    DeterminantLimit l g (fun i => DetOrientation.cast (e i) (s i)) M (DetOrientation.cast e' o)
+      := by
   have eq := funext e
   subst g; subst M
   exact h
@@ -233,7 +235,8 @@ theorem congr_cast_detOrientation {t : ∀ i, DetOrientation (g i)}
 variable [CompleteSpace E] [CompleteSpace F]
 
 theorem rel (hL : L.IsFredholm) (hf : Tendsto f l (𝓝 L))
-    (h : ∀ᶠ i in l, DetOrientation.frameIdentification L (f i) (s i) = o) : DeterminantLimit l f s L o :=
+    (h : ∀ᶠ i in l, DetOrientation.frameIdentification L (f i) (s i) = o)
+      : DeterminantLimit l f s L o :=
   ⟨hL, eventually_fredholm hL hf, hf, h⟩
 
 theorem of_rel (hL : L.IsFredholm) (hf : Tendsto f l (𝓝 L)) (o : DetOrientation L) :
@@ -273,4 +276,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

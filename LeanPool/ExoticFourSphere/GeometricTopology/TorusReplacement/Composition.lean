@@ -7,14 +7,13 @@ module
 
 public import LeanPool.ExoticFourSphere.GeometricTopology.CoreTwist.Tilt
 
-namespace OAI
+/-! Composition of replacements inside pairwise disjoint solid tori. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Composition of replacements inside pairwise disjoint solid tori. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace GeometricTopology
 open TorusSubdivision
@@ -26,7 +25,8 @@ variable (L : TorusReplacement ι) (W : ι → TorusReplacement κ)
 
 def compose : TorusReplacement (ι×κ) where
   e i:=L.e i.1 ∘ (W i.1).e i.2
-  mapsTo_interior i := (L.mapsTo_interior i.1).comp (((W i.1).mapsTo_interior i.2).mono_right interior_subset)
+  mapsTo_interior i := (L.mapsTo_interior i.1).comp (((W i.1).mapsTo_interior i.2).mono_right
+    interior_subset)
   inj i := (L.inj i.1).comp ((W i.1).inj i.2)
       (((W i.1).mapsTo_interior i.2).mono_right interior_subset)
   cont i := (L.cont i.1).comp ((W i.1).cont i.2)
@@ -56,7 +56,8 @@ lemma drilledTorus_local (i : ι) {x} (b : x ∈ solid) : L.e i x ∈
  intro h
  refine ⟨interior_subset (L.mapsTo_interior _ b), fun u =>?_⟩
  obtain ⟨⟨t, j⟩, q, r, e⟩ := mem_iUnion.mp u
- obtain ⟨rfl,n⟩:=L.jointly_injective _ (interior_subset ((W t).mapsTo_interior j (interior_subset r))) b e
+ obtain ⟨rfl,n⟩:=L.jointly_injective _ (interior_subset ((W t).mapsTo_interior j
+   (interior_subset r))) b e
  exact h.2 (mem_iUnion.mpr ⟨_, _, r, n⟩)
 
 omit [Finite ι] [Finite κ] in
@@ -68,7 +69,8 @@ lemma drilledTorus_compose :
    · obtain ⟨i, x, p, rfl⟩ := mem_iUnion.mp k
      exact Or.inr (mem_iUnion.mpr ⟨_, _, (L.drilledTorus_local W i (interior_subset p)).mp a, rfl⟩)
    exact Or.inl ⟨a.1, k⟩
- exact union_subset (L.drilledTorus_compose_in W) (iUnion_subset fun i => by rintro _ ⟨x, u, rfl⟩; exact (L.drilledTorus_local W i u.1).mpr u)
+ exact union_subset (L.drilledTorus_compose_in W) (iUnion_subset fun i => by rintro _ ⟨x, u,
+   rfl⟩; exact (L.drilledTorus_local W i u.1).mpr u)
 
 omit [Finite ι] [Finite κ] in
 lemma edgeAngles_and_charts_compose (u :∀ i x, (L.e i x).2 = x.2)
@@ -93,4 +95,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,14 +8,14 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.SmoothMetric
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.SmoothHom
 
-namespace OAI
-
 /-!
 # Solder representations
 
 `OrthogonalAction` marks an isometric representation as our convention for the
 rotation action on solder components.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -32,6 +32,7 @@ variable {X : Type*} [TopologicalSpace X] [Space X]
 /-- A chosen isometric representation for solder components. -/
 class OrthogonalAction (G : Type*) [Group G] [TopologicalSpace G] [Space G]
     (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V] where
+  /-- Hom of `OrthogonalAction`, of type `G →G (V ≃L[ℝ] V)`. -/
   hom : G →G (V ≃L[ℝ] V)
   iso : ∀ a x y, Gram.std V (hom a x) (hom a y) = Gram.std V x y
 
@@ -39,6 +40,7 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [Space G]
   {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [OrthogonalAction G V]
 
 variable (G V) in
+/-- Abbreviation for `OrthogonalAction.hom`. -/
 abbrev OrthogonalAction.rot : G →G (V ≃L[ℝ] V) := OrthogonalAction.hom
 
 /-- Rotate solder components. -/
@@ -49,9 +51,13 @@ namespace Bundle
 
 variable (P : Bundle X G) (n : ℕ∞) (θ : Solder X V)
 
+/-- Abbreviation for `θ.RegularWithin (P.push (OrthogonalAction.rot G V)) n`. -/
 abbrev SmoothSolderWithin := θ.RegularWithin (P.push (OrthogonalAction.rot G V)) n
+/-- Abbreviation for `θ.RegularAt (P.push (OrthogonalAction.rot G V)) n`. -/
 abbrev SmoothSolderAt := θ.RegularAt (P.push (OrthogonalAction.rot G V)) n
+/-- Abbreviation for `θ.RegularOn (P.push (OrthogonalAction.rot G V)) n`. -/
 abbrev SmoothSolderOn := θ.RegularOn (P.push (OrthogonalAction.rot G V)) n
+/-- Abbreviation for `θ.Regular (P.push (OrthogonalAction.rot G V)) n`. -/
 abbrev SmoothSolder := θ.Regular (P.push (OrthogonalAction.rot G V)) n
 
 end Bundle
@@ -61,4 +67,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

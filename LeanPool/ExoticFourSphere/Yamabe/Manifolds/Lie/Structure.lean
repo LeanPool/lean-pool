@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.SmoothHom
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 
-namespace OAI
-
 /-!
 # Exponential coordinates for smooth groups
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -27,11 +27,14 @@ a smooth exponential from the chosen Banach space `Lie`, respecting scalar
 addition along lines, and a smooth (local at the identity) inverse. -/
 structure LieData (G : Type u) [Group G] [TopologicalSpace G] [Space G]
     extends SmoothGroup G, Unparameterized G where
+  /-- Lie of `LieData`, of type `Type u`. -/
   Lie : Type u
   [lieNorm : NormedAddCommGroup Lie]
   [lieSpace : NormedSpace ℝ Lie]
   [lieComplete : CompleteSpace Lie]
+  /-- Exp of `LieData`, of type `Lie → G`. -/
   exp : Lie → G
+  /-- Log of `LieData`, of type `G → Lie`. -/
   log : G → Lie
   smooth_exp : Smooth ⊤ exp
   smoothAt_log : SmoothAt ⊤ log 1
@@ -56,7 +59,9 @@ structure LieData.ValidChartDomain (d : LieData G) (mark : G → G) : Prop where
 Construct with `LieGroup.of` from data in `LieData`. -/
 class LieGroup (G : Type*) [outParam (Group G)] [outParam (TopologicalSpace G)]
     [outParam (Space G)] where
+  /-- Data of `LieGroup`, of type `LieData G`. -/
   data : LieData G
+  /-- Mark of `LieGroup`, of type `G → G`. -/
   mark : G → G
   valid_domain : data.ValidChartDomain mark
 attribute [reducible] LieGroup.data
@@ -106,4 +111,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

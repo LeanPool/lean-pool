@@ -9,19 +9,19 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.TriplePoints
 
 /-! Dimension bounds for sets covered by countably many parametrized images. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
 variable {W X Y Z : Type}
- [TopologicalSpace W] [SmoothRetract W] [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y] [TopologicalSpace Z] [SmoothRetract Z]
+ [TopologicalSpace W] [SmoothRetract W] [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace
+   Y] [SmoothRetract Y] [TopologicalSpace Z] [SmoothRetract Z]
 
 /-- Entire map, only used at smooth points. -/
 structure ParametrizedMap (Y : Type) where
@@ -66,7 +66,8 @@ lemma CountablyParametrized.union (a : CountablyParametrized n K)
 
 lemma countablyParametrized_source {R : Set X} (f : X → Y) (a :∀ x ∈ R, SmoothAt f x)
     (b :∀ x ∈ R, localDim x ≤ n) : CountablyParametrized n (f '' R) :=
- ⟨_, countable_singleton (parametrizeMap f), by rintro _ ⟨x, m, rfl⟩; exact ⟨_, rfl, x, a _ m, b _ m, rfl⟩⟩
+ ⟨_, countable_singleton (parametrizeMap f), by rintro _ ⟨x, m, rfl⟩; exact ⟨_, rfl, x, a _ m,
+   b _ m, rfl⟩⟩
 
 lemma CountablyParametrized.image (i : CountablyParametrized n K) (f : Y → Z)
     (a :∀ x ∈ K, SmoothAt f x) : CountablyParametrized n (f '' K) := by
@@ -76,14 +77,16 @@ lemma CountablyParametrized.image (i : CountablyParametrized n K) (f : Y → Z)
  obtain ⟨q, c, y, s, t, rfl⟩ := d x m
  exact ⟨_, ⟨q, c, rfl⟩, y, s.thenComp (a _ m), t, rfl⟩
 
-lemma _root_.OAI.DifferentialTopology.countablyParametrized (a : K.Countable) : CountablyParametrized n K := by
+lemma _root_.ExoticFourSphere.DifferentialTopology.countablyParametrized (a : K.Countable)
+  : CountablyParametrized n K := by
  refine ⟨_, a.image (fun y => parametrizeMap (fun _ : Fin 0 → ℝ => y)),?_⟩
  intro y m; refine ⟨_, ⟨y, m, rfl⟩, (0 : Fin 0 → ℝ), SmoothAt.const ..,?_, rfl⟩
  show localDim (0 : Fin 0 → ℝ) ≤ _
  rw[localDim_eq_finrank, finrank_zero_iff.2 (by infer_instance)]; exact Nat.zero_le _
 
 lemma countablyParametrized_biUnion {α : Type*} {A : Set α} {K : α → Set Y}
-    (a : A.Countable) (h :∀ i ∈ A, CountablyParametrized n (K i)) : CountablyParametrized n (⋃i ∈ A, K i) := by
+    (a : A.Countable) (h :∀ i ∈ A, CountablyParametrized n (K i))
+      : CountablyParametrized n (⋃i ∈ A, K i) := by
  choose U b c using h
  refine ⟨_, a.biUnion b,?_⟩
  intro y v
@@ -102,7 +105,8 @@ lemma CountablyParametrized.prod {L : Set Z} (a : CountablyParametrized n K)
  rintro ⟨y, z⟩ ⟨k, l⟩
  obtain ⟨p, c, x, s, d, e⟩ := u _ k
  obtain ⟨q, b, w, t, h, g⟩ := v _ l
- exact ⟨_, ⟨(p, q), ⟨c, b⟩, rfl⟩, (x, w), s.split t, (localDim_split _).trans_le (add_le_add d h), Prod.ext e g⟩
+ exact ⟨_, ⟨(p, q), ⟨c, b⟩, rfl⟩, (x, w), s.split t, (localDim_split _).trans_le (add_le_add d
+   h), Prod.ext e g⟩
 
 lemma local_countablyParametrized (a :∀ x ∈ K,∃ s ∈ 𝓝[K] x, CountablyParametrized n s) :
     CountablyParametrized n K := by
@@ -121,10 +125,10 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere
 
 namespace Set.Countable
 
-export OAI.DifferentialTopology (countablyParametrized)
+export ExoticFourSphere.DifferentialTopology (countablyParametrized)
 
 end Set.Countable

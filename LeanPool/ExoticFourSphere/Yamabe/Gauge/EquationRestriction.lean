@@ -23,8 +23,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Adjoint
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 
-namespace OAI
-
 /-!
 # Restriction intertwines equations and gauge actions
 
@@ -38,9 +36,10 @@ Once we have maps with the prescribed formulas for values, the functorial
 identities follow directly there.
 -/
 
+namespace ExoticFourSphere
+
 public noncomputable section
 
-set_option autoImplicit false
 
 namespace Yamabe.Gauge.Restriction
 open Yamabe.Manifolds Yamabe.Sobolev Yamabe.Monopole
@@ -99,40 +98,52 @@ variable {r : Restriction B₁ B₂}
 variable {q₁ : Equation X₁} {q₂ : Equation X₂}
 
 omit [FiniteDimensional ℝ E₁] [DimensionLEFour E₁] [T2Space X₁] [SecondCountableTopology X₁]
-    [LocallyCompactSpace X₁] [Unparameterized X₁] [RegularModel X₁ ⊤] [FiniteDimensional ℝ E₂] [DimensionLEFour E₂] [T2Space
-    X₂] [SecondCountableTopology X₂] [LocallyCompactSpace X₂] [Unparameterized X₂] [RegularModel X₂ ⊤] [CompactSpace
+    [LocallyCompactSpace X₁] [Unparameterized X₁] [RegularModel X₁ ⊤] [FiniteDimensional ℝ E₂]
+      [DimensionLEFour E₂] [T2Space
+    X₂] [SecondCountableTopology X₂] [LocallyCompactSpace X₂] [Unparameterized X₂] [RegularModel
+      X₂ ⊤] [CompactSpace
     X₁] [CompactSpace X₂] [Fact (B₁.Regular ⊤)] in
 private lemma pull_bundle_good (hr : r.Regular) : (B₂.pull r.f).Regular ⊤ :=
   (bundle_good B₂).pull hr.sm
 
 omit [FiniteDimensional ℝ E₁] [DimensionLEFour E₁] [T2Space X₁] [SecondCountableTopology X₁]
-    [LocallyCompactSpace X₁] [Unparameterized X₁] [RegularModel X₁ ⊤] [FiniteDimensional ℝ E₂] [DimensionLEFour E₂] [T2Space
-    X₂] [SecondCountableTopology X₂] [LocallyCompactSpace X₂] [Unparameterized X₂] [RegularModel X₂ ⊤] [CompactSpace
+    [LocallyCompactSpace X₁] [Unparameterized X₁] [RegularModel X₁ ⊤] [FiniteDimensional ℝ E₂]
+      [DimensionLEFour E₂] [T2Space
+    X₂] [SecondCountableTopology X₂] [LocallyCompactSpace X₂] [Unparameterized X₂] [RegularModel
+      X₂ ⊤] [CompactSpace
     X₁] [CompactSpace X₂] [Fact (B₁.Regular ⊤)] [Fact (B₂.Regular ⊤)] in
 private lemma rot_smoothBundleMap (hr : r.Regular) :
     (B₂.rotationBundle.pull r.f).SmoothBundleMap B₁.rotationBundle ⊤ (SpinGaugeGroup.rot ∘ r.u) :=
   hr.hsm.push SpinGaugeGroup.rot
 
-omit [DimensionLEFour E₁] [T2Space X₁] [SecondCountableTopology X₁] [LocallyCompactSpace X₁] [Unparameterized X₁]
-    [RegularModel X₁ ⊤] [DimensionLEFour E₂] [T2Space X₂] [SecondCountableTopology X₂] [LocallyCompactSpace X₂]
-    [Unparameterized X₂] [RegularModel X₂ ⊤] [CompactSpace X₁] [CompactSpace X₂] [Fact (B₁.Regular ⊤)] [Fact (B₂.Regular
+omit [DimensionLEFour E₁] [T2Space X₁] [SecondCountableTopology X₁] [LocallyCompactSpace X₁]
+  [Unparameterized X₁]
+    [RegularModel X₁ ⊤] [DimensionLEFour E₂] [T2Space X₂] [SecondCountableTopology X₂]
+      [LocallyCompactSpace X₂]
+    [Unparameterized X₂] [RegularModel X₂ ⊤] [CompactSpace X₁] [CompactSpace X₂] [Fact
+      (B₁.Regular ⊤)] [Fact (B₂.Regular
     ⊤)] in
 private lemma diff_inv (hr : r.Regular) (x : X₁) : (diff r.f x).IsInvertible :=
   ⟨ContinuousLinearEquiv.ofBijective _
     (LinearMap.ker_eq_bot.mpr (hr.bij x).injective)
     (LinearMap.range_eq_top.mpr (hr.bij x).surjective), rfl⟩
 
-omit [DimensionLEFour E₁] [T2Space X₁] [SecondCountableTopology X₁] [LocallyCompactSpace X₁] [Unparameterized X₁]
-    [DimensionLEFour E₂] [T2Space X₂] [SecondCountableTopology X₂] [LocallyCompactSpace X₂] [Unparameterized X₂]
+omit [DimensionLEFour E₁] [T2Space X₁] [SecondCountableTopology X₁] [LocallyCompactSpace X₁]
+  [Unparameterized X₁]
+    [DimensionLEFour E₂] [T2Space X₂] [SecondCountableTopology X₂] [LocallyCompactSpace X₂]
+      [Unparameterized X₂]
     [CompactSpace X₁] [CompactSpace X₂] [Fact (B₁.Regular ⊤)] in
 private lemma good_pull (hr : r.Regular) (hq : q₂.RegularBackground B₂.rotationBundle) :
     (q₂.pull r.f).RegularBackground (B₂.rotationBundle.pull r.f) :=
   hq.pull hr.sm (diff_inv hr) (rot_good B₂)
 
-omit [DimensionLEFour E₁] [T2Space X₁] [SecondCountableTopology X₁] [LocallyCompactSpace X₁] [Unparameterized X₁]
-    [DimensionLEFour E₂] [T2Space X₂] [SecondCountableTopology X₂] [LocallyCompactSpace X₂] [Unparameterized X₂]
+omit [DimensionLEFour E₁] [T2Space X₁] [SecondCountableTopology X₁] [LocallyCompactSpace X₁]
+  [Unparameterized X₁]
+    [DimensionLEFour E₂] [T2Space X₂] [SecondCountableTopology X₂] [LocallyCompactSpace X₂]
+      [Unparameterized X₂]
     [CompactSpace X₁] [CompactSpace X₂] in
-theorem Regular.good (hr : r.Regular) (hf : r.Fits q₁ q₂) (hq : q₂.RegularBackground B₂.rotationBundle) :
+theorem Regular.good (hr : r.Regular) (hf : r.Fits q₁ q₂) (hq : q₂.RegularBackground
+  B₂.rotationBundle) :
     q₁.RegularBackground B₁.rotationBundle := by
   rw [hf]
   exact (good_pull hr hq).frame
@@ -148,11 +159,14 @@ private lemma xmix_rawX (hr : r.Regular) {m : ℕ} [HighOrder m] (x : Configurat
     (p : X₁) :
     B₁.MixedConfig ⊤ m (rawX r) x p := by
   have h := (xMix_cfg x (r.f p)).pull (bundle_good B₂ _) (hr.sm p) (hr.bij p).surjective
-  exact h.act (pull_bundle_good hr p) (bundle_good B₁ p) (Bundle.SmoothBundleMapAt.mixedMapWithin (hr.hsm p))
+  exact h.act (pull_bundle_good hr p) (bundle_good B₁ p)
+    (Bundle.SmoothBundleMapAt.mixedMapWithin (hr.hsm p))
 
 omit [FiniteDimensional ℝ E₁] [DimensionLEFour E₁] [T2Space X₁] [SecondCountableTopology X₁]
-    [LocallyCompactSpace X₁] [Unparameterized X₁] [RegularModel X₁ ⊤] [FiniteDimensional ℝ E₂] [DimensionLEFour E₂] [T2Space
-    X₂] [SecondCountableTopology X₂] [LocallyCompactSpace X₂] [Unparameterized X₂] [RegularModel X₂ ⊤] [CompactSpace
+    [LocallyCompactSpace X₁] [Unparameterized X₁] [RegularModel X₁ ⊤] [FiniteDimensional ℝ E₂]
+      [DimensionLEFour E₂] [T2Space
+    X₂] [SecondCountableTopology X₂] [LocallyCompactSpace X₂] [Unparameterized X₂] [RegularModel
+      X₂ ⊤] [CompactSpace
     X₁] [CompactSpace X₂] [Fact (B₁.Regular ⊤)] [Fact (B₂.Regular ⊤)] in
 private lemma diff_rawX {m : ℕ} (x y : ConfigurationSpace B₂ m) :
     rawX r (x + y) - rawX r x =
@@ -163,8 +177,10 @@ private lemma diff_rawX {m : ℕ} (x y : ConfigurationSpace B₂ m) :
   rw [Configuration.pullW_add, add_sub_cancel_left]
 
 private lemma exists_pullbackConfig (hr : r.Regular) (m : ℕ) [HighOrder m] :
-    ∃ F : ConfigurationSpace B₂ m →ᴬ[ℝ] ConfigurationSpace B₁ m, ∀ x, configuration (F x) = rawX r x := by
-  let f : ConfigurationSpace B₂ m → ConfigurationSpace B₁ m := fun x => toConfigurationSpace B₁ m (rawX r x)
+    ∃ F : ConfigurationSpace B₂ m →ᴬ[ℝ] ConfigurationSpace B₁ m, ∀ x, configuration (F x)
+      = rawX r x := by
+  let f : ConfigurationSpace B₂ m → ConfigurationSpace B₁ m := fun x =>
+    toConfigurationSpace B₁ m (rawX r x)
   have hf : Smooth ⊤ f := fun x => (xMix_iff.mp (xmix_rawX hr x)).2
   have he (x) : configuration (f x) = rawX r x :=
     config_toConfigurationSpace (xMix_iff.mp (xmix_rawX hr x)).1.self_of_nhds
@@ -174,13 +190,16 @@ private lemma exists_pullbackConfig (hr : r.Regular) (m : ℕ) [HighOrder m] :
   obtain ⟨F, hF⟩ := exists_cam hf.continuous ha
   exact ⟨F, fun x => by rw [hF, he]⟩
 
-theorem Regular.config_pullbackConfig (hr : r.Regular) (m : ℕ) [HighOrder m] (x : ConfigurationSpace B₂ m) :
-    configuration (r.pullbackConfig m x) = (B₂.pull r.f).act B₁ r.u (Configuration.pull r.f (configuration x)) :=
+theorem Regular.config_pullbackConfig (hr : r.Regular) (m : ℕ) [HighOrder m] (x
+  : ConfigurationSpace B₂ m) :
+    configuration (r.pullbackConfig m x) = (B₂.pull r.f).act B₁ r.u (Configuration.pull r.f
+      (configuration x)) :=
   Classical.epsilon_spec (exists_pullbackConfig hr m) x
 
 theorem Regular.contLinear_pullbackConfig_val (hr : r.Regular) (m : ℕ) [HighOrder m]
     (x : ConfigurationSpace B₂ m) :
-    ((r.pullbackConfig m).contLinear x).val = Configuration.linAct r.u (Configuration.pull r.f x.val) := by
+    ((r.pullbackConfig m).contLinear x).val = Configuration.linAct r.u (Configuration.pull r.f
+      x.val) := by
   rw [← diff_rawX (r := r) (0 : ConfigurationSpace B₂ m) x, zero_add]
   have h : (r.pullbackConfig m).contLinear x = r.pullbackConfig m x - r.pullbackConfig m 0 := by
     simpa only [vsub_eq_sub, sub_zero] using (r.pullbackConfig m).contLinear_map_vsub x 0
@@ -197,11 +216,13 @@ private lemma sobolev_rawY (hr : r.Regular) {m : ℕ} [HighOrder m] (y : OutputS
     y.property.pull h₂ hr.sm hr.bij
   have h₁₂ : (B₂.pull r.f).equationTarget.Regular ⊤ := h₂.pull hr.sm
   refine (Bundle.sob_iff h₁).mpr fun p => ?_
-  exact ((Bundle.sob_iff h₁₂).mp h' p).output_act (Bundle.SmoothBundleMapAt.mixedMapWithin (hr.hsm p))
+  exact ((Bundle.sob_iff h₁₂).mp h' p).output_act (Bundle.SmoothBundleMapAt.mixedMapWithin
+    (hr.hsm p))
 
 private lemma exists_pullbackOutput (hr : r.Regular) (m : ℕ) [HighOrder m] :
     ∃ F : OutputSpace B₂ m →L[ℝ] OutputSpace B₁ m, ∀ y, (F y).val = Output.act r.u (y.val ∘ r.f) :=
-  ⟨HilbertSections.lift (fun p => (SpinGaugeGroup.out (r.u p)).toContinuousLinearMap.comp (HilbertSections.eval (r.f p)))
+  ⟨HilbertSections.lift (fun p => (SpinGaugeGroup.out (r.u p)).toContinuousLinearMap.comp
+    (HilbertSections.eval (r.f p)))
      (sobolev_rawY hr),
    fun _ => rfl⟩
 
@@ -214,7 +235,8 @@ theorem Regular.pullbackOutput_val (hr : r.Regular) (m : ℕ) [HighOrder m] (y :
 -- The local mixed regularity criterion proves simultaneously that the raw gauge
 -- formula defines a Sobolev gauge and is smooth in the input gauge.
 private lemma exists_pullbackGauge (hr : r.Regular) (m : ℕ) [HighOrder m] :
-    ∃ F : SobolevGaugeGroup B₂ m →G SobolevGaugeGroup B₁ m, ∀ g, (F g).val = r.u * (g.val ∘ r.f) * r.u⁻¹ := by
+    ∃ F : SobolevGaugeGroup B₂ m →G SobolevGaugeGroup B₁ m, ∀ g, (F g).val = r.u * (g.val ∘ r.f)
+      * r.u⁻¹ := by
   let raw (g : SobolevGaugeGroup B₂ m) := r.u * (g.val ∘ r.f) * r.u⁻¹
   have hrot (g) (p) : SpinGaugeGroup.rot (raw g p) = 1 := by
     simp only [raw, Pi.mul_apply, Pi.inv_apply, Function.comp_apply,
@@ -239,13 +261,15 @@ private lemma exists_pullbackGauge (hr : r.Regular) (m : ℕ) [HighOrder m] :
     exact map_mul (SmoothGroupHom.conj (r.u p)) (g (r.f p)) (h (r.f p))
   exact ⟨⟨MonoidHom.mk' F mul, smooth⟩, val⟩
 
-theorem Regular.pullbackGauge_val (hr : r.Regular) (m : ℕ) [HighOrder m] (g : SobolevGaugeGroup B₂ m) :
+theorem Regular.pullbackGauge_val (hr : r.Regular) (m : ℕ) [HighOrder m] (g
+  : SobolevGaugeGroup B₂ m) :
     (r.pullbackGauge m g).val = r.u * (g.val ∘ r.f) * r.u⁻¹ :=
   Classical.epsilon_spec (exists_pullbackGauge hr m) g
 
 theorem Regular.dLie_pullbackGauge_val (hr : r.Regular) (m : ℕ) [HighOrder m]
     (ξ : B₂.gaugeAlgebraBundle.SobolevSections m) :
-    HilbertSections.val ((r.pullbackGauge m).dLie ξ) = fun p => SpinGaugeGroup.adGauge (r.u p) (ξ (r.f p)) := by
+    HilbertSections.val ((r.pullbackGauge m).dLie ξ) = fun p => SpinGaugeGroup.adGauge (r.u p)
+      (ξ (r.f p)) := by
   funext p
   -- Differentiate the intertwining relation for evaluation.
   have he : (SobolevGaugeGroup.eval p).comp (r.pullbackGauge m) =
@@ -253,7 +277,8 @@ theorem Regular.dLie_pullbackGauge_val (hr : r.Regular) (m : ℕ) [HighOrder m]
     SmoothGroupHom.ext fun g => congrFun (Regular.pullbackGauge_val hr m g) p
   have hd := congrArg (fun f => SmoothGroupHom.dLie f ξ) he
   rw [SmoothGroupHom.dLie_comp, SmoothGroupHom.dLie_comp, ContinuousLinearMap.comp_apply,
-    ContinuousLinearMap.comp_apply, SobolevGaugeGroup.dLie_eval, SobolevGaugeGroup.dLie_eval, SmoothGroupHom.dLie_conj] at hd
+    ContinuousLinearMap.comp_apply, SobolevGaugeGroup.dLie_eval, SobolevGaugeGroup.dLie_eval,
+      SmoothGroupHom.dLie_conj] at hd
   have proj := (congrArg SpinGaugeGroup.adj.dLie hd).trans (SpinGaugeGroup.adj.dLie_Ad (r.u p) _)
   rw [SpinGaugeGroup.dLie_adj] at proj
   exact proj
@@ -270,7 +295,8 @@ theorem Regular.pullbackOutput_lin (hr : r.Regular) (m : ℕ) [HighOrder m]
     r.pullbackOutput m ((outputRepresentation B₂ m).lin g y) =
       (outputRepresentation B₁ m).lin (r.pullbackGauge (m+2) g) (r.pullbackOutput m y) := by
   apply HilbertSections.val_injective
-  rw [Regular.pullbackOutput_val hr, outputRepresentation_lin, outputRepresentation_lin, Regular.pullbackOutput_val hr, ← Output.act_mul,
+  rw [Regular.pullbackOutput_val hr, outputRepresentation_lin, outputRepresentation_lin,
+    Regular.pullbackOutput_val hr, ← Output.act_mul,
     pullbackGauge_relation hr, Output.act_mul]
   rfl
 
@@ -284,7 +310,8 @@ theorem Regular.pullbackConfig_act (hr : r.Regular) (m : ℕ) [HighOrder m]
     r.pullbackConfig m ((configurationAction B₂ m).act g x) =
       (configurationAction B₁ m).act (r.pullbackGauge (m+1) g) (r.pullbackConfig m x) := by
   apply config_injective
-  rw [Regular.config_pullbackConfig hr, config_configurationAction_act, config_configurationAction_act, Regular.config_pullbackConfig hr]
+  rw [Regular.config_pullbackConfig hr, config_configurationAction_act,
+    config_configurationAction_act, Regular.config_pullbackConfig hr]
   have hf : Smooth 1 r.f := hr.sm.of_le le_top
   have hB : (B₂.pull r.f).Regular 1 := (pull_bundle_good hr).of_le le_top
   have hC : B₁.Regular 1 := (bundle_good B₁).of_le le_top
@@ -296,15 +323,20 @@ theorem Regular.pullbackConfig_act (hr : r.Regular) (m : ℕ) [HighOrder m]
 theorem Regular.Q_pullbackConfig (hr : r.Regular) (hf : r.Fits q₁ q₂)
     (hq : q₂.RegularBackground B₂.rotationBundle)
     (m : ℕ) [HighOrder m] (x : ConfigurationSpace B₂ (m+1)) :
-    monopoleMap B₁ q₁ m (r.pullbackConfig (m+1) x) = r.pullbackOutput m (monopoleMap B₂ q₂ m x) := by
+    monopoleMap B₁ q₁ m (r.pullbackConfig (m+1) x) = r.pullbackOutput m (monopoleMap B₂ q₂ m x)
+      := by
   apply HilbertSections.val_injective
-  rw [Q_val B₁ m (Regular.good hr hf hq), Regular.pullbackOutput_val hr, Q_val B₂ m hq, Regular.config_pullbackConfig hr]
-  have he : q₁ = (q₂.pull r.f).frame (B₂.pull r.f).rotationBundle B₁.rotationBundle (SpinGaugeGroup.rot ∘ r.u) := hf
+  rw [Q_val B₁ m (Regular.good hr hf hq), Regular.pullbackOutput_val hr, Q_val B₂ m hq,
+    Regular.config_pullbackConfig hr]
+  have he : q₁ = (q₂.pull r.f).frame (B₂.pull r.f).rotationBundle B₁.rotationBundle
+    (SpinGaugeGroup.rot ∘ r.u) := hf
   have hq' : (q₂.pull r.f).RegularBackground (B₂.pull r.f).rotationBundle := good_pull hr hq
   rw [he]
-  have hx : B₂.SmoothConfig 1 (configuration x) := fun p => Bundle.SmoothConfigWithin.of_le (xSm_cfg x p) (by decide)
+  have hx : B₂.SmoothConfig 1 (configuration x) := fun p => Bundle.SmoothConfigWithin.of_le
+    (xSm_cfg x p) (by decide)
   have hx' := hx.pull (hr.sm.of_le le_top) ((bundle_good B₂).of_le le_top)
-  trans Output.act r.u ((q₂.pull r.f).operator (B₂.pull r.f) (Configuration.pull r.f (configuration x)))
+  trans Output.act r.u ((q₂.pull r.f).operator (B₂.pull r.f) (Configuration.pull r.f
+    (configuration x)))
   · exact Equation.operator_frame hq' ((pull_bundle_good hr).of_le le_top)
       ((bundle_good B₁).of_le le_top) (hr.hsm.of_le le_top) hx'
   rw [Equation.operator_pull (hr.sm.of_le le_top) (diff_inv hr)
@@ -319,10 +351,13 @@ variable {s : Restriction B₂ B₃}
 variable {q₃ : Equation X₃}
 
 omit [FiniteDimensional ℝ E₁] [DimensionLEFour E₁] [T2Space X₁] [SecondCountableTopology X₁]
-    [LocallyCompactSpace X₁] [Unparameterized X₁] [FiniteDimensional ℝ E₂] [DimensionLEFour E₂] [T2Space X₂]
+    [LocallyCompactSpace X₁] [Unparameterized X₁] [FiniteDimensional ℝ E₂] [DimensionLEFour E₂]
+      [T2Space X₂]
     [SecondCountableTopology X₂] [LocallyCompactSpace X₂] [Unparameterized X₂] [CompactSpace X₁]
-    [CompactSpace X₂] [Fact (B₁.Regular ⊤)] [Fact (B₂.Regular ⊤)] [FiniteDimensional ℝ E₃] [DimensionLEFour E₃]
-    [T2Space X₃] [SecondCountableTopology X₃] [LocallyCompactSpace X₃] [Unparameterized X₃] [CompactSpace
+    [CompactSpace X₂] [Fact (B₁.Regular ⊤)] [Fact (B₂.Regular ⊤)] [FiniteDimensional ℝ E₃]
+      [DimensionLEFour E₃]
+    [T2Space X₃] [SecondCountableTopology X₃] [LocallyCompactSpace X₃] [Unparameterized X₃]
+      [CompactSpace
     X₃] [Fact (B₃.Regular ⊤)] in
 theorem Regular.comp (hs : s.Regular) (hr : r.Regular) : (s.comp r).Regular where
   sm := hs.sm.comp hr.sm
@@ -333,9 +368,11 @@ theorem Regular.comp (hs : s.Regular) (hr : r.Regular) : (s.comp r).Regular wher
   hsm := hr.hsm.mul (hs.hsm.pull hr.sm)
 
 omit [FiniteDimensional ℝ E₁] [DimensionLEFour E₁] [T2Space X₁] [SecondCountableTopology X₁]
-    [LocallyCompactSpace X₁] [Unparameterized X₁] [FiniteDimensional ℝ E₂] [DimensionLEFour E₂] [T2Space X₂]
+    [LocallyCompactSpace X₁] [Unparameterized X₁] [FiniteDimensional ℝ E₂] [DimensionLEFour E₂]
+      [T2Space X₂]
     [SecondCountableTopology X₂] [LocallyCompactSpace X₂] [Unparameterized X₂] [CompactSpace X₁]
-    [CompactSpace X₂] [FiniteDimensional ℝ E₃] [DimensionLEFour E₃] [T2Space X₃] [SecondCountableTopology
+    [CompactSpace X₂] [FiniteDimensional ℝ E₃] [DimensionLEFour E₃] [T2Space X₃]
+      [SecondCountableTopology
     X₃] [LocallyCompactSpace X₃] [Unparameterized X₃] [CompactSpace X₃] in
 theorem Regular.fits_comp (hs : s.Regular) (hr : r.Regular)
     (hs' : s.Fits q₂ q₃) (hr' : r.Fits q₁ q₂) :
@@ -358,7 +395,8 @@ theorem Regular.pullbackConfig_comp (hs : s.Regular) (hr : r.Regular) (m : ℕ) 
     (s.comp r).pullbackConfig m = (r.pullbackConfig m).comp (s.pullbackConfig m) := by
   apply ContinuousAffineMap.ext; intro x
   apply config_injective
-  rw [Regular.config_pullbackConfig (Regular.comp hs hr), ContinuousAffineMap.comp_apply, Regular.config_pullbackConfig hr,
+  rw [Regular.config_pullbackConfig (Regular.comp hs hr), ContinuousAffineMap.comp_apply,
+    Regular.config_pullbackConfig hr,
     Regular.config_pullbackConfig hs]
   have hr1 : Smooth 1 r.f := hr.sm.of_le le_top
   rw [Bundle.pull_act hr1 (hs.hsm.of_le le_top)]
@@ -373,14 +411,16 @@ theorem Regular.pullbackOutput_comp (hs : s.Regular) (hr : r.Regular) (m : ℕ) 
     (s.comp r).pullbackOutput m = (r.pullbackOutput m).comp (s.pullbackOutput m) := by
   apply ContinuousLinearMap.ext; intro y
   apply HilbertSections.val_injective
-  rw [Regular.pullbackOutput_val (Regular.comp hs hr), ContinuousLinearMap.comp_apply, Regular.pullbackOutput_val hr, Regular.pullbackOutput_val hs]
+  rw [Regular.pullbackOutput_val (Regular.comp hs hr), ContinuousLinearMap.comp_apply,
+    Regular.pullbackOutput_val hr, Regular.pullbackOutput_val hs]
   exact Output.act_mul r.u (s.u ∘ r.f) _
 
 theorem Regular.pullbackGauge_comp (hs : s.Regular) (hr : r.Regular) (m : ℕ) [HighOrder m] :
     (s.comp r).pullbackGauge m = (r.pullbackGauge m).comp (s.pullbackGauge m) := by
   apply SmoothGroupHom.ext; intro g
   apply SobolevGaugeGroup.val_injective
-  rw [Regular.pullbackGauge_val (Regular.comp hs hr), SmoothGroupHom.comp_apply, Regular.pullbackGauge_val hr, Regular.pullbackGauge_val hs]
+  rw [Regular.pullbackGauge_val (Regular.comp hs hr), SmoothGroupHom.comp_apply,
+    Regular.pullbackGauge_val hr, Regular.pullbackGauge_val hs]
   funext p
   simp only [Restriction.comp, Pi.mul_apply, Pi.inv_apply, Function.comp_apply,
     mul_inv_rev, mul_assoc]
@@ -396,7 +436,8 @@ variable {B₁ B₂ : Bundle X SpinGaugeGroup}
 variable {u : X → SpinGaugeGroup}
 
 omit [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [Unparameterized X] [CompactSpace X] [Fact (B₁.Regular ⊤)] [Fact (B₂.Regular ⊤)] in
+    [LocallyCompactSpace X] [Unparameterized X] [CompactSpace X] [Fact (B₁.Regular ⊤)] [Fact
+      (B₂.Regular ⊤)] in
 theorem ok_vertical (hu : B₂.SmoothBundleMap B₁ ⊤ u) :
     (vertical B₁ B₂ u).Regular where
   sm := smooth_id
@@ -407,12 +448,14 @@ theorem ok_vertical (hu : B₂.SmoothBundleMap B₁ ⊤ u) :
   hsm := hu
 
 omit [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [Unparameterized X] [CompactSpace X] [Fact (B₁.Regular ⊤)] [Fact (B₂.Regular ⊤)] in
+    [LocallyCompactSpace X] [Unparameterized X] [CompactSpace X] [Fact (B₁.Regular ⊤)] [Fact
+      (B₂.Regular ⊤)] in
 theorem fits_vertical (hu : B₂.Gauge B₁ ⊤ u) (he : B₂.rotationBundle = B₁.rotationBundle)
     (q : Equation X) :
     (vertical B₁ B₂ u).Fits q q := by
   change q = (q.pull _root_.id).frame B₂.rotationBundle B₁.rotationBundle (SpinGaugeGroup.rot ∘ u)
-  rw [Equation.pull_id, he, show SpinGaugeGroup.rot ∘ u = 1 from funext hu.rotationBundle, Equation.frame_one]
+  rw [Equation.pull_id, he, show SpinGaugeGroup.rot ∘ u = 1 from funext hu.rotationBundle,
+    Equation.frame_one]
 
 theorem config_pullbackConfig_vertical (hu : B₂.SmoothBundleMap B₁ ⊤ u) (m : ℕ) [HighOrder m]
     (x : ConfigurationSpace B₂ m) :
@@ -437,12 +480,14 @@ theorem fits_id (q : Equation X) : (Restriction.id B).Fits q q :=
 theorem pullbackConfig_id (m : ℕ) [HighOrder m] :
     (Restriction.id B).pullbackConfig m = ContinuousAffineMap.id ℝ (ConfigurationSpace B m) := by
   apply ContinuousAffineMap.ext; intro x
-  exact config_injective ((config_pullbackConfig_vertical Bundle.smoothBundleMap_one m x).trans (Bundle.act_one B _))
+  exact config_injective ((config_pullbackConfig_vertical Bundle.smoothBundleMap_one m x).trans
+    (Bundle.act_one B _))
 
 theorem pullbackOutput_id (m : ℕ) [HighOrder m] :
     (Restriction.id B).pullbackOutput m = ContinuousLinearMap.id ℝ (OutputSpace B m) := by
   apply ContinuousLinearMap.ext; intro y
-  exact HilbertSections.val_injective ((Regular.pullbackOutput_val (ok_id B) m y).trans (Output.act_one y.val))
+  exact HilbertSections.val_injective ((Regular.pullbackOutput_val (ok_id B) m y).trans
+    (Output.act_one y.val))
 
 theorem pullbackGauge_id (m : ℕ) [HighOrder m] :
     (Restriction.id B).pullbackGauge m = SmoothGroupHom.id (SobolevGaugeGroup B m) := by
@@ -456,4 +501,4 @@ end Yamabe.Gauge.Restriction
 
 end
 
-end OAI
+end ExoticFourSphere

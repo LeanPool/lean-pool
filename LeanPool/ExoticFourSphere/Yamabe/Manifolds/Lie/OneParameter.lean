@@ -7,11 +7,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Exponential
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-namespace OAI
-
 /-!
 # Vector groups and one-parameter subgroups
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -35,7 +35,8 @@ lemma SmoothWithin.ofAdd {f : X → Y} {s : Set X} {x : X} (hf : SmoothWithin n 
     SmoothWithin n (fun x => Multiplicative.ofAdd (f x)) s x := hf
 
 @[jet]
-lemma SmoothWithin.toAdd {f : X → Multiplicative Y} {s : Set X} {x : X} (hf : SmoothWithin n f s x) :
+lemma SmoothWithin.toAdd {f : X → Multiplicative Y} {s : Set X} {x : X} (hf
+  : SmoothWithin n f s x) :
     SmoothWithin n (fun x => Multiplicative.toAdd (f x)) s x := hf
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -131,4 +132,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

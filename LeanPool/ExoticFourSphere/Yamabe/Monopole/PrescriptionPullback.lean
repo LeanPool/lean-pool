@@ -10,14 +10,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.Represen
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.NonlinearMaps
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 
-namespace OAI
-
 /-!
 # Prescriptions
 
 Naturality under rotation, smoothness after combining, pullback, and operations.
 The results here don't require validity of any of the bundles.
 -/
+
+namespace ExoticFourSphere
 
 public section
 open scoped Yamabe.NormedInstances
@@ -175,7 +175,8 @@ theorem smooth_comb {B : Bundle X SpinGaugeGroup}
   no_congr (split_push _) hf.eqv hf.smooth
 
 theorem of_comb {B : Bundle X SpinGaugeGroup} (hf : ∀ x ∈ s, GaugeEquivariant ρ σ (f x))
-    (h : (B.push ρ).SmoothFiberMapOn (B.push σ) ⊤ f s) : SmoothEquivariantOn (B.push SpinGaugeGroup.rot) ρ σ f s :=
+    (h : (B.push ρ).SmoothFiberMapOn (B.push σ) ⊤ f s) : SmoothEquivariantOn (B.push
+      SpinGaugeGroup.rot) ρ σ f s :=
   ⟨hf, no_congr (split_push _).symm hf h⟩
 
 theorem comp (hf : SmoothEquivariantOn P ρ σ f s) {φ : Y → X} {u : Set Y}
@@ -261,4 +262,4 @@ end Yamabe.Monopole.Prescription
 
 end
 
-end OAI
+end ExoticFourSphere

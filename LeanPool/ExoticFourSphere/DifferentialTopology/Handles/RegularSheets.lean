@@ -8,12 +8,15 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.PatchMeridians
 public import LeanPool.ExoticFourSphere.DifferentialTopology.MovingPoints
 
-namespace OAI
+/-!
+# Handles: Regular Sheets
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -75,8 +78,10 @@ lemma exists_homotopy_near_compact [SmoothRetract X] {f : X → X}
     apply isCompact_Icc.eventually_uniform_on_compact
     intro t e
     have s : Continuous (fun p : X × ℝ => ((p.2, p.1), f p.1)) := by fun_prop
-    exact (s.tendsto (x, t)).eventually (SmoothAt.eventually (by dsimp; rw [d x m]; exact mix_smoothAt ..))
- refine ⟨_, isOpen_interior, fun _ m => i m, interpolateMaps id f, ⟨?_, mapsTo_univ _ _,?_,?_, by simp⟩⟩
+    exact (s.tendsto (x, t)).eventually (SmoothAt.eventually (by dsimp; rw [d x m]; exact
+      mix_smoothAt ..))
+ refine ⟨_, isOpen_interior, fun _ m => i m, interpolateMaps id f, ⟨?_, mapsTo_univ _ _,?_,?_,
+   by simp⟩⟩
  · intro z v
    exact (SmoothAt.continuousAt (interior_subset v.2 z.1 v.1) |>.comp
       (f := fun p : ℝ × X => ((p.1, p.2), f p.2)) (by fun_prop)).continuousWithinAt
@@ -113,7 +118,8 @@ lemma HasInessentialNeighborhood.range_hasInessentialNeighborhood [SmoothRetract
     (by rintro _ ⟨x, rfl⟩; exact congr_arg _ (e x)) (a.comp b)
  refine ⟨V, o, i, subset_univ _,?_⟩
  intro G _ H h p c l
- exact h.homotopicOn (p := p) w c l (t.trivialForAllTransports (b.comp c.continuous) (congr_arg r l) _
+ exact h.homotopicOn (p := p) w c l (t.trivialForAllTransports (b.comp c.continuous) (congr_arg
+   r l) _
      (h.pullback a.continuousOn (mapsTo_univ f _)))
 
 lemma HasInessentialNeighborhood.sphereExtensionProperty
@@ -127,4 +133,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

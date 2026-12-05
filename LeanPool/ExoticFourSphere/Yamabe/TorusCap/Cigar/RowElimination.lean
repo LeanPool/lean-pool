@@ -11,8 +11,6 @@ import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.ActionDifferential
 
-namespace OAI
-
 /-!
 # KernelElimination cap elimination
 
@@ -20,7 +18,7 @@ We first show isolation modulo Dirichlet gauge. Then we show the decoupled
 product is an acyclic extension, yielding degree equality.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 open Function Filter
@@ -84,7 +82,8 @@ lemma smooth (hc : c.IsEquivariantProblem) (hr : req.Valid row) :
   hc.contDiff_f.prodMk (hr.contDiff.comp hc.contDiff_tr)
 
 lemma near (hz : KernelElimination c req row z) (hc : c.IsEquivariantProblem) (hr : req.Valid row) :
-    ∀ᶠ y in 𝓝 z, c.equationWithTrace row y = 0 → ∃ g, c.gaugeTrace g = 1 ∧ c.action.act g z = y := by
+    ∀ᶠ y in 𝓝 z, c.equationWithTrace row y = 0 → ∃ g, c.gaugeTrace g = 1 ∧ c.action.act g z = y
+      := by
   obtain ⟨ac⟩ := hz.acyclic
   let o (ξ : Lie c.GaugeGroup) := c.action.act (Lie.exp c.GaugeGroup ξ) z
   have ho : o 0 = z := by simp only [o, Lie.exp_zero, AffineAction.one_act]
@@ -219,7 +218,8 @@ lemma injective_h : Injective (ρ).dLie := by
 /-- Lie algebra membership in coordinates. -/
 lemma mem (u : (Lie e.GaugeGroup × Lie c.GaugeGroup) × Lie w.GroupType) :
     u ∈ LiePullback.lieSub (e.prod c).gaugeTrace w.diag.traceHom ↔
-      e.gaugeTrace.dLie u.1.1 = w.traceHom.dLie u.2 ∧ c.gaugeTrace.dLie u.1.2 = w.traceHom.dLie u.2 := by
+      e.gaugeTrace.dLie u.1.1 = w.traceHom.dLie u.2 ∧ c.gaugeTrace.dLie u.1.2
+        = w.traceHom.dLie u.2 := by
   change (e.gaugeTrace.prodMap c.gaugeTrace).dLie u.1 = (w.traceHom.prod w.traceHom).dLie u.2 ↔ _
   rw [SmoothGroupHom.dLie_prodMap, SmoothGroupHom.dLie_prod]
   exact Prod.ext_iff
@@ -274,14 +274,16 @@ lemma gauge_injective (x) (ξ : Lie H) (h : r ((a').velocity (i x) ξ) = 0) :
 /-! ## The additional equation -/
 
 variable {m : ℤ}
-    (ht : Degree.FredholmEquation ((e.prod c).constrainedAction w.diag) ((e.prod c).constrainedRepresentation (re.diagProd req))
+    (ht : Degree.FredholmEquation ((e.prod c).constrainedAction w.diag) ((e.prod
+      c).constrainedRepresentation (re.diagProd req))
       ((e.prod c).equationWithTrace (Prod.map rowe row)) m)
     (hd : ContDiff ℝ ∞ (c.equationWithTrace row))
 
 include ht hd in
 lemma targetProjection (x v) :
     π (fderiv ℝ f' (i x) v) = fderiv ℝ (c.equationWithTrace row) z v.2 := by
-  have hs : π ∘ f' = (c.equationWithTrace row) ∘ (ContinuousLinearMap.snd ℝ e.Configurations c.Configurations) := rfl
+  have hs : π ∘ f' = (c.equationWithTrace row) ∘ (ContinuousLinearMap.snd ℝ e.Configurations
+    c.Configurations) := rfl
   have h₁ := (π).hasFDerivAt.comp (i x) (ht.sm.differentiable (by simp) _).hasFDerivAt
   rw [hs] at h₁
   have h₂ := (hd.differentiable (by simp) _).hasFDerivAt.comp (i x)
@@ -418,4 +420,4 @@ end Yamabe.TorusCap.Cigar.KernelElimination
 
 end
 
-end OAI
+end ExoticFourSphere

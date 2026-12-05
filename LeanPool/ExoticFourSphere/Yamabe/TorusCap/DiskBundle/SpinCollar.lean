@@ -8,9 +8,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.SpinFrame
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundleSpinAxialSymmetry
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinCore
 
-namespace OAI
+/-!
+# Disk Bundle: Spin Collar
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 @[expose] public section
 noncomputable section
@@ -33,7 +36,8 @@ def collar (p : Slope) (t : TorusAngles) (y : UnitAddCircle) : SpinGaugeGroup :=
   SpinGaugeGroup.proj0 (spin01 (circleLog y) * spin12 p, axialTransport t (p.nat * (circleLog y)))
 
 /-- Combined frame data on the cigar. -/
-abbrev framedSpinBundle (p : Slope) (t : TorusAngles) : FramedBundle DiskBundle Tor3 SpinGaugeGroup :=
+abbrev framedSpinBundle (p : Slope) (t : TorusAngles) : FramedBundle DiskBundle Tor3
+  SpinGaugeGroup :=
   ⟨1, fun z => collar p t (z.2 1)⟩
 
 end Yamabe.TorusCap.DiskBundle
@@ -42,4 +46,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

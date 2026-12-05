@@ -11,11 +11,11 @@ public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.Topology.Metrizable.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Cohomology.CochainSheaf
 
-namespace OAI
-
 /-!
 # Cochain descent along deck quotients
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -30,7 +30,8 @@ theorem descends (D : Type) [Group D] (p : C(E,B)) [MulAction D E]
     [ContinuousConstSMul D E] [MetrizableSpace B]
     (hp : IsLocalHomeomorph p) (hs : Surjective p)
     (hr : ∀ x y, p x = p y ↔ ∃ g : D, g • y = x)
-    (c : cochainComplex E) (hc : ∀ g : D, cochainComplex.pull ⟨(g • ·), continuous_const_smul g⟩ c = c) :
+    (c : cochainComplex E) (hc : ∀ g : D, cochainComplex.pull ⟨(g • ·),
+      continuous_const_smul g⟩ c = c) :
     ∃ b : cochainComplex B, cochainComplex.pull p b = c := by
   have loc (y : B) : ∃ U, IsOpen U ∧ y ∈ U ∧
       ∃ b, ∀ z, p z ∈ U → GermEq z (cochainComplex.pull p b) c := by
@@ -62,9 +63,9 @@ theorem descends (D : Type) [Group D] (p : C(E,B)) [MulAction D E]
 end Yamabe.Continuation.RationalCohomology.Orbit
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Cochain descent along deck quotients
@@ -91,4 +92,4 @@ end Yamabe.Continuation.RationalCohomology.Orbit
 
 end
 
-end OAI
+end ExoticFourSphere

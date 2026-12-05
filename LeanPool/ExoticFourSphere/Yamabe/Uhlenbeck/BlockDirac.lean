@@ -30,12 +30,11 @@ First we supply some algebra and notation for tuples; then the argument.
 
 -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 noncomputable section
 
-set_option autoImplicit false
 
 open scoped Yamabe.NormedInstances
 
@@ -250,7 +249,8 @@ theorem norm_sq (u : FourComponents E) : ‖u‖ ^ 2 = ∑ j, ‖u j‖ ^ 2 :=
   PiLp.norm_sq_eq_of_L2 ..
 
 omit [NormedSpace ℝ E] in
-theorem norm_pair_le {F : Type} [NormedAddCommGroup F] (x : FourComponents E) (y : FourComponents F) :
+theorem norm_pair_le {F : Type} [NormedAddCommGroup F] (x : FourComponents E) (y
+  : FourComponents F) :
     ‖mk (fun j => Pair.mk (x j) (y j))‖ ≤ ‖x‖ + ‖y‖ := by
   let w := mk (fun j => Pair.mk (x j) (y j))
   have h : ‖w‖ ^ 2 = ‖x‖ ^ 2 + ‖y‖ ^ 2 := by
@@ -282,7 +282,8 @@ variable (E : Type) [NormedAddCommGroup E]
   add := inner_add_left
   smul := fun _ _ _ => real_inner_smul_left ..
 
-@[expose, implicit_reducible] def ips [NormedSpace ℝ E] [HasInnerProduct E] : InnerProductSpace ℝ E where
+@[expose, implicit_reducible] def ips [NormedSpace ℝ E] [HasInnerProduct E]
+  : InnerProductSpace ℝ E where
   inner := ip
   norm_sq_eq_re_inner := norm_sq_eq
   conj_inner_symm := symm
@@ -513,7 +514,8 @@ def w (i : ι) (x : E4) : FourComponents (Pair Q (Lie G)) :=
   w := s.w
 
 structure Regular : Prop where
-  fields : ∀ᶠ i in s.l, RegularConnection (s.P i) (s.A i) s.dom ∧ SmoothSection (s.P i) s.ρ (s.q i) s.dom
+  fields : ∀ᶠ i in s.l, RegularConnection (s.P i) (s.A i) s.dom ∧
+    SmoothSection (s.P i) s.ρ (s.q i) s.dom
   frame : ∀ j, s.bg.SmoothCoefficient (s.e j)
   coframe : ∀ j k, s.bg.SmoothCoefficient (s.co j k)
   expansion : ∀ᶠ i in s.l, ∀ x ∈ s.dom, ∀ j,
@@ -600,7 +602,8 @@ theorem valid (h : s.Regular) : s.bg.EventuallySmooth := by
 definition of the block variable (and the change of frame). -/
 theorem grad (h : s.Regular) : s.bg.PolynomialGradient := by
   intro j
-  refine (BootstrapData.PolynomialOrder.sum_all fun k => (h.coframe j k).field.smul0 (s.poly_ν k)).congr ?_
+  refine (BootstrapData.PolynomialOrder.sum_all fun k => (h.coframe j k).field.smul0 (s.poly_ν
+    k)).congr ?_
   filter_upwards [h.expansion] with i hi
   intro x hx
   change (∑ k, s.co j k (.at i,x) • s.ν k i x) =
@@ -675,7 +678,8 @@ theorem SelfDualOrderZero.curvature_frame (hs : s.SelfDualOrderZero) (j k : Fin 
 /-- Return from frame components to coordinate components. -/
 theorem Regular.curvature_coord (h : s.Regular) (hs : s.SelfDualOrderZero) (j k : Fin 4) :
     s.bg.PolynomialOrder (Lie.Ad G) 1 (fun i => curvatureComponents (s.P i) (s.A i) j k) := by
-  refine (BootstrapData.PolynomialOrder.sum_all fun a => BootstrapData.PolynomialOrder.sum_all fun b =>
+  refine (BootstrapData.PolynomialOrder.sum_all fun a => BootstrapData.PolynomialOrder.sum_all
+    fun b =>
     (h.coframe j a).field.smul0 ((h.coframe k b).field.smul0
       (hs.curvature_frame a b))).congr ?_
   filter_upwards [h.expansion] with i hi
@@ -707,7 +711,8 @@ private theorem Regular.bianchi (h : s.Regular) (hs : s.SelfDualOrderZero) (j k 
   refine (((p j k m).add (p k m j)).add (p m j k)).congr ?_
   filter_upwards [h.eventually_smoothAtSlice] with i hi
   intro x hx
-  exact (covariantDeriv_bianchi_field hi.regularConnection (hi.frame j) (hi.frame k) (hi.frame m) hx).symm
+  exact (covariantDeriv_bianchi_field hi.regularConnection (hi.frame j) (hi.frame k) (hi.frame
+    m) hx).symm
 
 omit [HasInnerProduct (Lie G)] in
 private theorem SmoothAtSlice.dF_skew {i : ι} (h : s.SmoothAtSlice i) {x} (hx : x ∈ s.dom)
@@ -817,7 +822,8 @@ private theorem Regular.dw_proj (h : s.Regular) {τ : Rho G T}
     rw [hd, FourComponents.symbol_sum_pos _ c, map_add, map_sub, map_sub]
     rw [hp hi hx 0 j, hp hi hx j 0, hp hi hx k m, hp hi hx m k]
 
-theorem Regular.dirac (h : s.Regular) (hs : s.SelfDualOrderZero) (ht : s.LaplacianPolynomialGrowth) :
+theorem Regular.dirac (h : s.Regular) (hs : s.SelfDualOrderZero) (ht
+  : s.LaplacianPolynomialGrowth) :
     s.bg.PolynomialOrder s.σ 1 (s.bg.dirac s.e FourComponents.symbol s.w) := by
   refine FourComponents.poly fun j => Pair.poly ?_ ?_
   · exact h.dw_proj (Pair.fstL Q (Lie G)) (Pair.fst_inter _ _) (h.ν_dc hs ht) j
@@ -859,7 +865,8 @@ theorem Regular.trace_cliff (h : s.Regular) (hs : s.SelfDualOrderZero)
   have hhalf : s.bg.PolynomialOrder (SmoothGroupHom.trivialGL G ℝ) 0 (fun _ _ => (1:ℝ)/2) :=
     BootstrapData.PolynomialOrder.const _ (fun _ => rfl)
   have hfirst := BootstrapData.PolynomialOrder.sum_all fun j => (hrow j).lin τ (c' j) (he' j)
-  have hsecond := BootstrapData.PolynomialOrder.sum_all fun j => BootstrapData.PolynomialOrder.sum_all fun k =>
+  have hsecond := BootstrapData.PolynomialOrder.sum_all fun j =>
+    BootstrapData.PolynomialOrder.sum_all fun k =>
     ((h.cross hs hu j k).lin υ (c k) (he k)).lin τ (c' j) (he' j)
   exact (hfirst.sub (hhalf.smul0 hsecond)).congr (.of_forall fun i x _ =>
     (cliff_diag c c' diag off (fun j k => s.δ τ j (s.δ τ k u) i x)).symm)
@@ -938,7 +945,8 @@ private theorem interiorLpBound_frame_der (h : s.Regular) (hb : s.Bounds) (j : F
 
 private theorem interiorLpBound_curvature_coord (hb : s.Bounds) (j k : Fin 4) :
     InteriorLpBound s.l s.punctured s.r 2 (fun i => curvatureComponents (s.P i) (s.A i) j k) := by
-  have h : UniformLpBound s.l (volume.restrict s.dom) 2 (fun i => curvatureComponents (s.P i) (s.A i) j k) :=
+  have h : UniformLpBound s.l (volume.restrict s.dom) 2 (fun i =>
+    curvatureComponents (s.P i) (s.A i) j k) :=
     ⟨curvSmall s.ρ, hb.small.mono fun i hi => hi j k⟩
   exact fun r _ hr => h.subset (region_mono hr.le)
 
@@ -1005,7 +1013,8 @@ private theorem SmoothAtSlice.flux_bound {i : ι} (hi : s.SmoothAtSlice i) (ho :
         (by positivity)
         (hM0.trans (le_max_left _ _))
 
-private theorem interiorLpBound_grad (h : s.Regular) (hb : s.Bounds) (ht : s.LaplacianPolynomialGrowth) :
+private theorem interiorLpBound_grad (h : s.Regular) (hb : s.Bounds) (ht
+  : s.LaplacianPolynomialGrowth) :
     InteriorLpBound s.l s.punctured s.r 2 (fun i x => ‖s.gradQ i x‖) := by
   apply caccioppoli (P := s.current) (e := fun i j => s.X j i)
     ((interiorLpBound_electric h hb).norm.weaken (by norm_num))
@@ -1060,4 +1069,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -22,9 +22,10 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BumpExistence
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 
-/-! A partition of unity and local frames over torus charts express Sobolev sections as sums of localized Fourier expansions. -/
+/-! A partition of unity and local frames over torus charts express Sobolev sections as sums of
+localized Fourier expansions. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 A finite generator of a high Sobolev space.
@@ -58,7 +59,8 @@ namespace CoordinateCover
 structure CompatiblePartition (A : CoordinateCover X E ι κ) (V : VectorBundle X E) : Prop where
   dim : Fintype.card ι ≤ 4
   closed : ∀ i, IsClosed (A.supportBound i)
-  coord : ∀ i x, x ∈ A.supportBound i → SmoothAt ⊤ (A.chart i) x ∧ Function.Bijective (Manifolds.diff (A.chart i) x)
+  coord : ∀ i x, x ∈ A.supportBound i → SmoothAt ⊤ (A.chart i) x ∧
+    Function.Bijective (Manifolds.diff (A.chart i) x)
   inj : ∀ i, InjOn (A.chart i) (A.supportBound i)
   frame : ∀ i x, x ∈ A.supportBound i → V.SmoothFrameAt ⊤ (A.frame i) x
   smooth : ∀ i, Smooth ⊤ (A.cutoff i)
@@ -78,7 +80,8 @@ structure CompatiblePartition (A : CoordinateCover X E ι κ) (V : VectorBundle 
 
 variable {A : CoordinateCover X E ι κ} {V : VectorBundle X E}
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] [FiniteDimensional
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X]
+  [FiniteDimensional
     ℝ E] [CompactSpace X] in
 lemma eventually_frame (hV : V.Regular ⊤) (x : X) :
     ∀ᶠ y in 𝓝 x, V.SmoothFrameAt ⊤ (V.frame x) y := by
@@ -88,8 +91,10 @@ section
 sobModels Y D'
 
 omit [FiniteDimensional ℝ D] [DimensionLEFour D] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [Unparameterized X] [FiniteDimensional ℝ E] [CompactSpace X] [FiniteDimensional
-    ℝ D'] [DimensionLEFour D'] [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [Unparameterized Y] in
+    [LocallyCompactSpace X] [Unparameterized X] [FiniteDimensional ℝ E] [CompactSpace X]
+      [FiniteDimensional
+    ℝ D'] [DimensionLEFour D'] [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y]
+      [Unparameterized Y] in
 lemma CompatiblePartition.pull (ha : A.CompatiblePartition V) {f : Y → X}
     (hf : Smooth ⊤ f) (hd : ∀ y, Function.Bijective (Manifolds.diff f y))
     (hi : Function.Injective f) :
@@ -165,7 +170,8 @@ private theorem sum_mixedRegularity (x : X) {f : κ → P → X → E} {I : Fins
 omit [FiniteDimensional ℝ E] [CompactSpace X] in
 lemma CompatiblePartition.frame_iff (ha : A.CompatiblePartition V) (i x)
     (h : x ∈ A.supportBound i) {F : P → X → E} :
-    V.MixedSectionWithin n m F s p x ↔ MixedRegularityWithin n m (fun q y => (A.frame i y).symm (F q y)) s p x :=
+    V.MixedSectionWithin n m F s p x ↔ MixedRegularityWithin n m (fun q y =>
+      (A.frame i y).symm (F q y)) s p x :=
   Bundle.MixedSectionWithin.frame (SmoothWithin.of_le (ha.frame i x h) le_top)
 
 omit [CompactSpace X] in
@@ -277,7 +283,8 @@ lemma CompatiblePartition.mixedRegularity_iff (ha : A.CompatiblePartition V) {F 
     simp only [Function.comp_apply]
     rw [← hq, ← he, Bundle.toSobolev_val]
   · rintro ⟨h, hs⟩ x
-    apply (ha.mixedRegularity_sectionGenerator ((Smooth.of_contDiff R.contDiff).comp_smoothWithin hs) x).congr
+    apply (ha.mixedRegularity_sectionGenerator ((Smooth.of_contDiff
+      R.contDiff).comp_smoothWithin hs) x).congr
     rw [nhdsWithin_prod_eq]
     filter_upwards [prod_mem_prod h univ_mem] with z hz
     simp only [Function.comp_apply]
@@ -288,4 +295,4 @@ end Yamabe.Sobolev.Atlas
 
 end
 
-end OAI
+end ExoticFourSphere

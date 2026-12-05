@@ -20,11 +20,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Dirac.OppositeChirality
 
-namespace OAI
-
 /-!
 # Weitzenböck formulas
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -64,8 +64,10 @@ private lemma cov_intertwiner (ρ : K →G (S ≃L[ℝ] S)) (τ : K →G (T ≃L
       L ((P.push ρ).covariantDerivativeWithin (Connection.push ρ A) v s x z) := by
   have h : ((P.push ρ).hom (P.push τ)).SmoothSectionWithin 1 (fun _ ↦ L) s x :=
     Bundle.smoothSectionWithin_intertwiner (fun y ↦ hL (P.frame x y))
-  rw [Bundle.covariantDerivativeWithin_apply hx hs (fr_push ρ hP) (fr_push τ hP) h hv (Connection.push ρ A),
-    Bundle.covariantDerivativeWithin_equiv P A ρ τ s L hL, Pi.zero_apply, zero_apply, zero_apply, zero_add]
+  rw [Bundle.covariantDerivativeWithin_apply hx hs (fr_push ρ hP) (fr_push τ hP) h hv
+    (Connection.push ρ A),
+    Bundle.covariantDerivativeWithin_equiv P A ρ τ s L hL, Pi.zero_apply, zero_apply,
+      zero_apply, zero_add]
 
 /-- First differentiate with respect to the *outer* connection, with an
 arbitrary one-form a on the inside. -/
@@ -73,9 +75,12 @@ private lemma cov_contract (he : EquivariantSymbol rot ρ τ σ)
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.frame x x = 1)
     (hθ : Solder.RegularWithin (P.push rot) 1 θ s x)
     (hlc : LeviCivitaCompatibleWithin rot θ P A s x)
-    {a : X → F →L[ℝ] S} (ha : ((tangentBundle X).hom (P.push ρ)).SmoothSectionWithin 1 a s x) (z : F) :
-    (P.push τ).covariantDerivativeWithin (Connection.push τ A) (fun y ↦ contract σ (θ y) (a y)) s x z =
-      contract σ (θ x) ((P.push ρ).derivativeOneFormWithin θ.metric (Connection.push ρ A) a s x z) := by
+    {a : X → F →L[ℝ] S} (ha : ((tangentBundle X).hom (P.push ρ)).SmoothSectionWithin 1 a s x) (z
+      : F) :
+    (P.push τ).covariantDerivativeWithin (Connection.push τ A) (fun y ↦
+      contract σ (θ y) (a y)) s x z =
+      contract σ (θ x) ((P.push ρ).derivativeOneFormWithin θ.metric (Connection.push ρ A) a s x
+        z) := by
   have hi := hθ.1.clm_inverse (hθ.2.self_of_nhdsWithin (mem_insert _ _))
   have hb := ha.clm_comp hi
   have hL : ∀ k w, contractSymbol σ (rot.arrowGL ρ k w) = τ k (contractSymbol σ w) := by
@@ -92,7 +97,8 @@ private lemma cov_contract (he : EquivariantSymbol rot ρ τ σ)
   rw [← hp] at hb
   simp only [contract_apply]
   rw [cov_intertwiner _ _ _ hL hx hs hP hb, hp, hA,
-    Bundle.covariantDerivativeWithin_comp hx hs (fr_push rot hP) (tangentBundle_frame_self x) (fr_push ρ hP)
+    Bundle.covariantDerivativeWithin_comp hx hs (fr_push rot hP) (tangentBundle_frame_self x)
+      (fr_push ρ hP)
       ha hi _ (θ.metric.leviCivitaWithin s),
     hlc.inverse hx hs hP hθ, zero_apply, comp_zero, add_zero]
   rfl
@@ -104,7 +110,8 @@ theorem EquivariantSymbol.covDW_contract (he : EquivariantSymbol rot ρ τ σ)
     (hθ : Solder.RegularWithin (P.push rot) 1 θ s x)
     (hlc : LeviCivitaCompatibleWithin rot θ P A s x) :
     (((tangentBundle X).hom (P.push ρ)).hom (P.push τ)).covariantDerivativeWithin
-      (VectorConnection.hom (VectorConnection.hom (θ.metric.leviCivitaWithin s) (Connection.push ρ A)) (Connection.push τ A))
+      (VectorConnection.hom (VectorConnection.hom (θ.metric.leviCivitaWithin s) (Connection.push
+        ρ A)) (Connection.push τ A))
       (fun y ↦ contract σ (θ y)) s x = 0 := by
   have hfr : ((tangentBundle X).hom (P.push ρ)).frame x x = 1 := by
     rw [Bundle.frame_hom, tangentBundle_frame_self, fr_push ρ hP]
@@ -162,7 +169,8 @@ private lemma diffOneW_change (A B : Connection X K) (g : Riemannian X) (d : X �
     (P.push ρ).derivativeOneFormWithin g (Connection.push ρ B) d s x i j =
       (P.push ρ).derivativeOneFormWithin g (Connection.push ρ A) d s x i j -
       ρ.dLie ((A x - B x) i) (d x j) := by
-  simp only [Bundle.derivativeOneFormWithin, Bundle.covariantDerivativeWithin, Connection.push, add_apply, flip_apply,
+  simp only [Bundle.derivativeOneFormWithin, Bundle.covariantDerivativeWithin, Connection.push,
+    add_apply, flip_apply,
     VectorConnection.hom_apply, comp_apply, sub_apply, map_sub]
   abel
 
@@ -206,7 +214,8 @@ theorem weitzenbock (he : EquivariantSymbol rot ρ τ σ) (hc : Clifford σ ς)
     (hv : (P.push ρ).SmoothSectionWithin 2 v s x) :
     operatorWithin ς θ τ P A (operatorWithin σ θ ρ P A v s) s x =
       -(P.push ρ).laplacianWithin θ.metric (Connection.push ρ A) v s x +
-        curvatureTerm σ ς ρ.dLie (Alternating.pull (θ x).inverse (P.curvatureWithin A s x)) (v x) := by
+        curvatureTerm σ ς ρ.dLie (Alternating.pull (θ x).inverse (P.curvatureWithin A s x)) (v
+          x) := by
   rw [weitzenbock_mixed he hc hx hs hP hθ hA hlc hv,
     sub_self, zero_comp, map_zero, zero_apply, sub_zero]
 
@@ -223,7 +232,8 @@ theorem CliffordAction.weitzenbock (r : CliffordAction rot S T)
   have ht : Solder.RegularWithin (P.push rot) 2 θ univ x :=
     ⟨Bundle.SmoothSectionWithin.of_le (hθ x).1 le_top, (hθ x).2⟩
   exact Yamabe.Dirac.weitzenbock r.sym r.cliff (mem_univ _) uniqueDiffOnLeaves_univ
-    (Bundle.RegularWithin.of_le (hP x) le_top) ht (Bundle.SmoothConnectionWithin.of_le (hA x) le_top) (hlc x) hv
+    (Bundle.RegularWithin.of_le (hP x) le_top) ht (Bundle.SmoothConnectionWithin.of_le (hA x)
+      le_top) (hlc x) hv
 
 /-! ## Spin curvature -/
 
@@ -239,7 +249,8 @@ private lemma cliff_curvature {g : Riemannian X} (hg : Riemannian.SmoothMetricWi
   classical
   have sc : g.scalarWithin s x =
       ∑ i, ∑ j, g x (g.curvatureWithin s x (e i) (e j) (e j)) (e i) := by
-    simp only [Riemannian.scalarWithin, he.trace, Riemannian.ricciWithin, comp_apply, map_sum, sum_apply]
+    simp only [Riemannian.scalarWithin, he.trace, Riemannian.ricciWithin, comp_apply, map_sum,
+      sum_apply]
   rw [sc]
   refine (law hc b).riemann (law hc' b) _ ?_ ?_ ?_ v
   · intro i j k l
@@ -292,4 +303,4 @@ end Yamabe.Dirac
 
 end
 end
-end OAI
+end ExoticFourSphere

@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.MetricMeasure
 import Mathlib.MeasureTheory.Function.Jacobian
 
-namespace OAI
-
 /-! Null images of smooth maps. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -101,7 +101,8 @@ lemma ref_image_zero (hx : Module.finrank ℝ E = n) (hy : Module.finrank ℝ F 
     rw [image_preimage_inter, inter_eq_self_of_subset_left tp]
   rw [←him, ←image_comp]
   exact null_euclidean hle
-    ((hp'.smoothOn_inv.comp (hf.mono ts) tp').comp (hp.smoothOn.mono inter_subset_right) (fun _ h => h.1))
+    ((hp'.smoothOn_inv.comp (hf.mono ts) tp').comp (hp.smoothOn.mono inter_subset_right) (fun _
+      h => h.1))
     fun he => (hp.ref_null_iff hx tp).mp (measure_mono_null ts (hz he))
 
 lemma ref_image_of_lt (hy : Module.finrank ℝ F = m)
@@ -173,7 +174,8 @@ lemma volumeMeasure_image_null (h : Riemannian Y)
     (hst : s ⊆ t) (hm : MeasurableSet t)
     (hg : g.SmoothMetricOn r t) (hz : g.volumeMeasure s = 0) :
     h.volumeMeasure (f '' s) = 0 :=
-  Density.volume_ac _ (Density.ref_image_null hdim rfl hf ((hg.volumeMeasure_null_iff_ref hdim hm hst).mp hz))
+  Density.volume_ac _ (Density.ref_image_null hdim rfl hf ((hg.volumeMeasure_null_iff_ref hdim
+    hm hst).mp hz))
 
 lemma volumeMeasure_image_null_haar [MeasurableSpace E] [BorelSpace E]
     (h : Riemannian Y) {s : Set E} {f : E → Y} {μ : Measure E} [μ.IsAddHaarMeasure]
@@ -196,4 +198,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

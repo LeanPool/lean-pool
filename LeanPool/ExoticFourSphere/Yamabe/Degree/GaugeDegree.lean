@@ -12,8 +12,6 @@ public import Mathlib.Algebra.BigOperators.Finprod
 public import LeanPool.ExoticFourSphere.Yamabe.Degree.IsolatedClusters
 public import LeanPool.ExoticFourSphere.Yamabe.Degree.SmoothFamily
 
-namespace OAI
-
 /-!
 # Fredholm degree on free affine gauge quotients
 
@@ -27,7 +25,8 @@ counting signed orbits.
 
 `absoluteDegree` is the absolute degree for everywhere orientable problems.
 -/
-set_option autoImplicit false
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -55,7 +54,8 @@ abbrev OrientationField (a : AffineAction G X) (f : X → Y) :=
 def InvariantOrientation (a : AffineAction G X) (b : SmoothRepresentation G Y) (f : X → Y)
     (o : OrientationField a f)
     (x : X) (g : G) : Prop :=
-  OperatorPair.isoTransport (linearization a f x) (linearization a f (a.act g x)) (a.lin g) (b.lin g) (Lie.Ad G g)
+  OperatorPair.isoTransport (linearization a f x) (linearization a f (a.act g x)) (a.lin g)
+    (b.lin g) (Lie.Ad G g)
     (o x) = o (a.act g x)
 
 def ContinuousOrientation (a : AffineAction G X) (f : X → Y) (o : OrientationField a f) : Prop :=
@@ -130,8 +130,11 @@ def signedCount (a : AffineAction G X) (f : X → Y) (K : Set X) (o : Orientatio
 
 structure DegreeData (a : AffineAction G X) (Y : Type) [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     [CompleteSpace Y] where
+  /-- F of `DegreeData`, of type `X → Y`. -/
   f : X → Y
+  /-- Isolated set of `DegreeData`, of type `Set X`. -/
   isolatedSet : Set X
+  /-- Orientation of `DegreeData`, of type `OrientationField a f`. -/
   orientation : OrientationField a f
 
 /-- Conditions for smooth path of problems, restricting to the unit interval. -/
@@ -164,6 +167,7 @@ structure FredholmEquation (a : AffineAction G X) (b : SmoothRepresentation G Y)
   fredholm : ∀ x, (linearization a f x).IsFredholm
   index : ∀ x, (linearization a f x).index = i
 
+/-- The condition `∀ o, ContinuousOrientation a f o → ∀ x, InvariantOrientation a b f o x g`. -/
 def PreservesOrientation (a : AffineAction G X) (b : SmoothRepresentation G Y) (f : X → Y)
     (g : G) : Prop :=
   ∀ o, ContinuousOrientation a f o → ∀ x, InvariantOrientation a b f o x g
@@ -182,4 +186,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

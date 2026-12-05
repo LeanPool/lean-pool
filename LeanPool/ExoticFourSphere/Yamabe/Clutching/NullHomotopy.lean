@@ -8,9 +8,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.RoundSphere.Stereographic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 
-namespace OAI
+/-!
+# Clutching: Null Homotopy
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 @[expose] public section
 noncomputable section
@@ -37,7 +40,8 @@ theorem SmoothlyContractible.ball {e : E4 → X} {e' : X → E4}
   · rintro _ ⟨x,rfl⟩
     simp only [hl x, zero_smul, one_smul, and_self]
 
-theorem SmoothlyContractible.stereo (s : StereographicCharts X) : SmoothlyContractible s.region := by
+theorem SmoothlyContractible.stereo (s : StereographicCharts X) : SmoothlyContractible s.region
+  := by
   rw [← s.range]
   exact SmoothlyContractible.ball s.left s.smooth (s.range.symm ▸ s.so_inv)
 
@@ -47,4 +51,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

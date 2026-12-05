@@ -32,13 +32,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 import LeanPool.ExoticFourSphere.Yamabe.Localization.AnnulusVolume
 import LeanPool.ExoticFourSphere.Yamabe.Localization.CoreCurvature
 
-namespace OAI
-
 /-!
 # From corridor and trail to holonomy power control
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -86,7 +84,8 @@ theorem NearbySliceHolonomy.of_periodic
       GaugeGroup.z ^ (v 1) * (k * H (slice p r ∘ yLoop v o) * k⁻¹)) :
     NearbySliceHolonomy p r H η := by
   obtain ⟨k, hk⟩ := change
-  have hz : GaugeGroup.z * (k * GaugeGroup.z * k⁻¹) = 1 := by simp [(GaugeGroup.commute_z k).eq, mul_assoc]
+  have hz : GaugeGroup.z * (k * GaugeGroup.z * k⁻¹) = 1 := by simp [(GaugeGroup.commute_z k).eq,
+    mul_assoc]
   refine ⟨o, ?_, ?_⟩
   · have h₁ := small 1 (by decide)
     rw [hk, Pi.single_eq_same, zpow_one, ← hz, dist_mul_left, dist_mul_right, dist_mul_left] at h₁
@@ -152,8 +151,10 @@ variable {Z E : Type} [TopologicalSpace Z] [Space Z] [Model Z E]
 /-- Universal cost-to-holonomy constant. -/
 def HolonomyConstant (K : ℝ) : Prop :=
   ∀ {X : MeasuredManifold.{0} E4}
-    {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X} {T : FrameTest X DiskBundle},
-    q.RegularBackground B.rotationBundle → B.Regular ⊤ → B.SmoothConfig ⊤ z → T.Regular B → T.dom = univ →
+    {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X} {T
+      : FrameTest X DiskBundle},
+    q.RegularBackground B.rotationBundle → B.Regular ⊤ → B.SmoothConfig ⊤ z → T.Regular B →
+      T.dom = univ →
     HolonomyBounds K (T.θ q.solderForm) (curv q B z ∘ T.f) (T.holonomy B z)
 
 theorem lower_xsm {B : Bundle Z SpinGaugeGroup} {z : Configuration Z} (h : B.SmoothConfig ⊤ z) :
@@ -207,14 +208,16 @@ def Samples (p : Slope) (r : ℝ)
 
 theorem Samples.nearbySliceHolonomy {p : Slope} {r η : ℝ}
     (hsl : Smooth ⊤ (slice p r))
-    {θ : Solder X E4} {B : Bundle X SpinGaugeGroup} {z : Configuration X} {T : FrameTest X DiskBundle}
+    {θ : Solder X E4} {B : Bundle X SpinGaugeGroup} {z : Configuration X} {T
+      : FrameTest X DiskBundle}
     (hB : B.Regular ⊤) (hz : B.SmoothConfig ⊤ z) (hT : T.Regular B) (hu : T.dom = univ)
     (hs : Samples p r θ B z T η) :
     NearbySliceHolonomy p r (T.holonomy B z) η := by
   obtain ⟨t, ht⟩ := p.labels_nonempty
   have hroot : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z := Slope.root_labels ht
   let k : Tor3 → SpinGaugeGroup := fun y => (DiskBundle.collar p t (y 1))⁻¹
-  have hk : Smooth ⊤ k := SmoothGroup.smooth_inv.comp ((DiskBundle.smooth_collar hroot).comp (smooth_apply _))
+  have hk : Smooth ⊤ k := SmoothGroup.smooth_inv.comp ((DiskBundle.smooth_collar hroot).comp
+    (smooth_apply _))
   have hm : ∀ y, slice p r y ∈ T.dom := by rw [hu]; exact fun _ => trivial
   let S := T.pull (slice p r)
   have hS : S.Regular B := hT.pull hsl hm
@@ -253,11 +256,14 @@ open Monopole TorusCap.Marking
 
 def CoreHolonomyTransfer (L η δ R : ℝ) : Prop :=
   ∀ {X : MeasuredManifold.{0} E4} [CompactSpace X] [ConnectedSpace X] [Boundaryless X]
-    {o : Orientation X} {b : HybridGeometry X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X}
+    {o : Orientation X} {b : HybridGeometry X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z
+      : Configuration X}
     {A C t ε : ℝ} {j : DiskBundle → X} {r : DiskBundle → SO4} {v : DiskBundle → SpinGaugeGroup}
     {p : Slope} {θ : Solder DiskBundle E4},
-    Energy.EstimateHypotheses b o q B z A C t → Energy.EnergyBounds b q B z L ε → ε ≤ Real.exp (-R) →
-    Smooth ⊤ j → Clutching.MarkedFillings.IsMark j r B v → Solder.rotate r (q.solderForm.pull j) = θ →
+    Energy.EstimateHypotheses b o q B z A C t → Energy.EnergyBounds b q B z L ε → ε
+      ≤ Real.exp (-R) →
+    Smooth ⊤ j → Clutching.MarkedFillings.IsMark j r B v → Solder.rotate r (q.solderForm.pull j)
+      = θ →
     CoreConnection p o b R j θ (curv q B z ∘ j) δ →
     let pair := Label.holonomyPair (restriction j B v z)
     CorePowerBounds p pair η ∧ pair ∈ Label.window p
@@ -347,7 +353,8 @@ private lemma attaches {s : CountTransfer} (hs : s.Compatible) (p : Slope)
     exact (s.glue p).right_mid y
 
 private lemma capFrame {s : CountTransfer} (hs : s.Compatible) (p : Slope) :
-    Solder.rotate (s.capGauge p) ((s.equation p).solderForm.pull (s.glue p).right) = DiskBundle.coframe p :=
+    Solder.rotate (s.capGauge p) ((s.equation p).solderForm.pull (s.glue p).right)
+      = DiskBundle.coframe p :=
   congrArg Equation.solderForm (hs.equation_on_cap p)
 
 theorem eventually_endpointHolonomyBounds (L : ℝ) {η : ℝ} (hη : 0 < η) :
@@ -373,13 +380,12 @@ end
 end Yamabe.Localization.Holonomy.CoreEstimates
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Core holonomy bounds from the estimates in the rescaled chart. -/
 
-set_option autoImplicit false
 
 namespace Yamabe.Localization.Holonomy.CoreEstimates
 
@@ -396,9 +402,9 @@ public theorem eventually_coreHolonomyBounds {coreModel : CoreModel} (g : coreMo
 
 end Yamabe.Localization.Holonomy.CoreEstimates
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Core window via corridor and pocket
@@ -409,7 +415,6 @@ holonomies. At the endpoints this region has fixed geometry; along the
 path we first apply small energy regularity in physical pocket charts.
 -/
 
-set_option autoImplicit false
 
 public noncomputable section
 
@@ -432,4 +437,4 @@ end Yamabe.Localization.Holonomy
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.RoundSphere.Stereographic
 public import LeanPool.ExoticFourSphere.Yamabe.RoundSphere.InverseChart
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 
-namespace OAI
+/-!
+# Round Sphere: Inverse Stereo
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -77,4 +81,4 @@ end Yamabe.RoundSphere
 
 end
 
-end OAI
+end ExoticFourSphere

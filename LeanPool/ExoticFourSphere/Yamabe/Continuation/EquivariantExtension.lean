@@ -13,8 +13,6 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.MeasureTheory.Measure.Haar.Basic
 import Mathlib.MeasureTheory.Group.Integral
 
-namespace OAI
-
 /-!
 # Equivariant extension from an orbit
 
@@ -26,6 +24,8 @@ and can vanish on a specified closed invariant set missing the point.
 We do not need Lie group theory here. We average with Haar measure and
 argue by duality.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Continuation.ResolventProbe
 
@@ -158,7 +158,7 @@ private lemma values_pos {s : Set V} (hs : IsClosed s) (hstable : ∀ g, MapsTo 
     hσ.clm_apply ((db.continuous.comp hp).smul continuous_const)
   rw [← L.integral_comp_comm (hI.integrable_of_hasCompactSupport (.of_compactSpace _))]
   have hLI : Continuous fun g => L (I g) := L.continuous.comp hI
-  apply hLI.integral_pos_of_hasCompactSupport_nonneg_nonzero (.of_compactSpace _) _ (x := 1)
+  apply hLI.integral_pos_of_hasCompactSupport_nonneg_ne_zero (.of_compactSpace _) _ (x := 1)
   · simp only [I, p, inv_one, map_one]
     change L (b x • w) ≠ 0
     rw [bx, one_smul]
@@ -192,4 +192,4 @@ public theorem exists_smooth_equivariant
 
 end Yamabe.Continuation.ResolventProbe
 
-end OAI
+end ExoticFourSphere

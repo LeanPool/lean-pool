@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Order
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Model
 public import LeanPool.ExoticFourSphere.Yamabe.Rn.Coordinates
 
-namespace OAI
-
 /-!
 The spatial-domain hypotheses in the Sobolev theory: a smooth manifold (possibly
 with boundary) of dimension at most four, i.e. a plain regular Manifolds model. We
@@ -25,6 +23,8 @@ include second countability, local compactness and Hausdorff.
 Instance from explicit to implicit. In a proof use `cases domain X` to introduce
 an explicit model.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -42,7 +42,8 @@ theorem dimension_le_four (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
 class inductive Domain (X : Type) [outParam (TopologicalSpace X)] [outParam (Space X)] : Prop
   | intro (E : Type) [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E]
       [FiniteDimensional ℝ E] [DimensionLEFour E]
-      [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] :
+      [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X]
+        [RegularModel X ⊤] :
       Domain X
 
 theorem domain (X : Type) [TopologicalSpace X] [Space X] [h : Domain X] : Domain X := h
@@ -106,4 +107,4 @@ end Yamabe.Sobolev
 
 end
 
-end OAI
+end ExoticFourSphere

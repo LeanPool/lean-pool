@@ -13,11 +13,10 @@ import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
-namespace OAI
-
 /-! Smooth structures; the spin covering. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.Monopole
 open Manifolds Filter Topology
@@ -183,7 +182,8 @@ def liftAt (s : Spin4) (R : SO4) : Spin4 := s * pick ((rot s)⁻¹ * R)
 
 lemma sa_liftAt (s : Spin4) : SmoothAt ⊤ (liftAt s) (rot s) :=
   smoothAt_const.gmul (sa_pick.comp_of_eq
-    (show SmoothAt ⊤ (fun R => (rot s)⁻¹ * R) (rot s) from smoothAt_const.gmul smoothAt_id) (by simp))
+    (show SmoothAt ⊤ (fun R => (rot s)⁻¹ * R) (rot s) from smoothAt_const.gmul smoothAt_id) (by
+      simp))
 
 lemma eventually_liftAt_rot (s : Spin4) : ∀ᶠ t in 𝓝 s, liftAt s (rot t) = t := by
   have h : Tendsto (fun t => s⁻¹ * t) (𝓝 s) (𝓝 1) := by
@@ -224,4 +224,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

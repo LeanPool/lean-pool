@@ -9,14 +9,15 @@ public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.OrientationPairs
 public import LeanPool.ExoticFourSphere.Analysis.Fredholm.QuasiIsomorphism
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.OrientationMaps
 
-namespace OAI
-
 /-!
 # Transport by quasi-isomorphisms
 
-No Fredholm assumptions needed here. Some properties (`kernelOrientation_map`, `map_plus`) valid even
+No Fredholm assumptions needed here. Some properties (`kernelOrientation_map`, `map_plus`) valid
+even
 without assuming a quasi-isomorphism due to the way `LinearOrientation.fmap` is totalized.
 -/
+
+namespace ExoticFourSphere
 
 open Function
 open ContinuousLinearMap
@@ -49,7 +50,8 @@ theorem map_refl (L : E →L[ℝ] F) (o : DetOrientation L) :
     map L L (.id ..) (.id ..) o = o := by
   induction o using induction with
   | pair k c =>
-    rw [map_pair, kerMap_id, cokMap_id, coe_id, coe_id, LinearOrientation.fmap_id, LinearOrientation.fmap_id]; rfl
+    rw [map_pair, kerMap_id, cokMap_id, coe_id, coe_id, LinearOrientation.fmap_id,
+      LinearOrientation.fmap_id]; rfl
 
 theorem cast_eq_map_id {M : E →L[ℝ] F} (h : L = M) :
     cast h = map L M (.id ..) (.id ..) := by
@@ -79,7 +81,8 @@ theorem map_comp
   | pair k c =>
     rw [map_pair, kerMap_comp h.comm h'.comm, cokMap_comp h.comm h'.comm,
         map_pair, map_pair]
-    rw [toLinearMap_comp, toLinearMap_comp, LinearOrientation.fmap_comp_apply, LinearOrientation.fmap_comp_apply]
+    rw [toLinearMap_comp, toLinearMap_comp, LinearOrientation.fmap_comp_apply,
+      LinearOrientation.fmap_comp_apply]
     · exact h'.cok_bijective
     · exact h.cok_bijective
     · exact h'.ker_bijective
@@ -138,8 +141,10 @@ theorem map_symm (a : E ≃L[ℝ] E') (b : F ≃L[ℝ] F')
     apply b.injective
     rw [b.apply_symm_apply, ← h, a.apply_symm_apply]
   ext o
-  rw [SignEquiv.eq_symm_apply, ← map_comp (OAI.Analysis.Fredholm.IsQuasiIso.of_equiv a.symm b.symm h')
-      (OAI.Analysis.Fredholm.IsQuasiIso.of_equiv a b h),
+  rw [SignEquiv.eq_symm_apply, ← map_comp
+    (ExoticFourSphere.Analysis.Fredholm.IsQuasiIso.of_equiv a.symm
+    b.symm h')
+      (ExoticFourSphere.Analysis.Fredholm.IsQuasiIso.of_equiv a b h),
     show a.toContinuousLinearMap.comp a.symm.toContinuousLinearMap = .id .. from
       ContinuousLinearMap.ext a.apply_symm_apply,
     show b.toContinuousLinearMap.comp b.symm.toContinuousLinearMap = .id .. from
@@ -156,14 +161,18 @@ theorem subsingleton_cok (h : Surjective L) : Subsingleton (F ⧸ L.range) := by
 
 /-- A quasi-isomorphism respects kernel-orientation identification on surjective operators. -/
 theorem kernelOrientation_map (h : Surjective L) (o : DetOrientation L) :
-    kernelOrientation L' (map L L' p q o) = LinearOrientation.fmap (L.kerMap L' p).toLinearMap (kernelOrientation L o) := by
+    kernelOrientation L' (map L L' p q o) = LinearOrientation.fmap (L.kerMap L' p).toLinearMap
+      (kernelOrientation L o) := by
   have := subsingleton_cok h
   obtain ⟨k, rfl⟩ := (kernelOrientation L).symm.surjective o
-  rw [kernelOrientation_symm, map_pair, LinearOrientation.fmap_pos_of_subsingleton, kernelOrientation_pair, kernelOrientation_pair]
+  rw [kernelOrientation_symm, map_pair, LinearOrientation.fmap_pos_of_subsingleton,
+    kernelOrientation_pair, kernelOrientation_pair]
 
 /-- Equivalence version. -/
-theorem kernelOrientation_map' (h : L.IsQuasiIso L' p q) (hs : Surjective L) (o : DetOrientation L) :
-    kernelOrientation L' (map L L' p q o) = LinearOrientation.map h.kerEquiv (kernelOrientation L o) := by
+theorem kernelOrientation_map' (h : L.IsQuasiIso L' p q) (hs : Surjective L) (o
+  : DetOrientation L) :
+    kernelOrientation L' (map L L' p q o) = LinearOrientation.map h.kerEquiv (kernelOrientation
+      L o) := by
   have hk : Bijective (L.kerMap L' p).toLinearMap := h.ker_bijective
   rw [kernelOrientation_map hs, LinearOrientation.fmap_of_bijective hk]; rfl
 
@@ -171,10 +180,11 @@ theorem kernelOrientation_map' (h : L.IsQuasiIso L' p q) (hs : Surjective L) (o 
 theorem map_plus (h : Bijective L) : map L L' p q (plus L) = plus L' := by
   have := subsingleton_ker h.injective
   apply (kernelOrientation L').injective
-  rw [kernelOrientation_map h.surjective, kernelOrientation_plus, kernelOrientation_plus, LinearOrientation.fmap_pos_of_subsingleton]
+  rw [kernelOrientation_map h.surjective, kernelOrientation_plus, kernelOrientation_plus,
+    LinearOrientation.fmap_pos_of_subsingleton]
 
 end Yamabe.Fredholm.DetOrientation
 
 end
 
-end OAI
+end ExoticFourSphere

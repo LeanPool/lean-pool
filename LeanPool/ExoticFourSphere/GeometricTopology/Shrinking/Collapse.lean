@@ -8,19 +8,19 @@ module
 public import LeanPool.ExoticFourSphere.GeometricTopology.Shrinking.NullFamily
 public import Mathlib.Topology.Metrizable.Urysohn
 
-namespace OAI
+/-!
+Build the actual quotient of the favorable model. Closed relation, Hausdorff, metrizable,
+include singular locus and fiber calculations.
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 namespace GeometricTopology.Shrinking
 
-/-!
-Build the actual quotient of the favorable model. Closed relation, Hausdorff, metrizable,
-include singular locus and fiber calculations.
--/
 open Set Function Topology TopologicalSpace Filter Metric
 
-set_option autoImplicit false
 noncomputable section
 variable {X Y : Type*} {ι : Type*}
 
@@ -79,7 +79,8 @@ theorem quotient_haus [CompactSpace Z] [T2Space Z] (p : IsQuotientMap q)
   refine ⟨_, _, (V _ u.isClosed_compl).isOpen_compl, (V _ r.isClosed_compl).isOpen_compl,
     fun ⟨w, t, v⟩ => t (c v), fun ⟨w, t, v⟩ => t (d v), disjoint_left.mpr fun z f g => ?_⟩
   obtain ⟨z, rfl⟩ := p.surjective z
-  exact disjoint_left.mp H (show z ∈ a from by by_contra v; exact f ⟨_, v, rfl⟩) (by by_contra v; exact g ⟨_, v, rfl⟩)
+  exact disjoint_left.mp H (show z ∈ a from by by_contra v; exact f ⟨_, v,
+    rfl⟩) (by by_contra v; exact g ⟨_, v, rfl⟩)
 end metric
 
 variable [MetricSpace X]
@@ -113,8 +114,10 @@ lemma isClosed_relation : IsClosed {z : X×X | p.collapseRelation.r z.1 z.2} := 
   let S := {i | ¬HasSmallImage ε id (A i)}; let U := ⋃ i ∈ S, A i ×ˢ A i
   have b : (x, y) ∉ U := fun t => by
     obtain ⟨i,-, t⟩ := mem_iUnion₂.mp t; exact e (Or.inr ⟨_, t⟩)
-  filter_upwards [((p.null ε h).isClosed_biUnion (fun i _ => (p.closed i).prod (p.closed i))).isOpen_compl.mem_nhds b,
-    (show IsOpen {t : X×X | ε < dist t.1 t.2} from isOpen_lt continuous_const (continuous_fst.dist continuous_snd)).mem_nhds
+  filter_upwards [((p.null ε h).isClosed_biUnion (fun i _ => (p.closed i).prod (p.closed
+    i))).isOpen_compl.mem_nhds b,
+    (show IsOpen {t : X×X | ε < dist t.1 t.2} from isOpen_lt continuous_const
+      (continuous_fst.dist continuous_snd)).mem_nhds
       (x := (x, y)) (half_lt_self d)] with z t v
   rintro (H|⟨j, a, b⟩)
   · exact dist_pos.mp (h.trans (show ε < dist z.1 z.2 from v)) H
@@ -137,7 +140,8 @@ variable [CompactSpace X]
 instance : T2Space p.QuotientSpace := quotient_haus (q := p.q) isQuotientMap_quotient_mk'
     (by simp_rw [eq]; exact p.isClosed_relation)
 instance : SecondCountableTopology p.QuotientSpace := secondCountable_quotient p.cont p.surj
-noncomputable scoped instance : MetricSpace p.QuotientSpace := TopologicalSpace.metrizableSpaceMetric _
+noncomputable scoped instance : MetricSpace p.QuotientSpace :=
+  TopologicalSpace.metrizableSpaceMetric _
 
 omit [CompactSpace X] in
 theorem fiber_eq {i : ι} {x : X} (h : x ∈ A i) : p.q ⁻¹' {p.q x} = A i := by
@@ -161,7 +165,8 @@ theorem projection_size : HasNullFibers p.q := by
   obtain ⟨i, c, d⟩ := ((p.eq x y).1 (a.trans b.symm)).resolve_left (dist_pos.mp (h.trans_le t))
   have g : (A i).Nonempty := ⟨x, c⟩
   refine ⟨i, fun u => not_lt_of_ge t (u x c y d), (Eq.trans ?_ a)⟩
-  apply (p.eq (f i) x).mpr; exact Or.inr ⟨i, by unfold f; rw [dite_eq_left g]; exact g.choose_spec, c⟩
+  apply (p.eq (f i) x).mpr; exact Or.inr ⟨i, by unfold f; rw [dite_eq_left g]; exact
+    g.choose_spec, c⟩
 
 end
 end NullDecomposition
@@ -171,4 +176,4 @@ end GeometricTopology.Shrinking
 
 end
 
-end OAI
+end ExoticFourSphere

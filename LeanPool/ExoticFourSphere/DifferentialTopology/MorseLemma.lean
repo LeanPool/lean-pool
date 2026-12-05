@@ -16,14 +16,13 @@ Hadamard's integral formula and a smooth change of coordinates reducing the func
 nondegenerate critical point to a constant quadratic form.
 -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -44,7 +43,8 @@ theorem contDiff_intervalIntegral {F : Type} [NormedAddCommGroup F] [NormedSpace
      ∀ x, HasFDerivAt (fun y => ∫ t in (0 : ℝ)..1, f (t, y)) (∫ t in (0 : ℝ)..1, g (t, x)) x by
    obtain ⟨g, b, d⟩ := step
    cases n with
-   | zero => exact_mod_cast (contDiff_zero.mpr (continuous_iff_continuousAt.mpr fun x => (d x).continuousAt))
+   | zero => exact_mod_cast (contDiff_zero.mpr (continuous_iff_continuousAt.mpr fun x =>
+     (d x).continuousAt))
    | succ n =>
      rw [Nat.cast_succ, contDiff_succ_iff_hasFDerivAt]
      exact ⟨_, contDiff_intervalIntegral (f := g) b n, d⟩
@@ -52,7 +52,8 @@ theorem contDiff_intervalIntegral {F : Type} [NormedAddCommGroup F] [NormedSpace
  have b : ∀ z, SmoothAt g z := fun z => (h z).d_right_smoothAt
  have C := continuous_iff_continuousAt.mpr fun z => (b z).continuousAt
  refine ⟨g, b, fun x => ?_⟩
- obtain ⟨B, e⟩ := ((show IsCompact [[(0 : ℝ), 1]] from isCompact_uIcc).prod (isCompact_closedBall x 1)).exists_bound_of_continuousOn C.continuousOn
+ obtain ⟨B, e⟩ := ((show IsCompact [[(0 : ℝ), 1]] from isCompact_uIcc).prod
+   (isCompact_closedBall x 1)).exists_bound_of_continuousOn C.continuousOn
 
  have D (x : E) : Continuous (fun t => f (t, x)) :=
    continuous_iff_continuousAt.mpr fun t => (h (t, x)).left.continuousAt
@@ -70,9 +71,11 @@ termination_by n
 theorem hadamard_lemma {f : E → F} (h : ∀ z, SmoothAt f z) :
  ∃ g : E → E →L[ℝ] F, (∀ z, SmoothAt g z) ∧ g 0 = differential f 0 ∧ ∀ z, f z = f 0 + g z z := by
  let d : ℝ × E → E →L[ℝ] F := fun p => differential f (p.1 • p.2)
- have b (p) : SmoothAt d p := (show SmoothAt (fun p : ℝ × E => p.1 • p.2) p by fun_prop).thenComp (h _).differential_smooth
+ have b (p) : SmoothAt d p := (show SmoothAt (fun p : ℝ × E => p.1 • p.2) p by
+   fun_prop).thenComp (h _).differential_smooth
  let g : E → E →L[ℝ] F := fun z => ∫ t in (0:ℝ)..1, d (t,z)
- refine ⟨g, fun _ => .of_contDiff (contDiff_infty.mpr (contDiff_intervalIntegral b)), by simp [g, d], fun z => ?_⟩
+ refine ⟨g, fun _ => .of_contDiff (contDiff_infty.mpr (contDiff_intervalIntegral b)),
+   by simp [g, d], fun z => ?_⟩
  let w := ContinuousLinearMap.apply ℝ F z
  have i : Continuous (fun t => d (t, z)) :=
    continuous_iff_continuousAt.mpr fun t => (b (t, z)).left.continuousAt
@@ -106,34 +109,37 @@ theorem SmoothAt.local_hadamard {f : E → F} (a : SmoothAt f 0) :
       f =ᶠ[𝓝 0] fun x => f 0 + g x x := by
  obtain ⟨h, u, w⟩ := a.exists_smooth_extension
  obtain ⟨g, b, d, k⟩ := hadamard_lemma u
- refine ⟨g, b 0, d.trans (differential_congrNear w), w.symm.trans (EventuallyEq.of_eq (funext fun x => ?_))⟩
+ refine ⟨g, b 0, d.trans (differential_congrNear w), w.symm.trans (EventuallyEq.of_eq (funext
+   fun x => ?_))⟩
  exact (k x).trans (by rw [w.eq_of_nhds])
 
 end DifferentialTopology
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
 variable {E : Type}
  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-@[reducible] def operatorTopology (G : Type)[NormedAddCommGroup G] : TopologicalSpace G := inferInstance
+@[reducible] def operatorTopology (G : Type)[NormedAddCommGroup G] : TopologicalSpace G :=
+  inferInstance
 attribute [local instance high] operatorTopology
 
-@[reducible] def operatorAddCommGroup (G : Type)[NormedAddCommGroup G] : AddCommMonoid G := inferInstance
+@[reducible] def operatorAddCommGroup (G : Type)[NormedAddCommGroup G] : AddCommMonoid G :=
+  inferInstance
 attribute [local instance high] operatorAddCommGroup
-@[reducible] def operatorModule (G : Type)[NormedAddCommGroup G][NormedSpace ℝ G] : Module ℝ G := inferInstance
+@[reducible] def operatorModule (G : Type)[NormedAddCommGroup G][NormedSpace ℝ G] : Module ℝ G
+  := inferInstance
 attribute [local instance high] operatorModule
 
 abbrev BilinearForm (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] :=
@@ -206,7 +212,8 @@ lemma inducedBilinearForm_localDiffeoAt (i : H.IsInvertible) : LocalDiffeoAt
    rw [inducedBilinearForm_diff] at d
    exact (DFunLike.congr_fun d x).trans (by simp)
  · exact SurjectiveDifferential.iff_surjective_of_vectorTarget.mpr (fun U => ⟨H.inverse ∘L U,
-       (inducedBilinearForm_diff H _).trans (ContinuousLinearMap.ext fun x => i.self_apply_inverse _)⟩)
+       (inducedBilinearForm_diff H _).trans (ContinuousLinearMap.ext fun x =>
+         i.self_apply_inverse _)⟩)
 
 lemma exists_form_normalization {B : E → BilinearForm E} (a : SmoothAt B 0) (j : B 0 = H)
    (s : ∀ u v, H u v = H v u) (i : H.IsInvertible) :
@@ -249,4 +256,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

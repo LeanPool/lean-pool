@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangent
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 
-namespace OAI
+/-!
+# Manifolds: Bundle Parametric Sections
+-/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Manifolds
 
@@ -31,4 +35,4 @@ public theorem tangentBundle_param :
 
 end Yamabe.Manifolds
 
-end OAI
+end ExoticFourSphere

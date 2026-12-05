@@ -12,9 +12,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusBasic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalCharts
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-namespace OAI
-
 /-! The cuff and seam charts are local diffeomorphisms by the Fermi coordinate formulas. -/
+
+namespace ExoticFourSphere
 
 open Filter Topology
 open scoped ContDiff
@@ -52,7 +52,8 @@ private theorem cuff_localDiffeomorphismAt (p : ℝ) (a : A) (hp : |p| < width) 
     LocalDiffeomorphismAt ⊤ (cuff i) (p,a) := by
   obtain ⟨b,t,ht,rfl⟩ := Pants.exists_cAngle i a
   let f : ℝ → A := fun t => cAngle b i t
-  have hf : LocalDiffeomorphismAt ⊤ f t := LocalDiffeomorphismAt.comp (localDiffeomorphismAt_coe_circle _) (angle_localDiffeomorphismAt i b t)
+  have hf : LocalDiffeomorphismAt ⊤ f t := LocalDiffeomorphismAt.comp
+    (localDiffeomorphismAt_coe_circle _) (angle_localDiffeomorphismAt i b t)
   have hF : LocalDiffeomorphismAt ⊤ (Prod.map id f) (p,t) := LocalDiffeomorphismAt.id.prodMap hf
 
   have hpanel := localDiffeomorphismAt_panel b (half_subset_W (Pants.fromCuff_half i p t hp ht))
@@ -74,7 +75,8 @@ public theorem cuff_invLocalDiffeomorphismAt {x : ℝ × A} (h : |x.1| < width) 
 public theorem cuffL_localDiffeomorphismAt {z : V} (h : |z.1| < width) :
     LocalDiffeomorphismAt ⊤ (cuffL i) z := by
   let F : V → ℝ × A := Prod.map id (fun t => (t : A))
-  have hF : LocalDiffeomorphismAt ⊤ F z := LocalDiffeomorphismAt.id.prodMap (localDiffeomorphismAt_coe_circle _)
+  have hF : LocalDiffeomorphismAt ⊤ F z := LocalDiffeomorphismAt.id.prodMap
+    (localDiffeomorphismAt_coe_circle _)
   have hc : LocalDiffeomorphismAt ⊤ (cuff i) (F z) := cuff_localDiffeomorphismAt i z.1 z.2 h
   exact hc.comp hF
 
@@ -82,7 +84,8 @@ public theorem seamChart_invLocalDiffeomorphismAt {z : V} (hz : z ∈ seamDomain
     LocalInverseAt ⊤ (seamChart i) (inverseSeamChart i) z := by
   have he := fermi_localDiffeomorphismAt (contDiff_fromSeam i) (contDiffAt_toSeam i)
     (fromSeam_mem_D i) (toSeam_fromSeam i) (fromSeam_toSeam i) (-z)
-  have hn : LocalDiffeomorphismAt ⊤ Neg.neg z := LocalDiffeomorphismAt.cle (ContinuousLinearEquiv.neg ℝ)
+  have hn : LocalDiffeomorphismAt ⊤ Neg.neg z := LocalDiffeomorphismAt.cle
+    (ContinuousLinearEquiv.neg ℝ)
   have hpanel := localDiffeomorphismAt_panel false (Pants.fromSeam_mem i hz)
   have h : LocalDiffeomorphismAt ⊤ (seamChart i) z := (hpanel.comp he).comp hn
   apply h.of_left
@@ -91,4 +94,4 @@ public theorem seamChart_invLocalDiffeomorphismAt {z : V} (hz : z ∈ seamDomain
 
 end Yamabe.Surgery.Pants
 
-end OAI
+end ExoticFourSphere

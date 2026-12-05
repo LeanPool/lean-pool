@@ -7,15 +7,15 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.FourierBase
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.FourierExpansion
 
-namespace OAI
-
 /-!
 Full tangential traces and the tangential gradient on the boundary three-torus.
 -/
 
+namespace ExoticFourSphere
+
 noncomputable section
 namespace Yamabe.TorusCap
-open Yamabe Monopole Sobolev OAI.Yamabe.Boundary Manifolds
+open Yamabe Monopole Sobolev ExoticFourSphere.Yamabe.Boundary Manifolds
 open Yamabe.Gauge (gaugeOrder)
 open scoped RealInnerProductSpace
 
@@ -53,7 +53,8 @@ public theorem reflect_eq (u : FullTrace) : reflect u = ofTan (tan u) + ofTan (t
   apply eq_sub_iff_add_eq.mpr
   apply Modes.eval_injective TangentialTrace.ord
   funext y
-  rw [Modes.eval_add TangentialTrace.ord, Modes.eval_add TangentialTrace.ord, Pi.add_apply, Pi.add_apply,
+  rw [Modes.eval_add TangentialTrace.ord, Modes.eval_add TangentialTrace.ord, Pi.add_apply,
+    Pi.add_apply,
     eval_reflect, eval_ofTan, eval_tan]
   exact BoundaryFiber.ext (by simp) (by simp)
 
@@ -62,7 +63,8 @@ end FullTrace.FourierCoordinates
 namespace TangentialTrace.FourierCoordinates
 
 public theorem grad_a (t) (ξ) (i) (y) :
-    (grad t ξ y).connection i = sliceDerivative i ξ.eval y + GaugeAlgebra.bracket ((flatReference t).connection i) (ξ.eval y) :=
+    (grad t ξ y).connection i = sliceDerivative i ξ.eval y + GaugeAlgebra.bracket
+      ((flatReference t).connection i) (ξ.eval y) :=
   (isGrad_grad t ξ y).1 i
 
 public theorem grad_v (t) (ξ) (y) : (grad t ξ y).spinor = 0 :=
@@ -73,15 +75,15 @@ end TangentialTrace.FourierCoordinates
 end Yamabe.TorusCap
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Pointwise identities for the full trace and tangential gradient. -/
 
 public section
 namespace Yamabe.TorusCap
-open Yamabe Monopole Sobolev OAI.Yamabe.Boundary Manifolds
+open Yamabe Monopole Sobolev ExoticFourSphere.Yamabe.Boundary Manifolds
 open Yamabe.Gauge (gaugeOrder)
 open scoped RealInnerProductSpace
 
@@ -119,7 +121,8 @@ end FullTrace
 namespace TangentialTrace
 
 theorem grad_a (t) (ξ) (i) (y) :
-    (grad t ξ y).connection i = sliceDerivative i ξ.eval y + GaugeAlgebra.bracket ((flatReference t).connection i) (ξ.eval y) :=
+    (grad t ξ y).connection i = sliceDerivative i ξ.eval y + GaugeAlgebra.bracket
+      ((flatReference t).connection i) (ξ.eval y) :=
   FourierCoordinates.grad_a t ξ i y
 
 theorem grad_v (t) (ξ) (y) : (grad t ξ y).spinor = 0 :=
@@ -131,4 +134,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

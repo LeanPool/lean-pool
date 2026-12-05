@@ -7,16 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.GeometricTopology.ModelTori.Shelling
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 Three solid tori in square coordinates and meridian disks for the inner pair.
 -/
 
+namespace ExoticFourSphere
+
+@[expose] public section
+
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace GeometricTopology.ModelTori
 
@@ -33,7 +32,8 @@ def openSquareSet : Set Plane := square.s \ squareBoundary.s
 
 -- arithmetic simp
 namespace Tiny
-@[simp] lemma prod_s {X Y}[CubicalPartition X][CubicalPartition Y] (u : EncodedSet X) (v : EncodedSet Y) :
+@[simp] lemma prod_s {X Y}[CubicalPartition X][CubicalPartition Y] (u : EncodedSet X) (v
+  : EncodedSet Y) :
     (u ×ⁿ v).s = u.s ×ˢ v.s := rfl
 @[simp] lemma minus_s {X}[CubicalPartition X] (u v : EncodedSet X) : (u\v).s = u.s\v.s := rfl
 @[simp] lemma union_s {X}[CubicalPartition X] (u v : EncodedSet X) : (u ∪ v).s = u.s ∪ v.s := rfl
@@ -80,20 +80,23 @@ lemma secondFace_injective : Injective secondFaceMap := by rintro ⟨s, t⟩ ⟨
 lemma first_boundary_image : firstFaceMap '' squareBoundary.s = firstSeam.s := by
  unfold firstSeam
  ext ⟨⟨_, s⟩, ⟨v, r⟩⟩
- simp [mem_image, squareBoundary, leftEdge, rightEdge, bottomEdge, topEdge, leftVertices, bottomVertices, segmentEnds, wb_eq, wt_eq, wall_eq]
+ simp [mem_image, squareBoundary, leftEdge, rightEdge, bottomEdge, topEdge, leftVertices,
+   bottomVertices, segmentEnds, wb_eq, wt_eq, wall_eq]
  grind
 
 lemma second_boundary_image : secondFaceMap '' squareBoundary.s = secondSeam.s := by
  unfold secondSeam
  ext ⟨⟨_, s⟩, ⟨v, r⟩⟩
- simp [mem_image, squareBoundary, leftEdge, rightEdge, bottomEdge, topEdge, leftVertices, topVertices, segmentEnds, wb_eq, wt_eq, wall_eq]
+ simp [mem_image, squareBoundary, leftEdge, rightEdge, bottomEdge, topEdge, leftVertices,
+   topVertices, segmentEnds, wb_eq, wt_eq, wall_eq]
  constructor; grind
  intro z; exact ⟨-v, by grind⟩
 
 lemma outer_boundary_image : outerFaceMap '' squareBoundary.s = seam.s := by
  unfold seam
  ext ⟨⟨_, s⟩, ⟨v, r⟩⟩
- simp [mem_image, squareBoundary, leftEdge, rightEdge, bottomEdge, topEdge, rightVertices, segmentEnds, wb_eq, wt_eq, wall_eq]
+ simp [mem_image, squareBoundary, leftEdge, rightEdge, bottomEdge, topEdge, rightVertices,
+   segmentEnds, wb_eq, wt_eq, wall_eq]
  grind
 
 lemma first_face_image : firstFaceMap '' square.s = (leftEdge ×ⁿ bottomEdge).s := by
@@ -121,15 +124,20 @@ def firstEmbedding (z : planePair) : planeTriple :=
 def secondEmbedding (z : planePair) : planeTriple :=
     (((secondFaceMap z.2).1, z.1), (secondFaceMap z.2).2)
 lemma injective_firstEmbedding :
-    Injective firstEmbedding := by rintro ⟨⟨_, _⟩, ⟨_, _⟩⟩ ⟨⟨_, _⟩, ⟨_, _⟩⟩; simp [firstEmbedding]; tauto
+    Injective firstEmbedding := by rintro ⟨⟨_, _⟩, ⟨_, _⟩⟩ ⟨⟨_, _⟩, ⟨_,
+      _⟩⟩; simp [firstEmbedding]; tauto
 lemma injective_secondEmbedding :
-    Injective secondEmbedding := by rintro ⟨⟨_, _⟩, ⟨_, _⟩⟩ ⟨⟨_, _⟩, ⟨_, _⟩⟩; simp [secondEmbedding]; tauto
+    Injective secondEmbedding := by rintro ⟨⟨_, _⟩, ⟨_, _⟩⟩ ⟨⟨_, _⟩, ⟨_,
+      _⟩⟩; simp [secondEmbedding]; tauto
 lemma injective_outerEmbedding :
     Injective outerEmbedding := by rintro ⟨⟨_, _⟩, ⟨_, _⟩⟩ ⟨⟨_, _⟩, ⟨_, _⟩⟩; simp [outerEmbedding]
 
-@[fun_prop] lemma continuous_firstEmbedding : Continuous firstEmbedding := by unfold firstEmbedding firstFaceMap leftParam bottomParam; fun_prop
-@[fun_prop] lemma continuous_secondEmbedding : Continuous secondEmbedding := by unfold secondEmbedding secondFaceMap leftParam topParam; fun_prop
-@[fun_prop] lemma continuous_outerEmbedding : Continuous outerEmbedding := by unfold outerEmbedding outerFaceMap rightParam; fun_prop
+@[fun_prop] lemma continuous_firstEmbedding : Continuous firstEmbedding
+  := by unfold firstEmbedding firstFaceMap leftParam bottomParam; fun_prop
+@[fun_prop] lemma continuous_secondEmbedding : Continuous secondEmbedding
+  := by unfold secondEmbedding secondFaceMap leftParam topParam; fun_prop
+@[fun_prop] lemma continuous_outerEmbedding : Continuous outerEmbedding
+  := by unfold outerEmbedding outerFaceMap rightParam; fun_prop
 
 def firstTube (U : EncodedSet Plane) := U ×ⁿ leftEdge ×ⁿ bottomEdge
 def secondTube (U : EncodedSet Plane) := leftEdge ×ⁿ U ×ⁿ topEdge
@@ -141,18 +149,23 @@ def firstTubeBoundary (U) :=
 def secondTubeBoundary (U) := secondTube U \ ((leftEdge\leftVertices) ×ⁿ U ×ⁿ (topEdge\topVertices))
 
 def firstFilling :=
-  ((leftEdge ×ⁿ squareBoundary ×ⁿ squareBoundary \ (leftEdge ×ⁿ squareBoundary ×ⁿ (topEdge\topVertices))) \ (leftEdge ×ⁿ (leftEdge\leftVertices) ×ⁿ (bottomEdge\bottomVertices))
+  ((leftEdge ×ⁿ squareBoundary ×ⁿ squareBoundary \ (leftEdge ×ⁿ squareBoundary ×ⁿ
+    (topEdge\topVertices))) \ (leftEdge ×ⁿ (leftEdge\leftVertices) ×ⁿ (bottomEdge\bottomVertices))
   ) ∪ leftEdge ×ⁿ square ×ⁿ topVertices
 
 def secondFilling :=
-  ((squareBoundary ×ⁿ leftEdge ×ⁿ squareBoundary \ (squareBoundary ×ⁿ leftEdge ×ⁿ (bottomEdge\bottomVertices))) \ ((leftEdge\leftVertices) ×ⁿ leftEdge ×ⁿ (topEdge\topVertices))) ∪ square ×ⁿ leftEdge ×ⁿ bottomVertices
+  ((squareBoundary ×ⁿ leftEdge ×ⁿ squareBoundary \ (squareBoundary ×ⁿ leftEdge ×ⁿ
+    (bottomEdge\bottomVertices))) \ ((leftEdge\leftVertices) ×ⁿ leftEdge ×ⁿ
+    (topEdge\topVertices))) ∪ square ×ⁿ leftEdge ×ⁿ bottomVertices
 
 lemma outerTubeBoundary_eq : outerEmbedding '' torusBoundary.s = outerTubeBoundary.s := by
- change Prod.map outerFaceMap id '' (squareBoundary.s ×ˢ squareBoundary.s) = seam.s ×ˢ squareBoundary.s
+ change Prod.map outerFaceMap id '' (squareBoundary.s ×ˢ squareBoundary.s)
+   = seam.s ×ˢ squareBoundary.s
  rw[prodMap_image_prod, outer_boundary_image, image_id]
 
 lemma outerTube_eq : outerEmbedding '' solidTorus.s = outerTube.s := by
- change Prod.map outerFaceMap id '' (square.s ×ˢ squareBoundary.s) = (rightEdge×ⁿrightEdge).s ×ˢ squareBoundary.s
+ change Prod.map outerFaceMap id '' (square.s ×ˢ squareBoundary.s)
+   = (rightEdge×ⁿrightEdge).s ×ˢ squareBoundary.s
  rw[prodMap_image_prod, outer_face_image, image_id]
 
 lemma mem_first_product {U V : Set Plane} (z : planeTriple) :
@@ -172,12 +185,14 @@ lemma firstTube_eq (U) : firstEmbedding '' (U.s ×ˢ square.s) = (firstTube U).s
 lemma firstTubeBoundary_eq (U) : firstEmbedding '' (U.s ×ˢ squareBoundary.s) =
     (firstTubeBoundary U).s := by
  ext z; rw [mem_first_product, first_boundary_image]
- simp only [firstSeam, firstTubeBoundary, firstTube, Tiny.prod_s, Tiny.minus_s, mem_prod, Set.mem_sdiff]
+ simp only [firstSeam, firstTubeBoundary, firstTube, Tiny.prod_s, Tiny.minus_s, mem_prod,
+   Set.mem_sdiff]
  tauto
 
 lemma mem_firstFilling (u v t : Plane) :
  ((u, v), t) ∈ firstFilling.s ↔ u ∈ leftEdge.s ∧ (v, t) ∈ firstCutSurface.s := by
- simp only [firstFilling, firstCutSurface, Tiny.prod_s, Tiny.minus_s, Tiny.union_s, mem_prod, mem_union, Set.mem_sdiff]
+ simp only [firstFilling, firstCutSurface, Tiny.prod_s, Tiny.minus_s, Tiny.union_s, mem_prod,
+   mem_union, Set.mem_sdiff]
  tauto
 
 lemma secondTube_eq (U) : secondEmbedding '' (U.s ×ˢ square.s) = (secondTube U).s := by
@@ -188,28 +203,35 @@ lemma secondTube_eq (U) : secondEmbedding '' (U.s ×ˢ square.s) = (secondTube U
 lemma secondTubeBoundary_eq (U) : secondEmbedding '' (U.s ×ˢ squareBoundary.s) =
     (secondTubeBoundary U).s := by
  ext z; rw [mem_second_product, second_boundary_image]
- simp only [secondSeam, secondTubeBoundary, secondTube, Tiny.prod_s, Tiny.minus_s, mem_prod, Set.mem_sdiff]
+ simp only [secondSeam, secondTubeBoundary, secondTube, Tiny.prod_s, Tiny.minus_s, mem_prod,
+   Set.mem_sdiff]
  tauto
 
 lemma mem_secondFilling (u v t : Plane) :
  ((u, v), t) ∈ secondFilling.s ↔ v ∈ leftEdge.s ∧ (u, t) ∈ secondCutSurface.s := by
- simp only [secondFilling, secondCutSurface, Tiny.prod_s, Tiny.minus_s, Tiny.union_s, mem_prod, mem_union, Set.mem_sdiff]
+ simp only [secondFilling, secondCutSurface, Tiny.prod_s, Tiny.minus_s, Tiny.union_s, mem_prod,
+   mem_union, Set.mem_sdiff]
  tauto
 
 def Holes : EncodedSet planeTriple :=
-    outerTube \ outerTubeBoundary ∪ (firstTube squareBoundary \ firstTubeBoundary squareBoundary) ∪ (secondTube squareBoundary \ secondTubeBoundary squareBoundary)
+    outerTube \ outerTubeBoundary ∪ (firstTube squareBoundary \ firstTubeBoundary
+      squareBoundary) ∪ (secondTube squareBoundary \ secondTubeBoundary squareBoundary)
 def Outside : EncodedSet planeTriple := tripleTorus \ Holes
 def filledComplement : EncodedSet planeTriple :=
     Outside ∪ firstTubeBoundary square ∪ secondTubeBoundary square
 
 lemma holes_eq :
    Holes.s =
-    outerEmbedding '' (openSquareSet ×ˢ squareBoundary.s) ∪ firstEmbedding '' (squareBoundary.s ×ˢ openSquareSet) ∪ secondEmbedding '' (squareBoundary.s ×ˢ openSquareSet) := by
+    outerEmbedding '' (openSquareSet ×ˢ squareBoundary.s) ∪ firstEmbedding '' (squareBoundary.s
+      ×ˢ openSquareSet) ∪ secondEmbedding '' (squareBoundary.s ×ˢ openSquareSet) := by
  have h : openSquareSet ×ˢ squareBoundary.s = solidTorus.s\torusBoundary.s := by
     ext; simp [openSquareSet, solidTorus, torusBoundary]; grind
  rw [h, image_sdiff injective_outerEmbedding, outerTubeBoundary_eq, outerTube_eq]
- have k : squareBoundary.s ×ˢ openSquareSet = squareBoundary.s ×ˢ square.s\(squareBoundary.s ×ˢ squareBoundary.s) := by ext; simp [openSquareSet]; grind
- rw [k, image_sdiff injective_firstEmbedding, image_sdiff injective_secondEmbedding, firstTubeBoundary_eq squareBoundary, secondTubeBoundary_eq squareBoundary, firstTube_eq, secondTube_eq]
+ have k : squareBoundary.s ×ˢ openSquareSet = squareBoundary.s ×ˢ square.s\(squareBoundary.s ×ˢ
+   squareBoundary.s) := by ext; simp [openSquareSet]; grind
+ rw [k, image_sdiff injective_firstEmbedding, image_sdiff injective_secondEmbedding,
+   firstTubeBoundary_eq squareBoundary, secondTubeBoundary_eq squareBoundary, firstTube_eq,
+   secondTube_eq]
  rfl
 
 lemma firstTube_subset : firstEmbedding '' solidTorus.s ⊆ filledComplement.s := by
@@ -222,23 +244,33 @@ lemma secondTube_subset : secondEmbedding '' solidTorus.s ⊆ filledComplement.s
 
 lemma disjoint_tubes : Disjoint (firstEmbedding '' solidTorus.s)
     (secondEmbedding '' solidTorus.s) := by
- rw [disjoint_iff_inter_eq_empty, solidTorus, Tiny.prod_s, firstTubeBoundary_eq, secondTubeBoundary_eq]
- exact (firstTubeBoundary square ∩ secondTubeBoundary square).eq (EncodedSet.empty planeTriple) (by decide +kernel)
+ rw [disjoint_iff_inter_eq_empty, solidTorus, Tiny.prod_s, firstTubeBoundary_eq,
+   secondTubeBoundary_eq]
+ exact (firstTubeBoundary square ∩ secondTubeBoundary square).eq (EncodedSet.empty planeTriple)
+   (by decide +kernel)
 
 lemma disjoint_outer_first : Disjoint (outerEmbedding '' torusBoundary.s)
     (firstEmbedding '' solidTorus.s) := by
- rw [disjoint_iff_inter_eq_empty, outerTubeBoundary_eq, solidTorus, Tiny.prod_s, firstTubeBoundary_eq]
- exact (outerTubeBoundary ∩ firstTubeBoundary square).eq (EncodedSet.empty planeTriple) (by decide +kernel)
+ rw [disjoint_iff_inter_eq_empty, outerTubeBoundary_eq, solidTorus, Tiny.prod_s,
+   firstTubeBoundary_eq]
+ exact (outerTubeBoundary ∩ firstTubeBoundary square).eq (EncodedSet.empty planeTriple) (by
+   decide +kernel)
 lemma disjoint_outer_second : Disjoint (outerEmbedding '' torusBoundary.s)
     (secondEmbedding '' solidTorus.s) := by
- rw [disjoint_iff_inter_eq_empty, outerTubeBoundary_eq, solidTorus, Tiny.prod_s, secondTubeBoundary_eq]
- exact (outerTubeBoundary ∩ secondTubeBoundary square).eq (EncodedSet.empty planeTriple) (by decide +kernel)
+ rw [disjoint_iff_inter_eq_empty, outerTubeBoundary_eq, solidTorus, Tiny.prod_s,
+   secondTubeBoundary_eq]
+ exact (outerTubeBoundary ∩ secondTubeBoundary square).eq (EncodedSet.empty planeTriple) (by
+   decide +kernel)
 
 lemma outside_eq :
-    Outside.s = filledComplement.s \ (firstEmbedding '' (solidTorus.s\torusBoundary.s) ∪ secondEmbedding '' (solidTorus.s\torusBoundary.s)) := by
- rw [image_sdiff injective_firstEmbedding, image_sdiff injective_secondEmbedding, solidTorus, torusBoundary, Tiny.prod_s, Tiny.prod_s,
+    Outside.s = filledComplement.s \ (firstEmbedding '' (solidTorus.s\torusBoundary.s) ∪
+      secondEmbedding '' (solidTorus.s\torusBoundary.s)) := by
+ rw [image_sdiff injective_firstEmbedding, image_sdiff injective_secondEmbedding, solidTorus,
+   torusBoundary, Tiny.prod_s, Tiny.prod_s,
        firstTubeBoundary_eq, secondTubeBoundary_eq, firstTubeBoundary_eq, secondTubeBoundary_eq]
- exact Outside.eq (filledComplement \ (firstTubeBoundary square \ firstTubeBoundary squareBoundary ∪ (secondTubeBoundary square \ secondTubeBoundary squareBoundary))) (by decide +kernel)
+ exact Outside.eq (filledComplement \ (firstTubeBoundary square \ firstTubeBoundary
+   squareBoundary ∪ (secondTubeBoundary square \ secondTubeBoundary squareBoundary))) (by decide
+   +kernel)
 
 /-- Family of meridian fillings. -/
 def squareCylinder : EncodedSet ProductThreeSpace := square ×ⁿ unitSegment
@@ -257,16 +289,20 @@ lemma squarePair : BallPair 2 square.s squareBoundary.s := by
  exact BallPair.cube (by simp)
 
 theorem exists_meridian_firstEmbedding : Nonempty (MeridianEmbedding firstEmbedding) := by
- let j := CompactGraph.ofInjection squarePair.edge_compact firstFaceMap (Continuous.continuousOn (by unfold firstFaceMap leftParam bottomParam; fun_prop))
+ let j := CompactGraph.ofInjection squarePair.edge_compact firstFaceMap (Continuous.continuousOn
+   (by unfold firstFaceMap leftParam bottomParam; fun_prop))
       first_boundary_image firstFace_injective.injOn
  obtain ⟨p, h⟩ := squarePair.extend firstCutPair j
- let f : ProductThreeSpace → planeTriple := fun z => ((leftParam z.2, (p.extension z.1).1), (p.extension z.1).2)
+ let f : ProductThreeSpace → planeTriple := fun z => ((leftParam z.2, (p.extension z.1).1),
+   (p.extension z.1).2)
  have sub : f '' squareCylinder.s ⊆ firstFilling.s := by
     rintro _ ⟨⟨x, s⟩, i, rfl⟩
     exact (mem_firstFilling ..).mpr ⟨⟨rfl, i.2⟩, p.mapsTo_extension i.1⟩
- refine ⟨f, (mapsTo_image ..).mono_right (sub.trans (firstFilling.sub filledComplement (by decide +kernel))),
+ refine ⟨f, (mapsTo_image ..).mono_right (sub.trans (firstFilling.sub filledComplement (by
+   decide +kernel))),
       ?_, ?_, ?_, ?_, ?_⟩
- · have t := p.run_cont.comp (show ContinuousOn Prod.fst squareCylinder.s from continuous_fst.continuousOn)
+ · have t := p.run_cont.comp (show ContinuousOn Prod.fst squareCylinder.s from
+   continuous_fst.continuousOn)
         (fun _ i => i.1)
    exact ((continuousOn_const.prodMk continuous_snd.continuousOn).prodMk t.fst).prodMk t.snd
  · intro x i y u e; simp only[f, leftParam, Prod.mk.injEq] at e
@@ -277,23 +313,28 @@ theorem exists_meridian_firstEmbedding : Nonempty (MeridianEmbedding firstEmbedd
    exact (firstFilling ∩ outerTubeBoundary).eq (EncodedSet.empty _) (by decide +kernel)
  · rw [solidTorus, Tiny.prod_s, firstTubeBoundary_eq leftEdge, firstTubeBoundary_eq square]
    intro z a
-   exact (firstFilling ∩ firstTubeBoundary square).sub (firstTubeBoundary leftEdge) (by decide +kernel)
+   exact (firstFilling ∩ firstTubeBoundary square).sub (firstTubeBoundary leftEdge) (by decide
+     +kernel)
       (show z ∈ (firstFilling ∩ firstTubeBoundary square).s from ⟨sub a.1, a.2⟩)
  intro x s _ i
  have r := p.extension_eq (h.maps (CompactGraph.ofInjection_iff.mpr ⟨i, rfl⟩))
  simp [f, firstEmbedding, r]
 
 theorem exists_meridian_secondEmbedding : Nonempty (MeridianEmbedding secondEmbedding) := by
- let j := CompactGraph.ofInjection squarePair.edge_compact secondFaceMap (Continuous.continuousOn (by unfold secondFaceMap leftParam topParam; fun_prop))
+ let j := CompactGraph.ofInjection squarePair.edge_compact secondFaceMap
+   (Continuous.continuousOn (by unfold secondFaceMap leftParam topParam; fun_prop))
       second_boundary_image secondFace_injective.injOn
  obtain ⟨p, h⟩ := squarePair.extend secondCutPair j
- let f : ProductThreeSpace → planeTriple := fun z => (((p.extension z.1).1, leftParam z.2), (p.extension z.1).2)
+ let f : ProductThreeSpace → planeTriple := fun z => (((p.extension z.1).1, leftParam z.2),
+   (p.extension z.1).2)
  have sub : f '' squareCylinder.s ⊆ secondFilling.s := by
     rintro _ ⟨⟨x, s⟩, i, rfl⟩
     exact (mem_secondFilling ..).mpr ⟨⟨rfl, i.2⟩, p.mapsTo_extension i.1⟩
- refine ⟨f, (mapsTo_image ..).mono_right (sub.trans (secondFilling.sub filledComplement (by decide +kernel))),
+ refine ⟨f, (mapsTo_image ..).mono_right (sub.trans (secondFilling.sub filledComplement (by
+   decide +kernel))),
       ?_, ?_, ?_, ?_, ?_⟩
- · have t := p.run_cont.comp (show ContinuousOn Prod.fst squareCylinder.s from continuous_fst.continuousOn)
+ · have t := p.run_cont.comp (show ContinuousOn Prod.fst squareCylinder.s from
+   continuous_fst.continuousOn)
         (fun _ i => i.1)
    exact (t.fst.prodMk (continuousOn_const.prodMk continuous_snd.continuousOn)).prodMk t.snd
  · intro x i y u e; simp only[f, leftParam, Prod.mk.injEq] at e
@@ -304,7 +345,8 @@ theorem exists_meridian_secondEmbedding : Nonempty (MeridianEmbedding secondEmbe
    exact (secondFilling ∩ outerTubeBoundary).eq (EncodedSet.empty _) (by decide +kernel)
  · rw [solidTorus, Tiny.prod_s, secondTubeBoundary_eq leftEdge, secondTubeBoundary_eq square]
    intro z a
-   exact (secondFilling ∩ secondTubeBoundary square).sub (secondTubeBoundary leftEdge) (by decide +kernel)
+   exact (secondFilling ∩ secondTubeBoundary square).sub (secondTubeBoundary leftEdge) (by
+     decide +kernel)
       (show z ∈ (secondFilling ∩ secondTubeBoundary square).s from ⟨sub a.1, a.2⟩)
  intro x s _ i
  have r := p.extension_eq (h.maps (CompactGraph.ofInjection_iff.mpr ⟨i, rfl⟩))
@@ -316,4 +358,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

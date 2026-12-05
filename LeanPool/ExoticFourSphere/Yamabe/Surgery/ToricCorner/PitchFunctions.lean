@@ -12,8 +12,6 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.GCongr
 
-namespace OAI
-
 /-!
 # A moving pause
 
@@ -25,6 +23,8 @@ of the large scale parameter `R`. The derivative is uniformly bounded; the
 second derivative need only be bounded by *some* constant since a log-momentum
 derivative of speed gains `1/R`.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 open scoped ContDiff
@@ -87,9 +87,12 @@ lemma pauseV_deriv (x) : HasDerivAt pauseV
 
 /-- Depth endpoints and start depth. -/
 public structure ProfileEndpoints where
+  /-- A of `ProfileEndpoints`, of type `ℝ`. -/
   a : ℝ
+  /-- C of `ProfileEndpoints`, of type `ℝ`. -/
   c : ℝ
   ac : a ≤ c
+  /-- Start of `ProfileEndpoints`, of type `ℝ`. -/
   start : ℝ
 
 namespace ProfileEndpoints
@@ -309,4 +312,4 @@ end Yamabe.Surgery.ToricCorner.PitchProfile
 
 end
 
-end OAI
+end ExoticFourSphere

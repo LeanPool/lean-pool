@@ -23,8 +23,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.ConfigurationPullback
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.GaugeDifferential
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigRegularity
 
-namespace OAI
-
 /-!
 # Linear actions on section spaces
 
@@ -39,6 +37,7 @@ joint smoothness implying operator-norm smoothness for a family of linear
 maps, by taking a partial derivative.
 -/
 
+namespace ExoticFourSphere
 
 namespace Yamabe.Gauge
 open Manifolds Sobolev
@@ -106,8 +105,10 @@ public theorem gRep_of_mixedSection [CompactSpace X]
   have hv (g : G) (z : V.SobolevSections m) : (R g z).val = L g z.val :=
     Bundle.val_toSobolev ((Bundle.mixedSection_iff hV).mp (hs (g, z))).1.self_of_nhds
   obtain ⟨r, hr⟩ := gRep_of_joint R hR
-    (fun g z w => HilbertSections.val_injective (by rw [hv, HilbertSections.val_add, HilbertSections.val_add, hv, hv, hadd]))
-    (fun g t z => HilbertSections.val_injective (by rw [hv, HilbertSections.val_smul, HilbertSections.val_smul, hv, hsmul]))
+    (fun g z w => HilbertSections.val_injective (by rw [hv, HilbertSections.val_add,
+      HilbertSections.val_add, hv, hv, hadd]))
+    (fun g t z => HilbertSections.val_injective (by rw [hv, HilbertSections.val_smul,
+      HilbertSections.val_smul, hv, hsmul]))
     (fun z => HilbertSections.val_injective (by rw [hv, hone]))
     (fun g h z => HilbertSections.val_injective (by rw [hv, hv, hv, hmul]))
   exact ⟨r, fun g z => by rw [hr, hv]⟩
@@ -115,9 +116,9 @@ public theorem gRep_of_mixedSection [CompactSpace X]
 end
 end Yamabe.Gauge
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Construction of the Sobolev gauge actions
@@ -166,16 +167,20 @@ private theorem configShift :
     ∃ s : SobolevGaugeGroup B (m+1) → ConfigurationSpace B m, Smooth ⊤ s ∧
       ∀ g, configuration (s g) = B.act B g.val (referenceConfig B) := by
   let c (g : SobolevGaugeGroup B (m+1)) := B.act B g.val (referenceConfig B)
-  have href : SobolevConfig B m (referenceConfig B) := by rw [← config_zero (m := m)]; exact sobolevConfig_config _
+  have href : SobolevConfig B m (referenceConfig B) := by rw [← config_zero (m :=
+    m)]; exact sobolevConfig_config _
   have hB : B.Regular ⊤ := Fact.out
   have hc (g : SobolevGaugeGroup B (m+1)) (x : X) : B.MixedConfig ⊤ m c g x :=
-    Bundle.MixedConfigWithin.act href.xMixW (hB x) (hB x) (SobolevGaugeGroup.smoothAt_iff_mixedMap.mp smoothAt_id x)
+    Bundle.MixedConfigWithin.act href.xMixW (hB x) (hB x)
+      (SobolevGaugeGroup.smoothAt_iff_mixedMap.mp smoothAt_id x)
   exact ⟨fun g => toConfigurationSpace B m (c g), fun g => (xMix_iff.mp (hc g)).2,
     fun g => config_toConfigurationSpace (xMix_iff.mp (hc g)).1.self_of_nhds⟩
 
-private theorem affordAct {r : SmoothRepresentation (SobolevGaugeGroup B (m+1)) (ConfigurationSpace B m)}
+private theorem affordAct {r : SmoothRepresentation (SobolevGaugeGroup B (m+1))
+  (ConfigurationSpace B m)}
     (hr : ∀ g z, (r.lin g z).val = Configuration.linAct g.val z.val) :
-    ∃ a : AffineAction (SobolevGaugeGroup B (m+1)) (ConfigurationSpace B m), a.toSmoothRepresentation = r ∧
+    ∃ a : AffineAction (SobolevGaugeGroup B (m+1)) (ConfigurationSpace B m),
+      a.toSmoothRepresentation = r ∧
       ∀ g z, configuration (a.act g z) = B.act B g.val (configuration z) := by
   obtain ⟨s, hs, he⟩ := configShift B m
   have ha (g) (z) : configuration (r.lin g z + s g) = B.act B g.val (configuration z) := by
@@ -202,12 +207,14 @@ private theorem velocity_formula
   let g (t : ℝ) := Lie.exp (SobolevGaugeGroup B (m+1)) (t • ξ)
   have hd : HasDerivAt (fun t => (a.act (g t) z).val x) ((a.velocity z ξ).val x) 0 :=
     (HilbertSections.eval x).hasFDerivAt.comp_hasDerivAt 0 (a.hasDerivAt_exp_smul z ξ)
-  have hd' : HasDerivAt (fun t => B.act B (g t).val (configuration z) x) ((a.velocity z ξ).val x) 0 := by
+  have hd' : HasDerivAt (fun t => B.act B (g t).val (configuration z) x) ((a.velocity z ξ).val
+    x) 0 := by
     simp_rw [← ha (z := z), config_eq (a.act _ _)]
     exact hd.const_add (referenceConfig B x)
   apply hd'.unique
   have hB : B.Regular ⊤ := Fact.out
-  have hξ : B.gaugeAlgebraBundle.SmoothSection 1 ξ.val := ξ.property.smoothSection hB.gaugeAlgebraBundle (by
+  have hξ : B.gaugeAlgebraBundle.SmoothSection 1 ξ.val := ξ.property.smoothSection
+    hB.gaugeAlgebraBundle (by
     exact_mod_cast (show 1 + 4 ≤ m+1 by have := high_order m; omega))
   exact Bundle.hasDerivAt_act_exp (hξ x) (configuration z)
 
@@ -215,10 +222,12 @@ public theorem configurationAction_exists :
     ∃ a : AffineAction (SobolevGaugeGroup B (m+1)) (ConfigurationSpace B m),
       (∀ g z, configuration (a.act g z) = B.act B g.val (configuration z)) ∧
       (∀ g z, (a.lin g z).val = Configuration.linAct g.val z.val) ∧
-      (∀ z (ξ : B.gaugeAlgebraBundle.SobolevSections (m+1)), (a.velocity z ξ).val = B.actionDerivative ξ.val (configuration z)) ∧
+      (∀ z (ξ : B.gaugeAlgebraBundle.SobolevSections (m+1)), (a.velocity z ξ).val
+        = B.actionDerivative ξ.val (configuration z)) ∧
       a.toSmoothRepresentation.CompactDerivative ∧
       (∃ r : SmoothRepresentation (SobolevGaugeGroup B m) (ConfigurationSpace B m),
-         ∀ (g : SobolevGaugeGroup B (m+1)) (h : SobolevGaugeGroup B m), g.val = h.val → a.lin g = r.lin h) := by
+         ∀ (g : SobolevGaugeGroup B (m+1)) (h : SobolevGaugeGroup B m), g.val = h.val → a.lin g
+           = r.lin h) := by
   obtain ⟨r, hr⟩ := configRep B m
   let ι := SobolevGaugeGroup.lower B (m+1) m (by omega)
   have hi (g) : (ι g).val = g.val := SobolevGaugeGroup.val_lower ..
@@ -268,9 +277,9 @@ public theorem outputRepresentation_exists :
 
 end Yamabe.Gauge
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 open scoped Yamabe.NormedInstances
@@ -290,9 +299,9 @@ end
 end Yamabe.Gauge
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Gauge action on Sobolev configurations and outputs
@@ -329,7 +338,8 @@ theorem exists_configurationAction_rep :
 
 variable {B} {m}
 
-theorem config_configurationAction_act (g : SobolevGaugeGroup B (m+1)) (z : ConfigurationSpace B m) :
+theorem config_configurationAction_act (g : SobolevGaugeGroup B (m+1)) (z
+  : ConfigurationSpace B m) :
     configuration ((configurationAction B m).act g z) = B.act B g.val (configuration z) :=
   (configurationAction_exists B m).choose_spec.1 g z
 
@@ -369,4 +379,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

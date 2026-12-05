@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.OpenCell.Recognition
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.Compactification.Puncture
 
-namespace OAI
+/-!
+# Open Cell: Punctured Sphere
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 namespace AlgebraicTopology.OpenCell
@@ -33,4 +37,4 @@ end AlgebraicTopology.OpenCell
 
 end
 
-end OAI
+end ExoticFourSphere

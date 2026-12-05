@@ -8,11 +8,10 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.RotationGroup
 public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 
-namespace OAI
-
 /-! Fixed rotation for passing between core coordinate conventions. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 
 namespace Yamabe.Localization.Holonomy
@@ -63,4 +62,4 @@ end Yamabe.Localization.Holonomy
 
 end
 
-end OAI
+end ExoticFourSphere

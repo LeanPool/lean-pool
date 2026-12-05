@@ -11,7 +11,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Differential
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionExistence
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionRegularity
 
-namespace OAI
+/-!
+# Framed Bundle: Potential
+-/
+
+namespace ExoticFourSphere
 
 noncomputable section
 public section
@@ -33,15 +37,18 @@ section Extension
 variable {P : FramedBundle X Y G} {t : Tube X Y}
 
 omit [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ EY] [MeasurableSpace Y]
-    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ EY]
+      [MeasurableSpace Y]
+    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y]
+      [Unparameterized Y] in
 /-- Instead of gauging in tube coordinates, gauge in a frame on X
 whose pullback agrees with the tube frame. -/
 private lemma as_pull (ht : t.Regular) (A : Connection X G) {z} (hz : z ∈ t.domain)
     {F : X → G} (he : EqOn P.frame (F ∘ t.embedding) t.domain)
     (hF : P.bundle.SmoothFrameWithin 1 F univ (t z)) :
     P.potential t A z = pullWithin t.embedding t.domain (P.bundle.potential F A) z := by
-  have hp := potentialWithin_pullWithin hz t.uniqueDiffOnLeaves_domain uniqueDiffOnLeaves_univ ((ht.smoothOn _ hz).of_le le_top)
+  have hp := potentialWithin_pullWithin hz t.uniqueDiffOnLeaves_domain uniqueDiffOnLeaves_univ
+    ((ht.smoothOn _ hz).of_le le_top)
     (fun _ _ => trivial) hF A
   exact (potentialWithin_congr hz
     (by filter_upwards [self_mem_nhdsWithin] with w hw; exact he hw)
@@ -51,16 +58,19 @@ private abbrev tubeFrame (P : FramedBundle X Y G) (t : Tube X Y) := P.frame ∘ 
 
 omit EX [NormedAddCommGroup EX] [NormedSpace ℝ EX] [FiniteDimensional ℝ EX] [TopologicalSpace X]
     [Space X] [Model X EX] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] EY [NormedAddCommGroup EY]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] EY
+      [NormedAddCommGroup EY]
     [NormedSpace ℝ EY] [FiniteDimensional ℝ EY] [TopologicalSpace Y] [Space Y] [Model Y EY]
     [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y]
-    [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤] [Group G] [TopologicalSpace G] [Space G] [LieGroup G] in
+    [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤] [Group G] [TopologicalSpace G] [Space
+      G] [LieGroup G] in
 private lemma tubeFrame_agrees : EqOn P.frame (tubeFrame P t ∘ t.embedding) t.domain :=
   fun _ hz => congrArg P.frame (t.inv_embedding hz).symm
 
 omit EX [NormedAddCommGroup EX] [NormedSpace ℝ EX] [FiniteDimensional ℝ EX] [Model X EX]
     [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
-    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] EY [NormedAddCommGroup EY] [NormedSpace ℝ EY]
+    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] EY [NormedAddCommGroup EY]
+      [NormedSpace ℝ EY]
     [FiniteDimensional ℝ EY] [Model Y EY] [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology
     Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤] [LieGroup G] in
 private lemma tubeFrame_smooth (h : P.Compatible t) (ht : t.Regular)
@@ -75,21 +85,26 @@ private abbrev extendPotential (P : FramedBundle X Y G) (t : Tube X Y)
   (1 : Bundle X G).gauge P.bundle (tubeFrame P t) (Connection.pull t.inv a)
 
 omit [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ EY] [MeasurableSpace Y]
-    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ EY]
+      [MeasurableSpace Y]
+    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y]
+      [Unparameterized Y] in
 private lemma extendPotential_smooth (h : P.Compatible t) (ht : t.Regular)
     {a : Connection (ℝ × Y) G} (ha : (1 : Bundle (ℝ × Y) G).SmoothConnectionOn ⊤ a t.domain)
     {x} (hx : x ∈ t.range) :
     P.bundle.SmoothConnectionAt ⊤ (extendPotential P t a) x := by
   have hm : ∀ᶠ y in 𝓝[univ] x, t.inv y ∈ t.domain :=
     (eventually_mem_set.mpr (ht.nhds hx)).mono fun _ hy => t.mapsTo_inv hy
-  have hloc := SmoothConnectionWithin.pullWithin' (ha _ (t.mapsTo_inv hx)) (mem_univ x) uniqueDiffOnLeaves_univ t.uniqueDiffOnLeaves_domain
+  have hloc := SmoothConnectionWithin.pullWithin' (ha _ (t.mapsTo_inv hx)) (mem_univ x)
+    uniqueDiffOnLeaves_univ t.uniqueDiffOnLeaves_domain
     (ht.smoothAt_inv hx) hm regularWithin_one
   rw [pull_one] at hloc
-  exact hloc.gaugeWithin (mem_univ _) uniqueDiffOnLeaves_univ regularWithin_one h.regular_bundle.regularWithin (tubeFrame_smooth h ht hx).smoothBundleMapWithin
+  exact hloc.gaugeWithin (mem_univ _) uniqueDiffOnLeaves_univ regularWithin_one
+    h.regular_bundle.regularWithin (tubeFrame_smooth h ht hx).smoothBundleMapWithin
 
 omit [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ EY]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤]
+      [FiniteDimensional ℝ EY]
     [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y]
     [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤] in
 private lemma pull_eq_of {A B : Connection X G} {z}
@@ -98,8 +113,10 @@ private lemma pull_eq_of {A B : Connection X G} {z}
   rw [pullWithin_apply, pullWithin_apply, h]
 
 omit [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ EY] [MeasurableSpace Y]
-    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ EY]
+      [MeasurableSpace Y]
+    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y]
+      [Unparameterized Y] in
 private lemma potential_eq (h : P.Compatible t) (ht : t.Regular)
     {a : Connection (ℝ × Y) G} {A : Connection X G}
     {z} (hz : z ∈ t.domain)
@@ -112,9 +129,11 @@ private lemma potential_eq (h : P.Compatible t) (ht : t.Regular)
     _ = pullWithin t.embedding t.domain (pullWithin t.inv univ a) z := by
       apply pull_eq_of
       exact (potentialWithin_congr_right he).trans (gaugeWithin_inv_gaugeWithin
-        (mem_univ _) uniqueDiffOnLeaves_univ regularWithin_one (h.regular_bundle.of_le le_top).regularWithin hF.smoothBundleMapWithin _)
+        (mem_univ _) uniqueDiffOnLeaves_univ regularWithin_one (h.regular_bundle.of_le
+          le_top).regularWithin hF.smoothBundleMapWithin _)
     _ = pullWithin (t.inv ∘ t.embedding) t.domain a z :=
-      (pullWithin_comp hz t.uniqueDiffOnLeaves_domain uniqueDiffOnLeaves_univ ((ht.smoothAt_inv (t.mapsTo hz)).of_le le_top)
+      (pullWithin_comp hz t.uniqueDiffOnLeaves_domain uniqueDiffOnLeaves_univ ((ht.smoothAt_inv
+        (t.mapsTo hz)).of_le le_top)
         ((ht.smoothOn _ hz).of_le le_top) (fun _ _ => trivial) a).symm
     _ = pullWithin id t.domain a z := by
       have e : EqOn (t.inv ∘ t.embedding) id t.domain := fun _ hz' => t.inv_embedding hz'
@@ -140,7 +159,8 @@ theorem exists_potential_zero [CompactSpace Y]
     {r : ℝ} (hr : r < t.width) :
     ∃ A : Connection X G, P.bundle.SmoothConnection ⊤ A ∧
       ∀ z ∈ t.domain, |z.1| ≤ r → P.potential t A z = 0 := by
-  exact exists_potential (a := 0) h ht (fun _ _ => smoothConnectionWithin_one_iff.mpr smoothSectionWithin_zero) hr
+  exact exists_potential (a := 0) h ht (fun _ _ => smoothConnectionWithin_one_iff.mpr
+    smoothSectionWithin_zero) hr
 
 end Extension
 
@@ -162,22 +182,28 @@ variable (hf : Smooth ⊤ f) (hP : P.Compatible t) (hQ : Q.Compatible s)
 include hf hP hQ hu
 
 omit [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] EY [NormedAddCommGroup EY] [NormedSpace ℝ EY]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] EY [NormedAddCommGroup EY]
+      [NormedSpace ℝ EY]
     [FiniteDimensional ℝ EY] [Model Y EY] [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology
-    Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤] [FiniteDimensional ℝ EL]
+    Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤]
+      [FiniteDimensional ℝ EL]
     [MeasurableSpace L] [T2Space L] [SecondCountableTopology L] [LocallyCompactSpace L]
     [BorelSpace L] [Unparameterized L] in
 private lemma restrictPotential_smoothConnection {A : Connection X G}
     (hA : P.bundle.SmoothConnection ⊤ A) :
     Q.bundle.SmoothConnection ⊤ (restrictPotential P Q f u A) := by
   intro x
-  have hpull := SmoothConnectionWithin.pullWithin (hA (f x)) (mem_univ x) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ (hf x)
+  have hpull := SmoothConnectionWithin.pullWithin (hA (f x)) (mem_univ x)
+    uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ (hf x)
     (fun _ _ => trivial) ((hP.regular_bundle.of_le le_top).regularWithin)
-  exact hpull.gaugeWithin (mem_univ x) uniqueDiffOnLeaves_univ (hP.regular_bundle.pull hf).regularWithin hQ.regular_bundle.regularWithin (hu x)
+  exact hpull.gaugeWithin (mem_univ x) uniqueDiffOnLeaves_univ (hP.regular_bundle.pull
+    hf).regularWithin hQ.regular_bundle.regularWithin (hu x)
 
 omit [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ EY] [MeasurableSpace Y]
-    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ EY]
+      [MeasurableSpace Y]
+    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y]
+      [Unparameterized Y]
     [FiniteDimensional ℝ EL] [MeasurableSpace L] [T2Space L] [SecondCountableTopology L]
     [LocallyCompactSpace L] [BorelSpace L] [Unparameterized L] in
 /-- Potential is preserved by a restriction compatible with tube frames. -/
@@ -209,15 +235,19 @@ private lemma restrictPotential_potential
     _ = pullWithin s.embedding s.domain (pullWithin f univ (P.bundle.potential F₀ A)) z := by
       apply pull_eq_of
       exact (potentialWithin_gaugeWithin (mem_univ _) uniqueDiffOnLeaves_univ
-        ((hP.regular_bundle.pull hf).of_le le_top).regularWithin (hQ.regular_bundle.of_le le_top).regularWithin
+        ((hP.regular_bundle.pull hf).of_le le_top).regularWithin (hQ.regular_bundle.of_le
+          le_top).regularWithin
         hus hp (Connection.pull f A)).trans
-          (potentialWithin_pullWithin (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ hfs hm hF' A)
+          (potentialWithin_pullWithin (mem_univ _) uniqueDiffOnLeaves_univ
+            uniqueDiffOnLeaves_univ hfs hm hF' A)
     _ = pullWithin (f ∘ s.embedding) s.domain (P.bundle.potential F₀ A) z :=
-      (pullWithin_comp hz s.uniqueDiffOnLeaves_domain uniqueDiffOnLeaves_univ hfs ((hs.smoothOn _ hz).of_le le_top)
+      (pullWithin_comp hz s.uniqueDiffOnLeaves_domain uniqueDiffOnLeaves_univ hfs ((hs.smoothOn
+        _ hz).of_le le_top)
         (fun _ _ => trivial) _).symm
     _ = pullWithin t.embedding t.domain (P.bundle.potential F₀ A) z := by
       rw [pullWithin_apply, pullWithin_apply, diffWithin_congr_on hz he, he hz,
-        diffWithin_mono hz s.uniqueDiffOnLeaves_domain ((ht.smoothOn _ (hsub hz)).of_le le_top) hsub]
+        diffWithin_mono hz s.uniqueDiffOnLeaves_domain ((ht.smoothOn _ (hsub hz)).of_le le_top)
+          hsub]
     _ = _ := (as_pull ht A (hsub hz) tubeFrame_agrees hF).symm
 
 end Restriction
@@ -229,11 +259,13 @@ variable {P : BundleGluing L R X Y G} {g : Glue L R X Y}
 
 omit ER [NormedAddCommGroup ER] [NormedSpace ℝ ER] [FiniteDimensional ℝ ER] [Model R ER]
     [MeasurableSpace R] [T2Space R] [SecondCountableTopology R] [LocallyCompactSpace R]
-    [BorelSpace R] [Unparameterized R] [RegularModel R ⊤] [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X]
+    [BorelSpace R] [Unparameterized R] [RegularModel R ⊤] [FiniteDimensional ℝ EX]
+      [MeasurableSpace X] [T2Space X]
     [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
     [NormedAddCommGroup EY] [NormedSpace ℝ EY] [FiniteDimensional ℝ EY] [Model Y EY]
     [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y]
-    [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤] [FiniteDimensional ℝ EL] [MeasurableSpace L] [T2Space L]
+    [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤] [FiniteDimensional ℝ EL]
+      [MeasurableSpace L] [T2Space L]
     [SecondCountableTopology L] [LocallyCompactSpace L] [BorelSpace L] [Unparameterized L] EY in
 theorem smoothConnection_leftConn
     (h : P.Compatible g) (hg : g.Regular)
@@ -243,26 +275,32 @@ theorem smoothConnection_leftConn
 
 omit ER [NormedAddCommGroup ER] [NormedSpace ℝ ER] [FiniteDimensional ℝ ER] [Model R ER]
     [MeasurableSpace R] [T2Space R] [SecondCountableTopology R] [LocallyCompactSpace R]
-    [BorelSpace R] [Unparameterized R] [RegularModel R ⊤] [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X]
+    [BorelSpace R] [Unparameterized R] [RegularModel R ⊤] [FiniteDimensional ℝ EX]
+      [MeasurableSpace X] [T2Space X]
     [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
     [FiniteDimensional ℝ EY] [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y]
-    [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] [FiniteDimensional ℝ EL] [MeasurableSpace L]
-    [T2Space L] [SecondCountableTopology L] [LocallyCompactSpace L] [BorelSpace L] [Unparameterized L] in
+    [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] [FiniteDimensional ℝ EL]
+      [MeasurableSpace L]
+    [T2Space L] [SecondCountableTopology L] [LocallyCompactSpace L] [BorelSpace L]
+      [Unparameterized L] in
 theorem potential_leftConn
     (h : P.Compatible g) (hg : g.Regular)
     (A : Connection X G) {z} (hz : z ∈ g.leftTube.domain) :
     P.left.potential g.leftTube (P.leftConn g A) z =
       P.whole.potential g.tube A z :=
-  restrictPotential_potential hg.smooth_left h.whole h.left h.regular_left_map hg.tube hg.regular_leftTube
+  restrictPotential_potential hg.smooth_left h.whole h.left h.regular_left_map hg.tube
+    hg.regular_leftTube
     (fun _ hz' => (g.leftTube_dom.mp hz').1) g.left_eq h.left_frame A hz
 
 omit EL [NormedAddCommGroup EL] [NormedSpace ℝ EL] [FiniteDimensional ℝ EL] [Model L EL]
     [MeasurableSpace L] [T2Space L] [SecondCountableTopology L] [LocallyCompactSpace L]
-    [BorelSpace L] [Unparameterized L] [RegularModel L ⊤] [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X]
+    [BorelSpace L] [Unparameterized L] [RegularModel L ⊤] [FiniteDimensional ℝ EX]
+      [MeasurableSpace X] [T2Space X]
     [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
     [NormedAddCommGroup EY] [NormedSpace ℝ EY] [FiniteDimensional ℝ EY] [Model Y EY]
     [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y]
-    [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤] [FiniteDimensional ℝ ER] [MeasurableSpace R] [T2Space R]
+    [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤] [FiniteDimensional ℝ ER]
+      [MeasurableSpace R] [T2Space R]
     [SecondCountableTopology R] [LocallyCompactSpace R] [BorelSpace R] [Unparameterized R] EY in
 theorem smoothConnection_rightConn
     (h : P.Compatible g) (hg : g.Regular)
@@ -272,26 +310,30 @@ theorem smoothConnection_rightConn
 
 omit EL [NormedAddCommGroup EL] [NormedSpace ℝ EL] [FiniteDimensional ℝ EL] [Model L EL]
     [MeasurableSpace L] [T2Space L] [SecondCountableTopology L] [LocallyCompactSpace L]
-    [BorelSpace L] [Unparameterized L] [RegularModel L ⊤] [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X]
+    [BorelSpace L] [Unparameterized L] [RegularModel L ⊤] [FiniteDimensional ℝ EX]
+      [MeasurableSpace X] [T2Space X]
     [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
     [FiniteDimensional ℝ EY] [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y]
-    [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] [FiniteDimensional ℝ ER] [MeasurableSpace R]
-    [T2Space R] [SecondCountableTopology R] [LocallyCompactSpace R] [BorelSpace R] [Unparameterized R] in
+    [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] [FiniteDimensional ℝ ER]
+      [MeasurableSpace R]
+    [T2Space R] [SecondCountableTopology R] [LocallyCompactSpace R] [BorelSpace R]
+      [Unparameterized R] in
 theorem potential_rightConn
     (h : P.Compatible g) (hg : g.Regular)
     (A : Connection X G) {z} (hz : z ∈ g.rightTube.domain) :
     P.right.potential g.rightTube (P.rightConn g A) z =
       P.whole.potential g.tube A z :=
-  restrictPotential_potential hg.smooth_right h.whole h.right h.regular_right_map hg.tube hg.regular_rightTube
+  restrictPotential_potential hg.smooth_right h.whole h.right h.regular_right_map hg.tube
+    hg.regular_rightTube
     (fun _ hz' => (g.rightTube_dom.mp hz').1) g.right_eq h.right_frame A hz
 
 end Yamabe.Manifolds.PotentialRestriction
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Prescribing tubular potentials. Restricting from whole to pieces. -/
 
@@ -342,11 +384,14 @@ include EL ER
 variable {P : BundleGluing L R X Y G} {g : Glue L R X Y}
 
 omit [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [NormedAddCommGroup EY] [NormedSpace ℝ EY]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [NormedAddCommGroup EY]
+      [NormedSpace ℝ EY]
     [FiniteDimensional ℝ EY] [Model Y EY] [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology
-    Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤] [FiniteDimensional ℝ EL]
+    Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤]
+      [FiniteDimensional ℝ EL]
     [MeasurableSpace L] [T2Space L] [SecondCountableTopology L] [LocallyCompactSpace L]
-    [BorelSpace L] [Unparameterized L] [NormedAddCommGroup ER] [NormedSpace ℝ ER] [FiniteDimensional ℝ ER]
+    [BorelSpace L] [Unparameterized L] [NormedAddCommGroup ER] [NormedSpace ℝ ER]
+      [FiniteDimensional ℝ ER]
     [Model R ER] [MeasurableSpace R] [T2Space R] [SecondCountableTopology R] [LocallyCompactSpace
     R] [BorelSpace R] [Unparameterized R] [RegularModel R ⊤] EY ER in
 theorem BundleGluing.Compatible.smoothConnection_leftConn
@@ -356,10 +401,13 @@ theorem BundleGluing.Compatible.smoothConnection_leftConn
   PotentialRestriction.smoothConnection_leftConn h hg hA
 
 omit [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ EY] [MeasurableSpace Y]
-    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ EY]
+      [MeasurableSpace Y]
+    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y]
+      [Unparameterized Y]
     [FiniteDimensional ℝ EL] [MeasurableSpace L] [T2Space L] [SecondCountableTopology L]
-    [LocallyCompactSpace L] [BorelSpace L] [Unparameterized L] [NormedAddCommGroup ER] [NormedSpace ℝ ER]
+    [LocallyCompactSpace L] [BorelSpace L] [Unparameterized L] [NormedAddCommGroup ER]
+      [NormedSpace ℝ ER]
     [FiniteDimensional ℝ ER] [Model R ER] [MeasurableSpace R] [T2Space R] [SecondCountableTopology
     R] [LocallyCompactSpace R] [BorelSpace R] [Unparameterized R] [RegularModel R ⊤] ER in
 theorem BundleGluing.Compatible.potential_leftConn
@@ -370,11 +418,14 @@ theorem BundleGluing.Compatible.potential_leftConn
   PotentialRestriction.potential_leftConn h hg A hz
 
 omit [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [NormedAddCommGroup EY] [NormedSpace ℝ EY]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [NormedAddCommGroup EY]
+      [NormedSpace ℝ EY]
     [FiniteDimensional ℝ EY] [Model Y EY] [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology
-    Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤] [NormedAddCommGroup EL]
+    Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤]
+      [NormedAddCommGroup EL]
     [NormedSpace ℝ EL] [FiniteDimensional ℝ EL] [Model L EL] [MeasurableSpace L] [T2Space L]
-    [SecondCountableTopology L] [LocallyCompactSpace L] [BorelSpace L] [Unparameterized L] [RegularModel L ⊤]
+    [SecondCountableTopology L] [LocallyCompactSpace L] [BorelSpace L] [Unparameterized L]
+      [RegularModel L ⊤]
     [FiniteDimensional ℝ ER] [MeasurableSpace R] [T2Space R] [SecondCountableTopology R]
     [LocallyCompactSpace R] [BorelSpace R] [Unparameterized R] EY EL in
 theorem BundleGluing.Compatible.smoothConnection_rightConn
@@ -384,11 +435,14 @@ theorem BundleGluing.Compatible.smoothConnection_rightConn
   PotentialRestriction.smoothConnection_rightConn h hg hA
 
 omit [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ EY] [MeasurableSpace Y]
-    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ EY]
+      [MeasurableSpace Y]
+    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y]
+      [Unparameterized Y]
     [NormedAddCommGroup EL] [NormedSpace ℝ EL] [FiniteDimensional ℝ EL] [Model L EL]
     [MeasurableSpace L] [T2Space L] [SecondCountableTopology L] [LocallyCompactSpace L]
-    [BorelSpace L] [Unparameterized L] [RegularModel L ⊤] [FiniteDimensional ℝ ER] [MeasurableSpace R] [T2Space R]
+    [BorelSpace L] [Unparameterized L] [RegularModel L ⊤] [FiniteDimensional ℝ ER]
+      [MeasurableSpace R] [T2Space R]
     [SecondCountableTopology R] [LocallyCompactSpace R] [BorelSpace R] [Unparameterized R] EL in
 theorem BundleGluing.Compatible.potential_rightConn
     (h : P.Compatible g) (hg : g.Regular)
@@ -401,4 +455,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

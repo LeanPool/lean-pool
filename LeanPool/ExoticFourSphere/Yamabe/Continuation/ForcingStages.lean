@@ -10,15 +10,13 @@ import LeanPool.ExoticFourSphere.Yamabe.Degree.Linearization
 import LeanPool.ExoticFourSphere.Yamabe.Continuation.OpenSurjectivity
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-namespace OAI
-
 /-!
 # Finite forcing stages
 
 Basic analytic facts about a good layer with forcing family.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 
@@ -40,7 +38,8 @@ theorem eval_smooth : ContDiff ℝ ∞ (uncurry (l.eval s)) := by
 
 theorem eval_equivariant (p : s.parameters) : Degree.Equivariant l.a l.b (l.eval s p) := by
   intro g x
-  simp only [eval, (h.fredholmEquation _).equiv g x, h.probe_equivariant _ _ g x, map_add, map_sum, map_smul]
+  simp only [eval, (h.fredholmEquation _).equiv g x, h.probe_equivariant _ _ g x, map_add,
+    map_sum, map_smul]
 
 theorem eval_fderiv (p : s.parameters) (x : l.X) :
     fderiv ℝ (l.eval s p) x = fderiv ℝ (l.f (s.time p)) x +
@@ -104,7 +103,8 @@ theorem isOpen_surjective_eval :
 theorem isOpen_reg : IsOpen {z : s.parameters × l.Configuration | l.Regular s z.1 z.2} := by
   have h₁ := (IsOpenMap.id.prodMap l.a.isOpenMap_q) _
     ((h.openU.preimage continuous_snd).inter (h.isOpen_surjective_eval s))
-  refine Eq.mp (congrArg IsOpen (Set.ext ?_)) (h₁.preimage (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd) :
+  refine Eq.mp (congrArg IsOpen (Set.ext ?_)) (h₁.preimage (continuous_fst.prodMk
+    (continuous_subtype_val.comp continuous_snd) :
     Continuous (fun z : s.parameters × l.Configuration => (z.1, z.2.val))))
   rintro ⟨p, q⟩
   constructor
@@ -130,4 +130,4 @@ end Yamabe.Continuation.EquationLayer.RegularEquation
 
 end
 
-end OAI
+end ExoticFourSphere

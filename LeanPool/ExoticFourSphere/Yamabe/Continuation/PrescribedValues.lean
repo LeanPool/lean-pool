@@ -13,14 +13,14 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.NonlinearMaps
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.SmoothGroups
 
-namespace OAI
-
 /-!
 # Realizing prescribed pointwise values
 
 Use the equivariant extension lemma of `Haar` fiberwise in a rotation
 bundle frame and insert a cutoff.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Continuation.ResolventProbe
 open Manifolds Monopole Topology Filter Set
@@ -55,7 +55,8 @@ private theorem realize
   let B := P.push SpinGaugeGroup.split
   have ok : (B.push ρ).SmoothFiberMapAt (B.push σ) ⊤ f₀ x :=
     Bundle.smoothFiberMapWithin_of_inFrames_const (Smooth.of_contDiff dh) (fun y z => by
-      simp only [f₀, Prescription.rotate, B, Bundle.frame_push, ContinuousLinearEquiv.symm_apply_apply])
+      simp only [f₀, Prescription.rotate, B, Bundle.frame_push,
+        ContinuousLinearEquiv.symm_apply_apply])
   have hB : B.Regular ⊤ := hP.push _
   have ev := ok.eventually ((hB.push _) x) ((hB.push _) x)
   obtain ⟨b, db, sb, bx, rb⟩ := HasSmoothBumps.bump (n := ⊤) ev
@@ -64,7 +65,8 @@ private theorem realize
     by_cases hy : y ∈ tsupport b
     · have oky : (B.push ρ).SmoothFiberMapAt (B.push σ) ⊤ f₀ y := sb hy
       exact Bundle.SmoothFiberMapWithin.smul_left oky (db y)
-    · apply Bundle.SmoothFiberMapWithin.congr_of_eventuallyEq_insert Bundle.smoothFiberMapWithin_zero
+    · apply Bundle.SmoothFiberMapWithin.congr_of_eventuallyEq_insert
+      Bundle.smoothFiberMapWithin_zero
       filter_upwards [mem_nhdsWithin_of_mem_nhds ((isClosed_tsupport b).isOpen_compl.mem_nhds hy)]
         with t ht
       simp only [image_eq_zero_of_notMem_tsupport ht, zero_smul]
@@ -94,7 +96,8 @@ private theorem realize
 
 /-- Any stabilizer-fixed value occurs as output of a starting prescription. -/
 public theorem exists_start (hP : P.Regular ⊤) (x : X) {v : InputFiber} {w : AuxiliaryFiber}
-    (hw : ∀ g : GaugeGroup, inRep (SpinGaugeGroup.gauge g) v = v → uRep (SpinGaugeGroup.gauge g) w = w) :
+    (hw : ∀ g : GaugeGroup, inRep (SpinGaugeGroup.gauge g) v = v →
+      uRep (SpinGaugeGroup.gauge g) w = w) :
     ∃ f : InitialSource P, f.f x v = w := by
   obtain ⟨f, hf, he, -, C, hC⟩ := realize inRep uRep hP x isClosed_empty
     (fun _ => mapsTo_empty _ _) (notMem_empty v) hw
@@ -108,7 +111,8 @@ public theorem exists_start (hP : P.Regular ⊤) (x : X) {v : InputFiber} {w : A
 output occurs for a finishing prescription. -/
 public theorem exists_finish {ι : Type} [Fintype ι] (hP : P.Regular ⊤) (x : X)
     {v : Spinor × ProbeTuple ι} {w : EquationFiber} (hv : ∃ i, AuxiliaryFiber.tri (v.2 i) ≠ 0)
-    (hw : ∀ g : GaugeGroup, finishRep ι (SpinGaugeGroup.gauge g) v = v → outRep (SpinGaugeGroup.gauge g) w = w) :
+    (hw : ∀ g : GaugeGroup, finishRep ι (SpinGaugeGroup.gauge g) v = v →
+      outRep (SpinGaugeGroup.gauge g) w = w) :
     ∃ f : OutputFunction P ι, f.f x v = w := by
   obtain ⟨i, hi⟩ := hv
   let s : Set (Spinor × ProbeTuple ι) := {z | AuxiliaryFiber.tri (z.2 i) = 0}
@@ -121,7 +125,8 @@ public theorem exists_finish {ι : Type} [Fintype ι] (hP : P.Regular ⊤) (x : 
     intro z (hz : AuxiliaryFiber.tri (z.2 i) = 0)
     change AuxiliaryFiber.tri ((finishRep ι g z).2 i) = 0
     rw [AuxiliaryFiber.tri_apply] at hz
-    simp only [finishRep_apply, manyRep_apply, AuxiliaryFiber.tri_apply, pos_uRep, SpinGaugeGroup.tri_pos, hz, map_zero]
+    simp only [finishRep_apply, manyRep_apply, AuxiliaryFiber.tri_apply, pos_uRep,
+      SpinGaugeGroup.tri_pos, hz, map_zero]
   obtain ⟨f, hf, he, hvanish, C, hC⟩ := realize (finishRep ι) outRep hP x hs hstable hi hw
   refine ⟨⟨f, hf, fun y z hz => hvanish y z (hz i), C, fun y z hz => ?_⟩, he⟩
   by_contra hne
@@ -129,4 +134,4 @@ public theorem exists_finish {ι : Type} [Fintype ι] (hP : P.Regular ⊤) (x : 
 
 end Yamabe.Continuation.ResolventProbe
 
-end OAI
+end ExoticFourSphere

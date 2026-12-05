@@ -6,8 +6,6 @@ Authors: OpenAI
 module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Thickness
 
-namespace OAI
-
 /-!
 # Submanifolds as subtypes with unchanged model
 
@@ -18,6 +16,8 @@ invariants to those on subsets (`leafTarget_subtype`, `inside_subtype`,
 Use `reg_subtype_open` for open subsets and `reg_subtype` for
 uniquely differentiable subsets with dense interior in plain manifolds.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -114,7 +114,8 @@ lemma uniqueDiffOnLeaves_subtype {t : Set s} : UniqueDiffOnLeaves t ↔ UniqueDi
   constructor
   · rintro h _ ⟨x,hx,rfl⟩
     exact uniqueDiffWithinLeaf_subtype.mp (h.uniqueDiffWithinLeaf hx)
-  · exact fun h _ hx => uniqueDiffWithinLeaf_subtype.mpr (h.uniqueDiffWithinLeaf (mem_image_of_mem _ hx))
+  · exact fun h _ hx => uniqueDiffWithinLeaf_subtype.mpr (h.uniqueDiffWithinLeaf
+    (mem_image_of_mem _ hx))
 
 lemma uniqueDiffOnLeaves_of_reg_subtype (s : Set X) [RegularModel s 0] : UniqueDiffOnLeaves s := by
   simpa using uniqueDiffOnLeaves_subtype.mp (uniqueDiffOnLeaves_univ (X := s))
@@ -195,8 +196,11 @@ private lemma reg_subtype_aux [RegularModel X n]
       (fun _ hy => mem_chartSource_subtype.mp hy)
   · intro x
     rw [smoothOn_subtype_iff]
-    have hs : chartImage x ⊆ chartImage (X := X) x.val := by rw [chartImage_subtype]; exact chartImageOn_subset ..
-    exact ((RegularModel.smoothOn_chartInverse x.val).mono hs).congr fun _ hp => chartInverse_subtype hp
+    have hs : chartImage x ⊆ chartImage (X := X) x.val := by
+      rw [chartImage_subtype]
+      exact chartImageOn_subset ..
+    exact ((RegularModel.smoothOn_chartInverse x.val).mono hs).congr fun _ hp =>
+      chartInverse_subtype hp
   · intro x y; rw [coord_leafImage_subtype]; exact hu _ _
   · intro x y
     rw [coord_leafImage_subtype]
@@ -206,8 +210,9 @@ private lemma reg_subtype_aux [RegularModel X n]
     rw [leafSet_eq_of_mem hz.2, mem_closure_iff_frequently] at hd'
     have hh := hd'.and_eventually (eventually_mem_set.mpr ((isOpen_chartSource _).mem_nhds hz.1))
     rw [← closure_closure]
-    refine closure_mono ?_ ((continuousAt_coord hz.1).continuousWithinAt.mem_closure_image
-      (mem_closure_iff_frequently.mpr hh))
+    have hz' : z ∈ closure ({w | w ∈ leafSet b ∧ s ∈ 𝓝[leafSet b] w} ∩ chartSource a) :=
+      mem_closure_iff_frequently.mpr hh
+    refine closure_mono ?_ ((continuousAt_coord hz.1).continuousWithinAt.mem_closure_image hz')
     rintro _ ⟨w,⟨⟨hl,hws⟩,hw⟩,rfl⟩
     obtain ⟨u,ho,hw',hu⟩ := mem_nhdsWithin.mp (leaf_image_mem ⟨hw,hl⟩ hws)
     have hd'' := RegularModel.denseInterior 0 a b ⟨w,⟨hw,hl⟩,rfl⟩
@@ -222,7 +227,8 @@ lemma reg_subtype_leaf_open [RegularModel X n] (hs : ∀ x ∈ s, s ∈ 𝓝[lea
   refine reg_subtype_aux ?_ (fun x hx => subset_closure ⟨rfl, hs x hx⟩)
   rintro x y _ ⟨z,⟨hz,hzs⟩,rfl⟩
   rw [← uniqueDiffWithinLeaf_selfModel]
-  exact (uniqueDiffWithinLeaf_selfModel.mpr (RegularModel.uniqueDiff 0 x y _ ⟨z,hz,rfl⟩)).mono_of_mem
+  exact (uniqueDiffWithinLeaf_selfModel.mpr (RegularModel.uniqueDiff 0 x y _
+    ⟨z,hz,rfl⟩)).mono_of_mem
     (leaf_image_mem hz (by rw [← leafSet_eq_of_mem hz.2]; exact hs z hzs))
 
 lemma reg_subtype_open [RegularModel X n] (hs : IsOpen s) : RegularModel s n :=
@@ -233,7 +239,8 @@ lemma reg_subtype_leaf [RegularModel X 1] [RegularModel X n] (hs : UniqueDiffOnL
   refine reg_subtype_aux ?_ hd
   intro x y
   rw [inter_assoc, inter_comm _ s]
-  exact (((hs.inter_leafSet y).inter_left (isOpen_chartSource x)).image_coord inter_subset_left).uniqueDiffOn
+  exact (((hs.inter_leafSet y).inter_left (isOpen_chartSource x)).image_coord
+    inter_subset_left).uniqueDiffOn
 
 lemma reg_subtype [RegularModel X 1] [RegularModel X n] [Unparameterized X]
     (hs : UniqueDiffOnLeaves s) (hd : s ⊆ closure (interior s)) : RegularModel s n := by
@@ -246,4 +253,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

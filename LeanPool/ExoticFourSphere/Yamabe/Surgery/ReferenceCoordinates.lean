@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ReferenceCoordinatesData
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalCharts
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 
-/-! Rectangular coordinates identify an exceptional chart with the double corner used for drilling. -/
+/-! Rectangular coordinates identify an exceptional chart with the double corner used for
+drilling. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
-set_option autoImplicit false
 
 namespace Yamabe.Surgery.ReferenceConstruction
 
@@ -57,4 +57,4 @@ public theorem ExceptionalChart.cornerChart {X : Type} [TopologicalSpace X] [Spa
 
 end Yamabe.Surgery
 
-end OAI
+end ExoticFourSphere

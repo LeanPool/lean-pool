@@ -18,13 +18,13 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChangeOfVariables.Substitution
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.MetricMeasure
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 
-namespace OAI
-
 /-!
 # Push and extend by zero
 
 Topological helper for the sign inequality transfer.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 public section
@@ -91,9 +91,9 @@ end Yamabe.Localization.Sign
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Transfer of sign inequality
@@ -101,7 +101,6 @@ namespace OAI
 Transport the test through an open embedding and extend by zero.
 -/
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -114,8 +113,10 @@ venues X E
 venues Y F
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F] [MeasurableSpace Y]
-    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F]
+      [MeasurableSpace Y]
+    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y]
+      [Unparameterized Y] in
 public theorem plot
     {g : Riemannian Y} {U : Set Y} {l : Y → Set (Alternating F ℝ 2)}
     {f : Y → Alternating F ℝ 2 → ℝ} {s e : Y → ℝ} (h : SignTest g U l f s e)
@@ -161,7 +162,8 @@ variable {g : Riemannian X} {h : Riemannian Y} {U : Set X} {V : Set Y}
   {q : X → Y} {f : X → Alternating E ℝ 2 → ℝ} {s e : X → ℝ}
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ F]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤]
+      [FiniteDimensional ℝ F]
     [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y]
     [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤] in
 lemma pushSignal_apply (hi : InjOn q U) {x : X} (hx : x ∈ U) (z : Alternating F ℝ 2) :
@@ -169,8 +171,10 @@ lemma pushSignal_apply (hi : InjOn q U) {x : X} (hx : x ∈ U) (z : Alternating 
   congrFun (push_apply hi _ hx) z
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F] [MeasurableSpace Y]
-    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F]
+      [MeasurableSpace Y]
+    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y]
+      [Unparameterized Y] in
 /-- Derivative bound for pushforward, on the image. -/
 lemma pushSignal_eval
     (t : SignTest g U l f s e) (hU : IsOpen U) (hi : InjOn q U)
@@ -199,7 +203,8 @@ lemma pushSignal_eval
   exact ha2 u
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F] [MeasurableSpace Y]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F]
+      [MeasurableSpace Y]
     [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
 lemma pushTest [CompactSpace X] (t : SignTest g U l f s e)
     (hU : IsOpen U) (hLA : ∀ x ∈ U, LocalDiffeomorphismAt ⊤ q x)
@@ -254,10 +259,12 @@ lemma pushTest [CompactSpace X] (t : SignTest g U l f s e)
     simp
 
 omit [FiniteDimensional ℝ E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
-    [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ F] [T2Space Y] [SecondCountableTopology Y]
+    [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ F] [T2Space Y]
+      [SecondCountableTopology Y]
     [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤] in
 lemma integral_push
-    (hU : IsOpen U) (hi : InjOn q U) (cv : ChangeOfVariables g.volumeMeasure h.volumeMeasure q U (fun _ => 1))
+    (hU : IsOpen U) (hi : InjOn q U) (cv : ChangeOfVariables g.volumeMeasure h.volumeMeasure q U
+      (fun _ => 1))
     (hs : tsupport s ⊆ U) :
     ∫ y, push q U s y ∂h.volumeMeasure = ∫ x, s x ∂g.volumeMeasure := by
   calc
@@ -298,15 +305,14 @@ public theorem pull [CompactSpace X] [CompactSpace Y]
 end Yamabe.Localization.Sign
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Transfer sign test estimates under open embeddings
 -/
 
-set_option autoImplicit false
 
 namespace Yamabe.Localization
 
@@ -329,8 +335,10 @@ public theorem SignInequality.pull [CompactSpace X] [CompactSpace Y]
   Sign.pull H hg hh hU hLA hinj hm hmetric haxis
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F] [MeasurableSpace Y]
-    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F]
+      [MeasurableSpace Y]
+    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y]
+      [Unparameterized Y] in
 /-- Evaluation on a plot (local diffeomorphism germ). -/
 public theorem SignTest.plot
     {g : Riemannian Y} {U : Set Y} {l : Y → Set (Alternating F ℝ 2)}
@@ -345,4 +353,4 @@ public theorem SignTest.plot
 
 end Yamabe.Localization
 
-end OAI
+end ExoticFourSphere

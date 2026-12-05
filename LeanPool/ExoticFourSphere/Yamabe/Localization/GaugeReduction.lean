@@ -7,12 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Slope.SlopeFacts
 
-namespace OAI
+/-!
+# Localization: Gauge Reduction
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace Yamabe.Localization.Seam.SeamRestriction
 
@@ -44,4 +47,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

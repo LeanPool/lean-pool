@@ -10,8 +10,6 @@ import LeanPool.ExoticFourSphere.Analysis.Fredholm.QuasiIsomorphism
 public import LeanPool.ExoticFourSphere.Yamabe.Boundary.TraceDef
 import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Modes
 
-namespace OAI
-
 /-!
 # Relative index lemma
 
@@ -32,6 +30,8 @@ is triangular with diagonal blocks `(D,C)`, `JP`. Use triangular
 Fredholm indices to conclude.
 -/
 
+namespace ExoticFourSphere
+
 noncomputable section
 
 open scoped Yamabe.NormedInstances
@@ -50,6 +50,7 @@ variable {E F G E' F' : Type*}
   [NormedAddCommGroup F'] [NormedSpace ℝ F']
   {L : E →L[ℝ] F} {R : E' →L[ℝ] F'} {M : F →L[ℝ] G} {i j : ℤ}
 
+/-- Has index defined by `L.IsFredholm ∧ L.index = i`. -/
 @[expose] def HasIndex (L : E →L[ℝ] F) (i : ℤ) : Prop := L.IsFredholm ∧ L.index = i
 
 namespace HasIndex
@@ -215,7 +216,9 @@ structure Cut (m : ℕ) (E X X' : Type*)
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedAddCommGroup X'] [NormedSpace ℝ X'] where
+  /-- Res of `Cut`, of type `X →L[ℝ] X'`. -/
   res : X →L[ℝ] X'
+  /-- Jump of `Cut`, of type `(i : ℕ) → X' →L[ℝ] Trace (m-i) E`. -/
   jump : (i : ℕ) → X' →L[ℝ] Trace (m-i) E
 
 variable {E F G X X' Y Y' Z Z' T : Type*}
@@ -237,7 +240,8 @@ namespace Cut
 @[expose] def VanishingJumpsBelow (A : Cut m E X X') (k : ℕ) (x : X') : Prop :=
   ∀ i < k, A.jump i x = 0
 
-theorem VanishingJumpsBelow.mono {k k' : ℕ} (h : k ≤ k') {x : X'} (hx : A.VanishingJumpsBelow k' x) :
+theorem VanishingJumpsBelow.mono {k k' : ℕ} (h : k ≤ k') {x : X'} (hx
+  : A.VanishingJumpsBelow k' x) :
     A.VanishingJumpsBelow k x := fun _ hi => hx _ (hi.trans_le h)
 
 structure Exact (A : Cut m E X X') : Prop where
@@ -291,7 +295,7 @@ variable {a : E →L[ℝ] F} {D : X →L[ℝ] Y} {D' : X' →L[ℝ] Y'}
 
 include h
 
-theorem below {i : ℕ} (hi : i ≤ n) {x : X'} (hx : A.VanishingJumpsBelow (i+r) x) :
+theorem below {i : ℕ} (hi : i ≤ n) {x : X'} (hx : A.VanishingJumpsBelow (i + r) x) :
     B.VanishingJumpsBelow i (D' x) := by
   intro j hj
   apply Modes.ext
@@ -316,7 +320,8 @@ theorem comp {b : F →L[ℝ] G} {M : Y →L[ℝ] Z} {M' : Y' →L[ℝ] Z'}
 /-- If the residual has no jumps, and field has no jumps through order r-1,
 then field has no jumps. -/
 private theorem recover (ha : Injective a)
-    {x : X'} (hx : A.VanishingJumpsBelow r x) (hy : B.VanishingJumpsBelow n (D' x)) : A.VanishingJumpsBelow m x := by
+    {x : X'} (hx : A.VanishingJumpsBelow r x) (hy : B.VanishingJumpsBelow n (D' x))
+      : A.VanishingJumpsBelow m x := by
   have step (i : ℕ) (hi : i ≤ n) : A.VanishingJumpsBelow (i+r) x := by
     induction i with
     | zero => simpa only [zero_add] using hx
@@ -334,7 +339,7 @@ private theorem recover (ha : Injective a)
   exact step n le_rfl i (lt_of_lt_of_eq hi h.order)
 
 private theorem lift (hA : A.Exact) (b : F →L[ℝ] E) (hb : RightInverse b a)
-    {i : ℕ} (hi : i < n) (z : Trace (n-i) F) :
+    {i : ℕ} (hi : i < n) (z : Trace (n - i) F) :
     ∃ x, A.VanishingJumpsBelow (i+r) x ∧ B.jump i (D' x) = z := by
   have pull (d : ℕ) (hd : d = n-i) :
       ∃ w : Trace d E, (∀ k, a (w.coef k) = z.coef k) := by
@@ -374,7 +379,7 @@ private theorem correct (hA : A.Exact) (hJ : A.DetectsLowerJumps r J)
 theorem quasi (hA : A.Exact) (hB : B.Exact) (hJ : A.DetectsLowerJumps r J)
     (b : F →L[ℝ] E) (hl : LeftInverse b a) (hr : RightInverse b a) :
     D.IsQuasiIso (D'.prod J) A.res (B.res.prod 0) := by
-  apply OAI.Analysis.Fredholm.IsQuasiIso.of_cone
+  apply ExoticFourSphere.Analysis.Fredholm.IsQuasiIso.of_cone
   · intro x
     have hx := (hA.image _).mp ⟨x,rfl⟩
     have hm : r ≤ m := by have := h.order; omega
@@ -460,7 +465,7 @@ theorem compact_comp_sub
 `(x,y) ↦ (x−y, Lx+Ly)` with L invertible, here the positive
 elliptic order-one torus multiplier Λ. -/
 private theorem wave {L : G ≃L[ℝ] Z} {M : G × G → G × Z}
-    (h : ∀ x y, M (x,y) = (x-y, L x + L y)) : Bijective M := by
+    (h : ∀ x y, M (x, y) = (x - y, L x + L y)) : Bijective M := by
   constructor
   · rintro ⟨x,y⟩ ⟨x',y'⟩ he
     rw [h,h,← map_add,← map_add,Prod.mk.injEq,L.injective.eq_iff] at he
@@ -531,4 +536,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

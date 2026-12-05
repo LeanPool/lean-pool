@@ -11,7 +11,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionBasic
 public import LeanPool.ExoticFourSphere.Yamabe.E4.Quaternion
 import Mathlib.Tactic.FieldSimp
 
-namespace OAI
+/-!
+# Round Sphere: Transition
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -24,6 +28,7 @@ noncomputable section
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable (Q : E ≃ₗᵢ[ℝ] ℍ)
 
+/-- Trans defined by `Q.symm (-(Q x)⁻¹)`. -/
 @[expose] def trans (x : E) := Q.symm (-(Q x)⁻¹)
 
 theorem trans_self (x : E) : trans Q (trans Q x) = x := by simp [trans]
@@ -75,7 +80,8 @@ theorem conformalFactor_trans {x : E} (hx : x ≠ 0) :
 
 theorem trans_conformal {x : E} (hx : x ≠ 0) (v : E) :
     let u := star (‖x‖⁻¹ • Q x)
-    conformalFactor (trans Q x) • Q (fderiv ℝ (trans Q) x v) = conformalFactor x • (u * Q v * u) := by
+    conformalFactor (trans Q x) • Q (fderiv ℝ (trans Q) x v) = conformalFactor x • (u * Q v * u)
+      := by
   dsimp only
   have hi : star (‖x‖⁻¹ • Q x) = ‖x‖ • (Q x)⁻¹ := by
     rw [Quaternion.inv_def, Quaternion.normSq_eq_norm_mul_self, Q.norm_map,
@@ -109,7 +115,8 @@ theorem chartTransition_chartTransition (x : E4) : chartTransition (chartTransit
 theorem chartTransition_ne {x : E4} (hx : x ≠ 0) : chartTransition x ≠ 0 :=
     ChartTransition.trans_ne _ hx
 
-theorem norm_chartTransition (x : E4) : ‖chartTransition x‖ = ‖x‖⁻¹ := ChartTransition.trans_norm _ _
+theorem norm_chartTransition (x : E4) : ‖chartTransition x‖ = ‖x‖⁻¹ :=
+  ChartTransition.trans_norm _ _
 
 theorem chartTransition_zero :
     chartTransition 0 = 0 := by rw [← norm_eq_zero, norm_chartTransition, norm_zero, inv_zero]
@@ -139,12 +146,14 @@ theorem unitQuaternion_smul (x : E4) {r : ℝ} (hr : 0 < r) : unitQuaternion
   · simp [h]
   apply Sp1.ext
   rw [coe_unitQuaternion (smul_ne_zero hr.ne' h), coe_unitQuaternion h, map_smul,
-    norm_smul, Real.norm_of_nonneg hr.le, smul_smul, mul_inv_rev, mul_assoc, inv_mul_cancel₀ hr.ne', mul_one]
+    norm_smul, Real.norm_of_nonneg hr.le, smul_smul, mul_inv_rev, mul_assoc,
+      inv_mul_cancel₀ hr.ne', mul_one]
 
 theorem unitQuaternion_chartTransition {x : E4} (hx : x ≠ 0) : unitQuaternion
     (chartTransition x) = -(unitQuaternion x)⁻¹ := by
   apply Sp1.ext
-  rw [coe_unitQuaternion (chartTransition_ne hx), norm_chartTransition, inv_inv, chartTransition_quat, ← smul_unitQuaternion, smul_neg,
+  rw [coe_unitQuaternion (chartTransition_ne hx), norm_chartTransition, inv_inv,
+    chartTransition_quat, ← smul_unitQuaternion, smul_neg,
     smul_inv₀, smul_inv_smul₀ (norm_ne_zero_iff.mpr hx)]
   rfl
 
@@ -162,4 +171,4 @@ end Yamabe.RoundSphere
 
 end
 
-end OAI
+end ExoticFourSphere

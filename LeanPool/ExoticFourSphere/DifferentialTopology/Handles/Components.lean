@@ -8,14 +8,17 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.RemoveBatch
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.SmoothCancellation
 
-namespace OAI
+/-!
+# Handles: Components
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -63,7 +66,8 @@ lemma ExtendsColoring.compose_colorings (a : ExtendsColoring p q s) (b : Extends
   intro b x t
   have : Nonempty W := ⟨h (j x)⟩
   rw [comp_apply, comp_apply,← k,← k]
-  exact (b.extension_of_trace.isPathConnected.isConnected.isPreconnected.image _ n.continuousOn).subsingleton
+  exact (b.extension_of_trace.isPathConnected.isConnected.isPreconnected.image _
+    n.continuousOn).subsingleton
     (mem_image_of_mem _ trivial) (mem_image_of_mem _ trivial)
 
 omit [SmoothRetract Y] [SmoothRetract X] [CompactSpace X] [SmoothRetract Z] [CompactSpace Z] in
@@ -75,7 +79,8 @@ lemma cyl_extendsColoring (h : Continuous p) :
   ExtendsColoring.coloring_trace (h.comp continuous_fst) _ _ rfl rfl
 
 omit [SmoothRetract Y] [CompactSpace Y] in
-lemma ExtendsColoring.withCylinder (a : ExtendsColoring p q s) : ExtendsColoring p q s.withCylinder :=
+lemma ExtendsColoring.withCylinder (a : ExtendsColoring p q s) : ExtendsColoring p q
+  s.withCylinder :=
   (cyl_extendsColoring a.rev.cont).mul a
 
 def ColorableTrace (p : X → Bool) (s : Trace X Y) := ∃ q, ExtendsColoring p q s
@@ -90,7 +95,8 @@ lemma ColorableTrace.mul
 
 omit [SmoothRetract Y] [SmoothRetract X] [CompactSpace X] [SmoothRetract Z] [CompactSpace Z] in
 lemma ExtendsAllColorings.mul
-    (a : ExtendsAllColorings s) (b : ExtendsAllColorings t) : ExtendsAllColorings (s •• t) := fun _ v => (a _ v).mul b
+    (a : ExtendsAllColorings s) (b : ExtendsAllColorings t) : ExtendsAllColorings (s •• t) :=
+      fun _ v => (a _ v).mul b
 
 omit [SmoothRetract X] [CompactSpace X] [SmoothRetract Y] [SmoothRetract Z] [CompactSpace Z] in
 lemma TraceExtensionProperty.mono (v : TraceExtensionProperty 1 (s •• t))
@@ -109,7 +115,8 @@ lemma coloring_eq_on_core (a : Continuous p) (w : AdmissibleAttachingMaps f)
     (z : attachingRegions k h) :
     p (attachingMap f z) = p (coreSphere f z.1 z.2.1) := by
   let t : unitEuclideanDisk (h z.1) → Bool := fun v => p (attachingMap f ⟨z.1, z.2.1, v⟩)
-  have c : Continuous t := (a.comp w.continuousInjection.continuous).comp ((continuousInjection_sigma _ _).continuous.comp (by fun_prop))
+  have c : Continuous t := (a.comp w.continuousInjection.continuous).comp
+    ((continuousInjection_sigma _ _).continuous.comp (by fun_prop))
   let : PreconnectedSpace (unitEuclideanDisk (h z.1)) :=
     isPreconnected_iff_preconnectedSpace.mp (convex_closedBall _ _).isPreconnected
   exact (isPreconnected_univ.image _ c.continuousOn).subsingleton
@@ -125,7 +132,8 @@ lemma FramedSurgery.colorableTrace (j : FramedSurgery f g c) (a : Continuous p)
       continuous_sigma_iff.mpr (fun i => @continuous_const _ _ _ _ (t i)))
     (fun z => (coloring_eq_on_core a j.sourceAdmissible z).trans (d _ _))
   rw [← w]
-  exact ⟨m ∘ r, (ExtendsColoring.coloring_trace b u.leftInjection v.leftInjection (funext m₁) rfl).withCylinder⟩
+  exact ⟨m ∘ r, (ExtendsColoring.coloring_trace b u.leftInjection v.leftInjection (funext m₁)
+    rfl).withCylinder⟩
 
 omit [CompactSpace Y] in
 lemma SurgeryBatch.extend {n} (a : SurgeryBatch n s) (v : 2 ≤ n) : ExtendsAllColorings s := by
@@ -143,4 +151,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

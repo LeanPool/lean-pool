@@ -9,9 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.AntiSelfDual.DiracBlock
 public import LeanPool.ExoticFourSphere.Yamabe.Dirac.LeviCivitaDef
 import LeanPool.ExoticFourSphere.Yamabe.AntiSelfDual.Plane
 
-namespace OAI
+/-!
+# Anti Self Dual: Round
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public section
 namespace Yamabe.AntiSelfDual
 open Monopole Manifolds Curvature
@@ -28,10 +31,12 @@ theorem rTerm_round (r : K →G SO4) (ρ : K →G (W ≃L[ℝ] W))
       ⟪w,z⟫ • v - ⟪v,z⟫ • w)
     (hρ : ∀ v w, ρ.dLie (F ![v,w]) = 0) :
     (∀ a, Dirac.curvatureTerm symbol dual (sourceRepresentation r ρ).dLie F a = (3:ℝ) • a) ∧
-    (∀ b, Dirac.curvatureTerm dual symbol (targetRepresentation r ρ).dLie F b = ((4:ℝ) • b.1, 0)) := by
+    (∀ b, Dirac.curvatureTerm dual symbol (targetRepresentation r ρ).dLie F b = ((4:ℝ) • b.1,
+      0)) := by
   let X (i j : Fin 4) := F ![E4.basis i, E4.basis j]
   have hp (i j : Fin 4) :
-      Plane i j (roundK i j) 0 ((sourceRepresentation r ρ).dLie (X i j)) ((targetRepresentation r ρ).dLie (X i j)) := by
+      Plane i j (roundK i j) 0 ((sourceRepresentation r ρ).dLie (X i j)) ((targetRepresentation
+        r ρ).dLie (X i j)) := by
     refine plane_flat r ρ (X i j) i j (roundK i j) ?_ ?_ (hρ _ _)
     · simp [roundK]
     · intro z
@@ -52,4 +57,4 @@ theorem rTerm_round (r : K →G SO4) (ρ : K →G (W ≃L[ℝ] W))
 end Yamabe.AntiSelfDual
 
 end
-end OAI
+end ExoticFourSphere

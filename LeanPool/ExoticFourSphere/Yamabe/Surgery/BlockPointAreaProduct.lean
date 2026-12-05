@@ -4,9 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: OpenAI
 -/
 module
+
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Forms
 
-namespace OAI
+/-!
+# Surgery: Block Point Area Product
+-/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -17,7 +23,12 @@ open Manifolds
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-@[expose] def productArea (a : Alternating E ℝ 2) (b : Alternating F ℝ 2) : Alternating (E × F) ℝ 2 :=
+/--
+Product area defined by
+`a.pull (ContinuousLinearMap.fst ℝ E F) + b.pull (ContinuousLinearMap.snd ℝ E F)`.
+-/
+@[expose] def productArea (a : Alternating E ℝ 2) (b : Alternating F ℝ 2)
+  : Alternating (E × F) ℝ 2 :=
   a.pull (ContinuousLinearMap.fst ℝ E F) + b.pull (ContinuousLinearMap.snd ℝ E F)
 
 @[expose] def areaVolume (a : Alternating E ℝ 2) : Alternating E ℝ 4 :=
@@ -51,4 +62,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

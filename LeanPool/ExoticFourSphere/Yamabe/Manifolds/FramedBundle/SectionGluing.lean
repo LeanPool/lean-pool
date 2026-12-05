@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FramedBundle.Sections
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Domains
 
-namespace OAI
-
 /-!
 # Cutting and gluing vector sections as sets
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -136,7 +136,8 @@ theorem right_joinSections_of_raw {l : A → E} {r : B → E}
 
 @[simp] theorem joinSections_restrict (s : X → E) :
     P.joinSections g (P.leftSection g s) (P.rightSection g s) = s :=
-  P.ext_sect g (P.left_joinSections ..) (P.right_joinSections_of_raw g (by simp [leftSection,rightSection,
+  P.ext_sect g (P.left_joinSections ..) (P.right_joinSections_of_raw g (by simp
+    [leftSection,rightSection,
     g.left_mid,g.right_mid]))
 
 variable {P g}
@@ -147,7 +148,8 @@ variable [TopologicalSpace X] [Space X] [TopologicalSpace Y] [Space Y]
 namespace Compatible
 
 theorem left_coord (hP : P.Compatible g) (l : A → E) {z : ℝ × Y} (hz : z ∈ g.leftTube.domain) :
-    P.whole.frame z (P.left.inTubeFrame g.leftTube l z) = (P.identifyLeft (g.leftTube z)).symm (l (g.leftTube z)) := by
+    P.whole.frame z (P.left.inTubeFrame g.leftTube l z) = (P.identifyLeft (g.leftTube z)).symm
+      (l (g.leftTube z)) := by
   apply (P.identifyLeft (g.leftTube z)).injective
   rw [ContinuousLinearEquiv.apply_symm_apply]
   change (P.identifyLeft (g.leftTube z) * P.whole.frame z) (P.left.inTubeFrame g.leftTube l z) = _
@@ -155,39 +157,48 @@ theorem left_coord (hP : P.Compatible g) (l : A → E) {z : ℝ × Y} (hz : z �
   exact P.left.frame_inTubeFrame _ _ _
 
 theorem right_coord (hP : P.Compatible g) (r : B → E) {z : ℝ × Y} (hz : z ∈ g.rightTube.domain) :
-    P.whole.frame z (P.right.inTubeFrame g.rightTube r z) = (P.identifyRight (g.rightTube z)).symm (r (g.rightTube z)) := by
+    P.whole.frame z (P.right.inTubeFrame g.rightTube r z) = (P.identifyRight (g.rightTube
+      z)).symm (r (g.rightTube z)) := by
   apply (P.identifyRight (g.rightTube z)).injective
   rw [ContinuousLinearEquiv.apply_symm_apply]
-  change (P.identifyRight (g.rightTube z) * P.whole.frame z) (P.right.inTubeFrame g.rightTube r z) = _
+  change (P.identifyRight (g.rightTube z) * P.whole.frame z) (P.right.inTubeFrame g.rightTube r
+    z) = _
   rw [hP.right_frame z hz]
   exact P.right.frame_inTubeFrame _ _ _
 
 theorem rep_leftSection (hP : P.Compatible g) (s : X → E) :
-    EqOn (P.left.inTubeFrame g.leftTube (P.leftSection g s)) (P.whole.inTubeFrame g.tube s) g.leftTube.domain := by
+    EqOn (P.left.inTubeFrame g.leftTube (P.leftSection g s)) (P.whole.inTubeFrame g.tube s)
+      g.leftTube.domain := by
   intro z hz
   apply (P.whole.frame z).injective
-  rw [hP.left_coord _ hz, leftSection, ContinuousLinearEquiv.symm_apply_apply, FramedBundle.frame_inTubeFrame, g.left_emb hz]
+  rw [hP.left_coord _ hz, leftSection, ContinuousLinearEquiv.symm_apply_apply,
+    FramedBundle.frame_inTubeFrame, g.left_emb hz]
 
 theorem rep_rightSection (hP : P.Compatible g) (s : X → E) :
-    EqOn (P.right.inTubeFrame g.rightTube (P.rightSection g s)) (P.whole.inTubeFrame g.tube s) g.rightTube.domain := by
+    EqOn (P.right.inTubeFrame g.rightTube (P.rightSection g s)) (P.whole.inTubeFrame g.tube s)
+      g.rightTube.domain := by
   intro z hz
   apply (P.whole.frame z).injective
-  rw [hP.right_coord _ hz, rightSection, ContinuousLinearEquiv.symm_apply_apply, FramedBundle.frame_inTubeFrame, g.right_emb hz]
+  rw [hP.right_coord _ hz, rightSection, ContinuousLinearEquiv.symm_apply_apply,
+    FramedBundle.frame_inTubeFrame, g.right_emb hz]
 
 theorem match_sect (hP : P.Compatible g) (s : X → E) (y : Y) :
-    P.left.inTubeFrame g.leftTube (P.leftSection g s) (0,y) = P.right.inTubeFrame g.rightTube (P.rightSection g s) (0,y) :=
-  (hP.rep_leftSection s (g.leftTube.centralSlice_domain y)).trans (hP.rep_rightSection s (g.rightTube.centralSlice_domain y)).symm
+    P.left.inTubeFrame g.leftTube (P.leftSection g s) (0,y) = P.right.inTubeFrame g.rightTube
+      (P.rightSection g s) (0,y) :=
+  (hP.rep_leftSection s (g.leftTube.centralSlice_domain y)).trans (hP.rep_rightSection s
+    (g.rightTube.centralSlice_domain y)).symm
 
 theorem right_joinSections (hP : P.Compatible g) {l : A → E} {r : B → E}
-    (h : ∀ y, P.left.inTubeFrame g.leftTube l (0,y) = P.right.inTubeFrame g.rightTube r (0,y)) :
+    (h : ∀ y, P.left.inTubeFrame g.leftTube l (0, y) = P.right.inTubeFrame g.rightTube r (0, y)) :
     P.rightSection g (P.joinSections g l r) = r := by
   apply P.right_joinSections_of_raw
   intro y
   unfold Tube.centralSlice
-  rw [← hP.left_coord _ (g.leftTube.centralSlice_domain y), ← hP.right_coord _ (g.rightTube.centralSlice_domain y), h]
+  rw [← hP.left_coord _ (g.leftTube.centralSlice_domain y), ← hP.right_coord _
+    (g.rightTube.centralSlice_domain y), h]
 
 theorem exists_sect (hP : P.Compatible g) {l : A → E} {r : B → E}
-    (h : ∀ y, P.left.inTubeFrame g.leftTube l (0,y) = P.right.inTubeFrame g.rightTube r (0,y)) :
+    (h : ∀ y, P.left.inTubeFrame g.leftTube l (0, y) = P.right.inTubeFrame g.rightTube r (0, y)) :
     ∃ s : X → E, P.leftSection g s = l ∧ P.rightSection g s = r :=
   ⟨_, P.left_joinSections g _ _, hP.right_joinSections h⟩
 
@@ -201,4 +212,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

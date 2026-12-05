@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.AlexanderSpanier
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.Orientation
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-namespace OAI
+/-!
+# Cohomology: Thom Class
+-/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -49,10 +53,11 @@ theorem trans (h : CohomologousOn K a b) (g : CohomologousOn K b c) : Cohomologo
 
 instance : Trans (CohomologousOn K) (CohomologousOn K) (CohomologousOn K) := ⟨trans⟩
 
-theorem pull (h : CohomologousOn K a b) (f : C(Y,X)) :
+theorem pull (h : CohomologousOn K a b) (f : C(Y, X)) :
     CohomologousOn (f ⁻¹' K) (cochainComplex.pull f a) (cochainComplex.pull f b) := by
   obtain ⟨p,hp,dp⟩ := h
-  exact ⟨cochainComplex.pull f p, (supp_pull ..).trans (preimage_mono hp), by rw [cochainComplex.d_pull, dp, map_sub]⟩
+  exact ⟨cochainComplex.pull f p, (supp_pull ..).trans (preimage_mono hp),
+    by rw [cochainComplex.d_pull, dp, map_sub]⟩
 
 theorem smul (h : CohomologousOn K a b) (q : ℚ) : CohomologousOn K (q • a) (q • b) := by
   obtain ⟨p,hp,dp⟩ := h
@@ -83,7 +88,8 @@ theorem mul_left (h : CohomologousOn K a b) (hc : (cochainComplex X).d c = 0) :
   obtain ⟨p,hp,dp⟩ := h
   exact ⟨cochainComplex.σ c * p, (supp_mul ..).trans
     (inter_subset_inter (supp_σ _).subset hp), by
-    rw [cochainComplex.d_mul, dp, cochainComplex.σ_σ, cochainComplex.d_σ, hc, map_zero, neg_zero, zero_mul, zero_add, mul_sub]⟩
+    rw [cochainComplex.d_mul, dp, cochainComplex.σ_σ, cochainComplex.d_σ, hc, map_zero,
+      neg_zero, zero_mul, zero_add, mul_sub]⟩
 
 end CohomologousOn
 
@@ -146,7 +152,8 @@ theorem supp_edge : supp edge ⊆ {0} := by
 
 theorem scale_edge (f g : C(X,ℝ)) {c : ℝ} (hc : c ≠ 0) (h : ∀ x, g x = c * f x) :
     cochainComplex.pull g edge = LinearOrientation.sign c • cochainComplex.pull f edge := by
-  rw [edge, ← cochainComplex.d_pull, ← cochainComplex.d_pull, step, cochainComplex.pull_embed, cochainComplex.pull_embed, LinearOrientation.sign]
+  rw [edge, ← cochainComplex.d_pull, ← cochainComplex.d_pull, step, cochainComplex.pull_embed,
+    cochainComplex.pull_embed, LinearOrientation.sign]
   split
   next hc =>
     have hh : half ∘ g = half ∘ f := by
@@ -174,20 +181,20 @@ def coord (f : C(X, Fin n → ℝ)) : cochainComplex X :=
   (List.ofFn fun i : Fin n =>
     cochainComplex.pull ((ContinuousMap.eval i).comp f) edge).prod
 
-theorem coord_pull (f : C(X, Fin n → ℝ)) (g : C(Y,X)) :
+theorem coord_pull (f : C(X, Fin n → ℝ)) (g : C(Y, X)) :
     cochainComplex.pull g (coord f) = coord (f.comp g) := by
   simp only [coord, map_list_prod, List.map_ofFn, Function.comp_def, ← cochainComplex.pull_comp]
   rfl
 
 theorem coord_zero (f : C(X, Fin 0 → ℝ)) : coord f = 1 := by simp [coord]
 
-@[expose] def head (f : C(X, Fin (n+1) → ℝ)) : C(X,ℝ) :=
+@[expose] def head (f : C(X, Fin (n +1) → ℝ)) : C(X,ℝ) :=
   (ContinuousMap.eval 0).comp f
 
-@[expose] def tail (f : C(X, Fin (n+1) → ℝ)) : C(X, Fin n → ℝ) :=
+@[expose] def tail (f : C(X, Fin (n +1) → ℝ)) : C(X, Fin n → ℝ) :=
   ContinuousMap.pi fun i => (ContinuousMap.eval i.succ).comp f
 
-theorem coord_succ (f : C(X, Fin (n+1) → ℝ)) :
+theorem coord_succ (f : C(X, Fin (n +1) → ℝ)) :
     coord f = cochainComplex.pull (head f) edge * coord (tail f) := by
   rw [coord, List.ofFn_succ, List.prod_cons, coord]
   rfl
@@ -234,7 +241,7 @@ theorem coord_scale (f g : C(X, Fin n → ℝ))
         Fin.prod_univ_succ, smul_mul_smul_comm]
 
 theorem coord_add (f : C(X, Fin n → ℝ)) (g : C(X, Fin m → ℝ))
-    (p : C(X, Fin (n+m) → ℝ))
+    (p : C(X, Fin (n +m) → ℝ))
     (hf : ∀ x i, p x (Fin.castAdd m i) = f x i)
     (hg : ∀ x i, p x (Fin.natAdd n i) = g x i) :
     coord p = coord f * coord g := by
@@ -251,23 +258,24 @@ theorem coord_add (f : C(X, Fin n → ℝ)) (g : C(X, Fin m → ℝ))
 /-! ### Signed coordinates and Thom cocycle -/
 
 /-- Coordinates in a chosen basis. -/
-@[expose] def vec (b : Basis (Fin n) ℝ E) (f : C(X,E)) : C(X, Fin n → ℝ) :=
+@[expose] def vec (b : Basis (Fin n) ℝ E) (f : C(X, E)) : C(X, Fin n → ℝ) :=
   ⟨_, b.equivFun.toContinuousLinearEquiv.continuous.comp f.continuous⟩
 
-theorem vec_apply (b : Basis (Fin n) ℝ E) (f : C(X,E)) (x : X) :
+theorem vec_apply (b : Basis (Fin n) ℝ E) (f : C(X, E)) (x : X) :
     vec b f x = b.equivFun (f x) := rfl
 
-@[expose] def signedCoord (o : LinearOrientation E) (b : Basis (Fin n) ℝ E) (f : C(X,E)) : cochainComplex X :=
+@[expose] def signedCoord (o : LinearOrientation E) (b : Basis (Fin n) ℝ E) (f : C(X, E))
+  : cochainComplex X :=
   (o /ₛ LinearOrientation.basis b) • coord (vec b f)
 
 theorem signedCoord_pull (o : LinearOrientation E) (b : Basis (Fin n) ℝ E)
-    (f : C(X,E)) (g : C(Y,X)) :
+    (f : C(X, E)) (g : C(Y, X)) :
     cochainComplex.pull g (signedCoord o b f) = signedCoord o b (f.comp g) := by
   rw [signedCoord, signedCoord, map_sign_smul, coord_pull]
   rfl
 
 omit [FiniteDimensional ℝ E] [NormedSpace ℝ E] in
-@[expose] def center (f : C(X,E)) (x : E) : C(X,E) :=
+@[expose] def center (f : C(X, E)) (x : E) : C(X,E) :=
   ⟨fun z => f z - x, f.continuous.sub continuous_const⟩
 
 end ThomCocycle
@@ -304,7 +312,7 @@ namespace ThomCocycle
 theorem thom_def (o : LinearOrientation E) (x : E) :
     thom o x = signedCoord o (finBasis ℝ E) (center (.id E) x) := by rw [thom]
 
-theorem pull_thom (f : C(X,E)) (o : LinearOrientation E) (x : E) :
+theorem pull_thom (f : C(X, E)) (o : LinearOrientation E) (x : E) :
     cochainComplex.pull f (thom o x) = signedCoord o (finBasis ℝ E) (center f x) := by
   rw [thom, signedCoord_pull]
   rfl
@@ -312,7 +320,7 @@ theorem pull_thom (f : C(X,E)) (o : LinearOrientation E) (x : E) :
 end ThomCocycle
 
 /-- Strict translation covariance. -/
-theorem thom_translate (o : LinearOrientation E) (x y : E) (f g : C(X,E))
+theorem thom_translate (o : LinearOrientation E) (x y : E) (f g : C(X, E))
     (h : ∀ z, f z - x = g z - y) :
     cochainComplex.pull f (thom o x) = cochainComplex.pull g (thom o y) := by
   rw [pull_thom, pull_thom, show (center f x) = (center g y) from ContinuousMap.ext h]
@@ -323,4 +331,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,16 +8,15 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.LinearIsomorphisms
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Homotopies
 
-namespace OAI
+/-! Transport for images of projections (idempotent families). -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Transport for images of projections (idempotent families). -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -103,7 +102,8 @@ lemma HasProjectedFrame.slide (k : IsCompact K)
     HasProjectedFrame m E K g := by
  obtain ⟨r, d⟩ := e
  let v := fun t => HasProjectedFrame m E K (fun x => r (t, x))
- suffices j : v 0 → v 1 from (show HasProjectedFrame m E K (fun x => r (1, x)) from j (h.congrNear d.initial.symm)).congrNear d.final
+ suffices j : v 0 → v 1 from (show HasProjectedFrame m E K (fun x => r (1,
+   x)) from j (h.congrNear d.initial.symm)).congrNear d.final
  have i := c.comp d.continuousOn d.mapsTo
  have y (t : ℝ) (n : t ∈ timeInterval) : ContinuousOn (fun x => m (r (t, x))) K :=
     i.comp (continuousOn_const.prodMk continuousOn_id) (fun _ u => ⟨n, u⟩)
@@ -136,7 +136,8 @@ lemma HasProjectedFrame.smoothAt (k : IsCompact K)
    refine k.eventually_forall_of_prod_nhdsWithin (p := fun n x => _) ?_
    intro x v
    exact ((((c _ v).tendsto.comp tendsto_snd).prodMk_nhds
-     (tendsto_evaluation k (d _ v))).eventually (injectiveAfterProjection_open.eventually_mem (show (m x, u x) ∈ _
+     (tendsto_evaluation k (d _ v))).eventually (injectiveAfterProjection_open.eventually_mem
+       (show (m x, u x) ∈ _
             from q x v)))
  obtain ⟨n, w, r⟩ := ((frequently_smooth k d).and_eventually s).exists
  exact ⟨n, fun x v => ⟨w x v, r x v⟩⟩
@@ -148,4 +149,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

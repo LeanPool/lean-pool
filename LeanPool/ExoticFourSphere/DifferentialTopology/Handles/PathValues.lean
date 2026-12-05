@@ -9,12 +9,11 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.PathTranspo
 
 /-! Transport values along paths between two fixed endpoints. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -54,19 +53,19 @@ omit [Group G] in lemma transportValues_place {V : Set Y} {f : X → Y} {J : (ti
     rintro _ ⟨_, p, rfl, rfl, rfl⟩
     exact ⟨_, p.comp c d, rfl, rfl, rfl⟩
 
-omit [Group G] in lemma transportValues_mono {U': Set X} (s : U ⊆ U') :
+omit [Group G] in lemma transportValues_mono {U' : Set X} (s : U ⊆ U') :
    transportValues U H x y ⊆ transportValues U' H x y := by
     rintro _ ⟨_, p, rfl, rfl, rfl⟩
     exact ⟨_, p.mono s, rfl, rfl, rfl⟩
 
 /-- Prefixing a loop's basing. -/
-notation:72 x:73 " ◩ " y:72 => MulAut.conj x y
+notation:72 x:73 " ◁ₘ " y:72 => MulAut.conj x y
 
-@[simp] lemma conj_one_left (a : G) : 1 ◩ a = a := by simp
-lemma conj_mul (a b c : G) : (a*b) ◩ c = a ◩ b ◩ c := by rw[map_mul]; rfl
+lemma conj_one_left (a : G) : 1 ◁ₘ a = a := by simp
+lemma conj_mul (a b c : G) : (a*b) ◁ₘ c = a ◁ₘ b ◁ₘ c := by rw[map_mul]; rfl
 lemma IsPathTransport.conj_mem (h : IsPathTransport U H) (i : a ∈ transportValues U H x y)
     (j : b ∈ transportValues U H y y) :
-    a ◩ b ∈ transportValues U H x x := h.chain (h.chain i j) (h.inv_mem i)
+    a ◁ₘ b ∈ transportValues U H x x := h.chain (h.chain i j) (h.inv_mem i)
 
 end DifferentialTopology.Handles
 
@@ -74,4 +73,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -11,8 +11,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Seam.RotationData
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.ShearStatic
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.FormsFrame
 
-namespace OAI
-
 /-!
 # Interface: thick seam recipe from shear
 
@@ -20,6 +18,8 @@ Intermediate input for the seam system. The shear side of a seam:
 common requirements, explicit coframe on toric overlap, agreement
 with shear-pullback product at zero. The rotation side will match it.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -42,7 +42,8 @@ def shearFrameF (d s : ℝ) (z : Pair) : Alternating (TangentFiber Pair) ℂ 1 :
 /-- At overlap with the toric region. `d` is minus the angular twist. -/
 def ShearLaw (d s : ℝ) (w : Pair → SignedCalibration (TangentFiber Pair)) (z : Pair) : Prop :=
   (w z).weight = (pinchedCollar s z.1.1).weight ∧
-  SignedCalibration.FrameIdentities w (shearFrameE d s) (shearFrameF d s) (fun y => ToricCorner.alpha (ToricCorner.momentum y)) z
+  SignedCalibration.FrameIdentities w (shearFrameE d s) (shearFrameF d s) (fun y =>
+    ToricCorner.alpha (ToricCorner.momentum y)) z
 
 structure SourceConditions (e : Seam) (w : Panels) (B : ℝ) : Prop where
   ok : CollarConditions w B
@@ -61,4 +62,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

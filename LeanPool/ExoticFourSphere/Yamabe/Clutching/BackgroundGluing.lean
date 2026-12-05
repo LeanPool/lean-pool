@@ -7,8 +7,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Clutching.BundleGluing
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.StrictProjection
 
-namespace OAI
-
 /-!
 # Bundle gluing over fixed background data
 
@@ -17,6 +15,8 @@ and a smooth section (for some of the statements it would suffice
 that the section be smooth near the identity).
 We show how to glue over an existing gluing diagram for H-bundles.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -123,7 +123,8 @@ theorem exists_glue_over (hg : g.Regular) (hs : ExtendedFrame ρ σ)
 theorem exists_glue_over_of_right (hg : g.Regular) (hs : ExtendedFrame ρ σ) (hQ : Q.Compatible g)
     (hR : R.Compatible g.rightTube) (hright : R.push ρ = Q.right)
     {W : FramedBundle X Y G} (hW : W.Compatible g.tube) (hwhole : W.push ρ = Q.whole)
-    {v : B → G} (hv : (W.bundle.pull g.right).SmoothBundleMap R.bundle ⊤ v) (hv_proj : ρ ∘ v = Q.identifyRight)
+    {v : B → G} (hv : (W.bundle.pull g.right).SmoothBundleMap R.bundle ⊤ v) (hv_proj : ρ ∘ v
+      = Q.identifyRight)
     (hv_fr : ∀ z ∈ g.rightTube.domain, v (g.rightTube z) * W.frame z = R.frame z) :
     ∃ P : BundleGluing A B X Y G, P.Compatible g ∧ P.push ρ = Q ∧
       P.right = R ∧ P.whole = W ∧ P.identifyRight = v := by
@@ -132,20 +133,23 @@ theorem exists_glue_over_of_right (hg : g.Regular) (hs : ExtendedFrame ρ σ) (h
   let u := σ ∘ Q.identifyLeft
   have hu_proj : ρ ∘ u = Q.identifyLeft := funext fun _ => hs.proj _
   let T := W.pull g.left
-  have hT : T.Compatible g.leftTube := hW.pull hg.smooth_left (fun _ hz => (g.leftTube_dom.mp hz).1) g.left_eq
+  have hT : T.Compatible g.leftTube := hW.pull hg.smooth_left (fun _ hz =>
+    (g.leftTube_dom.mp hz).1) g.left_eq
   have hd : (T.bundle.push ρ).SmoothBundleMap Q.left.bundle ⊤ (ρ ∘ u) := by
     have : T.bundle.push ρ = Q.whole.bundle.pull g.left := by rw [← hwhole]; rfl
     rw [this, hu_proj]
     exact hQ.regular_left_map
   let U := T.bundle.refit ρ σ Q.left.bundle u
   have hU : U.Regular ⊤ := hT.regular_bundle.refit hQ.left.regular_bundle hd hs.one (hs.sm _)
-  have hu : T.bundle.SmoothBundleMap U ⊤ u := hd.refit hT.regular_bundle hQ.left.regular_bundle (hs.sm _)
+  have hu : T.bundle.SmoothBundleMap U ⊤ u := hd.refit hT.regular_bundle hQ.left.regular_bundle
+    (hs.sm _)
   have hU_proj : U.push ρ = Q.left.bundle := T.bundle.push_refit ρ σ _ _ hs.proj
   -- Use transported frame, adjusting values outside the valid tube.
   let f (z : ℝ × Y) := u (g.leftTube z) * W.frame z
   have hf : (U.pull g.leftTube.embedding).SmoothFrameOn ⊤ f g.leftTube.domain :=
     (hu.pull_smoothOn hg.regular_leftTube.smoothOn).act hT.smooth_frame
-  have hbg : (U.pull g.leftTube.embedding).push ρ = Q.left.bundle.pull g.leftTube.embedding := by rw [← hU_proj]; rfl
+  have hbg : (U.pull g.leftTube.embedding).push ρ = Q.left.bundle.pull g.leftTube.embedding
+    := by rw [← hU_proj]; rfl
   obtain ⟨f',hf',hf'_proj,hfix⟩ := correct_frame hs hbg hf hQ.left.smooth_frame
   refine ⟨⟨⟨U,f'⟩, R, W, u, v⟩,
     ⟨⟨hU,hf'⟩,hR,hW,hu,hv,?_,hv_fr⟩,
@@ -157,7 +161,8 @@ theorem exists_glue_over_of_right (hg : g.Regular) (hs : ExtendedFrame ρ σ) (h
   apply hfix
   have hfr : ρ (W.frame z) = Q.whole.frame z := by rw [← hwhole]; rfl
   unfold f
-  rw [map_mul, show ρ (u (g.leftTube z)) = Q.identifyLeft (g.leftTube z) from congrFun hu_proj _, hfr, hQ.left_frame z hz]
+  rw [map_mul, show ρ (u (g.leftTube z)) = Q.identifyLeft (g.leftTube z) from congrFun hu_proj
+    _, hfr, hQ.left_frame z hz]
 
 /-- Given whole bundle (without frame), right framed bundle and
 identification, lift a gluing, assuming extension of frames. -/
@@ -165,7 +170,8 @@ theorem exists_glue_of_right_unframed (hg : g.Regular) (hs : ExtendedFrame ρ σ
     (hQ : Q.Compatible g)
     (hR : R.Compatible g.rightTube) (hright : R.push ρ = Q.right)
     {W : Bundle X G} (hW : W.Regular ⊤) (hwhole : W.push ρ = Q.whole.bundle)
-    {v : B → G} (hv : (W.pull g.right).SmoothBundleMap R.bundle ⊤ v) (hv_proj : ρ ∘ v = Q.identifyRight)
+    {v : B → G} (hv : (W.pull g.right).SmoothBundleMap R.bundle ⊤ v) (hv_proj : ρ ∘ v
+      = Q.identifyRight)
     (extend : ∀ (T : Bundle (ℝ × Y) G) (f : ℝ × Y → G),
       T.RegularOn ⊤ g.tube.domain → T.SmoothFrameOn ⊤ f g.rightTube.domain →
       ∃ F, T.SmoothFrameOn ⊤ F g.tube.domain ∧ EqOn F f g.rightTube.domain) :
@@ -174,10 +180,12 @@ theorem exists_glue_of_right_unframed (hg : g.Regular) (hs : ExtendedFrame ρ σ
   -- Extend the frame pulled back from R via v.
   let f (z : ℝ × Y) := (v (g.rightTube z))⁻¹ * R.frame z
   have hf : (W.pull g.tube.embedding).SmoothFrameOn ⊤ f g.rightTube.domain :=
-    (W.agreesOn_pull g.right_eq).smoothFrameOn ((hv.inv.pull_smoothOn hg.regular_rightTube.smoothOn).act hR.smooth_frame)
+    (W.agreesOn_pull g.right_eq).smoothFrameOn ((hv.inv.pull_smoothOn
+      hg.regular_rightTube.smoothOn).act hR.smooth_frame)
   obtain ⟨F, hF, he⟩ := extend _ _ (hW.pull_smoothOn hg.tube.smoothOn) hf
   -- Ensure prescribed projection.
-  have hp : (W.pull g.tube.embedding).push ρ = Q.whole.bundle.pull g.tube.embedding := by rw [← hwhole]; rfl
+  have hp : (W.pull g.tube.embedding).push ρ = Q.whole.bundle.pull g.tube.embedding
+    := by rw [← hwhole]; rfl
   obtain ⟨F', hF', hproj, hfix⟩ := correct_frame hs hp hF hQ.whole.smooth_frame
   have hfr (z) (hz : z ∈ g.rightTube.domain) : v (g.rightTube z) * F' z = R.frame z := by
     have hr : ρ (R.frame z) = Q.right.frame z := by rw [← hright]; rfl
@@ -213,4 +221,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

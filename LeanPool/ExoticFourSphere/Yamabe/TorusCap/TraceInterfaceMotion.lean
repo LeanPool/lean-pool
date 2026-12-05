@@ -7,13 +7,13 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.TraceInterface
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.LowModeAnalysis.Displace
 
-namespace OAI
-
 /-! Closedness as the center moves across spectral thresholds.
 The hard modes vary continuously locally; on the finite set of modes
 crossing a threshold use soft displacement. In particular, support
 is a closed condition even though the individual spectral projections
 need not be continuous across thresholds. -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.TorusCap
@@ -41,9 +41,11 @@ private theorem projection_hard_lim {ι : Type*} {F : Filter ι} [F.NeBot]
     {s : SpectralComponent} (hs : s ≠ .low)
     (hz : ∀ᶠ i in F, projection (t i) s (q i) = 0) :
     projection r s u = 0 := by
-  have hc : Continuous (fun p : (TangentialTrace →L[ℝ] TangentialTrace) × TangentialTrace => p.1 p.2) :=
+  have hc : Continuous (fun p : (TangentialTrace →L[ℝ] TangentialTrace) × TangentialTrace =>
+    p.1 p.2) :=
     continuous_fst.clm_apply continuous_snd
-  have hp := (hc.tendsto _).comp (((contDiffAt_projection r s).continuousAt.tendsto.comp ht).prodMk_nhds hq)
+  have hp := (hc.tendsto _).comp (((contDiffAt_projection r s).continuousAt.tendsto.comp
+    ht).prodMk_nhds hq)
   simp only [Function.comp_def, ContinuousLinearMap.comp_apply,
     _root_.sub_apply, one_apply_eq_self,
     map_sub, projection_projection, hs, ite_false, sub_zero] at hp
@@ -62,7 +64,8 @@ theorem Supported.lim {ι : Type*} {F : Filter ι} [F.NeBot]
     Supported r u := by
   have hd := hq.sub ((referenceTrace.continuous.tendsto _).comp ht)
   have he : ∀ᶠ i in F, axialProjection r (q i - referenceTrace (t i)) = 0 ∧
-      0 ≤ lowModeCubic (transverseProjection r (q i - referenceTrace (t i))) (spinorProjection r (q i - referenceTrace (t i))) := by
+      0 ≤ lowModeCubic (transverseProjection r (q i - referenceTrace (t i))) (spinorProjection r
+        (q i - referenceTrace (t i))) := by
     filter_upwards [h, ht.eventually (eventually_lowModeCubic r)] with i hi hδ
     obtain ⟨hx, hc⟩ := hδ (q i - referenceTrace (t i)) hi.n_zero hi.l_zero hi.x_zero
     exact ⟨hx, hi.cubic.trans_eq hc.symm⟩
@@ -81,9 +84,11 @@ theorem Supported.lim {ι : Type*} {F : Filter ι} [F.NeBot]
     rfl
   · exact tendsto_nhds_unique (((axialProjection r).continuous.tendsto _).comp hd)
       (tendsto_const_nhds.congr' (he.mono fun _ hi => hi.1.symm))
-  · have hc : Continuous (fun a => lowModeCubic (transverseProjection r a) (spinorProjection r a)) :=
+  · have hc : Continuous (fun a => lowModeCubic (transverseProjection r a) (spinorProjection r
+    a)) :=
       continuous_lowModeCubic.comp
-        (((transverseProjection r).continuous.subtype_val).prodMk ((spinorProjection r).continuous.subtype_val))
+        (((transverseProjection r).continuous.subtype_val).prodMk ((spinorProjection
+          r).continuous.subtype_val))
     exact ge_of_tendsto ((hc.tendsto _).comp hd) (he.mono fun _ hi => hi.2)
 
 theorem isClosed_supported : IsClosed {p : TorusAngles × TangentialTrace | Supported p.1 p.2} :=
@@ -138,4 +143,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

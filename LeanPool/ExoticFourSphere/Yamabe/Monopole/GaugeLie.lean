@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeSmooth
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Exponential
 
-namespace OAI
+/-!
+# Monopole: Gauge Lie
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -52,4 +56,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

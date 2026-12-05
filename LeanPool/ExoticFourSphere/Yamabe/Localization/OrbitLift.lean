@@ -9,8 +9,6 @@ import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.LeastSquares
 
-namespace OAI
-
 /-!
 # Smoothly lifting a free compact-group action
 
@@ -21,6 +19,8 @@ relating them. It varies smoothly.
 Only compactness, infinitesimal and actual freeness, linearity
 and a local exponential are needed here, not even group structure.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -54,8 +54,9 @@ private lemma micro (T : L →L[ℝ] V →L[ℝ] V) (x : V)
     symm
     apply ContinuousLinearMap.ext
     intro q
-    simp [I, E, p]
-    exact Prod.ext rfl (pinv_left hinj _).symm
+    have hq : q.2 = A (T q.2 x) := (pinv_left hinj q.2).symm
+    have hpq : q = (q.1, A (T q.2 x)) := Prod.ext rfl hq
+    simpa [I, E, p] using hpq
   have heSm : ContDiff ℝ ω E := by
     have hae : ContDiff ℝ ω (NormedSpace.exp : (V →L[ℝ] V) → V →L[ℝ] V) :=
       contDiff_iff_contDiffAt.mpr fun y => (NormedSpace.exp_analytic y).contDiffAt
@@ -115,4 +116,4 @@ end Yamabe.Localization.InitialSolution.Exact
 
 end
 
-end OAI
+end ExoticFourSphere

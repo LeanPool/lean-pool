@@ -11,14 +11,14 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.GaugeTransform
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.LinearMaps
 
-namespace OAI
-
 /-!
 # Families of connections: basic operations
 
 Potential coefficients in a fixed frame. Smoothness of the family,
 reparametrization, affine operations, and extension of structure group.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -38,7 +38,8 @@ variable {A B : Connection X G} {y : X}
 
 /-- Coefficients of the potential in the local frame based at `x`.
 These are also useful to characterize Sobolev regularity. -/
-@[expose] noncomputable def connectionCoefficient (P : Bundle X G) (x : X) (A : Connection X G) (s : Set X) (y : X) :
+@[expose] noncomputable def connectionCoefficient (P : Bundle X G) (x : X) (A
+  : Connection X G) (s : Set X) (y : X) :
     E →L[ℝ] Lie G :=
   P.potentialWithin (P.frame x) A s y ∘L ((tangentBundle X).frame x y).toContinuousLinearMap
 
@@ -57,7 +58,8 @@ theorem connectionCoefficient_sub_connectionCoefficient :
 theorem connectionCoefficient_add :
     P.connectionCoefficient x (A + B) s y =
       P.connectionCoefficient x A s y + (((tangentBundle X).hom P.ad).frame x y).symm (B y) := by
-  rw [← sub_eq_iff_eq_add', connectionCoefficient_sub_connectionCoefficient, Pi.add_apply, add_sub_cancel_left]
+  rw [← sub_eq_iff_eq_add', connectionCoefficient_sub_connectionCoefficient, Pi.add_apply,
+    add_sub_cancel_left]
 
 theorem smoothConnectionWithin_iff_connectionCoefficient :
     P.SmoothConnectionWithin n A s x ↔ SmoothWithin n (P.connectionCoefficient x A s) s x :=
@@ -82,9 +84,10 @@ theorem ConnectionFamilyWithin.of_le (h : P.ConnectionFamilyWithin n A s p x) (h
 
 theorem ConnectionFamilyWithin.congr_of_eventuallyEq (h : P.ConnectionFamilyWithin n A s p x)
     (hx : x ∈ s)
-    (he : ∀ᶠ z in 𝓝[Prod.snd ⁻¹' s] (p,x), B z.1 z.2 = A z.1 z.2) :
+    (he : ∀ᶠ z in 𝓝[Prod.snd ⁻¹' s] (p, x), B z.1 z.2 = A z.1 z.2) :
     P.ConnectionFamilyWithin n B s p x := by
-  refine connectionFamilyWithin_iff_connectionCoefficient.mpr (h.coeff.congr_of_eventuallyEq_of_mem ?_ hx)
+  refine connectionFamilyWithin_iff_connectionCoefficient.mpr
+    (h.coeff.congr_of_eventuallyEq_of_mem ?_ hx)
   filter_upwards [he] with z hz
   exact connectionCoefficient_congr hz
 
@@ -98,7 +101,8 @@ theorem SmoothConnectionWithin.connectionFamilyWithin {a : Connection X G}
     (h : P.SmoothConnectionWithin n a s x) :
     P.ConnectionFamilyWithin n (fun _ => a) s p x :=
   connectionFamilyWithin_iff_connectionCoefficient.mpr <|
-    (smoothConnectionWithin_iff_connectionCoefficient.mp h).comp_of_eq smoothWithin_id.snd (fun _ h => h) rfl
+    (smoothConnectionWithin_iff_connectionCoefficient.mp h).comp_of_eq smoothWithin_id.snd (fun
+      _ h => h) rfl
 
 theorem ConnectionFamilyWithin.const {a : Connection X G} (h : P.SmoothConnectionWithin n a s x) :
     P.ConnectionFamilyWithin n (fun _ => a) s p x :=
@@ -110,18 +114,21 @@ theorem ConnectionFamilyWithin.comp {U : Type*} [TopologicalSpace U] [Space U] {
     P.ConnectionFamilyWithin n (fun t => A (f t)) s q x :=
   connectionFamilyWithin_iff_connectionCoefficient.mpr <|
     h.coeff.comp (f := fun z : U × X => (f z.1, z.2)) (x := (q,x))
-      ((SmoothWithin.comp_of_eq hf smoothWithin_id.fst (fun _ _ => trivial) rfl).prodMk smoothWithin_id.snd) (fun _ h => h)
+      ((SmoothWithin.comp_of_eq hf smoothWithin_id.fst (fun _ _ =>
+        trivial) rfl).prodMk smoothWithin_id.snd) (fun _ h => h)
 
 theorem connectionFamilyWithin_one_iff :
     (1 : Bundle X G).ConnectionFamilyWithin n A s p x ↔
-      (((tangentBundle X).hom 1).pull Prod.snd).SmoothSectionWithin n (fun z => A z.1 z.2) (Prod.snd ⁻¹' s) (p,x) := by
+      (((tangentBundle X).hom 1).pull Prod.snd).SmoothSectionWithin n (fun z =>
+        A z.1 z.2) (Prod.snd ⁻¹' s) (p,x) := by
   unfold ConnectionFamilyWithin
   have h : (1 : Bundle X G).frame x = 1 := rfl
   simp only [h, one_potentialWithin_one]
 
 theorem ConnectionFamilyWithin.sub (h : P.ConnectionFamilyWithin n A s p x)
     (h' : P.ConnectionFamilyWithin n B s p x) :
-    (((tangentBundle X).hom P.ad).pull Prod.snd).SmoothSectionWithin n (fun z => A z.1 z.2 - B z.1 z.2)
+    (((tangentBundle X).hom P.ad).pull Prod.snd).SmoothSectionWithin n (fun z =>
+      A z.1 z.2 - B z.1 z.2)
       (Prod.snd ⁻¹' s) (p,x) := by
   unfold SmoothSectionWithin
   refine (h.coeff.sub h'.coeff).congr_of_insert fun _ _ => ?_
@@ -130,7 +137,7 @@ theorem ConnectionFamilyWithin.sub (h : P.ConnectionFamilyWithin n A s p x)
 
 theorem ConnectionFamilyWithin.add (h : P.ConnectionFamilyWithin n A s p x)
     (h' : (((tangentBundle X).hom P.ad).pull Prod.snd).SmoothSectionWithin n
-      (fun z => B z.1 z.2) (Prod.snd ⁻¹' s) (p,x)) :
+      (fun z => B z.1 z.2) (Prod.snd ⁻¹' s) (p, x)) :
     P.ConnectionFamilyWithin n (fun t => A t + B t) s p x := by
   unfold SmoothSectionWithin at h'
   exact connectionFamilyWithin_iff_connectionCoefficient.mpr <|
@@ -138,7 +145,7 @@ theorem ConnectionFamilyWithin.add (h : P.ConnectionFamilyWithin n A s p x)
 
 theorem ConnectionFamilyWithin.of_sub (h : P.ConnectionFamilyWithin n A s p x)
     (h' : (((tangentBundle X).hom P.ad).pull Prod.snd).SmoothSectionWithin n
-      (fun z => B z.1 z.2 - A z.1 z.2) (Prod.snd ⁻¹' s) (p,x)) :
+      (fun z => B z.1 z.2 - A z.1 z.2) (Prod.snd ⁻¹' s) (p, x)) :
     P.ConnectionFamilyWithin n B s p x := by
   simpa only [add_sub_cancel] using h.add (B := fun t => B t - A t) h'
 
@@ -150,7 +157,8 @@ theorem tendsto_snd_famW {T X : Type*} [TopologicalSpace T] [TopologicalSpace X]
   continuous_snd.continuousAt.continuousWithinAt.tendsto_nhdsWithin (fun _ h => h)
 
 theorem ConnectionFamilyWithin.mono_of_mem_nhdsWithin (h : P.ConnectionFamilyWithin n A s p x)
-    {r : Set X} (hx : x ∈ r) (hr : UniqueDiffOnLeaves r) (hs : UniqueDiffOnLeaves s) (hrs : s ∈ 𝓝[r] x)
+    {r : Set X} (hx : x ∈ r) (hr : UniqueDiffOnLeaves r) (hs : UniqueDiffOnLeaves s) (hrs
+      : s ∈ 𝓝[r] x)
     (hP : P.RegularWithin 1 s x) :
     P.ConnectionFamilyWithin n A r p x := by
   refine connectionFamilyWithin_iff_connectionCoefficient.mpr ?_
@@ -194,7 +202,8 @@ theorem ConnectionFamilyWithin.push (h : P.ConnectionFamilyWithin n A s p x) (ρ
   refine connectionFamilyWithin_iff_connectionCoefficient.mpr ?_
   refine ((smoothWithin_const (y := ρ.dLie)).clm_comp h.coeff)
     |>.congr_of_eventuallyEq_of_mem ?_ hx
-  filter_upwards [(tendsto_snd_famW p).eventually (connectionCoefficient_push ρ hs hP)] with z hz using hz _
+  filter_upwards [(tendsto_snd_famW p).eventually (connectionCoefficient_push ρ hs hP)] with z
+    hz using hz _
 
 theorem ConnectionFamilyWithin.ad (h : P.ConnectionFamilyWithin n A s p x)
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin 1 s x) :
@@ -252,4 +261,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

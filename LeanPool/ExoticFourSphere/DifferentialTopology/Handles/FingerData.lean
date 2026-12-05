@@ -8,15 +8,14 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.FiniteCommutators
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.TransportTests
 
-namespace OAI
+/-! Requests for finger moves, and data about the domain. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Requests for finger moves, and data about the domain. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -58,10 +57,12 @@ variable {G : Type}[Group G] {H : (timeParameter → X) → G}
 
 /-- Transport along the chord enforces the requested commutation relation. -/
 def FingerRequest.ForcesCommutation (z : FingerRequest U R B) (f : timeParameter → X) :=
-   ∀ {G : Type}[Group G] (H : (timeParameter → X) → G), IsPathTransport U H → HasChordRelation U H f → z.chord.tests H
+   ∀ {G : Type}[Group G] (H : (timeParameter → X) → G), IsPathTransport U H →
+     HasChordRelation U H f → z.chord.tests H
 
 lemma FingerRequest.test_iff_commutesAfterTransport {z : FingerRequest U R B} :
- z.chord.tests H ↔ CommutesAfterTransport (U ∩ z.leftRegion) (U ∩ z.rightRegion) H (z.path 0) (z.path 1) (H z.path) := .rfl
+ z.chord.tests H ↔ CommutesAfterTransport (U ∩ z.leftRegion) (U ∩ z.rightRegion) H (z.path 0)
+   (z.path 1) (H z.path) := .rfl
 
 lemma fingerRequest_all (k : VanishesUnderCommutation U R B T) :
   ChordImplication U (FingerRequest.chord (U := U) (R := R) (B := B)) T univ :=
@@ -69,7 +70,8 @@ lemma fingerRequest_all (k : VanishesUnderCommutation U R B T) :
        a ⟨_, _, _, b, c, d, e, f⟩ (mem_univ _))
 
 lemma FingerDomain.exists_finite_requests (m : FingerDomain U V R B P T) :
- ∃ D : Finset (FingerRequest U R B), ChordImplication U (FingerRequest.chord (U := U) (R := R) (B := B)) T ↑D :=
+ ∃ D : Finset (FingerRequest U R B), ChordImplication U (FingerRequest.chord (U := U) (R :=
+   R) (B := B)) T ↑D :=
    finite_chords_suffice m.finiteConditions (fingerRequest_all m.transportRelation)
 
 lemma FingerRequest.ForcesCommutation.eventually_forcesCommutation {z : FingerRequest U R B}
@@ -85,4 +87,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

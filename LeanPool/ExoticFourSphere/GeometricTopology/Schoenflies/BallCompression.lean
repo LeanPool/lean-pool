@@ -9,7 +9,7 @@ public import LeanPool.ExoticFourSphere.GeometricTopology.Schoenflies.ProperQuot
 
 /-! Radial compression maps a normed space onto an open ball and fixes a smaller concentric ball. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 namespace GeometricTopology.Schoenflies.BallCompression
@@ -17,6 +17,7 @@ open Topology Filter Set Function Metric TopologicalSpace
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {a d : ℝ}
 variable (ha : 0 < a) (had : a < d)
 noncomputable section
+/-- Factor defined by `d / (d+max 0 (t-a))`. -/
 def factor (a d t : ℝ) := d / (d+max 0 (t-a))
 include ha had
 lemma denominator_pos (t : ℝ) : 0 < d + max 0 (t-a) :=
@@ -28,24 +29,29 @@ theorem factor_pos (t : ℝ) : 0<factor a d t := div_pos (ha.trans had) (denomin
 theorem radius_lt (t : ℝ) : factor a d t*t < d := by
  rw [factor, ← mul_div_right_comm, div_lt_iff₀ (denominator_pos ha had _)]
  exact mul_lt_mul_of_pos_left (lt_denominator had _) (ha.trans had)
+/-- Compress defined by `factor a d ‖x‖ • x`. -/
 def compress (a d : ℝ) (x : E) := factor a d ‖x‖ • x
 theorem norm_compress (x : E) : ‖compress a d x‖ = factor a d ‖x‖ * ‖x‖ := by
  rw [compress, norm_smul, Real.norm_eq_abs, abs_of_pos (factor_pos ha had _)]
 theorem compress_eq_self {x : E} (t : ‖x‖ ≤ a) : compress a d x = x := by
  rw [compress, factor, max_eq_left (by linarith), add_zero, div_self (ha.trans had).ne', one_smul]
 lemma outer_bound {t : ℝ} (e : a < t) : a < factor a d t * t := by
- unfold factor; rw [max_eq_right (sub_nonneg.mpr e.le),← mul_div_right_comm, lt_div_iff₀ (by linarith)]
+ unfold factor; rw [max_eq_right (sub_nonneg.mpr e.le),← mul_div_right_comm,
+   lt_div_iff₀ (by linarith)]
  nlinarith
 theorem compress_mem (x : E) : compress a d x ∈ ball (0 : E) d := mem_ball_zero_iff.mpr
  ((norm_compress ha had _).trans_lt (radius_lt ha had _))
+/-- Target ball defined by `ball (0 : E) d`. -/
 def targetBall := ball (0 : E) d
+/-- Inverse factor defined by `max 1 ((d-a)/(d-‖y‖))`. -/
 def inverseFactor (y : E) := max 1 ((d-a)/(d-‖y‖))
 def expand (y : (targetBall (E := E) (d := d) : Set E)) := @inverseFactor E _ a d y.val • y.val
 theorem forward_backward (x : E) : expand (a := a)
     (d := d) ⟨compress a d x, compress_mem ha had x⟩ = x := by
  unfold expand inverseFactor; dsimp only
  rcases le_or_gt ‖x‖ a with k|k
- · rw [compress_eq_self ha had k, max_eq_left ((div_le_one (by linarith)).mpr (by linarith)), one_smul]
+ · rw [compress_eq_self ha had k, max_eq_left ((div_le_one (by linarith)).mpr (by linarith)),
+   one_smul]
  have v : a < ‖compress a d x‖ := by rw [norm_compress ha had x]; exact outer_bound ha had k
  have m := mem_ball_zero_iff.mp (compress_mem ha had x)
  rw [max_eq_right ((one_le_div (by linarith)).mpr (by linarith)), norm_compress ha had x,
@@ -53,7 +59,8 @@ theorem forward_backward (x : E) : expand (a := a)
  rw [show (d-a)/(d-d/(d+(‖x‖-a))*‖x‖)*(d/(d+(‖x‖-a))) = 1 from by
      field_simp [ne_of_gt (show 0 < d+(‖x‖-a) by linarith)]
      ring_nf
-     field_simp [ne_of_gt (show -(d*a)+d^2>0 by nlinarith) ]; exact div_self (mul_ne_zero (ha.trans had).ne' (by linarith)), one_smul]
+     field_simp [ne_of_gt (show -(d*a)+d^2>0 by nlinarith) ]; exact div_self (mul_ne_zero
+       (ha.trans had).ne' (by linarith)), one_smul]
 theorem backward_forward (y : (targetBall (E := E) (d := d) : Set E)) : compress a d
     (expand (a := a) (d := d) y) = y.val := by
  have m := mem_ball_zero_iff.mp y.prop
@@ -69,25 +76,30 @@ theorem backward_forward (y : (targetBall (E := E) (d := d) : Set E)) : compress
       have A : d + ((d-a)/(d-‖y.val‖)*‖y.val‖-a) > 0 := by nlinarith
       field_simp
       ring_nf
-      field_simp [ne_of_gt (show -(d*a)+d^2>0 by nlinarith) ]; exact div_self (mul_ne_zero (ha.trans had).ne' (by linarith)), one_smul]
+      field_simp [ne_of_gt (show -(d*a)+d^2>0 by nlinarith) ]; exact div_self (mul_ne_zero
+        (ha.trans had).ne' (by linarith)), one_smul]
 def ballHomeomorph : E≃ₜ (targetBall (E:=E) (d:=d):Set E) where
  toFun x := ⟨compress a d x, compress_mem ha had x⟩
  invFun := expand (a := a) (d := d)
  left_inv := forward_backward ha had
  right_inv y := Subtype.ext (backward_forward ha had y)
  continuous_invFun := by
-   unfold expand inverseFactor; fun_prop (disch := intro x; exact (sub_pos.mpr (mem_ball_zero_iff.mp x.prop)).ne')
+   unfold expand inverseFactor; fun_prop (disch := intro x; exact (sub_pos.mpr
+     (mem_ball_zero_iff.mp x.prop)).ne')
  continuous_toFun := by
    unfold compress factor; fun_prop (disch := intro x; exact (denominator_pos ha had _).ne')
 
 theorem exists_compression_at (e : E) :
  ∃ k : E→E, IsOpenEmbedding k ∧ k =ᶠ[𝓝 e] id ∧ range k⊆ball e d := by
- let W0 := Homeomorph.addRight e; let n := ballHomeomorph (E := E) ha had; let i : targetBall (d := d) (E := E) → E := Subtype.val
- refine ⟨W0 ∘ i ∘ n ∘ W0.symm, W0.isOpenEmbedding.comp ((isOpen_ball.isOpenEmbedding_subtypeVal).comp
+ let W0 := Homeomorph.addRight e; let n := ballHomeomorph (E := E) ha had; let i : targetBall (d
+   := d) (E := E) → E := Subtype.val
+ refine ⟨W0 ∘ i ∘ n ∘ W0.symm, W0.isOpenEmbedding.comp
+   ((isOpen_ball.isOpenEmbedding_subtypeVal).comp
    (n.isOpenEmbedding.comp W0.symm.isOpenEmbedding)), ?_, ?_⟩
  · filter_upwards [Metric.ball_mem_nhds e ha] with y hy
    change compress a d (y+ -e) + e = y
-   rw [compress_eq_self ha had ((by simpa [Metric.mem_ball, dist_eq_norm, sub_eq_add_neg] using (show _ from hy)) : ‖y+ -e‖<a).le,
+   rw [compress_eq_self ha had ((by simpa [Metric.mem_ball, dist_eq_norm,
+     sub_eq_add_neg] using (show _ from hy)) : ‖y+ -e‖<a).le,
      add_assoc, neg_add_cancel, add_zero]
  rintro _ ⟨x, rfl⟩
  change compress a d (x+ -e) + e ∈ _
@@ -116,4 +128,4 @@ end GeometricTopology.Schoenflies.BallCompression
 
 end
 
-end OAI
+end ExoticFourSphere

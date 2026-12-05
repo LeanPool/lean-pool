@@ -8,13 +8,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.FourierCigarData
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.LowModeAnalysis.Parallel
 import Mathlib.Tactic.LinearCombination
 
-namespace OAI
-
 /-! Full and physical incoming spaces and cigar boundary lemmas. -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.TorusCap
-open Yamabe Monopole Sobolev OAI.Yamabe.Boundary Manifolds
+open Yamabe Monopole Sobolev ExoticFourSphere.Yamabe.Boundary Manifolds
 open Yamabe.Gauge (gaugeOrder)
 open scoped RealInnerProductSpace
 
@@ -27,7 +27,8 @@ private theorem compress (t v) :
     let a := tan (plus t (ofTan v))
     let b := tan (minus t (ofTan v))
     a - b = TangentialTrace.projection t .positive v - TangentialTrace.projection t .negative v ∧
-    a + b = TangentialTrace.projection t .positive v + TangentialTrace.projection t .negative v + TangentialTrace.projection t .longitudinal v := by
+    a + b = TangentialTrace.projection t .positive v + TangentialTrace.projection t .negative v
+      + TangentialTrace.projection t .longitudinal v := by
   constructor
   · have h := congrArg tan (plus_reflect_sub t (ofTan v))
     rwa [reflect_ofTan, tan_ofTan, map_sub, tan_reflect, tan_ofTan] at h
@@ -40,13 +41,15 @@ public theorem plus_liftPlus (t v) :
   simp only [liftPlus, ContinuousLinearMap.comp_apply, plus_plus]
 
 private theorem liftPlus_eq (t v) :
-    liftPlus t v = plus t (ofTan v) + plus t (ofTan v) - ofTan (TangentialTrace.projection t .positive v) := by
+    liftPlus t v = plus t (ofTan v) + plus t (ofTan v) - ofTan (TangentialTrace.projection t
+      .positive v) := by
   have h := plus_reflect_plus t (ofTan v)
   rw [tan_ofTan] at h
   simp [liftPlus, ← h]
 
 public theorem tan_liftPlus (t v) :
-    tan (liftPlus t v) = TangentialTrace.projection t .positive v + TangentialTrace.projection t .longitudinal v := by
+    tan (liftPlus t v) = TangentialTrace.projection t .positive v
+      + TangentialTrace.projection t .longitudinal v := by
   rw [liftPlus_eq, map_sub, map_add, tan_ofTan]
   obtain ⟨d, s⟩ := compress t v
   linear_combination (norm := abel) s + d
@@ -62,13 +65,15 @@ public theorem minus_liftMinus (t v) :
   simp only [liftMinus, ContinuousLinearMap.comp_apply, minus_minus]
 
 private theorem liftMinus_eq (t v) :
-    liftMinus t v = minus t (ofTan v) + minus t (ofTan v) - ofTan (TangentialTrace.projection t .negative v) := by
+    liftMinus t v = minus t (ofTan v) + minus t (ofTan v) - ofTan (TangentialTrace.projection t
+      .negative v) := by
   have h := minus_reflect_minus t (ofTan v)
   rw [tan_ofTan] at h
   simp [liftMinus, ← h]
 
 public theorem tan_liftMinus (t v) :
-    tan (liftMinus t v) = TangentialTrace.projection t .negative v + TangentialTrace.projection t .longitudinal v := by
+    tan (liftMinus t v) = TangentialTrace.projection t .negative v
+      + TangentialTrace.projection t .longitudinal v := by
   rw [liftMinus_eq, map_sub, map_add, tan_ofTan]
   obtain ⟨d, s⟩ := compress t v
   linear_combination (norm := abel) s - d
@@ -91,24 +96,31 @@ public theorem lowModeZ_lowMode (t u) : lowModeZ t (lowMode t u) = lowModeZ t u 
   simp [lowModeZ, tan_lowMode]
 
 private theorem axial (t w) :
-    (TangentialTrace.projection t .low w 0).connection 0 = (TangentialTrace.axialProjection t w : GaugeAlgebra) := by
+    (TangentialTrace.projection t .low w 0).connection 0 = (TangentialTrace.axialProjection t w
+      : GaugeAlgebra) := by
   rw [TangentialTrace.axialProjection_apply, TangentialTrace.lowModeCoord_axialProjection]
 
 private theorem transverse1 (t w) :
-    (TangentialTrace.projection t .low w 0).connection 1 = ComplexAdjoint.re (TangentialTrace.transverseProjection t w) := by
-  rw [TangentialTrace.transverseProjection_apply, TangentialTrace.lowModeCoord_transverseProjection, ComplexAdjoint.re_mk]
+    (TangentialTrace.projection t .low w 0).connection 1 = ComplexAdjoint.re
+      (TangentialTrace.transverseProjection t w) := by
+  rw [TangentialTrace.transverseProjection_apply,
+    TangentialTrace.lowModeCoord_transverseProjection, ComplexAdjoint.re_mk]
 
 private theorem transverse2 (t w) :
-    (TangentialTrace.projection t .low w 0).connection 2 = ComplexAdjoint.im (TangentialTrace.transverseProjection t w) := by
-  rw [TangentialTrace.transverseProjection_apply, TangentialTrace.lowModeCoord_transverseProjection, ComplexAdjoint.im_mk]
+    (TangentialTrace.projection t .low w 0).connection 2 = ComplexAdjoint.im
+      (TangentialTrace.transverseProjection t w) := by
+  rw [TangentialTrace.transverseProjection_apply,
+    TangentialTrace.lowModeCoord_transverseProjection, ComplexAdjoint.im_mk]
 
 private theorem spin (t w) :
-    (TangentialTrace.projection t .low w 0).spinor = (TangentialTrace.spinorProjection t w : Spinor) := by
+    (TangentialTrace.projection t .low w 0).spinor = (TangentialTrace.spinorProjection t w
+      : Spinor) := by
   rw [TangentialTrace.spinorProjection_apply, TangentialTrace.lowModeCoord_spinorProjection]
 
 private theorem lowModeZ_eval (t u y) :
     (lowModeZ t u).eval y =
-      BoundaryFiber.ofTan (TangentialTrace.projection t .low (TangentialTrace.ofZ t (TangentialTrace.transverseProjection t (tan u))) y) := by
+      BoundaryFiber.ofTan (TangentialTrace.projection t .low (TangentialTrace.ofZ t
+        (TangentialTrace.transverseProjection t (tan u))) y) := by
   simp [lowModeZ, eval_ofTan, TangentialTrace.ofZ_apply]
 
 private theorem inner_eval_lowModeZ (t u v y) :
@@ -139,7 +151,8 @@ public theorem primal_flux {t} {u : FullTrace}
     (hl : TangentialTrace.longitudinalProjection t (tan u) = 0) :
     (∫ y, ⟪u.eval y, BoundaryFiber.boundaryHessian t u.eval y⟫) ≤ 0 := by
   rw [energy_flip]
-  exact energy_nonpos (by rw [← TangentialTrace.ofP_p, hp, map_zero]) (by rw [← TangentialTrace.ofL_l, hl, map_zero])
+  exact energy_nonpos (by rw [← TangentialTrace.ofP_p, hp, map_zero]) (by rw [←
+    TangentialTrace.ofL_l, hl, map_zero])
 
 public theorem dual_flux {t} {u : FullTrace} (hu : plus t u + lowModeZ t u = u) :
     0 ≤ ∫ y, ⟪u.eval y, BoundaryFiber.boundaryHessian t u.eval y⟫ := by
@@ -150,8 +163,10 @@ public theorem dual_flux {t} {u : FullTrace} (hu : plus t u + lowModeZ t u = u) 
 public theorem primal_axial {t : TorusAngles} {u : FullTrace} (ht : t.res = ∅)
     (hz : TangentialTrace.transverseProjection t (tan u) = 0)
     (hB : ∀ y, BoundaryFiber.boundaryHessian t u.eval y = 0) :
-    (u.eval 0).tan.connection 1 = 0 ∧ (u.eval 0).tan.connection 2 = 0 ∧ (u.eval 0).tan.spinor = 0 := by
-  have hw : TangentialTrace.spinorProjection t (tan u) = 0 := (LowModes.subsingleton_spinorSpace ht).allEq _ _
+    (u.eval 0).tan.connection 1 = 0 ∧ (u.eval 0).tan.connection 2 = 0 ∧ (u.eval 0).tan.spinor
+      = 0 := by
+  have hw : TangentialTrace.spinorProjection t (tan u) = 0 := (LowModes.subsingleton_spinorSpace
+    ht).allEq _ _
   rw [← eval_tan, ← (lowMode_eq_self_iff t u).mpr hB, tan_lowMode,
     transverse1, transverse2, spin, hz, hw]
   simp
@@ -169,16 +184,16 @@ end FullTrace.FourierCoordinates
 end Yamabe.TorusCap
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Full/tangential incoming isomorphisms, soft Z symmetry, and cigar
 boundary positivity and rigidity using the two trace splittings. -/
 
 public section
 namespace Yamabe.TorusCap
-open Yamabe Monopole Sobolev OAI.Yamabe.Boundary Manifolds
+open Yamabe Monopole Sobolev ExoticFourSphere.Yamabe.Boundary Manifolds
 open Yamabe.Gauge (gaugeOrder)
 open scoped RealInnerProductSpace
 
@@ -191,7 +206,8 @@ theorem plus_liftPlus (t) (v) :
   FourierCoordinates.plus_liftPlus t v
 
 theorem tan_liftPlus (t) (v) :
-    tan (liftPlus t v) = TangentialTrace.projection t .positive v + TangentialTrace.projection t .longitudinal v :=
+    tan (liftPlus t v) = TangentialTrace.projection t .positive v
+      + TangentialTrace.projection t .longitudinal v :=
   FourierCoordinates.tan_liftPlus t v
 
 theorem liftPlus_tan_plus (t) (u) :
@@ -203,7 +219,8 @@ theorem minus_liftMinus (t) (v) :
   FourierCoordinates.minus_liftMinus t v
 
 theorem tan_liftMinus (t) (v) :
-    tan (liftMinus t v) = TangentialTrace.projection t .negative v + TangentialTrace.projection t .longitudinal v :=
+    tan (liftMinus t v) = TangentialTrace.projection t .negative v
+      + TangentialTrace.projection t .longitudinal v :=
   FourierCoordinates.tan_liftMinus t v
 
 theorem liftMinus_tan_minus (t) (u) :
@@ -253,4 +270,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

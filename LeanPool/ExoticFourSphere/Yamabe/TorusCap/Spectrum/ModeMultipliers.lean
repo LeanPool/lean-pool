@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Spectrum.BlockDecomposit
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.BlockMultipliers
 public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 
-namespace OAI
-
 /-!
 # Decompositions of mode spaces by symmetric block multipliers
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap.Spectrum
 public noncomputable section
@@ -28,7 +28,9 @@ variable {ι E V : Type*} [Fintype ι]
 
 /-- A presentation as a Sobolev mode space. -/
 structure ModeDescription (b : (ι → ℤ) → E →L[ℝ] CoefficientPair V) where
+  /-- R of `ModeDescription`, of type `ℝ`. -/
   r : ℝ
+  /-- E of `ModeDescription`, of type `E ≃L[ℝ] Modes ι V r`. -/
   e : E ≃L[ℝ] Modes ι V r
   inner : ∀ x y, ⟪e x, e y⟫ = ⟪x, y⟫
   block : ∀ i x, b i x = Modes.block i (e x)
@@ -70,4 +72,4 @@ end ModeDescription
 end
 end Yamabe.TorusCap.Spectrum
 
-end OAI
+end ExoticFourSphere

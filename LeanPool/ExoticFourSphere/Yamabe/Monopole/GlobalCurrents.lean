@@ -29,13 +29,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.Pullback
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.DualityActionLaws
 import LeanPool.ExoticFourSphere.Yamabe.Dirac.SymbolAlgebra
 
-namespace OAI
-
 /-!
 Intrinsic pointwise currents in arbitrary chosen adapted frame.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.Monopole.Defect.PointwiseIdentity
@@ -56,7 +54,8 @@ def raw (φ : Spinor → ℂ) (b : Spinor → Spinor →L[ℝ] ℝ)
   let e := TwistedAlmostKahler.inFrame θ (SpinGaugeGroup.rot g)
   let v' := SpinGaugeGroup.pos g⁻¹ v
   let U := Alternating.of1 ((SpinGaugeGroup.pos g⁻¹).toContinuousLinearMap ∘L n)
-  (curr₁ φ (TwistedAlmostKahler.omega e) (h • TwistedAlmostKahler.beta e) v' U, curr₂ b (TwistedAlmostKahler.omega e) v' U)
+  (curr₁ φ (TwistedAlmostKahler.omega e) (h • TwistedAlmostKahler.beta e) v' U,
+    curr₂ b (TwistedAlmostKahler.omega e) v' U)
 
 lemma compatible_smul {f : Spinor → Spinor} {W W' : Alternating E ℝ 2} {H H' : Alternating E ℂ 2}
     (hc : Compatible f W W' H H') (h : ℝ) :
@@ -75,7 +74,8 @@ lemma compatible_chosen (ha : a.Regular θ) {g : SpinGaugeGroup}
     let e := TwistedAlmostKahler.inFrame θ (SpinGaugeGroup.rot g)
     let e' := TwistedAlmostKahler.inFrame θ (SpinGaugeGroup.rot (chosen a θ))
     Compatible (SpinGaugeGroup.pos ((chosen a θ)⁻¹ * g))
-      (TwistedAlmostKahler.omega e) (TwistedAlmostKahler.omega e') (TwistedAlmostKahler.beta e) (TwistedAlmostKahler.beta e') := by
+      (TwistedAlmostKahler.omega e) (TwistedAlmostKahler.omega e') (TwistedAlmostKahler.beta e)
+        (TwistedAlmostKahler.beta e') := by
   dsimp only
   have hs : a.Adapted θ (SpinGaugeGroup.rot (chosen a θ)) := by
     rw [chosen, SpinGaugeGroup.rot_split]
@@ -96,7 +96,8 @@ lemma raw_eq {φ : Spinor → ℂ} {b : Spinor → Spinor →L[ℝ] ℝ} {g : Sp
     (hv : w = SpinGaugeGroup.pos g⁻¹ v)
     (hu : ∀ p, U.to1 p = SpinGaugeGroup.pos g⁻¹ (n p)) :
     raw φ b a h θ v n =
-      (curr₁ φ (TwistedAlmostKahler.omega e) (h • TwistedAlmostKahler.beta e) w U, curr₂ b (TwistedAlmostKahler.omega e) w U) := by
+      (curr₁ φ (TwistedAlmostKahler.omega e) (h • TwistedAlmostKahler.beta e) w U,
+        curr₂ b (TwistedAlmostKahler.omega e) w U) := by
   subst w e
   have hc := compatible_smul (compatible_chosen ha hg) h
   have hm (p : Spinor) : SpinGaugeGroup.pos (chosen a θ)⁻¹ p =
@@ -111,9 +112,9 @@ lemma raw_eq {φ : Spinor → ℂ} {b : Spinor → Spinor →L[ℝ] ℝ} {g : Sp
 end Yamabe.Monopole.Defect.PointwiseIdentity
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 Construct the global currents by making an arbitrary pointwise choice
@@ -125,7 +126,6 @@ realizing the presentation. Equivalently transport equation and configuration
 to trivial bundles. `CalibrationHypotheses` keeps track of the input data and choice.
 -/
 
-set_option autoImplicit false
 
 noncomputable section
 namespace Yamabe.Monopole.Defect.PointwiseIdentity
@@ -137,13 +137,16 @@ open Filter Topology Set
 
 variable {X : Type} [TopologicalSpace X] [Space X]
   {E : Type} [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E]
-variable {q : Equation X} {z : Configuration X} {B : Bundle X SpinGaugeGroup} {g : X → SpinGaugeGroup}
+variable {q : Equation X} {z : Configuration X} {B : Bundle X SpinGaugeGroup} {g : X →
+  SpinGaugeGroup}
 variable [FiniteDimensional ℝ E] [RegularModel X ⊤]
-variable {x : X} {a : X → TwistedAlmostKahler E} {α : Form X ℝ 1} {k : Calibration.Coefficients} {H t : ℝ}
+variable {x : X} {a : X → TwistedAlmostKahler E} {α : Form X ℝ 1} {k
+  : Calibration.Coefficients} {H t : ℝ}
 
 def pairCurrent (k : Calibration.Coefficients) (H : ℝ) (a : X → TwistedAlmostKahler E)
     (q : Equation X) (B : Bundle X SpinGaugeGroup) (z : Configuration X) (x : X) :=
-  raw k.potentialCorrection k.auxiliaryForm (a x) (H * (a x).q) (q.solderForm x) (z.v x) (q.nabla B z.A z.v x)
+  raw k.potentialCorrection k.auxiliaryForm (a x) (H * (a x).q) (q.solderForm x) (z.v x)
+    (q.nabla B z.A z.v x)
 
 structure CalibrationHypotheses (k : Calibration.Coefficients) (t H : ℝ)
     (a : X → TwistedAlmostKahler E)
@@ -184,10 +187,13 @@ lemma half : Half (fq B g q) α x where
     let C : Bundle X SpinGaugeGroup := 1
     have hC : C.RegularAt 2 x := Bundle.regular_one x
     let u := SpinGaugeGroup.rot ∘ g⁻¹
-    change (C.rotationBundle.curvatureWithin (B.rotationBundle.gaugeWithin C.rotationBundle u q.rotationConnection univ) univ x ![p,p']).1 = _
-    rw [Bundle.curvatureWithin_gaugeWithin (P := B.rotationBundle) (Q := C.rotationBundle) (u := u) (mem_univ x) uniqueDiffOnLeaves_univ
+    change (C.rotationBundle.curvatureWithin (B.rotationBundle.gaugeWithin C.rotationBundle u
+      q.rotationConnection univ) univ x ![p,p']).1 = _
+    rw [Bundle.curvatureWithin_gaugeWithin (P := B.rotationBundle) (Q := C.rotationBundle) (u :=
+      u) (mem_univ x) uniqueDiffOnLeaves_univ
         ((hB.of_le le_top).push SpinGaugeGroup.rot) (hC.push SpinGaugeGroup.rot)
-        ((h.equation.alpha x (mem_univ _)).of_le le_top) ((h.g_a.smoothBundleMapAt.inv.of_le le_top).push SpinGaugeGroup.rot),
+        ((h.equation.alpha x (mem_univ _)).of_le le_top) ((h.g_a.smoothBundleMapAt.inv.of_le
+          le_top).push SpinGaugeGroup.rot),
       Bundle.curvatureWithin_congr (mem_univ x) (h.conn.filter_mono nhdsWithin_le_nhds),
       show u x = (SpinGaugeGroup.rot (g x))⁻¹ from map_inv _ _,
       halfSpin, ← neg_div]
@@ -199,7 +205,8 @@ lemma good : (flat H a (fq B g q) (fz B g z) α).FrameIdentitiesAt x := by
   have hC : (1 : Bundle X SpinGaugeGroup).RegularAt ⊤ x := Bundle.regular_one x
   have hg := h.g_a.smoothBundleMapAt.inv
   refine flat_good ?_ ⟨?_,?_⟩ h.pres h.half H
-  · exact (h.equation.alpha x hx).gaugeWithin hx uniqueDiffOnLeaves_univ (hB.push SpinGaugeGroup.rot)
+  · exact (h.equation.alpha x hx).gaugeWithin hx uniqueDiffOnLeaves_univ (hB.push
+    SpinGaugeGroup.rot)
       (hC.push SpinGaugeGroup.rot) (hg.push SpinGaugeGroup.rot)
   · exact (h.config x).1.gaugeWithin hx uniqueDiffOnLeaves_univ (hB.push SpinGaugeGroup.adj)
       (hC.push SpinGaugeGroup.adj) (hg.push SpinGaugeGroup.adj)
@@ -208,7 +215,8 @@ lemma good : (flat H a (fq B g q) (fz B g z) α).FrameIdentitiesAt x := by
 omit [FiniteDimensional ℝ E] in
 lemma germ :
     let f := flat H a (fq B g q) (fz B g z) α
-    pairCurrent k H a q B z =ᶠ[𝓝 x] fun y => (f.J₁ k.potentialCorrection y, f.J₂ k.auxiliaryForm y) := by
+    pairCurrent k H a q B z =ᶠ[𝓝 x] fun y => (f.J₁ k.potentialCorrection y,
+      f.J₂ k.auxiliaryForm y) := by
   have he : ∀ᶠ y in 𝓝 x, B.SmoothFrameAt 1 g y :=
     (h.g_a.of_le le_top).eventually ((h.bundle x).of_le le_top)
   intro f
@@ -241,7 +249,8 @@ lemma cliff :
 omit [FiniteDimensional ℝ E] in
 lemma prescription_eq :
     let f := flat H a (fq B g q) (fz B g z) α
-    k.prescription t (f.h x) (f.v x) = SpinGaugeGroup.selfDual (g x)⁻¹ (q.prescription x (z.v x)) := by
+    k.prescription t (f.h x) (f.v x) = SpinGaugeGroup.selfDual (g x)⁻¹ (q.prescription x (z.v
+      x)) := by
   rw [h.prescription]
   obtain ⟨ha, hg⟩ := h.adapted.self_of_nhds
   exact (ha.prescription_eq h.k_good hg t H (z.v x)).symm
@@ -265,7 +274,8 @@ lemma cert :
     rfl
   normB := by rw [h.plus, DualityComponents.partB, SpinGaugeGroup.norm_node_selfDual]
   normH := by
-    rw [h.plus, DualityComponents.parts.right_eq, DualityComponents.parts.right_eq, DualityComponents.partB, SpinGaugeGroup.node_selfDual, ← map_sub,
+    rw [h.plus, DualityComponents.parts.right_eq, DualityComponents.parts.right_eq,
+      DualityComponents.partB, SpinGaugeGroup.node_selfDual, ← map_sub,
       SpinGaugeGroup.norm_selfDual]
   wedgeCoefficients := by rw [h.pres.represents.torsion_eq]; rfl
   short := by rw [h.pres.represents.torsion_eq]; rfl
@@ -306,4 +316,4 @@ end Yamabe.Monopole.Defect.PointwiseIdentity
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,10 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 public import Mathlib.Analysis.Calculus.Rademacher
 public import Mathlib.LinearAlgebra.Trace
+import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-
-namespace OAI
 
 /-!
 # A divergence theorem and a divergence formula on measurable sets
@@ -25,6 +24,8 @@ we prove the zero extension Lipschitz and apply Rademacher.
 We also relate ordinary divergence and covariant divergence in coordinates,
 using only metric compatibility, zero torsion and the density scaling law.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Manifolds.DivergenceIntegral
 
@@ -207,4 +208,4 @@ public theorem divergence_density {s : Set E} {x : E}
 
 end Yamabe.Manifolds.DivergenceIntegral
 
-end OAI
+end ExoticFourSphere

@@ -11,14 +11,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.ExceptionalPr
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.ExceptionalStretch
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.Labels
 
-namespace OAI
-
 /-!
 The overlap of the toric metric with the seam chart. One has a static pin across the seam
 and (after accounting for a transverse shear) a cusp metric in the other direction. The shear
 itself is turned off outside a fixed multiple of the pin width. We take that multiple larger
 than certain constants used for ramp estimates.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -42,7 +42,8 @@ def shearShift (s x : ℝ) : ℝ := s * wave (x / s)
 def Seam.plain (a : Seam) (s : ℝ) (p : Vec) : MetricCoefficients :=
   let q := p 1 + a.amt * shearShift s (p 0)
   let m := a.amt * deriv wave (p 0 / s)
-  MetricCoefficients.pack !![ExceptionalProfile.U s (p 0) + m^2 / q^2, m/q^2; m/q^2, 1/q^2] (ExceptionalProfile.V s (p 0) + Real.log q)
+  MetricCoefficients.pack !![ExceptionalProfile.U s (p 0) + m^2 / q^2, m/q^2; m/q^2,
+    1/q^2] (ExceptionalProfile.V s (p 0) + Real.log q)
 
 theorem wave_contDiff : ContDiff ℝ ∞ wave := by
   unfold wave
@@ -81,4 +82,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -5,16 +5,17 @@ Authors: OpenAI
 -/
 module
 
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.SectorEstimates.Block
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockPoint.SmoothStructure
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalCharts
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 
-namespace OAI
-
 /-!
 # Basic facts on sector plots on boxes
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -63,19 +64,22 @@ lemma injective_plot (i) : InjOn (plot i) (CornerCoord.box Klein.width) := by
   · intro p hp q hq he
     exact ((BlockPoint.sectorMap_injective s s hp hq).mp he).2
   · intro p hp q hq he
-    exact Prod.swap_injective ((BlockPoint.sectorMap_injective s s (swap_box hp) (swap_box hq)).mp he).2
+    exact Prod.swap_injective ((BlockPoint.sectorMap_injective s s (swap_box hp) (swap_box
+      hq)).mp he).2
 
 lemma smoothAt_plot (i) (hp : p ∈ CornerCoord.box Klein.width) : SmoothAt ⊤ (plot i) p := by
   rcases i with ⟨s, _|_⟩
   · exact (BlockPoint.localDiffeomorphismAt_sectorMap s hp).smoothAt
-  · exact (BlockPoint.localDiffeomorphismAt_sectorMap s (swap_box hp)).smoothAt.comp LocalDiffeomorphismAt.swap.smoothAt
+  · exact (BlockPoint.localDiffeomorphismAt_sectorMap s (swap_box hp)).smoothAt.comp
+    LocalDiffeomorphismAt.swap.smoothAt
 
 lemma diff_plot_true (s : Sector) (hp : p ∈ CornerCoord.box Klein.width) :
     diff (plot (s,true)) p =
       diff (BlockPoint.sectorMap s) p.swap ∘L
         (ContinuousLinearEquiv.prodComm ℝ (ℝ × ℝ) (ℝ × ℝ)).toContinuousLinearMap := by
   change diff (BlockPoint.sectorMap s ∘ Prod.swap) p = _
-  rw [diff_comp ((BlockPoint.localDiffeomorphismAt_sectorMap s (swap_box hp)).smoothAt.of_le le_top) LocalDiffeomorphismAt.swap.smoothAt]
+  rw [diff_comp ((BlockPoint.localDiffeomorphismAt_sectorMap s (swap_box hp)).smoothAt.of_le
+    le_top) LocalDiffeomorphismAt.swap.smoothAt]
   change _ ∘L diff (fun x : CornerCoord ↦ (x.2,x.1)) p = _
   rw [diff_prodMk smoothAt_snd smoothAt_fst, diff_prod2, diff_prod1]
   rfl
@@ -84,4 +88,4 @@ end Yamabe.Surgery.SectorEstimates
 
 end
 
-end OAI
+end ExoticFourSphere

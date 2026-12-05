@@ -12,11 +12,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorBlocks
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 
-namespace OAI
-
 /-! Applying the detection contraction to Sobolev configurations. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Continuation.RationalCohomology
 
@@ -30,7 +28,8 @@ private theorem piece (hV : V.Regular ⊤) (v : E) {x : X} {u : Set X} (h : u �
     ∃ f : X → E, V.SmoothSection ⊤ f ∧ f x = v ∧ ∀ y, y ∉ u → f y = 0 := by
   let c := (V.frame x x).symm v
   let g y := V.frame x y c
-  have gx : V.SmoothSectionAt ⊤ g x := Bundle.smoothSectionWithin_of_coord smoothWithin_const (fun y => (V.frame x y).symm_apply_apply c)
+  have gx : V.SmoothSectionAt ⊤ g x := Bundle.smoothSectionWithin_of_coord smoothWithin_const
+    (fun y => (V.frame x y).symm_apply_apply c)
   have hn : {y | V.SmoothSectionAt ⊤ g y} ∈ 𝓝 x := gx.eventually (hV x)
   obtain ⟨b,hb,hs,he,-⟩ := HasSmoothBumps.bump (n := ⊤) (inter_mem h hn)
   refine ⟨fun y => b y • g y, fun y => ?_, ?_, ?_⟩
@@ -81,7 +80,8 @@ private theorem both : ∃ v, Spinor.tri v ≠ 0 ∧ Spinor.charged v ≠ 0 := b
 public theorem contract_matter [Domain X] [CompactSpace X] [Infinite X] [T1Space X]
     [FiniteDimensional ℝ E] (W : VectorBundle X (E × Spinor)) (hW : W.Regular ⊤)
     (m : ℕ) [HighOrder m] (U : Set (W.SobolevSections m)) (ho : IsOpen U)
-    (mem : ∀ z : W.SobolevSections m, ((∃ x, Spinor.tri (z x).2 ≠ 0) ∧ ∃ x, Spinor.charged (z x).2 ≠ 0) →
+    (mem : ∀ z : W.SobolevSections m, ((∃ x, Spinor.tri (z x).2 ≠ 0) ∧ ∃ x,
+      Spinor.charged (z x).2 ≠ 0) →
       z ∈ U) :
     ContractibleSpace U := by
   obtain ⟨v,hv⟩ := both
@@ -92,4 +92,4 @@ public theorem contract_matter [Domain X] [CompactSpace X] [Infinite X] [T1Space
 
 end Yamabe.Continuation.RationalCohomology
 
-end OAI
+end ExoticFourSphere

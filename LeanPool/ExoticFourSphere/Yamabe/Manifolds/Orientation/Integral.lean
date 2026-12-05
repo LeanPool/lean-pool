@@ -13,11 +13,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.Measure
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.TopFrame
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.AlternatingBundle
 
-namespace OAI
-
 /-!
 # Integrals of forms on oriented manifolds
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -70,7 +70,8 @@ theorem RegularOn.density [RegularModel X 1] [FiniteDimensional ℝ E] (ho : o.R
     continuousWithinAt_const.smul (ha.continuousWithinAt.eval_const _)
   refine hc.congr_of_eventuallyEq_of_mem ?_ hx
   filter_upwards [regularWithin_iff_frame.mp (ho x hx)] with y hy
-  have hp : LinearOrientation.Pos (o x) (o y) (fr y) := ⟨((tangentBundle X).frame x y).bijective, hy⟩
+  have hp : LinearOrientation.Pos (o x) (o y) (fr y) := ⟨((tangentBundle X).frame x
+    y).bijective, hy⟩
   change (o y).sgn (fr y ∘L e) • _ = _
   rw [hp.sgn_comp]; rfl
 
@@ -146,7 +147,8 @@ theorem PreservesOrientation.integralForm_image (hp : o.PreservesOrientation p f
     (hx : Module.finrank ℝ E = n) (hy : Module.finrank ℝ F = n)
     (hf : Smooth 1 f) (hi : Injective f) (hm : MeasurableSet s) (η : Form Y V n) :
     p.integralForm (f '' s) η = o.integralForm s (pullForm f η) :=
-  PreservesOrientationOn.integralForm_image_subset hp hx hy uniqueDiffOnLeaves_univ MeasurableSet.univ hf.smoothOn hi.injOn
+  PreservesOrientationOn.integralForm_image_subset hp hx hy uniqueDiffOnLeaves_univ
+    MeasurableSet.univ hf.smoothOn hi.injOn
     (subset_univ _) hm η
 
 theorem PreservesOrientation.integralForm_range (hp : o.PreservesOrientation p f)
@@ -187,9 +189,9 @@ end Orientation
 end Yamabe.Manifolds
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 
@@ -236,4 +238,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

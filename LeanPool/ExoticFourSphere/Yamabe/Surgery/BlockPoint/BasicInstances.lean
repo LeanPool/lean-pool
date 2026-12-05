@@ -8,12 +8,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockPoint.PantsProducts
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.SurfaceModel
 
-namespace OAI
-
 /-!
 Smooth structure on the extended raw blocks, transported from
 pairs of pants along the local homeomorphism forgetting the tag.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -28,7 +28,8 @@ instance : Model BlockPoint ((ℝ × ℝ) × (ℝ × ℝ)) where
   fromCoords x p v := mk x.block (fromCoords x.coordinates p v)
   mark x y := mk x.block (Model.mark x.coordinates y.coordinates)
 
-instance : Unparameterized BlockPoint := ⟨fun x y => Unparameterized.leaf x.coordinates y.coordinates⟩
+instance : Unparameterized BlockPoint := ⟨fun x y => Unparameterized.leaf x.coordinates
+  y.coordinates⟩
 
 end Yamabe.Surgery.BlockPoint
 
@@ -36,4 +37,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

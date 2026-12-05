@@ -29,17 +29,16 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SmoothConnections
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.NonlinearMaps
 
-namespace OAI
-
 /-!
 # Monopole equation on Sobolev spaces
 
 Global mapping properties, equivariance and derivative.
 -/
 
+namespace ExoticFourSphere
+
 public noncomputable section
 
-set_option autoImplicit false
 
 namespace Yamabe.Gauge
 open Yamabe.Manifolds Yamabe.Sobolev Yamabe.Monopole
@@ -102,8 +101,10 @@ section
 
 open Filter Set Topology
 
-omit [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [DimensionLEFour E]
-    [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤]
+omit [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [DimensionLEFour E]
+    [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X]
+      [RegularModel X ⊤]
     [CompactSpace X] in
 private lemma bundle_good : B.Regular ⊤ := Fact.out
 
@@ -111,13 +112,17 @@ omit [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableT
     [LocallyCompactSpace X] [Unparameterized X] [CompactSpace X] in
 private lemma config_good : B.configDifferences.Regular ⊤ := (bundle_good B).configDifferences
 
-omit [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [DimensionLEFour E]
-    [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤]
+omit [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [DimensionLEFour E]
+    [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X]
+      [RegularModel X ⊤]
     [CompactSpace X] in
 private lemma out_good : B.equationTarget.Regular ⊤ := (bundle_good B).push SpinGaugeGroup.out
 
-omit [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [DimensionLEFour E]
-    [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤]
+omit [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [DimensionLEFour E]
+    [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X]
+      [RegularModel X ⊤]
     [CompactSpace X] in
 private lemma rot_good : B.rotationBundle.Regular ⊤ := (bundle_good B).push SpinGaugeGroup.rot
 
@@ -125,10 +130,12 @@ omit [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableT
     [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] in
 private lemma diff_rx {q : Equation X} (hq : q.RegularBackground B.rotationBundle) (p : X) :
     Differentiable ℝ (q.prescription p) :=
-  Equation.RegularBackgroundOn.differentiable_prescription hq (Bundle.regularOn_univ.mpr (rot_good B)) (mem_univ p)
+  Equation.RegularBackgroundOn.differentiable_prescription hq (Bundle.regularOn_univ.mpr
+    (rot_good B)) (mem_univ p)
 
 omit [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Fact (B.Regular ⊤)] in
+    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Fact
+      (B.Regular ⊤)] in
 private lemma theta_solder {q : Equation X} (hq : q.RegularBackground B.rotationBundle) :
     B.rotationBundle.SmoothSolder ⊤ q.solderForm :=
   fun p => hq.solder p (mem_univ p)
@@ -137,7 +144,8 @@ variable {q : T → Equation X} {A : T → Connection X AdjointGaugeGroup}
   {n : ℕ∞} {c z : T → Configuration X} {t : T} {p : X}
 
 omit [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Fact (B.Regular ⊤)] in
+    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Fact
+      (B.Regular ⊤)] in
 private lemma cfam_const {a : Connection X AdjointGaugeGroup}
     (ha : B.adjointGaugeBundle.SmoothConnection ⊤ a) :
     B.adjointGaugeBundle.ConnectionFamily ⊤ (fun _ : T => a) :=
@@ -161,19 +169,22 @@ private lemma eventually_VA (h : B.configDifferences.MixedSection n m z t p) :
   exact hw.right (r := 1) ((show 1 + 3 ≤ 16 by decide).trans (high_order m))
 
 omit [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Fact (B.Regular ⊤)] in
+    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Fact
+      (B.Regular ⊤)] in
 private lemma theta_fam (hq : Equation.RegularFamily B.rotationBundle q) :
     B.rotationBundle.SolderFamily ⊤ (fun s => (q s).solderForm) :=
   fun s p => hq.solder s p (mem_univ p)
 
 omit [CompactSpace X] in
 private lemma principal_mix (hq : Equation.RegularFamily B.rotationBundle q)
-    (hA : B.adjointGaugeBundle.ConnectionFamily ⊤ A) (h : B.configDifferences.MixedSection n (m+1) z t p) :
+    (hA : B.adjointGaugeBundle.ConnectionFamily ⊤ A) (h : B.configDifferences.MixedSection n
+      (m+1) z t p) :
     B.equationTarget.MixedSection n m (fun s => principalOp B (q s).solderForm (A s) (z s)) t p :=
   (isOpFamily_principal (bundle_good B) (theta_fam B hq) hA).mix
     (config_good B) (out_good B) (mem_univ t) h
 
-omit [DimensionLEFour E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X]
+omit [DimensionLEFour E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
+  [Unparameterized X]
     [CompactSpace X] in
 private lemma zero_smooth (hq : Equation.RegularFamily B.rotationBundle q)
     (hA : B.adjointGaugeBundle.ConnectionFamily ⊤ A) :
@@ -209,12 +220,15 @@ private lemma deriv_mix {F G : Type}
 omit [CompactSpace X] in
 private lemma zero_deriv_mix (hq : Equation.RegularFamily B.rotationBundle q)
     (hA : B.adjointGaugeBundle.ConnectionFamily ⊤ A)
-    (hc : B.configDifferences.MixedSection n m c t p) (hz : B.configDifferences.MixedSection n m z t p) :
-    B.equationTarget.MixedSection n m (fun s x => fderiv ℝ ((q s).zero B (A s) x) (c s x) (z s x)) t p :=
+    (hc : B.configDifferences.MixedSection n m c t p) (hz : B.configDifferences.MixedSection n m
+      z t p) :
+    B.equationTarget.MixedSection n m (fun s x => fderiv ℝ ((q s).zero B (A s) x) (c s x) (z s
+      x)) t p :=
   deriv_mix m (fun s => (q s).zero B (A s)) (zero_smooth B hq hA) hc hz
 
 omit [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Fact (B.Regular ⊤)] in
+    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Fact
+      (B.Regular ⊤)] in
 private lemma c_slice (hA : B.adjointGaugeBundle.ConnectionFamily ⊤ A) (s : T) :
     B.adjointGaugeBundle.SmoothConnection ⊤ (A s) :=
   fun p => Bundle.ConnectionFamilyWithin.smoothConnectionWithin (hA s p)
@@ -227,18 +241,21 @@ Expansion of the remainder `rest` at `(A,0)` in spite of the different origin
 section `d`, the displacement of `referenceConfig` from `(A,0)`.
 -/
 private lemma rest_apply {q : Equation X} {A : Connection X AdjointGaugeGroup}
-    (hA : B.adjointGaugeBundle.SmoothConnection ⊤ A) {d z : Configuration X} (hd : B.configDifferences.SmoothSectionAt 1 d p) (hz : B.configDifferences.SmoothSectionAt 1 z p)
+    (hA : B.adjointGaugeBundle.SmoothConnection ⊤ A) {d z : Configuration X} (hd
+      : B.configDifferences.SmoothSectionAt 1 d p) (hz : B.configDifferences.SmoothSectionAt 1 z p)
     (he : Configuration.pair A 0 + d = referenceConfig B) :
     lowerOrder B q A z p = principalOp B q.solderForm A d p + q.zero B A p ((d + z) p) := by
   have ha : B.configDifferences.SmoothSectionAt 1 (d + z) p := hd.add hz
   rw [lowerOrder, Pi.sub_apply, ← he, add_assoc, Equation.operator,
-    Equation.operatorWithin_eq_principalWithin_add (mem_univ p) uniqueDiffOnLeaves_univ (bundle_good B p) ((hA p).of_le le_top) ha,
+    Equation.operatorWithin_eq_principalWithin_add (mem_univ p) uniqueDiffOnLeaves_univ
+      (bundle_good B p) ((hA p).of_le le_top) ha,
     principalWithin_add (mem_univ p) uniqueDiffOnLeaves_univ (bundle_good B p) hd hz,
     add_right_comm, add_sub_cancel_right]
 
 omit [CompactSpace X] in
 theorem mixedSection_rest (hq : Equation.RegularFamily B.rotationBundle q)
-    (hA : B.adjointGaugeBundle.ConnectionFamily ⊤ A) (hz : B.configDifferences.MixedSection n m z t p) :
+    (hA : B.adjointGaugeBundle.ConnectionFamily ⊤ A) (hz : B.configDifferences.MixedSection n m
+      z t p) :
     B.equationTarget.MixedSection n m (fun s => lowerOrder B (q s) (A s) (z s)) t p := by
   let d (s : T) := referenceConfig B - Configuration.pair (A s) 0
   have hd : B.configDifferences.MixedSection n (m+1) d t p :=
@@ -265,11 +282,14 @@ omit [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableT
 /-- Zeroth-order expansion of the derivative remainder. -/
 private lemma lin_apply {q : Equation X} (hq : q.RegularBackground B.rotationBundle)
     {A : Connection X AdjointGaugeGroup}
-    (hA : B.adjointGaugeBundle.SmoothConnection ⊤ A) {c d z : Configuration X} (hd : B.configDifferences.SmoothSectionAt 1 d p) (hz : B.configDifferences.SmoothSectionAt 1 z p)
+    (hA : B.adjointGaugeBundle.SmoothConnection ⊤ A) {c d z : Configuration X} (hd
+      : B.configDifferences.SmoothSectionAt 1 d p) (hz : B.configDifferences.SmoothSectionAt 1 z p)
     (he : Configuration.pair A 0 + d = c) :
-    (q.linearization B c z - principalOp B q.solderForm A z) p = fderiv ℝ (q.zero B A p) (d p) (z p) := by
+    (q.linearization B c z - principalOp B q.solderForm A z) p = fderiv ℝ (q.zero B A p) (d p)
+      (z p) := by
   rw [← he, Pi.sub_apply, Equation.linearization,
-    Equation.linearizationWithin_eq_principalWithin_add (mem_univ p) uniqueDiffOnLeaves_univ (bundle_good B p) ((hA p).of_le le_top)
+    Equation.linearizationWithin_eq_principalWithin_add (mem_univ p) uniqueDiffOnLeaves_univ
+      (bundle_good B p) ((hA p).of_le le_top)
       hd hz (diff_rx B hq p), add_sub_cancel_left]
 
 omit [CompactSpace X] in
@@ -278,7 +298,8 @@ theorem mixedSection_lin_sub_principal
     (hA : B.adjointGaugeBundle.ConnectionFamily ⊤ A)
     (hc : B.MixedConfig n m c t p) (hz : B.configDifferences.MixedSection n m z t p) :
     B.equationTarget.MixedSection n m
-      (fun s => (q s).linearization B (c s) (z s) - principalOp B (q s).solderForm (A s) (z s)) t p := by
+      (fun s => (q s).linearization B (c s) (z s) - principalOp B (q s).solderForm (A s) (z s))
+        t p := by
   let d (s : T) := c s - Configuration.pair (A s) 0
   have hd : B.configDifferences.MixedSection n m d t p := hc.sub (center_mix B m hA)
   refine Bundle.MixedSection.congr (zero_deriv_mix B m hq hA hd hz) ?_
@@ -309,7 +330,8 @@ private lemma Rest_fam {q : T → Equation X} (hq : Equation.RegularFamily B.rot
       ∀ t, (sobolevLowerOrder B (q t) (A t) m (x t)).val = lowerOrder B (q t) (A t) (x t).val := by
   simp only [Rest_def]
   have h (t : T) := (Bundle.mixedSection_iff (out_good B)).mp
-    (fun p => mixedSection_rest B m hq hA ((Bundle.smoothAt_iff_mixedSection (config_good B)).mp (hx t) p))
+    (fun p => mixedSection_rest B m hq hA ((Bundle.smoothAt_iff_mixedSection (config_good B)).mp
+      (hx t) p))
   exact ⟨fun t => (h t).2, fun t => Bundle.val_toSobolev (h t).1.self_of_nhds⟩
 
 theorem smooth_Q {q : T → Equation X}
@@ -319,7 +341,8 @@ theorem smooth_Q {q : T → Equation X}
 
 theorem smooth_Rest {q : T → Equation X}
     {A : T → Connection X AdjointGaugeGroup}
-    (hq : Equation.RegularFamily B.rotationBundle q) (hA : B.adjointGaugeBundle.ConnectionFamily ⊤ A) :
+    (hq : Equation.RegularFamily B.rotationBundle q) (hA : B.adjointGaugeBundle.ConnectionFamily
+      ⊤ A) :
     Smooth ⊤ (fun z : T × ConfigurationSpace B m => sobolevLowerOrder B (q z.1) (A z.1) m z.2) :=
   (Rest_fam B m (hq.comp smooth_fst (rot_good B))
     (fun z p => Bundle.ConnectionFamilyWithin.comp (hA z.1 p) (smooth_fst z)) smooth_snd).1
@@ -390,25 +413,29 @@ private lemma x_val_smoothSection (x : ConfigurationSpace B m) :
   x.property.smoothSection (config_good B) (by
     exact_mod_cast (show 1 + 4 ≤ m from le_trans (by decide) (high_order m)))
 
-theorem fderiv_Q_val (hq : q.RegularBackground B.rotationBundle) (x y : ConfigurationSpace B (m+1)) :
+theorem fderiv_Q_val (hq : q.RegularBackground B.rotationBundle) (x y
+  : ConfigurationSpace B (m+1)) :
     (fderiv ℝ (monopoleMap B q m) x y).val = q.linearization B (configuration x) y.val := by
   -- Identify both sides at p by computing the derivative along x + t y.
   refine fderiv_val ((contDiff_Q B m hq).differentiable (by simp) x) fun p => ?_
   simp only [Q_val B m hq, config_add, HilbertSections.val_smul]
-  exact Equation.hasDerivAt_operatorWithin (Set.mem_univ p) uniqueDiffOnLeaves_univ (bundle_good B p)
+  exact Equation.hasDerivAt_operatorWithin (Set.mem_univ p) uniqueDiffOnLeaves_univ (bundle_good
+    B p)
     (Bundle.SmoothConfigWithin.of_le (xSm_cfg x p) (by decide))
     (x_val_smoothSection B (m+1) y p) (diff_rx B hq p _)
 
 theorem fderiv_Q_eq_Principal
     (hq : q.RegularBackground B.rotationBundle) (hA : B.adjointGaugeBundle.SmoothConnection ⊤ A)
-    (hα : q.rotationConnection = q.solderForm.leviCivita B.rotationBundle) (hr : ∀ p, fderiv ℝ (q.prescription p) 0 = 0)
+    (hα : q.rotationConnection = q.solderForm.leviCivita B.rotationBundle) (hr : ∀ p,
+      fderiv ℝ (q.prescription p) 0 = 0)
     (x : ConfigurationSpace B (m+1)) (hx : configuration x = Configuration.pair A 0) :
     fderiv ℝ (monopoleMap B q m) x = Principal B q.solderForm A m := by
   apply ContinuousLinearMap.ext; intro y
   apply HilbertSections.val_injective
   rw [fderiv_Q_val B m hq, Principal_val B m hq hA, hx]
   funext p
-  simp only [Equation.linearization, Equation.linearizationWithin, Equation.diracWithin, Equation.conn, Configuration.pair_A, Configuration.pair_v,
+  simp only [Equation.linearization, Equation.linearizationWithin, Equation.diracWithin,
+    Equation.conn, Configuration.pair_A, Configuration.pair_v,
     Pi.zero_apply, hr, zero_apply, sub_zero, Spinor.diracTerm,
     map_zero, ContinuousLinearMap.zero_comp, add_zero, hα]
   rfl
@@ -417,7 +444,8 @@ theorem fderiv_Q_eq_Principal
 
 theorem Q_act (hq : q.RegularBackground B.rotationBundle)
     (g : SobolevGaugeGroup B (m+2)) (x : ConfigurationSpace B (m+1)) :
-    monopoleMap B q m ((configurationAction B (m+1)).act g x) = (outputRepresentation B m).lin g (monopoleMap B q m x) := by
+    monopoleMap B q m ((configurationAction B (m+1)).act g x) = (outputRepresentation B m).lin g
+      (monopoleMap B q m x) := by
   apply HilbertSections.val_injective
   rw [outputRepresentation_lin, Q_val B m hq, Q_val B m hq, config_configurationAction_act]
   have hB : B.Regular 2 := (bundle_good B).of_le le_top
@@ -428,4 +456,4 @@ theorem Q_act (hq : q.RegularBackground B.rotationBundle)
 end Yamabe.Gauge
 
 end
-end OAI
+end ExoticFourSphere

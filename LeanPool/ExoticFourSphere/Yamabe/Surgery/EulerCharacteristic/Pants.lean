@@ -8,15 +8,13 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.EulerCharacteristic.Valuation
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.SurfaceTopology
 
-namespace OAI
-
 /-!
 # Interior of a pair of pants
 
 Three open edges and two open hexagons give cost -3+2=-1.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -117,7 +115,8 @@ private lemma openSeam_eulerValuation (i : Fin 3) : EulerValuation (openSeam i) 
       exact ⟨t, ht, (congr_arg (panel false) he.symm).trans
         (panel_pt (edge_subset_side i false hx.1))⟩
   rw [← hei]
-  refine (EulerValuation.interval zero_lt_one).image ((continuousOn_panel _).comp cl.continuousOn hw) ?_
+  refine (EulerValuation.interval zero_lt_one).image ((continuousOn_panel _).comp
+    cl.continuousOn hw) ?_
   intro t ht s hs he
   have hline := injOn_panel false (hw (subset_closure ht)) (hw hs) he
   exact (q_line i t).2.1.symm.trans
@@ -179,4 +178,4 @@ end Yamabe.Surgery.EulerCharacteristic
 
 end
 
-end OAI
+end ExoticFourSphere

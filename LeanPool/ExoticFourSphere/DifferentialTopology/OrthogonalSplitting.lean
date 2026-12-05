@@ -9,16 +9,15 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.UnitSphere
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
 
-namespace OAI
+/-! Splittings into orthogonal blocks for coordinates on spheres. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Splittings into orthogonal blocks for coordinates on spheres. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -119,26 +118,33 @@ def sphereIsometry (t:E≃ₗᵢ[ℝ]F)(x:unitSphere E) : unitSphere F :=
  ⟨t x, mem_sphere_zero_iff_norm.mpr ((t.norm_map _).trans x.unit)⟩
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-@[simp] lemma sphereIsometry_val (t:E≃ₗᵢ[ℝ]F)(x:unitSphere E) : (sphereIsometry t x).val=t x.val:=rfl
+@[simp] lemma sphereIsometry_val (t:E≃ₗᵢ[ℝ]F)(x:unitSphere E) : (sphereIsometry t x).val=t
+  x.val:=rfl
 
-@[fun_prop] lemma smoothAt_sphereIsometry (t:E≃ₗᵢ[ℝ]F)(x:unitSphere E) : SmoothAt (sphereIsometry t) x:=
+@[fun_prop] lemma smoothAt_sphereIsometry (t:E≃ₗᵢ[ℝ]F)(x:unitSphere E)
+  : SmoothAt (sphereIsometry t) x:=
  SmoothAt.of_embed (show SmoothAt (fun x => t x.val) x from by fun_prop)
 
-@[tangent_differential] lemma smoothAt_sphereIsometry.differentialRule (t:E≃ₗᵢ[ℝ]F) (x:unitSphere E)(v:E) :
+@[tangent_differential] lemma smoothAt_sphereIsometry.differentialRule (t:E≃ₗᵢ[ℝ]F)
+  (x:unitSphere E)(v:E) :
     differential (sphereIsometry t) x v = t (tangentProjection x v) := by
  rw [←differential_comp_embed]
- exact (differential_apply_app (.sphere_inclusion x) (.orth t x.val) v).trans (SmoothAt.orth.differentialRule ..)
+ exact (differential_apply_app (.sphere_inclusion x) (.orth t x.val) v).trans
+   (SmoothAt.orth.differentialRule ..)
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-@[simp] lemma sphereIsometry_symm (t:E≃ₗᵢ[ℝ]F)(x:unitSphere E) : sphereIsometry t.symm (sphereIsometry t x)=x:=
+@[simp] lemma sphereIsometry_symm (t:E≃ₗᵢ[ℝ]F)(x:unitSphere E) : sphereIsometry t.symm
+  (sphereIsometry t x)=x:=
  Subtype.ext (t.symm_apply_apply _)
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-@[simp] lemma symm_sphereIsometry (t:E≃ₗᵢ[ℝ]F)(x:unitSphere F) : sphereIsometry t (sphereIsometry t.symm x)=x:=
+@[simp] lemma symm_sphereIsometry (t:E≃ₗᵢ[ℝ]F)(x:unitSphere F) : sphereIsometry t
+  (sphereIsometry t.symm x)=x:=
  Subtype.ext (t.apply_symm_apply _)
 
 lemma inverseGerms_sphereIsometry (t:E≃ₗᵢ[ℝ]F)(x:unitSphere E) : InverseGerms (sphereIsometry t)
     (sphereIsometry t.symm) x:=
- ⟨⟨smoothAt_sphereIsometry t x, smoothAt_sphereIsometry _ _, Eventually.of_forall (sphereIsometry_symm t)⟩, Eventually.of_forall (symm_sphereIsometry t)⟩
+ ⟨⟨smoothAt_sphereIsometry t x, smoothAt_sphereIsometry _ _, Eventually.of_forall
+   (sphereIsometry_symm t)⟩, Eventually.of_forall (symm_sphereIsometry t)⟩
 omit [FiniteDimensional ℝ E] in
 lemma sphereIsometry_point (x y:unitSphere E) : ∃t:E≃ₗᵢ[ℝ]E, sphereIsometry t x=y:=by
  exact ⟨_, Subtype.ext (Submodule.reflection_sub (x.unit.trans y.unit.symm))⟩
@@ -149,4 +155,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

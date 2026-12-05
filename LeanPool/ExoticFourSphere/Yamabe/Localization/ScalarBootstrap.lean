@@ -10,11 +10,11 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 
-/-! A scalar bootstrap bounds the action and the integral of the distance to the regular orbit in terms of the charge and cutoff errors. -/
+/-! A scalar bootstrap bounds the action and the integral of the distance to the regular orbit
+in terms of the charge and cutoff errors. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
-set_option autoImplicit false
 
 @[expose] public noncomputable section
 
@@ -22,14 +22,23 @@ namespace Yamabe.Localization.Energy.Bootstrap
 
 /-- Integrals of the cutoff, Laplacian, transition error, energy and self-dual curvature terms. -/
 structure IntegralTerms where
+  /-- Mass of `IntegralTerms`, of type `ℝ`. -/
   mass : ℝ
+  /-- Heat of `IntegralTerms`, of type `ℝ`. -/
   heat : ℝ
+  /-- Transition error of `IntegralTerms`, of type `ℝ`. -/
   transitionError : ℝ
+  /-- Action of `IntegralTerms`, of type `ℝ`. -/
   action : ℝ
+  /-- Loss of `IntegralTerms`, of type `ℝ`. -/
   loss : ℝ
+  /-- Clamp of `IntegralTerms`, of type `ℝ`. -/
   clamp : ℝ
+  /-- Transition of `IntegralTerms`, of type `ℝ`. -/
   transition : ℝ
+  /-- Sd b of `IntegralTerms`, of type `ℝ`. -/
   sdB : ℝ
+  /-- Sd h of `IntegralTerms`, of type `ℝ`. -/
   sdH : ℝ
 
 namespace IntegralTerms
@@ -69,7 +78,8 @@ theorem IntegratedBounds.add (ha : a.IntegratedBounds P δ) (hb : b.IntegratedBo
     add_nonneg ha.loss hb.loss, add_nonneg ha.clamp hb.clamp, ?_, ?_⟩
   · change ((a.action + b.action) + (a.loss + b.loss)) / P + (a.sdB + b.sdB) ≤
       (a.mass + b.mass) + (a.heat + b.heat) +
-      P * ((a.transitionError + b.transitionError) + δ * (a.clamp + b.clamp) + (a.transition + b.transition))
+      P * ((a.transitionError + b.transitionError) + δ * (a.clamp + b.clamp) + (a.transition
+        + b.transition))
     linear_combination ha.b + hb.b
   · change a.sdH + b.sdH ≤ 2 * (a.mass + b.mass) +
       P * ((a.action + b.action) + (a.clamp + b.clamp) + (a.transitionError + b.transitionError))
@@ -93,7 +103,8 @@ theorem OrbitEstimates.add_clean (ha : a.OrbitEstimates Q ε e) (hb : b.Vanishin
     have := add_nonneg sa.clamp sa.action
     gcongr
   · have hl : a.loss ≤ (a + b).loss := le_add_of_nonneg_right sb.loss
-    have hd : a.transitionError ≤ (a + b).transitionError := le_add_of_nonneg_right sb.transitionError
+    have hd : a.transitionError ≤ (a + b).transitionError := le_add_of_nonneg_right
+      sb.transitionError
     intro h
     rw [hc]
     exact (ha.hardy ((add_le_add (add_le_add hl hact) hd).trans h)).trans
@@ -332,4 +343,4 @@ end Yamabe.Localization.Energy.Bootstrap.IntegralTerms
 
 end
 
-end OAI
+end ExoticFourSphere

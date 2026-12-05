@@ -17,9 +17,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.NormalTubeAction
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.NormalTubeModel
 
-namespace OAI
-
 /-! Specialize the calibration tube prescriptions to the representation and orbits. -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 open Set Function
@@ -30,7 +30,8 @@ open Manifolds Calibration
 open CalibratedOrbit (regularOrbit)
 open Spinor
 
-private theorem moment_zero (i : CalibratedOrbit) (T : GaugeAlgebra) : omega i.v (act T i.v) = 0 := by
+private theorem moment_zero (i : CalibratedOrbit) (T : GaugeAlgebra) : omega i.v (act T i.v) = 0
+  := by
   apply (starRingEnd ℂ).injective
   rw [← inner_moment_cross, i.moment_v]
   simp
@@ -62,7 +63,8 @@ private def D : Model CoveringGaugeGroup GaugeAlgebra Spinor CalibratedOrbit whe
   ad_mul g h T := by rw [map_mul]; rfl
   ad_inner := CoveringGaugeGroup.inner_ad
   ad_smooth T :=
-    ((CoveringGaugeGroup.ad.smooth.comp (Lie.smooth_exp CoveringGaugeGroup)).cle_apply (smooth_const (y := T))).contDiff
+    ((CoveringGaugeGroup.ad.smooth.comp (Lie.smooth_exp CoveringGaugeGroup)).cle_apply
+      (smooth_const (y := T))).contDiff
   ad_act g T y := by rw [act_gauge, act_gauge]; exact (gaugeLift_act g T y).symm
   lieProjection := GaugeAlgebra.partH
   lieProjection_ad := GaugeAlgebra.partH_adLift
@@ -81,7 +83,8 @@ private def D : Model CoveringGaugeGroup GaugeAlgebra Spinor CalibratedOrbit whe
   symm := regA_symm
 
 private theorem image_union (u : Spinor →L[ℝ] Spinor) (hu : Isometry u)
-    (he : ∀ y, distCalibratedOrbits (u y) = distCalibratedOrbits y) : u '' D.action.union D.basepoint = D.action.union D.basepoint := by
+    (he : ∀ y, distCalibratedOrbits (u y) = distCalibratedOrbits y)
+      : u '' D.action.union D.basepoint = D.action.union D.basepoint := by
   change u '' CalibratedOrbit.all = CalibratedOrbit.all
   have hy (y) : u y ∈ CalibratedOrbit.all ↔ y ∈ CalibratedOrbit.all := by
     rw [← distCalibratedOrbits_eq_zero, ← distCalibratedOrbits_eq_zero, he]
@@ -178,9 +181,9 @@ public theorem exists_orbitFunctions : ∃ s : OrbitFunctions, s.OrbitConditions
 end Yamabe.Monopole.NormalTube.OrbitModel
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 namespace Yamabe.Monopole.Calibration
 
@@ -189,4 +192,4 @@ public theorem exists_orbitFunctions : ∃ s : OrbitFunctions, s.OrbitConditions
 
 end Yamabe.Monopole.Calibration
 
-end OAI
+end ExoticFourSphere

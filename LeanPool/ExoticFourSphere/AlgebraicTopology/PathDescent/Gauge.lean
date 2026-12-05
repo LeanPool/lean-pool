@@ -8,22 +8,23 @@ module
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.PathDescent.Generation
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.PathDescent.Functoriality
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 A gauge acts on transport from x to y by multiplying on the left by v(x) and on the right by
 the inverse of v(y). Homotopic maps induce pullbacks related by such a gauge, obtained by
 evaluating transport on the homotopy paths.
 -/
-set_option autoImplicit false
+
+namespace ExoticFourSphere
+
+@[expose] public section
+
 namespace AlgebraicTopology.PathDescent
 open Set Function unitInterval
 open scoped PathOrder
 open Path.Homotopic.Quotient
 noncomputable section
-variable {W X Y Z : Type*} [TopologicalSpace W] [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+variable {W X Y Z : Type*} [TopologicalSpace W] [TopologicalSpace X] [TopologicalSpace Y]
+  [TopologicalSpace Z]
   {G H J : Type*} [Group G] [Group H] [Group J]
 
 /-- An arrow representing a path (in general not relatively-based, so endpoints included below). -/
@@ -32,7 +33,8 @@ def pathClass (c : Curve X) : PathClass (c 0) (c 1) := Path.Homotopic.Quotient.m
 def chosenPathClass [PathConnectedSpace X] (a b : X) : PathClass a b :=
     Path.Homotopic.Quotient.mk (PathConnectedSpace.somePath a b)
 lemma joined_iff_nonempty_pathClass {x y : X} : Joined x y ↔ Nonempty (PathClass x y) :=
-  ⟨fun ⟨p⟩ => ⟨Path.Homotopic.Quotient.mk p⟩, fun ⟨a⟩ => (Path.Homotopic.Quotient.mk_surjective a).nonempty⟩
+  ⟨fun ⟨p⟩ => ⟨Path.Homotopic.Quotient.mk p⟩, fun ⟨a⟩ => (Path.Homotopic.Quotient.mk_surjective
+    a).nonempty⟩
 
 def normalizedPathSystem [PathConnectedSpace X] (x : X) : PathSystem x := by
   classical
@@ -70,7 +72,8 @@ def mapGroup (f : G →* H) : Transport X H where
 lemma mapGroup_eval (f : G →* H) {x y : X} (a : PathClass x y) : (T.mapGroup f).eval a = f
     (T.eval a) := by
   induction a using Path.Homotopic.Quotient.ind with | mk a => rfl
-lemma mapGroup_pull (f : G →* H) (r : C(Y, X)) : (T.mapGroup f).pull r = (T.pull r).mapGroup f := rfl
+lemma mapGroup_pull (f : G →* H) (r : C(Y, X)) : (T.mapGroup f).pull r = (T.pull r).mapGroup f
+  := rfl
 lemma mapGroup_id : T.mapGroup (.id G) = T := rfl
 lemma mapGroup_comp (f : G →* H) (g : H →* J) : (T.mapGroup f).mapGroup g = T.mapGroup
     (g.comp f) := rfl
@@ -126,7 +129,8 @@ lemma trans (h : Gauge u T B) : Gauge (fun x => v x * u x) A B := by intro c; rw
 lemma of_eq (e : ∀ x, v x = u x) : Gauge u A T := by rwa [← funext e]
 variable (T) in
 omit D in lemma refl : Gauge (fun _ => (1 : G)) T T := fun c => by simp
-omit D in lemma of_eval (h : ∀ {x y} (a : PathClass x y), A.eval a = v x * T.eval a * (v y)⁻¹) : Gauge v A T :=
+omit D in lemma of_eval (h : ∀ {x y} (a : PathClass x y), A.eval a = v x * T.eval a * (v y)⁻¹)
+  : Gauge v A T :=
   fun c => h (pathClass c)
 -- form for loops based on two sides of a homotopy using natural comparison, transport.
 end Gauge
@@ -142,11 +146,13 @@ lemma Gauge.homotopy (T : Transport X G) (H : r.Homotopy s) :
     Gauge (fun x => T.read (homotopyPath H x)) (T.pull r) (T.pull s) := by
   intro c
   change T.read (r.comp c) = _ * T.read (s.comp c) * _
-  rw [eq_mul_inv_iff_mul_eq]; let L : ParamSquare X := ⟨fun t => H (t.1, c t.2), H.continuous.comp (by fun_prop)⟩
+  rw [eq_mul_inv_iff_mul_eq]; let L : ParamSquare X := ⟨fun t => H (t.1, c t.2),
+    H.continuous.comp (by fun_prop)⟩
   rw [show r.comp c = row L 0 from ContinuousMap.ext (fun t => (H.map_zero_left (c t)).symm),
       show s.comp c = row L 1 from ContinuousMap.ext (fun t => (H.map_one_left (c t)).symm)]
   exact T.square L
 
+/-- The condition `∃ v : X → G, Gauge v A T`. -/
 def GaugeEquivalent (A T : Transport X G) : Prop := ∃ v : X → G, Gauge v A T
 namespace GaugeEquivalent
 lemma symm (D : GaugeEquivalent A T) : GaugeEquivalent T A := ⟨_, D.choose_spec.symm⟩
@@ -181,4 +187,4 @@ end AlgebraicTopology.PathDescent
 
 end
 
-end OAI
+end ExoticFourSphere

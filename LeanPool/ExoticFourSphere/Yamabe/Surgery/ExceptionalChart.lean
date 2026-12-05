@@ -9,11 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CornerCoord.Box
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusCharts
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SpaceLocalDiffeomorphism
 
-namespace OAI
-
 /-! Exceptional half-turn corner local model -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 
@@ -26,8 +24,10 @@ coordinates are paired; angles in turns. Dictionary:
 `((p_c,c),(p_f,f))`. Deck action: simultaneous sign on the p's,
 translation of f by half a turn. -/
 structure ExceptionalChart (X : Type) [TopologicalSpace X] [Space X] where
+  /-- Width of `ExceptionalChart`, of type `ℝ`. -/
   width : ℝ
   pos : 0 < width
+  /-- Map of `ExceptionalChart`, of type `CornerCoord → X`. -/
   map : CornerCoord → X
   la : ∀ {x}, x ∈ box width → LocalDiffeomorphismAt ⊤ map x
   fiber : ∀ {x y}, x ∈ box width → y ∈ box width →
@@ -46,4 +46,4 @@ end Yamabe.Surgery
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -13,13 +13,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalDifferential
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
-namespace OAI
-
 /-!
 First jets of the pulled solder and connection on the universal polar chart.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 noncomputable section
 namespace Yamabe.TorusCap.DiskBundleGeometry.PolarJet
 
@@ -42,7 +41,8 @@ public def chart : PolarVec → ℂ × CoreTorus := polar ∘ wrap
 variable {n : ℕ∞}
 
 private lemma localDiffeomorphismAt_wrap (z) : LocalDiffeomorphismAt n wrap z :=
-  LocalDiffeomorphismAt.id.prodMap ((localDiffeomorphismAt_coe_circle _).prodMap ((localDiffeomorphismAt_coe_circle _).prodMap (localDiffeomorphismAt_coe_circle _)))
+  LocalDiffeomorphismAt.id.prodMap ((localDiffeomorphismAt_coe_circle _).prodMap
+    ((localDiffeomorphismAt_coe_circle _).prodMap (localDiffeomorphismAt_coe_circle _)))
 
 private lemma smooth_wrap : Smooth n wrap := fun z => (localDiffeomorphismAt_wrap z).smoothAt
 
@@ -56,12 +56,14 @@ private lemma diff_wrap (z v) : diff wrap z v = v := by
   have hc : Smooth 1 cast := smooth_coe_circle
   have dc (t) : diff cast t = .id ℝ ℝ := diff_coe_circle t
   change diff (fun t => (t.1,(cast ∘ f) t,(cast ∘ a) t,(cast ∘ b) t)) z v = v
-  rw [diff_prodMk smoothAt_fst ((hc.comp_smoothAt hf).prodMk ((hc.comp_smoothAt ha).prodMk (hc.comp_smoothAt hb))),
+  rw [diff_prodMk smoothAt_fst ((hc.comp_smoothAt hf).prodMk ((hc.comp_smoothAt ha).prodMk
+    (hc.comp_smoothAt hb))),
     diff_prodMk (hc.comp_smoothAt hf) ((hc.comp_smoothAt ha).prodMk (hc.comp_smoothAt hb)),
     diff_prodMk (hc.comp_smoothAt ha) (hc.comp_smoothAt hb),
     diff_comp hc.smoothAt hf, diff_comp hc.smoothAt ha, diff_comp hc.smoothAt hb, dc,dc,dc]
   dsimp only [f,a,b]
-  rw [diff_fst smoothAt_snd,diff_fst smoothAt_snd.snd,diff_snd smoothAt_snd.snd,diff_snd smoothAt_snd,
+  rw [diff_fst smoothAt_snd,diff_fst smoothAt_snd.snd,diff_snd smoothAt_snd.snd,diff_snd
+    smoothAt_snd,
     diff_prod1,diff_prod2]
   rfl
 
@@ -80,11 +82,13 @@ public lemma smooth_chart : Smooth n chart := tube_identities.sm_polar.comp smoo
 
 public lemma chart_inv {z : PolarVec} (hz : 0 < z.1) : (diff chart z).IsInvertible := by
   have h : LocalDiffeomorphismAt 1 chart z :=
-    (tube_identities.invLA_polar (z := wrap z) hz).localDiffeomorphismAt.comp (localDiffeomorphismAt_wrap z)
+    (tube_identities.invLA_polar (z := wrap z) hz).localDiffeomorphismAt.comp
+      (localDiffeomorphismAt_wrap z)
   exact ⟨h.diffEquiv,rfl⟩
 
 private lemma diff_chart (z v) : diff chart z v = polarTan z.1 (cast z.2.1) v := by
-  rw [chart, diff_comp tube_identities.sm_polar.smoothAt smooth_wrap.smoothAt, ContinuousLinearMap.comp_apply,
+  rw [chart, diff_comp tube_identities.sm_polar.smoothAt smooth_wrap.smoothAt,
+    ContinuousLinearMap.comp_apply,
     tube_identities.diff_polar, diff_wrap]
   rfl
 
@@ -158,8 +162,10 @@ private lemma dtheta (p) {z : PolarVec} (hz : 0 < z.1)
 public lemma torsion (J : OrthogonalAction.actionDerivative SO4 E4 gen01 = firstPlaneGenerator) (p)
     {z : PolarVec} (hz : 0 < z.1) (hd : DifferentiableAt ℝ (theta p) z) (u v) :
     fderiv ℝ (theta p) z u v + OrthogonalAction.actionDerivative SO4 E4 (gamma p z u) (theta p z v)
-      = fderiv ℝ (theta p) z v u + OrthogonalAction.actionDerivative SO4 E4 (gamma p z v) (theta p z u) := by
-  have h (w) : firstPlaneGenerator (rotNeg z.2.1 w) = rotNeg z.2.1 (firstPlaneGenerator w) := coordinate_identities.firstPlaneGenerator_rot _ _
+      = fderiv ℝ (theta p) z v u + OrthogonalAction.actionDerivative SO4 E4 (gamma p z v) (theta
+        p z u) := by
+  have h (w) : firstPlaneGenerator (rotNeg z.2.1 w) = rotNeg z.2.1 (firstPlaneGenerator w) :=
+    coordinate_identities.firstPlaneGenerator_rot _ _
   rw [dtheta p hz hd, dtheta p hz hd,
       theta_apply p hz, theta_apply p hz, gamma_apply p hz, gamma_apply p hz,
       map_smul, map_smul, J, smul_apply,
@@ -200,4 +206,4 @@ end Yamabe.TorusCap.DiskBundleGeometry.PolarJet
 
 end
 
-end OAI
+end ExoticFourSphere

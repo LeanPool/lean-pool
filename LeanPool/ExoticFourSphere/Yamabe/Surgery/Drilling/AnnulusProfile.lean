@@ -8,14 +8,12 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.SpecialFunctions.Exp
 
-namespace OAI
-
 /-! # Pinned exceptional corner profiles
 After rescaling the two real momentum axes by L, we use identical
 angular length profiles on the axes. The weight may use both momenta.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.Surgery.Drilling
@@ -24,7 +22,9 @@ open scoped ContDiff
 
 /-- Angular length and weight profiles in coordinates scaled by `L⁻¹`. -/
 structure CornerProfile where
+  /-- Angular length of `CornerProfile`, of type `ℝ → ℝ`. -/
   angularLength : ℝ → ℝ
+  /-- Weight profile of `CornerProfile`, of type `ℂ → ℝ`. -/
   weightProfile : ℂ → ℝ
   H0_pos : ∀ x, 0 < angularLength x
   H0_even : ∀ x, angularLength (-x) = angularLength x
@@ -42,7 +42,8 @@ def scaledLength (P : CornerProfile) (R x : ℝ) : ℝ :=
     Real.exp (-R) * P.angularLength (x / Real.exp (-R))
 
 /-- Actual weight as a function of momentum. -/
-def scaledWeight (P : CornerProfile) (R : ℝ) (z : ℂ) : ℝ := P.weightProfile (z / (Real.exp (-R) : ℂ))
+def scaledWeight (P : CornerProfile) (R : ℝ) (z : ℂ) : ℝ := P.weightProfile (z / (Real.exp (-R)
+  : ℂ))
 
 theorem scaledLength_pos (P : CornerProfile) (R x : ℝ) : 0 < P.scaledLength R x :=
   mul_pos (Real.exp_pos _) (P.H0_pos _)
@@ -59,7 +60,8 @@ theorem scaledLength_core (P : CornerProfile) (R x : ℝ) (hx : |x| ≤ 0.4 * Re
 
 theorem q_pos (P : CornerProfile) (R : ℝ) (z : ℂ) : 0 < P.scaledWeight R z := P.q0_pos _
 
-theorem q_even (P : CornerProfile) (R : ℝ) (z : ℂ) : P.scaledWeight R (-z) = P.scaledWeight R z := by
+theorem q_even (P : CornerProfile) (R : ℝ) (z : ℂ) : P.scaledWeight R (-z) = P.scaledWeight R z
+  := by
   rw [scaledWeight, neg_div, P.q0_even]; rfl
 
 end CornerProfile
@@ -67,4 +69,4 @@ end Yamabe.Surgery.Drilling
 
 end
 
-end OAI
+end ExoticFourSphere

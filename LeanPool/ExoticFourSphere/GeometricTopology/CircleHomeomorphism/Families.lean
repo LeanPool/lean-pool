@@ -9,17 +9,16 @@ public import LeanPool.ExoticFourSphere.GeometricTopology.RadialCoordinates.Scal
 public import LeanPool.ExoticFourSphere.GeometricTopology.TorusSubdivision.BeltCoordinates
 public import LeanPool.ExoticFourSphere.GeometricTopology.BallPair.Basic
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 For continuous families of self-homeomorphisms of the square boundary, evaluation of the
 inverses is jointly continuous.
 -/
 
+namespace ExoticFourSphere
+
+@[expose] public section
+
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace GeometricTopology
 
@@ -30,15 +29,18 @@ namespace CircleHomeomorphism
 
 def toContinuousMap (f : CircleHomeomorphism) : C(SquareBoundary, SquareBoundary) :=
     ⟨f, f.continuous⟩
-scoped instance topology : TopologicalSpace CircleHomeomorphism := induced toContinuousMap inferInstance
+scoped instance topology : TopologicalSpace CircleHomeomorphism :=
+  induced toContinuousMap inferInstance
 scoped instance : ContinuousEval CircleHomeomorphism SquareBoundary SquareBoundary where
-  continuous_eval := (continuous_induced_dom (f := toContinuousMap)|>.comp continuous_fst).eval continuous_snd
+  continuous_eval := (continuous_induced_dom (f := toContinuousMap)|>.comp continuous_fst).eval
+    continuous_snd
 
 theorem continuous_of_uncurry {X : Type}[TopologicalSpace X] {f : X → CircleHomeomorphism}
     (h : Continuous fun p : X×SquareBoundary => f p.1 p.2) : Continuous f :=
  continuous_induced_rng.mpr (ContinuousMap.continuous_of_continuous_uncurry _ h)
 
-@[fun_prop] lemma continuous_trans : Continuous fun p : CircleHomeomorphism×CircleHomeomorphism => p.1.trans p.2 := by
+@[fun_prop] lemma continuous_trans : Continuous fun p : CircleHomeomorphism×CircleHomeomorphism
+  => p.1.trans p.2 := by
  apply continuous_of_uncurry
  exact continuous_fst.snd.eval (continuous_fst.fst.eval continuous_snd)
 
@@ -62,9 +64,12 @@ open scoped CircleHomeomorphism
 def radialExtension (b:CircleHomeomorphism) : Plane ≃ₜ Plane:=
  RadialCoordinates.radialHomeomorph ((boundaryEquivSphere.symm.trans b).trans boundaryEquivSphere)
 
-@[simp] lemma radialExtension_symm (b : CircleHomeomorphism) : (radialExtension b).symm = radialExtension b.symm := rfl
-@[simp] lemma norm_radialExtension (b : CircleHomeomorphism) (x : Plane) : ‖radialExtension b x‖=‖x‖ := RadialCoordinates.norm_cone ..
-@[simp] lemma radialExtension_circlePoint (b : CircleHomeomorphism) (x : SquareBoundary) : radialExtension b (circlePoint x) = circlePoint (b x) :=
+@[simp] lemma radialExtension_symm (b : CircleHomeomorphism) : (radialExtension b).symm
+  = radialExtension b.symm := rfl
+@[simp] lemma norm_radialExtension (b : CircleHomeomorphism) (x : Plane)
+  : ‖radialExtension b x‖=‖x‖ := RadialCoordinates.norm_cone ..
+@[simp] lemma radialExtension_circlePoint (b : CircleHomeomorphism) (x : SquareBoundary)
+  : radialExtension b (circlePoint x) = circlePoint (b x) :=
  RadialCoordinates.cone_dir _ (boundaryEquivSphere x)
 lemma radialExtension_smul (b : CircleHomeomorphism) (x : SquareBoundary) (r : ℝ) (k : 0 ≤ r) :
     radialExtension b (r • circlePoint x) = r • circlePoint (b x) :=
@@ -74,9 +79,13 @@ lemma radialExtension_smul (b : CircleHomeomorphism) (x : SquareBoundary) (r : �
  · exact RadialCoordinates.zero _
  rw [radialExtension, RadialCoordinates.show_dir n, RadialCoordinates.cone_s _ _ _ (norm_nonneg _)]
  rfl
-@[fun_prop] lemma continuous_radialExtension : Continuous fun p : CircleHomeomorphism×Plane => radialExtension p.1 p.2 := by
+@[fun_prop] lemma continuous_radialExtension : Continuous fun p : CircleHomeomorphism×Plane =>
+  radialExtension p.1 p.2 := by
  unfold radialExtension
- exact RadialCoordinates.continuous_radialHomeomorph (g := fun b : CircleHomeomorphism => (boundaryEquivSphere.symm.trans b).trans boundaryEquivSphere) (boundaryEquivSphere.continuous.comp (continuous_fst.eval (boundaryEquivSphere.symm.continuous.comp continuous_snd)))
+ exact RadialCoordinates.continuous_radialHomeomorph (g := fun b : CircleHomeomorphism =>
+   (boundaryEquivSphere.symm.trans b).trans boundaryEquivSphere)
+   (boundaryEquivSphere.continuous.comp (continuous_fst.eval
+   (boundaryEquivSphere.symm.continuous.comp continuous_snd)))
 
 end GeometricTopology
 
@@ -84,4 +93,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

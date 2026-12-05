@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.CalibrationProjection
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.DualityRepresentations
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeAdjointIdentities
 
-namespace OAI
-
 /-!
 # Spin covariance of the calibration projections
 
@@ -19,7 +17,7 @@ and j negates it. Record the resulting commutations, also for
 changes in coefficient space.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Monopole.DualityComponents
@@ -125,9 +123,9 @@ theorem up_spin_j (h : ℝ) (x : DualityComponents E) :
 end Yamabe.Monopole.DualityComponents
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Equivariance of the calibration projections
@@ -135,7 +133,6 @@ namespace OAI
 This module adds commutations with the lifted adjoint action.
 -/
 
-set_option autoImplicit false
 
 public section
 namespace Yamabe.Monopole
@@ -167,4 +164,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

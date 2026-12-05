@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 
-namespace OAI
-
 /-!
 # Spanning by scalar-parameter fields
 
@@ -17,6 +15,8 @@ The path lift lemma uses bounded perturbations producing directions
 scalars stays in the probe set, and finitely many probes times *Sobolev*
 scalars generate the whole Banach space.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -38,4 +38,4 @@ end Yamabe.Continuation.StratumInduction.Lifting
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -10,7 +10,11 @@ import Mathlib.Analysis.LocallyConvex.WithSeminorms
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Topology.Homotopy.Contractible
 
-namespace OAI
+/-!
+# Clutching: Torus Lift
+-/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Clutching.TorusLift
 
@@ -29,7 +33,7 @@ private lemma qq : IsQuotientMap q := by
 
 omit [Group G] [IsTopologicalGroup G] in
 private lemma descend {g : ℝ × ℝ → G} (cg : Continuous g)
-    (a : Function.Periodic g (1,0)) (b : Function.Periodic g (0,1)) :
+    (a : Function.Periodic g (1, 0)) (b : Function.Periodic g (0, 1)) :
     ∃ k : T × T → G, Continuous k ∧ ∀ x, k (q x) = g x := by
   choose r hr using qq.surjective
   have const {x y} (h : q x = q y) : g x = g y := by
@@ -73,7 +77,7 @@ public theorem lift {f : UnitAddCircle × UnitAddCircle → H} (cf : Continuous 
   exact eq x
 
 private lemma null_loop {X : Type*} [TopologicalSpace X] {f : X → H}
-    (hn : ∃ h : I × X → H, Continuous h ∧ (∀ x, h (0,x) = f x) ∧ ∀ x, h (1,x) = 1)
+    (hn : ∃ h : I × X → H, Continuous h ∧ (∀ x, h (0, x) = f x) ∧ ∀ x, h (1, x) = 1)
     {γ : I → X} (c : Continuous γ) (e : γ 0 = γ 1) :
     liftedEndpoint p (fun t => f (γ t)) = 1 := by
   obtain ⟨h,ch,h0,h1⟩ := hn
@@ -88,13 +92,17 @@ public theorem null_iff
     {f : UnitAddCircle × UnitAddCircle → H} (cf : Continuous f) :
     (∃ h : I × (UnitAddCircle × UnitAddCircle) → H, Continuous h ∧
       (∀ x, h (0,x) = f x) ∧ ∀ x, h (1,x) = 1) ↔
-    liftedEndpoint p (fun t => f ((t : ℝ), 0)) = 1 ∧ liftedEndpoint p (fun t => f (0, (t : ℝ))) = 1 := by
+    liftedEndpoint p (fun t => f ((t : ℝ), 0)) = 1 ∧ liftedEndpoint p (fun t => f (0, (t : ℝ)))
+      = 1 := by
   constructor
   · intro hn
     have c : Continuous (fun t : I => ((t : ℝ) : UnitAddCircle)) :=
       (AddCircle.continuous_mk' _).comp continuous_subtype_val
-    exact ⟨null_loop hp hn (c.prodMk continuous_const) (by simp; symm; apply AddCircle.coe_period),
-      null_loop hp hn (continuous_const.prodMk c) (by simp; symm; apply AddCircle.coe_period)⟩
+    have ends : ((↑(0 : I) : ℝ) : UnitAddCircle) = ((↑(1 : I) : ℝ) : UnitAddCircle) := by
+      simpa only [Set.Icc.coe_zero, QuotientAddGroup.mk_zero, Set.Icc.coe_one] using
+        (AddCircle.coe_period (1 : ℝ)).symm
+    exact ⟨null_loop hp hn (c.prodMk continuous_const) (Prod.ext ends rfl),
+      null_loop hp hn (continuous_const.prodMk c) (Prod.ext rfl ends)⟩
   · rintro ⟨a,b⟩
     obtain ⟨g,cg,eq⟩ := lift hp cf a b
     obtain ⟨h,ch,h0,h1⟩ := null g cg
@@ -102,4 +110,4 @@ public theorem null_iff
 
 end Yamabe.Clutching.TorusLift
 
-end OAI
+end ExoticFourSphere

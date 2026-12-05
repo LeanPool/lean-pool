@@ -20,8 +20,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.FormsCalibrationBoun
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.ProductGeometry.SurfaceCalibration
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 
-namespace OAI
-
 /-!
 # The restoration collar and where to put it
 
@@ -34,6 +32,8 @@ can use area coordinates and potential independent of shape.
 We take a long traverse, so mixed torsion is uniformly tiny,
 rather than track a sharp coefficient or its depth distribution.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -379,7 +379,8 @@ theorem reflected
     Blend.mix_even (hyperV_neg _ _) (Converted.V_neg _ _)
   have hm : mixed.mirror *ᵥ ToricCorner.momentum z = momentum (reflJoin z) := mixed.mirror_vec _
   have hx' : 0 < (mixed.mirror *ᵥ ToricCorner.momentum z) 0 := by rw [hm]; exact hx
-  have hp' : |(mixed.mirror *ᵥ ToricCorner.momentum z) 1| ≤ 1 := by rw [hm]; exact (abs_neg _).trans_le hp
+  have hp' : |(mixed.mirror *ᵥ ToricCorner.momentum z) 1| ≤ 1
+    := by rw [hm]; exact (abs_neg _).trans_le hp
   obtain ⟨hs, hg⟩ := pace.local_ok hx' hp'
   rw [collar, collar, ← hm]
   rw [← signedCalibration_pull (by rw [mixed.mirror_det]; norm_num)
@@ -428,7 +429,8 @@ theorem bound (hz : z ∈ zone S R) :
   have q := mixed.q_le hx h
   have g := mixed.grad_le hx h
   rw [collar, interpolatedMetric]
-  have hlo : (signedCalibration (mixed (crossU S R) (crossV S R)) (ToricCorner.momentum z)).torsion.norm ≤ min 1 η :=
+  have hlo : (signedCalibration (mixed (crossU S R) (crossV S R)) (ToricCorner.momentum
+    z)).torsion.norm ≤ min 1 η :=
     (signedCalibration_tau_norm hg).trans (by linarith only [p, q, ht])
   have h1 := min_le_left 1 η
   refine ⟨⟨?_, ?_, hlo.trans (h1.trans pace.ge), ?_⟩, hlo.trans (min_le_right _ _)⟩
@@ -462,7 +464,8 @@ theorem axis_fst (hz : z ∈ zone S R) (v : ℝ × ℝ) :
     z.1.1^2 * (collar S R z).metric (v,0) (v,0) ≤ (2*K) * ‖v‖^2 := by
   obtain ⟨hx, hp⟩ := momentum hz
   obtain ⟨_, h, _⟩ := pace.tinyMotion hx hp.le
-  rw [collar, interpolatedMetric, signedCalibration_g_fst (mixed.good hx h), mixed.inverse hx h, mixed.matrix]
+  rw [collar, interpolatedMetric, signedCalibration_g_fst (mixed.good hx h), mixed.inverse hx h,
+    mixed.matrix]
   have hx1 : |ToricCorner.momentum z 0| ≤ 1 := (pace.active_small hz.1).le.trans (by norm_num)
   have ha : (ToricCorner.momentum z 0)^2 * ((ToricCorner.momentum z 0)^2)⁻¹ ≤ K :=
     (mul_inv_cancel₀ (pow_ne_zero _ hx.ne')).trans_le pace.ge
@@ -473,7 +476,8 @@ theorem axis_snd (hz : z ∈ zone S R) (v : ℝ × ℝ) :
     z.2.1^2 * (collar S R z).metric (0,v) (0,v) ≤ (2*K) * ‖v‖^2 := by
   obtain ⟨hx, hp⟩ := momentum hz
   obtain ⟨_, h, _⟩ := pace.tinyMotion hx hp.le
-  rw [collar, interpolatedMetric, signedCalibration_g_snd (mixed.good hx h), mixed.inverse hx h, mixed.matrix]
+  rw [collar, interpolatedMetric, signedCalibration_g_snd (mixed.good hx h), mixed.inverse hx h,
+    mixed.matrix]
   exact axis hp.le h.radial h.angle (zero_le_one.trans pace.ge) _
 
 end MotionBound
@@ -542,7 +546,8 @@ private theorem germ_off (room : ScaleBounds S R) {z : CornerCoord}
 
 private theorem germ_plateau (room : ScaleBounds S R) {z : CornerCoord}
     (hx : z.1.1 ∈ plateau S R) :
-    interpolatedMetric S R =ᶠ[𝓝 (ToricCorner.momentum z)] diagon (hyperU Klein.C) (hyperV Klein.C) := by
+    interpolatedMetric S R =ᶠ[𝓝 (ToricCorner.momentum z)] diagon (hyperU Klein.C) (hyperV
+      Klein.C) := by
   have eval : Tendsto (fun p : Vec => p 0) (𝓝 (ToricCorner.momentum z)) (𝓝 z.1.1) :=
     (continuous_apply _).continuousAt
   filter_upwards [eval.eventually (room.plateau_shape hx)] with p hd
@@ -592,7 +597,8 @@ theorem exists_pace :
     have hb : s ≤ convertWidth := hs'.trans (by norm_num [convertWidth])
     obtain ⟨hu, hr, hlo, hhi, hsu, hsv, hl⟩ := h s p hs.le hb (.inl hs) hp
     have ok := converted_ok (p := p) hb (.inl hs)
-    refine ⟨(Converted.smoothAt_U (.inl hs)).contDiffAt, (Converted.smoothAt_V (.inl hs)).contDiffAt,
+    refine ⟨(Converted.smoothAt_U (.inl hs)).contDiffAt, (Converted.smoothAt_V (.inl
+      hs)).contDiffAt,
       ok.pos, ok.deriv.self_of_nhds.deriv, hr, ?_, hhi, ?_, ?_, ?_, ?_⟩
     · exact (inv_anti₀ (inv_pos.mpr hk') hu).trans_eq (inv_inv K)
     · exact (inv_anti₀ (inv_pos.mpr hk') hlo).trans_eq (inv_inv K)
@@ -610,4 +616,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

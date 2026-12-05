@@ -19,11 +19,9 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.SpinGeometry.SpinAxialIdentitie
 import Mathlib.Tactic.Group
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.GaugeTransform
 
-namespace OAI
-
 /-! Reference solution, collar normalization and gauge extensions. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -43,14 +41,16 @@ private theorem pot_formula {T : Tube X Tor3} {F : FramedBundle X Tor3 SpinGauge
     {q : Equation X}
     (h : CollarCompatible T F q) (c : Configuration X)
     {z : Cyl} (hz : z ∈ T.domain) (v : TangentFiber Cyl) :
-    (F.bundle.pull T.embedding).potentialWithin F.frame (Connection.pullWithin T.embedding T.domain (q.conn c.A)) T.domain z v =
+    (F.bundle.pull T.embedding).potentialWithin F.frame (Connection.pullWithin T.embedding
+      T.domain (q.conn c.A)) T.domain z v =
       (0, (cutConfig T F c).A z v) := by
   let A := Connection.pullWithin T.embedding T.domain (q.conn c.A)
   let D := (F.bundle.pull T.embedding).potentialWithin F.frame A T.domain
   have hw : (F.bundle.pull T.embedding).SmoothBundleMapWithin 1 1 F.frame⁻¹ T.domain z :=
     ((h.bundle.smooth_frame z hz).of_le le_top).smoothBundleMapWithin.inv
   apply Prod.ext
-  · have alpha : Connection.push SpinGaugeGroup.rot A = Connection.pullWithin T.embedding T.domain q.rotationConnection := by
+  · have alpha : Connection.push SpinGaugeGroup.rot A = Connection.pullWithin T.embedding
+    T.domain q.rotationConnection := by
       unfold Connection.push
       rw [SpinGaugeGroup.dLie_rot]
       rfl
@@ -58,10 +58,12 @@ private theorem pot_formula {T : Tube X Tor3} {F : FramedBundle X Tor3 SpinGauge
       funext fun _ => map_inv SpinGaugeGroup.rot _
     have e := Bundle.gaugeWithin_push SpinGaugeGroup.rot hz T.uniqueDiffOnLeaves_domain hw A
     rw [Bundle.push_one, alpha, fr] at e
-    change (cutQ T F.rotationBundle q).rotationConnection z = Connection.push SpinGaugeGroup.rot D z at e
+    change (cutQ T F.rotationBundle q).rotationConnection z = Connection.push SpinGaugeGroup.rot
+      D z at e
     rw [h.equation_on_collar.alpha hz, Connection.push, SpinGaugeGroup.dLie_rot] at e
     exact DFunLike.congr_fun e.symm v
-  · have adj : Connection.push SpinGaugeGroup.adj A = Connection.pullWithin T.embedding T.domain c.A := by
+  · have adj : Connection.push SpinGaugeGroup.adj A = Connection.pullWithin T.embedding T.domain
+    c.A := by
       unfold Connection.push
       rw [SpinGaugeGroup.dLie_adj]
       rfl
@@ -86,10 +88,12 @@ private theorem da {p : Slope} (good : (tube p).Regular)
     unfold q
     rw [diff_coe_circle]
     rfl
-  obtain ⟨X, hX, eX⟩ := (show SmoothAt 1 (fun w : Cyl => w.2 0) z from smoothAt_snd.apply 0).lift_circle
+  obtain ⟨X, hX, eX⟩ := (show SmoothAt 1 (fun w : Cyl => w.2 0) z from smoothAt_snd.apply
+    0).lift_circle
   change _ = q ∘ X at eX
   have dX : Manifolds.diff X z v = v.2 0 := by
-    rw [← dq hX, ← eX, diff_pi_apply (show SmoothAt 1 (fun w : Cyl => w.2) z from smoothAt_snd) (0 : Fin 3), diff_prod2]
+    rw [← dq hX, ← eX, diff_pi_apply (show SmoothAt 1 (fun w : Cyl =>
+      w.2) z from smoothAt_snd) (0 : Fin 3), diff_prod2]
     rfl
   have ea : firstAngle ∘ (tube p).embedding = q ∘ (fun w => X w + L w) := by
     funext w
@@ -104,7 +108,8 @@ private theorem da {p : Slope} (good : (tube p).Regular)
           ((good.smoothOn z hz).of_le le_top), DiskBundle.diff_a]
       rfl
     _ = Manifolds.diff (fun w => X w + L w) z v := by
-      rw [ea, diffWithin_eq_diff hz (tube p).uniqueDiffOnLeaves_domain (hq.comp_smoothAt (hX.add hL)), dq (hX.add hL)]
+      rw [ea, diffWithin_eq_diff hz (tube p).uniqueDiffOnLeaves_domain (hq.comp_smoothAt (hX.add
+        hL)), dq (hX.add hL)]
     _ = _ := by
       let add : (ℝ × ℝ) →L[ℝ] ℝ := .fst ℝ ℝ ℝ + .snd ℝ ℝ ℝ
       have h : Smooth 1 add := smooth_iff.mpr add.contDiff
@@ -119,7 +124,8 @@ private theorem ad_fix (t : TorusAngles) (r v : ℝ) :
   have s : SmoothAt 1 (fun x => (axialTransport t x)⁻¹) r :=
     ((smooth_axialTransport t).of_le le_top).ginv.smoothAt
   have e := Lie.logDerivative_inv_apply s v
-  simp only [inv_inv, leftD_axialTransport, leftD_axialTransport_inv, neg_smul, map_neg, neg_neg] at e
+  simp only [inv_inv, leftD_axialTransport, leftD_axialTransport_inv, neg_smul, map_neg,
+    neg_neg] at e
   exact e.symm
 
 private theorem center_eq (t : TorusAngles) (i : Fin 3) :
@@ -135,7 +141,8 @@ theorem op_referenceConfiguration (p : Slope) (t : TorusAngles) : (equation p).o
     (referenceConfiguration t) = 0 := by
   funext x
   apply (Equation.operatorWithin_eq_zero ..).mpr
-  rw [referenceConfiguration_v, Equation.diracWithin_zero, equation_rx, Pi.zero_apply, Spinor.moment_zero]
+  rw [referenceConfiguration_v, Equation.diracWithin_zero, equation_rx, Pi.zero_apply,
+    Spinor.moment_zero]
   refine ⟨?_, rfl⟩
   rw [Equation.FplusWithin, ← Bundle.curvature, curvature_referenceConfiguration, Solder.sd]
   exact map_zero _
@@ -165,15 +172,18 @@ theorem cutG_sym (hk : Commute (DiagonalTorus.gauge t.diag) k)
     ← mul_assoc, ← SpinGaugeGroup.gauge_conj, adj_collar_real ht]
   congr 1
   rw [add_comm, ← AddCircle.coe_nsmul, ← AddCircle.coe_add,
-    axialSymmetry_real hk, axialSymmetry_real hk, axialTransport_add, nsmul_eq_mul, AdjointGaugeGroup.conj_proj]
+    axialSymmetry_real hk, axialSymmetry_real hk, axialTransport_add, nsmul_eq_mul,
+      AdjointGaugeGroup.conj_proj]
   group
 
 open scoped LieCharts in
-theorem cutConfig_referenceConfiguration {z : Cyl} (hz : z ∈ (tube p).domain) (v : TangentFiber Cyl) :
+theorem cutConfig_referenceConfiguration {z : Cyl} (hz : z ∈ (tube p).domain) (v
+  : TangentFiber Cyl) :
     (cutConfig (tube p) (framedSpinBundle p t) (referenceConfiguration t)).A z v =
       v.2 0 • ((-(2 * Real.pi)) • TorusAngles.lie t) := by
   let T := tube p
-  obtain ⟨Y, hY, eY⟩ := (show SmoothAt 1 (fun w : Cyl => w.2 1) z from smoothAt_snd.apply 1).lift_circle
+  obtain ⟨Y, hY, eY⟩ := (show SmoothAt 1 (fun w : Cyl => w.2 1) z from smoothAt_snd.apply
+    1).lift_circle
   let L (w : Cyl) := p.nat * Y w
   have hL : SmoothAt 1 L z := smoothAt_const.mul hY
   have eL (w : Cyl) : (L w : UnitAddCircle) = p.nat • w.2 1 := by
@@ -185,25 +195,31 @@ theorem cutConfig_referenceConfiguration {z : Cyl} (hz : z ∈ (tube p).domain) 
   have hu : SmoothWithin 1 u T.domain z := (s.comp_smoothAt hL).ginv.smoothWithin
   have eu : SpinGaugeGroup.adj ∘ (framedSpinBundle p t).frame⁻¹ = AdjointGaugeGroup.proj ∘ u := by
     funext w
-    change SpinGaugeGroup.adj ((collar p t (w.2 1))⁻¹) = AdjointGaugeGroup.proj ((axialTransport t (p.nat * Y w))⁻¹)
+    change SpinGaugeGroup.adj ((collar p t (w.2 1))⁻¹) = AdjointGaugeGroup.proj ((axialTransport
+      t (p.nat * Y w))⁻¹)
     have ew : w.2 1 = (Y w : UnitAddCircle) := congrFun eY w
     rw [map_inv, ew, adj_collar_real ht, map_inv]
-  have du : Lie.logDerivativeWithin u⁻¹ T.domain z v = Manifolds.diff L z v • ((2 * Real.pi) • TorusAngles.lie t) := by
+  have du : Lie.logDerivativeWithin u⁻¹ T.domain z v = Manifolds.diff L z v • ((2
+    * Real.pi) • TorusAngles.lie t) := by
     rw [show u⁻¹ = axialTransport t ∘ L from funext fun _ => inv_inv _]
     show diffWithin (axialTransport t ∘ L) T.domain z v = _
-    rw [diffWithin_eq_diff hz T.uniqueDiffOnLeaves_domain (s.comp_smoothAt hL), diff_comp s.smoothAt hL]
+    rw [diffWithin_eq_diff hz T.uniqueDiffOnLeaves_domain (s.comp_smoothAt hL),
+      diff_comp s.smoothAt hL]
     exact leftD_axialTransport ..
-  change (Bundle.actWithin 1 1 (framedSpinBundle p t).frame⁻¹ (Configuration.pullW T.embedding (referenceConfiguration t) T.domain) T.domain).A z v = _
+  change (Bundle.actWithin 1 1 (framedSpinBundle p t).frame⁻¹ (Configuration.pullW T.embedding
+    (referenceConfiguration t) T.domain) T.domain).A z v = _
   rw [actW_A_lift hz T.uniqueDiffOnLeaves_domain hu eu, Bundle.one_gaugeWithin, add_apply, du]
   change Lie.Ad GaugeGroup ((axialTransport t (L z))⁻¹)
     ((referenceConfiguration t).A (T z) (diffWithin T.embedding T.domain z v)) + _ = _
   dsimp only [T]
-  rw [referenceConfiguration_A, referenceConnection_apply, da (collar_compatible ht).tube hz v hL eL,
+  rw [referenceConfiguration_A, referenceConnection_apply, da (collar_compatible ht).tube hz v
+    hL eL,
     neg_smul, smul_neg, smul_neg, map_neg, ad_fix, add_smul]
   abel
 
 theorem cutX_referenceConfiguration {z : Cyl} (hz : z ∈ (tube p).domain) :
-    configurationLocal (tube p) (framedSpinBundle p t) (referenceConfiguration t) z = BoundaryFiber.mk 0 (flatReference t) := by
+    configurationLocal (tube p) (framedSpinBundle p t) (referenceConfiguration t) z
+      = BoundaryFiber.mk 0 (flatReference t) := by
   rw [configurationLocal, Function.comp_apply]
   refine BoundaryFiber.ext ?_ (TangentialFiber.ext ?_ ?_)
   · rw [pack_normal, BoundaryFiber.normal_mk]
@@ -215,16 +231,21 @@ theorem cutX_referenceConfiguration {z : Cyl} (hz : z ∈ (tube p).domain) :
     exact congrFun (cutConfig_referenceConfiguration_v p t) _
 
 theorem trX0_referenceConfiguration :
-    configurationPointwiseTrace (tube p) (framedSpinBundle p t) (referenceConfiguration t) = fun _ => flatReference t := by
+    configurationPointwiseTrace (tube p) (framedSpinBundle p t) (referenceConfiguration t)
+      = fun _ => flatReference t := by
   funext y
-  rw [configurationPointwiseTrace, cutX_referenceConfiguration ht ((tube p).centralSlice_domain _), BoundaryFiber.tan_mk]
+  rw [configurationPointwiseTrace, cutX_referenceConfiguration ht ((tube p).centralSlice_domain
+    _), BoundaryFiber.tan_mk]
 
 theorem pot_omega {z : Cyl} (hz : z ∈ (tube p).domain) (i : Fin 3) :
-    ((framedSpinBundle p t).bundle.pull (tube p).embedding).potentialWithin (framedSpinBundle p t).frame
-        (Connection.pullWithin (tube p).embedding (tube p).domain ((equation p).conn (referenceConfiguration t).A))
+    ((framedSpinBundle p t).bundle.pull (tube p).embedding).potentialWithin (framedSpinBundle p
+      t).frame
+        (Connection.pullWithin (tube p).embedding (tube p).domain ((equation p).conn
+          (referenceConfiguration t).A))
         (tube p).domain z (Hexagonal.col i.succ) =
       SpinGaugeGroup.gauge.dLie ((flatReference t).connection i) := by
-  rw [pot_formula (collar_compatible ht) (referenceConfiguration t) hz, Hexagonal.col_succ, cutConfig_referenceConfiguration ht hz,
+  rw [pot_formula (collar_compatible ht) (referenceConfiguration t) hz, Hexagonal.col_succ,
+    cutConfig_referenceConfiguration ht hz,
     SpinGaugeGroup.dLie_gauge]
   exact Prod.ext rfl (center_eq t i)
 
@@ -232,4 +253,4 @@ end Yamabe.TorusCap.DiskBundle
 
 end
 end
-end OAI
+end ExoticFourSphere

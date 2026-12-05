@@ -10,12 +10,11 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.TowerModel.
 
 /-! Reduction of the tower compression criterion to the surfaces and their attaching collars. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles.SurfaceSpine
 open GeometricTopology.EmbeddedArc GeometricTopology.SmoothEmbedding
@@ -45,7 +44,8 @@ lemma preconnected_surface_image (t : FramedSurface) : IsPreconnected t.image :=
 lemma preconnected_stage_support {m : StageType} (r : TowerStage m) : IsPreconnected r.support := by
  by_cases e : m =.partiallyCapped
  · rw[r.support_eq_caps_union e]
-   exact preconnected_union_of_meeting r.surface.sites.finite (preconnected_surface_image _) (fun _ _ => preconnected_surface_image _) (fun p u =>
+   exact preconnected_union_of_meeting r.surface.sites.finite (preconnected_surface_image _)
+     (fun _ _ => preconnected_surface_image _) (fun p u =>
       (r.contact e u) ▸ ⟨_, FramedCircle.circle_mem_image _ 1⟩)
  rw [r.support_of_single_sheet e]; exact preconnected_surface_image _
 variable {x : Tower}
@@ -67,18 +67,21 @@ lemma preconnected_collarFootprint : IsPreconnected TowerModel.collarFootprint :
 lemma boundary_subset_roots (m : AgreesOnCollar p x.attachingBoundary.chart) :
     x.attachingBoundary.support ⊆ attachingImage p := by
  rw[FramedCircle.support, ← TowerModel.root_eq m]
- exact image_mono (fun _ u => GeometricTopology.TorusEmbedding.cap_in (TowerModel.collar_subset_cap u))
+ exact image_mono (fun _ u => GeometricTopology.TorusEmbedding.cap_in
+   (TowerModel.collar_subset_cap u))
 
 lemma connected_collaredSupport (u : x.Admissible)
     (m : AgreesOnCollar p x.attachingBoundary.chart) : IsConnected (collaredSupport p x) := by
  let d := FramedCircle.circle_mem_image x.attachingBoundary 1
- exact ⟨⟨_, Or.inr (x.inlet_subset d)⟩, (preconnected_collarFootprint.image _ p.smooth_embedding.cont).union _
+ exact ⟨⟨_, Or.inr (x.inlet_subset d)⟩, (preconnected_collarFootprint.image _
+   p.smooth_embedding.cont).union _
      (boundary_subset_roots m d) (x.inlet_subset d) (preconnected_support u)⟩
 
 lemma inessentialNeighborhood_ball (m : AgreesOnCollar p x.attachingBoundary.chart)
     (l : Disjoint (attachingImage p) x.interiorSupport)
     (s : collaredSupport p x ⊆ U)
-    (q : HasInessentialNeighborhood U x.support) (o : IsOpen U) : HasInessentialNeighborhood U (collaredSupport p x) := by
+    (q : HasInessentialNeighborhood U x.support) (o : IsOpen U) : HasInessentialNeighborhood U
+      (collaredSupport p x) := by
  refine HasInessentialNeighborhood.union (TowerModel.isCompact_roots _) x.compact_support ?_ ?_ q
  · rw[x.support_eq_union, inter_union_distrib_left,
       disjoint_iff_inter_eq_empty.mp l, empty_union,
@@ -91,8 +94,10 @@ lemma inessentialNeighborhood_ball (m : AgreesOnCollar p x.attachingBoundary.cha
     refine ⟨d, mem_closedBall_zero_iff.mpr ?_⟩
     change ‖(1-t) • y.2‖ ≤ _
     rw[norm_smul_of_nonneg (by linarith[h.2] : 0 ≤ 1-t)]
-    exact (mul_le_of_le_one_left (norm_nonneg _) (by linarith[h.1])).trans (mem_closedBall_zero_iff.mp e)
- refine HasInessentialNeighborhood.of_homotopic_image (s := p ∘ scaleNormal 0) TowerModel.isCompact_collarFootprint o p.smooth_embedding.inj
+    exact (mul_le_of_le_one_left (norm_nonneg _) (by linarith[h.1])).trans
+      (mem_closedBall_zero_iff.mp e)
+ refine HasInessentialNeighborhood.of_homotopic_image (s := p ∘ scaleNormal 0)
+   TowerModel.isCompact_collarFootprint o p.smooth_embedding.inj
     ⟨p ∘ g, p.smooth_embedding.cont.comp (by dsimp[g, scaleNormal]; fun_prop) u,
         (mapsTo_iff_image_subset.mpr (subset_union_left.trans s)).comp u,
         by simp[g, scaleNormal, EqOn], by simp[g, scaleNormal, EqOn], by simp⟩
@@ -117,7 +122,8 @@ lemma outgoingCircle_inter_subset (t : FramedSurface) {i j : t.Outlet} (h : i �
  rintro _ ⟨⟨x, rfl⟩, y, e⟩
  obtain ⟨f, u⟩ := FramedSurface.outlet_overlap e.symm
  have d : i.2 ≠ j.2 := mt (Prod.ext f) h
- have l : x = 1 := by cases q : i.2<;>cases v : j.2<;>simp_all [TorusFactor.coordinateCircle, TorusFactor.permute]
+ have l : x = 1 := by cases q : i.2<;>cases v : j.2<;>simp_all [TorusFactor.coordinateCircle,
+   TorusFactor.permute]
  rw [l]; rfl
 
 variable {t : FramedSurface}
@@ -132,11 +138,15 @@ lemma compressible_union_at_exits (leaf : SurfaceCompression)
  intro M k f
  obtain ⟨S, b, d, a, v, w⟩ := leaf t M k f
  let y (i : t.Outlet) := insert ((t.outgoingBoundary i).circle 1) (S ∩ outgoingCircle t i)
- choose L g l m using fun i => h i (y i) (insert_subset_iff.mpr ⟨FramedCircle.circle_mem_image .., inter_subset_right⟩)
+ choose L g l m using fun i => h i (y i) (insert_subset_iff.mpr ⟨FramedCircle.circle_mem_image
+   .., inter_subset_right⟩)
       ((v i).insert _)
- have b' := Compression.iUnion_of_overlaps g (fun i j u z t' => m i (Or.inl ((outgoingCircle_inter_subset t u)
-      (show z ∈ outgoingCircle t i ∩ outgoingCircle t j from ⟨(e i).le ⟨x _ _ u t', t'.1⟩, (e j).le ⟨x _ _ u t', t'.2⟩⟩))))
- refine ⟨_, w.union_of_intermediate b' S b subset_union_left ?_ ?_ ?_, d.union (HasGraphNeighborhood.iUnion l),
+ have b' := Compression.iUnion_of_overlaps g (fun i j u z t' => m i (Or.inl
+   ((outgoingCircle_inter_subset t u)
+      (show z ∈ outgoingCircle t i ∩ outgoingCircle t j from ⟨(e i).le ⟨x _ _ u t', t'.1⟩,
+        (e j).le ⟨x _ _ u t', t'.2⟩⟩))))
+ refine ⟨_, w.union_of_intermediate b' S b subset_union_left ?_ ?_ ?_,
+   d.union (HasGraphNeighborhood.iUnion l),
       a.trans subset_union_left⟩
  · rw [inter_iUnion]; simp_rw [e]; exact subset_union_right
  · exact union_subset_union Subset.rfl (iUnion_mono fun i => (e i).symm.le.trans inter_subset_right)
@@ -156,14 +166,17 @@ variable {m : StageType} {r : TowerStage m}
 -- following the same induction as for TowerStage.propagationPiece
 lemma CompressibleRelativeTo.compressible_iterated_union (leaf : SurfaceCompression)
     {C : r.Outlet → Set complexTwoSpace}
-    (c :∀ i, CompressibleRelativeTo (r.outletCircle i).support (C i) ∧ (r.outletCircle i).support ⊆ C i)
+    (c :∀ i, CompressibleRelativeTo (r.outletCircle i).support (C i) ∧
+      (r.outletCircle i).support ⊆ C i)
     (j :∀ i, r.support ∩ C i ⊆ (r.outletCircle i).support)
     (d : Pairwise (fun i k => C i ∩ C k ⊆ r.support)) :
     CompressibleRelativeTo r.surface.attachingBoundary.support (r.support ∪⋃i, C i) := by
   classical
   let Y (i : r.surface.Outlet) := if h : IsFreeFactor m i.2 then C ⟨i, h⟩ else (r.cap i.1).image
-  have w (i : r.Outlet) : (r.outletCircle i).support ⊆ r.surface.image := (r.surface.outgoingBoundary_subset_interior i.val).trans sdiff_subset
-  have l :∀ p : r.surface.sites.sites, m =.partiallyCapped → (r.cap p).image ⊆ r.support := fun p e =>
+  have w (i : r.Outlet) : (r.outletCircle i).support ⊆ r.surface.image :=
+    (r.surface.outgoingBoundary_subset_interior i.val).trans sdiff_subset
+  have l :∀ p : r.surface.sites.sites, m =.partiallyCapped → (r.cap p).image ⊆ r.support :=
+    fun p e =>
     (r.caps e p.prop).trans r.nostrict
   have m'(i : r.surface.Outlet) : Y i ⊆ r.support ∪⋃i, C i := by
      unfold Y
@@ -181,18 +194,22 @@ lemma CompressibleRelativeTo.compressible_iterated_union (leaf : SurfaceCompress
        have n :¬ IsFreeFactor m TorusFactor.first := by rw[e]; simp[IsFreeFactor]
        unfold Y; rw[dite_eq_right n]; exact k.1
      obtain ⟨i, q⟩ := mem_iUnion.mp t; exact Or.inr (mem_iUnion.mpr ⟨i.val, by rw[y0]; exact q⟩)
-  have s0 : ∀ i, CompressibleRelativeTo (r.surface.outgoingBoundary i).support (Y i) ∧ (r.surface.outgoingBoundary i).support ⊆ Y i := by
+  have s0 : ∀ i, CompressibleRelativeTo (r.surface.outgoingBoundary i).support (Y i) ∧
+    (r.surface.outgoingBoundary i).support ⊆ Y i := by
     rintro ⟨p, s⟩
     unfold Y
     split
     · rename_i h; exact c ⟨(p, s), h⟩
     rename_i h
     obtain ⟨e, rfl⟩ := stage_and_factor_of_not_isFreeFactor h
-    rw[show (r.surface.outgoingBoundary (p, TorusFactor.first)).support = (r.cap p).attachingBoundary.support from (r.boundaryMatches e p).framedCircle_image_eq.symm]
-    exact ⟨CompressibleRelativeTo.compressible_relative_image leaf _ (r.capsHaveNoSites e _ p.prop), FramedSurface.attachingBoundary_subset_image _⟩
+    rw[show (r.surface.outgoingBoundary (p, TorusFactor.first)).support
+      = (r.cap p).attachingBoundary.support from (r.boundaryMatches e p).framedCircle_image_eq.symm]
+    exact ⟨CompressibleRelativeTo.compressible_relative_image leaf _ (r.capsHaveNoSites e _
+      p.prop), FramedSurface.attachingBoundary_subset_image _⟩
 
   have s1 (i) : r.surface.image ∩ Y i = (r.surface.outgoingBoundary i).support := by
-     refine Subset.antisymm ?_ (subset_inter ((r.surface.outgoingBoundary_subset_interior i).trans sdiff_subset) (s0 i).2)
+     refine Subset.antisymm ?_ (subset_inter ((r.surface.outgoingBoundary_subset_interior
+       i).trans sdiff_subset) (s0 i).2)
      obtain ⟨p, s⟩ := i; unfold Y
      split
      ·rename_i h
@@ -222,7 +239,8 @@ lemma CompressibleRelativeTo.compressible_iterated_union (leaf : SurfaceCompress
   exact (r.border e p.prop q.prop (fun e => n (Prod.ext (Subtype.ext e) rfl)))
 
 lemma graphNeighborhood_circle (g : FramedCircle) : HasGraphNeighborhood g.support := by
- have e : g.support = (g.circle ∘ circleParam) '' GeometricTopology.EmbeddedArc.parameterInterval := by
+ have e : g.support = (g.circle ∘ circleParam) ''
+   GeometricTopology.EmbeddedArc.parameterInterval := by
     rw[g.image_eq_range_circle]
     refine Subset.antisymm ?_ (by rw [image_comp]; exact image_subset_range _ _)
     rintro x ⟨y, rfl⟩
@@ -235,16 +253,19 @@ lemma graphNeighborhood_circle (g : FramedCircle) : HasGraphNeighborhood g.suppo
     refine LeftInverseGerm.immersionAt (g := fun z => radialDirection z.1)
       ⟨?_, ?_, Eventually.of_forall (fun y => radialDirection_at y)⟩
     · unfold circleInPlane; fun_prop
-    · exact (SmoothAt.fst _).thenComp (SmoothAt.radialDirection_smoothAt (unitSphere.ne (circleParam x)))
+    · exact (SmoothAt.fst _).thenComp (SmoothAt.radialDirection_smoothAt (unitSphere.ne
+      (circleParam x)))
  exact ⟨_, (localDiffeoAt_circleParam x).toImmersionAt.join (v.join
       (g.diffeoOn.embeddingOn.immersionAt _ (circleInPlane_attachingCircle _))), EventuallyEq.rfl⟩
 
 lemma compressible_relative_support (leaf : SurfaceCompression) (h : x.Admissible) :
     CompressibleRelativeTo x.attachingBoundary.support x.support := by
  induction x with
- | terminal g => exact fun _ u _ => ⟨_, Compression.refl g.isCompact_image, graphNeighborhood_circle _, u⟩
+ | terminal g => exact fun _ u _ => ⟨_, Compression.refl g.isCompact_image,
+   graphNeighborhood_circle _, u⟩
  | attach r z ih =>
-   refine CompressibleRelativeTo.compressible_iterated_union leaf (C := fun i => (z i).support) ?_ ?_ ?_
+   refine CompressibleRelativeTo.compressible_iterated_union leaf (C := fun i =>
+     (z i).support) ?_ ?_ ?_
    · intro i; rw[←(h.entry i).framedCircle_image_eq]
      exact ⟨ih _ (h.sub _), (z i).inlet_subset⟩
    · intro i; rw [←(h.entry i).framedCircle_image_eq, h.contact]
@@ -260,11 +281,13 @@ theorem compress_tower_of_surface_and_collar (l : SurfaceCompression) (a : Colla
  have t : Compression (collaredSupport p x) S := by
     have m : p '' attachingCircle = x.attachingBoundary.support := TowerModel.root_eq d
     have z := (a p).union_of_intermediate b ∅ isCompact_empty (empty_subset _)
-       (by rw[m, x.support_eq_union, inter_union_distrib_left, disjoint_iff_inter_eq_empty.mp q, empty_union];
+       (by rw[m, x.support_eq_union, inter_union_distrib_left, disjoint_iff_inter_eq_empty.mp q,
+         empty_union];
            exact inter_subset_right)
        (m ▸ x.inlet_subset.trans subset_union_right) (by simp)
     simpa using z
- exact inessential_of_compression t v (inessentialNeighborhood_ball d q u w o) (connected_collaredSupport h d)
+ exact inessential_of_compression t v (inessentialNeighborhood_ball d q u w o)
+   (connected_collaredSupport h d)
 
 end DifferentialTopology.Handles.SurfaceSpine
 
@@ -272,4 +295,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

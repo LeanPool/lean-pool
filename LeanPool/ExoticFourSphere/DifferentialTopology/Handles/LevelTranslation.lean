@@ -8,14 +8,17 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.SublevelBoundary
 public import LeanPool.ExoticFourSphere.DifferentialTopology.ThickeningOperations
 
-namespace OAI
+/-!
+# Handles: Level Translation
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -36,7 +39,8 @@ def LocalLevelShift (f : X → ℝ) (u : ℝ × X → X) (x : X) :=
 
 lemma TransverseFlow.localLevelShift (a : TransverseFlow f u x) (s : SmoothAt f x) :
     LocalLevelShift f u x :=
-    ⟨a.smoothAt, a.initial, by rw [differential_congrNear a.shiftsLevel]; simp [differentialProc, tangentProjection_eq_id]⟩
+    ⟨a.smoothAt, a.initial, by rw [differential_congrNear a.shiftsLevel]; simp
+      [differentialProc, tangentProjection_eq_id]⟩
 
 variable {K L : Set X}
 
@@ -56,7 +60,8 @@ lemma exists_local_level_shift (s : ∀ x, SmoothAt f x) (k : IsCompact K)
       (by
          intro x hx
          obtain ⟨w, r⟩ := SurjectiveDifferential.iff_surjective_of_vectorTarget.mp (a _ hx) 1
-         have h : SmoothAt (fun y => differential f y w) x := (s x).differential_smooth.clm (.const x w)
+         have h : SmoothAt (fun y => differential f y w) x := (s x).differential_smooth.clm
+           (.const x w)
          have n : differential f x w ≠ 0 := r ▸ one_ne_zero
          refine ⟨fun y => (differential f y w)⁻¹ • w, by fun_prop,?_⟩
          filter_upwards [(h.continuousAt.eventually_ne n).filter_mono nhdsWithin_le_nhds] with y d
@@ -72,7 +77,8 @@ lemma exists_local_level_shift (s : ∀ x, SmoothAt f x) (k : IsCompact K)
  refine ⟨r.thenComp j,.of_eq (funext fun x => by simp [i]),?_⟩
  rw [differential_apply_comp (r.thenComp j) (s _), differential_apply_comp r j]
  simp [i, d_retract]
- simpa [q, differentialProc, tangentProjection_split, tangentProjection_eq_id, (s x).differential_project] using (show differential f x (p x) = 1 from e x hx)
+ simpa [q, differentialProc, tangentProjection_split, tangentProjection_eq_id,
+   (s x).differential_project] using (show differential f x (p x) = 1 from e x hx)
 
 lemma LocalLevelShift.interpolate {b : ℝ × X → ℝ} (a : LocalLevelShift f u x)
     (c : LocalLevelShift f v x)
@@ -94,7 +100,8 @@ lemma LocalLevelShift.interpolate {b : ℝ × X → ℝ} (a : LocalLevelShift f 
 lemma TransverseFlow.near (a : TransverseFlow f u x) : ∀ᶠ y in 𝓝 x, TransverseFlow f u y := by
  have c : ContinuousAt (fun y => ((0 : ℝ), y)) x := continuousAt_const.prodMk continuousAt_id
  filter_upwards [c.eventually a.smoothAt.eventually,
-    eventually_eventuallyEq_nhds.mpr a.initial, c.eventually (eventually_eventuallyEq_nhds.mpr a.shiftsLevel)]
+    eventually_eventuallyEq_nhds.mpr a.initial, c.eventually (eventually_eventuallyEq_nhds.mpr
+      a.shiftsLevel)]
     with y b d e
  exact ⟨b, d, e⟩
 
@@ -103,11 +110,13 @@ lemma exists_relative_shift (s : ∀ x, SmoothAt f x) (k : IsCompact K)
     (l : IsCompact L) (r : ∀ x ∈ L, TransverseFlow f v x) :
  ∃ u : ℝ × X → X, (∀ x ∈ K, LocalLevelShift f u x) ∧ ∀ x ∈ L, u =ᶠ[𝓝 (0,x)] v := by
  obtain ⟨w, h⟩ := exists_local_level_shift s k a
- obtain ⟨b, c, d, i⟩ := exists_smooth_cutoff l (p := fun x => TransverseFlow f v x) fun x t => (r x t).near
+ obtain ⟨b, c, d, i⟩ := exists_smooth_cutoff l (p := fun x => TransverseFlow f v x) fun x t =>
+   (r x t).near
  let u := fun z => interpolatePoints (b z.2) (w z) (v z)
  refine ⟨u, fun x m => ?_, fun x t => ?_⟩
  · by_cases n : x ∈ tsupport b
-   · exact LocalLevelShift.interpolate (h x m) ((i x n).localLevelShift (s x)) s ((SmoothAt.snd _).thenComp (c.smoothAt x))
+   · exact LocalLevelShift.interpolate (h x m) ((i x n).localLevelShift (s x)) s ((SmoothAt.snd
+     _).thenComp (c.smoothAt x))
    have e : u =ᶠ[𝓝 (0,x)] w :=
      (continuousAt_snd.eventually (notMem_tsupport_iff_eventuallyEq.mp n)).mono
        fun z y => by simp [u, show b z.2 = 0 from y]
@@ -125,7 +134,8 @@ lemma LocalLevelShift.initial_levelChange (a : LocalLevelShift f u x) :
  filter_upwards [a.2.1] with y e
  simp [levelChange, e]
 
-lemma LocalLevelShift.localDiffeoAt_levelChange (a : LocalLevelShift f u x) (s : ∀ x, SmoothAt f x) :
+lemma LocalLevelShift.localDiffeoAt_levelChange (a : LocalLevelShift f u x) (s : ∀ x,
+  SmoothAt f x) :
     LocalDiffeoAt (levelChange f u) (0, x) := by
  have i := a.1
  have w := a.initial_levelChange.eq_of_nhds
@@ -143,7 +153,8 @@ lemma LocalLevelShift.localDiffeoAt_levelChange (a : LocalLevelShift f u x) (s :
      map_smul, d] at n
  simpa [differentialProc, e] using n
 
-lemma LocalLevelShift.reparametrize_to_transverseFlow {P : ℝ × X → ℝ × X} (a : LocalLevelShift f u x)
+lemma LocalLevelShift.reparametrize_to_transverseFlow {P : ℝ × X → ℝ × X} (a
+  : LocalLevelShift f u x)
     (d : InverseGerms (levelChange f u) P (0, x)) : TransverseFlow f (u ∘ P) x := by
  have h := d.rightInverseNear
  have m := d.inverseSmoothAt
@@ -181,7 +192,8 @@ theorem exists_relative_transverse_flow (s : ∀ x, SmoothAt f x) (k : IsCompact
       exact id
  obtain ⟨P, b⟩ := p.embeddingOn.exists_leftInverseGerms (isCompact_singleton.prod k)
 
- refine ⟨u ∘ P, fun x m => (h x m).reparametrize_to_transverseFlow ((b (0, x) ⟨rfl, m⟩).inverseGerms_of_dim_eq ((h _ m).localDiffeoAt_levelChange s).same),
+ refine ⟨u ∘ P, fun x m => (h x m).reparametrize_to_transverseFlow ((b (0, x) ⟨rfl,
+   m⟩).inverseGerms_of_dim_eq ((h _ m).localDiffeoAt_levelChange s).same),
     fun x m => ?_⟩
  filter_upwards [j x m, (b (0, x) ⟨rfl, sub m⟩).leftInverseNear, (r x m).shiftsLevel] with z i k e
  have t : levelChange f u z = z :=
@@ -192,7 +204,8 @@ theorem exists_relative_transverse_flow (s : ∀ x, SmoothAt f x) (k : IsCompact
 theorem exists_transverse_flow (s : ∀ x, SmoothAt f x) (k : IsCompact K)
     (a : ∀ x ∈ K, SurjectiveDifferential f x) :
  ∃ u : ℝ × X → X, ∀ x ∈ K, TransverseFlow f u x :=
- (exists_relative_transverse_flow s k a isCompact_empty (empty_subset _) (v := Prod.snd) (by simp)).imp fun _ => And.left
+ (exists_relative_transverse_flow s k a isCompact_empty (empty_subset _) (v :=
+   Prod.snd) (by simp)).imp fun _ => And.left
 
 lemma TransverseFlow.localDiffeoAt_track (a : TransverseFlow f u x) : LocalDiffeoAt (track u)
     (0, x) :=
@@ -212,4 +225,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

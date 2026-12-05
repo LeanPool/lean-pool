@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeMoment
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.MomentMapSharpBound
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitWeights
 
-namespace OAI
+/-!
+# Monopole: Orbit Representatives
+-/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Monopole.CalibratedOrbit
@@ -40,4 +44,4 @@ theorem sharp (x : Spinor)
 end Yamabe.Monopole.CalibratedOrbit
 
 end
-end OAI
+end ExoticFourSphere

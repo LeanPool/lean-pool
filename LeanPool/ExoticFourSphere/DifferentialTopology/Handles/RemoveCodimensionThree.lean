@@ -9,14 +9,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.TrivialTran
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.ExtendTransport
 public import LeanPool.ExoticFourSphere.DifferentialTopology.AvoidancePaths
 
-namespace OAI
+/-! Removing codimension three. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Removing codimension three. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -30,20 +29,25 @@ lemma exists_path_avoiding {n m : ℕ} {R : Set X} {p : timeParameter → X}
   (b : ContinuousInto p U)
   (j : p 0 ∉ R) (l : p 1 ∉ R) :
   ∃ q, ContinuousInto q (U\R) ∧ q 0 = p 0 ∧ q 1 = p 1 ∧ TransportEquivalent U q p := by
-  have c : ContinuousOn (p ∘ clampT) timeInterval := (b.continuous.comp continuous_projIcc).continuousOn
+  have c : ContinuousOn (p ∘ clampT) timeInterval := (b.continuous.comp
+    continuous_projIcc).continuousOn
   have x (t : timeParameter) : clampT t.val = t := by simp [clampT]
   have w : MapsTo (p ∘ clampT) timeInterval U := fun _ _ => b.mapsInto _
-  obtain ⟨u, ⟨r, a, t, z⟩, e⟩ := ((exists_smooth_path_avoiding f d i v c w (by simpa [clampT]) (by simpa[clampT])).and_eventually
+  obtain ⟨u, ⟨r, a, t, z⟩, e⟩ := ((exists_smooth_path_avoiding f d i v c w (by simpa [clampT])
+    (by simpa[clampT])).and_eventually
        (eventually_interpolateMaps isCompact_Icc (I := timeInterval) isCompact_Icc c v w)).exists
   have m : ContinuousOn u timeInterval := fun _ p => (r _ p).continuousAt.continuousWithinAt
   let q := fun y : timeParameter => u y.val
   refine ⟨q, ⟨m.comp_continuous continuous_subtype_val (fun y => y.prop), fun y => z y.prop⟩,
     a.trans (congr_arg p (x 0)), t.trans (congr_arg p (x 1)),?_⟩
   intro G _ F h
-  have k := h.squareLaw (ContinuousInto.comp (show ContinuousInto (fun y : timeParameter×timeParameter => (y.2.val, y.1.val)) (timeInterval ×ˢ timeInterval) from
+  have k := h.squareLaw (ContinuousInto.comp (show ContinuousInto (fun y
+    : timeParameter×timeParameter => (y.2.val, y.1.val)) (timeInterval ×ˢ timeInterval) from
       ⟨by fun_prop, fun y => ⟨y.2.prop, y.1.prop⟩⟩) (e m).1 (e m).2)
-  simp only[comp_apply, show ((0 : timeParameter).val : ℝ) = 0 from rfl, show ((1 : timeParameter).val : ℝ) = 1 from rfl,
-     interpolateMaps_zero, interpolateMaps_one, x, interpolateMaps_eq a.symm, interpolateMaps_eq t.symm,
+  simp only[comp_apply, show ((0 : timeParameter).val : ℝ) = 0 from rfl, show ((1
+    : timeParameter).val : ℝ) = 1 from rfl,
+     interpolateMaps_zero, interpolateMaps_one, x, interpolateMaps_eq a.symm,
+       interpolateMaps_eq t.symm,
      h.const _ (b.mapsInto _), mul_one, one_mul] at k
   exact k.symm
 
@@ -78,4 +82,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

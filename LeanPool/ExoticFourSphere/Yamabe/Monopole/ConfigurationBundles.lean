@@ -12,9 +12,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.ChiralAction
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.Representation
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangent
 
-namespace OAI
-
 /-! # Bundles associated to a combined structure -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -42,10 +42,12 @@ def gaugeAlgebraBundle (B : Bundle X SpinGaugeGroup) : VectorBundle X Monopole.G
     B.push SpinGaugeGroup.adGauge
 
 /-- Positive spinors. -/
-def positiveSpinors (B : Bundle X SpinGaugeGroup) : VectorBundle X Spinor := B.push SpinGaugeGroup.pos
+def positiveSpinors (B : Bundle X SpinGaugeGroup) : VectorBundle X Spinor :=
+  B.push SpinGaugeGroup.pos
 
 /-- Negative spinors. -/
-def negativeSpinors (B : Bundle X SpinGaugeGroup) : VectorBundle X Spinor := B.push SpinGaugeGroup.neg
+def negativeSpinors (B : Bundle X SpinGaugeGroup) : VectorBundle X Spinor :=
+  B.push SpinGaugeGroup.neg
 
 /-- Self-dual components with values in `B.gaugeAlgebraBundle`. -/
 def selfDualForms (B : Bundle X SpinGaugeGroup) : VectorBundle X
@@ -64,12 +66,18 @@ variable (B : Bundle X SpinGaugeGroup) (x y : X)
 
 theorem equationTarget_eq_push : B.equationTarget = B.push SpinGaugeGroup.out := rfl
 
-@[simp] theorem frame_gaugeAlgebraBundle : B.gaugeAlgebraBundle.frame x y = SpinGaugeGroup.adGauge (B.frame x y) := rfl
-@[simp] theorem frame_positiveSpinors : B.positiveSpinors.frame x y = SpinGaugeGroup.pos (B.frame x y) := rfl
-@[simp] theorem frame_negativeSpinors : B.negativeSpinors.frame x y = SpinGaugeGroup.neg (B.frame x y) := rfl
-@[simp] theorem frame_selfDualForms : B.selfDualForms.frame x y = SpinGaugeGroup.selfDual (B.frame x y) := rfl
-@[simp] theorem frame_antiSelfDualForms : B.antiSelfDualForms.frame x y = SpinGaugeGroup.antiSelfDual (B.frame x y) := rfl
-@[simp] theorem frame_equationTarget : B.equationTarget.frame x y = SpinGaugeGroup.out (B.frame x y) := rfl
+@[simp] theorem frame_gaugeAlgebraBundle : B.gaugeAlgebraBundle.frame x y
+  = SpinGaugeGroup.adGauge (B.frame x y) := rfl
+@[simp] theorem frame_positiveSpinors : B.positiveSpinors.frame x y
+  = SpinGaugeGroup.pos (B.frame x y) := rfl
+@[simp] theorem frame_negativeSpinors : B.negativeSpinors.frame x y
+  = SpinGaugeGroup.neg (B.frame x y) := rfl
+@[simp] theorem frame_selfDualForms : B.selfDualForms.frame x y = SpinGaugeGroup.selfDual
+  (B.frame x y) := rfl
+@[simp] theorem frame_antiSelfDualForms : B.antiSelfDualForms.frame x y
+  = SpinGaugeGroup.antiSelfDual (B.frame x y) := rfl
+@[simp] theorem frame_equationTarget : B.equationTarget.frame x y
+  = SpinGaugeGroup.out (B.frame x y) := rfl
 
 end
 
@@ -86,4 +94,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

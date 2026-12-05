@@ -10,12 +10,10 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.TraceInterface
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.TraceInterfaceMotion
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.LowModeAnalysis.CubicZero
 
-namespace OAI
-
 /-! Support condition in relation to weak and flag exterior test rows.
 Continuity of flag test over the chamber. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -26,7 +24,8 @@ open Yamabe.Monopole Chambers
 theorem supported_iff (t : TorusAngles) (u : TangentialTrace) :
     Supported t u ↔
       weakRow t u = 0 ∧
-      0 ≤ lowModeCubic (TangentialTrace.transverseProjection t (u - referenceTrace t)) (TangentialTrace.spinorProjection t (u - referenceTrace t)) := by
+      0 ≤ lowModeCubic (TangentialTrace.transverseProjection t (u - referenceTrace t))
+        (TangentialTrace.spinorProjection t (u - referenceTrace t)) := by
   rw [weakRow, weakLin_apply]
   constructor
   · rintro ⟨hn, hl, hx, hc⟩
@@ -61,4 +60,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

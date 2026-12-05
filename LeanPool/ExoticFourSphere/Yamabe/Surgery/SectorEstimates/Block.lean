@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockPoint.BasicInstances
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Metric
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusCharts
 
-namespace OAI
-
 /-!
 # Rectangular witnesses for high-torsion ramps
 
@@ -26,6 +24,8 @@ This predicate can be preserved by geometry modifications away from
 `safeBlock`. In particular this is designed for ramps to be out of the
 way of the arc twist.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -67,7 +67,8 @@ structure Costs (C w y : ℝ) (h : Gram (TangentFiber CornerCoord)) : Prop where
 
 lemma Costs.mono {C C' w y : ℝ} {h}
     (hcost : Costs C w y h) (hle : C ≤ C') : Costs C' w y h :=
-  ⟨hcost.pinchedCollar.trans hle, hcost.angle.trans hle, hcost.trans.trans hle, hcost.angle'.trans hle⟩
+  ⟨hcost.pinchedCollar.trans hle, hcost.angle.trans hle, hcost.trans.trans hle,
+    hcost.angle'.trans hle⟩
 
 /-- Certifies the rectangle with specified width and transverse position. The
 volume-scale dichotomy does not use `S` except as a limit on depth. -/
@@ -94,7 +95,8 @@ end SectorEstimates
 
 /-- This block point is accounted for with a ramp rectangle. -/
 def SectorBounds (C S R D : ℝ) (g : Riemannian BlockPoint) (z : BlockPoint) : Prop :=
-  ∃ i w p, SectorEstimates.plot i p = z ∧ p.1.1 ∈ Icc 0 w ∧ SectorEstimates.Witness C S R D g i w p.2.1
+  ∃ i w p, SectorEstimates.plot i p = z ∧ p.1.1 ∈ Icc 0 w ∧ SectorEstimates.Witness C S R D g i
+    w p.2.1
 
 variable {C S R D : ℝ} {g g' : Riemannian BlockPoint} {z : BlockPoint}
 
@@ -119,4 +121,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

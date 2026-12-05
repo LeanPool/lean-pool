@@ -9,13 +9,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothVariants
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 
-namespace OAI
-
 /-!
 # Isometric vector bundles
 
 If all frame changes are isometric, pointwise norm is intrinsic.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -114,7 +114,8 @@ variable [TopologicalSpace X] [Space X] {f g : X → E}
 theorem SmoothSectionWithin.inner (hf : P.SmoothSectionWithin n f s x)
     (hg : P.SmoothSectionWithin n g s x) (h : P.Isometric) :
     SmoothWithin n (fun y => inner ℝ (f y) (g y)) s x := by
-  have h' : SmoothWithin n (fun y => Inner.inner ℝ ((P.frame x y).symm (f y)) ((P.frame x y).symm (g y))) s x :=
+  have h' : SmoothWithin n (fun y => Inner.inner ℝ ((P.frame x y).symm (f y)) ((P.frame x
+    y).symm (g y))) s x :=
     (hf.smoothWithin.clm (innerSL ℝ)).clm_apply hg.smoothWithin
   simpa only [h.inner_frame_symm] using h'
 
@@ -128,4 +129,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

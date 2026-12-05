@@ -29,8 +29,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevConfigs
 import LeanPool.ExoticFourSphere.Yamabe.Clutching.ChargeSplitting
 import LeanPool.ExoticFourSphere.Yamabe.RoundSphere.NoLineSection
 
-namespace OAI
-
 /-!
 # Finite probe tuples cut out stabilizers
 
@@ -47,6 +45,8 @@ This file assembles the inputs:
 Then tuple existence follows from the rank argument. Pointwise control of stabilizers
 comes from the tuple via probe covariance, with constancy via the connection.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -251,7 +251,8 @@ variable {P : Bundle X SO4} {B : Bundle X SpinGaugeGroup} {q : Equation X} {c : 
 /-- Enough starting prescriptions to pick out any input component
 at any point and input value. -/
 def Starts (P : Bundle X SO4) : Prop :=
-  ∀ (y : X) (v : InputFiber) (j : Fin 3), ∃ f : InitialSource P, f.f y v = AuxiliaryFiber.mk (v.1 j) v.2
+  ∀ (y : X) (v : InputFiber) (j : Fin 3), ∃ f : InitialSource P, f.f y v
+    = AuxiliaryFiber.mk (v.1 j) v.2
 
 omit [MeasurableSpace X] [BorelSpace X] in
 theorem node_rank (hs : SaturationHypotheses P q B c) (hp : Starts P)
@@ -260,7 +261,8 @@ theorem node_rank (hs : SaturationHypotheses P q B c) (hp : Starts P)
     (hl : ¬ (B.push (SpinGaugeGroup.adNode i)).HasLineSubbundle)
     (x : X) :
     1 < Module.finrank ℝ (projSpan P q B c (adPr i) x) := by
-  have sat := hs.saturation (SpinGaugeGroup.adNode i) (adPr i) (SpinGaugeGroup.norm_adNode i) (adPr_uRep i)
+  have sat := hs.saturation (SpinGaugeGroup.adNode i) (adPr i) (SpinGaugeGroup.norm_adNode i)
+    (adPr_uRep i)
   by_contra! hdim
   rcases hdim.eq_or_lt with he | hz
   · exact hl (hasLine_of_sections _ sat.regular (fun y => (sat.rank_eq y x).trans he))
@@ -271,7 +273,8 @@ theorem node_rank (hs : SaturationHypotheses P q B c) (hp : Starts P)
     have hw := sat.start_zero hb f y
     rw [he, adPr, ContinuousLinearMap.comp_apply, AuxiliaryFiber.ad_mk] at hw
     change GaugeAlgebra.pr i (q.Fplus B c.A y j) = 0 at hw
-    rw [DualityComponents.node_apply, DualityComponents.zero_apply, ← GaugeAlgebra.incl_pr, hw, map_zero]
+    rw [DualityComponents.node_apply, DualityComponents.zero_apply, ← GaugeAlgebra.incl_pr, hw,
+      map_zero]
 
 omit [MeasurableSpace X] [BorelSpace X] in
 theorem spinor_seed (hs : SaturationHypotheses P q B c) (hp : Starts P)
@@ -334,7 +337,8 @@ theorem circle_gauge_const {B : Bundle X SpinGaugeGroup} {c : Configuration X}
     exact SpinGaugeGroup.commute_circle a z
   let b := (SpinGaugeGroup.adj ∘ k)⁻¹
   have hsm : Smooth 1 b :=
-    ((SpinGaugeGroup.adj.smooth.of_le le_top).comp ((B.smoothBundleMap_iff_of_commute hcom).mp hk)).ginv
+    ((SpinGaugeGroup.adj.smooth.of_le le_top).comp ((B.smoothBundleMap_iff_of_commute hcom).mp
+      hk)).ginv
   have hd (x) : Lie.logDerivative b x = 0 := by
     have e := (B.act_A_of_commute c hcom x).symm
     rw [hf] at e
@@ -344,7 +348,8 @@ theorem circle_gauge_const {B : Bundle X SpinGaugeGroup} {c : Configuration X}
   obtain ⟨z, hz⟩ := hc x
   obtain ⟨w, hw⟩ := hc y
   rw [hz, hw] at e ⊢
-  rw [SpinGaugeGroup.adj_gauge, SpinGaugeGroup.adj_gauge, AdjointGaugeGroup.proj_circle, AdjointGaugeGroup.proj_circle] at e
+  rw [SpinGaugeGroup.adj_gauge, SpinGaugeGroup.adj_gauge, AdjointGaugeGroup.proj_circle,
+    AdjointGaugeGroup.proj_circle] at e
   rw [AdjointGaugeGroup.circle_injective e]
 
 end Yamabe.Continuation.ResolventProbe.PointwiseSpan
@@ -372,10 +377,12 @@ private theorem starts (hP : P.Regular ⊤) : Starts P := by
   rw [inRep_apply] at hg
   have hs : SpinGaugeGroup.selfDual (SpinGaugeGroup.gauge g) v.1 = v.1 := congrArg Prod.fst hg
   have hv : SpinGaugeGroup.pos (SpinGaugeGroup.gauge g) v.2 = v.2 := congrArg Prod.snd hg
-  rw [uRep_apply, AuxiliaryFiber.ad_mk, AuxiliaryFiber.pos_mk, hv, SpinGaugeGroup.adGauge_gauge, ← SpinGaugeGroup.selfDual_gauge_apply, hs]
+  rw [uRep_apply, AuxiliaryFiber.ad_mk, AuxiliaryFiber.pos_mk, hv, SpinGaugeGroup.adGauge_gauge,
+    ← SpinGaugeGroup.selfDual_gauge_apply, hs]
 
 omit [ConnectedSpace X] [MeasurableSpace X] [BorelSpace X] in
-private theorem sat_setup (hB : B.Regular ⊤) (hr : B.rotationBundle = P) (hq : q.RegularBackground P)
+private theorem sat_setup (hB : B.Regular ⊤) (hr : B.rotationBundle = P) (hq
+  : q.RegularBackground P)
     (hc : SobolevConfig B (m+1) c) : SaturationHypotheses P q B c := by
   have hP : P.Regular ⊤ := hr ▸ hB.rotationBundle
   refine ⟨hB, hq.metric hP, ?_, fun s => s.c2_eval hB hr hq hc, fun s => s.helm_eval hB hr hq hc⟩
@@ -427,7 +434,8 @@ theorem config_stabilizer (hs : DiffeomorphicSphere X)
     obtain ⟨_, _, hT⟩ := exists_stab_tuple hs hB hr hq hn hc ht x
     have ex := SpinGaugeGroup.gauge_vert_of_rot_eq_one (hv x)
     have hm (s : IteratedProbe P) :
-        uRep (SpinGaugeGroup.gauge (SpinGaugeGroup.vert (k x))) (s.eval q B c x) = s.eval q B c x := by
+        uRep (SpinGaugeGroup.gauge (SpinGaugeGroup.vert (k x))) (s.eval q B c x)
+          = s.eval q B c x := by
       rw [ex]
       have e := s.eval_act hB hr hq hc1 hB hr hk hv
       rw [hf] at e
@@ -453,4 +461,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

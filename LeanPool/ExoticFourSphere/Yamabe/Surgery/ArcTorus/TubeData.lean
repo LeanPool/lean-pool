@@ -10,11 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockAssembly
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Seam.RotationData
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusCharts
 
-namespace OAI
-
 /-!
 The arc torus and its tubular coordinates are independent of the geometric scale.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -32,7 +32,8 @@ the same transition as `toTubeCoordinates`. The first pair gives local seam coor
 
 /-- Tube about the arc torus. See `tube_spec` for the coordinate formula. -/
 def tube (z : Coord) : blockManifold :=
-  blockMap (branch (exists_toTubeCoordinates z).choose (exists_toTubeCoordinates z).choose_spec.choose)
+  blockMap (branch (exists_toTubeCoordinates z).choose (exists_toTubeCoordinates
+    z).choose_spec.choose)
 
 theorem tube_has_branch (z : Coord) :
     ∃ b y, toTubeCoordinates b y = z ∧ |y.1.2| ≤ 1 / 4 ∧ tube z = blockMap (branch b y) :=
@@ -47,7 +48,8 @@ structure TubeConditions (r : ℝ) : Prop where
   pos : 0 < r
   small : r < Klein.width
   rot : r < Seam.rotLo
-  localDiffeomorphismAt_toTubeCoordinates (b : Bool) (z : ChartDomain) : LocalDiffeomorphismAt ⊤ (toTubeCoordinates b) z
+  localDiffeomorphismAt_toTubeCoordinates (b : Bool) (z : ChartDomain)
+    : LocalDiffeomorphismAt ⊤ (toTubeCoordinates b) z
   la {z : Coord} (hz : z ∈ tubeDomain r) : LocalDiffeomorphismAt ⊤ tube z
   injective : (tubeDomain r).InjOn tube
 
@@ -78,7 +80,8 @@ structure TubeConditions (r : ℝ) : Prop where
 
   interior {x : BlockPoint} (hx : x ∈ interior core) : blockMap x ∉ coreTorus
 
-  face {e : Seam} (he : e.cuff ≠ 0) {x : BlockPoint} (hx : x ∈ firstSingle e) : blockMap x ∉ coreTorus
+  face {e : Seam} (he : e.cuff ≠ 0) {x : BlockPoint} (hx : x ∈ firstSingle e)
+    : blockMap x ∉ coreTorus
 
   faceA {x : BlockPoint} (hx : x ∈ secondSingle ⟨false, 0⟩) :
     blockMap x ∈ coreTorus ↔ x.coordinates.1 ∈ Pants.edge 0
@@ -115,4 +118,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.Frame
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
-namespace OAI
-
 /-! Unit-volume linear frames for integration on vector spaces. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -94,4 +94,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

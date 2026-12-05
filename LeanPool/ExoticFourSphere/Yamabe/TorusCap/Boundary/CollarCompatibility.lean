@@ -12,8 +12,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Differential
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MeasuredManifold
 
-namespace OAI
-
 /-!
 # Composition helpers for pull-and-gauge operations
 
@@ -24,7 +22,7 @@ result there. We need this to identify the left/right restrictions after
 cutting as simply the cut fields restricted to a half tube.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.TorusCap.Boundary.Collar.RestrictionCalculus
@@ -83,7 +81,8 @@ variable {P : Bundle X SO4} {Q : Bundle Y SO4} {R : Bundle Z SO4}
   {s : Set X} {t : Set Y} {u : Set Z}
   {f f' : X → Y} {g : Y → Z} {a a' : X → SO4} {b : Y → SO4}
 
-lemma DomainMap.passQ_comp (h : DomainMap P Q f a s t) (k : DomainMap Q R g b t u) (q : Equation Z) :
+lemma DomainMap.passQ_comp (h : DomainMap P Q f a s t) (k : DomainMap Q R g b t u) (q
+  : Equation Z) :
     (passQ P Q f a s (passQ Q R g b t q)).AgreesOn
       (passQ P R (g ∘ f) (a * (b ∘ f)) s q) s := by
   have h₁ := Equation.pullW_frameW h.uds h.udt (h.so.of_le le_top) h.maps
@@ -109,7 +108,8 @@ end Eq
 section X
 
 /-- Pull and gauge a configuration. -/
-@[expose] def passX (P : Bundle X SpinGaugeGroup) (Q : Bundle Y SpinGaugeGroup) (f : X → Y) (a : X → SpinGaugeGroup)
+@[expose] def passX (P : Bundle X SpinGaugeGroup) (Q : Bundle Y SpinGaugeGroup) (f : X → Y) (a
+  : X → SpinGaugeGroup)
     (s : Set X) (z : Configuration Y) : Configuration X :=
   (Q.pull f).actWithin P a (Configuration.pullW f z s) s
 
@@ -139,7 +139,8 @@ lemma DomainMap.passX_mono (h : DomainMap P Q f a s t) {r : Set X} (hr : UniqueD
   intro x hx
   have hm : s ∈ 𝓝[r] x := mem_of_superset self_mem_nhdsWithin hrs
   exact (Bundle.actWithin_mono hx hr h.uds hm ((h.hom x (hrs hx)).of_le le_top) _).trans <|
-    Bundle.actWithin_inj.mpr (Configuration.pullW_mono hx hr h.uds hm ((h.so x (hrs hx)).of_le le_top) z)
+    Bundle.actWithin_inj.mpr (Configuration.pullW_mono hx hr h.uds hm ((h.so x (hrs hx)).of_le
+      le_top) z)
 
 omit [RegularModel Y ⊤] in
 lemma passX_congr (hf : EqOn f f' s) (ha : EqOn a a' s) (z : Configuration Y) :
@@ -168,9 +169,9 @@ end X
 end Yamabe.TorusCap.Boundary.Collar.RestrictionCalculus
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Compatibility of collar restriction with framed inclusion
@@ -183,7 +184,6 @@ Therefore these compositions induce the same transport of equations
 and configurations there.
 -/
 
-set_option autoImplicit false
 
 public noncomputable section
 namespace Yamabe.TorusCap.Boundary.Collar.RestrictionCalculus
@@ -263,7 +263,8 @@ structure DegreeComparison (t : Tube X Tor3) (P : FramedBundle X Tor3 G)
 variable {P : FramedBundle X Tor3 G} {Q : FramedBundle Y Tor3 G} {a : X → G}
 
 omit [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ EY]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤]
+      [FiniteDimensional ℝ EY]
     [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y]
     [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤] [LieGroup G] in
 lemma DegreeComparison.frame (h : DegreeComparison t P w Q f a) :
@@ -273,12 +274,15 @@ lemma DegreeComparison.frame (h : DegreeComparison t P w Q f a) :
   rw [← h.fr p hp, mul_inv_rev, mul_assoc, inv_mul_cancel, mul_one]
 
 omit [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ EY] [MeasurableSpace Y]
-    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ EY]
+      [MeasurableSpace Y]
+    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y]
+      [Unparameterized Y]
     [LieGroup G] in
 lemma DegreeComparison.pass (h : DegreeComparison t P w Q f a) :
     DomainMap P.bundle Q.bundle f a univ univ :=
-  ⟨uniqueDiffOnLeaves_univ, uniqueDiffOnLeaves_univ, h.hP.regular_bundle.regularOn, h.hQ.regular_bundle.regularOn, h.sm.smoothOn, mapsTo_univ _ _, h.gauge.smoothBundleMapOn⟩
+  ⟨uniqueDiffOnLeaves_univ, uniqueDiffOnLeaves_univ, h.hP.regular_bundle.regularOn,
+    h.hQ.regular_bundle.regularOn, h.sm.smoothOn, mapsTo_univ _ _, h.gauge.smoothBundleMapOn⟩
 
 venues L EL
 venues R ER
@@ -292,17 +296,20 @@ omit [FiniteDimensional ℝ EY] [MeasurableSpace Y] [T2Space Y] [SecondCountable
     [LocallyCompactSpace R] [BorelSpace R] [Unparameterized R] in
 lemma linkLeft (hg : g.Regular) (hs : s.Compatible g) :
     DegreeComparison g.leftTube s.left g.tube s.whole g.left s.identifyLeft :=
-  ⟨hg.regular_leftTube, hs.left, hg.tube, hs.whole, hg.smooth_left, hg.invertible_left, hs.regular_left_map,
+  ⟨hg.regular_leftTube, hs.left, hg.tube, hs.whole, hg.smooth_left, hg.invertible_left,
+    hs.regular_left_map,
     fun _ hp => (g.leftTube_dom.mp hp).1, fun _ hp => g.left_emb hp, hs.left_frame⟩
 
 omit [FiniteDimensional ℝ EY] [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y]
-    [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] [LieGroup G] [MeasurableSpace L] [T2Space L]
+    [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] [LieGroup G] [MeasurableSpace L]
+      [T2Space L]
     [SecondCountableTopology L] [LocallyCompactSpace L] [BorelSpace L] [Unparameterized L]
     [FiniteDimensional ℝ ER] [MeasurableSpace R] [T2Space R] [SecondCountableTopology R]
     [LocallyCompactSpace R] [BorelSpace R] [Unparameterized R] in
 lemma linkRight (hg : g.Regular) (hs : s.Compatible g) :
     DegreeComparison g.rightTube s.right g.tube s.whole g.right s.identifyRight :=
-  ⟨hg.regular_rightTube, hs.right, hg.tube, hs.whole, hg.smooth_right, hg.invertible_right, hs.regular_right_map,
+  ⟨hg.regular_rightTube, hs.right, hg.tube, hs.whole, hg.smooth_right, hg.invertible_right,
+    hs.regular_right_map,
     fun _ hp => (g.rightTube_dom.mp hp).1, fun _ hp => g.right_emb hp, hs.right_frame⟩
 
 end Incl
@@ -316,11 +323,14 @@ omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompact
     [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] [FiniteDimensional ℝ EY] in
 lemma DegreeComparison.good (h : DegreeComparison t P w Q f a) (hq : q.RegularBackground Q.bundle) :
     (passQ P.bundle Q.bundle f a univ q).RegularBackground P.bundle :=
-  (hq.pull h.sm h.iso h.hQ.regular_bundle).frame (h.hQ.regular_bundle.pull h.sm) h.hP.regular_bundle h.gauge
+  (hq.pull h.sm h.iso h.hQ.regular_bundle).frame (h.hQ.regular_bundle.pull h.sm)
+    h.hP.regular_bundle h.gauge
 
 omit [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ EY] [MeasurableSpace Y]
-    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ EY]
+      [MeasurableSpace Y]
+    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y]
+      [Unparameterized Y] in
 lemma DegreeComparison.standardOnCollar (h : DegreeComparison t P w Q f a)
     (hq : StandardEquation w Q q) :
     StandardEquation t P (passQ P.bundle Q.bundle f a univ q) :=
@@ -332,8 +342,10 @@ lemma DegreeComparison.standardOnCollar (h : DegreeComparison t P w Q f a)
 end Eq
 
 omit [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ EY] [MeasurableSpace Y]
-    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ EY]
+      [MeasurableSpace Y]
+    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y]
+      [Unparameterized Y] in
 lemma DegreeComparison.cut {P : FramedBundle X Tor3 SpinGaugeGroup}
     {Q : FramedBundle Y Tor3 SpinGaugeGroup} {a : X → SpinGaugeGroup}
     (h : DegreeComparison t P w Q f a) (z : Configuration Y) :
@@ -347,4 +359,4 @@ end Yamabe.TorusCap.Boundary.Collar.RestrictionCalculus
 
 end
 
-end OAI
+end ExoticFourSphere

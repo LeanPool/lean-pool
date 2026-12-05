@@ -21,8 +21,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.ConfigurationPullback
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.Families
 
-namespace OAI
-
 /-!
 # The old slope degree
 
@@ -40,11 +38,13 @@ whenever integrality holds. They transport to the surgery equation
 by island homotopy.
 -/
 
+namespace ExoticFourSphere
+
 namespace Yamabe.TorusCap.Marking.OpeningConstruction
 
-open Yamabe.Manifolds Yamabe.Monopole Yamabe.Clutching.MarkedFillings Yamabe.Clutching Yamabe.Fredholm Yamabe.TorusCap.Chambers
+open Yamabe.Manifolds Yamabe.Monopole Yamabe.Clutching.MarkedFillings Yamabe.Clutching
+  Yamabe.Fredholm Yamabe.TorusCap.Chambers
 open scoped Yamabe.NormedInstances
-set_option autoImplicit false
 
 theorem root {t : TorusAngles} (ht : t ∈ labels₂) :
     DiagonalTorus.gauge t.diag ^ Slope.old.nat = GaugeGroup.z :=
@@ -59,7 +59,8 @@ theorem only_active {t : TorusAngles} (ht : t ∈ labels₂)
 
 venue X (Rn 4)
 variable [Boundaryless X] [CompactSpace X]
-variable {o : Orientation X} {P : Bundle X SO4} {j : DiskBundle → X} {r : DiskBundle → SO4} {q : Equation X}
+variable {o : Orientation X} {P : Bundle X SO4} {j : DiskBundle → X} {r : DiskBundle → SO4} {q
+  : Equation X}
 
 section Orbit
 
@@ -69,7 +70,8 @@ variable {W : Bundle X SpinGaugeGroup → Configuration X → Prop} {B B' : Bund
   (hj : Smooth ⊤ j)
 include s hj
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X]
     [Boundaryless X] [CompactSpace X] in
 theorem deck_marked (hw : W B (B.act B h z)) :
     marked .old active₂ j B v (W B) (B.act B h z) := by
@@ -81,7 +83,8 @@ theorem deck_marked (hw : W B (B.act B h z)) :
     (gauge_capGauge hj s.good s.good s.isMark s.isMark g₁)
     (t := active₂) (s.wind.symm ▸ Label.permits_active)).mpr s.marked.2
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X]
     [Boundaryless X] [CompactSpace X] in
 /-- The second point is distinct even modulo the cut. -/
 theorem distinct (full : IsolatedLocus q B Set.univ (W B))
@@ -101,13 +104,15 @@ theorem distinct (full : IsolatedLocus q B Set.univ (W B))
     (gauge_capGauge hj s.good s.good s.isMark s.isMark (hg.of_le le_top))).mpr cut
   exact Label.centralInvolution_ne_one (congrArg Prod.fst (s.wind.symm.trans wind))
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X]
     [Boundaryless X] [CompactSpace X] in
 /-- Any marked orbit, allowing also another marked bundle with any old label,
 comes from one of the two canonical points by an isomorphism respecting the
 marking up to homotopy. Its label must be active. -/
 theorem classify {t : TorusAngles} (ht : t ∈ labels₂)
-    (hB' : B'.Regular ⊤) (hr' : B'.rotationBundle = P) (hc' : charge o B'.adjointGaugeBundle = target)
+    (hB' : B'.Regular ⊤) (hr' : B'.rotationBundle = P) (hc' : charge o B'.adjointGaugeBundle
+      = target)
     (hv' : IsMark j r B' v') (y : Configuration X) (hy : SolutionSet q B' y)
     (hm : marked .old t j B' v' (W B') y) :
     t = active₂ ∧ ∃ g, B.Gauge B' ⊤ g ∧ HomotopicToOne (capGauge j v v' g) ∧
@@ -138,7 +143,8 @@ theorem classify {t : TorusAngles} (ht : t ∈ labels₂)
       Label.windingPair_inv hg₀, w, s.wind, mul_inv_cancel]
   · have b₁ : B.Regular 1 := s.good.of_le le_top
     rw [← Bundle.act_mul b₁ b₁ (hB'.of_le le_top)
-      (s.gauge.smoothBundleMap.of_le le_top) (new.smoothBundleMap.of_le le_top), inv_mul_cancel_right]
+      (s.gauge.smoothBundleMap.of_le le_top) (new.smoothBundleMap.of_le le_top),
+        inv_mul_cancel_right]
 
 omit [BorelSpace X] in
 theorem degree (hq : q.RegularBackground B.rotationBundle)
@@ -150,7 +156,8 @@ theorem degree (hq : q.RegularBackground B.rotationBundle)
   unfold count?
   split
   · rename_i hi
-    exact count_two s.good hq (isOpenGaugeCondition_gaugeSubgroup hj s.good s.isMark) hi marked_island
+    exact count_two s.good hq (isOpenGaugeCondition_gaugeSubgroup hj s.good s.isMark) hi
+      marked_island
       z (B.act B h z) s.sol s.marked (deck_marked s hj hw)
       s.regular (distinct s hj full)
       (fun y hy hm =>
@@ -203,12 +210,14 @@ section Path
 variable (d : Opening o P j r q) (hP : P.Regular ⊤)
     (hj : Smooth ⊤ j)
     {t : TorusAngles} (ht : t ∈ labels₂)
-    {B : Bundle X SpinGaugeGroup} (hB : B.Regular ⊤) (hr : B.rotationBundle = P) (hc : charge o B.adjointGaugeBundle = target)
+    {B : Bundle X SpinGaugeGroup} (hB : B.Regular ⊤) (hr : B.rotationBundle = P) (hc
+      : charge o B.adjointGaugeBundle = target)
     {v : DiskBundle → SpinGaugeGroup} (hv : IsMark j r B v)
 
 include d hP hr
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X]
     [Boundaryless X] [CompactSpace X] in
 theorem good (a : ℝ) : (d.path a).RegularBackground B.rotationBundle := by
   rw [hr]
@@ -216,7 +225,8 @@ theorem good (a : ℝ) : (d.path a).RegularBackground B.rotationBundle := by
 
 include hj ht hB hc hv
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X]
     [Boundaryless X] [CompactSpace X] in
 theorem marked_path :
     IsolatedFamily d.path (Set.Icc 0 1) B (gaugeSubgroup j v)
@@ -241,7 +251,8 @@ theorem identify {B₀ : Bundle X SpinGaugeGroup} {v₀ : DiskBundle → SpinGau
       (marked .old t j B v (fun _ => True))).getD 0 ≠ 0) :
     t = active₂ ∧ EquivalentMarkings j B₀ v₀ B v := by
   rw [slide d hP hj ht hB hr hc hv] at hn
-  obtain ⟨y, hy, hm⟩ := occupied hB (good d hP hr 0) (isOpenGaugeCondition_gaugeSubgroup hj hB hv) hn
+  obtain ⟨y, hy, hm⟩ := occupied hB (good d hP hr 0) (isOpenGaugeCondition_gaugeSubgroup hj hB
+    hv) hn
   obtain ⟨e, g, hg, cut, -⟩ := classify s hj ht hB hr hc hv y hy hm
   exact ⟨e, g, hg.of_le le_top, cut⟩
 
@@ -250,7 +261,8 @@ end Path
 omit [BorelSpace X] in
 public theorem inactive (d : Opening o P j r q) (hP : P.Regular ⊤) (hj : Smooth ⊤ j)
     {t : TorusAngles} (ht : t ∈ labels₂) (hn : t ≠ active₂)
-    {B : Bundle X SpinGaugeGroup} (hB : B.Regular ⊤) (hr : B.rotationBundle = P) (hc : charge o B.adjointGaugeBundle = target)
+    {B : Bundle X SpinGaugeGroup} (hB : B.Regular ⊤) (hr : B.rotationBundle = P) (hc
+      : charge o B.adjointGaugeBundle = target)
     {v : DiskBundle → SpinGaugeGroup} (hv : IsMark j r B v) :
     (count? q B (gaugeSubgroup j v)
       (marked .old t j B v (fun _ => True))).getD 0 = 0 := by
@@ -265,7 +277,8 @@ public theorem active (d : Opening o P j r q) (hP : P.Regular ⊤) (hj : Smooth 
       (count? q B (gaugeSubgroup j v)
         (marked .old active₂ j B v (fun _ => True))).getD 2 = 2 ∧
       ∀ (B' : Bundle X SpinGaugeGroup) (v' : DiskBundle → SpinGaugeGroup),
-        B'.Regular ⊤ → B'.rotationBundle = P → charge o B'.adjointGaugeBundle = target → IsMark j r B' v' →
+        B'.Regular ⊤ → B'.rotationBundle = P → charge o B'.adjointGaugeBundle = target →
+          IsMark j r B' v' →
         (count? q B' (gaugeSubgroup j v')
           (marked .old active₂ j B' v' (fun _ => True))).getD 0 ≠ 0 →
         EquivalentMarkings j B v B' v' := by
@@ -285,9 +298,9 @@ public theorem active (d : Opening o P j r q) (hP : P.Regular ⊤) (hj : Smooth 
 
 end Yamabe.TorusCap.Marking.OpeningConstruction
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 
@@ -295,19 +308,20 @@ namespace Yamabe.TorusCap.Marking
 
 open Yamabe.Manifolds Yamabe.Monopole Yamabe.Clutching.MarkedFillings
 open scoped Yamabe.NormedInstances
-set_option autoImplicit false
 
 open Yamabe.Clutching Yamabe.Fredholm Yamabe.TorusCap.Chambers
 
 venue X (Rn 4)
 variable [Boundaryless X] [CompactSpace X]
-variable {o : Orientation X} {P : Bundle X SO4} {j : DiskBundle → X} {r : DiskBundle → SO4} {q : Equation X}
+variable {o : Orientation X} {P : Bundle X SO4} {j : DiskBundle → X} {r : DiskBundle → SO4} {q
+  : Equation X}
 
 omit [BorelSpace X] in
 /-- On inactive labels, zero count if defined. -/
 theorem Opening.inactive (d : Opening o P j r q) (hP : P.Regular ⊤) (hj : Smooth ⊤ j)
     {t : TorusAngles} (ht : t ∈ labels₂) (hn : t ≠ active₂)
-    {B : Bundle X SpinGaugeGroup} (hB : B.Regular ⊤) (hr : B.rotationBundle = P) (hc : charge o B.adjointGaugeBundle = target)
+    {B : Bundle X SpinGaugeGroup} (hB : B.Regular ⊤) (hr : B.rotationBundle = P) (hc
+      : charge o B.adjointGaugeBundle = target)
     {v : DiskBundle → SpinGaugeGroup} (hv : IsMark j r B v) :
     (count? q B (gaugeSubgroup j v)
       (marked .old t j B v (fun _ => True))).getD 0 = 0 :=
@@ -322,7 +336,8 @@ theorem Opening.active (d : Opening o P j r q) (hP : P.Regular ⊤) (hj : Smooth
       (count? q B (gaugeSubgroup j v)
         (marked .old active₂ j B v (fun _ => True))).getD 2 = 2 ∧
       ∀ (B' : Bundle X SpinGaugeGroup) (v' : DiskBundle → SpinGaugeGroup),
-        B'.Regular ⊤ → B'.rotationBundle = P → charge o B'.adjointGaugeBundle = target → IsMark j r B' v' →
+        B'.Regular ⊤ → B'.rotationBundle = P → charge o B'.adjointGaugeBundle = target →
+          IsMark j r B' v' →
         (count? q B' (gaugeSubgroup j v')
           (marked .old active₂ j B' v' (fun _ => True))).getD 0 ≠ 0 →
         EquivalentMarkings j B v B' v' :=
@@ -332,4 +347,4 @@ end Yamabe.TorusCap.Marking
 
 end
 
-end OAI
+end ExoticFourSphere

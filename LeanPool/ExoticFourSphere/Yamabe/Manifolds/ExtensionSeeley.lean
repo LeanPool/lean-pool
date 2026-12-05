@@ -13,8 +13,6 @@ import Mathlib.LinearAlgebra.Vandermonde
 import Mathlib.Analysis.Normed.Operator.Prod
 import Mathlib.Analysis.Calculus.TangentCone.Prod
 
-namespace OAI
-
 /-!
 # The local extension engine
 
@@ -35,6 +33,8 @@ finite; no completeness of the codomain is needed.
 
 See `Face.parametric_reflect` for a statement with the geometric domain conditions.
 -/
+
+namespace ExoticFourSphere
 
 /-!
 # A signed measure on a discrete sequence of negative numbers
@@ -190,7 +190,8 @@ namespace Face
 variable (D : Face E) {x : E}
 
 def vertical : E →ᴬ[ℝ] E :=
-  ((ContinuousLinearMap.id ℝ ℝ).smulRight D.transverseVector).toContinuousAffineMap.comp D.heightFunction
+  ((ContinuousLinearMap.id ℝ ℝ).smulRight D.transverseVector).toContinuousAffineMap.comp
+    D.heightFunction
 
 def sample (b : ℝ) : E →ᴬ[ℝ] E :=
   ContinuousAffineMap.id ℝ E + (b - 1) • D.vertical
@@ -201,7 +202,8 @@ theorem sample_eq (b : ℝ) (x : E) :
 
 theorem heightFunction_sample (b : ℝ) (x : E) : D.heightFunction
     (D.sample b x) = b * D.heightFunction x := by
-  have step (w : E) : D.heightFunction (w + x) = D.heightFunction.contLinear w + D.heightFunction x := D.heightFunction.map_vadd _ _
+  have step (w : E) : D.heightFunction (w + x) = D.heightFunction.contLinear w
+    + D.heightFunction x := D.heightFunction.map_vadd _ _
   rw [sample_eq, add_comm, step, map_smul, D.deriv_heightFunction, smul_eq_mul]
   ring
 
@@ -227,7 +229,8 @@ theorem lift_bound : ∃ C : ℝ, 0 ≤ C ∧ ∀ b : ℝ, 1 ≤ |b| →
   refine ⟨max (‖A‖ + ‖D.vertical.contLinear‖) ‖D.heightFunction.contLinear‖, by positivity, ?_⟩
   intro b hb
   change ‖(D.sample b).contLinear.prod (b^2 • D.heightFunction.contLinear)‖ ≤ _
-  rw [ContinuousLinearMap.opNorm_prod, Prod.norm_def, sample_linear, norm_smul, Real.norm_eq_abs, abs_pow,
+  rw [ContinuousLinearMap.opNorm_prod, Prod.norm_def, sample_linear, norm_smul,
+    Real.norm_eq_abs, abs_pow,
       mul_max_of_nonneg _ _ (sq_nonneg |b|)]
   apply max_le_max _ le_rfl
   rw [mul_add]
@@ -253,10 +256,12 @@ theorem small_height {s : Set ℝ} (hs : s ∈ 𝓝 0) :
     _ < _ := by linarith
   exact lt_of_pow_lt_pow_left₀ _ hr.le he
 
-theorem Face.locality (D : Face E) {x : E} (hx : D.heightFunction x = 0) {s : Set E} (hs : s ∈ 𝓝 x) :
+theorem Face.locality (D : Face E) {x : E} (hx : D.heightFunction x = 0) {s : Set E} (hs
+  : s ∈ 𝓝 x) :
     ∀ᶠ y in 𝓝 x, ∀ b : ℝ, |b^2 * D.heightFunction y| ≤ 2 → D.sample b y ∈ s := by
   have hc : Continuous (fun z : E × ℝ => z.1 + (z.2 - D.heightFunction z.1) • D.transverseVector) :=
-    continuous_fst.add ((continuous_snd.sub (D.heightFunction.continuous.comp continuous_fst)).smul continuous_const)
+    continuous_fst.add ((continuous_snd.sub (D.heightFunction.continuous.comp
+      continuous_fst)).smul continuous_const)
   obtain ⟨u, hu, v, hv, h⟩ := mem_nhds_prod_iff.mp
     (hc.continuousAt (x := (x, 0)) (show s ∈ _ by simpa [hx]))
   have ht := D.heightFunction.continuous.continuousAt (x := x)
@@ -280,12 +285,14 @@ theorem finite_active {t : ℝ} (ht : t ≠ 0) :
       (hi'.trans (by nlinarith [one_le_abs_node i])) (abs_nonneg _)
 
 /-- Integrate a multilinear map on a line by expansion and moments. -/
-theorem hasSum_multi {k : ℕ} (M : MultilinearMap ℝ (fun _ : Fin k => E) F)
+theorem hasSum_multi {k : ℕ} (M : MultilinearMap (RingHom.id ℝ) (fun _ : Fin k => E) F)
     (v w : Fin k → E) :
     HasSum (fun i => weight i • M (node i • v + w)) (M (v + w)) := by
   have term (r : ℝ) (s : Finset (Fin k)) :
       M (s.piecewise (r • v) w) = r ^ s.card • M (s.piecewise v w) := by
-    rw [← Finset.prod_const, ← M.map_piecewise_smul]
+    rw [← Finset.prod_const]
+    change M (s.piecewise (r • v) w) = (∏ _ ∈ s, (RingHom.id ℝ) r) • M (s.piecewise v w)
+    rw [← M.map_piecewise_smul]
     congr 1
     funext j
     by_cases hj : j ∈ s <;> simp [hj]
@@ -310,7 +317,7 @@ theorem Face.hasSum_pull (D : Face E) {k : ℕ} (J : E [×k]→L[ℝ] F) :
     rfl
   simp only [eq]
   conv => arg 2; rw [← e]
-  let M : MultilinearMap ℝ (fun _ : Fin k => E →L[ℝ] E) (E [×k]→L[ℝ] F) :=
+  let M : MultilinearMap (RingHom.id ℝ) (fun _ : Fin k => E →L[ℝ] E) (E [×k]→L[ℝ] F) :=
     (J.compContinuousLinearMapLRight (E := fun _ => E)).toMultilinearMap
   have eqM (z : Fin k → E →L[ℝ] E) : J.compContinuousLinearMap z = M z := rfl
   simp only [eqM]
@@ -515,7 +522,8 @@ lemma hasSum_face (hf : ParametricOn n f u s) (hs : UniqueDiffOn ℝ s)
     (hp : p ∈ u) (hx : x ∈ s) (hx0 : D.heightFunction x = 0) (hk : (k : ℕ∞) ≤ n) :
     HasSum (fun i => D.termJet f s i p x k) (taylorJetWithin f s p x k) := by
   have eq (i) : D.termJet f s i p x k = weight i •
-      (taylorJetWithin f s p x k).compContinuousLinearMap (fun _ => (D.sample (node i)).contLinear) := by
+      (taylorJetWithin f s p x k).compContinuousLinearMap (fun _ =>
+        (D.sample (node i)).contLinear) := by
     rw [termJet, D.lift_face _ hx0, cutJet_face hf hs hp hx hk]
     ext
     rfl
@@ -556,7 +564,8 @@ lemma normal (hf : ParametricOn n f u s) (hs : UniqueDiffOn ℝ s) (hh : D.Sampl
       summable_of_ne_finset_zero (s := I) (fun _ hi => ite_eq_right hi), ?_⟩
     have hb : ∀ᶠ z in 𝓝[u ×ˢ D.below t] (p,x), ∀ i ∈ I, ‖D.termJet f s i z.1 z.2 k‖ ≤ b i :=
       I.eventually_all.mpr fun i _ =>
-        ((term_jet hf hs hh i).continuousOn_coefficients k hk (p,x) ⟨hp,hx⟩).norm (Iic_mem_nhds (lt_add_one _))
+        ((term_jet hf hs hh i).continuousOn_coefficients k hk (p,x) ⟨hp,hx⟩).norm (Iic_mem_nhds
+          (lt_add_one _))
     filter_upwards [hb, (D.heightFunction.continuous.comp continuous_snd).continuousWithinAt hI]
       with z hb' hI' i
     split
@@ -592,7 +601,8 @@ theorem parametric_reflect (hf : ParametricOn n f u s) (hs : UniqueDiffOn ℝ s)
     (hasSum_face hf hs hp (hh.above_subset ⟨hx, hx0.ge⟩) hx0 hk).tsum_eq
   refine ParametricJet.parametric (J := J) ?_ ht
   apply ParametricJet.glue (isClosed_le continuous_const D.heightFunction.continuous)
-    (isClosed_le D.heightFunction.continuous continuous_const) (fun x _ => le_total 0 (D.heightFunction x))
+    (isClosed_le D.heightFunction.continuous continuous_const) (fun x _ =>
+      le_total 0 (D.heightFunction x))
   · exact hpos.congr (fun _ _ _ hx => ite_eq_left hx.2)
       (fun p _ x hx k _ => congrFun (show J p x = _ from ite_eq_left hx.2) k)
   · apply hneg.congr
@@ -615,4 +625,4 @@ end Yamabe.Manifolds.Seeley
 end
 end
 
-end OAI
+end ExoticFourSphere

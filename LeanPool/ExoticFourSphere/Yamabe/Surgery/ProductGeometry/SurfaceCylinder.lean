@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ProductGeometry.ShearCylinder
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Forms
 
-namespace OAI
-
 /-! # Standard forms on the cylinder -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -24,6 +24,7 @@ def dp : Alternating (ℝ×ℝ) ℝ 1 := Alternating.of1 (ContinuousLinearMap.fs
 
 def dt : Alternating (ℝ×ℝ) ℝ 1 := Alternating.of1 (ContinuousLinearMap.snd ℝ ℝ ℝ)
 
+/-- Area defined by `Alternating.scalarWedge dp dt`. -/
 def area : Alternating (ℝ×ℝ) ℝ 2 := Alternating.scalarWedge dp dt
 
 end Cyl
@@ -34,4 +35,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

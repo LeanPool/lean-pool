@@ -10,7 +10,7 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinSD
 
 /-! The quaternionic frame identifies the symbol of the anti-self-dual Dirac block. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Principal symbol: self-dual differential and divergence
@@ -19,7 +19,6 @@ The symbol acts from `Source W` (one-forms) to `Target W` (self-dual + scalar),
 twisted by a value space `W`.
 -/
 
-set_option autoImplicit false
 public noncomputable section
 open scoped RealInnerProductSpace
 
@@ -104,9 +103,11 @@ private theorem complexStructure_eq (i : Fin 3) (x : E4) :
     complexStructure i x = quaternionProduct x (E4.basis i.succ) := rfl
 
 theorem quat_complexStructure (i : Fin 3) (x : E4) :
-    quat (complexStructure i x) = quat x * quat (E4.basis i.succ) := by rw [complexStructure_eq, quaternionProduct_eq]
+    quat (complexStructure i x) = quat x * quat (E4.basis i.succ) := by rw [complexStructure_eq,
+      quaternionProduct_eq]
 
-theorem complexStructure_zero (x : E4) : complexStructure 0 x = E4.mk (-x 1) (x 0) (-x 3) (x 2) := by
+theorem complexStructure_zero (x : E4) : complexStructure 0 x = E4.mk (-x 1) (x 0) (-x 3) (x 2)
+  := by
   apply quat.injective
   rw [quat_complexStructure]
   ext <;> simp
@@ -131,12 +132,15 @@ theorem inner_complexStructure_complexStructure (x : E4) (i j : Fin 3) :
   rw [complexStructure_eq, complexStructure_eq, inner_quaternionProduct, E4.basis, Rn.basis_inner]
   simp
 
-@[simp] theorem inner_complexStructure_left (x : E4) (i : Fin 3) : ⟪complexStructure i x, x⟫ = 0 := by
+@[simp] theorem inner_complexStructure_left (x : E4) (i : Fin 3) : ⟪complexStructure i x, x⟫ = 0
+  := by
   calc
-    _ = ⟪quaternionProduct x (E4.basis i.succ), quaternionProduct x E4.e0⟫ := by rw [complexStructure_eq, quaternionProduct_e0]
+    _ = ⟪quaternionProduct x (E4.basis i.succ), quaternionProduct x E4.e0⟫
+      := by rw [complexStructure_eq, quaternionProduct_e0]
     _ = 0 := by simp [inner_quaternionProduct]
 
-@[simp] theorem inner_complexStructure_right (x : E4) (i : Fin 3) : ⟪x, complexStructure i x⟫ = 0 := by
+@[simp] theorem inner_complexStructure_right (x : E4) (i : Fin 3) : ⟪x, complexStructure i x⟫
+  = 0 := by
   rw [real_inner_comm, inner_complexStructure_left]
 
 theorem sum_inner_complexStructure_smul (x v : E4) :
@@ -184,7 +188,8 @@ private theorem symbol_def (ξ : E4) (a : Source W) :
 
 private def dualAux (ξ : E4) : Target W →L[ℝ] Source W :=
   -(((flat ξ).comp (ContinuousLinearMap.snd ℝ (DualityComponents W) W)) +
-    ∑ i, (flat (complexStructure i ξ)).comp ((DualityComponents.proj i).comp (ContinuousLinearMap.fst ℝ (DualityComponents W) W)))
+    ∑ i, (flat (complexStructure i ξ)).comp ((DualityComponents.proj i).comp
+      (ContinuousLinearMap.fst ℝ (DualityComponents W) W)))
 
 private theorem dualAux_eq (ξ : E4) (b : Target W) :
     dualAux ξ b = -(flat ξ b.2 + ∑ i, flat (complexStructure i ξ) (b.1 i)) := by
@@ -249,4 +254,4 @@ end Yamabe.AntiSelfDual
 
 end
 
-end OAI
+end ExoticFourSphere

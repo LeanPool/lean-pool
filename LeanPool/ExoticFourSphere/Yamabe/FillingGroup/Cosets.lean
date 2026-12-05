@@ -8,10 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.FillingGroup.Presentation
 public import Mathlib.GroupTheory.GroupAction.Quotient
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # Generation of the filled group
 
@@ -21,10 +17,15 @@ corner slope is imposed. This bypasses the longer open-exterior subgroup
 enumeration and only applies to the specified closed filling.
 -/
 
+namespace ExoticFourSphere
+
+@[expose] public section
+
 namespace Yamabe.FillingGroup
 
 variable {G S : Type*} [Group G] [MulAction G S]
 
+/-- Step defined by `r⁻¹ • u`. -/
 def step (u : S) (r : G) : S := r⁻¹ • u
 
 local infixl:70 " ◃ " => step
@@ -223,4 +224,4 @@ end Yamabe.FillingGroup
 
 end
 
-end OAI
+end ExoticFourSphere

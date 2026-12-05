@@ -10,20 +10,21 @@ public import LeanPool.ExoticFourSphere.Yamabe.Rn.Coordinates
 public import Mathlib.Topology.Algebra.Module.Determinant
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 
-namespace OAI
-
 /-!
 Cigar coframe.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.TorusCap
 
 open Manifolds
 open scoped Real
 
+/-- Rot cos defined by `(AddCircle.toCircle u : ℂ).re`. -/
 def rotCos (u : UnitAddCircle) : ℝ := (AddCircle.toCircle u : ℂ).re
+/-- Rot sin defined by `(AddCircle.toCircle u : ℂ).im`. -/
 def rotSin (u : UnitAddCircle) : ℝ := (AddCircle.toCircle u : ℂ).im
 
 /-- Rotation in coordinates 0,1 by u turns CCW. -/
@@ -56,6 +57,7 @@ lemma rot12_apply (u : UnitAddCircle) (v : E4) :
 
 namespace DiskBundle
 
+/-- Abbreviation for `ℂ × ℝ × ℝ`. -/
 abbrev Vec := ℂ × ℝ × ℝ
 
 /-- Reference coframe: NEGATIVE w.r.t. complex × core. -/
@@ -76,14 +78,19 @@ lemma std_symm_apply (w : E4) :
 
 /-- Radial coefficients and torus frame, pointwise. -/
 structure Radial where
+  /-- Mer of `Radial`, of type `ℝ`. -/
   mer : ℝ
+  /-- Vol of `Radial`, of type `ℝ`. -/
   vol : ℝ
+  /-- Frame of `Radial`, of type `(ℝ × ℝ) →L[ℝ] (ℝ × ℝ)`. -/
   frame : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ)
 
 namespace Radial
 variable (d : Radial)
 
+/-- D 0 defined by `if r = 0 then 1 else d.vol`. -/
 def d0 (r : ℝ) : ℝ := if r = 0 then 1 else d.vol
+/-- D 1 defined by `if r = 0 then 1 else d.mer / (2 * π * r)`. -/
 def d1 (r : ℝ) : ℝ := if r = 0 then 1 else d.mer / (2 * π * r)
 
 def d2 : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ) :=
@@ -113,6 +120,7 @@ applying a block shear and scaling, and rotating back. -/
 def coframeMap (w : ℂ × CoreTorus) : Vec →L[ℝ] E4 :=
   rot01 (-arg w.1) ∘L d.block (radius w) ∘L rot01 (arg w.1) ∘L std
 
+/-- Det defined by `d.d0 r * d.d1 r * d.frame.det / 2`. -/
 def det (r : ℝ) : ℝ := d.d0 r * d.d1 r * d.frame.det / 2
 
 end Radial
@@ -125,6 +133,7 @@ def firstLongitudeLength : Slope → ℝ
   | .old => Real.sqrt 3
   | .new => 1
 
+/-- Second longitude length defined by `2 / Real.sqrt 3`. -/
 def secondLongitudeLength : ℝ := 2 / Real.sqrt 3
 
 def delta : Slope → ℝ
@@ -140,6 +149,7 @@ structure Profile (F : ℝ → ℝ) : Prop where
   pos {r} : 0 < r → 0 < F r
   concave : Antitone (deriv F)
 
+/-- Profile defined by `Classical.epsilon (Profile p)`. -/
 def profile : ℝ → ℝ := Classical.epsilon (Profile p)
 
 /-- Gauss curvature (division gives zero at r=0). -/
@@ -166,4 +176,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

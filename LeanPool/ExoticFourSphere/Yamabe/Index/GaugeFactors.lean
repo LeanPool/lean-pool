@@ -8,13 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeCoveringGroup
 import Mathlib.Tactic.FinCases
 
-namespace OAI
-
 /-!
 # Factoring a gauge element by nodes
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Index.GaugeSign
 open Monopole
@@ -53,4 +51,4 @@ lemma commute_nodeFactor {i : Fin 3} {a : CoveringGaugeGroup} (ha : pr i a = 1)
 end
 end Yamabe.Index.GaugeSign
 
-end OAI
+end ExoticFourSphere

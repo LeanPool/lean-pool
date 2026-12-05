@@ -10,7 +10,7 @@ public import LeanPool.ExoticFourSphere.AlgebraicTopology.OpenCell.PuncturedSphe
 
 /-! Two radial maps send opposite sides of a collar to the one-point compactification. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 namespace GeometricTopology.Schoenflies
@@ -20,7 +20,7 @@ abbrev UnitSphere (E : Type*) [NormedAddCommGroup E] := sphere (0 : E) 1
 noncomputable section
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 namespace RadialCollapse
-variable {r : ℝ} (p : 0<r)
+variable {r : ℝ} (p : 0 <r)
 def rate (r : ℝ) (t : Ray) : ℝ := (r-t.val)/r
 def inward (r : ℝ) (x : UnitSphere E × Ray) : OnePoint E :=
   OnePoint.some (max 0 (rate r x.2) • x.1.val)
@@ -31,7 +31,7 @@ omit [NormedSpace ℝ E] in
 theorem continuous_inward : Continuous
     (@inward E _ _ r) := by unfold inward rate; refine OnePoint.continuous_coe.comp ?_; fun_prop
 include p
-lemma rate_pos {t : Ray} (e : t.val<r) : 0 < rate r t := div_pos (sub_pos.mpr e) p
+lemma rate_pos {t : Ray} (e : t.val <r) : 0 < rate r t := div_pos (sub_pos.mpr e) p
 lemma rate_le_one (t : Ray) : rate r t ≤ 1 := (div_le_one p).mpr (sub_le_self _ t.prop)
 lemma eq_zero_of_rate_eq_one (t : Ray) (e : 1 = rate r t) : t.val = 0 := by
  rw [rate, eq_div_iff (ne_of_gt p)] at e; linarith
@@ -50,7 +50,8 @@ theorem continuous_outward : Continuous (@outward E _ _ r) := by
        · refine Continuous.continuousAt ?_; unfold rate; fun_prop
        exact (rate_pos p h).ne'
      fun_prop
-   filter_upwards [((isOpen_lt (f := fun z : UnitSphere E × Ray => z.2.val) (by fun_prop) continuous_const).mem_nhds h)] with x hx
+   filter_upwards [((isOpen_lt (f := fun z : UnitSphere E × Ray =>
+     z.2.val) (by fun_prop) continuous_const).mem_nhds h)] with x hx
    exact ite_eq_left hx
  unfold ContinuousAt Tendsto
  rw [show outward r z = OnePoint.infty from ite_eq_right h]
@@ -72,7 +73,8 @@ theorem continuous_outward : Continuous (@outward E _ _ r) := by
  · apply Or.inl; apply mem_image_of_mem
    intro k
    have q := mem_closedBall_zero_iff.mp (e k)
-   rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by exact inv_pos.mpr (rate_pos p H)), norm_eq_one, mul_one] at q
+   rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by exact inv_pos.mpr (rate_pos p H)),
+     norm_eq_one, mul_one] at q
    change rate r x.2<1/d at hx
    have I : d<(rate r x.2)⁻¹ := by
      rw [← one_div, lt_div_iff₀ (rate_pos p H), mul_comm]
@@ -80,9 +82,11 @@ theorem continuous_outward : Continuous (@outward E _ _ r) := by
    exact q.not_gt (lt_trans u I)
  exact Or.inr rfl
 
-@[simp] theorem outward_zero (x : UnitSphere E) : outward r (x, ⟨0, (show (0 : ℝ) ≤ 0 from le_rfl)⟩) = OnePoint.some x.val := by
+@[simp] theorem outward_zero (x : UnitSphere E) : outward r (x, ⟨0, (show (0 : ℝ)
+  ≤ 0 from le_rfl)⟩) = OnePoint.some x.val := by
  simp [outward, p, rate, p.ne']
-@[simp] theorem inward_zero (x : UnitSphere E) : inward r (x, ⟨0, (show (0 : ℝ) ≤ 0 from le_rfl)⟩) = OnePoint.some x.val := by
+@[simp] theorem inward_zero (x : UnitSphere E) : inward r (x, ⟨0, (show (0 : ℝ)
+  ≤ 0 from le_rfl)⟩) = OnePoint.some x.val := by
  simp [inward, rate, p.ne']
 theorem constant_tail_inward (x : UnitSphere E × Ray) (h : r ≤ x.2.val) :
     inward r x = OnePoint.some (0 : E) := by
@@ -105,24 +109,27 @@ theorem formula_inward (x : UnitSphere E × Ray) (e : inward r x ≠ OnePoint.so
  exact (e (constant_tail_inward p x (not_lt.mp h))).elim
 
 omit p in
-theorem polar_unique {x y : UnitSphere E} {a b : ℝ} (ha : 0<a) (hb : 0<b)
+theorem polar_unique {x y : UnitSphere E} {a b : ℝ} (ha : 0 <a) (hb : 0 <b)
     (k : a • x.val = b • y.val) :
     a = b ∧ x = y := by
  have s := congrArg norm k
- rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos ha, abs_of_pos hb, norm_eq_one, norm_eq_one, mul_one, mul_one] at s
+ rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos ha, abs_of_pos hb,
+   norm_eq_one, norm_eq_one, mul_one, mul_one] at s
  rcases s with rfl
  exact ⟨rfl, Subtype.ext (smul_right_injective E ha.ne' k)⟩
 
 theorem outward_inj {x y : UnitSphere E × Ray} (e : outward r x = outward r y)
     (n : outward r x ≠ OnePoint.infty) : x = y := by
  obtain ⟨Q, w⟩ := formula_outward x n; obtain ⟨P, u⟩ := formula_outward y (e ▸ n)
- obtain ⟨j, k⟩ := polar_unique (inv_pos.mpr (rate_pos p w)) (inv_pos.mpr (rate_pos p u)) (OnePoint.coe_injective
+ obtain ⟨j, k⟩ := polar_unique (inv_pos.mpr (rate_pos p w)) (inv_pos.mpr (rate_pos p u))
+   (OnePoint.coe_injective
     (Q.symm.trans (e.trans P)))
  exact Prod.ext k (rate_injective p (inv_injective j))
 theorem inward_inj {x y : UnitSphere E × Ray} (e : inward r x = inward r y)
     (n : inward r x ≠ OnePoint.some (0 : E)) : x = y := by
  obtain ⟨Q, w⟩ := formula_inward p x n; obtain ⟨P, u⟩ := formula_inward p y (e ▸ n)
- obtain ⟨j, k⟩ := polar_unique (rate_pos p w) (rate_pos p u) (OnePoint.coe_injective (Q.symm.trans (e.trans P)))
+ obtain ⟨j, k⟩ := polar_unique (rate_pos p w) (rate_pos p u) (OnePoint.coe_injective
+   (Q.symm.trans (e.trans P)))
  exact Prod.ext k (rate_injective p j)
 omit p in
 theorem inward_ne_infty (x : UnitSphere E × Ray) : inward r x ≠ OnePoint.infty :=
@@ -134,20 +141,24 @@ theorem outward_ne_zero (x : UnitSphere E × Ray) : outward r x ≠ OnePoint.som
  exact norm_pos_iff.mp (by rw [norm_eq_one]; exact zero_lt_one)
 
 theorem overlap {x y : UnitSphere E × Ray} (e : outward r x = inward r y) :
-  ∃ u : UnitSphere E, x = (u, ⟨0, (show (0 : ℝ) ≤ 0 from le_rfl)⟩) ∧ y = (u, ⟨0, (show (0 : ℝ) ≤ 0 from le_rfl)⟩) := by
+  ∃ u : UnitSphere E, x = (u, ⟨0, (show (0 : ℝ) ≤ 0 from le_rfl)⟩) ∧ y = (u, ⟨0, (show (0 : ℝ)
+    ≤ 0 from le_rfl)⟩) := by
  obtain ⟨Q, w⟩ := formula_outward x (e ▸ inward_ne_infty y)
  obtain ⟨P, v⟩ := formula_inward p y (e ▸ outward_ne_zero p x)
  obtain ⟨j, k⟩ := polar_unique (inv_pos.mpr (rate_pos p w)) (rate_pos p v) (OnePoint.coe_injective
     (Q.symm.trans (e.trans P)))
- have R : 1 ≤ (rate r x.2)⁻¹ := (by rw [← one_div]; exact (le_div_iff₀ (rate_pos p w)).mpr (by simpa using rate_le_one p x.2))
+ have R : 1 ≤ (rate r x.2)⁻¹ := (by rw [← one_div]; exact (le_div_iff₀ (rate_pos p w)).mpr (by
+   simpa using rate_le_one p x.2))
  have s : rate r y.2 = 1 := le_antisymm (rate_le_one p _) (j ▸ R)
  rw [s, inv_eq_one] at j
- exact ⟨_, Prod.ext k (Subtype.ext (eq_zero_of_rate_eq_one p _ j.symm)), Prod.ext rfl (Subtype.ext (eq_zero_of_rate_eq_one p _ s.symm))⟩
+ exact ⟨_, Prod.ext k (Subtype.ext (eq_zero_of_rate_eq_one p _ j.symm)),
+   Prod.ext rfl (Subtype.ext (eq_zero_of_rate_eq_one p _ s.symm))⟩
 
-def direction {x : E} (h : 0<‖x‖) : UnitSphere E :=
- ⟨‖x‖⁻¹ • x, mem_sphere_zero_iff_norm.mpr (by rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by positivity), inv_mul_cancel₀ h.ne'])⟩
+def direction {x : E} (h : 0 <‖x‖) : UnitSphere E :=
+ ⟨‖x‖⁻¹ • x, mem_sphere_zero_iff_norm.mpr (by rw [norm_smul, Real.norm_eq_abs,
+   abs_of_nonneg (by positivity), inv_mul_cancel₀ h.ne'])⟩
 omit p in
-theorem norm_smul_direction {x : E} (h : 0<‖x‖) : ‖x‖ • (direction h).val = x := by
+theorem norm_smul_direction {x : E} (h : 0 <‖x‖) : ‖x‖ • (direction h).val = x := by
  rw [direction, smul_smul, mul_inv_cancel₀ h.ne', one_smul]
 
 theorem inward_or_outward [Nonempty (UnitSphere E)] (v : OnePoint E) :
@@ -158,7 +169,8 @@ theorem inward_or_outward [Nonempty (UnitSphere E)] (v : OnePoint E) :
    rcases le_or_gt ‖x‖ 1 with q|q
    · apply Or.inr
      by_cases b : x = 0
-     · subst x; exact ⟨(Classical.arbitrary (UnitSphere E), ⟨r, p.le⟩), constant_tail_inward p _ le_rfl⟩
+     · subst x; exact ⟨(Classical.arbitrary (UnitSphere E), ⟨r, p.le⟩),
+       constant_tail_inward p _ le_rfl⟩
      let u := norm_pos_iff.mpr b
      let t := 1-‖x‖
      let y : UnitSphere E × Ray := (direction u, ⟨r*t, mul_nonneg p.le (sub_nonneg.mpr q)⟩)
@@ -167,7 +179,9 @@ theorem inward_or_outward [Nonempty (UnitSphere E)] (v : OnePoint E) :
      rw [inward, this, max_eq_right u.le, show y.1 = direction u from rfl, norm_smul_direction]
    let u := zero_lt_one.trans q
    let t := 1-‖x‖⁻¹
-   have w : 0 < t := by apply sub_pos.mpr; simpa [← one_div] using one_div_lt_one_div_of_lt (zero_lt_one (α := ℝ)) q
+   have w : 0 < t := by
+     apply sub_pos.mpr
+     simpa [← one_div] using one_div_lt_one_div_of_lt (zero_lt_one (α := ℝ)) q
    let y : UnitSphere E × Ray := (direction u, ⟨r*t, (mul_pos p w).le⟩)
    refine Or.inl ⟨y,?_⟩
    have : rate r y.2 =‖x‖⁻¹ := by change (r-r*(1-‖x‖⁻¹))/r = _; field_simp; ring
@@ -181,4 +195,4 @@ end GeometricTopology.Schoenflies
 
 end
 
-end OAI
+end ExoticFourSphere

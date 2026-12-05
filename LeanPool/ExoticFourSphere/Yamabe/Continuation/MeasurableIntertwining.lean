@@ -9,14 +9,14 @@ public import Mathlib.MeasureTheory.Measure.Real
 public import Mathlib.MeasureTheory.Measure.OpenPos
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 
-namespace OAI
-
 /-!
 # Intertwining in measure
 
 A distance by matching data on a measure space, up to action by a compact group and
 a small exceptional set. At distance zero a single match works almost everywhere.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -28,6 +28,7 @@ namespace Yamabe.Continuation.PerturbedEquations.Observations
 /-- A pointwise approximate matching criterion for data terms `A`, with sample space
 `S` and matching group `G`. -/
 structure MatchingRule (A S G : Type) [Group G] where
+  /-- Fit of `MatchingRule`, of type `A → A → G → ℝ → S → Prop`. -/
   fit : A → A → G → ℝ → S → Prop
   mono : ∀ {a b g p e e'}, fit a b g e p → e ≤ e' → fit a b g e' p
   refl : ∀ a p, fit a a 1 0 p
@@ -102,7 +103,8 @@ theorem matchingDistance_nonneg : 0 ≤ r.matchingDistance μ a b :=
 
 theorem matchingDistance_zero_of_intertwinesWithin (μ : Measure S) [IsFiniteMeasure μ] {g : G}
     (h : ∀ p, r.fit a b g 0 p) : r.matchingDistance μ a b = 0 :=
-  le_antisymm (near_of_subset g (measureReal_empty (μ := μ)).le (fun p _ => h p)).matchingDistance_le
+  le_antisymm (near_of_subset g (measureReal_empty (μ := μ)).le (fun p _ =>
+    h p)).matchingDistance_le
     matchingDistance_nonneg
 
 variable (r μ) in
@@ -136,7 +138,8 @@ theorem tendsto_matchingDistance {I : Type} {l : Filter I} {u : I → A}
     Tendsto (fun i => r.matchingDistance μ (u i) c) l (𝓝 (r.matchingDistance μ a c)) :=
   Metric.tendsto_nhds.mpr fun _ he =>
     (h _ (half_pos he)).mono fun i hi =>
-      ((r.dist_matchingDistance _ (u i) a c).trans hi.matchingDistance_le).trans_lt (half_lt_self he)
+      ((r.dist_matchingDistance _ (u i) a c).trans hi.matchingDistance_le).trans_lt
+        (half_lt_self he)
 
 /-- Cost zero gives one match working almost everywhere. -/
 theorem ae_intertwinesWithin_of_zero [TopologicalSpace G] [CompactSpace G]
@@ -157,7 +160,7 @@ theorem ae_intertwinesWithin_of_zero [TopologicalSpace G] [CompactSpace G]
     (ENNReal.toReal_le_toReal (measure_ne_top _ _) ENNReal.coe_ne_top).mp (by
       rw [ENNReal.coe_toReal]
       exact hg n)
-  have hae := ae_eventually_notMem ((ENNReal.tsum_le_tsum hbad).trans_lt hfin).ne
+  have hae := ae_eventually_notMem ((tsum_le_tsum hbad).trans_lt hfin).ne
   let l := Ultrafilter.of (atTop : Filter ℕ)
   let k := (l.map g).lim
   have hl : (l : Filter ℕ) ≤ atTop := Ultrafilter.of_le _
@@ -180,7 +183,8 @@ theorem MatchingRule.exists_pivots {A S G : Type} [Group G] (r : MatchingRule A 
     (j : ∀ b, Y b → A)
     (h : ∀ b z, Continuous (fun x => r.matchingDistance μ (j b x) z))
     (fallback : A) :
-    ∃ piv : ℕ → A, ∀ b x z, (∀ n, r.matchingDistance μ (j b x) (piv n) = r.matchingDistance μ z (piv n)) →
+    ∃ piv : ℕ → A, ∀ b x z, (∀ n, r.matchingDistance μ (j b x) (piv n)
+      = r.matchingDistance μ z (piv n)) →
       r.matchingDistance μ (j b x) z = 0 := by
   obtain ⟨s, hs⟩ := exists_surjective_nat (Option (B × ℕ))
   let place (p : B × ℕ) := j p.1 (denseSeq _ p.2)
@@ -237,4 +241,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

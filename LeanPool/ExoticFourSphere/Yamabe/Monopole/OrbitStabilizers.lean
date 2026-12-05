@@ -11,9 +11,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.LiftedGaugeAdjoint
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitWeights
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.MomentMapSharpBound
 
-namespace OAI
-
 /-! Disjointness and stabilizer facts. -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.Monopole.Orbit
@@ -34,7 +34,8 @@ private theorem move_back {i : CalibratedOrbit} {x : Spinor} (hx : x ∈ i.orbit
   obtain ⟨g,rfl⟩ := move hx
   exact ⟨g⁻¹, by rw [map_inv]; exact (gaugeLift g).symm_apply_apply _⟩
 
-private theorem transport {i j : CalibratedOrbit} {x : Spinor} (h : x ∈ i.orbit) (h' : x ∈ j.orbit) :
+private theorem transport {i j : CalibratedOrbit} {x : Spinor} (h : x ∈ i.orbit) (h'
+  : x ∈ j.orbit) :
     ∃ g : CoveringGaugeGroup, gaugeLift g i.v = j.v := by
   obtain ⟨a,ha⟩ := move_back h'
   obtain ⟨b,rfl⟩ := move h
@@ -120,4 +121,4 @@ end Yamabe.Monopole.Orbit
 
 end
 
-end OAI
+end ExoticFourSphere

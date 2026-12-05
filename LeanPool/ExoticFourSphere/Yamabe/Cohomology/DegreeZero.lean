@@ -8,11 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.CohomologyAlgebra
 public import Mathlib.Topology.LocallyConstant.Basic
 
-namespace OAI
-
 /-! Zeroth cohomology and locally constant functions. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 
@@ -44,4 +42,4 @@ end Yamabe.Cohomology.AlexanderSpanier
 
 end
 
-end OAI
+end ExoticFourSphere

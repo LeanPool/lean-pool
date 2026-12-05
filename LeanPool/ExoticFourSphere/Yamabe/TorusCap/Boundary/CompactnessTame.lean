@@ -9,14 +9,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Product
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.CoefficientPair
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 
-namespace OAI
-
 /-!
 # Weighted-coefficient estimate for quadratic forcing
 
  The exponent 4 is the order in
 the base decay on the three-torus. Any order > 3 would do.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -155,7 +155,8 @@ theorem norm_pair_le (u : UnitAddTorus (Fin 3) → E) (k : Fin 3 → ℤ) :
 
 private theorem hasSum_decay {u : UnitAddTorus (Fin 3) → E} {C : ℝ}
     (h : ∀ k, frequencyWeight 4 k * ‖pair3 u k‖ ≤ C) :
-    ∃ D ≤ (∑' k : Fin 3 → ℤ, frequencyWeight (-4) k) * C, HasSum (fun k => ‖hartleyCoefficient u k‖) D := by
+    ∃ D ≤ (∑' k : Fin 3 → ℤ, frequencyWeight (-4) k) * C, HasSum (fun k =>
+      ‖hartleyCoefficient u k‖) D := by
   have h' k : ‖hartleyCoefficient u k‖ ≤ frequencyWeight (-4) k * C := by
     refine (norm_cf_le_pair u k).trans ?_
     rw [frequencyWeight_neg, le_inv_mul_iff₀ (frequencyWeight_pos 4 k)]
@@ -186,7 +187,8 @@ theorem tame_forcing [FiniteDimensional ℝ E]
   obtain ⟨D, hD, hc⟩ := hasSum_decay hdec
   let q := fun x => Q (u x) (u x)
   have hq j : truncW N s j * ‖hartleyCoefficient q j‖ ≤ b * M := by
-    refine (convolution_bound Q hc hN hs (M := M) ?_ (hasSum_hartleyCoefficient_bilin Q hu hu j)).trans ?_
+    refine (convolution_bound Q hc hN hs (M := M) ?_ (hasSum_hartleyCoefficient_bilin Q hu hu
+      j)).trans ?_
     · exact fun i => (mul_le_mul_of_nonneg_left (norm_cf_le_pair u i)
         (truncW_nonneg hN _)).trans (h i)
     · exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hD (by positivity)) hM
@@ -208,4 +210,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

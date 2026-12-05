@@ -7,15 +7,14 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.OrientedPlaneMaps
 
-namespace OAI
+/-! Globalize a two-plane projection. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Globalize a two-plane projection. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -35,18 +34,22 @@ def interpolatedProjection (c s : ℝ) (p : ambientOperators) (d : normalCovecto
 
 lemma interpolatedProjection_one (p : ambientOperators) (d : normalCovectors)
     (n : ProjectedFrame) : interpolatedProjection 0 1 p d n = extraPlaneProjection := by
- unfold interpolatedProjection frameColumn frameRow;erw[zero_smul ℝ (liftedProjection _),zero_smul ℝ ((inl ℝ complexTwoSpace ℂ) ∘L n),zero_smul ℝ (d ∘L fst ℝ complexTwoSpace ℂ),add_zero,one_smul,one_smul,zero_add,zero_add];rfl
+ unfold interpolatedProjection frameColumn frameRow;erw[zero_smul ℝ (liftedProjection
+   _),zero_smul ℝ ((inl ℝ complexTwoSpace ℂ) ∘L n),zero_smul ℝ (d ∘L fst ℝ complexTwoSpace
+   ℂ),add_zero,one_smul,one_smul,zero_add,zero_add];rfl
 lemma interpolatedProjection_zero (p : ambientOperators) (d : normalCovectors)
     (n : ProjectedFrame) : interpolatedProjection 1 0 p d n = liftedProjection p := by
  unfold interpolatedProjection frameColumn frameRow
- erw[one_smul, one_smul, one_smul, zero_smul ℝ (inr ℝ complexTwoSpace ℂ), zero_smul ℝ (snd ℝ complexTwoSpace ℂ), add_zero, add_zero]
+ erw[one_smul, one_smul, one_smul, zero_smul ℝ (inr ℝ complexTwoSpace ℂ),
+   zero_smul ℝ (snd ℝ complexTwoSpace ℂ), add_zero, add_zero]
  refine ContinuousLinearMap.ext fun v =>?_
  change (n (d v.1), (0:ℂ)) + ((p-n ∘L d) v.1,0)=(p v.1,0)
  rw[sub_apply]
  exact Prod.ext (add_sub_cancel ..) (zero_add _)
 
 variable {p : ambientOperators}
-lemma liftedProjection_projection (a : IsProjection p) : IsProjection (liftedProjection p) := fun _ => Prod.ext (a _) rfl
+lemma liftedProjection_projection (a : IsProjection p) : IsProjection (liftedProjection p) :=
+  fun _ => Prod.ext (a _) rfl
 lemma extraPlaneProjection_projection : IsProjection extraPlaneProjection := fun _ => rfl
 
 lemma interpolatedProjection_normalFrame {p : ambientOperators} {d : normalCovectors}
@@ -60,7 +63,8 @@ lemma interpolatedProjection_normalFrame {p : ambientOperators} {d : normalCovec
    change c • d (c • n z) + s • (s • z) = z
    rw[map_smul, a.leftInverse, smul_smul, smul_smul,←add_smul, e, one_smul]
  have w : liftedProjection 0 = 0 := ContinuousLinearMap.ext fun _ => rfl
- erw [w, show c • (0 : stabilizedOperators) = 0 from smul_zero (A := stabilizedOperators) c, add_zero]
+ erw [w, show c • (0 : stabilizedOperators) = 0 from smul_zero (A := stabilizedOperators) c,
+   add_zero]
  exact fun _ => congrArg (frameColumn c s n) (t _)
 
 variable {X : Type}
@@ -76,7 +80,8 @@ lemma extend_projection_field
    (u :∀ y ∈ U, y ∉ range f → M (R y) (T y) ≠ 0)
    [CompactSpace X]
    (r : LeftInverse R f) (o : U ∈ 𝓝ˢ (range f)) :
-   ∃ P : complexTwoSpace → stabilizedOperators, Continuous P ∧ (∀ y, IsProjection (P y)) ∧ (∀ x, P (f x) = liftedProjection (M x)) := by
+   ∃ P : complexTwoSpace → stabilizedOperators, Continuous P ∧ (∀ y, IsProjection (P y)) ∧ (∀ x,
+     P (f x) = liftedProjection (M x)) := by
  have c := isCompact_range (show Continuous f from
    continuous_iff_continuousAt.mpr fun _ => (m _).immersionAt.smoothAt.continuousAt)
  obtain ⟨B, h, z, w⟩ := exists_smooth_cutoff c (p := fun y => y ∈ U) (mem_nhdsSet_iff_forall.mp o)
@@ -93,8 +98,10 @@ lemma extend_projection_field
  let P := fun y => interpolatedProjection (Real.cos (t y)) (Real.sin (t y)) (M (R y)) (d y) (n y)
  have cn : Continuous n := continuous_iff_continuousAt.mpr fun x => (n₁ x).continuousAt
  have cd : Continuous d := continuous_iff_continuousAt.mpr fun x => (d₁ x).continuousAt
- have ct : Continuous t := by unfold t; have cb := continuous_iff_continuousAt.mpr fun y => (h.smoothAt y).continuousAt; fun_prop
- have h0 (y) (i : B y = 1) : P y = liftedProjection (M (R y)) := by simp [P, t, i, interpolatedProjection_zero]
+ have ct : Continuous t := by unfold t; have cb := continuous_iff_continuousAt.mpr fun y =>
+   (h.smoothAt y).continuousAt; fun_prop
+ have h0 (y) (i : B y = 1) : P y = liftedProjection (M (R y)) := by simp [P, t, i,
+   interpolatedProjection_zero]
  have h1 (y) (i : y ∉ tsupport B) : P y = extraPlaneProjection := by
     have g : B y = 0 := image_eq_zero_of_notMem_tsupport i
     simp [P, t, g, interpolatedProjection_one]
@@ -107,7 +114,9 @@ lemma extend_projection_field
      have t0 := ct.continuousAt (x := y)
      have d0 : ContinuousAt (fun x => Real.sin (t x)) y := Real.continuous_sin.continuousAt.comp t0
      have d1 : ContinuousAt (fun x => Real.cos (t x)) y := Real.continuous_cos.continuousAt.comp t0
-     refine ContinuousAt.add (ContinuousAt.clm_comp ?_ ?_) (d1.smul (continuousAt_const.clm_comp <| (this.sub (cn.continuousAt.clm_comp cd.continuousAt)).clm_comp continuousAt_const)) <;> fun_prop
+     refine ContinuousAt.add (ContinuousAt.clm_comp ?_ ?_) (d1.smul (continuousAt_const.clm_comp
+       <| (this.sub (cn.continuousAt.clm_comp cd.continuousAt)).clm_comp continuousAt_const))
+       <;> fun_prop
    exact continuousAt_const.congr <|
       ((isClosed_tsupport B).isOpen_compl.eventually_mem i).mono fun y j => (h1 y j).symm
  · intro y
@@ -115,7 +124,8 @@ lemma extend_projection_field
    · rw[h0 y (interior_subset (s := Z) v)]
      exact liftedProjection_projection (m _).projection
    by_cases i : y ∈ tsupport B
-   · exact interpolatedProjection_normalFrame (q y ⟨i, v⟩) _ _ (by nlinarith [Real.sin_sq_add_cos_sq (t y)])
+   · exact interpolatedProjection_normalFrame (q y ⟨i, v⟩) _ _ (by nlinarith
+     [Real.sin_sq_add_cos_sq (t y)])
    rw[h1 y i]
    exact extraPlaneProjection_projection
  rw[h0 _ (interior_subset (s := Z) (z' <| mem_range_self _)), r x]
@@ -135,12 +145,14 @@ lemma tubularExtension_localDiffeoAt {x : X} (s : LeftInverseGerm f R x) (m : Sm
  have q : differential (tubularExtension R f M) (f x) = 1 := by
    refine ContinuousLinearMap.ext fun v =>?_
    unfold tubularExtension
-   simp only [differentialProc, tangentProjection_apply_vector, s.leftInverse_apply, sub_self, map_zero, u]
+   simp only [differentialProc, tangentProjection_apply_vector, s.leftInverse_apply, sub_self,
+     map_zero, u]
    rw [map_sub]
    have i := normalProjection_leftInverses s.immersionAt s.differential_comp_eq
    erw[i.annihilatesDifferential, sub_zero, add_zero]
    -- unfold only lhs M
-   show _ + (tangentProjection (f x) v - differential f x (differential R (f x) (tangentProjection (f x) v))) = v
+   show _ + (tangentProjection (f x) v - differential f x (differential R (f x)
+     (tangentProjection (f x) v))) = v
    erw[tangentProjection_apply_vector (f x) v]; exact add_sub_cancel ..
  erw[q]; exact iso_one _
 
@@ -153,7 +165,8 @@ lemma exists_thickening [CompactSpace X] (b : Orientation X ℂ) (c : EmbeddingO
  obtain ⟨R, j⟩ := c.exists_leftInverseGerms isCompact_univ
  let M x := normalProjection f x (differential R (f x))
  have snap x := j x (mem_univ _)
- have m x : NormalProjection (M x) f x := normalProjection_leftInverses (snap x).immersionAt (snap x).differential_comp_eq
+ have m x : NormalProjection (M x) f x := normalProjection_leftInverses (snap x).immersionAt
+   (snap x).differential_comp_eq
  have u (x) : SmoothAt M x := by
    have i := (snap x).smoothAt
    have h := (snap x).inverseSmoothAt.differential_smooth
@@ -171,7 +184,8 @@ lemma exists_thickening [CompactSpace X] (b : Orientation X ℂ) (c : EmbeddingO
     have := (snap x).smoothAt
     obtain ⟨g, z⟩ := (t x).inverseGerms
     have s : ContinuousAt (f ∘ R) (f x) := (c.smoothAt _ trivial).continuousAt.comp h.continuousAt
-    filter_upwards[h.eventually, z.leftInverseNear, s.eventually (by rw[Function.comp_apply, rf x]; exact z.leftInverseNear)]
+    filter_upwards[h.eventually, z.leftInverseNear, s.eventually (by rw[Function.comp_apply,
+      rf x]; exact z.leftInverseNear)]
       with y p q j'
     refine ⟨p, (SmoothAt.id _).sub (p.thenComp (c.smoothAt _ trivial)), fun a v =>?_⟩
     have i : tubularExtension R f M y = f (R y) := add_eq_left.mpr v
@@ -200,8 +214,10 @@ lemma exists_thickening [CompactSpace X] (b : Orientation X ℂ) (c : EmbeddingO
     change P (f y) _ = P (f y) _
     rw[eq]
     exact Prod.ext e rfl
- obtain ⟨n, d⟩ := HasProjectedFrame.smoothAt isCompact_univ (fun x _ => (u x).continuousAt.continuousWithinAt) j
- exact ⟨_, fun y => (m y).thickening_normalExtension (d y trivial).1 (by simp [b.height y]) (d y trivial).2⟩
+ obtain ⟨n, d⟩ := HasProjectedFrame.smoothAt isCompact_univ (fun x _ =>
+   (u x).continuousAt.continuousWithinAt) j
+ exact ⟨_, fun y => (m y).thickening_normalExtension (d y trivial).1 (by simp [b.height y]) (d y
+   trivial).2⟩
 
 end DifferentialTopology.Handles
 
@@ -209,4 +225,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,16 +7,16 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.TransferSurgery
 
-/-! A geometrically canceling pair in local normal form gives a trace induced by a diffeomorphism. -/
+/-! A geometrically canceling pair in local normal form gives a trace induced by a
+diffeomorphism. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -41,8 +41,11 @@ lemma agrees_on_model_overlap
         (overlapCoordinates P) (overlapCoordinates Q ∘ Prod.swap) (.refl _) e := by
   have a := ((lower_model (I := I) P).resize r)
   have b := ((upper_model (I := I) Q).resize r)
-  obtain ⟨e, v, g⟩ := exchange_overlap_coordinates P Q n (a.sourceAdmissible.closed.inter b.sourceAdmissible.closed).isCompact (I := I)
-    (fun z w => by rw [← resized_openExterior t (f := lowerAttachment I p q),← resized_openExterior t (f := upperAttachment I p q)]; exact ⟨closedExterior_subset_openExterior _ w.1, closedExterior_subset_openExterior _ w.2⟩)
+  obtain ⟨e, v, g⟩ := exchange_overlap_coordinates P Q n (a.sourceAdmissible.closed.inter
+    b.sourceAdmissible.closed).isCompact (I := I)
+    (fun z w => by rw [← resized_openExterior t (f := lowerAttachment I p q),←
+      resized_openExterior t (f := upperAttachment I p q)]; exact
+      ⟨closedExterior_subset_openExterior _ w.1, closedExterior_subset_openExterior _ w.2⟩)
   exact ⟨e, v, fun z c d => g z ⟨c, d⟩⟩
 
 abbrev lowerSplit (p q) : OrthogonalSplit (euclidean (p+q+1)) (euclidean (q+1)) (euclidean p) :=
@@ -92,4 +95,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

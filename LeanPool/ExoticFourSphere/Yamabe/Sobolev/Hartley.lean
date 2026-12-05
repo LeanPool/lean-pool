@@ -6,7 +6,11 @@ Authors: OpenAI
 module
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.HartleyKernel
 
-namespace OAI
+/-!
+# Sobolev: Hartley
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -65,6 +69,7 @@ lemma hartleyCoefficient_cas (n m : ι → ℤ) :
   rw [hartleyCoefficient]
   simp_rw [smul_eq_mul, integral_cas_mul_cas]
 
+/-- Cas c defined by `⟨cas n, continuous_cas _⟩`. -/
 def casC (n : ι → ℤ) : C(UnitAddTorus ι,ℝ) := ⟨cas n, continuous_cas _⟩
 
 lemma span_casC_dense :
@@ -78,7 +83,6 @@ lemma span_casC_dense :
     apply top_unique
     change ⊤ ≤ P.topologicalClosure
     rw [span_mFourier_closure_eq_top]
-
   have hs : Function.Surjective R := by
     intro f
     exact ⟨⟨fun x => (f x : ℂ), Complex.continuous_ofReal.comp f.continuous⟩, rfl⟩
@@ -130,7 +134,6 @@ lemma hasSum_hartleyCoefficient_mul_hartleyCoefficient {f g : UnitAddTorus ι �
       (h.topologicalClosure_map_submodule span_casC_dense).ge)
   have he (n) : b n = j (casC n) :=
     congrFun (HilbertBasis.coe_mk _ _) _
-
   have hb := b.hasSum_inner_mul_inner (j ⟨f,hf⟩) (j ⟨g,hg⟩)
   rw [inn] at hb
   refine hb.congr_fun ?_
@@ -141,9 +144,9 @@ lemma hasSum_hartleyCoefficient_mul_hartleyCoefficient {f g : UnitAddTorus ι �
 end Yamabe.Sobolev
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 
@@ -197,7 +200,8 @@ lemma hartleyCoefficient_smul_const [CompleteSpace E] (f : UnitAddTorus ι → �
   funext n
   simp [hartleyCoefficient, smul_smul, integral_smul_const]
 
-lemma hartleyCoefficient_clm [CompleteSpace E] [CompleteSpace F] (hf : Continuous f) (L : E →L[ℝ] F) :
+lemma hartleyCoefficient_clm [CompleteSpace E] [CompleteSpace F] (hf : Continuous f) (L
+  : E →L[ℝ] F) :
     hartleyCoefficient (fun x => L (f x)) = fun n => L (hartleyCoefficient f n) := by
   funext n
   simp only [hartleyCoefficient]
@@ -225,7 +229,7 @@ def cfL (n : ι → ℤ) : C(UnitAddTorus ι,E) →L[ℝ] E :=
         (integrable_torus u.continuous.norm) (integrable_const ‖u‖)
         (fun x => u.norm_coe_le_norm x))
 
-lemma cfL_apply (n : ι → ℤ) (u : C(UnitAddTorus ι,E)) :
+lemma cfL_apply (n : ι → ℤ) (u : C(UnitAddTorus ι, E)) :
     cfL n u = hartleyCoefficient u n := by unfold cfL; simp
 
 section
@@ -261,9 +265,9 @@ lemma hartleyCoefficient_synthesize {a : (ι → ℤ) → E} (ha : Summable a) :
   funext m
   apply ((cfL m).hasSum hs).unique
   refine (hasSum_ite_eq m (a m)).congr_fun ?_
-
   intro n
-  simp only [cfL_apply, term, ContinuousMap.coe_mk, hartleyCoefficient_smul_const, hartleyCoefficient_cas]
+  simp only [cfL_apply, term, ContinuousMap.coe_mk, hartleyCoefficient_smul_const,
+    hartleyCoefficient_cas]
   by_cases h : m = n
   · simp [h]
   · simp [h,Ne.symm h]
@@ -283,10 +287,13 @@ theorem parseval_bilinear [FiniteDimensional ℝ E] [CompleteSpace F]
   rw [show (fun x => B (f x) (g x)) = _ from funext fun _ => eq _ _,
     integral_finsetSum]
   swap; · exact fun i _ => integrable_torus (by fun_prop)
-  rw [show (fun n => B (hartleyCoefficient f n) (hartleyCoefficient g n)) = _ from funext fun _ => eq _ _]
+  rw [show (fun n => B (hartleyCoefficient f n) (hartleyCoefficient g n))
+    = _ from funext fun _ => eq _ _]
   refine hasSum_sum fun i _ => ?_
-  simpa only [Function.comp_def, hartleyCoefficient_clm hf (c i), hartleyCoefficient_clm hg (B _)] using
-    hasSum_hartleyCoefficient_mul_hartleyCoefficient ((c i).continuous.comp hf) ((B (b i)).continuous.comp hg)
+  simpa only [Function.comp_def, hartleyCoefficient_clm hf (c i),
+    hartleyCoefficient_clm hg (B _)] using
+    hasSum_hartleyCoefficient_mul_hartleyCoefficient ((c i).continuous.comp hf) ((B (b
+      i)).continuous.comp hg)
 
 theorem parseval_sq {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] {v : UnitAddTorus ι → V} (hv : Continuous v) :
@@ -309,7 +316,6 @@ lemma parseval_comparison (ι E : Type*) [Fintype ι] [NormedAddCommGroup E]
     unfold a
     rw [← mul_pow]
     exact pow_le_pow_left₀ (norm_nonneg _) ((e : E →L[ℝ] E').le_opNorm x) _
-
   have hb (x : E) : ‖x‖^2 ≤ b * ‖e x‖^2 := by
     unfold b
     rw [← mul_pow]
@@ -321,7 +327,8 @@ lemma parseval_comparison (ι E : Type*) [Fintype ι] [NormedAddCommGroup E]
   rw [Function.comp_def, hartleyCoefficient_clm hf (e : E →L[ℝ] E')] at hp
   change HasSum (fun n => ‖e (hartleyCoefficient f n)‖^2) (∫ x, ‖e (f x)‖^2) at hp
   have hs : Summable (fun n => ‖hartleyCoefficient f n‖ ^ 2) :=
-    .of_nonneg_of_le (fun n => sq_nonneg _) (fun n => hb (hartleyCoefficient f n)) (hp.summable.mul_left b)
+    .of_nonneg_of_le (fun n => sq_nonneg _) (fun n => hb (hartleyCoefficient f n))
+      (hp.summable.mul_left b)
   refine ⟨hs, ?_, ?_⟩
   · rw [mul_assoc]
     apply le_trans (hasSum_le (fun n => hb (hartleyCoefficient f n)) hs.hasSum (hp.mul_left b))
@@ -329,16 +336,17 @@ lemma parseval_comparison (ι E : Type*) [Fintype ι] [NormedAddCommGroup E]
     rw [← integral_const_mul]
     exact integral_mono (integrable_torus (by fun_prop)) (integrable_torus (by fun_prop))
       (fun x => ha (f x))
-
   · rw [mul_assoc]
     apply le_trans _ (mul_le_mul_of_nonneg_left
-      (hasSum_le (fun n => ha (hartleyCoefficient f n)) hp (hs.hasSum.mul_left a)) (show 0 ≤ b from sq_nonneg _))
+      (hasSum_le (fun n => ha (hartleyCoefficient f n)) hp (hs.hasSum.mul_left a)) (show 0
+        ≤ b from sq_nonneg _))
     rw [← integral_const_mul]
     exact integral_mono (integrable_torus (by fun_prop)) (integrable_torus (by fun_prop))
       (fun x => hb (f x))
 
 theorem hartleyCoefficient_ext [FiniteDimensional ℝ E]
-    (hf : Continuous f) (hg : Continuous g) (h : hartleyCoefficient f = hartleyCoefficient g) : f = g := by
+    (hf : Continuous f) (hg : Continuous g) (h : hartleyCoefficient f = hartleyCoefficient g)
+      : f = g := by
   obtain ⟨C,-,hC⟩ := parseval_comparison ι E
   have h0 := (hC _ (hf.sub hg)).2.2
   rw [hartleyCoefficient_sub hf hg, h, sub_self] at h0
@@ -359,4 +367,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

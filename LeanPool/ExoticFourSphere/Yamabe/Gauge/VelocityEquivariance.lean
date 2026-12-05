@@ -10,11 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Adjoint
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.Representation
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.RepresentationDerivative
 
-namespace OAI
-
 /-!
 # Equivariance of velocities
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -68,4 +68,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

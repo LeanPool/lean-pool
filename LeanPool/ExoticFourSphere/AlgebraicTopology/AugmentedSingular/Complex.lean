@@ -11,8 +11,8 @@ public import Mathlib.Topology.ContinuousMap.Basic
 
 /-! The augmented singular complex uses simplices with n vertices in degree n. -/
 
-namespace OAI
-open OAI.AlgebraicTopology.SimplexGeometry
+namespace ExoticFourSphere
+open ExoticFourSphere.AlgebraicTopology.SimplexGeometry
 
 @[expose] public section
 
@@ -25,15 +25,16 @@ All spaces, coefficients in any commutative ring, unnormalized singular chains (
 * `homology` is the ordinary singular homology using the nonnegative degree portion of the chain
   complex dropping augmentation. `reduced` is via the full augmented complex. These named groups
   use usual indexing, so `homology k X i` for `i:ℕ`.
-* Internal names `chain`, `U`, `augmentedHomology` etc below always use the n-index (usual degree + 1).
+* Internal names `chain`, `U`, `augmentedHomology` etc below always use the n-index (usual
+degree + 1).
 -/
-set_option autoImplicit false
 noncomputable section
 namespace AlgebraicTopology.AugmentedSingular
 open Set Function Topology TopologicalSpace AugmentedComplex Part FaceSystem
 universe u v w w'
 variable {k : Type u} [CommRing k]
-variable {X : Type v} {Y : Type w} {Z : Type w'} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+variable {X : Type v} {Y : Type w} {Z : Type w'} [TopologicalSpace X] [TopologicalSpace Y]
+  [TopologicalSpace Z]
 variable {n m l : ℕ}
 abbrev Δ (n) := ↥(simplexSet (Fin n))
 abbrev Simplex (X : Type*) [TopologicalSpace X] (n : ℕ) := C(Δ n, X)
@@ -53,7 +54,8 @@ abbrev faceInclusion (i : Fin (n+1)) := lift i.succAbove
   face i x := x.comp (faceInclusion i)
   face_comm i j x := by
     change (x.comp (lift _)).comp (lift _) = (x.comp (lift _)).comp (lift _)
-    rw [ContinuousMap.comp_assoc, lift_comp, ContinuousMap.comp_assoc, lift_comp]; congr 2; funext w; exact Fin.succAbove_succAbove_succAbove_predAbove ..
+    rw [ContinuousMap.comp_assoc, lift_comp, ContinuousMap.comp_assoc,
+      lift_comp]; congr 2; funext w; exact Fin.succAbove_succAbove_succAbove_predAbove ..
 
 -- let degree inference work without explicit complex argument sometimes
 abbrev chain (k : Type u) [CommRing k] (X : Type v) [TopologicalSpace X] := (singular X).chain k
@@ -78,15 +80,20 @@ lemma ext_on_simplices {f g : ChainGroup k X n →ₗ[k] R}
 
 variable (f : C(X, Y))
 def mapChains : (chain k X).Hom (chain k Y) :=
-  FaceSystem.map (fun _ _ (x : Simplex X _) => ContinuousMap.comp_assoc f x _) (f := fun _ x => f.comp x)
+  FaceSystem.map (fun _ _ (x : Simplex X _) => ContinuousMap.comp_assoc f x _) (f := fun _ x =>
+    f.comp x)
 theorem map_basis (x : Simplex X n) : (mapChains (k := k) f).f (basis x) = basis
-    (f.comp x) := by change linearExtension (fun y => (basis (f.comp y) : ChainGroup k Y n)) (basis x) = _; rw [linearExtension_basis]
+    (f.comp x) := by change linearExtension (fun y => (basis (f.comp y)
+      : ChainGroup k Y n)) (basis x) = _; rw [linearExtension_basis]
 
 lemma map_id : mapChains (k := k)
-    (ContinuousMap.id X) = Hom.id _ := by apply Hom.ext; intro n; apply LinearMap.congr_fun (ext_on_simplices ?_); intro x; rw [map_basis]; rfl
+    (ContinuousMap.id X) = Hom.id _ := by apply Hom.ext; intro n; apply LinearMap.congr_fun
+      (ext_on_simplices ?_); intro x; rw [map_basis]; rfl
 lemma map_comp (g : C(Y, Z)) : (mapChains f (k := k)).compose (mapChains g) = mapChains
     (g.comp f) := by
-  apply Hom.ext; intro n; apply LinearMap.congr_fun (ext_on_simplices ?_); intro x; change (mapChains g).f ((mapChains f).f _) = _; rw [map_basis, map_basis, map_basis, ContinuousMap.comp_assoc]
+  apply Hom.ext; intro n; apply LinearMap.congr_fun (ext_on_simplices ?_); intro x; change
+    (mapChains g).f ((mapChains f).f _) = _; rw [map_basis, map_basis, map_basis,
+    ContinuousMap.comp_assoc]
 
 def ordinary (k : Type u) [CommRing k] (X : Type v) [TopologicalSpace X] :
     AugmentedComplex.{u, max u v} k :=
@@ -111,4 +118,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

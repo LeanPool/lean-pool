@@ -10,8 +10,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ImplicitFunction
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.PairIndex
 
-namespace OAI
-
 /-!
 # Slices for the affine gauge action
 
@@ -20,6 +18,8 @@ infinitesimal orbit. The implicit function theorem gives a local gauge. Properne
 and freeness give local equivariance even for gauge transformations not initially
 assumed small. Thus the gauge glues on an invariant open neighborhood.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -61,7 +61,8 @@ theorem exists_gauge (a : AffineAction G E) (x : E) (B : E →L[ℝ] F) (s : F �
     ∃ f : E → G, SmoothAt ⊤ f x ∧ f x = 1 ∧ ∀ᶠ y in 𝓝 x, B (a.act (f y) y - x) = 0 := by
   obtain ⟨f, h0, hf, he⟩ := implicit_gauge h
   refine ⟨fun y => Lie.exp G (s (f y)),
-    (Lie.smooth_exp G).comp_smoothAt ((smooth_iff.mpr s.contDiff).comp_smoothAt hf), by simp [h0], ?_⟩
+    (Lie.smooth_exp G).comp_smoothAt ((smooth_iff.mpr s.contDiff).comp_smoothAt hf),
+      by simp [h0], ?_⟩
   have ht : Tendsto (fun y => (y, f y)) (𝓝 x) (𝓝 (x, 0)) := by
     rw [← h0]
     exact tendsto_id.prodMk_nhds hf.continuousAt
@@ -77,7 +78,6 @@ private theorem local_gauge (h : B ∘L a.velocity x = .id ℝ _) :
       B (a.act p.2 p.1 - x) = 0 ↔ f p.1 = p.2 := by
   obtain ⟨k, h0, hk, he⟩ := implicit_gauge (s := .id ℝ _) h
   refine ⟨fun y => Lie.exp G (k y), (Lie.smooth_exp G).comp_smoothAt hk, by simp [h0], ?_⟩
-
   have htl : Tendsto (Lie.log G) (𝓝 1) (𝓝 0) := by
     simpa using (Lie.smoothAt_log G).continuousAt.tendsto
   have htk : Tendsto k (𝓝 x) (𝓝 0) := by rw [← h0]; exact hk.continuousAt
@@ -128,7 +128,6 @@ private theorem local_slice (hp : a.SequentiallyProper) (hx : a.Free x)
   have he₃ : ∀ᶠ p in 𝓝 (x,(1 : G)), f p.1 = f (a.act p.2 p.1) * p.2 := by
     have hc : Tendsto (fun p => a.act p.2 p.1) (𝓝 (x,(1 : G))) (𝓝 x) := by
       simpa using! (a.continuous_act.comp (continuous_snd.prodMk continuous_fst)).tendsto (x, 1)
-
     have hd : Tendsto (fun p => f (a.act p.2 p.1) * p.2) (𝓝 (x,(1 : G))) (𝓝 1) := by
       simpa using (ht.comp hc).mul (continuous_snd.tendsto (x, 1))
     filter_upwards [hc.eventually he₁,
@@ -163,7 +162,6 @@ theorem Free.exists_slice (hx : a.Free x) (hp : a.SequentiallyProper)
     obtain ⟨z, hz, h⟩ := hy
     obtain ⟨g, rfl⟩ := a.q_eq_q.mp h.symm
     exact ⟨g, hz⟩
-
   exact ⟨{
     U := U
     gauge := t
@@ -205,7 +203,8 @@ theorem Regular.exists_left (ha : a.Regular) (hx : a.Free x) :
   obtain ⟨C, hC⟩ := ha.split
   have h : IsCompactOperator (C ∘L a.velocity x - ContinuousLinearMap.id ℝ (Lie G)) := by
     have he : C ∘L a.velocity x - ContinuousLinearMap.id ℝ (Lie G) =
-        C ∘L (a.velocity x - a.velocity 0) + (C ∘L a.velocity 0 - ContinuousLinearMap.id ℝ (Lie G)) := by
+        C ∘L (a.velocity x - a.velocity 0) + (C ∘L a.velocity 0 - ContinuousLinearMap.id ℝ (Lie
+          G)) := by
       rw [comp_sub, sub_add_sub_cancel]
     rw [he]
     exact ((ha.compact_velocity_sub _ _).clm_comp C).add hC
@@ -313,4 +312,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

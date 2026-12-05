@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Continuation.ConstrainedMaps
 public import LeanPool.ExoticFourSphere.Yamabe.Continuation.PolynomialClasses
 import LeanPool.ExoticFourSphere.Yamabe.Continuation.PathClutching
 
-namespace OAI
+/-!
+# Continuation: Loop Cohomology
+-/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Continuation.RationalCohomology
 
@@ -34,4 +38,4 @@ public theorem poly_loop
 
 end Yamabe.Continuation.RationalCohomology
 
-end OAI
+end ExoticFourSphere

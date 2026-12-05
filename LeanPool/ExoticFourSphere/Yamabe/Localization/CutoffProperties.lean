@@ -10,11 +10,10 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerValid
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Bundle
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 
-namespace OAI
-
 /-! Basic validity and cutoff properties. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 noncomputable section
 open Set Filter Topology
 
@@ -135,7 +134,8 @@ public theorem bound_ordinary {g : Riemannian X} (B : ℝ) (hg : g.SmoothMetric 
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
-public theorem bound_pure {g : Riemannian X} (hg : g.SmoothMetric ⊤) {ak : X → TwistedAlmostKahler E}
+public theorem bound_pure {g : Riemannian X} (hg : g.SmoothMetric ⊤) {ak : X →
+  TwistedAlmostKahler E}
     (h : ∀ x, TwistedAlmostKahler.Bound B C (g x) (ak x)) :
     (HybridGeometry.pure g ak).Bound B C := by
   intro x
@@ -284,20 +284,20 @@ end
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] in
-public theorem BoundAt.equationCutoffDerivative (h : b.BoundAt B C x) (hg : b.RegularAt o x) (v : E) :
+public theorem BoundAt.equationCutoffDerivative (h : b.BoundAt B C x) (hg : b.RegularAt o x) (v
+  : E) :
     diff b.equationCutoff x v ^ 2 ≤ (cutoffBound * C) ^ 2 * b.g x v v * b.equationCutoff x :=
   hinge_estimate h hg 0.2 ⟨by norm_num, by norm_num⟩ v
 
 end Yamabe.Localization.HybridGeometry
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Basic validity and cutoff properties. -/
 
-set_option autoImplicit false
 public section
 open Set Filter Topology
 
@@ -345,4 +345,4 @@ end Yamabe.Localization.HybridGeometry
 
 end
 
-end OAI
+end ExoticFourSphere

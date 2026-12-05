@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorBundle
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 
-namespace OAI
-
 /-!
 # A continuity test
 
@@ -19,7 +17,7 @@ it can help to vary two parameters independently. We record a lemma
 to reduce to the smooth-parametrization, globally-regular case.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Localization.Energy.OrbitDistance
 open Manifolds Set
@@ -39,7 +37,8 @@ public theorem decouple
       (P.pull Prod.snd).SmoothSection 0 (fun p => v (t p.1, p.2)) →
       Continuous (fun r => g (y r) (t r))) :
     ContinuousAt (fun j => g (f j) j) i := by
-  have htop : IsOpen {p | (P.pull Prod.snd).SmoothSectionAt 0 v p} := Bundle.isOpen_smoothSectionAt (hP.pull smooth_snd)
+  have htop : IsOpen {p | (P.pull Prod.snd).SmoothSectionAt 0 v p} :=
+    Bundle.isOpen_smoothSectionAt (hP.pull smooth_snd)
   obtain ⟨U, W, hU, -, hi, hW, hVW⟩ :=
     generalized_tube_lemma (isCompact_singleton (x := i)) isCompact_univ htop (by
       rintro ⟨j, x⟩ ⟨hj, -⟩
@@ -59,4 +58,4 @@ public theorem decouple
 
 end Yamabe.Localization.Energy.OrbitDistance
 
-end OAI
+end ExoticFourSphere

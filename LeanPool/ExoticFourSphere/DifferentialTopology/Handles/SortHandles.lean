@@ -9,14 +9,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.Batches
 
 /-! Ordering handle attachments by index. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -52,7 +51,8 @@ lemma SortedThrough.preserves_dimension (a : SortedThrough n u) (r : n ≤ 5)
 lemma SortedThrough.cylinder (n) [Nonempty X] : SortedThrough n (cylinderTrace X) := by
   induction n with
   | zero => exact sortedThrough_zero_iff.mpr (SurgeryBatch.cylinder _ _)
-  | succ n ih => exact genericDisks.mpr ⟨compactLevel X, _, _, ih, SurgeryBatch.cylinder _ X, by simp⟩
+  | succ n ih => exact genericDisks.mpr ⟨compactLevel X, _, _, ih, SurgeryBatch.cylinder _ X,
+    by simp⟩
 
 lemma SortedThrough.append [Nonempty X] [Nonempty Y]
     (a : SortedThrough n u) (b : SurgeryBatch m v) (p : m ≤ n) (r : n ≤ 5) (e : HasDimension X 4) :
@@ -97,14 +97,16 @@ lemma SortedTrace.compose [Nonempty X] [Nonempty Y] (a : SortedTrace u) (b : Sor
 lemma SortedTrace.decompose_by_index (a : SortedTrace u) :
     ∃ (A B C D E : CompactLevel) (p : Trace X A) (q : Trace A B) (r : Trace B C)
       (s : Trace C D) (t : Trace D E) (v : Trace E Y),
-      SurgeryBatch 0 p ∧ SurgeryBatch 1 q ∧ SurgeryBatch 2 r ∧ SurgeryBatch 3 s ∧ SurgeryBatch 4 t ∧ SurgeryBatch 5 v ∧
+      SurgeryBatch 0 p ∧ SurgeryBatch 1 q ∧ SurgeryBatch 2 r ∧ SurgeryBatch 3 s ∧
+        SurgeryBatch 4 t ∧ SurgeryBatch 5 v ∧
         u = p •• q •• r •• s •• t •• v := by
   obtain ⟨_, _, _, x, w5, rfl⟩ := (genericDisks (n := 4)).mp a
   obtain ⟨_, _, _, y, w4, rfl⟩ := (genericDisks (n := 3)).mp x
   obtain ⟨_, _, _, z, w3, rfl⟩ := (genericDisks (n := 2)).mp y
   obtain ⟨_, _, _, k, w2, rfl⟩ := (genericDisks (n := 1)).mp z
   obtain ⟨_, _, _, m, w1, rfl⟩ := (genericDisks (n := 0)).mp k
-  exact ⟨_, _, _, _, _, _, _, _, _, _, _, sortedThrough_zero_iff.mp m, w1, w2, w3, w4, w5, by simp only [trace_assoc]⟩
+  exact ⟨_, _, _, _, _, _, _, _, _, _, _, sortedThrough_zero_iff.mp m, w1, w2, w3, w4, w5,
+    by simp only [trace_assoc]⟩
 
 end DifferentialTopology.Handles
 
@@ -112,4 +114,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -26,14 +26,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.Curvature
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 
-namespace OAI
-
 /-!
 Use polar parametrization on the punctured region for LC and curvature,
 and extend continuously to the axis.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.TorusCap.DiskBundleGeometry
@@ -61,7 +59,8 @@ private lemma raw_ca
 private lemma lc_theta (p) {z : PolarVec} (hz : 0 < z.1) :
     Solder.leviCivita (1 : Bundle PolarVec SO4) (theta p) z = gamma p z := by
   have h : (1 : Bundle PolarVec SO4).SmoothSolderWithin 1 (theta p) univ z :=
-    (coframe_identities.good_ambient p _).solder_pullWithin (mem_univ z) uniqueDiffOnLeaves_univ (smooth_chart z)
+    (coframe_identities.good_ambient p _).solder_pullWithin (mem_univ z) uniqueDiffOnLeaves_univ
+      (smooth_chart z)
       (.of_forall (fun _ => mem_univ _)) (chart_inv hz)
   have hd : SmoothAt 1 (theta p) z := by
     have t := h.smoothSectionWithin
@@ -71,10 +70,12 @@ private lemma lc_theta (p) {z : PolarVec} (hz : 0 < z.1) :
   rw [fderivWithin_univ]
   exact torsion dr_gen01 p hz (hd.contDiffAt.differentiableAt (by simp)) u v
 
-public lemma lc_ambient (p) : Solder.leviCivita (1 : Bundle _ SO4) (ambient p) = alphaAmbient p := by
+public lemma lc_ambient (p) : Solder.leviCivita (1 : Bundle _ SO4) (ambient p) = alphaAmbient p
+  := by
   have hs : Smooth 0 (Solder.leviCivita (1 : Bundle _ SO4) (ambient p)) :=
     fun w => (raw_ca (tangentBundle_flat _)).mp
-      ((coframe_identities.good_ambient p w).smoothConnectionAt_leviCivita 0 SO4.full Bundle.regularWithin_one)
+      ((coframe_identities.good_ambient p w).smoothConnectionAt_leviCivita 0 SO4.full
+        Bundle.regularWithin_one)
   refine Continuous.ext_on dense_pos hs.continuous
     ((smooth_alphaAmbient (n := 0) p).continuous) (fun w hw => ?_)
   obtain ⟨z, hz, rfl⟩ := exists_chart hw
@@ -84,7 +85,8 @@ public lemma lc_ambient (p) : Solder.leviCivita (1 : Bundle _ SO4) (ambient p) =
   obtain ⟨u, rfl⟩ := (chart_inv hz).surjective v
   exact ContinuousLinearMap.ext_iff.mp h u
 
-private lemma smoothConnection_alphaAmbient (p) {n} : (1 : Bundle _ SO4).SmoothConnection n (alphaAmbient p) :=
+private lemma smoothConnection_alphaAmbient (p) {n} : (1 : Bundle _ SO4).SmoothConnection n
+  (alphaAmbient p) :=
   fun w => (raw_ca (tangentBundle_flat _)).mpr (smooth_alphaAmbient p w)
 
 private lemma curvature_gamma (p) {z : PolarVec} (hz : 0 < z.1) (u v) :
@@ -95,10 +97,12 @@ private lemma curvature_gamma (p) {z : PolarVec} (hz : 0 < z.1) (u v) :
     obtain ⟨b, hb⟩ := gamma_line p hz v
     rw [ha, hb, map_smul, map_smul, smul_apply, Lie.ad_self, smul_zero, smul_zero]
   have hs : (1 : Bundle _ SO4).SmoothConnectionWithin 1 (gamma p) univ z :=
-    (smoothConnection_alphaAmbient p _).pullWithin (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ (smooth_chart z)
+    (smoothConnection_alphaAmbient p _).pullWithin (mem_univ _) uniqueDiffOnLeaves_univ
+      uniqueDiffOnLeaves_univ (smooth_chart z)
       (mapsTo_univ _ _) Bundle.regularWithin_one
   rw [Bundle.curvature, Bundle.one_curvatureWithin_apply, hb, add_zero,
-    exteriorDerivativeWithin_of1_apply (mem_univ _) uniqueDiffOnLeaves_univ (Bundle.smoothConnectionWithin_one_iff.mp hs), tangentBundle_self]
+    exteriorDerivativeWithin_of1_apply (mem_univ _) uniqueDiffOnLeaves_univ
+      (Bundle.smoothConnectionWithin_one_iff.mp hs), tangentBundle_self]
   simp only [diffWithin_selfModel, fderivWithin_univ]
   exact dgamma_skew p hz u v
 
@@ -106,8 +110,10 @@ private lemma continuous_curvature (p) :
     Continuous ((1 : Bundle _ SO4).curvature (alphaAmbient p)) := by
   suffices Smooth 0 ((1 : Bundle _ SO4).curvature (alphaAmbient p)) from this.continuous
   intro w
-  have h := (smoothConnection_alphaAmbient p w).curvatureWithin 0 (mem_univ w) uniqueDiffOnLeaves_univ Bundle.regularWithin_one
-  rw [Bundle.forms, tangentBundle_flat, Bundle.ad, Bundle.push_one, Bundle.alternatingTensors_one_one] at h
+  have h := (smoothConnection_alphaAmbient p w).curvatureWithin 0 (mem_univ w)
+    uniqueDiffOnLeaves_univ Bundle.regularWithin_one
+  rw [Bundle.forms, tangentBundle_flat, Bundle.ad, Bundle.push_one,
+    Bundle.alternatingTensors_one_one] at h
   exact h
 
 private lemma pull_curvature
@@ -154,7 +160,8 @@ public lemma lc (p) : Solder.leviCivita (1 : Bundle DiskBundle SO4) (coframe p) 
     rw [diff_val]
     exact ⟨.refl _ _, rfl⟩
   rw [← coframe_identities.pull_val, ← pull_alpha, ← lc_ambient]
-  exact Solder.leviCivita_pull SO4.full (smooth_val w) hi Bundle.regularWithin_one (coframe_identities.good_ambient p _)
+  exact Solder.leviCivita_pull SO4.full (smooth_val w) hi Bundle.regularWithin_one
+    (coframe_identities.good_ambient p _)
 
 public lemma curvature (p w u v) :
     (1 : Bundle DiskBundle SO4).curvature (alpha p) w ![u,v] =
@@ -165,15 +172,14 @@ public lemma curvature (p w u v) :
 end Yamabe.TorusCap.DiskBundleGeometry
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 Finish the cigar Gauss packet: contracting its curvature gives scalar curvature twice K.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Yamabe.TorusCap.DiskBundleGeometry
 open DiskBundle Manifolds Filter Set
@@ -199,7 +205,8 @@ private lemma scalar01
     (hF : ∀ u v, (1 : Bundle X SO4).curvature A x ![u,v] =
       (-k * area01 (θ x u) (θ x v)) • gen01) :
     θ.metric.scalar x = 2 * k := by
-  refine (h.scalarWithin SO4.full (mem_univ x) uniqueDiffOnLeaves_univ Bundle.regularWithin_one E4.basis).trans ?_
+  refine (h.scalarWithin SO4.full (mem_univ x) uniqueDiffOnLeaves_univ Bundle.regularWithin_one
+    E4.basis).trans ?_
   unfold Solder.leviCivita at hL
   unfold Bundle.curvature at hF
   simp only [hL, hF, h.isInvertible.self_apply_inverse, map_smul, smul_apply, dr_gen01]
@@ -215,14 +222,15 @@ public theorem curvature_identities : GaussianCurvatureIdentities where
   curvature := curvature
   curvature_ambient := curvature_ambient
   scalar p w := scalar01 (coframe_identities.good p w) (lc p) (curvature p w)
-  scalar_ambient p w := scalar01 (coframe_identities.good_ambient p w) (lc_ambient p) (curvature_ambient p w)
+  scalar_ambient p w := scalar01 (coframe_identities.good_ambient p w) (lc_ambient p)
+    (curvature_ambient p w)
 
 end Yamabe.TorusCap.DiskBundleGeometry
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap
 
@@ -231,4 +239,4 @@ public theorem curvature_identities : GaussianCurvatureIdentities :=
 
 end Yamabe.TorusCap
 
-end OAI
+end ExoticFourSphere

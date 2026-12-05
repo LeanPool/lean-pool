@@ -8,8 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Operator.Mul
 public import Mathlib.Analysis.Normed.Module.Alternating.Curry
 
-namespace OAI
-
 /-!
 # Pointwise exterior operations: core definitions
 
@@ -25,6 +23,8 @@ There are also `pull` (precompose domain), `map` (postcompose), `contract` (ι, 
 This definitions file avoids dependencies even in Manifolds; downstream APIs ideally import
 only this much at their public boundary.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -43,10 +43,12 @@ variable {E F G U V W : Type*}
 
 @[expose] section
 
+/-- Abbreviation for `E [⋀^Fin n]→L[ℝ] V`. -/
 abbrev Alternating (E V : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup V] [NormedSpace ℝ V] (n : ℕ) :=
   E [⋀^Fin n]→L[ℝ] V
 
+/-- The condition `∀ n : ℕ, Alternating E V n`. -/
 abbrev GradedForm (E V : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup V] [NormedSpace ℝ V] :=
   ∀ n : ℕ, Alternating E V n
@@ -56,15 +58,19 @@ namespace Alternating
 def equiv0 : V ≃ₗᵢ[ℝ] Alternating E V 0 :=
   ContinuousAlternatingMap.constOfIsEmptyLIE ℝ E V (Fin 0)
 
+/-- Of 0 defined by `equiv0 v`. -/
 def of0 (v : V) : Alternating E V 0 := equiv0 v
 
+/-- To 0 defined by `equiv0.symm a`. -/
 def to0 (a : Alternating E V 0) : V := equiv0.symm a
 
 def equiv1 : (E →L[ℝ] V) ≃ₗᵢ[ℝ] Alternating E V 1 :=
   ContinuousAlternatingMap.ofSubsingletonLIE 0
 
+/-- Of 1 defined by `equiv1 f`. -/
 def of1 (f : E →L[ℝ] V) : Alternating E V 1 := equiv1 f
 
+/-- To 1 defined by `equiv1.symm a`. -/
 def to1 (a : Alternating E V 1) : E →L[ℝ] V := equiv1.symm a
 
 def pullL (f : E →L[ℝ] F) : Alternating F V n →L[ℝ] Alternating E V n :=
@@ -82,9 +88,10 @@ def map (f : U →L[ℝ] V) (a : Alternating E U n) : Alternating E V n :=
 def contractL : E →L[ℝ] Alternating E V (n+1) →L[ℝ] Alternating E V n :=
   ContinuousAlternatingMap.curryLeftLI.toContinuousLinearMap.flip
 
-def contract (x : E) (a : Alternating E V (n+1)) : Alternating E V n :=
+def contract (x : E) (a : Alternating E V (n + 1)) : Alternating E V n :=
   a.curryLeft x
 
+/-- Cast degree defined by `h ▸ a`. -/
 def castDegree (h : m = n) (a : Alternating E V m) : Alternating E V n := h ▸ a
 
 /-- Include in mixed forms, as a homogeneous form. -/
@@ -94,12 +101,16 @@ end Alternating
 
 namespace GradedForm
 
+/-- Sends `n` to `Alternating.pull f (a n)`. -/
 def pull (f : E →L[ℝ] F) (a : GradedForm F V) : GradedForm E V := fun n => Alternating.pull f (a n)
 
+/-- Sends `n` to `Alternating.map f (a n)`. -/
 def map (f : U →L[ℝ] V) (a : GradedForm E U) : GradedForm E V := fun n => Alternating.map f (a n)
 
-def contract (x : E) (a : GradedForm E V) : GradedForm E V := fun n => Alternating.contract x (a (n+1))
+def contract (x : E) (a : GradedForm E V) : GradedForm E V := fun n =>
+  Alternating.contract x (a (n+1))
 
+/-- Sends `n` to `(-1 : ℝ)^n • a n`. -/
 def parity (a : GradedForm E V) : GradedForm E V := fun n => (-1 : ℝ)^n • a n
 
 /-- Raw wedge evaluation, recursively via insertion at the first argument. -/
@@ -116,6 +127,9 @@ end
 
 namespace GradedForm
 
+/--
+Sends `n` to `Classical.epsilon fun (w : Alternating E W n) => ∀ v, w v = wedgeRaw B a b n v`.
+-/
 def wedge (B : U →L[ℝ] V →L[ℝ] W) (a : GradedForm E U) (b : GradedForm E V) :
     GradedForm E W := fun n =>
   Classical.epsilon fun (w : Alternating E W n) => ∀ v, w v = wedgeRaw B a b n v
@@ -129,6 +143,7 @@ end GradedForm
 
 namespace Alternating
 
+/-- Wedge defined by `GradedForm.wedge B a.toGraded b.toGraded (m+n)`. -/
 @[expose] def wedge (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b : Alternating E V n) :
     Alternating E W (m+n) :=
   GradedForm.wedge B a.toGraded b.toGraded (m+n)
@@ -145,4 +160,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

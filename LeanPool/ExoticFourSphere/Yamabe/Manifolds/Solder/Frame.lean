@@ -9,9 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.Forms
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Trace
 import Mathlib.Analysis.InnerProductSpace.Dual
 
-namespace OAI
-
 /-! The solder frame as an `IsGramFrame`. -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -65,4 +65,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

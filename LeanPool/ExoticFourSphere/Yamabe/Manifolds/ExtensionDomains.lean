@@ -7,11 +7,11 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 
-namespace OAI
-
 /-!
 # Domains and families for extension from wedges
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -44,4 +44,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -16,8 +16,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalDifferential
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.AreaPairing.AreaPair
 
-namespace OAI
-
 /-!
 # Corner area sign
 
@@ -25,6 +23,8 @@ In corner coordinates, both raw areas are standard and we check the affine
 turn map preserves up to the required sign. Transport this identity through
 the local coordinate changes.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Surgery.BlockPoint
 
@@ -98,4 +98,4 @@ public theorem area_pull_step_sector (s : Sector) {x : CornerCoord}
 
 end Yamabe.Surgery.BlockPoint
 
-end OAI
+end ExoticFourSphere

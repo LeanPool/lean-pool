@@ -10,20 +10,18 @@ public import LeanPool.ExoticFourSphere.Yamabe.Localization.HybridGeometry
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerValidDef
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusCharts
 
-namespace OAI
-
 /-! # Exceptional raw half-corner
 Use the direct double cover, normal momenta and two short angles.
 Coordinates are ordered momentum pair (as ℂ), then angle pair; the
 positive orientation upstairs will be the negative product orientation.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.Surgery.Drilling.CornerProfile
 
-open Manifolds Monopole _root_.OAI.Yamabe.Localization
+open Manifolds Monopole _root_.ExoticFourSphere.Yamabe.Localization
 open scoped Yamabe.NormedInstances
 
 local notation "CapCoord" => ℂ × UnitAddCircle × UnitAddCircle
@@ -68,7 +66,8 @@ the indicated base geometry before drilling, on the indicated momentum radius.
 structure LocalModel (P : CornerProfile) (δ R : ℝ) (raw : CapCoord → X)
     (o : Orientation X) (b : HybridGeometry X) : Prop where
   presents (w : CapCoord) (hw : ‖w.1‖ < δ) :
-    TwistedAlmostKahler.Presents (o.pull raw) (b.g.pull raw) (TwistedAlmostKahler.mpull raw b.kahlerData)
+    TwistedAlmostKahler.Presents (o.pull raw) (b.g.pull raw) (TwistedAlmostKahler.mpull raw
+      b.kahlerData)
       (P.wedge R) alpha w
   weight (w : CapCoord) (hw : ‖w.1‖ < δ) : (b.kahlerData (raw w)).q = P.scaledWeight R w.1
   full (w : CapCoord) (hw : ‖w.1‖ < δ) : b.σ (raw w) = 1
@@ -77,4 +76,4 @@ end Yamabe.Surgery.Drilling.CornerProfile
 
 end
 
-end OAI
+end ExoticFourSphere

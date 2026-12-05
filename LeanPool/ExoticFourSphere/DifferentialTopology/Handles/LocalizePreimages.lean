@@ -8,16 +8,15 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.MayerVietoris
 public import LeanPool.ExoticFourSphere.DifferentialTopology.OrientedSphereCharts
 
-namespace OAI
+/-! Remove, or retain, a compact part of the preimage of the pole. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Remove, or retain, a compact part of the preimage of the pole. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -27,7 +26,8 @@ variable {X : Type}
 abbrev north : twoSphere := (splitLastAxis 2).pole
 abbrev south : twoSphere := (splitLastAxis 2).reflect.pole
 
-lemma north_ne_south : north ≠ south := by simpa [north, south] using (splitLastAxis 2).stereographic_ne 0
+lemma north_ne_south : north ≠ south := by simpa [north, south] using (splitLastAxis
+  2).stereographic_ne 0
 
 lemma degree_eq_zero_of_omitted_point {f : twoSphere → twoSphere} (c : Continuous f)
     {y : twoSphere} (a : ∀ x, f x ≠ y) :
@@ -37,7 +37,8 @@ lemma degree_eq_zero_of_omitted_point {f : twoSphere → twoSphere} (c : Continu
    continuous_iff_continuousAt.mpr fun x =>
      (q.reflect.smoothAt_projection (by simpa using a x)).continuousAt.comp c.continuousAt
  have v : HomotopicOn f (fun _ : twoSphere => q.reflect.stereographic 0) univ univ := by
-   apply homotopicOn_of_unitInterval ((continuous_iff_continuousAt.mpr fun u => (q.reflect.smoothAt_stereographic u).continuousAt).comp
+   apply homotopicOn_of_unitInterval ((continuous_iff_continuousAt.mpr fun u =>
+     (q.reflect.smoothAt_stereographic u).continuousAt).comp
        (((continuous_const (y := (1 : ℝ))).sub (continuous_subtype_val.comp continuous_fst)).smul
           (m.comp continuous_snd)))
    · intro x
@@ -45,14 +46,17 @@ lemma degree_eq_zero_of_omitted_point {f : twoSphere → twoSphere} (c : Continu
      rw [sub_zero, one_smul]
      exact q.reflect.stereographic_projection (by simpa using a x)
    simp
- rw [degree, sphereClass, inducedMapH₂_homotopicOn v, inducedMapH₂_const, LinearMap.zero_apply, map_zero]
+ rw [degree, sphereClass, inducedMapH₂_homotopicOn v, inducedMapH₂_const, LinearMap.zero_apply,
+   map_zero]
 
 open Classical in
 def collapseTowardPole (b : ℝ) (x : twoSphere) : twoSphere :=
-   if b = 1 then x else (splitLastAxis 2).reflect.stereographic (b • (splitLastAxis 2).reflect.projection x)
+   if b = 1 then x else (splitLastAxis 2).reflect.stereographic (b • (splitLastAxis
+     2).reflect.projection x)
 
 @[simp] lemma collapseTowardPole_one (x : twoSphere) : collapseTowardPole 1 x = x := ite_eq_left rfl
-@[simp] lemma collapseTowardPole_zero (x : twoSphere) : collapseTowardPole 0 x = south := by simp [collapseTowardPole, south]
+@[simp] lemma collapseTowardPole_zero (x : twoSphere) : collapseTowardPole 0 x = south
+  := by simp [collapseTowardPole, south]
 
 lemma collapseTowardPole_north (b : ℝ) (x : twoSphere) :
     collapseTowardPole b x = north ↔ b = 1 ∧ x = north := by
@@ -60,19 +64,23 @@ lemma collapseTowardPole_north (b : ℝ) (x : twoSphere) :
  next h => simp [h]
  next h =>
    simp only [h, false_and, iff_false]
-   simpa using (splitLastAxis 2).reflect.stereographic_ne (b • (splitLastAxis 2).reflect.projection x)
+   simpa using (splitLastAxis 2).reflect.stereographic_ne (b • (splitLastAxis
+     2).reflect.projection x)
 
 lemma collapseTowardPole_eq {x : twoSphere} (a : x ≠ north) (b : ℝ) :
-    collapseTowardPole b x = (splitLastAxis 2).reflect.stereographic (b • (splitLastAxis 2).reflect.projection x) := by
+    collapseTowardPole b x = (splitLastAxis 2).reflect.stereographic (b • (splitLastAxis
+      2).reflect.projection x) := by
  unfold collapseTowardPole; split
- next h => simp only [h, one_smul]; exact ((splitLastAxis 2).reflect.stereographic_projection (by simpa using a)).symm
+ next h => simp only [h, one_smul]; exact ((splitLastAxis 2).reflect.stereographic_projection
+   (by simpa using a)).symm
  exact rfl
 
 lemma continuousAt_collapseTowardPole {b : X → ℝ} {f : X → twoSphere} {x : X}
     (q : Continuous b) (m : ContinuousAt f x) (n : f x ≠ north) :
     ContinuousAt (fun z => collapseTowardPole (b z) (f z)) x := by
  apply ((((splitLastAxis 2).reflect.smoothAt_stereographic _).continuousAt.comp (q.continuousAt.smul
-          (((splitLastAxis 2).reflect.smoothAt_projection (by simpa using n)).continuousAt.comp m))).congr_of_eventuallyEq)
+          (((splitLastAxis 2).reflect.smoothAt_projection (by simpa using n)).continuousAt.comp
+            m))).congr_of_eventuallyEq)
  exact (m.eventually (eventually_ne_nhds n)).mono fun _ h => collapseTowardPole_eq h _
 
 variable {b : X → ℝ} {f : X → twoSphere} {K : Set X}
@@ -89,7 +97,8 @@ lemma isolate_preimages [SmoothRetract X]
  · by_cases w : x ∈ K
    · exact (t x w).1.congr_of_eventuallyEq (nhds_le_nhdsSet w a)
    by_cases h : x ∈ tsupport b
-   · exact continuousAt_collapseTowardPole (continuous_iff_continuousAt.mpr fun y => (v.smoothAt y).continuousAt)
+   · exact continuousAt_collapseTowardPole (continuous_iff_continuousAt.mpr fun y =>
+     (v.smoothAt y).continuousAt)
        (e _ h).1 ((e _ h).2.not.mpr w)
    apply (continuousAt_const (y := south)).congr_of_eventuallyEq
    exact (notMem_tsupport_iff_eventuallyEq.mp h).mono fun z v => by simp [g, v]
@@ -160,10 +169,12 @@ lemma remove_regular_preimage {f h : twoSphere → twoSphere} {x : twoSphere} {U
     exact Or.inl p
  have z (r : twoSphere → twoSphere) : EqOn r (collapsePatch b r) (tsupport b)ᶜ :=
     fun _ p => EventuallyEq.eq_of_nhds (unchanged_off_support p) |>.symm
- have e := congr_arg sphereHomologyEquiv (inducedMap_sub_eq_on_cover y cf g ch j (z _) (z _) (fun _ h => (q h).1)
+ have e := congr_arg sphereHomologyEquiv (inducedMap_sub_eq_on_cover y cf g ch j (z _) (z _)
+   (fun _ h => (q h).1)
     (by intro z h; unfold collapsePatch; rw [(q h).1]) sphereGenerator)
  rw [map_sub, map_sub,←sphereClass,←sphereClass,←sphereClass,←sphereClass,←degree,←degree,←degree,←degree] at e
- rw [degree_eq_zero_of_omitted_point j (y := north) (by intro z a; exact (u a).2 (n z (u a).1)), sub_zero] at e
+ rw [degree_eq_zero_of_omitted_point j (y := north) (by intro z a; exact (u a).2 (n z (u a).1)),
+   sub_zero] at e
  exact e
 
 end DifferentialTopology.Handles
@@ -172,4 +183,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

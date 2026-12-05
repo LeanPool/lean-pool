@@ -10,11 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockPoint.SeamStepData
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.ShearStatic
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.FormsCalibration
 
-namespace OAI
-
 /-!
 # Interface: system of thick seam recipes
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -58,4 +58,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

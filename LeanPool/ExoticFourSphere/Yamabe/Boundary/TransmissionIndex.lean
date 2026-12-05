@@ -14,12 +14,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Boundary.PoissonRate
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.CollarEquations
 import LeanPool.ExoticFourSphere.Yamabe.Boundary.TransmissionGluing
 
-namespace OAI
-
 /-!
 # Index for elliptic boundary transmission
 -/
 
+namespace ExoticFourSphere
 
 public section
 
@@ -37,7 +36,8 @@ variable
   [DimensionLEFour ER] [CompactSpace R]
   [DimensionLEFour EX] [CompactSpace X] [Boundaryless X]
   {g : Glue L R X Tor3} {b : BundleGluing L R X Tor3 SpinGaugeGroup} {q : Equation X}
-  {AL : Connection L SpinGaugeGroup} {AR : Connection R SpinGaugeGroup} {AX : Connection X SpinGaugeGroup}
+  {AL : Connection L SpinGaugeGroup} {AR : Connection R SpinGaugeGroup} {AX
+    : Connection X SpinGaugeGroup}
   {S T : Type}
   [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup T] [NormedSpace ℝ T] [FiniteDimensional ℝ T]
@@ -98,4 +98,4 @@ end Yamabe.Boundary.Transmission
 
 end
 
-end OAI
+end ExoticFourSphere

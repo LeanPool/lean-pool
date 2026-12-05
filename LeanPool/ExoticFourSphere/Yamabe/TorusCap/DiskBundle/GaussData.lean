@@ -8,9 +8,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundleCoframeData
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.FrameConnection
 
-namespace OAI
+/-!
+# Disk Bundle: Gauss Data
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.TorusCap
 
@@ -44,4 +47,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

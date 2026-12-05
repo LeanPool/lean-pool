@@ -9,12 +9,11 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.SurgeryPiec
 
 /-! Conditions on the family of attaching maps for a surgery. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -42,13 +41,15 @@ lemma attachingCoordinates_closedAttachingDomain
     attachingCoordinates z ∈ closedAttachingDomain n m := z.2.le
 lemma range_attachingCoordinates (n m : ℕ) : range
     (attachingCoordinates (n := n) (m := m)) = closedAttachingDomain n m :=
-  Subset.antisymm (range_subset_iff.mpr attachingCoordinates_closedAttachingDomain) (fun z w => ⟨asAttachment z w, rfl⟩)
+  Subset.antisymm (range_subset_iff.mpr attachingCoordinates_closedAttachingDomain) (fun z w =>
+    ⟨asAttachment z w, rfl⟩)
 lemma continuousInjection_attachingCoordinates (n m : ℕ) : ContinuousInjection
     (attachingCoordinates (n := n) (m := m)) :=
   (ContinuousInjection.identity _).prod (.subtype _)
 
 lemma compact_closedAttachingDomain (n m : ℕ) : IsCompact (closedAttachingDomain n m) :=
-  range_attachingCoordinates n m ▸ isCompact_range (continuousInjection_attachingCoordinates n m).continuous
+  range_attachingCoordinates n m ▸ isCompact_range (continuousInjection_attachingCoordinates n
+    m).continuous
 
 def attachingMap (f : AttachingMaps k h X) (z : attachingRegions k h) :=
     f z.1 (attachingCoordinates z.2)
@@ -56,10 +57,12 @@ def indexedAttachment (_f : AttachingMaps k h X) (i : I) (z : attachingChartDoma
     (w : ‖z.2‖ ≤ 1) : attachingRegions k h :=
   ⟨i, asAttachment z w⟩
 
-omit [TopologicalSpace X] in lemma attachingMap_indexedAttachment (f : AttachingMaps k h X) (i : I) (z : attachingChartDomain (k i) (h i)) (w : ‖z.2‖ ≤ 1) :
+omit [TopologicalSpace X] in lemma attachingMap_indexedAttachment (f : AttachingMaps k h X) (i
+  : I) (z : attachingChartDomain (k i) (h i)) (w : ‖z.2‖ ≤ 1) :
     attachingMap f (indexedAttachment f i z w) = f i z := rfl
 
-abbrev coreSphere (f : AttachingMaps k h X) (i : I) := fun x : unitEuclideanSphere (k i) => f i (x, 0)
+abbrev coreSphere (f : AttachingMaps k h X) (i : I) := fun x : unitEuclideanSphere (k i) =>
+  f i (x, 0)
 def coreImages (f : AttachingMaps k h X) := ⋃ i, range (coreSphere f i)
 
 -- Work in the complement of the open attaching regions.
@@ -113,19 +116,23 @@ lemma index_eq {i j : I}
     {z : attachingChartDomain (k i) (h i)} {w : attachingChartDomain (k j) (h j)}
     (u : ‖z.2‖ ≤ 1) (v : ‖w.2‖ ≤ 1)
     (e : f i z = f j w) : i = j :=
-  congr_arg Sigma.fst (p.injective (a₁ := indexedAttachment f _ z u) (a₂ := indexedAttachment f _ w v) e)
+  congr_arg Sigma.fst (p.injective (a₁ := indexedAttachment f _ z u) (a₂ :=
+    indexedAttachment f _ w v) e)
 
 lemma parameters_eq {i : I} {z w : attachingChartDomain (k i) (h i)}
     (u : ‖z.2‖ ≤ 1) (v : ‖w.2‖ ≤ 1)
     (e : f i z = f i w) : z = w := by
-  have d := sigma_mk_injective (p.injective (a₁ := indexedAttachment f _ z u) (a₂ := indexedAttachment f _ w v) e)
+  have d := sigma_mk_injective (p.injective (a₁ := indexedAttachment f _ z u) (a₂ :=
+    indexedAttachment f _ w v) e)
   simpa only using congr_arg attachingCoordinates d
 
 lemma closedAttachingDomain_diffeoOn (i : I) : DiffeoOn (f i) (closedAttachingDomain (k i) (h i)) :=
   ⟨p.localDiffeoAt i, fun _ u _ v => p.parameters_eq u v⟩
 
 lemma continuousInjection : ContinuousInjection (attachingMap f) := ⟨continuous_sigma (fun i =>
-  (p.closedAttachingDomain_diffeoOn i).cont.comp_continuous (continuousInjection_attachingCoordinates _ _).continuous (fun z => attachingCoordinates_closedAttachingDomain z)), p.injective⟩
+  (p.closedAttachingDomain_diffeoOn i).cont.comp_continuous
+    (continuousInjection_attachingCoordinates _ _).continuous (fun z =>
+    attachingCoordinates_closedAttachingDomain z)), p.injective⟩
 
 lemma mem_closedExterior_iff {i : I} {z : attachingChartDomain (k i) (h i)}
     (u : ‖z.2‖ ≤ 1) : f i z ∈ closedExterior f ↔ ‖z.2‖ = 1 := by
@@ -160,7 +167,8 @@ lemma attachingMap_mem_iff (v : attachingRegions k h) :
   constructor
   · intro w
     obtain ⟨i, x, y⟩ := v
-    obtain ⟨z, rfl⟩ := (rim_sphereToDisk y).mpr ((p.mem_closedExterior_iff (i := i) (z := attachingCoordinates (x, y)) y.le).mp w)
+    obtain ⟨z, rfl⟩ := (rim_sphereToDisk y).mpr ((p.mem_closedExterior_iff (i := i) (z :=
+      attachingCoordinates (x, y)) y.le).mp w)
     exact ⟨⟨i, x, z⟩, rfl⟩
   · rintro ⟨⟨i, x, y⟩, rfl⟩
     exact (p.mem_closedExterior_iff (z := (x, y.val)) y.unit.le).mpr y.unit
@@ -178,8 +186,10 @@ lemma isCompact_coreImages [Finite I] : IsCompact (coreImages f) := by
   apply isCompact_iUnion
   intro i
   apply isCompact_range
-  have v : Continuous (fun x : unitEuclideanSphere (k i) => (x, (0 : euclidean (h i)))) := by fun_prop
-  exact (p.closedAttachingDomain_diffeoOn i).cont.comp_continuous v (fun x => by simp [closedAttachingDomain])
+  have v : Continuous (fun x : unitEuclideanSphere (k i) => (x, (0 : euclidean (h i))))
+    := by fun_prop
+  exact (p.closedAttachingDomain_diffeoOn i).cont.comp_continuous v (fun x =>
+    by simp [closedAttachingDomain])
 
 lemma isOpen_openExterior [Finite I] : IsOpen (openExterior f) :=
     p.isCompact_coreImages.isClosed.isOpen_compl
@@ -188,9 +198,11 @@ def edgeInExterior : commonBoundaries k h → closedExterior f :=
   fun x => ⟨attachingMap f (attachingEdges k h x), (p.attachingMap_mem_iff _).mpr ⟨x, rfl⟩⟩
 
 lemma attachment_pushout :
-    CompactPushout (attachingEdges k h) p.edgeInExterior (attachingMap f) (Subtype.val : closedExterior f → X) := by
+    CompactPushout (attachingEdges k h) p.edgeInExterior (attachingMap f) (Subtype.val
+      : closedExterior f → X) := by
   refine ⟨⟨p.continuousInjection, ContinuousInjection.subtype _,?_⟩,
-    continuous_injective_boundaryInclusion _ _, ((continuous_injective_boundaryInclusion _ _).join p.continuousInjection).codRestrict _,?_⟩
+    continuous_injective_boundaryInclusion _ _, ((continuous_injective_boundaryInclusion _
+      _).join p.continuousInjection).codRestrict _,?_⟩
   · intro z y
     constructor
     · intro d
@@ -207,4 +219,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

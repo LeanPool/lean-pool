@@ -7,7 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.FormsCalibration
 
-namespace OAI
+/-!
+# Toric Corner: Forms Coefficients
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -44,12 +48,14 @@ lemma z1_v (v : Fin 1 → CornerTangent) :
   rfl
 
 lemma frameE_v (v : Fin 1 → CornerTangent) :
-    d.firstForm v = ⟨d.firstScale * momentumComponent (v 0) 0, d.firstScale⁻¹ * (angularComponent (v 0) 0 - d.shearCoefficient * angularComponent (v 0) 1)⟩ := by
+    d.firstForm v = ⟨d.firstScale * momentumComponent (v 0) 0, d.firstScale⁻¹
+      * (angularComponent (v 0) 0 - d.shearCoefficient * angularComponent (v 0) 1)⟩ := by
   rw [MetricCoefficients.firstForm, pair_v]
   rfl
 
 lemma frameF_v (v : Fin 1 → CornerTangent) :
-    d.secondForm v = ⟨d.secondScale * (momentumComponent (v 0) 1 + d.shearCoefficient * momentumComponent (v 0) 0), d.secondScale⁻¹ * angularComponent (v 0) 1⟩ := by
+    d.secondForm v = ⟨d.secondScale * (momentumComponent (v 0) 1 + d.shearCoefficient
+      * momentumComponent (v 0) 0), d.secondScale⁻¹ * angularComponent (v 0) 1⟩ := by
   rw [MetricCoefficients.secondForm, pair_v]
   rfl
 
@@ -63,7 +69,8 @@ variable {d}
 lemma z0_frame (h : d.IsPositive) :
     d.z0 = d.firstScale • d.firstForm + (d.shearCoefficient * d.secondScale) • d.secondForm := by
   ext1 v
-  change d.z0 v = d.firstScale • d.firstForm v + (d.shearCoefficient * d.secondScale) • d.secondForm v
+  change d.z0 v = d.firstScale • d.firstForm v + (d.shearCoefficient
+    * d.secondScale) • d.secondForm v
   rw [z0_v, frameE_v, frameF_v, h.U_shear]
   apply Complex.ext
   · simp [MetricCoefficients.shearMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
@@ -87,15 +94,18 @@ lemma z1_frame (h : d.IsPositive) : d.z1 = d.secondScale • d.secondForm := by
 
 lemma curl_tail_frame (h : d.IsPositive) (b : Vec) :
     (Real.sqrt d.matrix.det)⁻¹ • (b 0 • d.z1 - b 1 • d.z0)
-      = (d.firstScale⁻¹ * (b 0 - d.shearCoefficient * b 1)) • d.secondForm - (d.secondScale⁻¹ * b 1) • d.firstForm := by
+      = (d.firstScale⁻¹ * (b 0 - d.shearCoefficient * b 1)) • d.secondForm - (d.secondScale⁻¹
+        * b 1) • d.firstForm := by
   rw [z0_frame h, z1_frame h, h.sqrt_det,
     smul_add, smul_sub, smul_add]
   simp only [smul_smul]
-  have h1 (t : ℝ) : (d.firstScale * d.secondScale)⁻¹ * (t * d.secondScale) = d.firstScale⁻¹ * t := by
+  have h1 (t : ℝ) : (d.firstScale * d.secondScale)⁻¹ * (t * d.secondScale) = d.firstScale⁻¹ * t
+    := by
     have := h.l_pos
     have := h.m_pos
     field_simp
-  have h2 (t : ℝ) : (d.firstScale * d.secondScale)⁻¹ * (t * d.firstScale) = d.secondScale⁻¹ * t := by
+  have h2 (t : ℝ) : (d.firstScale * d.secondScale)⁻¹ * (t * d.firstScale) = d.secondScale⁻¹ * t
+    := by
     have := h.l_pos
     have := h.m_pos
     field_simp
@@ -122,7 +132,8 @@ lemma connection_piece (h : d.IsPositive) (p : Vec) :
   change complexPair (pform _) _ v = p 0 • d.z0 v + p 1 • d.z1 v
   rw [pair_v, z0_v, z1_v]
   apply Complex.ext
-  · simp only [Complex.add_re, Complex.real_smul, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
+  · simp only [Complex.add_re, Complex.real_smul, Complex.mul_re, Complex.ofReal_re,
+    Complex.ofReal_im,
       zero_mul, sub_zero]
     rw [pform_v, ← Matrix.vecMul_transpose, h.transpose, ← Matrix.dotProduct_mulVec,
       dotProduct, Fin.sum_univ_two]
@@ -132,15 +143,18 @@ lemma connection_piece (h : d.IsPositive) (p : Vec) :
 lemma metric_piece (h : d.IsPositive) (v w : Fin 1 → CornerTangent) :
     ((d.firstForm v).re * (d.firstForm w).re + (d.firstForm v).im * (d.firstForm w).im)
      + ((d.secondForm v).re * (d.secondForm w).re + (d.secondForm v).im * (d.secondForm w).im)
-    = momentumComponent (v 0) ⬝ᵥ (d.matrix *ᵥ momentumComponent (w 0)) + angularComponent (v 0) ⬝ᵥ (d.matrix⁻¹ *ᵥ angularComponent (w 0)) := by
+    = momentumComponent (v 0) ⬝ᵥ (d.matrix *ᵥ momentumComponent (w 0))
+      + angularComponent (v 0) ⬝ᵥ (d.matrix⁻¹ *ᵥ angularComponent (w 0)) := by
   rw [h.inv_U_explicit, h.U_shear]
-  simp [frameE_v, frameF_v, dotProduct, Fin.sum_univ_two, Matrix.mulVec, MetricCoefficients.shearMatrix]
+  simp [frameE_v, frameF_v, dotProduct, Fin.sum_univ_two, Matrix.mulVec,
+    MetricCoefficients.shearMatrix]
   ring
 
 lemma area_piece (h : d.IsPositive) (v w : Fin 1 → CornerTangent) :
     ((d.firstForm v).re * (d.firstForm w).im - (d.firstForm w).re * (d.firstForm v).im)
      + ((d.secondForm v).re * (d.secondForm w).im - (d.secondForm w).re * (d.secondForm v).im)
-    = momentumComponent (v 0) ⬝ᵥ angularComponent (w 0) - momentumComponent (w 0) ⬝ᵥ angularComponent (v 0) := by
+    = momentumComponent (v 0) ⬝ᵥ angularComponent (w 0) - momentumComponent (w 0) ⬝ᵥ
+      angularComponent (v 0) := by
   simp [frameE_v, frameF_v, dotProduct, Fin.sum_univ_two]
   have := h.l_pos
   have := h.m_pos
@@ -186,12 +200,15 @@ lemma tp_tq (v w : CornerTangent) : momentumComponent (M v) ⬝ᵥ angularCompon
 variable (d : MetricCoefficients)
 
 lemma tp_tp (v w : CornerTangent) :
-    momentumComponent (M v) ⬝ᵥ (d.matrix *ᵥ momentumComponent (M w)) = momentumComponent v ⬝ᵥ ((d.pull A).matrix *ᵥ momentumComponent w) := by
-  rw [MetricCoefficients.pull_matrix, h.momentum, h.momentum, ← Matrix.vecMul_transpose, ← Matrix.dotProduct_mulVec,
+    momentumComponent (M v) ⬝ᵥ (d.matrix *ᵥ momentumComponent (M w))
+      = momentumComponent v ⬝ᵥ ((d.pull A).matrix *ᵥ momentumComponent w) := by
+  rw [MetricCoefficients.pull_matrix, h.momentum, h.momentum, ← Matrix.vecMul_transpose,
+    ← Matrix.dotProduct_mulVec,
     Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, mul_assoc]
 
 lemma tq_tq (v w : CornerTangent) :
-    angularComponent (M v) ⬝ᵥ (d.matrix⁻¹ *ᵥ angularComponent (M w)) = angularComponent v ⬝ᵥ ((d.pull A).matrix⁻¹ *ᵥ angularComponent w) := by
+    angularComponent (M v) ⬝ᵥ (d.matrix⁻¹ *ᵥ angularComponent (M w))
+      = angularComponent v ⬝ᵥ ((d.pull A).matrix⁻¹ *ᵥ angularComponent w) := by
   have he : d.matrix⁻¹ = A * (d.pull A).matrix⁻¹ * Aᵀ := by
     have u := isUnit_iff_ne_zero.mpr h.unit
     rw [MetricCoefficients.pull_matrix, Matrix.mul_inv_rev, Matrix.mul_inv_rev, ← mul_assoc A,
@@ -299,7 +316,8 @@ lemma slopeVec_pull (hA : A.det ≠ 0) (hf : DifferentiableAt ℝ f (A *ᵥ x))
   have he : (fun y => (pullCoord A f y).logWeight) =ᶠ[𝓝 x]
       fun y => (f (A *ᵥ y)).logWeight := by
     filter_upwards [hd.eventually_ne hg.det_pos.ne'] with y hy
-    rw [MetricCoefficients.logWeight, MetricCoefficients.logWeight, pullCoord, MetricCoefficients.pull_det, Real.log_mul (pow_ne_zero _ hA) hy,
+    rw [MetricCoefficients.logWeight, MetricCoefficients.logWeight, pullCoord,
+      MetricCoefficients.pull_det, Real.log_mul (pow_ne_zero _ hA) hy,
       Real.log_pow]
     change (f (A *ᵥ y)).2 - Real.log A.det + _ = _
     push_cast
@@ -314,4 +332,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

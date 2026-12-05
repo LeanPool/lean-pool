@@ -12,14 +12,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.DisjointAtt
 
 /-! Presentation of a compact trace by framed handle attachments. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -98,11 +97,13 @@ lemma HasSurgeryPresentation.left {e : X ≃ₜ Y} (p : HasSurgeryPresentation k
 /-- A trace without handle attachments is induced by a homeomorphism. -/
 lemma FramedSurgery.homeomorph_of_empty_index [IsEmpty I] {f : AttachingMaps k h X}
     {g : AttachingMaps h k Y} {c}
-    (a : FramedSurgery f g c) : ∃ e : X ≃ₜ Y, ⇑e = c ∧ IsDiffeomorphism c ∧ a.trace = homeomorphTrace e := by
+    (a : FramedSurgery f g c) : ∃ e : X ≃ₜ Y, ⇑e = c ∧ IsDiffeomorphism c ∧ a.trace
+      = homeomorphTrace e := by
   have s : openExterior f = univ := by simp [openExterior, coreImages]
   have t : openExterior g = univ := by simp [openExterior, coreImages]
   have b : IsDiffeomorphism c :=
-    ⟨fun x => a.diffeoOn.localDiffeoAt _ (by rw [s]; trivial), bijOn_univ.mp (by simpa [s, t] using a.bij)⟩
+    ⟨fun x => a.diffeoOn.localDiffeoAt _ (by rw [s]; trivial), bijOn_univ.mp (by simpa [s,
+      t] using a.bij)⟩
   refine ⟨b.toHomeomorph, rfl, b,?_⟩
   obtain ⟨W, x, y, z, v, w, p, h'⟩ := a.isSurgeryTrace
   have d : Surjective y := fun l =>
@@ -135,4 +136,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

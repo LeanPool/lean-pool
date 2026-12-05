@@ -10,11 +10,10 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinSmooth
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.SmoothGroups
 import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 
-namespace OAI
-
 /-! self-dual components representations. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.Monopole.DualityComponents
 
@@ -41,13 +40,15 @@ end Aux
 
 private def spinExt (q : ℍ) : DualityComponents ℝ →L[ℝ] DualityComponents ℝ :=
   LinearMap.toContinuousLinearMap {
-    toFun t := axes.symm (ImaginaryQuaternion.im (q * ImaginaryQuaternion.quat (axes t) * Sp1.qstar q))
+    toFun t := axes.symm (ImaginaryQuaternion.im (q * ImaginaryQuaternion.quat (axes t)
+      * Sp1.qstar q))
     map_add' := by intros; simp [mul_add, add_mul]
     map_smul' := by intros; simp
   }
 
 private lemma spinExt_apply (q : ℍ) (t : DualityComponents ℝ) :
-    spinExt q t = axes.symm (ImaginaryQuaternion.im (q * ImaginaryQuaternion.quat (axes t) * Sp1.qstar q)) := rfl
+    spinExt q t = axes.symm (ImaginaryQuaternion.im (q * ImaginaryQuaternion.quat (axes t)
+      * Sp1.qstar q)) := rfl
 
 private lemma smooth_spinExt : Smooth ⊤ spinExt := by
   apply Smooth.of_contDiff
@@ -237,4 +238,4 @@ end Yamabe.Monopole.DualityComponents
 
 end
 
-end OAI
+end ExoticFourSphere

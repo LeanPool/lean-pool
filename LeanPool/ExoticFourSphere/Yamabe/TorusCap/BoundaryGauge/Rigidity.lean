@@ -11,15 +11,13 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeGroupAd
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Bracket
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryGauge.Estimates
 
-namespace OAI
-
 /-!
 # Small-flat rigidity
 
 See public docs.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.TorusCap
@@ -33,7 +31,8 @@ namespace BoundaryGauge.Rigidity
 
 def Q : TangentialFiber →L[ℝ] TangentialFiber →L[ℝ] TangentialFiber :=
   ∑ i, ContinuousLinearMap.compL ℝ _ _ _ (TangentialFiber.vec i) ∘L
-    GaugeAlgebra.bracket.bilinearComp (TangentialFiber.connectionComponent (i+1)) (TangentialFiber.connectionComponent (i+2))
+    GaugeAlgebra.bracket.bilinearComp (TangentialFiber.connectionComponent (i+1))
+      (TangentialFiber.connectionComponent (i+2))
 
 theorem Q_a (x y : TangentialFiber) (i : Fin 3) :
     (Q x y).connection i = GaugeAlgebra.bracket (x.connection (i+1)) (y.connection (i+2)) := by
@@ -43,7 +42,8 @@ theorem Q_v (x y : TangentialFiber) : (Q x y).spinor = 0 := by
   simp [Q]
 
 theorem Q_action (g : GaugeGroup) (x y : TangentialFiber) :
-    Q (TangentialFiber.uniformAct g x) (TangentialFiber.uniformAct g y) = TangentialFiber.uniformAct g (Q x y) := by
+    Q (TangentialFiber.uniformAct g x) (TangentialFiber.uniformAct g y)
+      = TangentialFiber.uniformAct g (Q x y) := by
   apply TangentialFiber.ext
   · intro i
     simp only [Q_a, TangentialFiber.a_uniformAct, ← GaugeGroup.lie_ad]
@@ -53,7 +53,8 @@ theorem Q_action (g : GaugeGroup) (x y : TangentialFiber) :
 theorem curl (w : Fin 3 → TangentialFiber) (i : Fin 3) :
     (∑ j, TangentialFiber.sym j (w j)).connection i =
       (w (i+1)).connection (i+2) - (w (i+2)).connection (i+1) := by
-  simp only [TangentialFiber.a_sum, Finset.sum_apply, TangentialFiber.a_sym, Pi.sub_apply, Pi.single_apply]
+  simp only [TangentialFiber.a_sum, Finset.sum_apply, TangentialFiber.a_sym, Pi.sub_apply,
+    Pi.single_apply]
   rw [Fin.sum_univ_three]
   fin_cases i <;> simp +decide <;> abel
 
@@ -66,7 +67,8 @@ theorem b_flat (t : TorusAngles) (u : TangentialTrace) (hf : Flat u) (y : Tor3) 
     rw [← TangentialFiber.vL_apply, ← sliceDerivative_clm a.smooth]
     simp_rw [TangentialFiber.vL_apply, av, sliceDerivative_const]
   have d (i) : sliceDerivative i a y = sliceDerivative i u y := by
-    rw [TangentialTrace.sliceDerivative_sub, show ⇑(referenceTrace t) = (fun _ => flatReference t) from funext (referenceTrace_apply _),
+    rw [TangentialTrace.sliceDerivative_sub, show ⇑(referenceTrace t) = (fun _ =>
+      flatReference t) from funext (referenceTrace_apply _),
       sliceDerivative_const, sub_zero]
   unfold boundaryHessian
   apply TangentialFiber.ext
@@ -74,8 +76,10 @@ theorem b_flat (t : TorusAngles) (u : TangentialTrace) (hf : Flat u) (y : Tor3) 
     rw [curl (fun j => nablaTangentialFiber t j a y), TangentialFiber.a_neg, Pi.neg_apply, Q_a]
     let j := i+1
     let k := i+2
-    simp only [nablaTangentialFiber, d, TangentialFiber.a_add, Pi.add_apply, TangentialFiber.a_adjoint]
-    simp only [a, TangentialTrace.sub_apply, referenceTrace_apply, TangentialFiber.a_sub, Pi.sub_apply, map_sub, sub_apply,
+    simp only [nablaTangentialFiber, d, TangentialFiber.a_add, Pi.add_apply,
+      TangentialFiber.a_adjoint]
+    simp only [a, TangentialTrace.sub_apply, referenceTrace_apply, TangentialFiber.a_sub,
+      Pi.sub_apply, map_sub, sub_apply,
       TangentialFiber.bracket_center]
     rw [Lie.ad_skew CoveringGaugeGroup ((u y).connection j) ((flatReference t).connection k)]
     rw [sub_eq_iff_eq_add.mp ((eq_neg_of_add_eq_zero_left (hf.2 j k y)))]
@@ -102,7 +106,8 @@ theorem split (ha : Coulomb t a)
     (hs : projection t .low (projection r .low a) = projection t .low a) :
     a - projection r .low a = band r t a .positive + band r t a .negative := by
   have h := projection_split t (a - projection r .low a)
-  rwa [map_sub (projection t .low), hs, sub_self, add_zero, map_sub (projection t .longitudinal), projection_comm_lowMode,
+  rwa [map_sub (projection t .low), hs, sub_self, add_zero, map_sub (projection t
+    .longitudinal), projection_comm_lowMode,
     (projection_longitudinal_eq_zero_iff ..).mpr ha, map_zero, sub_self, add_zero, eq_comm] at h
 
 theorem energy_sub (u v w : TangentialTrace) :
@@ -160,13 +165,12 @@ end BoundaryGauge.Rigidity
 end Yamabe.TorusCap
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Small-flat rigidity up to parallel modes. -/
 
-set_option autoImplicit false
 
 public noncomputable section
 namespace Yamabe.TorusCap
@@ -186,4 +190,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

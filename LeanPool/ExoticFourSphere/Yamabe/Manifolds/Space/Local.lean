@@ -7,11 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Smoothness
 
-namespace OAI
-
 /-!
 # Locality of smoothness
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -68,11 +68,13 @@ theorem fits_top : Fits ⊤ f s x ↔ ∀ k : ℕ, Fits k f s x := by
 
 /-! ## Restriction and locality for smoothness -/
 
-theorem smoothWithin_iff : SmoothWithin n f s x ↔ ∀ᶠ y in 𝓝[insert x s] x, Fits n f (insert x s) y :=
+theorem smoothWithin_iff : SmoothWithin n f s x ↔ ∀ᶠ y in 𝓝[insert x s] x,
+  Fits n f (insert x s) y :=
   ⟨SmoothWithin.test, SmoothWithin.mk⟩
 
 theorem smoothWithin_iff_of_mem (hx : x ∈ s) :
-    SmoothWithin n f s x ↔ ∀ᶠ y in 𝓝[s] x, Fits n f s y := by rw [smoothWithin_iff, insert_eq_of_mem hx]
+    SmoothWithin n f s x ↔ ∀ᶠ y in 𝓝[s] x, Fits n f s y := by rw [smoothWithin_iff,
+      insert_eq_of_mem hx]
 
 theorem SmoothWithin.of_le (h : SmoothWithin n f s x) (hm : m ≤ n) : SmoothWithin m f s x :=
   ⟨h.test.mono fun _ hy ↦ hy.of_le hm⟩
@@ -126,7 +128,8 @@ theorem SmoothWithin.congr_of_mem (h : SmoothWithin n f s x) (he : ∀ y ∈ s, 
     (hx : x ∈ s) : SmoothWithin n f' s x :=
   h.congr he (he _ hx)
 
-theorem SmoothWithin.congr_of_insert (h : SmoothWithin n f s x) (he : ∀ y ∈ insert x s, f' y = f y) :
+theorem SmoothWithin.congr_of_insert (h : SmoothWithin n f s x) (he : ∀ y ∈ insert x s, f' y
+  = f y) :
     SmoothWithin n f' s x :=
   h.congr_of_eventuallyEq_insert (eventually_nhdsWithin_of_forall he)
 
@@ -174,7 +177,8 @@ theorem SmoothOn.smoothWithin (h : SmoothOn n f s) (hx : x ∈ s) : SmoothWithin
 theorem SmoothOn.fits (h : SmoothOn n f s) (hx : x ∈ s) : Fits n f s x := (h x hx).fits
 
 theorem smoothOn_iff : SmoothOn n f s ↔ ∀ x ∈ s, Fits n f s x :=
-  ⟨fun h _ hx ↦ h.fits hx, fun h _ hx ↦ (smoothWithin_iff_of_mem hx).mpr (eventually_nhdsWithin_of_forall h)⟩
+  ⟨fun h _ hx ↦ h.fits hx, fun h _ hx ↦ (smoothWithin_iff_of_mem hx).mpr
+    (eventually_nhdsWithin_of_forall h)⟩
 
 theorem SmoothOn.continuousOn (h : SmoothOn n f s) : ContinuousOn f s :=
   fun x hx ↦ (h x hx).continuousWithinAt
@@ -205,7 +209,8 @@ theorem smoothOn_iff_smoothAt (hs : IsOpen s) : SmoothOn n f s ↔ ∀ x ∈ s, 
 theorem SmoothWithin.exists_smoothOn (h : SmoothWithin n f s x) :
     ∃ u ∈ 𝓝[insert x s] x, SmoothOn n f u := by
   let u := {y ∈ insert x s | Fits n f (insert x s) y}
-  exact ⟨u, inter_mem self_mem_nhdsWithin h.test, smoothOn_iff.mpr fun _ hy ↦ hy.2.mono fun _ hz ↦ hz.1⟩
+  exact ⟨u, inter_mem self_mem_nhdsWithin h.test, smoothOn_iff.mpr fun _ hy ↦
+    hy.2.mono fun _ hz ↦ hz.1⟩
 
 theorem smoothWithin_iff_exists_smoothOn :
     SmoothWithin n f s x ↔ ∃ u ∈ 𝓝[insert x s] x, SmoothOn n f u := by
@@ -251,4 +256,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,10 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.FillingGroup.Cosets
 public import Mathlib.GroupTheory.Subgroup.Centralizer
 public import Mathlib.Tactic.Group
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # Centrality in the filled group
 
@@ -21,6 +17,10 @@ Each short generator preserves the orbit, so its centralizer is normal.
 Since a centralizes this orbit and normally generates the group, d is
 central. Its conjugate a is therefore central, forcing commutativity.
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
 
 namespace Yamabe.FillingGroup
 
@@ -270,4 +270,4 @@ end Yamabe.FillingGroup
 
 end
 
-end OAI
+end ExoticFourSphere

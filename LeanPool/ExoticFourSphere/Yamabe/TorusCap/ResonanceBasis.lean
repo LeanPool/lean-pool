@@ -6,9 +6,9 @@ Authors: OpenAI
 module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusMatter
 
-namespace OAI
-
 /-! Spinor basis vectors are weight vectors. -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap.ResonanceSupport
 open Yamabe.Monopole
@@ -24,4 +24,4 @@ public theorem basis_gauge (d : DiagonalTorus) (b : Weight) :
 
 end Yamabe.TorusCap.ResonanceSupport
 
-end OAI
+end ExoticFourSphere

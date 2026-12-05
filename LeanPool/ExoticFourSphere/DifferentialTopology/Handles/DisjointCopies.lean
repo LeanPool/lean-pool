@@ -9,13 +9,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.ParallelCop
 
 /-! Height translations produce disjoint copies of compact meridian supports. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -51,14 +50,19 @@ lemma CompactSupport.exists_open_inessential_neighborhood
    (e : IsOpen (V\W))
    (z : Disjoint W (t.singletonFamily.cappedSupport d)) :
    ∃ N ⊆ V\W, IsOpen N ∧ t.cappedSupport d ∪ T ⊆ N ∧ InessentialIn V N := by
- have h : t.collar.boundary.support ⊆ T := t.collar.boundary.image_eq_range_circle.symm ▸ range_subset_iff.mpr (fun i => p.boundaryHomotopy.swap.maps (mem_univ i))
+ have h : t.collar.boundary.support ⊆ T := t.collar.boundary.image_eq_range_circle.symm ▸
+   range_subset_iff.mpr (fun i => p.boundaryHomotopy.swap.maps (mem_univ i))
  have b : t.cappedSupport d ∩ T = t.collar.boundary.support :=
    Subset.antisymm ((inter_subset_inter Subset.rfl p.subsetCollar).trans s.inter_collar_eq.le)
-     (subset_inter (inlet_subset_sheetUnion.trans (t.tower.attachingCircles_in.trans support_subset_cappedSupport)) h)
- have y : t.cappedSupport d ∪ T ⊆ t.singletonFamily.cappedSupport d := union_subset cappedSupport_subset
+     (subset_inter (inlet_subset_sheetUnion.trans (t.tower.attachingCircles_in.trans
+       support_subset_cappedSupport)) h)
+ have y : t.cappedSupport d ∪ T ⊆ t.singletonFamily.cappedSupport d :=
+   union_subset cappedSupport_subset
    (((p.subsetCollar.trans t.collarAgreement).trans t.singletonFamily_w.ge).trans subset_union_left)
  obtain ⟨_, g, k, r, _, v⟩ :=
-   (HasInessentialNeighborhood.union s.compact p.compact (b.symm ▸ FramedCircle.isPreconnected_image _) s.inessentialNeighborhood p.inessentialNeighborhood).local e
+   (HasInessentialNeighborhood.union s.compact p.compact (b.symm ▸
+     FramedCircle.isPreconnected_image _) s.inessentialNeighborhood
+     p.inessentialNeighborhood).local e
     (y.trans (subset_sdiff.mpr ⟨s.terminals.support_subset_ambient, z.symm⟩))
  exact ⟨_, g, k, r, v⟩
 
@@ -76,26 +80,33 @@ lemma CompactSupport.disjoint_translates
       (∀ a ∈ A,∀ b ∈ A, a ≠ b →
        Disjoint (t.translatedSupport T (r.shift a)) (r.shift b '' (t.cappedSupport d ∪ T)) ∧
        Disjoint (r.shift a '' t.cappedCircles d) (r.shift b '' (t.tower.support ∪ T))) := by
- obtain ⟨r, h, k, c⟩ := s.extend_adapted_translation p.compact p.subsetCollar p.translatesNear p.adapted
- have f : ∀ᶠu in 𝓝 (0:ℝ),∀x∈T,r.shift u x=q.shift u x:= p.compact.eventually_uniform_on_compact fun x m=>(c x m).2
+ obtain ⟨r, h, k, c⟩ := s.extend_adapted_translation p.compact p.subsetCollar p.translatesNear
+   p.adapted
+ have f : ∀ᶠu in 𝓝 (0:ℝ),∀x∈T,r.shift u x=q.shift u x:= p.compact.eventually_uniform_on_compact
+   fun x m=>(c x m).2
  have m : ∀ᶠu in 𝓝 (0:ℝ),∀x∈t.cappedSupport d∪T,r.shift u x∈N :=
-    (s.compact.union p.compact).eventually_uniform_on_compact fun x n => h.tendsto_push x (o.mem_nhds (i n))
+    (s.compact.union p.compact).eventually_uniform_on_compact fun x n =>
+      h.tendsto_push x (o.mem_nhds (i n))
  have j : ∀ᶠu in 𝓝 (0:ℝ),∀x∈t.cappedSupport d,r.shift u x∉D:=
-     s.compact.eventually_uniform_on_compact fun x n => h.tendsto_push x (p.closedObstacle.compl_mem_nhds (disjoint_right.mp p.disjoint n))
+     s.compact.eventually_uniform_on_compact fun x n => h.tendsto_push x
+       (p.closedObstacle.compl_mem_nhds (disjoint_right.mp p.disjoint n))
  have l := s.separate p.compact k h; rw[show (0 : ℝ×ℝ) = (0, 0) from rfl, nhds_prod_eq] at l
  obtain ⟨B, e, J, o, z⟩ := mem_prod_iff.mp l
  refine ⟨_, inter_mem ((f.and m).and j) (inter_mem e o), _, h,?_,?_⟩
  · rintro a ⟨⟨⟨m, n⟩, g⟩, _⟩
-   exact ⟨fun _ => m _, image_subset_iff.mpr n, disjoint_left.mpr (by rintro _ ⟨x, v, rfl⟩; exact g x v)⟩
+   exact ⟨fun _ => m _, image_subset_iff.mpr n, disjoint_left.mpr (by rintro _ ⟨x, v,
+     rfl⟩; exact g x v)⟩
  rintro x ⟨-, u,-⟩ y ⟨-,-, v⟩; exact @z (x, y) ⟨u, v⟩
 
 lemma DisjointSupports.congr
-   {J : Type} {f g : J×Bool → ambientSelfMap} {x : J → complexTwoSpace} {L : J → Set complexTwoSpace}
+   {J : Type} {f g : J×Bool → ambientSelfMap} {x : J → complexTwoSpace} {L : J →
+     Set complexTwoSpace}
    (a : t.DisjointSupports W T P f x L) (e :∀ i, EqOn (g i) (f i) T) (u : t.BoundaryHomotopy T P) :
    t.DisjointSupports W T P g x L := by
  have c i : g i ∘ P = f i ∘ P := funext fun j => e i (u.maps (mem_univ j))
  exact ⟨fun j =>
-     (show (fun u => g (j, u) ∘ P) = (fun u => f (j, u) ∘ P) from funext fun _ => c _).symm ▸ a.neighborhoods _,
+     (show (fun u => g (j, u) ∘ P) = (fun u => f (j, u) ∘ P) from funext fun _ =>
+       c _).symm ▸ a.neighborhoods _,
     a.disjoint, fun j k => by rw[c, (e _).image_eq, a.allowedOverlaps],
     fun j k n b => (e _).image_eq.symm ▸ a.avoidsOthers j k n b⟩
 
@@ -106,7 +117,8 @@ lemma CompactSupport.exists_injective_supports
    (e : IsOpen (V\W))
    (z : Disjoint W (t.singletonFamily.cappedSupport d))
    {J : Type}[Finite J] :
-    ∃ x : J → complexTwoSpace, (∀ j, x j ∈ R) ∧ Injective x ∧ HasDisjointSupports V W (admissibleObstacles t W) (range x) := by
+    ∃ x : J → complexTwoSpace, (∀ j, x j ∈ R) ∧ Injective x ∧ HasDisjointSupports V W
+      (admissibleObstacles t W) (range x) := by
  obtain ⟨N, v, o, i, h⟩ := p.exists_open_inessential_neighborhood s e z
  obtain ⟨A, m, r, c, g, f⟩ := p.disjoint_translates s o i
  obtain ⟨β, x, L, b, a, j, w⟩ := l (J := J) m
@@ -115,7 +127,8 @@ lemma CompactSupport.exists_injective_supports
  have F k := f _ (j k).1 0 (mem_of_mem_nhds m) (j k).2.1
  simp only [c.step_zero, image_id] at F
  have ap (i) : Disjoint (y i '' T) t.collar.support := (C i).1.image_eq.symm ▸ (j i).2.2
- have E : t.tower.attachingCircles ∪ T ⊆ t.cappedSupport d ∪ T := union_subset_union (t.tower.attachingCircles_in.trans support_subset_cappedSupport) Subset.rfl
+ have E : t.tower.attachingCircles ∪ T ⊆ t.cappedSupport d ∪ T :=
+   union_subset_union (t.tower.attachingCircles_in.trans support_subset_cappedSupport) Subset.rfl
  have da (i) : Disjoint (y i '' t.cappedCircles d) t.collar.support := by
     exact (disjoint_union_right.mpr ⟨(F i).2.mono_right subset_union_right,
       (C i).2.2.mono_left (image_mono cappedCircles_in)⟩).mono_right p.covers
@@ -123,7 +136,8 @@ lemma CompactSupport.exists_injective_supports
     rw [TowerFamily.cappedSupport, t.singletonFamily_w, support, union_assoc]
     exact Subset.rfl
  refine ⟨_, fun _ => (w _).1,
-   (b.congr (g := y) (fun k => (C k).1) p.boundaryHomotopy).exists_injective_supports p.boundaryHomotopy p.compact p.dimensionBound s z
+   (b.congr (g := y) (fun k => (C k).1) p.boundaryHomotopy).exists_injective_supports
+     p.boundaryHomotopy p.compact p.dimensionBound s z
       (subset_union_left.trans i) o v h (fun _ => c.smooth_step _) ?_ ?_ ?_ ?_ ?_ ?_⟩
  · intro i
    refine subset_sdiff.mpr ⟨(image_mono E).trans (C i).2.1,
@@ -141,7 +155,8 @@ lemma CompactSupport.exists_injective_supports
  · intro k i
    exact (C i).2.2.symm.mono (w k).2.1 (image_mono cappedCircles_in)
  intro k
- exact (disjoint_union_right.mpr ⟨(w k).2.2, p.disjoint.mono_left (w k).2.1⟩).mono_right diskCylinder
+ exact (disjoint_union_right.mpr ⟨(w k).2.2, p.disjoint.mono_left (w k).2.1⟩).mono_right
+   diskCylinder
 
 lemma CompactSupport.finiteDisjointSupports
    (p : t.CompactSupport d T D P q)
@@ -168,7 +183,8 @@ lemma CompactSupport.finiteDisjointSupports
      exact (not_or.mp (k _ t).2).1
    simpa
  rw[← (show (Subtype.val : X → complexTwoSpace) '' univ ∪ ∅= X by simp)]
- exact HasDisjointSupports.image_union (P := fun _ => R) d finite_univ (fun i' w => ⟨r.1, c, (k _ w).1, b i'.prop⟩)
+ exact HasDisjointSupports.image_union (P := fun _ => R) d finite_univ (fun i' w => ⟨r.1, c,
+   (k _ w).1, b i'.prop⟩)
     j Subtype.val_injective.injOn (disjoint_left.mpr (by
       rintro _ ⟨_, w, rfl⟩ ⟨u, _, e⟩; exact (not_or.mp (k _ w).2).2 (e ▸ u.prop)))
     finite_empty (disjoint_empty _) (disjoint_empty _) g
@@ -180,4 +196,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

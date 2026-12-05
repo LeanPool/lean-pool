@@ -12,13 +12,15 @@ public import Mathlib.Analysis.Normed.Group.Quotient
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Analysis.Normed.Lp.ProdLp
 public import Mathlib.Topology.Algebra.Module.Complement
+public import Mathlib.Topology.Algebra.Module.Equiv.Submodule
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 import Mathlib.Analysis.Normed.Module.TransferInstance
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 
 /-! Closed subspaces of Hilbertizable spaces admit closed complements. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Hilbertizable normed spaces
@@ -133,4 +135,4 @@ public instance quotient [Hilbertizable E] [CompleteSpace E] (S : Submodule ℝ 
 end Hilbertizable
 end Analysis.Hilbert
 
-end OAI
+end ExoticFourSphere

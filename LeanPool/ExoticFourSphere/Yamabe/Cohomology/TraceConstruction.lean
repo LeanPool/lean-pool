@@ -10,8 +10,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Cohomology.GysinCompatibility
 import LeanPool.ExoticFourSphere.Yamabe.Cohomology.DimensionVanishing
 import LeanPool.ExoticFourSphere.Yamabe.Cohomology.ConvexPullback
 
-namespace OAI
-
 /-!
 ## Construction of the trace
 
@@ -19,6 +17,8 @@ Atlas boxes meet the abstract local-generator hypotheses by the Euclidean
 Thom computation and local generator compatibility. This supplies all the trace,
 duality and Gysin results.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Cohomology.AlexanderSpanier.TraceAtlas
 
@@ -46,7 +46,8 @@ public theorem tr_spec : t.IsTrace t.trace :=
 /-- Trace pairing detects compactly supported cohomology. -/
 public theorem pd {n : ℤ} {a : cochainComplex X} (hn : (cochainComplex X).HasDegree n a)
     (hc : IsCompact (supp a)) (hz : (cochainComplex X).d a = 0)
-    (h : ∀ b : cochainComplex X, (cochainComplex X).HasDegree (d - n) b → (cochainComplex X).d b = 0 → t.trace (b * a) = 0) :
+    (h : ∀ b : cochainComplex X, (cochainComplex X).HasDegree (d - n) b → (cochainComplex X).d b
+      = 0 → t.trace (b * a) = 0) :
     ∃ c : cochainComplex X, IsCompact (supp c) ∧ (cochainComplex X).d c = a :=
   (oriented t).pd hn hc hz h
 
@@ -74,4 +75,4 @@ public theorem tr_gysin (u : TraceAtlas d' Y) (i : C(X,Y)) (g : C(Y,E)) (o : Lin
 
 end Yamabe.Cohomology.AlexanderSpanier.TraceAtlas
 
-end OAI
+end ExoticFourSphere

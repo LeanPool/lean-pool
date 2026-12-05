@@ -10,8 +10,6 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic.LinearCombination
 
-namespace OAI
-
 /-! # Scales for a radial corridor
 We normalize the angular profiles by k=L/40. Radius r measures momentum
 in units of k. Thus thickening continues out to radius ≍ k⁻¹.
@@ -21,7 +19,8 @@ satisfies rJ ≍ exp(−0.88R); there is room on both sides, using the constants
 −0.90 and −0.86. Angular lengths and momentum there are O(exp(−0.44R)).
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 
 open Set Filter
@@ -168,7 +167,9 @@ def normal (P : CornerProfile) (r : ℝ) (z : ℂ) (dr dx : ℝ) : ℂ :=
   let u := z * Complex.mk dr (π*r*dx)
   z * Complex.mk (-u.re / shape P (r*z.re)) (u.im / shape P (r*z.im))
 
+/-- Mix c defined by `8*u + 3*v`. -/
 def mixC (u v : ℝ) := 8*u + 3*v
+/-- Mix f defined by `-3*u - v`. -/
 def mixF (u v : ℝ) := -3*u - v
 
 /-- Short response; inputs are dx/2+dy, dz'. -/
@@ -222,7 +223,9 @@ lemma short_flat (hr : 0 ≤ r) (hs : r ≤ 10) (hz : ‖z‖ = 1) (u v : ℝ) :
   rw [short, shape_flat P ((projC hr hz).trans hs), shape_flat P ((projF hr hz).trans hs),
     mul_one]
 
+/-- Complex area defined by `u.re * v.im - v.re * u.im`. -/
 def complexArea (u v : ℂ) := u.re * v.im - v.re * u.im
+/-- Area r defined by `u.1 * v.2 - v.1 * u.2`. -/
 def areaR (u v : ℝ × ℝ) := u.1 * v.2 - v.1 * u.2
 
 private lemma area_rot (hz : ‖z‖ = 1) (u v : ℂ) : complexArea (z*u) (z*v) = complexArea u v := by
@@ -265,8 +268,10 @@ lemma normal_rad (hb : ProfileBound P C) (hz : ‖z‖ = 1) :
   dsimp
   linear_combination normal_rad_aux (r := r) hb z.re + normal_rad_aux (r := r) hb z.im
 
+/-- Sqr defined by `w.1^2 + w.2^2`. -/
 def sqr (w : ℝ × ℝ) := w.1^2 + w.2^2
 
+/-- Axis defined by `(u = 1 ∧ v = 0) ∨ (u = 0 ∧ v = 1)`. -/
 def Axis (u v : ℝ) : Prop := (u = 1 ∧ v = 0) ∨ (u = 0 ∧ v = 1)
 
 variable {u v : ℝ}
@@ -338,7 +343,8 @@ lemma ScaleConditions.potential_le (h : ScaleConditions δ C Cm CM R) (hr : 0 �
     (aux _ _ (projF hr hz) ha.lbF)).trans ?_)
   linear_combination h.tiny
 
-lemma ScaleConditions.thin_of_jac (h : ScaleConditions δ C Cm CM R) (hr : 0 ≤ r) (hs : r ≤ reach R) :
+lemma ScaleConditions.thin_of_jac (h : ScaleConditions δ C Cm CM R) (hr : 0 ≤ r) (hs : r
+  ≤ reach R) :
     r * (π * k R^2 * r) ≤ exp (-0.86 * R) := by
   have hk := k_pos R
   calc
@@ -374,7 +380,7 @@ private lemma short_mat (M : ℝ × ℝ →L[ℝ] ℝ × ℝ) (ha : Axis u v) :
 lemma ScaleConditions.distortion_taper (h : ScaleConditions δ C Cm CM R) {β m d : ℝ}
     {M : ℝ × ℝ →L[ℝ] ℝ × ℝ} (hr : 0 ≤ r)
     (hb : 0 ≤ β) (hm : 0 ≤ m) (hd : 0 ≤ d)
-    (hv : β ≤ 1 + exp (0.75 * R)) (hrm : r ≤ Cm * m) (hM : ‖M‖^2 ≤ CM * d)
+    (hv : β ≤ 1 + exp (0.75 * R)) (hrm : r ≤ Cm * m) (hM : ‖M‖ ^ 2 ≤ CM * d)
     (ha : Axis u v) :
     r * β^2 * sqr (M (u,v)) ≤ exp (0.79 * R) * (β * (m/2) * d) := by
   have hb' : β^2 ≤ β * (2 * exp (0.75 * R)) := by
@@ -395,4 +401,4 @@ end Yamabe.Surgery.Drilling.HolonomyTransfer
 
 end
 
-end OAI
+end ExoticFourSphere

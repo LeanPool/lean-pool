@@ -8,7 +8,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockGeometry.Compatibili
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ArcTorus.RestorationBand
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockGeometry.Assembly
 
-namespace OAI
+/-!
+# Block Geometry: Existence
+-/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Surgery.BlockGeometry
 open Filter
@@ -22,4 +26,4 @@ public theorem exists_pack : ∃ B : ℝ, 1 ≤ B ∧ ∀ η : ℝ, 0 < η →
 
 end Yamabe.Surgery.BlockGeometry
 
-end OAI
+end ExoticFourSphere

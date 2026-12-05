@@ -8,16 +8,17 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.NestedCollars
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.UpperModel
 
-namespace OAI
+/-! Transplanting a diffeomorphism across a surgery pair. If two opposing nibs fit entirely
+inside a matching chart of another pair of opposing nibs, the model endpoint correspondence
+works for both pairs — provided it's literal across the whole common exterior. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Transplanting a diffeomorphism across a surgery pair. If two opposing nibs fit entirely inside a matching chart of another pair of opposing nibs, the model endpoint correspondence works for both pairs — provided it's literal across the whole common exterior. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -41,7 +42,8 @@ omit [CompactSpace X] [Finite I] in
 lemma FramedSurgery.wide_open {k h : I → ℕ} {f : AttachingMaps k h M} {g : AttachingMaps h k X}
     (a : FramedSurgery f g u) {S : Set M}
     (m : range (attachingMap f) ⊆ S) (e : IsOpen S) :
-    IsOpen (transferredRegion g f u S) := a.transferredRegion_open ((pivot_surjectiveDifferential f).trans m) e
+    IsOpen (transferredRegion g f u S) := a.transferredRegion_open
+      ((pivot_surjectiveDifferential f).trans m) e
 
 variable {e : X ≃ₜ Y}
 omit [CompactSpace N] [CompactSpace M] [CompactSpace X] [CompactSpace Y] [Finite I] in
@@ -50,7 +52,8 @@ lemma MatchesOnOverlap.image_transferredRegion
     (F : FramedSurgery f fx u) (G : FramedSurgery g gy v)
     (w : MatchesOnOverlap f g u v (.refl _) e) :
     e '' transferredRegion fx f u S = transferredRegion gy g v S := by
-  rw [F.transferredRegion_eq ((pivot_surjectiveDifferential _).trans m.containsAttachments), G.transferredRegion_eq ((pivot_surjectiveDifferential _).trans n.containsAttachments)]
+  rw [F.transferredRegion_eq ((pivot_surjectiveDifferential _).trans m.containsAttachments),
+    G.transferredRegion_eq ((pivot_surjectiveDifferential _).trans n.containsAttachments)]
   have y z (p : z ∉ S) := w z
     ((framedCircle f _).resolve_left (mt (@m.containsAttachments z) p))
     ((framedCircle g _).resolve_left (mt (@n.containsAttachments z) p))
@@ -70,18 +73,21 @@ lemma MatchesOnOverlap.glue_diffeomorphisms [Nonempty M] [Nonempty T]
   let Tm := r '' S
   let V := (range (attachingMap a))ᶜ ∩ (range (attachingMap b))ᶜ
   have k : e '' U = transferredRegion gy g v S := w.image_transferredRegion m n F G
-  have y z (n : z ∈ V) := And.intro ((framedCircle a _).resolve_left n.1) ((framedCircle b _).resolve_left n.2)
+  have y z (n : z ∈ V) := And.intro ((framedCircle a _).resolve_left n.1) ((framedCircle b
+    _).resolve_left n.2)
   have idc : DiffeoOn p U := i.diffeoOn
   have idd : DiffeoOn (t ∘ e) U :=
     (h.diffeoOn _).join j.diffeoOn (k ▸ mapsTo_image _ _)
   have put : (t ∘ e) '' U = transferredRegion by₁ b d Tm := by rw [image_comp, k, rat]
-  have vt {z} (d : z ∉ Tm) : z ∈ V := ⟨fun j => d (m.attachmentImage_subset j), fun j => d (n.attachmentImage_subset j)⟩
+  have vt {z} (d : z ∉ Tm) : z ∈ V := ⟨fun j => d (m.attachmentImage_subset j), fun j =>
+    d (n.attachmentImage_subset j)⟩
   have lift {z} (top : z ∈ Tm) (j : z ∈ closedExterior a) (l : z ∈ closedExterior b) :
       ∃ x ∈ U, p x = c z ∧ (t ∘ e) x = d z := by
     obtain ⟨z, o, rfl⟩ := top
     have r1 := (m.mem_closedExterior_iff F.sourceAdmissible A.sourceAdmissible o).mp j
     have r2 := (n.mem_closedExterior_iff G.sourceAdmissible B.sourceAdmissible o).mp l
-    exact ⟨u z,.inl ⟨z, ⟨o, closedExterior_subset_openExterior f r1⟩, rfl⟩, u' z ⟨o, closedExterior_subset_openExterior f r1⟩,
+    exact ⟨u z,.inl ⟨z, ⟨o, closedExterior_subset_openExterior f r1⟩, rfl⟩, u' z ⟨o,
+      closedExterior_subset_openExterior f r1⟩,
       (congr_arg t (w z r1 r2)).trans (v' z ⟨o, closedExterior_subset_openExterior g r2⟩)⟩
   have q x (g : x ∈ U) z (w : z ∈ V) :
       p x = c z ↔ (t ∘ e) x = d z := by
@@ -90,20 +96,24 @@ lemma MatchesOnOverlap.glue_diffeomorphisms [Nonempty M] [Nonempty T]
     · obtain ⟨x', u, a, b⟩ := lift n i j
       rw [← a,← b, idc.injOn.eq_iff g u, idd.injOn.eq_iff g u]
     refine iff_of_false (fun h => n ?_) (fun h => n ?_)
-    · exact (A.transferredRegion_openExterior (closedExterior_subset_openExterior a i)).mp (pat ▸ ⟨x, g, h⟩)
-    · exact (B.transferredRegion_openExterior (closedExterior_subset_openExterior b j)).mp (put ▸ ⟨x, g, h⟩)
+    · exact (A.transferredRegion_openExterior (closedExterior_subset_openExterior a i)).mp (pat
+      ▸ ⟨x, g, h⟩)
+    · exact (B.transferredRegion_openExterior (closedExterior_subset_openExterior b j)).mp (put
+      ▸ ⟨x, g, h⟩)
   obtain ⟨s, h, r, w⟩ := panels_diffeo (F.wide_open m.containsAttachments o)
     ((A.sourceAdmissible.continuousInjection.isClosedEmbedding.isClosed_range).isOpen_compl.inter
       (B.sourceAdmissible.continuousInjection.isClosedEmbedding.isClosed_range).isOpen_compl)
     idc (A.diffeoOn.mono fun z h => closedExterior_subset_openExterior a (y z h).1)
     idd (B.diffeoOn.mono fun z h => closedExterior_subset_openExterior b (y z h).2) q
     (eq_univ_iff_forall.mpr fun x => by
-      rw [pat, A.transferredRegion_eq ((pivot_surjectiveDifferential _).trans m.attachmentImage_subset)]
+      rw [pat, A.transferredRegion_eq ((pivot_surjectiveDifferential _).trans
+        m.attachmentImage_subset)]
       by_cases z : x ∈ c '' (r '' S)ᶜ
       · exact .inr (image_mono (show (r '' S)ᶜ ⊆ V from fun _ h => vt h) z)
       exact .inl z)
     (eq_univ_iff_forall.mpr fun x => by
-      rw [put, B.transferredRegion_eq ((pivot_surjectiveDifferential _).trans n.attachmentImage_subset)]
+      rw [put, B.transferredRegion_eq ((pivot_surjectiveDifferential _).trans
+        n.attachmentImage_subset)]
       by_cases z : x ∈ d '' Tmᶜ
       · exact .inr (image_mono (show Tmᶜ ⊆ V from fun _ h => vt h) z)
       exact .inl z)
@@ -132,16 +142,18 @@ lemma AlignedAttachingMaps.composite_diffeomorphism [Unique I] [Nonempty M] [Non
     unfold mapAttachingFamily
     rw [show attachingMap _ _ = _ from (m.agreesOnAttachments ⟨i, y, z⟩).symm]
     exact Iff.trans (show _ ↔ r (attachingMap f _) = r (attachingMap g ⟨j, x, w⟩) by
-      rw [n.agreesOnAttachments]; rfl) (m.diffeoOn.injOn.eq_iff (m.containsAttachments ⟨_, rfl⟩) (n.containsAttachments ⟨_, rfl⟩))
+      rw [n.agreesOnAttachments]; rfl) (m.diffeoOn.injOn.eq_iff (m.containsAttachments ⟨_,
+        rfl⟩) (n.containsAttachments ⟨_, rfl⟩))
   obtain ⟨l, p, r⟩ := w.glue_diffeomorphisms m n o F G A B h
   refine ⟨l, p,?_⟩
   have e := (y.trace v A B).2 l r
   rw [withCylinder_seam A.commutesWithCylinder.rev] at e
-  simpa only [Homeomorph.refl_symm, homeomorphTrace_id, one_left, A.commutesWithCylinder.reverse_withCylinder] using e
+  simpa only [Homeomorph.refl_symm, homeomorphTrace_id, one_left,
+    A.commutesWithCylinder.reverse_withCylinder] using e
 end DifferentialTopology.Handles
 
 end
 
 end
 
-end OAI
+end ExoticFourSphere

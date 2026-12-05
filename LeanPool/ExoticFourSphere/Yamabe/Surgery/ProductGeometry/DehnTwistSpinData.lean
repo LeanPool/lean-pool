@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusCharts
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ProductGeometry.SurfaceProfileData
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframeFamily
 
-namespace OAI
-
 /-!
 # Interpolating a Dehn twist
 
@@ -19,7 +17,7 @@ Compared to the hyperbolic cylinder coframe, rotates the first cylinder
 (shears dt) with cutoff b on the second.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -45,9 +43,9 @@ def spin (L : ℝ) (g G b : ℝ → ℝ) (z : Cyl × Cyl) : SurfaceCalibration V
   let H := Real.sqrt (p^2 + L^2)
   let dp : Alternating V ℝ 1 := Cyl.dp.pull (ContinuousLinearMap.fst ℝ _ _)
   let dt : Alternating V ℝ 1 := Cyl.dt.pull (ContinuousLinearMap.fst ℝ _ _)
-
   let e := complexPair (H⁻¹ • dp) (H • (dt + (b u * deriv g p) • dp))
-  SurfaceCalibration.ofFrame e 1 0 (Complex.I • (db b u ⋏ᵣ ((H * deriv g p) • complexPair dp 0 + G p • e)))
+  SurfaceCalibration.ofFrame e 1 0 (Complex.I • (db b u ⋏ᵣ ((H * deriv g p) • complexPair dp 0
+    + G p • e)))
 
 structure SpinBound (C L : ℝ) (g G b : ℝ → ℝ) (z : Cyl × Cyl) : Prop where
   metric (v : V) :
@@ -63,4 +61,4 @@ end Yamabe.Surgery.ProductGeometry.DehnTwist
 
 end
 
-end OAI
+end ExoticFourSphere

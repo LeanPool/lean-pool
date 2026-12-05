@@ -6,11 +6,10 @@ Authors: OpenAI
 module
 
 public import Mathlib.Topology.Separation.Regular
+public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Order.Basic
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Filter.AtTopBot.Basic
-
-namespace OAI
 
 /-!
 # Working at the limiting block stratification
@@ -26,6 +25,8 @@ Our formulas specify **ambient germs** along closed sets; this matters because
 we later descend through seam maps identifying ambient neighborhoods. Agreement
 on a region always means agreement of these germs (`Same`, `Agrees`).
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 open Filter Topology Set
@@ -129,7 +130,7 @@ theorem trans (h₁ : Same z f g) (h₂ : Same z g h) : Same z f h :=
 theorem eq (h : Same z f g) (D : ℝ) : f D z = g D z :=
   mem_of_mem_nhds h D
 
-theorem joint (h : Same z f g) [TopologicalSpace ℝ] (D : ℝ) :
+theorem joint (h : Same z f g) (D : ℝ) :
     ∀ᶠ t in 𝓝 (D, z), f t.1 t.2 = g t.1 t.2 :=
   ((continuous_snd.tendsto (D, z)).eventually (p := fun x => ∀ D, f D x = g D x) h).mono
     fun _ h => h _
@@ -218,4 +219,4 @@ end Yamabe.Surgery.BlockGeometry
 
 end
 
-end OAI
+end ExoticFourSphere

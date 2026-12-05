@@ -8,7 +8,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.LaplacianOperators
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Equation
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.ConfigurationFiber
 
-namespace OAI
+/-!
+# Monopole: Spinor Laplacian Def
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -31,4 +35,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

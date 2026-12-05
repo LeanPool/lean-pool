@@ -28,11 +28,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.LaplacianRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Regularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.NonlinearMaps
 
-namespace OAI
-
 /-!
 Regularity and transformations of the augmented monopole equation.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -90,14 +90,16 @@ private theorem smoothCoupledConnectionOn (hs : IsOpen s) (hB : B.RegularOn ⊤ 
     (hq : q.RegularBackgroundOn B.rotationBundle ρ s) (hz : B.SmoothConfigOn ⊤ z s) :
     B.SmoothConnectionOn ⊤ (q.conn z.A) s :=
   fun x hx =>
-    (hq.equation.alpha x hx).joinConn (hz.A x hx) hx (uniqueDiffOnLeaves_of_isOpen hs) ((hB x hx).of_le le_top)
+    (hq.equation.alpha x hx).joinConn (hz.A x hx) hx (uniqueDiffOnLeaves_of_isOpen hs) ((hB x
+      hx).of_le le_top)
 
 omit [FiniteDimensional ℝ E] in
 private theorem smoothAssociatedConnectionOn (hs : IsOpen s) (hB : B.RegularOn ⊤ s)
     (hq : q.RegularBackgroundOn B.rotationBundle ρ s) (hz : B.SmoothConfigOn ⊤ z s) :
     (B.push ρ).SmoothConnectionOn ⊤ (Connection.push ρ (q.conn z.A)) s :=
   fun x hx =>
-    (smoothCoupledConnectionOn hs hB hq hz x hx).push ρ hx (uniqueDiffOnLeaves_of_isOpen hs) ((hB x hx).of_le le_top)
+    (smoothCoupledConnectionOn hs hB hq hz x hx).push ρ hx (uniqueDiffOnLeaves_of_isOpen hs)
+      ((hB x hx).of_le le_top)
 
 omit [FiniteDimensional ℝ W] in
 private theorem vw_prod {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -136,7 +138,8 @@ omit [FiniteDimensional ℝ W] [FiniteDimensional ℝ E] in
 theorem RegularBackgroundOn.frame (hq : q.RegularBackgroundOn P ρ s) (hs : IsOpen s)
     {Q : Bundle X SO4}
     (hP : P.RegularOn ⊤ s) (hQ : Q.RegularOn ⊤ s)
-    {u : X → SO4} (hu : P.SmoothBundleMapOn Q ⊤ u s) : (q.frame P Q ρ u).RegularBackgroundOn Q ρ s := by
+    {u : X → SO4} (hu : P.SmoothBundleMapOn Q ⊤ u s) : (q.frame P Q ρ u).RegularBackgroundOn Q ρ
+      s := by
   exact ⟨hq.equation.frame hs hP hQ hu, hq.add.rotate hu⟩
 
 /-- Change of frame and gauge. -/
@@ -162,7 +165,8 @@ theorem Solves.frame (hz : q.Solves B ρ z y s) (hs : IsOpen s)
   · change (_, (B'.push ρ).laplacian q'.metric _ _ _) = _
     rw [eg]
     refine Prod.ext ?_ ?_
-    · exact Equation.operator_frame_apply (hq.equation.prescription.eqv x hx) (hb.of_le le_top) (hb'.of_le le_top)
+    · exact Equation.operator_frame_apply (hq.equation.prescription.eqv x hx) (hb.of_le le_top)
+      (hb'.of_le le_top)
         (ha.of_le le_top) (((hz.conf x hx).of_le le_top).smoothConfigAt hn)
 
     -- The coupled connection is gauge-covariant here.
@@ -179,14 +183,16 @@ theorem Solves.frame (hz : q.Solves B ρ z y s) (hs : IsOpen s)
     refine (Bundle.laplacian_congr .rfl ec' .rfl).trans ?_
     refine Bundle.laplacianWithin_gaugeWithin uniqueDiffOnLeaves_univ (mem_univ x) (hb.of_le le_top)
       (hb'.of_le le_top) ?_ (ha.of_le le_top) ((hz.aux.smoothSectionAt hn).of_le le_top)
-    exact (Bundle.smoothConnectionWithin_of_mem_nhds hn).mp ((smoothCoupledConnectionOn hs hz.b hq hz.conf x hx).of_le le_top)
+    exact (Bundle.smoothConnectionWithin_of_mem_nhds hn).mp ((smoothCoupledConnectionOn hs hz.b
+      hq hz.conf x hx).of_le le_top)
   · exact ((hq.add.eqv x hx).rotate_apply (k x) (z.v x, y x)).symm
 
 /-- Pure gauge change (the equation itself does not transform). -/
 theorem Solves.act (hz : q.Solves B ρ z y s) (hs : IsOpen s)
     (hq : q.RegularBackgroundOn B.rotationBundle ρ s) (hB' : B'.RegularOn ⊤ s)
     (hrot : B'.rotationBundle = B.rotationBundle)
-    {k : X → SpinGaugeGroup} (hk : B.SmoothBundleMapOn B' ⊤ k s) (hv : ∀ x, SpinGaugeGroup.rot (k x) = 1) :
+    {k : X → SpinGaugeGroup} (hk : B.SmoothBundleMapOn B' ⊤ k s) (hv : ∀ x,
+      SpinGaugeGroup.rot (k x) = 1) :
     q.Solves B' ρ (B.act B' k z) (fun x ↦ ρ (k x) (y x)) s := by
   have e : q.frame B.rotationBundle B'.rotationBundle ρ (SpinGaugeGroup.rot ∘ k) = q := by
     rw [hrot, show SpinGaugeGroup.rot ∘ k = 1 from funext hv]
@@ -199,10 +205,12 @@ private theorem lap_agron
     (hs : IsOpen s) (h : L.AgreesOn L' s) (hA : EqOn A A' s)
     (hy : EqOn y y' s) {x : X} (hx : x ∈ s) :
     L.laplacian g A y x = L'.laplacian g A' y' x := by
-  rw [← Bundle.laplacianWithin_of_mem (hs.mem_nhds hx), ← Bundle.laplacianWithin_of_mem (hs.mem_nhds hx)]
+  rw [← Bundle.laplacianWithin_of_mem (hs.mem_nhds hx), ← Bundle.laplacianWithin_of_mem
+    (hs.mem_nhds hx)]
   trans L'.laplacianWithin g A y s x
   · unfold Bundle.laplacianWithin Bundle.covariantDivergenceWithin Bundle.derivativeOneFormWithin
-    refine congrArg _ ((Bundle.AgreesWithin.hom .rfl (h x hx)).covariantDerivativeWithin_congr rfl ?_)
+    refine congrArg _ ((Bundle.AgreesWithin.hom .rfl (h x hx)).covariantDerivativeWithin_congr
+      rfl ?_)
     rw [insert_eq_of_mem hx]
     exact eventually_mem_nhdsWithin.mono fun t ht => (h t ht).covariantDerivativeWithin
   · exact Bundle.laplacianWithin_congr hx .rfl
@@ -223,16 +231,19 @@ theorem Solves.congr (hz : q.Solves B ρ z y s) (hs : IsOpen s)
     exact eventually_mem_nhdsWithin.mono fun _ ht => (hfr x hx ht).symm
   refine ⟨hag.regularOn hz.b, ?_, ?_, ?_⟩
   · have hc := hz.conf.congr hz'
-    exact .mk ((hag.push SpinGaugeGroup.adj).smoothConnectionOn hc.A) ((hag.push SpinGaugeGroup.pos).smoothSectionOn hc.v)
+    exact .mk ((hag.push SpinGaugeGroup.adj).smoothConnectionOn hc.A) ((hag.push
+      SpinGaugeGroup.pos).smoothSectionOn hc.v)
   · exact (hag.push ρ).smoothSectionOn (hz.aux.congr fun _ hx => hy' hx)
   intro x hx
   rw [← hz.zero x hx]
   unfold res
   refine congrArg₂ _ (Prod.ext ?_ ?_) (congrArg _ (Prod.ext (congrArg Prod.snd (hz' hx)) (hy' hx)))
   · dsimp only
-    rw [← Equation.operatorWithin_eq_operator (hs.mem_nhds hx), ← Equation.operatorWithin_eq_operator (hs.mem_nhds hx),
+    rw [← Equation.operatorWithin_eq_operator (hs.mem_nhds hx), ←
+      Equation.operatorWithin_eq_operator (hs.mem_nhds hx),
         ← (hag x hx).opW hx]
-    exact Equation.operatorWithin_congr hx .rfl rfl rfl rfl (eventually_mem_nhdsWithin.mono fun _ ht => hz' ht)
+    exact Equation.operatorWithin_congr hx .rfl rfl rfl rfl (eventually_mem_nhdsWithin.mono fun
+      _ ht => hz' ht)
   · refine lap_agron hs (hag.symm.push ρ) ?_ hy' hx
     intro t ht
     simp only [Connection.push, Equation.conn, joinConn, Configuration.A, hz' ht]
@@ -321,11 +332,13 @@ theorem res_pull (hs : IsOpen s) (ht : IsOpen t)
   have eg : (q.pull f).metric = Riemannian.pullWithin f univ q.metric := Equation.metric_pullW
   have hg := (smoothMetricOn_of_regularBackground ht hB hq _ hy₀).smoothFiberMetricAt ht₀
   rw [ep, eg, ← Connection.pullWithin_push, show (B.pull f).push ρ = (B.push ρ).pull f from rfl]
-  refine Bundle.laplacianWithin_pull uniqueDiffOnLeaves_univ (mem_univ x) uniqueDiffOnLeaves_univ hf₂ (Eventually.of_forall fun _ => trivial)
+  refine Bundle.laplacianWithin_pull uniqueDiffOnLeaves_univ (mem_univ x)
+    uniqueDiffOnLeaves_univ hf₂ (Eventually.of_forall fun _ => trivial)
     (hg.of_le le_top) ?_ ((hb.push ρ).of_le le_top) ?_ ((hy.smoothSectionAt ht₀).of_le le_top)
   · filter_upwards [mem_nhdsWithin_of_mem_nhds hsx] with t ht'
     exact IsGramIso.of_pull _ (hd t ht')
-  · exact (Bundle.smoothConnectionWithin_of_mem_nhds ht₀).mp ((smoothAssociatedConnectionOn ht hB hq hz _ hy₀).of_le le_top)
+  · exact (Bundle.smoothConnectionWithin_of_mem_nhds ht₀).mp ((smoothAssociatedConnectionOn ht
+    hB hq hz _ hy₀).of_le le_top)
 
 theorem Solves.pull (hz : q.Solves B ρ z y t)
     (hs : IsOpen s) (ht : IsOpen t) (hq : q.RegularBackgroundOn B.rotationBundle ρ t)
@@ -404,7 +417,8 @@ theorem res_slice (hs : IsOpen s)
 
 theorem Solves.slice (hz : q.Solves B ρ z y s)
     (hs : IsOpen s) (hq : q.RegularBackgroundOn B.rotationBundle ρ s) (p : Param L) :
-    (q.slice p).Solves (B.pull (Prod.mk p)) ρ (z ∘ (Prod.mk p)) (y ∘ (Prod.mk p)) ((Prod.mk p) ⁻¹' s) := by
+    (q.slice p).Solves (B.pull (Prod.mk p)) ρ (z ∘ (Prod.mk p)) (y ∘ (Prod.mk p)) ((Prod.mk p)
+      ⁻¹' s) := by
   rw [← pull_slice, ← config_slice]
   exact hz.pull (open_slice hs) hs hq so_slice (mapsTo_preimage _ _) inv_slice
 
@@ -417,4 +431,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

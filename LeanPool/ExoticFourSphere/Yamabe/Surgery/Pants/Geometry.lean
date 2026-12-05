@@ -17,8 +17,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.MetricMeasure
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Bundle
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.Collar
 
-namespace OAI
-
 /-!
 # Volume computations
 
@@ -27,6 +25,8 @@ Also cuff collars have their standard product measure.
 
 We use change of variables from planar domains for both computations.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Surgery.Pants.MetricGeometry
@@ -43,7 +43,8 @@ public theorem frame_unit : Density.UnitFrame volume frame :=
 public class VolumeFormula : Prop where
   cov (f : B → Pants) (s : Set B) (hs : IsOpen s)
       (hf : ∀ x ∈ s, SmoothAt ⊤ f x) (hi : InjOn f s) :
-    ChangeOfVariables volume metric.volumeMeasure f s (fun x => metric.density 2 (f x) (diff f x ∘L frame))
+    ChangeOfVariables volume metric.volumeMeasure f s (fun x => metric.density 2 (f x) (diff f x
+      ∘L frame))
 
 private theorem den_frame (y : Pants) (L : B →L[ℝ] B) :
     metric.density 2 y (L ∘L frame) = |area y ![L (1,0), L (0,1)]| := by
@@ -56,7 +57,8 @@ variable [VolumeFormula]
 
 private theorem cov_panel (b) :
     ChangeOfVariables volume metric.volumeMeasure (panel b) W (fun x => T x ^ 3 / √3) := by
-  refine (VolumeFormula.cov _ _ isOpen_W (fun x => smoothAt_panel b) (injOn_panel b)).congr_weight ?_
+  refine (VolumeFormula.cov _ _ isOpen_W (fun x => smoothAt_panel b) (injOn_panel
+    b)).congr_weight ?_
   intro x hx
   have := T_pos (W_subset_D hx)
   dsimp only
@@ -89,7 +91,8 @@ public theorem volume_core : metric.volumeMeasure core = ENNReal.ofReal (2 * Rea
     cases b
     · exact Or.inl ⟨hb,hy⟩
     · exact Or.inr ⟨hb,hy⟩
-  rw [he, measure_union₀, volume_side, volume_side, two_mul, ENNReal.ofReal_add Real.pi_pos.le Real.pi_pos.le]
+  rw [he, measure_union₀, volume_side, volume_side, two_mul, ENNReal.ofReal_add Real.pi_pos.le
+    Real.pi_pos.le]
   · exact ((isClosed_side _).inter isClosed_core).measurableSet.nullMeasurableSet
   · refine measure_mono_null ?_ (volume_wall false (c := -1) (by norm_num))
     intro y hy
@@ -103,14 +106,16 @@ public theorem volume_frontier_core : metric.volumeMeasure (frontier core) = 0 :
   refine measure_mono_null ?_ (measure_iUnion_null fun b => volume_wall b (c := 1) one_ne_zero)
   intro y hy
   obtain ⟨b,hb⟩ := exists_side y
-  exact mem_iUnion.mpr ⟨b,y.coordinate,⟨half_subset_W y.coordinate_mem,mem_frontier_core.mp hy⟩,panel_pt hb⟩
+  exact mem_iUnion.mpr ⟨b,y.coordinate,⟨half_subset_W y.coordinate_mem,mem_frontier_core.mp
+    hy⟩,panel_pt hb⟩
 
 private theorem cov_cuffL (i) {s : Set B} (hs : MeasurableSet s)
     (hw : ∀ x ∈ s, |x.1| < width) (hi : InjOn (cuffL i) s) :
     ChangeOfVariables volume metric.volumeMeasure (cuffL i) s (fun _ => 1) := by
   have hc : ContinuousOn (cuffL i) s :=
     fun _ hx => (continuousAt_cuffL i (hw _ hx)).continuousWithinAt
-  refine ChangeOfVariables.glue hs (hc.measurableEmbedding hs hi) measurable_const (fun _ _ => zero_le_one) ?_
+  refine ChangeOfVariables.glue hs (hc.measurableEmbedding hs hi) measurable_const (fun _ _ =>
+    zero_le_one) ?_
   intro x hx
   obtain ⟨k,hk⟩ := (cuffL_fermiChart i (hw _ hx)).la
   have h := hk.left.and (continuousAt_fst.abs.eventually (gt_mem_nhds (hw _ hx)))
@@ -162,9 +167,9 @@ public theorem volume_cuff (i) {s : Set (ℝ × A)} (hs : MeasurableSet s)
 end Yamabe.Surgery.Pants.MetricGeometry
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 This file finishes the proof of the metric and area identities on a pair of pants. The remaining
@@ -206,4 +211,4 @@ public instance geometry : Geometry where
 
 end Yamabe.Surgery.Pants.MetricGeometry
 
-end OAI
+end ExoticFourSphere

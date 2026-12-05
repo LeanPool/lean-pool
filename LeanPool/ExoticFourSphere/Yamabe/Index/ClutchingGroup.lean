@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Index.TraceIdentities
 public import LeanPool.ExoticFourSphere.Yamabe.E4.Quaternion
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionAd
 
-namespace OAI
-
 /-!
 Universal clutching group and elementary character identities.
 
@@ -20,6 +18,8 @@ Charge −1 doubles as positive spin. Last coordinate is negative spin.
 No topology needed.
 -/
 
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 
 namespace Yamabe.Index.Character
@@ -27,6 +27,7 @@ namespace Yamabe.Index.Character
 open Monopole
 open scoped Quaternion
 
+/-- Abbreviation for `(ℤ → Sp1) × Sp1`. -/
 abbrev U := (ℤ → Sp1) × Sp1
 
 def ev (z : ℤ) : U →* Sp1 where
@@ -55,6 +56,7 @@ def diag (g : U) : U := (g.1, ev (-1) g)
 
 @[simp] lemma ev_diag (z : ℤ) (g : U) : ev z (diag g) = ev z g := rfl
 
+/-- Abbreviation for `Fin 3 → ℤ`. -/
 abbrev K := Fin 3 → ℤ
 
 /-- Complex doublet trace. -/
@@ -63,6 +65,7 @@ def doublet (u : Sp1) : ℝ := 2 * (u : ℍ).re
 @[simp] lemma doublet_one : doublet 1 = 2 := by simp [doublet]
 @[simp] lemma doublet_inv (u : Sp1) : doublet u⁻¹ = doublet u := by simp [doublet]
 
+/-- Node trace defined by `doublet (ev (k i) g)`. -/
 def nodeTrace (k : K) (g : U) (i : Fin 3) : ℝ := doublet (ev (k i) g)
 
 def χS (g : U) : ℝ := doublet (ev (-1) g) * doublet g.2
@@ -76,6 +79,7 @@ def χT (k : K) (g : U) : ℝ :=
 def χM (k : K) (g : U) : ℝ :=
   χT k g + doublet g.2 * 2 * nodeTrace k g 0 * (nodeTrace k g 1 ^ 2 - 1)
 
+/-- Dbl defined by `f + f`. -/
 def dbl (f : U → ℝ) := f + f
 
 lemma perm (k : K) (σ : Equiv.Perm (Fin 3)) : χT k = χT (k ∘ σ) := by
@@ -111,6 +115,7 @@ lemma diagTrace (k : K) (hk : ∀ i, k i = -1) : χM k = χD k := by
 
 /-! Coordinates. -/
 
+/-- Unit vec defined by `E4.quat.symm u`. -/
 def unitVec (u : Sp1) : E4 := E4.quat.symm u
 
 lemma polar (x : E4) : ∃ r : ℝ, ∃ u : Sp1, x = r • unitVec u := by
@@ -145,7 +150,8 @@ lemma tr_ad (u : Sp1) : tr (Sp1.adL u) = doublet u ^ 2 - 1 := by
         (u : ℍ) * q * star (u : ℍ) := by
     change q.re • 1 + ImaginaryQuaternion.quat (Sp1.adL u (ImaginaryQuaternion.im q)) = _
     rw [Sp1.quat_adL]
-    conv_rhs => arg 1; arg 2; rw [show q = q.re • 1 + ImaginaryQuaternion.quat (ImaginaryQuaternion.im q) by ext <;> simp]
+    conv_rhs => arg 1; arg 2; rw [show q = q.re • 1 + ImaginaryQuaternion.quat
+      (ImaginaryQuaternion.im q) by ext <;> simp]
     rw [mul_add, add_mul, mul_smul_comm, mul_one, smul_mul_assoc, Sp1.mul_star]
   have ht := tr_quat _ _ _ hf
   have hIQ : I ∘ₗ Q = LinearMap.id := LinearMap.ext ImaginaryQuaternion.im_quat
@@ -159,4 +165,4 @@ end Yamabe.Index.Character
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -14,11 +14,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.IsGram.EndomorphismTrace
 import Mathlib.Analysis.LocallyConvex.SeparatingDual
 
-namespace OAI
-
 /-!
 # Green identity as a pointwise divergence equation
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -78,8 +78,10 @@ private theorem cov_current {g : Gram S} {h : Gram T}
       current σ h (u x) ((P.push τ).covariantDerivativeWithin (Connection.push τ A) v s x z) := by
   have hpt := hP.push τ
   have hpr := hP.push rot
-  rw [Bundle.covariantDerivativeWithin_apply hx hs hpt.self hpr.self (hc.clm_apply hu) hv (Connection.push τ A),
-    Bundle.covariantDerivativeWithin_apply hx hs (hP.push ρ).self (hpt.hom hpr).self hc hu (Connection.push ρ A),
+  rw [Bundle.covariantDerivativeWithin_apply hx hs hpt.self hpr.self (hc.clm_apply hu) hv
+    (Connection.push τ A),
+    Bundle.covariantDerivativeWithin_apply hx hs (hP.push ρ).self (hpt.hom hpr).self hc hu
+      (Connection.push ρ A),
     Bundle.covariantDerivativeWithin_equiv₂ P A ρ τ rot s _ ha.current_equiv,
     Pi.zero_apply, zero_apply, zero_apply, zero_add]
 
@@ -121,4 +123,4 @@ end Yamabe.Dirac
 
 end
 end
-end OAI
+end ExoticFourSphere

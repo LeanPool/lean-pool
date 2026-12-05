@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Holonomy.PresentationData
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.FrameHolonomy.Descent
 
-namespace OAI
+/-!
+# Holonomy: Presentation
+-/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Surgery.Holonomy
 
@@ -22,4 +26,4 @@ public theorem exists_pathRelations {G : Type} [Group G] {A : blockManifold → 
 
 end Yamabe.Surgery.Holonomy
 
-end OAI
+end ExoticFourSphere

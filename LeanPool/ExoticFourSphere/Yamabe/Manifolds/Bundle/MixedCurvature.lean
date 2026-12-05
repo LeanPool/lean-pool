@@ -10,11 +10,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.CovariantExterior
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Bracket
 import Mathlib.Tactic.Module
 
-namespace OAI
-
 /-!
 # Interpolation of connections
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -29,7 +29,8 @@ variable {X : Type*} [TopologicalSpace X] [Space X]
   {s : Set X} {x : X}
   [RegularModel X 2]
   (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin 2 s x)
-  (hA : P.SmoothConnectionWithin 1 A s x) (hB : P.SmoothConnectionWithin 1 B s x) (ht : SmoothWithin 1 t s x)
+  (hA : P.SmoothConnectionWithin 1 A s x) (hB : P.SmoothConnectionWithin 1 B s x) (ht
+    : SmoothWithin 1 t s x)
 
 include hx hs hP hA hB ht
 
@@ -37,7 +38,8 @@ theorem curvatureWithin_mix :
     P.curvatureWithin (fun y => A y + t y • (B y - A y)) s x =
       ((1-t x) • P.curvatureWithin A s x + t x • P.curvatureWithin B s x) +
       Alternating.scalarWedge (Alternating.of1 (diffWithin t s x)) (Alternating.of1 (B x - A x)) +
-      (t x * (t x-1) / 2) • Alternating.wedge (Lie.ad G) (Alternating.of1 (B x - A x)) (Alternating.of1 (B x - A x)) := by
+      (t x * (t x-1) / 2) • Alternating.wedge (Lie.ad G) (Alternating.of1 (B x - A x))
+        (Alternating.of1 (B x - A x)) := by
   have hm := curvatureWithin_add hx hs hP hA ((hB.sub hA).smul ht)
   have h := curvatureWithin_add hx hs hP hA (hB.sub hA)
   rw [add_sub_cancel] at h
@@ -65,4 +67,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

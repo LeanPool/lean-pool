@@ -8,7 +8,11 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-namespace OAI
+/-!
+# Localization: Sign Profiles
+-/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Localization.Sign
@@ -21,7 +25,9 @@ variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
 @[expose] public section
 
 structure Profiles (V : Type) where
+  /-- Label of `Profiles`, of type `V → ℝ`. -/
   label : V → ℝ
+  /-- Orbit cutoff of `Profiles`, of type `V → ℝ`. -/
   orbitCutoff : V → ℝ
 
 def ψ (x : ℝ) : ℝ := x ^ 2 * (3 - 2 * x)
@@ -69,20 +75,20 @@ end
 
 variable {x : ℝ}
 
-public lemma τ_nonneg (hx : x ∈ Icc (0:ℝ) 1) : 0 ≤ τ x :=
+public lemma τ_nonneg (hx : x ∈ Icc (0 : ℝ) 1) : 0 ≤ τ x :=
   mul_nonneg hx.1 (sub_nonneg.mpr hx.2)
 
-public lemma τ_le (_hx : x ∈ Icc (0:ℝ) 1) : τ x ≤ x := by
+public lemma τ_le (_hx : x ∈ Icc (0 : ℝ) 1) : τ x ≤ x := by
   unfold τ
   linarith only [sq_nonneg x]
 
-lemma τ_sq_le (hx : x ∈ Icc (0:ℝ) 1) : τ x ^ 2 ≤ τ x :=
+lemma τ_sq_le (hx : x ∈ Icc (0 : ℝ) 1) : τ x ^ 2 ≤ τ x :=
   pow_le_of_le_one (τ_nonneg hx) ((τ_le hx).trans hx.2) (by decide)
 
-lemma sq_le_ψ (hx : x ∈ Icc (0:ℝ) 1) : x^2 ≤ ψ x :=
+lemma sq_le_ψ (hx : x ∈ Icc (0 : ℝ) 1) : x^2 ≤ ψ x :=
   le_mul_of_one_le_right (sq_nonneg _) (by linarith only [hx.2])
 
-lemma ψ_sq_le (hx : x ∈ Icc (0:ℝ) 1) : ψ x ^ 2 ≤ 3 * x := by
+lemma ψ_sq_le (hx : x ∈ Icc (0 : ℝ) 1) : ψ x ^ 2 ≤ 3 * x := by
   have h1 : ψ x ≤ 1 := by
     have : 0 ≤ (1 - x)^2 * (1 + 2*x) :=
       mul_nonneg (sq_nonneg _) (by linarith only [hx.1])
@@ -95,7 +101,7 @@ lemma ψ_sq_le (hx : x ∈ Icc (0:ℝ) 1) : ψ x ^ 2 ≤ 3 * x := by
       exact mul_le_mul_of_nonneg_left (by linarith only [hx.1]) (sq_nonneg _)
     _ ≤ 3 * x := by linarith only [show 0 ≤ x * (1-x) from τ_nonneg hx]
 
-lemma x_le (hx : x ∈ Icc (0:ℝ) 1) : x ≤ 3 * τ x + ψ x ^ 2 := by
+lemma x_le (hx : x ∈ Icc (0 : ℝ) 1) : x ≤ 3 * τ x + ψ x ^ 2 := by
   have h : 1 + x + x^2 ≤ 3 := by
     linarith only [hx.2, pow_le_of_le_one hx.1 hx.2 (show 2 ≠ 0 from by decide)]
   calc
@@ -103,7 +109,7 @@ lemma x_le (hx : x ∈ Icc (0:ℝ) 1) : x ≤ 3 * τ x + ψ x ^ 2 := by
     _ ≤ _ := add_le_add (mul_le_mul_of_nonneg_right h (τ_nonneg hx))
       (pow_le_pow_left₀ (sq_nonneg _) (sq_le_ψ hx) _)
 
-lemma ψ_small (hx : x ∈ Icc (0:ℝ) 1) (hs : ψ x ^ 2 ≤ 1 / 4) :
+lemma ψ_small (hx : x ∈ Icc (0 : ℝ) 1) (hs : ψ x ^ 2 ≤ 1 / 4) :
     ψ x ^ 2 ≤ 12 * τ x := by
   have hp : ψ x ≤ 1 / 2 := by linarith only [hs, sq_nonneg (ψ x - 1/2)]
   have hx' : x ≤ 3 / 4 := by linarith only [hp, sq_le_ψ hx, sq_nonneg (x - 1/2)]
@@ -113,7 +119,7 @@ lemma ψ_small (hx : x ∈ Icc (0:ℝ) 1) (hs : ψ x ^ 2 ≤ 1 / 4) :
       unfold τ
       linarith only [mul_le_mul_of_nonneg_left hx' hx.1]
 
-lemma ψb_sq_le {b : ℝ} (hx : x ∈ Icc (0:ℝ) 1) (hb : b^2 ≤ 1) :
+lemma ψb_sq_le {b : ℝ} (hx : x ∈ Icc (0 : ℝ) 1) (hb : b ^ 2 ≤ 1) :
     (ψ x * b)^2 ≤ 3 * x := by
   rw [mul_pow]
   exact (mul_le_of_le_one_right (sq_nonneg _) hb).trans (ψ_sq_le hx)
@@ -121,41 +127,41 @@ lemma ψb_sq_le {b : ℝ} (hx : x ∈ Icc (0:ℝ) 1) (hb : b^2 ≤ 1) :
 variable {q t L C M r d k : ℝ}
 
 -- Cost densities dominate their terms.
-lemma errL_d (hx : x ∈ Icc (0:ℝ) 1) (hk : 0 ≤ k) : x * d^2 ≤ errL x d k :=
+lemma errL_d (hx : x ∈ Icc (0 : ℝ) 1) (hk : 0 ≤ k) : x * d^2 ≤ errL x d k :=
   (le_add_of_nonneg_right (mul_nonneg hx.1 hk)).trans
     (le_add_of_nonneg_right (τ_nonneg hx))
 
-lemma errL_k (hx : x ∈ Icc (0:ℝ) 1) : x * k ≤ errL x d k :=
+lemma errL_k (hx : x ∈ Icc (0 : ℝ) 1) : x * k ≤ errL x d k :=
   (le_add_of_nonneg_left (mul_nonneg hx.1 (sq_nonneg d))).trans
     (le_add_of_nonneg_right (τ_nonneg hx))
 
-lemma errL_τ (hx : x ∈ Icc (0:ℝ) 1) (hk : 0 ≤ k) : τ x ≤ errL x d k :=
+lemma errL_τ (hx : x ∈ Icc (0 : ℝ) 1) (hk : 0 ≤ k) : τ x ≤ errL x d k :=
   le_add_of_nonneg_left
     (add_nonneg (mul_nonneg hx.1 (sq_nonneg d)) (mul_nonneg hx.1 hk))
 
-lemma errA_r (hx : x ∈ Icc (0:ℝ) 1) (hk : 0 ≤ k) : x * r^2 ≤ errA x r k :=
+lemma errA_r (hx : x ∈ Icc (0 : ℝ) 1) (hk : 0 ≤ k) : x * r^2 ≤ errA x r k :=
   le_add_of_nonneg_right (mul_nonneg hx.1 hk)
 
-lemma errA_k (hx : x ∈ Icc (0:ℝ) 1) : x * k ≤ errA x r k :=
+lemma errA_k (hx : x ∈ Icc (0 : ℝ) 1) : x * k ≤ errA x r k :=
   le_add_of_nonneg_left (mul_nonneg hx.1 (sq_nonneg r))
 
-public lemma errL_nonneg (hx : x ∈ Icc (0:ℝ) 1) (hk : 0 ≤ k) :
+public lemma errL_nonneg (hx : x ∈ Icc (0 : ℝ) 1) (hk : 0 ≤ k) :
     0 ≤ errL x d k := (τ_nonneg hx).trans (errL_τ hx hk)
 
-public lemma errA_nonneg (hx : x ∈ Icc (0:ℝ) 1) (hk : 0 ≤ k) :
+public lemma errA_nonneg (hx : x ∈ Icc (0 : ℝ) 1) (hk : 0 ≤ k) :
     0 ≤ errA x r k := (mul_nonneg hx.1 hk).trans (errA_k hx)
 
-lemma far {e : ℝ} (hx : 0 ≤ x) (ht : 0 < t) (hd : t ≤ d) (he : x * d^2 ≤ e) :
+lemma far {e : ℝ} (hx : 0 ≤ x) (ht : 0 < t) (hd : t ≤ d) (he : x * d ^ 2 ≤ e) :
     x ≤ (t^2)⁻¹ * e := by
   rw [← div_eq_inv_mul, le_div_iff₀ (pow_pos ht _)]
   exact (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ ht.le hd 2) hx).trans he
 
 lemma speed {b : V → ℝ} {z : V} {e : ℝ}
-    (hx : x ∈ Icc (0:ℝ) 1) (hk : 0 ≤ k) (hq : 0 ≤ q)
+    (hx : x ∈ Icc (0 : ℝ) 1) (hk : 0 ≤ k) (hq : 0 ≤ q)
     (hd : ‖fderiv ℝ b z‖ ≤ M)
     (hτ : τ x ^ 2 * b z ^ 2 ≤ q * e)
     (he : x * k ≤ e)
-    (hL : 2 * (36 * q * C + 3 * M^2) ≤ L) :
+    (hL : 2 * (36 * q * C + 3 * M ^ 2) ≤ L) :
     SpeedBound b z x k C (L * e) := by
   intro dx g w hg hdx hw
   have hw' : (fderiv ℝ b z w)^2 ≤ M^2 * (k * g) := by
@@ -199,8 +205,8 @@ lemma exists_large (t M C : ℝ) : ∃ L, ScaleBounds t M C L := by
   exact fun _ => ScaleBounds.mk
 
 lemma far_sq {b e : ℝ} (hL : ScaleBounds t M C L)
-    (hx : x ∈ Icc (0:ℝ) 1) (ht : 0 < t)
-    (hb : b^2 ≤ 1) (h : t ≤ d) (he : x * d^2 ≤ e) :
+    (hx : x ∈ Icc (0 : ℝ) 1) (ht : 0 < t)
+    (hb : b ^ 2 ≤ 1) (h : t ≤ d) (he : x * d ^ 2 ≤ e) :
     (ψ x * b)^2 ≤ L * e := by
   have he0 := (mul_nonneg hx.1 (sq_nonneg _)).trans he
   calc
@@ -211,9 +217,9 @@ lemma far_sq {b e : ℝ} (hL : ScaleBounds t M C L)
     _ ≤ _ := mul_le_mul_of_nonneg_right hL.three he0
 
 lemma near {b : ℝ} (hL : ScaleBounds t M C L)
-    (hx : x ∈ Icc (0:ℝ) 1) (hk : 0 ≤ k) (ht : 0 < t)
-    (hb : b^2 ≤ 1) (h : d < t → (r = d ∧ b = 0) ∨ b^2 = 1)
-    (hs : (ψ x * b)^2 ≤ 1 / 4) :
+    (hx : x ∈ Icc (0 : ℝ) 1) (hk : 0 ≤ k) (ht : 0 < t)
+    (hb : b ^ 2 ≤ 1) (h : d < t → (r = d ∧ b = 0) ∨ b ^ 2 = 1)
+    (hs : (ψ x * b) ^ 2 ≤ 1 / 4) :
     (ψ x * b)^2 ≤ L * errL x d k := by
   have he := errL_nonneg (d := d) hx hk
   rcases le_or_gt t d with hf|hf
@@ -226,9 +232,9 @@ lemma near {b : ℝ} (hL : ScaleBounds t M C L)
       (mul_le_mul hL.twelve (errL_τ hx hk) (τ_nonneg hx) (zero_le_one.trans hL.one))
 
 lemma propagate {b : ℝ} (hL : ScaleBounds t M C L)
-    (hx : x ∈ Icc (0:ℝ) 1) (hk : 0 ≤ k) (ht : 0 < t)
+    (hx : x ∈ Icc (0 : ℝ) 1) (hk : 0 ≤ k) (ht : 0 < t)
     (hr : 0 ≤ r) (hrM : r ≤ M)
-    (h : d < t → (r = d ∧ b = 0) ∨ b^2 = 1) :
+    (h : d < t → (r = d ∧ b = 0) ∨ b ^ 2 = 1) :
     x * r^2 ≤ L * (errL x d k + (ψ x * b)^2) := by
   have he := errL_nonneg (d := d) hx hk
   have lift : L * errL x d k ≤ L * (errL x d k + (ψ x * b)^2) :=
@@ -257,7 +263,7 @@ lemma propagate {b : ℝ} (hL : ScaleBounds t M C L)
       _ ≤ _ := mul_le_mul_of_nonneg_right hL.regNear (add_nonneg he (sq_nonneg _))
 
 lemma ramps {b ρ : ℝ} (hL : ScaleBounds t M C L)
-    (hx : x ∈ Icc (0:ℝ) 1) (ht : 0 < t) (hρ : t ≤ ρ) (hr : r ≤ M)
+    (hx : x ∈ Icc (0 : ℝ) 1) (ht : 0 < t) (hρ : t ≤ ρ) (hr : r ≤ M)
     (h : ρ ≤ r → b = 1) :
     x^8 * max 0 (r - ρ) ≤ L * (ψ x * b)^4 ∧
     x^8 * max 0 (r - ρ) ≤ L * (x * r^2) := by
@@ -284,7 +290,7 @@ lemma ramps {b ρ : ℝ} (hL : ScaleBounds t M C L)
       _ ≤ _ := mul_le_mul_of_nonneg_right hL.rough (by positivity)
 
 lemma estimates {p : Profiles V} {z : V} {ρ : ℝ} (hL : ScaleBounds t M C L)
-    (hx : x ∈ Icc (0:ℝ) 1) (hk : 0 ≤ k)
+    (hx : x ∈ Icc (0 : ℝ) 1) (hk : 0 ≤ k)
     (ht : 0 < t) (hρ : t ≤ ρ) (hr : 0 ≤ r) (hrM : r ≤ M)
     (hl : p.label z ^ 2 ≤ 1) (ha : p.orbitCutoff z ^ 2 ≤ 1)
     (hdl : ‖fderiv ℝ p.label z‖ ≤ M) (hda : ‖fderiv ℝ p.orbitCutoff z‖ ≤ M)
@@ -401,7 +407,7 @@ lemma dichotomy (hA : A = R ∪ P ∪ N) (hc : IsCompact A) (hn : R.Nonempty)
       bump_zero ht (show 2 * t ≤ infDist z P by linarith only [hPN, hi])]
     norm_num
 
-lemma diff_sq_le {a b : ℝ} (ha : a ∈ Icc (0:ℝ) 1) (hb : b ∈ Icc (0:ℝ) 1) :
+lemma diff_sq_le {a b : ℝ} (ha : a ∈ Icc (0 : ℝ) 1) (hb : b ∈ Icc (0 : ℝ) 1) :
     (a - b)^2 ≤ 1 := by
   have : |a - b| ≤ 1 := abs_sub_le_iff.mpr
     ⟨(sub_le_self _ hb.1).trans ha.2, (sub_le_self _ ha.1).trans hb.2⟩
@@ -478,4 +484,4 @@ end Yamabe.Localization.Sign
 
 end
 
-end OAI
+end ExoticFourSphere

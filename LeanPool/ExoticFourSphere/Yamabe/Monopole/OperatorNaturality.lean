@@ -16,8 +16,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Curvature
 import LeanPool.ExoticFourSphere.Yamabe.Dirac.SymbolAlgebra
 import LeanPool.ExoticFourSphere.Yamabe.Dirac.MatterAdjoint
 
-namespace OAI
-
 /-!
 # Naturality of the monopole operator
 
@@ -32,6 +30,8 @@ The maps of bases, bundles, and bundle isomorphisms need only be C²,
 the configurations C¹. The solder, rotation connection, prescription themselves
 needn't have regularity here.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -53,7 +53,8 @@ namespace Monopole.Equation
 
 section Pull
 
-variable {B : Bundle Y SpinGaugeGroup} {q : Equation Y} {A : Connection Y AdjointGaugeGroup} {v : Y → Spinor} {z : Configuration Y}
+variable {B : Bundle Y SpinGaugeGroup} {q : Equation Y} {A : Connection Y AdjointGaugeGroup} {v
+  : Y → Spinor} {z : Configuration Y}
 
 omit [RegularModel X ⊤] [RegularModel Y ⊤] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem conn_pullW :
@@ -69,7 +70,8 @@ theorem nablaW_pullW (hf : SmoothWithin 1 f s x) (hm : MapsTo f s t)
       q.nablaW B A v t (f x) ∘L diffWithin f s x := by
   unfold nablaW
   rw [conn_pullW]
-  have h := Bundle.covariantDerivativeWithin_pullWithin (A := Connection.push SpinGaugeGroup.pos (q.conn A)) hx hs ht hf hm hv
+  have h := Bundle.covariantDerivativeWithin_pullWithin (A := Connection.push SpinGaugeGroup.pos
+    (q.conn A)) hx hs ht hf hm hv
   exact h
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
@@ -94,7 +96,8 @@ theorem FplusWithin_pullW (hA : B.adjointGaugeBundle.SmoothConnectionWithin 1 A 
       q.FplusWithin B A t (f x) := by
   change DualityComponents.plusVia (q.solderForm (f x) ∘L diffWithin f s x)
     ((B.adjointGaugeBundle.pull f).curvatureWithin (Connection.pullWithin f s A) s x) = _
-  rw [Bundle.curvatureWithin_pullWithin (P := B.adjointGaugeBundle) hx hs ht hf hm (hB.push SpinGaugeGroup.adj) hA]
+  rw [Bundle.curvatureWithin_pullWithin (P := B.adjointGaugeBundle) hx hs ht hf hm (hB.push
+    SpinGaugeGroup.adj) hA]
   exact DualityComponents.plusVia_pull hi _
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
@@ -103,7 +106,8 @@ theorem FminusWithin_pullW (hA : B.adjointGaugeBundle.SmoothConnectionWithin 1 A
       q.FminusWithin B A t (f x) := by
   change DualityComponents.minusVia (q.solderForm (f x) ∘L diffWithin f s x)
     ((B.adjointGaugeBundle.pull f).curvatureWithin (Connection.pullWithin f s A) s x) = _
-  rw [Bundle.curvatureWithin_pullWithin (P := B.adjointGaugeBundle) hx hs ht hf hm (hB.push SpinGaugeGroup.adj) hA]
+  rw [Bundle.curvatureWithin_pullWithin (P := B.adjointGaugeBundle) hx hs ht hf hm (hB.push
+    SpinGaugeGroup.adj) hA]
   exact DualityComponents.minusVia_pull hi _
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
@@ -122,19 +126,22 @@ theorem operator_pull_apply {B : Bundle Y SpinGaugeGroup} {q : Equation Y} {z : 
     (hf : SmoothAt 2 f x) (hi : (diff f x).IsInvertible)
     (hB : B.RegularAt 2 (f x)) (hz : B.SmoothConfigAt 1 z (f x)) :
     (q.pull f).operator (B.pull f) (z.pull f) x = q.operator B z (f x) :=
-  operatorWithin_pullW (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ hf (mapsTo_univ _ _) hi hB hz
+  operatorWithin_pullW (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ hf
+    (mapsTo_univ _ _) hi hB hz
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem operator_pull {B : Bundle Y SpinGaugeGroup} {q : Equation Y} {z : Configuration Y}
     (hf : Smooth 2 f) (hi : ∀ x, (diff f x).IsInvertible)
     (hB : B.Regular 2) (hz : B.SmoothConfig 1 z) :
     (q.pull f).operator (B.pull f) (z.pull f) = q.operator B z ∘ f :=
-  funext fun x => operatorWithin_pullW (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ (hf x) (mapsTo_univ _ _)
+  funext fun x => operatorWithin_pullW (mem_univ _) uniqueDiffOnLeaves_univ
+    uniqueDiffOnLeaves_univ (hf x) (mapsTo_univ _ _)
     (hi x) (hB _) (hz _)
 
 variable {B C : Bundle X SpinGaugeGroup} {q : Equation X} {k : X → SpinGaugeGroup}
 
-variable {r : Equation X} {A : Connection X AdjointGaugeGroup} {v : X → Spinor} {z : Configuration X}
+variable {r : Equation X} {A : Connection X AdjointGaugeGroup} {v : X → Spinor} {z
+  : Configuration X}
 
 section Background
 
@@ -150,12 +157,15 @@ theorem vertical_θ {g : SpinGaugeGroup} (h : SpinGaugeGroup.rot g = 1) :
 omit [FiniteDimensional ℝ E] in
 theorem vertical_α (hx : x ∈ s) (he : B.rotationBundle = C.rotationBundle)
     (hr : ∀ᶠ y in 𝓝[s] x, SpinGaugeGroup.rot (k y) = 1) :
-    q.rotationConnection x = B.rotationBundle.gaugeWithin C.rotationBundle (SpinGaugeGroup.rot ∘ k) q.rotationConnection s x := by
-  rw [he, Bundle.gaugeWithin_congr hx (show SpinGaugeGroup.rot ∘ k =ᶠ[_] 1 from hr) rfl, Bundle.gaugeWithin_one]
+    q.rotationConnection x = B.rotationBundle.gaugeWithin C.rotationBundle (SpinGaugeGroup.rot ∘
+      k) q.rotationConnection s x := by
+  rw [he, Bundle.gaugeWithin_congr hx (show SpinGaugeGroup.rot ∘ k =ᶠ[_] 1 from hr) rfl,
+    Bundle.gaugeWithin_one]
 
 omit [RegularModel X ⊤] [FiniteDimensional ℝ E] in
 theorem vertical_prescription {g : SpinGaugeGroup} (h : SpinGaugeGroup.rot g = 1) :
-    q.prescription x = Prescription.rotate SpinGaugeGroup.pos SpinGaugeGroup.selfDual (SpinGaugeGroup.rot g) (q.prescription x) := by
+    q.prescription x = Prescription.rotate SpinGaugeGroup.pos SpinGaugeGroup.selfDual
+      (SpinGaugeGroup.rot g) (q.prescription x) := by
   rw [h, Prescription.rotate_one]
 
 end Background
@@ -170,7 +180,8 @@ include hx hs
 
 variable
   (hθ : r.solderForm x = (SpinGaugeGroup.rotRep (k x)).toContinuousLinearMap ∘L q.solderForm x)
-  (hα : r.rotationConnection x = B.rotationBundle.gaugeWithin C.rotationBundle (SpinGaugeGroup.rot ∘ k) q.rotationConnection s x)
+  (hα : r.rotationConnection x = B.rotationBundle.gaugeWithin C.rotationBundle
+    (SpinGaugeGroup.rot ∘ k) q.rotationConnection s x)
 
 section
 include hα
@@ -192,7 +203,8 @@ theorem nablaW_gaugeW :
         (fun y => SpinGaugeGroup.pos (k y) (v y)) s x =
       (SpinGaugeGroup.pos (k x)).toContinuousLinearMap ∘L q.nablaW B A v s x := by
   refine (Bundle.covariantDerivativeWithin_congr hx ?_ EventuallyEq.rfl).trans
-    (Bundle.covariantDerivativeWithin_gaugeWithin hx hs (hB.push SpinGaugeGroup.pos).self (hC.push SpinGaugeGroup.pos).self
+    (Bundle.covariantDerivativeWithin_gaugeWithin hx hs (hB.push SpinGaugeGroup.pos).self
+      (hC.push SpinGaugeGroup.pos).self
       (hk.push SpinGaugeGroup.pos) hv)
   refine Eq.trans ?_ (Bundle.gaugeWithin_push SpinGaugeGroup.pos hx hs hk (q.conn A)).symm
   exact congrArg (fun a => SpinGaugeGroup.pos.dLie ∘L a)
@@ -202,7 +214,8 @@ include hθ
 
 omit [FiniteDimensional ℝ E] in
 theorem diracWithin_gaugeW :
-    r.diracWithin C (B.adjointGaugeBundle.gaugeWithin C.adjointGaugeBundle (SpinGaugeGroup.adj ∘ k) A s)
+    r.diracWithin C (B.adjointGaugeBundle.gaugeWithin C.adjointGaugeBundle (SpinGaugeGroup.adj ∘
+      k) A s)
         (fun y => SpinGaugeGroup.pos (k y) (v y)) s x =
       SpinGaugeGroup.neg (k x) (q.diracWithin B A v s x) := by
   change Dirac.contract _ (r.solderForm x) (r.nablaW _ _ _ s x) = _
@@ -211,14 +224,16 @@ theorem diracWithin_gaugeW :
 
 end
 
-variable (hrx : Prescription.GaugeEquivariant SpinGaugeGroup.pos SpinGaugeGroup.selfDual (q.prescription x))
+variable (hrx : Prescription.GaugeEquivariant SpinGaugeGroup.pos SpinGaugeGroup.selfDual
+  (q.prescription x))
   (hB : B.RegularWithin 2 s x) (hC : C.RegularWithin 2 s x) (hk : B.SmoothBundleMapWithin C 2 k s x)
 include hB hC hk
 
 include hθ in
 omit [FiniteDimensional ℝ E] in
 theorem FplusWithin_gaugeW (hA : B.adjointGaugeBundle.SmoothConnectionWithin 1 A s x) :
-    r.FplusWithin C (B.adjointGaugeBundle.gaugeWithin C.adjointGaugeBundle (SpinGaugeGroup.adj ∘ k) A s) s x =
+    r.FplusWithin C (B.adjointGaugeBundle.gaugeWithin C.adjointGaugeBundle (SpinGaugeGroup.adj ∘
+      k) A s) s x =
       SpinGaugeGroup.selfDual (k x) (q.FplusWithin B A s x) := by
   rw [FplusWithin, Solder.sd, hθ, Bundle.curvatureWithin_gaugeWithin
       (P := B.adjointGaugeBundle) (Q := C.adjointGaugeBundle) (u := SpinGaugeGroup.adj ∘ k) hx hs
@@ -228,7 +243,8 @@ theorem FplusWithin_gaugeW (hA : B.adjointGaugeBundle.SmoothConnectionWithin 1 A
 include hθ in
 omit [FiniteDimensional ℝ E] in
 theorem FminusWithin_gaugeW (hA : B.adjointGaugeBundle.SmoothConnectionWithin 1 A s x) :
-    r.FminusWithin C (B.adjointGaugeBundle.gaugeWithin C.adjointGaugeBundle (SpinGaugeGroup.adj ∘ k) A s) s x =
+    r.FminusWithin C (B.adjointGaugeBundle.gaugeWithin C.adjointGaugeBundle (SpinGaugeGroup.adj
+      ∘ k) A s) s x =
       SpinGaugeGroup.antiSelfDual (k x) (q.FminusWithin B A s x) := by
   rw [FminusWithin, Solder.asd, hθ, Bundle.curvatureWithin_gaugeWithin
       (P := B.adjointGaugeBundle) (Q := C.adjointGaugeBundle) (u := SpinGaugeGroup.adj ∘ k) hx hs
@@ -240,21 +256,25 @@ include hrx
 include hθ hα in
 omit [FiniteDimensional ℝ E] in
 theorem operatorWithin_gaugeW
-    (hr : r.prescription x = Prescription.rotate SpinGaugeGroup.pos SpinGaugeGroup.selfDual (SpinGaugeGroup.rot (k x)) (q.prescription x))
+    (hr : r.prescription x = Prescription.rotate SpinGaugeGroup.pos SpinGaugeGroup.selfDual
+      (SpinGaugeGroup.rot (k x)) (q.prescription x))
     (hz : B.SmoothConfigWithin 1 z s x) :
-    r.operatorWithin C (B.actWithin C k z s) s x = SpinGaugeGroup.out (k x) (q.operatorWithin B z s x) := by
+    r.operatorWithin C (B.actWithin C k z s) s x = SpinGaugeGroup.out (k x) (q.operatorWithin B
+      z s x) := by
   rw [SpinGaugeGroup.out_apply, operatorWithin, operatorWithin]
   have h12 : (1:ℕ∞) ≤ 2 := by decide
   refine Prod.ext ?_ (diracWithin_gaugeW hx hs hθ hα
     (hB.of_le h12) (hC.of_le h12) (hk.of_le h12) hz.v)
-  change _ - r.prescription x (SpinGaugeGroup.pos (k x) (z.v x)) = SpinGaugeGroup.selfDual (k x) (_ - _)
+  change _ - r.prescription x (SpinGaugeGroup.pos (k x) (z.v x))
+    = SpinGaugeGroup.selfDual (k x) (_ - _)
   rw [hr, hrx.rotate_apply, map_sub]
   exact congrArg (· - _) (FplusWithin_gaugeW hx hs hθ hB hC hk hz.A)
 
 omit [FiniteDimensional ℝ E] in
 /-- Covariance, simultaneously changing frame bundle. -/
 theorem operatorWithin_frameW (hz : B.SmoothConfigWithin 1 z s x) :
-    (q.frameW B.rotationBundle C.rotationBundle (SpinGaugeGroup.rot ∘ k) s).operatorWithin C (B.actWithin C k z s) s x =
+    (q.frameW B.rotationBundle C.rotationBundle (SpinGaugeGroup.rot ∘ k) s).operatorWithin C
+      (B.actWithin C k z s) s x =
       SpinGaugeGroup.out (k x) (q.operatorWithin B z s x) :=
   operatorWithin_gaugeW hx hs rfl rfl hrx hB hC hk rfl hz
 
@@ -262,21 +282,25 @@ omit [FiniteDimensional ℝ E] in
 /-- Gauge covariance with the rotation bundle fixed. -/
 theorem operatorWithin_actW (he : B.rotationBundle = C.rotationBundle)
     (hr : ∀ᶠ y in 𝓝[s] x, SpinGaugeGroup.rot (k y) = 1) (hz : B.SmoothConfigWithin 1 z s x) :
-    q.operatorWithin C (B.actWithin C k z s) s x = SpinGaugeGroup.out (k x) (q.operatorWithin B z s x) :=
+    q.operatorWithin C (B.actWithin C k z s) s x = SpinGaugeGroup.out (k x) (q.operatorWithin B
+      z s x) :=
   have e := hr.self_of_nhdsWithin hx
-  operatorWithin_gaugeW hx hs (vertical_θ e) (vertical_α hx he hr) hrx hB hC hk (vertical_prescription e) hz
+  operatorWithin_gaugeW hx hs (vertical_θ e) (vertical_α hx he hr) hrx hB hC hk
+    (vertical_prescription e) hz
 
 end Frame
 
 section Point
 
-variable (hrx : Prescription.GaugeEquivariant SpinGaugeGroup.pos SpinGaugeGroup.selfDual (q.prescription x))
+variable (hrx : Prescription.GaugeEquivariant SpinGaugeGroup.pos SpinGaugeGroup.selfDual
+  (q.prescription x))
   (hB : B.RegularAt 2 x) (hC : C.RegularAt 2 x) (hk : B.SmoothBundleMapAt C 2 k x)
 include hrx hB hC hk
 
 omit [FiniteDimensional ℝ E] in
 theorem operator_frame_apply (hz : B.SmoothConfigAt 1 z x) :
-    (q.frame B.rotationBundle C.rotationBundle (SpinGaugeGroup.rot ∘ k)).operator C (B.act C k z) x =
+    (q.frame B.rotationBundle C.rotationBundle (SpinGaugeGroup.rot ∘ k)).operator C (B.act C k
+      z) x =
       SpinGaugeGroup.out (k x) (q.operator B z x) :=
   operatorWithin_frameW (mem_univ _) uniqueDiffOnLeaves_univ hrx hB hC hk hz
 
@@ -284,7 +308,8 @@ omit [FiniteDimensional ℝ E] in
 theorem operator_act_apply (he : B.rotationBundle = C.rotationBundle)
     (hr : ∀ᶠ y in 𝓝 x, SpinGaugeGroup.rot (k y) = 1) (hz : B.SmoothConfigAt 1 z x) :
     q.operator C (B.act C k z) x = SpinGaugeGroup.out (k x) (q.operator B z x) :=
-  operatorWithin_actW (mem_univ _) uniqueDiffOnLeaves_univ hrx hB hC hk he (hr.filter_mono nhdsWithin_le_nhds) hz
+  operatorWithin_actW (mem_univ _) uniqueDiffOnLeaves_univ hrx hB hC hk he (hr.filter_mono
+    nhdsWithin_le_nhds) hz
 
 end Point
 
@@ -316,4 +341,4 @@ end Yamabe
 
 end
 
-end OAI
+end ExoticFourSphere

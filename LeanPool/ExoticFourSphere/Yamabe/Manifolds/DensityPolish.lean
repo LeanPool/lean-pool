@@ -9,7 +9,11 @@ import Mathlib.Topology.Metrizable.Urysohn
 import Mathlib.Topology.MetricSpace.Completion
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 
-namespace OAI
+/-!
+# Manifolds: Density Polish
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -42,4 +46,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

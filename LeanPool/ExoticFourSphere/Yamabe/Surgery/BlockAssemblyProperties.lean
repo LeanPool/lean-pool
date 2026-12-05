@@ -11,7 +11,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SpaceLocalDiffeomorphis
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Model
 public import LeanPool.ExoticFourSphere.Yamabe.Rn.Coordinates
 
-namespace OAI
+/-!
+# Surgery: Block Assembly Properties
+-/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -31,7 +35,8 @@ namespace BlockPoint
 end BlockPoint
 
 /-- Specification of the smooth manifold obtained by the closed-block identifications.
-Used to package the construction. The block quotient is defined in `OAI.Yamabe.Surgery.BlockAssembly`. -/
+Used to package the construction. The block quotient is defined in
+`ExoticFourSphere.Yamabe.Surgery.BlockAssembly`. -/
 structure BlockQuotient where
   manifold : Type
   [topo : TopologicalSpace manifold]
@@ -65,7 +70,8 @@ structure BlockQuotient where
         blockMap x = blockMap y ↔ x = y ∨ step e x = y
   blockMap_secondSingle {e : Seam} {x y} (hx : x ∈ secondSingle e.dst) (hy : y ∈ core) :
         blockMap x = blockMap y ↔ x = y ∨ stepInv e x = y
-  blockMap_developedSector (p : DevelopedSector) {x : CornerCoord} (hx : x.OnCore) {z} (hz : z ∈ core) :
+  blockMap_developedSector (p : DevelopedSector) {x : CornerCoord} (hx : x.OnCore) {z} (hz
+    : z ∈ core) :
         blockMap (developedSectorMap p x) = blockMap z ↔
           ∃ q : DevelopedSector, q.fan = p.fan ∧ developedSectorMap q x = z
   blockMap_petal_germ {p q : DevelopedSector} (h : p.fan = q.fan)
@@ -96,4 +102,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

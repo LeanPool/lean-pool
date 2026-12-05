@@ -10,11 +10,10 @@ public import LeanPool.ExoticFourSphere.Yamabe.Rn.Coordinates
 
 /-! Identification of Euclidean four-space with the quaternions. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Identification of Euclidean 4-space with the quaternions. -/
 
-set_option autoImplicit false
 @[expose] public noncomputable section
 
 open scoped Quaternion RealInnerProductSpace
@@ -47,4 +46,4 @@ end Yamabe.E4
 
 end
 
-end OAI
+end ExoticFourSphere

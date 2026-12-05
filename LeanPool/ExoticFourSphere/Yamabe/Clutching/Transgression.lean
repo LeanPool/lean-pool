@@ -11,8 +11,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.FormCurvature
 import LeanPool.ExoticFourSphere.Yamabe.Clutching.InvariantPairing
 import Mathlib.Tactic.Module
 
-namespace OAI
-
 /-!
 # Chern–Simons transgression
 
@@ -25,6 +23,8 @@ quadrature in terms of the two endpoint curvatures and the midpoint
 curvature. Each of the three terms of its exterior derivative is
 simple via the Bianchi identity.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -67,7 +67,8 @@ private theorem vw_w
     (ha : (B.ad.forms p).SmoothSectionWithin n a s x)
     (hb : (B.ad.forms q).SmoothSectionWithin n b s x) :
     (scal X (p+q)).SmoothSectionWithin n (P.w a b) s x :=
-  Bundle.SmoothSectionWithin.alternatingTensors_wedge_equivariant (Q := B) (ρ := Lie.Ad G) (σ := Lie.Ad G)
+  Bundle.SmoothSectionWithin.alternatingTensors_wedge_equivariant (Q := B) (ρ := Lie.Ad G) (σ :=
+    Lie.Ad G)
     ha hb 1 P.pair P.invariant
 
 omit [FiniteDimensional ℝ E] in
@@ -77,7 +78,8 @@ private theorem dw (ctx : SmoothDomain B s x) (A : Connection X G)
     exteriorDerivativeWithin (P.w a b) s x =
       Alternating.castDegree (by omega) (Alternating.wedge P.pair (twist B A a s x) (b x) :) +
       (-1 : ℝ)^p • Alternating.wedge P.pair (a x) (twist B A b s x) :=
-  Bundle.exteriorDerivativeWithin_wedge_invariant A ctx.hx ctx.ud ctx.regular_bundle.self (Lie.Ad G) (Lie.Ad G) P.pair P.invariant ha hb
+  Bundle.exteriorDerivativeWithin_wedge_invariant A ctx.hx ctx.ud ctx.regular_bundle.self
+    (Lie.Ad G) (Lie.Ad G) P.pair P.invariant ha hb
 
 omit [FiniteDimensional ℝ E] in
 private theorem vw_curv (n : ℕ∞) (ctx : SmoothDomain B s x)
@@ -98,7 +100,8 @@ theorem vw_four (ctx : SmoothDomain B s x) (h : B.SmoothConnectionWithin (n+1) A
 
 omit [FiniteDimensional ℝ E] [RegularModel X ⊤] in
 theorem vw_corner
-    (h0 : B.SmoothConnectionWithin n A₀ s x) (h1 : B.SmoothConnectionWithin n A₁ s x) (h2 : B.SmoothConnectionWithin n A₂ s x) :
+    (h0 : B.SmoothConnectionWithin n A₀ s x) (h1 : B.SmoothConnectionWithin n A₁ s x) (h2
+      : B.SmoothConnectionWithin n A₂ s x) :
     (scal X 2).SmoothSectionWithin n (P.cornerForm A₀ A₁ A₂) s x :=
   (P.vw_w (vw_delta h0 h1) (vw_delta h1 h2)).const_smul _
 
@@ -112,7 +115,8 @@ private theorem twist_smul (ctx : SmoothDomain B s x) (A : Connection X G) (t : 
 
 omit [FiniteDimensional ℝ E] in
 private theorem variation (ctx : SmoothDomain B s x)
-    (h0 : B.SmoothConnectionWithin 1 A₀ s x) (h1 : B.SmoothConnectionWithin 1 A₁ s x) (hA : B.SmoothConnectionWithin 1 A s x)
+    (h0 : B.SmoothConnectionWithin 1 A₀ s x) (h1 : B.SmoothConnectionWithin 1 A₁ s x) (hA
+      : B.SmoothConnectionWithin 1 A s x)
     (t : ℝ) :
     B.curvatureWithin (A + t • (A₁ - A₀)) s x =
       B.curvatureWithin A s x + t • twist B A (delta G A₀ A₁) s x +
@@ -120,7 +124,8 @@ private theorem variation (ctx : SmoothDomain B s x)
   have eqf : (fun y => Alternating.of1 ((t • (A₁ - A₀)) y)) = t • delta G A₀ A₁ := by
     funext y
     simp [delta]
-  rw [Bundle.curvatureWithin_add (B := t • (A₁ - A₀)) ctx.hx ctx.ud (ctx.regular_bundle.of_le le_top) hA
+  rw [Bundle.curvatureWithin_add (B := t • (A₁ - A₀)) ctx.hx ctx.ud (ctx.regular_bundle.of_le
+    le_top) hA
     ((h1.sub h0).const_smul t)]
   change _ + square G (fun y => Alternating.of1 ((t • (A₁ - A₀)) y)) x = _
   rw [eqf, square_smul, ← twist_smul ctx]
@@ -149,7 +154,8 @@ private theorem twist_end (ctx : SmoothDomain B s x)
 
 omit [FiniteDimensional ℝ E] in
 private theorem dr_corner_vertex (ctx : SmoothDomain B s x)
-    (h0 : B.SmoothConnectionWithin 1 A₀ s x) (h1 : B.SmoothConnectionWithin 1 A₁ s x) (h2 : B.SmoothConnectionWithin 1 A₂ s x) :
+    (h0 : B.SmoothConnectionWithin 1 A₀ s x) (h1 : B.SmoothConnectionWithin 1 A₁ s x) (h2
+      : B.SmoothConnectionWithin 1 A₂ s x) :
     exteriorDerivativeWithin (P.cornerForm A₀ A₁ A₂) s x = (2 : ℝ) • (
       Alternating.wedge P.pair (delta G A₁ A₂ x)
         (B.curvatureWithin A₁ s x - B.curvatureWithin A₀ s x + square G (delta G A₀ A₁) x) -
@@ -165,9 +171,11 @@ private theorem dr_corner_vertex (ctx : SmoothDomain B s x)
 omit [FiniteDimensional ℝ E] in
 /-- Exterior derivative of the corner form. -/
 theorem dr_corner (ctx : SmoothDomain B s x)
-    (h0 : B.SmoothConnectionWithin 1 A₀ s x) (h1 : B.SmoothConnectionWithin 1 A₁ s x) (h2 : B.SmoothConnectionWithin 1 A₂ s x) :
+    (h0 : B.SmoothConnectionWithin 1 A₀ s x) (h1 : B.SmoothConnectionWithin 1 A₁ s x) (h2
+      : B.SmoothConnectionWithin 1 A₂ s x) :
     exteriorDerivativeWithin (P.cornerForm A₀ A₁ A₂) s x =
-      P.transgressionForm B A₀ A₁ s x + P.transgressionForm B A₁ A₂ s x - P.transgressionForm B A₀ A₂ s x := by
+      P.transgressionForm B A₀ A₁ s x + P.transgressionForm B A₁ A₂ s x - P.transgressionForm B
+        A₀ A₂ s x := by
   rw [sub_eq_add_neg, ← Pi.neg_apply, ← P.edge_swap]
   have hG := P.dr_corner_vertex ctx h0 h1 h2
   have hH := P.dr_corner_vertex ctx h1 h2 h0
@@ -246,10 +254,12 @@ private theorem dr_simpson (ctx : SmoothDomain B s x)
     (vm : (scal X 3).SmoothSectionWithin 1 m s x)
     (vg : (scal X 3).SmoothSectionWithin 1 g s x) :
     exteriorDerivativeWithin (f + (4 : ℝ) • m + g) s x =
-      exteriorDerivativeWithin f s x + (4 : ℝ) • exteriorDerivativeWithin m s x + exteriorDerivativeWithin g s x := by
+      exteriorDerivativeWithin f s x + (4 : ℝ) • exteriorDerivativeWithin m s x
+        + exteriorDerivativeWithin g s x := by
   have v4 : (scal X 3).SmoothSectionWithin 1 ((4 : ℝ) • m) s x := vm.const_smul _
   have vs : (scal X 3).SmoothSectionWithin 1 (f + (4 : ℝ) • m) s x := vf.add v4
-  rw [exteriorDerivativeWithin_add' ctx.hx ctx.ud vs vg, exteriorDerivativeWithin_add' ctx.hx ctx.ud vf v4, exteriorDerivativeWithin_const_smul' ctx.hx ctx.ud]
+  rw [exteriorDerivativeWithin_add' ctx.hx ctx.ud vs vg, exteriorDerivativeWithin_add' ctx.hx
+    ctx.ud vf v4, exteriorDerivativeWithin_const_smul' ctx.hx ctx.ud]
 
 omit [FiniteDimensional ℝ E] in
 private theorem dw_bianchi (ctx : SmoothDomain B s x)
@@ -266,7 +276,8 @@ omit [FiniteDimensional ℝ E] in
 /-- Exterior derivative of the edge form. -/
 theorem dr_edge (ctx : SmoothDomain B s x)
     (h0 : B.SmoothConnectionWithin 2 A₀ s x) (h1 : B.SmoothConnectionWithin 2 A₁ s x) :
-    exteriorDerivativeWithin (P.transgressionForm B A₀ A₁ s) s x = P.characteristicForm B A₁ s x - P.characteristicForm B A₀ s x := by
+    exteriorDerivativeWithin (P.transgressionForm B A₀ A₁ s) s x
+      = P.characteristicForm B A₁ s x - P.characteristicForm B A₀ s x := by
   have hm := chernWeil_avg h0 h1
   have h0' := h0.of_le one_le_two
   have h1' := h1.of_le one_le_two
@@ -288,4 +299,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

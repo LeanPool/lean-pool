@@ -7,16 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.HomotopyToIsotopy
 
-namespace OAI
+/-! Moving points. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Moving points. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -34,7 +33,8 @@ scoped instance (priority := low) : LocallyPathConnectedSpace X := by
     ((locallyPathConnectedSpace_iff_pathComponentIn_mem_nhds.mp inferInstance) (embed x) _ v w)) ?_
  intro y b
  have j : JoinedIn _ (embed x) (embed y) := b
- change JoinedIn U x y; simpa using (j.map (f := retract) (fun _ n => (d n).1.continuousWithinAt)).mono
+ change JoinedIn U x y; simpa using (j.map (f := retract) (fun _ n =>
+   (d n).1.continuousWithinAt)).mono
      (show (retract '' V) ⊆ U from image_subset_iff.mpr (fun _ n => (d n).2))
 
 variable {K U : Set X}
@@ -54,7 +54,8 @@ lemma isAmbientIsotopyEnd_point (c : IsPreconnected K) (u : U ∈ 𝓝ˢ K)
    ∃e:X≃ₜX, IsAmbientIsotopyEnd e U ∧ e x=y:=by
  refine c.induction₂' (fun x y =>∃ e, IsAmbientIsotopyEnd e U ∧ e x = y) ?_ ?_ v w
  · intro p m
-   exact ((isAmbientIsotopyEnd_local p (nhds_le_nhdsSet m u)).filter_mono nhdsWithin_le_nhds).mono (by
+   exact ((isAmbientIsotopyEnd_local p (nhds_le_nhdsSet m u)).filter_mono
+     nhdsWithin_le_nhds).mono (by
       rintro z ⟨e, v, w⟩; exact ⟨⟨e, v, w⟩, _, v.symm, e.symm_apply_eq.mpr w.symm⟩)
  rintro _ _ _ _ _ _ ⟨e, m, r⟩ ⟨d, n, l⟩
  exact ⟨_, m.trans n, (congrArg d r).trans l⟩
@@ -65,4 +66,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

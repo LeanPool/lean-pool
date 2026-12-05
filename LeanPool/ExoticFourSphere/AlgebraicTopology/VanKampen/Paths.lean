@@ -8,10 +8,6 @@ module
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 public import Mathlib.Tactic.Group
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # Path order conventions
 
@@ -24,6 +20,11 @@ is the formalism of group-valued functions on paths for doing that. All of it ap
 group*, not just abelian. The gauge compares transports and need only be a function of points, no
 topology or continuity on the group.
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
+
 namespace AlgebraicTopology.VanKampen
 
 noncomputable section
@@ -36,27 +37,30 @@ variable {G : Type*} [Group G]
 /-- The opposite of Mathlib's fundamental group: traversal order. -/
 abbrev Loops (X : Type*) [TopologicalSpace X] (x : X) := (FundamentalGroup X x)ᵐᵒᵖ
 
+/-- Abbreviation for `Path.Homotopic.Quotient x y`. -/
 abbrev Arrow (x y : X) := Path.Homotopic.Quotient x y
 
-abbrev toLoop (p : Arrow x x) : Loops X x := op p
-abbrev toPathClass (p : Loops X x) : Arrow x x := unop p
+/-- Abbreviation for `op (FundamentalGroup.fromPath p)`. -/
+abbrev toLoop (p : Arrow x x) : Loops X x := op (FundamentalGroup.fromPath p)
+/-- Abbreviation for `FundamentalGroup.toPath (unop p)`. -/
+abbrev toPathClass (p : Loops X x) : Arrow x x := FundamentalGroup.toPath (unop p)
 
 scoped infixr:64 " ▷ " => Path.Homotopic.Quotient.trans
 
 /-- Cancellation through the middle of a string. -/
-@[simp] theorem right_cancelled (p : Arrow x y) (q : Arrow x z) : p ▷ p.symm ▷ q = q := by
+theorem right_cancelled (p : Arrow x y) (q : Arrow x z) : p ▷ p.symm ▷ q = q := by
   rw [← Path.Homotopic.Quotient.trans_assoc]; simp
 
-@[simp] theorem left_cancelled (p : Arrow x y) (q : Arrow y z) : p.symm ▷ p ▷ q = q := by
+theorem left_cancelled (p : Arrow x y) (q : Arrow y z) : p.symm ▷ p ▷ q = q := by
   rw [← Path.Homotopic.Quotient.trans_assoc]; simp
 
-@[simp] theorem rev_trans (p : Arrow x y) (q : Arrow y z) : (p ▷ q).symm = q.symm ▷ p.symm := by
+theorem rev_trans (p : Arrow x y) (q : Arrow y z) : (p ▷ q).symm = q.symm ▷ p.symm := by
   induction p using Path.Homotopic.Quotient.ind
   induction q using Path.Homotopic.Quotient.ind
   simp only [← Path.Homotopic.Quotient.mk_symm, ← Path.Homotopic.Quotient.mk_trans,
     Path.trans_symm]
 
-@[simp] theorem rev_rev (p : Arrow x y) : p.symm.symm = p := by
+theorem rev_rev (p : Arrow x y) : p.symm.symm = p := by
   induction p using Path.Homotopic.Quotient.ind; simp [← Path.Homotopic.Quotient.mk_symm]
 
 @[simp] theorem rev_refl (x : X) : (Path.Homotopic.Quotient.refl x).symm = .refl x := by
@@ -65,13 +69,13 @@ scoped infixr:64 " ▷ " => Path.Homotopic.Quotient.trans
 @[simp] lemma map_refl (f : C(X, Y)) (x : X) : (Path.Homotopic.Quotient.refl x).map f =
     .refl (f x) := rfl
 
-@[simp] lemma map_trans (f : C(X, Y)) (p : Arrow x y) (q : Arrow y z) :
+lemma map_trans (f : C(X, Y)) (p : Arrow x y) (q : Arrow y z) :
     (p ▷ q).map f = p.map f ▷ q.map f := by
   induction p using Path.Homotopic.Quotient.ind
   induction q using Path.Homotopic.Quotient.ind
   simp only [← Path.Homotopic.Quotient.mk_map, ← Path.Homotopic.Quotient.mk_trans, Path.map_trans]
 
-@[simp] lemma map_rev (f : C(X, Y)) (p : Arrow x y) : p.symm.map f = (p.map f).symm := by
+lemma map_rev (f : C(X, Y)) (p : Arrow x y) : p.symm.map f = (p.map f).symm := by
   induction p using Path.Homotopic.Quotient.ind
   simp [← Path.Homotopic.Quotient.mk_map, ← Path.Homotopic.Quotient.mk_symm]
 
@@ -79,23 +83,27 @@ scoped infixr:64 " ▷ " => Path.Homotopic.Quotient.trans
 @[simp] lemma toLoop_toPathClass (p : Loops X x) : toLoop (toPathClass p) = p := rfl
 @[simp] lemma toPathClass_one : toPathClass (1 : Loops X x) = .refl x := rfl
 @[simp] lemma toLoop_refl : toLoop (.refl x) = 1 := rfl
-@[simp] lemma toPathClass_mul (p q : Loops X x) : toPathClass (p*q) = toPathClass p ▷ toPathClass q := rfl
+@[simp] lemma toPathClass_mul (p q : Loops X x) : toPathClass (p*q)
+  = toPathClass p ▷ toPathClass q := rfl
 lemma toLoop_trans (p q : Arrow x x) : toLoop (p ▷ q) = toLoop p * toLoop q := rfl
 @[simp] lemma toPathClass_inv (p : Loops X x) : toPathClass (p⁻¹) = (toPathClass p).symm := rfl
 lemma toLoop_symm (p : Arrow x x) : toLoop p.symm = (toLoop p)⁻¹ := rfl
-lemma toPathClass_injective (x : X) : Function.Injective (@toPathClass X _ x) := fun _ _ h => congrArg toLoop h
+lemma toPathClass_injective (x : X) : Function.Injective (@toPathClass X _ x) := fun _ _ h =>
+  congrArg toLoop h
 
 /-- Map loops along a continuous map with choice of base change. -/
 def mapBasedLoops (f : C(X, Y)) (a : Arrow u (f x)) : Loops X x →* Loops Y u where
   toFun p := toLoop (a ▷ (toPathClass p).map f ▷ a.symm)
-  map_one' := by rw [toPathClass_one]; simp
-  map_mul' _ _ := by apply toPathClass_injective u; rw [toPathClass_mul]; simp only [toPathClass_mul, toPathClass_toLoop, map_trans]; simp
+  map_one' := by rw [toPathClass_one]; simp [right_cancelled]
+  map_mul' _ _ := by apply toPathClass_injective u; rw [toPathClass_mul]; simp only
+    [toPathClass_mul, toPathClass_toLoop, map_trans]; simp
 
 @[simp] lemma toPathClass_mapBasedLoops (f : C(X, Y)) (a : Arrow u (f x)) (p : Loops X x) :
     toPathClass (mapBasedLoops f a p) = a ▷ (toPathClass p).map f ▷ a.symm := rfl
 
 /-- Functor from path classes to the one-object groupoid on `G` (same traversal convention). -/
 structure Transport (X : Type*) (G : Type*) [TopologicalSpace X] [Group G] where
+  /-- Val of `Transport`, of type `{x y : X} → Arrow x y → G`. -/
   val : {x y : X} → Arrow x y → G
   val_id (x : X) : val (.refl x) = 1
   val_trans {x y z : X} (p : Arrow x y) (q : Arrow y z) : val (p ▷ q) = val p * val q
@@ -164,7 +172,8 @@ def mkPath (v : ∀ {x y : X}, Path x y → G)
     (ht : ∀ {x y : X} (p q : Path x y), p.Homotopic q → v p = v q) : Transport X G where
   val := fun {x y} => Quotient.lift v (@ht x y)
   val_id := h0
-  val_trans p q := by induction p using Path.Homotopic.Quotient.ind; induction q using Path.Homotopic.Quotient.ind; apply hc
+  val_trans p q := by induction p using Path.Homotopic.Quotient.ind; induction q using
+    Path.Homotopic.Quotient.ind; apply hc
 
 @[simp] theorem path_mkPath (v : ∀ {x y : X}, Path x y → G) (h0 hc ht)
     (p : Path x y) : (mkPath (@v) h0 @hc @ht).path p = v p := rfl
@@ -189,7 +198,8 @@ def normalizedPathClass (x y : X) : Arrow x y := by
   classical exact if h : y = x then (Path.Homotopic.Quotient.refl x).cast rfl h
     else Path.Homotopic.Quotient.mk (PathConnectedSpace.somePath x y)
 
-@[simp] lemma normalizedPathClass_self (x : X) : normalizedPathClass x x = .refl x := by simp [normalizedPathClass]
+@[simp] lemma normalizedPathClass_self (x : X) : normalizedPathClass x x = .refl x
+  := by simp [normalizedPathClass]
 
 def ofLoops (u : Loops X x →* G) : Transport X G where
   val {y z} p := u (toLoop (normalizedPathClass x y ▷ p ▷ (normalizedPathClass x z).symm))
@@ -211,11 +221,13 @@ lemma exists_gauge (x : X) (b : G)
   simp only [val_trans, val_symm] at hv
   simp only [gauge_val, k]
   calc
-    S.val p = (S.val (normalizedPathClass x y))⁻¹ * (S.val (normalizedPathClass x y) * (S.val p * (S.val (normalizedPathClass x z))⁻¹)) *
+    S.val p = (S.val (normalizedPathClass x y))⁻¹ * (S.val (normalizedPathClass x y) * (S.val p
+      * (S.val (normalizedPathClass x z))⁻¹)) *
         S.val (normalizedPathClass x z) := by group
     _ = _ := by rw [hv]; group
 
-lemma gauge_unique (x : X) {k k' : X → G} (e : k x = k' x) (h : T.gauge k = T.gauge k') : k = k' := by
+lemma gauge_unique (x : X) {k k' : X → G} (e : k x = k' x) (h : T.gauge k = T.gauge k') : k = k'
+  := by
   funext y
   have hv := congrArg (fun (S : Transport X G) => S.val (normalizedPathClass y x)) h
   simp only [gauge_val, e] at hv
@@ -228,4 +240,4 @@ end AlgebraicTopology.VanKampen
 
 end
 
-end OAI
+end ExoticFourSphere

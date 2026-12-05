@@ -10,9 +10,12 @@ import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 public import Mathlib.Topology.Connected.LocallyPathConnected
 import Mathlib.Analysis.Convex.Contractible
 
-namespace OAI
+/-!
+# Round Sphere: Punctured Topology
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 public section
 
@@ -47,4 +50,4 @@ end Yamabe.RoundSphere
 
 end
 
-end OAI
+end ExoticFourSphere

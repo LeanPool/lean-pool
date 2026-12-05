@@ -9,9 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.MetricDensity
 
-namespace OAI
-
 /-! # The L² pairing -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Elliptic
 
@@ -23,7 +23,8 @@ variable {X E V : Type} [TopologicalSpace X] [Space X] [Model X E]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-- The L² pairing with respect to a base metric `g` and bundle metric `h`. -/
-@[expose] public noncomputable def l2Pairing (g : Riemannian X) (h : X → Gram V) (u v : X → V) : ℝ :=
+@[expose] public noncomputable def l2Pairing (g : Riemannian X) (h : X → Gram V) (u v : X → V)
+  : ℝ :=
   ∫ x, h x (u x) (v x) ∂g.volumeMeasure
 
 public section
@@ -54,4 +55,4 @@ end
 
 end Yamabe.Elliptic
 
-end OAI
+end ExoticFourSphere

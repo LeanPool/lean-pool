@@ -7,13 +7,14 @@ module
 
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.VanKampen.Subdivision
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # Parallel transport through the cover
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
+
 namespace AlgebraicTopology.VanKampen
 noncomputable section
 open Set
@@ -53,11 +54,12 @@ lemma increment_on_chart (p : C(I, X)) (h : a ≤ b) (i : ι) (u) : w.increment 
   unfold increment
   rw [← w.parallel p i h le_top u]; group
 
-lemma constant (x : X) : w.increment (ContinuousMap.const I x) a b = 1 := by
+lemma constValue (x : X) : w.increment (ContinuousMap.const I x) a b = 1 := by
   have fi (c : I) : w.prefixVal (ContinuousMap.const I x) c = 1 := by
     obtain ⟨i, hx⟩ := w.cover x
     rw [← zero_increment,
-      w.increment_on_chart (.const I x) (show (0 : I) ≤ c from bot_le) i (show MapsTo _ _ (U i) from fun _ _ => hx)]
+      w.increment_on_chart (.const I x) (show (0 : I) ≤ c from bot_le) i (show MapsTo _ _ (U i)
+        from fun _ _ => hx)]
     exact (T i).subpathValue_const _ _ _ x (fun _ _ => rfl)
   simp [increment, fi]
 
@@ -74,7 +76,8 @@ lemma reparam (p : C(I, X)) (f : C(I, I)) (h : Monotone f) :
     have hv : (T i).subpathValue (p.comp f) hrs hm = w.increment p (f r) (f s) := by
       rw [w.increment_on_chart p (h hrs) i hu,
         Transport.subpathValue_clipped (T i) p (h hrs) (h hrs) hu le_rfl le_rfl hu,
-        Transport.subpathValue_via (T i) (p.comp f) hrs hm S ((segmentPath r s).map f.continuous) ?_]
+        Transport.subpathValue_via (T i) (p.comp f) hrs hm S ((segmentPath r s).map
+          f.continuous) ?_]
       · apply Transport.path_homotopic
         apply SimplyConnectedSpace.paths_homotopic
       · intro t
@@ -88,11 +91,13 @@ lemma reparam (p : C(I, X)) (f : C(I, I)) (h : Monotone f) :
 
 -- rectangular grid with square parameterized (time,space). Horizontal in space.
 omit w in
-def horizontal (F : C(I×I, X)) (a : I) : C(I, X) := ⟨fun t => F (a, t), by fun_prop⟩
+/-- Horizontal defined by `⟨fun t => F (a, t), by fun_prop⟩`. -/
+def horizontal (F : C(I × I, X)) (a : I) : C(I, X) := ⟨fun t => F (a, t), by fun_prop⟩
 omit w in
-def vertical (F : C(I×I, X)) (b : I) : C(I, X) := ⟨fun t => F (t, b), by fun_prop⟩
+/-- Vertical defined by `⟨fun t => F (t, b), by fun_prop⟩`. -/
+def vertical (F : C(I × I, X)) (b : I) : C(I, X) := ⟨fun t => F (t, b), by fun_prop⟩
 
-lemma increment_square (F : C(I×I, X)) (h : a ≤ b) (k : c ≤ d) (i : ι)
+lemma increment_square (F : C(I × I, X)) (h : a ≤ b) (k : c ≤ d) (i : ι)
     (m : MapsTo F (Icc a b ×ˢ Icc c d) (U i)) :
     w.increment (horizontal F a) c d * w.increment (vertical F d) a b =
     w.increment (vertical F c) a b * w.increment (horizontal F b) c d := by
@@ -121,7 +126,7 @@ lemma increment_square (F : C(I×I, X)) (h : a ≤ b) (k : c ≤ d) (i : ι)
     ← Transport.path_trans, ← Transport.path_trans]
   apply Transport.path_homotopic; apply SimplyConnectedSpace.paths_homotopic
 
-lemma rectangle (F : C(I×I, X)) :
+lemma rectangle (F : C(I × I, X)) :
     w.increment (horizontal F 0) 0 1 * w.increment (vertical F 1) 0 1 =
     w.increment (vertical F 0) 0 1 * w.increment (horizontal F 1) 0 1 := by
   obtain ⟨t, e, p, ⟨n, hn⟩, q⟩ :=
@@ -157,9 +162,10 @@ lemma rectangle (F : C(I×I, X)) :
   rw [en] at hh
   exact hh
 
+/-- Integrate defined by `w.increment p.toContinuousMap 0 1`. -/
 def integrate (p : Path x y) := w.increment p.toContinuousMap 0 1
 
-@[simp] lemma integrate_refl (x : X) : w.integrate (Path.refl x) = 1 := w.constant _
+@[simp] lemma integrate_refl (x : X) : w.integrate (Path.refl x) = 1 := w.constValue _
 
 lemma integrate_homotopic (p q : Path x y) (h : p.Homotopic q) : w.integrate p = w.integrate q := by
   rcases h with ⟨F⟩
@@ -169,7 +175,7 @@ lemma integrate_homotopic (p q : Path x y) (h : p.Homotopic q) : w.integrate p =
   have u₀ : vertical r 0 = .const I x := by ext t; exact F.source t
   have u₁ : vertical r 1 = .const I y := by ext t; exact F.target t
   have hv := w.rectangle r
-  rw [h₀, h₁, u₀, u₁, w.constant, w.constant, mul_one, one_mul] at hv
+  rw [h₀, h₁, u₀, u₁, w.constValue, w.constValue, mul_one, one_mul] at hv
   exact hv
 
 omit w in
@@ -181,6 +187,7 @@ lemma segmentPath_mono (h : a ≤ b) : Monotone (segmentPath a b) := by
   nlinarith
 
 omit w in
+/-- Half defined by `⟨1/2, by constructor <;> norm_num⟩`. -/
 def half : I := ⟨1/2, by constructor <;> norm_num⟩
 
 omit w in
@@ -219,6 +226,7 @@ lemma integrate_trans (p : Path x y) (q : Path y z) :
     seg 0 half bot_le (p.trans q).toContinuousMap, seg half 1 le_top (p.trans q).toContinuousMap,
     trans_first_half, trans_second_half]
 
+/-- Glued transport defined by `.mkPath (fun p => w.integrate p) w.integrate_refl`. -/
 def gluedTransport : Transport X G := .mkPath (fun p => w.integrate p) w.integrate_refl
   (fun p q => w.integrate_trans p q) (fun p q => w.integrate_homotopic p q)
 
@@ -270,4 +278,4 @@ end AlgebraicTopology.VanKampen
 
 end
 
-end OAI
+end ExoticFourSphere

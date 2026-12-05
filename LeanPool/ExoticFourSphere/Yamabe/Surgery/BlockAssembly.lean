@@ -14,9 +14,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockAssemblyProperties
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockQuotientStars
 import Mathlib.Topology.Metrizable.Urysohn
 
-namespace OAI
-
 /-! Smooth descent through a StarGlue closed gluing. -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -124,9 +124,9 @@ end Yamabe.Surgery.BlockGluing
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Constructing the smooth quotient
@@ -185,9 +185,9 @@ public theorem construct : Nonempty BlockQuotient := by
 end Yamabe.Surgery.BlockGluing
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 namespace Yamabe.Surgery
 
@@ -196,9 +196,9 @@ public theorem blockQuotient_exists : Nonempty BlockQuotient :=
 
 end Yamabe.Surgery
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -278,7 +278,8 @@ theorem blockMap_developedSector_germ {p q : DevelopedSector} (h : p.fan = q.fan
     blockMap ∘ developedSectorMap p =ᶠ[𝓝 x] blockMap ∘ developedSectorMap q :=
   BlockQuotient.chosen.blockMap_petal_germ h hx
 
-theorem blockMap_developedSector_germ_fiber (p : DevelopedSector) {x : CornerCoord} (hx : x.OnCore) :
+theorem blockMap_developedSector_germ_fiber (p : DevelopedSector) {x : CornerCoord} (hx
+  : x.OnCore) :
     ∀ᶠ y in 𝓝 x, ∀ z ∈ core,
       blockMap (developedSectorMap p y) = blockMap z ↔
         ∃ q : DevelopedSector, q.fan = p.fan ∧ developedSectorMap q y = z :=
@@ -315,4 +316,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

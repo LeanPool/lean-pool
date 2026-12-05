@@ -12,8 +12,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Covers
 import LeanPool.ExoticFourSphere.Yamabe.Localization.BoundaryCompactness
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.TemporalGaugeCompact
 
-namespace OAI
-
 /-!
 # Compactness for boundary pairs
 
@@ -21,7 +19,8 @@ Use temporal gauges for compactness near the seam, then boundary-relative
 Uhlenbeck on each side.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 open scoped Yamabe.NormedInstances
 
 namespace Yamabe.Localization.Seam.Patch.PairCompactness
@@ -45,7 +44,8 @@ private theorem one {I : Type} {U : Ultrafilter I} {L : ℝ}
   obtain ⟨V, v, _, hV, hVS, -, hv, hconv⟩ := hs
   have hs (x) (hx : ¬ Inside x) : x ∈ t.seam := (hc x).resolve_left hx
   -- patch
-  have h := Patch.Uhlenbeck hR.bundle.regular_bundle hR.validEquation hz hV (fun x hx => hVS (hs x hx))
+  have h := Patch.Uhlenbeck hR.bundle.regular_bundle hR.validEquation hz hV (fun x hx =>
+    hVS (hs x hx))
     (v := v) (hv.mono fun _ hi => hi.1) hconv hK
   -- still Dirichlet on boundary
   obtain ⟨j, hvj, W, hW, hKW, u, z₀, harr, hu⟩ := (hv.and h).exists
@@ -76,15 +76,14 @@ public theorem compact_pair {I : Type} {U : Ultrafilter I}
 
 end Yamabe.Localization.Seam.Patch.PairCompactness
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! # Compactness for boundary pairs -/
 
 public section
 
-set_option autoImplicit false
 
 namespace Yamabe.Localization.Seam.Patch
 
@@ -122,4 +121,4 @@ end Yamabe.Localization.Seam.Patch
 
 end
 
-end OAI
+end ExoticFourSphere

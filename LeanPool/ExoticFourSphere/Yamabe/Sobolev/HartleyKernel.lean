@@ -7,7 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.HartleyDefs
 
-namespace OAI
+/-!
+# Sobolev: Hartley Kernel
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -82,4 +86,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

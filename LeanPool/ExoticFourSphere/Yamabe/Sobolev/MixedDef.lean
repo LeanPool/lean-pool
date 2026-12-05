@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.MixedCoreDef
 
-namespace OAI
-
 /-!
 # Mixed local Sobolev plots
 
@@ -21,6 +19,8 @@ be an arbitrary Manifolds space `Y`.
 The intended applications have `X` a Manifolds manifold of dimension at
 most 4 (possibly with boundary), and `m ≥ 16`.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -64,4 +64,4 @@ end Yamabe.Sobolev
 
 end
 
-end OAI
+end ExoticFourSphere

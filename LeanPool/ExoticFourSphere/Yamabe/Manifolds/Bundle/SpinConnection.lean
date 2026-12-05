@@ -8,8 +8,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.ConfigurationSpin
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinGaugeLie
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Curvature
 
-namespace OAI
-
 /-! # Connections and covering projections
 
 Each projection here is identity on Lie algebras. Therefore downstairs
@@ -18,6 +16,8 @@ connections can be used literally as upstairs connections, and vice versa.
 Proofs repeat the same short argument for each projection to keep statements
 free of type casts.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -43,7 +43,8 @@ theorem pushConn_spinRot (A : Connection X Spin4) : Connection.push Spin4.rot A 
 theorem smoothConnectionWithin_spinRot [RegularModel X 1] (hx : x ∈ s)
     (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin 1 s x) :
     P.spinRot.SmoothConnectionWithin n A s x ↔ P.SmoothConnectionWithin n A s x := by
-  simpa only [pushConn_spinRot, spinRot] using smoothConnectionWithin_push_iff (n := n) (A := A) Spin4.rot
+  simpa only [pushConn_spinRot, spinRot] using smoothConnectionWithin_push_iff (n := n) (A :=
+    A) Spin4.rot
     (by rw [Spin4.dLie_rot]; exact ⟨.id ℝ _, fun _ => rfl⟩) hx hs hP
 
 theorem gaugeWithin_spinRot [RegularModel X 1] (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
@@ -63,7 +64,8 @@ end
 
 section
 
-variable {P Q : Bundle X CoveringGaugeGroup} {u : X → CoveringGaugeGroup} {A : Connection X CoveringGaugeGroup}
+variable {P Q : Bundle X CoveringGaugeGroup} {u : X → CoveringGaugeGroup} {A
+  : Connection X CoveringGaugeGroup}
 
 theorem pushConn_gauProj (A : Connection X CoveringGaugeGroup) :
     Connection.push GaugeGroup.proj A = A := by
@@ -75,13 +77,15 @@ theorem pushConn_gauProj (A : Connection X CoveringGaugeGroup) :
 theorem smoothConnectionWithin_gauProj [RegularModel X 1] (hx : x ∈ s)
     (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin 1 s x) :
     (P.push GaugeGroup.proj).SmoothConnectionWithin n A s x ↔ P.SmoothConnectionWithin n A s x := by
-  simpa only [pushConn_gauProj] using smoothConnectionWithin_push_iff (n := n) (A := A) GaugeGroup.proj
+  simpa only [pushConn_gauProj] using smoothConnectionWithin_push_iff (n := n) (A :=
+    A) GaugeGroup.proj
     (by rw [GaugeGroup.dLie_proj]; exact ⟨.id ℝ _, fun _ => rfl⟩) hx hs hP
 
 theorem gaugeWithin_gauProj [RegularModel X 1] (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hu : P.SmoothBundleMapWithin Q 1 u s x)
     (A : Connection X CoveringGaugeGroup) :
-    (P.push GaugeGroup.proj).gaugeWithin (Q.push GaugeGroup.proj) (GaugeGroup.proj ∘ u) A s x = P.gaugeWithin Q u A s x := by
+    (P.push GaugeGroup.proj).gaugeWithin (Q.push GaugeGroup.proj) (GaugeGroup.proj ∘ u) A s x
+      = P.gaugeWithin Q u A s x := by
   simpa only [pushConn_gauProj] using gaugeWithin_push GaugeGroup.proj hx hs hu A
 
 theorem curvatureWithin_gauProj [RegularModel X 2] (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
@@ -106,14 +110,17 @@ theorem pushConn_gauAdjProj (A : Connection X GaugeGroup) :
 @[aos]
 theorem smoothConnectionWithin_gauAdjProj [RegularModel X 1] (hx : x ∈ s)
     (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin 1 s x) :
-    (P.push AdjointGaugeGroup.proj).SmoothConnectionWithin n A s x ↔ P.SmoothConnectionWithin n A s x := by
-  simpa only [pushConn_gauAdjProj] using smoothConnectionWithin_push_iff (n := n) (A := A) AdjointGaugeGroup.proj
+    (P.push AdjointGaugeGroup.proj).SmoothConnectionWithin n A s x ↔ P.SmoothConnectionWithin n
+      A s x := by
+  simpa only [pushConn_gauAdjProj] using smoothConnectionWithin_push_iff (n := n) (A :=
+    A) AdjointGaugeGroup.proj
     (by rw [AdjointGaugeGroup.dLie_proj]; exact ⟨.id ℝ _, fun _ => rfl⟩) hx hs hP
 
 theorem gaugeWithin_gauAdjProj [RegularModel X 1] (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hu : P.SmoothBundleMapWithin Q 1 u s x)
     (A : Connection X GaugeGroup) :
-    (P.push AdjointGaugeGroup.proj).gaugeWithin (Q.push AdjointGaugeGroup.proj) (AdjointGaugeGroup.proj ∘ u) A s x = P.gaugeWithin Q u A s x := by
+    (P.push AdjointGaugeGroup.proj).gaugeWithin (Q.push AdjointGaugeGroup.proj)
+      (AdjointGaugeGroup.proj ∘ u) A s x = P.gaugeWithin Q u A s x := by
   simpa only [pushConn_gauAdjProj] using gaugeWithin_push AdjointGaugeGroup.proj hx hs hu A
 
 theorem curvatureWithin_gauAdjProj [RegularModel X 2] (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
@@ -127,7 +134,8 @@ end
 
 section
 
-variable {P Q : Bundle X (Spin4 × GaugeGroup)} {u : X → (Spin4 × GaugeGroup)} {A : Connection X (Spin4 × GaugeGroup)}
+variable {P Q : Bundle X (Spin4 × GaugeGroup)} {u : X → (Spin4 × GaugeGroup)} {A
+  : Connection X (Spin4 × GaugeGroup)}
 
 theorem pushConn_combProj (A : Connection X (Spin4 × GaugeGroup)) :
     Connection.push SpinGaugeGroup.proj A = A := by
@@ -138,14 +146,17 @@ theorem pushConn_combProj (A : Connection X (Spin4 × GaugeGroup)) :
 @[aos]
 theorem smoothConnectionWithin_combProj [RegularModel X 1] (hx : x ∈ s)
     (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin 1 s x) :
-    (P.push SpinGaugeGroup.proj).SmoothConnectionWithin n A s x ↔ P.SmoothConnectionWithin n A s x := by
-  simpa only [pushConn_combProj] using smoothConnectionWithin_push_iff (n := n) (A := A) SpinGaugeGroup.proj
+    (P.push SpinGaugeGroup.proj).SmoothConnectionWithin n A s x ↔ P.SmoothConnectionWithin n A s
+      x := by
+  simpa only [pushConn_combProj] using smoothConnectionWithin_push_iff (n := n) (A :=
+    A) SpinGaugeGroup.proj
     (by rw [SpinGaugeGroup.dLie_proj]; exact ⟨.id ℝ _, fun _ => rfl⟩) hx hs hP
 
 theorem gaugeWithin_combProj [RegularModel X 1] (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hu : P.SmoothBundleMapWithin Q 1 u s x)
     (A : Connection X (Spin4 × GaugeGroup)) :
-    (P.push SpinGaugeGroup.proj).gaugeWithin (Q.push SpinGaugeGroup.proj) (SpinGaugeGroup.proj ∘ u) A s x = P.gaugeWithin Q u A s x := by
+    (P.push SpinGaugeGroup.proj).gaugeWithin (Q.push SpinGaugeGroup.proj) (SpinGaugeGroup.proj ∘
+      u) A s x = P.gaugeWithin Q u A s x := by
   simpa only [pushConn_combProj] using gaugeWithin_push SpinGaugeGroup.proj hx hs hu A
 
 theorem curvatureWithin_combProj [RegularModel X 2] (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
@@ -161,4 +172,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

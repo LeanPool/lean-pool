@@ -25,11 +25,10 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Regularity
 import LeanPool.ExoticFourSphere.Yamabe.Fredholm.LinearSign
 
-namespace OAI
-
 /-! Equation data through cap replacement. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 noncomputable section
 open Set Filter Topology
 
@@ -50,7 +49,8 @@ public theorem associatedEquation_drumBase (p : Slope) (B t : ℝ) :
 namespace CapReplacement
 
 theorem associatedEquation_hexBase (B t : ℝ) :
-    hexBase.AssociatedEquation (Orientation.real.prod threeTorusOrientation) 1 cylinderEquation B t := by
+    hexBase.AssociatedEquation (Orientation.real.prod threeTorusOrientation) 1 cylinderEquation
+      B t := by
   refine ⟨good_cylinderEquation, Hexagonal.geometry.orient, rfl, ?_⟩
   rw [cylinderEquation_eq, HybridGeometry.equation_of_σ_zero (by rfl)]
   rfl
@@ -86,7 +86,8 @@ theorem exists_endpoint (hd : Module.finrank ℝ E = 4)
 
 venues Y F
 variable {U : Tube Y Tor3} {b : HybridGeometry Y} {p : Orientation Y}
-    {P : FramedBundle X Tor3 SO4} {Q : FramedBundle Y Tor3 SO4} {q : Equation X} {r : Equation Y} {B t : ℝ}
+    {P : FramedBundle X Tor3 SO4} {Q : FramedBundle Y Tor3 SO4} {q : Equation X} {r
+      : Equation Y} {B t : ℝ}
 
 -- Match a piece to the whole. Frame compatibility follows from
 -- compatibility of solders.
@@ -103,7 +104,8 @@ theorem Endpoint.link (h : Endpoint T a o P q B t) (k : Endpoint U b p Q r B t)
       (Q.bundle.pull f).SmoothBundleMap P.bundle ⊤ u ∧
       (∀ z ∈ T.domain, u (T z) * Q.frame z = P.frame z) ∧
       (r.pull f).frame (Q.bundle.pull f) P.bundle u = q := by
-  obtain ⟨u, hu, ha⟩ := h.associatedEquation.match_frame k.associatedEquation h.good k.good h.compatible.regular_bundle k.compatible.regular_bundle
+  obtain ⟨u, hu, ha⟩ := h.associatedEquation.match_frame k.associatedEquation h.good k.good
+    h.compatible.regular_bundle k.compatible.regular_bundle
     uniqueDiffOnLeaves_univ hf.smoothOn ho (fun x _ => hm x)
   refine ⟨u, Bundle.smoothBundleMapOn_univ.mp hu, ?_, Equation.agreesOn_univ.mp ha⟩
   intro z hz
@@ -111,9 +113,11 @@ theorem Endpoint.link (h : Endpoint T a o P q B t) (k : Endpoint U b p Q r B t)
   refine ContinuousLinearMap.ext fun w => ?_
   obtain ⟨v, rfl⟩ := Hexagonal.frameL.surjective w
   rw [map_mul, mul_apply_eq_comp]
-  have hQ : r.solderForm (U z) (diffWithin U U.domain z v) = SO4.mat (Q.frame z) (Hexagonal.frameL v) :=
+  have hQ : r.solderForm (U z) (diffWithin U U.domain z v) = SO4.mat (Q.frame z)
+    (Hexagonal.frameL v) :=
     k.standardEquation.theta z (hd hz) v
-  have hP : q.solderForm (T z) (diffWithin T T.domain z v) = SO4.mat (P.frame z) (Hexagonal.frameL v) :=
+  have hP : q.solderForm (T z) (diffWithin T T.domain z v) = SO4.mat (P.frame z)
+    (Hexagonal.frameL v) :=
     h.standardEquation.theta z hz v
   rw [← hQ, diffWithin_of_mem _ (hop.mem_nhds (hd hz)), ← he' z hz,
     ← he z hz, ← hP, ← ha.theta (mem_univ _)]
@@ -122,11 +126,14 @@ theorem Endpoint.link (h : Endpoint T a o P q B t) (k : Endpoint U b p Q r B t)
 end Endpoints
 
 theorem endpoint_drum (p : Slope) (B t : ℝ) :
-    Endpoint (DiskBundle.tube p) (drumBase p) DiskBundle.orient (DiskBundle.framedTangentBundle p) (DiskBundle.equation p) B t :=
-  ⟨DiskBundle.ok_P p, associatedEquation_drumBase p B t, good_drumBase p, DiskBundle.standard_on_collar p⟩
+    Endpoint (DiskBundle.tube p) (drumBase p) DiskBundle.orient (DiskBundle.framedTangentBundle
+      p) (DiskBundle.equation p) B t :=
+  ⟨DiskBundle.ok_P p, associatedEquation_drumBase p B t, good_drumBase p,
+    DiskBundle.standard_on_collar p⟩
 
 variable {a : PairedFillings} {p : Slope} {B t : ℝ}
-    {bE : HybridGeometry a.exterior} {exteriorBundle : FramedBundle a.exterior Tor3 SO4} {qE : Equation a.exterior}
+    {bE : HybridGeometry a.exterior} {exteriorBundle : FramedBundle a.exterior Tor3 SO4} {qE
+      : Equation a.exterior}
 
 structure CompatibleGeometries (a : PairedFillings) (p : Slope) (bE : HybridGeometry a.exterior)
     (b : HybridGeometry (a.filling p)) : Prop where
@@ -140,7 +147,8 @@ theorem exists_fields_at (ha : a.Compatible)
     {b : HybridGeometry (a.filling p)} (h : CompatibleGeometries a p bE b) :
     ∃ P q u v,
       Endpoint (a.glue p).tube b (a.orientation p) P q B t ∧
-      let pact : BundleGluing a.exterior DiskBundle (a.filling p) Tor3 SO4 := ⟨exteriorBundle, DiskBundle.framedTangentBundle p, P, u, v⟩
+      let pact : BundleGluing a.exterior DiskBundle (a.filling p) Tor3 SO4 := ⟨exteriorBundle,
+        DiskBundle.framedTangentBundle p, P, u, v⟩
       pact.Compatible (a.glue p) ∧
       leftEq (a.glue p) pact q = qE ∧
       rightEq (a.glue p) pact q = DiskBundle.equation p := by
@@ -165,16 +173,20 @@ theorem exists_fields (ha : a.Compatible)
     (hE : bE.Regular a.exteriorOrientation)
     {b : ∀ p, HybridGeometry (a.filling p)} (hb : ∀ p, CompatibleGeometries a p bE (b p))
     (B t : ℝ)
-    (clamp : Equation a.exterior → Bundle a.exterior SpinGaugeGroup → Configuration a.exterior → ℝ) :
+    (clamp : Equation a.exterior → Bundle a.exterior SpinGaugeGroup → Configuration a.exterior →
+      ℝ) :
     ∃ f : CountTransfer.BundleData a,
       f.countTransfer.Compatible ∧ f.clamp = clamp f.exteriorEquation ∧
       bE.AssociatedEquation a.exteriorOrientation f.exteriorBundle.bundle f.exteriorEquation B t ∧
-      ∀ p, (b p).AssociatedEquation (a.orientation p) (f.rotationBundle p).bundle (f.equation p) B t := by
+      ∀ p, (b p).AssociatedEquation (a.orientation p) (f.rotationBundle p).bundle (f.equation p)
+        B t := by
   have hm := HybridGeometry.matchesTube_left (ha.glue .old) (hb .old).tube (hb .old).left
   rw [ha.left_collar] at hm
-  obtain ⟨exteriorBundle, qE, he⟩ := exists_endpoint Rn.finrank hE ha.exterior_oriented ha.exterior_collar ha.positive_exterior_collar hm B t
+  obtain ⟨exteriorBundle, qE, he⟩ := exists_endpoint Rn.finrank hE ha.exterior_oriented
+    ha.exterior_collar ha.positive_exterior_collar hm B t
   choose P q u v k using fun p => exists_fields_at ha he (hb p)
-  refine ⟨⟨exteriorBundle, P, u, v, qE, q, clamp qE⟩, ?_, rfl, he.associatedEquation, fun p => (k p).1.associatedEquation⟩
+  refine ⟨⟨exteriorBundle, P, u, v, qE, q, clamp qE⟩, ?_, rfl, he.associatedEquation, fun p =>
+    (k p).1.associatedEquation⟩
   exact
     { fillings := ha
       exteriorBundle := he.compatible
@@ -260,11 +272,16 @@ theorem path_cap (ha : a.Compatible)
 end SolderPath
 
 -- Extend any synthesized stage to a laced path.
-theorem extend {s : CountTransfer} (compatible : s.Compatible) (g : InitialCapMatching s.toPairedFillings)
-    {bE : HybridGeometry s.exterior} {b₃ : HybridGeometry (s.filling .new)} {t : ℝ → ℝ} (ht : Smooth ⊤ t)
-    (hE : bE.AssociatedEquation s.exteriorOrientation s.exteriorBundle.bundle s.exteriorEquation B (t 1))
-    (h₂ : (g.b₂ 1).AssociatedEquation (s.orientation .old) (s.rotationBundle .old).bundle (s.equation .old) B (t 1))
-    (h₃ : b₃.AssociatedEquation (s.orientation .new) (s.rotationBundle .new).bundle (s.equation .new) B (t 1)) :
+theorem extend {s : CountTransfer} (compatible : s.Compatible) (g
+  : InitialCapMatching s.toPairedFillings)
+    {bE : HybridGeometry s.exterior} {b₃ : HybridGeometry (s.filling .new)} {t : ℝ → ℝ} (ht
+      : Smooth ⊤ t)
+    (hE : bE.AssociatedEquation s.exteriorOrientation s.exteriorBundle.bundle s.exteriorEquation
+      B (t 1))
+    (h₂ : (g.b₂ 1).AssociatedEquation (s.orientation .old) (s.rotationBundle .old).bundle
+      (s.equation .old) B (t 1))
+    (h₃ : b₃.AssociatedEquation (s.orientation .new) (s.rotationBundle .new).bundle (s.equation
+      .new) B (t 1)) :
     Nonempty (SurgeryFamily s g bE b₃ B t) := by
   let P := (s.rotationBundle .old).bundle
   let θ := (s.equation .old).solderForm
@@ -275,12 +292,14 @@ theorem extend {s : CountTransfer} (compatible : s.Compatible) (g : InitialCapMa
   have ho := fun z => (path_orient g hθ z).trans h₂.orient
   refine ⟨⟨_, g.good.evolve hp hsm hg ho B ht, ?_, ?_, ?_, h₂, hE, h₃⟩⟩
   · intro z
-    exact (g.good.good z).associatedEquation hp (fun x => Solder.RegularFamilyWithin.regularWithin (hsm z x))
+    exact (g.good.good z).associatedEquation hp (fun x =>
+      Solder.RegularFamilyWithin.regularWithin (hsm z x))
       (hg z) (ho z) B (t z)
   · rw [path_one]
     exact h₂.equation.symm
   · intro z
-    exact path_cap g compatible.fillings (congrArg Equation.solderForm (compatible.equation_on_cap .old)) z
+    exact path_cap g compatible.fillings (congrArg Equation.solderForm
+      (compatible.equation_on_cap .old)) z
 
 end CapReplacement
 
@@ -293,10 +312,12 @@ public theorem exists_surgeryFamily {a : PairedFillings} (ha : a.Compatible)
     {bE : HybridGeometry a.exterior} {b₃ : HybridGeometry (a.filling .new)}
     (he : TerminalCapMatching a (g.b₂ 1) bE b₃) (B : ℝ)
     {t : ℝ → ℝ} (ht : Smooth ⊤ t)
-    (clamp : Equation a.exterior → Bundle a.exterior SpinGaugeGroup → Configuration a.exterior → ℝ) :
+    (clamp : Equation a.exterior → Bundle a.exterior SpinGaugeGroup → Configuration a.exterior →
+      ℝ) :
     ∃ (s : CountTransfer) (h : a = s.toPairedFillings),
       s.Compatible ∧
-      s.clamp = (h ▸ clamp : Equation s.exterior → Bundle s.exterior SpinGaugeGroup → Configuration s.exterior → ℝ) s.exteriorEquation ∧
+      s.clamp = (h ▸ clamp : Equation s.exterior → Bundle s.exterior SpinGaugeGroup →
+        Configuration s.exterior → ℝ) s.exteriorEquation ∧
       Nonempty (SurgeryFamily s (h ▸ g) (h ▸ bE) (h ▸ b₃) B t) := by
   let b : ∀ p, HybridGeometry (a.filling p)
     | .old => g.b₂ 1
@@ -311,4 +332,4 @@ public theorem exists_surgeryFamily {a : PairedFillings} (ha : a.Compatible)
 end Yamabe.Localization
 
 end
-end OAI
+end ExoticFourSphere

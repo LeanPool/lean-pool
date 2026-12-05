@@ -7,19 +7,19 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.ResolveCrossing
 
-namespace OAI
+/-! Isolating collars in source and target for a simultaneous local resolution. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Isolating collars in source and target for a simultaneous local resolution. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
-variable {C : HandleSites} {f : C.ambientSurface → complexTwoSpace} {χ : ScaledDisk → ambientSelfMap} {U : Set complexTwoSpace} {p q : ScaledDisk}
+variable {C : HandleSites} {f : C.ambientSurface → complexTwoSpace} {χ : ScaledDisk →
+  ambientSelfMap} {U : Set complexTwoSpace} {p q : ScaledDisk}
 
 /-- A two-sheet resolution problem, with ℓ chosen supporting neighborhood U for changes. -/
 structure SlitEmbedding (f : C.ambientSurface → complexTwoSpace)
@@ -29,7 +29,8 @@ structure SlitEmbedding (f : C.ambientSurface → complexTwoSpace)
   injectiveCenters : InjOn (fun p => χ p 0) C.sites
   avoids : ∀ p ∈ C.sites, ∀ x ∉ C.slits, f x ≠ χ p 0
   containsNeighborhood : ∀ p ∈ C.sites, U ∈ 𝓝 (χ p 0)
-  localModel : ∀p∈C.sites, ∀ᶠr in 𝓝 (0:ℝ),∀u:unitCircle, r≠0→f (C.cylinderMap p (u,r))= χ p (resolutionCylinder 0 (u,r))
+  localModel : ∀p∈C.sites, ∀ᶠr in 𝓝 (0:ℝ),∀u:unitCircle, r≠0→f (C.cylinderMap p (u,r))= χ p
+    (resolutionCylinder 0 (u,r))
 
 def closestChartRegion (C : HandleSites) (χ : ScaledDisk → ambientSelfMap) (p : ScaledDisk) :
     Set complexTwoSpace :=
@@ -66,7 +67,8 @@ structure CrossingCharts (f : C.ambientSurface → complexTwoSpace)
     (χ : ScaledDisk → ambientSelfMap) (U : Set complexTwoSpace) (r : ℝ) : Prop where
   radius_lt : r < 1/4
   diffeoOn_charts : ∀ p ∈ C.sites, DiffeoOn (χ p) (closedBall 0 (r+r))
-  preimage : ∀ p ∈ C.sites,∀ x ∈ closedStrip r, cylinderParam x ∈ torusChartSource ∧ (x.2 ≠ 0 → f (C.cylinderMap p x) = χ p (resolutionCylinder 0 x))
+  preimage : ∀ p ∈ C.sites,∀ x ∈ closedStrip r, cylinderParam x ∈ torusChartSource ∧ (x.2 ≠ 0 →
+    f (C.cylinderMap p x) = χ p (resolutionCylinder 0 x))
   mapsTo : ∀ p ∈ C.sites, MapsTo (χ p) (closedBall 0 (r+r)) (closestChartRegion C χ p ∩ U)
 
 variable {r t : ℝ}
@@ -84,9 +86,11 @@ lemma SlitEmbedding.exists_crossingCharts (m : SlitEmbedding f χ U) :
           ⟨by simpa using j, injOn_singleton ..⟩).extends_to_open isCompact_singleton
          obtain ⟨e, n, c⟩ := nhds_basis_closedBall.mem_iff.mp
               (inter_mem (o.mem_nhds (s (mem_singleton 0)))
-                (j.smoothAt.continuousAt (inter_mem (m.closestChartRegion_mem_nhds i) (m.containsNeighborhood _ i))))
+                (j.smoothAt.continuousAt (inter_mem (m.closestChartRegion_mem_nhds i)
+                  (m.containsNeighborhood _ i))))
          filter_upwards [eventually_lt_nhds (_root_.half_pos n)] with r hr
-         have k := closedBall_subset_closedBall (x := (0 : complexTwoSpace)) (show r+r ≤ e by linarith)
+         have k := closedBall_subset_closedBall (x := (0 : complexTwoSpace)) (show r+r
+           ≤ e by linarith)
          exact ⟨g.mono (fun _ u => (c (k u)).1), fun _ u => (c (k u)).2⟩
 
     filter_upwards [b, eventually_lt_nhds y, eventually_lt_nhds
@@ -115,11 +119,13 @@ lemma cylinderMap_eq (i : p ∈ C.sites) (j : q ∈ C.sites) {x y}
   have e := congrArg Prod.snd g.2
   ⟨g.1, Prod.ext d ((circleParam_eq_of_close
      (show |x.2-y.2|<1 from abs_lt.mpr (by
-       rcases abs_le.mp (show |x.2| ≤ r from a) with ⟨_, _⟩; rcases abs_le.mp (show |y.2| ≤ r from b) with ⟨_, _⟩
+       rcases abs_le.mp (show |x.2| ≤ r from a) with ⟨_, _⟩; rcases abs_le.mp (show |y.2|
+         ≤ r from b) with ⟨_, _⟩
        constructor<;>linarith))).mp e)⟩
 
 lemma cylinderMap_diffeoOn (i : p ∈ C.sites) : DiffeoOn (C.cylinderMap p) (closedStrip r) :=
- ⟨fun x a => (cylinderParam_localDiffeoAt _).join ((C.diffeoOn_torusInclusion i).localDiffeoAt _ (s.preimage _ i x a).1),
+ ⟨fun x a => (cylinderParam_localDiffeoAt _).join ((C.diffeoOn_torusInclusion i).localDiffeoAt _
+   (s.preimage _ i x a).1),
    fun _ a _ b e => (s.cylinderMap_eq i i a b e).2⟩
 
 lemma cylinderMap_mapsTo_interior (i : p ∈ C.sites) : MapsTo (C.cylinderMap p)
@@ -157,11 +163,14 @@ structure LocalResolution (f : C.ambientSurface → complexTwoSpace)
 lemma SlitEmbedding.exists_localResolution (m : SlitEmbedding f χ U) :
     ∃ r t, LocalResolution f χ U r t := by
  obtain ⟨r, u, b⟩ := m.exists_crossingCharts
- have k := (b.isCompact_stripExterior.image_of_continuousOn (m.embedding.mono (C.stripExterior_avoids_slits u)).cont)
+ have k := (b.isCompact_stripExterior.image_of_continuousOn (m.embedding.mono
+   (C.stripExterior_avoids_slits u)).cont)
  have a:∀ᶠt in 𝓝 (0:ℝ), ∀p∈C.sites,∀x∈C.stripExterior r,∀z, ‖z‖≤t+t → f x≠χ p z:=
    (eventually_all_finite C.finite).mpr fun p i => by
-     have n : χ p 0 ∉ f '' C.stripExterior r := fun ⟨x, v, e⟩ => m.avoids p i x (C.stripExterior_avoids_slits u v) e
-     obtain ⟨e, h, w⟩ := nhds_basis_closedBall.mem_iff.mp ((m.smoothAtSlits _ i).smoothAt.continuousAt
+     have n : χ p 0 ∉ f '' C.stripExterior r := fun ⟨x, v, e⟩ =>
+       m.avoids p i x (C.stripExterior_avoids_slits u v) e
+     obtain ⟨e, h, w⟩ := nhds_basis_closedBall.mem_iff.mp ((m.smoothAtSlits _
+       i).smoothAt.continuousAt
         (k.isClosed.isOpen_compl.mem_nhds n))
      exact (eventually_lt_nhds (_root_.half_pos h)).mono fun t d _x v z g y =>
         w (mem_closedBall_zero_iff.mpr (g.trans
@@ -176,4 +185,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

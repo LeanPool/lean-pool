@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.ManifoldOrientation
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Identification
 
-namespace OAI
+/-!
+# Tube: Collar Orientation
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -31,7 +35,8 @@ def Tube.Oriented (t : Tube X Y) (o : Orientation X) (p : Orientation Y) : Prop 
 positive-time first (outward first for `Side.neg`, *inward* first for
 `Side.pos`). -/
 def Tube.orien (t : Tube X Y) (o : Orientation X) : Orientation Y :=
-  fun y => (LinearOrientation.prod LinearOrientation.real).symm (o.pullWithin t.embedding t.domain (0, y))
+  fun y => (LinearOrientation.prod LinearOrientation.real).symm (o.pullWithin t.embedding
+    t.domain (0, y))
 
 variable {A B G H : Type*}
   [TopologicalSpace A] [Space A] [Model A G] [NormedAddCommGroup G] [NormedSpace ℝ G]
@@ -60,4 +65,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

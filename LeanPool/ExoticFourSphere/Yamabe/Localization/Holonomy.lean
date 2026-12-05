@@ -9,14 +9,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.HolonomyDef
 import LeanPool.ExoticFourSphere.Yamabe.Localization.ParallelTransport
 
-namespace OAI
+/-! # Basic properties of gauge holonomy -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
 
 public section
-
-/-! # Basic properties of gauge holonomy -/
 
 namespace Yamabe.Localization.Holonomy
 open scoped Yamabe.NormedInstances
@@ -32,10 +32,12 @@ variable {Y F : Type} [TopologicalSpace Y] [Space Y] [Model Y F]
 variable {A : X → TangentFiber X →L[ℝ] GaugeAlgebra} {s : Set X} {γ : ℝ → X}
 
 omit [RegularModel X ⊤] [FiniteDimensional ℝ E] in
-/-- For using the gauge group parallel transport API: continuity or other regularity of the connection,
+/-- For using the gauge group parallel transport API: continuity or other regularity of the
+connection,
 by default stated in adjoint gauge group. -/
 theorem co_gau (_hs : UniqueDiffOnLeaves s) (n : ℕ∞) :
-    (1 : Bundle X GaugeGroup).SmoothConnectionOn n A s ↔ (1 : Bundle X AdjointGaugeGroup).SmoothConnectionOn n A s := by
+    (1 : Bundle X GaugeGroup).SmoothConnectionOn n A s ↔ (1 : Bundle X
+      AdjointGaugeGroup).SmoothConnectionOn n A s := by
   rw [Bundle.smoothConnectionOn_one_iff, Bundle.smoothConnectionOn_one_iff]
 
 omit [RegularModel X ⊤] [FiniteDimensional ℝ E] [RegularModel Y ⊤] [FiniteDimensional ℝ F] in
@@ -81,7 +83,8 @@ omit [FiniteDimensional ℝ E] in
 theorem proj_holonomy
     (hs : UniqueDiffOnLeaves s) (hA : (1 : Bundle X AdjointGaugeGroup).SmoothConnectionOn 0 A s)
     (hγ : SmoothOn 1 γ (Icc 0 1)) (hm : MapsTo γ (Icc 0 1) s) :
-    AdjointGaugeGroup.proj (holonomy A γ) = (1 : Bundle X AdjointGaugeGroup).parallelTransport A γ := by
+    AdjointGaugeGroup.proj (holonomy A γ) = (1 : Bundle X AdjointGaugeGroup).parallelTransport A
+      γ := by
   have j := ((co_gau hs _).mpr hA).admissiblePath hs Bundle.regularOn_one hγ hm
   refine pt_push AdjointGaugeGroup.proj j ?_
   funext x
@@ -97,7 +100,8 @@ theorem holonomy_gaugeW
     {u : X → AdjointGaugeGroup} (hu : SmoothOn 1 u s)
     {g : ℝ → GaugeGroup} (hg : ContinuousOn g (Icc 0 1))
     (hp : ∀ t ∈ Icc (0:ℝ) 1, AdjointGaugeGroup.proj (g t) = u (γ t)) :
-    holonomy ((1 : Bundle X AdjointGaugeGroup).gaugeWithin 1 u A s) γ = g 1 * holonomy A γ * (g 0)⁻¹ := by
+    holonomy ((1 : Bundle X AdjointGaugeGroup).gaugeWithin 1 u A s) γ = g 1 * holonomy A γ
+      * (g 0)⁻¹ := by
   refine pt_cover AdjointGaugeGroup.proj AdjointGaugeGroup.proj_cover hs (fun a => a) ?_
     (fun _ => (co_gau hs _).mpr) hA hγ hm hu hg hp
   intro a
@@ -111,10 +115,11 @@ theorem holonomy_repeat
     (hs : UniqueDiffOnLeaves s) (hA : (1 : Bundle X AdjointGaugeGroup).SmoothConnectionOn 0 A s)
     (hγ : Smooth 1 γ) (hm : ∀ t, γ t ∈ s) (hp : Function.Periodic γ 1) (n : ℤ) :
     holonomy A (fun t => γ ((n:ℝ) * t)) = holonomy A γ ^ n :=
-  pt_repeat (((co_gau hs _).mpr hA).admissiblePath hs Bundle.regularOn_one hγ.smoothOn (fun t _ => hm t)) hp n
+  pt_repeat (((co_gau hs _).mpr hA).admissiblePath hs Bundle.regularOn_one hγ.smoothOn (fun t _
+    => hm t)) hp n
 
 end Yamabe.Localization.Holonomy
 
 end
 end
-end OAI
+end ExoticFourSphere

@@ -11,13 +11,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.FingerCoord
 
 /-! The displacement of the moving sheet in the height coordinate of a finger chart. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -27,10 +26,13 @@ variable {X : Type}
 /-- The line in the normal 3-space along which to look for roots. -/
 def longitudinalAxis (x : ℝ) : normalThreeSpace := ((x, 0), 0)
 @[simp] lemma longitudinalAxis_zero : longitudinalAxis 0 = 0 := rfl
-@[simp] lemma longitudinalAxis_eq0 {x : ℝ} : longitudinalAxis x = 0 ↔ x = 0 := by simp[longitudinalAxis]
+@[simp] lemma longitudinalAxis_eq0 {x : ℝ} : longitudinalAxis x = 0 ↔ x = 0
+  := by simp[longitudinalAxis]
 
-@[fun_prop] lemma smoothAt_longitudinalAxis (x : ℝ) : SmoothAt longitudinalAxis x := by unfold longitudinalAxis; fun_prop
-@[fun_prop] lemma cont_longitudinalAxis : Continuous longitudinalAxis := continuous_iff_continuousAt.mpr
+@[fun_prop] lemma smoothAt_longitudinalAxis (x : ℝ) : SmoothAt longitudinalAxis x
+  := by unfold longitudinalAxis; fun_prop
+@[fun_prop] lemma cont_longitudinalAxis : Continuous longitudinalAxis :=
+  continuous_iff_continuousAt.mpr
    fun x => (smoothAt_longitudinalAxis x).continuousAt
 
 variable {b : normalThreeSpace → ℝ} {s : ℝ}
@@ -64,17 +66,21 @@ lemma heightInterpolation_surjectiveDifferential (d : SmoothCutoff b) {x : ℝ}
  exact mul_div_cancel₀ _ i
 
 lemma heightInterpolation_neg (d : SmoothCutoff b) {A : Set ℝ} (n : A ∈ 𝓝 (0 : ℝ)) :
- ∃t∈A,t<0∧∀x,heightInterpolation b t (longitudinalAxis x)=0→LocalDiffeoAt (heightInterpolation b t∘longitudinalAxis) x:=by
+ ∃t∈A,t<0∧∀x,heightInterpolation b t (longitudinalAxis x)=0→LocalDiffeoAt (heightInterpolation b
+   t∘longitudinalAxis) x:=by
  obtain ⟨p, n, u⟩ := Metric.mem_nhds_iff.mp n
  let F := 𝓝 (-p/2) ⊓ genericParameters ℝ
  have c : (-p/2) ∈ ball (0 : ℝ) p := by rw[mem_ball, Real.dist_eq, abs_lt]; constructor<;>linarith
  have w:∀ᶠt in F,(t∈ball 0 p ∧ t<0):=
     Eventually.filter_mono (show F ≤ 𝓝 (-p/2) from inf_le_left)
        ((isOpen_ball.eventually_mem c).and (gt_mem_nhds (by linarith : -p/2<0)))
- obtain ⟨t, ⟨i, j⟩, q⟩ := (w.and ((generic_regular_slices (axialHeight b)).filter_mono (show F ≤ _ from inf_le_right))).exists
+ obtain ⟨t, ⟨i, j⟩, q⟩ := (w.and ((generic_regular_slices (axialHeight b)).filter_mono (show F
+   ≤ _ from inf_le_right))).exists
  refine ⟨t, u i, j, fun x e =>?_⟩
- have r := q x (by simp[localDim_eq_finrank]) e (smoothAt_axialHeight d _) (heightInterpolation_surjectiveDifferential d e)
- have s : SmoothAt (heightInterpolation b t ∘ longitudinalAxis) x := (smoothAt_axialHeight d (t, x)).right
+ have r := q x (by simp[localDim_eq_finrank]) e (smoothAt_axialHeight d _)
+   (heightInterpolation_surjectiveDifferential d e)
+ have s : SmoothAt (heightInterpolation b t ∘ longitudinalAxis) x := (smoothAt_axialHeight d (t,
+   x)).right
  exact ⟨⟨s, (injective_iff_surjective_of_dim_eq s (by simp[localDim_eq_finrank])).2 r⟩, r⟩
 
 structure AdmissibleHeight (o : FingerChart X) (c : normalThreeSpace → ℝ) : Prop where
@@ -96,7 +102,8 @@ structure CreatesCrossing (o : FingerChart X) (p : FingerMove X) :
 structure SupportedHeight (o : FingerChart X) (p : FingerMove X) (D : Set X) (x : ℝ) : Prop
    extends CreatesCrossing o p where
  equalsOne : p.height (longitudinalAxis x) = 1
- supportControl :∀ w ∈ ball 0 o.radius, p.height w ≠ 1 → o.chart (1, w) ∈ D ∧ o.chart (p.height w, w) ∈ D
+ supportControl :∀ w ∈ ball 0 o.radius, p.height w ≠ 1 → o.chart (1, w) ∈ D ∧
+   o.chart (p.height w, w) ∈ D
 
 variable {o : FingerChart X} {D : Set X} {x : ℝ}
 
@@ -110,10 +117,13 @@ lemma RegularFingerChart.exists_supported_height (i : RegularFingerChart o)
   ∃ p, SupportedHeight o p D x := by
   have y : (o.domain ∩ o.chart ⁻¹' D) ∈ 𝓝ˢ fingerAxisSegment := inter_mem
      (i.isOpen_domain.mem_nhdsSet.mpr i.axis_subset_domain)
-     (mem_nhdsSet_iff_forall.mpr fun t j => (i.diffeoOn.localDiffeoAt _ (i.axis_subset_domain j)).smoothAt.continuousAt
+     (mem_nhdsSet_iff_forall.mpr fun t j => (i.diffeoOn.localDiffeoAt _ (i.axis_subset_domain
+       j)).smoothAt.continuousAt
         (mem_nhdsSet_iff_forall.mp v _ (mem_image_of_mem _ j)))
-  obtain ⟨A, W, a, r, b, l, u, _, q⟩ := exists_arc_neighborhood (i.diffeoOn.mono i.axis_subset_domain) y
-  obtain ⟨c, h, w, d⟩ := exists_smooth_cutoff (p := fun t => t ∈ W ∧ t ≠ longitudinalAxis x) isCompact_singleton
+  obtain ⟨A, W, a, r, b, l, u, _, q⟩ := exists_arc_neighborhood (i.diffeoOn.mono
+    i.axis_subset_domain) y
+  obtain ⟨c, h, w, d⟩ := exists_smooth_cutoff (p := fun t => t ∈ W ∧
+    t ≠ longitudinalAxis x) isCompact_singleton
       (by rintro _ (rfl : _ = (0 : normalThreeSpace)); exact
         (b.eventually_mem u).and (eventually_ne_nhds (Ne.symm (mt longitudinalAxis_eq0.mp n))))
   rw[nhdsSet_singleton] at w
@@ -126,7 +136,8 @@ lemma RegularFingerChart.exists_supported_height (i : RegularFingerChart o)
   obtain ⟨u', _, y', z', _⟩ := j.transfer i.diffeoOn i.isOpen_domain s
       ((t.trans q).trans inter_subset_left)
   obtain ⟨e, j', f'⟩ := y' _ one_mem_timeInterval
-  have z (w : normalThreeSpace) (d': heightInterpolation c T w ≠ 1) : w ∈ W ∧ w ≠ longitudinalAxis x :=
+  have z (w : normalThreeSpace) (d': heightInterpolation c T w ≠ 1) : w ∈ W ∧
+    w ≠ longitudinalAxis x :=
      d w (subset_closure (show c w ≠ 0 from
        fun r => d' (by simp [heightInterpolation, r])))
   refine ⟨⟨heightInterpolation c T, e⟩, ⟨⟨⟨heightInterpolation_smoothAt h T,
@@ -149,4 +160,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

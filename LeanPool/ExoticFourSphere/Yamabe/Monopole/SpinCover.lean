@@ -7,7 +7,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.CoveringHom
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinGauge
 
-namespace OAI
+/-!
+# Monopole: Spin Cover
+-/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Monopole
@@ -26,4 +30,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

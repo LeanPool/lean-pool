@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.DiscreteConnection.Horizo
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Holonomy.PathWeights
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Holonomy.Exterior
 
-namespace OAI
-
 /-!
 # Hexagon frame path presentation
 
@@ -23,8 +21,10 @@ These frames parallelize the exterior flat local system, transforming under
 periods by the cuff weights. They agree at front angles. And across a seam,
 in the collar of a corner, a specific constant transition relates the two `cc`s.
 
-See `OAI.Yamabe.Surgery.Holonomy.Presentation` for existence.
+See `ExoticFourSphere.Yamabe.Surgery.Holonomy.Presentation` for existence.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -75,8 +75,10 @@ structure PathRelations {G : Type} [Group G] (A : blockManifold → blockManifol
   firstSection : Seam → ((ℝ × ℝ) × Pants) → G
   secondSection : Seam → (Pants × (ℝ × ℝ)) → G
   cornerSection_hor (s) : Horizontal (pull A (cornerMap s)) (cornerDomain S s) (cornerSection s)
-  firstSection_hor (e) : Horizontal (pull A (firstCollarMap e)) (firstCollarDomain S e) (firstSection e)
-  secondSection_hor (e) : Horizontal (pull A (secondCollarMap e)) (secondCollarDomain S e) (secondSection e)
+  firstSection_hor (e) : Horizontal (pull A (firstCollarMap e)) (firstCollarDomain S e)
+    (firstSection e)
+  secondSection_hor (e) : Horizontal (pull A (secondCollarMap e)) (secondCollarDomain S e)
+    (secondSection e)
   cornerSection_period (s : Sector) (p a q b : ℝ) (m n : ℤ) :
     cornerSection s ((p, a+m), q, b+n) =
       first s.edge ^ m * second ⟨s.edge.block, s.cuff⟩ ^ n * cornerSection s ((p,a), q,b)
@@ -105,4 +107,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

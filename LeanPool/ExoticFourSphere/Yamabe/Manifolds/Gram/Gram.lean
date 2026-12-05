@@ -11,9 +11,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.GramVolume
 public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 
-namespace OAI
-
 /-! Algebraic volume identities (pointwise). -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -42,7 +42,8 @@ lemma gramMatrix_eq :
 
 lemma gramMatrix_comp (A : (Fin m → ℝ) →L[ℝ] (Fin n → ℝ)) :
     g.gramMatrix (e.comp A) =
-      (LinearMap.toMatrix' A.toLinearMap)ᵀ * g.gramMatrix e * LinearMap.toMatrix' A.toLinearMap := by
+      (LinearMap.toMatrix' A.toLinearMap)ᵀ * g.gramMatrix e * LinearMap.toMatrix' A.toLinearMap
+        := by
   rw [gramMatrix_eq, gramMatrix_eq, ←LinearMap.BilinForm.toMatrix'_comp]
   rfl
 
@@ -221,4 +222,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

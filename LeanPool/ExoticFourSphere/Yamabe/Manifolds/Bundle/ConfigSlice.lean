@@ -15,8 +15,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionSlice
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.IsolatedPoints
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Slice
 
-namespace OAI
-
 /-!
 # Slicing along parameters
 
@@ -24,6 +22,8 @@ All differential operators for the equations with leafwise parameters can be
 evaluated slice-by-slice, on raw fields (even without regularity hypotheses).
 Regularity descends to slices.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -51,7 +51,8 @@ theorem actWithin_slice :
     B.actWithin C k z s (p,x) =
       (B.pull (Prod.mk p)).actWithin (C.pull (Prod.mk p)) (k ∘ Prod.mk p)
         (z ∘ Prod.mk p) (Prod.mk p ⁻¹' s) x :=
-  Prod.ext (gaugeWithin_slice B.adjointGaugeBundle C.adjointGaugeBundle (SpinGaugeGroup.adj ∘ k) z.A s p x) rfl
+  Prod.ext (gaugeWithin_slice B.adjointGaugeBundle C.adjointGaugeBundle (SpinGaugeGroup.adj ∘ k)
+    z.A s p x) rfl
 
 theorem act_slice :
     B.act C k z (p,x) =
@@ -60,8 +61,10 @@ theorem act_slice :
 
 theorem dactW_slice :
     B.actionDerivativeWithin ξ z s (p,x) =
-      (B.pull (Prod.mk p)).actionDerivativeWithin (ξ ∘ Prod.mk p) (z ∘ Prod.mk p) (Prod.mk p ⁻¹' s) x :=
-  Prod.ext (congrArg Neg.neg (covariantDerivativeWithin_slice B.gaugeAlgebraBundle (Connection.ad AdjointGaugeGroup z.A) ξ s p x)) rfl
+      (B.pull (Prod.mk p)).actionDerivativeWithin (ξ ∘ Prod.mk p) (z ∘ Prod.mk p) (Prod.mk p ⁻¹'
+        s) x :=
+  Prod.ext (congrArg Neg.neg (covariantDerivativeWithin_slice B.gaugeAlgebraBundle
+    (Connection.ad AdjointGaugeGroup z.A) ξ s p x)) rfl
 
 theorem dact_slice :
     B.actionDerivative ξ z (p,x) =
@@ -91,7 +94,8 @@ theorem SmoothConfigWithin.of_slice (hp : {p} ∈ 𝓝 p)
     B.SmoothConfigWithin n z s (p,x) := by
   have hi : IsOpen ({p} : Set (Param T)) := isOpen_iff_mem_nhds.mpr <| by
     simpa using hp
-  exact ⟨(smoothConnectionWithin_iff_slice hi).mpr hz.A, (smoothSectionWithin_iff_slice hi).mpr hz.v⟩
+  exact ⟨(smoothConnectionWithin_iff_slice hi).mpr hz.A, (smoothSectionWithin_iff_slice hi).mpr
+    hz.v⟩
 
 theorem SmoothConfigAt.of_slice (hp : {p} ∈ 𝓝 p)
     (hz : (B.pull (Prod.mk p)).SmoothConfigAt n (z ∘ Prod.mk p) x) :
@@ -117,7 +121,8 @@ theorem nablaW_slice :
     q.nablaW B A v s (p,x) =
       (q.slice p).nablaW (B.pull (Prod.mk p)) (A ∘ Prod.mk p)
         (v ∘ Prod.mk p) (Prod.mk p ⁻¹' s) x :=
-  B.positiveSpinors.covariantDerivativeWithin_slice (Connection.push SpinGaugeGroup.pos (q.conn A)) _ _ _ _
+  B.positiveSpinors.covariantDerivativeWithin_slice (Connection.push SpinGaugeGroup.pos (q.conn
+    A)) _ _ _ _
 
 theorem diracWithin_slice :
     q.diracWithin B A v s (p,x) =
@@ -128,17 +133,20 @@ theorem diracWithin_slice :
 theorem FplusWithin_slice :
     q.FplusWithin B A s (p,x) =
       (q.slice p).FplusWithin (B.pull (Prod.mk p)) (A ∘ Prod.mk p) (Prod.mk p ⁻¹' s) x :=
-  congrArg (DualityComponents.plusVia (q.solderForm (p,x))) (B.adjointGaugeBundle.curvatureWithin_slice A s p x)
+  congrArg (DualityComponents.plusVia (q.solderForm (p,x)))
+    (B.adjointGaugeBundle.curvatureWithin_slice A s p x)
 
 theorem FminusWithin_slice :
     q.FminusWithin B A s (p,x) =
       (q.slice p).FminusWithin (B.pull (Prod.mk p)) (A ∘ Prod.mk p) (Prod.mk p ⁻¹' s) x :=
-  congrArg (DualityComponents.minusVia (q.solderForm (p,x))) (B.adjointGaugeBundle.curvatureWithin_slice A s p x)
+  congrArg (DualityComponents.minusVia (q.solderForm (p,x)))
+    (B.adjointGaugeBundle.curvatureWithin_slice A s p x)
 
 theorem operatorWithin_slice :
     q.operatorWithin B z s (p,x) =
       (q.slice p).operatorWithin (B.pull (Prod.mk p)) (z ∘ Prod.mk p) (Prod.mk p ⁻¹' s) x :=
-  Prod.ext (congrArg (· - _) (FplusWithin_slice q B z.A s p x)) (diracWithin_slice q B z.A z.v s p x)
+  Prod.ext (congrArg (· - _) (FplusWithin_slice q B z.A s p x)) (diracWithin_slice q B z.A z.v s
+    p x)
 
 theorem operator_slice :
     q.operator B z (p,x) =
@@ -176,4 +184,4 @@ end Yamabe
 
 end
 
-end OAI
+end ExoticFourSphere

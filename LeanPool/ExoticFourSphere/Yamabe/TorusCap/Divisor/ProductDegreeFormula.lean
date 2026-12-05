@@ -26,8 +26,6 @@ import Mathlib.Analysis.Normed.Operator.Prod
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Topology.LocallyConstant.Basic
 
-namespace OAI
-
 /-!
 # Absolute degree of a product of two equivariant factors
 
@@ -37,7 +35,7 @@ last of these has index −2 in the case of interest, so has no solutions
 after perturbation. Then the divisors are disjoint.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -98,7 +96,8 @@ omit [LieGroup G] [CompleteSpace X] in
 theorem Line.mul (hs : Line a σ s) (ht : Line a τ t) :
     Line a (σ * τ) (s * t) := by
   refine ⟨fun g x => ?_, hs.sm.mul ht.sm⟩
-  simp only [Pi.mul_apply, hs.equiv g x, ht.equiv g x, characterRepresentation_lin, SmoothGroupHom.mul_apply,
+  simp only [Pi.mul_apply, hs.equiv g x, ht.equiv g x, characterRepresentation_lin,
+    SmoothGroupHom.mul_apply,
     Circle.coe_mul]
   exact mul_mul_mul_comm _ _ _ _
 
@@ -133,7 +132,8 @@ theorem row_D (hf : ContDiff ℝ ∞ f) (hs : ContDiff ℝ ∞ s)
 theorem respects_zero_iff
     (hf : FredholmEquation a b f i) (σ τ : G →G Circle)
     (o : OrientationField a (row f 0)) (x : X) (g : G) :
-    InvariantOrientation a (rowRep b σ) (row f 0) o x g ↔ InvariantOrientation a (rowRep b τ) (row f 0) o x g := by
+    InvariantOrientation a (rowRep b σ) (row f 0) o x g ↔ InvariantOrientation a (rowRep b τ)
+      (row f 0) o x g := by
   have hs : Line a σ 0 := ⟨fun _ _ => (map_zero _).symm, contDiff_const⟩
   let P := linearization a (row f 0) x
   let Q := linearization a (row f 0) (a.act g x)
@@ -244,7 +244,8 @@ theorem cross_rotate (P Q : OperatorPair Z X (Y × ℂ))
       rw [ContinuousAt, OperatorPair.tendsto_iff]
       exact ⟨tendsto_const_nhds,
         ((continuous_rotated _).clm_comp continuous_const).continuousAt⟩
-    exact ((pairOrientationLimit_const hq (𝓝 z) o).segmentTransport hr (seg z) (.of_forall seg)).crossSign
+    exact ((pairOrientationLimit_const hq (𝓝 z) o).segmentTransport hr (seg z) (.of_forall
+      seg)).crossSign
       (free z) (idx z) (surj z)
   have he := lc.apply_eq_of_preconnectedSpace 1 u
   rw [h1, hu, OperatorPair.segmentTransport_self] at he
@@ -677,4 +678,4 @@ end Yamabe.TorusCap.Divisor
 
 end
 
-end OAI
+end ExoticFourSphere

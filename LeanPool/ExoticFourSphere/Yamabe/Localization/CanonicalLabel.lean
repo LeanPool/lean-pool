@@ -19,8 +19,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Chambers.Labels
 import LeanPool.ExoticFourSphere.Yamabe.Localization.LiftedHolonomy
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 
-namespace OAI
-
 /-!
 # Calculation on the initial core
 
@@ -33,7 +31,8 @@ rotation `R`. Hence in this cap framing:
 * The deck symmetry is given by the sheet element conjugated by split of `R`.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 
 namespace Yamabe.Localization.InitialSolution.Canonical
@@ -133,7 +132,8 @@ private lemma chart_calc (h : AlmostKahlerEndpoint P q a)
       refine ⟨hp.theta, ?_⟩
       exact (hp.local_match.mono (fun y hy => hy.inv)).filter_mono nhdsWithin_le_nhds
     let c := TwistedAlmostKahler.conn 1 e (TwistedAlmostKahler.mpull f a)
-    have hc : Connection.pull f q.rotationConnection w = Bundle.gaugeWithin 1 (P.pull f) t c univ w := by
+    have hc : Connection.pull f q.rotationConnection w = Bundle.gaugeWithin 1 (P.pull f) t c
+      univ w := by
       rw [h.alpha, ← TwistedAlmostKahler.conn_pull a (h.bundle _) (h.theta _) hf hi,
         TwistedAlmostKahler.conn_congr he rfl]
       exact TwistedAlmostKahler.conn_rotate _ Bundle.regularAt_one se hb ht
@@ -166,7 +166,8 @@ def mark (r : DiskBundle → SO4) : DiskBundle → SpinGaugeGroup := SpinGaugeGr
 variable {j : DiskBundle → X} {r : DiskBundle → SO4}
 
 omit [TopologicalSpace X] [Space X] [Model X E4] [MeasurableSpace X] [T2Space X]
-    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
+    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+      [RegularModel X ⊤] in
 theorem isMark (hr : (P.pull j).SmoothBundleMap 1 ⊤ r) :
     IsMark j r (B P) (mark r) := by
   have hm := hr.push SpinGaugeGroup.split
@@ -178,11 +179,14 @@ omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompact
 private lemma cap_A (hr : (P.pull j).SmoothBundleMap 1 ⊤ r) :
     (restriction j (B P) (mark r) (configuration q a)).A =
       Connection.push diagonal ((P.pull j).gauge 1 r (Connection.pull j q.rotationConnection)) := by
-  have iadj : (1 : Bundle DiskBundle SpinGaugeGroup).adjointGaugeBundle = (1 : Bundle DiskBundle SO4).push diagonal := by
+  have iadj : (1 : Bundle DiskBundle SpinGaugeGroup).adjointGaugeBundle = (1
+    : Bundle DiskBundle SO4).push diagonal := by
     rw [Bundle.adjointGaugeBundle, Bundle.push_one, Bundle.push_one]
   funext y
-  change ((P.pull j).push diagonal).gaugeWithin (1 : Bundle DiskBundle SpinGaugeGroup).adjointGaugeBundle
-    (diagonal ∘ r) (Connection.pullWithin j univ (Connection.push diagonal q.rotationConnection)) univ y = _
+  change ((P.pull j).push diagonal).gaugeWithin (1 : Bundle DiskBundle
+    SpinGaugeGroup).adjointGaugeBundle
+    (diagonal ∘ r) (Connection.pullWithin j univ (Connection.push diagonal
+      q.rotationConnection)) univ y = _
   rw [iadj, Connection.pullWithin_push]
   exact Bundle.gaugeWithin_push _ (mem_univ _) uniqueDiffOnLeaves_univ (hr.of_le le_top y) _
 
@@ -191,14 +195,17 @@ omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompact
 private lemma pull_cap_A (hj : Smooth ⊤ j) (hr : (P.pull j).SmoothBundleMap 1 ⊤ r)
     {u : E4 → DiskBundle} {w : E4} (hu : SmoothAt ⊤ u w) (v : E4) :
     Connection.pull u (restriction j (B P) (mark r) (configuration q a)).A w v =
-      diagonal.dLie ((P.pull (j ∘ u)).gauge 1 (r ∘ u) (Connection.pull (j ∘ u) q.rotationConnection) w v) := by
+      diagonal.dLie ((P.pull (j ∘ u)).gauge 1 (r ∘ u) (Connection.pull (j ∘ u)
+        q.rotationConnection) w v) := by
   rw [cap_A hr]
   unfold Connection.pull Bundle.gauge
   rw [Connection.pullWithin_push, Connection.push_apply, ContinuousLinearMap.comp_apply,
-    ← Bundle.gaugeWithin_pullWithin (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ (hu.of_le le_top)
+    ← Bundle.gaugeWithin_pullWithin (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ
+      (hu.of_le le_top)
       (mapsTo_univ _ _) (hr.of_le le_top _),
     Bundle.gaugeWithin_congr_right
-      (Connection.pullWithin_comp (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ (hj.of_le le_top _)
+      (Connection.pullWithin_comp (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ
+        (hj.of_le le_top _)
         (hu.of_le le_top) (mapsTo_univ _ _) q.rotationConnection).symm]
   rfl
 
@@ -250,9 +257,9 @@ theorem AlmostKahlerEndpoint.coreLaw {o : Orientation X} {b : HybridGeometry X}
 end Yamabe.Localization.InitialSolution.Canonical
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Holonomy label and sheet symmetry
@@ -260,7 +267,6 @@ namespace OAI
 Exact lifted calculations on the core longitude loops.
 -/
 
-set_option autoImplicit false
 @[expose] public noncomputable section
 
 namespace Yamabe.Localization.InitialSolution.Canonical
@@ -278,7 +284,8 @@ private lemma holonomy_line (h : CoreConnectionFormula z g M) (v : ℝ × ℝ) :
       Lie.exp UniversalGaugeCover (-((π * v.1) • regularOrbit.grade)) := by
   apply liftedHolonomy_const
   intro t ht
-  have hu : UniqueDiffOnLeaves (Set.Icc (0 : ℝ) 1) := uniqueDiffOnLeaves_selfModel.mpr (uniqueDiffOn_Icc zero_lt_one)
+  have hu : UniqueDiffOnLeaves (Set.Icc (0 : ℝ) 1) := uniqueDiffOnLeaves_selfModel.mpr
+    (uniqueDiffOn_Icc zero_lt_one)
   have hf : SmoothAt 1 (coreMap M) (line M v t) := (sa_core M (line_normal ..)).of_le le_top
   have hl : SmoothAt 1 (line M v) t := Smooth.of_contDiff (line M v).contDiff t
   rw [diffWithin_eq_diff ht hu (hf.comp hl), diff_comp hf hl, diff_selfModel (line M v),
@@ -287,12 +294,14 @@ private lemma holonomy_line (h : CoreConnectionFormula z g M) (v : ℝ × ℝ) :
   rw [h.conn _ (line_normal ..), d_line, one_mul]
 
 private lemma exp_grade :
-    Lie.exp UniversalGaugeCover (-((π * (1 / 2)) • regularOrbit.grade)) = Label.liftedExponential (-active₂) := by
+    Lie.exp UniversalGaugeCover (-((π * (1 / 2)) • regularOrbit.grade))
+      = Label.liftedExponential (-active₂) := by
   rw [Label.liftedExponential]
   apply UniversalGaugeCover.ext
   · intro i
     have hi : active₂ i.castSucc = 1 / 4 := by fin_cases i <;> rfl
-    rw [UniversalGaugeCover.pr_exp, map_neg, map_smul, pr_grade, ← neg_smul, UniversalGaugeCover.pr_mk]
+    rw [UniversalGaugeCover.pr_exp, map_neg, map_smul, pr_grade, ← neg_smul,
+      UniversalGaugeCover.pr_mk]
     unfold TorusAngles.diag
     rw [Pi.neg_apply, hi, Real.fourierChar_apply', Sp1.diag_exp,
       show 2 * π * -(1 / 4) = -(π * (1 / 2)) by ring]
@@ -313,7 +322,8 @@ private lemma continuous_D : Continuous D :=
   UniversalGaugeCover.continuous_mk continuous_flipped continuous_const
 
 private lemma split_D (s : ℝ) :
-    SpinGaugeGroup.split (Spin4.rot (twist s)) * deck₀ * (SpinGaugeGroup.split (Spin4.rot (twist s)))⁻¹ =
+    SpinGaugeGroup.split (Spin4.rot (twist s)) * deck₀ * (SpinGaugeGroup.split (Spin4.rot (twist
+      s)))⁻¹ =
       SpinGaugeGroup.gauge (UniversalGaugeCover.toGau0 (D s)) := by
   let p := CoveringGaugeGroup.mk (fun _ => (twist s).1) 1
   have hp : p * sheet = UniversalGaugeCover.toLift0 (D s) * p := by
@@ -330,7 +340,8 @@ private lemma D_half : (D 0)⁻¹ * D (1 / 2) = Label.centralInvolution := by
   unfold D Label.centralInvolution
   apply UniversalGaugeCover.ext
   · intro i
-    rw [map_mul, UniversalGaugeCover.pr_mk, UniversalGaugeCover.pr_mk, UniversalGaugeCover.pr_mk, flipped_half]
+    rw [map_mul, UniversalGaugeCover.pr_mk, UniversalGaugeCover.pr_mk,
+      UniversalGaugeCover.pr_mk, flipped_half]
     fin_cases i <;> simp
   · simp
 
@@ -341,12 +352,15 @@ private lemma wind_line (h : CoreConnectionFormula z g M) (v : ℝ × ℝ) :
     (continuous_D.comp (continuous_subtype_val.mul continuous_const))]
   · simp
   · intro s
-    rw [Function.comp_apply, h.deck _ (line_normal ..), R, d_line, split_D, SpinGaugeGroup.vert_gauge]
+    rw [Function.comp_apply, h.deck _ (line_normal ..), R, d_line, split_D,
+      SpinGaugeGroup.vert_gauge]
 
 theorem CoreConnectionFormula.windPair (h : CoreConnectionFormula z g M) :
     Label.windingPair g = (Label.centralInvolution, 1) := by
-  change (UniversalGaugeCover.wind (fun s => SpinGaugeGroup.vert (g ((DiskBundle.core ∘ CoreTorus.loopA) s))),
-          UniversalGaugeCover.wind (fun s => SpinGaugeGroup.vert (g ((DiskBundle.core ∘ CoreTorus.loopB) s)))) = _
+  change (UniversalGaugeCover.wind (fun s => SpinGaugeGroup.vert (g ((DiskBundle.core ∘
+    CoreTorus.loopA) s))),
+          UniversalGaugeCover.wind (fun s => SpinGaugeGroup.vert (g ((DiskBundle.core ∘
+            CoreTorus.loopB) s)))) = _
   rw [loop_A M, loop_B M, wind_line h, wind_line h, D_half]
   simp
 
@@ -354,4 +368,4 @@ end Yamabe.Localization.InitialSolution.Canonical
 
 end
 
-end OAI
+end ExoticFourSphere

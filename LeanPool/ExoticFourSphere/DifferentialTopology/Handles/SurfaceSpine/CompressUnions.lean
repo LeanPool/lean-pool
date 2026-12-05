@@ -10,12 +10,11 @@ public import LeanPool.ExoticFourSphere.GeometricTopology.EmbeddedArc.Displaceme
 
 /-! Simultaneous compression onto a union of graphs. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles.SurfaceSpine
 open GeometricTopology.EmbeddedArc GeometricTopology.SmoothEmbedding
@@ -41,7 +40,8 @@ lemma Compression.union_of_intermediate (a : Compression A L) (b : Compression B
    (l : L ⊆ S ∪ B)
    (v : S ∩ B ⊆ R) :
     Compression (A ∪ B) (S ∪ R) := by
- refine ⟨a.compactSource.union b.compactSource, s.union b.compactTarget, union_subset_union (p.trans a.contained) b.contained,?_⟩
+ refine ⟨a.compactSource.union b.compactSource, s.union b.compactTarget,
+   union_subset_union (p.trans a.contained) b.contained,?_⟩
  intro O W o w h j
 
  have u : B\R ⊆ O\S := fun x d =>
@@ -54,20 +54,23 @@ lemma Compression.union_of_intermediate (a : Compression A L) (b : Compression B
  have d : A\L ⊆ O\B := fun x r =>
     let t : x ∉ B := fun g => r.2 (e ⟨r.1, g⟩)
     ⟨j ⟨Or.inl r.1, fun h => r.2 (p (h.resolve_right (mt (fun e => b.contained e) t)))⟩, t⟩
- obtain ⟨g, n, k⟩ := a.compresses (o.sdiff b.compactSource.isClosed) (w.preimage z.homeomorph.continuous) m d
+ obtain ⟨g, n, k⟩ := a.compresses (o.sdiff b.compactSource.isClosed) (w.preimage
+   z.homeomorph.continuous) m d
  refine ⟨_, (n.mono sdiff_subset).compose (y.mono sdiff_subset), MapsTo.union k
      (fun x j => show z (g x) ∈ W by rw[n.apply_of_notMem _ (fun h => h.2 j)]; exact f j) ⟩
 
 lemma Compression.union_of_overlap (a : Compression A L) (b : Compression B R) (e : A ∩ B ⊆ L)
     (f : A ∩ B ⊆ R) :
    Compression (A ∪ B) (L ∪ R) :=
-   a.union_of_intermediate b L a.compactTarget .rfl e subset_union_left ((inter_subset_inter_left _ a.contained).trans f)
+   a.union_of_intermediate b L a.compactTarget .rfl e subset_union_left
+     ((inter_subset_inter_left _ a.contained).trans f)
 
 lemma Compression.iUnion_of_overlaps {ι : Type}[Finite ι] {S T : ι → Set E}
    (a :∀ i, Compression (S i) (T i))
    (d :∀ i j, i ≠ j → S i ∩ S j ⊆ T i) :
     Compression (⋃i, S i) (⋃i, T i) := by
- suffices q :∀ F : Set ι, F.Finite → Compression (⋃i ∈ F, S i) (⋃i ∈ F, T i) by simpa using q univ finite_univ
+ suffices q :∀ F : Set ι, F.Finite → Compression (⋃i ∈ F, S i) (⋃i ∈ F,
+   T i) by simpa using q univ finite_univ
  intro F f; induction F, f using Finite.induction_on with
  | empty => simpa using Compression.refl (isCompact_empty (X := E))
  | @insert i F u _ w =>
@@ -102,4 +105,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

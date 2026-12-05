@@ -10,11 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MeasuredManifold
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Submanifolds
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Differential
 
-namespace OAI
-
 /-!
 # Cutting out the right piece
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -77,7 +77,8 @@ private lemma fill {A : Type*} [TopologicalSpace A] [Space A]
     (i : A → X) (k : X → A) (hk : Function.LeftInverse k i)
     (hi : Smooth ⊤ i) (hki : SmoothOn ⊤ k (range i)) (hrange : range i = closure (range j)ᶜ)
     (he : EqOn (i ∘ l.embedding) t.embedding l.domain) :
-    ∃ g : Glue A B X Y, g.Regular ∧ g.rightTube = r ∧ g.tube = t ∧ g.right = j ∧ g.leftTube = l ∧ g.left = i := by
+    ∃ g : Glue A B X Y, g.Regular ∧ g.rightTube = r ∧ g.tube = t ∧ g.right = j ∧ g.leftTube = l
+      ∧ g.left = i := by
   obtain ⟨jr,hjr,hjs⟩ := h.inverse
   exact ⟨⟨l,r,t,ls,h.rightTube_side,h.tube_side,lw,h.width,i,j,k,jr,hk,hjr,
       by
@@ -95,7 +96,6 @@ private lemma cut_set [Nonempty Y] :
   let S := closure (range j)ᶜ
   let y : Y := Classical.ofNonempty
   have : Nonempty S := ⟨⟨_,h.seam_left (t.centralSlice_mem y)⟩⟩
-
   let i : S → X := Subtype.val
   let k := Function.invFun i
   have hir : range i = S := Subtype.range_val
@@ -128,14 +128,15 @@ private lemma cut_set [Nonempty Y] :
       change (i ∘ l.embedding) z ∈ t.range
       rw [he hz]
       exact t.mapsTo (st hz)
-
     · rintro a ⟨z,hz,ha⟩
       have : t z ∈ S := ha.symm ▸ a.2
       exact ⟨z,(dom z).mpr ⟨hz,(h.left_mem hz).mp this⟩,
         (congrArg k ha).trans (left _)⟩
   have hl : l.Regular := {
     smoothOn := hks.comp (h.regular_tube.smoothOn.mono st) mt
-    smoothOn_inv := by rw [lr]; exact h.regular_tube.smoothOn_inv.comp hi.smoothOn (mapsTo_preimage ..)
+    smoothOn_inv := by
+      rw [lr]
+      exact h.regular_tube.smoothOn_inv.comp hi.smoothOn (mapsTo_preimage ..)
     sub := subset_univ _
     nhds := by
       rw [lr]
@@ -182,12 +183,12 @@ lemma Regular.transport {g : Glue A B X Y} (hg : g.Regular)
     · right; rw [← g.inter]; exact ⟨hx,hx'⟩
     · exact .inl hx'
   have hm (y) : f (g.tube.centralSlice y) = t.centralSlice y := ht (g.tube.centralSlice_domain y)
-
   have hs (x) (hx : x ∈ range g.left) : SmoothAt ⊤ f x ∧ SmoothAt ⊤ e.symm (f x) := by
     obtain ⟨k,hk⟩ := hla x (hl x hx)
     exact ⟨hk.smoothAt, hk.inv_smoothAt.congr_of_eventuallyEq (hk.right.mono fun x hx =>
       (e.symm_apply_eq).mpr hx.symm)⟩
-  apply h.fill g.leftTube g.leftTube_side (g.leftTube_width.trans hw) hg.regular_leftTube (f ∘ g.left) (g.leftInv ∘ e.symm)
+  apply h.fill g.leftTube g.leftTube_side (g.leftTube_width.trans hw) hg.regular_leftTube (f ∘
+    g.left) (g.leftInv ∘ e.symm)
   · exact e.left_inv.comp g.left_inv
   · exact fun a => (hs _ (mem_range_self a)).1.comp (hg.smooth_left a)
   · refine hg.smoothOn_left.comp ?_ ?_
@@ -214,4 +215,4 @@ end Yamabe.Manifolds.Glue
 
 end
 
-end OAI
+end ExoticFourSphere

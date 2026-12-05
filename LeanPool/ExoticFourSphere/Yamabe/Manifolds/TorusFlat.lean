@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusCharts
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangent
 import Mathlib.Analysis.Calculus.FDeriv.Add
 
-namespace OAI
-
 /-!
 # Torus tangent bundle
 
@@ -19,6 +17,8 @@ bundle is trivial. Even as *raw frame data*, including off-patch junk, we
 get literal equality: if the transition across the cut is not differentiable
 its bundled derivative is zero, hence the tangentBundle constructor still uses frame one.
 -/
+
+namespace ExoticFourSphere
 
 open Filter Set Topology
 
@@ -35,7 +35,7 @@ public class FlatChart (X : Type*) [outParam (TopologicalSpace X)] [outParam (Sp
     ‖coord b y - coord b z‖ < 1/2 → coord a y - coord a z = coord b y - coord b z
 
 private lemma cut (f : E → E) (s : Set E) (x : E) (hu : UniqueDiffWithinAt ℝ s x)
-    (h : ∀ v ∈ s, ‖v - x‖ < 1/2 → ‖f v - f x‖ < 1/2 → f v - f x = v - x) :
+    (h : ∀ v ∈ s, ‖v - x‖ < 1 / 2 → ‖f v - f x‖ < 1 / 2 → f v - f x = v - x) :
     fderivWithin ℝ f s x = ContinuousLinearMap.id ℝ E ∨ fderivWithin ℝ f s x = 0 := by
   by_cases hf : DifferentiableWithinAt ℝ f s x
   · have he : f =ᶠ[𝓝[s] x] fun v => v - x + f x := by
@@ -113,8 +113,10 @@ instance {Y F : Type*} [TopologicalSpace Y] [Space Y] [Model Y F]
     [NormedAddCommGroup F] [FlatChart X] [FlatChart Y] : FlatChart (X × Y) where
   displacement a b y z ha hb :=
     Prod.ext
-      (FlatChart.displacement a.1 b.1 y.1 z.1 ((norm_fst_le _).trans_lt ha) ((norm_fst_le _).trans_lt hb))
-      (FlatChart.displacement a.2 b.2 y.2 z.2 ((norm_snd_le _).trans_lt ha) ((norm_snd_le _).trans_lt hb))
+      (FlatChart.displacement a.1 b.1 y.1 z.1 ((norm_fst_le _).trans_lt ha) ((norm_fst_le
+        _).trans_lt hb))
+      (FlatChart.displacement a.2 b.2 y.2 z.2 ((norm_snd_le _).trans_lt ha) ((norm_snd_le
+        _).trans_lt hb))
 
 omit [NormedSpace ℝ E] in
 instance (priority := 5) {p : X → Prop} [FlatChart X] : FlatChart (Subtype p) where
@@ -150,4 +152,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

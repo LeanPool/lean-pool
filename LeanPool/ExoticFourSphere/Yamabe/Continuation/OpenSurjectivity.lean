@@ -8,14 +8,14 @@ module
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
 
-namespace OAI
-
 /-!
 # Surjective bounded operators form an open set
 
 This consequence of the Banach open mapping theorem is immediate
 using the nonlinear surjectivity lemma of the inverse function theorem.
 -/
+
+namespace ExoticFourSphere
 
 open Filter Set Topology Function
 
@@ -31,9 +31,9 @@ public theorem isOpen_surjective : IsOpen {L : E →L[𝕜] F | Surjective L} :=
   intro L hL
   have hr : L.range = ⊤ := LinearMap.range_eq_top.mpr hL
   let K := L.nonlinearRightInverseOfSurjective hr
-  have hpos : 0 < K.nnnorm := L.nonlinearRightInverseOfSurjective_nnnorm_pos hr
-  have hbd : ∀ᶠ M in 𝓝 L, ‖M - L‖₊ < K.nnnorm⁻¹ :=
-    (continuous_id.sub continuous_const).nnnorm.continuousAt.eventually
+  have hpos : 0 < K.nnNorm := L.nonlinearRightInverseOfSurjective_nnNorm_pos hr
+  have hbd : ∀ᶠ M in 𝓝 L, ‖M - L‖₊ < K.nnNorm⁻¹ :=
+    (continuous_id.sub continuous_const).nnNorm.continuousAt.eventually
       (gt_mem_nhds <| by simpa using inv_pos.mpr hpos)
   filter_upwards [hbd] with M hM
   have ha : ApproximatesLinearOn M L univ ‖M - L‖₊ := by
@@ -51,4 +51,4 @@ public theorem isOpen_surjective : IsOpen {L : E →L[𝕜] F | Surjective L} :=
 
 end Yamabe.Continuation
 
-end OAI
+end ExoticFourSphere

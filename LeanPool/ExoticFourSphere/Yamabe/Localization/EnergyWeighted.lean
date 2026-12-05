@@ -13,13 +13,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitDistances
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.Families
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigRegularity
 
-namespace OAI
-
 /-!
 # Continuity of cutoff observables
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -46,14 +44,17 @@ public theorem weighted_fam
     Continuous (fun p : Y × X =>
       f ((b p.1).energyCutoff p.2,
         ((b p.1).kahlerData p.2).distRegularOrbit ((q p.1).solderForm p.2) ((z p.1).v p.2),
-        ((b p.1).kahlerData p.2).distCalibratedOrbits ((q p.1).solderForm p.2) ((z p.1).v p.2))) := by
+        ((b p.1).kahlerData p.2).distCalibratedOrbits ((q p.1).solderForm p.2) ((z p.1).v p.2)))
+          := by
   apply continuous_iff_continuousAt.2
   rintro ⟨y, x⟩
   by_cases h : 0 < (b y).σ x
-  · have valid : TwistedAlmostKahler.FrameValidity o (fun t => (q t).solderForm.metric) (fun t => (b t).kahlerData) y x := by
+  · have valid : TwistedAlmostKahler.FrameValidity o (fun t => (q t).solderForm.metric) (fun t
+    => (b t).kahlerData) y x := by
       rw [show (fun t => (q t).solderForm.metric) = fun t => (b t).g from funext hg]
       exact hb.almostKahler h
-    have solder : B.rotationBundle.SolderFamilyAt ⊤ (fun t => (q t).solderForm) y x := hq.solder y x (mem_univ x)
+    have solder : B.rotationBundle.SolderFamilyAt ⊤ (fun t => (q t).solderForm) y x :=
+      hq.solder y x (mem_univ x)
     have hov : ∀ᶠ p : Y × X in 𝓝 (y, x), o p.2 = (q p.1).solderForm.orient p.2 :=
       Eventually.of_forall fun p => by rw [ho]
     have hr := valid.continuousAt_distRegularOrbit hov (hB x) solder (hz _)
@@ -78,7 +79,8 @@ public theorem weighted
     (f : ℝ × ℝ × ℝ → ℝ) (hf : Continuous f)
     (hf0 : ∀ u v, f (0, u, v) = 0) :
     Continuous (fun x =>
-      f (b.energyCutoff x, (b.kahlerData x).distRegularOrbit (q.solderForm x) (z.v x), (b.kahlerData x).distCalibratedOrbits (q.solderForm x) (z.v x))) := by
+      f (b.energyCutoff x, (b.kahlerData x).distRegularOrbit (q.solderForm x) (z.v x),
+        (b.kahlerData x).distCalibratedOrbits (q.solderForm x) (z.v x))) := by
   exact
     (weighted_fam (Y := ℝ) (z := fun _ => z) hb.const
       (hq.regularFamily_aux hB.rotationBundle) (fun _ => ho) (fun _ => hg) hB
@@ -89,4 +91,4 @@ end Yamabe.Localization.Energy.OrbitDistance
 
 end
 
-end OAI
+end ExoticFourSphere

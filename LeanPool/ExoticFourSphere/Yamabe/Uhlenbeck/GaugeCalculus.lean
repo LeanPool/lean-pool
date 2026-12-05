@@ -9,13 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.Represen
 import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.RadialFlat
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.CovariantDerivative
 
-namespace OAI
-
 /-! Operations on gauge fields. -/
+
+namespace ExoticFourSphere
 
 public section
 
-set_option autoImplicit false
 
 namespace Yamabe.Uhlenbeck.RadialGauge
 
@@ -114,7 +113,8 @@ theorem covariantDeriv_neg (_hn : RegularConnection P A s) (_hv : SmoothSection 
     (_hx : x ∈ s) (a : E4) :
     covariantDeriv P A ρ a (fun x => - v x) x = - covariantDeriv P A ρ a v x := by
   unfold covariantDeriv Bundle.covariantDerivative
-  rw [show (fun x => - v x) = -v from rfl, Bundle.covariantDerivativeWithin_neg (mem_univ _) Calculus.univ_ud]
+  rw [show (fun x => - v x) = -v from rfl, Bundle.covariantDerivativeWithin_neg (mem_univ _)
+    Calculus.univ_ud]
   rfl
 
 omit [LieGroup G] [CompleteSpace V] in
@@ -130,10 +130,12 @@ private theorem SmoothSection.at_one (hv : SmoothSection P ρ v s) (hn : Regular
 theorem covariantDeriv_add (hn : RegularConnection P A s) (hv : SmoothSection P ρ v s)
     (hv' : SmoothSection P ρ v' s)
     (hx : x ∈ s) (a : E4) :
-    covariantDeriv P A ρ a (fun x => v x + v' x) x = covariantDeriv P A ρ a v x + covariantDeriv P A ρ a v' x := by
+    covariantDeriv P A ρ a (fun x => v x + v' x) x = covariantDeriv P A ρ a v x
+      + covariantDeriv P A ρ a v' x := by
   unfold covariantDeriv Bundle.covariantDerivative
   rw [show (fun x => v x + v' x) = v + v' from rfl,
-    Bundle.covariantDerivativeWithin_add (mem_univ _) Calculus.univ_ud (hv.at_one hn hx) (hv'.at_one hn hx)]
+    Bundle.covariantDerivativeWithin_add (mem_univ _) Calculus.univ_ud (hv.at_one hn hx)
+      (hv'.at_one hn hx)]
   rfl
 
 omit [LieGroup G] [CompleteSpace V] in
@@ -143,7 +145,8 @@ theorem SmoothSection.sub (hv : SmoothSection P ρ v s) (hv' : SmoothSection P �
 theorem covariantDeriv_sub (hn : RegularConnection P A s) (hv : SmoothSection P ρ v s)
     (hv' : SmoothSection P ρ v' s)
     (hx : x ∈ s) (a : E4) :
-    covariantDeriv P A ρ a (fun x => v x - v' x) x = covariantDeriv P A ρ a v x - covariantDeriv P A ρ a v' x := by
+    covariantDeriv P A ρ a (fun x => v x - v' x) x = covariantDeriv P A ρ a v x - covariantDeriv
+      P A ρ a v' x := by
   simp only [sub_eq_add_neg, covariantDeriv_add hn hv hv'.neg hx, covariantDeriv_neg hn hv' hx]
 
 section
@@ -160,7 +163,8 @@ theorem covariantDeriv_sum (hn : RegularConnection P A s)
       ∑ i ∈ S, covariantDeriv P A ρ a (f i) x := by
   unfold covariantDeriv Bundle.covariantDerivative
   simp_rw [← Finset.sum_apply (g := f)]
-  rw [Bundle.covariantDerivativeWithin_sum (mem_univ _) Calculus.univ_ud (fun i hi => (hf i hi).at_one hn hx),
+  rw [Bundle.covariantDerivativeWithin_sum (mem_univ _) Calculus.univ_ud (fun i hi =>
+    (hf i hi).at_one hn hx),
     sum_apply]
 
 variable [Fintype ι]
@@ -247,10 +251,12 @@ theorem covariantDeriv_trivial (P : Bundle E4 G) (A : Connection E4 G) (a : E4)
     covariantDeriv P A (SmoothGroupHom.trivialGL G V) a v x = fderiv ℝ v x a := by
   have h : Connection.push (SmoothGroupHom.trivialGL G V) A = 0 := by
     funext y
-    rw [Connection.push_apply, show SmoothGroupHom.trivialGL G V = 1 from rfl, SmoothGroupHom.dLie_one]
+    rw [Connection.push_apply, show SmoothGroupHom.trivialGL G V = 1 from rfl,
+      SmoothGroupHom.dLie_one]
     rfl
   unfold covariantDeriv Bundle.covariantDerivative
-  rw [h, show P.push (SmoothGroupHom.trivialGL G V) = 1 from rfl, Bundle.one_covariantDerivativeWithin_zero_conn]
+  rw [h, show P.push (SmoothGroupHom.trivialGL G V) = 1 from rfl,
+    Bundle.one_covariantDerivativeWithin_zero_conn]
   exact congrArg (fun L : E4 →L[ℝ] V => L a) (diff_selfModel ..)
 
 omit [LieGroup G] [CompleteSpace V] in
@@ -316,7 +322,8 @@ theorem covariantDeriv_fderiv_inner (hn : RegularConnection P A s)
     fderiv ℝ (fun x => ⟪u x, u' x⟫) x a =
       ⟪covariantDeriv P A π' a u x, u' x⟫ + ⟪u x, covariantDeriv P A π' a u' x⟫ := by
   rw [← covariantDeriv_trivial P A]
-  exact covariantDeriv_bilinear hn hu hu' (SmoothGroupHom.trivialGL G ℝ) (innerSL ℝ) (inner_equiv he) hx a
+  exact covariantDeriv_bilinear hn hu hu' (SmoothGroupHom.trivialGL G ℝ) (innerSL ℝ)
+    (inner_equiv he) hx a
 
 theorem covariantDeriv_fderiv_norm_sq (hn : RegularConnection P A s) (hu : SmoothSection P π' u s)
     (he : ∀ g z, ‖π' g z‖ = ‖z‖) (hx : x ∈ s) (a : E4) :
@@ -331,4 +338,4 @@ end Yamabe.Uhlenbeck.RadialGauge
 
 end
 
-end OAI
+end ExoticFourSphere

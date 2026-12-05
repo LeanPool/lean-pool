@@ -7,12 +7,12 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.GradedSupport
 
-namespace OAI
-
 /-!
 ## Open cover induction
 A Mayer–Vietoris induction principle for properties stable under directed unions.
 -/
+
+namespace ExoticFourSphere
 
 public section
 open TopologicalSpace
@@ -124,7 +124,7 @@ section Split
 variable {s}
 
 theorem split_cycle (g : s.Graded) {n : ℤ} {U V : Opens X}
-    (h : s.Exact (n+1) (U ⊓ V)) {x : E}
+    (h : s.Exact (n + 1) (U ⊓ V)) {x : E}
     (hx : x ∈ s.subspace (U ⊔ V)) (hp : E.HasDegree n x) (hd : E.d x = 0) :
     ∃ y ∈ s.subspace U, E.HasDegree n y ∧ E.d y = 0 ∧
     ∃ z ∈ s.subspace V, E.HasDegree n z ∧ E.d z = 0 ∧ y + z = x := by
@@ -139,7 +139,8 @@ theorem split_cycle (g : s.Graded) {n : ℤ} {U V : Opens X}
     rw [cancel]
     exact Submodule.neg_mem _ (g.d hz)
   -- Lift common seam discrepancy on overlap and correct
-  obtain ⟨t, ht, htd⟩ := h (g.p (n+1) hm) (E.hasDegree_p ..) (by rw [E.d_project, E.d_comp_d, map_zero])
+  obtain ⟨t, ht, htd⟩ := h (g.p (n+1) hm) (E.hasDegree_p ..) (by rw [E.d_project, E.d_comp_d,
+    map_zero])
   rw [s.inf] at ht
   refine ⟨_, g.p n (Submodule.sub_mem _ hy ht.1), E.hasDegree_p .., ?_,
           _, g.p n (Submodule.add_mem _ hz ht.2), E.hasDegree_p .., ?_, ?_⟩
@@ -194,7 +195,8 @@ theorem mem_cycles {n : ℤ} {U : Opens X} {x : E} :
     x ∈ s.cycles n U ↔ x ∈ s.subspace U ∧ E.HasDegree n x ∧ E.d x = 0 := Iff.rfl
 
 /-- If the next degree is exact over every open set, cycles also form a cosheaf. -/
-@[expose] def topCycles (g : s.Graded) (n : ℤ) (h : ∀ U, s.Exact (n+1) U) : SupportCosheaf X E where
+@[expose] def topCycles (g : s.Graded) (n : ℤ) (h : ∀ U, s.Exact (n + 1) U)
+  : SupportCosheaf X E where
   subspace := s.cycles n
   sSup := by
     apply preserves_sSup
@@ -220,4 +222,4 @@ end Yamabe.Cohomology.AlexanderSpanier.SupportCosheaf
 
 end
 
-end OAI
+end ExoticFourSphere

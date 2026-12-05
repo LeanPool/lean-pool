@@ -17,11 +17,9 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundleGeometry.Algebra
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusBasic
 import LeanPool.ExoticFourSphere.Yamabe.Fredholm.LinearSign
 
-namespace OAI
-
 /-! Lift of the physical chart to local cap coordinates. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -94,7 +92,8 @@ theorem flat_raise (M : TangentialFrame) (w u : E4) :
     unfold v
     rw [raise_fd]
     simp [turns, channels_apply]
-  rw [h₁, h₂, DiskBundle.std_apply, rot01_apply, coreFlip_apply, negativePhase, AddCircle.toCircle_neg]
+  rw [h₁, h₂, DiskBundle.std_apply, rot01_apply, coreFlip_apply, negativePhase,
+    AddCircle.toCircle_neg]
   rw [Circle.coe_inv_eq_conj]
   ext i
   fin_cases i <;> simp [normal, channels_apply, rotSin, rotCos] <;> ring
@@ -102,13 +101,12 @@ theorem flat_raise (M : TangentialFrame) (w u : E4) :
 end Yamabe.Localization.Holonomy.CoreEstimates
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! The physical coordinate calculation. -/
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -128,8 +126,10 @@ private lemma smooth_tor {n} : Smooth n tosnd :=
 private lemma diff_tor (v : ℝ × ℝ) :
     diff tosnd v = .id ℝ _ := by
   unfold tosnd
-  rw [diff_prodMk ((smooth_coe_circle.comp smooth_fst).smoothAt) ((smooth_coe_circle.comp smooth_snd).smoothAt),
-    diff_comp smooth_coe_circle.smoothAt smoothAt_fst, diff_comp smooth_coe_circle.smoothAt smoothAt_snd,
+  rw [diff_prodMk ((smooth_coe_circle.comp smooth_fst).smoothAt) ((smooth_coe_circle.comp
+    smooth_snd).smoothAt),
+    diff_comp smooth_coe_circle.smoothAt smoothAt_fst, diff_comp smooth_coe_circle.smoothAt
+      smoothAt_snd,
     diff_coe_circle, diff_coe_circle, diff_prod1, diff_prod2]
   rfl
 
@@ -139,7 +139,8 @@ private lemma smooth_wrap {n} : Smooth n wrap :=
 private lemma diff_wrap (v : DiskBundle.Vec) :
     diff wrap v = .id ℝ _ := by
   change diff (fun x => (x.1,(tosnd ∘ Prod.snd) x)) v = _
-  rw [diff_prodMk smoothAt_fst (smooth_tor.comp smooth_snd).smoothAt, diff_prod1, diff_comp smooth_tor.smoothAt smoothAt_snd,
+  rw [diff_prodMk smoothAt_fst (smooth_tor.comp smooth_snd).smoothAt, diff_prod1,
+    diff_comp smooth_tor.smoothAt smoothAt_snd,
     diff_tor, diff_prod2]
   rfl
 
@@ -152,7 +153,8 @@ private lemma core_loc (M : TangentialFrame) {w : E4} (hw : w ∈ tube 1) :
 
 public theorem coreMap_sa (M : TangentialFrame) {w : E4} (hw : w ∈ tube 1) :
     SmoothAt ⊤ (coreMap M) w :=
-  DiskBundle.smoothAt_iff_val.mpr ((smooth_wrap.comp (smooth_raise M)).smoothAt.congr_of_eventuallyEq (core_loc M hw))
+  DiskBundle.smoothAt_iff_val.mpr ((smooth_wrap.comp (smooth_raise
+    M)).smoothAt.congr_of_eventuallyEq (core_loc M hw))
 
 private lemma diff_coreMap (M : TangentialFrame) {w : E4} (hw : w ∈ tube 1) :
     diff (coreMap M) w = fderiv ℝ (raise M) w := by
@@ -176,8 +178,10 @@ open Fredholm
 
 private lemma solder_pos_std (d : DiskBundle.Radial) (x : DiskBundle)
     (hd : 0 < d.det (DiskBundle.radius x.val)) :
-    LinearOrientation.Pos DiskBundle.orientation (LinearOrientation.coordinateOrientation 4) (d.coframeMap x.val) := by
-  have hs : LinearOrientation.Pos DiskBundle.orientation (LinearOrientation.coordinateOrientation 4) DiskBundle.std :=
+    LinearOrientation.Pos DiskBundle.orientation (LinearOrientation.coordinateOrientation 4)
+      (d.coframeMap x.val) := by
+  have hs : LinearOrientation.Pos DiskBundle.orientation
+    (LinearOrientation.coordinateOrientation 4) DiskBundle.std :=
     LinearOrientation.pos_cmap_symm _ DiskBundle.std.bijective
   refine LinearOrientation.Pos.of_comp_right ?_ hs.symm
   rw [LinearOrientation.pos_iff_det_pos, coordinate_identities.det_coframeMap]
@@ -185,7 +189,8 @@ private lemma solder_pos_std (d : DiskBundle.Radial) (x : DiskBundle)
 
 public theorem coreMap_pos {M : TangentialFrame} (hM : 0 < M.toContinuousLinearMap.det)
     {w : E4} (hw : w ∈ tube 1) :
-    (LinearOrientation.coordinateOrientation 4).Pos DiskBundle.orientation (diff (coreMap M) w) := by
+    (LinearOrientation.coordinateOrientation 4).Pos DiskBundle.orientation (diff (coreMap M) w)
+      := by
   let d : DiskBundle.Radial := {
     vol := 1
     mer := 2 * Real.pi * DiskBundle.radius (coreMap M w).val
@@ -219,13 +224,12 @@ public theorem coreMap_metric (M : TangentialFrame) {w : E4} (hw : w ∈ tube 1)
 end Yamabe.Localization.Holonomy.CoreEstimates
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Physical core coordinates and solder-frame calculation. -/
 
-set_option autoImplicit false
 
 public noncomputable section
 
@@ -250,7 +254,8 @@ theorem coreMap_solder (M : TangentialFrame) {w : E4} (hw : w ∈ tube 1)
 
 theorem coreMap_pos {M : TangentialFrame} (hM : 0 < M.toContinuousLinearMap.det)
     {w : E4} (hw : w ∈ tube 1) :
-    (Fredholm.LinearOrientation.coordinateOrientation 4).Pos DiskBundle.orientation (diff (coreMap M) w) :=
+    (Fredholm.LinearOrientation.coordinateOrientation 4).Pos DiskBundle.orientation (diff
+      (coreMap M) w) :=
   CoreEstimates.coreMap_pos hM hw
 
 theorem coreMap_metric (M : TangentialFrame) {w : E4} (hw : w ∈ tube 1)
@@ -266,4 +271,4 @@ end Yamabe.Localization.Holonomy
 
 end
 
-end OAI
+end ExoticFourSphere

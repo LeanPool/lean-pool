@@ -7,14 +7,14 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.AttachingMaps
 
-/-! A framed surgery identifies the complements of two families of core spheres. The identification interchanges radial coordinates near each attaching region. -/
+/-! A framed surgery identifies the complements of two families of core spheres. The
+identification interchanges radial coordinates near each attaching region. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -42,13 +42,15 @@ structure FramedSurgery (f : AttachingMaps k h X) (g : AttachingMaps h k Y) (c :
   targetAdmissible : AdmissibleAttachingMaps g
   diffeoOn : DiffeoOn c (openExterior f)
   exteriorImage : c '' openExterior f = openExterior g
-  switchesRadialCoordinates : ∀ (i : I) (x : unitEuclideanSphere (k i)) (y : unitEuclideanSphere (h i)) {r}, r ∈ Ioc (0 : ℝ) 1 →
+  switchesRadialCoordinates : ∀ (i : I) (x : unitEuclideanSphere (k i)) (y
+    : unitEuclideanSphere (h i)) {r}, r ∈ Ioc (0 : ℝ) 1 →
     c (f i (radialCoordinates x y r)) = g i (radialCoordinates y x r)
 
 variable {f : AttachingMaps k h X} {g : AttachingMaps h k Y} {c : X → Y}
 
 lemma AdmissibleAttachingMaps.mem_openExterior_of_radius_pos (a : AdmissibleAttachingMaps f)
-    (i : I) (x : unitEuclideanSphere (k i)) (y : unitEuclideanSphere (h i)) {r} (d : r ∈ Ioc (0 : ℝ) 1) :
+    (i : I) (x : unitEuclideanSphere (k i)) (y : unitEuclideanSphere (h i)) {r} (d : r ∈ Ioc (0
+      : ℝ) 1) :
     f i (radialCoordinates x y r) ∈ openExterior f :=
   (a.mem_openExterior_iff (radialCoordinates_mem x y d)).mpr (fromPolar_ne (q := (y, r)) d.1)
 
@@ -62,7 +64,8 @@ lemma bij : BijOn c (openExterior f) (openExterior g) :=
 
 lemma seam (p : commonBoundaries k h) :
     c (attachingMap f (attachingEdges k h p)) = attachingMap g (beltEdges k h p) := by
-  simpa [radialCoordinates, attachingMap, attachingEdges, beltEdges, sigmaMap, Sigma.map, attachingCoordinates, beltEdge, attachingEdge] using
+  simpa [radialCoordinates, attachingMap, attachingEdges, beltEdges, sigmaMap, Sigma.map,
+    attachingCoordinates, beltEdge, attachingEdge] using
     a.switchesRadialCoordinates _ p.2.1 p.2.2 (right_mem_Ioc.mpr zero_lt_one)
 
 omit a [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y] in
@@ -91,22 +94,27 @@ lemma mem_closedExterior_iff {x : X} (w : x ∈ openExterior f) :
   have s := And.intro (norm_pos_iff.mpr v) r.le
   rw [e, ← a.switchesRadialCoordinates _ y _ s] at q
   have k := a.diffeoOn.injOn (a.sourceAdmissible.mem_openExterior_of_radius_pos _ _ _ s) w q
-  exact d (mem_iUnion.mpr ⟨i, radialCoordinates y z.1 ‖z.2‖, by rw [mem_ofPred, norm_snd_radialCoordinates _ _ (norm_nonneg _)]; exact r, k⟩)
+  exact d (mem_iUnion.mpr ⟨i, radialCoordinates y z.1 ‖z.2‖, by rw [mem_ofPred,
+    norm_snd_radialCoordinates _ _ (norm_nonneg _)]; exact r, k⟩)
 
 lemma bij_closedExterior : BijOn c (closedExterior f) (closedExterior g) := by
-  refine ⟨fun _ w => (a.mem_closedExterior_iff (closedExterior_subset_openExterior f w)).mpr w, a.diffeoOn.injOn.mono (closedExterior_subset_openExterior f),?_⟩
+  refine ⟨fun _ w => (a.mem_closedExterior_iff (closedExterior_subset_openExterior f w)).mpr w,
+    a.diffeoOn.injOn.mono (closedExterior_subset_openExterior f),?_⟩
   rintro y w
   obtain ⟨x, p, rfl⟩ := a.bij.surjOn (closedExterior_subset_openExterior g w)
   exact ⟨x, (a.mem_closedExterior_iff p).mp w, rfl⟩
 
 lemma exists_exterior_homeomorph [CompactSpace X] : ∃ q : closedExterior f ≃ₜ closedExterior g,
     (∀ x, (q x).val = c x) := by
-  have : CompactSpace (closedExterior f) := isCompact_iff_compactSpace.mp a.sourceAdmissible.closed.isCompact
-  have pc : Continuous (fun x : closedExterior f => (⟨c x.val, a.bij_closedExterior.mapsTo x.prop⟩ : closedExterior g)) :=
+  have : CompactSpace (closedExterior f) := isCompact_iff_compactSpace.mp
+    a.sourceAdmissible.closed.isCompact
+  have pc : Continuous (fun x : closedExterior f => (⟨c x.val, a.bij_closedExterior.mapsTo
+    x.prop⟩ : closedExterior g)) :=
     (a.diffeoOn.cont.comp_continuous continuous_subtype_val
       (fun x : closedExterior f => closedExterior_subset_openExterior f x.prop)).subtype_mk _
   obtain ⟨q, q0⟩ := (show ContinuousInjection _ from ⟨pc, fun _ _ h =>
-    Subtype.ext (a.bij_closedExterior.injOn (Subtype.prop _) (Subtype.prop _) (congr_arg Subtype.val h))⟩).exists_homeomorph (by
+    Subtype.ext (a.bij_closedExterior.injOn (Subtype.prop _) (Subtype.prop _) (congr_arg
+      Subtype.val h))⟩).exists_homeomorph (by
     rintro ⟨y, r⟩
     obtain ⟨x, w, rfl⟩ := a.bij_closedExterior.surjOn r
     exact ⟨⟨x, w⟩, rfl⟩)
@@ -115,7 +123,8 @@ lemma exists_exterior_homeomorph [CompactSpace X] : ∃ q : closedExterior f ≃
   rw [q0]
 
 lemma exterior_pushout [CompactSpace X] :
-    CompactPushout (beltEdges k h) a.sourceAdmissible.edgeInExterior (attachingMap g) (fun z : closedExterior f => c z.val) := by
+    CompactPushout (beltEdges k h) a.sourceAdmissible.edgeInExterior (attachingMap g) (fun z
+      : closedExterior f => c z.val) := by
   obtain ⟨e, q⟩ := a.exists_exterior_homeomorph
   rw [show (fun z : closedExterior f => c z.val) = Subtype.val ∘ e from funext fun z => (q z).symm]
   refine a.targetAdmissible.attachment_pushout.iso (.refl _) e (swapBoundaries k h)
@@ -151,4 +160,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,9 +8,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.Space
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.Orientation
 
-namespace OAI
+/-!
+# Torus Cap: Disk Bundle Radial Data
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.TorusCap
 
@@ -40,7 +43,8 @@ structure RadialIdentities : Prop where
 
   sm_ambient {n} (p) : Smooth n (ambient p)
   sm_coframe {n} (p) : Smooth n (coframe p)
-  ambient_pos (p w) : (orientAmbient w).Pos (LinearOrientation.coordinateOrientation 4) (ambient p w)
+  ambient_pos (p w) : (orientAmbient w).Pos (LinearOrientation.coordinateOrientation 4) (ambient
+    p w)
   coframe_pos (p w) : (orient w).Pos (LinearOrientation.coordinateOrientation 4) (coframe p w)
 
   regular_orientation : Orientation.Regular orient
@@ -50,4 +54,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

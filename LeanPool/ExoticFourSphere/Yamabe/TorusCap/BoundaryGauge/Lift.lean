@@ -10,13 +10,12 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryGauge.Functional
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleLinearEquiv
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.LinearMaps
 
-namespace OAI
-
 /-!
 Building a compact-linearized representation on tangential traces from a
 pointwise representation.
 -/
 
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -51,7 +50,8 @@ theorem lift_rep (R : G → Tor3 → TangentialFiber → TangentialFiber)
     (h1 : ∀ y v, R 1 y v = v) (hm : ∀ g h y v, R (g*h) y v = R g y (R h y v))
     (T : G → GaugeOrderTrace (TangentialFiber →L[ℝ] TangentialFiber)) (hT : Smooth ⊤ T)
     (he : ∀ g y v, (T g).eval y v = R g y v) :
-    ∃ ρ : SmoothRepresentation G TangentialTrace, ρ.CompactDerivative ∧ ∀ g u y, ρ.lin g u y = R g y (u y) := by
+    ∃ ρ : SmoothRepresentation G TangentialTrace, ρ.CompactDerivative ∧ ∀ g u y, ρ.lin g u y
+      = R g y (u y) := by
   let A g := TraceOps.lin (TraceOps.lower (T g))
   have ha g u y : A g u y = R g y (u y) := by
     unfold A
@@ -71,4 +71,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

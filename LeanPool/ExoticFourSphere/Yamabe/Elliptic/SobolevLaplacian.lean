@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Elliptic.SobolevOperatorDef
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevSpace
 
-namespace OAI
+/-!
+# Elliptic: Sobolev Laplacian
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -30,4 +34,4 @@ end Yamabe.Elliptic
 
 end
 
-end OAI
+end ExoticFourSphere

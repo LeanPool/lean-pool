@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Exponential
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.LinearMaps
 public import Mathlib.Topology.Algebra.OpenSubgroup
 
-open OAI
-
 /-!
 # Lie structures on subgroups
 
@@ -26,6 +24,8 @@ space structure (or similar) is also inferred on the subtype. This typically
 does not happen for multiplicative groups.
 -/
 
+open ExoticFourSphere
+
 @[expose] public section
 noncomputable section
 
@@ -35,7 +35,7 @@ universe u
 
 variable {G : Type u} [Group G] [TopologicalSpace G] [Space G]
 
-namespace OAI.Yamabe.Fredholm.Subgroup
+namespace ExoticFourSphere.Yamabe.Fredholm.Subgroup
 
 open _root_.Subgroup
 
@@ -61,7 +61,8 @@ theorem lie_exp_mem
     (compat : ∀ᶠ x in 𝓝 0, Lie.exp G x ∈ H ↔ x ∈ range ι)
     (x : L) : Lie.exp G (ι x) ∈ H := by
   have hlim : Tendsto (fun n : ℕ => (n : ℝ)⁻¹ • ι x) atTop (𝓝 0) := by
-    simpa only [Pi.inv_apply, zero_smul] using (tendsto_natCast_atTop_atTop (R := ℝ)).inv_tendsto_atTop.smul_const (ι x)
+    simpa only [Pi.inv_apply, zero_smul] using (tendsto_natCast_atTop_atTop (R :=
+      ℝ)).inv_tendsto_atTop.smul_const (ι x)
   obtain ⟨n, hn, h⟩ := ((eventually_gt_atTop (0 : ℕ)).and (hlim.eventually compat)).exists
   have hn' : (n : ℝ) ≠ 0 := by positivity
   have := H.pow_mem (h.mpr ⟨(n : ℝ)⁻¹ • x, map_smul ι _ x⟩) n
@@ -80,15 +81,18 @@ abbrev lGroupOfLeftInverse (pr : Lie G →L[ℝ] L) (left : Function.LeftInverse
     exp := fun x => ⟨Lie.exp G (ι x), (lie_exp_mem H) ι compat x⟩
     log := fun g => pr (Lie.log G g)
     smooth_exp := smooth_subtype_iff.mpr ((Lie.smooth_exp G).comp (smooth_id.clm ι))
-    smoothAt_log := (smooth_id.clm pr).comp_smoothAt ((Lie.smoothAt_log G).comp_of_eq ((inclG H).smooth 1) rfl)
+    smoothAt_log := (smooth_id.clm pr).comp_smoothAt ((Lie.smoothAt_log G).comp_of_eq ((inclG
+      H).smooth 1) rfl)
     log_exp_eventually := by
-      filter_upwards [(ι.continuous.tendsto' 0 0 (map_zero _)).eventually (Lie.log_exp_ee G)] with x hx
+      filter_upwards [(ι.continuous.tendsto' 0 0 (map_zero _)).eventually (Lie.log_exp_ee G)]
+        with x hx
       exact (congrArg pr hx).trans (left x)
     exp_log_eventually := by
       have h : Tendsto ((↑) : H → G) (𝓝 1) (𝓝 1) := continuous_subtype_val.tendsto 1
       have hlog : Tendsto (Lie.log G) (𝓝 1) (𝓝 0) := by
         simpa only [Lie.log_one] using (Lie.smoothAt_log G).continuousAt.tendsto
-      filter_upwards [h.eventually (Lie.exp_log_ee G), h.eventually (hlog.eventually compat)] with g hg hg'
+      filter_upwards [h.eventually (Lie.exp_log_ee G), h.eventually (hlog.eventually compat)]
+        with g hg hg'
       refine Subtype.ext ?_
       change Lie.exp G (ι (pr (Lie.log G g))) = g
       have mem : Lie.log G g ∈ range ι := hg'.mp (by rw [hg]; exact g.property)
@@ -116,16 +120,16 @@ theorem dLie_inclG :
   letI := (lGroup H) ι split compat
   (inclG H).dLie_unique ι fun _ => rfl
 
-end OAI.Yamabe.Fredholm.Subgroup
+end ExoticFourSphere.Yamabe.Fredholm.Subgroup
 
 namespace Subgroup
 
-export OAI.Yamabe.Fredholm.Subgroup
+export ExoticFourSphere.Yamabe.Fredholm.Subgroup
   (inclG inclG_apply lie_exp_mem lGroupOfLeftInverse lGroup dLie_inclG)
 
 end Subgroup
 
-namespace OAI.Yamabe.Fredholm.OpenSubgroup
+namespace ExoticFourSphere.Yamabe.Fredholm.OpenSubgroup
 
 open _root_.OpenSubgroup
 
@@ -157,16 +161,16 @@ theorem lie_log (g : U) : Lie.log U g = Lie.log G g := rfl
     (inclG U).dLie = ContinuousLinearMap.id ℝ (Lie G) :=
   (inclG U).dLie_unique _ fun _ => rfl
 
-end OAI.Yamabe.Fredholm.OpenSubgroup
+end ExoticFourSphere.Yamabe.Fredholm.OpenSubgroup
 
 namespace OpenSubgroup
 
-export OAI.Yamabe.Fredholm.OpenSubgroup
+export ExoticFourSphere.Yamabe.Fredholm.OpenSubgroup
   (inclG inclG_apply coe_lie_exp lie_log dLie_inclG)
 
 end OpenSubgroup
 
-namespace OAI.Yamabe.Manifolds.SmoothGroupHom
+namespace ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom
 
 variable {K : Type*} [Group K] [TopologicalSpace K] [Space K]
 
@@ -190,4 +194,4 @@ def codRestrictOpen (f : K →G G) (U : OpenSubgroup G) (h : ∀ k, f k ∈ U) :
     (f : K →G G) (U : OpenSubgroup G) (h : ∀ k, f k ∈ U) :
     (f.codRestrictOpen U h).dLie = f.dLie := rfl
 
-end OAI.Yamabe.Manifolds.SmoothGroupHom
+end ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom

@@ -7,12 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.ProductTrace
 
-namespace OAI
+/-!
+# Handles: Cylinders
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -25,6 +28,7 @@ variable {X Y Z W : Type}
 /-- The unit interval as a type. -/
 abbrev timeParameter := ↥unitInterval
 
+/-- Sends `x : X` to `(x, t)`. -/
 abbrev cylinderSlice (X : Type) (t : timeParameter) := fun x : X => (x, t)
 lemma cylinderSlice_continuousInjection (X : Type) [TopologicalSpace X] (t : timeParameter) :
     ContinuousInjection (cylinderSlice X t) :=
@@ -83,8 +87,10 @@ lemma lo_cover : JointlySurjective firstHalf secondHalf := by
   · exact .inr ⟨⟨2*t.val-1, by constructor <;> linarith⟩, Subtype.ext (by simp [secondHalf])⟩
 
 lemma lo_compactPushout (X : Type) [TopologicalSpace X] :
-    CompactPushout (cylinderSlice X 1) (cylinderSlice X 0) (Prod.map id firstHalf) (Prod.map id secondHalf) := by
-  refine ⟨⟨(ContinuousInjection.identity _).prod lo_continuousInjection, (ContinuousInjection.identity _).prod hi_continuousInjection,?_⟩,
+    CompactPushout (cylinderSlice X 1) (cylinderSlice X 0) (Prod.map id firstHalf) (Prod.map id
+      secondHalf) := by
+  refine ⟨⟨(ContinuousInjection.identity _).prod lo_continuousInjection,
+    (ContinuousInjection.identity _).prod hi_continuousInjection,?_⟩,
     cylinderSlice_continuousInjection X _, cylinderSlice_continuousInjection X _,?_⟩
   · rintro ⟨x, s⟩ ⟨y, t⟩
     simp [cylinderSlice, lo_hi]
@@ -124,6 +130,7 @@ lemma cylinder_comp_of_isotopy (e : X ≃ₜ X) {h : X × timeParameter → X}
   · intro x
     simpa [cylinderSlice, one] using congrFun w (e.symm x, 1)
 
+/-- Commutes with cylinder defined by `cylinderTrace X •• s = s •• cylinderTrace Y`. -/
 def CommutesWithCylinder (s : Trace X Y) := cylinderTrace X •• s = s •• cylinderTrace Y
 
 lemma CommutesWithCylinder.mul {s : Trace X Y} {t : Trace Y Z} (a : CommutesWithCylinder s)
@@ -138,6 +145,7 @@ lemma CommutesWithCylinder.rev {s : Trace X Y} (a : CommutesWithCylinder s) :
 
 lemma commutesWithCylinder_cylinderTrace : CommutesWithCylinder (cylinderTrace X) := rfl
 
+/-- With cylinder defined by `cylinderTrace X •• s`. -/
 def Trace.withCylinder (s : Trace X Y) : Trace X Y := cylinderTrace X •• s
 
 omit [CompactSpace Y] [T2Space Y] in
@@ -160,11 +168,12 @@ lemma CommutesWithCylinder.mul_withCylinder {s : Trace X Y} (a : CommutesWithCyl
     (t : Trace Y Z) :
     (s •• t).withCylinder = s.withCylinder •• t.withCylinder := by
   unfold CommutesWithCylinder Trace.withCylinder at *
-  rw [← trace_assoc, a,← trace_assoc, trace_assoc s (cylinderTrace Y) (cylinderTrace Y), cylinderTrace_cylinderTrace]
+  rw [← trace_assoc, a,← trace_assoc, trace_assoc s (cylinderTrace Y) (cylinderTrace Y),
+    cylinderTrace_cylinderTrace]
 end DifferentialTopology.Handles
 
 end
 
 end
 
-end OAI
+end ExoticFourSphere

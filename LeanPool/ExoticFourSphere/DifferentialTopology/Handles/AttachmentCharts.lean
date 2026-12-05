@@ -9,19 +9,19 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.InitialFami
 
 /-! Crossing charts for transverse intersections of attached disks. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
 namespace TowerFamily
 
-variable {I : Type} {V : Set complexTwoSpace} {G : TowerFamily I V} {d : G.Terminal → ambientSelfMap}
+variable {I : Type} {V : Set complexTwoSpace} {G : TowerFamily I V} {d : G.Terminal →
+  ambientSelfMap}
 
 abbrev Crossing (G : TowerFamily I V) (d : G.Terminal → ambientSelfMap) := ↥(G.crossingLocus d)
 
@@ -49,9 +49,11 @@ structure CrossingChart (G : TowerFamily I V) (d : G.Terminal → ambientSelfMap
  isOpen : IsOpen domain
  containsOrigin : (0 : complexTwoSpace) ∈ domain
  diffeoOn : DiffeoOn chart domain
- incidence :∀ z ∈ domain, chart z ∈ V\G.support ∧ (chart z ∈ G.cappedSupport d ↔ z.1 = 0 ∨ z.2 = 0) ∧
+ incidence :∀ z ∈ domain, chart z ∈ V\G.support ∧ (chart z ∈ G.cappedSupport d ↔ z.1 = 0 ∨ z.2
+   = 0) ∧
       ∀ r ∈ diskParameters univ, evaluateDiskFamily d r = chart z →
-        ((z.2 = 0 ∧ r = (firstParam.1, firstParam.2+z.1)) ∨ (z.1 = 0 ∧ r = (secondParam.1, secondParam.2+z.2)))
+        ((z.2 = 0 ∧ r = (firstParam.1, firstParam.2+z.1)) ∨ (z.1 = 0 ∧ r = (secondParam.1,
+          secondParam.2+z.2)))
 
 def InFirstSheet (p j : G.Terminal× ℂ) (z : complexTwoSpace) : Prop :=
  z.2 = 0 ∧ j = (p.1, p.2+z.1)
@@ -68,7 +70,8 @@ lemma transport_side {χ : ambientSelfMap}
  obtain ⟨T, m, t⟩ := a.toImmersionAt.inj
  have g (w) : χ (w-x, 0) = diskMap (d i) w := by simpa using k (w-x)
  filter_upwards[continuousAt_fst.eventually m,
-    (show Continuous (fun w : complexTwoSpace× ℂ => (w.2-x, (0 : ℂ))) from by fun_prop).continuousAt.eventually
+    (show Continuous (fun w : complexTwoSpace× ℂ => (w.2-x, (0 : ℂ))) from by
+      fun_prop).continuousAt.eventually
       (show T ∈ 𝓝 (x-x, 0) from by rw[sub_self]; exact m)]
    with zx u v h
  have l : (zx.2-x, (0 : ℂ)) = zx.1 := t v u (Eq.trans (g _) h)
@@ -87,7 +90,8 @@ lemma TerminalDisks.exists_crossingChart [Finite I] (h : G.TerminalDisks d)
  obtain ⟨φ, k, r, s⟩ := l.1.exists_product_chart (by simp)
  let χ := φ ∘ translateFirst p.2 ∘ rev ∘ translateFirst q.2 ∘ rev
  have a : LocalDiffeoAt χ 0 := by
-     exact ((((rev_localDiffeoAt _).join (chart_translation ..)).join (rev_localDiffeoAt _)).join (chart_translation ..)).join
+     exact ((((rev_localDiffeoAt _).join (chart_translation ..)).join (rev_localDiffeoAt
+       _)).join (chart_translation ..)).join
        (show LocalDiffeoAt φ (p.2+0, q.2+0) from by simpa)
  have rp (z) : χ (z, 0) = diskMap (d p.1) (p.2+z) := by simp [χ, translateFirst, rev, r]
  have rq (z) : χ (0, z) = diskMap (d q.1) (q.2+z) := by simp [χ, translateFirst, rev, s]
@@ -97,26 +101,33 @@ lemma TerminalDisks.exists_crossingChart [Finite I] (h : G.TerminalDisks d)
 
  have c:∀ᶠz in 𝓝 0,∀(i:G.Terminal)(x:ℂ),x∈ closedUnitDisk→
      diskMap (d i) x = χ z → InFirstSheet p (i, x) z ∨ InFirstSheet q (i, x) (rev z) := by
-    refine eventually_all.mpr fun i => isCompact_closedUnitDisk.eventually_uniform_on_compact fun x hx =>?_
+    refine eventually_all.mpr fun i => isCompact_closedUnitDisk.eventually_uniform_on_compact
+      fun x hx =>?_
     by_cases w : diskMap (d i) x = χ 0
     · rcases l.2 (i, x) ⟨trivial, hx⟩ (w.trans (E.trans e.symm)) with d|d
       · exact (transport_side a d rp).mono fun _ b c => Or.inl (b c)
       have d1 := transport_side ((rev_localDiffeoAt _).join a) d (χ := χ ∘ rev) rq
-      have d2 : ContinuousAt (fun z : complexTwoSpace× ℂ => (rev z.1, z.2)) (0, x) := by unfold rev; fun_prop
+      have d2 : ContinuousAt (fun z : complexTwoSpace× ℂ => (rev z.1, z.2)) (0, x)
+        := by unfold rev; fun_prop
       exact (d2.eventually d1).mono fun _ b c => Or.inr (b c)
-    filter_upwards[((h.genericDisks.immersionAt (mem_univ i) hx).smoothAt.continuousAt.comp (x := (0, x)) (f := Prod.snd) continuousAt_snd).ne_iff_eventually_ne
-         (a.smoothAt.continuousAt.comp (x := (0, x)) (f := Prod.fst) continuousAt_fst) |>.mp w] using fun _ d x => (d x).elim
+    filter_upwards[((h.genericDisks.immersionAt (mem_univ i) hx).smoothAt.continuousAt.comp (x
+      := (0, x)) (f := Prod.snd) continuousAt_snd).ne_iff_eventually_ne
+         (a.smoothAt.continuousAt.comp (x := (0, x)) (f := Prod.fst) continuousAt_fst) |>.mp w]
+           using fun _ d x => (d x).elim
  obtain ⟨M, m, b1⟩ := a.toImmersionAt.inj
  obtain ⟨A, i, y, w⟩ := _root_.mem_nhds_iff.mp (inter_mem c (inter_mem m
      (inter_mem a.near
        (inter_mem (a.smoothAt.continuousAt.eventually ((G.proper o).eventually_mem (E.symm ▸ j)))
        (inter_mem
         ((continuous_const.add continuous_fst).tendsto (0 : complexTwoSpace)
-            (show closedUnitDisk ∈ 𝓝 (p.2+0) from by rw[add_zero]; exact closedUnitDisk_nhds (h.edges _ t (e ▸ j))))
+            (show closedUnitDisk ∈ 𝓝 (p.2+0) from by rw[add_zero]; exact closedUnitDisk_nhds
+              (h.edges _ t (e ▸ j))))
         ((continuous_const.add continuous_snd).tendsto (0 : complexTwoSpace)
-            (show closedUnitDisk ∈ 𝓝 (q.2+0) from by rw[add_zero]; exact closedUnitDisk_nhds (h.edges _ u (g ▸ j)))))))))
+            (show closedUnitDisk ∈ 𝓝 (q.2+0) from by rw[add_zero]; exact closedUnitDisk_nhds
+              (h.edges _ u (g ▸ j)))))))))
 
- refine ⟨⟨p, q, t, u, n, χ, rp, rq, E, A, y, w, ⟨fun z j => (i j).2.2.1, b1.mono (fun _ j => (i j).2.1)⟩,?_⟩⟩
+ refine ⟨⟨p, q, t, u, n, χ, rp, rq, E, A, y, w, ⟨fun z j => (i j).2.2.1, b1.mono (fun _ j =>
+   (i j).2.1)⟩,?_⟩⟩
  rintro ⟨u, v⟩ iz
  obtain ⟨c, _, _, b, ep, eq⟩ := i iz
  refine ⟨b, ⟨?_,?_⟩, fun z m => c z.1 z.2 m.2⟩
@@ -132,9 +143,11 @@ lemma TerminalDisks.exists_crossingChart [Finite I] (h : G.TerminalDisks d)
 namespace CrossingChart
 variable {x : complexTwoSpace} (c : G.CrossingChart d x)
 lemma surjectiveDifferential : evaluateDiskFamily d c.firstParam = x := by
- refine Eq.trans ?_ c.imageCenter; change diskMap _ c.firstParam.2 = c.chart (0, 0); rw[c.firstAxis, add_zero]
+ refine Eq.trans ?_ c.imageCenter; change diskMap _ c.firstParam.2 = c.chart (0,
+   0); rw[c.firstAxis, add_zero]
 lemma second_preimage : evaluateDiskFamily d c.secondParam = x := by
- refine Eq.trans ?_ c.imageCenter; change diskMap _ c.secondParam.2 = c.chart (0, 0); rw[c.secondAxis, add_zero]
+ refine Eq.trans ?_ c.imageCenter; change diskMap _ c.secondParam.2 = c.chart (0,
+   0); rw[c.secondAxis, add_zero]
 include c
 lemma mem_diskUnion : x ∈ G.cappedSupport d := Or.inr ⟨_, c.first_mem, c.surjectiveDifferential⟩
 def firstDiskMap : ambientSelfMap := d c.firstParam.1 ∘ translateFirst c.firstParam.2
@@ -151,12 +164,14 @@ lemma transversePoint_mem {s : ℝ} (w : transversePoint s ∈ c.domain) : c.cha
    (c.incidence _ w).2.1.mpr (Or.inl rfl)
 lemma az_regularSheetPoint {s : ℝ} (w : transversePoint s ∈ c.domain) (h : s ≠ 0) :
    c.chart (transversePoint s) ∈ regularLocus (G.cappedSupport d) := by
- refine ⟨c.chart ∘ rev, (s, 0), rfl, (rev_localDiffeoAt _).join (c.diffeoOn.localDiffeoAt (transversePoint s) w), rfl,?_⟩
+ refine ⟨c.chart ∘ rev, (s, 0), rfl, (rev_localDiffeoAt _).join (c.diffeoOn.localDiffeoAt
+   (transversePoint s) w), rfl,?_⟩
  filter_upwards[(rev_localDiffeoAt _).smoothAt.continuousAt.eventually (c.isOpen.eventually_mem w),
      continuousAt_fst.eventually (eventually_ne_nhds (Complex.ofReal_ne_zero.mpr h))]
     with z u n
  exact (c.incidence _ u).2.1.trans (or_iff_left n)
-lemma ne {s : ℝ} (w : transversePoint s ∈ c.domain) (h : s ≠ 0) : c.chart (transversePoint s) ≠ x := fun t =>
+lemma ne {s : ℝ} (w : transversePoint s ∈ c.domain) (h : s ≠ 0) : c.chart (transversePoint s) ≠
+  x := fun t =>
    Complex.ofReal_ne_zero.mpr h (congr_arg Prod.snd (c.diffeoOn.injOn w c.containsOrigin
       (t.trans c.imageCenter.symm)))
 
@@ -179,11 +194,15 @@ lemma exists_short_segment {N : Set complexTwoSpace} (n : N ∈ 𝓝 x) (v : V �
   refine isCompact_Icc.eventually_uniform_on_compact fun z _ =>?_
   have h:∀ᶠw in 𝓝 (0:complexTwoSpace), w∈c.domain∧ c.chart w∈N∩U:=inter_mem
     (c.isOpen.mem_nhds c.containsOrigin)
-    ((c.diffeoOn.smoothAt _ c.containsOrigin).continuousAt <| by rw[c.imageCenter]; exact inter_mem n y)
-  exact (show Continuous (fun u : ℝ×ℝ => transversePoint (u.2*u.1)) from continuous_transversePoint.comp
-      (continuous_snd.mul continuous_fst)).tendsto (0, z) |>.eventually (by dsimp; rw[mul_zero, transversePoint_zero]; exact h)
+    ((c.diffeoOn.smoothAt _ c.containsOrigin).continuousAt <| by rw[c.imageCenter]; exact
+      inter_mem n y)
+  exact (show Continuous (fun u : ℝ×ℝ => transversePoint (u.2*u.1)) from
+    continuous_transversePoint.comp
+      (continuous_snd.mul continuous_fst)).tendsto (0, z) |>.eventually (by dsimp; rw[mul_zero,
+        transversePoint_zero]; exact h)
 
- obtain ⟨s, f, g⟩ := ((a.filter_mono (nhdsWithin_le_nhds (s := Ioi 0))).and self_mem_nhdsWithin).exists
+ obtain ⟨s, f, g⟩ := ((a.filter_mono (nhdsWithin_le_nhds (s := Ioi 0))).and
+   self_mem_nhdsWithin).exists
  exact ⟨s, ⟨g, fun z h => (f z h).1, p.mono (image_subset_iff.mpr fun _ t => (f _ t).2.2)
    Subset.rfl⟩, image_subset_iff.mpr fun _ t => (f _ t).2.1⟩
 
@@ -216,4 +235,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -15,18 +15,17 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.WeakODE
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.LinearMaps
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 
-namespace OAI
-
 /-! # Fitting a temporal solution to the collar mode system -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.TorusCap.Boundary.Compactness
 
-open Manifolds Monopole Collar TemporalGauge Sobolev OAI.Yamabe.Boundary
+open Manifolds Monopole Collar TemporalGauge Sobolev ExoticFourSphere.Yamabe.Boundary
 open Set
 open scoped Yamabe.NormedInstances
 
-set_option autoImplicit false
 
 local notation "Freq" => Fin 3 → ℤ
 
@@ -139,7 +138,8 @@ theorem continuous_boundary (θ : TorusAngles) {u : Tor3 → TangentialFiber} (h
   unfold boundaryHessian
   apply continuous_finsetSum
   intro i _
-  exact (TangentialFiber.sym i).continuous.comp (smooth_nabla θ i (n := 0) (by simpa using hu)).continuous
+  exact (TangentialFiber.sym i).continuous.comp (smooth_nabla θ i (n :=
+    0) (by simpa using hu)).continuous
 
 theorem covIter_succ (θ : TorusAngles) (i : Fin 3) (u : Tor3 → TangentialFiber) (j : ℕ) :
     covIter θ i (j+1) u = nablaTangentialFiber θ i (covIter θ i j u) :=
@@ -311,7 +311,8 @@ public structure Flux (k : Freq) (θ φ : TorusAngles) (x y : CoefficientPair Ta
   le : ⟪hessianBlock φ k y, y⟫ ≤ ⟪hessianBlock θ k x, x⟫
 
 /-- Mode pair of the tangential trace. -/
-@[expose] public def seamMode (z : Configuration Cyl) (k : Freq) : CoefficientPair TangentialFiber :=
+@[expose] public def seamMode (z : Configuration Cyl) (k : Freq)
+  : CoefficientPair TangentialFiber :=
   pair3 (fun y => (pack (z (0,y))).tan) k
 
 theorem modeU_zero (b : Bool) (z : Configuration Cyl) (k : Freq) :
@@ -350,4 +351,4 @@ end Yamabe.TorusCap.Boundary.Compactness
 
 end
 
-end OAI
+end ExoticFourSphere

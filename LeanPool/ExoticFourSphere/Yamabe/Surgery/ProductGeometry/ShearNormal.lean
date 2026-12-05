@@ -14,11 +14,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FormWedge
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
-namespace OAI
-
 /-!
 # Normal factor weighted-torsion identity
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -69,7 +69,8 @@ public lemma torsion_of_de (hs : 0 < s)
       (deriv (fun r => (size s r)⁻¹) z.1.1 • dp) ⋏ᵣ δ a f z +
       (size s z.1.1)⁻¹ • ((deriv (deriv f) z.1.1 • dp) ⋏ᵣ dA a z))) :
     torsion a s f z =
-      SurfaceCalibration.weightedTorsion (frame a s f) (potential a f) (normal a s f z).logDerivative z := by
+      SurfaceCalibration.weightedTorsion (frame a s f) (potential a f) (normal a s f
+        z).logDerivative z := by
   have hb := size_pos hs z.1.1
   have hu : U s z.1.1 = size s z.1.1 ^ 2 := (Real.sq_sqrt (U_pos hs _).le).symm
   rw [SurfaceCalibration.weightedTorsion, h, l_normal_eq, split, deriv_inv hs]
@@ -80,9 +81,9 @@ public lemma torsion_of_de (hs : 0 < s)
 end Yamabe.Surgery.ProductGeometry.Shear
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # The normal factor satisfies the smooth recipe law
@@ -112,11 +113,13 @@ variable {α β : Form X V 1} {x : X} {a b : Alternating E V 2}
 
 private lemma add (ha : HasD α x a) (hb : HasD β x b) :
     HasD (fun y => α y + β y) x (a+b) :=
-  ⟨ha.1.add hb.1, by rw [exteriorDerivative_add (ha.1.of_le le_top) (hb.1.of_le le_top), ha.2, hb.2]⟩
+  ⟨ha.1.add hb.1, by rw [exteriorDerivative_add (ha.1.of_le le_top) (hb.1.of_le le_top), ha.2,
+    hb.2]⟩
 
 private lemma map (L : V →L[ℝ] W) (ha : HasD α x a) :
     HasD (fun y => Alternating.map L (α y)) x (Alternating.map L a) :=
-  ⟨Bundle.SmoothSectionWithin.alternatingTensors_map_one ha.1 smoothWithin_const, by rw [exteriorDerivative_map_const (ha.1.of_le le_top), ha.2]⟩
+  ⟨Bundle.SmoothSectionWithin.alternatingTensors_map_one ha.1 smoothWithin_const,
+    by rw [exteriorDerivative_map_const (ha.1.of_le le_top), ha.2]⟩
 
 private lemma pair {η μ : Form X ℝ 1} {r s : Alternating E ℝ 2}
     (h : HasD η x r) (k : HasD μ x s) :
@@ -191,7 +194,8 @@ private lemma hasD_potential (ha : Smooth ⊤ a) (hf : ContDiff ℝ ∞ f) (z : 
   simp only [deriv_id, one_smul, smul_zero, add_zero] at h
   have he : dp ⋏ᵣ δ a f z =
       dp ⋏ᵣ dt + (deriv f z.1.1 • dp) ⋏ᵣ dA a z := by
-    rw [δ, Alternating.scalarWedge_add_right, Alternating.scalarWedge_smul_right, Alternating.scalarWedge_smul_left]
+    rw [δ, Alternating.scalarWedge_add_right, Alternating.scalarWedge_smul_right,
+      Alternating.scalarWedge_smul_left]
   rw [he]
   exact h
 
@@ -199,9 +203,11 @@ private lemma regular_frame (ha : Smooth ⊤ a) (hf : ContDiff ℝ ∞ f)
     (hs : 0 < s) (z : Collar X) :
     (Bundle.forms 1 1).SmoothSectionAt ⊤ (frame a s f) z ∧
       torsion a s f z =
-        SurfaceCalibration.weightedTorsion (frame a s f) (potential a f) (normal a s f z).logDerivative z := by
+        SurfaceCalibration.weightedTorsion (frame a s f) (potential a f) (normal a s f
+          z).logDerivative z := by
   have hp := (hasD_dp z).radial (smooth_size hs)
-  rw [smul_zero, add_zero, Alternating.scalarWedge_smul_left, Alternating.scalarWedge_self_odd _ odd_one, smul_zero] at hp
+  rw [smul_zero, add_zero, Alternating.scalarWedge_smul_left, Alternating.scalarWedge_self_odd _
+    odd_one, smul_zero] at hp
   have h := hp.pair ((hasD_delta ha hf z).radial (smooth_size_inv hs))
   rw [← funext (frame_eq a s f)] at h
   exact ⟨h.1, torsion_of_de hs h.2⟩
@@ -243,4 +249,4 @@ end Yamabe.Surgery.ProductGeometry.Shear
 
 end
 
-end OAI
+end ExoticFourSphere

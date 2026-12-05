@@ -9,11 +9,10 @@ public import LeanPool.ExoticFourSphere.Yamabe.Rn.Coordinates
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinSD
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Forms
 
-namespace OAI
-
 /-! Self-dual and anti-self-dual coordinates of two-forms. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 
 namespace Yamabe.Monopole.DualityComponents
@@ -90,7 +89,10 @@ lemma alt_ext_basis {ω η : Alternating E4 E 2}
   apply E4.basis.toBasis.ext_alternating
   intro v hv
   have : (fun i => E4.basis.toBasis (v i)) = ![e (v 0), e (v 1)] := by
-    simp; funext i; fin_cases i <;> rfl
+    simp only [E4.basis, OrthonormalBasis.coe_toBasis, Nat.succ_eq_add_one, Nat.reduceAdd,
+      Fin.isValue]
+    funext i
+    fin_cases i <;> rfl
   rw [this]
   change ω _ = η _
   rcases (hv.ne (by decide : (0:Fin 2) ≠ 1)).lt_or_gt with h'|h'
@@ -162,20 +164,20 @@ def unitVec (i : Fin 3) : DualityComponents ℝ := single i 1
     unitVec i j = if j = i then 1 else 0 := single_apply ..
 
 lemma electric_fieldE : electric fieldE = ofFun unitVec := by
-  simp [electric_apply, fieldE, packThree_apply, area_apply]
-  ext i j; fin_cases i <;> fin_cases j <;> rfl
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [electric_apply, fieldE, packThree_apply, area_apply]
 
 lemma magnetic_fieldE : magnetic fieldE = 0 := by
-  simp [magnetic_apply, fieldE, packThree_apply, area_apply]
-  ext i j; fin_cases i <;> fin_cases j <;> simp
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [magnetic_apply, fieldE, packThree_apply, area_apply]
 
 lemma electric_fieldM : electric fieldM = 0 := by
-  simp [electric_apply, fieldM, packThree_apply, area_apply]
-  ext i j; fin_cases i <;> fin_cases j <;> simp
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [electric_apply, fieldM, packThree_apply, area_apply]
 
 lemma magnetic_fieldM : magnetic fieldM = ofFun unitVec := by
-  simp [magnetic_apply, fieldM, packThree_apply, area_apply]
-  ext i j; fin_cases i <;> fin_cases j <;> simp
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [magnetic_apply, fieldM, packThree_apply, area_apply]
 
 lemma plus_fieldPlus : plus fieldPlus = (2:ℝ) • ofFun unitVec := by
   simp [plus_def, fieldPlus, electric_fieldE, electric_fieldM,
@@ -193,7 +195,8 @@ lemma plus_fieldMinus : plus fieldMinus = 0 := by
 
 /-- Dot with self-dual components ℝ. -/
 def dot : DualityComponents E →L[ℝ] DualityComponents ℝ →L[ℝ] E :=
-  (LinearMap.toContinuousLinearMap (E:=DualityComponents ℝ) (𝕜:=ℝ) (F':=DualityComponents E →L[ℝ] E) {
+  (LinearMap.toContinuousLinearMap (E:=DualityComponents ℝ) (𝕜:=ℝ) (F':=DualityComponents E
+    →L[ℝ] E) {
     toFun t := ∑ i, t i • proj i
     map_add' := by intros; simp [add_smul, Finset.sum_add_distrib]
     map_smul' := by intros; simp [smul_smul, Finset.smul_sum]
@@ -315,4 +318,4 @@ end Yamabe.Monopole.DualityComponents
 
 end
 
-end OAI
+end ExoticFourSphere

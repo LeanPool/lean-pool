@@ -16,8 +16,6 @@ import LeanPool.ExoticFourSphere.Yamabe.FillingGroup.Triviality
 import Mathlib.Tactic.Group
 import Mathlib.Tactic.FinCases
 
-namespace OAI
-
 /-!
 # Assembling the topology
 
@@ -30,6 +28,8 @@ recognition proof.
 * Exterior facts.
 * Apply the simple connectivity criterion to the double filling.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -288,10 +288,12 @@ open Set
 
 private theorem rotPos : 0 < rotLo := by norm_num [rotLo]
 
-variable {G : Type} [Group G] {A : blockManifold → blockManifold → G} {S : Set blockManifold} (L : PathRelations A S)
+variable {G : Type} [Group G] {A : blockManifold → blockManifold → G} {S : Set blockManifold} (L
+  : PathRelations A S)
 
 private theorem jump (s : Sector) (a b : ℝ) (hb : slit s = true → |b| < 1 / 2) :
-    L.cornerSection s ((0, a), rotLo, b) = L.jump s * L.cornerSection s.next (arrival s a rotLo b) :=
+    L.cornerSection s ((0, a), rotLo, b) = L.jump s * L.cornerSection s.next (arrival s a rotLo
+      b) :=
   L.cornerSection_jump _ _ _ _ ⟨rotPos.le, le_rfl⟩ hb
     (L.cornerSection_mem _ _ _ _ ⟨rotPos, le_rfl⟩ hb)
 
@@ -307,7 +309,8 @@ private theorem fiber_relation (e : Seam) :
   have hd : L.jump s = L.seam e := by simp [s, Weights.jump]
   let c := L.cornerSection s.next ((rotLo, 0), 0, e.shift 0)
   have h0 : L.cornerSection s ((0, 0), rotLo, 0) = L.seam e * c := by rw [jump_zero, hd]
-  have h1 : L.cornerSection s ((0, 1), rotLo, 0) = L.first e * L.cornerSection s ((0, 0), rotLo, 0) := by
+  have h1 : L.cornerSection s ((0, 1), rotLo, 0) = L.first e * L.cornerSection s ((0, 0), rotLo,
+    0) := by
     simpa [s] using L.cornerSection_period s 0 0 rotLo 0 1 0
   have h2 : L.cornerSection s.next (arrival s 1 rotLo 0) = L.second e.dst ^ (-e.sign) * c := by
     have ha : arrival s 1 rotLo 0 =
@@ -326,12 +329,14 @@ private theorem base_relation (s : Sector) (ok : slit s = false) :
   let c := L.cornerSection s.next ((rotLo, 0), 0, s.edge.shift s.cuff)
   have h1 :
       L.cornerSection s ((0, (m : ℝ)), rotLo, 1) =
-        L.second ⟨s.edge.block, s.cuff⟩ * L.first s.edge ^ m * L.cornerSection s ((0, 0), rotLo, 0) := by
+        L.second ⟨s.edge.block, s.cuff⟩ * L.first s.edge ^ m * L.cornerSection s ((0, 0), rotLo,
+          0) := by
     have hc : Commute (L.first s.edge) (L.second ⟨s.edge.block, s.cuff⟩) :=
       L.commute s.edge.block s.edge.cuff s.cuff
     rw [← (hc.zpow_left m).eq]
     simpa using L.cornerSection_period s 0 0 rotLo 0 m 1
-  have h2 : L.cornerSection s.next (arrival s m rotLo 1) = L.first s.next.edge ^ s.edge.sign * c := by
+  have h2 : L.cornerSection s.next (arrival s m rotLo 1) = L.first s.next.edge ^ s.edge.sign * c
+    := by
     have ha : arrival s m rotLo 1 =
         ((rotLo, 0 + (s.edge.sign : ℝ)), 0, s.edge.shift s.cuff + (0 : ℤ)) := by
       simp [arrival, m]
@@ -371,7 +376,8 @@ private def exterior : Set blockManifold :=
   coreTorusᶜ ∩ torusᶜ
 
 private theorem to_raw (w : AmbientCapPoint) :
-    ∃ z : AmbientCapPoint, capped 1 exceptionalChart.raw w = exceptionalChart (rectangularCoordinates z) ∧ ‖z.1‖ = ‖w.1‖ := by
+    ∃ z : AmbientCapPoint, capped 1 exceptionalChart.raw w = exceptionalChart
+      (rectangularCoordinates z) ∧ ‖z.1‖ = ‖w.1‖ := by
   refine ⟨_, rfl, ?_⟩
   rw [norm_halfBack, abs_one, one_mul]
 
@@ -379,7 +385,8 @@ private theorem torus_subset : torus ⊆ exceptionalChart '' {x | OnCore x} := b
   rintro _ ⟨w, (hw : w.1 = 0), rfl⟩
   obtain ⟨z, hz, hn⟩ := to_raw w
   have h0 : z.1 = 0 := norm_eq_zero.mp (by rw [hn, hw, norm_zero])
-  exact ⟨rectangularCoordinates z, show OnCore _ by simp [OnCore, rectangularCoordinates, h0], hz.symm⟩
+  exact ⟨rectangularCoordinates z, show OnCore _ by simp [OnCore, rectangularCoordinates, h0],
+    hz.symm⟩
 
 private theorem separate {x : CornerCoord} (hx : x ∈ box radius) :
     exceptionalChart x ∉ tube '' zone :=
@@ -530,4 +537,4 @@ end Yamabe.Surgery.Holonomy
 
 end
 
-end OAI
+end ExoticFourSphere

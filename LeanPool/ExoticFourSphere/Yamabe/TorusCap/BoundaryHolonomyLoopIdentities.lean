@@ -11,11 +11,9 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
-namespace OAI
-
 /-! # Straight loop derivative -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.TorusCap
@@ -53,7 +51,6 @@ theorem diff_yLoop (v : Fin 3 → ℤ) (o : Tor3) (t r : ℝ) :
   have eq : coord (yLoop v o t) ∘ yLoop v o =ᶠ[𝓝 t] fun x => (x - t) • v' := by
     have hc : ContinuousAt (fun x => ‖(x - t) • v'‖) t :=
       ((continuous_id.sub continuous_const).smul continuous_const).norm.continuousAt
-
     filter_upwards [hc.eventually (gt_mem_nhds (a := 1/2) (by simp))] with x hx
     rw [Function.comp_apply, coord_torus, yLoop, yLoop, add_sub_add_left_eq_sub,
         ← torusQuotient_sub, ← sub_smul]
@@ -71,4 +68,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

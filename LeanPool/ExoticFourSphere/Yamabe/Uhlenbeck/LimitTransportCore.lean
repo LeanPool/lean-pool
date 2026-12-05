@@ -17,14 +17,14 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.TransportDependence
 
-namespace OAI
-
 /-!
 Two connections related by a gauge transformation off
 the limit leaf. Where both connections extend, so does the gauge.
 Proof: fix its limit at one basepoint (by compactness), and parallel
 transport in a contracting neighborhood.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Uhlenbeck.Compactness.Extension
 open Manifolds Filter Topology Set
@@ -41,7 +41,8 @@ theorem on_open {P : Bundle X G} {A : Connection X G} {s : Set X} (hs : IsOpen s
     (h : ∀ y ∈ s, P.RegularAt ⊤ y ∧ P.SmoothConnectionAt ⊤ A y) :
     P.RegularOn ⊤ s ∧ P.SmoothConnectionOn ⊤ A s :=
   ⟨fun y hy => (h y hy).1.regularWithin,
-    fun y hy => (h y hy).2.smoothConnectionWithin hy (uniqueDiffOnLeaves_of_isOpen hs) ((h y hy).1.of_le le_top)⟩
+    fun y hy => (h y hy).2.smoothConnectionWithin hy (uniqueDiffOnLeaves_of_isOpen hs) ((h y
+      hy).1.of_le le_top)⟩
 
 theorem PT_smooth {P : Bundle X G} {A : Connection X G} {s : Set X} {γ : X → ℝ → X} :
     IsOpen s →
@@ -69,7 +70,8 @@ theorem PT_related {P Q : Bundle X G} {A B : Connection X G} {k : X → G} {s : 
   intro hs h h' hk hγ hm
   obtain ⟨hp, ha⟩ := on_open hs h
   have ud := uniqueDiffOnLeaves_of_isOpen hs
-  refine Bundle.parallelTransport_gaugeWithin ud (hp.of_le le_top) ((on_open hs h').1.of_le le_top) ha
+  refine Bundle.parallelTransport_gaugeWithin ud (hp.of_le le_top) ((on_open hs h').1.of_le
+    le_top) ha
     (fun y hy => ((hk y hy).1.of_le le_top).smoothBundleMapWithin)
     ?_ (hγ.of_le le_top).smoothOn (fun t _ => hm t)
   intro y hy
@@ -111,7 +113,8 @@ omit [TopologicalSpace X] [Space X] in
 /-- Extend the gauge value at the center continuously in bundle coordinates. -/
 theorem center [CompactSpace G]
     (P Q : Bundle F G) (k : F → G) (x : X) :
-    ∃ h : C → G, (P.pull (fun p => (p, x))).SmoothBundleMapAt (Q.pull (fun p => (p, x))) ⊤ h .limitPoint ∧
+    ∃ h : C → G, (P.pull (fun p => (p, x))).SmoothBundleMapAt (Q.pull (fun p => (p,
+      x))) ⊤ h .limitPoint ∧
       ∀ p, p ≠ .limitPoint → h p = k (p, x) := by
   let a : C → G := fun p => P.frame (.limitPoint, x) (p, x)
   let b : C → G := fun p => Q.frame (.limitPoint, x) (p, x)
@@ -229,4 +232,4 @@ public theorem fillable_cloud
 
 end Yamabe.Uhlenbeck.Compactness.Extension
 
-end OAI
+end ExoticFourSphere

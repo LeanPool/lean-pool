@@ -7,9 +7,9 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.DeterminantOrientation
 
-namespace OAI
-
 /-! Basic formulas in kernel/cokernel presentations. -/
+
+namespace ExoticFourSphere
 
 open Module
 
@@ -48,7 +48,8 @@ theorem induction {P : DetOrientation L → Prop} (o : DetOrientation L)
   exact pair ..
 
 @[simp]
-theorem pair_pos : pair L (LinearOrientation.pos _) (LinearOrientation.pos _) = plus L := by rw [plus]
+theorem pair_pos : pair L (LinearOrientation.pos _) (LinearOrientation.pos _) = plus L
+  := by rw [plus]
 
 @[simp]
 theorem kernelOrientation_plus : kernelOrientation L
@@ -58,7 +59,8 @@ theorem kernelOrientation_plus : kernelOrientation L
 theorem kernelOrientation_pair (k : LinearOrientation L.ker) : kernelOrientation L
     (pair L k (LinearOrientation.pos _)) = k := by
   rw [← sdiv_eq_one_iff_eq, ← sdiv_mul_sdiv_cancel _ (kernelOrientation L (plus L)),
-    SignEquiv.sdiv_apply, kernelOrientation_plus, ← pair_pos, SignEquiv.apply_sdiv, SignEquiv.sdiv_apply,
+    SignEquiv.sdiv_apply, kernelOrientation_plus, ← pair_pos, SignEquiv.apply_sdiv,
+      SignEquiv.sdiv_apply,
     sdiv_mul_sdiv_cancel, sdiv_self]
 
 theorem kernelOrientation_symm (k : LinearOrientation L.ker) :
@@ -95,11 +97,14 @@ private theorem sign_dup (k u d q : ℤˣ) :
 theorem ColumnSplitting.augment_pair {L : E →L[ℝ] F} {C : V →L[ℝ] F}
     {U D : Type*} [AddCommGroup U] [Module ℝ U] [AddCommGroup D] [Module ℝ D]
     (s : ColumnSplitting L C U D)
-    (k : LinearOrientation L.ker) (u : LinearOrientation U) (d : LinearOrientation D) (q : LinearOrientation (F ⧸ (L.coprod C).range)) :
-    s.augment (pair L k (LinearOrientation.map s.cokernelEquiv (LinearOrientation.prod d q))) (LinearOrientation.map s.columnEquiv (LinearOrientation.prod u d)) =
+    (k : LinearOrientation L.ker) (u : LinearOrientation U) (d : LinearOrientation D) (q
+      : LinearOrientation (F ⧸ (L.coprod C).range)) :
+    s.augment (pair L k (LinearOrientation.map s.cokernelEquiv (LinearOrientation.prod d q)))
+      (LinearOrientation.map s.columnEquiv (LinearOrientation.prod u d)) =
       ((-1 : ℤˣ) ^ (finrank ℝ (F ⧸ L.range) * finrank ℝ U)) •
         pair (L.coprod C) (LinearOrientation.map s.kernelEquiv (LinearOrientation.prod k u)) q := by
-  rw [ColumnSplitting.augment, SignEquiv.pair_apply, SignEquiv.smul_apply, SignEquiv.pair_apply, ← mul_smul,
+  rw [ColumnSplitting.augment, SignEquiv.pair_apply, SignEquiv.smul_apply, SignEquiv.pair_apply,
+    ← mul_smul,
     eq_comm, eq_smul_iff_sdiv_eq, sdiv_smul_smul]
   simp only [SignEquiv.sdiv_pair, SignEquiv.sdiv_apply]
   exact sign_dup ..
@@ -122,4 +127,4 @@ end DetOrientation
 end
 end Yamabe.Fredholm
 
-end OAI
+end ExoticFourSphere

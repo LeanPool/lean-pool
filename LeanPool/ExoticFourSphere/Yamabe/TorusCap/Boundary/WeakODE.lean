@@ -16,8 +16,6 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
-namespace OAI
-
 /-!
 # Recovering Banach ODEs from weak tests
 
@@ -26,6 +24,8 @@ strong time derivatives, starting with the equation tested on a
 separating family at a dense set of parameters. Also provides `derivative_pair`
 for parameter derivatives of Hartley coefficients.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -58,7 +58,6 @@ private theorem joint
   let s := (univ : Set P) ×ˢ Icc a b
   have h0 : Tendsto (fun z => f z - f (z.1, t)) (𝓝[s] (p, t)) (𝓝 0) := by
     refine squeeze_zero_norm' (a := fun z : P × ℝ => C * ‖z.2 - t‖) ?_ ?_
-
     · filter_upwards [self_mem_nhdsWithin] with z hz
       exact lip t z.2 hpt.2 hz.2 z.1
     · have hc : Continuous (fun z : P × ℝ => C * ‖z.2 - t‖) := by fun_prop
@@ -125,7 +124,6 @@ theorem derivative_of_weak [CompleteSpace E]
     hf.comp_continuous (continuous_id.prodMk continuous_const)
       (fun q => ⟨mem_univ _, hx⟩)
   let v (q : P) (x : ℝ) := f (q, a) + ∫ y in a..x, g' q y
-
   have hvh (x : ℝ) : Continuous (fun q => v q x) :=
     (hfh a ha).add
       (intervalIntegral.continuous_parametric_intervalIntegral_of_continuous' hgc _ _)
@@ -151,7 +149,6 @@ theorem derivative_of_weak [CompleteSpace E]
       exact h
     have h := (convex_Icc a b).norm_image_sub_le_of_norm_hasDerivWithin_le
       (C := 0) (f' := fun _ => 0) hrd (by simp) ha hx
-
     rw [hra, sub_zero, zero_mul, norm_le_zero_iff] at h
     exact sub_eq_zero.mp h
   exact (dvd p t ht).congr heq (heq t ht)
@@ -166,7 +163,8 @@ private theorem derivative_cf [CompleteSpace E] [Fintype ι]
     (hd : ∀ s ∈ Ico a b, ∀ y, HasDerivWithinAt
       (fun t => f t y) (g s y) (Ico a b) s)
     (k : ι → ℤ) {t : ℝ} (ht : t ∈ Ico a b) :
-    HasDerivWithinAt (fun s => hartleyCoefficient (f s) k) (hartleyCoefficient (g t) k) (Ico a b) t := by
+    HasDerivWithinAt (fun s => hartleyCoefficient (f s) k) (hartleyCoefficient (g t) k) (Ico a
+      b) t := by
   obtain ⟨c, htc, hcb⟩ := exists_between ht.2
   have hts : t ∈ Icc a c := ⟨ht.1, htc.le⟩
   have hac := ht.1.trans htc.le
@@ -224,7 +222,9 @@ private theorem continuous_derivative
     simpa only [he] using (hf' z hz).fderivWithin_right (m := 0)
       (by simp) (fun y => by rwa [he]) hz
   have hr := hdf.clm_apply (smoothOn_const (y := (1 : ℝ)))
-  refine ((hr.comp (smoothOn_snd.prodMk smoothOn_fst) (fun _ hz => ⟨hz.2, hz.1⟩)).congr ?_).continuousOn
+  have hswap : MapsTo Prod.swap (s ×ˢ (univ : Set X)) (univ ×ˢ s) :=
+    fun _ hz => ⟨hz.2, hz.1⟩
+  refine ((hr.comp (smoothOn_snd.prodMk smoothOn_fst) hswap).congr ?_).continuousOn
   rintro ⟨t, y⟩ hty
   exact ((hd t hty.1 y).derivWithin (hs t hty.1)).symm
 
@@ -235,8 +235,10 @@ theorem derivative_pair [CompleteSpace E] [Fintype ι]
     (hd : ∀ s ∈ Ico a b, ∀ y, HasDerivWithinAt
       (fun t => f t y) (g s y) (Ico a b) s)
     (k : ι → ℤ) {t : ℝ} (ht : t ∈ Ico a b) :
-    HasDerivWithinAt (fun s => CoefficientPair.mk (hartleyCoefficient (f s) k) (hartleyCoefficient (f s) (-k)))
-      (CoefficientPair.mk (hartleyCoefficient (g t) k) (hartleyCoefficient (g t) (-k))) (Ico a b) t := by
+    HasDerivWithinAt (fun s => CoefficientPair.mk (hartleyCoefficient (f s) k)
+      (hartleyCoefficient (f s) (-k)))
+      (CoefficientPair.mk (hartleyCoefficient (g t) k) (hartleyCoefficient (g t) (-k))) (Ico a
+        b) t := by
   have hg := continuous_derivative (uniqueDiffOn_Ico a b) hf hd
   have h k' := derivative_cf hf.continuousOn hg hd k' ht
   exact (WithLp.prodContinuousLinearEquiv 2 ℝ E E).symm.hasFDerivAt.comp_hasDerivWithinAt t
@@ -246,4 +248,4 @@ end Yamabe.TorusCap.Boundary.Compactness
 
 end
 
-end OAI
+end ExoticFourSphere

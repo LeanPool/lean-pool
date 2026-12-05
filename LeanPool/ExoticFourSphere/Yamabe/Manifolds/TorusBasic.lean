@@ -11,8 +11,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SpaceLocalDiffeomorphis
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothVariants
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-namespace OAI
-
 /-!
 # Circle and torus calculus
 
@@ -21,6 +19,8 @@ namespace OAI
 * This module uses `@[aos]` to generate some Smooth/SO/SmoothAt variants.
 * Smoothness of projection, logarithm off cut, group operations.
 -/
+
+namespace ExoticFourSphere
 
 open Filter Set Topology
 
@@ -48,7 +48,7 @@ lemma diff_via_torus (f : UnitAddTorus ι → E) (x : UnitAddTorus ι) :
   rw [leafTargetOn, inter_univ, ← leafTarget, leafTarget_torus]
   exact Metric.ball_mem_nhds _ (by norm_num)
 
-lemma diff_coord_circle {x y : UnitAddCircle} (h : ‖y-x‖ < 1/2) :
+lemma diff_coord_circle {x y : UnitAddCircle} (h : ‖y - x‖ < 1 / 2) :
     diff (coord x) y = ContinuousLinearMap.id ℝ _ := by
   have he : (fun v : ℝ => coord x (v + y)) =ᶠ[𝓝 0]
       fun v => v + circleLog (y-x) := by
@@ -60,12 +60,12 @@ lemma diff_coord_circle {x y : UnitAddCircle} (h : ‖y-x‖ < 1/2) :
   refine (diff_via_circle _ _).trans (he.fderiv_eq.trans ?_)
   rw [fderiv_add_const, fderiv_fun_id]
 
-lemma diff_circleLog {x : UnitAddCircle} (h : ‖x‖ < 1/2) :
+lemma diff_circleLog {x : UnitAddCircle} (h : ‖x‖ < 1 / 2) :
     diff circleLog x = ContinuousLinearMap.id ℝ _ := by
   have he : circleLog = coord (0 : UnitAddCircle) := by funext; rw [coord_circle, sub_zero]
   rw [he, diff_coord_circle (by simpa using h)]
 
-lemma diff_coord_torus {x y : UnitAddTorus ι} (h : ‖y-x‖ < 1/2) :
+lemma diff_coord_torus {x y : UnitAddTorus ι} (h : ‖y - x‖ < 1 / 2) :
     diff (coord x) y = ContinuousLinearMap.id ℝ _ := by
   have he : (fun v : ι → ℝ => coord x (torusQuotient v + y)) =ᶠ[𝓝 0]
       fun v => v + torusLog (y-x) := by
@@ -77,7 +77,7 @@ lemma diff_coord_torus {x y : UnitAddTorus ι} (h : ‖y-x‖ < 1/2) :
   refine (diff_via_torus _ _).trans (he.fderiv_eq.trans ?_)
   rw [fderiv_add_const, fderiv_fun_id]
 
-lemma diff_torusLog {x : UnitAddTorus ι} (h : ‖x‖ < 1/2) :
+lemma diff_torusLog {x : UnitAddTorus ι} (h : ‖x‖ < 1 / 2) :
     diff torusLog x = ContinuousLinearMap.id ℝ _ := by
   have he : torusLog = coord (0 : UnitAddTorus ι) := by funext; rw [coord_torus, sub_zero]
   rw [he, diff_coord_torus (by simpa using h)]
@@ -100,9 +100,11 @@ lemma diff_coe_circle (x : ℝ) :
 
 lemma diff_torusQuotient (x : ι → ℝ) :
     diff (torusQuotient (ι := ι)) x = ContinuousLinearMap.id ℝ _ := by
-  have he : (fun y : ι → ℝ => torusLog ((torusQuotient y : UnitAddTorus ι) - torusQuotient x)) =ᶠ[𝓝 x] fun y => y - x := by
+  have he : (fun y : ι → ℝ => torusLog ((torusQuotient y : UnitAddTorus ι) - torusQuotient x))
+    =ᶠ[𝓝 x] fun y => y - x := by
     filter_upwards [Metric.ball_mem_nhds x (show 0 < (1 : ℝ)/2 by norm_num)] with y hy
-    rw [← torusQuotient_sub, torusLog_torusQuotient (by simpa [Metric.mem_ball, dist_eq_norm] using hy)]
+    rw [← torusQuotient_sub, torusLog_torusQuotient (by simpa [Metric.mem_ball,
+      dist_eq_norm] using hy)]
   refine (diff_from_vector _ _).trans (he.fderiv_eq.trans ?_)
   rw [fderiv_sub_const, fderiv_fun_id]
 
@@ -133,16 +135,17 @@ lemma eventually_diff_coord_torus (x : UnitAddTorus ι) :
 lemma smooth_torusQuotient : Smooth n (torusQuotient (ι := ι)) :=
   smooth_pi.mpr fun i => smooth_coe_circle.comp (smooth_apply i)
 
-lemma smoothAt_coord_circle {x y : UnitAddCircle} (h : ‖y-x‖ < 1/2) : SmoothAt n (coord x) y :=
+lemma smoothAt_coord_circle {x y : UnitAddCircle} (h : ‖y - x‖ < 1 / 2) : SmoothAt n (coord x) y :=
   smoothWithin_coord_circle h
 
-lemma smoothAt_coord_torus {x y : UnitAddTorus ι} (h : ‖y-x‖ < 1/2) : SmoothAt n (coord x) y :=
+lemma smoothAt_coord_torus {x y : UnitAddTorus ι} (h : ‖y - x‖ < 1 / 2) : SmoothAt n (coord x) y :=
   smoothAt_pi.mpr fun i =>
-    (smoothAt_coord_circle (x := x i) ((norm_le_pi_norm (y-x) i).trans_lt h)).comp_of_eq (smooth_apply i y) rfl
+    (smoothAt_coord_circle (x := x i) ((norm_le_pi_norm (y-x) i).trans_lt h)).comp_of_eq
+      (smooth_apply i y) rfl
 
 variable {X : Type*} [TopologicalSpace X] [Space X] {s : Set X} {x : X}
 
-lemma smoothAt_circleLog {y : UnitAddCircle} (h : ‖y‖ < 1/2) : SmoothAt n circleLog y := by
+lemma smoothAt_circleLog {y : UnitAddCircle} (h : ‖y‖ < 1 / 2) : SmoothAt n circleLog y := by
   have he : circleLog = coord (0 : UnitAddCircle) := by funext; rw [coord_circle, sub_zero]
   rw [he]
   exact smoothAt_coord_circle (by simpa using h)
@@ -153,7 +156,7 @@ lemma SmoothWithin.circleLog_comp {f : X → UnitAddCircle} (hf : SmoothWithin n
     SmoothWithin n (fun y => circleLog (f y)) s x :=
   (smoothAt_circleLog h).comp_smoothWithin hf
 
-lemma smoothAt_torusLog {y : UnitAddTorus ι} (h : ‖y‖ < 1/2) : SmoothAt n torusLog y := by
+lemma smoothAt_torusLog {y : UnitAddTorus ι} (h : ‖y‖ < 1 / 2) : SmoothAt n torusLog y := by
   have he : torusLog = coord (0 : UnitAddTorus ι) := by funext; rw [coord_torus, sub_zero]
   rw [he]
   exact smoothAt_coord_torus (by simpa using h)
@@ -170,7 +173,8 @@ lemma SmoothWithin.coe_circle {f : X → ℝ} (hf : SmoothWithin n f s x) :
   smooth_coe_circle.comp_smoothWithin hf
 
 lemma localInverseAt_coe_circle (v : ℝ) :
-    LocalInverseAt n (fun v : ℝ => (v : UnitAddCircle)) (fun y => coord (v : UnitAddCircle) y + v) v where
+    LocalInverseAt n (fun v : ℝ => (v : UnitAddCircle)) (fun y => coord (v : UnitAddCircle) y
+      + v) v where
   smoothAt := smooth_coe_circle.smoothAt
   inv_smoothAt := (Smooth.of_contDiff (contDiff_id.add contDiff_const)).comp_smoothAt
     (smoothAt_coord_circle (by simp))
@@ -191,7 +195,8 @@ lemma SmoothWithin.torusQuotient_comp {f : X → ι → ℝ} (hf : SmoothWithin 
   smooth_torusQuotient.comp_smoothWithin hf
 
 lemma localInverseAt_torusQuotient (v : ι → ℝ) :
-    LocalInverseAt n (torusQuotient (ι := ι)) (fun y => coord (torusQuotient v : UnitAddTorus ι) y + v) v where
+    LocalInverseAt n (torusQuotient (ι := ι)) (fun y => coord (torusQuotient v
+      : UnitAddTorus ι) y + v) v where
   smoothAt := smooth_torusQuotient.smoothAt
   inv_smoothAt := (Smooth.of_contDiff (contDiff_id.add contDiff_const)).comp_smoothAt
     (smoothAt_coord_torus (by simp))
@@ -252,7 +257,8 @@ lemma SmoothWithin.add_circle {f g : X → UnitAddCircle} (hf : SmoothWithin n f
   obtain ⟨f, hf', rfl⟩ := hf.lift_circle
   obtain ⟨g, hg', rfl⟩ := hg.lift_circle
   simp_rw [← AddCircle.coe_add]
-  exact ((Smooth.of_contDiff (contDiff_fst.add contDiff_snd)).comp_smoothWithin (hf'.prodMk hg')).coe_circle
+  exact ((Smooth.of_contDiff (contDiff_fst.add contDiff_snd)).comp_smoothWithin (hf'.prodMk
+    hg')).coe_circle
 
 @[jet, aos]
 lemma SmoothWithin.neg_circle {f : X → UnitAddCircle} (hf : SmoothWithin n f s x) :
@@ -264,13 +270,15 @@ lemma SmoothWithin.neg_circle {f : X → UnitAddCircle} (hf : SmoothWithin n f s
 /-- Global lift smooth near one point (not assumed smooth elsewhere). -/
 @[aos A]
 lemma SmoothWithin.lift_torus {f : X → UnitAddTorus ι} (hf : SmoothWithin n f s x) :
-    ∃ g : X → ι → ℝ, SmoothWithin n g s x ∧ f = (fun y => (torusQuotient (g y) : UnitAddTorus ι)) := by
+    ∃ g : X → ι → ℝ, SmoothWithin n g s x ∧ f = (fun y => (torusQuotient (g y)
+      : UnitAddTorus ι)) := by
   refine ⟨fun y => coord (f x) (f y) + torusLog (f x), ?_, ?_⟩
   · exact (Smooth.of_contDiff (contDiff_id.add contDiff_const)).comp_smoothWithin
       ((smoothAt_coord_torus (by simp)).comp_smoothWithin hf)
   · funext y
     dsimp only
-    rw [coord_torus, torusQuotient_add, torusQuotient_torusLog, torusQuotient_torusLog, sub_add_cancel]
+    rw [coord_torus, torusQuotient_add, torusQuotient_torusLog, torusQuotient_torusLog,
+      sub_add_cancel]
 
 @[jet, aos]
 lemma SmoothWithin.add_torus {f g : X → UnitAddTorus ι} (hf : SmoothWithin n f s x)
@@ -279,7 +287,8 @@ lemma SmoothWithin.add_torus {f g : X → UnitAddTorus ι} (hf : SmoothWithin n 
   obtain ⟨f, hf', rfl⟩ := hf.lift_torus
   obtain ⟨g, hg', rfl⟩ := hg.lift_torus
   simp_rw [← torusQuotient_add]
-  exact ((Smooth.of_contDiff (contDiff_fst.add contDiff_snd)).comp_smoothWithin (hf'.prodMk hg')).torusQuotient_comp
+  exact ((Smooth.of_contDiff (contDiff_fst.add contDiff_snd)).comp_smoothWithin (hf'.prodMk
+    hg')).torusQuotient_comp
 
 @[jet, aos]
 lemma SmoothWithin.neg_torus {f : X → UnitAddTorus ι} (hf : SmoothWithin n f s x) :
@@ -336,7 +345,7 @@ lemma SmoothWithin.sum_torus {α : Type*} (t : Finset α) {f : α → X → Unit
     simp_rw [Finset.sum_insert hi]
     exact (hf i (by simp)).add_torus (ih fun j hj => hf j (Finset.mem_insert_of_mem hj))
 
-lemma localInverseAt_circleLog {x : UnitAddCircle} (h : ‖x‖ < 1/2) :
+lemma localInverseAt_circleLog {x : UnitAddCircle} (h : ‖x‖ < 1 / 2) :
     LocalInverseAt n circleLog (fun v : ℝ => (v : UnitAddCircle)) x where
   smoothAt := smoothAt_circleLog h
   inv_smoothAt := smooth_coe_circle.smoothAt
@@ -346,7 +355,7 @@ lemma localInverseAt_circleLog {x : UnitAddCircle} (h : ‖x‖ < 1/2) :
       (gt_mem_nhds (show ‖circleLog x‖ < 1/2 by simpa using h))] with y hy
     exact circleLog_coe hy
 
-lemma localInverseAt_coe_circle_circleLog {x : ℝ} (h : ‖x‖ < 1/2) :
+lemma localInverseAt_coe_circle_circleLog {x : ℝ} (h : ‖x‖ < 1 / 2) :
     LocalInverseAt n (fun v : ℝ => (v : UnitAddCircle)) circleLog x where
   smoothAt := smooth_coe_circle.smoothAt
   inv_smoothAt := smoothAt_circleLog (by rw [← abs_circleLog, circleLog_coe h]; exact h)
@@ -355,7 +364,7 @@ lemma localInverseAt_coe_circle_circleLog {x : ℝ} (h : ‖x‖ < 1/2) :
     exact circleLog_coe hy
   right := Eventually.of_forall coe_circleLog
 
-lemma localInverseAt_torusLog {x : UnitAddTorus ι} (h : ‖x‖ < 1/2) :
+lemma localInverseAt_torusLog {x : UnitAddTorus ι} (h : ‖x‖ < 1 / 2) :
     LocalInverseAt n torusLog (torusQuotient (ι := ι)) x where
   smoothAt := smoothAt_torusLog h
   inv_smoothAt := smooth_torusQuotient.smoothAt
@@ -365,7 +374,7 @@ lemma localInverseAt_torusLog {x : UnitAddTorus ι} (h : ‖x‖ < 1/2) :
       (gt_mem_nhds (show ‖torusLog x‖ < 1/2 by simpa using h))] with y hy
     exact torusLog_torusQuotient hy
 
-lemma localInverseAt_torusQuotient_torusLog {x : ι → ℝ} (h : ‖x‖ < 1/2) :
+lemma localInverseAt_torusQuotient_torusLog {x : ι → ℝ} (h : ‖x‖ < 1 / 2) :
     LocalInverseAt n (torusQuotient (ι := ι)) torusLog x where
   smoothAt := smooth_torusQuotient.smoothAt
   inv_smoothAt := smoothAt_torusLog (by rw [← norm_torusLog, torusLog_torusQuotient h]; exact h)
@@ -380,4 +389,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

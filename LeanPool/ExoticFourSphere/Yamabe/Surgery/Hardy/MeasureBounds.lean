@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Localization.PropagationDefs
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 
-namespace OAI
-
 /-!
 # Measure tools for Hardy transfer
 
@@ -20,7 +18,7 @@ the seam) will become the path parameter, and we sample the other three
 coordinates uniformly. Joining into bridges.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -197,7 +195,7 @@ variable {r L : ℝ}
 
 theorem distribution_prob (hr : 0 < r) : IsProbabilityMeasure (distribution r) := by
   constructor
-  rw [distribution, Measure.smul_apply, ← univ_prod_univ, prod_prod,
+  rw [distribution, smul_apply, ← univ_prod_univ, prod_prod,
     cuffMeasure, ← univ_prod_univ, prod_prod,
     UnitAddCircle.measure_univ, one_mul, mul_one, smul_eq_mul,
     intervalMeasure, restrict_apply_univ, Real.volume_Ioo, sub_zero,
@@ -290,4 +288,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

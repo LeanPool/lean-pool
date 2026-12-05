@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.BoundsLemmas
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.ShearFar
 
-namespace OAI
-
 /-! Pointwise toric bounds depend only on first jets. -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -97,9 +97,9 @@ end Yamabe.Surgery.ToricCorner
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Stability of the normalized shear strip
@@ -231,7 +231,8 @@ private theorem family_jet {σ : ℝ → ℝ} (hs : 0 < b.1) (hne : disp A b.1 1
   have hj : JetEq (slopeModel A b) σ (dev A 1) := by
     rw [dev_one]
     apply JetEq.of_deriv ((slopeModel_one _ _).trans hv) _ hd
-    simpa only [mul_one] using! (((hasDerivAt_id' (1+A)).sub_const (1+A)).const_mul b.2.1).const_add b.1
+    simpa only [mul_one] using! (((hasDerivAt_id' (1+A)).sub_const (1+A)).const_mul
+      b.2.1).const_add b.1
   let f (z : ℝ × Vec) := recipe A z.1 (cutoff b.2.2 z.2) 1 z.2
   have hf : ContDiffAt ℝ ∞ f (b.1,1) :=
     recipe_smooth contDiffAt_const contDiffAt_fst (by unfold cutoff; fun_prop)
@@ -264,4 +265,4 @@ end Yamabe.Surgery.ToricCorner.Shear
 
 end
 
-end OAI
+end ExoticFourSphere

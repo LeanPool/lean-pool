@@ -10,9 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Forms
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Forms
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.CalibrationTorsion
 
-/-! Twisted almost-Kähler data consist of a scalar weight and an orbit of forms under sign and phase changes. The orbit includes the Kähler form, a complex volume form and two torsion forms. -/
+/-! Twisted almost-Kähler data consist of a scalar weight and an orbit of forms under sign and
+phase changes. The orbit includes the Kähler form, a complex volume form and two torsion forms.
+-/
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Twisted almost-Kähler geometry: pointwise data
@@ -31,7 +33,6 @@ Together with positive scalar q these records form the geometry; they
 pull back strictly and suffice to recover α given β, in valid geometries.
 -/
 
-set_option autoImplicit false
 
 @[expose] public noncomputable section
 
@@ -41,7 +42,12 @@ open Complex (I)
 
 /-- Raw calibrated geometry at a point. -/
 @[ext] structure TwistedAlmostKahler (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] where
+  /-- Q of `TwistedAlmostKahler`, of type `ℝ`. -/
   q : ℝ
+  /--
+  Form orbit of `TwistedAlmostKahler`, of type
+  `Set (Alternating E ℝ 2 × Alternating E ℂ 2 × Alternating E ℂ 3 × Alternating E ℂ 3)`.
+  -/
   formOrbit : Set (Alternating E ℝ 2 × Alternating E ℂ 2 × Alternating E ℂ 3 × Alternating E ℂ 3)
 
 namespace TwistedAlmostKahler
@@ -139,4 +145,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,13 +9,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.ManifoldOrientation
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Form.ExteriorDerivative
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.Integral
 
-namespace OAI
-
 /-!
 # Integration of top forms: definitions
 
 Convert top forms to densities by multiplying by the orientation.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -50,4 +50,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

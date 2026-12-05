@@ -6,11 +6,11 @@ Authors: OpenAI
 module
 public import LeanPool.ExoticFourSphere.Yamabe.Dirac.MatterAdjoint
 
-namespace OAI
-
 /-!
 # The matter Clifford representation
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -46,4 +46,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

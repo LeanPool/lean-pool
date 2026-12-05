@@ -14,8 +14,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.MetricDensit
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SpaceLocalDiffeomorphism
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusCharts
 
-namespace OAI
-
 /-!
 # Metric and area identities on a pair of pants
 
@@ -35,6 +33,8 @@ after pinching, with `Klein.C` there replaced by some other constant.
 The reference metric has core volume 2π. The area form is a fixed symplectic
 form we retain throughout the metric modifications.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -94,4 +94,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

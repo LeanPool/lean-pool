@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Gauge.AffineAction
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 import Mathlib.Analysis.Calculus.MeanValue
 
-namespace OAI
-
 /-!
 # Smoothness and differential formulas for affine actions
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -105,7 +105,8 @@ variable [LieGroup G]
 
 theorem hasFDerivAt_velocity (x : E) :
     HasFDerivAt (fun ξ => a.act (Lie.exp G ξ) x) (a.velocity x) 0 :=
-  ((smooth_iff.mp (a.smooth_act.comp ((Lie.smooth_exp G).prodMk (smooth_const (y := x))))).differentiable
+  ((smooth_iff.mp (a.smooth_act.comp ((Lie.smooth_exp G).prodMk (smooth_const (y :=
+    x))))).differentiable
     (by simp) 0).hasFDerivAt
 
 theorem velocity_sub (x y : E) : a.velocity x - a.velocity y = a.d (x-y) := by
@@ -140,7 +141,8 @@ theorem hasDerivAt_exp_smul' (x : E) (ξ : Lie G) (t : ℝ) :
   have h := (a.hasFDerivAt_act (Lie.exp G (t • ξ)) _).comp_hasDerivAt 0
     (a.hasDerivAt_exp_smul x ξ)
   simpa only [Function.comp_apply, zero_smul, exp_zero, one_act, zero_add,
-    Lie.exp_add_smul, mul_act, ContinuousLinearEquiv.coe_coe] using hasDerivAt_iff_tendsto_slope_zero.mp h
+    Lie.exp_add_smul, mul_act, ContinuousLinearEquiv.coe_coe] using
+      hasDerivAt_iff_tendsto_slope_zero.mp h
 
 theorem velocity_eq_zero_iff (x : E) (ξ : Lie G) :
     a.velocity x ξ = 0 ↔ ∀ t : ℝ, a.act (Lie.exp G (t • ξ)) x = x := by
@@ -179,7 +181,8 @@ theorem velocity_add (x v : E) : a.velocity (x+v) = a.velocity x + a.d v := by
 theorem velocity_line (x y : E) (s : ℝ) :
     a.velocity ((1-s) • x + s • y) = (1-s) • a.velocity x + s • a.velocity y := by
   rw [sub_smul, one_smul, sub_add_eq_add_sub, add_sub_assoc, ← smul_sub,
-    velocity_add, ← SmoothRepresentation.dL_apply, map_smul, SmoothRepresentation.dL_apply, ← velocity_sub,
+    velocity_add, ← SmoothRepresentation.dL_apply, map_smul, SmoothRepresentation.dL_apply,
+      ← velocity_sub,
     smul_sub, sub_smul, one_smul, sub_add_eq_add_sub, add_sub_assoc]
 
 end AffineAction
@@ -229,7 +232,8 @@ theorem AffineAction.act_zero (a : AffineAction G E) (g : G) :
 theorem AffineAction.ext {a b : AffineAction G E} (h : ∀ g x, a.act g x = b.act g x) : a = b := by
   have sh : a.shift = b.shift := funext fun g => by
     rw [← AffineAction.act_zero, h, AffineAction.act_zero]
-  have lin : a.toSmoothRepresentation = b.toSmoothRepresentation := SmoothRepresentation.ext fun g x => by
+  have lin : a.toSmoothRepresentation = b.toSmoothRepresentation :=
+    SmoothRepresentation.ext fun g x => by
     simpa only [AffineAction.act, sh, add_left_inj] using h g x
   cases a; cases b; cases lin; cases sh; rfl
 
@@ -261,4 +265,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

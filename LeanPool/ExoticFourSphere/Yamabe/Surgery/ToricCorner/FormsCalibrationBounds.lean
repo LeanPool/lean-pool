@@ -11,7 +11,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.FormsCalibrat
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CalibrationAlmostKahlerData
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.CalibrationTorsion
 
-namespace OAI
+/-!
+# Toric Corner: Forms Calibration Bounds
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -35,17 +39,20 @@ lemma pform_bound (h : (f p).IsPositive) (a : Vec) :
     UnitBallBound (signedCalibration f p).metric (2 * (f p).angularNorm a) (pform a) := by
   rw [pform_frame h]
   exact (((e_bound f p).rePart.smul _).add ((f_bound f p).rePart.smul _)).mono
-    (by rw [mul_one, mul_one, two_mul]; exact add_le_add (h.first_le_angularNorm a) (h.second_le_angularNorm a))
+    (by rw [mul_one, mul_one, two_mul]; exact add_le_add (h.first_le_angularNorm a)
+      (h.second_le_angularNorm a))
 
 lemma tail_bound (h : (f p).IsPositive) (b : Vec) :
     UnitBallBound (signedCalibration f p).metric (2 * (f p).angularNorm b)
       ((Real.sqrt (f p).matrix.det)⁻¹ • (b 0 • (f p).z1 - b 1 • (f p).z0)) := by
   rw [curl_tail_frame h]
   exact (((f_bound f p).smul _).sub ((e_bound f p).smul _)).mono
-    (by rw [mul_one, mul_one, two_mul]; exact add_le_add (h.first_le_angularNorm b) (h.second_le_angularNorm b))
+    (by rw [mul_one, mul_one, two_mul]; exact add_le_add (h.first_le_angularNorm b)
+      (h.second_le_angularNorm b))
 
 lemma curl_bound (h : (f p).IsPositive) :
-    UnitBallBound (signedCalibration f p).metric (12 * normalizedCurl f p) ((f p).curlPiece (curlVec f p)) := by
+    UnitBallBound (signedCalibration f p).metric (12 * normalizedCurl f p) ((f p).curlPiece
+      (curlVec f p)) := by
   rw [MetricCoefficients.curlPiece, ← Alternating.scalarWedge_smul_right, dpdp_frame h]
   apply ((((e_bound f p).rePart.swedge (f_bound f p).rePart).smul _).swedge (tail_bound h _)).mono
   rw [abs_of_nonneg (by positivity), normalizedCurl]
@@ -62,12 +69,14 @@ lemma p_beta_bound (h : (f p).IsPositive) (a : Vec) :
   ring
 
 lemma n_bound (h : (f p).IsPositive) :
-    UnitBallBound (signedCalibration f p).metric (12 * (normalizedCurl f p + defectNorm f p)) ((f p).nPiece (defectVec f p) (curlVec f p)) := by
+    UnitBallBound (signedCalibration f p).metric (12 * (normalizedCurl f p
+      + defectNorm f p)) ((f p).nPiece (defectVec f p) (curlVec f p)) := by
   rw [mul_add, add_comm]
   exact (p_beta_bound h (defectVec f p)).add (curl_bound h)
 
 lemma bare_bound (h : (f p).IsPositive) :
-    UnitBallBound (signedCalibration f p).metric (12 * (normalizedCurl f p + defectNorm f p + logWeightGradientNorm f p))
+    UnitBallBound (signedCalibration f p).metric (12 * (normalizedCurl f p + defectNorm f p
+      + logWeightGradientNorm f p))
       ((f p).nPiece (defectVec f p) (curlVec f p) -
        (pform (slopeVec f p) ⋏ᵣ ((f p).firstForm ⋏ᵢ (f p).secondForm))) := by
   rw [mul_add]
@@ -77,9 +86,9 @@ end Yamabe.Surgery.ToricCorner.FrameCalculus
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 
@@ -100,7 +109,8 @@ variable {f : Vec → MetricCoefficients} {p : Vec}
 theorem signedCalibration_tau_p (h : (f p).IsPositive) :
     (signedCalibration f p).torsion.p ≤ 10000 * normalizedCurl f p := by
   have hb := curl_bound h
-  refine le_trans (SignedCalibration.torsion_p_le (recipe f p) (complex (pform (defectVec f p))) ?_) (scale hb.nonneg)
+  refine le_trans (SignedCalibration.torsion_p_le (recipe f p) (complex (pform (defectVec f p)))
+    ?_) (scale hb.nonneg)
   rw [complexWedge_complex_left, MetricCoefficients.nPiece, add_sub_cancel_left]
   exact hb
 
@@ -110,11 +120,12 @@ theorem signedCalibration_tau_norm (h : (f p).IsPositive) :
   exact (SignedCalibration.torsion_norm_le (recipe f p) hb).trans (scale hb.nonneg)
 
 theorem signedCalibration_tau_bare (h : (f p).IsPositive) :
-    (signedCalibration f p).torsion.bare ≤ 10000 * (normalizedCurl f p + defectNorm f p + logWeightGradientNorm f p) := by
+    (signedCalibration f p).torsion.bare ≤ 10000 * (normalizedCurl f p + defectNorm f p
+      + logWeightGradientNorm f p) := by
   have hb := bare_bound h
   exact (SignedCalibration.torsion_bare_le (recipe f p) hb).trans (scale hb.nonneg)
 
 end Yamabe.Surgery.ToricCorner
 
 end
-end OAI
+end ExoticFourSphere

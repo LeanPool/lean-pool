@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Identification
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Smoothness
 
-namespace OAI
-
 /-!
 # Smooth tubes and gluings
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -50,4 +50,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

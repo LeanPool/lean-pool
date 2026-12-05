@@ -9,12 +9,11 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.SurfaceSpin
 
 /-! Compact subsets of images of immersions. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles.SurfaceSpine
 open GeometricTopology.EmbeddedArc GeometricTopology.SmoothEmbedding
@@ -77,11 +76,13 @@ theorem graphNeighborhood_of_immersed (k : IsCompact W) (h : LocallyImmersed f W
  intro U N q t
  have r (x : W) :∃ V ∈ 𝓝 x.val, ExtendsArcs U N (f '' (W ∩ V)) := by
     obtain ⟨g, b, e⟩ := h x x.prop
-    have u : g⁻¹' N ∈ 𝓝 x.val := (b.smoothAt.continuousAt.eventually (q.openSet.eventually_mem (show g x.val ∈ N from
+    have u : g⁻¹' N ∈ 𝓝 x.val := (b.smoothAt.continuousAt.eventually (q.openSet.eventually_mem
+      (show g x.val ∈ N from
         t ⟨_, x.prop, e.eq_of_nhdsWithin x.prop⟩)))
     obtain ⟨L, l, m, p⟩ := b.embeddingOn_singleton.extends_to_open isCompact_singleton
     have z := l.inter (isOpen_interior (s := g⁻¹' N))
-    obtain ⟨S, v, d⟩ := ExtendsArcs.immersionAt q z ⟨m rfl, mem_interior_iff_mem_nhds.mpr u⟩ (p.mono inter_subset_left)
+    obtain ⟨S, v, d⟩ := ExtendsArcs.immersionAt q z ⟨m rfl, mem_interior_iff_mem_nhds.mpr u⟩
+      (p.mono inter_subset_left)
          (inter_subset_right.trans interior_subset)
     obtain ⟨Y, y, w⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp e
     refine ⟨S ∩ Y, inter_mem v y, d.mono ?_⟩
@@ -103,4 +104,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

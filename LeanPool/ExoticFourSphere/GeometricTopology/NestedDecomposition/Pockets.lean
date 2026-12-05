@@ -7,13 +7,17 @@ module
 
 public import LeanPool.ExoticFourSphere.GeometricTopology.NestedDecomposition.Contact
 
-namespace OAI
+/-!
+# Nested Decomposition: Pockets
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 namespace GeometricTopology.NestedDecomposition
-open _root_.OAI.GeometricTopology.Shrinking Set Function Topology TopologicalSpace Metric Filter
-set_option autoImplicit false
+open _root_.ExoticFourSphere.GeometricTopology.Shrinking Set Function Topology TopologicalSpace
+  Metric Filter
 noncomputable section
 open Classical
 attribute [local instance] propDecidable
@@ -50,12 +54,14 @@ include p
 theorem exists_contact (x : U) (h : x.val ∉ K) : ∃ y : U, y.val ∈ K ∧ y ∈ closure
     (ConfigurationFiber x) := by
   have i : (univ ∩ cK).Nonempty := by rw [univ_inter]; exact p.connected.1
-  obtain ⟨y,-, u, b⟩ := exists_accessible_point (p.closed.preimage continuous_subtype_val) isPreconnected_univ
+  obtain ⟨y,-, u, b⟩ := exists_accessible_point (p.closed.preimage continuous_subtype_val)
+    isPreconnected_univ
     (x := x) (mem_univ x) h i
   exact ⟨y, b, u⟩
 
 /-- The projection on *all* points of Y. -/
-def proj (y : Y) := if h : y ∈ K then f y else f (p.exists_contact ⟨y, p.compl_subset h⟩ h).choose.val
+def proj (y : Y) := if h : y ∈ K then f y else f (p.exists_contact ⟨y,
+  p.compl_subset h⟩ h).choose.val
 
 @[simp] theorem use_proj (x : Y) (h : x ∈ K) : p.proj x = f x := by simp [proj, h]
 
@@ -66,7 +72,8 @@ theorem projection_value {x y : U} (t : x.val ∉ K) (m : y ∈ closure (Configu
   exact front_const (f := f ∘ l) (K := cK) p.connected.2 (p.closed.preimage continuous_subtype_val)
     (p.cont.comp continuous_subtype_val.continuousOn (fun _ h => h)) (p.countable_frontier.mono (by
       rintro _ ⟨x, h, rfl⟩; exact ⟨x.val, ⟨mem_front_of_open p.openU h, x.prop⟩, rfl⟩))
-    isPreconnected_connectedComponentIn (connectedComponentIn_subset _ _) (p.exists_contact x t).choose_spec.2 m
+    isPreconnected_connectedComponentIn (connectedComponentIn_subset _ _) (p.exists_contact x
+      t).choose_spec.2 m
     (p.exists_contact x t).choose_spec.1 b
 
 theorem projection_eq {x y : U} (t : y ∈ ConfigurationFiber x) : p.proj x.val = p.proj y.val := by
@@ -117,13 +124,16 @@ theorem null_fibers [CompactSpace Y] (d : HasNullFibers (K.domRestrict f)) :
   have i : 0 < u := by unfold u; positivity
   let V := {x : Y | ∃ y ∈ K, dist x y < u ∧ f y = p.proj x}
   have W : V ∈ 𝓝ˢ K := mem_nhdsSet_iff_forall.mpr (by
-    intro x hx; filter_upwards [ball_mem_nhds x (half_pos i), p.at_design hx _ (ball_mem_nhds x (ε := u/2) (half_pos i))]
+    intro x hx; filter_upwards [ball_mem_nhds x (half_pos i), p.at_design hx _ (ball_mem_nhds x
+      (ε := u/2) (half_pos i))]
       with y d k
     obtain ⟨z, h, e⟩ := k
     exact ⟨z, h.1, (dist_triangle_right y z x).trans_lt ((add_halves u) ▸ add_lt_add d h.2), e⟩)
   have c : (p.proj '' (interior V)ᶜ).Finite := by
-    obtain ⟨t,-, H⟩ := isOpen_interior.isClosed_compl.isCompact.elim_nhds_subcover (fun y => p.proj ⁻¹' {p.proj y})
-      (fun x hx => (p.locallyConstant_off (notMem_subset (subset_interior_iff_mem_nhdsSet.mpr W) hx)).mono fun z h => h.symm)
+    obtain ⟨t,-, H⟩ := isOpen_interior.isClosed_compl.isCompact.elim_nhds_subcover (fun y =>
+      p.proj ⁻¹' {p.proj y})
+      (fun x hx => (p.locallyConstant_off (notMem_subset (subset_interior_iff_mem_nhdsSet.mpr W)
+        hx)).mono fun z h => h.symm)
     refine (t.finite_toSet.image p.proj).subset ?_
     rintro _ ⟨k, v, rfl⟩; obtain ⟨x, a, m⟩ := mem_iUnion₂.mp (H v); exact ⟨x, a, Eq.symm m⟩
   apply (c.union (d u i)).subset
@@ -141,4 +151,4 @@ end GeometricTopology.NestedDecomposition
 
 end
 
-end OAI
+end ExoticFourSphere

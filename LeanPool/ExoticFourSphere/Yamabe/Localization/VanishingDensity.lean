@@ -6,13 +6,11 @@ Authors: OpenAI
 module
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.SmallEnergyBounds
 
-namespace OAI
-
 /-!
 Small energy estimates imply vanishing integrals of the corresponding densities in the limit.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.Localization.Seam.Frontier
@@ -77,4 +75,4 @@ end Yamabe.Localization.Seam.Frontier
 
 end
 
-end OAI
+end ExoticFourSphere

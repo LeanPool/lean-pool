@@ -7,10 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.MomentMap.StabilizerDiagonal
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # Moment constraints in the companion calibration lemma
 
@@ -18,6 +14,10 @@ This module encodes the moment constraints m_H = n = 0 from the
 companion paper. It proves invariance of the constraints and of the
 squared B-moment under the special unitary basis changes used below.
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
 
 namespace Yamabe.MomentMap.Calibration
 
@@ -123,8 +123,10 @@ theorem constrained_turn (k : Fin 3) (g : SpecialUnitaryRotation) {v : Coefficie
       by_cases he : 1 = k
       · subst k
         fin_cases h <;>
-          simp [diagonalCoefficient, raise, lower, conjugate, conjugateBlock, generator, direction, hl]
-      · fin_cases h <;> simp [diagonalCoefficient, raise, lower, conjugate, generator, direction, he, hl]
+          simp [diagonalCoefficient, raise, lower, conjugate, conjugateBlock, generator,
+            direction, hl]
+      · fin_cases h <;> simp [diagonalCoefficient, raise, lower, conjugate, generator,
+        direction, he, hl]
     · simp [diagonalCoefficient, raise, lower, conjugate, conjugateBlock, generator, direction]
   · intro i
     have he := omega_constrained hv (conjugate k g.inv (generator i))
@@ -142,7 +144,8 @@ theorem bNormSq_turn (k : Fin 3) (g : SpecialUnitaryRotation) {v : CoefficientSp
   simp only [he, pairing_constrained hv]
   by_cases hk : 1 = k
   · subst k
-    simp [diagonalCoefficient, raise, lower, conjugate, conjugateBlock, direction, SpecialUnitaryRotation.inv]
+    simp [diagonalCoefficient, raise, lower, conjugate, conjugateBlock, direction,
+      SpecialUnitaryRotation.inv]
     linear_combination
       (value v (.inl (1, 0)) ^ 2 + 4 * value v (.inl (1, 1)) * value v (.inl (1, 2))) *
         ((g.a : ℂ) ^ 2 + g.b * conj g.b + 1) * g.det_eq_one
@@ -153,4 +156,4 @@ end Yamabe.MomentMap.Calibration
 
 end
 
-end OAI
+end ExoticFourSphere

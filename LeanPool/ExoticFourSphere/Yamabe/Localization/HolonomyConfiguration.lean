@@ -11,14 +11,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Pullback
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigFamilies
 import LeanPool.ExoticFourSphere.Yamabe.Localization.ParallelTransportFamily
 
-namespace OAI
+/-! # Gauge holonomy of configurations -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
 
 public section
-
-/-! # Gauge holonomy of configurations -/
 
 namespace Yamabe.Localization.Holonomy
 open scoped Yamabe.NormedInstances
@@ -52,7 +52,8 @@ theorem holonomy_actW
     {k : X → SpinGaugeGroup} (hk : SmoothOn 1 k s)
     {g : ℝ → GaugeGroup} (hg : ContinuousOn g (Icc 0 1))
     (hp : ∀ t ∈ Icc (0:ℝ) 1, AdjointGaugeGroup.proj (g t) = SpinGaugeGroup.adj (k (γ t))) :
-    holonomy ((1 : Bundle X SpinGaugeGroup).actWithin 1 k z s).A γ = g 1 * holonomy z.A γ * (g 0)⁻¹ := by
+    holonomy ((1 : Bundle X SpinGaugeGroup).actWithin 1 k z s).A γ = g 1 * holonomy z.A γ
+      * (g 0)⁻¹ := by
   rw [A_actW]
   exact holonomy_gaugeW hs (co_of_xo hz) hγ hm
     ((SpinGaugeGroup.adj.smooth.of_le le_top).comp_smoothOn hk) hg hp
@@ -90,7 +91,8 @@ variable {T : Type} [TopologicalSpace T] [Space T] {t : T}
 
 omit [FiniteDimensional ℝ E] in
 theorem continuousAt_holonomy_family
-    {A : T → X → TangentFiber X →L[ℝ] GaugeAlgebra} (h : ∀ x, (1 : Bundle X AdjointGaugeGroup).ConnectionFamilyAt 0 A t x)
+    {A : T → X → TangentFiber X →L[ℝ] GaugeAlgebra} (h : ∀ x, (1
+      : Bundle X AdjointGaugeGroup).ConnectionFamilyAt 0 A t x)
     {γ : T → ℝ → X} (hγ : SmoothOn 1 (Function.uncurry γ) (univ ×ˢ Icc 0 1)) :
     ContinuousAt (fun p => holonomy (A p) (γ p)) t :=
   continuousAt_pt (G := GaugeGroup) (A := A)
@@ -116,4 +118,4 @@ end Yamabe.Localization.Holonomy
 
 end
 end
-end OAI
+end ExoticFourSphere

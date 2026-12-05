@@ -9,13 +9,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.StackTowers
 
 /-! Changes of ambient coordinates for a finite tower. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -25,7 +24,8 @@ lemma FramedCircle.postcompose (g : FramedCircle) (h : IsDiffeomorphism f) : Has
     (f ∘ g.chart) := by
  have p := homotopicOn_star (convex_univ.starConvex (mem_univ (0 : complexTwoSpace)))
  exact (hasNullFrameLoop_iff_join g.diffeoOn.localDiffeoAt (fun _ _ => h.localDiffeoAt _)
-   ((NullhomotopicIn.to p.swap trivial).front g.continuous_circle.continuousOn (mapsTo_univ ..))).mpr g.nullFrameLoop
+   ((NullhomotopicIn.to p.swap trivial).front g.continuous_circle.continuousOn (mapsTo_univ
+     ..))).mpr g.nullFrameLoop
 
 def FramedCircle.map (g : FramedCircle) (h : IsDiffeomorphism f) : FramedCircle :=
     ⟨_, g.diffeoOn.join (h.diffeoOn univ) (mapsTo_univ ..), g.postcompose h⟩
@@ -94,7 +94,8 @@ lemma map_W (x : Tower) (h : IsDiffeomorphism f) : (x.map h).support = f '' x.su
    exact congrArg _ (Set.iUnion_congr ih)
 lemma map_interiorSupport (x : Tower) (h : IsDiffeomorphism f) :
     (x.map h).interiorSupport = f '' x.interiorSupport := by
- rw [interiorSupport, x.map_W, interiorSupport, image_sdiff h.bijective.1, FramedCircle.support, FramedCircle.support, x.map_attachingBoundary, image_comp]
+ rw [interiorSupport, x.map_W, interiorSupport, image_sdiff h.bijective.1, FramedCircle.support,
+   FramedCircle.support, x.map_attachingBoundary, image_comp]
 
 variable {x : Tower}
 lemma Admissible.admissible_image (o : x.Admissible) (h : IsDiffeomorphism f) :
@@ -113,7 +114,8 @@ lemma Admissible.admissible_image (o : x.Admissible) (h : IsDiffeomorphism f) :
      rw [map_interiorSupport]
      exact disjoint_image_of_injective h.bijective.1 (o.interior_disjoint i)
    intro i j k
-   rw [map_interiorSupport, map_interiorSupport]; exact disjoint_image_of_injective h.bijective.1 (o.apart k)
+   rw [map_interiorSupport, map_interiorSupport]; exact disjoint_image_of_injective
+     h.bijective.1 (o.apart k)
 
 lemma hasLevels_map {l} (t : x.HasLevels l) (h : IsDiffeomorphism f) : (x.map h).HasLevels l := by
  induction x generalizing l with
@@ -130,4 +132,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

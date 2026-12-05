@@ -11,15 +11,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerDef
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.DualityComponentsDefs
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.Forms
 
-namespace OAI
-
 /-!
 Data for the frame calculation. `Frame` describes an adapted frame
 locally presenting all matter, gauge and geometric fields. `FrameIdentitiesAt` at a
 point asks for exterior derivative identities there.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.Monopole.Defect.PointwiseIdentity
@@ -112,4 +110,4 @@ end Yamabe.Monopole.Defect.PointwiseIdentity
 
 end
 
-end OAI
+end ExoticFourSphere

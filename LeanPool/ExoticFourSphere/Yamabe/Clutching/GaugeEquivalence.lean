@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Continuity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Basic
 import Mathlib.Topology.UrysohnsLemma
 
-namespace OAI
-
 /-!
 # Filling respects and reflects equivalence
 
@@ -25,6 +23,8 @@ seam by matching values, and extend null maps from seam to right side using
 the tube.
 -/
 
+namespace ExoticFourSphere
+
 public section
 
 noncomputable section
@@ -35,7 +35,6 @@ namespace Yamabe.Clutching.MarkedFillings.SeamGluing
 
 open Yamabe.Manifolds Yamabe.TorusCap
 
-set_option autoImplicit false
 
 variable {A B X Y G H : Type*}
   [TopologicalSpace X] [Space X] [TopologicalSpace Y] [Space Y]
@@ -126,7 +125,8 @@ section
 
 variable {EX EG : Type*} [Model X EX] [NormedAddCommGroup EX] [NormedSpace ℝ EX]
   [Model G EG] [NormedAddCommGroup EG] [NormedSpace ℝ EG]
-  [RegularModel X 0] [RegularModel G 0] [Unparameterized X] [Unparameterized G] [LocallyCompactSpace X]
+  [RegularModel X 0] [RegularModel G 0] [Unparameterized X] [Unparameterized G]
+    [LocallyCompactSpace X]
 include EX EG
 
 omit [Group G] [SmoothGroup G] in
@@ -144,9 +144,11 @@ private theorem smoothBundleMap_zero_glue (hg : g.Regular) {P Q : Bundle X G} {f
     (hl : (P.pull g.left).SmoothBundleMap (Q.pull g.left) 0 (f ∘ g.left))
     (hr : (P.pull g.right).SmoothBundleMap (Q.pull g.right) 0 (f ∘ g.right)) :
     P.SmoothBundleMap Q 0 f := by
-  have hL := ho_descend (s := univ) hl.smoothBundleMapOn (hg.smoothOn_left.of_le le_top) (mapsTo_univ ..)
+  have hL := ho_descend (s := univ) hl.smoothBundleMapOn (hg.smoothOn_left.of_le le_top)
+    (mapsTo_univ ..)
     (fun _ h => g.left_leftInv h)
-  have hR := ho_descend (s := univ) hr.smoothBundleMapOn (hg.smoothOn_right.of_le le_top) (mapsTo_univ ..)
+  have hR := ho_descend (s := univ) hr.smoothBundleMapOn (hg.smoothOn_right.of_le le_top)
+    (mapsTo_univ ..)
     (fun _ h => g.right_rightInv h)
   intro x
   exact smoothAt_cover hg.closed_left hg.closed_right g.cover
@@ -172,8 +174,10 @@ omit [SmoothGroup G] in
 /-- On the seam, isomorphisms of the sides agree (when transported to whole)
 iff they have the same expression in tube frames. -/
 private theorem compare (y : Y) (k w : G) :
-    (Q.identifyLeft (g.leftTube.centralSlice y))⁻¹ * k * P.identifyLeft (g.leftTube.centralSlice y) =
-      (Q.identifyRight (g.rightTube.centralSlice y))⁻¹ * w * P.identifyRight (g.rightTube.centralSlice y) ↔
+    (Q.identifyLeft (g.leftTube.centralSlice y))⁻¹ * k * P.identifyLeft (g.leftTube.centralSlice
+      y) =
+      (Q.identifyRight (g.rightTube.centralSlice y))⁻¹ * w * P.identifyRight
+        (g.rightTube.centralSlice y) ↔
     (Q.left.frame (0,y))⁻¹ * k * P.left.frame (0,y) =
       (P.right.frame (0,y))⁻¹ * w * P.right.frame (0,y) := by
   have he := hq.right_frame _ (g.rightTube.centralSlice_domain y)
@@ -181,9 +185,11 @@ private theorem compare (y : Y) (k w : G) :
   -- Rewrite the second right frame value and the first one differently
   have hr :
       (P.right.frame (0,y))⁻¹ * w * P.right.frame (0,y) =
-      (Q.identifyRight (g.rightTube.centralSlice y) * Q.whole.frame (0,y))⁻¹ * w * (P.identifyRight (g.rightTube.centralSlice y) * P.whole.frame (0,y)) := by
+      (Q.identifyRight (g.rightTube.centralSlice y) * Q.whole.frame (0,y))⁻¹ * w
+        * (P.identifyRight (g.rightTube.centralSlice y) * P.whole.frame (0,y)) := by
     simp only [Tube.centralSlice, he, hp.right_frame _ (g.rightTube.centralSlice_domain y)]
-  rw [hr, ← hq.left_frame _ (g.leftTube.centralSlice_domain y), ← hp.left_frame _ (g.leftTube.centralSlice_domain y)]
+  rw [hr, ← hq.left_frame _ (g.leftTube.centralSlice_domain y), ← hp.left_frame _
+    (g.leftTube.centralSlice_domain y)]
   have calc_iff (a b c d e f : G) :
       a⁻¹ * k * b = c⁻¹ * w * d ↔
       (a * e)⁻¹ * k * (b * f) = (c * e)⁻¹ * w * (d * f) := by
@@ -201,15 +207,18 @@ theorem whole_left (hg : g.Regular) {f : X → G}
     (hf : P.whole.bundle.SmoothBundleMap Q.whole.bundle 0 f ∧ ∀ x, ρ (f x) = 1)
     (hn : HomotopicToOne (fun b => Q.identifyRight b * f (g.right b) * (P.identifyRight b)⁻¹)) :
     ∃ k, (P.left.bundle.SmoothBundleMap Q.left.bundle 0 k ∧ ∀ a, ρ (k a) = 1) ∧
-      HomotopicToOne (fun y => (Q.left.frame (0,y))⁻¹ * k (g.leftTube.centralSlice y) * P.left.frame (0,y)) := by
+      HomotopicToOne (fun y => (Q.left.frame (0,y))⁻¹ * k (g.leftTube.centralSlice y)
+        * P.left.frame (0,y)) := by
   let k (a : A) := Q.identifyLeft a * f (g.left a) * (P.identifyLeft a)⁻¹
   let w (b : B) := Q.identifyRight b * f (g.right b) * (P.identifyRight b)⁻¹
   refine ⟨k, ⟨?_, fun a => ?_⟩, ?_⟩
   · exact ((hq.regular_left_map.of_le le_top).mul (hf.1.pull (hg.smooth_left.of_le le_top))).mul
       (hp.regular_left_map.of_le le_top).inv
-  · have he : ρ (P.identifyLeft a) = ρ (Q.identifyLeft a) := congrFun (congrArg BundleGluing.identifyLeft hρ) a
+  · have he : ρ (P.identifyLeft a) = ρ (Q.identifyLeft a) := congrFun (congrArg
+    BundleGluing.identifyLeft hρ) a
     simp [k, hf.2, he]
-  · apply (nil_conj (hn.comp hg.regular_rightTube.smooth_centralSlice.continuous) (cont_cap hp triv).inv).congr
+  · apply (nil_conj (hn.comp hg.regular_rightTube.smooth_centralSlice.continuous) (cont_cap hp
+    triv).inv).congr
     intro y
     simp only [Pi.inv_apply, inv_inv]
     refine ((compare hp hq cap y (k _) (w (g.rightTube.centralSlice y))).mp ?_).symm
@@ -223,10 +232,13 @@ values on the seam agree with it after transporting both to whole. -/
 private theorem choose_right (hg : g.Regular)
     {lift : H → G} (hc : Continuous lift) (hl : ∀ z, ρ (lift z) = z)
     {k : A → G} (hk : ∀ a, ρ (k a) = 1)
-    (hn : HomotopicToOne (fun y => (Q.left.frame (0,y))⁻¹ * k (g.leftTube.centralSlice y) * P.left.frame (0,y))) :
+    (hn : HomotopicToOne (fun y => (Q.left.frame (0, y))⁻¹ * k (g.leftTube.centralSlice y)
+      * P.left.frame (0, y))) :
     ∃ w : B → G, HomotopicToOne w ∧ (∀ b, ρ (w b) = 1) ∧
-      ∀ y, (Q.identifyLeft (g.leftTube.centralSlice y))⁻¹ * k (g.leftTube.centralSlice y) * P.identifyLeft (g.leftTube.centralSlice y) =
-        (Q.identifyRight (g.rightTube.centralSlice y))⁻¹ * w (g.rightTube.centralSlice y) * P.identifyRight (g.rightTube.centralSlice y) := by
+      ∀ y, (Q.identifyLeft (g.leftTube.centralSlice y))⁻¹ * k (g.leftTube.centralSlice y)
+        * P.identifyLeft (g.leftTube.centralSlice y) =
+        (Q.identifyRight (g.rightTube.centralSlice y))⁻¹ * w (g.rightTube.centralSlice y)
+          * P.identifyRight (g.rightTube.centralSlice y) := by
   obtain ⟨w, hw, hwρ, hwe⟩ := extend_nil_over hg.regular_rightTube ρ hc hl
     (nil_conj hn (cont_cap hp triv)) (by
       intro y
@@ -241,7 +253,8 @@ variable [LocallyCompactSpace X]
 variable {EX EG EB : Type*} [Model X EX] [NormedAddCommGroup EX] [NormedSpace ℝ EX]
   [Model G EG] [NormedAddCommGroup EG] [NormedSpace ℝ EG]
   [Model B EB] [NormedAddCommGroup EB] [NormedSpace ℝ EB]
-  [RegularModel X 0] [RegularModel G 0] [RegularModel B 0] [Unparameterized X] [Unparameterized G] [Unparameterized B]
+  [RegularModel X 0] [RegularModel G 0] [RegularModel B 0] [Unparameterized X] [Unparameterized
+    G] [Unparameterized B]
 include EX EG EB
 
 omit [SmoothGroup H] in
@@ -249,7 +262,8 @@ omit [SmoothGroup H] in
 theorem left_whole (hg : g.Regular)
     {lift : H → G} (hc : Continuous lift) (hl : ∀ z, ρ (lift z) = z)
     {k : A → G} (hk : P.left.bundle.SmoothBundleMap Q.left.bundle 0 k ∧ ∀ a, ρ (k a) = 1)
-    (hn : HomotopicToOne (fun y => (Q.left.frame (0,y))⁻¹ * k (g.leftTube.centralSlice y) * P.left.frame (0,y))) :
+    (hn : HomotopicToOne (fun y => (Q.left.frame (0, y))⁻¹ * k (g.leftTube.centralSlice y)
+      * P.left.frame (0, y))) :
     ∃ f, (P.whole.bundle.SmoothBundleMap Q.whole.bundle 0 f ∧ ∀ x, ρ (f x) = 1) ∧
       HomotopicToOne (fun b => Q.identifyRight b * f (g.right b) * (P.identifyRight b)⁻¹) := by
   obtain ⟨w, hw, hwρ, hwe⟩ := choose_right hp hq cap triv ρ hρ hg hc hl hk.2 hn
@@ -268,9 +282,11 @@ theorem left_whole (hg : g.Regular)
     exact ((hq.regular_right_map.of_le le_top).inv.mul hs).mul (hp.regular_right_map.of_le le_top)
   · intro x
     rcases g.cases x with ⟨a,rfl⟩ | ⟨b,rfl⟩
-    · have he : ρ (P.identifyLeft a) = ρ (Q.identifyLeft a) := congrFun (congrArg BundleGluing.identifyLeft hρ) a
+    · have he : ρ (P.identifyLeft a) = ρ (Q.identifyLeft a) := congrFun (congrArg
+      BundleGluing.identifyLeft hρ) a
       simp [fl, k', hk.2, he]
-    · have he : ρ (P.identifyRight b) = ρ (Q.identifyRight b) := congrFun (congrArg BundleGluing.identifyRight hρ) b
+    · have he : ρ (P.identifyRight b) = ρ (Q.identifyRight b) :=
+      congrFun (congrArg BundleGluing.identifyRight hρ) b
       simp [fr, w', hwρ, he]
   · intro b
     simp [fr, w', mul_assoc]
@@ -281,4 +297,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

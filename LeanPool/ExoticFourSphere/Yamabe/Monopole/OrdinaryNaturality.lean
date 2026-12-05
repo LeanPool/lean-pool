@@ -14,9 +14,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.SolderConnection
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeActions
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinFull
 
-namespace OAI
-
 /-! # Naturality of ordinary equations -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -53,7 +53,8 @@ theorem pull_ordinary {P : Bundle Y SO4} {θ : Solder Y E4}
     (hf : Smooth 2 f) (hi : ∀ x, (diff f x).IsInvertible)
     (hP : P.Regular 1) (hθ : P.SmoothSolder 1 θ) :
     (ordinary P θ).pull f = ordinary (P.pull f) (Solder.pull f θ) :=
-  agreesOn_univ.mp <| pullW_ordinaryW uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ hf.smoothOn (mapsTo_univ _ _)
+  agreesOn_univ.mp <| pullW_ordinaryW uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ
+    hf.smoothOn (mapsTo_univ _ _)
     (fun _ _ => hi _) hP.regularOn (fun _ _ => hθ _)
 
 variable {P Q : Bundle X SO4} {a : X → SO4} {θ : Solder X E4}
@@ -66,16 +67,18 @@ theorem frameW_ordinaryW (hs : UniqueDiffOnLeaves s)
    fun x hx => (Solder.leviCivitaWithin_rotate SO4.full hx hs
      (hP x hx) (hQ x hx) (hθ x hx) (ha x hx)).symm,
    fun _ _ => Prescription.rotate_eq_self
-     (ρ := SpinGaugeGroup.pos) (σ := SpinGaugeGroup.selfDual) (f := Spinor.moment) SpinGaugeGroup.moment_pos _⟩
+     (ρ := SpinGaugeGroup.pos) (σ := SpinGaugeGroup.selfDual) (f :=
+       Spinor.moment) SpinGaugeGroup.moment_pos _⟩
 
 theorem frame_ordinary (hP : P.Regular 1) (hQ : Q.Regular 1)
     (ha : P.SmoothBundleMap Q 1 a) (hθ : P.SmoothSolder 1 θ) :
     (ordinary P θ).frame P Q a = ordinary Q (θ.rotate a) :=
-  agreesOn_univ.mp <| frameW_ordinaryW uniqueDiffOnLeaves_univ hP.regularOn hQ.regularOn ha.smoothBundleMapOn (fun _ _ => hθ _)
+  agreesOn_univ.mp <| frameW_ordinaryW uniqueDiffOnLeaves_univ hP.regularOn hQ.regularOn
+    ha.smoothBundleMapOn (fun _ _ => hθ _)
 
 end Monopole.Equation
 end Yamabe
 
 end
 
-end OAI
+end ExoticFourSphere

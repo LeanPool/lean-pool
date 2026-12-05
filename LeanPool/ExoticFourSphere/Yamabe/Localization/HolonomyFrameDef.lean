@@ -10,11 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Localization.HolonomyDef
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Pullback
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Metric
 
-namespace OAI
-
 /-!
 # Frames for holonomy tests
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -78,4 +78,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -20,12 +20,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevSections
 import LeanPool.ExoticFourSphere.Analysis.Fredholm.CompactOperators
 import LeanPool.ExoticFourSphere.Yamabe.Elliptic.FredholmAlternative
 
-namespace OAI
-
 /-!
 Global regularity and the Fredholm alternative follow from the estimates for the shifted
 Laplacian.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -58,7 +58,8 @@ section
 include hD hP hQ
 
 omit [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] hP
+    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ V]
+      [FiniteDimensional ℝ W] hP
     hQ [MeasurableSpace X] [BorelSpace X] in
 public theorem mem_smoothKernel {u : X → V} :
     u ∈ smoothKernel P D ↔ P.SmoothSection ⊤ u ∧ D u = 0 := by
@@ -118,13 +119,17 @@ theorem smooth_of_all {u : X → V} (hu : ∀ (m : ℕ) [HighOrder m], P.Sobolev
 
 include hD hQ
 
-omit [DimensionLEFour E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X]
-    [FiniteDimensional ℝ W] hQ [MeasurableSpace X] [BorelSpace X] [CompactSpace X] [Boundaryless X] in
+omit [DimensionLEFour E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
+  [Unparameterized X]
+    [FiniteDimensional ℝ W] hQ [MeasurableSpace X] [BorelSpace X] [CompactSpace X] [Boundaryless
+      X] in
 theorem c1_section_apply {u : X → V} (hu : P.SmoothSection 2 u) : Q.SmoothSection 1 (D u) :=
   fun x => hD.regular hP (hu x)
 
-omit [DimensionLEFour E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X]
-    [FiniteDimensional ℝ W] hQ [MeasurableSpace X] [BorelSpace X] [CompactSpace X] [Boundaryless X] in
+omit [DimensionLEFour E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
+  [Unparameterized X]
+    [FiniteDimensional ℝ W] hQ [MeasurableSpace X] [BorelSpace X] [CompactSpace X] [Boundaryless
+      X] in
 theorem continuous_section_apply {u : X → V} (hu : P.SmoothSection 1 u) : Q.SmoothSection 0 (D u) :=
   fun x => hD.regular hP (hu x)
 
@@ -144,7 +149,8 @@ variable (hg : g.SmoothMetric ⊤) (hh : P.SmoothFiberMetric ⊤ h)
 
 -- Use explicit parameters for defs.
 def functional (hP : P.Regular ⊤) (hg : g.SmoothMetric ⊤) (hh : P.SmoothFiberMetric ⊤ h)
-    (m : ℕ) [HighOrder m] {u : X → V} (hu : P.SmoothSection 0 u) : Module.Dual ℝ (P.SobolevSections m) where
+    (m : ℕ) [HighOrder m] {u : X → V} (hu : P.SmoothSection 0 u)
+      : Module.Dual ℝ (P.SobolevSections m) where
   toFun v := l2Pairing g h u v
   map_add' v w := l2Pairing_add_right hg hP hh hu (cont0 hP v) (cont0 hP w)
   map_smul' t v := l2Pairing_smul_right g h t u v
@@ -165,8 +171,10 @@ theorem l2Pairing_self_nonneg (hg : g.SmoothMetric ⊤) (hP : P.Regular ⊤)
   · rw [h, l2Pairing_zero_right]
   · exact (l2Pairing_self_pos hg hP hh hu h).le
 
-omit E [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [DimensionLEFour E]
-    [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤]
+omit E [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [DimensionLEFour E]
+    [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X]
+      [RegularModel X ⊤]
     [FiniteDimensional ℝ V] [MeasurableSpace X] [BorelSpace X] [CompactSpace X] [Boundaryless X] in
 theorem gram (hh : P.SmoothFiberMetric ⊤ h) (x : X) : IsGram (h x) :=
   (hh x).2.self_of_nhdsWithin (Set.mem_insert _ _)
@@ -243,7 +251,8 @@ variable {B : (X → V) → X → W} {B' : (X → W) → X → V}
 
 include a b
 
-omit [DimensionLEFour E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X]
+omit [DimensionLEFour E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
+  [Unparameterized X]
     [MeasurableSpace X] [BorelSpace X] [CompactSpace X] [Boundaryless X] in
 theorem transpose_param
     (hs : ∀ x ξ v (t : ℝ), 0 ≤ t → (0 < t ∨ ξ ≠ 0) →
@@ -261,7 +270,8 @@ theorem transpose_param
 
 omit [DimensionLEFour E] [LocallyCompactSpace X] in
 theorem transpose_l2Pairing (t : ℝ) {u v : X → V}
-    (hu : P.SmoothSection 1 u) (hdu : Q.SmoothSection 1 (D u)) (hv : P.SmoothSection 1 v) (hbv : Q.SmoothSection 1 (B v)) :
+    (hu : P.SmoothSection 1 u) (hdu : Q.SmoothSection 1 (D u)) (hv : P.SmoothSection 1 v) (hbv
+      : Q.SmoothSection 1 (B v)) :
     l2Pairing g h u (B' (B v) + t • v) = l2Pairing g h v (D' (D u) + t • u) := by
   rw [energy_aux a t hu hv hbv, energy_aux b t hv hu hdu,
       l2Pairing_comm g a.hk, l2Pairing_comm g a.hh]
@@ -362,7 +372,8 @@ include hinj
 
 /-! ## Fredholm alternative -/
 
-omit [DimensionLEFour E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X]
+omit [DimensionLEFour E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
+  [Unparameterized X]
     [FiniteDimensional ℝ W] [MeasurableSpace X] [BorelSpace X] [CompactSpace X] [Boundaryless X] in
 theorem parameter (x : X) (ξ : E →L[ℝ] ℝ) (v : V) (t : ℝ) (ht : 0 ≤ t)
     (hcond : 0 < t ∨ ξ ≠ 0) (heq : t • v = σ' x ξ (σ x ξ v)) : v = 0 := by
@@ -409,7 +420,8 @@ theorem alternative (m : ℕ) [HighOrder m] (t : ℝ) :
     apply HilbertSections.val_injective
     exact functional_injective hA.hP hA.hg hA.hh (cont0 hA.hP u) (cont0 hA.hP v) he
   symmetry u v := by
-    change l2Pairing g h u (sobolevLaplacian m P Q D D' t v) = l2Pairing g h v (sobolevLaplacian m P Q D D' t u)
+    change l2Pairing g h u (sobolevLaplacian m P Q D D' t v) = l2Pairing g h v (sobolevLaplacian
+      m P Q D D' t u)
     rw [sobolevLaplacian_val hA, sobolevLaplacian_val hA]
     exact symmetry hA t
       (cont1 hA.hP u) (c1_section_apply hA.op hA.hP (cont2 hA.hP u))
@@ -570,7 +582,8 @@ section
 
 include hA hbij
 
-omit [DimensionLEFour E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X]
+omit [DimensionLEFour E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
+  [Unparameterized X]
     [MeasurableSpace X] [BorelSpace X] [CompactSpace X] [Boundaryless X] in
 theorem dual_injective : ∀ x ξ, ξ ≠ 0 → Injective (σ' x ξ) :=
   fun x ξ hξ => ((hA.symbol_bijective_iff x ξ).mp (hbij x ξ hξ)).injective
@@ -612,7 +625,8 @@ public theorem solvable_iff {f : X → W} (hf : Q.SmoothSection ⊤ f) :
       (fun x ξ hξ => (hbij x ξ hξ).injective) (cont1 hA.hP u) (he ▸ hf), he⟩
 
 public theorem finrank_coker (m : ℕ) [HighOrder m] :
-    finrank ℝ (Q.SobolevSections m ⧸ (sobolevOperator m P Q D).range) = finrank ℝ (smoothKernel Q D') := by
+    finrank ℝ (Q.SobolevSections m ⧸ (sobolevOperator m P Q D).range)
+      = finrank ℝ (smoothKernel Q D') := by
   rw [range hA hbij]
   have hi := dual_injective hA hbij
   obtain ⟨e⟩ := ker_equiv hA.op' hA.hQ
@@ -650,7 +664,8 @@ public theorem regularity_bijective {m : ℕ} [HighOrder m] {u : X → V} (hu : 
     rw [hD.sub (hu x) (hv x), he', sub_self]
     rfl
   have hs : P.SmoothSection ⊤ (u - v.val) := smooth_of hD hP hQ
-    (fun x ξ hξ => (hbij x ξ hξ).injective) (hu.sub hv) (by rw [hz]; exact Bundle.smoothSection_zero)
+    (fun x ξ hξ => (hbij x ξ hξ).injective) (hu.sub hv) (by rw [hz]; exact
+      Bundle.smoothSection_zero)
   let w : P.SobolevSections (m+1) := ⟨u - v.val, hs.sob hP⟩
   have he'' : (w + v).val = u := sub_add_cancel ..
   rw [← he'']
@@ -660,4 +675,4 @@ end Yamabe.Elliptic.Fredholm
 
 end
 
-end OAI
+end ExoticFourSphere

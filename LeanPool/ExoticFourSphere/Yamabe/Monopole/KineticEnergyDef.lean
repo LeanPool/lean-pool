@@ -8,14 +8,14 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Operator
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.Forms
 
-namespace OAI
-
 /-!
 # Kinetic energy density
 
 Squared Hilbert–Schmidt norm of spinor covariant derivative, expressed in
 solder orthonormal frame.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -31,7 +31,8 @@ def kinW (q : Equation X) (B : Bundle X SpinGaugeGroup) (z : Configuration X) (s
   ∑ i, ‖q.nablaW B z.A z.v s x (q.solderForm.frame x i)‖ ^ 2
 
 /-- Kinetic energy density. -/
-abbrev kineticDensity (q : Equation X) (B : Bundle X SpinGaugeGroup) (z : Configuration X) : X → ℝ :=
+abbrev kineticDensity (q : Equation X) (B : Bundle X SpinGaugeGroup) (z : Configuration X) : X →
+  ℝ :=
   q.kinW B z Set.univ
 
 theorem kinW_nonneg (q : Equation X) (B : Bundle X SpinGaugeGroup) (z : Configuration X)
@@ -48,4 +49,4 @@ end Yamabe.Monopole.Equation
 
 end
 
-end OAI
+end ExoticFourSphere

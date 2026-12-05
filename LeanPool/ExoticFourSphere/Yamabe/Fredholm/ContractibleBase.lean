@@ -8,13 +8,13 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.ContinuousTransport
 public import Mathlib.Analysis.Convex.Contractible
 
-namespace OAI
-
 /-!
 # More sign local system tools
 
 In particular, any coherent system admits sections over contractible spaces.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -101,7 +101,8 @@ end
 theorem Coherent.pathTransport_map (hd : D.Coherent) (hd' : D'.Coherent)
     {f : I → B} {g : I → B'} (hc : Continuous f) (hf : ∀ t, D.admissible (f t))
     (m : ∀ t, P (f t) → Q (g t))
-    (hm : ∀ s, D.ContinuousSection f s → D'.ContinuousSection g (fun t => m t (s t))) (o : P (f 0)) :
+    (hm : ∀ s, D.ContinuousSection f s → D'.ContinuousSection g (fun t => m t (s t))) (o
+      : P (f 0)) :
     D'.pathTransport g (m 0 o) = m 1 (D.pathTransport f o) := by
   obtain ⟨s,hs,rfl⟩ := lift hd f hc hf 0 o
   rw [hs.along hd]
@@ -130,7 +131,8 @@ theorem Coherent.segmentTransport_map [AddCommGroup B'] [Module ℝ B']
     (hg : ∀ t, g t = segmentAt (g 0) (g 1) t)
     (h : ∀ t, D.admissible (f t))
     (m : ∀ t, P (f t) → Q (g t))
-    (hm : ∀ s, D.ContinuousSection f s → D'.ContinuousSection g (fun t => m t (s t))) (o : P (f 0)) :
+    (hm : ∀ s, D.ContinuousSection f s → D'.ContinuousSection g (fun t => m t (s t))) (o
+      : P (f 0)) :
     D'.segmentTransport (g 0) (g 1) (m 0 o) = m 1 (D.segmentTransport (f 0) (f 1) o) := by
   have hc : Continuous f := by rw [funext hf]; exact mixI_continuous _ _
   obtain ⟨s,hs,rfl⟩ := lift hd f hc h 0 o
@@ -138,12 +140,14 @@ theorem Coherent.segmentTransport_map [AddCommGroup B'] [Module ℝ B']
   exact (hm s hs).segmentTransport_apply hd' hg
 
 theorem Coherent.segmentTransport_symm (hd : D.Coherent) {a b : B}
-    (h : ∀ t, D.admissible (segmentAt a b t)) : D.segmentTransport b a = (D.segmentTransport a b).symm := by
+    (h : ∀ t, D.admissible (segmentAt a b t)) : D.segmentTransport b a
+      = (D.segmentTransport a b).symm := by
   let f := segmentAt a b
   have hf : ∀ t, f t = segmentAt (f 0) (f 1) t := by simp [f]
   obtain ⟨s,hs,_⟩ := lift hd f (mixI_continuous ..) h 0 Classical.ofNonempty
   have hr : D.segmentTransport (f 1) (f 0) (s 1) = s 0 := by
-    suffices D.segmentTransport (f (σ 0)) (f (σ 1)) (s (σ 0)) = s (σ 1) by rwa [symm_zero, symm_one] at this
+    suffices D.segmentTransport (f (σ 0)) (f (σ 1)) (s (σ 0)) = s (σ 1) by rwa [symm_zero,
+      symm_one] at this
     refine (hs.comp continuous_symm).segmentTransport_apply hd ?_
     intro t
     simp only [f, symm_zero, symm_one, mixI_zero, mixI_one]
@@ -151,11 +155,12 @@ theorem Coherent.segmentTransport_symm (hd : D.Coherent) {a b : B}
   suffices D.segmentTransport (f 1) (f 0) = (D.segmentTransport (f 0) (f 1)).symm by
     unfold f at this
     rwa [mixI_zero,mixI_one] at this
-  exact SignEquiv.ext_at (s 1) ((SignEquiv.eq_symm_apply _).mpr (by rw [hr, hs.segmentTransport_apply hd hf]))
+  exact SignEquiv.ext_at (s 1) ((SignEquiv.eq_symm_apply _).mpr (by rw [hr,
+    hs.segmentTransport_apply hd hf]))
 
 end SignBundle
 end Yamabe.Fredholm
 
 end
 
-end OAI
+end ExoticFourSphere

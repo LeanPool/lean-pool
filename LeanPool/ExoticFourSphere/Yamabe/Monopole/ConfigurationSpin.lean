@@ -6,7 +6,11 @@ Authors: OpenAI
 module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.GaugeIsomorphisms
 
-namespace OAI
+/-!
+# Monopole: Configuration Spin
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -79,7 +83,8 @@ variable (S : Bundle X Spin4) (R : Bundle X GaugeGroup) (B : Bundle X SpinGaugeG
 @[simp] theorem rotationBundle_spinCombine : (S.spinCombine R).rotationBundle = S.spinRot := by
   ext; simp
 
-@[simp] theorem adjointGaugeBundle_spinCombine : (S.spinCombine R).adjointGaugeBundle = R.push AdjointGaugeGroup.proj := by
+@[simp] theorem adjointGaugeBundle_spinCombine : (S.spinCombine R).adjointGaugeBundle
+  = R.push AdjointGaugeGroup.proj := by
   ext; simp
 
 theorem one_spinCombine : spinCombine 1 R = R.push SpinGaugeGroup.gauge := by
@@ -141,7 +146,8 @@ theorem smoothFrameWithin_spinCombine (ha : S.SmoothFrameWithin n a s x) :
 
 @[aos]
 theorem smoothBundleMapWithin_spinCombine (ha : S.SmoothBundleMapWithin S' n a s x) :
-    (S.spinCombine R).SmoothBundleMapWithin (S'.spinCombine R') n (fun y => SpinGaugeGroup.proj (a y, g y)) s x ↔
+    (S.spinCombine R).SmoothBundleMapWithin (S'.spinCombine R') n (fun y =>
+      SpinGaugeGroup.proj (a y, g y)) s x ↔
     R.SmoothBundleMapWithin R' n g s x := by
   simp only [SmoothBundleMapWithin, frame_spinCombine, ← map_inv, ← map_mul]
   exact SpinGaugeGroup.sw_proj_pair ha.smoothWithin
@@ -181,18 +187,22 @@ theorem RegularWithin.push_vert (hB : B.RegularWithin n s x) (h : B.rotationBund
 
 @[aos]
 theorem smoothBundleMapWithin_spinCombine_gauge (S : Bundle X Spin4) :
-    (S.spinCombine R).SmoothBundleMapWithin (S.spinCombine R') n (SpinGaugeGroup.gauge ∘ g) s x ↔ R.SmoothBundleMapWithin R' n g s x := by
+    (S.spinCombine R).SmoothBundleMapWithin (S.spinCombine R') n (SpinGaugeGroup.gauge ∘ g) s x
+      ↔ R.SmoothBundleMapWithin R' n g s x := by
   have ha : S.SmoothBundleMapWithin S n (fun _ => 1) s x := smoothBundleMapWithin_one
   simpa only [SpinGaugeGroup.proj_inr, Function.comp_def] using
     smoothBundleMapWithin_spinCombine (R := R) (R' := R') (g := g) ha
 
 theorem spinGaugeOn_iff (S : Bundle X Spin4) :
-    (S.spinCombine R).GaugeOn (S.spinCombine R') n (SpinGaugeGroup.gauge ∘ g) s ↔ R.SmoothBundleMapOn R' n g s :=
+    (S.spinCombine R).GaugeOn (S.spinCombine R') n (SpinGaugeGroup.gauge ∘ g) s ↔
+      R.SmoothBundleMapOn R' n g s :=
   ⟨fun h y hy => (smoothBundleMapWithin_spinCombine_gauge S).mp (h.smoothBundleMapOn y hy),
-   fun h => ⟨fun y hy => (smoothBundleMapWithin_spinCombine_gauge S).mpr (h y hy), fun _ _ => SpinGaugeGroup.rot_gauge _⟩⟩
+   fun h => ⟨fun y hy => (smoothBundleMapWithin_spinCombine_gauge S).mpr (h y hy), fun _ _ =>
+     SpinGaugeGroup.rot_gauge _⟩⟩
 
 theorem spinGauge_iff (S : Bundle X Spin4) :
-    (S.spinCombine R).Gauge (S.spinCombine R') n (SpinGaugeGroup.gauge ∘ g) ↔ R.SmoothBundleMap R' n g := by
+    (S.spinCombine R).Gauge (S.spinCombine R') n (SpinGaugeGroup.gauge ∘ g) ↔ R.SmoothBundleMap
+      R' n g := by
   rw [← gaugeOn_univ, spinGaugeOn_iff, smoothBundleMapOn_univ]
 
 variable {u : X → SpinGaugeGroup}
@@ -200,7 +210,8 @@ variable {u : X → SpinGaugeGroup}
 theorem GaugeOn.of_spinCombine
     (hu : (S.spinCombine R).GaugeOn (S.spinCombine R') n u s) :
     R.SmoothBundleMapOn R' n (SpinGaugeGroup.vert ∘ u) s :=
-  (spinGaugeOn_iff S).mp (hu.congr fun y hy => SpinGaugeGroup.gauge_vert_of_rot_eq_one (hu.rotationBundle y hy))
+  (spinGaugeOn_iff S).mp (hu.congr fun y hy => SpinGaugeGroup.gauge_vert_of_rot_eq_one
+    (hu.rotationBundle y hy))
 
 theorem Gauge.of_spinCombine
     (hu : (S.spinCombine R).Gauge (S.spinCombine R') n u) :
@@ -222,4 +233,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

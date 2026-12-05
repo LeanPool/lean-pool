@@ -14,14 +14,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MeasuredManifold
 import LeanPool.ExoticFourSphere.Yamabe.Index.GaugeIndex
 import LeanPool.ExoticFourSphere.Yamabe.Index.SymbolCharges
 
-namespace OAI
-
 /-! Index formula on a manifold diffeomorphic to the 4-sphere.
 -/
 
+namespace ExoticFourSphere
+
 public section
 
-set_option autoImplicit false
 
 namespace Yamabe.Index.ChargeFormula
 
@@ -53,4 +52,4 @@ end Yamabe.Index.ChargeFormula
 
 end
 
-end OAI
+end ExoticFourSphere

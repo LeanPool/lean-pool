@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ArcTorus.Manifold
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.EulerCharacteristic.BlocksConnected
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.TorusSurgery.OperationConnected
 
-namespace OAI
+/-!
+# Euler Characteristic: Arc Filling Connected
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -21,4 +25,4 @@ namespace Yamabe.Surgery.EulerCharacteristic
 end Yamabe.Surgery.EulerCharacteristic
 
 end
-end OAI
+end ExoticFourSphere

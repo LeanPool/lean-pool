@@ -14,9 +14,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.Geometry
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalDifferential
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 
-namespace OAI
-
 /-! Bounds for transferring the Hardy estimate to product coordinates. -/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Surgery.HardyPoint
@@ -79,9 +79,9 @@ theorem norm_bound {p : ℝ} (hp : |p| < width) (v : ℝ × ℝ) :
 end Yamabe.Surgery.HardyPoint
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Hardy bound: transferring from product/collar coordinates
@@ -196,4 +196,4 @@ public theorem via_sectorMap {C : ℝ} (hC : 0 ≤ C)
 
 end Yamabe.Surgery.HardyPoint
 
-end OAI
+end ExoticFourSphere

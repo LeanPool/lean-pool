@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MatrixHom
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MatrixOrthogonalization
 
-namespace OAI
-
 /-!
 # Matrix representation constructors
 -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 
@@ -131,4 +131,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

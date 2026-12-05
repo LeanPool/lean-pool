@@ -16,8 +16,6 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.MeasureTheory.Measure.Haar.Basic
 import LeanPool.ExoticFourSphere.Analysis.Sard.CriticalValues
 
-namespace OAI
-
 /-!
 # Sliced Sard–Smale (local form)
 
@@ -27,6 +25,8 @@ Here we prove the generic regularity step locally. The gauge layer will combine
 it with isolation, compactness of the orbit set, and invariant perturbations
 to get transversality for families.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -308,4 +308,4 @@ end Yamabe.Degree.Transversality
 
 end
 
-end OAI
+end ExoticFourSphere

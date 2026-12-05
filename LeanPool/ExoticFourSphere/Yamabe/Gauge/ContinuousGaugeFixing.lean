@@ -12,7 +12,9 @@ import Mathlib.Analysis.Normed.Operator.Prod
 import Mathlib.Analysis.Normed.Operator.Bilinear
 import Mathlib.Topology.EMetricSpace.Paracompact
 
-namespace OAI
+/-! ### Topology -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -34,8 +36,6 @@ variable {G X Y : Type*}
 local notation "Id" => ContinuousLinearMap.id ℝ _
 
 open ContinuousLinearMap
-
-/-! ### Topology -/
 
 theorem isEmbedding : IsEmbedding (fun P : OperatorPair G X Y => (P.L, P.D)) :=
   ⟨⟨rfl⟩, fun _ _ e => OperatorPair.ext (congrArg Prod.fst e) (congrArg Prod.snd e)⟩
@@ -470,4 +470,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

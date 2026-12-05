@@ -19,15 +19,13 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.TaperSmooth
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.TaperProfileIdentities
 
-namespace OAI
-
 /-!
 # Basic patching
 
 Validity of the drilled family.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Surgery.Drilling.Assembly
@@ -35,7 +33,7 @@ namespace Yamabe.Surgery.Drilling.Assembly
 open Set Filter Topology
 open Manifolds
 open scoped Yamabe.NormedInstances
-open _root_.OAI.Yamabe.Localization
+open _root_.ExoticFourSphere.Yamabe.Localization
 
 /-!
 ## Exceptional-corner patching
@@ -109,7 +107,8 @@ private theorem freeze {X F : Type} [TopologicalSpace X] [Space X]
     (P : VectorBundle X F) (f : ℝ × X → F) (t : ℝ) (x : X)
     (hf : (P.pull Prod.snd).SmoothSectionAt ⊤ f (1,x)) :
     (P.pull Prod.snd).SmoothSectionAt ⊤ (fun q => f (1,q.2)) (t,x) := by
-  exact Bundle.SmoothSectionAt.pull (p := fun q : ℝ × X => (1, q.2)) (y := (t,x)) hf (smoothAt_const.prodMk smoothAt_snd)
+  exact Bundle.SmoothSectionAt.pull (p := fun q : ℝ × X => (1, q.2)) (y :=
+    (t,x)) hf (smoothAt_const.prodMk smoothAt_snd)
 
 venue X E4
 
@@ -133,7 +132,8 @@ private theorem frame_smooth (t : ℝ) (hx : x ∈ k.zone 10) :
   have b := k.back_localDiffeomorphismAt hx
   exact h.pull (b.smoothAt.of_le le_top) (k.diff_back_inv hx)
 
-omit [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized
+omit [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized
     X] in
 public theorem smooth :
     Riemannian.MetricFamily ⊤ (k.patch g θ) := by
@@ -147,7 +147,8 @@ public theorem smooth :
     exact k.patch_in _ _ _ hq
   · exact rf_congr (p.g_smooth t x) (p.same_nhds t hx)
 
-omit [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized
+omit [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized
     X] in
 private theorem patch_isGram (t : ℝ) (x : X) : IsGram (k.patch g θ t x) := by
   have h := (p.smooth t x).2
@@ -179,7 +180,8 @@ private theorem viaFrame_smooth (t : ℝ) (hx : x ∈ k.zone 10) :
   rw [← Bundle.hom_pull] at hf h ⊢
   exact (h.clm_inverse (p.frame_inv 1 hx)).clm_comp (hf t)
 
-omit [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized
+omit [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized
     X] in
 private theorem viaGram_smooth (t : ℝ) (x : X) :
     (((tangentBundle X).hom (tangentBundle X)).pull Prod.snd).SmoothSectionAt ⊤
@@ -189,13 +191,15 @@ private theorem viaGram_smooth (t : ℝ) (x : X) :
   rw [← Bundle.hom_pull]
   exact h.transport (h1.comp (φ := fun _ => 1) (q := t) smoothAt_const)
 
-omit [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized
+omit [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized
     X] in
 private theorem viaGram_iso (t : ℝ) (x : X) :
     IsGramIso (k.patch g θ t x) (k.patch g θ 1 x) (k.viaGram g θ t x) := by
   exact (p.patch_isGram t x).transport (p.patch_isGram 1 x)
 
-omit [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized
+omit [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized
     X] in
 private theorem viaGram_id (t : ℝ) (he : k.patch g θ t x = k.patch g θ 1 x) :
     k.viaGram g θ t x = ContinuousLinearMap.id ℝ E4 := by
@@ -212,7 +216,8 @@ private theorem viaFrame_id (t : ℝ) (hx : x ∈ k.zone 10)
 
 section
 
-omit [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized
+omit [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized
     X]
 
 public theorem send_iso (t : ℝ) (x : X) :
@@ -329,7 +334,8 @@ public theorem early {t : ℝ} (ht : t ≤ 1/4) :
     change k.sigma t x = _
     rw [v.pure, sigma, act_zero ht, zero_mul, sub_zero]
 
-omit [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized
+omit [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized
     X] in
 public theorem regularFamily_out : HybridGeometry.RegularFamily o k.out := by
   intro t x
@@ -345,4 +351,4 @@ end Yamabe.Surgery.Drilling.Assembly
 
 end
 
-end OAI
+end ExoticFourSphere

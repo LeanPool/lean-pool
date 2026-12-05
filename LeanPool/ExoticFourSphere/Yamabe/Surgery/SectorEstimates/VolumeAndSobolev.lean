@@ -27,8 +27,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.MetricMeasure
 
-namespace OAI
-
 /-!
 # Volume and Sobolev in ramp rectangles
 
@@ -37,6 +35,8 @@ to the rectangle. Its image in X has no issue with the cut. Moreover,
 volume density is known via the square of the area form. Thus we have
 the box estimates.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Surgery.SectorEstimates
@@ -78,7 +78,8 @@ private lemma cost_stretch {C w y : ℝ} (hC : 1 ≤ C)
   · exact hc.angle'.trans hle
 
 private lemma area_plot (i) {p : CornerCoord} (hp : p ∈ CornerCoord.box Klein.width) :
-    (BlockPoint.area (plot i p)).pull (diff (plot i) p) = productArea ProductGeometry.Cyl.area ProductGeometry.Cyl.area := by
+    (BlockPoint.area (plot i p)).pull (diff (plot i) p) = productArea ProductGeometry.Cyl.area
+      ProductGeometry.Cyl.area := by
   rcases i with ⟨s, _|_⟩
   · exact BlockPoint.area_pull_sectorMap s hp.1 hp.2
   · rw [diff_plot_true s hp, Alternating.pull_comp]
@@ -86,7 +87,8 @@ private lemma area_plot (i) {p : CornerCoord} (hp : p ∈ CornerCoord.box Klein.
     rw [BlockPoint.area_pull_sectorMap s (swap_box hp).1 (swap_box hp).2, productArea_pull_swap]
 
 private lemma cyl (a : ℝ) : ProductGeometry.Cyl.area ![(a,0),(0,1)] = a := by
-  simp [ProductGeometry.Cyl.area, Alternating.scalarWedge_one_one, ProductGeometry.Cyl.dp, ProductGeometry.Cyl.dt]
+  simp [ProductGeometry.Cyl.area, Alternating.scalarWedge_one_one, ProductGeometry.Cyl.dp,
+    ProductGeometry.Cyl.dt]
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] [CompactSpace X] [Boundaryless X] [RegularModel X ⊤] in
@@ -118,7 +120,8 @@ private structure CutBounds (a : X → TwistedAlmostKahler (TangentFiber X)) (q 
     ∃ ω ∈ (a (q z)).axis, ω.pull (diff q z) = BlockPoint.area z
 
 section Chart
-variable {C S R D w y : ℝ} {o : Orientation X} {g : Riemannian X} {a : X → TwistedAlmostKahler (TangentFiber X)}
+variable {C S R D w y : ℝ} {o : Orientation X} {g : Riemannian X} {a : X →
+  TwistedAlmostKahler (TangentFiber X)}
   {q : BlockPoint → X} {i : Sector × Bool}
   (hC : 1 ≤ C) (hR : 2 * ToricCorner.thin R 0.9 < Klein.width)
   (hv : ∀ p, TwistedAlmostKahler.Valid o g a p) (hc : CutBounds a q S R)
@@ -213,4 +216,4 @@ public theorem estimate {C S : ℝ} (hC : 1 ≤ C) (hS : 100 ≤ S) :
 end Yamabe.Surgery.SectorEstimates
 
 end
-end OAI
+end ExoticFourSphere

@@ -7,10 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.PartitionOfUnity
 
-namespace OAI
 /-!
 Convex gluing by local binary combinations.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -135,4 +136,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

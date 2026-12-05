@@ -8,13 +8,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.Coframe
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.CoreChartDef
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.QuaternionOffsets
 
-namespace OAI
-
 /-!
 # Lines and spin path in physical coordinates
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 
 namespace Yamabe.Localization.InitialSolution.Canonical
@@ -148,4 +147,4 @@ end Yamabe.Localization.InitialSolution.Canonical
 
 end
 
-end OAI
+end ExoticFourSphere

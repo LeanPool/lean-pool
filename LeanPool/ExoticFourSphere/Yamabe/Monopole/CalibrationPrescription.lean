@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GlobalPotentialEstimate
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.LiftedGaugeAdjoint
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 
-namespace OAI
-
 /-!
 # The prescription
 
@@ -18,7 +16,7 @@ We use the parameters from Core to specify the full self-dual curvature.
 Here we check equivariance, growth bounds and the secondary estimate.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Monopole.Calibration.Construction
@@ -72,20 +70,24 @@ theorem p_le {h : ℝ} (hl : s.low ≤ h) : s.p ≤ 0.1*h^2 := by
 end
 
 public theorem prescription_gauge (t h : ℝ) (g : CoveringGaugeGroup) (v : Spinor) :
-    s.prescription t h (gaugeLift g v) = DualityComponents.mapG (CoveringGaugeGroup.ad g) (s.prescription t h v) := by
+    s.prescription t h (gaugeLift g v) = DualityComponents.mapG (CoveringGaugeGroup.ad g)
+      (s.prescription t h v) := by
   simp only [prescription, prescribe, s.good.grade_gauge, s.good.chi_gauge, moment_gaugeLift,
     partB_adLift, partH_adLift, GaugeAlgebra.partH_adLift, up_mapG, norm_mapG_ad,
     map_add, map_smul, mapG_single]
 
 public theorem prescription_phase (t h : ℝ) (z : Circle) (v : Spinor) :
-    s.prescription t h ((z : ℂ) • v) = DualityComponents.spin (Sp1.diag z) (s.prescription t h v) := by
+    s.prescription t h ((z : ℂ) • v) = DualityComponents.spin (Sp1.diag z) (s.prescription t h
+      v) := by
   simp only [prescription, prescribe, s.good.grade_phase, s.good.chi_phase, moment_phase,
-    partB_spin, partH_spin, up_spin_diag, DualityComponents.norm_spin, map_add, map_smul, spin_diag_single_zero]
+    partB_spin, partH_spin, up_spin_diag, DualityComponents.norm_spin, map_add, map_smul,
+      spin_diag_single_zero]
 
 public theorem prescription_j (t h : ℝ) (v : Spinor) :
     s.prescription t h (j v) = DualityComponents.spin Sp1.j (s.prescription t h v) := by
   simp only [prescription, prescribe, s.good.grade_j, s.good.chi_j, moment_j, partB_spin,
-    partH_spin, up_spin_j, DualityComponents.norm_spin, map_add, map_smul, spin_j_single_zero, map_neg]
+    partH_spin, up_spin_j, DualityComponents.norm_spin, map_add, map_smul, spin_j_single_zero,
+      map_neg]
 
 public theorem smooth_prescription :
     ContDiff ℝ ∞ (fun x : ℝ × ℝ × Spinor ↦ s.prescription x.1 x.2.1 x.2.2) := by
@@ -189,7 +191,8 @@ private theorem excess_near (L : ℝ) :
 @[expose] public def Secondary (L K : ℝ) : Prop :=
   ∀ h, s.low ≤ h → h ≤ L → ∀ t v,
     ‖partH (s.prescription t h v)‖^2 ≤
-      2 + 2 * s.theta v (act (s.prescription t h v 0) v - I • v) + K * (1 + ‖v‖^2) * v.distRegularOrbit^2
+      2 + 2 * s.theta v (act (s.prescription t h v 0) v - I • v) + K * (1 + ‖v‖^2)
+        * v.distRegularOrbit^2
 
 public theorem secondary (L : ℝ) : ∀ᶠ K in atTop, s.Secondary L K := by
   obtain ⟨B, r, hr, hn⟩ := s.excess_near L
@@ -210,4 +213,4 @@ end Yamabe.Monopole.Calibration.Construction
 
 end
 
-end OAI
+end ExoticFourSphere

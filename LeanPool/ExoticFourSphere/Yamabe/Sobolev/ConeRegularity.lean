@@ -20,7 +20,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Sobolev.ConeOperator
 import LeanPool.ExoticFourSphere.Yamabe.Sobolev.MixedTrace
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 
-namespace OAI
+/-!
+# Sobolev: Cone Regularity
+-/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Sobolev.Cone
@@ -35,7 +39,8 @@ variable {X D : Type*} [TopologicalSpace X] [Space X] [Model X D]
 private lemma d_left (h : LocalInverseWithin 1 t j univ S x) (v : D) :
     diffWithin j S (t x) (diff t x v) = v := by
   have hc := diffWithin_comp' h.mem uniqueDiffOnLeaves_univ h.inv_smoothWithin h.smoothWithin h.maps
-  rw [Function.comp_def, diffWithin_congr (g := id) h.mem h.left, diffWithin_id h.mem uniqueDiffOnLeaves_univ] at hc
+  rw [Function.comp_def, diffWithin_congr (g := id) h.mem h.left,
+    diffWithin_id h.mem uniqueDiffOnLeaves_univ] at hc
   exact DFunLike.congr_fun hc.symm v
 
 private lemma d_right (h : LocalInverseWithin 1 t j univ S x) (hs : UniqueDiffOnLeaves S) (v : A) :
@@ -71,12 +76,14 @@ private lemma frame (h : LocalInverseWithin ⊤ t j univ S x) (hs : UniqueDiffOn
   filter_upwards [he, chartSource_mem x] with y hy hxy
   intro v
   have hm : j (t y) ∈ chartSource x := hy.eq.symm ▸ hxy
-  rw [Function.comp_apply, diffWithin_comp_smoothAt hy.maps_mem hs (smoothAt_coord hm) hy.inv_smoothWithin,
+  rw [Function.comp_apply, diffWithin_comp_smoothAt hy.maps_mem hs (smoothAt_coord hm)
+    hy.inv_smoothWithin,
     hy.eq, ContinuousLinearMap.comp_apply, tb_cancel _ _ hxy]
   exact d_right hy hs v
 
 private lemma ud_halfspace (L : A →L[ℝ] ℝ) : UniqueDiffOnLeaves {y | 0 ≤ L y} := by
-  refine uniqueDiffOnLeaves_selfModel.mpr (uniqueDiffOn_convex (convex_halfSpace_ge L.isLinear 0) ?_)
+  refine uniqueDiffOnLeaves_selfModel.mpr (uniqueDiffOn_convex (convex_halfSpace_ge L.isLinear
+    0) ?_)
   by_cases h : ∃ y, 0 < L y
   · obtain ⟨y, hy⟩ := h
     exact ⟨y, mem_interior_iff_mem_nhds.mpr (L.continuous.continuousAt (le_mem_nhds hy))⟩
@@ -93,7 +100,8 @@ public lemma chart [HasBoundaryCharts X ⊤] (e : D ≃L[ℝ] A) (x : X) :
   obtain ⟨t, j, L, h⟩ := HasBoundaryCharts.chart (n := ⊤) x
   let L' := L.comp e.symm.toContinuousLinearMap
   have he : LocalInverseWithin ⊤ e e.symm {y | 0 ≤ L y} {y | 0 ≤ L' y} (t x) := by
-    refine ⟨h.maps_mem, (Smooth.of_contDiff e.contDiff).smoothWithin, (Smooth.of_contDiff e.symm.contDiff).smoothWithin,
+    refine ⟨h.maps_mem, (Smooth.of_contDiff e.contDiff).smoothWithin,
+      (Smooth.of_contDiff e.symm.contDiff).smoothWithin,
       eventually_mem_nhdsWithin.mono (fun y hy => ?_), eventually_mem_nhdsWithin,
       Eventually.of_forall e.symm_apply_apply, Eventually.of_forall e.apply_symm_apply⟩
     simpa [L'] using hy
@@ -107,9 +115,9 @@ public lemma chart [HasBoundaryCharts X ⊤] (e : D ≃L[ℝ] A) (x : X) :
 end Yamabe.Sobolev.Cone
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Sobolev
@@ -150,9 +158,11 @@ private lemma compat
 
 omit [FiniteDimensional ℝ E] in
 private lemma grad_mixedRegularity (hB : SmoothAt ⊤ B x)
-    (hd : ((tangentBundle X).hom (1 : VectorBundle X E)).MixedSectionWithin n m (fun q => diff (f q)) s p x) :
+    (hd : ((tangentBundle X).hom (1 : VectorBundle X E)).MixedSectionWithin n m (fun q =>
+      diff (f q)) s p x) :
     MixedRegularityWithin n m (fun q y =>
-      (diff (f q) y).comp (((tangentBundle X).frame x y).toContinuousLinearMap.comp (B y))) s p x := by
+      (diff (f q) y).comp (((tangentBundle X).frame x y).toContinuousLinearMap.comp (B y))) s p
+        x := by
   change MixedRegularityWithin n m (fun q y =>
     (diff (f q) y).comp ((tangentBundle X).frame x y).toContinuousLinearMap) s p x at hd
   have he : Smooth (n + m)
@@ -195,7 +205,8 @@ variable [HasBoundaryCharts X ⊤]
 
 private lemma step (e : D ≃L[ℝ] (ι → ℝ)) (hι : Fintype.card ι ≤ 4)
     (h : MixedRegularityWithin n m f s p x)
-    (hd : ((tangentBundle X).hom (1 : VectorBundle X E)).MixedSectionWithin n m (fun q => diff (f q)) s p x) :
+    (hd : ((tangentBundle X).hom (1 : VectorBundle X E)).MixedSectionWithin n m (fun q =>
+      diff (f q)) s p x) :
     MixedRegularityWithin n (m+1) f s p x := by
   obtain ⟨t, L, ht, hbij, hL, B, hB, hR⟩ := chart e x
   have hc : SmoothAt ⊤ (torusQuotient ∘ t) x := smooth_torusQuotient.smoothAt.comp ht
@@ -218,13 +229,15 @@ private lemma step (e : D ≃L[ℝ] (ι → ℝ)) (hι : Fintype.card ι ≤ 4)
 
 public lemma gain
     (h : MixedRegularityWithin n m f s p x)
-    (hd : ((tangentBundle X).hom (1 : VectorBundle X E)).MixedSectionWithin n m (fun q => diff (f q)) s p x) :
+    (hd : ((tangentBundle X).hom (1 : VectorBundle X E)).MixedSectionWithin n m (fun q =>
+      diff (f q)) s p x) :
     MixedRegularityWithin n (m+1) f s p x :=
-  step ((Module.finBasis ℝ D).equivFun.toContinuousLinearEquiv) (by simpa using dimension_le_four D) h hd
+  step ((Module.finBasis ℝ D).equivFun.toContinuousLinearEquiv) (by simpa using
+    dimension_le_four D) h hd
 
 end Cone
 end Yamabe.Sobolev
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -11,7 +11,11 @@ public import Mathlib.Topology.Instances.AddCircle.Real
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
-namespace OAI
+/-!
+# Clutching: Simple Connectivity
+-/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -28,7 +32,8 @@ private theorem iz : Function.Injective z :=
   fun _ _ h => (AddCircle.homeomorphCircle (T := 1) one_ne_zero).injective (Subtype.ext h)
 
 private theorem cz : Continuous z :=
-  (show Continuous (fun x : Circle => (x : ℂ)) from continuous_subtype_val).comp (AddCircle.homeomorphCircle one_ne_zero).continuous
+  (show Continuous (fun x : Circle => (x : ℂ)) from continuous_subtype_val).comp
+    (AddCircle.homeomorphCircle one_ne_zero).continuous
 
 public theorem torus_null (f : C(UnitAddCircle × UnitAddCircle, S)) : f.Homotopic 1 := by
   let r (x : T) := 2 + (z x).re
@@ -102,4 +107,4 @@ end Yamabe.Clutching.Hopf
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,8 +9,6 @@ import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Algebra.Torsor.Basic
 public import Mathlib.Topology.UnitInterval
 
-namespace OAI
-
 /-!
 # A local system of signs
 
@@ -18,6 +16,8 @@ Over the good subset of the base (need not be open), identify nearby torsors
 coherently. Packed convergence and section terminology, also for filters.
 No bundled topology on a total space is needed.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -27,7 +27,9 @@ open Set Filter Topology
 
 /-- Data for a sign local system. Use `SignBundle.Coherent` for the laws. -/
 structure SignBundle {B : Type*} (P : B → Type*) where
+  /-- Admissible of `SignBundle`, of type `B → Prop`. -/
   admissible : B → Prop
+  /-- Identify of `SignBundle`, of type `(x y : B) → P y ≃ P x`. -/
   identify : (x y : B) → P y ≃ P x
 
 namespace SignBundle
@@ -56,14 +58,16 @@ def ContinuousSection [TopologicalSpace X] (f : X → B) (s : (i : X) → P (f i
   ∀ i, D.Converges (𝓝 i) f s (f i) (s i)
 
 /-- Continuity over a subset. -/
-def ContinuousSectionOn [TopologicalSpace X] (f : X → B) (s : (i : X) → P (f i)) (u : Set X) : Prop :=
+def ContinuousSectionOn [TopologicalSpace X] (f : X → B) (s : (i : X) → P (f i)) (u : Set X)
+  : Prop :=
   ∀ i ∈ u, D.Converges (𝓝[u] i) f s (f i) (s i)
 
 variable {D} {l : Filter X} {f : X → B} {s t : (i : X) → P (f i)} {b : B} {o p : P b}
 
 theorem Converges.mono {l' : Filter X} (h : D.Converges l f s b o) (hl : l' ≤ l) :
     D.Converges l' f s b o :=
-  ⟨h.admissible, h.eventually_admissible.filter_mono hl, h.tends.mono_left hl, h.agrees.filter_mono hl⟩
+  ⟨h.admissible, h.eventually_admissible.filter_mono hl, h.tends.mono_left hl,
+    h.agrees.filter_mono hl⟩
 
 theorem Converges.comp {m : Filter Y} {g : Y → X} (h : D.Converges l f s b o) (hg : Tendsto g m l) :
     D.Converges m (fun i => f (g i)) (fun i => s (g i)) b o :=
@@ -131,7 +135,8 @@ theorem ContinuousSectionOn.congr (h : D.ContinuousSectionOn f s u) (he : ∀ i 
   rw [← he i hi]
   exact (h i hi).congr (mem_of_superset self_mem_nhdsWithin (fun x hx => he x hx))
 
-theorem on_univ_iff : D.ContinuousSectionOn f s univ ↔ D.ContinuousSection f s := by simp [ContinuousSectionOn, ContinuousSection]
+theorem on_univ_iff : D.ContinuousSectionOn f s univ ↔ D.ContinuousSection f s
+  := by simp [ContinuousSectionOn, ContinuousSection]
 
 theorem ContinuousSectionOn.closed_union (h : D.ContinuousSectionOn f s u)
     (h' : D.ContinuousSectionOn f s v) (hu : IsClosed u) (hv : IsClosed v) :
@@ -141,9 +146,11 @@ theorem ContinuousSectionOn.closed_union (h : D.ContinuousSectionOn f s u)
   by_cases hu' : i ∈ u
   · by_cases hv' : i ∈ v
     · exact (h i hu').sup (h' i hv')
-    rw [notMem_closure_iff_nhdsWithin_eq_bot.mp (show i ∉ closure v by rwa [hv.closure_eq]), sup_bot_eq]
+    rw [notMem_closure_iff_nhdsWithin_eq_bot.mp (show i ∉ closure v by rwa [hv.closure_eq]),
+      sup_bot_eq]
     exact h i hu'
-  rw [notMem_closure_iff_nhdsWithin_eq_bot.mp (show i ∉ closure u by rwa [hu.closure_eq]), bot_sup_eq]
+  rw [notMem_closure_iff_nhdsWithin_eq_bot.mp (show i ∉ closure u by rwa [hu.closure_eq]),
+    bot_sup_eq]
   exact h' i (hi.resolve_left hu')
 
 end Continuity
@@ -156,8 +163,9 @@ theorem lc_constant (hu : IsPreconnected u) (g : X → Y)
     (h : ∀ i ∈ u, ∀ᶠ j in 𝓝[u] i, g j = g i) (hi : i ∈ u) (hj : j ∈ u) : g i = g j := by
   let : TopologicalSpace Y := ⊥
   have : DiscreteTopology Y := ⟨rfl⟩
-  refine hu.constant (fun i hi => tendsto_const_nhds.congr' ?_) hi hj
-  exact (h i hi).mono fun _ => Eq.symm
+  have hg : ContinuousOn g u := fun i hi =>
+    tendsto_const_nhds.congr' ((h i hi).mono fun _ => Eq.symm)
+  exact (hu.image g hg).subsingleton (mem_image_of_mem g hi) (mem_image_of_mem g hj)
 
 theorem ContinuousSectionOn.unique (hs : D.ContinuousSectionOn f s u)
     (ht : D.ContinuousSectionOn f t u)
@@ -212,4 +220,4 @@ end Yamabe.Fredholm
 
 end
 
-end OAI
+end ExoticFourSphere

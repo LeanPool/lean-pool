@@ -16,9 +16,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 import LeanPool.ExoticFourSphere.Yamabe.RoundSphere.RoundExistence
 import LeanPool.ExoticFourSphere.Yamabe.RoundSphere.ChartOrientation
 
-namespace OAI
+/-!
+# Clutching: Special Sectors
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 @[expose] public section
 noncomputable section
@@ -73,4 +76,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,13 +8,11 @@ module
 public import Mathlib.Topology.Bases
 public import Mathlib.Algebra.Group.Basic
 
-namespace OAI
-
 /-!
 # Elementary helpers
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Localization.Seam.PairEstimates
 
@@ -50,4 +48,4 @@ public theorem free_back {G X : Type} [Group G]
 
 end Yamabe.Localization.Seam.PairEstimates
 
-end OAI
+end ExoticFourSphere

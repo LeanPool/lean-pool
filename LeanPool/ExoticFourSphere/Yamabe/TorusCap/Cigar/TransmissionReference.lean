@@ -11,9 +11,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.SobolevOrder
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.SpinReference
 
-namespace OAI
+/-!
+# Cigar: Transmission Reference
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 @[expose] public section
 noncomputable section
@@ -35,4 +38,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

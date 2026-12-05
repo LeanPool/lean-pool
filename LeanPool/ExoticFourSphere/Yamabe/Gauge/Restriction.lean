@@ -12,8 +12,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.EquationPullbackDef
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.SmoothGroups
 public import Mathlib.Topology.Algebra.ContinuousAffineMap
 
-namespace OAI
-
 /-!
 # Pullback of the gauge equations
 
@@ -23,16 +21,18 @@ pull back in the opposite direction to the base map. This includes restriction
 to a compact domain with boundary.
 -/
 
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 
-set_option autoImplicit false
 
 namespace Yamabe.Gauge
 open Yamabe.Manifolds Yamabe.Sobolev Yamabe.Monopole
 open scoped Yamabe.NormedInstances
 
 /-- Restriction data between combined bundles. -/
-@[ext] structure Restriction {X₁ X₂ : Type} (B₁ : Bundle X₁ SpinGaugeGroup) (B₂ : Bundle X₂ SpinGaugeGroup) where
+@[ext] structure Restriction {X₁ X₂ : Type} (B₁ : Bundle X₁ SpinGaugeGroup) (B₂
+  : Bundle X₂ SpinGaugeGroup) where
   f : X₁ → X₂
   u : X₁ → SpinGaugeGroup
 
@@ -93,4 +93,4 @@ end Yamabe.Gauge
 
 end
 
-end OAI
+end ExoticFourSphere

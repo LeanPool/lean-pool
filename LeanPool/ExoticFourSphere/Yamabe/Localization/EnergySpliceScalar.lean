@@ -10,8 +10,6 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 
-namespace OAI
-
 /-!
 # Splicing calculation
 
@@ -31,7 +29,7 @@ be integrated later. No geometry in this file.
   Their integrals vanish.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -149,8 +147,10 @@ private theorem primary {ρ m : ℝ}
         δ * (χ * g ^ 2) + (A / ρ) * (r * χ ^ 8 * max 0 (g - ρ))) + (c1 - c0) := by
   have ak := weighted_almostKahler hA hρ hρa p
   have wb := weighted_weitzenbock hW p
-  have currentProductRule₀ := (abs_le.mp (slip_estimate hm p.k_nonneg p.b_nonneg p.currentProductRule₀)).2
-  have currentProductRule₁ := (abs_le.mp (slip_estimate hm p.k_nonneg p.b_nonneg p.currentProductRule₁)).1
+  have currentProductRule₀ := (abs_le.mp (slip_estimate hm p.k_nonneg p.b_nonneg
+    p.currentProductRule₀)).2
+  have currentProductRule₁ := (abs_le.mp (slip_estimate hm p.k_nonneg p.b_nonneg
+    p.currentProductRule₁)).1
   have xx := p.χ_nonneg
   have yy := sub_nonneg.mpr p.χ_le
   have xk := p.k_nonneg
@@ -258,4 +258,4 @@ end Yamabe.Localization.Energy.Splice
 
 end
 
-end OAI
+end ExoticFourSphere

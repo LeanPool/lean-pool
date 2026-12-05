@@ -11,15 +11,15 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionGroup
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.SmoothGroups
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 
-namespace OAI
+/-! The lifted gauge group as a Lie group modeled on `GaugeAlgebra`. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 noncomputable section
 
 namespace Yamabe.Monopole
-
-/-! The lifted gauge group as a Lie group modeled on `GaugeAlgebra`. -/
 
 open Manifolds Filter Topology
 
@@ -33,7 +33,8 @@ variable {X : Type*} [TopologicalSpace X] [Space X]
   {n : ℕ∞} {s : Set X} {x : X} {f : X → CoveringGaugeGroup}
 
 theorem sw_iff :
-    SmoothWithin n f s x ↔ (∀ i, SmoothWithin n (fun y => pr i (f y)) s x) ∧ SmoothWithin n (fun y => last (f y)) s x := by
+    SmoothWithin n f s x ↔ (∀ i, SmoothWithin n (fun y => pr i (f y)) s x) ∧
+      SmoothWithin n (fun y => last (f y)) s x := by
   change SmoothWithin n (fun y => equiv (f y)) s x ↔ _
   constructor
   · exact fun h => ⟨h.fst.apply, h.snd⟩
@@ -59,7 +60,8 @@ theorem smooth_last : Smooth n last :=
     SmoothWithin n (fun y => last (f y)) s x := (sw_iff.mp hf).2
 
 @[jet] theorem sw_mk {g : X → Fin 3 → Sp1} {c : X → Circle}
-    (hg : SmoothWithin n g s x) (hc : SmoothWithin n c s x) : SmoothWithin n (fun y => mk (g y) (c y)) s x :=
+    (hg : SmoothWithin n g s x) (hc : SmoothWithin n c s x) : SmoothWithin n (fun y =>
+      mk (g y) (c y)) s x :=
   sw_iff.mpr ⟨smoothWithin_pi.mp hg, hc⟩
 
 theorem smooth_incl (i : Fin 3) : Smooth n (incl i) := by
@@ -84,9 +86,13 @@ instance : SmoothGroup CoveringGaugeGroup where
     simp only [map_inv]
     exact ⟨fun i => (smooth_pr i).ginv, smooth_last.ginv⟩
 
+/-- Pr g defined by `⟨pr i, smooth_pr i⟩`. -/
 def prG (i : Fin 3) : CoveringGaugeGroup →G Sp1 := ⟨pr i, smooth_pr i⟩
+/-- Last g defined by `⟨last, smooth_last⟩`. -/
 def lastG : CoveringGaugeGroup →G Circle := ⟨last, smooth_last⟩
+/-- Incl g defined by `⟨incl i, smooth_incl i⟩`. -/
 def inclG (i : Fin 3) : Sp1 →G CoveringGaugeGroup := ⟨incl i, smooth_incl i⟩
+/-- Circle g defined by `⟨circle, smooth_circle⟩`. -/
 def circleG : Circle →G CoveringGaugeGroup := ⟨circle, smooth_circle⟩
 
 @[simp] theorem prG_apply (i : Fin 3) (g : CoveringGaugeGroup) : prG i g = pr i g := rfl
@@ -114,10 +120,12 @@ theorem sa_lg : SmoothAt ⊤ lg 1 := by
   exact (Smooth.of_contDiff GaugeAlgebra.equiv.symm.contDiff).comp_smoothAt (h.prodMk h')
 
 theorem lg_ex : ∀ᶠ x in 𝓝 0, lg (ex x) = x := by
-  have h : ∀ᶠ x in 𝓝 (0:GaugeAlgebra), ∀ i, Lie.log Sp1 (Lie.exp Sp1 (GaugeAlgebra.pr i x)) = GaugeAlgebra.pr i x :=
+  have h : ∀ᶠ x in 𝓝 (0:GaugeAlgebra), ∀ i, Lie.log Sp1 (Lie.exp Sp1 (GaugeAlgebra.pr i x))
+    = GaugeAlgebra.pr i x :=
     eventually_all.mpr fun i =>
       ((GaugeAlgebra.pr i).continuous.tendsto 0).eventually (Lie.log_exp_ee Sp1)
-  filter_upwards [h, (GaugeAlgebra.last.continuous.tendsto 0).eventually (Lie.log_exp_ee Circle)] with x hx hx'
+  filter_upwards [h, (GaugeAlgebra.last.continuous.tendsto 0).eventually (Lie.log_exp_ee
+    Circle)] with x hx hx'
   exact GaugeAlgebra.ext_pr hx hx'
 
 theorem ex_lg : ∀ᶠ g in 𝓝 1, ex (lg g) = g := by
@@ -149,8 +157,10 @@ theorem ex_add_smul (r t : ℝ) (x : GaugeAlgebra) :
 
 example : Lie CoveringGaugeGroup = GaugeAlgebra := by with_reducible rfl
 
-@[simp] theorem pr_exp (i : Fin 3) (x : GaugeAlgebra) : pr i (Lie.exp CoveringGaugeGroup x) = Lie.exp Sp1 (GaugeAlgebra.pr i x) := by rfl
-@[simp] theorem last_exp (x : GaugeAlgebra) : last (Lie.exp CoveringGaugeGroup x) = Lie.exp Circle (GaugeAlgebra.last x) := by rfl
+@[simp] theorem pr_exp (i : Fin 3) (x : GaugeAlgebra) : pr i (Lie.exp CoveringGaugeGroup x)
+  = Lie.exp Sp1 (GaugeAlgebra.pr i x) := by rfl
+@[simp] theorem last_exp (x : GaugeAlgebra) : last (Lie.exp CoveringGaugeGroup x)
+  = Lie.exp Circle (GaugeAlgebra.last x) := by rfl
 
 @[simp] theorem pr_log (i : Fin 3) (g : CoveringGaugeGroup) :
     GaugeAlgebra.pr i (Lie.log CoveringGaugeGroup g) = Lie.log Sp1 (pr i g) := by rfl
@@ -165,4 +175,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,12 +7,12 @@ module
 
 public import Mathlib.Topology.Instances.AddCircle.Real
 
-namespace OAI
-
 /-!
 Arc torus annulus times the seam-crossing cylinder; fixed model and parameters for
 the arc torus near the X band. Angle order matches A/B branch conventions.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -120,4 +120,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

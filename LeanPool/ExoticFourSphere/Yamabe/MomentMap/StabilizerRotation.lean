@@ -7,10 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.MomentMap.StabilizerDimension
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # A common zero has an additional infinitesimal stabilizer
 
@@ -20,6 +16,10 @@ commuting with `t` there must be a nondiagonal generator killing this vector.
 Indeed, the radial extension of the action is totally real and isotropic in
 the fixed weight space. Rank-nullity and the weight count imply the claim.
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
 
 namespace Yamabe.MomentMap.Stabilizer
 
@@ -59,7 +59,8 @@ def hermitianMap : Diagonal × OffDiagonal →ₗ[ℝ] LieCoordinates where
     · simp [hermitian, Complex.real_smul]
 
 def diagonalMap (v : CoefficientSpace) : Diagonal →ₗ[ℝ] CoefficientSpace :=
-  ((infinitesimal v).restrictScalars ℝ).comp (hermitianMap.comp (LinearMap.inl ℝ Diagonal OffDiagonal))
+  ((infinitesimal v).restrictScalars ℝ).comp (hermitianMap.comp (LinearMap.inl ℝ Diagonal
+    OffDiagonal))
 
 /-- The diagonal infinitesimal stabilizer. -/
 def stabilizer (v : CoefficientSpace) : DiagonalSpace := (diagonalMap v).ker
@@ -202,7 +203,8 @@ theorem extra_kernel {v : CoefficientSpace} (hv : moment v = 0) (hne : v ≠ 0) 
   have hr : 2 * Module.finrank ℝ f.range ≤ (fixedWeights t).card := radial_rank hv
   have hd := f.finrank_range_add_finrank_ker
   have hext : Module.finrank ℝ (RadialExtension t) = 5 + 2 * (freeFactors t).card := by
-    simp [RadialExtension, Diagonal, CentralOffDiagonal, Module.finrank_prod, finrank_complex_family,
+    simp [RadialExtension, Diagonal, CentralOffDiagonal, Module.finrank_prod,
+      finrank_complex_family,
       Module.finrank_fintype_fun_eq_card]
     omega
   rw [hext] at hd
@@ -213,9 +215,9 @@ end
 end Yamabe.MomentMap.Stabilizer
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -247,7 +249,8 @@ theorem SpecialUnitaryRotation.det_eq_one (g : SpecialUnitaryRotation) :
   rw [mul_conj]
   exact_mod_cast g.unitary
 
-@[simp] theorem SpecialUnitaryRotation.inv_inv (g : SpecialUnitaryRotation) : g.inv.inv = g := by cases g; simp [SpecialUnitaryRotation.inv]
+@[simp] theorem SpecialUnitaryRotation.inv_inv (g : SpecialUnitaryRotation) : g.inv.inv = g
+  := by cases g; simp [SpecialUnitaryRotation.inv]
 
 def spin2 (g : SpecialUnitaryRotation) (u : Fin 2 → ℂ) : Fin 2 → ℂ :=
   ![g.a * u 0 + g.b * u 1, -conj g.b * u 0 + g.a * u 1]
@@ -280,7 +283,8 @@ theorem spin3_inv (g : SpecialUnitaryRotation) (u : Fin 3 → ℂ) (i) : spin3 g
     (spin3 g u) i = u i := by
   calc
     _ = ((g.a : ℂ) ^ 2 + g.b * conj g.b) ^ 2 * u i := by
-      fin_cases i <;> simp [spin3, SpecialUnitaryRotation.inv] <;> ring_nf <;> rw [sqrt2_sq] <;> ring
+      fin_cases i <;> simp [spin3, SpecialUnitaryRotation.inv] <;> ring_nf <;> rw [sqrt2_sq] <;>
+        ring
     _ = _ := by rw [g.det_eq_one, one_pow, one_mul]
 
 theorem turn_inv (k : Fin 3) (g : SpecialUnitaryRotation) (v : CoefficientSpace) : turn k g.inv
@@ -320,4 +324,4 @@ end Yamabe.MomentMap.Stabilizer
 
 end
 
-end OAI
+end ExoticFourSphere

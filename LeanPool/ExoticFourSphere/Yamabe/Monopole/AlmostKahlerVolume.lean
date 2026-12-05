@@ -13,11 +13,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Fredholm.VolumeForm
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.ScalarWedge
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.Volume
 
-namespace OAI
-
 /-! Volume of valid geometry. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Monopole.TwistedAlmostKahler
@@ -39,9 +37,11 @@ private theorem rank_of_inv {θ : E →L[ℝ] E4} (hθ : θ.IsInvertible) :
   exact finrank_euclideanSpace_fin
 
 theorem volForm_gram {θ : E →L[ℝ] E4} (hθ : θ.IsInvertible) :
-    Gram.volForm (gram θ) ((LinearOrientation.cmap θ).symm (LinearOrientation.coordinateOrientation 4)) 4 =
+    Gram.volForm (gram θ) ((LinearOrientation.cmap θ).symm
+      (LinearOrientation.coordinateOrientation 4)) 4 =
       (2:ℝ)⁻¹ • Alternating.scalarWedge (omega θ) (omega θ) := by
-  have hp : LinearOrientation.Pos ((LinearOrientation.cmap θ).symm (LinearOrientation.coordinateOrientation 4)) (LinearOrientation.coordinateOrientation 4) θ :=
+  have hp : LinearOrientation.Pos ((LinearOrientation.cmap θ).symm
+    (LinearOrientation.coordinateOrientation 4)) (LinearOrientation.coordinateOrientation 4) θ :=
     ⟨hθ.bijective, SignEquiv.apply_symm_apply ..⟩
   rw [gram, Gram.volForm_pull _ (rank_of_inv hθ) hp]
   let v := Gram.volForm (Gram.std E4) (LinearOrientation.coordinateOrientation 4) 4
@@ -53,7 +53,8 @@ theorem volForm_gram {θ : E →L[ℝ] E4} (hθ : θ.IsInvertible) :
   rw [hw, hv, ContinuousAlternatingMap.smul_apply, smul_eq_mul, omega_sq_apply]
   ring
 
-variable {o : Orientation X} {g : Riemannian X} {a : X → TwistedAlmostKahler E} {e : Solder X E4} {α : Form X ℝ 1}
+variable {o : Orientation X} {g : Riemannian X} {a : X → TwistedAlmostKahler E} {e
+  : Solder X E4} {α : Form X ℝ 1}
 variable {ω : Alternating E ℝ 2}
 
 omit [RegularModel X ⊤] in
@@ -81,4 +82,4 @@ theorem Valid.den_eq (h : Valid o g a x) (hω : ω ∈ (a x).axis) (L : (Fin 4 �
 end Yamabe.Monopole.TwistedAlmostKahler
 
 end
-end OAI
+end ExoticFourSphere

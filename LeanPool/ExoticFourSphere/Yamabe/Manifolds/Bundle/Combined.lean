@@ -7,8 +7,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.FrameAdjustment
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinGauge
 
-namespace OAI
-
 /-! # Combined structures
 
 A combined structure over `P : Bundle X SO4` means simply
@@ -24,6 +22,8 @@ Ordinary bundle validity and homomorphism predicates apply; on an
 isomorphism we track separately its projection, particularly the case
 when the projection is the identity (`Gauge`).
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -82,8 +82,10 @@ def spinExtract (S : Bundle X Spin4) (B : Bundle X SpinGaugeGroup) : Bundle X Ga
 
 variable (B : Bundle X SpinGaugeGroup) (S : Bundle X Spin4) (R : Bundle X GaugeGroup) (x y : X)
 
-@[simp] theorem frame_rotationBundle : B.rotationBundle.frame x y = SpinGaugeGroup.rot (B.frame x y) := rfl
-@[simp] theorem frame_adjointGaugeBundle : B.adjointGaugeBundle.frame x y = SpinGaugeGroup.adj (B.frame x y) := rfl
+@[simp] theorem frame_rotationBundle : B.rotationBundle.frame x y
+  = SpinGaugeGroup.rot (B.frame x y) := rfl
+@[simp] theorem frame_adjointGaugeBundle : B.adjointGaugeBundle.frame x y
+  = SpinGaugeGroup.adj (B.frame x y) := rfl
 @[simp] theorem frame_spinRot : S.spinRot.frame x y = Spin4.rot (S.frame x y) := rfl
 @[simp] theorem frame_spinCombine :
     (S.spinCombine R).frame x y = SpinGaugeGroup.proj (S.frame x y, R.frame x y) := rfl
@@ -99,7 +101,8 @@ theorem Gauge.rotationBundle (h : B.Gauge C n u) : ∀ x, SpinGaugeGroup.rot (u 
 variable {s : Set X}
 
 theorem GaugeOn.smoothBundleMapOn (h : B.GaugeOn C n u s) : B.SmoothBundleMapOn C n u s := h.1
-theorem GaugeOn.rotationBundle (h : B.GaugeOn C n u s) : ∀ x ∈ s, SpinGaugeGroup.rot (u x) = 1 := h.2
+theorem GaugeOn.rotationBundle (h : B.GaugeOn C n u s) : ∀ x ∈ s, SpinGaugeGroup.rot (u x) = 1
+  := h.2
 
 end Yamabe.Manifolds.Bundle
 
@@ -107,4 +110,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

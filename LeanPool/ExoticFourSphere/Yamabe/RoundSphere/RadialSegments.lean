@@ -12,7 +12,11 @@ import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Topology.Subpath
 
-namespace OAI
+/-!
+# Round Sphere: Radial Segments
+-/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.RoundSphere
 
@@ -32,7 +36,8 @@ private theorem edge {u : Set X} (hu : IsSimplyConnected u)
     continuous_toFun := f.continuous.subtype_mk _
   }
   apply Path.Homotopic.Quotient.eq.mpr
-  exact (SimplyConnectedSpace.paths_homotopic (lift p hp) (lift q hq)).map ⟨_, continuous_subtype_val⟩
+  exact (SimplyConnectedSpace.paths_homotopic (lift p hp) (lift q hq)).map ⟨_,
+    continuous_subtype_val⟩
 
 private def Short {b : X} (s : ∀ x, Path b x) {x y : X} (p : Path x y) : Prop :=
   (mk (s x)).trans (mk p) = mk (s y)
@@ -161,4 +166,4 @@ public theorem sphere_simplyConnected (hd : 3 ≤ Module.finrank ℝ E) :
 
 end Yamabe.RoundSphere
 
-end OAI
+end ExoticFourSphere

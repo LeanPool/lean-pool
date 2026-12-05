@@ -12,14 +12,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.ContinuousExtension
 
 /-! Extending the framings at the ends of a handle. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -56,10 +55,13 @@ lemma thickeningAt_handle
     {A:E→L[ℝ] E}(d:A.IsInvertible)
     (m : HomotopicOn (fun _ => A) (frameTransition h j) (L ∩ K) (isomorphismLocus E E)) :
     ∃ w, (∀ x ∈ K, ThickeningAt w f x) ∧
-       (∀x∈L, w=ᶠ[𝓝 (x,0)] h)∧ HomotopicOn (fun _=>A) (frameTransition w j) K (isomorphismLocus E E):=by
- obtain ⟨r, u, v⟩ := HomotopicOn.extend k (l.inter k) (f := fun _ => A) continuousOn_const isomorphismLocus_open
+       (∀x∈L, w=ᶠ[𝓝 (x,0)] h)∧ HomotopicOn (fun _=>A) (frameTransition w j) K (isomorphismLocus
+         E E):=by
+ obtain ⟨r, u, v⟩ := HomotopicOn.extend k (l.inter k) (f := fun _ =>
+   A) continuousOn_const isomorphismLocus_open
        (fun _ _ => d) (fun _ _ => rfl) m
- obtain ⟨w, n, z, i⟩ := thickeningAt_extend k l a p u.swap.cont u.swap.maps (by rw[inter_comm]; exact v)
+ obtain ⟨w, n, z, i⟩ := thickeningAt_extend k l a p u.swap.cont u.swap.maps (by rw[inter_comm];
+   exact v)
  exact ⟨w, n, z, u.trans i.forget⟩
 
 variable {x y : X}
@@ -71,7 +73,8 @@ lemma homotopicOn_frameTransition
     (t : detSign (frameTransition h j x) = detSign A) :
     HomotopicOn (fun _ => A) (frameTransition h j) L (isomorphismLocus E E) :=
  (detSign_homotopicOn d ((p _ b).invert (a _ b)) t).trans
-    (q.join (h := frameTransition h j) (fun _ m => ((p _ m).frameTransition_smoothAt (a _ m)).continuousAt.continuousWithinAt)
+    (q.join (h := frameTransition h j) (fun _ m => ((p _ m).frameTransition_smoothAt (a _
+      m)).continuousAt.continuousWithinAt)
           (fun _ m => (p _ m).invert (a _ m)))
 
 lemma extend_endpoint_frames (k : IsCompact K) (a :∀ x ∈ K, ThickeningAt j f x)
@@ -91,9 +94,11 @@ lemma extend_endpoint_frames (k : IsCompact K) (a :∀ x ∈ K, ThickeningAt j f
                    (fun h => (d _ h).congrNear (y2 _ h))
  have O := (c _ u).invert (a _ (i u))
  have Q := (homotopicOn_frameTransition (fun _ h => a _ (i h)) c u p O rfl).congrNear
-        (fun _ _ => rfl) (g' := frameTransition n j) (fun _ h => frameTransition_congr_left (y1 _ h) _)
+        (fun _ _ => rfl) (g' := frameTransition n j) (fun _ h =>
+          frameTransition_congr_left (y1 _ h) _)
  have Z := (homotopicOn_frameTransition (fun _ h => a _ (s h)) d v m O e).congrNear
-        (fun _ _ => rfl) (g' := frameTransition n j) (fun _ h => frameTransition_congr_left (y2 _ h) _)
+        (fun _ _ => rfl) (g' := frameTransition n j) (fun _ h =>
+          frameTransition_congr_left (y2 _ h) _)
  obtain ⟨tt, r1, r2, _⟩ := thickeningAt_handle k a (l.union r) w O
        ((HomotopicOn.disj l r z Q Z).weaken inter_subset_left Subset.rfl Subset.rfl)
  exact ⟨tt, r1,
@@ -111,10 +116,12 @@ lemma extend_frames_of_orientationSign_eq (k : IsCompact K) (cK : IsPreconnected
     ∃ w, (∀ x ∈ K, ThickeningAt w f x) ∧
        (∀x∈L, w=ᶠ[𝓝 (x,0)] h)∧(∀x∈R, w=ᶠ[𝓝 (x,0)] g):=by
  refine extend_endpoint_frames k a l r i s u v z p m c d ?_
- have H := orientationSign_constant_on o b (cK.prod (isPreconnected_singleton (x := (0 : E)))) (f := j)
+ have H := orientationSign_constant_on o b (cK.prod (isPreconnected_singleton (x := (0
+   : E)))) (f := j)
       (by rintro ⟨_, _⟩ ⟨w, rfl⟩; exact (a _ w).localDiffeoAt)
       (show (y, 0) ∈ _ from ⟨s v, rfl⟩) (show (x, 0) ∈ _ from ⟨i u, rfl⟩)
- rw[orientationSign_frameTransition o b (d _ v) (a _ (s v)), orientationSign_frameTransition o b (c _ u) (a _ (i u)),
+ rw[orientationSign_frameTransition o b (d _ v) (a _ (s v)), orientationSign_frameTransition o b
+   (c _ u) (a _ (i u)),
        H] at e
  exact mul_left_cancel e
 
@@ -146,4 +153,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

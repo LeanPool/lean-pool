@@ -7,7 +7,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitMetric
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorLift
 
-namespace OAI
+/-!
+# Monopole: Orbit Lift
+-/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Monopole
@@ -28,7 +32,8 @@ theorem j_v (i : CalibratedOrbit) :
     Spinor.gaugeLift i.jLift i.v = Spinor.j i.rev.v := by
   rw [Spinor.gaugeLift_eq, j_v0]
 
-theorem gaugeLift_mem (i : CalibratedOrbit) (g : CoveringGaugeGroup) {x : Spinor} (h : x ∈ i.orbit) :
+theorem gaugeLift_mem (i : CalibratedOrbit) (g : CoveringGaugeGroup) {x : Spinor} (h
+  : x ∈ i.orbit) :
     Spinor.gaugeLift g x ∈ i.orbit := by
   rw [Spinor.gaugeLift_eq]; exact i.gaugeLift0_mem _ h
 
@@ -40,13 +45,15 @@ end CalibratedOrbit
 namespace Spinor
 
 theorem distRegularOrbit_gaugeLift (g : CoveringGaugeGroup) (x : Spinor) :
-    distRegularOrbit (gaugeLift g x) = x.distRegularOrbit := by rw [gaugeLift_eq, distRegularOrbit_gaugeLift0]
+    distRegularOrbit (gaugeLift g x) = x.distRegularOrbit := by rw [gaugeLift_eq,
+      distRegularOrbit_gaugeLift0]
 
 theorem distCalibratedOrbits_gaugeLift (g : CoveringGaugeGroup) (x : Spinor) :
-    distCalibratedOrbits (gaugeLift g x) = x.distCalibratedOrbits := by rw [gaugeLift_eq, distCalibratedOrbits_gaugeLift0]
+    distCalibratedOrbits (gaugeLift g x) = x.distCalibratedOrbits := by rw [gaugeLift_eq,
+      distCalibratedOrbits_gaugeLift0]
 
 end Spinor
 end Yamabe.Monopole
 end
 
-end OAI
+end ExoticFourSphere

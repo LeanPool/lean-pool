@@ -7,11 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Wedge
 
-namespace OAI
-
 /-!
 # Scalar exterior product
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -129,7 +129,8 @@ lemma scalarWedge_one_one (a : Alternating E ℝ 1) (b : Alternating E V 1) (v :
       to1 a (v 0) • to1 b (v 1) - to1 a (v 1) • to1 b (v 0) :=
   wedge_one_one ρ a b v
 
-@[expose] def scalarWedgeL : Alternating E ℝ m →L[ℝ] Alternating E V n →L[ℝ] Alternating E V (m+n) := wedgeL ρ
+@[expose] def scalarWedgeL : Alternating E ℝ m →L[ℝ] Alternating E V n →L[ℝ] Alternating E V
+  (m+n) := wedgeL ρ
 
 @[simp] lemma scalarWedgeL_apply (a : Alternating E ℝ m) (b : Alternating E V n) :
     scalarWedgeL a b = scalarWedge a b := rfl
@@ -146,10 +147,12 @@ lemma norm_scalarWedge_le (a : Alternating E ℝ m) (b : Alternating E V n) :
   exact norm_scalarWedgeL_le
 
 lemma scalarWedge_castDegree_left (h : k = m) (a : Alternating E ℝ k) (b : Alternating E V n) :
-    scalarWedge (castDegree h a) b = castDegree (congrArg (· + n) h) (scalarWedge a b) := by subst h; rfl
+    scalarWedge (castDegree h a) b = castDegree (congrArg (· + n) h) (scalarWedge a b)
+      := by subst h; rfl
 
 lemma scalarWedge_castDegree_right (a : Alternating E ℝ m) (h : k = n) (b : Alternating E V k) :
-    scalarWedge a (castDegree h b) = castDegree (congrArg (m + ·) h) (scalarWedge a b) := by subst h; rfl
+    scalarWedge a (castDegree h b) = castDegree (congrArg (m + ·) h) (scalarWedge a b)
+      := by subst h; rfl
 
 lemma wedge_scalarWedge_left (B : U →L[ℝ] V →L[ℝ] W)
     (a : Alternating E ℝ m) (b : Alternating E U n) (c : Alternating E V k) :
@@ -161,8 +164,10 @@ lemma wedge_scalarWedge_right (B : U →L[ℝ] V →L[ℝ] W)
     (a : Alternating E U m) (b : Alternating E ℝ n) (c : Alternating E V k) :
     wedge B a (scalarWedge b c) =
       (-1:ℝ)^(m*n) • castDegree (Nat.add_left_comm n m k) (scalarWedge b (wedge B a c)) := by
-  rw [wedge_comm B a (scalarWedge b c), wedge_scalarWedge_left, castDegree_castDegree, wedge_comm B a c,
-    scalarWedge_smul_right, scalarWedge_castDegree_right, castDegree_smul, castDegree_castDegree, smul_smul,
+  rw [wedge_comm B a (scalarWedge b c), wedge_scalarWedge_left, castDegree_castDegree,
+    wedge_comm B a c,
+    scalarWedge_smul_right, scalarWedge_castDegree_right, castDegree_smul,
+      castDegree_castDegree, smul_smul,
     ← pow_add, ← Nat.mul_add]
 
 lemma scalarWedge_self_odd (a : Alternating E ℝ m) (h : Odd m) : scalarWedge a a = 0 := by
@@ -178,4 +183,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -14,12 +14,11 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.TemporalGaugeTube
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.TemporalGaugeFlat
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.TemporalGaugeLimits
 
-namespace OAI
-
 /-! Trace bound, locality, invariance and convergence for temporal size. -/
 
+namespace ExoticFourSphere
+
 public section
-set_option autoImplicit false
 open scoped Yamabe.NormedInstances
 
 namespace Yamabe.TorusCap.Boundary.TemporalGauge
@@ -39,7 +38,8 @@ variable {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup}
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
 theorem trace_le (ht : t.Regular) (hw : 1/8 < t.width) (hB : B.Compatible t)
-    {z : Configuration X} (hz : ∀ x ∈ core t, B.bundle.SmoothConfigAt 6 z x) (θ : TorusAngles) (y : Tor3) :
+    {z : Configuration X} (hz : ∀ x ∈ core t, B.bundle.SmoothConfigAt 6 z x) (θ
+      : TorusAngles) (y : Tor3) :
     ‖configurationPointwiseTrace t B z y - flatReference θ‖ ≤ tubeSize t B θ z :=
   trace_le_size (cut_regular ht hw hB hz) θ y
 
@@ -78,10 +78,11 @@ theorem tendsto_tubeSize (ht : t.Regular) (hw : 1/8 < t.width) (hB : B.Compatibl
     (hθ : Tendsto θ l (𝓝 θ₀))
     (hz : B.bundle.ConfigConvergesOn l 6 z z₀ U) :
     Tendsto (fun i => tubeSize t B (θ i) (z i)) l (𝓝 (tubeSize t B θ₀ z₀)) :=
-  tendsto_size hθ (hz.cutConfig ht hB (uniqueDiffOnLeaves_of_isOpen hU) (ud_slab _) (slab_subset_domain hw)
+  tendsto_size hθ (hz.cutConfig ht hB (uniqueDiffOnLeaves_of_isOpen hU) (ud_slab _)
+    (slab_subset_domain hw)
     (fun _ hx => hcore ⟨_,hx,rfl⟩))
 
 end Yamabe.TorusCap.Boundary.TemporalGauge
 
 end
-end OAI
+end ExoticFourSphere

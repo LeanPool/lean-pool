@@ -12,14 +12,13 @@ public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
 /-! Smooth radial rescaling with fixed values outside a ball. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -57,9 +56,11 @@ lemma radialMap_fromPolar {x : unitSphere E} {t : ℝ} (e : f 0 = 0) (p : 0 ≤ 
 
 @[simp] lemma radialMap_zero (f : ℝ → ℝ) : radialMap f (0 : E) = 0 := by simp[radialMap]
 
-lemma radialMap_inj (a : StrictMonoOn f (Ici 0)) (e : f 0 = 0) : Injective (radialMap f : E → E) := by
+lemma radialMap_inj (a : StrictMonoOn f (Ici 0)) (e : f 0 = 0) : Injective (radialMap f : E → E)
+  := by
  intro x y s
- have m (v : E) : 0 ≤ f ‖v‖ := e.ge.trans (a.monotoneOn ((mem_Ici.mpr le_rfl)) (norm_nonneg v) (norm_nonneg v))
+ have m (v : E) : 0 ≤ f ‖v‖ := e.ge.trans (a.monotoneOn ((mem_Ici.mpr le_rfl)) (norm_nonneg v)
+   (norm_nonneg v))
  have h :‖x‖=‖y‖ := a.injOn (norm_nonneg x) (norm_nonneg y)
    (by rw [←norm_radialMap e (m x), s, norm_radialMap e (m y)])
  by_cases n : y = 0
@@ -90,18 +91,22 @@ lemma localDiffeoAt (x : E) :
     LocalDiffeoAt (radialMap f) x := by
  by_cases n : x = 0
  · have i := iso_smul (iso_one E) a.positiveSlope.ne'
-   apply (LocalDiffeoAt.of_iso (SmoothAt.lin (s • (1:E→L[ℝ] E)) x) (by rw[differential_lin];exact i)).congrNear
-   rw[n]; have q : Tendsto (norm : E → ℝ) (𝓝 (0 : E)) (𝓝 0) := by simpa [ContinuousAt] using continuous_norm.continuousAt (x := (0 : E))
+   apply (LocalDiffeoAt.of_iso (SmoothAt.lin (s • (1:E→L[ℝ] E)) x) (by
+     rw[differential_lin];exact i)).congrNear
+   rw[n]; have q : Tendsto (norm : E → ℝ) (𝓝 (0 : E)) (𝓝 0) := by simpa [ContinuousAt] using
+     continuous_norm.continuousAt (x := (0 : E))
    filter_upwards [q.eventually a.linearNearZero] with v p
    exact radialMap_same p
  have : Nonempty (unitSphere E) := ⟨normalize n⟩
  have w : 0<‖x‖ := by positivity
  have r : 0<f ‖x‖ := a.zero.ge.trans_lt (a.mono (mem_Ici.mpr le_rfl) w.le w)
- have c := (((localDiffeoAt_toPolar n).join ((LocalDiffeoAt.id (radialDirection x)).prodMap (a.increasingAt _ w.le).localDiffeoAt)).join
+ have c := (((localDiffeoAt_toPolar n).join ((LocalDiffeoAt.id (radialDirection x)).prodMap
+   (a.increasingAt _ w.le).localDiffeoAt)).join
     (localDiffeoAt_fromPolar (q := (radialDirection x, f ‖x‖)) r))
  apply c.congrNear
  filter_upwards with u
- exact ((congrArg (radialMap f) (fromPolar_lift u).symm).trans (radialMap_fromPolar a.zero (norm_nonneg _)))
+ exact ((congrArg (radialMap f) (fromPolar_lift u).symm).trans (radialMap_fromPolar a.zero
+   (norm_nonneg _)))
 
 lemma diffeoOn : DiffeoOn (radialMap f : E → E) univ :=
     ⟨fun _ _ => a.localDiffeoAt _, (radialMap_inj a.mono a.zero).injOn⟩
@@ -116,7 +121,8 @@ lemma diffeo (h :∀ r ≥ 0, ∃ t ≥ 0, f t ≥ r) : IsDiffeomorphism (radial
       (fun _ j => (a.increasingAt _ j.1).smoothAt.continuousAt.continuousWithinAt)
       ⟨by rw [a.zero]; exact norm_nonneg _, e⟩
  have : Nonempty (unitSphere E) := ⟨normalize n⟩
- exact ⟨fromPolar (radialDirection x, r), (radialMap_fromPolar a.zero l.1).trans (by rw[m]; exact scale_radialDirection x)⟩
+ exact ⟨fromPolar (radialDirection x, r), (radialMap_fromPolar a.zero l.1).trans (by rw[m];
+   exact scale_radialDirection x)⟩
 
 lemma diffeo_of_eventually_eq_id {r : ℝ} (v :∀ u>r, f u = u) :
     IsDiffeomorphism (radialMap f : E → E) :=
@@ -128,7 +134,8 @@ lemma diffeo_of_eventually_eq_id {r : ℝ} (v :∀ u>r, f u = u) :
 
 end RadialProfile
 
-@[fun_prop] lemma smoothAt_ramp (t : ℝ) : SmoothAt Real.smoothTransition t :=.of_contDiff Real.smoothTransition.contDiff
+@[fun_prop] lemma smoothAt_ramp (t : ℝ) : SmoothAt Real.smoothTransition t :=.of_contDiff
+  Real.smoothTransition.contDiff
 
 lemma smoothTransition_mem (t : ℝ) : Real.smoothTransition t ∈ timeInterval :=
     ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
@@ -151,7 +158,8 @@ lemma radialProfile_interpolateProfile {t : ℝ} (q : t ∈ timeInterval) :
     have h := (a.increasingAt _ p).smoothAt
     unfold interpolateProfile
     refine ⟨by fun_prop,?_⟩
-    simpa [differentialProc, tangentProjection_eq_id] using lerp_pos (a.increasingAt _ p).positiveDerivative q
+    simpa [differentialProc, tangentProjection_eq_id] using lerp_pos (a.increasingAt _
+      p).positiveDerivative q
 
 lemma smoothAt_interpolateProfile (p : ℝ×E) :
     SmoothAt (fun z : ℝ×E => radialMap (interpolateProfile f z.1) z.2) p := by
@@ -167,16 +175,20 @@ lemma smoothAt_interpolateProfile (p : ℝ×E) :
  fun_prop
 
 lemma ambientIsotopy {R : ℝ} (v :∀ r>R, f r = r) :
-    IsAmbientIsotopyEnd (IsDiffeomorphism.toHomeomorph (a.diffeo_of_eventually_eq_id (E := E) v)) (closedBall (0 : E) R) := by
+    IsAmbientIsotopyEnd (IsDiffeomorphism.toHomeomorph (a.diffeo_of_eventually_eq_id (E :=
+      E) v)) (closedBall (0 : E) R) := by
  let h (z : ℝ×E) := radialMap (interpolateProfile f (Real.smoothTransition z.1)) z.2
  refine ⟨h,?_,?_,?_, closedBall _ R, isCompact_closedBall .., Subset.rfl,?_⟩
  · refine IsDiffeomorphism.track (h := h) (fun t =>
-      (a.radialProfile_interpolateProfile (smoothTransition_mem t)).diffeo_of_eventually_eq_id (r := R) ?_) ?_
+      (a.radialProfile_interpolateProfile (smoothTransition_mem t)).diffeo_of_eventually_eq_id
+        (r := R) ?_) ?_
    · intro r p; rw [interpolateProfile, v _ p]; ring
    intro p
-   exact (show SmoothAt (fun z : ℝ×E => (Real.smoothTransition z.1, z.2)) p from by fun_prop).thenComp (a.smoothAt_interpolateProfile _)
+   exact (show SmoothAt (fun z : ℝ×E => (Real.smoothTransition z.1,
+     z.2)) p from by fun_prop).thenComp (a.smoothAt_interpolateProfile _)
  · intro x; exact (radialMap_same
-     (by simp[Real.smoothTransition.zero, interpolateProfile] : interpolateProfile f (Real.smoothTransition 0) ‖x‖= 1*‖x‖)).trans (one_smul _ _)
+     (by simp[Real.smoothTransition.zero, interpolateProfile] : interpolateProfile f
+       (Real.smoothTransition 0) ‖x‖= 1*‖x‖)).trans (one_smul _ _)
  · intro x
    change _ = radialMap f x
    simp[h, Real.smoothTransition.one, radialMap, interpolateProfile]
@@ -192,9 +204,11 @@ lemma shrink_family {d R s : ℝ} (p : 0 ≤ d) (b : d<R) (u : 0<s) (v : s*d<R) 
  have c : (fun r => s*r) '' Icc 0 d ⊆ Iio R := by
     rintro _ ⟨x, h, rfl⟩
     exact (mul_le_mul_of_nonneg_left h.2 u.le).trans_lt v
- obtain ⟨_, hi, w⟩ := increasingAt_extend isCompact_Icc (convex_Icc (0 : ℝ) d) isOpen_Iio (convex_Iio R)
+ obtain ⟨_, hi, w⟩ := increasingAt_extend isCompact_Icc (convex_Icc (0
+   : ℝ) d) isOpen_Iio (convex_Iio R)
    (fun _ h => h.2.trans_lt b) (fun x _ => IncreasingAt.scale u x) (mapsTo_iff_image_subset.mpr c)
- exact ⟨_, ⟨u, w.filter_mono (nhds_le_nhdsSet (show 0 ∈ Icc (0 : ℝ) _ from left_mem_Icc.mpr p)), fun r _ => hi.increasingAt r⟩,
+ exact ⟨_, ⟨u, w.filter_mono (nhds_le_nhdsSet (show 0 ∈ Icc (0 : ℝ) _ from left_mem_Icc.mpr p)),
+   fun r _ => hi.increasingAt r⟩,
     fun x h => hi.fixed_outside x (show ¬x<R from not_lt.mpr (le_of_lt h)), w⟩
 
 end DifferentialTopology
@@ -203,4 +217,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

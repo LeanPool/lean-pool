@@ -22,8 +22,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 
-namespace OAI
-
 /-!
 # Patching costs
 
@@ -33,7 +31,7 @@ undrilled reference, transfer the global inequalities to the drilled
 variant (with a small increase in slack).
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Surgery.Drilling.Assembly
@@ -41,7 +39,7 @@ namespace Yamabe.Surgery.Drilling.Assembly
 open Set Filter Topology
 open Manifolds
 open scoped Yamabe.NormedInstances
-open _root_.OAI.Yamabe.Localization MeasureTheory
+open _root_.ExoticFourSphere.Yamabe.Localization MeasureTheory
 
 /-!
 ## Moving scalar curvature and integrals through the cap chart
@@ -59,7 +57,8 @@ private structure Models (k : DrillingDomain X) (g : Riemannian X)
 
 namespace Models
 
-variable {k : DrillingDomain X} {g : Riemannian X} {h : Riemannian AmbientCapPoint} (m : k.Models g h)
+variable {k : DrillingDomain X} {g : Riemannian X} {h : Riemannian AmbientCapPoint} (m
+  : k.Models g h)
 include m
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
@@ -79,7 +78,8 @@ private theorem integral_model (f : X → ℝ) :
     have hc : SmoothOn 1 k.c (disk 8) :=
       fun _ hw => ((k.localDiffeomorphismAt (sub hw)).smoothAt.of_le le_top).smoothWithin
     refine Riemannian.cov_isometry TorusCap.DiskBundle.std.toLinearEquiv.finrank_eq
-      (uniqueDiffOnLeaves_of_isOpen (disk_open _)) (disk_open _).measurableSet hc (k.injective.mono sub) ?_
+      (uniqueDiffOnLeaves_of_isOpen (disk_open _)) (disk_open _).measurableSet hc
+        (k.injective.mono sub) ?_
     intro w hw
     rw [Riemannian.pullWithin, diffWithin_of_mem _ ((disk_open 8).mem_nhds hw)]
     exact (m.pull w (sub hw)).symm
@@ -123,7 +123,8 @@ private theorem slope (t : ℝ) (z v : ℂ) :
     smul_apply, smul_eq_mul, abs_mul, abs_of_nonneg (act_mem t).1]
   exact mul_le_of_le_one_left (abs_nonneg _) (act_mem t).2
 
-omit [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized
+omit [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized
     X] in
 private theorem sigma_der (k : DrillingDomain X) (t : ℝ) {w : AmbientCapPoint} (hw : w ∈ disk 10)
     (v : ℂ × ℝ × ℝ) :
@@ -133,7 +134,8 @@ private theorem sigma_der (k : DrillingDomain X) (t : ℝ) {w : AmbientCapPoint}
   have sm : Smooth 1 (rad t) :=
     (smooth_const.sub (smooth_const.mul (Smooth.of_contDiff bump_cd))).of_le le_top
   rw [← ContinuousLinearMap.comp_apply,
-    ← diff_comp (((k.sigma_smooth t).of_le le_top).smoothAt) ((k.localDiffeomorphismAt hw).smoothAt.of_le le_top),
+    ← diff_comp (((k.sigma_smooth t).of_le le_top).smoothAt) ((k.localDiffeomorphismAt
+      hw).smoothAt.of_le le_top),
     diff_congr e, diff_comp sm.smoothAt smoothAt_fst, diff_prod1]
   exact slope _ _ _
 
@@ -141,7 +143,8 @@ private theorem sigma_der (k : DrillingDomain X) (t : ℝ) {w : AmbientCapPoint}
 annulus the prescribed frame dominate the horizontal difference. -/
 private theorem gradientCost (M : ℝ) (hM : 0 ≤ M) :
     ∃ C₀ : ℝ, ∀ C, C₀ ≤ C →
-      ∀ (X : MeasuredManifold.{0} E4) (k : DrillingDomain X) (t : ℝ) (g : Riemannian X) (θ : Solder AmbientCapPoint E4),
+      ∀ (X : MeasuredManifold.{0} E4) (k : DrillingDomain X) (t : ℝ) (g : Riemannian X) (θ
+        : Solder AmbientCapPoint E4),
         (∀ w ∈ disk 10, Riemannian.pull k.c g w = θ.metric w) →
         (∀ (w : AmbientCapPoint), 7 ≤ ‖w.1‖ → ∀ v : ℂ × ℝ × ℝ,
           ∃ a : ℝ, ‖v.1 + a • (Complex.I * w.1)‖ ≤ M * ‖θ w v‖) →
@@ -219,7 +222,8 @@ private theorem before (t : ℝ) :
   metric := (v.good.good t).g
   pull _ hw := v.initial t hw
 
-omit [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized
+omit [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized
     X] in
 private theorem after (t : ℝ) :
     k.Models (k.out t).g (k.f t).metric where
@@ -311,7 +315,8 @@ public theorem costs (B C₀ : ℝ) (hB : 1 ≤ B) (hC₀ : 1 ≤ C₀) :
       exact h.ne (k.sigma_out t h')
     obtain ⟨w, hw, rfl⟩ := hx
     rw [(v.after t).scalar (DrillingDomain.disk_mono (by norm_num) hw)]
-    exact (neg_le_neg sle).trans (scalar k.scale v.one_le _ _ (le_of_lt (DrillingDomain.disk_mono (by norm_num) hw)))
+    exact (neg_le_neg sle).trans (scalar k.scale v.one_le _ _ (le_of_lt
+      (DrillingDomain.disk_mono (by norm_num) hw)))
   · intro h
     rw [(v.activation t).same x h, (v.activation t).ak]
     have weak := hb.mono (lt_of_lt_of_le zero_lt_one hB)
@@ -322,4 +327,4 @@ end Yamabe.Surgery.Drilling.Assembly
 
 end
 
-end OAI
+end ExoticFourSphere

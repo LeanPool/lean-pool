@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ProductGeometry.SurfaceCo
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframeFamily
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframePairIdentities
 
-namespace OAI
-
 /-!
 # AK recipe on a sheared collar
 
@@ -22,6 +20,8 @@ using a momentum warp f.
 
 Here we define the two surface calibration factors and give pointwise results.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -54,7 +54,8 @@ def frame : Alternating Four ℂ 1 :=
 def torsion : Alternating Four ℂ 2 :=
   let p := z.1.1
   let e := frame a s f z
-  Complex.I • ((deriv (deriv f) p / ToricCorner.ExceptionalProfile.U s p) • complex (rePart e ⋏ᵣ dA a z)
+  Complex.I • ((deriv (deriv f) p / ToricCorner.ExceptionalProfile.U s p) • complex (rePart e ⋏ᵣ
+    dA a z)
     + (f p - p * deriv f p) • (dA a z ⋏ᵣ e))
 
 def normal : SurfaceCalibration Four :=
@@ -100,12 +101,15 @@ def size (s p : ℝ) := Real.sqrt (ToricCorner.ExceptionalProfile.U s p)
 
 lemma frame_eq :
     frame a s f z = complexPair (size s z.1.1 • dp) ((size s z.1.1)⁻¹ • δ a f z) := by
-  rw [frame, Profile.frame, pull_complexPair, Alternating.pull_smul, Alternating.pull_smul, proj_dp, proj_dt]
+  rw [frame, Profile.frame, pull_complexPair, Alternating.pull_smul, Alternating.pull_smul,
+    proj_dp, proj_dt]
   rfl
 
 lemma l_normal_eq :
-    (normal a s f z).logDerivative = Profile.logSlope (ToricCorner.ExceptionalProfile.U s) z.1.1 • dp := by
-  rw [l_normal, pinchedCollar, profile, SurfaceCalibration.l_ofFrame, Alternating.pull_smul, proj_dp]
+    (normal a s f z).logDerivative = Profile.logSlope (ToricCorner.ExceptionalProfile.U s) z.1.1
+      • dp := by
+  rw [l_normal, pinchedCollar, profile, SurfaceCalibration.l_ofFrame, Alternating.pull_smul,
+    proj_dp]
 
 lemma area_normal_eq (h : (pinchedCollar s z.1.1).area = Cyl.area) :
     (normal a s f z).area = dp ⋏ᵣ δ a f z := by
@@ -122,7 +126,8 @@ lemma area_patch (hd : DriftBounds w a f z)
     (hc : ∀ u v, Cyl.area ![u,v] = det u v)
     (ht : (data (drift w a f z)).area = w (drift w a f z)) :
     (patch w a data s f z).area = productArea Cyl.area (w z.2) := by
-  rw [patch, SurfaceCalibration.area_pair, area_normal, hn, across, SurfaceCalibration.pullField, SurfaceCalibration.area_pull, ht]
+  rw [patch, SurfaceCalibration.area_pair, area_normal, hn, across,
+    SurfaceCalibration.pullField, SurfaceCalibration.area_pull, ht]
   ext v
   rw [productArea_apply]
   change Cyl.area (fun i => proj a f z (v i)) +
@@ -196,4 +201,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

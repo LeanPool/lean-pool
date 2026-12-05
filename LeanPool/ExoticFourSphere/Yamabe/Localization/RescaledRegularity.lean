@@ -34,13 +34,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.OperatorNaturality
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.ChiralAction
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.DualityActionLaws
 
-namespace OAI
-
 /-!
 # Regularity via zoom and local compactness
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -60,13 +58,16 @@ variable {X E : Type} [TopologicalSpace X] [Space X] [Model X E]
 variable {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X} {x : X}
 
 theorem continuous_curv (hq : q.RegularBackground B.rotationBundle) (hB : B.RegularAt ⊤ x)
-    (hp : B.selfDualForms.Isometric) (hm : B.antiSelfDualForms.Isometric) (hz : B.SmoothConfigAt ⊤ z x) :
+    (hp : B.selfDualForms.Isometric) (hm : B.antiSelfDualForms.Isometric) (hz
+      : B.SmoothConfigAt ⊤ z x) :
     ContinuousAt (fun y => ‖q.Fplus B z.A y‖) x ∧
       ContinuousAt (fun y => ‖q.Fminus B z.A y‖) x := by
   have hs := hq.solder x (mem_univ _)
   exact
-    ⟨Bundle.SmoothSectionAt.continuous_norm (Equation.vw_FplusWithin (mem_univ _) uniqueDiffOnLeaves_univ hB hs hz.1) hp,
-     Bundle.SmoothSectionAt.continuous_norm (Equation.vw_FminusWithin (mem_univ _) uniqueDiffOnLeaves_univ hB hs hz.1) hm⟩
+    ⟨Bundle.SmoothSectionAt.continuous_norm (Equation.vw_FplusWithin (mem_univ _)
+      uniqueDiffOnLeaves_univ hB hs hz.1) hp,
+     Bundle.SmoothSectionAt.continuous_norm (Equation.vw_FminusWithin (mem_univ _)
+       uniqueDiffOnLeaves_univ hB hs hz.1) hm⟩
 
 theorem continuous_flat (hq : q.RegularBackground 1)
     (hz : (1 : Bundle X SpinGaugeGroup).SmoothConfigAt ⊤ z x) :
@@ -91,7 +92,8 @@ theorem curv_pack {I : Type} [TopologicalSpace I] (p : Param I)
     (r : Param I → Equation X) (w : Configuration (Param I × X)) :
     curv (Equation.pack r) 1 w (p, x) = curv (r p) 1 (w ∘ Prod.mk p) x :=
   congrArg (fun A =>
-    ‖DualityComponents.plusVia ((r p).solderForm x) A‖ + ‖DualityComponents.minusVia ((r p).solderForm x) A‖)
+    ‖DualityComponents.plusVia ((r p).solderForm x) A‖ + ‖DualityComponents.minusVia ((r
+      p).solderForm x) A‖)
     ((1 : Bundle _ SpinGaugeGroup).adjointGaugeBundle.curvatureWithin_slice w.A univ p x)
 
 end
@@ -139,12 +141,14 @@ variable {B : Bundle E4 SpinGaugeGroup} {z : Configuration E4}
 private lemma reset_plus :
     (reset q r).FplusWithin B z.A univ x = r ^ 2 • q.FplusWithin B z.A univ x := by
   unfold Equation.FplusWithin Solder.sd
-  rw [DualityComponents.plusVia_apply, DualityComponents.plusVia_apply, reset_inv hr he, pull_dilate, map_smul]
+  rw [DualityComponents.plusVia_apply, DualityComponents.plusVia_apply, reset_inv hr he,
+    pull_dilate, map_smul]
 
 private lemma reset_minus :
     (reset q r).FminusWithin B z.A univ x = r ^ 2 • q.FminusWithin B z.A univ x := by
   unfold Equation.FminusWithin Solder.asd
-  rw [DualityComponents.minusVia_apply, DualityComponents.minusVia_apply, reset_inv hr he, pull_dilate, map_smul]
+  rw [DualityComponents.minusVia_apply, DualityComponents.minusVia_apply, reset_inv hr he,
+    pull_dilate, map_smul]
 
 private lemma reset_dirac :
     (reset q r).diracWithin B z.A z.v univ x = r • q.diracWithin B z.A z.v univ x := by
@@ -195,13 +199,16 @@ lemma CurvatureRealization.pull (h : CurvatureRealization L q B z (f x) d)
   have hB : B.RegularWithin 2 univ (f x) := hB₀.of_le le_top
   have hz : B.SmoothConfigWithin 1 z univ (f x) := h.smooth.of_le le_top
   refine ⟨h.smooth.pull hf (hB₀.of_le le_top), ?_, h.bv, ?_⟩
-  · exact (Equation.operatorWithin_pullW (q := q) (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ hs (mapsTo_univ _ _)
+  · exact (Equation.operatorWithin_pullW (q := q) (mem_univ _) uniqueDiffOnLeaves_univ
+    uniqueDiffOnLeaves_univ hs (mapsTo_univ _ _)
       hb hB hz).trans h.op
   · rw [← h.curv_eq]
     exact congrArg₂ (fun a b => ‖a‖ + ‖b‖)
-      (Equation.FplusWithin_pullW (q := q) (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ hs (mapsTo_univ _ _)
+      (Equation.FplusWithin_pullW (q := q) (mem_univ _) uniqueDiffOnLeaves_univ
+        uniqueDiffOnLeaves_univ hs (mapsTo_univ _ _)
         hb hB hz.A)
-      (Equation.FminusWithin_pullW (q := q) (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ hs (mapsTo_univ _ _)
+      (Equation.FminusWithin_pullW (q := q) (mem_univ _) uniqueDiffOnLeaves_univ
+        uniqueDiffOnLeaves_univ hs (mapsTo_univ _ _)
         hb hB hz.A)
 
 end Pull
@@ -225,9 +232,11 @@ lemma curv_act (hB₀ : B.RegularAt ⊤ x) (hC : C.RegularAt ⊤ x) (hk : B.Smoo
 
 omit [FiniteDimensional ℝ E] in
 lemma CurvatureRealization.act (h : CurvatureRealization L q B z x d) (hB₀ : B.RegularAt ⊤ x)
-    (hrx : Prescription.GaugeEquivariant SpinGaugeGroup.pos SpinGaugeGroup.selfDual (q.prescription x))
+    (hrx : Prescription.GaugeEquivariant SpinGaugeGroup.pos SpinGaugeGroup.selfDual
+      (q.prescription x))
     (hC : C.RegularAt ⊤ x) (hk : B.SmoothBundleMapAt C ⊤ k x)
-    {s : Set X} (hx : x ∈ s) (hr : r.AgreesOn (q.frame B.rotationBundle C.rotationBundle (SpinGaugeGroup.rot ∘ k)) s) :
+    {s : Set X} (hx : x ∈ s) (hr : r.AgreesOn (q.frame B.rotationBundle C.rotationBundle
+      (SpinGaugeGroup.rot ∘ k)) s) :
     CurvatureRealization L r C (B.act C k z) x d := by
   refine ⟨h.smooth.act hB₀ hC hk, ?_, ?_,
     (curv_act (q := q) hB₀ hC hk (hr.theta hx) h.smooth).trans h.curv_eq⟩
@@ -259,14 +268,17 @@ lemma cell (hL : 0 ≤ L) (hq : q.RegularBackground 1)
     (flat : ∀ x, q.solderForm x = .id ℝ E4)
     {d : E4 → ℝ} (h : ∀ x ∈ unit, CurvatureRealization L q 1 z x (d x))
     {ε : ℝ} (hl : SmallEnergy unit (fun x => d x ^ 2) ε) :
-    LocalCompactness.SmallEnergySolution trivialRepresentation ε L (AugmentedEquation.plain q) 1 z 0 unit := by
+    LocalCompactness.SmallEnergySolution trivialRepresentation ε L (AugmentedEquation.plain q) 1
+      z 0 unit := by
   have hs : IsOpen unit := Metric.isOpen_ball
   have hr : (1 : Bundle E4 SpinGaugeGroup).rotationBundle = 1 := Bundle.push_one _
   have hB : (1 : Bundle E4 SpinGaugeGroup).Regular ⊤ := Bundle.regular_one
   refine ⟨hr, AugmentedEquation.solves_plain hs hB.regularOn
     (by rw [hr]; exact hq.goodOn Bundle.regular_one (uniqueDiffOnLeaves_of_isOpen hs))
-    (fun x hx => ⟨Bundle.SmoothConnectionAt.smoothConnectionWithin (h x hx).smooth.1 hx (uniqueDiffOnLeaves_of_isOpen hs)
-      (by rw [Bundle.adjointGaugeBundle, Bundle.push_one]; exact Bundle.regular_one _), Bundle.SmoothSectionAt.smoothSectionWithin (h x hx).smooth.2⟩)
+    (fun x hx => ⟨Bundle.SmoothConnectionAt.smoothConnectionWithin (h x hx).smooth.1 hx
+      (uniqueDiffOnLeaves_of_isOpen hs)
+      (by rw [Bundle.adjointGaugeBundle, Bundle.push_one]; exact Bundle.regular_one _),
+        Bundle.SmoothSectionAt.smoothSectionWithin (h x hx).smooth.2⟩)
     (fun x hx => (h x hx).op),
     fun x hx => (h x hx).bv, fun _ _ => (norm_zero).le.trans hL, ?_⟩
   have he : q.metric = fun _ => Gram.std E4 := by
@@ -288,7 +300,8 @@ lemma gauge_curv {x : E4} {d : ℝ} (h : CurvatureRealization L q 1 z x d)
     (hg : LocalCompactness.InGauge trivialRepresentation 1 z 0 k z' y' s) (hs : s ∈ 𝓝 x) :
     curv q 1 z' x = d := by
   rw [curv_congr (hg.conf.symm.eventuallyEq_of_mem hs),
-      curv_act (Bundle.regular_one _) (Bundle.regular_one _) ((hg.iso x (mem_of_mem_nhds hs)).smoothBundleMapAt hs) _ h.smooth,
+      curv_act (Bundle.regular_one _) (Bundle.regular_one _) ((hg.iso x (mem_of_mem_nhds
+        hs)).smoothBundleMapAt hs) _ h.smooth,
       h.curv_eq]
   change q.solderForm x = (SO4.gl (SpinGaugeGroup.rot (k x))).toContinuousLinearMap ∘L _
   rw [hg.rot, map_one]
@@ -318,10 +331,12 @@ private theorem cloud (U : Ultrafilter ℕ) (q : FilterLimit U.toFilter → Equa
       ∀ x ∈ unit, CurvatureRealization L (q (.at i)) 1 (z i) x (d i x) :=
     hd.mono fun _ h => Classical.epsilon_spec h.1
 
-  have pack : (Equation.pack q).RegularBackground 1 := (Equation.regularBackground_pack_iff Bundle.regular_one).mpr hq
+  have pack : (Equation.pack q).RegularBackground 1 := (Equation.regularBackground_pack_iff
+    Bundle.regular_one).mpr hq
   have aug := AugmentedEquation.goodOn_plain isOpen_univ (Bundle.regular_one.regularOn) pack
   have inp : ∀ᶠ i in (U : Filter ℕ),
-      LocalCompactness.SmallEnergySolution trivialRepresentation (LocalCompactness.eps trivialRepresentation) L
+      LocalCompactness.SmallEnergySolution trivialRepresentation (LocalCompactness.eps
+        trivialRepresentation) L
         ((AugmentedEquation.plain (Equation.pack q)).slice (.at i)) 1 (z i) 0 unit := by
     filter_upwards [hd, hz] with i hi h
     exact cell hL (hq.apply _ Bundle.regular_one) (flat _) h hi.2
@@ -405,11 +420,13 @@ private theorem rescale_good (hq : Equation.RegularFamily 1 q)
     funext p x
     exact (flat _ _).symm
   · intro p x _
-    have h := Bundle.connectionFamilyWithin_one_iff.mp (hq.alpha (f (p, x)).1 (f (p, x)).2 (mem_univ _))
+    have h := Bundle.connectionFamilyWithin_one_iff.mp (hq.alpha (f (p, x)).1 (f (p,
+      x)).2 (mem_univ _))
     apply Bundle.connectionFamilyWithin_one_iff.mpr
     simp only [tangentBundle_self] at h
     simp only [tangentBundle_self, alpha_zoom]
-    exact Bundle.SmoothSectionWithin.smul (hr (p, x)) (Bundle.SmoothSectionWithin.pull (p := f) (y := (p, x)) h (hf (p, x)) (fun _ _ => trivial))
+    exact Bundle.SmoothSectionWithin.smul (hr (p, x)) (Bundle.SmoothSectionWithin.pull (p :=
+      f) (y := (p, x)) h (hf (p, x)) (fun _ _ => trivial))
   · constructor
     · intro y _ g v
       exact (congrArg ((r y ^ 2) • ·)
@@ -430,4 +447,4 @@ end Yamabe.Localization.Holonomy.CoreEstimates
 
 end
 
-end OAI
+end ExoticFourSphere

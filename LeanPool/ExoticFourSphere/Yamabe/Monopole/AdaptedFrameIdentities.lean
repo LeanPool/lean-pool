@@ -9,15 +9,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.CalibrationConditions
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.DefectFrame
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.DefectDefs
 
-namespace OAI
-
 /-!
 Translation to an adapted frame. `Certificate` records the identities
 between the geometric data in the theorem and their expression in the
 chosen local frame.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.Monopole.Defect.PointwiseIdentity
@@ -45,8 +43,10 @@ structure Certificate (k : Calibration.Coefficients) (t H : ℝ) (a : X → Twis
     ‖residual k t (f.h x) (f.v x) (f.w x) (f.F x)‖
   normB : ‖DualityComponents.partB (q.Fplus B z.A x)‖ = ‖DualityComponents.partB (f.F x)‖
   normH : ‖DualityComponents.partH (q.Fplus B z.A x)‖ = ‖DualityComponents.partH (f.F x)‖
-  wedgeCoefficients : (TwistedAlmostKahler.torsion (q.metric x) (a x)).norm = ‖f.wedgeCoefficients x‖
-  short : (TwistedAlmostKahler.torsion (q.metric x) (a x)).p = Calibration.short (f.wedgeCoefficients x)
+  wedgeCoefficients : (TwistedAlmostKahler.torsion (q.metric x) (a x)).norm
+    = ‖f.wedgeCoefficients x‖
+  short : (TwistedAlmostKahler.torsion (q.metric x) (a x)).p = Calibration.short
+    (f.wedgeCoefficients x)
   reg : (a x).distRegularOrbit (q.solderForm x) (z.v x) = Spinor.distRegularOrbit (f.v x)
   all : (a x).distCalibratedOrbits (q.solderForm x) (z.v x) = Spinor.distCalibratedOrbits (f.v x)
   topScalar (p : Form X ℝ 4) : q.solderForm.topScalar p x = f.e.topScalar p x
@@ -90,7 +90,8 @@ lemma source_eq (hk : k.CalibrationConditions) (h : ℝ) (b : Calibration.WedgeC
     k.source h b v w F = dj₁ k.potentialCorrection h b v w F + 2 * h * ‖cliffSum w‖^2 := by
   have hp := phiNatural hk
   have he : Calibration.kinetic h w = 2 * energy w + (2 * h - 2) * qs w := rfl
-  have ht : (∑ i, b i * k.adjustedPotential v (w i)) = torsionTerm (tau k.potentialCorrection) b v w := rfl
+  have ht : (∑ i, b i * k.adjustedPotential v (w i)) = torsionTerm (tau k.potentialCorrection) b
+    v w := rfl
   rw [Calibration.Coefficients.source, he, ht, dj₁, delta_eta, Complex.add_re,
     gamma_re _ _ _ _ (skew_tau hp v) (tau_act hp v),
     DualityComponents.inner_eq_sum, Fin.sum_univ_three]
@@ -152,4 +153,4 @@ end Yamabe.Monopole.Defect.PointwiseIdentity
 
 end
 
-end OAI
+end ExoticFourSphere

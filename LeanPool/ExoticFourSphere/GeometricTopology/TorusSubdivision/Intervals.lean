@@ -7,14 +7,19 @@ module
 
 public import LeanPool.ExoticFourSphere.GeometricTopology.TorusSubdivision.BeltCoordinates
 
-namespace OAI
+/-!
+# Torus Subdivision: Intervals
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 namespace GeometricTopology.TorusSubdivision
-open Function Set Topology TopologicalSpace Metric Filter _root_.OAI.GeometricTopology.Shrinking InvarianceOfDomain
+open Function Set Topology TopologicalSpace Metric Filter
+  _root_.ExoticFourSphere.GeometricTopology.Shrinking
+  InvarianceOfDomain
 open scoped TorusSubdivision InvarianceOfDomain.Point OnePoint
-set_option autoImplicit false
 noncomputable section
 
 @[ext] structure HeightInterval where
@@ -59,8 +64,10 @@ lemma disjoint_intervals :
     Disjoint k.leftInterval.closedInterval k.rightInterval.closedInterval :=
     disjoint_left.mpr fun _x t u =>
   not_le_of_gt k.q.lt_end (u.1.trans t.2)
-lemma intervals_subset : k.leftInterval.closedInterval ∪ k.rightInterval.closedInterval ⊆ p.closedInterval := union_subset
-  (Icc_subset_Icc le_rfl (k.q.lt_end.le.trans k.hi.le)) (Icc_subset_Icc (k.lo.le.trans k.q.lt_end.le) le_rfl)
+lemma intervals_subset : k.leftInterval.closedInterval ∪ k.rightInterval.closedInterval ⊆
+  p.closedInterval := union_subset
+  (Icc_subset_Icc le_rfl (k.q.lt_end.le.trans k.hi.le)) (Icc_subset_Icc (k.lo.le.trans
+    k.q.lt_end.le) le_rfl)
 lemma open_right : k.q.openInterval = interior (k.q.closedInterval) := k.q.interior_interval.symm
 end Subinterval
 end HeightInterval
@@ -81,14 +88,17 @@ theorem disjoint (s : IntervalSubdivision p) :
   intro i x j y t; cases s with
   | none => exact False.elim (t ((mem_singleton_iff.mp x).trans (mem_singleton_iff.mp y).symm))
   | some s =>
-    rcases x with h|h <;> rcases y with u|u <;> simp_all only [mem_singleton_iff] <;> subst i <;> subst j
+    rcases x with h|h <;> rcases y with u|u <;> simp_all only [mem_singleton_iff] <;> subst i
+      <;> subst j
     all_goals first | contradiction | exact s.disjoint_intervals | exact s.disjoint_intervals.symm
 
 theorem finite (s : IntervalSubdivision p) :
     s.intervals.Finite := by cases s <;> simp [IntervalSubdivision.intervals]
-@[simp] lemma when_some (v : p.Subinterval) : heightUnion (some v) = v.leftInterval.closedInterval ∪ v.rightInterval.closedInterval := by
+@[simp] lemma when_some (v : p.Subinterval) : heightUnion (some v)
+  = v.leftInterval.closedInterval ∪ v.rightInterval.closedInterval := by
   rw [heightUnion, intervals, biUnion_insert, biUnion_singleton]
-@[simp] lemma when_none : heightUnion (p := p) none = p.closedInterval := by rw [heightUnion, intervals, biUnion_singleton]
+@[simp] lemma when_none : heightUnion (p := p) none = p.closedInterval := by rw [heightUnion,
+  intervals, biUnion_singleton]
 lemma intervals_subset (s : IntervalSubdivision p) : s.heightUnion ⊆ p.closedInterval := by
   cases s
   · rw [when_none]
@@ -160,17 +170,20 @@ omit [Finite ι] in
 lemma floor_sub : p.drilledTorus ⊆ solid := sdiff_subset
 
 lemma floor_con : IsConnected p.drilledTorus := by
-  simpa [drilledTorus] using TorusChart.connected_drilled p.disjoint (fun i => (p.inside i).trans interior_subset) univ finite_univ
+  simpa [drilledTorus] using TorusChart.connected_drilled p.disjoint (fun i =>
+    (p.inside i).trans interior_subset) univ finite_univ
 omit [Finite ι] in
 lemma floor_compact : IsCompact p.drilledTorus :=
     solid_compact.inter_right (isOpen_iUnion (fun _ => isOpen_interior)).isClosed_compl
 omit [Finite ι] in
 lemma boundaryTorus_floor : boundaryTorus ⊆ p.drilledTorus := by
   rw [← boundaryTorus_ring]
-  intro x h; refine ⟨h.1, fun u =>?_⟩; obtain ⟨i, t⟩ := mem_iUnion.mp u; exact h.2 (p.inside _ (interior_subset t))
+  intro x h; refine ⟨h.1, fun u =>?_⟩; obtain ⟨i, t⟩ := mem_iUnion.mp u; exact h.2 (p.inside _
+    (interior_subset t))
 
 omit [Finite ι] in
-lemma inter_drilled (i) : p.drilledTorus ∩ (p.charts i).solidImage = (p.charts i).boundaryImage := by
+lemma inter_drilled (i) : p.drilledTorus ∩ (p.charts i).solidImage = (p.charts i).boundaryImage
+  := by
   rw [← TorusChart.frontier_solidImage]; ext x; constructor
   · rintro ⟨⟨k, v⟩, d⟩; exact ⟨subset_closure d, fun a => v (mem_iUnion.mpr ⟨i, a⟩)⟩
   intro d; have h := (p.charts i).solidImage_compact.isClosed.frontier_subset d
@@ -187,4 +200,4 @@ end GeometricTopology.TorusSubdivision
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -11,14 +11,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Form.ExteriorDerivative
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.ScalarWedge
 
-namespace OAI
-
 /-!
 Exterior calculus for momentum-dependent 1-forms on the cylinder.
 Its default tangent frames are locally the identity.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -72,7 +70,8 @@ theorem va_cyl {w : Form Cyl F 1} (h : SmoothAt ⊤ w x) :
 theorem dr_cyl {w : ℝ → Alternating (B) F 1} {v : Alternating (B) F 1}
     (h : SmoothAt 1 w x.1) (hd : HasDerivAt w v x.1) :
     exteriorDerivative (fun y : Cyl => w y.1) x = Alternating.scalarWedge Cyl.dp v := by
-  have e : (fun y : Cyl => Alternating.pull ((tangentBundle Cyl).frame x y).toContinuousLinearMap (w y.1))
+  have e : (fun y : Cyl => Alternating.pull ((tangentBundle Cyl).frame x
+    y).toContinuousLinearMap (w y.1))
       =ᶠ[𝓝 x] w ∘ Prod.fst := by
     filter_upwards [frame_one x] with y hy
     rw [hy]; rfl
@@ -109,4 +108,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,12 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.BoundaryCompatibility
 
-namespace OAI
+/-!
+# Handles: Site Pushout
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -90,7 +93,8 @@ lemma GluedEmbeddings.panel (ha : GluedEmbeddings ml mu ma u) (hb : GluedEmbeddi
     (d : HasExactIntersection cd ce ml mq)
     (u1 : ∀ z, mu (cd z) = k z) (v1 : ∀ z, mv (ce z) = e z) :
     GluedEmbeddings k e (a ∘ u) (b ∘ v) := by
-  refine ⟨ha.rightInjection.join g.leftInjection, hb.rightInjection.join g.rightInjection, fun z w => (g.intersection _ _).trans ?_⟩
+  refine ⟨ha.rightInjection.join g.leftInjection, hb.rightInjection.join g.rightInjection,
+    fun z w => (g.intersection _ _).trans ?_⟩
   constructor
   · rintro ⟨s, p, l⟩
     obtain ⟨r, rfl, rfl⟩ := (ha.intersection _ _).mp p
@@ -116,8 +120,10 @@ omit [CompactSpace A] [T2Space A] [CompactSpace L] [T2Space L] [CompactSpace M] 
     [CompactSpace U] [T2Space U] in
 lemma CompactPushout.idprod {s : L → M} {t : L → U} (h : CompactPushout s t ma u)
     (I : Type) [TopologicalSpace I] :
-    CompactPushout (prodMapRight I s) (prodMapRight I t) (prodMapRight I ma) (prodMapRight I u) := by
-  refine ⟨⟨continuousInjection_prodMapRight I h.leftInjection, continuousInjection_prodMapRight I h.rightInjection,?_⟩, continuousInjection_prodMapRight I h.leftInterface,
+    CompactPushout (prodMapRight I s) (prodMapRight I t) (prodMapRight I ma) (prodMapRight I u)
+      := by
+  refine ⟨⟨continuousInjection_prodMapRight I h.leftInjection, continuousInjection_prodMapRight
+    I h.rightInjection,?_⟩, continuousInjection_prodMapRight I h.leftInterface,
     continuousInjection_prodMapRight I h.rightInterface, fun z => ?_⟩
   · intro x y
     constructor
@@ -133,4 +139,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

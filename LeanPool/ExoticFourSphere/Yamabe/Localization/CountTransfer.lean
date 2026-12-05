@@ -28,11 +28,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Localization.ExteriorLocalization
 import LeanPool.ExoticFourSphere.Yamabe.Localization.ClosedLocalization
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.CoreComplete
 
-/-! The path on the original manifold supplies compatible monopole equations on the exterior and on both closed fillings. Energy and holonomy estimates isolate the solutions used to transfer the degree across surgery. -/
+/-! The path on the original manifold supplies compatible monopole equations on the exterior and
+on both closed fillings. Energy and holonomy estimates isolate the solutions used to transfer
+the degree across surgery. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -68,7 +69,8 @@ structure LocalizationParameters where
 /-- Data to be produced from `GeometricInput` for all sufficiently large R. -/
 structure LocalizedPath (k : LocalizationParameters) (R : ℝ) (s : CountTransfer) where
   compatible : s.Compatible
-  geometryPath : GeometryPath s.toPairedFillings k.coreModel k.A (HybridGeometry.torsionTolerance k.A) k.C R k.η
+  geometryPath : GeometryPath s.toPairedFillings k.coreModel k.A
+    (HybridGeometry.torsionTolerance k.A) k.C R k.η
   exterior : HybridGeometry s.exterior
   filling : HybridGeometry (s.filling .new)
   capMatching : TerminalCapMatching s.toPairedFillings (geometryPath.b₂ 1) exterior filling
@@ -78,13 +80,15 @@ structure LocalizedPath (k : LocalizationParameters) (R : ℝ) (s : CountTransfe
   small (z : ℝ) : Energy.Small k.η (geometryPath.scale z) k.η (t z)
   initialScale (z : ℝ) : z < 3 / 4 → t z = k.t₀
   finalScale : Real.exp (-(t 1)) ≤ k.η * geometryPath.scale 1
-  clamp : s.clamp = fun _ v => Energy.regularOrbitIntegral exterior s.exteriorEquation v - geometryPath.scale 1
+  clamp : s.clamp = fun _ v => Energy.regularOrbitIntegral exterior s.exteriorEquation v -
+    geometryPath.scale 1
   surgeryFamily : SurgeryFamily s geometryPath.toInitialCapMatching exterior filling k.A t
 
 variable {k : LocalizationParameters} {R : ℝ} {s : CountTransfer}
 
 /-- Endpoint geometry on either closed space. -/
-def LocalizedPath.endpointGeometry (f : LocalizedPath k R s) : (p : Slope) → HybridGeometry (s.filling p)
+def LocalizedPath.endpointGeometry (f : LocalizedPath k R s) : (p : Slope) →
+  HybridGeometry (s.filling p)
   | .old => f.geometryPath.b₂ 1
   | .new => f.filling
 
@@ -128,7 +132,8 @@ theorem retune (k : LocalizationParameters) {ε : ℝ} (hε : 0 < ε) :
 We get compatibly framed rotation bundles on both sides of the cut, for
 both slopes. The pre-surgery path has a prescribed cap coframe all along;
 the transport of the metric ensures compatibility with this. -/
-theorem exists_localizedPath (k : LocalizationParameters) {R : ℝ} {a : PairedFillings} (compatible : a.Compatible)
+theorem exists_localizedPath (k : LocalizationParameters) {R : ℝ} {a
+  : PairedFillings} (compatible : a.Compatible)
     (hR : Real.exp (-1.01 * R) ≤ k.η)
     (bp : GeometryPath a k.coreModel k.A (HybridGeometry.torsionTolerance k.A) k.C R k.η) :
     ∃ s : CountTransfer, s.filling .new = a.filling .new ∧ Nonempty (LocalizedPath k R s) := by
@@ -141,7 +146,8 @@ theorem exists_localizedPath (k : LocalizationParameters) {R : ℝ} {a : PairedF
       (fun q _ v => Energy.regularOrbitIntegral bE q v - bp.scale 1)
   have small (z : ℝ) : Energy.Small k.η (bp.scale z) k.η (t z) :=
     ⟨⟨(bp.small z).1, (bp.small z).2.trans hR⟩, ⟨k.eff.eta_pos.le, le_rfl⟩, htol z⟩
-  exact ⟨s, rfl, ⟨⟨compatible, bp, bE, b₃, ends, boundE, bound₃, t, small, hot, finale, clamp, laced⟩⟩⟩
+  exact ⟨s, rfl, ⟨⟨compatible, bp, bE, b₃, ends, boundE, bound₃, t, small, hot, finale, clamp,
+    laced⟩⟩⟩
 
 /-- Quantifier order:
 * Initial calibration parameters (chosen after the coarse bound A)
@@ -154,12 +160,14 @@ theorem eventually_exists_localizedPath {X : MeasuredManifold.{0} (Rn 4)} (h : G
     ∃ k : LocalizationParameters, ∀ᶠ R in atTop,
       ∃ s : CountTransfer, s.filling .new = X ∧ Nonempty (LocalizedPath k R s) := by
   obtain ⟨A, hA, h⟩ := h
-  obtain ⟨coreModel, regularCoreModel, C, hC, h⟩ := h (HybridGeometry.torsionTolerance A) ⟨HybridGeometry.torsionTolerance_pos hA, HybridGeometry.torsionTolerance_le_one hA⟩
+  obtain ⟨coreModel, regularCoreModel, C, hC, h⟩ := h (HybridGeometry.torsionTolerance A)
+    ⟨HybridGeometry.torsionTolerance_pos hA, HybridGeometry.torsionTolerance_le_one hA⟩
   obtain ⟨L, hL, η, hη, eff⟩ := Energy.estimate hA hC
   obtain ⟨t₀, ht₀⟩ := (Real.tendsto_exp_neg_atTop_nhds_zero.eventually
     (gt_mem_nhds hη)).exists
   change Real.exp (-t₀) < η at ht₀
-  let k : LocalizationParameters := { A, coreModel, regularCoreModel, C, L, η, eff, t₀, ht₀ := ht₀.le }
+  let k : LocalizationParameters := { A, coreModel, regularCoreModel, C, L, η, eff, t₀, ht₀ :=
+    ht₀.le }
   use k
   filter_upwards [h η ⟨hη, eff.eta_le⟩, eventually_depth hη] with R h hR
   obtain ⟨a, compatible, ha, ⟨bp⟩⟩ := h
@@ -187,7 +195,8 @@ theorem bound (p : Slope) : (f.endpointGeometry p).Bound k.A k.C := by
   · exact f.fillingBound
 
 theorem associatedEquation (p : Slope) :
-    (f.endpointGeometry p).AssociatedEquation (s.orientation p) (s.rotationBundle p).bundle (s.equation p) k.A (f.t 1) := by
+    (f.endpointGeometry p).AssociatedEquation (s.orientation p) (s.rotationBundle p).bundle
+      (s.equation p) k.A (f.t 1) := by
   cases p
   · exact f.surgeryFamily.synth₂
   · exact f.surgeryFamily.synth₃
@@ -204,7 +213,8 @@ theorem right (p : Slope) :
   · exact f.capMatching.right₃
 
 theorem tube (p : Slope) :
-    ∀ x ∈ (s.glue p).tube.domain, hexBase.MatchesAt (f.endpointGeometry p) (s.glue p).tube.embedding x := by
+    ∀ x ∈ (s.glue p).tube.domain, hexBase.MatchesAt (f.endpointGeometry p) (s.glue
+      p).tube.embedding x := by
   cases p
   · exact f.geometryPath.tube
   · exact f.capMatching.tube₃
@@ -223,7 +233,8 @@ theorem zeroE : ∀ x ∈ s.exteriorCollar.range, f.exterior.σ x = 0 := by
   intro x hx
   exact (f.left .old x).σ.trans (f.zero_tube .old _ ((s.glue .old).left_mem_tube.2 hx))
 
-theorem exteriorAnnulus : Holonomy.ExteriorHolonomy s.exteriorOrientation f.exterior R s.exteriorCollar := by
+theorem exteriorAnnulus : Holonomy.ExteriorHolonomy s.exteriorOrientation f.exterior R
+  s.exteriorCollar := by
   rw [← f.compatible.left_collar .old]
   exact Holonomy.ExteriorHolonomy.left (f.compatible.glue .old) (f.compatible.left .old)
     (f.left .old) (f.zero_cap .old) f.geometryPath.annulus
@@ -336,7 +347,8 @@ theorem transplant (ha : a.Regular o) (hb : b.Regular p) (hu : IsOpen u)
     intro x hx
     by_contra hn
     exact (show 0 < a.σ x from hx).ne' (clean x hn).1
-  have eq : (∫ x, a.energyCutoff x ∂a.g.volumeMeasure) = ∫ y, b.energyCutoff y ∂b.g.volumeMeasure := by
+  have eq : (∫ x, a.energyCutoff x ∂a.g.volumeMeasure) = ∫ y, b.energyCutoff y
+    ∂b.g.volumeMeasure := by
     apply integral_match hu hs hi hm
     · exact fun x hx => HybridGeometry.energyCutoff_zero (by rw [(clean x hx).1]; norm_num)
     · exact fun y hy => HybridGeometry.energyCutoff_zero (by rw [dark y hy]; norm_num)
@@ -387,12 +399,14 @@ private theorem clean_cap (p : Slope) {x} (hx : x ∈ range (s.glue p).right) :
   rcases hx with ⟨w, rfl⟩
   refine ⟨f.zero_cap p w, ?_⟩
   rw [← HybridGeometry.scalar_eq (Eventually.of_forall (f.right p))
-    ((f.compatible.glue p).smooth_right w) (f.compatible.right p w trivial).isInvertible ((f.good p).g _)]
+    ((f.compatible.glue p).smooth_right w) (f.compatible.right p w trivial).isInvertible
+      ((f.good p).g _)]
   simpa only [neg_zero] using
     (bound_drumBase p 0 (le_refl 0) w).scalar zero_lt_one
 
 theorem flatE :
-    f.exterior.VanishingTransitionMarker (HybridGeometry.torsionTolerance k.A) k.C (f.geometryPath.scale 1) k.η := by
+    f.exterior.VanishingTransitionMarker (HybridGeometry.torsionTolerance k.A) k.C
+      (f.geometryPath.scale 1) k.η := by
   let g := s.glue .old
   have hg : g.Regular := f.compatible.glue .old
   let u := (g.left ⁻¹' range g.right)ᶜ
@@ -421,7 +435,8 @@ theorem flatE :
     · exact h
 
 theorem flat (p : Slope) :
-    (f.endpointGeometry p).VanishingTransitionMarker (HybridGeometry.torsionTolerance k.A) k.C (f.geometryPath.scale 1) k.η := by
+    (f.endpointGeometry p).VanishingTransitionMarker (HybridGeometry.torsionTolerance k.A) k.C
+      (f.geometryPath.scale 1) k.η := by
   let g := s.glue p
   have hg : g.Regular := f.compatible.glue p
   let u := (range g.right)ᶜ
@@ -429,7 +444,8 @@ theorem flat (p : Slope) :
   have left {x} (hx : x ∈ u) := (g.cases x).resolve_right hx
   have inv : LeftInvOn g.left g.leftInv u := fun _ hx => g.left_leftInv (left hx)
   have nseam {w} (hx : g.left w ∈ u) : w ∉ g.leftTube.seam := mt g.left_mem_right.mpr hx
-  refine transplant (f.good p) f.capMatching.exteriorData_regular hu (fun x _ => Boundaryless.inside x)
+  refine transplant (f.good p) f.capMatching.exteriorData_regular hu (fun x _ =>
+    Boundaryless.inside x)
     ?_ inv.injOn ?_ ?_ ?_ (f.geometryPath.small 1).1.le k.eff.eta_pos.le f.flatE
   · intro x hx
     rcases left hx with ⟨w, rfl⟩
@@ -475,10 +491,13 @@ theorem clean {p : Slope} (x)
   · exact f.zero_tube _ _ h
   · exact f.zero_cap _ _
 
-variable {p : Slope} {B : Bundle (s.filling p) SpinGaugeGroup} {v : DiskBundle → SpinGaugeGroup} {z : Configuration (s.filling p)}
+variable {p : Slope} {B : Bundle (s.filling p) SpinGaugeGroup} {v : DiskBundle →
+  SpinGaugeGroup} {z : Configuration (s.filling p)}
 
-theorem estimateHypotheses (m : s.Mark p B v) (hz : B.SmoothConfig ⊤ z) (hop : (s.equation p).operator B z = 0) :
-    Energy.EstimateHypotheses (f.endpointGeometry p) (s.orientation p) (s.equation p) B z k.A k.C (f.t 1) where
+theorem estimateHypotheses (m : s.Mark p B v) (hz : B.SmoothConfig ⊤ z) (hop
+  : (s.equation p).operator B z = 0) :
+    Energy.EstimateHypotheses (f.endpointGeometry p) (s.orientation p) (s.equation p) B z k.A
+      k.C (f.t 1) where
   base := f.good p
   bound := f.bound p
   associatedEquation := by rw [m.rot]; exact f.associatedEquation p
@@ -494,9 +513,11 @@ theorem energyBounds (m : s.Mark p B v) (hz : B.SmoothConfig ⊤ z)
     m.charge.le (Or.inr ⟨f.flat p, f.finalScale⟩)).1
 
 theorem smallEnergy {δ : ℝ}
-    (m : s.Mark p B v) (hz : B.SmoothConfig ⊤ z) (hop : (s.equation p).operator B z = 0) (hδ : f.geometryPath.scale 1 ≤ δ) :
+    (m : s.Mark p B v) (hz : B.SmoothConfig ⊤ z) (hop : (s.equation p).operator B z = 0) (hδ
+      : f.geometryPath.scale 1 ≤ δ) :
     Seam.SmallEnergyOn (s.equation p) B z k.L δ ((s.glue p).tube.range ∪ range (s.glue p).right) :=
-  (Seam.smallEnergyOn_of_energyBounds (f.good p) m.regular_bundle (f.estimateHypotheses m hz hop).associatedEquation.good hz
+  (Seam.smallEnergyOn_of_energyBounds (f.good p) m.regular_bundle (f.estimateHypotheses m hz
+    hop).associatedEquation.good hz
     (f.energyBounds m hz hop) f.clean).mono le_rfl hδ Subset.rfl
 
 variable {Q : Bundle s.exterior SpinGaugeGroup} {u : s.exterior → SpinGaugeGroup}
@@ -506,7 +527,8 @@ theorem mass_left (hu : SpinGaugeGroup.rot ∘ u = s.exteriorGauge p) :
     Energy.regularOrbitIntegral f.exterior s.exteriorEquation ((B.pull (s.glue p).left).act Q u
       (Configuration.pull (s.glue p).left z)) =
     Energy.regularOrbitIntegral (f.endpointGeometry p) (s.equation p) z := by
-  rw [Energy.regularOrbitIntegral, Energy.regularOrbitIntegral, f.surgeryFamily.synthE.metric, (f.associatedEquation p).metric]
+  rw [Energy.regularOrbitIntegral, Energy.regularOrbitIntegral, f.surgeryFamily.synthE.metric,
+    (f.associatedEquation p).metric]
   refine integral_match (f := (s.glue p).left) isOpen_univ
     (fun x _ => (f.compatible.glue p).smooth_left x)
     (s.glue p).left_inv.injective.injOn (fun x _ => f.left p x)
@@ -518,7 +540,8 @@ theorem mass_left (hu : SpinGaugeGroup.rot ∘ u = s.exteriorGauge p) :
     rw [f.clean y (Or.inr hr)]
     norm_num
   · intro x _
-    refine Energy.regularOrbitDensity_matches (by rw [f.compatible.orientation_filling]; exact f.good p) (f.associatedEquation p).metric
+    refine Energy.regularOrbitDensity_matches (by rw [f.compatible.orientation_filling]; exact
+      f.good p) (f.associatedEquation p).metric
       (((f.compatible.filling_equation p).solder _ trivial).2.self_of_nhdsWithin (mem_insert _ _))
       (f.compatible.left p x trivial).isInvertible (f.left p x)
       (u x) ?_ rfl
@@ -548,7 +571,8 @@ theorem eventually_captureInput (k : LocalizationParameters) {δ : ℝ} (hδ : 0
   filter_upwards [h, eventually_depth hr, eventually_depth hδ, eventually_ge_atTop (0 : ℝ)]
     with R h hr hd hR
   intro s f
-  have power p B v (m : s.Mark p B v) z (hz : B.SmoothConfig ⊤ z) (hop : (s.equation p).operator B z = 0) :=
+  have power p B v (m : s.Mark p B v) z (hz : B.SmoothConfig ⊤ z) (hop
+    : (s.equation p).operator B z = 0) :=
     h f.compatible m (f.estimateHypotheses m hz hop) (f.energyBounds m hz hop)
       (f.depth hR) (f.annulus p) (f.smallEnergy m hz hop ((f.geometryPath.small 1).2.trans hr))
   refine ⟨fun p B v m z hz hop => (power p B v m z hz hop).2.2, ?_⟩
@@ -578,14 +602,16 @@ theorem opening (H : Closed.ClosedEstimates k.A k.C k.η k.t₀ k.coreModel R) :
   rw [← f.surgeryFamily.surgery]
   exact H.opening
     (f.compatible.oriented .old) (f.compatible.rotationBundle .old).regular_bundle
-    (s.glue .old).right_inj (f.compatible.glue .old).smooth_right (f.compatible.rotation_gluing .old).regular_right_map
+    (s.glue .old).right_inj (f.compatible.glue .old).smooth_right (f.compatible.rotation_gluing
+      .old).regular_right_map
     f.geometryPath.good f.surgeryFamily.fam f.geometryPath.bound f.surgeryFamily.associatedEquation
     f.geometryPath.continuous_scale f.geometryPath.small f.small f.finalScale
     f.geometryPath.strong f.geometryPath.exact_zero f.geometryPath.flat
     f.surgeryFamily.cap f.geometryPath.initialCore f.initialScale f.geometryPath.coreHolonomy
 
 theorem closing (H : Closed.ClosedEstimates k.A k.C k.η k.t₀ k.coreModel R) :
-    Closed.EndpointConditions (s.orientation .new) (s.rotationBundle .new).bundle (s.equation .new) :=
+    Closed.EndpointConditions (s.orientation .new) (s.rotationBundle .new).bundle (s.equation
+      .new) :=
   H.closing (f.compatible.oriented .new) (f.compatible.rotationBundle .new).regular_bundle
     (f.good .new) (f.bound .new) (f.associatedEquation .new)
     (f.geometryPath.small 1) (f.small 1) f.finalScale (f.flat .new)
@@ -641,4 +667,4 @@ end Yamabe.Localization
 
 end
 
-end OAI
+end ExoticFourSphere

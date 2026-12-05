@@ -11,10 +11,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.Gauge.SmoothRows
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.CollarEquations
 import LeanPool.ExoticFourSphere.Yamabe.Boundary.DirichletLaplacian
 
-namespace OAI
+/-!
+# Gauge: Boundary Regularity
+-/
+
+namespace ExoticFourSphere
 
 public section
-set_option autoImplicit false
 open scoped Yamabe.NormedInstances
 namespace Yamabe.Gauge
 
@@ -33,7 +36,8 @@ private theorem exp_dirichlet (h : CollarCompatible t B q)
   rintro _ ⟨y, rfl⟩
   have hd : ξ (t.centralSlice y) = 0 := by
     apply (B.gaugeAlgebraBundle.frame (0,y)).symm.injective
-    change liePointwiseTrace t B ξ y = liePointwiseTrace t B (0 : B.bundle.gaugeAlgebraBundle.SobolevSections k) y
+    change liePointwiseTrace t B ξ y = liePointwiseTrace t B (0 :
+      B.bundle.gaugeAlgebraBundle.SobolevSections k) y
     rw [← lieTrace_eval h.tube h.bundle, ← lieTrace_eval h.tube h.bundle, hξ, map_zero]
   rw [SobolevGaugeGroup.exp_val, hd]
   exact Lie.exp_zero SpinGaugeGroup
@@ -45,7 +49,8 @@ theorem smoothable_of_dirichlet (h : CollarCompatible t B q)
     (m : ℕ) [HighOrder m]
     (hb : ∀ A : Connection X AdjointGaugeGroup, B.bundle.adjointGaugeBundle.SmoothConnection ⊤ A →
       Function.Bijective
-        ((Row B.bundle q.solderForm A m ∘L sobolevOrbitDerivative B.bundle A (m+1)).prod (lieTrace t B (m+2)))) :
+        ((Row B.bundle q.solderForm A m ∘L sobolevOrbitDerivative B.bundle A (m+1)).prod
+          (lieTrace t B (m+2)))) :
     Smoothable B.bundle q t.seam m := by
   intro _ _ x hx
   have hA := ref_smooth B.bundle
@@ -59,12 +64,11 @@ theorem smoothable_of_dirichlet (h : CollarCompatible t B q)
 end Yamabe.Gauge
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
-set_option autoImplicit false
 open scoped Yamabe.NormedInstances
 namespace Yamabe.Gauge
 
@@ -94,4 +98,4 @@ theorem smoothable_pair (h : GluingCompatible g b q) (m : ℕ) [HighOrder m] :
 end Yamabe.Gauge
 
 end
-end OAI
+end ExoticFourSphere

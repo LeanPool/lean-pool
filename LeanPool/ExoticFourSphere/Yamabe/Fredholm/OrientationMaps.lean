@@ -7,11 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.Orientation
 
-namespace OAI
-
 /-!
 # Basic orientation
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -230,4 +230,4 @@ end Yamabe.Fredholm.LinearOrientation
 
 end
 
-end OAI
+end ExoticFourSphere

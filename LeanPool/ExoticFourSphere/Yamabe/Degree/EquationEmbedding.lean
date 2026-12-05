@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Degree.AbsoluteCount
 public import LeanPool.ExoticFourSphere.Analysis.Hilbert.Hilbertizable
 public import Mathlib.Topology.Algebra.ContinuousAffineMap
 
-namespace OAI
-
 /-!
 # Gauge problem inclusions
 
@@ -19,7 +17,7 @@ namespace OAI
   acyclic extensions.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -61,7 +59,8 @@ structure EquationEmbedding : Prop where
   gauge_injective : ∀ x ξ, r (a'.velocity (i x) ξ) = 0 → ξ ∈ Set.range ρ.dLie
   gauge_surjective : ∀ x w, ∃ ξ, r (a'.velocity (i x) ξ) = w
   -- modulo smaller problem, (equation,r) invertible
-  augmented_injective : ∀ x v', fderiv ℝ f' (i x) v' ∈ Set.range j → r v' = 0 → v' ∈ Set.range i.contLinear
+  augmented_injective : ∀ x v', fderiv ℝ f' (i x) v' ∈ Set.range j → r v' = 0 →
+    v' ∈ Set.range i.contLinear
   augmented_surjective : ∀ x y' w, ∃ v', fderiv ℝ f' (i x) v' - y' ∈ Set.range j ∧ r v' = w
   -- either ker r invariant or quotient a complex
   shield : (∀ g v', r v' = 0 → r (a'.lin (ρ g) v') = 0) ∨
@@ -84,4 +83,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

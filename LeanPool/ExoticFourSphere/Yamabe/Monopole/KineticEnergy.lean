@@ -16,11 +16,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.OperatorNaturality
 
-namespace OAI
-
 /-! Kinetic energy inequalities, regularity, and naturality. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Monopole.Equation
 
@@ -73,7 +71,8 @@ open Filter Set
 theorem cont {Z : Type} [TopologicalSpace Z] [Space Z]
     {r : Z → Equation X} {w : Z → Configuration X} {a : Z → X} {t : Set Z}
     (hi : ∀ z ∈ t, ((r z).solderForm (a z)).IsInvertible)
-    (hr : (((tangentBundle X).hom (B.rotationBundle.push (OrthogonalAction.rot SO4 E4))).pull a).SmoothSectionOn ⊤
+    (hr : (((tangentBundle X).hom (B.rotationBundle.push (OrthogonalAction.rot SO4 E4))).pull
+      a).SmoothSectionOn ⊤
       (fun z => (r z).solderForm (a z)) t)
     (hw : (((tangentBundle X).hom B.positiveSpinors).pull a).SmoothSectionOn 0
       (fun z => (r z).nablaW B (w z).A (w z).v s (a z)) t) :
@@ -115,7 +114,8 @@ public theorem continuousOn_kinW (hs : UniqueDiffOnLeaves s) (hB : B.RegularOn �
 public theorem continuous_kineticDensity (hB : B.Regular ⊤)
     (hq : q.RegularBackground B.rotationBundle) (hz : B.SmoothConfig 1 z) :
     Continuous (q.kineticDensity B z) :=
-  continuousOn_univ.mp (continuousOn_kinW uniqueDiffOnLeaves_univ (fun x _ => hB x) hq (fun x _ => hz x))
+  continuousOn_univ.mp (continuousOn_kinW uniqueDiffOnLeaves_univ (fun x _ =>
+    hB x) hq (fun x _ => hz x))
 
 public theorem continuousOn_kinW_fam {T : Type} [TopologicalSpace T] [Space T]
     {r : T → Equation X} {w : T → Configuration X} (hs : UniqueDiffOnLeaves s)
@@ -136,7 +136,8 @@ public theorem continuous_kineticDensity_fam {T : Type} [TopologicalSpace T] [Sp
     (hr : Equation.RegularFamily B.rotationBundle r) (hw : B.ConfigFamily 1 w) :
     Continuous (fun p : T × X => (r p.1).kineticDensity B (w p.1) p.2) := by
   simpa only [univ_prod_univ, continuousOn_univ] using
-    continuousOn_kinW_fam uniqueDiffOnLeaves_univ (fun x _ => hB x) hr (w := w) (fun p x _ => hw p x)
+    continuousOn_kinW_fam uniqueDiffOnLeaves_univ (fun x _ => hB x) hr (w := w) (fun p x _ =>
+      hw p x)
 
 /-- Energy invariant when backgrounds are intertwined pointwise. -/
 theorem kinW_cov {r : Equation X} {u : X → SpinGaugeGroup}
@@ -144,7 +145,8 @@ theorem kinW_cov {r : Equation X} {u : X → SpinGaugeGroup}
     (hq : q.RegularBackgroundOn B.rotationBundle s) (hz : B.SmoothConfigOn 1 z s)
     (hu : B.SmoothBundleMapWithin C 2 u s x)
     (hθ : r.solderForm x = (SpinGaugeGroup.rotRep (u x)).toContinuousLinearMap ∘L q.solderForm x)
-    (hα : r.rotationConnection x = B.rotationBundle.gaugeWithin C.rotationBundle (SpinGaugeGroup.rot ∘ u) q.rotationConnection s x) :
+    (hα : r.rotationConnection x = B.rotationBundle.gaugeWithin C.rotationBundle
+      (SpinGaugeGroup.rot ∘ u) q.rotationConnection s x) :
     r.kinW C (B.actWithin C u z s) s x = q.kinW B z s x := by
   have hi := inv_Q hq hx
   have hi' : (r.solderForm x).IsInvertible := by
@@ -214,7 +216,8 @@ public theorem kinW_pullW {f : Y → X} {y : Y} {t : Set Y}
       q.nablaW B z.A z.v s (f y) ∘L diffWithin f t y :=
     nablaW_pullW hy ht hs ((hf y hy).of_le (by decide)) hm (hz _ (hm hy)).2
   have hj := inv_Q hq (hm hy)
-  have hf' (i) : diffWithin f t y ((q.pullW f t).solderForm.frame y i) = q.solderForm.frame (f y) i :=
+  have hf' (i) : diffWithin f t y ((q.pullW f t).solderForm.frame y i)
+    = q.solderForm.frame (f y) i :=
     hj.injective (((hj.comp hi).self_apply_inverse (Rn.basis 4 i)).trans
       (hj.self_apply_inverse _).symm)
   simp only [kinW, hn, ContinuousLinearMap.comp_apply, hf']
@@ -227,9 +230,10 @@ public theorem kineticDensity_pull {f : Y → X} {y : Y}
     (hz : B.SmoothConfig 1 z) :
     (q.pull f).kineticDensity (B.pull f) (z.pull f) y =
       q.kineticDensity B z (f y) :=
-  kinW_pullW uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ (mem_univ _) (mapsTo_univ _ _) (fun y _ => hf y) hi
+  kinW_pullW uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ (mem_univ _) (mapsTo_univ _ _) (fun
+    y _ => hf y) hi
     (fun x _ => hB x) hq (fun x _ => hz x)
 
 end Yamabe.Monopole.Equation
 
-end OAI
+end ExoticFourSphere

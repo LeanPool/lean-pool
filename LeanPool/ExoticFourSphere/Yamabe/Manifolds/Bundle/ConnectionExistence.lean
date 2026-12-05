@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Connection
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BumpExistence
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionRegularity
 
-namespace OAI
-
 /-!
 # Existence of connections
 
@@ -19,6 +17,8 @@ We work on a regular Manifolds manifold `X` which is Lindelöf and fine (admits 
 this applies in particular when `X` is a finite-dimensional second-countable
 locally compact Hausdorff plain manifold.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -56,7 +56,8 @@ theorem Bundle.Regular.exists_conn_extend (hP : P.Regular ⊤) {A : Connection X
     have h0 : (1 : Bundle X G).SmoothConnectionWithin ⊤ 0 univ x :=
       Bundle.smoothConnectionWithin_one_iff.mpr Bundle.smoothSectionWithin_zero
     exact ⟨(1 : Bundle X G).gauge P (P.frame x) 0,
-      h0.gaugeWithin (mem_univ x) uniqueDiffOnLeaves_univ Bundle.regularWithin_one (hP x) Bundle.smoothFrameWithin_frame.smoothBundleMapWithin⟩
+      h0.gaugeWithin (mem_univ x) uniqueDiffOnLeaves_univ Bundle.regularWithin_one (hP x)
+        Bundle.smoothFrameWithin_frame.smoothBundleMapWithin⟩
   -- Patch, using only the prescribed connection on K.
   let u (B : Connection X G) := {x | P.SmoothConnectionAt ⊤ B x ∧ (x ∈ K → B = A)}
   have cover (x : X) : ∃ B, u B ∈ 𝓝 x := by
@@ -99,4 +100,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

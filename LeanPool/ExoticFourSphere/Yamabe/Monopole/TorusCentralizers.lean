@@ -7,11 +7,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusLift
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeQuotients
 
-namespace OAI
-
 /-!
 # Connected diagonal centralizers in effective gauge group
 -/
+
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.Monopole
 
@@ -111,7 +112,8 @@ instance (s) : CompactSpace (Centralizer s) :=
 
 instance (s) : PathConnectedSpace (Centralizer s) := by
   have h : IsPathConnected (LiftedCentralizer s : Set CoveringGaugeGroup) :=
-    isPathConnected_iff_pathConnectedSpace.mpr (inferInstance : PathConnectedSpace (LiftedCentralizer s))
+    isPathConnected_iff_pathConnectedSpace.mpr (inferInstance : PathConnectedSpace
+      (LiftedCentralizer s))
   exact isPathConnected_iff_pathConnectedSpace.mp (h.image GaugeGroup.proj0_cover.continuous)
 
 end Centralizer
@@ -189,4 +191,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

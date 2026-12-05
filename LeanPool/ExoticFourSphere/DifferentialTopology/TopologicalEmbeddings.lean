@@ -10,13 +10,12 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 
 /-! Local homeomorphisms and extensions of embeddings on compact subsets. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -37,7 +36,8 @@ lemma congrNear (t:u=ᶠ[𝓝 x]f):LocalHomeoAt u x:=
  let ⟨e, s, v⟩ := a; ⟨e, s, t.trans v⟩
 lemma near:∀ᶠz in 𝓝 x,LocalHomeoAt f z:=by
  obtain ⟨e, s, t⟩ := a
- filter_upwards[e.open_source.mem_nhds s, eventually_eventually_nhds.mpr t] with z m h using ⟨e, m, h⟩
+ filter_upwards[e.open_source.mem_nhds s, eventually_eventually_nhds.mpr t] with z m h using ⟨e,
+   m, h⟩
 
 lemma image_mem_nhds {U : Set X} (h : U ∈ 𝓝 x) : f '' U ∈ 𝓝 (f x) := by
  obtain ⟨e, s, t⟩ := a
@@ -97,7 +97,8 @@ lemma exists_open_extension [T2Space Y] (k : IsCompact K) :∃ V, IsOpen V ∧ K
 
 lemma exists_partialHomeomorph [Nonempty X] (k : IsOpen K) :
      ∃ e : OpenPartialHomeomorph X Y, e.source = K ∧ ⇑e = f := by
- refine ⟨OpenPartialHomeomorph.ofContinuousOpenRestrict (a.injOn.toPartialEquiv f K) a.cont ?_ k, rfl, rfl⟩
+ refine ⟨OpenPartialHomeomorph.ofContinuousOpenRestrict (a.injOn.toPartialEquiv f K) a.cont ?_
+   k, rfl, rfl⟩
  intro S v
  change IsOpen ((f ∘ (Subtype.val : K → X)) '' S)
  erw [Set.image_comp]
@@ -174,14 +175,16 @@ lemma homeoOn_push
      obtain ⟨e, V, P⟩ := (g i).exists_partialHomeomorph (v i)
      have j : x ∈ e.source := V.symm ▸ m
      have w : ContinuousAt (fun y => e (h i (e.symm y))) (e x) :=
-       (e.continuousAt (x := h i (e.symm (e x))) (by rw[e.left_inv j, V]; exact t i m)).comp (f := h i ∘ ⇑e.symm)
+       (e.continuousAt (x := h i (e.symm (e x))) (by rw[e.left_inv j, V]; exact t i m)).comp (f
+         := h i ∘ ⇑e.symm)
        ((c i).continuousAt.comp (e.continuousAt_symm (e.map_source j)))
      rw [←P]
 
      apply w.congr
      filter_upwards[e.open_target.mem_nhds (e.map_source j)] with y a
      exact (by
-        rw[P]; exact (q _ _ _ (V ▸ e.map_target a) ((congr_fun P _).symm.trans (e.right_inv a))).symm)
+        rw[P]; exact (q _ _ _ (V ▸ e.map_target a) ((congr_fun P _).symm.trans (e.right_inv
+          a))).symm)
    have : IsClosed (⋃i, b i '' K i) := (isCompact_iUnion fun i =>
       (k i).image_of_continuousOn ((g i).cont.mono (l i))).isClosed
    apply continuousAt_id.congr
@@ -196,4 +199,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

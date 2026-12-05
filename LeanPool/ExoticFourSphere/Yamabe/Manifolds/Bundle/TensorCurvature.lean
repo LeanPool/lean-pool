@@ -9,9 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Curvature
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.RepresentationDerivative
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Basic
 
-namespace OAI
-
 /-! Curvature under bundle operations. -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -96,4 +96,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

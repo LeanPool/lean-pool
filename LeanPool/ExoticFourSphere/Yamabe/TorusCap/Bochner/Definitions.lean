@@ -11,8 +11,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinSD
 public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Boundary.TraceDef
 
-namespace OAI
-
 /-!
 # Cylinder model identification of the full Dirac bundles
 
@@ -21,15 +19,18 @@ normal Clifford symbol to identity while exactly matching
 physical field components in the cylindrical frame.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public noncomputable section
 
 namespace Yamabe.TorusCap.Bochner
 open Yamabe.Monopole
 open scoped Yamabe.NormedInstances
 
+/-- Abbreviation for `(E4 →L[ℝ] GaugeAlgebra) × Spinor`. -/
 abbrev ConfigurationFiber := (E4 →L[ℝ] GaugeAlgebra) × Spinor
 
+/-- Abbreviation for `(DualityComponents GaugeAlgebra × GaugeAlgebra) × Spinor`. -/
 abbrev EquationFiber := (DualityComponents GaugeAlgebra × GaugeAlgebra) × Spinor
 
 /-- Cylinder model for the dual. -/
@@ -76,7 +77,8 @@ def packConfiguration : ConfigurationFiber ≃L[ℝ] BoundaryFiber :=
           (fun i => x.1 (E4.basis i)) := by
         funext i
         cases i using Fin.cases <;> simp
-      simp only [BoundaryFiber.normal_mk, BoundaryFiber.tan_mk, TangentialFiber.a_mk, TangentialFiber.v_mk, h, covector_refl]
+      simp only [BoundaryFiber.normal_mk, BoundaryFiber.tan_mk, TangentialFiber.a_mk,
+        TangentialFiber.v_mk, h, covector_refl]
     right_inv := by intro; simp [covector_basis]
     map_add' := by
       intro x y
@@ -103,4 +105,4 @@ end Yamabe.TorusCap.Bochner
 
 end
 
-end OAI
+end ExoticFourSphere

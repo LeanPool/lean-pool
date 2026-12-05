@@ -8,20 +8,19 @@ module
 public import LeanPool.ExoticFourSphere.GeometricTopology.TorusReplacement.ClosedEmbeddings
 public import LeanPool.ExoticFourSphere.GeometricTopology.TorusCompression.Control
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 A parametrized core determines a shrinkable plug in the model torus.
 -/
 
+namespace ExoticFourSphere
+
+@[expose] public section
+
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace GeometricTopology
 
-open TorusSubdivision _root_.OAI.GeometricTopology.Shrinking TorusCompression
+open TorusSubdivision _root_.ExoticFourSphere.GeometricTopology.Shrinking TorusCompression
 
 def rescaleRectangle (r s : ℝ) : Plane := (4*r-3, s)
 
@@ -31,7 +30,8 @@ structure CoreParametrization (e : OpenSolidTorus → OpenSolidTorus) where
   cont : ContinuousOn tube (closedUnitBall ProductThreeSpace)
   inj : InjOn tube (closedUnitBall ProductThreeSpace)
   mapsTo_interior : MapsTo tube (closedUnitBall ProductThreeSpace) (interior solid)
-  agrees_on_annulus {r s} : r ∈ Icc (1/2 : ℝ) 1 → |s| ≤ 1 → ∀ y : SquareBoundary, tube (r • circlePoint y, s) = e (rescaleRectangle r s, y)
+  agrees_on_annulus {r s} : r ∈ Icc (1/2 : ℝ) 1 → |s| ≤ 1 → ∀ y : SquareBoundary,
+    tube (r • circlePoint y, s) = e (rescaleRectangle r s, y)
 
 namespace CoreParametrization
 variable {e : OpenSolidTorus → OpenSolidTorus} (h : CoreParametrization e)
@@ -42,11 +42,13 @@ theorem of_postcomposition {f g : OpenSolidTorus → OpenSolidTorus}
    (p : MapsTo f (interior solid) (interior solid))
    (i : InjOn f (interior solid))
    (k : EqOn g (f ∘ e) solid) : Nonempty (CoreParametrization g) :=
-  ⟨f ∘ h.tube, w.comp h.cont h.mapsTo_interior, i.comp h.inj h.mapsTo_interior, p.comp h.mapsTo_interior,
+  ⟨f ∘ h.tube, w.comp h.cont h.mapsTo_interior, i.comp h.inj h.mapsTo_interior,
+    p.comp h.mapsTo_interior,
    by
     intro r s j l y
     have a : (rescaleRectangle r s, y) ∈ solid := (mem_solid _).mpr (max_le
-       (by dsimp only [rescaleRectangle]; rw [Real.norm_eq_abs, abs_le]; constructor<;>linarith [j.1, j.2]) l)
+       (by dsimp only [rescaleRectangle]; rw [Real.norm_eq_abs, abs_le]; constructor<;>linarith
+         [j.1, j.2]) l)
     rw[comp_apply, h.agrees_on_annulus j l y, k a]; rfl⟩
 
 def coreDisk : Set PlaneProduct := {x | ‖x.1‖ ≤ 5/8 ∧ x.2 = 0}
@@ -59,7 +61,8 @@ lemma plug_subset_openBall : coreDisk ∪ outerShell ⊆ ball 0 1 := fun _ u => 
    | Or.inr l => max_lt (lt_of_le_of_lt l.1.2 (by norm_num)) (lt_of_le_of_lt l.2 (by norm_num))
 
 lemma profile : PluggedTorus.Profile plugRegion (5/8) := by
- refine ⟨?_, fun x a => (within_ball x).mpr (mem_ball_zero_iff.mp (plug_subset_openBall a)), fun _ a b => Or.inl ⟨a, b⟩,
+ refine ⟨?_, fun x a => (within_ball x).mpr (mem_ball_zero_iff.mp (plug_subset_openBall a)),
+   fun _ a b => Or.inl ⟨a, b⟩,
    fun _ b n => (b.resolve_left (fun d => n d.2)).1.1,?_⟩
  · have c : IsClosed coreDisk := (isClosed_le continuous_fst.norm continuous_const).inter
       (isClosed_eq continuous_snd continuous_const)
@@ -88,13 +91,15 @@ lemma projection_mem_ball {x : PlaneProduct} (p : x ∈ closedUnitBall PlaneProd
  exact ⟨p.1, p.2.1⟩
 
 lemma continuousOn_extendedChart : ContinuousOn h.extendedChart (closedUnitBall PlaneProduct) :=
-  (h.cont.comp (continuous_fst.prodMk continuous_snd.fst).continuousOn (fun _ => projection_mem_ball)).prodMk
+  (h.cont.comp (continuous_fst.prodMk continuous_snd.fst).continuousOn (fun _ =>
+    projection_mem_ball)).prodMk
      continuous_snd.snd.continuousOn
 
 lemma injOn_extendedChart : InjOn h.extendedChart (closedUnitBall PlaneProduct) := by
  intro x a y b k
  have u := h.inj (projection_mem_ball a) (projection_mem_ball b) (congrArg Prod.fst k)
- have t := congrArg Prod.snd k; rcases Prod.ext_iff.mp u with ⟨a, b⟩; exact Prod.ext a (Prod.ext b t)
+ have t := congrArg Prod.snd k; rcases Prod.ext_iff.mp u with ⟨a,
+   b⟩; exact Prod.ext a (Prod.ext b t)
 
 def plugChart := (closedUnitBall PlaneProduct).domRestrict h.extendedChart
 
@@ -103,7 +108,8 @@ lemma isEmbedding_plugChart : IsEmbedding h.plugChart :=
       (fun x y u => Subtype.ext (h.injOn_extendedChart x.prop y.prop u))).isEmbedding
 
 lemma isOpen_extendedChart_image : IsOpen (h.plugChart '' (rimᶜ : Set (Ball PlaneProduct))) := by
- convert! isOpen_image_of_injOn (euclideanAt_normedSpace finrank_planeProduct) euclideanAt_bandSpace h.continuousOn_extendedChart h.injOn_extendedChart
+ convert! isOpen_image_of_injOn (euclideanAt_normedSpace finrank_planeProduct)
+   euclideanAt_bandSpace h.continuousOn_extendedChart h.injOn_extendedChart
    (ball_subset_closedBall (ε := 1)) isOpen_ball using 1
  apply Subset.antisymm
  · rintro _ ⟨x, d, rfl⟩; exact ⟨_, mem_ball_zero_iff.mpr ((within_ball x).mp d), rfl⟩
@@ -122,14 +128,16 @@ lemma image_outerShell : h.extendedChart '' outerShell =
    let r :=‖v‖
    have k : r ∈ Icc (5/8 : ℝ) (7/8) := d.1
    have p : 0<r := by linarith[k.1]
-   let z : SquareBoundary := boundaryEquivSphere.symm (RadialCoordinates.direction (show v ≠ 0 from norm_pos_iff.mp p))
+   let z : SquareBoundary := boundaryEquivSphere.symm (RadialCoordinates.direction (show v ≠ 0
+     from norm_pos_iff.mp p))
    have u : v = r • circlePoint z := RadialCoordinates.show_dir (norm_pos_iff.mp p)
    have a :|w.1| ≤ 1/2 ∧ |w.2| ≤ 1/2 := max_le_iff.mp d.2
    change (h.tube (v, w.1), w.2) ∈ _
    refine ⟨?_, abs_le.mp a.2⟩
    rw[u, h.agrees_on_annulus (by exact ⟨by linarith[k.1], by linarith[k.2]⟩) (by linarith [a.1]) z]
    exact ⟨_, (TorusReplacement.mem_inner _).mpr (max_le
-    (by rw [rescaleRectangle, Real.norm_eq_abs]; dsimp; rw[abs_le]; constructor<;>linarith [k.1, k.2]) a.1),
+    (by rw [rescaleRectangle, Real.norm_eq_abs]; dsimp; rw[abs_le]; constructor<;>linarith [k.1,
+      k.2]) a.1),
     rfl⟩
  rintro ⟨_, t⟩ ⟨⟨⟨⟨a, s⟩, y⟩, i, rfl⟩, v⟩
  have l : |a| ≤ 1/2 ∧ |s| ≤ 1/2 := max_le_iff.mp ((TorusReplacement.mem_inner _).mp i)
@@ -152,14 +160,18 @@ omit [Finite ι] in
 /-- PlugTemplate for any matching torso, e.g. re-coordinated. -/
 theorem exists_plugTemplate {C : DisjointTori ι} {i : ι}
     (p : (C.charts i).solidImage = e '' TorusReplacement.inner) : Nonempty (PlugTemplate C i) := by
- have eq : h.plugChart '' plugRegion = h.extendedChart '' coreDisk ∪ ((C.charts i).solidImage ×ˢ heightInterval.closedInterval) := by
+ have eq : h.plugChart '' plugRegion = h.extendedChart '' coreDisk ∪ ((C.charts i).solidImage ×ˢ
+   heightInterval.closedInterval) := by
     rw[h.image_plugChart, image_union, h.image_outerShell, p]
- refine ⟨heightInterval, plugRegion, 5/8, by norm_num, by norm_num, profile, h.plugChart, h.isEmbedding_plugChart, h.isOpen_extendedChart_image, eq.symm ▸ subset_union_right,?_,?_,?_⟩
+ refine ⟨heightInterval, plugRegion, 5/8, by norm_num, by norm_num, profile, h.plugChart,
+   h.isEmbedding_plugChart, h.isOpen_extendedChart_image, eq.symm ▸ subset_union_right,?_,?_,?_⟩
  · rw[h.image_plugChart]
    rintro _ ⟨v, a, rfl⟩
-   exact ⟨h.mapsTo_interior (projection_mem_ball (ball_subset_closedBall (plug_subset_openBall a))), trivial⟩
+   exact ⟨h.mapsTo_interior (projection_mem_ball (ball_subset_closedBall (plug_subset_openBall
+     a))), trivial⟩
  · rw[←(C.charts i).frontier_solidImage]
-   obtain ⟨y, q⟩ : (frontier (C.charts i).solidImage).Nonempty := (C.charts i).frontier_solidImage.symm ▸ (boundaryTorus_con.nonempty.image (C.charts i).e :
+   obtain ⟨y, q⟩ : (frontier (C.charts i).solidImage).Nonempty :=
+     (C.charts i).frontier_solidImage.symm ▸ (boundaryTorus_con.nonempty.image (C.charts i).e :
       (C.charts i).boundaryImage.Nonempty)
    refine ⟨(y, 1/4), ⟨q,?_⟩, subset_closure ?_,?_⟩
    · exact ⟨by change -(1/2 : ℝ)<_; norm_num, by change _<(1/2 : ℝ); norm_num⟩
@@ -189,4 +201,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

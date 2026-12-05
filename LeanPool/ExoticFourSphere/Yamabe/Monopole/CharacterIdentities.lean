@@ -7,11 +7,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusTorsion
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
-namespace OAI
-
 /-!
 # Character identities
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -135,7 +135,8 @@ end Axis
 
 theorem TorusAngles.mem_roots_iff {t : TorusAngles} {i : Fin 3} :
     i ∈ t.roots ↔ t.diag i.castSucc ^ 2 = 1 := by
-  rw [mem_roots, TorusAngles.diag_apply, ← turns_exp_eq_one, two_mul, AddChar.map_add_eq_mul, pow_two]
+  rw [mem_roots, TorusAngles.diag_apply, ← turns_exp_eq_one, two_mul, AddChar.map_add_eq_mul,
+    pow_two]
 
 theorem TorusAngles.mem_res_iff {t : TorusAngles} {w : Weight} :
     w ∈ t.res ↔ w.char t.diag = 1 := by
@@ -181,4 +182,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

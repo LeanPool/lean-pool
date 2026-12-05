@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ParallelTransport
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeGroupLie
 
-namespace OAI
-
 /-!
 # Effective gauge holonomy
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -39,4 +39,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

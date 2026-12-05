@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.SmoothHom
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleLinearEquiv
 
-namespace OAI
-
 /-!
 # Smooth linear representations
 
@@ -23,8 +21,12 @@ Completeness or finite dimension are not needed.
 * `SmoothGroupHom.arrowGL ρ σ`: continuous linear maps
 * `SmoothGroupHom.piGL ρ`: finite product
 
-See `OAI.Yamabe.Manifolds.SmoothGroupHom.RepresentationDerivative` for formulas expressing their differentials.
+See `ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.RepresentationDerivative` for formulas
+expressing their
+differentials.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -165,4 +167,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

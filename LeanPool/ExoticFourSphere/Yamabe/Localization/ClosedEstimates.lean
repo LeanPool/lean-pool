@@ -10,9 +10,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Localization.InitialCore
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.CoreGeometry
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Marking.Neighborhood
 
-namespace OAI
+/-!
+# Localization: Closed Estimates
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 
 namespace Yamabe.Localization.Closed
@@ -27,7 +30,8 @@ the surgered manifold), respectively. -/
 structure ClosedEstimates (A C η t₀ : ℝ) (coreModel : Holonomy.CoreModel) (R : ℝ) : Prop where
   opening {X : MeasuredManifold.{0} (Rn 4)} [CompactSpace X] [ConnectedSpace X] [Boundaryless X]
     {o : Orientation X} {P : Bundle X SO4} {j : DiskBundle → X} {r : DiskBundle → SO4}
-    {b : ℝ → HybridGeometry X} {q : ℝ → Equation X} {capFrame : ℝ → Solder DiskBundle E4} {ε t : ℝ → ℝ} {e : ℝ} :
+    {b : ℝ → HybridGeometry X} {q : ℝ → Equation X} {capFrame : ℝ → Solder DiskBundle E4} {ε t
+      : ℝ → ℝ} {e : ℝ} :
     o.Regular → P.Regular ⊤ → Function.Injective j → Smooth ⊤ j → (P.pull j).SmoothBundleMap 1 ⊤ r →
     HybridGeometry.RegularFamily o b → Equation.RegularFamily P q →
     (∀ s, (b s).Bound A C) →
@@ -63,4 +67,4 @@ end Yamabe.Localization.Closed
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,14 +9,13 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundleGeometry.Profile
 import Mathlib.Tactic.LinearCombination
 import Mathlib.LinearAlgebra.Transvection.Basic
 
-namespace OAI
+/-! ## Coordinate rotations -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 noncomputable section
 namespace Yamabe.TorusCap.DiskBundleGeometry
 open DiskBundle Monopole
-
-/-! ## Coordinate rotations -/
 
 open scoped Real
 
@@ -124,8 +123,10 @@ private lemma is12 : IsRotation rot12 where
     linear_combination ((x 1)^2 + (x 2)^2) * trig u
 
 public theorem rotationIdentities : RotationIdentities where
-  rotCos_coe t := by rw [rotCos, AddCircle.toCircle_apply_mk, div_one]; exact Complex.exp_ofReal_mul_I_re _
-  rotSin_coe t := by rw [rotSin, AddCircle.toCircle_apply_mk, div_one]; exact Complex.exp_ofReal_mul_I_im _
+  rotCos_coe t := by rw [rotCos, AddCircle.toCircle_apply_mk, div_one]; exact
+    Complex.exp_ofReal_mul_I_re _
+  rotSin_coe t := by rw [rotSin, AddCircle.toCircle_apply_mk, div_one]; exact
+    Complex.exp_ofReal_mul_I_im _
   rotCos_add := cos_add
   rotSin_add := sin_add
   rotCos_neg u := by simp [rotCos, AddCircle.toCircle_neg]
@@ -240,7 +241,8 @@ private lemma det_pos (d : Radial) {r} (hr : 0 ≤ r) (hm : 0 < r → 0 < d.mer)
 
 private lemma det_coreFrame_pos (p) : 0 < (coreFrame p).det := by
   rw [det_coreFrame]
-  exact mul_pos (profileIdentities.firstLongitudeLength_pos p) profileIdentities.secondLongitudeLength_pos
+  exact mul_pos (profileIdentities.firstLongitudeLength_pos p)
+    profileIdentities.secondLongitudeLength_pos
 
 public theorem detIdentities : DeterminantIdentities where
   det_coframeMap := det_coframeMap
@@ -257,15 +259,14 @@ public theorem detIdentities : DeterminantIdentities where
 end Yamabe.TorusCap.DiskBundleGeometry
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 Polar-coordinate and collar algebra, including the slope-specific angle check.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Yamabe.TorusCap.DiskBundleGeometry
 open DiskBundle Monopole Manifolds
@@ -366,7 +367,7 @@ private lemma delta_sin :
     show 2 * π * delta .new = -(π / 6) by rw [delta]; ring,
     Real.sin_neg, Real.sin_pi_div_six, neg_div]
 
-private lemma polar_hex (p : Slope) (r : ℝ) (hr : 3/5 ≤ r)
+private lemma polar_hex (p : Slope) (r : ℝ) (hr : 3 / 5 ≤ r)
     (v : ℝ × (Fin 3 → ℝ)) :
     (cigar p r).inPolar (v.1, -v.2 1, v.2 0 + p.nat * v.2 1, v.2 2) =
       SO4.val (rot p) (Hexagonal.frameL (-v.1,v.2)) := by
@@ -415,9 +416,9 @@ public theorem coordinate_identities : CoordinateIdentities where
 end Yamabe.TorusCap.DiskBundleGeometry
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap
 
@@ -426,4 +427,4 @@ public theorem coordinate_identities : CoordinateIdentities :=
 
 end Yamabe.TorusCap
 
-end OAI
+end ExoticFourSphere

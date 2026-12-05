@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.FullTrace.Identities
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.TraceInterface
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.LowModeAnalysis.Displace
 
-namespace OAI
-
 /-!
 # Estimating the total boundary flux
 
@@ -19,6 +17,8 @@ Main comparison argument for the total boundary flux, based on identities
 proved in `Functional`. The file `Estimate` will use these results to deduce
 the per-sector bounds.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -151,7 +151,8 @@ private theorem cubic_pair {r t : TorusAngles} {δ h : ℝ} {w w' p n : Tangenti
   · intro y; rw [← TangentialTrace.add_apply, ← hP.split]
   · intro y; rw [← TangentialTrace.add_apply, ← hP.split']
   · intro y
-    rw [← TangentialTrace.sub_apply, ← map_sub, norm_eq_of_parallel (parallel_projection_lowMode _ _),
+    rw [← TangentialTrace.sub_apply, ← map_sub, norm_eq_of_parallel (parallel_projection_lowMode
+      _ _),
       map_sub, TangentialTrace.sub_apply]
     exact hP.lowMode_diff
   · intro y
@@ -220,7 +221,8 @@ open TangentialTrace
 
 theorem cubic_of_axial_zero {q : TangentialFiber} (hx : q.connection 0 = 0) :
     cubic q = lowModeCubic (ComplexAdjoint.mk (q.connection 1) (q.connection 2)) q.spinor := by
-  rw [lowModeCubic, lowModeTrilinear_apply, ComplexAdjoint.re_mk, ComplexAdjoint.im_mk, Spinor.omega_skew, neg_neg,
+  rw [lowModeCubic, lowModeTrilinear_apply, ComplexAdjoint.re_mk, ComplexAdjoint.im_mk,
+    Spinor.omega_skew, neg_neg,
     Spinor.omega_def, ← Spinor.real_inner_eq]
   simp [cubic_eq, hx, nonlin_matter, Fin.sum_univ_three, Spinor.cliff_two, Spinor.cliff_three]
 
@@ -229,7 +231,8 @@ section Tr
 variable {t : TorusAngles}
 
 theorem cubic_proj_lowMode {u : TangentialTrace} (hx : axialProjection t u = 0) :
-    cubic (projection t .low u 0) = lowModeCubic (transverseProjection t u) (spinorProjection t u) := by
+    cubic (projection t .low u 0) = lowModeCubic (transverseProjection t u) (spinorProjection t
+      u) := by
   rw [coe_transverseProjection, coe_spinorProjection]
   exact cubic_of_axial_zero (by simp only [← coe_axialProjection, hx]; rfl)
 
@@ -288,11 +291,13 @@ private theorem transmission_fiber {q q' : TangentialFiber} {δ h : ℝ}
 /-- Cubic cancellation and a bound on the change in low-mode energy under transmission. -/
 theorem transmission_lowMode {t : TorusAngles} (ht : t.res = ∅)
     {u v : TangentialTrace} {δ h : ℝ} (hh : h ∈ Set.Icc 0 1)
-    (hx : axialProjection t u = h ^ 2 • axialProjection t v) (hz : transverseProjection t v = h • transverseProjection t u)
+    (hx : axialProjection t u = h ^ 2 • axialProjection t v) (hz : transverseProjection t v
+      = h • transverseProjection t u)
     (hu : ‖projection t .low u 0‖ ≤ δ) (hv : ‖projection t .low v 0‖ ≤ δ) :
     cubic (projection t .low v 0) = cubic (projection t .low u 0) ∧
       ‖projection t .low v 0 - projection t .low u 0‖ ≤ 3 * δ * (1 - h) := by
-  have hz' : (transverseProjection t v : ComplexAdjoint) = h • (transverseProjection t u : ComplexAdjoint) := by rw [hz]; rfl
+  have hz' : (transverseProjection t v : ComplexAdjoint) = h • (transverseProjection t u
+    : ComplexAdjoint) := by rw [hz]; rfl
   rw [coe_transverseProjection, coe_transverseProjection] at hz'
   refine transmission_fiber hh ?_ ?_ ?_ (v_proj_lowMode_zero ht _) (v_proj_lowMode_zero ht _) hu hv
   · rw [← coe_axialProjection, ← coe_axialProjection, hx]; rfl
@@ -324,7 +329,8 @@ private theorem split_of_l_zero {t : TorusAngles} {q : TangentialTrace}
 theorem total_transmission {t : TorusAngles} (ht : t.res = ∅) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ h ∈ Set.Icc (0 : ℝ) 1, ∀ u v : TangentialTrace,
       Transmission t h u v →
-      (∀ y, ‖u y - flatReference t‖ ≤ δ) → (∀ y, ‖v y - flatReference t‖ ≤ δ) → total v ≤ total u := by
+      (∀ y, ‖u y - flatReference t‖ ≤ δ) → (∀ y, ‖v y - flatReference t‖ ≤ δ) → total v
+        ≤ total u := by
   obtain ⟨δ, hδ, hcmp⟩ := compare_near t
   refine ⟨δ, hδ, ?_⟩
   intro h hh u v H hu hv
@@ -356,7 +362,8 @@ theorem total_transmission {t : TorusAngles} (ht : t.res = ∅) :
     lowMode_diff := hs.2 }
 
 private theorem energy_front {t : TorusAngles} {q : TangentialTrace}
-    (hn : projection t .negative q = 0) (hl : projection t .longitudinal q = 0) : 0 ≤ energyB t q q := by
+    (hn : projection t .negative q = 0) (hl : projection t .longitudinal q = 0) : 0
+      ≤ energyB t q q := by
   have hq := projection_split t q
   rw [hn, hl, add_zero, add_zero, add_comm] at hq
   rw [← hq, energy_lowMode_split t (r := t) (by simp) (by simp),
@@ -432,4 +439,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

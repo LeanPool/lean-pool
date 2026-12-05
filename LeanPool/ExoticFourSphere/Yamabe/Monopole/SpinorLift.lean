@@ -9,14 +9,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeSmooth
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleLinearEquivCharts
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 
-namespace OAI
-
 /-!
 # Smooth lifted-gauge and spin actions
 
 `Spinor.gaugeLift` is unitary and commutes with quaternionic scalars;
 `Spinor.spin` is isometric over the reals.
 -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.Monopole.Spinor
@@ -41,7 +41,8 @@ private theorem smooth_embed : Smooth ⊤ embed := by
 
 /-- The lifted gauge action. -/
 def gaugeLift : CoveringGaugeGroup →G (Spinor ≃L[ℝ] Spinor) :=
-  ⟨gaugeLift0, smooth_of (by simp_rw [← ambient_embed]; exact (Smooth.of_contDiff smooth_ambient).comp smooth_embed)⟩
+  ⟨gaugeLift0, smooth_of (by simp_rw [← ambient_embed]; exact (Smooth.of_contDiff
+    smooth_ambient).comp smooth_embed)⟩
 
 theorem gaugeLift_eq (g : CoveringGaugeGroup) : gaugeLift g = gaugeLift0 g := by rfl
 
@@ -149,7 +150,8 @@ theorem gaugeLift_minus (g : CoveringGaugeGroup) (v : Spinor) :
   · fin_cases d <;> simp [-Fin.sum_univ_two, gaugeLift_inr]
 
 theorem gaugeLift_circle (z : Circle) (v : Spinor) :
-    gaugeLift (CoveringGaugeGroup.circle z) v = tri v + (z : ℂ) • plus v + conj (z : ℂ) • minus v := by
+    gaugeLift (CoveringGaugeGroup.circle z) v = tri v + (z : ℂ) • plus v + conj (z
+      : ℂ) • minus v := by
   ext w : 1
   rcases w with ⟨a,b,c⟩ | ⟨a,b,d⟩
   · simp [-Fin.sum_univ_two, gaugeLift_inl, Matrix.one_apply]
@@ -166,4 +168,4 @@ end Yamabe.Monopole.Spinor
 
 end
 
-end OAI
+end ExoticFourSphere

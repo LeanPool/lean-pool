@@ -7,12 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.CompactEmbeddings
 
-namespace OAI
+/-!
+# Handles: Pushout
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -26,6 +29,7 @@ variable {X Y Z W L : Type}
 def HasExactIntersection {K : Type} (k : K → X) (l : K → Y) (i : X → W) (j : Y → W) : Prop :=
   ∀ x y, i x = j y ↔ ∃ z, k z = x ∧ l z = y
 
+/-- The condition `∀ w, w ∈ range i ∨ w ∈ range j`. -/
 def JointlySurjective (i : X → W) (j : Y → W) := ∀ w, w ∈ range i ∨ w ∈ range j
 
 structure GluedEmbeddings (k : L → X) (l : L → Y) (i : X → W) (j : Y → W) : Prop where
@@ -45,11 +49,13 @@ variable {k : L → X} {l : L → Y} {i : X → W} {j : Y → W} {p : X → Z} {
 
 omit [TopologicalSpace L] [TopologicalSpace X] [TopologicalSpace Y]
  [TopologicalSpace W] [TopologicalSpace Z] in
-lemma HasExactIntersection.swap (h : HasExactIntersection k l i j) : HasExactIntersection l k j i := fun y x =>
+lemma HasExactIntersection.swap (h : HasExactIntersection k l i j)
+  : HasExactIntersection l k j i := fun y x =>
   eq_comm.trans ((h x y).trans (exists_congr (fun _ => and_comm)))
 
 omit [TopologicalSpace W] [TopologicalSpace X] [TopologicalSpace Y] in
-lemma JointlySurjective.swap (h : JointlySurjective i j) : JointlySurjective j i := fun w => (h w).symm
+lemma JointlySurjective.swap (h : JointlySurjective i j) : JointlySurjective j i := fun w =>
+  (h w).symm
 
 omit [TopologicalSpace W] [TopologicalSpace X] [TopologicalSpace Y] in
 lemma JointlySurjective.surj (h : JointlySurjective i j) : Surjective (Sum.elim i j) := by
@@ -117,10 +123,12 @@ lemma paste (a : CompactPushout k l i j) (s : Continuous p) (t : Continuous q)
 
 lemma into (a : CompactPushout k l i j) (b : GluedEmbeddings k l p q) :
     ∃ h, ContinuousInjection h ∧ (∀ x, h (i x) = p x) ∧ ∀ y, h (j y) = q y := by
-  obtain ⟨h, d, v⟩ := factor_continuousInjection a.toGluedEmbeddings.cont a.cover.surj b.cont (a.toGluedEmbeddings.ker b)
+  obtain ⟨h, d, v⟩ := factor_continuousInjection a.toGluedEmbeddings.cont a.cover.surj b.cont
+    (a.toGluedEmbeddings.ker b)
   exact ⟨h, d, fun x => v (.inl x), fun y => v (.inr y)⟩
 
-lemma compare [T2Space Z] [CompactSpace W] (a : CompactPushout k l i j) (b : CompactPushout k l p q) :
+lemma compare [T2Space Z] [CompactSpace W] (a : CompactPushout k l i j) (b
+  : CompactPushout k l p q) :
     ∃ h : W ≃ₜ Z, (∀ x, h (i x) = p x) ∧ ∀ y, h (j y) = q y := by
   obtain ⟨h, v⟩ := descend_homeomorph a.toGluedEmbeddings.cont a.cover.surj
     b.toGluedEmbeddings.cont b.cover.surj (a.toGluedEmbeddings.ker b.toGluedEmbeddings)
@@ -141,22 +149,28 @@ lemma iso {a : C → A} {b : C → B}
     CompactPushout a b (i ∘ x) (j ∘ y) := by
   have aa : a = x.symm ∘ k ∘ z := funext fun u => by simp [← ac]
   have bb : b = y.symm ∘ l ∘ z := funext fun u => by simp [← bc]
-  refine ⟨⟨(ContinuousInjection.of_homeomorph x).join h.leftInjection, (ContinuousInjection.of_homeomorph y).join h.rightInjection, fun u v => ?_⟩,?_,?_, fun w => ?_⟩
+  refine ⟨⟨(ContinuousInjection.of_homeomorph x).join h.leftInjection,
+    (ContinuousInjection.of_homeomorph y).join h.rightInjection, fun u v => ?_⟩,?_,?_, fun w => ?_⟩
   · refine (h.intersection (x u) (y v)).trans ⟨?_,?_⟩
     · rintro ⟨t, ht, it⟩
       obtain ⟨s, rfl⟩ := z.surjective t
       exact ⟨s, x.injective ((ac s).trans ht), y.injective ((bc s).trans it)⟩
     · rintro ⟨s, rfl, rfl⟩
       exact ⟨z s, (ac s).symm, (bc s).symm⟩
-  · rw [aa]; exact (ContinuousInjection.of_homeomorph x.symm).comp ((ContinuousInjection.of_homeomorph z).join h.leftInterface)
-  · rw [bb]; exact (ContinuousInjection.of_homeomorph y.symm).comp ((ContinuousInjection.of_homeomorph z).join h.rightInterface)
+  · rw [aa]
+    exact (ContinuousInjection.of_homeomorph x.symm).comp
+      ((ContinuousInjection.of_homeomorph z).join h.leftInterface)
+  · rw [bb]
+    exact (ContinuousInjection.of_homeomorph y.symm).comp
+      ((ContinuousInjection.of_homeomorph z).join h.rightInterface)
   · rcases h.cover w with ⟨u, rfl⟩|⟨v, rfl⟩
     · exact .inl ⟨x.symm u, by simp⟩
     · exact .inr ⟨y.symm v, by simp⟩
 
 lemma expand (h : CompactPushout k l i j) (C : Type) [TopologicalSpace C] :
     CompactPushout (Prod.map k (id (α := C))) (Prod.map l id) (Prod.map i id) (Prod.map j id) := by
-  refine ⟨⟨h.leftInjection.prod (.identity _), h.rightInjection.prod (.identity _),?_⟩, h.leftInterface.prod (.identity _),
+  refine ⟨⟨h.leftInjection.prod (.identity _), h.rightInjection.prod (.identity _),?_⟩,
+    h.leftInterface.prod (.identity _),
     h.rightInterface.prod (.identity _), fun (w, u) => ?_⟩
   · intro ⟨x, s⟩ ⟨y, t⟩
     simp only [Prod.map, id_eq, Prod.mk.injEq]
@@ -175,7 +189,8 @@ lemma trivial (a : ContinuousInjection k) : CompactPushout k id id k := by
   intro u v
   simp [eq_comm]
 
-lemma of_homeomorph (a : ContinuousInjection k) (t : L ≃ₜ Y) : CompactPushout k ⇑t id (k ∘ t.symm) :=
+lemma of_homeomorph (a : ContinuousInjection k) (t : L ≃ₜ Y) : CompactPushout k ⇑t id (k ∘
+  t.symm) :=
   (trivial a).iso (.refl X) t.symm (.refl L) (a := k) (fun _ => rfl) (by simp)
 
 end CompactPushout
@@ -185,4 +200,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

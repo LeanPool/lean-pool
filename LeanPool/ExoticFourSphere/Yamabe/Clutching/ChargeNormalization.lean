@@ -13,9 +13,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Orientation.EuclideanIntegral
 import LeanPool.ExoticFourSphere.Yamabe.Clutching.Charge
 import LeanPool.ExoticFourSphere.Yamabe.Clutching.GeneratingClutches
 
-namespace OAI
+/-!
+# Clutching: Charge Normalization
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public section
 
 namespace Yamabe.Clutching
@@ -58,4 +61,4 @@ theorem charge_of_clutch
 end Yamabe.Clutching
 
 end
-end OAI
+end ExoticFourSphere

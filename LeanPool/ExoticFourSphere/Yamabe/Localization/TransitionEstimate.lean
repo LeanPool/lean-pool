@@ -9,13 +9,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.MetricDensit
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Analysis.SpecialFunctions.Exp
 
-namespace OAI
-
 /-!
 # A localized Sobolev inequality marker
 
 Used for energy localization on ramp regions of the metric construction.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -52,10 +52,12 @@ lemma TransitionSobolev.zero {g : Riemannian X} {K : ℝ} (hK : 0 ≤ K) : Trans
   simp only [Pi.zero_apply, zero_mul, integral_zero]
   exact mul_nonneg hK (sq_nonneg _)
 
-/-- The bad-torsion region `largeTorsion` lies in the union of a region of small volume (marker `b`, suitably
+/-- The bad-torsion region `largeTorsion` lies in the union of a region of small volume (marker
+`b`, suitably
 small volume) and transition region (marker `r`, suitably good Sobolev constant).
 -/
-structure TransitionBounds (g : Riemannian X) (largeTorsion : Set X) (R D maxDepth ε : ℝ) (b r : X → ℝ) :
+structure TransitionBounds (g : Riemannian X) (largeTorsion : Set X) (R D maxDepth ε : ℝ) (b r
+  : X → ℝ) :
     Prop where
   b_meas : Measurable b
   b_mem : ∀ x, b x ∈ Icc 0 1
@@ -76,4 +78,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

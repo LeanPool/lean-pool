@@ -9,8 +9,6 @@ public import Mathlib.Algebra.Ring.Int.Units
 public import Mathlib.Algebra.Torsor.Defs
 public import Mathlib.Data.FunLike.Equiv
 
-namespace OAI
-
 /-!
 # Isomorphisms and tensor products of sign torsors
 
@@ -25,6 +23,8 @@ See this file for the basic API (in `SignEquiv`); `SignEquiv.of`, `SignEquiv.of�
 checked at a single point.
 -/
 
+namespace ExoticFourSphere
+
 noncomputable section
 
 @[expose] public section
@@ -33,6 +33,7 @@ namespace Yamabe.Fredholm
 
 /-- Equivariant isomorphisms of sign torsors. -/
 structure SignEquiv (A B : Type*) [Torsor ℤˣ A] [Torsor ℤˣ B] where
+  /-- Underlying function of `SignEquiv`, of type `A → B`. -/
   toFun : A → B
   map_smul' : ∀ (s : ℤˣ) a, toFun (s • a) = s • toFun a
 
@@ -97,6 +98,7 @@ theorem bijective (f : A →ₛ B) : Function.Bijective f :=
   ⟨f.injective, f.surjective⟩
 
 variable (A) in
+/-- Refl defined by `⟨id, fun _ _ => rfl⟩`. -/
 protected def refl : A →ₛ A := ⟨id, fun _ _ => rfl⟩
 
 @[simp] theorem refl_apply (a : A) : SignEquiv.refl A a = a := rfl
@@ -251,4 +253,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -12,16 +12,16 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryFieldSliceCalculus
 import LeanPool.ExoticFourSphere.Yamabe.Boundary.TraceRegular
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 
-namespace OAI
-
 /-!
 # Spectral projections as multipliers
 -/
 
+namespace ExoticFourSphere
+
 namespace Yamabe.TorusCap.SpectralAnalysis
 public noncomputable section
 
-open Monopole Manifolds Sobolev OAI.Yamabe.Boundary Spectrum
+open Monopole Manifolds Sobolev ExoticFourSphere.Yamabe.Boundary Spectrum
 open Gauge (gaugeOrder)
 open TangentialTrace (SpectralComponent projection grad energyB)
 open FullTrace (plus minus lowMode ofTan tan reflect)
@@ -66,12 +66,14 @@ lemma cf_ft (u : FullTrace) (k) : cfPair u.eval k = Modes.block k u :=
   cfPair_eval TangentialTrace.ord u k
 
 lemma continuous_nabla (t i) (u : TangentialTrace) : Continuous (nablaTangentialFiber t i u) :=
-  (continuous_sliceDerivative (tr_smooth u) i).add ((TangentialFiber.adjoint _).continuous.comp u.continuous)
+  (continuous_sliceDerivative (tr_smooth u) i).add ((TangentialFiber.adjoint _).continuous.comp
+    u.continuous)
 
 lemma continuous_div (t) (u : TangentialTrace) : Continuous (boundaryDiv t u) := by
   unfold boundaryDiv
   simp_rw [← TangentialFiber.connectionComponent_apply]
-  exact continuous_finsetSum _ fun i _ => (TangentialFiber.connectionComponent i).continuous.comp (continuous_nabla t i u)
+  exact continuous_finsetSum _ fun i _ => (TangentialFiber.connectionComponent
+    i).continuous.comp (continuous_nabla t i u)
 
 lemma continuous_B (t) (u : TangentialTrace) : Continuous (boundaryHessian t u) :=
   continuous_finsetSum _ fun i _ => (TangentialFiber.sym i).continuous.comp (continuous_nabla t i u)
@@ -84,7 +86,8 @@ lemma cf_B (t) (u : TangentialTrace) (k) :
   rw [cfPair_boundaryHessian (tr_smooth u), TangentialTrace.cfPair_eq_block]
 
 lemma cf_D (t) (u : FullTrace) (k) :
-    cfPair (BoundaryFiber.boundaryHessian t u.eval) k = BoundaryFiber.hessianBlock t k (Modes.block k u) := by
+    cfPair (BoundaryFiber.boundaryHessian t u.eval) k = BoundaryFiber.hessianBlock t k
+      (Modes.block k u) := by
   rw [BoundaryFiber.cfPair_boundaryHessian (trace_smooth u), cf_ft]
 
 lemma tr_eigen (t) (u : TangentialTrace) (μ : ℝ) :
@@ -108,7 +111,8 @@ def tr_dec (t) : Decomposition TangentialTrace.block (hessianBlock t) :=
 
 def ft_dec (t) : Decomposition (Modes.block : _ → FullTrace →L[ℝ] CoefficientPair BoundaryFiber)
     (BoundaryFiber.hessianBlock t) :=
-  Classical.choice (ft_modes.decomp (BoundaryFiber.hessianBlock_symm t) (BoundaryFiber.hessianBlock_swap t))
+  Classical.choice (ft_modes.decomp (BoundaryFiber.hessianBlock_symm t)
+    (BoundaryFiber.hessianBlock_swap t))
 
 lemma tr_eq (t s) : TangentialTrace.spectral t s = (tr_dec t).pi s := by
   unfold TangentialTrace.spectral
@@ -121,7 +125,8 @@ lemma ft_eq (t s) : FullTrace.spectral t s = (ft_dec t).pi s := by
   exact (ft_dec t).intrinsic s
 
 lemma block_tr (t s k u) :
-    TangentialTrace.block k (TangentialTrace.spectral t s u) = spectralProjection (hessianBlock t k) s (TangentialTrace.block k u) := by
+    TangentialTrace.block k (TangentialTrace.spectral t s u) = spectralProjection (hessianBlock
+      t k) s (TangentialTrace.block k u) := by
   rw [tr_eq, (tr_dec t).block]
 
 lemma block_ft (t s k u) :
@@ -146,4 +151,4 @@ lemma proj_neg_eigen {t : TorusAngles} {u : TangentialTrace} {μ : ℝ}
 end
 end Yamabe.TorusCap.SpectralAnalysis
 
-end OAI
+end ExoticFourSphere

@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.LieIsometries
 public import Mathlib.Topology.MetricSpace.Thickening
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.SmoothGroups
 
-namespace OAI
-
 /-!
 # Groups with a faithful matrix representation
 
@@ -19,6 +17,8 @@ namespace OAI
 inner product space, preserving that inner product. No regularity of the inverse
 is required: it follows in the application of a compact Lie group.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -32,15 +32,19 @@ universe u v
 /-- A chosen faithful smooth representation by orthogonal matrices. -/
 class FaithfulMatrixRep (G : Type u) [outParam (Group G)] [outParam (TopologicalSpace G)]
     [outParam (Space G)] where
+  /-- Carrier of `FaithfulMatrixRep`, of type `Type u`. -/
   Carrier : Type u
   [normed : NormedAddCommGroup Carrier]
   [inner : InnerProductSpace ℝ Carrier]
   [finiteDimensional : FiniteDimensional ℝ Carrier]
+  /-- Model rep of `FaithfulMatrixRep`, of type `G →G (Carrier ≃ₗᵢ[ℝ] Carrier)`. -/
   modelRep : G →G (Carrier ≃ₗᵢ[ℝ] Carrier)
   injective : Injective modelRep
 
-attribute [implicit_reducible] FaithfulMatrixRep.normed FaithfulMatrixRep.inner FaithfulMatrixRep.Carrier
-attribute [instance] FaithfulMatrixRep.normed FaithfulMatrixRep.inner FaithfulMatrixRep.finiteDimensional
+attribute [implicit_reducible] FaithfulMatrixRep.normed FaithfulMatrixRep.inner
+  FaithfulMatrixRep.Carrier
+attribute [instance] FaithfulMatrixRep.normed FaithfulMatrixRep.inner
+  FaithfulMatrixRep.finiteDimensional
 
 variable {G : Type u} [Group G] [TopologicalSpace G] [Space G]
   {E : Type v} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -61,6 +65,7 @@ namespace FaithfulMatrixRep
 
 variable (G) [FaithfulMatrixRep G]
 
+/-- Abbreviation for `Carrier G →L[ℝ] Carrier G`. -/
 abbrev Mat := Carrier G →L[ℝ] Carrier G
 
 /-- The chosen representation (`modelRep`, explicit group argument). -/
@@ -76,8 +81,10 @@ end FaithfulMatrixRep
 /-- A smooth retraction near the compact matrix group, equivariant even with
 respect to the orthogonal normalizer. -/
 structure MatrixTube (ρ : G →G (E ≃ₗᵢ[ℝ] E)) where
+  /-- Radius of `MatrixTube`, of type `ℝ`. -/
   radius : ℝ
   pos : 0 < radius
+  /-- Projection of `MatrixTube`, of type `(E →L[ℝ] E) → G`. -/
   proj : (E →L[ℝ] E) → G
   smooth {x} : x ∈ thickening radius (range ρ.matrix) → SmoothAt ⊤ proj x
   left_inv (g : G) : proj (ρ.matrix g) = g
@@ -94,6 +101,7 @@ attribute [simp] left_inv
 
 variable {ρ : G →G (E ≃ₗᵢ[ℝ] E)} (t : MatrixTube ρ) {x : E →L[ℝ] E}
 
+/-- Abbreviation for `thickening t.radius (range ρ.matrix)`. -/
 abbrev domain := thickening t.radius (range ρ.matrix)
 
 theorem isOpen : IsOpen t.domain := isOpen_thickening
@@ -133,9 +141,9 @@ end MatrixTube
 end Yamabe.Manifolds
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Matrix homomorphisms
@@ -221,4 +229,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

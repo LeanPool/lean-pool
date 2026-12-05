@@ -7,13 +7,16 @@ module
 
 public import LeanPool.ExoticFourSphere.GeometricTopology.Shrinking.Diagram
 
-namespace OAI
+/-!
+# Shrinking: Uniform Limit
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 namespace GeometricTopology.Shrinking
 open Set Function Topology TopologicalSpace Filter Metric
-set_option autoImplicit false
 noncomputable section
 variable {X Y Z ι : Type*} [MetricSpace X] [MetricSpace Y] [MetricSpace Z]
  [CompactSpace X] [CompactSpace Y]
@@ -40,12 +43,14 @@ theorem relation_limit {R : ι → Set (X × Y)} {s : ι} {K U : Set (X × Y)}
     (c : ∀ i, IsClosed (R i)) (a : ∀ i (x : X), ∃ y : Y, (x, y) ∈ R i)
     (b : ∀ i (y : Y), ∃ x : X, (x, y) ∈ R i) (m : ∀ i, K ⊆ R i) (o : IsOpen U) (u : R s ⊆ U)
     (d : ∀ ε > 0, ∀ i, ∀ V, IsOpen V → R i ⊆ V → ∃ j, R j ⊆ V ∧ HasSmallFibers (R j) ε)
-    (d' : ∀ ε > 0, ∀ i, ∀ V, IsOpen V → R i ⊆ V → ∃ j, R j ⊆ V ∧ HasSmallFibers (Prod.swap ⁻¹' R j) ε) :
+    (d' : ∀ ε > 0, ∀ i, ∀ V, IsOpen V → R i ⊆ V → ∃ j, R j ⊆ V ∧
+      HasSmallFibers (Prod.swap ⁻¹' R j) ε) :
     ∃ r : CompactGraph (univ : Set X) (univ : Set Y), K ⊆ r.graph ∧ r.graph ⊆ U := by
   classical
   let S := { x : ι × Set (X × Y) // IsOpen x.2 ∧ R x.1 ⊆ x.2 }
   let ε (n : ℕ) := 1 / (n+1 : ℝ)
-  have w (n : ℕ) (A : S) : ∃ B : S, closure B.val.2 ⊆ A.val.2 ∧ HasSmallFibers (closure B.val.2) (ε n) ∧
+  have w (n : ℕ) (A : S) : ∃ B : S, closure B.val.2 ⊆ A.val.2 ∧ HasSmallFibers (closure B.val.2)
+    (ε n) ∧
       HasSmallFibers (Prod.swap ⁻¹' closure B.val.2) (ε n) := by
     have p : 0 < ε n := by unfold ε; positivity
     obtain ⟨i, f, h⟩ := d (ε n) p A.val.1 A.val.2 A.prop.1 A.prop.2
@@ -54,7 +59,8 @@ theorem relation_limit {R : ι → Set (X × Y)} {s : ι} {K U : Set (X × Y)}
     obtain ⟨W, w, S', L⟩ := open_thickening ((c j).preimage continuous_swap) g
     obtain ⟨F, K', u, Y⟩ := normal_exists_closure_subset (c j)
       ((t.inter A.prop.1).inter (w.preimage continuous_swap))
-      (subset_inter e (fun x v => S' (show x.swap ∈ _ from Prod.swap_swap x ▸ v))) -- specifies preimage inference?
+      -- specifies preimage inference?
+      (subset_inter e (fun x v => S' (show x.swap ∈ _ from Prod.swap_swap x ▸ v)))
     refine ⟨⟨(j, F), K', u⟩, fun _ z => (Y z).1.2,
       fun x x' v h k => H (Y h).1.1 (Y k).1.1, fun x x' v h k => ?_⟩
     exact L (Y (show (v, x) ∈ closure F from h)).2 (Y (show (v, x') ∈ closure F from k)).2
@@ -77,14 +83,19 @@ theorem relation_limit {R : ι → Set (X × Y)} {s : ι} {K U : Set (X × Y)}
     target_iff := ?_
     injective_iff := ?_ }, ?_, ?_⟩
   · intro x; refine iff_of_true ?_ (mem_univ _)
-    have h (n : ℕ) : IsClosed (Prod.mk x ⁻¹' D n) := isClosed_closure.preimage (Continuous.prodMk_right _)
-    obtain ⟨y, f⟩ := IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed (fun n => Prod.mk x ⁻¹' D n)
-      (fun n => (preimage_mono (f := Prod.mk x) (A n))) (fun n => (a (φ n).val.1 x).imp (fun y p => j n p))
+    have h (n : ℕ) : IsClosed (Prod.mk x ⁻¹' D n) := isClosed_closure.preimage
+      (Continuous.prodMk_right _)
+    obtain ⟨y, f⟩ := IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed (fun n =>
+      Prod.mk x ⁻¹' D n)
+      (fun n => (preimage_mono (f := Prod.mk x) (A n))) (fun n =>
+        (a (φ n).val.1 x).imp (fun y p => j n p))
       (h 0).isCompact h
     exact ⟨y, mem_iInter.mpr (fun n => mem_iInter.mp f n)⟩
   · intro y; refine iff_of_true ?_ (mem_univ _)
-    have h (n : ℕ) : IsClosed ((fun x : X => (x, y)) ⁻¹' D n) := isClosed_closure.preimage (Continuous.prodMk_left _)
-    obtain ⟨x, f⟩ := IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed (fun n => (fun x : X => (x, y)) ⁻¹' D n)
+    have h (n : ℕ) : IsClosed ((fun x : X => (x, y)) ⁻¹' D n) :=
+      isClosed_closure.preimage (Continuous.prodMk_left _)
+    obtain ⟨x, f⟩ := IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed (fun n =>
+      (fun x : X => (x, y)) ⁻¹' D n)
       (fun n => (preimage_mono (f := fun x : X => (x, y)) (A n)))
       (fun n => (b (φ n).val.1 y).imp (fun x p => j n p)) (h 0).isCompact h
     exact ⟨x, mem_iInter.mpr (fun n => mem_iInter.mp f n)⟩
@@ -103,4 +114,4 @@ end GeometricTopology.Shrinking
 
 end
 
-end OAI
+end ExoticFourSphere

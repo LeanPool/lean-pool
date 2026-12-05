@@ -12,8 +12,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Degree.SignedDegree
 import LeanPool.ExoticFourSphere.Yamabe.Degree.FamilyContinuity
 import LeanPool.ExoticFourSphere.Yamabe.Degree.UpperCompactness
 
-namespace OAI
-
 /-!
 # Counting persisting sheets
 
@@ -21,7 +19,7 @@ The local inverses on root orbits will be produced separately using the IFT.
 Here we combine them to get constant finite multiplicity under perturbation.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.Degree.Naturality
@@ -90,7 +88,8 @@ theorem widespread (hc : UpperCompact (fun q => a.orbitProjection '' K q) p)
     {R : P → X → Prop} (hs : ∀ᶠ q in 𝓝 p, a.Stable (K q))
     (h : ∀ x ∈ K p, ∀ᶠ z in 𝓝 (p,x), z.2 ∈ K z.1 → ∀ g, R z.1 (a.act g z.2)) :
     ∀ᶠ q in 𝓝 p, ∀ x ∈ K q, R q x := by
-  have hr : ∀ᶠ q in 𝓝 p, ∀ u ∈ a.orbitProjection '' K q, ∀ x ∈ K q, a.orbitProjection x = u → R q x := by
+  have hr : ∀ᶠ q in 𝓝 p, ∀ u ∈ a.orbitProjection '' K q, ∀ x ∈ K q, a.orbitProjection x = u →
+    R q x := by
     apply hc.eventually_forall
     rintro _ ⟨x,hx,rfl⟩
     apply lift_eventually
@@ -101,7 +100,8 @@ theorem widespread (hc : UpperCompact (fun q => a.orbitProjection '' K q) p)
   exact hr.mono fun q hq x hx => hq _ ⟨x,hx,rfl⟩ x hx rfl
 
 structure Descends (a : AffineAction G X) (a' : AffineAction H X') (F : X → X') : Prop where
-  eq : ∀ {x y}, a.orbitProjection x = a.orbitProjection y → a'.orbitProjection (F x) = a'.orbitProjection (F y)
+  eq : ∀ {x y}, a.orbitProjection x = a.orbitProjection y → a'.orbitProjection (F x)
+    = a'.orbitProjection (F y)
 
 omit [LieGroup G] [LieGroup H] [CompleteSpace X] [CompleteSpace X'] in
 theorem descends_of_equiv {F : X → X'} {ρ : G → H}
@@ -114,7 +114,8 @@ theorem descends_of_equiv {F : X → X'} {ρ : G → H}
 omit [LieGroup G] [LieGroup H] [CompleteSpace X] [CompleteSpace X'] in
 theorem Descends.sheet_iff {F : X → X'} (h : Descends a a' F)
     {k : Set X} (hk : a.Stable k) {x : X} {y : X'} :
-    a.orbitProjection x ∈ sheets a k a' F y ↔ x ∈ k ∧ a'.orbitProjection (F x) = a'.orbitProjection y := by
+    a.orbitProjection x ∈ sheets a k a' F y ↔ x ∈ k ∧ a'.orbitProjection (F x)
+      = a'.orbitProjection y := by
   constructor
   · rintro ⟨z,⟨hz,e⟩,w⟩
     refine ⟨?_, (h.eq w.symm).trans e⟩
@@ -129,7 +130,8 @@ def Branch (a : AffineAction G X) (K : P → Set X) (a' : AffineAction H X') (K'
     (∀ᶠ z in 𝓝 (p,F p x), z.2 ∈ K' z.1 →
       u z ∈ K z.1 ∧ a'.orbitProjection (F z.1 (u z)) = a'.orbitProjection z.2) ∧
     (∀ᶠ z in 𝓝 ((p,F p x),x), z.1.2 ∈ K' z.1.1 → z.2 ∈ K z.1.1 →
-      a'.orbitProjection (F z.1.1 z.2) = a'.orbitProjection z.1.2 → a.orbitProjection (u z.1) = a.orbitProjection z.2)
+      a'.orbitProjection (F z.1.1 z.2) = a'.orbitProjection z.1.2 → a.orbitProjection (u z.1)
+        = a.orbitProjection z.2)
 
 private def fiber (a : AffineAction G X) (K : P → Set X) (a' : AffineAction H X') (F : P → X → X')
     (z : P × X') : Set a.OrbitSpace := sheets a (K z.1) a' (F z.1) z.2
@@ -266,7 +268,8 @@ theorem count_tracks (hv : OrientedEquation a b f k o) (hv' : OrientedEquation a
   refine Finset.sum_congr rfl ?_
   intro u hu
   obtain ⟨y,hy,rfl⟩ := hf'.mem_toFinset.mp hu
-  have hset : (({q ∈ hf.toFinset | T q = a'.orbitProjection y} : Finset a.OrbitSpace) : Set _) = sheets a k a' φ y := by
+  have hset : (({q ∈ hf.toFinset | T q = a'.orbitProjection y} : Finset a.OrbitSpace) : Set _)
+    = sheets a k a' φ y := by
     ext q
     simp only [Finset.mem_coe, Finset.mem_filter, Finite.mem_toFinset]
     constructor
@@ -351,7 +354,8 @@ theorem intertwine (rule : GaugeRule a a' ρ)
     (hf : DifferentiableAt ℝ f x) (hg : DifferentiableAt ℝ g (F x))
     (hF : DifferentiableAt ℝ F x) (hA : DifferentiableAt ℝ A x)
     (hc : ∀ᶠ z in 𝓝 x, g (F z) = A z (f z)) (hx : f x = 0) :
-    OperatorPair.Intertwines (linearization a f x) (linearization a' g (F x)) (fderiv ℝ F x) (A x) where
+    OperatorPair.Intertwines (linearization a f x) (linearization a' g (F x)) (fderiv ℝ F x) (A
+      x) where
   gauge := rule F he x hF
   square v := by
     have e := (hg.hasFDerivAt.comp x hF.hasFDerivAt).unique
@@ -527,4 +531,4 @@ end Yamabe.Degree.Naturality
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,13 +7,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinGauge
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.LocalFrames
 
-namespace OAI
-
 /-!
 # Criterion data for the deck-sign calculation
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public section
 
 namespace Yamabe.TorusCap.Deck
@@ -27,10 +26,11 @@ structure Witness (P : Bundle X SO4) (B : Bundle X SpinGaugeGroup) (h : X → Sp
     Prop where
   push : B = P.push SpinGaugeGroup.split
   conj : ∀ x, ∃ r, h x = SpinGaugeGroup.split r *
-    SpinGaugeGroup.gauge (GaugeGroup.proj (CoveringGaugeGroup.mk ![-1, Sp1.i, Sp1.i] 1)) * (SpinGaugeGroup.split r)⁻¹
+    SpinGaugeGroup.gauge (GaugeGroup.proj (CoveringGaugeGroup.mk ![-1, Sp1.i, Sp1.i] 1))
+      * (SpinGaugeGroup.split r)⁻¹
 
 end Yamabe.TorusCap.Deck
 
 end
 
-end OAI
+end ExoticFourSphere

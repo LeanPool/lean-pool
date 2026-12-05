@@ -7,9 +7,9 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 
-namespace OAI
-
 /-! Supporting function with a strict peak on a proper closed set. -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -51,7 +51,6 @@ public theorem euclidean_peak [LocallyCompactSpace X]
     rintro ⟨y, ⟨hy, hy'⟩, heq⟩
     exact hy' (by rw [hi (hKU hy) haU heq]; exact hai)
   obtain ⟨r, hr, hrk⟩ := Metric.isOpen_iff.mp hgap _ hag
-
   have hb : ∃ b ∈ U, dist (e b) (e a) < r / 2 ∧ b ∉ F := by
     by_contra! h
     apply hg
@@ -60,7 +59,6 @@ public theorem euclidean_peak [LocallyCompactSpace X]
       with b hb hb'
     exact h b hb hb'
   obtain ⟨b, hbU, hb, hbF⟩ := hb
-
   have hakf : a ∈ K ∩ F := ⟨interior_subset hai, ha⟩
   obtain ⟨x, ⟨hxk, hxf⟩, hx⟩ :=
     (hK.inter_right hc).exists_isMinOn ⟨a, hakf⟩
@@ -76,7 +74,6 @@ public theorem euclidean_peak [LocallyCompactSpace X]
     exact hrk (Metric.mem_ball.mpr hl) ⟨x, ⟨hxk, h⟩, rfl⟩
   have hxu := hKU hxk
   have hne : e x ≠ e b := fun h => hbF ((hi hxu hbU h) ▸ hxf)
-
   refine ⟨x, ⟨hxf, hxu⟩, (fun y =>
     ‖e x - e b‖ ^ 2 - ‖y - e b‖ ^ 2 - ‖y - e x‖ ^ 2),
     ?_, by simp, der_nonzero hne, ?_⟩
@@ -90,6 +87,7 @@ public theorem euclidean_peak [LocallyCompactSpace X]
     · exact pow_pos (norm_pos_iff.mpr (sub_ne_zero.mpr
         (fun h => hy (hi (hKU hyk) hxu h)))) _
 
+/-- Lift poly defined by `1 + t + m * t ^ 2`. -/
 @[expose] public def liftPoly (m t : ℝ) := 1 + t + m * t ^ 2
 
 public theorem liftPoly_small (m : ℝ) {c : ℝ} (hc : 1 < c) :
@@ -130,4 +128,4 @@ end Yamabe.Continuation.ResolventProbe.Saturation
 
 end
 
-end OAI
+end ExoticFourSphere

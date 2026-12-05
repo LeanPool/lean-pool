@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Continuation.FixedDegree
 public import LeanPool.ExoticFourSphere.Yamabe.Continuation.RegularLayers
 
-namespace OAI
-
 /-!
 # Isolating the fixed stratum
 
@@ -17,6 +15,8 @@ A `EquationLayer` is meant to describe a stratum of the configuration space over
 bundle. When stabilizers occur outside the stratum, we construct an auxiliary
 layer (`FixedStratum`) describing the complementary stratum of non-free points.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -67,4 +67,4 @@ end Yamabe.Continuation.PerturbedEquations
 
 end
 
-end OAI
+end ExoticFourSphere

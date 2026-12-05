@@ -9,14 +9,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Diffeomorphisms
 
 /-! Ambient isotopies and their action on germs of maps. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -66,7 +65,8 @@ lemma IsAmbientIsotopyEnd.trans (a : IsAmbientIsotopyEnd e U) (b : IsAmbientIsot
  simp [r, track, v _ x a.1, w _ x a.2]
 
 lemma IsAmbientIsotopyEnd.refl (U : Set X) : IsAmbientIsotopyEnd (.refl X) U :=
- ⟨Prod.snd, IsDiffeomorphism.identity _, fun _ => rfl, fun _ => rfl,∅, isCompact_empty, empty_subset _, fun _ _ _ => rfl⟩
+ ⟨Prod.snd, IsDiffeomorphism.identity _, fun _ => rfl, fun _ => rfl,∅, isCompact_empty,
+   empty_subset _, fun _ _ _ => rfl⟩
 
 lemma IsAmbientIsotopyEnd.weaken (a : IsAmbientIsotopyEnd e U) (s : U ⊆ V) :
     IsAmbientIsotopyEnd e V :=
@@ -118,4 +118,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

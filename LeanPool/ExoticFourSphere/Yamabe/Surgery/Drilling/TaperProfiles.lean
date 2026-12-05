@@ -7,11 +7,11 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-namespace OAI
-
 /-!
 Smooth scalar profiles for interpolating the metric and coframe across the drilled collar.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -27,8 +27,10 @@ local notation "Mat" => (ℝ × ℝ) →L[ℝ] (ℝ × ℝ)
 /-- Cigar interpolation parameter in time. -/
 def cigarTime (t : ℝ) : ℝ := smoothTransition (3*t)
 
+/-- Stretch time defined by `smoothTransition (3*t - 1)`. -/
 def stretchTime (t : ℝ) : ℝ := smoothTransition (3*t - 1)
 
+/-- Expansion time defined by `smoothTransition (3*t - 2)`. -/
 def expansionTime (t : ℝ) : ℝ := smoothTransition (3*t - 2)
 
 /-- First-stage interpolation, concentrated on the inner disk. -/
@@ -65,6 +67,7 @@ def corner : Mat := (1/40:ℝ) • entryMatrix 8 3 (-3) (-1)
 /-- Final unit torus shape. -/
 def hex : Mat := entryMatrix (√3) 0 0 (2/√3)
 
+/-- Shape defined by `(1-a) • corner + a • hex`. -/
 def shape (a : ℝ) : Mat := (1-a) • corner + a • hex
 
 /-- Torus matrix in variables da/2,db. -/
@@ -82,4 +85,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

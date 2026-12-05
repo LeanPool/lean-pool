@@ -21,17 +21,16 @@ import LeanPool.ExoticFourSphere.Analysis.Fredholm.CompactOperators
 import LeanPool.ExoticFourSphere.Analysis.Fredholm.QuasiIsomorphism
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 
-namespace OAI
-
 /-!
 # Gauge orbit augmentation and Fredholm pair
 -/
+
+namespace ExoticFourSphere
 
 public section
 
 noncomputable section
 
-set_option autoImplicit false
 open scoped Yamabe.NormedInstances
 
 namespace Yamabe.Gauge
@@ -51,7 +50,8 @@ theorem sobolevOrbitDerivative_eq_velocity {x : ConfigurationSpace B m}
     sobolevOrbitDerivative B A m = (configurationAction B m).velocity x := by
   have hB : B.Regular ⊤ := Fact.out
   refine ContinuousLinearMap.ext fun v => HilbertSections.ext fun p => ?_
-  exact (sobolevOrbitDerivative_apply hB hA v p).trans <| Eq.symm <| (congrFun (configurationAction_velocity x v) p).trans (by
+  exact (sobolevOrbitDerivative_apply hB hA v p).trans <| Eq.symm <| (congrFun
+    (configurationAction_velocity x v) p).trans (by
     rw [hx]
     exact Prod.ext rfl (map_zero (Spinor.act (v p))))
 
@@ -64,7 +64,8 @@ theorem compact_velocity_sub_sobolevOrbitDerivative (x : ConfigurationSpace B m)
 
 theorem near_principalPair {q : Equation X} (hq : q.RegularBackground B.rotationBundle)
     (x : ConfigurationSpace B (m+1)) :
-    (Degree.linearization (configurationAction B (m+1)) (monopoleMap B q m) x).AgreeModuloCompact (principalPair B q.solderForm A m) :=
+    (Degree.linearization (configurationAction B (m+1)) (monopoleMap B q m)
+      x).AgreeModuloCompact (principalPair B q.solderForm A m) :=
   ⟨compact_velocity_sub_sobolevOrbitDerivative hA x, compact_fderiv_Q_sub_Principal B m hq hA x⟩
 
 include hθ
@@ -76,9 +77,11 @@ theorem principalPair_compact :
   let q : Equation X := Equation.ordinary B.rotationBundle θ
   have hB : B.Regular ⊤ := Fact.out
   have hq : q.RegularBackground B.rotationBundle := Equation.good_ordinary hB.rotationBundle hθ
-  have hd : Degree.Equivariant (configurationAction B (m+1)) (outputRepresentation B m) (monopoleMap B q m) :=
+  have hd : Degree.Equivariant (configurationAction B (m+1)) (outputRepresentation B m)
+    (monopoleMap B q m) :=
     Q_act B m hq
-  exact (near_principalPair hA hq (0 : ConfigurationSpace B (m+1))).compact (hd.compact (outputRepresentation_good B m) 0)
+  exact (near_principalPair hA hq (0 : ConfigurationSpace B (m+1))).compact (hd.compact
+    (outputRepresentation_good B m) 0)
 
 variable [Boundaryless X]
 
@@ -102,8 +105,10 @@ theorem fredholm_row_velocity (x : ConfigurationSpace B (m+1)) :
 
 omit [Boundaryless X] in
 private theorem quasi_aug :
-    (sobolevAugmentedOperator B θ A m).IsQuasiIso (fullDirac B θ A m) (sobolevDomainIdentification B θ (m+1)) (sobolevTargetIdentification B m) :=
-  .of_bijective (bijective_sobolevDomainIdentification Fact.out hθ) (bijective_sobolevTargetIdentification Fact.out)
+    (sobolevAugmentedOperator B θ A m).IsQuasiIso (fullDirac B θ A m)
+      (sobolevDomainIdentification B θ (m+1)) (sobolevTargetIdentification B m) :=
+  .of_bijective (bijective_sobolevDomainIdentification Fact.out hθ)
+    (bijective_sobolevTargetIdentification Fact.out)
     (fun u => DFunLike.congr_fun (full_aug Fact.out hθ hA) u)
 
 theorem fredholm_sobolevAugmentedOperator :
@@ -113,19 +118,22 @@ theorem fredholm_sobolevAugmentedOperator :
 
 theorem principalPair_good :
     (principalPair B θ A m).IsFredholm :=
-  OperatorPair.isFredholm_of_row (principalPair_compact hθ hA) (fredholm_row_sobolevOrbitDerivative hθ hA) (fredholm_sobolevAugmentedOperator hθ hA)
+  OperatorPair.isFredholm_of_row (principalPair_compact hθ hA)
+    (fredholm_row_sobolevOrbitDerivative hθ hA) (fredholm_sobolevAugmentedOperator hθ hA)
 
 /-- Augmentation formula: gauge quotient virtual dimension equals
 Dirac index of the augmented spec. -/
 theorem index_principalPair :
     (principalPair B θ A m).index = (fullDirac B θ A m).index := by
   calc
-    _ = (sobolevAugmentedOperator B θ A m).index - (Row B θ A m ∘L sobolevOrbitDerivative B A (m+1)).index :=
+    _ = (sobolevAugmentedOperator B θ A m).index - (Row B θ A m ∘L sobolevOrbitDerivative B A
+      (m+1)).index :=
       (principalPair_good hθ hA).index_of_row (fredholm_row_sobolevOrbitDerivative hθ hA)
-    _ = _ := by rw [index_row_sobolevOrbitDerivative hθ hA, sub_zero]; exact (quasi_aug hθ hA).index_eq
+    _ = _ := by rw [index_row_sobolevOrbitDerivative hθ hA, sub_zero]; exact (quasi_aug hθ
+      hA).index_eq
 
 end Yamabe.Gauge
 
 end
 end
-end OAI
+end ExoticFourSphere

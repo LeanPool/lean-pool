@@ -10,16 +10,17 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.CommonExter
 
 /-! Radial changes of coordinates for normalizing the collar radii. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles.CommonExterior
-open GeometricTopology.InvarianceOfDomain Point GeometricTopology.TorusSubdivision GeometricTopology.TorusSubdivision.InitialBand
-open GeometricTopology.TorusEmbedding (TorusParametrization compactify isOpenEmbedding_compactify squareCoordinates)
+open GeometricTopology.InvarianceOfDomain Point GeometricTopology.TorusSubdivision
+  GeometricTopology.TorusSubdivision.InitialBand
+open GeometricTopology.TorusEmbedding (TorusParametrization compactify
+  isOpenEmbedding_compactify squareCoordinates)
 open scoped GeometricTopology.TorusSubdivision GeometricTopology.InvarianceOfDomain.Point OnePoint
 open TowerModel
 
@@ -52,12 +53,14 @@ lemma exists_rescaling (p : 0<r) (q : r<1) (u : 0<d) :
  let k:ℝ≃ₜℝ:=(ContinuousLinearEquiv.smulLeft (R₁:=ℝ)
     (Units.mk0 r⁻¹ (inv_ne_zero p.ne'))).toHomeomorph
  have j(x)(v:k x≤1):⇑(k.trans g)=ᶠ[𝓝 x] k:=
-    (l.germ.filter_mono <| nhds_le_nhdsSet (show k x ∈ (Ioi (1 : ℝ))ᶜ from not_lt.mpr v)).comp_tendsto
+    (l.germ.filter_mono <| nhds_le_nhdsSet (show k x ∈ (Ioi (1 : ℝ))ᶜ from not_lt.mpr
+      v)).comp_tendsto
         (k.continuous.tendsto x)
 
  exact ⟨{
     homeomorph := k.trans g
-    increasingAt := fun x => (DifferentialTopology.IncreasingAt.scale (inv_pos.mpr p) x).join (l.increasingAt _)
+    increasingAt := fun x => (DifferentialTopology.IncreasingAt.scale (inv_pos.mpr p) x).join
+      (l.increasingAt _)
     linearNearZero := j 0 (by exact show r⁻¹*0 ≤ 1 by simp)
     agreesNearRadius := j r (by exact show r⁻¹*r ≤ 1 by simp[p.ne'])
     pos := p
@@ -83,14 +86,19 @@ lemma strictMono : StrictMono f.homeomorph :=
 lemma nonneg {z} (a : 0 ≤ z) : 0 ≤ f.homeomorph z := f.map_zero.ge.trans (f.strictMono.monotone a)
 include f in
 lemma width_pos : 0<d := sub_pos.mp (show 0<d-0 from by
-  have := f.strictMono.lt_iff_lt.mp (show f.homeomorph 1<f.homeomorph (1+d) by norm_num[f.at_one, f.at_endpoint]); linarith)
+  have := f.strictMono.lt_iff_lt.mp (show f.homeomorph 1<f.homeomorph (1+d) by
+    norm_num[f.at_one, f.at_endpoint]); linarith)
 
 lemma smooth : IsDiffeomorphism
-    (Prod.map (DifferentialTopology.radialMap f.homeomorph) (inverseScale d • ·) : ambientSelfMap) := by
- refine IsDiffeomorphism.prodMap (f.radialProfile.diffeo fun p u => ⟨_, (f.strictMono.le_iff_le.mp (show f.homeomorph 0 ≤ f.homeomorph (f.homeomorph.symm p) by
+    (Prod.map (DifferentialTopology.radialMap f.homeomorph) (inverseScale d • ·)
+      : ambientSelfMap) := by
+ refine IsDiffeomorphism.prodMap (f.radialProfile.diffeo fun p u => ⟨_,
+   (f.strictMono.le_iff_le.mp (show f.homeomorph 0 ≤ f.homeomorph (f.homeomorph.symm p) by
         rw[f.map_zero, f.homeomorph.apply_symm_apply]; exact u)),
       (f.homeomorph.apply_symm_apply p).ge⟩)
-      (⟨fun z=>show LocalDiffeoAt ⇑(inverseScale d • (1:ℂ→L[ℝ] ℂ)) z from LocalDiffeoAt.of_iso (SmoothAt.lin (inverseScale d • (1:ℂ→L[ℝ] ℂ)) z) (by rw[differential_lin]; exact iso_smul (iso_one _) (verticalScale_pos f.width_pos).ne'),
+      (⟨fun z=>show LocalDiffeoAt ⇑(inverseScale d • (1:ℂ→L[ℝ] ℂ)) z from LocalDiffeoAt.of_iso
+        (SmoothAt.lin (inverseScale d • (1:ℂ→L[ℝ] ℂ)) z) (by rw[differential_lin]; exact
+        iso_smul (iso_one _) (verticalScale_pos f.width_pos).ne'),
       (ContinuousLinearEquiv.smulLeft (R₁ := ℝ) (M₁ := ℂ)
          (Units.mk0 _ (verticalScale_pos f.width_pos).ne')).bijective⟩)
 
@@ -108,7 +116,8 @@ lemma vertical_bound_iff : ‖(f.radialHomeomorph z).2‖ ≤ 3 ↔ ‖z.2‖ �
  rw[norm_smul_of_nonneg (verticalScale_pos f.width_pos).le, inverseScale, mul_assoc]
  nth_rw 2 [←mul_one (3 : ℝ)]
  rw [mul_le_mul_iff_right₀ (show 0<(3 : ℝ) by norm_num), inv_mul_le_iff₀ f.width_pos, mul_one]
-lemma radial_bound_iff : ‖(f.radialHomeomorph z).1‖<2 ↔‖z.1‖<1 := by rw[norm_fst,←f.at_one, f.strictMono.lt_iff_lt]
+lemma radial_bound_iff : ‖(f.radialHomeomorph z).1‖<2 ↔‖z.1‖<1 := by rw[norm_fst,←f.at_one,
+  f.strictMono.lt_iff_lt]
 
 lemma mem_region_iff : f.radialHomeomorph z ∈ outerRegion ↔ z ∈ closedAnnularBlock r (1+d) d := by
  rw[closedAnnularBlock_iff, closedAnnularBlock_iff, norm_fst, vertical_bound_iff]
@@ -131,7 +140,8 @@ lemma agreesOnCollar : AgreesOnCollar identityChart (f.radialHomeomorph ∘ radi
  rw[comp_apply, comp_apply]
  change z = (DifferentialTopology.radialMap _ (r • z.1), inverseScale d • (inverseScale d)⁻¹ • z.2)
  exact Prod.ext
-   ((radialMap_same (show f.homeomorph ‖r • z.1‖= _ from w)).trans (inv_smul_smul₀ f.pos.ne' _)).symm
+   ((radialMap_same (show f.homeomorph ‖r • z.1‖= _ from w)).trans (inv_smul_smul₀ f.pos.ne'
+     _)).symm
    (smul_inv_smul₀ (verticalScale_pos f.width_pos).ne' _).symm
 end RadialChange
 
@@ -141,4 +151,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

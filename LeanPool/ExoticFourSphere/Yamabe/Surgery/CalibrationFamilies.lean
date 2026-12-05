@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CalibrationData
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Form.ExteriorDerivative
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
-namespace OAI
-
 /-!
 # Regularity of a family of recipes
 
@@ -20,7 +18,8 @@ covariant d of canonical 2-form plus weight correction. All differential
 conditions are only spatial.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.Surgery
 open Manifolds Filter Topology
@@ -35,7 +34,8 @@ variable {P X Y : Type}
 
 /-- Joint smoothness of a family of spatial forms. -/
 @[jet_goal a 2] def SmoothFormFamilyAt {n : ℕ} (a : P → Form X F n) (p : P) (x : X) : Prop :=
-  (((1 : VectorBundle X F).forms n).pull (Prod.snd : P × X → X)).SmoothSectionAt ⊤ (fun z => a z.1 z.2) (p, x)
+  (((1 : VectorBundle X F).forms n).pull (Prod.snd : P × X → X)).SmoothSectionAt ⊤ (fun z =>
+    a z.1 z.2) (p, x)
 
 namespace SignedCalibration
 
@@ -51,7 +51,8 @@ structure FrameIdentities (w : X → SignedCalibration E)
   weight_pos : 0 < (w x).weight
   logDerivative : (w x).logDerivative = Alternating.of1 (diff (fun y => Real.log (w y).weight) x)
   curvature : exteriorDerivative a x = (w x).area
-  frame : w x = ofFrame (e x) (f x) (w x).weight (w x).logDerivative (weightedTorsion e f a (w x).logDerivative x)
+  frame : w x = ofFrame (e x) (f x) (w x).weight (w x).logDerivative (weightedTorsion e f a (w
+    x).logDerivative x)
 
 /-- Local smooth presentation. -/
 structure LocalFrame (w : P → X → SignedCalibration E)
@@ -90,4 +91,4 @@ end Yamabe.Surgery
 
 end
 
-end OAI
+end ExoticFourSphere

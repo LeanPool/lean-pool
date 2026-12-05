@@ -10,8 +10,6 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.ResonanceBasis
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.CharacterIdentities
 import Mathlib.Tactic.Linarith
 
-namespace OAI
-
 /-!
 # Weight support of the soft trilinear form
 
@@ -22,6 +20,8 @@ closed weight halfspace only the zero face can contribute. The balanced
 expansion is also used to identify the only monomial that could contribute
 at a rank-one wall.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.TorusCap.ResonanceSupport
@@ -148,4 +148,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

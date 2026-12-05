@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 public import Mathlib.Analysis.Calculus.MeanValue
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Continue.PathPropagation
 
-namespace OAI
-
 /-!
 Constancy of a map on a convex domain from vanishing of its derivative.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -41,10 +41,10 @@ theorem diffWithin_zero_const {s t : Set E} {f : E → X}
     have e := diffWithin_comp_smoothAt (ht hq.2) hu hj (hf q hq.2)
     rw [hd q hq.2, ContinuousLinearMap.comp_zero, diffWithin_selfModel] at e
     have h :=
-      ((hj.comp_smoothWithin (hf q hq.2)).contDiffWithinAt.differentiableWithinAt (by simp)).hasFDerivWithinAt
+      ((hj.comp_smoothWithin (hf q hq.2)).contDiffWithinAt.differentiableWithinAt (by
+        simp)).hasFDerivWithinAt
     rw [e] at h
     exact h.mono (inter_subset_right.trans ht)
-
   filter_upwards [((hf p hp).mono ht).eventually_leaf,
     inter_mem_nhdsWithin _ (Metric.ball_mem_nhds p hr)] with q hl hq
   rw [inter_comm] at hq
@@ -52,7 +52,8 @@ theorem diffWithin_zero_const {s t : Set E} {f : E → X}
     (C := 0) D (by simp) ⟨Metric.mem_ball_self hr,hp⟩ hq
   rw [zero_mul, norm_le_zero_iff, sub_eq_zero, Function.comp_apply, Function.comp_apply] at e
   have eq : f q = f p := calc
-    _ = inverseCoord (f p) (coord (f p) (f q)) := (inverseCoord_coord (hm hq) (hl (Unparameterized.leaf ..))).symm
+    _ = inverseCoord (f p) (coord (f p) (f q)) := (inverseCoord_coord (hm hq) (hl
+      (Unparameterized.leaf ..))).symm
     _ = f p := by rw [e, inverseCoord_coord_self]
   exact ⟨eq.symm,eq⟩
 
@@ -60,4 +61,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

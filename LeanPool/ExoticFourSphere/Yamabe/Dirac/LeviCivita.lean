@@ -16,11 +16,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionTransport
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Curvature
 
-namespace OAI
-
 /-!
 # Levi-Civita compatibility and curvature
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -57,7 +57,8 @@ theorem LeviCivitaCompatibleWithin.inverse (hlc : LeviCivitaCompatibleWithin rot
   have hQ : (P.push rot).frame x x = 1 := by change rot (P.frame x x) = _; rw [hP, map_one]
   unfold LeviCivitaCompatibleWithin at hlc
   refine DFunLike.ext _ _ fun z ↦ ?_
-  rw [Bundle.covariantDerivativeWithin_inverse hx hs (tangentBundle_frame_self _) hQ hθ.smoothSectionWithin hθ.isInvertible, hlc]
+  rw [Bundle.covariantDerivativeWithin_inverse hx hs (tangentBundle_frame_self _) hQ
+    hθ.smoothSectionWithin hθ.isInvertible, hlc]
   simp
 
 /-- If A induces Levi-Civita, its curvature pushes to Riemann curvature. -/
@@ -73,7 +74,8 @@ theorem curvature_eq
       θ x (θ.metric.curvatureWithin s x u v w) := by
   have htb : (tangentBundle X).Regular 2 := regular_tangentBundle_of_le X le_top
   have h := Bundle.curvatureWithin_parallel hx hs htb.regularWithin (hP.push rot)
-    (Bundle.SmoothFiberMetricWithin.smoothConnectionWithin_leviCivitaWithin 1 (rw_metric ho hθ) hx hs)
+    (Bundle.SmoothFiberMetricWithin.smoothConnectionWithin_leviCivitaWithin 1 (rw_metric ho hθ)
+      hx hs)
     (hA.push rot hx hs (hP.of_le (by decide))) hθ.smoothSectionWithin hlc ![u,v] w
   rw [Bundle.curvatureWithin_push rot hx hs hP hA] at h
   rw [Riemannian.curvatureWithin_apply]
@@ -107,10 +109,11 @@ theorem leviCivitaCompatible_of_push (hfull : OrthogonalAction.FullLieAction G E
     LeviCivitaCompatible ((OrthogonalAction.rot G E).comp r) θ P A := by
   intro x
   exact isLCW_of_push hfull r (mem_univ x) uniqueDiffOnLeaves_univ
-    ((Bundle.RegularWithin.of_le (hP x) le_top).push r) (Solder.RegularWithin.of_le (hθ x) le_top) (congrFun hA x)
+    ((Bundle.RegularWithin.of_le (hP x) le_top).push r) (Solder.RegularWithin.of_le (hθ x)
+      le_top) (congrFun hA x)
 
 end Yamabe.Dirac
 
 end
 end
-end OAI
+end ExoticFourSphere

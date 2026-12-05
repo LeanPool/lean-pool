@@ -11,17 +11,17 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.TowerModel.
 Realizing a tower as an iterated torus cut by fitting its successors in disjoint neighborhoods.
 -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles.TowerModel
 open GeometricTopology (CircleHomeomorphism SquareBoundary CompactGraph Plane)
 open GeometricTopology.TorusSubdivision
-open GeometricTopology.TorusEmbedding (circleEquiv squareHomeomorph radialPoint TorusParametrization UnitCircle circleCoord polarPoint)
+open GeometricTopology.TorusEmbedding (circleEquiv squareHomeomorph radialPoint
+  TorusParametrization UnitCircle circleCoord polarPoint)
 open GeometricTopology.TorusCompression (AdmitsAngularControl HasPlugs Cut attachingImage)
 open GeometricTopology.TorusInsertion
 open scoped ContDiff
@@ -45,14 +45,17 @@ abbrev IsRealization (x : Tower) (l : List StageType) (n : ℕ) (p : TorusParame
     (U : Set complexTwoSpace) : Prop :=
     ∃ h : CoreTower x l, Nonempty (StageRealization p U h.tower.support n)
 
-variable {m v : StageType} {n : ℕ} {l d : List StageType} {r : TowerStage m} {a : r.Outlet → Tower} {δ ρ : ℝ}
+variable {m v : StageType} {n : ℕ} {l d : List StageType} {r : TowerStage m} {a : r.Outlet →
+  Tower} {δ ρ : ℝ}
 variable (k : Successors a l δ)
 
 lemma exists_disjoint_outlet_neighborhoods (p : Realizable (attach r a) U) :
- ∃ N : r.surface.Outlet → Set complexTwoSpace, (∀ i, IsOpen (N i) ∧ (k.trimmedTowers i).support ⊆ N i ∧ N i ⊆ U) ∧
+ ∃ N : r.surface.Outlet → Set complexTwoSpace, (∀ i, IsOpen (N i) ∧
+   (k.trimmedTowers i).support ⊆ N i ∧ N i ⊆ U) ∧
             Pairwise (Disjoint on N) :=
   Tower.exists_disjoint_neighborhoods p.openSet (fun _ => (Tower.compact_support _).isClosed)
-     (fun i => (k.move i).support_subset.trans ((k.inside i).trans p.interiorSubset)) k.pairwise_disjoint_children
+     (fun i => (k.move i).support_subset.trans ((k.inside i).trans p.interiorSubset))
+       k.pairwise_disjoint_children
 
 variable {N : r.surface.Outlet → Set complexTwoSpace}
 
@@ -65,7 +68,8 @@ lemma realizable_complement (i : r.surface.Outlet) (o : IsOpen V)
      fun _ j => ⟨h j.1, disjoint_right.mp (k.off i) j⟩,?_⟩
  intro x u
  filter_upwards [(k.ready i).sideCondition _ u, (k.move i).finalBoundary.compactOpenNhds u,
-    ((k.trimmedTowers i).attachingBoundary.diffeoOn.smoothAt _ u).continuousAt.eventually (o.eventually_mem
+    ((k.trimmedTowers i).attachingBoundary.diffeoOn.smoothAt _ u).continuousAt.eventually
+      (o.eventually_mem
       (h ((k.trimmedTowers i).inlet_subset (mem_image_of_mem _ u))))] with y e f b
  exact ⟨fun j => e.mp (fun d => j.2 (f ▸ d)), fun q => ⟨b, f ▸ e.mpr q⟩⟩
 
@@ -107,7 +111,8 @@ theorem exists_successor_neighborhoods (u : Realizable (attach r a) U)
     (b :∀ i, (a i).HasLevels (v::l)) :
    ∀ᶠδ in 𝓝[>] 0,∃(k:Successors a (v::l) δ), ∃N, OutletNeighborhoods k U N:=by
  filter_upwards[exists_successors a u.admissible b,
-    (eventually_fitsIn r.surface u.openSet u.inward (r.surface_interior_subset.trans ((Tower.stageInterior_subset a).trans u.interiorSubset))).filter_mono nhdsWithin_le_nhds]
+    (eventually_fitsIn r.surface u.openSet u.inward (r.surface_interior_subset.trans
+      ((Tower.stageInterior_subset a).trans u.interiorSubset))).filter_mono nhdsWithin_le_nhds]
     with δ k f
  obtain ⟨k⟩ := k
  obtain ⟨N, g, y⟩ := exists_disjoint_outlet_neighborhoods k u
@@ -127,15 +132,18 @@ theorem realize_successor {j} (k : Successors a (v::(d++terminalPattern)) δ)
     (g : StageOutlets k ρ N)
     (pm : CollarAgreement p r.surface.attachingBoundary.chart δ)
     (u : DepthChange m n j)
-    (h :∀ i, IsRealization (k.trimmedTowers i) (v::d) n (g.collars i) (availableNeighborhood r N δ i)) :
+    (h :∀ i, IsRealization (k.trimmedTowers i) (v::d) n (g.collars i) (availableNeighborhood r N
+      δ i)) :
     IsRealization (attach r a) (m::v::d) j p U := by
  choose y hy using h
  let c : StageChart r.surface p g.radii g.collars := ⟨k.regularChart, pm, g.targetFit⟩
  let A := realizedCut c (untwisted_of_plain r)
  have L : CutNeighborhoods A U N := ⟨t.subset, g.contained, t.isOpen, t.disjoint⟩
- have Z (i) : StageRealization (A.childEmbeddings i) (N i \ A.K) (y i).tower.support n := (hy i).some
+ have Z (i) : StageRealization (A.childEmbeddings i) (N i \ A.K) (y i).tower.support n :=
+   (hy i).some
  obtain ⟨G, x⟩ := k.exists_supported_core y
- have a : Nonempty (StageRealization p U (k.retainedSkeleton y) j) := glue_realizations Z L (core_subset_neighborhood _ k.ready)
+ have a : Nonempty (StageRealization p U (k.retainedSkeleton y) j) :=
+   glue_realizations Z L (core_subset_neighborhood _ k.ready)
     (c.edge_disjoint_core k.ready) (t.fits _ pm) ?cost ?w ?v
  exact ⟨_, a.some.restrict_protected x⟩
  case cost =>
@@ -146,7 +154,8 @@ theorem realize_successor {j} (k : Successors a (v::(d++terminalPattern)) δ)
   intro i
   apply (c.surfaceWithCollars_scaledBoundary k.ready i).trans
   refine Subset.trans ?_ (y i).tower.inlet_subset
-  rw[(y i).compatible.framedCircle_image_eq, FramedCircle.support, (k.move i).finalBoundary.image_attachingCircle_eq]
+  rw[(y i).compatible.framedCircle_image_eq, FramedCircle.support,
+    (k.move i).finalBoundary.image_attachingCircle_eq]
   exact .rfl
 
  case v =>
@@ -168,15 +177,19 @@ theorem realize_terminal_stage (fern : CompressionCriterion)
         modelCollar A.K (N i) SupportsTower (g.collars i) P := by
    have f := t.realizable_localBox k i
    obtain ⟨x, h, b, y, v, w, l⟩ :=
-      (k.ok i).inessentialNeighborhood_truncate (show (k.trimmedTowers i).HasLevels (paddedPattern []++[.partiallyCapped]) from k.high i) (by simp)
+      (k.ok i).inessentialNeighborhood_truncate (show (k.trimmedTowers i).HasLevels
+        (paddedPattern []++[.partiallyCapped]) from k.high i) (by simp)
          (t.isOpen i) (t.containsTower i)
-   have z : AgreesOnCollar (g.collars i) x.attachingBoundary.chart := ((g.sourceFit i).agreesOnCollar g.radii.2.1).transfer b
+   have z : AgreesOnCollar (g.collars i) x.attachingBoundary.chart :=
+     ((g.sourceFit i).agreesOnCollar g.radii.2.1).transfer b
    have ss : x.interiorSupport ⊆ availableNeighborhood r N δ i := w.trans f.interiorSubset
    have off : Disjoint (thickenedImage r.surface δ) x.interiorSupport := (k.off i).mono_right w
-   have sub : collaredSupport (g.collars i) x ⊆ N i := union_subset (g.contained i) (v.trans (t.containsTower i))
+   have sub : collaredSupport (g.collars i) x ⊆ N i := union_subset (g.contained i) (v.trans
+     (t.containsTower i))
    refine ⟨_, sub,?_, fern (t.isOpen i) h z sub (off.mono_left (A.final_le i)) l,?_⟩
    · rw [TowerModel.support_eq_roots_union z, disjoint_union_right]
-     exact ⟨(no_image _ c.regularChart).symm.mono_right (c.retract_base _), off.mono_left (surface_subset_neighborhood ..)⟩
+     exact ⟨(no_image _ c.regularChart).symm.mono_right (c.retract_base _),
+       off.mono_left (surface_subset_neighborhood ..)⟩
    intro S o d
    obtain ⟨B, u, r, a⟩ := fits_near_skeleton h ⟨_, y⟩ z ss f.openSet (g.fits i) o d
    exact ⟨B, u, r, disjoint_left.mpr fun _ j => (a j).2⟩
@@ -204,11 +217,13 @@ inductive RealizesDepth : List StageType → ℕ → Prop
 /-- Realization of a tower at the prescribed depth under the compression criterion. -/
 theorem exists_realization_at_depth (fern : CompressionCriterion) (a : RealizesDepth l n)
     (b : Realizable x U) (g : x.HasLevels (l++terminalPattern)) :
-   ∀ᶠδ in 𝓝[>] 0, ∀p:TorusParametrization,CollarAgreement p x.attachingBoundary.chart δ → IsRealization x l n p U:=by
+   ∀ᶠδ in 𝓝[>] 0, ∀p:TorusParametrization,CollarAgreement p x.attachingBoundary.chart δ →
+     IsRealization x l n p U:=by
  induction a generalizing x U with
  | last =>
     obtain ⟨r, y, rfl, e⟩ := Tower.exists_attachment_of_depth_cons g
-    filter_upwards [exists_successor_neighborhoods (v :=.uncapped) (l :=[.uncapped,.partiallyCapped,.partiallyCapped,.partiallyCapped]) b e]
+    filter_upwards [exists_successor_neighborhoods (v :=.uncapped) (l
+      :=[.uncapped,.partiallyCapped,.partiallyCapped,.partiallyCapped]) b e]
        with δ h
     obtain ⟨k, u, L⟩ := h
     obtain ⟨ρ, ⟨j⟩⟩ := (eventually_exists_presentation k L).exists
@@ -229,4 +244,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

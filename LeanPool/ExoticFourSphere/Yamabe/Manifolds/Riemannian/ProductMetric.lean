@@ -14,8 +14,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Bundle
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.CovariantDerivative
 
-namespace OAI
-
 /-!
 # Product metrics
 
@@ -23,6 +21,8 @@ The projection differentials are parallel: their second fundamental forms
 are symmetric, and skew when combined via product metric compatibility.
 Hence they intertwine the curvature tensors.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -32,7 +32,6 @@ namespace Yamabe.Manifolds
 open Filter Set Topology
 open scoped Yamabe.NormedInstances
 
-set_option autoImplicit false
 
 variable {X : Type*} [TopologicalSpace X] [Space X]
   {E : Type*} [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -49,7 +48,8 @@ variable [RegularModel X ⊤] [RegularModel Y ⊤] [FiniteDimensional ℝ E] [Fi
 private abbrev secondFundamentalForm (g : Riemannian X) (h : Riemannian Y) (f : X → Y)
     (s : Set X) (t : Set Y) (x : X) :=
   ((tangentBundle X).hom ((tangentBundle Y).pull f)).covariantDerivativeWithin
-    ((g.leviCivitaWithin s).hom (Connection.pullWithin f s (h.leviCivitaWithin t))) (diffWithin f s) s x
+    ((g.leviCivitaWithin s).hom (Connection.pullWithin f s (h.leviCivitaWithin t))) (diffWithin
+      f s) s x
 
 private lemma covDeriv_pullbackMetric {f : X → Y}
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (ht : UniqueDiffOnLeaves t)
@@ -57,7 +57,8 @@ private lemma covDeriv_pullbackMetric {f : X → Y}
     (hg : g.SmoothMetricWithin 1 s x) (hh : h.SmoothMetricWithin 1 t (f x)) :
     (tangentBundle X).gram.SmoothSectionWithin 1 (h.pullWithin f s) s x ∧
     (∀ u v, secondFundamentalForm g h f s t x u v = secondFundamentalForm g h f s t x v u) ∧
-    (∀ u v w, (tangentBundle X).gram.covariantDerivativeWithin (g.leviCivitaWithin s).gram (h.pullWithin f s) s x u v w =
+    (∀ u v w, (tangentBundle X).gram.covariantDerivativeWithin (g.leviCivitaWithin s).gram
+      (h.pullWithin f s) s x u v w =
       h (f x) (secondFundamentalForm g h f s t x u v) (diffWithin f s x w) +
       h (f x) (secondFundamentalForm g h f s t x u w) (diffWithin f s x v)) := by
   have hx' := hm.self_of_nhdsWithin hx
@@ -66,12 +67,15 @@ private lemma covDeriv_pullbackMetric {f : X → Y}
   have hv := hf.smoothSectionWithin_diffWithin (m := 1) le_rfl hx hs
   refine ⟨hh'.smoothSectionWithin.gram_pull hv, ?_, ?_⟩
   · intro u v
-    rw [secondFundamentalForm, ← sub_eq_zero, Bundle.covariantDerivativeWithin_diffWithin_asymm _ _ hx hs hf (hh.leviCivitaWithin_symm hx' ht),
+    rw [secondFundamentalForm, ← sub_eq_zero, Bundle.covariantDerivativeWithin_diffWithin_asymm
+      _ _ hx hs hf (hh.leviCivitaWithin_symm hx' ht),
       hg.leviCivitaWithin_symm hx hs, sub_self, map_zero]
   intro u v w
-  have e := Bundle.covariantDerivativeWithin_gram_pull hx hs (tangentBundle_frame_self x) (tangentBundle_frame_self (f x)) hh'.smoothSectionWithin hv
+  have e := Bundle.covariantDerivativeWithin_gram_pull hx hs (tangentBundle_frame_self x)
+    (tangentBundle_frame_self (f x)) hh'.smoothSectionWithin hv
     (g.leviCivitaWithin s) (Connection.pullWithin f s (h.leviCivitaWithin t)) u v w
-  rw [Bundle.gram_parallel_pullWithin hx hs ht hf' hm hh.smoothSectionWithin (hh.leviCivitaWithin_metric hx' ht),
+  rw [Bundle.gram_parallel_pullWithin hx hs ht hf' hm hh.smoothSectionWithin
+    (hh.leviCivitaWithin_metric hx' ht),
     zero_apply, zero_apply, zero_apply, zero_add, hh'.isGram.symm (diffWithin f s x v)] at e
   exact e
 
@@ -99,7 +103,8 @@ private lemma parallel_projs
         diffWithin_prod1 hz hr, diffWithin_prod2 hz hr]
     rfl
   have he' := hc.leviCivitaWithin_metric hz hr
-  rw [Bundle.covariantDerivativeWithin_congr hz rfl he, Bundle.covariantDerivativeWithin_add hz hr vg vh] at he'
+  rw [Bundle.covariantDerivativeWithin_congr hz rfl he, Bundle.covariantDerivativeWithin_add hz
+    hr vg vh] at he'
 
   -- Symmetry/skew argument for the pair of second fundamental forms.
   let J := secondFundamentalForm (g.cross h) g Prod.fst (s ×ˢ t) s (x,y)
@@ -175,7 +180,8 @@ lemma scalarWithin_cross
 
 lemma scalar_cross (hg : g.SmoothMetricAt 2 x) (hh : h.SmoothMetricAt 2 y) :
     (g.cross h).scalar (x,y) = g.scalar x + h.scalar y := by
-  have e := scalarWithin_cross (mem_univ _) (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ hg hh
+  have e := scalarWithin_cross (mem_univ _) (mem_univ _) uniqueDiffOnLeaves_univ
+    uniqueDiffOnLeaves_univ hg hh
   rw [univ_prod_univ] at e
   exact e
 
@@ -187,4 +193,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

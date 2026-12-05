@@ -11,8 +11,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Continue.PathPropagation
 import Mathlib.Tactic.Group
 
-namespace OAI
-
 /-!
 # Smooth dependence of parallel transport
 
@@ -24,6 +22,8 @@ in terms of `Velocity.Solver.endpoint`, smooth in the Banach space of
 continuous paths. The argument works even for extendible smoothness
 on arbitrary parameter spaces.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -145,7 +145,8 @@ private theorem pair_loc (h : P.TransportFamily n A γ s S I)
     exact K.smoothAt.of_le le_top
   have hm : ∀ᶠ z in 𝓝[S ×ˢ I] (p,a), w z ∈ K.velocities :=
     hw.continuousWithinAt (by rw [hw0]; exact K.mem_nhds_zero)
-  have hloc := (((h.eventually_smoothFrameWithin hp ha).and (h.eventually_smoothFrameWithin_ray hp ha)).and
+  have hloc := (((h.eventually_smoothFrameWithin hp ha).and (h.eventually_smoothFrameWithin_ray
+    hp ha)).and
     ((hv.eventually.and hk.eventually).and hm))
   filter_upwards [self_mem_nhdsWithin, eventual_seg ha hc hloc] with b hb hb'
   rcases eq_or_ne a b with rfl | hne
@@ -172,12 +173,14 @@ private theorem pair_loc (h : P.TransportFamily n A γ s S I)
       (fun t ht => (hq' t ht).1.2) ?_ (hq' b right_mem_uIcc).2.2
     intro t ht
     have hvq : SmoothWithin n (v q) (uIcc a b) t :=
-      SmoothWithin.comp (f := fun t => (q,t)) (hq' t ht).2.1.1 (smoothWithin_const.prodMk smoothWithin_id)
+      SmoothWithin.comp (f := fun t => (q,t)) (hq' t ht).2.1.1 (smoothWithin_const.prodMk
+        smoothWithin_id)
         (fun _ ht => ⟨hq, hc.ordConnected.uIcc_subset ha hb ht⟩)
     exact hvq.continuousWithinAt
   exact hw'.congr_of_eventuallyEq he (he.self_of_nhdsWithin hp)
 
-theorem smoothBundleMapOn_parallelTransportAlong (h : P.TransportFamily n A γ s S I) (hc : Convex ℝ I)
+theorem smoothBundleMapOn_parallelTransportAlong (h : P.TransportFamily n A γ s S I) (hc
+  : Convex ℝ I)
     {a b : ℝ} (ha : a ∈ I) (hb : b ∈ I) :
     (P.pull (fun q => γ q a)).SmoothBundleMapOn (P.pull (fun q => γ q b)) n
       (fun q => P.parallelTransportAlong (A q) (γ q) a b) S := by
@@ -188,7 +191,8 @@ theorem smoothBundleMapOn_parallelTransportAlong (h : P.TransportFamily n A γ s
   refine Continue.pairs hc.isPreconnected (R := RegularPair P n A γ S p)
     ?_ ?_ ha hb
   · intro a ha b hb c hc' hab hbc
-    have e := fun q hq => ((h.admissiblePath (p := q) hq).parallelTransportAlong_trans hc ha hb hc').symm
+    have e := fun q hq => ((h.admissiblePath (p := q) hq).parallelTransportAlong_trans hc ha hb
+      hc').symm
     exact (SmoothBundleMapWithin.mul hbc hab).congr e (e p hp)
   · intro a ha
     filter_upwards [h.pair_loc hc hu hp ha, self_mem_nhdsWithin] with b hab hb
@@ -198,7 +202,8 @@ theorem smoothBundleMapOn_parallelTransportAlong (h : P.TransportFamily n A γ s
 theorem smoothBundleMapOn_parallelTransport (h : P.TransportFamily n A γ s S (Icc 0 1)) :
     (P.pull (fun q => γ q 0)).SmoothBundleMapOn (P.pull (fun q => γ q 1)) n
       (fun q => P.parallelTransport (A q) (γ q)) S :=
-  h.smoothBundleMapOn_parallelTransportAlong (convex_Icc ..) (left_mem_Icc.mpr zero_le_one) (right_mem_Icc.mpr zero_le_one)
+  h.smoothBundleMapOn_parallelTransportAlong (convex_Icc ..) (left_mem_Icc.mpr zero_le_one)
+    (right_mem_Icc.mpr zero_le_one)
 
 theorem smoothBundleMapOn_parallelTransportAlong_var (h : P.TransportFamily n A γ s S I)
     (hc : Convex ℝ I)
@@ -263,4 +268,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

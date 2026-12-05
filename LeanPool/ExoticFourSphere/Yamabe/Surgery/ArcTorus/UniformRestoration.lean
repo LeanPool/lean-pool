@@ -5,6 +5,7 @@ Authors: OpenAI
 -/
 module
 
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ArcTorus.RestorationBand
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockGeometry.Compatibility
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockGeometry.Existence
@@ -21,8 +22,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalDifferential
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductDifferential
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.ArcTorus.RestorationCollar
 
-namespace OAI
-
 /-!
 # The arc band restored
 
@@ -32,6 +31,8 @@ On both sides of each join, use the slow collar recipe in join
 coordinates. We verify that this gives ambient germs on the whole
 closed block. We also extract the new band formula for the arc twist.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -51,7 +52,8 @@ theorem join_factor (b j) : joinMap b j = xMap b ∘ strip j := by
   cases b <;> rfl
 
 theorem localDiffeomorphismAt_strip (j) (hz : z ∈ joinBox) : LocalDiffeomorphismAt ⊤ (strip j) z :=
-  LocalDiffeomorphismAt.prodMap LocalDiffeomorphismAt.id (Pants.cuff_invLocalDiffeomorphismAt j.1 hz.2).localDiffeomorphismAt
+  LocalDiffeomorphismAt.prodMap LocalDiffeomorphismAt.id (Pants.cuff_invLocalDiffeomorphismAt
+    j.1 hz.2).localDiffeomorphismAt
 
 theorem localDiffeomorphismAt_reorder (b z) : LocalDiffeomorphismAt ⊤ (reorder b) z := by
   cases b
@@ -65,7 +67,8 @@ theorem diff_reorder_false (z) :
 
 theorem localDiffeomorphismAt_join (b j) (hz : z ∈ joinBox) : LocalDiffeomorphismAt ⊤
     (joinMap b j) z :=
-  LocalDiffeomorphismAt.comp (localDiffeomorphismAt_sectorMap _ (reorder_box _ hz)) (localDiffeomorphismAt_reorder _ _)
+  LocalDiffeomorphismAt.comp (localDiffeomorphismAt_sectorMap _ (reorder_box _ hz))
+    (localDiffeomorphismAt_reorder _ _)
 
 theorem invert_join (b j) (hz : z ∈ joinBox) : (diff (joinMap b j) z).IsInvertible :=
   ⟨((localDiffeomorphismAt_join b j hz).of_le le_top).diffEquiv, rfl⟩
@@ -74,7 +77,8 @@ theorem invert_join (b j) (hz : z ∈ joinBox) : (diff (joinMap b j) z).IsInvert
 theorem strip_iff (b j) (hz : z ∈ joinBox) (w : BlockFamily) (D : ℝ)
     (f g : SurfaceCalibration (ℝ × ℝ)) :
     SignedCalibration.pullFamily (xMap b) w D (strip j z) = SurfaceCalibration.prod f g ↔
-      SignedCalibration.pullFamily (joinMap b j) w D z = SurfaceCalibration.prod f (g.pull (diff (Pants.cuff j.1) z.2)) := by
+      SignedCalibration.pullFamily (joinMap b j) w D z = SurfaceCalibration.prod f (g.pull (diff
+        (Pants.cuff j.1) z.2)) := by
   have hs := (localDiffeomorphismAt_strip j hz).of_le (show (1:ℕ∞) ≤ ⊤ from le_top)
   have hx : LocalDiffeomorphismAt ⊤ (xMap b) (strip j z) := by
     cases b
@@ -82,10 +86,12 @@ theorem strip_iff (b j) (hz : z ∈ joinBox) (w : BlockFamily) (D : ℝ)
     · exact localDiffeomorphismAt_firstMap _ hz.1
   have hd : diff (strip j) z =
       (ContinuousLinearMap.id ℝ (ℝ×ℝ)).prodMap (diff (Pants.cuff j.1) z.2) := by
-    have h := ((Pants.cuff_invLocalDiffeomorphismAt j.1 hz.2).of_le (show (1:ℕ∞) ≤ ⊤ from le_top)).smoothAt
+    have h := ((Pants.cuff_invLocalDiffeomorphismAt j.1 hz.2).of_le (show (1:ℕ∞)
+      ≤ ⊤ from le_top)).smoothAt
     rw [strip, diff_prodMap smoothAt_id h, diff_id]
   unfold SignedCalibration.pullFamily SignedCalibration.pullField
-  rw [join_factor, diff_comp (hx.of_le le_top).smoothAt hs.smoothAt, Function.comp_apply, SignedCalibration.pull_comp]
+  rw [join_factor, diff_comp (hx.of_le le_top).smoothAt hs.smoothAt, Function.comp_apply,
+    SignedCalibration.pull_comp]
   have hi : (diff (strip j) z).IsInvertible := ⟨hs.diffEquiv, rfl⟩
   have eq : (SurfaceCalibration.prod f g).pull (diff (strip j) z) =
       SurfaceCalibration.prod f (g.pull (diff (Pants.cuff j.1) z.2)) := by
@@ -95,10 +101,13 @@ theorem strip_iff (b j) (hz : z ∈ joinBox) (w : BlockFamily) (D : ℝ)
 
 theorem sector_join (b j) (hz : z ∈ joinBox) (w : BlockFamily) (D : ℝ) :
     SignedCalibration.pullFamily (joinMap b j) w D z =
-      (SignedCalibration.pullFamily (sectorMap (joinSector b j)) w D (reorder b z)).pull (diff (reorder b) z) := by
+      (SignedCalibration.pullFamily (sectorMap (joinSector b j)) w D (reorder b z)).pull (diff
+        (reorder b) z) := by
   unfold SignedCalibration.pullFamily SignedCalibration.pullField
-  rw [joinMap, diff_comp ((localDiffeomorphismAt_sectorMap _ (reorder_box b hz)).of_le le_top).smoothAt
-      ((localDiffeomorphismAt_reorder b z).of_le le_top).smoothAt, Function.comp_apply, SignedCalibration.pull_comp]
+  rw [joinMap, diff_comp ((localDiffeomorphismAt_sectorMap _ (reorder_box b hz)).of_le
+    le_top).smoothAt
+      ((localDiffeomorphismAt_reorder b z).of_le le_top).smoothAt, Function.comp_apply,
+        SignedCalibration.pull_comp]
 
 variable {S R δ : ℝ}
 
@@ -171,11 +180,13 @@ theorem out_germ (w : BlockFamily) {y} (hy : y ∉ touched S R) :
 
 theorem overlay_zone (w : BlockFamily) (b j D) (hz : z ∈ zone S R) :
     SignedCalibration.pullFamily (joinMap b j) (overlay S R w) D z = collar S R z := by
-  rw [SignedCalibration.pullFamily, SignedCalibration.pullField, overlay, ite_eq_left (zone_touched b j hz)]
+  rw [SignedCalibration.pullFamily, SignedCalibration.pullField, overlay,
+    ite_eq_left (zone_touched b j hz)]
   refine Classical.epsilon_spec (p := fun v => ∀ b' j' t, t ∈ zone S R →
     joinMap b' j' t = joinMap b j z →
     SignedCalibration.pull (diff (joinMap b' j') t) v = collar S R t) ?_ b j z hz rfl
-  obtain ⟨v, hv⟩ := (SignedCalibration.pull_bijective (invert_join b j (room.box hz))).2 (collar S R z)
+  obtain ⟨v, hv⟩ := (SignedCalibration.pull_bijective (invert_join b j (room.box hz))).2 (collar
+    S R z)
   refine ⟨v, ?_⟩
   intro b' j' t ht he
   obtain ⟨rfl, rfl, rfl⟩ := joinMap_injective (room.box ht) (room.box hz) he
@@ -185,14 +196,16 @@ theorem overlay_zone (w : BlockFamily) (b j D) (hz : z ∈ zone S R) :
 agrees as an ambient germ. -/
 theorem overlay_germ (band : PreBand S R w) (b j)
     (hz : z ∈ zone S R) (hp : 0 ≤ z.2.1) :
-    ∀ᶠ t in 𝓝 z, ∀ D, SignedCalibration.pullFamily (joinMap b j) (overlay S R w) D t = collar S R t := by
+    ∀ᶠ t in 𝓝 z, ∀ D, SignedCalibration.pullFamily (joinMap b j) (overlay S R w) D t
+      = collar S R t := by
   have hb := room.box hz
   have hc : ContinuousAt (fun t : CornerCoord => t.1.1) z := by fun_prop
   filter_upwards [old_base band b j hb hz.1 hp, (CornerCoord.isOpen_box _).mem_nhds hb,
     hc.eventually (eventually_gt_nhds (active_pos hz.1))] with t he hb' hx D
   by_cases ht : t ∈ zone S R
   · exact room.overlay_zone _ _ _ _ ht
-  · rw [room.collar_off hx ht, SignedCalibration.pullFamily, SignedCalibration.pullField, overlay_out _ _ (room.outside hb' ht)]
+  · rw [room.collar_off hx ht, SignedCalibration.pullFamily, SignedCalibration.pullField,
+    overlay_out _ _ (room.outside hb' ht)]
     exact he D
 
 /-! ### Reading off the restored band -/
@@ -270,7 +283,8 @@ theorem reflJoin_jet (z) :
     rfl
   rw [he]
   have h := (invLocalDiffeomorphismAt_mirror e z.2).of_le (show (1:ℕ∞) ≤ ⊤ from le_top)
-  refine ⟨(LocalDiffeomorphismAt.prodMap LocalDiffeomorphismAt.id h.localDiffeomorphismAt).smoothAt, fun v => ?_⟩
+  refine ⟨(LocalDiffeomorphismAt.prodMap LocalDiffeomorphismAt.id
+    h.localDiffeomorphismAt).smoothAt, fun v => ?_⟩
   rw [diff_prodMap smoothAt_id h.smoothAt, diff_id]
   change (v.1, diff (mirror e) z.2 v.2) = _
   rw [diff_mirror, hs, Int.cast_one, neg_one_mul]
@@ -348,7 +362,8 @@ theorem MotionBound.transition (pace : MotionBound K η S R)
   have ht' : reflJoin t ∈ joinBox := ⟨ht.1, (abs_neg _).trans_lt ht.2⟩
   apply SignedCalibration.pull_injective (invert_join false j ht)
   rw [pull_square ((localDiffeomorphismAt_join false j ht).of_le le_top).smoothAt
-      ((localDiffeomorphismAt_join true j ht').of_le le_top).smoothAt (hs'.of_le le_top).smoothAt he, pullB D]
+      ((localDiffeomorphismAt_join true j ht').of_le le_top).smoothAt (hs'.of_le
+        le_top).smoothAt he, pullB D]
   exact (pace.reflected hx
     (ht.2.le.trans (by norm_num [Klein.width])) _ (reflJoin_jet t).2).trans (pullA D).symm
 
@@ -382,7 +397,8 @@ theorem MotionBound.hardy_zone (pace : MotionBound K η S R) (w : BlockFamily) (
   have h := pace.overlay_zone w b j D hz
   have h1 := pace.axis_fst hz
   have h2 := pace.axis_snd hz
-  refine HardyPoint.mono ?_ (show 1000 * (2*K) ≤ restorationBound K by unfold restorationBound; linarith only [hk])
+  refine HardyPoint.mono ?_ (show 1000 * (2*K) ≤ restorationBound K by unfold restorationBound;
+    linarith only [hk])
   cases b
   case true =>
     rw [← h] at h1 h2
@@ -455,7 +471,8 @@ theorem weaken {D x} (h : BoundsAt B C w D x) (hb : 1 ≤ B)
 
 theorem MotionBound.transfer (pace : MotionBound K η S R)
     (hb : 1 ≤ B) (pack : UniformBounds B C η S R r w) (band : PreBand S R w) :
-    UniformBounds (max B K) (max C (restorationBound K)) η S R (min r Klein.width) (overlay S R w) := by
+    UniformBounds (max B K) (max C (restorationBound K)) η S R (min r Klein.width) (overlay S R
+      w) := by
   constructor
   · intro D x hc
     by_cases ht : x ∈ touched S R
@@ -477,7 +494,8 @@ theorem MotionBound.transfer (pace : MotionBound K η S R)
     obtain ⟨h2r, h2b⟩ := lt_min_iff.mp h2.2
     have hz : z ∈ joinBox :=
       ⟨(abs_of_nonneg h1.1).trans_lt h1b, (abs_of_nonneg h2.1).trans_lt h2b⟩
-    rw [SignedCalibration.pullFamily, SignedCalibration.pullField, overlay_out _ _ (pace.exceptional he hz)]
+    rw [SignedCalibration.pullFamily, SignedCalibration.pullField,
+      overlay_out _ _ (pace.exceptional he hz)]
     exact pack.exceptional D he ⟨h1.1,h1r⟩ ⟨h2.1,h2r⟩
 
 end Yamabe.Surgery.ArcTorus.Restoration
@@ -507,4 +525,4 @@ end Yamabe.Surgery.ArcTorus.Restoration
 
 end
 
-end OAI
+end ExoticFourSphere

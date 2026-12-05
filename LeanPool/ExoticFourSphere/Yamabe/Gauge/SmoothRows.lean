@@ -8,10 +8,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.Gauge.InteriorRegularity
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.OrbitRegularization
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.FredholmAugmentation
 
-namespace OAI
+/-!
+# Gauge: Smooth Rows
+-/
+
+namespace ExoticFourSphere
 
 public noncomputable section
-set_option autoImplicit false
 open scoped Yamabe.NormedInstances
 namespace Yamabe.Gauge.Regularity
 open Manifolds Sobolev Monopole Filter Topology
@@ -22,7 +25,8 @@ variable [CompactSpace X]
   {q : Equation X} {A : Connection X AdjointGaugeGroup}
 
 /-- The smooth subspace of the row target. -/
-@[expose] def smoothRows (B : Bundle X SpinGaugeGroup) (m : ℕ) : Submodule ℝ (B.gaugeAlgebraBundle.SobolevSections m) where
+@[expose] def smoothRows (B : Bundle X SpinGaugeGroup) (m : ℕ) : Submodule ℝ
+  (B.gaugeAlgebraBundle.SobolevSections m) where
   carrier := {y | B.gaugeAlgebraBundle.SmoothSection ⊤ y.val}
   zero_mem' := Bundle.smoothSection_zero
   add_mem' := fun h k => Bundle.SmoothSection.add h k
@@ -41,7 +45,8 @@ theorem row_mem (hq : q.RegularBackground B.rotationBundle)
   have hs : B.configDifferences.SmoothSection ⊤ x.val := by
     simpa [config_eq] using hx.sub (xSm_referenceConfig B)
   change B.gaugeAlgebraBundle.SmoothSection ⊤ (Row B q.solderForm A m x).val
-  rw [show (Row B q.solderForm A m x).val = row B q.solderForm A x.val from funext (Row_apply hB (solder hq) hA x)]
+  rw [show (Row B q.solderForm A m x).val = row B q.solderForm A x.val from funext (Row_apply hB
+    (solder hq) hA x)]
   exact fun p => (isOp_row hB (solder hq) hA).smooth (hs p)
 
 theorem zero_act (hq : q.RegularBackground B.rotationBundle) {x : ConfigurationSpace B (m+1)}
@@ -54,4 +59,4 @@ end Yamabe.Gauge.Regularity
 
 end
 
-end OAI
+end ExoticFourSphere

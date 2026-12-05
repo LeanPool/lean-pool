@@ -17,8 +17,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Degree.SliceOrientation
 import LeanPool.ExoticFourSphere.Yamabe.Cohomology.PoincareDuality
 import LeanPool.ExoticFourSphere.Yamabe.Cohomology.SupportedHomotopy
 
-namespace OAI
-
 /-!
 # Invariance along paths of a transverse link
 
@@ -37,7 +35,7 @@ For finiteness at a single regular isolated solution set we apply part of the sa
 the constant link.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -297,4 +295,4 @@ end Yamabe.Degree.PathInvariance
 
 end
 
-end OAI
+end ExoticFourSphere

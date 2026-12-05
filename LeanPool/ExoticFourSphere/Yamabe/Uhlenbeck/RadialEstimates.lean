@@ -9,14 +9,13 @@ import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.GaugeCommutators
 import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.RadialFormula
 import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.RadialEuler
 
-namespace OAI
-
 /-! Uniform estimates in radial gauge on bounded star domains,
 from bounds on covariant jets of curvature and fields. -/
 
+namespace ExoticFourSphere
+
 public section
 
-set_option autoImplicit false
 
 namespace Yamabe.Uhlenbeck.RadialGauge
 
@@ -166,4 +165,4 @@ theorem uniform_field (hs : IsOpen s) (hb : Bornology.IsBounded s)
 end Yamabe.Uhlenbeck.RadialGauge
 
 end
-end OAI
+end ExoticFourSphere

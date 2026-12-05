@@ -14,11 +14,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevEmbedding
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ParameterDomains
 
-namespace OAI
-
 /-!
 # Separation of gauge classes by countably many observations
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -45,7 +45,8 @@ variable {m : ℕ} [HighOrder m]
 omit [Boundaryless X] in
 private theorem continuous_matchingDistance (hB : B.Regular ⊤) (hr : B.rotationBundle = Q)
     (w : TransportValues X SpinGaugeGroup Spinor) :
-    Continuous (fun x : ConfigurationSpace B m => s.transportData.matchingDistance (s.out B (configuration x)) w) := by
+    Continuous (fun x : ConfigurationSpace B m => s.transportData.matchingDistance (s.out B
+      (configuration x)) w) := by
   have : Fact (B.Regular ⊤) := ⟨hB⟩
   let f (x : Param (ConfigurationSpace B m)) := configuration (Param.val x)
   have hm (x : Param (ConfigurationSpace B m)) : ∀ y, B.MixedConfig ⊤ m f x y :=
@@ -63,14 +64,17 @@ private theorem continuous_matchingDistance (hB : B.Regular ⊤) (hr : B.rotatio
 
 omit [BorelSpace X] [Boundaryless X] in
 private theorem matchingDistance_invariant [hB : Fact (B.Regular ⊤)] (hr : B.rotationBundle = Q)
-    (g : SobolevGaugeGroup B (m+1)) (x : ConfigurationSpace B m) (w : TransportValues X SpinGaugeGroup Spinor) :
-    s.transportData.matchingDistance (s.out B (configuration ((configurationAction B m).act g x))) w =
+    (g : SobolevGaugeGroup B (m+1)) (x : ConfigurationSpace B m) (w
+      : TransportValues X SpinGaugeGroup Spinor) :
+    s.transportData.matchingDistance (s.out B (configuration ((configurationAction B m).act g
+      x))) w =
       s.transportData.matchingDistance (s.out B (configuration x)) w := by
   rw [config_configurationAction_act]
   have hg : B.Gauge B 1 g.val :=
     ⟨g.hSm (k := 1) (by have := high_order m; omega), g.rot⟩
   have h := s.agree_out hB.out hB.out hr hr (xSm_cfg x)
-    isOpen_univ (Subset.refl univ) hg.smoothBundleMap.smoothBundleMapOn hg.rotationBundle (fun _ _ => rfl)
+    isOpen_univ (Subset.refl univ) hg.smoothBundleMap.smoothBundleMapOn hg.rotationBundle (fun _
+      _ => rfl)
   exact (MatchingRule.matchingDistance_congr h.matchingDistance_zero w).symm
 
 variable (m)
@@ -80,12 +84,14 @@ omit [Boundaryless X] in
 private theorem countable_test_set {S : Set (Bundle X SpinGaugeGroup)} (hS : S.Countable) :
     ∃ p : ℕ → TransportValues X SpinGaugeGroup Spinor,
       ∀ B ∈ S, B.Regular ⊤ → B.rotationBundle = Q → ∀ u, B.SmoothConfig ⊤ u → ∀ z,
-        (∀ n, s.transportData.matchingDistance (s.out B u) (p n) = s.transportData.matchingDistance z (p n)) →
+        (∀ n, s.transportData.matchingDistance (s.out B u) (p n)
+          = s.transportData.matchingDistance z (p n)) →
           s.transportData.matchingDistance (s.out B u) z = 0 := by
   let T := {B ∈ S | B.Regular ⊤ ∧ B.rotationBundle = Q}
   have : Countable T := (hS.mono (show T ⊆ S from sep_subset _ _)).to_subtype
   have (B : T) : SecondCountableTopology (ConfigurationSpace B.val m) :=
-    Bundle.secondCountableTopology_H m (fun x => Bundle.RegularWithin.configDifferences (B.property.2.1 x))
+    Bundle.secondCountableTopology_H m (fun x => Bundle.RegularWithin.configDifferences
+      (B.property.2.1 x))
   let j (B : T) (x : ConfigurationSpace B.val m) := s.out B.val (configuration x)
   let a : TransportValues X SpinGaugeGroup Spinor := ⟨0, fun _ _ => 1⟩
   obtain ⟨p, hp⟩ := s.transportData.actionData.rule.exists_pivots s.transportData.pairMeasure j
@@ -120,4 +126,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

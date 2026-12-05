@@ -17,11 +17,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.LeviCivita
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothVariants
 
-namespace OAI
-
 /-!
 # Divergence, codivergence and Laplacian via musical isomorphisms
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -44,7 +44,8 @@ variable {Y : X → E} {α : X → E →L[ℝ] ℝ} {f : X → ℝ}
   rw [divergenceWithin, ← hg.isGram.trace_comp]
   refine congrArg (fun H => (g x).trace H) ?_
   ext u : 1
-  exact Bundle.covariantDerivativeWithin_flat hs hx (regular_tangentBundle X x).regularWithin hg.smoothSectionWithin (hg.leviCivitaWithin_metric hx hs) hY u
+  exact Bundle.covariantDerivativeWithin_flat hs hx (regular_tangentBundle X x).regularWithin
+    hg.smoothSectionWithin (hg.leviCivitaWithin_metric hx hs) hY u
 
 @[aos A] theorem divergenceWithin_sharp
     (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (hg : g.SmoothMetricWithin 1 s x)
@@ -60,10 +61,13 @@ omit [FiniteDimensional ℝ E] in
     (tangentBundle X).dual.SmoothSectionWithin n (diffWithin f s) s x := by
   rw [show diffWithin f s = (1 : VectorBundle X ℝ).covariantDerivativeWithin 0 f s from
     funext (fun _ => Bundle.one_covariantDerivativeWithin_zero_conn.symm)]
-  exact Bundle.SmoothConnectionWithin.covariantDerivativeWithin (Bundle.smoothConnectionWithin_one_iff.mpr Bundle.smoothSectionWithin_zero) hx hs Bundle.regularWithin_one hf
+  exact Bundle.SmoothConnectionWithin.covariantDerivativeWithin
+    (Bundle.smoothConnectionWithin_one_iff.mpr Bundle.smoothSectionWithin_zero) hx hs
+    Bundle.regularWithin_one hf
 
 @[aos A] theorem divergenceWithin_gradient
-    (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (hg : g.SmoothMetricWithin 1 s x) (hf : SmoothWithin 2 f s x) :
+    (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (hg : g.SmoothMetricWithin 1 s x) (hf
+      : SmoothWithin 2 f s x) :
     divergenceWithin g (gradientWithin g f s) s x = laplacianWithin g f s x := by
   rw [laplacianWithin_eq_covariantDivergenceWithin]
   exact divergenceWithin_sharp hs hx hg (hf.smoothSectionWithin_dual_diffWithin hs hx)
@@ -74,4 +78,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

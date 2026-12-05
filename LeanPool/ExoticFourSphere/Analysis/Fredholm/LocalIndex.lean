@@ -19,7 +19,7 @@ Finite augmentations, splittings, parametrices, openness.
 noncomputable section
 public section
 
-namespace OAI.Analysis.Fredholm
+namespace ExoticFourSphere.Analysis.Fredholm
 
 open _root_.ContinuousLinearMap
 
@@ -274,11 +274,11 @@ theorem IsFredholm.eventually_injective (h : L.IsFredholm) (hi : Injective L) :
     (bijective_eventually b)] with L' h'
   exact fun _ _ e => h'.injective (congrArg R e)
 
-end OAI.Analysis.Fredholm
+end ExoticFourSphere.Analysis.Fredholm
 
 namespace ContinuousLinearMap
 
-export OAI.Analysis.Fredholm
+export ExoticFourSphere.Analysis.Fredholm
   (exists_minimal_column surjective_coprod_iff exists_ker_retraction bijective_prod_iff
     bijective_isInvertible_real bijective_eventually isOpen_isFredholm index_constantOn
     index_constant)
@@ -287,7 +287,7 @@ end ContinuousLinearMap
 
 namespace ContinuousLinearMap.IsFredholm
 
-export OAI.Analysis.Fredholm.IsFredholm
+export ExoticFourSphere.Analysis.Fredholm.IsFredholm
   (exists_column exists_row eventually_all_of_surjective eventually_surjective eventually
     continuousAt_index exists_rightInverse exists_regular exists_leftInverse isClosed_range
     parametrix eventually_injective)
@@ -296,6 +296,6 @@ end ContinuousLinearMap.IsFredholm
 
 namespace Filter.Tendsto
 
-export OAI.Analysis.Fredholm (clmCompBlock clmProdBlock clmCoprodBlock)
+export ExoticFourSphere.Analysis.Fredholm (clmCompBlock clmProdBlock clmCoprodBlock)
 
 end Filter.Tendsto

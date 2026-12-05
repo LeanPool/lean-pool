@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Spectrum.Polar
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Spectrum.BandData
 
-namespace OAI
-
 /-!
 # Hodge block
 
@@ -17,6 +15,8 @@ Finite-dimensional algebra of the physical spectral projections. The kernel
 of the augmented operator respects the physical summand because in solving
 `B v = g u` the two sides are orthogonal.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap.Spectrum
 public noncomputable section
@@ -30,10 +30,12 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDim
 lemma comm_ker {A L : F →L[ℝ] F} (hA : A.IsSymmetric) (hL : L.IsSymmetric)
     (h : ∀ x, A x = 0 → A (L x) = 0) (x) :
     spectralProjection A {0} (L x) = L (spectralProjection A {0} x) := by
-  have e y : spectralProjection A {0} (L (spectralProjection A {0} y)) = L (spectralProjection A {0} y) :=
+  have e y : spectralProjection A {0} (L (spectralProjection A {0} y))
+    = L (spectralProjection A {0} y) :=
     (spectralProjection_zero_mem hA _).mpr (h _ (apply_spectralProjection_zero hA y))
   refine ext_inner_right ℝ fun y => ?_
-  rw [inner_spectralProjection, inner_move hL, ← e y, ← inner_spectralProjection, ← inner_move hL, ← inner_spectralProjection, e]
+  rw [inner_spectralProjection, inner_move hL, ← e y, ← inner_spectralProjection,
+    ← inner_move hL, ← inner_spectralProjection, e]
 
 lemma nonneg {A : F →L[ℝ] F} (ha : A.IsSymmetric)
     {x} (hx : spectralProjection A (Set.Iio 0) x = 0) : 0 ≤ ⟪A x, x⟫ := by
@@ -41,7 +43,8 @@ lemma nonneg {A : F →L[ℝ] F} (ha : A.IsSymmetric)
   apply rayleigh_bound ha
   intro v μ hv hμ
   rw [one_mul] at hμ
-  rw [← spectralProjection_yes ha hv (Set.mem_Iio.mpr hμ), ← inner_spectralProjection, hx, inner_zero_left]
+  rw [← spectralProjection_yes ha hv (Set.mem_Iio.mpr hμ), ← inner_spectralProjection, hx,
+    inner_zero_left]
 
 lemma nonpos {A : F →L[ℝ] F} (ha : A.IsSymmetric)
     {x} (hx : spectralProjection A (Set.Ioi 0) x = 0) : ⟪A x, x⟫ ≤ 0 := by
@@ -49,7 +52,8 @@ lemma nonpos {A : F →L[ℝ] F} (ha : A.IsSymmetric)
   apply rayleigh_bound ha
   intro v μ hv hμ
   rw [neg_one_mul, neg_lt_zero] at hμ
-  rw [← spectralProjection_yes ha hv (Set.mem_Ioi.mpr hμ), ← inner_spectralProjection, hx, inner_zero_left]
+  rw [← spectralProjection_yes ha hv (Set.mem_Ioi.mpr hμ), ← inner_spectralProjection, hx,
+    inner_zero_left]
 
 end
 
@@ -185,10 +189,12 @@ lemma B_comm (t s x) : B t (P t s x) = P t s (B t x) := by
   | positive => exact spectralProjection_comm (p.symB t) _ _
   | negative => exact spectralProjection_comm (p.symB t) _ _
   | low => exact p.comm_B ..
-  | longitudinal => rw [p.longitudinal, sub_apply, sub_apply, map_sub, spectralProjection_comm (p.symB t), p.comm_B]
+  | longitudinal => rw [p.longitudinal, sub_apply, sub_apply, map_sub,
+    spectralProjection_comm (p.symB t), p.comm_B]
 
 lemma B_longitudinal (t x) : B t (P t .longitudinal x) = 0 := by
-  rw [p.longitudinal, sub_apply, map_sub, p.B_lowMode, apply_spectralProjection_zero (p.symB t), sub_self]
+  rw [p.longitudinal, sub_apply, map_sub, p.B_lowMode, apply_spectralProjection_zero (p.symB t),
+    sub_self]
 
 lemma inner_P (t s x y) : ⟪P t s x, y⟫ = ⟪x, P t s y⟫ := by
   have hs : ⟪P t .low x, y⟫ = ⟪x, P t .low y⟫ := by
@@ -199,10 +205,12 @@ lemma inner_P (t s x y) : ⟪P t s x, y⟫ = ⟪x, P t s y⟫ := by
   | positive => exact inner_spectralProjection ..
   | negative => exact inner_spectralProjection ..
   | low => exact hs
-  | longitudinal => rw [p.longitudinal, sub_apply, sub_apply, inner_sub_left, inner_sub_right, inner_spectralProjection, hs]
+  | longitudinal => rw [p.longitudinal, sub_apply, sub_apply, inner_sub_left, inner_sub_right,
+    inner_spectralProjection, hs]
 
 lemma total (t x) : P t .positive x + P t .negative x + P t .longitudinal x + P t .low x = x := by
-  rw [p.longitudinal, sub_apply, add_assoc, sub_add_cancel, p.pos, p.neg, spectralProjection_pos_neg_zero (p.symB t)]
+  rw [p.longitudinal, sub_apply, add_assoc, sub_add_cancel, p.pos, p.neg,
+    spectralProjection_pos_neg_zero (p.symB t)]
 
 lemma longitudinal_id (t x) : P t .longitudinal (P t .longitudinal x) = P t .longitudinal x := by
   have e : P t .low (P t .longitudinal x) = 0 := by
@@ -224,7 +232,8 @@ lemma orth (t s r x) : P t s (P t r x) = if s = r then P t s x else 0 := by
   rw [ite_eq_right e]
   let y := P t r x
   have hr : P t r y = y := p.idem ..
-  let slots : Finset TangentialTrace.SpectralComponent := {.positive, .negative, .longitudinal, .low}
+  let slots : Finset TangentialTrace.SpectralComponent := {.positive, .negative, .longitudinal,
+    .low}
   have mem (i) : i ∈ slots := by cases i <;> simp [slots]
   have sum : ∑ i ∈ slots.erase r, P t i y = 0 := by
     apply add_right_cancel (b := P t r y)
@@ -245,7 +254,8 @@ lemma longitudinal_grad (t x) : P t .longitudinal (g t x) = g t x := by
     have h := p.adj t (P t .low y) x
     rw [p.d_lowMode, inner_zero_left, eq_comm, neg_eq_zero] at h
     rw [← p.inner_P, h, inner_zero_right]
-  rw [p.longitudinal, sub_apply, (spectralProjection_zero_mem (p.symB t) _).mpr (p.Bg ..), e, sub_zero]
+  rw [p.longitudinal, sub_apply, (spectralProjection_zero_mem (p.symB t) _).mpr (p.Bg ..), e,
+    sub_zero]
 
 lemma d_longitudinal (t x) : d t (P t .longitudinal x) = d t x := by
   refine ext_inner_right ℝ fun y => ?_
@@ -282,7 +292,8 @@ lemma neg_nonpos (t x) : ⟪B t (P t .negative x), P t .negative x⟫ ≤ 0 := b
   rw [← p.pos, p.orth, ite_eq_right (by decide)]
 
 lemma energy {t x s} {ε δ : ℝ}
-    (hs : (s = TangentialTrace.SpectralComponent.positive ∧ ε = 1) ∨ (s = TangentialTrace.SpectralComponent.negative ∧ ε = -1))
+    (hs : (s = TangentialTrace.SpectralComponent.positive ∧ ε = 1) ∨ (s
+      = TangentialTrace.SpectralComponent.negative ∧ ε = -1))
     (hx : P t s x = x)
     (gap : ∀ y (μ : ℝ), D t y = μ • y → |μ| < δ → ⟪j x, y⟫ = 0) :
     δ * ‖x‖^2 ≤ ε * ⟪B t x, x⟫ := by
@@ -309,4 +320,4 @@ end Slab
 end
 end Yamabe.TorusCap.Spectrum
 
-end OAI
+end ExoticFourSphere

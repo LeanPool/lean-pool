@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Velocity.PathDevelopmen
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Currying
 public import Mathlib.Analysis.Convex.Segment
 
-namespace OAI
-
 /-!
 Time rescaling for prescribed-velocity problems.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -68,7 +68,6 @@ theorem solve_segment [CompleteSpace E] {w : E → E →L[ℝ] E}
   have hn := sub_ne_zero.mpr hab.symm
   let r (t : ℝ) := (t-a)/(b-a)
   have hr : ContDiff ℝ 1 r := (contDiff_id.sub contDiff_const).div_const _
-
   refine ⟨y ∘ r, hy.comp hr, by simp [r,hy0], fun _ => by simp [r,hn,hy1], ?_⟩
   intro t ht
   have hd' := ((hy.differentiable (by simp)) (r t)).hasDerivAt
@@ -99,7 +98,6 @@ private theorem cover_point {s : Set ℝ} {x} (hx : x ∈ s) :
       exact ⟨a,ha,mem_nhdsWithin_of_mem_nhds (Ici_mem_nhds h)⟩
     · exact ⟨x,hx,(eventually_mem_nhdsWithin.mono fun y hy =>
         le_of_not_gt fun h' => h ⟨y,hy,h'⟩)⟩
-
   obtain ⟨b, hb, hb'⟩ : ∃ b ∈ s, ∀ᶠ y in 𝓝[s] x, y ≤ b := by
     by_cases h : ∃ b ∈ s, x < b
     · obtain ⟨b,hb,h⟩ := h
@@ -125,4 +123,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

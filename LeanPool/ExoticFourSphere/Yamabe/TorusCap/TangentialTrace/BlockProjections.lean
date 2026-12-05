@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.FullTrace.Identities
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Spectrum.BandData
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.SpectralDecomposition
 
-namespace OAI
-
 /-!
 # Block formulas for physical projections
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap.TangentialTrace
 public section
@@ -23,7 +23,8 @@ open scoped RealInnerProductSpace
 lemma block_projection (k t s u) : block k (projection t s u) = projectionBand t s k (block k u) :=
   (SpectralAnalysis.block_proj k t s u)
 
-lemma coulomb_iff_block (t) (u : TangentialTrace) : Coulomb t u ↔ ∀ k, divBlock t k (block k u) = 0 :=
+lemma coulomb_iff_block (t) (u : TangentialTrace) : Coulomb t u ↔ ∀ k, divBlock t k (block k u)
+  = 0 :=
   (SpectralAnalysis.coulomb_iff t u)
 
 lemma inner_projectionBand (t s k x y) :
@@ -66,4 +67,4 @@ lemma energy_projectionBand_neg_nonpos (t k x) :
 end
 end Yamabe.TorusCap.TangentialTrace
 
-end OAI
+end ExoticFourSphere

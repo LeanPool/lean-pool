@@ -7,16 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.ExteriorDisks
 
-namespace OAI
+/-! A loop crossing a 1-handle belt geometrically once. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! A loop crossing a 1-handle belt geometrically once. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -35,7 +34,8 @@ lemma AdmissibleAttachingMaps.normalSlice (a : AdmissibleAttachingMaps f)
   have d (t) : LeftInverseGerm m Prod.snd t :=
     ⟨by dsimp [m]; fun_prop, by fun_prop, EventuallyEq.rfl⟩
   exact (show EmbeddingOn m (closedBall 0 1) from
-    ⟨fun t _ => (d t).immersionAt, (show LeftInverse Prod.snd m from fun _ => rfl).injective.injOn⟩).join
+    ⟨fun t _ => (d t).immersionAt, (show LeftInverse Prod.snd m from fun _ =>
+      rfl).injective.injOn⟩).join
     (a.closedAttachingDomain_diffeoOn i).embeddingOn (fun t q => mem_closedBall_zero_iff.mp q)
 
 variable {e : UniformAttachingMaps Unit 4 1 X}
@@ -55,17 +55,22 @@ lemma AdmissibleAttachingMaps.exists_embedded_crossing_loop
     (fun x => (b.mem_openExterior_iff (i := ()) (z := (v, x.val)) x.unit.le).mpr x.ne)
   let a := splitLastAxis 1
   let z : unitEuclideanSphere 2 := a.pole
-  have eq : a.projection z = 0 := by dsimp [z]; rw [← a.zero_stereographic, a.projection_stereographic]
+  have eq : a.projection z = 0 := by dsimp [z]; rw [← a.zero_stereographic,
+    a.projection_stereographic]
   have k : TransverseAt (coreSphere e ()) r v z := by
-    refine transverseAt_axes (((InverseGerms.identity v).localDiffeoAt.prodMap (a.localDiffeoAt_projection (x := z) (by
-      rw [show z = a.stereographic 0 by simp [z]]; exact a.stereographic_ne _))).join (b.localDiffeoAt () _
-        (by simp [Prod.map, eq]))) (Eventually.of_forall fun v => by simp [coreSphere, Prod.map, eq])
+    refine transverseAt_axes (((InverseGerms.identity v).localDiffeoAt.prodMap
+      (a.localDiffeoAt_projection (x := z) (by
+      rw [show z = a.stereographic 0 by simp [z]]; exact a.stereographic_ne _))).join
+        (b.localDiffeoAt () _
+        (by simp [Prod.map, eq]))) (Eventually.of_forall fun v => by simp [coreSphere, Prod.map,
+          eq])
         ?_
     filter_upwards [(openCap_open a 1).mem_nhds (show z ∈ openCap a 1 from
       ⟨0, mem_ball_self zero_lt_one, a.zero_stereographic⟩)] with y l
     obtain ⟨x, h, rfl⟩ := l
     simp only [comp_apply, Prod.map, OrthogonalSplit.projection_stereographic, id_eq]
-    exact (show a.stereographic x = stereographicCap (splitLastAxis 1) 1 (⟨x, ball_subset_closedBall h⟩ : unitEuclideanDisk 1)
+    exact (show a.stereographic x = stereographicCap (splitLastAxis 1) 1 (⟨x,
+      ball_subset_closedBall h⟩ : unitEuclideanDisk 1)
       from congr_arg a.stereographic (one_smul _ _).symm).symm ▸ d _
   refine ⟨r, n, v, z, k,?_⟩
   intro p q y
@@ -91,4 +96,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

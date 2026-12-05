@@ -14,9 +14,8 @@ Comparison of the closed equation with the transmission problem obtained by cutt
 collar.
 -/
 
-namespace OAI
+namespace ExoticFourSphere
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section
@@ -30,7 +29,8 @@ variable {p : BoundaryAction} {m n : ℕ} {T : Fin m → Type} {N : Fin n → Ty
   [∀ i, NormedAddCommGroup (N i)] [∀ i, NormedSpace ℝ (N i)]
 
 variable (c : InteriorProblem p) (j : InteriorProblem (p.prod p))
-  (cfg : c.Configurations →ᴬ[ℝ] j.Configurations) (tgt : c.EquationSpace →L[ℝ] j.EquationSpace) (gau : c.GaugeGroup →G j.GaugeGroup)
+  (cfg : c.Configurations →ᴬ[ℝ] j.Configurations) (tgt : c.EquationSpace →L[ℝ] j.EquationSpace)
+    (gau : c.GaugeGroup →G j.GaugeGroup)
   (r : j.Configurations →ᴬ[ℝ] ∀ i, N i)
   (q : j.Configurations →ᴬ[ℝ] p.TraceSpace)
   (t : ∀ i, j.Configurations →ᴬ[ℝ] T i)
@@ -92,7 +92,8 @@ theorem slice_iff [ConnectedSpace w.GroupType]
     (x : j.Configurations) (g : j.Group w.diag) (hx : r x = 0) :
     r ((j.constrainedAction w.diag).act g x) = 0 ↔ g ∈ Set.range (h.rho w) := by
   have jn : w.traceHom g.snd ∈ connectedComponent 1 := by
-    exact (isPreconnected_range w.traceHom.continuous).subset_connectedComponent ⟨1, map_one _⟩ ⟨_, rfl⟩
+    exact (isPreconnected_range w.traceHom.continuous).subset_connectedComponent ⟨1,
+      map_one _⟩ ⟨_, rfl⟩
   refine (h.lift_gauge x g.fst (w.traceHom g.snd) hx g.cond jn).trans ?_
   constructor
   · rintro ⟨k, eq⟩
@@ -134,7 +135,8 @@ theorem slice_velocity
   refine ⟨⟨(η, k), tr⟩, ?_⟩
   apply Subtype.ext
   rw [rho, LiePullback.dLie_lift, SmoothGroupHom.dLie_comp]
-  simp only [ContinuousLinearMap.comp_apply, InteriorProblem.gi, InteriorProblem.gw, LiePullback.dLie_fstG, LiePullback.dLie_sndG]
+  simp only [ContinuousLinearMap.comp_apply, InteriorProblem.gi, InteriorProblem.gw,
+    LiePullback.dLie_fstG, LiePullback.dLie_sndG]
   exact Prod.ext eq rfl
 
 theorem correction : Correction r (j.constrainedAction w.diag).velocity := by
@@ -182,4 +184,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

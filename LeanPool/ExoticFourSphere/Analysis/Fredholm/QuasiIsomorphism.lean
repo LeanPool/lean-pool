@@ -16,7 +16,7 @@ construction by lifting elements.
 noncomputable section
 public section
 
-namespace OAI.Analysis.Fredholm
+namespace ExoticFourSphere.Analysis.Fredholm
 
 open _root_.ContinuousLinearMap
 
@@ -183,7 +183,8 @@ theorem kerMap_comp
   apply ContinuousLinearMap.ext
   intro x
   apply Subtype.ext
-  rw [kerMap_apply (comm_comp' h h'), ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
+  rw [kerMap_apply (comm_comp' h h'), ContinuousLinearMap.comp_apply,
+    ContinuousLinearMap.comp_apply,
     kerMap_apply h', kerMap_apply h]
 
 theorem cokMap_comp
@@ -192,7 +193,8 @@ theorem cokMap_comp
   apply ContinuousLinearMap.ext
   intro y
   obtain ⟨y, rfl⟩ := L.range.mkQ_surjective y
-  rw [cokMap_apply (comm_comp' h h'), ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
+  rw [cokMap_apply (comm_comp' h h'), ContinuousLinearMap.comp_apply,
+    ContinuousLinearMap.comp_apply,
     cokMap_apply h, cokMap_apply h']
 
 theorem IsQuasiIso.trans (h : L.IsQuasiIso L' p q) (h' : L'.IsQuasiIso L'' p' q') :
@@ -430,11 +432,11 @@ theorem IsQuasiIso.homotopic (h : L.IsQuasiIso L' p q)
     obtain ⟨y, x', rfl⟩ := h.span y'
     exact ⟨y, x'-r y, by rw [map_sub, ht, add_assoc, add_sub_cancel]⟩
 
-end OAI.Analysis.Fredholm
+end ExoticFourSphere.Analysis.Fredholm
 
 namespace ContinuousLinearMap.IsQuasiIso
 
-export OAI.Analysis.Fredholm.IsQuasiIso
+export ExoticFourSphere.Analysis.Fredholm.IsQuasiIso
   (reflect rescue span of_cone surjective_iff injective_iff bijective_iff of_bijective of_equiv
     of_both_bijective refl trans of_comp_left of_comp_right prodMap coprodColumn coprod prodRow prod
     of_injective of_surjective flip homotopic)
@@ -443,7 +445,7 @@ end ContinuousLinearMap.IsQuasiIso
 
 namespace ContinuousLinearMap
 
-export OAI.Analysis.Fredholm
+export ExoticFourSphere.Analysis.Fredholm
   (kerMap_id cokMap_id kerMap_comp cokMap_comp kerMap_prodMap cokMap_prodMap)
 
 end ContinuousLinearMap

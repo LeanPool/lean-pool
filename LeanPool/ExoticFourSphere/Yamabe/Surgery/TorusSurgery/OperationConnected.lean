@@ -14,7 +14,11 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.Analysis.Convex.PathConnected
 
-namespace OAI
+/-!
+# Torus Surgery: Operation Connected
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 open Set Filter
@@ -173,7 +177,8 @@ theorem localDiffeomorphismAt_image_mem {f : X → Y} {x : X} (h : LocalDiffeomo
   filter_upwards [ht hs, h.right] with y hy he using ⟨_,hy,he⟩
 
 theorem SurgeryConditions.tube_continuous (h : S.SurgeryConditions) : ContinuousOn S.tube S.zone :=
-  fun z hz => (localDiffeomorphismAt_continuous (h.tube_localDiffeomorphismAt z hz)).continuousWithinAt
+  fun z hz => (localDiffeomorphismAt_continuous (h.tube_localDiffeomorphismAt z
+    hz)).continuousWithinAt
 
 theorem SurgeryConditions.core_compact (h : S.SurgeryConditions) : IsCompact S.core :=
   h.axis_compact.image_of_continuousOn (h.tube_continuous.mono h.axis_sub)
@@ -182,8 +187,10 @@ theorem SurgeryConditions.core_thin (h : S.SurgeryConditions) (ha : Thin S.axis)
   ha.image h.zone_open h.axis_sub h.tube_continuous h.tube_injective
     (fun z hz _ => localDiffeomorphismAt_image_mem (h.tube_localDiffeomorphismAt z (h.axis_sub hz)))
 
-theorem IsSurgeryMarking.new_continuous (d : S.IsSurgeryMarking mark) : ContinuousOn (mark ∘ S.tube ∘ S.twist) S.zone :=
-  fun z hz => (localDiffeomorphismAt_continuous (d.new_localDiffeomorphismAt z hz)).continuousWithinAt
+theorem IsSurgeryMarking.new_continuous (d : S.IsSurgeryMarking mark)
+  : ContinuousOn (mark ∘ S.tube ∘ S.twist) S.zone :=
+  fun z hz => (localDiffeomorphismAt_continuous (d.new_localDiffeomorphismAt z
+    hz)).continuousWithinAt
 
 omit [TopologicalSpace Y] [Space Y] in
 theorem SurgeryConditions.mark_core (h : S.SurgeryConditions) (mark : X ≃ Y) :
@@ -197,21 +204,25 @@ theorem SurgeryConditions.new_injective (h : S.SurgeryConditions) (mark : X ≃ 
   fun _ hx _ hy e => h.twist_bij.injOn hx hy
     (h.tube_injective (h.twist_bij.mapsTo hx) (h.twist_bij.mapsTo hy) (mark.injective e))
 
-theorem IsSurgeryMarking.core_compact (d : S.IsSurgeryMarking mark) (h : S.SurgeryConditions) : IsCompact
+theorem IsSurgeryMarking.core_compact (d : S.IsSurgeryMarking mark) (h : S.SurgeryConditions)
+  : IsCompact
     (mark '' S.core) := by
   rw [h.mark_core]
   exact h.axis_compact.image_of_continuousOn (d.new_continuous.mono h.axis_sub)
 
-theorem IsSurgeryMarking.core_thin (d : S.IsSurgeryMarking mark) (h : S.SurgeryConditions) (ha : Thin S.axis) :
+theorem IsSurgeryMarking.core_thin (d : S.IsSurgeryMarking mark) (h : S.SurgeryConditions) (ha
+  : Thin S.axis) :
     Thin (mark '' S.core) := by
   rw [h.mark_core]
   exact ha.image h.zone_open h.axis_sub d.new_continuous (h.new_injective mark)
     (fun z hz _ => localDiffeomorphismAt_image_mem (d.new_localDiffeomorphismAt z (h.axis_sub hz)))
 
-theorem IsSurgeryMarking.connectedSpace (d : S.IsSurgeryMarking mark) (h : S.SurgeryConditions) (ha : Thin S.axis)
+theorem IsSurgeryMarking.connectedSpace (d : S.IsSurgeryMarking mark) (h
+  : S.SurgeryConditions) (ha : Thin S.axis)
     [ConnectedSpace X] : ConnectedSpace Y := by
   have hc := (h.core_thin ha).preconnected_compl.image mark
-    (fun x hx => (localDiffeomorphismAt_continuous (d.mark_localDiffeomorphismAt x hx)).continuousWithinAt)
+    (fun x hx => (localDiffeomorphismAt_continuous (d.mark_localDiffeomorphismAt x
+      hx)).continuousWithinAt)
   have hc' := hc.closure
   rw [mark.image_compl, (d.core_thin h ha).dense.closure_eq] at hc'
   exact { isPreconnected_univ := hc'
@@ -221,4 +232,4 @@ end Yamabe.Surgery.TorusSurgery
 
 end
 
-end OAI
+end ExoticFourSphere

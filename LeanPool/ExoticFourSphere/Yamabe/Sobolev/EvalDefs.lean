@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.HartleyDefs
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.ModesDefs
 
-namespace OAI
+/-!
+# Sobolev: Eval Defs
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -42,4 +46,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

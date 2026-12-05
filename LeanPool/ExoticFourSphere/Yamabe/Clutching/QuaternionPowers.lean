@@ -7,11 +7,9 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinGauge
 
-namespace OAI
-
-set_option autoImplicit false
-
 /-! Equatorial clutch functions in `Sp1` coordinates. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -35,4 +33,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -12,12 +12,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Domain
 public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Boundary.PoissonInsert
 
-namespace OAI
-
 /-!
 Approximate Poisson extension with compact error, via separated
 decaying exponentials cut off in the collar.
 -/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Boundary.Poisson
@@ -89,9 +89,9 @@ theorem poisson_two
 end Yamabe.Boundary.Poisson
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 Approximate Poisson extension with compact error, via separated
@@ -151,4 +151,4 @@ end Yamabe.Boundary.Transmission
 
 end
 
-end OAI
+end ExoticFourSphere

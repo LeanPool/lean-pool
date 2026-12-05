@@ -9,9 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.Integral
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.Frame
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
-namespace OAI
-
 /-! Algebra and continuity for densities. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -31,7 +31,8 @@ variable {n : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {ρ ρ' : Density X n V} {d d' : Density X n ℝ} {σ : Density Y n V}
   {s t : Set X} {u : Set Y} {x : X} {f : X → Y}
 
-lemma EquivariantOn.mono (h : ρ.EquivariantOn s) (ht : t ⊆ s) : ρ.EquivariantOn t := fun x hx => h x (ht hx)
+lemma EquivariantOn.mono (h : ρ.EquivariantOn s) (ht : t ⊆ s) : ρ.EquivariantOn t := fun x hx =>
+  h x (ht hx)
 lemma PositiveOn.mono (h : d.PositiveOn s) (ht : t ⊆ s) : d.PositiveOn t := fun x hx => h x (ht hx)
 lemma RegularOn.mono (h : ρ.RegularOn s) (ht : t ⊆ s) : ρ.RegularOn t :=
   ⟨h.equivariant.mono ht, fun x hx e => (h.continuous x (ht hx) e).mono ht⟩
@@ -94,7 +95,8 @@ lemma PositiveOn.some_pos (hd : d.PositiveOn s) (hx : x ∈ s) : 0 < d x (someFr
 lemma PositiveOn.ratio_self (hd : d.PositiveOn s) (hx : x ∈ s) : d.ratio d x = 1 :=
   inv_mul_cancel₀ (hd.some_pos hn hx).ne'
 
-lemma PositiveOn.ratio_pos (hd : d.PositiveOn s) (hd' : d'.PositiveOn t) (hx : x ∈ s) (hx' : x ∈ t) :
+lemma PositiveOn.ratio_pos (hd : d.PositiveOn s) (hd' : d'.PositiveOn t) (hx : x ∈ s) (hx'
+  : x ∈ t) :
     0 < d.ratio d' x :=
   mul_pos (inv_pos.mpr (hd'.some_pos hn hx')) (hd.some_pos hn hx)
 
@@ -108,7 +110,8 @@ lemma RegularPositiveOn.smul_ratio (hd : d.RegularPositiveOn s) (hx : x ∈ s)
     (h : ρ.EquivariantAt x) (e) :
     d x e • ρ.ratio d x = ρ x e := by
   obtain ⟨A,rfl⟩ := factor _ (someFrame_bijective hn) e
-  rw [hd.equivariant x hx, h, ratio, smul_eq_mul, ←smul_smul, smul_inv_smul₀ (hd.positiveOn.some_pos hn hx).ne']
+  rw [hd.equivariant x hx, h, ratio, smul_eq_mul, ←smul_smul, smul_inv_smul₀
+    (hd.positiveOn.some_pos hn hx).ne']
 
 lemma RegularPositiveOn.ratio_pullWithin {f : Y → X} {y : Y} (hd : d.RegularPositiveOn s)
     (hx : f y ∈ s) (h : ρ.EquivariantAt (f y)) (u : Set Y) (d' : Density Y n ℝ) :
@@ -120,7 +123,8 @@ lemma RegularOn.continuousOn_ratio (h : ρ.RegularOn s) (hd : d.RegularPositiveO
     ContinuousOn (ρ.ratio d) s := by
   intro x hx
   let e (y : X) := ((tangentBundle X).frame x y).toContinuousLinearMap.comp (someFrame E n)
-  have he (y) : Bijective (e y) := ((tangentBundle X).frame x y).bijective.comp (someFrame_bijective hn)
+  have he (y) : Bijective (e y) := ((tangentBundle X).frame x y).bijective.comp
+    (someFrame_bijective hn)
   exact (((hd.continuous x hx _).inv₀ (hd.positiveOn x hx _ (he x)).ne').smul
     (h.continuous x hx (someFrame E n))).congr_of_mem
       (fun y hy => (h.equivariant _ hy).ratio_eq (hd.equivariant _ hy) (he y)) hx
@@ -236,4 +240,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

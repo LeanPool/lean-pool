@@ -8,7 +8,16 @@ public import LeanPool.ExoticFourSphere.Yamabe.Localization.ProductPoincare
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.Comp
 
-namespace OAI
+/-!
+# Weighted Poincaré on a surface
+
+Here we use open smooth plots in which, around boundary points, the boundary
+defining function is the first coordinate up to translation. We do not
+depend on the actual implementation of surfaces, charts, etc.; just the
+plot properties encoded in `Plot`.
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -18,15 +27,6 @@ namespace Yamabe.Localization.Propagation
 
 open Filter Set MeasureTheory
 open scoped Topology
-
-/-!
-# Weighted Poincaré on a surface
-
-Here we use open smooth plots in which, around boundary points, the boundary
-defining function is the first coordinate up to translation. We do not
-depend on the actual implementation of surfaces, charts, etc.; just the
-plot properties encoded in `Plot`.
--/
 
 local notation "B" => ℝ × ℝ
 
@@ -310,4 +310,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,7 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.FormsPullback
 
-namespace OAI
+/-!
+# Toric Corner: Forms Continuity
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -25,13 +29,17 @@ theorem continuousAt_inv_entry (hd : ContinuousAt d x) (hg : (d x).IsPositive) (
     (det_contDiff (n := 1)).continuous.continuousAt.comp hd
   simp only [Matrix.inv_def, Ring.inverse_eq_inv, Matrix.adjugate_fin_two, Matrix.smul_apply]
   apply (hh.inv₀ hg.det_pos.ne').smul
-  fin_cases i <;> fin_cases j <;> simp [MetricCoefficients.matrix] <;> fun_prop
+  fin_cases i <;> fin_cases j <;>
+    simp only [MetricCoefficients.matrix, Fin.isValue, Fin.zero_eta, Fin.mk_one, Matrix.of_apply,
+      Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+      continuousAt_fun_neg_iff] <;> fun_prop
 
 theorem continuousAt_mulVec (hd : ContinuousAt d x) (hv : ContinuousAt v x) :
     ContinuousAt (fun y => (d y).matrix *ᵥ v y) x := by
   rw [continuousAt_pi]
   intro i
-  simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two, MetricCoefficients.matrix, Matrix.of_apply]
+  simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two, MetricCoefficients.matrix,
+    Matrix.of_apply]
   have a := continuousAt_pi.mp (continuousAt_pi.mp hd.fst i)
   have b := continuousAt_pi.mp hv
   exact ((a 0).mul (b 0)).add ((a 1).mul (b 1))
@@ -119,4 +127,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

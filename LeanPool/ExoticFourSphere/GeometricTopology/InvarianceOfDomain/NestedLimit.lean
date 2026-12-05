@@ -10,13 +10,13 @@ public import LeanPool.ExoticFourSphere.GeometricTopology.Shrinking.NullFamily
 
 /-! Simple connectivity of complements of nested shrinking families of coordinate balls. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 namespace GeometricTopology.InvarianceOfDomain
-open Function Set Topology TopologicalSpace Metric Filter _root_.OAI.GeometricTopology.Shrinking
-set_option autoImplicit false
+open Function Set Topology TopologicalSpace Metric Filter
+  _root_.ExoticFourSphere.GeometricTopology.Shrinking
 noncomputable section
 
 variable {X : Type} [MetricSpace X] [LocallyPathConnectedSpace X]
@@ -26,13 +26,17 @@ omit [LocallyPathConnectedSpace X] in
 lemma simple_exhaust (c : ℕ → Set X) (v : ∀ n, IsSimplyConnected (c n))
     (p : Directed (· ⊆ ·) c) (o : ∀ n, IsOpen (c n)) : IsSimplyConnected (⋃ n, c n) := by
   apply isSimplyConnected_iff_exists_homotopy_refl_forall_mem.mpr
-  have h (S : Set X) (k : IsCompact S) (i : S ⊆ ⋃ n, c n) : ∃ n, S ⊆ c n := k.elim_directed_cover c o i p
+  have h (S : Set X) (k : IsCompact S) (i : S ⊆ ⋃ n, c n) : ∃ n, S ⊆ c n :=
+    k.elim_directed_cover c o i p
   constructor
   · obtain ⟨x, t⟩ := (v 0).nonempty; have m := mem_iUnion.mpr ⟨0, t⟩
-    refine ⟨x, m, fun y k =>?_⟩; obtain ⟨n, d⟩ := h {x, y} ((finite_singleton y).insert x |>.isCompact) (by simp [insert_subset_iff, m, k])
-    exact ((v n).isPathConnected.joinedIn _ (d (mem_insert ..)) _ (d (mem_insert_of_mem x rfl))).mono (subset_iUnion c n)
+    refine ⟨x, m, fun y k =>?_⟩; obtain ⟨n, d⟩ := h {x, y} ((finite_singleton y).insert x
+      |>.isCompact) (by simp [insert_subset_iff, m, k])
+    exact ((v n).isPathConnected.joinedIn _ (d (mem_insert ..)) _ (d (mem_insert_of_mem x
+      rfl))).mono (subset_iUnion c n)
   intro x l b; obtain ⟨n, w⟩ := h (range l) (isCompact_range l.continuous) (range_subset_iff.mpr b)
-  obtain ⟨F, c⟩ := (isSimplyConnected_iff_exists_homotopy_refl_forall_mem.mp (v n)).2 x l (range_subset_iff.mp w)
+  obtain ⟨F, c⟩ := (isSimplyConnected_iff_exists_homotopy_refl_forall_mem.mp (v n)).2 x l
+    (range_subset_iff.mp w)
   exact ⟨F, fun t => mem_iUnion.mpr ⟨n, c t⟩⟩
 
 /-- Tame dust in the target sphere, simultaneously across all parallel sub-buildings.
@@ -53,7 +57,8 @@ include p
 
 omit [LocallyPathConnectedSpace X] in
 theorem isClosed_limit : IsClosed (limit B) :=
-    isClosed_iInter (fun n => isClosed_iUnion_of_finite (fun i => (p.coordinateBalls n i).compact.isClosed))
+    isClosed_iInter (fun n => isClosed_iUnion_of_finite (fun i =>
+      (p.coordinateBalls n i).compact.isClosed))
 
 omit [LocallyPathConnectedSpace X] [∀ (n : ℕ), Finite (D n)] in
 theorem unions_antitone : Antitone (fun n => ⋃ i, B n i) :=
@@ -85,12 +90,16 @@ theorem simplyConnected_diff {U : Set X} (u : IsOpen U) (v : IsSimplyConnected U
   rw [W]; exact simple_exhaust c (fun n => by
       simpa [c] using CoordinateBall.remove_finite v u (p.coordinateBalls (i+n))
         (p.disjoint (i+n)) (h n) univ (finite_univ))
-    (directed_of_isDirected_le (fun a b h => sdiff_subset_sdiff_right (p.unions_antitone (show i + a ≤ i + b from by omega))))
-    (fun n => u.sdiff (isClosed_iUnion_of_finite (fun j => (p.coordinateBalls _ j).compact.isClosed)))
+    (directed_of_isDirected_le (fun a b h => sdiff_subset_sdiff_right (p.unions_antitone (show i
+      + a ≤ i + b from by omega))))
+    (fun n => u.sdiff (isClosed_iUnion_of_finite (fun j => (p.coordinateBalls _
+      j).compact.isClosed)))
 
 theorem simplyConnected_compl [SimplyConnectedSpace X] : SimplyConnectedSpace ↥((limit B)ᶜ) := by
-  have h : IsSimplyConnected (univ : Set X) := (Homeomorph.Set.univ X).toHomotopyEquiv.simplyConnectedSpace
-  exact (show IsSimplyConnected _ from by simpa only [Set.compl_eq_univ_sdiff] using p.simplyConnected_diff isOpen_univ h 0 fun _ _ => Or.inl (subset_univ _))
+  have h : IsSimplyConnected (univ : Set X) := (Homeomorph.Set.univ
+    X).toHomotopyEquiv.simplyConnectedSpace
+  exact (show IsSimplyConnected _ from by simpa only [Set.compl_eq_univ_sdiff] using
+    p.simplyConnected_diff isOpen_univ h 0 fun _ _ => Or.inl (subset_univ _))
 
 theorem simplyConnected_neighborhood_basis (x) (k : x ∈ limit B) (ε : ℝ) (e : 0<ε) :
     ∃ V ∈ 𝓝 x, IsOpen V ∧ V ⊆ ball x ε ∧ IsSimplyConnected (V \ limit B) := by
@@ -98,7 +107,8 @@ theorem simplyConnected_neighborhood_basis (x) (k : x ∈ limit B) (ε : ℝ) (e
   obtain ⟨i, b⟩ := mem_iUnion.mp (mem_iInter.mp k (n+1))
   obtain ⟨j, t⟩ := p.nested n i
   refine ⟨_, isOpen_interior.mem_nhds (t b), isOpen_interior,
-    fun z k => v j _ (interior_subset k) _ (interior_subset (t b)), p.simplyConnected_diff isOpen_interior
+    fun z k => v j _ (interior_subset k) _ (interior_subset (t b)),
+      p.simplyConnected_diff isOpen_interior
       (p.coordinateBalls n j).simplyConnected_interior (n+1) (fun m j => p.nested_or_disjoint m j)⟩
 
 /-- Form used in the evaluation of points off of the design. -/
@@ -108,7 +118,8 @@ theorem exists_preconnected_neighborhood (c : limit B ⊆ K) (u : K ⊆ closure 
       ∃ t : Set ↥((limit B)ᶜ), (⟨z, notMem_subset c e⟩ : ↥((limit B)ᶜ)) ∈ t ∧
         IsPreconnected t ∧ t ⊆ Subtype.val ⁻¹' N ∧ (t ∩ (Subtype.val ⁻¹' K)).Nonempty := by
   have H (V : Set X) (v : V ∈ 𝓝 x) (b : V ⊆ N) (e : IsPreconnected (V \ limit B)) (z : X)
-      (f : z ∈ V) (d : z ∉ K) : ∃ t : Set ↥((limit B)ᶜ), (⟨z, notMem_subset c d⟩ : ↥((limit B)ᶜ)) ∈ t ∧
+      (f : z ∈ V) (d : z ∉ K) : ∃ t : Set ↥((limit B)ᶜ), (⟨z, notMem_subset c d⟩
+        : ↥((limit B)ᶜ)) ∈ t ∧
         IsPreconnected t ∧ t ⊆ Subtype.val ⁻¹' N ∧ (t ∩ (Subtype.val ⁻¹' K)).Nonempty := by
     let t : Set ↥((limit B)ᶜ) := Subtype.val ⁻¹' V
     refine ⟨t, f,?_, preimage_mono b,?_⟩
@@ -121,12 +132,15 @@ theorem exists_preconnected_neighborhood (c : limit B ⊆ K) (u : K ⊆ closure 
     exact ⟨⟨v, k⟩, v', j⟩
   by_cases f : x ∈ limit B
   · obtain ⟨ε, i, k⟩ := Metric.mem_nhds_iff.mp m
-    obtain ⟨V, l, o, t, a⟩ := p.simplyConnected_neighborhood_basis x f ε i; exact mem_of_superset l (fun x t' d =>
+    obtain ⟨V, l, o, t, a⟩ := p.simplyConnected_neighborhood_basis x f ε i; exact
+      mem_of_superset l (fun x t' d =>
       H V l (t.trans k) a.isPathConnected.isConnected.isPreconnected x t' d)
-  obtain ⟨V, ⟨u, h⟩, s⟩ := (path_connected_basis x).mem_iff.mp (inter_mem m (p.isClosed_limit.compl_mem_nhds f))
+  obtain ⟨V, ⟨u, h⟩, s⟩ := (path_connected_basis x).mem_iff.mp (inter_mem m
+    (p.isClosed_limit.compl_mem_nhds f))
   change V ⊆ N ∩ _ at s
   filter_upwards [u] with x t
-  exact H _ u (s.trans inter_subset_left) ((sdiff_eq_left.mpr (disjoint_right.mpr fun x h t => (s t).2 h)).symm ▸
+  exact H _ u (s.trans inter_subset_left) ((sdiff_eq_left.mpr (disjoint_right.mpr fun x h t =>
+    (s t).2 h)).symm ▸
     h.isConnected.isPreconnected) x t
 end NestedBalls
 
@@ -135,4 +149,4 @@ end GeometricTopology.InvarianceOfDomain
 
 end
 
-end OAI
+end ExoticFourSphere

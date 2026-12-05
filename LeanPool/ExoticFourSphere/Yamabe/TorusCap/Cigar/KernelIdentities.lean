@@ -35,11 +35,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Boundary
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Cigar.TransmissionRank
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusMatter
 
-namespace OAI
-
-set_option autoImplicit false
-open scoped Yamabe.NormedInstances
-
 /-!
 # Linear transmission on a cap sector
 
@@ -52,6 +47,10 @@ modes. Its complement takes the remaining soft modes. Tangential trace maps each
 the corresponding physical incoming space, up to soft; for the positive projection the
 map is exactly bijective onto cigar incoming traces.
 -/
+
+namespace ExoticFourSphere
+
+open scoped Yamabe.NormedInstances
 
 noncomputable section
 namespace Yamabe.TorusCap.Cigar.Kernel.BoundaryKernel
@@ -99,7 +98,8 @@ private theorem compact_lowMode : IsCompactOperator (lowMode t) :=
   ContinuousLinearMap.compact_of_finiteDimensional_range (FullTrace.finite_lowMode t)
 
 private theorem polar :
-    Polar (Boundary.bhat BoundaryFiber.sym (Gauge.gaugeOrder + 1)) (complementProjector t) (incomingProjector t) := by
+    Polar (Boundary.bhat BoundaryFiber.sym (Gauge.gaugeOrder + 1)) (complementProjector t)
+      (incomingProjector t) := by
   have cz : IsCompactOperator (lowModeZ t) := by
     have : lowModeZ t = lowMode t ∘L lowModeZ t :=
       ContinuousLinearMap.ext fun x => (lowMode_lowModeZ t x).symm
@@ -115,7 +115,8 @@ private theorem orthogonal {x y : FullTrace} (hx : complementProjector t x = 0)
     (hy : incomingProjector t y = 0) :
     (∫ z, ⟪x.eval z, y.eval z⟫) = 0 := by
   have hi (u v : FullTrace) : Integrable (fun z => ⟪u.eval z, v.eval z⟫) :=
-    integrable_torus ((u.continuous_eval TangentialTrace.ord).inner (v.continuous_eval TangentialTrace.ord))
+    integrable_torus ((u.continuous_eval TangentialTrace.ord).inner (v.continuous_eval
+      TangentialTrace.ord))
   have hz : (0 : FullTrace).eval = 0 := by
     rw [← Modes.coe_toContinuous TangentialTrace.ord, map_zero]
     rfl
@@ -146,7 +147,8 @@ private def rightLift : TangentialTrace →L[ℝ] FullTrace :=
   liftPlus t + FullTrace.ofTan ∘L TangentialTrace.ofZ t ∘L TangentialTrace.transverseProjection t
 
 private theorem lowModeZ_apply (u : FullTrace) :
-    lowModeZ t u = FullTrace.ofTan (TangentialTrace.ofZ t (TangentialTrace.transverseProjection t (tan u))) := rfl
+    lowModeZ t u = FullTrace.ofTan (TangentialTrace.ofZ t (TangentialTrace.transverseProjection
+      t (tan u))) := rfl
 
 private theorem tan_leftLift (u : TangentialTrace) :
     tan (leftLift t u) = ChamberDegree.weakIncl t (ChamberDegree.weakLin t u) := by
@@ -217,7 +219,8 @@ private theorem rightLift_tan_lowModeZ (u : FullTrace) :
 /-- Lift cigar incoming data to full positive with Z. -/
 private def iR : IncomingTrace t →L[ℝ] FullTrace := rightLift t ∘L incl t
 
-private theorem P_iR (x : IncomingTrace t) : incomingProjector t (iR t x) = iR t x := P_rightLift t _
+private theorem P_iR (x : IncomingTrace t) : incomingProjector t (iR t x) = iR t x :=
+  P_rightLift t _
 
 private theorem tan_iR (x : IncomingTrace t) : tan (iR t x) = incl t x := by
   rw [iR, ContinuousLinearMap.comp_apply, tan_rightLift, proj_incl]
@@ -240,7 +243,8 @@ private theorem incoming_test {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ
   have tan_iL (x) : tan (iL x) = ChamberDegree.weakIncl t x := by
     unfold iL
     rw [ContinuousLinearMap.comp_apply, tan_leftLift, ChamberDegree.weakLin_weakIncl]
-  apply fredholm_incoming (incomingProjector t) (complementProjector t) (comps t) tan r _ _ hr iL (iR t)
+  apply fredholm_incoming (incomingProjector t) (complementProjector t) (comps t) tan r _ _ hr
+    iL (iR t)
     tan_iL (tan_iR t) (fun _ => complementProjector_leftLift t _) (P_iR t)
     (ChamberDegree.weakLin t ∘L tan ∘L minus t) (proj t ∘L tan ∘L plus t)
     (lowMode t) (compact_lowMode t)
@@ -258,14 +262,15 @@ open BoundaryKernel
 
 open Yamabe.Manifolds Yamabe.Gauge Yamabe.Monopole
 open Boundary.Collar
-open Sobolev OAI.Yamabe.Boundary Dirac
+open Sobolev ExoticFourSphere.Yamabe.Boundary Dirac
 
 /-! ## Convert fields and traces -/
 
 section Piece
 venues U E
 variable [CompactSpace U] [DimensionLEFour E]
-variable (s : Tube U Tor3) (B : FramedBundle U Tor3 SpinGaugeGroup) (q : Equation U) (A : Connection U AdjointGaugeGroup)
+variable (s : Tube U Tor3) (B : FramedBundle U Tor3 SpinGaugeGroup) (q : Equation U) (A
+  : Connection U AdjointGaugeGroup)
 
 /-- Traces in Bochner coordinates. -/
 private abbrev trD' : diracDomain B.bundle (gaugeOrder + 1) →L[ℝ] FullTrace :=
@@ -276,13 +281,15 @@ private abbrev trA' : diracTarget B.bundle (gaugeOrder + 1) →L[ℝ] FullTrace 
     (B.push fullSymbol.τ).boundaryTrace s (gaugeOrder + 1)
 
 private abbrev dir := fullDirac B.bundle q.solderForm A gaugeOrder
-private abbrev adj := fullSymbol.oppositeSobolev gaugeOrder q.solderForm B.bundle (joinedConnection B.bundle q.solderForm A)
+private abbrev adj := fullSymbol.oppositeSobolev gaugeOrder q.solderForm B.bundle
+  (joinedConnection B.bundle q.solderForm A)
 
 variable {s B q A}
 include E
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace U] [T2Space U] [SecondCountableTopology U]
-    [LocallyCompactSpace U] [BorelSpace U] [Unparameterized U] [RegularModel U ⊤] [CompactSpace U] [DimensionLEFour E] in
+    [LocallyCompactSpace U] [BorelSpace U] [Unparameterized U] [RegularModel U ⊤] [CompactSpace
+      U] [DimensionLEFour E] in
 private theorem solder (h : CollarCompatible s B q) :
     B.bundle.rotationBundle.SmoothSolder ⊤ q.solderForm :=
   fun x => h.validEquation.solder x (Set.mem_univ x)
@@ -294,8 +301,10 @@ private theorem packs [HasBoundaryCharts U ⊤] (h : CollarCompatible s B q)
     IntertwinesOperatorAndTrace (sobolevAugmentedOperator B.bundle q.solderForm A gaugeOrder)
       (TangentialTrace.coeTrace.symm.toContinuousLinearMap ∘L variationTrace s B (gaugeOrder + 1))
       (dir B q A) (trD' s B) FullTrace.tan :=
-  ⟨sobolevDomainIdentification B.bundle q.solderForm (gaugeOrder + 1), sobolevTargetIdentification B.bundle gaugeOrder,
-   bijective_sobolevDomainIdentification h.bundle.regular_bundle (solder h), bijective_sobolevTargetIdentification h.bundle.regular_bundle,
+  ⟨sobolevDomainIdentification B.bundle q.solderForm (gaugeOrder + 1),
+    sobolevTargetIdentification B.bundle gaugeOrder,
+   bijective_sobolevDomainIdentification h.bundle.regular_bundle (solder h),
+     bijective_sobolevTargetIdentification h.bundle.regular_bundle,
    (fun x => DFunLike.congr_fun (full_aug h.bundle.regular_bundle (solder h) ha) x),
    (fun x => congrArg TangentialTrace.coeTrace.symm (h.variationTrace_pack x).symm)⟩
 
@@ -318,8 +327,10 @@ private def Intertwines (r : CliffordPair SpinGaugeGroup.rotRep S T)
 
 open Bochner in
 private theorem commuteD :
-    Intertwines fullSymbol (configurationTrace (gaugeOrder + 1)) (bhat BoundaryFiber.sym (gaugeOrder + 1)) := by
-  have key (i) (x : ConfigurationFiber) : packConfiguration (bc fullSymbol i x) = BoundaryFiber.sym i (packConfiguration x) := by
+    Intertwines fullSymbol (configurationTrace (gaugeOrder + 1)) (bhat BoundaryFiber.sym
+      (gaugeOrder + 1)) := by
+  have key (i) (x : ConfigurationFiber) : packConfiguration (bc fullSymbol i x)
+    = BoundaryFiber.sym i (packConfiguration x) := by
     change packConfiguration (-fullSymbol.ς (E4.basis 0) (fullSymbol.σ (E4.basis i.succ) x)) = _
     rw [map_neg, packConfiguration_neg_zero, neg_neg, packEquation_sigma_succ]
   intro x
@@ -330,8 +341,10 @@ private theorem commuteD :
 
 open Bochner in
 private theorem commuteA :
-    Intertwines fullSymbol.flip (equationTrace (gaugeOrder + 1)) (-bhat BoundaryFiber.sym (gaugeOrder + 1)) := by
-  have key (i) (x : Bochner.EquationFiber) : packEquation (bc fullSymbol.flip i x) = -BoundaryFiber.sym i (packEquation x) := by
+    Intertwines fullSymbol.flip (equationTrace (gaugeOrder + 1)) (-bhat BoundaryFiber.sym
+      (gaugeOrder + 1)) := by
+  have key (i) (x : Bochner.EquationFiber) : packEquation (bc fullSymbol.flip i x)
+    = -BoundaryFiber.sym i (packEquation x) := by
     change packEquation (-fullSymbol.σ (E4.basis 0) (fullSymbol.ς (E4.basis i.succ) x)) = _
     rw [map_neg, packEquation_sigma_zero, packConfiguration_neg_succ]
   intro x
@@ -342,7 +355,8 @@ private theorem commuteA :
     ContinuousLinearEquiv.coe_coe, map_sum, map_smul, key, smul_neg,
     Finset.sum_neg_distrib]
 
-variable {L X : MeasuredManifold.{0} (Rn 4)} [HasBoundaryCharts L ⊤] [CompactSpace L] [ConnectedSpace L]
+variable {L X : MeasuredManifold.{0} (Rn 4)} [HasBoundaryCharts L ⊤] [CompactSpace L]
+  [ConnectedSpace L]
   [Boundaryless X] [CompactSpace X] [ConnectedSpace X]
 variable {p : Slope} {t : TorusAngles} {qL : Equation L} {q : Equation X}
 variable {g : Glue L DiskBundle X Tor3} {b : BundleGluing L DiskBundle X Tor3 SpinGaugeGroup}
@@ -352,7 +366,8 @@ variable {A : Connection L AdjointGaugeGroup}
 
 omit [HasBoundaryCharts L.carrier ⊤] [ConnectedSpace L.carrier] [ConnectedSpace X.carrier] in
 private theorem criterion_of_dirac
-    {AL : Connection L SpinGaugeGroup} {AR : Connection DiskBundle SpinGaugeGroup} {AX : Connection X SpinGaugeGroup}
+    {AL : Connection L SpinGaugeGroup} {AR : Connection DiskBundle SpinGaugeGroup} {AX
+      : Connection X SpinGaugeGroup}
     {e : Trace (gaugeOrder + 1) S ≃L[ℝ] FullTrace} {v neg pos : FullTrace →L[ℝ] FullTrace}
     (r : CliffordPair SpinGaugeGroup.rotRep S T)
     (h : GluingCompatible g b q)
@@ -373,7 +388,8 @@ omit [HasBoundaryCharts L.carrier ⊤] [ConnectedSpace L.carrier] [ConnectedSpac
 private theorem criteria
     {AR : Connection DiskBundle AdjointGaugeGroup}
     (hg : GluingCompatible g b q)
-    (hA : b.left.bundle.adjointGaugeBundle.SmoothConnection ⊤ A) (hR : b.right.bundle.adjointGaugeBundle.SmoothConnection ⊤ AR) :
+    (hA : b.left.bundle.adjointGaugeBundle.SmoothConnection ⊤ A) (hR
+      : b.right.bundle.adjointGaugeBundle.SmoothConnection ⊤ AR) :
     ∃ k k' : ℤ, k + k' = 0 ∧
     (∀ τ, Criterion
       (dir b.left (leftEq g b.rotationBundle q) A) (dir b.right (rightEq g b.rotationBundle q) AR)
@@ -387,8 +403,10 @@ private theorem criteria
   have hR := joinedConnection_cSm hg.bundle.right.regular_bundle (solder hg.right) hR
   have hX := hg.bundle.whole.regular_bundle.smoothConnection_defaultConn
   have he := fullSymbol.index_flip gaugeOrder hg.bundle.whole.regular_bundle (solder hg.whole) hX
-  refine ⟨(fullSymbol.sobolevOperator gaugeOrder q.solderForm b.whole.bundle b.whole.bundle.defaultConn).index,
-    (fullSymbol.flip.sobolevOperator gaugeOrder q.solderForm b.whole.bundle b.whole.bundle.defaultConn).index,
+  refine ⟨(fullSymbol.sobolevOperator gaugeOrder q.solderForm b.whole.bundle
+    b.whole.bundle.defaultConn).index,
+    (fullSymbol.flip.sobolevOperator gaugeOrder q.solderForm b.whole.bundle
+      b.whole.bundle.defaultConn).index,
     by rw [he, add_neg_cancel], ?_, ?_⟩
   · intro τ
     exact criterion_of_dirac fullSymbol hg hL hR hX commuteD (polar τ)
@@ -414,9 +432,12 @@ public theorem sector_bvp
     (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
     (hA : b.left.bundle.adjointGaugeBundle.SmoothConnection ⊤ A) :
     let augL := sobolevAugmentedOperator b.left.bundle qL.solderForm A gaugeOrder
-    let augR := sobolevAugmentedOperator (DiskBundle.framedSpinBundle p t).bundle (DiskBundle.equation p).solderForm (DiskBundle.referenceConnection t) gaugeOrder
-    let tL := TangentialTrace.coeTrace.symm.toContinuousLinearMap ∘L variationTrace g.leftTube b.left (gaugeOrder + 1)
-    let tR := TangentialTrace.coeTrace.symm.toContinuousLinearMap ∘L variationTrace (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) (gaugeOrder + 1)
+    let augR := sobolevAugmentedOperator (DiskBundle.framedSpinBundle p t).bundle
+      (DiskBundle.equation p).solderForm (DiskBundle.referenceConnection t) gaugeOrder
+    let tL := TangentialTrace.coeTrace.symm.toContinuousLinearMap ∘L variationTrace g.leftTube
+      b.left (gaugeOrder + 1)
+    let tR := TangentialTrace.coeTrace.symm.toContinuousLinearMap ∘L variationTrace
+      (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) (gaugeOrder + 1)
     (∀ τ {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [CompleteSpace Z]
       (r : TangentialTrace × TangentialTrace →L[ℝ] Z),
       (r ∘L (ChamberDegree.weakIncl τ).prodMap (Cigar.incl τ)).IsFredholm →
@@ -426,8 +447,10 @@ public theorem sector_bvp
   rw [hl] at hL
   have hR := hg.right
   rw [hr, htube, hb] at hR
-  have ha : (DiskBundle.framedSpinBundle p t).bundle.adjointGaugeBundle.SmoothConnection ⊤ (DiskBundle.referenceConnection t) := (DiskBundle.xSm_referenceConfiguration t).A
-  have ha' : b.right.bundle.adjointGaugeBundle.SmoothConnection ⊤ (DiskBundle.referenceConnection t) := by rw [hb]; exact ha
+  have ha : (DiskBundle.framedSpinBundle p t).bundle.adjointGaugeBundle.SmoothConnection ⊤
+    (DiskBundle.referenceConnection t) := (DiskBundle.xSm_referenceConfiguration t).A
+  have ha' : b.right.bundle.adjointGaugeBundle.SmoothConnection ⊤
+    (DiskBundle.referenceConnection t) := by rw [hb]; exact ha
   obtain ⟨k, k', sum, primal, dual⟩ := criteria hg hA ha'
   rw [hl, hr, htube, hb] at primal dual
   have left := packs hL hA
@@ -437,13 +460,17 @@ public theorem sector_bvp
   · intro τ Z _ _ _ r hr
     have incoming := incoming_test τ r hr
     exact left.fredholm right (primal τ _ incoming).1
-  · have hU := Bundle.compact_lower (hL.bundle.regular_bundle.push fullSymbol.ρ) (Nat.lt_succ_self gaugeOrder)
-    have hV := Bundle.compact_lower (hL.bundle.regular_bundle.push fullSymbol.τ) (Nat.lt_succ_self gaugeOrder)
+  · have hU := Bundle.compact_lower (hL.bundle.regular_bundle.push fullSymbol.ρ)
+    (Nat.lt_succ_self gaugeOrder)
+    have hV := Bundle.compact_lower (hL.bundle.regular_bundle.push fullSymbol.τ)
+      (Nat.lt_succ_self gaugeOrder)
     apply right.bijective
-    refine mass_bridge (row := Cigar.proj t ∘L FullTrace.tan) (primal t) (dual t) sum hU hV (comps t)
+    refine mass_bridge (row := Cigar.proj t ∘L FullTrace.tan) (primal t) (dual t) sum hU hV
+      (comps t)
       (P_iR t) (row_iR t) (iR_row_P t) ?_ ?_ ?_
     · intro x y h₁ h₂ hx hy
-      exact Bochner.ker_left hL hg.glue.covers_left g.leftTube_side hA gaugeOrder x y h₁ h₂ (orthogonal t hx hy)
+      exact Bochner.ker_left hL hg.glue.covers_left g.leftTube_side hA gaugeOrder x y h₁ h₂
+        (orthogonal t hx hy)
     · intro x h hx
       apply Bochner.capKer_packConfiguration ht (nonres ht) x h
       simp only [ContinuousLinearMap.comp_apply, Cigar.proj_apply,
@@ -455,4 +482,4 @@ public theorem sector_bvp
 end Yamabe.TorusCap.Cigar.Kernel
 
 end
-end OAI
+end ExoticFourSphere

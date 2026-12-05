@@ -9,14 +9,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.MatchGerms
 
 /-! Supported isotopies of homotheties on star-convex sets. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -35,7 +34,8 @@ lemma homothety_alt (x : E) (t : ℝ) (y : E) : homothety x t y = x+t •
 
 section
 omit [FiniteDimensional ℝ E]
-@[fun_prop] lemma continuous_homothety (x : E) : Continuous (fun z : ℝ×E => homothety x z.1 z.2) := by unfold homothety; fun_prop
+@[fun_prop] lemma continuous_homothety (x : E) : Continuous (fun z : ℝ×E => homothety x z.1 z.2)
+  := by unfold homothety; fun_prop
 @[simp] lemma homothety_zero (x y : E) : homothety x 0 y = x := by simp[homothety]
 @[simp] lemma homothety_one (x : E) : homothety x 1 = id := by ext; simp [homothety]
 @[simp] lemma homothety_x (x : E) (t) : homothety x t x = x := by simp[homothety_alt]
@@ -47,16 +47,21 @@ lemma homothety_maps (a : StarConvex ℝ x K) (m : t ∈ timeInterval) : MapsTo 
  fun _ i => a i (sub_nonneg.2 m.2) m.1 (sub_add_cancel ..)
 lemma homotopicOn_star (a : StarConvex ℝ x K) : HomotopicOn (fun _ => x) id K K :=
  ⟨fun z => homothety x z.1 z.2, (continuous_homothety x).continuousOn,
-    fun _ i => homothety_maps a i.1 i.2, fun _ _ => homothety_zero .., fun _ _ => by simp, fun _ _ _ _ i => i.elim⟩
+    fun _ i => homothety_maps a i.1 i.2, fun _ _ => homothety_zero .., fun _ _ => by simp,
+      fun _ _ _ _ i => i.elim⟩
 end
 
 lemma smoothAt_homothety (x : E) (t : ℝ) (y : E) : SmoothAt (fun z : ℝ×E => homothety x z.1 z.2)
     (t, y) := by unfold homothety; fun_prop
 lemma diffeo_homothety (x : E) (d : t ≠ 0) : IsDiffeomorphism (homothety x t) := by
- have i : LeftInverse (homothety x t⁻¹) (homothety x t) := congr_fun (show homothety x t⁻¹ ∘ homothety x t = id by rw[homothety_trans, inv_mul_cancel₀ d, homothety_one])
- have j : LeftInverse (homothety x t) (homothety x t⁻¹) := congr_fun (show homothety x t ∘ homothety x t⁻¹ = id by rw[homothety_trans, mul_inv_cancel₀ d, homothety_one])
- refine {localDiffeoAt := fun y => (?_ : InverseGerms _ (homothety x t⁻¹) _).localDiffeoAt, bijective := ⟨i.injective, j.surjective⟩}
- exact ⟨⟨(smoothAt_homothety ..).right, (smoothAt_homothety ..).right, Filter.Eventually.of_forall i⟩,
+ have i : LeftInverse (homothety x t⁻¹) (homothety x t) := congr_fun (show homothety x t⁻¹ ∘
+   homothety x t = id by rw[homothety_trans, inv_mul_cancel₀ d, homothety_one])
+ have j : LeftInverse (homothety x t) (homothety x t⁻¹) := congr_fun (show homothety x t ∘
+   homothety x t⁻¹ = id by rw[homothety_trans, mul_inv_cancel₀ d, homothety_one])
+ refine {localDiffeoAt := fun y => (?_ : InverseGerms _ (homothety x t⁻¹) _).localDiffeoAt,
+   bijective := ⟨i.injective, j.surjective⟩}
+ exact ⟨⟨(smoothAt_homothety ..).right, (smoothAt_homothety ..).right,
+   Filter.Eventually.of_forall i⟩,
           Filter.Eventually.of_forall j⟩
 
 variable {f g : E → Y} {U : Set Y}
@@ -89,15 +94,18 @@ lemma of_germ_starConvex (k : IsCompact K) (q : StarConvex ℝ x K) (a : Embeddi
  rw[nhdsSet_singleton] at s
  obtain ⟨t, i, j⟩ := (((homothety_small k s).filter_mono nhdsWithin_le_nhds).and
      (show ∀ᶠt:ℝ in 𝓝[>] 0,t∈Ioc 0 1 from Ioc_mem_nhdsGT zero_lt_one)).exists
- exact (a.isotopic_to_shrink k q u j).trans (AmbientIsotopicOn.trans ⟨h, d, w, i⟩ (b.isotopic_to_shrink k q v j).swap)
+ exact (a.isotopic_to_shrink k q u j).trans (AmbientIsotopicOn.trans ⟨h, d, w,
+   i⟩ (b.isotopic_to_shrink k q v j).swap)
 
 lemma move_starConvex (k : IsCompact K) (q : StarConvex ℝ x K) (m : x ∈ K)
     (a : DiffeoOn f K) (b : DiffeoOn g K)
     {Z : Set Y} (c : IsPreconnected Z) (n : U ∈ 𝓝ˢ Z) (i : MapsTo f K Z) (j : MapsTo g K Z)
-    (r : Orientation Y E) (e : r.frameSign (f x) (differential f x) = r.frameSign (g x) (differential g x)) :
+    (r : Orientation Y E) (e : r.frameSign (f x) (differential f x)
+      = r.frameSign (g x) (differential g x)) :
     AmbientIsotopicOn f g K U ∅ := by
  have h := point_move (.std E) r (a.localDiffeoAt x m) (b.localDiffeoAt x m) c n (i m) (j m)
-    (by rwa[orientationSign_read _ (a.localDiffeoAt x m), orientationSign_read _ (b.localDiffeoAt x m)])
+    (by rwa[orientationSign_read _ (a.localDiffeoAt x m), orientationSign_read _
+      (b.localDiffeoAt x m)])
  exact of_germ_starConvex k q a.embeddingOn b.embeddingOn
     (nhdsSet_mono (image_subset_iff.mpr i) n) (nhdsSet_mono (image_subset_iff.mpr j) n) h
 
@@ -107,4 +115,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,20 +7,20 @@ module
 
 public import LeanPool.ExoticFourSphere.GeometricTopology.TorusInsertion.BoundaryGluing
 
-namespace OAI
+/-! Gluing local replacements with compatible boundary markings. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Gluing local replacements with compatible boundary markings. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace GeometricTopology.TorusInsertion
 open TorusSubdivision
 open TorusEmbedding (circleEquiv squareHomeomorph)
 open DifferentialTopology
-open DifferentialTopology.Handles (HandleSites ScaledDisk TorusFactor puncturedTorus puncturedTorus_subset_chart diskInTorus)
+open DifferentialTopology.Handles (HandleSites ScaledDisk TorusFactor puncturedTorus
+  puncturedTorus_subset_chart diskInTorus)
 open scoped CircleHomeomorphism
 
 variable {C : HandleSites} {δ ρ : ℝ} {s : ValidScales δ ρ} {f : angleMaps C}
@@ -29,11 +29,14 @@ structure LocalReplacements (s : ValidScales δ ρ) (f : angleMaps C) where
    localReplacements : C.sites → TorusReplacement TorusFactor
    markings : C.sites → BoundaryMarkings TorusFactor
    mark_eq_id (p) : (markings p).outerLongitude = Homeomorph.refl _
-   identifications (p : C.sites) : CompactGraph (localReplacements p).drilledTorus (localBoundary s f p)
+   identifications (p : C.sites) : CompactGraph (localReplacements p).drilledTorus
+     (localBoundary s f p)
    outer_boundary (p : C.sites) x y :
-     (identifications p).rel (circlePoint ((markings p).outerMeridian x), (markings p).outerLongitude y) (diskInTorus (circleEquiv x).val, y)
+     (identifications p).rel (circlePoint ((markings p).outerMeridian x),
+       (markings p).outerLongitude y) (diskInTorus (circleEquiv x).val, y)
    child_boundary (p : C.sites) (r : TorusFactor) x y :
-     (identifications p).rel ((localReplacements p).e r (circlePoint ((markings p).innerMeridian r x), (markings p).innerLongitude r y))
+     (identifications p).rel ((localReplacements p).e r (circlePoint ((markings p).innerMeridian
+       r x), (markings p).innerLongitude r y))
        (twistedChildChart s (f p) r x (circleEquiv y).val)
 
 namespace LocalReplacements
@@ -50,13 +53,15 @@ def sub (p : C.sites) : CompactGraph (A.localDrilledTorus p) (localAttachment s 
   (CompactGraph.ofInjection (A.identifications p).dom_compact ((parentReplacement A.o).e p)
    (((parentReplacement A.o).cont p).mono sdiff_subset) rfl
    (((parentReplacement A.o).inj p).mono sdiff_subset)).symm.trans
-    ((A.identifications p).trans (CompactGraph.ofInjection (A.identifications p).ran_compact (insertionChart p)
+    ((A.identifications p).trans (CompactGraph.ofInjection (A.identifications p).ran_compact
+      (insertionChart p)
       ((hike_cont _).mono (boundary_subset s f p)) rfl
       (fun _ d _ m v => (hike_thin (boundary_subset s f p d) (boundary_subset s f p m) v).2)))
 
 lemma move {p : C.sites} {x : OpenSolidTorus} {y : modelSpace} (k : (A.identifications p).rel x y) :
     (A.sub p).rel ((parentReplacement A.o).e p x) (insertionChart p y) :=
-   ⟨x, ⟨_, (A.identifications p).mem_source k, rfl, rfl⟩, y, k, _, (A.identifications p).mem_target k, rfl, rfl⟩
+   ⟨x, ⟨_, (A.identifications p).mem_source k, rfl, rfl⟩, y, k, _,
+     (A.identifications p).mem_target k, rfl, rfl⟩
 
 lemma localGraph_boundary (p : C.sites) (x y) :
    (A.sub p).rel (parentBoundary A.o p x y) (childBoundaryPoint p x y) := by
@@ -73,10 +78,13 @@ lemma parentGraph_agrees (p) :
  · have t := (A.sub p).mem_source d
    obtain ⟨v, w, rfl⟩ := has_gate (p := p) A.o ((parentGraph A.o).mem_source a)
      (image_mono sdiff_subset t)
-   exact ((parentGraph _).unique_right a (child_boundary_map ..)).trans ((A.sub p).unique_right (A.localGraph_boundary p v w) d)
+   exact ((parentGraph _).unique_right a (child_boundary_map ..)).trans ((A.sub p).unique_right
+     (A.localGraph_boundary p v w) d)
  have t : g ∈ insertionChart p '' localBoundary s f p := (A.sub p).mem_target d
- obtain ⟨v, w, rfl⟩ := has_tab ((parentGraph A.o).mem_target a) (image_mono (boundary_subset s f p) t)
- exact ((parentGraph _).unique_left a (child_boundary_map _ p v w)).trans ((A.sub p).unique_left (A.localGraph_boundary p v w) d)
+ obtain ⟨v, w, rfl⟩ := has_tab ((parentGraph A.o).mem_target a) (image_mono (boundary_subset s f
+   p) t)
+ exact ((parentGraph _).unique_left a (child_boundary_map _ p v w)).trans ((A.sub p).unique_left
+   (A.localGraph_boundary p v w) d)
 
 lemma localGraphs_agree (p q : C.sites) : (A.sub p).Agrees (A.sub q) := by
  rcases eq_or_ne p q with rfl|n
@@ -100,7 +108,8 @@ def boundaryMarkings (R : CircleHomeomorphism) : BoundaryMarkings C.Outlet where
 lemma compatible_markings (R : CircleHomeomorphism) : MarkedReplacement
     (attachingMaps s f R) A.compositeReplacement (A.boundaryMarkings R) := by
  let d := CompactGraph.glueFamily finite_univ A.sub (fun _ _ _ _ => A.localGraphs_agree ..)
- let z := (parentGraph A.o).glueUnion d (by intro _ _ _ _ a b; obtain ⟨p, _, v⟩ := b; exact A.parentGraph_agrees p a v)
+ let z := (parentGraph A.o).glueUnion d (by intro _ _ _ _ a b; obtain ⟨p, _, v⟩ :=
+   b; exact A.parentGraph_agrees p a v)
  refine ⟨z.cast ?_ ?_, ?_,?_⟩
  · rw [biUnion_univ]; exact ((parentReplacement A.o).drilledTorus_compose A.localReplacements).symm
  · rw [biUnion_univ]; exact (boundary_decomposition s f R).symm
@@ -131,4 +140,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

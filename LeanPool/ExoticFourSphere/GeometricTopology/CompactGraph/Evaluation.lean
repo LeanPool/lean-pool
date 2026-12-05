@@ -7,14 +7,13 @@ module
 
 public import LeanPool.ExoticFourSphere.GeometricTopology.BallPair.Faces
 
-namespace OAI
+/-! Evaluation and images of a compact graph on its source. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Evaluation and images of a compact graph on its source. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace GeometricTopology
 
@@ -38,7 +37,8 @@ lemma run_cont [T2Space X][T2Space Y] : ContinuousOn p.extension U := by
  rw [continuousOn_iff_continuous_domRestrict]
  exact (continuous_subtype_val.comp p.map.continuous).congr
    fun x => p.map_eq (x := x) (p.graph_extension x.prop)
-lemma run_inj : InjOn p.extension U := fun _ a _ b => (p.injective_iff (p.graph_extension a) (p.graph_extension b)).mpr
+lemma run_inj : InjOn p.extension U := fun _ a _ b => (p.injective_iff (p.graph_extension a)
+  (p.graph_extension b)).mpr
 
 lemma run_matches {A : Set X} (h : A ⊆ U) : p.Matches A (p.extension '' A) :=
  fun _ _ t => (p.extension_eq t) ▸ (p.run_inj.mem_image_iff h (p.mem_source t)).symm
@@ -61,4 +61,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -14,19 +14,19 @@ Perturbing a homotopy to obtain a family of embeddings and extending the isotopy
 space.
 -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
 variable {T X Y S : Type}
- [TopologicalSpace T] [SmoothRetract T] [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y]
+ [TopologicalSpace T] [SmoothRetract T] [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace
+   Y] [SmoothRetract Y]
  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
 
 variable {K L : Set (T×X)} {f g : T×X → Y}
@@ -37,7 +37,8 @@ lemma FixedFirstJet.track (w:FixedFirstJet f g L)(a:∀z∈L,SmoothAt g z):Fixed
  eqOn _ m := Prod.ext rfl (w.eqOn m)
  sameDifferential z m := by
     refine ContinuousLinearMap.ext fun v =>?_
-    rw [differential_apply_track (w.smoothAt _ m), differential_apply_track (a _ m), w.sameDifferential _ m]
+    rw [differential_apply_track (w.smoothAt _ m), differential_apply_track (a _ m),
+      w.sameDifferential _ m]
 
 variable {p n m : ℕ}
 variable {r:T×X→S→L[ℝ] Ambient Y}{b:T×X→ℝ}
@@ -46,10 +47,13 @@ lemma embeddingOn_perturbedTrack
     (hT : HasDimension T p) (hX : HasDimension X n) (hY : HasDimension Y m) (h : p+2*n<m)
     (d:PerturbationFamily r)(a:∀x,SmoothAt b x)(j:support b=Lᶜ)
     (w : EmbeddingOn (track f) L) :
-    ∀ᶠs in genericParameters S,∀K,(∀x∈K,RegularPerturbation f r b s x)→EmbeddingOn (track (perturbedMap f r b s)) K:=by
- filter_upwards[genericParameters_track_immersionAt f d b, genericParameters_time f d b] with s i t K y
+    ∀ᶠs in genericParameters S,∀K,(∀x∈K,RegularPerturbation f r b s x)→EmbeddingOn (track
+      (perturbedMap f r b s)) K:=by
+ filter_upwards[genericParameters_track_immersionAt f d b, genericParameters_time f d b] with s
+   i t K y
  have g:∀z∈L,SmoothAt f z:=fun z m=>(w.smoothAt _ m).thenComp (SmoothAt.snd _)
- have c : FixedFirstJet (track (perturbedMap f r b s)) (track f) L := (fixedFirstJet_perturbedMap s g d a j).track g
+ have c : FixedFirstJet (track (perturbedMap f r b s)) (track f) L :=
+   (fixedFirstJet_perturbedMap s g d a j).track g
  have ne {z : T×X} (m : z ∉ L) : b z ≠ 0 := by rwa [←mem_support, j]
  constructor
  · intro z l
@@ -73,7 +77,8 @@ lemma exists_generalPosition_track (k : IsCompact K) (l : IsCompact L)
     {A : Set (ParametrizedMap Y)} (a : A.Countable)
     (c : ContinuousOn f K) (w : EmbeddingOn (track g) L) (q : EqOn g f (L ∩ K))
     (hT : HasDimension T p) (hX : HasDimension X n) (hY : HasDimension Y m) (h : p+2*n<m) :
-    ∃ᶠs in compactOpenNhds K f, FixedFirstJet s g L ∧ GeneralPosition s K L A ∧ EmbeddingOn (track s) K:=by
+    ∃ᶠs in compactOpenNhds K f, FixedFirstJet s g L ∧ GeneralPosition s K L A ∧
+      EmbeddingOn (track s) K:=by
  obtain ⟨S, _, _, _, u, d⟩ := exists_perturbationFamily (T×X) (Ambient Y)
  obtain ⟨b, j, _, r⟩ := trivialMeridian l.isClosed.isOpen_compl
  have z:∀x∈L,SmoothAt g x:=fun _ m=>(w.smoothAt _ m).thenComp (SmoothAt.snd _)
@@ -87,7 +92,8 @@ lemma exists_generalPosition_track (k : IsCompact K) (l : IsCompact L)
  have m := k.eventually_uniform_on_compact (q := RegularPerturbation v u b)
     (fun x m => (regularPerturbation_zero (t _ m) (d.smoothAt _) (j _)).near)
  filter_upwards[
-   (embeddingOn_perturbedTrack hT hX hY h d j r ((y.track z).embeddingOn w)).filter_mono inf_le_right,
+   (embeddingOn_perturbedTrack hT hX hY h d j r ((y.track z).embeddingOn w)).filter_mono
+     inf_le_right,
    near_generalPosition k a t d j r, m.filter_mono inf_le_left]
     using fun _ w c t => ⟨(fixedFirstJet_perturbedMap _ y.smoothAt d j r).trans y, c, w _ t⟩
 
@@ -95,21 +101,21 @@ end DifferentialTopology
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
 variable {X Y Z : Type}
- [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y] [TopologicalSpace Z] [SmoothRetract Z]
+ [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y] [TopologicalSpace
+   Z] [SmoothRetract Z]
 
 variable {f g : X → Y} {K : Set X} {U : Set Y} {n m : ℕ}
 
@@ -158,10 +164,12 @@ lemma HomotopicOn.ambient_isotopy (a : EmbeddingOn f K) (b : EmbeddingOn g K) (k
     · exact (j n).trans (t.final z).symm
  have k0 : IsCompact (timeInterval ×ˢ K) := isCompact_Icc.prod k
  obtain ⟨g', ⟨y, _, m⟩, z⟩ :=
-    ((exists_generalPosition_track k0 ((isCompact_singleton.insert _).prod l) countable_empty t.continuousOn w e
+    ((exists_generalPosition_track k0 ((isCompact_singleton.insert _).prod l) countable_empty
+      t.continuousOn w e
          height_real hx hy h).and_eventually
          (compactOpenNhds_open k0 Subset.rfl o t.mapsTo)).exists
- have q := m.ambient_isotopy isPreconnected_Icc k (o.mem_nhdsSet.2 (mapsTo_iff_image_subset.1 z)) zero_mem_timeInterval one_mem_timeInterval
+ have q := m.ambient_isotopy isPreconnected_Icc k (o.mem_nhdsSet.2 (mapsTo_iff_image_subset.1
+   z)) zero_mem_timeInterval one_mem_timeInterval
  have i:(fun x=>g' (0,x))=ᶠ[𝓝ˢ K] f:=
    (show ∀ᶠx in 𝓝ˢ K,x∈L from r).mono fun _ n=>
       (y.eqOn ⟨Or.inl rfl, n⟩).trans (u n)
@@ -190,7 +198,8 @@ lemma AmbientIsotopicOn.homotopicOn (c : ContinuousOn f K) (m : MapsTo f K U)
     {P : Set Y} (a : AmbientIsotopicOn f g K U P) :
    HomotopicOn f g K U := by
  obtain ⟨e, b, _, j⟩ := a
- exact (b.homotopicOn_here.front c m).congrNear (fun _ _ => rfl) (fun _ m => (j.self_of_nhdsSet m).symm)
+ exact (b.homotopicOn_here.front c m).congrNear (fun _ _ => rfl) (fun _ m =>
+   (j.self_of_nhdsSet m).symm)
 
 end DifferentialTopology
 
@@ -198,4 +207,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

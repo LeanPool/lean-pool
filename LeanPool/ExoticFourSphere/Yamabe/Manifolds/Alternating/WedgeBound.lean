@@ -7,11 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Wedge
 
-namespace OAI
-
 /-!
 # Wedge estimates on subtuples
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -109,4 +109,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

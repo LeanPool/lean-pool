@@ -7,11 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Mixed
 
-namespace OAI
-
 /-!
 # Construction of the wedge
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -44,7 +44,7 @@ private lemma alt_succ (g : E → (Fin n → E) → W)
     · apply neg_eq_zero.mp
       rw [← (t x).map_swap v e, ht]
       exact zero x _ j rfl (by rw [Function.comp_apply, Equiv.swap_apply_left, hi])
-  let L : E →ₗ[ℝ] MultilinearMap ℝ (fun _ : Fin n => E) W :=
+  let L : E →ₗ[ℝ] MultilinearMap (RingHom.id ℝ) (fun _ : Fin n => E) W :=
     { toFun := fun x => (t x).toMultilinearMap
       map_add' := by
         intro x y; ext v; change t (x + y) v = t x v + t y v
@@ -121,12 +121,14 @@ private lemma raw_alt : ∃ f : E [⋀^Fin n]→ₗ[ℝ] W, ∀ v, f v = wedgeRa
     exact ⟨(Alternating.of0 (B (a 0 0) (b 0 0))).toAlternatingMap, fun v => by rw [wedgeRaw]; rfl⟩
   | succ n ih =>
     simp only [wedgeRaw]
-    apply alt_succ (fun x w => wedgeRaw B (contract x a) b n w + wedgeRaw B (parity a) (contract x b) n w)
+    apply alt_succ (fun x w => wedgeRaw B (contract x a) b n w + wedgeRaw B (parity a) (contract
+      x b) n w)
     · intro x
       obtain ⟨p, hp⟩ := ih (contract x a) b
       obtain ⟨q, hq⟩ := ih (parity a) (contract x b)
       exact ⟨p + q, fun v => congrArg₂ (· + ·) (hp v) (hq v)⟩
-    · intros; rw [contract_add_left, contract_add_left, raw_add_left, raw_add_right, add_add_add_comm]
+    · intros; rw [contract_add_left, contract_add_left, raw_add_left, raw_add_right,
+      add_add_add_comm]
     · intros; rw [contract_smul_left, contract_smul_left, raw_smul_left, raw_smul_right, smul_add]
     · intro x w
       exact raw_step_zero B a b w x
@@ -188,7 +190,8 @@ lemma norm_wedge_le {P Q : ℝ}
   obtain rfl : v = 0 := Subsingleton.elim ..
   rw [wedge_eval, wedgeRaw]
 
-@[simp] lemma wedge_zero : Alternating.to0 (wedge B a b 0) = B (Alternating.to0 (a 0)) (Alternating.to0 (b 0)) :=
+@[simp] lemma wedge_zero : Alternating.to0 (wedge B a b 0) = B (Alternating.to0 (a 0))
+  (Alternating.to0 (b 0)) :=
   wedge_zero_eval B a b _
 
 end
@@ -208,7 +211,8 @@ lemma contract_wedge (x : E) (B : U →L[ℝ] V →L[ℝ] W) (a : GradedForm E U
   rw [Pi.add_apply, ContinuousAlternatingMap.add_apply, wedge_eval, wedge_eval, wedge_eval]
   exact raw_add_left ..
 
-@[simp] lemma wedge_smul_left (B : U →L[ℝ] V →L[ℝ] W) (c : ℝ) (a : GradedForm E U) (b : GradedForm E V) :
+@[simp] lemma wedge_smul_left (B : U →L[ℝ] V →L[ℝ] W) (c : ℝ) (a : GradedForm E U) (b
+  : GradedForm E V) :
     wedge B (c • a) b = c • wedge B a b := by
   funext n; ext v
   rw [Pi.smul_apply, ContinuousAlternatingMap.smul_apply, wedge_eval, wedge_eval]
@@ -231,7 +235,8 @@ lemma contract_wedge (x : E) (B : U →L[ℝ] V →L[ℝ] W) (a : GradedForm E U
   rw [Pi.add_apply, ContinuousAlternatingMap.add_apply, wedge_eval, wedge_eval, wedge_eval]
   exact raw_add_right ..
 
-@[simp] lemma wedge_smul_right (B : U →L[ℝ] V →L[ℝ] W) (a : GradedForm E U) (c : ℝ) (b : GradedForm E V) :
+@[simp] lemma wedge_smul_right (B : U →L[ℝ] V →L[ℝ] W) (a : GradedForm E U) (c : ℝ) (b
+  : GradedForm E V) :
     wedge B a (c • b) = c • wedge B a b := by
   funext n; ext v
   rw [Pi.smul_apply, ContinuousAlternatingMap.smul_apply, wedge_eval, wedge_eval]
@@ -259,7 +264,8 @@ lemma contract_wedge (x : E) (B : U →L[ℝ] V →L[ℝ] W) (a : GradedForm E U
     simp only [contract_wedge, contract_add_right, Pi.add_apply, ih]
     exact add_add_add_comm ..
 
-@[simp] lemma wedge_smul_coeff (c : ℝ) (B : U →L[ℝ] V →L[ℝ] W) (a : GradedForm E U) (b : GradedForm E V) :
+@[simp] lemma wedge_smul_coeff (c : ℝ) (B : U →L[ℝ] V →L[ℝ] W) (a : GradedForm E U) (b
+  : GradedForm E V) :
     wedge (c • B) a b = c • wedge B a b := by
   funext n
   induction n generalizing a b with
@@ -286,4 +292,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

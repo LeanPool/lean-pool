@@ -8,7 +8,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Continuation.ProbeRecursion
 public import LeanPool.ExoticFourSphere.Yamabe.Continuation.Resolvent
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Operator
 
-namespace OAI
+/-!
+# Continuation: Evaluated Probes
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -16,7 +20,6 @@ noncomputable section
 namespace Yamabe.Continuation.ResolventProbe
 open Manifolds Monopole
 open scoped Yamabe.NormedInstances
-set_option autoImplicit false
 
 variable {X : Type} [TopologicalSpace X] [Space X] [Model X (Rn 4)]
 variable {P : Bundle X SO4}
@@ -29,12 +32,14 @@ abbrev uBundle (B : Bundle X SpinGaugeGroup) : VectorBundle X AuxiliaryFiber :=
 abbrev uConn (q : Equation X) (c : Configuration X) : VectorConnection X AuxiliaryFiber :=
   Connection.push uRep (q.conn c.A)
 
-def input (q : Equation X) (B : Bundle X SpinGaugeGroup) (c : Configuration X) (x : X) : InputFiber :=
+def input (q : Equation X) (B : Bundle X SpinGaugeGroup) (c : Configuration X) (x : X)
+  : InputFiber :=
   (q.Fplus B c.A x, c.v x)
 
 /-- Evaluate a probe field. This makes sense by raw functions, but intends
 a valid configuration for a good bundle over `P`. -/
-def IteratedProbe.eval : IteratedProbe P → Equation X → Bundle X SpinGaugeGroup → Configuration X → X → AuxiliaryFiber
+def IteratedProbe.eval : IteratedProbe P → Equation X → Bundle X SpinGaugeGroup →
+  Configuration X → X → AuxiliaryFiber
   | .start ε f => fun q B c =>
     resolvent (uBundle B) q.metric (uConn q c) ε (fun x => f.f x (input q B c x))
   | .more ε a s => fun q B c =>
@@ -48,7 +53,8 @@ theorem IteratedProbe.eval_eq (s : IteratedProbe P) (q : Equation X)
   cases s <;> rw [IteratedProbe.eval] <;> rfl
 
 /-- Evaluate a perturbation in the monopole equation target. -/
-def Source.eval (σ : Source P) (q : Equation X) (B : Bundle X SpinGaugeGroup) (c : Configuration X) :
+def Source.eval (σ : Source P) (q : Equation X) (B : Bundle X SpinGaugeGroup) (c
+  : Configuration X) :
     Output X :=
   fun x => σ.finish.f x
     (c.v x, ProbeTuple.mk (fun s : σ.seeds => s.val.eval q B c x))
@@ -59,4 +65,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

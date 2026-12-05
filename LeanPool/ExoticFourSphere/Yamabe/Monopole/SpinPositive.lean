@@ -10,11 +10,10 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinInfinitesimal
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionLieAdjoint
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Adjoint
 
-namespace OAI
-
 /-! Positive and negative adjoint actions of SO(4). -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.Monopole
 open Manifolds
@@ -127,4 +126,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Exponential
 import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 
-namespace OAI
+/-!
+# Smooth Group Hom: Lie Cover
+-/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Manifolds.SmoothGroupHom
@@ -64,4 +68,4 @@ end Yamabe.Manifolds.SmoothGroupHom
 
 end
 
-end OAI
+end ExoticFourSphere

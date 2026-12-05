@@ -8,16 +8,16 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.QuadraticForm
 public import LeanPool.ExoticFourSphere.DifferentialTopology.MatchGerms
 
-/-! A Morse presentation records local quadratic charts at critical points and separates their critical values. -/
+/-! A Morse presentation records local quadratic charts at critical points and separates their
+critical values. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -53,11 +53,14 @@ lemma HasMorseChart.of_nondegenerate_at_zero {r : E → ℝ} (s : SmoothAt r 0)
  have e : (w ∘ u) 0 = 0 := by simp [j]
  refine ⟨_, _, v, e ▸ h.flip.localDiffeoAt, (congrArg v e.symm).trans h.leftInverse_apply,?_⟩
  rw [←e]
- filter_upwards [h.rightInverseNear, (k.comp_tendsto (by have t := h.inverseSmoothAt.continuousAt.tendsto; rw [h.leftInverse_apply] at t; exact t : Tendsto v _ _))] with y t n
+ filter_upwards [h.rightInverseNear, (k.comp_tendsto (by have t :=
+   h.inverseSmoothAt.continuousAt.tendsto; rw [h.leftInverse_apply] at t; exact t
+   : Tendsto v _ _))] with y t n
  simpa [b, show w (u (v y)) = y from t] using n
 
 lemma HasMorseChart.in_chart {u : E → X} {z : E} (b : LocalDiffeoAt u z) (a : SmoothAt f (u z))
-    (d : differential (f ∘ u) z = 0) (r : LocalDiffeoAt (differential (f ∘ u)) z) : HasMorseChart f (u z) := by
+    (d : differential (f ∘ u) z = 0) (r : LocalDiffeoAt (differential (f ∘ u)) z)
+      : HasMorseChart f (u z) := by
  let v : E → E := fun x => x + z
  have i : v 0 = z := zero_add _
  have h : LocalDiffeoAt v 0 := (InverseGerms.translate _ _).localDiffeoAt
@@ -66,8 +69,10 @@ lemma HasMorseChart.in_chart {u : E → X} {z : E} (b : LocalDiffeoAt u z) (a : 
  have m : differential (f ∘ u ∘ v) =ᶠ[𝓝 0] differential (f ∘ u) ∘ v := by
     filter_upwards [h.smoothAt.continuousAt.eventually s.eventually] with x y
     ext w
-    exact (differential_apply_comp (f := v) (.add (.id _) (.const ..)) y _).trans (by simp [v, differentialProc, tangentProjection_eq_id])
- have q : HasMorseChart ((f ∘ u) ∘ v) 0 := HasMorseChart.of_nondegenerate_at_zero (h.smoothAt.thenComp s)
+    exact (differential_apply_comp (f := v) (.add (.id _) (.const ..)) y _).trans (by simp [v,
+      differentialProc, tangentProjection_eq_id])
+ have q : HasMorseChart ((f ∘ u) ∘ v) 0 := HasMorseChart.of_nondegenerate_at_zero
+   (h.smoothAt.thenComp s)
     (m.eq_of_nhds.trans ((congrArg _ i).trans d))
     ((h.join (by rw [i]; exact r)).congrNear m)
  simpa [i] using q.of_localDiffeoAt (h.join (by rw [i]; exact b)) (g := f) .rfl
@@ -81,7 +86,7 @@ lemma regular (n : ¬CriticalPoint f x) : SurjectiveDifferential f x := by
  obtain ⟨v, d⟩ := e
  exact fun w _ => ⟨(w / differential f x v) • v, by rw [map_smul, smul_eq_mul, div_mul_cancel₀ _ d]⟩
 
-lemma _root_.OAI.DifferentialTopology.SurjectiveDifferential.not_critical_of_submersion
+lemma _root_.ExoticFourSphere.DifferentialTopology.SurjectiveDifferential.not_critical_of_submersion
     {f : X → ℝ} (a : SurjectiveDifferential f x) : ¬CriticalPoint f x := by
  obtain ⟨v, h⟩ := SurjectiveDifferential.iff_surjective_of_vectorTarget.mp a 1
  intro t
@@ -132,16 +137,15 @@ lemma MorsePresentation.cont (a : MorsePresentation f) : Continuous f :=
 end DifferentialTopology.Handles
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -166,12 +170,14 @@ def heightDifferential (u : E → X) (t : ambientCovectors X × E) :=
 
 lemma heightDifferential_smoothAt {u : E → X} {x} (a : SmoothAt u x) (s : ambientCovectors X) :
     SmoothAt (heightDifferential u) (s, x) :=
-    (show SmoothAt (fun v : ambientCovectors X × E => v.1 (embed (u v.2))) (s, x) by fun_prop).d_right_smoothAt
+    (show SmoothAt (fun v : ambientCovectors X × E => v.1 (embed (u v.2))) (s,
+      x) by fun_prop).d_right_smoothAt
 
 lemma heightDifferential_surjectiveDifferential {u : E → X} {x} (a : LocalDiffeoAt u x)
     (s : ambientCovectors X) :
     SurjectiveDifferential (heightDifferential u) (s, x) := by
- obtain ⟨m,k⟩ := split_left ((differential u x).toLinearMap : E →ₗ[ℝ] Ambient X) (InjectiveDifferential.iff_injective_of_vectorSource.mp a.injectiveDifferential)
+ obtain ⟨m,k⟩ := split_left ((differential u x).toLinearMap : E →ₗ[ℝ] Ambient X)
+   (InjectiveDifferential.iff_injective_of_vectorSource.mp a.injectiveDifferential)
  intro w _
  let p := w ∘L m
  refine ⟨(p, 0),?_⟩
@@ -179,7 +185,8 @@ lemma heightDifferential_surjectiveDifferential {u : E → X} {x} (a : LocalDiff
  have h (l : ambientCovectors X) : heightDifferential u (l,x) = l ∘L differential u x := by
    ext v
    have := a.smoothAt
-   unfold heightDifferential heightFunction; simp [comp_def, differentialProc, a.smoothAt.project_differential]
+   unfold heightDifferential heightFunction; simp [comp_def, differentialProc,
+     a.smoothAt.project_differential]
  change differential (fun j => heightDifferential u (j, x)) s p = w
  simp_rw [h]
  simp [differentialProc, tangentProjection_eq_id]
@@ -187,19 +194,22 @@ lemma heightDifferential_surjectiveDifferential {u : E → X} {x} (a : LocalDiff
 
 lemma localDiffeoAt_gradient (u : E → X) :
     ∀ᶠ s : ambientCovectors X in genericParameters _, ∀ x, LocalDiffeoAt u x →
-       CriticalPoint (heightFunction s) (u x) → LocalDiffeoAt (differential (heightFunction s ∘ u)) x := by
+       CriticalPoint (heightFunction s) (u x) → LocalDiffeoAt (differential (heightFunction s ∘
+         u)) x := by
  filter_upwards [generic_regular_slices (heightDifferential u)] with s k x h d
  have a := (heightDifferential_smoothAt h.smoothAt s).right
  have n : finrank ℝ (Ambient E →L[ℝ] Ambient ℝ) = finrank ℝ E := finrank_dual E
  have b := k x (by simp only [n, localDim_eq_finrank]; exact le_rfl)
     (show heightDifferential u (s, x) = 0 from d.precompose h.smoothAt (heightFunction_smoothAt ..))
     (heightDifferential_smoothAt h.smoothAt s) (heightDifferential_surjectiveDifferential h s)
- exact ⟨⟨a, (injective_iff_surjective_of_dim_eq a (by rw [localDim_eq_finrank, localDim_eq_finrank, n])).mpr b⟩, b⟩
+ exact ⟨⟨a, (injective_iff_surjective_of_dim_eq a (by rw [localDim_eq_finrank,
+   localDim_eq_finrank, n])).mpr b⟩, b⟩
 
 variable (u : E → X) (v : F → X)
 
 def pairedDifferentials : ambientCovectors X × (E × F) → (E →L[ℝ] ℝ) × (F →L[ℝ] ℝ) × ℝ :=
- fun t => (heightDifferential u (t.1, t.2.1), heightDifferential v (t.1, t.2.2), t.1 (embed (u t.2.1) - embed (v t.2.2)))
+ fun t => (heightDifferential u (t.1, t.2.1), heightDifferential v (t.1, t.2.2),
+   t.1 (embed (u t.2.1) - embed (v t.2.2)))
 
 lemma smooth_pairedDifferentials {x y} (a : LocalDiffeoAt u x) (b : LocalDiffeoAt v y)
     (s : ambientCovectors X) :
@@ -213,7 +223,8 @@ lemma smooth_pairedDifferentials {x y} (a : LocalDiffeoAt u x) (b : LocalDiffeoA
 lemma surjective_pairedDifferentials {x y} (a : LocalDiffeoAt u x) (b : LocalDiffeoAt v y)
     (s : ambientCovectors X) (e : u x ≠ v y)
    (c : CriticalPoint (heightFunction s) (u x)) (d : CriticalPoint (heightFunction s) (v y))
-   (f : LocalDiffeoAt (differential (heightFunction s ∘ u)) x) (g : LocalDiffeoAt (differential (heightFunction s ∘ v)) y) :
+   (f : LocalDiffeoAt (differential (heightFunction s ∘ u)) x) (g
+     : LocalDiffeoAt (differential (heightFunction s ∘ v)) y) :
     SurjectiveDifferential (pairedDifferentials u v) (s, x, y) := by
  rintro ⟨w, l, r⟩ _
  let D := differential (pairedDifferentials u v) (s, x, y)
@@ -225,9 +236,12 @@ lemma surjective_pairedDifferentials {x y} (a : LocalDiffeoAt u x) (b : LocalDif
           fun t => t (embed (u x) - embed (v y)) from rfl, differential_apply_left sky] at t
     have w : tangentProjection (pairedDifferentials u v (s, x, y)).2 = ContinuousLinearMap.id ℝ _ :=
        tangentProjection_eq_id _
-    simpa [differentialProc, tangentProjection_split, tangentProjection_eq_id, w, hp,-map_sub, D] using t.symm
- obtain ⟨i, hi⟩ := SurjectiveDifferential.iff_surjective_of_vectorTarget.mp f.surjectiveDifferential (w - (D (r • p, 0)).1)
- obtain ⟨j, hj⟩ := SurjectiveDifferential.iff_surjective_of_vectorTarget.mp g.surjectiveDifferential (l - (D (r • p, 0)).2.1)
+    simpa [differentialProc, tangentProjection_split, tangentProjection_eq_id, w, hp,-map_sub,
+      D] using t.symm
+ obtain ⟨i, hi⟩ := SurjectiveDifferential.iff_surjective_of_vectorTarget.mp
+   f.surjectiveDifferential (w - (D (r • p, 0)).1)
+ obtain ⟨j, hj⟩ := SurjectiveDifferential.iff_surjective_of_vectorTarget.mp
+   g.surjectiveDifferential (l - (D (r • p, 0)).2.1)
  refine ⟨(r • p, 0) + (0, (i, j)),?_⟩
  rw [map_add,← differential_apply_right sky]
  have q : (fun z => pairedDifferentials u v (s, z)) =
@@ -242,34 +256,45 @@ lemma surjective_pairedDifferentials {x y} (a : LocalDiffeoAt u x) (b : LocalDif
  have dz : differential V y = 0 := d.precompose b.smoothAt (heightFunction_smoothAt ..)
  have ax := ca.differential_smooth; have bx := cb.differential_smooth
  rw [q]
- change D (r • p, 0) + differential (fun z => (differential U z.1, differential V z.2, U z.1 - V z.2)) (x, y) (i, j) = _
+ change D (r • p, 0) + differential (fun z => (differential U z.1, differential V z.2,
+   U z.1 - V z.2)) (x, y) (i, j) = _
  simp only [differentialProc, tangentProjection_eq_id]
- change D (r • p, 0) + (differential (differential U) x i, differential (differential V) y j, differential U x i - differential V y j) = _
+ change D (r • p, 0) + (differential (differential U) x i, differential (differential V) y j,
+   differential U x i - differential V y j) = _
 
- rw [show differential (differential U) x i = _ from hi, show differential (differential V) y j = _ from hj, cz, dz]
+ rw [show differential (differential U) x i = _ from hi, show differential (differential V) y j
+   = _ from hj, cz, dz]
  exact Prod.ext (by simp) (Prod.ext (by simp) (by simpa))
 
 lemma generic_distinct_critical_values :
- ∀ᶠ s : ambientCovectors X in genericParameters _, ∀ x y, LocalDiffeoAt u x → LocalDiffeoAt v y → CriticalPoint (heightFunction s) (u x) →
-    CriticalPoint (heightFunction s) (v y) → heightFunction s (u x) = heightFunction s (v y) → u x = v y := by
- filter_upwards [localDiffeoAt_gradient u, localDiffeoAt_gradient v, generic_slices_avoid_zero (pairedDifferentials u v)] with s i j d x y a b h k e
+ ∀ᶠ s : ambientCovectors X in genericParameters _, ∀ x y, LocalDiffeoAt u x → LocalDiffeoAt v y
+   → CriticalPoint (heightFunction s) (u x) →
+    CriticalPoint (heightFunction s) (v y) → heightFunction s (u x) = heightFunction s (v y) →
+      u x = v y := by
+ filter_upwards [localDiffeoAt_gradient u, localDiffeoAt_gradient v,
+   generic_slices_avoid_zero (pairedDifferentials u v)] with s i j d x y a b h k e
  by_contra t
  apply d (x, y) _ (smooth_pairedDifferentials u v a b s)
     (surjective_pairedDifferentials u v a b s t h k (i x a h) (j y b k))
- · exact Prod.ext (show differential (heightFunction s ∘ u) x = 0 from h.precompose a.smoothAt (heightFunction_smoothAt ..))
-      (Prod.ext (show differential (heightFunction s ∘ v) y = 0 from k.precompose b.smoothAt (heightFunction_smoothAt ..))
+ · exact Prod.ext (show differential (heightFunction s ∘ u) x = 0 from h.precompose a.smoothAt
+   (heightFunction_smoothAt ..))
+      (Prod.ext (show differential (heightFunction s ∘ v) y = 0 from k.precompose b.smoothAt
+        (heightFunction_smoothAt ..))
          ((map_sub _ _ _).trans (sub_eq_zero.mpr e)))
- · rw [localDim_split, localDim_eq_finrank, localDim_eq_finrank, finrank_prod, finrank_prod, finrank_dual, finrank_dual, finrank_self]
+ · rw [localDim_split, localDim_eq_finrank, localDim_eq_finrank, finrank_prod, finrank_prod,
+   finrank_dual, finrank_dual, finrank_self]
    omega
 
 lemma exists_chart_cover {X : Type} [TopologicalSpace X] [SmoothRetract X] (x : X) :
  ∃ U ∈ 𝓝 x, ∃ p : euclidean (localDim x) → X, ∀ y ∈ U, ∃ z, p z = y ∧ LocalDiffeoAt p z := by
  obtain ⟨p, _, a, e⟩ := centered_chart (E := euclidean (localDim x)) x (euclidean_rank _).symm
- exact ⟨_, e ▸ a.localDiffeoAt.image_mem_nhds a.localDiffeoAt.near, p, by rintro _ ⟨z, d, rfl⟩; exact ⟨z, rfl, d⟩⟩
+ exact ⟨_, e ▸ a.localDiffeoAt.image_mem_nhds a.localDiffeoAt.near, p, by rintro _ ⟨z, d,
+   rfl⟩; exact ⟨z, rfl, d⟩⟩
 
 theorem generic_heightFunction_morse [CompactSpace X] : ∀ᶠ s :
     ambientCovectors X in genericParameters _, MorsePresentation (heightFunction s) := by
- have i : ∀ᶠ s : ambientCovectors X in genericParameters _, ∀ x, CriticalPoint (heightFunction s) x → HasMorseChart (heightFunction s) x :=
+ have i : ∀ᶠ s : ambientCovectors X in genericParameters _, ∀ x,
+   CriticalPoint (heightFunction s) x → HasMorseChart (heightFunction s) x :=
    genericParameters_local <| by
      rintro ⟨t, y⟩
      obtain ⟨U, o, p, h⟩ := exists_chart_cover y
@@ -279,7 +304,8 @@ theorem generic_heightFunction_morse [CompactSpace X] : ∀ᶠ s :
      intro k
      exact HasMorseChart.in_chart b (heightFunction_smoothAt ..)
        (k.precompose b.smoothAt (heightFunction_smoothAt ..)) (a z b k)
- have j : ∀ᶠ s : ambientCovectors X in genericParameters _, ∀ z : X × X, CriticalPoint (heightFunction s) z.1 → CriticalPoint (heightFunction s) z.2 →
+ have j : ∀ᶠ s : ambientCovectors X in genericParameters _, ∀ z : X × X,
+   CriticalPoint (heightFunction s) z.1 → CriticalPoint (heightFunction s) z.2 →
                       heightFunction s z.1 = heightFunction s z.2 → z.1 = z.2 :=
    genericParameters_local <| by
      rintro ⟨t, y, w⟩
@@ -306,4 +332,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

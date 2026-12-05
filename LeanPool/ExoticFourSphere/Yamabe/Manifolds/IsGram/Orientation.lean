@@ -10,11 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.VaryMetric
 import LeanPool.ExoticFourSphere.Yamabe.Fredholm.LinearSign
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.Orientation
 
-namespace OAI
-
 /-!
 Pointwise orientation lemmas for isometries and variations.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -25,7 +25,8 @@ open scoped Yamabe.NormedInstances
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-lemma IsGram.pos_transport {g h : Gram E} (hg : IsGram g) (hh : IsGram h) (o : LinearOrientation E) :
+lemma IsGram.pos_transport {g h : Gram E} (hg : IsGram g) (hh : IsGram h) (o
+  : LinearOrientation E) :
     LinearOrientation.Pos o o (g.transport h) :=
   LinearOrientation.pos_iff_det_pos.mpr (hg.det_transport_pos hh)
 
@@ -38,7 +39,8 @@ lemma Solder.orient_vary {X : Type*} [TopologicalSpace X] [Space X] [Model X E]
 
 lemma IsGram.exists_pos_iso_std [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [FiniteDimensional ℝ F] [Nontrivial F] {g : Gram E} (hg : IsGram g)
-    (o : LinearOrientation E) (p : LinearOrientation F) (hd : Module.finrank ℝ E = Module.finrank ℝ F) :
+    (o : LinearOrientation E) (p : LinearOrientation F) (hd : Module.finrank ℝ E
+      = Module.finrank ℝ F) :
     ∃ A, IsGramIso g (Gram.std F) A ∧ LinearOrientation.Pos o p A := by
   obtain ⟨A, hA⟩ := hg.exists_iso (IsGram.std F) hd
   let p' := LinearOrientation.cmap A o
@@ -73,4 +75,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

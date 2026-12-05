@@ -9,12 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Projections
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SpinorNorm
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 
-namespace OAI
-
 /-! # Configuration regularity API
 
 The configurations form an affine space modeled on sections of `B.configDifferences`.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -34,7 +34,8 @@ section output
 variable {w : Output X}
 
 theorem smoothSectionWithin_equationTarget_iff : B.equationTarget.SmoothSectionWithin n w s x ↔
-    B.selfDualForms.SmoothSectionWithin n (fun y => (w y).1) s x ∧ B.negativeSpinors.SmoothSectionWithin n (fun y => (w y).2) s x := by
+    B.selfDualForms.SmoothSectionWithin n (fun y => (w y).1) s x ∧
+      B.negativeSpinors.SmoothSectionWithin n (fun y => (w y).2) s x := by
   unfold equationTarget
   exact ⟨fun h => ⟨h.fst, h.snd⟩, fun h => h.1.prodMk h.2⟩
 
@@ -72,7 +73,8 @@ theorem RegularWithin.configDifferences [RegularModel X (n+1)] (h : B.RegularWit
 
 theorem smoothSectionWithin_configDifferences_iff :
     B.configDifferences.SmoothSectionWithin n z s x ↔
-    ((tangentBundle X).hom B.gaugeAlgebraBundle).SmoothSectionWithin n z.A s x ∧ B.positiveSpinors.SmoothSectionWithin n z.v s x := by
+    ((tangentBundle X).hom B.gaugeAlgebraBundle).SmoothSectionWithin n z.A s x ∧
+      B.positiveSpinors.SmoothSectionWithin n z.v s x := by
   unfold configDifferences
   exact ⟨fun h => ⟨h.fst, h.snd⟩, fun h => h.1.prodMk h.2⟩
 
@@ -113,7 +115,8 @@ theorem SmoothConfigWithin.pair (ha : B.adjointGaugeBundle.SmoothConnectionWithi
 
 end pair
 
-@[simp] theorem smoothConfigWithin_univ : B.SmoothConfigWithin n z Set.univ x ↔ B.SmoothConfigAt n z x := Iff.rfl
+@[simp] theorem smoothConfigWithin_univ : B.SmoothConfigWithin n z Set.univ x ↔ B.SmoothConfigAt
+  n z x := Iff.rfl
 @[simp] theorem smoothConfigOn_univ : B.SmoothConfigOn n z Set.univ ↔ B.SmoothConfig n z := by
   simp [SmoothConfigOn, SmoothConfig]
 
@@ -148,12 +151,14 @@ section mono
 variable [RegularModel X 1] {r : Set X}
 
 theorem SmoothConfigWithin.mono_of_mem_nhdsWithin (h : B.SmoothConfigWithin n z s x)
-    (hx : x ∈ r) (hr : UniqueDiffOnLeaves r) (hs : UniqueDiffOnLeaves s) (hrs : s ∈ 𝓝[r] x) (hB : B.RegularWithin 1 s x) :
+    (hx : x ∈ r) (hr : UniqueDiffOnLeaves r) (hs : UniqueDiffOnLeaves s) (hrs : s ∈ 𝓝[r] x) (hB
+      : B.RegularWithin 1 s x) :
     B.SmoothConfigWithin n z r x :=
   ⟨h.A.mono_of_mem_nhdsWithin hx hr hs hrs hB.adjointGaugeBundle, h.v.mono_of_mem_nhdsWithin hrs⟩
 
 theorem SmoothConfigWithin.mono (h : B.SmoothConfigWithin n z s x)
-    (hx : x ∈ r) (hr : UniqueDiffOnLeaves r) (hs : UniqueDiffOnLeaves s) (hrs : r ⊆ s) (hB : B.RegularWithin 1 s x) :
+    (hx : x ∈ r) (hr : UniqueDiffOnLeaves r) (hs : UniqueDiffOnLeaves s) (hrs : r ⊆ s) (hB
+      : B.RegularWithin 1 s x) :
     B.SmoothConfigWithin n z r x :=
   h.mono_of_mem_nhdsWithin hx hr hs (mem_of_superset self_mem_nhdsWithin hrs) hB
 
@@ -179,8 +184,10 @@ theorem SmoothConfigOn.mono (h : B.SmoothConfigOn n z s)
 
 theorem smoothConfigWithin_iff_smoothConfigAt (hs : s ∈ 𝓝 x) :
     B.SmoothConfigWithin n z s x ↔ B.SmoothConfigAt n z x := by
-  change _ ↔ B.adjointGaugeBundle.SmoothConnectionAt n z.A x ∧ B.positiveSpinors.SmoothSectionAt n z.v x
-  rw [SmoothConfigWithin, smoothConnectionWithin_of_mem_nhds hs, smoothSectionWithin_iff_smoothSectionAt hs]
+  change _ ↔ B.adjointGaugeBundle.SmoothConnectionAt n z.A x ∧ B.positiveSpinors.SmoothSectionAt
+    n z.v x
+  rw [SmoothConfigWithin, smoothConnectionWithin_of_mem_nhds hs,
+    smoothSectionWithin_iff_smoothSectionAt hs]
 
 theorem SmoothConfigWithin.smoothConfigAt (h : B.SmoothConfigWithin n z s x) (hs : s ∈ 𝓝 x) :
     B.SmoothConfigAt n z x :=
@@ -195,11 +202,13 @@ variable [RegularModel X (n+1)]
 theorem SmoothConfigWithin.eventually (h : B.SmoothConfigWithin n z s x)
     (hs : UniqueDiffOnLeaves s) (hB : B.RegularWithin (n+1) s x) :
     ∀ᶠ y in 𝓝[s] x, B.SmoothConfigWithin n z s y :=
-  (h.A.eventually hs hB.adjointGaugeBundle).and (h.v.eventually (hB.positiveSpinors.of_le le_self_add))
+  (h.A.eventually hs hB.adjointGaugeBundle).and (h.v.eventually (hB.positiveSpinors.of_le
+    le_self_add))
 
 theorem SmoothConfigAt.eventually (h : B.SmoothConfigAt n z x) (hB : B.RegularAt (n+1) x) :
     ∀ᶠ y in 𝓝 x, B.SmoothConfigAt n z y := by
-  simpa only [nhdsWithin_univ, smoothConfigWithin_univ] using SmoothConfigWithin.eventually h uniqueDiffOnLeaves_univ hB
+  simpa only [nhdsWithin_univ, smoothConfigWithin_univ] using SmoothConfigWithin.eventually h
+    uniqueDiffOnLeaves_univ hB
 
 end mono
 
@@ -225,8 +234,10 @@ theorem SmoothConfigWithin.of_sub (h : B.SmoothConfigWithin n z s x)
 
 @[aos]
 theorem smoothConfigWithin_one_iff_smoothSectionWithin :
-    (1 : Bundle X SpinGaugeGroup).SmoothConfigWithin n z s x ↔ (1 : Bundle X SpinGaugeGroup).configDifferences.SmoothSectionWithin n z s x := by
-  rw [smoothSectionWithin_configDifferences_iff, SmoothConfigWithin, adjointGaugeBundle_one, smoothConnectionWithin_one_iff, gaugeAlgebraBundle_one]
+    (1 : Bundle X SpinGaugeGroup).SmoothConfigWithin n z s x ↔ (1
+      : Bundle X SpinGaugeGroup).configDifferences.SmoothSectionWithin n z s x := by
+  rw [smoothSectionWithin_configDifferences_iff, SmoothConfigWithin, adjointGaugeBundle_one,
+    smoothConnectionWithin_one_iff, gaugeAlgebraBundle_one]
 
 @[aos]
 theorem smoothConfigWithin_one_zero : (1 : Bundle X SpinGaugeGroup).SmoothConfigWithin n 0 s x :=
@@ -239,10 +250,11 @@ theorem configDifferences_one (ht : tangentBundle X = 1) :
 @[aos]
 theorem smoothConfigWithin_one_iff (ht : tangentBundle X = 1) :
     (1 : Bundle X SpinGaugeGroup).SmoothConfigWithin n z s x ↔ SmoothWithin n z s x := by
-  rw [smoothConfigWithin_one_iff_smoothSectionWithin, configDifferences_one ht, smoothSectionWithin_one]
+  rw [smoothConfigWithin_one_iff_smoothSectionWithin, configDifferences_one ht,
+    smoothSectionWithin_one]
 
 end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

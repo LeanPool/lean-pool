@@ -8,14 +8,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinGaugeAdjoint
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionAd
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionLieAdjoint
 
-namespace OAI
-
 /-!
 # Individual simple adjoint representations
 
 The adjoint action restricts to each orthogonal 3-space corresponding to
 an `Sp1` node; we bundle each as an action on `ImaginaryQuaternion`.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -136,4 +136,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

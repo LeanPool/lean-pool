@@ -9,13 +9,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.CompactObst
 
 /-! Moving meridian supports past finitely many obstacles. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -65,11 +64,14 @@ lemma RegularSheetPoint.pathConnected_diff_finite (a : RegularSheetPoint W x) (v
  intro F a
  let T := D ∩ diskMap f ⁻¹' F
  have q : T.Finite := (a.subset (image_subset_iff.mpr fun _ (m : _ ∈ T) => m.2)).of_finite_image
-    (fun _ y _ z e => Prod.mk.inj (h (h' ((sub _).mpr y.1)).2.2.1 (h' ((sub _).mpr z.1)).2.2.1 e) |>.1)
+    (fun _ y _ z e => Prod.mk.inj (h (h' ((sub _).mpr y.1)).2.2.1 (h' ((sub _).mpr z.1)).2.2.1
+      e) |>.1)
  unfold P; rw[←image_sdiff_preimage, show D\diskMap f ⁻¹' F = D\T by unfold T; grind]
- exact (q.countable.countablyParametrized.isPathConnected_complement (t := 0) localDim_complex (by decide) isOpen_ball
+ exact (q.countable.countablyParametrized.isPathConnected_complement (t :=
+   0) localDim_complex (by decide) isOpen_ball
     ((convex_ball _ _).isConnected ⟨_, mem_ball_self p⟩)).image'
-    (fun y t => ((immersionAt_column y).smoothAt.thenComp (h' ((sub _).mpr t.1)).1.smoothAt).continuousAt.continuousWithinAt)
+    (fun y t => ((immersionAt_column y).smoothAt.thenComp (h' ((sub _).mpr
+      t.1)).1.smoothAt).continuousAt.continuousWithinAt)
 
 lemma HasMeridianSupportIn.propagate_on_sheet
     (p : IsOpen (V\W))
@@ -90,7 +92,8 @@ lemma RegularSheetGerm.frequently_outside_finite
     {F : Set complexTwoSpace} (l : F.Finite)
     (p : RegularSheetGerm W P) (m : x ∈ P) :
     ∃ᶠy in 𝓝 x,y∈P\F:=
-   ((RegularSheetPoint.frequently_regular_outside (p.1 m) l.countable.countablyParametrized).and_eventually (p.2 _ m)).mono
+   ((RegularSheetPoint.frequently_regular_outside (p.1 m)
+     l.countable.countablyParametrized).and_eventually (p.2 _ m)).mono
       fun _ h => ⟨h.2.mp (regularLocus_sub h.1.1), h.1.2⟩
 
 lemma HasMeridianSupportIn.propagate_connected
@@ -104,7 +107,8 @@ lemma HasMeridianSupportIn.propagate_connected
     (t : HasMeridianSupportIn V W U x) :
     ∀ y ∈ P\F, HasMeridianSupportIn V W U y := by
  let I x:= ∃ᶠy in 𝓝 x,y∈regularLocus W\F ∧ HasMeridianSupportIn V W U y
- have clause {N : Set complexTwoSpace} (a : RegularSheetGerm W N) (w : HasInessentialNeighborhood V N) (j : IsPathConnected (N\F))
+ have clause {N : Set complexTwoSpace} (a : RegularSheetGerm W N) (w
+   : HasInessentialNeighborhood V N) (j : IsPathConnected (N\F))
       (z) (g : z ∈ N) : I z ↔ ∀ y ∈ N\F, HasMeridianSupportIn V W U y := by
    refine ⟨?_, fun h => (a.frequently_outside_finite l g).mono fun _ d => ⟨⟨a.1 d.1, d.2⟩, h _ d⟩⟩
    intro h
@@ -112,8 +116,10 @@ lemma HasMeridianSupportIn.propagate_connected
    exact h.propagate_on_sheet p o j (sdiff_subset.trans a.1)
       ((sdiff_subset_sdiff_left a.1).trans u)
       (w.smaller sdiff_subset) ⟨n.mp (regularLocus_sub d), k⟩
- have patch (z) (d : z ∈ P) :∃ N, RegularSheetGerm W N ∧ z ∈ N ∧ HasInessentialNeighborhood V N ∧ IsPathConnected (N\F) := by
-    obtain ⟨_, a, w,-, c, h⟩ := RegularSheetPoint.pathConnected_diff_finite (r d) (v.mem_nhds <| s <| regularLocus_sub (r d)) univ_mem
+ have patch (z) (d : z ∈ P) :∃ N, RegularSheetGerm W N ∧ z ∈ N ∧ HasInessentialNeighborhood V N
+   ∧ IsPathConnected (N\F) := by
+    obtain ⟨_, a, w,-, c, h⟩ := RegularSheetPoint.pathConnected_diff_finite (r d) (v.mem_nhds <|
+      s <| regularLocus_sub (r d)) univ_mem
     exact ⟨_, a, w, c, h _ l⟩
  have g : I x := by
    obtain ⟨_, a, n, c, h⟩ := patch x m.1
@@ -135,15 +141,14 @@ lemma HasMeridianSupportIn.propagate_connected
 end DifferentialTopology.Handles
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -166,7 +171,8 @@ def HasDisjointSupports (V W : Set complexTwoSpace) (S : Set (Set complexTwoSpac
 def HasFiniteDisjointSupports (V W : Set complexTwoSpace) (S : Set (Set complexTwoSpace))
     (P : Set complexTwoSpace) : Prop := ∀ F, F.Finite → F ⊆ P → HasDisjointSupports V W S F
 
-variable {V W Y P A Q R F : Set complexTwoSpace} {K : complexTwoSpace → Set complexTwoSpace} {S : Set (Set complexTwoSpace)}
+variable {V W Y P A Q R F : Set complexTwoSpace} {K : complexTwoSpace → Set complexTwoSpace} {S
+  : Set (Set complexTwoSpace)}
          {x z : complexTwoSpace}
 
 lemma HasInessentialNeighborhood.subset_ambient (t : HasInessentialNeighborhood V P) :
@@ -177,7 +183,8 @@ def supportComplement (V Y : Set complexTwoSpace) (K : complexTwoSpace → Set c
    (V\Y) \ ⋃x ∈ F, K x
 
 namespace DisjointMeridianSupports
-lemma sub (a : DisjointMeridianSupports V W Y F K) (t : A ⊆ F) : DisjointMeridianSupports V W Y A K :=
+lemma sub (a : DisjointMeridianSupports V W Y F K) (t : A ⊆ F) : DisjointMeridianSupports V W Y
+  A K :=
   ⟨fun _ m => a.supports _ (t m), a.disjoint.subset t,
       fun _ m => a.avoids _ (t m)⟩
 
@@ -200,7 +207,8 @@ lemma insert_of_localSupport (y : Y ∈ S)
  classical
  obtain ⟨H, s, d⟩ := u
  have a : Disjoint H Y := disjoint_left.mpr fun _ h => (s h).1.2
- have p j (m : j ∈ F) : Disjoint H (K j) := disjoint_left.mpr fun _ h q => (s h).2 (mem_iUnion₂.mpr ⟨_, m, q⟩)
+ have p j (m : j ∈ F) : Disjoint H (K j) := disjoint_left.mpr fun _ h q =>
+   (s h).2 (mem_iUnion₂.mpr ⟨_, m, q⟩)
  have r j (m : j ∈ F) : j ≠ x := by
     rintro rfl; exact disjoint_left.mp (p _ m) d.containsPoint (b.supports _ m).containsPoint
  let L j := if j = x then H else K j
@@ -220,7 +228,8 @@ lemma insert_of_localSupport (y : Y ∈ S)
  rw[l _ m]; exact b.avoids _ m
 
 lemma insert_along_sheet
-   (h : SupportConditions V W S) (y : Y ∈ S) (u : HasMeridianSupportIn V W (supportComplement V Y K F) x) (s : F.Finite)
+   (h : SupportConditions V W S) (y : Y ∈ S) (u : HasMeridianSupportIn V W (supportComplement V
+     Y K F) x) (s : F.Finite)
    (v : IsPreconnected P) (d : P ⊆ regularLocus W)
    (m : x ∈ P)
    (t : z ∈ P\F) :
@@ -228,13 +237,15 @@ lemma insert_along_sheet
  have g : x ∉ F := by
     obtain ⟨L, c, p⟩ := u
     exact fun f => (c p.containsPoint).2 (mem_iUnion₂.mpr ⟨_, f, (b.supports _ f).containsPoint⟩)
- exact b.insert_of_localSupport y (u.propagate_connected h.ambientOpen h.exteriorOpen h.contained (b.isOpen_complement h y s) s
+ exact b.insert_of_localSupport y (u.propagate_connected h.ambientOpen h.exteriorOpen
+   h.contained (b.isOpen_complement h y s) s
      ((sdiff_subset_sdiff_left regularLocus_sub).trans (b.segment_disjoint h y)) v d ⟨m, g⟩ z t)
 
 lemma subset_complement {E : Set complexTwoSpace}
    (s : E ⊆ F) (w : x ∈ F) (n : x ∉ E) :
     K x ⊆ supportComplement V Y K E := fun _ t => by
- refine ⟨⟨(b.supports x w).inessentialNeighborhood.subset_ambient t, disjoint_left.mp (b.avoids x w) t⟩,?_⟩
+ refine ⟨⟨(b.supports x w).inessentialNeighborhood.subset_ambient t,
+   disjoint_left.mp (b.avoids x w) t⟩,?_⟩
  intro m; obtain ⟨j, u, k⟩ := mem_iUnion₂.mp m
  exact disjoint_left.mp (b.disjoint w (s u) (fun h => n (h ▸ u))) t k
 
@@ -252,7 +263,8 @@ lemma HasDisjointSupports.insert_of_connected
    HasDisjointSupports V W S (insert z F) := by
  obtain ⟨Y, y, K, w⟩ := k
  have j := mem_insert x F
- exact (w.sub (subset_insert x F)).insert_along_sheet h y ⟨_, w.subset_complement (subset_insert x F)
+ exact (w.sub (subset_insert x F)).insert_along_sheet h y ⟨_, w.subset_complement (subset_insert
+   x F)
      j n, w.supports _ j⟩ s v d m t
 
 def ExtendsDisjointSupports (V W : Set complexTwoSpace) (S : Set (Set complexTwoSpace))
@@ -264,7 +276,8 @@ lemma HasFiniteDisjointSupports.union_of_insert
    (d :∀ x ∈ Q\P,∀ F : Set complexTwoSpace, F.Finite → F ⊆ P ∪ Q → x ∉ F →
       ExtendsDisjointSupports V W S P F → HasDisjointSupports V W S (insert x F)) :
    HasFiniteDisjointSupports V W S (P ∪ Q) := by
- have h {F : Set complexTwoSpace} (m : F.Finite) (n : F ⊆ Q\P) : ExtendsDisjointSupports V W S P F := by
+ have h {F : Set complexTwoSpace} (m : F.Finite) (n : F ⊆ Q\P) : ExtendsDisjointSupports V W S P
+   F := by
     induction F, m using Set.Finite.induction_on with
     | empty => simpa [ExtendsDisjointSupports, HasFiniteDisjointSupports] using p
     | @insert i F b m h =>
@@ -302,4 +315,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

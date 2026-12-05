@@ -6,12 +6,17 @@ Authors: OpenAI
 module
 public import Mathlib.Topology.Instances.AddCircle.Real
 
-namespace OAI
+/-!
+# Manifolds: Three Torus
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
+/-- Abbreviation for `Fin 3 → UnitAddCircle`. -/
 abbrev Yamabe.Manifolds.Tor3 := Fin 3 → UnitAddCircle
 
 end
 
-end OAI
+end ExoticFourSphere

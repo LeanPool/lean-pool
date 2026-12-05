@@ -7,8 +7,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.FourierFiber
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryFieldOps
 
-namespace OAI
-
 /-!
 # Full boundary Hessian
 
@@ -18,10 +16,12 @@ couples divergence with negative gradient, in addition to the physical
 Hessian (curl plus spin Dirac). Here divergence has sign +∑ ∇ᵢ wᵢ.
 -/
 
+namespace ExoticFourSphere
+
 public noncomputable section
 namespace Yamabe.TorusCap
 
-open Yamabe Monopole Sobolev OAI.Yamabe.Boundary Manifolds
+open Yamabe Monopole Sobolev ExoticFourSphere.Yamabe.Boundary Manifolds
 open Yamabe.Gauge (gaugeOrder)
 
 namespace BoundaryFiber
@@ -52,11 +52,13 @@ def ad : GaugeAlgebra →L[ℝ] BoundaryFiber →L[ℝ] BoundaryFiber :=
     (ad a x).tan = TangentialFiber.adjoint a x.tan := by simp [ad]
 
 /-- Covariant derivative at the axial reference. -/
-@[expose] def nabla (t : TorusAngles) (i : Fin 3) (u : Tor3 → BoundaryFiber) (y : Tor3) : BoundaryFiber :=
+@[expose] def nabla (t : TorusAngles) (i : Fin 3) (u : Tor3 → BoundaryFiber) (y : Tor3)
+  : BoundaryFiber :=
   sliceDerivative i u y + ad ((flatReference t).connection i) (u y)
 
 /-- Augmented tangential Hessian at the axial reference. -/
-@[expose] def boundaryHessian (t : TorusAngles) (u : Tor3 → BoundaryFiber) (y : Tor3) : BoundaryFiber :=
+@[expose] def boundaryHessian (t : TorusAngles) (u : Tor3 → BoundaryFiber) (y : Tor3)
+  : BoundaryFiber :=
   ∑ i, sym i (nabla t i u y)
 
 end BoundaryFiber
@@ -85,7 +87,8 @@ end FullTrace
 
 namespace TangentialTrace
 
-@[expose] def IsGrad (t : TorusAngles) (L : Trace (gaugeOrder + 2) GaugeAlgebra →L[ℝ] TangentialTrace) : Prop :=
+@[expose] def IsGrad (t : TorusAngles) (L : Trace (gaugeOrder + 2) GaugeAlgebra →L[ℝ]
+  TangentialTrace) : Prop :=
   ∀ ξ y, (∀ i, (L ξ y).connection i =
     sliceDerivative i ξ.eval y + GaugeAlgebra.bracket ((flatReference t).connection i) (ξ.eval y)) ∧
     (L ξ y).spinor = 0
@@ -104,4 +107,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

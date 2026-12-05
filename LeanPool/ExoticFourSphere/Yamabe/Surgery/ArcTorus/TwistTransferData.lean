@@ -13,8 +13,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CalibrationAlmostKahlerDa
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframePair
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ProductGeometry.SurfaceProfileData
 
-namespace OAI
-
 /-!
 # Transfer across arc surgery
 
@@ -23,7 +21,7 @@ natural bijection `j`. Given old geometry `A` as in `Band`, we'll produce
 new geometry `B` and a modified bijection `i` étale off a wall `W`.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -76,4 +74,4 @@ end Yamabe.Surgery.ArcTorus.Twist
 
 end
 
-end OAI
+end ExoticFourSphere

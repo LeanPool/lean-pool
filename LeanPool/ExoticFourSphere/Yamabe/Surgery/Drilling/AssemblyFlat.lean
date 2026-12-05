@@ -17,8 +17,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalCharts
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 
-namespace OAI
-
 /-!
 # Drilling preserves the marker bounds
 
@@ -30,7 +28,7 @@ volume loss in the reference metric, the dirty activation zone
 in the new metric.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Surgery.Drilling.Assembly
@@ -38,7 +36,7 @@ namespace Yamabe.Surgery.Drilling.Assembly
 open Set Filter Topology
 open Manifolds
 open scoped Yamabe.NormedInstances
-open _root_.OAI.Yamabe.Localization MeasureTheory
+open _root_.ExoticFourSphere.Yamabe.Localization MeasureTheory
 
 /-!
 ## Integral bookkeeping for drilling
@@ -161,7 +159,8 @@ public structure TransitionBounds (a b : HybridGeometry X) (D : Set X) (o : Orie
 
 namespace TransitionBounds
 
-variable {a b : HybridGeometry X} {D : Set X} {o : Orientation X} (p : TransitionBounds a b D o) {ν C ε e : ℝ}
+variable {a b : HybridGeometry X} {D : Set X} {o : Orientation X} (p
+  : TransitionBounds a b D o) {ν C ε e : ℝ}
 include p
 
 omit [FiniteDimensional ℝ E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
@@ -183,7 +182,8 @@ private theorem int_cost :
     Integrable (fun x => (max 0 (-b.g.scalar x)) ^ 2) b.g.volumeMeasure := by
   have := Riemannian.SmoothMetric.isLocallyFiniteMeasure p.new_regular.g
   have c : Continuous b.g.scalar :=
-    (Bundle.SmoothFiberMetric.smooth_scalar (g := b.g) ⊤ (by simpa using p.new_regular.g)).continuous
+    (Bundle.SmoothFiberMetric.smooth_scalar (g := b.g) ⊤ (by simpa using
+      p.new_regular.g)).continuous
   exact ((continuous_const.max c.neg).pow 2).integrable_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _)
 
@@ -209,7 +209,8 @@ private theorem mass
     (∫ x, b.energyCutoff x ∂b.g.volumeMeasure) ∈ Icc (volumeTarget / 2) volumeTarget := by
   have := p.finite
   have int : Integrable b.energyCutoff a.g.volumeMeasure := by
-    exact p.new_regular.energyCutoff.continuous.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+    exact p.new_regular.energyCutoff.continuous.integrable_of_hasCompactSupport
+      (HasCompactSupport.of_compactSpace _)
   have range (x) : b.energyCutoff x ∈ Icc (0:ℝ) 1 := by
     exact ⟨b.energyCutoff_nonneg x, b.energyCutoff_le_one x⟩
   have zero (x) (hx : x ∉ {x | 0 < b.σ x}) : b.energyCutoff x = 0 := by
@@ -222,7 +223,8 @@ private theorem mass
   rw [vol] at lo hi
   exact ⟨le_trans (by linarith only [loss]) lo, hi⟩
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X] [RegularModel
     X ⊤] [CompactSpace X] in
 private theorem clear_outside (x : X) (hx : x ∉ D) {d r : ℝ}
     (ha : a.ControlledAt ν C x d r) : b.ControlledAt ν C x d r := by
@@ -233,7 +235,8 @@ private theorem clear_outside (x : X) (hx : x ∉ D) {d r : ℝ}
     exact good
   · exact False.elim (one_ne_zero ((p.ref x).symm.trans h0))
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X] [RegularModel
     X ⊤] [CompactSpace X] in
 private theorem clear_inside (hC : 1 ≤ C) (x : X) (hx : ¬ 0 < b.σ x) {r : ℝ} :
     b.ControlledAt ν C x ((max 0 (-b.g.scalar x)) ^ 2) r :=
@@ -285,4 +288,4 @@ end Yamabe.Surgery.Drilling.Assembly
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,11 +8,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinGaugeDuality
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinGaugeAdjoint
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.AdjointDuality
 
-namespace OAI
-
 /-!
 # Properties of the combined self-dual components action
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -108,7 +108,8 @@ theorem node_antiSelfDual (k : SpinGaugeGroup) (i : Node) (v : DualityComponents
     DualityComponents.node i (antiSelfDual k v) = antiSelfDual k (DualityComponents.node i v) :=
   DualityComponents.node_rotMapAnti_ad (rot k) (adj k) i v
 
-theorem norm_node_antiSelfDual (k : SpinGaugeGroup) (i : Node) (v : DualityComponents GaugeAlgebra) :
+theorem norm_node_antiSelfDual (k : SpinGaugeGroup) (i : Node) (v
+  : DualityComponents GaugeAlgebra) :
     ‖DualityComponents.node i (antiSelfDual k v)‖ = ‖DualityComponents.node i v‖ := by
   rw [node_antiSelfDual, norm_antiSelfDual]
 
@@ -118,4 +119,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

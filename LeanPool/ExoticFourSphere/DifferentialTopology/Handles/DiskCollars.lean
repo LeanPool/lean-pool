@@ -8,14 +8,13 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.RadialDomains
 public import LeanPool.ExoticFourSphere.DifferentialTopology.UnitSphere
 
-namespace OAI
+/-! Round disks, and collar expansion. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Round disks, and collar expansion. -/
-
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -52,7 +51,8 @@ variable [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 lemma RadialBody.disk (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] :
     RadialBody (X := unitDisk E) (range sphereToDisk) Subtype.val norm := by
-  refine ⟨ContinuousInjection.subtype _,?_, rim_sphereToDisk, (continuousInjection_sphereToDisk E).isClosedEmbedding.isClosed_range, fun _ => norm_pos_iff.mpr,?_⟩
+  refine ⟨ContinuousInjection.subtype _,?_, rim_sphereToDisk, (continuousInjection_sphereToDisk
+    E).isClosedEmbedding.isClosed_range, fun _ => norm_pos_iff.mpr,?_⟩
   · intro v
     rw [Subtype.range_coe_subtype]; exact mem_closedBall_zero_iff
   · simp +contextual [norm_smul ]
@@ -88,13 +88,16 @@ lemma radialCollar_range (x : unitDisk E) : x ∈ range radialCollar ↔ 1/2 ≤
   · rintro ⟨z, rfl⟩; rw [norm_radialCollar]; linarith [z.2.prop.2]
   intro h
   have : Nonempty (unitSphere E) := ⟨normalize (norm_pos_iff.mp (by linarith))⟩
-  refine ⟨(radialDirection x.val, ⟨(1-‖x.val‖)*2, by constructor <;> linarith [x.le]⟩), Subtype.ext ?_⟩
+  refine ⟨(radialDirection x.val, ⟨(1-‖x.val‖)*2, by constructor <;> linarith [x.le]⟩),
+    Subtype.ext ?_⟩
   simp [radialCollar]
 
 omit [FiniteDimensional ℝ E] in
-@[simp] lemma radialCollar_top (x : unitSphere E) : radialCollar (x, 0) = sphereToDisk x := by ext; simp [radialCollar]
+@[simp] lemma radialCollar_top (x : unitSphere E) : radialCollar (x, 0) = sphereToDisk x
+  := by ext; simp [radialCollar]
 omit [FiniteDimensional ℝ E] in
-@[simp] lemma radialCollar_bot (x : unitSphere E) : radialCollar (x, 1) = halveRadius (sphereToDisk x) := by
+@[simp] lemma radialCollar_bot (x : unitSphere E) : radialCollar (x, 1)
+  = halveRadius (sphereToDisk x) := by
   apply Subtype.ext
   dsimp [radialCollar, halveRadius]
   norm_num [show 1-(1 : ℝ)/2 = (2 : ℝ)⁻¹ by norm_num]
@@ -118,7 +121,8 @@ lemma continuousInjection_radialCollar : ContinuousInjection (radialCollar (E :=
 lemma radialCollar_compactPushout (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] :
     CompactPushout (cylinderSlice (unitSphere E) 1) sphereToDisk radialCollar halveRadius := by
-  refine ⟨⟨continuousInjection_radialCollar, continuousInjection_halveRadius,?_⟩, cylinderSlice_continuousInjection _ _, continuousInjection_sphereToDisk _, fun w =>
+  refine ⟨⟨continuousInjection_radialCollar, continuousInjection_halveRadius,?_⟩,
+    cylinderSlice_continuousInjection _ _, continuousInjection_sphereToDisk _, fun w =>
     Or.imp (radialCollar_range w).mpr (halveRadius_range w).mpr (le_total _ _)⟩
   rintro ⟨x, t⟩ y
   constructor
@@ -138,4 +142,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

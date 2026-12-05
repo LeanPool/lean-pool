@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Spectrum.OperatorSign
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.TangentialTrace.Components
 
-namespace OAI
-
 /-!
 # Reassembly from signs
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap.Spectrum
 public noncomputable section
@@ -132,4 +132,4 @@ lemma norm_idem {p : E →L[ℝ] E} (hs : ∀ x y, ⟪p x, y⟫ = ⟪x, p y⟫)
 end
 end Yamabe.TorusCap.Spectrum
 
-end OAI
+end ExoticFourSphere

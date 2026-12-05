@@ -9,12 +9,11 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.SurfaceSpin
 
 /-! Isotopies supported in strips. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles.SurfaceSpine
 open GeometricTopology.EmbeddedArc GeometricTopology.SmoothEmbedding
@@ -75,7 +74,8 @@ lemma exists_oriented_chart_into (o : IsOpen O) (k : IsCompact M) (l : d ≤ 1)
  suffices ∀ z ∈ G, f z = x → q x ∈ W by
     by_cases kx : x ∈ f '' G
     · obtain ⟨z, vz, u⟩ := kx; exact this z vz u
-    rw [show (SmoothHomeomorph.homeomorph {homeomorph := q, regularAt := fun x => (y'.localDiffeoAt x).flat}) x = x from
+    rw [show (SmoothHomeomorph.homeomorph {homeomorph := q, regularAt := fun x =>
+      (y'.localDiffeoAt x).flat}) x = x from
        y'.fixed_outside x kx]
     exact by_contra fun wx => kx (image_mono ((Set.prod_mono Ioc_subset_Icc_self
         Subset.rfl).trans e) (b ⟨jx, wx⟩))
@@ -99,7 +99,8 @@ lemma exists_oriented_chart_into (o : IsOpen O) (k : IsCompact M) (l : d ≤ 1)
  by_contra wx
  obtain ⟨α, m, eα⟩ := b ⟨fz, wx⟩
  have hm : α = z := v.injOn (n ⟨⟨m.1.1.le, m.1.2⟩, m.2⟩) jz.1 eα
- rw [show r r'= 1 from EventuallyEq.self_of_nhdsSet (g := fun _ => 1) shine (((congrArg Prod.snd hm).trans zs) ▸ m.2)] at pz
+ rw [show r r'= 1 from EventuallyEq.self_of_nhdsSet (g := fun _ =>
+   1) shine (((congrArg Prod.snd hm).trans zs) ▸ m.2)] at pz
  exact not_lt.mpr (by linarith) ((show d<α.1 from m.1.1).trans_eq (congrArg Prod.fst hm))
 
 variable {K : Set complexTwoSpace}
@@ -165,7 +166,8 @@ def unitCylinder : Set (ℂ×unitCircle) := {p|‖p.1‖= 1}
 
 lemma diffeoOn_normalPolarMap : DiffeoOn normalPolarMap (Ioc 0 1 ×ˢ unitCylinder) := by
  let g : complexTwoSpace → angularParameters := fun x => (‖x.2‖, x.1, radialDirection x.2)
- have v (x : angularParameters) (h : 0<x.1) : g (normalPolarMap x) = x := Prod.ext (norm_fromPolar h.le)
+ have v (x : angularParameters) (h : 0<x.1) : g (normalPolarMap x) = x :=
+   Prod.ext (norm_fromPolar h.le)
     (Prod.ext rfl (radialDirection_fromPolar h))
  refine ⟨fun z h =>?_, LeftInvOn.injOn (f₁' := g) (fun _ h => v _ h.1.1)⟩
  have n : (normalPolarMap z).2 ≠ 0 := fromPolar_ne h.1.1
@@ -177,22 +179,27 @@ lemma diffeoOn_normalPolarMap : DiffeoOn normalPolarMap (Ioc 0 1 ×ˢ unitCylind
 lemma mem_collarFootprint_iff {x : angularParameters} (v : 0<x.1) :
     normalPolarMap x ∈ collarFootprint ↔ x.1 ≤ 1 ∧ x.2 ∈ unitCylinder := by
  rw[mem_prod, mem_closedBall_zero_iff, normalPolarMap]
- simp [GeometricTopology.TorusEmbedding.unitCircle, norm_fromPolar (q := (x.2.2, x.1)) v.le, unitCylinder, and_comm]
+ simp [GeometricTopology.TorusEmbedding.unitCircle, norm_fromPolar (q := (x.2.2, x.1)) v.le,
+   unitCylinder, and_comm]
 
 lemma exists_collarCompression : CollarCompression := by
  intro p
- have c : attachingCircle ⊆ collarFootprint := fun _ h => GeometricTopology.TorusEmbedding.cap_in (TowerModel.collar_subset_cap h)
+ have c : attachingCircle ⊆ collarFootprint := fun _ h =>
+   GeometricTopology.TorusEmbedding.cap_in (TowerModel.collar_subset_cap h)
 
  have e : normalPolarMap '' Ioc 0 1 ×ˢ unitCylinder = collarFootprint \ attachingCircle := by
     refine Subset.antisymm ?_ ?_
     · rintro _ ⟨x, h, rfl⟩
-      exact ⟨(mem_collarFootprint_iff h.1.1).mpr ⟨h.1.2, h.2⟩, fun m => fromPolar_ne h.1.1 (attachingCircle_iff.mp m).2⟩
+      exact ⟨(mem_collarFootprint_iff h.1.1).mpr ⟨h.1.2, h.2⟩, fun m =>
+        fromPolar_ne h.1.1 (attachingCircle_iff.mp m).2⟩
     intro x h
     have t := mem_sphere_zero_iff_norm.mp h.1.1
     exact ⟨(‖x.2‖, x.1, radialDirection x.2), ⟨⟨norm_pos_iff.mpr
-       (fun d => h.2 (attachingCircle_iff.mpr ⟨t, d⟩)), mem_closedBall_zero_iff.mp h.1.2⟩, t⟩, Prod.ext rfl (scale_radialDirection _)⟩
+       (fun d => h.2 (attachingCircle_iff.mpr ⟨t, d⟩)), mem_closedBall_zero_iff.mp h.1.2⟩, t⟩,
+         Prod.ext rfl (scale_radialDirection _)⟩
  have b := DiffeoOn.flat.mpr p.smooth_embedding
- refine compression_of_radial_parametrization (TowerModel.isCompact_roots _) (isCompact_attachingCircle.image_of_continuousOn (p.smooth_embedding.cont.mono c))
+ refine compression_of_radial_parametrization (TowerModel.isCompact_roots _)
+   (isCompact_attachingCircle.image_of_continuousOn (p.smooth_embedding.cont.mono c))
    (image_mono c)
    (diffeoOn_normalPolarMap.join b (mapsTo_iff_image_subset.mpr (e.le.trans sdiff_subset)))
    ?_ (by rw [image_comp, e, p.smooth_embedding.inj.image_sdiff_subset c]; rfl)
@@ -200,7 +207,8 @@ lemma exists_collarCompression : CollarCompression := by
  intro z h
  have m : normalPolarMap z ∈ collarFootprint := (mem_collarFootprint_iff h.1.1).mpr ⟨h.1.2, h.2⟩
  filter_upwards [continuousAt_fst.eventually (lt_mem_nhds h.1.1),
-   (diffeoOn_normalPolarMap.smoothAt _ h).continuousAt.eventually (eventually_mem_image_iff b TowerModel.isCompact_collarFootprint m)] with y l t
+   (diffeoOn_normalPolarMap.smoothAt _ h).continuousAt.eventually (eventually_mem_image_iff b
+     TowerModel.isCompact_collarFootprint m)] with y l t
  exact t.trans (mem_collarFootprint_iff l)
 
 end DifferentialTopology.Handles.SurfaceSpine
@@ -209,4 +217,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

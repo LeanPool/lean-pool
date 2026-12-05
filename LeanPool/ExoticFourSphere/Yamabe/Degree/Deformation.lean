@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Degree.OrbitCompactness
 import LeanPool.ExoticFourSphere.Yamabe.Degree.ClusterPersistence
 
-namespace OAI
-
 /-!
 # Deformation of isolated clusters
 
@@ -22,14 +20,16 @@ No transversality of solutions or nonvanishing of degree is assumed (the cluster
 may become empty!).
 
 Orientations persist too, by determinant-line transport. Thus a
-`OrientedEquation` isolated solution set extends to a neighborhood of the parameter in the perturbed family.
+`OrientedEquation` isolated solution set extends to a neighborhood of the parameter in the
+perturbed family.
 Furthermore one can do this starting with a compact parameter set (e.g., perturb
 a path of equations).
 -/
 
+namespace ExoticFourSphere
+
 public section
 
-set_option autoImplicit false
 
 open Set Filter Topology
 open scoped ContDiff
@@ -117,4 +117,4 @@ end Yamabe.Degree
 
 end
 
-end OAI
+end ExoticFourSphere

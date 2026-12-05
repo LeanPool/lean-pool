@@ -10,11 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Boundary.TorusJetDefs
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.CompactEmbedding
 import Mathlib.Tactic.Module
 
-namespace OAI
-
 /-!
 Boundary symbol acting on amplitudes of Poisson extensions.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -198,4 +198,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

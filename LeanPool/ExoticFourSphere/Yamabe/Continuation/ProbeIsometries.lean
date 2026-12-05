@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.PrescriptionPullbackDef
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.DualityActionLaws
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 
-namespace OAI
-
 /-!
 # Auxiliary representations: isometries and smooth tuples
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -29,7 +29,8 @@ theorem tri_uRep (g : SpinGaugeGroup) (u : AuxiliaryFiber) :
 theorem norm_uRep (g : SpinGaugeGroup) (u : AuxiliaryFiber) :
     ‖uRep g u‖ = ‖u‖ := by
   apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
-  rw [AuxiliaryFiber.norm_sq, AuxiliaryFiber.norm_sq, ad_uRep, pos_uRep, SpinGaugeGroup.norm_pos, SpinGaugeGroup.norm_adGauge]
+  rw [AuxiliaryFiber.norm_sq, AuxiliaryFiber.norm_sq, ad_uRep, pos_uRep,
+    SpinGaugeGroup.norm_pos, SpinGaugeGroup.norm_adGauge]
 
 theorem norm_manyRep (g : SpinGaugeGroup) (u : ProbeTuple ι) :
     ‖manyRep ι g u‖ = ‖u‖ := by
@@ -61,13 +62,16 @@ theorem smoothWithin_many {u : X → ProbeTuple ι} :
     have hp : Smooth n (ProbeTuple.proj i) := Smooth.of_contDiff (ProbeTuple.proj i).contDiff
     simpa only [Function.comp_def, ProbeTuple.proj_apply] using hp.comp_smoothWithin h
   · intro h
-    have he : Smooth n (ProbeTuple.equiv (ι := ι)).symm := Smooth.of_contDiff (ProbeTuple.equiv (ι := ι)).symm.contDiff
+    have he : Smooth n (ProbeTuple.equiv (ι := ι)).symm := Smooth.of_contDiff (ProbeTuple.equiv
+      (ι := ι)).symm.contDiff
     simpa only [Function.comp_def, ProbeTuple.equiv_symm_apply, ProbeTuple.mk_eta] using
       he.comp_smoothWithin (SmoothWithin.pi (g := fun z i => u z i) h)
 
 theorem smoothSection_many {B : Bundle X SpinGaugeGroup} {u : X → ProbeTuple ι} :
-    (B.push (manyRep ι)).SmoothSection n u ↔ ∀ i, (B.push uRep).SmoothSection n (fun z => u z i) := by
-  simp only [Bundle.SmoothSection, Bundle.SmoothSectionAt, Bundle.SmoothSectionWithin, smoothWithin_many, Bundle.frame_push, manyRep_symm_apply]
+    (B.push (manyRep ι)).SmoothSection n u ↔ ∀ i, (B.push uRep).SmoothSection n (fun z => u z i)
+      := by
+  simp only [Bundle.SmoothSection, Bundle.SmoothSectionAt, Bundle.SmoothSectionWithin,
+    smoothWithin_many, Bundle.frame_push, manyRep_symm_apply]
   exact forall_comm
 
 theorem nw_many {P : VectorBundle X V} {B : Bundle X SpinGaugeGroup} {f : X → V → ProbeTuple ι} :
@@ -98,4 +102,4 @@ end Yamabe.Continuation.ResolventProbe
 
 end
 
-end OAI
+end ExoticFourSphere

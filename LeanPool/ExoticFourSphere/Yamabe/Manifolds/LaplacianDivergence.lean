@@ -26,8 +26,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Gram
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.UnitFrame
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.MetricMeasure
 
-namespace OAI
-
 /-!
 # Vanishing of divergence integral
 
@@ -37,6 +35,8 @@ zero torsion). Thus the manifold statement for fields supported within a
 chart reduces by change of variables to the ordinary Euclidean statement,
 proved in the helper module via Rademacher. Globalize by partition of unity.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Manifolds.DivergenceIntegral
 
@@ -89,7 +89,8 @@ lemma density_divergence (he : Bijective e) (hx : x ∈ s) (hs : UniqueDiffOnLea
     ((smoothWithin_g hg).contDiffWithinAt.differentiableWithinAt (by decide))
     (hY.contDiffWithinAt.differentiableWithinAt (by decide))
     ((density_regular he hg).contDiffAt.differentiableAt (by decide))
-    (density_change he (g x)) (g.leviCivitaWithin s x (Y x)) ((tangentBundle E).covariantDerivativeWithin (g.leviCivitaWithin s) Y s x) ?_ ?_
+    (density_change he (g x)) (g.leviCivitaWithin s x (Y x)) ((tangentBundle
+      E).covariantDerivativeWithin (g.leviCivitaWithin s) Y s x) ?_ ?_
   · rw [← diffWithin_selfModel]
     exact hg.diffWithin_metric hx hs _
   · intro v
@@ -144,7 +145,8 @@ lemma image [MeasurableSpace E] [BorelSpace E]
     exact (hg _).pullWithin hx hs (hf _ hx) (.of_forall fun _ => mem_univ _) (hd _ hx).injective
   have hY' : (tangentBundle E).SmoothSectionOn 1 Y' s := by
     intro x hx
-    have hdf : ((tangentBundle E).hom ((tangentBundle X).pull f)).SmoothSectionWithin 1 (diffWithin f s) s x :=
+    have hdf : ((tangentBundle E).hom ((tangentBundle X).pull f)).SmoothSectionWithin 1
+      (diffWithin f s) s x :=
       (hf x hx).smoothSectionWithin_diffWithin le_rfl hx hs
     exact (hdf.clm_inverse (hd _ hx)).clm_apply ((hY _).pull_smoothWithin (hf₁ x hx))
   have hsub : s ∩ support Y' ⊆ s ∩ support (Y ∘ f) := by
@@ -166,7 +168,8 @@ lemma image [MeasurableSpace E] [BorelSpace E]
   exact setIntegral_congr_fun hm fun x hx => by rw [hdiv x hx, smul_eq_mul]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [BorelSpace X] [T2Space X] in
-lemma leafTarget_meas [MeasurableSpace E] [BorelSpace E] (x : X) : MeasurableSet (leafTarget x) := by
+lemma leafTarget_meas [MeasurableSpace E] [BorelSpace E] (x : X) : MeasurableSet (leafTarget x)
+  := by
   rw [leafTarget, leafSet_plain, inter_univ]
   have := (isOpen_chartSource x).locallyCompactSpace
   have h : IsSigmaCompact (chartSource x) :=
@@ -198,7 +201,8 @@ lemma single (hg : g.SmoothMetric 1)
   rw [← setIntegral_eq_integral_of_forall_compl_eq_zero h0]
   borelize E
   have hj : LeftInvOn (coord x) (inverseCoord x) (leafTarget x) := fun _ => coord_inverseCoord
-  refine image hg hY (uniqueDiffOnLeaves_leafTarget x) (leafTarget_meas x) (smoothOn_inverseCoord x) hj.injOn ?_ ?_
+  refine image hg hY (uniqueDiffOnLeaves_leafTarget x) (leafTarget_meas x)
+    (smoothOn_inverseCoord x) hj.injOn ?_ ?_
     (hYc.image_of_continuousOn ((continuousOn_coord x).mono hs)) maps.image_subset ?_
   · rintro _ ⟨y, ⟨hy, _⟩, rfl⟩
     exact ⟨_, coe_coordDiff_symm_plain hy⟩
@@ -214,9 +218,11 @@ lemma single (hg : g.SmoothMetric 1)
 /-! ## Globalization -/
 
 def Vanishes (g : Riemannian X) (Y : X → E) : Prop :=
-  (tangentBundle X).SmoothSection 1 Y ∧ HasCompactSupport Y ∧ ∫ x, divergence g Y x ∂g.volumeMeasure = 0
+  (tangentBundle X).SmoothSection 1 Y ∧ HasCompactSupport Y ∧ ∫ x,
+    divergence g Y x ∂g.volumeMeasure = 0
 
-omit [Unparameterized X] [BorelSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
+omit [Unparameterized X] [BorelSpace X] [T2Space X] [SecondCountableTopology X]
+  [LocallyCompactSpace X]
     [FiniteDimensional ℝ E] [RegularModel X ⊤] in
 lemma Vanishes.zero (g : Riemannian X) : Vanishes g 0 := by
   have : divergence g 0 = 0 := funext fun _ => divergence_zero
@@ -227,7 +233,8 @@ lemma Vanishes.integrable (hY : Vanishes g Y) (hg : g.SmoothMetric 1) :
     Integrable (divergence g Y) g.volumeMeasure := by
   have : IsLocallyFiniteMeasure g.volumeMeasure := hg.isLocallyFiniteMeasure
   have : Smooth 0 (divergence g Y) := fun x =>
-    Bundle.SmoothSectionWithin.divergence (n := 0) uniqueDiffOnLeaves_univ (mem_univ _) (hg x) (hY.1 x)
+    Bundle.SmoothSectionWithin.divergence (n := 0) uniqueDiffOnLeaves_univ (mem_univ _) (hg x)
+      (hY.1 x)
   exact this.continuous.integrable_of_hasCompactSupport
     (.of_support_subset_isCompact hY.2.1 (support_div g Y))
 
@@ -263,9 +270,9 @@ public theorem conclude (hg : g.SmoothMetric 1)
 
 end Yamabe.Manifolds.DivergenceIntegral
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Vanishing of the integral of a divergence
@@ -295,4 +302,4 @@ public theorem integral_divergence_eq_zero {g : Riemannian X} (hg : Riemannian.S
 
 end Yamabe.Manifolds
 
-end OAI
+end ExoticFourSphere

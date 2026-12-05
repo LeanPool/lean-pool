@@ -12,8 +12,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothWithin.TangentMap
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionRegularity
 
-namespace OAI
-
 /-!
 # Covariant differential of sections
 
@@ -22,7 +20,8 @@ of a smooth section:
 
 * in any smooth frame (`covariantDerivativeWithin_potentialWithin`), in particular in a normal frame
   (`covariantDerivativeWithin_normal`);
-* after base change (`covariantDerivativeWithin_pullWithin`) and after gauge (`covariantDerivativeWithin_gaugeWithin`);
+* after base change (`covariantDerivativeWithin_pullWithin`) and after gauge
+(`covariantDerivativeWithin_gaugeWithin`);
 * on multiplying a section by a scalar function (`covariantDerivativeWithin_smul`); see
   Tensor for more product rules.
 
@@ -30,6 +29,8 @@ For these first-order rules we need no regularity hypothesis on the connection.
 If the connection and section are sufficiently regular, then so is the covariant
 derivative (`SmoothConnectionWithin.covariantDerivativeWithin`).
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -53,7 +54,8 @@ variable {P Q : VectorBundle X V} {A B : VectorConnection X V} {v w : X → V}
     {s : Set X} {x : X} {n : ℕ∞}
 
 theorem covariantDerivativeWithin_add_conn :
-    P.covariantDerivativeWithin (A + B) v s x = P.covariantDerivativeWithin A v s x + (B x).flip (v x) := by
+    P.covariantDerivativeWithin (A + B) v s x = P.covariantDerivativeWithin A v s x
+      + (B x).flip (v x) := by
   ext; simp [covariantDerivativeWithin, add_assoc]
 
 theorem one_covariantDerivativeWithin :
@@ -69,7 +71,8 @@ theorem one_covariantDerivativeWithin :
 
 /-- Covariant derivative determines a connection at a point. -/
 theorem ext_covariantDerivativeWithin (P : VectorBundle X V)
-    (h : ∀ v, P.SmoothSectionWithin 1 v s x → P.covariantDerivativeWithin A v s x = P.covariantDerivativeWithin B v s x) :
+    (h : ∀ v, P.SmoothSectionWithin 1 v s x → P.covariantDerivativeWithin A v s x
+      = P.covariantDerivativeWithin B v s x) :
     A x = B x := by
   ext z v
   let f := fun y => P.frame x y ((P.frame x x).symm v)
@@ -99,14 +102,16 @@ theorem covariantDerivativeWithin_of_mem_nhds (hs : s ∈ 𝓝 x) :
   covariantDerivativeWithin_congr_set (eventuallyEqSet_univ.mpr hs)
 
 theorem covariantDerivativeWithin_mono_of_mem_nhdsWithin (hv : P.SmoothSectionWithin 1 v s x)
-    {r : Set X} (hx : x ∈ r) (hr : UniqueDiffOnLeaves r) (_hs : UniqueDiffOnLeaves s) (hrs : s ∈ 𝓝[r] x) :
+    {r : Set X} (hx : x ∈ r) (hr : UniqueDiffOnLeaves r) (_hs : UniqueDiffOnLeaves s) (hrs
+      : s ∈ 𝓝[r] x) :
     P.covariantDerivativeWithin A v r x = P.covariantDerivativeWithin A v s x := by
   unfold covariantDerivativeWithin
   rw [diffWithin_mono_uniqueDiffWithinLeaf (hr.uniqueDiffWithinLeaf hx) hv hrs]
 
 theorem covariantDerivativeWithin_add (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hv : P.SmoothSectionWithin 1 v s x) (hw : P.SmoothSectionWithin 1 w s x) :
-    P.covariantDerivativeWithin A (v + w) s x = P.covariantDerivativeWithin A v s x + P.covariantDerivativeWithin A w s x := by
+    P.covariantDerivativeWithin A (v + w) s x = P.covariantDerivativeWithin A v s x
+      + P.covariantDerivativeWithin A w s x := by
   ext
   simp only [add_apply, covariantDerivativeWithin, Pi.add_apply, map_add]
   rw [diffWithin_add_apply hx hs hv hw]
@@ -114,7 +119,8 @@ theorem covariantDerivativeWithin_add (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
 
 theorem covariantDerivativeWithin_sub (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hv : P.SmoothSectionWithin 1 v s x) (hw : P.SmoothSectionWithin 1 w s x) :
-    P.covariantDerivativeWithin A (v - w) s x = P.covariantDerivativeWithin A v s x - P.covariantDerivativeWithin A w s x := by
+    P.covariantDerivativeWithin A (v - w) s x = P.covariantDerivativeWithin A v s x -
+      P.covariantDerivativeWithin A w s x := by
   ext
   simp only [add_apply, sub_apply, covariantDerivativeWithin,
     Pi.sub_apply, map_sub]
@@ -123,12 +129,14 @@ theorem covariantDerivativeWithin_sub (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
 
 theorem covariantDerivativeWithin_sum {ι : Type*} (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     {t : Finset ι} {v : ι → X → V} (hv : ∀ i ∈ t, P.SmoothSectionWithin 1 (v i) s x) :
-    P.covariantDerivativeWithin A (∑ i ∈ t, v i) s x = ∑ i ∈ t, P.covariantDerivativeWithin A (v i) s x := by
+    P.covariantDerivativeWithin A (∑ i ∈ t, v i) s x = ∑ i ∈ t, P.covariantDerivativeWithin A (v
+      i) s x := by
   classical
   induction t using Finset.induction with
   | empty => simp
   | insert i t hi ih =>
-    have hv' : ∀ j ∈ t, P.SmoothSectionWithin 1 (v j) s x := fun j hj => hv j (Finset.mem_insert_of_mem hj)
+    have hv' : ∀ j ∈ t, P.SmoothSectionWithin 1 (v j) s x := fun j hj =>
+      hv j (Finset.mem_insert_of_mem hj)
     have hsum : P.SmoothSectionWithin 1 (∑ j ∈ t, v j) s x := by
       rw [show (∑ j ∈ t, v j) = (fun y => ∑ j ∈ t, v j y) by ext; rw [Finset.sum_apply]]
       exact smoothSectionWithin_sum hv'
@@ -180,12 +188,14 @@ theorem covariantDerivativeWithin_pullWithin (hy : y ∈ t) (ht : UniqueDiffOnLe
     (hv : P.SmoothSectionWithin 1 v s (f y)) :
     (P.pull f).covariantDerivativeWithin (Connection.pullWithin f t A) (v ∘ f) t y =
       Connection.pullWithin f t (P.covariantDerivativeWithin A v s) y :=
-  covariantDerivativeWithin_pullWithin' hy ht hs hf (eventually_mem_nhdsWithin.mono fun _ hz => hm hz) hv
+  covariantDerivativeWithin_pullWithin' hy ht hs hf (eventually_mem_nhdsWithin.mono fun _ hz =>
+    hm hz) hv
 
 theorem covariantDerivative_pull (hf : Smooth 1 f) (hv : P.SmoothSection 1 v) :
     (P.pull f).covariantDerivative (Connection.pull f A) (v ∘ f) =
       Connection.pull f (P.covariantDerivative A v) :=
-  funext fun y => covariantDerivativeWithin_pullWithin (mem_univ y) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ (hf y) (mapsTo_univ ..) (hv _)
+  funext fun y => covariantDerivativeWithin_pullWithin (mem_univ y) uniqueDiffOnLeaves_univ
+    uniqueDiffOnLeaves_univ (hf y) (mapsTo_univ ..) (hv _)
 
 end
 
@@ -226,7 +236,8 @@ theorem covariantDerivativeWithin_gaugeWithin (hx : x ∈ s) (hs : UniqueDiffOnL
 theorem covariantDerivativeWithin_potentialWithin (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hP : P.frame x x = 1)
     (hg : P.SmoothFrameWithin 1 g s x) (hv : P.SmoothSectionWithin 1 v s x) :
-    (1 : VectorBundle X V).covariantDerivativeWithin (P.potentialWithin g A s) (fun y => (g y).symm (v y)) s x =
+    (1 : VectorBundle X V).covariantDerivativeWithin (P.potentialWithin g A s) (fun y =>
+      (g y).symm (v y)) s x =
       (g x).symm.toContinuousLinearMap ∘L P.covariantDerivativeWithin A v s x :=
   covariantDerivativeWithin_gaugeWithin hx hs hP rfl hg.smoothBundleMapWithin.inv hv
 
@@ -234,7 +245,8 @@ theorem covariantDerivative_gauge (hP : P.Regular 1) (hQ : Q.Regular 1)
     (hu : P.SmoothBundleMap Q 1 u) (hv : P.SmoothSection 1 v) :
     Q.covariantDerivative (P.gauge Q u A) (fun y => u y (v y)) =
       fun x => (u x).toContinuousLinearMap ∘L P.covariantDerivative A v x :=
-  funext fun x => covariantDerivativeWithin_gaugeWithin (mem_univ x) uniqueDiffOnLeaves_univ (hP x).1 (hQ x).1 (hu x) (hv x)
+  funext fun x => covariantDerivativeWithin_gaugeWithin (mem_univ x) uniqueDiffOnLeaves_univ (hP
+    x).1 (hQ x).1 (hu x) (hv x)
 
 theorem covariantDerivativeWithin_normal (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hP : P.frame x x = 1) (hg : P.SmoothFrameWithin 1 g s x)
@@ -283,4 +295,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

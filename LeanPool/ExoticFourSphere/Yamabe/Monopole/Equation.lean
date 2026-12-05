@@ -12,11 +12,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeAlgebra
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorSpace
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinSD
 
-/-! The solder form, a rotation connection and a self-dual curvature prescription specify the monopole equation. -/
+/-! The solder form, a rotation connection and a self-dual curvature prescription specify the
+monopole equation. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section
@@ -34,15 +34,18 @@ variable (X)
 
 /-- Solder + spin connection + curvature prescription. -/
 structure Equation where
+  /-- Solder form of `Equation`, of type `Solder X E4`. -/
   solderForm : Solder X E4
   /-- An element of `Connection X SO4`. -/
   rotationConnection : X → TangentFiber X →L[ℝ] (ImaginaryQuaternion × ImaginaryQuaternion)
+  /-- Prescription of `Equation`, of type `X → Spinor → DualityComponents GaugeAlgebra`. -/
   prescription : X → Spinor → DualityComponents GaugeAlgebra
 
 end
 
 namespace Equation
 
+/-- Abbreviation for `q.solderForm.metric`. -/
 abbrev metric (q : Equation X) : Riemannian X := q.solderForm.metric
 
 instance : Inhabited (Equation X) := ⟨⟨0, 0, 0⟩⟩
@@ -75,7 +78,8 @@ theorem AgreesOn.mono (h : q.AgreesOn r t) (hst : s ⊆ t) : q.AgreesOn r s :=
 theorem agreesOn_univ : q.AgreesOn r univ ↔ q = r := by
   constructor
   · intro h
-    exact ext ((eqOn_univ _ _).mp h.theta) ((eqOn_univ _ _).mp h.alpha) ((eqOn_univ _ _).mp h.prescription)
+    exact ext ((eqOn_univ _ _).mp h.theta) ((eqOn_univ _ _).mp h.alpha) ((eqOn_univ _ _).mp
+      h.prescription)
   · rintro rfl
     exact AgreesOn.refl _ _
 
@@ -100,4 +104,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

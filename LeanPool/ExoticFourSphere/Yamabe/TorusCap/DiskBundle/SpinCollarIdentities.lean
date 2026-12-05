@@ -13,9 +13,12 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.SpinGeometry.SpinAxialIdentitie
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusBasic
 
-namespace OAI
+/-!
+# Disk Bundle: Spin Collar Identities
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 public section
 noncomputable section
@@ -75,11 +78,13 @@ theorem collar_real {p : Slope} {t : TorusAngles}
     (h : ∀ s : ℝ, axialTransport t (s + p.nat) = axialTransport t s * GaugeGroup.z) (s : ℝ) :
     collar p t s = SpinGaugeGroup.proj0 (spin01 s * spin12 p, axialTransport t (p.nat * s)) := by
   have period : Function.Periodic
-      (fun r : ℝ => SpinGaugeGroup.proj0 (spin01 r * spin12 p, axialTransport t (p.nat * r))) 1 := by
+      (fun r : ℝ => SpinGaugeGroup.proj0 (spin01 r * spin12 p, axialTransport t (p.nat * r))) 1
+        := by
     intro r
     dsimp only
     rw [spin01_add_one, mul_add, mul_one, h]
-    have hz : SpinGaugeGroup.proj0 (-1, GaugeGroup.z) = 1 := (SpinGaugeGroup.proj0_eq_one _).mpr (.inr rfl)
+    have hz : SpinGaugeGroup.proj0 (-1, GaugeGroup.z) = 1 := (SpinGaugeGroup.proj0_eq_one _).mpr
+      (.inr rfl)
     rw [← mul_one (SpinGaugeGroup.proj0 (spin01 r * spin12 p, _)), ← hz, ← map_mul]
     congr 1
     exact Prod.ext (Prod.ext (by simp) (by simp)) rfl
@@ -89,13 +94,12 @@ end Yamabe.TorusCap.DiskBundle.SpinBundle
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Periodic combined frame. -/
 
-set_option autoImplicit false
 
 public section
 noncomputable section
@@ -146,7 +150,8 @@ theorem smooth_collar (h : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z) :
     Smooth ⊤ (collar p t) := by
   rw [smooth_via_circle_iff]
   simp_rw [real_formula h]
-  exact SpinGaugeGroup.proj.smooth.comp ((smooth_spin p).prodMk ((smooth_axialTransport t).comp (smooth_const.mul smooth_id)))
+  exact SpinGaugeGroup.proj.smooth.comp ((smooth_spin p).prodMk ((smooth_axialTransport t).comp
+    (smooth_const.mul smooth_id)))
 
 theorem ok_B (h : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z) :
     (framedSpinBundle p t).Compatible (tube p) := by
@@ -157,4 +162,4 @@ end Yamabe.TorusCap.DiskBundle
 
 end
 end
-end OAI
+end ExoticFourSphere

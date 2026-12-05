@@ -8,12 +8,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframeLine
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframeWedgeGeometry
 
-namespace OAI
-
 /-!
 Pointwise identities for signed surface calibrations under pullback and sign reversal,
 including the case of zero weighted torsion.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -86,7 +86,8 @@ lemma signed_mul {r s : ℤ} (hr : r ≠ 0) (hs : s ≠ 0) :
 
 @[simp] lemma g_signed (s : ℤ) : (signed s w).metric = w.metric := by unfold signed; split <;> rfl
 @[simp] lemma q_signed (s : ℤ) : (signed s w).weight = w.weight := by unfold signed; split <;> rfl
-@[simp] lemma l_signed (s : ℤ) : (signed s w).logDerivative = w.logDerivative := by unfold signed; split <;> rfl
+@[simp] lemma l_signed (s : ℤ) : (signed s w).logDerivative = w.logDerivative
+  := by unfold signed; split <;> rfl
 
 lemma area_signed (s : ℤ) : (signed s w).area = if 0 ≤ s then w.area else -w.area := by
   unfold signed; split <;> rfl
@@ -144,7 +145,8 @@ lemma pull_ofFrame (L : F →L[ℝ] E)
     (e : Alternating E ℂ 1) (q : ℝ) (l : Alternating E ℝ 1) (n : Alternating E ℂ 2) :
     pull L (ofFrame e q l n) =
       ofFrame (e.pull L) q (l.pull L) (n.pull L) :=
-  SurfaceCalibration.ext (pull_complexGram L e) rfl rfl (pull_complexArea L e) (image_pull_phaseOrbit L e n)
+  SurfaceCalibration.ext (pull_complexGram L e) rfl rfl (pull_complexArea L e)
+    (image_pull_phaseOrbit L e n)
 
 lemma flip_ofFrame :
     flip (ofFrame e q l n) =
@@ -154,7 +156,8 @@ lemma flip_ofFrame :
 
 lemma ofFrame_phase {c : ℂ} (hc : ‖c‖ = 1) :
     ofFrame (c • e) q l (c • n) = ofFrame e q l n :=
-  SurfaceCalibration.ext (complexGram_phase e hc) rfl rfl (complexArea_phase e hc) (phaseOrbit_smul e n hc)
+  SurfaceCalibration.ext (complexGram_phase e hc) rfl rfl (complexArea_phase e hc)
+    (phaseOrbit_smul e n hc)
 
 lemma ofFrame_neg :
     ofFrame (-e) q l (-n) = ofFrame e q l n := by
@@ -231,7 +234,8 @@ lemma flat_eq_ofFrame (e : Alternating E ℂ 1) (q : ℝ) (l : Alternating E ℝ
     exact ⟨complexGram_phase e hc, complexArea_phase e hc, smul_zero c⟩
 
 lemma rep_flat_iff :
-    (flat g area q l).Representable ↔ ∃ e : Alternating E ℂ 1, complexGram e = g ∧ complexArea e = area := by
+    (flat g area q l).Representable ↔ ∃ e : Alternating E ℂ 1, complexGram e = g ∧ complexArea e
+      = area := by
   constructor
   · intro h
     obtain ⟨p,hg,ha,_⟩ := h.nonempty
@@ -240,7 +244,8 @@ lemma rep_flat_iff :
     rw [flat_eq_ofFrame]
     exact rep_ofFrame ..
 
-@[simp] lemma flat_ofFrame (e : Alternating E ℂ 1) (q : ℝ) (l : Alternating E ℝ 1) (n : Alternating E ℂ 2) :
+@[simp] lemma flat_ofFrame (e : Alternating E ℂ 1) (q : ℝ) (l : Alternating E ℝ 1) (n
+  : Alternating E ℂ 2) :
     (ofFrame e q l n).Flat ↔ n = 0 := by
   constructor
   · intro h
@@ -286,7 +291,8 @@ lemma Flat.eq_flat (h : w.Flat) (hw : w.Representable) :
   exact (flat_eq_ofFrame e q l).symm
 
 lemma Flat.ext {u v : SurfaceCalibration E} (hu : u.Flat) (hv : v.Flat)
-    (hu' : u.Representable) (hv' : v.Representable) (hg : u.metric = v.metric) (hq : u.weight = v.weight)
+    (hu' : u.Representable) (hv' : v.Representable) (hg : u.metric = v.metric) (hq : u.weight
+      = v.weight)
     (hl : u.logDerivative = v.logDerivative) (ha : u.area = v.area) : u = v := by
   rw [hu.eq_flat hu']
   rw [hg,ha,hq,hl]
@@ -313,7 +319,8 @@ lemma pull_flat {L : E →L[ℝ] F} (hL : L.IsInvertible) (g : Gram F) (area : A
       rw [hL.self_comp_inverse]
       rfl
     · dsimp only
-      rw [← pull_complexArea, ha, ← Alternating.pull_comp, hL.self_comp_inverse, Alternating.pull_id]
+      rw [← pull_complexArea, ha, ← Alternating.pull_comp, hL.self_comp_inverse,
+        Alternating.pull_id]
     · exact Prod.ext
         (by dsimp; rw [← Alternating.pull_comp, hL.inverse_comp_self, Alternating.pull_id])
         hz.symm
@@ -325,4 +332,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

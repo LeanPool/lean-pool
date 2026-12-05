@@ -8,17 +8,16 @@ module
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.PathDescent.Descent
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.PathDescent.Arrows
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # Generation via van Kampen
 
 Transport with values in a subgroup if true on an open cover. A convenient characterization
 of when the open-cover groups and connecting arcs generate.
 -/
-set_option autoImplicit false
+
+namespace ExoticFourSphere
+
+@[expose] public section
 
 namespace AlgebraicTopology.PathDescent
 open Set unitInterval
@@ -28,8 +27,10 @@ variable {X G ι : Type*} [TopologicalSpace X] [Group G]
 
 noncomputable section
 
+/-- Abbreviation for `⟨Subtype.val, continuous_subtype_val⟩`. -/
 abbrev subtypeMap (U : Set X) : C(U, X) := ⟨Subtype.val, continuous_subtype_val⟩
 -- for overlaps
+/-- Abbreviation for `⟨Set.inclusion h, continuous_inclusion h⟩`. -/
 abbrev inclusion {U V : Set X} (h : U ⊆ V) : C(U, V) := ⟨Set.inclusion h, continuous_inclusion h⟩
 @[simp] lemma inclusion_apply_coe {U V : Set X} (h : U ⊆ V) (z : U) :
     (inclusion h z : X) = z := rfl
@@ -75,7 +76,8 @@ abbrev PathSystem {X : Type*} [TopologicalSpace X] (x : X) := ∀ y : X, PathCla
 variable {x : X}
 
 def basedTransport (P : PathSystem x) : Transport X (LoopGroup X x) :=
-  .ofEval (fun {_ _} p => basedLoop (P _) (P _) p) (fun _ => basedLoop_refl ..) (fun a b => basedLoop_trans _ _ _ a b)
+  .ofEval (fun {_ _} p => basedLoop (P _) (P _) p) (fun _ => basedLoop_refl ..) (fun a b =>
+    basedLoop_trans _ _ _ a b)
 
 @[simp] theorem basedTransport_eval (P : PathSystem x) {y z : X} (a : PathClass y z) :
     (basedTransport P).eval a = basedLoop (P _) (P _) a := Transport.ofEval_eval _ _ _ _
@@ -102,4 +104,4 @@ end AlgebraicTopology.PathDescent
 
 end
 
-end OAI
+end ExoticFourSphere

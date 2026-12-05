@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.HartleyKernel
 import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 
-namespace OAI
-
 /-!
 # A one-sided inverse for gradients: symbol estimate
 
@@ -22,6 +20,8 @@ Here we estimate the cosine and sine multipliers. For fixed `t` the smooth
 average kills frequencies ≫ 1/t by integration by parts. Integrating
 `C/(1+t‖n‖)²` gives `C/(1+‖n‖)`.
 -/
+
+namespace ExoticFourSphere
 
 open Filter MeasureTheory Set
 open scoped Topology Real ContDiff
@@ -48,7 +48,8 @@ variable {f : (ι → ℝ) → F}
 private lemma osc_integrable (hc : Continuous f) (hk : HasCompactSupport f)
     (L : (ι → ℝ) →L[ℝ] ℝ) (a : ℝ) :
     Integrable (fun v => Real.cos (L v + a) • f v) :=
-  ((Real.continuous_cos.comp (L.continuous.add continuous_const)).smul hc).integrable_of_hasCompactSupport
+  ((Real.continuous_cos.comp (L.continuous.add continuous_const)).smul
+    hc).integrable_of_hasCompactSupport
     (hk.smul_left (f := fun v => Real.cos (L v + a)))
 
 private lemma osc_le (hc : Continuous f) (hk : HasCompactSupport f)
@@ -104,13 +105,14 @@ private lemma osc_estimate (hf : ContDiff ℝ ∞ f) (hk : HasCompactSupport f) 
 private lemma phase_lower (n : ι → ℤ) : ‖n‖ ≤ ‖phase n‖ := by
   classical
   refine (pi_norm_le_iff_of_nonneg (norm_nonneg _)).mpr fun i => ?_
-  have h := (phase n).le_opNorm (Pi.single i 1)
-  simp [phase_apply, Pi.single_apply, Pi.norm_single, abs_of_pos Real.pi_pos] at h
+  have h : 2 * π * |(n i : ℝ)| ≤ ‖phase n‖ := by
+    simpa [phase_apply, Pi.single_apply, Pi.norm_single, abs_of_pos Real.pi_pos] using
+      (phase n).le_opNorm (Pi.single i 1)
   rw [Int.norm_eq_abs]
   exact (le_mul_of_one_le_left (abs_nonneg _) (show 1 ≤ 2 * π by linarith [Real.two_le_pi])).trans h
 
 private lemma integrate_decay {R C : ℝ} (hR : 0 ≤ R) (g : ℝ → F)
-    (hg : ∀ t ∈ Ioc (0 : ℝ) 1, (1 + t * R)^2 * ‖g t‖ ≤ C) :
+    (hg : ∀ t ∈ Ioc (0 : ℝ) 1, (1 + t * R) ^ 2 * ‖g t‖ ≤ C) :
     (1 + R) * ‖∫ t in Ioc (0 : ℝ) 1, g t‖ ≤ C := by
   have hn t (ht : t ∈ uIcc (0 : ℝ) 1) : 0 < 1 + t*R := by
     rw [uIcc_of_le zero_le_one] at ht
@@ -230,7 +232,7 @@ public lemma KernelConditions.synthesis (h : KernelConditions k w) (x : UnitAddT
     {u : UnitAddTorus ι → E} (hu : ∀ y, HasSum (fun n => cas n y • a n) (u y))
     {c s : F}
     (hc : HasSum (fun n => cas n x • symbol k w n 0 (a n)) c)
-    (hs : HasSum (fun n => cas n x • symbol k w (-n) (-(π/2)) (a (-n))) s) :
+    (hs : HasSum (fun n => cas n x • symbol k w (-n) (-(π / 2)) (a (-n))) s) :
     c + s = ∫ z, carrier k w z (u (shift x z)) ∂measure ι := by
   have hs' : HasSum (fun n => cas (-n) x • symbol k w n (-(π/2)) (a n)) s :=
     ((Equiv.neg _).hasSum_iff.mpr hs).congr_fun (fun n => by simp)
@@ -274,6 +276,7 @@ variable (E) in
 
 variable {D : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
 
+/-- Grad amp defined by `η v • L v`. -/
 @[expose] public def gradAmp (L : (ι → ℝ) →L[ℝ] D →L[ℝ] E)
     (η : (ι → ℝ) → ℝ) (v : ι → ℝ) : D →L[ℝ] E := η v • L v
 
@@ -333,4 +336,4 @@ end Yamabe.Sobolev.Cone
 
 end
 
-end OAI
+end ExoticFourSphere

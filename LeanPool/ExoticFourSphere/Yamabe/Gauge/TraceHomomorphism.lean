@@ -9,16 +9,16 @@ public import LeanPool.ExoticFourSphere.Yamabe.Gauge.BoundaryGroup
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Domain
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FramedBundle.Collar
 
-namespace OAI
-
 /-!
 # Gauge trace: definition
 
 Given a collar/tube in a compact manifold and a bundle framed there, restriction of
 gauge transformations to the middle of the tube gives a homomorphism
 `SobolevGaugeGroup B.p m →G GaugeTrace m`. The definition is totalized (junk outside validity
-hypotheses). See `OAI.Yamabe.Gauge.FramedTrace` for its specification.
+hypotheses). See `ExoticFourSphere.Yamabe.Gauge.FramedTrace` for its specification.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -46,4 +46,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

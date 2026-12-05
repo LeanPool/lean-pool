@@ -16,7 +16,7 @@ open scoped ContDiff Topology
 
 noncomputable section
 
-namespace OAI.Analysis.LocalFlow
+namespace ExoticFourSphere.Analysis.LocalFlow
 
 universe u
 
@@ -30,6 +30,7 @@ abbrev InitialData (E K : Type u) := K × ℝ × E
 /-- Initial data paired with the elapsed time. -/
 abbrev TimedData (E K : Type u) := InitialData E K × ℝ
 
+/-- Time curve defined by `⟨fun t => (t : ℝ), continuous_subtype_val⟩`. -/
 def timeCurve : Curve ℝ := ⟨fun t => (t : ℝ), continuous_subtype_val⟩
 
 namespace IntegralEquation
@@ -76,4 +77,4 @@ lemma exists_smooth_family (H : ContDiff ℝ ∞ W) (z : InitialData E K) :
 
 end IntegralEquation
 
-end OAI.Analysis.LocalFlow
+end ExoticFourSphere.Analysis.LocalFlow

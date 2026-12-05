@@ -9,13 +9,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.Commutators
 
 /-! Local coordinates for a finger move on two sheets. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -77,7 +76,8 @@ structure EndpointChart (U A : Set X) (g : fingerCoordinates → X) (e : ℝ)
  localModel:∀ᶠp in 𝓝 (e,0), g p∉U ↔ p∈Z
  endpoint_iff :∀ t : ℝ, (t, 0) ∈ Z ↔ t = e
 
-variable {d : fingerCoordinates → coordinatePlane×coordinatePlane} {Z : Set fingerCoordinates} {e : ℝ} {U A : Set X} {x : X}
+variable {d : fingerCoordinates → coordinatePlane×coordinatePlane} {Z
+  : Set fingerCoordinates} {e : ℝ} {U A : Set X} {x : X}
 
 lemma IsProductPatch.exists_endpointChart (m : IsProductPatch U A)
    (i : x ∈ A) (j : x ∉ U) (p : EndpointCoordinates d Z e) :
@@ -93,7 +93,8 @@ lemma IsProductPatch.exists_endpointChart (m : IsProductPatch U A)
  have y : M x₀ = (z, 0) := Prod.ext (sub_add_cancel ..) ((p.plane_iff _).2 (u.2 rfl))
 
  have a : LocalDiffeoAt M x₀ := p.localDiffeoAt.join
-    (InverseGerms.localDiffeoAt (g := fun y : coordinatePlane×coordinatePlane => (-(z-(d x₀).1)+y.1, y.2))
+    (InverseGerms.localDiffeoAt (g := fun y : coordinatePlane×coordinatePlane =>
+      (-(z-(d x₀).1)+y.1, y.2))
      ⟨⟨by unfold s; fun_prop, by fun_prop,
        .of_forall fun _ => by simp only[comp_apply, s, neg_add_cancel_left, id_eq]⟩,
        .of_forall fun _ => by simp only[comp_apply, s, add_neg_cancel_left, id_eq]⟩)
@@ -111,7 +112,8 @@ lemma EndpointChart.thickening (a : EndpointChart U A g e Z) : ThickeningAt g (a
 
 lemma EndpointChart.eventually_outside_iff_endpoint (a : EndpointChart U A g e Z) :
  ∀ᶠt in 𝓝 e, arcParam g t∉U↔t=e:=
- ((show ContinuousAt (fun t : ℝ => (t, (0 : normalThreeSpace))) e from by fun_prop).eventually a.localModel).mono
+ ((show ContinuousAt (fun t : ℝ => (t, (0 : normalThreeSpace))) e from by fun_prop).eventually
+   a.localModel).mono
    fun _ i => i.trans (a.endpoint_iff _)
 
 lemma EndpointChart.of_eventuallyEq (a:EndpointChart U A g e Z)(y:h=ᶠ[𝓝 (e,0)]g):
@@ -131,10 +133,12 @@ lemma EndpointChart.tilt_terminal_chart
   rcases i with rfl|i
   · simpa [changeNormalFrame]
   obtain rfl : M = negateOperator := i
-  have t := a.thickening.tilt (M := fun _ => negateOperator) (by fun_prop) (iso_det.mpr negateOperator_neg.ne)
+  have t := a.thickening.tilt (M := fun _ => negateOperator) (by fun_prop) (iso_det.mpr
+    negateOperator_neg.ne)
   refine ⟨t.localDiffeoAt, by rw[t.apply_zero]; exact a.center_mem,?_, a.endpoint_iff⟩
   have n : Tendsto (fun v : fingerCoordinates => (v.1, negateOperator v.2)) (𝓝 (1, 0)) (𝓝 (1, 0)) :=
-     by simpa using (show Continuous (fun v : fingerCoordinates => (v.1, negateOperator v.2)) from by fun_prop).tendsto (1, 0)
+     by simpa using (show Continuous (fun v : fingerCoordinates => (v.1,
+       negateOperator v.2)) from by fun_prop).tendsto (1, 0)
   exact (n.eventually a.localModel).mono fun _ r =>
      r.trans (by simp[movingPanel, negateOperator])
 
@@ -144,4 +148,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

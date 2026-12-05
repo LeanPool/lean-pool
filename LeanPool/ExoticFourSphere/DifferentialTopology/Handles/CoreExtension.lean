@@ -7,16 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.ResizeTrace
 
-namespace OAI
+/-! Extend across cores. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Extend across cores. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -39,7 +38,8 @@ lemma carry_coreImages (b : AdmissibleAttachingMaps g)
     (e : ∀ x, d (attachingMap f x) = attachingMap g x) :
     BijOn d (coreImages f) (coreImages g) := by
   have a (i x) : d (coreSphere f i x) = coreSphere g i x := e ⟨i, x, 0⟩
-  refine ⟨?_, (show InjOn d (range (attachingMap f)) from ?_).mono (pivot_surjectiveDifferential _),?_⟩
+  refine ⟨?_, (show InjOn d (range (attachingMap f)) from ?_).mono (pivot_surjectiveDifferential
+    _),?_⟩
   · intro x t; obtain ⟨i, y, rfl⟩ := mem_iUnion.mp t
     rw [a]; exact mem_coreImages g _ _
   · rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩ v
@@ -100,4 +100,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

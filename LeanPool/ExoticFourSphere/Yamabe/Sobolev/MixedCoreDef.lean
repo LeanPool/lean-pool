@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Smoothness
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.WeightedModes
 
-namespace OAI
-
 /-!
 # Local Sobolev-in-space C^k-in-parameters pointwise core
 
@@ -20,6 +18,8 @@ lifting locally in spatial coordinates from torus H^m. P and X need only
 be spaces to state this. For most theorems X is also required to be a
 manifold (possibly with boundary), dimension ≤4.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -63,4 +63,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

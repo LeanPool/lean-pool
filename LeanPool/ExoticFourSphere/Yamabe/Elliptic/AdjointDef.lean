@@ -10,11 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.LaplacianOperators
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.SmoothMetric
 import Mathlib.Analysis.LocallyConvex.SeparatingDual
 
-namespace OAI
-
 /-!
 A formal adjoint satisfies a pointwise Green identity involving the boundary flux.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -96,4 +96,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

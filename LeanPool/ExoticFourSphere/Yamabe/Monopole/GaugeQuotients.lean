@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeCoveringGroup
 public import Mathlib.Topology.MetricSpace.IsometricSMul
 public import Mathlib.Topology.Covering.Quotient
 
-namespace OAI
-
 /-!
 # Metric on a quotient by a finite normal subgroup
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Monopole.FiniteQuotient
@@ -80,13 +80,14 @@ theorem d_min (a : G) (y : G ⧸ K) : ∃ b, q b = y ∧ d K (q a) y = dist a b 
   let h := min_length K ((q a)⁻¹*y)
   refine ⟨a*h.choose, ?_, ?_⟩
   · rw [map_mul, h.choose_spec.1, mul_inv_cancel_left]
-  show dist 1 h.choose = _
+  change dist 1 h.choose = _
   simpa using (dist_mul_left a 1 h.choose).symm
 
 theorem d_le (a b : G) : d K (q a) (q b) ≤ dist a b := by
   apply le_trans ((min_length K _).choose_spec.2 (a⁻¹*b) (by rw [map_mul,map_inv]))
   exact le_of_eq (by simpa using (dist_mul_left a 1 (a⁻¹*b)).symm)
 
+/-- Metric raw defined by `MetricSpace.ofDistTopology (d K)`. -/
 @[implicit_reducible] public def metricRaw : MetricSpace (G ⧸ K) := MetricSpace.ofDistTopology (d K)
   (by
     rintro x
@@ -116,7 +117,6 @@ theorem d_le (a b : G) : d K (q a) (q b) ≤ dist a b := by
       refine ⟨r, rp, fun y hy => ?_⟩
       obtain ⟨b, rfl, e⟩ := d_min K a y
       exact hr (Metric.mem_ball_comm.mpr (show dist a b < r from e ▸ hy))
-
     intro h a ha
     obtain ⟨r, rp, hr⟩ := h (q a) ha
     exact ⟨r,rp, fun b hb => hr (q b) ((d_le ..).trans_lt (Metric.mem_ball_comm.mp hb))⟩)
@@ -174,6 +174,7 @@ instance : ha.sub.Normal := by
 instance : Finite ha.sub := by
   exact (Set.finite_singleton a |>.insert 1).to_subtype
 
+/-- Pair defined by `ha.sub ⊔ hb.sub`. -/
 def pair : Subgroup G := ha.sub ⊔ hb.sub
 
 theorem mem_pair (x : G) :
@@ -202,8 +203,11 @@ open Function FiniteQuotient
 
 namespace GaugeGroup
 
+/-- K 1 defined by `.mk (fun i => if i = 1 then 1 else -1) (-1)`. -/
 @[expose] def k1 : CoveringGaugeGroup := .mk (fun i => if i = 1 then 1 else -1) (-1)
+/-- K 2 defined by `.mk (fun i => if i = 0 then 1 else -1) 1`. -/
 @[expose] def k2 : CoveringGaugeGroup := .mk (fun i => if i = 0 then 1 else -1) 1
+/-- Z lift defined by `.mk (fun _ => -1) 1`. -/
 @[expose] def zLift : CoveringGaugeGroup := .mk (fun _ => -1) 1
 
 theorem sign_mk {g : Fin 3 → Sp1} {c : Circle} (hg : ∀ i, g i = 1 ∨ g i = -1)
@@ -222,8 +226,10 @@ theorem sign_zLift : IsSign zLift := sign_mk (fun _ => .inr rfl) (.inl rfl)
 
 end GaugeGroup
 
-private abbrev GaugeKernel : Subgroup CoveringGaugeGroup := GaugeGroup.sign_k1.pair GaugeGroup.sign_k2
+private abbrev GaugeKernel : Subgroup CoveringGaugeGroup := GaugeGroup.sign_k1.pair
+  GaugeGroup.sign_k2
 
+/-- Gauge group defined by `CoveringGaugeGroup ⧸ GaugeKernel`. -/
 def GaugeGroup : Type := CoveringGaugeGroup ⧸ GaugeKernel
 
 namespace GaugeGroup
@@ -236,6 +242,7 @@ instance : IsTopologicalGroup GaugeGroup :=
     (inferInstance : IsTopologicalGroup (CoveringGaugeGroup ⧸ K))
 instance : CompactSpace GaugeGroup := (inferInstance : CompactSpace (CoveringGaugeGroup ⧸ K))
 
+/-- Proj 0 defined by `QuotientGroup.mk' K`. -/
 def proj0 : CoveringGaugeGroup →* GaugeGroup := QuotientGroup.mk' K
 
 theorem proj0_eq_one (x : CoveringGaugeGroup) :
@@ -289,7 +296,8 @@ theorem minus : (-1 : Sp1) ≠ 1 := fun h => by
 
 @[simp] theorem z_ne_one : z ≠ 1 := by
   intro hz
-  let e (i : Fin 3) (a : CoveringGaugeGroup) (ha : zLift = a) := congrArg (CoveringGaugeGroup.pr i) ha
+  let e (i : Fin 3) (a : CoveringGaugeGroup) (ha : zLift = a) :=
+    congrArg (CoveringGaugeGroup.pr i) ha
   rcases (proj0_eq_one zLift).mp hz with h|h|h|h
   · exact minus (by simpa [zLift] using e 0 _ h)
   · exact minus (by simpa [zLift, k1] using e 1 _ h)
@@ -305,6 +313,7 @@ end GaugeGroup
 
 private abbrev AdjointGaugeKernel : Subgroup GaugeGroup := GaugeGroup.sign_z.sub
 
+/-- Adjoint gauge group defined by `GaugeGroup ⧸ AdjointGaugeKernel`. -/
 def AdjointGaugeGroup : Type := GaugeGroup ⧸ AdjointGaugeKernel
 
 namespace AdjointGaugeGroup
@@ -317,6 +326,7 @@ instance : IsTopologicalGroup AdjointGaugeGroup :=
     (inferInstance : IsTopologicalGroup (GaugeGroup ⧸ K))
 instance : CompactSpace AdjointGaugeGroup := (inferInstance : CompactSpace (GaugeGroup ⧸ K))
 
+/-- Proj 0 defined by `QuotientGroup.mk' K`. -/
 def proj0 : GaugeGroup →* AdjointGaugeGroup := QuotientGroup.mk' K
 
 theorem proj0_eq_one (x : GaugeGroup) :
@@ -356,7 +366,8 @@ end AdjointGaugeGroup
 
 local notation "HasNullFrameLoop" => Sp1 × Sp1
 
-theorem SpinGaugeGroup.minus : (-1 : HasNullFrameLoop) ≠ 1 := fun h => GaugeGroup.minus (congrArg Prod.fst h)
+theorem SpinGaugeGroup.minus : (-1 : HasNullFrameLoop) ≠ 1 := fun h =>
+  GaugeGroup.minus (congrArg Prod.fst h)
 
 theorem SpinGaugeGroup.sign : IsSign ((-1 : HasNullFrameLoop), GaugeGroup.z) := by
   constructor
@@ -366,19 +377,22 @@ theorem SpinGaugeGroup.sign : IsSign ((-1 : HasNullFrameLoop), GaugeGroup.z) := 
 
 private abbrev SpinGaugeKernel : Subgroup (HasNullFrameLoop × GaugeGroup) := SpinGaugeGroup.sign.sub
 
+/-- Spin gauge group defined by `(HasNullFrameLoop × GaugeGroup) ⧸ SpinGaugeKernel`. -/
 def SpinGaugeGroup : Type := (HasNullFrameLoop × GaugeGroup) ⧸ SpinGaugeKernel
 
 namespace SpinGaugeGroup
 
 local notation "K" => SpinGaugeKernel
 
-@[no_expose] instance : Group SpinGaugeGroup := (inferInstance : Group ((HasNullFrameLoop × GaugeGroup) ⧸ K))
+@[no_expose] instance : Group SpinGaugeGroup := (inferInstance : Group ((HasNullFrameLoop ×
+  GaugeGroup) ⧸ K))
 @[no_expose] instance : MetricSpace SpinGaugeGroup := metric K
 instance : IsTopologicalGroup SpinGaugeGroup :=
     (inferInstance : IsTopologicalGroup ((HasNullFrameLoop × GaugeGroup) ⧸ K))
 instance : CompactSpace SpinGaugeGroup :=
     (inferInstance : CompactSpace ((HasNullFrameLoop × GaugeGroup) ⧸ K))
 
+/-- Proj 0 defined by `QuotientGroup.mk' K`. -/
 def proj0 : (HasNullFrameLoop × GaugeGroup) →* SpinGaugeGroup := QuotientGroup.mk' K
 
 theorem proj0_eq_one (x : HasNullFrameLoop × GaugeGroup) :
@@ -409,7 +423,8 @@ def lift0 : SpinGaugeGroup →* T := QuotientGroup.lift K f fun x hx => by
   rcases (proj0_eq_one x).mp ((QuotientGroup.eq_one_iff _).mpr hx) with rfl|rfl <;>
     simp [h]
 
-@[simp] theorem lift0_proj0 (x : HasNullFrameLoop × GaugeGroup) : lift0 f h (proj0 x) = f x := by rfl
+@[simp] theorem lift0_proj0 (x : HasNullFrameLoop × GaugeGroup) : lift0 f h (proj0 x) = f x
+  := by rfl
 
 end Lift
 
@@ -430,4 +445,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

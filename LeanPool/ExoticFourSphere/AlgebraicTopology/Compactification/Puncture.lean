@@ -10,7 +10,7 @@ public import Mathlib.Geometry.Manifold.Instances.Sphere
 
 /-! Stereographic projection identifies the punctured four-sphere with Euclidean space. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -24,6 +24,7 @@ namespace AlgebraicTopology.Compactification.Stereographic
 open _root_.Topology Function Set Filter TopologicalSpace Metric
 
 noncomputable section
+/-- Abbreviation for `{x}ᶜ`. -/
 abbrev away {X : Type*} (x : X) : Set X := {x}ᶜ
 
 section Compactify
@@ -48,12 +49,15 @@ theorem extend_point (e : (away x) ≃ₜ (away y)) : extend x y e x = y := by
 
 end Compactify
 
+/-- Abbreviation for `sphere (0 : EuclideanSpace ℝ (Fin 5)) 1`. -/
 abbrev S4 := sphere (0 : EuclideanSpace ℝ (Fin 5)) 1
 local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 5)) = 4+1) := ⟨by simp⟩
 
 def openSphere (y : S4) : (away y) ≃ₜ EuclideanSpace ℝ (Fin 4) :=
  let f := stereographic' 4 y
- ((Homeomorph.setCongr (show away y = f.source by rw [show f.source = {y}ᶜ from stereographic'_source ..])).trans f.toHomeomorphSourceTarget).trans ((Homeomorph.setCongr (stereographic'_target ..)).trans (Homeomorph.Set.univ _))
+ ((Homeomorph.setCongr (show away y = f.source by rw [show f.source
+   = {y}ᶜ from stereographic'_source ..])).trans f.toHomeomorphSourceTarget).trans
+   ((Homeomorph.setCongr (stereographic'_target ..)).trans (Homeomorph.Set.univ _))
 
 /-- Reduction to the open classification; exact interface with standard Euclidean dimension 4. -/
 theorem punct_iff {X : Type*} [TopologicalSpace X] [CompactSpace X]
@@ -70,4 +74,4 @@ end AlgebraicTopology.Compactification.Stereographic
 
 end
 
-end OAI
+end ExoticFourSphere

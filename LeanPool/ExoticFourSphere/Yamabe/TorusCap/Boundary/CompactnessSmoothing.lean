@@ -12,11 +12,11 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.TangentialTrace.BlockProjection
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.TangentialDerivative
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 
-namespace OAI
-
 /-!
 # Boundary condition and completion of smoothing
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.TorusCap.Boundary.Compactness.FourierAnalysis
@@ -25,7 +25,6 @@ open Manifolds Monopole Collar TemporalGauge Sobolev TangentialTrace
 open Set Filter Topology
 open scoped RealInnerProductSpace Yamabe.NormedInstances
 
-set_option autoImplicit false
 
 /-! ## Energy of a trace in a single Hartley pair -/
 
@@ -57,7 +56,8 @@ theorem energy_proj (s : SpectralComponent) (u : TangentialTrace) :
     ← inner_projectionBand _ _ _ _ (block k u), projectionBand_projectionBand, ite_eq_left rfl]
 
 theorem energy_split (u : TangentialTrace) :
-    energy k t u = energy k t (projection t .positive u) + energy k t (projection t .negative u) := by
+    energy k t u = energy k t (projection t .positive u) + energy k t (projection t .negative u)
+      := by
   rw [energy_proj, energy_proj, ← inner_add_left, energy]
   have he := congrArg (hessianBlock t k) (projectionBand_split t k (block k u))
   rw [map_add, hessianBlock_projectionBand_lowMode, add_zero, map_add,
@@ -113,7 +113,8 @@ theorem flux_supported {u : TangentialTrace} (bc : Supported t u) (r : TorusAngl
     rw [← uncenter t (by decide : SpectralComponent.negative ≠ .low), ← ofN_n, bc.n_zero, map_zero]
   change energy k r (referenceTrace r) ≤ energy k t u
   rw [energy_split k t u, energy_split k r (referenceTrace r), hn,
-    proj_reference r (by decide : SpectralComponent.positive ≠ .low), proj_reference r (by decide : SpectralComponent.negative ≠ .low),
+    proj_reference r (by decide : SpectralComponent.positive ≠ .low),
+      proj_reference r (by decide : SpectralComponent.negative ≠ .low),
     energy_zero, energy_zero, add_zero, add_zero]
   exact energy_pos ..
 
@@ -184,13 +185,12 @@ public theorem smoothing {zL zR : I → Configuration Cyl}
 end Yamabe.TorusCap.Boundary.Compactness.FourierAnalysis
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap.Boundary.Compactness
 open scoped Yamabe.NormedInstances
-set_option autoImplicit false
 
 open Yamabe.Monopole Collar Filter
 
@@ -204,4 +204,4 @@ public theorem smoothing
 
 end Yamabe.TorusCap.Boundary.Compactness
 
-end OAI
+end ExoticFourSphere

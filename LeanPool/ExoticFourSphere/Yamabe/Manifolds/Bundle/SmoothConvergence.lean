@@ -8,14 +8,14 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Configurations
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FilterLimit.Space
 
-namespace OAI
-
 /-!
 # Smooth convergence of configurations
 
 Wrappers around Manifolds.FilterLimit regularity within a fixed domain.
 The frame bundle is fixed across each sequence.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -47,4 +47,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

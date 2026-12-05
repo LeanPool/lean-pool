@@ -7,9 +7,9 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Exp
 
-namespace OAI
-
 /-! # Exponential lengths and scale comparisons -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 open Filter
@@ -57,4 +57,4 @@ end Yamabe.Surgery.ToricCorner
 
 end
 
-end OAI
+end ExoticFourSphere

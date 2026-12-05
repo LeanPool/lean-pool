@@ -8,11 +8,10 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.AntiSelfDual.Symbol
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Forms
 
-namespace OAI
-
 /-! # Fiber metrics compatible with the anti-self-dual symbol -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public noncomputable section
 open scoped RealInnerProductSpace
 
@@ -114,4 +113,4 @@ end Yamabe.AntiSelfDual
 
 end
 
-end OAI
+end ExoticFourSphere

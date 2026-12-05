@@ -12,7 +12,11 @@ public import Mathlib.Topology.Algebra.Group.Basic
 import Mathlib.Topology.Covering.Quotient
 import Mathlib.Topology.Homotopy.Lifting
 
-namespace OAI
+/-!
+# Winding: Path Lift
+-/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Winding
@@ -58,7 +62,7 @@ lemma path_lift {f : I → H} (cf : Continuous f) :
   exact ⟨g, g.continuous, congrFun hg⟩
 
 lemma homotopy_lift {f : I × X → H} (cf : Continuous f)
-    {g : X → G} (cg : Continuous g) (h : ∀ x, p (g x) = f (0,x)) :
+    {g : X → G} (cg : Continuous g) (h : ∀ x, p (g x) = f (0, x)) :
     ∃ k : I × X → G, Continuous k ∧ (∀ x, k (0,x) = g x) ∧ ∀ z, p (k z) = f z :=
   ⟨_, (hp.covering.liftHomotopy ⟨f, cf⟩ ⟨g, cg⟩ (fun x => (h x).symm)).continuous,
     fun _ => hp.covering.liftHomotopy_zero .., congrFun (hp.covering.liftHomotopy_lifts ..)⟩
@@ -96,7 +100,8 @@ lemma ker_central [PreconnectedSpace G] {a : G} (ha : p a = 1) (b : G) :
     (by simp [ha]) 1 (by simp)) b
 
 lemma wind_mul [PreconnectedSpace G] {γ η : I → H} (c : Continuous γ) (d : Continuous η)
-    (e : γ 0 = γ 1) : liftedEndpoint p (fun t => γ t * η t) = liftedEndpoint p γ * liftedEndpoint p η := by
+    (e : γ 0 = γ 1) : liftedEndpoint p (fun t => γ t * η t) = liftedEndpoint p γ
+      * liftedEndpoint p η := by
   obtain ⟨g, cg, hg⟩ := hp.path_lift c
   obtain ⟨f, cf, hf⟩ := hp.path_lift d
   have eq : ∀ t, p (g t * f t) = γ t * η t := by simp [hg, hf]
@@ -134,7 +139,8 @@ lemma eventually_wind {γ : X → I → H} (c : Continuous (fun z : X × I => γ
     (e : ∀ x, γ x 0 = γ x 1) (x) :
     ∀ᶠ y in 𝓝 x, liftedEndpoint p (γ y) = liftedEndpoint p (γ x) := by
   let f (x) : p ⁻¹' {1} :=
-    ⟨liftedEndpoint p (γ x), hp.proj_wind_loop (c.comp (continuous_const.prodMk continuous_id)) (e x)⟩
+    ⟨liftedEndpoint p (γ x), hp.proj_wind_loop (c.comp (continuous_const.prodMk continuous_id))
+      (e x)⟩
   have cf : Continuous f := (hp.continuous_wind c).subtype_mk _
   have := hp.fiber_discrete 1
   have h : ∀ᶠ y in 𝓝 x, f y = f x := cf.continuousAt (x := x) (U := {f x}) (by simp)
@@ -146,7 +152,8 @@ lemma const_wind [PreconnectedSpace X] {γ : X → I → H}
     liftedEndpoint p (γ x) = liftedEndpoint p (γ y) := by
   have eq (x) : p (liftedEndpoint p (γ x)) = 1 :=
     hp.proj_wind_loop (c.comp (continuous_const.prodMk continuous_id)) (e x)
-  exact congrFun (hp.unique (hp.continuous_wind c) (g := fun _ => liftedEndpoint p (γ y)) continuous_const
+  exact congrFun (hp.unique (hp.continuous_wind c) (g := fun _ =>
+    liftedEndpoint p (γ y)) continuous_const
     (fun z => (eq z).trans (eq y).symm) y rfl) x
 
 open Filter
@@ -200,4 +207,4 @@ end Yamabe.Winding
 
 end
 
-end OAI
+end ExoticFourSphere

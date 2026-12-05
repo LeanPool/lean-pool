@@ -13,14 +13,14 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.ChamberDegree.WallBridge
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.ChamberDegree.Constancy
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Chambers.Transfer
 
-namespace OAI
-
 /-!
 # Exterior transfer theorem
 
 * `ExteriorData.active`: transport weak degree between active labels.
 * `ExteriorData.inactive`: inactivity propagation between inactive labels.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -74,4 +74,4 @@ end Yamabe.TorusCap.ChamberDegree.ExteriorData
 
 end
 
-end OAI
+end ExoticFourSphere

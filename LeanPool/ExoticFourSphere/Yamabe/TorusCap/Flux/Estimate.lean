@@ -12,14 +12,14 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.TangentialDerivative
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeBracket
 import LeanPool.ExoticFourSphere.Yamabe.Sobolev.TorusDerivatives
 
-namespace OAI
-
 /-!
 # Extracting the sector estimates by reweighting
 
 Deduction of the individual flux estimates (at end of file) from the main
 comparison argument in `Total`.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -83,7 +83,8 @@ def around (t : TorusAngles) (u : TangentialTrace) : TangentialTrace :=
 theorem around_sub (t : TorusAngles) (u : TangentialTrace) :
     W.around t u - referenceTrace t = W.map (u - referenceTrace t) := by simp [around]
 
-@[simp] theorem around_referenceTrace (t : TorusAngles) : W.around t (referenceTrace t) = referenceTrace t := by simp [around]
+@[simp] theorem around_referenceTrace (t : TorusAngles) : W.around t (referenceTrace t)
+  = referenceTrace t := by simp [around]
 
 theorem around_sub_center (t : TorusAngles) (u : TangentialTrace) (y : Tor3) :
     W.around t u y - flatReference t = W.fiber (u y - flatReference t) := by simp [around]
@@ -120,13 +121,15 @@ theorem boundaryHessian_map (t : TorusAngles) (u : TangentialTrace) (y : Tor3) :
 
 theorem boundaryHessian_around (t : TorusAngles) (u : TangentialTrace) (y : Tor3) :
     boundaryHessian 0 (W.around t u) y = W.fiber (boundaryHessian 0 u y) := by
-  rw [around, TangentialTrace.b_add, boundaryHessian_map, TangentialTrace.b_sub, boundaryHessian_zero_referenceTrace, zero_add, sub_zero]
+  rw [around, TangentialTrace.b_add, boundaryHessian_map, TangentialTrace.b_sub,
+    boundaryHessian_zero_referenceTrace, zero_add, sub_zero]
 
 open Sobolev
 
 theorem map_grad (t : TorusAngles) (ξ : Trace (gaugeOrder + 2) GaugeAlgebra) :
     W.map (TangentialTrace.grad t ξ) = TangentialTrace.grad t (Modes.map W.gauge ξ) := by
-  have hs : Smooth 1 ξ.eval := ξ.smooth_eval (k := 1) (by norm_num [gaugeOrder, Yamabe.Gauge.baseOrder_eq])
+  have hs : Smooth 1 ξ.eval := ξ.smooth_eval (k := 1) (by norm_num [gaugeOrder,
+    Yamabe.Gauge.baseOrder_eq])
   have h : (Modes.map W.gauge ξ).eval = fun y => W.gauge (ξ.eval y) :=
     Modes.eval_map (by norm_num [gaugeOrder, Yamabe.Gauge.baseOrder_eq]) _ _
   refine TangentialTrace.ext fun y => ?_
@@ -170,7 +173,8 @@ theorem coe_n_map (t : TorusAngles) (u : TangentialTrace) :
   rw [coe_n, proj_map, coe_n]
 
 theorem coe_l_map (t : TorusAngles) (u : TangentialTrace) :
-    (longitudinalProjection t (W.map u) : TangentialTrace) = W.map (longitudinalProjection t u) := by
+    (longitudinalProjection t (W.map u) : TangentialTrace) = W.map (longitudinalProjection t u)
+      := by
   rw [coe_l, proj_map, coe_l]
 
 theorem coe_x_map (t : TorusAngles) (u : TangentialTrace) :
@@ -182,11 +186,13 @@ theorem coe_w_map (t : TorusAngles) (u : TangentialTrace) :
   rw [coe_spinorProjection, proj_map, map_apply, v_fiber, coe_spinorProjection]
 
 theorem re_z_map (t : TorusAngles) (u : TangentialTrace) :
-    ComplexAdjoint.re (transverseProjection t (W.map u)) = W.gauge (ComplexAdjoint.re (transverseProjection t u)) := by
+    ComplexAdjoint.re (transverseProjection t (W.map u)) = W.gauge (ComplexAdjoint.re
+      (transverseProjection t u)) := by
   simp [coe_transverseProjection, proj_map]
 
 theorem im_z_map (t : TorusAngles) (u : TangentialTrace) :
-    ComplexAdjoint.im (transverseProjection t (W.map u)) = W.gauge (ComplexAdjoint.im (transverseProjection t u)) := by
+    ComplexAdjoint.im (transverseProjection t (W.map u)) = W.gauge (ComplexAdjoint.im
+      (transverseProjection t u)) := by
   simp [coe_transverseProjection, proj_map]
 
 theorem z_amp (ρ : ℝ) (t : TorusAngles) (u : TangentialTrace) :
@@ -246,12 +252,15 @@ namespace Reweight
 section Scaling
 
 private theorem bracket_node_both (i : Node) (x y : GaugeAlgebra) :
-    GaugeAlgebra.node i (GaugeAlgebra.bracket x y) = GaugeAlgebra.bracket (GaugeAlgebra.node i x) (GaugeAlgebra.node i y) := by
-  rw [GaugeAlgebra.bracket_node, GaugeAlgebra.bracket_skew (GaugeAlgebra.node i x), GaugeAlgebra.bracket_node,
+    GaugeAlgebra.node i (GaugeAlgebra.bracket x y) = GaugeAlgebra.bracket (GaugeAlgebra.node i
+      x) (GaugeAlgebra.node i y) := by
+  rw [GaugeAlgebra.bracket_node, GaugeAlgebra.bracket_skew (GaugeAlgebra.node i x),
+    GaugeAlgebra.bracket_node,
     map_neg, GaugeAlgebra.node_node, ite_eq_left rfl, GaugeAlgebra.bracket_skew x y, map_neg]
 
 private theorem charge_congr {u v : TangentialTrace} {i : Node}
-    (ha : ∀ y j, GaugeAlgebra.node i ((u y).connection j) = GaugeAlgebra.node i ((v y).connection j))
+    (ha : ∀ y j, GaugeAlgebra.node i ((u y).connection j) = GaugeAlgebra.node i ((v
+      y).connection j))
     (hb : ∀ y j, GaugeAlgebra.node i ((boundaryHessian 0 u y).connection j) =
       GaugeAlgebra.node i ((boundaryHessian 0 v y).connection j)) :
     charge u i = charge v i := by
@@ -371,7 +380,8 @@ public theorem good_supported {η : ℝ} (hη : 0 < η) {K : Set TorusAngles} (h
 public theorem good_transmission {η : ℝ} (hη : 0 < η) {t : TorusAngles} (ht : t.res = ∅) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ h ∈ Set.Icc (0 : ℝ) 1, ∀ u v : TangentialTrace,
       Transmission t h u v →
-      (∀ y, ‖u y - flatReference t‖ ≤ δ) → (∀ y, ‖v y - flatReference t‖ ≤ δ) → EnergyBoundsAt η u v := by
+      (∀ y, ‖u y - flatReference t‖ ≤ δ) → (∀ y, ‖v y - flatReference t‖ ≤ δ) →
+        EnergyBoundsAt η u v := by
   obtain ⟨d, hd, hcmp⟩ := total_transmission ht
   obtain ⟨δ, hδ, hx⟩ := extract hη hd
   refine ⟨δ, hδ, ?_⟩
@@ -381,9 +391,9 @@ public theorem good_transmission {η : ℝ} (hη : 0 < η) {t : TorusAngles} (ht
 end Yamabe.TorusCap.Flux.EnergyBounds
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Flux estimates for exterior tests and transmission on the hexagonal torus. -/
 
@@ -402,9 +412,10 @@ uniform through the full transmission homotopy. -/
 public theorem good_transmission {η : ℝ} (hη : 0 < η) {t : TorusAngles} (ht : t.res = ∅) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ h ∈ Set.Icc (0 : ℝ) 1, ∀ u v : TangentialTrace,
       Transmission t h u v →
-      (∀ y, ‖u y - flatReference t‖ ≤ δ) → (∀ y, ‖v y - flatReference t‖ ≤ δ) → EnergyBoundsAt η u v :=
+      (∀ y, ‖u y - flatReference t‖ ≤ δ) → (∀ y, ‖v y - flatReference t‖ ≤ δ) →
+        EnergyBoundsAt η u v :=
   EnergyBounds.good_transmission hη ht
 
 end Yamabe.TorusCap.Flux
 
-end OAI
+end ExoticFourSphere

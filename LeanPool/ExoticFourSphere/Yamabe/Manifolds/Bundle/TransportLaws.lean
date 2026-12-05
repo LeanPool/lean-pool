@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.TransportExistence
 import Mathlib.Tactic.Group
 
-namespace OAI
+/-!
+# Bundle: Transport Laws
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -35,7 +39,8 @@ theorem parallelTransportAlong_eq (h : P.AdmissiblePath A γ I) (hf : P.Horizont
   rcases eq_or_ne a b with rfl | hab
   · simp
   have hs := hc.ordConnected.uIcc_subset ha hb
-  exact parallelTransportAlong_of_horizontal (h.mono hs).regular (hf.mono hu h.smooth_path (uniqueDiffOnLeaves_seg hab) hs)
+  exact parallelTransportAlong_of_horizontal (h.mono hs).regular (hf.mono hu h.smooth_path
+    (uniqueDiffOnLeaves_seg hab) hs)
 
 /-- The differential equation of parallel transport. -/
 theorem horizontal (h : P.AdmissiblePath A γ I)
@@ -47,7 +52,8 @@ theorem horizontal (h : P.AdmissiblePath A γ I)
 
 end AdmissiblePath
 
-theorem uniqueDiffOnLeaves_interval (hc : Convex ℝ I) (h : I.Nontrivial) : UniqueDiffOnLeaves I := by
+theorem uniqueDiffOnLeaves_interval (hc : Convex ℝ I) (h : I.Nontrivial) : UniqueDiffOnLeaves I
+  := by
   rw [uniqueDiffOnLeaves_selfModel]
   intro x hx
   obtain ⟨y,hy,e⟩ := h.exists_ne x
@@ -59,7 +65,8 @@ theorem parallelTransportAlong_zero (γ : ℝ → X) (a b : ℝ) :
   have hf : (1 : Bundle X G).Horizontal 0 γ 1 (uIcc a b) := by
     unfold Horizontal
     rw [pull_one, Connection.pullWithin_zero]
-    exact ⟨fun _ _ => smoothFrameWithin_one.mpr smoothWithin_const, fun t _ => by rw [one_potentialWithin_one]; rfl⟩
+    exact ⟨fun _ _ => smoothFrameWithin_one.mpr smoothWithin_const, fun t _ =>
+      by rw [one_potentialWithin_one]; rfl⟩
   exact (parallelTransportAlong_of_horizontal regularOn_one hf).trans (mul_inv_cancel _)
 
 omit [RegularModel X 1] in
@@ -74,7 +81,8 @@ namespace AdmissiblePath
 
 theorem parallelTransportAlong_trans (h : P.AdmissiblePath A γ I) (hI : Convex ℝ I)
     (ha : a ∈ I) (hb : b ∈ I) (hc : c ∈ I) :
-    P.parallelTransportAlong A γ b c * P.parallelTransportAlong A γ a b = P.parallelTransportAlong A γ a c := by
+    P.parallelTransportAlong A γ b c * P.parallelTransportAlong A γ a b
+      = P.parallelTransportAlong A γ a c := by
   rcases eq_or_ne a b with rfl | hab
   · simp
   have hu := uniqueDiffOnLeaves_interval hI ⟨_,ha,_,hb,hab⟩
@@ -84,7 +92,8 @@ theorem parallelTransportAlong_trans (h : P.AdmissiblePath A γ I) (hI : Convex 
 theorem parallelTransportAlong_symm (h : P.AdmissiblePath A γ I) (hI : Convex ℝ I)
     (ha : a ∈ I) (hb : b ∈ I) :
     P.parallelTransportAlong A γ b a = (P.parallelTransportAlong A γ a b)⁻¹ := by
-  rw [eq_inv_iff_mul_eq_one, h.parallelTransportAlong_trans hI ha hb ha, parallelTransportAlong_self]
+  rw [eq_inv_iff_mul_eq_one, h.parallelTransportAlong_trans hI ha hb ha,
+    parallelTransportAlong_self]
 
 theorem parallelTransportAlong_comp (h : P.AdmissiblePath A γ I) (hI : Convex ℝ I)
     {r : ℝ → ℝ} (hr : SmoothOn 1 r (uIcc a b)) (hm : MapsTo r (uIcc a b) I) :
@@ -98,27 +107,32 @@ theorem parallelTransportAlong_comp (h : P.AdmissiblePath A γ I) (hI : Convex �
   · have e : EqOn (γ ∘ r) (fun _ => γ (r a)) (uIcc a b) :=
       fun _ ht => congrArg γ (hs (hm ht) ha)
     rw [parallelTransportAlong_congr e (B := A) (fun _ _ => rfl),
-        parallelTransportAlong_const (P := P) (γ (r a)) (h.regular _ ha).1, hs hb ha, parallelTransportAlong_self]
+        parallelTransportAlong_const (P := P) (γ (r a)) (h.regular _ ha).1, hs hb ha,
+          parallelTransportAlong_self]
   · have hu := uniqueDiffOnLeaves_interval hI hn
     obtain ⟨f,hf,-⟩ := h.exists_horizontal hI hu ha 1
     rw [h.parallelTransportAlong_eq hf hI hu ha hb]
-    exact parallelTransportAlong_of_horizontal (h.comp hr hm).regular (hf.comp hu h.smooth_path (uniqueDiffOnLeaves_seg hab) hr hm)
+    exact parallelTransportAlong_of_horizontal (h.comp hr hm).regular (hf.comp hu h.smooth_path
+      (uniqueDiffOnLeaves_seg hab) hr hm)
 
 theorem parallelTransportAlong_push (h : P.AdmissiblePath A γ I) (hI : Convex ℝ I)
     (ha : a ∈ I) (hb : b ∈ I)
     {H : Type*} [Group H] [TopologicalSpace H] [Space H] [LieGroup H]
     (ρ : G →G H) :
-    (P.push ρ).parallelTransportAlong (Connection.push ρ A) γ a b = ρ (P.parallelTransportAlong A γ a b) := by
+    (P.push ρ).parallelTransportAlong (Connection.push ρ A) γ a b
+      = ρ (P.parallelTransportAlong A γ a b) := by
   rcases eq_or_ne a b with rfl | hab
   · simp
   have h' := h.mono (hI.ordConnected.uIcc_subset ha hb)
-  obtain ⟨f,hf,-⟩ := h'.exists_horizontal (convex_uIcc ..) (uniqueDiffOnLeaves_seg hab) left_mem_uIcc 1
+  obtain ⟨f,hf,-⟩ := h'.exists_horizontal (convex_uIcc ..) (uniqueDiffOnLeaves_seg hab)
+    left_mem_uIcc 1
   have hg : (P.push ρ).Horizontal (Connection.push ρ A) γ (ρ ∘ f) (uIcc a b) := by
     unfold Horizontal
     rw [Connection.pullWithin_push]
     exact Parallel.push hf ρ (uniqueDiffOnLeaves_seg hab)
   have hg' : ((P.push ρ).pull γ).RegularOn 1 (uIcc a b) := h'.regular.push ρ
-  rw [parallelTransportAlong_of_horizontal hg' hg, parallelTransportAlong_of_horizontal h'.regular hf, map_mul, map_inv]
+  rw [parallelTransportAlong_of_horizontal hg' hg, parallelTransportAlong_of_horizontal
+    h'.regular hf, map_mul, map_inv]
   rfl
 
 end AdmissiblePath
@@ -131,7 +145,8 @@ theorem parallelTransportAlong_gaugeWithin
     {u : X → G} (hu : P.SmoothBundleMapOn Q 1 u s)
     (he : EqOn B (P.gaugeWithin Q u A s) s)
     (hγ : SmoothOn 1 γ (uIcc a b)) (hm : MapsTo γ (uIcc a b) s) :
-    Q.parallelTransportAlong B γ a b = u (γ b) * P.parallelTransportAlong A γ a b * (u (γ a))⁻¹ := by
+    Q.parallelTransportAlong B γ a b = u (γ b) * P.parallelTransportAlong A γ a b * (u (γ a))⁻¹
+      := by
   rcases eq_or_ne a b with rfl | hab
   · simp
   have hd := uniqueDiffOnLeaves_seg hab
@@ -143,7 +158,8 @@ theorem parallelTransportAlong_gaugeWithin
       (fun _ _ => rfl) (fun t ht => ?_)
     rw [gaugeWithin_pullWithin ht hd hs (hγ t ht) hm (hu _ (hm ht)),
         Connection.pullWithin_apply, Connection.pullWithin_apply, he (hm ht)]
-  rw [parallelTransportAlong_of_horizontal hQ' hg, parallelTransportAlong_of_horizontal h.regular hf]
+  rw [parallelTransportAlong_of_horizontal hQ' hg, parallelTransportAlong_of_horizontal
+    h.regular hf]
   group
 
 theorem parallelTransport_gaugeWithin
@@ -177,7 +193,8 @@ theorem parallelTransport_pullWithin
     (hs : UniqueDiffOnLeaves s) (hj : SmoothOn 1 j s)
     (hδ : SmoothOn 1 δ (Icc 0 1)) (hm : MapsTo δ (Icc 0 1) s) :
     (P.pull j).parallelTransport (Connection.pullWithin j s A) δ = P.parallelTransport A (j ∘ δ) :=
-  parallelTransportAlong_pullWithin hs hj (by rwa [uIcc_of_le zero_le_one]) (by rwa [uIcc_of_le zero_le_one])
+  parallelTransportAlong_pullWithin hs hj (by rwa [uIcc_of_le zero_le_one]) (by rwa [uIcc_of_le
+    zero_le_one])
 
 namespace AdmissiblePath
 
@@ -191,7 +208,8 @@ theorem parallelTransport_push (h : P.AdmissiblePath A γ (Icc 0 1))
 theorem parallelTransport_comp (h : P.AdmissiblePath A γ I) (hI : Convex ℝ I)
     {r : ℝ → ℝ} (hr : SmoothOn 1 r (Icc 0 1)) (hm : MapsTo r (Icc 0 1) I) :
     P.parallelTransport A (γ ∘ r) = P.parallelTransportAlong A γ (r 0) (r 1) :=
-  h.parallelTransportAlong_comp hI (by rwa [uIcc_of_le zero_le_one]) (by rwa [uIcc_of_le zero_le_one])
+  h.parallelTransportAlong_comp hI (by rwa [uIcc_of_le zero_le_one]) (by rwa [uIcc_of_le
+    zero_le_one])
 
 end AdmissiblePath
 end Yamabe.Manifolds.Bundle
@@ -200,4 +218,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

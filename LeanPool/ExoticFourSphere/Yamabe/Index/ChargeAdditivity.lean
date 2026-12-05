@@ -10,14 +10,17 @@ public import LeanPool.ExoticFourSphere.Yamabe.RoundSphere.CanonicalBundlesDef
 import LeanPool.ExoticFourSphere.Yamabe.Index.RotationGluing
 import LeanPool.ExoticFourSphere.Yamabe.Index.ModelIndex
 
-namespace OAI
+/-!
+# Index: Charge Additivity
+-/
+
+namespace ExoticFourSphere
 
 public section
 
 namespace Yamabe.Index.BlockRotation
 open Manifolds Monopole RoundSphere Filter Topology
 open scoped Yamabe.NormedInstances
-set_option autoImplicit false
 
 variable {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -37,4 +40,4 @@ end Yamabe.Index.BlockRotation
 
 end
 
-end OAI
+end ExoticFourSphere

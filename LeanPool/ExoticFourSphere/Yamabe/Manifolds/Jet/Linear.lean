@@ -10,9 +10,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.LinearMaps
 import Mathlib.Topology.Instances.RealVectorSpace
 
-namespace OAI
-
 /-! Further jet rules for linear maps on real normed spaces. -/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Manifolds.Jet
@@ -27,7 +27,7 @@ variable {X : Type*} [TopologicalSpace X] [Space X] {n : ℕ∞}
 theorem addCont_apply [AddMonoidHomClass A E F] [ContinuousMapClass A E F]
     (a : A) (hf : SmoothWithin n f s x) :
     SmoothWithin n (fun z => a (f z)) s x :=
-  hf.clm ((AddMonoidHomClass.toAddMonoidHom a).toRealLinearMap (map_continuous a))
+  hf.clm ((AddMonoidHom.ofClass a).toRealLinearMap (map_continuous a))
 
 @[jet 19]
 theorem lin_apply [LinearMapClass A ℝ E F] [FiniteDimensional ℝ E]
@@ -72,4 +72,4 @@ end Yamabe.Manifolds.Jet
 
 end
 
-end OAI
+end ExoticFourSphere

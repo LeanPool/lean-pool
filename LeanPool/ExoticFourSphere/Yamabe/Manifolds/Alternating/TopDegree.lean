@@ -8,14 +8,14 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Finite
 public import Mathlib.Topology.Algebra.Module.Determinant
 
-namespace OAI
-
 /-!
 # Alternating forms in top degree
 
 Evaluation in a basis identifies top degree forms with their value space.
 We also bundle the determinant as a form.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -95,4 +95,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

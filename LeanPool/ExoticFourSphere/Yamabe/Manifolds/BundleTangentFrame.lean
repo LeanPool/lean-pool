@@ -8,15 +8,14 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangent
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 
-namespace OAI
-
 /-!
 # Tangent frame
 -/
 
+namespace ExoticFourSphere
+
 public section
 noncomputable section
-set_option autoImplicit false
 
 open Filter Topology Set
 
@@ -40,14 +39,16 @@ theorem tangentBundle_frame [RegularModel X 1] (hy : y ∈ chartSource x) :
     (tangentBundle X).frame x y = (coordDiff x hy).symm := tangentBundle_frame_of_eq rfl
 
 theorem coe_tangentBundle_frame [RegularModel X 1] (hy : y ∈ chartSource x) :
-    ((tangentBundle X).frame x y : E →L[ℝ] E) = diffWithin (chartInverse x) (chartImage x) (fullChart x y) := by
+    ((tangentBundle X).frame x y : E →L[ℝ] E) = diffWithin (chartInverse x) (chartImage x)
+      (fullChart x y) := by
   rw [tangentBundle_frame hy]; rfl
 
 theorem coe_tangentBundle_frame_symm [RegularModel X 1] (hy : y ∈ chartSource x) :
     ((tangentBundle X).frame x y).symm.toContinuousLinearMap = diff (coord x) y := by
   rw [tangentBundle_frame hy]; rfl
 
-@[simp] theorem tangentBundle_frame_self [RegularModel X 0] (x : X) : (tangentBundle X).frame x x = 1 :=
+@[simp] theorem tangentBundle_frame_self [RegularModel X 0] (x : X)
+  : (tangentBundle X).frame x x = 1 :=
   tangentBundle_frame_of_eq (L := 1) (diff_coord_self x)
 
 theorem tangentBundle_self (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :
@@ -62,4 +63,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

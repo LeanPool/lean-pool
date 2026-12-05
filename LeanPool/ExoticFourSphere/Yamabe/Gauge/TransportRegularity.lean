@@ -14,9 +14,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothPaths
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.TransportDependence
 import Mathlib.Tactic.Group
 
-namespace OAI
-
 /-! # Regularity and uniqueness of gauge transporters -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Gauge
 
@@ -54,14 +54,17 @@ private theorem upgrade {x : X}
     P.SmoothBundleMapAt P n g x := by
   have hP1 : P.Regular 1 := hP.of_le le_top
   have hPn : P.Regular (n+1) := hP.of_le le_top
-  have hs : {y | P.SmoothConnectionAt n A y ∧ P.SmoothConnectionAt n D y ∧ P.SmoothBundleMapAt P 1 g y ∧ P.gauge P g A y = D y} ∈ 𝓝 x :=
+  have hs : {y | P.SmoothConnectionAt n A y ∧ P.SmoothConnectionAt n D y ∧
+    P.SmoothBundleMapAt P 1 g y ∧ P.gauge P g A y = D y} ∈ 𝓝 x :=
     (hA.eventually (hPn x)).and ((hD.eventually (hPn x)).and
       ((hg.eventually (hP1 x) (hP1 x)).and he))
   obtain ⟨s, ho, hx, hsub, γ, hγ, h0, h1, hm, -⟩ :=
     (show BoundaryChartAt ⊤ x from HasBoundaryCharts.chart x).exists_contract hs
   have hu := uniqueDiffOnLeaves_of_isOpen ho
-  have hA' : P.SmoothConnectionOn n A s := fun y hy => (hsub hy).1.smoothConnectionWithin hy hu (hP1 y)
-  have hD' : P.SmoothConnectionOn n D s := fun y hy => (hsub hy).2.1.smoothConnectionWithin hy hu (hP1 y)
+  have hA' : P.SmoothConnectionOn n A s := fun y hy => (hsub hy).1.smoothConnectionWithin hy hu
+    (hP1 y)
+  have hD' : P.SmoothConnectionOn n D s := fun y hy => (hsub hy).2.1.smoothConnectionWithin hy
+    hu (hP1 y)
   have hg' : P.SmoothBundleMapOn P 1 g s := fun y hy => (hsub hy).2.2.1.smoothBundleMapWithin
   have he' : EqOn D (P.gaugeWithin P g A s) s := by
     intro y hy
@@ -118,7 +121,8 @@ public theorem unique_stabilizer [PreconnectedSpace X] (hc : B.SmoothConfig 0 c)
   exact uniq h1 hA hu
     (funext fun x => combine (hu x) (Eventually.of_forall hr) (congrFun he x) α) x₀ hx
 
-public theorem smooth_transportAt {x : X} (hc : B.SmoothConfigAt n c x) (hd : B.SmoothConfigAt n d x)
+public theorem smooth_transportAt {x : X} (hc : B.SmoothConfigAt n c x) (hd
+  : B.SmoothConfigAt n d x)
     (hu : B.SmoothBundleMapAt B 1 u x)
     (hr : ∀ᶠ y in 𝓝 x, SpinGaugeGroup.rot (u y) = 1)
     (he : B.act B u c =ᶠ[𝓝 x] d) :
@@ -141,4 +145,4 @@ public theorem smooth_transport (hc : B.SmoothConfig n c) (hd : B.SmoothConfig n
 
 end Yamabe.Gauge
 
-end OAI
+end ExoticFourSphere

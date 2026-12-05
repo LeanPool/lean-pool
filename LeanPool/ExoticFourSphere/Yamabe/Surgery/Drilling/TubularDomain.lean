@@ -16,15 +16,13 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalCharts
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Basic
 
-namespace OAI
-
 /-!
 # Exceptional-corner bay
 
 Using the radius-ten chart for patching; activation coefficient.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Surgery.Drilling.Assembly
@@ -59,7 +57,7 @@ theorem depth_mem {d : ℝ} (hd : 1.01 ≤ d) (t : ℝ) :
 theorem depth_zero (d : ℝ) : depth d 0 = d := by
   simp [depth]
 
-theorem depth_late (d : ℝ) {t : ℝ} (ht : 1/4 ≤ t) : depth d t = 1.01 := by
+theorem depth_late (d : ℝ) {t : ℝ} (ht : 1 / 4 ≤ t) : depth d t = 1.01 := by
   rw [depth, Real.smoothTransition.one_of_one_le (by linarith)]
   ring
 
@@ -112,13 +110,13 @@ theorem yaw_cd : ContDiff ℝ ∞ yaw :=
 theorem act_mem (t : ℝ) : act t ∈ Icc (0:ℝ) 1 :=
   ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
 
-theorem act_zero {t : ℝ} (h : t ≤ 1/4) : act t = 0 :=
+theorem act_zero {t : ℝ} (h : t ≤ 1 / 4) : act t = 0 :=
   Real.smoothTransition.zero_of_nonpos (by linarith)
 
-theorem act_one {t : ℝ} (h : 1/2 ≤ t) : act t = 1 :=
+theorem act_one {t : ℝ} (h : 1 / 2 ≤ t) : act t = 1 :=
   Real.smoothTransition.one_of_one_le (by linarith)
 
-theorem yaw_nonpos {t : ℝ} (h : t ≤ 1/2) : yaw t ≤ 0 := by
+theorem yaw_nonpos {t : ℝ} (h : t ≤ 1 / 2) : yaw t ≤ 0 := by
   unfold yaw; linarith
 
 theorem act_ready (t : ℝ) : act t = 1 ∨ yaw t ≤ 0 :=
@@ -336,7 +334,6 @@ venue X E4
 variable (k : DrillingDomain X)
 
 @[expose] section
-open Classical
 
 variable (g : ℝ → Riemannian X) (θ : ℝ → Solder AmbientCapPoint E4)
 
@@ -350,8 +347,9 @@ structure Patchable : Prop where
 def frame (t : ℝ) : Solder X E4 :=
   Solder.pull k.back (θ t)
 
-def patch (t : ℝ) : Riemannian X :=
-  (k.zone 10).piecewise (k.frame θ t).metric (g t)
+def patch (t : ℝ) : Riemannian X := by
+  classical
+  exact (k.zone 10).piecewise (k.frame θ t).metric (g t)
 
 def viaFrame (t : ℝ) (x : X) : E4 →L[ℝ] E4 :=
   (k.frame θ 1 x).inverse ∘L k.frame θ t x
@@ -359,8 +357,9 @@ def viaFrame (t : ℝ) (x : X) : E4 →L[ℝ] E4 :=
 def viaGram (t : ℝ) (x : X) : E4 →L[ℝ] E4 :=
   (k.patch g θ t x).transport (k.patch g θ 1 x)
 
-def send (t : ℝ) : X → E4 →L[ℝ] E4 :=
-  (k.zone 10).piecewise (k.viaFrame θ t) (k.viaGram g θ t)
+def send (t : ℝ) : X → E4 →L[ℝ] E4 := by
+  classical
+  exact (k.zone 10).piecewise (k.viaFrame θ t) (k.viaGram g θ t)
 
 end
 
@@ -477,7 +476,8 @@ theorem same_pos (hx : 0 < k.sigma t x) :
     exact lt_irrefl _ hx
   · exact Or.inl ht
 
-omit [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized
+omit [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized
     X] in
 theorem same_nhds_pos (hx : 0 < k.sigma t x) :
     (fun q : ℝ × X => k.patch g θ q.1 q.2) =ᶠ[𝓝 (t,x)] (fun q => g q.1 q.2) := by
@@ -502,4 +502,4 @@ end Yamabe.Surgery.Drilling.Assembly
 
 end
 
-end OAI
+end ExoticFourSphere

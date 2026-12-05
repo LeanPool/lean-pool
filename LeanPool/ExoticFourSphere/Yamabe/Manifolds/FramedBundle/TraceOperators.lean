@@ -20,8 +20,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Sobolev.MixedTrace
 import LeanPool.ExoticFourSphere.Yamabe.Sobolev.LocalModes
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 
-namespace OAI
-
 /-!
 # Traces of Sobolev sections along a framed tube
 
@@ -30,6 +28,8 @@ bounded linear normal trace operators. Conversely, inserting periodic fields
 with a smooth cutoff realizes arbitrary normal jets in the trace spaces. In particular
 the normal jets of orders below the Sobolev order are jointly surjective.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Manifolds.FramedBundle
 
@@ -64,7 +64,8 @@ private lemma in_frame {R : Type} [TopologicalSpace R] [Space R]
     {n : ℕ∞} {f : R → X → E} {r : R} {x : X} (hx : x ∈ t.range) :
     P.bundle.MixedSection n m f r x ↔
       MixedRegularity n m (fun q y => (P.frame (t.inv y)).symm (f q y)) r x :=
-  Bundle.MixedSectionWithin.frame (((hP.frame_range ht).smoothFrameAt (ht.mem_nhds hx)).of_le le_top)
+  Bundle.MixedSectionWithin.frame (((hP.frame_range ht).smoothFrameAt (ht.mem_nhds hx)).of_le
+    le_top)
 
 private lemma compact_times (s : Side) {C : Set ℝ} (hc : IsCompact C) :
     IsCompact ((C ∩ times s) ×ˢ (univ : Set T)) := by
@@ -90,17 +91,20 @@ include ht hP
 private lemma exists_lift_compact {K : Set TorusCylinder} (hc : IsCompact K)
     (hk : K ⊆ t.domain) (hi : InjOn periodize K) :
     ∃ L : P.bundle.SobolevSections m →L[ℝ] Modes (Fin 4) E m,
-      ∀ u : P.bundle.SobolevSections m, ∀ z ∈ K, P.inTubeFrame t u z = (L u).eval (periodize z) := by
+      ∀ u : P.bundle.SobolevSections m, ∀ z ∈ K, P.inTubeFrame t u z = (L u).eval (periodize z)
+        := by
   cases domain X
   have hr : t.embedding '' K ⊆ t.range := image_mono hk
   have hc' := hc.image_of_continuousOn (ht.continuousOn.mono hk)
   have hi' : InjOn (periodize ∘ t.inv) (t.embedding '' K) := by
     rintro _ ⟨z,hz,rfl⟩ _ ⟨w,hw,rfl⟩ he
-    rw [Function.comp_apply, Function.comp_apply, t.inv_embedding (hk hz), t.inv_embedding (hk hw)] at he
+    rw [Function.comp_apply, Function.comp_apply, t.inv_embedding (hk hz),
+      t.inv_embedding (hk hw)] at he
     exact congrArg t.embedding (hi hz hw he)
   let f (u : P.bundle.SobolevSections m) (x : X) := (P.frame (t.inv x)).symm (u x)
   have hm (x) (hx : x ∈ t.embedding '' K) : MixedRegularity 1 m f 0 x :=
-    (in_frame ht hP (hr hx)).mp ((Bundle.smoothAt_iff_mixedSection hP.regular_bundle).mp smoothAt_id x)
+    (in_frame ht hP (hr hx)).mp ((Bundle.smoothAt_iff_mixedSection hP.regular_bundle).mp
+      smoothAt_id x)
   have hs (c : ℝ) (u : P.bundle.SobolevSections m) (x : X) : f (c • u) x = c • f u x :=
     map_smul (P.frame (t.inv x)).symm c (u x)
   obtain ⟨L, hL⟩ := exists_modes_clm_of_mixedRegularity (by simp) hc'
@@ -113,7 +117,8 @@ private lemma exists_lift_compact {K : Set TorusCylinder} (hc : IsCompact K)
 
 private lemma exists_lift_strip {r : ℝ} (hr : r < t.width) (hr' : r < 1/2) :
     ∃ L : P.bundle.SobolevSections m →L[ℝ] Modes (Fin 4) E m,
-      ∀ u : P.bundle.SobolevSections m, ∀ z ∈ slab t.side, |z.1| ≤ r → P.inTubeFrame t u z = (L u).eval (periodize z) := by
+      ∀ u : P.bundle.SobolevSections m, ∀ z ∈ slab t.side, |z.1| ≤ r → P.inTubeFrame t u z
+        = (L u).eval (periodize z) := by
   have h (b) (hb : r < b) : Icc (-r) r ⊆ Ioo (-b) b :=
     Icc_subset_Ioo (neg_lt_neg hb) hb
   obtain ⟨L, hL⟩ := exists_lift_compact (m := m) ht hP (compact_times _ isCompact_Icc)
@@ -175,7 +180,8 @@ private def IsTubeInsertion (P : FramedVectorBundle X T E) (t : Tube X T) (κ : 
 
 variable {f : Modes (Fin 4) E m → X → E}
 
-omit [TopologicalSpace X] [Space X] [Domain X] [CompactSpace X] [FiniteDimensional ℝ E] [HighOrder m]
+omit [TopologicalSpace X] [Space X] [Domain X] [CompactSpace X] [FiniteDimensional ℝ E]
+  [HighOrder m]
     in
 private lemma IsTubeInsertion.in_range (hf : IsTubeInsertion P t κ f) (a : Modes (Fin 4) E m)
     {x : X} (hx : x ∈ t.range) :
@@ -220,7 +226,8 @@ private lemma IsTubeInsertion.hasSobolevRegularity (hf : IsTubeInsertion P t κ 
       MixedRegularityWithin.of_eval (g := fun _ => a) hc hd.2 smoothWithin_const
     have hm₂ : MixedRegularity ⊤ m (fun _ y => κ (t.inv y).1) (0:ℝ) x :=
       MixedRegularityWithin.space ((hκ.comp_smoothAt (ht.smoothAt_inv hx).fst).of_le le_top)
-    have hm : MixedRegularity ⊤ m (fun _ y => κ (t.inv y).1 • a.eval (periodize (t.inv y))) (0:ℝ) x :=
+    have hm : MixedRegularity ⊤ m (fun _ y => κ (t.inv y).1 • a.eval (periodize (t.inv y)))
+      (0:ℝ) x :=
       (MixedRegularityWithin.prodMk hm₂ hm₁).post (g := fun z => z.1 • z.2)
         (SmoothAt.of_contDiff (contDiff_fst.smul contDiff_snd))
     refine MixedRegularity.congr hm ?_
@@ -322,4 +329,4 @@ end
 
 end Yamabe.Manifolds.FramedBundle
 
-end OAI
+end ExoticFourSphere

@@ -7,13 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.ConfigurationBundles
 
-namespace OAI
-
 /-!
 # Symbol symmetries
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Index.GaugeSign
 open Manifolds Monopole
@@ -29,7 +27,8 @@ abbrev SymbolAction := (GaugeAlgebra →L[ℝ] GaugeAlgebra) × (Spinor →L[ℝ
 /-- The pointwise action of a combined-group element on the gauge algebra
 and on the positive spinor representation. -/
 @[expose] def fiberAction : SpinGaugeGroup →* SymbolAction where
-  toFun x := ((SpinGaugeGroup.adGauge x).toContinuousLinearMap, (SpinGaugeGroup.pos x).toContinuousLinearMap)
+  toFun x := ((SpinGaugeGroup.adGauge x).toContinuousLinearMap, (SpinGaugeGroup.pos
+    x).toContinuousLinearMap)
   map_one' := by simp only [map_one]; rfl
   map_mul' x y := by simp only [map_mul]; rfl
 
@@ -50,4 +49,4 @@ structure IsSymbolSymmetry [TopologicalSpace X] [Space X] (B : Bundle X SpinGaug
 end
 end Yamabe.Index.GaugeSign
 
-end OAI
+end ExoticFourSphere

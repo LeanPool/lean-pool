@@ -7,11 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.GradedForm.GradedWedge
 
-namespace OAI
-
 /-!
 # Exterior algebra on forms
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -136,7 +136,8 @@ lemma wedge_comm_odd (B : U →L[ℝ] V →L[ℝ] W) (a : GradedForm E U) (b : G
   funext fun n => (comm_pair B a b n).2 h
 
 lemma wedge_comm (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b : Alternating E V n) :
-    wedge B (Alternating.toGraded a) (Alternating.toGraded b) = (-1:ℝ)^(m*n) • wedge B.flip (Alternating.toGraded b) (Alternating.toGraded a) := by
+    wedge B (Alternating.toGraded a) (Alternating.toGraded b) = (-1:ℝ)^(m*n) • wedge B.flip
+      (Alternating.toGraded b) (Alternating.toGraded a) := by
   rw [pow_mul]
   rcases neg_one_pow_eq_or ℝ m with h|h
   · rw [h, one_pow, one_smul]
@@ -151,7 +152,7 @@ lemma wedge_deg0_right (B : U →L[ℝ] V →L[ℝ] W) (a : GradedForm E U) (b :
   rw [parity_mix, pow_zero, one_smul]
 
 lemma wedge_ne (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b : Alternating E V n)
-    {k : ℕ} (h : k ≠ m+n) : wedge B (Alternating.toGraded a) (Alternating.toGraded b) k = 0 := by
+    {k : ℕ} (h : k ≠ m + n) : wedge B (Alternating.toGraded a) (Alternating.toGraded b) k = 0 := by
   induction k generalizing m n with
   | zero =>
     ext v
@@ -194,22 +195,26 @@ lemma toGraded_wedge (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b 
   apply ext_toGraded
   simp only [toGraded_wedge, toGraded_zero, GradedForm.wedge_zero_coeff]
 
-@[simp] lemma wedge_add_coeff (B B' : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b : Alternating E V n) :
+@[simp] lemma wedge_add_coeff (B B' : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b
+  : Alternating E V n) :
     wedge (B + B') a b = wedge B a b + wedge B' a b := by
   apply ext_toGraded
   simp only [toGraded_wedge, toGraded_add, GradedForm.wedge_add_coeff]
 
-@[simp] lemma wedge_neg_coeff (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b : Alternating E V n) :
+@[simp] lemma wedge_neg_coeff (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b
+  : Alternating E V n) :
     wedge (-B) a b = -wedge B a b := by
   apply ext_toGraded
   simp only [toGraded_wedge, toGraded_neg, GradedForm.wedge_neg_coeff]
 
-@[simp] lemma wedge_sub_coeff (B B' : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b : Alternating E V n) :
+@[simp] lemma wedge_sub_coeff (B B' : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b
+  : Alternating E V n) :
     wedge (B - B') a b = wedge B a b - wedge B' a b := by
   apply ext_toGraded
   simp only [toGraded_wedge, toGraded_sub, GradedForm.wedge_sub_coeff]
 
-@[simp] lemma wedge_smul_coeff (c : ℝ) (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b : Alternating E V n) :
+@[simp] lemma wedge_smul_coeff (c : ℝ) (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b
+  : Alternating E V n) :
     wedge (c • B) a b = c • wedge B a b := by
   apply ext_toGraded
   simp only [toGraded_wedge, toGraded_smul, GradedForm.wedge_smul_coeff]
@@ -219,22 +224,26 @@ lemma toGraded_wedge (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b 
   apply ext_toGraded
   simp only [toGraded_wedge, toGraded_zero, GradedForm.wedge_zero_left]
 
-@[simp] lemma wedge_add_left (B : U →L[ℝ] V →L[ℝ] W) (a a' : Alternating E U m) (b : Alternating E V n) :
+@[simp] lemma wedge_add_left (B : U →L[ℝ] V →L[ℝ] W) (a a' : Alternating E U m) (b
+  : Alternating E V n) :
     wedge B (a + a') b = wedge B a b + wedge B a' b := by
   apply ext_toGraded
   simp only [toGraded_wedge, toGraded_add, GradedForm.wedge_add_left]
 
-@[simp] lemma wedge_neg_left (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b : Alternating E V n) :
+@[simp] lemma wedge_neg_left (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b
+  : Alternating E V n) :
     wedge B (-a) b = -wedge B a b := by
   apply ext_toGraded
   simp only [toGraded_wedge, toGraded_neg, GradedForm.wedge_neg_left]
 
-@[simp] lemma wedge_sub_left (B : U →L[ℝ] V →L[ℝ] W) (a a' : Alternating E U m) (b : Alternating E V n) :
+@[simp] lemma wedge_sub_left (B : U →L[ℝ] V →L[ℝ] W) (a a' : Alternating E U m) (b
+  : Alternating E V n) :
     wedge B (a - a') b = wedge B a b - wedge B a' b := by
   apply ext_toGraded
   simp only [toGraded_wedge, toGraded_sub, GradedForm.wedge_sub_left]
 
-@[simp] lemma wedge_smul_left (B : U →L[ℝ] V →L[ℝ] W) (c : ℝ) (a : Alternating E U m) (b : Alternating E V n) :
+@[simp] lemma wedge_smul_left (B : U →L[ℝ] V →L[ℝ] W) (c : ℝ) (a : Alternating E U m) (b
+  : Alternating E V n) :
     wedge B (c • a) b = c • wedge B a b := by
   apply ext_toGraded
   simp only [toGraded_wedge, toGraded_smul, GradedForm.wedge_smul_left]
@@ -244,22 +253,26 @@ lemma toGraded_wedge (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b 
   apply ext_toGraded
   simp only [toGraded_wedge, toGraded_zero, GradedForm.wedge_zero_right]
 
-@[simp] lemma wedge_add_right (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b b' : Alternating E V n) :
+@[simp] lemma wedge_add_right (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b b'
+  : Alternating E V n) :
     wedge B a (b + b') = wedge B a b + wedge B a b' := by
   apply ext_toGraded
   simp only [toGraded_wedge, toGraded_add, GradedForm.wedge_add_right]
 
-@[simp] lemma wedge_neg_right (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b : Alternating E V n) :
+@[simp] lemma wedge_neg_right (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b
+  : Alternating E V n) :
     wedge B a (-b) = -wedge B a b := by
   apply ext_toGraded
   simp only [toGraded_wedge, toGraded_neg, GradedForm.wedge_neg_right]
 
-@[simp] lemma wedge_sub_right (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b b' : Alternating E V n) :
+@[simp] lemma wedge_sub_right (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b b'
+  : Alternating E V n) :
     wedge B a (b - b') = wedge B a b - wedge B a b' := by
   apply ext_toGraded
   simp only [toGraded_wedge, toGraded_sub, GradedForm.wedge_sub_right]
 
-@[simp] lemma wedge_smul_right (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (c : ℝ) (b : Alternating E V n) :
+@[simp] lemma wedge_smul_right (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (c : ℝ) (b
+  : Alternating E V n) :
     wedge B a (c • b) = c • wedge B a b := by
   apply ext_toGraded
   simp only [toGraded_wedge, toGraded_smul, GradedForm.wedge_smul_right]
@@ -339,13 +352,14 @@ lemma wedge_castDegree_right (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E 
     (b : Alternating E V k) :
     wedge B a (castDegree h b) = castDegree (congrArg (m + ·) h) (wedge B a b) := by subst h; rfl
 
-lemma contract_wedge (x : E) (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U (m+1))
-    (b : Alternating E V (n+1)) :
+lemma contract_wedge (x : E) (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U (m + 1))
+    (b : Alternating E V (n + 1)) :
     contract x (wedge B a b :) =
       castDegree (Nat.succ_add m n).symm (wedge B (contract x a) b) +
       (-1:ℝ)^(m+1) • wedge B a (contract x b) := by
   apply ext_toGraded
-  simp only [toGraded_contract, toGraded_wedge, toGraded_add, toGraded_castDegree, toGraded_smul, GradedForm.contract_wedge,
+  simp only [toGraded_contract, toGraded_wedge, toGraded_add, toGraded_castDegree,
+    toGraded_smul, GradedForm.contract_wedge,
     GradedForm.parity_mix, GradedForm.wedge_smul_left]
 
 lemma to0_wedge (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U 0) (b : Alternating E V 0) :
@@ -356,7 +370,8 @@ lemma wedge_one_one (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U 1) (b :
     (v : Fin 2 → E) :
     wedge B a b v =
       B (to1 a (v 0)) (to1 b (v 1)) - B (to1 a (v 1)) (to1 b (v 0)) := by
-  rw [apply_eq_contract (wedge B a b), apply_eq_to1, contract_wedge, wedge_deg0_left, wedge_deg0_right,
+  rw [apply_eq_contract (wedge B a b), apply_eq_to1, contract_wedge, wedge_deg0_left,
+    wedge_deg0_right,
     castDegree_rfl, castDegree_rfl, to0_contract, to0_contract, to1_add, to1_smul, to1_map, to1_map]
   simp [sub_eq_add_neg]
 
@@ -401,7 +416,8 @@ lemma norm_wedgeL_le (B : U →L[ℝ] V →L[ℝ] W) :
 
 /-- The wedge pairing also varies linearly and continuously with the coefficient pairing. -/
 @[expose] def wedgeLL :
-    (U →L[ℝ] V →L[ℝ] W) →L[ℝ] Alternating E U m →L[ℝ] Alternating E V n →L[ℝ] Alternating E W (m+n) :=
+    (U →L[ℝ] V →L[ℝ] W) →L[ℝ] Alternating E U m →L[ℝ] Alternating E V n →L[ℝ] Alternating E W
+      (m+n) :=
   LinearMap.mkContinuous
     { toFun := wedgeL
       map_add' := by
@@ -455,4 +471,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

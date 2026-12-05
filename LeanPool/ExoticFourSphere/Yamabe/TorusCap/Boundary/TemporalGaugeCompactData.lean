@@ -8,13 +8,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.TemporalGaugeData
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SmoothConvergence
 
-namespace OAI
-
 /-! Near-seam convergence. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-set_option autoImplicit false
 open scoped Yamabe.NormedInstances
 
 namespace Yamabe.TorusCap.Boundary.TemporalGauge
@@ -30,11 +29,12 @@ def SeamConv (t : Tube X Tor3) (B : FramedBundle X Tor3 SpinGaugeGroup)
   ∃ (V : Set X) (g : I → X → SpinGaugeGroup) (z₀ : Configuration X),
     IsOpen V ∧ t.seam ⊆ V ∧ V ⊆ t.range ∧
     (∀ᶠ i in l, B.bundle.GaugeOn B.bundle n (g i) V ∧
-      (∀ y, g i (t.centralSlice y) = 1) ∧ B.bundle.SmoothConfigOn ⊤ (B.bundle.act B.bundle (g i) (z i)) V) ∧
+      (∀ y, g i (t.centralSlice y) = 1) ∧ B.bundle.SmoothConfigOn ⊤ (B.bundle.act B.bundle (g i)
+        (z i)) V) ∧
     B.bundle.ConfigConvergesOn l ⊤ (fun i => B.bundle.act B.bundle (g i) (z i)) z₀ V
 
 end Yamabe.TorusCap.Boundary.TemporalGauge
 
 end
 
-end OAI
+end ExoticFourSphere

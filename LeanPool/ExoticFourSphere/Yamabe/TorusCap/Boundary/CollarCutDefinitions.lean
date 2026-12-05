@@ -9,9 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.CollarPack
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.CollarEquations
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Pullback
 
-namespace OAI
+/-!
+# Boundary: Collar Cut Definitions
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public section
 
 noncomputable section
@@ -25,7 +28,8 @@ variable (t : Tube X Tor3) (B : FramedBundle X Tor3 SpinGaugeGroup)
 
 /-- Express absolute fields in tubular frame. -/
 def cutConfig (z : Configuration X) : Configuration Cyl :=
-  (B.bundle.pull t.embedding).actWithin 1 B.frame⁻¹ (Configuration.pullW t.embedding z t.domain) t.domain
+  (B.bundle.pull t.embedding).actWithin 1 B.frame⁻¹ (Configuration.pullW t.embedding z t.domain)
+    t.domain
 
 def cutVar (v : Configuration X) : Configuration Cyl :=
   Configuration.linAct B.frame⁻¹ (Configuration.pullW t.embedding v t.domain)
@@ -52,7 +56,8 @@ def configurationPointwiseTrace (z : Configuration X) (y : Tor3) : TangentialFib
 
 def variationPointwiseTrace (v : Configuration X) (y : Tor3) : TangentialFiber :=
     (variationLocal t B v (0,y)).tan
-def gaugePointwiseTrace (u : X → SpinGaugeGroup) (y : Tor3) : SpinGaugeGroup := gaugeLocal t B u (0,y)
+def gaugePointwiseTrace (u : X → SpinGaugeGroup) (y : Tor3) : SpinGaugeGroup :=
+  gaugeLocal t B u (0,y)
 def liePointwiseTrace (ξ : X → GaugeAlgebra) (y : Tor3) : GaugeAlgebra := lieLocal t B ξ (0,y)
 
 /-- Import tubular-frame configuration; specified only on `t.range`. -/
@@ -65,4 +70,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

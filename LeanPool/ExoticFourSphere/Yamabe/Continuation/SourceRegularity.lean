@@ -19,13 +19,13 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.CentralGauge
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 
-namespace OAI
-
 /-!
 # Configuration-space properties of probe sources
 
-Properties of the sources defined in `OAI.Yamabe.Continuation.ConfigurationSources`.
+Properties of the sources defined in `ExoticFourSphere.Yamabe.Continuation.ConfigurationSources`.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Continuation.ResolventProbe.Source
 open Manifolds Sobolev Monopole Gauge
@@ -42,7 +42,8 @@ public theorem configurationOperator_val_aux
     (hB : B.Regular ⊤) (hr : B.rotationBundle = P) (hq : q.RegularBackground P)
     (x : ConfigurationSpace B (m+1)) :
     (σ.configurationOperator q B m x).val = σ.eval q B (configuration x) :=
-  Bundle.val_toSobolev ((σ.sobolev_eval hB hr hq (sobolevConfig_config x)).lower hB.equationTarget (Nat.le_succ _))
+  Bundle.val_toSobolev ((σ.sobolev_eval hB hr hq (sobolevConfig_config x)).lower
+    hB.equationTarget (Nat.le_succ _))
 
 omit [MeasurableSpace X] [BorelSpace X] in
 /-- Smoothly lift the perturbation to a space of higher regularity.
@@ -53,7 +54,8 @@ private theorem exists_factor
     {f : T → Equation X} (hf : Equation.RegularFamily P f)
     {x : T → ConfigurationSpace B (m+1)} (hx : Smooth ⊤ x) :
     ∃ u : T → OutputSpace B (m+1), ContDiff ℝ ∞ u ∧
-      (fun t => σ.configurationOperator (f t) B m (x t)) = (B.equationTarget.lower (m+1) m) ∘ u := by
+      (fun t => σ.configurationOperator (f t) B m (x t)) = (B.equationTarget.lower (m+1) m) ∘ u
+        := by
   have hP : P.Regular ⊤ := hr ▸ hB.rotationBundle
   have : Fact (B.Regular ⊤) := ⟨hB⟩
   let g := fun t => σ.eval (f t) B (configuration (x t))
@@ -66,14 +68,16 @@ private theorem exists_factor
   · funext t
     have hq := hf.apply t hP
     apply HilbertSections.val_injective
-    rw [Function.comp_apply, Bundle.lower_val hB.equationTarget (Nat.le_succ m), σ.configurationOperator_val_aux hB hr hq]
+    rw [Function.comp_apply, Bundle.lower_val hB.equationTarget (Nat.le_succ m),
+      σ.configurationOperator_val_aux hB hr hq]
     exact (Bundle.val_toSobolev (σ.sobolev_eval hB hr hq (sobolevConfig_config (x t)))).symm
 
 omit [MeasurableSpace X] [BorelSpace X] in
 public theorem configurationOperator_contDiff_aux
     (hB : B.Regular ⊤) (hr : B.rotationBundle = P)
     {f : ℝ → Equation X} (hf : Equation.RegularFamily P f) :
-    ContDiff ℝ ∞ (fun z : ℝ × ConfigurationSpace B (m+1) => σ.configurationOperator (f z.1) B m z.2) := by
+    ContDiff ℝ ∞ (fun z : ℝ × ConfigurationSpace B (m+1) => σ.configurationOperator (f z.1) B m
+      z.2) := by
   have hP : P.Regular ⊤ := hr ▸ hB.rotationBundle
   obtain ⟨u, hu, eq⟩ := σ.exists_factor (T := ℝ × ConfigurationSpace B (m+1))
     hB hr (hf.comp smooth_fst hP) smooth_snd
@@ -144,4 +148,4 @@ public theorem configurationOperator_zero_aux
 
 end Yamabe.Continuation.ResolventProbe.Source
 
-end OAI
+end ExoticFourSphere

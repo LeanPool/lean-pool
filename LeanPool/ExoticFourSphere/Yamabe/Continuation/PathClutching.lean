@@ -12,8 +12,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Cohomology.HomotopyInvariance
 import LeanPool.ExoticFourSphere.Yamabe.Continuation.PathFibration
 import LeanPool.ExoticFourSphere.Yamabe.Continuation.WangSequence
 
-namespace OAI
-
 /-!
 # Path fibration as a clutching space
 
@@ -21,6 +19,8 @@ Use contractible stereo patches to trivialize a group extension
 (split on such patches), making the two trivializations agree
 at one point of the overlap.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Continuation.RationalCohomology.LoopCohomology
 
@@ -129,4 +129,4 @@ public theorem poly_loop
 
 end Yamabe.Continuation.RationalCohomology.LoopCohomology
 
-end OAI
+end ExoticFourSphere

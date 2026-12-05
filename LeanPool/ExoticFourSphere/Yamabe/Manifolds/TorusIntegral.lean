@@ -13,11 +13,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Fredholm.LinearSign
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 
-namespace OAI
-
 /-!
 Computing oriented form integrals on tori using period-normalized volume.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -41,12 +41,14 @@ theorem torusOrientation_integralForm (n : ℕ) (ω : Form (UnitAddTorus (Fin n)
   have hm : MeasurableSet s := measurableSet_periodBox _
   have hd (x) (hx : x ∈ s) : diffWithin torusQuotient s x = .id ℝ _ := by
     rw [diffWithin_eq_diff hx hs smooth_torusQuotient.smoothAt, diff_torusQuotient]
-  have hp : (Orientation.const (LinearOrientation.standard n)).PreservesOrientationOn (torusOrientation n) torusQuotient s := by
+  have hp : (Orientation.const (LinearOrientation.standard n)).PreservesOrientationOn
+    (torusOrientation n) torusQuotient s := by
     intro x hx
     rw [hd x hx]
     exact LinearOrientation.pos_id _
   have hx : Module.finrank ℝ (Fin n → ℝ) = n := by simp
-  rw [← image_torusQuotient 0, hp.integralForm_image hx hx hs hm smooth_torusQuotient.smoothOn (injOn_torusQuotient _),
+  rw [← image_torusQuotient 0, hp.integralForm_image hx hx hs hm smooth_torusQuotient.smoothOn
+    (injOn_torusQuotient _),
     Orientation.integralForm_standard hm, ← integral_torusQuotient 0]
   refine setIntegral_congr_fun hm (fun x hx => ?_)
   rw [pullFormWithin, hd x hx]
@@ -56,4 +58,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,12 +9,15 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.AttachTrace
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.Batches
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.CancellationModel
 
-namespace OAI
+/-!
+# Handles: Spherical Collars
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -67,7 +70,8 @@ lemma mem_beltFaces_iff (w : uniformBlocks I m p) :
   refine ⟨⟨i, v, z.1⟩, congr_arg (Sigma.mk i) (Prod.ext rfl d)⟩
 
 lemma mem_attachingFaces_iff (w : uniformBlocks I m p) :
-    w ∈ range (attachingFaces (constantIndex I m) (constantIndex I p)) ↔ w.2.1 ∈ range sphereToDisk := by
+    w ∈ range (attachingFaces (constantIndex I m) (constantIndex I p)) ↔ w.2.1 ∈ range
+      sphereToDisk := by
   constructor
   · rintro ⟨v, rfl⟩; exact ⟨v.2.1, rfl⟩
   rintro ⟨v, d⟩
@@ -91,7 +95,8 @@ lemma exists_lower_homeomorph (e : diskCylinder (euclidean q) ≃ₜ unitEuclide
 lemma exists_upper_homeomorph (e : diskCylinder (euclidean p) ≃ₜ unitEuclideanDisk (p+1)) :
     ∃ u : I × euclideanThickenedBlock p q ≃ₜ uniformBlocks I (p+1) q, ⇑u = upperCollarMap e := by
   obtain ⟨u, h⟩ := exists_lower_homeomorph (I := I) (p := q) e
-  let f := (Homeomorph.refl I).prodCongr ((Homeomorph.prodComm (unitEuclideanDisk p) (unitEuclideanDisk q)).prodCongr
+  let f := (Homeomorph.refl I).prodCongr ((Homeomorph.prodComm (unitEuclideanDisk p)
+    (unitEuclideanDisk q)).prodCongr
     (.refl timeParameter))
   refine ⟨f.trans u, funext fun z => ?_⟩
   change u (f z) = _
@@ -150,4 +155,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

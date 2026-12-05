@@ -11,8 +11,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Metric
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MeasuredManifold
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.CapChart
 
-namespace OAI
-
 /-!
 # Drill augmentation interface
 
@@ -21,11 +19,12 @@ pure calibrated model `b`, recording facts for geometric corridor/core
 holonomy estimates.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 
 namespace Yamabe.Surgery.Drilling
-open Set Manifolds _root_.OAI.Yamabe.Localization
+open Set Manifolds _root_.ExoticFourSphere.Yamabe.Localization
 open scoped Yamabe.NormedInstances
 
 venue X E4
@@ -45,4 +44,4 @@ end Yamabe.Surgery.Drilling
 
 end
 
-end OAI
+end ExoticFourSphere

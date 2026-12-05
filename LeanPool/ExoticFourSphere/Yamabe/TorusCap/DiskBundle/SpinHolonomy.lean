@@ -19,11 +19,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusBasic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 
-namespace OAI
-
 /-! Periodic spin correction to holonomy, and reference core holonomies. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -47,7 +45,8 @@ private theorem ud : UniqueDiffOnLeaves (Set.Icc (0 : ℝ) 1) :=
   uniqueDiffOnLeaves_selfModel.mpr (uniqueDiffOn_Icc zero_lt_one)
 
 private theorem hvA (t : TorusAngles) (s : ℝ) (hs : s ∈ Set.Icc (0 : ℝ) 1) :
-    (referenceConfiguration t).A ((core ∘ CoreTorus.loopA) s) (diffWithin (core ∘ CoreTorus.loopA) (Set.Icc 0 1) s 1) =
+    (referenceConfiguration t).A ((core ∘ CoreTorus.loopA) s) (diffWithin (core ∘
+      CoreTorus.loopA) (Set.Icc 0 1) s 1) =
       -((2 * Real.pi) • TorusAngles.lie t) := by
   rw [diffWithin_eq_diff hs ud (smooth_core.comp CoreTorus.smooth_loopA).smoothAt,
     diff_comp smooth_core.smoothAt CoreTorus.smooth_loopA.smoothAt, diff_core]
@@ -57,7 +56,8 @@ private theorem hvA (t : TorusAngles) (s : ℝ) (hs : s ∈ Set.Icc (0 : ℝ) 1)
   exact one_smul ℝ _ |>.trans (neg_smul ..)
 
 private theorem hvB (t : TorusAngles) (s : ℝ) (hs : s ∈ Set.Icc (0 : ℝ) 1) :
-    (referenceConfiguration t).A ((core ∘ CoreTorus.loopB) s) (diffWithin (core ∘ CoreTorus.loopB) (Set.Icc 0 1) s 1) =
+    (referenceConfiguration t).A ((core ∘ CoreTorus.loopB) s) (diffWithin (core ∘
+      CoreTorus.loopB) (Set.Icc 0 1) s 1) =
       0 := by
   rw [diffWithin_eq_diff hs ud (smooth_core.comp CoreTorus.smooth_loopB).smoothAt,
     diff_comp smooth_core.smoothAt CoreTorus.smooth_loopB.smoothAt, diff_core]
@@ -98,7 +98,8 @@ theorem holonomy_collar {p : Slope} {t : TorusAngles}
     g0, g1, mul_assoc, mul_assoc, mul_assoc]
 
 theorem holonomy_referenceConfiguration_loopA (t : TorusAngles) :
-    holonomy (referenceConfiguration t).A (core ∘ CoreTorus.loopA) = DiagonalTorus.gauge t.diag := by
+    holonomy (referenceConfiguration t).A (core ∘ CoreTorus.loopA) = DiagonalTorus.gauge t.diag
+      := by
   rw [holonomy_const _ (hvA t), neg_neg, TorusAngles.exp_lie]
 
 theorem holonomy_referenceConfiguration_loopB (t : TorusAngles) :
@@ -118,4 +119,4 @@ end Yamabe.TorusCap.DiskBundle
 
 end
 end
-end OAI
+end ExoticFourSphere

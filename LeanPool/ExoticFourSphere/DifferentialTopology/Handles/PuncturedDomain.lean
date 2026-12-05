@@ -7,16 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.Connectivity
 
-namespace OAI
+/-! Negligible punctures. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Negligible punctures. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -51,7 +50,8 @@ lemma HasDiskExtension.extend_in_complement {r d : ℕ}
  let S : Set (euclidean n) := closedBall 0 1
  have v : ContinuousOn a S :=
      continuousOn_iff_continuous_domRestrict.mpr ((funext i : S.domRestrict a = g).symm ▸ c)
- have j : MapsTo (Subtype.val : unitEuclideanSphere n → _) univ S := fun x _ => (sphereToDisk x).prop
+ have j : MapsTo (Subtype.val : unitEuclideanSphere n → _) univ S := fun x _ =>
+   (sphereToDisk x).prop
  have m := v.comp continuous_subtype_val.continuousOn j
  have y : a ∘ (Subtype.val : unitEuclideanSphere n → _) = Subtype.val ∘ f :=
     (funext fun x => i (sphereToDisk x)).trans e
@@ -65,22 +65,27 @@ lemma HasDiskExtension.extend_in_complement {r d : ℕ}
  rw [y] at eq
  let l' (x : unitEuclideanDisk n) : ↥Uᶜ := ⟨l x.val, u.2 x.prop⟩
  exact (show HasDiskExtension (l' ∘ sphereToDisk) from
-   ⟨_, (continuousOn_iff_continuous_domRestrict.mp z).subtype_mk _, rfl⟩).edges (lift_homotopy_to_subtype (g := l' ∘ sphereToDisk) eq)
+   ⟨_, (continuousOn_iff_continuous_domRestrict.mp z).subtype_mk _,
+     rfl⟩).edges (lift_homotopy_to_subtype (g := l' ∘ sphereToDisk) eq)
 
 lemma SphereExtensionProperty.extend_in_complement {r d : ℕ}
     (k : CountablyParametrized r U)
     (b : IsClosed U)
     (h : HasDimension X d) (t : n+r<d)
     (q : SphereExtensionProperty X n) :
-    SphereExtensionProperty ↥Uᶜ n := fun _ u => (q _ (continuous_subtype_val.comp u)).extend_in_complement k b h t
+    SphereExtensionProperty ↥Uᶜ n := fun _ u => (q _ (continuous_subtype_val.comp
+      u)).extend_in_complement k b h t
 
 lemma FramedSurgery.sphereExtension_exterior [CompactSpace Y] [Nonempty X]
-    {I : Type} [Finite I] {p : UniformAttachingMaps I 3 2 X} {f : UniformAttachingMaps I 2 3 Y} {u : X → Y}
+    {I : Type} [Finite I] {p : UniformAttachingMaps I 3 2 X} {f : UniformAttachingMaps I 2 3 Y}
+      {u : X → Y}
     (a : FramedSurgery p f u) (h : HasDimension Y 4)
     (d : SphereExtensionProperty Y 2) :
     SphereExtensionProperty ↥(openExterior p) 2 := by
  obtain ⟨_, b, r, _⟩ := a.swap
- have z : SphereExtensionProperty ↥(openExterior f) 2 := d.extend_in_complement a.targetAdmissible.parametrizedDimension a.targetAdmissible.isCompact_coreImages.isClosed h (by decide)
+ have z : SphereExtensionProperty ↥(openExterior f) 2 := d.extend_in_complement
+   a.targetAdmissible.parametrizedDimension a.targetAdmissible.isCompact_coreImages.isClosed h
+   (by decide)
  exact z.of_retraction
     ((continuousOn_iff_continuous_domRestrict.mp a.diffeoOn.cont).subtype_mk fun z => a.maps z.prop)
     ((continuousOn_iff_continuous_domRestrict.mp b.diffeoOn.cont).subtype_mk fun z => b.maps z.prop)
@@ -92,4 +97,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

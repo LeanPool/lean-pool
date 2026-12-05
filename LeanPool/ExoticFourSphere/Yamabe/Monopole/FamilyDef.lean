@@ -9,13 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.BackgroundDefs
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionFamilies
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Families
 
-namespace OAI
-
 /-!
 # Smooth families of monopole equations
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -37,7 +35,8 @@ on a fixed spatial subset. -/
 structure RegularFamilyOn (P : Bundle X SO4) (q : T → Equation X) (s : Set X) : Prop where
   solder : P.SolderFamilyOn ⊤ (fun t => (q t).solderForm) s
   alpha : P.ConnectionFamilyOn ⊤ (fun t => (q t).rotationConnection) s
-  prescription : Prescription.SmoothEquivariantOn (P.pull Prod.snd) SpinGaugeGroup.pos SpinGaugeGroup.selfDual
+  prescription : Prescription.SmoothEquivariantOn (P.pull Prod.snd) SpinGaugeGroup.pos
+    SpinGaugeGroup.selfDual
     (fun z => (q z.1).prescription z.2) (Prod.snd ⁻¹' s)
 
 abbrev RegularFamily (P : Bundle X SO4) (q : T → Equation X) := RegularFamilyOn P q univ
@@ -50,4 +49,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

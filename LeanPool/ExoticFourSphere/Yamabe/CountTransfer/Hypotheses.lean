@@ -19,10 +19,10 @@ public import LeanPool.ExoticFourSphere.Yamabe.RoundSphere.Spherical
 
 noncomputable section
 
-set_option autoImplicit false
-namespace OAI.Yamabe
+namespace ExoticFourSphere.Yamabe
 
-open Manifolds TorusCap Monopole TorusCap.Marking Localization.Closed Localization.Seam RoundSphere Filter
+open Manifolds TorusCap Monopole TorusCap.Marking Localization.Closed Localization.Seam
+  RoundSphere Filter
 open scoped Topology
 
 /-- Inputs to the cap count-transfer theorem, besides sphericality.
@@ -35,7 +35,8 @@ structure CountTransfer.Hypotheses (s : CountTransfer) (ρ ε : ℝ) : Prop exte
     CountTransfer.Compatible s where
   opening : Nonempty (Opening (s.orientation .old) (s.rotationBundle .old).bundle
     (s.glue .old).right (s.capGauge .old) (s.equation .old))
-  endpoint : EndpointConditions (s.orientation .new) (s.rotationBundle .new).bundle (s.equation .new)
+  endpoint : EndpointConditions (s.orientation .new) (s.rotationBundle .new).bundle (s.equation
+    .new)
   holonomy : s.HolonomyBound
   exterior : ExteriorConditions s ρ ε
   restriction : RestrictionEstimates s ρ
@@ -49,4 +50,4 @@ def CountTransfer.AdmitsTransfer (X : MeasuredManifold.{0} (Rn 4)) : Prop :=
   ∀ᶠ ρ in 𝓝[>] (0 : ℝ), ∀ᶠ ε in 𝓝[>] (0 : ℝ),
     ∃ s : CountTransfer, s.Hypotheses ρ ε ∧ s.filling .new = X
 
-end OAI.Yamabe
+end ExoticFourSphere.Yamabe

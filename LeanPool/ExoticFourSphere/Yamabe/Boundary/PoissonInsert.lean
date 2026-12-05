@@ -22,11 +22,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Domain
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FramedBundle.BoundaryTrace
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 
-namespace OAI
-
 /-!
 Exponential extension in collar coordinates.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -102,7 +102,8 @@ private lemma slice (y : Edge m E) (k : Fin 3 → ℤ)
     {s : ℝ} (hs : s ∈ times t.side) (hd : |s| ≤ a.d) :
     Sobolev.hartleyCoefficient (fun z => (a.extL m y).eval (periodize (s,z))) k =
       Real.exp (r * mu k * s) • y.coef k := by
-  refine (row_eq_hartleyCoefficient (le_trans (by decide) (high_order m)) (extend a.hc a.hp m y) k s).symm.trans ?_
+  refine (row_eq_hartleyCoefficient (le_trans (by decide) (high_order m)) (extend a.hc a.hp m y)
+    k s).symm.trans ?_
   rw [row_extend _ _ _ _ _ ((hd.trans a.small).trans_lt (by norm_num)), a.exp s hs hd]
 
 private lemma hartleyCoefficient_near {κ : ℝ → ℝ} (hk : ∀ᶠ s in 𝓝 0, κ s = 1)
@@ -192,9 +193,9 @@ end Yamabe.Boundary.Poisson
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 A separated exponential in cylindrical coordinates.
@@ -252,9 +253,9 @@ end Yamabe.Boundary.Poisson
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -308,9 +309,9 @@ end Yamabe.Boundary.Poisson
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 The Poisson operator on manifold collars.
@@ -453,4 +454,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

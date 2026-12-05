@@ -9,15 +9,14 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.TopologicalEmbeddin
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.WhitneyDisk.Bigon
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.DisjointRegions
 
-namespace OAI
+/-! Push off across finitely many bigons. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Push off across finitely many bigons. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles.WhitneyDisk
 
@@ -40,7 +39,8 @@ structure WhitneyNeighborhood (A B D : Set M) (J : N → complexTwoSpace → M) 
  smoothBoundary :∀ i, DiffeoOn (J i) (inFirstPlane bigonBoundary)
 
 variable {A B D : Set M} {J : N → complexTwoSpace → M} {K L : Set complexTwoSpace}
-omit [SmoothRetract M] in lemma SheetNeighborhood.mono (c : SheetNeighborhood A B D J K) (v : L ⊆ K) : SheetNeighborhood A B D J L :=
+omit [SmoothRetract M] in lemma SheetNeighborhood.mono (c : SheetNeighborhood A B D J K) (v
+  : L ⊆ K) : SheetNeighborhood A B D J L :=
   ⟨fun _ => (c.homeoOn _).mono v,
     fun _ => (c.agreesNear _).filter_mono (nhdsSet_mono v),
     fun _ _ n => (c.disjoint n).mono (image_mono v) (image_mono v), c.coversIntersections⟩
@@ -49,7 +49,8 @@ variable [Finite N]
 lemma SheetNeighborhood.exists_open_sheetNeighborhood (c : SheetNeighborhood A B D J K)
     (k : IsCompact K) :
     ∃ U, IsOpen U ∧ K ⊆ U ∧ SheetNeighborhood A B D J U := by
- obtain ⟨O, m, a⟩ := exists_disjoint_neighborhoods (fun i => k.image_of_continuousOn (c.homeoOn i).cont) c.disjoint
+ obtain ⟨O, m, a⟩ := exists_disjoint_neighborhoods (fun i => k.image_of_continuousOn (c.homeoOn
+   i).cont) c.disjoint
  choose V o v g using fun i => (c.homeoOn i).exists_open_extension k
 
  have h:∀ᶠx in 𝓝ˢ K,∀i, CompatibleCharts A B D (J i) x ∧ J i x∈O i ∧ x∈V i:= by
@@ -57,7 +58,8 @@ lemma SheetNeighborhood.exists_open_sheetNeighborhood (c : SheetNeighborhood A B
    intro i
    refine (c.agreesNear i).and (Eventually.and ?_ ((o i).mem_nhdsSet.mpr (v i)))
    exact eventually_nhdsSet_iff_forall.mpr fun x s =>
-     ((c.homeoOn i).localHomeoAt _ s).cont.eventually ((m i).1.eventually_mem <| (m i).2 (mem_image_of_mem _ s))
+     ((c.homeoOn i).localHomeoAt _ s).cont.eventually ((m i).1.eventually_mem <| (m i).2
+       (mem_image_of_mem _ s))
  obtain ⟨U, z, w, r⟩ := mem_nhdsSet_iff_exists.mp h
  exact ⟨U, z, w, fun i => (g i).mono (fun _ e => (r e i).2.2),
     fun i => mem_of_superset (z.mem_nhdsSet.mpr Subset.rfl) (fun _ e => (r e i).1),
@@ -81,7 +83,8 @@ lemma SheetNeighborhood.exists_separation [CompactSpace M]
    (fun _ => continuous_pushMap p) (fun _ => pushMap_bij p) (fun _ _ => pushMap_fixed p)
 
  have safe : ∀ᶠx in 𝓝ˢ D,x∉⋃i,J i '' pushRegion ε:=by
-   have m : IsClosed (⋃i, J i '' pushRegion ε) := (isCompact_iUnion fun i => (isCompact_pushRegion l).image_of_continuousOn
+   have m : IsClosed (⋃i, J i '' pushRegion ε) := (isCompact_iUnion fun i =>
+     (isCompact_pushRegion l).image_of_continuousOn
      ((g.homeoOn i).cont.mono v)).isClosed
    apply m.isOpen_compl.mem_nhdsSet.mpr
    intro x a r
@@ -104,7 +107,8 @@ lemma SheetNeighborhood.exists_separation [CompactSpace M]
 
 lemma WhitneyNeighborhood.exists_open_sheetNeighborhood
    (c : WhitneyNeighborhood A B D J) :
-    ∃ U, IsOpen U ∧ inFirstPlane bigonBoundary ⊆ U ∧ SheetNeighborhood A B D J U ∧∀ i, DiffeoOn (J i) U := by
+    ∃ U, IsOpen U ∧ inFirstPlane bigonBoundary ⊆ U ∧ SheetNeighborhood A B D J U ∧∀ i,
+      DiffeoOn (J i) U := by
  obtain ⟨V, o, d, t⟩ := c.joint.exists_open_sheetNeighborhood isCompact_planarBoundary
  choose W p e r using fun i => (c.smoothBoundary i).extends_to_open isCompact_planarBoundary
  exact ⟨_, o.inter (isOpen_iInter_of_finite p), subset_inter d (subset_iInter e),
@@ -116,4 +120,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

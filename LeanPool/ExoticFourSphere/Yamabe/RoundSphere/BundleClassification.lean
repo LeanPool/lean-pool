@@ -14,8 +14,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Homotopy
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinCover
 
-namespace OAI
-
 /-!
 # Bundle classification on a topological sphere
 
@@ -30,7 +28,7 @@ punctured manifold, and a Spin lift. All are available:
 * `Bundle.Regular.exists_lift_spherelike` then produces both chart and lift.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 
@@ -77,4 +75,4 @@ end Yamabe.RoundSphere.TopologicalSphere
 
 end
 
-end OAI
+end ExoticFourSphere

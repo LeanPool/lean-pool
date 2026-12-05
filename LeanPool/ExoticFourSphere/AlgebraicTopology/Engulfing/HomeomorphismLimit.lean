@@ -10,7 +10,11 @@ public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Topology.IsLocalHomeomorph
 
-namespace OAI
+/-!
+# Engulfing: Homeomorphism Limit
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -23,7 +27,7 @@ on those balls, `X` is a topological disk. This is enough for the stabilizing
 induction ending the Engulfing step. -/
 theorem homeoOfSeries (f : ℕ → E → X) (hf : ∀ n, IsOpenEmbedding (f n))
     (r : ℕ → ℝ) (u : Monotone r) (t : Tendsto r atTop atTop)
-    (s : ∀ n, EqOn (f n) (f (n+1)) (ball 0 (r n)))
+    (s : ∀ n, EqOn (f n) (f (n + 1)) (ball 0 (r n)))
     (cover : (⋃ n, (f n) '' ball 0 (r n)) = univ) :
     Nonempty (X ≃ₜ E) := by
   have someBall (x : E) : ∃ n, x ∈ ball (0 : E) (r n) :=
@@ -59,4 +63,4 @@ end AlgebraicTopology.Engulfing
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,8 +8,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.LogDerivative
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 
-namespace OAI
-
 /-!
 # Smoothness of the left logarithmic derivative
 
@@ -17,6 +15,8 @@ These results differ from the general smoothness of the differential:
 the Lie algebra codomain is framed **trivially**, not via the usual
 atlas-induced tangent frame.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -41,7 +41,8 @@ map into the Banach space. -/
 private theorem leftGraph {f : P × X → G} {a : P → X} {p : P}
     (hf : SmoothWithin (n + 1) f (t ×ˢ s) (p, a p)) (ha : SmoothWithin (n + 1) a t p)
     (hp : p ∈ t) (hm : MapsTo a t s) (hs : UniqueDiffOnLeaves s) :
-    (((tangentBundle X).pull a).hom 1).SmoothSectionWithin n (fun q ↦ logDerivativeWithin (fun y ↦ f (q, y)) s (a q)) t p := by
+    (((tangentBundle X).pull a).hom 1).SmoothSectionWithin n (fun q ↦
+      logDerivativeWithin (fun y ↦ f (q, y)) s (a q)) t p := by
   let F := fun z : P × X ↦ log G ((f (z.1, a z.1))⁻¹ * f z)
   have hc : SmoothWithin (n + 1) (fun q ↦ f (q, a q)) t p :=
     hf.comp_of_eq (smoothWithin_id.prodMk ha) (fun _ h ↦ ⟨h, hm h⟩) rfl
@@ -99,4 +100,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -15,13 +15,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Clutching.ChargeSplitting
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.KineticEnergy
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigRegularity
 
-namespace OAI
-
 /-!
 # Densities: regularity proofs
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Localization.Energy.Regularity
 
@@ -32,7 +30,8 @@ open scoped Yamabe.NormedInstances
 venues X E
 
 variable [CompactSpace X]
-variable {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X}
+variable {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B
+  : Bundle X SpinGaugeGroup} {z : Configuration X}
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] [CompactSpace X] in
@@ -50,9 +49,11 @@ public theorem regular
   have hv := hz.norm_v
   have hA : B.adjointGaugeBundle.SmoothConnection (⊤+1) z.A := hz.A.of_le le_top
   have hs : Continuous (fun x => ‖q.Fplus B z.A x‖) :=
-    root (fun _ => norm_nonneg _) (smooth_norm_sd_curv_sq hB.rotationBundle hθ hB.adjointGaugeBundle hA)
+    root (fun _ => norm_nonneg _) (smooth_norm_sd_curv_sq hB.rotationBundle hθ
+      hB.adjointGaugeBundle hA)
   have ha : Continuous (fun x => ‖q.Fminus B z.A x‖) :=
-    root (fun _ => norm_nonneg _) (smooth_norm_asd_curv_sq hB.rotationBundle hθ hB.adjointGaugeBundle hA)
+    root (fun _ => norm_nonneg _) (smooth_norm_asd_curv_sq hB.rotationBundle hθ
+      hB.adjointGaugeBundle hA)
   have hk := Equation.continuous_kineticDensity hB hq (hz.of_le le_top)
   have : IsLocallyFiniteMeasure q.metric.volumeMeasure := by
     rw [hg]
@@ -85,23 +86,24 @@ public theorem integrable_sd_partB
 
 public theorem integrable_sd_partH
     (h : EstimateHypotheses b o q B z A C t) :
-    Integrable (fun x => ‖DualityComponents.partH (q.Fplus B z.A x)‖ ^ 2) q.metric.volumeMeasure := by
-  have R := regular h.base h.associatedEquation.good h.associatedEquation.orient h.associatedEquation.metric h.bundle h.config
+    Integrable (fun x => ‖DualityComponents.partH (q.Fplus B z.A x)‖ ^ 2) q.metric.volumeMeasure
+      := by
+  have R := regular h.base h.associatedEquation.good h.associatedEquation.orient
+    h.associatedEquation.metric h.bundle h.config
   have hall := R.integrable (R.sd.pow 2)
   exact (hall.sub (integrable_sd_partB h)).congr (Eventually.of_forall fun _ =>
     sub_eq_of_eq_add' (DualityComponents.parts.norm_sq_add _).symm)
 
 end Yamabe.Localization.Energy.Regularity
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Densities are regular
 -/
 
-set_option autoImplicit false
 
 namespace Yamabe.Localization.Energy
 open Manifolds Monopole
@@ -110,7 +112,8 @@ open scoped Yamabe.NormedInstances
 
 venues X E
 variable [CompactSpace X]
-variable {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X}
+variable {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B
+  : Bundle X SpinGaugeGroup} {z : Configuration X}
 
 public theorem regular
     (hb : b.Regular o) (hq : q.RegularBackground B.rotationBundle)
@@ -120,7 +123,8 @@ public theorem regular
 
 public theorem EstimateHypotheses.regular {A C t : ℝ}
     (h : EstimateHypotheses b o q B z A C t) : RegularDensities b q B z :=
-  Energy.regular h.base h.associatedEquation.good h.associatedEquation.orient h.associatedEquation.metric h.bundle h.config
+  Energy.regular h.base h.associatedEquation.good h.associatedEquation.orient
+    h.associatedEquation.metric h.bundle h.config
 
 public theorem EstimateHypotheses.integrable_sd_partB {A C t : ℝ}
     (h : EstimateHypotheses b o q B z A C t) :
@@ -134,4 +138,4 @@ public theorem EstimateHypotheses.integrable_sd_partH {A C t : ℝ}
 
 end Yamabe.Localization.Energy
 
-end OAI
+end ExoticFourSphere

@@ -9,16 +9,15 @@ public import LeanPool.ExoticFourSphere.GeometricTopology.CompactGraph.Evaluatio
 public import LeanPool.ExoticFourSphere.GeometricTopology.RadialCoordinates.Scaling
 public import LeanPool.ExoticFourSphere.GeometricTopology.InvarianceOfDomain.ManifoldPoints
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 Attaching a ball with a specified face to the boundary of another ball.
 -/
 
+namespace ExoticFourSphere
+
+@[expose] public section
+
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace GeometricTopology
 namespace FaceAttachment
@@ -43,7 +42,8 @@ lemma ballPair_coneGraph (dim : Module.finrank ℝ E = n) :
  convert! this using 1
  · ext ⟨x, t⟩
    constructor
-   · intro h; exact ⟨x, fst_mem_closedUnitBall ⟨h.1, h.2.le⟩, Prod.ext rfl (by have l := h.2; dsimp[f] at *; linarith)⟩
+   · intro h; exact ⟨x, fst_mem_closedUnitBall ⟨h.1, h.2.le⟩, Prod.ext rfl (by have l :=
+     h.2; dsimp[f] at *; linarith)⟩
    rintro ⟨y, h, e⟩
    rw [←e]; have v := mem_closedBall_zero_iff.mp h
    exact ⟨by dsimp[f]; linarith, by dsimp[f]; ring⟩
@@ -73,9 +73,11 @@ lemma ballFace_solidCone (dim : Module.finrank ℝ E = n) :
  have e : frontier (solidCone E) = closedUnitBall E ×ˢ {0} ∪ coneGraph E := by
    ext x
    rw [c.frontier_eq, Set.mem_sdiff, mem_interior_solidCone]
-   simp only [closedUnitBall, solidCone, coneGraph, mem_closedBall_zero_iff, mem_ofPred, mem_prod, mem_union, mem_singleton_iff]
+   simp only [closedUnitBall, solidCone, coneGraph, mem_closedBall_zero_iff, mem_ofPred,
+     mem_prod, mem_union, mem_singleton_iff]
    grind
- have k : (solidCone E) ⊆ closedUnitBall E ×ˢ Icc 0 1 := fun x i => ⟨fst_mem_closedUnitBall i, i.1, (le_add_of_nonneg_left (norm_nonneg _) |>.trans i.2)⟩
+ have k : (solidCone E) ⊆ closedUnitBall E ×ˢ Icc 0 1 := fun x i => ⟨fst_mem_closedUnitBall i,
+   i.1, (le_add_of_nonneg_left (norm_nonneg _) |>.trans i.2)⟩
  refine ⟨?_, (BallPair.cube dim).layer 0, ballPair_coneGraph dim, ?_⟩
  · rw[←e]
    apply BallPair.convex (by simp [dim]) _
@@ -102,7 +104,8 @@ lemma face_mem_nhds {D : Set F} (d : Module.finrank ℝ F = Module.finrank ℝ E
  let f (y : E×ℝ) : F := y.2 • u.extension y.1
  have onf {y : E×ℝ} (t : y ∈ A) :‖f y‖= y.2 :=
     (norm_smul_of_nonneg (le_of_lt t.2) _) |>.trans (by
-       rw[mem_sphere_zero_iff_norm.mp (m (u.mapsTo_extension (ball_subset_closedBall t.1))), mul_one])
+       rw[mem_sphere_zero_iff_norm.mp (m (u.mapsTo_extension (ball_subset_closedBall t.1))),
+         mul_one])
  have o : IsOpen (f '' A) := InvarianceOfDomain.open_eqdim (by simp[d])
     (continuous_snd.continuousOn.smul (u.run_cont.comp continuous_fst.continuousOn
       (fun _ i => ball_subset_closedBall i.1))) (by
@@ -114,17 +117,21 @@ lemma face_mem_nhds {D : Set F} (d : Module.finrank ℝ F = Module.finrank ℝ E
 
  apply mem_of_superset ((o.preimage continuous_subtype_val).mem_nhds (x := s) ?_)
  · rintro r ⟨y, i, k⟩
-   have j : y.2 = 1 := (onf i).symm.trans ((congrArg Norm.norm (show f y = r.val from k)).trans (RadialCoordinates.norm_direction _))
+   have j : y.2 = 1 := (onf i).symm.trans ((congrArg Norm.norm (show f y
+     = r.val from k)).trans (RadialCoordinates.norm_direction _))
    rw [Set.mem_preimage]
-   exact (show f y = r.val from k) ▸ (by simpa[f, j] using u.mapsTo_extension (ball_subset_closedBall i.1) : f y ∈ D)
+   exact (show f y = r.val from k) ▸ (by simpa[f, j] using u.mapsTo_extension
+     (ball_subset_closedBall i.1) : f y ∈ D)
  exact ⟨(x, 1), ⟨mem_ball_zero_iff.mpr l, (zero_lt_one : (0 : ℝ)<1)⟩, by simp [f, u.extension_eq v]⟩
 
 lemma exists_heightFunction {D : Set F} (d : Module.finrank ℝ F = Module.finrank ℝ E+1)
     (m : D ⊆ unitSphereSet F) (u : CompactGraph (closedUnitBall E) D) :
     ∃ h : RadialCoordinates.Directions F → ℝ, Continuous h ∧ (∀ s, 0 ≤ h s ∧ h s ≤ 1) ∧
-     (∀ s, s.val ∉ D → h s = 0) ∧ (∀ (s : RadialCoordinates.Directions F) x, u.rel x s.val → h s = 1-‖x‖) := by
+     (∀ s, s.val ∉ D → h s = 0) ∧ (∀ (s : RadialCoordinates.Directions F) x, u.rel x s.val → h s
+       = 1-‖x‖) := by
  classical
- have c : IsClosed {s : RadialCoordinates.Directions F|s.val ∈ D} := u.ran_compact.isClosed.preimage continuous_subtype_val
+ have c : IsClosed {s : RadialCoordinates.Directions F|s.val ∈ D} :=
+   u.ran_compact.isClosed.preimage continuous_subtype_val
  refine ⟨fun s => if s.val ∈ D then 1-‖u.symm.extension s.val‖ else 0,
    continuous_if ?_ ?_ continuous_const.continuousOn, ?_, by simp_all, ?_⟩
  · intro s h
@@ -134,7 +141,8 @@ lemma exists_heightFunction {D : Set F} (d : Module.finrank ℝ F = Module.finra
       (fun l => h.2 (mem_interior_iff_mem_nhds.mpr (face_mem_nhds d m u y l)))
    simpa [u.symm.extension_eq y] using sub_eq_zero.mpr v.symm
  · rw[c.closure_eq]
-   exact continuousOn_const.sub (u.symm.run_cont.comp continuous_subtype_val.continuousOn (fun _ => id)).norm
+   exact continuousOn_const.sub (u.symm.run_cont.comp continuous_subtype_val.continuousOn (fun _
+     => id)).norm
  · intro s; dsimp only; split_ifs with l
    · have v := mem_closedBall_zero_iff.mp (u.symm.mapsTo_extension l)
      exact ⟨sub_nonneg.mpr v, sub_le_self _ (norm_nonneg _)⟩
@@ -151,10 +159,12 @@ lemma exists_attached_ball {D J : Set F} (d : Module.finrank ℝ F = n+1)
  have en : Module.finrank ℝ E = n := by simp [E, CoordinateSpace]
  obtain ⟨h, c, p, r, th⟩ := exists_heightFunction (show _ by rw [d, en]) m b
  let f : E×ℝ → F := fun z => (1+z.2) • b.extension z.1
- have ax {x : E} (a : x ∈ closedUnitBall E) : ‖b.extension x‖= 1 := mem_sphere_zero_iff_norm.mp (m (b.mapsTo_extension a))
+ have ax {x : E} (a : x ∈ closedUnitBall E) : ‖b.extension x‖= 1 :=
+   mem_sphere_zero_iff_norm.mp (m (b.mapsTo_extension a))
  have g (x : E) : f (x, 0) = b.extension x := by simp [f]
  have e {z : E×ℝ} (v : z ∈ solidCone E) :‖f z‖= 1+z.2 := by
-    have t := v.1; dsimp only [f]; rw [norm_smul_of_nonneg (by positivity), ax (fst_mem_closedUnitBall v), mul_one]
+    have t := v.1; dsimp only [f]; rw [norm_smul_of_nonneg (by positivity),
+      ax (fst_mem_closedUnitBall v), mul_one]
  have Dg : f '' (closedUnitBall E ×ˢ {0}) = D := by
    ext y
    constructor
@@ -191,19 +201,24 @@ lemma exists_attached_ball {D J : Set F} (d : Module.finrank ℝ F = n+1)
    have l := mem_closedBall_zero_iff.mp a
    rw [e i] at l
    exact ⟨_, ⟨fst_mem_closedUnitBall i, le_antisymm (by linarith) i.1⟩, rfl⟩
- have xg : RadialCoordinates.PositiveRadii (E := F) (fun _ => 1) (fun _ => 3) := ⟨continuous_const, fun _ => zero_lt_one, fun _ => by norm_num, continuous_const⟩
- have yg : RadialCoordinates.PositiveRadii (fun s => 1+h s) (fun _ => 3) := ⟨continuous_const.add c, fun s =>
-     (add_pos_of_pos_of_nonneg zero_lt_one (p s).1), fun s => by linarith [(p s).2], continuous_const⟩
+ have xg : RadialCoordinates.PositiveRadii (E := F) (fun _ => 1) (fun _ => 3) :=
+   ⟨continuous_const, fun _ => zero_lt_one, fun _ => by norm_num, continuous_const⟩
+ have yg : RadialCoordinates.PositiveRadii (fun s => 1+h s) (fun _ => 3) :=
+   ⟨continuous_const.add c, fun s =>
+     (add_pos_of_pos_of_nonneg zero_lt_one (p s).1), fun s => by linarith [(p s).2],
+       continuous_const⟩
  let L := RadialCoordinates.shift xg yg
  have hb (s:RadialCoordinates.Directions F)(t:ℝ)(g:0≤t): t•s.val∈L '' closedUnitBall F ↔ t≤1+h s:=by
    rw[Homeomorph.image_eq_preimage_symm, mem_preimage, mem_closedBall_zero_iff]
    unfold L; rw[RadialCoordinates.shift_symm, RadialCoordinates.shift_mag yg xg s _ g]
-   simpa [RadialCoordinates.radiusAdjustment_apply (1 : ℝ) (yg.pos s) (yg.lt s)] using ((RadialCoordinates.strictMono_adjustment (yg.pos s) (yg.lt s) (xg.pos s)
+   simpa [RadialCoordinates.radiusAdjustment_apply (1 : ℝ) (yg.pos s) (yg.lt s)] using
+     ((RadialCoordinates.strictMono_adjustment (yg.pos s) (yg.lt s) (xg.pos s)
          (xg.lt s)).le_iff_le (a := t) (b := 1+h s))
 
  have H (s : RadialCoordinates.Directions F) : L s.val = (1+h s) • s.val := by
    calc _=L ((1:ℝ)•s.val):=by rw [one_smul]
-        _ = _ := by unfold L; rw[RadialCoordinates.shift_axis _ _ _ _ zero_le_one, RadialCoordinates.radiusAdjustment_apply _ (xg.pos s) (xg.lt s)]
+        _ = _ := by unfold L; rw[RadialCoordinates.shift_axis _ _ _ _ zero_le_one,
+          RadialCoordinates.radiusAdjustment_apply _ (xg.pos s) (xg.lt s)]
  convert! (BallPair.cube d).image L.continuous.continuousOn L.injective.injOn using 1
  · apply Subset.antisymm
    · intro y l
@@ -211,9 +226,11 @@ lemma exists_attached_ball {D J : Set F} (d : Module.finrank ℝ F = n+1)
      · have a := mem_closedBall_zero_iff.mp k
        rcases eq_or_ne y 0 with rfl|n
        · exact ⟨_, k, RadialCoordinates.shift_zero ..⟩
-       exact RadialCoordinates.show_dir n ▸ (hb (RadialCoordinates.direction n) ‖y‖ (norm_nonneg _)).mpr
+       exact RadialCoordinates.show_dir n ▸ (hb (RadialCoordinates.direction n) ‖y‖ (norm_nonneg
+         _)).mpr
            (le_add_of_le_of_nonneg a (p _).1)
-     let s := (⟨_, m (b.mapsTo_extension (fst_mem_closedUnitBall j))⟩ : RadialCoordinates.Directions F)
+     let s := (⟨_, m (b.mapsTo_extension (fst_mem_closedUnitBall j))⟩
+       : RadialCoordinates.Directions F)
      refine (hb s (1+x.2) (add_nonneg zero_le_one j.1)).mpr ?_
      rw [th s _ (b.graph_extension (fst_mem_closedUnitBall j))]
      linarith[j.2]
@@ -223,7 +240,8 @@ lemma exists_attached_ball {D J : Set F} (d : Module.finrank ℝ F = n+1)
    · exact Or.inl (mem_closedBall_zero_iff.mpr k)
    have n : y ≠ 0 := norm_pos_iff.mp (zero_lt_one.trans k)
    let s := RadialCoordinates.direction n
-   have B :‖y‖ ≤ 1+h s := (hb s _ (norm_nonneg _)).mp (show ‖y‖ • s.val ∈ _ from mem_of_eq_of_mem (RadialCoordinates.show_dir n).symm l)
+   have B :‖y‖ ≤ 1+h s := (hb s _ (norm_nonneg _)).mp (show ‖y‖ • s.val ∈ _ from
+     mem_of_eq_of_mem (RadialCoordinates.show_dir n).symm l)
    have i : s.val ∈ D := Classical.byContradiction (fun i => k.not_ge (by linarith [r s i]))
    obtain ⟨x, a⟩ := b.target_iff.mpr i
    rw [th s _ a] at B
@@ -235,9 +253,11 @@ lemma exists_attached_ball {D J : Set F} (d : Module.finrank ℝ F = n+1)
  · rintro y (⟨a, i⟩|⟨x, j, rfl⟩)
    · let s : RadialCoordinates.Directions F := ⟨y, a⟩
      exact ⟨_, a, (H s).trans (by rw [r s i, add_zero, one_smul])⟩
-   let s : RadialCoordinates.Directions F := ⟨_, m (b.mapsTo_extension (fst_mem_closedUnitBall ⟨j.1, j.2.le⟩))⟩
+   let s : RadialCoordinates.Directions F := ⟨_, m (b.mapsTo_extension (fst_mem_closedUnitBall
+     ⟨j.1, j.2.le⟩))⟩
    exact ⟨_, s.prop, (H s).trans (congrArg (· • s.val)
-      (congrArg ((1 : ℝ)+·) ((th s _ (b.graph_extension (fst_mem_closedUnitBall ⟨j.1, j.2.le⟩))).trans (by linarith [j.2]))))⟩
+      (congrArg ((1 : ℝ)+·) ((th s _ (b.graph_extension (fst_mem_closedUnitBall ⟨j.1,
+        j.2.le⟩))).trans (by linarith [j.2]))))⟩
  rintro _ ⟨x, a, rfl⟩
  let s : RadialCoordinates.Directions F := ⟨x, a⟩
  rw [show L x = _ from H s]
@@ -273,10 +293,12 @@ theorem BallPair.attach_face {X : Type}[TopologicalSpace X][T2Space X] {U R V A 
  let L := b.glueUnion p g
  refine u.copy (union_subset_union (sdiff_subset.trans h.1) w.swap_faces.face_sub) L.symm
      (L.matchesSymm (L.matchesUnion ?_ ?_))
- · have b1 := (b.enlarges_left p g).trans (b.enlarges_restrict h.1 sphere_subset_closedBall r h.edge_compact.isClosed)
+ · have b1 := (b.enlarges_left p g).trans (b.enlarges_restrict h.1 sphere_subset_closedBall r
+   h.edge_compact.isClosed)
    have b2 := (b.enlarges_left p g).trans e
    intro x y j; exact and_congr (b1.matches j) (not_congr (b2.matches j))
- exact ((b.enlarges_right p g).trans (p.enlarges_restrict w.swap_faces.face_sub k.swap_faces.face_sub z
+ exact ((b.enlarges_right p g).trans (p.enlarges_restrict w.swap_faces.face_sub
+   k.swap_faces.face_sub z
       w.other.compact.isClosed)).matches
 
 end GeometricTopology
@@ -285,4 +307,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

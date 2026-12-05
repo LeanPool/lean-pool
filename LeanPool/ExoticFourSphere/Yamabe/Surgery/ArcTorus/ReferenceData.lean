@@ -10,17 +10,16 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MeasuredManifold
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockGeometry.Compatibility
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.HardyCut
 
-namespace OAI
-
 /-!
 Geometry after surgery on the arc torus. The uniform bounds are used to construct the reference
 geometry for localization.
 -/
 
+namespace ExoticFourSphere
+
 @[expose] public section
 noncomputable section
 
-set_option autoImplicit false
 
 open Filter Set Topology
 
@@ -59,7 +58,8 @@ structure InitialReference (B C η S R r : ℝ) (cap : ExceptionalChart X) where
     let plot := (ι ∘ blockMap) ∘ BlockPoint.sectorMap s
     plot z ∉ wall ∧
     CalibrationClass.pullFamily plot geometry D z =
-      (SurfaceCalibration.prod (ProductGeometry.pinchedCollar (ToricCorner.thin R 1) z.1.1) (ProductGeometry.pinchedCollar (ToricCorner.thin R 1) z.2.1)).forgetSign
+      (SurfaceCalibration.prod (ProductGeometry.pinchedCollar (ToricCorner.thin R 1) z.1.1)
+        (ProductGeometry.pinchedCollar (ToricCorner.thin R 1) z.2.1)).forgetSign
 
 end Yamabe.Surgery.ArcTorus
 
@@ -67,4 +67,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

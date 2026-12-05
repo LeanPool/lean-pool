@@ -19,7 +19,7 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.Orientation
 
 noncomputable section
 
-namespace OAI.Yamabe
+namespace ExoticFourSphere.Yamabe
 
 open Manifolds TorusCap
 
@@ -38,6 +38,7 @@ structure PairedFillings.Compatible (a : PairedFillings) : Prop where
   left (p : Slope) : a.exteriorOrientation.PreservesOrientation (a.orientation p) (a.glue p).left
   right (p : Slope) : DiskBundle.orient.PreservesOrientation (a.orientation p) (a.glue p).right
   positive_exterior_collar : a.exteriorCollar.Oriented a.exteriorOrientation threeTorusOrientation
-  positive_filling_collar (p : Slope) : (a.glue p).tube.Oriented (a.orientation p) threeTorusOrientation
+  positive_filling_collar (p : Slope) : (a.glue p).tube.Oriented (a.orientation p)
+    threeTorusOrientation
 
-end OAI.Yamabe
+end ExoticFourSphere.Yamabe

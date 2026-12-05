@@ -10,11 +10,9 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.LowModes.Signs
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.ResonanceSupport
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.LowModes.Flag
 
-namespace OAI
-
 /-! Vanishing via strict displacement. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap.LowModeAnalysis
 open Yamabe.Monopole Chambers LowModes
@@ -47,13 +45,12 @@ public theorem lowModeCubic_low_eq_zero {c : Chamber} {t : TorusAngles} {z : Com
 
 end Yamabe.TorusCap.LowModeAnalysis
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! The soft cubic vanishes under flag constraints. -/
 
-set_option autoImplicit false
 
 namespace Yamabe.TorusCap
 open Yamabe.Monopole Chambers
@@ -67,4 +64,4 @@ public theorem lowModeCubic_low_eq_zero {c : Chamber} {t : TorusAngles} {z : Com
 
 end Yamabe.TorusCap
 
-end OAI
+end ExoticFourSphere

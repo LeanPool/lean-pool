@@ -8,14 +8,17 @@ module
 public import LeanPool.ExoticFourSphere.GeometricTopology.Shrinking.Perturbation
 public import Mathlib.Topology.Algebra.Module.Cardinality
 
-namespace OAI
+/-!
+# Shrinking: Radial Compression
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 namespace GeometricTopology.Shrinking
 open Set Function Topology TopologicalSpace Filter Metric
 
-set_option autoImplicit false
 noncomputable section
 variable {X : Type*} [MetricSpace X] {bX U A : Set X} {x : X}
 
@@ -85,7 +88,8 @@ theorem continuous_pin : Continuous (radialCompression a b : E → E) := by
   apply continuous_iff_continuousAt.mpr; intro x
   by_cases g : x = 0
   · subst x; apply continuousAt_id.congr_of_eventuallyEq
-    filter_upwards [ball_mem_nhds (0 : E) d] with x hX using pin_lo d v h (mem_ball_zero_iff.mp hX).le
+    filter_upwards [ball_mem_nhds (0 : E) d] with x hX using pin_lo d v h (mem_ball_zero_iff.mp
+      hX).le
   unfold radialCompression radiusMap; fun_prop (disch := exact norm_ne_zero_iff.mpr g)
 omit [FiniteDimensional ℝ E] in
 theorem image_pin (x : E) (c : ‖x‖ ≤ 1) : ‖radialCompression a b x‖ ≤ b := by
@@ -95,7 +99,8 @@ omit [FiniteDimensional ℝ E] in
 theorem onto {x : E} (c : ‖x‖ ≤ b) : ∃ y : E, ‖y‖ ≤ 1 ∧ radialCompression a b y = x := by
   by_cases m : x = 0; subst x; exact ⟨0, by simp, by simp [radialCompression]⟩
   obtain ⟨t, u, k⟩ := intermediate_value_Icc (show (0 : ℝ) ≤ 1 from zero_le_one)
-    (show ContinuousOn (radiusMap a b) _ from (show Continuous (radiusMap a b) from by unfold radiusMap; fun_prop).continuousOn)
+    (show ContinuousOn (radiusMap a b) _ from (show Continuous (radiusMap a b) from by unfold
+      radiusMap; fun_prop).continuousOn)
     (show ‖x‖ ∈ _ from by rw [high v h, low d v h d.le]; exact ⟨norm_nonneg _, c⟩)
   have f := norm_pos_iff.mpr m
   have g : 0 < t := by
@@ -107,7 +112,8 @@ theorem onto {x : E} (c : ‖x‖ ≤ b) : ∃ y : E, ‖y‖ ≤ 1 ∧ radialCo
 omit [FiniteDimensional ℝ E] in
 theorem inject_pin : Injective (radialCompression a b : E → E) := by
   intro x y k
-  have p := (strictMono_radiusMap v h).injective (((norm_radialCompression (z := x) d v h).symm.trans (congrArg Norm.norm k)).trans
+  have p := (strictMono_radiusMap v h).injective (((norm_radialCompression (z :=
+    x) d v h).symm.trans (congrArg Norm.norm k)).trans
     (norm_radialCompression d v h))
   rw [radialCompression, radialCompression, p] at k
   by_cases T : 0 < ‖y‖
@@ -128,14 +134,16 @@ theorem exists_nestedCompression {x : Ball E} {A U : Set (Ball E)} (hU : U ∈ �
   let cut (x : Ball E) := ‖(F x).val‖
   have c : Continuous cut := by unfold cut; fun_prop
   have W : ∀ d > (0 : ℝ), ∃ b ∈ Ioo 0 d, b ∉ cut '' A := fun d q =>
-    (Set.Countable.dense_compl ℝ (f.image cut)).inter_open_nonempty (Ioo 0 d) isOpen_Ioo (nonempty_Ioo.mpr q)
+    (Set.Countable.dense_compl ℝ (f.image cut)).inter_open_nonempty (Ioo 0 d) isOpen_Ioo
+      (nonempty_Ioo.mpr q)
   obtain ⟨b, rB, vb⟩ := W (min ε 1) (lt_min k zero_lt_one)
   obtain ⟨a, rA, va⟩ := W b rB.1
   have a0 : 0 < a := rA.1
   have h : a < b := rA.2
   have b1 := rB.2.trans_le (min_le_right ..)
   let t (z : Ball E) : Ball E :=
-    ⟨radialCompression a b z.val, mem_closedBall_zero_iff.mpr ((image_pin a0 h b1 z.val (ball_bound z)).trans b1.le)⟩
+    ⟨radialCompression a b z.val, mem_closedBall_zero_iff.mpr ((image_pin a0 h b1 z.val
+      (ball_bound z)).trans b1.le)⟩
   let τ := ⇑p ∘ t ∘ F
   have embed : IsClosedEmbedding τ := (show Continuous τ from p.continuous.comp
     (((continuous_pin a0 h b1).comp continuous_subtype_val).subtype_mk (fun _ => (t _).prop) |>.comp
@@ -165,7 +173,8 @@ theorem exists_nestedCompression {x : Ball E} {A U : Set (Ball E)} (hU : U ∈ �
     exact p.apply_symm_apply z ▸ i v
   let P := bOpen \ D
   have k : IsOpen P := (isOpen_Iio.preimage c).sdiff (isClosed_Iic.preimage c)
-  obtain ⟨θ, R, rQ, W'⟩ := exists_local_perturbation (U := P) (pushes k (sdiff_subset.trans (aperture.trans (W.trans o))))
+  obtain ⟨θ, R, rQ, W'⟩ := exists_local_perturbation (U := P) (pushes k (sdiff_subset.trans
+    (aperture.trans (W.trans o))))
     (f.image τ) f (embed.toIsEmbedding.toIsInducing.isNowhereDense_image s) s
   have T (S : Set (Ball E)) (d : P ⊆ S) (x : Ball E) : θ x ∈ S ↔ x ∈ S :=
     onto_self θ (fun _ h => R _ (notMem_subset d h)) x
@@ -183,8 +192,10 @@ theorem exists_nestedCompression {x : Ball E} {A U : Set (Ball E)} (hU : U ∈ �
     innerClosed_subset := cap
     outerOpen_subset := aperture
     mem_inner := ?_
-    disjoint_outerShell := disjoint_left.mpr (fun z h k => vb ⟨z, k, le_antisymm h.1 (le_of_not_gt h.2)⟩)
-    disjoint_innerShell := disjoint_left.mpr (fun z h k => va ⟨z, k, le_antisymm h.1 (le_of_not_gt h.2)⟩)
+    disjoint_outerShell := disjoint_left.mpr (fun z h k => vb ⟨z, k,
+      le_antisymm h.1 (le_of_not_gt h.2)⟩)
+    disjoint_innerShell := disjoint_left.mpr (fun z h k => va ⟨z, k,
+      le_antisymm h.1 (le_of_not_gt h.2)⟩)
     τ := θ ∘ τ
     embed := θ.isClosedEmbedding.comp embed
     range_compression := ?_
@@ -203,7 +214,8 @@ theorem exists_nestedCompression {x : Ball E} {A U : Set (Ball E)} (hU : U ∈ �
     rw [(strictMono_radiusMap h b1).lt_iff_lt]
     exact ((within_ball (F z)).symm.trans (by simpa [F] using (V (F z)).symm))
   · intro z hD; change θ (τ z) = z
-    rw [show τ z = z from (congrArg p (Subtype.ext (pin_lo a0 h b1 hD))).trans (p.apply_symm_apply _)]
+    rw [show τ z = z from (congrArg p (Subtype.ext (pin_lo a0 h b1 hD))).trans
+      (p.apply_symm_apply _)]
     exact R _ (fun h => h.2 hD)
   · rintro z h1 a'; rw [image_comp] at a'; obtain ⟨y, h, rfl⟩ := a'
     exact rQ y h ((onto_self θ R y).1 h1)
@@ -216,4 +228,4 @@ end GeometricTopology.Shrinking
 
 end
 
-end OAI
+end ExoticFourSphere

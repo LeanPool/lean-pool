@@ -10,14 +10,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Localization.TorusAnnulus
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.DetectionBounds
 import LeanPool.ExoticFourSphere.Yamabe.Localization.SmoothEstimates
 
-namespace OAI
-
 /-!
 Estimates for the coupled exterior and cap problems imply compactness and freeness for the
 boundary problems.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Localization.Seam.PairEstimates
 
@@ -26,7 +24,8 @@ open Filter Topology
 public theorem production {A C L η : ℝ} (eff : Energy.EstimateConstants A C L η) :
     ∀ᶠ ρ in 𝓝[>] (0 : ℝ), ∀ ε > 0, ∀ᶠ R in atTop,
       ∀ s b E e t, Energy.Small η E e t → E ≤ Real.exp (-R) →
-        Surgery s b A C E e t → Holonomy.ExteriorHolonomy s.exteriorOrientation b R s.exteriorCollar → ExteriorConditions s ρ ε := by
+        Surgery s b A C E e t → Holonomy.ExteriorHolonomy s.exteriorOrientation b R
+          s.exteriorCollar → ExteriorConditions s ρ ε := by
   filter_upwards [self_mem_nhdsWithin, safety eff] with ρ pos safe
   intro ε hε
   filter_upwards [safe ε hε] with R ok
@@ -43,11 +42,10 @@ public theorem production {A C L η : ℝ} (eff : Energy.EstimateConstants A C L
 
 end Yamabe.Localization.Seam.PairEstimates
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
-set_option autoImplicit false
 
 open Filter Topology
 
@@ -59,9 +57,10 @@ cap proximity required for the count. -/
 public theorem production {A C L η : ℝ} (eff : Energy.EstimateConstants A C L η) :
     ∀ᶠ ρ in 𝓝[>] (0 : ℝ), ∀ ε > 0, ∀ᶠ R in atTop,
       ∀ s b E e t, Energy.Small η E e t → E ≤ Real.exp (-R) →
-        Surgery s b A C E e t → Holonomy.ExteriorHolonomy s.exteriorOrientation b R s.exteriorCollar → ExteriorConditions s ρ ε :=
+        Surgery s b A C E e t → Holonomy.ExteriorHolonomy s.exteriorOrientation b R
+          s.exteriorCollar → ExteriorConditions s ρ ε :=
   PairEstimates.production eff
 
 end Yamabe.Localization.Seam
 
-end OAI
+end ExoticFourSphere

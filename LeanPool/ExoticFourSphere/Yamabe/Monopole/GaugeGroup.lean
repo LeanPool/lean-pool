@@ -8,7 +8,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeQuotients
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuotientCharts
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeSmooth
 
-namespace OAI
+/-!
+# Monopole: Gauge Group
+-/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -55,7 +59,8 @@ def circle : Circle →G GaugeGroup := proj.comp CoveringGaugeGroup.circleG
 def node (i : Fin 3) : Sp1 →G GaugeGroup := proj.comp (CoveringGaugeGroup.inclG i)
 
 @[simp] theorem proj_circle (a : Circle) : proj (CoveringGaugeGroup.circle a) = circle a := by rfl
-@[simp] theorem proj_incl (i : Fin 3) (a : Sp1) : proj (CoveringGaugeGroup.incl i a) = node i a := by rfl
+@[simp] theorem proj_incl (i : Fin 3) (a : Sp1) : proj (CoveringGaugeGroup.incl i a) = node i a
+  := by rfl
 
 theorem commute_circle (x : GaugeGroup) (a : Circle) : Commute x (circle a) := by
   induction x using ind with | proj x => exact (CoveringGaugeGroup.commute_circle x a).map proj
@@ -72,7 +77,8 @@ theorem circle_injective : Injective circle := by
 theorem circle_ne_z (a : Circle) : circle a ≠ z := by
   intro ha
   have h : proj (CoveringGaugeGroup.circle a * zLift) = 1 := by simp [ha]
-  let e (i : Fin 3) (u : CoveringGaugeGroup) (hu : CoveringGaugeGroup.circle a * zLift = u) := congrArg (CoveringGaugeGroup.pr i) hu
+  let e (i : Fin 3) (u : CoveringGaugeGroup) (hu : CoveringGaugeGroup.circle a * zLift = u) :=
+    congrArg (CoveringGaugeGroup.pr i) hu
   apply minus
   rcases (proj_eq_one _).mp h with h|h|h|h
   · simpa [zLift] using e 0 _ h
@@ -134,9 +140,11 @@ def dSq : GaugeGroup →G Circle :=
     CoveringGaugeGroup.lastG.smooth.gpow 2⟩
   lift f (by change (-1 : Circle)^2 = 1; simp) (by change (1 : Circle)^2 = 1; simp)
 
-@[simp] theorem dSq_proj (x : CoveringGaugeGroup) : dSq (proj x) = CoveringGaugeGroup.last x ^ 2 := by
+@[simp] theorem dSq_proj (x : CoveringGaugeGroup) : dSq (proj x) = CoveringGaugeGroup.last x ^ 2
+  := by
   simp [dSq]; rfl
-@[simp] theorem dSq_circle (x : Circle) : dSq (circle x) = x ^ 2 := dSq_proj (CoveringGaugeGroup.circle x)
+@[simp] theorem dSq_circle (x : Circle) : dSq (circle x) = x ^ 2 :=
+  dSq_proj (CoveringGaugeGroup.circle x)
 @[simp] theorem dSq_node (i : Fin 3) (x : Sp1) : dSq (node i x) = 1 := by
   rw [← proj_incl, dSq_proj, CoveringGaugeGroup.last_incl, one_pow]
 @[simp] theorem dSq_z : dSq z = 1 := by
@@ -219,7 +227,8 @@ theorem smooth_conj : Smooth ⊤ (fun p : AdjointGaugeGroup × GaugeGroup => con
     simp only [conj_proj]
     exact ((smooth_fst.gmul smooth_snd).gmul smooth_fst.ginv))
 
-theorem proj_conj (x : AdjointGaugeGroup) (y : GaugeGroup) : proj (conj x y) = x * proj y * x⁻¹ := by
+theorem proj_conj (x : AdjointGaugeGroup) (y : GaugeGroup) : proj (conj x y) = x * proj y * x⁻¹
+  := by
   induction x using ind with | proj x => simp
 
 end AdjointGaugeGroup
@@ -239,4 +248,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

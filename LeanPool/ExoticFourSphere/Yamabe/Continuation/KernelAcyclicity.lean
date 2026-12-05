@@ -13,11 +13,9 @@ public import Mathlib.Topology.Metrizable.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Continuation.GroupPeriodicity
 import LeanPool.ExoticFourSphere.Yamabe.Continuation.VanishingCriterion
 
-namespace OAI
-
 /-! Acyclicity of the kernel of a locally split map. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Continuation.RationalCohomology
 
@@ -35,4 +33,4 @@ public theorem acyclic_ker {E G : Type}
 
 end Yamabe.Continuation.RationalCohomology
 
-end OAI
+end ExoticFourSphere

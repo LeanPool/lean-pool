@@ -8,14 +8,14 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Model
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SpaceLocalDiffeomorphism
 
-namespace OAI
-
 /-!
 # Manifolds with boundary
 
 `[RegularModel X n] [Unparameterized X] [HasBoundaryCharts X n]` means an ordinary C^n manifold
 with (possibly empty) boundary. Compare `[Full X]`.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -34,4 +34,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

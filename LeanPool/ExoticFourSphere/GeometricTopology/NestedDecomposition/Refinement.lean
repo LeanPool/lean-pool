@@ -8,13 +8,18 @@ module
 public import LeanPool.ExoticFourSphere.GeometricTopology.InvarianceOfDomain.NestedLimit
 public import LeanPool.ExoticFourSphere.GeometricTopology.NestedDecomposition.Relative
 
-namespace OAI
+/-!
+# Nested Decomposition: Refinement
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 namespace GeometricTopology.NestedDecomposition
-open Set Function Topology TopologicalSpace Metric Filter _root_.OAI.GeometricTopology.Shrinking InvarianceOfDomain
-set_option autoImplicit false
+open Set Function Topology TopologicalSpace Metric Filter
+  _root_.ExoticFourSphere.GeometricTopology.Shrinking
+  InvarianceOfDomain
 noncomputable section
 variable {X Y : Type} [MetricSpace X] [CompactSpace X] [MetricSpace Y] [CompactSpace Y]
     {D : ℕ → Type} [∀ n, Finite (D n)] {L : ∀ n, D (n+1) → D n}
@@ -22,7 +27,8 @@ variable {X Y : Type} [MetricSpace X] [CompactSpace X] [MetricSpace Y] [CompactS
 /-- Abstract point set data for threads approaching an endpoint inside a collection of
 auxiliary 4-balls. In the standard model side of the design these are allowed to be
 solid tori times intervals, instead. -/
-structure ShrinkingCover (s : ℕ → Set X) (c : ∀ n, D n → Set X) (L : ∀ n, D (n+1) → D n) : Prop where
+structure ShrinkingCover (s : ℕ → Set X) (c : ∀ n, D n → Set X) (L : ∀ n, D (n+1) → D n)
+  : Prop where
   monotone : Monotone s
   closed (n i) : IsClosed (c n i)
   nested (n i) : c (n+1) i ⊆ c n (L n i)
@@ -41,7 +47,8 @@ lemma unions_antitone : Antitone (fun n => ⋃ i, c n i) := antitone_nat_of_succ
 omit [CompactSpace X] [∀ (n : ℕ), Finite (D n)] in
 theorem disjoint_limit : Disjoint (⋃ n, s n) (NestedBalls.limit c) :=
     disjoint_iUnion_left.mpr (fun n => disjoint_left.mpr
-  (fun x h k => by obtain ⟨i, t⟩ := mem_iUnion.mp (mem_iInter.mp k (n+1)); exact disjoint_left.mp (p.avoids_previous n i) h t))
+  (fun x h k => by obtain ⟨i, t⟩ := mem_iUnion.mp (mem_iInter.mp k (n+1)); exact
+    disjoint_left.mp (p.avoids_previous n i) h t))
 
 omit [CompactSpace X] [∀ (n : ℕ), Finite (D n)] in
 theorem limit_subset_closure : NestedBalls.limit c ⊆ closure (⋃ n, s n) := by
@@ -77,7 +84,8 @@ structure CompatibleRefinements (s : ℕ → Set X) (c : ∀ n, D n → Set X) (
   graph_subset (n) : (p (n+1)).graph ⊆ (p n).graph ∪ ⋃ i, c n i ×ˢ d n i
 
 namespace CompatibleRefinements
-variable {c : ∀ n, D n → Set X} {d : ∀ n, D n → Set Y} {s : ℕ → Set X} {v : ℕ → Set Y} {p : ∀ n, CompactGraph (s n) (v n)}
+variable {c : ∀ n, D n → Set X} {d : ∀ n, D n → Set Y} {s : ℕ → Set X} {v : ℕ → Set Y} {p : ∀ n,
+  CompactGraph (s n) (v n)}
     (t : CompatibleRefinements s c v d L p)
 include t
 
@@ -86,10 +94,12 @@ lemma graph_container (n) : closure (⋃ i, (p i).graph) ⊆ (p n).graph ∪ ⋃
   have M : Monotone (fun n => (p n).graph) := monotone_nat_of_le_succ t.extends_graph
   let V (n) := (p n).graph ∪ ⋃ i, c n i ×ˢ d n i
   have h : Antitone V := antitone_nat_of_succ_le (fun n => union_subset (t.graph_subset n)
-    (Subset.trans (iUnion_subset (fun i => (prod_mono (t.model.nested n i) (t.ambient.nested n i)).trans (subset_iUnion (fun i => c n i ×ˢ d n i) (L n i)))) subset_union_right))
+    (Subset.trans (iUnion_subset (fun i => (prod_mono (t.model.nested n i) (t.ambient.nested n
+      i)).trans (subset_iUnion (fun i => c n i ×ˢ d n i) (L n i)))) subset_union_right))
   refine closure_minimal (iUnion_subset (fun i =>?_)) ((p n).compact.isClosed.union
     (isClosed_iUnion_of_finite fun i => (t.model.closed n i).prod (t.ambient.closed n i)))
-  rcases le_total i n with a|a; exact (M a).trans subset_union_left; exact subset_union_left.trans (h a)
+  rcases le_total i n with a|a; exact (M a).trans subset_union_left; exact
+    subset_union_left.trans (h a)
 
 omit [CompactSpace X] [CompactSpace Y] in
 lemma mem_limits {x : X×Y} (h : x ∈ closure (⋃ i, (p i).graph)) (e : ∀ i, x ∉ (p i).graph) :
@@ -105,7 +115,8 @@ theorem exists_right (x : X) : x ∈ closure (⋃ i, s i) ↔ ∃ y : Y, (x, y) 
     have h : Prod.fst '' (⋃ i, (p i).graph) = ⋃ i, s i := by
       rw [image_iUnion]; congr; ext i x
       simp [mem_image, CompactGraph.graph, (p i).source_iff]
-    rw [← h]; exact Subset.antisymm (continuous_fst.isClosedMap.closure_image_subset _) (image_closure_subset_closure_image continuous_fst)
+    rw [← h]; exact Subset.antisymm (continuous_fst.isClosedMap.closure_image_subset _)
+      (image_closure_subset_closure_image continuous_fst)
   rw [c]; simp [mem_image] -- may not see x=
 
 omit [CompactSpace X] [CompactSpace Y] [∀ (n : ℕ), Finite (D n)] in
@@ -113,7 +124,8 @@ lemma reverse : CompatibleRefinements v d s c L (fun i => (p i).symm) :=
  { model := t.ambient
    ambient := t.model
    extends_graph := fun i x h => t.extends_graph i (show x.swap ∈ (p i).graph from h)
-   graph_subset := fun i x h => (t.graph_subset i (show x.swap ∈ (p (i+1)).graph from h)).imp id (fun u => by
+   graph_subset := fun i x h => (t.graph_subset i (show x.swap ∈ (p (i+1)).graph from h)).imp id
+     (fun u => by
      obtain ⟨i, d⟩ := mem_iUnion.mp u; exact mem_iUnion.mpr ⟨i, d.2, d.1⟩) }
 
 omit t [CompactSpace X] [CompactSpace Y] in
@@ -130,25 +142,31 @@ theorem unique_right {x : X} {y y' : Y} (h : (x, y) ∈ closure (⋃ i, (p i).gr
       by_contra! i; exact disjoint_left.mp t.model.disjoint_limit a (t.mem_limits h i).1
     obtain ⟨i, v⟩ := H y h; obtain ⟨j, w⟩ := H y' f
     exact (p (max i j)).unique_right (x := x) (y := y) (y' := y')
-      (monotone_nat_of_le_succ (f := fun n => (p n).graph) t.extends_graph (le_max_left i j) (show (x, y) ∈ _ from v))
-      (monotone_nat_of_le_succ (f := fun n => (p n).graph) t.extends_graph (le_max_right i j) (show (x, y') ∈ _ from w))
+      (monotone_nat_of_le_succ (f := fun n => (p n).graph) t.extends_graph (le_max_left i j)
+        (show (x, y) ∈ _ from v))
+      (monotone_nat_of_le_succ (f := fun n => (p n).graph) t.extends_graph (le_max_right i j)
+        (show (x, y') ∈ _ from w))
   by_contra v
   obtain ⟨n, i⟩ := (t.ambient.shrink _ (dist_pos.mpr v)).exists
   obtain ⟨u, z⟩ := mem_iUnion.mp ((t.graph_container n h).resolve_left
     (fun k => a (mem_iUnion.mpr ⟨n, (p n).mem_source (show (p n).rel x y from k)⟩)))
   obtain ⟨w, k⟩ := mem_iUnion.mp ((t.graph_container n f).resolve_left
     (fun k => a (mem_iUnion.mpr ⟨n, (p n).mem_source (show (p n).rel x y' from k)⟩)))
-  obtain rfl : u = w := Classical.byContradiction (fun e => disjoint_left.mp (t.model.disjoint n e) z.1 k.1)
+  obtain rfl : u = w := Classical.byContradiction (fun e => disjoint_left.mp (t.model.disjoint n
+    e) z.1 k.1)
   exact lt_irrefl _ (show dist y y' < _ from i u _ z.2 _ k.2)
 
 def limitGraph : CompactGraph (closure (⋃ i, s i)) (closure (⋃ i, v i)) where
   rel x y := (x, y) ∈ closure (⋃ i, (p i).graph)
   compact := isClosed_closure.isCompact
   source_iff := (exists_right (p := p) _).symm
-  target_iff := by intro x; rw [exists_right (p := fun i => (p i).symm)]; exact exists_congr fun a => (mem_swapped_graph (x := (a, x))).symm
-  injective_iff := fun h k => ⟨by rintro rfl; exact t.unique_right h k, by rintro rfl; exact t.reverse.unique_right (mem_swapped_graph.mpr h) (mem_swapped_graph.mpr k)⟩
+  target_iff := by intro x; rw [exists_right (p := fun i => (p i).symm)]; exact exists_congr fun
+    a => (mem_swapped_graph (x := (a, x))).symm
+  injective_iff := fun h k => ⟨by rintro rfl; exact t.unique_right h k,
+    by rintro rfl; exact t.reverse.unique_right (mem_swapped_graph.mpr h) (mem_swapped_graph.mpr k)⟩
 
-lemma extends_each (n : ℕ) : t.limitGraph.Enlarges (p n) := fun _a i => subset_closure (s :=⋃ n, (p n).graph) ((subset_iUnion (fun n => (p n).graph) n) i)
+lemma extends_each (n : ℕ) : t.limitGraph.Enlarges (p n) := fun _a i => subset_closure (s :=⋃ n,
+  (p n).graph) ((subset_iUnion (fun n => (p n).graph) n) i)
 
 lemma matches_limits : t.limitGraph.Matches (NestedBalls.limit c) (NestedBalls.limit d) := by
   intro x y h; by_cases d0 : ∃ n, (p n).rel x y
@@ -170,4 +188,4 @@ end GeometricTopology.NestedDecomposition
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Chambers.Labels
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusTorsion
 
-namespace OAI
-
 /-!
 # Arithmetic properties of labels: grid membership and matter non-resonance
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap.Chambers
 open Yamabe.Monopole
@@ -163,4 +163,4 @@ public theorem roots_active₃ : active₃.roots = ∅ := by
 
 end Yamabe.TorusCap.Chambers
 
-end OAI
+end ExoticFourSphere

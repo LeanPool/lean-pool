@@ -18,8 +18,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.Families
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Convergence
 
-namespace OAI
-
 /-!
 # Guard proofs
 
@@ -28,7 +26,7 @@ with global zeroth-order spinor regularity, using independent parameters
 for the equation and spinor and then restricting to a diagonal.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Localization.Energy.OrbitDistance
 open Manifolds Monopole
@@ -47,7 +45,8 @@ public theorem regularOrbitIntegral_act (b : HybridGeometry X) (q : Equation X)
   have eq : regularOrbitDensity b q (B.act B' g z) = regularOrbitDensity b q z := by
     funext x
     change
-      b.energyCutoff x * ((b.kahlerData x).distRegularOrbit (q.solderForm x) (SpinGaugeGroup.pos (g x) (z.v x))) ^ 2 =
+      b.energyCutoff x * ((b.kahlerData x).distRegularOrbit (q.solderForm x) (SpinGaugeGroup.pos
+        (g x) (z.v x))) ^ 2 =
       b.energyCutoff x * ((b.kahlerData x).distRegularOrbit (q.solderForm x) (z.v x)) ^ 2
     rw [TwistedAlmostKahler.distRegularOrbit_vertical _ _ (hg x)]
   rw [regularOrbitIntegral, regularOrbitIntegral, eq]
@@ -56,7 +55,8 @@ omit [FiniteDimensional ℝ E] [T2Space X] [SecondCountableTopology X] [LocallyC
     [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
 public theorem regularOrbitIntegral_eq_zero {b : HybridGeometry X} {q : Equation X}
     {z : Configuration X}
-    (h : ∀ x, (b.kahlerData x).distRegularOrbit (q.solderForm x) (z.v x) = 0) : regularOrbitIntegral b q z = 0 := by
+    (h : ∀ x, (b.kahlerData x).distRegularOrbit (q.solderForm x) (z.v x) = 0)
+      : regularOrbitIntegral b q z = 0 := by
   simp [regularOrbitIntegral, regularOrbitDensity, h]
 
 section
@@ -64,7 +64,8 @@ section
 venues Y F
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [MeasurableSpace Y] [T2Space Y]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤]
+      [MeasurableSpace Y] [T2Space Y]
     [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y]
     [FiniteDimensional ℝ F] [RegularModel Y ⊤] in
 public theorem regularOrbitDensity_matches
@@ -103,7 +104,8 @@ public theorem continuousAt_regularOrbitIntegral {b : Y → HybridGeometry X} {q
     (hB : B.Regular ⊤)
     {f : T → Y} {z : T → Configuration X} {i : T}
     (hf : Continuous f)
-    (hz : ∀ x, (B.positiveSpinors.pull Prod.snd).SmoothSectionAt 0 (fun p => (z p.1).v p.2) (i, x)) :
+    (hz : ∀ x, (B.positiveSpinors.pull Prod.snd).SmoothSectionAt 0 (fun p => (z p.1).v p.2) (i,
+      x)) :
     ContinuousAt (fun t => regularOrbitIntegral (b (f t)) (q (f t)) (z t)) i := by
   apply decouple (fun y t => regularOrbitIntegral (b y) (q y) (z t))
     (hB.positiveSpinors.of_le le_top) hf hz
@@ -125,16 +127,18 @@ public theorem continuousAt_regularOrbitIntegral_fixed {b : HybridGeometry X} {q
     (ho : q.solderForm.orient = o) (hg : q.metric = b.g)
     (hB : B.Regular ⊤)
     {z : T → Configuration X} {i : T}
-    (hz : ∀ x, (B.positiveSpinors.pull Prod.snd).SmoothSectionAt 0 (fun p => (z p.1).v p.2) (i, x)) :
+    (hz : ∀ x, (B.positiveSpinors.pull Prod.snd).SmoothSectionAt 0 (fun p => (z p.1).v p.2) (i,
+      x)) :
     ContinuousAt (fun t => regularOrbitIntegral b q (z t)) i :=
-  continuousAt_regularOrbitIntegral (z := z) hb.const (hq.regularFamily_aux hB.rotationBundle) (fun _ => ho)
+  continuousAt_regularOrbitIntegral (z := z) hb.const (hq.regularFamily_aux hB.rotationBundle)
+    (fun _ => ho)
     (fun _ => hg) hB continuous_id hz
 
 end Yamabe.Localization.Energy.OrbitDistance
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Properties of the integral guard
@@ -142,7 +146,6 @@ namespace OAI
 Families only need continuous spinor dependence (`SmoothSectionAt 0`).
 -/
 
-set_option autoImplicit false
 
 namespace Yamabe.Localization.Energy
 open Manifolds Monopole
@@ -164,7 +167,8 @@ omit [FiniteDimensional ℝ E] [T2Space X] [SecondCountableTopology X] [LocallyC
     [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
 public theorem regularOrbitIntegral_eq_zero {b : HybridGeometry X} {q : Equation X}
     {z : Configuration X}
-    (h : ∀ x, (b.kahlerData x).distRegularOrbit (q.solderForm x) (z.v x) = 0) : regularOrbitIntegral b q z = 0 :=
+    (h : ∀ x, (b.kahlerData x).distRegularOrbit (q.solderForm x) (z.v x) = 0)
+      : regularOrbitIntegral b q z = 0 :=
   OrbitDistance.regularOrbitIntegral_eq_zero (b := b) (q := q) (z := z) h
 
 section
@@ -172,7 +176,8 @@ section
 venues Y F
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ F]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤]
+      [FiniteDimensional ℝ F]
     [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y]
     [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤] in
 public theorem regularOrbitDensity_matches
@@ -202,7 +207,8 @@ public theorem continuousAt_regularOrbitIntegral {b : Y → HybridGeometry X} {q
     (hB : B.Regular ⊤)
     {f : T → Y} {z : T → Configuration X} {i : T}
     (hf : Continuous f)
-    (hz : ∀ x, (B.positiveSpinors.pull Prod.snd).SmoothSectionAt 0 (fun p => (z p.1).v p.2) (i, x)) :
+    (hz : ∀ x, (B.positiveSpinors.pull Prod.snd).SmoothSectionAt 0 (fun p => (z p.1).v p.2) (i,
+      x)) :
     ContinuousAt (fun t => regularOrbitIntegral (b (f t)) (q (f t)) (z t)) i :=
   OrbitDistance.continuousAt_regularOrbitIntegral (B := B) (z := z) hb hq ho hg hB hf hz
 
@@ -211,10 +217,11 @@ public theorem continuousAt_regularOrbitIntegral_fixed {b : HybridGeometry X} {q
     (ho : q.solderForm.orient = o) (hg : q.metric = b.g)
     (hB : B.Regular ⊤)
     {z : T → Configuration X} {i : T}
-    (hz : ∀ x, (B.positiveSpinors.pull Prod.snd).SmoothSectionAt 0 (fun p => (z p.1).v p.2) (i, x)) :
+    (hz : ∀ x, (B.positiveSpinors.pull Prod.snd).SmoothSectionAt 0 (fun p => (z p.1).v p.2) (i,
+      x)) :
     ContinuousAt (fun t => regularOrbitIntegral b q (z t)) i :=
   OrbitDistance.continuousAt_regularOrbitIntegral_fixed (B := B) (z := z) hb hq ho hg hB hz
 
 end Yamabe.Localization.Energy
 
-end OAI
+end ExoticFourSphere

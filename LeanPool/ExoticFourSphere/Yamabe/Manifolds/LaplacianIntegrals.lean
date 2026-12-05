@@ -11,11 +11,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.LaplacianMusical
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Bundle
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 
-namespace OAI
-
 /-!
 # Vanishing integrals
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -57,4 +57,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

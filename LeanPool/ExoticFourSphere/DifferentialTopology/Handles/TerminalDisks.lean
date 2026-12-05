@@ -8,21 +8,21 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.SeparateTowers
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.AccessibleNeighborhoods
 
-namespace OAI
+/-! Systems having generic terminal disks. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Systems having generic terminal disks. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
 lemma framedDisk_edges {J : Type} {d : J → ambientSelfMap} {V : Set complexTwoSpace}
     (a :∀ i, Disjoint (d i '' attachingCircle) V) : BoundaryOutside d univ V := fun p x h =>
-  lt_of_le_of_ne (mem_closedUnitDisk_iff.mp x.2) fun e => disjoint_right.mp (a p.1) h ⟨_, boundary_subset_attachingCircle (mem_unitCircleSet.mpr e), rfl⟩
+  lt_of_le_of_ne (mem_closedUnitDisk_iff.mp x.2) fun e => disjoint_right.mp (a p.1) h ⟨_,
+    boundary_subset_attachingCircle (mem_unitCircleSet.mpr e), rfl⟩
 
 lemma PreservesBoundaryCollars.fin {J : Type}[Finite J] {d : J → ambientSelfMap}
     {V : Set complexTwoSpace} {r : ℝ}
@@ -31,7 +31,8 @@ lemma PreservesBoundaryCollars.fin {J : Type}[Finite J] {d : J → ambientSelfMa
     (a : GenericDiskFamily d univ V) :
    (doublePointLocus d univ ∩ V).Finite := by
  let A :=⋃j, diskMap (d j) '' closedDisk r
- have y : closedDisk r ⊆ closedUnitDisk := fun _ m => mem_closedUnitDisk_iff.mpr ((closedDisk_mem.mp m).trans v.le)
+ have y : closedDisk r ⊆ closedUnitDisk := fun _ m => mem_closedUnitDisk_iff.mpr
+   ((closedDisk_mem.mp m).trans v.le)
  have k : IsCompact A := isCompact_iUnion fun j => (isCompact_closedDisk r).image_of_continuousOn
     ((a.continuousOn_diskMap (mem_univ j)).mono y)
  have e : A ⊆ V := iUnion_subset fun j => image_subset_iff.mpr fun _ m => (p j).image _
@@ -40,7 +41,8 @@ lemma PreservesBoundaryCollars.fin {J : Type}[Finite J] {d : J → ambientSelfMa
  rintro x ⟨m, h⟩
  refine ⟨m,?_⟩
  by_contra n
- have l :∀ p ∈ diskParameters (univ : Set J), evaluateDiskFamily d p = x → p ∈ boundaryParameters J r := by
+ have l :∀ p ∈ diskParameters (univ : Set J), evaluateDiskFamily d p = x →
+   p ∈ boundaryParameters J r := by
     intro p j v
 
     refine ⟨trivial, (lt_of_not_ge (show ¬‖p.2‖ ≤ r from ?_)).le, mem_closedUnitDisk_iff.mp j.2⟩
@@ -73,7 +75,8 @@ variable {d h : G.Terminal → ambientSelfMap} (b : G.TerminalDisks d)
 include b
 
 lemma edges : BoundaryOutside d univ (V\G.support) := framedDisk_edges fun j =>
-  (b.boundaryMatches j).image_attachingCircle_eq.symm ▸ disjoint_left.mpr fun _ x y => y.2 <| G.outlet_subset _ x
+  (b.boundaryMatches j).image_attachingCircle_eq.symm ▸ disjoint_left.mpr fun _ x y =>
+    y.2 <| G.outlet_subset _ x
 
 lemma fin [Finite I] : (G.crossingLocus d).Finite := by
  obtain ⟨_, y, w⟩ := ((intact_eventually (V := V\G.support) b.boundaryMatches b.disjoint.face
@@ -84,7 +87,8 @@ lemma fin [Finite I] : (G.crossingLocus d).Finite := by
 lemma iff {p : G.Terminal× ℂ} (m : p ∈ diskParameters univ) :
    evaluateDiskFamily d p ∈ V\G.support ↔ ‖p.2‖<1 := ⟨b.edges _ m, (b.framed p.1).image p.2⟩
 lemma rim {j : G.Terminal} {x : ℂ} (h :‖x‖= 1) : diskMap (d j) x ∈ (G.terminalBoundary j).support :=
-   (((b.boundaryMatches j).eqOn_attachingCircle (boundary_subset_attachingCircle (mem_unitCircleSet.mpr h))).symm ▸
+   (((b.boundaryMatches j).eqOn_attachingCircle (boundary_subset_attachingCircle
+     (mem_unitCircleSet.mpr h))).symm ▸
     mem_image_of_mem _ (boundary_subset_attachingCircle (mem_unitCircleSet.mpr h)) : d j (x, 0) ∈ _)
 lemma sub : diskImages d univ ⊆ V := by
    rintro _ ⟨p, x, rfl⟩
@@ -109,7 +113,8 @@ lemma update
    have e : diskParameters univ (j, x.val) := ⟨trivial, circle_mem_closedDisk x⟩
    exact t.fixedOutside _ e
       (mt (fun w => (b.iff e).mp (u w)) (by simp))
- refine ⟨b.disjoint, t.extend_genericity b.genericDisks q, fun j => (s j).trans (b.boundaryMatches j),?_⟩
+ refine ⟨b.disjoint, t.extend_genericity b.genericDisks q, fun j =>
+   (s j).trans (b.boundaryMatches j),?_⟩
  intro j
  constructor
  · rintro ⟨z, _⟩ ⟨m, rfl⟩
@@ -124,13 +129,15 @@ lemma update
 lemma trivialBoundaryTransport (j : G.Terminal) : TrivialBoundaryTransport (diskImages d univ)
     (G.terminalBoundary j).circle := by
  rw[FramedCircle.circle,←(b.boundaryMatches j).circleParam_eq]
- exact show TrivialBoundaryTransport _ (restrictedFamily (diskMap (d j))) from TrivialBoundaryTransport.of_disk_restriction
+ exact show TrivialBoundaryTransport _ (restrictedFamily (diskMap (d j))) from
+   TrivialBoundaryTransport.of_disk_restriction
     (fun x m => ⟨(j, x), ⟨trivial, m⟩, rfl⟩) (b.genericDisks.continuousOn_diskMap (mem_univ _))
 
 lemma inlet_trivialBoundaryTransport (i : I) : TrivialBoundaryTransport (G.cappedSupport d)
     (G i).collar.boundary.circle := by
  rw[←(G i).sameBoundary.circle_eq]
- exact (G i).admissible.trivialBoundaryTransport (((G i).tower.attachingCircles_in.trans (G i).image).trans
+ exact (G i).admissible.trivialBoundaryTransport (((G i).tower.attachingCircles_in.trans (G
+   i).image).trans
     ((G.wall i).trans subset_union_left))
     (fun j => (b.trivialBoundaryTransport ⟨i, j⟩).mono subset_union_right)
 end TerminalDisks
@@ -152,10 +159,12 @@ lemma PairwiseDisjoint.complete [Finite I]
         (nhdsWithin_le_nhds (s := Iio 1)) |>.and self_mem_nhdsWithin).exists
  obtain ⟨d, j, s, m⟩ := w.perturb i e o f
  have h k : SameBoundaryGerm (d k) (G.terminalBoundary k).chart := (s k).trans (y k)
- have q :∀ p ∈ diskParameters univ,‖p.2‖<1 → evaluateDiskFamily d p ∈ U := fun p _ => (m p.1).image _
+ have q :∀ p ∈ diskParameters univ,‖p.2‖<1 → evaluateDiskFamily d p ∈ U := fun p _ =>
+   (m p.1).image _
  have r : BoundaryOutside d univ (V\G.support) := framedDisk_edges fun i =>
     (h i).image_attachingCircle_eq.symm ▸ disjoint_left.mpr fun _ x y => y.2 <| G.outlet_subset _ x
- refine ⟨d, ⟨a, ⟨j.localDiffeoAt, fun {_ _} x y z v => j.doublePoints x y z (q _ x (r _ x v))⟩, h, fun i =>
+ refine ⟨d, ⟨a, ⟨j.localDiffeoAt, fun {_ _} x y z v => j.doublePoints x y z (q _ x (r _ x v))⟩,
+   h, fun i =>
     ⟨(m i).localDiffeoAt, fun _ t => u <| (m i).image _ t⟩⟩, q⟩
 
 end TowerFamily
@@ -166,4 +175,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

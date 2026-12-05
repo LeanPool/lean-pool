@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.PartitionOfUnity
 public import Mathlib.Analysis.Convex.PartitionOfUnity
 
-namespace OAI
-
 /-!
 # Locally finite sums, localization and convex constraints
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -160,4 +160,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -11,16 +11,19 @@ import Mathlib.Analysis.SpecialFunctions.Exponential
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.GeneralLinear
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Exponential
 
-namespace OAI
-
 /-!
 # Differentiating representations
 
-* `SmoothGroupHom.hasFDerivAt_expGL`, `SmoothGroupHom.hasDerivAt_expGL`: differentiate in exponential directions.
-* `SmoothGroupHom.dLie_link`, `SmoothGroupHom.dLie_link₂`: linear / bilinear equivariance implies infinitesimal
+* `SmoothGroupHom.hasFDerivAt_expGL`, `SmoothGroupHom.hasDerivAt_expGL`: differentiate in
+exponential directions.
+* `SmoothGroupHom.dLie_link`, `SmoothGroupHom.dLie_link₂`: linear / bilinear equivariance
+implies infinitesimal
   equivariance.
-* Formulas for `dLie` of the constructions from `OAI.Yamabe.Manifolds.SmoothGroupHom.Representation`.
+* Formulas for `dLie` of the constructions from
+`ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.Representation`.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -121,4 +124,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

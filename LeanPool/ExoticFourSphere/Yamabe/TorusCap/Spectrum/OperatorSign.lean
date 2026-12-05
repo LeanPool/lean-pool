@@ -5,11 +5,10 @@ Authors: OpenAI
 -/
 module
 
+import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
 public import LeanPool.ExoticFourSphere.Yamabe.Index.ModuloCompact
 public import Mathlib.Analysis.Analytic.Binomial
 public import Mathlib.Analysis.InnerProductSpace.Spectrum
-
-namespace OAI
 
 /-!
 # Analytic sign for operators
@@ -18,6 +17,8 @@ Power-series construction of the sign near an invertible symmetric bounded
 operator on a real Hilbert space. Functionality needed here: analyticity in
 operator norm, effect on eigenvectors, and behavior modulo compact maps.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -114,7 +115,8 @@ lemma signNear_eigen {A : EndE} (hA : ‖A ^ 2 - 1‖ < 1)
     rw [ContinuousLinearMap.apply_apply, smul_apply, pw, smul_smul, smul_eq_mul]
   rw [signNear, mul_apply_eq_comp, h, absInv_real hμ, map_smul, hx, smul_smul]
   rcases hμ0.lt_or_gt with hlt | hgt
-  · rw [ite_eq_right hlt.not_gt, abs_of_neg hlt, inv_neg, neg_mul, inv_mul_cancel₀ hμ0, neg_one_smul]
+  · rw [ite_eq_right hlt.not_gt, abs_of_neg hlt, inv_neg, neg_mul, inv_mul_cancel₀ hμ0,
+    neg_one_smul]
   · rw [ite_eq_left hgt, abs_of_pos hgt, inv_mul_cancel₀ hμ0, one_smul]
 
 omit [CompleteSpace E] in
@@ -268,4 +270,4 @@ end Yamabe.TorusCap.Spectrum
 
 end
 
-end OAI
+end ExoticFourSphere

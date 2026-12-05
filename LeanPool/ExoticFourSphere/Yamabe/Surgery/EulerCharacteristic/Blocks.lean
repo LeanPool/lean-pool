@@ -12,8 +12,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockPoint.SeamStep
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalCharts
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.EulerCharacteristic.Pants
 
-namespace OAI
-
 /-!
 # Computing the Euler characteristic by attaching quotient strata
 
@@ -27,7 +25,7 @@ The fiber theorems let us check the separation required for attachments. In
 particular `EulerValuation.image` permits precisely the behavior we have along frontiers.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -94,7 +92,8 @@ lemma corners_eulerValuation : EulerValuation corners 0 := by
     rw [corner_eq, corner_eq, blockMap_sector_eq_iff (pad_core _) (pad_core _),
       DevelopedSector.fan_first, DevelopedSector.fan_first] at h
     exact hij h.1
-  simpa only [corners, Finset.sum_const_zero] using EulerValuation.iUnion _ _ corner_eulerValuation sep
+  simpa only [corners, Finset.sum_const_zero] using EulerValuation.iUnion _ _
+    corner_eulerValuation sep
 
 lemma mem_corners (s : Sector) (z : CornerCoord) (hz : z.OnCore) :
     blockMap (sectorMap s z) ∈ corners := by
@@ -143,7 +142,8 @@ lemma singles_eulerValuation : EulerValuation singles 0 := by
     intro z hz hz'
     exact hij (firstFace_unique (closure_minimal (firstSingle_subset _) (isClosed_firstFace _) hz)
       (firstSingle_subset _ hz'))
-  simpa only [singles, Finset.sum_const_zero] using EulerValuation.iUnion _ _ firstSingle_eulerValuation sep
+  simpa only [singles, Finset.sum_const_zero] using EulerValuation.iUnion _ _
+    firstSingle_eulerValuation sep
 
 lemma singleton_fiber {x y : BlockPoint} {e : Seam} (hx : x ∈ singles) (hy : y ∈ firstFace e)
     (he : blockMap x = blockMap y) : x = y := by
@@ -233,4 +233,4 @@ end Yamabe.Surgery.EulerCharacteristic
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -11,11 +11,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 import Mathlib.Topology.TietzeExtension
 import Mathlib.Geometry.Manifold.SmoothApprox
 
-namespace OAI
-
 /-!
 Convert continuous homotopy to smooth homotopy for maps into the quaternion sphere.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Monopole.Sp1
@@ -38,15 +38,16 @@ private theorem approx (hi : IsClosedEmbedding i) (si : Smooth n i)
   obtain ⟨g, hg⟩ := f.exists_extension' (e.prodMap hi)
   obtain ⟨k, sk, w, -⟩ := g.continuous.exists_contDiff_approx (ε := fun _ => 1/3)
     n continuous_const (fun _ => by norm_num)
-  refine ⟨fun z => k (z.1, i z.2), (Smooth.of_contDiff sk).comp (smooth_fst.prodMk (si.comp smooth_snd)), ?_⟩
+  refine ⟨fun z => k (z.1, i z.2), (Smooth.of_contDiff sk).comp (smooth_fst.prodMk (si.comp
+    smooth_snd)), ?_⟩
   intro t x
   have eq : g (t, i x) = (H (t,x) : ℍ) := congrFun hg (t,x)
   rw [← eq, ← dist_eq_norm, dist_comm]
   exact w _
 
 private theorem nz_add {t : ℝ} (ht : t ∈ unitInterval)
-    {a b c d : ℍ} (h : ‖a‖ = 1) (hb : ‖a - b‖ < 1/3)
-    (hc : ‖c‖ < 1/3) (hd : ‖d‖ < 1/3) :
+    {a b c d : ℍ} (h : ‖a‖ = 1) (hb : ‖a - b‖ < 1 / 3)
+    (hc : ‖c‖ < 1 / 3) (hd : ‖d‖ < 1 / 3) :
     b + ((1 - t) • c + t • d) ≠ 0 := by
   intro eq
   have u := norm_add_le ((1 - t) • c) (t • d)
@@ -78,7 +79,7 @@ private theorem smooth_normalize {F : X → ℍ} (sf : Smooth n F) (nz : ∀ x, 
 public theorem smooth_homotopy (hi : IsClosedEmbedding i) (si : Smooth n i)
     {f g : X → Sp1} (sf : Smooth n f) (sg : Smooth n g)
     {H : I × X → Sp1} (c : Continuous H)
-    (h₀ : ∀ x, H (0,x) = f x) (h₁ : ∀ x, H (1,x) = g x) :
+    (h₀ : ∀ x, H (0, x) = f x) (h₁ : ∀ x, H (1, x) = g x) :
     ∃ h : ℝ × X → Sp1, Smooth n h ∧ (∀ t ≤ 0, ∀ x, h (t,x) = f x) ∧
       ∀ t ≥ 1, ∀ x, h (t,x) = g x := by
   obtain ⟨F, sF, w⟩ := approx hi si H c
@@ -87,8 +88,10 @@ public theorem smooth_homotopy (hi : IsClosedEmbedding i) (si : Smooth n i)
   let a (x) := (f x : ℍ) - F (0,x)
   let b (x) := (g x : ℍ) - F (1,x)
   let k (z : ℝ × X) := F (r z, z.2) + ((1-r z) • a z.2 + r z • b z.2)
-  have sa : Smooth n a := ((smooth_coe.of_le le_top).comp sf).sub (sF.comp (smooth_const.prodMk smooth_id))
-  have sb : Smooth n b := ((smooth_coe.of_le le_top).comp sg).sub (sF.comp (smooth_const.prodMk smooth_id))
+  have sa : Smooth n a := ((smooth_coe.of_le le_top).comp sf).sub (sF.comp (smooth_const.prodMk
+    smooth_id))
+  have sb : Smooth n b := ((smooth_coe.of_le le_top).comp sg).sub (sF.comp (smooth_const.prodMk
+    smooth_id))
   have sk : Smooth n k :=
     (sF.comp (sr.prodMk smooth_snd)).add
       (((smooth_const.sub sr).smul (sa.comp smooth_snd)).add (sr.smul (sb.comp smooth_snd)))
@@ -104,7 +107,7 @@ public theorem smooth_homotopy (hi : IsClosedEmbedding i) (si : Smooth n i)
 public theorem smooth_homotopy_sp1
     {f g : Sp1 → Sp1} (sf : Smooth n f) (sg : Smooth n g)
     {H : I × Sp1 → Sp1} (c : Continuous H)
-    (h₀ : ∀ x, H (0,x) = f x) (h₁ : ∀ x, H (1,x) = g x) :
+    (h₀ : ∀ x, H (0, x) = f x) (h₁ : ∀ x, H (1, x) = g x) :
     ∃ h : ℝ × Sp1 → Sp1, Smooth n h ∧ (∀ t ≤ 0, ∀ x, h (t,x) = f x) ∧
       ∀ t ≥ 1, ∀ x, h (t,x) = g x :=
   smooth_homotopy isometry_coe.isClosedEmbedding (smooth_coe.of_le le_top) sf sg c h₀ h₁
@@ -120,4 +123,4 @@ end Yamabe.Monopole.Sp1
 
 end
 
-end OAI
+end ExoticFourSphere

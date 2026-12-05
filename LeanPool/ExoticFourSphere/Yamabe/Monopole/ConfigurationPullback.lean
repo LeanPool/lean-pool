@@ -12,8 +12,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.LocalAgreement
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 
-namespace OAI
-
 /-!
 # Configuration transport
 
@@ -21,6 +19,8 @@ Functoriality of pullback and gauge actions.
 The Within laws are stated at point germs; in particular use univ to work on open sets.
 Common global variants also below.
 -/
+
+namespace ExoticFourSphere
 
 public section
 open scoped Yamabe.NormedInstances
@@ -74,7 +74,8 @@ theorem pull_id (z : Configuration X) : pull id z = z :=
 
 theorem pull_comp {g : Y → Z} (hg : Smooth 1 g) (hf : Smooth 1 f) (z : Configuration Z) :
     pull (g ∘ f) z = pull f (pull g z) :=
-  funext fun _ => pullW_comp (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ (hg _) (hf _) (mapsTo_univ _ _) z
+  funext fun _ => pullW_comp (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ (hg _)
+    (hf _) (mapsTo_univ _ _) z
 
 end Monopole.Configuration
 
@@ -90,19 +91,23 @@ theorem SmoothConfigWithin.pullWithin (hz : B.SmoothConfigWithin n z t (f x)) (h
   ⟨hz.A.pullWithin hx hs ht hf hm (hB.push SpinGaugeGroup.adj), hz.v.pull (hf.of_le le_self_add) hm⟩
 
 theorem SmoothSectionWithin.configDifferences_pullWithin
-    (hz : B.configDifferences.SmoothSectionWithin n z t (f x)) (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
+    (hz : B.configDifferences.SmoothSectionWithin n z t (f x)) (hx : x ∈ s) (hs
+      : UniqueDiffOnLeaves s)
     (hf : SmoothWithin (n+1) f s x) (hm : MapsTo f s t) :
     (B.pull f).configDifferences.SmoothSectionWithin n (z.pullW f s) s x := by
-  change ((((tangentBundle Y).hom B.gaugeAlgebraBundle).sum B.positiveSpinors).SmoothSectionWithin _ z _ _) at hz
+  change ((((tangentBundle Y).hom B.gaugeAlgebraBundle).sum
+    B.positiveSpinors).SmoothSectionWithin _ z _ _) at hz
   have h := hf.of_le (show n ≤ n+1 from le_self_add)
-  have h1 : (((tangentBundle Y).pull f).hom (B.pull f).gaugeAlgebraBundle).SmoothSectionWithin n (z.A ∘ f) s x :=
+  have h1 : (((tangentBundle Y).pull f).hom (B.pull f).gaugeAlgebraBundle).SmoothSectionWithin n
+    (z.A ∘ f) s x :=
     hz.fst.pull h hm
   have h2 : (B.pull f).positiveSpinors.SmoothSectionWithin n (z.v ∘ f) s x := hz.snd.pull h hm
   have h3 := (h1.clm_comp (hf.smoothSectionWithin_diffWithin le_rfl hx hs)).prodMk h2
   exact h3
 
 theorem pullWithin_actWithin (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (ht : UniqueDiffOnLeaves t)
-    (hf : SmoothWithin 1 f s x) (hm : MapsTo f s t) (hk : B.SmoothBundleMapWithin C 1 k t (f x)) (z : Configuration Y) :
+    (hf : SmoothWithin 1 f s x) (hm : MapsTo f s t) (hk : B.SmoothBundleMapWithin C 1 k t (f x))
+      (z : Configuration Y) :
     Configuration.pullW f (B.actWithin C k z t) s x =
       (B.pull f).actWithin (C.pull f) (k ∘ f) (z.pullW f s) s x :=
   Prod.ext (gaugeWithin_pullWithin hx hs ht hf hm (hk.push SpinGaugeGroup.adj) z.A).symm rfl
@@ -110,7 +115,8 @@ theorem pullWithin_actWithin (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (ht : Un
 theorem SmoothConfigAt.pull (hz : B.SmoothConfigAt n z (f x)) (hf : SmoothAt (n+1) f x)
     (hB : B.RegularAt 1 (f x)) :
     (B.pull f).SmoothConfigAt n (z.pull f) x :=
-  SmoothConfigWithin.pullWithin hz (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ hf (mapsTo_univ _ _) hB
+  SmoothConfigWithin.pullWithin hz (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ
+    hf (mapsTo_univ _ _) hB
 
 theorem SmoothConfigOn.pullWithin (hz : B.SmoothConfigOn n z t) (hs : UniqueDiffOnLeaves s)
     (ht : UniqueDiffOnLeaves t)
@@ -126,12 +132,14 @@ theorem SmoothConfigOn.pull (hz : B.SmoothConfigOn n z t) (hs : IsOpen s) (ht : 
     (hf : SmoothOn (n+1) f s) (hm : MapsTo f s t) (hB : B.RegularOn 1 t) :
     (B.pull f).SmoothConfigOn n (z.pull f) s := by
   intro x hx
-  have h := hz.pullWithin (uniqueDiffOnLeaves_of_isOpen hs) (uniqueDiffOnLeaves_of_isOpen ht) hf hm hB x hx
+  have h := hz.pullWithin (uniqueDiffOnLeaves_of_isOpen hs) (uniqueDiffOnLeaves_of_isOpen ht) hf
+    hm hB x hx
   exact h.congr hx (fun _ hy => (Configuration.pullW_of_mem (hs.mem_nhds hy) _).symm)
 
 theorem pull_act (hf : Smooth 1 f) (hk : B.SmoothBundleMap C 1 k) (z : Configuration Y) :
     Configuration.pull f (B.act C k z) = (B.pull f).act (C.pull f) (k ∘ f) (z.pull f) :=
-  funext fun _ => pullWithin_actWithin (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ (hf _) (mapsTo_univ _ _) (hk _) z
+  funext fun _ => pullWithin_actWithin (mem_univ _) uniqueDiffOnLeaves_univ
+    uniqueDiffOnLeaves_univ (hf _) (mapsTo_univ _ _) (hk _) z
 
 end Pull
 
@@ -143,7 +151,8 @@ theorem AgreesWithin.actWithin_congr {B' C' : Bundle X SpinGaugeGroup}
     B.actWithin C k z s x = B'.actWithin C' l w s x := by
   rw [B.actWithin_eq _ _ _ hz]
   apply Prod.ext
-  · exact (hB.push SpinGaugeGroup.adj).gaugeWithin_congr (hC.push SpinGaugeGroup.adj) (hk.fun_comp SpinGaugeGroup.adj) rfl
+  · exact (hB.push SpinGaugeGroup.adj).gaugeWithin_congr (hC.push SpinGaugeGroup.adj)
+    (hk.fun_comp SpinGaugeGroup.adj) rfl
   · change SpinGaugeGroup.pos (k x) _ = SpinGaugeGroup.pos (l x) _
     rw [hk.self_of_nhdsWithin (mem_insert _ _)]
 
@@ -172,7 +181,8 @@ omit [RegularModel X ⊤] in
 theorem actWithin_one (B : Bundle X SpinGaugeGroup) (z : Configuration X) (s : Set X) :
     B.actWithin B 1 z s = z := by
   apply Configuration.ext
-  · rw [actWithin_A, show SpinGaugeGroup.adj ∘ (1 : X → SpinGaugeGroup) = 1 from funext fun _ => map_one _,
+  · rw [actWithin_A, show SpinGaugeGroup.adj ∘ (1 : X → SpinGaugeGroup) = 1 from funext fun _ =>
+    map_one _,
         gaugeWithin_one]
   · funext x
     change SpinGaugeGroup.pos 1 (z.v x) = _
@@ -180,13 +190,16 @@ theorem actWithin_one (B : Bundle X SpinGaugeGroup) (z : Configuration X) (s : S
 
 theorem actWithin_mul (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hB : B.RegularWithin 1 s x) (hC : C.RegularWithin 1 s x) (hD : D.RegularWithin 1 s x)
-    (hk : B.SmoothBundleMapWithin C 1 k s x) (hl : C.SmoothBundleMapWithin D 1 l s x) (z : Configuration X) :
+    (hk : B.SmoothBundleMapWithin C 1 k s x) (hl : C.SmoothBundleMapWithin D 1 l s x) (z
+      : Configuration X) :
     B.actWithin D (l * k) z s x = C.actWithin D l (B.actWithin C k z s) s x := by
   apply Prod.ext
-  · change B.adjointGaugeBundle.gaugeWithin D.adjointGaugeBundle (SpinGaugeGroup.adj ∘ (l*k)) _ _ _ = _
+  · change B.adjointGaugeBundle.gaugeWithin D.adjointGaugeBundle (SpinGaugeGroup.adj ∘ (l*k)) _
+    _ _ = _
     rw [show SpinGaugeGroup.adj ∘ (l*k) = (SpinGaugeGroup.adj ∘ l) * (SpinGaugeGroup.adj ∘ k) from
       funext fun _ => map_mul _ _ _]
-    exact (gaugeWithin_gaugeWithin hx hs (hB.push SpinGaugeGroup.adj) (hC.push SpinGaugeGroup.adj) (hD.push SpinGaugeGroup.adj)
+    exact (gaugeWithin_gaugeWithin hx hs (hB.push SpinGaugeGroup.adj) (hC.push
+      SpinGaugeGroup.adj) (hD.push SpinGaugeGroup.adj)
       (hk.push SpinGaugeGroup.adj) (hl.push SpinGaugeGroup.adj) z.A).symm
   · change SpinGaugeGroup.pos ((l*k) x) _ = _
     rw [Pi.mul_apply, map_mul]; rfl
@@ -204,19 +217,22 @@ theorem act_one (B : Bundle X SpinGaugeGroup) (z : Configuration X) : B.act B 1 
 theorem act_mul (hB : B.Regular 1) (hC : C.Regular 1) (hD : D.Regular 1)
     (hk : B.SmoothBundleMap C 1 k) (hl : C.SmoothBundleMap D 1 l) (z : Configuration X) :
     B.act D (l * k) z = C.act D l (B.act C k z) :=
-  funext fun _ => actWithin_mul (mem_univ _) uniqueDiffOnLeaves_univ (hB _) (hC _) (hD _) (hk _) (hl _) _
+  funext fun _ => actWithin_mul (mem_univ _) uniqueDiffOnLeaves_univ (hB _) (hC _) (hD _) (hk _)
+    (hl _) _
 
 theorem act_inv_act (hB : B.Regular 1) (hC : C.Regular 1)
     (hk : B.SmoothBundleMap C 1 k) (z : Configuration X) :
     C.act B k⁻¹ (B.act C k z) = z :=
-  funext fun _ => actWithin_inv_actWithin (mem_univ _) uniqueDiffOnLeaves_univ (hB _) (hC _) (hk _) _
+  funext fun _ => actWithin_inv_actWithin (mem_univ _) uniqueDiffOnLeaves_univ (hB _) (hC _) (hk
+    _) _
 
 theorem SmoothConfigWithin.actWithin (hz : B.SmoothConfigWithin n z s x) (hx : x ∈ s)
     (hs : UniqueDiffOnLeaves s)
     (hB : B.RegularWithin (n+1) s x) (hC : C.RegularWithin (n+1) s x)
     (hk : B.SmoothBundleMapWithin C (n+1) k s x) :
     C.SmoothConfigWithin n (B.actWithin C k z s) s x :=
-  ⟨hz.A.gaugeWithin hx hs (hB.push SpinGaugeGroup.adj) (hC.push SpinGaugeGroup.adj) (hk.push SpinGaugeGroup.adj),
+  ⟨hz.A.gaugeWithin hx hs (hB.push SpinGaugeGroup.adj) (hC.push SpinGaugeGroup.adj) (hk.push
+    SpinGaugeGroup.adj),
    ((hk.of_le le_self_add).push SpinGaugeGroup.pos).cle_apply hz.v⟩
 
 theorem SmoothConfigAt.act (hz : B.SmoothConfigAt n z x)
@@ -247,8 +263,10 @@ theorem SmoothConfig.act (hz : B.SmoothConfig n z)
 
 omit [RegularModel X ⊤] in
 theorem SmoothBundleMapWithin.cfgAct (hk : B.SmoothBundleMapWithin C n k s x) :
-    B.configDifferences.SmoothBundleMapWithin C.configDifferences n (SpinGaugeGroup.cfgAct X ∘ k) s x :=
-  ((smoothBundleMapWithin_one (P := tangentBundle X)).arrowCongr (hk.push SpinGaugeGroup.adGauge)).prodCongr (hk.push SpinGaugeGroup.pos)
+    B.configDifferences.SmoothBundleMapWithin C.configDifferences n (SpinGaugeGroup.cfgAct X ∘
+      k) s x :=
+  ((smoothBundleMapWithin_one (P := tangentBundle X)).arrowCongr (hk.push
+    SpinGaugeGroup.adGauge)).prodCongr (hk.push SpinGaugeGroup.pos)
 
 omit [RegularModel X ⊤] in
 theorem SmoothSectionWithin.linAct (hz : B.configDifferences.SmoothSectionWithin n z s x)
@@ -266,4 +284,4 @@ end Yamabe
 
 end
 
-end OAI
+end ExoticFourSphere

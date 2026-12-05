@@ -15,11 +15,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Degree.AbsoluteCount
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.ActionOperations
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.CharacterProduct.ResonantWall
 
-namespace OAI
-
 /-!
 # The rank-one matter wall law
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -28,7 +28,6 @@ open Yamabe.Degree Yamabe.Gauge Yamabe.Manifolds
 open Set Filter Topology
 open scoped ContDiff
 
-set_option autoImplicit false
 
 variable {G H X Y : Type}
   [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
@@ -39,7 +38,8 @@ variable {G H X Y : Type}
 variable {a : AffineAction G X} {b : SmoothRepresentation G Y} {f : X → Y} {i : ℤ} {A : Set X}
 open Yamabe.Monopole Chambers
 
-variable {u : Wall} {πb : G →G CentralizerGroup u.t.roots} {inc : H →G G} {τ : H →G CentralizerGroup ∅}
+variable {u : Wall} {πb : G →G CentralizerGroup u.t.roots} {inc : H →G G} {τ
+  : H →G CentralizerGroup ∅}
 
 /-- Assume compact control on the nonnegative-cubic solutions
 of the weak thread downstairs. Then we get defined-ness and zero
@@ -58,7 +58,8 @@ theorem matterWall
     WallLaw (fun k =>
       let c := u.sector k
       let h := fun x => (f x, LowModes.wLow c u.t (w x), LowModes.zLow u.t (z x))
-      let r := (LowModes.lowSpinorRepresentation c u.t).prod (LowModes.lowTransverseRepresentation u.t)
+      let r := (LowModes.lowSpinorRepresentation c u.t).prod
+        (LowModes.lowTransverseRepresentation u.t)
       absDegree? (a.pull inc) ((b.pull inc).prod (r.pull τ)) h (zeros h A)) :=
   CharacterProduct.matter side glob z w zs ws zm wm ze we hd
 
@@ -66,4 +67,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

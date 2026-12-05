@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorAct
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeCoveringGroup
 import Mathlib.Tactic.LinearCombination
 
-namespace OAI
-
 /-!
 # Tensor product gauge representation
 -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.Monopole.Spinor
@@ -47,12 +47,14 @@ theorem square_ver (A : M₂) (u : Fin 2 → ℂ) : square A *ᵥ ver u = ver (A
 theorem ver_ext {S T : M₃} (h : ∀ u, S *ᵥ ver u = T *ᵥ ver u) : S = T := by
   apply Matrix.ext
   intro i k
-  have h0 := congrFun (h ![1,0]) i
-  have h2 := congrFun (h ![0,1]) i
-  have h1 := congrFun (h ![1,1]) i
-  simp [Matrix.mulVec, dotProduct, Fin.sum_univ_three, ver] at h0 h2 h1
+  have h0 : S i 0 = T i 0 := by
+    simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_three, ver] using congrFun (h ![1, 0]) i
+  have h2 : S i 2 = T i 2 := by
+    simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_three, ver] using congrFun (h ![0, 1]) i
   have hr : (Real.sqrt 2 : ℂ) ≠ 0 := by norm_cast; positivity
-  simp [h0, h2, hr] at h1
+  have h1 : S i 1 = T i 1 := by
+    simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_three, ver, h0, h2, hr] using
+      congrFun (h ![1, 1]) i
   fin_cases k
   · exact h0
   · exact h1
@@ -320,7 +322,10 @@ theorem entry_eq (i k : Fin 2) (x : ℍ) : entry i k x = Sp1.qmat x i k := by rf
 
 private theorem smooth_square (i k : Fin 3) :
     ContDiff ℝ ∞ (fun x => square (Sp1.qmat x) i k) := by
-  fin_cases i <;> fin_cases k <;> simp [square, ← entry_eq] <;> fun_prop
+  fin_cases i <;> fin_cases k <;>
+    simp only [square, ← entry_eq, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue,
+      Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val_fin_one] <;> fun_prop
 
 theorem smooth_ambient : ContDiff ℝ ∞ ambient := by
   change ContDiff ℝ ∞ (opL ∘ fun x i k => ambMat x i k)
@@ -346,4 +351,4 @@ end Yamabe.Monopole.Spinor
 
 end
 
-end OAI
+end ExoticFourSphere

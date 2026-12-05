@@ -10,7 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Banach.BanachLog
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleLinearEquiv
 
-namespace OAI
+/-!
+# Lie: General Linear
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -53,11 +57,13 @@ theorem smoothOn_units_iff : SmoothOn n f s ↔ SmoothOn n (fun y => (f y : A)) 
 theorem smooth_units_iff : Smooth n f ↔ Smooth n (fun y => (f y : A)) :=
   forall_congr' fun _ => smoothAt_units_iff
 
-@[jet] theorem SmoothWithin.units_val (h : SmoothWithin n f s x) : SmoothWithin n (fun y => (f y : A)) s x :=
+@[jet] theorem SmoothWithin.units_val (h : SmoothWithin n f s x) : SmoothWithin n (fun y => (f y
+  : A)) s x :=
   smoothWithin_units_iff.mp h
 
 instance : SmoothGroup Aˣ where
-  smooth_mul := smooth_units_iff.mpr ((smooth_units_iff.mp smooth_id.fst).mul (smooth_units_iff.mp smooth_id.snd))
+  smooth_mul := smooth_units_iff.mpr ((smooth_units_iff.mp smooth_id.fst).mul
+    (smooth_units_iff.mp smooth_id.snd))
   smooth_inv := by
     apply smooth_units_iff.mpr
     simp_rw [← Ring.inverse_unit]
@@ -125,4 +131,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

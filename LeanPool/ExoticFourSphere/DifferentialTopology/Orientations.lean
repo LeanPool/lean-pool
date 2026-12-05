@@ -9,19 +9,19 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Frames
 
 /-! Orientations of tangent frames, their products and their transformation rules. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
 variable {X Y Z E F H : Type}
- [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y] [TopologicalSpace Z] [SmoothRetract Z]
+ [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y] [TopologicalSpace
+   Z] [SmoothRetract Z]
  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
  [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensional ℝ H]
@@ -69,23 +69,28 @@ lemma product_frame_sign {y:Y}{A:E→L[ℝ] Ambient X}{B:F→L[ℝ] Ambient Y}
 def prod : Orientation (X×Y) (E×F) where
  frameSign := DifferentialTopology.frameSign (productCoframe b c) (productSign b c)
  transformationRule {x A L} d {p} h := frameSign_comp (x := x) (L := productCoframe b c)
-   ((b.exists_frame x.1).choose_spec.choose_spec.sep (c.exists_frame x.2).choose_spec.choose_spec) _ d h
+   ((b.exists_frame x.1).choose_spec.choose_spec.sep (c.exists_frame
+     x.2).choose_spec.choose_spec) _ d h
  localFrame z := by
     obtain ⟨A, M, e, f, g⟩ := b.localFrame z.1
     obtain ⟨B, N, r, s, t⟩ := c.localFrame z.2
     refine ⟨fun q => (A q.1).prodMap (B q.2),
             fun q => (M q.1).prodMap (N q.2),?_,?_,?_⟩
-    · change ContinuousAt (fun q : X×Y => (ContinuousLinearMap.prodMapL ℝ _ _ _ _) (A q.1, B q.2)) _; fun_prop
-    · change ContinuousAt (fun q : X×Y => (ContinuousLinearMap.prodMapL ℝ _ _ _ _) (M q.1, N q.2)) _; fun_prop
+    · change ContinuousAt (fun q : X×Y => (ContinuousLinearMap.prodMapL ℝ _ _ _ _) (A q.1,
+      B q.2)) _; fun_prop
+    · change ContinuousAt (fun q : X×Y => (ContinuousLinearMap.prodMapL ℝ _ _ _ _) (M q.1,
+      N q.2)) _; fun_prop
     filter_upwards[continuousAt_fst.eventually g, continuousAt_snd.eventually t] with q u v
     refine ⟨u.1.sep v.1,?_⟩
     cases q; cases z
-    rw[product_frame_sign _ _ u.1 v.1, product_frame_sign _ _ g.self_of_nhds.1 t.self_of_nhds.1, u.2, v.2]
+    rw[product_frame_sign _ _ u.1 v.1, product_frame_sign _ _ g.self_of_nhds.1 t.self_of_nhds.1,
+      u.2, v.2]
 
 lemma sign_prod {y:Y}{A:E→L[ℝ] Ambient X}{B:F→L[ℝ] Ambient Y}
     {M:Ambient X→L[ℝ] E}{N:Ambient Y→L[ℝ] F}
     (a : TangentFrame x A M) (d : TangentFrame y B N) :
-    (b.prod c).frameSign (x, y) (A.prodMap B) = b.frameSign x A * c.frameSign y B := product_frame_sign b c a d
+    (b.prod c).frameSign (x, y) (A.prodMap B) = b.frameSign x A * c.frameSign y B :=
+      product_frame_sign b c a d
 end Orientation
 end
 
@@ -102,9 +107,11 @@ lemma orientationSign_prod
     (a : Orientation X E) (b : Orientation Y E) (c : Orientation Z F) (d : Orientation W F)
     {x : X} {z : Z} {f : X → Y} {g : Z → W}
     (m : LocalDiffeoAt f x) (n : LocalDiffeoAt g z) :
-    orientationSign (a.prod c) (b.prod d) (Prod.map f g) (x, z) = orientationSign a b f x * orientationSign c d g z := by
+    orientationSign (a.prod c) (b.prod d) (Prod.map f g) (x, z) = orientationSign a b f x
+      * orientationSign c d g z := by
  obtain ⟨A, L, i⟩ := a.exists_frame x; obtain ⟨B, M, j⟩ := c.exists_frame z
- have e:differential (Prod.map f g) (x,z) ∘L (A.prodMap B)= (differential f x ∘L A).prodMap (differential g z ∘L B):=by
+ have e:differential (Prod.map f g) (x,z) ∘L (A.prodMap B)= (differential f x ∘L A).prodMap
+   (differential g z ∘L B):=by
     have pf := m.smoothAt
     have pg := n.smoothAt
     refine ContinuousLinearMap.ext fun _ =>?_
@@ -127,7 +134,8 @@ lemma isomorphismLocus_tri {P:E→L[ℝ] E}{Q:F→L[ℝ] F}
  intro u w r
  have s : L (u-w) = 0 := (map_sub _ _ _).trans (sub_eq_zero.mpr r)
  have e : (u-w).2 = 0 := b.injective (by rw[← q, s, map_zero]; rfl)
- have t : L ((u-w).1, 0) = 0 := (congrArg L (Prod.ext rfl e.symm : ((u-w).1, (0 : F)) = u-w)).trans s
+ have t : L ((u-w).1, 0) = 0 := (congrArg L (Prod.ext rfl e.symm : ((u-w).1, (0 : F))
+   = u-w)).trans s
  exact sub_eq_zero.mp (Prod.ext (a.injective
     (by rw[v] at t; rw[Prod.fst_zero, map_zero]; exact congrArg Prod.fst t)) e)
 
@@ -155,7 +163,8 @@ lemma detSign_tri {P:E→L[ℝ] E}{Q:F→L[ℝ] F}
 lemma orientationSign_frameTransition {x : X} {f : X → Y} {j h : X×F → Y}
     (u : Orientation (X×F) (E×F)) (w : Orientation Y (E×F))
     (a : ThickeningAt j f x) (b : ThickeningAt h f x) :
-    orientationSign u w j (x, 0) = orientationSign u w h (x, 0) * detSign (frameTransition j h x) := by
+    orientationSign u w j (x, 0) = orientationSign u w h (x, 0) * detSign (frameTransition j h
+      x) := by
  -- Obtain a tangent frame from equality of dimensions.
  have d : localDim x = finrank ℝ E := by
     have r := u.height (x, (0 : F))
@@ -167,7 +176,8 @@ lemma orientationSign_frameTransition {x : X} {f : X → Y} {j h : X×F → Y}
  have i := r.forward a.localDiffeoAt
  have t := r.forward b.localDiffeoAt
  rw [a.apply_zero] at i; rw[b.apply_zero] at t
- rw [orientationSign_eq _ _ a.localDiffeoAt r, orientationSign_eq _ _ b.localDiffeoAt r, a.apply_zero, b.apply_zero,
+ rw [orientationSign_eq _ _ a.localDiffeoAt r, orientationSign_eq _ _ b.localDiffeoAt r,
+   a.apply_zero, b.apply_zero,
     w.change_frame t i, mul_assoc]
  congr 2
 
@@ -176,7 +186,8 @@ lemma orientationSign_frameTransition {x : X} {f : X → Y} {j h : X×F → Y}
    have v (t : Ambient X) : differential j (x, 0) (t, 0) = differential h (x, 0) (t, 0) := by
      rw[a.der, b.der]; simp
 
-   show Prod.map (differential p x) id (inverseDifferential h (x, 0) (differential j (x, 0) (inverseDifferential p x z, 0))) = (z, 0)
+   show Prod.map (differential p x) id (inverseDifferential h (x, 0) (differential j (x,
+     0) (inverseDifferential p x z, 0))) = (z, 0)
    rw[v, b.localDiffeoAt.inv_left, tangentProjection_mk]; exact Prod.ext
       ((c.localDiffeoAt.smoothAt.differential_project _).trans (e.leftInverse _)) (map_zero _)
  · intro z
@@ -191,4 +202,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

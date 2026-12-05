@@ -8,10 +8,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Model
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 Commands generating section variables for the most common manifold
 assumptions. `venue X E` assumes the type `E` already has the real
@@ -29,6 +25,10 @@ Note that in `venues X E`, if a lemma statement does not mention the
 model type `E`, you may have to `include E` to have it in scope in the
 proof.
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
 
 noncomputable section
 
@@ -80,6 +80,7 @@ macro_rules
 
 /-- Bundled smooth venue. -/
 structure MeasuredManifold (E : Type v) [NormedAddCommGroup E] [NormedSpace ℝ E] where
+  /-- Carrier of `MeasuredManifold`, of type `Type u`. -/
   carrier : Type u
   [instTopology : TopologicalSpace carrier]
   [instSpace : Space carrier]
@@ -116,4 +117,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

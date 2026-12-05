@@ -11,8 +11,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Degree.EquivariantBumps
 import LeanPool.ExoticFourSphere.Yamabe.Degree.SardSmale
 import LeanPool.ExoticFourSphere.Yamabe.Degree.Linearization
 
-namespace OAI
-
 /-!
 # Equivariant equation deformations
 
@@ -29,7 +27,7 @@ that point by openness of surjectivity. Finally use compactness and transfer
 across gauge orbits.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -297,4 +295,4 @@ end Yamabe.Degree
 
 end
 
-end OAI
+end ExoticFourSphere

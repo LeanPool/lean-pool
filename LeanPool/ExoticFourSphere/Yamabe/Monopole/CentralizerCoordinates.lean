@@ -10,14 +10,15 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.FiniteProduct
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.LinearMaps
 
-namespace OAI
-
 /-!
 # Lie coordinates on centralizer groups
 
 Our logarithm is simply ambient logarithm followed by orthogonal projection
 to the subspace; near identity the projection has no effect.
 -/
+
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.Monopole
 open Manifolds
@@ -51,22 +52,26 @@ def log (x : CentralizerGroup s) : CentralizerAlgebra s :=
   (CentralizerAlgebra s).orthogonalProjectionOnto (Lie.log GaugeGroup x)
 
 theorem sa_log : SmoothAt ⊤ (log s) 1 :=
-  ((show SmoothAt ⊤ (Lie.log GaugeGroup) ((1 : CentralizerGroup s) : GaugeGroup) from Lie.smoothAt_log GaugeGroup).comp
+  ((show SmoothAt ⊤ (Lie.log GaugeGroup) ((1 : CentralizerGroup s)
+    : GaugeGroup) from Lie.smoothAt_log GaugeGroup).comp
     smooth_val.smoothAt).clm _
 
 theorem log_exp : ∀ᶠ x in 𝓝 (0 : CentralizerAlgebra s), log s (exp s x) = x := by
-  filter_upwards [((CentralizerAlgebra s).subtypeL.continuous.tendsto 0).eventually (Lie.log_exp_ee GaugeGroup)]
+  filter_upwards [((CentralizerAlgebra s).subtypeL.continuous.tendsto 0).eventually
+    (Lie.log_exp_ee GaugeGroup)]
     with x hx
   change Lie.log GaugeGroup (exp s x) = (x : GaugeAlgebra) at hx
   rw [log, hx]; exact Submodule.orthogonalProjectionOnto_mem_subspace_eq_self x
 
 theorem exp_log : ∀ᶠ x in 𝓝 (1 : CentralizerGroup s), exp s (log s x) = x := by
-  have hv : Filter.Tendsto val (𝓝 (1 : CentralizerGroup s)) (𝓝 1) := isometry_val.continuous.tendsto 1
+  have hv : Filter.Tendsto val (𝓝 (1 : CentralizerGroup s)) (𝓝 1) :=
+    isometry_val.continuous.tendsto 1
   have hl := (Lie.continuousAt_log GaugeGroup).tendsto
   rw [Lie.log_one] at hl
   filter_upwards [hv.eventually (Lie.exp_log_ee GaugeGroup),
     (hl.comp hv).eventually (eventually_exp_mem_Cen s)] with x hx hm
-  have hlx : Lie.log GaugeGroup x ∈ CentralizerAlgebra s := hm.mp (show Lie.exp GaugeGroup (Lie.log GaugeGroup x) ∈ Centralizer s by
+  have hlx : Lie.log GaugeGroup x ∈ CentralizerAlgebra s := hm.mp (show Lie.exp GaugeGroup
+    (Lie.log GaugeGroup x) ∈ Centralizer s by
     rw [hx]; exact x.val_mem)
   have hp : log s x = ⟨_,hlx⟩ :=
     Submodule.orthogonalProjectionOnto_mem_subspace_eq_self (K := CentralizerAlgebra s) ⟨_,hlx⟩
@@ -137,4 +142,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -18,8 +18,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Bochner.PackedTraces
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.SobolevAugmentation
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FramedBundle.Basic
 
-namespace OAI
-
 /-!
 # Choosing an affine origin
 
@@ -28,13 +26,13 @@ neighborhood exists: extend the zero local configuration by a cutoff
 (that is, patch connections). This eliminates a shift term from the jets.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
 
 namespace Yamabe.TorusCap.Boundary.Collar.RestrictionCalculus
-open Manifolds Sobolev OAI.Yamabe.Boundary Monopole Gauge
+open Manifolds Sobolev ExoticFourSphere.Yamabe.Boundary Monopole Gauge
 
 open Set Filter Topology
 
@@ -45,7 +43,8 @@ variable {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup}
 
 omit [MeasurableSpace X] [BorelSpace X] in
 theorem exists_basepoint (ht : t.Regular) (hB : B.Compatible t) (m : ℕ) [HighOrder m] :
-    ∃ x : ConfigurationSpace B.bundle m, configurationLocal t B (configuration x) =ᶠ[Jet.nb t.side] 0 := by
+    ∃ x : ConfigurationSpace B.bundle m, configurationLocal t B (configuration x) =ᶠ[Jet.nb
+      t.side] 0 := by
   let z := uncutConfig t B 0
   have hc : EqOn (configurationLocal t B z) (fun _ => 0) t.domain := by
     intro p hp
@@ -78,13 +77,16 @@ theorem exists_basepoint (ht : t.Regular) (hB : B.Compatible t) (m : ℕ) [HighO
 
 variable {m : ℕ} [HighOrder m] {i : ℕ}
 
-omit [CompactSpace X] [DimensionLEFour EX] [HighOrder m] [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space
-    X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
+omit [CompactSpace X] [DimensionLEFour EX] [HighOrder m] [FiniteDimensional ℝ EX]
+  [MeasurableSpace X] [T2Space
+    X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+      [RegularModel X ⊤] in
 theorem configurationLocal_base {a : ConfigurationSpace B.bundle m}
     (h : configurationLocal t B (configuration a) =ᶠ[Jet.nb t.side] 0)
     (x : ConfigurationSpace B.bundle m) :
     configurationLocal t B (configuration x) =ᶠ[Jet.nb t.side] variationLocal t B (x - a).val := by
-  have he : configuration x = configuration a + (x-a).val := by rw [← config_sub_config, add_sub_cancel]
+  have he : configuration x = configuration a + (x-a).val := by rw [← config_sub_config,
+    add_sub_cancel]
   rw [he, configurationLocal_add]
   exact (h.add (EventuallyEq.refl _ _)).trans (EventuallyEq.of_eq (zero_add _))
 
@@ -92,8 +94,10 @@ omit [MeasurableSpace X] [BorelSpace X] in
 /-- A linear formula for variation jets also determines absolute jets. -/
 theorem jets_of_linear (ht : t.Regular) (hB : B.Compatible t)
     (J : ConfigurationSpace B.bundle m →L[ℝ] Trace (m-i) BoundaryFiber)
-    (hJ : ∀ x : ConfigurationSpace B.bundle m, (J x).coef = Jet.coeff t.side (variationLocal t B x) i) :
-    (∀ x, (configurationJets t B m i x).coef = Jet.coeff t.side (configurationLocal t B (configuration x)) i) ∧
+    (hJ : ∀ x : ConfigurationSpace B.bundle m, (J x).coef = Jet.coeff t.side (variationLocal t B
+      x) i) :
+    (∀ x, (configurationJets t B m i x).coef = Jet.coeff t.side (configurationLocal t B
+      (configuration x)) i) ∧
     variationJets t B m i = J := by
   obtain ⟨a, ha⟩ := exists_basepoint ht hB m
   let A := J.toContinuousAffineMap - ContinuousAffineMap.const ℝ _ (J a)
@@ -114,9 +118,9 @@ end Yamabe.TorusCap.Boundary.Collar.RestrictionCalculus
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Physical and packed configuration jets
@@ -128,13 +132,12 @@ jointly for all jets, and restriction to pieces can also be analyzed in
 this picture.
 -/
 
-set_option autoImplicit false
 
 public section
 noncomputable section
 
 namespace Yamabe.TorusCap.Boundary.Collar.RestrictionCalculus
-open Manifolds Sobolev OAI.Yamabe.Boundary Monopole Gauge
+open Manifolds Sobolev ExoticFourSphere.Yamabe.Boundary Monopole Gauge
 
 open Filter
 
@@ -148,36 +151,45 @@ variable (h : CollarCompatible t B q)
 include h
 
 omit [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [DimensionLEFour EX] in
-theorem solder_ready : B.bundle.rotationBundle.SmoothSolder ⊤ q.solderForm := fun x => h.validEquation.solder x trivial
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace
+      X] [DimensionLEFour EX] in
+theorem solder_ready : B.bundle.rotationBundle.SmoothSolder ⊤ q.solderForm := fun x =>
+  h.validEquation.solder x trivial
 
 omit [MeasurableSpace X] [BorelSpace X] in
 theorem variationLocal_rep (x : ConfigurationSpace B.bundle m) :
     variationLocal t B x =ᶠ[Jet.nb t.side]
-      Bochner.packConfiguration ∘ (B.push fullSymbol.ρ).inTubeFrame t (sobolevDomainIdentification B.bundle q.solderForm m x) := by
-  rw [show (sobolevDomainIdentification B.bundle q.solderForm m x).val = _ from funext (sobolevDomainIdentification_apply h.bundle.regular_bundle (solder_ready h) x)]
+      Bochner.packConfiguration ∘ (B.push fullSymbol.ρ).inTubeFrame t
+        (sobolevDomainIdentification B.bundle q.solderForm m x) := by
+  rw [show (sobolevDomainIdentification B.bundle q.solderForm m x).val
+    = _ from funext (sobolevDomainIdentification_apply h.bundle.regular_bundle (solder_ready h) x)]
   filter_upwards [Jet.dom_mem_nb t] with p hp
   exact Bochner.cutV_pack h x p hp
 
 omit [MeasurableSpace X] [BorelSpace X] in
 theorem coefV (hi : i < m) (x : ConfigurationSpace B.bundle m) :
     (Bochner.configurationTrace (m-i)
-      ((B.push fullSymbol.ρ).normalJet t m i (sobolevDomainIdentification B.bundle q.solderForm m x))).coef =
+      ((B.push fullSymbol.ρ).normalJet t m i (sobolevDomainIdentification B.bundle q.solderForm
+        m x))).coef =
       Jet.coeff t.side (variationLocal t B x) i :=
-  coef_of_rep h.tube (h.bundle.push fullSymbol.ρ) _ Bochner.packConfiguration (variationLocal_rep h x) hi
+  coef_of_rep h.tube (h.bundle.push fullSymbol.ρ) _ Bochner.packConfiguration
+    (variationLocal_rep h x) hi
 
 omit [MeasurableSpace X] [BorelSpace X] in
 theorem jets_packed (hi : i < m) :
-    (∀ x, (configurationJets t B m i x).coef = Jet.coeff t.side (configurationLocal t B (configuration x)) i) ∧
+    (∀ x, (configurationJets t B m i x).coef = Jet.coeff t.side (configurationLocal t B
+      (configuration x)) i) ∧
       variationJets t B m i =
         (Bochner.configurationTrace (m-i)).toContinuousLinearMap ∘L
-          (B.push fullSymbol.ρ).normalJet t m i ∘L sobolevDomainIdentification B.bundle q.solderForm m :=
+          (B.push fullSymbol.ρ).normalJet t m i ∘L sobolevDomainIdentification B.bundle
+            q.solderForm m :=
   jets_of_linear h.tube h.bundle _ (coefV h hi)
 
 omit [MeasurableSpace X] [BorelSpace X] in
 theorem variationJets_eq (hi : i < m) (x : ConfigurationSpace B.bundle m) :
     variationJets t B m i x =
-      Bochner.configurationTrace (m-i) ((B.push fullSymbol.ρ).normalJet t m i (sobolevDomainIdentification B.bundle q.solderForm m x)) := by
+      Bochner.configurationTrace (m-i) ((B.push fullSymbol.ρ).normalJet t m i
+        (sobolevDomainIdentification B.bundle q.solderForm m x)) := by
   rw [(jets_packed h hi).2]; rfl
 
 end Yamabe.TorusCap.Boundary.Collar.RestrictionCalculus
@@ -186,4 +198,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

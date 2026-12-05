@@ -8,9 +8,10 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CalibrationData
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframeWedgePoint
 
-namespace OAI
+/-! ## Constructor -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public noncomputable section
 namespace Yamabe.Surgery
 open Manifolds Filter Topology
@@ -22,8 +23,6 @@ variable {E F : Type}
 variable {G : Type} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
 namespace SignedCalibration
-
-/-! ## Constructor -/
 
 section
 variable (e f : Alternating E ℂ 1) (q : ℝ) (l : Alternating E ℝ 1) (n : Alternating E ℂ 3)
@@ -92,7 +91,8 @@ lemma signed_mul {r s : ℤ} (hr : r ≠ 0) (hs : s ≠ 0) :
 
 @[simp] lemma g_signed (s : ℤ) : (signed s w).metric = w.metric := by unfold signed; split <;> rfl
 @[simp] lemma q_signed (s : ℤ) : (signed s w).weight = w.weight := by unfold signed; split <;> rfl
-@[simp] lemma l_signed (s : ℤ) : (signed s w).logDerivative = w.logDerivative := by unfold signed; split <;> rfl
+@[simp] lemma l_signed (s : ℤ) : (signed s w).logDerivative = w.logDerivative
+  := by unfold signed; split <;> rfl
 
 lemma area_signed (s : ℤ) : (signed s w).area = if 0 ≤ s then w.area else -w.area := by
   unfold signed; split <;> rfl
@@ -166,12 +166,14 @@ variable (L : E →L[ℝ] F) (u : CalibrationClass F)
 
 @[simp] lemma g_pull : (pull L u).metric = u.metric.pull L := by induction u using inductionOn; rfl
 @[simp] lemma q_pull : (pull L u).weight = u.weight := by induction u using inductionOn; rfl
-@[simp] lemma l_pull : (pull L u).logDerivative = u.logDerivative.pull L := by induction u using inductionOn; rfl
+@[simp] lemma l_pull : (pull L u).logDerivative = u.logDerivative.pull L
+  := by induction u using inductionOn; rfl
 
 lemma axis_pull : (pull L u).axis = Alternating.pull L '' u.axis := by
   induction u using inductionOn with
   | bolt w =>
-    rw [← SignedCalibration.forgetSign_pull, SignedCalibration.axis_forgetSign, SignedCalibration.axis_forgetSign, Set.image_pair]
+    rw [← SignedCalibration.forgetSign_pull, SignedCalibration.axis_forgetSign,
+      SignedCalibration.axis_forgetSign, Set.image_pair]
     rfl
 
 @[simp] lemma pull_id : pull (ContinuousLinearMap.id ℝ F) u = u := by
@@ -199,4 +201,4 @@ end Yamabe.Surgery
 
 end
 
-end OAI
+end ExoticFourSphere

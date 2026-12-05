@@ -22,11 +22,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Bracket
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Differential
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 
-namespace OAI
-
 /-! Gauge equations in the normal direction. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -47,16 +45,19 @@ lemma dn_gaugeLocal (g : SobolevGaugeGroup B.bundle (m+1)) (x : ConfigurationSpa
     let M := fun w => (SpinGaugeGroup.pos (gaugeLocal t B g w)).toContinuousLinearMap
     Boundary.dn t.side M z =
       (M z).comp (Spinor.gauge.dLie (configurationLocal t B (configuration x) z).normal) -
-      (Spinor.gauge.dLie (configurationLocal t B (configuration ((configurationAction B.bundle m).act g x)) z).normal).comp (M z) := by
+      (Spinor.gauge.dLie (configurationLocal t B (configuration ((configurationAction B.bundle
+        m).act g x)) z).normal).comp (M z) := by
   have hg : B.bundle.SmoothBundleMap B.bundle 1 g.val := by
     simpa only [Nat.cast_one] using g.hSm (k := 1) (by have := high_order m; omega)
   dsimp only
-  simp only [Boundary.dn, Boundary.diffWithin_slab_eq _ hz, configurationLocal, Function.comp_apply, pack_normal]
+  simp only [Boundary.dn, Boundary.diffWithin_slab_eq _ hz, configurationLocal,
+    Function.comp_apply, pack_normal]
   rw [config_configurationAction_act, cutConfig_act h.tube h.bundle h.bundle hz (hg _), cutH_self]
   have hr (w) : SpinGaugeGroup.rot (gaugeLocal t B g.val w) = 1 := by
     rw [← cutH_self]
     exact cutH_rot rfl (g.rot _)
-  exact diffWithin_matrix t.uniqueDiffOnLeaves_domain hz (smoothOn_gaugeLocal h.tube h.bundle hg) (fun w _ => hr w)
+  exact diffWithin_matrix t.uniqueDiffOnLeaves_domain hz (smoothOn_gaugeLocal h.tube h.bundle
+    hg) (fun w _ => hr w)
     (cutConfig t B (configuration x)) (1, 0)
 
 omit [HasBoundaryCharts X ⊤] in
@@ -65,19 +66,22 @@ lemma n_variationLocal_velocity (ξ : B.bundle.gaugeAlgebraBundle.SobolevSection
     (variationLocal t B ((configurationAction B.bundle m).velocity x ξ) z).normal =
     -Boundary.dn t.side (lieLocal t B ξ) z +
     Lie.ad GaugeGroup (lieLocal t B ξ z) (configurationLocal t B (configuration x) z).normal := by
-  have good : B.bundle.gaugeAlgebraBundle.Regular ⊤ := h.bundle.regular_bundle.push SpinGaugeGroup.adGauge
+  have good : B.bundle.gaugeAlgebraBundle.Regular ⊤ := h.bundle.regular_bundle.push
+    SpinGaugeGroup.adGauge
   have hξ : B.bundle.gaugeAlgebraBundle.SmoothSection 1 ξ.val :=
     ξ.property.smoothSection good (by exact_mod_cast show 1+4 ≤ m+1 by have := high_order m; omega)
   have ad (u v) : Lie.ad GaugeGroup u v = Lie.ad AdjointGaugeGroup u v := by
     have e := AdjointGaugeGroup.proj.dLie_ad u v
     rw [AdjointGaugeGroup.dLie_proj] at e
     exact e
-  rw [configurationAction_velocity, variationLocal_dact h.tube h.bundle hz (hξ _), Boundary.dn, Boundary.diffWithin_slab_eq _ hz,
+  rw [configurationAction_velocity, variationLocal_dact h.tube h.bundle hz (hξ _), Boundary.dn,
+    Boundary.diffWithin_slab_eq _ hz,
     configurationLocal, Function.comp_apply, pack_normal, pack_normal, ad]
-  exact Bundle.actionDerivativeWithin_A_one (lieLocal t B ξ) (cutConfig t B (configuration x)) t.domain z (1, 0)
+  exact Bundle.actionDerivativeWithin_A_one (lieLocal t B ξ) (cutConfig t B (configuration x))
+    t.domain z (1, 0)
 
 end Yamabe.TorusCap.Boundary.Collar
 
 end
 end
-end OAI
+end ExoticFourSphere

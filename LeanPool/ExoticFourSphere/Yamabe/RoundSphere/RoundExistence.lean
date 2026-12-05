@@ -15,8 +15,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.StrictProjection
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Clutching
 
-namespace OAI
-
 /-!
 # Existence of the round sphere package
 
@@ -39,6 +37,8 @@ This argument allows the round metric in the contradiction to be paired
 with access to explicit spin bundle topology on X; it is thus also useful
 for other steps en route to that contradiction.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -136,7 +136,8 @@ theorem diff_pre (p : StereographicCharts X) (R : E4 ≃ₗᵢ[ℝ] E4) (x v : E
     diff (pre p R).f x v = diff p.f (R x) (R v) := by
   let e := R.toContinuousLinearEquiv
   change diff (p.f ∘ e) x v = _
-  rw [diff_comp ((p.smooth _).of_le le_top) (SmoothAt.of_contDiff e.contDiff), diff_selfModel, e.fderiv]
+  rw [diff_comp ((p.smooth _).of_le le_top) (SmoothAt.of_contDiff e.contDiff), diff_selfModel,
+    e.fderiv]
   rfl
 
 theorem Conformal.change (h : Conformal g p) (R : E4 ≃ₗᵢ[ℝ] E4) :
@@ -230,7 +231,8 @@ theorem exists_pair (h : DiffeomorphicSphere X) :
     rw [map_zero, show (InverseChart.stereo o).f 0 = o from InverseChart.fromCoordinates_zero _]
   · intro x hx
     have hC : C (chartTransition x) = -(‖x‖ ^ 2)⁻¹ • x := ChartTransition.conjug_trans _ _
-    change e.symm (-(InverseChart.stereo o).f (C (chartTransition x))) = e.symm ((InverseChart.stereo o).f x)
+    change e.symm (-(InverseChart.stereo o).f (C (chartTransition x)))
+      = e.symm ((InverseChart.stereo o).f x)
     have ha : (InverseChart.stereo o).f (-(‖x‖ ^ 2)⁻¹ • x) = -(InverseChart.stereo o).f x :=
       InverseChart.fromCoordinates_inv o hx
     rw [hC, ha, neg_neg]
@@ -247,7 +249,8 @@ open scoped Yamabe.NormedInstances RealInnerProductSpace
 theorem sa_spinTransition {x : E4} (hx : x ≠ 0) : SmoothAt ⊤ spinTransition x := by
   have h : SmoothAt ⊤ unitQuaternion x :=
     (smoothAt_induced_iff Sp1.isometry_coe.isEmbedding.isInducing).mpr
-      (SmoothAt.of_contDiffOn contDiffOn_coe_unitQuaternion (isClosed_singleton.isOpen_compl.mem_nhds hx))
+      (SmoothAt.of_contDiffOn contDiffOn_coe_unitQuaternion
+        (isClosed_singleton.isOpen_compl.mem_nhds hx))
   exact h.prodMk h.ginv
 
 theorem chartTransition_rot {x : E4} (hx : x ≠ 0) (v : E4) :
@@ -396,7 +399,8 @@ theorem fromPair (hs : DiffeomorphicSphere X) {P : Bundle X SO4} {θ : Solder X 
   obtain ⟨Q, A, B, hQ, eQ, hA, hB, eA, eB, eU⟩ :=
     liftFrames Spin4.rot Spin4.pick Spin4.rot_pick Spin4.pick_one Spin4.sa_pick
       hP p.isOpen q.isOpen h.union ha hb hu hu'
-  refine ⟨⟨hs, θ, hP, hθ, p, q, h.pos_zero, h.neg_zero, h.chartTransition_eq, Q, hQ, eQ, A, B, hA, hB, ?_, ?_, ?_⟩, rfl⟩
+  refine ⟨⟨hs, θ, hP, hθ, p, q, h.pos_zero, h.neg_zero, h.chartTransition_eq, Q, hQ, eQ, A, B,
+    hA, hB, ?_, ?_, ?_⟩, rfl⟩
   · intro x v
     have e : Spin4.rot (A (p.f x)) = _ := eA (p.mem x)
     rw [e, ← SO4.mat_apply, ea, conformalFactor_N]
@@ -455,11 +459,12 @@ public theorem roundGeometry
 end Yamabe.RoundSphere.ConformalGeometry
 
 end
-end OAI
+end ExoticFourSphere
 
-/-! A diffeomorphism to the standard sphere supplies round geometry compatible with the prescribed rotation bundle. -/
+/-! A diffeomorphism to the standard sphere supplies round geometry compatible with the
+prescribed rotation bundle. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 
@@ -483,4 +488,4 @@ end Yamabe.RoundSphere
 
 end
 
-end OAI
+end ExoticFourSphere

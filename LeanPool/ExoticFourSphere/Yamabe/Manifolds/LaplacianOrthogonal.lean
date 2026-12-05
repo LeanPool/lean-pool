@@ -16,14 +16,14 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.LaplacianProduct
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Bundle
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothVariants
 
-namespace OAI
-
 /-!
 # Orthogonal representations
 
 For an invariant inner product, specialize the compatibility-based Laplace
 identities to associated bundles.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -106,4 +106,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

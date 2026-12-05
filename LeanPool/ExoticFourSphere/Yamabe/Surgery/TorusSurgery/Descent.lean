@@ -12,7 +12,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Surgery.DiscreteConnection.SimpleConnect
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Local
 import Mathlib.Analysis.Convex.Contractible
 
-namespace OAI
+/-!
+# Torus Surgery: Descent
+-/
+
+namespace ExoticFourSphere
 
 open Set Filter
 open scoped Topology
@@ -106,7 +110,8 @@ private theorem inv_continuous {Y : Type} [TopologicalSpace Y] [Space X] [Space 
     (f : X ≃ Y) (y : Y) (h : LocalDiffeomorphismAt ⊤ f (f.symm y)) : ContinuousAt f.symm y := by
   intro s hs
   change f.symm ⁻¹' s ∈ 𝓝 y
-  simpa only [Equiv.apply_symm_apply, Equiv.image_eq_preimage_symm] using localDiffeomorphismAt_image_mem h hs
+  simpa only [Equiv.apply_symm_apply, Equiv.image_eq_preimage_symm] using
+    localDiffeomorphismAt_image_mem h hs
 
 end Yamabe.Surgery.TorusSurgery
 
@@ -145,7 +150,6 @@ public theorem descent_through_tube [Boundaryless Z] [ConnectedSpace Z]
     dt.mark_localDiffeomorphismAt _ (disj _ (hs.twist_bij.mapsTo hu))
   have cc : ContinuousOn c S.zone := fun u hu =>
     (localDiffeomorphismAt_continuous (cl u hu)).comp_continuousWithinAt (ds.new_continuous u hu)
-
   let K := (e '' S.core) ∪ (n '' T.core)
   have ca : IsClosed (e '' S.core) := by
     rw [hs.mark_core]
@@ -162,7 +166,6 @@ public theorem descent_through_tube [Boundaryless Z] [ConnectedSpace Z]
     · rw [Set.disjoint_left]
       rintro _ ⟨_,⟨u,hu,rfl⟩,rfl⟩ ⟨y,hy,hy'⟩
       exact disj u (hs.axis_sub hu) (n.injective hy' ▸ hy)
-
   have ce : ContinuousOn e ext := by
     rw [hext]
     intro x hx
@@ -176,7 +179,6 @@ public theorem descent_through_tube [Boundaryless Z] [ConnectedSpace Z]
     exact ha.pull dt.new_continuous (fun _ _ => trivial)
   obtain ⟨p,hp⟩ := clear G _ (ha.pull ce (fun _ _ => trivial))
     (ha.pull cc (fun _ _ => trivial)) cocorner
-
   have aux (z : Z) (hz : z ∈ Kᶜ) :
       e.symm z ∉ S.core ∧ n.symm z ∉ T.core :=
     ⟨fun h => hz (.inl ⟨_, h, e.apply_symm_apply z⟩),
@@ -200,9 +202,9 @@ public theorem descent_through_tube [Boundaryless Z] [ConnectedSpace Z]
 
 end Yamabe.Surgery.TorusSurgery
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 namespace Yamabe.Surgery.TorusSurgery
 
@@ -243,4 +245,4 @@ public theorem simply_after_two [Boundaryless Z] [ConnectedSpace Z]
 
 end Yamabe.Surgery.TorusSurgery
 
-end OAI
+end ExoticFourSphere

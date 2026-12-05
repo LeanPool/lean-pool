@@ -10,7 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Rn.Coordinates
 public import Mathlib.Analysis.Convex.Contractible
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Local
 
-namespace OAI
+/-!
+# Round Sphere: Stereographic
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -20,8 +24,11 @@ open Manifolds
 
 /-- A stereographic parametrization. -/
 structure StereographicCharts (X : Type) [TopologicalSpace X] [Space X] where
+  /-- Pole of `StereographicCharts`, of type `X`. -/
   pole : X
+  /-- F of `StereographicCharts`, of type `E4 → X`. -/
   f : E4 → X
+  /-- Inverse of `StereographicCharts`, of type `X → E4`. -/
   inv : X → E4
   left (y : E4) : inv (f y) = y
   right {x : X} : x ≠ pole → f (inv x) = x
@@ -34,6 +41,7 @@ namespace StereographicCharts
 
 variable {X : Type} [TopologicalSpace X] [Space X] (s : StereographicCharts X)
 
+/-- Abbreviation for `{s.pole}ᶜ`. -/
 abbrev region : Set X := {s.pole}ᶜ
 
 theorem mem (y : E4) : s.f y ∈ s.region := s.ne y
@@ -76,4 +84,4 @@ end Yamabe.RoundSphere
 
 end
 
-end OAI
+end ExoticFourSphere

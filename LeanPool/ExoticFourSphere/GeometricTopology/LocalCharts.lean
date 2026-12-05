@@ -7,16 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.GeometricTopology.PeriodicCurve.Parametrization
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 Local Euclidean charts on the square boundary, the open solid torus and their products.
 -/
 
+namespace ExoticFourSphere
+
+@[expose] public section
+
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace GeometricTopology
 
@@ -44,13 +43,15 @@ lemma euclideanAt_complexCircle (x : DifferentialTopology.unitCircle) :
    intro u v j
    apply e.injective
    exact (circleParam_eq_of_close (show |g u-g v|<1 by
-     unfold g; rw[abs_lt]; constructor<;>linarith[(k u).prop.1, (k u).prop.2, (k v).prop.1, (k v).prop.2])).mp j
+     unfold g; rw[abs_lt]; constructor<;>linarith[(k u).prop.1, (k u).prop.2, (k v).prop.1,
+       (k v).prop.2])).mp j
 
  have h := EuclideanAt.of_model (n := 1) (by simp) a (k.symm ⟨0, by norm_num⟩)
  simpa [g] using h
 
 lemma euclideanAt_squareBoundary (x : SquareBoundary) : EuclideanAt 1 x :=
- circleEquiv.symm_apply_apply x ▸ (euclideanAt_complexCircle (circleEquiv x)).transport _ circleEquiv.symm.isOpenEmbedding
+ circleEquiv.symm_apply_apply x ▸ (euclideanAt_complexCircle (circleEquiv x)).transport _
+   circleEquiv.symm.isOpenEmbedding
 
 variable {X Y : Type} [TopologicalSpace X][TopologicalSpace Y] {m n : ℕ}
 
@@ -95,4 +96,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

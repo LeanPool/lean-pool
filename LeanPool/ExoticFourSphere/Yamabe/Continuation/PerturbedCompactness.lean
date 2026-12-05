@@ -18,8 +18,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.Families
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.LaplacianParallel
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ParameterDomains
 
-namespace OAI
-
 /-!
 # Compactness for finitely perturbed monopoles
 
@@ -30,7 +28,8 @@ Implementation of `Yamabe.Continuation.PerturbedEquations.FinitePerturbation.com
 The perturbations use resolvents (inverses of covariant Helmholtz operators).
 So they are nonlocal. To pass to a Uhlenbeck limit we turn the problem into
 a *local system* first. The additional fields in that system will be covered
-by our compactness theory for augmented monopoles (`OAI.Yamabe.Uhlenbeck.Augmented`). In particular,
+by our compactness theory for augmented monopoles
+(`ExoticFourSphere.Yamabe.Uhlenbeck.Augmented`). In particular,
 a bounded field in that system persists through the limit, through gauge
 fixing and through removal of singularities. We need not argue separately here
 that resolvents converge on bubbling families.
@@ -93,10 +92,11 @@ charges. Gather the parameters over the limit cloud, invoke
 the limiting solution back to the perturbed problem.
 -/
 
+namespace ExoticFourSphere
+
 noncomputable section
 
 open scoped Yamabe.NormedInstances
-set_option autoImplicit false
 
 namespace Yamabe.Continuation.PerturbedEquations.FinitePerturbation
 open Manifolds Monopole ResolventProbe Uhlenbeck Set
@@ -119,7 +119,8 @@ theorem exists_covers [Fintype L] (g : L → Source P) : ∃ S, Covers g S := by
   · intro s hs
     obtain ⟨l, hl, hs⟩ := Finset.mem_biUnion.mp hs
     obtain ⟨t, ht, hs⟩ := Finset.mem_biUnion.mp hs
-    exact Finset.mem_biUnion.mpr ⟨l, hl, Finset.mem_biUnion.mpr ⟨t, ht, IteratedProbe.tail_mem_deps hs⟩⟩
+    exact Finset.mem_biUnion.mpr ⟨l, hl, Finset.mem_biUnion.mpr ⟨t, ht,
+      IteratedProbe.tail_mem_deps hs⟩⟩
 
 /-- The canonical probe field on a configuration. -/
 def values (S : Finset (IteratedProbe P)) (q : Equation X) (B : Bundle X SpinGaugeGroup)
@@ -182,7 +183,8 @@ def Auxiliary (q : Equation X) (B : Bundle X SpinGaugeGroup) (c : Configuration 
   ∀ x, (B.push (manyRep S)).laplacian q.metric (Connection.push (manyRep S) (q.conn c.A)) y x =
     h.rhs x (input q B c x, y x)
 
-theorem perturb_iff (q : Equation X) (w : L → ℝ) (B : Bundle X SpinGaugeGroup) (c : Configuration X) :
+theorem perturb_iff (q : Equation X) (w : L → ℝ) (B : Bundle X SpinGaugeGroup) (c
+  : Configuration X) :
     perturb g q w B c = 0 ↔ h.Main q w B c (values S q B c) := by
   rw [funext_iff, Main]
   refine forall_congr' fun x => ?_
@@ -190,7 +192,8 @@ theorem perturb_iff (q : Equation X) (w : L → ℝ) (B : Bundle X SpinGaugeGrou
     add_eq_zero_iff_eq_neg]
   simp only [force, term, cut, values_apply, Source.eval]
 
-theorem data_eq_input {q : Equation X} {w : L → ℝ} {B : Bundle X SpinGaugeGroup} {c : Configuration X}
+theorem data_eq_input {q : Equation X} {w : L → ℝ} {B : Bundle X SpinGaugeGroup} {c
+  : Configuration X}
     {y : X → ProbeTuple S} (hm : h.Main q w B c y) (x : X) :
     h.data q w x (c.v x, y x) = input q B c x := by
   have hx := congrArg Prod.fst (hm x)
@@ -198,7 +201,8 @@ theorem data_eq_input {q : Equation X} {w : L → ℝ} {B : Bundle X SpinGaugeGr
   rw [sub_eq_iff_eq_add, add_comm, ← sub_eq_add_neg] at hx
   exact Prod.ext hx.symm rfl
 
-theorem res_zero_iff (q : Equation X) (w : L → ℝ) (B : Bundle X SpinGaugeGroup) (c : Configuration X)
+theorem res_zero_iff (q : Equation X) (w : L → ℝ) (B : Bundle X SpinGaugeGroup) (c
+  : Configuration X)
     (y : X → ProbeTuple S) :
     (∀ x, (h.aug q w).res B (manyRep S) c y x = 0) ↔
       h.Main q w B c y ∧ h.Auxiliary q B c y := by
@@ -210,11 +214,13 @@ theorem res_zero_iff (q : Equation X) (w : L → ℝ) (B : Bundle X SpinGaugeGro
 omit [Model X (Rn 4)] [Fintype L] in
 theorem term_good (l : L) :
     Prescription.SmoothEquivariantOn P (finishRep S) SpinGaugeGroup.out (h.term l) univ := by
-  have hcut : Prescription.SmoothEquivariantOn P (manyRep S) (manyRep (g l).seeds) (fun _ => h.cut l) univ := by
+  have hcut : Prescription.SmoothEquivariantOn P (manyRep S) (manyRep (g l).seeds) (fun _ =>
+    h.cut l) univ := by
     refine goodOn_many.mpr fun s => ?_
     simp only [cut, ProbeTuple.mk_apply]
     exact (goodOn_many.mp Prescription.SmoothEquivariantOn.id) _
-  exact (g l).finish.regular_output.post (Prescription.SmoothEquivariantOn.fst.prodMk (hcut.post Prescription.SmoothEquivariantOn.snd))
+  exact (g l).finish.regular_output.post (Prescription.SmoothEquivariantOn.fst.prodMk (hcut.post
+    Prescription.SmoothEquivariantOn.snd))
 
 omit [Model X (Rn 4)] [Fintype L] in
 theorem rhs_good :
@@ -224,14 +230,16 @@ theorem rhs_good :
     goodOn_many.mp Prescription.SmoothEquivariantOn.snd s
   refine goodOn_many.mpr fun s => ?_
   simp only [rhs, ProbeTuple.mk_apply]
-  exact ((hp s).sub (s.val.rhs_good.post (Prescription.SmoothEquivariantOn.fst.prodMk (hp (h.tail s))))).smul smoothOn_const
+  exact ((hp s).sub (s.val.rhs_good.post (Prescription.SmoothEquivariantOn.fst.prodMk (hp
+    (h.tail s))))).smul smoothOn_const
 
 theorem pack_good {K : Type} [TopologicalSpace K]
     {q : Param K → Equation X} {w : Param K → L → ℝ}
     (hq : (Equation.pack q).RegularBackground (P.pull Prod.snd))
     (hw : Smooth ⊤ w) :
     (h.pack q w).RegularBackground (P.pull Prod.snd) (manyRep S) := by
-  have hf : Prescription.SmoothEquivariantOn (P.pull (Prod.snd : Param K × X → X)) (finishRep S) SpinGaugeGroup.out
+  have hf : Prescription.SmoothEquivariantOn (P.pull (Prod.snd : Param K × X →
+    X)) (finishRep S) SpinGaugeGroup.out
       (fun p => h.force (w p.1) p.2) univ := by
     classical
     unfold force
@@ -243,11 +251,14 @@ theorem pack_good {K : Type} [TopologicalSpace K]
       simp only [Finset.sum_insert hl]
       exact (((h.term_good l).comp smoothOn_snd (mapsTo_univ ..)).smul
         ((hw.comp smooth_fst).apply l).smoothOn).add ih
-  have hd : Prescription.SmoothEquivariantOn (P.pull (Prod.snd : Param K × X → X)) (finishRep S) inRep
+  have hd : Prescription.SmoothEquivariantOn (P.pull (Prod.snd : Param K × X →
+    X)) (finishRep S) inRep
       (fun p => h.data (q p.1) (w p.1) p.2) univ :=
-    ((hq.prescription.post Prescription.SmoothEquivariantOn.fst).sub (Prescription.SmoothEquivariantOn.fst.post hf)).prodMk Prescription.SmoothEquivariantOn.fst
+    ((hq.prescription.post Prescription.SmoothEquivariantOn.fst).sub
+      (Prescription.SmoothEquivariantOn.fst.post hf)).prodMk Prescription.SmoothEquivariantOn.fst
   exact ⟨hq, hf.neg.prodMk
-    ((h.rhs_good.comp smoothOn_snd (mapsTo_univ ..)).post (hd.prodMk Prescription.SmoothEquivariantOn.snd))⟩
+    ((h.rhs_good.comp smoothOn_snd (mapsTo_univ ..)).post (hd.prodMk
+      Prescription.SmoothEquivariantOn.snd))⟩
 
 end Covers
 
@@ -263,7 +274,8 @@ variable {P : Bundle X SO4} {L : Type} [Fintype L]
   {g : L → Source P} {S : Finset (IteratedProbe P)}
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
-    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Boundaryless X] [ConnectedSpace X] in
+    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Boundaryless X]
+      [ConnectedSpace X] in
 private theorem config_one {B : Bundle X SpinGaugeGroup} {c : Configuration X}
     (hc : B.SmoothConfig ⊤ c) :
     B.SmoothConfig 1 c :=
@@ -273,8 +285,10 @@ namespace Covers
 variable (h : Covers g S)
 
 section
-variable {q : Equation X} {w : L → ℝ} {B : Bundle X SpinGaugeGroup} {c : Configuration X} {y : X → ProbeTuple S}
-variable (hq : q.RegularBackground P) (hB : B.Regular ⊤) (hr : B.rotationBundle = P) (hc : B.SmoothConfig ⊤ c)
+variable {q : Equation X} {w : L → ℝ} {B : Bundle X SpinGaugeGroup} {c : Configuration X} {y : X
+  → ProbeTuple S}
+variable (hq : q.RegularBackground P) (hB : B.Regular ⊤) (hr : B.rotationBundle = P) (hc
+  : B.SmoothConfig ⊤ c)
 include hq hB hr hc
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
@@ -283,10 +297,12 @@ theorem lap_apply
     (hy : (B.push (manyRep S)).SmoothSection ⊤ y) (x : X) (s : S) :
     (B.push (manyRep S)).laplacian q.metric (Connection.push (manyRep S) (q.conn c.A)) y x s =
       (uBundle B).laplacian q.metric (uConn q c) (fun z => y z s) x := by
-  have ha : B.rotationBundle.SmoothConnection ⊤ q.rotationConnection := by rw [hr]; exact fun x => hq.alpha x (mem_univ x)
+  have ha : B.rotationBundle.SmoothConnection ⊤ q.rotationConnection
+    := by rw [hr]; exact fun x => hq.alpha x (mem_univ x)
   have hb : B.SmoothConnection ⊤ (q.conn c.A) :=
     (Bundle.smoothConnection_joinConn_iff (hB.of_le le_top)).mpr ⟨ha, hc.A⟩
-  have he (k : SpinGaugeGroup) (v : ProbeTuple S) : ProbeTuple.proj s (manyRep S k v) = uRep k (ProbeTuple.proj s v) := by
+  have he (k : SpinGaugeGroup) (v : ProbeTuple S) : ProbeTuple.proj s (manyRep S k v)
+    = uRep k (ProbeTuple.proj s v) := by
     simp only [ProbeTuple.proj_apply, manyRep_apply]
   have hnat :
       (uBundle B).laplacian q.metric (uConn q c) (ProbeTuple.proj s ∘ y) x =
@@ -305,8 +321,10 @@ theorem auxiliary_iff
     h.Auxiliary q B c y ↔
       ∀ s : S, Helmholtz (uBundle B) q.metric (uConn q c) s.val.scale (fun x => y x s) =
         fun x => s.val.rhs x (input q B c x, y x (h.tail s)) := by
-  have ext (a b : ProbeTuple S) : a = b ↔ ∀ s : S, a s = b s := ⟨by rintro rfl; exact fun _ => rfl, ProbeTuple.ext⟩
-  simp only [Auxiliary, ext, funext_iff, rhs, ProbeTuple.mk_apply, Helmholtz, Pi.sub_apply, Pi.smul_apply]
+  have ext (a b : ProbeTuple S) : a = b ↔ ∀ s : S, a s = b s := ⟨by rintro rfl; exact fun _ =>
+    rfl, ProbeTuple.ext⟩
+  simp only [Auxiliary, ext, funext_iff, rhs, ProbeTuple.mk_apply, Helmholtz, Pi.sub_apply,
+    Pi.smul_apply]
   rw [forall_comm]
   refine forall_congr' fun s => forall_congr' fun x => ?_
   rw [lap_apply hq hB hr hc hy x s, eq_inv_smul_iff₀ s.val.eps_pos.ne', eq_comm,
@@ -442,7 +460,8 @@ public theorem compact_aux {I L : Type} [Fintype L] {l : Ultrafilter I}
     (hz : ∀ i, (B i).SmoothConfig ⊤ (z i))
     (hs : ∀ i, perturb g (q (t i)) (w i) (B i) (z i) = 0) :
     ∃ (B₀ : Bundle X SpinGaugeGroup) (z₀ : Configuration X),
-      Canonical B₀ ∧ B₀.Regular ⊤ ∧ B₀.rotationBundle = P ∧ charge o B₀.adjointGaugeBundle ≤ target ∧
+      Canonical B₀ ∧ B₀.Regular ⊤ ∧ B₀.rotationBundle = P ∧ charge o B₀.adjointGaugeBundle
+        ≤ target ∧
       B₀.SmoothConfig ⊤ z₀ ∧ perturb g (q t₀) w₀ B₀ z₀ = 0 ∧
       ChargeDrop l o B z B₀ z₀ := by
   obtain ⟨S, hcover⟩ := exists_covers g
@@ -450,10 +469,12 @@ public theorem compact_aux {I L : Type} [Fintype L] {l : Ultrafilter I}
   -- Pack the augmented family over the cloud.
   let tc : FilterLimit l.toFilter → ℝ := FilterLimit.extend t t₀
   let wc : FilterLimit l.toFilter → L → ℝ := FilterLimit.extend w w₀
-  let Q : AugmentedEquation (FilterLimit l.toFilter × X) (ProbeTuple S) := hcover.pack (K := FilterLimit.Base l.toFilter) (q ∘ tc) wc
+  let Q : AugmentedEquation (FilterLimit l.toFilter × X) (ProbeTuple S) := hcover.pack (K :=
+    FilterLimit.Base l.toFilter) (q ∘ tc) wc
   have hQ : Q.RegularBackground (P.pull Prod.snd) (manyRep S) := by
     have htc : Smooth ⊤ tc := smooth_from_param (FilterLimit.continuous_extend.mpr ht)
-    exact hcover.pack_good ((Equation.regularBackground_pack_iff h.regular_bundle).mpr (hq.comp htc h.regular_bundle))
+    exact hcover.pack_good ((Equation.regularBackground_pack_iff h.regular_bundle).mpr (hq.comp
+      htc h.regular_bundle))
       (smooth_from_param (FilterLimit.continuous_extend.mpr hw))
   have hQor (p : FilterLimit l.toFilter) : (Q.slice p).solderForm.orient = o := hor (tc p)
   have hqt (a : ℝ) : (q a).RegularBackground P := hq.apply a h.regular_bundle
@@ -480,9 +501,9 @@ public theorem compact_aux {I L : Type} [Fintype L] {l : Ultrafilter I}
 end Yamabe.Continuation.PerturbedEquations.FinitePerturbation
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Uhlenbeck compactness for the perturbed monopole problem
@@ -519,7 +540,8 @@ theorem compact {I L : Type} [Fintype L] {l : Ultrafilter I}
     (hz : ∀ i, (B i).SmoothConfig ⊤ (z i))
     (hs : ∀ i, perturb g (q (t i)) (w i) (B i) (z i) = 0) :
     ∃ (B₀ : Bundle X SpinGaugeGroup) (z₀ : Configuration X),
-      Canonical B₀ ∧ B₀.Regular ⊤ ∧ B₀.rotationBundle = P ∧ charge o B₀.adjointGaugeBundle ≤ target ∧
+      Canonical B₀ ∧ B₀.Regular ⊤ ∧ B₀.rotationBundle = P ∧ charge o B₀.adjointGaugeBundle
+        ≤ target ∧
       B₀.SmoothConfig ⊤ z₀ ∧ perturb g (q t₀) w₀ B₀ z₀ = 0 ∧
       ChargeDrop l o B z B₀ z₀ :=
   compact_aux h hq hor hm ht hw hB hrot hk hz hs
@@ -528,4 +550,4 @@ end Yamabe.Continuation.PerturbedEquations.FinitePerturbation
 
 end
 
-end OAI
+end ExoticFourSphere

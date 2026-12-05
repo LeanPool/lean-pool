@@ -11,18 +11,19 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitWeights
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitDecomposition
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitLift
 
-namespace OAI
-
 /-! Freeness of Gauge on the regular orbit. A stabilizer preserves
 grade so lies in the diagonal torus; the occupied weights then determine
 its lift up to the kernel (see `phased_fixed`). -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.Monopole.Orbit
 
 open CalibratedOrbit CoveringGaugeGroup Spinor
 
-private theorem diagonal {g : CoveringGaugeGroup} (h : ad g regularOrbit.grade = regularOrbit.grade) :
+private theorem diagonal {g : CoveringGaugeGroup} (h : ad g regularOrbit.grade
+  = regularOrbit.grade) :
     g ∈ DiagonalTorus.lift.range := by
   rw [← LiftedCentralizer.empty, mem_CenLift]
   intro k _
@@ -59,9 +60,9 @@ theorem reg_free (g : GaugeGroup) (h : gauge g regularOrbit.v = regularOrbit.v) 
 end Yamabe.Monopole.Orbit
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Monopole.CalibratedOrbit
@@ -72,9 +73,9 @@ theorem reg_free (g : GaugeGroup) (h : Spinor.gauge g regularOrbit.v = regularOr
 end Yamabe.Monopole.CalibratedOrbit
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Monopole
@@ -130,14 +131,16 @@ end CalibratedOrbit
 namespace Spinor
 
 theorem distRegularOrbit_gauge (g : GaugeGroup) (x : Spinor) :
-    distRegularOrbit (gauge g x) = x.distRegularOrbit := CalibratedOrbit.regularOrbit.infDist_gauge g x
+    distRegularOrbit (gauge g x) = x.distRegularOrbit :=
+      CalibratedOrbit.regularOrbit.infDist_gauge g x
 
 theorem distCalibratedOrbits_gauge (g : GaugeGroup) (x : Spinor) :
     distCalibratedOrbits (gauge g x) = x.distCalibratedOrbits :=
-  CalibratedOrbit.distCalibratedOrbits_congr _ _ id Function.surjective_id (fun i => i.infDist_gauge g x)
+  CalibratedOrbit.distCalibratedOrbits_congr _ _ id Function.surjective_id (fun i =>
+    i.infDist_gauge g x)
 
 end Spinor
 end Yamabe.Monopole
 end
 
-end OAI
+end ExoticFourSphere

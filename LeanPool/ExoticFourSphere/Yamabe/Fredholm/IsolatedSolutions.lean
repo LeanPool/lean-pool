@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Operator
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Pullback
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SmoothConvergence
 
-namespace OAI
-
 /-!
 # Smooth interface for the degree on closed manifolds
 
@@ -18,10 +16,10 @@ namespace OAI
 * `IsolatedLocus q B S W`: a compact, open, free portion of smooth solutions modulo smooth
   gauges. `IsolatedFamily` for families.
 
-No Sobolev spaces needed as input. For degree, see `OAI.Yamabe.Fredholm.MonopoleCount`.
+No Sobolev spaces needed as input. For degree, see `ExoticFourSphere.Yamabe.Fredholm.MonopoleCount`.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 open Filter Set Topology
@@ -53,7 +51,8 @@ def Stable (q : Equation X) (B : Bundle X SpinGaugeGroup) (S : GaugeCondition X)
   ∀ ⦃c g⦄, SolutionSet q B c → W c → B.Gauge B ⊤ g → g ∈ S →
     SolutionSet q B (B.act B g c) → W (B.act B g c)
 
-/-- An isolated solution set as data for degree in families. Assumptions on `X`, `B`, `q`, `S` separate.
+/-- An isolated solution set as data for degree in families. Assumptions on `X`, `B`, `q`, `S`
+separate.
 The tests for compactness and isolation use ultrafilters on sequences; in applications
 the parameter will be first countable. -/
 structure IsolatedFamily {T : Type} [TopologicalSpace T]
@@ -68,7 +67,8 @@ structure IsolatedFamily {T : Type} [TopologicalSpace T]
     ∃ (c' : Configuration X) (g : ℕ → X → SpinGaugeGroup), SolutionSet (q t') B c' ∧ W t' c' ∧
       (∀ᶠ n in (U : Filter ℕ), B.Gauge B ⊤ (g n) ∧ g n ∈ S) ∧
       B.ConfigConverges U ⊤ (fun n => B.act B (g n) (c n)) c'
-  isolated (U : Ultrafilter ℕ) {t : ℕ → T} {t' : T} {c : ℕ → Configuration X} {c' : Configuration X} :
+  isolated (U : Ultrafilter ℕ) {t : ℕ → T} {t' : T} {c : ℕ → Configuration X} {c'
+    : Configuration X} :
     t' ∈ s → Tendsto t U (𝓝 t') →
     (∀ᶠ n in (U : Filter ℕ), t n ∈ s ∧ SolutionSet (q (t n)) B (c n)) →
     SolutionSet (q t') B c' → W t' c' → B.ConfigConverges U ⊤ c c' →
@@ -171,4 +171,4 @@ end Yamabe.Fredholm
 
 end
 
-end OAI
+end ExoticFourSphere

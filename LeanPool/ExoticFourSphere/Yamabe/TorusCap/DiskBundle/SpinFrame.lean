@@ -7,9 +7,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.Shift
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FramedBundle.Collar
 
-namespace OAI
+/-!
+# Disk Bundle: Spin Frame
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 @[expose] public section
 noncomputable section
@@ -26,4 +29,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

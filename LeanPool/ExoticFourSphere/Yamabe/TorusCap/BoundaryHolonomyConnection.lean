@@ -9,11 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryFieldTangential
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ThreeTorus
 public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 
-namespace OAI
-
 /-! # Rebuilding a form from Hexagonal coefficients -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.TorusCap
@@ -68,13 +66,12 @@ end Hexagonal
 end Yamabe.TorusCap
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! # Slice connection -/
 
-set_option autoImplicit false
 
 public noncomputable section
 namespace Yamabe.TorusCap
@@ -90,7 +87,8 @@ lemma sliceConnectionLinear_e (u : TangentialFiber) (i : Fin 3) :
   simp only [TangentialFiber.connectionComponent_apply]
 
 /-- Connection represented by slice data. -/
-@[expose] def sliceConnection (u : Tor3 → TangentialFiber) (y : Tor3) : (Fin 3 → ℝ) →L[ℝ] GaugeAlgebra :=
+@[expose] def sliceConnection (u : Tor3 → TangentialFiber) (y : Tor3) : (Fin 3 →
+  ℝ) →L[ℝ] GaugeAlgebra :=
   sliceConnectionLinear (u y)
 
 lemma sliceConnection_apply (u : Tor3 → TangentialFiber) (y : Tor3) (v : Fin 3 → ℝ) :
@@ -106,4 +104,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.SurfacePanels
 
-namespace OAI
-
 /-!
 # Topology of doubled pants
 
@@ -21,6 +19,8 @@ we reflect back into the closed half).
 We also identify interior and boundary of the core, and show path
 connectedness for these pants using convexity of the hexagon.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -75,7 +75,8 @@ theorem eventually_of_half {p : Pants → Prop}
     by_cases ha : a ∈ side b
     · filter_upwards [continuous_pt.continuousAt.eventually (hp b ha)] with a' hp' ha'
       simpa only [panel_pt ha'] using hp' a'.coordinate_mem
-    · filter_upwards [(isClosed_side b).isOpen_compl.mem_nhds ha] with _ h using fun h' => (h h').elim
+    · filter_upwards [(isClosed_side b).isOpen_compl.mem_nhds ha] with _ h using fun h' =>
+      (h h').elim
   filter_upwards [H] with a' ha'
   obtain ⟨b, hb⟩ := exists_side a'
   exact ha' b hb
@@ -84,7 +85,7 @@ theorem isOpen_image_panel (b : Bool) {s : Set B} (hs : s ⊆ W) (ho : IsOpen s)
     IsOpen (panel b '' s) := by
   rw [isOpen_iff_mem_nhds]
   rintro a ⟨y, hy, he⟩
-  show ∀ᶠ a' in 𝓝 a, a' ∈ panel b '' s
+  change ∀ᶠ a' in 𝓝 a, a' ∈ panel b '' s
   apply eventually_of_half
   intro c hc
   have hx := half_subset_W a.coordinate_mem
@@ -106,7 +107,7 @@ theorem continuousOn_panel (b : Bool) : ContinuousOn (panel b) W := by
   intro x hx
   apply ContinuousAt.continuousWithinAt
   intro s hs
-  show ∀ᶠ y in 𝓝 x, panel b y ∈ s
+  change ∀ᶠ y in 𝓝 x, panel b y ∈ s
   have hd := W_subset_D hx
   have Hhalf : ∀ᶠ y in 𝓝 x, y ∈ half → panel b y ∈ s := by
     by_cases hb : x ∈ half
@@ -138,7 +139,7 @@ theorem continuousOn_panel (b : Bool) : ContinuousOn (panel b) W := by
 theorem continuous_symm (σ : Equiv.Perm (Fin 3)) (f : Bool) : Continuous (symm σ f) := by
   rw [continuous_iff_continuousAt]
   intro a s hs
-  show ∀ᶠ a' in 𝓝 a, symm σ f a' ∈ s
+  change ∀ᶠ a' in 𝓝 a, symm σ f a' ∈ s
   apply eventually_of_half
   intro b ha
   have hs' : s ∈ 𝓝 (panel (xor f b) (sym σ a.coordinate)) := by
@@ -200,8 +201,9 @@ theorem panel_interior_core_iff (b : Bool) {x : B} (hx : x ∈ W) :
     have ho : IsOpen s := by
       rw [isOpen_iff_mem_nhds]
       intro y hy
-      show ∀ᶠ z in 𝓝 y, ∀ i, q i z < 1
-      exact eventually_all.mpr fun i => (continuous_q i).continuousAt.eventually (gt_mem_nhds (hy i))
+      change ∀ᶠ z in 𝓝 y, ∀ i, q i z < 1
+      exact eventually_all.mpr fun i => (continuous_q i).continuousAt.eventually (gt_mem_nhds
+        (hy i))
     have ho' := isOpen_image_panel b inter_subset_left (isOpen_W.inter ho)
     refine interior_maximal ?_ ho' ⟨x, ⟨hx, h⟩, rfl⟩
     rintro _ ⟨y, ⟨hy, hs⟩, rfl⟩
@@ -258,6 +260,7 @@ theorem closure_interior_core : closure (interior core) = core := by
 -- The same proof works for the core, its interior, and all extended pants:
 -- connect on each side to a common point of edge 0.
 
+/-- Ear mid defined by `(-1, 1/2)`. -/
 noncomputable def earMid : B := (-1, 1/2)
 
 theorem seamChartMid_val (i : Fin 3) : -1 ≤ q i earMid ∧ q i earMid < 1 := by
@@ -318,11 +321,13 @@ theorem pc_half : IsPathConnected half := by
   have hw := hn.trans width_pos
   obtain ⟨hl, ht⟩ := (fromCuff_mem_half i hw).mp (by rwa [he])
   let f (r : ℝ) := fromCuff i (r, w.2)
-  have hf : Continuous f := (contDiff_fromCuff i).continuous.comp (continuous_id.prodMk continuous_const)
+  have hf : Continuous f := (contDiff_fromCuff i).continuous.comp (continuous_id.prodMk
+    continuous_const)
   have hy : f 0 ∈ hex := (fromCuff_mem_hex i (w := (0, w.2)) width_pos).mpr ⟨le_rfl, ht⟩
   apply (join hy).trans
   have hpc := (convex_Icc (𝕜 := ℝ) w.1 0).isPathConnected ⟨_, left_mem_Icc.mpr hn.le⟩
-  have hj := (hpc.joinedIn 0 (right_mem_Icc.mpr hn.le) w.1 (left_mem_Icc.mpr hn.le)).map hf.continuousOn
+  have hj := (hpc.joinedIn 0 (right_mem_Icc.mpr hn.le) w.1 (left_mem_Icc.mpr hn.le)).map
+    hf.continuousOn
   rw [show f w.1 = x from he] at hj
   apply hj.mono
   rintro _ ⟨r, hr, rfl⟩
@@ -338,7 +343,8 @@ end Yamabe.Surgery.Pants.SurfaceTopology
 namespace Yamabe.Surgery.Pants
 
 attribute [instance]
-  SurfaceTopology.t2 SurfaceTopology.secondCountable SurfaceTopology.locallyCompact SurfaceTopology.pathConnected
+  SurfaceTopology.t2 SurfaceTopology.secondCountable SurfaceTopology.locallyCompact
+    SurfaceTopology.pathConnected
 
 export SurfaceTopology (
   continuous_pt
@@ -401,4 +407,4 @@ end Yamabe.Surgery.Pants
 
 end
 
-end OAI
+end ExoticFourSphere

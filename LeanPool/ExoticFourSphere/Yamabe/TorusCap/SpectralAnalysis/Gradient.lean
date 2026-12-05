@@ -7,16 +7,16 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.SpectralAnalysis.Normalize
 
-namespace OAI
-
 /-!
 # Longitudinal projection and intertwiners
 -/
 
+namespace ExoticFourSphere
+
 namespace Yamabe.TorusCap.SpectralAnalysis
 public noncomputable section
 
-open Monopole Manifolds Sobolev OAI.Yamabe.Boundary Spectrum
+open Monopole Manifolds Sobolev ExoticFourSphere.Yamabe.Boundary Spectrum
 open Gauge (gaugeOrder)
 open TangentialTrace (SpectralComponent projection grad energyB)
 open FullTrace (plus minus lowMode ofTan tan reflect)
@@ -24,7 +24,8 @@ open scoped RealInnerProductSpace Topology NormedInstances
 
 
 lemma longitudinal_grad (t ξ) : projection t .longitudinal (grad t ξ) = grad t ξ :=
-  TangentialTrace.ext_block fun k => by rw [block_proj, TangentialTrace.block_grad, (slab k).longitudinal_grad]
+  TangentialTrace.ext_block fun k => by rw [block_proj, TangentialTrace.block_grad,
+    (slab k).longitudinal_grad]
 
 lemma proj_longitudinal_eq_self_iff (t : TorusAngles) (u : TangentialTrace) :
     projection t .longitudinal u = u ↔ ∃ ξ, grad t ξ = u := by
@@ -32,7 +33,8 @@ lemma proj_longitudinal_eq_self_iff (t : TorusAngles) (u : TangentialTrace) :
   · have hs : projection t .low u = 0 := by
       rw [← h, proj_proj, ite_eq_right (by decide)]
     obtain ⟨x, hx⟩ := polar.solve (show lowMode t (ofTan u) = 0 by rw [lowMode_ofTan, hs, map_zero])
-    refine ⟨- ((muDrop (gaugeOrder+1)).symm (FullTrace.normal x)), TangentialTrace.ext_block fun k => ?_⟩
+    refine ⟨- ((muDrop (gaugeOrder+1)).symm (FullTrace.normal x)),
+      TangentialTrace.ext_block fun k => ?_⟩
     rw [TangentialTrace.block_grad, map_neg, block_up, FullTrace.normal, Modes.block_map]
     apply (slab k).solve (t := t) (y := Modes.block k x)
     · exact (block_Q ..).symm.trans (by rw [hx, FullTrace.block_ofTan])
@@ -79,4 +81,4 @@ lemma proj_intertwine {t₁ t₂ : TorusAngles} (A : TangentialTrace →L[ℝ] T
 end
 end Yamabe.TorusCap.SpectralAnalysis
 
-end OAI
+end ExoticFourSphere

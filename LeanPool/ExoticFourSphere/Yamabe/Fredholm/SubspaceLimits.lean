@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.KernelOrientation
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.LocallyConvex.HahnBanach
 
-namespace OAI
-
 /-!
 # Continuity of orientations in finite-dimensional subspaces
 
@@ -19,8 +17,11 @@ namespace OAI
   agree on orientations eventually.
 * `SubspaceLimit.eventually_sdiv`: two converging orientations have eventually
   constant ratio.
-* `SubspaceLimit.of_frame`, `SubspaceLimit.fmap`, `SubspaceLimit.fmap_prod`: framing, transport and products.
+* `SubspaceLimit.of_frame`, `SubspaceLimit.fmap`, `SubspaceLimit.fmap_prod`: framing, transport
+and products.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -106,9 +107,11 @@ theorem eventually_readout (c : SubspaceFrame l Ks K)
       Tendsto (fun x => (vs x : E)) l (𝓝 (v : E)) →
       Tendsto (fun x => rs x (vs x)) l (𝓝 (r v))) :
     ∀ᶠ x in l, Bijective (rs x) ∧
-      (LinearOrientation.fmap (c.map x)).trans (LinearOrientation.fmap (rs x)) = LinearOrientation.fmap r := by
+      (LinearOrientation.fmap (c.map x)).trans (LinearOrientation.fmap (rs x))
+        = LinearOrientation.fmap r := by
   have := c.finite_dimensional
-  filter_upwards [c.bijective, LinearOrientation.eventually_fmap (fs := fun x => (rs x).comp (c.map x))
+  filter_upwards [c.bijective, LinearOrientation.eventually_fmap (fs := fun x =>
+    (rs x).comp (c.map x))
     (fun v => lim _ _ (c.converges v)) hr] with x hc hx
   have hb : Bijective (rs x) := (hc.of_comp_iff _).mp hx.1
   exact ⟨hb, by rw [← LinearOrientation.fmap_comp hb hc, hx.2]⟩
@@ -118,7 +121,8 @@ with the same transport as the chart. -/
 theorem eventually_fmap (c : SubspaceFrame l Ks K)
     {fs : ∀ x, K →ₗ[ℝ] Ks x}
     (lim : ∀ v : K, Tendsto (fun x => (fs x v : E)) l (𝓝 (v : E))) :
-    ∀ᶠ x in l, Bijective (fs x) ∧ LinearOrientation.fmap (fs x) = LinearOrientation.fmap (c.map x) := by
+    ∀ᶠ x in l, Bijective (fs x) ∧ LinearOrientation.fmap (fs x) = LinearOrientation.fmap (c.map
+      x) := by
   have := c.finite_dimensional
   obtain ⟨r, hr⟩ := Submodule.ClosedComplemented.of_finiteDimensional K
   let rs x := r.toLinearMap.comp (Ks x).subtype
@@ -131,7 +135,8 @@ theorem eventually_fmap (c : SubspaceFrame l Ks K)
   have hb := (hc.1.of_comp_iff' (fs x)).mp hx.1
   refine ⟨hb, SignEquiv.ext fun a => ?_⟩
   apply (LinearOrientation.fmap (rs x)).injective
-  rw [← LinearOrientation.fmap_comp_apply hc.1 hb, hx.2, ← SignEquiv.trans_apply, hc.2, LinearOrientation.fmap_id]
+  rw [← LinearOrientation.fmap_comp_apply hc.1 hb, hx.2, ← SignEquiv.trans_apply, hc.2,
+    LinearOrientation.fmap_id]
 
 theorem eventually_fmap_eq (c d : SubspaceFrame l Ks K) :
     ∀ᶠ x in l, LinearOrientation.fmap (c.map x) = LinearOrientation.fmap (d.map x) :=
@@ -183,7 +188,8 @@ theorem comp (ho : SubspaceLimit l Ks os K o)
     {Y : Type*} {g : Y → X} {k : Filter Y} (hg : Tendsto g k l) :
     SubspaceLimit k (fun y => Ks (g y)) (fun y => os (g y)) K o := by
   obtain ⟨c, hc⟩ := ho
-  exact ⟨⟨c.finite_dimensional, fun y => c.map (g y), hg.eventually c.bijective, fun v => (c.converges v).comp hg⟩,
+  exact ⟨⟨c.finite_dimensional, fun y => c.map (g y), hg.eventually c.bijective, fun v =>
+    (c.converges v).comp hg⟩,
     hg.eventually hc⟩
 
 theorem eventually_readout (ho : SubspaceLimit l Ks os K o)
@@ -191,7 +197,8 @@ theorem eventually_readout (ho : SubspaceLimit l Ks os K o)
     (lim : ∀ (vs : ∀ x, Ks x) (v : K),
       Tendsto (fun x => (vs x : E)) l (𝓝 (v : E)) →
       Tendsto (fun x => rs x (vs x)) l (𝓝 (r v))) :
-    ∀ᶠ x in l, Bijective (rs x) ∧ LinearOrientation.fmap (rs x) (os x) = LinearOrientation.fmap r o := by
+    ∀ᶠ x in l, Bijective (rs x) ∧ LinearOrientation.fmap (rs x) (os x)
+      = LinearOrientation.fmap r o := by
   obtain ⟨c, hc⟩ := ho
   filter_upwards [hc, c.eventually_readout hr lim] with x hx hr
   exact ⟨hr.1, by rw [← hx, ← SignEquiv.trans_apply, hr.2]⟩
@@ -208,7 +215,8 @@ theorem of_frame [FiniteDimensional ℝ V]
     {fs : ∀ x, V →ₗ[ℝ] Ks x} {f : V →ₗ[ℝ] K}
     (hs : ∀ᶠ x in l, Bijective (fs x)) (hf : Bijective f)
     (lim : ∀ v, Tendsto (fun x => (fs x v : E)) l (𝓝 (f v : E))) (a : LinearOrientation V) :
-    SubspaceLimit l Ks (fun x => LinearOrientation.fmap (fs x) a) K (LinearOrientation.fmap f a) := by
+    SubspaceLimit l Ks (fun x => LinearOrientation.fmap (fs x) a) K (LinearOrientation.fmap f a)
+      := by
   let e := LinearEquiv.ofBijective f hf
   let c : SubspaceFrame l Ks K :=
     { finite_dimensional := e.finiteDimensional
@@ -219,7 +227,8 @@ theorem of_frame [FiniteDimensional ℝ V]
   refine ⟨c, hs.mono fun x hx => ?_⟩
   rw [LinearOrientation.fmap_of_bijective hf]
   change LinearOrientation.fmap ((fs x).comp e.symm.toLinearMap) (LinearOrientation.map e a) = _
-  rw [LinearOrientation.fmap_comp_apply hx e.symm.bijective, LinearOrientation.fmap_toLinearMap, LinearOrientation.map_symm_map]
+  rw [LinearOrientation.fmap_comp_apply hx e.symm.bijective, LinearOrientation.fmap_toLinearMap,
+    LinearOrientation.map_symm_map]
 
 variable {Js : X → Submodule ℝ F} {J : Submodule ℝ F}
 
@@ -229,25 +238,29 @@ theorem fmap (ho : SubspaceLimit l Ks os K o)
     (lim : ∀ (vs : ∀ x, Ks x) (v : K),
       Tendsto (fun x => (vs x : E)) l (𝓝 (v : E)) →
       Tendsto (fun x => (Ts x (vs x) : F)) l (𝓝 (T v : F))) :
-    SubspaceLimit l Js (fun x => LinearOrientation.fmap (Ts x) (os x)) J (LinearOrientation.fmap T o) := by
+    SubspaceLimit l Js (fun x => LinearOrientation.fmap (Ts x) (os x)) J (LinearOrientation.fmap
+      T o) := by
   obtain ⟨c, hc⟩ := ho
   have := c.finite_dimensional
   apply (of_frame (fs := fun x => (Ts x).comp (c.map x))
-    ((hs.and c.bijective).mono fun _ hx => hx.1.comp hx.2) h (fun v => lim _ _ (c.converges v)) o).congr
+    ((hs.and c.bijective).mono fun _ hx => hx.1.comp hx.2) h (fun v =>
+      lim _ _ (c.converges v)) o).congr
   filter_upwards [hs, c.bijective, hc] with x hs hb he
   rw [LinearOrientation.fmap_comp_apply hs hb, he]
 
 theorem fmap_prod
     {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
-    {Us : X → Submodule ℝ G} {U : Submodule ℝ G} {as' : ∀ x, LinearOrientation (Us x)} {a : LinearOrientation U}
+    {Us : X → Submodule ℝ G} {U : Submodule ℝ G} {as' : ∀ x, LinearOrientation (Us x)} {a
+      : LinearOrientation U}
     (ho : SubspaceLimit l Ks os K o) (ha : SubspaceLimit l Us as' U a)
     {Ts : ∀ x, (Ks x × Us x) →ₗ[ℝ] Js x} {T : (K × U) →ₗ[ℝ] J}
     (hs : ∀ᶠ x in l, Bijective (Ts x)) (h : Bijective T)
     (lim : ∀ (vs : ∀ x, Ks x) (v : K) (ws : ∀ x, Us x) (w : U),
       Tendsto (fun x => (vs x : E)) l (𝓝 (v : E)) →
       Tendsto (fun x => (ws x : G)) l (𝓝 (w : G)) →
-      Tendsto (fun x => (Ts x (vs x, ws x) : F)) l (𝓝 (T (v,w) : F))) :
-    SubspaceLimit l Js (fun x => LinearOrientation.fmap (Ts x) (LinearOrientation.prod (os x) (as' x))) J
+      Tendsto (fun x => (Ts x (vs x, ws x) : F)) l (𝓝 (T (v, w) : F))) :
+    SubspaceLimit l Js (fun x => LinearOrientation.fmap (Ts x) (LinearOrientation.prod (os x)
+      (as' x))) J
       (LinearOrientation.fmap T (LinearOrientation.prod o a)) := by
   obtain ⟨c, hc⟩ := ho
   obtain ⟨d, hd⟩ := ha
@@ -267,7 +280,7 @@ theorem fmap_prod_right_const [FiniteDimensional ℝ V]
     (hs : ∀ᶠ x in l, Bijective (Ts x)) (h : Bijective T)
     (lim : ∀ (vs : ∀ x, Ks x) (v : K) (w : V),
       Tendsto (fun x => (vs x : E)) l (𝓝 (v : E)) →
-      Tendsto (fun x => (Ts x (vs x, w) : F)) l (𝓝 (T (v,w) : F)))
+      Tendsto (fun x => (Ts x (vs x, w) : F)) l (𝓝 (T (v, w) : F)))
     (a : LinearOrientation V) :
     SubspaceLimit l Js (fun x => LinearOrientation.fmap (Ts x) (LinearOrientation.prod (os x) a)) J
       (LinearOrientation.fmap T (LinearOrientation.prod o a)) := by
@@ -280,7 +293,8 @@ theorem fmap_prod_right_const [FiniteDimensional ℝ V]
     ((hs.and bij).mono fun _ hx => hx.1.comp hx.2) h
     (fun v => lim _ _ _ (c.converges v.1)) _).congr
   filter_upwards [hs, bij, c.bijective, hc] with x hs hb bc hc
-  rw [LinearOrientation.fmap_comp_apply hs hb, LinearOrientation.fmap_prodMap bc bi, hc, LinearOrientation.fmap_id, SignEquiv.refl_apply]
+  rw [LinearOrientation.fmap_comp_apply hs hb, LinearOrientation.fmap_prodMap bc bi, hc,
+    LinearOrientation.fmap_id, SignEquiv.refl_apply]
 
 end SubspaceLimit
 
@@ -288,4 +302,4 @@ end Yamabe.Fredholm
 
 end
 
-end OAI
+end ExoticFourSphere

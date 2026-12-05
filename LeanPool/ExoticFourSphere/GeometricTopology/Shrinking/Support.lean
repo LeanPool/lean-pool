@@ -7,18 +7,22 @@ module
 
 public import LeanPool.ExoticFourSphere.GeometricTopology.Shrinking.RadialCompression
 
-namespace OAI
+/-!
+# Shrinking: Support
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 namespace GeometricTopology.Shrinking
 open Set Function Topology TopologicalSpace Filter Metric
 
-set_option autoImplicit false
 noncomputable section
 
 variable {X Y Z : Type*} [MetricSpace X] [MetricSpace Y] [MetricSpace Z]
-    [CompactSpace X] [CompactSpace Y] [CompactSpace Z] {bX : Set X} {bY : Set Y} {bZ U S : Set Z} {c : Z}
+    [CompactSpace X] [CompactSpace Y] [CompactSpace Z] {bX : Set X} {bY : Set Y} {bZ U S
+      : Set Z} {c : Z}
 
 omit [CompactSpace X] [CompactSpace Z] in
 lemma QuotientWithNullFibers.at_rim (p : QuotientWithNullFibers bX bZ) (x : X) :
@@ -41,7 +45,8 @@ theorem thin_union (a b : Set Z) (h : IsNowhereDense a) (g : IsNowhereDense b) :
     (interior_eq_empty_iff_dense_compl.mp g) isClosed_closure.isOpen_compl
 
 namespace NestedCompression
-variable (l : QuotientWithNullFibers bX bZ) (r : QuotientWithNullFibers bY bZ) (p : NestedCompression bZ (nonsingletonFibers l.q) U c) {n : ℕ}
+variable (l : QuotientWithNullFibers bX bZ) (r : QuotientWithNullFibers bY bZ) (p
+  : NestedCompression bZ (nonsingletonFibers l.q) U c) {n : ℕ}
 
 omit [CompactSpace Y] [CompactSpace Z] in
 theorem injOn_singletonFibers (r : QuotientWithNullFibers bY bZ) {E : Set Z}
@@ -63,7 +68,8 @@ theorem exists_relative_homeomorph (v : BallPair n univ bX) (h : BallPair n univ
   let g := ((Homeomorph.Set.univ X).symm.trans f.map).trans (Homeomorph.Set.univ Z)
   have e (x) : f.rel x (g x) := f.graph_map ⟨x, mem_univ _⟩
   refine ⟨g, fun x u => ?_, fun x => (k.matches (e x)).symm⟩
-  exact f.unique_right (e x) (k.maps (show a.rel x (l.q x) from CompactGraph.ofInjection_iff.mpr ⟨u, rfl⟩))
+  exact f.unique_right (e x) (k.maps (show a.rel x (l.q x) from CompactGraph.ofInjection_iff.mpr
+    ⟨u, rfl⟩))
 
 omit [CompactSpace X] [CompactSpace Z] in
 theorem exists_embedding (k : Disjoint p.outerClosed (nonsingletonFibers r.q))
@@ -73,7 +79,8 @@ theorem exists_embedding (k : Disjoint p.outerClosed (nonsingletonFibers r.q))
       (∀ x : X, r.q (i x) ∈ p.outerOpen ↔ x ∉ bX) ∧
       ∀ x ∈ bX, p.τ (l.q x) = r.q (i x) := by
   let P := r.q ⁻¹' p.outerClosed
-  let v := CompactGraph.ofInjection (show IsCompact P from (p.isClosed_outer.preimage r.cont).isCompact)
+  let v := CompactGraph.ofInjection (show IsCompact P from (p.isClosed_outer.preimage
+    r.cont).isCompact)
     r.q r.cont.continuousOn (image_preimage_eq p.outerClosed r.surj) (injOn_singletonFibers r k)
   obtain ⟨j, a, d⟩ := exists_relative_homeomorph l b h
   let e := p.embed.toIsEmbedding.toHomeomorph.trans (Homeomorph.setCongr p.range_compression)
@@ -108,7 +115,8 @@ theorem exists_modified_map {i : X → Y} (v : IsEmbedding i) (h : range i = r.q
   apply continuousOn_univ.mp
   rw [show (univ : Set Y) = range i ∪ r.q ⁻¹' p.outerOpenᶜ from eq_comm.mp
     (eq_univ_of_forall (fun x => by
-      by_cases c : r.q x ∈ p.outerOpen; exact Or.inl (subset_of_eq h.symm (p.outerOpen_subset c)); exact Or.inr c))]
+      by_cases c : r.q x ∈ p.outerOpen; exact Or.inl (subset_of_eq h.symm (p.outerOpen_subset
+        c)); exact Or.inr c))]
   refine ContinuousOn.union_of_isClosed ?_ (r.cont.continuousOn.congr (fun x b => s x b))
     ?_ (p.isOpen_outer.isClosed_compl.preimage r.cont)
   · apply continuousOn_iff_continuous_domRestrict.mpr
@@ -127,7 +135,8 @@ structure LocalizedReplacement where
   quotient_on_compl (y : Y) : r.q y ∉ p.outerOpen → quotientMap.q y = r.q y
   preimage_outerClosed_iff (y : Y) : quotientMap.q y ∈ p.outerClosed ↔ r.q y ∈ p.outerClosed
   preimage_outerOpen_iff (y : Y) : quotientMap.q y ∈ p.outerOpen ↔ r.q y ∈ p.outerOpen
-  singular_subset : nonsingletonFibers quotientMap.q ⊆ (nonsingletonFibers r.q) ∪ p.τ '' (nonsingletonFibers l.q)
+  singular_subset : nonsingletonFibers quotientMap.q ⊆ (nonsingletonFibers r.q) ∪ p.τ ''
+    (nonsingletonFibers l.q)
 
 -- For big or singular fiber, express as old (outside) or compressed pocket.
 omit [CompactSpace Z] in
@@ -196,4 +205,4 @@ end GeometricTopology.Shrinking
 
 end
 
-end OAI
+end ExoticFourSphere

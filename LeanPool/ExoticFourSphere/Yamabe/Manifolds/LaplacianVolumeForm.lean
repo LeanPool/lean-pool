@@ -21,8 +21,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.IsGram.EndomorphismTrace
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.CovariantDerivative
 
-namespace OAI
-
 /-!
 # The divergence as derivative of contraction with volume
 
@@ -31,6 +29,8 @@ on a local orthonormal frame. Thus the exterior derivative of the
 contraction with a vector field is obtained by tracing the covariant
 derivative of that field.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -104,7 +104,8 @@ variable {X : Type*} [TopologicalSpace X] [Space X] [Model X E]
 theorem covariantDerivativeWithin_volForm
     (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (hn : finrank ℝ E = n)
     (hg : g.SmoothMetricWithin 1 s x) (ho : o.RegularWithin s x) :
-    ((1 : VectorBundle X ℝ).forms n).covariantDerivativeWithin (VectorConnection.alt (g.leviCivitaWithin s) 0 n)
+    ((1 : VectorBundle X ℝ).forms n).covariantDerivativeWithin (VectorConnection.alt
+      (g.leviCivitaWithin s) 0 n)
       (g.volumeForm o n) s x = 0 := by
   subst n
   have hv := Riemannian.SmoothSectionWithin_volumeForm rfl ho hg
@@ -114,7 +115,8 @@ theorem covariantDerivativeWithin_volForm
   ext u : 1
   apply hfx.alt_ext rfl
   -- Unit norm means the diagonal coefficients of ∇e vanish.
-  have hd (i) : g x ((tangentBundle X).covariantDerivativeWithin (g.leviCivitaWithin s) (fun y => e y i) s x u) (e x i) = 0 := by
+  have hd (i) : g x ((tangentBundle X).covariantDerivativeWithin (g.leviCivitaWithin s) (fun y
+    => e y i) s x u) (e x i) = 0 := by
     have h := hg.diffWithin_pairing hx hs (he i) (he i) u
     have hconst : (fun y => g y (e y i) (e y i)) =ᶠ[𝓝[s] x] fun _ => 1 :=
       hf.mono fun _ hy => hy.diagonal_basis (by simp) i
@@ -128,13 +130,16 @@ theorem covariantDerivativeWithin_volForm
   have hne : f x ≠ -f x := by
     rcases abs_eq (by norm_num) |>.mp (ha.self_of_nhdsWithin hx) with h|h <;> linarith
   have hc : ContinuousWithinAt f s x :=
-    (Bundle.smoothSectionWithin_one.mp (Bundle.SmoothSectionWithin.alternatingTensors_apply hv he)).continuousWithinAt
+    (Bundle.smoothSectionWithin_one.mp (Bundle.SmoothSectionWithin.alternatingTensors_apply hv
+      he)).continuousWithinAt
   have hconst : f =ᶠ[𝓝[s] x] fun _ => f x := by
     filter_upwards [ha, hc.eventually (eventually_ne_nhds hne)] with y hy hne'
     exact (abs_eq_abs.mp (hy.trans (ha.self_of_nhdsWithin hx).symm)).resolve_right hne'
   -- Differentiate the evaluation; every correction term vanishes.
-  have h := Bundle.covariantDerivativeWithin_alternatingTensors_apply hx hs (tangentBundle_frame_self x) rfl hv he (g.leviCivitaWithin s) 0 u
-  rw [Bundle.one_covariantDerivativeWithin_zero_conn, diffWithin_congr hx hconst, diffWithin_const, zero_apply] at h
+  have h := Bundle.covariantDerivativeWithin_alternatingTensors_apply hx hs
+    (tangentBundle_frame_self x) rfl hv he (g.leviCivitaWithin s) 0 u
+  rw [Bundle.one_covariantDerivativeWithin_zero_conn, diffWithin_congr hx hconst,
+    diffWithin_const, zero_apply] at h
   simp only [hfx.alt_update, hd, zero_smul, Finset.sum_const_zero, add_zero] at h
   exact h.symm
 
@@ -151,10 +156,13 @@ theorem exteriorDerivativeWithin_contract_volForm
     {Y : X → E} (hY : (tangentBundle X).SmoothSectionWithin 1 Y s x) :
     exteriorDerivativeWithin (fun x => Alternating.contract (Y x) (g.volumeForm o (n+1) x)) s x =
       divergenceWithin g Y s x • g.volumeForm o (n+1) x := by
-  rw [← Bundle.covariantExteriorWithin_trivial_zero, Bundle.covariantExteriorWithin_eq_alternatize _ (g.leviCivitaWithin s) _ _ _ _ (hg.leviCivitaWithin_symm hx hs)]
+  rw [← Bundle.covariantExteriorWithin_trivial_zero,
+    Bundle.covariantExteriorWithin_eq_alternatize _ (g.leviCivitaWithin s) _ _ _ _
+    (hg.leviCivitaWithin_symm hx hs)]
   unfold divergenceWithin
   refine Alternating.alternatingUncurry_contract_top hn _ _ fun u => ?_
-  rw [Bundle.covariantDerivativeWithin_alternatingTensors_contract hx hs (tangentBundle_frame_self x) rfl hY (Riemannian.SmoothSectionWithin_volumeForm hn ho hg),
+  rw [Bundle.covariantDerivativeWithin_alternatingTensors_contract hx hs
+    (tangentBundle_frame_self x) rfl hY (Riemannian.SmoothSectionWithin_volumeForm hn ho hg),
     covariantDerivativeWithin_volForm hs hx hn hg ho]
   simp
 
@@ -170,4 +178,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

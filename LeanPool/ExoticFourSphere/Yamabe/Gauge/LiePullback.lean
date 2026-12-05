@@ -8,15 +8,13 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Exponential
 public import LeanPool.ExoticFourSphere.Analysis.Hilbert.Hilbertizable
 
-namespace OAI
-
 /-!
 Pullback of Lie groups. Lie algebra is pullback of Lie algebras, in exponential
 coordinates. No transversality needed; to get smoothness of log for the induced Space,
 we use Hilbertizability to complement the pullback Lie subspace.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -37,12 +35,16 @@ namespace LiePullback
 
 variable {f g}
 
+/-- Constructor defined by `⟨(a, b), h⟩`. -/
 def mk (a : G) (b : K) (h : f a = g b) : LiePullback f g := ⟨(a, b), h⟩
 
+/-- First projection defined by `x.1.1`. -/
 def fst (x : LiePullback f g) : G := x.1.1
 
+/-- Second projection defined by `x.1.2`. -/
 def snd (x : LiePullback f g) : K := x.1.2
 
+/-- Pair defined by `x.1`. -/
 def pair (x : LiePullback f g) : G × K := x.1
 
 theorem cond (x : LiePullback f g) : f x.fst = g x.snd := x.2
@@ -104,7 +106,8 @@ theorem tendsto_iff {α : Type*} {l : Filter α} {u : α → LiePullback f g} {x
 
 theorem smoothWithin_iff {X : Type*} [TopologicalSpace X] [Space X] {u : X → LiePullback f g}
     {s : Set X} {x} {n} :
-    SmoothWithin n u s x ↔ SmoothWithin n (fun z => (u z).fst) s x ∧ SmoothWithin n (fun z => (u z).snd) s x := by
+    SmoothWithin n u s x ↔ SmoothWithin n (fun z => (u z).fst) s x ∧ SmoothWithin n (fun z =>
+      (u z).snd) s x := by
   exact (smoothWithin_induced_iff (isEmbedding_pair f g).isInducing).trans
     ⟨fun h => ⟨h.fst, h.snd⟩, fun h => h.1.prodMk h.2⟩
 
@@ -311,4 +314,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

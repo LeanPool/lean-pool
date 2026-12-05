@@ -7,7 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.FormsBasic
 
-namespace OAI
+/-!
+# Toric Corner: Forms Pullback
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -55,7 +59,8 @@ theorem IsPositive.det_pos (h : d.IsPositive) : 0 < d.matrix.det := by
   have hp := mul_pos (h.diag_pos 0) (h.momentumNormSq_pos hn)
   rw [factor_momentumNormSq (h.swap 0 1)] at hp
   change 0 < (d.matrix 0 0 * -d.matrix 0 1 + d.matrix 0 1 * d.matrix 0 0)^2 + _ at hp
-  rw [show d.matrix 0 0 * -d.matrix 0 1 + d.matrix 0 1 * d.matrix 0 0 = 0 by ring, zero_pow (by decide), zero_add] at hp
+  rw [show d.matrix 0 0 * -d.matrix 0 1 + d.matrix 0 1 * d.matrix 0 0 = 0 by ring,
+    zero_pow (by decide), zero_add] at hp
   exact pos_of_mul_pos_left hp (sq_nonneg _)
 
 theorem good_iff :
@@ -141,7 +146,8 @@ theorem pull_angularNorm (d : MetricCoefficients) (hA : A.det ≠ 0) (x : Vec) :
 
 theorem pull_good_iff (hA : A.det ≠ 0) : (d.pull A).IsPositive ↔ d.IsPositive := by
   have hu := (Matrix.isUnit_iff_isUnit_det A).2 (isUnit_iff_ne_zero.mpr hA)
-  rw [IsPositive, pull_matrix, ← Matrix.conjTranspose_eq_transpose_of_trivial, ← Matrix.star_eq_conjTranspose,
+  rw [IsPositive, pull_matrix, ← Matrix.conjTranspose_eq_transpose_of_trivial,
+    ← Matrix.star_eq_conjTranspose,
     Matrix.IsUnit.posDef_star_left_conjugate_iff hu]
   rfl
 
@@ -164,7 +170,8 @@ theorem weight_pos (d : MetricCoefficients) : 0 < d.weight := Real.exp_pos _
 
 theorem IsPositive.weight_eq (h : d.IsPositive) :
     d.weight = Real.exp d.2 * Real.sqrt d.matrix.det := by
-  rw [weight, logWeight, Real.exp_add, ← Real.log_sqrt h.det_pos.le, Real.exp_log (Real.sqrt_pos.mpr h.det_pos)]
+  rw [weight, logWeight, Real.exp_add, ← Real.log_sqrt h.det_pos.le,
+    Real.exp_log (Real.sqrt_pos.mpr h.det_pos)]
 
 end MetricCoefficients
 
@@ -172,9 +179,9 @@ end Yamabe.Surgery.ToricCorner
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -297,7 +304,8 @@ theorem grad2_entry_pull (hf : DifferentiableAt ℝ f (A *ᵥ x)) (i j k : Fin 2
 
 theorem grad2_entry (hf : DifferentiableAt ℝ f x) (i j k : Fin 2) :
     grad2 (fun y => (f y).1 i j) x k = (fderiv ℝ f x (Pi.single k 1)).1 i j := by
-  simpa only [pullCoord_one, MetricCoefficients.matrix, Matrix.of_apply, Matrix.one_mulVec, Matrix.transpose_one, one_mul, mul_one] using
+  simpa only [pullCoord_one, MetricCoefficients.matrix, Matrix.of_apply, Matrix.one_mulVec,
+    Matrix.transpose_one, one_mul, mul_one] using
     (grad2_entry_pull (A := 1) (f := f) (x := x) (by simpa) i j k)
 
 theorem curlVec_pull (hf : DifferentiableAt ℝ f (A *ᵥ x)) :
@@ -310,14 +318,16 @@ theorem curlVec_pull (hf : DifferentiableAt ℝ f (A *ᵥ x)) :
   funext i
   simp only [Pi.smul_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_two, curlVec]
   rw [grad2_entry_pull hf, grad2_entry_pull hf, hh, hh]
-  simp only [map_add, map_smul, MetricCoefficients.matrix, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply,
+  simp only [map_add, map_smul, MetricCoefficients.matrix, Matrix.mul_apply, Fin.sum_univ_two,
+    Matrix.of_apply,
     Prod.fst_add, Prod.smul_fst, Pi.add_apply, Pi.smul_apply, smul_eq_mul, grad2_entry hf,
     Matrix.det_fin_two, Matrix.transpose_apply]
   ring
 
 theorem P_pull (hA : A.det ≠ 0) (hf : DifferentiableAt ℝ f (A *ᵥ x)) :
     normalizedCurl (pullCoord A f) x = normalizedCurl f (A *ᵥ x) := by
-  rw [normalizedCurl, curlVec_pull hf, MetricCoefficients.angularNorm_smul, pullCoord, MetricCoefficients.pull_angularNorm _ hA, MetricCoefficients.pull_det,
+  rw [normalizedCurl, curlVec_pull hf, MetricCoefficients.angularNorm_smul, pullCoord,
+    MetricCoefficients.pull_angularNorm _ hA, MetricCoefficients.pull_det,
     Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs, mul_div_mul_left _ _ (abs_ne_zero.mpr hA)]
   rfl
 
@@ -360,14 +370,16 @@ theorem logWeightGradientNorm_pull (hA : A.det ≠ 0) (hf : DifferentiableAt ℝ
   have he : (fun y => (pullCoord A f y).logWeight) =ᶠ[𝓝 x]
       fun y => (f (A *ᵥ y)).logWeight := by
     filter_upwards [hd.eventually_ne hg.det_pos.ne'] with y hy
-    rw [MetricCoefficients.logWeight, MetricCoefficients.logWeight, pullCoord, MetricCoefficients.pull_det, Real.log_mul (pow_ne_zero _ hA) hy,
+    rw [MetricCoefficients.logWeight, MetricCoefficients.logWeight, pullCoord,
+      MetricCoefficients.pull_det, Real.log_mul (pow_ne_zero _ hA) hy,
       Real.log_pow]
     change (f (A *ᵥ y)).2 - Real.log A.det + _ = _
     push_cast
     ring
   have hp : DifferentiableAt ℝ (fun y => (f y).logWeight) (A *ᵥ x) :=
     (hg.logWeight_contDiffAt.differentiableAt (by decide : (1 : WithTop ℕ∞) ≠ 0)).comp _ hf
-  rw [logWeightGradientNorm, grad2_congr he, grad2_mulV hp, pullCoord, MetricCoefficients.pull_angularNorm _ hA]
+  rw [logWeightGradientNorm, grad2_congr he, grad2_mulV hp, pullCoord,
+    MetricCoefficients.pull_angularNorm _ hA]
   rfl
 
 end
@@ -377,4 +389,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

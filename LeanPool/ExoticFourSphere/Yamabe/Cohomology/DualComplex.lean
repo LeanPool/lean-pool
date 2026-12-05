@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.CochainComplex
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 
-namespace OAI
-
 /-!
 # Duality on total cochain complexes
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -79,4 +79,4 @@ end Yamabe.Cohomology.AlexanderSpanier.RationalComplex
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,9 +8,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.CylinderTraceTest
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.TraceInterfaceMotion
 
-namespace OAI
+/-!
+# Localization: Cylinder Trace Limit
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 namespace Yamabe.Localization.Seam
 
@@ -40,4 +43,4 @@ public theorem TraceTest.lim {I : Type*} {L : Filter I} [L.NeBot]
 
 end Yamabe.Localization.Seam
 
-end OAI
+end ExoticFourSphere

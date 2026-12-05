@@ -9,9 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Hexagonal.Frame
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FramedBundle.Collar
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusCharts
 
-namespace OAI
+/-!
+# Boundary: Collar Standard Coframe
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 @[expose] public section
 noncomputable section
@@ -34,4 +37,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

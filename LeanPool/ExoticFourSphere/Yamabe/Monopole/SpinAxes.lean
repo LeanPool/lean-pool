@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinLie
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.OrthogonalAction
 
-namespace OAI
-
 /-! SO(4) axis representation. -/
+
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -27,4 +27,4 @@ end Yamabe.Monopole.SO4
 
 end
 
-end OAI
+end ExoticFourSphere

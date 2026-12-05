@@ -10,11 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusCentralizers
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Chambers.Labels
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeCoverTopology
 
-namespace OAI
-
 /-!
 Separation of lifted core conjugacy classes, windows, permitted shifts.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -251,10 +251,12 @@ First coordinates have powers equal by the same argument; hence they are
 conjugate by the averaging lemma on Sp(1), together with equality of their
 last (ℝ) coordinates. -/
 theorem separationRadius_spec (p : Slope) :
-    0 < separationRadius p ∧ ∀ x y : LiftedPair, CoreHolonomy p (pairProjection x) → CoreHolonomy p (pairProjection y) →
+    0 < separationRadius p ∧ ∀ x y : LiftedPair, CoreHolonomy p (pairProjection x) →
+      CoreHolonomy p (pairProjection y) →
       dist x y < 4 * separationRadius p → IsConj x y := by
   suffices ∃ r : ℝ, 0 < r ∧ ∀ x y : LiftedPair,
-      CoreHolonomy p (pairProjection x) → CoreHolonomy p (pairProjection y) → dist x y < 4 * r → IsConj x y from
+      CoreHolonomy p (pairProjection x) → CoreHolonomy p (pairProjection y) → dist x y < 4 * r →
+        IsConj x y from
     Classical.epsilon_spec this
   have hp := slope_pos p
   obtain ⟨δ, hδ, hsp⟩ := sp_close_isConj p.nat hp
@@ -267,7 +269,6 @@ theorem separationRadius_spec (p : Slope) :
   intro x y hx hy hd
   rw [mul_div_cancel₀ _ (by norm_num), Prod.dist_eq] at hd
   obtain ⟨h₁, h₂⟩ := max_lt_iff.mp hd
-
   have e₂ : x.2 = y.2 := heq _ _
     ((lt_min_iff.mp (lt_min_iff.mp h₂).1).1)
     (hx.2.trans hy.2.symm)
@@ -286,7 +287,8 @@ theorem separationRadius_spec (p : Slope) :
         ((lt_min_iff.mp (lt_min_iff.mp h₁).1).2)
     · rw [← map_pow, ← map_pow, ep]
   · have hl := congrArg UniversalGaugeCover.last ep
-    rw [UniversalGaugeCover.last_pow, UniversalGaugeCover.last_pow, nsmul_eq_mul, nsmul_eq_mul] at hl
+    rw [UniversalGaugeCover.last_pow, UniversalGaugeCover.last_pow, nsmul_eq_mul,
+      nsmul_eq_mul] at hl
     exact mul_left_cancel₀ (by positivity : (p.nat : ℝ) ≠ 0) hl
 
 theorem separationRadius_pos (p : Slope) : 0 < separationRadius p := (separationRadius_spec p).1
@@ -302,7 +304,8 @@ theorem core_of_conj {p : Slope} {x y : GaugeGroup × GaugeGroup} (hy : CoreHolo
 
 /-- Two sep-close classes to the same point must coincide. -/
 theorem near_unique {p : Slope} {a x y : LiftedPair} (hx : CoreHolonomy p (pairProjection x))
-    (hy : CoreHolonomy p (pairProjection y)) (nx : Near (separationRadius p) a x) (ny : Near (separationRadius p) a y) :
+    (hy : CoreHolonomy p (pairProjection y)) (nx : Near (separationRadius p) a x) (ny
+      : Near (separationRadius p) a y) :
     IsConj x y := by
   obtain ⟨z, hz, hd⟩ := nx.symm.trans ny
   apply IsConj.trans _ hz
@@ -391,7 +394,8 @@ theorem kernel_cases {x : UniversalGaugeCover} (hx : coverProjection x = 1) (hl 
   · right; apply UniversalGaugeCover.ext
     · intro i; simpa [centralInvolution, GaugeGroup.k2] using congrArg (CoveringGaugeGroup.pr i) h
     · simpa [centralInvolution] using hl
-  · exact (h₁ (by simpa [GaugeGroup.k1, GaugeGroup.k2, hl] using congrArg CoveringGaugeGroup.last h)).elim
+  · exact (h₁ (by
+      simpa [GaugeGroup.k1, GaugeGroup.k2, hl] using congrArg CoveringGaugeGroup.last h)).elim
 
 /-- A permitted shift has trivial second component. Its first component has
 zero last coordinate, so kernel analysis reduces to the B,C sign. -/
@@ -421,12 +425,17 @@ theorem permits_new {t : TorusAngles} (ht : DiagonalTorus.gauge t.diag ^ 3 = Gau
   rcases permits_cases hw with h | rfl
   · exact h
   exfalso
-  have h : IsConj (centralInvolution * liftedExponential t) (liftedExponential t) := (conj_prod.mp hw.2).1
-  have ht₃ : coverProjection (liftedExponential t ^ 3) = GaugeGroup.z := by rw [map_pow, coverProjection_liftedExponential, ht]
+  have h : IsConj (centralInvolution * liftedExponential t) (liftedExponential t) :=
+    (conj_prod.mp hw.2).1
+  have ht₃ : coverProjection (liftedExponential t ^ 3) = GaugeGroup.z := by rw [map_pow,
+    coverProjection_liftedExponential, ht]
   have he : (centralInvolution * liftedExponential t) ^ 3 = liftedExponential t ^ 3 :=
     conj_eq (h.pow 3) (central (by rw [ht₃]; exact fun g => (GaugeGroup.commute_z g).symm))
-  have hbc : Commute centralInvolution (liftedExponential t) := central (by rw [bc_coverProjection]; simp) _
-  have hc : centralInvolution ^ 3 = centralInvolution := by rw [pow_succ, pow_two, centralInvolution_mul_centralInvolution, one_mul]
+  have hbc : Commute centralInvolution (liftedExponential t) := central (by
+    rw [bc_coverProjection]
+    simp) _
+  have hc : centralInvolution ^ 3 = centralInvolution := by rw [pow_succ, pow_two,
+    centralInvolution_mul_centralInvolution, one_mul]
   rw [hbc.mul_pow, hc] at he
   exact centralInvolution_ne_one (mul_right_cancel (he.trans (one_mul _).symm))
 
@@ -443,7 +452,8 @@ theorem permits_active : Permits active₂ (centralInvolution, 1) := by
         rw [he, show 2 * π * (1 / 4) = π / 2 by ring, Real.cos_pi_div_two]
       rw [map_mul, Sp1.isConj_iff_re]
       by_cases hi : i = 0
-      · rw [show UniversalGaugeCover.pr i centralInvolution = 1 by simp [centralInvolution, hi], one_mul]
+      · rw [show UniversalGaugeCover.pr i centralInvolution = 1 by simp [centralInvolution, hi],
+        one_mul]
       · rw [show UniversalGaugeCover.pr i centralInvolution = -1 by simp [centralInvolution, hi],
           neg_one_mul, Sp1.coe_neg, Quaternion.re_neg, hzero, neg_zero]
     · simp [centralInvolution]
@@ -455,7 +465,8 @@ theorem active_neg_conj :
   refine conj_prod.mpr ⟨?_, IsConj.refl _⟩
   apply isConj_univ
   · intro i
-    simp only [base, liftedExponential, UniversalGaugeCover.pr_mk, Sp1.isConj_iff_re, TorusAngles.diag,
+    simp only [base, liftedExponential, UniversalGaugeCover.pr_mk, Sp1.isConj_iff_re,
+      TorusAngles.diag,
       Sp1.diag_cos, Pi.neg_apply, mul_neg, Real.cos_neg]
   · simp [base, liftedExponential, active₂]
 
@@ -488,7 +499,6 @@ theorem near_shift_limit {p : Slope} {t : TorusAngles}
     refine ⟨hi.1, near_unique hy ?_ hiy hi.2⟩
     rw [map_mul, hi.1, one_mul]
     exact base_core ht
-
   obtain ⟨j, hj, ej⟩ := ev.exists
   have hj' : pairProjection (w j)⁻¹ = 1 := by rw [map_inv, hj, inv_one]
   have ev₂ : ∀ᶠ i in (U : Filter I), w i = w j ∨ w i = w j * (centralInvolution, 1) := by
@@ -513,4 +523,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframePair
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CalibrationFamilies
 
-namespace OAI
-
 /-! # Regularity of Lines
 
 A family of Lines is regular if locally presented by a smooth
@@ -18,6 +16,8 @@ weight q. The area of e must be the curvature of a. All differential
 conditions are only spatial; everything is jointly smooth.
 The definitions parallel those for signed calibration.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -33,6 +33,7 @@ variable {P X Y : Type}
   [TopologicalSpace X] [Space X] [Model X E]
   [TopologicalSpace Y] [Space Y] [Model Y F]
 
+/-- Weighted torsion defined by `exteriorDerivative e x + l ⋏ᵣ e x + Complex.I • (a x ⋏ᵣ e x)`. -/
 def weightedTorsion (e : Form X ℂ 1) (a : Form X ℝ 1) (l : Alternating E ℝ 1) (x : X) :
     Alternating E ℂ 2 :=
   exteriorDerivative e x + l ⋏ᵣ e x + Complex.I • (a x ⋏ᵣ e x)
@@ -42,7 +43,8 @@ structure FrameIdentities (w : X → SurfaceCalibration E)
   weight_pos : 0 < (w x).weight
   logDerivative : (w x).logDerivative = Alternating.of1 (diff (fun y => Real.log (w y).weight) x)
   curvature : exteriorDerivative a x = (w x).area
-  frame : w x = ofFrame (e x) (w x).weight (w x).logDerivative (weightedTorsion e a (w x).logDerivative x)
+  frame : w x = ofFrame (e x) (w x).weight (w x).logDerivative (weightedTorsion e a (w
+    x).logDerivative x)
 
 structure LocalFrame (w : P → X → SurfaceCalibration E)
     (e : P → Form X ℂ 1) (a : P → Form X ℝ 1) (p : P) (x : X) : Prop where
@@ -66,4 +68,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

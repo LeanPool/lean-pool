@@ -10,7 +10,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionTransport
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 
-namespace OAI
+/-!
+# Gauge: Matrix Estimates
+-/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Gauge.Proper
 
@@ -39,7 +43,8 @@ private theorem gauge_push {H : Type} [Group H] [TopologicalSpace H] [Space H] [
     {g : X → G} (hg : SmoothWithin 1 g s x) (A : Connection X G) :
     (1 : Bundle X H).gaugeWithin 1 (ρ ∘ g) (Connection.push ρ A) s x =
       Connection.push ρ ((1 : Bundle X G).gaugeWithin 1 g A s) x := by
-  simpa only [Bundle.push_one] using Bundle.gaugeWithin_push ρ hx hs ((Bundle.smoothFrameWithin_one.mpr hg).smoothBundleMapWithin) A
+  simpa only [Bundle.push_one] using Bundle.gaugeWithin_push ρ hx hs
+    ((Bundle.smoothFrameWithin_one.mpr hg).smoothBundleMapWithin) A
 
 variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
 
@@ -50,8 +55,10 @@ private theorem matrix_deriv {s : Set X} {x : X}
     let B := (1 : VectorBundle X V).gaugeWithin 1 g A s
     diffWithin M s x v = (M x).comp (A x v) - (B x v).comp (M x) := by
   intro M B
-  have h : ((1 : VectorBundle X V).hom (1 : VectorBundle X V)).covariantDerivativeWithin (A.hom B) M s x = 0 :=
-    Bundle.covariantDerivativeWithin_gaugeWithin_eq_zero hx hs rfl rfl (Bundle.smoothFrameWithin_one.mpr hg).smoothBundleMapWithin
+  have h : ((1 : VectorBundle X V).hom (1 : VectorBundle X V)).covariantDerivativeWithin (A.hom
+    B) M s x = 0 :=
+    Bundle.covariantDerivativeWithin_gaugeWithin_eq_zero hx hs rfl rfl
+      (Bundle.smoothFrameWithin_one.mpr hg).smoothBundleMapWithin
   rw [← sub_eq_zero, sub_eq_add_neg, neg_sub]
   exact DFunLike.congr_fun h v
 
@@ -84,7 +91,8 @@ public theorem matrix_reg (ρ : G →G (V ≃L[ℝ] V))
     ((B.push ρ).hom (B.push ρ)).SmoothSection n
       (fun x => (ρ (g x)).toContinuousLinearMap) := by
   intro x
-  have h := (ρ.smooth.of_le le_top).comp_smoothWithin (hg.smoothBundleMapWithin (x := x) (s := Set.univ)).smoothWithin
+  have h := (ρ.smooth.of_le le_top).comp_smoothWithin (hg.smoothBundleMapWithin (x := x) (s :=
+    Set.univ)).smoothWithin
   unfold Bundle.SmoothSectionAt Bundle.SmoothSectionWithin
   simp only [framed_matrix]
   exact h.cle_coe
@@ -105,8 +113,10 @@ private theorem adj_vert
       (1 : Bundle X GaugeGroup).gaugeWithin 1 (SpinGaugeGroup.vert ∘ g) A s x := by
   have he : SpinGaugeGroup.adj ∘ g =ᶠ[𝓝[s] x] AdjointGaugeGroup.proj ∘ SpinGaugeGroup.vert ∘ g := by
     filter_upwards [self_mem_nhdsWithin] with y hy
-    simp only [Function.comp_apply, ← SpinGaugeGroup.adj_gauge, SpinGaugeGroup.gauge_vert_of_rot_eq_one (hr y hy)]
-  have hv : SmoothWithin 1 (SpinGaugeGroup.vert ∘ g) s x := (SpinGaugeGroup.smooth_vert.of_le le_top).comp_smoothWithin hg
+    simp only [Function.comp_apply, ← SpinGaugeGroup.adj_gauge,
+      SpinGaugeGroup.gauge_vert_of_rot_eq_one (hr y hy)]
+  have hv : SmoothWithin 1 (SpinGaugeGroup.vert ∘ g) s x := (SpinGaugeGroup.smooth_vert.of_le
+    le_top).comp_smoothWithin hg
   rw [Bundle.gaugeWithin_congr hx he rfl]
   simpa only [proj_conn] using gauge_push AdjointGaugeGroup.proj hx hs hv A
 
@@ -120,7 +130,8 @@ private theorem act_triv (c : Configuration X) :
 
 private theorem derivative
     (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (hg : SmoothWithin 1 g s x)
-    (hr : ∀ y ∈ s, SpinGaugeGroup.rot (g y) = 1) (A : Connection X AdjointGaugeGroup) (v : TangentFiber X) :
+    (hr : ∀ y ∈ s, SpinGaugeGroup.rot (g y) = 1) (A : Connection X AdjointGaugeGroup) (v
+      : TangentFiber X) :
     let M := fun y => (SpinGaugeGroup.pos (g y)).toContinuousLinearMap
     let B := (1 : Bundle X AdjointGaugeGroup).gaugeWithin 1 (SpinGaugeGroup.adj ∘ g) A s
     diffWithin M s x v =
@@ -129,12 +140,15 @@ private theorem derivative
   intro M
   have he : Set.EqOn M
       (fun y => (Spinor.gauge ((SpinGaugeGroup.vert ∘ g) y)).toContinuousLinearMap) s := fun y hy =>
-    congrArg ContinuousLinearEquiv.toContinuousLinearMap (SpinGaugeGroup.pos_of_rot_eq_one (hr y hy))
+    congrArg ContinuousLinearEquiv.toContinuousLinearMap (SpinGaugeGroup.pos_of_rot_eq_one (hr y
+      hy))
   dsimp only
   rw [diffWithin_congr_on hx he, he hx, adj_vert hs hx hg hr]
-  exact matrix_deriv_push _ hx hs ((SpinGaugeGroup.smooth_vert.of_le le_top).comp_smoothWithin hg) A v
+  exact matrix_deriv_push _ hx hs ((SpinGaugeGroup.smooth_vert.of_le le_top).comp_smoothWithin
+    hg) A v
 
-public theorem _root_.OAI.Yamabe.Gauge.actW_A_trivial {s : Set X} {x : X} {g : X → SpinGaugeGroup}
+public theorem _root_.ExoticFourSphere.Yamabe.Gauge.actW_A_trivial {s : Set X} {x : X} {g : X →
+  SpinGaugeGroup}
     (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (hg : SmoothOn 1 g s)
     (hr : ∀ y ∈ s, SpinGaugeGroup.rot (g y) = 1) (c : Configuration X) (v : TangentFiber X) :
     ((1 : Bundle X SpinGaugeGroup).actWithin 1 g c s).A x v =
@@ -143,7 +157,8 @@ public theorem _root_.OAI.Yamabe.Gauge.actW_A_trivial {s : Set X} {x : X} {g : X
   rw [act_triv, adj_vert hs hx (hg _ hx) hr, Bundle.one_gaugeWithin]
   rfl
 
-public theorem _root_.OAI.Yamabe.Gauge.diffWithin_matrix {s : Set X} {x : X} {g : X → SpinGaugeGroup}
+public theorem _root_.ExoticFourSphere.Yamabe.Gauge.diffWithin_matrix {s : Set X} {x : X} {g : X →
+  SpinGaugeGroup}
     (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (hg : SmoothOn 1 g s)
     (hr : ∀ y ∈ s, SpinGaugeGroup.rot (g y) = 1) (c : Configuration X) (v : TangentFiber X) :
     let M := fun y => (SpinGaugeGroup.pos (g y)).toContinuousLinearMap
@@ -163,8 +178,10 @@ public theorem framed_derivative [Unparameterized X]
     let V := B.push SpinGaugeGroup.pos
     let M := fun z => ((V.hom V).frame x z).symm ((SpinGaugeGroup.pos (g z)).toContinuousLinearMap)
     diff M y v =
-      (M y).comp (Spinor.gauge.dLie (B.adjointGaugeBundle.potential (B.adjointGaugeBundle.frame x) c.A y v)) -
-      (Spinor.gauge.dLie (B.adjointGaugeBundle.potential (B.adjointGaugeBundle.frame x) d.A y v)).comp (M y) := by
+      (M y).comp (Spinor.gauge.dLie (B.adjointGaugeBundle.potential (B.adjointGaugeBundle.frame
+        x) c.A y v)) -
+      (Spinor.gauge.dLie (B.adjointGaugeBundle.potential (B.adjointGaugeBundle.frame x) d.A y
+        v)).comp (M y) := by
   let k := (B.frame x)⁻¹ * g * B.frame x
   have hk : SmoothWithin 1 k Set.univ y := Bundle.SmoothBundleMapWithin.coord hg hf hf
   have hr' : ∀ z ∈ Set.univ, SpinGaugeGroup.rot (k z) = 1 := by
@@ -173,15 +190,17 @@ public theorem framed_derivative [Unparameterized X]
   have hd : B.adjointGaugeBundle.potential (B.adjointGaugeBundle.frame x) d.A y =
       (1 : Bundle X AdjointGaugeGroup).gaugeWithin 1 (SpinGaugeGroup.adj ∘ k)
         (B.adjointGaugeBundle.potential (B.adjointGaugeBundle.frame x) c.A) Set.univ y := by
-    have hh : SpinGaugeGroup.adj ∘ k = (SpinGaugeGroup.adj ∘ B.frame x)⁻¹ * (SpinGaugeGroup.adj ∘ g) * (SpinGaugeGroup.adj ∘ B.frame x) := by
+    have hh : SpinGaugeGroup.adj ∘ k = (SpinGaugeGroup.adj ∘ B.frame x)⁻¹
+      * (SpinGaugeGroup.adj ∘ g) * (SpinGaugeGroup.adj ∘ B.frame x) := by
       funext z
       simp [k]
     rw [hh, ← he]
-    exact pot_gauge (Set.mem_univ _) uniqueDiffOnLeaves_univ (hB.push SpinGaugeGroup.adj).regularWithin
+    exact pot_gauge (Set.mem_univ _) uniqueDiffOnLeaves_univ (hB.push
+      SpinGaugeGroup.adj).regularWithin
       (hg.push SpinGaugeGroup.adj) (hf.push SpinGaugeGroup.adj) c.A
   simp only [framed_matrix, hd]
   exact derivative uniqueDiffOnLeaves_univ (Set.mem_univ _) hk hr' _ v
 
 end Yamabe.Gauge.Proper
 
-end OAI
+end ExoticFourSphere

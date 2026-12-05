@@ -8,16 +8,15 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.CrossBelt
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.SurgeryCharts
 
-namespace OAI
+/-! Expose a leading 2-handle with any desired attaching circle. Its trailing 3-handle is extra. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Expose a leading 2-handle with any desired attaching circle. Its trailing 3-handle is extra. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -34,16 +33,18 @@ variable {J : Type} [Finite J] {s t : J → ℕ}
   {z : AttachingMaps s t X} {w : AttachingMaps t s Y}
 
 def reindexEuclidean (k : I → ℕ) (s : J → ℕ) :
-    ∀ i,euclidean ((s ✣ k) i) ≃ₗᵢ[ℝ] euclidean ((k ✣ s) (Equiv.sumComm J I i))
+    ∀ i,euclidean ((s ⊕ᵢ k) i) ≃ₗᵢ[ℝ] euclidean ((k ⊕ᵢ s) (Equiv.sumComm J I i))
   | .inl _ => .refl ..
   | .inr _ => .refl ..
 
 lemma swap_two
     (a : FramedSurgery (sumAttachingMaps f z) (sumAttachingMaps g w) c) :
     ∃ b : FramedSurgery (sumAttachingMaps z f) (sumAttachingMaps w g) c, b.trace = a.trace := by
-  rw [show sumAttachingMaps z f = reframe (Equiv.sumComm ..) (reindexEuclidean k s) (reindexEuclidean h t) (sumAttachingMaps f z)
+  rw [show sumAttachingMaps z f = reframe (Equiv.sumComm ..) (reindexEuclidean k s)
+    (reindexEuclidean h t) (sumAttachingMaps f z)
       from funext (Sum.rec (fun _ => rfl) (fun _ => rfl)),
-    show sumAttachingMaps w g = reframe (Equiv.sumComm ..) (reindexEuclidean h t) (reindexEuclidean k s) (sumAttachingMaps g w)
+    show sumAttachingMaps w g = reframe (Equiv.sumComm ..) (reindexEuclidean h t)
+      (reindexEuclidean k s) (sumAttachingMaps g w)
       from funext (Sum.rec (fun _ => rfl) (fun _ => rfl))]
   exact ⟨_, a.trace_reframe (e := Equiv.sumComm ..) _ _⟩
 
@@ -57,7 +58,8 @@ lemma FramedSurgery.flip [Nonempty X] (a : FramedSurgery f g c) (b : FramedSurge
   obtain ⟨i, g⟩ := swap_two e
   obtain ⟨W, _, _, p, _, _, q, _, _, r⟩ := i.split_first n
   exact ⟨W, z, _, _, p, _, h, q.surgeryPresentation, by
-    rw [← a.commutesWithCylinder.mul_withCylinder,← c,← g, r, p.commutesWithCylinder.mul_withCylinder]⟩
+    rw [← a.commutesWithCylinder.mul_withCylinder,← c,← g, r,
+      p.commutesWithCylinder.mul_withCylinder]⟩
 
 lemma preserves_trace {V U} {a : X ≃ₜ X} {b : Y ≃ₜ Y}
     (p : FramedSurgery f g c)
@@ -74,7 +76,8 @@ lemma move_off_loop
     (v : EmbeddingOn r univ) :
     ∃ (I : Type) (_ : Finite I) (p : UniformAttachingMaps I 2 3 X)
       (q : UniformAttachingMaps I 3 2 M),
-      ∃ c, ∃ z : FramedSurgery p q c, u = z.trace.withCylinder ∧ MapsTo r univ (openExterior p) := by
+      ∃ c, ∃ z : FramedSurgery p q c, u = z.trace.withCylinder ∧ MapsTo r univ (openExterior p)
+        := by
   obtain ⟨J, h, p, q, c, k, rfl⟩ := w
   have t : CountablyParametrized 1 (range r) :=
     ⟨{parametrizeMap r}, countable_singleton _, fun _ u => by
@@ -82,7 +85,8 @@ lemma move_off_loop
       exact ⟨_, rfl, t, v.smoothAt _ trivial, (height_euclideanSphere 2 t).le, rfl⟩⟩
   obtain ⟨B, b, m⟩ := t
   obtain ⟨A, a, i⟩ := k.sourceAdmissible.parametrizedDimension
-  obtain ⟨_, g, rfl, s, e⟩ := (frequently_transverse_isotopy isCompact_univ (U := univ) univ_mem a b).exists
+  obtain ⟨_, g, rfl, s, e⟩ := (frequently_transverse_isotopy isCompact_univ (U :=
+    univ) univ_mem a b).exists
   have x := e.disjoint i m (subset_univ _) (by decide) y
   refine ⟨J, h, _, _, _, _, (preserves_trace k s (IsAmbientIsotopyEnd.refl (univ : Set M))).symm,?_⟩
   rw [← openExterior_cast, openExterior, image_compl_eq g.bijective]
@@ -93,18 +97,23 @@ lemma insert_pair_at_loop [Nonempty X]
     (v : EmbeddingOn r univ)
     (x : HasDimension X 4)
     (p : SphereExtensionProperty X 1) (q : SphereExtensionProperty X 2) :
-    ∃ Y : CompactLevel, ∃ g j, ∃ t : X → Y, ∃ a : FramedSurgery (g : UniformAttachingMaps Unit 2 3 X) j t,
-      ∃ B : Trace Y X, SurgeryBatch 3 B ∧ cylinderTrace X = a.trace.withCylinder •• B ∧ coreSphere g () = r := by
+    ∃ Y : CompactLevel, ∃ g j, ∃ t : X → Y, ∃ a : FramedSurgery (g
+      : UniformAttachingMaps Unit 2 3 X) j t,
+      ∃ B : Trace Y X, SurgeryBatch 3 B ∧ cylinderTrace X = a.trace.withCylinder •• B ∧
+        coreSphere g () = r := by
   let w := Classical.choice (inferInstance : Nonempty X)
   obtain ⟨Y, _, _, s, d, h⟩ :=
     exists_canceling_pair (J := Unit) (p := 2) (q := 2) (by decide) w (x w)
   obtain ⟨f, g, _, a, rfl⟩ := s
   have n := a.sourceAdmissible.core_embeddingOn ()
   obtain ⟨e, o, u, i⟩ :=
-    HomotopicOn.ambient_isotopy n v isCompact_univ x (height_euclideanSphere 2) (by decide) isOpen_univ
+    HomotopicOn.ambient_isotopy n v isCompact_univ x (height_euclideanSphere 2) (by decide)
+      isOpen_univ
       (q.maps_homotopic p (continuousOn_univ.mp n.cont) (continuousOn_univ.mp v.cont))
-  refine ⟨Y, _, _, _, a.cast o.diffeo (IsAmbientIsotopyEnd.refl univ).diffeo, _, SurgeryBatch.mk d,?_,?_⟩
-  · exact h.symm.trans (congr_arg (· •• _) (preserves_trace a o (IsAmbientIsotopyEnd.refl (univ : Set Y))).symm)
+  refine ⟨Y, _, _, _, a.cast o.diffeo (IsAmbientIsotopyEnd.refl univ).diffeo, _,
+    SurgeryBatch.mk d,?_,?_⟩
+  · exact h.symm.trans (congr_arg (· •• _) (preserves_trace a o (IsAmbientIsotopyEnd.refl (univ
+    : Set Y))).symm)
   exact funext fun z => (i.filter_mono (nhds_le_nhdsSet (mem_univ z))).eq_of_nhds
 
 omit [CompactSpace X] [CompactSpace Y] [Finite I] [Finite J] in
@@ -123,8 +132,10 @@ lemma embed_with
     (a : FramedSurgery p q c) (b : FramedSurgery d j w)
     (m : MapsTo r univ (openExterior p))
     (k : coreSphere d () = c ∘ r) :
-    ∃ W : CompactLevel, ∃ z x h, ∃ n : FramedSurgery (z : UniformAttachingMaps Unit 2 3 X) (x : UniformAttachingMaps Unit 3 2 W) h,
-      ∃ u : Trace W Y, SurgeryBatch 2 u ∧ a.trace.withCylinder •• b.trace.withCylinder = n.trace.withCylinder •• u ∧ coreSphere z () = r := by
+    ∃ W : CompactLevel, ∃ z x h, ∃ n : FramedSurgery (z : UniformAttachingMaps Unit 2 3 X) (x
+      : UniformAttachingMaps Unit 3 2 W) h,
+      ∃ u : Trace W Y, SurgeryBatch 2 u ∧ a.trace.withCylinder •• b.trace.withCylinder
+        = n.trace.withCylinder •• u ∧ coreSphere z () = r := by
   have l : Disjoint (coreImages q) (coreImages d) := by
     refine disjoint_right.mpr fun y t => ?_
     obtain ⟨⟨⟩, x, e⟩ := mem_iUnion.mp t
@@ -137,7 +148,8 @@ lemma embed_with
   rw [a.resize_withCylinder t, b.resize_withCylinder t] at h
   refine ⟨W, z, _, _, n, _, SurgeryBatch.mk g, h, funext fun x => ?_⟩
   apply a.diffeoOn.injOn _ (m trivial)
-  · exact congr_fun ((q.map_coreSphere ()).trans (show coreSphere (resized s d) () = c ∘ r by rw [resized_coreSphere, k])) x
+  · exact congr_fun ((q.map_coreSphere ()).trans (show coreSphere (resized s d) ()
+    = c ∘ r by rw [resized_coreSphere, k])) x
   · rw [← resized_openExterior s]
     exact q.sourceDisjoint.mem_openExterior ⟨(), x, 0⟩
 
@@ -149,7 +161,8 @@ lemma prescribe_attaching_loop
     (p : SphereExtensionProperty M 1) (q : SphereExtensionProperty M 2)
     (y : SurgeryBatch 2 u)
     :
-    ∃ Z W : CompactLevel, ∃ f : UniformAttachingMaps Unit 2 3 X, ∃ g t, ∃ a : FramedSurgery f (g : UniformAttachingMaps Unit 3 2 Z) t,
+    ∃ Z W : CompactLevel, ∃ f : UniformAttachingMaps Unit 2 3 X, ∃ g t, ∃ a : FramedSurgery f (g
+      : UniformAttachingMaps Unit 3 2 Z) t,
       ∃ w : Trace Z W, ∃ b : Trace W M, SurgeryBatch 2 w ∧ SurgeryBatch 3 b ∧
         u = a.trace.withCylinder •• w •• b ∧ coreSphere f () = r := by
   have e := y.preserves_dimension (by decide) x
@@ -165,4 +178,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

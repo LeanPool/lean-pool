@@ -7,11 +7,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Dirac.Operator
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Christoffel
 
-namespace OAI
-
 /-!
 # Geometry and lower-order terms for Dirac square
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -73,4 +73,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

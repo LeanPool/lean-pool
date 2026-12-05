@@ -8,8 +8,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Cigar.KernelElimination
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.RelativeDegree
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.ChamberDegree.RowWeakConditions
 
-namespace OAI
-
 /-! # Transmission family for a cigar filling
 
 For fixed axial reference t and exterior bundle, form an interior gauge problem on the
@@ -23,7 +21,7 @@ and (p,n,l,x,z) for the components in the spectral splitting. Gauge transformati
 are constrained on the boundary to a common element of the connected centralizer of t.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -44,7 +42,8 @@ abbrev incoming : IncomingSpace traceAction where
 /-- Homogeneous boundary condition for the cigar (zero input). -/
 abbrev capBoundaryTarget : BoundaryTarget (parallelSubgroup t) where
   Target := IncomingTrace t
-  representation := (TangentialTrace.posRep t).prod ((TangentialTrace.longitudinalRep t).prod (LowModes.transverseRepresentation t))
+  representation := (TangentialTrace.posRep t).prod ((TangentialTrace.longitudinalRep t).prod
+    (LowModes.transverseRepresentation t))
 
 def capRow (u : TangentialTrace) : IncomingTrace t :=
   proj t (u - referenceTrace t)
@@ -60,18 +59,24 @@ def transmissionRow (h : ℝ) (q : TangentialTrace × TangentialTrace) :
     ChamberDegree.WeakBoundaryTarget t × IncomingTrace t :=
   let e := q.1 - referenceTrace t
   let c := q.2 - referenceTrace t
-  ((TangentialTrace.negativeProjection t e - h • TangentialTrace.negativeProjection t c, TangentialTrace.longitudinalProjection t e, TangentialTrace.axialProjection t e - h ^ 2 • TangentialTrace.axialProjection t c),
-   (TangentialTrace.positiveProjection t c - h • TangentialTrace.positiveProjection t e, TangentialTrace.longitudinalProjection t c, TangentialTrace.transverseProjection t c - h • TangentialTrace.transverseProjection t e))
+  ((TangentialTrace.negativeProjection t e - h • TangentialTrace.negativeProjection t c,
+    TangentialTrace.longitudinalProjection t e, TangentialTrace.axialProjection t e - h ^ 2 •
+    TangentialTrace.axialProjection t c),
+   (TangentialTrace.positiveProjection t c - h • TangentialTrace.positiveProjection t e,
+     TangentialTrace.longitudinalProjection t c, TangentialTrace.transverseProjection t c - h •
+     TangentialTrace.transverseProjection t e))
 
 variable (e c : InteriorProblem traceAction)
 
 abbrev transmissionPositive (h : ℝ) : (e.prod c).Group (transmissionSubgroup t) → Prop :=
-  Degree.PreservesOrientation ((e.prod c).constrainedAction (transmissionSubgroup t)) ((e.prod c).constrainedRepresentation (transmissionCondition t))
+  Degree.PreservesOrientation ((e.prod c).constrainedAction (transmissionSubgroup t)) ((e.prod
+    c).constrainedRepresentation (transmissionCondition t))
     ((e.prod c).equationWithTrace (transmissionRow t h))
 
 /-- To test gauge orientability it suffices to test gauges supported on the exterior. -/
 def OrientationReflection (h : ℝ) : Prop :=
-  (∀ g, ((e.prod c).gi (transmissionSubgroup t) g).2 = 1 → transmissionPositive t e c h g) → ∀ g, transmissionPositive t e c h g
+  (∀ g, ((e.prod c).gi (transmissionSubgroup t) g).2 = 1 → transmissionPositive t e c h g) →
+    ∀ g, transmissionPositive t e c h g
 
 /-- Linear regularity at the reference cigar with zero input. -/
 abbrev AcyclicAtReference (z : c.Configurations) : Prop :=
@@ -99,15 +104,18 @@ structure TransmissionData (z : c.Configurations) (ue : Set e.Configurations)
   transmission_open : IsOpen U
   stable : ((e.prod c).constrainedAction (transmissionSubgroup t)).Stable U
   free (h : ℝ) (hh : h ∈ Set.Icc 0 1) :
-    ∀ x ∈ transmissionSolutions t e c h U, ((e.prod c).constrainedAction (transmissionSubgroup t)).Free x
+    ∀ x ∈ transmissionSolutions t e c h U, ((e.prod c).constrainedAction (transmissionSubgroup
+      t)).Free x
   compact (h : ℕ → ℝ) (x : ℕ → e.Configurations × c.Configurations)
       (hh : ∀ n, h n ∈ Set.Icc 0 1) (hx : ∀ n, x n ∈ transmissionSolutions t e c (h n) U) :
     ∃ h' ∈ Set.Icc (0 : ℝ) 1, ∃ x' ∈ transmissionSolutions t e c h' U,
       ∃ s : ℕ → ℕ, StrictMono s ∧ Tendsto (h ∘ s) atTop (𝓝 h') ∧
         ∃ g : ℕ → (e.prod c).Group (transmissionSubgroup t),
-          Tendsto (fun n => ((e.prod c).constrainedAction (transmissionSubgroup t)).act (g n) (x (s n))) atTop (𝓝 x')
+          Tendsto (fun n => ((e.prod c).constrainedAction (transmissionSubgroup t)).act (g n) (x
+            (s n))) atTop (𝓝 x')
   at_reference (x : e.Configurations) : (x,z) ∈ U ↔ x ∈ ue
-  cap_unique : ∀ x ∈ transmissionSolutions t e c 0 U, ∃ g : c.GaugeGroup, c.gaugeTrace g = 1 ∧ c.action.act g z = x.2
+  cap_unique : ∀ x ∈ transmissionSolutions t e c 0 U, ∃ g : c.GaugeGroup, c.gaugeTrace g = 1 ∧
+    c.action.act g z = x.2
 
 end Yamabe.TorusCap.Cigar
 
@@ -115,4 +123,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.Presheaf
 public import Mathlib.LinearAlgebra.Prod
 
-namespace OAI
-
 /-! The relative cone and its cohomology sequence.
 
 For a degree-0 map f : X → Y, our cone in degree n has components
@@ -18,7 +16,7 @@ restriction of cochains on a space to cochains on a subspace it
 models relative cohomology, without a shift.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -60,6 +58,7 @@ def fst : f.cone.Hom X where
   d _ := rfl
   p _ _ := rfl
 
+/-- Right inclusion defined by `LinearMap.inr ..`. -/
 def inr : Y →ₗ[ℚ] f.cone := LinearMap.inr ..
 
 @[simp] theorem fst_apply (z : f.cone) : f.fst z = z.1 := rfl
@@ -94,7 +93,7 @@ theorem classHasDegree_send {n : ℤ} {b : Y.H} (hb : Y.ClassHasDegree n b) :
     f.cone.ClassHasDegree (n+1) (f.send b) := by
   rw [ClassHasDegree,π_send,add_sub_cancel_right,hb.eq]
 
-theorem classHasDegree_send' {n : ℤ} {b : Y.H} (hb : Y.ClassHasDegree (n-1) b) :
+theorem classHasDegree_send' {n : ℤ} {b : Y.H} (hb : Y.ClassHasDegree (n - 1) b) :
     f.cone.ClassHasDegree n (f.send b) := by
   rw [ClassHasDegree,π_send,hb.eq]
 
@@ -144,7 +143,8 @@ theorem atCone (c : f.cone.H) : f.fst.onCohomology c = 0 ↔ ∃ b, f.send b = c
 
 @[simp] theorem send_h (a : X.H) : f.send (f.onCohomology a) = 0 := (f.atY _).mpr ⟨_,rfl⟩
 @[simp] theorem fst_send (b : Y.H) : f.fst.onCohomology (f.send b) = 0 := (f.atCone _).mpr ⟨_,rfl⟩
-@[simp] theorem h_fst (c : f.cone.H) : f.onCohomology (f.fst.onCohomology c) = 0 := (f.atX _).mpr ⟨_,rfl⟩
+@[simp] theorem h_fst (c : f.cone.H) : f.onCohomology (f.fst.onCohomology c) = 0 :=
+  (f.atX _).mpr ⟨_,rfl⟩
 
 variable {n : ℤ}
 
@@ -175,7 +175,7 @@ theorem atCone_classHasDegree {c} (hc : f.cone.ClassHasDegree n c) :
   · rintro ⟨b,_,hb⟩
     exact ⟨_,hb⟩
 
-theorem fst_injective (hs : f.SurjectiveAt (n-1)) : f.fst.InjectiveAt n := by
+theorem fst_injective (hs : f.SurjectiveAt (n - 1)) : f.fst.InjectiveAt n := by
   intro c hc e
   obtain ⟨b,hb,rfl⟩ := (f.atCone_classHasDegree hc).mp e
   exact (f.atY_classHasDegree hb).mpr (hs _ hb)
@@ -192,7 +192,7 @@ theorem cone_vanishes_iff : f.cone.Vanishes n ↔ f.InjectiveAt n ∧ f.Surjecti
   · rintro ⟨hi,hs⟩ c hc
     exact f.fst_injective hs _ hc (hi _ (f.fst.maps_classHasDegree hc) (f.h_fst c))
 
-theorem cone_vanishes (hx : X.Vanishes n) (hy : Y.Vanishes (n-1)) : f.cone.Vanishes n :=
+theorem cone_vanishes (hx : X.Vanishes n) (hy : Y.Vanishes (n - 1)) : f.cone.Vanishes n :=
   f.cone_vanishes_iff.mpr ⟨fun _ ha _ => hx _ ha, fun _ hb =>
     ⟨0, X.classHasDegree_zero _, (map_zero _).trans (hy _ hb).symm⟩⟩
 
@@ -250,7 +250,8 @@ variable {T : Type*} [TopologicalSpace T] {F : Presheaf T} {G : Presheaf T} (f :
 variable {U V : Opens T}
 
 theorem res_fst (e : V ≤ U) (c : (f.cone U).H) :
-    (F.res e).onCohomology ((f U).fst.onCohomology c) = (f V).fst.onCohomology ((f.cone.res e).onCohomology c) :=
+    (F.res e).onCohomology ((f U).fst.onCohomology c) = (f V).fst.onCohomology ((f.cone.res
+      e).onCohomology c) :=
   RationalComplex.Hom.coneMap_fst _ _ _ _ (f.comm e) _
 
 theorem res_send (e : V ≤ U) (b : (G U).H) :
@@ -289,4 +290,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,15 +8,14 @@ module
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothWithin.PartialDerivative
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothWithin.TangentMap
 
-namespace OAI
-
 /-!
 # Second differential in centered coordinates
 -/
 
+namespace ExoticFourSphere
+
 public section
 noncomputable section
-set_option autoImplicit false
 
 open Filter Topology Set
 open scoped Yamabe.NormedInstances
@@ -37,7 +36,8 @@ variable [RegularModel X 1] [RegularModel Y 1]
 theorem SmoothWithin.diffWithin_tangentBundle_hessian (hf : SmoothWithin 1 f s x) (hx : x ∈ s)
     (hs : UniqueDiffOnLeaves s) :
     diffWithin (fun y =>
-      (((tangentBundle X).frame x y).arrowCongr ((tangentBundle Y).frame (f x) (f y))).symm (diffWithin f s y)) s x =
+      (((tangentBundle X).frame x y).arrowCongr ((tangentBundle Y).frame (f x) (f y))).symm
+        (diffWithin f s y)) s x =
     fderivWithin ℝ (fderivWithin ℝ (coord (f x) ∘ f ∘ inverseCoord x) (leafTargetOn x s))
       (leafTargetOn x s) (coord x x) := by
   rw [diffWithin]
@@ -57,9 +57,11 @@ theorem SmoothWithin.diffWithin_tangentBundle_hessian (hf : SmoothWithin 1 f s x
   rfl
 
 theorem SmoothAt.diff_tangentBundle_hessian (hf : SmoothAt 1 f x) (hi : Inside x) :
-    diff (fun y => (((tangentBundle X).frame x y).arrowCongr ((tangentBundle Y).frame (f x) (f y))).symm (diff f y)) x =
+    diff (fun y => (((tangentBundle X).frame x y).arrowCongr ((tangentBundle Y).frame (f x) (f
+      y))).symm (diff f y)) x =
     fderiv ℝ (fderiv ℝ (coord (f x) ∘ f ∘ inverseCoord x)) (coord x x) := by
-  rw [diff, diff, SmoothWithin.diffWithin_tangentBundle_hessian hf (mem_univ _) uniqueDiffOnLeaves_univ, leafTargetOn_univ,
+  rw [diff, diff, SmoothWithin.diffWithin_tangentBundle_hessian hf (mem_univ _)
+    uniqueDiffOnLeaves_univ, leafTargetOn_univ,
     fderivWithin_of_mem_nhds hi]
   apply EventuallyEq.fderiv_eq
   filter_upwards [eventually_mem_nhds_iff.mpr hi] with z hz
@@ -87,15 +89,19 @@ variable [RegularModel X 2] [RegularModel Y 2]
 theorem SmoothWithin.isSymmDiffWithin (hf : SmoothWithin 2 f s x) (hx : x ∈ s)
     (hs : UniqueDiffOnLeaves s) (u v : E) :
     diffWithin (fun y =>
-      (((tangentBundle X).frame x y).arrowCongr ((tangentBundle Y).frame (f x) (f y))).symm (diffWithin f s y)) s x u v =
+      (((tangentBundle X).frame x y).arrowCongr ((tangentBundle Y).frame (f x) (f y))).symm
+        (diffWithin f s y)) s x u v =
     diffWithin (fun y =>
-      (((tangentBundle X).frame x y).arrowCongr ((tangentBundle Y).frame (f x) (f y))).symm (diffWithin f s y)) s x v u := by
+      (((tangentBundle X).frame x y).arrowCongr ((tangentBundle Y).frame (f x) (f y))).symm
+        (diffWithin f s y)) s x v u := by
   rw [(hf.of_le (show 1 ≤ (2:ℕ∞) by decide)).diffWithin_tangentBundle_hessian hx hs]
   exact symm hf.inChart (mem_leafTargetOn hx) (hs.uniqueDiffOn_leafTargetOn x) u v
 
 theorem SmoothAt.isSymmDiff (hf : SmoothAt 2 f x) (u v : E) :
-    diff (fun y => (((tangentBundle X).frame x y).arrowCongr ((tangentBundle Y).frame (f x) (f y))).symm (diff f y)) x u v =
-    diff (fun y => (((tangentBundle X).frame x y).arrowCongr ((tangentBundle Y).frame (f x) (f y))).symm (diff f y)) x v u :=
+    diff (fun y => (((tangentBundle X).frame x y).arrowCongr ((tangentBundle Y).frame (f x) (f
+      y))).symm (diff f y)) x u v =
+    diff (fun y => (((tangentBundle X).frame x y).arrowCongr ((tangentBundle Y).frame (f x) (f
+      y))).symm (diff f y)) x v u :=
   SmoothWithin.isSymmDiffWithin hf (mem_univ _) uniqueDiffOnLeaves_univ u v
 
 end Yamabe.Manifolds
@@ -104,4 +110,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

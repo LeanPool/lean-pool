@@ -10,8 +10,6 @@ public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Topology.Connected.PathConnected
 import Mathlib.Analysis.Calculus.MeanValue
 
-namespace OAI
-
 /-!
 # Triangular equation for cutting open.
 
@@ -21,7 +19,7 @@ exactness, lifting and linearization consequences abstractly to keep jet bookkee
 away from gauge-Fredholm constructions.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -69,7 +67,7 @@ variable {X Y : Type}
   [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
 lemma aff_sub (f : X →ᴬ[ℝ] Y) (x y : X) : f.contLinear (x - y) = f x - f y :=
-  f.contLinear_map_vsub x y
+  f.contLinear_apply_vsub x y
 
 lemma aff_add (f : X →ᴬ[ℝ] Y) (x y : X) : f (x + y) = f.contLinear x + f y :=
   f.map_vadd y x
@@ -322,4 +320,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

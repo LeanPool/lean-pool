@@ -7,13 +7,14 @@ module
 
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.VanKampen.StarCover
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # Van Kampen for the star cover
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
+
 noncomputable section
 namespace AlgebraicTopology.VanKampen.StarCover
 
@@ -34,16 +35,18 @@ lemma fromV_val (T : Transport X G) (i) (p : P.SideGroup i) : T.loops _ (P.fromV
     conj (T.val (P.connectingPath i P.preferred)) ((T.pull (into (P.V i))).loops _ p) :=
   mapBasedLoops_val ..
 
-set_option backward.isDefEq.respectTransparency false in
 lemma connectingPath_val (T : Transport X G) (i j) : T.val (P.connectingPath i j) =
-    (T.pull (into P.U)).val (P.leftPath i j) * ((T.pull (into (P.V i))).val (P.rightPath i j))⁻¹ := by
+    (T.pull (into P.U)).val (P.leftPath i j) * ((T.pull (into (P.V i))).val (P.rightPath i j))⁻¹
+      := by
   unfold connectingPath; simp
 
 lemma stableLetter_val (T : Transport X G) (i j) : T.loops _ (P.stableLetter i j) =
-    T.val (P.connectingPath i j) * (T.val (P.connectingPath i P.preferred))⁻¹ := by simp [stableLetter]
+    T.val (P.connectingPath i j) * (T.val (P.connectingPath i P.preferred))⁻¹
+      := by simp [stableLetter]
 
 lemma pull_overlap_eq (T : Transport X G) (i j) :
-    ((T.pull (into P.U)).pull (P.leftInclusion i j)) = ((T.pull (into (P.V i))).pull (P.rightInclusion i j)) := by
+    ((T.pull (into P.U)).pull (P.leftInclusion i j)) = ((T.pull (into (P.V i))).pull
+      (P.rightInclusion i j)) := by
   rw [← T.pull_comp, ← T.pull_comp]; rfl
 
 lemma extendGauge (i) (K : ∀ j, P.E i j → G) :
@@ -71,25 +74,30 @@ def Compatible (P : StarCover ι κ X) (f : P.CenterGroup →* G) (g : ∀ i, P.
 
 /-- Main extension argument. Assumes the based data on the open cover. -/
 lemma pullFamily {S : Transport P.U G} {T : ∀ i, Transport (P.V i) G}
-    {l : ι → κ → G} (h : P.Compatible (S.loops P.center) (fun i => (T i).loops (P.sideBasepoint i)) l) :
+    {l : ι → κ → G} (h : P.Compatible (S.loops P.center) (fun i =>
+      (T i).loops (P.sideBasepoint i)) l) :
     ∃ R : Transport X G,
       (R.loops P.basepoint).comp P.fromU = S.loops P.center ∧
       (∀ i, (R.loops P.basepoint).comp (P.fromV i) = (T i).loops (P.sideBasepoint i)) ∧
       ∀ i j, R.loops P.basepoint (P.stableLetter i j) = l i j := by
   classical
   let b (i : ι) (j : κ) := (S.val (P.leftPath i j))⁻¹ * l i j * (T i).val (P.rightPath i j)
-  have gaugeable (i j) : ∃ k, S.pull (P.leftInclusion i j) = ((T i).pull (P.rightInclusion i j)).gauge k ∧
+  have gaugeable (i j) : ∃ k, S.pull (P.leftInclusion i j) = ((T i).pull (P.rightInclusion i
+    j)).gauge k ∧
       k (P.overlapBasepoint i j) = b i j := by
     apply Transport.exists_gauge
     intro p
     have hh : conj (S.val (P.leftPath i j)) ((S.pull (P.leftInclusion i j)).loops _ (toLoop p)) =
-        conj (l i j) (conj ((T i).val (P.rightPath i j)) (((T i).pull (P.rightInclusion i j)).loops _ (toLoop p))) :=
-      (mapBasedLoops_val ..).symm.trans ((h.2 i j (toLoop p)).trans (congrArg _ (mapBasedLoops_val ..)))
+        conj (l i j) (conj ((T i).val (P.rightPath i j)) (((T i).pull (P.rightInclusion i
+          j)).loops _ (toLoop p))) :=
+      (mapBasedLoops_val ..).symm.trans ((h.2 i j (toLoop p)).trans (congrArg _
+        (mapBasedLoops_val ..)))
     -- expand conj, cancel
     simp only [Transport.loops_apply, toPathClass_toLoop, MulAut.conj_apply] at hh
     let A := S.val (P.leftPath i j)
     calc
-      _ = A⁻¹ * (S.val (P.leftPath i j) * (S.pull (P.leftInclusion i j)).val p * (S.val (P.leftPath i j))⁻¹) * A := by
+      _ = A⁻¹ * (S.val (P.leftPath i j) * (S.pull (P.leftInclusion i j)).val p
+        * (S.val (P.leftPath i j))⁻¹) * A := by
         unfold A; group
       _ = _ := by rw [hh]; dsimp only [b, A]; group
   choose K HK ek using gaugeable
@@ -104,9 +112,11 @@ lemma pullFamily {S : Transport P.U G} {T : ∀ i, Transport (P.V i) G}
     rw [P.connectingPath_val, hu, hv]
     have eq : k i (Set.inclusion (P.overlap_subset_right i j) (P.overlapBasepoint i j)) = b i j :=
       (congrFun (hk i j) (P.overlapBasepoint i j)).trans (ek i j)
-    rw [show (A i).val (P.rightPath i j) = _ from Transport.gauge_val (T i) (k i) (P.rightPath i j), eq]
+    rw [show (A i).val (P.rightPath i j) = _ from Transport.gauge_val (T i) (k i) (P.rightPath i
+      j), eq]
     unfold b; group
-  have preferred (i) : R.val (P.connectingPath i P.preferred) = (k i (P.sideBasepoint i))⁻¹ := by rw [val, h.1, one_mul]
+  have preferred (i) : R.val (P.connectingPath i P.preferred) = (k i (P.sideBasepoint i))⁻¹
+    := by rw [val, h.1, one_mul]
   refine ⟨R,?_,?_,?_⟩
   · ext; rw [MonoidHom.comp_apply, P.fromU_val, hu]
   · intro i; ext p; rw [MonoidHom.comp_apply, P.fromV_val, hv, preferred]; simp [A, mul_assoc]
@@ -115,8 +125,10 @@ lemma pullFamily {S : Transport P.U G} {T : ∀ i, Transport (P.V i) G}
 lemma exists_lift {f : P.CenterGroup →* G} {g : ∀ i, P.SideGroup i →* G} {l : ι → κ → G}
     (h : P.Compatible f g l) :
     ∃ F : Loops X P.basepoint →* G,
-      F.comp P.fromU = f ∧ (∀ i, F.comp (P.fromV i) = g i) ∧ ∀ i j, F (P.stableLetter i j) = l i j := by
-  obtain ⟨R, hr, hg, hl⟩ := pullFamily (S := Transport.ofLoops f) (T := fun i => Transport.ofLoops (g i))
+      F.comp P.fromU = f ∧ (∀ i, F.comp (P.fromV i) = g i) ∧ ∀ i j, F (P.stableLetter i j)
+        = l i j := by
+  obtain ⟨R, hr, hg, hl⟩ := pullFamily (S := Transport.ofLoops f) (T := fun i =>
+    Transport.ofLoops (g i))
     (l := l) (by simpa only [Transport.loops_ofLoops] using h)
   exact ⟨_, by simpa only [Transport.loops_ofLoops] using hr,
     fun i => by simpa only [Transport.loops_ofLoops] using hg i, hl⟩
@@ -147,7 +159,8 @@ lemma glueGauge {U : P.U → G} {V : ∀ i, P.V i → G}
 lemma localLoops {S T : Transport X G}
     (u : (T.loops P.basepoint).comp P.fromU = (S.loops P.basepoint).comp P.fromU)
     (v : ∀ i, (T.loops P.basepoint).comp (P.fromV i) = (S.loops P.basepoint).comp (P.fromV i))
-    (l : ∀ i j, T.loops P.basepoint (P.stableLetter i j) = S.loops P.basepoint (P.stableLetter i j)) :
+    (l : ∀ i j, T.loops P.basepoint (P.stableLetter i j) = S.loops P.basepoint (P.stableLetter i
+      j)) :
     T.loops P.basepoint = S.loops P.basepoint := by
   classical
   obtain ⟨U, hU, eU⟩ : ∃ U, T.pull (into P.U) = (S.pull (into P.U)).gauge U ∧ U P.center = 1 := by
@@ -166,12 +179,14 @@ lemma localLoops {S T : Transport X G}
     simp only [MonoidHom.comp_apply, P.fromV_val, Transport.loops_apply,
       toPathClass_toLoop, MulAut.conj_apply] at h
     calc
-      _ = (T.val (r i))⁻¹ * (T.val (P.connectingPath i P.preferred) * (T.pull (into (P.V i))).val p *
+      _ = (T.val (r i))⁻¹ * (T.val (P.connectingPath i P.preferred)
+        * (T.pull (into (P.V i))).val p *
           (T.val (P.connectingPath i P.preferred))⁻¹) * T.val (r i) := by dsimp only [r]; group
       _ = _ := by rw [h]; dsimp only [b, r]; group
   choose V hV eV using localV
   have common (i j) : U ∘ P.leftInclusion i j = V i ∘ P.rightInclusion i j := by
-    apply Transport.gauge_unique ((S.pull (into P.U)).pull (P.leftInclusion i j)) (P.overlapBasepoint i j)
+    apply Transport.gauge_unique ((S.pull (into P.U)).pull (P.leftInclusion i j))
+      (P.overlapBasepoint i j)
     · let p := P.leftPath i j; let q := P.rightPath i j
       let u' := Set.inclusion (P.overlap_subset_left i j) (P.overlapBasepoint i j)
       let v' := Set.inclusion (P.overlap_subset_right i j) (P.overlapBasepoint i j)
@@ -185,7 +200,8 @@ lemma localLoops {S T : Transport X G}
       -- express T(arm) = S(arm) b^-1
       have g : x * (U u')⁻¹ * (b i * y * (V i v')⁻¹)⁻¹ = x * y⁻¹ * (b i)⁻¹ := by
         calc
-          _ = T.val (P.connectingPath i j) * (T.val (P.connectingPath i P.preferred))⁻¹ * T.val (r i) := by
+          _ = T.val (P.connectingPath i j) * (T.val (P.connectingPath i P.preferred))⁻¹
+            * T.val (r i) := by
             rw [← ht]; dsimp only [r]; group
           _ = _ := by rw [e, hs]; dsimp only [b, r]; group
       change U u' = V i v'
@@ -213,7 +229,8 @@ theorem unique_lift {F L : Loops X P.basepoint →* G} (u : F.comp P.fromU = L.c
 theorem mapping {f : P.CenterGroup →* G} {g : ∀ i, P.SideGroup i →* G} {l : ι → κ → G}
     (h : P.Compatible f g l) :
     ∃! F : Loops X P.basepoint →* G,
-      F.comp P.fromU = f ∧ (∀ i, F.comp (P.fromV i) = g i) ∧ ∀ i j, F (P.stableLetter i j) = l i j := by
+      F.comp P.fromU = f ∧ (∀ i, F.comp (P.fromV i) = g i) ∧ ∀ i j, F (P.stableLetter i j)
+        = l i j := by
   obtain ⟨F, hf, hg, hl⟩ := exists_lift h
   exact ⟨F, ⟨hf, hg, hl⟩, fun _ ⟨a, b, c⟩ => unique_lift (a.trans hf.symm)
     (fun i => (b i).trans (hg i).symm) (fun i j => (c i j).trans (hl i j).symm)⟩
@@ -224,4 +241,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

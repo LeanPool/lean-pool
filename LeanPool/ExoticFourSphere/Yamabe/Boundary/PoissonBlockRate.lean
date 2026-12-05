@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Boundary.PoissonRate
 public import LeanPool.ExoticFourSphere.Yamabe.Boundary.TraceDef
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.BlockMultipliers
 
-namespace OAI
-
 /-!
 Collar multipliers on ± Hartley blocks.
 -/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Boundary
@@ -38,11 +38,12 @@ lemma block_vhat (i m) (x : Trace m E) (k) :
 
 lemma block_bhat (b : Fin 3 → E →L[ℝ] F) (m) (x : Trace m E) (k) :
     Modes.block k (bhat b m x) =
-      ∑ i, (freq k (Hexagonal.e i) / mu k) • CoefficientPair.map (b i) (CoefficientPair.J (Modes.block k x)) := by
+      ∑ i, (freq k (Hexagonal.e i) / mu k) • CoefficientPair.map (b i) (CoefficientPair.J
+        (Modes.block k x)) := by
   simp [bhat_def, Modes.block_map, block_vhat]
 
 end Yamabe.Boundary
 
 end
 
-end OAI
+end ExoticFourSphere

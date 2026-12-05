@@ -11,11 +11,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.GeometryData
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.SurfaceModel
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusCharts
 
-namespace OAI
-
 /-!
 # Pants surfaces
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -41,4 +41,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

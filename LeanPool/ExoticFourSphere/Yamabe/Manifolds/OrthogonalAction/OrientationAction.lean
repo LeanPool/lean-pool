@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.OrthogonalAction
 public import Mathlib.Topology.Algebra.Module.Determinant
 
-namespace OAI
+/-!
+# Orthogonal Action: Orientation Action
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -23,4 +27,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

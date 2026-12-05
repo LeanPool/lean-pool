@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 
-namespace OAI
-
 /-!
 # Continuous families of smooth Banach-space equations
 
@@ -19,6 +17,8 @@ derivative to depend continuously on the parameters. Sufficient regularity in th
 As with `ContinuousAt`, `SmoothFamilyAt` is a pointwise property; to assert it in
 a neighborhood, use `∀ᶠ w in 𝓝 (p,x), SmoothFamilyAt f w.1 w.2`.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -39,4 +39,4 @@ end Yamabe.Degree
 
 end
 
-end OAI
+end ExoticFourSphere

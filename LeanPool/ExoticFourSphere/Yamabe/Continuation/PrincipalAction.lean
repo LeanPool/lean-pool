@@ -10,11 +10,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Gauge.AffineAction
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.ActionDifferential
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.SmoothGroups
 
-namespace OAI
-
 /-! Applying the abstract comparison: principality from slices. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Continuation.RationalCohomology
 
@@ -26,7 +24,8 @@ variable {G E : Type} [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
   (slices : ∀ x ∈ U, ∃ B, Nonempty (a.Slice x B))
 
 private theorem local_section {x B} (s : a.Slice x B) :
-    ∃ t : a.OrbitSpace → E, ContinuousOn t (a.orbitProjection '' s.U) ∧ ∀ b, a.orbitProjection (t b) = b := by
+    ∃ t : a.OrbitSpace → E, ContinuousOn t (a.orbitProjection '' s.U) ∧ ∀ b,
+      a.orbitProjection (t b) = b := by
   choose r hr using a.surjective_q
   refine ⟨fun b => s.proj (r b), ?_, fun b => (a.q_act _ _).trans (hr _)⟩
   rintro _ ⟨y,hy,rfl⟩
@@ -96,4 +95,4 @@ public theorem principal_act : Nonempty (Principal G U ↥(a.orbitProjection '' 
 
 end Yamabe.Continuation.RationalCohomology
 
-end OAI
+end ExoticFourSphere

@@ -9,14 +9,14 @@ public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Topology.LocallyConstant.Basic
 public import Mathlib.Topology.UnitInterval
 
-namespace OAI
-
 /-!
 # Discrete connections and their horizontal sections
 
 `Flat A s` encodes a local system of G-torsors on `s`, via near-diagonal
 transport `A` (only matters fixed x and y very near x). No topology on G!
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -27,6 +27,7 @@ namespace Yamabe.Surgery.DiscreteConnection
 
 variable {X Y G : Type}
 
+/-- Sends `x y` to `A (f x) (f y)`. -/
 def pull (A : X → X → G) (f : Y → X) : Y → Y → G := fun x y => A (f x) (f y)
 
 variable [TopologicalSpace X] [TopologicalSpace Y] [Group G]
@@ -127,7 +128,8 @@ theorem Flat.interval {A : I → I → G} (h : Flat A univ) : ∃ p, Horizontal 
   simp only [nhdsWithin_univ] at ht
   obtain ⟨a, a0, am, ⟨n, hn⟩, sub⟩ :=
     exists_monotone_Icc_subset_open_cover_unitInterval (c := fun i => interior (t i))
-      (fun _ => isOpen_interior) (fun i _ => mem_iUnion.mpr ⟨i, mem_interior_iff_mem_nhds.mpr (ht i)⟩)
+      (fun _ => isOpen_interior) (fun i _ => mem_iUnion.mpr ⟨i, mem_interior_iff_mem_nhds.mpr
+        (ht i)⟩)
   have step (k : ℕ) : ∃ p, Horizontal A (Iic (a k)) p := by
     induction k with
     | zero =>
@@ -151,7 +153,7 @@ in a time-slice propagates to all times. In a local trivialization, vertical
 sections are constant on short intervals. -/
 private theorem propagate {B : (I × X) → (I × X) → G} (h : Flat B (univ ×ˢ s))
     (P : X → I → G)
-    (hP : ∀ y ∈ s, Horizontal (pull B (fun i => (i,y))) univ (P y))
+    (hP : ∀ y ∈ s, Horizontal (pull B (fun i => (i, y))) univ (P y))
     (hx : x ∈ s) :
     IsLocallyConstant (fun i => ∀ᶠ y in 𝓝[s] x, P x i * B (i,x) (i,y) = P y i) := by
   refine (IsLocallyConstant.iff_eventually_eq _).mpr fun i => ?_
@@ -182,7 +184,7 @@ private theorem propagate {B : (I × X) → (I × X) → G} (h : Flat B (univ ×
   filter_upwards [hn] with j hj using propext ((eq j hj).trans (eq i hi).symm)
 
 theorem Flat.slice {B : (I × X) → (I × X) → G} (h : Flat B (univ ×ˢ s))
-    {a : I} (hp : Horizontal (DiscreteConnection.pull B (fun x => (a,x))) s p) (b : I) :
+    {a : I} (hp : Horizontal (DiscreteConnection.pull B (fun x => (a, x))) s p) (b : I) :
     ∃ q, Horizontal (DiscreteConnection.pull B (fun x => (b,x))) s q := by
   have lift (y : X) (hy : y ∈ s) :
       ∃ q, Horizontal (DiscreteConnection.pull B (fun i => (i,y))) univ q ∧ q a = p y := by
@@ -198,9 +200,10 @@ theorem Flat.slice {B : (I × X) → (I × X) → G} (h : Flat B (univ ×ˢ s))
 
 theorem Flat.contract (h : Flat A s) (f : I × X → X) (x₀ : X)
     (hf : ContinuousOn f (univ ×ˢ s)) (hf' : MapsTo f (univ ×ˢ s) s)
-    (hf0 : ∀ x ∈ s, f (0,x) = x) (hf1 : ∀ x ∈ s, f (1,x) = x₀) :
+    (hf0 : ∀ x ∈ s, f (0, x) = x) (hf1 : ∀ x ∈ s, f (1, x) = x₀) :
     ∃ p, Horizontal A s p := by
-  have h1 : Horizontal (DiscreteConnection.pull (DiscreteConnection.pull A f) (fun x => (1,x))) s (fun _ => 1) := by
+  have h1 : Horizontal (DiscreteConnection.pull (DiscreteConnection.pull A f) (fun x =>
+    (1,x))) s (fun _ => 1) := by
     intro x hx
     have h0 : x₀ ∈ s := hf1 x hx ▸ hf' (show (1,x) ∈ _ from ⟨trivial, hx⟩)
     filter_upwards [self_mem_nhdsWithin] with y hy
@@ -217,7 +220,8 @@ theorem Flat.starConvex (h : Flat A s) (hs : StarConvex ℝ x s) :
   apply h.contract (fun z => (z.1 : ℝ) • x + (1 - (z.1 : ℝ)) • z.2) x
   · have h₁ : Continuous (fun z : I × X => (z.1 : ℝ)) :=
       continuous_subtype_val.comp continuous_fst
-    exact ((h₁.smul continuous_const).add ((continuous_const.sub h₁).smul continuous_snd)).continuousOn
+    exact ((h₁.smul continuous_const).add ((continuous_const.sub h₁).smul
+      continuous_snd)).continuousOn
   · exact fun z hz => hs hz.2 z.1.2.1 (sub_nonneg.mpr z.1.2.2) (add_sub_cancel _ _)
   · intro y _; simp
   · intro y _; simp
@@ -232,4 +236,4 @@ end Yamabe.Surgery.DiscreteConnection
 
 end
 
-end OAI
+end ExoticFourSphere

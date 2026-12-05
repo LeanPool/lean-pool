@@ -13,10 +13,10 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitWeights
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitLift
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitStabilizers
 
-namespace OAI
-
 /-! The compensating lifts are diagonal/antidiagonal and therefore have
 the asserted effect on grades. -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.Monopole.Orbit
@@ -44,7 +44,8 @@ theorem ad_jLift (i : CalibratedOrbit) :
   rw [grade_lie, grade_lie]
   apply GaugeAlgebra.ext_pr
   · intro k
-    rw [pr_ad, TorusAngles.pr_lie, map_neg, TorusAngles.pr_lie, map_smul, antidiag (jLift_a i k), smul_neg]
+    rw [pr_ad, TorusAngles.pr_lie, map_neg, TorusAngles.pr_lie, map_smul,
+      antidiag (jLift_a i k), smul_neg]
     cases i <;> fin_cases k <;> rfl
   · rw [last_ad, TorusAngles.last_lie, map_neg, TorusAngles.last_lie]
     cases i <;> simp [orbitWeightAngles, rev]
@@ -52,9 +53,9 @@ theorem ad_jLift (i : CalibratedOrbit) :
 end Yamabe.Monopole.Orbit
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Monopole.CalibratedOrbit
@@ -75,4 +76,4 @@ theorem ad_jLift (i : CalibratedOrbit) :
 end Yamabe.Monopole.CalibratedOrbit
 
 end
-end OAI
+end ExoticFourSphere

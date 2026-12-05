@@ -8,19 +8,19 @@ module
 public import LeanPool.ExoticFourSphere.GeometricTopology.BallPair.Basic
 public import LeanPool.ExoticFourSphere.DifferentialTopology.CompactOpen
 
-namespace OAI
+/-! Change of radial coordinates with prescribed inner and outer radii. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Change of radial coordinates with prescribed inner and outer radii. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace GeometricTopology
 
 namespace RadialCoordinates
-variable {X : Type} [TopologicalSpace X] {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+variable {X : Type} [TopologicalSpace X] {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
 -- standard directions with compact angular factor
 abbrev Directions (E : Type)[NormedAddCommGroup E] := sphere (0 : E) 1
@@ -49,7 +49,8 @@ open scoped Classical
 def radialExtension (f : Directions E → ℝ → F) (x : E) : F :=
     if h : x = 0 then 0 else f (direction h) ‖x‖
 omit [FiniteDimensional ℝ E] [NormedSpace ℝ F] [FiniteDimensional ℝ F] in
-@[simp] lemma zero (f : Directions E → ℝ → F) : radialExtension f 0 = 0 := by rw [radialExtension, dite_eq_left rfl]
+@[simp] lemma zero (f : Directions E → ℝ → F) : radialExtension f 0 = 0
+  := by rw [radialExtension, dite_eq_left rfl]
 
 omit [FiniteDimensional ℝ E] [NormedSpace ℝ F] [FiniteDimensional ℝ F] in
 lemma radialExtension_smul {f : Directions E → ℝ → F} (u : Directions E) (h : f u 0 = 0) (r : ℝ)
@@ -71,7 +72,8 @@ theorem continuous_radialExtension_family {f : X → Directions E → ℝ → F}
    filter_upwards [(isCompact_univ (X := Directions E)).eventually_uniform_on_compact
        (q := fun p u => f p.1 u ‖p.2‖ ∈ S) (y := (x, (0 : E))) fun u _ =>
        show ∀ᶠ v:(X×E)×Directions E in 𝓝 ((x,0),u), f v.1.1 v.2 ‖v.1.2‖∈S from
-       (c.comp (continuous_fst.fst.prodMk (continuous_snd.prodMk continuous_fst.snd.norm))).tendsto _ (by simpa [z] using h)] with p d
+       (c.comp (continuous_fst.fst.prodMk (continuous_snd.prodMk
+         continuous_fst.snd.norm))).tendsto _ (by simpa [z] using h)] with p d
    unfold radialExtension; split_ifs
    · exact mem_of_mem_nhds h
    exact d _ trivial
@@ -81,22 +83,26 @@ theorem continuous_radialExtension_family {f : X → Directions E → ℝ → F}
 
  rw [continuousOn_iff_continuous_domRestrict]
  have u : Continuous fun p : T => direction (show p.val.2 ≠ 0 from p.prop) := by
-   unfold direction; exact Continuous.subtype_mk (by fun_prop (disch := intros t; exact norm_ne_zero_iff.mpr t.prop)) _
- refine (c.comp (continuous_subtype_val.fst.prodMk (u.prodMk continuous_subtype_val.snd.norm))).congr ?_
+   unfold direction; exact Continuous.subtype_mk (by fun_prop (disch :=
+     intros t; exact norm_ne_zero_iff.mpr t.prop)) _
+ refine (c.comp (continuous_subtype_val.fst.prodMk (u.prodMk
+   continuous_subtype_val.snd.norm))).congr ?_
  intro t; symm; unfold Set.domRestrict radialExtension
  exact dite_eq_right (show t.val.2 ≠ 0 from t.prop)
 
 omit [NormedSpace ℝ F] [FiniteDimensional ℝ F] in
 theorem continuous_radialExtension {f : Directions E → ℝ → F} (c : Continuous (uncurry f))
     (z :∀ u, f u 0 = 0) : Continuous (radialExtension f) :=
- (continuous_radialExtension_family (f := fun _ : E => f) (c.comp continuous_snd) (fun _ => z)).comp (continuous_id.prodMk continuous_id)
+ (continuous_radialExtension_family (f := fun _ : E => f) (c.comp continuous_snd) (fun _ =>
+   z)).comp (continuous_id.prodMk continuous_id)
 
 /-- Cone on any direction homeomorphism. -/
 def mapDirections (g: Directions E ≃ₜ Directions F): Directions E→ ℝ→ F:= fun s r=> r• (g s).val
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 lemma mapDirections_smul (g:Directions E ≃ₜ Directions F)(s:Directions E)(r:ℝ)(h:0≤r):
-   radialExtension (mapDirections g) (r • s.val) = r • (g s).val := radialExtension_smul s (zero_smul ..) r h
+   radialExtension (mapDirections g) (r • s.val) = r • (g s).val :=
+     radialExtension_smul s (zero_smul ..) r h
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 lemma leftInverse_radialExtension (g:Directions E≃ₜ Directions F)(x:E):
@@ -112,27 +118,32 @@ lemma continuous_mapDirections (g:Directions E≃ₜ Directions F): Continuous
     continuous_radialExtension (by unfold uncurry mapDirections; fun_prop) (fun _ => zero_smul ..)
 
 def radialHomeomorph (g:Directions E≃ₜ Directions F): E≃ₜF:=
- ⟨⟨_, _, leftInverse_radialExtension g, leftInverse_radialExtension g.symm⟩, continuous_mapDirections _, continuous_mapDirections _⟩
+ ⟨⟨_, _, leftInverse_radialExtension g, leftInverse_radialExtension g.symm⟩,
+   continuous_mapDirections _, continuous_mapDirections _⟩
 
-@[simp] lemma symm_cone(g:Directions E≃ₜ Directions F):(radialHomeomorph g).symm=radialHomeomorph g.symm:=rfl
+@[simp] lemma symm_cone(g:Directions E≃ₜ Directions F):(radialHomeomorph
+  g).symm=radialHomeomorph g.symm:=rfl
 
 @[simp] lemma cone_zero(g:Directions E≃ₜ Directions F):(radialHomeomorph g) 0=0:=zero _
 lemma cone_s(g:Directions E≃ₜ Directions F)(s:Directions E)(r:ℝ)(h:0≤r):(radialHomeomorph g)
     (r•s.val)=r•(g s).val:=
  mapDirections_smul _ _ _ h
-@[simp] lemma cone_dir(g:Directions E≃ₜ Directions F)(s:Directions E):radialHomeomorph g s.val=(g s).val:= by
+@[simp] lemma cone_dir(g:Directions E≃ₜ Directions F)(s:Directions E):radialHomeomorph g
+  s.val=(g s).val:= by
  rw [← one_smul ℝ s.val, cone_s _ _ _ zero_le_one, one_smul]
 
 @[simp] lemma norm_cone(g:Directions E≃ₜ Directions F)(x:E):‖radialHomeomorph g x‖=‖x‖:=by
  rcases eq_or_ne x 0 with rfl|n
  · simp
- rw [show_dir n, cone_s _ _ _ (norm_nonneg _), norm_smul_direction _ _ (norm_nonneg _), norm_smul_direction _ _ (norm_nonneg _)]
+ rw [show_dir n, cone_s _ _ _ (norm_nonneg _), norm_smul_direction _ _ (norm_nonneg _),
+   norm_smul_direction _ _ (norm_nonneg _)]
 
 theorem continuous_radialHomeomorph {g:X→Directions E≃ₜ Directions F}
     (c:Continuous fun z:X×Directions E=>g z.1 z.2):
     Continuous fun z : X×E => radialHomeomorph (g z.1) z.2 :=
  continuous_radialExtension_family (f := fun x => mapDirections (g x))
-  (continuous_snd.snd.smul (continuous_subtype_val.comp (c.comp (continuous_fst.prodMk continuous_snd.fst))))
+  (continuous_snd.snd.smul (continuous_subtype_val.comp (c.comp (continuous_fst.prodMk
+    continuous_snd.fst))))
   (fun _ _ => zero_smul ..)
 
 /-- Change radial distances, matching a prescribed height, identity at large distances. -/
@@ -185,7 +196,8 @@ lemma strictMono_adjustment (p : 0<a) (q : a<m) (k : 0<b) (i : b<m) : StrictMono
    rcases le_or_gt y m with t|t
    · rw [adjust_mid p q (u.trans h).le t]; gcongr
    rw[adjust_hi p q t.le]
-   have := mul_le_of_le_one_right r1.le (show (x-a)/(m-a) ≤ 1 from (div_le_one r0).mpr (by linarith))
+   have := mul_le_of_le_one_right r1.le (show (x-a)/(m-a) ≤ 1 from (div_le_one r0).mpr (by
+     linarith))
    linarith
  rw [adjust_hi p q v.le, adjust_hi p q (v.trans h).le]; exact h
 
@@ -195,10 +207,12 @@ lemma adjust_back (p : 0<a) (q : a<m) (k : 0<b) (i : b<m) :
  have d : 0<m-a := sub_pos.mpr q
  have j : 0<m-b := sub_pos.mpr i
  rcases le_or_gt x a with u|u
- · rw [adjust_lo k i ((strictMono_adjustment p q k i).monotone u |>.trans_eq (radiusAdjustment_apply b p q)), adjust_lo p q u]
+ · rw [adjust_lo k i ((strictMono_adjustment p q k i).monotone u |>.trans_eq
+   (radiusAdjustment_apply b p q)), adjust_lo p q u]
    field_simp
  rcases le_or_gt x m with v|v
- · rw [adjust_mid k i ((radiusAdjustment_apply b p q).symm.le.trans ((strictMono_adjustment p q k i).monotone u.le))
+ · rw [adjust_mid k i ((radiusAdjustment_apply b p q).symm.le.trans ((strictMono_adjustment p q
+   k i).monotone u.le))
     ((strictMono_adjustment p q k i).monotone v |>.trans_eq (adjust_hi p q le_rfl)),
       adjust_mid p q u.le v]
    field_simp; ring
@@ -235,7 +249,8 @@ lemma cont_brush (p : PositiveRadii k m) (l : Directions E → ℝ) (b : Continu
 
 omit [FiniteDimensional ℝ E] in
 lemma leftInverse_rescaling (p : PositiveRadii k m) (q : PositiveRadii l m) :
-    LeftInverse (radialExtension (radialMap l k m)) (radialExtension (radialMap k l m)) := fun x => by
+    LeftInverse (radialExtension (radialMap l k m)) (radialExtension (radialMap k l m)) :=
+      fun x => by
  rcases eq_or_ne x 0 with rfl|n
  · simp
  rw [show_dir n, radialExtension_smul _ (brush_zero ..) _ (norm_nonneg _)]
@@ -244,13 +259,16 @@ lemma leftInverse_rescaling (p : PositiveRadii k m) (q : PositiveRadii l m) :
  rw [radialMap,adjust_back (p.pos _) (p.lt _) (q.pos _) (q.lt _)] -- rewrites?
 
 def shift (p:PositiveRadii k m)(q:PositiveRadii l m):E ≃ₜ E:=
-   ⟨⟨_, _, leftInverse_rescaling p q, leftInverse_rescaling q p⟩, cont_brush p l q.cont, cont_brush q k p.cont⟩
+   ⟨⟨_, _, leftInverse_rescaling p q, leftInverse_rescaling q p⟩, cont_brush p l q.cont,
+     cont_brush q k p.cont⟩
 
-@[simp] lemma shift_symm (p : PositiveRadii k m) (q : PositiveRadii l m) : (shift p q).symm = shift q p := rfl
+@[simp] lemma shift_symm (p : PositiveRadii k m) (q : PositiveRadii l m) : (shift p q).symm
+  = shift q p := rfl
 
 lemma shift_axis (p : PositiveRadii k m) (q : PositiveRadii l m) (s : Directions E) (r : ℝ)
     (h : 0 ≤ r) :
-  shift p q (r • s.val) = radiusAdjustment (k s) (l s) (m s) r • s.val := radialExtension_smul s (brush_zero ..) r h
+  shift p q (r • s.val) = radiusAdjustment (k s) (l s) (m s) r • s.val :=
+    radialExtension_smul s (brush_zero ..) r h
 
 @[simp] lemma shift_zero (p : PositiveRadii k m) (q : PositiveRadii l m) : shift p q 0 = 0 := zero _
 
@@ -268,4 +286,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -17,11 +17,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothWithin.TangentMap
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Bundle
 
-namespace OAI
-
 /-! Good metric, orientation. Continuity of torsion. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Monopole.TwistedAlmostKahler
@@ -34,7 +32,8 @@ variable {X E : Type} [TopologicalSpace X] [Space X] [Model X E]
     {x : X}
 
 section Static
-variable {o : Orientation X} {g : Riemannian X} {a : X → TwistedAlmostKahler E} {e : Solder X E4} {α : Form X ℝ 1}
+variable {o : Orientation X} {g : Riemannian X} {a : X → TwistedAlmostKahler E} {e
+  : Solder X E4} {α : Form X ℝ 1}
 
 omit [FiniteDimensional ℝ E] [RegularModel X ⊤] in
 theorem Presents.goodA (h : Presents o g a e α x) : e.RegularAt 1 ⊤ x :=
@@ -65,7 +64,8 @@ private theorem Presents.va_bare (h : Presents o g a e α x) :
   have hd := SmoothSectionAt.exteriorDerivative (n := ⊤) (h.va_beta.of_le le_top)
   apply hd.add
   let im := ContinuousLinearMap.mul ℝ ℂ Complex.I
-  exact ((h.alpha.smoothSectionWithin (s := Set.univ)).alternatingTensors_scalarWedge h.va_beta).alternatingTensors_map_one
+  exact ((h.alpha.smoothSectionWithin (s := Set.univ)).alternatingTensors_scalarWedge
+    h.va_beta).alternatingTensors_map_one
     (smoothWithin_const (y := im))
 
 omit [FiniteDimensional ℝ E] in
@@ -73,8 +73,10 @@ private theorem Presents.va_weighted (h : Presents o g a e α x) :
     ((1 : VectorBundle X ℂ).forms 3).SmoothSectionAt ⊤ (weighted e α (fun y => (a y).q)) x := by
   have hd := h.q.smoothSectionAt_diff (m := ⊤) le_top
   rw [tangentBundle_self, pull_one] at hd
-  have hl : ((1 : VectorBundle X ℝ).forms 1).SmoothSectionWithin ⊤ (logDiff fun y => (a y).q) Set.univ x :=
-    (SmoothSectionWithin.smul (h.q.inv h.pos.ne').smoothWithin (hd.smoothSectionWithin (s := Set.univ)).alternatingTensors_of1 :)
+  have hl : ((1 : VectorBundle X ℝ).forms 1).SmoothSectionWithin ⊤ (logDiff fun y =>
+    (a y).q) Set.univ x :=
+    (SmoothSectionWithin.smul (h.q.inv h.pos.ne').smoothWithin (hd.smoothSectionWithin (s :=
+      Set.univ)).alternatingTensors_of1 :)
   rw [SmoothSectionAt]
   have hw := hl.alternatingTensors_scalarWedge h.va_beta.smoothSectionWithin
   change ((tangentBundle X).alternatingTensors _ 3).SmoothSectionWithin _ _ _ _ at hw
@@ -86,11 +88,13 @@ private theorem Presents.cts_wedgeCoefficients (h : Presents o g a e α x) {N : 
     (hN : ((1 : VectorBundle X ℂ).forms 3).SmoothSectionAt ⊤ N x) :
     ContinuousAt (fun y => wedgeCoefficients (e y) (N y)) x := by
   have hf (i) : (tangentBundle X).SmoothSectionWithin ⊤ (fun y => frame (e y) i) Set.univ x :=
-    (h.theta.clm_inverse h.inv).clm_apply (smoothSectionAt_one.mpr (smoothAt_const (y := E4.basis i)))
+    (h.theta.clm_inverse h.inv).clm_apply (smoothSectionAt_one.mpr (smoothAt_const (y :=
+      E4.basis i)))
   have hc : ContinuousAt
       (fun y i => -Alternating.scalarWedge (co (e y) i) (N y) (frame (e y))) x := by
     refine continuousAt_pi.mpr fun i => ?_
-    have he := ((((h.va_co i).smoothSectionWithin.alternatingTensors_scalarWedge hN.smoothSectionWithin).alternatingTensors_apply (v := fun y => frame (e y)) hf).neg)
+    have he := ((((h.va_co i).smoothSectionWithin.alternatingTensors_scalarWedge
+      hN.smoothSectionWithin).alternatingTensors_apply (v := fun y => frame (e y)) hf).neg)
     exact (smoothSectionAt_one.mp he).continuousAt
   exact (PiLp.continuous_toLp _ _).continuousAt.comp hc
 
@@ -111,7 +115,8 @@ theorem Valid.continuousAt_norm (h : Valid o g a x) :
 theorem Valid.continuousAt_p (h : Valid o g a x) :
     ContinuousAt (fun y => (torsion (g y) (a y)).p) x := by
   obtain ⟨_,_,hp⟩ := h
-  refine (Calibration.continuous_short.continuousAt.comp (hp.cts_wedgeCoefficients hp.va_weighted)).congr ?_
+  refine (Calibration.continuous_short.continuousAt.comp (hp.cts_wedgeCoefficients
+    hp.va_weighted)).congr ?_
   filter_upwards [hp.eventually] with _ hm
   exact congrArg Torsion.p hm.represents.torsion_eq.symm
 
@@ -135,4 +140,4 @@ theorem FrameValidity.metric (h : FrameValidity o g a s x) : Riemannian.MetricFa
 end Yamabe.Monopole.TwistedAlmostKahler
 
 end
-end OAI
+end ExoticFourSphere

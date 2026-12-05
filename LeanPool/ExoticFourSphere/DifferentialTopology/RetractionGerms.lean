@@ -9,14 +9,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.SmoothOn
 
 /-! Construction and compatibility of local smooth retractions. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -34,11 +33,13 @@ namespace RetractionGerm
 variable {p : X → E} {r s : E → X} {x : X}
 
 lemma retractsAt (h : RetractionGerm p r x) : r (p x) = x := h.retractsNear.eq_of_nhds
-lemma tendsto_retract (h : RetractionGerm p r x) (d : IsEmbedding p) : Tendsto r (𝓝 (p x)) (𝓝 x) := by
+lemma tendsto_retract (h : RetractionGerm p r x) (d : IsEmbedding p) : Tendsto r (𝓝 (p x)) (𝓝 x)
+  := by
  have c := d.tendsto_nhds_iff.mpr h.smoothProjection.continuousAt.tendsto
  rwa[h.retractsAt] at c
 lemma near (h:RetractionGerm p r x)(c:Continuous p):∀ᶠz in 𝓝 x, RetractionGerm p r z:=by
- filter_upwards[eventually_eventually_nhds.mpr h.retractsNear, c.continuousAt.eventually h.smoothProjection.eventually]
+ filter_upwards[eventually_eventually_nhds.mpr h.retractsNear, c.continuousAt.eventually
+   h.smoothProjection.eventually]
  using fun _ a b => ⟨a, b⟩
 lemma congrNear (h:RetractionGerm p r x)(c:Continuous p)(e:s=ᶠ[𝓝 (p x)]r):RetractionGerm p s x:=by
  use (e.comp_tendsto c.continuousAt.tendsto).trans h.retractsNear
@@ -56,7 +57,8 @@ lemma adjust {b : E → ℝ}
    let u := interpolateWith b (p ∘ r) id
    have h : SmoothAt u (p x) := n.interpolateWith_off_smoothAt q.smoothProjection id (fun _ =>.id _)
    have z: u∘p=ᶠ[𝓝 x]p:=
-     q.retractsNear.mono fun _ e => by dsimp only [comp_apply, id_eq] at e; simp [u, interpolateWith, e]
+     q.retractsNear.mono fun _ e => by dsimp only [comp_apply, id_eq] at e; simp [u,
+       interpolateWith, e]
    have S : RetractionGerm p (s ∘ u) x := by
      constructor
      · exact (z.fun_comp s).trans m.retractsNear
@@ -67,7 +69,8 @@ lemma adjust {b : E → ℝ}
    · simpa [update, u, i, interpolateWith] using t.symm
    exact ite_eq_right i
  apply q.congrNear d.continuous
- filter_upwards[(isClosed_tsupport _).compl_mem_nhds a] with v t using ite_eq_left (image_eq_zero_of_notMem_tsupport t)
+ filter_upwards[(isClosed_tsupport _).compl_mem_nhds a] with v t using ite_eq_left
+   (image_eq_zero_of_notMem_tsupport t)
 
 lemma exists_retraction [CompactSpace X] [Nonempty X] (d : IsEmbedding p)
     (a :∀ x,∃ s, RetractionGerm p s x) : ∃ s,∀ x, RetractionGerm p s x := by
@@ -82,13 +85,15 @@ lemma exists_retraction [CompactSpace X] [Nonempty X] (d : IsEmbedding p)
    obtain ⟨b, n, r, j⟩ := exists_smooth_cutoff (isCompact_singleton (x := p x)) (by
        rintro _ rfl; exact v.eventually_mem P)
    rw[nhdsSet_singleton] at r
-   exact ⟨b, n, r, fun y t => show y ∈ {y|RetractionGerm p (s x) y} from h ▸ show y ∈ p ⁻¹' V from j _ t⟩
+   exact ⟨b, n, r, fun y t => show y ∈ {y|RetractionGerm p (s x) y} from h ▸ show y ∈ p ⁻¹' V
+     from j _ t⟩
  choose b B r j using t
  have g(x):x∈{y|∀ᶠu in 𝓝 (p y), b x u=1}:=r x
  let A (x:X):={y|∀ᶠu in 𝓝 (p y),b x u=1}
  have l (x y) (w : y ∈ A x) : RetractionGerm p (s x) y :=
    j _ _ (subset_closure (show p y ∈ support (b x) from
-      by rw[mem_support, (show b x (p y)=1 from (show ∀ᶠu in 𝓝 (p y), b x u=1 from w).self_of_nhds)]; simp))
+      by rw[mem_support, (show b x (p y)=1 from (show ∀ᶠu in 𝓝 (p y),
+        b x u=1 from w).self_of_nhds)]; simp))
  suffices h :∀ T : Finset X, ∃ f,∀ x ∈ T,∀ y ∈ A x, RetractionGerm p f y by
    obtain ⟨I, n⟩ := isCompact_univ.elim_finite_subcover A
      (fun x => isOpen_iff_mem_nhds.mpr <| fun y w =>
@@ -132,7 +137,8 @@ def Compatible :=∀ x ∈ a.domain ∩ b.domain, SmoothAt (b.chartMap ∘ a.inv
 def IsSmooth [SmoothRetract X] :=∀ x ∈ a.domain, InverseGerms a.chartMap a.inverseChart x
 
 lemma compatible_self (a : SmoothChart X) : Compatible a a :=
- fun _ m => (SmoothAt.id _).congrOfEqOnNhd (a.chart.symm.eventually_left_inverse (a.chart.map_source m.1))
+ fun _ m => (SmoothAt.id _).congrOfEqOnNhd (a.chart.symm.eventually_left_inverse
+   (a.chart.map_source m.1))
 
 lemma Compatible.inverseGerms {a b : SmoothChart X}
     (h : Compatible a b) (k : Compatible b a)
@@ -141,7 +147,8 @@ lemma Compatible.inverseGerms {a b : SmoothChart X}
  let d := a.chart.symm.trans b.chart
 
  have e : a.inverseChart (a.chartMap x) = x := a.chart.left_inv m.1
- have u : a.chartMap x ∈ d.source := ⟨a.chart.map_source m.1, show a.inverseChart (a.chartMap x) ∈ b.domain by rw[e]; exact m.2⟩
+ have u : a.chartMap x ∈ d.source := ⟨a.chart.map_source m.1, show a.inverseChart (a.chartMap x)
+   ∈ b.domain by rw[e]; exact m.2⟩
  exact ⟨⟨h x m, by rw[comp_apply, e]; exact k _ ⟨m.2, m.1⟩, d.eventually_left_inverse u⟩,
       d.symm.eventually_left_inverse (d.map_source u)⟩
 
@@ -154,7 +161,8 @@ lemma ImmersionChart.exists_retractionGerm {a : SmoothChart X} {p : X → E} {x 
     (m : x ∈ a.domain)
     (h : ImmersionChart p a x) : ∃ g, RetractionGerm p g x := by
  obtain ⟨q, d, t⟩ := h.hasLocalInverse
- refine ⟨a.inverseChart ∘ q, (t.fun_comp _).trans (a.chart.eventually_left_inverse m), d.thenComp (g := p ∘ a.inverseChart) ?_⟩
+ refine ⟨a.inverseChart ∘ q, (t.fun_comp _).trans (a.chart.eventually_left_inverse m),
+   d.thenComp (g := p ∘ a.inverseChart) ?_⟩
  rw[show q (p x) = a.chartMap x from t.eq_of_nhds]
  exact h.smoothInChart
 
@@ -178,7 +186,8 @@ theorem exists_retract_of_compatible_embedding [CompactSpace X] (A : Set (Smooth
  refine ⟨G, fun a k x j =>?_⟩
  let := G
  obtain ⟨q, f, l⟩ := (u a k x j).hasLocalInverse
- exact ⟨⟨SmoothAt.congrOfEqOnNhd ((SmoothAt.smooth_embed x).thenComp f) l.symm, SmoothAt.of_embed (u a k x j).smoothInChart,
+ exact ⟨⟨SmoothAt.congrOfEqOnNhd ((SmoothAt.smooth_embed x).thenComp f) l.symm,
+   SmoothAt.of_embed (u a k x j).smoothInChart,
      a.chart.eventually_left_inverse j⟩,
      a.chart.symm.eventually_left_inverse (a.chart.map_source j)⟩
 
@@ -189,4 +198,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

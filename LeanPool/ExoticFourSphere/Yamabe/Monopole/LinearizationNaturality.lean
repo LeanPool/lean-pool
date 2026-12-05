@@ -15,14 +15,14 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.PrescriptionPullback
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.EquationAlgebra
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 
-namespace OAI
-
 /-!
 # Covariance of the linearization
 
 These follow from covariance of the nonlinear equation by differentiation
 in an affine family of configurations.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -47,15 +47,18 @@ section Pull
 variable {B : Bundle Y SpinGaugeGroup} {q : Equation Y} {z dz : Configuration Y}
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-theorem linearizationWithin_pullW (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (ht : UniqueDiffOnLeaves t)
+theorem linearizationWithin_pullW (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (ht
+  : UniqueDiffOnLeaves t)
     (hf : SmoothWithin 2 f s x) (hm : MapsTo f s t)
     (hi : (diffWithin f s x).IsInvertible)
     (hr : DifferentiableAt ℝ (q.prescription (f x)) (z.v (f x)))
-    (hB : B.RegularWithin 2 t (f x)) (hz : B.SmoothConfigWithin 1 z t (f x)) (hd : B.configDifferences.SmoothSectionWithin 1 dz t (f x)) :
+    (hB : B.RegularWithin 2 t (f x)) (hz : B.SmoothConfigWithin 1 z t (f x)) (hd
+      : B.configDifferences.SmoothSectionWithin 1 dz t (f x)) :
     (q.pullW f s).linearizationWithin (B.pull f) (z.pullW f s) (dz.pullW f s) s x =
       q.linearizationWithin B z dz t (f x) := by
   apply (hasDerivAt_operatorWithin_two hx hs (hB.pull hf hm) (q := q.pullW f s)
-      (hz.pullWithin hx hs ht hf hm (hB.of_le (by decide))) (hd.configDifferences_pullWithin hx hs hf hm) hr).unique
+      (hz.pullWithin hx hs ht hf hm (hB.of_le (by decide))) (hd.configDifferences_pullWithin hx
+        hs hf hm) hr).unique
   refine (hasDerivAt_operatorWithin_two (hm hx) ht hB hz hd hr).congr_of_eventuallyEq ?_
   refine Eventually.of_forall fun u => ?_
   dsimp only
@@ -70,22 +73,28 @@ private theorem good_diff {B : Bundle X SpinGaugeGroup} {q : Equation X}
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem linearization_pull (hf : Smooth 2 f) (hi : ∀ x, (diff f x).IsInvertible)
-    (hq : q.RegularBackground B.rotationBundle) (hB : B.Regular 2) (hz : B.SmoothConfig 1 z) (hd : B.configDifferences.SmoothSection 1 dz) :
+    (hq : q.RegularBackground B.rotationBundle) (hB : B.Regular 2) (hz : B.SmoothConfig 1 z) (hd
+      : B.configDifferences.SmoothSection 1 dz) :
     (q.pull f).linearization (B.pull f) (z.pull f) (dz.pull f) = q.linearization B z dz ∘ f :=
-  funext fun x => linearizationWithin_pullW (mem_univ x) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ (hf x) (mapsTo_univ _ _) (hi x)
+  funext fun x => linearizationWithin_pullW (mem_univ x) uniqueDiffOnLeaves_univ
+    uniqueDiffOnLeaves_univ (hf x) (mapsTo_univ _ _) (hi x)
     (good_diff hq _ _) (hB _) (hz _) (hd _)
 
 end Pull
 
-variable {B C : Bundle X SpinGaugeGroup} {k : X → SpinGaugeGroup} {q r : Equation X} {z dz : Configuration X}
+variable {B C : Bundle X SpinGaugeGroup} {k : X → SpinGaugeGroup} {q r : Equation X} {z dz
+  : Configuration X}
 
 section Frame
 
 variable (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
   (hθ : r.solderForm x = (SpinGaugeGroup.rotRep (k x)).toContinuousLinearMap ∘L q.solderForm x)
-  (hα : r.rotationConnection x = B.rotationBundle.gaugeWithin C.rotationBundle (SpinGaugeGroup.rot ∘ k) q.rotationConnection s x)
-  (hr : r.prescription x = Prescription.rotate SpinGaugeGroup.pos SpinGaugeGroup.selfDual (SpinGaugeGroup.rot (k x)) (q.prescription x))
-  (hrx : Prescription.GaugeEquivariant SpinGaugeGroup.pos SpinGaugeGroup.selfDual (q.prescription x))
+  (hα : r.rotationConnection x = B.rotationBundle.gaugeWithin C.rotationBundle
+    (SpinGaugeGroup.rot ∘ k) q.rotationConnection s x)
+  (hr : r.prescription x = Prescription.rotate SpinGaugeGroup.pos SpinGaugeGroup.selfDual
+    (SpinGaugeGroup.rot (k x)) (q.prescription x))
+  (hrx : Prescription.GaugeEquivariant SpinGaugeGroup.pos SpinGaugeGroup.selfDual
+    (q.prescription x))
   (hdr : DifferentiableAt ℝ (q.prescription x) (z.v x))
   (hB : B.RegularWithin 2 s x) (hC : C.RegularWithin 2 s x) (hk : B.SmoothBundleMapWithin C 2 k s x)
   (hz : B.SmoothConfigWithin 1 z s x) (hd : B.configDifferences.SmoothSectionWithin 1 dz s x)
@@ -114,7 +123,8 @@ theorem linearizationWithin_gaugeW :
 
 omit [FiniteDimensional ℝ E] in
 theorem linearizationWithin_frameW :
-    (q.frameW B.rotationBundle C.rotationBundle (SpinGaugeGroup.rot ∘ k) s).linearizationWithin C (B.actWithin C k z s) (dz.linAct k) s x =
+    (q.frameW B.rotationBundle C.rotationBundle (SpinGaugeGroup.rot ∘ k) s).linearizationWithin
+      C (B.actWithin C k z s) (dz.linAct k) s x =
       SpinGaugeGroup.out (k x) (q.linearizationWithin B z dz s x) :=
   linearizationWithin_gaugeW hx hs rfl rfl rfl hrx hdr hB hC hk hz hd
 
@@ -136,7 +146,8 @@ include hq hB hC hk hz hd
 
 omit [FiniteDimensional ℝ E] in
 theorem linearization_frame :
-    (q.frame B.rotationBundle C.rotationBundle (SpinGaugeGroup.rot ∘ k)).linearization C (B.act C k z) (dz.linAct k) =
+    (q.frame B.rotationBundle C.rotationBundle (SpinGaugeGroup.rot ∘ k)).linearization C (B.act
+      C k z) (dz.linAct k) =
       (q.linearization B z dz).act k :=
   funext fun x => linearizationWithin_frameW (mem_univ x) uniqueDiffOnLeaves_univ
     (hq.prescription.eqv _ (mem_univ _)) (good_diff hq _ _)
@@ -155,4 +166,4 @@ end Yamabe
 
 end
 
-end OAI
+end ExoticFourSphere

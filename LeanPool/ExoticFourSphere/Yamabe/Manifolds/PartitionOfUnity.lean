@@ -11,8 +11,6 @@ public import Mathlib.Topology.PartitionOfUnity
 public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 
-namespace OAI
-
 /-!
 # HasSmoothBumps spaces and smooth partitions of unity
 
@@ -24,6 +22,8 @@ Here we prove basic consequences in a Lindelöf space:
 As usual the Lindelöf assumption can be weakened, e.g. disjoint union of
 Lindelöf spaces, but we won't need this.
 -/
+
+namespace ExoticFourSphere
 
 public section
 open Filter Set Topology
@@ -75,7 +75,7 @@ lemma partitionOfUnity (n : ℕ∞) [HasSmoothBumps n X] (U : ι → Set X) (h :
     rw [Finset.sum_filter]
     apply finsum_eq_sum_of_support_subset
     intro j hj
-    contrapose! hj
+    contrapose hj
     have : l < j := Nat.lt_of_succ_le (le_of_not_gt fun h => hj (Finset.mem_range.mpr h))
     simp [Function.mem_support, w, hr hl this]
   have hw (j : ℕ) : Smooth n (w j) :=
@@ -115,8 +115,9 @@ lemma partitionOfUnity (n : ℕ∞) [HasSmoothBumps n X] (U : ι → Set X) (h :
     fun x _ => hsum x, fun x => (hsum x).le⟩, sm, ?_⟩
   · intro x
     obtain ⟨l, hl⟩ := hcov x
-    exact ⟨_, hl, (Finset.finite_toSet ((Finset.range (l + 1)).image c)).subset
-      (fun i ⟨_, hi, hy⟩ => hsup hy hi)⟩
+    refine ⟨_, hl, (Finset.finite_toSet ((Finset.range (l + 1)).image c)).subset ?_⟩
+    rintro i ⟨y, hy, hi⟩
+    exact hsup hi hy
   · intro i x
     change 0 ≤ p i x
     obtain ⟨l, hl⟩ := hcov x
@@ -125,7 +126,7 @@ lemma partitionOfUnity (n : ℕ∞) [HasSmoothBumps n X] (U : ι → Set X) (h :
       (Finset.prod_nonneg fun k _ => sub_nonneg.mpr (hbc k x).2)
       (hbc j x).1
   · intro i x hx
-    contrapose! hx
+    contrapose hx
     rw [notMem_tsupport_iff_eventuallyEq]
     obtain ⟨l, hl⟩ := hcov x
     have hz : ∀ᶠ y in 𝓝 x, ∀ j ∈ (Finset.range (l + 1)).filter (fun j => c j = i), b j y = 0 := by
@@ -196,7 +197,8 @@ lemma HasSmoothBumps.of_le [HasSmoothBumps n X] {m : ℕ∞} (hm : m ≤ n) : Ha
   obtain ⟨f, hf, h⟩ := HasSmoothBumps.bump (n := n) hs
   exact ⟨f, hf.of_le hm, h⟩
 
-lemma HasSmoothBumps.inducing {e : X → Y} (he : Smooth n e) (hi : IsInducing e) [HasSmoothBumps n Y] :
+lemma HasSmoothBumps.inducing {e : X → Y} (he : Smooth n e) (hi : IsInducing e) [HasSmoothBumps
+  n Y] :
     HasSmoothBumps n X := by
   constructor
   intro x s hs
@@ -242,4 +244,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,11 +8,10 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 
-namespace OAI
-
 /-! Self-dual component value space. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.Monopole
 
@@ -26,6 +25,7 @@ namespace DualityComponents
 
 variable {E F : Type*}
 
+/-- Coordinate map defined by `WithLp.ofLp x`. -/
 def coord (x : DualityComponents E) : Fin 3 → E := WithLp.ofLp x
 instance : CoeFun (DualityComponents E) (fun _ => Fin 3 → E) := ⟨coord⟩
 
@@ -54,13 +54,15 @@ instance [MeasurableSpace E] : MeasurableSpace (DualityComponents E) :=
 
 variable [NormedAddCommGroup E]
 instance : NormedAddCommGroup (DualityComponents E) := inferInstanceAs (NormedAddCommGroup U)
-instance [NormedSpace ℝ E] : NormedSpace ℝ (DualityComponents E) := inferInstanceAs (NormedSpace ℝ U)
+instance [NormedSpace ℝ E] : NormedSpace ℝ (DualityComponents E) :=
+  inferInstanceAs (NormedSpace ℝ U)
 instance [NormedSpace ℝ E] [FiniteDimensional ℝ E] : FiniteDimensional ℝ (DualityComponents E) :=
   inferInstanceAs (FiniteDimensional ℝ U)
 instance [InnerProductSpace ℝ E] : InnerProductSpace ℝ (DualityComponents E) :=
   inferInstanceAs (InnerProductSpace ℝ U)
 instance [Nontrivial E] : Nontrivial (DualityComponents E) := inferInstanceAs (Nontrivial U)
-instance [CompleteSpace E] : CompleteSpace (DualityComponents E) := inferInstanceAs (CompleteSpace U)
+instance [CompleteSpace E] : CompleteSpace (DualityComponents E) :=
+  inferInstanceAs (CompleteSpace U)
 instance [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] : BorelSpace
     (DualityComponents E) :=
   inferInstanceAs (BorelSpace U)
@@ -71,7 +73,8 @@ theorem norm_sq_eq_sum (x : DualityComponents E) : ‖x‖^2 = ∑ i, ‖x i‖^
 theorem norm_apply_le (x : DualityComponents E) (i : Fin 3) : ‖x i‖ ≤ ‖x‖ :=
   PiLp.norm_apply_le x i
 
-theorem inner_eq_sum [InnerProductSpace ℝ E] (x y : DualityComponents E) : ⟪x, y⟫ = ∑ i, ⟪x i, y i⟫ :=
+theorem inner_eq_sum [InnerProductSpace ℝ E] (x y : DualityComponents E) : ⟪x, y⟫ = ∑ i, ⟪x i,
+  y i⟫ :=
   PiLp.inner_apply x y
 
 @[simp] theorem zero_apply (i : Fin 3) : (0 : DualityComponents E) i = 0 := rfl
@@ -81,7 +84,8 @@ theorem inner_eq_sum [InnerProductSpace ℝ E] (x y : DualityComponents E) : ⟪
 
 variable [NormedSpace ℝ E]
 
-@[simp] theorem smul_apply (r : ℝ) (x : DualityComponents E) (i : Fin 3) : (r • x) i = r • x i := rfl
+@[simp] theorem smul_apply (r : ℝ) (x : DualityComponents E) (i : Fin 3) : (r • x) i = r • x i
+  := rfl
 
 /-- Coordinate projection. -/
 def proj (i : Fin 3) : DualityComponents E →L[ℝ] E := PiLp.proj _ _ i
@@ -138,4 +142,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

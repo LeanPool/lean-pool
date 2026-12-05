@@ -6,12 +6,13 @@ Authors: OpenAI
 module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Exponential
 
-namespace OAI
-
 /-!
 # Finite product Lie groups
 Pointwise instances so `LieCharts` charts are product charts.
 -/
+
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.Manifolds
 
@@ -77,7 +78,8 @@ open Lie in
     · simp only [funext_iff, ofPred_forall]
       exact isOpen_iInter_of_finite fun i => (ok i).isOpen.preimage (continuous_apply i)
     · intro g hg
-      exact smoothAt_pi.mpr fun i => ((ok i).smoothAt_log (congrFun hg i)).comp (smoothAt_id.apply i)
+      exact smoothAt_pi.mpr fun i => ((ok i).smoothAt_log (congrFun hg i)).comp
+        (smoothAt_id.apply i)
     · intro g hg
       exact funext fun i => (ok i).exp_log (congrFun hg i)
     · intro g hg
@@ -105,4 +107,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

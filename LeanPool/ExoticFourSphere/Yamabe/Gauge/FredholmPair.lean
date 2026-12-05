@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.OperatorPair
 public import LeanPool.ExoticFourSphere.Analysis.Fredholm.Index
 
-namespace OAI
+/-!
+# Gauge: Fredholm Pair
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -48,4 +52,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

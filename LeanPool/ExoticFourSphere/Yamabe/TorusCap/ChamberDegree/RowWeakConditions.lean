@@ -11,9 +11,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Gauge.ActionOperations
 import LeanPool.ExoticFourSphere.Analysis.Fredholm.IndexAlgebra
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-namespace OAI
+/-!
+# Chamber Degree: Row Weak Conditions
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 public section
 noncomputable section
@@ -31,11 +34,14 @@ abbrev incoming : IncomingSpace traceAction where
 
 abbrev weakBoundaryTarget : BoundaryTarget (parallelSubgroup t) where
   Target := WeakBoundaryTarget t
-  representation := (TangentialTrace.negRep t).prod ((TangentialTrace.longitudinalRep t).prod (LowModes.axialRepresentation t))
+  representation := (TangentialTrace.negRep t).prod ((TangentialTrace.longitudinalRep t).prod
+    (LowModes.axialRepresentation t))
 
 theorem weakLin_equiv (g : CentralizerGroup t.roots) (u : TangentialTrace) :
-    weakLin t (traceGaugeAction.lin (parallelInclusion t g) u) = (weakBoundaryTarget t).representation.lin g (weakLin t u) := by
-  rw [weakLin_apply, TangentialTrace.n_equiv, TangentialTrace.l_equiv, TangentialTrace.axialProjection_equiv, weakLin_apply]
+    weakLin t (traceGaugeAction.lin (parallelInclusion t g) u) = (weakBoundaryTarget
+      t).representation.lin g (weakLin t u) := by
+  rw [weakLin_apply, TangentialTrace.n_equiv, TangentialTrace.l_equiv,
+    TangentialTrace.axialProjection_equiv, weakLin_apply]
   rfl
 
 theorem valid_weak : (weakBoundaryTarget t).Valid (weakRow t) where
@@ -65,13 +71,17 @@ abbrev bBoundaryTarget : BoundaryTarget (parallelSubgroup t) where
   Target := TangentialTrace.longitudinal t
   representation := TangentialTrace.longitudinalRep t
 
-@[expose] def bRow (u : TangentialTrace) : TangentialTrace.longitudinal t := TangentialTrace.longitudinalProjection t (u - referenceTrace t)
+@[expose] def bRow (u : TangentialTrace) : TangentialTrace.longitudinal t :=
+  TangentialTrace.longitudinalProjection t (u - referenceTrace t)
 
 theorem bRow_valid : (bBoundaryTarget t).Valid (bRow t) where
-  contDiff := (TangentialTrace.longitudinalProjection t).contDiff.comp (contDiff_id.sub contDiff_const)
+  contDiff := (TangentialTrace.longitudinalProjection t).contDiff.comp (contDiff_id.sub
+    contDiff_const)
   equiv g u := by
-    change TangentialTrace.longitudinalProjection t (traceGaugeAction.act (parallelInclusion t g) u - referenceTrace t) = _
-    exact (congrArg (TangentialTrace.longitudinalProjection t) (parallelInclusion_act_sub t g u)).trans (TangentialTrace.l_equiv ..)
+    change TangentialTrace.longitudinalProjection t (traceGaugeAction.act (parallelInclusion t
+      g) u - referenceTrace t) = _
+    exact (congrArg (TangentialTrace.longitudinalProjection t) (parallelInclusion_act_sub t g
+      u)).trans (TangentialTrace.l_equiv ..)
 
 theorem fderiv_bRow (u : TangentialTrace) : fderiv ℝ
     (bRow t) u = TangentialTrace.longitudinalProjection t := by
@@ -86,4 +96,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

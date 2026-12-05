@@ -11,11 +11,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerFrameBasic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitMetric
 
-namespace OAI
-
 /-! Distances to calibrated orbits. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Monopole.TwistedAlmostKahler
@@ -38,10 +36,13 @@ private structure InvariantScalar (d : Spinor → ℝ) : Prop where
 variable {d : Spinor → ℝ}
 
 private theorem inv_reg : InvariantScalar Spinor.distRegularOrbit :=
-  ⟨Spinor.lipschitz_distRegularOrbit, (by intro k v; rw [Spinor.gaugeLift_eq, Spinor.distRegularOrbit_gaugeLift0]), Spinor.distRegularOrbit_phase, Spinor.distRegularOrbit_j⟩
+  ⟨Spinor.lipschitz_distRegularOrbit, (by intro k v; rw [Spinor.gaugeLift_eq,
+    Spinor.distRegularOrbit_gaugeLift0]), Spinor.distRegularOrbit_phase, Spinor.distRegularOrbit_j⟩
 
 private theorem inv_all : InvariantScalar Spinor.distCalibratedOrbits :=
-  ⟨Spinor.lipschitz_distCalibratedOrbits, (by intro k v; rw [Spinor.gaugeLift_eq, Spinor.distCalibratedOrbits_gaugeLift0]), Spinor.distCalibratedOrbits_phase, Spinor.distCalibratedOrbits_j⟩
+  ⟨Spinor.lipschitz_distCalibratedOrbits, (by intro k v; rw [Spinor.gaugeLift_eq,
+    Spinor.distCalibratedOrbits_gaugeLift0]), Spinor.distCalibratedOrbits_phase,
+    Spinor.distCalibratedOrbits_j⟩
 
 private theorem adapted_lift (h : Regular a θ) : Adapted a θ (SpinGaugeGroup.rot (lift a θ)) := by
   simpa only [lift, SpinGaugeGroup.rot_split] using h.adapted
@@ -74,7 +75,8 @@ private theorem InvariantScalar.eq (hd : InvariantScalar d) (h : Regular a θ)
 
 private theorem InvariantScalar.rotate (hd : InvariantScalar d) (h : Regular a θ)
     (k : SpinGaugeGroup) (v : Spinor) :
-    d (SpinGaugeGroup.pos (lift a (SO4.mat (SpinGaugeGroup.rot k) ∘L θ))⁻¹ (SpinGaugeGroup.pos k v)) =
+    d (SpinGaugeGroup.pos (lift a (SO4.mat (SpinGaugeGroup.rot k) ∘L θ))⁻¹ (SpinGaugeGroup.pos k
+      v)) =
       d (SpinGaugeGroup.pos (lift a θ)⁻¹ v) := by
   have hr : Adapted a (SO4.mat (SpinGaugeGroup.rot k) ∘L θ) (SpinGaugeGroup.rot (k * lift a θ)) :=
     by rw [map_mul]; exact (adapted_lift h).rotate (SpinGaugeGroup.rot k)
@@ -126,7 +128,8 @@ theorem Regular.distRegularOrbit_eq (h : Regular a θ)
   inv_reg.eq h hr v
 
 theorem Regular.distRegularOrbit_rotate (h : Regular a θ) (k : SpinGaugeGroup) (v : Spinor) :
-    distRegularOrbit a (SO4.mat (SpinGaugeGroup.rot k) ∘L θ) (SpinGaugeGroup.pos k v) = distRegularOrbit a θ v :=
+    distRegularOrbit a (SO4.mat (SpinGaugeGroup.rot k) ∘L θ) (SpinGaugeGroup.pos k v)
+      = distRegularOrbit a θ v :=
   inv_reg.rotate h k v
 
 theorem distCalibratedOrbits_nonneg (a : TwistedAlmostKahler E) (θ : E →L[ℝ] E4) (v : Spinor) :
@@ -158,7 +161,8 @@ theorem Regular.distCalibratedOrbits_eq (h : Regular a θ)
   inv_all.eq h hr v
 
 theorem Regular.distCalibratedOrbits_rotate (h : Regular a θ) (k : SpinGaugeGroup) (v : Spinor) :
-    distCalibratedOrbits a (SO4.mat (SpinGaugeGroup.rot k) ∘L θ) (SpinGaugeGroup.pos k v) = distCalibratedOrbits a θ v :=
+    distCalibratedOrbits a (SO4.mat (SpinGaugeGroup.rot k) ∘L θ) (SpinGaugeGroup.pos k v)
+      = distCalibratedOrbits a θ v :=
   inv_all.rotate h k v
 
 theorem distCalibratedOrbits_le_distRegularOrbit (a : TwistedAlmostKahler E) (θ : E →L[ℝ] E4)
@@ -210,7 +214,8 @@ theorem FrameValidity.continuousAt_distRegularOrbit
     (h : FrameValidity o (fun t => (θ t).metric) a s x)
     (ho : ∀ᶠ z in 𝓝 (s, x), o z.2 = (θ z.1).orient z.2)
     (hB : B.RegularAt ⊤ x) (hθ : (B.push SpinGaugeGroup.rot).SolderFamilyAt ⊤ θ s x)
-    {v : S × X → Spinor} (hv : ((B.push SpinGaugeGroup.pos).pull Prod.snd).SmoothSectionAt 0 v (s, x)) :
+    {v : S × X → Spinor} (hv : ((B.push SpinGaugeGroup.pos).pull Prod.snd).SmoothSectionAt 0 v
+      (s, x)) :
     ContinuousAt (fun z : S × X => distRegularOrbit (a z.1 z.2) (θ z.1 z.2) (v z)) (s, x) := by
   obtain ⟨_,_,hp⟩ := h
   obtain ⟨r,hr,he⟩ := hp.comb_frame ho hB hθ
@@ -223,7 +228,8 @@ theorem FrameValidity.continuousAt_distCalibratedOrbits
     (h : FrameValidity o (fun t => (θ t).metric) a s x)
     (ho : ∀ᶠ z in 𝓝 (s, x), o z.2 = (θ z.1).orient z.2)
     (hB : B.RegularAt ⊤ x) (hθ : (B.push SpinGaugeGroup.rot).SolderFamilyAt ⊤ θ s x)
-    {v : S × X → Spinor} (hv : ((B.push SpinGaugeGroup.pos).pull Prod.snd).SmoothSectionAt 0 v (s, x)) :
+    {v : S × X → Spinor} (hv : ((B.push SpinGaugeGroup.pos).pull Prod.snd).SmoothSectionAt 0 v
+      (s, x)) :
     ContinuousAt (fun z : S × X => distCalibratedOrbits (a z.1 z.2) (θ z.1 z.2) (v z)) (s, x) := by
   obtain ⟨_,_,hp⟩ := h
   obtain ⟨r,hr,he⟩ := hp.comb_frame ho hB hθ
@@ -234,4 +240,4 @@ theorem FrameValidity.continuousAt_distCalibratedOrbits
 end Yamabe.Monopole.TwistedAlmostKahler
 
 end
-end OAI
+end ExoticFourSphere

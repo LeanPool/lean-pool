@@ -10,9 +10,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Clutching
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.ConfigurationSpin
 import LeanPool.ExoticFourSphere.Yamabe.Clutching.HemisphereCharts
 
-namespace OAI
+/-!
+# Clutching: Canonical Bundle
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 public section
 
@@ -55,7 +58,8 @@ theorem eqQuat_so : SmoothOn ⊤ r.eqQuat (r.positiveChart.region ∩ r.negative
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
 theorem simple_good (k : ℤ) : (r.simple k).Regular ⊤ := by
-  exact Bundle.clutch_regular r.positiveChart.isOpen r.negativeChart.isOpen r.union_eq_univ ((quat_smooth r).gzpow (-k))
+  exact Bundle.clutch_regular r.positiveChart.isOpen r.negativeChart.isOpen r.union_eq_univ
+    ((quat_smooth r).gzpow (-k))
 
 variable (n : Fin 3 → ℤ)
 
@@ -65,7 +69,8 @@ omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompact
     [BorelSpace X] [Unparameterized X] [RegularModel X ⊤]
 
 theorem gauge_good : (r.gauge n).Regular ⊤ := by
-  exact Bundle.clutch_regular r.positiveChart.isOpen r.negativeChart.isOpen r.union_eq_univ (lift_smoothOn r n)
+  exact Bundle.clutch_regular r.positiveChart.isOpen r.negativeChart.isOpen r.union_eq_univ
+    (lift_smoothOn r n)
 
 theorem gauge_pr (i : Fin 3) : (r.gauge n).push (CoveringGaugeGroup.prG i) = r.simple (n i) := by
   apply Bundle.ext
@@ -89,11 +94,13 @@ theorem gauge_zero : r.gauge 0 = 1 := by
   have hz (q : Sp1) : clutchLift 0 q = 1 := by
     apply CoveringGaugeGroup.ext
     · intro i
-      simp only [clutchLift, CoveringGaugeGroup.pr_mk, map_one, Pi.zero_apply, _root_.neg_zero, zpow_zero]
+      simp only [clutchLift, CoveringGaugeGroup.pr_mk, map_one, Pi.zero_apply, _root_.neg_zero,
+        zpow_zero]
     · simp only [clutchLift, CoveringGaugeGroup.last_mk, map_one]
   apply Bundle.ext
   funext x y
-  simp only [gauge, Bundle.clutch, Function.comp_apply, hz, Bundle.frame_one, inv_one, mul_one, ite_self]
+  simp only [gauge, Bundle.clutch, Function.comp_apply, hz, Bundle.frame_one, inv_one, mul_one,
+    ite_self]
 
 theorem canonical_good : (r.canonical n).Regular ⊤ := by
   exact r.spin_good.spinCombine ((r.gauge_good n).push GaugeGroup.proj)
@@ -106,11 +113,13 @@ theorem canonical_zero : r.canonical 0 = r.spinBundle.push SpinGaugeGroup.spin :
   rw [canonical, r.gauge_zero, Bundle.push_one, Bundle.spinCombine_one]
 
 theorem canonical_zero_adj : (r.canonical 0).adjointGaugeBundle = 1 := by
-  rw [canonical, r.gauge_zero, Bundle.push_one, Bundle.adjointGaugeBundle_spinCombine, Bundle.push_one]
+  rw [canonical, r.gauge_zero, Bundle.push_one, Bundle.adjointGaugeBundle_spinCombine,
+    Bundle.push_one]
 
 theorem canonicalBall_frame : (r.canonical n).SmoothFrameOn ⊤
     (r.canonicalBall n) r.positiveChart.region := by
-  refine ((r.frame_pos_smooth.prod ((pos_frame r n).push GaugeGroup.proj)).push SpinGaugeGroup.proj).congr ?_
+  refine ((r.frame_pos_smooth.prod ((pos_frame r n).push GaugeGroup.proj)).push
+    SpinGaugeGroup.proj).congr ?_
   intro x hx
   rw [canonicalBall, map_one, SpinGaugeGroup.proj_inl]
 
@@ -128,7 +137,8 @@ theorem canonicalExterior_rot (x : X) :
 
 theorem canonical_transition {x : X} (hx : x ∈ r.positiveChart.region ∩ r.negativeChart.region) :
     r.canonicalBall n x = r.canonicalExterior n x * combinedClutch n (r.eqQuat x) := by
-  rw [canonicalBall, canonicalExterior, combinedClutch, ← map_mul, Prod.mk_mul_mk, map_inv, inv_mul_cancel,
+  rw [canonicalBall, canonicalExterior, combinedClutch, ← map_mul, Prod.mk_mul_mk, map_inv,
+    inv_mul_cancel,
     SpinGaugeGroup.proj_inl, pos_spin r hx]
 
 end
@@ -138,11 +148,10 @@ end RoundGeometry
 end Yamabe.RoundSphere
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
-set_option autoImplicit false
 
 public section
 
@@ -179,4 +188,4 @@ end Yamabe.RoundSphere
 
 end
 
-end OAI
+end ExoticFourSphere

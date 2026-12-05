@@ -7,14 +7,17 @@ module
 
 public import LeanPool.ExoticFourSphere.GeometricTopology.Shrinking.NullFamily
 
-namespace OAI
+/-!
+# Shrinking: Layers
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 namespace GeometricTopology.Shrinking
 open Set Function Topology TopologicalSpace Filter Metric
 
-set_option autoImplicit false
 noncomputable section
 
 variable {X Y Z : Type*} [MetricSpace X] [MetricSpace Y] [MetricSpace Z]
@@ -41,7 +44,8 @@ lemma CollapsesExactly.neighborhood (i : K ⊆ E) (p : CollapsesExactly K r) {U 
     (u : U ∈ 𝓝ˢ E) :
     r '' U ∈ 𝓝ˢ (r '' E) := by
   let V := (r '' (interior U)ᶜ)ᶜ
-  have H : V ∈ 𝓝ˢ (r '' E) := ((p.cont.isClosedMap _ isOpen_interior.isClosed_compl).isOpen_compl).mem_nhdsSet.mpr
+  have H : V ∈ 𝓝ˢ (r '' E) := ((p.cont.isClosedMap _
+    isOpen_interior.isClosed_compl).isOpen_compl).mem_nhdsSet.mpr
     (by
       rintro y ⟨x, g, rfl⟩ ⟨z, m, h⟩; exact m (subset_interior_iff_mem_nhdsSet.mpr u
         (subset_of_eq (p.image_comap i) (show z ∈ r ⁻¹' (r '' E) from ⟨x, g, h.symm⟩))) )
@@ -58,7 +62,8 @@ lemma CollapsesExactly.transport {C : Set (Set X)} (c : DisjointNullFamily E C) 
   · rintro _ ⟨f, t, rfl⟩; refine disjoint_left.mpr ?_
     rintro _ ⟨x, b, rfl⟩ h
     exact disjoint_left.mp (c.disjoint_target _ t) b (subset_of_eq (p.image_comap i) h)
-  intro δ h; obtain ⟨w, k, d⟩ := Metric.uniformContinuous_iff.mp (CompactSpace.uniformContinuous_of_continuous
+  intro δ h; obtain ⟨w, k, d⟩ := Metric.uniformContinuous_iff.mp
+    (CompactSpace.uniformContinuous_of_continuous
     p.cont) δ h
   refine ((c.null w k).image (r '' ·)).subset ?_
   rintro c ⟨⟨a, v, rfl⟩, e⟩; refine ⟨a, ⟨v, fun p => e ?_⟩, rfl⟩
@@ -67,11 +72,13 @@ lemma CollapsesExactly.transport {C : Set (Set X)} (c : DisjointNullFamily E C) 
 lemma ApproximableRel.comp (a : ApproximableRel K f) (p : ApproximableRel K g)
     (c : Continuous f) : ApproximableRel K (f ∘ g) := by
   intro ε h
-  obtain ⟨δ, b, q⟩ := Metric.uniformContinuous_iff.mp (CompactSpace.uniformContinuous_of_continuous c)
+  obtain ⟨δ, b, q⟩ := Metric.uniformContinuous_iff.mp
+    (CompactSpace.uniformContinuous_of_continuous c)
     (ε/2) (half_pos h)
   obtain ⟨j, v, k⟩ := p δ b
   obtain ⟨m,w,f⟩ := a (ε/2) (half_pos h) -- shadows f binder! use i
-  exact ⟨j.trans m, fun x hx => by rw [Homeomorph.trans_apply, show j x = x from v hx, w hx], fun x =>
+  exact ⟨j.trans m, fun x hx => by rw [Homeomorph.trans_apply, show j x = x from v hx, w hx],
+    fun x =>
     (dist_triangle _ _ _).trans_lt (lt_of_lt_of_le (add_lt_add (f (j x)) (q (k x)))
       (le_of_eq (add_halves ε)))⟩
 
@@ -82,8 +89,10 @@ theorem Collapsible.layer (i : K ⊆ E) (p : CollapsesExactly K r) (h : Collapsi
     (a : Collapsible (r '' E)) :
     Collapsible E := by
   intro C c U u ε hε
-  obtain ⟨g, f, j, k, H⟩ := h C ⟨c.compact_sets, fun u m => (c.disjoint_target u m).mono_right i, c.null⟩ U (nhdsSet_mono i u) ε hε
-  obtain ⟨e, d⟩ := homeomorph_of_same_fibers f.cont f.surjective p.cont p.surjective (fun x y => (f.fiber_eq_iff x y).trans (p.fiber_eq_iff x y).symm)
+  obtain ⟨g, f, j, k, H⟩ := h C ⟨c.compact_sets, fun u m => (c.disjoint_target u m).mono_right
+    i, c.null⟩ U (nhdsSet_mono i u) ε hε
+  obtain ⟨e, d⟩ := homeomorph_of_same_fibers f.cont f.surjective p.cont p.surjective (fun x y =>
+    (f.fiber_eq_iff x y).trans (p.fiber_eq_iff x y).symm)
   obtain ⟨t, v, l⟩ := Metric.uniformContinuous_iff.mp (CompactSpace.uniformContinuous_of_continuous
     e.symm.continuous) ε hε
   obtain ⟨F, v', t', r', R⟩ := a _ (p.transport c i) _ (p.neighborhood i u) t v
@@ -100,16 +109,19 @@ theorem Collapsible.layer (i : K ⊆ E) (p : CollapsesExactly K r) (h : Collapsi
     rw [← w,← w, e.symm.injective.eq_iff, v'.fiber_eq_iff, p.fiber_eq_iff, H x, H y]
     grind
   · intro δ g
-    obtain ⟨η, x, d⟩ := Metric.uniformContinuous_iff.mp (CompactSpace.uniformContinuous_of_continuous
+    obtain ⟨η, x, d⟩ := Metric.uniformContinuous_iff.mp
+      (CompactSpace.uniformContinuous_of_continuous
       e.symm.continuous) δ g
     obtain ⟨q, m, t⟩ := t' η x
     refine ⟨(e.trans q).trans e.symm, fun x hx => ?_, fun y => d (t (e y))⟩
-    rw [Homeomorph.trans_apply, Homeomorph.trans_apply, show q (e x) = e x from m (b x hx), Homeomorph.symm_apply_apply]; rfl
+    rw [Homeomorph.trans_apply, Homeomorph.trans_apply, show q (e x) = e x from m (b x hx),
+      Homeomorph.symm_apply_apply]; rfl
   · intro x h
     change G (g x) = x
     change x ∉ U at h
     rw [show g x = x from k h]
-    unfold G; simp_rw [Function.comp_apply, show F (e x) = e x from r' (b x h), Homeomorph.symm_apply_apply]
+    unfold G; simp_rw [Function.comp_apply, show F (e x) = e x from r' (b x h),
+      Homeomorph.symm_apply_apply]
   intro x v
   rcases R _ (mem_image_of_mem (r '' ·) v) with S|S
   · refine Or.inl (fun y h z b => ?_); rw [← w,← w]
@@ -125,4 +137,4 @@ end GeometricTopology.Shrinking
 
 end
 
-end OAI
+end ExoticFourSphere

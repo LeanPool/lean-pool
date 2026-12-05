@@ -10,11 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.CalibrationProjection
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeMoment
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
-namespace OAI
-
 /-!
 Definitions for the regular quadratic primitive.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Monopole.Calibration
@@ -31,4 +31,4 @@ end Yamabe.Monopole.Calibration
 
 end
 
-end OAI
+end ExoticFourSphere

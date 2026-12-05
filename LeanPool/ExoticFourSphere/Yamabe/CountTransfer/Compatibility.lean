@@ -17,8 +17,7 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.CollarEquations
 
 noncomputable section
 
-set_option autoImplicit false
-namespace OAI.Yamabe
+namespace ExoticFourSphere.Yamabe
 
 open Manifolds TorusCap Monopole TorusCap.Boundary TorusCap.Boundary.Collar
 
@@ -36,7 +35,9 @@ structure CountTransfer.Compatible (s : CountTransfer) : Prop extends fillings :
   orientation_filling (p : Slope) : (s.equation p).solderForm.orient = s.orientation p
   exterior_product : StandardEquation s.exteriorCollar s.exteriorBundle s.exteriorEquation
   filling_product (p : Slope) : StandardEquation (s.glue p).tube (s.rotationBundle p) (s.equation p)
-  equation_on_exterior (p : Slope) : Collar.leftEq (s.glue p) (s.rotationGluing p) (s.equation p) = s.exteriorEquation
-  equation_on_cap (p : Slope) : Collar.rightEq (s.glue p) (s.rotationGluing p) (s.equation p) = DiskBundle.equation p
+  equation_on_exterior (p : Slope) : Collar.leftEq (s.glue p) (s.rotationGluing p) (s.equation
+    p) = s.exteriorEquation
+  equation_on_cap (p : Slope) : Collar.rightEq (s.glue p) (s.rotationGluing p) (s.equation p)
+    = DiskBundle.equation p
 
-end OAI.Yamabe
+end ExoticFourSphere.Yamabe

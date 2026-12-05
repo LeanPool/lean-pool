@@ -9,13 +9,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.ExteriorCol
 
 /-! Choosing disjoint neighborhoods for the pairs of outgoing circles of a stage. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -27,7 +26,8 @@ def torusChart : thickenedTorus → complexTwoSpace := t.chart ∘ t.thickenedTo
 def outgoingCircles : Set complexTwoSpace :=⋃u : TorusFactor, (t.outgoingBoundary (p, u)).support
 
 lemma thickenedTorusMap_diffeoOn : DiffeoOn (t.thickenedTorusMap p) (axes ×ˢ (univ : Set ℂ)) :=
-  ((t.sites.diffeoOn_torusInclusion p.property).mono (axes_subset_puncturedTorus.trans puncturedTorus_subset_chart)).prodMap <| DiffeoOn.id _
+  ((t.sites.diffeoOn_torusInclusion p.property).mono (axes_subset_puncturedTorus.trans
+    puncturedTorus_subset_chart)).prodMap <| DiffeoOn.id _
 lemma thickenedTorusMap_maps {x : twoTorus} (m : x ∈ axes) : t.thickenedTorusMap p
     (x, 0) ∈ t.sites.zeroSection :=
   ⟨t.sites.torus_mem_surface p.prop _ (axes_subset_puncturedTorus m), rfl⟩
@@ -49,20 +49,24 @@ lemma local_complement_iff {N : Set complexTwoSpace} (o : IsOpen N) (u : t.outgo
    apply eventually_on_product isCompact_axes
    intro x m
    have h := ((t.thickenedTorusMap_diffeoOn p).localDiffeoAt _ (show (x, 0) ∈ _ from ⟨m, trivial⟩))
-   exact (h.smoothAt.continuousAt.eventually (a.eventually_mem <| g (t.thickenedTorusMap_maps p m))).and
-        ((h.join (t.diffeoOn.localDiffeoAt _ (t.thickenedTorusMap_maps p m))).smoothAt.continuousAt.eventually
+   exact (h.smoothAt.continuousAt.eventually (a.eventually_mem <| g (t.thickenedTorusMap_maps p
+     m))).and
+        ((h.join (t.diffeoOn.localDiffeoAt _ (t.thickenedTorusMap_maps p
+          m))).smoothAt.continuousAt.eventually
           (o.eventually_mem (u (t.torusChart_outgoingCircles p m))))
  filter_upwards[e] with δ k
  refine ⟨((t.thickenedTorusMap_diffeoOn p).mono <| prod_mono Subset.rfl (subset_univ _)).join b
     (fun _ j => (k _ j).1), fun x i =>?_⟩
 
  rw[Set.mem_sdiff, and_iff_right (k _ i).2, t.image_eq]
- refine not_iff_not.mpr ⟨fun ⟨_, w, e⟩ =>?_, fun z => ⟨t.thickenedTorusMap p x, ⟨(t.thickenedTorusMap_maps p i.1).1, z⟩, rfl⟩⟩
+ refine not_iff_not.mpr ⟨fun ⟨_, w, e⟩ =>?_, fun z => ⟨t.thickenedTorusMap p x,
+   ⟨(t.thickenedTorusMap_maps p i.1).1, z⟩, rfl⟩⟩
  exact (show t.thickenedTorusMap p x ∈ t.sites.zeroSection from b.injOn (g w) (k _ i).1 e ▸ w).2
 end FramedSurface
 
 lemma outerCollar_eq {δ : ℝ} (l : δ<1) (r : TorusFactor) (χ : thickenedTorus → complexTwoSpace) :
-   outerCollar (χ ∘ r.outletCoordinates) (1-δ) = (χ ∘ r.radialCylinder) '' cylinderOver (Ioc 0 δ) := by
+   outerCollar (χ ∘ r.outletCoordinates) (1-δ) = (χ ∘ r.radialCylinder) '' cylinderOver (Ioc 0
+     δ) := by
  rw[outerCollar, onto_halfOpenAnnulus (sub_pos.mpr l), sub_sub_cancel, ←image_comp]
  apply EqOn.image_eq
  exact fun ⟨x, t⟩ m => congr_arg χ <| r.chart_rescale_circle (m.2.2.trans_lt l) x
@@ -75,9 +79,11 @@ def TowerStage.uncappedOutlet (r : TowerStage .uncapped) (p : r.surface.sites.si
 namespace TowerStage
 variable (r : TowerStage .uncapped) (p : r.surface.sites.sites)
 lemma outlet_chart_eq (u : TorusFactor) :
-    (r.outletCircle (r.uncappedOutlet p u)).chart = r.surface.torusChart p ∘ u.outletCoordinates := by
+    (r.outletCircle (r.uncappedOutlet p u)).chart = r.surface.torusChart p ∘ u.outletCoordinates
+      := by
  rw[outletCircle, FramedSurface.outgoingBoundary_eq, r.freeFactorUntwisted _ (Or.inl rfl)]
- simp [uncappedOutlet, FramedSurface.torusChart, HandleSites.outletChart, FramedSurface.thickenedTorusMap, comp_assoc]
+ simp [uncappedOutlet, FramedSurface.torusChart, HandleSites.outletChart,
+   FramedSurface.thickenedTorusMap, comp_assoc]
 end TowerStage
 
 namespace Tower
@@ -91,30 +97,35 @@ variable (t : (attach r h).Admissible) (p : r.surface.sites.sites)
 include t
 lemma outgoingCircles_subset : r.surface.outgoingCircles p ⊆ oppositeSupports h p :=
     iUnion_mono fun i =>
-    (show SameBoundaryGerm _ (r.surface.outgoingBoundary (p, i)).chart from t.entry (r.uncappedOutlet p i)).framedCircle_image_eq ▸ (h _).inlet_subset
+    (show SameBoundaryGerm _ (r.surface.outgoingBoundary (p, i)).chart from t.entry
+      (r.uncappedOutlet p i)).framedCircle_image_eq ▸ (h _).inlet_subset
 lemma oppositeSupports_inside : oppositeSupports h p ⊆ (attach r h).interiorSupport :=
     iUnion_subset fun i => t.inside (r.uncappedOutlet p i)
 
 variable {N : Set complexTwoSpace}
 def CompatibleExtension (g : FramedCircle) (y : Tower) (V : Set complexTwoSpace)
     (l : List StageType) : Prop :=
-   y.Admissible ∧ SameBoundaryGerm y.attachingBoundary.chart g.chart ∧ y.interiorSupport ⊆ V ∧ y.HasLevels l
+   y.Admissible ∧ SameBoundaryGerm y.attachingBoundary.chart g.chart ∧ y.interiorSupport ⊆ V ∧
+     y.HasLevels l
 
 /-- Extend the towers at an uncapped pair while keeping their interiors disjoint. -/
 lemma disjoint_opposite_interiors {ps : List StageType}
     (o : IsOpen N) (u : oppositeSupports h p ⊆ N)
     (g :∀ i, (h i).HasLevels ((.uncapped::ps++[.partiallyCapped])++[.partiallyCapped]))
     (l : List StageType) :
-   ∃ d : TorusFactor → Tower, (∀ i, CompatibleExtension (r.surface.outgoingBoundary (p, i)) (d i) (N\r.support) (.uncapped::l)) ∧
+   ∃ d : TorusFactor → Tower, (∀ i, CompatibleExtension (r.surface.outgoingBoundary (p,
+     i)) (d i) (N\r.support) (.uncapped::l)) ∧
         Disjoint (d .first).interiorSupport (d .second).interiorSupport := by
  let V := N\r.support
  have eo : IsOpen V := o.sdiff r.compact_support.isClosed
 
  have m i : (h (r.uncappedOutlet p i)).interiorSupport ⊆ V := subset_sdiff.mpr
-    ⟨(h _).nostrict.trans ((subset_iUnion (fun j => (h (r.uncappedOutlet p j)).support) i).trans u), t.interior_disjoint _⟩
+    ⟨(h _).nostrict.trans ((subset_iUnion (fun j => (h (r.uncappedOutlet p j)).support) i).trans
+      u), t.interior_disjoint _⟩
  have d i : Disjoint (h (r.uncappedOutlet p i)).attachingBoundary.support V := disjoint_left.mpr
     fun _ k l => l.2 (r.nostrict (t.entry_interiorSupport _ k))
- have b i := (t.sub _).exists_collaredTower_of_pattern (not_leaf_of_depth (g _) (by simp)) (t.entry _)
+ have b i := (t.sub _).exists_collaredTower_of_pattern (not_leaf_of_depth (g _) (by simp))
+   (t.entry _)
     (m i) (d i) eo
  have z := r.surface.local_complement_iff p o ((t.outgoingCircles_subset p).trans u)
  rw[←r.support_of_single_sheet (by simp)] at z
@@ -130,11 +141,15 @@ lemma disjoint_opposite_interiors {ps : List StageType}
       by rw[←comp_assoc, ← r.outlet_chart_eq]; exact j.sameBoundary,
       by rw[←comp_assoc, ← r.outlet_chart_eq]; exact w.sameBoundary⟩
 
- obtain ⟨A, B, lA, lB, gA, gB, free,-, _⟩ := mkt.pairedBoundaryData.exists_paired_inessential_towers mkt.flip.pairedBoundaryData rfl rfl
+ obtain ⟨A, B, lA, lB, gA, gB, free,-, _⟩ :=
+   mkt.pairedBoundaryData.exists_paired_inessential_towers mkt.flip.pairedBoundaryData rfl rfl
     (k _ (g _)) (n _ (g _))
-    (by rw[e, f]; exact t.apart (by intro h; have k := congrArg (fun v : r.Outlet => v.val.2) h; cases k)) l
- obtain ⟨x, u, z, v, e₁⟩ := (show ExteriorStrip _ A.collar _ _ from lA.symm ▸ j).recover_tower gA (by simp)
- obtain ⟨y, u', z', v', e₂⟩ := (show ExteriorStrip _ B.collar _ _ from lB.symm ▸ w).recover_tower gB (by simp)
+    (by rw[e, f]; exact t.apart (by intro h; have k := congrArg (fun v : r.Outlet =>
+      v.val.2) h; cases k)) l
+ obtain ⟨x, u, z, v, e₁⟩ := (show ExteriorStrip _ A.collar _ _ from lA.symm ▸ j).recover_tower
+   gA (by simp)
+ obtain ⟨y, u', z', v', e₂⟩ := (show ExteriorStrip _ B.collar _ _ from lB.symm ▸
+   w).recover_tower gB (by simp)
  refine ⟨(fun i => match i with | .first => x | .second => y), fun i =>?_, e₁.symm ▸ e₂.symm ▸ free⟩
  cases i
  · exact ⟨u, z, e₁.symm ▸ A.support_subset_ambient, v⟩
@@ -143,12 +158,14 @@ lemma disjoint_opposite_interiors {ps : List StageType}
 lemma separate : Pairwise (Disjoint on oppositeSupports h) := by
  intro p q u
  refine disjoint_iUnion_left.mpr fun i => disjoint_iUnion_right.mpr fun j =>?_
- have e : r.uncappedOutlet p i ≠ r.uncappedOutlet q j := fun h => u (congrArg (fun v : r.Outlet => v.val.1) h)
+ have e : r.uncappedOutlet p i ≠ r.uncappedOutlet q j := fun h => u (congrArg (fun v
+   : r.Outlet => v.val.1) h)
  rw[(h _).support_eq_union, disjoint_union_left]
  refine ⟨t.sibling_interior_disjoint e, ?_⟩
  rw[(h _).support_eq_union, disjoint_union_right]
  refine ⟨((t.sibling_interior_disjoint e.symm).symm.mono_left (h _).inlet_subset),?_⟩
- rw[(t.entry _).framedCircle_image_eq, (t.entry (r.uncappedOutlet q j)).framedCircle_image_eq, TowerStage.outletCircle, TowerStage.outletCircle,
+ rw[(t.entry _).framedCircle_image_eq, (t.entry (r.uncappedOutlet q j)).framedCircle_image_eq,
+   TowerStage.outletCircle, TowerStage.outletCircle,
     FramedCircle.image_eq_range_circle, FramedCircle.image_eq_range_circle]
  apply disjoint_left.mpr
  rintro _ ⟨v, rfl⟩ ⟨w, b⟩
@@ -171,7 +188,8 @@ lemma exists_disjoint_neighborhoods {I X : Type}[Finite I][TopologicalSpace X][N
  choose Y y n g using fun i => normal_exists_closure_subset (k i) (o.sdiff <| h i)
     (subset_sdiff.mpr ⟨m i, disjoint_iUnion₂_right.mpr fun _ w => d w⟩)
  set T : I → Set X := fun i =>⋃j ∈ {j|i ≠ j}, closure (Y j)
- have u i : IsClosed (T i) := (finite_univ.subset (subset_univ _)).isClosed_biUnion (fun _ _ => isClosed_closure)
+ have u i : IsClosed (T i) := (finite_univ.subset (subset_univ _)).isClosed_biUnion (fun _ _ =>
+   isClosed_closure)
  refine ⟨fun i => Y i \ T i, fun i => ⟨(y i).sdiff (u i),?_,
     sdiff_subset.trans (subset_closure.trans ((g i).trans sdiff_subset))⟩,
     fun i j (e : i ≠ j) => disjoint_left.mpr ?_⟩
@@ -187,14 +205,16 @@ theorem Admissible.extend_over_pair {ps : List StageType}
     (o : IsOpen U) (t : x.Admissible) (sub : x.interiorSupport ⊆ U)
     (g : x.HasLevels (.uncapped:: ((.uncapped::ps++[.partiallyCapped])++[.partiallyCapped])))
     (l : List StageType) :
-    ∃ y : Tower, y.Admissible ∧ y.interiorSupport ⊆ U ∧ SameBoundaryGerm y.attachingBoundary.chart x.attachingBoundary.chart ∧
+    ∃ y : Tower, y.Admissible ∧ y.interiorSupport ⊆ U ∧ SameBoundaryGerm
+      y.attachingBoundary.chart x.attachingBoundary.chart ∧
        y.HasLevels (.uncapped::.uncapped::l) := by
  obtain ⟨r, h, rfl, v⟩ := exists_attachment_of_depth_cons g
  obtain ⟨N, k, w⟩ := exists_disjoint_neighborhoods o (Admissible.oppositeSupports_closed (h := h))
      (fun p => (t.oppositeSupports_inside p).trans sub) t.separate
  choose Y s d using fun p => t.disjoint_opposite_interiors p (k p).1 (k p).2.1 v l
  let B : r.Outlet → Tower := fun i => Y i.1.1 i.1.2
- have y : Pairwise (fun i j : r.Outlet => Disjoint (B i).interiorSupport (B j).interiorSupport) := by
+ have y : Pairwise (fun i j : r.Outlet => Disjoint (B i).interiorSupport (B j).interiorSupport)
+   := by
    intro i j n
    by_cases h : i.1.1 = j.1.1
    · have e : i.1.2 ≠ j.1.2 := fun a => n (Subtype.ext (Prod.ext h a))
@@ -219,4 +239,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

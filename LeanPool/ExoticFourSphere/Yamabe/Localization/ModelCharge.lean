@@ -30,13 +30,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Orientation.IntegralLinearity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
-namespace OAI
-
 /-!
 # The model drum sector has zero relative charge.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 open scoped Yamabe.NormedInstances
 
@@ -55,16 +53,20 @@ private theorem cs_zero {f : UnitAddCircle → AdjointGaugeGroup}
   have h0 : P.SmoothConnection 1 0 := fun _ => Bundle.smoothConnectionWithin_one_zero
   have hA : P.SmoothConnection 1 A := by
     intro x
-    exact Bundle.smoothConnectionWithin_one_iff.mpr (Bundle.SmoothConnectionWithin.potentialWithin (h0 x) (mem_univ _) uniqueDiffOnLeaves_univ
+    exact Bundle.smoothConnectionWithin_one_iff.mpr
+      (Bundle.SmoothConnectionWithin.potentialWithin (h0 x) (mem_univ _) uniqueDiffOnLeaves_univ
       Bundle.regularWithin_one (Bundle.smoothFrameWithin_one.mpr (hf.of_le le_top x)))
   have hp : (1 : Bundle Tor3 AdjointGaugeGroup).potential (f ∘ g) 0 = Connection.pull g A := by
     funext y
-    have h := Bundle.potentialWithin_pullWithin (P := P) (mem_univ y) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ
-      (hg.of_le le_top y) (mapsTo_univ ..) (Bundle.smoothFrameWithin_one.mpr (hf.of_le le_top (g y))) 0
+    have h := Bundle.potentialWithin_pullWithin (P := P) (mem_univ y) uniqueDiffOnLeaves_univ
+      uniqueDiffOnLeaves_univ
+      (hg.of_le le_top y) (mapsTo_univ ..) (Bundle.smoothFrameWithin_one.mpr (hf.of_le le_top (g
+        y))) 0
     rw [Connection.pullWithin_zero] at h
     exact h
   change chernSimons (P.pull g) 0 _ i = 0
-  rw [hp, show (0 : Connection Tor3 AdjointGaugeGroup) = Connection.pull g 0 from Connection.pullWithin_zero.symm,
+  rw [hp, show (0 : Connection Tor3 AdjointGaugeGroup) = Connection.pull g 0 from
+    Connection.pullWithin_zero.symm,
     chernSimons_pull (hg.of_le le_top) Bundle.regular_one h0 hA]
   funext y
   change Alternating.pull (diff g y) (chernSimons P 0 A i (g y)) = 0
@@ -78,7 +80,8 @@ private theorem cs_zero {f : UnitAddCircle → AdjointGaugeGroup}
 
 public theorem relativeCharge_zero_of_circle {p : Slope} {f : UnitAddCircle → SpinGaugeGroup}
     (hf : Smooth ⊤ f) :
-    Clutching.MarkedFillings.relativeCharge (DiskBundle.tube p) DiskBundle.orient threeTorusOrientation ⟨1, fun z => f (z.2 1)⟩ = 0 := by
+    Clutching.MarkedFillings.relativeCharge (DiskBundle.tube p) DiskBundle.orient
+      threeTorusOrientation ⟨1, fun z => f (z.2 1)⟩ = 0 := by
   funext i
   let s : FramedBundle DiskBundle Tor3 SpinGaugeGroup := ⟨1, fun z => f (z.2 1)⟩
   change MarkedFillings.relativeCharge _ _ _ s i = 0
@@ -95,29 +98,32 @@ public theorem relativeCharge_zero_of_circle {p : Slope} {f : UnitAddCircle → 
     exact funext fun x => chernWeilWithin_zero_of_curvW_zero Bundle.curvatureWithin_zero_one i
   have he : chernSimons 1 0 (MarkedFillings.seamConn (DiskBundle.tube p) s 0) i = 0 := by
     unfold MarkedFillings.seamConn
-    rw [hP, show Connection.pull _ 0 = (0 : Connection Tor3 AdjointGaugeGroup) from Connection.pullWithin_zero]
+    rw [hP, show Connection.pull _ 0 = (0 : Connection Tor3 AdjointGaugeGroup) from
+      Connection.pullWithin_zero]
     exact cs_zero (SpinGaugeGroup.adj.smooth.comp hf) hg i
-  have h := MarkedFillings.relativeCharge_formula (by simp [Module.finrank_prod, Complex.finrank_real_complex]) (by simp)
+  have h := MarkedFillings.relativeCharge_formula (by simp [Module.finrank_prod,
+    Complex.finrank_real_complex]) (by simp)
     (tube_identities.good p) (tube_identities.covers p)
-    radial_identities.regular_orientation regular_threeTorusOrientation (coframe_identities.tube_pos p) hs h0 i
+    radial_identities.regular_orientation regular_threeTorusOrientation
+      (coframe_identities.tube_pos p) hs h0 i
   rw [hc, he, Orientation.integralForm_zero, Orientation.integralForm_zero, mul_zero, sub_zero] at h
   exact (mul_eq_zero.mp h).resolve_left (by simp [Real.pi_ne_zero])
 
 public theorem relativeCharge_zero {p : Slope} {t : TorusAngles} (ht : t ∈ p.labels) :
-    Clutching.MarkedFillings.relativeCharge (DiskBundle.tube p) DiskBundle.orient threeTorusOrientation (DiskBundle.framedSpinBundle p t) = 0 := by
+    Clutching.MarkedFillings.relativeCharge (DiskBundle.tube p) DiskBundle.orient
+      threeTorusOrientation (DiskBundle.framedSpinBundle p t) = 0 := by
   exact relativeCharge_zero_of_circle (DiskBundle.smooth_collar (Slope.root_labels ht))
 
 end Yamabe.Localization.Seam.ChernWeil.ChargeEstimates
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # The model drum sector has zero relative charge.
 -/
 
-set_option autoImplicit false
 
 open scoped Yamabe.NormedInstances
 
@@ -127,13 +133,15 @@ open Manifolds TorusCap Monopole
 
 public theorem relativeCharge_zero_of_circle {p : Slope} {f : UnitAddCircle → SpinGaugeGroup}
     (hf : Smooth ⊤ f) :
-    Clutching.MarkedFillings.relativeCharge (DiskBundle.tube p) DiskBundle.orient threeTorusOrientation ⟨1, fun z => f (z.2 1)⟩ = 0 :=
+    Clutching.MarkedFillings.relativeCharge (DiskBundle.tube p) DiskBundle.orient
+      threeTorusOrientation ⟨1, fun z => f (z.2 1)⟩ = 0 :=
   (ChargeEstimates.relativeCharge_zero_of_circle hf)
 
 public theorem relativeCharge_zero {p : Slope} {t : TorusAngles} (ht : t ∈ p.labels) :
-    Clutching.MarkedFillings.relativeCharge (DiskBundle.tube p) DiskBundle.orient threeTorusOrientation (DiskBundle.framedSpinBundle p t) = 0 :=
+    Clutching.MarkedFillings.relativeCharge (DiskBundle.tube p) DiskBundle.orient
+      threeTorusOrientation (DiskBundle.framedSpinBundle p t) = 0 :=
   (ChargeEstimates.relativeCharge_zero ht)
 
 end Yamabe.Localization.Seam.ChernWeil
 
-end OAI
+end ExoticFourSphere

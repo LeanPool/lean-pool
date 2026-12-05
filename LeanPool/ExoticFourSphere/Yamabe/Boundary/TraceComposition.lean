@@ -16,8 +16,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Sobolev.LocalModes
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 
-namespace OAI
-
 /-!
 # Smooth composition in the trace space
 
@@ -26,6 +24,8 @@ extends over the seam of the four-torus as a mixed-Sobolev family one
 half order higher. Use a bounded linear lift to extend; conversely,
 globalize near the seam then take the bounded linear trace.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Boundary.TraceRegularity
 
@@ -82,11 +82,13 @@ private lemma traceFamilyWithin_iff_lift :
     obtain ⟨L, hL, _⟩ := hasJointExtension E m 0 hi
     refine ⟨fun q => L (b q), (Smooth.of_contDiff L.contDiff).comp_smoothWithin hb, ?_⟩
     filter_upwards [he] with q hq
-    have hid : traceL m 0 (L (b q)) = b q := Modes.ext (by rw [coef_traceL hi, hL _ _ hi, ite_eq_left rfl])
+    have hid : traceL m 0 (L (b q)) = b q := Modes.ext (by rw [coef_traceL hi, hL _ _ hi,
+      ite_eq_left rfl])
     intro x
     rw [← eval_traceL_zero hm, hid, hq]
   · rintro ⟨a, ha, he⟩
-    refine ⟨fun q => traceL m 0 (a q), (Smooth.of_contDiff (traceL m 0).contDiff).comp_smoothWithin ha, ?_⟩
+    refine ⟨fun q => traceL m 0 (a q), (Smooth.of_contDiff (traceL m
+      0).contDiff).comp_smoothWithin ha, ?_⟩
     filter_upwards [he] with q hq
     funext x
     rw [eval_traceL_zero hm, hq]
@@ -96,7 +98,8 @@ private lemma id_good (x : D) : Function.Bijective (diff (id : D → D) x) := by
   exact Function.bijective_id
 
 private lemma traceFamilyWithin_iff_mix :
-    TraceFamilyWithin n m f s p ↔ ∃ h : P → D → E, (∀ x, MixedRegularityWithin n m h s p (prependNormal 0 x)) ∧
+    TraceFamilyWithin n m f s p ↔ ∃ h : P → D → E, (∀ x, MixedRegularityWithin n m h s p
+      (prependNormal 0 x)) ∧
       ∀ᶠ q in 𝓝[insert p s] p, ∀ x, h q (prependNormal 0 x) = f q x := by
   rw [traceFamilyWithin_iff_lift]
   constructor
@@ -121,10 +124,12 @@ public theorem postW (hf : TraceFamilyWithin n m f s p) {g : P × T × E → F}
   have ht (x : T) : tail (prependNormal 0 x) = x := by ext; simp [tail, prependNormal]
   refine traceFamilyWithin_iff_mix.mpr ⟨fun q y => g (q, tail y, h q y), ?_, ?_⟩
   · intro x
-    have hu : SmoothWithin (n + m) g (insert p s ×ˢ univ) (p, tail (prependNormal 0 x), h p (prependNormal 0 x)) := by
+    have hu : SmoothWithin (n + m) g (insert p s ×ˢ univ) (p, tail (prependNormal 0 x),
+      h p (prependNormal 0 x)) := by
       rw [he.self_of_nhdsWithin (mem_insert ..), ht]
       exact hg x
-    exact ((MixedRegularityWithin.param smoothWithin_id).prodMk ((MixedRegularityWithin.space smooth_tail.smoothAt).prodMk (hm x))).postW hu
+    exact ((MixedRegularityWithin.param smoothWithin_id).prodMk ((MixedRegularityWithin.space
+      smooth_tail.smoothAt).prodMk (hm x))).postW hu
       (by filter_upwards [self_mem_nhdsWithin] with z hz using ⟨hz.1, trivial⟩)
   · filter_upwards [he] with q hq
     intro x
@@ -141,7 +146,8 @@ public theorem of_joint
   let a := (0 : Trace m E)
   refine postW (g := fun z : P × T × E => f z.1 z.2.1) (traceFamilyWithin a.isTrace_eval) ?_
   intro x
-  exact (hf x).comp_of_eq (smoothWithin_fst.prodMk smoothWithin_snd.fst) (fun _ hz => ⟨hz.1, trivial⟩) rfl
+  exact (hf x).comp_of_eq (smoothWithin_fst.prodMk smoothWithin_snd.fst) (fun _ hz => ⟨hz.1,
+    trivial⟩) rfl
 
 public theorem isTrace_post {u : T → E} (hu : IsTrace m u) {g : T × E → F}
     (hg : ∀ x, SmoothAt ⊤ g (x, u x)) :
@@ -155,9 +161,9 @@ public theorem isTrace_of_smooth {u : T → E} (hu : Smooth ⊤ u) : IsTrace m u
 
 end Yamabe.Boundary.TraceRegularity
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! # Smooth composition in the trace space -/
 
@@ -218,4 +224,4 @@ end Yamabe.Boundary
 
 end
 
-end OAI
+end ExoticFourSphere

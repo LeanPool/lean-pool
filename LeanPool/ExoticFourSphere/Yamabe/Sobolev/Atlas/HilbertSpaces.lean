@@ -11,11 +11,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.HilbertSections
 import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 
-namespace OAI
-
 /-!
 Lemmas on compact operators and Hilbert spaces used in the global Sobolev construction.
 -/
+
+namespace ExoticFourSphere
 
 public section
 open Set Filter Topology TopologicalSpace
@@ -58,7 +58,8 @@ lemma secondCountableTopology_of_compact_denseRange
 /-- If the action of Hom on sections is continuous linear for fixed Hom,
 it is continuous linear into the operator norm as well. -/
 lemma hom_continuous {X : Type*} {p : (X → E) → Prop} {q : (X → F) → Prop}
-    {r : (X → E →L[ℝ] F) → Prop} [HasHilbertTopology p] [HasHilbertTopology q] [HasHilbertTopology r]
+    {r : (X → E →L[ℝ] F) → Prop} [HasHilbertTopology p] [HasHilbertTopology q]
+      [HasHilbertTopology r]
     (M : HilbertSections r → HilbertSections p →L[ℝ] HilbertSections q)
     (h : ∀ m u x, M m u x = m x (u x)) :
     ∃ L : HilbertSections r →L[ℝ] HilbertSections p →L[ℝ] HilbertSections q, ∀ m, L m = M m := by
@@ -72,7 +73,8 @@ lemma hom_continuous {X : Type*} {p : (X → E) → Prop} {q : (X → F) → Pro
   refine ⟨⟨f, ?_⟩, fun _ => rfl⟩
   apply f.continuous_of_isClosed_graph
   let test (u : HilbertSections p) (x : X) :
-      Set (HilbertSections r × (HilbertSections p →L[ℝ] HilbertSections q)) := {z | z.2 u x = z.1 x (u x)}
+      Set (HilbertSections r × (HilbertSections p →L[ℝ] HilbertSections q)) := {z | z.2 u x
+        = z.1 x (u x)}
   have eq : (f.graph : Set _) = ⋂ u, ⋂ x, test u x := by
     ext z
     simp only [SetLike.mem_coe, LinearMap.mem_graph_iff, Set.mem_iInter,
@@ -82,7 +84,8 @@ lemma hom_continuous {X : Type*} {p : (X → E) → Prop} {q : (X → F) → Pro
     · intro he u x
       rw [he, h]
     · intro he
-      exact ContinuousLinearMap.ext fun u => HilbertSections.ext fun x => (he u x).trans (h _ _ _).symm
+      exact ContinuousLinearMap.ext fun u => HilbertSections.ext fun x =>
+        (he u x).trans (h _ _ _).symm
   rw [eq]
   refine isClosed_iInter fun u => isClosed_iInter fun x => isClosed_eq ?_ ?_
   · exact (HilbertSections.eval x).continuous.comp (continuous_snd.clm_apply continuous_const)
@@ -92,4 +95,4 @@ end Yamabe.Sobolev.Atlas
 
 end
 
-end OAI
+end ExoticFourSphere

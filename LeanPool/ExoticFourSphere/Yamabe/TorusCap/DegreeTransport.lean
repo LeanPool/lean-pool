@@ -7,7 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Chambers.Labels
 
-namespace OAI
+/-!
+# Torus Cap: Degree Transport
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -29,4 +33,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

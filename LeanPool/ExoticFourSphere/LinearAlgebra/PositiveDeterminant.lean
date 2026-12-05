@@ -23,7 +23,7 @@ Passing to coordinates gives the same path connectedness result for matrices.
 
 noncomputable section
 
-namespace OAI.LinearAlgebra.PositiveDeterminant
+namespace ExoticFourSphere.LinearAlgebra.PositiveDeterminant
 
 open Set Module
 
@@ -196,4 +196,4 @@ public theorem isPathConnected_matrix {ι : Type*} [Fintype ι] [DecidableEq ι]
   rw [← e.surjective.image_preimage {M | 0 < M.det}, hpreimage]
   exact isPathConnected.image e.toLinearMap.continuous_of_finiteDimensional
 
-end OAI.LinearAlgebra.PositiveDeterminant
+end ExoticFourSphere.LinearAlgebra.PositiveDeterminant

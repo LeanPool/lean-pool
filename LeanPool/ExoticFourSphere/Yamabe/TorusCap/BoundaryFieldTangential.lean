@@ -8,9 +8,9 @@ public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeAlgebra
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorSpace
 
-namespace OAI
-
 /-! Tangential fields on the boundary in their pointwise trace representation. -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.TorusCap
@@ -28,16 +28,21 @@ instance : NormedAddCommGroup TangentialFiber :=
   show (NormedAddCommGroup (WithLp 2 (WithLp 2 (Fin 3 → GaugeAlgebra) × Spinor))) from inferInstance
 @[no_expose]
 instance : InnerProductSpace ℝ TangentialFiber :=
-  show (InnerProductSpace ℝ (WithLp 2 (WithLp 2 (Fin 3 → GaugeAlgebra) × Spinor))) from inferInstance
+  show (InnerProductSpace ℝ (WithLp 2 (WithLp 2 (Fin 3 → GaugeAlgebra) × Spinor))) from
+    inferInstance
 instance : FiniteDimensional ℝ TangentialFiber :=
-  show (FiniteDimensional ℝ (WithLp 2 (WithLp 2 (Fin 3 → GaugeAlgebra) × Spinor))) from inferInstance
+  show (FiniteDimensional ℝ (WithLp 2 (WithLp 2 (Fin 3 → GaugeAlgebra) × Spinor))) from
+    inferInstance
 instance : CompleteSpace TangentialFiber :=
   show (CompleteSpace (WithLp 2 (WithLp 2 (Fin 3 → GaugeAlgebra) × Spinor))) from inferInstance
 
+/-- Connection defined by `(WithLp.ofLp w).1.ofLp`. -/
 def connection (w : TangentialFiber) : Fin 3 → GaugeAlgebra := (WithLp.ofLp w).1.ofLp
+/-- Spinor defined by `(WithLp.ofLp w).2`. -/
 def spinor (w : TangentialFiber) : Spinor := (WithLp.ofLp w).2
 
-def mk (a : Fin 3 → GaugeAlgebra) (v : Spinor) : TangentialFiber := WithLp.toLp 2 (WithLp.toLp 2 a, v)
+def mk (a : Fin 3 → GaugeAlgebra) (v : Spinor) : TangentialFiber :=
+  WithLp.toLp 2 (WithLp.toLp 2 a, v)
 
 @[simp] theorem a_mk (a : Fin 3 → GaugeAlgebra) (v : Spinor) : (mk a v).connection = a := by rfl
 @[simp] theorem v_mk (a : Fin 3 → GaugeAlgebra) (v : Spinor) : (mk a v).spinor = v := by rfl
@@ -72,7 +77,8 @@ def connectionComponent (i : Fin 3) : TangentialFiber →L[ℝ] GaugeAlgebra :=
 
 @[simp] theorem aL_apply (w) : aL w = w.connection := by rfl
 @[simp] theorem vL_apply (w) : vL w = w.spinor := by rfl
-@[simp] theorem connectionComponent_apply (i) (w) : connectionComponent i w = w.connection i := by rfl
+@[simp] theorem connectionComponent_apply (i) (w) : connectionComponent i w = w.connection i
+  := by rfl
 
 /-- Insert one connection component. -/
 def vec (i : Fin 3) : GaugeAlgebra →L[ℝ] TangentialFiber :=
@@ -89,10 +95,13 @@ def spin : Spinor →L[ℝ] TangentialFiber :=
 @[simp] theorem v_spin (v) : (spin v).spinor = v := by rfl
 
 @[simp] theorem a_zero : (0 : TangentialFiber).connection = 0 := by rfl
-@[simp] theorem a_add (w w' : TangentialFiber) : (w + w').connection = w.connection + w'.connection := by rfl
-@[simp] theorem a_sub (w w' : TangentialFiber) : (w - w').connection = w.connection - w'.connection := by rfl
+@[simp] theorem a_add (w w' : TangentialFiber) : (w + w').connection = w.connection
+  + w'.connection := by rfl
+@[simp] theorem a_sub (w w' : TangentialFiber) : (w - w').connection
+  = w.connection - w'.connection := by rfl
 @[simp] theorem a_neg (w : TangentialFiber) : (-w).connection = -w.connection := by rfl
-@[simp] theorem a_smul (c : ℝ) (w : TangentialFiber) : (c • w).connection = c • w.connection := by rfl
+@[simp] theorem a_smul (c : ℝ) (w : TangentialFiber) : (c • w).connection = c • w.connection
+  := by rfl
 
 @[simp] theorem a_sum {ι : Type*} (s : Finset ι) (w : ι → TangentialFiber) :
     (∑ i ∈ s, w i).connection = ∑ i ∈ s, (w i).connection := map_sum aL w s
@@ -140,4 +149,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

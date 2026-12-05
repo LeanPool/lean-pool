@@ -18,11 +18,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Surgery.ProductGeometry.DehnTwistSpin
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalDifferential
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 
-namespace OAI
-
 /-! Transport a signed calibration across arc torus surgery by filling a thin strip. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Surgery.ArcTorus.Twist
 
@@ -65,7 +63,8 @@ theorem exists_slow (hw : 0 < w) (hS : 0 < S) {δ : ℝ} (hδ : 0 < δ) :
   have hab : 0.25*S < 0.28*S := by linarith
   have ht := (tendsto_thin (show 0 < 0.25*S by positivity)).eventually
     (gt_mem_nhds (show 0 < w / 2 by positivity))
-  filter_upwards [eventually_gt_atTop (0 : ℝ), ht, ProductGeometry.DehnTwist.eventually_twistCutoff hab hδ]
+  filter_upwards [eventually_gt_atTop (0 : ℝ), ht,
+    ProductGeometry.DehnTwist.eventually_twistCutoff hab hδ]
     with R hR hv hslow
   let f := ProductGeometry.DehnTwist.twistCutoff R (0.25*S) (0.28*S)
   let b := fun u => 1 - f u
@@ -204,11 +203,13 @@ theorem matchExists [T2Space X] (s : Strip w S R)
   · obtain ⟨y, hy, rfl⟩ := hin
     obtain ⟨z, hz, rfl⟩ := (MeridianTwist.jump_bij w s.v).surjOn hy
     have hz' : z ∉ s.cut := fun hz' => hx ⟨s.jump z, hz', rfl⟩
-    have hl : LocalDiffeomorphismAt ⊤ (e ∘ s.jump) z := (hla _ hy).comp (s.jump_localDiffeomorphismAt hz')
+    have hl : LocalDiffeomorphismAt ⊤ (e ∘ s.jump) z := (hla _ hy).comp
+      (s.jump_localDiffeomorphismAt hz')
     have h : LocalDiffeomorphismAt ⊤ (i ∘ e ∘ s.jump) z :=
       (ht z hz).congr (hins.eventuallyEq_of_mem ((tubeDomain_open w).mem_nhds hz))
     exact h.of_comp_right hl
-  · exact (hdone.mark_localDiffeomorphismAt x (fun h => hin (image_mono (axis_subset_tubeDomain s.hw) h))).congr
+  · exact (hdone.mark_localDiffeomorphismAt x (fun h => hin (image_mono (axis_subset_tubeDomain
+    s.hw) h))).congr
       (hout hin)
 
 namespace Match
@@ -247,7 +248,8 @@ theorem cut_closed [T2Space X] : IsClosed (e '' s.cut) :=
 theorem image_closed [T2Space Y] : IsClosed (m.i '' (e '' s.cut)) := by
   rw [m.cut_image]
   exact (s.cut_compact.image_of_continuousOn fun _ hz =>
-    (m.t_la (s.patch_tubeDomain (s.cut_patch hz))).smoothAt.continuousAt.continuousWithinAt).isClosed
+    (m.t_la (s.patch_tubeDomain (s.cut_patch
+      hz))).smoothAt.continuousAt.continuousWithinAt).isClosed
 
 theorem image_small :
     ∃ f : (ℝ × UnitAddCircle) × UnitAddCircle → Y, ∃ K,
@@ -317,7 +319,8 @@ variable {z : Coord} {L C : ℝ}
 theorem regular (hL : 0 < L) (hu : 0 < z.2.1) (D : ℝ) :
     CalibrationClass.RegularAt (fun _ x => (model s L x).forgetSign) D z := by
   have ha : SurfaceCalibration.RegularAt (fun _ => A s L) D z :=
-    spin_regular (MeridianTwist.smooth_gain _) (MeridianTwist.smooth_phase _) (MeridianTwist.deriv_phase _)
+    spin_regular (MeridianTwist.smooth_gain _) (MeridianTwist.smooth_phase _)
+      (MeridianTwist.deriv_phase _)
       s.smooth (by positivity) D
   have hb : SurfaceCalibration.RegularAt (fun _ x => cusp x.1) D z.2 :=
     hyper_regular (by positivity) D
@@ -326,8 +329,10 @@ theorem regular (hL : 0 < L) (hu : 0 < z.2.1) (D : ℝ) :
 theorem symplectic (L : ℝ) (z : Coord) :
     (model s L z).forgetSign.axis = (base L z).axis ∧
     (model s L z).forgetSign.volume = (base L z).volume := by
-  rw [base, SignedCalibration.axis_forgetSign, SignedCalibration.axis_forgetSign, SignedCalibration.volume_forgetSign, SignedCalibration.volume_forgetSign,
-    SignedCalibration.volume, SignedCalibration.volume, model, SurfaceCalibration.prod, SurfaceCalibration.area_pair, SurfaceCalibration.area_pair,
+  rw [base, SignedCalibration.axis_forgetSign, SignedCalibration.axis_forgetSign,
+    SignedCalibration.volume_forgetSign, SignedCalibration.volume_forgetSign,
+    SignedCalibration.volume, SignedCalibration.volume, model, SurfaceCalibration.prod,
+      SurfaceCalibration.area_pair, SurfaceCalibration.area_pair,
     A, spin_area, SurfaceCalibration.area_pull]
   exact ⟨rfl, rfl⟩
 
@@ -346,7 +351,8 @@ theorem overlap (L : ℝ) (hz : z ∉ s.patch) :
     have hf : SmoothAt 1 f z := ((rotate_smooth hg).smoothAt.of_le le_top).comp smoothAt_fst
     obtain ⟨hb, hd⟩ := s.above hu.le
     rw [diff_congr hj, diff_prodMk hf smoothAt_snd, diff_prod2, base,
-      ← SignedCalibration.forgetSign_pull, SurfaceCalibration.pull_prod, model, A, spin_one hg hb hd]
+      ← SignedCalibration.forgetSign_pull, SurfaceCalibration.pull_prod, model, A,
+        spin_one hg hb hd]
     rfl
 
 abbrev HasBound (C L : ℝ) (z : Coord) : Prop :=
@@ -401,7 +407,8 @@ theorem test_bound (hu : 0 < z.2.1) (h : HasBound s C L z)
 theorem small (hu : 0 < z.2.1) (h : HasBound s C L z)
     {η δ : ℝ} (hδ : 0 < δ) (hs : |z.2.1 * deriv s.b z.2.1| ≤ δ)
     (hη : 2*(3*(C*δ)) ≤ min 0.8 η) :
-    CalibrationClass.Bound 1 1 (model s L z).forgetSign ∧ (model s L z).forgetSign.torsion.norm ≤ η := by
+    CalibrationClass.Bound 1 1 (model s L z).forgetSign ∧ (model s L z).forgetSign.torsion.norm
+      ≤ η := by
   have hr : (model s L z).Representable := (repA s L z).pair (repB z)
   have hl : (model s L z).logDerivative = 0 := by
     simp [model, A, B, spin, cusp, hyper]
@@ -476,7 +483,8 @@ theorem iso (h : LocalDiffeomorphismAt ⊤ f x) : (diff f x).IsInvertible :=
 
 theorem volume_ne_iff {B : V → CalibrationClass F} (h : LocalDiffeomorphismAt ⊤ f x) :
     (CalibrationClass.pullField f B x).volume ≠ 0 ↔ (B (f x)).volume ≠ 0 := by
-  rw [CalibrationClass.pullField, CalibrationClass.volume_pull, Ne, ← Alternating.pull_zero (diff f x),
+  rw [CalibrationClass.pullField, CalibrationClass.volume_pull, Ne,
+    ← Alternating.pull_zero (diff f x),
     (alt_injective (iso h)).eq_iff]
 
 theorem calibrationClass_nonneg {b : CalibrationClass E} (h : b.Representable) (x : E) :
@@ -491,12 +499,14 @@ venue Y (Rn 4)
 
 variable {w S R L C η : ℝ} {s : Strip w S R}
 variable {e : Coord → X} {j : X ≃ Y}
-variable {A : ℝ → X → CalibrationClass (TangentFiber X)} {B : ℝ → Y → CalibrationClass (TangentFiber Y)}
+variable {A : ℝ → X → CalibrationClass (TangentFiber X)} {B : ℝ → Y →
+  CalibrationClass (TangentFiber Y)}
 variable {x : X} {z : Coord}
 variable {m : Match s e j} {f : Fill s L C η}
 
 omit [TopologicalSpace X] [Space X] [Model X (Rn 4)] [MeasurableSpace X] [T2Space X]
-    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
+    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+      [RegularModel X ⊤] in
 theorem offWall (hx : x ∉ e '' s.patch) : x ∉ e '' s.cut :=
   fun h => hx (image_mono s.cut_patch h)
 
@@ -506,7 +516,8 @@ theorem patch_zone (hz : z ∈ s.patch) : z ∈ zone w S R :=
 /-! First glue pointwise data. -/
 
 structure Glued (m : Match s e j) (f : Fill s L C η)
-    (A : ℝ → X → CalibrationClass (TangentFiber X)) (B : ℝ → Y → CalibrationClass (TangentFiber Y)) : Prop where
+    (A : ℝ → X → CalibrationClass (TangentFiber X)) (B : ℝ → Y →
+      CalibrationClass (TangentFiber Y)) : Prop where
   old (D : ℝ) {x} (hx : x ∉ e '' s.patch) : CalibrationClass.pullField m.i (B D) x = A D x
   new (D : ℝ) {z} (hz : z ∈ s.patch) : CalibrationClass.pullField m.t (B D) z = f.fieldB z
 
@@ -563,14 +574,17 @@ theorem band (D : ℝ) (hz : z ∈ zone w S R) :
   have hi : LocalDiffeomorphismAt ⊤ m.i ((e ∘ s.jump) z) := m.i_la (offWall hx)
   have he := m.e_la hz'.1
   have hj := s.jump_localDiffeomorphismAt (fun h => hp (s.cut_patch h))
-  rw [CalibrationClass.pullField_congr (m.inside.eventuallyEq_of_mem ((tubeDomain_open w).mem_nhds hz.1)),
-    CalibrationClass.pullField_comp hi.smoothAt (he.smoothAt.comp hj.smoothAt), CalibrationClass.pullField_comp he.smoothAt hj.smoothAt, ← f.overlap hp]
+  rw [CalibrationClass.pullField_congr (m.inside.eventuallyEq_of_mem ((tubeDomain_open
+    w).mem_nhds hz.1)),
+    CalibrationClass.pullField_comp hi.smoothAt (he.smoothAt.comp hj.smoothAt),
+      CalibrationClass.pullField_comp he.smoothAt hj.smoothAt, ← f.overlap hp]
   have hbase := hA.model D hz'
   exact congrArg (CalibrationClass.pull (diff s.jump z))
     ((congrArg (CalibrationClass.pull (diff e (s.jump z))) (h.old D hx)).trans hbase)
 
 omit [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y]
-    [BorelSpace Y] [Unparameterized Y] [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace
+    [BorelSpace Y] [Unparameterized Y] [MeasurableSpace X] [SecondCountableTopology X]
+      [LocallyCompactSpace
     X] [BorelSpace X] [Unparameterized X] in
 theorem regular (D : ℝ) (y : Y) : CalibrationClass.RegularAt B D y := by
   obtain ⟨x, rfl⟩ := m.i.surjective y
@@ -604,16 +618,19 @@ theorem volume (D : ℝ) (y : Y) : (B D y).volume ≠ 0 := by
 /-! Patch estimates. -/
 
 omit hA [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
-    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y]
+    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [MeasurableSpace Y] [T2Space Y]
+      [SecondCountableTopology Y]
     [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
 theorem small (hz : z ∈ s.patch) (D : ℝ) :
     CalibrationClass.Bound 1 1 (B D (m.t z)) ∧ (B D (m.t z)).torsion.norm ≤ η := by
   have ht := iso (m.t_la (s.patch_tubeDomain hz))
   have hs := f.small hz
-  rwa [← h.new D hz, CalibrationClass.pullField, CalibrationClass.bound_pull ht, CalibrationClass.torsion_pull ht] at hs
+  rwa [← h.new D hz, CalibrationClass.pullField, CalibrationClass.bound_pull ht,
+    CalibrationClass.torsion_pull ht] at hs
 
 omit hA [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
-    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y]
+    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [MeasurableSpace Y] [T2Space Y]
+      [SecondCountableTopology Y]
     [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
 theorem patch_const (hz : z ∈ s.patch) (D D' : ℝ) :
     B D (m.t z) = B D' (m.t z) :=
@@ -634,7 +651,8 @@ theorem comparison (hC : 1 ≤ C)
       m.nearPatch hz (fun hz' => hx ⟨z, hz', rfl⟩)
     have h₁ : (CalibrationClass.pullField m.i (B D) (e z)).pull (diff e z) = f.fieldB z := by
       change CalibrationClass.pullField _ (CalibrationClass.pullField _ _) _ = _
-      rw [← CalibrationClass.pullField_comp (m.i_la hx).smoothAt he.smoothAt, ← CalibrationClass.pullField_congr heq, h.new D hz]
+      rw [← CalibrationClass.pullField_comp (m.i_la hx).smoothAt he.smoothAt,
+        ← CalibrationClass.pullField_congr heq, h.new D hz]
     have h₂ : (A D (e z)).pull (diff e z) = base L z := hA.model D (patch_zone hz)
     constructor
     · apply axis_cancel (iso he)
@@ -651,7 +669,8 @@ theorem comparison (hC : 1 ≤ C)
 
 end Glued
 
-omit [MeasurableSpace Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized
+omit [MeasurableSpace Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y]
+  [Unparameterized
     Y] [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
     [Unparameterized X] in
 theorem glue_transfer (hA : Band w S R L e A)
@@ -687,7 +706,8 @@ end
 venue X (Rn 4)
 venue Y (Rn 4)
 
-omit [MeasurableSpace Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized
+omit [MeasurableSpace Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y]
+  [Unparameterized
     Y] [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
     [Unparameterized X] in
 public theorem exists_transfer [Boundaryless X] [Boundaryless Y]
@@ -707,4 +727,4 @@ public theorem exists_transfer [Boundaryless X] [Boundaryless Y]
 
 end Yamabe.Surgery.ArcTorus.Twist
 
-end OAI
+end ExoticFourSphere

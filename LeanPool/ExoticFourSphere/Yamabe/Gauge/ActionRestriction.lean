@@ -8,13 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.AffineAction
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleLinearEquiv
 
-namespace OAI
-
 /-!
 # Restriction to a linearly split invariant subspace
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -67,8 +65,10 @@ def retract : SmoothRepresentation G F where
     smooth' := by
       intro g
       refine smoothWithin_cle_iff_pair.mpr ⟨?_, ?_⟩
-      · exact smoothWithin_const.clm_comp ((ρ.lin.smooth.cle_coe g).smoothWithin.clm_comp smoothWithin_const)
-      · exact smoothWithin_const.clm_comp ((ρ.lin.smooth.cle_symm.cle_coe g).smoothWithin.clm_comp smoothWithin_const)
+      · exact smoothWithin_const.clm_comp ((ρ.lin.smooth.cle_coe g).smoothWithin.clm_comp
+        smoothWithin_const)
+      · exact smoothWithin_const.clm_comp ((ρ.lin.smooth.cle_symm.cle_coe
+        g).smoothWithin.clm_comp smoothWithin_const)
   }
 
 @[simp] theorem retract_lin_apply (g : G) (x : F) :
@@ -80,4 +80,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

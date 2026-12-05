@@ -8,13 +8,11 @@ public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 public import Mathlib.Analysis.Calculus.FDeriv.Affine
 public import Mathlib.Topology.Algebra.ContinuousAffineEquiv
 
-namespace OAI
-
 /-!
 # Elementary affine lemmas for change of coordinates
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -77,7 +75,7 @@ lemma linear_leftInverse {u : X →ᴬ[ℝ] Y} {v : Y →ᴬ[ℝ] X}
     LeftInverse v.contLinear u.contLinear := by
   intro x
   rw [show x = x -ᵥ (0 : X) by simp]
-  rw [u.contLinear_map_vsub, v.contLinear_map_vsub, h, h]
+  rw [u.contLinear_apply_vsub, v.contLinear_apply_vsub, h, h]
 
 def affineOfInverse (u : X →ᴬ[ℝ] Y) (v : Y →ᴬ[ℝ] X)
     (hl : LeftInverse v u) (hr : RightInverse v u) : X ≃ᴬ[ℝ] Y where
@@ -94,4 +92,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

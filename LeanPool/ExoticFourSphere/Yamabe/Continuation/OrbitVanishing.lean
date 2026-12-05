@@ -10,11 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Continuation.SphereCover
 public import LeanPool.ExoticFourSphere.Yamabe.Continuation.OrbitTopology
 import LeanPool.ExoticFourSphere.Yamabe.Continuation.OrbitGysin
 
-namespace OAI
-
 /-!
 # Odd vanishing descends along orbit quotients
 -/
+
+namespace ExoticFourSphere
 
 open TopologicalSpace
 
@@ -33,4 +33,4 @@ public theorem AlmostFreeQuotient.even
 
 end Yamabe.Continuation.RationalCohomology.Orbit
 
-end OAI
+end ExoticFourSphere

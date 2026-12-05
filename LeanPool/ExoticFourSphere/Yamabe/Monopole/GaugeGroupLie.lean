@@ -10,7 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeGroup
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeLie
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Exponential
 
-namespace OAI
+/-!
+# Monopole: Gauge Group Lie
+-/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -66,9 +70,9 @@ public theorem dLie :
 end Yamabe.Monopole.SmoothCover
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -85,11 +89,19 @@ instance : LieGroup GaugeGroup := proj_smoothCover.lGroup
   proj_smoothCover.dLie
 
 @[simp] theorem dLie_circle : circle.dLie = GaugeAlgebra.circle := by
-  rw [show circle = proj.comp CoveringGaugeGroup.circleG by apply SmoothGroupHom.ext; intro; simp, SmoothGroupHom.dLie_comp]
+  have hc : circle = proj.comp CoveringGaugeGroup.circleG := by
+    apply SmoothGroupHom.ext
+    intro
+    simp
+  rw [hc, SmoothGroupHom.dLie_comp]
   simp
 
 @[simp] theorem dLie_node (i : Fin 3) : (node i).dLie = GaugeAlgebra.incl i := by
-  rw [show node i = proj.comp (CoveringGaugeGroup.inclG i) by apply SmoothGroupHom.ext; intro; simp, SmoothGroupHom.dLie_comp]
+  have hn : node i = proj.comp (CoveringGaugeGroup.inclG i) := by
+    apply SmoothGroupHom.ext
+    intro
+    simp
+  rw [hn, SmoothGroupHom.dLie_comp]
   simp
 
 end GaugeGroup
@@ -103,17 +115,20 @@ instance : LieGroup AdjointGaugeGroup := proj_smoothCover.lGroup
   proj_smoothCover.dLie
 
 @[simp] theorem dLie_circle : circle.dLie = GaugeAlgebra.circle := by
-  rw [show circle = proj.comp GaugeGroup.circle by apply SmoothGroupHom.ext; intro; simp, SmoothGroupHom.dLie_comp]
+  rw [show circle = proj.comp GaugeGroup.circle by apply SmoothGroupHom.ext; intro; simp,
+    SmoothGroupHom.dLie_comp]
   simp
 
 @[simp] theorem dLie_node (i : Fin 3) : (node i).dLie = GaugeAlgebra.incl i := by
-  rw [show node i = proj.comp (GaugeGroup.node i) by apply SmoothGroupHom.ext; intro; simp, SmoothGroupHom.dLie_comp]
+  rw [show node i = proj.comp (GaugeGroup.node i) by apply SmoothGroupHom.ext; intro; simp,
+    SmoothGroupHom.dLie_comp]
   simp
 
 end AdjointGaugeGroup
 
 @[simp] theorem GaugeGroup.dLie_dSq : dSq.dLie = (2 : ℝ) • GaugeAlgebra.last := by
-  have h : dSq.comp proj = CoveringGaugeGroup.lastG * CoveringGaugeGroup.lastG := by apply SmoothGroupHom.ext; intro; simp [sq]
+  have h : dSq.comp proj = CoveringGaugeGroup.lastG * CoveringGaugeGroup.lastG
+    := by apply SmoothGroupHom.ext; intro; simp [sq]
   simpa [two_smul] using congrArg SmoothGroupHom.dLie h
 
 @[simp] theorem AdjointGaugeGroup.dLie_dSq : dSq.dLie = (2 : ℝ) • GaugeAlgebra.last := by
@@ -126,4 +141,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

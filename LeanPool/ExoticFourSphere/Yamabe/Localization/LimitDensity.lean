@@ -15,11 +15,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConvergentFamilies
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigRegularity
 
-namespace OAI
-
 /-! # Density continuity -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.Localization.Seam.Frontier
@@ -45,9 +43,11 @@ lemma continuous_den (a : DensityComponent) (bundle : B.Regular ⊤)
   have A : B.adjointGaugeBundle.SmoothConnectionWithin (⊤+1) z.A univ x := (smooth.of_le le_top x).A
   cases a
   · exact Bundle.SmoothSectionWithin.continuous_norm (smooth x).v B.isometric_positiveSpinors
-  · exact (Equation.vw_FplusWithin (q := q) (mem_univ x) uniqueDiffOnLeaves_univ (bundle x) θ A).continuous_norm
+  · exact (Equation.vw_FplusWithin (q := q) (mem_univ x) uniqueDiffOnLeaves_univ (bundle x) θ
+    A).continuous_norm
       B.isometric_selfDualForms
-  · exact (Equation.vw_FminusWithin (q := q) (mem_univ x) uniqueDiffOnLeaves_univ (bundle x) θ A).continuous_norm
+  · exact (Equation.vw_FminusWithin (q := q) (mem_univ x) uniqueDiffOnLeaves_univ (bundle x) θ
+    A).continuous_norm
       B.isometric_antiSelfDualForms
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
@@ -63,16 +63,20 @@ lemma limit_mag (a : DensityComponent) (bundle : B.Regular ⊤)
   let p : FilterLimit l := .limitPoint
   have hw : B.ConfigFamilyWithin ⊤ g W p x := hc.configFamilyWithin hx
   have A : B.adjointGaugeBundle.ConnectionFamilyWithin (⊤+1) (fun t => (g t).A) univ p x :=
-    (hw.A.of_le le_top).mono_of_mem_nhdsWithin (mem_univ x) uniqueDiffOnLeaves_univ (uniqueDiffOnLeaves_of_isOpen ho)
-      (mem_nhdsWithin_of_mem_nhds (ho.mem_nhds hx)) ((bundle.push SpinGaugeGroup.adj).of_le le_top x).regularWithin
+    (hw.A.of_le le_top).mono_of_mem_nhdsWithin (mem_univ x) uniqueDiffOnLeaves_univ
+      (uniqueDiffOnLeaves_of_isOpen ho)
+      (mem_nhdsWithin_of_mem_nhds (ho.mem_nhds hx)) ((bundle.push SpinGaugeGroup.adj).of_le
+        le_top x).regularWithin
   have θ := (eqn.regularFamily_aux (bundle.push SpinGaugeGroup.rot)).solder p x (mem_univ x)
   have hm : ContinuousAt (fun y => a.mag q B (g y.1) y.2) (p,x) := by
     cases a
     · exact (hw.v.continuous_norm (B.isometric_positiveSpinors.pull _)).continuousAt
         (continuousAt_snd (ho.mem_nhds hx))
-    · exact ((Equation.vw_FplusWithin_fam (q := fun _ => q) (mem_univ x) uniqueDiffOnLeaves_univ (bundle x) θ A).continuous_norm
+    · exact ((Equation.vw_FplusWithin_fam (q := fun _ => q) (mem_univ x) uniqueDiffOnLeaves_univ
+      (bundle x) θ A).continuous_norm
         (B.isometric_selfDualForms.pull _)).continuousAt univ_mem
-    · exact ((Equation.vw_FminusWithin_fam (q := fun _ => q) (mem_univ x) uniqueDiffOnLeaves_univ (bundle x) θ A).continuous_norm
+    · exact ((Equation.vw_FminusWithin_fam (q := fun _ => q) (mem_univ x)
+      uniqueDiffOnLeaves_univ (bundle x) θ A).continuous_norm
         (B.isometric_antiSelfDualForms.pull _)).continuousAt univ_mem
   exact hm.tendsto.comp
     ((FilterLimit.tendsto_at.comp tendsto_fst).prodMk_nhds tendsto_snd)
@@ -83,4 +87,4 @@ end Yamabe.Localization.Seam.Frontier
 
 end
 
-end OAI
+end ExoticFourSphere

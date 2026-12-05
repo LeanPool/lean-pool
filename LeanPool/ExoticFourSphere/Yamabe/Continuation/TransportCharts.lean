@@ -12,14 +12,14 @@ public import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.MeasureTheory.Measure.Regular
 import Mathlib.Topology.Metrizable.Urysohn
 
-namespace OAI
-
 /-!
 # Segments in convex coordinate charts
 
 Join points by pulling back straight segments in the model space. The resulting
 family of paths will be used to compare parallel transport.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -34,16 +34,21 @@ local notation "J" => Set.Icc (0 : ℝ) 1
 
 /-- A coordinate chart and a ball within it. -/
 structure ConvexChart (X : Type) [TopologicalSpace X] where
+  /-- Target of `ConvexChart`, of type `Set E`. -/
   target : Set E
   open_target : IsOpen target
   convex_target : Convex ℝ target
+  /-- Back of `ConvexChart`, of type `E → X`. -/
   back : E → X
+  /-- Coordinate map of `ConvexChart`, of type `X → E`. -/
   coord : X → E
   continuous_back : ContinuousOn back target
   continuous_coord : ContinuousOn coord (back '' target)
   coord_back {z} : z ∈ target → coord (back z) = z
   open_back : IsOpen (back '' target)
+  /-- A of `ConvexChart`, of type `E`. -/
   a : E
+  /-- R of `ConvexChart`, of type `ℝ`. -/
   r : ℝ
   inside : Metric.closedBall a r ⊆ target
 
@@ -126,7 +131,8 @@ def pairs : Set (X × X) := T.closedBallImage ×ˢ T.closedBallImage
 theorem pairs_image : T.pairs ⊆ T.image ×ˢ T.image :=
   prod_mono T.closedBallImage_image T.closedBallImage_image
 
-theorem compact_pairs : IsCompact T.pairs := T.compact_closedBallImage.prod T.compact_closedBallImage
+theorem compact_pairs : IsCompact T.pairs := T.compact_closedBallImage.prod
+  T.compact_closedBallImage
 
 /-- Pairs whose edge hits q. -/
 def pairsThrough (q : X) : Set (X × X) :=
@@ -213,7 +219,8 @@ theorem large_pairs {s : Set (ConvexChart X)} (hs : s.Finite)
   refine ⟨(Prod.fst '' P) ∪ ⋃ T ∈ s, paths T, ?_, ?_, P, hP, hε, ?_⟩
   · refine (hP.image continuous_fst).union (hs.isCompact_biUnion fun T _ => ?_)
     refine ((hP.inter_right T.compact_pairs.isClosed).prod isCompact_Icc).image_of_continuousOn ?_
-    exact T.continuous_edge.mono (prod_mono (inter_subset_right.trans T.pairs_image) (Subset.refl J))
+    exact T.continuous_edge.mono (prod_mono (inter_subset_right.trans T.pairs_image)
+      (Subset.refl J))
   · refine union_subset ?_ (iUnion₂_subset fun T hT => ?_)
     · rintro _ ⟨p, hp, rfl⟩ hm
       exact (havoid p hp _ hm).1 rfl
@@ -229,4 +236,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

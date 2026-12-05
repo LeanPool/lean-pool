@@ -13,12 +13,15 @@ import LeanPool.ExoticFourSphere.Yamabe.Localization.BoundaryGaugeLift
 import LeanPool.ExoticFourSphere.Yamabe.Localization.RestrictClosedSolutions
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 
-namespace OAI
+/-!
+# Localization: Seam Restriction
+-/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace Yamabe.Localization.Seam.SeamRestriction
 
@@ -26,7 +29,8 @@ open Manifolds Monopole TorusCap TorusCap.Boundary.Collar Gauge
 open scoped Yamabe.NormedInstances
 
 theorem produce (L : ℝ) {ρ : ℝ} (hρ : 0 < ρ) :
-    ∃ δ > 0, ∀ s : CountTransfer, s.Compatible → RestrictionData s L δ → OrbitDistanceControl s → RestrictionEstimates s ρ := by
+    ∃ δ > 0, ∀ s : CountTransfer, s.Compatible → RestrictionData s L δ → OrbitDistanceControl s
+      → RestrictionEstimates s ρ := by
   obtain ⟨δ,hδ,H⟩ := gaugedTrace L hρ
   refine ⟨_, hδ, ?_⟩
   intro s hs hi hcl p t e B v u fr _ _ ht he hm hf x hsm hsol hmark
@@ -47,22 +51,22 @@ end Yamabe.Localization.Seam.SeamRestriction
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
-set_option autoImplicit false
 
 namespace Yamabe.Localization.Seam
 
 /-- Closed energy and holonomy estimates suffice to capture marked solutions. -/
 theorem produce_capture (L : ℝ) {ρ : ℝ} (hρ : 0 < ρ) :
-    ∃ δ > 0, ∀ s : CountTransfer, s.Compatible → RestrictionData s L δ → OrbitDistanceControl s → RestrictionEstimates s ρ :=
+    ∃ δ > 0, ∀ s : CountTransfer, s.Compatible → RestrictionData s L δ → OrbitDistanceControl s
+      → RestrictionEstimates s ρ :=
   SeamRestriction.produce L hρ
 
 end Yamabe.Localization.Seam
 
 end
 
-end OAI
+end ExoticFourSphere

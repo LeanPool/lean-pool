@@ -9,9 +9,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Degree.EmbeddingInvariance
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.RelativeDegreeIdentities
 import LeanPool.ExoticFourSphere.Yamabe.Degree.Linearization
 
-namespace OAI
+/-!
+# Boundary: Cutting Certificate
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 @[expose] public section
 noncomputable section
@@ -25,7 +28,8 @@ variable {p : BoundaryAction} {m n : ℕ} {T : Fin m → Type} {N : Fin n → Ty
   [∀ i, NormedAddCommGroup (N i)] [∀ i, NormedSpace ℝ (N i)]
 
 variable (c : InteriorProblem p) (j : InteriorProblem (p.prod p))
-  (cfg : c.Configurations →ᴬ[ℝ] j.Configurations) (tgt : c.EquationSpace →L[ℝ] j.EquationSpace) (gau : c.GaugeGroup →G j.GaugeGroup)
+  (cfg : c.Configurations →ᴬ[ℝ] j.Configurations) (tgt : c.EquationSpace →L[ℝ] j.EquationSpace)
+    (gau : c.GaugeGroup →G j.GaugeGroup)
   (r : j.Configurations →ᴬ[ℝ] ∀ i, N i)
   (q : j.Configurations →ᴬ[ℝ] p.TraceSpace)
   (t : ∀ i, j.Configurations →ᴬ[ℝ] T i)
@@ -62,7 +66,8 @@ private theorem make_emb (rows : Rows B S b s) (sv : S.Valid s) (gj : j.IsEquiva
       rw [h.tr_configuration, diag])
     injective_h := SmoothGroupHom.injective_dLie _ h.rho_injective
     injective_i := aff_injective h.injective_configuration
-    injective_j := fun _ _ eq => Prod.ext (h.injective_target (congrArg Prod.fst eq)) (inj (congrArg Prod.snd eq))
+    injective_j := fun _ _ eq => Prod.ext (h.injective_target (congrArg Prod.fst eq)) (inj
+      (congrArg Prod.snd eq))
     annihilates_image := fun v => congrArg Prod.fst (((h.tri.fields' _).1 ⟨v, rfl⟩).1)
     gauge_injective := fun x ξ => h.slice_velocity _ (h.vanish x) ξ
     gauge_surjective := fun x => (h.correction (w := w)).surjective (cfg x)
@@ -110,7 +115,8 @@ private theorem compare (rows : Rows B S b s) (sv : S.Valid s) (gj : j.IsEquivar
       (fun x _ y _ => h.orbit_lift x y) ?_
     · intro x hx
       obtain ⟨g, _, ng⟩ := h.normalize x (1 : j.Group w.diag)
-      have kg : (j.constrainedAction w.diag).act g x ∈ j.sol s K := isolatedSolutionLocus.stable g hx
+      have kg : (j.constrainedAction w.diag).act g x ∈ j.sol s K :=
+        isolatedSolutionLocus.stable g hx
       obtain ⟨y, eq⟩ := h.lift_normal_solution rows _ ng kg.2
       refine ⟨y, (iff _).1 (eq.symm ▸ kg), g⁻¹, ?_⟩
       rw [eq, ← AffineAction.mul_act, inv_mul_cancel, AffineAction.one_act]
@@ -132,4 +138,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

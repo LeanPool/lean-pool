@@ -9,8 +9,6 @@ public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.Algebra.Field.Rat
 import Mathlib.Tactic.Abel
 
-namespace OAI
-
 /-!
 # Unreduced Alexander–Spanier cochains
 
@@ -19,12 +17,15 @@ relation. Use all arities at once. The products and differential are simplest to
 recursively in terms of the operation of prepending a point.
 -/
 
+namespace ExoticFourSphere
+
 public noncomputable section
 
 namespace Yamabe.Cohomology.AlexanderSpanier
 
 @[ext]
 structure TupleCochain (X : Type*) where
+  /-- Run of `TupleCochain`, of type `X → List X → ℚ`. -/
   run : X → List X → ℚ
 
 namespace TupleCochain
@@ -400,7 +401,7 @@ lemma vanish_iff (a : TupleCochain X) (s : Set X) :
     ext x l
     rw [pull_run, zero_run]
     apply h x x.property
-    simp
+    simp only [List.map_subtype, List.map_id_fun', id_eq, List.mem_unattach, forall_exists_index]
     exact fun _ h _ => h
   · intro h x hx l hl
     let l' : List s := l.pmap (fun y hy => ⟨y,hy⟩) hl
@@ -413,4 +414,4 @@ end Yamabe.Cohomology.AlexanderSpanier
 
 end
 
-end OAI
+end ExoticFourSphere

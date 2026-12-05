@@ -14,8 +14,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.InfinitesimalAction
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.DefectDefs
 public import LeanPool.ExoticFourSphere.Yamabe.Clutching.ChernWeil
 
-namespace OAI
-
 /-!
 # Statements for uniqueness and infinitesimal exactness
 
@@ -24,7 +22,7 @@ namespace OAI
 globally calibrated equation, on a closed manifold.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -36,7 +34,8 @@ venues X E
 variable (X)
 
 abbrev Rigidity : Prop :=
-  ∀ (a : X → TwistedAlmostKahler E) {q : Equation X} {B C : Bundle X SpinGaugeGroup} {z z' : Configuration X},
+  ∀ (a : X → TwistedAlmostKahler E) {q : Equation X} {B C : Bundle X SpinGaugeGroup} {z z'
+    : Configuration X},
     B.Regular ⊤ → C.Regular ⊤ → B.rotationBundle = C.rotationBundle →
     q.RegularBackground B.rotationBundle →
     B.SmoothConfig ⊤ z → C.SmoothConfig ⊤ z' →
@@ -57,7 +56,8 @@ structure Calibrated (a : X → TwistedAlmostKahler E) (k : Calibration.Coeffici
   almostKahler (x) : TwistedAlmostKahler.Valid q.solderForm.orient q.metric a x
   alpha : q.rotationConnection = TwistedAlmostKahler.conn B.rotationBundle q.solderForm a
   good : k.CalibrationConditions
-  prescription (x) : q.prescription x = TwistedAlmostKahler.prescription k t H (a x) (q.solderForm x)
+  prescription (x) : q.prescription x = TwistedAlmostKahler.prescription k t H (a x)
+    (q.solderForm x)
   low (x) : k.lowerThreshold ≤ H * (a x).q
   high (x) : H * (a x).q ≤ L
   short_bound (x) : (TwistedAlmostKahler.torsion (q.metric x) (a x)).p ≤ 0.8
@@ -70,7 +70,8 @@ variable (X)
 /-- Under the hypotheses on `X` (closed), smooth infinitesimal exactness at any
 solution as in rigidity, for globally calibrated data. -/
 abbrev LinearRigidity : Prop :=
-  ∀ {a : X → TwistedAlmostKahler E} {k : Calibration.Coefficients} {t H L : ℝ} {q : Equation X} {B : Bundle X SpinGaugeGroup}
+  ∀ {a : X → TwistedAlmostKahler E} {k : Calibration.Coefficients} {t H L : ℝ} {q
+    : Equation X} {B : Bundle X SpinGaugeGroup}
     {z : Configuration X},
     Calibrated a k t H L q B →
     B.SmoothConfig ⊤ z →
@@ -85,4 +86,4 @@ end Yamabe.Localization.InitialSolution.Exact
 
 end
 
-end OAI
+end ExoticFourSphere

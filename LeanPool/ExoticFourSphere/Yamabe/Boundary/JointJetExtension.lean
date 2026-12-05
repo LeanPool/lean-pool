@@ -12,11 +12,11 @@ import Mathlib.Tactic.Module
 import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 
-namespace OAI
-
 /-!
 Scaled extension operator, joint trace extension.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -79,7 +79,8 @@ private lemma extensionCoefficient_row (hc : Cut χ) (hp : Profile φ) (y : Tang
   apply HasSum.tsum_eq
   refine h.congr_fun ?_
   intro n
-  rw [extensionCoefficient, extensionCoefficient, tail_neg, tail_Ux, neg_neg, hartleyCoefficient_neg, hartleyCoefficient_Ux]
+  rw [extensionCoefficient, extensionCoefficient, tail_neg, tail_Ux, neg_neg,
+    hartleyCoefficient_neg, hartleyCoefficient_Ux]
   exact act_row ..
 
 /-! ### L² bound -/
@@ -88,7 +89,8 @@ private lemma sum_both (f : BulkFrequency → ℝ) (g : TangentialFrequency → 
     (h0 : ∀ p, 0 ≤ f p) (hg : Summable g)
     (h : ∀ k (S : Finset ℤ), ∑ n ∈ S, f (prependNormal n k) ≤ g k) :
     Summable f := by
-  let e : TangentialFrequency × ℤ ≃ BulkFrequency := (Equiv.prodComm ..).trans (Fin.consEquiv (fun _ : Fin 4 => ℤ))
+  let e : TangentialFrequency × ℤ ≃ BulkFrequency := (Equiv.prodComm ..).trans (Fin.consEquiv
+    (fun _ : Fin 4 => ℤ))
   apply e.summable_iff.mp
   refine (summable_prod_of_nonneg (fun _ => h0 _)).mpr ?_
   have hs (k : TangentialFrequency) : Summable (fun n => f (prependNormal n k)) :=
@@ -158,7 +160,8 @@ private lemma extensionCoefficient_dn (hc : Cut χ) (hp : Profile φ)
       simp only [A, k, extensionCoefficient, act_def, mu_neg]
       module
 
-private lemma extensionCoefficient_dt (y : TangentialFrequency → E) (p : BulkFrequency) (i : Fin 3) :
+private lemma extensionCoefficient_dt (y : TangentialFrequency → E) (p : BulkFrequency) (i
+  : Fin 3) :
     -(2 * π * (p i.succ : ℝ)) • extensionCoefficient χ φ y (-p) =
       extensionCoefficient χ φ (fun k => -(2 * π * (k i : ℝ)) • y (-k)) p := by
   change -(2 * π * (tail p i : ℝ)) • _ = _
@@ -179,7 +182,8 @@ private lemma extensionCoefficient_mem (hc : Cut χ) (hp : Profile φ) (m : ℕ)
     · intro i
       refine Fin.cases ?_ (fun j => ?_) i
       · have h := (ih hc.der hp (Modes.lower hl y)).add (ih hc hp.der (muDrop m y))
-        simpa only [extensionCoefficient_dn hc hp, Modes.coef_lower, coef_muDrop, Pi.add_def] using h
+        simpa only [extensionCoefficient_dn hc hp, Modes.coef_lower, coef_muDrop,
+          Pi.add_def] using h
       · have h := ih hc hp (Modes.derivative hd j y)
         rw [show (Modes.derivative hd j y).coef = _ from funext (Modes.coef_derivative hd j y)] at h
         simpa only [extensionCoefficient_dt] using h
@@ -235,7 +239,8 @@ private lemma rapid_extend (hc : Cut χ) (hp : Profile φ) (m : ℕ)
 
 variable (E) in
 /-- Joint extension of normal jets on the four-torus, preserving smoothness. -/
-theorem _root_.OAI.Yamabe.Boundary.TorusJet.hasJointExtension : HasJointExtension E := by
+theorem _root_.ExoticFourSphere.Yamabe.Boundary.TorusJet.hasJointExtension : HasJointExtension E
+  := by
   intro m i hi
   obtain ⟨χ, hc, hχ⟩ := exists_cut
   let q := (i.factorial : ℝ)⁻¹
@@ -267,7 +272,8 @@ theorem _root_.OAI.Yamabe.Boundary.TorusJet.hasJointExtension : HasJointExtensio
       congr 1
       rw [mul_assoc _ _ q, mul_right_comm, mul_inv_cancel₀ (pow_ne_zero i (mu_pos k).ne'), one_mul]
     have hd : ContDiffAt ℝ (j : WithTop ℕ∞) (fun t : ℝ => t^i) 0 := by fun_prop
-    rw [traceCoefficient, he.iteratedDeriv_eq j, iteratedDeriv_smul_const hd, iteratedDeriv_fun_pow_zero]
+    rw [traceCoefficient, he.iteratedDeriv_eq j, iteratedDeriv_smul_const hd,
+      iteratedDeriv_fun_pow_zero]
     by_cases h : j = i
     · rw [ite_eq_left h, ite_eq_left h]
       exact smul_inv_smul₀ (by exact_mod_cast (Nat.factorial_ne_zero i)) _
@@ -287,4 +293,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

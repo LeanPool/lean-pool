@@ -8,11 +8,10 @@ module
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import LeanPool.ExoticFourSphere.Yamabe.Rn.Coordinates
 
-namespace OAI
-
 /-! SO(4) and its topology. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 open Topology
 
@@ -45,8 +44,10 @@ deriving Group
 
 namespace SO4
 
+/-- Constructor defined by `⟨f, determinant_of_pos f h⟩`. -/
 def mk (f : O) (h : 0 < f.toLinearMap.det) : SO4 := ⟨f, determinant_of_pos f h⟩
 
+/-- Val defined by `determinant.ker.subtype`. -/
 def val : SO4 →* (O) := determinant.ker.subtype
 
 lemma val_injective : Function.Injective val := Subtype.val_injective
@@ -97,4 +98,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

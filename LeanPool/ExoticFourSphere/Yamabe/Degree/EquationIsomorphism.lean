@@ -7,9 +7,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Degree.GaugeDegree
 public import Mathlib.Topology.Algebra.ContinuousAffineEquiv
 
-namespace OAI
+/-!
+# Degree: Equation Isomorphism
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 noncomputable section
 public section
@@ -31,11 +34,15 @@ and compatible affine equivalence of domains and linear equivalence of targets. 
 structure EquationIso
     (a : AffineAction G X) (b : SmoothRepresentation G Y) (f : X → Y)
     (a' : AffineAction G' X') (b' : SmoothRepresentation G' Y') (f' : X' → Y') where
+  /-- Group hom of `EquationIso`, of type `G →G G'`. -/
   groupHom : G →G G'
+  /-- Inverse hom of `EquationIso`, of type `G' →G G`. -/
   inverseHom : G' →G G
   left_inv : Function.LeftInverse inverseHom groupHom
   right_inv : Function.RightInverse inverseHom groupHom
+  /-- Domain equiv of `EquationIso`, of type `X ≃ᴬ[ℝ] X'`. -/
   domainEquiv : X ≃ᴬ[ℝ] X'
+  /-- Target equiv of `EquationIso`, of type `Y ≃L[ℝ] Y'`. -/
   targetEquiv : Y ≃L[ℝ] Y'
   map_action : ∀ g x, domainEquiv (a.act g x) = a'.act (groupHom g) (domainEquiv x)
   map_representation : ∀ g y, targetEquiv (b.lin g y) = b'.lin (groupHom g) (targetEquiv y)
@@ -47,4 +54,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

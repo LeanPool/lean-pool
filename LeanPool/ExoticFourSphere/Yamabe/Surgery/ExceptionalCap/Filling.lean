@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ReferenceCoordinates
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.GlueCorner
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.TorusSurgery.Operation
 
-namespace OAI
-
 /-!
 # The closed manifold X(3,4,0)
 
@@ -21,6 +19,8 @@ below replaces the exceptional corner with a cap of slope `3τ + 4c`.
 
 The manifold is fixed as the scale of the collar around the corner varies.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -34,7 +34,8 @@ namespace Yamabe.Surgery.ExceptionalCap
   Drilling.cornerSurgery arcFillingChart.width (Drilling.capped 1 arcFillingChart.raw)
 
 theorem surgery_good : surgery.SurgeryConditions :=
-  (arcFillingChart.cornerChart.capped zero_lt_one arcFillingChart.pos (one_mul _).le).cornerSurgery_good
+  (arcFillingChart.cornerChart.capped zero_lt_one arcFillingChart.pos (one_mul
+    _).le).cornerSurgery_good
 
 /-- The actual corner surgery. -/
 def operation : surgery.Operation (Rn 4) :=
@@ -50,4 +51,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

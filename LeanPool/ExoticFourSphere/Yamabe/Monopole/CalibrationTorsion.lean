@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
-namespace OAI
-
 /-!
 # Torsion coefficients in the calibration inequality
 
@@ -18,7 +16,7 @@ coefficient of top degree in `N ∧ e^i` in an oriented adapted coframe.
 the weighted estimate the cost for Q-derivatives is substantially smaller.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.Monopole.Calibration
@@ -87,4 +85,4 @@ end Yamabe.Monopole.Calibration
 
 end
 
-end OAI
+end ExoticFourSphere

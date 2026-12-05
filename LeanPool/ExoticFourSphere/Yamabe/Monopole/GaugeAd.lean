@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeLie
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Adjoint
 
-namespace OAI
+/-!
+# Monopole: Gauge Ad
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -32,4 +36,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,11 +8,10 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinSmooth
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Product
 
-namespace OAI
-
 /-! The Lie algebra of SO(4), modeled definitionally on that of Spin(4). -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.Monopole
 open Manifolds Filter Topology
@@ -80,4 +79,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

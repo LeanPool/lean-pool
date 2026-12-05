@@ -10,13 +10,13 @@ public import LeanPool.ExoticFourSphere.GeometricTopology.Shrinking.Collapse
 
 /-! Approximation of two quotient maps by a homeomorphism relative to a prescribed region. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 namespace GeometricTopology.NestedDecomposition
-open Set Function Topology TopologicalSpace Metric Filter _root_.OAI.GeometricTopology.Shrinking
-set_option autoImplicit false
+open Set Function Topology TopologicalSpace Metric Filter
+  _root_.ExoticFourSphere.GeometricTopology.Shrinking
 attribute [local instance] Classical.propDecidable
 noncomputable section
 
@@ -48,7 +48,8 @@ abbrev QuotientSpace := p.decomposition.QuotientSpace
 abbrev modelQuotient := p.decomposition.q
 
 omit [CompactSpace Y] [CompactSpace X] in
-theorem index_pair {i : ι} {x y} (h : x ∈ A i) : p.modelQuotient y = p.modelQuotient x ↔ y ∈ A i := by
+theorem index_pair {i : ι} {x y} (h : x ∈ A i) : p.modelQuotient y = p.modelQuotient x ↔ y ∈ A i
+  := by
   change y ∈ p.modelQuotient ⁻¹' {p.modelQuotient x} ↔ _
   rw [p.decomposition.fiber_eq h]
 
@@ -85,14 +86,17 @@ theorem null_restrictedFibers : HasNullFibers (K.domRestrict p.preliminaryQuotie
   obtain ⟨δ, q, v⟩ := Metric.uniformContinuous_iff.mp (CompactSpace.uniformContinuous_of_continuous
     b.map.continuous) ε h
   refine (p.decomposition.projection_size δ q).subset ?_
-  rintro z ⟨y, l, a, r, h⟩; obtain ⟨y, rfl⟩ := b.map.surjective y; obtain ⟨l, rfl⟩ := b.map.surjective l
-  exact ⟨y.val, l.val, (p.quotient_eq_of_graph (b.graph_map y)).symm.trans a, (p.quotient_eq_of_graph (b.graph_map l)).symm.trans r,
+  rintro z ⟨y, l, a, r, h⟩; obtain ⟨y, rfl⟩ := b.map.surjective y; obtain ⟨l, rfl⟩ :=
+    b.map.surjective l
+  exact ⟨y.val, l.val, (p.quotient_eq_of_graph (b.graph_map y)).symm.trans a,
+    (p.quotient_eq_of_graph (b.graph_map l)).symm.trans r,
     le_of_not_gt (fun t => not_lt_of_ge h (v (show dist y l<δ from t)))⟩
 
 omit [CompactSpace Y] [CompactSpace X] in
 lemma frontier_subset_singular : p.preliminaryQuotient ''
     (frontier K ∩ U) ⊆ nonsingletonFibers p.modelQuotient := by
-  rintro _ ⟨y, h, rfl⟩; obtain ⟨x, t⟩ := b.target_iff.mpr (b.ran_compact.isClosed.frontier_subset h.1)
+  rintro _ ⟨y, h, rfl⟩; obtain ⟨x, t⟩ := b.target_iff.mpr
+    (b.ran_compact.isClosed.frontier_subset h.1)
   rw [p.quotient_eq_of_graph t]; exact (p.singular_iff x).2 (p.frontier_lift x y t h)
 
 omit [CompactSpace Y] in
@@ -102,7 +106,8 @@ theorem accessibleFibers : AccessibleFibers p.preliminaryQuotient K U := {
     apply continuousOn_iff_continuous_domRestrict.mpr
     apply (p.decomposition.cont.comp (continuous_subtype_val.comp b.map.symm.continuous)).congr
     intro y; obtain ⟨x, rfl⟩ := b.map.surjective y;
-    change p.modelQuotient (b.map.symm (b.map x)).val = _; rw [Homeomorph.symm_apply_apply]; exact (p.quotient_eq_of_graph (b.graph_map x)).symm
+    change p.modelQuotient (b.map.symm (b.map x)).val = _; rw [Homeomorph.symm_apply_apply];
+      exact (p.quotient_eq_of_graph (b.graph_map x)).symm
   countable_frontier := (p.decomposition.projection_size.countable).mono p.frontier_subset_singular
   openU := p.openU
   compl_subset := p.compl_subset
@@ -125,7 +130,8 @@ theorem quotients_agree {x y} (h : b.rel x y) : p.modelQuotient x = p.ambientQuo
 
 def IsAccessible (y : Y) (i : ι) : Prop := (∃ x ∈ A i, b.rel x y) ∨
   (∃ e : y ∉ K, ∃ z : U, ∃ x ∈ A i,
-    z ∈ closure (connectedComponentIn ((Subtype.val : U → Y) ⁻¹' K)ᶜ ⟨y, p.compl_subset e⟩) ∧ b.rel x z.val)
+    z ∈ closure (connectedComponentIn ((Subtype.val : U → Y) ⁻¹' K)ᶜ ⟨y, p.compl_subset e⟩) ∧
+      b.rel x z.val)
 
 omit [CompactSpace Y] in
 theorem quotients_eq_iff_accesses {x : X} {i} (t : x ∈ A i) (y) :
@@ -137,7 +143,8 @@ theorem quotients_eq_iff_accesses {x : X} {i} (t : x ∈ A i) (y) :
     obtain ⟨z, a, k⟩ := p.accessibleFibers.exists_contact ⟨y, p.compl_subset d⟩ d
     obtain ⟨u, c⟩ := b.target_iff.mpr a
     exact Or.inr ⟨d, z, u, (p.index_pair t).1
-      ((p.quotient_eq_of_graph c).symm.trans ((p.accessibleFibers.projection_value (x := ⟨y, p.compl_subset d⟩) d k a).symm.trans v.symm)), k, c⟩
+      ((p.quotient_eq_of_graph c).symm.trans ((p.accessibleFibers.projection_value (x := ⟨y,
+        p.compl_subset d⟩) d k a).symm.trans v.symm)), k, c⟩
   rintro (⟨u, h, r⟩|⟨d, w, u, h, H, k⟩); exact ((p.index_pair h).2 t).trans (p.quotients_agree r)
   exact ((p.index_pair h).2 t).trans ((p.quotient_eq_of_graph k).symm.trans
     (p.accessibleFibers.projection_value (x := ⟨y, _⟩) d H (b.mem_target k)).symm)
@@ -151,8 +158,10 @@ omit [CompactSpace Y] in
 theorem mem_graph_of_unique {x : X} (m : x ∉ ⋃ i, A i) {y}
     (g : p.modelQuotient x = p.ambientQuotient y) : b.rel x y := by
   have d := mt (p.singular_iff _).1 m
-  obtain ⟨z, u⟩ := b.target_iff.mpr (Classical.byContradiction (fun e => d (g.symm ▸ p.mem_singular e)))
-  rw [show x = z from Classical.byContradiction fun t => d ⟨x, z, rfl, (p.quotients_agree u).trans g.symm, t⟩]; exact u
+  obtain ⟨z, u⟩ := b.target_iff.mpr (Classical.byContradiction (fun e =>
+    d (g.symm ▸ p.mem_singular e)))
+  rw [show x = z from Classical.byContradiction fun t => d ⟨x, z, rfl,
+    (p.quotients_agree u).trans g.symm, t⟩]; exact u
 
 /-- Point relation defined by design geometry, with access along pockets, no quotient map in the
 statement. -/
@@ -161,7 +170,8 @@ def Corresponds (x : X) (y : Y) := b.rel x y ∨ ∃ i, x ∈ A i ∧ p.IsAccess
 omit [CompactSpace Y] in
 theorem paired_iff_quotients_eq (x y) :
     p.Corresponds x y ↔ p.modelQuotient x = p.ambientQuotient y := by
-  refine ⟨fun h => h.elim (p.quotients_agree (x := x) (y := y)) (fun ⟨i, d, h⟩ => (p.quotients_eq_iff_accesses d y).2 h), fun h => ?_⟩
+  refine ⟨fun h => h.elim (p.quotients_agree (x := x) (y := y)) (fun ⟨i, d, h⟩ =>
+    (p.quotients_eq_iff_accesses d y).2 h), fun h => ?_⟩
   by_cases k : x ∈ ⋃ i, A i
   · obtain ⟨x, m⟩ := mem_iUnion.mp k; exact Or.inr ⟨x, m, (p.quotients_eq_iff_accesses m _).1 h⟩
   exact Or.inl (p.mem_graph_of_unique k h)
@@ -172,13 +182,16 @@ theorem surjective_ambientQuotient : Surjective p.ambientQuotient := by
   by_cases k : x ∈ G
   · obtain ⟨y, a⟩ := b.source_iff.mpr k; exact ⟨y, (p.quotients_agree a).symm⟩
   obtain ⟨i, t⟩ := mem_iUnion.mp (p.cover_complement k)
-  obtain ⟨z, d, m⟩ := p.meets_domain i; obtain ⟨y, j⟩ := b.source_iff.mpr m; exact ⟨y, ((p.quotients_eq_iff_accesses t _).2 (Or.inl ⟨z, d, j⟩)).symm⟩
+  obtain ⟨z, d, m⟩ := p.meets_domain i; obtain ⟨y, j⟩ := b.source_iff.mpr m; exact ⟨y,
+    ((p.quotients_eq_iff_accesses t _).2 (Or.inl ⟨z, d, j⟩)).symm⟩
 
 omit [CompactSpace Y] in
-theorem singular_subset : nonsingletonFibers p.ambientQuotient ⊆ nonsingletonFibers p.modelQuotient := by
+theorem singular_subset : nonsingletonFibers p.ambientQuotient ⊆ nonsingletonFibers
+  p.modelQuotient := by
   rintro z ⟨x, y, h, k, e⟩; obtain ⟨z, rfl⟩ := p.decomposition.surj z
   by_contra d
-  exact e (b.unique_right (p.mem_graph_of_unique (mt (p.singular_iff z).2 d) h.symm) (p.mem_graph_of_unique (mt (p.singular_iff z).2 d) k.symm))
+  exact e (b.unique_right (p.mem_graph_of_unique (mt (p.singular_iff z).2 d) h.symm)
+    (p.mem_graph_of_unique (mt (p.singular_iff z).2 d) k.symm))
 
 omit [SimplyConnectedSpace U] [LocallyPathConnectedSpace U] [CompactSpace Y] in
 theorem nowhereDense_singular : IsNowhereDense (nonsingletonFibers p.modelQuotient) := by
@@ -186,14 +199,18 @@ theorem nowhereDense_singular : IsNowhereDense (nonsingletonFibers p.modelQuotie
   have g : p.modelQuotient '' T = nonsingletonFibers p.modelQuotient := by
     ext x; constructor
     · rintro ⟨y, h, rfl⟩; exact (p.singular_iff y).2 h
-    intro h; obtain ⟨y, e⟩ := p.decomposition.surj x; exact ⟨y, (p.singular_iff y).1 ((show x = p.modelQuotient y from e.symm) ▸ h), e⟩
+    intro h; obtain ⟨y, e⟩ := p.decomposition.surj x; exact ⟨y, (p.singular_iff y).1 ((show x
+      = p.modelQuotient y from e.symm) ▸ h), e⟩
   rw [isNowhereDense_iff_forall_notMem_nhds]
   intro x h k; obtain ⟨y, f, rfl⟩ := subset_of_eq g.symm h; obtain ⟨i, j⟩ := mem_iUnion.mp f
   obtain ⟨a, f, F⟩ := p.meets_exterior_closure i
   have v := (p.index_pair j).2 f
-  obtain ⟨z, d, m⟩ := mem_closure_iff_nhds.mp F (p.modelQuotient ⁻¹' closure (nonsingletonFibers p.modelQuotient))
-    (p.decomposition.cont.continuousAt.preimage_mem_nhds ((show p.decomposition.q y = p.decomposition.q a from v.symm) ▸ k))
-  have t : p.modelQuotient z ∈ closure (p.modelQuotient '' T) := g.symm ▸ (show p.modelQuotient z ∈ closure (nonsingletonFibers p.modelQuotient) from d)
+  obtain ⟨z, d, m⟩ := mem_closure_iff_nhds.mp F (p.modelQuotient ⁻¹' closure (nonsingletonFibers
+    p.modelQuotient))
+    (p.decomposition.cont.continuousAt.preimage_mem_nhds ((show p.decomposition.q y
+      = p.decomposition.q a from v.symm) ▸ k))
+  have t : p.modelQuotient z ∈ closure (p.modelQuotient '' T) :=
+    g.symm ▸ (show p.modelQuotient z ∈ closure (nonsingletonFibers p.modelQuotient) from d)
   obtain ⟨w, c, e⟩ := (p.decomposition.cont.isClosedMap.closure_image_subset T) t
   obtain rfl : w = z := ((p.decomposition.eq w z).1 e).resolve_right (fun ⟨i, t, u⟩ => m
     (subset_closure (mem_iUnion.mpr ⟨i, u⟩)))
@@ -212,14 +229,16 @@ theorem exists_relative_approximation (n : ℕ) (bX : Set X) (bY : Set Y) (v : B
   have H x (h : x ∈ R) : x ∉ ⋃ i, A i := disjoint_left.mp l h
   have C : Disjoint (nonsingletonFibers p.modelQuotient) S := disjoint_right.mpr (by
     rintro y ⟨x, r, rfl⟩ k; exact H x r ((p.singular_iff x).1 k))
-  have W : ApproximableByHomeomorphisms p.modelQuotient S := squeezes_shrink p.decomposition.projection_size p.decomposition.cont p.decomposition.surj
+  have W : ApproximableByHomeomorphisms p.modelQuotient S := squeezes_shrink
+    p.decomposition.projection_size p.decomposition.cont p.decomposition.surj
     (fun u h => by
       obtain ⟨x, rfl⟩ := p.decomposition.surj u
       obtain ⟨i, k⟩ := mem_iUnion.mp ((p.singular_iff x).1 h)
       rw [p.decomposition.fiber_eq k]; exact p.shrinkable i)
     (K := S) (c.isCompact.image p.decomposition.cont).isClosed
     C
-  have L (x) (h : x ∈ R) : x ∈ G := Classical.byContradiction (fun t => H x h (p.cover_complement t))
+  have L (x) (h : x ∈ R) : x ∈ G := Classical.byContradiction (fun t =>
+    H x h (p.cover_complement t))
   let bZ := p.modelQuotient '' bX
   let N (x : X×Y) := dist (p.modelQuotient x.1) (p.ambientQuotient x.2)
   have D (x) (h : x ∈ bX) : p.modelQuotient x ∈ S := mem_image_of_mem p.modelQuotient (i h)
@@ -244,7 +263,8 @@ theorem exists_relative_approximation (n : ℕ) (bX : Set X) (bY : Set Y) (v : B
       intro x; obtain ⟨z, u⟩ := b.target_iff.mpr (g x); exact ⟨z, (a u).2 x, p.quotients_agree u⟩
     null_fibers := p.null_fibers
     nowhereDense := IsNowhereDense.mono p.singular_subset p.nowhereDense_singular }
-  obtain ⟨t, M, m'⟩ := ball_to_ball w U' Q' (K := S) (c.isCompact.image p.decomposition.cont).isClosed
+  obtain ⟨t, M, m'⟩ := ball_to_ball w U' Q' (K := S) (c.isCompact.image
+    p.decomposition.cont).isClosed
     (C.mono_left p.singular_subset) (ε/2) (half_pos q)
   let T := k.trans t.symm
   have f (x) : t (T x) = k x := t.apply_symm_apply (k x)
@@ -258,7 +278,8 @@ theorem exists_relative_approximation (n : ℕ) (bX : Set X) (bY : Set Y) (v : B
   obtain ⟨y, e⟩ := p.surjective_ambientQuotient (p.modelQuotient x)
   have d : p.modelQuotient x ∈ S := mem_image_of_mem p.modelQuotient r
   have e' : Q'.q y = p.modelQuotient x := e
-  exact p.mem_graph_of_unique (H x r) ((show y = T x from t.injective (((M _ (e'.symm ▸ d)).trans e').trans
+  exact p.mem_graph_of_unique (H x r) ((show y = T x from t.injective (((M _ (e'.symm ▸
+    d)).trans e').trans
     ((f x).trans (E x d)).symm)) ▸ e.symm)
 end ApproximationData
 end
@@ -266,4 +287,4 @@ end GeometricTopology.NestedDecomposition
 
 end
 
-end OAI
+end ExoticFourSphere

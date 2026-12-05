@@ -16,11 +16,9 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.Space
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.Background
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 
-namespace OAI
-
 /-! Cigar equation compatibility. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -31,7 +29,8 @@ open scoped Yamabe.NormedInstances
 open Boundary.Collar
 
 theorem equation_alpha (p : Slope) :
-    (equation p).rotationConnection = Solder.leviCivita (1 : Bundle DiskBundle SO4) (coframe p) := by
+    (equation p).rotationConnection = Solder.leviCivita (1 : Bundle DiskBundle SO4) (coframe p)
+      := by
   exact (curvature_identities.lc p).symm
 
 theorem equation_ordinary (p : Slope) :
@@ -59,7 +58,8 @@ theorem rot_B (p : Slope) (t : TorusAngles) :
     (framedSpinBundle p t).rotationBundle = framedTangentBundle p := by
   exact push_B_rot p t
 
-theorem collar_compatible {p : Slope} {t : TorusAngles} (h : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z) :
+theorem collar_compatible {p : Slope} {t : TorusAngles} (h : DiagonalTorus.gauge t.diag ^ p.nat
+  = GaugeGroup.z) :
     CollarCompatible (tube p) (framedSpinBundle p t) (equation p) := by
   refine ⟨tube_identities.good p, ok_B h, ?_, ?_⟩
   · rw [← FramedBundle.bundle_rotationBundle, rot_B]
@@ -71,4 +71,4 @@ end Yamabe.TorusCap.DiskBundle
 
 end
 end
-end OAI
+end ExoticFourSphere

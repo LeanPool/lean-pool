@@ -7,15 +7,14 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.PerturbCaps
 
-namespace OAI
+/-! Simultaneous separation. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Simultaneous separation. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -23,15 +22,18 @@ lemma trim_pair
    {P:ℂ× ℂ→Prop}(h:∀x∈unitCircleSet,∀ y∈unitCircleSet, ∀ᶠz in 𝓝 (x,y),P z):
    ∀ᶠr:ℝ in 𝓝 1,∀u∈closedUnitAnnulus r,∀v∈closedUnitAnnulus r,P (u,v):=by
  obtain ⟨a, e, c⟩ := Metric.eventually_nhds_iff.mp <|
-    (isCompact_closedUnitDisk.prod isCompact_closedUnitDisk).eventually_forall_fiber ((continuous_fst.norm.add continuous_snd.norm).continuousOn)
+    (isCompact_closedUnitDisk.prod isCompact_closedUnitDisk).eventually_forall_fiber
+      ((continuous_fst.norm.add continuous_snd.norm).continuousOn)
        (p := P) (y := 2)
         (by
           rintro ⟨x, y⟩ ⟨i, j⟩ k; dsimp at k
-          refine (h _ (mem_unitCircleSet.mpr ?_) _ (mem_unitCircleSet.mpr ?_)).filter_mono nhdsWithin_le_nhds
+          refine (h _ (mem_unitCircleSet.mpr ?_) _ (mem_unitCircleSet.mpr ?_)).filter_mono
+            nhdsWithin_le_nhds
           all_goals linarith[mem_closedUnitDisk_iff.mp i, mem_closedUnitDisk_iff.mp j])
  filter_upwards [lt_mem_nhds <| sub_lt_self (1 : ℝ) (half_pos e)] with r i z w x y
  exact c (show dist (‖z‖+‖x‖) 2 < a by rw[Real.dist_eq, abs_lt]; constructor <;>
-       linarith [w.1, w.2, y.1, y.2]) _ ⟨mem_closedUnitDisk_iff.mpr w.2, mem_closedUnitDisk_iff.mpr y.2⟩ rfl
+       linarith [w.1, w.2, y.1, y.2]) _ ⟨mem_closedUnitDisk_iff.mpr w.2,
+         mem_closedUnitDisk_iff.mpr y.2⟩ rfl
 
 lemma HasBoundaryModel.close {g : FramedCircle} {V : Set complexTwoSpace}
     (h : HasBoundaryModel g V) :
@@ -51,7 +53,8 @@ lemma FramedCircle.diffeoOn_close (g : FramedCircle) :
   exact (eventually_zeroSlice_subset <| o.mem_nhdsSet.mpr i).mono fun _ d => p.mono d
 
 lemma FramedCircle.inj_close (g : FramedCircle) :
-    ∀ᶠr:ℝ in 𝓝 1,InjOn (diskMap g.chart) (closedUnitAnnulus r):= g.diffeoOn_close.mono fun _ p a i b j e=>
+    ∀ᶠr:ℝ in 𝓝 1,InjOn (diskMap g.chart) (closedUnitAnnulus r):=
+      g.diffeoOn_close.mono fun _ p a i b j e=>
    congr_arg Prod.fst <| @p.injOn (a, 0) ⟨i, rfl⟩ (b, 0) ⟨j, rfl⟩ e
 
 lemma FramedCircle.open_close (g : FramedCircle) {U : Set complexTwoSpace}
@@ -61,9 +64,11 @@ lemma FramedCircle.open_close (g : FramedCircle) {U : Set complexTwoSpace}
          (g.diffeoOn.smoothAt _ m).continuousAt
           (mem_nhdsSet_iff_forall.mp u _ (mem_image_of_mem _ m)))
 lemma SameBoundaryGerm.close {f g : ambientSelfMap} (h : SameBoundaryGerm f g) :
-   ∀ᶠr:ℝ in 𝓝 1, EqOn (diskMap f) (diskMap g) (closedUnitAnnulus r):= (eventually_zeroSlice_subset h).mono fun _ p _ m=>p ⟨m,mem_singleton 0⟩
+   ∀ᶠr:ℝ in 𝓝 1, EqOn (diskMap f) (diskMap g) (closedUnitAnnulus r):=
+     (eventually_zeroSlice_subset h).mono fun _ p _ m=>p ⟨m,mem_singleton 0⟩
 
-variable {J : Type}[Finite J] {z : J → FramedCircle} {d : J → ambientSelfMap} {V : Set complexTwoSpace}
+variable {J : Type}[Finite J] {z : J → FramedCircle} {d : J → ambientSelfMap} {V
+  : Set complexTwoSpace}
 
 /-- Caps headed immediately into V from outside have disjoint short collars in V. -/
 lemma intact_eventually
@@ -95,4 +100,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,13 +9,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.FramedCaps
 
 /-! Smooth plane maps with positive orientation. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -57,7 +56,8 @@ lemma det_convex_combination_pos (u : 0 < A.det) (v : 0 < B.det)
  have e:a•A+b•B= ((a • (1:ℂ→L[ℝ] ℂ)) + b•d) ∘L A:=ContinuousLinearMap.ext fun _=>by
     simp [d, m.inverse_apply_self]
  have l := iso_det.mpr j.ne'
- rw[e,←detSign_one_iff_det_pos (l.comp m), detSign_comp l m, (detSign_one_iff_det_pos l).mpr j, (detSign_one_iff_det_pos m).mpr u, mul_one]
+ rw[e,←detSign_one_iff_det_pos (l.comp m), detSign_comp l m, (detSign_one_iff_det_pos l).mpr j,
+   (detSign_one_iff_det_pos m).mpr u, mul_one]
 
 end
 
@@ -78,10 +78,12 @@ lemma PositiveThickening.positiveThickening_near
 lemma positiveThickening_exists (bX : Orientation X ℂ)
     (a : ImmersionAt f x) :∃ j, PositiveThickening bX f j x := by
  obtain ⟨j, h⟩ := immersionAt_thickening a ℂ (by simp [bX.height x])
- obtain ⟨m, r, s⟩ := exists_plane_isomorphism_of_sign (orientationSign (bX.prod (.std _)) (.std _) j (x, 0))
+ obtain ⟨m, r, s⟩ := exists_plane_isomorphism_of_sign (orientationSign (bX.prod (.std _)) (.std
+   _) j (x, 0))
  have p := h.tilt (SmoothAt.const x m) r
  refine ⟨_, p,?_⟩
- erw [orientationSign_frameTransition _ _ p h, h.frameTransition_changeNormalFrame, s, Int.units_mul_self]
+ erw [orientationSign_frameTransition _ _ p h, h.frameTransition_changeNormalFrame, s,
+   Int.units_mul_self]
 
 lemma PositiveThickening.transition_sign_eq_one (h : PositiveThickening bX f j x)
     (t : PositiveThickening bX f k x) : detSign (frameTransition j k x) = 1 := by
@@ -100,7 +102,8 @@ lemma positiveCoframes_agree {v : complexTwoSpace} {d : normalCovectors}
      d (verticalDifferential j x (normalCoordinate j x w)) = d w := by
  obtain ⟨u, z, e⟩ := t.span w
  erw [tangentProjection_apply_vector (f x) w] at e
- rw[e, map_add, map_add d, t.normalCoordinate_base, a.2.1 u, t.normalCoordinate_verticalDifferential, zero_add, zero_add]
+ rw[e, map_add, map_add d, t.normalCoordinate_base, a.2.1 u,
+   t.normalCoordinate_verticalDifferential, zero_add, zero_add]
 
 lemma positiveCoframes_convex {v : complexTwoSpace} : Convex ℝ (positiveCoframes bX f x v) := by
  intro d m e n α β a w i
@@ -108,20 +111,24 @@ lemma positiveCoframes_convex {v : complexTwoSpace} : Convex ℝ (positiveCofram
           fun j t =>?_⟩
  · intro z; rw[add_apply, smul_apply, smul_apply, m.2.1, n.2.1, smul_zero, smul_zero, add_zero]
  exact det_convex_combination_pos (m.2.2 _ t) (n.2.2 _ t) (normalCoordinate j x v)
-       ((positiveCoframes_agree m t.1 v).trans m.1) ((positiveCoframes_agree n t.1 v).trans n.1) a w i
+       ((positiveCoframes_agree m t.1 v).trans m.1) ((positiveCoframes_agree n t.1 v).trans n.1)
+         a w i
 
-def coframeCorrection (j : X× ℂ → complexTwoSpace) (x : X) (v : complexTwoSpace) : normalCovectors :=
+def coframeCorrection (j : X× ℂ → complexTwoSpace) (x : X) (v : complexTwoSpace)
+  : normalCovectors :=
    ContinuousLinearMap.mul ℝ ℂ (normalCoordinate j x v)⁻¹ ∘L normalCoordinate j x
 lemma coframeCorrection_mem_positiveCoframes {v : complexTwoSpace} (a : PositiveThickening bX f j x)
     (m : normalCoordinate j x v ≠ 0) : coframeCorrection j x v ∈ positiveCoframes bX f x v := by
  refine ⟨inv_mul_cancel₀ m,?_,?_⟩
- · intro z; rw [coframeCorrection, ContinuousLinearMap.comp_apply, a.1.normalCoordinate_base, map_zero]
+ · intro z; rw [coframeCorrection, ContinuousLinearMap.comp_apply, a.1.normalCoordinate_base,
+   map_zero]
  intro k t
  let p := det_inv_mul_pos m
  let i := iso_det.mpr p.ne'
  have h := t.1.invert a.1
  change 0< (((ContinuousLinearMap.mul ℝ ℂ (normalCoordinate j x v)⁻¹) ∘L frameTransition k j x).det)
- erw [←detSign_one_iff_det_pos (i.comp h), detSign_comp i h, (detSign_one_iff_det_pos i).mpr p, t.transition_sign_eq_one a, one_mul]
+ erw [←detSign_one_iff_det_pos (i.comp h), detSign_comp i h, (detSign_one_iff_det_pos i).mpr p,
+   t.transition_sign_eq_one a, one_mul]
 
 variable (b:Orientation X ℂ) {K:Set complexTwoSpace}{M:X→complexTwoSpace→L[ℝ] complexTwoSpace}
     (m :∀ x, NormalProjection (M x) f x)
@@ -131,7 +138,8 @@ lemma exists_positive_coframe (k : IsCompact K)
     {R : complexTwoSpace → X} {T : complexTwoSpace → complexTwoSpace}
     (a :∀ y ∈ K, SmoothAt R y) (s :∀ y ∈ K, SmoothAt T y)
     (u :∀ y ∈ K, M (R y) (T y) ≠ 0) :
-    ∃ d : complexTwoSpace → normalCovectors, (∀ y, SmoothAt d y) ∧ ∀ y ∈ K, d y ∈ positiveCoframes b f (R y) (T y) := by
+    ∃ d : complexTwoSpace → normalCovectors, (∀ y, SmoothAt d y) ∧ ∀ y ∈ K,
+      d y ∈ positiveCoframes b f (R y) (T y) := by
  refine exists_smooth_selection k (fun _ _ => positiveCoframes_convex) fun y i =>?_
  obtain ⟨j, t⟩ := positiveThickening_exists b (m (R y)).immersionAt
  let v z := normalCoordinate j (R z) (T z)
@@ -140,18 +148,22 @@ lemma exists_positive_coframe (k : IsCompact K)
  have h : v y ≠ 0 := by
     obtain ⟨x, z, e⟩ := t.1.span (T y)
     erw[tangentProjection_apply_vector (f (R y)) (T y)] at e
-    unfold v; erw[e, map_add, t.1.normalCoordinate_base, t.1.normalCoordinate_verticalDifferential, zero_add]
+    unfold v; erw[e, map_add, t.1.normalCoordinate_base,
+      t.1.normalCoordinate_verticalDifferential, zero_add]
     intro d
     apply u y i
     erw[e, d, map_zero, add_zero, (m _).annihilatesDifferential]
  have l : SmoothAt v y := by unfold v; fun_prop
 
  refine ⟨fun z => coframeCorrection j (R z) (T z),?_, Eventually.filter_mono nhdsWithin_le_nhds ?_⟩
- · unfold coframeCorrection; change SmoothAt (fun z=>ContinuousLinearMap.mul ℝ ℂ (v z)⁻¹ ∘L normalCoordinate j (R z)) y; fun_prop
- filter_upwards[a.continuousAt.eventually t.positiveThickening_near, l.continuousAt.eventually_ne h] with z i j using coframeCorrection_mem_positiveCoframes i j
+ · unfold coframeCorrection; change SmoothAt (fun z=>ContinuousLinearMap.mul ℝ ℂ (v z)⁻¹ ∘L
+   normalCoordinate j (R z)) y; fun_prop
+ filter_upwards[a.continuousAt.eventually t.positiveThickening_near,
+   l.continuousAt.eventually_ne h] with z i j using coframeCorrection_mem_positiveCoframes i j
 
 abbrev ProjectedFrame := ℂ→L[ℝ] complexTwoSpace
-structure NormalFrame (m:complexTwoSpace→L[ℝ] complexTwoSpace)(d:normalCovectors)(n:ProjectedFrame) :Prop where
+structure NormalFrame (m:complexTwoSpace→L[ℝ]
+  complexTwoSpace)(d:normalCovectors)(n:ProjectedFrame) :Prop where
  leftInverse :∀ z, d (n z) = z
  projection_eq :∀ w, n (d w) = m w
 
@@ -162,7 +174,8 @@ lemma normalFrame_convex {p:complexTwoSpace→L[ℝ] complexTwoSpace}{d:normalCo
  exact ⟨fun y => by
    rw [add_apply, smul_apply, smul_apply, map_add, map_smul, map_smul, i.leftInverse, j.leftInverse,
        ←add_smul, h, one_smul],
-        fun y => by rw [add_apply, smul_apply, smul_apply, i.projection_eq, j.projection_eq,←add_smul, h, one_smul]⟩
+        fun y => by rw [add_apply, smul_apply, smul_apply, i.projection_eq,
+          j.projection_eq,←add_smul, h, one_smul]⟩
 
 def correctedVerticalFrame (p:complexTwoSpace→L[ℝ] complexTwoSpace) (d:normalCovectors)
     (j:X× ℂ→complexTwoSpace) (x:X):ProjectedFrame:=
@@ -195,7 +208,8 @@ lemma exists_smooth_normal_frame (k : IsCompact K)
     {R : complexTwoSpace → X} {T : complexTwoSpace → complexTwoSpace}
     (a :∀ y ∈ K, SmoothAt R y) (s :∀ y ∈ K, SmoothAt T y)
     (u :∀ y ∈ K, M (R y) (T y) ≠ 0) :
-    ∃ d : complexTwoSpace → normalCovectors,∃ n : complexTwoSpace → ProjectedFrame, (∀ y, SmoothAt d y) ∧ (∀ y, SmoothAt n y) ∧
+    ∃ d : complexTwoSpace → normalCovectors,∃ n : complexTwoSpace → ProjectedFrame, (∀ y,
+      SmoothAt d y) ∧ (∀ y, SmoothAt n y) ∧
        ∀ y ∈ K, NormalFrame (M (R y)) (d y) (n y) := by
  obtain ⟨d, p, q⟩ := exists_positive_coframe b m k a s u
  suffices h :∀ y ∈ K,∃ g : complexTwoSpace → ProjectedFrame, SmoothAt g y ∧
@@ -210,7 +224,8 @@ lemma exists_smooth_normal_frame (k : IsCompact K)
    have := t.1.smoothAt.verticalDifferential_smoothAt
    have := a _ i
    unfold correctedVerticalFrame; fun_prop
- filter_upwards [self_mem_nhdsWithin, (a y i).continuousAt.continuousWithinAt.eventually t.positiveThickening_near]
+ filter_upwards [self_mem_nhdsWithin, (a y i).continuousAt.continuousWithinAt.eventually
+   t.positiveThickening_near]
     with z k l using positiveCoframes_correctedVerticalFrame b m (q z k) l
 
 end DifferentialTopology.Handles
@@ -219,4 +234,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

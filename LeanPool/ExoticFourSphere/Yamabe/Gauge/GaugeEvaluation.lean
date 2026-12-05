@@ -10,14 +10,14 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinGaugeAdjoint
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Adjoint
 
-namespace OAI
-
 /-!
 # Evaluation and restriction of Sobolev gauges
 
 Smooth gauges define Sobolev gauges of every admissible order. Restriction
 to a lower order and evaluation at a point respect the group operations.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -53,7 +53,8 @@ theorem lower_injective {l : ℕ} [HighOrder l] (h : l ≤ m) :
   apply val_injective
   simpa only [val_lower] using congrArg val hh
 
-@[simp] theorem dLie_lower {l : ℕ} [HighOrder l] (h : l ≤ m) (ξ : Lie (SobolevGaugeGroup B m)) (x : X) :
+@[simp] theorem dLie_lower {l : ℕ} [HighOrder l] (h : l ≤ m) (ξ : Lie (SobolevGaugeGroup B m))
+  (x : X) :
     (lower B m l h).dLie ξ x = ξ x := by
   have he : (eval x).comp (lower B m l h) = eval x :=
     SmoothGroupHom.ext fun g => congrFun (val_lower h g) x
@@ -67,7 +68,8 @@ theorem compact_dLie_lower (B : Bundle X SpinGaugeGroup) [Fact (B.Regular ⊤)] 
 
 omit [Domain X] [CompactSpace X] [Fact (B.Regular ⊤)] [HighOrder m] in
 private theorem vert_id (g : SobolevGaugeGroup B m) (x : X) :
-    SpinGaugeGroup.gauge (SpinGaugeGroup.vert (g x)) = g x := by simp [SpinGaugeGroup.gauge_vert, g.rot]
+    SpinGaugeGroup.gauge (SpinGaugeGroup.vert (g x)) = g x := by simp
+      [SpinGaugeGroup.gauge_vert, g.rot]
 
 /-- Evaluation homomorphism, landing in `Monopole.GaugeGroup`. -/
 def gaugeEvaluation (x : X) : SobolevGaugeGroup B m →G Monopole.GaugeGroup where
@@ -85,7 +87,8 @@ def gaugeEvaluation (x : X) : SobolevGaugeGroup B m →G Monopole.GaugeGroup whe
   have he : SpinGaugeGroup.gauge.comp (gaugeEvaluation (B := B) (m := m) x) = eval x :=
     SmoothGroupHom.ext fun g => gauge_gaugeEvaluation x g
   have := congrArg (fun f => SmoothGroupHom.dLie f ξ) he
-  rw [SmoothGroupHom.dLie_comp, ContinuousLinearMap.comp_apply, SpinGaugeGroup.dLie_gauge, dLie_eval] at this
+  rw [SmoothGroupHom.dLie_comp, ContinuousLinearMap.comp_apply, SpinGaugeGroup.dLie_gauge,
+    dLie_eval] at this
   exact congrArg Prod.snd this
 
 @[simp] theorem Ad_apply (g : SobolevGaugeGroup B m) (ξ : Lie (SobolevGaugeGroup B m)) (x : X) :
@@ -127,4 +130,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -5,6 +5,7 @@ Authors: OpenAI
 -/
 module
 
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ArcTorus.Tube
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ArcTorus.RestorationBand
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ArcTorus.TwistTransferData
@@ -17,8 +18,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Surgery.ProductGeometry.SurfaceCollar
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframePairIdentities
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframeLineIdentities
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.CalibrationPoint
-
-namespace OAI
 
 /-!
 Identification of the metric on the arc tube. Pull the claimed equality
@@ -37,7 +36,7 @@ the geometry by descent from blockManifold followed by PostBand. This leaves a
 direct product computation in Fermi charts.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Surgery.ArcTorus.TubeCharts
@@ -52,13 +51,15 @@ private def collarAndSeam (z : ChartDomain) : CollarProduct := (z.2, Pants.seamC
 
 private lemma saCollarAndSeamChart {z : ChartDomain} (hz : z.1 ∈ Pants.seamDomain) :
     SmoothAt 1 collarAndSeam z :=
-  smoothAt_snd.prodMk (((Pants.seamChart_invLocalDiffeomorphismAt 0 hz).smoothAt.of_le le_top).comp smoothAt_fst)
+  smoothAt_snd.prodMk (((Pants.seamChart_invLocalDiffeomorphismAt 0 hz).smoothAt.of_le
+    le_top).comp smoothAt_fst)
 
 private lemma diffCollarAndSeamChart {z : ChartDomain} (hz : z.1 ∈ Pants.seamDomain) :
     diff collarAndSeam z =
     (ContinuousLinearEquiv.prodComm ℝ P P).toContinuousLinearMap ∘L
       ((diff (Pants.seamChart 0) z.1).prodMap (ContinuousLinearMap.id ℝ P)) := by
-  have h : SmoothAt 1 (Pants.seamChart 0) z.1 := (Pants.seamChart_invLocalDiffeomorphismAt 0 hz).smoothAt.of_le le_top
+  have h : SmoothAt 1 (Pants.seamChart 0) z.1 := (Pants.seamChart_invLocalDiffeomorphismAt 0
+    hz).smoothAt.of_le le_top
   change diff (fun z => (z.2, (Pants.seamChart 0 ∘ Prod.fst) z)) z = _
   rw [diff_prodMk smoothAt_snd (h.comp smoothAt_fst), diff_comp h smoothAt_fst,
     diff_prod1, diff_prod2]
@@ -69,15 +70,19 @@ private abbrev joint (z : ChartDomain) : CalibrationClass (P × P) :=
 
 private lemma pullCollarAndSeamChart {z : ChartDomain} (hz : z.1 ∈ Pants.seamDomain) :
     CalibrationClass.pull (diff collarAndSeam z)
-      ((cusp (collarAndSeam z).1.1).prod (pantsHyper (collarAndSeam z).2)).forgetSign = joint z := by
+      ((cusp (collarAndSeam z).1.1).prod (pantsHyper (collarAndSeam z).2)).forgetSign = joint z
+        := by
   rw [← SignedCalibration.forgetSign_pull, diffCollarAndSeamChart hz, SignedCalibration.pull_comp,
-      SurfaceCalibration.pull_prod_swap, SurfaceCalibration.pull_prodMap, SurfaceCalibration.pull_id]
+      SurfaceCalibration.pull_prod_swap, SurfaceCalibration.pull_prodMap,
+        SurfaceCalibration.pull_id]
   dsimp only [collarAndSeam]
   rw [pantsHyper_seamChart _ hz]
 
 private lemma pullToTubeCoordinates (b : Bool) (z : ChartDomain) :
-    CalibrationClass.pull (diff (toTubeCoordinates b) z) (Twist.base Klein.C (toTubeCoordinates b z)) = joint z := by
-  rw [Twist.base, ← SignedCalibration.forgetSign_pull, diffToTubeCoordinates, SurfaceCalibration.pull_prodMap,
+    CalibrationClass.pull (diff (toTubeCoordinates b) z) (Twist.base Klein.C (toTubeCoordinates
+      b z)) = joint z := by
+  rw [Twist.base, ← SignedCalibration.forgetSign_pull, diffToTubeCoordinates,
+    SurfaceCalibration.pull_prodMap,
     SurfaceCalibration.pull_id]
   cases b
   · rw [ite_eq_right Bool.false_ne_true, SurfaceCalibration.pull_id]
@@ -85,7 +90,8 @@ private lemma pullToTubeCoordinates (b : Bool) (z : ChartDomain) :
   · rw [ite_eq_left rfl]
     dsimp only [toTubeCoordinates]
     rw [hyper_symm _ (σ := 1) (Or.inl rfl)
-        (L := -ContinuousLinearMap.id ℝ P) (by intro v; ext <;> simp), SurfaceCalibration.signed_one]
+        (L := -ContinuousLinearMap.id ℝ P) (by intro v; ext <;> simp),
+          SurfaceCalibration.signed_one]
 
 private lemma commutePoint (b : Bool) {z : ChartDomain}
     (hz : toTubeCoordinates b z ∈ zone) (hs : |z.1.2| ≤ 1/4) :
@@ -105,8 +111,10 @@ private lemma pullBridge (b : Bool) {z : ChartDomain}
     (hz : toTubeCoordinates b z ∈ zone) (hs : |z.1.2| ≤ 1/4)
     (hd : z.1 ∈ Pants.seamDomain) (hc : xMap b (collarAndSeam z) ∈ core)
     (u : blockManifold → CalibrationClass (TangentFiber blockManifold)) :
-    CalibrationClass.pull (diff (toTubeCoordinates b) z) (CalibrationClass.pullField tube u (toTubeCoordinates b z)) =
-      CalibrationClass.pull (diff collarAndSeam z) (CalibrationClass.pull (diff (xMap b) (collarAndSeam z))
+    CalibrationClass.pull (diff (toTubeCoordinates b) z) (CalibrationClass.pullField tube u
+      (toTubeCoordinates b z)) =
+      CalibrationClass.pull (diff collarAndSeam z) (CalibrationClass.pull (diff (xMap b)
+        (collarAndSeam z))
         (CalibrationClass.pullField blockMap u (xMap b (collarAndSeam z)))) := by
   have huw : |(collarAndSeam z).1.1| < Klein.width :=
     ((toTubeCoordinates_tubeDomain b z).mp hz).2.trans tube_spec.small
@@ -114,13 +122,16 @@ private lemma pullBridge (b : Bool) {z : ChartDomain}
     cases b
     · exact (localDiffeomorphismAt_secondMap _ huw).smoothAt.of_le le_top
     · exact (localDiffeomorphismAt_firstMap _ huw).smoothAt.of_le le_top
-  have hsm : SmoothAt 1 blockMap ((xMap b ∘ collarAndSeam) z) := (localDiffeomorphismAt_blockMap hc).smoothAt.of_le le_top
+  have hsm : SmoothAt 1 blockMap ((xMap b ∘ collarAndSeam) z) :=
+    (localDiffeomorphismAt_blockMap hc).smoothAt.of_le le_top
   have he := commutePoint b hz hs
   have he' : tube (toTubeCoordinates b z) = blockMap (xMap b (collarAndSeam z)) := he.eq_of_nhds
   unfold CalibrationClass.pullField
   rw [he', ← CalibrationClass.pull_comp,
-      ← diff_comp ((tube_spec.la hz).smoothAt.of_le le_top) ((laToTubeCoordinates _ _).smoothAt.of_le le_top),
-      diff_congr he, diff_comp hsm (hsx.comp (saCollarAndSeamChart hd)), diff_comp hsx (saCollarAndSeamChart hd),
+      ← diff_comp ((tube_spec.la hz).smoothAt.of_le le_top) ((laToTubeCoordinates _
+        _).smoothAt.of_le le_top),
+      diff_congr he, diff_comp hsm (hsx.comp (saCollarAndSeamChart hd)),
+        diff_comp hsx (saCollarAndSeamChart hd),
       CalibrationClass.pull_comp, CalibrationClass.pull_comp]
   rfl
 
@@ -135,9 +146,11 @@ open scoped Yamabe.NormedInstances
 
 /-- On the tube, the descended calibration agrees with the model of the twist. -/
 public theorem PostBand.model
-    {S R : ℝ} {w : ℝ → BlockPoint → SignedCalibration (TangentFiber BlockPoint)} {v : ℝ → blockManifold → CalibrationClass (TangentFiber blockManifold)}
+    {S R : ℝ} {w : ℝ → BlockPoint → SignedCalibration (TangentFiber BlockPoint)} {v : ℝ →
+      blockManifold → CalibrationClass (TangentFiber blockManifold)}
     (h : PostBand S R w) (hv : Descends w v) (D : ℝ) :
-    Set.EqOn (CalibrationClass.pullField tube (v D)) (Twist.base Klein.C) (Twist.zone radius S R) := by
+    Set.EqOn (CalibrationClass.pullField tube (v D)) (Twist.base Klein.C) (Twist.zone radius S
+      R) := by
   intro x hx
   obtain ⟨b, z, rfl, hs⟩ := exists_toTubeCoordinates x
   obtain ⟨hp, hu⟩ := (toTubeCoordinates_tubeDomain b z).mp hx.1
@@ -157,9 +170,10 @@ public theorem PostBand.model
     (hv _ hc).self_of_nhds D
   apply CalibrationClass.pull_injective (toTubeCoordinatesInvertible b z)
   rw [pullToTubeCoordinates, pullBridge b hx.1 hs hd hc, he,
-    ← SignedCalibration.forgetSign_pull (L := diff (xMap b) _), h D b _ hz hdc hdb, pullCollarAndSeamChart hd]
+    ← SignedCalibration.forgetSign_pull (L := diff (xMap b) _), h D b _ hz hdc hdb,
+      pullCollarAndSeamChart hd]
 
 end Yamabe.Surgery.ArcTorus
 
 end
-end OAI
+end ExoticFourSphere

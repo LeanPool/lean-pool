@@ -28,8 +28,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Local
 
-namespace OAI
-
 /-!
 # Islands selected by marking
 
@@ -39,11 +37,12 @@ namespace OAI
   using the holonomy window hypothesis.
 -/
 
+namespace ExoticFourSphere
+
 namespace Yamabe.TorusCap.Marking.LocalDegree
 
 open Yamabe.Manifolds Yamabe.Monopole Yamabe.Clutching.MarkedFillings Yamabe.Fredholm Filter
 open scoped Yamabe.NormedInstances Topology unitInterval
-set_option autoImplicit false
 
 section Lie
 
@@ -87,7 +86,8 @@ section
 venues D F
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [Model X E] [MeasurableSpace
-    X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+    X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+      [Unparameterized X]
     [RegularModel X ⊤] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [Model D F]
     [MeasurableSpace D] [T2Space D] [SecondCountableTopology D] [LocallyCompactSpace D]
     [BorelSpace D] [Unparameterized D] [RegularModel D ⊤] in
@@ -122,7 +122,8 @@ variable [CompactSpace X] {p : Slope} {t : TorusAngles} {j : DiskBundle → X} {
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [CompactSpace X] in
 theorem conv_act {ι : Type} {l : Filter ι}
-    {c : ι → Configuration X} {d : Configuration X} {B' : Bundle X SpinGaugeGroup} {g : X → SpinGaugeGroup}
+    {c : ι → Configuration X} {d : Configuration X} {B' : Bundle X SpinGaugeGroup} {g : X →
+      SpinGaugeGroup}
     (hB : B.Regular ⊤) (hB' : B'.Regular ⊤) (hg : B.SmoothBundleMap B' ⊤ g)
     (h : B.ConfigConverges l ⊤ c d) :
     B'.ConfigConverges l ⊤ (fun i => B.act B' g (c i)) (B.act B' g d) :=
@@ -137,7 +138,8 @@ theorem conv_restrict {ι : Type} {l : Filter ι} {c : ι → Configuration X} {
   conv_act (hB.pull hj) Bundle.regular_one hv.sm (h.pull hB hj)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] in
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace
+      X] in
 theorem conv_congr {ι : Type} {l : Filter ι} {c c' : ι → Configuration X} {d : Configuration X}
     (h : B.ConfigConverges l ⊤ c d) (e : ∀ᶠ i in l, c' i = c i) :
     B.ConfigConverges l ⊤ c' d :=
@@ -152,7 +154,8 @@ theorem reset (U : Ultrafilter ℕ) {c : ℕ → Configuration X} {g : ℕ → X
     {d : Configuration X}
     (hj : Smooth ⊤ j) (hB : B.Regular ⊤) (hv : IsMark j r B v)
     (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
-    (h : ∀ᶠ n in (U : Filter ℕ), B.SmoothConfig ⊤ (c n) ∧ Label.MarkedConfiguration p t (restriction j B v (c n)) ∧
+    (h : ∀ᶠ n in (U : Filter ℕ), B.SmoothConfig ⊤ (c n) ∧ Label.MarkedConfiguration p t
+      (restriction j B v (c n)) ∧
       B.Gauge B ⊤ (g n))
     (hd : B.SmoothConfig ⊤ d) (hw : Label.holonomyPair (restriction j B v d) ∈ Label.window p)
     (lim : B.ConfigConverges U ⊤ (fun n => B.act B (g n) (c n)) d) :
@@ -209,16 +212,17 @@ public theorem islandOn_marked {T : Type} [TopologicalSpace T] {q : T → Equati
       (hg.and cut).mono (fun _ hn => ⟨hk.mul hn.1.1, hn.2⟩), ?_⟩
     have b₁ : B.Regular 1 := hB.of_le le_top
     exact conv_congr (conv_act hB hB hk.smoothBundleMap lim) (hg.mono fun n hn =>
-      Bundle.act_mul b₁ b₁ b₁ (hn.1.smoothBundleMap.of_le le_top) (hk.smoothBundleMap.of_le le_top) _)
+      Bundle.act_mul b₁ b₁ b₁ (hn.1.smoothBundleMap.of_le le_top) (hk.smoothBundleMap.of_le
+        le_top) _)
   isolated U _ _ _ _ ha htend ev hd md lim :=
     (h.isolated U ha htend ev hd md.1 lim).and
       (Label.mark_eventually (conv_restrict hj hB hv lim).configFamilyAt md.2)
 
 end Yamabe.TorusCap.Marking.LocalDegree
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 
@@ -226,7 +230,6 @@ namespace Yamabe.TorusCap.Marking
 
 open Yamabe.Manifolds Yamabe.Monopole Yamabe.Clutching.MarkedFillings
 open scoped Yamabe.NormedInstances
-set_option autoImplicit false
 
 open Yamabe.Fredholm
 
@@ -268,7 +271,8 @@ omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableT
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [CompactSpace X] in
 theorem isolatedLocus_marked {q : Equation X} {W : Configuration X → Prop}
     (hj : Smooth ⊤ j) (hB : B.Regular ⊤) (hv : IsMark j r B v)
-    (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z) (hq : q.RegularBackground B.rotationBundle)
+    (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z) (hq
+      : q.RegularBackground B.rotationBundle)
     (h : IsolatedLocus q B Set.univ W)
     (hw : ∀ z, SolutionSet q B z → W z →
       Label.holonomyPair (restriction j B v z) ∈ Label.window p) :
@@ -280,4 +284,4 @@ end Yamabe.TorusCap.Marking
 
 end
 
-end OAI
+end ExoticFourSphere

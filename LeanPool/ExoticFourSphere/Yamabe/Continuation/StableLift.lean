@@ -15,8 +15,6 @@ public import Mathlib.Topology.UrysohnsLemma
 public import Mathlib.Analysis.Convex.PartitionOfUnity
 public import Mathlib.Analysis.Normed.Module.Convex
 
-namespace OAI
-
 /-!
 # Stable lifting
 
@@ -36,6 +34,8 @@ Strategies:
 * Approximate the rough params by finitely many stabilizers and apply retraction.
 
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -90,7 +90,7 @@ theorem local_correct [CompleteSpace X] [CompleteSpace Y]
   let b : X × Y →L[ℝ] X := .fst .. + (A ∘L R ∘L .snd ..)
   have hz : b z = x := by simp [b, z]
   have d : HasStrictFDerivAt f (fderiv ℝ f x) (b z) :=
-    by rw [hz]; exact hf.hasStrictFDerivAt one_ne_zero
+    by rw [hz]; exact hf.hasStrictFDerivAt_fderiv one_ne_zero
   have df := d.comp z b.hasStrictFDerivAt
   have hi : ((fderiv ℝ f x ∘L b) ∘L ContinuousLinearMap.inr ℝ X Y).IsInvertible := by
     refine ⟨ContinuousLinearEquiv.refl .., ContinuousLinearMap.ext fun y => ?_⟩
@@ -144,11 +144,17 @@ variable {I X Y R Q : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
 structure LiftProblem (I X Y R Q : Type) [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     [NormedAddCommGroup R] [NormedSpace ℝ R] [TopologicalSpace Q] where
+  /-- U of `LiftProblem`, of type `Set X`. -/
   U : Set X
+  /-- Projection of `LiftProblem`, of type `X → Q`. -/
   proj : X → Q
+  /-- F of `LiftProblem`, of type `X → Y`. -/
   f : X → Y
+  /-- P of `LiftProblem`, of type `I → X → Y`. -/
   p : I → X → Y
+  /-- A of `LiftProblem`, of type `R →L[ℝ] Y →L[ℝ] Y`. -/
   a : R →L[ℝ] Y →L[ℝ] Y
+  /-- D of `LiftProblem`, of type `Set R`. -/
   D : Set R
   open_domain : IsOpen U
   continuous_projection : Continuous proj
@@ -332,7 +338,7 @@ theorem locally_allowed [CompleteSpace Y]
   have hA : A x = 1 := ContinuousLinearMap.ext hS
   have hy : ∀ᶠ y in 𝓝 x, y ∈ P.U ∧ IsUnit (A y) :=
     eventually_mem_set.mpr ((P.open_domain.inter (Units.isOpen.preimage cA)).mem_nhds
-      ⟨hx, (by show IsUnit (A x); rw [hA]; exact isUnit_one)⟩)
+      ⟨hx, (by change IsUnit (A x); rw [hA]; exact isUnit_one)⟩)
   filter_upwards [hg, ht.eventually hy] with q hq hq'
   refine ⟨?_, fun z hz hqz => ?_⟩
   · have ci : ContinuousAt Ring.inverse (A (g q)) := by
@@ -593,7 +599,7 @@ theorem patch_near [CompactSpace K] [T2Space K]
     (hgs : ∀ k, good (s k))
     (loc : ∀ k, ∃ h : ℝ × Z → Z,
       ∀ᶠ z in 𝓝 (s k), h (0, z) = z ∧ good (h (1, z)) ∧
-        ∀ t ∈ Icc (0:ℝ) 1, ContinuousAt h (t, z) ∧ proj (h (t, z)) = proj z ∧
+        ∀ t ∈ Icc (0 : ℝ) 1, ContinuousAt h (t, z) ∧ proj (h (t, z)) = proj z ∧
           (good z → h (t, z) = z)) :
     ∃ h : K × Z → Z, ∀ k, ∀ᶠ p in 𝓝 (k, s k),
       ContinuousAt h p ∧ proj (h p) = proj p.2 ∧
@@ -995,4 +1001,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

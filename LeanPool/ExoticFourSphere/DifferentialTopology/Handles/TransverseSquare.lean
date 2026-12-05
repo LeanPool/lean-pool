@@ -7,16 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.SheetOrientations
 
-namespace OAI
+/-! Protected transverse square. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Protected transverse square. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -33,7 +32,8 @@ structure TransverseMarker (U : Set X) (μ : X → coordinatePlane) (x : X) (S :
  loop : p 1 = p 0
  transportRelation :
    ∀ V, S \ {x} ⊆ V → DefiningSubmersion V μ x →
-   ∀ {G : Type}[Group G] {H : (timeParameter → X) → G}, IsPathTransport V H → H p = 1 → LocallyTrivialHolonomy V H x
+   ∀ {G : Type}[Group G] {H : (timeParameter → X) → G}, IsPathTransport V H → H p = 1 →
+     LocallyTrivialHolonomy V H x
 
 variable {U : Set X} {x : X} {μ : X → coordinatePlane} {W : Set X}
 
@@ -43,7 +43,8 @@ lemma DefiningSubmersion.exists_transverse_square (a : DefiningSubmersion U μ x
  obtain ⟨f, y, b⟩ := a.exists_local_section
  subst x
  obtain ⟨r, h, t⟩ := nhds_basis_closedBall.mem_iff.mp
-   (b.smoothAt.eventually.and ((b.smoothAt.continuousAt.eventually (a.exterior_iff.and i)).and b.leftInverseNear))
+   (b.smoothAt.eventually.and ((b.smoothAt.continuousAt.eventually (a.exterior_iff.and i)).and
+     b.leftInverseNear))
 
  let A := closedBall (0 : coordinatePlane) r
  let S := f '' A
@@ -56,19 +57,22 @@ lemma DefiningSubmersion.exists_transverse_square (a : DefiningSubmersion U μ x
      ⟨not_not.mp fun u => m.2 ((s z m.1).mp u),
        ⟨_, m.1, rfl⟩⟩
 
- have j : PuncturedRectangle L {0} (centeredInterval (0 : coordinatePlane).1 r h) (centeredInterval (0 : coordinatePlane).2 r h) := by
+ have j : PuncturedRectangle L {0} (centeredInterval (0 : coordinatePlane).1 r h)
+   (centeredInterval (0 : coordinatePlane).2 r h) := by
     constructor
     · simp[openRectangle, round_interior, h]
     rw[rectangle_round]
     exact fun _ p => ⟨p.1, by simpa using p.2⟩
 
  have e := rectangleLoop_rescaleSquare 0 h
- have a₁ : ContinuousInto (localSquareLoop 0 r) L := by rw [localSquareLoop, e]; exact j.admissibleBoundary.compactOpenNhds
+ have a₁ : ContinuousInto (localSquareLoop 0 r) L := by rw [localSquareLoop,
+   e]; exact j.admissibleBoundary.compactOpenNhds
  refine ⟨S, f ∘ localSquareLoop 0 r,
     ⟨⟨0, mem_closedBall_self h.le, rfl⟩,
       ?_,
       (isCompact_closedBall ..).image_of_continuousOn c,
-      countablyParametrized_source _ (fun _ u => (t u).1) (fun z _ => le_of_eq (localDim_coordinatePlane z)),
+      countablyParametrized_source _ (fun _ u => (t u).1) (fun z _ =>
+        le_of_eq (localDim_coordinatePlane z)),
       a₁.comp (c.mono sdiff_subset) v,
       congr_arg f (localSquareLoop_closed _),?_⟩,
       image_subset_iff.mpr fun _ u => (t u).2.1.2⟩
@@ -79,7 +83,8 @@ lemma DefiningSubmersion.exists_transverse_square (a : DefiningSubmersion U μ x
  have n := k.pullback (c.mono (sdiff_subset (t := {0}))) (show MapsTo f L V from fun z u =>
      v₂ ⟨(v u).2, fun e => a.notMem (e ▸ (v u).1)⟩)
  obtain ⟨_, _, _, _, u, p⟩ := w.exists_patchInverse d
- refine p.locallyTrivialHolonomy k u w.notMem b.smoothAt ((LocalDiffeoAt.id _).congrNear b.leftInverseNear)
+ refine p.locallyTrivialHolonomy k u w.notMem b.smoothAt ((LocalDiffeoAt.id _).congrNear
+   b.leftInverseNear)
     (Eventually.frequently ?_)
  filter_upwards[self_mem_nhdsWithin, (eventually_le_nhds h).filter_mono nhdsWithin_le_nhds]
     with t (ht : 0<t) v
@@ -94,4 +99,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

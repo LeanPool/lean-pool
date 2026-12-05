@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Gauge.FredholmPair
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.PairIndex
 import LeanPool.ExoticFourSphere.Analysis.Fredholm.CompactOperators
 
-namespace OAI
-
 /-!
 # Index of a compressed Fredholm pair
 
@@ -25,6 +23,8 @@ intertwining it modulo compacts with an operator `red`.
 If the projections correspond under the isomorphism to averaging for the involutions,
 then the index of the fixed pair is the index of `red`.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -124,7 +124,6 @@ theorem fixed_index_transfer
   let q := fixedPair u v p
   let rx := r ∘L (Fixed u).subtypeL
   let aug := q.D.prod rx
-
   -- Reduced vertical arrows.
   let inc := (Fixed v).subtypeL.prodMap (ContinuousLinearMap.id ℝ Z)
   let drop := (proj v).prodMap (ContinuousLinearMap.id ℝ Z)
@@ -135,7 +134,6 @@ theorem fixed_index_transfer
   have ey : Bijective B :=
     bijective_of_proj inc drop j t b hb (fun (y, g) => Prod.ext (proj_coe hv y) rfl) hj
       (fun (y, g) => pt y g)
-
   -- Compact commutator restricts to a compact commutator for aug.
   have e : red ∘L A - B ∘L aug =
       (red ∘L s - t ∘L full) ∘L (a ∘L (Fixed u).subtypeL) := by
@@ -147,7 +145,6 @@ theorem fixed_index_transfer
     rw [e]
     exact comp.comp_clm _
   obtain ⟨hf, hind⟩ := index_of_square aug red A B hred ex ey c
-
   -- Gauge-fixing and goodness restrict since gauge directions are fixed.
   have el : ∀ g, (q.L g : X) = p.L g := fun g => coe_proj_of_fix hu (hl g)
   have er : rx ∘L q.L = r ∘L p.L :=
@@ -159,7 +156,6 @@ theorem fixed_index_transfer
       ContinuousLinearMap.ext fun g => congrArg (proj v ∘L p.D) (el g)
     rw [e]
     exact hp.compact.clm_comp _
-
   calc
     _ = q.index := ((near_fixedPair u v near).symm.index_eq hq).symm
     _ = aug.index - (rx ∘L q.L).index := hq.index_of_row hx
@@ -170,4 +166,4 @@ end Yamabe.Index.ChargeFormula
 
 end
 
-end OAI
+end ExoticFourSphere

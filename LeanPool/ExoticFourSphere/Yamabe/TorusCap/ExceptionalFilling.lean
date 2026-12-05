@@ -13,13 +13,11 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Cigar.TransmissionIdentities
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.ChamberDegree.Transfer
 import LeanPool.ExoticFourSphere.Yamabe.CountTransfer.SummingSectors
 
-namespace OAI
-
 /-!
 The exterior degree is transported between the two fillings by comparing the marked sectors.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap
 open Filter
@@ -50,7 +48,8 @@ private theorem exterior_degree_transport (D : ExteriorData) (hD : D.DegreeHypot
 public theorem exceptional_filling_degree :
     ∀ᶠ ρ in 𝓝[>] (0 : ℝ), ∀ᶠ ε in 𝓝[>] (0 : ℝ),
       ∀ s : CountTransfer, s.Hypotheses ρ ε → s.SectorConditions → s.HasDegreeTwo := by
-  filter_upwards [DegreeGluing.eventually_compatibleProblems, Marking.ReferenceSolution.markedCount_eq_transmissionDegree] with ρ hproduce hjoint
+  filter_upwards [DegreeGluing.eventually_compatibleProblems,
+    Marking.ReferenceSolution.markedCount_eq_transmissionDegree] with ρ hproduce hjoint
   filter_upwards [hproduce, hjoint] with ε hprod hjnt
   intro s hsee hfeatures
   apply hsee.has_degree_two hfeatures
@@ -64,4 +63,4 @@ public theorem exceptional_filling_degree :
 
 end Yamabe.TorusCap
 
-end OAI
+end ExoticFourSphere

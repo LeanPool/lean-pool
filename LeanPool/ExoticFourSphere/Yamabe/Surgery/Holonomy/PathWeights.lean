@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockLabels
 
-namespace OAI
-
 /-!
 # The combinatorial data of a flat-system path presentation
 
@@ -16,6 +14,8 @@ namespace OAI
 `jump` gives the left multiplier across a seam, with the correction in one
 sector as in the manuscript.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -32,8 +32,11 @@ def ordinary (s : Sector) : Bool :=
   decide (s.edge.cuff ≠ 2 ∨ s.cuff ≠ 2)
 
 structure Weights (G : Type) [Group G] where
+  /-- First of `Weights`, of type `Seam → G`. -/
   first : Seam → G
+  /-- Second of `Weights`, of type `Seam → G`. -/
   second : Seam → G
+  /-- Seam of `Weights`, of type `Seam → G`. -/
   seam : Seam → G
   first_mul (b) : first ⟨b,0⟩ * first ⟨b,1⟩ * first ⟨b,2⟩ = 1
   second_mul (b) : second ⟨b,0⟩ * second ⟨b,1⟩ * second ⟨b,2⟩ = 1
@@ -48,4 +51,4 @@ end Yamabe.Surgery.Holonomy
 
 end
 
-end OAI
+end ExoticFourSphere

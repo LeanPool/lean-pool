@@ -16,11 +16,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Regularity
 
-namespace OAI
-
 /-! Collar normalization from solder normalization. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -36,7 +34,8 @@ variable {θ : Solder X E4} {q : Equation X}
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
-theorem StandardEquation.solder (h : StandardEquation t S q) : StandardCoframe t S q.solderForm := by
+theorem StandardEquation.solder (h : StandardEquation t S q) : StandardCoframe t S q.solderForm
+  := by
   intro z hz
   exact ContinuousLinearMap.ext (h.theta z hz)
 
@@ -49,7 +48,8 @@ theorem StandardEquation.pos (h : StandardEquation t S q) (ht : t.Regular) :
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
 theorem StandardEquation.metric (h : StandardEquation t S q) :
-    Set.EqOn (Riemannian.pullWithin t.embedding t.domain q.metric) (Solder.metric Hexagonal.frame) t.domain := by
+    Set.EqOn (Riemannian.pullWithin t.embedding t.domain q.metric) (Solder.metric
+      Hexagonal.frame) t.domain := by
   exact (StandardEquation.solder h).metric
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
@@ -59,7 +59,8 @@ check that the equation is ordinary on the tube. -/
 theorem StandardCoframe.standardOnCollar (h : StandardCoframe t S q.solderForm) (ht : t.Regular)
     (hS : S.Compatible t)
     (hq : q.RegularBackground S.bundle)
-    (ha : q.AgreesOn (Equation.ordinary S.bundle q.solderForm) (t.embedding '' t.domain)) : StandardEquation t S q := by
+    (ha : q.AgreesOn (Equation.ordinary S.bundle q.solderForm) (t.embedding '' t.domain))
+      : StandardEquation t S q := by
   have ud := t.uniqueDiffOnLeaves_domain
   have m := Set.mapsTo_univ t.embedding t.domain
   have hi := fun z (hx : z ∈ t.domain) => ht.invertible hx
@@ -73,7 +74,8 @@ theorem StandardCoframe.standardOnCollar (h : StandardCoframe t S q.solderForm) 
   refine (Equation.frameW_ordinaryW ud ((p.pull ht.smoothOn m).of_le le_top) Bundle.regularOn_one
     (hS.smooth_frame.smoothBundleMapOn.inv.of_le le_top)
     (fun _ hx => (pull.solder _ hx).of_le le_top)).trans ?_
-  have et : Set.EqOn ((q.solderForm.pullWithin t.embedding t.domain).rotate S.frame⁻¹) Hexagonal.frame t.domain := by
+  have et : Set.EqOn ((q.solderForm.pullWithin t.embedding t.domain).rotate S.frame⁻¹)
+    Hexagonal.frame t.domain := by
     intro z hz
     refine ContinuousLinearMap.ext fun v => ?_
     rw [Solder.rotate, Solder.pullWithin, h z hz,
@@ -87,4 +89,4 @@ end Yamabe.TorusCap.Boundary.Collar
 
 end
 end
-end OAI
+end ExoticFourSphere

@@ -14,8 +14,6 @@ import Mathlib.Topology.Algebra.OpenSubgroup
 import Mathlib.Topology.EMetricSpace.Paracompact
 import Mathlib.Topology.MetricSpace.Thickening
 
-namespace OAI
-
 /-!
 # Punctured gauges, topological argument
 
@@ -23,6 +21,8 @@ An elementary approximation argument identifying the homotopy type
 of a based gauge group when the bundle on the complement of the base
 point is trivial.
 -/
+
+namespace ExoticFourSphere
 
 section
 
@@ -93,26 +93,33 @@ public structure EvaluationModel (b : X)
     (G S : Type) [TopologicalSpace G] [Group G] [TopologicalSpace S] [Group S]
     (A D : Type) [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup D] [NormedSpace ℝ D] where
+  /-- Ev of `EvaluationModel`, of type `X → S →ₜ* G`. -/
   ev : X → S →ₜ* G
   ext : ∀ {s t}, (∀ x, ev x s = ev x t) → s = t
+  /-- Val of `EvaluationModel`, of type `X → D →ₗ[ℝ] A`. -/
   val : X → D →ₗ[ℝ] A
   ρ : C(G, A)
+  /-- Encode of `EvaluationModel`, of type `C(S, D)`. -/
   encode : C(S, D)
   encode_spec : ∀ s x, val x (encode s) = ρ (ev x s)
   cont : ∀ d x, (x = b → val b d = ρ 1) →
     ContinuousAt (fun p : D × X => val p.2 p.1) (d, x)
+  /-- Regular section of `EvaluationModel`, of type `D → Prop`. -/
   RegularSection : D → Prop
   surj : ∀ x a, ∃ d, RegularSection d ∧ val x d = a
   /-- Partition of unity property. -/
   approximate_in_convex_sets : ∀ s : X → Set A, (∀ x, Convex ℝ (s x)) →
     (∀ x, ∃ d, RegularSection d ∧ ∀ᶠ y in 𝓝 x, val y d ∈ s y) → ∃ d, ∀ x, val x d ∈ s x
   -- Compatible pointwise projection in both topologies:
+  /-- Tube of `EvaluationModel`, of type `Set A`. -/
   tube : Set A
+  /-- R of `EvaluationModel`, of type `A → G`. -/
   r : A → G
   open_tube : IsOpen tube
   mem_tube : ∀ g, ρ g ∈ tube
   cont_r : ContinuousOn r tube
   retract : ∀ g, r (ρ g) = g
+  /-- Lift of `EvaluationModel`, of type `D → S`. -/
   lift : D → S
   lift_cont : ContinuousOn lift {d | ∀ x, val x d ∈ tube}
   lift_spec : ∀ d, (∀ x, val x d ∈ tube) → ∀ x, ev x (lift d) = r (val x d)
@@ -154,7 +161,8 @@ public theorem EvaluationModel.split [IsTopologicalGroup G] [PreconnectedSpace G
   have hL (a) : P.val b (L a) = a := DFunLike.congr_fun h a
   let f (v : G) := P.encode 1 + L (P.ρ v - P.ρ 1)
   have cf : Continuous f :=
-    continuous_const.add (L.continuous_of_finiteDimensional.comp (P.ρ.continuous.sub continuous_const))
+    continuous_const.add (L.continuous_of_finiteDimensional.comp (P.ρ.continuous.sub
+      continuous_const))
   have base (v) : P.val b (f v) = P.ρ v := by
     dsimp [f]
     rw [map_add, hL, P.encode_spec, map_one]
@@ -216,7 +224,8 @@ private theorem ker_cont : Continuous (fun z : (P.ev b).ker × X => P.ev z.2 z.1
 
 private def toBasedMap [IsTopologicalGroup G] : (P.ev b).ker →ₜ* BasedMap b G where
   toFun s :=
-    { val := ⟨fun x => P.ev x s.val, P.ker_cont.comp ((continuous_const (y := s)).prodMk continuous_id)⟩
+    { val := ⟨fun x => P.ev x s.val, P.ker_cont.comp ((continuous_const (y :=
+      s)).prodMk continuous_id)⟩
       eq_one_on := by rintro _ rfl; exact s.property }
   map_one' := RelativeMap.ext fun x => map_one (P.ev x)
   map_mul' s t := RelativeMap.ext fun x => map_mul (P.ev x) s.val t.val
@@ -310,7 +319,8 @@ private theorem small (hr : 0 < r) (g : C(BasedMap b G, P.Cells r))
     P.window_convex _ _ _ (hg _ x) (P.target hr _ _)
       (sub_nonneg.mpr p.1.2.2) p.1.2.1 (sub_add_cancel _ _)
   have cw : Continuous (fun z : (I × BasedMap b G) × X => P.r (w z.1 z.2)) := by
-    refine P.cont_r.comp_continuous (f := fun z : (I × BasedMap b G) × X => w z.1 z.2) ?_ (fun z => cover _ _ (hw _ _))
+    refine P.cont_r.comp_continuous (f := fun z : (I × BasedMap b G) × X =>
+      w z.1 z.2) ?_ (fun z => cover _ _ (hw _ _))
     have cv : Continuous (fun z : (I × BasedMap b G) × X => P.val z.2 (g z.1.2).val) :=
       P.val_param (by fun_prop) continuous_snd (fun _ => P.cells_center _)
     unfold w
@@ -358,4 +368,4 @@ end Yamabe.Continuation.RationalCohomology.Puncture.EvaluationModel
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.BundleMetric
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Smooth
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 
-namespace OAI
-
 /-!
 # Metrics on vector bundles
 
@@ -19,6 +17,8 @@ In particular fixing a (not necessarily orthonormal) frame identifies
 the predicate with Manifolds smoothness into the space of bilinear forms,
 plus symmetry and positivity.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -105,7 +105,8 @@ lemma SmoothFiberMetricAt.smoothSectionAt (hg : P.SmoothFiberMetricAt n g x) :
     P.gram.SmoothSectionAt n g x := hg.1
 lemma SmoothFiberMetricAt.smoothFiberMetricWithin (hg : P.SmoothFiberMetricAt n g x) :
     P.SmoothFiberMetricWithin n g s x := hg.mono (subset_univ _)
-lemma SmoothFiberMetricOn.smoothSectionOn (hg : P.SmoothFiberMetricOn n g s) : P.gram.SmoothSectionOn n g s := fun x hx ↦ (hg x hx).1
+lemma SmoothFiberMetricOn.smoothSectionOn (hg : P.SmoothFiberMetricOn n g s)
+  : P.gram.SmoothSectionOn n g s := fun x hx ↦ (hg x hx).1
 lemma SmoothFiberMetricOn.smoothFiberMetricWithin (hg : P.SmoothFiberMetricOn n g s)
     (hx : x ∈ s) : P.SmoothFiberMetricWithin n g s x := hg x hx
 
@@ -182,7 +183,8 @@ namespace SmoothFiberMetricWithin
 variable (hg : P.SmoothFiberMetricWithin n g s x)
 include hg
 
-@[jet] lemma add (hg' : P.SmoothFiberMetricWithin n g' s x) : P.SmoothFiberMetricWithin n (fun y ↦ g y + g' y) s x := by
+@[jet] lemma add (hg' : P.SmoothFiberMetricWithin n g' s x) : P.SmoothFiberMetricWithin n (fun y
+  ↦ g y + g' y) s x := by
   constructor
   · unfold SmoothSectionWithin
     simp only [map_add]
@@ -213,7 +215,8 @@ lemma SmoothSectionWithin.gram_pull (hh : Q.gram.SmoothSectionWithin n h s x)
     {A : X → E →L[ℝ] F} (ha : (P.hom Q).SmoothSectionWithin n A s x) :
     P.gram.SmoothSectionWithin n (fun y ↦ (h y).pull (A y)) s x := by
   unfold SmoothSectionWithin at *
-  refine ((Smooth.of_contDiff Gram.contDiff_pull).comp_smoothWithin (ha.prodMk hh)).congr_of_insert ?_
+  refine ((Smooth.of_contDiff Gram.contDiff_pull).comp_smoothWithin (ha.prodMk
+    hh)).congr_of_insert ?_
   intro y _
   ext a b
   change h y (A y (P.frame x y a)) (A y (P.frame x y b)) =
@@ -222,13 +225,15 @@ lemma SmoothSectionWithin.gram_pull (hh : Q.gram.SmoothSectionWithin n h s x)
   simp only [ContinuousLinearEquiv.apply_symm_apply]
 
 lemma SmoothFiberMetricWithin.pull [FiniteDimensional ℝ E] (hh : Q.SmoothFiberMetricWithin n h s x)
-    {A : X → E →L[ℝ] F} (ha : (P.hom Q).SmoothSectionWithin n A s x) (hi : Function.Injective (A x)) :
+    {A : X → E →L[ℝ] F} (ha : (P.hom Q).SmoothSectionWithin n A s x) (hi
+      : Function.Injective (A x)) :
     P.SmoothFiberMetricWithin n (fun y ↦ (h y).pull (A y)) s x :=
   smoothFiberMetricWithin_of_symm (hh.smoothSectionWithin.gram_pull ha) (hh.isGram.pull hi)
     (hh.eventually_isGram.mono fun _ h _ _ ↦ h.symm _ _)
 
 open ContinuousLinearMap in
-@[jet] lemma SmoothFiberMetricWithin.cross (hg : P.SmoothFiberMetricWithin n g s x) (hh : Q.SmoothFiberMetricWithin n h s x) :
+@[jet] lemma SmoothFiberMetricWithin.cross (hg : P.SmoothFiberMetricWithin n g s x) (hh
+  : Q.SmoothFiberMetricWithin n h s x) :
     (P.sum Q).SmoothFiberMetricWithin n (fun y ↦ (g y).cross (h y)) s x := by
   constructor
   · have hs := ((Smooth.of_contDiff Gram.contDiff_pull).comp_smoothWithin
@@ -271,7 +276,8 @@ variable [FiniteDimensional ℝ E] (hg : P.SmoothFiberMetricWithin n g s x)
 include hg
 
 lemma sharp : (P.dual.hom P).SmoothSectionWithin n (fun y ↦ (g y).inverse) s x := by
-  refine smoothSectionWithin_hom_of_sq (analytic_post hg.smoothWithin hg.isGram_frame.contDiffAt_inverse) ?_
+  refine smoothSectionWithin_hom_of_sq (analytic_post hg.smoothWithin
+    hg.isGram_frame.contDiffAt_inverse) ?_
   filter_upwards [hg.eventually_isGram_frame] with y h l
   exact (P.isGramIso_frame _ _ _).sharp_natural h (frame_hom_apply_frame P 1 x y l)
 
@@ -290,7 +296,8 @@ lemma sharp : (P.dual.hom P).SmoothSectionWithin n (fun y ↦ (g y).inverse) s x
 
 @[jet] lemma adjoint (hh : Q.SmoothFiberMetricWithin n h s x) :
     ((P.hom Q).hom (Q.hom P)).SmoothSectionWithin n (fun y ↦ (g y).adj (h y)) s x := by
-  refine smoothSectionWithin_hom_of_sq (analytic_post (hg.smoothWithin.prodMk hh.smoothWithin) (hg.isGram_frame.contDiffAt_adj _)) ?_
+  refine smoothSectionWithin_hom_of_sq (analytic_post (hg.smoothWithin.prodMk hh.smoothWithin)
+    (hg.isGram_frame.contDiffAt_adj _)) ?_
   filter_upwards [hg.eventually_isGram_frame] with y hy A
   ext z
   obtain ⟨z, rfl⟩ := (Q.frame x y).surjective z
@@ -300,7 +307,8 @@ lemma sharp : (P.dual.hom P).SmoothSectionWithin n (fun y ↦ (g y).inverse) s x
 
 @[jet] lemma trace (Q : VectorBundle X F) :
     ((P.hom (P.hom Q)).hom Q).SmoothSectionWithin n (fun y ↦ (g y).trace) s x := by
-  refine smoothSectionWithin_hom_of_sq (analytic_post hg.smoothWithin hg.isGram_frame.contDiffAt_trace) ?_
+  refine smoothSectionWithin_hom_of_sq (analytic_post hg.smoothWithin
+    hg.isGram_frame.contDiffAt_trace) ?_
   filter_upwards [hg.eventually_isGram_frame] with y hy A
   refine (P.isGramIso_frame _ _ _).trace_natural hy (D := (Q.frame x y).toContinuousLinearMap) ?_
   intro a
@@ -370,4 +378,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

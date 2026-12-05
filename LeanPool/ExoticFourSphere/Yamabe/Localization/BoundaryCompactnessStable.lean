@@ -11,8 +11,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.GaugeStabilization
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Thickness
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BumpExistence
 
-namespace OAI
-
 /-!
 # Stabilization, prescribed at the boundary
 
@@ -21,7 +19,8 @@ bundle stability near a compact set. Prescribe at boundary points the gauge
 k followed by the inverse of its limiting slice.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 open scoped Yamabe.NormedInstances
 
 namespace Yamabe.Localization.Seam.Patch.BoundaryCompactness
@@ -64,8 +63,10 @@ public theorem trivialize
     have nh : Prod.snd ⁻¹' V ∈ 𝓝 ((.limitPoint : FilterLimit U.toFilter), x) :=
       (hV.preimage continuous_snd).mem_nhds hx
     have ha := (hk.smoothBundleMapOn (.limitPoint, x) hx).smoothBundleMapAt nh
-    have ha' : (C.pull Prod.snd).SmoothBundleMapAt (B.pull Prod.snd) ⊤ (k ∘ base) (.limitPoint, x) :=
-      show (D.pull base).SmoothBundleMapAt ((B.pull Prod.snd).pull base) ⊤ (k ∘ base) (.limitPoint, x)
+    have ha' : (C.pull Prod.snd).SmoothBundleMapAt (B.pull Prod.snd) ⊤ (k ∘ base) (.limitPoint,
+      x) :=
+      show (D.pull base).SmoothBundleMapAt ((B.pull Prod.snd).pull base) ⊤ (k ∘ base)
+        (.limitPoint, x)
       from Bundle.SmoothBundleMapAt.pull ha (smoothAt_const.prodMk smoothAt_snd)
     apply (ha'.inv.mul ha).congr_of_eventuallyEq
     filter_upwards [nh] with p hp using ite_eq_left (show p.2 ∈ V from hp)
@@ -83,4 +84,4 @@ public theorem trivialize
 
 end Yamabe.Localization.Seam.Patch.BoundaryCompactness
 
-end OAI
+end ExoticFourSphere

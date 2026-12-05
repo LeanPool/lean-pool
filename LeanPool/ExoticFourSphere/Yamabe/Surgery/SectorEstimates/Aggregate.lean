@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Localization.TransitionEstimate
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Local
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 
-namespace OAI
-
 /-!
 # Assembling ramp regions
 
@@ -18,6 +16,8 @@ It is enough to cover the hot region by finitely many sets, each either
 small-volume or with good Sobolev constant. Summation loses a factor of
 the number of sets.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -116,9 +116,9 @@ public lemma aggregate {g : Riemannian X} [IsFiniteMeasure g.volumeMeasure] {R D
     (hA : ∀ i, MeasurableSet (A i))
     (hcover : ∀ x ∈ hot, ∃ i ∈ s, x ∈ A i)
     {k : ℝ} (hk : 0 ≤ k)
-    (hloss : s.card * k ≤ Real.exp (-ε*R))
-    (hd : ∀ i, (BoxSobolev g (A i) (k / Real.exp (-D*R)) ∧ 1.99 < D) ∨
-      (g.volumeMeasure.real (A i) ≤ k * Real.exp (-D*R) ∧ D < maxDepth)) :
+    (hloss : s.card * k ≤ Real.exp (-ε * R))
+    (hd : ∀ i, (BoxSobolev g (A i) (k / Real.exp (-D * R)) ∧ 1.99 < D) ∨
+      (g.volumeMeasure.real (A i) ≤ k * Real.exp (-D * R) ∧ D < maxDepth)) :
     HasTransitionBounds g hot R D maxDepth ε := by
   let bright := fun i ↦ BoxSobolev g (A i) (k / Real.exp (-D*R)) ∧ 1.99 < D
   let dark := fun i ↦ g.volumeMeasure.real (A i) ≤ k * Real.exp (-D*R) ∧ D < maxDepth
@@ -153,4 +153,4 @@ end Yamabe.Surgery.SectorEstimates
 
 end
 
-end OAI
+end ExoticFourSphere

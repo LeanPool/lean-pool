@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.TransportDepende
 public import Mathlib.Analysis.Convex.Star
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 
-namespace OAI
-
 /-!
 # The radial (synchronous) frame
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -64,7 +64,8 @@ theorem SmoothBundleMapOn.smoothFrameOn_fixed
 theorem SmoothConnectionOn.smoothFrameOn_radial (hA : P.SmoothConnectionOn n A s)
     (hs : UniqueDiffOnLeaves s) (hP : P.RegularOn (n+1) s) (hc : StarConvex ℝ c s) :
     P.SmoothFrameOn n (P.radial A c) s := by
-  have h := hA.smoothBundleMapOn_parallelTransport (S := s) (γ := fun x => AffineMap.lineMap c x) hs hP
+  have h := hA.smoothBundleMapOn_parallelTransport (S := s) (γ := fun x =>
+    AffineMap.lineMap c x) hs hP
     (radial_smooth c).smoothOn (fun _ h => radial_maps hc h.1 h.2)
   have hf := h.smoothFrameOn_fixed (c := c) (fun x _ => by simp)
   simp only [AffineMap.lineMap_apply_one] at hf
@@ -121,4 +122,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

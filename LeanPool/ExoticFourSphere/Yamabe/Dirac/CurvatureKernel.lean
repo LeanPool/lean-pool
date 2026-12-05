@@ -20,8 +20,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.LaplacianRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.MetricMeasure
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 
-namespace OAI
-
 /-!
 # Bochner argument (without boundary hypothesis)
 
@@ -31,7 +29,8 @@ this Laplacian to be nonpositive; on the cigar this hypothesis will stem
 from the boundary conditions.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public section
 namespace Yamabe.Dirac.CliffordAction.Kernel
 open Manifolds MeasureTheory Filter
@@ -55,7 +54,8 @@ local notation "dU" => Bundle.covariantDerivative Q B u
 
 include r in
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
-    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [FiniteDimensional ℝ S] [FiniteDimensional
+    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [FiniteDimensional ℝ
+      S] [FiniteDimensional
     ℝ T] [LieGroup K] [FiniteDimensional ℝ E] in
 theorem metric_one (hθ : Solder.Regular (P.push rot) ⊤ θ) :
     θ.metric.SmoothMetric 1 :=
@@ -66,13 +66,16 @@ omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompact
     [FiniteDimensional ℝ S] [FiniteDimensional ℝ T] in
 private theorem fiber (P : Bundle X K) {n : ℕ∞} :
     (P.push r.ρ).SmoothFiberMetric n (fun _ => r.g) :=
-  fun x => Bundle.smoothFiberMetricWithin_of_invariant r.adj.gram (.of_forall fun y => r.adj.iso (P.frame x y))
+  fun x => Bundle.smoothFiberMetricWithin_of_invariant r.adj.gram (.of_forall fun y =>
+    r.adj.iso (P.frame x y))
 
 omit [FiniteDimensional ℝ F] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [CompactSpace X] [FiniteDimensional ℝ E]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [CompactSpace X]
+      [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ T] [RegularModel X ⊤] in
 private theorem par (P : Bundle X K) (A : Connection X K) :
-    (P.push r.ρ).gram.covariantDerivative (VectorConnection.gram (Connection.push r.ρ A)) (fun _ => r.g) = 0 :=
+    (P.push r.ρ).gram.covariantDerivative (VectorConnection.gram (Connection.push r.ρ A)) (fun _
+      => r.g) = 0 :=
   P.covariantDerivativeWithin_gram_equiv A r.ρ Set.univ _ r.adj.iso
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
@@ -90,7 +93,8 @@ variable (hP : P.Regular ⊤)
 include hP hu
 
 omit [FiniteDimensional ℝ F] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [CompactSpace X] [FiniteDimensional ℝ E]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [CompactSpace X]
+      [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ T] in
 theorem diff_sq (x : X) :
     Manifolds.diff sqU x = (2 : ℝ) • (r.g (u x) ∘L dU x) :=
@@ -99,7 +103,8 @@ theorem diff_sq (x : X) :
     (hu.of_le (by decide) x)
 
 local notation "Ru" =>
-  (fun x => r.curvatureTerm (Alternating.pull (ContinuousLinearMap.inverse (θ x)) (P.curvature A x)) (u x))
+  (fun x => r.curvatureTerm (Alternating.pull (ContinuousLinearMap.inverse (θ x)) (P.curvature A
+    x)) (u x))
 
 include hθ hA hlc hD
 
@@ -149,4 +154,4 @@ end Yamabe.Dirac.CliffordAction.Kernel
 
 end
 
-end OAI
+end ExoticFourSphere

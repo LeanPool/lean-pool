@@ -11,12 +11,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Bracket
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.RepresentationDerivative
 import Mathlib.Tactic.Module
 
-namespace OAI
-
 /-!
 General Chern–Weil forms, for a Lie group and an invariant symmetric
 pairing on its Lie algebra. Definitions and basics.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -165,7 +165,8 @@ theorem four_eval (v : Fin 4 → E) : P.characteristicForm B A s x v =
     4 * (P.pair (F ![v 0, v 1]) (F ![v 2, v 3]) -
          P.pair (F ![v 0, v 2]) (F ![v 1, v 3]) +
          P.pair (F ![v 0, v 3]) (F ![v 1, v 2])) := by
-  rw [characteristicForm, Pi.smul_apply, ContinuousAlternatingMap.smul_apply, w, Alternating.wedge_two_two,
+  rw [characteristicForm, Pi.smul_apply, ContinuousAlternatingMap.smul_apply, w,
+    Alternating.wedge_two_two,
     P.symm (B.curvatureWithin A s x ![v 2, v 3]), P.symm (B.curvatureWithin A s x ![v 1, v 3]),
     P.symm (B.curvatureWithin A s x ![v 1, v 2]), smul_eq_mul]
   dsimp only
@@ -173,11 +174,13 @@ theorem four_eval (v : Fin 4 → E) : P.characteristicForm B A s x v =
 
 theorem edge_eval (v : Fin 3 → E) : P.transgressionForm B A₀ A₁ s x v =
     let a := A₁ x - A₀ x
-    let K := B.curvatureWithin A₀ s x + B.curvatureWithin A₁ s x - (3⁻¹ : ℝ) • square G (delta G A₀ A₁) x
+    let K := B.curvatureWithin A₀ s x + B.curvatureWithin A₁ s x - (3⁻¹
+      : ℝ) • square G (delta G A₀ A₁) x
     2 * (P.pair (a (v 0)) (K ![v 1, v 2]) +
          P.pair (a (v 1)) (K ![v 2, v 0]) +
          P.pair (a (v 2)) (K ![v 0, v 1])) := by
-  rw [transgressionForm, Pi.smul_apply, ContinuousAlternatingMap.smul_apply, w, Alternating.wedge_one_two]
+  rw [transgressionForm, Pi.smul_apply, ContinuousAlternatingMap.smul_apply, w,
+    Alternating.wedge_one_two]
   have flip (K : Alternating E (Lie G) 2) : K ![v 0, v 2] = - K ![v 2, v 0] := by
     have ht : ![v 0,v 2] = ![v 2,v 0] ∘ Equiv.swap 0 1 := by
       funext i; fin_cases i <;> simp
@@ -214,7 +217,8 @@ theorem triv_eval (_hx : x ∈ s) (_hs : UniqueDiffOnLeaves s) (v : Fin 3 → E)
   apply P.triv_eval_aux
   have hδ : delta G 0 A = fun y => Alternating.of1 (A y) := by funext y; simp [delta]
   intro u w
-  rw [Bundle.curvatureWithin_zero_one, zero_add, ContinuousAlternatingMap.sub_apply, Bundle.one_curvatureWithin_apply,
+  rw [Bundle.curvatureWithin_zero_one, zero_add, ContinuousAlternatingMap.sub_apply,
+    Bundle.one_curvatureWithin_apply,
     ContinuousAlternatingMap.smul_apply, square_apply, hδ]
   simp only [Alternating.of1_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
   module
@@ -247,26 +251,32 @@ theorem square_gauge :
     square G (delta G (B.gaugeWithin B' u A₀ s) (B.gaugeWithin B' u A₁ s)) x =
       Alternating.map (Lie.Ad G (u x)).toContinuousLinearMap (square G (delta G A₀ A₁) x) := by
   refine ContinuousAlternatingMap.ext fun v => ?_
-  rw [Alternating.map_apply, square_apply, square_apply, delta_gauge, Alternating.map_apply, Alternating.map_apply]
+  rw [Alternating.map_apply, square_apply, square_apply, delta_gauge, Alternating.map_apply,
+    Alternating.map_apply]
   exact (Lie.Ad_ad G _ _ _).symm
 
 omit [FiniteDimensional ℝ E] in
 theorem four_gauge (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
-    (hB : B.RegularWithin ⊤ s x) (hB' : B'.RegularWithin ⊤ s x) (hu : B.SmoothBundleMapWithin B' 2 u s x)
+    (hB : B.RegularWithin ⊤ s x) (hB' : B'.RegularWithin ⊤ s x) (hu
+      : B.SmoothBundleMapWithin B' 2 u s x)
     (hA : B.SmoothConnectionWithin 1 A s x) :
     P.characteristicForm B' (B.gaugeWithin B' u A s) s x = P.characteristicForm B A s x := by
   simp only [characteristicForm, Pi.smul_apply, w]
-  rw [Bundle.curvatureWithin_gaugeWithin hx hs (hB.of_le le_top) (hB'.of_le le_top) hA hu, P.wedge_map_Ad]
+  rw [Bundle.curvatureWithin_gaugeWithin hx hs (hB.of_le le_top) (hB'.of_le le_top) hA hu,
+    P.wedge_map_Ad]
 
 omit [FiniteDimensional ℝ E] in
 theorem edge_gauge (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
-    (hB : B.RegularWithin ⊤ s x) (hB' : B'.RegularWithin ⊤ s x) (hu : B.SmoothBundleMapWithin B' 2 u s x)
+    (hB : B.RegularWithin ⊤ s x) (hB' : B'.RegularWithin ⊤ s x) (hu
+      : B.SmoothBundleMapWithin B' 2 u s x)
     (h0 : B.SmoothConnectionWithin 1 A₀ s x) (h1 : B.SmoothConnectionWithin 1 A₁ s x) :
-    P.transgressionForm B' (B.gaugeWithin B' u A₀ s) (B.gaugeWithin B' u A₁ s) s x = P.transgressionForm B A₀ A₁ s x := by
+    P.transgressionForm B' (B.gaugeWithin B' u A₀ s) (B.gaugeWithin B' u A₁ s) s x
+      = P.transgressionForm B A₀ A₁ s x := by
   simp only [transgressionForm, Pi.smul_apply, w, Pi.add_apply, Pi.sub_apply]
   rw [Bundle.curvatureWithin_gaugeWithin hx hs (hB.of_le le_top) (hB'.of_le le_top) h0 hu,
     Bundle.curvatureWithin_gaugeWithin hx hs (hB.of_le le_top) (hB'.of_le le_top) h1 hu,
-    square_gauge, delta_gauge, ← Alternating.map_add_right, ← Alternating.map_smul_right, ← Alternating.map_sub_right,
+    square_gauge, delta_gauge, ← Alternating.map_add_right, ← Alternating.map_smul_right,
+      ← Alternating.map_sub_right,
     P.wedge_map_Ad]
 
 end Gauge
@@ -295,16 +305,19 @@ omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem four_pull (hy : y ∈ t) (ht : UniqueDiffOnLeaves t) (hs : UniqueDiffOnLeaves s)
     (hf : SmoothWithin 2 f t y) (hm : MapsTo f t s) (hB : B.RegularWithin ⊤ s (f y))
     (hA : B.SmoothConnectionWithin 1 A s (f y)) :
-    P.characteristicForm (B.pull f) (Connection.pullWithin f t A) t y = pullFormWithin f t (P.characteristicForm B A s) y := by
+    P.characteristicForm (B.pull f) (Connection.pullWithin f t A) t y
+      = pullFormWithin f t (P.characteristicForm B A s) y := by
   simp only [pullFormWithin, characteristicForm, Pi.smul_apply, w]
-  rw [Bundle.curvatureWithin_pullWithin hy ht hs hf hm (hB.of_le le_top) hA, Alternating.pull_smul, Alternating.pull_wedge]
+  rw [Bundle.curvatureWithin_pullWithin hy ht hs hf hm (hB.of_le le_top) hA,
+    Alternating.pull_smul, Alternating.pull_wedge]
   rfl
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem edge_pull (hy : y ∈ t) (ht : UniqueDiffOnLeaves t) (hs : UniqueDiffOnLeaves s)
     (hf : SmoothWithin 2 f t y) (hm : MapsTo f t s) (hB : B.RegularWithin ⊤ s (f y))
     (h0 : B.SmoothConnectionWithin 1 A₀ s (f y)) (h1 : B.SmoothConnectionWithin 1 A₁ s (f y)) :
-    P.transgressionForm (B.pull f) (Connection.pullWithin f t A₀) (Connection.pullWithin f t A₁) t y =
+    P.transgressionForm (B.pull f) (Connection.pullWithin f t A₀) (Connection.pullWithin f t A₁)
+      t y =
       pullFormWithin f t (P.transgressionForm B A₀ A₁ s) y := by
   simp only [pullFormWithin, transgressionForm, Pi.smul_apply, w, Pi.add_apply, Pi.sub_apply]
   rw [Bundle.curvatureWithin_pullWithin hy ht hs hf hm (hB.of_le le_top) h0,
@@ -321,4 +334,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

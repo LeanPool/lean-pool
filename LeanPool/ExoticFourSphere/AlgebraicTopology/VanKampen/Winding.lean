@@ -15,13 +15,14 @@ public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Analysis.Complex.CoveringMap
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # Cyclic covers, winding and the positive generator
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
+
 namespace AlgebraicTopology.VanKampen
 noncomputable section
 open MulOpposite (op unop)
@@ -74,13 +75,15 @@ theorem winding_once : winding ha hp (⟨0, q0⟩ : p ⁻¹' {x})
   let beginP : p ⁻¹' {x} := ⟨0, q0⟩
   let endP : p ⁻¹' {x} := ⟨a, e.trans q0⟩
   have hmono : hp.isCoveringMap.monodromy gamma beginP = endP :=
-    hp.isCoveringMap.monodromy_eq_of_map_eq (Path.Homotopic.Quotient.mk (Path.segment (0 : E) a)) rfl
+    hp.isCoveringMap.monodromy_eq_of_map_eq (Path.Homotopic.Quotient.mk (Path.segment (0
+      : E) a)) rfl
   have wind : hp.fundamentalGroupEquiv beginP (unop (toLoop gamma)) = op (ofAdd step) := by
     apply hp.fundamentalGroupToMulOpposite_apply_eq_Iff.mpr
     change a + 0 = (hp.isCoveringMap.monodromy gamma beginP).val
     rw [hmono, add_zero]
   apply (multipleIso ha).injective
-  change multipleIso _ ((multipleIso ha).symm (unop (hp.fundamentalGroupEquiv beginP (unop (toLoop gamma))))) =
+  change multipleIso _ ((multipleIso ha).symm (unop (hp.fundamentalGroupEquiv beginP (unop
+    (toLoop gamma))))) =
     multipleIso ha intGenerator
   rw [MulEquiv.apply_symm_apply, wind, MulOpposite.unop_op]
   change ofAdd step = ofAdd _
@@ -113,7 +116,8 @@ def circleIso : Loops Circle 1 ≃* MultiplicativeInt := winding positivePeriod.
 def punctIso : Loops PuncturedPlane unitPoint ≃* MultiplicativeInt :=
     winding nonzeroPeriodC punctCover ⟨0, punctStart⟩
 
-theorem circle_positive : circleIso (toLoop (Path.Homotopic.Quotient.mk circleGen)) = intGenerator :=
+theorem circle_positive : circleIso (toLoop (Path.Homotopic.Quotient.mk circleGen))
+  = intGenerator :=
   winding_once ..
 theorem punct_positive : punctIso (toLoop (Path.Homotopic.Quotient.mk punctGen)) = intGenerator :=
   winding_once ..
@@ -124,7 +128,8 @@ variable (x : X) (y : Y)
 def pairMap : Loops (X × Y) (x, y) →* (Loops X x × Loops Y y) :=
    (mapLoops (X := X × Y) ContinuousMap.fst (x, y)).prod (mapLoops ContinuousMap.snd (x, y))
 
-@[simp] lemma toPathClass_mapLoops {x} (f : C(X, Y)) (p) : toPathClass (mapLoops f x p) = (toPathClass p).map f := by simp [mapLoops]
+@[simp] lemma toPathClass_mapLoops {x} (f : C(X, Y)) (p) : toPathClass (mapLoops f x p)
+  = (toPathClass p).map f := by simp [mapLoops]
 lemma toPathClass_fst (p : Loops (X×Y) (x, y)) : toPathClass
     (pairMap x y p).1 = Path.Homotopic.projLeft (toPathClass p) :=
   toPathClass_mapLoops ..
@@ -136,12 +141,15 @@ def prodLoop (p : Loops X x) (q : Loops Y y) : Loops (X×Y) (x, y) :=
   toLoop (Path.Homotopic.prod (toPathClass p) (toPathClass q))
 
 @[simp] lemma pair_prodLoop (p q) : pairMap x y (prodLoop x y p q) = (p, q) :=
-  Prod.ext (toPathClass_injective x (by rw [toPathClass_fst]; exact Path.Homotopic.projLeft_prod ..))
+  Prod.ext (toPathClass_injective x (by rw [toPathClass_fst]; exact Path.Homotopic.projLeft_prod
+    ..))
     (toPathClass_injective y (by rw [toPathClass_snd]; exact Path.Homotopic.projRight_prod ..))
 
-@[simp] lemma prodLoop_pair (p : Loops (X×Y) (x, y)) : prodLoop x y (pairMap x y p).1 (pairMap x y p).2 = p := by
+@[simp] lemma prodLoop_pair (p : Loops (X×Y) (x, y)) : prodLoop x y (pairMap x y p).1 (pairMap x
+  y p).2 = p := by
   apply toPathClass_injective
-  rw [prodLoop, toPathClass_toLoop, toPathClass_fst, toPathClass_snd]; exact Path.Homotopic.prod_projLeft_projRight _
+  rw [prodLoop, toPathClass_toLoop, toPathClass_fst, toPathClass_snd]; exact
+    Path.Homotopic.prod_projLeft_projRight _
 
 def pairIso : Loops (X × Y) (x, y) ≃* Loops X x × Loops Y y :=
   { pairMap x y with
@@ -159,4 +167,4 @@ end AlgebraicTopology.VanKampen
 
 end
 
-end OAI
+end ExoticFourSphere

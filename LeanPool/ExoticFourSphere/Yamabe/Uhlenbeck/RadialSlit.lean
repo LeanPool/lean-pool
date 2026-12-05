@@ -9,13 +9,13 @@ public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Calculus.MeanValue
 
-namespace OAI
-
 /-!
 # Smooth removal of a slit of codimension at least two under derivative bounds
 
 Used in radial gauge about a center away from the puncture.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Uhlenbeck.RadialGauge.Slit
@@ -59,7 +59,8 @@ public theorem segment_dense (hd : 3 ≤ finrank ℝ E)
   have xm : x ∈ U := Submodule.subset_span (mem_insert x _)
   have h : s ∩ (U : Set E)ᶜ ⊆ {y ∈ s \ k | segment ℝ x y ⊆ s \ k} := by
     rintro y ⟨hy, yn⟩
-    refine ⟨⟨hy, mt (@sub _) yn⟩, subset_sdiff.mpr ⟨cv.segment_subset hx.1 hy, disjoint_left.mpr ?_⟩⟩
+    refine ⟨⟨hy, mt (@sub _) yn⟩, subset_sdiff.mpr ⟨cv.segment_subset hx.1 hy,
+      disjoint_left.mpr ?_⟩⟩
     rintro _ ⟨a, b, _, _, hab, rfl⟩ hk'
     rcases eq_or_ne b 0 with rfl | bn
     · rw [add_zero] at hab
@@ -167,7 +168,6 @@ private theorem smooth (hd : 3 ≤ finrank ℝ E)
       apply ((((hf.differentiableOn (by decide)) x hx).differentiableAt
         (op.mem_nhds hx)).hasFDerivAt).congr_of_eventuallyEq
       exact (op.eventually_mem hx).mono (fun y hy => (fg hy).symm))
-
     rw [Nat.cast_succ, contDiffOn_succ_iff_fderiv_of_isOpen hs]
     exact ⟨fun x hx => (fd x hx).differentiableAt.differentiableWithinAt,
       by simp, (ih h' b' cdg eq).congr (fun x hx => (fd x hx).fderiv)⟩
@@ -198,7 +198,6 @@ private theorem exists_slit (hs : IsOpen s) (cv : Convex ℝ s)
     · apply (Submodule.smul_mem_iff _ bn).mp
       rw [eq_neg_of_add_eq_zero_right he]
       exact Submodule.neg_mem _ (Submodule.smul_mem _ _ (Submodule.subset_span rfl))
-
   · have eq : k = Prod.fst '' {p : E × unitInterval |
         (1 - (p.2 : ℝ)) • c + (p.2 : ℝ) • p.1 = 0} := by
       ext x
@@ -242,4 +241,4 @@ end Yamabe.Uhlenbeck.RadialGauge.Slit
 
 end
 
-end OAI
+end ExoticFourSphere

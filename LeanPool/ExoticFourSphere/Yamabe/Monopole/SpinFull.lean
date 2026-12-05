@@ -9,9 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinAxes
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinInfinitesimal
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.FrameConnection
 
-namespace OAI
-
 /-! The solder representation of SO(4) is full. -/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Monopole.SO4
@@ -25,4 +25,4 @@ end Yamabe.Monopole.SO4
 
 end
 
-end OAI
+end ExoticFourSphere

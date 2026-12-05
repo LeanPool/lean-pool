@@ -17,7 +17,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BumpExistence
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalDifferential
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 
-namespace OAI
+/-!
+# Elliptic: Interior Regularity
+-/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Elliptic.Fredholm
 
@@ -135,7 +139,8 @@ lemma regularity_triv [MeasurableSpace X] [BorelSpace X] [CompactSpace X] [Bound
     (hu : LocalSobolev (m+1) u x) (hdu : LocalSobolev (m+1) (D u) x) :
     LocalSobolev (m+2) u x := by
   obtain ⟨r, hr, hs, h1, _⟩ := HasSmoothBumps.bump (n := ⊤)
-    (s := {y | LocalSobolev (m+1) u y ∧ LocalSobolev (m+1) (D u) y}) (hu.eventually.and hdu.eventually)
+    (s := {y | LocalSobolev (m+1) u y ∧ LocalSobolev (m+1) (D u) y}) (hu.eventually.and
+      hdu.eventually)
   have h := LocalSobolev.cutoff hD hr hs
   have hsm : (1 : VectorBundle X V).SmoothSection 1 (r • u) := fun y => (h y).1.sa1
   have hd : (1 : VectorBundle X W).SobolevSection (m+1) (D (r • u)) :=
@@ -209,4 +214,4 @@ end
 
 end Yamabe.Elliptic.Fredholm
 
-end OAI
+end ExoticFourSphere

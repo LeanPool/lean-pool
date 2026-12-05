@@ -17,11 +17,10 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerTorsion
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.CalibrationExistence
 
-namespace OAI
-
 /-! Uniform maximum-principle control. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 noncomputable section
 open Set Filter Topology
 
@@ -122,7 +121,8 @@ omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableT
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
 lemma α_equationCutoff (hs : b.AssociatedEquation o P q B t) :
     q.rotationConnection =ᶠ[𝓝 x] fun y =>
-      q.solderForm.leviCivita P y + b.equationCutoff y • (conn P q.solderForm b.kahlerData y - q.solderForm.leviCivita P y) := by
+      q.solderForm.leviCivita P y + b.equationCutoff y • (conn P q.solderForm b.kahlerData y -
+        q.solderForm.leviCivita P y) := by
   filter_upwards with y
   rw [conn, Pi.add_apply, add_sub_cancel_left]
   exact congrArg (fun z => z.rotationConnection y) hs.equation
@@ -171,19 +171,25 @@ theorem prescription_bounds
     (hB : 1 ≤ B) (hm : momentBound ≤ K) (hk : calibrationBound B ≤ K) :
     q.Coercive K x ∧ q.Growth K x := by
   rcases le_or_gt (b.σ x) 0 with h0|h0
-  · have hord : q.prescription x = Spinor.moment := hs.prescription_eq_ordinary (h0.trans_lt (by norm_num))
+  · have hord : q.prescription x = Spinor.moment := hs.prescription_eq_ordinary (h0.trans_lt (by
+    norm_num))
     exact ⟨(coercive_moment hord).mono one_le_momentBound hm, (growth_moment hord).mono hm⟩
   · let q₀ := Equation.ordinary P q.solderForm
     have hord : q₀.prescription x = Spinor.moment := rfl
-    let q₁ : Equation X := { q with prescription := fun y => TwistedAlmostKahler.prescription Calibration.coefficients t (weightFactor B) (b.kahlerData y) (q.solderForm y) }
+    let q₁ : Equation X := { q with prescription := fun y => TwistedAlmostKahler.prescription
+      Calibration.coefficients t (weightFactor B) (b.kahlerData y) (q.solderForm y) }
     have hw := hb.weight hB h0
     have hp := one_le_calibrationBound hB
     have hc : q₁.Coercive (calibrationBound B) x := fun v =>
-      coerce_aux (by positivity) (TwistedAlmostKahler.quartic Calibration.coefficients_good hw.1 hw.2 t (q.solderForm x) v)
+      coerce_aux (by positivity) (TwistedAlmostKahler.quartic Calibration.coefficients_good hw.1
+        hw.2 t (q.solderForm x) v)
     have hg : q₁.Growth (calibrationBound B) x :=
-      TwistedAlmostKahler.norm_prescription Calibration.coefficients_good hw.1 hw.2 t (q.solderForm x)
-    have hm' : b.equationCutoff x ∈ Icc (0:ℝ) 1 := ⟨equationCutoff_nonneg _ _, equationCutoff_le_one _ _⟩
-    have hr (v) : q.prescription x v = (1 - b.equationCutoff x) • q₀.prescription x v + b.equationCutoff x • q₁.prescription x v :=
+      TwistedAlmostKahler.norm_prescription Calibration.coefficients_good hw.1 hw.2 t
+        (q.solderForm x)
+    have hm' : b.equationCutoff x ∈ Icc (0:ℝ) 1 := ⟨equationCutoff_nonneg _ _,
+      equationCutoff_le_one _ _⟩
+    have hr (v) : q.prescription x v = (1 - b.equationCutoff x) • q₀.prescription x v
+      + b.equationCutoff x • q₁.prescription x v :=
       congrArg (fun z => z.prescription x v) hs.equation
     exact ⟨((coercive_moment hord).mono one_le_momentBound hm).mix (hc.mono hp hk) hm' hr,
       ((growth_moment hord).mono hm).mix (hg.mono hk) hm' hr⟩
@@ -215,24 +221,25 @@ public theorem AssociatedEquation.control (hs : b.AssociatedEquation o P q B t)
     (hp : P.Regular ⊤) (hb : b.Regular o) (hbound : b.Bound B C)
     (hB : 1 ≤ B) (hC : 1 ≤ C) (x : X) :
     q.ControlAt P (controlConstant B C) x :=
-  ((CoefficientBounds.isControl_controlConstant B C).2 hB hC E (MeasuredManifold.of X) b o P q t hp hb hbound hs x).1
+  ((CoefficientBounds.isControl_controlConstant B C).2 hB hC E (MeasuredManifold.of X) b o P q t
+    hp hb hbound hs x).1
 
 public theorem AssociatedEquation.growth (hs : b.AssociatedEquation o P q B t)
     (hp : P.Regular ⊤) (hb : b.Regular o) (hbound : b.Bound B C)
     (hB : 1 ≤ B) (hC : 1 ≤ C) (x : X) :
     q.Growth (controlConstant B C) x :=
-  ((CoefficientBounds.isControl_controlConstant B C).2 hB hC E (MeasuredManifold.of X) b o P q t hp hb hbound hs x).2
+  ((CoefficientBounds.isControl_controlConstant B C).2 hB hC E (MeasuredManifold.of X) b o P q t
+    hp hb hbound hs x).2
 
 end Yamabe.Localization.HybridGeometry
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Uniform maximum-principle control. -/
 
-set_option autoImplicit false
 public section
 open Set Filter Topology
 
@@ -247,4 +254,4 @@ end Yamabe.Localization.HybridGeometry
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,10 +7,9 @@ module
 public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 public import Mathlib.Analysis.Normed.Operator.Prod
 
-namespace OAI
-
 /-!
-Compact difference as a congruence on real continuous linear maps. Namespace `Yamabe.Index.CompactDifference`,
+Compact difference as a congruence on real continuous linear maps. Namespace
+`Yamabe.Index.CompactDifference`,
 notation `≈ₖ` scoped to `Yamabe.Index`.
 
 This small API is convenient for diagram chases modulo compact operators,
@@ -28,6 +27,8 @@ calc
 ```
 -/
 
+namespace ExoticFourSphere
+
 public section
 
 open ContinuousLinearMap
@@ -40,6 +41,7 @@ variable {X Y Z W : Type*}
   [NormedAddCommGroup Z] [NormedSpace ℝ Z]
   [NormedAddCommGroup W] [NormedSpace ℝ W]
 
+/-- Compact difference defined by `IsCompactOperator (a - b : X →L[ℝ] Y)`. -/
 @[expose] def CompactDifference (a b : X →L[ℝ] Y) : Prop := IsCompactOperator (a - b : X →L[ℝ] Y)
 
 scoped infix:50 " ≈ₖ " => CompactDifference
@@ -163,4 +165,4 @@ end Yamabe.Index
 
 end
 
-end OAI
+end ExoticFourSphere

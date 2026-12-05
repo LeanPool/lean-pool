@@ -9,11 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusLieCoord
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeGroupAd
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeBracket
 
-namespace OAI
-
 /-!
 # Diagonal adjoint action and infinitesimal action
 -/
+
+namespace ExoticFourSphere
+
 public section
 namespace Yamabe.Monopole
 open Manifolds
@@ -24,11 +25,13 @@ namespace GaugeAlgebra
 theorem root_ad_lift (a : Axis) (d : DiagonalTorus) (x : GaugeAlgebra) :
     root a (CoveringGaugeGroup.ad (DiagonalTorus.lift d) x) = (a.char d : ℂ) * root a x :=
   root_ad_aux d x (CoveringGaugeGroup.ad (DiagonalTorus.lift d) x)
-    (fun i => by rw [CoveringGaugeGroup.pr_ad, DiagonalTorus.pr_lift]) (CoveringGaugeGroup.last_ad _ _) a
+    (fun i => by rw [CoveringGaugeGroup.pr_ad, DiagonalTorus.pr_lift])
+      (CoveringGaugeGroup.last_ad _ _) a
 
 theorem root_ad_gauge (a : Axis) (d : DiagonalTorus) (x : GaugeAlgebra) :
     root a (GaugeGroup.ad (DiagonalTorus.gauge d) x) = (a.char d : ℂ) * root a x := by
-  have e : GaugeGroup.ad (DiagonalTorus.gauge d) x = CoveringGaugeGroup.ad (DiagonalTorus.lift d) x := by
+  have e : GaugeGroup.ad (DiagonalTorus.gauge d) x = CoveringGaugeGroup.ad (DiagonalTorus.lift
+    d) x := by
     change GaugeGroup.ad (GaugeGroup.proj (DiagonalTorus.lift d)) x = _
     rw [GaugeGroup.ad_proj]
   rw [e, root_ad_lift]
@@ -37,11 +40,13 @@ end GaugeAlgebra
 
 theorem TorusAngles.fixed_iff (t : TorusAngles) (x : GaugeAlgebra) :
     GaugeGroup.ad (DiagonalTorus.gauge t.diag) x = x ↔ x ∈ CentralizerAlgebra t.roots :=
-  CentralizerAlgebra.fixed_iff t (GaugeGroup.ad (DiagonalTorus.gauge _)) (fun a => GaugeAlgebra.root_ad_gauge a _ x)
+  CentralizerAlgebra.fixed_iff t (GaugeGroup.ad (DiagonalTorus.gauge _)) (fun a =>
+    GaugeAlgebra.root_ad_gauge a _ x)
 
 theorem TorusAngles.fixed_lift_iff (t : TorusAngles) (x : GaugeAlgebra) :
     CoveringGaugeGroup.ad (DiagonalTorus.lift t.diag) x = x ↔ x ∈ CentralizerAlgebra t.roots :=
-  CentralizerAlgebra.fixed_iff t (CoveringGaugeGroup.ad (DiagonalTorus.lift _)) (fun a => GaugeAlgebra.root_ad_lift a _ x)
+  CentralizerAlgebra.fixed_iff t (CoveringGaugeGroup.ad (DiagonalTorus.lift _)) (fun a =>
+    GaugeAlgebra.root_ad_lift a _ x)
 
 namespace ImaginaryQuaternion
 
@@ -67,7 +72,8 @@ theorem root_bracket_lift (a : Axis) (t : TorusAngles) (x : GaugeAlgebra) :
   cases a with
   | inl p =>
     rcases p with ⟨i,h⟩
-    rw [root_inl, root_inl, Axis.eval_inl, pr_bracket, TorusAngles.pr_lie, ImaginaryQuaternion.root_bracket_z]
+    rw [root_inl, root_inl, Axis.eval_inl, pr_bracket, TorusAngles.pr_lie,
+      ImaginaryQuaternion.root_bracket_z]
   | inr u => cases u; simp [root_inr, Axis.eval_inr, last_bracket]
 
 theorem root_bracket (a : Axis) (t : TorusAngles) (x : GaugeAlgebra) :
@@ -80,4 +86,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

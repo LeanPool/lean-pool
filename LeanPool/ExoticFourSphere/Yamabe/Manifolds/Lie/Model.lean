@@ -7,14 +7,14 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Charts
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Basic
 
-namespace OAI
-
 /-!
 # Manifold structure of a Lie group
 
 Regularity, and a coordinate formula for derivatives on Lie groups.
 Open `scoped LieCharts` for instances.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -46,7 +46,8 @@ private theorem mem (x : G) : x ∈ chartSource x := by
   exact LieGroup.valid_domain.one
 
 private theorem isOpen (x : G) : IsOpen (chartSource x) := by
-  have h : chartSource x = (fun y ↦ x⁻¹ * y) ⁻¹' {z | LieGroup.mark z = z} := Set.ext fun _ ↦ mem_chartSource
+  have h : chartSource x = (fun y ↦ x⁻¹ * y) ⁻¹' {z | LieGroup.mark z = z} := Set.ext fun _ ↦
+    mem_chartSource
   rw [h]
   exact LieGroup.valid_domain.isOpen.preimage (continuous_const.mul continuous_id)
 
@@ -77,9 +78,11 @@ scoped instance (priority := 10) {n : ℕ∞} : RegularModel G n where
   isOpen := Lie.isOpen
   leftInv _ _ hy := back_left hy
   smoothOn_coord x y hy := by
-    have h : SmoothAt ⊤ (log G) (x⁻¹ * y) := LieGroup.valid_domain.smoothAt_log (mem_chartSource.mp hy)
+    have h : SmoothAt ⊤ (log G) (x⁻¹ * y) := LieGroup.valid_domain.smoothAt_log
+      (mem_chartSource.mp hy)
     exact (h.of_le le_top).comp_smoothWithin (smooth_const.gmul smooth_id).smoothWithin
-  smoothOn_chartInverse x := (smooth_const.gmul (((smooth_exp G).of_le le_top).comp smooth_snd)).smoothOn
+  smoothOn_chartInverse x := (smooth_const.gmul (((smooth_exp G).of_le le_top).comp
+    smooth_snd)).smoothOn
   uniqueDiff x y := (isOpen_image x y).uniqueDiffOn
   denseInterior x y := by rw [(isOpen_image x y).interior_eq]; exact subset_closure
 
@@ -123,4 +126,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

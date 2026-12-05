@@ -19,9 +19,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Gauge.Slice
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BumpExistence
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 
-namespace OAI
+/-!
+# Continuation: Configuration Vanishing
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 namespace Yamabe.Continuation.RationalCohomology
 
@@ -43,15 +46,16 @@ public theorem even_config_aux [CompactSpace X] [Boundaryless X]
   have hb : P.configDifferences.Regular ⊤ := ((regular_tangentBundle_of_le (X := X) le_top).hom
     (hP.push SpinGaugeGroup.adGauge)).sum (hP.push SpinGaugeGroup.pos)
   borelize X
-  exact oddVanishes_orbitImage_of_diffeomorphicSphere acyclic_loop3 h P.configDifferences hb m (freeLocus P m)
+  exact oddVanishes_orbitImage_of_diffeomorphicSphere acyclic_loop3 h P.configDifferences hb m
+    (freeLocus P m)
     a ha hu hs (fun z hz => ha.has_slice (hf z hz)) (fun _ hz => hz)
     (fun b => Puncture.gauge_model b h P (m+1))
 
 end Yamabe.Continuation.RationalCohomology
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 namespace Yamabe.Continuation.RationalCohomology
 
@@ -78,4 +82,4 @@ public theorem even_config [CompactSpace X] [Boundaryless X]
 
 end Yamabe.Continuation.RationalCohomology
 
-end OAI
+end ExoticFourSphere

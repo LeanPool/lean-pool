@@ -21,8 +21,6 @@ import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Index.SymbolInvariance
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 
-namespace OAI
-
 /-!
 # The diagonal structure
 
@@ -31,7 +29,8 @@ no sphericity assumption. Indeed, on this structure the matter symbol
 is isomorphic to the adjoint ASD symbol.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 open scoped Yamabe.NormedInstances
 
 namespace Yamabe.Index
@@ -87,4 +86,4 @@ public theorem index_twist {q : Equation X} (hP : P.Regular ⊤) (hq : q.Regular
 
 end Yamabe.Index
 
-end OAI
+end ExoticFourSphere

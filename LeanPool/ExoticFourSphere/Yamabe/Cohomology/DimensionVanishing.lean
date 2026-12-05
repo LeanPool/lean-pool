@@ -11,8 +11,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.TraceCharts
 import LeanPool.ExoticFourSphere.Yamabe.Cohomology.ConvexCohomology
 import Mathlib.Analysis.Convex.Topology
 
-namespace OAI
-
 /-!
 # High-degree vanishing for compact supports on manifolds
 
@@ -25,6 +23,8 @@ This follows from the local computation on convex open sets and Mayer-Vietoris
 (with shift up of the intersection term; see `SupportCosheaf.high_mvStable`).
 No orientability assumption is needed.
 -/
+
+namespace ExoticFourSphere
 
 open Set Topology TopologicalSpace
 
@@ -103,7 +103,8 @@ theorem LocalDimension.vanishesAbove (h : LocalDimension d X) (U : Opens X) :
 /-- Global high-degree compact-support vanishing. -/
 theorem LocalDimension.vanish (h : LocalDimension d X)
     (n : ℤ) (hn : d < n)
-    (a : cochainComplex X) (ha : compactSupport a) (hp : (cochainComplex X).HasDegree n a) (hd : (cochainComplex X).d a = 0) :
+    (a : cochainComplex X) (ha : compactSupport a) (hp : (cochainComplex X).HasDegree n a) (hd
+      : (cochainComplex X).d a = 0) :
     ∃ t : cochainComplex X, compactSupport t ∧ (cochainComplex X).d t = a := by
   obtain ⟨t, ht, htd⟩ := h.vanishesAbove ⊤ n hn (mem_spread_top.mpr ha) hp hd
   exact ⟨t, ht.1, htd⟩
@@ -112,4 +113,4 @@ end
 
 end Yamabe.Cohomology.AlexanderSpanier
 
-end OAI
+end ExoticFourSphere

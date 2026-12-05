@@ -9,19 +9,19 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.GenericImmersions
 
 /-! Transversality of the coincidence equation for maps with a common parameter. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
 variable {X Y Z S E : Type}
- [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y] [TopologicalSpace Z] [SmoothRetract Z]
+ [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y] [TopologicalSpace
+   Z] [SmoothRetract Z]
  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -33,7 +33,8 @@ structure TransverseCoincidence (f g : X → Y) (x : X) : Prop where
 
 variable {f g : X → Y} {x : X} {h : Y → Z}
 
-lemma TransverseCoincidence.swap (a : TransverseCoincidence f g x) : TransverseCoincidence g f x := by
+lemma TransverseCoincidence.swap (a : TransverseCoincidence f g x) : TransverseCoincidence g f x
+  := by
  refine ⟨a.sameImage.symm, a.smoothRight, a.smoothLeft,?_⟩
  rw [←a.sameImage]
  intro w l
@@ -47,16 +48,20 @@ lemma TransverseCoincidence.join (a : TransverseCoincidence f g x) (b : SmoothAt
  refine ⟨congrArg h a.sameImage, a.smoothLeft.thenComp b, a.smoothRight.thenComp d,?_⟩
  intro w m
  obtain ⟨u, e⟩ := c _ m
- obtain ⟨v, t⟩ := a.surjectiveDifference _ (tangentSpace_eq.2 (tangentProjection_tangentProjection _ u))
- exact ⟨v, by rw [differential_apply_comp a.smoothLeft b, differential_apply_comp a.smoothRight d,←a.sameImage,←map_sub, t, b.differential_project, e]⟩
+ obtain ⟨v, t⟩ := a.surjectiveDifference _ (tangentSpace_eq.2
+   (tangentProjection_tangentProjection _ u))
+ exact ⟨v, by rw [differential_apply_comp a.smoothLeft b, differential_apply_comp a.smoothRight
+   d,←a.sameImage,←map_sub, t, b.differential_project, e]⟩
 lemma TransverseCoincidence.recover (a : TransverseCoincidence (h ∘ f) (h ∘ g) x)
-    (e : f x = g x) (c : SmoothAt f x) (d : SmoothAt g x) (b : ImmersionAt h (f x)) : TransverseCoincidence f g x := by
+    (e : f x = g x) (c : SmoothAt f x) (d : SmoothAt g x) (b : ImmersionAt h (f x))
+      : TransverseCoincidence f g x := by
  refine ⟨e, c, d,?_⟩
  intro w l
  obtain ⟨v, t⟩ := a.surjectiveDifference _ (b.smoothAt.differential_mem_tangentSpace w)
  use v
  rw [differential_apply_comp c b.smoothAt, differential_apply_comp d (e ▸ b.smoothAt),←e] at t
- exact sub_eq_zero.1 (b.injectiveDifferential _ (sub_mem (sub_mem (c.differential_mem_tangentSpace _) (e.symm ▸ d.differential_mem_tangentSpace v)) l)
+ exact sub_eq_zero.1 (b.injectiveDifferential _ (sub_mem (sub_mem
+   (c.differential_mem_tangentSpace _) (e.symm ▸ d.differential_mem_tangentSpace v)) l)
      (by rw[map_sub, map_sub, t, sub_self]))
 
 lemma transverseCoincidence_euclid {f g : X → E} (a : SmoothAt f x) (b : SmoothAt g x)
@@ -75,7 +80,8 @@ lemma TransverseCoincidence.size_le (d : TransverseCoincidence f g x) : localDim
     (f x) ≤ localDim x := by
  obtain ⟨p, q, i⟩ := inverseGerms_coordinate (f x)
  have b := d.join i.smoothAt i.localDiffeoAt.surjectiveDifferential
- have t := ((transverseCoincidence_euclid b.smoothLeft b.smoothRight b.sameImage).1 b).localDim_le (b.smoothLeft.sub b.smoothRight)
+ have t := ((transverseCoincidence_euclid b.smoothLeft b.smoothRight b.sameImage).1
+   b).localDim_le (b.smoothLeft.sub b.smoothRight)
  rw[localDim_eq_finrank] at t; exact t
 
 lemma transverseCoincidence_loc (f g : S×X → Y) (p : Y → E) :
@@ -88,8 +94,10 @@ lemma transverseCoincidence_loc (f g : S×X → Y) (p : Y → E) :
  have d : localDim x ≤ finrank ℝ E := by
     rw [i.same, localDim_eq_finrank] at m; exact m
  have H : SurjectiveDifferential (fun u => p (f (s, u))-p (g (s, u))) x :=
-    A x d (by rw[a.sameImage, sub_self]) (e.smoothLeft.sub e.smoothRight) ((transverseCoincidence_euclid e.smoothLeft e.smoothRight e.sameImage).1 e)
- exact ((transverseCoincidence_euclid e.smoothLeft.right e.smoothRight.right e.sameImage).2 H).recover a.sameImage a.smoothLeft.right a.smoothRight.right i.toImmersionAt
+    A x d (by rw[a.sameImage, sub_self]) (e.smoothLeft.sub e.smoothRight)
+      ((transverseCoincidence_euclid e.smoothLeft e.smoothRight e.sameImage).1 e)
+ exact ((transverseCoincidence_euclid e.smoothLeft.right e.smoothRight.right e.sameImage).2
+   H).recover a.sameImage a.smoothLeft.right a.smoothRight.right i.toImmersionAt
 
 lemma generic_transverseCoincidence_slices (f g : S×X → Y) :
     ∀ᶠs in genericParameters S, ∀x:X,
@@ -100,7 +108,8 @@ lemma generic_transverseCoincidence_slices (f g : S×X → Y) :
  have h := genericParameters_avoid B (by
     rintro z ⟨_, a, _⟩
     obtain ⟨p, q, i⟩ := inverseGerms_coordinate (f z)
-    refine ⟨B ∩ _, inter_mem_nhdsWithin _ (a.smoothLeft.continuousAt.eventually i.localDiffeoAt.near),
+    refine ⟨B ∩ _, inter_mem_nhdsWithin _ (a.smoothLeft.continuousAt.eventually
+      i.localDiffeoAt.near),
             (transverseCoincidence_loc f g p).mono ?_⟩
     rintro s A x ⟨⟨m, c, n⟩, l⟩
     exact n (A _ l m c))
@@ -117,4 +126,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -4,14 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: OpenAI
 -/
 module
+import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 public import Mathlib.Analysis.Convex.Star
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Tactic.Abel
-
-namespace OAI
 
 /-!
 # Bounds in families for smooth functions on star domains
@@ -20,7 +19,7 @@ A small calculus of uniform bounds up to finite order. In particular inversion
 of Euler + 1 preserves uniform bounds; see BoundedDerivatives.of_euler.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 
@@ -115,7 +114,8 @@ theorem BoundedDerivatives.congr (h : BoundedDerivatives l s n f) {g : I → D �
       iteratedFDerivWithin_of_isOpen _ h.op hx]
     exact hCi x hx k hk
 
-theorem BoundedDerivatives.const (hs : IsOpen s) (a : E) : BoundedDerivatives l s n fun _ _ => a where
+theorem BoundedDerivatives.const (hs : IsOpen s) (a : E) : BoundedDerivatives l s n fun _ _ =>
+  a where
   op := hs
   smooth := Eventually.of_forall fun _ => contDiffOn_const
   bounds := by
@@ -207,10 +207,11 @@ theorem BoundedDerivatives.sum {J : Type} (hs : IsOpen s) (t : Finset J) {v : J 
     simp only [Finset.sum_insert hj]
     exact (h j).add ih
 
-theorem BoundedDerivatives.of_apply [FiniteDimensional ℝ E] {J : Type} [Fintype J] (hs : IsOpen s)
+theorem BoundedDerivatives.of_apply [FiniteDimensional ℝ E] {J : Type} [Finite J] (hs : IsOpen s)
     (b : Module.Basis J ℝ E) {a : I → D → E →L[ℝ] F}
     (h : ∀ j, BoundedDerivatives l s n fun i x => a i x (b j)) :
     BoundedDerivatives l s n a := by
+  let := Fintype.ofFinite J
   let L (j : J) := ContinuousLinearMap.smulRightL ℝ E F
     (b.coord j).toContinuousLinearMap
   refine (BoundedDerivatives.sum hs .univ (fun j => (h j).linear (L j))).congr ?_
@@ -303,4 +304,4 @@ end Yamabe.Uhlenbeck.RadialGauge
 
 end
 
-end OAI
+end ExoticFourSphere

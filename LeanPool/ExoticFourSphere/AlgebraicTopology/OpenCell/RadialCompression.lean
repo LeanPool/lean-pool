@@ -10,18 +10,21 @@ public import Mathlib.Topology.Order.MonotoneContinuity
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Tactic
 
-namespace OAI
-
-@[expose] public section
 /-!
 Radial compression with support control. This is one input to Brown engulfing.
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
+
 noncomputable section
 namespace AlgebraicTopology.OpenCell
 open Filter Set Function Topology
 section Tent
 variable (a b c d : ℝ) -- 0 < a < b ≤ c < d. send c to b
 -- As continuous max/min positive slopes: slope at outer segment > 1, inner < 1, then 1 again
+/-- Tent defined by `min x (max (a + (b-a)/(c-a)*(x-a)) (d + (d-b)/(d-c)*(x-d)))`. -/
 def tent (x : ℝ) : ℝ := min x (max (a + (b-a)/(c-a)*(x-a)) (d + (d-b)/(d-c)*(x-d)))
 variable {a b c d} (hab : a < b) (hbc : b ≤ c) (hcd : c < d)
 include hab hbc hcd
@@ -69,13 +72,15 @@ lemma tent_apply (x : ℝ) : (tentIso hab hbc hcd) x = tent a b c d x := rfl
 end Tent
 section Rad
 variable {f : ℝ ≃o ℝ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+/-- Radial map defined by `(f ‖x‖ / ‖x‖) • x`. -/
 def radialMap (f : ℝ ≃o ℝ) (x : E) := (f ‖x‖ / ‖x‖) • x
 variable (h : f 0 = 0)
 include h
 lemma norm_radialMap (x : E) : ‖radialMap f x‖ = f ‖x‖ := by
   rcases eq_or_ne x 0 with rfl|hx
   · simp [radialMap, h]
-  rw [radialMap, norm_smul, Real.norm_eq_abs, abs_of_nonneg, div_mul_cancel₀ _ (norm_ne_zero_iff.mpr hx)]
+  rw [radialMap, norm_smul, Real.norm_eq_abs, abs_of_nonneg, div_mul_cancel₀ _
+    (norm_ne_zero_iff.mpr hx)]
   exact div_nonneg (h ▸ f.monotone (norm_nonneg x)) (norm_nonneg _)
 theorem radialMap_symm : LeftInverse (radialMap f.symm : E → E) (radialMap f) := by
   intro x
@@ -129,7 +134,7 @@ theorem exists_radial_compress (E : Type*) [NormedAddCommGroup E] [NormedSpace �
     have hnx := lt_of_le_of_lt' hx (lt_trans ha (lt_trans (lt_of_lt_of_le har hrR) hRd)) -- check
     rw [radialMap, show f ‖x‖ = ‖x‖ from tent_hi hrR hRd hx, div_self hnx.ne', one_smul]
   · intro x hx
-    simp at hx ⊢
+    simp only [Metric.mem_closedBall, dist_zero_right] at hx ⊢
     change ‖radialMap f x‖ ≤ r
     rw [norm_radialMap (hlo 0 ha.le)]
     exact le_trans (f.monotone hx) (le_of_eq (tent_at har hrR hRd))
@@ -139,4 +144,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -23,8 +23,6 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.ChamberDegree.ExteriorIdentitie
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Slope.SlopeFacts
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Slope.SlopeRoots
 
-namespace OAI
-
 /-!
 # Producing the exterior and transmission hypotheses
 
@@ -44,12 +42,12 @@ This last step uses the proximity guarantee of localization at sufficiently
 small tolerance, chosen in advance among the fixed finite caps.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.TorusCap.DegreeGluing.Assembly
 open Manifolds Monopole Gauge
-open Cigar _root_.OAI.Yamabe.TorusCap.Boundary
+open Cigar _root_.ExoticFourSphere.Yamabe.TorusCap.Boundary
 open Localization.Seam
 open Filter Topology
 
@@ -64,7 +62,8 @@ def liftDir (I : InteriorProblem p) (w : BoundarySubgroup p) (g : I.GaugeGroup)
   ⟨(g, 1), hg.trans (map_one w.traceHom).symm⟩
 
 lemma passLimit (I : InteriorProblem p) (w : BoundarySubgroup p)
-    (x : ℕ → I.Configurations) (x' : I.Configurations) (g : ℕ → I.GaugeGroup) (hg : ∀ n, I.gaugeTrace (g n) = 1)
+    (x : ℕ → I.Configurations) (x' : I.Configurations) (g : ℕ → I.GaugeGroup) (hg : ∀ n,
+      I.gaugeTrace (g n) = 1)
     (hx : Tendsto (fun n => I.action.act (g n) (x n)) atTop (𝓝 x')) :
     ∃ a : ℕ → I.Group w,
       Tendsto (fun n => (I.constrainedAction w).act (a n) (x n)) atTop (𝓝 x') :=
@@ -90,7 +89,8 @@ lemma stablePull (I : InteriorProblem p) (w : BoundarySubgroup p) (u : Set I.Con
 /-- In transmission it suffices to have exterior freeness and
 boundary-identity freeness on the cap. -/
 lemma freeTx (I J : InteriorProblem p) (w : BoundarySubgroup p)
-    (inj : Function.Injective w.traceHom) (x : I.Configurations × J.Configurations) (free : I.action.Free x.1)
+    (inj : Function.Injective w.traceHom) (x : I.Configurations × J.Configurations) (free
+      : I.action.Free x.1)
     (dirFree : ∀ g, J.action.act g x.2 = x.2 → J.gaugeTrace g = 1 → g = 1) :
     ((I.prod J).constrainedAction w.diag).Free x := by
   intro g hg
@@ -150,7 +150,8 @@ lemma eventually_small : ∀ᶠ ε in 𝓝[>] (0 : ℝ), Small ε := by
 end Radius
 
 section Sector
-variable {s : CountTransfer} {e : FramedBundle s.exterior Tor3 SpinGaugeGroup} [Fact (e.bundle.Regular ⊤)]
+variable {s : CountTransfer} {e : FramedBundle s.exterior Tor3 SpinGaugeGroup} [Fact
+  (e.bundle.Regular ⊤)]
 variable (hs : s.Compatible) (he : s.Sector e)
 include hs he
 
@@ -161,7 +162,8 @@ variable {p : Slope} {t : TorusAngles}
 /-- Geometric consequences of completing the sector by one cap. -/
 lemma completed (ht : t ∈ p.labels) :
     Collar.CollarCompatible s.exteriorCollar e s.exteriorEquation ∧
-    Collar.CollarCompatible (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) (DiskBundle.equation p) ∧
+    Collar.CollarCompatible (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t)
+      (DiskBundle.equation p) ∧
     (outside s e).IsEquivariantProblem ∧
     Regular t (capAt p t) (flatAt p t) ∧
     (∀ τ, (outside s e).Elliptic (ChamberDegree.incoming τ)) ∧
@@ -201,15 +203,18 @@ lemma ext_width : 1 / 8 < s.exteriorCollar.width := by
 
 lemma exteriorDomain_all (cl : OrbitDistanceControl s) :
     IsOpen {z : TorusAngles × (outside s e).Configurations | z.2 ∈ exteriorDomain s e ρ z.1} := by
-  have h₁ : Continuous (fun z : TorusAngles × (outside s e).Configurations => s.clamp e.bundle (configuration z.2)) :=
+  have h₁ : Continuous (fun z : TorusAngles × (outside s e).Configurations =>
+    s.clamp e.bundle (configuration z.2)) :=
     (cl.continuous e he).comp continuous_snd
   have h₂ := TemporalGauge.continuous_tubeSize hs.exterior_collar (ext_width hs) he.compatible
   exact (isOpen_lt h₁ continuous_const).inter (isOpen_lt h₂ continuous_const)
 
 lemma preserveE (cl : OrbitDistanceControl s) (t : TorusAngles) (g : (outside s e).GaugeGroup)
-    (k : (parallelSubgroup t).GroupType) (hk : (outside s e).gaugeTrace g = (parallelSubgroup t).traceHom k) :
+    (k : (parallelSubgroup t).GroupType) (hk : (outside s e).gaugeTrace g
+      = (parallelSubgroup t).traceHom k) :
     Set.MapsTo ((outside s e).action.act g) (exteriorDomain s e ρ t) (exteriorDomain s e ρ t) := by
-  have hr : traceGaugeAction.act ((outside s e).gaugeTrace g) (referenceTrace t) = referenceTrace t := by
+  have hr : traceGaugeAction.act ((outside s e).gaugeTrace g) (referenceTrace t)
+    = referenceTrace t := by
     rw [hk]
     exact parallelInclusion_act_reference t k
   intro x hx
@@ -241,7 +246,8 @@ end Exterior
 section Transmission
 
 variable {ρ ε : ℝ} {p : Slope} {t : TorusAngles}
-variable (cap : Collar.CollarCompatible (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) (DiskBundle.equation p))
+variable (cap : Collar.CollarCompatible (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t)
+  (DiskBundle.equation p))
 include cap
 
 omit hs he cap in
@@ -255,19 +261,22 @@ lemma open_transmission (cl : OrbitDistanceControl s) : IsOpen (transmissionDoma
       ((continuous_const (y := t)).prodMk continuous_id')
   have hc := TemporalGauge.continuous_tubeSize cap.tube (cap_width _) cap.bundle
   have h₂ : IsOpen
-      {y : (capAt p t).Configurations | TemporalGauge.tubeSize (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) t (configuration y) < ρ} :=
+      {y : (capAt p t).Configurations | TemporalGauge.tubeSize (DiskBundle.tube p)
+        (DiskBundle.framedSpinBundle p t) t (configuration y) < ρ} :=
     (isOpen_lt hc (continuous_const (y := ρ))).preimage
       ((continuous_const (y := t)).prodMk continuous_id')
   exact h₁.prod h₂
 
 lemma stable_transmission (cl : OrbitDistanceControl s) :
-    (((outside s e).prod (capAt p t)).constrainedAction (transmissionSubgroup t)).Stable (transmissionDomain s e ρ p t) := by
+    (((outside s e).prod (capAt p t)).constrainedAction (transmissionSubgroup t)).Stable
+      (transmissionDomain s e ρ p t) := by
   refine stablePull _ _ _ ?_
   intro g k hk z hz
   have hk₁ : (outside s e).gaugeTrace g.1 = (parallelSubgroup t).traceHom k := congrArg Prod.fst hk
   have hk₂ : (capAt p t).gaugeTrace g.2 = (parallelSubgroup t).traceHom k := congrArg Prod.snd hk
   refine ⟨preserveE hs he cl t _ _ hk₁ hz.1, ?_⟩
-  have hr : traceGaugeAction.act ((capAt p t).gaugeTrace g.2) (referenceTrace t) = referenceTrace t := by
+  have hr : traceGaugeAction.act ((capAt p t).gaugeTrace g.2) (referenceTrace t)
+    = referenceTrace t := by
     rw [hk₂]
     exact parallelInclusion_act_reference t k
   exact lt_of_eq_of_lt
@@ -304,7 +313,8 @@ lemma works {ρ ε : ℝ} (hρ : 0 < ρ) (hε : Small ε)
     { good := good
       regular := reg
       weak_fredholm := ready.fredholm_weak t
-      weak_isolatedLocus := ready.isolatedLocus_weakSol (p.labels_subset_alcove ht) (Slope.res_labels ht)
+      weak_isolatedLocus := ready.isolatedLocus_weakSol (p.labels_subset_alcove ht)
+        (Slope.res_labels ht)
       ell := ell
       transmission_open := open_transmission hs he cap extR.clamp
       stable := stable_transmission hs he cap extR.clamp
@@ -320,7 +330,8 @@ lemma works {ρ ε : ℝ} (hρ : 0 < ρ) (hε : Small ε)
     obtain ⟨h', x', y', sol', f, hf, hh', g, k, hg, hk, hx, hy⟩ :=
       tx.compact h (fun n => (z n).1) (fun n => (z n).2)
         (fun n => (transmission_iff (hh n)).mp (hz n))
-    refine ⟨h', sol'.parameterRange, (x', y'), (transmission_iff sol'.parameterRange).mpr sol', f, hf, hh', ?_⟩
+    refine ⟨h', sol'.parameterRange, (x', y'), (transmission_iff sol'.parameterRange).mpr sol',
+      f, hf, hh', ?_⟩
     exact passLimit ((outside s e).prod (capAt p t)) (transmissionSubgroup t)
       (fun n => z (f n)) (x', y') (fun n => (g n, k n))
       (fun n => Prod.ext ((collarProblem_traceGauge_eq_one_iff pipe (g n)).mpr (hg n))
@@ -331,10 +342,11 @@ lemma works {ρ ε : ℝ} (hρ : 0 < ρ) (hε : Small ε)
 
 end Sector
 
-public theorem _root_.OAI.Yamabe.TorusCap.DegreeGluing.eventually_compatibleProblems :
+public theorem _root_.ExoticFourSphere.Yamabe.TorusCap.DegreeGluing.eventually_compatibleProblems :
     ∀ᶠ ρ in 𝓝[>] (0 : ℝ), ∀ᶠ ε in 𝓝[>] (0 : ℝ),
       ∀ s : CountTransfer, s.Compatible → Localization.Seam.ExteriorConditions s ρ ε →
-        ∀ (e : FramedBundle s.exterior Tor3 SpinGaugeGroup) [Fact (e.bundle.Regular ⊤)], s.Sector e → CompatibleProblems s e ρ := by
+        ∀ (e : FramedBundle s.exterior Tor3 SpinGaugeGroup) [Fact (e.bundle.Regular ⊤)],
+          s.Sector e → CompatibleProblems s e ρ := by
   filter_upwards [self_mem_nhdsWithin] with ρ hρ
   filter_upwards [eventually_small] with ε hε
   intro s hs extR e _ he
@@ -343,4 +355,4 @@ public theorem _root_.OAI.Yamabe.TorusCap.DegreeGluing.eventually_compatibleProb
 end Yamabe.TorusCap.DegreeGluing.Assembly
 
 end
-end OAI
+end ExoticFourSphere

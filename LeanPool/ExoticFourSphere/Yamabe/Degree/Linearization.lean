@@ -12,8 +12,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Gauge.OrbitSpace
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.Conjugation
 import LeanPool.ExoticFourSphere.Yamabe.Fredholm.ContractibleBase
 
-namespace OAI
-
 /-!
 # Equivariant equations, linearizations and orientations
 
@@ -23,7 +21,7 @@ equations and the orientability obstruction given by the action of the
 component group.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -123,7 +121,8 @@ private theorem velocity_ad (a : AffineAction G X) (g : G) (x : X) :
 
 omit [CompleteSpace Y] [CompleteSpace X] in
 theorem Equivariant.iso (h : Equivariant a b f) (g : G) (x : X) :
-    OperatorPair.Iso (linearization a f x) (linearization a f (a.act g x)) (a.lin g) (b.lin g) (Lie.Ad G g) := by
+    OperatorPair.Iso (linearization a f x) (linearization a f (a.act g x)) (a.lin g) (b.lin g)
+      (Lie.Ad G g) := by
   refine ⟨fun u => DFunLike.congr_fun (velocity_ad a g x) u, fun v => ?_⟩
   have he : fderiv ℝ ((fun z => f (z + a.shift g)) ∘ a.lin g) x =
       fderiv ℝ ((b.lin g) ∘ f) x :=
@@ -136,7 +135,8 @@ end
 omit [CompleteSpace X] [CompleteSpace Y] in
 theorem continuousAt_linearization (a : AffineAction G X) {f : X → Y}
     (hf : ContDiffAt ℝ ∞ f x) : ContinuousAt (linearization a f) x :=
-  OperatorPair.tendsto_iff.mpr ⟨a.continuous_velocity.continuousAt, hf.continuousAt_fderiv (by simp)⟩
+  OperatorPair.tendsto_iff.mpr ⟨a.continuous_velocity.continuousAt,
+    hf.continuousAt_fderiv (by simp)⟩
 
 omit [CompleteSpace X] [CompleteSpace Y] in
 theorem SmoothFamilyAt.continuousAt_linearization {f : P → X → Y} {p : P}
@@ -162,9 +162,11 @@ theorem FredholmEquation.perturb {g : X → Y} (hf : FredholmEquation a b f i)
 theorem FredholmEquation.iff_at (ha : a.Regular) (hb : b.CompactDerivative)
     (he : Equivariant a b f) (hs : ContDiff ℝ ∞ f)
     (hc : ∀ y, IsCompactOperator (fderiv ℝ f y - fderiv ℝ f x)) :
-    FredholmEquation a b f i ↔ (linearization a f x).IsFredholm ∧ (linearization a f x).index = i := by
+    FredholmEquation a b f i ↔ (linearization a f x).IsFredholm ∧ (linearization a f x).index
+      = i := by
   have hn (y : X) : (linearization a f x).AgreeModuloCompact (linearization a f y) :=
-    (show (linearization a f y).AgreeModuloCompact (linearization a f x) from ⟨ha.compact_velocity_sub y x, hc y⟩).symm
+    (show (linearization a f y).AgreeModuloCompact (linearization a f x) from
+      ⟨ha.compact_velocity_sub y x, hc y⟩).symm
   exact ⟨fun h => ⟨h.fredholm x, h.index x⟩,
     fun h => ⟨ha, hb, he, hs, fun y => (hn y).fredholm h.1,
       fun y => ((hn y).index_eq h.1).symm.trans h.2⟩⟩
@@ -177,7 +179,8 @@ private theorem continuous_linearization (a : AffineAction G X) (hs : ContDiff �
 theorem exists_global (ha : a.Regular) (hb : b.CompactDerivative)
     (he : Equivariant a b f) (hs : ContDiff ℝ ∞ f) (hg : ∀ x, (linearization a f x).IsFredholm) :
     ∃ i, FredholmEquation a b f i :=
-  ⟨_, ha, hb, he, hs, hg, fun x => OperatorPair.index_constant (continuous_linearization a hs) hg x 0⟩
+  ⟨_, ha, hb, he, hs, hg, fun x => OperatorPair.index_constant (continuous_linearization a hs)
+    hg x 0⟩
 
 end
 
@@ -195,8 +198,10 @@ theorem family_global [PreconnectedSpace P] (hf : ∀ p, ∃ j, FredholmEquation
     FredholmEquation a b (f p) i ↔ FredholmEquation a b (f q) i := by
   have hg (z : P × X) : (linearization a (f z.1) z.2).IsFredholm := (hf _).choose_spec.fredholm _
   have step (r s : P) (hr : FredholmEquation a b (f r) i) : FredholmEquation a b (f s) i :=
-    { (hf s).choose_spec with index := fun x =>
-        (OperatorPair.index_constant (continuous_joint_linearization a hc) hg (s,x) (r,x)).trans (hr.index x) }
+    { (hf s).choose_spec with
+      index := fun x =>
+        (OperatorPair.index_constant (continuous_joint_linearization a hc) hg (s, x) (r, x)).trans
+          (hr.index x) }
   exact ⟨step p q, step q p⟩
 
 end
@@ -259,7 +264,8 @@ variable {f : P → X → Y} {K : P → Set X} {o : ∀ p, OrientationField a (f
 
 theorem FamilyDataAt.smul (h : FamilyDataAt a b f o i p x) (s : ℤˣ) :
     FamilyDataAt a b f (s • o) i p x :=
-  ⟨h.familyC, h.fredholm, h.index, fun g => (h.respects g).smul s, h.plim.smul OperatorPair.coherent s⟩
+  ⟨h.familyC, h.fredholm, h.index, fun g => (h.respects g).smul s,
+    h.plim.smul OperatorPair.coherent s⟩
 
 theorem OrientedFamilyAt.smul (h : OrientedFamilyAt a b f K o p) (s : ℤˣ) :
     OrientedFamilyAt a b f K (s • o) p :=
@@ -303,7 +309,8 @@ theorem Equivariant.invariantOrientation_mul (he : Equivariant a b f)
   unfold InvariantOrientation
   rw [a.mul_act, map_mul, map_mul, map_mul]
   let M (y : X) (k : G) :=
-    (linearization a f y).isoTransport (linearization a f (a.act k y)) (a.lin k) (b.lin k) (Lie.Ad G k)
+    (linearization a f y).isoTransport (linearization a f (a.act k y)) (a.lin k) (b.lin k)
+      (Lie.Ad G k)
   have heq := (he.iso g x).isoTransport_trans (he.iso h (a.act g x)) hx (o x)
   have aux {u v : (linearization a f (a.act h (a.act g x))).Orientation} (e : u = v) {w} :
       u = w ↔ v = w := by rw [e]
@@ -386,7 +393,8 @@ theorem FredholmEquation.positive_one (hf : FredholmEquation a b f i) :
   fun o _ x => invariantOrientation_one (hf.fredholm x) b o
 
 theorem FredholmEquation.positive_mul (hf : FredholmEquation a b f i) (g h : G) :
-    PreservesOrientation a b f (g * h) ↔ (PreservesOrientation a b f g ↔ PreservesOrientation a b f h) := by
+    PreservesOrientation a b f (g * h) ↔ (PreservesOrientation a b f g ↔ PreservesOrientation a
+      b f h) := by
   obtain ⟨o, ho⟩ := hf.exists_orient
   rw [hf.positive_iff ho 0, hf.equiv.invariantOrientation_mul (hf.fredholm 0),
     ← hf.positive_iff ho, ← hf.positive_iff ho]
@@ -493,7 +501,8 @@ theorem family_positive_lc (hf : ∀ p, ∃ j, FredholmEquation a b (f p) j)
   have ht : Tendsto (fun z : P × G => (z.1, (0 : X))) (𝓝 (p,g)) (𝓝 (p,0)) :=
     (continuous_fst.prodMk continuous_const).tendsto _
   have ht' : Tendsto (fun z : P × G => (z.1, a.act z.2 0)) (𝓝 (p,g)) (𝓝 (p,a.act g 0)) :=
-    (continuous_fst.prodMk (a.continuous_act.comp (continuous_snd.prodMk continuous_const))).tendsto _
+    (continuous_fst.prodMk (a.continuous_act.comp (continuous_snd.prodMk
+      continuous_const))).tendsto _
   have h₁ := pairOrientationLimit_act ((hp 0).comp ht) (hf p).choose_spec.equiv
     (Eventually.of_forall fun _ => (hf _).choose_spec.equiv) (continuous_snd.tendsto (p,g))
   have h₂ := (hp (a.act g 0)).comp ht'
@@ -577,4 +586,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

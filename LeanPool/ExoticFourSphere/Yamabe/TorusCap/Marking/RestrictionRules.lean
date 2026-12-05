@@ -10,7 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MeasuredManifold
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.ConfigurationPullback
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 
-namespace OAI
+/-!
+# Marking: Restriction Rules
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -18,7 +22,6 @@ namespace Yamabe.TorusCap.Marking.RestrictionIdentities
 
 open Yamabe.Manifolds Yamabe.Monopole Yamabe.Clutching.MarkedFillings
 open scoped Yamabe.NormedInstances
-set_option autoImplicit false
 
 venues X E
 venues D F
@@ -27,7 +30,8 @@ variable {j : D → X} {r : D → SO4} {B B' : Bundle X SpinGaugeGroup}
     {v v' : D → SpinGaugeGroup} {n : ℕ∞} {g : X → SpinGaugeGroup}
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [Model X E] [MeasurableSpace
-    X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+    X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+      [Unparameterized X]
     [RegularModel X ⊤] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [Model D F]
     [MeasurableSpace D] [T2Space D] [SecondCountableTopology D] [LocallyCompactSpace D]
     [BorelSpace D] [Unparameterized D] [RegularModel D ⊤] in
@@ -43,8 +47,10 @@ theorem gauge_capGauge (hj : Smooth ⊤ j) (_hB : B.Regular ⊤) (_hB' : B'.Regu
       mul_one, mul_inv_cancel]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F] [MeasurableSpace D]
-    [T2Space D] [SecondCountableTopology D] [LocallyCompactSpace D] [BorelSpace D] [Unparameterized D] in
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F]
+      [MeasurableSpace D]
+    [T2Space D] [SecondCountableTopology D] [LocallyCompactSpace D] [BorelSpace D]
+      [Unparameterized D] in
 theorem xSm_restriction (hj : Smooth ⊤ j) (hB : B.Regular ⊤) (hv : IsMark j r B v)
     {z : Configuration X} (hz : B.SmoothConfig n z) :
     Bundle.SmoothConfig 1 n (restriction j B v z) :=
@@ -52,8 +58,10 @@ theorem xSm_restriction (hj : Smooth ⊤ j) (hB : B.Regular ⊤) (hv : IsMark j 
     Bundle.regular_one (hv.sm.of_le le_top)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F] [MeasurableSpace D]
-    [T2Space D] [SecondCountableTopology D] [LocallyCompactSpace D] [BorelSpace D] [Unparameterized D] in
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F]
+      [MeasurableSpace D]
+    [T2Space D] [SecondCountableTopology D] [LocallyCompactSpace D] [BorelSpace D]
+      [Unparameterized D] in
 theorem restriction_act (hj : Smooth ⊤ j) (hB : B.Regular ⊤) (hB' : B'.Regular ⊤)
     (hv : IsMark j r B v) (hv' : IsMark j r B' v')
     (hg : B.Gauge B' 1 g) (z : Configuration X) :
@@ -69,14 +77,15 @@ theorem restriction_act (hj : Smooth ⊤ j) (hB : B.Regular ⊤) (hB' : B'.Regul
   unfold restriction
   rw [Bundle.pull_act j₁ hg.smoothBundleMap,
       ← Bundle.act_mul b₁ b'₁ Bundle.regular_one (hg.smoothBundleMap.pull j₁) (hv'.sm.of_le le_top),
-      ← Bundle.act_mul b₁ Bundle.regular_one Bundle.regular_one (hv.sm.of_le le_top) k.smoothBundleMap, fact]
+      ← Bundle.act_mul b₁ Bundle.regular_one Bundle.regular_one (hv.sm.of_le le_top)
+        k.smoothBundleMap, fact]
 
 end Yamabe.TorusCap.Marking.RestrictionIdentities
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 
@@ -84,7 +93,6 @@ namespace Yamabe.TorusCap.Marking
 
 open Yamabe.Manifolds Yamabe.Monopole Yamabe.Clutching.MarkedFillings
 open scoped Yamabe.NormedInstances
-set_option autoImplicit false
 
 venues X E
 venues D F
@@ -94,7 +102,8 @@ variable {j : D → X} {r : D → SO4} {B B' : Bundle X SpinGaugeGroup}
 
 include E F in
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [Model X E] [MeasurableSpace
-    X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+    X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+      [Unparameterized X]
     [RegularModel X ⊤] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [Model D F]
     [MeasurableSpace D] [T2Space D] [SecondCountableTopology D] [LocallyCompactSpace D]
     [BorelSpace D] [Unparameterized D] [RegularModel D ⊤] E F in
@@ -105,16 +114,20 @@ theorem gauge_capGauge (hj : Smooth ⊤ j) (hB : B.Regular ⊤) (hB' : B'.Regula
   RestrictionIdentities.gauge_capGauge hj hB hB' hv hv' hg
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F] [MeasurableSpace D]
-    [T2Space D] [SecondCountableTopology D] [LocallyCompactSpace D] [BorelSpace D] [Unparameterized D] in
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F]
+      [MeasurableSpace D]
+    [T2Space D] [SecondCountableTopology D] [LocallyCompactSpace D] [BorelSpace D]
+      [Unparameterized D] in
 theorem xSm_restriction (hj : Smooth ⊤ j) (hB : B.Regular ⊤) (hv : IsMark j r B v)
     {z : Configuration X} (hz : B.SmoothConfig n z) :
     Bundle.SmoothConfig 1 n (restriction j B v z) :=
   RestrictionIdentities.xSm_restriction hj hB hv hz
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F] [MeasurableSpace D]
-    [T2Space D] [SecondCountableTopology D] [LocallyCompactSpace D] [BorelSpace D] [Unparameterized D] in
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F]
+      [MeasurableSpace D]
+    [T2Space D] [SecondCountableTopology D] [LocallyCompactSpace D] [BorelSpace D]
+      [Unparameterized D] in
 theorem restriction_act (hj : Smooth ⊤ j) (hB : B.Regular ⊤) (hB' : B'.Regular ⊤)
     (hv : IsMark j r B v) (hv' : IsMark j r B' v')
     (hg : B.Gauge B' 1 g) (z : Configuration X) :
@@ -126,4 +139,4 @@ end Yamabe.TorusCap.Marking
 
 end
 
-end OAI
+end ExoticFourSphere

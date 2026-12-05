@@ -11,14 +11,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.LogDerivative
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionRegularity
 public import Mathlib.Topology.Covering.Basic
 
-namespace OAI
+/-! # Transport in trivial bundles: raw equality and generic lemmas -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
 
 public section
-
-/-! # Transport in trivial bundles: raw equality and generic lemmas -/
 
 namespace Yamabe.Localization.Holonomy.Transport
 open scoped Yamabe.NormedInstances
@@ -49,7 +49,8 @@ theorem pt_congr
       A (γ t) (diffWithin γ (Icc 0 1) t 1) =
       A' (γ' t) (diffWithin γ' (Icc 0 1) t 1)) :
     (1 : Bundle X G).parallelTransport A γ = (1 : Bundle Y G).parallelTransport A' γ' := by
-  have eq : EqOn (Connection.pullWithin γ (Icc 0 1) A) (Connection.pullWithin γ' (Icc 0 1) A') (Icc 0 1) := by
+  have eq : EqOn (Connection.pullWithin γ (Icc 0 1) A) (Connection.pullWithin γ' (Icc 0 1) A')
+    (Icc 0 1) := by
     intro t ht
     ext
     exact he t ht
@@ -89,7 +90,8 @@ theorem pt_exp (ξ : Lie G)
     refine (Bundle.one_parallel_iff ud01).mpr ⟨hj.ginv.smoothOn, ?_⟩
     rw [inv_inv]
     intro t ht
-    rw [show Lie.logDerivativeWithin j _ t = Lie.logDerivative j t from diffWithin_eq_diff ht ud01 hj.smoothAt]
+    rw [show Lie.logDerivativeWithin j _ t = Lie.logDerivative j t from diffWithin_eq_diff ht
+      ud01 hj.smoothAt]
     ext
     rw [Lie.logDerivative_exp_smul_apply, one_smul]
     exact (hv t ht).symm
@@ -163,7 +165,8 @@ theorem pt_cover (p : G →G H) (hp : IsCoveringMap p)
     {s : Set X} (hs : UniqueDiffOnLeaves s)
     (l : Connection X H → Connection X G)
     (hl : ∀ A, Connection.push p (l A) = A)
-    (hco : ∀ A, (1 : Bundle X H).SmoothConnectionOn 0 A s → (1 : Bundle X G).SmoothConnectionOn 0 (l A) s)
+    (hco : ∀ A, (1 : Bundle X H).SmoothConnectionOn 0 A s → (1 : Bundle X G).SmoothConnectionOn
+      0 (l A) s)
     {A : Connection X H}
     (hA : (1 : Bundle X H).SmoothConnectionOn 0 A s)
     (hγ : SmoothOn 1 γ I) (hm : MapsTo γ I s)
@@ -197,4 +200,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

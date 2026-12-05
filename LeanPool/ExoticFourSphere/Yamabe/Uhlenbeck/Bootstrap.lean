@@ -12,16 +12,15 @@ import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.HardyDiracEstimate
 import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.LpMorrey
 import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.LpUniform
 
-namespace OAI
-
 /-!
 # Full local regularity
 
-Use `BootstrapData.BootstrapHypotheses` and invoke `BootstrapHypotheses.boundedCurv` or `PolynomialOrder.boundedJet` for
+Use `BootstrapData.BootstrapHypotheses` and invoke `BootstrapHypotheses.boundedCurv` or
+`PolynomialOrder.boundedJet` for
 `poly_q`, `poly_w` or any other weighted field.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 /-!
 ## Exponent bookkeeping for bootstrapping
@@ -95,7 +94,8 @@ a given exponent. -/
 def IntegrabilityOrder (J : List α → ℝ≥0∞ → Prop) (k : ℕ) (p : ℝ≥0∞) : Prop :=
   ∀ L : List α, L.length ≤ k → J L (expo k p (L.length + 1))
 
-theorem IntegrabilityOrder.peak {J : List α → ℝ≥0∞ → Prop} (h : IntegrabilityOrder J k p) (L : List α)
+theorem IntegrabilityOrder.peak {J : List α → ℝ≥0∞ → Prop} (h : IntegrabilityOrder J k p) (L
+  : List α)
     (hL : L.length = k) : J L p := by
   simpa only [hL, expo_peak rfl] using h L hL.le
 
@@ -174,7 +174,8 @@ variable (e : Fin 4 → FilterLimit b.filter × E4 → E4) (c : Fin 4 → W →L
 
 /-- Dirac operator using given frame and Clifford symbol. -/
 def dirac (u : ι → E4 → W) : ι → E4 → W :=
-  fun i x => ∑ j, c j (covariantDeriv (b.bundle i) (b.connection i) b.symbol (e j (.at i, x)) (u i) x)
+  fun i x => ∑ j, c j (covariantDeriv (b.bundle i) (b.connection i) b.symbol (e j (.at i,
+    x)) (u i) x)
 
 /-- Hypotheses for full regularity. -/
 structure BootstrapHypotheses : Prop where
@@ -191,7 +192,8 @@ structure BootstrapHypotheses : Prop where
   small : ∀ᶠ i in b.filter, ∀ k j,
     LpBound (volume.restrict b.dom) 2 (curvatureComponents (b.bundle i) (b.connection i) k j)
       (hardySmall / (1 + ‖b.symbol.dLie‖))
-  curvature : ∀ k j, b.PolynomialOrder (Lie.Ad G) 1 (fun i => curvatureComponents (b.bundle i) (b.connection i) k j)
+  curvature : ∀ k j, b.PolynomialOrder (Lie.Ad G) 1 (fun i => curvatureComponents (b.bundle i)
+    (b.connection i) k j)
   dirac : b.PolynomialOrder b.symbol 1 (b.dirac e c b.w)
 
 end
@@ -221,10 +223,12 @@ private lemma BootstrapHypotheses.dirac_step (hb : b.BootstrapHypotheses e c) {u
     {X : FilterLimit b.filter × E4 → E4} (hX : b.SmoothCoefficient X) :
     b.PolynomialOrder b.symbol (n + 1) (b.dirac e c (b.D b.symbol X u)) := by
   have herr := PolynomialOrder.sum_all fun j =>
-    (h.covariantDeriv_comm hb.valid hb.grad hb.curvature hX (hb.base j)).lin b.symbol (c j) (hb.equiv j)
+    (h.covariantDeriv_comm hb.valid hb.grad hb.curvature hX (hb.base j)).lin b.symbol (c j)
+      (hb.equiv j)
   refine ((hd.covariantDeriv hb.valid hb.grad hX.field).sub herr).congr ?_
 
-  have hs (j : Fin 4) : ∀ᶠ i in b.filter, SmoothSection (b.bundle i) b.symbol (b.D b.symbol (e j) u i) b.dom :=
+  have hs (j : Fin 4) : ∀ᶠ i in b.filter, SmoothSection (b.bundle i) b.symbol (b.D b.symbol (e
+    j) u i) b.dom :=
     (h.covariantDeriv hb.valid hb.grad (hb.base j).field).sec hb.valid
 
   filter_upwards [hb.valid, eventually_all.mpr hs] with i hi hsi x hx
@@ -232,7 +236,8 @@ private lemma BootstrapHypotheses.dirac_step (hb : b.BootstrapHypotheses e c) {u
   have heq :
       covariantDeriv (b.bundle i) (b.connection i) b.symbol a (b.dirac e c u i) x =
         ∑ j, c j (b.D b.symbol X (b.D b.symbol (e j) u) i x) := by
-    refine (covariantDeriv_sum' hi.1 (fun j => (hsi j).linear b.symbol (c j) (hb.equiv j)) hx a).trans ?_
+    refine (covariantDeriv_sum' hi.1 (fun j => (hsi j).linear b.symbol (c j) (hb.equiv j)) hx
+      a).trans ?_
     exact Finset.sum_congr rfl fun j _ =>
       covariantDeriv_linear hi.1 (hsi j) b.symbol (c j) (hb.equiv j) hx a
   rw [heq]
@@ -294,20 +299,26 @@ private lemma op_compare (L : E4 →L[ℝ] W) (hc : Clifford c)
   ring
 
 private lemma BootstrapHypotheses.op (hb : b.BootstrapHypotheses e c) (u : ι → E4 → W) :
-    ∀ᶠ i in b.filter, ∀ x ∈ b.dom, ‖∑ j, c j (dv (b.bundle i) (b.connection i) b.symbol j (u i) x)‖ ≤
-      ‖b.dirac e c u i x‖ + hardySmall * ∑ j, ‖dv (b.bundle i) (b.connection i) b.symbol j (u i) x‖ :=
+    ∀ᶠ i in b.filter, ∀ x ∈ b.dom, ‖∑ j, c j (dv (b.bundle i) (b.connection i) b.symbol j (u i)
+      x)‖ ≤
+      ‖b.dirac e c u i x‖ + hardySmall * ∑ j, ‖dv (b.bundle i) (b.connection i) b.symbol j (u i)
+        x‖ :=
   hb.close.mono fun i hi x hx =>
-    op_compare (((b.bundle i).push b.symbol).covariantDerivative (Connection.push b.symbol (b.connection i)) (u i) x)
+    op_compare (((b.bundle i).push b.symbol).covariantDerivative (Connection.push b.symbol
+      (b.connection i)) (u i) x)
       hb.cliff (v := fun j => e j (.at i, x)) (fun j => hi j x hx)
 
 variable {u : ι → E4 → W}
 
 private lemma BootstrapHypotheses.estimate (hb : b.BootstrapHypotheses e c)
     (hs : ∀ᶠ i in b.filter, SmoothSection (b.bundle i) b.symbol (u i) b.dom) :
-    (InteriorLpBound b.filter b.punctured b.radius 2 u → InteriorLpBound b.filter b.punctured b.radius 2 (b.dirac e c u) →
+    (InteriorLpBound b.filter b.punctured b.radius 2 u → InteriorLpBound b.filter b.punctured
+      b.radius 2 (b.dirac e c u) →
       InteriorLpBound b.filter b.punctured b.radius 4 u ∧
-      ∀ j, InteriorLpBound b.filter b.punctured b.radius 2 (fun i => dv (b.bundle i) (b.connection i) b.symbol j (u i))) ∧
-    (InteriorLpBound b.filter b.punctured b.radius 4 u → InteriorLpBound b.filter b.punctured b.radius 4 (b.dirac e c u) →
+      ∀ j, InteriorLpBound b.filter b.punctured b.radius 2 (fun i =>
+        dv (b.bundle i) (b.connection i) b.symbol j (u i))) ∧
+    (InteriorLpBound b.filter b.punctured b.radius 4 u → InteriorLpBound b.filter b.punctured
+      b.radius 4 (b.dirac e c u) →
       InteriorLpBound b.filter b.punctured b.radius 8 u) := by
   have h := hardy (h := fun i x => ‖b.dirac e c u i x‖) (hb.valid.mono fun _ hi => hi.1)
     hb.orth hs hb.cliff hb.equiv hb.small (hb.op u)
@@ -321,7 +332,8 @@ private lemma BootstrapHypotheses.cont_norm (hb : b.BootstrapHypotheses e c)
 private lemma BootstrapHypotheses.morrey (hb : b.BootstrapHypotheses e c)
     (hs : ∀ᶠ i in b.filter, SmoothSection (b.bundle i) b.symbol (u i) b.dom)
     (hu : InteriorLpBound b.filter b.punctured b.radius 8 u)
-    (hd : ∀ j, InteriorLpBound b.filter b.punctured b.radius 8 (fun i => dv (b.bundle i) (b.connection i) b.symbol j (u i))) :
+    (hd : ∀ j, InteriorLpBound b.filter b.punctured b.radius 8 (fun i =>
+      dv (b.bundle i) (b.connection i) b.symbol j (u i))) :
     InteriorLpBound b.filter b.punctured b.radius ∞ u := by
   have h := (InteriorLpBound.sum_all (fun j => (hd j).norm)).const_mul 2
   refine (hu.weaken (q := 2) (by norm_num)).morrey h ?_ ?_
@@ -329,7 +341,8 @@ private lemma BootstrapHypotheses.morrey (hb : b.BootstrapHypotheses e c)
   · refine (hb.valid.and hs).mono fun i hi x hx => (op_bound _).trans ?_
     rw [Real.norm_of_nonneg (by positivity), ← mul_assoc, Finset.mul_sum]
     refine Finset.sum_le_sum fun j _ => ?_
-    rw [covariantDeriv_fderiv_norm_sq hi.1.1 hi.2 hb.orth hx, norm_mul, Real.norm_of_nonneg (by norm_num),
+    rw [covariantDeriv_fderiv_norm_sq hi.1.1 hi.2 hb.orth hx, norm_mul,
+      Real.norm_of_nonneg (by norm_num),
       mul_comm ‖u i x‖, mul_assoc]
     exact mul_le_mul_of_nonneg_left (norm_inner_le_norm ..) (by norm_num)
 
@@ -369,7 +382,8 @@ private lemma PolynomialOrder.interiorLpBound (h : b.PolynomialOrder τ n f) (hb
     exact (((ih (by omega)).linear B).clm_apply (ih' (by omega))).weaken hr'
 
 omit [FiniteDimensional ℝ (Lie G)] in
-private lemma PolynomialOrder.interiorLpBound_peak (h : b.PolynomialOrder τ n f) (hb : b.FieldBounded)
+private lemma PolynomialOrder.interiorLpBound_peak (h : b.PolynomialOrder τ n f) (hb
+  : b.FieldBounded)
     (hp : 1 ≤ p) (hp' : p ≤ 4)
     (hj : IntegrabilityOrder b.JetBound k p) (hn : n = k + 1) :
     InteriorLpBound b.filter b.punctured b.radius p f := by
@@ -392,11 +406,13 @@ private theorem BootstrapHypotheses.bootstrap (hb : b.BootstrapHypotheses e c) :
     exact hb.morrey (hs L) hu hd
 
 /-- Pointwise bounds extend even to non-orthogonal representations. -/
-private theorem PolynomialOrder.bounded (h : b.PolynomialOrder τ n f) (hb : b.BootstrapHypotheses e c)
+private theorem PolynomialOrder.bounded (h : b.PolynomialOrder τ n f) (hb
+  : b.BootstrapHypotheses e c)
     (s : ℝ) (hs : 0 < s) (hsr : s < b.radius) :
     ∃ C : ℝ, ∀ᶠ i in b.filter, ∀ x ∈ region b.punctured s, ‖f i x‖ ≤ C :=
   h.bound_of_wjet hb.bounded s hs hsr fun L _ =>
-    InteriorLpBound.sup (hb.bootstrap L) s hs hsr (hb.cont_norm ((PolynomialOrder.covariantJetFamily L).sec hb.valid))
+    InteriorLpBound.sup (hb.bootstrap L) s hs hsr (hb.cont_norm
+      ((PolynomialOrder.covariantJetFamily L).sec hb.valid))
 
 /-- Each weighted field has covariant jets of all orders interior bounded,
 uniformly in the family (for each word separately). -/
@@ -417,4 +433,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

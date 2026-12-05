@@ -8,36 +8,40 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.NormalFraming
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.MatchPreimages
 
-namespace OAI
+/-! Framing after resolution, rel exterior. Thimble prescriptions. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Framing after resolution, rel exterior. Thimble prescriptions. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
 def complementaryDisk := openHemisphereᶜ
 lemma complementaryDisk_eq :
     complementaryDisk = splitSphere.reflect.stereographic '' closedUnitDisk := by
- rw [complementaryDisk, openHemisphere, OrthogonalSplit.open_cap, show closedUnitDisk = closedBall (0 : ℂ) 1 from rfl,
+ rw [complementaryDisk, openHemisphere, OrthogonalSplit.open_cap, show closedUnitDisk
+   = closedBall (0 : ℂ) 1 from rfl,
    OrthogonalSplit.closed_cap]
  ext x
  simp [OrthogonalSplit.latitude]
 lemma isCompact_complementaryDisk : IsCompact complementaryDisk :=
     isOpen_hemisphere.isClosed_compl.isCompact
-lemma stereographic_mapsTo_complementaryDisk : MapsTo splitSphere.stereographic unitCircleSet complementaryDisk := fun _ u ⟨_, m, e⟩ =>
+lemma stereographic_mapsTo_complementaryDisk : MapsTo splitSphere.stereographic unitCircleSet
+  complementaryDisk := fun _ u ⟨_, m, e⟩ =>
     (mem_ball_zero_iff.mp m).ne ((splitSphere.stereographic_inj e) ▸ mem_unitCircleSet.mp u)
 
 lemma HandleSites.contracts_complementary_disk (C : HandleSites) :
-  ∃ x ∈ C.sphereInclusion '' complementaryDisk, HomotopicOn (fun _ => x) id (C.sphereInclusion '' complementaryDisk) (C.sphereInclusion '' complementaryDisk) := by
+  ∃ x ∈ C.sphereInclusion '' complementaryDisk, HomotopicOn (fun _ =>
+    x) id (C.sphereInclusion '' complementaryDisk) (C.sphereInclusion '' complementaryDisk) := by
  rw[complementaryDisk_eq,←image_comp]
  let f := C.sphereInclusion ∘ splitSphere.reflect.stereographic
- have a : EmbeddingOn f closedUnitDisk := ((splitSphere.reflect.diffeoOn_stereographic.embeddingOn.mono (subset_univ _)).join
-   C.diffeoOn_sphereInclusion.embeddingOn) (fun _ w => C.hemisphere_compl_subset_source (show _ ∈ complementaryDisk from complementaryDisk_eq ▸ mem_image_of_mem _ w))
+ have a : EmbeddingOn f closedUnitDisk :=
+   ((splitSphere.reflect.diffeoOn_stereographic.embeddingOn.mono (subset_univ _)).join
+   C.diffeoOn_sphereInclusion.embeddingOn) (fun _ w => C.hemisphere_compl_subset_source (show _
+     ∈ complementaryDisk from complementaryDisk_eq ▸ mem_image_of_mem _ w))
  obtain ⟨g, h⟩ := a.exists_leftInverseGerms isCompact_closedUnitDisk
  have z : (0 : ℂ) ∈ closedUnitDisk := by simp
  refine ⟨f 0, mem_image_of_mem _ z,?_⟩
@@ -48,7 +52,8 @@ lemma HandleSites.contracts_complementary_disk (C : HandleSites) :
        (mapsTo_empty g ∅)).congrNear (fun _ _ => rfl)
        (by rintro _ ⟨_, w, rfl⟩; simp [(h _ w).leftInverse_apply])
 
-variable {C : HandleSites} {f : modelSphere → complexTwoSpace} {g : C.ambientSurface → complexTwoSpace} {j : modelSphere × ℂ → complexTwoSpace}
+variable {C : HandleSites} {f : modelSphere → complexTwoSpace} {g : C.ambientSurface →
+  complexTwoSpace} {j : modelSphere × ℂ → complexTwoSpace}
 
 lemma HandleSites.exterior_thickening (a:EmbeddingOn g univ)
     (h:g ∘ C.sphereInclusion =ᶠ[𝓝ˢ complementaryDisk]f)
@@ -65,11 +70,13 @@ lemma HandleSites.exterior_thickening (a:EmbeddingOn g univ)
    rintro _ ⟨x, m, rfl⟩
    have n := (d x m).leftInverse_apply
    have q : Prod.map b id (C.sphereInclusion x, (0 : ℂ)) = (x, 0) := by simp [n]
-   refine ⟨(LocalDiffeoAt.prodMap (d x m).flip.localDiffeoAt (LocalDiffeoAt.id _)).join (by rw[q]; exact (t x m).localDiffeoAt),?_⟩
+   refine ⟨(LocalDiffeoAt.prodMap (d x m).flip.localDiffeoAt (LocalDiffeoAt.id _)).join (by
+     rw[q]; exact (t x m).localDiffeoAt),?_⟩
 
    have e := (t x m).agreesOnZero.trans (h.symm.filter_mono (nhds_le_nhdsSet m))
    filter_upwards [((show Tendsto b (𝓝 (C.sphereInclusion x)) (𝓝 x) by simpa only [n] using
-      (d x m).inverseSmoothAt.continuousAt.tendsto).eventually e), (d x m).rightInverseNear] with s v q
+      (d x m).inverseSmoothAt.continuousAt.tendsto).eventually e),
+        (d x m).rightInverseNear] with s v q
    exact v.trans (congrArg g q)
  obtain ⟨u, gx, q⟩ := C.contracts_complementary_disk
  have d1 := (p u gx).invert (z u)
@@ -89,8 +96,10 @@ def HasFramedRim (C : HandleSites) (p : ScaledDisk) (w : C.ambientSurface× ℂ 
 lemma HasFramedRim.congrNear {p : ScaledDisk} {w z : C.ambientSurface× ℂ → complexTwoSpace} {h}
     (a:HasFramedRim C p w h) (i:p∈C.sites)(s:∀v,w=ᶠ[𝓝 (C.generatingCircle p .first v,0)]z):
     HasFramedRim C p z h :=
-  have u := C.relative_outlet_framing (⟨p, i⟩,.first) (a := (1 : unitCircle → unitCircle)) (by intro r; exact SmoothAt.const _ _) s
-  fun _ x => (a _ x).congrNear (u.compactOpenNhds (attachingCircle_iff.mpr ⟨mem_unitCircleSet.mp x, rfl⟩)).symm
+  have u := C.relative_outlet_framing (⟨p, i⟩,.first) (a := (1 : unitCircle →
+    unitCircle)) (by intro r; exact SmoothAt.const _ _) s
+  fun _ x => (a _ x).congrNear (u.compactOpenNhds (attachingCircle_iff.mpr ⟨mem_unitCircleSet.mp
+    x, rfl⟩)).symm
 
 variable {U : Set complexTwoSpace} {d : ScaledDisk → ℂ → complexTwoSpace}
 
@@ -118,7 +127,8 @@ lemma prescribe_rims_on_subset (k : C.ambientSurface× ℂ → complexTwoSpace)
           (continuousOn_univ.mp (C.generatingCircle_embeddingOn (v p) _).cont))))
       (union_subset (by
          rintro x ⟨z, r, rfl⟩
-         exact Or.inl (mem_image_of_mem _ (C.sphereChartSource_stereographic.mpr (C.puncturedDisk_subset_chart (C.unitCircle_subset_puncturedDisk r)))))
+         exact Or.inl (mem_image_of_mem _ (C.sphereChartSource_stereographic.mpr
+           (C.puncturedDisk_subset_chart (C.unitCircle_subset_puncturedDisk r)))))
         (iUnion₂_subset <| by
           rintro q p _ ⟨r, rfl⟩
           exact Or.inr (C.generatingCircle_axisCircles (v p) _ _)))
@@ -129,24 +139,29 @@ lemma prescribe_rims_on_subset (k : C.ambientSurface× ℂ → complexTwoSpace)
         rcases r with r|r
         · exact C.torusInclusion_boundary j nz r
         obtain ⟨q, hq, h, e⟩ := mem_iUnion₂.mp r
-        cases (C.torusInclusion_eq (v hq) j (torusSlit_puncturedTorus (show TorusFactor.first.coordinateCircle h ∈ torusSlit from rfl)) nz e).1
+        cases (C.torusInclusion_eq (v hq) j (torusSlit_puncturedTorus (show
+          TorusFactor.first.coordinateCircle h ∈ torusSlit from rfl)) nz e).1
         exact n hq)
 
    refine ⟨_, a, g1.trans ?_,?_⟩
    · apply eventually_nhdsSet_iff_forall.mpr
      rintro _ ⟨v, rfl⟩
-     have n := C.thickenedBase_diffeoOn.smoothAt _ (show circleInPlane v ∈ _ from ⟨C.unitCircle_subset_puncturedDisk v.property, rfl⟩)
+     have n := C.thickenedBase_diffeoOn.smoothAt _ (show circleInPlane v ∈ _ from
+       ⟨C.unitCircle_subset_puncturedDisk v.property, rfl⟩)
      have z := c _ (show C.planeInclusion v.val ∈ R from Or.inl (mem_image_of_mem _ v.property))
      exact z.symm.comp_tendsto n.continuousAt
 
    rintro q (rfl|m1)
    · intro x o
      let E := C.outletChart q .first 1
-     have n := (C.outletChart_diffeoOn .first j (a := (1 : unitCircle → unitCircle)) (fun _ => SmoothAt.const ..)).localDiffeoAt
+     have n := (C.outletChart_diffeoOn .first j (a := (1 : unitCircle → unitCircle)) (fun _ =>
+       SmoothAt.const ..)).localDiffeoAt
            (x, 0) (attachingCircle_iff.mpr ⟨mem_unitCircleSet.mp o, rfl⟩)
-     have r : E (x, 0) = (C.generatingCircle q .first (radialDirection x), 0) := by simp [E, HandleSites.outletChart_base, mem_unitCircleSet.mp o]
+     have r : E (x, 0) = (C.generatingCircle q .first (radialDirection x), 0) := by simp [E,
+       HandleSites.outletChart_base, mem_unitCircleSet.mp o]
      refine ⟨n.join (show LocalDiffeoAt u (E (x, 0)) from r.symm ▸ (a _).localDiffeoAt),?_⟩
-     filter_upwards [(SmoothAt.continuousAt ((SmoothAt.id x |>.mk (SmoothAt.const _ (0 : ℂ))).thenComp n.smoothAt)).eventually
+     filter_upwards [(SmoothAt.continuousAt ((SmoothAt.id x |>.mk (SmoothAt.const _ (0
+       : ℂ))).thenComp n.smoothAt)).eventually
         (r.symm ▸ w (radialDirection x))] with z hz
      refine hz.trans ?_
      change s ((E (z, 0)).fst, M (E (z, 0)).snd) = d _ z
@@ -160,7 +175,8 @@ lemma prescribe_rims_on_subset (k : C.ambientSurface× ℂ → complexTwoSpace)
 
 lemma prescribe_all_rims (h :∀ x ∈ complementaryDisk, ThickeningAt j f x) :
    ∃ w, (∀ v, ThickeningAt w g v) ∧
-     SameBoundaryGerm (j ∘ Prod.map splitSphere.stereographic id) (w ∘ C.thickenedBase) ∧ ∀ p ∈ C.sites, HasFramedRim C p w (d p) := by
+     SameBoundaryGerm (j ∘ Prod.map splitSphere.stereographic id) (w ∘ C.thickenedBase) ∧
+       ∀ p ∈ C.sites, HasFramedRim C p w (d p) := by
  obtain ⟨k, q, s⟩ := HandleSites.exterior_thickening b.surfaceEmbedding b.exterior_eq h
  obtain ⟨_, a, c, d⟩ := b.prescribe_rims_on_subset k q Subset.rfl C.finite
  have r : SameBoundaryGerm (j ∘ Prod.map splitSphere.stereographic id) (k ∘ C.thickenedBase) := by
@@ -178,4 +194,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,10 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.MomentMap.Representation
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # Counting the weights fixed by a diagonal subalgebra
 
@@ -26,11 +22,14 @@ simple factors with identically zero diagonal coordinate on `t`. The weight
 count below gives a strictly smaller bound on the possible isotropic dimension.
 -/
 
+namespace ExoticFourSphere
+
+@[expose] public section
+
 namespace Yamabe.MomentMap
 
 open Finset
 noncomputable section
-open Classical
 
 abbrev Diagonal := Fin 4 → ℝ
 abbrev DiagonalSpace := Submodule ℝ Diagonal
@@ -51,17 +50,21 @@ def diagonalLieCoordinates (z : Diagonal) : LieCoordinates
 theorem act_diagonal (z : Diagonal) (v : CoefficientSpace) (w : Weight) :
     act (diagonalLieCoordinates z) v w = (diagValue z w : ℂ) * v w := by
   rcases w with ⟨a,b,c⟩ | ⟨a,b,c⟩ <;> fin_cases a <;> fin_cases b <;> fin_cases c <;>
-    simp [act, doublet, triplet, diagonalCoefficient, raise, lower, circle, sign, diagonalLieCoordinates,
+    simp [act, doublet, triplet, diagonalCoefficient, raise, lower, circle, sign,
+      diagonalLieCoordinates,
       diagValue, bit, symWeight] <;> ring
 
 def zeroWeight (t : DiagonalSpace) (w : Weight) : Prop := ∀ z ∈ t, diagValue z w = 0
 
 def axisZero (t : DiagonalSpace) (k : Fin 4) : Prop := ∀ z ∈ t, z k = 0
 
-def fixedWeights (t : DiagonalSpace) : Finset Weight := univ.filter (zeroWeight t)
+def fixedWeights (t : DiagonalSpace) : Finset Weight := by
+  classical
+  exact univ.filter (zeroWeight t)
 
-def freeFactors (t : DiagonalSpace) : Finset (Fin 3) :=
-  univ.filter (fun k => axisZero t k.castSucc)
+def freeFactors (t : DiagonalSpace) : Finset (Fin 3) := by
+  classical
+  exact univ.filter (fun k => axisZero t k.castSucc)
 
 variable (t : DiagonalSpace)
 
@@ -258,4 +261,4 @@ end Yamabe.MomentMap
 
 end
 
-end OAI
+end ExoticFourSphere

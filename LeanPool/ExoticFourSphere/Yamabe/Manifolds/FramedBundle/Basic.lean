@@ -8,11 +8,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FramedBundle.Collar
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Domains
 
-namespace OAI
-
 /-!
 # Basic operations on framed bundles
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -62,7 +62,8 @@ theorem Compatible.pull (h : P.Compatible t) {r : Tube Z Y} {f : Z → X}
     (hf : Smooth ⊤ f) (hs : r.domain ⊆ t.domain)
     (he : EqOn (f ∘ r.embedding) t.embedding r.domain) :
     (P.pull f).Compatible r :=
-  ⟨h.regular_bundle.pull hf, pull_congr (p := P.bundle) (f := f ∘ r.embedding) he (h.smooth_frame.mono hs)⟩
+  ⟨h.regular_bundle.pull hf, pull_congr (p := P.bundle) (f := f ∘ r.embedding) he
+    (h.smooth_frame.mono hs)⟩
 
 /-- Regularity in-place on the tube range. -/
 theorem Compatible.frame_range (h : P.Compatible t) (ht : t.Regular) :
@@ -73,7 +74,8 @@ theorem Compatible.frame_range (h : P.Compatible t) (ht : t.Regular) :
 /-- Regularity over the seam. -/
 theorem Compatible.frame_mid (h : P.Compatible t) :
     (P.bundle.pull t.centralSlice).SmoothFrame ⊤ (fun y => P.frame (0,y)) :=
-  Bundle.smoothFrameOn_univ.mp (h.smooth_frame.pull (smoothOn_const.prodMk smoothOn_id) (fun y _ => t.centralSlice_domain y))
+  Bundle.smoothFrameOn_univ.mp (h.smooth_frame.pull (smoothOn_const.prodMk smoothOn_id) (fun y _
+    => t.centralSlice_domain y))
 
 end FramedBundle
 
@@ -122,4 +124,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

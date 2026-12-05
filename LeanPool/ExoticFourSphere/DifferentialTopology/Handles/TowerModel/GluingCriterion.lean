@@ -13,17 +13,17 @@ Composition of compatible cuts increases depth while preserving a specified subs
 ambient space.
 -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles.TowerModel
 open GeometricTopology (CircleHomeomorphism SquareBoundary CompactGraph Plane)
 open GeometricTopology.TorusSubdivision
-open GeometricTopology.TorusEmbedding (circleEquiv squareHomeomorph radialPoint TorusParametrization UnitCircle circleCoord polarPoint)
+open GeometricTopology.TorusEmbedding (circleEquiv squareHomeomorph radialPoint
+  TorusParametrization UnitCircle circleCoord polarPoint)
 open GeometricTopology.TorusCompression (AdmitsAngularControl HasPlugs Cut attachingImage)
 open GeometricTopology.TorusInsertion
 open scoped ContDiff
@@ -33,12 +33,14 @@ variable {p q : TorusParametrization} {U X : Set complexTwoSpace}
 abbrev modelCollar := GeometricTopology.TorusEmbedding.ReplacementSupport
 lemma exists_plugs_of_depth_zero {I : Type}[Finite I] {p} {a : Cut p I} (g : IteratedCut 0 a) :
       ∃ C, a.Realizable C ∧ HasPlugs C := by
- obtain ⟨v, x, y,-⟩ := g.exists_small_child_tori (fun _ => (0 : ℝ)) 0 1 (fun _ _ _ _ => by simp) continuous_const.continuousOn one_pos
+ obtain ⟨v, x, y,-⟩ := g.exists_small_child_tori (fun _ => (0 : ℝ)) 0 1 (fun _ _ _ _ =>
+   by simp) continuous_const.continuousOn one_pos
  exact ⟨_, x, y⟩
 
 /-- Composition of compatible cuts with the required depth relation. -/
 lemma iteratedCut_compose {I : Type}[Finite I] {J : I → Type}[∀ i, Finite (J i)] {a : Cut p I}
-  {b : GeometricTopology.TorusCompression.ChildCuts (κ := J) a} (w : GeometricTopology.TorusCompression.CompatibleCuts a b) {n m}
+  {b : GeometricTopology.TorusCompression.ChildCuts (κ := J) a} (w
+    : GeometricTopology.TorusCompression.CompatibleCuts a b) {n m}
   (k : (m = 0 ∧ n = 0 ∧∃ C, a.Realizable C) ∨ (m = n+1 ∧ AdmitsAngularControl a))
   (t :∀ i, IteratedCut n (b i)) :
    IteratedCut m (w.composeCuts a b) := by
@@ -68,7 +70,8 @@ variable {n m : ℕ}
 
 lemma StageRealization.restrict_protected (b : StageRealization p U X n) {V} (v : V ⊆ X) :
     Nonempty (StageRealization p U V n) :=
-  ⟨{b with covers := v.trans b.covers, disjointFromBoundary := b.disjointFromBoundary.mono_right v, avoids := fun _ => (b.avoids _).mono_left v}⟩
+  ⟨{b with covers := v.trans b.covers, disjointFromBoundary := b.disjointFromBoundary.mono_right
+    v, avoids := fun _ => (b.avoids _).mono_left v}⟩
 
 lemma StageRealization.cut_subset (b : StageRealization p U X n) {V} (v : U ⊆ V)
     (r : attachingImage p ⊆ V) :
@@ -140,9 +143,11 @@ theorem glue_realizations
   obtain ⟨i, t⟩ := mem_iUnion.mp l
   exact (q (g.contained i (childCut_subset b g _ t))).elim
  case shade =>
-  rw[show f.boundary = a.boundary ∪⋃i, (b i).cut.boundary from rfl, disjoint_union_left, disjoint_union_right,
+  rw[show f.boundary = a.boundary ∪⋃i, (b i).cut.boundary from rfl, disjoint_union_left,
+    disjoint_union_right,
        disjoint_iUnion_right, disjoint_iUnion_left]
-  refine ⟨⟨s, fun i => disjoint_left.mpr fun _ l y => disjoint_left.mp s l (v i ⟨a.boundary_subset l, y⟩)⟩,
+  refine ⟨⟨s, fun i => disjoint_left.mpr fun _ l y => disjoint_left.mp s l (v i
+    ⟨a.boundary_subset l, y⟩)⟩,
         fun i =>?_⟩
   rw[disjoint_union_right, disjoint_iUnion_right]
   refine ⟨disjoint_left.mpr fun _ l y => disjoint_left.mp (b i).disjointFromBoundary l
@@ -152,7 +157,8 @@ theorem glue_realizations
   exact (z.top d).mono (b i).cut.boundary_subset (b j).covers
  case firm =>
   rintro ⟨i, t⟩
-  refine modelCollar.enlarge_collar ((b i).admissible t) ((b i).contained _) ((g.openSets i).sdiff a.compact.isClosed)
+  refine modelCollar.enlarge_collar ((b i).admissible t) ((b i).contained _) ((g.openSets
+    i).sdiff a.compact.isClosed)
       (sdiff_subset.trans (g.contained i)) ?_
   rintro x ⟨(l|l), h⟩
   · exact (h.2 l).elim
@@ -165,14 +171,16 @@ theorem glue_realizations
   by_cases d : i = j
   · subst j
     exact (b i).pairwiseDisjoint (show t ≠ y from fun e => n (e ▸ rfl))
-  exact (g.disjoint d).mono (((b i).contained t).trans sdiff_subset) (((b j).contained y).trans sdiff_subset)
+  exact (g.disjoint d).mono (((b i).contained t).trans sdiff_subset) (((b j).contained y).trans
+    sdiff_subset)
  case away =>
   rintro ⟨i, t⟩
   rw [disjoint_union_left, disjoint_iUnion_left]
   refine ⟨disjoint_right.mpr fun _ j y => ((b i).contained t j).2 (u y), fun j =>?_⟩
   by_cases d : j = i
   · subst j; exact (b i).avoids t
-  exact (g.disjoint d).mono ((b j).covers.trans (childCut_subset b g _)) (((b i).contained t).trans sdiff_subset)
+  exact (g.disjoint d).mono ((b j).covers.trans (childCut_subset b g _)) (((b i).contained
+    t).trans sdiff_subset)
 end Merge
 
 end DifferentialTopology.Handles.TowerModel
@@ -181,4 +189,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

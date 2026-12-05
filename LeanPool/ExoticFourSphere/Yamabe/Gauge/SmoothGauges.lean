@@ -11,11 +11,11 @@ public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.GroupSmoothness
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.MatrixNeighborhood
 
-namespace OAI
-
 /-!
 Additional gauge-group results including density of smooth sections.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -65,7 +65,8 @@ public theorem continuous_eval_one [Fact ((1 : Bundle X SpinGaugeGroup).Regular 
     Continuous (fun p : SobolevGaugeGroup (1 : Bundle X SpinGaugeGroup) m × X => p.1 p.2) := by
   refine continuous_iff_continuousAt.mpr ?_
   rintro ⟨g, x⟩
-  simpa only [Bundle.frame_one, inv_one, one_mul, mul_one] using MixedRegularity.continuousAt (mixedMap_id g x).frame
+  simpa only [Bundle.frame_one, inv_one, one_mul, mul_one] using MixedRegularity.continuousAt
+    (mixedMap_id g x).frame
 
 variable {B m}
 
@@ -88,7 +89,8 @@ variable (B m)
 public theorem hMixW_iff {u : T → X → SpinGaugeGroup}
     (hrot : ∀ᶠ t in 𝓝[insert t s] t, ∀ x, SpinGaugeGroup.rot (u t x) = 1) :
     (∀ x, B.MixedMapWithin B n m u s t x) ↔
-      (∀ᶠ t in 𝓝[insert t s] t, SobolevGauge B m (u t)) ∧ SmoothWithin n (fun t => pack B m (u t)) s t := by
+      (∀ᶠ t in 𝓝[insert t s] t, SobolevGauge B m (u t)) ∧ SmoothWithin n (fun t =>
+        pack B m (u t)) s t := by
   rw [smoothWithin_iff_hMixW]
   have aux (h : ∀ᶠ t in 𝓝[insert t s] t, SobolevGauge B m (u t)) (x : X) :
       ∀ᶠ p in 𝓝[insert t s ×ˢ Set.univ] (t, x),
@@ -154,7 +156,8 @@ private theorem retract_spec (v : (matrices B).SobolevSections m) (hv : ∀ x, v
   have hm (x : X) : B.MixedMap B ⊤ m (fun w => τ.r ∘ w.val) v x :=
     τ.hMixW_r (mixedSection_id good_matrices v x) (hv x)
   refine ⟨val_pack (of_mixedMap hm (fun x => τ.rot (v x)) : _), ?_⟩
-  have hr (w : (matrices B).SobolevSections m) (x : X) : SpinGaugeGroup.rot ((τ.r ∘ w.val) x) = 1 := τ.rot _
+  have hr (w : (matrices B).SobolevSections m) (x : X) : SpinGaugeGroup.rot ((τ.r ∘ w.val) x)
+    = 1 := τ.rot _
   exact ((hMixW_iff B m (.of_forall hr)).mp hm).2
 
 end MatrixModel.ProjectionNeighborhood
@@ -164,7 +167,8 @@ local notation "M" => (Spinor →L[ℝ] Spinor)
 /-- A smooth equivariant retraction near the matrix image of the kernel group.
 Its pointwise application retracts the corresponding neighborhood of Sobolev matrices. -/
 public theorem exists_retract :
-    ∃ (W : Set M) (r : M → SpinGaugeGroup) (R : (B.positiveSpinors.hom B.positiveSpinors).SobolevSections m → SobolevGaugeGroup B m),
+    ∃ (W : Set M) (r : M → SpinGaugeGroup) (R : (B.positiveSpinors.hom
+      B.positiveSpinors).SobolevSections m → SobolevGaugeGroup B m),
       IsOpen W ∧ SmoothOn ⊤ r W ∧ (∀ A, SpinGaugeGroup.rot (r A) = 1) ∧
       (∀ g : SpinGaugeGroup, SpinGaugeGroup.rot g = 1 →
         (SpinGaugeGroup.pos g : M) ∈ W ∧ r (SpinGaugeGroup.pos g) = g) ∧
@@ -173,7 +177,8 @@ public theorem exists_retract :
         A' ∈ W ∧ r A' = c * r A * c⁻¹) ∧
       IsOpen {v : (B.positiveSpinors.hom B.positiveSpinors).SobolevSections m | ∀ x, v x ∈ W} ∧
       SmoothOn ⊤ R {v | ∀ x, v x ∈ W} ∧
-      (∀ v : (B.positiveSpinors.hom B.positiveSpinors).SobolevSections m, (∀ x, v x ∈ W) → ∀ x, R v x = r (v x)) := by
+      (∀ v : (B.positiveSpinors.hom B.positiveSpinors).SobolevSections m, (∀ x, v x ∈ W) → ∀ x,
+        R v x = r (v x)) := by
   obtain ⟨τ⟩ := nonempty_tube
   exact ⟨τ.W, τ.r, τ.retract, τ.isOpen, τ.smooth, τ.rot,
     fun g hg => ⟨τ.mem g hg, τ.left g hg⟩,
@@ -205,4 +210,4 @@ public theorem dense_smooth : Dense {g : SobolevGaugeGroup B m | B.SmoothBundleM
 end Yamabe.Gauge.SobolevGaugeGroup
 
 end
-end OAI
+end ExoticFourSphere

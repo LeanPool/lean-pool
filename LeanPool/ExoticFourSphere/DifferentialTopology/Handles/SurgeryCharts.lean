@@ -7,14 +7,17 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.SmoothCancellation
 
-namespace OAI
+/-!
+# Handles: Surgery Charts
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -43,7 +46,8 @@ lemma fit_chart
   let g : E → E := fun z => r⁻¹ • (z - u x)
   have w : LeftInverse g f := fun z => by simp [g, f, inv_smul_smul₀ (ne_of_gt a.1)]
   refine ⟨_, (show DiffeoOn f K from ⟨fun z _ => ?_, w.injective.injOn⟩).join c y⟩
-  have : LeftInverseGerm f g z := ⟨by dsimp [f]; fun_prop, by dsimp [g]; fun_prop, Eventually.of_forall w⟩
+  have : LeftInverseGerm f g z := ⟨by dsimp [f]; fun_prop, by dsimp [g]; fun_prop,
+    Eventually.of_forall w⟩
   exact this.immersionAt.localDiffeoAt_of_dim_eq (by rw [localDim_eq_finrank, localDim_eq_finrank])
 
 lemma fit_proper {n}
@@ -54,9 +58,11 @@ lemma fit_proper {n}
   obtain ⟨u, m⟩ := ne
   obtain ⟨W, h⟩ := (splitLastAxis n).exists_pole u
   let p := W.reflect
-  have q {z} (e : z ∈ K) : z ≠ p.reflect.pole := by rw [W.reflect_reflect, h]; intro r; exact m (r ▸ e)
+  have q {z} (e : z ∈ K) : z ≠ p.reflect.pole := by rw [W.reflect_reflect,
+    h]; intro r; exact m (r ▸ e)
   have c : DiffeoOn p.projection K := ⟨fun _ e => p.localDiffeoAt_projection (q e),
-    (show LeftInvOn p.stereographic p.projection K from fun _ e => p.stereographic_projection (q e)).injOn⟩
+    (show LeftInvOn p.stereographic p.projection K from fun _ e =>
+      p.stereographic_projection (q e)).injOn⟩
   obtain ⟨v, r⟩ := fit_chart (k.image_of_continuousOn c.cont) x (by simpa)
   exact ⟨_, (c.join r (mapsTo_image _ _)).extends_to_open k⟩
 
@@ -82,7 +88,8 @@ lemma FramedSurgery.proper_transferredRegion {D}
     (ne : Dᶜ.Nonempty) :
     IsCompact (transferredRegion g f u D) ∧ (transferredRegion g f u D)ᶜ.Nonempty := by
   rw [a.transferredRegion_eq ((pivot_surjectiveDifferential _).trans v), compl_compl]
-  have z := a.diffeoOn.mono (show Dᶜ ⊆ openExterior f from fun _ x y => x (v (pivot_surjectiveDifferential _ y)))
+  have z := a.diffeoOn.mono (show Dᶜ ⊆ openExterior f from fun _ x y =>
+    x (v (pivot_surjectiveDifferential _ y)))
   exact ⟨(z.image c.isOpen_compl).isClosed_compl.isCompact, ne.image u⟩
 
 omit [CompactSpace M] in
@@ -108,7 +115,8 @@ lemma exists_surgery_from_chart [Nonempty M] [Nonempty S] [Nonempty X]
 abbrev HasCancelingPair (X : Type) [TopologicalSpace X] [SmoothRetract X] [CompactSpace X]
     (I : Type) [Finite I] (p q : ℕ) :=
   ∃ Z : CompactLevel, ∃ A : Trace X Z, ∃ B : Trace Z X,
-    HasSurgeryPresentation (constantIndex I p) (constantIndex I (q+1)) A ∧ HasSurgeryPresentation (constantIndex I (p+1)) (constantIndex I q) B ∧
+    HasSurgeryPresentation (constantIndex I p) (constantIndex I (q+1)) A ∧
+      HasSurgeryPresentation (constantIndex I (p+1)) (constantIndex I q) B ∧
     A •• B = cylinderTrace X
 
 /-- Introduce a cancelling pair. -/
@@ -117,8 +125,11 @@ lemma exists_canceling_pair {J : Type} [Unique J] {p q : ℕ} (n : 0 < q)
   let t : 1 ∈ Ioc (0 : ℝ) 1 := right_mem_Ioc.mpr zero_lt_one
   let F := (lower_model (I := J) (lowerSplit p q)).resize t
   let G := (upper_model (I := J) (upperSplit p q)).resize t
-  let D := range (attachingMap (resized 1 (lowerAttachment J p q))) ∪ range (attachingMap (resized 1 (upperAttachment J p q)))
-  have w : IsClosed D := F.sourceAdmissible.continuousInjection.isClosedEmbedding.isClosed_range.union G.sourceAdmissible.continuousInjection.isClosedEmbedding.isClosed_range
+  let D := range (attachingMap (resized 1 (lowerAttachment J p q))) ∪ range (attachingMap
+    (resized 1 (upperAttachment J p q)))
+  have w : IsClosed D :=
+    F.sourceAdmissible.continuousInjection.isClosedEmbedding.isClosed_range.union
+    G.sourceAdmissible.continuousInjection.isClosedEmbedding.isClosed_range
   have v : Dᶜ.Nonempty := by
     refine ⟨((splitLastAxis q).reflect.pole, (splitLastAxis p).reflect.pole),?_⟩
     rintro (⟨z, h⟩|⟨z, h⟩)
@@ -129,7 +140,8 @@ lemma exists_canceling_pair {J : Type} [Unique J] {p q : ℕ} (n : 0 < q)
   have : Nonempty X := ⟨x⟩
   have : Nonempty (unitEuclideanSphere (p+q+1)) := ⟨pole _⟩
   have : Nonempty (centerPair p q) := ⟨v.some⟩
-  obtain ⟨Z, E, l, f', g', _, i, y, e, f⟩ := exists_surgery_from_chart F subset_union_left k o y (fun _ => Nat.zero_lt_succ _)
+  obtain ⟨Z, E, l, f', g', _, i, y, e, f⟩ := exists_surgery_from_chart F subset_union_left k o y
+    (fun _ => Nat.zero_lt_succ _)
   obtain ⟨a, h⟩ := G.sourceAdmissible.collarComparison e.diffeoOn (subset_union_right.trans y)
   obtain ⟨_, _, _, b⟩ := a.exists_surgery_result (fun _ => n)
   obtain ⟨u, k, t⟩ := cancels_model e h i f b (by omega) t
@@ -141,4 +153,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

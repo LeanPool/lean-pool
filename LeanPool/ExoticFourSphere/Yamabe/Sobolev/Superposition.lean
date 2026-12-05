@@ -13,8 +13,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Product
 import LeanPool.ExoticFourSphere.Yamabe.Sobolev.SobolevEmbedding
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
-namespace OAI
-
 /-!
 # Local superposition in high regularity
 
@@ -30,6 +28,8 @@ the continuous functions, then induct through the Sobolev orders, using
 that multiplying an H^j section by an H^{m-1} section preserves H^j for
 0 ≤ j ≤ m-1.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 open Yamabe.Manifolds Set Filter Topology
@@ -83,7 +83,8 @@ private theorem zero : Step ι E F B A k m 0 := by
       (h _).contDiffAt.continuousAt.comp
         (f := fun t => (a, u.eval t))
         (continuousAt_const.prodMk (u.continuous_eval hr).continuousAt)
-  refine ⟨?_, hc, (coef_modeOfL _).trans (congrArg hartleyCoefficient (funext (toContinuousMap_eval hc)))⟩
+  refine ⟨?_, hc, (coef_modeOfL _).trans (congrArg hartleyCoefficient (funext
+    (toContinuousMap_eval hc)))⟩
   refine (Parametric.of_contDiff (modeOfL (ι := ι) (E := F)).contDiff).comp
     (Parametric.curry_toContinuousMap (f := g) fun t => ?_)
   exact ((h (u.eval t)).reparam (φ := Prod.fst)
@@ -148,7 +149,8 @@ private theorem successor (ih : Step ι E F B A k m j)
   · refine (Parametric.of_contDiff L.contDiff).comp
       (pv.prodMk (Parametric.pi (g := bdy) fun i => ?_))
     have pc := (Parametric.of_contDiff Bop.isBoundedBilinearMap.contDiff).comp
-      ((Parametric.of_contDiff ((Modes.derivative (E := E) hr i).contDiff.comp contDiff_snd)).prodMk pw)
+      ((Parametric.of_contDiff ((Modes.derivative (E := E) hr i).contDiff.comp
+        contDiff_snd)).prodMk pw)
     exact pc
   · refine (Modes.coef_ungraph hj1 _ _ ?_).trans ev
     intro i n
@@ -251,7 +253,8 @@ public theorem superpose_local {ψ : P × E → F} {s : Set (P × E)} {p : P} {e
         Eventually.of_forall fun _ => rfl⟩
     · intro n hn
       exact ⟨fun z => g z.1,
-        Parametric.reparam (φ := Prod.fst) ((hg u).mono hn) (Eventually.of_forall fun _ => continuousAt_fst),
+        Parametric.reparam (φ := Prod.fst) ((hg u).mono hn) (Eventually.of_forall fun _ =>
+          continuousAt_fst),
         Eventually.of_forall fun _ => rfl⟩
   · have t : ContinuousAt (fun z => (parameter z.1, embedding p z.1, z.2)) (p, e) :=
       (continuous_parameter.continuousAt.comp continuousAt_fst).prodMk
@@ -263,4 +266,4 @@ end Yamabe.Sobolev
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -5,6 +5,7 @@ Authors: OpenAI
 -/
 module
 
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import LeanPool.ExoticFourSphere.Yamabe.Degree.ParameterRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Fredholm.ColumnStabilization
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.Conjugation
@@ -18,14 +19,6 @@ import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.Analysis.LocallyConvex.HahnBanach
 
-namespace OAI
-
-set_option autoImplicit false
-
-noncomputable section
-
-namespace Yamabe.Degree.SliceCharts
-
 /-!
 ## Sliced: IFT chart criterion for a local presentation by sliced zeros
 
@@ -37,6 +30,13 @@ with transition derivative computed in that fixed slice/presentation.
 
 Only `C¹` is used. The coordinate target `E` will be finite-dimensional.
 -/
+
+namespace ExoticFourSphere
+
+
+noncomputable section
+
+namespace Yamabe.Degree.SliceCharts
 
 section Sliced
 
@@ -217,7 +217,8 @@ variable {D : Z →L[ℝ] T} {R : Z →L[ℝ] E} {d : DetOrientation D} {o : Lin
 
 theorem Frames.exists_equiv [FiniteDimensional ℝ D.ker] (h : Frames D d R o) :
     ∃ a : D.ker ≃L[ℝ] E,
-      (∀ x : D.ker, a x = R x) ∧ LinearOrientation.map a.toLinearEquiv (DetOrientation.kernelOrientation D d) = o := by
+      (∀ x : D.ker, a x = R x) ∧ LinearOrientation.map a.toLinearEquiv
+        (DetOrientation.kernelOrientation D d) = o := by
   refine ⟨(LinearEquiv.ofBijective _ h.bij).toContinuousLinearEquiv, fun _ => rfl, ?_⟩
   have hh := h.pos
   rw [LinearOrientation.fmap_of_bijective h.bij] at hh
@@ -230,7 +231,8 @@ theorem Frames.map (h : Frames D d R o) (hs : Surjective D)
     {p : Z →L[ℝ] Z'} {q : T →L[ℝ] T'}
     (hq : D.IsQuasiIso D' p q) (hp : ∀ z, R' (p z) = R z) :
     Frames D' (DetOrientation.map D D' p q d) R' o := by
-  have hc : (DetOrientation.row D' R').comp (D.kerMap D' p).toLinearMap = DetOrientation.row D R := by
+  have hc : (DetOrientation.row D' R').comp (D.kerMap D' p).toLinearMap = DetOrientation.row D R
+    := by
     apply LinearMap.ext
     intro x
     change R' (D.kerMap D' p x) = R x
@@ -276,9 +278,11 @@ theorem FramesAug.parameter (hb : Bijective D) (d : DetOrientation D) (C : P →
     ⟨fun _ _ h => Prod.ext (Subsingleton.elim ..) h, fun p => ⟨(0, p), rfl⟩⟩
   refine ⟨bs.comp ha.bij, ?_⟩
   change LinearOrientation.fmap (snd.comp (DetOrientation.row _ (R.prodMap (.id ℝ P)))) _ = _
-  have hsg : DetOrientation.kernelOrientation D d = (d /ₛ DetOrientation.plus D) • LinearOrientation.pos D.ker := by
+  have hsg : DetOrientation.kernelOrientation D d = (d /ₛ DetOrientation.plus D) •
+    LinearOrientation.pos D.ker := by
     rw [← DetOrientation.kernelOrientation_plus, ← SignEquiv.map_smul, sdiv_smul]
-  rw [LinearOrientation.fmap_comp_apply bs ha.bij, ha.pos, hsg, SignEquiv.map_smul, SignEquiv.smul_apply,
+  rw [LinearOrientation.fmap_comp_apply bs ha.bij, ha.pos, hsg, SignEquiv.map_smul,
+    SignEquiv.smul_apply,
     SignEquiv.map_smul, LinearOrientation.fmap_snd]
 
 theorem FramesAug.map_of_bijective (h : FramesAug D d C pOri K o)
@@ -288,7 +292,8 @@ theorem FramesAug.map_of_bijective (h : FramesAug D d C pOri K o)
     {p : Z →L[ℝ] Z} {q : T →L[ℝ] T} (hq : D.IsQuasiIso D' p q)
     (r : P →L[ℝ] P') (hr : Bijective r)
     (hc : ∀ v, C' (r v) = q (C v)) (hk : ∀ z v, K' (p z, r v) = K (z, v)) :
-    FramesAug D' (DetOrientation.map D D' p q d) C' (LinearOrientation.fmap r.toLinearMap pOri) K' o := by
+    FramesAug D' (DetOrientation.map D D' p q d) C' (LinearOrientation.fmap r.toLinearMap pOri)
+      K' o := by
   unfold FramesAug
   rw [← DetOrientation.map_augment hf hq hr hc]
   exact Frames.map h hs (hq.coprod hr hc) (fun w => hk w.1 w.2)
@@ -314,7 +319,8 @@ theorem FramesAug.extend (h : FramesAug D d C pOri K o)
     {C' : P' →L[ℝ] T} {K' : (Z × P') →L[ℝ] E × S}
     (hc : ∀ v, C' (e (v, 0)) = C v)
     (hk : ∀ z v s, K' (z, e (v, s)) = (K (z, v), s)) :
-    FramesAug D d C' (LinearOrientation.map e.toLinearEquiv (LinearOrientation.prod pOri sOri)) K' (LinearOrientation.prod o sOri) := by
+    FramesAug D d C' (LinearOrientation.map e.toLinearEquiv (LinearOrientation.prod pOri sOri))
+      K' (LinearOrientation.prod o sOri) := by
   let r := (e : (P × S) →L[ℝ] P')
   let B : S →L[ℝ] T := C' ∘L r ∘L .inr ℝ P S
   let K₀ := K' ∘L (ContinuousLinearMap.id ℝ Z).prodMap r
@@ -324,14 +330,16 @@ theorem FramesAug.extend (h : FramesAug D d C pOri K o)
     intro y
     obtain ⟨x, rfl⟩ := hs y
     exact ⟨(x, 0), by simp⟩
-  have h₀ : FramesAug D d (C.coprod B) (LinearOrientation.prod pOri sOri) K₀ (LinearOrientation.prod o sOri) := by
+  have h₀ : FramesAug D d (C.coprod B) (LinearOrientation.prod pOri sOri) K₀
+    (LinearOrientation.prod o sOri) := by
     unfold FramesAug
     rw [← DetOrientation.augment_assoc hf]
     exact (Frames.aug h (hf.coprod C) hs B sOri).map hs' hass
       (fun z => hk z.1.1 z.1.2 z.2)
   -- Change coordinates on parameter space.
   rw [← LinearOrientation.fmap_toLinearMap, ← DetOrientation.map_refl D d]
-  refine h₀.map_of_bijective hf (hass.surjective_iff.mp hs') (.refl _) r e.bijective ?_ (fun _ _ => rfl)
+  refine h₀.map_of_bijective hf (hass.surjective_iff.mp hs') (.refl _) r e.bijective ?_ (fun _ _
+    => rfl)
   rintro ⟨p, s⟩
   change C' (e (p, s)) = C p + C' (e (0, s))
   rw [← hc, ← map_add, ← map_add]
@@ -489,7 +497,8 @@ theorem surj : Surjective (matrix a f p x) := by
     unfold matrix
     rw [ContinuousLinearMap.coprod_apply, map_zero, add_zero]
     exact Prod.ext (w.free.is_complex t) (w.left t)
-  refine ⟨(z, v) + ((linearization a (f p) x).L (u - (linearization a (f p) x).leftInverse z), 0), ?_⟩
+  refine ⟨(z, v) + ((linearization a (f p) x).L (u - (linearization a (f p) x).leftInverse z),
+    0), ?_⟩
   rw [map_add, hL, matrix_apply w.diff]
   exact Prod.ext (add_zero _) (add_sub_cancel _ _)
 
@@ -504,7 +513,8 @@ theorem section_exists :
     ∃ σ : a.OrbitSpace → X, RightInverse σ a.orbitProjection ∧ σ (a.orbitProjection x) = x ∧
       ContDiffAt ℝ 1 (σ ∘ a.orbitProjection) x ∧
       (∀ᶠ y in 𝓝 x, (linearization a (f p) x).leftInverse (σ (a.orbitProjection y) - x) = 0) ∧
-      ∀ v, (linearization a (f p) x).leftInverse v = 0 → fderiv ℝ (σ ∘ a.orbitProjection) x v = v := by
+      ∀ v, (linearization a (f p) x).leftInverse v = 0 → fderiv ℝ (σ ∘ a.orbitProjection) x v
+        = v := by
   obtain ⟨s⟩ := r.aGood.exists_slice (B := (linearization a (f p) x).leftInverse) w.reg.free
     (ContinuousLinearMap.ext w.left)
   choose out hout using a.surjective_q
@@ -517,7 +527,8 @@ theorem section_exists :
     rw [← hg, s.proj_act g hy]
   refine ⟨σ, fun u => (s.q_proj _).trans (hout u), he.self_of_nhds.trans s.proj_self,
     ?_, ?_, fun v hv => ?_⟩
-  · exact ((s.smoothOn_proj.smoothAt s.mem_nhds).contDiffAt.of_le (by simp)).congr_of_eventuallyEq he
+  · exact ((s.smoothOn_proj.smoothAt s.mem_nhds).contDiffAt.of_le (by
+    simp)).congr_of_eventuallyEq he
   · filter_upwards [s.mem_nhds, he] with y hy he'
     rw [Function.comp_apply] at he'
     rw [he', s.proj_aligned hy]
@@ -527,7 +538,8 @@ theorem section_exists :
 omit [FiniteDimensional ℝ P] [CompleteSpace X] [CompleteSpace Y] in
 theorem lifts (hm : h m = (p, a.orbitProjection x)) (t : Set (X × P))
     (ht : t ∈ 𝓝 (x, p)) :
-    ∀ᶠ n in 𝓝 m, ∃ z ∈ t, (linearization a (f p) x).leftInverse (z.1 - x) = 0 ∧ h n = orbit a z := by
+    ∀ᶠ n in 𝓝 m, ∃ z ∈ t, (linearization a (f p) x).leftInverse (z.1 - x) = 0 ∧ h n = orbit a z
+      := by
   obtain ⟨σ, hσ, hσx, hc, he, _⟩ := w.section_exists
   have hs : Tendsto (fun z : X × P => (σ (a.orbitProjection z.1), z.2)) (𝓝 (x, p)) (𝓝 (x, p)) := by
     have hx : Tendsto (σ ∘ a.orbitProjection) (𝓝 x) (𝓝 x) := by
@@ -652,7 +664,9 @@ theorem exists_rep (h : M → P × a.OrbitSpace) (m : M) :
   obtain ⟨x, hx⟩ := a.surjective_q (h m).2
   exact ⟨_, x, Prod.ext rfl hx.symm⟩
 
-public theorem _root_.OAI.Yamabe.Degree.RegularFamily.locDim (r : RegularFamily a b f i h) (dim : i + Module.finrank ℝ P = d) :
+public theorem _root_.ExoticFourSphere.Yamabe.Degree.RegularFamily.locDim (r
+  : RegularFamily a b f i h) (dim
+  : i + Module.finrank ℝ P = d) :
     LocalDimension d M := by
   intro m
   obtain ⟨p, x, hm⟩ := exists_rep h m
@@ -676,7 +690,8 @@ section Reduction
 
 omit [CompleteSpace X] [CompleteSpace Y] [FiniteDimensional ℝ P] [FiniteDimensional ℝ E] in
 theorem OrientsChart.frameAug (hk : OrientsChart o pOri p x k oE) :
-    FramesAug (verticalMatrix (linearization a (f p) x)) (verticalDet (linearization a (f p) x) (o p x))
+    FramesAug (verticalMatrix (linearization a (f p) x)) (verticalDet (linearization a (f p) x)
+      (o p x))
       (col G f p x) pOri (fderiv ℝ (k ∘ orbit a) (x, p)) oE :=
   hk.frame
 
@@ -895,7 +910,9 @@ theorem Positive.eventually (r : OrientedFamily a b f i h o)
   exact ⟨q, y, k, hz'.symm, rfl, hr (q, y) hz⟩
 
 /-- The oriented atlas of the regular moduli space. -/
-public def _root_.OAI.Yamabe.Degree.OrientedFamily.atlas (r : OrientedFamily a b f i h o) (pOri : LinearOrientation P)
+public def _root_.ExoticFourSphere.Yamabe.Degree.OrientedFamily.atlas (r
+  : OrientedFamily a b f i h o) (pOri
+  : LinearOrientation P)
     (dim : i + Module.finrank ℝ P = d) : TraceAtlas d M where
   positive := Positive o pOri h
   chart := by
@@ -915,7 +932,7 @@ public def _root_.OAI.Yamabe.Degree.OrientedFamily.atlas (r : OrientedFamily a b
     obtain ⟨k', rfl, hk'⟩ := he'.at_rep r hm
     exact hk.compare hk' (r := r.toRegularFamily) ⟨m, hm⟩ hm
 
-public theorem _root_.OAI.Yamabe.Degree.OrientedFamily.positive_proj
+public theorem _root_.ExoticFourSphere.Yamabe.Degree.OrientedFamily.positive_proj
     (r : OrientedFamily a b f i h o) (pOri : LinearOrientation P)
     (dim : i + Module.finrank ℝ P = d)
     (hi : i = 0) {m : M} {p : P} {x : X} (hm : h m = (p, a.orbitProjection x))
@@ -937,7 +954,7 @@ public theorem _root_.OAI.Yamabe.Degree.OrientedFamily.positive_proj
     rw [hsg]
     exact FramesAug.parameter hb (verticalDet _ (o p x)) (col G f p x) pOri
 
-public theorem _root_.OAI.Yamabe.Degree.OrientedFamily.productCharts
+public theorem _root_.ExoticFourSphere.Yamabe.Degree.OrientedFamily.productCharts
     {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
     {P' : Type} [NormedAddCommGroup P'] [NormedSpace ℝ P'] [FiniteDimensional ℝ P']
     {M' : Type} [TopologicalSpace M']
@@ -971,4 +988,4 @@ end Yamabe.Degree.SliceCharts
 
 end
 
-end OAI
+end ExoticFourSphere

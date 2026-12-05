@@ -9,7 +9,11 @@ public import Mathlib.Topology.Instances.AddCircle.Real
 import LeanPool.ExoticFourSphere.Yamabe.Clutching.TorusLift
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionSphereMaps
 
-namespace OAI
+/-!
+# Monopole: Torus Null Homotopy
+-/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Monopole.UniversalGaugeCover
@@ -45,4 +49,4 @@ end Yamabe.Monopole.UniversalGaugeCover
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -15,8 +15,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.CalibrationHessian
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeCoercive
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeMomentActions
 
-namespace OAI
-
 /-!
 # Globalization of the potential estimate
 
@@ -28,7 +26,7 @@ choosing the penalty sufficiently large.
 We also choose the loss scale, and package the surface with the parameters.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Monopole.Calibration.Construction
@@ -122,7 +120,8 @@ private theorem near_growth (hs : s.OrbitConditions) (i : CalibratedOrbit) :
   · exact Or.inl (by rw [hi]; rfl)
   · exact Or.inr (hχ.trans (ite_eq_right hi))
 
-private theorem growth_on_orbit (hs : s.OrbitConditions) (x : Spinor) (hx : x ∈ CalibratedOrbit.all) :
+private theorem growth_on_orbit (hs : s.OrbitConditions) (x : Spinor) (hx
+  : x ∈ CalibratedOrbit.all) :
     ∃ p : ℝ, 1 ≤ p ∧ ∀ᶠ v in 𝓝 x, p⁻¹ * v.distCalibratedOrbits^2 ≤
       core ‖v‖ (moment v) (s.grade v) + p * penalty (moment v) (s.chi v) := by
   obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hx
@@ -175,7 +174,8 @@ private theorem growth_infinity (hs : s.OrbitConditions) :
       tendsto_norm_cocompact_atTop.eventually (eventually_ge_atTop (3/a))]
     with v he hx hfar
   rw [he]
-  have hd : v.distCalibratedOrbits ≤ ‖v‖ + 1 := v.distCalibratedOrbits_le_distRegularOrbit.trans (distRegularOrbit_bounds v).1
+  have hd : v.distCalibratedOrbits ≤ ‖v‖ + 1 := v.distCalibratedOrbits_le_distRegularOrbit.trans
+    (distRegularOrbit_bounds v).1
   exact (pow_le_pow_left₀ infDist_nonneg hd 2).trans
     (core_far ha hx hfar (hs.chi_range v).1 (hm v))
 
@@ -238,4 +238,4 @@ end Yamabe.Monopole.Calibration.Construction
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -10,11 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.SupportedCosheaf
 public import Mathlib.Topology.GDelta.MetrizableSpace
 import LeanPool.ExoticFourSphere.Yamabe.Cohomology.ThomNaturality
 
-namespace OAI
-
 /-!
 # Positive local generators, trace and signed count
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -36,7 +36,8 @@ of local generators.
 namespace Yamabe.Cohomology.AlexanderSpanier.SupportCosheaf
 
 open TopologicalSpace
-variable {X : Type*} [TopologicalSpace X] {E : RationalComplex} (s : SupportCosheaf X E) (Tok : X → E → Prop)
+variable {X : Type*} [TopologicalSpace X] {E : RationalComplex} (s : SupportCosheaf X E) (Tok
+  : X → E → Prop)
 
 /-- Over this open, compactly supported cohomology has one generator,
 represented by any local generator. -/
@@ -205,7 +206,8 @@ lemma LocalGenerator.is (ha : t.LocalGenerator x a) : (cochainComplex X).HasDegr
   have hi : (cochainComplex U).HasDegree D (cochainComplex.pull (incl U) a) := by
     rw [he, ← t.dim hp]
     exact (is_thom ..).A_pull _
-  have he' : cochainComplex.pull (incl U) ((cochainComplex X).p D a) = cochainComplex.pull (incl U) a := by
+  have he' : cochainComplex.pull (incl U) ((cochainComplex X).p D a)
+    = cochainComplex.pull (incl U) a := by
     rw [← cochainComplex.p_pull, hi.eq]
   exact (push_pull ((supp_p ..).trans hw)).symm.trans
     ((congrArg (cochainComplex.push (incl U)) he').trans (push_pull hw))
@@ -220,7 +222,8 @@ lemma LocalGenerator.closed (ha : t.LocalGenerator x a) : (cochainComplex X).d a
 /-- Every positive chart gives a local generator. -/
 lemma exists_localGenerator_chart {o : LinearOrientation E} {f : X → E} (hp : t.positive o f x)
     (hx : x ∈ U) {c : C(U,E)} (hc : ∀ z, c z = f z.val) (ec : IsOpenEmbedding c) :
-    ∃ a, t.LocalGenerator x a ∧ cochainComplex.pull (incl U) a = cochainComplex.pull c (thom o (f x)) := by
+    ∃ a, t.LocalGenerator x a ∧ cochainComplex.pull (incl U) a = cochainComplex.pull c (thom o
+      (f x)) := by
   let b := cochainComplex.pull c (thom o (f x))
   have hs : supp b ⊆ {(⟨x, hx⟩ : U)} := by
     intro z hz
@@ -272,7 +275,8 @@ private lemma finite_add (τ : cochainComplex X →ₗ[ℚ] ℚ) (s : Finset X) 
       have hn : GermEq y b 0 := notMem_supp.mp fun hyb => hyx (hb hyb)
       simpa only [sub_zero] using hec.sub hn
 
-lemma IsTrace.signed (ht : t.IsTrace τ) (f : C(X,E)) (o : LinearOrientation E) (y : E) (sgn : X → ℤˣ)
+lemma IsTrace.signed (ht : t.IsTrace τ) (f : C(X,E)) (o : LinearOrientation E) (y : E) (sgn : X
+  → ℤˣ)
     (hf : (f ⁻¹' {y}).Finite)
     (hsign : ∀ x, f x = y → t.positive (sgn x • o) f x) :
     τ (cochainComplex.pull f (thom o y)) = ∑ x ∈ hf.toFinset, ((sgn x : ℤ) : ℚ) := by
@@ -286,7 +290,8 @@ lemma IsTrace.signed (ht : t.IsTrace τ) (f : C(X,E)) (o : LinearOrientation E) 
   obtain ⟨b, hb, he⟩ := exists_localGenerator_chart (U := U) (c := f.comp (incl U))
       (hsign x hy) hxV (fun _ => rfl) ec
   refine ⟨sgn x • b, (supp_sign_smul ..).subset.trans hb.1, ?_, ?_⟩
-  · have h : cochainComplex.pull (incl U) (cochainComplex.pull f (thom o y)) = cochainComplex.pull (incl U) (sgn x • b) := by
+  · have h : cochainComplex.pull (incl U) (cochainComplex.pull f (thom o y))
+    = cochainComplex.pull (incl U) (sgn x • b) := by
       rw [map_sign_smul, he, hy, thom_smul, map_sign_smul, ← cochainComplex.pull_comp]
       rcases Int.units_eq_one_or (sgn x) with e|e <;> simp [e, Units.neg_smul]
     exact (cochainComplex.pull_eq (incl_open U).isOpenMap).mp h ⟨x, hxV⟩
@@ -305,14 +310,16 @@ lemma sub_open (h : V ≤ U) : IsOpenEmbedding (inclTo h) :=
 
 omit [MetrizableSpace X] in
 lemma pull_sub (h : V ≤ U) (a : cochainComplex X) :
-    cochainComplex.pull (incl V) a = cochainComplex.pull (inclTo h) (cochainComplex.pull (incl U) a) :=
+    cochainComplex.pull (incl V) a = cochainComplex.pull (inclTo h) (cochainComplex.pull (incl
+      U) a) :=
   cochainComplex.pull_comp (incl U) (inclTo h) a
 
 /-- A coboundary comparison supported at one point can be proved in
 an open neighborhood. -/
 lemma exact_point (hx : x ∈ U) {b : cochainComplex X}
     (ha : supp a ⊆ {x}) (hb : supp b ⊆ {x})
-    (he : CohomologousOn (incl U ⁻¹' {x}) (cochainComplex.pull (incl U) a) (cochainComplex.pull (incl U) b)) :
+    (he : CohomologousOn (incl U ⁻¹' {x}) (cochainComplex.pull (incl U) a) (cochainComplex.pull
+      (incl U) b)) :
     CohomologousOn {x} a b := by
   obtain ⟨p, hp, ep⟩ := he
   have hpx : supp p ⊆ {(⟨x, hx⟩ : U)} :=
@@ -328,7 +335,8 @@ lemma exact_point (hx : x ∈ U) {b : cochainComplex X}
 /-- Local extension preserving control on support. -/
 lemma extend_near (hx : x ∈ U) (c : cochainComplex U) :
     ∃ (V : Opens X) (h : V ≤ U) (b : cochainComplex X),
-      x ∈ V ∧ supp b ⊆ incl U '' supp c ∧ cochainComplex.pull (incl V) b = cochainComplex.pull (inclTo h) c := by
+      x ∈ V ∧ supp b ⊆ incl U '' supp c ∧ cochainComplex.pull (incl V) b
+        = cochainComplex.pull (inclTo h) c := by
   obtain ⟨b, hb⟩ := cochainComplex.pull_surjective _ (incl_open U).injective c
   obtain ⟨W, hW, hxW, hcl⟩ :=
     normal_exists_closure_subset isClosed_singleton U.isOpen (singleton_subset_iff.mpr hx)
@@ -381,7 +389,8 @@ lemma LocalGenerator.eqExactOn (ha : t.LocalGenerator x a) (hb : t.LocalGenerato
     rw [show g x = β z₀ from (hβ z₀).symm]
     exact (ed.comp (sub_open hv)).injective.eq_iff
   apply exact_point hxW sa sb
-  rw [pull_sub hu a, pull_sub hv b, ea, eb, ← cochainComplex.pull_comp, ← cochainComplex.pull_comp, ← hm]
+  rw [pull_sub hu a, pull_sub hv b, ea, eb, ← cochainComplex.pull_comp,
+    ← cochainComplex.pull_comp, ← hm]
   refine (thom_change o (f x) (g x) α β L
     (fun z => (hx z).trans (hy z).symm) ?_).mono (fun z hz => ?_)
   · intro z hz
@@ -473,7 +482,8 @@ lemma fundamental_of_chart {f : X → E} {o : LinearOrientation E}
       ∃! q : ℚ, ∃ b : cochainComplex U, IsCompact (supp b) ∧
         (cochainComplex U).d b = a - q • cochainComplex.pull c (thom o (c x)))
     (move : ∀ x y : U, ∃ b : cochainComplex U, IsCompact (supp b) ∧
-      (cochainComplex U).d b = cochainComplex.pull c (thom o (c x)) - cochainComplex.pull c (thom o (c y))) :
+      (cochainComplex U).d b = cochainComplex.pull c (thom o (c x)) - cochainComplex.pull c
+        (thom o (c y))) :
     (Ac.spread X).Fundamental t.LocalGenerator U := by
   have compare (x : U) (a : cochainComplex X) (ha : t.LocalGenerator x.val a) :
       cochainComplex.pull (incl U) a - cochainComplex.pull c (thom o (c x)) ∈ bd U := by
@@ -497,7 +507,8 @@ lemma fundamental_of_chart {f : X → E} {o : LinearOrientation E}
       (compare ⟨y,hy⟩ b hb)
     rwa [sub_add_sub_cancel, sub_sub_sub_cancel_right, ← map_sub] at h
   · intro x hx a ha z hz hd
-    obtain ⟨q, hq, -⟩ := gen ⟨x,hx⟩ _ (pull_compactSupport hz) (by rw [cochainComplex.d_pull, hd, map_zero])
+    obtain ⟨q, hq, -⟩ := gen ⟨x,hx⟩ _ (pull_compactSupport hz) (by rw [cochainComplex.d_pull,
+      hd, map_zero])
     refine ⟨q, transfer (((Ac.spread X).subspace U).sub_mem hz
       (((Ac.spread X).subspace U).smul_mem q (ha.within hx))) ?_⟩
     have h := (bd U).sub_mem (mem_bd.mpr hq)
@@ -511,4 +522,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

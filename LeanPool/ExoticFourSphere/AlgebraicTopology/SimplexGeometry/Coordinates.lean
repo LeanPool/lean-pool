@@ -18,7 +18,7 @@ public import Mathlib.Analysis.Convex.StdSimplex
 We use this realization to estimate the diameters of singular simplices under subdivision. -/
 
 @[expose] public noncomputable section
-namespace OAI.AlgebraicTopology.SimplexGeometry
+namespace ExoticFourSphere.AlgebraicTopology.SimplexGeometry
 
 def simplexSet (I : Type*) [Fintype I] : Set (I → ℝ) :=
   {x | (∀ i, 0 ≤ x i) ∧ ∑ i, x i = 1}
@@ -74,7 +74,11 @@ instance : Subsingleton (simplexSet (Fin 1)) where
     simpa [Fin.eq_zero i] using h
 
 abbrev vertex [DecidableEq I] (i : I) : simplexSet I :=
-  ⟨Pi.single i 1, by simp [simplexSet, Pi.single_apply]; intro j; split <;> simp⟩
+  ⟨Pi.single i 1, by
+    constructor
+    · intro j
+      by_cases h : i = j <;> simp [h]
+    · simp⟩
 
 @[simp] lemma vertex_coe [DecidableEq I] (i : I) : ⇑(vertex i) = Pi.single i 1 := rfl
 
@@ -128,4 +132,4 @@ def simplexSetHomeomorphUnitInterval : simplexSet (Fin 2) ≃ₜ unitInterval wh
 @[simp] lemma line_zero : simplexSetHomeomorphUnitInterval (simplexSet.vertex 0) = 0 := rfl
 @[simp] lemma line_one : simplexSetHomeomorphUnitInterval (simplexSet.vertex 1) = 1 := rfl
 
-end OAI.AlgebraicTopology.SimplexGeometry
+end ExoticFourSphere.AlgebraicTopology.SimplexGeometry

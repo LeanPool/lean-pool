@@ -7,9 +7,9 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.DeterminantOrientation
 
-namespace OAI
-
 /-! The exact sequence for finite-column augmentation and splittings. -/
+
+namespace ExoticFourSphere
 
 open Function
 
@@ -39,6 +39,7 @@ variable (L : E →L[ℝ] F) (C : V →L[ℝ] F)
 
 namespace ColumnSplitting
 
+/-- Abbreviation for `L.range.mkQ.comp C.toLinearMap`. -/
 abbrev δ : V →ₗ[ℝ] F ⧸ L.range := L.range.mkQ.comp C.toLinearMap
 
 @[expose] def kernelInclusion : L.ker →ₗ[ℝ] (L.coprod C).ker where
@@ -94,7 +95,8 @@ def cokernelQuotient : F ⧸ L.range →ₗ[ℝ] F ⧸ (L.coprod C).range :=
     rw [map_zero, add_zero])
 
 theorem qQuo_mkQ (f : F) :
-    cokernelQuotient L C (L.range.mkQ f) = (L.coprod C).range.mkQ f := by unfold cokernelQuotient; rfl
+    cokernelQuotient L C (L.range.mkQ f) = (L.coprod C).range.mkQ f
+      := by unfold cokernelQuotient; rfl
 
 theorem qQuo_surjective : Surjective (cokernelQuotient L C) := by
   intro y
@@ -149,4 +151,4 @@ end Yamabe.Fredholm.DetOrientation
 
 end
 
-end OAI
+end ExoticFourSphere

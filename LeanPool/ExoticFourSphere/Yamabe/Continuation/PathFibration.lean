@@ -8,8 +8,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Continuation.ConstrainedMaps
 public import Mathlib.Topology.Homotopy.LocallyContractible
 import Mathlib.Tactic.Linarith
 
-namespace OAI
-
 /-!
 # Path fibrations of topological groups
 
@@ -20,6 +18,8 @@ to fix 1 if we whisker on both sides by the path of 1. Since the basis
 from `StronglyLocallyContractibleSpace` can use non-open contractible sets,
 we state existence of sections on these sets too.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -35,11 +35,13 @@ namespace BasedPath
 instance : ContractibleSpace (BasedPath G) := by
   refine (contractible_iff_id_nullhomotopic _).mpr ⟨1, ContinuousMap.Homotopic.symm ?_⟩
   let F (t : I) (f : BasedPath G) : BasedPath G :=
-    ⟨⟨fun s => f (min t s), (RelativeMap.continuous f).comp (continuous_const.min continuous_id')⟩, by
+    ⟨⟨fun s => f (min t s), (RelativeMap.continuous f).comp (continuous_const.min
+      continuous_id')⟩, by
       rintro _ rfl
       change f (min t 0) = 1
       simp⟩
-  refine ⟨⟨⟨fun p => F p.1 p.2, ?_⟩, fun f => RelativeMap.ext fun s => ?_, fun f => RelativeMap.ext fun s => ?_⟩⟩
+  refine ⟨⟨⟨fun p => F p.1 p.2, ?_⟩, fun f => RelativeMap.ext fun s => ?_, fun f =>
+    RelativeMap.ext fun s => ?_⟩⟩
   · exact RelativeMap.continuous_of_uncurry
       (show Continuous (fun p : (I × BasedPath G) × I => p.1.2 (min p.1.1 p.2))
        from continuous_fst.snd.eval (continuous_fst.fst.min continuous_snd))
@@ -173,4 +175,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

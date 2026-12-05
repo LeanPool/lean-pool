@@ -13,11 +13,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Continuation.OpenSurjectivity
 import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 
-namespace OAI
-
 /-!
 # Surjective and bijective fiber maps are open conditions
 -/
+
+namespace ExoticFourSphere
 
 public section
 open Set Filter Topology Function
@@ -124,4 +124,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,11 +7,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothApproximation
 public import Mathlib.Topology.Homotopy.Contractible
 
-namespace OAI
-
 /-!
 # Smooth contraction on a contractible open set
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -22,7 +22,8 @@ namespace Yamabe.Manifolds
 theorem smooth_contraction {X E : Type*}
     [TopologicalSpace X] [Space X] [Model X E]
     [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (n : ℕ∞) [HasSmoothBumps n X] [SecondCountableTopology X] [RegularModel X n] [Unparameterized X] [Boundaryless X]
+    (n : ℕ∞) [HasSmoothBumps n X] [SecondCountableTopology X] [RegularModel X n]
+      [Unparameterized X] [Boundaryless X]
     {s : Set X} (hs : IsOpen s) [ContractibleSpace s] :
     ∃ x₀ ∈ s, ∃ f : ℝ × X → X,
       SmoothOn n f (Icc 0 1 ×ˢ s) ∧ MapsTo f (Icc 0 1 ×ˢ s) s ∧
@@ -51,4 +52,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

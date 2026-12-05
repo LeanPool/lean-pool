@@ -7,8 +7,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Smoothness
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 
-namespace OAI
-
 /-!
 # Leafwise manifold structure
 
@@ -20,6 +18,8 @@ with `E`, so sections have a fixed fiber type.
 unique differentials and dense interior on each leaf. The chart images
 may have boundary or corners.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -77,7 +77,8 @@ def chartImage (x : X) : Set (Param (Space.parameters X) × E) := fullChart x ''
 def chartInverse (x : X) (p : Param (Space.parameters X) × E) : X := fromCoords x p.1 p.2
 
 /-- Manifold regularity. -/
-class RegularModel (X : Type*) [outParam (TopologicalSpace X)] [outParam (Space X)] {E : outParam (Type*)}
+class RegularModel (X : Type*) [outParam (TopologicalSpace X)] [outParam (Space X)] {E
+  : outParam (Type*)}
     [outParam (Model X E)] [outParam (NormedAddCommGroup E)] [outParam (NormedSpace ℝ E)]
     (n : ℕ∞) : Prop where
   mem (x : X) : x ∈ chartSource x
@@ -87,7 +88,8 @@ class RegularModel (X : Type*) [outParam (TopologicalSpace X)] [outParam (Space 
   smoothOn_chartInverse (x : X) : SmoothOn n (chartInverse x) (chartImage x)
   uniqueDiff (x y : X) : UniqueDiffOn ℝ (coord x '' (chartSource x ∩ leafSet y))
   denseInterior (x y : X) :
-    coord x '' (chartSource x ∩ leafSet y) ⊆ closure (interior (coord x '' (chartSource x ∩ leafSet y)))
+    coord x '' (chartSource x ∩ leafSet y) ⊆ closure (interior (coord x '' (chartSource x ∩
+      leafSet y)))
 
 variable [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -112,7 +114,8 @@ abbrev diff (f : X → Y) : X → E →L[ℝ] F := diffWithin f univ
 def Inside (x : X) : Prop := leafTarget x ∈ 𝓝 (coord x x)
 
 /-- Boundaryless. Does not include regularity. -/
-class Boundaryless (X : Type*) [outParam (TopologicalSpace X)] [outParam (Space X)] {E : outParam (Type*)}
+class Boundaryless (X : Type*) [outParam (TopologicalSpace X)] [outParam (Space X)] {E
+  : outParam (Type*)}
     [outParam (Model X E)] [outParam (NormedAddCommGroup E)] : Prop where
   inside (x : X) : Inside x
 
@@ -156,4 +159,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

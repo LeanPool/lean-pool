@@ -9,12 +9,11 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.SurfaceSpin
 
 /-! Finite embedded graphs in an open set with trivial loop transport. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles.SurfaceSpine
 open GeometricTopology.EmbeddedArc GeometricTopology.SmoothEmbedding
@@ -46,7 +45,8 @@ lemma EmbeddedArcUnion.append_arc
     (c.cont.preimage_isClosed_of_isClosed isClosed_Icc r.shape.compact.isClosed) inter_subset_left
  have u : MovableSet U a (K ∪ arcImage f) := MovableSet.tip P p inter_subset_left r.shape c
     (fun x m y => m.2 ⟨m.1, y⟩)
-    (fun _ o e => extend_graph w.inessential w.subset c.cont s w.openSet o (subset_inter r.contained e)
+    (fun _ o e => extend_graph w.inessential w.subset c.cont s w.openSet o (subset_inter
+      r.contained e)
        r.shape.compact r.preconnected t)
 
  exact ⟨u, union_subset r.contained (mapsTo_iff_image_subset.mp s),
@@ -83,8 +83,10 @@ lemma EmbeddedArcUnion.extend_to_point (r:EmbeddedArcUnion U N a K)(e:y∈N):
  have v (x) (c:x∈N): ∀ᶠy in 𝓝[N] x, ExtendsThrough U N a x y ∧ ExtendsThrough U N a y x:=by
     obtain ⟨δ, p, b⟩ := Metric.isOpen_iff.mp w.openSet x c
     filter_upwards [mem_nhdsWithin_of_mem_nhds (ball_mem_nhds x p)]
-       with y t using ⟨extends_along_segment w (((convex_ball x δ).mapsTo_lineMap (mem_ball_self p) t).mono_right b),
-           extends_along_segment w (((convex_ball x δ).mapsTo_lineMap t (mem_ball_self p)).mono_right b)⟩
+       with y t using ⟨extends_along_segment w (((convex_ball x δ).mapsTo_lineMap (mem_ball_self
+         p) t).mono_right b),
+           extends_along_segment w (((convex_ball x δ).mapsTo_lineMap t (mem_ball_self
+             p)).mono_right b)⟩
 
  exact w.preconnected.induction₂' (ExtendsThrough U N a) v
     (fun x y z _ _ _ u t K r m =>
@@ -144,13 +146,15 @@ lemma HasGraphNeighborhood.union (h : HasGraphNeighborhood S) (d : HasGraphNeigh
 omit [FiniteDimensional ℝ E] [Nontrivial E] in
 lemma HasGraphNeighborhood.iUnion {ι : Type}[Finite ι] {S : ι → Set E}
    (v :∀ i, HasGraphNeighborhood (S i)) : HasGraphNeighborhood (⋃i, S i) := fun k r =>
-     by rw [←biUnion_univ]; exact ExtendsArcs.biUnion finite_univ (fun i _ => v i k ((subset_iUnion _ _).trans r))
+     by rw [←biUnion_univ]; exact ExtendsArcs.biUnion finite_univ (fun i _ =>
+       v i k ((subset_iUnion _ _).trans r))
 
 omit [FiniteDimensional ℝ E] [Nontrivial E] in
 theorem HasGraphNeighborhood.exists_arc_cover (h : HasGraphNeighborhood S)
     (w : InessentialOpenSet U N) (a : x ∈ N) (v : S ⊆ N) :
    ∃L, MovableSet U x L ∧ S⊆L∧ L⊆N:=by
- obtain ⟨L, g, r⟩ := h w v (EmbeddedArcUnion.mk (.peg (w.subset a)) (singleton_subset_iff.mpr a) isPreconnected_singleton)
+ obtain ⟨L, g, r⟩ := h w v (EmbeddedArcUnion.mk (.peg (w.subset a)) (singleton_subset_iff.mpr a)
+   isPreconnected_singleton)
  exact ⟨_, g.shape, subset_union_right.trans r, g.contained⟩
 
 end DifferentialTopology.Handles.SurfaceSpine
@@ -159,4 +163,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

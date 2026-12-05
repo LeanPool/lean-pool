@@ -13,8 +13,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusFlat
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 import Mathlib.Analysis.Calculus.TangentCone.Pi
 
-namespace OAI
-
 /-!
 # Volume comparison in a corridor; conclusion
 
@@ -25,7 +23,7 @@ than the total energy. Implemented by factoring through an angular fundamental b
 Discharges the geometric input of `Engine`.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Localization.Holonomy.Transfer
@@ -94,20 +92,23 @@ private def box (c : TorusAnnulus X) : Set AnnulusModel :=
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
 private lemma ud_box (hc : c.Valid o b R) : UniqueDiffOnLeaves (box c) := by
-  apply (uniqueDiffOnLeaves_selfModel.mpr (uniqueDiffOn_Icc (by linarith [hc.innerRadius_pos, hc.innerRadius_le]))).prod
+  apply (uniqueDiffOnLeaves_selfModel.mpr (uniqueDiffOn_Icc (by linarith [hc.innerRadius_pos,
+    hc.innerRadius_le]))).prod
   rw [uniqueDiffOnLeaves_selfModel, periodBox_eq]
   exact UniqueDiffOn.pi fun _ _ => uniqueDiffOn_Ioc _ _
 
 section
 
 omit [TopologicalSpace X] [Space X] [Model X E4] [MeasurableSpace X] [T2Space X]
-    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤]
+    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+      [RegularModel X ⊤]
 
 private lemma mapsTo : MapsTo polar (box c) c.domain :=
   fun _ hx => ⟨hx.1, mem_univ _⟩
 
 private lemma injOn : InjOn polar (box c) := fun _ hx _ hy h =>
-  Prod.ext (congrArg (fun p : ℝ × Tor3 => p.1) h) (injOn_torusQuotient 0 hx.2 hy.2 (congrArg Prod.snd h))
+  Prod.ext (congrArg (fun p : ℝ × Tor3 => p.1) h) (injOn_torusQuotient 0 hx.2 hy.2 (congrArg
+    Prod.snd h))
 
 private lemma preserving (c : TorusAnnulus X) :
     MeasurePreserving polar (volume.restrict (box c)) (volume.restrict c.domain) := by
@@ -128,7 +129,8 @@ end
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] in
 private lemma weight (hc : c.Valid o b R) {x} (hx : x ∈ box c) :
-    (b.g (c.parametrization (polar x))).density (diffWithin (c.parametrization ∘ polar) (box c) x ∘L basis)
+    (b.g (c.parametrization (polar x))).density (diffWithin (c.parametrization ∘ polar) (box c)
+      x ∘L basis)
       = c.jacobian (polar x) := by
   have hs := smooth_polar.of_le (show 1 ≤ (⊤ : ℕ∞) from le_top) x
   have hu := ud_box hc
@@ -163,9 +165,9 @@ public theorem annulus_small (L : ℝ) {η : ℝ} (hη : 0 < η) :
 end Yamabe.Localization.Holonomy.Transfer
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 namespace Yamabe.Localization.Holonomy
 open Filter
@@ -177,4 +179,4 @@ public theorem TorusAnnulus.small (L : ℝ) {η : ℝ} (hη : 0 < η) :
 
 end Yamabe.Localization.Holonomy
 
-end OAI
+end ExoticFourSphere

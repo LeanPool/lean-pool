@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.PitchScale
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-namespace OAI
+/-!
+# Product Geometry: Twist Cutoff
+-/
+
+namespace ExoticFourSphere
 
 public section
 open Set Filter Topology
@@ -98,7 +102,8 @@ private theorem twistCutoff_pos (R a b : ℝ) (hu : 0 < u) :
 theorem twistCutoff_smooth (hR : 0 < R) (hab : a < b) : ContDiff ℝ ∞ (twistCutoff R a b) := by
   refine contDiff_iff_contDiffAt.mpr fun u => ?_
   rcases le_or_gt u 0 with hu | hu
-  · exact contDiffAt_const.congr_of_eventuallyEq (twistCutoff_one hR hab (hu.trans (thin_pos _ _).le))
+  · exact contDiffAt_const.congr_of_eventuallyEq (twistCutoff_one hR hab (hu.trans (thin_pos _
+    _).le))
   · refine ContDiffAt.congr_of_eventuallyEq ?_ (twistCutoff_pos R a b hu)
     exact step_smooth.contDiffAt.comp u (by fun_prop (disch := positivity))
 
@@ -108,7 +113,8 @@ theorem twistCutoff_bound : ∃ C : ℝ, 0 < C ∧ ∀ {R a b : ℝ}, 0 < R → 
   refine ⟨C, hC, fun {R a b} hR hab u => ?_⟩
   have hden := mul_pos (sub_pos.mpr hab) hR
   rcases le_or_gt u 0 with hu | hu
-  · rw [(twistCutoff_one hR hab (hu.trans (thin_pos _ _).le)).deriv_eq, deriv_const, mul_zero, abs_zero]
+  · rw [(twistCutoff_one hR hab (hu.trans (thin_pos _ _).le)).deriv_eq, deriv_const, mul_zero,
+    abs_zero]
     exact div_nonneg hC.le hden.le
   · let v := (-Real.log u - a * R) / ((b - a) * R)
     have hd := (((Real.hasDerivAt_log hu.ne').neg.sub_const (a * R)).div_const ((b - a) * R))
@@ -137,4 +143,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

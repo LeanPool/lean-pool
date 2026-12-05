@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevSpace
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.ConfigurationBundles
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 
-namespace OAI
-
 /-!
 # The Sobolev gauge group
 
@@ -18,6 +16,8 @@ A gauge transformation acts trivially on the oriented frame bundle. Its action
 on positive spinors is faithful and realizes the gauge group as a subspace
 of the Sobolev sections of the endomorphism bundle.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -32,7 +32,8 @@ variable {X : Type} [TopologicalSpace X] [Space X]
 /-- Sobolev gauge predicate on a raw field. -/
 structure SobolevGauge (B : Bundle X SpinGaugeGroup) (m : ℕ) (u : X → SpinGaugeGroup) : Prop where
   rot : ∀ x, SpinGaugeGroup.rot (u x) = 1
-  sob : (B.positiveSpinors.hom B.positiveSpinors).SobolevSection m (fun x => SpinGaugeGroup.pos (u x))
+  sob : (B.positiveSpinors.hom B.positiveSpinors).SobolevSection m (fun x =>
+    SpinGaugeGroup.pos (u x))
 
 /-- The gauge group of a combined structure, with Sobolev regularity.
 
@@ -56,7 +57,8 @@ lemma val_injective : Function.Injective (val : SobolevGaugeGroup B m → _) := 
 @[ext] lemma ext {g g' : SobolevGaugeGroup B m} (h : ∀ x, g x = g' x) : g = g' :=
   val_injective (funext h)
 
-@[simp] lemma rot (g : SobolevGaugeGroup B m) (x : X) : SpinGaugeGroup.rot (g x) = 1 := g.property.rot x
+@[simp] lemma rot (g : SobolevGaugeGroup B m) (x : X) : SpinGaugeGroup.rot (g x) = 1 :=
+  g.property.rot x
 
 /-- The matrix on positive spinors, as a Sobolev section. -/
 def matrix (g : SobolevGaugeGroup B m) :
@@ -97,7 +99,8 @@ lemma smooth_iff_matrix :
     Smooth n f ↔ Smooth n (fun t => (f t).matrix) :=
   forall_congr' fun _ => smoothAt_iff_matrix
 
-@[jet] lemma smoothWithin_matrix (hf : SmoothWithin n f s t) : SmoothWithin n (fun t => (f t).matrix) s t :=
+@[jet] lemma smoothWithin_matrix (hf : SmoothWithin n f s t) : SmoothWithin n (fun t =>
+  (f t).matrix) s t :=
   smoothWithin_iff_matrix.mp hf
 
 lemma smooth_matrix : Smooth ⊤ (matrix : SobolevGaugeGroup B m → _) :=
@@ -110,4 +113,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

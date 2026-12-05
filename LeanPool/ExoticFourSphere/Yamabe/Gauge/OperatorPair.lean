@@ -8,7 +8,11 @@ module
 public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 
-namespace OAI
+/-!
+# Gauge: Operator Pair
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -28,7 +32,9 @@ equations on `X` with values in `Y`.
     [NormedAddCommGroup G] [NormedSpace ℝ G]
     [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] where
+  /-- L of `OperatorPair`, of type `G →L[ℝ] X`. -/
   L : G →L[ℝ] X
+  /-- D of `OperatorPair`, of type `X →L[ℝ] Y`. -/
   D : X →L[ℝ] Y
 
 namespace OperatorPair
@@ -43,11 +49,13 @@ instance : TopologicalSpace (OperatorPair G X Y) :=
 
 variable (P : OperatorPair G X Y)
 
+/-- Augment defined by `P.D.prod B`. -/
 def augment (B : X →L[ℝ] G) : X →L[ℝ] Y × G := P.D.prod B
 
 def Admissible (B : X →L[ℝ] G) : Prop :=
   IsCompactOperator (B.comp P.L - ContinuousLinearMap.id ℝ G)
 
+/-- The condition `∀ g, B (P.L g) = g`. -/
 def IsLeftInverse (B : X →L[ℝ] G) : Prop := ∀ g, B (P.L g) = g
 
 variable {G' X' Y' : Type*}
@@ -78,11 +86,13 @@ def continuousChoice {A B : Type*} [TopologicalSpace A] [TopologicalSpace B]
 /-- Universally chosen augmentation, continuous and admissible wherever an admissible
 augmentation exists. -/
 def gaugeFixing : X →L[ℝ] G :=
-  continuousChoice (fun L B => IsCompactOperator (B.comp L - ContinuousLinearMap.id ℝ G : G →L[ℝ] G)) P.L
+  continuousChoice (fun L B => IsCompactOperator (B.comp L - ContinuousLinearMap.id ℝ G
+    : G →L[ℝ] G)) P.L
 
 /-- Universally chosen lift, continuous and a left inverse wherever a left inverse exists. -/
 def leftInverse : X →L[ℝ] G := continuousChoice (fun L B => ∀ g, B (L g) = g) P.L
 
+/-- Gauge fixed defined by `P.augment P.gaugeFixing`. -/
 def gaugeFixed : X →L[ℝ] Y × G := P.augment P.gaugeFixing
 
 end OperatorPair
@@ -93,4 +103,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

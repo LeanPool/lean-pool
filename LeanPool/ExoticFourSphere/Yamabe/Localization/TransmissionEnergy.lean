@@ -24,13 +24,11 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Slope.SlopeRoots
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.GaugeIsomorphisms
 import LeanPool.ExoticFourSphere.Yamabe.Localization.ModelCharge
 
-namespace OAI
-
 /-!
 # Energy bounds for guarded pairs
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 open scoped Yamabe.NormedInstances
 
@@ -51,13 +49,15 @@ public theorem bound_pair {A C L η : ℝ} (eff : Energy.EstimateConstants A C L
         Energy.EnergyBounds b s.exteriorEquation e.bundle x L ε ∧
         Energy.FreePoint x ∧
         Energy.AuxiliaryHypotheses DiskBundle.orient (DiskBundle.equation p) 1 y ∧
-        Energy.EnergyBounds (HybridGeometry.ordinary (DiskBundle.equation p).metric) (DiskBundle.equation p) 1 y L ε := by
+        Energy.EnergyBounds (HybridGeometry.ordinary (DiskBundle.equation p).metric)
+          (DiskBundle.equation p) 1 y L ε := by
   filter_upwards [eventually_good (half_pos eff.eta_pos)] with
     ρ hρ s b ε d t small surgery e p tx φ θ h u v x y sec label sol
 
   -- Both pieces are standard on their respective sides of the seam.
   have ok := surgery.compatible
-  have rot : e.bundle.rotationBundle = s.exteriorBundle.bundle := congrArg FramedBundle.bundle sec.rot
+  have rot : e.bundle.rotationBundle = s.exteriorBundle.bundle :=
+    congrArg FramedBundle.bundle sec.rot
   have ex : Boundary.Collar.CollarCompatible s.exteriorCollar e s.exteriorEquation := {
     tube := ok.exterior_collar
     bundle := sec.compatible
@@ -79,7 +79,8 @@ public theorem bound_pair {A C L η : ℝ} (eff : Energy.EstimateConstants A C L
         sol.smoothCap sol.edges.capTrace sol.edges.capSize)
 
   -- Energy hypotheses on exterior and cap.
-  have re : Energy.EstimateHypotheses b s.exteriorOrientation s.exteriorEquation e.bundle x A C t := {
+  have re : Energy.EstimateHypotheses b s.exteriorOrientation s.exteriorEquation e.bundle x A C
+    t := {
     base := surgery.good
     bound := surgery.bound
     associatedEquation := rot.symm ▸ surgery.associatedEquation
@@ -122,13 +123,15 @@ public theorem bound_pair {A C L η : ℝ} (eff : Energy.EstimateConstants A C L
     exact congrArg (_ + ·) hc
 
   -- The surplus absorbs any adverse boundary term.
-  have posSurplus (i) : 0 ≤ Energy.surplus s.exteriorOrientation e.bundle x DiskBundle.orient 1 y i := by
+  have posSurplus (i) : 0 ≤ Energy.surplus s.exteriorOrientation e.bundle x DiskBundle.orient 1
+    y i := by
     rw [surplus]
     exact sub_nonneg.mpr (good.charge_le i)
   have heat : Energy.heatFlux s.exteriorEquation x + Energy.heatFlux (DiskBundle.equation p) y ≤
       η * ∑ i, Energy.surplus s.exteriorOrientation e.bundle x DiskBundle.orient 1 y i := by
     unfold Energy.heatFlux
-    rw [spin_identity ex sol.smoothExterior sol.solvesExterior sol.edges.exteriorTrace ok.covers ok.exterior_oriented ok.positive_exterior_collar,
+    rw [spin_identity ex sol.smoothExterior sol.solvesExterior sol.edges.exteriorTrace ok.covers
+      ok.exterior_oriented ok.positive_exterior_collar,
       spin_identity cap sol.smoothCap sol.solvesCap sol.edges.capTrace cover orient pos]
     simp only [ok.side, DiskBundle.tube_side, Side.boundarySign, surplus]
     linarith only [good.spin_le]
@@ -141,15 +144,14 @@ public theorem bound_pair {A C L η : ℝ} (eff : Energy.EstimateConstants A C L
 
 end Yamabe.Localization.Seam.ChernWeil.ChargeEstimates
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Energy bounds for guarded pairs
 -/
 
-set_option autoImplicit false
 
 open scoped Yamabe.NormedInstances
 
@@ -170,9 +172,10 @@ public theorem bound_pair {A C L η : ℝ} (eff : Energy.EstimateConstants A C L
         Energy.EnergyBounds b s.exteriorEquation e.bundle x L ε ∧
         Energy.FreePoint x ∧
         Energy.AuxiliaryHypotheses DiskBundle.orient (DiskBundle.equation p) 1 y ∧
-        Energy.EnergyBounds (HybridGeometry.ordinary (DiskBundle.equation p).metric) (DiskBundle.equation p) 1 y L ε :=
+        Energy.EnergyBounds (HybridGeometry.ordinary (DiskBundle.equation p).metric)
+          (DiskBundle.equation p) 1 y L ε :=
   (ChargeEstimates.bound_pair eff)
 
 end Yamabe.Localization.Seam.ChernWeil
 
-end OAI
+end ExoticFourSphere

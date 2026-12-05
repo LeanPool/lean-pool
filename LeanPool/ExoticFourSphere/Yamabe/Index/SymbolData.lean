@@ -8,9 +8,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinGauge
 public import LeanPool.ExoticFourSphere.Yamabe.Dirac.Symbol
 
-namespace OAI
+/-!
+# Index: Symbol Data
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 open scoped Yamabe.NormedInstances
 
 @[expose] public noncomputable section
@@ -29,4 +32,4 @@ end Yamabe.Index
 
 end
 
-end OAI
+end ExoticFourSphere

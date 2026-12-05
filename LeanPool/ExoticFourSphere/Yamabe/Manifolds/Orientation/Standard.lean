@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.ManifoldOrientation
 public import LeanPool.ExoticFourSphere.Yamabe.Rn.Coordinates
 
-namespace OAI
-
 /-! The standard orientation on `Rn n`. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -40,4 +40,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

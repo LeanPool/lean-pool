@@ -27,8 +27,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.Frame
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.LaplacianDivergence
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Bundle
 
-namespace OAI
-
 /-!
 # Splicing calculus
 
@@ -42,7 +40,7 @@ the final file; this keeps the dependencies on Laplacian calculus
 there.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Localization.Energy.Splice
@@ -82,11 +80,13 @@ private lemma leibniz_error_le (θ : Solder X E4) (χ : X → ℝ) (α : Form X 
     (x : X) {A k : ℝ} (ha : θ.altNorm α x ≤ A * Real.sqrt k)
     (h : exteriorDerivative (fun y => χ y • α y) x =
       Alternating.scalarWedge (Alternating.of1 (diff χ x)) (α x) + χ x • exteriorDerivative α x) :
-    |θ.topScalar (exteriorDerivative (fun y => χ y • α y)) x - χ x * θ.topScalar (exteriorDerivative α) x| ≤
+    |θ.topScalar (exteriorDerivative (fun y => χ y • α y)) x - χ x
+      * θ.topScalar (exteriorDerivative α) x| ≤
       (16 * A) * ‖diff χ x ∘L (θ x).inverse‖ * Real.sqrt k := by
   let β : Form X ℝ 4 := fun y => Alternating.scalarWedge (Alternating.of1 (diff χ y)) (α y)
   rw [Solder.topScalar, h]
-  change |θ.topScalar β x + χ x * θ.topScalar (exteriorDerivative α) x - χ x * θ.topScalar (exteriorDerivative α) x| ≤ _
+  change |θ.topScalar β x + χ x * θ.topScalar (exteriorDerivative α) x - χ x
+    * θ.topScalar (exteriorDerivative α) x| ≤ _
   rw [add_sub_cancel_right, ← Real.norm_eq_abs, θ.norm_topScalar]
   have hβ := θ.altNorm_scalarWedge_le (fun y => Alternating.of1 (diff χ y)) α x
   rw [θ.altNorm_of1] at hβ
@@ -147,7 +147,8 @@ public theorem Cut.current (cut : Cut θ χ b D) (ht : P.SmoothSolder ⊤ θ)
   by_cases hx : x ∈ tsupport χ
   · exact leibniz_error_le θ χ α x (norm x hx)
       (exteriorDerivative_smul ((cut.smooth x).of_le le_top) ((smooth x hx).of_le le_top))
-  · have zd : exteriorDerivative β x = 0 := (exteriorDerivative_congr (zero hx)).trans (exteriorDerivativeWithin_zero univ x)
+  · have zd : exteriorDerivative β x = 0 := (exteriorDerivative_congr (zero hx)).trans
+    (exteriorDerivativeWithin_zero univ x)
     have zc : θ.topScalar (exteriorDerivative β) x = 0 := by rw [Solder.topScalar, zd]; rfl
     rw [zc, image_eq_zero_of_notMem_tsupport hx, zero_mul, sub_zero, abs_zero]
     positivity
@@ -161,7 +162,8 @@ open TopologicalSpace in
 @[expose] public def GradientRule : Prop :=
   ∀ {X E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace X] [Space X] [Model X E] [MeasurableSpace X] [T2Space X]
-    [SecondCountableTopology X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X]
+    [SecondCountableTopology X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤]
+      [CompactSpace X]
     {g : Riemannian X} {χ f : X → ℝ}, g.SmoothMetric ⊤ → Smooth ⊤ χ → Smooth ⊤ f →
     let Z := fun x => χ x • gradient g f x
     (tangentBundle X).SmoothSection 1 Z ∧ Continuous (divergence g Z) ∧
@@ -210,4 +212,4 @@ end Yamabe.Localization.Energy.Splice
 
 end
 
-end OAI
+end ExoticFourSphere

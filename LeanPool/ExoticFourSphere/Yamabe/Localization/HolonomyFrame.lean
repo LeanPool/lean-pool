@@ -12,14 +12,14 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.ConfigurationPullback
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 
-namespace OAI
+/-! # Frame tests: pullback and re-framing -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
 
 public section
-
-/-! # Frame tests: pullback and re-framing -/
 
 namespace Yamabe.Localization.Holonomy
 open scoped Yamabe.NormedInstances
@@ -85,7 +85,8 @@ omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [FiniteDimensional ℝ 
 theorem Regular.configuration_pull (ht : T.Regular B) (hp : Smooth ⊤ p) (hm : ∀ y, p y ∈ T.dom)
     (z : Configuration X) :
     (T.pull p).configuration B z = Configuration.pull p (T.configuration B z) :=
-  funext fun u => ht.configuration_pullW uniqueDiffOnLeaves_univ hp.smoothOn (fun _ _ => hm _) z (mem_univ u)
+  funext fun u => ht.configuration_pullW uniqueDiffOnLeaves_univ hp.smoothOn (fun _ _ =>
+    hm _) z (mem_univ u)
 
 omit [FiniteDimensional ℝ F] [FiniteDimensional ℝ E] [FiniteDimensional ℝ D] in
 theorem Regular.θ_pullW (ht : T.Regular B) (hs : UniqueDiffOnLeaves s) (hp : SmoothOn ⊤ p s)
@@ -130,12 +131,14 @@ variable {h : Y → SpinGaugeGroup}
 omit [RegularModel Y ⊤] [FiniteDimensional ℝ F] in
 theorem Regular.reframe (ht : T.Regular B) (hh : SmoothOn ⊤ h T.dom) :
     (T.reframe h).Regular B :=
-  ⟨ht.ud, ht.so, (Bundle.smoothBundleMapOn_one_left.mpr (Bundle.smoothFrameOn_one.mpr hh)).mul ht.ho⟩
+  ⟨ht.ud, ht.so, (Bundle.smoothBundleMapOn_one_left.mpr (Bundle.smoothFrameOn_one.mpr hh)).mul
+    ht.ho⟩
 
 omit [RegularModel X ⊤] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem Regular.configuration_reframe (ht : T.Regular B) (hh : SmoothOn ⊤ h T.dom)
     (hB : B.Regular ⊤) (z : Configuration X) :
-    EqOn ((T.reframe h).configuration B z) ((1 : Bundle Y SpinGaugeGroup).actWithin 1 h (T.configuration B z) T.dom) T.dom := by
+    EqOn ((T.reframe h).configuration B z) ((1 : Bundle Y SpinGaugeGroup).actWithin 1 h
+      (T.configuration B z) T.dom) T.dom := by
   intro y hy
   have h' := Bundle.smoothBundleMapOn_one_left.mpr (Bundle.smoothFrameOn_one.mpr hh)
   exact Bundle.actWithin_mul hy ht.ud ((hB.pull_smoothOn ht.so _ hy).of_le le_top)
@@ -145,7 +148,8 @@ theorem Regular.configuration_reframe (ht : T.Regular B) (hh : SmoothOn ⊤ h T.
 omit [RegularModel X ⊤] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem Regular.configuration_reframe_univ (ht : T.Regular B) (hu : T.dom = univ) (hh : Smooth ⊤ h)
     (hB : B.Regular ⊤) (z : Configuration X) :
-    (T.reframe h).configuration B z = (1 : Bundle Y SpinGaugeGroup).act 1 h (T.configuration B z) := by
+    (T.reframe h).configuration B z = (1 : Bundle Y SpinGaugeGroup).act 1 h (T.configuration B
+      z) := by
   have hv := ht.configuration_reframe hh.smoothOn hB z
   rw [hu] at hv
   exact funext fun y => hv (mem_univ y)
@@ -165,4 +169,4 @@ end Yamabe.Localization.Holonomy
 
 end
 end
-end OAI
+end ExoticFourSphere

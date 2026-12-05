@@ -14,9 +14,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.SmoothFamilies
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusFlat
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
-namespace OAI
+/-!
+# Drilling: Taper Smooth
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 namespace Yamabe.Surgery.Drilling.Taper
 
@@ -26,7 +29,8 @@ open scoped Yamabe.NormedInstances
 open Filter Set Topology
 
 private lemma pos (R t r : ℝ) (hr : 0 ≤ r) : 0 < (profile R t r).det r :=
-  coordinate_identities.det_pos _ hr (mer_pos R t) (zero_lt_one.trans_le (le_volume ..)) (det_pos ..)
+  coordinate_identities.det_pos _ hr (mer_pos R t) (zero_lt_one.trans_le (le_volume ..))
+    (det_pos ..)
 
 public theorem solder_det_pos :
     ∀ (R t : ℝ) (w : ℂ × CoreTorus),
@@ -88,4 +92,4 @@ public theorem solder_good :
 
 end Yamabe.Surgery.Drilling.Taper
 
-end OAI
+end ExoticFourSphere

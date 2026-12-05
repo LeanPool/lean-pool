@@ -9,11 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Clutching.EquatorialRetraction
 public import LeanPool.ExoticFourSphere.Yamabe.RoundSphere.CanonicalBundlesDef
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Clutching
 
-namespace OAI
-
 /-! Radial wheel of a round pack; presentation of its gauge part. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -63,7 +61,8 @@ theorem pos_spin {x : X} (hx : x ∈ r.positiveChart.region ∩ r.negativeChart.
   have hn : y ≠ 0 := by
     rintro rfl
     exact hx.2 hy.symm
-  rw [← hy, show r.eqQuat ((radialChart r).e y) = unitQuaternion y from (radialChart r).direction_e y]
+  rw [← hy, show r.eqQuat ((radialChart r).e y) = unitQuaternion y from (radialChart
+    r).direction_e y]
   exact inv_mul_eq_iff_eq_mul.mp (r.clutch hn)
 
 end
@@ -100,4 +99,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

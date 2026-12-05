@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.LeafRemoval
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Pullback
 
-namespace OAI
-
 /-!
 Limiting frames record the regularity needed to extend solutions from a dense open subset.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -29,7 +29,8 @@ variable {X E : Type} [TopologicalSpace X] [Space X]
 configuration to the restriction of a smooth one, and is compatible
 with the given center frame for rotations. -/
 def LimitFrame (B : Bundle X SpinGaugeGroup) (z : Configuration X) (u : Set X) (x : X) : Prop :=
-  ∃ (k : X → SpinGaugeGroup) (z' : Configuration X), (1 : Bundle X SpinGaugeGroup).SmoothConfigAt ⊤ z' x ∧
+  ∃ (k : X → SpinGaugeGroup) (z' : Configuration X), (1 : Bundle X
+    SpinGaugeGroup).SmoothConfigAt ⊤ z' x ∧
     ∀ᶠ a in 𝓝[u] x, B.SmoothBundleMapAt 1 ⊤ k a ∧
       SpinGaugeGroup.rot (k a) = (B.rotationBundle.frame x a)⁻¹ ∧
       B.act 1 k z a = z' a
@@ -37,7 +38,8 @@ def LimitFrame (B : Bundle X SpinGaugeGroup) (z : Configuration X) (u : Set X) (
 /-- Existence of a limiting frame, including the auxiliary probe field. -/
 def AugmentedLimitFrame (B : Bundle X SpinGaugeGroup) (ρ : SpinGaugeGroup →G (W ≃L[ℝ] W))
     (z : Configuration X) (y : X → W) (u : Set X) (x : X) : Prop :=
-  ∃ (k : X → SpinGaugeGroup) (z' : Configuration X) (y' : X → W), (1 : Bundle X SpinGaugeGroup).SmoothConfigAt ⊤ z' x ∧
+  ∃ (k : X → SpinGaugeGroup) (z' : Configuration X) (y' : X → W), (1
+    : Bundle X SpinGaugeGroup).SmoothConfigAt ⊤ z' x ∧
     SmoothAt ⊤ y' x ∧
     ∀ᶠ a in 𝓝[u] x, B.SmoothBundleMapAt 1 ⊤ k a ∧
       SpinGaugeGroup.rot (k a) = (B.rotationBundle.frame x a)⁻¹ ∧
@@ -48,4 +50,4 @@ end Yamabe.Uhlenbeck.Compactness
 
 end
 
-end OAI
+end ExoticFourSphere

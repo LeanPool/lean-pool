@@ -16,8 +16,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.CollarTopology
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.GlueCoordinateChartIdentities
 import Mathlib.Tactic.Group
 
-namespace OAI
-
 /-!
 # Peripheral relations from the exterior path presentation
 
@@ -28,6 +26,8 @@ give the peripheral word relations in the exterior path presentation.
 * `Quarter.corner_relation`: corner relation, walking around three times
   (per turn we cross the two sectors).
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -324,7 +324,8 @@ private theorem seamPath_start :
     apply congrArg ((↑) : ℝ → UnitAddCircle)
     norm_num [dev]
 
-variable {G : Type} [Group G] {A : blockManifold → blockManifold → G} {S : Set blockManifold} (L : PathRelations A S)
+variable {G : Type} [Group G] {A : blockManifold → blockManifold → G} {S : Set blockManifold} (L
+  : PathRelations A S)
 
 private abbrev N : Sector := ⟨⟨false, 2⟩, 0⟩
 private abbrev M : Sector := ⟨⟨false, 0⟩, 2⟩
@@ -501,7 +502,8 @@ private theorem turn (hd : Small d)
     L.cornerSection s ((0, a), d, 0) = L.jump s * L.cornerSection s.next ((d, 0), 0, -a) := by
   have hrot : d ≤ Seam.rotLo := (hd.tiny.trans tube_spec.rot).le
   have hb : slit s = true → |(0 : ℝ)| < H := by intro; norm_num
-  rw [L.cornerSection_jump _ _ _ _ ⟨hd.pos.le, hrot⟩ hb (L.cornerSection_mem _ _ _ _ ⟨hd.pos, hrot⟩ hb)]
+  rw [L.cornerSection_jump _ _ _ _ ⟨hd.pos.le, hrot⟩ hb (L.cornerSection_mem _ _ _ _ ⟨hd.pos,
+    hrot⟩ hb)]
   simp [arrival, hs, hδ]
 
 private theorem finish (hd : Small d) :
@@ -510,7 +512,8 @@ private theorem finish (hd : Small d) :
     rw [Weights.jump, ite_eq_right (by decide), mul_one]
   have hb : longB L d Q = L.cornerSection T ((d, 0), 0, H) := by
     rw [longB, seamPath_finish, L.cornerSection_eq_firstSection T (d, 0) (0, H) front2]
-  have he : L.cornerSection T ((d, 0), 0, H) = L.second ⟨true, 2⟩ * L.cornerSection T ((d, 0), 0, -H) := by
+  have he : L.cornerSection T ((d, 0), 0, H) = L.second ⟨true, 2⟩ * L.cornerSection T ((d, 0),
+    0, -H) := by
     have h := L.cornerSection_period T d 0 0 (-H) 0 1
     norm_num at h
     exact h
@@ -627,7 +630,8 @@ private theorem disk_mer {r : ℝ} (hr : 0 < r) (hr' : r < exceptionalChart.widt
         AddCircle.coe_add, hc, add_zero]
   rw [disk, ht, exceptionalChart.cornerChart.capped_doubleAngle, hb]
   · unfold ExceptionalChart.raw
-    simp only [Function.comp_apply, rectangularCoordinates, z, Complex.re_ofReal_mul, Complex.im_ofReal_mul,
+    simp only [Function.comp_apply, rectangularCoordinates, z, Complex.re_ofReal_mul,
+      Complex.im_ofReal_mul,
       AddCircle.toCircle_apply_mk, div_one, Circle.coe_exp, Complex.exp_ofReal_mul_I_re,
       Complex.exp_ofReal_mul_I_im]
     rw [show 2 * Real.pi * (x / 2) = Real.pi * x by ring]
@@ -708,7 +712,8 @@ private theorem above_map (x : ℝ) :
 private theorem below_map (x : ℝ) :
     cornerMap S (below r k x) = disk (mer r k x) := by
   rw [disk_mer hr.pos hr.box,
-    exceptionalChart_apply_all (p := DevelopedSector.base S) (by decide) ⟨p_small hr x, q_small hr x⟩, dev]
+    exceptionalChart_apply_all (p := DevelopedSector.base S) (by decide) ⟨p_small hr x,
+      q_small hr x⟩, dev]
   simp only [cornerMap, below, AddCircle.coe_neg]
   rfl
 
@@ -724,7 +729,8 @@ include hr
 
 private theorem cross (s : Sector) (a b : ℝ)
     (hs : slit s = false) (hj : L.jump s = L.seam s.edge) :
-    L.cornerSection s ((0, a), r, b) = L.seam s.edge * L.cornerSection s.next (arrival s a r b) := by
+    L.cornerSection s ((0, a), r, b) = L.seam s.edge * L.cornerSection s.next (arrival s a r b)
+      := by
   have hb : slit s = true → |b| < 1 / 2 := by simp [hs]
   rw [L.cornerSection_jump _ _ _ _ ⟨hr.pos.le, hr.rot⟩ hb
     (L.cornerSection_mem _ _ _ _ ⟨hr.pos, hr.rot⟩ hb), hj]
@@ -837,4 +843,4 @@ end Yamabe.Surgery.Holonomy.Quarter
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,7 +7,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeGroupLie
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeAdjointIdentities
 
-namespace OAI
+/-!
+# Monopole: Gauge Group Ad
+-/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -39,7 +43,8 @@ theorem lie_ad : Lie.ad GaugeGroup = GaugeAlgebra.bracket := by
 
 @[simp] theorem inner_ad (x : GaugeGroup) (u v : GaugeAlgebra) :
     ⟪ad x u, ad x v⟫_ℝ = ⟪u, v⟫_ℝ :=
-  LinearIsometry.inner_map_map (⟨(ad x).toLinearMap, norm_ad x⟩ : GaugeAlgebra →ₗᵢ[ℝ] GaugeAlgebra) u v
+  LinearIsometry.inner_map_map (⟨(ad x).toLinearMap, norm_ad x⟩ : GaugeAlgebra →ₗᵢ[ℝ]
+    GaugeAlgebra) u v
 
 theorem node_ad (x : GaugeGroup) (i : Node) (v : GaugeAlgebra) :
     GaugeAlgebra.node i (ad x v) = ad x (GaugeAlgebra.node i v) := by
@@ -47,12 +52,14 @@ theorem node_ad (x : GaugeGroup) (i : Node) (v : GaugeAlgebra) :
     rw [ad_proj]
     exact CoveringGaugeGroup.node_ad _ _ _
 
-@[simp] theorem last_ad (x : GaugeGroup) (v : GaugeAlgebra) : GaugeAlgebra.last (ad x v) = GaugeAlgebra.last v := by
+@[simp] theorem last_ad (x : GaugeGroup) (v : GaugeAlgebra) : GaugeAlgebra.last (ad x v)
+  = GaugeAlgebra.last v := by
   induction x using ind with | proj x =>
     rw [ad_proj]
     exact CoveringGaugeGroup.last_ad _ _
 
-@[simp] theorem ad_circle_vec (x : GaugeGroup) (v : ℝ) : ad x (GaugeAlgebra.circle v) = GaugeAlgebra.circle v := by
+@[simp] theorem ad_circle_vec (x : GaugeGroup) (v : ℝ) : ad x (GaugeAlgebra.circle v)
+  = GaugeAlgebra.circle v := by
   induction x using ind with | proj x =>
     rw [ad_proj]
     exact CoveringGaugeGroup.ad_circle_vec _ _
@@ -86,7 +93,8 @@ theorem lie_ad : Lie.ad AdjointGaugeGroup = GaugeAlgebra.bracket := by
 
 @[simp] theorem inner_ad (x : AdjointGaugeGroup) (u v : GaugeAlgebra) :
     ⟪ad x u, ad x v⟫_ℝ = ⟪u, v⟫_ℝ :=
-  LinearIsometry.inner_map_map (⟨(ad x).toLinearMap, norm_ad x⟩ : GaugeAlgebra →ₗᵢ[ℝ] GaugeAlgebra) u v
+  LinearIsometry.inner_map_map (⟨(ad x).toLinearMap, norm_ad x⟩ : GaugeAlgebra →ₗᵢ[ℝ]
+    GaugeAlgebra) u v
 
 theorem node_ad (x : AdjointGaugeGroup) (i : Node) (v : GaugeAlgebra) :
     GaugeAlgebra.node i (ad x v) = ad x (GaugeAlgebra.node i v) := by
@@ -94,12 +102,14 @@ theorem node_ad (x : AdjointGaugeGroup) (i : Node) (v : GaugeAlgebra) :
     rw [ad_proj]
     exact GaugeGroup.node_ad _ _ _
 
-@[simp] theorem last_ad (x : AdjointGaugeGroup) (v : GaugeAlgebra) : GaugeAlgebra.last (ad x v) = GaugeAlgebra.last v := by
+@[simp] theorem last_ad (x : AdjointGaugeGroup) (v : GaugeAlgebra) : GaugeAlgebra.last (ad x v)
+  = GaugeAlgebra.last v := by
   induction x using ind with | proj x =>
     rw [ad_proj]
     exact GaugeGroup.last_ad _ _
 
-@[simp] theorem ad_circle_vec (x : AdjointGaugeGroup) (v : ℝ) : ad x (GaugeAlgebra.circle v) = GaugeAlgebra.circle v := by
+@[simp] theorem ad_circle_vec (x : AdjointGaugeGroup) (v : ℝ) : ad x (GaugeAlgebra.circle v)
+  = GaugeAlgebra.circle v := by
   induction x using ind with | proj x =>
     rw [ad_proj]
     exact GaugeGroup.ad_circle_vec _ _
@@ -113,7 +123,8 @@ end AdjointGaugeGroup
 @[simp] theorem GaugeGroup.ad_z : GaugeGroup.ad GaugeGroup.z = 1 := by
   rw [← AdjointGaugeGroup.ad_proj, AdjointGaugeGroup.proj_z, map_one]
 
-@[simp] theorem GaugeGroup.ad_triFlip : GaugeGroup.ad GaugeGroup.triFlip = 1 := by simp [GaugeGroup.triFlip]
+@[simp] theorem GaugeGroup.ad_triFlip : GaugeGroup.ad GaugeGroup.triFlip = 1
+  := by simp [GaugeGroup.triFlip]
 
 end Yamabe.Monopole
 
@@ -121,4 +132,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

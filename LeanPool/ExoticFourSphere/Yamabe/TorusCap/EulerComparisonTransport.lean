@@ -17,8 +17,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Degree.SignedDegree
 import LeanPool.ExoticFourSphere.Yamabe.Degree.FamilyContinuity
 import LeanPool.ExoticFourSphere.Yamabe.Degree.Naturality
 
-namespace OAI
-
 /-!
 # Orientation and degree transport
 
@@ -26,7 +24,7 @@ Lifting the pointwise linear comparison to gauge problems, and
 a degree law in the vertically transverse case.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -131,7 +129,8 @@ Its vertical derivative equals p modulo compact operators, so gives
 an admissible gauge condition after supplementing by H-gauge conditions.
 The intertwining condition on p ensures orientation compatibility. -/
 structure GaugeFixing (η : H →G G) (p : Lie G →L[ℝ] V)
-    (a : AffineAction G X) (σ : SmoothRepresentation H V) (r : X → V) : Prop extends Row η a σ r where
+    (a : AffineAction G X) (σ : SmoothRepresentation H V) (r : X → V)
+      : Prop extends Row η a σ r where
   regular_pull_of_regular : a.Regular → (a.pull η).Regular
   rep_compactDerivative : σ.CompactDerivative
   split : SplitQuot η.dLie p
@@ -271,7 +270,8 @@ theorem continuousMarking (hf : FredholmEquation a b f i) (ho : ContinuousOrient
     (Eventually.of_forall (d.change_global hf))
 
 theorem positive_iff (hf : FredholmEquation a b f i) (h : H) :
-    PreservesOrientation (a.pull η) (target η b σ) (stack f r) h ↔ PreservesOrientation a b f (η h) := by
+    PreservesOrientation (a.pull η) (target η b σ) (stack f r) h ↔ PreservesOrientation a b f (η
+      h) := by
   obtain ⟨o, ho⟩ := hf.exists_orient
   rw [(d.liftGlobal hf).positive_iff (d.continuousMarking hf ho) 0,
     hf.positive_iff ho 0]
@@ -493,4 +493,4 @@ end Yamabe.TorusCap.EulerDegree
 
 end
 
-end OAI
+end ExoticFourSphere

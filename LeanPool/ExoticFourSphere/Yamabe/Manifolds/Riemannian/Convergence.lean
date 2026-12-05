@@ -15,14 +15,14 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChangeOfVariables.Substitution
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Bundle
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleParametricSections
 
-namespace OAI
-
 /-!
 # Compact-set integrals for varying metrics
 
 Reduce to a fixed finite measure by multiplying by the relative density.
 Allowed parameter spaces need not be first countable or locally compact.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Manifolds.Riemannian.IntegralLimits
 
@@ -67,7 +67,8 @@ public theorem continuousAt_setIntegral
     (hg : g.SmoothMetricOn ⊤ s)
     (hf : ContinuousOn f s)
     (hK : IsCompact K) {t : Param T} (ht : K ⊆ Prod.mk t ⁻¹' s) :
-    ContinuousAt (fun u => ∫ x in K, f (u, x) ∂(Riemannian.volumeMeasure (X := X) (g ∘ Prod.mk u))) t := by
+    ContinuousAt (fun u => ∫ x in K, f (u, x) ∂(Riemannian.volumeMeasure (X :=
+      X) (g ∘ Prod.mk u))) t := by
   have hsub₀ : {t} ×ˢ K ⊆ s := by
     rintro ⟨u, x⟩ ⟨hu : u = t, hx⟩
     subst u
@@ -83,7 +84,8 @@ public theorem continuous_setIntegral
     (hg : g.SmoothMetric ⊤)
     (hf : ContinuousOn f (univ ×ˢ K))
     (hK : IsCompact K) :
-    Continuous (fun u => ∫ x in K, f (u, x) ∂(Riemannian.volumeMeasure (X := X) (g ∘ Prod.mk u))) := by
+    Continuous (fun u => ∫ x in K, f (u, x) ∂(Riemannian.volumeMeasure (X :=
+      X) (g ∘ Prod.mk u))) := by
   rw [SmoothMetric, tangentBundle_param] at hg
   exact continuousOn_univ.mp (cont hg.smoothFiberMetricOn hf hK)
 
@@ -99,9 +101,9 @@ public theorem continuous_integral
 
 end Yamabe.Manifolds.Riemannian.IntegralLimits
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! # Compact-set integrals for varying metrics -/
 
@@ -125,7 +127,8 @@ theorem continuousAt_setIntegral
     (hg : g.SmoothMetricOn ⊤ s)
     (hf : ContinuousOn f s)
     (hK : IsCompact K) {t : Param T} (ht : K ⊆ Prod.mk t ⁻¹' s) :
-    ContinuousAt (fun u => ∫ x in K, f (u, x) ∂(Riemannian.volumeMeasure (X := X) (g ∘ Prod.mk u))) t :=
+    ContinuousAt (fun u => ∫ x in K, f (u, x) ∂(Riemannian.volumeMeasure (X :=
+      X) (g ∘ Prod.mk u))) t :=
   IntegralLimits.continuousAt_setIntegral hs hg hf hK ht
 
 /-- Continuity of a compact-set integral with global metric.
@@ -150,4 +153,4 @@ end Yamabe.Manifolds.Riemannian
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,20 +9,23 @@ public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FieldSimp
 
-namespace OAI
-
 /-!
 # Arithmetic in the spinor maximum estimate
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
 namespace Yamabe.Monopole.Equation
 
+/-- Maximum bound defined by `2 * C + C * (33 / 4 * C + 128 * C ^ 2) ^ 2`. -/
 def maximumBound (C : ℝ) := 2 * C + C * (33 / 4 * C + 128 * C ^ 2) ^ 2
 
+/-- Max bound defined by `1 + C * maximumBound C`. -/
 def maxBound (C : ℝ) := 1 + C * maximumBound C
 
+/-- Energy bound defined by `maximumBound C + 2 * C ^ 2`. -/
 def energyBound (C : ℝ) := maximumBound C + 2 * C ^ 2
 
 theorem one_le_maximumBound {C : ℝ} (hC : 1 ≤ C) : 1 ≤ maximumBound C := by
@@ -80,8 +83,8 @@ theorem scale (hf : ∀ t : ℝ, (t*n)^4 ≤ C*(t^2*F)^2 + C^2) :
   apply lt_irrefl (0 : ℝ)
   linear_combination h₂ + hf t
 
-theorem rough_energy (hC : 1 ≤ C) (hF : F^2 ≤ C^2) (hb : 1 ≤ b)
-    (hw : k + n^4 / C ≤ h + maximumBound C) :
+theorem rough_energy (hC : 1 ≤ C) (hF : F ^ 2 ≤ C ^ 2) (hb : 1 ≤ b)
+    (hw : k + n ^ 4 / C ≤ h + maximumBound C) :
     k + (n^4 + F^2)/(4*C) + F^2 ≤ h + energyBound C * b := by
   apply le_trans _ (add_le_add le_rfl (le_mul_of_one_le_right
     (zero_le_one.trans (one_le_energyBound hC)) hb))
@@ -92,9 +95,9 @@ theorem rough_energy (hC : 1 ≤ C) (hF : F^2 ≤ C^2) (hb : 1 ≤ b)
     3*sq_nonneg (n^2) + 3*C*sq_nonneg F
 
 theorem ordinary_energy (hC : 1 ≤ C) (hk : 0 ≤ k)
-    (hw : k + (r / 4) * n^2 + F^2 = h / 2)
-    (hq : n^4 ≤ C * F^2)
-    (hb : 0 ≤ b) (hr : (max (-r) 0)^2 ≤ C*b) :
+    (hw : k + (r / 4) * n ^ 2 + F ^ 2 = h / 2)
+    (hq : n ^ 4 ≤ C * F ^ 2)
+    (hb : 0 ≤ b) (hr : (max (-r) 0) ^ 2 ≤ C * b) :
     k + (n^4 + F^2)/(4*C) + F^2 ≤ h + energyBound C * b := by
   have hc : 0 < C := by positivity
   field_simp
@@ -111,4 +114,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

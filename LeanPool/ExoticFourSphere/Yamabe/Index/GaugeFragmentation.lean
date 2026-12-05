@@ -12,8 +12,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothBumps
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.CoveringHom
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.GermExtension
 
-namespace OAI
-
 /-!
 # Gauge fragmentation
 
@@ -22,7 +20,7 @@ in punctured frames given by lifted gauge-group elements trivial near the
 puncture.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Index.GaugeSign
 open Manifolds Monopole
@@ -50,7 +48,8 @@ private lemma lift_based {z : X} {g : X → GaugeGroup} (hg : Smooth ⊤ g) (he 
     ∃ t : X → CoveringGaugeGroup, Smooth ⊤ t ∧ t =ᶠ[𝓝 z] 1 ∧ GaugeGroup.proj ∘ t = g := by
   have hp : GaugeGroup.proj.IsCover := .of_smoothCover GaugeGroup.proj_smoothCover
   have gz : GaugeGroup.proj 1 = g z := (map_one _).trans he.self_of_nhds.symm
-  obtain ⟨t, ht, hz, hl⟩ : ∃ t : X → CoveringGaugeGroup, Smooth ⊤ t ∧ t z = 1 ∧ ∀ x, GaugeGroup.proj (t x) = g x :=
+  obtain ⟨t, ht, hz, hl⟩ : ∃ t : X → CoveringGaugeGroup, Smooth ⊤ t ∧ t z = 1 ∧ ∀ x,
+    GaugeGroup.proj (t x) = g x :=
     ⟨_, hp.lift_ok hg gz⟩
   refine ⟨t, ht, ?_, funext hl⟩
   obtain ⟨s, -, hi, -⟩ := hp.loc
@@ -74,7 +73,8 @@ lemma positive_all (hfr : ∀ x : X, ∃ f, B.SmoothFrameOn ⊤ f {x}ᶜ)
   obtain ⟨a, b, hab⟩ := exists_pair_ne X
   obtain ⟨f, hf⟩ := hfr b
   have hs := compl_singleton_mem_nhds hab
-  obtain ⟨g, hg, hga, hgb⟩ := Lie.extend_germ GaugeGroup (smoothAt_untwist (hf.smoothFrameAt hs) hu) hs
+  obtain ⟨g, hg, hga, hgb⟩ := Lie.extend_germ GaugeGroup (smoothAt_untwist (hf.smoothFrameAt hs)
+    hu) hs
   have he : g =ᶠ[𝓝 b] 1 :=
     notMem_mulTSupport_iff_eventuallyEq.mp (fun hb => hgb hb rfl)
   let v := twist f g
@@ -92,4 +92,4 @@ lemma positive_all (hfr : ∀ x : X, ∃ f, B.SmoothFrameOn ⊤ f {x}ᶜ)
 end
 end Yamabe.Index.GaugeSign
 
-end OAI
+end ExoticFourSphere

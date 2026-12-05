@@ -6,7 +6,11 @@ Authors: OpenAI
 module
 public import LeanPool.ExoticFourSphere.Yamabe.Continuation.EvaluatedProbes
 
-namespace OAI
+/-!
+# Continuation: Finite Forcing
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -31,4 +35,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

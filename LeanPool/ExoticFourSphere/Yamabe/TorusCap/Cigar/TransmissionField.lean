@@ -8,9 +8,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Cigar.TransmissionRefere
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevConfigs
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.SpinSolution
 
-namespace OAI
+/-!
+# Cigar: Transmission Field
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 open Yamabe.Gauge Yamabe.Monopole
 namespace Yamabe.TorusCap.Cigar
@@ -21,4 +24,4 @@ public theorem cfg_capField (t : TorusAngles) :
 
 end Yamabe.TorusCap.Cigar
 
-end OAI
+end ExoticFourSphere

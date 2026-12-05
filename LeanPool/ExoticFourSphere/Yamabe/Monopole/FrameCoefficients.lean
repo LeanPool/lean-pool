@@ -12,11 +12,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerAdaptedDef
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Projections
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.ChiralActionLie
 
-namespace OAI
-
 /-! Express equation and configuration in a frame. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.Monopole.Defect.PointwiseIdentity
@@ -26,7 +24,8 @@ open Complex (I)
 
 variable {X : Type} [TopologicalSpace X] [Space X]
   {E : Type} [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E]
-variable {q : Equation X} {z : Configuration X} {B : Bundle X SpinGaugeGroup} {g : X → SpinGaugeGroup}
+variable {q : Equation X} {z : Configuration X} {B : Bundle X SpinGaugeGroup} {g : X →
+  SpinGaugeGroup}
 
 abbrev fq (B : Bundle X SpinGaugeGroup) (g : X → SpinGaugeGroup) (q : Equation X) :=
   q.frame B.rotationBundle (1 : Bundle X SpinGaugeGroup).rotationBundle (SpinGaugeGroup.rot ∘ g⁻¹)
@@ -35,21 +34,27 @@ abbrev fz (B : Bundle X SpinGaugeGroup) (g : X → SpinGaugeGroup) (z : Configur
   B.act 1 g⁻¹ z
 
 lemma fq_theta :
-    (fq B g q).solderForm = fun x => TwistedAlmostKahler.inFrame (q.solderForm x) (SpinGaugeGroup.rot (g x)) := by
+    (fq B g q).solderForm = fun x => TwistedAlmostKahler.inFrame (q.solderForm x)
+      (SpinGaugeGroup.rot (g x)) := by
   funext x
   rw [TwistedAlmostKahler.inFrame, ← map_inv]
   rfl
 
 lemma fq_alpha :
-    (fq B g q).rotationConnection = B.rotationBundle.potential (SpinGaugeGroup.rot ∘ g) q.rotationConnection := by
-  change B.rotationBundle.gauge (1 : Bundle X SpinGaugeGroup).rotationBundle (SpinGaugeGroup.rot ∘ g⁻¹) q.rotationConnection = _
-  rw [Bundle.rotationBundle_one, show SpinGaugeGroup.rot ∘ g⁻¹ = (SpinGaugeGroup.rot ∘ g)⁻¹ from funext fun x => map_inv _ _]
+    (fq B g q).rotationConnection = B.rotationBundle.potential (SpinGaugeGroup.rot ∘ g)
+      q.rotationConnection := by
+  change B.rotationBundle.gauge (1 : Bundle X SpinGaugeGroup).rotationBundle (SpinGaugeGroup.rot
+    ∘ g⁻¹) q.rotationConnection = _
+  rw [Bundle.rotationBundle_one, show SpinGaugeGroup.rot ∘ g⁻¹ = (SpinGaugeGroup.rot ∘ g)⁻¹ from
+    funext fun x => map_inv _ _]
   rfl
 
 lemma fz_conn :
     (fz B g z).A = B.adjointGaugeBundle.potential (SpinGaugeGroup.adj ∘ g) z.A := by
-  change B.adjointGaugeBundle.gauge (1 : Bundle X SpinGaugeGroup).adjointGaugeBundle (SpinGaugeGroup.adj ∘ g⁻¹) z.A = _
-  rw [Bundle.adjointGaugeBundle_one, show SpinGaugeGroup.adj ∘ g⁻¹ = (SpinGaugeGroup.adj ∘ g)⁻¹ from funext fun x => map_inv _ _]
+  change B.adjointGaugeBundle.gauge (1 : Bundle X SpinGaugeGroup).adjointGaugeBundle
+    (SpinGaugeGroup.adj ∘ g⁻¹) z.A = _
+  rw [Bundle.adjointGaugeBundle_one, show SpinGaugeGroup.adj ∘ g⁻¹
+    = (SpinGaugeGroup.adj ∘ g)⁻¹ from funext fun x => map_inv _ _]
   rfl
 
 def halfSpin (r : ℝ) : ImaginaryQuaternion :=
@@ -58,8 +63,10 @@ def halfSpin (r : ℝ) : ImaginaryQuaternion :=
 lemma dLie_pos_half {ξ : Lie SpinGaugeGroup} {r : ℝ} (he : ξ.1.1 = halfSpin r)
     (v : Spinor) :
     SpinGaugeGroup.pos.dLie ξ v = Spinor.act ξ.2 v + (-(r/2)) • I • v := by
-  rw [SpinGaugeGroup.dLie_pos, _root_.add_apply, add_comm, he, halfSpin, map_smul, map_smul, _root_.smul_apply]
-  rw [show ImaginaryQuaternion.quat ImaginaryQuaternion.Z = (I : Quaternion ℝ) by ext <;> simp [ImaginaryQuaternion.Z], Spinor.scalar_complex]
+  rw [SpinGaugeGroup.dLie_pos, _root_.add_apply, add_comm, he, halfSpin, map_smul, map_smul,
+    _root_.smul_apply]
+  rw [show ImaginaryQuaternion.quat ImaginaryQuaternion.Z = (I : Quaternion ℝ) by ext <;> simp
+    [ImaginaryQuaternion.Z], Spinor.scalar_complex]
 
 abbrev repConn (q : Equation X) (z : Configuration X) :=
   Connection.push SpinGaugeGroup.pos (q.conn z.A)
@@ -78,4 +85,4 @@ end Yamabe.Monopole.Defect.PointwiseIdentity
 
 end
 
-end OAI
+end ExoticFourSphere

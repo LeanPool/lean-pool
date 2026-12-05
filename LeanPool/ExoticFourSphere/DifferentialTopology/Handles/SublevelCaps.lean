@@ -7,14 +7,17 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.Extrema
 
-namespace OAI
+/-!
+# Handles: Sublevel Caps
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -79,7 +82,8 @@ lemma extend_across_level (h : localDim x = n) (a : MorsePresentation f)
  have o : V ∈ 𝓝 0 := inter_mem j
    (inter_mem (C.open_source.mem_nhds (y rfl))
      (i.smoothAt.continuousAt.preimage_mem_nhds (d.symm ▸ k)))
- obtain ⟨b, p, w⟩ := l.exists_small_sublevel a m (show g '' V ∈ 𝓝 x by rw [←d]; exact i.image_mem_nhds o)
+ obtain ⟨b, p, w⟩ := l.exists_small_sublevel a m (show g '' V ∈ 𝓝 x by rw [←d]; exact
+   i.image_mem_nhds o)
  let level (r : ℝ) := f x + r^2/2
 
  have cl : Tendsto level (𝓝[>] 0) (𝓝 (f x)) := by
@@ -148,7 +152,8 @@ lemma extend_across_level (h : localDim x = n) (a : MorsePresentation f)
      change _ = r • ((Real.sqrt (1 + ‖z‖^2))⁻¹ • z) + (0 : euclidean n)
      simp [homothety, q, mem_sphere_zero_iff_norm.mp m, smul_smul]
      norm_num
-   refine ⟨g ∘ homothety 0 q, ((diffeo_homothety _ (by unfold q; have : 0 < r := pr; positivity)).diffeoOn _).join
+   refine ⟨g ∘ homothety 0 q, ((diffeo_homothety _ (by unfold q; have : 0 < r :=
+     pr; positivity)).diffeoOn _).join
       (hy ▸ y') (fun z m => (j z m).symm ▸ (I z).2.1),?_⟩
    exact fun z m => congrArg g (j z m)
 
@@ -166,4 +171,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

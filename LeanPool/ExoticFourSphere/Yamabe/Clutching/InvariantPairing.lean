@@ -8,8 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Operator.Bilinear
 import Mathlib.Tactic.Module
 
-namespace OAI
-
 /-!
 Algebra for the two transgression identities.
 
@@ -19,6 +17,8 @@ Algebra for the two transgression identities.
   at each vertex of a triangle expresses this derivative as the sum
   of edge CS forms.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -51,11 +51,11 @@ theorem trans_simpson (pair : V →L[ℝ] V →L[ℝ] W)
 /-- Recover the corner derivative from the three expressions at
 the three vertices of a triangle, by cyclic averaging. -/
 theorem triangle_derivative (pair : U →L[ℝ] V →L[ℝ] W)
-    {a b c : U} (h : c = -(a+b))
+    {a b c : U} (h : c = -(a + b))
     {F G H qa qb qc : V} {D : W}
-    (hG : D = (2 : ℝ) • (pair b (G-F+qa) - pair a (H-G-qb)))
-    (hH : D = (2 : ℝ) • (pair c (H-G+qb) - pair b (F-H-qc)))
-    (hF : D = (2 : ℝ) • (pair a (F-H+qc) - pair c (G-F-qa))) :
+    (hG : D = (2 : ℝ) • (pair b (G - F + qa) - pair a (H - G - qb)))
+    (hH : D = (2 : ℝ) • (pair c (H - G + qb) - pair b (F - H - qc)))
+    (hF : D = (2 : ℝ) • (pair a (F - H + qc) - pair c (G - F - qa))) :
     D =
       (2 : ℝ) • pair a (F+G-(3⁻¹ : ℝ) • qa) +
       (2 : ℝ) • pair b (G+H-(3⁻¹ : ℝ) • qb) +
@@ -80,8 +80,8 @@ theorem triangle_derivative (pair : U →L[ℝ] V →L[ℝ] W)
 /-- From expanding endpoint curvatures around the midpoint, recover
 both midpoint curvature and covariant derivative there. -/
 theorem solve_mid {F G c M D : V}
-    (hF : F = M + (-(2⁻¹) : ℝ) • D + ((-(2⁻¹))^2 : ℝ) • c)
-    (hG : G = M + (2⁻¹ : ℝ) • D + ((2⁻¹)^2 : ℝ) • c) :
+    (hF : F = M + (-(2⁻¹) : ℝ) • D + ((-(2⁻¹)) ^ 2 : ℝ) • c)
+    (hG : G = M + (2⁻¹ : ℝ) • D + ((2⁻¹) ^ 2 : ℝ) • c) :
     M = (2⁻¹ : ℝ) • (F + G) - (4⁻¹ : ℝ) • c ∧ D = G-F := by
   rw [hF, hG]
   constructor <;> module
@@ -90,4 +90,4 @@ end Yamabe.Clutching.CharacteristicForms
 
 end
 
-end OAI
+end ExoticFourSphere

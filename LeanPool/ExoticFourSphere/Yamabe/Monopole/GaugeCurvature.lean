@@ -8,14 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeMoment
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinFormsDef
 
-namespace OAI
-
-@[expose] public section
-
-noncomputable section
-
-namespace Yamabe.Monopole
-
 /-!
 ## Self-dual curvature contraction
 
@@ -23,6 +15,14 @@ Algebraic curvature term of the positive chiral Dirac square. The curvature
 components are normalized as in `DualityComponents.plus` (sum, not average), pairing with
 the quadratic moments without extra factors.
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
+
+noncomputable section
+
+namespace Yamabe.Monopole
 
 open Manifolds
 open scoped RealInnerProductSpace
@@ -90,4 +90,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

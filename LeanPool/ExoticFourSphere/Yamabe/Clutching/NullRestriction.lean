@@ -17,8 +17,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BumpExistence
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import Mathlib.Tactic.Group
 
-namespace OAI
-
 /-!
 # A gauge on a spherical filling restricts trivially up to homotopy
 
@@ -27,6 +25,8 @@ frame for the bundle, so in this frame the gauge is nullhomotopic
 (domain contractible, group path connected). Restrict and conjugate
 by change to cap frame; nullhomotopy survives.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Clutching.MarkedFillings.NullRestriction
 
@@ -172,7 +172,8 @@ variable [Nonempty Y]
 omit [MeasurableSpace X] [BorelSpace X] [Boundaryless X] in
 public theorem setup_null
     {g : Glue E D X Y} {Q : BundleGluing E D X Y SO4}
-    {cap : FramedBundle D Y SpinGaugeGroup} {B : Bundle X SpinGaugeGroup} {v : D → SpinGaugeGroup} {u : X → SpinGaugeGroup}
+    {cap : FramedBundle D Y SpinGaugeGroup} {B : Bundle X SpinGaugeGroup} {v : D →
+      SpinGaugeGroup} {u : X → SpinGaugeGroup}
     (hs : GluingData g Q cap) (hc : ∀ x : X, ContractibleSpace ↥({x}ᶜ : Set X))
     (hB : ClosedBundle Q.whole.bundle B) (hv : IsMark g.right Q.identifyRight B v)
     (hu : B.Gauge B 0 u) :
@@ -194,9 +195,9 @@ public theorem setup_null
 
 end Yamabe.Clutching.MarkedFillings.NullRestriction
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Gauges on final filling
@@ -228,7 +229,8 @@ punctured filling and path connectedness of `SpinGaugeGroup`. Transfer nullhomot
 to cap frame by conjugation. -/
 theorem GluingData.null
     {g : Glue E D X Y} {Q : BundleGluing E D X Y SO4}
-    {cap : FramedBundle D Y SpinGaugeGroup} {B : Bundle X SpinGaugeGroup} {v : D → SpinGaugeGroup} {u : X → SpinGaugeGroup}
+    {cap : FramedBundle D Y SpinGaugeGroup} {B : Bundle X SpinGaugeGroup} {v : D →
+      SpinGaugeGroup} {u : X → SpinGaugeGroup}
     (hs : GluingData g Q cap) (hc : ∀ x : X, ContractibleSpace ↥({x}ᶜ : Set X))
     (hB : ClosedBundle Q.whole.bundle B) (hv : IsMark g.right Q.identifyRight B v)
     (hu : B.Gauge B 0 u) :
@@ -241,4 +243,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

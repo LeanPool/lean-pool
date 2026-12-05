@@ -14,13 +14,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.CalibrationProjection
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerValidDef
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.InducedOrientation
 
-namespace OAI
-
 /-!
 # Defect estimate statement
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -88,4 +86,4 @@ end Yamabe.Monopole.Defect
 
 end
 
-end OAI
+end ExoticFourSphere

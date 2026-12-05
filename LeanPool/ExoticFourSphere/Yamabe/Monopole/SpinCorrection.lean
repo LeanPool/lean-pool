@@ -27,11 +27,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Curvature
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SmoothConnections
 
-namespace OAI
-
 /-! Calibrated connection properties. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Monopole.TwistedAlmostKahler
@@ -100,11 +98,13 @@ variable {o : Orientation X} {a : S → X → TwistedAlmostKahler E}
 
 private theorem rej_alt {A B V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (P : VectorBundle A V) (f : B → A) :
-    (P.alternatingTensors (1 : VectorBundle A ℝ) 1).pull f = (P.pull f).alternatingTensors 1 1 := rfl
+    (P.alternatingTensors (1 : VectorBundle A ℝ) 1).pull f = (P.pull f).alternatingTensors 1 1
+      := rfl
 
 private theorem fam_lc (hP : P.RegularAt ⊤ x) (hθ : P.SolderFamilyAt ⊤ θ s x) :
     P.ConnectionFamilyAt ⊤ (fun t => (θ t).leviCivita P) s x :=
-  Solder.RegularFamilyWithin.cFam_leviCivitaWithin ⊤ hθ SO4.full (mem_univ _) uniqueDiffOnLeaves_univ hP
+  Solder.RegularFamilyWithin.cFam_leviCivitaWithin ⊤ hθ SO4.full (mem_univ _)
+    uniqueDiffOnLeaves_univ hP
 
 /-- In an adapted presentation, `adjust` is a linear combination of
 the LC and canonical connection components, hence jointly smooth. -/
@@ -116,16 +116,19 @@ private theorem va_adjust_e {g : S → Riemannian X} (h : FramePresentation o g 
   rw [← Bundle.hom_pull, Bundle.pull_one] at hl
   have ha := h.alpha
   rw [Bundle.forms, rej_alt] at ha
-  have hu : ((1 : VectorBundle (S × X) ImaginaryQuaternion).hom 1).SmoothSectionAt ⊤ (fun _ => up) (s, x) := by
+  have hu : ((1 : VectorBundle (S × X) ImaginaryQuaternion).hom 1).SmoothSectionAt ⊤ (fun _ =>
+    up) (s, x) := by
     rw [Bundle.hom_one_one, Bundle.smoothSectionAt_one]
     exact smoothAt_const
   have hg : ((1 : VectorBundle (S × X) ℝ).hom 1).SmoothSectionAt ⊤ (fun _ => gen) (s, x) := by
     rw [Bundle.hom_one_one, Bundle.smoothSectionAt_one]
     exact smoothAt_const
-  have hp : ((1 : VectorBundle (S × X) (Lie SO4)).hom 1).SmoothSectionAt ⊤ (fun _ => posProj) (s, x) := by
+  have hp : ((1 : VectorBundle (S × X) (Lie SO4)).hom 1).SmoothSectionAt ⊤ (fun _ =>
+    posProj) (s, x) := by
     rw [Bundle.hom_one_one, Bundle.smoothSectionAt_one]
     exact smoothAt_const
-  refine (hu.clm_comp ((hg.clm_comp ha.alternatingTensors_to1).sub (hp.clm_comp hl))).congr_of_eventuallyEq ?_
+  refine (hu.clm_comp ((hg.clm_comp ha.alternatingTensors_to1).sub (hp.clm_comp
+    hl))).congr_of_eventuallyEq ?_
   filter_upwards [h.eventually] with z hz
   exact hz.slice.solve
 
@@ -137,7 +140,8 @@ theorem FrameValidity.va_adjust (h : FrameValidity o (fun t => (θ t).metric) a 
   obtain ⟨e, α, h⟩ := h
   obtain ⟨r, hr, he⟩ := h.frame ho hP hθ
   rw [← Bundle.hom_pull, Bundle.ad, Bundle.pull_push]
-  refine ((hr.push (Lie.Ad SO4)).smoothBundleMapAt.smoothSectionAt.clm_comp (va_adjust_e h)).congr_of_eventuallyEq ?_
+  refine ((hr.push (Lie.Ad SO4)).smoothBundleMapAt.smoothSectionAt.clm_comp (va_adjust_e
+    h)).congr_of_eventuallyEq ?_
   filter_upwards [h.local_match, he] with z hz he
   have eq : SO4.mat (r z) ∘L e z.1 z.2 = θ z.1 z.2 := by
     rw [← he, inFrame, ← ContinuousLinearMap.comp_assoc, ← ContinuousLinearMap.mul_def,
@@ -156,7 +160,8 @@ theorem FrameValidity.cFamA_conn (h : FrameValidity o (fun t => (θ t).metric) a
 end Family
 
 section Static
-variable {o : Orientation X} {g : Riemannian X} {a : X → TwistedAlmostKahler E} {e : Solder X E4} {α : Form X ℝ 1}
+variable {o : Orientation X} {g : Riemannian X} {a : X → TwistedAlmostKahler E} {e
+  : Solder X E4} {α : Form X ℝ 1}
     {θ : Solder X E4}
 
 theorem conn_rotate (a : X → TwistedAlmostKahler E) {Q : Bundle X SO4}
@@ -218,18 +223,21 @@ private theorem bracket (z w : Lie SO4) :
 
 omit [FiniteDimensional ℝ E] in
 private theorem curv_pos {A : Connection X SO4}
-    (hA : ((tangentBundle X).hom 1).SmoothSectionAt 1 A x) (ha : ((1 : VectorBundle X ℝ).forms 1).SmoothSectionAt 1 α x)
+    (hA : ((tangentBundle X).hom 1).SmoothSectionAt 1 A x) (ha : ((1
+      : VectorBundle X ℝ).forms 1).SmoothSectionAt 1 α x)
     (hp : ∀ᶠ y in 𝓝 x, ∀ u, posProj (A y u) = gen (Alternating.to1 (α y) u))
     (v : Fin 2 → E) :
     posProj ((1 : Bundle X SO4).curvature A x v) = gen (exteriorDerivative α x v) := by
-  have hd : Alternating.map posProj (exteriorDerivative (fun y => Alternating.of1 (A y)) x) = Alternating.map gen (exteriorDerivative α x) := by
+  have hd : Alternating.map posProj (exteriorDerivative (fun y => Alternating.of1 (A y)) x)
+    = Alternating.map gen (exteriorDerivative α x) := by
     rw [← exteriorDerivative_map_const hA.alternatingTensors_of1, ← exteriorDerivative_map_const ha]
     refine exteriorDerivative_congr (hp.mono fun y hy => ?_)
     ext v : 1
     rw [Alternating.map_apply, Alternating.of1_apply, hy, Alternating.map_apply]
     exact congrArg gen (DFunLike.congr_fun (Alternating.of1_to1 (α y)) v)
   rw [show v = ![v 0, v 1] from funext fun i => by fin_cases i <;> rfl,
-    Bundle.curvature, Bundle.one_curvatureWithin_apply, map_add, bracket, hp.self_of_nhds, hp.self_of_nhds]
+    Bundle.curvature, Bundle.one_curvatureWithin_apply, map_add, bracket, hp.self_of_nhds,
+      hp.self_of_nhds]
   have hz (a b : ℝ) : Lie.ad Sp1 (gen a) (gen b) = 0 := by
     rw [gen_apply, gen_apply, map_smul, map_smul, smul_apply, Lie.ad_self, smul_zero, smul_zero]
   rw [hz, add_zero]
@@ -248,7 +256,8 @@ theorem Presents.curv_conn (h : Presents θ.orient θ.metric a e α x)
   change posProj (Alternating.map (Lie.Ad SO4 (r x)).symm.toContinuousLinearMap
     (P.curvatureWithin (conn P θ a) univ x) v) = _
   rw [← Bundle.curvatureWithin_potentialWithin (mem_univ _) uniqueDiffOnLeaves_univ hP₂ hA hr₂]
-  refine curv_pos (hA.potentialWithin (mem_univ _) uniqueDiffOnLeaves_univ hP₂ hr₂) (h.alpha.of_le le_top) ?_ v
+  refine curv_pos (hA.potentialWithin (mem_univ _) uniqueDiffOnLeaves_univ hP₂ hr₂)
+    (h.alpha.of_le le_top) ?_ v
   have hθ' := hθ.eventually (hP.push (OrthogonalAction.rot SO4 E4))
   rw [nhdsWithin_univ] at hθ'
   filter_upwards [h.eventually, hP.eventually, hθ', hr.eventually hP, he.eventually_nhds]
@@ -273,4 +282,4 @@ end Static
 end Yamabe.Monopole.TwistedAlmostKahler
 
 end
-end OAI
+end ExoticFourSphere

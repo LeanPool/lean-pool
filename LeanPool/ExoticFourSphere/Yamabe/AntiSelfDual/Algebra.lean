@@ -9,12 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.AntiSelfDual.Representations
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinForms
 import Mathlib.Analysis.Normed.Module.Alternating.Uncurry.Fin
 
-namespace OAI
-
 /-! The self-dual symbol as projection of a rank-one (in form slots before
 antisymmetrization) two-form; abstract consequences of equivariance. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public noncomputable section
 open scoped RealInnerProductSpace
 open scoped Yamabe.NormedInstances
@@ -49,7 +48,8 @@ theorem plus_atom (ξ : E4) (a : Source W) :
   ext k
   rw [symbol_fst, expand]
   fin_cases k <;>
-    simp [complexStructure_zero, complexStructure_one, complexStructure_two, Fin.sum_univ_four, DualityComponents.plus_apply, atom_apply] <;>
+    simp [complexStructure_zero, complexStructure_one, complexStructure_two, Fin.sum_univ_four,
+      DualityComponents.plus_apply, atom_apply] <;>
     abel
 
 /-- Alternating part as sum of exterior atoms. -/
@@ -137,7 +137,8 @@ theorem orth (k : K) (x y : E4) :
   (SO4.val (r k)).inner_map_map ..
 
 theorem symbol_equiv (k : K) (ξ : E4) (a : Source W) :
-    symbol ((SO4.gl.comp r) k ξ) (sourceRepresentation r ρ k a) = targetRepresentation r ρ k (symbol ξ a) := by
+    symbol ((SO4.gl.comp r) k ξ) (sourceRepresentation r ρ k a) = targetRepresentation r ρ k
+      (symbol ξ a) := by
   apply Prod.ext
   · let R := (SO4.gl.comp r) k
     let U := ρ k
@@ -155,4 +156,4 @@ end Yamabe.AntiSelfDual.OperatorIdentities
 
 end
 
-end OAI
+end ExoticFourSphere

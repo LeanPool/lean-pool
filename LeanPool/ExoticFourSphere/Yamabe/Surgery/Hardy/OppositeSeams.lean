@@ -13,8 +13,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalDifferential
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 
-namespace OAI
-
 /-!
 # Opposite seam bridges
 
@@ -31,7 +29,7 @@ fixed coordinate volume. Use the ribbon measure calculation for both
 blocks (the change of seam parameters preserves measure).
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Surgery.Hardy
@@ -169,7 +167,8 @@ theorem radial_positive (b i : Bool) {z : Params} (h : z.2.1 ∈ Ioo 0 c.r)
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply, dr]
   apply u.scaled hi
   rw [c.pull_patch hd hp]
-  have hb := c.exceptional (site b) (exceptional_fan b) _ (Ioo_subset_Ico_self h₁) (Ioo_subset_Ico_self h₂)
+  have hb := c.exceptional (site b) (exceptional_fan b) _ (Ioo_subset_Ico_self h₁)
+    (Ioo_subset_Ico_self h₂)
   cases i
   · exact hb.1
   · exact hb.2
@@ -292,4 +291,4 @@ end Yamabe.Surgery.Hardy
 
 end
 
-end OAI
+end ExoticFourSphere

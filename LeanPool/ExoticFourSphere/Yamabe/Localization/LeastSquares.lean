@@ -8,13 +8,13 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 
-namespace OAI
-
 /-!
 # Smooth least squares on finite-dimensional inner product spaces
 
 Used for the infinitesimal gauge slice, and for a local inverse to the orbit action.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -65,7 +65,7 @@ lemma contDiffAt_pinv {A : L →L[ℝ] V} (hA : Function.Injective A) :
     (hadj.clm_comp contDiffAt_id)).clm_comp hadj)
 
 lemma pinv_frame {A B : L →L[ℝ] V} (hA : Function.Injective A)
-    (r : L ≃L[ℝ] L) (s : V ≃L[ℝ] V) (hs : ∀ v w, ⟪s v, s w⟫ = ⟪v,w⟫)
+    (r : L ≃L[ℝ] L) (s : V ≃L[ℝ] V) (hs : ∀ v w, ⟪s v, s w⟫ = ⟪v, w⟫)
     (h : ∀ x, B (r x) = s (A x)) (v : V) :
     pinv B (s v) = r (pinv A v) := by
   have hB : Function.Injective B := by
@@ -83,4 +83,4 @@ end Yamabe.Localization.InitialSolution.Exact
 
 end
 
-end OAI
+end ExoticFourSphere

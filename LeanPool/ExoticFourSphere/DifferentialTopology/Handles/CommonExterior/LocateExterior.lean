@@ -13,16 +13,17 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.TowerModel.
 An exterior region disjoint from the tower with connected complement after compactification.
 -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles.CommonExterior
-open GeometricTopology.InvarianceOfDomain Point GeometricTopology.TorusSubdivision GeometricTopology.TorusSubdivision.InitialBand
-open GeometricTopology.TorusEmbedding (TorusParametrization compactify isOpenEmbedding_compactify squareCoordinates ComplexPlanePair)
+open GeometricTopology.InvarianceOfDomain Point GeometricTopology.TorusSubdivision
+  GeometricTopology.TorusSubdivision.InitialBand
+open GeometricTopology.TorusEmbedding (TorusParametrization compactify
+  isOpenEmbedding_compactify squareCoordinates ComplexPlanePair)
 open scoped GeometricTopology.TorusSubdivision GeometricTopology.InvarianceOfDomain.Point OnePoint
 
 lemma exists_compact_connected_enlargement {K U : Set CompactifiedSpace}
@@ -60,29 +61,32 @@ lemma connected_complement_of_dim_two (c : IsCompact L) (p : CountablyParametriz
  have u : DenseRange compactify := OnePoint.denseRange_coe.comp
     squareCoordinates.surjective.denseRange OnePoint.continuous_coe
  refine ⟨⟨∞, fun h => mem_range_iff.mp (image_subset_range _ _ h) rfl⟩,?_⟩
- have q := p.isPathConnected_complement (m := 4) (by intro x; rw[localDim_split, localDim_eq_finrank, localDim_eq_finrank]; simp) (by norm_num)
+ have q := p.isPathConnected_complement (m := 4) (by intro x; rw[localDim_split,
+   localDim_eq_finrank, localDim_eq_finrank]; simp) (by norm_num)
      isOpen_univ isConnected_univ
  replace q := (q.isConnected.image _ isOpenEmbedding_compactify.continuous.continuousOn).2
  rw [image_sdiff isOpenEmbedding_compactify.injective, image_univ] at q
  exact q.subset_closure (sdiff_subset_compl _ _)
     (by rw[sdiff_eq, inter_comm]; exact
-       fun x m => (c.image isOpenEmbedding_compactify.continuous).isClosed.isOpen_compl.inter_closure ⟨m, u x⟩)
+       fun x m => (c.image
+         isOpenEmbedding_compactify.continuous).isClosed.isOpen_compl.inter_closure ⟨m, u x⟩)
 
 end DifferentialTopology.Handles.CommonExterior
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles.CommonExterior
-open GeometricTopology.InvarianceOfDomain Point GeometricTopology.TorusSubdivision GeometricTopology.TorusSubdivision.InitialBand
-open GeometricTopology.TorusEmbedding (TorusParametrization compactify isOpenEmbedding_compactify squareCoordinates)
+open GeometricTopology.InvarianceOfDomain Point GeometricTopology.TorusSubdivision
+  GeometricTopology.TorusSubdivision.InitialBand
+open GeometricTopology.TorusEmbedding (TorusParametrization compactify
+  isOpenEmbedding_compactify squareCoordinates)
 open scoped GeometricTopology.TorusSubdivision GeometricTopology.InvarianceOfDomain.Point OnePoint
 
 lemma parametrizable_support (x : Tower) : CountablyParametrized 2 x.support := by
@@ -92,7 +96,8 @@ lemma parametrizable_support (x : Tower) : CountablyParametrized 2 x.support := 
    have b : CountablyParametrized 2 r.support := by
      by_cases w : m =.partiallyCapped
      · rw[r.support_eq_caps_union w]; exact r.surface.parametrizable_image.union
-        (countablyParametrized_biUnion r.surface.sites.finite.countable fun p _ => (r.cap p).parametrizable_image)
+        (countablyParametrized_biUnion r.surface.sites.finite.countable fun p _ =>
+          (r.cap p).parametrizable_image)
      rw[r.support_of_single_sheet w]; exact r.surface.parametrizable_image
    exact b.union (countablyParametrized_iUnion i)
 
@@ -109,22 +114,30 @@ lemma isOpen_region (a b c) : IsOpen (openAnnularBlock a b c) :=
 variable {z : complexTwoSpace}
 @[simp] lemma closedAnnularBlock_iff {a b c} : z ∈ closedAnnularBlock a b c ↔
  a ≤‖z.1‖ ∧ ‖z.1‖ ≤ b ∧ ‖z.2‖ ≤ c := by
- simp only[closedAnnularBlock, mem_prod, Set.mem_sdiff, mem_closedBall_zero_iff, mem_ball_zero_iff, not_lt]; tauto
+ simp only[closedAnnularBlock, mem_prod, Set.mem_sdiff, mem_closedBall_zero_iff,
+   mem_ball_zero_iff, not_lt]; tauto
 @[simp] lemma openAnnularBlock_iff {a b c} : z ∈ openAnnularBlock a b c ↔
  a<‖z.1‖ ∧ ‖z.1‖<b ∧ ‖z.2‖<c := by
 
- simp only[openAnnularBlock, mem_prod, Set.mem_sdiff, mem_closedBall_zero_iff, mem_ball_zero_iff, not_le]; tauto
-lemma openAnnularBlock_sub (a b c) : openAnnularBlock a b c ⊆ closedAnnularBlock a b c := fun _ i => by
- rw [closedAnnularBlock_iff]; exact ⟨(openAnnularBlock_iff.mp i).1.le, (openAnnularBlock_iff.mp i).2.1.le, (openAnnularBlock_iff.mp i).2.2.le⟩
+ simp only[openAnnularBlock, mem_prod, Set.mem_sdiff, mem_closedBall_zero_iff,
+   mem_ball_zero_iff, not_le]; tauto
+lemma openAnnularBlock_sub (a b c) : openAnnularBlock a b c ⊆ closedAnnularBlock a b c :=
+  fun _ i => by
+ rw [closedAnnularBlock_iff]; exact ⟨(openAnnularBlock_iff.mp i).1.le,
+   (openAnnularBlock_iff.mp i).2.1.le, (openAnnularBlock_iff.mp i).2.2.le⟩
 
-@[simp] lemma norm_fst_coordinates :‖(squareCoordinates z).1‖= ‖z.1‖ := GeometricTopology.TorusEmbedding.norm_meter _
-@[simp] lemma norm_snd_coordinates :‖(squareCoordinates z).2‖= ‖z.2‖ := GeometricTopology.TorusEmbedding.norm_meter _
+@[simp] lemma norm_fst_coordinates :‖(squareCoordinates z).1‖= ‖z.1‖ :=
+  GeometricTopology.TorusEmbedding.norm_meter _
+@[simp] lemma norm_snd_coordinates :‖(squareCoordinates z).2‖= ‖z.2‖ :=
+  GeometricTopology.TorusEmbedding.norm_meter _
 
 lemma mem_annulus_iff : compactify z ∈ outerAnnulus ↔ z ∈ closedAnnularBlock 1 3 outerRadius := by
- rw [compactify, outerAnnulus, GeometricTopology.TorusSubdivision.InitialBand.mem_strip, closedAnnularBlock_iff, norm_fst_coordinates, norm_snd_coordinates]
+ rw [compactify, outerAnnulus, GeometricTopology.TorusSubdivision.InitialBand.mem_strip,
+   closedAnnularBlock_iff, norm_fst_coordinates, norm_snd_coordinates]
  tauto
 lemma mem_exterior_iff : compactify z ∈ exteriorSet ↔ 3 ≤‖z.1‖ ∨ outerRadius ≤‖z.2‖ := by
- rw [compactify, exteriorSet, mem_compl_iff, Rect.mem_openBox, norm_fst_coordinates, norm_snd_coordinates]
+ rw [compactify, exteriorSet, mem_compl_iff, Rect.mem_openBox, norm_fst_coordinates,
+   norm_snd_coordinates]
  grind
 
 abbrev innerRegion := closedAnnularBlock 1 3 2
@@ -138,14 +151,18 @@ lemma preconnected_wedge (a b) : IsPreconnected (closedAnnulus a b) :=
     preconnected_radial isPreconnected_Icc
 
 lemma preconnected_shell : IsPreconnected exteriorShell := by
- rw [show exteriorShell = closedAnnulus 2 4 ×ˢ closedAnnulus outerRadius 3 ∪ closedAnnulus 3 4 ×ˢ closedAnnulus 0 3 by
+ rw [show exteriorShell = closedAnnulus 2 4 ×ˢ closedAnnulus outerRadius 3 ∪ closedAnnulus 3 4
+   ×ˢ closedAnnulus 0 3 by
      ext z
-     simp only [exteriorShell, mem_inter_iff, mem_preimage, mem_exterior_iff, mem_union, closedAnnulus, mem_prod, mem_ofPred_eq, closedAnnularBlock_iff, norm_nonneg, true_and]
+     simp only [exteriorShell, mem_inter_iff, mem_preimage, mem_exterior_iff, mem_union,
+       closedAnnulus, mem_prod, mem_ofPred_eq, closedAnnularBlock_iff, norm_nonneg, true_and]
      grind]
  have h :‖(4 : ℂ)‖= 4 := by norm_num
- exact .union (4, 1) ⟨show _ ∧ _ from h ▸ ⟨by norm_num, le_rfl⟩, by norm_num[closedAnnulus, outerRadius]⟩
+ exact .union (4, 1) ⟨show _ ∧ _ from h ▸ ⟨by norm_num, le_rfl⟩, by norm_num[closedAnnulus,
+   outerRadius]⟩
     ⟨show _ ∧ _ from h ▸ ⟨by norm_num, le_rfl⟩, by norm_num[closedAnnulus]⟩
-    ((preconnected_wedge _ _).prod (preconnected_wedge _ _)) ((preconnected_wedge _ _).prod (preconnected_wedge _ _))
+    ((preconnected_wedge _ _).prod (preconnected_wedge _ _)) ((preconnected_wedge _ _).prod
+      (preconnected_wedge _ _))
 lemma outerPoint_mem_shell : (4, 0) ∈ exteriorShell := by norm_num [exteriorShell, mem_exterior_iff]
 lemma boundaryPoint_mem_shell :
     (3, 0) ∈ exteriorShell := by norm_num [exteriorShell, mem_exterior_iff]
@@ -156,11 +173,13 @@ lemma connected_complement : IsConnected (innerRegionᶜ) := by
 
  rw[show innerRegionᶜ = (ball (0 : ℂ) 1 ×ˢ univ ∪ univ ×ˢ outsideDisk 2) ∪ outsideDisk 3 ×ˢ univ by
     ext p
-    simp only[innerRegion, mem_compl_iff, closedAnnularBlock_iff, mem_union, mem_prod, mem_ball_zero_iff, outsideDisk, mem_ofPred,
+    simp only[innerRegion, mem_compl_iff, closedAnnularBlock_iff, mem_union, mem_prod,
+      mem_ball_zero_iff, outsideDisk, mem_ofPred,
        mem_univ, true_and, and_true]; grind]
  have u (a) : IsPreconnected (outsideDisk a) := preconnected_radial isPreconnected_Ioi
  have z :‖(4 : ℂ)‖= 4 := by norm_num
- exact .union (4, 4) (Or.inr ⟨trivial, by norm_num [outsideDisk, z]⟩) ⟨by norm_num [outsideDisk, z], trivial⟩
+ exact .union (4, 4) (Or.inr ⟨trivial, by norm_num [outsideDisk, z]⟩) ⟨by norm_num [outsideDisk,
+   z], trivial⟩
    (.union (0, 4) ⟨mem_ball_self zero_lt_one, trivial⟩
            ⟨trivial, by norm_num[outsideDisk, z]⟩
       (Metric.isPreconnected_ball.prod isPreconnected_univ)
@@ -172,14 +191,17 @@ lemma connected_complement_union (x : Tower) :
  have u : DenseRange compactify := OnePoint.denseRange_coe.comp
     squareCoordinates.surjective.denseRange OnePoint.continuous_coe
  refine ⟨⟨∞, fun h => mem_range_iff.mp (image_subset_range _ _ h) rfl⟩,?_⟩
- have q := (parametrizable_support x).isPathConnected_complement (m := 4) localDim_complexTwoSpace (by norm_num)
+ have q := (parametrizable_support x).isPathConnected_complement (m :=
+   4) localDim_complexTwoSpace (by norm_num)
      (compact_region 1 3 2).isClosed.isOpen_compl connected_complement
- rw[show innerRegionᶜ\x.support = (univ\(innerRegion ∪ x.support)) by simp [compl_union, sdiff_eq]] at q
+ rw[show innerRegionᶜ\x.support = (univ\(innerRegion ∪ x.support)) by simp [compl_union,
+   sdiff_eq]] at q
  replace q := (q.isConnected.image _ isOpenEmbedding_compactify.continuous.continuousOn).2
  rw [image_sdiff isOpenEmbedding_compactify.injective, image_univ] at q
  exact q.subset_closure (sdiff_subset_compl _ _)
     (by rw[sdiff_eq, inter_comm]; exact
-       fun z m => (((compact_region 1 3 2).union x.compact_support).image isOpenEmbedding_compactify.continuous).isClosed.isOpen_compl.inter_closure ⟨m, u z⟩)
+       fun z m => (((compact_region 1 3 2).union x.compact_support).image
+         isOpenEmbedding_compactify.continuous).isClosed.isOpen_compl.inter_closure ⟨m, u z⟩)
 
 variable {U : Set complexTwoSpace}
 structure AdmissibleNeighborhood (x : Tower) (U : Set complexTwoSpace) : Prop where
@@ -199,9 +221,11 @@ structure CompactExterior (x : Tower) (U : Set complexTwoSpace) (C : Set Compact
 
  exteriorControl : Disjoint TowerModel.collarFootprint (compactify ⁻¹' C)
 
-lemma protected_subset : innerRegion ⊆ outerRegion := by intro x w; rw[closedAnnularBlock_iff] at w⊢; grind
+lemma protected_subset : innerRegion ⊆ outerRegion := by intro x w; rw[closedAnnularBlock_iff]
+  at w⊢; grind
 lemma annulus_subset_protected :
-    closedAnnularBlock 1 3 outerRadius ⊆ innerRegion := by intro x w; rw[closedAnnularBlock_iff] at w⊢; unfold outerRadius at w; grind
+    closedAnnularBlock 1 3 outerRadius ⊆ innerRegion := by intro x w; rw[closedAnnularBlock_iff]
+      at w⊢; unfold outerRadius at w; grind
 lemma collar_norms {z : complexTwoSpace} (m : z ∈ TowerModel.collarFootprint) :
     ‖z.1‖= 1 ∧ ‖z.2‖ ≤ 1 := ⟨mem_unitCircleSet.mp m.1, mem_closedBall_zero_iff.mp m.2⟩
 lemma collar_subset_protected : TowerModel.collarFootprint ⊆ innerRegion := by
@@ -216,10 +240,12 @@ lemma exists_compactExterior (w : AdmissibleNeighborhood x U) :∃ C, CompactExt
  let Q := compactify '' (U ∪ openAnnularBlock 1 4 3)
  have o : IsOpen Q := isOpenEmbedding_compactify.isOpenMap _ (w.openSet.union (isOpen_region ..))
  have i : compactify (4, 0) ∉ Q := by
-    rw[isOpenEmbedding_compactify.injective.mem_set_image, mem_union, w.modelOnAnnulus _ (show (4, 0) ∈ outerRegion by norm_num[outerRegion])]
+    rw[isOpenEmbedding_compactify.injective.mem_set_image, mem_union,
+      w.modelOnAnnulus _ (show (4, 0) ∈ outerRegion by norm_num[outerRegion])]
     norm_num
  let T := compactify '' (innerRegion ∪ x.support)
- have t : IsOpen Tᶜ := (((compact_region 1 3 2).union x.compact_support).image isOpenEmbedding_compactify.continuous).isClosed.isOpen_compl
+ have t : IsOpen Tᶜ := (((compact_region 1 3 2).union x.compact_support).image
+   isOpenEmbedding_compactify.continuous).isClosed.isOpen_compl
  have s : T ⊆ Q := by
    apply image_mono
    refine union_subset ?_ (w.containsTower.trans subset_union_left)
@@ -227,7 +253,8 @@ lemma exists_compactExterior (w : AdmissibleNeighborhood x U) :∃ C, CompactExt
 
    rw[mem_union, w.modelOnAnnulus z (protected_subset q), openAnnularBlock_iff]
    rw[closedAnnularBlock_iff] at q; grind
- obtain ⟨M, k, p, r, b⟩ := exists_compact_connected_enlargement o.isClosed_compl.isCompact t (connected_complement_union x) (compl_subset_compl.mpr s)
+ obtain ⟨M, k, p, r, b⟩ := exists_compact_connected_enlargement o.isClosed_compl.isCompact t
+   (connected_complement_union x) (compl_subset_compl.mpr s)
  have h {y} : (compactify y ∈ M) → y ∉ innerRegion ∧ y ∉ x.support := fun a =>
    ⟨fun d => b a (mem_image_of_mem _ (Or.inl d)), fun d => b a (mem_image_of_mem _ (Or.inr d))⟩
  have j {z} (u : z ∈ exteriorShell) : 2 ≤‖z.1‖ := (closedAnnularBlock_iff.mp u.1).1
@@ -236,7 +263,8 @@ lemma exists_compactExterior (w : AdmissibleNeighborhood x U) :∃ C, CompactExt
     .union (compactify (4, 0)) (r i) (mem_image_of_mem _ outerPoint_mem_shell) p
           (preconnected_shell.image _ isOpenEmbedding_compactify.continuous.continuousOn),
     ?_,
-    ⟨_, Or.inr (mem_image_of_mem _ boundaryPoint_mem_shell), mem_annulus_iff.mpr (by norm_num[outerRadius] : (3, 0) ∈ closedAnnularBlock _ _ _)⟩,
+    ⟨_, Or.inr (mem_image_of_mem _ boundaryPoint_mem_shell), mem_annulus_iff.mpr (by
+      norm_num[outerRadius] : (3, 0) ∈ closedAnnularBlock _ _ _)⟩,
     ?_,?_,?_⟩⟩
 
  · rintro q ⟨(u|⟨y, v, rfl⟩), n⟩
@@ -256,7 +284,8 @@ lemma exists_compactExterior (w : AdmissibleNeighborhood x U) :∃ C, CompactExt
    by_cases f : compactify y ∈ exteriorSet
    · exact Or.inl (Or.inr (mem_image_of_mem _ ⟨closedAnnularBlock_iff.mpr ⟨e,
         (closedAnnularBlock_iff.mp ((openAnnularBlock_sub ..) v)).2⟩, f⟩))
-   exact Or.inr ⟨_, rfl, mem_annulus_iff.mpr (by rw[closedAnnularBlock_iff]; rw[mem_exterior_iff] at f; grind),
+   exact Or.inr ⟨_, rfl, mem_annulus_iff.mpr (by rw[closedAnnularBlock_iff];
+     rw[mem_exterior_iff] at f; grind),
          by rw[norm_fst_coordinates]; linarith⟩
 
  · refine disjoint_left.mpr ?_
@@ -278,4 +307,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

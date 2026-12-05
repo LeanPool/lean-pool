@@ -9,10 +9,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Domain
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.MonopoleMap
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.ConfigurationAction
 
-namespace OAI
+/-!
+# Gauge: Smoothing Criterion
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-set_option autoImplicit false
 open scoped Yamabe.NormedInstances
 namespace Yamabe.Gauge
 open Manifolds Sobolev Monopole Filter Topology
@@ -30,4 +33,4 @@ end Yamabe.Gauge
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -10,14 +10,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.LowDegree
 
-namespace OAI
-
 /-!
 Formulas for the two currents in a frame. Invariance under frame changes,
 and uniform bounds in terms of the kinetic density.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.Monopole.Defect.PointwiseIdentity
@@ -65,7 +63,8 @@ private lemma rpiece_congr
     (h : ∀ p q, W' p * θ v' (Alternating.to1 U' q) = W p * θ v (Alternating.to1 U q)) :
     rpiece θ W' v' U' = rpiece θ W v U := by
   ext p
-  simp only [rpiece, Alternating.scalarWedge_two_one, Alternating.to1_map, ContinuousLinearMap.comp_apply,
+  simp only [rpiece, Alternating.scalarWedge_two_one, Alternating.to1_map,
+    ContinuousLinearMap.comp_apply,
     smul_eq_mul, h]
 
 private lemma spinorWedgeTerm_congr
@@ -175,14 +174,16 @@ lemma pull_curr₁ (p : E4 →L[ℝ] E) (W : Alternating E ℝ 2) (H : Alternati
     (v : Spinor) (U : Alternating E Spinor 1) :
     Alternating.pull p (curr₁ φ W H v U) =
       curr₁ φ (Alternating.pull p W) (Alternating.pull p H) v (Alternating.pull p U) := by
-  simp only [curr₁, rpiece, spinorWedgeTerm, Alternating.pull_smul, Alternating.pull_add, Alternating.pull_map,
+  simp only [curr₁, rpiece, spinorWedgeTerm, Alternating.pull_smul, Alternating.pull_add,
+    Alternating.pull_map,
     Alternating.pull_scalarWedge, Alternating.pull_wedge]
 
 lemma pull_curr₂ (p : E4 →L[ℝ] E) (W : Alternating E ℝ 2)
     (v : Spinor) (U : Alternating E Spinor 1) :
     Alternating.pull p (curr₂ θ W v U) =
       curr₂ θ (Alternating.pull p W) v (Alternating.pull p U) := by
-  simp only [curr₂, rpiece, Alternating.pull_smul, Alternating.pull_map, Alternating.pull_scalarWedge]
+  simp only [curr₂, rpiece, Alternating.pull_smul, Alternating.pull_map,
+    Alternating.pull_scalarWedge]
 
 def CurrentBound (φ : Spinor → ℂ) (θ : Spinor → Spinor →L[ℝ] ℝ)
     (W₀ : Alternating E4 ℝ 2) (H₀ : Alternating E4 ℂ 2) (M l L C : ℝ) : Prop :=
@@ -218,4 +219,4 @@ end Yamabe.Monopole.Defect.PointwiseIdentity
 
 end
 
-end OAI
+end ExoticFourSphere

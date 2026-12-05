@@ -8,8 +8,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.ClosedEquations
 public import LeanPool.ExoticFourSphere.Yamabe.Index.SquareCriterion
 public import LeanPool.ExoticFourSphere.Yamabe.Index.GaugeSign
 
-namespace OAI
-
 /-!
 Gauge orientation sign criteria. `SymbolAutomorphisms B` consists of smooth automorphisms
 of the gauge and matter symbol spaces. Their induced Sobolev automorphisms
@@ -18,10 +16,11 @@ Hence we get a sign character of `SymbolAutomorphisms B` via the determinant loc
 For symbol automorphisms arising from smooth gauges, this character recovers the gauge sign.
 This is the reason for the following criteria.
 
-Proof in `OAI.Yamabe.Index.GaugeSign`.
+Proof in `ExoticFourSphere.Yamabe.Index.GaugeSign`.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 open scoped Yamabe.NormedInstances
 
 namespace Yamabe.Index
@@ -43,4 +42,4 @@ public theorem preservesOrientation_of_sectionAction_sq (hB : B.Regular ⊤)
 
 end Yamabe.Index
 
-end OAI
+end ExoticFourSphere

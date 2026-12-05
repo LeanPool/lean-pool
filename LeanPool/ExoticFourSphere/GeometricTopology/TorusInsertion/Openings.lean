@@ -8,25 +8,26 @@ module
 public import LeanPool.ExoticFourSphere.GeometricTopology.TorusReplacement.Composition
 public import LeanPool.ExoticFourSphere.GeometricTopology.TorusInsertion.Scales
 
-namespace OAI
+/-! Charts for the parent torus and the child openings. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Charts for the parent torus and the child openings. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace GeometricTopology.TorusInsertion
 open TorusSubdivision
 open TorusEmbedding (circleEquiv squareHomeomorph)
 open DifferentialTopology
-open DifferentialTopology.Handles (HandleSites ScaledDisk TorusFactor puncturedTorus puncturedTorus_subset_chart diskInTorus)
+open DifferentialTopology.Handles (HandleSites ScaledDisk TorusFactor puncturedTorus
+  puncturedTorus_subset_chart diskInTorus)
 open scoped CircleHomeomorphism
 
 variable (C : HandleSites)
 abbrev boundaryProduct := C.ambientSurface × SquareBoundary
-abbrev angleMaps := ↥C.sites → TorusFactor → DifferentialTopology.unitCircle → DifferentialTopology.unitCircle
+abbrev angleMaps := ↥C.sites → TorusFactor → DifferentialTopology.unitCircle →
+  DifferentialTopology.unitCircle
 
 variable {C} {δ ρ : ℝ}
 
@@ -42,17 +43,22 @@ abbrev commonRegion : Set modelSpace := puncturedTorus ×ˢ univ
 lemma hike_thin {p t : C.sites} {x y : modelSpace} (u : x ∈ commonRegion) (v : y ∈ commonRegion)
     (e : insertionChart p x = insertionChart t y) :
    p = t ∧ x = y :=
-  have b := C.torusInclusion_eq p.prop t.prop (puncturedTorus_subset_chart u.1) (puncturedTorus_subset_chart v.1) (congr_arg Prod.fst e)
+  have b := C.torusInclusion_eq p.prop t.prop (puncturedTorus_subset_chart u.1)
+    (puncturedTorus_subset_chart v.1) (congr_arg Prod.fst e)
   ⟨Subtype.ext b.1, Prod.ext b.2 (congr_arg (Prod.snd (α := C.ambientSurface)) e)⟩
 
 lemma hike_cont (p : C.sites) : ContinuousOn (insertionChart p) commonRegion :=
- ((C.diffeoOn_torusInclusion p.prop).cont.comp continuous_fst.continuousOn (fun _ i => puncturedTorus_subset_chart i.1)).prodMk
+ ((C.diffeoOn_torusInclusion p.prop).cont.comp continuous_fst.continuousOn (fun _ i =>
+   puncturedTorus_subset_chart i.1)).prodMk
      continuous_snd.continuousOn
 lemma city_cont (C : HandleSites) : ContinuousOn (baseChart C) (C.puncturedDisk ×ˢ univ) :=
-  (C.diffeoOn_planeInclusion.cont.comp continuous_fst.continuousOn (fun _ i => C.puncturedDisk_subset_chart i.1)).prodMk
+  (C.diffeoOn_planeInclusion.cont.comp continuous_fst.continuousOn (fun _ i =>
+    C.puncturedDisk_subset_chart i.1)).prodMk
      continuous_snd.continuousOn
 lemma city_inj (C : HandleSites) : InjOn (baseChart C) (C.puncturedDisk ×ˢ univ) :=
- fun _ a _ b e => Prod.ext (C.diffeoOn_planeInclusion.injOn (C.puncturedDisk_subset_chart a.1) (C.puncturedDisk_subset_chart b.1) (congr_arg Prod.fst e)) (congr_arg (Prod.snd (α := C.ambientSurface)) e)
+ fun _ a _ b e => Prod.ext (C.diffeoOn_planeInclusion.injOn (C.puncturedDisk_subset_chart a.1)
+   (C.puncturedDisk_subset_chart b.1) (congr_arg Prod.fst e)) (congr_arg (Prod.snd (α :=
+   C.ambientSurface)) e)
 
 variable (s : ValidScales δ ρ) (f : angleMaps C)
 
@@ -62,7 +68,8 @@ def childChart (i : C.Outlet) (x : SquareBoundary) (z : ℂ) : boundaryProduct C
 def childInterior (i : C.Outlet) : Set (boundaryProduct C) :=
     {a|∃ x : SquareBoundary,∃ z, ‖z‖<1 ∧ childChart s f i x z = a}
 
-def attachingMaps (rotation : CircleHomeomorphism) : AttachingMaps C.Outlet (boundaryProduct C) where
+def attachingMaps (rotation : CircleHomeomorphism) : AttachingMaps C.Outlet (boundaryProduct C)
+  where
    boundarySet := C.surface ×ˢ univ \ ⋃i, childInterior s f i
    outerMap x y := (C.planeInclusion (circleEquiv x).val, rotation y)
    innerMaps i x y := childChart s f i x (circleEquiv y).val
@@ -104,7 +111,8 @@ lemma knob_lip (R p) : MapsTo (insertionChart p) (localBoundary s f p)
  exact q.2 (mem_iUnion.mpr ⟨_, a, _, h, k⟩)
 
 lemma boundary_decomposition (R) :
- (attachingMaps s f R).boundarySet = outerBoundary C ∪ ⋃p, insertionChart p '' localBoundary s f p := by
+ (attachingMaps s f R).boundarySet = outerBoundary C ∪ ⋃p, insertionChart p '' localBoundary s f
+   p := by
  apply Subset.antisymm
  · intro x e
    rcases C.mem_surface_iff.mp e.1.1 with b| ⟨p, q, t, k, w⟩
@@ -124,4 +132,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

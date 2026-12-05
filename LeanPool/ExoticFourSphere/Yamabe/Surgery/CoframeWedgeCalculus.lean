@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframeWedgeIdentities
 public import Mathlib.Tactic.Ring
 
-namespace OAI
-
 /-! # Tactics for exterior algebra
 
 `blade` proves identities in the free graded-commutative algebra
@@ -48,6 +46,8 @@ Uses custom Lean tactic code building proof terms over
 an API for sparse Horner normal forms. It does not use reflection in
 the kernel; proof size can be large on dense high-degree examples.
 -/
+
+namespace ExoticFourSphere
 
 /-! # Horner certificates for the blade tactic
 
@@ -146,8 +146,10 @@ private lemma reassoc {i j k : ℕ} (a : A i) (b : A j) (c : A k) :
 private lemma cross {i j k : ℕ} (a : A i) (b : A j) (c : A k) :
     Alternating.castDegree (add_left_comm i j k) (a ⋏ᵣ (b ⋏ᵣ c)) =
       b ⋏ᵣ (sgn i j • (a ⋏ᵣ c)) := by
-  rw [reassoc, Alternating.castDegree_castDegree, Alternating.scalarWedge_comm a b, Alternating.scalarWedge_smul_left,
-    Alternating.scalarWedge_castDegree_left, Alternating.castDegree_smul, Alternating.castDegree_castDegree, Alternating.scalarWedge_assoc b a c,
+  rw [reassoc, Alternating.castDegree_castDegree, Alternating.scalarWedge_comm a b,
+    Alternating.scalarWedge_smul_left,
+    Alternating.scalarWedge_castDegree_left, Alternating.castDegree_smul,
+      Alternating.castDegree_castDegree, Alternating.scalarWedge_assoc b a c,
     Alternating.castDegree_castDegree, Alternating.scalarWedge_smul_right]
   rfl
 
@@ -178,7 +180,8 @@ lemma insertFirst (i j : ℕ) (a : A i) (q : A j) :
 lemma insertSameOdd (m j : ℕ) (a : A (2*m+1)) (p : A j) (r : A (2*m+1+j))
     (u : A (2*m+1+(2*m+1+j))) (hu : a ⋏ᵣ r = u) :
     a ⋏ᵣ hor _ _ a p r = u := by
-  rw [hor, Alternating.scalarWedge_add_right, reassoc, Alternating.scalarWedge_self_odd a ⟨m,rfl⟩, Alternating.scalarWedge_zero_left,
+  rw [hor, Alternating.scalarWedge_add_right, reassoc, Alternating.scalarWedge_self_odd a
+    ⟨m,rfl⟩, Alternating.scalarWedge_zero_left,
       Alternating.castDegree_zero, zero_add, hu]
 
 lemma insertLater (i j k : ℕ) (a : A i) (b : A j) (p : A k) (r : A (j+k))
@@ -507,4 +510,4 @@ end Yamabe.Surgery
 
 end
 
-end OAI
+end ExoticFourSphere

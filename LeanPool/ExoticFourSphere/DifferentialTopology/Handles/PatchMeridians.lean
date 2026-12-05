@@ -7,12 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.FreeLoops
 
-namespace OAI
+/-!
+# Handles: Patch Meridians
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -84,14 +87,18 @@ lemma TransportPotential.of_locally (h : IsPathTransport U H)
    intro x
    obtain ⟨s, m, w⟩ := d _ (a.mapsInto x)
    have n : ∀ᶠ t in 𝓝 x, ∀ z : timeParameter, p (intervalSegment x t z) ∈ s :=
-      (isCompact_univ (X := timeParameter)).eventually_uniform_on_compact (q := fun t z => p (intervalSegment x t z) ∈ s) (fun z _ =>
-       ((a.continuous.comp (by fun_prop : Continuous (fun v : timeParameter × timeParameter => intervalSegment x v.1 v.2))).continuousAt.eventually (by simpa using m))) |>.mono fun _ q z => q z trivial
+      (isCompact_univ (X := timeParameter)).eventually_uniform_on_compact (q := fun t z =>
+        p (intervalSegment x t z) ∈ s) (fun z _ =>
+       ((a.continuous.comp (by fun_prop : Continuous (fun v : timeParameter × timeParameter =>
+         intervalSegment x v.1 v.2))).continuousAt.eventually (by simpa using m))) |>.mono fun _
+         q z => q z trivial
    filter_upwards [n] with y u
    have l := w (p := p ∘ intervalSegment x y) ⟨a.continuous.comp (by fun_prop), u⟩
    rw [comp_apply, comp_apply, intervalSegment_l, intervalSegment_r] at l
    dsimp only [r]; rw [← h.pieces j 0 x y, ← l, mul_inv_rev, mul_assoc, mul_inv_cancel_left]
  have e := i.apply_eq_of_preconnectedSpace 1 0
- simp only [r, comp_def, intervalSegment_unit, intervalSegment_self, h.const _ (j.mapsInto _), one_mul] at e
+ simp only [r, comp_def, intervalSegment_unit, intervalSegment_self, h.const _ (j.mapsInto _),
+   one_mul] at e
  exact mul_inv_eq_one.mp (by rw [mul_assoc, e, mul_inv_cancel])
 
 lemma TransportPotential.potential_eq_mul {A B : Set X} {f g : X → G}
@@ -144,4 +151,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,19 +9,18 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.TorusSurgery.OperationCon
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.EulerCharacteristic.HomologicalFormula
 import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 
-namespace OAI
-
 /-!
 # Euler characteristic under torus surgery
 
 A tube (open disk × torus) and its punctured version each have finite
 (rational) homology and Euler characteristic zero. Mayer-Vietoris then equates the
-closed manifold Euler characteristic-value statement to the Euler characteristic-value statement on the
+closed manifold Euler characteristic-value statement to the Euler characteristic-value statement
+on the
 open exterior. This works on both sides; the marking transports the statement
 on the exterior.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 
@@ -56,7 +55,8 @@ lemma cylinder (g : Z ≃ₜ E × (T)) (h : a ⊆ s) {r : ℝ}
       g.subtype (fun z => (eq z).trans
         ⟨fun h => ⟨h, mem_univ _⟩, fun h => h.1⟩)
     rw [← mul_zero n]
-    exact HasEulerCharacteristic.homeomorph (i.trans (EulerFactor.subtypeProdHomeomorph _ _)).symm (hc.product_left EulerValuation.torus.value)
+    exact HasEulerCharacteristic.homeomorph (i.trans (EulerFactor.subtypeProdHomeomorph _
+      _)).symm (hc.product_left EulerValuation.torus.value)
   have eq (z) : z ∈ s ↔ (g z).1 ∈ b := (hs z).trans mem_ball_zero_iff.symm
   exact ⟨transfer (EulerFactor.homeomorph f EulerFactor.contractible) eq,
     transfer (puncture f (mem_ball_self hr))
@@ -134,10 +134,11 @@ theorem preserve (h : S.SurgeryConditions) (d : S.IsSurgeryMarking mark)
         h.axis_compact h.axis_sub both,
       ← h.mark_core mark, ← mark.image_compl]
   exact chart_value
-    (embed h.core_compact.isClosed.isOpen_compl mark.injective.injOn d.mark_localDiffeomorphismAt).isEmbedding
+    (embed h.core_compact.isClosed.isOpen_compl mark.injective.injOn
+      d.mark_localDiffeomorphismAt).isEmbedding
 
 end Yamabe.Surgery.EulerCharacteristic
 
 end
 
-end OAI
+end ExoticFourSphere

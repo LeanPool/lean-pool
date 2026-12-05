@@ -9,13 +9,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.Towers
 
 /-! Grafting compatible towers onto the outgoing circles of a finite tower. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -76,9 +75,11 @@ lemma CompatibleTerminals.W_extend (t : x.CompatibleTerminals a) :
         (fun _ h => mem_iUnion.mpr ⟨(), h⟩)
    rw[b, (a ()).support_eq_union]
    rw [union_comm g.support]
-   exact congrArg (fun z => (a ()).interiorSupport ∪ z) (SameBoundaryGerm.framedCircle_image_eq (t ()))
+   exact congrArg (fun z => (a ()).interiorSupport ∪ z) (SameBoundaryGerm.framedCircle_image_eq
+     (t ()))
  | attach r h ig =>
-   have ih (i : r.Outlet) : (extendedChild a i).support = (h i).support ∪⋃j, (a ⟨i, j⟩).interiorSupport := ig _ (t.child_compatible i)
+   have ih (i : r.Outlet) : (extendedChild a i).support = (h i).support ∪⋃j, (a ⟨i,
+     j⟩).interiorSupport := ig _ (t.child_compatible i)
    rw[extend_extend, support, support]
 
    simp_rw [ih, iUnion_union_distrib, union_assoc]
@@ -90,7 +91,8 @@ lemma CompatibleTerminals.subset_graft (t : x.CompatibleTerminals a) : x.support
    t.W_extend ▸ subset_union_left
 lemma CompatibleTerminals.interior_subset_graft (t : x.CompatibleTerminals a) :
     x.interiorSupport ⊆ (extend x a).interiorSupport := by
- rw[interiorSupport, interiorSupport, t.entrance.framedCircle_image_eq]; exact sdiff_subset_sdiff_left t.subset_graft
+ rw[interiorSupport, interiorSupport, t.entrance.framedCircle_image_eq]; exact
+   sdiff_subset_sdiff_left t.subset_graft
 lemma CompatibleTerminals.next (t : x.CompatibleTerminals a) (i : x.Terminal) : (a i).support ⊆
     (extend x a).support := by
  rw[t.W_extend, (a i).support_eq_union]
@@ -99,9 +101,11 @@ lemma CompatibleTerminals.next (t : x.CompatibleTerminals a) (i : x.Terminal) : 
 
 lemma DisjointExtensions.interiorSupport_extend (t : x.DisjointExtensions a) :
  (extend x a).interiorSupport = x.interiorSupport ∪⋃i, (a i).interiorSupport := by
-   have d : Disjoint (⋃i, (a i).interiorSupport) x.attachingBoundary.support := disjoint_iUnion_left.mpr
+   have d : Disjoint (⋃i, (a i).interiorSupport) x.attachingBoundary.support :=
+     disjoint_iUnion_left.mpr
       fun i => (t.avoidsRoot i).mono_right x.inlet_subset
-   rw[interiorSupport, t.compatible.W_extend, t.compatible.entrance.framedCircle_image_eq, union_sdiff_distrib,
+   rw[interiorSupport, t.compatible.W_extend, t.compatible.entrance.framedCircle_image_eq,
+     union_sdiff_distrib,
       sdiff_eq_left.mpr d]; rfl
 lemma DisjointExtensions.next (t : x.DisjointExtensions a) (i : x.Terminal) :
     (a i).interiorSupport ⊆ (extend x a).interiorSupport := by
@@ -114,7 +118,8 @@ lemma DisjointExtensions.branch (t : (attach r h).DisjointExtensions e) (i : r.O
     fun j => (t.avoidsRoot ⟨_, j⟩).mono_right <| child_subset .., fun _ _ n => t.disjoint
      (mt (Sigma.mk.inj_iff.mp · |>.2 |> eq_of_heq) n)⟩
 
-lemma DisjointExtensions.admissible_graft (t : x.DisjointExtensions a) : (extend x a).Admissible := by
+lemma DisjointExtensions.admissible_graft (t : x.DisjointExtensions a) : (extend x a).Admissible
+  := by
  induction x with
  | terminal => exact t.admissible ()
  | attach r h ih =>
@@ -130,7 +135,8 @@ lemma DisjointExtensions.admissible_graft (t : x.DisjointExtensions a) : (extend
     (fun i => by
         change Disjoint ((h i).extend _).interiorSupport _
         rw[(t.branch i).interiorSupport_extend, disjoint_union_left, disjoint_iUnion_left]
-        exact ⟨t.rootAdmissible.interior_disjoint _, fun j => (t.avoidsRoot ⟨_, j⟩).mono_right (stage h)⟩)
+        exact ⟨t.rootAdmissible.interior_disjoint _, fun j => (t.avoidsRoot ⟨_,
+          j⟩).mono_right (stage h)⟩)
     (fun i j n => by
         change Disjoint ((h i).extend _).interiorSupport ((h j).extend _).interiorSupport
         rw[(t.branch j).interiorSupport_extend, disjoint_union_right, disjoint_iUnion_right]
@@ -157,7 +163,8 @@ lemma CompatibleTerminals.pack (t : x.CompatibleTerminals a) (u : (extend x a).A
    refine ⟨Admissible.make (fun i => (b i).rootAdmissible)
     (fun i => (t.child_compatible i).entrance.symm.trans (u.entry i))
     (fun i => (u.interior_disjoint i).mono_left (t.child_compatible i).interior_subset_graft)
-    (fun i j d => (u.apart d).mono (t.child_compatible i).interior_subset_graft (t.child_compatible j).interior_subset_graft),
+    (fun i j d => (u.apart d).mono (t.child_compatible i).interior_subset_graft
+      (t.child_compatible j).interior_subset_graft),
      fun i => (b i.1).admissible i.2, t, ?_,?_⟩
    · rintro ⟨i, v⟩
      rw[support, disjoint_union_right, disjoint_iUnion_right]
@@ -186,7 +193,8 @@ lemma split_hasLevels {l k : List StageType}
       x = extend b a := by
  induction l generalizing x with
  | nil =>
-   exact ⟨terminal x.attachingBoundary, fun _ => x, depth_leaf_iff.mpr rfl, fun _ => SameBoundaryGerm.refl,
+   exact ⟨terminal x.attachingBoundary, fun _ => x, depth_leaf_iff.mpr rfl, fun _ =>
+     SameBoundaryGerm.refl,
     by simpa using fun (_ : (terminal x.attachingBoundary).Terminal) => p, rfl⟩
  | cons d l ih =>
    obtain ⟨s, h, rfl, e⟩ := exists_attachment_of_depth_cons p
@@ -219,7 +227,8 @@ lemma singleStage_interiorSupport (r : TowerStage m) :
     (singleStage r).interiorSupport = r.interiorSupport := by
  rw[interiorSupport, singleStage_W, r.interiorSupport_eq]; rfl
 
-lemma singleStage_hasLevels (r : TowerStage m) : (singleStage r).HasLevels [m] := by simp[singleStage]
+lemma singleStage_hasLevels (r : TowerStage m) : (singleStage r).HasLevels [m]
+  := by simp[singleStage]
 
 end Tower
 
@@ -229,4 +238,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

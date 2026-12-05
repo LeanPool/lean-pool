@@ -14,13 +14,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Localization.LimitVolume
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.DualityComponents
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 
-namespace OAI
-
 /-!
 The spinor vanishes and the connection is flat in the limit of vanishing energy.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.Localization.Seam
@@ -32,7 +30,8 @@ open scoped Yamabe.NormedInstances
 venues X E
 
 variable
-    {q : Equation X} {B : Bundle X SpinGaugeGroup} (bundle : B.Regular ⊤) (eqn : q.RegularBackground B.rotationBundle)
+    {q : Equation X} {B : Bundle X SpinGaugeGroup} (bundle : B.Regular ⊤) (eqn
+      : q.RegularBackground B.rotationBundle)
     {I : Type} {l : Filter I} [l.NeBot] {L : ℝ}
     {ε : I → ℝ} (he : Tendsto ε l (𝓝 0))
     {z : I → Configuration X}
@@ -94,4 +93,4 @@ theorem smallEnergy_limitSmall :
 end Yamabe.Localization.Seam
 
 end
-end OAI
+end ExoticFourSphere

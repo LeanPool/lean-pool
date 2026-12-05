@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.Integral
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.GramVolume
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Metric
 
-namespace OAI
+/-!
+# Riemannian: Metric Density
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -24,6 +28,7 @@ namespace Riemannian
 variable {X E : Type*} [TopologicalSpace X] [Space X]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [Model X E]
 
+/-- Sends `x` to `Gram.density (g x)`. -/
 def density (g : Riemannian X) (n : ℕ) : Density X n ℝ := fun x => Gram.density (g x)
 
 /-- Relative density `g/h`. -/
@@ -41,4 +46,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

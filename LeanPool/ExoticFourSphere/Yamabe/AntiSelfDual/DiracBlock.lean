@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.AntiSelfDual.Adjoint
 
-namespace OAI
-
 /-!
 # Augmented anti-self-dual operator as a Dirac block
 
@@ -16,7 +14,8 @@ We use the one-form and self-dual representations induced from a rotation
 and a twisting representation, with the induced fiber metrics.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public noncomputable section
 
 namespace Yamabe.AntiSelfDual
@@ -57,4 +56,4 @@ end Yamabe.AntiSelfDual
 
 end
 
-end OAI
+end ExoticFourSphere

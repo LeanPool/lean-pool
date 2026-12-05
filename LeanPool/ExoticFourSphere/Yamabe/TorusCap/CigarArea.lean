@@ -25,8 +25,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.Space
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 public import Mathlib.MeasureTheory.Constructions.Pi
 
-namespace OAI
-
 /-!
 # Bochner argument for cigar
 
@@ -39,7 +37,8 @@ positivity and commutation properties, including a version for a sum
 of two Dirac blocks.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public noncomputable section
 namespace Yamabe.TorusCap.CigarArea
 open Monopole Manifolds Gauge Dirac DiskBundle
@@ -60,7 +59,8 @@ abbrev grad (u : DiskBundle → S) :=
 
 abbrev flux (u : DiskBundle → S) :=
   let t := tube p
-  ∫ y, r.g (u (t.centralSlice y)) (grad p A r u (t.centralSlice y) (diffWithin t t.domain (0,y) (1,0)))
+  ∫ y, r.g (u (t.centralSlice y)) (grad p A r u (t.centralSlice y) (diffWithin t t.domain (0,y)
+    (1,0)))
 
 private abbrev cost (x : DiskBundle) (v : S) :=
   r.g v (r.curvatureTerm (curvature p A x) v)
@@ -72,7 +72,8 @@ local notation "sqU" => (fun x => r.g (u x) (u x))
 omit [FiniteDimensional ℝ T] in
 private theorem lap_eq_flux (hu : (base.push r.ρ).SmoothSection 2 u) :
     (∫ x, laplacian gD sqU x ∂(gD).volumeMeasure) = -(2 * flux p A r u) := by
-  have hd : ((tangentBundle DiskBundle).hom (1 : VectorBundle DiskBundle ℝ)).SmoothSection 1 (Manifolds.diff sqU) :=
+  have hd : ((tangentBundle DiskBundle).hom (1 : VectorBundle DiskBundle ℝ)).SmoothSection 1
+    (Manifolds.diff sqU) :=
     (CliffordAction.Kernel.sm_sq r hu).smoothSection_dual_diff
   have hg : (gD).SmoothMetric ⊤ := coframe_identities.metric p
   have ht : (tube p).side.boundarySign = -1 := rfl
@@ -119,7 +120,8 @@ private theorem vanish
     have he :
         grad p A r (fun y => L (u y)) x z =
           L ((base.push r.ρ).covariantDerivative (Connection.push r.ρ (connection p A)) u x z) :=
-      Bundle.covariantDerivativeWithin_intertwiner (Set.mem_univ x) uniqueDiffOnLeaves_univ L (hu₁ x)
+      Bundle.covariantDerivativeWithin_intertwiner (Set.mem_univ x) uniqueDiffOnLeaves_univ L
+        (hu₁ x)
         (by intros; rw [triv]; rfl)
         (fun w v => (comm x w v).symm) z
     rw [he, hdu]
@@ -157,7 +159,8 @@ theorem vanish_prod
   have formula (x v) :
       cost p A (a.prod b) x v = kappa p x * a.g (L v.1) (L v.1) +
         (kappa p x / 2) * b.g v.2 v.2 := by
-    rw [cost, CliffordAction.prod_g, CliffordAction.prod_curvatureTerm a b (curvature p A x) v, ha, hb, Gram.cross_apply, map_smul, map_smul, sq]
+    rw [cost, CliffordAction.prod_g, CliffordAction.prod_curvatureTerm a b (curvature p A x) v,
+      ha, hb, Gram.cross_apply, map_smul, map_smul, sq]
     rfl
   have nn₁ x y := mul_nonneg (kappa_nonneg p x) (a.adj.gram.nonneg y)
   have nn₂ x y := mul_nonneg (div_nonneg (kappa_nonneg p x) zero_le_two) (b.adj.gram.nonneg y)
@@ -177,9 +180,9 @@ theorem vanish_prod
 end Yamabe.TorusCap.CigarArea
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Curvature correction on the two blocks
@@ -192,7 +195,6 @@ We also record the algebraic part of parallelism of the projections:
 they commute with the connection coefficients in this frame.
 -/
 
-set_option autoImplicit false
 public noncomputable section
 namespace Yamabe.TorusCap.CigarArea
 open Monopole Manifolds Gauge Dirac DiskBundle
@@ -234,14 +236,16 @@ theorem target_comm (x : DiskBundle) (v : Vec) (b : AntiSelfDual.Target GaugeAlg
       targetP (asdSymbol.τ.dLie (connection p A x v) b) :=
   (coeff p A x v).comm_targetP b
 
-variable {A} (hA : base.adjointGaugeBundle.SmoothConnection ⊤ A) (hF : base.adjointGaugeBundle.curvature A = 0)
+variable {A} (hA : base.adjointGaugeBundle.SmoothConnection ⊤ A) (hF
+  : base.adjointGaugeBundle.curvature A = 0)
 include hA hF
 
 private theorem action_curvature (x : DiskBundle) (i j : Fin 4) :
     Plane i j (cigarK (kappa p x) i j) 0
       (asdSymbol.ρ.dLie (curvature p A x ![e i, e j]))
       (asdSymbol.τ.dLie (curvature p A x ![e i, e j])) := by
-  refine plane_flat SpinGaugeGroup.rot SpinGaugeGroup.adGauge _ i j _ ?_ ?_ (curvature_gauge p hA hF x _ _)
+  refine plane_flat SpinGaugeGroup.rot SpinGaugeGroup.adGauge _ i j _ ?_ ?_ (curvature_gauge p
+    hA hF x _ _)
   · rintro rfl; fin_cases i <;> simp [cigarK]
   · intro z
     change SpinGaugeGroup.rotRep.dLie _ z = _
@@ -264,16 +268,17 @@ theorem matter_curvature (x : DiskBundle) (v : Spinor) :
     rw [frame, curvature_identities.scalar, kappa]
     ring
   rw [← hs]
-  refine matter_lichnerowicz good_base (good_frame p) (smooth_connection p hA) (lc_connection p A) x ?_ v
+  refine matter_lichnerowicz good_base (good_frame p) (smooth_connection p hA) (lc_connection p
+    A) x ?_ v
   rw [push_adj]
   exact congrFun hF x
 
 end Yamabe.TorusCap.CigarArea
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Vanishing of the meridian-cost components
@@ -282,7 +287,6 @@ Apply the same product criterion with the Dirac representation (`cc`)
 and with its flipped version for the adjoint (`dd`).
 -/
 
-set_option autoImplicit false
 public section
 namespace Yamabe.TorusCap
 open CigarArea
@@ -291,7 +295,8 @@ open Monopole Manifolds Gauge MeasureTheory
 open scoped Yamabe.NormedInstances
 
 variable (p : Slope) {A : Connection DiskBundle AdjointGaugeGroup}
-variable (hA : (1 : Bundle DiskBundle SpinGaugeGroup).adjointGaugeBundle.SmoothConnection ⊤ A) (hF : (1 : Bundle DiskBundle SpinGaugeGroup).adjointGaugeBundle.curvature A = 0)
+variable (hA : (1 : Bundle DiskBundle SpinGaugeGroup).adjointGaugeBundle.SmoothConnection ⊤ A)
+  (hF : (1 : Bundle DiskBundle SpinGaugeGroup).adjointGaugeBundle.curvature A = 0)
 include hA hF
 
 theorem area_cc {u : DiskBundle → AugmentedDomain} :
@@ -332,7 +337,8 @@ theorem area_dd {u : DiskBundle → AugmentedTarget} :
     (∀ x, u x = 0 → u = 0) := by
   intro P θ K t du hu hD hflux
   obtain ⟨hd, h, hz⟩ :=
-    vanish_prod p A hA asdSymbol.flip.toCliffordAction spinorCliffordPair.flip.toCliffordAction targetP
+    vanish_prod p A hA asdSymbol.flip.toCliffordAction spinorCliffordPair.flip.toCliffordAction
+      targetP
       (target_comm p A) (targetP_sq (Gram.std GaugeAlgebra))
       (target_curvature p hA hF) (fun x v => (matter_curvature p hA hF x v).2)
       (u := u) hu hD hflux
@@ -347,4 +353,4 @@ theorem area_dd {u : DiskBundle → AugmentedTarget} :
 end Yamabe.TorusCap
 
 end
-end OAI
+end ExoticFourSphere

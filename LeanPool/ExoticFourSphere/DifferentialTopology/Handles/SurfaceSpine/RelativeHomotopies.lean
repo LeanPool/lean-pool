@@ -10,12 +10,11 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.RegularShee
 
 /-! Homotopies with prescribed values at marked points. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles.SurfaceSpine
 open GeometricTopology.EmbeddedArc GeometricTopology.SmoothEmbedding
@@ -31,7 +30,8 @@ abbrev clampToInterval (r : ℝ) : timeParameter := projIcc (0 : ℝ) 1 zero_le_
 lemma exists_boundaryFraming {f g : timeParameter → X} (a : InessentialIn U N) (s : N ⊆ U)
    (u : ContinuousInto f N) (v : ContinuousInto g N) (e : f 0 = g 0) (w : f 1 = g 1) :
    ∃ V, RelativePathHomotopy U f g V :=
-   TransportEquivalent.exists_relative_homotopy (fun _ h => TrivialHolonomyOn.transport_eq (h.restrict s) (a _ h) u v e w) (u.mono s) (v.mono s) e w
+   TransportEquivalent.exists_relative_homotopy (fun _ h => TrivialHolonomyOn.transport_eq
+     (h.restrict s) (a _ h) u v e w) (u.mono s) (v.mono s) e w
 
 variable {a b : ℝ} {f : ℝ → X}
 lemma exists_relative_segment_homotopy (h : a<b)
@@ -47,7 +47,8 @@ lemma exists_relative_segment_homotopy (h : a<b)
 
  have d : 0<b-a := sub_pos.mpr h
  have u : ContinuousInto (f ∘ j) N := by
-   have r (x : timeParameter) : j x ∈ Icc a b := by dsimp[j]; constructor<;>nlinarith[x.prop.1, x.prop.2]
+   have r (x : timeParameter) : j x ∈ Icc a b := by dsimp[j]; constructor<;>nlinarith[x.prop.1,
+     x.prop.2]
    exact ⟨c.comp_continuous (by unfold j; fun_prop) r, fun x => m (r x)⟩
  obtain ⟨k, e⟩ := p
  obtain ⟨G, g⟩ := exists_boundaryFraming q s u
@@ -62,7 +63,8 @@ lemma exists_relative_segment_homotopy (h : a<b)
    rw [div_mul_cancel₀ _ d.ne']; abel
  have t : Continuous w := by dsimp[w, clampToInterval]; exact continuous_projIcc.comp (by fun_prop)
 
- refine ⟨(fun z => G (clampToInterval z.1, w z.2)), (g.continuous.comp (continuous_projIcc.prodMap t)).continuousOn,
+ refine ⟨(fun z => G (clampToInterval z.1, w z.2)), (g.continuous.comp
+   (continuous_projIcc.prodMap t)).continuousOn,
       fun _ _ => g.mapsInto _,?_,?_⟩
  · intro x p; simpa [g.left, g.right, v p] using (e (w x))
  intro x p
@@ -71,7 +73,8 @@ lemma exists_relative_segment_homotopy (h : a<b)
 variable {r : ℝ} {P T : Set ℝ}
 abbrev initialInterval (r : ℝ) := Icc (0 : ℝ) r
 def RelativePathHomotopy (U V : Set X) (f : ℝ → X) (r : ℝ) (P T : Set ℝ) : Prop :=
-   ∃ g : ℝ×ℝ → X, ContinuousOn g (parameterInterval ×ˢ initialInterval r) ∧ MapsTo g (parameterInterval ×ˢ initialInterval r) U ∧
+   ∃ g : ℝ×ℝ → X, ContinuousOn g (parameterInterval ×ˢ initialInterval r) ∧
+     MapsTo g (parameterInterval ×ˢ initialInterval r) U ∧
     (∀ t ∈ initialInterval r, g (0, t) = f t) ∧ (∀ x ∈ parameterInterval,∀ t ∈ P, g (x, t) = f t) ∧
     ∀ t ∈ initialInterval r, g (1, t) ∈ V ∨ (t ∉ T ∧ f t ∉ V)
 
@@ -91,7 +94,8 @@ lemma extend_homotopy_across_gap (h : a<b)
        (isClosed_Icc.preimage continuous_snd)
 
  refine ⟨K.piecewise g F,
-    ContinuousOn.piecewise ?_ (w.mono fun _ v => ⟨v.1.1, n v.2⟩) (j.mono inter_subset_left),?_,?_,?_,?_⟩
+    ContinuousOn.piecewise ?_ (w.mono fun _ v => ⟨v.1.1, n v.2⟩) (j.mono
+      inter_subset_left),?_,?_,?_,?_⟩
  · rw [o.frontier_eq]
    rintro ⟨x, y⟩ ⟨⟨k, _⟩, b', k'⟩
    obtain rfl | rfl : y = a ∨ y = b := by
@@ -139,9 +143,12 @@ lemma exists_relative_homotopy_into (p : IsCompact P) (d : 0 ∈ P) (h : r ∈ P
     (t : P ⊆ initialInterval r)
    (q : InessentialIn U N) (s : N ⊆ U)
    (c : ContinuousOn f (initialInterval r)) (m : MapsTo f (initialInterval r) N)
-   (o : IsOpen V) (a : MapsTo f P V) (r': V ⊆ N) (connected :∀ x ∈ P,∀ y ∈ P, JoinedIn V (f x) (f y)) :
-  ∃ F : ℝ×ℝ → X, ContinuousOn F (parameterInterval ×ˢ initialInterval r) ∧ MapsTo F (parameterInterval ×ˢ initialInterval r) U ∧
-    (∀ t ∈ initialInterval r, F (0, t) = f t ∧ F (1, t) ∈ V) ∧ (∀ x ∈ parameterInterval,∀ t ∈ P, F (x, t) = f t) := by
+   (o : IsOpen V) (a : MapsTo f P V) (r': V ⊆ N) (connected :∀ x ∈ P,∀ y ∈ P,
+     JoinedIn V (f x) (f y)) :
+  ∃ F : ℝ×ℝ → X, ContinuousOn F (parameterInterval ×ˢ initialInterval r) ∧
+    MapsTo F (parameterInterval ×ˢ initialInterval r) U ∧
+    (∀ t ∈ initialInterval r, F (0, t) = f t ∧ F (1, t) ∈ V) ∧ (∀ x ∈ parameterInterval,∀ t ∈ P,
+      F (x, t) = f t) := by
  have k : IsCompact (initialInterval r\ (f ⁻¹' V)) := by
    apply isCompact_Icc.of_isClosed_subset
       (c.preimage_isClosed_of_isClosed isClosed_Icc o.isClosed_compl) inter_subset_left
@@ -152,7 +159,8 @@ lemma exists_relative_homotopy_into (p : IsCompact P) (d : 0 ∈ P) (h : r ∈ P
  have u : RelativePathHomotopy U V f r P (⋃i ∈ S, Ioo i.1 i.2) := by
    clear e; induction S, b using Set.Finite.induction_on with
    | empty =>
-     refine ⟨fun z => f z.2, c.comp continuous_snd.continuousOn (fun _ y => y.2), fun _ y => s (m y.2),
+     refine ⟨fun z => f z.2, c.comp continuous_snd.continuousOn (fun _ y => y.2), fun _ y =>
+       s (m y.2),
         fun _ _ => rfl, fun _ _ _ _ => rfl, fun _ _ =>?_⟩
      simp; exact em _
    | @insert i S _ _ ih =>
@@ -181,19 +189,22 @@ theorem extend_graph [T2Space X][LocallyPathConnectedSpace X]
    (o : IsOpen N) (v : IsOpen V) (e : K ⊆ N ∩ V)
    (j : IsCompact K) (b : IsPreconnected K)
    (h : f 0 ∈ K) :
-   ∃ F : ℝ×ℝ → X, ContinuousOn F GeometricTopology.EmbeddedArc.parameterSquare ∧ MapsTo F GeometricTopology.EmbeddedArc.parameterSquare U ∧
+   ∃ F : ℝ×ℝ → X, ContinuousOn F GeometricTopology.EmbeddedArc.parameterSquare ∧
+     MapsTo F GeometricTopology.EmbeddedArc.parameterSquare U ∧
       EqOn F (f ∘ Prod.snd) (fixedLocus (parameterInterval ∩ f ⁻¹' K)) ∧
       MapsTo F terminalEdge V := by
 
  obtain ⟨W, g, l, d⟩ := exists_joined_neighborhood b (o.inter v) e
  let L := N ∩ V
  let f' := f ∘ foldTime
- have u : ContinuousOn f' (initialInterval 2) := c.comp (by unfold foldTime; fun_prop) (fun _ t => foldTime_mem t)
+ have u : ContinuousOn f' (initialInterval 2) := c.comp (by unfold foldTime; fun_prop) (fun _ t
+   => foldTime_mem t)
  have a := u.preimage_isClosed_of_isClosed isClosed_Icc j.isClosed
 
  obtain ⟨G, z, n, w, y⟩ := exists_relative_homotopy_into
     (isCompact_Icc.of_isClosed_subset a inter_subset_left)
-    (show _ by simpa [initialInterval, f', foldTime]) (show _ by norm_num[initialInterval, f', foldTime, h])
+    (show _ by simpa [initialInterval, f', foldTime]) (show _ by norm_num[initialInterval, f',
+      foldTime, h])
     inter_subset_left q s u (m.comp (fun x h => foldTime_mem h)) (o.inter v)
       (fun _ u => e u.2) inter_subset_left (fun _ u _ v => d _ (l u.2) _ (l v.2))
  have R : parameterInterval ⊆ initialInterval 2 := Icc_subset_Icc le_rfl (by norm_num)
@@ -201,7 +212,8 @@ theorem extend_graph [T2Space X][LocallyPathConnectedSpace X]
  · rintro ⟨x, t⟩ (⟨p, k⟩|⟨p, k⟩)
    · change x = 0 at p
      subst x; simpa [f', foldTime_eq_self k] using (w _ (R k)).1
-   exact Eq.trans (y x p t ⟨R k.1, by simpa [f', foldTime_eq_self k.1] using k.2⟩) (by simp[f', foldTime_eq_self k.1])
+   exact Eq.trans (y x p t ⟨R k.1, by simpa [f', foldTime_eq_self k.1] using k.2⟩) (by simp[f',
+     foldTime_eq_self k.1])
  rintro ⟨x, t⟩ ⟨u, p⟩; obtain rfl : x = 1 := u
  exact (w t (R p)).2.2
 
@@ -211,4 +223,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

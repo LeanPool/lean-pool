@@ -15,8 +15,6 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.ResonanceBasis
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.ActionRestriction
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.CharacterIdentities
 
-namespace OAI
-
 /-!
 # The residual cubic and string action at the wall
 
@@ -24,6 +22,8 @@ Consequences of the resonance calculation: the cubic factors,
 and at the extreme slots the matter row is equivariant for the connected
 centralizer.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.TorusCap.ResonanceWall
@@ -106,7 +106,8 @@ private def Hit (a : Axis) (b c : Weight) (i j : Fin u.n) : Prop :=
     ((b = u.weight i ∧ c = (u.weight j).flip) ∨ (c = u.weight i ∧ b = (u.weight j).flip))
 
 private theorem forced
-    (z : ComplexAdjoint) (w : Spinor) (hz : z ∈ LowModes.transverseSpace u.t) (hw : w ∈ LowModes.spinorSpace u.t)
+    (z : ComplexAdjoint) (w : Spinor) (hz : z ∈ LowModes.transverseSpace u.t) (hw
+      : w ∈ LowModes.spinorSpace u.t)
     (h : u.slot k w = 0) (a : Axis) (b c : Weight)
     (hne : coeff a b c * ComplexAdjoint.root a z * w b * w c ≠ 0) :
     ∃ i j : Fin u.n, i.val + 1 = k.val ∧ j.val = k.val ∧ Hit u a b c i j := by
@@ -118,18 +119,19 @@ private theorem forced
   have axial := balanced a b c hcoeff u.axis.castSucc
   rcases matter_support u k w hw h b hb with ⟨i,rfl,hi⟩|⟨i,rfl,hi⟩ <;>
     rcases matter_support u k w hw h c hc with ⟨j,rfl,hj⟩|⟨j,rfl,hj⟩
-  · rw [u.constant q hq i j] at transv
+  · rw [u.constValue q hq i j] at transv
     exact (hmove j (by omega)).elim
   · obtain ⟨e, hi', hj'⟩ := adjacent u k a i j hi hj axial
     exact ⟨i, j, hi', hj', e, .inl ⟨rfl,rfl⟩⟩
   · rw [add_right_comm] at axial
     obtain ⟨e, hj', hi'⟩ := adjacent u k a j i hj hi axial
     exact ⟨j, i, hj', hi', e, .inr ⟨rfl,rfl⟩⟩
-  · simp only [Weight.coeff_flip, Pi.neg_apply, u.constant q hq i j] at transv
+  · simp only [Weight.coeff_flip, Pi.neg_apply, u.constValue q hq i j] at transv
     exact (hmove j (by omega)).elim
 
 public theorem cubic_end (hp : k = 0 ∨ k = Fin.last u.n)
-    (z : ComplexAdjoint) (w : Spinor) (hz : z ∈ LowModes.transverseSpace u.t) (hw : w ∈ LowModes.spinorSpace u.t)
+    (z : ComplexAdjoint) (w : Spinor) (hz : z ∈ LowModes.transverseSpace u.t) (hw
+      : w ∈ LowModes.spinorSpace u.t)
     (h : u.slot k w = 0) : lowModeCubic z w = 0 := by
   suffices lowModeTrilinear z w w = 0 by
     change (lowModeTrilinear z w w).re = 0
@@ -144,9 +146,11 @@ public theorem cubic_end (hp : k = 0 ∨ k = Fin.last u.n)
   · exact j.isLt.ne hj
 
 private theorem one_term (i j : Fin u.n) (hi : i.val + 1 = k.val) (hj : j.val = k.val) :
-    ∃ κ : ℂ, ∀ (z : ComplexAdjoint) (w : Spinor), z ∈ LowModes.transverseSpace u.t → w ∈ LowModes.spinorSpace u.t →
+    ∃ κ : ℂ, ∀ (z : ComplexAdjoint) (w : Spinor), z ∈ LowModes.transverseSpace u.t →
+      w ∈ LowModes.spinorSpace u.t →
       u.slot k w = 0 →
-      lowModeTrilinear z w w = κ * ComplexAdjoint.root low z * w (u.weight i) * w (u.weight j).flip := by
+      lowModeTrilinear z w w = κ * ComplexAdjoint.root low z * w (u.weight i)
+        * w (u.weight j).flip := by
   classical
   use ∑ a, ∑ b, ∑ c, if Hit u a b c i j then coeff a b c else 0
   intro z w hz hw h
@@ -169,7 +173,8 @@ private theorem one_term (i j : Fin u.n) (hi : i.val + 1 = k.val) (hj : j.val = 
       exact he hst
 
 public theorem cubic_mid (i j : Fin u.n) (hi : i.val + 1 = k.val) (hj : j.val = k.val) :
-    ∃ κ : ℂ, κ ≠ 0 ∧ ∀ (z : ComplexAdjoint) (w : Spinor), z ∈ LowModes.transverseSpace u.t → w ∈ LowModes.spinorSpace u.t →
+    ∃ κ : ℂ, κ ≠ 0 ∧ ∀ (z : ComplexAdjoint) (w : Spinor), z ∈ LowModes.transverseSpace u.t →
+      w ∈ LowModes.spinorSpace u.t →
       u.slot k w = 0 →
       ∃ r : ℝ, 0 ≤ r ∧ lowModeCubic z w =
         r * (κ * ComplexAdjoint.root low z * w (u.weight i) * w (u.weight j).flip).re := by
@@ -194,7 +199,7 @@ private theorem balanced_low (i j : Fin u.n) (h : i.val + 1 = j.val) (q : Fin 4)
     rw [u.axial, u.axial]
     cases he : upper u.t u.axis <;>
       simp [Axis.coeff, LowModes.lowerAxis, he] <;> omega
-  · rw [u.constant q e i j]
+  · rw [u.constValue q e i j]
     simp [Axis.coeff, LowModes.lowerAxis, e]
 
 public theorem char_mid (i j : Fin u.n) (h : i.val + 1 = j.val) (g : CentralizerGroup ∅) :
@@ -258,16 +263,17 @@ private theorem same_charge (hp : k = 0 ∨ k = Fin.last u.n) (i : Fin u.n)
   · simp only [Wall.discard, Fin.val_zero, Nat.not_lt_zero, ↓reduceIte] at he ⊢
     rcases hj with rfl|rfl
     · rfl
-    · rw [u.constant q hq i j, Weight.coeff_flip, Pi.neg_apply] at he
+    · rw [u.constValue q hq i j, Weight.coeff_flip, Pi.neg_apply] at he
       exact (hmove j (by omega)).elim
   · simp only [Wall.discard, Fin.val_last, Fin.isLt, ↓reduceIte] at he ⊢
     rcases hj with rfl|rfl
-    · rw [Weight.coeff_flip, Pi.neg_apply, u.constant q hq i j] at he
+    · rw [Weight.coeff_flip, Pi.neg_apply, u.constValue q hq i j] at he
       exact (hmove j (by omega)).elim
     · rfl
 
 private theorem matrix_preserves (hp : k = 0 ∨ k = Fin.last u.n)
-    (g : CentralizerGroup u.t.roots) (a b : Weight) (hne : Spinor.gauge g.val (Spinor.basis a) b ≠ 0) :
+    (g : CentralizerGroup u.t.roots) (a b : Weight) (hne : Spinor.gauge g.val (Spinor.basis a) b
+      ≠ 0) :
     (∃ i, a = u.discard k i) ↔ (∃ i, b = u.discard k i) := by
   have hmem (i : Fin u.n) : u.discard k i ∈ u.t.res :=
     u.mem_res.mpr ⟨i, u.discard_eq k i⟩
@@ -334,7 +340,8 @@ public theorem exists_slotRep (hp : k = 0 ∨ k = Fin.last u.n) :
       ∀ (g : CentralizerGroup ∅) x i,
         R.lin (CentralizerGroup.incl (Finset.empty_subset _) g) x i =
           ↑((u.discard k i).tchar g) * x i := by
-  let ρ : SmoothRepresentation (CentralizerGroup u.t.roots) Spinor := ⟨Spinor.gauge.comp (CentralizerGroup.sub _)⟩
+  let ρ : SmoothRepresentation (CentralizerGroup u.t.roots) Spinor :=
+    ⟨Spinor.gauge.comp (CentralizerGroup.sub _)⟩
   have hr (g : CentralizerGroup u.t.roots) (x : Fin u.n → ℂ) :
       liftSlot u k (u.slot k (ρ.lin g (liftSlot u k x))) = ρ.lin g (liftSlot u k x) := by
     change liftSlot _ _ (u.slot k (Spinor.gauge g.val _)) = Spinor.gauge g.val _
@@ -354,4 +361,4 @@ end Yamabe.TorusCap.ResonanceWall
 
 end
 
-end OAI
+end ExoticFourSphere

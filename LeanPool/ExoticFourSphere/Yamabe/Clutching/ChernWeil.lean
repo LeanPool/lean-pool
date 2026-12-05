@@ -11,8 +11,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeGroupLie
 public import LeanPool.ExoticFourSphere.Yamabe.Clutching.ChargeLattice
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
-namespace OAI
-
 /-!
 # Chern–Weil forms and charge
 
@@ -25,6 +23,8 @@ divided by `-8π²`, is the charge component.
 `chernSimonsWithin` is the relative Chern–Simons transgression, with all formulas
 usable on subdomains.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -39,7 +39,8 @@ variable {X E : Type} [TopologicalSpace X] [Space X] [Model X E]
 
 /-- Inner product on node projections. -/
 def chargePairing (i : Node) : GaugeAlgebra →L[ℝ] GaugeAlgebra →L[ℝ] ℝ :=
-  (show GaugeAlgebra →L[ℝ] GaugeAlgebra →L[ℝ] ℝ from innerSL ℝ).bilinearComp (GaugeAlgebra.node i) (GaugeAlgebra.node i)
+  (show GaugeAlgebra →L[ℝ] GaugeAlgebra →L[ℝ] ℝ from innerSL ℝ).bilinearComp (GaugeAlgebra.node
+    i) (GaugeAlgebra.node i)
 
 theorem cwPair_apply (i) (x y) :
     chargePairing i x y = ⟪GaugeAlgebra.node i x, GaugeAlgebra.node i y⟫ :=
@@ -58,7 +59,8 @@ def chernWeilWithin (B : Bundle X AdjointGaugeGroup) (A : Connection X AdjointGa
     (s : Set X) (i : Node) :
     Form X ℝ 4 :=
   fun x =>
-    (2 : ℝ) • Alternating.wedge (chargePairing i) (B.curvatureWithin A s x) (B.curvatureWithin A s x)
+    (2 : ℝ) • Alternating.wedge (chargePairing i) (B.curvatureWithin A s x) (B.curvatureWithin A
+      s x)
 
 /-- Relative Chern–Simons form transgressing `chernWeilWithin`. -/
 def chernSimonsWithin (B : Bundle X AdjointGaugeGroup) (A₀ A₁ : Connection X AdjointGaugeGroup)
@@ -72,7 +74,8 @@ def chernSimonsWithin (B : Bundle X AdjointGaugeGroup) (A₀ A₁ : Connection X
 /-- Codimension-two primitive for the triangle formula. -/
 def cornerTransgression (A₀ A₁ A₂ : Connection X AdjointGaugeGroup) (i : Node) : Form X ℝ 2 :=
   fun x =>
-    (2 : ℝ) • Alternating.wedge (chargePairing i) (connectionDifference A₀ A₁ x) (connectionDifference A₁ A₂ x)
+    (2 : ℝ) • Alternating.wedge (chargePairing i) (connectionDifference A₀ A₁ x)
+      (connectionDifference A₁ A₂ x)
 
 abbrev chernWeil (B : Bundle X AdjointGaugeGroup) (A : Connection X AdjointGaugeGroup) :
     Node → Form X ℝ 4 :=
@@ -95,4 +98,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

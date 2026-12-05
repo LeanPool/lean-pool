@@ -8,9 +8,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitDefs
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeAlgebra
 import Mathlib.Tactic.FinCases
 
-namespace OAI
-
 /-! Grading and an infinitesimal stabilizer. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -50,4 +50,4 @@ end Yamabe.Monopole.CalibratedOrbit
 end
 end
 
-end OAI
+end ExoticFourSphere

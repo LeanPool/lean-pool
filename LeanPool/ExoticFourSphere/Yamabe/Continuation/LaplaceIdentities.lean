@@ -14,13 +14,13 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BumpExistence
 public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 
-namespace OAI
-
 /-!
 # Trace medium on a venue
 
 Sufficiency of elementary Laplacian properties; barrier construction.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -99,7 +99,8 @@ include h
 section
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
-    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [Boundaryless X] [CompactSpace X] [ConnectedSpace X]
+    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [Boundaryless X] [CompactSpace X]
+      [ConnectedSpace X]
     [FiniteDimensional ℝ V]
 
 private theorem inn (x y : X) (u v : V) :
@@ -162,7 +163,6 @@ private def toLaplacianData : LaplacianData X V where
     obtain ⟨x, hx, f, hf, hfx, hd, hpk⟩ := peak hn hc hp
     refine ⟨x, hx, ?_⟩
     intro k v hv c hc
-
     -- A frame (in the raw gauge) everywhere, regular at x
     let τ i y := P.frame x y (v i)
     have ht (i : Fin k) : P.SmoothSectionAt 2 (τ i) x :=
@@ -177,11 +177,9 @@ private def toLaplacianData : LaplacianData X V where
         exact (h.ortho x y _).trans (hv.norm_eq_one i)
       · intro i j hij
         exact (h.inn x y _ _).trans (hv.inner_eq_zero hij)
-
     obtain ⟨m, hm⟩ := h.good_m hf hfx hd τ ht (ho x).norm_eq_one
     let p y := liftPoly m (f y)
     let u i y := p y • τ i y
-
     -- Cut off after choosing a good polynomial
     let S := {y | (∀ i, P.SmoothSectionAt 2 (u i) y) ∧ |p y| ≤ c ∧
       (y ∈ F → y ≠ x → |p y| < 1)}
@@ -205,7 +203,6 @@ private def toLaplacianData : LaplacianData X V where
           rw [show φ y = χ y * p y from rfl, abs_mul, abs_of_nonneg (hχb y).1]
           exact mul_le_of_le_one_left (abs_nonneg _) (hχb y).2
         exact ⟨hb.trans hp1, fun hyf hyx => hb.trans_lt (hp2 hyf hyx)⟩
-
     have hs (i : Fin k) : P.SmoothSection 2 (s i) := by
       intro y
       by_cases hy : y ∈ tsupport χ
@@ -214,14 +211,12 @@ private def toLaplacianData : LaplacianData X V where
         filter_upwards [notMem_tsupport_iff_eventuallyEq.mp hy] with z hz
         change χ z = 0 at hz
         simp only [s, hz, zero_smul]
-
     have hsu (i : Fin k) : s i =ᶠ[𝓝 x] u i := by
       filter_upwards [he] with y hy
       simp only [s, hy, one_smul]
     have hsx (i : Fin k) : s i x = τ i x := by
       rw [(hsu i).self_of_nhds]
       simp [u, p, liftPoly, hfx]
-
     refine ⟨s, τ, φ, hs, ho, fun i y => (mul_smul _ _ _).symm,
       fun y => (hmagnitude y).1, fun i => (hsx i).trans (htx i),
       fun y => (hmagnitude y).2, fun i => ?_⟩
@@ -240,7 +235,8 @@ public theorem rank_eq {ι : Type} (s : ι → X → V) (hr : ∀ i, P.SmoothSec
   exact h.toLaplacianData.rank_eq hs x y
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
-    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [Boundaryless X] [CompactSpace X] [ConnectedSpace X]
+    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [Boundaryless X] [CompactSpace X]
+      [ConnectedSpace X]
     [FiniteDimensional ℝ V] in
 public theorem zero : L 0 = 0 := by
   funext x
@@ -252,4 +248,4 @@ end Yamabe.Continuation.ResolventProbe.Saturation
 
 end
 
-end OAI
+end ExoticFourSphere

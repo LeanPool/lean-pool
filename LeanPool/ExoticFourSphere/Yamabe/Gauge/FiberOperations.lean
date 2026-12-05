@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.ConfigurationBundles
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinGaugeAdjoint
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Adjoint
 
-namespace OAI
+/-!
+# Gauge: Fiber Operations
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -114,4 +118,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeAxis
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 
-namespace OAI
+/-!
+# Monopole: Gauge Algebra
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -41,9 +45,11 @@ instance : BorelSpace GaugeAlgebra :=
 def vec : GaugeAlgebra ≃ₗᵢ[ℝ] EuclideanSpace ℝ Axis :=
   LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ Axis)
 
+/-- Underlying function defined by `(vec x).ofLp`. -/
 @[coe] def toFun (x : GaugeAlgebra) : Axis → ℝ := (vec x).ofLp
 instance : CoeFun GaugeAlgebra (fun _ => Axis → ℝ) := ⟨toFun⟩
 
+/-- Of fun defined by `WithLp.toLp 2 f`. -/
 def ofFun (f : Axis → ℝ) : GaugeAlgebra := WithLp.toLp 2 f
 
 @[simp] theorem ofFun_apply (f : Axis → ℝ) (a : Axis) : ofFun f a = f a := rfl
@@ -150,8 +156,10 @@ theorem norm_sq_nodes (x : GaugeAlgebra) : ∑ i, ‖node i x‖ ^ 2 = ‖x‖ ^
 theorem norm_node_le (i : Node) (x : GaugeAlgebra) : ‖node i x‖ ≤ ‖x‖ := by
   refine le_of_sq_le_sq ?_ (norm_nonneg _)
   rw [← norm_sq_nodes x]
-  exact Finset.single_le_sum (f := fun j => ‖node j x‖^2) (fun _ _ => sq_nonneg _) (Finset.mem_univ i)
+  exact Finset.single_le_sum (f := fun j => ‖node j x‖^2) (fun _ _ =>
+    sq_nonneg _) (Finset.mem_univ i)
 
+/-- Last defined by `coord (.inr ())`. -/
 def last : GaugeAlgebra →L[ℝ] ℝ := coord (.inr ())
 theorem last_def (x : GaugeAlgebra) : last x = x (.inr ()) := rfl
 
@@ -196,4 +204,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

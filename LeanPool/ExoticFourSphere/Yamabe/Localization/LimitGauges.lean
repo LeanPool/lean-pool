@@ -13,8 +13,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.OperatorNaturality
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigSlice
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigConvergence
 
-namespace OAI
-
 /-!
 # Returning from a cloud limit to a fixed-bundle limit
 
@@ -25,7 +23,8 @@ index gives a slice identification g(j) between B and that limit, so we
 just use the gauge g followed by the inverse of that fixed g(j).
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 open scoped Yamabe.NormedInstances
 
 namespace Yamabe.Localization.Seam.Patch.BoundaryCompactness
@@ -50,12 +49,14 @@ private theorem solves_act {C : Bundle X SpinGaugeGroup} {z : Configuration X} {
   simp
 
 variable {I : Type} {U : Ultrafilter I} {z : I → Configuration X}
-  {D : Bundle (FilterLimit U.toFilter × X) SpinGaugeGroup} {w : Configuration (FilterLimit U.toFilter × X)}
+  {D : Bundle (FilterLimit U.toFilter × X) SpinGaugeGroup} {w : Configuration (FilterLimit
+    U.toFilter × X)}
 
 /-- Act on the slice at p. -/
 private noncomputable def actSlice
     (D : Bundle (FilterLimit U.toFilter × X) SpinGaugeGroup) (B : Bundle X SpinGaugeGroup)
-    (k : FilterLimit U.toFilter × X → SpinGaugeGroup) (w : Configuration (FilterLimit U.toFilter × X))
+    (k : FilterLimit U.toFilter × X → SpinGaugeGroup) (w : Configuration (FilterLimit U.toFilter
+      × X))
     (p : FilterLimit U.toFilter) : Configuration X :=
   (D.pull (Prod.mk p)).act B (k ∘ Prod.mk p) (w ∘ Prod.mk p)
 
@@ -102,9 +103,11 @@ omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompact
 private theorem arrives
     (hB : B.Regular ⊤) (hq : q.RegularBackground B.rotationBundle) (hw : Extended U q B z D w)
     {W : Set X} (hW : IsOpen W) {k : FilterLimit U.toFilter × X → SpinGaugeGroup}
-    (hk : ∀ᶠ p in 𝓝 (FilterLimit.limitPoint : FilterLimit U.toFilter), ∀ x ∈ W, D.SmoothBundleMapAt (B.pull Prod.snd) ⊤ k (p, x))
+    (hk : ∀ᶠ p in 𝓝 (FilterLimit.limitPoint : FilterLimit U.toFilter), ∀ x ∈ W,
+      D.SmoothBundleMapAt (B.pull Prod.snd) ⊤ k (p, x))
     (hr : ∀ a, SpinGaugeGroup.rot (k a) = 1) :
-    SmoothGaugeLimit U.toFilter q B z (fun i => k ∘ Prod.mk (.at i)) (actSlice D B k w .limitPoint) W := by
+    SmoothGaugeLimit U.toFilter q B z (fun i => k ∘ Prod.mk (.at i)) (actSlice D B k w
+      .limitPoint) W := by
   let C := D.pull (Prod.mk .limitPoint)
   have hC : C.Regular ⊤ := hw.good.pull (smooth_const.prodMk smooth_id)
   have hrot : C.rotationBundle = B.rotationBundle := by
@@ -161,4 +164,4 @@ public theorem settles
 
 end Yamabe.Localization.Seam.Patch.BoundaryCompactness
 
-end OAI
+end ExoticFourSphere

@@ -10,14 +10,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Localization.SignFields
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.TransitionEstimate
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Local
 
-namespace OAI
-
 /-!
 # Combining the integral inequalities
 
 A small algebra lemma to keep coefficient manipulations separate from
 the geometry.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -64,7 +64,7 @@ lemma integral_scaled {f g : X → ℝ}
 local notation "∫[" f "]" => ∫ x, f x ∂μ
 
 lemma transition_mass (h : Costs μ C L ε e G D K R d s T F W) {B : ℝ}
-    (hL : 0 ≤ L) (hε : 0 < ε) (he : 0 ≤ e) (hB : L^3 ≤ B) :
+    (hL : 0 ≤ L) (hε : 0 < ε) (he : 0 ≤ e) (hB : L ^ 3 ≤ B) :
     ∫[R] ≤ B * (e / ε) * (∫[G] + ∫[K])^2 := by
   have hf0 : 0 ≤ ∫[F] := integral_nonneg h.F_nonneg
   have hf : ∫[F] ≤ ∫[G] + ∫[K] := by
@@ -126,15 +126,14 @@ public theorem Costs.combine (h : Costs μ C L ε e G D K R d s T F W)
 end Yamabe.Localization.Sign
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Integrating scene signals
 -/
 
-set_option autoImplicit false
 
 noncomputable section
 namespace Yamabe.Localization.Sign.TestFields
@@ -186,7 +185,8 @@ lemma integrable_W (h : S.CutoffBounds Cχ ρ L) (b : S.LocalBounds C ρ ε e K 
 omit [FiniteDimensional ℝ E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] in
 public lemma costs (h : S.CutoffBounds Cχ ρ L) (b : S.LocalBounds C ρ ε e K d r) :
-    Costs S.g.volumeMeasure C L ε e S.regularOrbitError S.distanceError K (S.weightedExcess r ρ) d S.labelSq S.labelError S.cutoffError (S.weightedCutoff r) where
+    Costs S.g.volumeMeasure C L ε e S.regularOrbitError S.distanceError K (S.weightedExcess r ρ)
+      d S.labelSq S.labelError S.cutoffError (S.weightedCutoff r) where
   iG := b.integrable h.guard
   iD := b.integrable h.loss
   iK := b.iK
@@ -220,4 +220,4 @@ end Yamabe.Localization.Sign.TestFields
 
 end
 
-end OAI
+end ExoticFourSphere

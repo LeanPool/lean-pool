@@ -7,7 +7,11 @@ module
 
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-namespace OAI
+/-!
+# Density: Frame Evaluation
+-/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -37,4 +41,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

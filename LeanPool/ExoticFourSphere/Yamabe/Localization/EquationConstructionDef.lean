@@ -13,13 +13,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinCorrectionDef
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.CurvaturePrescriptionDef
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.InducedOrientation
 
-namespace OAI
-
 /-!
 # Equation synthesis
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 
 open Set Filter Topology
@@ -34,12 +33,15 @@ venues X E
 
 /-- Hybrid equation. The connection interpolates between ordinary and twisted almost-Kähler
 connections; the curvature prescription interpolates similarly. -/
-def equation (b : HybridGeometry X) (P : Bundle X SO4) (θ : Solder X E4) (B t : ℝ) : Equation X where
+def equation (b : HybridGeometry X) (P : Bundle X SO4) (θ : Solder X E4) (B t : ℝ)
+  : Equation X where
   solderForm := θ
-  rotationConnection := fun x => Solder.leviCivita P θ x + b.equationCutoff x • TwistedAlmostKahler.adjust (b.kahlerData x) (θ x)
+  rotationConnection := fun x => Solder.leviCivita P θ x + b.equationCutoff x •
+    TwistedAlmostKahler.adjust (b.kahlerData x) (θ x)
   prescription := fun x v =>
     (1 - b.equationCutoff x) • (Equation.ordinary P θ).prescription x v +
-    b.equationCutoff x • TwistedAlmostKahler.prescription Calibration.coefficients t (weightFactor B) (b.kahlerData x) (θ x) v
+    b.equationCutoff x • TwistedAlmostKahler.prescription Calibration.coefficients t
+      (weightFactor B) (b.kahlerData x) (θ x) v
 
 /-- Synthesis relation between the geometry and the equation.
 `P.RegularBackground`, `b.RegularBackground` are separate hypotheses. -/
@@ -55,4 +57,4 @@ end Yamabe.Localization
 
 end
 
-end OAI
+end ExoticFourSphere

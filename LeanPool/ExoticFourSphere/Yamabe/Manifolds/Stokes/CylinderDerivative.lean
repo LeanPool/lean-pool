@@ -10,14 +10,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Form.Pullback
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentProduct
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Leibniz
 
-namespace OAI
-
 /-!
 # Differentiating forms on a cylinder
 
 Cartan's formula for the time derivative. We also use Stokes
 without boundary to remove the exact term in slice integrals.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -41,7 +41,8 @@ variable {s : Set (ℝ × Y)}
 omit [FiniteDimensional ℝ F] [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y]
     [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
 private lemma toContinuousMap_contract (ω : Form (ℝ × Y) V (n + 1)) (z : ℝ × Y) :
-    (contract ω).toContinuousMap z =ᶠ[𝓝[s] z] fun w => Alternating.contract (1, 0) (ω.toContinuousMap z w) := by
+    (contract ω).toContinuousMap z =ᶠ[𝓝[s] z] fun w => Alternating.contract (1,
+      0) (ω.toContinuousMap z w) := by
   filter_upwards [mem_nhdsWithin_of_mem_nhds (chartSource_mem z)] with w hw
   have eq : (tangentBundle (ℝ × Y)).frame z w (1, 0) = (1, 0) := by
     rw [tangentBundle_frame_prod hw, tangentBundle_self]
@@ -58,7 +59,8 @@ lemma contract_reg {ω : Form (ℝ × Y) V (n + 1)} {k : ℕ∞}
     (forms 1 n).SmoothSectionOn k (contract ω) s := by
   intro z hz
   rw [smoothSectionWithin_forms_one_iff]
-  exact (smoothWithin_const.alt_contract (smoothSectionWithin_forms_one_iff.mp (h z hz))).congr_of_eventuallyEq_of_mem
+  exact (smoothWithin_const.alt_contract (smoothSectionWithin_forms_one_iff.mp (h z
+    hz))).congr_of_eventuallyEq_of_mem
     (toContinuousMap_contract ω z) hz
 
 def rate (ω : Form (ℝ × Y) V n) (s : Set (ℝ × Y)) (z : ℝ × Y) :=
@@ -67,10 +69,14 @@ def rate (ω : Form (ℝ × Y) V n) (s : Set (ℝ × Y)) (z : ℝ × Y) :=
 omit [FiniteDimensional ℝ F] [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y]
     [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
 private lemma cartan {ω : Form (ℝ × Y) V (n + 1)}
-    (h : (forms 1 (n + 1)).SmoothSectionOn 1 ω s) (hs : UniqueDiffOnLeaves s) {z : ℝ × Y} (hz : z ∈ s) :
-    rate ω s z = contract (exteriorDerivativeWithin ω s) z + exteriorDerivativeWithin (contract ω) s z := by
-  let L : Alternating (ℝ × F) V (n + 1) →L[ℝ] Alternating (ℝ × F) V n := Alternating.contractL (1, 0)
-  have eq : diffWithin ((contract ω).toContinuousMap z) s z = L ∘L diffWithin (ω.toContinuousMap z) s z := by
+    (h : (forms 1 (n + 1)).SmoothSectionOn 1 ω s) (hs : UniqueDiffOnLeaves s) {z : ℝ × Y} (hz
+      : z ∈ s) :
+    rate ω s z = contract (exteriorDerivativeWithin ω s) z + exteriorDerivativeWithin (contract
+      ω) s z := by
+  let L : Alternating (ℝ × F) V (n + 1) →L[ℝ] Alternating (ℝ × F) V n :=
+    Alternating.contractL (1, 0)
+  have eq : diffWithin ((contract ω).toContinuousMap z) s z = L ∘L diffWithin (ω.toContinuousMap
+    z) s z := by
     rw [diffWithin_congr hz (toContinuousMap_contract ω z)]
     exact diffWithin_eq (hs.uniqueDiffWithinLeaf hz) (L.hasFDerivAt.comp_hasFDerivWithinAt _
       (smoothSectionWithin_forms_one_iff.mp (h z hz)).hasFDerivWithinAt_inChart)
@@ -92,7 +98,8 @@ lemma rate_reg {ω : Form (ℝ × Y) V n}
   have h₁ := contract_reg (exteriorDerivative_reg h hs)
   cases n with
   | zero =>
-    rwa [show rate ω s = contract (exteriorDerivativeWithin ω s) from funext fun z => (Alternating.contract_alternatingUncurry_zero _ _).symm]
+    rwa [show rate ω s = contract (exteriorDerivativeWithin ω s) from funext fun z =>
+      (Alternating.contract_alternatingUncurry_zero _ _).symm]
   | succ n =>
     exact (h₁.add (exteriorDerivative_reg (contract_reg h) hs)).congr fun z hz => cartan h hs hz
 
@@ -106,9 +113,11 @@ lemma rate_deriv (h : (forms 1 n).SmoothSectionOn 1 ω (slab r)) (hr : UniqueDif
     (ht : t ∈ r) (y : Y) :
     HasDerivWithinAt (fun a => ω (a, y)) (rate ω (slab r) (t, y)) r t := by
   let f := ω.toContinuousMap (t, y)
-  have hcc : SmoothWithin 1 f (slab r) (t, y) := smoothSectionWithin_forms_one_iff.mp (h _ ⟨ht, trivial⟩)
+  have hcc : SmoothWithin 1 f (slab r) (t, y) := smoothSectionWithin_forms_one_iff.mp (h _ ⟨ht,
+    trivial⟩)
   have hs : SmoothWithin 1 (fun a => f (a, y)) r t :=
-    hcc.comp (f := fun a => (a, y)) (smoothWithin_id.prodMk smoothWithin_const) (fun _ hx => ⟨hx, trivial⟩)
+    hcc.comp (f := fun a => (a, y)) (smoothWithin_id.prodMk smoothWithin_const) (fun _ hx =>
+      ⟨hx, trivial⟩)
   have eq : (fun a => ω (a, y)) = (fun a => f (a, y)) := by
     funext a
     have hm : (a, y) ∈ chartSource (t, y) := by
@@ -134,7 +143,8 @@ omit [FiniteDimensional ℝ F] [MeasurableSpace Y] [T2Space Y] [SecondCountableT
     [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
 lemma part_reg {k : ℕ∞} (h : (forms 1 n).SmoothSectionOn k ω (slab r)) (ht : t ∈ r) :
     (forms 1 n).SmoothSection k (part ω t) :=
-  fun y => (h _ ⟨ht, trivial⟩).pullFormWithin (mem_univ y) uniqueDiffOnLeaves_univ (smoothWithin_const.prodMk smoothWithin_id)
+  fun y => (h _ ⟨ht, trivial⟩).pullFormWithin (mem_univ y) uniqueDiffOnLeaves_univ
+    (smoothWithin_const.prodMk smoothWithin_id)
     (fun _ _ => ⟨ht, trivial⟩)
 
 variable [CompleteSpace V] [Boundaryless Y] [CompactSpace Y] {p : Orientation Y}
@@ -146,14 +156,16 @@ private lemma int_part_exteriorDerivative (hy : Module.finrank ℝ F = n + 1) (h
     ⟨fun y _ => part_reg h ht y, isCompact_univ, subset_rfl,
       fun _ hy hn => False.elim (hn hy)⟩
   have eq : exteriorDerivative (part ω t) = part (exteriorDerivativeWithin ω (slab r)) t :=
-    funext fun y => exteriorDerivativeWithin_pullFormWithin (mem_univ y) uniqueDiffOnLeaves_univ (h _ ⟨ht, trivial⟩)
+    funext fun y => exteriorDerivativeWithin_pullFormWithin (mem_univ y) uniqueDiffOnLeaves_univ
+      (h _ ⟨ht, trivial⟩)
       (smoothWithin_const.prodMk smoothWithin_id) (fun _ _ => ⟨ht, trivial⟩)
   rw [← eq]
   exact hc.stokes_zero hy hp uniqueDiffOnLeaves_univ MeasurableSet.univ
     (fun y _ => ⟨Boundaryless.inside y, univ_mem⟩)
 
 lemma int_part_rate (hy : Module.finrank ℝ F = n) (hp : p.Regular)
-    (hs : UniqueDiffOnLeaves (slab (Y := Y) r)) (h : (forms 1 n).SmoothSectionOn 1 ω (slab r)) (ht : t ∈ r) :
+    (hs : UniqueDiffOnLeaves (slab (Y := Y) r)) (h : (forms 1 n).SmoothSectionOn 1 ω (slab r))
+      (ht : t ∈ r) :
     p.integralForm univ (part (rate ω (slab r)) t) =
       p.integralForm univ (part (contract (exteriorDerivativeWithin ω (slab r))) t) := by
   cases n with
@@ -162,12 +174,16 @@ lemma int_part_rate (hy : Module.finrank ℝ F = n) (hp : p.Regular)
       funext fun z => (Alternating.contract_alternatingUncurry_zero _ _).symm]
   | succ n =>
     have eq : part (rate ω (slab r)) t =
-        part (contract (exteriorDerivativeWithin ω (slab r))) t + part (exteriorDerivativeWithin (contract ω) (slab r)) t := by
+        part (contract (exteriorDerivativeWithin ω (slab r))) t + part (exteriorDerivativeWithin
+          (contract ω) (slab r)) t := by
       funext y
       rw [Pi.add_apply, part_eq, part_eq, part_eq, cartan h hs ⟨ht, trivial⟩, Alternating.pull_add]
-    rw [eq, Orientation.integralForm_add, int_part_exteriorDerivative hy hp (contract_reg h) ht, add_zero]
-    · exact hp.integrableForm_of_compactSpace hy (part_reg (contract_reg (exteriorDerivative_reg h hs)) ht)
-    · exact hp.integrableForm_of_compactSpace hy (part_reg (exteriorDerivative_reg (contract_reg h) hs) ht)
+    rw [eq, Orientation.integralForm_add, int_part_exteriorDerivative hy hp (contract_reg h) ht,
+      add_zero]
+    · exact hp.integrableForm_of_compactSpace hy (part_reg (contract_reg (exteriorDerivative_reg
+      h hs)) ht)
+    · exact hp.integrableForm_of_compactSpace hy (part_reg (exteriorDerivative_reg (contract_reg
+      h) hs) ht)
 
 end Yamabe.Manifolds.Stokes
 
@@ -175,4 +191,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

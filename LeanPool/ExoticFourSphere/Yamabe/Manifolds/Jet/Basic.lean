@@ -8,14 +8,14 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Jet.Engine
 
-namespace OAI
-
 /-!
 # Jet tactic
 
  This file equips the generic engine with strategies for
 smoothness SmoothWithin. We automate composition and weakening (regularity and set).
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Manifolds.Jet
 
@@ -51,18 +51,29 @@ open Lean Meta Engine
 namespace SmoothWithinRules
 
 structure Spc where
+  /-- U of `Spc`, of type `Level`. -/
   u : Level
+  /-- Type of `Spc`, of type `Expr`. -/
   type : Expr
+  /-- Top of `Spc`, of type `Expr`. -/
   top : Expr
+  /-- Spc of `Spc`, of type `Expr`. -/
   spc : Expr
 
 structure View where
+  /-- X of `View`, of type `Spc`. -/
   X : Spc
+  /-- Y of `View`, of type `Spc`. -/
   Y : Spc
+  /-- N of `View`, of type `Expr`. -/
   n : Expr
+  /-- F of `View`, of type `Expr`. -/
   f : Expr
+  /-- Body of `View`, of type `Expr`. -/
   body : Expr
+  /-- S of `View`, of type `Expr`. -/
   s : Expr
+  /-- X of `View`, of type `Expr`. -/
   x : Expr
 
 def view? (p : Pattern) : Option View := do
@@ -71,8 +82,10 @@ def view? (p : Pattern) : Option View := do
   let #[X,Y,tx,ty,sx,sy,n,f,s,x] := p.args | none
   return ⟨⟨u,X,tx,sx⟩,⟨v,Y,ty,sy⟩,n,f,p.body,s,x⟩
 
+/-- Both defined by `#[X.type, Y.type, X.top, Y.top, X.spc, Y.spc]`. -/
 def both (X Y : Spc) := #[X.type, Y.type, X.top, Y.top, X.spc, Y.spc]
 
+/-- Args defined by `#[X.type, X.top, X.spc]`. -/
 def Spc.args (X : Spc) := #[X.type, X.top, X.spc]
 
 def unifyType (X Y : Spc) : MetaM Unit := do
@@ -153,7 +166,6 @@ def compose (t p : View) (r : OpenRule) : MetaM Expr := do
   unify p.x (headNorm (mkApp g t.x))
   let full ← isDefEq p.s (univ p.X)
   let proof ← finish t p r false
-
   let ls := [t.X.u,p.X.u,p.Y.u]
   let args := both t.X p.X ++ #[t.n,g,t.s]
   let tail := #[t.x] ++ p.Y.args ++ #[p.f,proof]
@@ -197,4 +209,4 @@ end
 
 end Yamabe.Manifolds.Jet
 
-end OAI
+end ExoticFourSphere

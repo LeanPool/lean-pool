@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.SpectrumFiniteProjections
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Spectrum.OperatorSign
 
-namespace OAI
-
 /-!
 # Moving spectral projections
 
@@ -22,6 +20,8 @@ off the soft space, and analytic dependence of the sign there.
 Blocks may be redundant! We use adjoints of block extraction to argue
 on block adjoint eigenvectors, valid also in this case.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap.Spectrum
 public noncomputable section
@@ -59,7 +59,8 @@ variable {b : ι → E →L[ℝ] V} {D : X → ι → V →L[ℝ] V} {w : ι →
 include p
 
 lemma q_lowMode (t x) : q t (s t x) = 0 :=
-  p.ext fun i => by rw [p.block_q, p.block_s, apply_spectralProjection_zero (p.sym _ _), smul_zero, map_zero]
+  p.ext fun i => by rw [p.block_q, p.block_s, apply_spectralProjection_zero (p.sym _ _),
+    smul_zero, map_zero]
 
 lemma fixed {t x} (h : q t x = 0) : s t x = x := by
   refine p.ext fun i => ?_
@@ -193,7 +194,7 @@ lemma gap (r) (hw : ∀ i, w i ≤ 1) : ∃ δ : ℝ, 0 < δ ∧ ∀ᶠ t in �
   have hx' : H r x = x := by simp [hx]
   rw [← adjoint_inner_right, ← hx', inner_move (p.H_sym r), e, inner_zero_right]
 
-lemma formula {t r} {c : ℝ} (hc : 0 < c) (h : ‖(c • W t r)^2 - 1‖ < 1) :
+lemma formula {t r} {c : ℝ} (hc : 0 < c) (h : ‖(c • W t r) ^ 2 - 1‖ < 1) :
     signNear (c • W t r) * H r = a t * H r := by
   apply p.eigen_ext t
   intro x μ hx
@@ -213,7 +214,8 @@ lemma analytic_a (r) : AnalyticAt ℝ (fun t => a t * H r) r := by
   obtain ⟨c, hc, -, h⟩ := rescale (p.W_sym r r) (p.bijective r)
   have ha : AnalyticAt ℝ (fun t => c • W t r) r :=
     (analyticAt_const (v := c)).smul (p.W_analytic r)
-  apply (((signNear_analyticAt h).comp (f := fun t => c • W t r) ha).mul (analyticAt_const (v := H r))).congr
+  apply (((signNear_analyticAt h).comp (f := fun t => c • W t r) ha).mul (analyticAt_const (v :=
+    H r))).congr
   filter_upwards [((ha.continuousAt.pow 2).sub continuousAt_const).norm.eventually
     (gt_mem_nhds h)] with t ht
   exact p.formula hc ht
@@ -234,4 +236,4 @@ end Polar
 end
 end Yamabe.TorusCap.Spectrum
 
-end OAI
+end ExoticFourSphere

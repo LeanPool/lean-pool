@@ -11,8 +11,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Connection
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 public import Mathlib.Tactic.Abel
 
-namespace OAI
-
 /-!
 # Gauge action and connection pullback
 
@@ -28,6 +26,8 @@ namespace OAI
   (`gaugeWithin_pullWithin`).
 * Locally we can always kill the potential at a point: `normal_frame`.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -110,7 +110,8 @@ theorem pull_comp [RegularModel X 1] [RegularModel Y 1] [RegularModel Z 1] {g : 
     (hg : Smooth 1 g) (hf : Smooth 1 f)
     (A : Z → J →L[ℝ] V) :
     pull (g ∘ f) A = pull f (pull g A) :=
-  funext fun x => pullWithin_comp (mem_univ x) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ (hg _) (hf _) (mapsTo_univ ..) A
+  funext fun x => pullWithin_comp (mem_univ x) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ
+    (hg _) (hf _) (mapsTo_univ ..) A
 
 @[simp] theorem pull_id [RegularModel X 1] (A : X → E →L[ℝ] V) : pull id A = A :=
   funext fun x => pullWithin_id (mem_univ x) uniqueDiffOnLeaves_univ A
@@ -126,7 +127,8 @@ theorem pullWithin_mono_of_mem_nhdsWithin {r : Set X}
     (hx : x ∈ r) (hr : UniqueDiffOnLeaves r) (_hs : UniqueDiffOnLeaves s)
     (hrs : s ∈ 𝓝[r] x) (hf : SmoothWithin 1 f s x) :
     pullWithin f r A x = pullWithin f s A x := by
-  simp only [pullWithin_apply, diffWithin_mono_uniqueDiffWithinLeaf (hr.uniqueDiffWithinLeaf hx) hf hrs]
+  simp only [pullWithin_apply, diffWithin_mono_uniqueDiffWithinLeaf (hr.uniqueDiffWithinLeaf hx)
+    hf hrs]
 
 omit [RegularModel Y 1] in
 theorem pullWithin_congr_set {r : Set X} (h : s =ᶠ[𝓝 x] r) :
@@ -240,7 +242,8 @@ theorem gaugeWithin_mono_of_mem_nhdsWithin {r : Set X} (hx : x ∈ r) (hr : Uniq
     (hrs : s ∈ 𝓝[r] x) (hu : P.SmoothBundleMapWithin Q 1 u s x) :
     P.gaugeWithin Q u A r x = P.gaugeWithin Q u A s x := by
   simp only [gaugeWithin]
-  exact congrArg (_ + ·) (diffWithin_mono_uniqueDiffWithinLeaf (hr.uniqueDiffWithinLeaf hx) hu.inv hrs)
+  exact congrArg (_ + ·) (diffWithin_mono_uniqueDiffWithinLeaf (hr.uniqueDiffWithinLeaf hx)
+    hu.inv hrs)
 
 theorem potentialWithin_congr (hx : x ∈ s) (hu : u =ᶠ[𝓝[s] x] v) (hA : A x = B x) :
     P.potentialWithin u A s x = P.potentialWithin v B s x :=
@@ -263,7 +266,8 @@ theorem gaugeWithin_gaugeWithin (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
   simp only [gaugeWithin]
   rw [show (P.frame x)⁻¹ * (v * u)⁻¹ * R.frame x =
       ((P.frame x)⁻¹ * u⁻¹ * Q.frame x) * ((Q.frame x)⁻¹ * v⁻¹ * R.frame x) by simp [mul_assoc],
-    show Lie.logDerivativeWithin (((P.frame x)⁻¹ * u⁻¹ * Q.frame x) * ((Q.frame x)⁻¹ * v⁻¹ * R.frame x)) s x = _ from
+    show Lie.logDerivativeWithin (((P.frame x)⁻¹ * u⁻¹ * Q.frame x) * ((Q.frame x)⁻¹ * v⁻¹
+      * R.frame x)) s x = _ from
       Lie.logDerivativeWithin_mul hx hs hu' hv']
   ext
   simp [hQ.self, hR.self, add_assoc]
@@ -292,7 +296,8 @@ theorem potentialWithin_change (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (A : Connection X G) :
     P.potentialWithin v A s x =
       (1 : Bundle X G).gaugeWithin 1 (v⁻¹ * u) (P.potentialWithin u A s) s x := by
-  rw [potentialWithin, potentialWithin, gaugeWithin_gaugeWithin hx hs hP regularWithin_one regularWithin_one (u := u⁻¹) hu.smoothBundleMapWithin.inv
+  rw [potentialWithin, potentialWithin, gaugeWithin_gaugeWithin hx hs hP regularWithin_one
+    regularWithin_one (u := u⁻¹) hu.smoothBundleMapWithin.inv
     (v := v⁻¹ * u) (hv.smoothBundleMapWithin.inv.mul hu.smoothBundleMapWithin)]
   simp
 
@@ -306,7 +311,8 @@ theorem gaugeWithin_eq_iff (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
 /-- Coordinate expression for a gauge transform using arbitrary frames. -/
 theorem potentialWithin_gaugeWithin_change {g' : X → G} (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hP : P.RegularWithin 1 s x) (hQ : Q.RegularWithin 1 s x)
-    (hu : P.SmoothBundleMapWithin Q 1 u s x) (hg : P.SmoothFrameWithin 1 g s x) (hg' : Q.SmoothFrameWithin 1 g' s x)
+    (hu : P.SmoothBundleMapWithin Q 1 u s x) (hg : P.SmoothFrameWithin 1 g s x) (hg'
+      : Q.SmoothFrameWithin 1 g' s x)
     (A : Connection X G) :
     Q.potentialWithin g' (P.gaugeWithin Q u A s) s x =
       (1 : Bundle X G).gaugeWithin 1 (g'⁻¹ * u * g) (P.potentialWithin g A s) s x := by
@@ -328,13 +334,15 @@ theorem potentialWithin_push (ρ : G →G H) (hx : x ∈ s) (hs : UniqueDiffOnLe
     (hg : P.SmoothFrameWithin 1 g s x) (A : Connection X G) :
     (P.push ρ).potentialWithin (ρ ∘ g) (Connection.push ρ A) s x =
       Connection.push ρ (P.potentialWithin g A s) x := by
-  rw [potentialWithin, potentialWithin, ← gaugeWithin_push ρ hx hs (u := g⁻¹) hg.smoothBundleMapWithin.inv,
+  rw [potentialWithin, potentialWithin, ← gaugeWithin_push ρ hx hs (u :=
+    g⁻¹) hg.smoothBundleMapWithin.inv,
     show ρ ∘ g⁻¹ = (ρ ∘ g)⁻¹ by ext; simp,
     show (1 : Bundle X G).push ρ = 1 by ext; simp]
 
 variable {f : Y → X} {y : Y} {t : Set Y} [RegularModel Y 1]
 
-theorem gaugeWithin_pullWithin' (hy : y ∈ t) (ht : UniqueDiffOnLeaves t) (_hs : UniqueDiffOnLeaves s)
+theorem gaugeWithin_pullWithin' (hy : y ∈ t) (ht : UniqueDiffOnLeaves t) (_hs
+  : UniqueDiffOnLeaves s)
     (hf : SmoothWithin 1 f t y) (hm : ∀ᶠ z in 𝓝[t] y, f z ∈ s)
     (hu : P.SmoothBundleMapWithin Q 1 u s (f y)) (A : Connection X G) :
     (P.pull f).gaugeWithin (Q.pull f) (u ∘ f) (Connection.pullWithin f t A) t y =
@@ -380,14 +388,16 @@ theorem normal_frame (P : Bundle X G) (n : ℕ∞) [RegularModel X n]
   let b := k ∘ coord x
   let h := Lie.exp G ∘ b
   have hk (m : ℕ∞) : Smooth m k := (smooth_id.clm L).sub smooth_const
-  have hb (m : ℕ∞) [RegularModel X m] : SmoothAt m b x := (hk m).smoothAt.comp (smoothAt_coord_self x)
+  have hb (m : ℕ∞) [RegularModel X m] : SmoothAt m b x := (hk m).smoothAt.comp
+    (smoothAt_coord_self x)
   have hb0 : b x = 0 := sub_self _
   have hd : Lie.logDerivativeWithin h s x = L := by
     have dk : diff k (coord x x) = L := by
       rw [diff_selfModel]
       exact (L.hasFDerivAt.sub_const _).fderiv
     unfold Lie.logDerivativeWithin h
-    rw [diffWithin_comp_smoothAt hx hs ((Lie.smooth_exp G).of_le le_top).smoothAt (hb 1).smoothWithin, hb0,
+    rw [diffWithin_comp_smoothAt hx hs ((Lie.smooth_exp G).of_le le_top).smoothAt (hb
+      1).smoothWithin, hb0,
       show diff (Lie.exp G) 0 = _ from Lie.logDerivative_exp_zero G]
     rw [diffWithin_eq_diff hx hs (hb 1)]
     unfold b
@@ -424,13 +434,15 @@ theorem gauge_gauge
     (A : Connection X G) :
     Q.gauge R v (P.gauge Q u A) =
       P.gauge R (v * u) A :=
-  funext fun x => gaugeWithin_gaugeWithin (mem_univ x) uniqueDiffOnLeaves_univ (hP x) (hQ x) (hR x) (hu x) (hv x) A
+  funext fun x => gaugeWithin_gaugeWithin (mem_univ x) uniqueDiffOnLeaves_univ (hP x) (hQ x) (hR
+    x) (hu x) (hv x) A
 
 theorem gauge_inv_gauge
     (hP : P.Regular 1) (hQ : Q.Regular 1)
     (hu : P.SmoothBundleMap Q 1 u) (A : Connection X G) :
     Q.gauge P u⁻¹ (P.gauge Q u A) = A :=
-  funext fun x => gaugeWithin_inv_gaugeWithin (mem_univ x) uniqueDiffOnLeaves_univ (hP x) (hQ x) (hu x) A
+  funext fun x => gaugeWithin_inv_gaugeWithin (mem_univ x) uniqueDiffOnLeaves_univ (hP x) (hQ x)
+    (hu x) A
 
 theorem gauge_push (ρ : G →G H)
     (hu : P.SmoothBundleMap Q 1 u) (A : Connection X G) :
@@ -441,11 +453,12 @@ theorem gauge_push (ρ : G →G H)
 theorem gauge_pull (hf : Smooth 1 f) (hu : P.SmoothBundleMap Q 1 u) (A : Connection X G) :
     (P.pull f).gauge (Q.pull f) (u ∘ f) (Connection.pull f A) =
       Connection.pull f (P.gauge Q u A) :=
-  funext fun y => gaugeWithin_pullWithin (mem_univ y) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ (hf y) (mapsTo_univ ..) (hu _) A
+  funext fun y => gaugeWithin_pullWithin (mem_univ y) uniqueDiffOnLeaves_univ
+    uniqueDiffOnLeaves_univ (hf y) (mapsTo_univ ..) (hu _) A
 
 end Bundle
 end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

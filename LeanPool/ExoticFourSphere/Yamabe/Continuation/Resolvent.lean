@@ -7,11 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.LaplacianOperators
 
-namespace OAI
-
 /-!
 # Resolvent on sections
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -29,7 +29,8 @@ def Helmholtz (P : VectorBundle X V) (g : Riemannian X) (A : VectorConnection X 
 
 open Classical in
 /-- Resolvent: a classical solution, or zero if none. -/
-@[irreducible] def resolvent (P : VectorBundle X V) (g : Riemannian X) (A : VectorConnection X V) (ε : ℝ)
+@[irreducible] def resolvent (P : VectorBundle X V) (g : Riemannian X) (A
+  : VectorConnection X V) (ε : ℝ)
     (f : X → V) : X → V :=
   if h : ∃ u, P.SmoothSection 2 u ∧ Helmholtz P g A ε u = f then h.choose else 0
 
@@ -39,4 +40,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

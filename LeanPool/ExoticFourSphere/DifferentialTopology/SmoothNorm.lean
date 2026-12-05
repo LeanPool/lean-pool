@@ -10,14 +10,13 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-! Smoothness of the norm away from zero and differential formulas for scalar operations. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -50,8 +49,10 @@ lemma SmoothAt.recip (a : SmoothAt t x) (p : t x ≠ 0) : SmoothAt (fun y => (t 
 @[fun_prop] lemma SmoothAt.div {s : X → A} (a : SmoothAt s x) (b : SmoothAt t x) (p : t x ≠ 0) :
     SmoothAt (fun y => s y / t y) x := by
  simp_rw [div_eq_mul_inv]; exact a.mul (b.recip p)
-@[tangent_differential] lemma SmoothAt.div.differentialRule {s : X → A} (a : SmoothAt s x) (b : SmoothAt t x) (p : t x ≠ 0) (w : Ambient X) :
-    differential (fun y => s y/t y) x w = differential s x w/t x - s x * (differential t x w/(t x)^2) := by
+@[tangent_differential] lemma SmoothAt.div.differentialRule {s : X → A} (a : SmoothAt s x) (b
+  : SmoothAt t x) (p : t x ≠ 0) (w : Ambient X) :
+    differential (fun y => s y/t y) x w = differential s x w/t x - s x
+      * (differential t x w/(t x)^2) := by
  simp only [div_eq_mul_inv]
  simp [differentialProc, div_eq_mul_inv, sub_eq_add_neg]
  ring
@@ -62,10 +63,12 @@ variable {A : Type} [NormedCommRing A] [NormedAlgebra ℝ A] [FiniteDimensional 
 
 @[fun_prop] lemma SmoothAt.pow (a : SmoothAt t x) (n : ℕ) :
     SmoothAt (fun y => t y ^ n) x := a.thenComp (.of_contDiff (by fun_prop) (f := fun y => y^n))
-@[tangent_differential] lemma SmoothAt.pow.differentialRule (a : SmoothAt t x) (n : ℕ) (w : Ambient X) :
+@[tangent_differential] lemma SmoothAt.pow.differentialRule (a : SmoothAt t x) (n : ℕ) (w
+  : Ambient X) :
     differential (fun y => t y ^ n) x w = n * t x ^ (n-1) * differential t x w := by
  have : Nonempty X := ⟨x⟩
- have e : ambientMap (fun y => t y^n) = (fun y => ambientMap t y ^ n) := by rw[ambientMap_eq_comp, ambientMap_eq_comp t]; rfl
+ have e : ambientMap (fun y => t y^n) = (fun y => ambientMap t y ^ n)
+   := by rw[ambientMap_eq_comp, ambientMap_eq_comp t]; rfl
  rw[differential, e, (a.hasFDerivAt_ambientMap.pow n).fderiv, ambientMap_embed]
  simp; rfl
 end Pow
@@ -75,11 +78,15 @@ end Pow
  apply (a.mk b).thenComp (g := fun q =>⟪q.1, q.2⟫_ℝ)
  exact .of_contDiff contDiff_inner
 
-@[tangent_differential] lemma SmoothAt.inner.differentialRule {f : X → E} (a : SmoothAt f x) (b : SmoothAt g x) (w : Ambient X) :
-    differential (fun y =>⟪f y, g y⟫_ℝ) x w =⟪f x, differential g x w⟫_ℝ+⟪differential f x w, g x⟫_ℝ := by
+@[tangent_differential] lemma SmoothAt.inner.differentialRule {f : X → E} (a : SmoothAt f x) (b
+  : SmoothAt g x) (w : Ambient X) :
+    differential (fun y =>⟪f y, g y⟫_ℝ) x w =⟪f x, differential g x w⟫_ℝ+⟪differential f x w,
+      g x⟫_ℝ := by
  have : Nonempty X := ⟨x⟩
- have e : ambientMap (fun y =>⟪f y, g y⟫_ℝ) = (fun y =>⟪ambientMap f y, ambientMap g y⟫_ℝ) := by rw[ambientMap_eq_comp, ambientMap_eq_comp f, ambientMap_eq_comp g]; rfl
- rw[differential, e, (a.hasFDerivAt_ambientMap.inner ℝ b.hasFDerivAt_ambientMap).fderiv, ambientMap_embed, ambientMap_embed]
+ have e : ambientMap (fun y =>⟪f y, g y⟫_ℝ) = (fun y =>⟪ambientMap f y, ambientMap g y⟫_ℝ)
+   := by rw[ambientMap_eq_comp, ambientMap_eq_comp f, ambientMap_eq_comp g]; rfl
+ rw[differential, e, (a.hasFDerivAt_ambientMap.inner ℝ b.hasFDerivAt_ambientMap).fderiv,
+   ambientMap_embed, ambientMap_embed]
  exact fderivInnerCLM_apply ℝ _ _
 
 @[fun_prop] lemma SmoothAt.norm_sq (a : SmoothAt g x) :
@@ -109,8 +116,10 @@ end Pow
 @[tangent_differential] lemma SmoothAt.norm'.differentialRule {z : E} (p : z ≠ 0) (w : E) :
     differential (fun y : E =>‖y‖) z w =⟪z, w⟫_ℝ/‖z‖ := by
  have q :‖z‖^2 ≠ 0 := by positivity
- rw [show (fun y : E =>‖y‖) = (fun y : E =>√(‖y‖^2)) from funext fun y => (Real.sqrt_sq (norm_nonneg y)).symm]
- erw [differential_apply_app (.norm_sq (.id z)) (.sqr q), SmoothAt.sqr.differentialRule q, SmoothAt.norm_sq.differentialRule (.id z), differential_apply_id, tangentProjection_apply_vector]
+ rw [show (fun y : E =>‖y‖) = (fun y : E =>√(‖y‖^2)) from funext fun y =>
+   (Real.sqrt_sq (norm_nonneg y)).symm]
+ erw [differential_apply_app (.norm_sq (.id z)) (.sqr q), SmoothAt.sqr.differentialRule q,
+   SmoothAt.norm_sq.differentialRule (.id z), differential_apply_id, tangentProjection_apply_vector]
  erw [Real.sqrt_sq (norm_nonneg _)]
  simp
  field_simp
@@ -121,4 +130,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

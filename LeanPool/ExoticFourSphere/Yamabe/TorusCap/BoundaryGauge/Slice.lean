@@ -16,8 +16,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.LinearMaps
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeGroupAd
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.Slice
 
-namespace OAI
-
 /-!
 # The boundary gauge slice
 
@@ -25,7 +23,7 @@ Uniqueness and infinitesimal kernel via the matrix gap, then transversality
 by compact perturbation and gauge fixing by implicit function theorem.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.TorusCap.BoundaryGauge.Slice
@@ -70,7 +68,8 @@ public theorem sliceRadius_pos (t : TorusAngles) : 0 < sliceRadius t :=
   (radius_ok t).1
 
 @[expose] public def smallTrace (t : TorusAngles) (u : TangentialTrace) : Prop :=
-  (∀ y, ‖u y - referenceTrace t y‖ < sliceRadius t) ∧ TangentialTrace.longitudinalProjection t (u - referenceTrace t) = 0
+  (∀ y, ‖u y - referenceTrace t y‖ < sliceRadius t) ∧ TangentialTrace.longitudinalProjection t
+    (u - referenceTrace t) = 0
 
 public theorem smallTrace_referenceTrace (t : TorusAngles) : smallTrace t (referenceTrace t) := by
   simp [smallTrace, sliceRadius_pos]
@@ -84,13 +83,15 @@ public theorem smallTrace.star (hu : smallTrace t u) {s : ℝ} (hs : s ∈ Set.I
     abel
   constructor
   · intro y
-    rw [← TangentialTrace.sub_apply, he, TangentialTrace.smul_apply, TangentialTrace.sub_apply, norm_smul, Real.norm_eq_abs,
+    rw [← TangentialTrace.sub_apply, he, TangentialTrace.smul_apply, TangentialTrace.sub_apply,
+      norm_smul, Real.norm_eq_abs,
       abs_of_nonneg hs.1]
     exact (mul_le_of_le_one_left (norm_nonneg _) hs.2).trans_lt (hu.1 y)
   · rw [he, map_smul, hu.2, smul_zero]
 
 public theorem smallTrace.eventually (hu : smallTrace t u) :
-    ∀ᶠ v in 𝓝 u, TangentialTrace.longitudinalProjection t (v - referenceTrace t) = 0 → smallTrace t v := by
+    ∀ᶠ v in 𝓝 u, TangentialTrace.longitudinalProjection t (v - referenceTrace t) = 0 →
+      smallTrace t v := by
   let f v := ‖TangentialTrace.toContinuous (v - referenceTrace t)‖
   have hf (v) : f v < sliceRadius t ↔ ∀ y, ‖v y - referenceTrace t y‖ < sliceRadius t := by
     simp only [f, ContinuousMap.norm_lt_iff_of_nonempty,
@@ -118,7 +119,8 @@ private theorem div_mat (t : TorusAngles) (w : TangentialTrace) (y : Tor3) :
   refine Finset.sum_congr rfl fun i _ => ?_
   unfold Matrix.D mat c nablaTangentialFiber
   rw [sliceDerivative_clm (smooth w), M_apply, M_apply, M_apply]
-  rw [TangentialFiber.a_add, Pi.add_apply, TangentialFiber.a_adjoint, ← GaugeGroup.lie_ad, map_add, act_ad]
+  rw [TangentialFiber.a_add, Pi.add_apply, TangentialFiber.a_adjoint, ← GaugeGroup.lie_ad,
+    map_add, act_ad]
 
 private theorem l_iff (t : TorusAngles) (w : TangentialTrace) :
     TangentialTrace.longitudinalProjection t w = 0 ↔ ∀ y, Matrix.div (c t) (mat w) y = 0 := by
@@ -189,7 +191,8 @@ private theorem D_velocity_reference (t : TorusAngles) (ξ : GaugeOrderTrace Gau
   abel
 
 private theorem ker_velocity (hu : smallTrace t u) (ξ : GaugeOrderTrace GaugeAlgebra) :
-    TangentialTrace.longitudinalProjection t (traceGaugeAction.velocity u ξ) = 0 ↔ traceGaugeAction.velocity (referenceTrace t) ξ = 0 := by
+    TangentialTrace.longitudinalProjection t (traceGaugeAction.velocity u ξ)
+      = 0 ↔ traceGaugeAction.velocity (referenceTrace t) ξ = 0 := by
   have hQ : Smooth 1 (Spinor.act ∘ ξ.eval) := (smooth_hi ξ).clm Spinor.act
   rw [key hu hu _ hQ (velocity_formula u ξ)]
   simp_rw [D_velocity_reference]
@@ -208,17 +211,21 @@ private theorem ker_velocity (hu : smallTrace t u) (ξ : GaugeOrderTrace GaugeAl
     simp [h, mat]
 
 private theorem surjective_reference (t : TorusAngles) :
-    Function.Surjective (TangentialTrace.longitudinalProjection t ∘L traceGaugeAction.velocity (referenceTrace t)) := by
+    Function.Surjective (TangentialTrace.longitudinalProjection t ∘L traceGaugeAction.velocity
+      (referenceTrace t)) := by
   intro y
   -- gradient onto longitudinal
-  obtain ⟨ξ, hξ⟩ := (TangentialTrace.projection_longitudinal_eq_self_iff t (TangentialTrace.ofL t y)).mp
+  obtain ⟨ξ, hξ⟩ := (TangentialTrace.projection_longitudinal_eq_self_iff t (TangentialTrace.ofL
+    t y)).mp
     (TangentialTrace.projection_coe_self t .longitudinal y)
   refine ⟨-ξ, ?_⟩
-  rw [ContinuousLinearMap.comp_apply, map_neg, velocity_referenceTrace, hξ, neg_neg, TangentialTrace.l_ofL]
+  rw [ContinuousLinearMap.comp_apply, map_neg, velocity_referenceTrace, hξ, neg_neg,
+    TangentialTrace.l_ofL]
 
 public theorem smallTrace.transverse (hu : smallTrace t u) :
     Function.Surjective (TangentialTrace.longitudinalProjection t ∘L traceGaugeAction.velocity u) ∧
-    ∀ ξ, TangentialTrace.longitudinalProjection t (traceGaugeAction.velocity u ξ) = 0 ↔ traceGaugeAction.velocity (referenceTrace t) ξ = 0 := by
+    ∀ ξ, TangentialTrace.longitudinalProjection t (traceGaugeAction.velocity u ξ)
+      = 0 ↔ traceGaugeAction.velocity (referenceTrace t) ξ = 0 := by
   refine ⟨surjective_perturb (surjective_reference t) ?_ ?_, ker_velocity hu⟩
   · rw [← ContinuousLinearMap.comp_sub]
     exact (traceGaugeAction.compact_velocity_sub traceGaugeAction_good _ _).clm_comp _
@@ -229,7 +236,8 @@ public theorem smallTrace.fixGauge (hu : smallTrace t u) :
     ∃ f : TangentialTrace → BoundaryGauges, ContinuousAt f u ∧ f u = 1 ∧
       ∀ᶠ v in 𝓝 u, smallTrace t (traceGaugeAction.act (f v) v) := by
   obtain ⟨s, hs⟩ := split hu.transverse.1
-  obtain ⟨f, hf, hf1, he⟩ := traceGaugeAction.exists_gauge u (TangentialTrace.longitudinalProjection t) s
+  obtain ⟨f, hf, hf1, he⟩ := traceGaugeAction.exists_gauge u
+    (TangentialTrace.longitudinalProjection t) s
     (ContinuousLinearMap.ext hs)
   refine ⟨f, hf.continuousAt, hf1, ?_⟩
   have ht : Tendsto (fun v => traceGaugeAction.act (f v) v) (𝓝 u) (𝓝 u) := by
@@ -242,13 +250,12 @@ public theorem smallTrace.fixGauge (hu : smallTrace t u) :
 end Yamabe.TorusCap.BoundaryGauge.Slice
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Small Coulomb slice at fixed axial center, for the closed/transmission comparison. -/
 
-set_option autoImplicit false
 
 public noncomputable section
 namespace Yamabe.TorusCap
@@ -261,7 +268,8 @@ theorem sliceRadius_pos (t : TorusAngles) : 0 < sliceRadius t :=
 
 /-- The small Coulomb slice. -/
 @[expose] def smallTrace (t : TorusAngles) (u : TangentialTrace) : Prop :=
-  (∀ y, ‖u y - referenceTrace t y‖ < sliceRadius t) ∧ TangentialTrace.longitudinalProjection t (u - referenceTrace t) = 0
+  (∀ y, ‖u y - referenceTrace t y‖ < sliceRadius t) ∧ TangentialTrace.longitudinalProjection t
+    (u - referenceTrace t) = 0
 
 theorem smallTrace_referenceTrace (t : TorusAngles) : smallTrace t (referenceTrace t) :=
   BoundaryGauge.Slice.smallTrace_referenceTrace t
@@ -275,7 +283,8 @@ theorem star (hu : smallTrace t u) {s : ℝ} (hs : s ∈ Set.Icc (0:ℝ) 1) :
   BoundaryGauge.Slice.smallTrace.star hu hs
 
 theorem eventually (hu : smallTrace t u) :
-    ∀ᶠ v in 𝓝 u, TangentialTrace.longitudinalProjection t (v - referenceTrace t) = 0 → smallTrace t v :=
+    ∀ᶠ v in 𝓝 u, TangentialTrace.longitudinalProjection t (v - referenceTrace t) = 0 →
+      smallTrace t v :=
   BoundaryGauge.Slice.smallTrace.eventually hu
 
 /-- The small Coulomb slice determines gauge uniquely up to the
@@ -288,7 +297,8 @@ theorem unique (hu : smallTrace t u) (g : BoundaryGauges)
 /-- Transversality of the slice to gauge orbits, with precise kernel. -/
 theorem transverse (hu : smallTrace t u) :
     Function.Surjective (TangentialTrace.longitudinalProjection t ∘L traceGaugeAction.velocity u) ∧
-    ∀ ξ, TangentialTrace.longitudinalProjection t (traceGaugeAction.velocity u ξ) = 0 ↔ traceGaugeAction.velocity (referenceTrace t) ξ = 0 :=
+    ∀ ξ, TangentialTrace.longitudinalProjection t (traceGaugeAction.velocity u ξ)
+      = 0 ↔ traceGaugeAction.velocity (referenceTrace t) ξ = 0 :=
   BoundaryGauge.Slice.smallTrace.transverse hu
 
 theorem fixGauge (hu : smallTrace t u) :
@@ -302,4 +312,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

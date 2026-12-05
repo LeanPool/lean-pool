@@ -9,14 +9,13 @@ public import LeanPool.ExoticFourSphere.GeometricTopology.CircleHomeomorphism.Is
 public import LeanPool.ExoticFourSphere.GeometricTopology.SquareCircle.Angles
 public import LeanPool.ExoticFourSphere.GeometricTopology.TorusCompression.Reduction
 
-namespace OAI
+/-! The two horizontal edges of the square give complementary angle parametrizations. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! The two horizontal edges of the square give complementary angle parametrizations. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace GeometricTopology
 
@@ -27,7 +26,8 @@ local notation "J" => Icc (0:ℝ) 1
 def horizontalCoord (y : SquareBoundary) : ℝ := (circlePoint y).1
 def verticalCoord (y : SquareBoundary) : ℝ := (circlePoint y).2
 
-@[fun_prop] lemma continuous_horizontalCoord : Continuous horizontalCoord := continuous_circlePoint.fst
+@[fun_prop] lemma continuous_horizontalCoord : Continuous horizontalCoord :=
+  continuous_circlePoint.fst
 @[fun_prop] lemma continuous_verticalCoord : Continuous verticalCoord := continuous_circlePoint.snd
 
 def LowerEdgeAngle (y t : SquareBoundary) : Prop :=
@@ -40,7 +40,8 @@ variable {s a b : ℝ}
 -- tilt warp
 def compressAngle (a b s : ℝ) :=
   a + (b-a)*edgeParameter 0 s + (a+1-b)*edgeParameter 2 s
-@[fun_prop] lemma continuous_compressAngle (a b) : Continuous (compressAngle a b) := by unfold compressAngle edgeParameter; fun_prop
+@[fun_prop] lemma continuous_compressAngle (a b) : Continuous (compressAngle a b)
+  := by unfold compressAngle edgeParameter; fun_prop
 @[simp] lemma compressAngle_zero (a b) : compressAngle a b 0 = a := by
  rw [compressAngle, edgeParameter_of_le (by norm_num), edgeParameter_of_le (by norm_num)]; ring
 @[simp] lemma compressAngle_one (a b) : compressAngle a b 1 = a+1 := by
@@ -54,18 +55,22 @@ lemma endpoints_eq (p : unitInterval) (a b) : circleAt (interpolate p (compressA
  simp only [compressAngle_zero, compressAngle_one, add_zero, interpolate_diag]
  exact congrArg Prod.snd (periodic_coreAt a).symm
 
-@[fun_prop] lemma continuous_compressionFamily (a b) : Continuous (uncurry (compressionFamily a b)) :=
-  periodicCurve_squarePath.push_family (m := fun p s => circleAt (interpolate p (compressAngle a b s) (a+s))) (fun p => endpoints_eq p a b)
+@[fun_prop] lemma continuous_compressionFamily (a b) : Continuous (uncurry (compressionFamily a
+  b)) :=
+  periodicCurve_squarePath.push_family (m := fun p s => circleAt (interpolate p (compressAngle a
+    b s) (a+s))) (fun p => endpoints_eq p a b)
     (Continuous.continuousOn (by unfold uncurry interpolate; fun_prop))
 lemma compression_zero_apply (a b) (i : s ∈ J) : compressionFamily a b 0
     (squarePath s) = circleAt (compressAngle a b s) := by
- rw[compressionFamily, periodicCurve_squarePath.push_apply _ (endpoints_eq 0 a b) i, interpolate_none]
+ rw[compressionFamily, periodicCurve_squarePath.push_apply _ (endpoints_eq 0 a b) i,
+   interpolate_none]
 
 lemma monotone_compressAngle (u : a<b) (v : b<a+1) : Monotone (compressAngle a b) := by
  intro s t k
  unfold compressAngle
  exact add_le_add
-    (add_le_add_right (mul_le_mul_of_nonneg_left (monotone_edgeParameter _ k) (sub_nonneg.mpr u.le)) _)
+    (add_le_add_right (mul_le_mul_of_nonneg_left (monotone_edgeParameter _ k) (sub_nonneg.mpr
+      u.le)) _)
     (mul_le_mul_of_nonneg_left (monotone_edgeParameter _ k) (sub_nonneg.mpr v.le))
 
 lemma exists_homeomorph_of_pos (u : a<b) (v : b<a+1) (p : unitInterval) (i : 0<p.val) :
@@ -76,7 +81,8 @@ lemma exists_homeomorph_of_pos (u : a<b) (v : b<a+1) (p : unitInterval) (i : 0<p
       by simp⟩
  exact ⟨ periodicCurve_squarePath.homeomorphOfParametrizations h.periodicCurve_squareBoundary, rfl⟩
 
-lemma compressAngle_half (r) : compressAngle 0 (1/2) r = (edgeParameter 0 r+edgeParameter 2 r)/2 := by
+lemma compressAngle_half (r) : compressAngle 0 (1/2) r = (edgeParameter 0 r+edgeParameter 2 r)/2
+  := by
  rw [compressAngle]; ring
 lemma horizontalCoord_of_angle (y : SquareBoundary) (l : s ∈ J)
     (e : compressionFamily 0 (1/2) 0 y = circleAt s) : horizontalCoord y = 4*min s (1-s)-1 := by
@@ -85,7 +91,8 @@ lemma horizontalCoord_of_angle (y : SquareBoundary) (l : s ∈ J)
  have l0 := clamp_mem (4*r-0)
  have l1 := clamp_mem (4*r-2)
  rw[mem_Icc,←edgeParameter] at l0 l1
- have x := (increasingLift_add 0).periodicCurve_squareBoundary.eq_iff (s := compressAngle 0 (1/2) r) (t := s)
+ have x := (increasingLift_add 0).periodicCurve_squareBoundary.eq_iff (s :=
+   compressAngle 0 (1/2) r) (t := s)
      (by rw [compressAngle_half]; constructor<;>linarith) l
  rw[zero_add, zero_add, compressAngle_half] at x; rw[compressAngle_half] at e
  replace e := x.mp e
@@ -103,7 +110,8 @@ lemma horizontalCoord_of_angle (y : SquareBoundary) (l : s ∈ J)
  rw[min_eq_right h]; grind
 
 variable {q y : SquareBoundary}
-lemma circleAt_add_one (r : ℝ) : circleAt (r+1) = circleAt r := congrArg Prod.snd (periodic_coreAt r)
+lemma circleAt_add_one (r : ℝ) : circleAt (r+1) = circleAt r := congrArg Prod.snd
+  (periodic_coreAt r)
 lemma upperParameter_of_lowerEdge {r : ℝ} (i : r ∈ J) (d : LowerEdgeAngle y (squarePath r)) :
     edgeParameter 2 r = 1 ∨ edgeParameter 2 r = 0 := by
  rcases le_or_gt (2+1) (4*r) with h|h
@@ -137,7 +145,8 @@ lemma compressed_lowerEdge (a b) (l : s ∈ J) (e : compressionFamily 0 (1/2) 0 
  rw [compression_zero_apply _ _ i, compressAngle, oscillatingProfile]
  have j : 2*min s (1-s) = edgeParameter 0 r-edgeParameter 2 r := by
    have m := d.1
-   rw [horizontalCoord_of_angle _ l e, horizontalCoord, squarePath_apply i, squareCoordinates, edgeDifference, zero_add] at m
+   rw [horizontalCoord_of_angle _ l e, horizontalCoord, squarePath_apply i, squareCoordinates,
+     edgeDifference, zero_add] at m
    dsimp only at m; linarith
  rw [(show ∀ x : ℝ, 2*x*min s (1-s) = x*(2*min s (1-s)) from fun _ => by ring), j]
  rcases upperParameter_of_lowerEdge i d with h | h
@@ -151,7 +160,8 @@ lemma compressed_upperEdge (a b) (l : s ∈ J) (e : compressionFamily 0 (1/2) 0 
  rw[compression_zero_apply _ _ i, compressAngle, oscillatingProfile]
  have j : 2*min s (1-s) = 1-(edgeParameter 0 r-edgeParameter 2 r) := by
    have m := d.1
-   rw [horizontalCoord_of_angle _ l e, horizontalCoord, squarePath_apply i, squareCoordinates, edgeDifference, zero_add] at m
+   rw [horizontalCoord_of_angle _ l e, horizontalCoord, squarePath_apply i, squareCoordinates,
+     edgeDifference, zero_add] at m
    dsimp only at m; linarith
  rw [(show ∀ x : ℝ, 2*x*min s (1-s) = x*(2*min s (1-s)) from fun _ => by ring), j]
  rcases lowerParameter_of_upperEdge i d with h | h
@@ -187,7 +197,8 @@ theorem uniform_approximation {R:SquareBoundary×SquareBoundary→Prop}{x b':ℝ
       compressionFamily 0 (1/2) p z.1.1 = circleAt z.2.val →
          dist (compressionFamily a b p z.1.2) (circleAt (oscillatingProfile x b' z.2.val))< ε := by
 
- let A : Set (unitInterval×((SquareBoundary×SquareBoundary)×unitInterval)) := {z|R z.2.1 ∧ compressionFamily 0 (1/2) z.1 z.2.1.1 = circleAt z.2.2.val}
+ let A : Set (unitInterval×((SquareBoundary×SquareBoundary)×unitInterval)) := {z|R z.2.1 ∧
+   compressionFamily 0 (1/2) z.1 z.2.1.1 = circleAt z.2.2.val}
 
  have c : IsClosed A := by
    dsimp only [A]
@@ -196,7 +207,8 @@ theorem uniform_approximation {R:SquareBoundary×SquareBoundary→Prop}{x b':ℝ
    exact isClosed_eq (by fun_prop)
      (by fun_prop)
 
- let B : Set (unitInterval×((SquareBoundary×SquareBoundary)×unitInterval)) := {z|dist (compressionFamily a b z.1 z.2.1.2) (circleAt (oscillatingProfile x b' z.2.2.val)) < ε}
+ let B : Set (unitInterval×((SquareBoundary×SquareBoundary)×unitInterval)) :=
+   {z|dist (compressionFamily a b z.1 z.2.1.2) (circleAt (oscillatingProfile x b' z.2.2.val)) < ε}
  have d : IsOpen B := isOpen_lt (by unfold oscillatingProfile; fun_prop) continuous_const
  have w:∀ᶠ p in 𝓝 (0:unitInterval), ∀k∈univ, (p,k)∈ Aᶜ∪B:=by
    apply isCompact_univ.eventually_uniform_on_compact
@@ -212,10 +224,14 @@ def AngleControl (a b ε : ℝ) (Q : SquareBoundary → SquareBoundary → Prop)
     ∀ (t y : SquareBoundary) (r : ℝ), Q y t → r ∈ J → child y = circleAt r →
        dist (clock t) (circleAt (oscillatingProfile a b r)) < ε
 lemma exists_angleControl (u : a<b) (w : b<a+1) {ε : ℝ} (e : 0<ε) :
-   ∃ clock child, AngleControl a b ε LowerEdgeAngle clock child ∧ AngleControl b (a+1) ε UpperEdgeAngle clock child := by
- have v := (uniform_approximation (R := fun z => LowerEdgeAngle z.1 z.2) isClosed_lowerEdgeAngle (fun _ _ r h j => compressed_lowerEdge a b r.prop h j) e).and
-   (uniform_approximation (R := fun z => UpperEdgeAngle z.1 z.2) isClosed_upperEdgeAngle (fun _ _ r h j => compressed_upperEdge a b r.prop h j) e)
- have : NeBot (𝓝[>] (0 : unitInterval)) := nhdsGT_neBot_of_exists_gt ⟨1, show (0 : ℝ)<1 from zero_lt_one⟩
+   ∃ clock child, AngleControl a b ε LowerEdgeAngle clock child ∧
+     AngleControl b (a+1) ε UpperEdgeAngle clock child := by
+ have v := (uniform_approximation (R := fun z => LowerEdgeAngle z.1 z.2) isClosed_lowerEdgeAngle
+   (fun _ _ r h j => compressed_lowerEdge a b r.prop h j) e).and
+   (uniform_approximation (R := fun z => UpperEdgeAngle z.1 z.2) isClosed_upperEdgeAngle (fun _
+     _ r h j => compressed_upperEdge a b r.prop h j) e)
+ have : NeBot (𝓝[>] (0 : unitInterval)) := nhdsGT_neBot_of_exists_gt ⟨1, show (0
+   : ℝ)<1 from zero_lt_one⟩
  obtain ⟨p, i, j, k⟩ := ((frequently_gt_nhds (0 : unitInterval)).and_eventually v).exists
  obtain ⟨c, l⟩ := exists_homeomorph_of_pos u w p i
  obtain ⟨d, m⟩ := exists_homeomorph_of_pos (a := 0) (b := 1/2) (by norm_num) (by norm_num) p i
@@ -240,11 +256,14 @@ def negateVertical (w : SquareBoundary) : SquareBoundary :=
 def horizontalReflection : CircleHomeomorphism :=
  let k : Continuous negateHorizontal := by
     unfold negateHorizontal mkPoint; fun_prop
- let u : LeftInverse negateHorizontal negateHorizontal := fun z => injective_circlePoint (show (- -horizontalCoord z, verticalCoord z) = _ from Prod.ext (neg_neg _) rfl)
+ let u : LeftInverse negateHorizontal negateHorizontal := fun z =>
+   injective_circlePoint (show (- -horizontalCoord z, verticalCoord z)
+   = _ from Prod.ext (neg_neg _) rfl)
  ⟨⟨negateHorizontal, negateHorizontal, u, u⟩, k, k⟩
 def verticalReflection : CircleHomeomorphism :=
  let k : Continuous negateVertical := by unfold negateVertical mkPoint; fun_prop
- let u : LeftInverse negateVertical negateVertical := fun z => injective_circlePoint (show (horizontalCoord z,- -verticalCoord z) = _ from Prod.ext rfl (neg_neg _))
+ let u : LeftInverse negateVertical negateVertical := fun z => injective_circlePoint (show
+   (horizontalCoord z,- -verticalCoord z) = _ from Prod.ext rfl (neg_neg _))
  ⟨⟨negateVertical, negateVertical, u, u⟩, k, k⟩
 
 def east := mkPoint 1 0 (by simp)
@@ -256,7 +275,8 @@ lemma isReflection_horizontal : Reflection horizontalReflection :=
     horizontalReflection.symm_apply_apply⟩
 lemma isReflection_vertical : Reflection verticalReflection :=
     ⟨⟨east, injective_circlePoint (Prod.ext rfl (neg_zero))⟩,
-    ⟨south, fun j => (by norm_num : (1 : ℝ) ≠ -1) ((neg_neg (1 : ℝ)).symm.trans (congrArg verticalCoord j))⟩,
+    ⟨south, fun j => (by norm_num : (1 : ℝ) ≠ -1) ((neg_neg (1 : ℝ)).symm.trans (congrArg
+      verticalCoord j))⟩,
     verticalReflection.symm_apply_apply⟩
 
 lemma lowerEdge_horizontalReflection (d : LowerEdgeAngle y q) : LowerEdgeAngle
@@ -275,19 +295,23 @@ lemma lowerEdge_verticalReflection (d : LowerEdgeAngle y q) : LowerEdgeAngle
 lemma upperEdge_verticalReflection (d : UpperEdgeAngle y q) : UpperEdgeAngle
     (verticalReflection y) q := d
 
-theorem exists_angleControl_joined (u : a<b) (w : b<a+1) {ε : ℝ} (e : 0<ε) (M : CircleHomeomorphism) :
+theorem exists_angleControl_joined (u : a<b) (w : b<a+1) {ε : ℝ} (e : 0<ε) (M
+  : CircleHomeomorphism) :
   ∃ clock, Joined clock M ∧ ∀ p : CircleHomeomorphism, ∃ child, Joined child p ∧
-      AngleControl a b ε LowerEdgeAngle clock child ∧ AngleControl b (a+1) ε UpperEdgeAngle clock child := by
+      AngleControl a b ε LowerEdgeAngle clock child ∧ AngleControl b (a+1) ε UpperEdgeAngle
+        clock child := by
  obtain ⟨c, y, r, l⟩ := exists_angleControl u w e
  have z : ∃ clock child, Joined clock M ∧
-      AngleControl a b ε LowerEdgeAngle clock child ∧ AngleControl b (a+1) ε UpperEdgeAngle clock child :=
+      AngleControl a b ε LowerEdgeAngle clock child ∧ AngleControl b (a+1) ε UpperEdgeAngle
+        clock child :=
    (either_joined isReflection_horizontal c M).elim (fun h => ⟨_, _, h, r, l⟩)
       (fun h => ⟨_, horizontalReflection.trans y, h,
          fun _ _ _ g => r _ _ _ (lowerEdge_horizontalReflection g),
          fun _ _ _ g => l _ _ _ (upperEdge_horizontalReflection g)⟩)
  obtain ⟨a, b, t, s, u⟩ := z
  exact ⟨_, t, fun p => (either_joined isReflection_vertical b p).elim (fun d => ⟨_, d, s, u⟩)
-     (fun h => ⟨_, h, fun _ _ _ j => s _ _ _ (lowerEdge_verticalReflection j), fun _ _ _ j => u _ _ _ (upperEdge_verticalReflection j)⟩)⟩
+     (fun h => ⟨_, h, fun _ _ _ j => s _ _ _ (lowerEdge_verticalReflection j), fun _ _ _ j =>
+       u _ _ _ (upperEdge_verticalReflection j)⟩)⟩
 
 end AngleCompression
 
@@ -297,4 +321,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

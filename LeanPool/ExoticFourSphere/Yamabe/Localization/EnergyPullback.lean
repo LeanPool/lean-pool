@@ -13,13 +13,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.EquationPullback
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.ConfigurationPullback
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigRegularity
 
-namespace OAI
-
 /-!
 Small energy bounds transfer to embedded charts.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.Localization.Seam.Frontier
@@ -29,7 +27,8 @@ open scoped Yamabe.NormedInstances
 venues X E
 venues Y F
 
-variable {q : Equation X} {B : Bundle X SpinGaugeGroup} {C : Bundle Y SpinGaugeGroup} {z : Configuration X}
+variable {q : Equation X} {B : Bundle X SpinGaugeGroup} {C : Bundle Y SpinGaugeGroup} {z
+  : Configuration X}
     (bundle : B.Regular ⊤) (bundle' : C.Regular ⊤)
     (smooth : B.SmoothConfig ⊤ z)
     {f : Y → X} (hf : Smooth ⊤ f) (hi : ∀ y, (diff f y).IsInvertible)
@@ -40,7 +39,8 @@ include bundle bundle' smooth hf hi hk
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y]
-    [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] [FiniteDimensional ℝ E] [FiniteDimensional ℝ
+    [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] [FiniteDimensional ℝ E]
+      [FiniteDimensional ℝ
     F] in
 theorem pull_mag (a : DensityComponent) (y : Y) :
     let q' := (q.pull f).frame (B.pull f).rotationBundle C.rotationBundle (SpinGaugeGroup.rot ∘ k)
@@ -86,4 +86,4 @@ end Yamabe.Localization.Seam.Frontier
 
 end
 
-end OAI
+end ExoticFourSphere

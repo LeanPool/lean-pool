@@ -10,16 +10,17 @@ public import LeanPool.ExoticFourSphere.GeometricTopology.TorusEmbedding.Angular
 
 /-! Moving the point at infinity by a homeomorphism fixed on a prescribed region. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles.CommonExterior
-open GeometricTopology.InvarianceOfDomain Point GeometricTopology.TorusSubdivision GeometricTopology.TorusSubdivision.InitialBand
-open GeometricTopology.TorusEmbedding (TorusParametrization compactify isOpenEmbedding_compactify squareCoordinates ComplexPlanePair)
+open GeometricTopology.InvarianceOfDomain Point GeometricTopology.TorusSubdivision
+  GeometricTopology.TorusSubdivision.InitialBand
+open GeometricTopology.TorusEmbedding (TorusParametrization compactify
+  isOpenEmbedding_compactify squareCoordinates ComplexPlanePair)
 open scoped GeometricTopology.TorusSubdivision GeometricTopology.InvarianceOfDomain.Point OnePoint
 
 lemma preconnected_radial {D : Set ℝ} (d : IsPreconnected D) :
@@ -49,11 +50,16 @@ lemma preconnected_preimage : IsPreconnected (compactify ⁻¹' excludedSet) := 
  let W (r : ℝ) := {x : ℂ | ‖x‖>r}
  have v (r) : IsPreconnected (W r) := preconnected_radial isPreconnected_Ioi
  have q : compactify ⁻¹' excludedSet =
-      (W (5/2) ×ˢ univ ∪ univ ×ˢ W GeometricTopology.TorusSubdivision.innerRadius) ∪ ball 0 (5/4) ×ˢ W (1/2) := by
+      (W (5/2) ×ˢ univ ∪ univ ×ˢ W GeometricTopology.TorusSubdivision.innerRadius) ∪ ball 0
+        (5/4) ×ˢ W (1/2) := by
    ext ⟨x, y⟩
-   simp only [excludedSet, mem_preimage, mem_compl_iff, mem_union, compactify, Rect.mem_closed, ProtectedRegion.protectedSubset, mem_strip,
-      show (⇑GeometricTopology.TorusEmbedding.squareCoordinates) = Prod.map ⇑GeometricTopology.TorusEmbedding.squareHomeomorph ⇑GeometricTopology.TorusEmbedding.squareHomeomorph from rfl, Prod.map_fst, Prod.map_snd,
-      GeometricTopology.TorusEmbedding.norm_meter, mem_prod, mem_univ, true_and, and_true, W, mem_ofPred_eq,
+   simp only [excludedSet, mem_preimage, mem_compl_iff, mem_union, compactify, Rect.mem_closed,
+     ProtectedRegion.protectedSubset, mem_strip,
+      show (⇑GeometricTopology.TorusEmbedding.squareCoordinates)
+        = Prod.map ⇑GeometricTopology.TorusEmbedding.squareHomeomorph
+        ⇑GeometricTopology.TorusEmbedding.squareHomeomorph from rfl, Prod.map_fst, Prod.map_snd,
+      GeometricTopology.TorusEmbedding.norm_meter, mem_prod, mem_univ, true_and, and_true, W,
+        mem_ofPred_eq,
       mem_ball_zero_iff]
    unfold GeometricTopology.TorusSubdivision.innerRadius
    push Not
@@ -61,7 +67,9 @@ lemma preconnected_preimage : IsPreconnected (compactify ⁻¹' excludedSet) := 
  rw[q]
 
  have h :‖(3 : ℂ)‖= 3 := by norm_num
- have a : 3 ∈ W GeometricTopology.TorusSubdivision.innerRadius := show ‖(3 : ℂ)‖>GeometricTopology.TorusSubdivision.innerRadius by rw[h]; norm_num[GeometricTopology.TorusSubdivision.innerRadius]
+ have a : 3 ∈ W GeometricTopology.TorusSubdivision.innerRadius := show ‖(3
+   : ℂ)‖>GeometricTopology.TorusSubdivision.innerRadius by rw[h];
+   norm_num[GeometricTopology.TorusSubdivision.innerRadius]
  have b : 3 ∈ W (5/2) := show ‖(3 : ℂ)‖>5/2 by rw[h]; norm_num
  have c : 3 ∈ W (1/2) := show ‖(3 : ℂ)‖>1/2 by rw[h]; norm_num
  exact .union (0, 3) (Or.inr ⟨trivial, a⟩) ⟨mem_ball_self (by norm_num), c⟩
@@ -93,7 +101,8 @@ lemma move_infinity (x:CompactifiedSpace) (n:x∈excludedSet):
     exact ⟨_, (congr_arg _ e).trans (earth_earth _)⟩
 
  let g := inversionHomeomorph PlaneProduct ∘ point
- have i : IsOpenEmbedding g := (inversionHomeomorph _).isOpenEmbedding.comp OnePoint.isOpenEmbedding_coe
+ have i : IsOpenEmbedding g := (inversionHomeomorph _).isOpenEmbedding.comp
+   OnePoint.isOpenEmbedding_coe
  have w := isOpen_exterior.preimage i.continuous
  have c : IsPreconnected (g ⁻¹' excludedSet) :=
    i.toIsEmbedding.toIsInducing.isPreconnected_image.mp (by
@@ -101,9 +110,12 @@ lemma move_infinity (x:CompactifiedSpace) (n:x∈excludedSet):
 
  obtain ⟨y, y'⟩ := r n
  obtain ⟨d, l, h⟩ := isAmbientIsotopyEnd_point c (w.mem_nhdsSet.mpr Subset.rfl)
-   (show 0 ∈ g ⁻¹' excludedSet from show inversionHomeomorph PlaneProduct (point 0) ∈ excludedSet from far_earth (E := PlaneProduct) ▸ far_excludedSet)
-   (show y ∈ g ⁻¹' excludedSet from show (inversionHomeomorph PlaneProduct ∘ point) y ∈ excludedSet from y' ▸ n)
- let f := (inversionHomeomorph PlaneProduct).trans (d.onePointCongr.trans (inversionHomeomorph PlaneProduct))
+   (show 0 ∈ g ⁻¹' excludedSet from show inversionHomeomorph PlaneProduct (point 0) ∈
+     excludedSet from far_earth (E := PlaneProduct) ▸ far_excludedSet)
+   (show y ∈ g ⁻¹' excludedSet from show (inversionHomeomorph PlaneProduct ∘ point) y ∈
+     excludedSet from y' ▸ n)
+ let f := (inversionHomeomorph PlaneProduct).trans (d.onePointCongr.trans (inversionHomeomorph
+   PlaneProduct))
 
  have s (z) : f (g z) = g (d z) := by
     unfold f g
@@ -114,7 +126,8 @@ lemma move_infinity (x:CompactifiedSpace) (n:x∈excludedSet):
  intro z m
  by_cases d': inversionHomeomorph PlaneProduct z =∞
  · change inversionHomeomorph _ (d.onePointCongr (inversionHomeomorph PlaneProduct z)) = z
-   exact (congr_arg _ (show d.onePointCongr _ = inversionHomeomorph PlaneProduct z from by rw[d']; rfl)).trans (earth_earth z)
+   exact (congr_arg _ (show d.onePointCongr _ = inversionHomeomorph PlaneProduct z from by
+     rw[d']; rfl)).trans (earth_earth z)
 
  obtain ⟨p, j⟩ := OnePoint.ne_infty_iff_exists.mp d'
  have e : g p = z := (congr_arg _ j).trans (earth_earth _)
@@ -124,12 +137,14 @@ lemma move_infinity (x:CompactifiedSpace) (n:x∈excludedSet):
 lemma mem_range_iff {z : CompactifiedSpace} : z ∈ range compactify ↔ z ≠∞ :=
  ⟨by rintro ⟨_, rfl⟩; exact OnePoint.coe_ne_infty _,
   fun m => let ⟨x, d⟩ := OnePoint.ne_infty_iff_exists.mp m
-         ⟨squareCoordinates.symm x, (congr_arg point (squareCoordinates.apply_symm_apply x)).trans d⟩⟩
+         ⟨squareCoordinates.symm x, (congr_arg point (squareCoordinates.apply_symm_apply
+           x)).trans d⟩⟩
 
 lemma exists_chart_fixing_reserved_set
     {f : AttachingRegion → Prop} {H : AttachingRegion} {U : Set ComplexPlanePair}
     (a : ProtectedRegion H (compactify '' U)) (c : f H) (q : Refinable f) :
-    ∃e:ComplexPlanePair ≃ₜ ComplexPlanePair, EqOn e id (compactify ⁻¹' ProtectedRegion.protectedSubset) ∧
+    ∃e:ComplexPlanePair ≃ₜ ComplexPlanePair, EqOn e id (compactify ⁻¹'
+      ProtectedRegion.protectedSubset) ∧
        MapsTo e (compactify ⁻¹' Rect.closed (3/2) (1/2)) U := by
  obtain ⟨g, i, v⟩ := a.exists_relative_homeomorph c q
  have w : g.symm ∞ ∈ excludedSet := by
@@ -144,14 +159,16 @@ lemma exists_chart_fixing_reserved_set
  let j := d.trans g
  have n : j ∞=∞ := by simp [j, u]
  have E : j '' range compactify = range compactify := by
-   simp only [show range compactify = {∞}ᶜ from Set.ext fun _ => mem_range_iff, Homeomorph.image_compl, image_singleton, n]
+   simp only [show range compactify = {∞}ᶜ from Set.ext fun _ => mem_range_iff,
+     Homeomorph.image_compl, image_singleton, n]
 
  let t := isOpenEmbedding_compactify.toIsEmbedding.toHomeomorph
  let e := t.trans (((j.image (range compactify)).trans (Homeomorph.setCongr E)).trans t.symm)
  have s (x) : compactify (e x) = j (compactify x) := congr_arg Subtype.val (t.apply_symm_apply _)
 
  refine ⟨e, fun x k => isOpenEmbedding_compactify.injective ((s _).trans
-    ((congr_arg g (F (show compactify x ∈ excludedSetᶜ by rw[excludedSet, compl_compl]; exact Or.inr k))).trans (i k))), fun x k =>?_⟩
+    ((congr_arg g (F (show compactify x ∈ excludedSetᶜ by rw[excludedSet,
+      compl_compl]; exact Or.inr k))).trans (i k))), fun x k =>?_⟩
  have z := v k
  apply (isOpenEmbedding_compactify.injective.mem_set_image (s := U)).mp
  rw[s, show ∀ x, j x = g (d x) from fun _ => rfl, F
@@ -164,4 +181,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,14 +7,14 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.Cochains
 import Mathlib.Tactic.Abel
 
-namespace OAI
-
 /-!
 # Prism homotopy
 We give the elementary prism operator and its laws for raw Alexander-Spanier
 cochains (functions on all nonempty strings). The operator is normalized to
 vanish for equal endpoint maps.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Cohomology.AlexanderSpanier.TupleCochain
 
@@ -33,7 +33,8 @@ private def kAux (f g : X → Y) (a : TupleCochain Y) : TupleCochain X := ⟨pri
     (kAux f g a).run x [] = (prepend (f x) a).run (g x) [] := rfl
 
 @[simp] private lemma S_kAux (f g : X → Y) (a x) :
-    prepend x (kAux f g a) = pull g (prepend (g x) (prepend (f x) a)) - kAux f g (prepend (f x) a) := rfl
+    prepend x (kAux f g a) = pull g (prepend (g x) (prepend (f x) a)) - kAux f g (prepend (f x)
+      a) := rfl
 
 private def k (f g : X → Y) : TupleCochain Y →ₗ[ℚ] TupleCochain X where
   toFun := kAux f g
@@ -123,4 +124,4 @@ end
 end
 end Yamabe.Cohomology.AlexanderSpanier.TupleCochain
 
-end OAI
+end ExoticFourSphere

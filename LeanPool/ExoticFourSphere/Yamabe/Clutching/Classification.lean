@@ -11,9 +11,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Clutching.ChargeLattice
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.InducedOrientation
 import LeanPool.ExoticFourSphere.Yamabe.Clutching.SpecialSectors
 
-namespace OAI
+/-!
+# Clutching: Classification
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 public section
 
@@ -65,18 +68,21 @@ variable (r : RoundGeometry P)
 omit [CompactSpace X] [Boundaryless X] [MeasurableSpace X] [BorelSpace X] in
 theorem exists_canonical (hB : B.Regular ⊤) (hrot : B.rotationBundle = P) :
     ∃ n g, B.Gauge (r.canonical n) ⊤ g := by
-  obtain ⟨n, h⟩ := Classification.tagged (Classification.radialChart r) r.spin_good hB (Classification.rot r hrot)
+  obtain ⟨n, h⟩ := Classification.tagged (Classification.radialChart r) r.spin_good hB
+    (Classification.rot r hrot)
   exact ⟨n, h.iso (Classification.hasClutchDegrees_canonical r n)⟩
 
 theorem charge_canonical (ho : r.solderForm.orient = o) (n : Fin 3 → ℤ) :
     charge o (r.canonical n).adjointGaugeBundle = ofTriple n := by
-  exact (Classification.hasClutchDegrees_canonical r n).charge_eq (Classification.positive r ho) (r.canonical_good n)
+  exact (Classification.hasClutchDegrees_canonical r n).charge_eq (Classification.positive r ho)
+    (r.canonical_good n)
 
 theorem gauge_canonical (ho : r.solderForm.orient = o) (hB : B.Regular ⊤)
     (hrot : B.rotationBundle = P)
     {n : Fin 3 → ℤ} (hk : charge o B.adjointGaugeBundle = ofTriple n) :
     ∃ g, B.Gauge (r.canonical n) ⊤ g := by
-  exact (Classification.classify (Classification.positive r ho) r.spin_good hB (Classification.rot r hrot)).2 _
+  exact (Classification.classify (Classification.positive r ho) r.spin_good hB
+    (Classification.rot r hrot)).2 _
     (r.canonical_good n) (Classification.rot r (r.canonical_rot n))
     (hk.trans (r.charge_canonical ho n).symm)
 
@@ -85,23 +91,28 @@ end RoundGeometry
 namespace DiffeomorphicSphere
 
 variable {θ : Solder X E4}
-variable (hs : DiffeomorphicSphere X) (hP : P.Regular ⊤) (hθ : P.SmoothSolder ⊤ θ) (ho : θ.orient = o)
+variable (hs : DiffeomorphicSphere X) (hP : P.Regular ⊤) (hθ : P.SmoothSolder ⊤ θ) (ho
+  : θ.orient = o)
 include hs hP hθ ho
 
 theorem charge_grid (hB : B.Regular ⊤) (hrot : B.rotationBundle = P) :
     chargeLattice (charge o B.adjointGaugeBundle) := by
   obtain ⟨r,hr⟩ := Classification.pack hs hP hθ ho
-  exact (Classification.classify (Classification.positive r hr) r.spin_good hB (Classification.rot r hrot)).1
+  exact (Classification.classify (Classification.positive r hr) r.spin_good hB
+    (Classification.rot r hrot)).1
 
 theorem exists_gauge_of_charge (hB : B.Regular ⊤) (hrot : B.rotationBundle = P)
-    (hB' : B'.Regular ⊤) (hrot' : B'.rotationBundle = P) (hk : charge o B.adjointGaugeBundle = charge o B'.adjointGaugeBundle) :
+    (hB' : B'.Regular ⊤) (hrot' : B'.rotationBundle = P) (hk : charge o B.adjointGaugeBundle
+      = charge o B'.adjointGaugeBundle) :
     ∃ g, B.Gauge B' ⊤ g := by
   obtain ⟨r,hr⟩ := Classification.pack hs hP hθ ho
-  exact (Classification.classify (Classification.positive r hr) r.spin_good hB (Classification.rot r hrot)).2 _
+  exact (Classification.classify (Classification.positive r hr) r.spin_good hB
+    (Classification.rot r hrot)).2 _
     hB' (Classification.rot r hrot') hk
 
 theorem exists_bundle {k : Node → ℝ} (hk : chargeLattice k) :
-    ∃ B : Bundle X SpinGaugeGroup, B.Regular ⊤ ∧ B.rotationBundle = P ∧ charge o B.adjointGaugeBundle = k := by
+    ∃ B : Bundle X SpinGaugeGroup, B.Regular ⊤ ∧ B.rotationBundle = P ∧
+      charge o B.adjointGaugeBundle = k := by
   obtain ⟨r,hr⟩ := Classification.pack hs hP hθ ho
   obtain ⟨n,rfl⟩ := chargeLattice_iff.mp hk
   exact ⟨_, r.canonical_good n, r.canonical_rot n, r.charge_canonical hr n⟩
@@ -111,4 +122,4 @@ end DiffeomorphicSphere
 end Yamabe.RoundSphere
 
 end
-end OAI
+end ExoticFourSphere

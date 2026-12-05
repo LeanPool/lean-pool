@@ -8,9 +8,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinGauge
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundleSpinAxialSymmetry
 
-namespace OAI
+/-!
+# Disk Bundle: Spin Symmetry
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 @[expose] public section
 noncomputable section
@@ -27,4 +30,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

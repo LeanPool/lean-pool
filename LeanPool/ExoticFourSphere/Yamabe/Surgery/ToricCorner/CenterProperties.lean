@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.Bounds
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.ShearTail
 
-namespace OAI
+/-!
+# Toric Corner: Center Properties
+-/
+
+namespace ExoticFourSphere
 
 public section
 open scoped ContDiff
@@ -40,4 +44,4 @@ end Yamabe.Surgery.ToricCorner
 
 end
 
-end OAI
+end ExoticFourSphere

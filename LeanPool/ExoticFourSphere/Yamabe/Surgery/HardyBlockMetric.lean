@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockPoint.PantsProducts
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.CollarData
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.GeometryData
 
-namespace OAI
-
 /-!
 # Crude pointwise metric bound on blocks
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 namespace Yamabe.Surgery
@@ -32,4 +32,4 @@ end Yamabe.Surgery
 
 end
 
-end OAI
+end ExoticFourSphere

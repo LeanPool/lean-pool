@@ -20,9 +20,10 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FormWedge
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusDifferential
 
-namespace OAI
+/-! ## Names for parts of the coframe formula -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 namespace Yamabe.Surgery.ProductGeometry.DehnTwist
 
@@ -30,8 +31,6 @@ open Yamabe.Manifolds Set
 open scoped ContDiff
 
 namespace Coframe
-
-/-! ## Names for parts of the coframe formula -/
 
 noncomputable section
 
@@ -87,7 +86,8 @@ theorem area :
 
 theorem area_std (h : 0 < p z ^ 2 + L^2) :
     (spin L g G b z).area = dp ⋏ᵣ dt := by
-  rw [area_formula, Alternating.scalarWedge_smul_left, Alternating.scalarWedge_smul_right, inv_smul_smul₀ (H_ne h)]
+  rw [area_formula, Alternating.scalarWedge_smul_left, Alternating.scalarWedge_smul_right,
+    inv_smul_smul₀ (H_ne h)]
 
 /-! Torsion identity -/
 
@@ -199,7 +199,8 @@ theorem endpoint (d : V →L[ℝ] (ℝ × ℝ))
     (hn : n L g G b z = 0) :
     spin L g G b z = (hyper L (p z)).pull d := by
   rw [spin_eq, hn, hyper, SurfaceCalibration.pull_ofFrame, pull_complexPair,
-    Alternating.pull_smul, Alternating.pull_smul, hp, ht, Alternating.pull_zero, Alternating.pull_zero]
+    Alternating.pull_smul, Alternating.pull_smul, hp, ht, Alternating.pull_zero,
+      Alternating.pull_zero]
   rfl
 
 theorem n_zero (hd : deriv b (u z) = 0) : n L g G b z = 0 := by
@@ -219,7 +220,8 @@ theorem endpoint_zero
 
 theorem smooth_rotate (hg : ContDiff ℝ ∞ g) :
     Smooth ⊤ (rotate g) := fun _ =>
-  smoothAt_fst.prodMk (smoothAt_snd.add_circle (((smooth_iff.mpr hg).smoothAt.comp smoothAt_fst).coe_circle))
+  smoothAt_fst.prodMk (smoothAt_snd.add_circle (((smooth_iff.mpr hg).smoothAt.comp
+    smoothAt_fst).coe_circle))
 
 def t (z : Z) : UnitAddCircle := z.1.2
 
@@ -314,7 +316,8 @@ theorem closed_d {f : Z → ℝ} (hf : ∀ y, ScalarJet f (s y) y) (z : Z) :
   let ω₀ : Form Z ℝ 0 := fun y => Alternating.of0 (f y)
   have ha : ((1 : VectorBundle Z ℝ).forms 0).SmoothSectionAt ⊤ ω₀ z :=
     Bundle.SmoothSectionWithin.alternatingTensors_of0 (Q := (1 : VectorBundle Z ℝ)) (hf z).sa _
-  rw [show s = exteriorDerivative ω₀ from funext fun y => ((exteriorDerivative_of0 f).trans (hf y).equation).symm]
+  rw [show s = exteriorDerivative ω₀ from funext fun y => ((exteriorDerivative_of0 f).trans (hf
+    y).equation).symm]
   exact ⟨ha.exteriorDerivative, exteriorDerivative_exteriorDerivative (ha.of_le le_top)⟩
 
 end
@@ -330,7 +333,8 @@ theorem closed_dt (z : Z) : FormJet (fun _ => dt) 0 z := by
     rfl
   rw [← hpull]
   have ha := Cyl.vsm_dt z.1
-  refine ⟨ha.pullForm_one smoothAt_fst, (exteriorDerivative_pullForm (ha.of_le le_top) smoothAt_fst).trans ?_⟩
+  refine ⟨ha.pullForm_one smoothAt_fst, (exteriorDerivative_pullForm (ha.of_le le_top)
+    smoothAt_fst).trans ?_⟩
   rw [pullForm, pullFormWithin, Cyl.dr_dt, Alternating.pull_zero]
 
 noncomputable def connection (g G b : ℝ → ℝ) : Form Z ℝ 1 :=
@@ -364,7 +368,8 @@ theorem jet_connection (z : Z) :
     FormJet (connection g G b) (dp ⋏ᵣ dt) z := by
   have h : FormJet (fun y => db b (u y)) 0 z := closed_d (jet_b hb) z
   refine (((jet_p z).smul (jet_beta hg hb z)).add (((jet_p z).chain hG).smul h)).congr ?_
-  simp [β, hd, Alternating.scalarWedge_self_odd dp odd_one, Alternating.scalarWedge_comm dp (db b _)]
+  simp [β, hd, Alternating.scalarWedge_self_odd dp odd_one, Alternating.scalarWedge_comm dp (db
+    b _)]
   module
 
 theorem law (hz : 0 < p z ^ 2 + L^2) :
@@ -376,8 +381,10 @@ theorem law (hz : 0 < p z ^ 2 + L^2) :
     rfl
   curvature := (jet_connection hg hb hG hd z).equation.trans (area_std hz).symm
   frame := by
-    have ht : SurfaceCalibration.weightedTorsion (e L g b) (connection g G b) 0 z = n L g G b z := by
-      rw [SurfaceCalibration.weightedTorsion, (jet_e hg hb hz).equation, Alternating.scalarWedge_zero_left, add_zero]
+    have ht : SurfaceCalibration.weightedTorsion (e L g b) (connection g G b) 0 z = n L g G b z
+      := by
+      rw [SurfaceCalibration.weightedTorsion, (jet_e hg hb hz).equation,
+        Alternating.scalarWedge_zero_left, add_zero]
       exact torsion_id
     exact congrArg (SurfaceCalibration.ofFrame _ _ _) ht.symm
 
@@ -557,4 +564,4 @@ end
 
 end Yamabe.Surgery.ProductGeometry.DehnTwist
 
-end OAI
+end ExoticFourSphere

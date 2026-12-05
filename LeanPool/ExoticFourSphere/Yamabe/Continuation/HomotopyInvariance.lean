@@ -8,12 +8,15 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Continuation.VanishingCriterion
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.HomotopyInvariance
 
-namespace OAI
+/-!
+# Continuation: Homotopy Invariance
+-/
+
+namespace ExoticFourSphere
 
 open Yamabe.Cohomology.AlexanderSpanier
 open scoped ContinuousMap
 
-set_option autoImplicit false
 
 public section
 namespace Yamabe.Continuation.RationalCohomology
@@ -24,7 +27,8 @@ theorem CohomologyEquiv.of_homotopic {f g : C(X,Y)} (he : f.Homotopic g)
     (h : CohomologyEquiv g) : CohomologyEquiv f := by
   apply cohomologyEquiv_of_pull
   · intro n a ha h0
-    exact h.pull_injective ha ((cochainComplex Y).classHasDegree_zero _) (by rw [← H.pull_homotopic he, h0, map_zero])
+    exact h.pull_injective ha ((cochainComplex Y).classHasDegree_zero _) (by rw [←
+      H.pull_homotopic he, h0, map_zero])
   · intro n a ha
     obtain ⟨b,_,hb⟩ := h.pull_surjective ha
     exact ⟨b,(H.pull_homotopic he b).trans hb⟩
@@ -56,4 +60,4 @@ theorem cohomologyEquiv_snd_contractible [ContractibleSpace X] : CohomologyEquiv
 end Yamabe.Continuation.RationalCohomology
 end
 
-end OAI
+end ExoticFourSphere

@@ -15,8 +15,6 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.TangentialFiber.Isometry
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusExp
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusBasic
 
-namespace OAI
-
 /-!
 # Holonomy and parallel traces
 
@@ -24,7 +22,7 @@ Lift the equation to Euclidean coordinates. The axial generator there is
 `A t = TangentialFiber.adjoint (2π • lie t)`, so parallel transport is `exp (x₀ • A t)`.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -85,7 +83,8 @@ public theorem parallel_transport {t : TorusAngles} {u : TangentialTrace} (h : P
   exact hx
 
 public theorem parallel_transport_exists (t : TorusAngles) (y : Tor3) :
-    ∃ g : GaugeGroup, ∀ u : TangentialTrace, Parallel t u → u y = TangentialFiber.uniformAct g (u 0) := by
+    ∃ g : GaugeGroup, ∀ u : TangentialTrace, Parallel t u → u y = TangentialFiber.uniformAct g
+      (u 0) := by
   obtain ⟨x,rfl⟩ := torusQuotient_surjective y
   exact ⟨_, fun u h => parallel_transport h x⟩
 
@@ -106,13 +105,12 @@ public theorem parallel_exists {t : TorusAngles} {v : TangentialFiber}
 end Yamabe.TorusCap.LowModeAnalysis
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Pointwise parallel transport for soft traces. -/
 
-set_option autoImplicit false
 
 namespace Yamabe.TorusCap.TangentialTrace
 open Yamabe.Monopole Yamabe.Manifolds
@@ -124,7 +122,8 @@ public theorem parallel_transport {t : TorusAngles} {u : TangentialTrace} (h : P
   LowModeAnalysis.parallel_transport h x
 
 public theorem parallel_transport_exists (t : TorusAngles) (y : Tor3) :
-    ∃ g : GaugeGroup, ∀ u : TangentialTrace, Parallel t u → u y = TangentialFiber.uniformAct g (u 0) :=
+    ∃ g : GaugeGroup, ∀ u : TangentialTrace, Parallel t u → u y = TangentialFiber.uniformAct g
+      (u 0) :=
   LowModeAnalysis.parallel_transport_exists t y
 
 public theorem parallel_holonomy {t : TorusAngles} {u : TangentialTrace} (h : Parallel t u) :
@@ -138,4 +137,4 @@ public theorem parallel_exists {t : TorusAngles} {v : TangentialFiber}
 
 end Yamabe.TorusCap.TangentialTrace
 
-end OAI
+end ExoticFourSphere

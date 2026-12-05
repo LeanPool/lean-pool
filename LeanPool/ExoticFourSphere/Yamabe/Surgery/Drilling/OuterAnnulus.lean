@@ -11,17 +11,15 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundleGeometry.Cofra
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusBasic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusDifferential
 
-namespace OAI
-
 /-! # Annulus chart and inner coframe -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.Surgery.Drilling.HolonomyTransfer
 
 open Filter Topology
-open Manifolds Monopole _root_.OAI.Yamabe.Localization
+open Manifolds Monopole _root_.ExoticFourSphere.Yamabe.Localization
 open scoped Yamabe.NormedInstances
 
 open TorusCap Set
@@ -38,7 +36,8 @@ lemma smoothAt_near_rot (z : Cyl) : SmoothAt ⊤ (fun w : Cyl => rot01SO (-w.2 1
   (coframe_identities.sm_rot01SO _).comp (smoothAt_coord 1 z).neg_circle
 
 lemma rot01_cancel (a : UnitAddCircle) (u : E4) : rot01 (-a) (rot01 a u) = u := by
-  rw [← mul_apply_eq_comp, ← coordinate_identities.rot01_add, neg_add_cancel, ← coordinate_identities.mat_rot01SO,
+  rw [← mul_apply_eq_comp, ← coordinate_identities.rot01_add, neg_add_cancel,
+    ← coordinate_identities.mat_rot01SO,
     coordinate_identities.rot01SO_zero, map_one]
   rfl
 
@@ -83,7 +82,8 @@ lemma Fits.frame_near (h : s.Fits z) (hz : z.1 < 10) : s.Frame z := by
   · rw [orient_eq eq, near, Solder.orient_rotate, Solder.pull,
       Solder.orient_pullWithin _ _ _ hi gt.isInvertible]
     refine (orien_comp _ h.cap_localDiffeomorphismAt hc (by rfl)).trans ?_
-    exact congrArg (fun o => (Fredholm.LinearOrientation.cmap (diff cyl z)).symm o) (s.taper_orient h10)
+    exact congrArg (fun o => (Fredholm.LinearOrientation.cmap (diff cyl z)).symm o)
+      (s.taper_orient h10)
 
 variable (s)
 
@@ -136,19 +136,18 @@ end TaperedCorner
 end Yamabe.Surgery.Drilling.HolonomyTransfer
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! # Coefficient computation for cylindrical lift -/
 
-set_option autoImplicit false
 
 @[expose] public noncomputable section
 namespace Yamabe.Surgery.Drilling.HolonomyTransfer
 
 open Filter Topology
-open Manifolds Monopole _root_.OAI.Yamabe.Localization
+open Manifolds Monopole _root_.ExoticFourSphere.Yamabe.Localization
 open scoped Yamabe.NormedInstances
 
 open TorusCap Set
@@ -203,7 +202,8 @@ lemma Lift.diff_half (hv : Lift cyl v z) (u : Vec) :
   refine (diffWithin_sub_circle_apply (mem_univ _) uniqueDiffOnLeaves_univ h1.snd.fst
     ((smoothAt_coord 1 z).of_le le_top) u).trans ?_
   rw [← diff, ← diff]
-  rw [diff_fst h1.snd, diff_snd h1, diff_pi_apply (g := Prod.snd) (x := z) smoothAt_snd 1, diff_prod2]
+  rw [diff_fst h1.snd, diff_snd h1, diff_pi_apply (g := Prod.snd) (x := z) smoothAt_snd 1,
+    diff_prod2]
   change (diff v z u).2.1 - u.2 1 = _
   rw [hv.diff_v]
   exact add_sub_cancel_right _ _
@@ -295,4 +295,4 @@ end Yamabe.Surgery.Drilling.HolonomyTransfer
 
 end
 
-end OAI
+end ExoticFourSphere

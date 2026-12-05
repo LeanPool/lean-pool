@@ -19,7 +19,7 @@ noncomputable section
 
 public section
 
-namespace OAI.Analysis.Fredholm
+namespace ExoticFourSphere.Analysis.Fredholm
 
 open _root_.ContinuousLinearMap
 
@@ -73,7 +73,7 @@ theorem kerMap_apply (h : ∀ x, L' (p x) = q (L x)) (x : L.ker) :
   · rfl
   · intro y hy
     change L y = 0 at hy
-    show L' (p y) = 0
+    change L' (p y) = 0
     rw [h, hy, map_zero]
 
 theorem cokMap_apply (h : ∀ x, L' (p x) = q (L x)) (y : F) :
@@ -98,7 +98,7 @@ variable (L L' p q)
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-@[simp] theorem kerProdEquiv_apply_val (x : L.ker × L'.ker) :
+theorem kerProdEquiv_apply_val (x : L.ker × L'.ker) :
     (kerProdEquiv L L' x).val = (x.1.val, x.2.val) := rfl
 
 /-- Canonical equivalence on cokernels for a product. -/
@@ -122,11 +122,11 @@ theorem cokProdEquiv_mk (y : F) (y' : F') :
       Submodule.Quotient.mk (y, y') :=
   (cokProdEquiv L L').symm.injective <| by rw [LinearEquiv.symm_apply_apply, cokProdEquiv_symm_mk]
 
-end OAI.Analysis.Fredholm
+end ExoticFourSphere.Analysis.Fredholm
 
 namespace ContinuousLinearMap
 
-export OAI.Analysis.Fredholm
+export ExoticFourSphere.Analysis.Fredholm
   (IsFredholm index kerMap cokMap IsQuasiIso kerMap_apply cokMap_apply cokMap_mk kerProdEquiv
     kerProdEquiv_apply_val cokProdEquiv cokProdEquiv_symm_mk cokProdEquiv_mk)
 
@@ -134,7 +134,7 @@ end ContinuousLinearMap
 
 namespace ContinuousLinearMap.IsFredholm
 
-export OAI.Analysis.Fredholm.IsFredholm
+export ExoticFourSphere.Analysis.Fredholm.IsFredholm
   (ker_finiteDimensional cok_finiteDimensional)
 
 end ContinuousLinearMap.IsFredholm

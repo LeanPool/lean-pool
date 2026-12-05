@@ -14,14 +14,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframeWedgeCalculus
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 
-namespace OAI
-
 /-!
 Pointwise recipe calculations. Work also at bad/degenerate points to
 make symmetry and overlap unconditional.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -149,7 +147,8 @@ theorem pinchedCollar_flat : (pinchedCollar s p).Flat := profile_flat
 theorem pinchedCollar_rep : (pinchedCollar s p).Representable := profile_rep
 
 theorem pinchedCollar_g (hs : 0 < s) (v w : B) :
-    (pinchedCollar s p).metric v w = ToricCorner.ExceptionalProfile.U s p * v.1 * w.1 + (ToricCorner.ExceptionalProfile.U s p)⁻¹ * v.2 * w.2 :=
+    (pinchedCollar s p).metric v w = ToricCorner.ExceptionalProfile.U s p * v.1 * w.1
+      + (ToricCorner.ExceptionalProfile.U s p)⁻¹ * v.2 * w.2 :=
   profile_g (ToricCorner.ExceptionalProfile.U_pos hs p) v w
 
 theorem pinchedCollar_area (hs : 0 < s) : (pinchedCollar s p).area = Cyl.area :=
@@ -158,13 +157,16 @@ theorem pinchedCollar_area (hs : 0 < s) : (pinchedCollar s p).area = Cyl.area :=
 theorem pinchedCollar_symm (p : ℝ)
     {σ : ℤ} (hσ : σ = 1 ∨ σ = -1) {L : (B) →L[ℝ] (B)}
     (hL : ∀ v, L v = (-v.1, -(σ • v.2))) :
-    SurfaceCalibration.pull L (pinchedCollar s (-p)) = SurfaceCalibration.signed σ (pinchedCollar s p) :=
-  profile_symm (ToricCorner.ExceptionalProfile.U_neg s) (ToricCorner.ExceptionalProfile.V_neg s) p hσ hL
+    SurfaceCalibration.pull L (pinchedCollar s (-p)) = SurfaceCalibration.signed σ
+      (pinchedCollar s p) :=
+  profile_symm (ToricCorner.ExceptionalProfile.U_neg s) (ToricCorner.ExceptionalProfile.V_neg s)
+    p hσ hL
 
 theorem pinchedCollar_turn (p : ℝ)
     {σ : ℤ} (hσ : σ = 1 ∨ σ = -1) {L : (B) →L[ℝ] (B)}
     (hL : ∀ v, L v = (v.1, σ • v.2)) :
-    SurfaceCalibration.pull L (pinchedCollar s p) = SurfaceCalibration.signed σ (pinchedCollar s p) :=
+    SurfaceCalibration.pull L (pinchedCollar s p) = SurfaceCalibration.signed σ (pinchedCollar s
+      p) :=
   profile_turn p hσ hL
 
 theorem pinchedCollar_bounds : ∃ K : ℝ, 1 ≤ K ∧ ∀ s, 0 < s → ∀ p,
@@ -192,9 +194,9 @@ end Yamabe.Surgery.ProductGeometry.SurfaceCoframes
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 Local coframe calculation. With frame
@@ -203,7 +205,6 @@ Local coframe calculation. With frame
 The ODE is used in `angular_deriv`/`logq_deriv`.
 -/
 
-set_option autoImplicit false
 
 public section
 noncomputable section
@@ -288,13 +289,15 @@ private theorem curvature (x : Cyl) :
     (by simpa using (hasDerivAt_id x.1).smul_const Cyl.dt)
 
 private theorem law (h : Profile.Valid U V x.1) :
-    SurfaceCalibration.FrameIdentities (fun y : Cyl => profile U V y.1) (fun y => Profile.frame U y.1)
+    SurfaceCalibration.FrameIdentities (fun y : Cyl => profile U V y.1) (fun y =>
+      Profile.frame U y.1)
       (fun y => y.1 • Cyl.dt) x where
   weight_pos := q_pos h
   logDerivative := (log_diff h).symm
   curvature := (curvature x).trans (profile_area h.pos).symm
   frame := by
-    rw [show (profile U V x.1).logDerivative = Profile.logSlope U x.1 • Cyl.dp from rfl, flat_tors h]
+    rw [show (profile U V x.1).logDerivative = Profile.logSlope U x.1 • Cyl.dp from rfl,
+      flat_tors h]
     rfl
 
 private theorem smoothFormFamilyAt_cyl {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -306,9 +309,11 @@ theorem profile_shows (h : Profile.Valid U V x.1) (r : P) :
     SurfaceCalibration.LocalFrame (fun _ (y : Cyl) => profile U V y.1)
       (fun _ y => Profile.frame U y.1)
       (fun _ y => y.1 • Cyl.dt) r x where
-  smoothWeight := (smoothAt_q h).comp (f := fun z : P × Cyl => z.2.1) (x := (r,x)) smoothAt_id.snd.fst
+  smoothWeight := (smoothAt_q h).comp (f := fun z : P × Cyl => z.2.1) (x :=
+    (r,x)) smoothAt_id.snd.fst
   smoothFirst := smoothFormFamilyAt_cyl (smoothAt_frame h) r
-  smoothConnection := smoothFormFamilyAt_cyl (w := fun p => p • Cyl.dt) ((smoothAt_id (x := x.1)).smul_const Cyl.dt) r
+  smoothConnection := smoothFormFamilyAt_cyl (w := fun p => p • Cyl.dt) ((smoothAt_id (x :=
+    x.1)).smul_const Cyl.dt) r
   laws := by
     filter_upwards [continuousAt_snd.fst.eventually (ok_ev h)] with z hz
     exact law hz
@@ -359,4 +364,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

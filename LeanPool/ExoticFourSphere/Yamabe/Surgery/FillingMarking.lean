@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.FillingCalibration
 
-namespace OAI
-
 /-!
 # The two attaching maps for X(3,4,0)
 
@@ -27,12 +25,13 @@ old and new tubes. They preserve the normal radius. Angles are in turns.
   3/2 turns in z, 4 turns in c and −3/2 turns in f, giving slope 3τ + 4c.
 
 `doubleFilling_of_surgery` verifies both formulas for the filling used
-in `OAI.Yamabe.ExoticSphere`.
+in `ExoticFourSphere.Yamabe.ExoticSphere`.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
-set_option autoImplicit false
 
 namespace Yamabe.Surgery
 
@@ -77,7 +76,8 @@ private theorem tubes_disjoint (w : AmbientCapPoint) (h : ‖w.1‖ < ArcTorus.c
   ArcTorus.exceptional_disjoint
     ⟨(Complex.abs_re_le_norm w.1).trans_lt h, (Complex.abs_im_le_norm w.1).trans_lt h⟩
 
-private theorem arc_mark_avoids_corner_core {x : blockManifold} (hx : x ∉ exceptionalChart.raw '' {w | w.1 = 0}) :
+private theorem arc_mark_avoids_corner_core {x : blockManifold} (hx
+  : x ∉ exceptionalChart.raw '' {w | w.1 = 0}) :
     ArcTorus.operation.mark x ∉ surgery.core := by
   rintro ⟨⟨z, A, b⟩, hz, h⟩
   change z = 0 at hz
@@ -95,7 +95,8 @@ public theorem doubleFilling_of_surgery : Nonempty (DoubleFilling filling) := by
     disjoint := tubes_disjoint
     mark := ArcTorus.operation.mark.trans operation.mark
     exterior := fun x ha hc =>
-      (operation.isMarking.mark_localDiffeomorphismAt _ (arc_mark_avoids_corner_core hc)).comp (ArcTorus.operation.isMarking.mark_localDiffeomorphismAt _ ha)
+      (operation.isMarking.mark_localDiffeomorphismAt _ (arc_mark_avoids_corner_core hc)).comp
+        (ArcTorus.operation.isMarking.mark_localDiffeomorphismAt _ ha)
     arc := operation.mark ∘ (ArcTorus.operation.mark ∘ ArcTorus.tube ∘ ArcTorus.surgery.twist)
     arc_injective := ?_
     arc_localDiffeomorphismAt := ?_
@@ -112,7 +113,8 @@ public theorem doubleFilling_of_surgery : Nonempty (DoubleFilling filling) := by
     exact g.injOn hx hy (ArcTorus.tube_spec.injective (g.mapsTo hx) (g.mapsTo hy) <|
       ArcTorus.operation.mark.injective <| operation.mark.injective h)
   · intro w hw
-    refine (operation.isMarking.mark_localDiffeomorphismAt _ ?_).comp (ArcTorus.operation.isMarking.new_localDiffeomorphismAt w hw)
+    refine (operation.isMarking.mark_localDiffeomorphismAt _ ?_).comp
+      (ArcTorus.operation.isMarking.new_localDiffeomorphismAt w hw)
     apply arc_mark_avoids_corner_core
     rintro ⟨v, hv, h⟩
     change v.1 = 0 at hv
@@ -145,4 +147,4 @@ end Yamabe.Surgery
 
 end
 
-end OAI
+end ExoticFourSphere

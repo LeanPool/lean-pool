@@ -11,9 +11,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Continuation.PolynomialClasses
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Analysis.Convex.Contractible
 
-namespace OAI
-
 /-! Local contractibility helpers. -/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Continuation.RationalCohomology
@@ -58,4 +58,4 @@ end Yamabe.Continuation.RationalCohomology
 
 end
 
-end OAI
+end ExoticFourSphere

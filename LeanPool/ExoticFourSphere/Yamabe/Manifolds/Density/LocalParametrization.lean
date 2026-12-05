@@ -10,9 +10,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Thickness
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.Frame
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.DensityPolish
 
-namespace OAI
-
 /-! Charts parametrized by Euclidean space `Fin n → ℝ`. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -53,7 +53,8 @@ omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompact
 lemma injOn : InjOn p c := h.leftInvOn.injOn
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
-lemma uniqueDiffOnLeaves_image : UniqueDiffOnLeaves (p '' c) := uniqueDiffOnLeaves_of_isOpen h.isOpen
+lemma uniqueDiffOnLeaves_image : UniqueDiffOnLeaves (p '' c) := uniqueDiffOnLeaves_of_isOpen
+  h.isOpen
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] in
 lemma leftInvOn_image : LeftInvOn p q (p '' c) := h.leftInvOn.rightInvOn_image
@@ -70,7 +71,8 @@ omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableT
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
 lemma diff_left {z} (hz : z ∈ c) :
     LeftInverse (diff q (p z)) (diffWithin p c z) := by
-  have H := diffWithin_comp_smoothAt hz h.uniqueDiffOnLeaves (h.smoothAt (mem_image_of_mem _ hz)) (h.smoothOn z hz)
+  have H := diffWithin_comp_smoothAt hz h.uniqueDiffOnLeaves (h.smoothAt (mem_image_of_mem _
+    hz)) (h.smoothOn z hz)
   rw [diffWithin_congr_on hz (show EqOn (q ∘ p) id c from h.leftInvOn),
     diffWithin_id hz h.uniqueDiffOnLeaves] at H
   exact fun _ => DFunLike.congr_fun H.symm _
@@ -86,7 +88,8 @@ omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableT
 lemma diffWithin_bijective {z} (hz : z ∈ c) : Bijective (diffWithin p c z) := by
   refine ⟨(h.diff_left hz).injective, ?_⟩
   have hx := mem_image_of_mem p hz
-  have H := diffWithin_comp hx h.uniqueDiffOnLeaves_image (h.smoothOn _ (h.mapsTo hx)) (h.smoothOn_inv _ hx) h.mapsTo
+  have H := diffWithin_comp hx h.uniqueDiffOnLeaves_image (h.smoothOn _ (h.mapsTo hx))
+    (h.smoothOn_inv _ hx) h.mapsTo
   rw [diffWithin_congr_on hx (show EqOn (p ∘ q) id _ from h.leftInvOn_image),
     diffWithin_id hx h.uniqueDiffOnLeaves_image,
     h.leftInvOn hz] at H
@@ -121,12 +124,15 @@ lemma exists_plaque (hn : Module.finrank ℝ E = n) (x : X) :
   let q := e.symm ∘ coord x
   have hl : LeftInvOn p q (chartSource x) := fun y hy => by
     simpa only [p, q, comp_apply, e.apply_symm_apply] using inverseCoord_coord_plain hy
-  have hq : SmoothOn 1 q (chartSource x) := (Smooth.of_contDiff e.symm.contDiff).comp_smoothOn (RegularModel.smoothOn_coord x)
-  have hc : q '' chartSource x = e.symm '' leafTarget x := by rw [leafTarget, leafSet_plain, inter_univ, ←image_comp]
+  have hq : SmoothOn 1 q (chartSource x) := (Smooth.of_contDiff e.symm.contDiff).comp_smoothOn
+    (RegularModel.smoothOn_coord x)
+  have hc : q '' chartSource x = e.symm '' leafTarget x := by rw [leafTarget, leafSet_plain,
+    inter_univ, ←image_comp]
   refine ⟨p, q '' chartSource x, q, ⟨?_, ?_, ?_, ?_, hl.rightInvOn_image, ?_⟩, ?_⟩
   · have := vol_polishSpace X
     rw [←range_domRestrict]
-    exact (hq.continuousOn.measurableEmbedding (isOpen_chartSource x).measurableSet hl.injOn).measurableSet_range
+    exact (hq.continuousOn.measurableEmbedding (isOpen_chartSource x).measurableSet
+      hl.injOn).measurableSet_range
   · rw [hc]
     exact uniqueDiffOnLeaves_of_uniqueDiffOn ((uniqueDiffOn_leafTarget x).image
       (fun _ _ => e.symm.hasFDerivAt.hasFDerivWithinAt) fun _ _ => e.symm.surjective.denseRange)
@@ -146,4 +152,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

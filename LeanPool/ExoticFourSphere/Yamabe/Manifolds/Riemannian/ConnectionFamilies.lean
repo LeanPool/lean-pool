@@ -18,8 +18,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.TensorConnection
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.FamilyTensors
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.FamilyCurvature
 
-namespace OAI
-
 /-!
 # LC in families
 
@@ -27,6 +25,8 @@ The regularity arguments for tangent LC (relative formula) and solder LC
 (transport) work just as well in families, taking reference connection
 constant in the parameter.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -36,7 +36,6 @@ namespace Yamabe.Manifolds
 open Filter Set Topology Bundle
 open scoped Yamabe.NormedInstances
 
-set_option autoImplicit false
 
 variable {X : Type*} [TopologicalSpace X] [Space X]
   {E : Type*} [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -49,10 +48,13 @@ lemma Riemannian.MetricFamilyWithin.cFam_leviCivitaWithin (n : ℕ∞) {g : T �
     (hg : MetricFamilyWithin (n+1) g s p x) (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) :
     (tangentBundle X).ConnectionFamilyWithin n (fun q => (g q).leviCivitaWithin s) s p x := by
   obtain ⟨A,hA,hsymm⟩ := exists_symmetric_ref x
-  have ha : (tangentBundle X).SmoothConnectionWithin n A s x := (hA.smoothConnectionWithin hx hs (regular_tangentBundle X x)).of_le le_top
+  have ha : (tangentBundle X).SmoothConnectionWithin n A s x := (hA.smoothConnectionWithin hx hs
+    (regular_tangentBundle X x)).of_le le_top
   have hg₀ : (tangentBundle X).gram.RegularWithin ⊤ s x :=
-    (regular_tangentBundle X).regularWithin.hom ((regular_tangentBundle X).regularWithin.hom regularWithin_one)
-  have hb := (ha.gram hx hs (regular_tangentBundle X).regularWithin).connectionFamilyWithin.covariantDerivativeWithin
+    (regular_tangentBundle X).regularWithin.hom ((regular_tangentBundle X).regularWithin.hom
+      regularWithin_one)
+  have hb := (ha.gram hx hs (regular_tangentBundle
+    X).regularWithin).connectionFamilyWithin.covariantDerivativeWithin
     (p := p) hx hs hg₀ (v := g) hg.smoothSectionWithin
   rw [← hom_pull] at hb
   refine ha.connectionFamilyWithin.of_sub ?_
@@ -83,23 +85,29 @@ lemma Solder.RegularFamilyWithin.cFam_leviCivitaWithin (n : ℕ∞)
   refine ha.congr_of_eventuallyEq hx ?_
   filter_upwards [eventually_mem_nhdsWithin, hθ.eventually hx ((hP.of_le le_top).push ρ),
     (tendsto_snd_famW p).eventually hP.eventually] with z hz hθ' hP'
-  exact (hθ'.of_le le_add_self).regularWithin.leviCivitaWithin_push_transport hfull hz hs (hP'.of_le le_top) he
+  exact (hθ'.of_le le_add_self).regularWithin.leviCivitaWithin_push_transport hfull hz hs
+    (hP'.of_le le_top) he
 
-lemma Riemannian.MetricFamilyWithin.smoothSectionWithin_curvatureWFam (n : ℕ∞) {g : T → Riemannian X}
+lemma Riemannian.MetricFamilyWithin.smoothSectionWithin_curvatureWFam (n : ℕ∞) {g : T →
+  Riemannian X}
     (hg : MetricFamilyWithin (n+1+1) g s p x) (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) :
-    (((tangentBundle X).hom ((tangentBundle X).hom ((tangentBundle X).hom (tangentBundle X)))).pull Prod.snd).SmoothSectionWithin n
+    (((tangentBundle X).hom ((tangentBundle X).hom ((tangentBundle X).hom (tangentBundle
+      X)))).pull Prod.snd).SmoothSectionWithin n
       (fun z => (g z.1).curvatureWithin s z.2) (Prod.snd ⁻¹' s) (p,x) := by
-  have h := (hg.cFam_leviCivitaWithin (n+1) hx hs).curvatureWithin n hx hs (regular_tangentBundle X).regularWithin
+  have h := (hg.cFam_leviCivitaWithin (n+1) hx hs).curvatureWithin n hx hs
+    (regular_tangentBundle X).regularWithin
   rw [ad_gl] at h
   rw [← hom_pull, ← hom_pull, ← hom_pull]
-  exact smoothSectionWithin_curvatureWithin_of_curvatureWithin (g := fun z => g z.1) (p := Prod.snd) h
+  exact smoothSectionWithin_curvatureWithin_of_curvatureWithin (g := fun z => g z.1) (p :=
+    Prod.snd) h
 
 lemma Riemannian.MetricFamilyWithin.smoothWithin_scalarWFam (n : ℕ∞) {g : T → Riemannian X}
     (hg : MetricFamilyWithin (n+1+1) g s p x) (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) :
     SmoothWithin n (fun z : T × X => (g z.1).scalarWithin s z.2) (Prod.snd ⁻¹' s) (p,x) := by
   have hg' : MetricFamilyWithin n g s p x := hg.of_le (le_self_add.trans le_self_add)
   exact smoothWithin_scalarWithin_of_ricciWithin (g := fun z => g z.1) (p := Prod.snd) hg'
-    (smoothSectionWithin_ricciWithin_of_curvatureWithin hg' (hg.smoothSectionWithin_curvatureWFam n hx hs))
+    (smoothSectionWithin_ricciWithin_of_curvatureWithin hg'
+      (hg.smoothSectionWithin_curvatureWFam n hx hs))
 
 namespace Riemannian
 
@@ -146,7 +154,8 @@ lemma RegularFamilyAt.cFam_leviCivita (n : ℕ∞) (hθ : P.SolderFamilyAt (n+1)
   RegularFamilyWithin.cFam_leviCivitaWithin n hθ hfull (mem_univ _) uniqueDiffOnLeaves_univ hP
 
 lemma RegularFamilyOn.cFam_leviCivitaWithin (n : ℕ∞) (hθ : P.SolderFamilyOn (n+1) θ s)
-    (hfull : OrthogonalAction.FullLieAction G V) (hs : UniqueDiffOnLeaves s) (hP : P.RegularOn ⊤ s) :
+    (hfull : OrthogonalAction.FullLieAction G V) (hs : UniqueDiffOnLeaves s) (hP
+      : P.RegularOn ⊤ s) :
     P.ConnectionFamilyOn n (fun q => (θ q).leviCivitaWithin P s) s :=
   fun q y hy => (hθ q y hy).cFam_leviCivitaWithin n hfull hy hs (hP y hy)
 
@@ -163,4 +172,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

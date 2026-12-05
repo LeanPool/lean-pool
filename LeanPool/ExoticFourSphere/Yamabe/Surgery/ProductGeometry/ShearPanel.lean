@@ -14,11 +14,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ProductGeometry.SurfacePa
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.Geometry
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Seam.Rotation
 
-namespace OAI
-
 /-!
 # Warp at pin scale and endpoints
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -42,7 +42,8 @@ lemma scaledShear_deriv (hs : 0 < s) (p : ℝ) :
   rw [scaledShear, rescale_deriv ToricCorner.wave_contDiff hs]
 
 lemma scaledShear_in (hs : 0 < s) : scaledShear s =ᶠ[𝓝 0] id := by
-  have hw := ToricCorner.wave_eventuallyEq (z := (0/s)) (by simp; linarith [ToricCorner.ExceptionalProfile.cut_one])
+  have hw := ToricCorner.wave_eventuallyEq (z := (0/s)) (by simp; linarith
+    [ToricCorner.ExceptionalProfile.cut_one])
   have ht : ContinuousAt (fun p : ℝ => p/s) 0 := by fun_prop
   filter_upwards [ht.eventually hw] with p hp
   simp [scaledShear, rescale, hp]
@@ -60,11 +61,13 @@ lemma scaledShear_band :
     ∀ᶠ s in 𝓝[>] (0 : ℝ), ∀ p : ℝ, s ^ (0.6 : ℝ) ≤ p →
       s < p ∧ scaledShear s =ᶠ[𝓝 p] fun _ => 0 := by
   have ht := tendsto_rpow_neg_nhdsGT_zero (y := 0.6-1) (by norm_num)
-  filter_upwards [self_mem_nhdsWithin, ht.eventually (eventually_ge_atTop (3*ToricCorner.ExceptionalProfile.cut))]
+  filter_upwards [self_mem_nhdsWithin, ht.eventually (eventually_ge_atTop
+    (3*ToricCorner.ExceptionalProfile.cut))]
     with s (hs : 0 < s) h
   intro p hp
   rw [Real.rpow_sub_one hs.ne', le_div_iff₀ hs] at h
-  have hc : 1 < 3*ToricCorner.ExceptionalProfile.cut := by linarith [ToricCorner.ExceptionalProfile.cut_one]
+  have hc : 1 < 3*ToricCorner.ExceptionalProfile.cut := by linarith
+    [ToricCorner.ExceptionalProfile.cut_one]
   exact ⟨(lt_mul_of_one_lt_left hs hc).trans_le (h.trans hp), scaledShear_out hs (h.trans hp)⟩
 
 variable {X : Type*} [TopologicalSpace X] {z : X}
@@ -88,9 +91,9 @@ end Yamabe.Surgery.ProductGeometry.Shear
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # The cusp overlap
@@ -112,7 +115,8 @@ open scoped Yamabe.NormedInstances ContDiff
 open CollarSystem
 
 variable {X : Type} [TopologicalSpace X] [Space X] [Model X Plane]
-variable (w : X → Alternating Plane ℝ 2) (a : X → UnitAddCircle) (data : X → SurfaceCalibration Plane)
+variable (w : X → Alternating Plane ℝ 2) (a : X → UnitAddCircle) (data : X →
+  SurfaceCalibration Plane)
 variable (g : Cyl → X) (d s : ℝ) (z : Pair)
 
 abbrev collarMap (g : Cyl → X) : Pair → Collar X := Prod.map id g
@@ -172,7 +176,8 @@ private lemma overlap_eq
     rw [← diff_comp (hd.of_le le_top) (hb.of_le le_top), diff_congr he,
       diff_comp (hg.of_le le_top) ((smoothAt_adjust ..).of_le le_top)]
   have ev : drift w a (scaledShear s) (collarMap g z) = g (adjust d s z) := he.eq_of_nhds
-  rw [across, SurfaceCalibration.pullField, ← SurfaceCalibration.pull_comp, ev, ds, SurfaceCalibration.pull_comp, SurfaceCalibration.pullField, ← hc]
+  rw [across, SurfaceCalibration.pullField, ← SurfaceCalibration.pull_comp, ev, ds,
+    SurfaceCalibration.pull_comp, SurfaceCalibration.pullField, ← hc]
   rfl
 
 private lemma alignment_mk (hs : 0 < s) (hg : SmoothAt ⊤ g z.2)
@@ -212,7 +217,8 @@ private lemma alignment_mk (hs : 0 < s) (hg : SmoothAt ⊤ g z.2)
     rfl
   refine ⟨hb, hq, overlap_eq hb hd hg' he hc, ?_, ?_, ?_⟩
   · change _ = (frame a s (scaledShear s) (collarMap g z)).pull (diff (collarMap g) z)
-    rw [frame_eq, pull_complexPair, δ, Alternating.pull_smul, hdp, Alternating.pull_smul, Alternating.pull_add,
+    rw [frame_eq, pull_complexPair, δ, Alternating.pull_smul, hdp, Alternating.pull_smul,
+      Alternating.pull_add,
       hdt, Alternating.pull_smul, hda, smul_smul, scaledShear_deriv hs]
     dsimp only [shearFrameE]
     rw [neg_mul, neg_smul, sub_neg_eq_add, mul_comm d]
@@ -223,7 +229,8 @@ private lemma alignment_mk (hs : 0 < s) (hg : SmoothAt ⊤ g z.2)
   · change z.1.1 • ToricCorner.dt₀ + z.2.1 • ToricCorner.dt₁ =
       (potential a (scaledShear s) (collarMap g z)).pull (diff (collarMap g) z) +
       (cuspA (adjust d s z)).pull (diff (adjust d s) z)
-    rw [potential, cuspA, Alternating.pull_add, Alternating.pull_smul, hdt, Alternating.pull_smul, hda,
+    rw [potential, cuspA, Alternating.pull_add, Alternating.pull_smul, hdt,
+      Alternating.pull_smul, hda,
       Alternating.pull_smul, hct, smul_smul, add_assoc, ← add_smul]
     congr 2
     change z.2.1 = scaledShear s z.1.1 * d + (z.2.1 - d * scaledShear s z.1.1)
@@ -245,9 +252,11 @@ lemma eventually_alignment [T2Space X] (hw : Darboux w) (ha : Smooth ⊤ a)
   filter_upwards [scale_pos,
     ht.eventually hg.eventually, ht.eventually hga.eventually_nhds,
     (continuousAt_fst.tendsto.comp hu).eventually (lt_mem_nhds hz),
-    (hw.limit_drift ha ToricCorner.wave_contDiff ToricCorner.wave_hasCompactSupport scale_limit hb).2,
+    (hw.limit_drift ha ToricCorner.wave_contDiff ToricCorner.wave_hasCompactSupport scale_limit
+      hb).2,
     hu.eventually hg.eventually,
-    correction hw ha g k c hg hgw hga ToricCorner.wave_contDiff ToricCorner.wave_hasCompactSupport scale_limit ht,
+    correction hw ha g k c hg hgw hga ToricCorner.wave_contDiff
+      ToricCorner.wave_hasCompactSupport scale_limit ht,
     hu.eventually hc] with p hs hg hga hq hd hg' he hc
   exact alignment_mk hs hg (cuff_da ha hg hga) hq hd.sa hg' he hc
 
@@ -255,9 +264,9 @@ end Yamabe.Surgery.ProductGeometry.Shear
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # The recipe at an open seam
@@ -307,7 +316,8 @@ lemma alignment (e : Seam) (i : Fin 3) {z : Pair} (h₁ : 0 < z.2.1)
   have he : ∀ᶠ y in 𝓝 z.2, |y.1| < convertWidth :=
     continuousAt_fst.abs.eventually (gt_mem_nhds hz)
   refine regime_germ (eventually_alignment darboux e.smooth_alpha
-    (e.twist i) (e.shift i) h₁ (Pants.cuff_invLocalDiffeomorphismAt i (hz.trans hcw)).smoothAt ?_ ?_ ?_)
+    (e.twist i) (e.shift i) h₁ (Pants.cuff_invLocalDiffeomorphismAt i (hz.trans hcw)).smoothAt
+      ?_ ?_ ?_)
   · exact he.mono fun _ hy => Pants.area_cuff i (hy.trans hcw)
   · exact he.mono fun _ hy => e.alpha_cuff i (hy.trans hcw)
   · filter_upwards [he, continuousAt_fst.eventually (lt_mem_nhds h₁)] with y hy hp
@@ -338,4 +348,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

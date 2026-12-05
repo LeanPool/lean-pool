@@ -8,7 +8,11 @@ module
 public import Mathlib.Algebra.Algebra.Basic
 public import Mathlib.Algebra.Field.Rat
 
-namespace OAI
+/-!
+# Cohomology: Cup Algebra
+-/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Cohomology.AlexanderSpanier
@@ -19,7 +23,9 @@ namespace Yamabe.Cohomology.AlexanderSpanier
 ℚ-vector space. This lets us export derived instances definitionally extending the additive
 instances while hiding their construction. -/
 structure ProductData (V : Type*) [AddCommGroup V] [Module ℚ V] where
+  /-- E of `ProductData`, of type `V`. -/
   e : V
+  /-- Multiplication of `ProductData`, of type `V → V → V`. -/
   mul : V → V → V
   left (x : V) : mul e x = x
   right (x : V) : mul x e = x
@@ -64,4 +70,4 @@ end Yamabe.Cohomology.AlexanderSpanier
 
 end
 
-end OAI
+end ExoticFourSphere

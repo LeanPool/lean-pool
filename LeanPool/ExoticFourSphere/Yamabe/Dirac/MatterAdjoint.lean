@@ -10,11 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.CliffordSymbol
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeActions
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Basic
 
-namespace OAI
-
 /-!
 # The matter Clifford representation
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -35,4 +35,4 @@ end Yamabe.Dirac
 
 end
 end
-end OAI
+end ExoticFourSphere

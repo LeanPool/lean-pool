@@ -13,12 +13,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Elliptic.L2Pairing
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Domain
 import LeanPool.ExoticFourSphere.Yamabe.Elliptic.InteriorRegularity
 
-namespace OAI
-
 /-!
 Elliptic estimates, kernel and range descriptions, and index formulas for first-order
 operators on closed manifolds.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -49,7 +49,8 @@ section
 include hD hP hQ
 
 omit [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] hP
+    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ V]
+      [FiniteDimensional ℝ W] hP
     hQ in
 /-- Characterization of smooth kernel. -/
 theorem FirstOrder.mem_smoothKernel {u : X → V} :
@@ -138,7 +139,8 @@ theorem Adjoint.solvable_iff [MeasurableSpace X] [BorelSpace X]
   Fredholm.solvable_iff hA hbij hf
 
 theorem Adjoint.finrank_coker (m : ℕ) [HighOrder m] :
-    finrank ℝ (Q.SobolevSections m ⧸ (sobolevOperator m P Q D).range) = finrank ℝ (smoothKernel Q D') :=
+    finrank ℝ (Q.SobolevSections m ⧸ (sobolevOperator m P Q D).range)
+      = finrank ℝ (smoothKernel Q D') :=
   by borelize X; exact Fredholm.finrank_coker hA hbij m
 
 theorem Adjoint.index (m : ℕ) [HighOrder m] :
@@ -216,4 +218,4 @@ end Yamabe.Elliptic
 
 end
 
-end OAI
+end ExoticFourSphere

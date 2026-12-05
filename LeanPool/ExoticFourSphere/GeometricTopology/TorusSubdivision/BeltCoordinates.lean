@@ -8,18 +8,20 @@ module
 public import LeanPool.ExoticFourSphere.GeometricTopology.NestedDecomposition.Approximation
 public import LeanPool.ExoticFourSphere.GeometricTopology.Shrinking.GeneralPositionFamily
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 Belt coordinates for the attaching regions of the handles, using the maximum norm on products.
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
+
 namespace GeometricTopology.TorusSubdivision
-open Function Set Topology TopologicalSpace Metric Filter _root_.OAI.GeometricTopology.Shrinking InvarianceOfDomain Point
+open Function Set Topology TopologicalSpace Metric Filter
+  _root_.ExoticFourSphere.GeometricTopology.Shrinking
+  InvarianceOfDomain Point
 open scoped InvarianceOfDomain.Point OnePoint
 
-set_option autoImplicit false
 noncomputable section
 
 abbrev PlaneProduct := Plane × Plane
@@ -27,7 +29,8 @@ abbrev OpenSolidTorus := Plane × SquareBoundary
 abbrev BandSpace := OpenSolidTorus × ℝ
 abbrev CompactifiedSpace := OnePoint PlaneProduct
 
-@[simp] theorem finrank_planeProduct : Module.finrank ℝ PlaneProduct = 4 := by simp [PlaneProduct, Plane]
+@[simp] theorem finrank_planeProduct : Module.finrank ℝ PlaneProduct = 4
+  := by simp [PlaneProduct, Plane]
 
 /-- base radial bands. -/
 abbrev circlePoint (x : SquareBoundary) := x.val.val
@@ -45,7 +48,8 @@ theorem rank_plane_gt_one : 1 < Module.rank ℝ Plane := by
   rw [← Module.finrank_eq_rank]; norm_num [Plane]
 
 scoped instance : PathConnectedSpace SquareBoundary := by
-  let _ := isPathConnected_iff_pathConnectedSpace.mp (isPathConnected_sphere rank_plane_gt_one (0 : Plane) zero_le_one)
+  let _ := isPathConnected_iff_pathConnectedSpace.mp (isPathConnected_sphere rank_plane_gt_one
+    (0 : Plane) zero_le_one)
   exact boundaryEquivSphere.symm.surjective.pathConnectedSpace boundaryEquivSphere.symm.continuous
 
 def markedAngle : SquareBoundary :=
@@ -62,7 +66,8 @@ theorem cone_open : IsOpenEmbedding expPolar := spin_open.comp
   rw [expPolar, norm_smul_of_nonneg (Real.exp_pos _).le, norm_ring, mul_one]
 
 @[simp] theorem cone_range : range expPolar = {0}ᶜ := by
-  change range (polarHomeomorph Plane ∘ (boundaryEquivSphere.prodCongr Real.expOrderIso.toHomeomorph)) = _
+  change range (polarHomeomorph Plane ∘ (boundaryEquivSphere.prodCongr
+    Real.expOrderIso.toHomeomorph)) = _
   rw [range_comp]; simp [spin_range]
 
 /-- OpenSolidTorus × log(height) coordinates -> point in the single sphere model. -/
@@ -75,28 +80,34 @@ def solid : Set OpenSolidTorus := closedUnitBall Plane ×ˢ univ
 
 def boundaryTorus : Set OpenSolidTorus := unitSphereSet Plane ×ˢ univ
 
-@[simp] theorem mem_solid (x : OpenSolidTorus) : x ∈ solid ↔ ‖x.1‖ ≤ 1 := (and_iff_left (mem_univ x.2)).trans mem_closedBall_zero_iff
-@[simp] theorem mem_boundaryTorus (x : OpenSolidTorus) : x ∈ boundaryTorus ↔ ‖x.1‖= 1 := (and_iff_left (mem_univ x.2)).trans mem_sphere_zero_iff_norm
+@[simp] theorem mem_solid (x : OpenSolidTorus) : x ∈ solid ↔ ‖x.1‖ ≤ 1 :=
+  (and_iff_left (mem_univ x.2)).trans mem_closedBall_zero_iff
+@[simp] theorem mem_boundaryTorus (x : OpenSolidTorus) : x ∈ boundaryTorus ↔ ‖x.1‖= 1 :=
+  (and_iff_left (mem_univ x.2)).trans mem_sphere_zero_iff_norm
 
 lemma solidInterior : (interior solid) = ball 0 1 ×ˢ (univ : Set SquareBoundary) := by
   rw [solid, interior_prod_eq, closedUnitBall, interior_closedBall _ one_ne_zero, interior_univ]
 
-@[simp] lemma mem_interior_solid (x : OpenSolidTorus) : x ∈ interior solid ↔ ‖x.1‖<1 := solidInterior ▸ (and_iff_left (mem_univ x.2)).trans mem_ball_zero_iff
+@[simp] lemma mem_interior_solid (x : OpenSolidTorus) : x ∈ interior solid ↔ ‖x.1‖<1 :=
+  solidInterior ▸ (and_iff_left (mem_univ x.2)).trans mem_ball_zero_iff
 lemma boundaryTorus_sub : boundaryTorus ⊆ solid := prod_mono sphere_subset_closedBall Subset.rfl
 lemma boundaryTorus_ring : solid \ interior solid = boundaryTorus := by
-  ext x; rw [Set.mem_sdiff, mem_solid, mem_interior_solid, mem_boundaryTorus, not_lt]; exact le_antisymm_iff.symm
+  ext x; rw [Set.mem_sdiff, mem_solid, mem_interior_solid, mem_boundaryTorus,
+    not_lt]; exact le_antisymm_iff.symm
 
 lemma solid_compact : IsCompact solid := (isCompact_closedBall ..).prod isCompact_univ
 lemma boundaryTorus_compact : IsCompact boundaryTorus := (isCompact_sphere ..).prod isCompact_univ
 lemma solid_con : IsConnected solid :=
-    ( (convex_closedBall (0 : Plane) 1).isConnected ⟨0, mem_closedBall_self zero_le_one⟩).prod isConnected_univ
+    ( (convex_closedBall (0 : Plane) 1).isConnected ⟨0, mem_closedBall_self zero_le_one⟩).prod
+      isConnected_univ
 lemma boundaryTorus_con : IsConnected boundaryTorus :=
     (isPathConnected_sphere rank_plane_gt_one _ zero_le_one).isConnected.prod isConnected_univ
 
 /-- Components of the drilled torus **complement**, belt part, stay connected in the model.
 No link splitting assumptions. -/
 theorem minus_open {X : Type*} [TopologicalSpace X] {A B : Set X} (h : IsPreconnected A) (v : B ⊆ A)
-    (b : IsClosed B) (p : (frontier B).Nonempty) (k : IsPreconnected (frontier B)) : IsConnected (A \ interior B) := by
+    (b : IsClosed B) (p : (frontier B).Nonempty) (k : IsPreconnected (frontier B))
+      : IsConnected (A \ interior B) := by
   let T := A \ interior B
   have m : frontier B ⊆ T := fun x h => ⟨v (b.frontier_subset h), h.2⟩
   refine ⟨p.mono m,?_⟩
@@ -113,11 +124,14 @@ theorem minus_open {X : Type*} [TopologicalSpace X] {A B : Set X} (h : IsPreconn
       by_cases v : z ∈ B; exact Or.inl (Or.inl (e ⟨subset_closure v, t⟩))
       exact Or.inr ⟨g, v⟩
     have u' : A ∩ (V ∩ W) = ∅ := eq_empty_iff_forall_notMem.mpr (by
-      rintro z ⟨u, r|r, t, f⟩; exact notMem_empty z (d ▸ (show z ∈ T ∩ _ from ⟨⟨u, notMem_subset interior_subset f⟩, r, t⟩)); exact f (interior_subset r))
-    rcases isPreconnected_iff_subset_of_disjoint.mp h V W (x.union isOpen_interior) (y.sdiff b) P u' with g|g
+      rintro z ⟨u, r|r, t, f⟩; exact notMem_empty z (d ▸ (show z ∈ T ∩ _ from ⟨⟨u,
+        notMem_subset interior_subset f⟩, r, t⟩)); exact f (interior_subset r))
+    rcases isPreconnected_iff_subset_of_disjoint.mp h V W (x.union isOpen_interior) (y.sdiff b)
+      P u' with g|g
     · exact fun t z => (g z.1).resolve_right z.2
     obtain ⟨z, p⟩ := p; exact ( (g (sdiff_subset (m p))).2 (b.frontier_subset p)).elim
-  rcases isPreconnected_iff_subset_of_disjoint.mp k u w x y (m.trans a) (subset_empty_iff.mp ((inter_subset_inter_left (u ∩ w) m).trans (subset_of_eq d))) with k|k
+  rcases isPreconnected_iff_subset_of_disjoint.mp k u w x y (m.trans a) (subset_empty_iff.mp
+    ((inter_subset_inter_left (u ∩ w) m).trans (subset_of_eq d))) with k|k
   · exact Or.inl (i x y a d k)
   exact Or.inr (i y x (union_comm u w ▸ a) (by rw [inter_comm w u]; exact d) k)
 
@@ -154,13 +168,15 @@ lemma connected_drilled {ι : Type*} {c : ι → TorusChart}
     have w : IsConnected (frontier (c i).solidImage) := by
       rw [(c i).frontier_solidImage]; exact boundaryTorus_con.image _
         (c i).embeds.continuous.continuousOn
-    refine minus_open k.isPreconnected ?_ (c i).solidImage_compact.isClosed w.nonempty w.isPreconnected
+    refine minus_open k.isPreconnected ?_ (c i).solidImage_compact.isClosed w.nonempty
+      w.isPreconnected
     intro x a; refine ⟨p _ a, fun t => ?_⟩
-    obtain ⟨j, t, f⟩ := mem_iUnion₂.mp t; exact disjoint_left.mp (h (show i ≠ j by rintro rfl; contradiction)) a (interior_subset f)
+    obtain ⟨j, t, f⟩ := mem_iUnion₂.mp t; exact disjoint_left.mp (h (show i ≠ j by rintro rfl;
+      contradiction)) a (interior_subset f)
 end TorusChart
 end
 end GeometricTopology.TorusSubdivision
 
 end
 
-end OAI
+end ExoticFourSphere

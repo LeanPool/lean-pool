@@ -9,14 +9,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FilterLimit.Space
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FilterLimit.DerivativeBounds
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SpaceParameters
 
-namespace OAI
-
 /-!
 # Smooth convergence from derivative bounds
 
 In finite dimension, pointwise convergence with locally uniform bounds through
 order `n + 1` gives convergence through order `n`.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -33,7 +33,7 @@ up to the boundary. -/
 theorem eventually_contDiff_of_bounded
     (hu : UniqueDiffOn ℝ s)
     (hc : ∀ x ∈ s, ∃ t ∈ 𝓝[s] x, t ⊆ s ∧ Convex ℝ t)
-    (hd : ∀ᶠ i in l, ContDiffOn ℝ (n+1 : ℕ∞) (fun x => f (.at i, x)) s)
+    (hd : ∀ᶠ i in l, ContDiffOn ℝ (n + 1 : ℕ∞) (fun x => f (.at i, x)) s)
     (hlim : ∀ x ∈ s, Tendsto (fun i => f (.at i, x)) l (𝓝 (f (.limitPoint, x))))
     (hb : ∀ k : ℕ, ↑k ≤ n+1 → ∀ x ∈ s, ∃ C, ∀ᶠ z in l ×ˢ 𝓝[s] x,
       ‖iteratedFDerivWithin ℝ k (fun y => f (.at z.1, y)) s z.2‖ ≤ C) :
@@ -54,7 +54,7 @@ theorem eventually_contDiff_of_bounded
 
 theorem smoothAt_of_bounded_local
     (hs : IsOpen s)
-    (hd : ∀ᶠ i in l, ContDiffOn ℝ (n+1 : ℕ∞) (fun x => f (.at i, x)) s)
+    (hd : ∀ᶠ i in l, ContDiffOn ℝ (n + 1 : ℕ∞) (fun x => f (.at i, x)) s)
     (hlim : ∀ x ∈ s, Tendsto (fun i => f (.at i, x)) l (𝓝 (f (.limitPoint, x))))
     (hb : ∀ k : ℕ, ↑k ≤ n+1 → ∀ x ∈ s, ∃ C, ∀ᶠ z in l ×ˢ 𝓝 x,
       ‖iteratedFDeriv ℝ k (fun y => f (.at z.1, y)) z.2‖ ≤ C)
@@ -85,7 +85,7 @@ theorem smoothAt_of_bounded_local
 
 theorem smoothAt_of_bounded
     (hs : IsOpen s)
-    (hd : ∀ᶠ i in l, ContDiffOn ℝ (n+1 : ℕ∞) (fun x => f (.at i, x)) s)
+    (hd : ∀ᶠ i in l, ContDiffOn ℝ (n + 1 : ℕ∞) (fun x => f (.at i, x)) s)
     (hlim : ∀ x ∈ s, Tendsto (fun i => f (.at i, x)) l (𝓝 (f (.limitPoint, x))))
     (hb : ∀ k : ℕ, ↑k ≤ n+1 → ∃ C, ∀ᶠ i in l, ∀ x ∈ s,
       ‖iteratedFDeriv ℝ k (fun y => f (.at i, y)) x‖ ≤ C)
@@ -102,4 +102,4 @@ end Yamabe.Manifolds.FilterLimit
 
 end
 
-end OAI
+end ExoticFourSphere

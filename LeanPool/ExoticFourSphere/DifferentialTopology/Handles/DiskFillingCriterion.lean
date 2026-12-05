@@ -7,15 +7,14 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.CornerCoordinates
 
-namespace OAI
+/-! Disk filling criterion for a tower with a prescribed framed attaching circle. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Disk filling criterion for a tower with a prescribed framed attaching circle. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -29,8 +28,10 @@ the prescribed smooth boundary germ.
 -/
 def TowerDiskFilling : Prop :=
  ∀ x : Tower, x.Admissible → x.HasLevels Tower.cappingPattern →
-  ∀ U : Set complexTwoSpace, IsOpen U → InwardBoundary x.attachingBoundary U → x.interiorSupport ⊆ U →
-   ∃d:complexTwoSpace ≃ₜ complexTwoSpace, SameBoundaryGerm d x.attachingBoundary.chart ∧ MapsTo (diskMap d) (ball 0 1) U
+  ∀ U : Set complexTwoSpace, IsOpen U → InwardBoundary x.attachingBoundary U →
+    x.interiorSupport ⊆ U →
+   ∃d:complexTwoSpace ≃ₜ complexTwoSpace, SameBoundaryGerm d x.attachingBoundary.chart ∧
+     MapsTo (diskMap d) (ball 0 1) U
 
 variable {V U : Set complexTwoSpace}
 namespace CollaredTower
@@ -38,7 +39,8 @@ namespace CollaredTower
 /-- An inward neighborhood of the tower disjoint from the outer collar. -/
 lemma exists_inward_neighborhood {t : CollaredTower V} (o : IsOpen U) (v : U ⊆ V)
     (a : t.tower.support ⊆ U) :
-   ∃ N ⊆ U\t.collar.support, IsOpen N ∧ t.tower.interiorSupport ⊆ N ∧ InwardBoundary t.tower.attachingBoundary N := by
+   ∃ N ⊆ U\t.collar.support, IsOpen N ∧ t.tower.interiorSupport ⊆ N ∧
+     InwardBoundary t.tower.attachingBoundary N := by
  obtain ⟨H, h, c, p⟩ := t.tower.attachingBoundary.diffeoOn.extends_to_open isCompact_attachingCircle
  let R : Set complexTwoSpace := {z|1 ≤‖z.1‖}
  obtain ⟨J, u, l, w⟩ := mem_nhdsSet_iff_exists.mp
@@ -47,18 +49,21 @@ lemma exists_inward_neighborhood {t : CollaredTower V} (o : IsOpen U) (v : U ⊆
    (u.inter h) (subset_inter l c)
 
  set F := t.tower.attachingBoundary.chart '' (closure M ∩ R)
- have m : IsClosed F := ((k.inter_right (isClosed_le continuous_const continuous_fst.norm)).image_of_continuousOn
+ have m : IsClosed F := ((k.inter_right (isClosed_le continuous_const
+   continuous_fst.norm)).image_of_continuousOn
     (p.cont.mono (inter_subset_left.trans (z.trans inter_subset_right)))).isClosed
  refine ⟨_, sdiff_subset, (small_proper t.collar.openComplement o v).sdiff m,?_,?_⟩
  · exact fun q g => ⟨⟨a g.1, (t.occupiesExterior g).2⟩, by
      rintro ⟨r, ⟨i, e⟩, f⟩
      apply g.2
      have b := (w (z i).1).mp (show _ ∈ t.tower.support from f.symm ▸ g.1)
-     exact ⟨_, attachingCircle_iff.mpr ⟨antisymm (mem_closedUnitDisk_iff.mp (t.tower.boundaryDomain_sub b.1)) e, b.2⟩, f⟩⟩
+     exact ⟨_, attachingCircle_iff.mpr ⟨antisymm (mem_closedUnitDisk_iff.mp
+       (t.tower.boundaryDomain_sub b.1)) e, b.2⟩, f⟩⟩
  intro g i
  have b : t.tower.attachingBoundary.chart g ∈ U := a (t.tower.inlet_subset (mem_image_of_mem _ i))
  filter_upwards[x.eventually_mem (y i),
-     (t.tower.attachingBoundary.diffeoOn.smoothAt _ i).continuousAt.eventually <| o.eventually_mem b,
+     (t.tower.attachingBoundary.diffeoOn.smoothAt _ i).continuousAt.eventually <|
+       o.eventually_mem b,
      (t.collar.boundaryModel.congrNear t.sameBoundary) g i]
    with q g m' n
  have f : t.tower.attachingBoundary.chart q ∈ F ↔ q ∈ R :=
@@ -77,7 +82,8 @@ lemma TowerFamily.PairwiseDisjoint.exists_separated_tower_neighborhoods {G : Tow
      Pairwise (Disjoint on N) ∧
       ∀ i, IsOpen (N i) ∧ N i ⊆ V ∧ (G i).tower.support ⊆ N i ∧
         ∀ j, i ≠ j → Disjoint (N i) (G j).collar.support := by
- obtain ⟨M, m, a⟩ := Tower.exists_disjoint_neighborhoods o (fun i => (G i).tower.compact_support.isClosed)
+ obtain ⟨M, m, a⟩ := Tower.exists_disjoint_neighborhoods o (fun i =>
+   (G i).tower.compact_support.isClosed)
     (fun i => (G i).image.trans (G i).support_subset_ambient)
     (fun i j d => (p d).mono (G i).image (G j).image)
  let y i := V ∩ ⋂j ∈ {j|i ≠ j}, V\(G j).collar.support
@@ -122,4 +128,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

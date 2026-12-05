@@ -11,7 +11,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Topology.Algebra.OpenSubgroup
 
-namespace OAI
+/-!
+# Smooth Group Hom: Winding
+-/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Manifolds
@@ -47,7 +51,8 @@ variable {H : Type*} [Group H] [TopologicalSpace H] [Space H] [SmoothGroup H]
 include hp
 
 lemma SmoothGroupHom.IsCover.wind_loop {g : G} (e : p g = 1) :
-    ∃ f : UnitAddCircle → H, Smooth ⊤ f ∧ f 0 = 1 ∧ Winding.liftedEndpoint p (fun t => f (t : ℝ)) = g := by
+    ∃ f : UnitAddCircle → H, Smooth ⊤ f ∧ f 0 = 1 ∧ Winding.liftedEndpoint p (fun t => f (t
+      : ℝ)) = g := by
   obtain ⟨h, sh, h₀, h₁⟩ := Lie.connected_smooth_path g
   let k (z : ℝ) := h (Real.smoothTransition (2*z + 1/2))
   have sk : Smooth ⊤ k := sh.comp ((Smooth.of_contDiff Real.smoothTransition.contDiff).comp
@@ -67,7 +72,8 @@ lemma SmoothGroupHom.IsCover.wind_loop {g : G} (e : p g = 1) :
     intro x
     by_cases hx : ‖x - c‖ < 1/2
     · have sa : SmoothAt ⊤ (fun y => circleLog (y-c)) x := by
-        simpa only [← coord_circle] using (show SmoothAt ⊤ (coord c) x from smoothWithin_coord_circle hx)
+        simpa only [← coord_circle] using (show SmoothAt ⊤ (coord c) x from
+          smoothWithin_coord_circle hx)
       exact p.smooth.comp_smoothAt (sk.comp_smoothAt sa)
     · have ha : ContinuousAt (fun y => ‖y - c‖) x := by fun_prop
       refine (show SmoothAt ⊤ (fun _ => (1:H)) x from smoothAt_const).congr_of_eventuallyEq ?_
@@ -86,7 +92,8 @@ lemma SmoothGroupHom.IsCover.wind_loop {g : G} (e : p g = 1) :
       · unfold v; rw [l (by linarith), map_one]
     · unfold c
       rw [← AddCircle.coe_sub,
-        (AddCircle.norm_coe_eq_abs_iff (p := (1:ℝ)) (x := (t:ℝ) - 1/2) one_ne_zero).mpr (by simpa using bd), ht]
+        (AddCircle.norm_coe_eq_abs_iff (p := (1:ℝ)) (x := (t:ℝ) - 1/2) one_ne_zero).mpr (by
+          simpa using bd), ht]
       norm_num
   have vl : v 0 = 1 := l (by norm_num)
   have vr : v 1 = g := r (by norm_num)
@@ -106,4 +113,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

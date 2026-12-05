@@ -10,9 +10,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.MixedBasic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.FiberMaps
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 
-namespace OAI
-
 /-! # Vector bundle API for mixed Sobolev plots -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -101,7 +101,8 @@ theorem eventually (hf : b.MixedSectionWithin n m f s p x) (hb : b.RegularAt (n 
     ∀ᶠ z in 𝓝[insert p s ×ˢ univ] (p, x), b.MixedSectionWithin n m f s z.1 z.2 := by
   have hb' := hb.2
   rw [nhdsWithin_univ, insert_eq_of_mem (mem_univ _)] at hb'
-  filter_upwards [continuousWithinAt_snd.tendsto.eventually hb', hf.localFrame.eventually] with z hb hf
+  filter_upwards [continuousWithinAt_snd.tendsto.eventually hb',
+    hf.localFrame.eventually] with z hb hf
   exact (frame_aux hb.2).mpr hf
 
 omit [HighOrder m] [Domain X] in
@@ -194,7 +195,8 @@ theorem post {h : X → E → F}
   unfold SmoothFiberMapAt SmoothFiberMapWithin at hh
   have hn := hh.self_of_nhdsWithin (mem_insert ..)
   rw [insert_eq_of_mem (mem_univ _), preimage_univ] at hn
-  refine ((MixedRegularityWithin.space_id.prodMk hf.localFrame).post (hn _)).congr (.of_forall fun z => ?_)
+  refine ((MixedRegularityWithin.space_id.prodMk hf.localFrame).post (hn _)).congr (.of_forall
+    fun z => ?_)
   simp only [inFrames, ContinuousLinearEquiv.apply_symm_apply]
 
 theorem postFam {A : Type} [TopologicalSpace A] [Space A]
@@ -205,7 +207,8 @@ theorem postFam {A : Type} [TopologicalSpace A] [Space A]
     c.MixedSectionWithin n m (fun q x => h q x (g q x)) t q x := by
   unfold SmoothFiberMapWithin at hh
   have hn := hh.self_of_nhdsWithin (mem_insert ..)
-  refine ((((MixedRegularityWithin.param smoothWithin_id).prodMk MixedRegularityWithin.space_id).prodMk hg.localFrame).postW
+  refine ((((MixedRegularityWithin.param smoothWithin_id).prodMk
+    MixedRegularityWithin.space_id).prodMk hg.localFrame).postW
     (hn _) (eventually_mem_nhdsWithin.mono fun _ => mem_insert_of_mem _)).congr
       (.of_forall fun z => ?_)
   simp only [inFrames, frame_pull, id_eq, ContinuousLinearEquiv.apply_symm_apply]
@@ -271,9 +274,9 @@ end MixedSection
 end Yamabe.Manifolds.Bundle
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! # Vector bundle API for mixed Sobolev plots -/
 
@@ -318,4 +321,4 @@ end Yamabe.Manifolds.Bundle.MixedSectionWithin
 
 end
 
-end OAI
+end ExoticFourSphere

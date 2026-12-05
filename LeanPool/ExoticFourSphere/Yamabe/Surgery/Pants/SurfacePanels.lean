@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Klein.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.SurfaceDefinitions
 
-namespace OAI
-
 /-!
 # Panel charts on doubled pants
 
@@ -21,6 +19,8 @@ extends each bijection to the open domain `W`, larger than `half`.
 We characterize sides and other geometrically important subsets
 on these extended charts.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -36,7 +36,8 @@ variable {x y : B} {i j : Fin 3} {a a' : Pants} {b c : Bool}
 
 /-! ## Panels on the set-theoretic double -/
 
-theorem ext_raw (h : a.coordinate = a'.coordinate) (ht : a.foldHeight = a'.foldHeight) : a = a' := by
+theorem ext_raw (h : a.coordinate = a'.coordinate) (ht : a.foldHeight = a'.foldHeight) : a = a'
+  := by
   cases a; cases a'; congr
 
 theorem exists_side (a : Pants) : ∃ b, a ∈ side b := a.foldHeight_mem
@@ -56,7 +57,7 @@ theorem height_eq (b c : Bool) (x : B) :
 theorem edge_subset_side (i : Fin 3) (b : Bool) : edge i ⊆ side b := by
   intro a ha
   obtain ⟨c, hc⟩ := a.foldHeight_mem
-  show a.foldHeight = height b a.coordinate
+  change a.foldHeight = height b a.coordinate
   rw [hc, height_eq]
   exact Or.inr ⟨i, ha⟩
 
@@ -133,7 +134,8 @@ theorem fromCuff_mem_W (i : Fin 3) {w : B} (hw : |w.1| < width) :
     fromCuff i w ∈ W ↔ -width < bd w.1 w.2 ∧ -width < bd w.1 (-w.2) := by
   rw [abs_lt] at hw
   change _ ∧ _ ↔ _
-  rw [and_iff_right ((fromCuff_mem_collaredHexagon i hw.2).mpr hw.1), ← toSeam_fromCuff_next, ← toSeam_fromCuff_prev]
+  rw [and_iff_right ((fromCuff_mem_collaredHexagon i hw.2).mpr hw.1), ← toSeam_fromCuff_next,
+    ← toSeam_fromCuff_prev]
   refine ⟨fun h => ⟨h _, h _⟩, fun h j => ?_⟩
   rcases trichotomy i j with rfl | rfl | rfl
   · apply neg_width_lt.trans
@@ -196,7 +198,8 @@ theorem reflect_mem_half {i : Fin 3} {x : B} (hx : x ∈ W) (hi : (toSeam i x).1
   exact neg_nonneg.mpr hi
 
 theorem reflect_eq (hx : x ∈ D) (hi : (toSeam i x).1 = 0) : reflect i x = x := by
-  rw [reflect, show -(toSeam i x).1 = (toSeam i x).1 by rw [hi, neg_zero], Prod.mk.eta, fromSeam_toSeam i hx]
+  rw [reflect, show -(toSeam i x).1 = (toSeam i x).1 by rw [hi, neg_zero], Prod.mk.eta,
+    fromSeam_toSeam i hx]
 
 theorem overEdge_spec (hx : x ∈ W) (hb : x ∉ half) :
     (toSeam (overEdge x) x).1 < 0 := by
@@ -235,7 +238,8 @@ theorem toSeam_panel (b : Bool) {x : B} (hx : x ∈ W) {i : Fin 3} (hi : (toSeam
 
 theorem strip_pt_iff (b : Bool) (hx : x ∈ W) (i : Fin 3) :
     (toSeam i (panel b x).coordinate).1 < width ↔ (toSeam i x).1 < width := by
-  have H (j : Fin 3) (hj : (toSeam j x).1 < width) : (toSeam j (panel b x).coordinate).1 < width := by
+  have H (j : Fin 3) (hj : (toSeam j x).1 < width) : (toSeam j (panel b x).coordinate).1 < width
+    := by
     rw [toSeam_panel b hx hj]
     exact abs_lt.mpr ⟨hx.2 j, hj⟩
   refine ⟨fun hi => ?_, H i⟩
@@ -247,7 +251,7 @@ theorem strip_pt_iff (b : Bool) (hx : x ∈ W) (i : Fin 3) :
 
 theorem panel_edge_iff (b : Bool) {x : B} (hx : x ∈ W) (i : Fin 3) :
     panel b x ∈ edge i ↔ q i x = -1 := by
-  show q i _ = -1 ↔ _
+  change q i _ = -1 ↔ _
   rw [← toSeam_zero i (panel b x).coordinate_mem.1.1, ← toSeam_zero i (W_subset_D hx)]
   by_cases hi : (toSeam i x).1 < width
   · rw [toSeam_panel b hx hi]; exact abs_eq_zero
@@ -314,7 +318,7 @@ theorem panel_overlap {b c : Bool} (hbc : b ≠ c) {x y : B} (hx : x ∈ W) (hy 
 /-! ## Compact core in panel coordinates -/
 
 theorem mem_core_iff {a : Pants} : a ∈ core ↔ ∀ i, q i a.coordinate ≤ 1 := by
-  show (∀ i, |q i a.coordinate| ≤ 1) ↔ _
+  change (∀ i, |q i a.coordinate| ≤ 1) ↔ _
   exact forall_congr' fun i => abs_le.trans (and_iff_right (a.coordinate_mem.2 i))
 
 theorem toCuff_panel (b : Bool) {x : B} (hx : x ∈ W) (i : Fin 3) :
@@ -329,9 +333,11 @@ theorem toCuff_panel (b : Bool) {x : B} (hx : x ∈ W) (i : Fin 3) :
   · exact Or.inr ⟨(toSeam_apart (reflect_mem_D _ _) (reflect_strip j hx)).1,
       (toSeam_apart (W_subset_D hx) (hj.trans width_pos)).1⟩
   · left
-    rw [← fromSeam_toSeam j (W_subset_D hx), reflect_fromSeam, toCuff_fromSeam_next, toCuff_fromSeam_next, bd_neg]
+    rw [← fromSeam_toSeam j (W_subset_D hx), reflect_fromSeam, toCuff_fromSeam_next,
+      toCuff_fromSeam_next, bd_neg]
   · left
-    rw [← fromSeam_toSeam j (W_subset_D hx), reflect_fromSeam, toCuff_fromSeam_prev, toCuff_fromSeam_prev, bd_neg]
+    rw [← fromSeam_toSeam j (W_subset_D hx), reflect_fromSeam, toCuff_fromSeam_prev,
+      toCuff_fromSeam_prev, bd_neg]
 
 theorem panel_core_iff (b : Bool) {x : B} (hx : x ∈ W) :
     panel b x ∈ core ↔ ∀ i, q i x ≤ 1 := by
@@ -347,7 +353,7 @@ theorem image_hex (b : Bool) : panel b '' hex = side b ∩ core := by
   constructor
   · rintro ⟨x, hx, rfl⟩
     refine ⟨panel_mem_side b (hex_subset_half hx), ?_⟩
-    show (panel b x).coordinate ∈ hex
+    change (panel b x).coordinate ∈ hex
     rwa [pt_panel b (hex_subset_half hx)]
   · exact fun h => ⟨_, h.2, panel_pt h.1⟩
 
@@ -383,7 +389,8 @@ theorem symm_panel (σ : Equiv.Perm (Fin 3)) (f b : Bool) {x : B} (hx : x ∈ W)
     sym_reflect, panel_reflect _ ((sym_mem_W σ x).mpr hx) hj, Bool.xor_not, Bool.not_not]
 
 theorem pt_symm (σ : Equiv.Perm (Fin 3)) (f : Bool) (a : Pants) :
-    (symm σ f a).coordinate = sym σ a.coordinate := by rw [symm_def, pt_panel _ ((sym_mem_half σ _).mpr a.coordinate_mem)]
+    (symm σ f a).coordinate = sym σ a.coordinate := by rw [symm_def,
+      pt_panel _ ((sym_mem_half σ _).mpr a.coordinate_mem)]
 
 theorem symm_id (a : Pants) : symm 1 false a = a := by
   obtain ⟨b, x, hx, rfl⟩ := exists_panel a
@@ -433,4 +440,4 @@ end Yamabe.Surgery.Pants.SurfaceTopology
 
 end
 
-end OAI
+end ExoticFourSphere

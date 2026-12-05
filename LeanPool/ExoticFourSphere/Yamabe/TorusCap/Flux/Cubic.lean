@@ -10,8 +10,6 @@ public import Mathlib.Tactic.GCongr
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 
-namespace OAI
-
 /-!
 # Elementary transmission estimate on cubic remainders
 
@@ -27,6 +25,8 @@ term integrates to 0 (orthogonality condition), and soft cubic inequality.
 Thus cubic errors are controlled by a small multiple of (1-h) times squared L² norms of
 p,n, suitable for absorption into quadratic energy differences.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -204,4 +204,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

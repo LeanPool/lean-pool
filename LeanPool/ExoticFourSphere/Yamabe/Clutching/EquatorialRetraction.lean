@@ -11,11 +11,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.RoundSphere.Transition
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionGroup
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 
-namespace OAI
-
 /-! Smooth radial deformation to equator. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -50,7 +48,8 @@ theorem hat_north (q : Sp1) : unitQuaternion (sphereCoordinates q) = q := by
 theorem hat_smoothOn : SmoothOn ⊤ unitQuaternion {0}ᶜ := by
   apply (smoothOn_induced_iff Sp1.isometry_coe.isEmbedding.isInducing).mpr
   exact fun _ hx =>
-    (SmoothAt.of_contDiffOn contDiffOn_coe_unitQuaternion (isOpen_compl_singleton.mem_nhds hx)).smoothWithin
+    (SmoothAt.of_contDiffOn contDiffOn_coe_unitQuaternion (isOpen_compl_singleton.mem_nhds
+      hx)).smoothWithin
 
 /-- One chart and contractibility away from its center. -/
 structure RadialChart (X : Type) [TopologicalSpace X] [Space X] where
@@ -126,8 +125,10 @@ theorem radial_one (x) : w.radial (1,x) = w.equator (w.direction x) := by
   rfl
 
 theorem radial_smoothOn : SmoothOn ⊤ w.radial (Icc 0 1 ×ˢ w.overlap) :=
-  w.sm.comp_smoothOn (((smoothOn_const.sub smoothOn_fst).smul (w.inv_smoothOn.comp smoothOn_snd fun _ hp => hp.2.1)).add
-    (smoothOn_fst.smul (smooth_north.comp_smoothOn (w.direction_smoothOn.comp smoothOn_snd fun _ hp => hp.2))))
+  w.sm.comp_smoothOn (((smoothOn_const.sub smoothOn_fst).smul (w.inv_smoothOn.comp smoothOn_snd
+    (fun z (hz : z ∈ Icc (0 : ℝ) 1 ×ˢ w.overlap) => hz.2.1))).add
+    (smoothOn_fst.smul (smooth_north.comp_smoothOn (w.direction_smoothOn.comp smoothOn_snd fun _
+      hp => hp.2))))
 
 theorem radial_maps : MapsTo w.radial (Icc 0 1 ×ˢ w.overlap) w.overlap := by
   rintro ⟨t,x⟩ ⟨ht, hx⟩
@@ -152,7 +153,8 @@ def Presents (P : Bundle X G) (f : Sp1 → G) : Prop :=
 variable [SmoothGroup G]
 
 theorem presents_smooth {f} (h : w.Presents P f) : Smooth ⊤ f := by
-  have hh := (HasTransition.so h).comp (w.equator_smooth.smoothOn (s := univ)) (fun q _ => w.equator_mem q)
+  have hh := (HasTransition.so h).comp (w.equator_smooth.smoothOn (s := univ)) (fun q _ =>
+    w.equator_mem q)
   simpa only [Function.comp_def, direction_equator, smoothOn_univ] using hh
 
 variable [T1Space X] [HasSmoothBumps ⊤ X]
@@ -166,10 +168,11 @@ theorem presents_of_hasTransition {u} (h : HasTransition P w.chartImage w.punctu
 
 theorem presents_homotopic {f g} (h : w.Presents P f)
     {H : ℝ × Sp1 → G} (hH : Smooth ⊤ H)
-    (h₀ : ∀ q, H (0,q) = f q) (h₁ : ∀ q, H (1,q) = g q) :
+    (h₀ : ∀ q, H (0, q) = f q) (h₁ : ∀ q, H (1, q) = g q) :
     w.Presents P g :=
   HasTransition.adjust h w.isOpen (mem_range_self _)
-    (hH.comp_smoothOn (smoothOn_fst.prodMk (w.direction_smoothOn.comp smoothOn_snd fun _ hp => hp.2)))
+    (hH.comp_smoothOn (smoothOn_fst.prodMk (w.direction_smoothOn.comp smoothOn_snd fun _ hp =>
+      hp.2)))
     (fun x _ => h₀ (w.direction x)) (fun x _ => h₁ (w.direction x))
 
 end RadialChart
@@ -179,4 +182,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

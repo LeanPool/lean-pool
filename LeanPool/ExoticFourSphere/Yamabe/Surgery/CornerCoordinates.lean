@@ -9,8 +9,6 @@ public import Mathlib.Data.Fintype.Sum
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockLabels
 public import Mathlib.Topology.Instances.AddCircle.Real
 
-namespace OAI
-
 /-!
 # Corner combinatorics
 
@@ -19,6 +17,8 @@ To develop its normal plane and record its order-two holonomy it is
 convenient to develop *twice around* it. The resulting developed sectors
 are indexed by twenty petals, forming complete fans.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 namespace Yamabe.Surgery
@@ -29,15 +29,22 @@ namespace Sector
 to local sector coordinates. `sign` records the running sign, necessarily
 negative after going once around the half-fan. -/
 structure Frame where
+  /-- A of `Frame`, of type `ℤ`. -/
   a : ℤ
+  /-- B of `Frame`, of type `ℤ`. -/
   b : ℤ
+  /-- C of `Frame`, of type `ℤ`. -/
   c : ℤ
+  /-- Differential of `Frame`, of type `ℤ`. -/
   d : ℤ
+  /-- Sign of `Frame`, of type `ℤ`. -/
   sign : ℤ
 deriving DecidableEq
 
 structure SectorFrame where
+  /-- Fan of `SectorFrame`, of type `Fin 5`. -/
   fan : Fin 5
+  /-- Frame of `SectorFrame`, of type `Frame`. -/
   frame : Frame
 
 open Seam in
@@ -51,7 +58,9 @@ def sectorFrame (s : Sector) : SectorFrame :=
     (triple ⟨2, ⟨0,-1,1,-1,-1⟩⟩ ⟨1, ⟨0,-1,1,1,-1⟩⟩ ⟨4, ⟨0,1,-1,0,1⟩⟩)
     s.edge s.cuff
 
+/-- Fan defined by `s.sectorFrame.fan`. -/
 def fan (s : Sector) : Fin 5 := s.sectorFrame.fan
+/-- Frame defined by `s.sectorFrame.frame`. -/
 def frame (s : Sector) : Frame := s.sectorFrame.frame
 
 def first (k : Fin 5) : Sector :=
@@ -102,8 +111,10 @@ def sector : DevelopedSector → Sector
   | extra0 => Sector.first 4
   | extra1 => (Sector.first 4).next
 
+/-- Fan defined by `p.sector.fan`. -/
 def fan (p : DevelopedSector) : Fin 5 := p.sector.fan
 
+/-- First defined by `base (Sector.first k)`. -/
 def first (k : Fin 5) : DevelopedSector := base (Sector.first k)
 
 def next : DevelopedSector → DevelopedSector
@@ -129,9 +140,11 @@ def prev : DevelopedSector → DevelopedSector
 @[simp] theorem fan_prev : ∀ p : DevelopedSector, p.prev.fan = p.fan := by decide
 
 theorem exceptional_cases :
-    ∀ p : DevelopedSector, p.fan = 4 → p = first 4 ∨ p = (first 4).next ∨ p = extra0 ∨ p = extra1 := by
+    ∀ p : DevelopedSector, p.fan = 4 → p = first 4 ∨ p = (first 4).next ∨ p = extra0 ∨ p
+      = extra1 := by
   decide
 
+/-- Opposite defined by `if p.fan = 4 then p.next.next else p`. -/
 def opposite (p : DevelopedSector) : DevelopedSector := if p.fan = 4 then p.next.next else p
 
 @[simp] theorem sector_opposite : ∀ p : DevelopedSector, p.opposite.sector = p.sector := by decide
@@ -162,9 +175,9 @@ end DevelopedSector
 end Yamabe.Surgery
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -182,8 +195,10 @@ def deck (x : CornerCoord) : CornerCoord :=
 /-- The core torus (or its preimage). -/
 def OnCore (x : CornerCoord) : Prop := x.1.1 = 0 ∧ x.2.1 = 0
 
+/-- In quadrant defined by `0 ≤ x.1.1 ∧ 0 ≤ x.2.1`. -/
 def InQuadrant (x : CornerCoord) : Prop := 0 ≤ x.1.1 ∧ 0 ≤ x.2.1
 
+/-- The subset of `x` satisfying `|x.1.1| < r ∧ |x.2.1| < r`. -/
 def box (r : ℝ) : Set CornerCoord := {x | |x.1.1| < r ∧ |x.2.1| < r}
 
 end CornerCoord
@@ -195,6 +210,7 @@ def turn (s : Sector) (x : CornerCoord) : CornerCoord :=
    (-x.1.1, (-s.edge.sign) • (x.1.2 + s.edge.twist s.cuff • x.2.2)
       + (↑(s.edge.shift s.cuff) : UnitAddCircle)))
 
+/-- Adj defined by `⟨f.d,-f.b,-f.c,f.a,f.sign⟩`. -/
 def Frame.adj (f : Frame) : Frame := ⟨f.d,-f.b,-f.c,f.a,f.sign⟩
 
 def Frame.act (f : Frame) (x : CornerCoord) : CornerCoord :=
@@ -223,4 +239,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

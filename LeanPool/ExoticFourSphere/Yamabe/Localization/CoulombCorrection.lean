@@ -15,15 +15,6 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.GaugeOnAction
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.TraceConvergence
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryGauge.Slice
 
-namespace OAI
-
-@[expose] public section
-noncomputable section
-
-set_option autoImplicit false
-
-namespace Yamabe.Localization.Seam.SeamRestriction
-
 /-!
 # Coulomb and guard correction
 
@@ -32,7 +23,16 @@ the Coulomb slice by small BoundaryGauges corrections. TemporalGauge size smalln
 holds for *any* cylindrical extensions of the composite boundary gauge.
 -/
 
-open Manifolds Monopole TorusCap TorusCap.Boundary.Collar TorusCap.Boundary.TemporalGauge Set Filter Topology
+namespace ExoticFourSphere
+
+@[expose] public section
+noncomputable section
+
+
+namespace Yamabe.Localization.Seam.SeamRestriction
+
+open Manifolds Monopole TorusCap TorusCap.Boundary.Collar TorusCap.Boundary.TemporalGauge Set
+  Filter Topology
 open Manifolds.Bundle
 
 def ExtendsBoundaryGauge (a : Cyl → SpinGaugeGroup) (g : BoundaryGauges) : Prop :=
@@ -44,7 +44,8 @@ def ConnectedBoundaryGauge (a : Cyl → SpinGaugeGroup) : Prop :=
 structure SmallCoulombTrace (ρ : ℝ) (t : TorusAngles) (w : Configuration Cyl) : Prop where
   neg : size .neg t w < ρ
   pos : size .pos t w < ρ
-  coulomb : ∃ v : TangentialTrace, ⇑v = shadow w ∧ TangentialTrace.longitudinalProjection t (v - referenceTrace t) = 0
+  coulomb : ∃ v : TangentialTrace, ⇑v = shadow w ∧ TangentialTrace.longitudinalProjection t (v -
+    referenceTrace t) = 0
 
 /-- Can gauge into guard and slice. Only trace of gauge is specified. -/
 def HasGaugedTrace (s : Set Cyl) (ρ : ℝ) (t : TorusAngles) (w : Configuration Cyl) : Prop :=
@@ -118,7 +119,8 @@ theorem rectify (hρ : 0 < ρ) {w : ℕ → Configuration Cyl} {z : Configuratio
   obtain ⟨f,hf,hf₀,hfslice⟩ := (smallTrace_referenceTrace t).fixGauge
   let τ := f ∘ u
   have hτ : Tendsto τ l (𝓝 1) := hf₀ ▸ hf.tendsto.comp hu
-  suffices H : ∀ᶠ i in l, ∀ a, GaugeOnCollar s 7 a ∧ ExtendsBoundaryGauge a (τ i) → SmallCoulombTrace ρ t (adjust a (w i)) by
+  suffices H : ∀ᶠ i in l, ∀ a, GaugeOnCollar s 7 a ∧ ExtendsBoundaryGauge a (τ i) →
+    SmallCoulombTrace ρ t (adjust a (w i)) by
     filter_upwards [H, hτ.eventually evTG] with i hi hiτ
     exact ⟨_, hiτ, fun a ha he => hi a ⟨ha,he⟩⟩
   apply ev_uniform
@@ -138,7 +140,8 @@ theorem rectify (hρ : 0 < ρ) {w : ℕ → Configuration Cyl} {z : Configuratio
   rw [shadow_adjust hs hzero (hai.1.of_le (by decide)), hed, ← hei]
   exact funext (traceGaugeAction_act_eq_onGauge _ _)
 
-theorem GaugeConvergence.gaugedTrace (hρ : 0 < ρ) {w : ℕ → Configuration Cyl} {z : Configuration Cyl}
+theorem GaugeConvergence.gaugedTrace (hρ : 0 < ρ) {w : ℕ → Configuration Cyl} {z
+  : Configuration Cyl}
     {a : ℕ → Cyl → SpinGaugeGroup} (h : GaugeConvergence s l w a z)
     (hnull : ∀ᶠ i in l, ConnectedBoundaryGauge (a i))
     (hv : ∀ x ∈ s, z.v x = 0)
@@ -155,4 +158,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

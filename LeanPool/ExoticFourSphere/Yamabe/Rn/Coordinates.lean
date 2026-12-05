@@ -10,11 +10,10 @@ public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 
 /-! Euclidean coordinates and the standard inner product in finite dimension. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! The Euclidean n-space model, with wrapped instances. -/
 
-set_option autoImplicit false
 @[expose] public noncomputable section
 namespace Yamabe
 
@@ -112,14 +111,20 @@ theorem norm_apply_le (x : Rn n) (i : Fin n) : ‖x i‖ ≤ ‖x‖ :=
 
 end Rn
 
+/-- Abbreviation for `Rn 4`. -/
 abbrev E4 := Rn 4
 
 namespace E4
 
+/-- Abbreviation for `Rn.vec 4`. -/
 @[simp] abbrev vec := Rn.vec 4
+/-- Abbreviation for `Rn.basis 4`. -/
 @[simp] abbrev basis := Rn.basis 4
+/-- Abbreviation for `Rn.equiv 4`. -/
 @[simp] abbrev equiv := Rn.equiv 4
+/-- Abbreviation for `@Rn.ofFun 4`. -/
 @[simp] abbrev ofFun := @Rn.ofFun 4
+/-- Abbreviation for `@Rn.proj 4`. -/
 @[simp] abbrev proj := @Rn.proj 4
 export Rn (ext vec_apply vec_symm_apply zero_apply add_apply neg_apply sub_apply smul_apply
   ofFun_apply ofFun_coord proj_apply sum_apply equiv_apply equiv_symm_apply basis_apply basis_repr
@@ -134,9 +139,13 @@ def mk (x0 x1 x2 x3 : ℝ) : E4 := ofFun ![x0,x1,x2,x3]
 @[simp] theorem mk_coord (x : E4) : mk (x 0) (x 1) (x 2) (x 3) = x := by
   ext i; fin_cases i <;> rfl
 
+/-- Abbreviation for `basis 0`. -/
 @[simp] abbrev e0 := basis 0
+/-- Abbreviation for `basis 1`. -/
 @[simp] abbrev e1 := basis 1
+/-- Abbreviation for `basis 2`. -/
 @[simp] abbrev e2 := basis 2
+/-- Abbreviation for `basis 3`. -/
 @[simp] abbrev e3 := basis 3
 
 end E4
@@ -144,4 +153,4 @@ end Yamabe
 
 end
 
-end OAI
+end ExoticFourSphere

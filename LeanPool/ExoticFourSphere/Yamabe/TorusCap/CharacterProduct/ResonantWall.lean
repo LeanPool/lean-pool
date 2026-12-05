@@ -5,6 +5,7 @@ Authors: OpenAI
 -/
 module
 
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.WallGuard
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Chambers.Wall
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.FlagSide
@@ -18,8 +19,6 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.ResonanceCubic
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.FlagEuler
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusMatter
 
-namespace OAI
-
 /-!
 # Products of equivariant factors across a resonant matter wall
 
@@ -28,6 +27,8 @@ using cubic identities and Euler numbers. Then permute the equation
 rows back to the chamber flag format.
 -/
 
+namespace ExoticFourSphere
+
 noncomputable section
 
 namespace Yamabe.TorusCap
@@ -35,7 +36,6 @@ open Yamabe.Degree Yamabe.Gauge Yamabe.Manifolds
 open Set Filter Topology
 open scoped ContDiff
 
-set_option autoImplicit false
 
 variable {G H X Y : Type}
   [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
@@ -46,7 +46,8 @@ variable {G H X Y : Type}
 variable {a : AffineAction G X} {b : SmoothRepresentation G Y} {f : X → Y} {i : ℤ} {A : Set X}
 open Yamabe.Monopole Chambers
 
-variable {u : Wall} {πb : G →G CentralizerGroup u.t.roots} {inc : H →G G} {τ : H →G CentralizerGroup ∅}
+variable {u : Wall} {πb : G →G CentralizerGroup u.t.roots} {inc : H →G G} {τ
+  : H →G CentralizerGroup ∅}
 
 namespace CharacterProduct
 
@@ -76,7 +77,8 @@ theorem gauge_val (h : H) : (m.πb (inc h)).val = (m.τ h).val := by
 /-! ## Line observables -/
 
 theorem root_covariant (r : Axis) (g : CentralizerGroup ∅) (z : ComplexAdjoint) :
-    ComplexAdjoint.root r (ComplexAdjoint.gauge g.val z) = ↑(r.tchar g) * ComplexAdjoint.root r z := by
+    ComplexAdjoint.root r (ComplexAdjoint.gauge g.val z) = ↑(r.tchar g)
+      * ComplexAdjoint.root r z := by
   obtain ⟨d,rfl⟩ := CentralizerGroup.diag_surjective g
   rw [Axis.tchar_diag]
   exact ComplexAdjoint.root_gauge_gauge ..
@@ -236,7 +238,8 @@ variable (k : Fin (u.n+1))
 
 def rep : SmoothRepresentation H (Y × Low u k) :=
   (F.representation.pull inc).prod
-    (((LowModes.lowSpinorRepresentation (u.sector k) u.t).prod (LowModes.lowTransverseRepresentation u.t)).pull m.τ)
+    (((LowModes.lowSpinorRepresentation (u.sector k) u.t).prod
+      (LowModes.lowTransverseRepresentation u.t)).pull m.τ)
 
 def equation (x : X) : Y × Low u k :=
   (F.equation x, LowModes.wLow (u.sector k) u.t (m.w x), LowModes.zLow u.t (m.z x))
@@ -249,7 +252,8 @@ theorem rekey_intertwines (h : H) (y : Y × Low u k) :
   · funext i
     dsimp only
     rw [bandRep_lin]
-    exact diagonalRepresentation_lin (LowModes.spinorCharacter (u.sector k) u.t) (m.τ h) y.2.1 (u.discardEquiv k i)
+    exact diagonalRepresentation_lin (LowModes.spinorCharacter (u.sector k) u.t) (m.τ h) y.2.1
+      (u.discardEquiv k i)
   · dsimp only
     rw [Line.lin]
     exact diagonalRepresentation_lin (LowModes.transverseCharacter u.t) (m.τ h) y.2.2 u.root
@@ -296,7 +300,8 @@ public theorem matter
     WallLaw (fun k =>
       let c := u.sector k
       let h := fun x => (f x, LowModes.wLow c u.t (w x), LowModes.zLow u.t (z x))
-      let r := (LowModes.lowSpinorRepresentation c u.t).prod (LowModes.lowTransverseRepresentation u.t)
+      let r := (LowModes.lowSpinorRepresentation c u.t).prod
+        (LowModes.lowTransverseRepresentation u.t)
       absDegree? (a.pull inc) ((b.pull inc).prod (r.pull τ)) h (zeros h A)) := by
   let F : DegreeProblem a Y :=
     { representation := b
@@ -314,4 +319,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

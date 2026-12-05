@@ -10,9 +10,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Model
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Differentiate.Attributes
 
-namespace OAI
-
 /-! Logarithmic derivative in GL or Banach algebra units. -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -91,4 +91,4 @@ end Yamabe.Manifolds.Lie
 
 end
 
-end OAI
+end ExoticFourSphere

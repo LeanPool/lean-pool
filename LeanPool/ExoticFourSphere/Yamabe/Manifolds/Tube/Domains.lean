@@ -7,11 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Identification
 
-namespace OAI
-
 /-!
 # Domains of smooth tube charts
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -105,7 +105,8 @@ lemma rightTube_dom {z} : z ∈ g.rightTube.domain ↔ z ∈ g.tube.domain ∧ 0
   rw [Tube.mem_domain, Tube.mem_domain]
   unfold Tube.span
   rw [g.rightTube_side, g.tube_side, g.rightTube_width]
-  exact ⟨fun h => ⟨⟨(neg_lt_zero.mpr g.tube.width_pos).trans_le h.1, h.2⟩, h.1⟩, fun h => ⟨h.2, h.1.2⟩⟩
+  exact ⟨fun h => ⟨⟨(neg_lt_zero.mpr g.tube.width_pos).trans_le h.1, h.2⟩, h.1⟩, fun h => ⟨h.2,
+    h.1.2⟩⟩
 
 lemma left_inj : Function.Injective g.left := g.left_inv.injective
 lemma right_inj : Function.Injective g.right := g.right_inv.injective
@@ -240,4 +241,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

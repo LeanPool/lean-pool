@@ -9,12 +9,15 @@ public import LeanPool.ExoticFourSphere.Yamabe.Continuation.BundleComparison
 public import LeanPool.ExoticFourSphere.Yamabe.Continuation.OrbitVanishing
 public import LeanPool.ExoticFourSphere.Yamabe.Continuation.SphereKernel
 
-namespace OAI
+/-!
+# Continuation: Even Cohomology
+-/
+
+namespace ExoticFourSphere
 
 open Set TopologicalSpace
 open scoped ContinuousMap
 
-set_option autoImplicit false
 
 namespace Yamabe.Continuation.RationalCohomology.Principal
 
@@ -57,4 +60,4 @@ public theorem even
 
 end Yamabe.Continuation.RationalCohomology.Principal
 
-end OAI
+end ExoticFourSphere

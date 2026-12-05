@@ -14,8 +14,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 
-namespace OAI
-
 /-!
 Exterior derivative calculation of the two currents.
 
@@ -27,7 +25,7 @@ Y = B(v)U with U the covariant derivative. Its twisted derivative is
 Taking the product with ω or β gives the self-dual curvature components.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.Monopole.Defect.PointwiseIdentity
@@ -142,7 +140,8 @@ namespace FrameIdentitiesAt
 omit [FiniteDimensional ℝ E] [RegularModel X ⊤] in
 private lemma sy {B : Spinor → Spinor →L[ℝ] V} (h : f.FrameIdentitiesAt x) (hB : ContDiff ℝ ∞ B) :
     FormAt (f.Y B) x := by
-  exact Bundle.SmoothSectionWithin.alternatingTensors_map_one h.su ((SmoothAt.of_contDiff hB).comp h.sv)
+  exact Bundle.SmoothSectionWithin.alternatingTensors_map_one h.su ((SmoothAt.of_contDiff
+    hB).comp h.sv)
 
 omit [FiniteDimensional ℝ E] [RegularModel X ⊤] in
 private lemma sr (h : f.FrameIdentitiesAt x) (hθ : NaturalReal θ) : FormAt (f.Jr θ) x := by
@@ -151,7 +150,8 @@ private lemma sr (h : f.FrameIdentitiesAt x) (hθ : NaturalReal θ) : FormAt (f.
 
 omit [FiniteDimensional ℝ E] [RegularModel X ⊤] in
 private lemma sc (h : f.FrameIdentitiesAt x) (hC : NaturalComplex C) : FormAt (f.Jc C) x := by
-  have hv := Bundle.SmoothSectionWithin.alternatingTensors_wedge_one h.sh (h.sy hC.smooth) (smoothWithin_const (y := ContinuousLinearMap.mul ℝ ℂ))
+  have hv := Bundle.SmoothSectionWithin.alternatingTensors_wedge_one h.sh (h.sy hC.smooth)
+    (smoothWithin_const (y := ContinuousLinearMap.mul ℝ ℂ))
   exact hv
 
 omit [FiniteDimensional ℝ E] [RegularModel X ⊤] in
@@ -161,7 +161,8 @@ private lemma scre (h : f.FrameIdentitiesAt x) (hC : NaturalComplex C) :
 
 omit [FiniteDimensional ℝ E] [RegularModel X ⊤] in
 lemma smooth₁ (h : f.FrameIdentitiesAt x) (hφ : NaturalPhi φ) : FormAt (f.J₁ φ) x := by
-  exact Bundle.SmoothSectionAt.const_smul (Bundle.SmoothSectionAt.add (h.sr eta_natural) (h.scre (tau_natural hφ))) 2
+  exact Bundle.SmoothSectionAt.const_smul (Bundle.SmoothSectionAt.add (h.sr eta_natural) (h.scre
+    (tau_natural hφ))) 2
 
 omit [FiniteDimensional ℝ E] [RegularModel X ⊤] in
 lemma smooth₂ (h : f.FrameIdentitiesAt x) (hθ : NaturalReal θ) : FormAt (f.J₂ θ) x := by
@@ -179,8 +180,10 @@ private lemma dy {B : Spinor → Spinor →L[ℝ] V} (h : f.FrameIdentitiesAt x)
     have sv : SmoothAt 1 f.v x := h.sv.of_le le_top
     have sb : SmoothAt 1 B (f.v x) := (SmoothAt.of_contDiff hB).of_le le_top
     change exteriorDerivative (fun y => Alternating.map ((B ∘ f.v) y) (f.U y)) x ![p,q] = _
-    rw [exteriorDerivative_map (sb.comp sv) (Bundle.SmoothSectionAt.of_le h.su le_top), diff_comp sb sv, diff_selfModel,
-      Alternating.castDegree_rfl, ContinuousAlternatingMap.add_apply, Alternating.wedge_one_one, add_comm]
+    rw [exteriorDerivative_map (sb.comp sv) (Bundle.SmoothSectionAt.of_le h.su le_top),
+      diff_comp sb sv, diff_selfModel,
+      Alternating.castDegree_rfl, ContinuousAlternatingMap.add_apply, Alternating.wedge_one_one,
+        add_comm]
     rfl
   rw [aux]
   exact current_eq (he p) (he q) _ _ _ _ (h.nab p) (h.nab q) (h.curv p q)
@@ -191,8 +194,10 @@ omit [FiniteDimensional ℝ E] in
 private lemma dr_jr (h : f.FrameIdentitiesAt x) (hθ : NaturalReal θ) :
     exteriorDerivative (f.Jr θ) x (f.e.frame x) =
       delta θ (f.v x) (f.w x) (f.F x) := by
-  have dz : exteriorDerivative (f.Jr θ) x = Alternating.scalarWedge (f.W x) (exteriorDerivative (f.Y θ) x) := by
-    refine (exteriorDerivative_scalarWedge (Bundle.SmoothSectionAt.of_le h.sw le_top) (Bundle.SmoothSectionAt.of_le (h.sy hθ.smooth) le_top)).trans ?_
+  have dz : exteriorDerivative (f.Jr θ) x = Alternating.scalarWedge (f.W x) (exteriorDerivative
+    (f.Y θ) x) := by
+    refine (exteriorDerivative_scalarWedge (Bundle.SmoothSectionAt.of_le h.sw le_top)
+      (Bundle.SmoothSectionAt.of_le (h.sy hθ.smooth) le_top)).trans ?_
     rw [Alternating.castDegree_rfl, h.dw]
     simp
   rw [dz]
@@ -216,7 +221,8 @@ private lemma dr_jc (h : f.FrameIdentitiesAt x) (hC : NaturalComplex C) :
       (cwedge (f.N x) (f.Y C x) + cwedge (TwistedAlmostKahler.beta (f.e x)) Z) := by
     have aux : exteriorDerivative (f.Jc C) x = cwedge (exteriorDerivative f.H x) (f.Y C x) +
       cwedge (f.H x) (exteriorDerivative (f.Y C) x) := by
-      refine (exteriorDerivative_wedge (Bundle.SmoothSectionAt.of_le h.sh le_top) (Bundle.SmoothSectionAt.of_le (h.sy hC.smooth) le_top)
+      refine (exteriorDerivative_wedge (Bundle.SmoothSectionAt.of_le h.sh le_top)
+        (Bundle.SmoothSectionAt.of_le (h.sy hC.smooth) le_top)
         (ContinuousLinearMap.mul ℝ ℂ)).trans ?_
       rw [Alternating.castDegree_rfl]
       norm_num
@@ -228,7 +234,8 @@ private lemma dr_jc (h : f.FrameIdentitiesAt x) (hC : NaturalComplex C) :
     abel
   rw [dz, ContinuousAlternatingMap.smul_apply, ContinuousAlternatingMap.add_apply,
     w_gamma h hz]
-  rw [show f.e.frame x = TwistedAlmostKahler.frame (f.e x) from rfl, TwistedAlmostKahler.wedge_wedgeCoefficients _ _ _ h.inv]
+  rw [show f.e.frame x = TwistedAlmostKahler.frame (f.e x) from rfl,
+    TwistedAlmostKahler.wedge_wedgeCoefficients _ _ _ h.inv]
   rfl
 
 omit [FiniteDimensional ℝ E] in
@@ -237,8 +244,10 @@ lemma derivative₁ (h : f.FrameIdentitiesAt x) (hφ : NaturalPhi φ) :
       dj₁ φ (f.h x) (f.wedgeCoefficients x) (f.v x) (f.w x) (f.F x) := by
   have dz : exteriorDerivative (f.J₁ φ) x = (2:ℝ) • (exteriorDerivative (f.Jr eta) x +
       Alternating.map Complex.reCLM (exteriorDerivative (f.Jc (tau φ)) x)) := by
-    change exteriorDerivative (fun y => (2:ℝ) • (f.Jr eta y + Alternating.map Complex.reCLM (f.Jc (tau φ) y))) x = _
-    rw [exteriorDerivative_const_smul, exteriorDerivative_add (Bundle.SmoothSectionAt.of_le (h.sr eta_natural) le_top)
+    change exteriorDerivative (fun y => (2:ℝ) • (f.Jr eta y + Alternating.map Complex.reCLM
+      (f.Jc (tau φ) y))) x = _
+    rw [exteriorDerivative_const_smul, exteriorDerivative_add (Bundle.SmoothSectionAt.of_le
+      (h.sr eta_natural) le_top)
       (Bundle.SmoothSectionAt.of_le (h.scre (tau_natural hφ)) le_top),
       exteriorDerivative_map_const (Bundle.SmoothSectionAt.of_le (h.sc (tau_natural hφ)) le_top)]
   rw [Solder.topScalar, dz, ContinuousAlternatingMap.smul_apply,
@@ -250,7 +259,8 @@ omit [FiniteDimensional ℝ E] in
 lemma derivative₂ (h : f.FrameIdentitiesAt x) (hθ : NaturalReal θ) :
     f.e.topScalar (exteriorDerivative (f.J₂ θ)) x =
       dj₂ θ (f.v x) (f.w x) (f.F x) := by
-  have dz : exteriorDerivative (f.J₂ θ) x = (2:ℝ) • exteriorDerivative (f.Jr θ) x := exteriorDerivative_const_smul 2 (f.Jr θ)
+  have dz : exteriorDerivative (f.J₂ θ) x = (2:ℝ) • exteriorDerivative (f.Jr θ) x :=
+    exteriorDerivative_const_smul 2 (f.Jr θ)
   rw [Solder.topScalar, dz, ContinuousAlternatingMap.smul_apply, h.dr_jr hθ]
   rfl
 
@@ -260,4 +270,4 @@ end Yamabe.Monopole.Defect.PointwiseIdentity
 
 end
 
-end OAI
+end ExoticFourSphere

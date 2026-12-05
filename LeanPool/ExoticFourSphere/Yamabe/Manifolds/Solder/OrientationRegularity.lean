@@ -9,9 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.Orientation
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Orientation.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Regularity
 
-namespace OAI
-
 /-! The orientation is good. -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -61,4 +61,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

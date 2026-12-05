@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorBundle
 public import Mathlib.LinearAlgebra.Span.Defs
 
-namespace OAI
+/-!
+# Elliptic: Smooth Kernel
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -21,11 +25,12 @@ variable {X V W : Type} [TopologicalSpace X] [Space X]
   [Zero W]
 
 /-- Smooth kernel. For a linear operator, consists of smooth fields with `D u = 0`. -/
-@[expose] noncomputable def smoothKernel (P : VectorBundle X V) (D : (X → V) → X → W) : Submodule ℝ (X → V) :=
+@[expose] noncomputable def smoothKernel (P : VectorBundle X V) (D : (X → V) → X → W)
+  : Submodule ℝ (X → V) :=
   Submodule.span ℝ {u | P.SmoothSection ⊤ u ∧ D u = 0}
 
 end Yamabe.Elliptic
 
 end
 
-end OAI
+end ExoticFourSphere

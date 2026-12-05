@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.TaperInterpolati
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
-namespace OAI
-
 /-!
 # Comparing profile germs
 
@@ -23,12 +21,15 @@ This file is just functions of real variables. The geometry file interprets
 `Comparison` as a local homothety.
 -/
 
+namespace ExoticFourSphere
+
 noncomputable section
 namespace Yamabe.Surgery.Drilling.Taper.Profiles
 
 open Set Real Filter Topology
 open scoped ContDiff
 
+/-- Weight defined by `axial R t r * torusScale R t r ^ 2`. -/
 @[expose] public def weight (R t r : ℝ) : ℝ := axial R t r * torusScale R t r ^ 2
 
 public theorem weight_lower {R : ℝ} (hR : 1 ≤ R) (t r : ℝ) :
@@ -66,14 +67,14 @@ variable {C R t r : ℝ}
 
 -- Stage 1 (interpolating to the thin cigar), and unchanged part thereafter.
 
-private theorem beforeStretch (hR : 1 ≤ R) (h : 3*t ≤ 1 ∨ 4 ≤ r) :
+private theorem beforeStretch (hR : 1 ≤ R) (h : 3 * t ≤ 1 ∨ 4 ≤ r) :
     axial R t r = 1 ∧ torusScale R t r = exp (-R) := by
   rcases h with h|h
   · simp [axial, stretchTime_zero h, torusScale, expansionTime_zero (show 3*t ≤ 2 by linarith)]
   · exact ⟨by simp [axial, bump_outer h], torusScale_outer hR (by linarith)⟩
 
 private theorem outer (hC : 1 ≤ C) (hR : 1 ≤ R) (hr : r ∈ Ioc 0 10)
-    (h : 3*t ≤ 1 ∨ 4 < r) : CanCompare C R t r := by
+    (h : 3 * t ≤ 1 ∨ 4 < r) : CanCompare C R t r := by
   have he : ∀ᶠ x in 𝓝 r, 3*t ≤ 1 ∨ 4 ≤ x := by
     rcases h with h|h
     · exact Eventually.of_forall (fun _ ↦ Or.inl h)
@@ -119,7 +120,7 @@ private theorem innerRadius (R t : ℝ) (hr : 0 < r) :
       with x hx hx'
     exact ⟨hd x, Or.inr ⟨hx,hx'⟩⟩
 
-private theorem idle (hR : 1 ≤ R) (h : 3*t ≤ 2 ∨ r ∉ Icc 2.5 3.5) :
+private theorem idle (hR : 1 ≤ R) (h : 3 * t ≤ 2 ∨ r ∉ Icc 2.5 3.5) :
     ∀ᶠ x in 𝓝 r, torusScale R t x = torusScale R t r := by
   rcases h with h|h
   · exact Eventually.of_forall (fun x ↦ by simp [torusScale, expansionTime_zero h])
@@ -133,7 +134,7 @@ private theorem idle (hR : 1 ≤ R) (h : 3*t ≤ 2 ∨ r ∉ Icc 2.5 3.5) :
     rw [torusScale_outer hR hx, torusScale_outer hR h.le]
 
 private theorem inner (hR : 1 ≤ R) (hr : 0 < r) (hr' : r ≤ 4)
-    (ht : 1 ≤ 3*t) (h : 3*t ≤ 2 ∨ r ∉ Icc 2.5 3.5) : CanCompare C R t r := by
+    (ht : 1 ≤ 3 * t) (h : 3 * t ≤ 2 ∨ r ∉ Icc 2.5 3.5) : CanCompare C R t r := by
   obtain ⟨g,hg,hgr,hnear⟩ := innerRadius R t hr
   have hd : 0 < deriv g r := by
     rw [hnear.self_of_nhds.1]
@@ -156,14 +157,14 @@ private theorem inner (hR : 1 ≤ R) (hr : 0 < r) (hr' : r ≤ 4)
 
 -- Active taper: match a rescaled germ in the R=1 stretched cylinder.
 
-private theorem smoothClip_left {y : ℝ} (h : 1/4 ≤ R-y) : smoothClip R y = smoothPosPart y := by
+private theorem smoothClip_left {y : ℝ} (h : 1 / 4 ≤ R - y) : smoothClip R y = smoothPosPart y := by
   rw [smoothClip, smoothPosPart_linear h]; ring
 
-private theorem smoothClip_right {y : ℝ} (h : 1/4 ≤ y) : smoothClip R y = R - smoothPosPart
+private theorem smoothClip_right {y : ℝ} (h : 1 / 4 ≤ y) : smoothClip R y = R - smoothPosPart
     (R-y) := by
   rw [smoothClip, smoothPosPart_linear h]; ring
 
-private theorem smoothClip_linear {y : ℝ} (h : 1/4 ≤ y) (h' : 1/4 ≤ R-y) :
+private theorem smoothClip_linear {y : ℝ} (h : 1 / 4 ≤ y) (h' : 1 / 4 ≤ R - y) :
     smoothClip R y = y := by rw [smoothClip_left h', smoothPosPart_linear h]
 
 private theorem smoothClip_match (hR : 1 ≤ R) {y : ℝ} (hy : y ∈ Icc 0 R) :
@@ -181,7 +182,8 @@ private theorem smoothClip_match (hR : 1 ≤ R) {y : ℝ} (hy : y ∈ Icc 0 R) :
     ring
   · refine ⟨1/2, ⟨by norm_num, by norm_num⟩, y-1/2, ?_⟩
     rintro w ⟨hw,hw'⟩
-    rw [smoothClip_linear (by linarith) (by linarith), smoothClip_linear (by linarith) (by linarith)]
+    rw [smoothClip_linear (by linarith) (by linarith), smoothClip_linear (by linarith) (by
+      linarith)]
     ring
 
 private theorem torusScale_match (hR : 1 ≤ R) (t : ℝ) (hr : r ∈ Icc 2.5 3.5) :
@@ -213,7 +215,7 @@ private def len (R : ℝ) : ℝ := 1 + exp (0.75*R)
 
 private theorem len_pos (R : ℝ) : 0 < len R := by unfold len; positivity
 
-private theorem plateau (R : ℝ) (ht : 2 ≤ 3*t) (hr : r ∈ Icc 2.25 3.75) :
+private theorem plateau (R : ℝ) (ht : 2 ≤ 3 * t) (hr : r ∈ Icc 2.25 3.75) :
     axial R t r = len R ∧ blend t r = 1 :=
   ⟨by rw [axial, bump_one hr, stretchTime_one ht, mul_one, one_mul]; rfl,
    by rw [blend_inner (hr.2.trans (by norm_num)), cigarTime_one (by linarith)]⟩
@@ -226,7 +228,8 @@ private theorem active_bound (hR : 1 ≤ R)
   have hR0 : 0 < R := by linarith
   have ha : weight R t r ≤ len R := by
     unfold weight
-    have hsq : torusScale R t r ^ 2 ≤ 1 := pow_le_one₀ (torusScale_pos ..).le (torusScale_mem hR ..).2
+    have hsq : torusScale R t r ^ 2 ≤ 1 := pow_le_one₀ (torusScale_pos ..).le (torusScale_mem hR
+      ..).2
     exact (mul_le_mul_of_nonneg_right (axial_mem ..).2 (sq_nonneg _)).trans
       (mul_le_of_le_one_right hp.le hsq)
   apply ha.trans
@@ -253,7 +256,7 @@ private theorem plateau_near (hr : r ∈ Icc 2.5 3.5) :
   Icc_mem_nhds (by linarith [hr.1]) (by linarith [hr.2])
 
 private theorem active (hC : 6144 * len 1 ^ 4 ≤ C) (hR : 1 ≤ R)
-    (ht : 2 ≤ 3*t) (hr : r ∈ Icc 2.5 3.5) :
+    (ht : 2 ≤ 3 * t) (hr : r ∈ Icc 2.5 3.5) :
     CanCompare C R t r := by
   obtain ⟨d,g,hd,hg,hgr,hder,hsize⟩ := torusScale_match hR t hr
   have hR0 : 0 < R := by linarith
@@ -284,4 +287,4 @@ end Yamabe.Surgery.Drilling.Taper.Profiles
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Orientation.VolumeForm
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Orientation.Integral
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.MetricMeasure
 
-namespace OAI
-
 /-!
 # Integration against the metric volume measure
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -91,9 +91,9 @@ end Orientation
 end Yamabe.Manifolds
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Integrating forms with the metric measure
@@ -126,4 +126,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

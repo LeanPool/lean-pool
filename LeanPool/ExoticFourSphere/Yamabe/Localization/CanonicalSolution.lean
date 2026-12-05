@@ -17,8 +17,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.CurvaturePrescription
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.CovariantDerivative
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Curvature
 
-namespace OAI
-
 /-!
 # The canonical solution
 
@@ -26,7 +24,8 @@ Split combined structure. Connection induced by split.
 Spinor and deck gauge from the `Pin`-invariant objects.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 
 namespace Yamabe.Localization.InitialSolution.Canonical
@@ -55,10 +54,12 @@ structure AlmostKahlerEndpoint : Prop where
   equation : q.RegularBackground P
   valid : ∀ x, TwistedAlmostKahler.Valid q.solderForm.orient q.solderForm.metric a x
   alpha : q.rotationConnection = TwistedAlmostKahler.conn P q.solderForm a
-  prescription : ∀ x, ∃ (k : Calibration.Coefficients) (t H : ℝ), k.CalibrationConditions ∧ q.prescription x = TwistedAlmostKahler.prescription k t H (a x) (q.solderForm x)
+  prescription : ∀ x, ∃ (k : Calibration.Coefficients) (t H : ℝ), k.CalibrationConditions ∧
+    q.prescription x = TwistedAlmostKahler.prescription k t H (a x) (q.solderForm x)
 
 omit [TopologicalSpace X] [Space X] [Model X E4] [MeasurableSpace X] [T2Space X]
-    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
+    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+      [RegularModel X ⊤] in
 lemma rot_B : (B P).rotationBundle = P := by
   apply Bundle.ext
   funext x y
@@ -119,7 +120,8 @@ theorem isGauge : (B P).Gauge (B P) ⊤ (gauge q a) := by
   intro x
   obtain ⟨r, _, _, hr, _, _, ha⟩ := h.frame x
   have hf := hr.push SpinGaugeGroup.split
-  refine (Bundle.smoothBundleMapAt_iff hf hf).mpr ((smoothAt_const (y := deck₀)).congr_of_eventuallyEq ?_)
+  refine (Bundle.smoothBundleMapAt_iff hf hf).mpr ((smoothAt_const (y :=
+    deck₀)).congr_of_eventuallyEq ?_)
   filter_upwards [ha] with y hy
   rw [gauge, deck_eq (h.regular _) hy]
   group
@@ -154,7 +156,8 @@ lemma configuration_conn (q : Equation X) (a : X → TwistedAlmostKahler E4) :
   funext x
   apply ContinuousLinearMap.ext
   intro v
-  change (q.rotationConnection x v, diagonal.dLie (q.rotationConnection x v)) = SpinGaugeGroup.split.dLie (q.rotationConnection x v)
+  change (q.rotationConnection x v, diagonal.dLie (q.rotationConnection x v))
+    = SpinGaugeGroup.split.dLie (q.rotationConnection x v)
   rw [diagonal, SmoothGroupHom.dLie_comp, ContinuousLinearMap.comp_apply,
     SpinGaugeGroup.dLie_split, SpinGaugeGroup.dLie_adj]
   rfl
@@ -171,13 +174,15 @@ private lemma cov_const
     (hc : (fun y => ((ρ ∘ r) y).symm (v y)) =ᶠ[𝓝 x] fun _ => w)
     (hp : ∀ t, (ρ.dLie (P.potential r A x t) : V →L[ℝ] V) w = 0) :
     (P.push ρ).covariantDerivative (Connection.push ρ A) v x = 0 := by
-  have hu : (1 : VectorBundle X V).covariantDerivativeWithin ((P.push ρ).potentialWithin (ρ ∘ r) (Connection.push ρ A) univ)
+  have hu : (1 : VectorBundle X V).covariantDerivativeWithin ((P.push ρ).potentialWithin (ρ ∘ r)
+    (Connection.push ρ A) univ)
       (fun y => ((ρ ∘ r) y).symm (v y)) univ x = 0 := by
     rw [Bundle.covariantDerivativeWithin_congr (mem_univ _) rfl (hc.filter_mono nhdsWithin_le_nhds)]
     rw [Bundle.one_covariantDerivativeWithin, diffWithin_const, zero_add,
       Bundle.potentialWithin_push ρ (mem_univ _) uniqueDiffOnLeaves_univ (hr.of_le le_top)]
     exact ContinuousLinearMap.ext hp
-  rw [Bundle.covariantDerivativeWithin_potentialWithin (g := ρ ∘ r) (mem_univ _) uniqueDiffOnLeaves_univ (hP.push ρ x).1
+  rw [Bundle.covariantDerivativeWithin_potentialWithin (g := ρ ∘ r) (mem_univ _)
+    uniqueDiffOnLeaves_univ (hP.push ρ x).1
     ((hr.of_le le_top).push ρ) (hv.of_le le_top)] at hu
   apply ContinuousLinearMap.ext
   intro t
@@ -197,7 +202,8 @@ theorem parallel : q.nabla (B P) (configuration q a).A (configuration q a).v = 0
   rw [configuration_conn, ← Connection.push_comp]
   funext x
   obtain ⟨r, _, _, hr, hp, he, ha⟩ := h.frame x
-  refine cov_const (SpinGaugeGroup.pos.comp SpinGaugeGroup.split) q.rotationConnection h.bundle hr (h.smooth.v x)
+  refine cov_const (SpinGaugeGroup.pos.comp SpinGaugeGroup.split) q.rotationConnection h.bundle
+    hr (h.smooth.v x)
     (h.coord ha) ?_
   intro t
   rw [h.alpha]
@@ -207,7 +213,8 @@ omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompact
     [BorelSpace X] [Unparameterized X] in
 theorem curvature (x : X) :
     ∃ r, TwistedAlmostKahler.Adapted (a x) (q.solderForm x) r ∧
-      SpinGaugeGroup.selfDual (SpinGaugeGroup.split r)⁻¹ (q.Fplus (B P) (configuration q a).A x) = DualityComponents.single 0 (-regularOrbit.grade) ∧
+      SpinGaugeGroup.selfDual (SpinGaugeGroup.split r)⁻¹ (q.Fplus (B P) (configuration q a).A x)
+        = DualityComponents.single 0 (-regularOrbit.grade) ∧
       q.Fminus (B P) (configuration q a).A x = 0 := by
   obtain ⟨r, _, _, hr, hp, he, ha⟩ := h.frame x
   refine ⟨_, ha.self_of_nhds,
@@ -218,7 +225,8 @@ theorem curvature (x : X) :
     exact hp.curv_conn (h.bundle x) (h.theta x) hr he v
   · intro v
     exact DFunLike.congr_fun
-      (Bundle.curvatureWithin_push diagonal (mem_univ _) uniqueDiffOnLeaves_univ (h.bundle.of_le le_top x)
+      (Bundle.curvatureWithin_push diagonal (mem_univ _) uniqueDiffOnLeaves_univ (h.bundle.of_le
+        le_top x)
         ((h.ca x).of_le le_top)) v
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
@@ -232,7 +240,8 @@ theorem op : q.operator (B P) (configuration q a) = 0 := by
     obtain ⟨k, t, H, hk, hx⟩ := h.prescription x
     have hv : SpinGaugeGroup.pos (SpinGaugeGroup.split r)⁻¹ ((configuration q a).v x) = v₀ :=
       spinor_in_frame (h.regular _) hr
-    rw [hx, (h.regular x).prescription_eq hk (by rwa [SpinGaugeGroup.rot_split]), hv, prescription_v₀ hk]
+    rw [hx, (h.regular x).prescription_eq hk (by rwa [SpinGaugeGroup.rot_split]), hv,
+      prescription_v₀ hk]
     exact hp
   · change Dirac.contract Spinor.cliff (q.solderForm x)
       (q.nabla (B P) (configuration q a).A (configuration q a).v x) = _
@@ -243,4 +252,4 @@ end Yamabe.Localization.InitialSolution.Canonical
 
 end
 
-end OAI
+end ExoticFourSphere

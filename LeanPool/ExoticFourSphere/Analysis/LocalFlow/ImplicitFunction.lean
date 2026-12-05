@@ -16,7 +16,7 @@ open scoped ContDiff Topology
 
 noncomputable section
 
-namespace OAI.Analysis.LocalFlow
+namespace ExoticFourSphere.Analysis.LocalFlow
 
 variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
@@ -98,4 +98,4 @@ theorem exists_smooth_implicit_function (f : E × F → F) (x : E) (y : F) (c : 
     have U : r (z.1, 0) = z := by rw [← H]; exact h
     exact congrArg Prod.snd U
 
-end OAI.Analysis.LocalFlow
+end ExoticFourSphere.Analysis.LocalFlow

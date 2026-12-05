@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.PitchBase
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.Pitch
 
-namespace OAI
-
 /-!
 # Scheduling the toric ramps through the homotopy
 
@@ -38,6 +36,8 @@ slack. It moves smoothly with `D`. See Graph for the elementary construction.
 Choose transfers this to momentum coordinates and proves existence.
 Rectangle packages scale comparisons at alarms in a form for localization.
 -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 open scoped ContDiff
@@ -101,4 +101,4 @@ end Yamabe.Surgery.ToricCorner
 
 end
 
-end OAI
+end ExoticFourSphere

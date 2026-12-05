@@ -9,9 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryGaugeProblem
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.SpinCollar
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.SpinEquation
 
-namespace OAI
+/-!
+# Cigar: Transmission Interior
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 @[expose] public section
 noncomputable section
@@ -31,4 +34,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

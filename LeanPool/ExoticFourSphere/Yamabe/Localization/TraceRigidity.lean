@@ -11,11 +11,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.SlopeLabels
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.TraceInterfaceRigidity
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Slope.SlopeRoots
 
-namespace OAI
-
 /-! # Trace rigidity radius -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.Localization.Seam.Frontier
@@ -56,4 +54,4 @@ end Yamabe.Localization.Seam.Frontier
 
 end
 
-end OAI
+end ExoticFourSphere

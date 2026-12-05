@@ -9,13 +9,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.Simultaneou
 
 /-! Thickening a compact filling to allow auxiliary disks. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -41,8 +40,10 @@ variable {O : Set complexTwoSpace} {R K : J → Set complexTwoSpace}
  {t : J → circleMap} {a : J → Finset circleMap} {j k : J}
 
 omit [Finite J] in
-lemma RelativeFillingData.exists_common_transport_support (h : RelativeFillingData O R t a) (j : J) :
- ∃ W : Set complexTwoSpace, IsCompact W ∧ W ⊆ availableOpenSet O R j ∧ ∀ x ∈ a j, TrivialBoundaryTransport W x := by
+lemma RelativeFillingData.exists_common_transport_support (h : RelativeFillingData O R t a) (j
+  : J) :
+ ∃ W : Set complexTwoSpace, IsCompact W ∧ W ⊆ availableOpenSet O R j ∧ ∀ x ∈ a j,
+   TrivialBoundaryTransport W x := by
  choose w d p q using fun x :↥(a j) => (h.boundsDisks j x x.prop).exists_compact_support
  exact ⟨_, isCompact_iUnion d, iUnion_subset p, fun x m =>
      (q ⟨x, m⟩).mono (subset_iUnion ..)⟩
@@ -75,7 +76,8 @@ lemma SpanningDisk.exists_disk_with_homotopic_boundary {x : unitCircle → compl
     {V U : Set complexTwoSpace} {r : ℂ → complexTwoSpace}
  (w : SpanningDisk V x r)
  (v : IsOpen V) (m : IsOpen U) (b : range x ⊆ U) :
- ∀ᶠg in compactOpenNhds closedUnitDisk r,ContinuousOn g closedUnitDisk→ MapsTo g closedUnitDisk V ∧ HomotopicOn x (restrictedFamily g) univ U:=by
+ ∀ᶠg in compactOpenNhds closedUnitDisk r,ContinuousOn g closedUnitDisk→
+   MapsTo g closedUnitDisk V ∧ HomotopicOn x (restrictedFamily g) univ U:=by
  have i:∀ᶠg in compactOpenNhds closedUnitDisk r,MapsTo g closedUnitDisk V:=
       compactOpenNhds_open isCompact_closedUnitDisk le_rfl v w.mapsTo
  have a := (compactOpenNhds_pull (K := closedUnitDisk) (L := (univ : Set unitCircle)) Subtype.val
@@ -86,7 +88,8 @@ lemma SpanningDisk.exists_disk_with_homotopic_boundary {x : unitCircle → compl
       m (fun _ _ => b ⟨_, (congr_fun w.boundary_eq _).symm⟩))
  exact (i.and a).mono fun g h c =>
     ⟨h.1, (h.2
-          (c.comp continuous_subtype_val.continuousOn fun _ _ => circle_mem_closedDisk _) _ (fun _ t => t.2.elim)
+          (c.comp continuous_subtype_val.continuousOn fun _ _ =>
+            circle_mem_closedDisk _) _ (fun _ t => t.2.elim)
         ).congrNear (fun _ _ => (congr_fun w.boundary_eq _).symm) (fun _ _ => rfl)⟩
 
 variable {I : Type}[Finite I] {d : I → ambientSelfMap}
@@ -103,7 +106,8 @@ lemma RelativeFillingData.exists_disjointBoundaryData (h : RelativeFillingData O
      HomotopicOn x.2.val (restrictedFamily f) univ (O ∩ K x.1) := by
    refine ((w x).exists_disk_with_homotopic_boundary (availableOpenSet_open h.openDomain c)
       (h.openDomain.inter (isOpen_interior (s := K x.1))) ?_).mono
-     fun _ y l => ⟨(y l).1, (y l).2.weaken le_rfl (inter_subset_inter_right _ interior_subset) le_rfl⟩
+     fun _ y l => ⟨(y l).1, (y l).2.weaken le_rfl (inter_subset_inter_right _ interior_subset)
+       le_rfl⟩
    rintro _ ⟨p, rfl⟩
    obtain ⟨i, j⟩ := (h.auxiliaryPaths _ _ x.2.prop).mapsInto p
    exact ⟨i, mem_interior_iff_mem_nhds.mpr
@@ -129,18 +133,21 @@ lemma RelativeFillingData.exists_disjointBoundaryData (h : RelativeFillingData O
 theorem RelativeFillingData.realize_fillings (h : RelativeFillingData O R t a)
   (b : GenericDiskFamily d univ O) (e : BoundaryOutside d univ O)
   (dR :∀ j, Disjoint (R j) (diskImages d univ)) :
- ∃ g K, GenericDiskFamily g univ O ∧ BoundaryOutside g univ O ∧ RelativeDiskPerturbation d g univ O ∧
+ ∃ g K, GenericDiskFamily g univ O ∧ BoundaryOutside g univ O ∧ RelativeDiskPerturbation d g
+   univ O ∧
    Pairwise (Disjoint on K) ∧
    ∀ j, R j ⊆ K j ∧ K j ⊆ R j ∪ O ∧ Disjoint (K j) (diskImages g univ) ∧
         IsCompact (K j) ∧ TrivialBoundaryTransport (K j ∩ O) (t j) := by
  obtain ⟨_, _, rfl, q⟩ := h.exists_disjointBoundaryData b e dR
  obtain ⟨K, l, v, x⟩ := q.remove_all_boundaries h
  refine ⟨l ∘ Sum.inl, _,
-   v.genericDisks.reindex Sum.inl_injective activeIndices_base rfl, (boundaryOutside_range_iff ..).mp v.boundaryOutside,
+   v.genericDisks.reindex Sum.inl_injective activeIndices_base rfl,
+     (boundaryOutside_range_iff ..).mp v.boundaryOutside,
     (relativeDiskPerturbation_range_iff ..).mp x, v.disjoint, fun i =>?_⟩
  have w := v.unchanged _ (notMem_empty i)
  rw [←diskImages_range]
- exact ⟨v.obstacles_subset i, w.1, (v.avoids i).mono_right (diskImages_mono _ activeIndices_base), v.compact i, w.2⟩
+ exact ⟨v.obstacles_subset i, w.1, (v.avoids i).mono_right (diskImages_mono _
+   activeIndices_base), v.compact i, w.2⟩
 
 end DifferentialTopology.Handles
 
@@ -148,4 +155,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

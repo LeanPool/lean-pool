@@ -10,7 +10,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Continuation.GaugeSeparation
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionExistence
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.NullImages
 
-namespace OAI
+/-!
+# Continuation: Observation Existence
+-/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Continuation.PerturbedEquations.Observations
 
@@ -38,9 +42,9 @@ public theorem exists_separatingFamily (m : ℕ) [HighOrder m] {Q : Bundle X SO4
 
 end Yamabe.Continuation.PerturbedEquations.Observations
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Readings exist
@@ -56,4 +60,4 @@ variable [CompactSpace X] [Boundaryless X]
 
 end Yamabe.Continuation.PerturbedEquations.Observations
 
-end OAI
+end ExoticFourSphere

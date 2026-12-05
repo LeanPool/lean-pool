@@ -7,18 +7,17 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Degree.GaugeDegree
 
-namespace OAI
-
 /-!
 # Optional absolute degree
 
 A small convenience bundling index/orientability checks into degree transport.
 -/
 
+namespace ExoticFourSphere
+
 @[expose] public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace Yamabe.Degree
 open Yamabe.Gauge Yamabe.Manifolds
@@ -48,4 +47,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

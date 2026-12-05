@@ -9,13 +9,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.FingerCoord
 
 /-! A path for a finger move with prescribed endpoint data. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -26,7 +25,8 @@ variable {U R B A : Set X} {d : FingerRequest U R B} {f : timeParameter → X} {
 
 def RealizesRequests (d : FingerRequest U R B) (g : timeParameter → X) :=
   ∀ {G : Type}[Group G] (H : (timeParameter → X) → G), IsPathTransport U H →
-    CommutesAfterTransport (U ∩ d.leftRegion) (U ∩ d.rightRegion) H (g 0) (g 1) (H g) → d.chord.tests H
+    CommutesAfterTransport (U ∩ d.leftRegion) (U ∩ d.rightRegion) H (g 0) (g 1) (H g) →
+      d.chord.tests H
 
 omit [SmoothRetract X] in lemma exists_path_in_set {x y : X} (i : JoinedIn A x y) :
     ∃ p : timeParameter → X, ContinuousInto p A ∧ p 0 = x ∧ p 1 = y :=
@@ -35,9 +35,11 @@ omit [SmoothRetract X] in lemma exists_path_in_set {x y : X} (i : JoinedIn A x y
 lemma FingerRequest.exists_path_for_request (d : FingerRequest U R B) (a : x ∈ U ∩ d.leftRegion)
     (b : y ∈ U ∩ d.rightRegion) :
  ∃ f, ContinuousInto f U ∧ f 0 = x ∧ f 1 = y ∧ RealizesRequests d f := by
- obtain ⟨p, l, c, e⟩ := exists_path_in_set (d.leftPatch.productPatch.joinedIn_inter a ⟨d.liesIn.mapsInto _, d.start_mem⟩)
+ obtain ⟨p, l, c, e⟩ := exists_path_in_set (d.leftPatch.productPatch.joinedIn_inter a
+   ⟨d.liesIn.mapsInto _, d.start_mem⟩)
 
- obtain ⟨q, r, g, s⟩ := exists_path_in_set (d.rightPatch.productPatch.joinedIn_inter ⟨d.liesIn.mapsInto _, d.end_mem⟩ b)
+ obtain ⟨q, r, g, s⟩ := exists_path_in_set (d.rightPatch.productPatch.joinedIn_inter
+   ⟨d.liesIn.mapsInto _, d.end_mem⟩ b)
  let u := (l.mono inter_subset_left).link d.liesIn e
  have n : (p |>+ d.path) 1 = q 0 := by simp[g]
  refine ⟨_, u.link (r.mono inter_subset_left) n, by simp[c], by simp[s],?_⟩
@@ -82,7 +84,8 @@ lemma EndpointChart.exists_short_endSegment {N : ℝ → Prop}
   (x:EndpointChart U A y e Z)(o:IsOpen A)(n:∀ᶠt in 𝓝 e,N t):
   ∃ l m : ℝ, l<e ∧ e<m ∧ N l ∧ N m ∧ EndSegment U A (arcParam y) e (Icc l m) := by
  obtain ⟨l, m, t, u, h⟩ := interval_nhds
-    ((((x.thickening.immersionAt.smoothAt.eventually).and (x.thickening.immersionAt.smoothAt.continuousAt.eventually
+    ((((x.thickening.immersionAt.smoothAt.eventually).and
+      (x.thickening.immersionAt.smoothAt.continuousAt.eventually
        (o.eventually_mem x.center_mem))).and x.eventually_outside_iff_endpoint).and n)
  have r : l ≤ m := (t.trans u).le
  exact ⟨l, m, t, u, (h _ (left_mem_Icc.mpr r)).2, (h _ (right_mem_Icc.mpr r)).2,
@@ -151,17 +154,20 @@ lemma exists_path_with_endpoint_germs (u : l<0) (m : a ∈ interiorTimes) (n : b
         (show (intervalSegment a b t).val ∈ Icc a.val b.val from
            ((uIcc_of_le s.le) ▸ (intervalSegment_in a b t) : intervalSegment a b t ∈ Icc a b))) F
 
- refine ⟨q, ⟨C, ⟨W, ⟨_, X.start, d.leftPatch.productPatch⟩, ⟨_, Y.start, d.rightPatch.productPatch⟩⟩,?_⟩,
+ refine ⟨q, ⟨C, ⟨W, ⟨_, X.start, d.leftPatch.productPatch⟩, ⟨_, Y.start,
+   d.rightPatch.productPatch⟩⟩,?_⟩,
     mem_of_superset (Icc_mem_nhds u v) (fun {_} i => L i),
     mem_of_superset (Icc_mem_nhds w k) (fun {_} i => M i)⟩
  intro G _ H h r
  apply t H h
  rw[←E, comp_apply, comp_apply, intervalSegment_l, intervalSegment_r]
- exact (r.chordRestriction d.leftPatch.productPatch d.rightPatch.productPatch X Y h W).toCommutesAfterTransport
+ exact (r.chordRestriction d.leftPatch.productPatch d.rightPatch.productPatch X Y h
+   W).toCommutesAfterTransport
 
 lemma FingerRequest.exists_path_with_endpoint_frames (d : FingerRequest U R B)
  {y z : fingerCoordinates → X}
- (i : EndpointChart U d.leftRegion y 0 fixedPanel) (j : EndpointChart U d.rightRegion z 1 movingPanel) :
+ (i : EndpointChart U d.leftRegion y 0 fixedPanel) (j : EndpointChart U d.rightRegion z 1
+   movingPanel) :
  ∃ p : ℝ → X, FingerPath d p ∧ ThickeningAt y p 0 ∧ ThickeningAt z p 1 := by
  obtain ⟨l, a, u, w, _, h, q⟩ := i.exists_short_endSegment d.leftPatch.productPatch.isOpen
     (Iio_mem_nhds (show (0 : ℝ)<1/2 by norm_num) :
@@ -181,4 +187,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

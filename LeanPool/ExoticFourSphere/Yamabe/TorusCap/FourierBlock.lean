@@ -9,13 +9,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.SpectrumFiniteProjection
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.FourierBlockData
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryFieldSliceFourier
 
-namespace OAI
-
 /-! Finite-dimensional Hodge identities for the augmented Hessian. -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.TorusCap
-open Yamabe Monopole Sobolev OAI.Yamabe.Boundary Manifolds
+open Yamabe Monopole Sobolev ExoticFourSphere.Yamabe.Boundary Manifolds
 open Yamabe.Gauge (gaugeOrder)
 open scoped RealInnerProductSpace
 
@@ -137,7 +137,8 @@ private theorem same_sign (s : Set ℝ) (hs : ∀ r ∈ s, -r ∉ s) (x : E) :
     · simp only [map_zero]
   | other r x ha hb hr =>
     have h0 : 0 ∉ s := fun h => hs 0 h (by simpa using h)
-    rw [spectralProjection_eigen g.symmA ha, spectralProjection_eigen g.symmB hb, ite_eq_right h0, map_zero]
+    rw [spectralProjection_eigen g.symmA ha, spectralProjection_eigen g.symmB hb,
+      ite_eq_right h0, map_zero]
     split
     · rw [spectralProjection_eigen g.symmA hr, ite_eq_right (hs r (by assumption))]
     · simp only [map_zero]
@@ -152,8 +153,10 @@ private theorem hodge (t k) : HodgeData (hessianBlock t k) (TorusCap.hessianBloc
   symmB := TorusCap.FourierIdentities.hessianBlock_symm t k
   tan := pair_tan_ofTan
   reflect := pair_reflect_ofTan
-  project x := by rw [tan_hessianBlock, map_sub, TorusCap.FourierIdentities.hessianBlock_grad, sub_zero]
-  lift y := by rw [hessianBlock_ofTan, TorusCap.FourierIdentities.div_hessianBlock, map_zero, zero_add]
+  project x := by rw [tan_hessianBlock, map_sub, TorusCap.FourierIdentities.hessianBlock_grad,
+    sub_zero]
+  lift y := by rw [hessianBlock_ofTan, TorusCap.FourierIdentities.div_hessianBlock, map_zero,
+    zero_add]
   anticomm x hx := pair_ext (by simp [normal_hessianBlock]) (by simp [tan_hessianBlock, hx])
 
 public theorem sp_zero_reflect (t k x) :
@@ -171,28 +174,32 @@ public theorem sp_reflect_diff (t k x) :
 public theorem sp_reflect_pos (t k x) :
     spectralProjection (hessianBlock t k) (Set.Ioi 0)
       (CoefficientPair.map reflect (spectralProjection (hessianBlock t k) (Set.Ioi 0) x)) =
-    CoefficientPair.map ofTan (spectralProjection (TorusCap.hessianBlock t k) (Set.Ioi 0) (CoefficientPair.map tanL x)) :=
-  (hodge t k).same_sign (Set.Ioi 0) (fun _ hr => not_lt.mpr (neg_nonpos.mpr (Set.mem_Ioi.mp hr).le)) x
+    CoefficientPair.map ofTan (spectralProjection (TorusCap.hessianBlock t k) (Set.Ioi 0)
+      (CoefficientPair.map tanL x)) :=
+  (hodge t k).same_sign (Set.Ioi 0) (fun _ hr => not_lt.mpr (neg_nonpos.mpr (Set.mem_Ioi.mp
+    hr).le)) x
 
 public theorem sp_reflect_neg (t k x) :
     spectralProjection (hessianBlock t k) (Set.Iio 0)
       (CoefficientPair.map reflect (spectralProjection (hessianBlock t k) (Set.Iio 0) x)) =
-    CoefficientPair.map ofTan (spectralProjection (TorusCap.hessianBlock t k) (Set.Iio 0) (CoefficientPair.map tanL x)) :=
-  (hodge t k).same_sign (Set.Iio 0) (fun _ hr => not_lt.mpr (neg_nonneg.mpr (Set.mem_Iio.mp hr).le)) x
+    CoefficientPair.map ofTan (spectralProjection (TorusCap.hessianBlock t k) (Set.Iio 0)
+      (CoefficientPair.map tanL x)) :=
+  (hodge t k).same_sign (Set.Iio 0) (fun _ hr => not_lt.mpr (neg_nonneg.mpr (Set.mem_Iio.mp
+    hr).le)) x
 
 end BoundaryFiber.HodgeIdentities
 end Yamabe.TorusCap
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Block formulas and finite-dimensional Hodge identities. -/
 
 public section
 namespace Yamabe.TorusCap
-open Yamabe Monopole Sobolev OAI.Yamabe.Boundary Manifolds
+open Yamabe Monopole Sobolev ExoticFourSphere.Yamabe.Boundary Manifolds
 open Yamabe.Gauge (gaugeOrder)
 open scoped RealInnerProductSpace
 
@@ -206,16 +213,19 @@ theorem normal_hessianBlock (t) (k) (x) :
 
 theorem tan_hessianBlock (t) (k) (x) :
     CoefficientPair.map tanL (hessianBlock t k x) =
-      TorusCap.hessianBlock t k (CoefficientPair.map tanL x) - gradBlock t k (CoefficientPair.map normalL x) :=
+      TorusCap.hessianBlock t k (CoefficientPair.map tanL x) - gradBlock t k
+        (CoefficientPair.map normalL x) :=
   HodgeIdentities.tan_hessianBlock t k x
 
 theorem hessianBlock_ofTan (t) (k) (x) :
     hessianBlock t k (CoefficientPair.map ofTan x) =
-      CoefficientPair.map ofNormal (divBlock t k x) + CoefficientPair.map ofTan (TorusCap.hessianBlock t k x) :=
+      CoefficientPair.map ofNormal (divBlock t k x) + CoefficientPair.map ofTan
+        (TorusCap.hessianBlock t k x) :=
   HodgeIdentities.hessianBlock_ofTan t k x
 
 theorem hessianBlock_ofNormal (t) (k) (x) :
-    hessianBlock t k (CoefficientPair.map ofNormal x) = -CoefficientPair.map ofTan (gradBlock t k x) :=
+    hessianBlock t k (CoefficientPair.map ofNormal x) = -CoefficientPair.map ofTan (gradBlock t
+      k x) :=
   HodgeIdentities.hessianBlock_ofNormal t k x
 
 theorem hessianBlock_symm (t) (k) : (hessianBlock t k).toLinearMap.IsSymmetric :=
@@ -250,7 +260,8 @@ theorem hessianBlock_sq_origin (k) (x) :
   HodgeIdentities.hessianBlock_sq_origin k x
 
 theorem hessianBlock_origin (k) (x) :
-    hessianBlock 0 k x = ∑ i, freq k (Hexagonal.e i) • CoefficientPair.map (sym i) (CoefficientPair.J x) :=
+    hessianBlock 0 k x = ∑ i, freq k (Hexagonal.e i) • CoefficientPair.map (sym i)
+      (CoefficientPair.J x) :=
   HodgeIdentities.hessianBlock_origin k x
 
 end BoundaryFiber
@@ -370,13 +381,15 @@ theorem sp_reflect_diff (t) (k) (x) :
 theorem sp_reflect_pos (t) (k) (x) :
     spectralProjection (hessianBlock t k) (Set.Ioi 0)
       (CoefficientPair.map reflect (spectralProjection (hessianBlock t k) (Set.Ioi 0) x)) =
-    CoefficientPair.map ofTan (spectralProjection (TorusCap.hessianBlock t k) (Set.Ioi 0) (CoefficientPair.map tanL x)) :=
+    CoefficientPair.map ofTan (spectralProjection (TorusCap.hessianBlock t k) (Set.Ioi 0)
+      (CoefficientPair.map tanL x)) :=
   HodgeIdentities.sp_reflect_pos t k x
 
 theorem sp_reflect_neg (t) (k) (x) :
     spectralProjection (hessianBlock t k) (Set.Iio 0)
       (CoefficientPair.map reflect (spectralProjection (hessianBlock t k) (Set.Iio 0) x)) =
-    CoefficientPair.map ofTan (spectralProjection (TorusCap.hessianBlock t k) (Set.Iio 0) (CoefficientPair.map tanL x)) :=
+    CoefficientPair.map ofTan (spectralProjection (TorusCap.hessianBlock t k) (Set.Iio 0)
+      (CoefficientPair.map tanL x)) :=
   HodgeIdentities.sp_reflect_neg t k x
 
 end BoundaryFiber
@@ -385,4 +398,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

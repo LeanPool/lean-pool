@@ -10,9 +10,9 @@ public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Data.Int.Interval
 public import Mathlib.Data.Pi.Interval
 
-namespace OAI
-
 /-! The charge lattice consists of integer triples extended by zero on the circle factor. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -65,7 +65,9 @@ def targetIntegers : Node → ℤ
   | some _ => -1
   | none => 0
 
+/-- Sends `_` to `-1`. -/
 def targetCharges : Fin 3 → ℤ := fun _ => -1
+/-- Target defined by `ofTriple targetCharges`. -/
 def target : Node → ℝ := ofTriple targetCharges
 
 @[simp] theorem targetIntegers_some (i) : targetIntegers (some i) = -1 := rfl
@@ -113,4 +115,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

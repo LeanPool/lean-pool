@@ -15,9 +15,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.Frame
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.Orientation
 
-namespace OAI
-
 /-! The volume form in soldered frames. -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -50,7 +50,8 @@ lemma Gram.volForm_rn_basis (d : ℕ) :
   rw [Density.col_rn, Gram.std_apply, Rn.basis_inner, Rn.basis_apply]
 
 lemma Gram.volForm_rn (d : ℕ) :
-    (Gram.std (Rn d)).volForm (LinearOrientation.coordinateOrientation d) d = Alternating.basisDet (Rn.basis d).toBasis := by
+    (Gram.std (Rn d)).volForm (LinearOrientation.coordinateOrientation d) d
+      = Alternating.basisDet (Rn.basis d).toBasis := by
   apply Alternating.ext_basis (Rn.basis d).toBasis
   rw [Alternating.basisDet_self]
   exact Gram.volForm_rn_basis d
@@ -91,4 +92,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

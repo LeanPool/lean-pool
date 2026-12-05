@@ -11,11 +11,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.Collar
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalCharts
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 
-namespace OAI
-
 /-! Smooth structure on the blocks and differentials of their coordinate maps. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 
@@ -74,7 +72,8 @@ instance : RegularModel BlockPoint ⊤ where
     have ⟨ht, hn⟩ := mem_csrc.mp hy
     exact BlockPoint.ext ht.symm (RegularModel.leftInv (n := ⊤) x.coordinates hn)
   smoothOn_coord x :=
-    (RegularModel.smoothOn_coord x.coordinates).comp smooth_coordinates.smoothOn (fun _ h => (mem_csrc.mp h).2)
+    (RegularModel.smoothOn_coord x.coordinates).comp smooth_coordinates.smoothOn (fun _ h =>
+      (mem_csrc.mp h).2)
   smoothOn_chartInverse x := by
     have h : chartImage x ⊆ chartImage (X := Pants × Pants) x.coordinates := by
       rintro _ ⟨y, hy, rfl⟩
@@ -103,7 +102,8 @@ theorem diff_coordinates (z : BlockPoint) : diff coordinates z = 1 :=
 
 theorem invLocalDiffeomorphismAt_firstMap (e : Seam) {x : CollarProduct} (hx : |x.1.1| < width) :
     LocalInverseAt ⊤ (firstMap e) (firstGet e) x :=
-  (invLocalDiffeomorphismAt_mk e.block _).comp ((Pants.cuff_invLocalDiffeomorphismAt e.cuff hx).prodMap (LocalInverseAt.id (x := x.2)))
+  (invLocalDiffeomorphismAt_mk e.block _).comp ((Pants.cuff_invLocalDiffeomorphismAt e.cuff
+    hx).prodMap (LocalInverseAt.id (x := x.2)))
 
 theorem localDiffeomorphismAt_firstMap (e : Seam) {x : CollarProduct} (hx : |x.1.1| < width) :
     LocalDiffeomorphismAt ⊤ (firstMap e) x :=
@@ -112,7 +112,8 @@ theorem localDiffeomorphismAt_firstMap (e : Seam) {x : CollarProduct} (hx : |x.1
 theorem invLocalDiffeomorphismAt_secondMap (e : Seam) {x : CollarProduct} (hx : |x.1.1| < width) :
     LocalInverseAt ⊤ (secondMap e) (secondGet e) x :=
   (invLocalDiffeomorphismAt_mk e.block _).comp
-    (LocalInverseAt.swap.comp ((Pants.cuff_invLocalDiffeomorphismAt e.cuff hx).prodMap (LocalInverseAt.id (x := x.2))))
+    (LocalInverseAt.swap.comp ((Pants.cuff_invLocalDiffeomorphismAt e.cuff hx).prodMap
+      (LocalInverseAt.id (x := x.2))))
 
 theorem localDiffeomorphismAt_secondMap (e : Seam) {x : CollarProduct} (hx : |x.1.1| < width) :
     LocalDiffeomorphismAt ⊤ (secondMap e) x :=
@@ -122,7 +123,8 @@ theorem invLocalDiffeomorphismAt_sectorMap (s : Sector) {x : CornerCoord}
     (hx : x ∈ CornerCoord.box width) :
     LocalInverseAt ⊤ (sectorMap s) (sectorGet s) x :=
   (invLocalDiffeomorphismAt_mk s.edge.block _).comp
-    ((Pants.cuff_invLocalDiffeomorphismAt s.edge.cuff hx.1).prodMap (Pants.cuff_invLocalDiffeomorphismAt s.cuff hx.2))
+    ((Pants.cuff_invLocalDiffeomorphismAt s.edge.cuff hx.1).prodMap
+      (Pants.cuff_invLocalDiffeomorphismAt s.cuff hx.2))
 
 theorem localDiffeomorphismAt_sectorMap (s : Sector) {x : CornerCoord}
     (hx : x ∈ CornerCoord.box width) :
@@ -164,4 +166,4 @@ end Yamabe.Surgery.BlockPoint
 
 end
 
-end OAI
+end ExoticFourSphere

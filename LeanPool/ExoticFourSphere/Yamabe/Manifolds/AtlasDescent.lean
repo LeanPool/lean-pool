@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasConstruction
 
-namespace OAI
-
 /-!
 # Descending a manifold structure
 
@@ -20,6 +18,8 @@ discontinuous group action.
 Outline: local sections of `q` already behave like charts to `Z`.
 Compose with the charts there to get a based atlas on `X`.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -93,12 +93,14 @@ theorem exists_target (x : X) :
   obtain ⟨a, hza, ha⟩ := h.exists_homeo hz
   exact ⟨a, ha, by rw [ha.2]; exact a.map_source hza⟩
 
+/-- Local equiv defined by `(h.exists_target x).choose`. -/
 def localEquiv (x : X) : OpenPartialHomeomorph Z X := (h.exists_target x).choose
 
 theorem admits_e (x : X) : Admits q s (h.localEquiv x) := (h.exists_target x).choose_spec.1
 
 variable {E : Type u} [Model Z E]
 
+/-- Lift point defined by `(h.localEquiv x).symm x`. -/
 def liftPoint (x : X) : Z := (h.localEquiv x).symm x
 
 def descendedChart (x : X) : Patch X E :=
@@ -115,6 +117,7 @@ theorem based : BasedAtlas n h.descendedChart where
     ((h.fits (h.admits_e x) (h.admits_e y)).trans_left
       (ok_coordPatch n _)).trans_right (ok_coordPatch n _)
 
+/-- Space defined by `h.based.space`. -/
 @[implicit_reducible] def space : Space X := h.based.space
 theorem plain : letI := h.space; Unparameterized X := h.based.plain
 @[implicit_reducible] def model : letI := h.space; Model X E := h.based.model
@@ -155,4 +158,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

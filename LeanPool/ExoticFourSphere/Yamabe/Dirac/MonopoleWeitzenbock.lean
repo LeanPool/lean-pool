@@ -20,11 +20,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Curvature
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Regularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Basic
 
-namespace OAI
-
 /-!
 # Weitzenböck for equation solutions
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -74,13 +74,16 @@ private lemma inner_curvatureTerm {B : Bundle X SpinGaugeGroup} {x : X} (q : Equ
           (Equation.spinCurvature B.rotationBundle q.solderForm q.rotationConnection x) v, v⟫ := by
   change ⟪spinorCliffordPair.curvatureTerm _ v, v⟫ = _
   rw [matter_curvatureTerm, add_apply, inner_add_left, moment_curvatureTerm, add_comm,
-    ← Alternating.pull_map, ← Bundle.curvatureWithin_push _ (mem_univ x) uniqueDiffOnLeaves_univ hB hc,
-    ← Alternating.pull_map _ SpinGaugeGroup.rot.dLie, ← Bundle.curvatureWithin_push _ (mem_univ x) uniqueDiffOnLeaves_univ hB hc,
+    ← Alternating.pull_map, ← Bundle.curvatureWithin_push _ (mem_univ x) uniqueDiffOnLeaves_univ
+      hB hc,
+    ← Alternating.pull_map _ SpinGaugeGroup.rot.dLie, ← Bundle.curvatureWithin_push _ (mem_univ
+      x) uniqueDiffOnLeaves_univ hB hc,
     Equation.conn, push_adj_joinConn, push_rot_joinConn]
   rfl
 
 omit [FiniteDimensional ℝ F] [RegularModel X ⊤] in
-private lemma spin_twistTerm (q : Equation X) (P : Bundle X SO4) (A : Connection X AdjointGaugeGroup)
+private lemma spin_twistTerm (q : Equation X) (P : Bundle X SO4) (A
+  : Connection X AdjointGaugeGroup)
     (x : X) (b : E4 →L[ℝ] Spinor) :
     twistTerm Spinor.cliff Spinor.cliff' SpinGaugeGroup.pos.dLie
       ((q.conn A x - joinConn (q.solderForm.leviCivita P) A x) ∘L (q.solderForm x).inverse) b =
@@ -88,7 +91,8 @@ private lemma spin_twistTerm (q : Equation X) (P : Bundle X SO4) (A : Connection
       (Equation.spinDifference P q.solderForm q.rotationConnection x) b := by
   have hd (e : F) :
       (q.conn A x - joinConn (q.solderForm.leviCivita P) A x) e =
-        ((q.rotationConnection x - q.solderForm.leviCivita P x) e, 0) := Prod.ext rfl (sub_self (A x e))
+        ((q.rotationConnection x - q.solderForm.leviCivita P x) e, 0) :=
+          Prod.ext rfl (sub_self (A x e))
   rw [twistTerm_apply E4.basis, twistTerm_apply E4.basis]
   refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
   rw [comp_apply, hd, SpinGaugeGroup.dLie_pos_spin, ← Spinor.dLie_spin]
@@ -103,26 +107,33 @@ theorem solution_weitzenbock {q : Equation X} {B : Bundle X SpinGaugeGroup}
     (hq : q.RegularBackground B.rotationBundle)
     (hz : B.SmoothConfigAt 2 z x)
     (hsol : ∀ᶠ y in 𝓝 x, q.operator B z y = 0) :
-    ⟪B.positiveSpinors.laplacian q.metric (Connection.push SpinGaugeGroup.pos (q.conn z.A)) z.v x, z.v x⟫ =
+    ⟪B.positiveSpinors.laplacian q.metric (Connection.push SpinGaugeGroup.pos (q.conn z.A)) z.v
+      x, z.v x⟫ =
       ⟪q.prescription x (z.v x), Spinor.moment (z.v x)⟫ +
       ⟪curvatureTerm (V := ImaginaryQuaternion) Spinor.cliff Spinor.cliff' Spinor.spin.dLie
-        (Equation.spinCurvature B.rotationBundle q.solderForm q.rotationConnection x) (z.v x), z.v x⟫ -
+        (Equation.spinCurvature B.rotationBundle q.solderForm q.rotationConnection x) (z.v x),
+          z.v x⟫ -
       ⟪twistTerm (V := ImaginaryQuaternion) Spinor.cliff Spinor.cliff' Spinor.spin.dLie
         (Equation.spinDifference B.rotationBundle q.solderForm q.rotationConnection x)
         (q.nabla B z.A z.v x ∘L (q.solderForm x).inverse), z.v x⟫ := by
   have ht : B.rotationBundle.SmoothSolder ⊤ q.solderForm := fun y ↦ hq.solder y (mem_univ y)
   have ht' : Solder.RegularWithin (B.push SpinGaugeGroup.rotRep) 2 q.solderForm univ x :=
     Solder.RegularWithin.of_le (ht x) le_top
-  have hl := leviCivitaCompatible_of_push SO4.full SpinGaugeGroup.rot hB ht (push_rot_joinConn _ z.A)
+  have hl := leviCivitaCompatible_of_push SO4.full SpinGaugeGroup.rot hB ht (push_rot_joinConn _
+    z.A)
   have hb : B.RegularWithin 2 univ x := Bundle.RegularWithin.of_le (hB x) le_top
   have hc : B.SmoothConnectionWithin 1 (q.conn z.A) univ x :=
-    Bundle.SmoothConnectionWithin.joinConn (Bundle.SmoothConnectionWithin.of_le (hq.alpha x (mem_univ x)) le_top)
+    Bundle.SmoothConnectionWithin.joinConn (Bundle.SmoothConnectionWithin.of_le (hq.alpha x
+      (mem_univ x)) le_top)
       (hz.1.of_le (by decide)) (mem_univ x) uniqueDiffOnLeaves_univ (hb.of_le (by decide))
-  have he : EquivariantSymbol SpinGaugeGroup.rotRep SpinGaugeGroup.pos SpinGaugeGroup.neg Spinor.cliff := spinorCliffordPair.sym
+  have he : EquivariantSymbol SpinGaugeGroup.rotRep SpinGaugeGroup.pos SpinGaugeGroup.neg
+    Spinor.cliff := spinorCliffordPair.sym
 
-  have h := weitzenbock_mixed he Spinor.cliff'_cliff (mem_univ x) uniqueDiffOnLeaves_univ hb ht' hc (hl x) hz.2
+  have h := weitzenbock_mixed he Spinor.cliff'_cliff (mem_univ x) uniqueDiffOnLeaves_univ hb ht'
+    hc (hl x) hz.2
 
-  have hd : operatorWithin Spinor.cliff q.solderForm SpinGaugeGroup.pos B (q.conn z.A) z.v univ =ᶠ[𝓝[univ] x] 0 := by
+  have hd : operatorWithin Spinor.cliff q.solderForm SpinGaugeGroup.pos B (q.conn z.A) z.v univ
+    =ᶠ[𝓝[univ] x] 0 := by
     rw [nhdsWithin_univ]
     exact hsol.mono fun y hy ↦ ((q.operatorWithin_eq_zero ..).mp hy).2
   rw [operatorWithin_congr (mem_univ x) hd, operatorWithin_zero, Pi.zero_apply,
@@ -136,4 +147,4 @@ end Yamabe.Dirac
 
 end
 end
-end OAI
+end ExoticFourSphere

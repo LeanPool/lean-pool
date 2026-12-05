@@ -15,8 +15,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Stokes.CompactForms
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BumpExistence
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentFrame
 
-namespace OAI
-
 /-!
 # The interior local case of Stokes
 
@@ -24,6 +22,8 @@ For a compactly supported form on a vector space, the integral of
 the exterior derivative vanishes. We use ordinary integration by
 parts to set the integral of the full gradient to zero, then alternate.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -115,9 +115,9 @@ theorem stokes_vec (o : LinearOrientation E) (hx : Module.finrank ℝ E = n + 1)
 end Yamabe.Manifolds.Orientation
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! # Stokes' theorem without boundary -/
 
@@ -188,11 +188,13 @@ private theorem local_zero
     ((continuousOn_coord x).mono hks)
     (fun _ hy => (hu (hku hy)).2)
     (fun _ hy => inverseCoord_coord_plain (hks hy))
-  exact eq.trans (Orientation.stokes_vec _ hx hto h'.smoothOn h'.compact h'.subset_domain h'.zero_off)
+  exact eq.trans (Orientation.stokes_vec _ hx hto h'.smoothOn h'.compact h'.subset_domain
+    h'.zero_off)
 
 theorem CompactForm.stokes_zero
     {K : Set X} {ω : Form X V n} (h : CompactForm s K ω)
-    (hx : Module.finrank ℝ E = n + 1) (ho : o.RegularOn s) (hs : UniqueDiffOnLeaves s) (hm : MeasurableSet s)
+    (hx : Module.finrank ℝ E = n + 1) (ho : o.RegularOn s) (hs : UniqueDiffOnLeaves s) (hm
+      : MeasurableSet s)
     (hi : ∀ x ∈ K, Inside x ∧ s ∈ 𝓝 x) :
     o.integralForm s (exteriorDerivativeWithin ω s) = 0 := by
   -- Induct from local cases by splitting the form over a union.
@@ -224,4 +226,4 @@ end Yamabe.Manifolds.Stokes
 
 end
 
-end OAI
+end ExoticFourSphere

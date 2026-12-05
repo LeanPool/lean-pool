@@ -14,11 +14,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerOrbits
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 
-namespace OAI
-
 /-! Restriction and extension of corridors along a gluing seam. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Localization.Holonomy.Transfer
 open Set Filter Topology
@@ -32,8 +30,10 @@ variable {g : Glue A B X Tor3} {oA : Orientation A} {oX : Orientation X}
   {bA : HybridGeometry A} {bX : HybridGeometry X} {R : ℝ}
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
-    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [Model A E4] [MeasurableSpace A] [T2Space A]
-    [SecondCountableTopology A] [LocallyCompactSpace A] [BorelSpace A] [Unparameterized A] [RegularModel A ⊤] in
+    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [Model A E4] [MeasurableSpace A]
+      [T2Space A]
+    [SecondCountableTopology A] [LocallyCompactSpace A] [BorelSpace A] [Unparameterized A]
+      [RegularModel A ⊤] in
 /-- A corridor ending on the seam lies on one side of the gluing.
 When the right side is dark, this must be the left side. -/
 private lemma mapsTo_left {c : TorusAnnulus X}
@@ -48,7 +48,8 @@ private lemma mapsTo_left {c : TorusAnnulus X}
     obtain ⟨r, hlo, hhi⟩ := exists_between
       (show c.outerRadius / 2 < c.outerRadius by linarith [hv.innerRadius_pos, hv.innerRadius_le])
     have hb := hv.calibratedBand (r, 0) ⟨⟨hlo, hhi⟩, mem_univ _⟩
-    refine ⟨c.parametrization (r, 0), ⟨_, ⟨⟨hv.innerRadius_le.trans_lt hlo, hhi.le⟩, mem_univ _⟩, rfl⟩, ?_⟩
+    refine ⟨c.parametrization (r, 0), ⟨_, ⟨⟨hv.innerRadius_le.trans_lt hlo, hhi.le⟩,
+      mem_univ _⟩, rfl⟩, ?_⟩
     apply (g.cases _).resolve_right
     rintro ⟨y, hy⟩
     rw [← hy, hd] at hb
@@ -78,7 +79,8 @@ private lemma valid_iff
     (h0 : 0 < c.innerRadius) (hr : c.innerRadius ≤ c.outerRadius / 2)
     (hca : SmoothOn ⊤ c.parametrization c.domain) (ha : SmoothOn ⊤ a c.domain)
     (he : EqOn a (g.left ∘ c.parametrization) c.domain) :
-    c.Valid oA bA R ↔ (⟨c.innerRadius, c.outerRadius, a, c.coframe⟩ : TorusAnnulus X).Valid oX bX R := by
+    c.Valid oA bA R ↔ (⟨c.innerRadius, c.outerRadius, a, c.coframe⟩
+      : TorusAnnulus X).Valid oX bX R := by
   have hu : UniqueDiffOnLeaves c.domain :=
     (uniqueDiffOnLeaves_selfModel.mpr (uniqueDiffOn_Icc (by linarith))).prod uniqueDiffOnLeaves_univ
   have hsub : c.outerBand ⊆ c.domain :=
@@ -87,16 +89,19 @@ private lemma valid_iff
   have hs {x} (hx : x ∈ c.domain) : bA.σ (c.parametrization x) = bX.σ (a x) := by
     rw [he hx]
     exact (hm' _).σ
-  have hd {x} (hx : x ∈ c.domain) : diffWithin a c.domain x = Manifolds.diff g.left (c.parametrization x) ∘L
+  have hd {x} (hx : x ∈ c.domain) : diffWithin a c.domain x = Manifolds.diff g.left
+    (c.parametrization x) ∘L
       diffWithin c.parametrization c.domain x := by
     rw [diffWithin_congr_on hx he]
     exact diffWithin_comp_smoothAt hx hu (hg.smooth_left.of_le le_top _) (hca.of_le le_top x hx)
-  have hmet : EqOn (Riemannian.pullWithin a c.domain bX.g) (Riemannian.pullWithin c.parametrization c.domain bA.g) c.domain := by
+  have hmet : EqOn (Riemannian.pullWithin a c.domain bX.g) (Riemannian.pullWithin
+    c.parametrization c.domain bA.g) c.domain := by
     intro x hx
     unfold Riemannian.pullWithin
     rw [he hx, hd hx, (hm' _).g]
     rfl
-  have hpos : c.coframe.orient.PreservesOrientationOn oA c.parametrization c.domain ↔ c.coframe.orient.PreservesOrientationOn oX a c.domain := by
+  have hpos : c.coframe.orient.PreservesOrientationOn oA c.parametrization c.domain ↔
+    c.coframe.orient.PreservesOrientationOn oX a c.domain := by
     unfold Orientation.PreservesOrientationOn
     refine forall₂_congr fun x hx => ?_
     rw [he hx, hd hx]
@@ -104,14 +109,16 @@ private lemma valid_iff
     exact ⟨fun p => hi.comp p, fun p => p.of_comp_left hi⟩
   have hak (hb : ∀ x ∈ c.outerBand, bA.σ (c.parametrization x) = 1)
       {x} (hx : x ∈ c.outerBand) :
-      TwistedAlmostKahler.mpull a bX.kahlerData =ᶠ[𝓝 x] TwistedAlmostKahler.mpull c.parametrization bA.kahlerData := by
+      TwistedAlmostKahler.mpull a bX.kahlerData =ᶠ[𝓝 x] TwistedAlmostKahler.mpull
+        c.parametrization bA.kahlerData := by
     have ho : IsOpen c.outerBand := isOpen_Ioo.prod isOpen_univ
     filter_upwards [ho.mem_nhds hx] with y hy
     have nh : c.domain ∈ 𝓝 y := mem_of_superset (ho.mem_nhds hy) hsub
     have hpos' : 0 < bA.σ (c.parametrization y) := (hb y hy).symm ▸ zero_lt_one
     unfold TwistedAlmostKahler.mpull
     rw [he (hsub hy), ← diffWithin_of_mem a nh, hd (hsub hy),
-      diffWithin_of_mem c.parametrization nh, TwistedAlmostKahler.pull_comp, (hm' _).almostKahler hpos']
+      diffWithin_of_mem c.parametrization nh, TwistedAlmostKahler.pull_comp,
+        (hm' _).almostKahler hpos']
     rfl
   constructor
   · intro h
@@ -143,7 +150,8 @@ public theorem eHol_left
     (h : ExteriorHolonomy oX bX R g.tube) : ExteriorHolonomy oA bA R g.leftTube := by
   obtain ⟨c, hv, ht⟩ := h
   have hleft := mapsTo_left hg hd hv ht
-  let c' : TorusAnnulus A := ⟨c.innerRadius, c.outerRadius, g.leftInv ∘ c.parametrization, c.coframe⟩
+  let c' : TorusAnnulus A := ⟨c.innerRadius, c.outerRadius, g.leftInv ∘ c.parametrization,
+    c.coframe⟩
   have he : EqOn c.parametrization (g.left ∘ c'.parametrization) c'.domain :=
     fun _ hx => (g.left_leftInv (hleft hx)).symm
   refine ⟨c', (valid_iff hg hp hm c' c.parametrization hv.innerRadius_pos hv.innerRadius_le
@@ -159,15 +167,16 @@ public theorem eHol_of_left
     (hg : g.Regular) (hp : oA.PreservesOrientation oX g.left) (hm : bA.Matches bX g.left)
     (h : ExteriorHolonomy oA bA R g.leftTube) : ExteriorHolonomy oX bX R g.tube := by
   obtain ⟨c, hv, ht⟩ := h
-  exact ⟨_, (valid_iff hg hp hm c (g.left ∘ c.parametrization) hv.innerRadius_pos hv.innerRadius_le hv.so
+  exact ⟨_, (valid_iff hg hp hm c (g.left ∘ c.parametrization) hv.innerRadius_pos
+    hv.innerRadius_le hv.so
     (hg.smooth_left.comp_smoothOn hv.so) (fun _ _ => rfl)).mp hv,
     ⟨fun y => (congrArg _ (ht.ann y)).trans (g.left_mid y), ht.solder⟩⟩
 
 end Yamabe.Localization.Holonomy.Transfer
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Restrict corridor existence to an exterior. -/
 
@@ -203,4 +212,4 @@ public theorem ExteriorHolonomy.of_left {g : Glue A B X Tor3} {oA : Orientation 
 
 end Yamabe.Localization.Holonomy
 
-end OAI
+end ExoticFourSphere

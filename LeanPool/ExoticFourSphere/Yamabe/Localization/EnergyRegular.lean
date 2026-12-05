@@ -7,13 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.EnergyDensity
 
-namespace OAI
-
 /-!
 # Regularity facts about the energy densities
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -43,4 +41,4 @@ end Yamabe.Localization.Energy
 
 end
 
-end OAI
+end ExoticFourSphere

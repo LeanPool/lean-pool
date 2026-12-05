@@ -11,8 +11,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.TransportVariation
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigRegularity
 
-namespace OAI
-
 /-!
 # Vanishing components and flatness via transport variation
 
@@ -25,7 +23,8 @@ the curvature contribution vanishes, this gauged connection agrees with
 the pullback by retraction onto the seam.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 open scoped Yamabe.NormedInstances
 
 noncomputable section
@@ -95,9 +94,11 @@ private theorem component (hz : P0.SmoothConfigOn 6 z (slab side)) (hx : x ∈ s
     rw [Connection.pullWithin_apply, ContinuousLinearMap.comp_apply, diff_start hx, line_zero]
   have he : SpinGaugeGroup.adj ∘ tempGauge z =ᶠ[𝓝[slab side] x] k :=
     eventually_nhdsWithin_of_forall (fun _ hy => adj_tempGauge hz hy)
-  change P0.adjointGaugeBundle.gaugeWithin P0.adjointGaugeBundle (SpinGaugeGroup.adj ∘ tempGauge z) z.A (slab side) x v = _
+  change P0.adjointGaugeBundle.gaugeWithin P0.adjointGaugeBundle (SpinGaugeGroup.adj ∘ tempGauge
+    z) z.A (slab side) x v = _
   rw [gaugeWithin_congr hx he h₁.symm, ← h₀]
-  change (P0.adjointGaugeBundle.pull (fun y => line y 1)).gaugeWithin (P0.adjointGaugeBundle.pull (fun y => line y 0))
+  change (P0.adjointGaugeBundle.pull (fun y => line y 1)).gaugeWithin
+    (P0.adjointGaugeBundle.pull (fun y => line y 0))
     k A₁ (slab side) x v = A₀ x v
   have h2 := (hz.of_le (by decide : (2 : ℕ∞) ≤ 6)).A
   -- Variation
@@ -136,4 +137,4 @@ end Yamabe.TorusCap.Boundary.TemporalGauge.Construction
 
 end
 
-end OAI
+end ExoticFourSphere

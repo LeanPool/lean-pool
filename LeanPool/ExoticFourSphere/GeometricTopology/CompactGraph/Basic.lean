@@ -8,10 +8,6 @@ module
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Separation.Hausdorff
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # Compact graphs for point-set algebra of handle constructions
 
@@ -19,10 +15,13 @@ All statements made by pasting such tiles avoid local/global transversality or
 existence axioms. This file is just point-set topology.
 -/
 
+namespace ExoticFourSphere
+
+@[expose] public section
+
 namespace GeometricTopology
 open Set Function Topology TopologicalSpace
 
-set_option autoImplicit false
 noncomputable section
 
 variable {X Y Z X' Y' ι : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
@@ -31,6 +30,7 @@ variable {X Y Z X' Y' ι : Type*} [TopologicalSpace X] [TopologicalSpace Y] [Top
 
 /-- Homeo of compact subspaces given by its graph. Facilitates finite pasting. -/
 structure CompactGraph (U : Set X) (V : Set Y) where
+  /-- Rel of `CompactGraph`, of type `X → Y → Prop`. -/
   rel : X → Y → Prop
   compact : IsCompact {x : X × Y | rel x.1 x.2}
   source_iff {x} : (∃ y, rel x y) ↔ x ∈ U
@@ -40,6 +40,7 @@ structure CompactGraph (U : Set X) (V : Set Y) where
 namespace CompactGraph
 variable (p : CompactGraph U V)
 
+/-- The subset of `x : X × Y` satisfying `p.rel x.1 x.2`. -/
 abbrev graph := {x : X × Y | p.rel x.1 x.2}
 
 theorem mem_source {x y} (u : p.rel x y) : x ∈ U := p.source_iff.mp ⟨_, u⟩
@@ -77,9 +78,11 @@ def trans [T2Space Y] (q : CompactGraph V W) : CompactGraph U W where
       cases l; obtain rfl : y = u := r; exact ⟨y, a, b⟩
     rw [e]; exact h.image (by unfold f; fun_prop)
   source_iff := ⟨fun ⟨z, y, r, _⟩ => p.mem_source r, fun h => by
-    obtain ⟨y, v⟩ := p.source_iff.mpr h; obtain ⟨z, r⟩ := q.source_iff.mpr (p.mem_target v); exact ⟨z, y, v, r⟩⟩
+    obtain ⟨y, v⟩ := p.source_iff.mpr h; obtain ⟨z, r⟩ := q.source_iff.mpr (p.mem_target v);
+      exact ⟨z, y, v, r⟩⟩
   target_iff := ⟨fun ⟨x, y, _, r⟩ => q.mem_target r, fun h => by
-    obtain ⟨y, v⟩ := q.target_iff.mpr h; obtain ⟨x, r⟩ := p.target_iff.mpr (q.mem_source v); exact ⟨x, y, r, v⟩⟩
+    obtain ⟨y, v⟩ := q.target_iff.mpr h; obtain ⟨x, r⟩ := p.target_iff.mpr (q.mem_source v);
+      exact ⟨x, y, r, v⟩⟩
   injective_iff := fun ⟨_, a, b⟩ ⟨_, r, s⟩ => (p.injective_iff a r).trans (q.injective_iff b s)
 
 def prod (q : CompactGraph R S) : CompactGraph (U ×ˢ R) (V ×ˢ S) where
@@ -97,15 +100,18 @@ def prod (q : CompactGraph R S) : CompactGraph (U ×ˢ R) (V ×ˢ S) where
     obtain ⟨x, u⟩ := p.source_iff.mpr m; obtain ⟨y, v⟩ := q.source_iff.mpr r; exact ⟨(x, y), u, v⟩⟩
   target_iff := ⟨fun ⟨y, m, r⟩ => ⟨p.mem_target m, q.mem_target r⟩, fun ⟨m, r⟩ => by
     obtain ⟨x, u⟩ := p.target_iff.mpr m; obtain ⟨y, v⟩ := q.target_iff.mpr r; exact ⟨(x, y), u, v⟩⟩
-  injective_iff u v := by rw [Prod.ext_iff, Prod.ext_iff, p.injective_iff u.1 v.1, q.injective_iff u.2 v.2]
+  injective_iff u v := by rw [Prod.ext_iff, Prod.ext_iff, p.injective_iff u.1 v.1,
+    q.injective_iff u.2 v.2]
 
+/-- The condition `∀ ⦃x y⦄, p.rel x y → (x ∈ U' ↔ y ∈ V')`. -/
 def Matches (U' : Set X) (V' : Set Y) := ∀ ⦃x y⦄, p.rel x y → (x ∈ U' ↔ y ∈ V')
 
 theorem matches_all : p.Matches U V := fun _ _ t => iff_of_true (p.mem_source t) (p.mem_target t)
 
 theorem matchesSymm (h : p.Matches U' V') : p.symm.Matches V' U' := fun _ _ t => (h t).symm
 
-theorem matchesTrans [T2Space Y] (q : CompactGraph V W) (h : p.Matches U' V') (k : q.Matches V' W') :
+theorem matchesTrans [T2Space Y] (q : CompactGraph V W) (h : p.Matches U' V') (k
+  : q.Matches V' W') :
     (p.trans q).Matches U' W' := fun _ _ ⟨_, a, b⟩ => (h a).trans (k b)
 
 theorem matchesTensor (q : CompactGraph R S) (h : p.Matches U' V') (k : q.Matches R' S') :
@@ -124,7 +130,9 @@ def restrict (h : U' ⊆ U) (k : V' ⊆ V) (u : p.Matches U' V') (c : IsClosed U
     CompactGraph U' V' where
   rel x y := p.rel x y ∧ x ∈ U'
   compact := p.compact.inter_right (c.preimage continuous_fst)
-  source_iff := ⟨fun ⟨_, _, r⟩ => r, fun d => by obtain ⟨y, a⟩ := p.source_iff.mpr (h d); exact ⟨y, a, d⟩⟩
+  source_iff := ⟨fun ⟨_, _, r⟩ => r, fun d => by
+    obtain ⟨y, a⟩ := p.source_iff.mpr (h d)
+    exact ⟨y, a, d⟩⟩
   target_iff := ⟨fun ⟨_, a, b⟩ => (u a).mp b, fun d => by
     obtain ⟨y, a⟩ := p.target_iff.mpr (k d); exact ⟨y, a, (u a).mpr d⟩⟩
   injective_iff a b := p.injective_iff a.1 b.1
@@ -133,7 +141,8 @@ def restrict (h : U' ⊆ U) (k : V' ⊆ V) (u : p.Matches U' V') (c : IsClosed U
 def Enlarges (q : CompactGraph U' V') : Prop := q.graph ⊆ p.graph
 
 variable {p} in
-theorem Enlarges.maps {q : CompactGraph U' V'} (e : p.Enlarges q) {x y} (h : q.rel x y) : p.rel x y :=
+theorem Enlarges.maps {q : CompactGraph U' V'} (e : p.Enlarges q) {x y} (h : q.rel x y)
+  : p.rel x y :=
   e (show (x, y) ∈ q.graph from h)
 
 variable {p} in
@@ -221,7 +230,10 @@ def ofImages {E : Set Z} (c : IsCompact E) (f : Z → X) (g : Z → Y) (u : Cont
     rw [a]; exact c.image_of_continuousOn (u.prodMk v)
   source_iff := by intro x; rw [← e]; simp [Set.mem_image]
   target_iff := by intro y; rw [← d]; simp [Set.mem_image]
-  injective_iff a b := by rcases a with ⟨w, u, rfl, rfl⟩; rcases b with ⟨z, v, rfl, rfl⟩; exact h w u z v
+  injective_iff a b := by
+    rcases a with ⟨w, u, rfl, rfl⟩
+    rcases b with ⟨z, v, rfl, rfl⟩
+    exact h w u z v
 
 def ofInjection (h : IsCompact U) (f : X → Y) (c : ContinuousOn f U) (eq : f '' U = V)
     (inj : InjOn f U) : CompactGraph U V :=
@@ -247,7 +259,9 @@ include p in
 theorem ran_compact : IsCompact V := p.symm.dom_compact
 
 -- actual homeomorphism
+/-- Source point defined by `⟨x.val.1, p.mem_source x.prop⟩`. -/
 def sourcePoint (x : p.graph) : U := ⟨x.val.1, p.mem_source x.prop⟩
+/-- Target point defined by `⟨x.val.2, p.mem_target x.prop⟩`. -/
 def targetPoint (x : p.graph) : V := ⟨x.val.2, p.mem_target x.prop⟩
 
 def sourceEquiv [T2Space X] : p.graph ≃ₜ U := by
@@ -270,6 +284,7 @@ def targetEquiv [T2Space Y] : p.graph ≃ₜ V := by
   exact f.toHomeomorphOfSurjective (by
     intro y; obtain ⟨x, b⟩ := p.target_iff.mpr y.prop; exact ⟨⟨(x, y.val), b⟩, rfl⟩)
 
+/-- Map defined by `p.sourceEquiv.symm.trans p.targetEquiv`. -/
 def map [T2Space X] [T2Space Y] : U ≃ₜ V := p.sourceEquiv.symm.trans p.targetEquiv
 
 theorem graph_map [T2Space X] [T2Space Y] (x : U) : p.rel x.val (p.map x).val := by
@@ -281,8 +296,10 @@ theorem graph_map [T2Space X] [T2Space Y] (x : U) : p.rel x.val (p.map x).val :=
 theorem map_eq [T2Space X] [T2Space Y] {x : U} {y} (h : p.rel x.val y) :
     (p.map x).val = y := p.unique_right (p.graph_map x) h
 
+/-- Of map defined by `ofImages`. -/
 def ofMap (h : IsCompact U) (f : U ≃ₜ V) : CompactGraph U V := ofImages
-    (show IsCompact (univ : Set U) from by let := isCompact_iff_compactSpace.mp h; exact isCompact_univ)
+    (show IsCompact (univ : Set U) from by let := isCompact_iff_compactSpace.mp h; exact
+      isCompact_univ)
     Subtype.val (Subtype.val ∘ f) continuous_subtype_val.continuousOn
     (continuous_subtype_val.comp f.continuous).continuousOn (by simp)
     (by rw [Set.image_comp, image_univ, f.surjective.range_eq]; simp)
@@ -299,4 +316,4 @@ end GeometricTopology
 
 end
 
-end OAI
+end ExoticFourSphere

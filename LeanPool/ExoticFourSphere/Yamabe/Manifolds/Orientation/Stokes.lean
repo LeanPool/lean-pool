@@ -12,7 +12,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Covers
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MeasuredManifold
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Stokes.Localization
 
-namespace OAI
+/-!
+# Orientation: Stokes
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -47,7 +51,8 @@ theorem stokes_zero_inside (hx : Module.finrank ℝ E = n + 1) (ho : o.Regular)
 
 /-- Compact support in the interior of a domain. -/
 theorem stokes_zero_on (hx : Module.finrank ℝ E = n + 1) (ho : o.RegularOn s)
-    (hs : UniqueDiffOnLeaves s) (hm : MeasurableSet s) (hω : ((1 : VectorBundle X V).forms n).SmoothSectionOn 1 ω s)
+    (hs : UniqueDiffOnLeaves s) (hm : MeasurableSet s) (hω : ((1
+      : VectorBundle X V).forms n).SmoothSectionOn 1 ω s)
     {K : Set X} (hK : IsCompact K) (hsub : K ⊆ s) (hsupp : ∀ x ∈ s, x ∉ K → ω x = 0)
     (hi : ∀ x ∈ K, Inside x ∧ s ∈ 𝓝 x) :
     o.integralForm s (exteriorDerivativeWithin ω s) = 0 :=
@@ -67,7 +72,8 @@ theorem stokes (hx : Module.finrank ℝ E = n + 1) (hy : Module.finrank ℝ F = 
     (hω : ((1 : VectorBundle X V).forms n).SmoothSection 1 ω) (hc : HasCompactSupport ω) :
     o.integralForm univ (exteriorDerivative ω) =
       t.side.boundarySign • p.integralForm univ (pullForm t.centralSlice ω) :=
-  (Stokes.CompactForm.of_support hω hc).stokes hx hy ho uniqueDiffOnLeaves_univ MeasurableSet.univ ht hp
+  (Stokes.CompactForm.of_support hω hc).stokes hx hy ho uniqueDiffOnLeaves_univ
+    MeasurableSet.univ ht hp
     (fun x _ => (hcov x).imp_left fun h => ⟨h, univ_mem⟩)
 
 theorem stokes_on (hx : Module.finrank ℝ E = n + 1) (hy : Module.finrank ℝ F = n)
@@ -86,13 +92,15 @@ variable [CompactSpace Z] [Boundaryless Z] (t' : Tube X Z) {q : Orientation Z}
 
 theorem stokes_two (hx : Module.finrank ℝ E = n + 1)
     (hy : Module.finrank ℝ F = n) (hz : Module.finrank ℝ G = n)
-    (ho : o.Regular) (ht : t.Regular) (ht' : t'.Regular) (hp : t.Oriented o p) (hq : t'.Oriented o q)
+    (ho : o.Regular) (ht : t.Regular) (ht' : t'.Regular) (hp : t.Oriented o p) (hq
+      : t'.Oriented o q)
     (hdis : Disjoint t.seam t'.seam) (hcov : ∀ x, Inside x ∨ x ∈ t.seam ∨ x ∈ t'.seam)
     (hω : ((1 : VectorBundle X V).forms n).SmoothSection 1 ω) (hc : HasCompactSupport ω) :
     o.integralForm univ (exteriorDerivative ω) =
       t.side.boundarySign • p.integralForm univ (pullForm t.centralSlice ω) +
       t'.side.boundarySign • q.integralForm univ (pullForm t'.centralSlice ω) :=
-  (Stokes.CompactForm.of_support hω hc).stokes_two hx hy hz ho uniqueDiffOnLeaves_univ MeasurableSet.univ
+  (Stokes.CompactForm.of_support hω hc).stokes_two hx hy hz ho uniqueDiffOnLeaves_univ
+    MeasurableSet.univ
     ht ht' hp hq hdis (fun x _ => (hcov x).imp_left fun h => ⟨h, univ_mem⟩)
 
 theorem stokes_two_on (hx : Module.finrank ℝ E = n + 1)
@@ -113,4 +121,4 @@ end Tube
 end Yamabe.Manifolds
 
 end
-end OAI
+end ExoticFourSphere

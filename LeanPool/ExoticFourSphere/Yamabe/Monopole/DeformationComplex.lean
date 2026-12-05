@@ -20,8 +20,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Curvature
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.RepresentationDerivative
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Bracket
 
-namespace OAI
-
 /-!
 # Monopole deformation complex
 
@@ -29,6 +27,8 @@ Infinitesimal gauge action followed by the linearized operator is zero at soluti
 This even holds pointwise. We prove the infinitesimal covariance directly by the
 Leibniz rule and curvature identity.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -64,14 +64,17 @@ private theorem diff_vertical {V W : Type} [NormedAddCommGroup V] [NormedSpace �
     (Eventually.of_forall fun _ => h _ (vertical a _))
 
 omit [FiniteDimensional ℝ E] in
-private theorem diff_selfDual (θ : E →L[ℝ] E4) (ω : Alternating E GaugeAlgebra 2) (a : GaugeAlgebra) :
+private theorem diff_selfDual (θ : E →L[ℝ] E4) (ω : Alternating E GaugeAlgebra 2) (a
+  : GaugeAlgebra) :
     SpinGaugeGroup.selfDual.dLie (0, a) (DualityComponents.plusVia θ ω) =
       DualityComponents.plusVia θ (Alternating.map (Lie.ad AdjointGaugeGroup a) ω) := by
   rw [show Lie.ad AdjointGaugeGroup a = SpinGaugeGroup.adGauge.dLie (0, a) by
     simp [SpinGaugeGroup.adGauge, SmoothGroupHom.dLie_comp, Lie.ad]; rfl]
-  apply diff_vertical SpinGaugeGroup.adGauge SpinGaugeGroup.selfDual (DualityComponents.plusVia θ ∘L Alternating.mapL.flip ω)
+  apply diff_vertical SpinGaugeGroup.adGauge SpinGaugeGroup.selfDual (DualityComponents.plusVia
+    θ ∘L Alternating.mapL.flip ω)
   intro k hk
-  have h := DualityComponents.plusVia_gauge (c := θ) (SpinGaugeGroup.rot k) (SpinGaugeGroup.adGauge k) ω
+  have h := DualityComponents.plusVia_gauge (c := θ) (SpinGaugeGroup.rot k)
+    (SpinGaugeGroup.adGauge k) ω
   rw [show (SO4.gl (SpinGaugeGroup.rot k)).toContinuousLinearMap ∘L θ = θ by
     rw [hk, map_one]; rfl] at h
   exact h.symm
@@ -94,9 +97,11 @@ variable {B : Bundle X SpinGaugeGroup} {ξ : X → GaugeAlgebra} {z : Configurat
 
 omit [RegularModel X ⊤] [FiniteDimensional ℝ E] in
 private theorem diff_prescription
-    (he : Prescription.GaugeEquivariant SpinGaugeGroup.pos SpinGaugeGroup.selfDual (q.prescription x)) {v : Spinor}
+    (he : Prescription.GaugeEquivariant SpinGaugeGroup.pos SpinGaugeGroup.selfDual
+      (q.prescription x)) {v : Spinor}
     (hd : DifferentiableAt ℝ (q.prescription x) v) (a : GaugeAlgebra) :
-    SpinGaugeGroup.selfDual.dLie (0, a) (q.prescription x v) = fderiv ℝ (q.prescription x) v (Spinor.act a v) := by
+    SpinGaugeGroup.selfDual.dLie (0, a) (q.prescription x v) = fderiv ℝ (q.prescription x) v
+      (Spinor.act a v) := by
   rw [← SpinGaugeGroup.dLie_pos_gauge]
   apply (SpinGaugeGroup.selfDual.hasDerivAt_expGL_apply _ _).unique
   exact (hd.hasFDerivAt.comp_hasDerivAt_of_eq _
@@ -120,23 +125,28 @@ private theorem curvature_part :
   let A := Connection.ad AdjointGaugeGroup z.A
   have hP : B.adjointGaugeBundle.RegularWithin 2 s x := hB.push SpinGaugeGroup.adj
   have hQ : B.gaugeAlgebraBundle.RegularWithin 2 s x := hB.push SpinGaugeGroup.adGauge
-  have hA : B.gaugeAlgebraBundle.SmoothConnectionWithin 1 A s x := hz.A.ad hx hs (hP.of_le (by decide))
-  let b : Form X GaugeAlgebra 1 := fun y => Alternating.of1 (B.gaugeAlgebraBundle.covariantDerivativeWithin A ξ s y)
+  have hA : B.gaugeAlgebraBundle.SmoothConnectionWithin 1 A s x :=
+    hz.A.ad hx hs (hP.of_le (by decide))
+  let b : Form X GaugeAlgebra 1 := fun y => Alternating.of1
+    (B.gaugeAlgebraBundle.covariantDerivativeWithin A ξ s y)
   have eh : (fun y => Alternating.of1 ((B.actionDerivativeWithin ξ z s).A y)) = -b := rfl
   rw [eh]
   have push := Bundle.curvatureWithin_push (Lie.Ad AdjointGaugeGroup) hx hs hP hz.A
-  have hf : B.gaugeAlgebraBundle.curvatureWithin A s x = Alternating.map (Lie.ad AdjointGaugeGroup) (B.adjointGaugeBundle.curvatureWithin z.A s x) :=
+  have hf : B.gaugeAlgebraBundle.curvatureWithin A s x = Alternating.map (Lie.ad
+    AdjointGaugeGroup) (B.adjointGaugeBundle.curvatureWithin z.A s x) :=
     push
   rw [Bundle.covariantExteriorWithin_neg' _ _ hx hs]
   ext v : 1
-  change -(B.gaugeAlgebraBundle.covariantExteriorWithin A b s x v) = Lie.ad AdjointGaugeGroup (ξ x) (B.adjointGaugeBundle.curvatureWithin z.A s x v)
+  change -(B.gaugeAlgebraBundle.covariantExteriorWithin A b s x v)
+    = Lie.ad AdjointGaugeGroup (ξ x) (B.adjointGaugeBundle.curvatureWithin z.A s x v)
   rw [Bundle.covariantExteriorWithin_covariantDerivativeWithin hx hs hQ hA hξ, hf]
   exact (Lie.ad_skew AdjointGaugeGroup _ _).symm
 
 omit [FiniteDimensional ℝ E] in
 private theorem dirac_part :
     q.diracWithin B z.A (B.actionDerivativeWithin ξ z s).v s x +
-      Spinor.diracTerm (q.solderForm x) (ContinuousLinearMap.prod 0 ((B.actionDerivativeWithin ξ z s).A x)) (z.v x) =
+      Spinor.diracTerm (q.solderForm x) (ContinuousLinearMap.prod 0 ((B.actionDerivativeWithin ξ
+        z s).A x)) (z.v x) =
       SpinGaugeGroup.neg.dLie (0, ξ x) (q.diracWithin B z.A z.v s x) := by
   let D := Dirac.contract Spinor.cliff (q.solderForm x)
   let β := (B.actionDerivativeWithin ξ z s).A x
@@ -152,31 +162,37 @@ private theorem dirac_part :
   change q.nablaW B z.A (fun y => Spinor.act (ξ y) (z.v y)) s x u +
     SpinGaugeGroup.pos.dLie (0, β u) (z.v x) = Spinor.act (ξ x) (q.nablaW B z.A z.v s x u)
   rw [SpinGaugeGroup.dLie_pos_gauge]
-  have hconn : Connection.push SpinGaugeGroup.adGauge (q.conn z.A) = Connection.ad AdjointGaugeGroup z.A := by
+  have hconn : Connection.push SpinGaugeGroup.adGauge (q.conn z.A)
+    = Connection.ad AdjointGaugeGroup z.A := by
     rw [SpinGaugeGroup.adGauge, Connection.push_comp, Connection.ad]
     congr 1
     funext y
     rw [Connection.push_apply, SpinGaugeGroup.dLie_adj]
     rfl
   have prod : q.nablaW B z.A (fun y => Spinor.act (ξ y) (z.v y)) s x u =
-      Spinor.act (B.gaugeAlgebraBundle.covariantDerivativeWithin (Connection.ad AdjointGaugeGroup z.A) ξ s x u) (z.v x)
+      Spinor.act (B.gaugeAlgebraBundle.covariantDerivativeWithin (Connection.ad
+        AdjointGaugeGroup z.A) ξ s x u) (z.v x)
         + Spinor.act (ξ x) (q.nablaW B z.A z.v s x u) := by
     rw [← hconn]
     have h := Bundle.covariantDerivativeWithin_equiv₂_apply B (q.conn z.A)
-      SpinGaugeGroup.adGauge SpinGaugeGroup.pos SpinGaugeGroup.pos hx hs hB.self Spinor.act SpinGaugeGroup.act_pos
+      SpinGaugeGroup.adGauge SpinGaugeGroup.pos SpinGaugeGroup.pos hx hs hB.self Spinor.act
+        SpinGaugeGroup.act_pos
       (hξ.of_le (by decide)) hz.v u
     exact h
   rw [prod, add_right_comm,
-    show β u = -B.gaugeAlgebraBundle.covariantDerivativeWithin (Connection.ad AdjointGaugeGroup z.A) ξ s x u from rfl, map_neg]
+    show β u = -B.gaugeAlgebraBundle.covariantDerivativeWithin (Connection.ad AdjointGaugeGroup
+      z.A) ξ s x u from rfl, map_neg]
   rw [neg_apply, add_neg_cancel, zero_add]
 
 omit [FiniteDimensional ℝ E] in
 /-- Infinitesimal gauge covariance. At a zero of the monopole residual the
 infinitesimal action lands in the kernel of the linearization. -/
 theorem linearizationWithin_dactW
-    (he : Prescription.GaugeEquivariant SpinGaugeGroup.pos SpinGaugeGroup.selfDual (q.prescription x))
+    (he : Prescription.GaugeEquivariant SpinGaugeGroup.pos SpinGaugeGroup.selfDual
+      (q.prescription x))
     (hd : DifferentiableAt ℝ (q.prescription x) (z.v x)) :
-    q.linearizationWithin B z (B.actionDerivativeWithin ξ z s) s x = SpinGaugeGroup.out.dLie (0, ξ x) (q.operatorWithin B z s x) := by
+    q.linearizationWithin B z (B.actionDerivativeWithin ξ z s) s x = SpinGaugeGroup.out.dLie (0,
+      ξ x) (q.operatorWithin B z s x) := by
   unfold linearizationWithin operatorWithin
   rw [curvature_part hx hs hB hz hξ, dirac_part hx hs hB hz hξ,
       SpinGaugeGroup.out, SmoothGroupHom.dLie_prodGL, map_sub, diff_prescription he hd]
@@ -186,7 +202,8 @@ end Local
 
 omit [FiniteDimensional ℝ E] in
 theorem linearization_dact_eq_zero (hq : q.RegularBackground B.rotationBundle) (hB : B.Regular ⊤)
-    (hz : B.SmoothConfig ⊤ z) (hξ : B.gaugeAlgebraBundle.SmoothSection ⊤ ξ) (h : q.operator B z = 0) :
+    (hz : B.SmoothConfig ⊤ z) (hξ : B.gaugeAlgebraBundle.SmoothSection ⊤ ξ) (h : q.operator B z
+      = 0) :
     q.linearization B z (B.actionDerivative ξ z) = 0 := by
   funext x
   have hd := (smooth_iff.mp (hq.prescription.fiber_smooth (mem_univ x))).differentiable (by simp)
@@ -200,4 +217,4 @@ end Yamabe
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -10,16 +10,16 @@ public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # Subdivision on the interval
 
 First the value along a path within one open set. Then along a continuous map of the whole
 interval into the space, construct a function `I → G` parallel for the local transports.
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
 
 namespace AlgebraicTopology.VanKampen
 noncomputable section
@@ -34,6 +34,7 @@ scoped instance contractibleInterval : ContractibleSpace I :=
 
 -- General subspace operations
 
+/-- Into defined by `⟨Subtype.val, continuous_subtype_val⟩`. -/
 def into (U : Set X) : C(U, X) := ⟨Subtype.val, continuous_subtype_val⟩
 @[simp] lemma into_apply (U : Set X) (x : U) : into U x = x.val := rfl
 
@@ -65,6 +66,7 @@ def segmentPath (a b : I) : Path a b where
 lemma segmentPath_within {a b : I} (h : a ≤ b) (t) : segmentPath a b t ∈ Icc a b :=
   ⟨Icc.le_convexComb h t, Icc.convexComb_le h t⟩
 
+/-- Clip defined by `⟨fun t => max a (min b t), by fun_prop⟩`. -/
 def clip (a b : I) : C(I, I) := ⟨fun t => max a (min b t), by fun_prop⟩
 lemma clip_mem {a b : I} (h : a ≤ b) (t) : clip a b t ∈ Icc a b :=
   ⟨le_max_left .., max_le h (min_le_left ..)⟩
@@ -82,7 +84,8 @@ def subpathValue (h : a ≤ b) (m : MapsTo p (Icc a b) U) :=
 
 lemma subpathValue_agreesOnOverlaps {A : ι → Set X} {T : ∀ i, Transport (A i) G}
     (w : AgreesOnOverlaps T) (i j)
-    (h : a ≤ b) (m n) : (T i).subpathValue p h m = (T j).subpathValue p h n := w i j _ _ (fun _ => rfl)
+    (h : a ≤ b) (m n) : (T i).subpathValue p h m = (T j).subpathValue p h n :=
+      w i j _ _ (fun _ => rfl)
 
 lemma subpathValue_via {u v : Y} (h : a ≤ b) (m : MapsTo p (Icc a b) U) (f : C(Y, U)) (q : Path u v)
     (e : ∀ t, p (segmentPath a b t) = (f (q t)).val) : T.subpathValue p h m = (T.pull f).path q :=
@@ -97,7 +100,7 @@ def clipped (h : a ≤ b) (m : MapsTo p (Icc a b) U) : C(I, U) where
 lemma subpathValue_clipped (h : a ≤ b) (k : r ≤ s) (m : MapsTo p (Icc a b) U) (ha : a ≤ r)
     (hb : s ≤ b) (u : MapsTo p (Icc r s) U) : T.subpathValue p k u =
     (T.pull (clipped p h m)).path (segmentPath r s) := by
-  apply T.subpathValue_via p ; intro t
+  apply T.subpathValue_via p; intro t
   change p _ = p (clip _ _ _)
   rw [clip_eq (Icc_subset_Icc ha hb (segmentPath_within k t))]
 
@@ -164,7 +167,8 @@ lemma step (w : AgreesOnOverlaps T) {k : I → G} (h : Parallel T p k a) (e : a 
   have on_new (r s : I) (har : a ≤ r) (hrs : r ≤ s) (hs : s ≤ b) (j : ι)
       (hn : MapsTo p (Icc r s) (U j)) : l r * (T j).subpathValue p hrs hn = l s := by
     have hm := m.mono_left (Icc_subset_Icc har hs)
-    rw [Transport.subpathValue_agreesOnOverlaps p w j i hrs hn hm, new r har (hrs.trans hs), new s (har.trans hrs) hs]
+    rw [Transport.subpathValue_agreesOnOverlaps p w j i hrs hn hm, new r har (hrs.trans hs),
+      new s (har.trans hrs) hs]
     dsimp only [N]
     rw [mul_assoc, Transport.subpathValue_join (m := m.mono_left (Icc_subset_Icc_right hs))]
   refine ⟨l, fun _ => old, ?_⟩
@@ -188,7 +192,8 @@ lemma partition (p : C(I, X)) : ∃ t : ℕ → I, t 0 = 0 ∧ Monotone t ∧ (�
     (fun i => (ou i).preimage p.continuous) (fun x _ => mem_iUnion.mpr (cu (p x)))
   exact ⟨t, t0, tm, ⟨n, hn n le_rfl⟩, m⟩
 
-theorem extend (w : AgreesOnOverlaps T) (p : C(I, X)) : ∃ k : I → G, k 0 = 1 ∧ Parallel T p k 1 := by
+theorem extend (w : AgreesOnOverlaps T) (p : C(I, X)) : ∃ k : I → G, k 0 = 1 ∧ Parallel T p k 1
+  := by
   obtain ⟨t, e, m, ⟨n, hn⟩, q⟩ := partition ou cu p
   suffices ∀ j, ∃ k : I → G, k 0 = 1 ∧ Parallel T p k (t j) by
     simpa only [hn] using this n
@@ -228,4 +233,4 @@ end AlgebraicTopology.VanKampen
 
 end
 
-end OAI
+end ExoticFourSphere

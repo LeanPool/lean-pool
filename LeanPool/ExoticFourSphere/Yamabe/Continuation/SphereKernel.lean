@@ -15,9 +15,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Continuation.LocalSplitting
 import LeanPool.ExoticFourSphere.Yamabe.Continuation.CubeLifting
 import LeanPool.ExoticFourSphere.Yamabe.Continuation.LocalContractibility
 
-namespace OAI
-
 /-! A cubical model for pinned maps out of the four-sphere. -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -87,9 +87,9 @@ end Yamabe.Continuation.RationalCohomology.RelativeMap
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Based maps from a four-sphere as kernels
@@ -145,7 +145,8 @@ private theorem model_loop [IsTopologicalGroup H] [MetrizableSpace H]
       map_one' := rfl
       map_mul' := fun _ _ => rfl
       continuous_toFun := BasedPath.endpoint.continuous.subtype_mk _ }
-  refine ⟨_, Subgroup.pathComponentOne H, inferInstance, inferInstance, inferInstance, inferInstance,
+  refine ⟨_, Subgroup.pathComponentOne H, inferInstance, inferInstance, inferInstance,
+    inferInstance,
     inferInstance, inferInstance, inferInstance,
     (inferInstance : MetrizableSpace (pathComponent (1 : H))), p, ?_, ?_,
     (IsOpen.pathComponent _).stronglyLocallyContractibleSpace, inferInstance, a⟩
@@ -222,4 +223,4 @@ public theorem BasedMap.model (R : ∀ (X : Type), [TopologicalSpace X] → Prop
 
 end Yamabe.Continuation.RationalCohomology
 
-end OAI
+end ExoticFourSphere

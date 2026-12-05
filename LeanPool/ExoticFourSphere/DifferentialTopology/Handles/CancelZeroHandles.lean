@@ -8,16 +8,15 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.Subfamilies
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.Components
 
-namespace OAI
+/-! Removing zero-handles via geometric cancellation with one-handles. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Removing zero-handles via geometric cancellation with one-handles. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -100,7 +99,8 @@ lemma FramedSurgery.cancel_with_one_handle (b : FramedSurgery e l v)
   obtain ⟨t, v⟩ := (h' _).mp z'
   refine ⟨r, t, z, (show GeometricCancellation (p := 0) (q := 4) .. from
     ⟨fun _ => ?_, fun _ => EventuallyEq.rfl, fun i j y x h => ?_⟩)⟩
-  · refine ⟨v, a.sourceAdmissible.core_smoothAt () _, b.sourceAdmissible.core_smoothAt r _, fun y l => ?_⟩
+  · refine ⟨v, a.sourceAdmissible.core_smoothAt () _, b.sourceAdmissible.core_smoothAt r _,
+    fun y l => ?_⟩
     obtain ⟨u, h⟩ := (a.diffeoOn_coreSphere.localDiffeoAt t trivial).surjectiveDifferential y l
     exact ⟨u, 0, h.symm ▸ sub_eq_self.mpr (map_zero _)⟩
   · have p : x = z := w ((h' _).mpr ⟨y, h⟩ |>.trans z'.symm)
@@ -133,7 +133,8 @@ lemma FramedSurgery.cancel_zero_and_one
   obtain ⟨y, x, z, k⟩ := a.cancel_with_one_handle w h
     (by
       simp only [reverse_mul, Trace.reverse_reverse]
-      exact ((show SurgeryBatch 5 a.trace.withCylinder from SurgeryBatch.mk a.surgeryPresentation).extend (by decide)).mul i) j
+      exact ((show SurgeryBatch 5 a.trace.withCylinder from SurgeryBatch.mk
+        a.surgeryPresentation).extend (by decide)).mul i) j
   obtain ⟨_, _, _, v, q, m, l⟩ := w.single y (by decide)
   rw [l]
   exact (k.cancels (by decide) a v).absorb_into_batch (SurgeryBatch.mk m)
@@ -153,7 +154,8 @@ lemma IndexedSurgeryBatch.absorb_diffeomorphism
     (a : IndexedSurgeryBatch I k u) (b : SurgeryBatch r v) :
     SurgeryBatch r (u •• v) := by
   obtain ⟨_, p, rfl⟩ := a.of_empty_family
-  rw [Trace.withCylinder, cylinderTrace_homeomorphTrace, trace_assoc, show cylinderTrace _ •• v = v from b.withCylinder_eq]
+  rw [Trace.withCylinder, cylinderTrace_homeomorphTrace, trace_assoc, show cylinderTrace _ •• v
+    = v from b.withCylinder_eq]
   exact b.left p
 
 omit [Nonempty Y] [SmoothRetract W] [CompactSpace W] in
@@ -194,4 +196,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

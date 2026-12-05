@@ -11,11 +11,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Sobolev.CompactEmbedding
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Sobolev.SobolevEmbedding
 
-namespace OAI
-
 /-!
 Trace regularity and density of smooth boundary data.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -85,9 +85,11 @@ public theorem smooth_eval_joint {k : ℕ} (h : k + 2 < m) :
     simpa using Modes.contDiff_eval_joint (E := E) hk
   rintro ⟨a, x⟩
   have hc : SmoothAt k (fun y : T => torusLog (y - x)) x :=
-    smoothAt_pi.mpr fun i => (show SmoothAt k (coord (x i)) (x i) from smoothWithin_coord_circle (by simp)).comp_of_eq
+    smoothAt_pi.mpr fun i => (show SmoothAt k (coord (x i)) (x i) from smoothWithin_coord_circle
+      (by simp)).comp_of_eq
       (smooth_apply i x) rfl
-  have hs : Smooth k (fun v => v + torusLog x) := Smooth.of_contDiff (contDiff_id.add contDiff_const)
+  have hs : Smooth k (fun v => v + torusLog x) := Smooth.of_contDiff (contDiff_id.add
+    contDiff_const)
   have hi : SmoothAt k (fun z => (z.1, torusLog (z.2 - x) + torusLog x)) (a, x) :=
     smoothAt_fst.prodMk (hs.comp_smoothAt (hc.comp_of_eq smoothAt_snd rfl))
   simpa [Function.comp_def, torusQuotient_add] using he.comp_smoothAt hi
@@ -117,9 +119,9 @@ public theorem dense_smooth_continuousMap : Dense {f : C(T, E) | Smooth ⊤ (f :
 end Yamabe.Boundary.TraceRegularity
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! # Regularity and smooth density for trace spaces -/
 
@@ -148,4 +150,4 @@ end Yamabe.Boundary
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -10,16 +10,17 @@ public import LeanPool.ExoticFourSphere.Yamabe.Boundary.TraceDef
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Eval
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ThreeTorus
 
-namespace OAI
-
 /-! The tangential trace space at the working bulk Sobolev order. -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.TorusCap
 
-open Yamabe Manifolds Gauge Sobolev OAI.Yamabe.Boundary
+open Yamabe Manifolds Gauge Sobolev ExoticFourSphere.Yamabe.Boundary
 open scoped RealInnerProductSpace
 
+/-- Tangential trace defined by `Trace (gaugeOrder+1) TangentialFiber`. -/
 def TangentialTrace : Type := Trace (gaugeOrder+1) TangentialFiber
 
 namespace TangentialTrace
@@ -140,4 +141,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

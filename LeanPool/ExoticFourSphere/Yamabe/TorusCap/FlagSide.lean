@@ -7,13 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.CentralizerCoordinates
 
-namespace OAI
-
 /-!
 # Boundary groups in a flag comparison
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 open Topology
@@ -41,4 +39,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

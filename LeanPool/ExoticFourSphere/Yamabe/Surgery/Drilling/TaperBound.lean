@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.TaperCompare
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.TaperProfileIdentities
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.TaperCigarProfile
 
-namespace OAI
-
 /-!
 # From germ comparisons to weighted bounds
 
@@ -19,7 +17,7 @@ exactly which properties of scalar curvature are used; the differential
 geometry input later amounts to instantiating `Scalars`.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Surgery.Drilling.Taper
@@ -71,7 +69,6 @@ public theorem det_bound :
   intro R t r hr
   let p := profile R t r
   have hax : 1 ≤ axial R t r := (axial_mem ..).1
-
   have h0 : p.d0 r ∈ Icc 0 (axial R t r) := by
     rw [DiskBundle.Radial.d0]
     split
@@ -207,4 +204,4 @@ end Yamabe.Surgery.Drilling.Taper
 
 end
 
-end OAI
+end ExoticFourSphere

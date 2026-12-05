@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.SpectrumFiniteProjection
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.TangentialTrace.Components
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.FourierBlockData
 
-namespace OAI
-
 /-!
 # Block projections of physical trace splitting
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap
 public noncomputable section
@@ -36,11 +36,12 @@ end Spectrum
 
 open Monopole Sobolev
 
-@[expose] def TangentialTrace.projectionBand (t : TorusAngles) (s : TangentialTrace.SpectralComponent) (k) :=
+@[expose] def TangentialTrace.projectionBand (t : TorusAngles) (s
+  : TangentialTrace.SpectralComponent) (k) :=
   Spectrum.band (hessianBlock t k) (BoundaryFiber.hessianBlock t k)
     (CoefficientPair.map BoundaryFiber.ofTan) (CoefficientPair.map BoundaryFiber.tanL) s
 
 end
 end Yamabe.TorusCap
 
-end OAI
+end ExoticFourSphere

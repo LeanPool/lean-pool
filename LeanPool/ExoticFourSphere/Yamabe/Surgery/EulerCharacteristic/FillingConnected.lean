@@ -15,9 +15,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasMathlib
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.EulerCharacteristic.Blocks
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.EulerCharacteristic.DoubleSurgery
 
-namespace OAI
+/-!
+# Euler Characteristic: Filling Connected
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 namespace Yamabe.Surgery.ExceptionalCap
 
@@ -27,7 +30,8 @@ open scoped ContDiff Manifold
 @[instance] public theorem euler_connected : ConnectedSpace filledManifold :=
   operation.isMarking.connectedSpace surgery_good TorusSurgery.thin_corner
 
-private lemma eulerCharacteristic_two : AlgebraicTopology.AugmentedSingular.HasEulerCharacteristic ℚ filledManifold 2 :=
+private lemma eulerCharacteristic_two :
+  AlgebraicTopology.AugmentedSingular.HasEulerCharacteristic ℚ filledManifold 2 :=
   via_surgeries blocks.value
 
 /-- The simply connected filling is a topological four-sphere by its Euler characteristic. -/
@@ -41,4 +45,4 @@ public theorem recognize : SimplyConnectedSpace filledManifold →
 
 end Yamabe.Surgery.ExceptionalCap
 
-end OAI
+end ExoticFourSphere

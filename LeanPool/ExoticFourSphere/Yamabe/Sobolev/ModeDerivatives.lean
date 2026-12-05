@@ -7,7 +7,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Modes
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
-namespace OAI
+/-!
+# Sobolev: Mode Derivatives
+-/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -54,7 +58,9 @@ def byScalar (f : (ι → ℤ) → ℝ)
       fun _ _ => Modes.ext <| funext <| fun _ => smul_comm _ _ _⟩
     h.choose
     (fun a => norm_le_of_weighted_coef_le a _
-      (by simpa using (mul_nonneg (frequencyWeight_pos _ _).le (abs_nonneg _)).trans (h.choose_spec 0))
+      (by
+        have hh := mul_nonneg (frequencyWeight_pos t (0 : ι → ℤ)).le (abs_nonneg (f 0))
+        simpa using hh.trans (h.choose_spec 0))
       (byScalar_point f h.choose_spec a))
 
 @[simp] lemma coef_byScalar (f : (ι → ℤ) → ℝ)
@@ -75,7 +81,8 @@ private lemma derivative_bound (h : t + 1 ≤ s) (n : ι → ℤ) (i : ι) :
     frequencyWeight t n * |-(2 * π * (n i : ℝ))| ≤ 2 * π * frequencyWeight s n := by
   have hp : 0 ≤ 2 * π := by positivity
   rw [abs_neg, abs_mul, abs_of_nonneg hp, ← Int.norm_eq_abs, mul_left_comm]
-  refine mul_le_mul_of_nonneg_left ((?_ : _ ≤ frequencyWeight (t+1) n).trans (frequencyWeight_mono h n)) hp
+  refine mul_le_mul_of_nonneg_left ((?_ : _ ≤ frequencyWeight (t+1) n).trans
+    (frequencyWeight_mono h n)) hp
   rw [frequencyWeight_add, frequencyWeight_one]
   exact mul_le_mul_of_nonneg_left ((norm_le_pi_norm n i).trans (le_add_of_nonneg_left zero_le_one))
     (frequencyWeight_pos _ _).le
@@ -91,20 +98,24 @@ lemma norm_derivative_le (h : t + 1 ≤ s) (i : ι) : ‖derivative (E:=E) h i�
   ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun a => by
     rw [← reflFreq.norm_map a]
     exact (ContinuousLinearMap.le_opNorm _ (reflFreq a)).trans
-      (mul_le_mul_of_nonneg_right (norm_byScalar_le _ (fun n => derivative_bound h n i)) (norm_nonneg _))
+      (mul_le_mul_of_nonneg_right (norm_byScalar_le _ (fun n => derivative_bound h n i))
+        (norm_nonneg _))
 
 private def denom (n : ι → ℤ) : ℝ := 1 + ∑ i, 2 * π * ‖n i‖
 
 private lemma denom_pos (n : ι → ℤ) : 0 < denom n :=
-  add_pos_of_pos_of_nonneg zero_lt_one (Finset.sum_nonneg fun _ _ => mul_nonneg (by positivity) (norm_nonneg _))
+  add_pos_of_pos_of_nonneg zero_lt_one (Finset.sum_nonneg fun _ _ =>
+    mul_nonneg (by positivity) (norm_nonneg _))
 
 private lemma denom_le (n : ι → ℤ) : 1 + ‖n‖ ≤ denom n := by
   unfold denom
-  refine add_le_add le_rfl ((pi_norm_le_iff_of_nonneg (Finset.sum_nonneg fun _ _ => mul_nonneg (by positivity) (norm_nonneg _))).mpr ?_)
+  refine add_le_add le_rfl ((pi_norm_le_iff_of_nonneg (Finset.sum_nonneg fun _ _ =>
+    mul_nonneg (by positivity) (norm_nonneg _))).mpr ?_)
   intro i
   have hp : 1 ≤ 2 * π := by linarith [Real.two_le_pi]
   exact (le_mul_of_one_le_left (norm_nonneg _) hp).trans
-    (Finset.single_le_sum (f := fun j => 2 * π * ‖n j‖) (fun _ _ => by positivity) (Finset.mem_univ i))
+    (Finset.single_le_sum (f := fun j => 2 * π * ‖n j‖) (fun _ _ =>
+      by positivity) (Finset.mem_univ i))
 
 private def divide (h : s ≤ t + 1) : Modes ι E t →L[ℝ] Modes ι E s :=
   byScalar (fun n => (denom n)⁻¹) ⟨1, fun n => by
@@ -167,4 +178,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

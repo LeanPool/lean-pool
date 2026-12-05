@@ -7,12 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.DiskCollars
 
-namespace OAI
+/-!
+# Handles: Closed Attachments
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -31,8 +34,10 @@ structure CoversBoundary (t : timeParameter) (k : unitDisk E → unitDisk E × t
   endpoint_iff : ∀ x, (k x).2 = t ↔ x ∈ range sphereToDisk
 
 lemma coversBoundary_top : ∃ k, CoversBoundary (E := E) 0 k := by
-  have e : GluedEmbeddings (cylinderSlice (unitSphere E) 1) sphereToDisk (Prod.map sphereToDisk id) (cylinderSlice (unitDisk E) 1) := by
-    refine ⟨(continuousInjection_sphereToDisk _).prod (.identity _), cylinderSlice_continuousInjection _ _,?_⟩
+  have e : GluedEmbeddings (cylinderSlice (unitSphere E) 1) sphereToDisk (Prod.map sphereToDisk
+    id) (cylinderSlice (unitDisk E) 1) := by
+    refine ⟨(continuousInjection_sphereToDisk _).prod (.identity _),
+      cylinderSlice_continuousInjection _ _,?_⟩
     intro z y
     exact ⟨fun h => ⟨z.1, Prod.ext rfl (congr_arg Prod.snd h).symm,
       congr_arg Prod.fst h⟩, by rintro ⟨v, rfl, rfl⟩; rfl⟩
@@ -79,11 +84,13 @@ lemma endpoint_iff {t} (d : isEndpoint t) (s) :
   rcases d with rfl|rfl <;> simp [isEndpoint]; tauto
 
 lemma diskCylinder_boundary {t k} (d : isEndpoint t) (e : CoversBoundary (E := E) t k) :
-    GluedEmbeddings sphereToDisk sphereToDisk (cylinderSlice _ t) k ∧ CompactRadialBody (range (cylinderSlice _ t) ∪ range k) ∧
+    GluedEmbeddings sphereToDisk sphereToDisk (cylinderSlice _ t) k ∧
+      CompactRadialBody (range (cylinderSlice _ t) ∪ range k) ∧
     ∀ z, z ∈ range (cylinderSlice _ t) ∪ range k ↔ z.1 ∈ range sphereToDisk ∨ isEndpoint z.2 := by
   have r (z : diskCylinder E) : z ∈ range (cylinderSlice _ t) ↔ z.2 = t :=
     ⟨by rintro ⟨_, rfl⟩; rfl, fun h => ⟨z.1, Prod.ext rfl h.symm⟩⟩
-  have f (z) : z ∈ range (cylinderSlice _ t) ∪ range k ↔ z.1 ∈ range sphereToDisk ∨ isEndpoint z.2 := by
+  have f (z) : z ∈ range (cylinderSlice _ t) ∪ range k ↔ z.1 ∈ range sphereToDisk ∨
+    isEndpoint z.2 := by
     rw [mem_union, r, e.range_iff, endpoint_iff d]; tauto
   refine ⟨⟨cylinderSlice_continuousInjection _ _, e.continuousInjection,?_⟩,?_, f⟩
   · intro z w
@@ -102,4 +109,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

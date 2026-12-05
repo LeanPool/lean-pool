@@ -7,11 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Basic
 
-namespace OAI
-
 /-!
 # GradedForm forms: basic operations
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -107,27 +107,34 @@ lemma step {a b : GradedForm E V} (h : ∀ x, contract x a n = contract x b n) :
 @[simp] lemma contract_zero_left (a : GradedForm E V) : contract (0 : E) a = 0 :=
   funext fun n => Alternating.contract_zero_left (a (n+1))
 
-@[simp] lemma contract_add_left (x x' : E) (a : GradedForm E V) : contract (x + x') a = contract x a + contract x' a :=
+@[simp] lemma contract_add_left (x x' : E) (a : GradedForm E V) : contract (x + x') a
+  = contract x a + contract x' a :=
   funext fun n => Alternating.contract_add_left x x' (a (n+1))
 
 @[simp] lemma contract_neg_left (x : E) (a : GradedForm E V) : contract (-x) a = -contract x a :=
   funext fun n => Alternating.contract_neg_left x (a (n+1))
 
-@[simp] lemma contract_sub_left (x x' : E) (a : GradedForm E V) : contract (x - x') a = contract x a - contract x' a :=
+@[simp] lemma contract_sub_left (x x' : E) (a : GradedForm E V) : contract (x - x') a
+  = contract x a - contract x' a :=
   funext fun n => Alternating.contract_sub_left x x' (a (n+1))
 
-@[simp] lemma contract_smul_left (c : ℝ) (x : E) (a : GradedForm E V) : contract (c • x) a = c • contract x a :=
+@[simp] lemma contract_smul_left (c : ℝ) (x : E) (a : GradedForm E V) : contract (c • x) a
+  = c • contract x a :=
   funext fun n => Alternating.contract_smul_left c x (a (n+1))
 
 @[simp] lemma contract_zero_right (x : E) : contract x (0 : GradedForm E V) = 0 := rfl
 
-@[simp] lemma contract_add_right (x : E) (a a' : GradedForm E V) : contract x (a + a') = contract x a + contract x a' := rfl
+@[simp] lemma contract_add_right (x : E) (a a' : GradedForm E V) : contract x (a + a')
+  = contract x a + contract x a' := rfl
 
-@[simp] lemma contract_neg_right (x : E) (a : GradedForm E V) : contract x (-a) = -contract x a := rfl
+@[simp] lemma contract_neg_right (x : E) (a : GradedForm E V) : contract x (-a) = -contract x a
+  := rfl
 
-@[simp] lemma contract_sub_right (x : E) (a a' : GradedForm E V) : contract x (a - a') = contract x a - contract x a' := rfl
+@[simp] lemma contract_sub_right (x : E) (a a' : GradedForm E V) : contract x (a - a')
+  = contract x a - contract x a' := rfl
 
-@[simp] lemma contract_smul_right (x : E) (c : ℝ) (a : GradedForm E V) : contract x (c • a) = c • contract x a := rfl
+@[simp] lemma contract_smul_right (x : E) (c : ℝ) (a : GradedForm E V) : contract x (c • a)
+  = c • contract x a := rfl
 
 @[simp] lemma parity_zero : parity (0 : GradedForm E V) = 0 :=
   funext fun _ => smul_zero _
@@ -208,7 +215,8 @@ lemma toGraded_ne (a : Alternating E V m) (h : n ≠ m) : toGraded a n = 0 := Pi
 lemma ext_toGraded {a b : Alternating E V n} (h : toGraded a = toGraded b) : a = b := by
   simpa only [toGraded_same] using congrFun h n
 
-lemma toGraded_injective : Function.Injective (toGraded : Alternating E V n → GradedForm E V) := fun _ _ => ext_toGraded
+lemma toGraded_injective : Function.Injective (toGraded : Alternating E V n → GradedForm E V) :=
+  fun _ _ => ext_toGraded
 
 lemma toGraded_castDegree (h : m = n) (a : Alternating E V m) : toGraded
     (castDegree h a) = toGraded a := by
@@ -222,13 +230,15 @@ lemma toGraded_castDegree (h : m = n) (a : Alternating E V m) : toGraded
 @[simp] lemma toGraded_zero : toGraded (0 : Alternating E V n) = 0 :=
   map_zero (toGradedL (E := E) (V := V) (n := n))
 
-@[simp] lemma toGraded_add (a a' : Alternating E V n) : toGraded (a + a') = toGraded a + toGraded a' :=
+@[simp] lemma toGraded_add (a a' : Alternating E V n) : toGraded (a + a') = toGraded a
+  + toGraded a' :=
   map_add (toGradedL (E := E) (V := V) (n := n)) a a'
 
 @[simp] lemma toGraded_neg (a : Alternating E V n) : toGraded (-a) = -toGraded a :=
   map_neg (toGradedL (E := E) (V := V) (n := n)) a
 
-@[simp] lemma toGraded_sub (a a' : Alternating E V n) : toGraded (a - a') = toGraded a - toGraded a' :=
+@[simp] lemma toGraded_sub (a a' : Alternating E V n) : toGraded (a - a')
+  = toGraded a - toGraded a' :=
   map_sub (toGradedL (E := E) (V := V) (n := n)) a a'
 
 @[simp] lemma toGraded_smul (c : ℝ) (a : Alternating E V n) : toGraded (c • a) = c • toGraded a :=
@@ -254,7 +264,7 @@ lemma toGraded_map (f : U →L[ℝ] V) (a : Alternating E U m) : toGraded
   · subst h; rw [toGraded_same, toGraded_same]
   · rw [toGraded_ne _ h, toGraded_ne _ h, map_zero_right]
 
-lemma toGraded_contract (x : E) (a : Alternating E V (m+1)) : toGraded
+lemma toGraded_contract (x : E) (a : Alternating E V (m + 1)) : toGraded
     (contract x a) = GradedForm.contract x (toGraded a) := by
   funext n
   rw [GradedForm.contract_apply]
@@ -266,16 +276,19 @@ end Alternating
 
 namespace GradedForm
 
-@[simp] lemma contract_mix_zero (x : E) (a : Alternating E V 0) : contract x (Alternating.toGraded a) = 0 := by
+@[simp] lemma contract_mix_zero (x : E) (a : Alternating E V 0) : contract x
+  (Alternating.toGraded a) = 0 := by
   funext n
-  rw [contract_apply, Alternating.toGraded_ne _ (Nat.succ_ne_zero _), Alternating.contract_zero_right]
+  rw [contract_apply, Alternating.toGraded_ne _ (Nat.succ_ne_zero _),
+    Alternating.contract_zero_right]
   rfl
 
-lemma contract_mix_succ (x : E) (a : Alternating E V (n+1)) : contract x
+lemma contract_mix_succ (x : E) (a : Alternating E V (n + 1)) : contract x
     (Alternating.toGraded a) = Alternating.toGraded (Alternating.contract x a) :=
   (Alternating.toGraded_contract ..).symm
 
-@[simp] lemma parity_mix (a : Alternating E V m) : parity (Alternating.toGraded a) = (-1:ℝ)^m • Alternating.toGraded a := by
+@[simp] lemma parity_mix (a : Alternating E V m) : parity (Alternating.toGraded a)
+  = (-1:ℝ)^m • Alternating.toGraded a := by
   funext n
   rw [parity_apply, Pi.smul_apply]
   by_cases h : n = m
@@ -290,4 +303,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

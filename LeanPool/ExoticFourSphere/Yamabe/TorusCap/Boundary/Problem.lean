@@ -22,8 +22,6 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Cigar.TransmissionField
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Cigar.KernelIdentities
 import LeanPool.ExoticFourSphere.Yamabe.Boundary.DirichletLaplacian
 
-namespace OAI
-
 /-!
 # The concrete inputs to the abstract boundary problem bridge
 
@@ -40,8 +38,9 @@ versions of the linearization identities; the cigar model boundary problem is
 bijective for the cap incoming row.
 -/
 
+namespace ExoticFourSphere
+
 noncomputable section
-set_option autoImplicit false
 
 namespace Yamabe.TorusCap.Boundary.BoundaryProblem
 
@@ -69,10 +68,12 @@ private abbrev model : LinearizedModel (collarProblem s B q) where
 private lemma model_sound (h : CollarCompatible s B q)
     (hA : B.bundle.adjointGaugeBundle.SmoothConnection ⊤ A)
     (hd : Function.Bijective
-      ((Row B.bundle q.solderForm A gaugeOrder ∘L sobolevOrbitDerivative B.bundle A (gaugeOrder+1)).prod (lieTrace s B (gaugeOrder+2)))) :
+      ((Row B.bundle q.solderForm A gaugeOrder ∘L sobolevOrbitDerivative B.bundle A
+        (gaugeOrder+1)).prod (lieTrace s B (gaugeOrder+2)))) :
     (model s B q A).ModelsLinearization where
   tr_eq x :=
-    (TangentialTrace.coeTrace.symm.hasFDerivAt.comp x (configurationTrace s B (gaugeOrder+1)).hasFDerivAt).fderiv
+    (TangentialTrace.coeTrace.symm.hasFDerivAt.comp x (configurationTrace s B
+      (gaugeOrder+1)).hasFDerivAt).fderiv
   cmp_velocity x := (near_principalPair hA h.validEquation x).gauge
   cmp_deriv x := (near_principalPair hA h.validEquation x).eqn
   dir := by
@@ -89,13 +90,18 @@ variable {p : Slope} {t : TorusAngles}
 
 /-- Exact comparison at the cap reference solution. -/
 private lemma acyclic
-    (h : CollarCompatible (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) (DiskBundle.equation p))
-    (hA : (DiskBundle.framedSpinBundle p t).bundle.adjointGaugeBundle.SmoothConnection ⊤ (DiskBundle.referenceConnection t))
-    (hs : (model (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) (DiskBundle.equation p) (DiskBundle.referenceConnection t)).ModelsLinearization)
-    (ha : let m := model (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) (DiskBundle.equation p) (DiskBundle.referenceConnection t)
+    (h : CollarCompatible (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t)
+      (DiskBundle.equation p))
+    (hA : (DiskBundle.framedSpinBundle p t).bundle.adjointGaugeBundle.SmoothConnection ⊤
+      (DiskBundle.referenceConnection t))
+    (hs : (model (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) (DiskBundle.equation p)
+      (DiskBundle.referenceConnection t)).ModelsLinearization)
+    (ha : let m := model (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t)
+      (DiskBundle.equation p) (DiskBundle.referenceConnection t)
           Function.Bijective (m.aug.prod (Cigar.proj t ∘L m.t))) :
     Cigar.AcyclicAtReference t (Cigar.capInteriorProblem p t) (Cigar.capField t) := by
-  let m := model (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) (DiskBundle.equation p) (DiskBundle.referenceConnection t)
+  let m := model (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) (DiskBundle.equation p)
+    (DiskBundle.referenceConnection t)
   let i := Cigar.capInteriorProblem p t
   let x : i.Configurations := Cigar.capField t
   have hx : configuration x = Configuration.pair (DiskBundle.referenceConnection t) 0 :=
@@ -103,7 +109,8 @@ private lemma acyclic
   have hl := (sobolevOrbitDerivative_eq_velocity hA hx).symm
   have hd : fderiv ℝ i.equation x = m.d := by
     refine fderiv_Q_eq_Principal _ gaugeOrder h.validEquation hA ?_ ?_ x hx
-    · change (DiskBundle.equation p).rotationConnection = (DiskBundle.equation p).solderForm.leviCivita (1 : Bundle DiskBundle SpinGaugeGroup).rotationBundle
+    · change (DiskBundle.equation p).rotationConnection = (DiskBundle.equation
+      p).solderForm.leviCivita (1 : Bundle DiskBundle SpinGaugeGroup).rotationBundle
       rw [Bundle.rotationBundle_one, DiskBundle.equation_ordinary]
       rfl
     · intro y
@@ -123,7 +130,8 @@ private lemma acyclic
 
 end matching
 
-variable {L X : MeasuredManifold.{0} (Rn 4)} [HasBoundaryCharts L ⊤] [CompactSpace L] [ConnectedSpace L]
+variable {L X : MeasuredManifold.{0} (Rn 4)} [HasBoundaryCharts L ⊤] [CompactSpace L]
+  [ConnectedSpace L]
   [Boundaryless X] [CompactSpace X] [ConnectedSpace X]
 variable {p : Slope} {t : TorusAngles} {qL : Equation L} {q : Equation X}
 variable {g : Glue L DiskBundle X Tor3} {b : BundleGluing L DiskBundle X Tor3 SpinGaugeGroup}
@@ -142,8 +150,10 @@ public theorem boundary_validity
       ((ChamberDegree.incoming t).prod (Cigar.incoming t)) ∧
     Cigar.AcyclicAtReference t (Cigar.capInteriorProblem p t) (Cigar.capField t) := by
   let al := (referenceConfig b.left.bundle).A
-  have hal : b.left.bundle.adjointGaugeBundle.SmoothConnection ⊤ al := (xSm_referenceConfig b.left.bundle).A
-  have har : (DiskBundle.framedSpinBundle p t).bundle.adjointGaugeBundle.SmoothConnection ⊤ (DiskBundle.referenceConnection t) := (DiskBundle.xSm_referenceConfiguration t).A
+  have hal : b.left.bundle.adjointGaugeBundle.SmoothConnection ⊤ al :=
+    (xSm_referenceConfig b.left.bundle).A
+  have har : (DiskBundle.framedSpinBundle p t).bundle.adjointGaugeBundle.SmoothConnection ⊤
+    (DiskBundle.referenceConnection t) := (DiskBundle.xSm_referenceConfiguration t).A
 
   -- Dirichlet isomorphisms apply on both sides of the cut.
   have rl := hg.left
@@ -168,4 +178,4 @@ public theorem boundary_validity
 end Yamabe.TorusCap.Boundary.BoundaryProblem
 
 end
-end OAI
+end ExoticFourSphere

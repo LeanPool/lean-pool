@@ -12,7 +12,11 @@ import Mathlib.Topology.TietzeExtension
 import Mathlib.Geometry.Manifold.SmoothApprox
 import Mathlib.Topology.MetricSpace.HausdorffDimension
 
-namespace OAI
+/-!
+# Clutching: Hopf Classification
+-/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -43,10 +47,13 @@ private theorem approximate {i : X → E} (hi : IsClosedEmbedding i) (f : C(X, S
 public theorem null_lowdim {i : X → E} (hi : IsClosedEmbedding i)
     (hd : Module.finrank ℝ E < 4) (f : C(X, S)) : f.Homotopic 1 := by
   obtain ⟨F, hF, close⟩ := approximate hi f
-  have dense := (hF.differentiable_one).dense_compl_range_of_finrank_lt_finrank (by rw [finrank_eq_four]; exact hd)
+  have dense := (hF.differentiable_one).dense_compl_range_of_finrank_lt_finrank (by
+    rw [finrank_eq_four]
+    exact hd)
   obtain ⟨q, hq, hq'⟩ := dense.exists_dist_lt 0 (show (0 : ℝ) < 1/2 by norm_num)
   have nz (x) : F x - q ≠ 0 := sub_ne_zero.mpr (fun e => hq ⟨x,e⟩)
-  apply RadiallyHomotopic.of_close _ ((hF.continuous.comp hi.continuous).sub continuous_const) _ (close _ hq')
+  apply RadiallyHomotopic.of_close _ ((hF.continuous.comp hi.continuous).sub continuous_const) _
+    (close _ hq')
   refine (RadiallyHomotopic.const (nz 0)).deform
     (fun p => F ((1 - (p.1 : ℝ)) • i p.2) - q)
     ?_ (by simp) (by simp) (fun _ => nz _)
@@ -83,4 +90,4 @@ end Yamabe.Clutching.Hopf
 
 end
 
-end OAI
+end ExoticFourSphere

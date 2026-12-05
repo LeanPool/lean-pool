@@ -11,7 +11,11 @@ public import LeanPool.ExoticFourSphere.Analysis.Hilbert.RightInverse
 public import Mathlib.Topology.Connected.LocallyPathConnected
 import Mathlib.Analysis.Normed.Operator.Banach
 
-namespace OAI
+/-!
+# Smooth Group Hom: Boundary Surjectivity
+-/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Manifolds
 open Filter Topology Set Analysis.Hilbert
@@ -101,4 +105,4 @@ end SmoothGroupHom
 end
 end Yamabe.Manifolds
 
-end OAI
+end ExoticFourSphere

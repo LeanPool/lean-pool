@@ -9,9 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitDefs
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Tactic.FieldSimp
 
-namespace OAI
-
 /-! # Finishing the orbit classification: gauge freedom controls all phases -/
+
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.Monopole.Orbit
@@ -33,7 +33,8 @@ private theorem om_sing (k : Fin 2) (f g h l : ℂ) (T : LieCoordinates) :
     omega (singular k f g h l) (act T (singular k f g h l)) =
       2 * lower T 1 * (Real.sqrt 2 * h * l - f * g) := by
   fin_cases k <;>
-    simp [omega_expansion, P, Q, triA, triB, det, mixed, wedge, cross, x, u, y, v, singular, sym] <;> ring
+    simp [omega_expansion, P, Q, triA, triB, det, mixed, wedge, cross, x, u, y, v, singular,
+      sym] <;> ring
 
 private theorem pair_sing (k : Fin 2) (f g h l : ℂ) (T : LieCoordinates) :
     pairing (singular k f g h l) (act T (singular k f g h l)) =
@@ -73,11 +74,13 @@ theorem singular_data {k : Fin 2} {f g h l : ℂ}
     have := value_vanish hc (.inr ()) (by simp [isB])
     fin_cases k
     · simpa [value, pair_sing, diagonalCoefficient, direction, circle, sign, sub_eq_zero] using this
-    · symm; simpa [value, pair_sing, diagonalCoefficient, direction, circle, sign, sub_eq_zero] using this
+    · symm; simpa [value, pair_sing, diagonalCoefficient, direction, circle, sign,
+      sub_eq_zero] using this
   have hp := congrArg Complex.normSq he
   simp only [map_mul, Complex.normSq_ofReal, hC, hD] at hp
   have hu : f.normSq = Real.sqrt 2 * l.normSq := by
-    apply (sq_eq_sq₀ (Complex.normSq_nonneg _) (mul_nonneg (Real.sqrt_nonneg _) (Complex.normSq_nonneg _))).mp
+    apply (sq_eq_sq₀ (Complex.normSq_nonneg _) (mul_nonneg (Real.sqrt_nonneg _)
+      (Complex.normSq_nonneg _))).mp
     linear_combination -hp
   rw [norm_sing, hC, hD, hu] at hn
   have rt := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)
@@ -95,7 +98,8 @@ theorem sigma_tau :
   exact_mod_cast h
 
 private theorem calibrated_singular (k : Fin 2) :
-    calibrated (singular k CalibratedOrbit.sigma CalibratedOrbit.sigma CalibratedOrbit.tau CalibratedOrbit.tau) := by
+    calibrated (singular k CalibratedOrbit.sigma CalibratedOrbit.sigma CalibratedOrbit.tau
+      CalibratedOrbit.tau) := by
   have s : Complex.normSq (CalibratedOrbit.sigma : ℂ) = 1 - Real.sqrt 2 / 2 := by
     rw [Complex.normSq_ofReal, ← sq, sigma_sq]
   have t : Complex.normSq (CalibratedOrbit.tau : ℂ) = (Real.sqrt 2 - 1)/2 := by
@@ -109,10 +113,12 @@ private theorem calibrated_singular (k : Fin 2) :
 
 theorem regular_momentCoordinates : CalibratedOrbit.regular = referenceVector := by
   funext i
-  rcases i with ⟨a, b, c⟩|⟨a, b, c⟩ <;> simp [CalibratedOrbit.regular, referenceVector, regular, CalibratedOrbit.kappa, kappa]
+  rcases i with ⟨a, b, c⟩|⟨a, b, c⟩ <;> simp [CalibratedOrbit.regular, referenceVector, regular,
+    CalibratedOrbit.kappa, kappa]
 
 theorem singular_momentCoordinates (k : Fin 2) :
-    CalibratedOrbit.singular k = singular k CalibratedOrbit.sigma CalibratedOrbit.sigma CalibratedOrbit.tau CalibratedOrbit.tau := by
+    CalibratedOrbit.singular k = singular k CalibratedOrbit.sigma CalibratedOrbit.sigma
+      CalibratedOrbit.tau CalibratedOrbit.tau := by
   funext i
   rcases i with ⟨a, b, c⟩|⟨a, b, c⟩
   · fin_cases a <;> fin_cases b <;> fin_cases c <;> rfl
@@ -203,7 +209,8 @@ theorem regular_phase {f g p q r s : ℂ} (h : calibrated (regular f g p q r s))
     rw [eq_neg_of_add_eq_zero_right hfg, hF, hG, hP]
     field_simp
   refine ⟨![a, b, c, d], ?_⟩
-  rw [CalibratedOrbit.coord, regular_momentCoordinates, referenceVector, phased_regular, ← hF, ← hG, ← hP, ← hS, ← hr]
+  rw [CalibratedOrbit.coord, regular_momentCoordinates, referenceVector, phased_regular, ← hF,
+    ← hG, ← hP, ← hS, ← hr]
   congr 1
   apply mul_left_cancel₀ hn
   rw [eq_neg_of_add_eq_zero_left hps, hr, hS, hP]
@@ -276,11 +283,15 @@ theorem phased_fixed (d : DiagonalTorus)
     apply mul_right_cancel₀ hne
     rw [Circle.coe_one, one_mul]
     exact congrFun h w
-  have hp := hw (.inr (0, 1, 0)) (by norm_num [CalibratedOrbit.coord, CalibratedOrbit.regular, CalibratedOrbit.kappa])
-  have hq := hw (.inr (0, 1, 1)) (by norm_num [CalibratedOrbit.coord, CalibratedOrbit.regular, CalibratedOrbit.kappa])
+  have hp := hw (.inr (0, 1, 0)) (by norm_num [CalibratedOrbit.coord, CalibratedOrbit.regular,
+    CalibratedOrbit.kappa])
+  have hq := hw (.inr (0, 1, 1)) (by norm_num [CalibratedOrbit.coord, CalibratedOrbit.regular,
+    CalibratedOrbit.kappa])
   have hr := hw (.inr (1, 0, 0)) (by norm_num [CalibratedOrbit.coord, CalibratedOrbit.regular])
-  have ht := hw (.inl (0, 0, 1)) (by norm_num [CalibratedOrbit.coord, CalibratedOrbit.regular, CalibratedOrbit.kappa])
-  simp [Weight.char, Weight.coeff, DiagonalTorus.pairing, Fin.prod_univ_four, mul_inv_eq_one] at hp hq hr ht
+  have ht := hw (.inl (0, 0, 1)) (by norm_num [CalibratedOrbit.coord, CalibratedOrbit.regular,
+    CalibratedOrbit.kappa])
+  simp [Weight.char, Weight.coeff, DiagonalTorus.pairing, Fin.prod_univ_four,
+    mul_inv_eq_one] at hp hq hr ht
   rw [← hq] at hp hr
   have hb : d 1 ^ 2 = 1 := by
     rw [mul_comm (d 0)⁻¹, mul_assoc, inv_mul_cancel, mul_one] at hr
@@ -297,4 +308,4 @@ end
 end Yamabe.Monopole.Orbit
 end
 
-end OAI
+end ExoticFourSphere

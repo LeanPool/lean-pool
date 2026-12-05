@@ -19,9 +19,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.GaugeIsomorphisms
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Fredholm.MonopoleCount
 
-namespace OAI
+/-!
+# Count Transfer: Summing Sectors
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 noncomputable section
 
@@ -150,7 +153,8 @@ private theorem old_filling_counts (hs : s.Hypotheses ρ ε) :
 
 /-! ## Partition on the new filling -/
 
-private structure MarkedSector (s : CountTransfer) (B : Bundle (s.filling .new) SpinGaugeGroup) where
+private structure MarkedSector (s : CountTransfer) (B : Bundle (s.filling .new) SpinGaugeGroup)
+  where
   angles : TorusAngles
   label : angles ∈ Slope.new.labels
   marking : DiskBundle → SpinGaugeGroup
@@ -177,7 +181,8 @@ private theorem smooth_restriction (hs : s.Compatible) (i : MarkedSector s B) {c
     Bundle.SmoothConfig 1 0 (R i.marking c) := by
   intro x
   exact Bundle.SmoothConfigWithin.of_le
-    (xSm_restriction (hs.glue .new).smooth_right i.valid_marking.regular_bundle i.valid_marking.isMark hc.1 x) le_top
+    (xSm_restriction (hs.glue .new).smooth_right i.valid_marking.regular_bundle
+      i.valid_marking.isMark hc.1 x) le_top
 
 /-- Change of marking from `i` to `k`. -/
 private def transition (i k : MarkedSector s B) : DiskBundle → SpinGaugeGroup :=
@@ -195,17 +200,20 @@ private theorem transition_acts_on_restriction (hs : s.Compatible) (i k : Marked
     R k.marking c = Bundle.act 1 1 (transition i k) (R i.marking c) := by
   have e : MarkedFillings.capGauge j₀ i.marking k.marking 1 = transition i k := by
     funext; simp [MarkedFillings.capGauge, transition]
-  have cov := restriction_act (g := 1) (hs.glue .new).smooth_right i.valid_marking.regular_bundle k.valid_marking.regular_bundle
+  have cov := restriction_act (g := 1) (hs.glue .new).smooth_right
+    i.valid_marking.regular_bundle k.valid_marking.regular_bundle
     i.valid_marking.isMark k.valid_marking.isMark Bundle.Gauge.one c
   rw [Bundle.act_one, e] at cov
   exact cov
 
 /-- For equivalent markings, their transition is null. -/
 private theorem transition_nullhomotopic (hsp : s.SectorConditions) (i k : MarkedSector s B)
-    (h : MarkedFillings.EquivalentMarkings j₀ B i.marking B k.marking) : HomotopicToOne (transition i k) := by
+    (h : MarkedFillings.EquivalentMarkings j₀ B i.marking B k.marking)
+      : HomotopicToOne (transition i k) := by
   obtain ⟨g, hg, hn⟩ := h
   have h₀ := hsp.null _ _ i.valid_marking _ hg
-  have eq : transition i k = MarkedFillings.capGauge j₀ i.marking k.marking g * (MarkedFillings.capGauge j₀ i.marking i.marking g)⁻¹ := by
+  have eq : transition i k = MarkedFillings.capGauge j₀ i.marking k.marking g
+    * (MarkedFillings.capGauge j₀ i.marking i.marking g)⁻¹ := by
     funext
     simp [transition, MarkedFillings.capGauge, mul_assoc]
   rw [eq]
@@ -230,7 +238,8 @@ private theorem accepts_iff (i : MarkedSector s B) (c) :
   ⟨fun h => h.2, fun h => ⟨trivial, h⟩⟩
 
 private theorem iff_same (hs : s.Compatible) (hsp : s.SectorConditions) (i k : MarkedSector s B)
-    (he : i.angles = k.angles) (h : MarkedFillings.EquivalentMarkings j₀ B i.marking B k.marking) (c) (hc : Ω c) :
+    (he : i.angles = k.angles) (h : MarkedFillings.EquivalentMarkings j₀ B i.marking B
+      k.marking) (c) (hc : Ω c) :
     i.accepts c ↔ k.accepts c := by
   rw [accepts_iff, accepts_iff, he, transition_acts_on_restriction hs i k c]
   exact (Label.mark_act_null (i.smooth_restriction hs hc)
@@ -265,9 +274,11 @@ private theorem isolatedLocus_accepts (hs : s.Hypotheses ρ ε) (hsp : s.SectorC
 
 private theorem full_count (hs : s.Compatible) (hsp : s.SectorConditions) (i : MarkedSector s B) :
     s.markedCount .new i.angles B i.marking = some (fullN i.accepts) := by
-  have cut := isOpenGaugeCondition_gaugeSubgroup (hs.glue .new).smooth_right i.valid_marking.regular_bundle i.valid_marking.isMark
+  have cut := isOpenGaugeCondition_gaugeSubgroup (hs.glue .new).smooth_right
+    i.valid_marking.regular_bundle i.valid_marking.isMark
   exact (Fredholm.count?_eq_some_iff _).mpr ⟨hsp.integral _ _ i.valid_marking _,
-    Fredholm.count_congr_cut i.valid_marking.regular_bundle (i.regular_equation hs) cut (Fredholm.IsOpenGaugeCondition.univ _)
+    Fredholm.count_congr_cut i.valid_marking.regular_bundle (i.regular_equation hs) cut
+      (Fredholm.IsOpenGaugeCondition.univ _)
       (i.cut_eq hsp) i.accepts⟩
 
 private theorem total_eq (hs : s.Hypotheses ρ ε) (hsp : s.SectorConditions) (i : MarkedSector s B)
@@ -275,17 +286,20 @@ private theorem total_eq (hs : s.Hypotheses ρ ε) (hsp : s.SectorConditions) (i
       ∀ c, Ω c → (i.accepts c ↔ k.accepts c)) :
     fullN (fun _ => True) = fullN i.accepts := by
   have hI : Fredholm.IsolatedLocus Q B Set.univ (fun _ => True) :=
-    hs.endpoint.isolatedLocus B i.valid_marking.regular_bundle i.valid_marking.rot i.valid_marking.charge
+    hs.endpoint.isolatedLocus B i.valid_marking.regular_bundle i.valid_marking.rot
+      i.valid_marking.charge
   refine redundant_piece Ω accepts fullN i (fun h => Fredholm.count_congr h _) ?_
     (i.cover hs) (overlap hs.compatible) unique
   intro _ f hd he
-  exact Fredholm.count_one_piece i.valid_marking.regular_bundle (i.regular_equation hs.compatible) (Fredholm.IsOpenGaugeCondition.univ _) hI
+  exact Fredholm.count_one_piece i.valid_marking.regular_bundle (i.regular_equation
+    hs.compatible) (Fredholm.IsOpenGaugeCondition.univ _) hI
     (fun k => (f k).accepts) (fun k => (f k).isolatedLocus_accepts hs hsp)
     hd (fun c hc => ⟨fun _ => he c hc, fun _ => trivial⟩)
 
 end MarkedSector
 
-public theorem has_degree_two (hs : s.Hypotheses ρ ε) (hsp : s.SectorConditions) (hb : s.SectorLaw) :
+public theorem has_degree_two (hs : s.Hypotheses ρ ε) (hsp : s.SectorConditions) (hb
+  : s.SectorLaw) :
     s.HasDegreeTwo := by
   obtain ⟨off₂, on₂⟩ := old_filling_counts hs
   have off₃ := vanishing_of_transfer hs.compatible hb off₂
@@ -310,13 +324,12 @@ public theorem has_degree_two (hs : s.Hypotheses ρ ε) (hsp : s.SectorCondition
 end Yamabe.CountTransfer.SectorSum
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 
-set_option autoImplicit false
 
 namespace Yamabe.CountTransfer
 
@@ -334,4 +347,4 @@ end Yamabe.CountTransfer
 
 end
 
-end OAI
+end ExoticFourSphere

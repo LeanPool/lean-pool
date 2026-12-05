@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.CharacterIdentities
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Chambers.Basic
 
-namespace OAI
-
 /-!
 # Index sets of soft adjoint modes
 
@@ -17,6 +15,8 @@ namespace OAI
 For each `i ∈ t.roots` the two root coordinates are ordered `upperAxis`
 and `lowerAxis` according to the Borel pointing into the alcove.
 -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 
@@ -80,4 +80,4 @@ end Yamabe.TorusCap.LowModes
 
 end
 
-end OAI
+end ExoticFourSphere

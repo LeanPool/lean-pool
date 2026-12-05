@@ -15,20 +15,19 @@ import Mathlib.Topology.EMetricSpace.Paracompact
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.Algebra.Module.Torsion.Field
 
-namespace OAI
-
 /-! Contracting complements of infinite codimension using dense convex subsets. -/
+
+namespace ExoticFourSphere
 
 open Set Function Topology Filter Metric
 open scoped unitInterval
 
-set_option autoImplicit false
 
 namespace Yamabe.Continuation.RationalCohomology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-private theorem lineHom {U : Set E} {f g : C(U,U)} {D : U → Set E}
+private theorem lineHom {U : Set E} {f g : C(U, U)} {D : U → Set E}
     (hc : ∀ x, Convex ℝ (D x)) (hd : ∀ x, D x ⊆ U)
     (hf : ∀ x, (f x).val ∈ D x) (hg : ∀ x, (g x).val ∈ D x) :
     f.Homotopic g := by
@@ -47,7 +46,6 @@ private theorem contract_dense {U D : Set E} (ho : IsOpen U)
   let r (x : U) := infDist (x : E) Uᶜ
   have rp (x) : 0 < r x := (ho.isClosed_compl.notMem_iff_infDist_pos hh).mp
     (not_not.mpr x.property)
-
   have cr : Continuous r := (continuous_infDist_pt _).comp continuous_subtype_val
   let b (x : U) := ball x.val (r x)
   have loc (x) : ∃ c, ∀ᶠ y in 𝓝 x, c ∈ b y ∩ D := by
@@ -80,7 +78,7 @@ private theorem separator (x : ℕ → X) (v : ℕ → X → F)
     rw [linearIndependent_iff']
     intro s g h n hn
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       have e := congrFun h (x n)
       simp only [Finset.sum_apply, Pi.smul_apply, Pi.zero_apply] at e
       rw [Finset.sum_eq_single_of_mem n hn] at e
@@ -108,7 +106,7 @@ then homotopes the open space into that convex subset.
 -/
 public theorem contract_detect {ι : Type*} [Finite ι] [Infinite X]
     (p : ι → E →ₗ[ℝ] (X → F)) {U : Set E}
-    (test : ∀ (x:X) (s : Set X), s.Finite → x ∉ s →
+    (test : ∀ (x : X) (s : Set X), s.Finite → x ∉ s →
       ∃ v : E, ∀ i, p i v x ≠ 0 ∧ ∀ y ∈ s, p i v y = 0)
     (ho : IsOpen U)
     (mem : ∀ v, (∀ i, ∃ x, p i v x ≠ 0) → v ∈ U) :
@@ -123,7 +121,6 @@ public theorem contract_detect {ι : Type*} [Finite ι] [Infinite X]
   let L i := (d i).comp (p i)
   refine contract_dense ho ?_ (convex_iInter (fun i =>
     (convex_Ioi (0:ℝ)).linear_preimage (L i))) ?_
-
   · intro w hw
     refine mem w fun i => ?_
     have hi : 0 < d i (p i w) := mem_iInter.mp hw i
@@ -146,10 +143,11 @@ public theorem contract_detect {ι : Type*} [Finite ι] [Infinite X]
       have e : L i (v n) = _ := hd i n
       rw [map_add, map_smul, e, smul_eq_mul, ← mul_assoc, hc, mul_comm ε, add_comm]
       exact neg_lt_iff_pos_add.mp ((div_lt_iff₀ hε).mp (hn i))
-    · rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_pos pc]
+    · rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs,
+      abs_of_pos pc]
       rw [mul_add, mul_one] at hc
       exact hc ▸ lt_add_of_pos_right _ pc
 
 end Yamabe.Continuation.RationalCohomology
 
-end OAI
+end ExoticFourSphere

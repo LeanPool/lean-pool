@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Continuation.RecoverConnection
 public import LeanPool.ExoticFourSphere.Yamabe.Continuation.GaugeConvergence
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.ConfigurationJoin
 
-namespace OAI
-
 /-!
 # Combined structures
 
@@ -18,6 +16,8 @@ We now specialize to the combined group. The projected group is the rotation gro
 the vertex values are positive spinors. We use an arbitrary smooth reference connection
 on the projected bundle to make a combined connection for edge transports.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -43,12 +43,14 @@ private theorem co_param {G : Type} [Group G] [TopologicalSpace G] [Space G] [Li
     (P.pull Prod.snd).SmoothConnectionOn ⊤ (fun z => A z.2) U := by
   have he : (Connection.pull Prod.snd A : Connection (Param L × X) G) = fun z => A z.2 := by
     funext z
-    rw [Connection.pull, Connection.pullWithin, ← diff, diff_param, show (fun x => (z.1,x).2) = id from rfl,
+    rw [Connection.pull, Connection.pullWithin, ← diff, diff_param, show (fun x => (z.1,x).2)
+      = id from rfl,
       diff_id]
     rfl
   rw [← he]
   intro z hz
-  have h := Bundle.SmoothConnectionWithin.pullWithin (f := Prod.snd) (hA _) (mem_univ z) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ smoothWithin_snd
+  have h := Bundle.SmoothConnectionWithin.pullWithin (f := Prod.snd) (hA _) (mem_univ z)
+    uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ smoothWithin_snd
     (mapsTo_univ _ _) (hP.of_le le_top _)
   exact h.mono hz (uniqueDiffOnLeaves_of_isOpen hU) uniqueDiffOnLeaves_univ (subset_univ _)
     ((hP.of_le le_top).pull smooth_snd z)
@@ -76,7 +78,8 @@ def out (B : Bundle X SpinGaugeGroup) (u : Configuration X) :
     TransportValues X SpinGaugeGroup Spinor :=
   transportValues B (joinConn s.α u.A) u.v
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X]
     [CompactSpace X] [Boundaryless X] in
 private theorem co_join {U : Set X} {n : ℕ∞}
     (hB : B.Regular ⊤) (hr : B.rotationBundle = Q)
@@ -88,7 +91,8 @@ private theorem co_join {U : Set X} {n : ℕ∞}
   have h := (Bundle.smoothConnection_joinConn_iff (hB.of_le le_top)).mpr ⟨hα, hu.A⟩
   exact h.smoothConnectionOn (uniqueDiffOnLeaves_of_isOpen hU) (hB.of_le le_top)
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X]
     [CompactSpace X] [Boundaryless X] in
 theorem continuousTransportAt_out {L : Type} [TopologicalSpace L]
     {d : Configuration (Param L × X)} {n : ℕ∞}
@@ -98,7 +102,8 @@ theorem continuousTransportAt_out {L : Type} [TopologicalSpace L]
     (hd : (B.pull Prod.snd).SmoothConfigOn n d U) :
     s.transportData.ContinuousTransportAt B K i (fun l => s.out B (fun x => d (l,x))) := by
   have hα : ((B.pull Prod.snd).rotationBundle).SmoothConnectionOn ⊤ (fun z => s.α z.2) U :=
-    co_param (P := B.rotationBundle) (by rw [hr]; exact s.regular_bundle) (by rw [hr]; exact s.smooth) hU
+    co_param (P := B.rotationBundle) (by rw [hr]; exact s.regular_bundle) (by rw [hr]; exact
+      s.smooth) hU
   have hc : (B.pull Prod.snd).SmoothConnectionOn 0 (joinConn (fun z => s.α z.2) d.A) U := by
     exact (Bundle.smoothConnectionOn_joinConn_iff (uniqueDiffOnLeaves_of_isOpen hU)
       ((hB.of_le le_top).pull smooth_snd).regularOn).mpr
@@ -106,7 +111,8 @@ theorem continuousTransportAt_out {L : Type} [TopologicalSpace L]
   have h := s.transportData.continuousTransportAt_emit hB hU hi hc (hd.v.of_le bot_le)
   exact h
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X]
     [CompactSpace X] [Boundaryless X] in
 private theorem gauge_join {g : X → SpinGaugeGroup} {x : X} (u : Configuration X)
     (hr : B.rotationBundle = C.rotationBundle) (hg : B.SmoothBundleMapAt C 1 g x)
@@ -116,7 +122,8 @@ private theorem gauge_join {g : X → SpinGaugeGroup} {x : X} (u : Configuration
   exact Bundle.gaugeWithin_joinConn_fixed (mem_univ x) uniqueDiffOnLeaves_univ hr hg
     (.of_forall he) s.α u.A
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X]
     [CompactSpace X] [Boundaryless X] in
 /-- Agreement after local gauge transformation. -/
 theorem agree_out {U K : Set X} {g : X → SpinGaugeGroup} {n : ℕ∞}
@@ -129,7 +136,8 @@ theorem agree_out {U K : Set X} {g : X → SpinGaugeGroup} {n : ℕ∞}
   have he' : EqOn (B.gaugeWithin C g (joinConn s.α u.A) U) (joinConn s.α v.A) U := by
     intro x hx
     have hgx := hg.smoothBundleMapAt (hU.mem_nhds hx)
-    rw [Bundle.gaugeWithin_mono_of_mem_nhdsWithin hx (uniqueDiffOnLeaves_of_isOpen hU) uniqueDiffOnLeaves_univ univ_mem hgx,
+    rw [Bundle.gaugeWithin_mono_of_mem_nhdsWithin hx (uniqueDiffOnLeaves_of_isOpen hU)
+      uniqueDiffOnLeaves_univ univ_mem hgx,
       ← Bundle.gauge, s.gauge_join u (hr.trans hr'.symm) hgx hrot]
     rw [joinConn_apply, joinConn_apply]
     rw [show (B.act C g u).A x = v.A x from congrArg Prod.fst (he hx)]
@@ -138,7 +146,8 @@ theorem agree_out {U K : Set X} {g : X → SpinGaugeGroup} {n : ℕ∞}
     (fun _ hx => congrArg Prod.snd (he hx))
     (fun x _ => hrot x)
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X]
     [CompactSpace X] [Boundaryless X] in
 private theorem agree_eqOn {U K : Set X} {n : ℕ∞}
     (hB : B.Regular ⊤) (hr : B.rotationBundle = Q)
@@ -178,7 +187,8 @@ omit [LocallyCompactSpace X] [Unparameterized X] [Boundaryless X] in
 /-- Costs converge under point-deletion convergence. -/
 theorem tendsto_off {I : Type} {l : Filter I}
     {B : I → Bundle X SpinGaugeGroup} {u : I → Configuration X} {D : Set X}
-    (hB : ∀ i, (B i).Regular ⊤) (hr : ∀ i, (B i).rotationBundle = Q) (hu : ∀ i, (B i).SmoothConfig ⊤ (u i))
+    (hB : ∀ i, (B i).Regular ⊤) (hr : ∀ i, (B i).rotationBundle = Q) (hu : ∀ i,
+      (B i).SmoothConfig ⊤ (u i))
     (hC : C.Regular ⊤) (hr' : C.rotationBundle = Q) (hv : C.SmoothConfig ⊤ v)
     (hD : D.Finite) (h : Compactness.GaugeConvergenceOff l B u C v D)
     (w : TransportValues X SpinGaugeGroup Spinor) :
@@ -202,4 +212,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

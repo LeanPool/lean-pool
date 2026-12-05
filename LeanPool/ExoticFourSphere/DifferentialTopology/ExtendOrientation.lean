@@ -8,16 +8,15 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.InducedOrientations
 public import LeanPool.ExoticFourSphere.DifferentialTopology.AvoidancePaths
 
-namespace OAI
+/-! Extend an orientation over a thin set. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Extend an orientation over a thin set. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -50,9 +49,11 @@ lemma eventually_inducedSign_eq
 
  exact (b.orientation ((v u j).forward (m u j))
    (m u j).smoothAt.continuousAt.continuousWithinAt
-   ((m u j).smoothAt.differential_smooth.continuousAt.continuousWithinAt.clm_comp (c u j).continuousWithinAt)
+   ((m u j).smoothAt.differential_smooth.continuousAt.continuousWithinAt.clm_comp (c u
+     j).continuousWithinAt)
    (l:=fun z => L z ∘L inverseDifferential f z)
-   (by filter_upwards [self_mem_nhdsWithin] with z i; exact (v z i).forward (m z i))).mono fun _ r => ⟨r, r.symm⟩
+   (by filter_upwards [self_mem_nhdsWithin] with z i; exact (v z i).forward (m z i))).mono fun _
+     r => ⟨r, r.symm⟩
 
 lemma CountablyParametrized.exists_orientationGerm {k} (t : CountablyParametrized k K)
    (small : 1+k<finrank ℝ E)
@@ -62,7 +63,8 @@ lemma CountablyParametrized.exists_orientationGerm {k} (t : CountablyParametrize
    (x : X) :
    ∃ A L s, OrientationGerm b f K A L s x := by
  obtain ⟨p, _, u⟩ := has_chart x E (d x)
- obtain ⟨U, ⟨o, m, c⟩, r⟩ := (LocallyConnectedSpace.open_connected_basis x).mem_iff.mp u.localDiffeoAt.near
+ obtain ⟨U, ⟨o, m, c⟩, r⟩ := (LocallyConnectedSpace.open_connected_basis x).mem_iff.mp
+   u.localDiffeoAt.near
  obtain a := t.isPathConnected_complement d small o c
  obtain ⟨y, q⟩ := a.nonempty
  have h := eventually_inducedSign_eq (L := differential p) (A := inverseDifferential p)
@@ -71,7 +73,8 @@ lemma CountablyParametrized.exists_orientationGerm {k} (t : CountablyParametrize
     (fun _ j => e _ j.2)
     a.isConnected.2 b y q
  exact ⟨_, _, _, (o.eventually_mem m).mono fun z n =>
-    ⟨(r n).coordinate, (r n).smoothAt_inverseDifferential.continuousAt, (r n).smoothAt.differential_smooth.continuousAt,
+    ⟨(r n).coordinate, (r n).smoothAt_inverseDifferential.continuousAt,
+      (r n).smoothAt.differential_smooth.continuousAt,
        fun k => h z ⟨n, k⟩⟩⟩
 
 variable {A C : X → E →L[ℝ] Ambient X} {L M : X → Ambient X →L[ℝ] E} {x : X} {s u : ℤˣ}
@@ -91,7 +94,8 @@ lemma OrientationGerm.compare
     (t.and_eventually (a.and (c.and <|
       (a.self_of_nhds.2.2.1.clm_comp c.self_of_nhds.2.1).eventually (detSign_near r)))).exists
  change detSign _ = detSign (L x ∘L C x) at l
- rw [← l,←d k,←j k, inducedSign, inducedSign, b.change_frame (v.forward (e z k)) (p.forward (e z k)), p.glue v (e z k)]
+ rw [← l,←d k,←j k, inducedSign, inducedSign, b.change_frame (v.forward (e z k)) (p.forward (e z
+   k)), p.glue v (e z k)]
 
 lemma CountablyParametrized.extends_orientation {k}
     (t : CountablyParametrized k K) (small : 1+k<finrank ℝ E)
@@ -102,7 +106,8 @@ lemma CountablyParametrized.extends_orientation {k}
  choose A L s h using t.exists_orientationGerm small d b e
  exact ⟨{
     frameSign := frameSign (fun x => L x x) s
-    transformationRule := fun {x _ _} v {_} w => frameSign_comp (L := fun x => L x x) (h x).center _ v w
+    transformationRule := fun {x _ _} v {_} w => frameSign_comp (L := fun x =>
+      L x x) (h x).center _ v w
     localFrame := fun x => by
       have m := h x
       unfold OrientationGerm at m
@@ -124,4 +129,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

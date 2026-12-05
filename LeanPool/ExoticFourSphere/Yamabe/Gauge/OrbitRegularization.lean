@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.DenseImage
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 
-namespace OAI
-
 /-!
 # Orbit regularization
 
@@ -20,8 +18,9 @@ Given a linear gauge-fixing row Fredholm along an orbit and a dense space of
 and linearly for kernel smoothness.
 -/
 
+namespace ExoticFourSphere
+
 public section
-set_option autoImplicit false
 open scoped Yamabe.NormedInstances ContDiff
 namespace Yamabe.Gauge.Regularity
 open Manifolds Filter Topology
@@ -42,7 +41,8 @@ theorem orbit_hit_with
     (P : G → Prop) (hP : ∀ v, P (Lie.exp G (J v))) :
     ∃ᶠ g in 𝓝 1, P g ∧ R (a.act g x) ∈ S := by
   have hd : HasStrictFDerivAt (fun ξ => a.act (Lie.exp G ξ) x) (a.velocity x) 0 :=
-    (a.smooth_act.comp ((Lie.smooth_exp G).prodMk smooth_const)).contDiff.contDiffAt.hasStrictFDerivAt'
+    (a.smooth_act.comp ((Lie.smooth_exp G).prodMk
+      smooth_const)).contDiff.contDiffAt.hasStrictFDerivAt
       (a.hasFDerivAt_velocity x) (by simp)
   have hd' := (R.hasStrictFDerivAt.comp _ hd)
   rw [← map_zero J] at hd'
@@ -102,7 +102,6 @@ theorem orbit_exact
       simpa using hd.hasFDerivAt
     have h := hq.comp (f := fun ξ => a.act (Lie.exp G ξ) x) 0 (a.hasFDerivAt_velocity x)
     simpa [Function.comp_def, hz] using h.fderiv.symm
-
   intro z hz'
   -- Subtract gauge to make R smooth.
   obtain ⟨K, hK, _, hs⟩ := exists_columns S _ hS hf.isClosed_range hf.2
@@ -132,13 +131,11 @@ theorem orbit_columns
   have hd : ContDiff ℝ ∞ f :=
     contDiff_fst.fst.clm_apply (a.smooth_act.comp
       (((Lie.smooth_exp G).comp smooth_snd).prodMk smooth_fst.snd)).contDiff
-
   have hd' : HasStrictFDerivAt f (fderiv ℝ f (p₀,0)) (p₀,0) :=
     hd.hasStrictFDerivAt (by simp)
   have hvert : fderiv ℝ f (p₀,0) ∘L .inr ℝ _ _ = R₀ ∘L a.velocity x₀ :=
     (hd'.hasFDerivAt.comp _ ((hasFDerivAt_const p₀ (0 : Lie G)).prodMk (hasFDerivAt_id _))).unique
       (R₀.hasFDerivAt.comp _ (a.hasFDerivAt_velocity x₀))
-
   obtain ⟨K, v, hK, fd, hv, he⟩ :=
     parametric_columns S hS hd' _ (fun ξ => DFunLike.congr_fun hvert ξ)
       hf.isClosed_range hf.2
@@ -151,4 +148,4 @@ end Yamabe.Gauge.Regularity
 
 end
 
-end OAI
+end ExoticFourSphere

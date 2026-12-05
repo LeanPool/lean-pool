@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorSpace
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Tactic.DeriveFintype
 
-namespace OAI
-
 /-!
 The three calibrated orbits are represented by a regular spinor and two singular spinors.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -36,10 +36,13 @@ def rev : CalibratedOrbit → CalibratedOrbit
 
 @[simp] theorem rev_rev (i : CalibratedOrbit) : i.rev.rev = i := by cases i <;> rfl
 
+/-- Kappa defined by `Real.sqrt 2 / 4`. -/
 def kappa : ℂ := Real.sqrt 2 / 4
 
+/-- Sigma defined by `Real.sqrt (1 - Real.sqrt 2 / 2)`. -/
 def sigma : ℝ := Real.sqrt (1 - Real.sqrt 2 / 2)
 
+/-- Tau defined by `Real.sqrt ((Real.sqrt 2 - 1)/2)`. -/
 def tau : ℝ := Real.sqrt ((Real.sqrt 2 - 1)/2)
 
 def regular : Weight → ℂ
@@ -69,4 +72,4 @@ end Yamabe.Monopole
 end
 end
 
-end OAI
+end ExoticFourSphere

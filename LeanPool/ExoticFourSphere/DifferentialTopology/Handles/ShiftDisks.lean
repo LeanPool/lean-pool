@@ -9,13 +9,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.CrossingPat
 
 /-! Parallel displacement of the capped attaching circles in a collar pair. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -39,21 +38,27 @@ end HeightTranslation
 
 namespace TorusFactor
 lemma continuousAt_chart (r : TorusFactor) {z} (h : z.1 ≠ 0) : ContinuousAt r.outletCoordinates z :=
- (show SmoothAt r.outletCoordinates z from by unfold outletCoordinates; fun_prop (disch := assumption)).continuousAt
+ (show SmoothAt r.outletCoordinates z from by unfold outletCoordinates; fun_prop (disch :=
+   assumption)).continuousAt
 end TorusFactor
 
 namespace CollarPair
-open _root_.OAI.DifferentialTopology.Handles.HeightTranslation
-variable {V W C : Set complexTwoSpace} {a b : Collar V} {χ : thickenedTorus → complexTwoSpace} {δ r η θ : ℝ}
+open _root_.ExoticFourSphere.DifferentialTopology.Handles.HeightTranslation
+variable {V W C : Set complexTwoSpace} {a b : Collar V} {χ : thickenedTorus →
+  complexTwoSpace} {δ r η θ : ℝ}
 
 def outerStrip (r δ : ℝ) : Set thickenedTorus :=
     TorusFactor.second.radialCylinder '' cylinderOver (Icc r δ)
-lemma outerCylinder_eq : outerCylinder χ r δ = χ '' outerStrip r δ := by rw[outerCylinder, outerStrip, image_comp]
+lemma outerCylinder_eq : outerCylinder χ r δ = χ '' outerStrip r δ := by rw[outerCylinder,
+  outerStrip, image_comp]
 
 lemma outerStrip_sub (i : 0<r) : outerStrip r δ ⊆ thickenedAxes δ :=
- (TorusFactor.second.radialCylinder_thickenedAxes.mono_left ((closedBand_subset_halfOpen i).trans halfOpenBand_subset_closed)).image_subset
-lemma isCompact_outerStrip (r δ) : IsCompact (outerStrip r δ) := (compact_band _ _).image_of_continuousOn
- (continuousOn_of_forall_continuousAt fun _ _ => (TorusFactor.second.smoothAt_radialCylinder _).continuousAt)
+ (TorusFactor.second.radialCylinder_thickenedAxes.mono_left ((closedBand_subset_halfOpen
+   i).trans halfOpenBand_subset_closed)).image_subset
+lemma isCompact_outerStrip (r δ) : IsCompact (outerStrip r δ) :=
+  (compact_band _ _).image_of_continuousOn
+ (continuousOn_of_forall_continuousAt fun _ _ => (TorusFactor.second.smoothAt_radialCylinder
+   _).continuousAt)
 lemma outerStrip_flat (x) (m : x ∈ outerStrip r δ) : x.2.im = 0 := by
  obtain ⟨_, _, rfl⟩ := m; simp
 
@@ -66,9 +71,12 @@ lemma adaptedCircle {q : HeightTranslation}
 
  have c := d.secondBoundary.compactOpenNhds (circleInPlane_attachingCircle v)
  refine ((h _ ⟨(v, δ), ⟨trivial, j, le_rfl⟩,
-      (TorusFactor.second.chart_rescale_circle d.radius_lt v).symm⟩).adapted_composition (u := TorusFactor.second.outletCoordinates ∘ radialScaling (1-δ))
-       ?_ ((show HeightTranslation.PreservesHeight (radialScaling (1-δ)) from ⟨fun _ => rfl, fun _ _ => rfl⟩).comp TorusFactor.second.preservesHeight)
-       ((b.boundary.diffeoOn.localDiffeoAt _ (circleInPlane_attachingCircle v)).congrNear c.symm)).congrNear c
+      (TorusFactor.second.chart_rescale_circle d.radius_lt v).symm⟩).adapted_composition (u :=
+        TorusFactor.second.outletCoordinates ∘ radialScaling (1-δ))
+       ?_ ((show HeightTranslation.PreservesHeight (radialScaling (1-δ)) from ⟨fun _ => rfl,
+         fun _ _ => rfl⟩).comp TorusFactor.second.preservesHeight)
+       ((b.boundary.diffeoOn.localDiffeoAt _ (circleInPlane_attachingCircle v)).congrNear
+         c.symm)).congrNear c
  refine (TorusFactor.second.continuousAt_chart ?_).comp (radialScaling _).continuous.continuousAt
  simp only[radialScaling_eq, circleInPlane]
  exact smul_ne_zero (sub_ne_zero.mpr d.radius_lt.ne') v.ne
@@ -78,8 +86,10 @@ structure PairedExtensions (q : HeightTranslation) (χ : thickenedTorus → comp
     (r δ : ℝ) : Prop where
  adapted :∀ x ∈ outerStrip r δ, q.HeightChart χ x
  translatesNear : q.TranslatesNear (outerCylinder χ r δ) (outerCylinder χ r δ)
-lemma exists_pairedExtensions (d : CollarPair a b χ δ) (i : 0<r) :∃ q, PairedExtensions q χ r δ := by
- obtain ⟨q, h, z⟩ := exists_adapted_translation (d.chart.mono (outerStrip_sub i)) (isCompact_outerStrip r δ) outerStrip_flat
+lemma exists_pairedExtensions (d : CollarPair a b χ δ) (i : 0<r) :∃ q, PairedExtensions q χ r δ
+  := by
+ obtain ⟨q, h, z⟩ := exists_adapted_translation (d.chart.mono (outerStrip_sub i))
+   (isCompact_outerStrip r δ) outerStrip_flat
  exact ⟨q, h, by rwa[outerCylinder_eq]⟩
 
 /-- Heights at which translation agrees with the normal coordinate shift on the outer strip. -/
@@ -94,7 +104,8 @@ def twoSidedHeights (q : HeightTranslation) (χ : thickenedTorus → complexTwoS
 variable {q : HeightTranslation}
 lemma small_twoSidedHeights (s : PairedExtensions q χ r δ) (i : 0<r) :
     twoSidedHeights q χ r δ ∈ 𝓝[>] 0 := by
- have h : admissibleHeights q χ r δ ∈ 𝓝 0 := (isCompact_outerStrip r δ).eventually_uniform_on_compact fun x m => (s.adapted x m).intertwinesTranslations
+ have h : admissibleHeights q χ r δ ∈ 𝓝 0 := (isCompact_outerStrip r
+   δ).eventually_uniform_on_compact fun x m => (s.adapted x m).intertwinesTranslations
  exact inter_mem (Ioc_mem_nhdsGT i) (nhdsWithin_le_nhds (by
     filter_upwards[h, (continuous_neg.tendsto' _ _ neg_zero).eventually h] with η y z i
     cases i; exact z; exact y))
@@ -115,7 +126,8 @@ namespace AdmissibleRadii
 variable (p : AdmissibleRadii a b χ δ r W C)
 lemma translate_secondSection {z} (h : η ∈ twoSidedHeights q χ r δ)
     (m : z ∈ cylinderOver (Icc r δ)) (i : Bool) :
-      q.shift (signedValue η i) ((χ ∘ TorusFactor.second.radialCylinder) z) = χ (translatedSecond (signedValue η i) z) := by
+      q.shift (signedValue η i) ((χ ∘ TorusFactor.second.radialCylinder) z)
+        = χ (translatedSecond (signedValue η i) z) := by
  rw[lift_translateHeight]; exact h.2 i _ (mem_image_of_mem _ m)
 include p
 lemma offset_le (h : η ∈ twoSidedHeights q χ r δ) (i : Bool) : |signedValue η i| ≤ δ :=
@@ -125,7 +137,8 @@ lemma translated_boundaryCircle (h : η ∈ twoSidedHeights q χ r δ) (i : Bool
     q.shift (signedValue η i) ∘ outgoingCircle χ r = endCircle χ r η i := by
  ext v : 1
  change q.shift _ ((χ ∘ TorusFactor.second.radialCylinder) (v, r)) = χ (crossingParam r η (v, _))
- rw[translate_secondSection h (show (v, r) ∈ cylinderOver _ from ⟨trivial, le_rfl, p.radius_le⟩) i, shiftedEnds_end]
+ rw[translate_secondSection h (show (v, r) ∈ cylinderOver _ from ⟨trivial, le_rfl,
+   p.radius_le⟩) i, shiftedEnds_end]
  rfl
 
 lemma disjoint_translated_collar (h : η ∈ twoSidedHeights q χ r δ) (i : Bool) :
@@ -136,7 +149,8 @@ lemma disjoint_translated_collar (h : η ∈ twoSidedHeights q χ r δ) (i : Boo
 
  rw[translate_secondSection h m i] at t
  have g : translatedSecond (signedValue η i) z = TorusFactor.second.radialCylinder w :=
-   p.chart.injOn (lift_thickenedAxes p.positiveRadius (p.offset_le h i) m) (TorusFactor.second.radialCylinder_thickenedAxes (halfOpenBand_subset_closed l)) t.symm
+   p.chart.injOn (lift_thickenedAxes p.positiveRadius (p.offset_le h i) m)
+     (TorusFactor.second.radialCylinder_thickenedAxes (halfOpenBand_subset_closed l)) t.symm
  have e := congrArg (fun x : thickenedTorus => x.2.im) g
  cases i <;> simp [translatedSecond] at e <;> exact h.1.1.ne' e
 
@@ -148,7 +162,8 @@ lemma mem_translated_circle (h : η ∈ twoSidedHeights q χ r δ) (w : θ ∈ t
  obtain ⟨_, ⟨⟨v, t⟩, l, rfl⟩, rfl⟩ := n
  obtain ⟨z, m, y⟩ := m
  rw[translate_secondSection w l i] at y
- have g := p.chart.injOn (p.mapsTo_panel h.1.1 h.1.2 m) (lift_thickenedAxes p.positiveRadius (p.offset_le w i) l) y
+ have g := p.chart.injOn (p.mapsTo_panel h.1.1 h.1.2 m) (lift_thickenedAxes p.positiveRadius
+   (p.offset_le w i) l) y
  obtain ⟨k, u, _⟩ := arc_boundary_parameters h.1.1 h.1.2 w.1.1 m.2 l.2.1 _ (Prod.mk.inj g).2
  change t = r at u
  subst t
@@ -159,12 +174,15 @@ lemma disjointCopies {t : CollaredTower V}
    (p : AdmissibleRadii a t.collar χ δ r W C)
    (s : PairedExtensions q χ r δ)
    (u : TrivialBoundaryTransport V t.collar.boundary.circle) :
-   t.DisjointCopies W a.interiorSupport (outerCylinder χ r δ) (thickenedImage χ r) (outgoingCircle χ r) q := by
- refine CollaredTower.disjointCopies_of_disjoint_translates (x := crossingCenter χ r) (L := crossingBand χ r)
+   t.DisjointCopies W a.interiorSupport (outerCylinder χ r δ) (thickenedImage χ r)
+     (outgoingCircle χ r) q := by
+ refine CollaredTower.disjointCopies_of_disjoint_translates (x := crossingCenter χ r) (L :=
+   crossingBand χ r)
     (small_twoSidedHeights s p.positiveRadius) (fun _ m => m.1.1)
     (fun η h => ?_)
     (fun _ h _ k => p.crossingBand_each h.1.1 h.1.2 k.1.1 k.1.2)
-    (fun _ h => ⟨p.surjectiveDifferential h.1.1 h.1.2, square_subset h.1.1 h.1.2, p.crossingBand_disjoint_second h.1.1 h.1.2⟩)
+    (fun _ h => ⟨p.surjectiveDifferential h.1.1 h.1.2, square_subset h.1.1 h.1.2,
+      p.crossingBand_disjoint_second h.1.1 h.1.2⟩)
     (fun η h i => Subset.antisymm (fun _ z => (p.mem_translated_circle h h i z.1 z.2).2) ?_)
     (fun _ h => p.disjoint_translated_collar h)
     (fun _ h _ k n i => disjoint_left.mpr fun _ x y => n (p.mem_translated_circle h k i x y).1)
@@ -191,13 +209,18 @@ lemma hasFiniteDisjointSupports {t : CollaredTower V} {d : t.TerminalFamily}
    j (h.trans (union_subset_union_right _ subset_union_left)) o g
    (f.symm.mono_left <| t.collarAgreement.trans <| t.singletonFamily_w.symm ▸ subset_union_left)
  obtain ⟨q, y⟩ := p.exists_pairedExtensions p.positiveRadius
- have d_ : TrivialBoundaryTransport V t.collar.boundary.circle := (s.terminals.inlet_trivialBoundaryTransport ()).mono s.terminals.support_subset_ambient
+ have d_ : TrivialBoundaryTransport V t.collar.boundary.circle :=
+   (s.terminals.inlet_trivialBoundaryTransport ()).mono s.terminals.support_subset_ambient
  have l : t.CompactSupport d (outerCylinder χ r δ) (thickenedImage χ r) (outgoingCircle χ r) q :=
-    ⟨p.isCompact_outerCylinder p.positiveRadius, p.outerCylinder_parametrizedDimension p.positiveRadius, p.outerCylinder_inessentialNeighborhood p.positiveRadius p.radius_le d_, p.outerCylinder_sub p.positiveRadius,
-      p.boundary_homotopy p.positiveRadius p.radius_le, y.translatesNear, p.adaptedCircle p.radius_le y.adapted,
+    ⟨p.isCompact_outerCylinder p.positiveRadius, p.outerCylinder_parametrizedDimension
+      p.positiveRadius, p.outerCylinder_inessentialNeighborhood p.positiveRadius p.radius_le d_,
+      p.outerCylinder_sub p.positiveRadius,
+      p.boundary_homotopy p.positiveRadius p.radius_le, y.translatesNear,
+        p.adaptedCircle p.radius_le y.adapted,
       p.closed_thickenedImage p.smallRadius.le,
       p.disjoint.mono_right subset_union_right, p.cover_thickenedImage p.positiveRadius⟩
- exact l.finiteDisjointSupports (p.disjointCopies y d_) s o f x.openDomain (h.trans (union_subset a.subset m))
+ exact l.finiteDisjointSupports (p.disjointCopies y d_) s o f x.openDomain (h.trans
+   (union_subset a.subset m))
     ⟨g, c⟩ a.connected
 
 lemma pairedBoundaryData (x : CollarPair a b χ δ) : PairedBoundaryData a b := by
@@ -216,4 +239,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

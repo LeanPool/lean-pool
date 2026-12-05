@@ -6,8 +6,6 @@ Authors: OpenAI
 module
 public import LeanPool.ExoticFourSphere.Analysis.Fredholm.CompactOperators
 
-namespace OAI
-
 /-!
 # Abstract lemmas for the cut problem
 
@@ -17,6 +15,8 @@ bijectivity on the right-hand side by adding an off-diagonal mass on the left-ha
 Everything is phrased entirely on the same high Sobolev levels; this avoids questions of
 weak adjoint boundary regularity. Also some transport lemmas.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 public section
@@ -416,7 +416,8 @@ theorem fredholm_incoming [CompleteSpace T]
     rw [hminus]
     exact isFredholm_id.add_compact (show IsCompactOperator (-soft : T →L[ℝ] T) from hc.neg)
   have hj : j.IsFredholm :=
-    ⟨finiteDimensional_ker_right_of_comp hr.ker_finiteDimensional, finiteDimensional_cok_left_of_comp hjg.cok_finiteDimensional⟩
+    ⟨finiteDimensional_ker_right_of_comp hr.ker_finiteDimensional,
+      finiteDimensional_cok_left_of_comp hjg.cok_finiteDimensional⟩
   exact hj.of_comp_right hr
 
 end Tangential
@@ -427,4 +428,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

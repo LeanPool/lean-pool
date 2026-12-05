@@ -8,9 +8,10 @@ module
 public import Mathlib.Topology.Compactification.OnePoint.Sphere
 public import LeanPool.ExoticFourSphere.GeometricTopology.Schoenflies.Double
 
-/-! When a collared double is a four-sphere, each open half is homeomorphic to Euclidean four-space. -/
+/-! When a collared double is a four-sphere, each open half is homeomorphic to Euclidean
+four-space. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 /-!
@@ -25,7 +26,8 @@ abbrev S4 := AlgebraicTopology.Compactification.Stereographic.S4
 theorem punctured_sphere_homeomorphic (y:Y) (h : Nonempty (Y ≃ₜ S4)) : Nonempty
     ((puncture y)≃ₜE4) := by
  obtain ⟨e⟩ := h
- exact ⟨(e.subtype (fun z => by simp [puncture])).trans (AlgebraicTopology.Compactification.Stereographic.openSphere (e y))⟩
+ exact ⟨(e.subtype (fun z => by simp [puncture])).trans
+   (AlgebraicTopology.Compactification.Stereographic.openSphere (e y))⟩
 namespace ProperQuotient
 variable {b a t : Y} (c : ProperQuotient X Y ({b, a} : Set Y))
 variable (n : t ∉ ({b, a} : Set Y)) (e : X) (v : c.f e = t)
@@ -39,9 +41,11 @@ lemma preimage_puncture : c.f ⁻¹' puncture t = puncture e := by
 omit [TopologicalSpace X] [TopologicalSpace Y] v in
 lemma first_mem_puncture : b ∈ puncture t := fun k => n ((show b = t from k) ▸ mem_insert _ _)
 omit [TopologicalSpace X] [TopologicalSpace Y] v in
-lemma second_mem_puncture : a ∈ puncture t := fun k => n ((show a = t from k) ▸ mem_insert_of_mem _ (mem_singleton _))
+lemma second_mem_puncture : a ∈ puncture t := fun k => n ((show a
+  = t from k) ▸ mem_insert_of_mem _ (mem_singleton _))
 
-def puncturedMap : (puncture e) → (puncture t) := fun x => ⟨c.f x.val, mem_preimage.mp ((c.preimage_puncture n e v).symm ▸ x.prop)⟩
+def puncturedMap : (puncture e) → (puncture t) := fun x => ⟨c.f x.val,
+  mem_preimage.mp ((c.preimage_puncture n e v).symm ▸ x.prop)⟩
 def punctureHomeomorph : (puncture e) ≃ₜ (c.f ⁻¹' puncture t) :=
     Homeomorph.setCongr (c.preimage_puncture n e v).symm
 -- puncture a nonsingular value in proper quotient to get cell
@@ -70,13 +74,18 @@ theorem cell_neighborhood_in_sphere (d : Nonempty (X≃ₜ S4)) (h : Nonempty (Y
  obtain ⟨f⟩ := punctured_sphere_homeomorphic e d
  obtain ⟨l⟩ := punctured_sphere_homeomorphic t h
  let A := c.restrictPuncture n e v
- obtain ⟨F, u, q, v'⟩ := cell_neighborhood_two_fibers f l.isOpenEmbedding ⟨a, second_mem_puncture n⟩ ⟨b, first_mem_puncture n⟩ A (fun s => g (congrArg Subtype.val s)) (Subtype.val ⁻¹' W)
-    (o.preimage continuous_subtype_val) (fun _ y => x (congrArg Subtype.val (A.mem_fiber .. |>.mp y)))
+ obtain ⟨F, u, q, v'⟩ := cell_neighborhood_two_fibers f l.isOpenEmbedding ⟨a,
+   second_mem_puncture n⟩ ⟨b, first_mem_puncture n⟩ A (fun s => g (congrArg Subtype.val s))
+   (Subtype.val ⁻¹' W)
+    (o.preimage continuous_subtype_val) (fun _ y => x (congrArg Subtype.val (A.mem_fiber ..
+      |>.mp y)))
  refine ⟨Subtype.val ∘ F, isOpen_compl_singleton.isOpenEmbedding_subtypeVal.comp u,
    fun y b => ?_, fun _ k => ?_⟩
  have : y ∈ puncture e := by
-   intro m; apply second_mem_puncture n; exact (c.mem_fiber .. |>.mp b).symm.trans ((show y = e from m) ▸ v)
- obtain ⟨z, k⟩ := q (A.mem_fiber (⟨y, this⟩ : puncture e) ..|>.mpr (Subtype.ext (c.mem_fiber ..|>.mp b)))
+   intro m; apply second_mem_puncture n; exact (c.mem_fiber .. |>.mp b).symm.trans ((show y
+     = e from m) ▸ v)
+ obtain ⟨z, k⟩ := q (A.mem_fiber (⟨y, this⟩ : puncture e) ..|>.mpr (Subtype.ext (c.mem_fiber
+   ..|>.mp b)))
  exact ⟨z, congrArg Subtype.val k⟩
  rcases k with ⟨z, rfl⟩; exact v' (mem_range_self _)
 end ProperQuotient
@@ -91,29 +100,38 @@ abbrev origin := OnePoint.some (0 : E4)
 theorem interior_homeomorphic_of_double (q : Double e Y) (b : Nonempty (Y≃ₜ S4)) : Nonempty
     (((e.boundaryᶜ:Set X):Type _)≃ₜE4) := by
  let : T2Space X := q.closedEmbedding_left.toIsEmbedding.t2Space
- let L : (e.boundaryᶜ:Set X)≃ₜ (q.leftInterior:Set Y):= q.closedEmbedding_left.toIsEmbedding.homeomorphImage _
+ let L : (e.boundaryᶜ:Set X)≃ₜ (q.leftInterior:Set Y):=
+   q.closedEmbedding_left.toIsEmbedding.homeomorphImage _
  have oi : IsOpenEmbedding ((q.l ∘ Subtype.val) : (e.boundaryᶜ : Set X) → Y) := by
-   have h : IsOpen q.leftInterior := q.leftInterior_eq_compl ▸ q.closedEmbedding_right.isClosed_range.isOpen_compl
+   have h : IsOpen q.leftInterior := q.leftInterior_eq_compl ▸
+     q.closedEmbedding_right.isClosed_range.isOpen_compl
    exact h.isOpenEmbedding_subtypeVal.comp L.isOpenEmbedding
  let P := b.some
- let : SecondCountableTopology ((e.boundaryᶜ : Set X) : Type _) := (P.isOpenEmbedding.comp oi).toIsEmbedding.toIsInducing.secondCountableTopology
- let : LocallyCompactSpace ((e.boundaryᶜ : Set X) : Type _) := (P.isOpenEmbedding.comp oi).locallyCompactSpace
+ let : SecondCountableTopology ((e.boundaryᶜ : Set X) : Type _) :=
+   (P.isOpenEmbedding.comp oi).toIsEmbedding.toIsInducing.secondCountableTopology
+ let : LocallyCompactSpace ((e.boundaryᶜ : Set X) : Type _) := (P.isOpenEmbedding.comp
+   oi).locallyCompactSpace
  apply AlgebraicTopology.OpenCell.homeomorphic_of_compact_engulfing
  intro K h
  have hp := h.image continuous_subtype_val
  obtain ⟨u, p, v⟩ := e.exists_depth_disjoint _ hp (by rintro _ w ⟨x, k, rfl⟩; exact x.prop w)
- let : Nonempty (UnitSphere E4) := nonempty_subtype.mpr (NormedSpace.sphere_nonempty.mpr zero_le_one)
+ let : Nonempty (UnitSphere E4) := nonempty_subtype.mpr (NormedSpace.sphere_nonempty.mpr
+   zero_le_one)
  obtain ⟨c, n, F, C⟩ := q.exists_properQuotient p
  let a : UnitSphere E4 := Classical.arbitrary _
  let t := (OnePoint.some a.val)
  have m : t ∉ ({origin, pointAtInfinity} : Set (OnePoint E4)) := by
    intro v; rcases mem_insert_iff.mp v with h|k
-   · exact (zero_ne_one : (0 : ℝ) ≠ 1) (by have y := norm_eq_one a; rwa [show a.val = 0 from OnePoint.coe_injective h, norm_zero] at y)
+   · exact (zero_ne_one : (0 : ℝ) ≠ 1) (by have y := norm_eq_one a; rwa [show a.val
+     = 0 from OnePoint.coe_injective h, norm_zero] at y)
    exact OnePoint.coe_ne_infty _ k
- have o : IsOpen q.leftInterior := q.leftInterior_eq_compl ▸ q.closedEmbedding_right.isClosed_range.isOpen_compl
- obtain ⟨j, gj, qj, pj⟩ := ProperQuotient.cell_neighborhood_in_sphere m (F a) b ⟨onePointEquivSphereOfFinrankEq (by simp [E4])⟩ (OnePoint.infty_ne_coe _) q.leftInterior o n
+ have o : IsOpen q.leftInterior := q.leftInterior_eq_compl ▸
+   q.closedEmbedding_right.isClosed_range.isOpen_compl
+ obtain ⟨j, gj, qj, pj⟩ := ProperQuotient.cell_neighborhood_in_sphere m (F a) b
+   ⟨onePointEquivSphereOfFinrankEq (by simp [E4])⟩ (OnePoint.infty_ne_coe _) q.leftInterior o n
  let k : E4 → (e.boundaryᶜ : Set X) := L.symm ∘ fun x => ⟨j x, pj (mem_range_self _)⟩
- refine ⟨k, L.symm.isOpenEmbedding.comp (.of_comp _ o.isOpenEmbedding_subtypeVal gj), fun x hx => ?_⟩
+ refine ⟨k, L.symm.isOpenEmbedding.comp (.of_comp _ o.isOpenEmbedding_subtypeVal gj),
+   fun x hx => ?_⟩
  obtain ⟨i, H⟩ := qj (C x.val (fun a l => v a (l ▸ ⟨x, hx, rfl⟩)))
  exact ⟨i, L.symm_apply_eq.mpr (Subtype.ext H)⟩
 end
@@ -121,4 +139,4 @@ end GeometricTopology.Schoenflies
 
 end
 
-end OAI
+end ExoticFourSphere

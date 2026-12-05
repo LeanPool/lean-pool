@@ -8,7 +8,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuarticBoundsDef
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.FrameConnection
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinAxes
 
-namespace OAI
+/-!
+# Monopole: Spin Control
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -24,11 +28,13 @@ variable {X E : Type} [TopologicalSpace X] [Space X] [Model X E]
 /-- Positive-spin projection of the connection difference with Levi-Civita,
 in the solder frame. -/
 def spinDifference (x : X) : E4 →L[ℝ] ImaginaryQuaternion :=
-  ContinuousLinearMap.fst ℝ ImaginaryQuaternion ImaginaryQuaternion ∘L (α x - θ.leviCivita P x) ∘L (θ x).inverse
+  ContinuousLinearMap.fst ℝ ImaginaryQuaternion ImaginaryQuaternion ∘L (α x - θ.leviCivita P x)
+    ∘L (θ x).inverse
 
 /-- Positive-spin projection of curvature, in the solder frame. -/
 def spinCurvature (x : X) : Alternating E4 ImaginaryQuaternion 2 :=
-  Alternating.map (ContinuousLinearMap.fst ℝ ImaginaryQuaternion ImaginaryQuaternion) (Alternating.pull (θ x).inverse (P.curvature α x))
+  Alternating.map (ContinuousLinearMap.fst ℝ ImaginaryQuaternion ImaginaryQuaternion)
+    (Alternating.pull (θ x).inverse (P.curvature α x))
 
 /-- Bounds on positive-spin components sufficient for Weitzenböck estimates:
 bounded perturbation of the connection, scalar contribution to curvature
@@ -58,4 +64,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

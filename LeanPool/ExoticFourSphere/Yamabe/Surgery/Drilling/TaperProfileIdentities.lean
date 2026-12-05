@@ -9,9 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.TaperData
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.TaperInterpolation
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.TaperCigarProfile
 
-namespace OAI
+/-!
+# Drilling: Taper Profile Identities
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 namespace Yamabe.Surgery.Drilling.Taper
 
@@ -46,7 +49,8 @@ public theorem solder_start :
 private theorem hex_eq : hex = DiskBundle.coreFrame .old := by
   apply ContinuousLinearMap.ext
   intro v
-  simp [hex, entryMatrix, DiskBundle.coreFrame, DiskBundle.firstLongitudeLength, DiskBundle.secondLongitudeLength]
+  simp [hex, entryMatrix, DiskBundle.coreFrame, DiskBundle.firstLongitudeLength,
+    DiskBundle.secondLongitudeLength]
 
 public theorem profile_end :
     ∀ {R t r : ℝ}, 1 ≤ R → 1 ≤ t → r ≤ 5/4 →
@@ -198,4 +202,4 @@ public theorem frame_smooth :
 
 end Yamabe.Surgery.Drilling.Taper
 
-end OAI
+end ExoticFourSphere

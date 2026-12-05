@@ -7,13 +7,16 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.PairOrientation
 
-open OAI
+/-!
+# Gauge: Pair Quasi Isomorphism
+-/
 
-set_option autoImplicit false
+open ExoticFourSphere
+
 
 @[expose] public noncomputable section
 
-namespace OAI.Analysis.Fredholm
+namespace ExoticFourSphere.Analysis.Fredholm
 
 open _root_.ContinuousLinearMap
 open Function
@@ -43,7 +46,6 @@ theorem isQuasiIso_iff_points {L : X →L[ℝ] Y} {L' : X' →L[ℝ] Y'}
   have sc (y) (y') : C (L.range.mkQ y) = L'.range.mkQ y' ↔ ∃ x', L' x' = y' - q y := by
     dsimp only [C]
     rw [cokMap_apply h, eq_comm, ← sub_eq_zero, ← map_sub]
-
     exact Submodule.Quotient.mk_eq_zero L'.range
   constructor
   · intro hq
@@ -81,16 +83,16 @@ theorem isQuasiIso_iff_points {L : X →L[ℝ] Y} {L' : X' →L[ℝ] Y'}
       obtain ⟨y,hy⟩ := t y'
       exact ⟨_,(sc _ _).mpr hy⟩
 
-end OAI.Analysis.Fredholm
+end ExoticFourSphere.Analysis.Fredholm
 
 namespace ContinuousLinearMap
 
-export OAI.Analysis.Fredholm
+export ExoticFourSphere.Analysis.Fredholm
   (isQuasiIso_iff_points)
 
 end ContinuousLinearMap
 
-namespace OAI.Yamabe.Gauge.OperatorPair
+namespace ExoticFourSphere.Yamabe.Gauge.OperatorPair
 
 variable {G X Y G' X' Y' : Type*}
     [NormedAddCommGroup G] [NormedSpace ℝ G]
@@ -163,15 +165,19 @@ theorem IsLeftInverse.horizontalProjection_kills (hB : P.IsLeftInverse B) (g : G
   rw [horizontalProjection_apply, hB, sub_self]
 
 theorem Intertwines.augments_horizontalProjection
-    (h : P.Intertwines Q a b) (hp : P.Free) (hq : Q.Free) (hB : P.IsLeftInverse B) (hC : Q.IsLeftInverse C) :
+    (h : P.Intertwines Q a b) (hp : P.Free) (hq : Q.Free) (hB : P.IsLeftInverse B) (hC
+      : Q.IsLeftInverse C) :
     P.Augments Q a b B C ((Q.horizontalProjection C).comp a) (auxZero G G' b) where
   toIntertwines := h
   src := hp
   tgt := hq
   left := hB
   right := hC
-  square_augment x := by rw [ContinuousLinearMap.comp_apply, hq.augment_horizontalProjection hC, h.square]; rfl
-  ker x _ := ⟨C (a x), by rw [ContinuousLinearMap.comp_apply, horizontalProjection_apply, sub_sub_cancel]⟩
+  square_augment x := by
+    rw [ContinuousLinearMap.comp_apply, hq.augment_horizontalProjection hC, h.square]
+    rfl
+  ker x _ := ⟨C (a x), by rw [ContinuousLinearMap.comp_apply, horizontalProjection_apply,
+    sub_sub_cancel]⟩
   cok y := ⟨0, by change _ = b y - b y; rw [map_zero, sub_self]⟩
 
 theorem IsLeftInverse.horizontalProjection_zero_iff (hB : P.IsLeftInverse B) (x : X) :
@@ -195,7 +201,9 @@ theorem Free.exists_augment_iff (hp : P.Free) (hB : P.IsLeftInverse B) (w : Y ×
 
 private theorem Free.horizontalProjection_kernel (hp : P.Free) (hB : P.IsLeftInverse B) {x}
     (hx : P.D x = 0) :
-    P.augment B (P.horizontalProjection B x) = 0 := by rw [hp.augment_horizontalProjection hB, hx]; rfl
+    P.augment B (P.horizontalProjection B x) = 0 := by
+  rw [hp.augment_horizontalProjection hB, hx]
+  rfl
 
 namespace Augments
 
@@ -212,7 +220,8 @@ theorem horizontalProjection_val {x} (hx : P.D x = 0) :
     refine ⟨k + g, ?_⟩
     rw [map_add, hk, hg, horizontalProjection_apply, map_sub]
     abel
-  have hs : Q.augment C (s (P.horizontalProjection B x)) = 0 := by rw [h.square_augment, hx', map_zero]
+  have hs : Q.augment C (s (P.horizontalProjection B x)) = 0 := by rw [h.square_augment, hx',
+    map_zero]
   rwa [map_sub, horizontalProjection_of_augment hs, sub_eq_zero, eq_comm] at this
 
 theorem cok_val (w : Y × G) :
@@ -258,7 +267,8 @@ theorem quasi_iff : (P.augment B).IsQuasiIso (Q.augment C) s t ↔ P.QuasiIso Q 
       obtain ⟨x,hx,hs⟩ := hs _ (h.tgt.horizontalProjection_kernel h.right hx')
       have hd : P.D x = 0 := congrArg Prod.fst hx
       refine ⟨x,hd,(h.right.horizontalProjection_zero_iff _).mp ?_⟩
-      rw [map_sub, ← h.horizontalProjection_val hd, horizontalProjection_of_augment hx, hs, sub_self]
+      rw [map_sub, ← h.horizontalProjection_val hd, horizontalProjection_of_augment hx, hs,
+        sub_self]
     · intro y hy
       exact (h.src.exists_augment_iff h.left (y,0)).mp (hj _ ((h.cok_iff _).mpr hy))
     · intro y'
@@ -269,7 +279,8 @@ theorem quasi_iff : (P.augment B).IsQuasiIso (Q.augment C) s t ↔ P.QuasiIso Q 
     · intro x hx hs
       have hd : P.D x = 0 := congrArg Prod.fst hx
       have hv := h.horizontalProjection_val hd
-      rw [horizontalProjection_of_augment hx, hs, eq_comm, h.right.horizontalProjection_zero_iff] at hv
+      rw [horizontalProjection_of_augment hx, hs, eq_comm,
+        h.right.horizontalProjection_zero_iff] at hv
       have hw := (h.left.horizontalProjection_zero_iff _).mpr (hq.kernel_injective _ hd hv)
       rwa [horizontalProjection_of_augment hx] at hw
     · intro x' hx'
@@ -294,7 +305,8 @@ open Yamabe.Fredholm
 @[irreducible]
 def quasiTransport : P.Orientation →ₛ Q.Orientation :=
   (P.viaRow P.leftInverse).trans <|
-    (DetOrientation.map _ _ ((Q.horizontalProjection Q.leftInverse).comp a) (auxZero G G' b)).trans (Q.viaRow Q.leftInverse).symm
+    (DetOrientation.map _ _ ((Q.horizontalProjection Q.leftInverse).comp a) (auxZero G G'
+      b)).trans (Q.viaRow Q.leftInverse).symm
 
 /-! ## Algebra -/
 
@@ -341,7 +353,8 @@ theorem Intertwines.trans (h : P.Intertwines Q a b) (k : Q.Intertwines R a' b') 
 theorem QuasiIso.trans (h : P.QuasiIso Q a b) (k : Q.QuasiIso R a' b') :
     P.QuasiIso R (a'.comp a) (b'.comp b) where
   toIntertwines := h.toIntertwines.trans k.toIntertwines
-  kernel_injective x hx hw := h.kernel_injective x hx (k.kernel_injective _ (by rw [h.square, hx, map_zero]) hw)
+  kernel_injective x hx hw := h.kernel_injective x hx (k.kernel_injective _ (by rw [h.square,
+    hx, map_zero]) hw)
   kernel_surjective x hx := by
     obtain ⟨u,hu,v,hv⟩ := k.kernel_surjective x hx
     obtain ⟨t,ht,w,hw⟩ := h.kernel_surjective u hu
@@ -384,4 +397,4 @@ theorem Augments.trans (h : P.Augments Q a b B C s t) (k : Q.Augments R a' b' C 
     obtain ⟨z,hz⟩ := k.cok_val (t (y,0))
     exact ⟨a' x + z, by rw [map_add,k.square,hx,hz,map_sub,sub_add_sub_cancel]; rfl⟩
 
-end OAI.Yamabe.Gauge.OperatorPair
+end ExoticFourSphere.Yamabe.Gauge.OperatorPair

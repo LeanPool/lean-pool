@@ -20,8 +20,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Sobolev.FlatPullback
 import LeanPool.ExoticFourSphere.Yamabe.Sobolev.MixedBasic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.MixedSections
 
-namespace OAI
-
 /-!
 # Coordinate invariance for mixed fields
 
@@ -34,6 +32,8 @@ of coordinate changes. We put the two together to obtain:
 * precomposition with smooth maps of spatial domains having surjective
   differential, including when the image runs along a domain with boundary.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -147,7 +147,8 @@ private theorem locally_inj (hb : SmoothAt ⊤ b x) (hd : Function.Bijective (di
     rw [hy, hy'.2]
   · exact (show LeftInvOn (u ∘ F) b {y | u (F (b y)) = y} from fun _ h => h).injOn
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] in
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X]
+  [RegularModel X ⊤] in
 private theorem card_le (hs : Function.Surjective (diff b x)) :
     Fintype.card ι ≤ 4 := by
   apply le_trans _ (dimension_le_four D)
@@ -166,22 +167,26 @@ private theorem unwrap {c : X → UnitAddTorus ι} (hc : SmoothAt ⊤ c x) :
     (Smooth.of_contDiff (contDiff_id.add contDiff_const)).comp_smoothAt (smoothAt_coord_self _)
   have he : torusQuotient ∘ (g ∘ c) = c := by
     funext y
-    simp only [Function.comp_apply, g, coord_torus, torusQuotient_add, torusQuotient_torusLog, sub_add_cancel]
+    simp only [Function.comp_apply, g, coord_torus, torusQuotient_add, torusQuotient_torusLog,
+      sub_add_cancel]
   refine ⟨g, hs.comp hc, ?_, he⟩
   conv_rhs => rw [← he]
-  rw [diff_comp (smooth_torusQuotient _) ((hs.comp hc).of_le le_top), diff_torusQuotient, ContinuousLinearMap.id_comp]
+  rw [diff_comp (smooth_torusQuotient _) ((hs.comp hc).of_le le_top), diff_torusQuotient,
+    ContinuousLinearMap.id_comp]
 
 end LocalProfiles
 
 /-! ### Coordinates -/
 
-omit [DimensionLEFour D] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] in
+omit [DimensionLEFour D] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
+  [Unparameterized X] in
 /-- There are smooth coordinates mapping into a torus. -/
 public theorem exists_torus_coord (x : X) (hι : Fintype.card ι = Module.finrank ℝ D) :
     ∃ c : X → UnitAddTorus ι, SmoothAt ⊤ c x ∧ Function.Bijective (diff c x) := by
   let e : D ≃L[ℝ] (ι → ℝ) :=
     .ofFinrankEq (by simp [hι])
-  have h : SmoothAt ⊤ (e ∘ coord x) x := (SmoothAt.of_contDiff e.contDiff).comp (smoothAt_coord_self x)
+  have h : SmoothAt ⊤ (e ∘ coord x) x := (SmoothAt.of_contDiff e.contDiff).comp
+    (smoothAt_coord_self x)
   refine ⟨torusQuotient ∘ (e ∘ coord x), (smooth_torusQuotient _).comp h, ?_⟩
   rw [diff_comp (smooth_torusQuotient _) (h.of_le le_top),
     diff_torusQuotient, ContinuousLinearMap.id_comp,
@@ -215,7 +220,8 @@ private theorem high_dim (m : ℕ) [HighOrder m] (hd : Fintype.card ι ≤ 4) :
   have : (Fintype.card ι : ℝ) ≤ 4 := by exact_mod_cast hd
   linarith
 
-omit [Space X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] in
+omit [Space X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized
+  X] in
 /-- Transfer a profile in coordinates b to coordinates a, given suitable
 factorization at finite order. -/
 private theorem Profile.transfer {a : X → (ι → ℝ)} {b : X → (κ → ℝ)}
@@ -317,14 +323,16 @@ end
 
 variable {g : X → X'}
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] [T2Space X']
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X]
+  [T2Space X']
     [SecondCountableTopology X'] [LocallyCompactSpace X'] [Unparameterized X'] [Space P] in
 private theorem pull_tendsto (hg : SmoothAt ⊤ g x) (s : Set P) (p : P) :
     Tendsto (Prod.map (@id P) g) (𝓝[s ×ˢ univ] (p, x)) (𝓝[s ×ˢ univ] (p, g x)) := by
   rw [nhdsWithin_prod_eq, nhdsWithin_prod_eq, nhdsWithin_univ, nhdsWithin_univ]
   exact tendsto_id.prodMap hg.continuousAt
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] [T2Space X']
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X]
+  [T2Space X']
     [SecondCountableTopology X'] [LocallyCompactSpace X'] in
 private theorem LocalProfiles.pull_spatial {f : P → X' → E}
     (hf : LocalProfiles k m f s p (g x)) (hp : p ∈ s)
@@ -339,7 +347,8 @@ private theorem LocalProfiles.pull_spatial {f : P → X' → E}
   rw [diff_comp (hc.of_le le_top) (hg.of_le le_top)]
   exact hc'.2.comp hd
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] [T2Space X']
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X]
+  [T2Space X']
     [SecondCountableTopology X'] [LocallyCompactSpace X'] in
 private theorem MixedGerm.pull_spatial {Y : Type*} [TopologicalSpace Y] [Space Y]
     {f : P → X' → Y}
@@ -351,7 +360,8 @@ private theorem MixedGerm.pull_spatial {Y : Type*} [TopologicalSpace Y] [Space Y
     exact .mk (g := fun q y => v q (g y)) (t := t) (F := F)
       hh (LocalProfiles.pull_spatial (f := v) hv hp hg hd) hψ ((pull_tendsto hg s p).eventually he)
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] [T2Space X']
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X]
+  [T2Space X']
     [SecondCountableTopology X'] [LocallyCompactSpace X'] in
 /-- Spatial pullback along a smooth map, submersive at the base point. -/
 public theorem MixedRegularityWithin.pull {Y : Type*} [TopologicalSpace Y] [Space Y]
@@ -368,9 +378,10 @@ public theorem MixedRegularityWithin.pull {Y : Type*} [TopologicalSpace Y] [Spac
     with z hz h hg hd k hk
   exact (h k hk).pull_spatial hz.1 hg hd
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] [T2Space X']
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X]
+  [T2Space X']
     [SecondCountableTopology X'] [LocallyCompactSpace X'] in
-public theorem _root_.OAI.Yamabe.Manifolds.Bundle.MixedSectionWithin.pull
+public theorem _root_.ExoticFourSphere.Yamabe.Manifolds.Bundle.MixedSectionWithin.pull
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {b : VectorBundle X' E} {f : P → X' → E}
     (hf : b.MixedSectionWithin n m f s p (g x))
@@ -381,4 +392,4 @@ public theorem _root_.OAI.Yamabe.Manifolds.Bundle.MixedSectionWithin.pull
 end Yamabe.Sobolev
 
 end
-end OAI
+end ExoticFourSphere

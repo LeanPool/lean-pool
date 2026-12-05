@@ -7,16 +7,16 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.TraceIsotopy
 
-namespace OAI
+/-! Adjust collar germs independently at one point per handle, fixing cores. Reflection of the
+normal coordinate allowed. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Adjust collar germs independently at one point per handle, fixing cores. Reflection of the normal coordinate allowed. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -63,7 +63,8 @@ lemma AdmissibleAttachingMaps.relativeChartCondition (a : AdmissibleAttachingMap
   obtain ⟨j, t, rfl⟩ := mem_iUnion.mp e
   by_cases n : i = j
   · subst j; exact d ⟨t, rfl⟩
-  exact False.elim (((a.disjoint_attachingImages n).notMem_of_mem_left b) (mem_of_mem_nhds (a.attachingImage_nhds j t)))
+  exact False.elim (((a.disjoint_attachingImages n).notMem_of_mem_left b) (mem_of_mem_nhds
+    (a.attachingImage_nhds j t)))
 
 lemma FramedSurgery.adjust_germs {p : AttachingMaps k h M}
     (a : FramedSurgery f g c)
@@ -75,11 +76,14 @@ lemma FramedSurgery.adjust_germs {p : AttachingMaps k h M}
       (∀ i, e i =ᶠ[𝓝 (t i,0)] p i) := by
   have : Fintype I := Fintype.ofFinite I
   choose z m q k0 w using fun i =>
-    abelianHolonomy (a.sourceAdmissible.relativeChartCondition i (t i)) (a.sourceAdmissible.attachingImage_nhds i _) (a.sourceAdmissible.thickening i _) (d i)
-  obtain ⟨v, g0, v₀, e,-⟩ := ambientIsotopy_apart a.sourceAdmissible.disjoint_attachingImages q k0 Finset.univ
+    abelianHolonomy (a.sourceAdmissible.relativeChartCondition i (t i))
+      (a.sourceAdmissible.attachingImage_nhds i _) (a.sourceAdmissible.thickening i _) (d i)
+  obtain ⟨v, g0, v₀, e,-⟩ := ambientIsotopy_apart a.sourceAdmissible.disjoint_attachingImages q
+    k0 Finset.univ
   let n (i : I) := LinearIsometryEquiv.refl ℝ (euclidean (k i))
   have r := a.reframe (k' := k) (h' := h) (e :=.refl I) n z
-  refine ⟨_, _, _, r.cast (e := v) (d :=.refl X) g0.diffeo (IsAmbientIsotopyEnd.refl univ).diffeo,?_,?_,?_⟩
+  refine ⟨_, _, _, r.cast (e := v) (d :=.refl X) g0.diffeo (IsAmbientIsotopyEnd.refl
+    univ).diffeo,?_,?_,?_⟩
   · rw [r.cast_trace (e := v) (d :=.refl X) g0.diffeo (IsAmbientIsotopyEnd.refl univ).diffeo]
     exact (r.commutesWithCylinder.w_ambientIsotopy g0.symm (IsAmbientIsotopyEnd.refl univ)).trans
       (congr_arg Trace.withCylinder (a.trace_reframe (k' := k) (h' := h) (e :=.refl _) n z))
@@ -112,4 +116,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

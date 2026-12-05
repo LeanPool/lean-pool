@@ -12,7 +12,7 @@ The cap is a disk times a two-torus. The slope determines the identification of 
 cylinder over the three-torus.
 -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 The cap is a product, in coordinates chosen to make the slope dependence
@@ -41,7 +41,9 @@ def Slope.nat : Slope → ℕ
 /-- The core torus. -/
 abbrev CoreTorus := UnitAddCircle × UnitAddCircle
 
+/-- Loop a defined by `(t, 0)`. -/
 def CoreTorus.loopA (t : ℝ) : CoreTorus := (t, 0)
+/-- Loop b defined by `(0, t)`. -/
 def CoreTorus.loopB (t : ℝ) : CoreTorus := (0, t)
 
 /-- Closed unit disk. -/
@@ -49,7 +51,6 @@ abbrev Disk := {z : ℂ // ‖z‖ ≤ 1}
 
 instance : CompactSpace Disk :=
   isCompact_iff_compactSpace.mp (by
-    change IsCompact {z : ℂ | ‖z‖ ≤ 1}
     simpa [Metric.closedBall] using isCompact_closedBall (0 : ℂ) 1)
 
 /-- Torus cap. Its orientation is negative disk × torus. -/
@@ -57,12 +58,17 @@ abbrev DiskBundle := Disk × CoreTorus
 
 namespace DiskBundle
 
+/-- Disk coordinate defined by `w.1.1`. -/
 def diskCoordinate (w : DiskBundle) : ℂ := w.1.1
+/-- First angle defined by `w.2.1`. -/
 def firstAngle (w : DiskBundle) : UnitAddCircle := w.2.1
+/-- Second angle defined by `w.2.2`. -/
 def secondAngle (w : DiskBundle) : UnitAddCircle := w.2.2
 
+/-- Core defined by `(⟨0, by simp⟩, u)`. -/
 def core (u : CoreTorus) : DiskBundle := (⟨0, by simp⟩, u)
 
+/-- Val defined by `(w.diskCoordinate, w.2)`. -/
 def val (w : DiskBundle) : ℂ × CoreTorus := (w.diskCoordinate, w.2)
 
 /-- Ambient polar map. -/
@@ -97,4 +103,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

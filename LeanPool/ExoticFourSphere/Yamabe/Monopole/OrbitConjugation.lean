@@ -6,10 +6,10 @@ Authors: OpenAI
 module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitSets
 
-namespace OAI
-
 /-! How conjugation carries the representatives: check in coordinates,
 simplifying the gauge action using the antidiagonal shape in each simple factor. -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.Monopole.Orbit
@@ -47,4 +47,4 @@ end Yamabe.Monopole.Orbit
 
 end
 
-end OAI
+end ExoticFourSphere

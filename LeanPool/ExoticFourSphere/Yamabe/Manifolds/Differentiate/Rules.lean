@@ -8,11 +8,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.DifferentiateNormedSpaces
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Jet.Linear
 
-namespace OAI
-
 /-!
 # Computing derivatives
 -/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Manifolds
@@ -57,7 +57,8 @@ def closeUniv (gs : List MVarId) : MetaM (List MVarId) :=
     if ← g.isAssignedOrDelayedAssigned then return false
     let t ← instantiateMVars (← g.getType)
     let lemma? :=
-      if t.isApp && t.isAppOf ``UniqueDiffOnLeaves && t.appArg!.isAppOf ``Set.univ then some ``uniqueDiffOnLeaves_univ
+      if t.isApp && t.isAppOf ``UniqueDiffOnLeaves && t.appArg!.isAppOf ``Set.univ then some
+        ``uniqueDiffOnLeaves_univ
       else if t.isAppOfArity ``Membership.mem 5 && (t.getArg! 3).isAppOf ``Set.univ then
         some ``Set.mem_univ
       else none
@@ -86,4 +87,4 @@ end Yamabe.Manifolds.Differentiate
 
 end
 
-end OAI
+end ExoticFourSphere

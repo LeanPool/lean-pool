@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Parametric.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 
-namespace OAI
-
 /-!
 # Higher spatial derivatives of parameterized maps
 -/
+
+namespace ExoticFourSphere
 
 open Filter
 open scoped Topology
@@ -36,7 +36,7 @@ theorem Parametric.of_zero (h : ∀ᶠ y in 𝓝 (p, x),
       exact ht.comp (f := fun t => (y.1, t)) (continuousAt_const.prodMk continuousAt_id)
     exact ⟨_, hu, fun _ ht => ContinuousAt.continuousWithinAt ht⟩
   · intro k hk
-    simp at hk
+    have hkzero : k = 0 := by simpa using hk
     subst k
     simp_rw [iteratedFDeriv_zero_eq_comp, Function.comp_apply]
     exact (continuousMultilinearCurryFin0 ℝ E F).symm.continuous.continuousAt.comp
@@ -114,4 +114,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,15 +7,14 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.WhitneyDisk.LowerArc
 
-namespace OAI
+/-! Triangular derivative. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Triangular derivative. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles.WhitneyDisk
 
@@ -73,7 +72,8 @@ lemma homotopicTo_normalRotation
    (h : SupportedRotation δ f)
    (a :∀ x ∈ lowerArc r δ, f (axialCoordinate r x) = F x)
    (e :∀ x ∉ lowerArc r δ, F x = 1) :
-   HomotopicOn (differential (localizedRotation δ f) ∘ straightenedBoundary r) (normalRotation ∘ F) univ (isomorphismLocus _ _) := by
+   HomotopicOn (differential (localizedRotation δ f) ∘ straightenedBoundary r) (normalRotation ∘
+     F) univ (isomorphismLocus _ _) := by
 
  have p : Continuous (normalRotation ∘ F) := by
     unfold normalRotation
@@ -83,12 +83,16 @@ lemma homotopicTo_normalRotation
  refine HomotopicOn.linspace ?_ p.continuousOn (fun x _ t _ =>?_)
  · intro x _
    exact (((diffeoOn_localizedRotation h).smoothAt _ (y _)).differential_smooth.continuousAt.comp
-      (f := straightenedBoundary r) (continuous_straightenedBoundary r).continuousAt).continuousWithinAt
- change ContinuousLinearMap.IsInvertible (differential (localizedRotation δ f) (straightenedBoundary r x) +
+      (f := straightenedBoundary r) (continuous_straightenedBoundary
+        r).continuousAt).continuousWithinAt
+ change ContinuousLinearMap.IsInvertible (differential (localizedRotation δ f)
+   (straightenedBoundary r x) +
      t • (normalRotation (F x)- _))
- suffices u : TriangularDifferential (differential (localizedRotation δ f) (straightenedBoundary r x)) (F x) from (u.triangular_interpolation t).framedCircle
+ suffices u : TriangularDifferential (differential (localizedRotation δ f) (straightenedBoundary
+   r x)) (F x) from (u.triangular_interpolation t).framedCircle
  by_cases m : x ∈ lowerArc r δ
- · erw [differential_congrNear (localizedRotation_at f (show straightenedBoundary r x ∈ ball 0 δ from m)),←a _ m]
+ · erw [differential_congrNear (localizedRotation_at f (show straightenedBoundary r x ∈ ball 0 δ
+   from m)),←a _ m]
    exact rotateNormal_triangularDifferential _ h.1
  erw [differential_congrNear (rotation_eq_id_near_exterior h (y _) m), e _ m]
  exact ⟨fun _ => by simp[differentialProc]; erw [tangentProjection_eq_id]; rfl,
@@ -100,4 +104,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

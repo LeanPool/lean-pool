@@ -7,15 +7,14 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.MoveFiniteSet
 
-namespace OAI
+/-! Matching the two points at each slit with the preimages of actual double points. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Matching the two points at each slit with the preimages of actual double points. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -42,7 +41,8 @@ variable {f : modelSphere → complexTwoSpace} {w v : complexTwoSpace}
 lemma ImmersionWithDoublePoints.finite_doublePoints (h : ImmersionWithDoublePoints f) :
     (doublePoints f).Finite := by
  have c := transverseAt_self_finite isCompact_univ (fun x _ => h.immersionAt x)
-   (fun x _ y _ n e => ⟨by rw[localDim_modelSphere, localDim_modelSphere, localDim_complexTwoSpace], (h.transversePairs x y n e).2.1⟩)
+   (fun x _ y _ n e => ⟨by rw[localDim_modelSphere, localDim_modelSphere,
+     localDim_complexTwoSpace], (h.transversePairs x y n e).2.1⟩)
  refine (c.image (f ∘ Prod.fst)).subset ?_
  rintro _ ⟨x, y, n, rfl, u⟩
  exact ⟨(x, y), ⟨⟨trivial, trivial⟩, n, u.symm⟩, rfl⟩
@@ -74,7 +74,8 @@ lemma SlitCompactification.slitEndpoints_injOn (l : SlitCompactification) (C : H
  rintro ⟨p, b⟩ ⟨i,-⟩ ⟨q, a⟩ ⟨j,-⟩ e
  cases C.disjoint.elim i j (fun h => by
     have := disjoint_image_of_injective splitSphere.stereographic_inj h
-    exact disjoint_left.mp this (l.slitEndpoint_mem_doubleDisk b) (e.symm ▸ l.slitEndpoint_mem_doubleDisk a))
+    exact disjoint_left.mp this (l.slitEndpoint_mem_doubleDisk b) (e.symm ▸
+      l.slitEndpoint_mem_doubleDisk a))
  cases injective_choosePair (l.distinct_chart_centers p) e
  rfl
 
@@ -93,7 +94,9 @@ lemma ImmersionWithDoublePoints.enumerate_doublePoint_fiber (h : ImmersionWithDo
   exact ⟨false, rfl⟩
 
 /-- Resolution indices. -/
-structure MatchedSites (f:modelSphere→complexTwoSpace)(l:SlitCompactification)(C:HandleSites)(k:ScaledDisk→complexTwoSpace)(e:modelSphere≃ₜmodelSphere):Prop where
+structure MatchedSites
+  (f : modelSphere → complexTwoSpace) (l : SlitCompactification) (C : HandleSites)
+  (k : ScaledDisk → complexTwoSpace) (e : modelSphere ≃ₜ modelSphere) : Prop where
    isotopy : IsAmbientIsotopyEnd e openHemisphere
    bijOn : BijOn k C.sites (doublePoints f)
    endpointMatching : ∀ p ∈ C.sites,∀ b, f (e (l.slitEndpoints (p, b))) = k p
@@ -111,7 +114,8 @@ lemma ImmersionWithDoublePoints.exists_matchedSites (h : ImmersionWithDoublePoin
     have a := d.mapsTo i
     cases d.injOn i j ((n _ a b).2.symm.trans ((congrArg f s).trans (n _ (d.mapsTo j) t).2))
     exact Prod.ext rfl (m _ a s)
- obtain ⟨e, t, o⟩ := ambientIsotopy_finite localDim_modelSphere le_rfl isOpen_hemisphere preconnected_hemisphere
+ obtain ⟨e, t, o⟩ := ambientIsotopy_finite localDim_modelSphere le_rfl isOpen_hemisphere
+   preconnected_hemisphere
     (C.finite.prod finite_univ) (l.slitEndpoints_mapsTo C)
     (fun w x => (n _ (d.mapsTo x.1) w.2).1) (l.slitEndpoints_injOn C) y
  refine ⟨_, _, _, t, d, fun p i b =>
@@ -120,7 +124,8 @@ lemma ImmersionWithDoublePoints.exists_matchedSites (h : ImmersionWithDoublePoin
  obtain ⟨b, z⟩ := g _ (d.mapsTo i) x w
  exact ⟨b, (o _ ⟨i, trivial⟩).trans z⟩
 
-variable {l:SlitCompactification}{C:HandleSites}{k:ScaledDisk→complexTwoSpace}{e:modelSphere≃ₜmodelSphere}{U:Set complexTwoSpace}
+variable {l : SlitCompactification} {C : HandleSites} {k : ScaledDisk → complexTwoSpace}
+  {e : modelSphere ≃ₜ modelSphere} {U : Set complexTwoSpace}
 
 namespace MatchedSites
 variable (a : MatchedSites f l C k e)
@@ -133,12 +138,15 @@ lemma cylinder_resolution_coordinates (h : ImmersionWithDoublePoints f) (p : Sca
       (f ∘ e ∘ l.gluedMap C) (C.cylinderMap p (u, s)) = g (resolutionCylinder 0 (u, s)) := by
  obtain ⟨w, r, v, d⟩ :=
    (h.transversePairs (e (l.positiveChart p 0)) (e (l.negativeChart p 0))
-    (fun s => l.distinct_chart_centers p (e.injective s)) ((a.endpointMatching p i true).trans (a.endpointMatching p i false).symm)).2.1.exists_product_chart
+    (fun s => l.distinct_chart_centers p (e.injective s)) ((a.endpointMatching p i true).trans
+      (a.endpointMatching p i false).symm)).2.1.exists_product_chart
      (by rw[localDim_modelSphere, localDim_modelSphere, localDim_complexTwoSpace])
  let b := Prod.map (⇑e ∘ l.positiveChart p) (⇑e ∘ l.negativeChart p)
- have g : LocalDiffeoAt b 0 := LocalDiffeoAt.prodMap ((l.positiveChart_localDiffeoAt _).join (a.isotopy.diffeo.localDiffeoAt _))
+ have g : LocalDiffeoAt b 0 := LocalDiffeoAt.prodMap ((l.positiveChart_localDiffeoAt _).join
+   (a.isotopy.diffeo.localDiffeoAt _))
      ((l.negativeChart_localDiffeoAt _).join (a.isotopy.diffeo.localDiffeoAt _))
- refine ⟨w ∘ b ∘ diagonalCoordinates, (diagonalCoordinates_localDiffeoAt 0).join (h := w ∘ b) ?_,?_,?_⟩
+ refine ⟨w ∘ b ∘ diagonalCoordinates, (diagonalCoordinates_localDiffeoAt 0).join (h :=
+   w ∘ b) ?_,?_,?_⟩
  · rw [diagonalCoordinates_zero]; exact g.join r
  · rw[comp_apply, comp_apply, diagonalCoordinates_zero]
    exact (v _).trans (a.endpointMatching p i true)
@@ -160,7 +168,8 @@ lemma avoids_doublePoints_off_slits {z : C.ambientSurface} (n : z ∉ C.slits) {
 lemma embeddingOn_compl_slits (h : ImmersionWithDoublePoints f) : EmbeddingOn
     (f ∘ e ∘ l.gluedMap C) C.slitsᶜ := by
  refine ⟨fun x j => ImmersionAt.join
-    (((l.diffeoOn C).localDiffeoAt _ j).join (a.isotopy.diffeo.localDiffeoAt _)).toImmersionAt (h.immersionAt _),?_⟩
+    (((l.diffeoOn C).localDiffeoAt _ j).join (a.isotopy.diffeo.localDiffeoAt _)).toImmersionAt
+      (h.immersionAt _),?_⟩
  intro x i y u w
  by_contra n
  have d : f (e (l.gluedMap C x)) ∈ doublePoints f :=
@@ -177,13 +186,16 @@ lemma exists_slitEmbedding (h : ImmersionWithDoublePoints f)
    fun p i => by rw [r p i]; exact b _ (a.bijOn.mapsTo i), t⟩
 end MatchedSites
 
-structure EmbeddedCaps (f : modelSphere → complexTwoSpace) (U : Set complexTwoSpace) {C : HandleSites}
+structure EmbeddedCaps (f : modelSphere → complexTwoSpace) (U : Set complexTwoSpace) {C
+  : HandleSites}
     (g : C.ambientSurface → complexTwoSpace) (d : ScaledDisk → ℂ → complexTwoSpace) : Prop where
  surfaceEmbedding : EmbeddingOn g univ
  capEmbeddings : ∀ p ∈ C.sites, EmbeddingOn (d p) closedUnitDisk
  disjointCaps : C.sites.PairwiseDisjoint (fun p => d p '' closedUnitDisk)
- intersections : ∀ p ∈ C.sites,∀ x,∀ z ∈ closedUnitDisk, g x = d p z →∃ u : unitCircle, x = C.generatingCircle p .first u ∧ z = u.val
- framedCaps : ∀ p ∈ C.sites,∃ j : C.ambientSurface× ℂ → complexTwoSpace, (∀ u, ThickeningAt j g (C.generatingCircle p .first u)) ∧
+ intersections : ∀ p ∈ C.sites,∀ x,∀ z ∈ closedUnitDisk, g x = d p z →∃ u : unitCircle, x
+   = C.generatingCircle p .first u ∧ z = u.val
+ framedCaps : ∀ p ∈ C.sites,∃ j : C.ambientSurface× ℂ → complexTwoSpace, (∀ u,
+   ThickeningAt j g (C.generatingCircle p .first u)) ∧
        ∀ z : ℂ, j (C.generatingCircle p .first (radialDirection z), ↑(1-‖z‖)) = d p z
  exterior_eq : g ∘ C.sphereInclusion=ᶠ[𝓝ˢ openHemisphereᶜ] f
  interiorSubset : MapsTo g C.interior U
@@ -196,14 +208,16 @@ lemma HandleSites.hemisphere_compl_subset_source (C : HandleSites) :
 
    rintro ⟨x, i, rfl⟩
    have y : x ∈ (ball 0 1)ᶜ := fun e => h (mem_image_of_mem _ e)
-   exact i (C.puncturedPlane_subset_chart ((mem_of_mem_nhds (nhds_le_nhdsSet y C.puncturedPlane_mem_nhds_exterior))))
+   exact i (C.puncturedPlane_subset_chart ((mem_of_mem_nhds (nhds_le_nhdsSet y
+     C.puncturedPlane_mem_nhds_exterior))))
 
 lemma HandleSites.sphereInclusion_avoids_interior (C : HandleSites) :
     MapsTo C.sphereInclusion openHemisphereᶜ C.interiorᶜ := by
    rintro w h ⟨a, n⟩
    have i := C.hemisphere_compl_subset_source h
    rcases C.mem_surface_iff.mp a with ⟨x, b, e⟩|⟨p, s, t, d, e⟩
-   · cases C.diffeoOn_sphereInclusion.injOn i (C.sphereChartSource_stereographic.mpr (C.puncturedDisk_subset_chart b)) e.symm
+   · cases C.diffeoOn_sphereInclusion.injOn i (C.sphereChartSource_stereographic.mpr
+     (C.puncturedDisk_subset_chart b)) e.symm
      exact h (mem_image_of_mem _ (mem_ball_zero_iff.mpr
        ((C.planeInclusion_mem_interior_iff (C.puncturedDisk_subset_chart b)).mp ⟨a, n⟩)))
    obtain ⟨x, u, rfl, _⟩ := C.exists_seam_parametrization s i (puncturedTorus_subset_chart d)
@@ -216,14 +230,16 @@ lemma EmbeddedResolution.embeddedCaps_of_resolution
     (s : EmbeddedResolution (f ∘ e ∘ l.gluedMap C) U g d)
     (r : IsAmbientIsotopyEnd e openHemisphere) (i : MapsTo f openHemisphere U) :
     EmbeddedCaps f U g d := by
- refine ⟨s.surfaceEmbedding, s.capEmbeddings, s.disjointCaps, s.intersections, s.framedCaps,?_,?_, s.caps_mapTo⟩
+ refine ⟨s.surfaceEmbedding, s.capEmbeddings, s.disjointCaps, s.intersections,
+   s.framedCaps,?_,?_, s.caps_mapTo⟩
  · rw [Filter.EventuallyEq]
    apply eventually_nhdsSet_iff_forall.mpr
    intro x h
    have m := C.hemisphere_compl_subset_source h
    filter_upwards [r.germ.filter_mono (nhds_le_nhdsSet h),
       C.open_sphereChartSource.eventually_mem m,
-      (C.diffeoOn_sphereInclusion.smoothAt x m).continuousAt.eventually (s.agreesOutside _ (C.sphereInclusion_avoids_interior h))] with y a b c
+      (C.diffeoOn_sphereInclusion.smoothAt x m).continuousAt.eventually (s.agreesOutside _
+        (C.sphereInclusion_avoids_interior h))] with y a b c
    exact c.trans (by simp [l.from_sphereInclusion b]; exact congrArg f a)
  intro x h
  rcases s.containment x h with a|⟨w, m⟩
@@ -248,4 +264,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

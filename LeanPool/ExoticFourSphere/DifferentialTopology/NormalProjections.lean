@@ -8,16 +8,15 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Thickenings
 public import LeanPool.ExoticFourSphere.DifferentialTopology.ProjectionTransport
 
-namespace OAI
+/-! Normal projection families for immersions. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Normal projection families for immersions. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -104,20 +103,26 @@ lemma normalProjection_leftInverses
     (a:ImmersionAt f x){m:Ambient Y→L[ℝ] Ambient X}(e:m∈leftInverses f x):
     NormalProjection (normalProjection f x m) f x := by
 
- have g (v) : normalProjection f x m v = tangentProjection (f x) v-differential f x (m (tangentProjection (f x) v)) := rfl
- exact ⟨a, (fun v => by rw[g, a.smoothAt.project_differential, e v, a.smoothAt.differential_project, sub_self]),
-   fun v => by rw [g, g v, tangentProjection_tangentProjection], fun v => ⟨m (tangentProjection (f x) v), by rw[g, add_sub_cancel]⟩⟩
+ have g (v) : normalProjection f x m v = tangentProjection (f x) v-differential f x (m
+   (tangentProjection (f x) v)) := rfl
+ exact ⟨a, (fun v => by rw[g, a.smoothAt.project_differential, e v,
+   a.smoothAt.differential_project, sub_self]),
+   fun v => by rw [g, g v, tangentProjection_tangentProjection], fun v =>
+     ⟨m (tangentProjection (f x) v), by rw[g, add_sub_cancel]⟩⟩
 
 variable {K : Set X}
 
 lemma normalProjection_over (k : IsCompact K)
-    (a:∀x∈K, ImmersionAt f x): ∃m:X→Ambient Y→L[ℝ]Ambient Y,∀x∈K, SmoothAt m x∧NormalProjection (m x) f x:=by
- obtain ⟨h, s, e⟩ := exists_smooth_selection k (P := fun x => leftInverses f x) (fun _ _ => convex_leftInverses) (by
+    (a:∀x∈K, ImmersionAt f x): ∃m:X→Ambient Y→L[ℝ]Ambient Y,∀x∈K,
+      SmoothAt m x∧NormalProjection (m x) f x:=by
+ obtain ⟨h, s, e⟩ := exists_smooth_selection k (P := fun x => leftInverses f x) (fun _ _ =>
+   convex_leftInverses) (by
    intro x i
    obtain ⟨g, d⟩ := (a x i).exists_leftInverseGerm
    exact ⟨differential g ∘ f, d.smoothAt.thenComp d.inverseSmoothAt.differential_smooth,
       (d.near.mono fun _ c => c.differential_comp_eq).filter_mono nhdsWithin_le_nhds⟩)
- refine ⟨fun x => normalProjection f x (h x), fun x i => ⟨?_, normalProjection_leftInverses (a x i) (e x i)⟩⟩
+ refine ⟨fun x => normalProjection f x (h x), fun x i => ⟨?_, normalProjection_leftInverses (a x
+   i) (e x i)⟩⟩
  have t := (a _ i).smoothAt
  have u := s x
  unfold normalProjection tangentProjection
@@ -132,7 +137,8 @@ def ambientExtension (f:X→Y)(n:X→E→L[ℝ] Ambient Y)(v:X×E):Ambient Y:=
 def normalExtension (f:X→Y)(n:X→E→L[ℝ] Ambient Y)(v:X×E):Y:=
  retract (h := ⟨f v.1⟩) (ambientExtension f n v)
 omit [TopologicalSpace X] [SmoothRetract X] [FiniteDimensional ℝ E] in
-@[simp] lemma normalExtension_zero (f:X→Y)(n:X→E→L[ℝ] Ambient Y)(x:X): normalExtension f n (x,0)=f x:= by simp [normalExtension,ambientExtension]
+@[simp] lemma normalExtension_zero (f:X→Y)(n:X→E→L[ℝ] Ambient Y)(x:X): normalExtension f n
+  (x,0)=f x:= by simp [normalExtension,ambientExtension]
 
 variable {n:X→E→L[ℝ]Ambient Y}
 
@@ -153,13 +159,16 @@ lemma verticalDifferential_normalExtension (f:X→Y)(n:X→E→L[ℝ] Ambient Y)
 
 lemma NormalProjection.thickening_normalExtension {M:Ambient Y→L[ℝ] Ambient Y}
     (a:NormalProjection M f x)
-    (m : SmoothAt n x) (s : localDim x+finrank ℝ E = localDim (f x)) (w : InjectiveAfterProjection M (n x)) :
+    (m : SmoothAt n x) (s : localDim x+finrank ℝ E = localDim (f x)) (w
+      : InjectiveAfterProjection M (n x)) :
     ThickeningAt (DifferentialTopology.normalExtension f n) f x := by
  have z := a.immersionAt.smoothAt.normalExtension m
- refine ⟨ImmersionAt.localDiffeoAt_of_dim_eq ⟨z,?_⟩ (by rw[localDim_split, localDim_eq_finrank, normalExtension_zero]; exact s),
+ refine ⟨ImmersionAt.localDiffeoAt_of_dim_eq ⟨z,?_⟩ (by rw[localDim_split, localDim_eq_finrank,
+   normalExtension_zero]; exact s),
              Filter.Eventually.of_forall (normalExtension_zero f n)⟩
  intro v d e
- rw[differential_apply_sum z, show (fun u : X => DifferentialTopology.normalExtension f n (u, 0)) = f from funext (normalExtension_zero f n),
+ rw[differential_apply_sum z, show (fun u : X => DifferentialTopology.normalExtension f n (u,
+   0)) = f from funext (normalExtension_zero f n),
     ←verticalDifferential, verticalDifferential_normalExtension] at e
  have q := congrArg M e
  rw[map_add, map_zero, a.annihilatesDifferential, a.factorsThroughTangent, zero_add] at q
@@ -203,4 +212,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

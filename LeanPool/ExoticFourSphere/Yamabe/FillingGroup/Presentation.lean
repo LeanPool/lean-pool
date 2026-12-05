@@ -7,10 +7,6 @@ module
 
 public import Mathlib.GroupTheory.PresentedGroup
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # Group presentation of the two-torus filling
 
@@ -19,6 +15,10 @@ the arc and corner relations for (p,s,t,u) = (3,4,0,0). Capital letters
 in relator names denote inverses. No identification of any manifold’s
 fundamental group is made here.
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
 
 namespace Yamabe.FillingGroup
 
@@ -113,12 +113,15 @@ def word (φ : Generator → G) (r : Relator) : G :=
 
 /-- Allows additional relations, as needed when the group maps onto a fundamental group. -/
 structure Presentation (G : Type*) [Group G] where
+  /-- Gen of `Presentation`, of type `Generator → G`. -/
   gen : Generator → G
   kills : ∀ r, word gen r = 1
   generates : Subgroup.closure (Set.range gen) = ⊤
 
+/-- The range given by `Set.range (word FreeGroup.of)`. -/
 def relators : Set (FreeGroup Generator) := Set.range (word FreeGroup.of)
 
+/-- Abbreviation for `PresentedGroup relators`. -/
 abbrev Presented := PresentedGroup relators
 
 theorem map_word {K : Type*} [Group K] (ψ : G →* K) (φ : Generator → G) (r : Relator) :
@@ -137,4 +140,4 @@ end Yamabe.FillingGroup
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -10,14 +10,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Localization.SignDef
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.TransitionEstimate
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Christoffel
 
-namespace OAI
-
 /-!
 The geometric assumptions control the mass of the calibrated region and the errors introduced
 by the cutoffs.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -84,4 +82,4 @@ end Yamabe.Localization
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -10,11 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.ManifoldOrientation
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.ProductOrientation
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-namespace OAI
-
 /-!
 # Signs for maps of oriented vector spaces
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -26,7 +26,8 @@ namespace Yamabe.Fredholm.LinearOrientation
 variable {E F G H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
   [NormedAddCommGroup H] [NormedSpace ℝ H]
-  {o : LinearOrientation E} {p : LinearOrientation F} {q : LinearOrientation G} {r : LinearOrientation H}
+  {o : LinearOrientation E} {p : LinearOrientation F} {q : LinearOrientation G} {r
+    : LinearOrientation H}
   {A : E →L[ℝ] F} {B : F →L[ℝ] G} {n : ℕ}
 
 theorem det_ne_zero_iff_bijective [FiniteDimensional ℝ E] {A : E →L[ℝ] E} :
@@ -163,7 +164,8 @@ theorem sgn_injective (he : Bijective e) {o' : LinearOrientation E} :
   rw [sdiv_comm _ o, sdiv_comm _ o']
   constructor
   · intro h
-    have h' : o /ₛ cmap e (standard n) = o' /ₛ cmap e (standard n) := Units.ext (Int.cast_injective h)
+    have h' : o /ₛ cmap e (standard n) = o' /ₛ cmap e (standard n) :=
+      Units.ext (Int.cast_injective h)
     simpa using congrArg (· • cmap e (standard n)) h'
   · intro h; rw [h]
 
@@ -221,4 +223,4 @@ end Yamabe.Fredholm.LinearOrientation
 
 end
 
-end OAI
+end ExoticFourSphere

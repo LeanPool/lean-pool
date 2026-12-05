@@ -10,8 +10,6 @@ public import Mathlib.Topology.Homotopy.Equiv
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.AugmentedSingular.EulerFactors
 import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 
-namespace OAI
-
 /-!
 # The Euler valuation agrees with singular homology on a compact space
 
@@ -19,7 +17,7 @@ Computes χ of one disk attachment via Mayer–Vietoris on the open cell and
 the punctured space. Uses the Euler characteristic of singular chains.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 
@@ -291,9 +289,11 @@ private lemma attach [FiniteDimensional ℝ E] (f : E ≃ₜ s)
     fun z => and_congr (hA z) Iff.rfl
   rw [show (-1) ^ Module.finrank ℝ E + v = 1 + v - (1 - (-1) ^ Module.finrank ℝ E) by ring]
   refine HasEulerCharacteristic.open_cover (A := A) (B := B) ?_
-    (HasEulerCharacteristic.homeomorph (nest subset_union_left hA) (HasEulerCharacteristic.homeomorph f .contractible))
+    (HasEulerCharacteristic.homeomorph (nest subset_union_left hA)
+      (HasEulerCharacteristic.homeomorph f .contractible))
     (HasEulerCharacteristic.homeomorph (nest sdiff_subset hB) h)
-    (HasEulerCharacteristic.homeomorph (nest (sdiff_subset.trans subset_union_left) hI) (puncture f hx).characteristic)
+    (HasEulerCharacteristic.homeomorph (nest (sdiff_subset.trans subset_union_left) hI)
+      (puncture f hx).characteristic)
   have oA : IsOpen A := ha.isOpen_compl.preimage continuous_subtype_val
   have oB : IsOpen B := isClosed_singleton.isOpen_compl.preimage continuous_subtype_val
   rw [oA.interior_eq, oB.interior_eq]
@@ -342,4 +342,4 @@ end Yamabe.Surgery.EulerCharacteristic
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -11,11 +11,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.RoundSphere.RoundGeometry
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Combined
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MeasuredManifold
 
-namespace OAI
-
-set_option autoImplicit false
-
 /-! Canonical bundles with prescribed clutch on the sphere. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -65,4 +63,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

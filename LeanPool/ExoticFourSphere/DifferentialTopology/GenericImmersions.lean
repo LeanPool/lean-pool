@@ -9,19 +9,19 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.SmoothPerturbations
 
 /-! Sard's theorem gives generic parameters for which the perturbed map is immersive. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
 variable {X Y Z S E F : Type}
- [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y] [TopologicalSpace Z] [SmoothRetract Z]
+ [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y] [TopologicalSpace
+   Z] [SmoothRetract Z]
  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -76,13 +76,15 @@ lemma generic_local_injectivity (R:E→L[ℝ]Ambient X)(v:E)
       show differential (M ∘ L) s z = w
       rw [differential_apply_comp j (SmoothAt.lin M _), differential_apply_lin, q]
       exact K
-   have U := ((continuousAt_snd (p := (s, x, v))).eventually (eventually_dimension_eq _)).and (A.eventually.and (T.near A))
+   have U := ((continuousAt_snd (p := (s, x, v))).eventually (eventually_dimension_eq _)).and
+     (A.eventually.and (T.near A))
    refine ⟨_, U, (generic_regular_slices G).mono ?_⟩
    rintro t h y w ⟨u, j, k⟩ o
    have l : localDim (y, w) ≤ finrank ℝ F := u.trans_le r
    have Z : G (t, y, w) = 0 := by dsimp only [G]; rw[o, map_zero]
    have e := h _ l Z j k
-   exact SurjectiveDifferential.injective_of_dim_le (g := fun x => M.comp ((differential (perturbedMap f n b t) x).comp R)) j.right e l Z
+   exact SurjectiveDifferential.injective_of_dim_le (g := fun x =>
+     M.comp ((differential (perturbedMap f n b t) x).comp R)) j.right e l Z
 
 /-- Generic injectivity along a prescribed subspace of perturbation directions. -/
 lemma generic_injectivity_on_subspace (f:X→Y)(d:PerturbationFamily n)(b:X→ℝ)(R:E→L[ℝ]Ambient X):
@@ -93,11 +95,13 @@ lemma generic_injectivity_on_subspace (f:X→Y)(d:PerturbationFamily n)(b:X→�
 
  let B := {z : S×X×E|RegularPerturbation f n b z.1 z.2.1 ∧ b z.2.1 ≠ 0 ∧
         localDim (z.2) ≤ localDim (perturbedMap f n b z.1 z.2.1) ∧
-        differential (perturbedMap f n b z.1) z.2.1 (R z.2.2) = 0 ∧ tangentProjection z.2.1 (R z.2.2) ≠ 0}
+        differential (perturbedMap f n b z.1) z.2.1 (R z.2.2) = 0 ∧
+          tangentProjection z.2.1 (R z.2.2) ≠ 0}
  have h := genericParameters_avoid B (by
    rintro ⟨s, x, v⟩ ⟨p, l, r, _, e⟩
    let M := projectTangent (perturbedMap f n b s x)
-   obtain ⟨V, a, c⟩ := generic_local_injectivity R v p d l r e M (fun w => ⟨w, w.property, Subtype.ext (tangentSpace_eq.mp w.property)⟩)
+   obtain ⟨V, a, c⟩ := generic_local_injectivity R v p d l r e M (fun w => ⟨w, w.property,
+     Subtype.ext (tangentSpace_eq.mp w.property)⟩)
    refine ⟨B ∩ V, inter_mem_nhdsWithin _ a, c.mono ?_⟩
    rintro t h ⟨y, w⟩ ⟨⟨_, _, _, o, m⟩, k⟩
    have := h _ _ k o
@@ -112,12 +116,15 @@ lemma spansTangent_near {x:X}(a:SpansTangent x R):∀ᶠy in 𝓝 x,SpansTangent
  have : Nonempty X := ⟨x⟩
  let f (u : X×E) : X := retract (embed u.1+R u.2)
  have h (y : X) : SmoothAt f (y, 0) := by
-    exact (show SmoothAt (fun u => embed u.1+R u.2) (y, 0) from by fun_prop).thenComp (by simpa using SmoothAt.smooth_retract y)
+    exact (show SmoothAt (fun u => embed u.1+R u.2) (y, 0) from by fun_prop).thenComp (by simpa
+      using SmoothAt.smooth_retract y)
  have t (y : X) : SurjectiveDifferential (fun w => f (y, w)) 0 ↔ SpansTangent y R := by
     have g (v : E) : differential (fun w => f (y, w)) 0 v = tangentProjection y (R v) := by
-       have b : SmoothAt (retract (X := X)) (embed y+R 0) := by simpa using SmoothAt.smooth_retract y
+       have b : SmoothAt (retract (X := X)) (embed y+R 0) := by simpa using
+         SmoothAt.smooth_retract y
        have i : SmoothAt (fun (w : E) => embed y+R w) 0 := by fun_prop
-       rw [show (fun w => f (y, w)) = retract ∘ (fun w => embed y+R w) from rfl, differential_apply_comp i b]
+       rw [show (fun w => f (y, w)) = retract ∘ (fun w => embed y+R w) from rfl,
+         differential_apply_comp i b]
        simp [differentialProc, d_retract]
     show (∀ w ∈ tangentSpace (f (y, 0)), ∃ v, _) ↔ _
     simp only [SpansTangent, g, show f (y, 0) = y by simp[f]]
@@ -133,7 +140,8 @@ lemma genericParameters_immersionAt (f : X → Y) (d : PerturbationFamily n) (b 
  rintro ⟨t, x⟩
  let R:tangentSpace x→L[ℝ] Ambient X :=(tangentSpace x).subtypeL
  have T : SpansTangent x R := fun v h => ⟨⟨v, h⟩, tangentSpace_eq.mp h⟩
- refine ⟨_, continuousAt_snd.eventually ((spansTangent_near T).and (eventually_dimension_eq x)), (generic_injectivity_on_subspace f d b R).mono ?_⟩
+ refine ⟨_, continuousAt_snd.eventually ((spansTangent_near T).and (eventually_dimension_eq x)),
+   (generic_injectivity_on_subspace f d b R).mono ?_⟩
  rintro s A y ⟨T, Z⟩ u i j
  refine ⟨u.smooth_perturbedMap,?_⟩
  intro v h k
@@ -154,14 +162,17 @@ lemma genericParameters_track_immersionAt
  let R:tangentSpace x→L[ℝ] Ambient X :=(tangentSpace x).subtypeL
  let M:tangentSpace x→L[ℝ] Ambient (Z×X):= (0:tangentSpace x→L[ℝ]Ambient Z).prod R
  have T : SpansTangent x R := fun v h => ⟨⟨v, h⟩, tangentSpace_eq.mp h⟩
- refine ⟨_, continuousAt_snd.snd.eventually ((spansTangent_near T).and (eventually_dimension_eq x)), (generic_injectivity_on_subspace f d b M).mono ?_⟩
+ refine ⟨_, continuousAt_snd.snd.eventually ((spansTangent_near T).and (eventually_dimension_eq
+   x)), (generic_injectivity_on_subspace f d b M).mono ?_⟩
  rintro s A ⟨z, y⟩ ⟨T, Z⟩ u i j
  refine ImmersionAt.track ?_ u.smooth_perturbedMap
  refine ⟨u.smooth_perturbedMap.right,?_⟩
  intro v h k
  obtain ⟨w, c⟩ := T v h
- rw[←c, u.smooth_perturbedMap.right.differential_project, differential_apply_right u.smooth_perturbedMap] at k
- have l : localDim (z, y) + finrank ℝ (tangentSpace x) ≤ localDim (perturbedMap f n b s (z, y)) := by
+ rw[←c, u.smooth_perturbedMap.right.differential_project, differential_apply_right
+   u.smooth_perturbedMap] at k
+ have l : localDim (z, y) + finrank ℝ (tangentSpace x) ≤ localDim (perturbedMap f n b s (z, y))
+   := by
     rw [Z] at i; exact i
  rw [←c]
  have h := A _ _ u j l k
@@ -174,4 +185,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -11,11 +11,10 @@ import Mathlib.Analysis.Calculus.Deriv.Star
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.SpecialFunctions.Exponential
 
-namespace OAI
-
 /-! Spin connection normalization. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.Monopole.SO4
 open Manifolds
@@ -69,7 +68,8 @@ lemma negative_sum (X : Lie SO4) :
     rw [Quaternion.self_mul_star, Quaternion.normSq_eq_norm_mul_self]; simp
   simp only [quat_gl_dLie, star_sub, star_mul, ImaginaryQuaternion.star_quat, mul_sub, ← mul_assoc,
     hu, one_mul, mul_neg, neg_mul, Finset.sum_sub_distrib, Finset.sum_neg_distrib,
-    Spin4.sum_mul_mul_star, ImaginaryQuaternion.quat_re, mul_zero, Quaternion.coe_zero, neg_zero, sub_zero,
+    Spin4.sum_mul_mul_star, ImaginaryQuaternion.quat_re, mul_zero, Quaternion.coe_zero,
+      neg_zero, sub_zero,
     Finset.sum_const, Finset.card_univ, Fintype.card_fin]
   rw [← Nat.cast_smul_eq_nsmul ℝ]
   module
@@ -102,11 +102,13 @@ lemma injective_gl_dLie : Function.Injective D := by
 
 /-- Lie element rotating a plane. -/
 def planeGen (x y : E4) : Lie SO4 :=
-  (1/2:ℝ) • ((ImaginaryQuaternion.im (star (Q y) * Q x), ImaginaryQuaternion.im (Q y * star (Q x))) : ImaginaryQuaternion × ImaginaryQuaternion)
+  (1/2:ℝ) • ((ImaginaryQuaternion.im (star (Q y) * Q x), ImaginaryQuaternion.im (Q y
+    * star (Q x))) : ImaginaryQuaternion × ImaginaryQuaternion)
 
 private lemma trace_pair (x y : E4) :
     Q y * star (Q x) + Q x * star (Q y) = ((2 * ⟪x,y⟫ : ℝ) : ℍ) := by
-  rw [← E4.quat.inner_map_map, Quaternion.inner_def, ← Quaternion.star_add_self', star_mul, star_star]
+  rw [← E4.quat.inner_map_map, Quaternion.inner_def, ← Quaternion.star_add_self', star_mul,
+    star_star]
 
 private lemma trace_pair' (x y : E4) :
     star (Q x) * Q y + star (Q y) * Q x = ((2 * ⟪x,y⟫ : ℝ) : ℍ) := by
@@ -151,4 +153,4 @@ end Yamabe.Monopole.SO4
 
 end
 
-end OAI
+end ExoticFourSphere

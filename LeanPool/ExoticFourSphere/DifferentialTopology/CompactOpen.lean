@@ -9,14 +9,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Embeddings
 
 /-! Neighborhoods of a map for the compact-open topology on a subset. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -25,13 +24,14 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
  {K L : Set X} {p : S → X → Prop}
 
 /-- Uniform validity on a compact set for parameters in an arbitrary filter. -/
-lemma _root_.OAI.DifferentialTopology.eventually_forall_of_prod_nhdsWithin
+lemma _root_.ExoticFourSphere.DifferentialTopology.eventually_forall_of_prod_nhdsWithin
     (k : IsCompact K)
     (a:∀x∈K, ∀ᶠ z in m ×ˢ (𝓝[K] x), p z.1 z.2) :
     ∀ᶠ t in m, ∀x∈K, p t x:=by
  choose P i Q h v using fun x u => eventually_prod_iff.mp (a x u)
  obtain ⟨A, d⟩ := k.elim_nhdsWithin_subcover' (fun x u => {y|Q x u y}) h
- filter_upwards[(eventually_all_finset A (p := fun b => P b.val b.prop)).2 (fun b _ => i b.val b.prop)]
+ filter_upwards[(eventually_all_finset A (p := fun b => P b.val b.prop)).2 (fun b _ =>
+   i b.val b.prop)]
       with t e
  intro x w
  obtain ⟨b, r, m⟩ := mem_iUnion₂.mp (d w)
@@ -40,7 +40,7 @@ lemma _root_.OAI.DifferentialTopology.eventually_forall_of_prod_nhdsWithin
 variable {q : Y → X → Prop} {y : Y}
 
 /-- Slice consequence of compactness. -/
-lemma _root_.OAI.DifferentialTopology.eventually_uniform_on_nhdsSet
+lemma _root_.ExoticFourSphere.DifferentialTopology.eventually_uniform_on_nhdsSet
     (k:IsCompact K)(a:∀ x∈K, ∀ᶠ z in 𝓝 (y,x), q z.1 z.2) :
     ∀ᶠ v in 𝓝 y, ∀ᶠ z in 𝓝ˢ K,q v z:=by
  have d : ∀ᶠ z in 𝓝 y ×ˢ 𝓝ˢ K,q z.1 z.2:=by
@@ -51,15 +51,18 @@ lemma _root_.OAI.DifferentialTopology.eventually_uniform_on_nhdsSet
     exact a x i
  exact d.curry
 
-lemma _root_.OAI.DifferentialTopology.eventually_uniform_on_compact
+lemma _root_.ExoticFourSphere.DifferentialTopology.eventually_uniform_on_compact
     (k:IsCompact K)(a:∀ x∈K, ∀ᶠ z in 𝓝 (y,x), q z.1 z.2) :
     ∀ᶠ v in 𝓝 y, ∀x∈K, q v x:=
  (eventually_uniform_on_nhdsSet k a).mono fun _ h => h.self_of_nhdsSet
 
-lemma _root_.OAI.DifferentialTopology.exists_compact_nhdsSet_forall [LocallyCompactSpace X] [RegularSpace X]
+lemma _root_.ExoticFourSphere.DifferentialTopology.exists_compact_nhdsSet_forall
+  [LocallyCompactSpace X]
+  [RegularSpace X]
     {p:X→Prop} (k:IsCompact K)(a:∀x∈K,∀ᶠ y in 𝓝 x, p y) :
     ∃L, IsCompact L ∧ L∈𝓝ˢ K ∧ ∀x∈L, p x:=by
- obtain ⟨L, ⟨h, w, _⟩, u⟩ := k.nhdsSet_basis_isCompact_isClosed.mem_iff.mp (eventually_nhdsSet_iff_forall.mpr a)
+ obtain ⟨L, ⟨h, w, _⟩, u⟩ := k.nhdsSet_basis_isCompact_isClosed.mem_iff.mp
+   (eventually_nhdsSet_iff_forall.mpr a)
  exact ⟨L, w, h, u⟩
 
 omit [TopologicalSpace Y] in
@@ -101,7 +104,8 @@ lemma compactOpenNhds_open {C : Set X} {V : Set Y}
     (k : IsCompact C) (q : C ⊆ K) (o : IsOpen V) (m : MapsTo f C V) :
     ∀ᶠ g in compactOpenNhds K f, MapsTo g C V:=
  let _ := generateFrom (compactOpenSubbasis K Y)
- (isOpen_generateFrom_of_mem (g := compactOpenSubbasis K Y) (s := {f|MapsTo f C V}) ⟨C, q, V, k, o, rfl⟩).mem_nhds m
+ (isOpen_generateFrom_of_mem (g := compactOpenSubbasis K Y) (s := {f|MapsTo f C V}) ⟨C, q, V, k,
+   o, rfl⟩).mem_nhds m
 
 lemma reach_compactOpenNhds {g : S → X → Y}
     (a :∀ x ∈ K, Tendsto (fun z : S×X => g z.1 z.2) (m ×ˢ 𝓝[K] x) (𝓝 (f x))) :
@@ -157,10 +161,11 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere
 
 namespace IsCompact
 
-export OAI.DifferentialTopology (eventually_forall_of_prod_nhdsWithin eventually_uniform_on_nhdsSet eventually_uniform_on_compact exists_compact_nhdsSet_forall)
+export ExoticFourSphere.DifferentialTopology (eventually_forall_of_prod_nhdsWithin
+  eventually_uniform_on_nhdsSet eventually_uniform_on_compact exists_compact_nhdsSet_forall)
 
 end IsCompact

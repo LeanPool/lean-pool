@@ -11,14 +11,13 @@ import LeanPool.ExoticFourSphere.Yamabe.Gauge.Conjugation
 import LeanPool.ExoticFourSphere.Yamabe.Degree.Linearization
 import LeanPool.ExoticFourSphere.Yamabe.Degree.Naturality
 
-namespace OAI
-
 /-!
 Strict isomorphisms. The positivity statement follows by moving a continuous
 orientation across the isomorphism and checking the `InvariantOrientation` square; then
 absolute degree transport follows from degree naturality.
 -/
-set_option autoImplicit false
+
+namespace ExoticFourSphere
 
 noncomputable section
 open Set Filter Function
@@ -58,14 +57,16 @@ private def inverse : EquationIso a' b' f' a b f where
     rw [e.domainEquiv.apply_symm_apply, e.map_action, e.right_inv, e.domainEquiv.apply_symm_apply]
   map_representation g' y' := by
     apply e.targetEquiv.injective
-    rw [e.targetEquiv.apply_symm_apply, e.map_representation, e.right_inv, e.targetEquiv.apply_symm_apply]
+    rw [e.targetEquiv.apply_symm_apply, e.map_representation, e.right_inv,
+      e.targetEquiv.apply_symm_apply]
   map_f x' := by
     apply e.targetEquiv.injective
     rw [e.targetEquiv.apply_symm_apply, e.map_f, e.domainEquiv.apply_symm_apply]
 
 include e
 
-omit [LieGroup G] [CompleteSpace X] [CompleteSpace Y] [LieGroup G'] [CompleteSpace X'] [CompleteSpace
+omit [LieGroup G] [CompleteSpace X] [CompleteSpace Y] [LieGroup G'] [CompleteSpace X']
+  [CompleteSpace
     Y'] in
 private lemma isolatedLocus (h : ∀ x, x ∈ K ↔ e.domainEquiv x ∈ K')
     (hK : IsolatedLocus a f K) : IsolatedLocus a' f' K' where
@@ -95,19 +96,22 @@ private lemma isolatedLocus (h : ∀ x, x ∈ K ↔ e.domainEquiv x ∈ K')
     have he : K' = e.domainEquiv '' K := by
       rw [show K = e.domainEquiv ⁻¹' K' from Set.ext h,
         image_preimage_eq K' e.domainEquiv.surjective]
-    rw [he, ← image_comp, show a'.orbitProjection ∘ e.domainEquiv = q ∘ a.orbitProjection from rfl, image_comp]
+    rw [he, ← image_comp, show a'.orbitProjection ∘ e.domainEquiv
+      = q ∘ a.orbitProjection from rfl, image_comp]
     exact hK.compact.image hq
   isolated := by
     intro x' hx'
     have hx : e.domainEquiv.symm x' ∈ K := (h _).mpr (by simpa using hx')
-    filter_upwards [e.domainEquiv.symm.continuous.continuousAt.eventually (hK.isolated _ hx)] with y' hy hy'
+    filter_upwards [e.domainEquiv.symm.continuous.continuousAt.eventually (hK.isolated _ hx)]
+      with y' hy hy'
     obtain ⟨y, rfl⟩ := e.domainEquiv.surjective y'
     rw [e.domainEquiv.symm_apply_apply] at hy
     exact (h _).mp (hy (e.targetEquiv.injective (by rw [e.map_f, map_zero, hy'])))
 
 private def linearPart : X ≃L[ℝ] X' := ChangeOfVariables.linearPart e.domainEquiv
 
-omit [LieGroup G] [CompleteSpace X] [CompleteSpace Y] [LieGroup G'] [CompleteSpace X'] [CompleteSpace
+omit [LieGroup G] [CompleteSpace X] [CompleteSpace Y] [LieGroup G'] [CompleteSpace X']
+  [CompleteSpace
     Y'] in
 private lemma linearPart_action (g : G) (x : X) : e.linearPart (a.lin g x) = a'.lin
     (e.groupHom g) (e.linearPart x) := by
@@ -129,9 +133,11 @@ private def groupEquiv : Lie G ≃L[ℝ] Lie G' :=
 
 omit [CompleteSpace X] [CompleteSpace Y] [CompleteSpace X'] [CompleteSpace Y'] in
 private lemma pairIso' {x : X} {x' : X'} (h : e.domainEquiv x = x') :
-    OperatorPair.Iso (linearization a f x) (linearization a' f' x') e.linearPart e.targetEquiv e.groupEquiv := by
+    OperatorPair.Iso (linearization a f x) (linearization a' f' x') e.linearPart e.targetEquiv
+      e.groupEquiv := by
   subst x'
-  refine ⟨?_, fun v => (fderiv_square e.domainEquiv e.targetEquiv.toContinuousAffineEquiv e.map_f x v).symm⟩
+  refine ⟨?_, fun v => (fderiv_square e.domainEquiv e.targetEquiv.toContinuousAffineEquiv
+    e.map_f x v).symm⟩
   intro u
   have hsq : ∀ v, e.domainEquiv (a.act (Lie.exp G v) x) =
       a'.act (Lie.exp G' (e.groupEquiv v)) (e.domainEquiv x) := by
@@ -164,11 +170,13 @@ private lemma isGlobal (ha' : a'.Regular) (hb' : b'.CompactDerivative)
     exact hf.index _
 
 private def move (o : OrientationField a f) : OrientationField a' f' := fun x' =>
-  OperatorPair.isoTransport (linearization a f (e.domainEquiv.symm x')) (linearization a' f' x') e.linearPart e.targetEquiv e.groupEquiv (o (e.domainEquiv.symm x'))
+  OperatorPair.isoTransport (linearization a f (e.domainEquiv.symm x')) (linearization a' f' x')
+    e.linearPart e.targetEquiv e.groupEquiv (o (e.domainEquiv.symm x'))
 
 omit [CompleteSpace X] [CompleteSpace Y] [CompleteSpace X'] [CompleteSpace Y'] in
 private lemma move_eq (o : OrientationField a f) {x : X} {x' : X'} (h : e.domainEquiv x = x') :
-    OperatorPair.isoTransport (linearization a f x) (linearization a' f' x') e.linearPart e.targetEquiv e.groupEquiv (o x) = e.move o x' := by
+    OperatorPair.isoTransport (linearization a f x) (linearization a' f' x') e.linearPart
+      e.targetEquiv e.groupEquiv (o x) = e.move o x' := by
   rw [show x = e.domainEquiv.symm x' from by rw [←h, e.domainEquiv.symm_apply_apply]]
   rfl
 
@@ -225,7 +233,8 @@ public theorem orientable_iff (hf : FredholmEquation a b f i) (hf' : FredholmEqu
     exact (positive_iff e hf hf' g).mp (h g)
   · exact fun h g => (positive_iff e hf hf' g).mpr (h _)
 
-omit [LieGroup G] [CompleteSpace X] [CompleteSpace Y] [LieGroup G'] [CompleteSpace X'] [CompleteSpace
+omit [LieGroup G] [CompleteSpace X] [CompleteSpace Y] [LieGroup G'] [CompleteSpace X']
+  [CompleteSpace
     Y'] in
 public theorem isolatedLocus_iff (h : ∀ x, x ∈ K ↔ e.domainEquiv x ∈ K') :
     IsolatedLocus a f K ↔ IsolatedLocus a' f' K' := by
@@ -276,4 +285,4 @@ end EquationIso
 end Yamabe.Degree
 
 end
-end OAI
+end ExoticFourSphere

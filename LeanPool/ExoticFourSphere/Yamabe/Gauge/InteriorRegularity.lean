@@ -15,8 +15,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevFamilies
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Thickness
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SmoothConnections
 
-namespace OAI
-
 /-!
 # Interior regularity after gauge fixing
 
@@ -31,8 +29,9 @@ This file has variants for solutions to the linearized equation, and for smoothe
 RHS on closed manifolds.
 -/
 
+namespace ExoticFourSphere
+
 public noncomputable section
-set_option autoImplicit false
 open scoped Yamabe.NormedInstances
 namespace Yamabe.Gauge.Regularity
 open Manifolds Sobolev Monopole Filter Topology
@@ -48,14 +47,16 @@ private abbrev LocalSobolev {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F
   ∀ p, Inside p → V.MixedSection ⊤ k (fun _ : ℝ => u) 0 p
 
 omit [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Fact (B.Regular ⊤)] in
+    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Fact
+      (B.Regular ⊤)] in
 /-- Smooth background terms from a valid equation. -/
 theorem solder (hq : q.RegularBackground B.rotationBundle) :
     B.rotationBundle.SmoothSolder ⊤ q.solderForm :=
   fun x => hq.solder x trivial
 
 omit [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Fact (B.Regular ⊤)] in
+    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Fact
+      (B.Regular ⊤)] in
 theorem cfam_const {T : Type} [TopologicalSpace T] [Space T]
     (hA : B.adjointGaugeBundle.SmoothConnection ⊤ A) :
     B.adjointGaugeBundle.ConnectionFamily ⊤ (fun _ : T => A) :=
@@ -66,7 +67,8 @@ theorem ref_smooth (B : Bundle X SpinGaugeGroup) [Fact (B.Regular ⊤)] :
     B.adjointGaugeBundle.SmoothConnection ⊤ B.adjointGaugeBundle.defaultConn :=
   (xSm_referenceConfig B).A
 
-variable (hq : q.RegularBackground B.rotationBundle) (hA : B.adjointGaugeBundle.SmoothConnection ⊤ A)
+variable (hq : q.RegularBackground B.rotationBundle) (hA : B.adjointGaugeBundle.SmoothConnection
+  ⊤ A)
 include hq hA
 
 private theorem vector_boot (y : ConfigurationSpace B (m+1))
@@ -93,7 +95,8 @@ private theorem vector_boot (y : ConfigurationSpace B (m+1))
       refine haug.regularity_local (m := n) hcfg (hB.equationTarget.sum hB.gaugeAlgebraBundle) hp
         (fun ξ hξ => (bijective_augmentedSymbol (solder hq) p ξ hξ).1)
         (ih p hp) ?_
-      exact (hl n hn ih p hp).prodMk ((Bundle.sob_iff hB.gaugeAlgebraBundle).mp (hr'.sob hB.gaugeAlgebraBundle) p)
+      exact (hl n hn ih p hp).prodMk ((Bundle.sob_iff hB.gaugeAlgebraBundle).mp (hr'.sob
+        hB.gaugeAlgebraBundle) p)
 
   -- Interior H^k at all high orders implies C^∞.
   have hs : B.configDifferences.SmoothSectionOn ⊤ y.val {p | Inside p} := by
@@ -112,7 +115,8 @@ private theorem nonlinear_boot (y : ConfigurationSpace B (m+1))
   refine fun p hp => (xSm_referenceConfig B p).add (vector_boot hq hA y hr ?_ p hp)
   intro n hn hy z hz
   have : HighOrder n := ⟨(high_order m).trans hn⟩
-  rw [show principalOp B q.solderForm A y.val = q.operator B (configuration y) - lowerOrder B q A y.val by
+  rw [show principalOp B q.solderForm A y.val = q.operator B (configuration y) - lowerOrder B q
+    A y.val by
     rw [lowerOrder, config_eq, sub_sub_cancel]]
   exact (hl n hn hy z hz).sub
     (mixedSection_rest B _ (hq.regularFamily_aux hB.rotationBundle) (cfam_const hA) (hy z hz))
@@ -133,7 +137,8 @@ variable [Boundaryless X]
 /-- Nonlinear bootstrap with smoother RHS. -/
 theorem closed_boot (y : ConfigurationSpace B (m+1))
     (hr : B.gaugeAlgebraBundle.SmoothSection ⊤ (Row B q.solderForm A m y).val)
-    (hl : ∀ n ≥ m, SobolevConfig B (n+1) (configuration y) → B.equationTarget.SobolevSection (n+1) (q.operator B (configuration y))) :
+    (hl : ∀ n ≥ m, SobolevConfig B (n+1) (configuration y) → B.equationTarget.SobolevSection
+      (n+1) (q.operator B (configuration y))) :
     B.SmoothConfig ⊤ (configuration y) := by
   have hB : B.Regular ⊤ := Fact.out
   refine fun p => nonlinear_boot hq hA y hr ?_ p (Boundaryless.inside p)
@@ -155,7 +160,8 @@ theorem lin_boot {c : Configuration X} (hc : B.SmoothConfig ⊤ c) (y : Configur
   have hc' : B.MixedConfig ⊤ (n+1) (fun _ : ℝ => c) 0 z :=
     sobolevConfig_iff.mp (sobolevConfig_of_xSm hc) z
   rw [show principalOp B q.solderForm A y.val =
-      -(q.linearization B c y.val - principalOp B q.solderForm A y.val) by rw [hy, zero_sub, neg_neg]]
+      -(q.linearization B c y.val - principalOp B q.solderForm A y.val) by rw [hy, zero_sub,
+        neg_neg]]
   exact (mixedSection_lin_sub_principal B _ (hq.regularFamily_aux hB.rotationBundle) (cfam_const hA)
     hc' (h z hz)).neg
 
@@ -163,4 +169,4 @@ end Yamabe.Gauge.Regularity
 
 end
 
-end OAI
+end ExoticFourSphere

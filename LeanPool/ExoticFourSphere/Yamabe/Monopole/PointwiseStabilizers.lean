@@ -6,11 +6,11 @@ Authors: OpenAI
 module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.ChiralAction
 
-namespace OAI
-
 /-!
 # Center action and pointwise stabilizers on spinors
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -88,4 +88,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

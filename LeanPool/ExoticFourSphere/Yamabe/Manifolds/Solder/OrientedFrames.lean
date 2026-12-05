@@ -12,8 +12,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Fredholm.LinearSign
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.Orientation
 
-namespace OAI
-
 /-!
 Initial oriented solder bundle in dimension four. The bundle
 can be constructed around any field of pointwise oriented isometries.
@@ -22,6 +20,8 @@ the centers. Their discrepancy with the field provides raw SO(4)
 bundle frames. By construction the field is smooth in the bundle.
 Comparing again with the same coframes then proves bundle regularity.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -67,7 +67,8 @@ lemma exists_bundle_of_local (θ : Solder X E4) (ht : (tangentBundle X).RegularO
   have hw := hτy.smoothBundleMapWithin_of_rotate_eq (k := k x) (hs y hy)
     (by rw [insert_eq_of_mem hy]; exact hey)
   refine ⟨hk y hy, ?_⟩
-  simpa only [Bundle.SmoothBundleMapWithin, Bundle.frame_one, mul_one, Bundle.SmoothFrameWithin] using hw
+  simpa only [Bundle.SmoothBundleMapWithin, Bundle.frame_one, mul_one,
+    Bundle.SmoothFrameWithin] using hw
 
 variable [FiniteDimensional ℝ E] {g : Riemannian X} {o : Orientation X} {d : ℕ}
 
@@ -77,7 +78,8 @@ lemma exists_local [RegularModel X 1] (hg : g.SmoothMetricWithin n s x) (ho : o.
     (hp : LinearOrientation.Pos (o x) (LinearOrientation.coordinateOrientation d) A) :
     ∃ τ : Solder X (Rn d), τ.RegularWithin 1 n s x ∧ τ x = A ∧
       τ.metric =ᶠ[𝓝[insert x s] x] g ∧ τ.orient =ᶠ[𝓝[insert x s] x] o := by
-  obtain ⟨τ, hv, he, hi⟩ := hg.exists_local_iso (Bundle.smoothFiberMetricWithin_const (.std (Rn d))) ha
+  obtain ⟨τ, hv, he, hi⟩ := hg.exists_local_iso (Bundle.smoothFiberMetricWithin_const (.std (Rn
+    d))) ha
   refine ⟨τ, ⟨hv, hi.mono fun _ h ↦ h.isInvertible⟩, he, hi.mono (fun _ h ↦ h.pull_eq), ?_⟩
   let B (y) := τ y ∘L ((tangentBundle X).frame x y).toContinuousLinearMap
   have hc : ContinuousWithinAt B s x := hv.smoothWithin.continuousWithinAt
@@ -92,8 +94,10 @@ lemma exists_local [RegularModel X 1] (hg : g.SmoothMetricWithin n s x) (ho : o.
     exact hp.cmap_eq
   · filter_upwards [hc.eventually hpx.eventually, ho, mem_nhdsWithin_of_mem_nhds
       ((RegularModel.isOpen 1 x).mem_nhds (RegularModel.mem 1 x))] with y hy hoy hyc
-    have hr : LinearOrientation.Pos (o y) (o x) ((tangentBundle X).frame x y).symm.toContinuousLinearMap :=
-      ⟨((tangentBundle X).frame x y).symm.bijective, by rw [coe_tangentBundle_frame_symm hyc]; exact hoy⟩
+    have hr : LinearOrientation.Pos (o y) (o x) ((tangentBundle X).frame x
+      y).symm.toContinuousLinearMap :=
+      ⟨((tangentBundle X).frame x y).symm.bijective, by rw [coe_tangentBundle_frame_symm hyc];
+        exact hoy⟩
     rw [Solder.orient_eq_iff]
     exact (LinearOrientation.Pos.of_comp_right hy hr.symm).cmap_eq
 
@@ -128,7 +132,8 @@ lemma exists_initial [RegularModel X (n + 1)] (hd : Module.finrank ℝ E = 4)
     ∃ P : Bundle X SO4, P.RegularOn n s ∧ ∃ θ : Solder X E4, P.SmoothSolderOn n θ s ∧
       EqOn θ.metric g s ∧ EqOn θ.orient o s := by
   choose! θ hm hp using fun x hx ↦
-    (hg x hx).isGram.exists_pos_iso_std (o x) (LinearOrientation.coordinateOrientation 4) (hd.trans Rn.finrank.symm)
+    (hg x hx).isGram.exists_pos_iso_std (o x) (LinearOrientation.coordinateOrientation 4)
+      (hd.trans Rn.finrank.symm)
   have hm' : EqOn (metric θ) g s := fun x hx ↦ (hm x hx).pull_eq
   have ho' : EqOn (orient θ) o s :=
     fun x hx ↦ (orient_eq_iff ..).mpr (hp x hx).cmap_eq
@@ -150,4 +155,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -14,13 +14,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.PrescriptionPullback
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinFull
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeActions
 
-namespace OAI
-
 /-!
 # Good monopole background coefficients
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 
@@ -93,8 +91,10 @@ theorem goodOn_ordinaryW (hP : P.RegularOn ⊤ s) (hθ : P.SmoothSolderOn ⊤ θ
     (hs : UniqueDiffOnLeaves s) :
     (ordinaryW P θ s).RegularBackgroundOn P s := by
   refine ⟨hθ, fun x hx => ?_, ?_⟩
-  · exact Solder.RegularWithin.smoothConnectionWithin_leviCivitaWithin ⊤ (hθ x hx) SO4.full hx hs (hP x hx)
-  · exact Prescription.SmoothEquivariantOn.const SpinGaugeGroup.moment_pos (.of_contDiff Spinor.contDiff_moment)
+  · exact Solder.RegularWithin.smoothConnectionWithin_leviCivitaWithin ⊤ (hθ x hx) SO4.full hx
+    hs (hP x hx)
+  · exact Prescription.SmoothEquivariantOn.const SpinGaugeGroup.moment_pos (.of_contDiff
+    Spinor.contDiff_moment)
 
 theorem good_ordinary (hP : P.Regular ⊤) (hθ : P.SmoothSolder ⊤ θ) :
     (ordinary P θ).RegularBackground P :=
@@ -116,4 +116,4 @@ end Equation
 end Yamabe.Monopole
 
 end
-end OAI
+end ExoticFourSphere

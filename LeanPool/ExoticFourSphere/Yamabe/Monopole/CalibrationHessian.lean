@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.HessianAtRegularOrbit
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitGrade
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuadraticFormTransport
 
-namespace OAI
-
 /-!
 # Calibration: Hessian estimates
 
@@ -28,6 +26,8 @@ the second jet of Φ of the manuscript.
 Implementation uses explicit, small rational certificates for positivity
 of quadratic forms.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Monopole.Calibration
@@ -67,11 +67,12 @@ public theorem regA_isom (g : Spinor →L[ℝ] Spinor) (hg : Isometry g)
   Hessian.r_isom g hg h ξ
 
 public theorem regA_bound (ξ : Spinor) :
-    ‖regA ξ‖^2 ≤ 1.1 * ‖DualityComponents.partB (dn ξ)‖^2 + 300 * ‖DualityComponents.partH (dn ξ)‖^2 :=
+    ‖regA ξ‖^2 ≤ 1.1 * ‖DualityComponents.partB (dn ξ)‖^2 + 300 * ‖DualityComponents.partH (dn
+      ξ)‖^2 :=
   Hessian.r_bound ξ
 
 end Yamabe.Monopole.Calibration
 
 end
 
-end OAI
+end ExoticFourSphere

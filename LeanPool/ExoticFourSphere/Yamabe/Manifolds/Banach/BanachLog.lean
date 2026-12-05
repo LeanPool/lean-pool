@@ -8,12 +8,12 @@ module
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 
-namespace OAI
-
 /-!
 Logarithm near (1) in a real Banach algebra, inverse to Mathlib's
 exponential.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -86,4 +86,4 @@ end Yamabe.Manifolds.Banach
 
 end
 
-end OAI
+end ExoticFourSphere

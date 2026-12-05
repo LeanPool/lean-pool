@@ -9,14 +9,14 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Regular
 import Mathlib.Tactic.Linarith
 
-namespace OAI
-
 /-!
 # Mass accounting for compactness
 
 An abstract lemma for tracking charges when two energy densities
 converge away from a null set and one is uniformly bounded.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 open Filter Set MeasureTheory Topology
@@ -27,7 +27,7 @@ namespace Yamabe.Continuation.PerturbedEquations.Compactness
 
 /-- Real charge vector and two energy densities for each component. -/
 structure EnergyProfile (X : Type) [MeasurableSpace X] (N : Type) where
-  vol   : Measure X
+  vol : Measure X
   plus  : N → X → ℝ
   minus : N → X → ℝ
   k     : N → ℝ
@@ -125,9 +125,11 @@ public theorem energy_bdd [Fintype N] (hA : 0 < A)
 
 variable [Fintype N] [TopologicalSpace X]
 
-lemma small_open {vol : Measure X} [vol.OuterRegular] {D : Set X} (hD : vol D = 0)
+omit [Fintype N] in
+lemma small_open [Finite N] {vol : Measure X} [vol.OuterRegular] {D : Set X} (hD : vol D = 0)
     (f : N → X → ℝ) (hf : ∀ n, Integrable (f n) vol) {δ : ℝ} (hδ : 0 < δ) :
     ∃ U ⊇ D, IsOpen U ∧ ∀ n, (∫ x in U, f n x ∂vol) < δ := by
+  let := Fintype.ofFinite N
   have h : ∀ᶠ U in comap vol (𝓝 0), ∀ n, (∫ x in U, f n x ∂vol) < δ :=
     eventually_all.mpr fun n ↦ ((hf n).tendsto_setIntegral_nhds_zero (s := id)
       tendsto_comap).eventually (gt_mem_nhds hδ)
@@ -146,9 +148,11 @@ variable (hps : ∀ᶠ i in l, (ps i).Quantized A) (hp : p.Quantized A) (hD : p.
       (𝓝 (∫ x in K, p.density C n x ∂p.vol)))
 include hps hp hD hor hbound hv hconv
 
-lemma near_mass_lt {δ : ℝ} (hδ : 0 < δ) :
+omit [Fintype N] in
+lemma near_mass_lt [Finite N] {δ : ℝ} (hδ : 0 < δ) :
     ∃ U ⊇ D, IsOpen U ∧ ∀ᶠ i in l, ∀ n,
       (∫ x in U, (ps i).minus n x ∂(ps i).vol) - A * (ps i).k n < δ - A * p.k n := by
+  let := Fintype.ofFinite N
   obtain ⟨U, hDU, hU, hu⟩ := small_open hD _ (hp.den_int C) hδ
   refine ⟨U, hDU, hU, eventually_all.mpr fun n ↦ ?_⟩
   have h := (hv.mul_const C).sub
@@ -208,4 +212,4 @@ end Yamabe.Continuation.PerturbedEquations.Compactness
 
 end
 
-end OAI
+end ExoticFourSphere

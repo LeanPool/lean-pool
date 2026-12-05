@@ -11,9 +11,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.AdjointFactors
 import LeanPool.ExoticFourSphere.Yamabe.Clutching.EraseGauge
 import LeanPool.ExoticFourSphere.Yamabe.Clutching.SpecialSectors
 
-namespace OAI
+/-!
+# Round Sphere: No Line Section
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 public section
 
@@ -34,7 +37,8 @@ variable (r : RoundGeometry P)
 theorem canonical_no_lineSection (n : Fin 3 → ℤ) (i : Fin 3) (hne : n i ≠ 0) :
     ¬ ((r.canonical n).push (SpinGaugeGroup.adNode i)).HasLineSubbundle := by
   intro hl
-  exact hne ((Classification.hasClutchDegrees_canonical r n).eq_zero (Classification.positive r rfl) (r.canonical_good n) i hl)
+  exact hne ((Classification.hasClutchDegrees_canonical r n).eq_zero (Classification.positive r
+    rfl) (r.canonical_good n) i hl)
 
 end RoundGeometry
 
@@ -47,13 +51,15 @@ theorem DiffeomorphicSphere.no_lineSection {o : Orientation X} {θ : Solder X E4
   intro hl
   obtain ⟨r, hr⟩ := Classification.pack hs hP hθ ho
   have hp := Classification.positive r hr
-  obtain ⟨n, h⟩ := Classification.tagged (Classification.radialChart r) r.spin_good hB (Classification.rot r hrot)
+  obtain ⟨n, h⟩ := Classification.tagged (Classification.radialChart r) r.spin_good hB
+    (Classification.rot r hrot)
   apply hk
   rw [h.charge_eq hp hB, ofTriple_some, h.eq_zero hp hB i hl, Int.cast_zero]
 
 end Yamabe.RoundSphere
 
 end
-end OAI
+end ExoticFourSphere
 
-/-! Nonzero charge obstructs a continuous section of the projective bundle associated to the corresponding adjoint factor. -/
+/-! Nonzero charge obstructs a continuous section of the projective bundle associated to the
+corresponding adjoint factor. -/

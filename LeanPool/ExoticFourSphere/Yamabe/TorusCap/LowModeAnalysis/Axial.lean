@@ -13,11 +13,9 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Analysis.ODE.ExistUnique
 
-namespace OAI
-
 /-! Constant-coefficient axial parallel equation in lifted variables. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -85,4 +83,4 @@ end Yamabe.TorusCap.LowModeAnalysis
 
 end
 
-end OAI
+end ExoticFourSphere

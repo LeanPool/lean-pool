@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.AlexanderSpanier
 
-namespace OAI
-
 /-!
 # Alexander–Spanier cohomology algebra
 
@@ -20,6 +18,8 @@ namespace OAI
 `(A X).cl` is the ℚ-linear class map (defined arbitrarily on non-cocycles).
 `A.cl_mul`, `H.pull_cl`, etc. let one compute on cocycle reps.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -39,7 +39,8 @@ variable {x y : cochainComplex X}
 theorem dm_zero (hx : (cochainComplex X).d x = 0) (hy : (cochainComplex X).d y = 0) :
     (cochainComplex X).d (x*y) = 0 := by simp [d_mul,hx,hy]
 
-theorem dσ_zero (hx : (cochainComplex X).d x = 0) : (cochainComplex X).d (σ x) = 0 := by simp [d_σ,hx]
+theorem dσ_zero (hx : (cochainComplex X).d x = 0) : (cochainComplex X).d (σ x) = 0
+  := by simp [d_σ,hx]
 
 theorem dp_zero (hx : (cochainComplex X).d x = 0) (n) : (cochainComplex X).d
     ((cochainComplex X).p n x) = 0 := by
@@ -53,7 +54,8 @@ open cochainComplex
 namespace H
 
 private def μ (a b : H X) : H X :=
-    (cochainComplex X).cl ((cochainComplex X).representative a * (cochainComplex X).representative b)
+    (cochainComplex X).cl ((cochainComplex X).representative a * (cochainComplex
+      X).representative b)
 
 private theorem μ_cl {x y : cochainComplex X} (hx : (cochainComplex X).d x = 0)
     (hy : (cochainComplex X).d y = 0) :
@@ -61,8 +63,10 @@ private theorem μ_cl {x y : cochainComplex X} (hx : (cochainComplex X).d x = 0)
   obtain ⟨v,hv⟩ := (cochainComplex X).rcl hx
   obtain ⟨w,hw⟩ := (cochainComplex X).rcl hy
   unfold μ
-  apply ((cochainComplex X).cl_eq (dm_zero ((cochainComplex X).dr _) ((cochainComplex X).dr _)) (dm_zero hx hy)).mpr
-  refine ⟨v * (cochainComplex X).representative ((cochainComplex X).cl y) + (cochainComplex.σ x) * w, ?_⟩
+  apply ((cochainComplex X).cl_eq (dm_zero ((cochainComplex X).dr _) ((cochainComplex X).dr _))
+    (dm_zero hx hy)).mpr
+  refine ⟨v * (cochainComplex X).representative ((cochainComplex X).cl y) + (cochainComplex.σ x)
+    * w, ?_⟩
   rw [map_add, d_mul, (cochainComplex X).dr, mul_zero, add_zero,
       d_mul, dσ_zero hx, zero_mul, zero_add, σ_σ, hv, hw, sub_mul, mul_sub,
       ← add_sub_assoc, sub_add_cancel]
@@ -96,7 +100,8 @@ namespace cochainComplex
 
 theorem cl_mul {x y : cochainComplex X} (hx : (cochainComplex X).d x = 0)
     (hy : (cochainComplex X).d y = 0) :
-    (cochainComplex X).cl (x*y) = (cochainComplex X).cl x * (cochainComplex X).cl y := (H.μ_cl hx hy).symm
+    (cochainComplex X).cl (x*y) = (cochainComplex X).cl x * (cochainComplex X).cl y :=
+      (H.μ_cl hx hy).symm
 
 @[simp] theorem cl_one : (cochainComplex X).cl 1 = 1 := by
   change (cochainComplex X).cl 1 = (cochainComplex X).cl 1
@@ -112,7 +117,7 @@ variable {B : Type*} [Ring B] [Algebra ℚ B]
 on cocycles. -/
 def desc (F : cochainComplex X →ₗ[ℚ] B) (h₁ : F 1 = 1)
     (hd : ∀ x, F ((cochainComplex X).d x) = 0)
-    (hm : ∀ x y, (cochainComplex X).d x = 0 → (cochainComplex X).d y = 0 → F (x*y) = F x * F y) :
+    (hm : ∀ x y, (cochainComplex X).d x = 0 → (cochainComplex X).d y = 0 → F (x *y) = F x * F y) :
     H X →ₐ[ℚ] B :=
   AlgHom.ofLinearMap (F ∘ₗ (cochainComplex X).representative)
     (by rw [← cl_one, LinearMap.comp_apply, (cochainComplex X).rcl_map F hd d_one, h₁])
@@ -121,18 +126,20 @@ def desc (F : cochainComplex X →ₗ[ℚ] B) (h₁ : F 1 = 1)
       obtain ⟨x,hx,rfl⟩ := (cochainComplex X).cl_surjective a
       obtain ⟨y,hy,rfl⟩ := (cochainComplex X).cl_surjective b
       rw [← cl_mul hx hy, LinearMap.comp_apply, (cochainComplex X).rcl_map F hd (dm_zero hx hy),
-          LinearMap.comp_apply, (cochainComplex X).rcl_map F hd hx, LinearMap.comp_apply, (cochainComplex X).rcl_map F hd hy,
+          LinearMap.comp_apply, (cochainComplex X).rcl_map F hd hx, LinearMap.comp_apply,
+            (cochainComplex X).rcl_map F hd hy,
           hm x y hx hy])
 
 theorem desc_cl (F : cochainComplex X →ₗ[ℚ] B) (h₁ : F 1 = 1)
     (hd : ∀ x, F ((cochainComplex X).d x) = 0)
-    (hm : ∀ x y, (cochainComplex X).d x = 0 → (cochainComplex X).d y = 0 → F (x*y) = F x * F y)
+    (hm : ∀ x y, (cochainComplex X).d x = 0 → (cochainComplex X).d y = 0 → F (x *y) = F x * F y)
     {x} (hx : (cochainComplex X).d x = 0) :
     desc F h₁ hd hm ((cochainComplex X).cl x) = F x := (cochainComplex X).rcl_map F hd hx
 
 /-- Evaluate on singleton strings. -/
 def point : H X →ₐ[ℚ] (X → ℚ) :=
-  desc cochainComplex.point.toLinearMap (map_one cochainComplex.point) cochainComplex.point_d (fun x y _ _ => map_mul cochainComplex.point x y)
+  desc cochainComplex.point.toLinearMap (map_one cochainComplex.point) cochainComplex.point_d
+    (fun x y _ _ => map_mul cochainComplex.point x y)
 
 theorem point_cl {x : cochainComplex X} (hx : (cochainComplex X).d x = 0) :
     point ((cochainComplex X).cl x) = cochainComplex.point x := desc_cl _ _ _ _ hx
@@ -156,7 +163,7 @@ theorem σ_cl {x : cochainComplex X} (hx : (cochainComplex X).d x = 0) :
   obtain ⟨x,hx,rfl⟩ := (cochainComplex X).cl_surjective a
   rw [σ_cl hx, σ_cl (dσ_zero hx), cochainComplex.σ_σ]
 
-@[expose] def pull (f : C(X,Y)) : H Y →ₐ[ℚ] H X :=
+@[expose] def pull (f : C(X, Y)) : H Y →ₐ[ℚ] H X :=
   AlgHom.ofLinearMap (cochainComplex.pullbackHom f).onCohomology
     (by rw [← cl_one, (pullbackHom f).h_cl d_one, pullHom_apply, map_one, cl_one])
     (by
@@ -168,29 +175,30 @@ theorem σ_cl {x : cochainComplex X} (hx : (cochainComplex X).d x = 0) :
           ← cl_mul ((pullbackHom f).dx hx) ((pullbackHom f).dx hy),
           pullHom_apply, map_mul, pullHom_apply, pullHom_apply])
 
-theorem pull_apply (f : C(X,Y)) (a : H Y) : pull f a =
+theorem pull_apply (f : C(X, Y)) (a : H Y) : pull f a =
     (cochainComplex.pullbackHom f).onCohomology a := rfl
 
-theorem pull_cl (f : C(X,Y)) {y : cochainComplex Y} (hy : (cochainComplex Y).d y = 0) :
-    pull f ((cochainComplex Y).cl y) = (cochainComplex X).cl (cochainComplex.pull f y) := (cochainComplex.pullbackHom f).h_cl hy
+theorem pull_cl (f : C(X, Y)) {y : cochainComplex Y} (hy : (cochainComplex Y).d y = 0) :
+    pull f ((cochainComplex Y).cl y) = (cochainComplex X).cl (cochainComplex.pull f y) :=
+      (cochainComplex.pullbackHom f).h_cl hy
 
 @[simp] theorem pull_id (a : H X) : pull (.id X) a = a := by
   obtain ⟨x,hx,rfl⟩ := (cochainComplex X).cl_surjective a
   rw [pull_cl _ hx, cochainComplex.pull_id]
 
-theorem pull_comp (g : C(Y,Z)) (f : C(X,Y)) (a : H Z) :
+theorem pull_comp (g : C(Y, Z)) (f : C(X, Y)) (a : H Z) :
     pull (g.comp f) a = pull f (pull g a) := by
   obtain ⟨z,hz,rfl⟩ := (cochainComplex Z).cl_surjective a
   rw [pull_cl _ hz, pull_cl _ hz, pull_cl f (by rw [d_pull,hz,map_zero]), cochainComplex.pull_comp]
 
-theorem π_pull (f : C(X,Y)) (n : ℤ) (a : H Y) :
+theorem π_pull (f : C(X, Y)) (n : ℤ) (a : H Y) :
     (cochainComplex X).π n (pull f a) = pull f ((cochainComplex Y).π n a) := (pullbackHom f).π n a
 
-theorem point_pull (f : C(X,Y)) (a : H Y) : point (pull f a) = point a ∘ f := by
+theorem point_pull (f : C(X, Y)) (a : H Y) : point (pull f a) = point a ∘ f := by
   obtain ⟨x,hx,rfl⟩ := (cochainComplex Y).cl_surjective a
   rw [pull_cl _ hx, point_cl hx, point_cl (by rw [d_pull,hx,map_zero]), cochainComplex.point_pull]
 
-theorem σ_pull (f : C(X,Y)) (a : H Y) : σ (pull f a) = pull f (σ a) := by
+theorem σ_pull (f : C(X, Y)) (a : H Y) : σ (pull f a) = pull f (σ a) := by
   obtain ⟨x,hx,rfl⟩ := (cochainComplex Y).cl_surjective a
   rw [pull_cl _ hx, σ_cl (by rw [d_pull,hx,map_zero]), σ_cl hx,
       pull_cl _ (dσ_zero hx), cochainComplex.σ_pull]
@@ -203,21 +211,26 @@ theorem σ_π (n : ℤ) (a : H X) :
 theorem π_σ (n : ℤ) (a : H X) :
     (cochainComplex X).π n (σ a) = (-1:ℚ)^n • (cochainComplex X).π n a := by
   obtain ⟨x,hx,rfl⟩ := (cochainComplex X).cl_surjective a
-  rw [σ_cl hx, (cochainComplex X).π_cl n (dσ_zero hx), cochainComplex.p_σ, map_smul, (cochainComplex X).π_cl n hx]
+  rw [σ_cl hx, (cochainComplex X).π_cl n (dσ_zero hx), cochainComplex.p_σ, map_smul,
+    (cochainComplex X).π_cl n hx]
 
 theorem π_π_mul (m n : ℤ) (a b : H X) :
-    (cochainComplex X).π (m+n) ((cochainComplex X).π m a * b) = (cochainComplex X).π m a * (cochainComplex X).π n b := by
+    (cochainComplex X).π (m+n) ((cochainComplex X).π m a * b) = (cochainComplex X).π m a
+      * (cochainComplex X).π n b := by
   obtain ⟨x,hx,rfl⟩ := (cochainComplex X).cl_surjective a
   obtain ⟨y,hy,rfl⟩ := (cochainComplex X).cl_surjective b
   rw [(cochainComplex X).π_cl m hx, (cochainComplex X).π_cl n hy, ← cl_mul (dp_zero hx _) hy,
-      (cochainComplex X).π_cl _ (dm_zero (dp_zero hx _) hy), cochainComplex.p_p_mul, cl_mul (dp_zero hx _) (dp_zero hy _)]
+      (cochainComplex X).π_cl _ (dm_zero (dp_zero hx _) hy), cochainComplex.p_p_mul,
+        cl_mul (dp_zero hx _) (dp_zero hy _)]
 
 theorem π_mul_π (m n : ℤ) (a b : H X) :
-    (cochainComplex X).π (m+n) (a * (cochainComplex X).π n b) = (cochainComplex X).π m a * (cochainComplex X).π n b := by
+    (cochainComplex X).π (m+n) (a * (cochainComplex X).π n b) = (cochainComplex X).π m a
+      * (cochainComplex X).π n b := by
   obtain ⟨x,hx,rfl⟩ := (cochainComplex X).cl_surjective a
   obtain ⟨y,hy,rfl⟩ := (cochainComplex X).cl_surjective b
   rw [(cochainComplex X).π_cl m hx, (cochainComplex X).π_cl n hy, ← cl_mul hx (dp_zero hy _),
-      (cochainComplex X).π_cl _ (dm_zero hx (dp_zero hy _)), cochainComplex.p_mul_p, cl_mul (dp_zero hx _) (dp_zero hy _)]
+      (cochainComplex X).π_cl _ (dm_zero hx (dp_zero hy _)), cochainComplex.p_mul_p,
+        cl_mul (dp_zero hx _) (dp_zero hy _)]
 
 theorem π_negative (n : ℤ) (hn : n < 0) (a : H X) : (cochainComplex X).π n a = 0 := by
   obtain ⟨x,hx,rfl⟩ := (cochainComplex X).cl_surjective a
@@ -245,8 +258,9 @@ theorem RationalComplex.ClassHasDegree.mul {m n : ℤ} {a b : AlexanderSpanier.H
   simpa only [ha.eq,hb.eq] using AlexanderSpanier.H.π_π_mul m n a b
 
 theorem RationalComplex.ClassHasDegree.H_pull {n : ℤ} {a : AlexanderSpanier.H Y}
-    (ha : (cochainComplex Y).ClassHasDegree n a) (f : C(X,Y)) :
-    (cochainComplex X).ClassHasDegree n (AlexanderSpanier.H.pull f a) := (cochainComplex.pullbackHom f).maps_classHasDegree ha
+    (ha : (cochainComplex Y).ClassHasDegree n a) (f : C(X, Y)) :
+    (cochainComplex X).ClassHasDegree n (AlexanderSpanier.H.pull f a) :=
+      (cochainComplex.pullbackHom f).maps_classHasDegree ha
 
 theorem RationalComplex.ClassHasDegree.σ_eq {n : ℤ} {a : AlexanderSpanier.H X}
     (ha : (cochainComplex X).ClassHasDegree n a) :
@@ -260,11 +274,13 @@ public section
 as initial entry. -/
 theorem cochainComplex.local_exact {x : cochainComplex X} (p : X)
     (hx : GermEq p ((cochainComplex X).d x) 0) :
-    ∃ y : cochainComplex X, GermEq p ((cochainComplex X).d y) (x - cochainComplex.point x p • 1) := by
+    ∃ y : cochainComplex X, GermEq p ((cochainComplex X).d y) (x - cochainComplex.point x p • 1)
+      := by
   obtain ⟨a,rfl⟩ := cochainComplex.of_surjective x
   rw [cochainComplex.d_of, GermEq.of_zero_iff] at hx
   refine ⟨cochainComplex.of (TupleCochain.prepend p a), ?_⟩
-  rw [cochainComplex.d_of, cochainComplex.point_of, ← map_one cochainComplex.of, ← map_smul, ← map_sub, GermEq.of_iff]
+  rw [cochainComplex.d_of, cochainComplex.point_of, ← map_one cochainComplex.of, ← map_smul,
+    ← map_sub, GermEq.of_iff]
   have hS : TupleCochain.GermEq p (TupleCochain.prepend p (TupleCochain.d a)) 0 := by
     obtain ⟨s,hs,h⟩ := hx
     refine ⟨_,hs,TupleCochain.agrees_iff.mpr ?_⟩
@@ -280,7 +296,8 @@ theorem H.pull_const (p : X) (a : H X) :
   obtain ⟨x,hx,rfl⟩ := (cochainComplex X).cl_surjective a
   obtain ⟨z,hz⟩ := cochainComplex.local_exact p (x := x) (by rw [hx]; exact .refl)
   rw [H.pull_cl _ hx,H.point_cl hx]
-  have h : cochainComplex.pull (.const Y p) ((cochainComplex X).d z) = cochainComplex.pull (.const Y p) _ :=
+  have h : cochainComplex.pull (.const Y p) ((cochainComplex X).d z)
+    = cochainComplex.pull (.const Y p) _ :=
     GermEq.ext fun _ => GermEq.pull hz
   rw [← d_pull, map_sub, map_smul, map_one] at h
   have e := congrArg (cochainComplex Y).cl h
@@ -304,4 +321,4 @@ end Yamabe.Cohomology.AlexanderSpanier
 
 end
 
-end OAI
+end ExoticFourSphere

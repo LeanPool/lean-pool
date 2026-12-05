@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.MappingCone
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.FlabbyDescent
 public import Mathlib.Topology.Connected.Clopen
 
-namespace OAI
-
 /-!
 Constancy of cohomology on windows. Eventually we detect quasi-isomorphisms
 on global sections under constancy conditions. We work with sections not
@@ -19,7 +17,7 @@ a finer topology). This lets us use e.g. a neighbourhood basis of contractible
 subspaces without assuming they are themselves open.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -30,7 +28,7 @@ variable {T X : Type*} [TopologicalSpace T] [TopologicalSpace X]
 
 /-- A neighbourhood basis (allowing membership in a larger lattice of
 opens); `shadow` can typically be taken as interior. -/
-structure LocalBasis (p : C(T,X)) where
+structure LocalBasis (p : C(T, X)) where
   basis : Set (Opens T)
   baseOpen : {U // U ∈ basis} → Opens X
   ne : ∀ U, ∃ x, x ∈ baseOpen U
@@ -38,7 +36,7 @@ structure LocalBasis (p : C(T,X)) where
   smaller (x : X) (U : Opens X) (hx : x ∈ U) :
     ∃ V, x ∈ baseOpen V ∧ baseOpen V ≤ U ∧ V.val ≤ Opens.comap p U
 
-variable {p : C(T,X)}
+variable {p : C(T, X)}
 
 abbrev LocalBasis.Index (B : LocalBasis p) := {U // U ∈ B.basis}
 
@@ -50,7 +48,8 @@ structure CompatibleClasses (F : Presheaf T) (B : LocalBasis p) (n : ℤ) where
 
 /-- Every class on a window extends to a compatible family. -/
 def Spreads (F : Presheaf T) (B : LocalBasis p) : Prop :=
-  ∀ (U : B.Index) (n : ℤ) (a), (F U.val).ClassHasDegree n a → ∃ s : F.CompatibleClasses B n, s.val U = a
+  ∀ (U : B.Index) (n : ℤ) (a), (F U.val).ClassHasDegree n a → ∃ s : F.CompatibleClasses B n,
+    s.val U = a
 
 /-- Classes restrict injectively along window inclusions. -/
 def Separating (F : Presheaf T) (B : LocalBasis p) : Prop :=
@@ -113,7 +112,7 @@ def sections (s : F.CompatibleClasses B n) : G.CompatibleClasses B n where
   homogeneous U := (f _).maps_classHasDegree (s.homogeneous U)
   comm U V e := by rw [f.comm_h,s.comm U V e]
 
-def sendSections (m : ℤ) (s : G.CompatibleClasses B (m-1)) : f.cone.CompatibleClasses B m where
+def sendSections (m : ℤ) (s : G.CompatibleClasses B (m - 1)) : f.cone.CompatibleClasses B m where
   val U := (f U.val).send (s.val U)
   homogeneous U := (f _).classHasDegree_send' (s.homogeneous U)
   comm U V e := by rw [f.res_send,s.comm U V e]
@@ -167,23 +166,26 @@ end Map
 /-- If the cohomology functor in degree n on actual opens has descent and
 no global sections, and window restrictions are injective, then any
 compatible family on windows must vanish. -/
-theorem section_zero (hf : (F.push p).Flabby) (hz : (F.push p).Vanishes (n-1))
+theorem section_zero (hf : (F.push p).Flabby) (hz : (F.push p).Vanishes (n - 1))
     (ht : (F ⊤).Vanishes n) (hsep : F.Separating B)
     (s : F.CompatibleClasses B n) (U : B.Index) : s.val U = 0 := by
   let a (V : B.Index) : (F.push p (B.baseOpen V)).H := (F.res (B.sub V)).onCohomology (s.val V)
-  have ha (V) : (F.push p (B.baseOpen V)).ClassHasDegree n (a V) := (F.res _).maps_classHasDegree (s.homogeneous V)
+  have ha (V) : (F.push p (B.baseOpen V)).ClassHasDegree n (a V) :=
+    (F.res _).maps_classHasDegree (s.homogeneous V)
   have com (V W : B.Index) (e : W.val ≤ V.val) (d : B.baseOpen W ≤ B.baseOpen V) :
       ((F.push p).res d).onCohomology (a V) = a W := by
     change (F.res (show Opens.comap p _ ≤ Opens.comap p _ from fun _ h => d h)).onCohomology
       ((F.res (B.sub V)).onCohomology (s.val V)) = (F.res (B.sub W)).onCohomology (s.val W)
     rw [← s.comm V W e,F.trans_h,F.trans_h]
-  obtain ⟨b,hb,eq⟩ : ∃ b, (F.push p ⊤).ClassHasDegree n b ∧ ∀ V, ((F.push p).res le_top).onCohomology b = a V := by
+  obtain ⟨b,hb,eq⟩ : ∃ b, (F.push p ⊤).ClassHasDegree n b ∧ ∀ V,
+    ((F.push p).res le_top).onCohomology b = a V := by
     refine descent hf hz B.baseOpen ?_ _ a ha ?_
     · intro x hx
       obtain ⟨W,hw,_⟩ := B.smaller x ⊤ hx
       exact ⟨W,hw⟩
     · intro V W
-      refine sep hf hz _ _ ((RationalComplex.Hom.maps_classHasDegree _ (ha V))) ((RationalComplex.Hom.maps_classHasDegree _ (ha W))) ?_
+      refine sep hf hz _ _ ((RationalComplex.Hom.maps_classHasDegree _ (ha V)))
+        ((RationalComplex.Hom.maps_classHasDegree _ (ha W))) ?_
       intro x hx
       obtain ⟨Z,hx',d,e⟩ := B.smaller x _ hx
       refine ⟨B.baseOpen Z,hx',d,?_⟩
@@ -197,7 +199,7 @@ theorem section_zero (hf : (F.push p).Flabby) (hz : (F.push p).Vanishes (n-1))
   change (F.res (B.sub U)).onCohomology _ = 0 at az
   rw [← F.trans_h (B.sub U) e,az,map_zero]
 
-theorem z_of_localBasis (hf : (F.push p).Flabby) (hz : (F.push p).Vanishes (n-1))
+theorem z_of_localBasis (hf : (F.push p).Flabby) (hz : (F.push p).Vanishes (n - 1))
     (hw : ∀ W : B.Index, (F W.val).Vanishes n) : (F.push p).Vanishes n := by
   intro U a ha
   refine eq_zero hf hz a ha (fun x hx => ?_)
@@ -249,4 +251,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

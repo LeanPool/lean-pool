@@ -7,14 +7,13 @@ module
 
 public import LeanPool.ExoticFourSphere.GeometricTopology.FaceAttachment.Gluing
 
-namespace OAI
+/-! Products of ball pairs with specified faces. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Products of ball pairs with specified faces. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace GeometricTopology
 namespace BallFace
@@ -63,10 +62,12 @@ lemma prod_left (p : BallFace m V B D F) (w : BallPair n U A) :
  rw [union_left_comm,←prod_union] at r
  let S := Set.prod_mono (show U ⊆ U from Subset.rfl) p.face_sub
  let l := f.prod a
- exact r.copy l.symm S (union_subset (prod_mono w.1 Subset.rfl) (prod_mono Subset.rfl p.swap_faces.face_sub))
+ exact r.copy l.symm S (union_subset (prod_mono w.1 Subset.rfl) (prod_mono Subset.rfl
+   p.swap_faces.face_sub))
    (union_subset (prod_mono w.1 p.face_sub) (prod_mono Subset.rfl (p.face.1.trans p.face_sub)))
    (l.matchesSymm (f.matchesTensor a f.matches_all b))
-   (l.matchesSymm (l.matchesUnion (f.matchesTensor a t a.matches_all) (f.matchesTensor a f.matches_all d)))
+   (l.matchesSymm (l.matchesUnion (f.matchesTensor a t a.matches_all) (f.matchesTensor a
+     f.matches_all d)))
    (l.matchesSymm (l.matchesUnion (f.matchesTensor a t b) (f.matchesTensor a f.matches_all g)))
 
 lemma prod_right (p : BallFace n U A C E) (w : BallPair m V B) :
@@ -94,4 +95,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

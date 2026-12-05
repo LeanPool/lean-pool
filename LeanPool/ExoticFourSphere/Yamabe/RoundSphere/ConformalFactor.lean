@@ -10,9 +10,9 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
-namespace OAI
-
 /-! The conformal factor in stereographic charts (for lengths). -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -40,7 +40,8 @@ theorem conformalFactor_hasFDerivAt (x : E) :
   have hs : 1 + ‖x‖ ^ 2 ≠ 0 := by positivity
   have h := ((hasFDerivAt_inv hs).comp x
     ((hasStrictFDerivAt_norm_sq x).hasFDerivAt.const_add 1)).const_mul 2
-  rw [show conformalFactor = (fun x : E => 2 * (1 + ‖x‖ ^ 2)⁻¹) from funext fun _ => div_eq_mul_inv _ _]
+  rw [show conformalFactor = (fun x : E => 2 * (1 + ‖x‖ ^ 2)⁻¹) from funext fun _ =>
+    div_eq_mul_inv _ _]
   apply h.congr_fderiv
   ext y
   simp [innerSL_apply_apply, smul_eq_mul, ← inv_pow]
@@ -52,4 +53,4 @@ end Yamabe.RoundSphere
 
 end
 
-end OAI
+end ExoticFourSphere

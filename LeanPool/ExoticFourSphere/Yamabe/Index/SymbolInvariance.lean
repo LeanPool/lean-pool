@@ -19,11 +19,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 import LeanPool.ExoticFourSphere.Analysis.Fredholm.CompactOperators
 import LeanPool.ExoticFourSphere.Analysis.Fredholm.QuasiIsomorphism
 
-namespace OAI
+/-! ## Naturality modulo compact operators -/
+
+namespace ExoticFourSphere
 
 public section
 
-set_option autoImplicit false
 
 namespace Yamabe.Index
 
@@ -41,12 +42,11 @@ variable [CompactSpace X]
   [NormedAddCommGroup V'] [NormedSpace ℝ V'] [FiniteDimensional ℝ V']
   [NormedAddCommGroup W'] [NormedSpace ℝ W'] [FiniteDimensional ℝ W']
 
-variable {P : VectorBundle X V} {Q : VectorBundle X W} {P' : VectorBundle X V'} {Q' : VectorBundle X W'}
+variable {P : VectorBundle X V} {Q : VectorBundle X W} {P' : VectorBundle X V'} {Q'
+  : VectorBundle X W'}
   {D : (X → V) → X → W} {σ : X → (E →L[ℝ] ℝ) → V → W}
   {D' : (X → V') → X → W'} {σ' : X → (E →L[ℝ] ℝ) → V' → W'}
   {f : X → V →L[ℝ] V'} {g : X → W →L[ℝ] W'}
-
-/-! ## Naturality modulo compact operators -/
 
 private theorem sobOp_pre
     (hP : P.Regular ⊤) (hP' : P'.Regular ⊤) (hQ' : Q'.Regular ⊤)
@@ -112,12 +112,14 @@ section Adjoint
 variable {r : Riemannian X} {p : X → Gram V} {q : X → Gram W}
   {Da : (X → W) → X → V} {σa : X → (E →L[ℝ] ℝ) → W → V}
 
-theorem EllipticSymbol.symbolIndex_eq_finrank (h : EllipticSymbol P Q σ) (had : Adjoint r P Q p q D σ Da σa) :
+theorem EllipticSymbol.symbolIndex_eq_finrank (h : EllipticSymbol P Q σ) (had
+  : Adjoint r P Q p q D σ Da σa) :
     symbolIndex P Q σ =
       (Module.finrank ℝ (smoothKernel P D) : ℤ) - Module.finrank ℝ (smoothKernel Q Da) :=
   (EllipticSymbol.symbolIndex_eq_index h had.op 16).trans (had.index h.bij 16)
 
-omit [Sobolev.DimensionLEFour E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X]
+omit [Sobolev.DimensionLEFour E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
+  [Unparameterized X]
     [CompactSpace X] [Boundaryless X] in
 theorem EllipticSymbol.adjoint (h : EllipticSymbol P Q σ) (had : Adjoint r P Q p q D σ Da σa) :
     EllipticSymbol Q P σa where
@@ -126,16 +128,19 @@ theorem EllipticSymbol.adjoint (h : EllipticSymbol P Q σ) (had : Adjoint r P Q 
   exists_op := ⟨Da, had.op'⟩
   bij x ξ hξ := (had.symbol_bijective_iff x ξ).mp (h.bij x ξ hξ)
 
-theorem EllipticSymbol.symbolIndex_adjoint (h : EllipticSymbol P Q σ) (had : Adjoint r P Q p q D σ Da σa) :
+theorem EllipticSymbol.symbolIndex_adjoint (h : EllipticSymbol P Q σ) (had
+  : Adjoint r P Q p q D σ Da σa) :
     symbolIndex Q P σa = -symbolIndex P Q σ := by
-  rw [EllipticSymbol.symbolIndex_eq_finrank (EllipticSymbol.adjoint h had) had.symm, EllipticSymbol.symbolIndex_eq_finrank h had, neg_sub]
+  rw [EllipticSymbol.symbolIndex_eq_finrank (EllipticSymbol.adjoint h had) had.symm,
+    EllipticSymbol.symbolIndex_eq_finrank h had, neg_sub]
 
 end Adjoint
 
 /-! ## Direct sums -/
 
 omit [FiniteDimensional ℝ E] [Sobolev.DimensionLEFour E] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [FiniteDimensional ℝ V]
+    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X]
+      [FiniteDimensional ℝ V]
     [FiniteDimensional ℝ W] [FiniteDimensional ℝ V'] [FiniteDimensional ℝ W'] [Boundaryless X] in
 theorem EllipticSymbol.prod (h : EllipticSymbol P Q σ) (h' : EllipticSymbol P' Q' σ') :
     EllipticSymbol (P.sum P') (Q.sum Q') (fun x ξ v => (σ x ξ v.1, σ' x ξ v.2)) where
@@ -160,7 +165,8 @@ private theorem index_prod
   intro u
   refine Sobolev.HilbertSections.ext fun x => ?_
   rw [(hop.prod hop').sobolevOperator_apply (hP.sum hP') (hQ.sum hQ'), Bundle.sobolevSumEquiv_apply]
-  exact Prod.ext (hop.sobolevOperator_apply hP hQ u.1 x).symm (hop'.sobolevOperator_apply hP' hQ' u.2 x).symm
+  exact Prod.ext (hop.sobolevOperator_apply hP hQ u.1 x).symm (hop'.sobolevOperator_apply hP'
+    hQ' u.2 x).symm
 
 theorem EllipticSymbol.symbolIndex_prod (h : EllipticSymbol P Q σ) (h' : EllipticSymbol P' Q' σ') :
     symbolIndex (P.sum P') (Q.sum Q') (fun x ξ v => (σ x ξ v.1, σ' x ξ v.2)) =
@@ -168,7 +174,8 @@ theorem EllipticSymbol.symbolIndex_prod (h : EllipticSymbol P Q σ) (h' : Ellipt
   obtain ⟨D, hop, e⟩ := h.exists_realizer_index
   obtain ⟨D', hop', e'⟩ := h'.exists_realizer_index
   rw [e, e', EllipticSymbol.symbolIndex_eq_index (EllipticSymbol.prod h h') (hop.prod hop') 16]
-  exact (index_prod h.domainBundle_regular h.rangeBundle_regular h'.domainBundle_regular h'.rangeBundle_regular hop hop' 16).symm.trans
+  exact (index_prod h.domainBundle_regular h.rangeBundle_regular h'.domainBundle_regular
+    h'.rangeBundle_regular hop hop' 16).symm.trans
     ((fred h hop 16).index_prodMap (fred h' hop' 16))
 
 /-! ## Isomorphic symbols -/
@@ -201,14 +208,18 @@ theorem EllipticSymbol.symbolIndex_iso (h : EllipticSymbol P Q σ) (h' : Ellipti
   obtain ⟨D', hop', e'⟩ := h'.exists_realizer_index
   rw [e, e']
   exact index_iso (fred h hop 16) (fred h' hop' 16)
-    (compact_comm h.domainBundle_regular h.rangeBundle_regular h'.domainBundle_regular h'.rangeBundle_regular hop hop' hf hg comm 16)
-    (Bundle.bijective_mapSobolev h.domainBundle_regular h'.domainBundle_regular (hf.sob (h.domainBundle_regular.hom h'.domainBundle_regular)) bf)
-    (Bundle.bijective_mapSobolev h.rangeBundle_regular h'.rangeBundle_regular (hg.sob (h.rangeBundle_regular.hom h'.rangeBundle_regular)) bg)
+    (compact_comm h.domainBundle_regular h.rangeBundle_regular h'.domainBundle_regular
+      h'.rangeBundle_regular hop hop' hf hg comm 16)
+    (Bundle.bijective_mapSobolev h.domainBundle_regular h'.domainBundle_regular (hf.sob
+      (h.domainBundle_regular.hom h'.domainBundle_regular)) bf)
+    (Bundle.bijective_mapSobolev h.rangeBundle_regular h'.rangeBundle_regular (hg.sob
+      (h.rangeBundle_regular.hom h'.rangeBundle_regular)) bg)
 
 /-! ## Elliptic line segments -/
 
 omit [FiniteDimensional ℝ E] [Sobolev.DimensionLEFour E] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [FiniteDimensional ℝ V]
+    [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [CompactSpace X]
+      [FiniteDimensional ℝ V]
     [FiniteDimensional ℝ W] [Boundaryless X] in
 private theorem op_smul (hop : FirstOrder P Q D σ) (r : ℝ) : FirstOrder P Q (r • D) (r • σ) :=
   hop.post ((Bundle.smoothSection_clm_id (P := Q)).const_smul r)
@@ -226,7 +237,8 @@ private theorem fredholm_smul_add
       sobolevOperator m P Q (r • D + s • D₂) := by
     refine ContinuousLinearMap.ext fun u => Sobolev.HilbertSections.ext fun x => ?_
     change r • sobolevOperator m P Q D u x + s • sobolevOperator m P Q D₂ u x = _
-    rw [hop₃.sobolevOperator_apply hP hQ, hop.sobolevOperator_apply hP hQ, hop₂.sobolevOperator_apply hP hQ]
+    rw [hop₃.sobolevOperator_apply hP hQ, hop.sobolevOperator_apply hP hQ,
+      hop₂.sobolevOperator_apply hP hQ]
     rfl
   rw [e]
   exact hop₃.isFredholm hP hQ hb m
@@ -253,10 +265,11 @@ theorem EllipticSymbol.symbolIndex_line {τ : X → (E →L[ℝ] ℝ) → V → 
   obtain ⟨D, hop, e⟩ := h.exists_realizer_index
   obtain ⟨D', hop', e'⟩ := h'.exists_realizer_index
   rw [e, e']
-  exact index_line fun t ht => fredholm_smul_add h.domainBundle_regular h.rangeBundle_regular hop hop' _ _ (hb t ht) 16
+  exact index_line fun t ht => fredholm_smul_add h.domainBundle_regular h.rangeBundle_regular
+    hop hop' _ _ (hb t ht) 16
 
 end Yamabe.Index
 
 end
 
-end OAI
+end ExoticFourSphere

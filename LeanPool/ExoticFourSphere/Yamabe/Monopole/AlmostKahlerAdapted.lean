@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinCore
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusCartan
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerTorsion
 
-namespace OAI
-
 /-!
 # Adapted rotations
 
@@ -19,7 +17,7 @@ The axis-pair in the twisted almost-Kähler data singles out a Pin ambiguity in 
 spin group. A quaternion calculation gives the phase and sign transitions.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 
@@ -223,4 +221,4 @@ end Yamabe.Monopole.TwistedAlmostKahler
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -11,11 +11,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusCharts
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ThreeTorus
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Charts
 
-namespace OAI
-
 /-! Raw boundary gauge action. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -32,7 +30,8 @@ def onGauge (g : Tor3 → GaugeGroup) (u : Tor3 → TangentialFiber) (y : Tor3) 
 
 lemma onGauge_a (g : Tor3 → GaugeGroup) (u : Tor3 → TangentialFiber) (y : Tor3) (i : Fin 3) :
     (onGauge g u y).connection i =
-    Lie.Ad GaugeGroup (g y) ((u y).connection i) + Lie.logDerivative (fun z => (g z)⁻¹) y (Hexagonal.e i) := by
+    Lie.Ad GaugeGroup (g y) ((u y).connection i) + Lie.logDerivative (fun z =>
+      (g z)⁻¹) y (Hexagonal.e i) := by
   rw [onGauge,TangentialFiber.a_mk]
 lemma onGauge_v (g : Tor3 → GaugeGroup) (u : Tor3 → TangentialFiber) (y : Tor3) :
     (onGauge g u y).spinor = Spinor.gauge (g y) ((u y).spinor) := by
@@ -44,4 +43,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

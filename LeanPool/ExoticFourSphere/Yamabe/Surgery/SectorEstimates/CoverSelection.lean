@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.SectorEstimates.Aggregate
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.SectorEstimates.Block
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.SectorEstimates.FiniteCover
 
-namespace OAI
-
 /-!
 # Selecting bins and paying for losses
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -49,7 +49,8 @@ private lemma good_dichotomy {K S R D : ℝ} {g : Riemannian X} {q i w y}
     (h : BoxImageBounds K g q i w y) :
     (BoxSobolev g (boxImage q i w y)
       (K * Real.exp (-δ * R) / Real.exp (-D*R)) ∧ 1.99 < D) ∨
-    (g.volumeMeasure.real (boxImage q i w y) ≤ K * Real.exp (-δ * R) * Real.exp (-D*R) ∧ D < 2*S) := by
+    (g.volumeMeasure.real (boxImage q i w y) ≤ K * Real.exp (-δ * R) * Real.exp (-D*R) ∧ D
+      < 2*S) := by
   rcases hs.bright_or_dark with hb | hd
   · refine Or.inl ⟨h.2.2.mono ?_, hb.2⟩
     calc
@@ -97,4 +98,4 @@ end Yamabe.Surgery.SectorEstimates
 
 end
 
-end OAI
+end ExoticFourSphere

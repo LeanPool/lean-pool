@@ -7,15 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.TowerStage
 
-/-! Finite rooted trees record successive surface attachments. The terminal indices describe the circles available for further attachments. -/
+/-! Finite rooted trees record successive surface attachments. The terminal indices describe the
+circles available for further attachments. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -50,7 +50,8 @@ def HasLevels:Tower→List StageType→Prop
 variable {m : StageType} {r : TowerStage m} {h : r.Outlet → Tower} {x : Tower}
 variable {w : List StageType} {l : StageType} {g : FramedCircle} {i : r.Outlet}
 
-@[simp] lemma outlet_attach (j : (attach r h).Terminal) : terminalBoundary _ j = (h j.1).terminalBoundary j.2 := rfl
+@[simp] lemma outlet_attach (j : (attach r h).Terminal) : terminalBoundary _ j
+  = (h j.1).terminalBoundary j.2 := rfl
 @[simp] lemma outlet_leaf (j : (terminal g).Terminal) : terminalBoundary _ j = g := rfl
 attribute [simp] attachingBoundary
 
@@ -81,10 +82,12 @@ def interiorSupport (x : Tower) := x.support\x.attachingBoundary.support
 @[simp] lemma interior_leaf : (terminal g).interiorSupport =∅ := by simp[interiorSupport, support]
 
 lemma stage (h : r.Outlet → Tower) : r.support ⊆ (attach r h).support := subset_union_left
-lemma child_subset (h : r.Outlet → Tower) (i) : (h i).support ⊆ (attach r h).support := fun _ s => Or.inr <| mem_iUnion.mpr ⟨_, s⟩
+lemma child_subset (h : r.Outlet → Tower) (i) : (h i).support ⊆ (attach r h).support :=
+  fun _ s => Or.inr <| mem_iUnion.mpr ⟨_, s⟩
 lemma stageInterior_subset (h : r.Outlet → Tower) : r.interiorSupport ⊆
     (attach r h).interiorSupport := by
- rw[r.interiorSupport_eq, interiorSupport, attachingBoundary]; exact sdiff_subset_sdiff_left (stage h)
+ rw[r.interiorSupport_eq, interiorSupport, attachingBoundary]; exact sdiff_subset_sdiff_left
+   (stage h)
 
 lemma inlet_subset (x : Tower) : x.attachingBoundary.support ⊆ x.support := by
  cases x with
@@ -131,16 +134,19 @@ lemma entry (i : r.Outlet) : SameBoundaryGerm (h i).attachingBoundary.chart
 lemma interior_disjoint (i : r.Outlet) : Disjoint (h i).interiorSupport r.support := t.2.2.1 i
 lemma apart {i j} (n : i ≠ j) : Disjoint (h i).interiorSupport (h j).interiorSupport := t.2.2.2 n
 
-lemma entry_interiorSupport (i : r.Outlet) : (h i).attachingBoundary.support ⊆ r.interiorSupport := by
+lemma entry_interiorSupport (i : r.Outlet) : (h i).attachingBoundary.support ⊆ r.interiorSupport
+  := by
  rw[(t.entry i).framedCircle_image_eq]; exact r.tips _
 lemma contact (i : r.Outlet) : r.support ∩ (h i).support = (h i).attachingBoundary.support := by
  refine Subset.antisymm (fun x m => by_contradiction fun d =>
   disjoint_left.mp (t.interior_disjoint i) ⟨m.2, d⟩ m.1)
   (subset_inter ((t.entry_interiorSupport i).trans r.nostrict) (h i).inlet_subset)
 
-lemma sibling_interior_disjoint {i j} (n : i ≠ j) : Disjoint (h i).interiorSupport (h j).support := by
+lemma sibling_interior_disjoint {i j} (n : i ≠ j) : Disjoint (h i).interiorSupport (h j).support
+  := by
  rw[(h j).support_eq_union, disjoint_union_right]
- exact ⟨t.apart n, (t.interior_disjoint i).mono_right ((t.entry_interiorSupport j).trans r.nostrict)⟩
+ exact ⟨t.apart n, (t.interior_disjoint i).mono_right ((t.entry_interiorSupport j).trans
+   r.nostrict)⟩
 
 lemma sibling_inter_subset {i j} (n : i ≠ j) : (h i).support ∩ (h j).support ⊆ r.support := by
  rintro x ⟨y, z⟩
@@ -214,9 +220,11 @@ lemma Admissible.inessentialNeighborhood
    exact (a ()).inessentialNeighborhood o g.injective_circle
  | attach r h k =>
    rw[support, ←biUnion_univ]
-   have b (i : r.Outlet) (j : (h i).Terminal) : TrivialBoundaryTransport V ((h i).terminalBoundary j).circle := a ⟨_, j⟩
+   have b (i : r.Outlet) (j : (h i).Terminal) : TrivialBoundaryTransport V ((h
+     i).terminalBoundary j).circle := a ⟨_, j⟩
    have y (i : r.Outlet) := (child_subset h i).trans v
-   exact HasInessentialNeighborhood.iUnion r.compact_support finite_univ (fun i _ => compact_support _)
+   exact HasInessentialNeighborhood.iUnion r.compact_support finite_univ (fun i _ =>
+     compact_support _)
      (fun i _ => by rw[t.contact i]; exact FramedCircle.isPreconnected_image _)
      (fun _ _ _ _ => t.sibling_inter_subset)
      (r.inessentialNeighborhood o ((stage h).trans v) <| fun i => (t.entry i).circle_eq ▸
@@ -245,4 +253,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

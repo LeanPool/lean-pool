@@ -9,13 +9,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.TorusCoordi
 
 /-! Local coordinates for the two circles at a corner. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -79,7 +78,8 @@ lemma exists_tori_disjoint_of_compact (o : IsOpen V) (y : InessentialIn V V)
  have p j := Ioo_subset_Ioo_right (show u ≤ h from by linarith) (k j)
  let D (j : J) := torusMap (χ (m j)) (δ j) (δ j)
  have R (j) : torusImage (D j) ⊆ χ (m j) '' puncturedBidisk h := torusImage_subset_chartImage (p j)
- have eD (j) : Disjoint (torusImage (D j)) ((⋃i, K i) ∪ L) := (x _).mono_left (torusImage_subset_chartImage (k j))
+ have eD (j) : Disjoint (torusImage (D j)) ((⋃i, K i) ∪ L) := (x _).mono_left
+   (torusImage_subset_chartImage (k j))
  refine ⟨D, ⟨o, r, y, fun j => puncturedSquareData (s _) (p j),?_,?_⟩,
       fun j => ⟨torusCenter_mem (s _) (p j), (eD j).mono_right subset_union_right⟩⟩
 
@@ -89,7 +89,8 @@ lemma exists_tori_disjoint_of_compact (o : IsOpen V) (y : InessentialIn V V)
      rw[e]; exact disjoint_tori_of_distinct_radii (s _) (p p') (p q') (mt (n trivial trivial) w)
    exact (f e).mono (R _) (R _)
  intro j i
- refine (t _ _ (p j) i).mono <| subset_sdiff.mpr ⟨union_subset (a' _) (shellImage_subset_complement (s _)),
+ refine (t _ _ (p j) i).mono <| subset_sdiff.mpr ⟨union_subset (a' _)
+   (shellImage_subset_complement (s _)),
     disjoint_iUnion₂_right.mpr fun k (w : j ≠ k) => disjoint_union_left.mpr
       ⟨(eD k).symm.mono_left ((subset_iUnion K _).trans subset_union_left), ?_⟩⟩
  by_cases e : m j = m k
@@ -108,4 +109,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

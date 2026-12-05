@@ -10,13 +10,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.ShearStatic
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.Bounds
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.ExceptionalDiagonal
 
-namespace OAI
-
 /-!
 # Static pin product estimates
 
 This block has zero torsion and bounded weight gradient.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -83,7 +83,8 @@ private theorem tiny : SmallDefects (pairPinchedCollar s) p 0 := by
 private def lengthGradientSq (z : ℝ) := (deriv ell z)^2 / j z
 
 private theorem grad :
-    logWeightGradientNorm (pairPinchedCollar s) p ^ 2 = lengthGradientSq (p 0 / s) + lengthGradientSq (p 1 / s) := by
+    logWeightGradientNorm (pairPinchedCollar s) p ^ 2 = lengthGradientSq (p 0 / s)
+      + lengthGradientSq (p 1 / s) := by
   have dl := ell_smooth.differentiable (by simp)
   have d := ((zx hs p).chain (dl _).hasDerivAt).add
     ((zy hs p).chain (dl _).hasDerivAt)
@@ -106,7 +107,8 @@ end Pair
 
 public theorem pair_stats :
     ∃ C, 1 ≤ C ∧ ∀ s, 0 < s → ∀ p,
-      Bounds (pairPinchedCollar s) p C (max |p 0| s) (max |p 1| s) ∧ SmallDefects (pairPinchedCollar s) p 0 := by
+      Bounds (pairPinchedCollar s) p C (max |p 0| s) (max |p 1| s) ∧
+        SmallDefects (pairPinchedCollar s) p 0 := by
   obtain ⟨W,hW,hWb⟩ := weight_bounds
   obtain ⟨D,hD⟩ := Pair.cost_bound
   let C := max 1600 (max (W*W) (D+D))
@@ -197,4 +199,4 @@ end Yamabe.Surgery.ToricCorner.ExceptionalProfile
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryFieldOps
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
-namespace OAI
-
 /-!
 # Boundary fluxes on the hexagonal torus
 
@@ -20,6 +18,8 @@ so in transmission estimates the cap terms must be subtracted.
 Inputs are full traces in the periodic frame; in particular the
 Chern–Simons reference is zero throughout this file.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -32,8 +32,10 @@ open scoped RealInnerProductSpace
 /-- Frame Chern–Simons density without background subtraction,
 normalized for the node characteristic form `2⟨F∧F⟩`. -/
 def chargeD (u : TangentialTrace) (i : Node) (y : Tor3) : ℝ :=
-  2 * (∑ j, ⟪GaugeAlgebra.node i ((boundaryHessian 0 u y).connection j), GaugeAlgebra.node i ((u y).connection j)⟫)
-  + 4 * ⟪GaugeAlgebra.node i (GaugeAlgebra.bracket ((u y).connection 0) ((u y).connection 1)), GaugeAlgebra.node i ((u y).connection 2)⟫
+  2 * (∑ j, ⟪GaugeAlgebra.node i ((boundaryHessian 0 u y).connection j),
+    GaugeAlgebra.node i ((u y).connection j)⟫)
+  + 4 * ⟪GaugeAlgebra.node i (GaugeAlgebra.bracket ((u y).connection 0) ((u y).connection 1)),
+    GaugeAlgebra.node i ((u y).connection 2)⟫
 
 /-- Chern–Simons flux. -/
 def charge (u : TangentialTrace) (i : Node) : ℝ :=
@@ -41,7 +43,8 @@ def charge (u : TangentialTrace) (i : Node) : ℝ :=
 
 /-- Nonlinear tangential Dirac operator. -/
 def dirac (u : TangentialTrace) (y : Tor3) : Spinor :=
-  (∑ j, TangentialFiber.sym j (sliceDerivative j u y + TangentialFiber.adjoint ((u y).connection j) (u y))).spinor
+  (∑ j, TangentialFiber.sym j (sliceDerivative j u y + TangentialFiber.adjoint ((u y).connection
+    j) (u y))).spinor
 
 /-- Dirac energy flux. -/
 def spin (u : TangentialTrace) : ℝ :=
@@ -67,4 +70,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

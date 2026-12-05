@@ -7,10 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.MomentMap.StabilizerDiagonal
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # Global nonvanishing and properness of the companion moment
 
@@ -23,6 +19,10 @@ preserves the old diagonal stabilizer and produces a strictly larger one.
 This argument yields the constant in the companion paper’s curvature gap
 estimate. The classification of the three calibrated orbits is a separate question.
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
 
 namespace Yamabe.MomentMap
 
@@ -96,7 +96,8 @@ theorem nonvanishing : Nonvanishing := by
   classical
   intro v hv
   by_contra hne
-  let P (n : ℕ) := ∃ w : CoefficientSpace, moment w = 0 ∧ w ≠ 0 ∧ Module.finrank ℝ (stabilizer w) = n
+  let P (n : ℕ) := ∃ w : CoefficientSpace, moment w = 0 ∧ w ≠ 0 ∧
+    Module.finrank ℝ (stabilizer w) = n
   have hp : P (Module.finrank ℝ (stabilizer v)) := ⟨v, hv, hne, rfl⟩
   obtain ⟨w, hw, hn, hr⟩ := Nat.findGreatest_spec (stabilizer_rank_le v) hp
   obtain ⟨w', hw', hn', he⟩ := larger_stabilizer hw hn
@@ -117,4 +118,4 @@ end Yamabe.MomentMap
 
 end
 
-end OAI
+end ExoticFourSphere

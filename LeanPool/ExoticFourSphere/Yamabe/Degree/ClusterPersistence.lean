@@ -14,11 +14,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Gauge.PairSegments
 import LeanPool.ExoticFourSphere.Analysis.Fredholm.CompactOperators
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ImplicitFunction
 
-namespace OAI
-
 /-! # Persistence of isolated clusters -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 open Set Filter Topology
 open scoped ContDiff
@@ -335,7 +333,8 @@ theorem tight_zeroQ {x : X}
   · have hm : Tendsto (fun w : P × X => (w.1,sl.proj w.2)) (𝓝 (p,x)) (𝓝 (p,x)) :=
       continuousAt_fst.prodMk_nhds (sl.tendsto_proj.comp continuousAt_snd)
     have hb : ∀ᶠ w in 𝓝 (p,x),
-        a.orbitProjection w.2 ∈ zeroQ a (f w.1) → a.orbitProjection w.2 ∈ a.orbitProjection '' k w.1 := by
+        a.orbitProjection w.2 ∈ zeroQ a (f w.1) → a.orbitProjection w.2 ∈ a.orbitProjection '' k
+          w.1 := by
       filter_upwards [hm.eventually hcap, continuousAt_fst.eventually he,
         continuousAt_snd.eventually (sl.isOpen.mem_nhds sl.mem)] with w hw hew hu'
       intro hz
@@ -343,7 +342,8 @@ theorem tight_zeroQ {x : X}
       have hz' := at_zeroQ hew (x := sl.proj w.2) (by rw [hq]; exact hz)
       exact ⟨_,hw (show F w.1 (sl.proj w.2) = 0 from Prod.ext hz' (sl.aligned hu')),hq⟩
     filter_upwards [eventually_rep (a := a)
-      (r := fun q y => a.orbitProjection y ∈ zeroQ a (f q) → a.orbitProjection y ∈ a.orbitProjection '' k q) hb]
+      (r := fun q y => a.orbitProjection y ∈ zeroQ a (f q) → a.orbitProjection y ∈
+        a.orbitProjection '' k q) hb]
     rintro ⟨q,y⟩ ⟨y',hy,h⟩
     rwa [← show a.orbitProjection y' = y from hy]
   · filter_upwards [hu] with q hq
@@ -526,7 +526,8 @@ public theorem OrientedFamilyAt.eventually_orient_eq_of_persistence
   have h1 := hkq.soundAt hx
   have h2 := hlq.soundAt hx'
   have eq : o q x = o' q x :=
-    (OperatorPair.isoTransport _ _ _ _ _).injective ((h1.respects g).trans (hg.trans (h2.respects g).symm))
+    (OperatorPair.isoTransport _ _ _ _ _).injective ((h1.respects g).trans (hg.trans
+      (h2.respects g).symm))
   exact (h1.soundAt.plim.eventually_eq_iff h2.soundAt.plim).mono fun _ hh => hh.mpr eq
 
 /-! Gauge invariance of orientation data as a germ. -/
@@ -538,7 +539,8 @@ variable {f : P → X → Y} {o : ∀ q, OrientationField a (f q)}
 
 omit [CompleteSpace X] [CompleteSpace Y] in
 theorem tendsto_linearization (a : AffineAction G X) (hc : SmoothFamilyAt f p x) :
-    Tendsto (fun w : P × X => linearization a (f w.1) w.2) (𝓝 (p,x)) (𝓝 (linearization a (f p) x)) := by
+    Tendsto (fun w : P × X => linearization a (f w.1) w.2) (𝓝 (p,x)) (𝓝 (linearization a (f p)
+      x)) := by
   rw [OperatorPair.tendsto_iff]
   exact ⟨(a.continuous_velocity.comp continuous_snd).continuousAt, hc.2.2⟩
 
@@ -577,7 +579,8 @@ theorem SoundGerm.sound_act (h : SoundGerm a b f o p x)
   have i := e.iso g x
   have hc := (family_act he (h.mono fun _ h => h.familyC) g).point
   refine ⟨hc, i.fredholm s.fredholm, (i.index_eq s.fredholm).symm.trans s.index, ?_, ?_⟩
-  · exact fun r => ((e.invariantOrientation_mul s.fredholm (o p) r g).mp (s.respects _)).mp (s.respects g)
+  · exact fun r => ((e.invariantOrientation_mul s.fredholm (o p) r g).mp (s.respects _)).mp
+    (s.respects g)
   · have hm := inv_shift a p x g
     have hi : ∀ᶠ w in 𝓝 (p,a.act g x),
         (linearization a (f w.1) (a.act g⁻¹ w.2)).Iso (linearization a (f w.1) w.2)
@@ -652,8 +655,10 @@ public theorem OrientedFamilyAt.reorientAt_of_persistence
     obtain ⟨hgood,hidx⟩ := hw (he.compact h.bGood _)
     exact ⟨hgood,hidx.trans s.index⟩
   have hseg : ∀ᶠ w in 𝓝 (p,x),
-      ∀ t : I, ((linearization a (f w.1) w.2).segment (linearization a (g w.1) w.2) t).IsFredholm := by
-    filter_upwards [tseG.eventually s.fredholm.eventually_isFredholm_segment, hu, hv] with w hw hu hv
+      ∀ t : I, ((linearization a (f w.1) w.2).segment (linearization a (g w.1) w.2)
+        t).IsFredholm := by
+    filter_upwards [tseG.eventually s.fredholm.eventually_isFredholm_segment, hu,
+      hv] with w hw hu hv
     exact hw hu.fredholm hv.1 rfl
   filter_upwards [hu,hv,hc x hx,hseg.eventually_nhds,
       continuousAt_fst.eventually hf, continuousAt_fst.eventually hg]
@@ -661,7 +666,8 @@ public theorem OrientedFamilyAt.reorientAt_of_persistence
   refine ⟨hc,hv.1,hv.2,fun r => ?_,?_⟩
   · unfold InvariantOrientation reorient
     rw [(hef.iso r _).isoTransport_segmentTransport (heg.iso r _) hseg.self_of_nhds, hu.respects r]
-  · exact PairOrientationLimit.segmentTransport hu.plim (tendsto_linearization a hc) hseg.self_of_nhds hseg
+  · exact PairOrientationLimit.segmentTransport hu.plim (tendsto_linearization a hc)
+    hseg.self_of_nhds hseg
 
 /-! The deformation theorem -/
 
@@ -702,4 +708,4 @@ public theorem exists_deform_prod_of_persistence [T2Space T]
 
 end Yamabe.Degree
 
-end OAI
+end ExoticFourSphere

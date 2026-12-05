@@ -12,13 +12,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Wedge
 
-namespace OAI
-
 /-!
 Collar geometry: LC in a positive parallel coframe.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 noncomputable section
 namespace Yamabe.TorusCap.Hexagonal.DiskBundleFrame
 open Manifolds Filter Set
@@ -32,7 +31,8 @@ private abbrev U := ℝ × (Fin 3 → ℝ)
 private abbrev g : Riemannian X := Solder.metric frame
 
 private lemma cons_pos :
-    LinearOrientation.Pos (LinearOrientation.prod LinearOrientation.real (LinearOrientation.standard 3)) (LinearOrientation.standard 4)
+    LinearOrientation.Pos (LinearOrientation.prod LinearOrientation.real
+      (LinearOrientation.standard 3)) (LinearOrientation.standard 4)
       (Fin.consLinearEquiv ℝ (fun _ : Fin 4 => ℝ)).toContinuousLinearEquiv := by
   refine ⟨(Fin.consLinearEquiv _ _).bijective, ?_⟩
   unfold LinearOrientation.real LinearOrientation.standard
@@ -54,11 +54,14 @@ private lemma cons_pos :
     cases j using Fin.cases <;> simp [Pi.single_apply, Ne.symm (Fin.succ_ne_zero _)]
 
 private lemma frame_pos (z : X) :
-    ((Orientation.prod Orientation.real threeTorusOrientation) z).Pos (LinearOrientation.coordinateOrientation 4) (frame z) := by
-  have hh : LinearOrientation.Pos (LinearOrientation.standard 3) (LinearOrientation.standard 3) hex := by
+    ((Orientation.prod Orientation.real threeTorusOrientation) z).Pos
+      (LinearOrientation.coordinateOrientation 4) (frame z) := by
+  have hh : LinearOrientation.Pos (LinearOrientation.standard 3) (LinearOrientation.standard 3)
+    hex := by
     rw [LinearOrientation.pos_iff_det_pos]
     exact lt_of_lt_of_eq zero_lt_one det_hex.symm
-  exact (LinearOrientation.pos_rn 4).comp (cons_pos.comp ((LinearOrientation.pos_id LinearOrientation.real).prodMap hh))
+  exact (LinearOrientation.pos_rn 4).comp (cons_pos.comp ((LinearOrientation.pos_id
+    LinearOrientation.real).prodMap hh))
 
 private lemma cert : FlatFrame (Orientation.prod Orientation.real threeTorusOrientation) frame :=
   .of_pos (tangentBundle_flat X) smooth_const frame_pos
@@ -81,10 +84,12 @@ private lemma lc : Solder.leviCivita (1 : Bundle X SO4) frame = 0 := by
     funext x
     simp [VectorConnection.hom]
   funext x
-  have hc : ((tangentBundle X).hom (1 : VectorBundle X E4)).covariantDerivativeWithin 0 frame univ x = 0 := by
+  have hc : ((tangentBundle X).hom (1 : VectorBundle X E4)).covariantDerivativeWithin 0 frame
+    univ x = 0 := by
     rw [tangentBundle_flat]
     exact cov_const _ _
-  rw [Solder.leviCivita, Solder.leviCivitaWithin, Bundle.push_one, Solder.vectorLeviCivitaWithin, riem_lc, hz, hc]
+  rw [Solder.leviCivita, Solder.leviCivitaWithin, Bundle.push_one,
+    Solder.vectorLeviCivitaWithin, riem_lc, hz, hc]
   simp
 
 open scoped LieCharts in
@@ -122,9 +127,9 @@ public theorem geometry : GeometryIdentities where
 end Yamabe.TorusCap.Hexagonal.DiskBundleFrame
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap.Hexagonal
 
@@ -132,4 +137,4 @@ public theorem geometry : GeometryIdentities := DiskBundleFrame.geometry
 
 end Yamabe.TorusCap.Hexagonal
 
-end OAI
+end ExoticFourSphere

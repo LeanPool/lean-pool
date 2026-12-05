@@ -15,8 +15,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Gauge.OrbitSpace
 import LeanPool.ExoticFourSphere.Yamabe.Cohomology.HomotopyInvariance
 import Mathlib.Analysis.Convex.Contractible
 
-namespace OAI
-
 /-!
 # Comparison along a path
 
@@ -25,7 +23,7 @@ lemma applies on each stratum. Induction then proves the trace vanishing needed
 to compare the endpoint counts.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Continuation
 
@@ -45,7 +43,8 @@ include ha
 /-- At a free point, arbitrarily small convex slices map homeomorphically onto
 open subsets of the orbit space. -/
 private theorem exists_convex_patch (hx : a.Free x) {V : Set E} (hV : V ∈ 𝓝 x) :
-    ∃ S : Set E, x ∈ S ∧ S ⊆ V ∧ Convex ℝ S ∧ IsOpenEmbedding (S.domRestrict a.orbitProjection) := by
+    ∃ S : Set E, x ∈ S ∧ S ⊆ V ∧ Convex ℝ S ∧ IsOpenEmbedding (S.domRestrict a.orbitProjection)
+      := by
   obtain ⟨B, ⟨t⟩⟩ := ha.has_slice hx
   obtain ⟨r, hr, hsub⟩ := Metric.mem_nhds_iff.mp
     (inter_mem hV (inter_mem t.mem_nhds t.eventually_proj))
@@ -159,7 +158,8 @@ private theorem initial :
     ∃ s : ParameterStage I, ∀ z : S.SolutionSpace s, z.p = 0 → z.reg := by
   let s := ParameterStage.base I
   obtain ⟨J, hJ, j, hj⟩ := h.stabilize s 0 (SolutionSpace.p ⁻¹' {0})
-    (fun _ hz => h.fiber_zero_top hz) ((h.properFamily s).proper.isCompact_preimage isCompact_singleton)
+    (fun _ hz => h.fiber_zero_top hz) ((h.properFamily s).proper.isCompact_preimage
+      isCompact_singleton)
   refine ⟨s.extend j, ?_⟩
   intro z hz
   have hr : z ∈ range (enlarge (s := s) j) := by
@@ -202,7 +202,8 @@ private noncomputable def inductionData (h : S.Comparison) : InductionData where
     let f (z : S.M s k) := (z.val.p, z.val.cfg z.property.1)
     let := ((h.regular_equations k).fredholmEquation 0).aGood.metrizableSpace
     let : StronglyLocallyContractibleSpace (S.layer k).Configuration :=
-      slc ((h.regular_equations k).fredholmEquation 0).aGood (h.regular_equations k).openU (h.regular_equations k).free
+      slc ((h.regular_equations k).fredholmEquation 0).aGood (h.regular_equations k).openU
+        (h.regular_equations k).free
     let := normed_slc s.parameters
     refine ⟨_, inferInstance, f, inferInstance, inferInstance, h.acyclic_prod s k hk hg, ?_, ?_⟩
     · exact ((h.properFamily s).isEmbedding_config k).continuous.comp
@@ -223,9 +224,9 @@ public theorem count_eq_zero_aux (h : S.Comparison) : (S.layer 0).count = 0 := b
 end LayerFamily.Comparison
 end Yamabe.Continuation
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 namespace Yamabe.Continuation.LayerFamily
 
@@ -241,4 +242,4 @@ public theorem Comparison.count_eq_zero {I : Type} {S : LayerFamily I}
 
 end Yamabe.Continuation.LayerFamily
 
-end OAI
+end ExoticFourSphere

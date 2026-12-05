@@ -7,8 +7,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.FiberTransport
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.DeterminantOrientation
 
-namespace OAI
-
 /-!
 # Orientation convergence
 
@@ -19,6 +17,8 @@ transport along paths in the space of Fredholm operators.
 Definitions. The interface (proofs of invariance under all choices,
 continuity of operations, etc.) assumes Banach spaces.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 @[expose] public section
@@ -51,7 +51,8 @@ def defaultRow (L : E →L[ℝ] F) : E →L[ℝ] L.ker :=
 def frameIdentification (L L' : E →L[ℝ] F) : DetOrientation L' →ₛ DetOrientation L :=
   let c := (defaultColumn L).2
   let r := defaultRow (L.coprod c)
-  (frameOrientation L' c r (LinearOrientation.pos _)).trans (frameOrientation L c r (LinearOrientation.pos _)).symm
+  (frameOrientation L' c r (LinearOrientation.pos _)).trans (frameOrientation L c r
+    (LinearOrientation.pos _)).symm
 
 end DetOrientation
 
@@ -85,4 +86,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

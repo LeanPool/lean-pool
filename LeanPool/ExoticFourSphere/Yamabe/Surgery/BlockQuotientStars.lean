@@ -12,8 +12,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockPoint.SeamStep
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CornerFans
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalCharts
 
-namespace OAI
-
 /-!
 # Local certificates for the closed block quotient
 
@@ -27,6 +25,8 @@ In all cases we check that the face identifications match the petal germs,
 that petals locally tile after restricting to the closed blocks, and that
 overlaps at a parameter are identified by the face gluings.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -103,7 +103,8 @@ theorem tile {e x} (hx : x ∈ firstSingle e) :
   filter_upwards [
     (isOpen_lt continuous_fst.fst.abs continuous_const).eventually_mem hw,
     continuous_snd.continuousAt.eventually (isOpen_interior.eventually_mem hx),
-    (invLocalDiffeomorphismAt_seam e hn).smoothAt.continuousAt.snd.eventually (isOpen_interior.eventually_mem hy)
+    (invLocalDiffeomorphismAt_seam e hn).smoothAt.continuousAt.snd.eventually
+      (isOpen_interior.eventually_mem hy)
   ] with z hz hz₁ hz₂
   have ht : |(seam e z).1.1| < width := by rwa [seam_fst, abs_neg]
   rw [step_firstMap e hz, firstMap_mem_core e hz, secondMap_mem_core e.dst ht, seam_fst,
@@ -185,7 +186,8 @@ theorem center_core (hx : x.OnCore) (p : DevelopedSector) : developedSectorMap p
 
 theorem developedSector_compare {y : CornerCoord} {p p' : DevelopedSector} (hx : x.OnCore)
     (hy : y.OnCore)
-    (he : developedSectorMap p x = developedSectorMap p' y) : p.sector = p'.sector ∧ p.develop x = p'.develop y :=
+    (he : developedSectorMap p x = developedSectorMap p' y) : p.sector = p'.sector ∧ p.develop x
+      = p'.develop y :=
   (sectorMap_injective _ _ (dev_box hx p) (dev_box hy p')).mp he
 
 theorem developedSector_lh (hx : x.OnCore) (p : DevelopedSector) : LocalHomeomorphismAt
@@ -197,7 +199,8 @@ theorem developedSector_lh (hx : x.OnCore) (p : DevelopedSector) : LocalHomeomor
     right_inv := p.develop_undevelop
     continuous_toFun := p.continuous_develop
     continuous_invFun := p.continuous_undevelop }
-  LocalHomeomorphismAt.comp (localDiffeomorphismAt_sectorMap p.sector (dev_box hx p)).localHomeomorphismAt (dev.isLocalHomeomorph x)
+  LocalHomeomorphismAt.comp (localDiffeomorphismAt_sectorMap p.sector (dev_box hx
+    p)).localHomeomorphismAt (dev.isLocalHomeomorph x)
 
 theorem developedSector_step (hx : x.OnCore) (p : DevelopedSector) :
     step p.sector.edge ∘ developedSectorMap p =ᶠ[𝓝 x] developedSectorMap p.next := by
@@ -205,12 +208,14 @@ theorem developedSector_step (hx : x.OnCore) (p : DevelopedSector) :
   filter_upwards [p.continuous_develop.continuousAt.eventually
     (step_sectorMap p.sector hz.1 (by rw [hz.2, abs_zero]; norm_num [Seam.rotLo]))]
     with y he
-  simpa only [Function.comp_apply, developedSectorMap, DevelopedSector.sector_next, DevelopedSector.develop_next] using he
+  simpa only [Function.comp_apply, developedSectorMap, DevelopedSector.sector_next,
+    DevelopedSector.develop_next] using he
 
 /-- Compatibility with all incident seam generators, in either direction. -/
 theorem developedSector_step_all (hx : x.OnCore) (p : DevelopedSector) (l : glue.Label)
     (hl : developedSectorMap p x ∈ glue.d l) :
-    ∃ p' : DevelopedSector, p'.fan = p.fan ∧ glue.f l ∘ developedSectorMap p =ᶠ[𝓝 x] developedSectorMap p' := by
+    ∃ p' : DevelopedSector, p'.fan = p.fan ∧ glue.f l ∘ developedSectorMap p =ᶠ[𝓝 x]
+      developedSectorMap p' := by
   rcases l with e | e
   · obtain rfl : e = p.sector.edge := firstFace_unique hl (center_face hx p)
     exact ⟨p.next, p.fan_next, developedSector_step hx p⟩
@@ -224,7 +229,8 @@ theorem developedSector_step_all (hx : x.OnCore) (p : DevelopedSector) (l : glue
     obtain rfl : e = p.prev.sector.edge := by
       simpa only [Seam.source_dst] using congrArg Seam.source eq
     refine ⟨p.prev, p.fan_prev, ?_⟩
-    exact (hf.symm.fun_comp (stepInv _)).trans ((developedSector_lh hx p.prev).continuousAt.eventually
+    exact (hf.symm.fun_comp (stepInv _)).trans ((developedSector_lh hx
+      p.prev).continuousAt.eventually
       (invLocalDiffeomorphismAt_step (center_face hx p.prev)).left)
 
 /-- Overlaps right on the corner are handled by walking around the fan. -/
@@ -238,9 +244,11 @@ theorem developedSector_rel_center (hx : x.OnCore) {p p' : DevelopedSector} (hf 
 on a seam or on the corner itself, and is identified by the gluings. -/
 theorem developedSector_rel (hx : x.OnCore) :
     ∀ᶠ y in 𝓝 x, ∀ p p' : DevelopedSector, p.fan = p'.fan → developedSectorMap p y ∈ core →
-      developedSectorMap p' y ∈ core → glue.Rel (developedSectorMap p y) (developedSectorMap p' y) := by
+      developedSectorMap p' y ∈ core → glue.Rel (developedSectorMap p y) (developedSectorMap p'
+        y) := by
   refine eventually_all.2 fun p => eventually_all.2 fun p' => ?_
-  filter_upwards [near_box hx, developedSector_step hx p, developedSector_step hx p'] with y hy hs hs'
+  filter_upwards [near_box hx, developedSector_step hx p, developedSector_step hx p'] with y hy
+    hs hs'
   rw [developedSector_core (hy p), developedSector_core (hy p')]
   intro hf hp hp'
   rcases DevelopedSector.quadrant_overlap hf hp hp' with rfl | ⟨rfl, h⟩ | ⟨rfl, h⟩ | h
@@ -272,7 +280,8 @@ def corner (k : Fin 5) (hx : x.OnCore) : glue.Star where
 theorem develop_surjective (hx : x.OnCore) (s : Sector) :
     ∃ y : CornerCoord, y.OnCore ∧ (DevelopedSector.base s).develop y = x :=
   ⟨_, ((DevelopedSector.base s).develop_onCore_iff _).1
-    (by rw [DevelopedSector.develop_undevelop]; exact hx), (DevelopedSector.base s).develop_undevelop x⟩
+    (by rw [DevelopedSector.develop_undevelop]; exact hx), (DevelopedSector.base
+      s).develop_undevelop x⟩
 
 /-- Every closed-block point now has a certificate. -/
 theorem full : glue.Full := by
@@ -305,7 +314,8 @@ theorem developedSector_germ_fiber (p : DevelopedSector) {x : CornerCoord} (hx :
 
 theorem developedSector_eq (p : DevelopedSector) {x : CornerCoord} (hx : x.OnCore) {z}
     (hz : z ∈ core) :
-    q (developedSectorMap p x) = q z ↔ ∃ p' : DevelopedSector, p'.fan = p.fan ∧ developedSectorMap p' x = z :=
+    q (developedSectorMap p x) = q z ↔ ∃ p' : DevelopedSector, p'.fan = p.fan ∧
+      developedSectorMap p' x = z :=
   (developedSector_germ_fiber g p hx).self_of_nhds z hz
 
 theorem sector_eq_iff {p p' : DevelopedSector} {x y : CornerCoord}
@@ -319,11 +329,13 @@ theorem sector_eq_iff {p p' : DevelopedSector} {x y : CornerCoord}
     refine ⟨hf.symm.trans (congrArg Sector.fan hs), ?_⟩
     rcases (DevelopedSector.sector_develop_eq_iff hs x y).mp he with ⟨_, h⟩ | ⟨hne, h⟩
     · exact Or.inl h
-    · exact Or.inr ⟨hf.symm.trans (((DevelopedSector.develop_same_sector hs).resolve_left hne).1), h⟩
+    · exact Or.inr ⟨hf.symm.trans (((DevelopedSector.develop_same_sector hs).resolve_left
+      hne).1), h⟩
   · rintro ⟨hf, rfl | ⟨h4, rfl⟩⟩
     · exact ⟨p', hf.symm, rfl⟩
     · refine ⟨p'.opposite, p'.fan_opposite.trans hf.symm, ?_⟩
-      simp only [developedSectorMap, DevelopedSector.sector_opposite, DevelopedSector.develop_opposite (hf.symm.trans h4),
+      simp only [developedSectorMap, DevelopedSector.sector_opposite,
+        DevelopedSector.develop_opposite (hf.symm.trans h4),
         deck_deck]
 
 theorem sector_fan {s t : Sector} {x y : CornerCoord}
@@ -343,7 +355,8 @@ theorem sector_injective {s : Sector} (hs : s.fan ≠ 4) {x y : CornerCoord}
 
 theorem sector_zero {s t : Sector} (h : s.fan = t.fan) :
     q (sectorMap s 0) = q (sectorMap t 0) := by
-  simpa only [Function.comp_apply, developedSectorMap, DevelopedSector.sector_base, DevelopedSector.develop_base_zero] using
+  simpa only [Function.comp_apply, developedSectorMap, DevelopedSector.sector_base,
+    DevelopedSector.develop_base_zero] using
     (developedSector_germ g (p := .base s) (p' := .base t) h (x := 0) ⟨rfl, rfl⟩).self_of_nhds
 
 end Yamabe.Surgery.BlockGluing
@@ -352,4 +365,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

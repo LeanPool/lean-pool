@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Metric
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Orientation.Standard
 
-namespace OAI
-
 /-! The orientation induced by a solder field. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -32,4 +32,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

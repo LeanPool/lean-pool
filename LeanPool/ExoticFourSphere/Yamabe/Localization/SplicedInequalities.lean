@@ -20,8 +20,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Local
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 
-namespace OAI
-
 /-!
 # The spliced inequalities
 
@@ -37,7 +35,7 @@ Constants:
 * J: cutoff slip coefficient (twisted almost-Kähler and WB)
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Localization.Energy.Splice
@@ -63,7 +61,8 @@ private structure Costs (A C M T W J : ℝ) : Prop where
 
 private theorem exists_costs (hA : 1 ≤ A) (hC : 1 ≤ C) (M : ℝ) :
     ∃ T W J, Costs A C M T W J := by
-  obtain ⟨T, hT, est⟩ := Defect.exists_estimates Calibration.coefficients_good (HybridGeometry.low_le_maxWeight hA) M
+  obtain ⟨T, hT, est⟩ := Defect.exists_estimates Calibration.coefficients_good
+    (HybridGeometry.low_le_maxWeight hA) M
   let W := max C (max M (HybridGeometry.controlConstant A C))
   have cw : C ≤ W := le_max_left ..
   let D := HybridGeometry.cutoffBound * C
@@ -87,20 +86,24 @@ private structure Piece (b : HybridGeometry X) (o : Orientation X) (q : Equation
 
 namespace Piece
 
-variable {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X} {t : ℝ}
+variable {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B
+  : Bundle X SpinGaugeGroup} {z : Configuration X} {t : ℝ}
     {d r : X → ℝ}
     (p : Piece b o q B z A C t M T W J d r) {x : X}
 include p
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X] [RegularModel
     X ⊤] [CompactSpace X] in
 private lemma solder : B.rotationBundle.SmoothSolder ⊤ q.solderForm :=
   fun x => p.associatedEquation.good.solder x (mem_univ _)
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X] [RegularModel
     X ⊤] [CompactSpace X] in
 private lemma cfg2 : B.SmoothConfig 2 z :=
-  fun x => ⟨Bundle.SmoothSectionWithin.of_le (p.config x).1 le_top, Bundle.SmoothSectionWithin.of_le (p.config x).2 le_top⟩
+  fun x => ⟨Bundle.SmoothSectionWithin.of_le (p.config x).1 le_top,
+    Bundle.SmoothSectionWithin.of_le (p.config x).2 le_top⟩
 
 private lemma integrable (f : X → ℝ) (hf : Continuous f) : Integrable f q.metric.volumeMeasure :=
   p.toEstimateHypotheses.regular.integrable hf
@@ -162,7 +165,8 @@ private lemma almostKahler_currents :
   have lo := p.supports hx
   have pos := p.supports_pos hx
   have hw := (p.bound x).weight p.costs.one_le_A pos
-  refine est x (p.associatedEquation.valid p.base pos) (p.associatedEquation.α_eq_almostKahler p.base lo)
+  refine est x (p.associatedEquation.valid p.base pos) (p.associatedEquation.α_eq_almostKahler
+    p.base lo)
     (p.associatedEquation.prescription_eq_almostKahler lo) hw.1 hw.2 ?_ ?_ (p.spin x)
   · rw [p.associatedEquation.metric]; exact ((p.bound x).almostKahler pos).p
   · rw [p.associatedEquation.metric]; exact (p.bound x).torsion p.costs.one_le_A pos
@@ -172,7 +176,8 @@ omit [CompactSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpa
 private lemma almostKahler {J₁ J₂}
     (est : Defect.AtPoint T (HybridGeometry.calibrationBound A) t b.kahlerData q B z J₁ J₂ x)
     (hx : b.energyCutoff x ≠ 0) :
-    CalibratedEstimates (HybridGeometry.torsionTolerance A) T (Real.exp (-t)) (d x) (r x) (b.energyCutoff x)
+    CalibratedEstimates (HybridGeometry.torsionTolerance A) T (Real.exp (-t)) (d x) (r x)
+      (b.energyCutoff x)
       (q.kineticDensity B z x)
       ((b.kahlerData x).distCalibratedOrbits (q.solderForm x) (z.v x))
       ((b.kahlerData x).distRegularOrbit (q.solderForm x) (z.v x))
@@ -198,26 +203,31 @@ private lemma almostKahler {J₁ J₂}
 omit [CompactSpace X] in
 private lemma weitzenbock (hx : b.energyCutoff x ≠ 1) :
     q.kineticDensity B z x + (4 * W)⁻¹ * (‖z.v x‖ ^ 4 + ‖q.Fplus B z.A x‖ ^ 2) +
-      ‖DualityComponents.partB (q.Fplus B z.A x)‖ ^ 2 ≤ q.heat z x + Equation.energyBound W * d x := by
+      ‖DualityComponents.partB (q.Fplus B z.A x)‖ ^ 2 ≤ q.heat z x + Equation.energyBound W
+        * d x := by
   have hr : B.rotationBundle.Regular ⊤ := p.bundle.push SpinGaugeGroup.rot
   have hc := p.associatedEquation.control hr p.base p.bound p.costs.one_le_A p.costs.one_le_C x
   rw [← div_eq_inv_mul]
   refine le_trans ?_ (Equation.heat_energy p.bundle p.associatedEquation.good (p.cfg2 x)
     (by rw [p.op]) p.costs.one_le_W
-    (hc.mono (HybridGeometry.one_le_controlConstant _ _) p.costs.controlConstant_le_W) ((p.sd x).trans p.costs.leW_M)
+    (hc.mono (HybridGeometry.one_le_controlConstant _ _) p.costs.controlConstant_le_W) ((p.sd
+      x).trans p.costs.leW_M)
     (p.marked.d_nonneg x) ?_)
-  · exact add_le_add le_rfl (pow_le_pow_left₀ (norm_nonneg _) (DualityComponents.parts.norm_left_le _) 2)
+  · exact add_le_add le_rfl (pow_le_pow_left₀ (norm_nonneg _)
+    (DualityComponents.parts.norm_left_le _) 2)
   intro hd
   rcases p.marked.clear x hd with ⟨eq, _⟩ | ⟨eq, small⟩
   · exact (hx (HybridGeometry.energyCutoff_one (by rw [eq]; norm_num))).elim
   · have lo : b.σ x < 0.2 := by rw [eq]; norm_num
-    refine ⟨p.associatedEquation.α_eq_lc p.base lo, p.associatedEquation.prescription_eq_ordinary lo, ?_⟩
+    refine ⟨p.associatedEquation.α_eq_lc p.base lo,
+      p.associatedEquation.prescription_eq_ordinary lo, ?_⟩
     rw [p.associatedEquation.metric, max_comm]
     exact small.trans (mul_le_mul_of_nonneg_right p.costs.leW_C (p.marked.d_nonneg x))
 
 private lemma heat (rule : GradientRule) :
     ∃ c0, ZeroIntegralTerm q.metric.volumeMeasure c0 ∧
-      ∀ x, CurrentProductRule J (d x) (b.energyCutoff x) (q.kineticDensity B z x) (q.heat z x) (c0 x) := by
+      ∀ x, CurrentProductRule J (d x) (b.energyCutoff x) (q.kineticDensity B z x) (q.heat z x)
+        (c0 x) := by
   have hw := zero_le_one.trans p.costs.one_le_W
   have sm : Smooth ⊤ (fun x => ‖z.v x‖ ^ 2) := fun x => (p.config x).norm_sq_v
   refine p.cut.heat rule p.solder.metric p.solder.isInvertible p.integrable
@@ -232,19 +242,23 @@ end PerPiece
 
 private theorem splice (rule : GradientRule) (costs : Costs A C M T W J)
     {ρ L : ℝ}
-    (works : PointwiseEstimate (HybridGeometry.torsionTolerance A) T (4 * W)⁻¹ (Equation.energyBound W) J ρ L) :
+    (works : PointwiseEstimate (HybridGeometry.torsionTolerance A) T (4
+      * W)⁻¹ (Equation.energyBound W) J ρ L) :
     SpliceBounds A C M ρ L := by
   intro X E _ _ _ _ _ _ _ _ _ _ _ _ _ b o q B z t d r ready marked spin sd
   have p : Piece b o q B z A C t M T W J d r := ⟨ready, costs, marked, spin, sd⟩
   obtain ⟨J₁, J₂, est⟩ := p.almostKahler_currents
-  obtain ⟨c1, cor1, currentProductRule₁⟩ := p.cut.current p.solder p.integrable costs.T_nonneg costs.leJ_almostKahler
+  obtain ⟨c1, cor1, currentProductRule₁⟩ := p.cut.current p.solder p.integrable costs.T_nonneg
+    costs.leJ_almostKahler
     (q.kineticDensity B z) J₁ (fun x hx => (est x hx).smooth₁) (fun x hx => (est x hx).norm₁)
-  obtain ⟨c2, cor2, currentProductRule₂⟩ := p.cut.current p.solder p.integrable costs.T_nonneg costs.leJ_almostKahler
+  obtain ⟨c2, cor2, currentProductRule₂⟩ := p.cut.current p.solder p.integrable costs.T_nonneg
+    costs.leJ_almostKahler
     (q.kineticDensity B z) J₂ (fun x hx => (est x hx).smooth₂) (fun x hx => (est x hx).norm₂)
   obtain ⟨c0, cor0, currentProductRule₀⟩ := p.heat rule
   have reg := ready.regular
   rw [← ready.associatedEquation.metric]
-  have id : Integrable d q.metric.volumeMeasure := ready.associatedEquation.metric.symm ▸ marked.d_integrable
+  have id : Integrable d q.metric.volumeMeasure := ready.associatedEquation.metric.symm ▸
+    marked.d_integrable
   refine integrated (reg.integrable reg.actionDensity) (reg.integrable reg.orbitDistanceDensity)
     ready.integrable_sd_partB ready.integrable_sd_partH (reg.integrable reg.chi)
     (reg.integrable (Equation.continuous_heat ready.associatedEquation.good p.cfg2)) id
@@ -275,7 +289,8 @@ public theorem apply_rule (rule : GradientRule)
   obtain ⟨T, W, J, costs⟩ := exists_costs hA (hA.trans hC) M
   have hw : 0 < (4 * W)⁻¹ :=
     inv_pos.mpr (mul_pos (by norm_num) (zero_lt_one.trans_le costs.one_le_W))
-  obtain ⟨ρ, hρ, L, hL, works⟩ := exists_pointwise_estimate (HybridGeometry.torsionTolerance_pos hA) costs.T_nonneg hw
+  obtain ⟨ρ, hρ, L, hL, works⟩ := exists_pointwise_estimate (HybridGeometry.torsionTolerance_pos
+    hA) costs.T_nonneg hw
     (zero_le_one.trans (Equation.one_le_energyBound costs.one_le_W)) J
   exact ⟨ρ, hρ, L, hL, splice rule costs works⟩
 
@@ -283,4 +298,4 @@ end Yamabe.Localization.Energy.Splice
 
 end
 
-end OAI
+end ExoticFourSphere

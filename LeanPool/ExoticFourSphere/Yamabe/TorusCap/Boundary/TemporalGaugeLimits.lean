@@ -15,8 +15,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.TransportDependence
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ParameterDomains
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 
-namespace OAI
-
 /-!
 # Continuity of temporal size
 
@@ -26,7 +24,8 @@ space), and size depends continuously on the parameter.
 Then apply that result locally in clouds.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 open scoped Yamabe.NormedInstances
 
 noncomputable section
@@ -77,7 +76,8 @@ private theorem ho_uncurry_tempGauge (hz : (B0).SmoothConfigOn 6 (uncurry z) S) 
   rintro ⟨p,x⟩ ⟨_,hx⟩
   apply congrArg Inv.inv
   change _ = (B0).parallelTransport A (Prod.mk p ∘ line x)
-  rw [← parallelTransport_pullWithin (j := Prod.mk p) (ud_slab _) (smoothOn_const.prodMk smoothOn_id)
+  rw [← parallelTransport_pullWithin (j := Prod.mk p) (ud_slab _) (smoothOn_const.prodMk
+    smoothOn_id)
     (smooth_line _).smoothOn (mapsTo_line hx)]
   apply parallelTransport_congr (fun _ _ => rfl)
   intro t ht
@@ -92,7 +92,8 @@ private theorem xo_uncurry_temp (hz : (B0).SmoothConfigOn 6 (uncurry z) S) :
   rintro ⟨p,x⟩ ⟨hp,hx⟩
   have hm : MapsTo (Prod.mk p) (slab side) S := fun _ h => ⟨hp,h⟩
   rw [← cfg_mk p hx ((B0).actWithin _ _ _ _),
-    pullWithin_actWithin (f := Prod.mk p) hx (ud_slab _) hu (smoothWithin_const.prodMk smoothWithin_id) hm
+    pullWithin_actWithin (f := Prod.mk p) hx (ud_slab _) hu (smoothWithin_const.prodMk
+      smoothWithin_id) hm
       ((hg _ (hm hx)).of_le (by decide))]
   exact actWithin_congr hx EventuallyEq.rfl (cfg_mk p hx (uncurry z)).symm
 
@@ -142,10 +143,11 @@ public theorem tendsto_size {I : Type} {l : Filter I} {θ : I → TorusAngles} {
       size side (FilterLimit.extend θ θ₀ p) (FilterLimit.extend z z₀ p)) .limitPoint :=
     continuousAt_size (FilterLimit.continuous_extend.mpr hθ)
       (fun x hx => xwParam_iff.mp (hz x hx))
-  simpa only [FilterLimit.extend_at, FilterLimit.extend_limitPoint] using FilterLimit.continuousAt_limitPoint.mp h
+  simpa only [FilterLimit.extend_at, FilterLimit.extend_limitPoint] using
+    FilterLimit.continuousAt_limitPoint.mp h
 
 end Yamabe.TorusCap.Boundary.TemporalGauge.Construction
 
 end
 
-end OAI
+end ExoticFourSphere

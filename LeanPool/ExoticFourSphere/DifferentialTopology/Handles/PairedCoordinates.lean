@@ -9,13 +9,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.ScaleSelect
 
 /-! Coordinates and offset arcs in a common chart for two collars. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -34,8 +33,10 @@ variable {δ r η θ s t : ℝ}
 @[simp] lemma crossingArc_mid : crossingArc r η 0 = r+η := by
  unfold crossingArc; simp; ring
 
-def signedEndpoint : Bool → ℝ := fun c => if c then halfInterval.upperEndpoint else halfInterval.lowerEndpoint
-@[simp] lemma parameter_mem_interval (c) : signedEndpoint c ∈ Icc halfInterval.lowerEndpoint halfInterval.upperEndpoint := by cases c <;>norm_num [signedEndpoint, halfInterval]
+def signedEndpoint : Bool → ℝ := fun c => if c then halfInterval.upperEndpoint else
+  halfInterval.lowerEndpoint
+@[simp] lemma parameter_mem_interval (c) : signedEndpoint c ∈ Icc halfInterval.lowerEndpoint
+  halfInterval.upperEndpoint := by cases c <;>norm_num [signedEndpoint, halfInterval]
 
 lemma crossingArc_end (c) : crossingArc r η (signedEndpoint c) = toComplex (-r)
     (signedValue η c) := by
@@ -89,13 +90,15 @@ lemma arc_ends_ne
  have n : |2*t| ≤ |2*s| := (mul_le_mul_iff_right₀ (show 0<θ by linarith)).mp (by
    rw[←abs_of_pos (a := θ) (by linarith),←abs_mul,←h, abs_mul]; gcongr)
  have g : |2*t|<1 := by
-   have v : |2*s| ≤ 1 := by simp only[halfInterval, mem_Icc] at w; rw[abs_le]; constructor <;>linarith
+   have v : |2*s| ≤ 1 := by simp only[halfInterval, mem_Icc] at w; rw[abs_le]; constructor
+     <;>linarith
    apply (mul_lt_mul_iff_right₀ (show 0<θ by linarith)).mp
    conv_lhs => rw[←abs_of_pos (a := θ) (by linarith), ←abs_mul,←h, abs_mul, abs_of_pos e]
    nlinarith
  have o : 0<1-(2*t)^2 := by nlinarith[sq_lt_sq.mpr (show |2*t|< |1| by simpa using g)]
  have q : (2*r+η)*(1-(2*s)^2)< (2*r+θ)*(1-(2*t)^2) :=
-   (mul_le_mul_of_nonneg_left (sub_le_sub_left (sq_le_sq.mpr n) (1 : ℝ)) (by positivity : 0 ≤ 2*r+η)).trans_lt
+   (mul_le_mul_of_nonneg_left (sub_le_sub_left (sq_le_sq.mpr n) (1 : ℝ)) (by positivity : 0
+     ≤ 2*r+η)).trans_lt
       (mul_lt_mul_of_pos_right (by linarith : 2*r+η<2*r+θ) o)
  linarith
 
@@ -106,7 +109,8 @@ lemma crossingArc_inj (e : 0<η) : Injective (crossingArc r η) := by
  exact mul_left_cancel₀ (by norm_num : (2 : ℝ) ≠ 0) <|mul_left_cancel₀ e.ne' this
 lemma offset_unique
     (u : 0<r) (e : 0<η) (p : 0<θ)
-    (x : s ∈ Icc halfInterval.lowerEndpoint halfInterval.upperEndpoint) (y : t ∈ Icc halfInterval.lowerEndpoint halfInterval.upperEndpoint)
+    (x : s ∈ Icc halfInterval.lowerEndpoint halfInterval.upperEndpoint) (y
+      : t ∈ Icc halfInterval.lowerEndpoint halfInterval.upperEndpoint)
     (j : crossingArc r η s = crossingArc r θ t) :
     η = θ := by
  by_contra n
@@ -155,4 +159,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -19,8 +19,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BumpExistence
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 
-namespace OAI
-
 /-!
 ## Zoom to torus
 
@@ -35,6 +33,8 @@ Z is a globally smooth function (standard coordinates
 near 0). D₀ is the frozen operator, containing just the principal part at x. For r ≠ 0,
 Dᵣ corresponds near 0 to r D by the coordinate change y = r z.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 public section
@@ -86,7 +86,8 @@ theorem centered {x : X} (hx : Inside x) :
   let e := (Module.finBasis ℝ E).equivFun.toContinuousLinearEquiv
   refine ⟨fun y => e (coord x y - coord x x), ?_, by simp⟩
   have h : LocalDiffeomorphismAt ⊤ (coord x) x :=
-    ((ok_coordPatch ⊤ x).localInverseAt (RegularModel.mem ⊤ _) (by rw [tgt_coordPatch]; exact hx)).localDiffeomorphismAt
+    ((ok_coordPatch ⊤ x).localInverseAt (RegularModel.mem ⊤ _) (by rw [tgt_coordPatch]; exact
+      hx)).localDiffeomorphismAt
   have h' : LocalDiffeomorphismAt ⊤ (fun z => z - coord x x) (coord x x) :=
     ⟨fun z => z + coord x x, smoothAt_id.sub smoothAt_const, smoothAt_id.add smoothAt_const,
       .of_forall (fun _ => sub_add_cancel _ _), .of_forall (fun _ => add_sub_cancel_right _ _)⟩
@@ -175,7 +176,8 @@ private theorem in_chart (h : FirstOrder P Q D σ) (hP : P.Regular ⊤) (hQ : Q.
       (∀ ξ : Dual, ∀ v, principal (A 0) ξ v = σ x (ξ.comp (diff φ x)) v) ∧
       InChart P Q D x φ A B := by
   obtain ⟨A₀, B₀, hA₀, hB₀, hs, he⟩ :=
-    h.frame hP (P.frame x) (Q.frame x) x Bundle.smoothFrameAt_frame Bundle.smoothFrameAt_frame φ hφ.smoothAt
+    h.frame hP (P.frame x) (Q.frame x) x Bundle.smoothFrameAt_frame Bundle.smoothFrameAt_frame φ
+      hφ.smoothAt
   obtain ⟨A, hA, heA⟩ := extend_chart hφ hA₀
   obtain ⟨B, hB, heB⟩ := extend_chart hφ hB₀
   refine ⟨A, B, hA, hB, ?_, ?_⟩
@@ -273,4 +275,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

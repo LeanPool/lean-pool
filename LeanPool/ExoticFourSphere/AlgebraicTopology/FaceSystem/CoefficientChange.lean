@@ -13,14 +13,13 @@ public import Mathlib.Algebra.Module.Torsion.Free
 
 /-! Vanishing over the rationals and over cyclic coefficient rings implies integral vanishing. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 /-!
 # Integral vanishing in low degrees from modular/rational
 -/
-set_option autoImplicit false
 noncomputable section
 namespace AlgebraicTopology.FaceSystem
 open AugmentedComplex Function LinearMap
@@ -41,15 +40,19 @@ lemma changeCoefficients_basis (a : A.C n) : changeCoefficients A f n
  rw [mapRange_single]; exact congrArg _ f.map_one
 lemma changeCoefficients_comm (x : (A.chain k).M (n+1)) : (A.chain K).d
     (changeCoefficients A f _ x) = changeCoefficients A f _ ((A.chain k).d x) := by
- let p := (A.chain K).d.comp (changeCoefficients A f (n+1)); let q := (changeCoefficients A f n).comp (A.chain k).d
+ let p := (A.chain K).d.comp (changeCoefficients A f (n+1)); let q :=
+   (changeCoefficients A f n).comp (A.chain k).d
  refine DFunLike.congr_fun (show p = q from ?_) x
  have J (a : A.C (n+1)) : p (basisVector a) = q (basisVector a) := by
-   dsimp only [p, q]; rw [LinearMap.comp_apply, LinearMap.comp_apply, changeCoefficients_basis, d_basis, d_basis, map_sum]; simp [map_smulₛₗ, changeCoefficients_basis]
- apply lhom_ext ; intro a r
- rw [show single a r = r • single a (1 : k) by simp]; exact (map_smulₛₗ p r _).trans ((congrArg _ (J a)).trans (map_smulₛₗ q r _).symm)
+   dsimp only [p, q]; rw [LinearMap.comp_apply, LinearMap.comp_apply, changeCoefficients_basis,
+     d_basis, d_basis, map_sum]; simp [map_smulₛₗ, changeCoefficients_basis]
+ apply lhom_ext; intro a r
+ rw [show single a r = r • single a (1 : k) by simp]; exact (map_smulₛₗ p r _).trans ((congrArg
+   _ (J a)).trans (map_smulₛₗ q r _).symm)
 lemma cycle_changeCoefficients {x : (A.chain k).M n} (h : (A.chain k).Cycle x) :
     (A.chain K).Cycle (changeCoefficients A f _ x) := by
- cases n with | zero => exact Cycle.degree_zero _ | succ n => apply (Cycle.iff_d_eq_zero _).mpr; rw [changeCoefficients_comm, (Cycle.iff_d_eq_zero _).mp h, map_zero]
+ cases n with | zero => exact Cycle.degree_zero _ | succ n => apply (Cycle.iff_d_eq_zero _).mpr;
+   rw [changeCoefficients_comm, (Cycle.iff_d_eq_zero _).mp h, map_zero]
 end
 
 -- integer multiples
@@ -66,16 +69,24 @@ lemma divisible_of_mod_zero (r : ℕ) {x : (A.chain ℤ).M n}
  have L : x ∈ Set.range l := by
    rw [show l = mapRange _ _ from rfl, range_mapRange]
    intro i
-   obtain ⟨z, p⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd _ r).mp (show (((show A.Chains ℤ n from x) i : ℤ) : ZMod r) = 0 from J i); exact ⟨z, p.symm⟩
+   obtain ⟨z, p⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd _ r).mp (show (((show A.Chains ℤ n from
+     x) i : ℤ) : ZMod r) = 0 from J i); exact ⟨z, p.symm⟩
  obtain ⟨z, rfl⟩ := L; exact ⟨z, rfl⟩
 
 lemma cancel (r : ℕ) (hr : 0<r) {x y : (A.chain ℤ).M n} (h : (r : ℤ) • x = (r : ℤ) • y) :
-    x = y := Finsupp.ext (fun i => smul_right_injective _ (show (r : ℤ) ≠ 0 by exact_mod_cast Nat.ne_of_gt hr) (show (r : ℤ) • (show A.Chains ℤ n from x) i = (r : ℤ) • (show A.Chains ℤ n from y) i from DFunLike.congr_fun (F := A.Chains ℤ n) h i))
+    x = y := Finsupp.ext (fun i => smul_right_injective _ (show (r
+      : ℤ) ≠ 0 by exact_mod_cast Nat.ne_of_gt hr) (show (r : ℤ) • (show A.Chains ℤ n from x) i
+      = (r : ℤ) • (show A.Chains ℤ n from y) i from DFunLike.congr_fun (F := A.Chains ℤ n) h i))
 lemma boundary_of_multiple (r) (hr : 0<r) (h : (A.chain (ZMod r)).Vanishes (n+1))
-    {x : (A.chain ℤ).M n} (w : (A.chain ℤ).IsBoundary ((r : ℤ) • x)) : (A.chain ℤ).IsBoundary x := by
- obtain ⟨y, hy⟩ := w; let l := changeCoefficients A (Int.castRingHom (ZMod r)); obtain ⟨U, V⟩ := h (l _ y) ((Cycle.iff_d_eq_zero _).mpr (by dsimp only [l]; rw [changeCoefficients_comm, hy, map_smulₛₗ]; simp))
+    {x : (A.chain ℤ).M n} (w : (A.chain ℤ).IsBoundary ((r : ℤ) • x)) : (A.chain ℤ).IsBoundary x
+      := by
+ obtain ⟨y, hy⟩ := w; let l := changeCoefficients A (Int.castRingHom (ZMod r)); obtain ⟨U, V⟩ :=
+   h (l _ y) ((Cycle.iff_d_eq_zero _).mpr (by dsimp only [l]; rw [changeCoefficients_comm, hy,
+   map_smulₛₗ]; simp))
  obtain ⟨t, rfl⟩ := surjective_mod A r U; rw [changeCoefficients_comm] at V
- obtain ⟨u, e⟩ := divisible_of_mod_zero A r (x := y-(A.chain ℤ).d t) (by erw [map_sub, V, sub_self]); exact ⟨u, cancel A r hr (by erw [← (A.chain ℤ).d.map_smul, e, map_sub, (A.chain ℤ).sq, sub_zero, hy])⟩
+ obtain ⟨u, e⟩ := divisible_of_mod_zero A r (x := y-(A.chain ℤ).d t) (by erw [map_sub, V,
+   sub_self]); exact ⟨u, cancel A r hr (by erw [← (A.chain ℤ).d.map_smul, e, map_sub,
+   (A.chain ℤ).sq, sub_zero, hy])⟩
 
 def rationalize (α : Type*) : (α →₀ℤ) →ₛₗ[Int.castRingHom ℚ] α →₀ℚ :=
     mapRange.linearMap (lin (Int.castRingHom ℚ))
@@ -102,12 +113,16 @@ lemma rationalize_injective : Injective (rationalize (A.C n)) :=
 
 lemma integral_vanishing (h : (A.chain ℚ).Vanishes n)
     (p : ∀ r, 0<r → (A.chain (ZMod r)).Vanishes (n+1)) : (A.chain ℤ).Vanishes n := by
- intro x e; obtain ⟨y, hy⟩ := h _ (cycle_changeCoefficients A (Int.castRingHom ℚ) e); obtain ⟨r, hr, z, Z⟩ := clear_denominators y
- refine boundary_of_multiple A r hr (p _ hr) ⟨z,?_⟩; apply rationalize_injective A (n := n); change changeCoefficients A (Int.castRingHom ℚ) n _ = changeCoefficients A _ _ _; rw [map_smulₛₗ,←changeCoefficients_comm,←hy]; rw [show changeCoefficients A (Int.castRingHom ℚ) (n+1) z = (r : ℚ) • y from Z.symm]; simp
+ intro x e; obtain ⟨y, hy⟩ := h _ (cycle_changeCoefficients A (Int.castRingHom ℚ) e); obtain ⟨r,
+   hr, z, Z⟩ := clear_denominators y
+ refine boundary_of_multiple A r hr (p _ hr) ⟨z,?_⟩; apply rationalize_injective A (n :=
+   n); change changeCoefficients A (Int.castRingHom ℚ) n _ = changeCoefficients A _ _ _; rw
+   [map_smulₛₗ,←changeCoefficients_comm,←hy]; rw [show changeCoefficients A (Int.castRingHom ℚ)
+   (n+1) z = (r : ℚ) • y from Z.symm]; simp
 end AlgebraicTopology.FaceSystem
 
 end
 
 end
 
-end OAI
+end ExoticFourSphere

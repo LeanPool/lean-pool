@@ -7,11 +7,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Adjoint
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.RepresentationDerivative
 
-namespace OAI
-
 /-!
 # Lie bracket identities
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -91,4 +91,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

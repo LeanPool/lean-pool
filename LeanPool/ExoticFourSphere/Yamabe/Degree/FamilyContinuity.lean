@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Degree.SmoothFamily
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 
-namespace OAI
-
 /-!
 # Continuous families of smooth maps
 
@@ -18,6 +16,8 @@ on a neighborhood). Composition needs a neighborhood hypothesis because
 a function that is merely smooth in the variables at a *single parameter*
 can fail differentiability at nearby parameters.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -38,7 +38,7 @@ abbrev SmoothFamilyNear (f : P → X → Y) (p : P) (x : X) : Prop :=
 namespace SmoothFamilyAt
 
 theorem congr (h : SmoothFamilyAt f p x) {f' : P → X → Y}
-    (he : Function.uncurry f =ᶠ[𝓝 (p,x)] Function.uncurry f') :
+    (he : Function.uncurry f =ᶠ[𝓝 (p, x)] Function.uncurry f') :
     SmoothFamilyAt f' p x := by
   have he' : ∀ᶠ w in 𝓝 (p,x), f w.1 =ᶠ[𝓝 w.2] f' w.1 := by
     filter_upwards [he.eventuallyEq_nhds] with w hw
@@ -51,10 +51,11 @@ theorem comp_param {q : Q} {g : Q → P}
     SmoothFamilyAt (fun t => f (g t)) q x := by
   have hc : ContinuousAt (fun w : Q × X => (g w.1,w.2)) (q,x) :=
     (hg.comp continuousAt_fst).prodMk_nhds continuousAt_snd
-  exact ⟨h.1,h.2.1.comp (x := (q,x)) (f := fun w : Q × X => (g w.1,w.2)) hc,h.2.2.comp (x := (q,x)) (f := fun w : Q × X => (g w.1,w.2)) hc⟩
+  exact ⟨h.1,h.2.1.comp (x := (q,x)) (f := fun w : Q × X => (g w.1,w.2)) hc,h.2.2.comp (x :=
+    (q,x)) (f := fun w : Q × X => (g w.1,w.2)) hc⟩
 
 theorem of_contDiffAt {f : Z → X → Y} {z : Z}
-    (h : ContDiffAt ℝ ∞ (Function.uncurry f) (z,x)) :
+    (h : ContDiffAt ℝ ∞ (Function.uncurry f) (z, x)) :
     SmoothFamilyAt f z x := by
   have hh : ContDiffAt ℝ ∞ (Function.uncurry (fun w : Z × X => f w.1)) ((z,x),x) :=
     h.comp ((z,x),x) (f := fun w => (w.1.1,w.2)) (contDiffAt_fst.fst.prodMk contDiffAt_snd)
@@ -88,7 +89,7 @@ theorem nearby (h : SmoothFamilyNear f p x) : ∀ᶠ w in 𝓝 (p,x), SmoothFami
   h.eventually_nhds
 
 theorem congr (h : SmoothFamilyNear f p x) {f' : P → X → Y}
-    (he : Function.uncurry f =ᶠ[𝓝 (p,x)] Function.uncurry f') :
+    (he : Function.uncurry f =ᶠ[𝓝 (p, x)] Function.uncurry f') :
     SmoothFamilyNear f' p x := by
   filter_upwards [h,he.eventuallyEq_nhds] with w hw hew using hw.congr hew
 
@@ -132,10 +133,12 @@ theorem comp {g : P → Y → Z} (hg : SmoothFamilyNear g p (f p x)) (hf : Smoot
   have hm : ContinuousAt m (p,x) := continuousAt_fst.prodMk_nhds hf.point.2.1
   filter_upwards [hf.nearby,hm.eventually hg.nearby] with w hfw hgw
   have hw : ContinuousAt m w := continuousAt_fst.prodMk_nhds hfw.point.2.1
-  refine ⟨hgw.point.1.comp w.2 (f := f w.1) hfw.point.1, hgw.point.2.1.comp (x := w) (f := m) hw, ?_⟩
+  refine ⟨hgw.point.1.comp w.2 (f := f w.1) hfw.point.1, hgw.point.2.1.comp (x := w) (f :=
+    m) hw, ?_⟩
   refine ((hgw.point.2.2.comp (x := w) (f := m) hw).clm_comp hfw.point.2.2).congr ?_
   filter_upwards [hfw,hw.eventually hgw] with u hu hu'
-  exact (hu'.differentiableAt.hasFDerivAt.comp u.2 (f := f u.1) hu.differentiableAt.hasFDerivAt).fderiv.symm
+  exact (hu'.differentiableAt.hasFDerivAt.comp u.2 (f := f u.1)
+    hu.differentiableAt.hasFDerivAt).fderiv.symm
 
 theorem post {g : Y → Z} (hf : SmoothFamilyNear f p x) (hg : ContDiff ℝ ∞ g) :
     SmoothFamilyNear (fun q y => g (f q y)) p x :=
@@ -147,4 +150,4 @@ end Yamabe.Degree
 
 end
 
-end OAI
+end ExoticFourSphere

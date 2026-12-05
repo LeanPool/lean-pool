@@ -14,8 +14,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeBracket
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.TangentialFiber.Isometry
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorGaugeAdjoint
 
-namespace OAI
-
 /-!
 # Identities for the total boundary flux
 
@@ -26,6 +24,8 @@ namespace OAI
 With these inputs the main estimates will follow from soft finite-dimensional
 analysis together with spectral information on the hard energy.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -48,16 +48,19 @@ section Tri
 
 @[expose] def total (u : TangentialTrace) : ℝ := (∑ i, charge u i) / 2 + spin u
 
-@[simp] theorem total_referenceTrace (t : TorusAngles) : total (referenceTrace t) = 0 := by simp [total]
+@[simp] theorem total_referenceTrace (t : TorusAngles) : total (referenceTrace t) = 0
+  := by simp [total]
 
 open ContinuousLinearMap
 
 /-- Quadratic term of tangential Dirac. -/
 def nonlin : TangentialFiber →L[ℝ] TangentialFiber →L[ℝ] Spinor :=
-  ∑ i, (compL ℝ TangentialFiber TangentialFiber Spinor (TangentialFiber.vL ∘L TangentialFiber.sym i)) ∘L TangentialFiber.adjoint ∘L TangentialFiber.connectionComponent i
+  ∑ i, (compL ℝ TangentialFiber TangentialFiber Spinor (TangentialFiber.vL ∘L
+    TangentialFiber.sym i)) ∘L TangentialFiber.adjoint ∘L TangentialFiber.connectionComponent i
 
 theorem nonlin_eq (x y : TangentialFiber) :
-    nonlin x y = ∑ i, (TangentialFiber.sym i (TangentialFiber.adjoint (x.connection i) y)).spinor := by
+    nonlin x y = ∑ i, (TangentialFiber.sym i (TangentialFiber.adjoint (x.connection i)
+      y)).spinor := by
   simp only [nonlin, sum_apply, ContinuousLinearMap.comp_apply, compL_apply,
     TangentialFiber.connectionComponent_apply, TangentialFiber.vL_apply]
 
@@ -78,20 +81,24 @@ private def triOf {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   compL ℝ TangentialFiber V _ f ∘L b
 
 def tri : TangentialFiber →L[ℝ] TangentialFiber →L[ℝ] TangentialFiber →L[ℝ] ℝ :=
-  (2 : ℝ) • triOf (GaugeAlgebra.bracket.bilinearComp (TangentialFiber.connectionComponent 0) (TangentialFiber.connectionComponent 1)) (TangentialFiber.connectionComponent 2)
+  (2 : ℝ) • triOf (GaugeAlgebra.bracket.bilinearComp (TangentialFiber.connectionComponent 0)
+    (TangentialFiber.connectionComponent 1)) (TangentialFiber.connectionComponent 2)
     + triOf nonlin TangentialFiber.vL
 
 theorem tri_eq (x y z : TangentialFiber) :
     tri x y z =
-      2 * ⟪GaugeAlgebra.bracket (x.connection 0) (y.connection 1), z.connection 2⟫ + ⟪nonlin x y, z.spinor⟫ := by
-  rw [← TangentialFiber.connectionComponent_apply, ← TangentialFiber.connectionComponent_apply, ← TangentialFiber.connectionComponent_apply, ← TangentialFiber.vL_apply]
+      2 * ⟪GaugeAlgebra.bracket (x.connection 0) (y.connection 1), z.connection 2⟫
+        + ⟪nonlin x y, z.spinor⟫ := by
+  rw [← TangentialFiber.connectionComponent_apply, ← TangentialFiber.connectionComponent_apply,
+    ← TangentialFiber.connectionComponent_apply, ← TangentialFiber.vL_apply]
   rfl
 
 @[expose] def cubic (x : TangentialFiber) : ℝ := tri x x x
 
 theorem cubic_eq (x : TangentialFiber) :
     cubic x =
-      2 * ⟪GaugeAlgebra.bracket (x.connection 0) (x.connection 1), x.connection 2⟫ + ⟪nonlin x x, x.spinor⟫ :=
+      2 * ⟪GaugeAlgebra.bracket (x.connection 0) (x.connection 1), x.connection 2⟫
+        + ⟪nonlin x x, x.spinor⟫ :=
   tri_eq x x x
 
 @[simp] theorem cubic_zero : cubic 0 = 0 := by simp [cubic]
@@ -112,7 +119,8 @@ private theorem b_expand (t : TorusAngles) (u : TangentialTrace) (y : Tor3) :
 
 private theorem nonlin_expand (t : TorusAngles) (x : TangentialFiber) :
     nonlin (flatReference t + x) (flatReference t + x) = nonlin x x +
-      (TangentialFiber.sym 0 (TangentialFiber.adjoint ((flatReference t).connection 0) x)).spinor := by
+      (TangentialFiber.sym 0 (TangentialFiber.adjoint ((flatReference t).connection 0)
+        x)).spinor := by
   rw [nonlin_matter, nonlin_matter]
   simp only [TangentialFiber.v_add, v_center, zero_add, TangentialFiber.a_add, Pi.add_apply,
     map_add, _root_.add_apply, Finset.sum_add_distrib]
@@ -121,12 +129,14 @@ private theorem nonlin_expand (t : TorusAngles) (x : TangentialFiber) :
   simp [Fin.sum_univ_three]
 
 private theorem cubic_shift (t : TorusAngles) (x : TangentialFiber) :
-    cubic (flatReference t + x) = cubic x + ⟪TangentialFiber.sym 0 (TangentialFiber.adjoint ((flatReference t).connection 0) x), x⟫ := by
+    cubic (flatReference t + x) = cubic x + ⟪TangentialFiber.sym 0 (TangentialFiber.adjoint
+      ((flatReference t).connection 0) x), x⟫ := by
   rw [cubic_eq, cubic_eq, nonlin_expand, TangentialFiber.inner_eq]
   have ha1 : (flatReference t).connection 1 = 0 := by simp
   have ha2 : (flatReference t).connection 2 = 0 := by simp
   simp [-a_center, ha1, ha2, inner_add_left, TangentialFiber.a_sym, Fin.sum_univ_three]
-  rw [GaugeAlgebra.inner_bracket _ (x.connection 2) (x.connection 1), real_inner_comm (x.connection 2)]
+  rw [GaugeAlgebra.inner_bracket _ (x.connection 2) (x.connection 1),
+    real_inner_comm (x.connection 2)]
   ring
 
 private theorem total_density (u : TangentialTrace) (y : Tor3) :
@@ -154,7 +164,8 @@ private theorem charge_int (u : TangentialTrace) (i) : Integrable (chargeD u i) 
   have h := continuous_boundaryHessian u.smooth 0
   fun_prop
 
-private theorem spin_int (u : TangentialTrace) : Integrable (fun y => ⟪dirac u y, (u y).spinor⟫) := by
+private theorem spin_int (u : TangentialTrace) : Integrable (fun y => ⟪dirac u y, (u y).spinor⟫)
+  := by
   apply int_of_continuous
   simp_rw [dirac_eq, ← TangentialFiber.vL_apply]
   have := u.continuous
@@ -198,7 +209,8 @@ theorem recenter (t : TorusAngles) (w : TangentialTrace) :
     ← integral_add hi (energy_int ..)]
   refine integral_congr_ae (Filter.Eventually.of_forall (fun y => ?_))
   dsimp only
-  rw [total_density, TangentialTrace.b_add, TangentialTrace.add_apply, referenceTrace_apply, cubic_shift, b_expand t,
+  rw [total_density, TangentialTrace.b_add, TangentialTrace.add_apply, referenceTrace_apply,
+    cubic_shift, b_expand t,
     boundaryHessian_zero_referenceTrace, zero_add, inner_add_right, inner_add_left]
   ring
 
@@ -209,7 +221,8 @@ end Density
 section Parallel
 
 private theorem nonlin_act (g : GaugeGroup) (x y : TangentialFiber) :
-    nonlin (TangentialFiber.uniformAct g x) (TangentialFiber.uniformAct g y) = Spinor.gauge g (nonlin x y) := by
+    nonlin (TangentialFiber.uniformAct g x) (TangentialFiber.uniformAct g y)
+      = Spinor.gauge g (nonlin x y) := by
   have intertwine (a : GaugeAlgebra) (v : Spinor) :
       Spinor.act (Lie.Ad GaugeGroup g a) (Spinor.gauge g v) = Spinor.gauge g (Spinor.act a v) :=
     (Spinor.gauge_act g a v).symm
@@ -217,7 +230,8 @@ private theorem nonlin_act (g : GaugeGroup) (x y : TangentialFiber) :
     map_sum, Spinor.cliff_apply, Spinor.gauge_scalar]
 
 private theorem tri_act (g : GaugeGroup) (x y z : TangentialFiber) :
-    tri (TangentialFiber.uniformAct g x) (TangentialFiber.uniformAct g y) (TangentialFiber.uniformAct g z) = tri x y z := by
+    tri (TangentialFiber.uniformAct g x) (TangentialFiber.uniformAct g y)
+      (TangentialFiber.uniformAct g z) = tri x y z := by
   simp only [tri_eq, TangentialFiber.a_uniformAct, TangentialFiber.v_uniformAct, nonlin_act,
     ← GaugeGroup.lie_ad, Spinor.real_inner_gauge]
   rw [← Lie.Ad_ad GaugeGroup g (x.connection 0) (y.connection 1)]
@@ -225,7 +239,8 @@ private theorem tri_act (g : GaugeGroup) (x y z : TangentialFiber) :
 
 private theorem grad_act (g : GaugeGroup) (x : TangentialFiber) :
     grad tri (TangentialFiber.uniformAct g x) = TangentialFiber.uniformAct g (grad tri x) :=
-  grad_equivariant _ (TangentialFiber.uniformAct g).surjective (TangentialFiber.inner_uniformAct g) (tri_act g) x
+  grad_equivariant _ (TangentialFiber.uniformAct g).surjective (TangentialFiber.inner_uniformAct
+    g) (tri_act g) x
 
 variable {r : TorusAngles} {s : TangentialTrace}
 
@@ -240,7 +255,8 @@ theorem cubic_eq_of_parallel (hs : Parallel r s) (y) : cubic (s y) = cubic (s 0)
 
 theorem grad_parallel (hs : Parallel r s) :
     ∃ z : TangentialTrace, Parallel r z ∧ ∀ y, grad tri (s y) = z y := by
-  have hf : TangentialFiber.uniformAct (DiagonalTorus.gauge r.diag) (grad tri (s 0)) = grad tri (s 0) := by
+  have hf : TangentialFiber.uniformAct (DiagonalTorus.gauge r.diag) (grad tri (s 0))
+    = grad tri (s 0) := by
     rw [← grad_act, TangentialTrace.parallel_holonomy hs]
   obtain ⟨z, hz, hz0⟩ := TangentialTrace.parallel_exists hf
   refine ⟨z, hz, ?_⟩
@@ -256,4 +272,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

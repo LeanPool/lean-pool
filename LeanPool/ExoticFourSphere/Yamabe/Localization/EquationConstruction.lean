@@ -11,11 +11,10 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.CalibrationExistence
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerTorsion
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Local
 
-namespace OAI
-
 /-! Local agreements and estimates for synthesized equations. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 noncomputable section
 open Set Filter Topology
 
@@ -54,7 +53,8 @@ omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompact
     [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
 public theorem BoundAt.weight (h : b.BoundAt B C x) (hB : 1 ≤ B)
     (hx : 0 < b.σ x) :
-    weightFactor B * (b.kahlerData x).q ∈ Icc Calibration.coefficients.lowerThreshold (maxWeight B) :=
+    weightFactor B * (b.kahlerData x).q ∈ Icc Calibration.coefficients.lowerThreshold (maxWeight
+      B) :=
   ⟨(le_max_left ..).trans (amplified hB (h.almostKahler hx).q.1),
     mul_le_mul_of_nonneg_left (h.almostKahler hx).q.2 (weightFactor_pos hB).le⟩
 
@@ -62,7 +62,8 @@ omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompact
     [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
 public theorem BoundAt.torsion (h : b.BoundAt B C x) (hB : 1 ≤ B)
     (hx : 0 < b.σ x) :
-    (TwistedAlmostKahler.torsion (b.g x) (b.kahlerData x)).norm ^ 2 ≤ weightFactor B * (b.kahlerData x).q / 8 := by
+    (TwistedAlmostKahler.torsion (b.g x) (b.kahlerData x)).norm ^ 2 ≤ weightFactor B
+      * (b.kahlerData x).q / 8 := by
   obtain ⟨_, hp, hn⟩ := TwistedAlmostKahler.torsion_bounds (b.g x) (b.kahlerData x)
   rw [le_div_iff₀' (by norm_num : (0 : ℝ) < 8)]
   apply le_trans _ ((le_max_right ..).trans (amplified hB (h.almostKahler hx).q.1))
@@ -91,10 +92,12 @@ public theorem AssociatedEquation.α_eq_almostKahler (hs : b.AssociatedEquation 
 
 public theorem AssociatedEquation.prescription_eq_almostKahler (hs : b.AssociatedEquation o P q B t)
     (hx : 0.4 < b.σ x) :
-    q.prescription x = TwistedAlmostKahler.prescription Calibration.coefficients t (weightFactor B) (b.kahlerData x) (q.solderForm x) := by
+    q.prescription x = TwistedAlmostKahler.prescription Calibration.coefficients t (weightFactor
+      B) (b.kahlerData x) (q.solderForm x) := by
   rw [congrArg Equation.prescription hs.equation]
   funext v
-  simp only [HybridGeometry.equation, equationCutoff_one hx.le, sub_self, zero_smul, one_smul, zero_add]
+  simp only [HybridGeometry.equation, equationCutoff_one hx.le, sub_self, zero_smul, one_smul,
+    zero_add]
 
 public theorem AssociatedEquation.α_eq_lc (hs : b.AssociatedEquation o P q B t)
     (hg : b.Regular o) (hx : b.σ x < 0.2) :
@@ -109,7 +112,8 @@ public theorem AssociatedEquation.prescription_eq_ordinary (hs : b.AssociatedEqu
     q.prescription x = (Equation.ordinary P q.solderForm).prescription x := by
   rw [congrArg Equation.prescription hs.equation]
   funext v
-  simp only [HybridGeometry.equation, equationCutoff_zero hx.le, sub_zero, zero_smul, one_smul, add_zero]
+  simp only [HybridGeometry.equation, equationCutoff_zero hx.le, sub_zero, zero_smul, one_smul,
+    add_zero]
 
 public theorem equation_of_σ_zero (hb : b.σ = fun _ => 0)
     (P : Bundle X SO4) (θ : Solder X E4) (B t : ℝ) :
@@ -127,13 +131,12 @@ end
 end Yamabe.Localization.HybridGeometry
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Local agreements and estimates for synthesized equations. -/
 
-set_option autoImplicit false
 public section
 open Set Filter Topology
 
@@ -156,4 +159,4 @@ end Yamabe.Localization.HybridGeometry
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -11,14 +11,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Localization.DensityRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigRegularity
 import Mathlib.Tactic.LinearCombination
 
-namespace OAI
-
 /-!
 The Chern–Weil formula relates the integrals of self-dual and anti-self-dual curvature to the
 topological charge.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -32,7 +30,8 @@ venues X E
 variable [CompactSpace X]
 
 variable {A C ε e t : ℝ}
-variable {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X}
+variable {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B
+  : Bundle X SpinGaugeGroup} {z : Configuration X}
 variable {d r : X → ℝ}
 variable {ρ : ℝ}
 
@@ -47,7 +46,8 @@ private theorem sd_eq (h : EstimateHypotheses b o q B z A C t) :
       (∫ x, ‖DualityComponents.partB (q.Fplus B z.A x)‖ ^ 2 ∂q.metric.volumeMeasure) +
       (∫ x, ‖DualityComponents.partH (q.Fplus B z.A x)‖ ^ 2 ∂q.metric.volumeMeasure) := by
   rw [← integral_add h.integrable_sd_partB h.integrable_sd_partH]
-  exact integral_congr_ae (Eventually.of_forall fun x => (DualityComponents.parts.norm_sq_add _).symm)
+  exact integral_congr_ae (Eventually.of_forall fun x => (DualityComponents.parts.norm_sq_add
+    _).symm)
 
 private theorem asd_le (h : EstimateHypotheses b o q B z A C t) :
     (∫ x, ‖DualityComponents.partB (q.Fminus B z.A x)‖ ^ 2 ∂q.metric.volumeMeasure) ≤
@@ -127,4 +127,4 @@ end Yamabe.Localization.Energy.Bootstrap
 
 end
 
-end OAI
+end ExoticFourSphere

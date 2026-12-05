@@ -8,7 +8,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinGaugeAdjointDef
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinGaugeLie
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeGroupAd
 
-namespace OAI
+/-!
+# Monopole: Spin Gauge Adjoint
+-/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -32,7 +36,8 @@ theorem inner_adGauge (x : SpinGaugeGroup) (u v : GaugeAlgebra) :
     ⟪adGauge x u, adGauge x v⟫_ℝ = ⟪u, v⟫_ℝ := AdjointGaugeGroup.inner_ad _ _ _
 
 theorem node_adGauge (x : SpinGaugeGroup) (i : Node) (v : GaugeAlgebra) :
-    GaugeAlgebra.node i (adGauge x v) = adGauge x (GaugeAlgebra.node i v) := AdjointGaugeGroup.node_ad _ _ _
+    GaugeAlgebra.node i (adGauge x v) = adGauge x (GaugeAlgebra.node i v) :=
+      AdjointGaugeGroup.node_ad _ _ _
 
 theorem adGauge_proj (x : Spin4 × GaugeGroup) : adGauge (proj x) = GaugeGroup.ad x.2 := by
   rw [adGauge_adj, adj_proj, AdjointGaugeGroup.ad_proj]
@@ -63,4 +68,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

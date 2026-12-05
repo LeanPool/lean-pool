@@ -10,12 +10,11 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.GeneralPosition
 
 /-! Transverse intersections with sets covered by codimension-two patches. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -43,7 +42,8 @@ lemma DefiningSubmersion.locally_parametrized (h : DefiningSubmersion U μ x) :
  obtain ⟨m, i⟩ := a.inverseGerms
  let p := parametrizeMap (fun z => m (0, z))
  refine ⟨p,?_⟩
- filter_upwards[h.exterior_iff, i.near, eventually_eventually_nhds.mpr h.exterior_iff] with y b k r u
+ filter_upwards[h.exterior_iff, i.near, eventually_eventually_nhds.mpr h.exterior_iff] with y b
+   k r u
  have d := k.flip
  rw[b.mp u] at d
  have e : m (0, l y) = y := by simpa[b.mp u] using k.toLeftInverseGerm.leftInverse_apply
@@ -54,7 +54,8 @@ lemma DefiningSubmersion.locally_parametrized (h : DefiningSubmersion U μ x) :
  · exact (show SmoothAt (fun z => ((0 : coordinatePlane), z)) (l y) by fun_prop).thenComp d.smoothAt
  let j := show Tendsto (fun z => ((0 : coordinatePlane), z)) (𝓝 (l y)) (𝓝 (0, l y)) from
     continuousAt_const.prodMk_nhds continuousAt_id.tendsto
- filter_upwards[(d.smoothAt.continuousAt.tendsto.comp j).eventually (e.symm ▸ r), j.eventually d.leftInverseNear] with v c z
+ filter_upwards[(d.smoothAt.continuousAt.tendsto.comp j).eventually (e.symm ▸ r),
+   j.eventually d.leftInverseNear] with v c z
  exact c.mpr (congr_arg Prod.fst z)
 
 structure ThinDifference (U V G : Set X) : Prop where
@@ -67,23 +68,27 @@ structure ThinDifference (U V G : Set X) : Prop where
 variable {R : Set X}
 
 lemma ThinDifference.exists_countable_parametrizations (a : ThinDifference U V R) :
-   ∃ A : Set (ParametrizedMap X), A.Countable ∧ ∀ x ∈ V\U, x ∈ R →∃ p ∈ A, ParametrizedCodimTwo U p x := by
+   ∃ A : Set (ParametrizedMap X), A.Countable ∧ ∀ x ∈ V\U, x ∈ R →∃ p ∈ A,
+     ParametrizedCodimTwo U p x := by
    classical
    let W := (V\U) ∩ R
-   choose p h using (show ∀x,∃p:ParametrizedMap X,x∈W→∀ᶠy in 𝓝 x,y∉U→ParametrizedCodimTwo U p y from by
+   choose p h using (show ∀x,∃p:ParametrizedMap X,x∈W→∀ᶠy in 𝓝 x,y∉U→ParametrizedCodimTwo U p y
+     from by
       intro x; by_cases i : x ∈ W
       · obtain ⟨_, l⟩ := a.regularPart x i.1 i.2
         obtain ⟨p, d⟩ := l.locally_parametrized
         exact ⟨p, fun _ => d⟩
       exact ⟨parametrizeMap (id : X → X), by simp[i]⟩)
-   obtain ⟨T, _, b, d⟩ := countable_cover_nhdsWithin (f := fun x => {y|y ∉ U → ParametrizedCodimTwo U (p x) y})
+   obtain ⟨T, _, b, d⟩ := countable_cover_nhdsWithin (f := fun x => {y|y ∉ U →
+     ParametrizedCodimTwo U (p x) y})
       (fun x (m : x ∈ W) => mem_nhdsWithin_of_mem_nhds (h x m))
    refine ⟨_, b.image p,?_⟩
    intro x v r
    obtain ⟨u, z, w⟩ := mem_iUnion₂.mp (d ⟨v, r⟩)
    exact ⟨_, mem_image_of_mem p z, w v.2⟩
 
-structure TransversePuncture (U : Set X) (f : coordinatePlane → X) (z : coordinatePlane) : Prop where
+structure TransversePuncture (U : Set X) (f : coordinatePlane → X) (z : coordinatePlane)
+  : Prop where
  smoothAt : SmoothAt f z
  hasDefiningFunction : ∃ μ, DefiningSubmersion U μ (f z)
  transverse : ∀μ,DefiningSubmersion U μ (f z)→LocalDiffeoAt (μ∘f) z
@@ -92,7 +97,8 @@ variable {f : coordinatePlane → X} {z : coordinatePlane}
 
 lemma ParametrizedCodimTwo.pierce {p : ParametrizedMap X} (u :∃ μ, DefiningSubmersion U μ (f z))
     (b : ParametrizedCodimTwo U p (f z))
-    (m :∀ t : p.source, SmoothAt p.map t → localDim z+localDim t ≤ localDim (f z) → f z = p.map t → TransverseAt f p.map z t) :
+    (m :∀ t : p.source, SmoothAt p.map t → localDim z+localDim t ≤ localDim (f z) → f z
+      = p.map t → TransverseAt f p.map z t) :
     TransversePuncture U f z := by
     obtain ⟨t, r, h, a, c⟩ := b
     have B := m t a ((localDim_coordinatePlane z).symm ▸ h.le) r.symm
@@ -102,7 +108,9 @@ lemma ParametrizedCodimTwo.pierce {p : ParametrizedMap X} (u :∃ μ, DefiningSu
        filter_upwards[a.continuousAt.eventually (r.symm ▸ j.exterior_iff), c] with v s w
        exact (s.mp w).trans (r.symm ▸ j.zero.symm)
     have i := B.surjective_normal_projection j.smoothAt j.surjectiveDifferential d
-    exact ⟨⟨B.smoothLeft.thenComp j.smoothAt, (injective_iff_surjective_of_dim_eq (B.smoothLeft.thenComp j.smoothAt) (by rw [localDim_coordinatePlane, localDim_coordinatePlane])).2 i⟩, i⟩
+    exact ⟨⟨B.smoothLeft.thenComp j.smoothAt, (injective_iff_surjective_of_dim_eq
+      (B.smoothLeft.thenComp j.smoothAt) (by rw [localDim_coordinatePlane,
+      localDim_coordinatePlane])).2 i⟩, i⟩
 
 lemma TransversePuncture.isolated (a:TransversePuncture U f z): ∀ᶠy in 𝓝 z, f y∉U→y=z:=by
  obtain ⟨μ, u⟩ := a.hasDefiningFunction
@@ -142,8 +150,10 @@ lemma finite_punctures (k : IsCompact K) (o : IsOpen U) (c : ContinuousOn f K)
 lemma TransversePuncture.continuousInto (p:TransversePuncture U f z):∀ᶠr in 𝓝[>]0,ContinuousInto
     (f∘localSquareLoop z r) U:=by
    let B := {y|f y ∈ U ∧ SmoothAt f y}
-   have W : B ∈ 𝓝[≠]z := eventually_punctured_iff.mpr ((p.isolated.and p.smoothAt.eventually).mono fun _ j k => ⟨not_not.mp (mt j.1 k), j.2⟩)
-   exact (localSquareLoop_small W).mono fun _ h => h.comp (fun _ k => k.2.continuousAt.continuousWithinAt) fun _ i => i.1
+   have W : B ∈ 𝓝[≠]z := eventually_punctured_iff.mpr ((p.isolated.and
+     p.smoothAt.eventually).mono fun _ j k => ⟨not_not.mp (mt j.1 k), j.2⟩)
+   exact (localSquareLoop_small W).mono fun _ h => h.comp (fun _ k =>
+     k.2.continuousAt.continuousWithinAt) fun _ i => i.1
 
 end DifferentialTopology.Handles
 
@@ -151,4 +161,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

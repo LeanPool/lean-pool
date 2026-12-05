@@ -10,15 +10,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MeasuredManifold
 import LeanPool.ExoticFourSphere.Yamabe.Dirac.CurvatureKernel
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.LaplacianIntegrals
 
-namespace OAI
-
 /-!
 # Dirac kernel on a closed manifold
 
 Combine the Bochner argument and the integral identity for the Laplacian.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public section
 namespace Yamabe.Dirac.CliffordAction
 
@@ -45,13 +44,15 @@ theorem bochner {rot : K →G (E ≃L[ℝ] E)} (r : CliffordAction rot S T) {θ 
     (hR : ∀ x, 0 ≤ r.g (u x)
       (r.curvatureTerm (Alternating.pull (θ x).inverse (P.curvature A x)) (u x))) :
     (P.push r.ρ).covariantDerivative (Connection.push r.ρ A) u = 0 ∧
-      ∀ x, r.g (u x) (r.curvatureTerm (Alternating.pull (θ x).inverse (P.curvature A x)) (u x)) = 0 :=
+      ∀ x, r.g (u x) (r.curvatureTerm (Alternating.pull (θ x).inverse (P.curvature A x)) (u x))
+        = 0 :=
   bochner_lap r hP hθ hA hlc hu hD hR
     (integral_laplacian_eq_zero (metric_one r hθ) (sm_sq r hu)).le
 
 end Yamabe.Dirac.CliffordAction
 
 end
-end OAI
+end ExoticFourSphere
 
-/-! On a closed manifold a harmonic spinor is parallel if its curvature correction is pointwise nonnegative. -/
+/-! On a closed manifold a harmonic spinor is parallel if its curvature correction is pointwise
+nonnegative. -/

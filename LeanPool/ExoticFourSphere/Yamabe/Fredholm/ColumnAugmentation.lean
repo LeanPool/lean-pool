@@ -9,14 +9,15 @@ public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.ExactOrientation
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.DeterminantTransport
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.AugmentationSequence
 
-namespace OAI
-
 /-!
 # Naturality and splitting-independence of finite-column augmentation
 
-Also, augmentation preserves the kernel orientation rule (`kernelOrientation_augment`), and the degenerate
+Also, augmentation preserves the kernel orientation rule (`kernelOrientation_augment`), and the
+degenerate
 case of adding no columns does nothing (`augment_dim_zero`).
 -/
+
+namespace ExoticFourSphere
 
 open Function Module ContinuousLinearMap
 
@@ -76,9 +77,11 @@ theorem CompatibleSplittings.map
     {f : X ≃ₗ[ℝ] X'} {g : Y ≃ₗ[ℝ] Y'} {h : Z ≃ₗ[ℝ] Z'}
     (tri : CompatibleSplittings s t f g h) (a : LinearOrientation X) (b : LinearOrientation Y) :
     LinearOrientation.map h (LinearOrientation.map s (LinearOrientation.prod a b)) =
-      LinearOrientation.map t (LinearOrientation.prod (LinearOrientation.map f a) (LinearOrientation.map g b)) := by
+      LinearOrientation.map t (LinearOrientation.prod (LinearOrientation.map f a)
+        (LinearOrientation.map g b)) := by
   apply (LinearOrientation.map t.symm).injective
-  rw [LinearOrientation.map_symm_map, ← LinearOrientation.map_trans_apply s, ← LinearOrientation.map_trans_apply]
+  rw [LinearOrientation.map_symm_map, ← LinearOrientation.map_trans_apply s,
+    ← LinearOrientation.map_trans_apply]
   apply LinearOrientation.map_prod_upper
   · intro x
     exact (t.symm_apply_eq ..).mpr (tri.left x)
@@ -222,8 +225,10 @@ theorem augment_eq (hl : L.IsFredholm) (s : ColumnSplitting L C U D) :
 
 /-- Kernel/cokernel presentation. -/
 theorem augment_pair (hl : L.IsFredholm) (s : ColumnSplitting L C U D)
-    (k : LinearOrientation L.ker) (u : LinearOrientation U) (d : LinearOrientation D) (c : LinearOrientation (F ⧸ (L.coprod C).range)) :
-    augment L C (pair L k (LinearOrientation.map s.cokernelEquiv (LinearOrientation.prod d c))) (LinearOrientation.map s.columnEquiv (LinearOrientation.prod u d)) =
+    (k : LinearOrientation L.ker) (u : LinearOrientation U) (d : LinearOrientation D) (c
+      : LinearOrientation (F ⧸ (L.coprod C).range)) :
+    augment L C (pair L k (LinearOrientation.map s.cokernelEquiv (LinearOrientation.prod d c)))
+      (LinearOrientation.map s.columnEquiv (LinearOrientation.prod u d)) =
       ((-1 : ℤˣ) ^ (finrank ℝ (F ⧸ L.range) * finrank ℝ U)) •
         pair (L.coprod C) (LinearOrientation.map s.kernelEquiv (LinearOrientation.prod k u)) c := by
   rw [augment_eq hl s, s.augment_pair]
@@ -244,7 +249,8 @@ theorem map_augment_column (hl : L.IsFredholm) (h : L.IsQuasiIso L' p q)
   have := (LinearEquiv.ofBijective r.toLinearMap hr').finiteDimensional
   obtain ⟨s⟩ := ColumnSplitting.exists_canonical L C
   obtain ⟨t⟩ := ColumnSplitting.exists_canonical L' C'
-  rw [augment_eq hl s, augment_eq (h.isFredholm_iff.mp hl) t, LinearOrientation.fmap_of_bijective hr']
+  rw [augment_eq hl s, augment_eq (h.isFredholm_iff.mp hl) t,
+    LinearOrientation.fmap_of_bijective hr']
   exact natural hl s t h h' _ first second o v
 
 /-- Compatibility with quasi-isomorphisms, block-diagonal case. -/
@@ -284,7 +290,8 @@ theorem augment_pair_same_cok (hl : L.IsFredholm)
     (k : LinearOrientation L.ker) (c : LinearOrientation (F ⧸ L.range)) (v : LinearOrientation V) :
     augment L C (pair L k c) v =
       ((-1 : ℤˣ) ^ (finrank ℝ (F ⧸ L.range) * finrank ℝ V)) •
-        pair (L.coprod C) (LinearOrientation.map e (LinearOrientation.prod k v)) (LinearOrientation.map f c) := by
+        pair (L.coprod C) (LinearOrientation.map e (LinearOrientation.prod k v))
+          (LinearOrientation.map f c) := by
   have hb (v : V) : L.range.mkQ (C v) = 0 := by
     apply f.injective
     rw [hf, map_zero]
@@ -302,7 +309,8 @@ theorem augment_pair_same_cok (hl : L.IsFredholm)
   have := (hl.coprod C).cok_finiteDimensional
   have h := augment_pair hl s k v (LinearOrientation.pos _) (LinearOrientation.map f c)
   dsimp only [s] at h
-  rw [LinearOrientation.map_prodUnique, LinearOrientation.map_trans_apply, LinearOrientation.map_uniqueProd, LinearOrientation.map_symm_map] at h
+  rw [LinearOrientation.map_prodUnique, LinearOrientation.map_trans_apply,
+    LinearOrientation.map_uniqueProd, LinearOrientation.map_symm_map] at h
   exact h
 
 /-- If `L` is surjective, the enlarged kernel is oriented as kernel then parameter. -/
@@ -311,7 +319,8 @@ theorem kernelOrientation_aug' (hl : L.IsFredholm) (hs : Surjective L)
     (inc : ∀ x, (e (x, 0)).val = (x.val, 0))
     (proj : ∀ x, (e x).val.2 = x.2)
     (o : DetOrientation L) (v : LinearOrientation V) :
-    kernelOrientation (L.coprod C) (augment L C o v) = LinearOrientation.map e (LinearOrientation.prod (kernelOrientation L o) v) := by
+    kernelOrientation (L.coprod C) (augment L C o v) = LinearOrientation.map e
+      (LinearOrientation.prod (kernelOrientation L o) v) := by
   have hs' : Surjective (L.coprod C) := by
     rintro y
     obtain ⟨x, rfl⟩ := hs y
@@ -321,7 +330,8 @@ theorem kernelOrientation_aug' (hl : L.IsFredholm) (hs : Surjective L)
   obtain ⟨k, rfl⟩ := (kernelOrientation L).symm.surjective o
   rw [kernelOrientation_symm, augment_pair_same_cok hl e inc proj (.ofSubsingleton ..)
       (fun _ => Subsingleton.elim ..),
-    finrank_zero_of_subsingleton, zero_mul, uzpow_zero, one_smul, LinearOrientation.map_pos_of_subsingleton,
+    finrank_zero_of_subsingleton, zero_mul, uzpow_zero, one_smul,
+      LinearOrientation.map_pos_of_subsingleton,
     kernelOrientation_pair, kernelOrientation_pair]
 
 end
@@ -352,18 +362,20 @@ See also `kernelOrientation_aug'` which computes this via a given splitting. -/
 theorem kernelOrientation_augment [FiniteDimensional ℝ V] (hl : L.IsFredholm) (hs : Surjective L)
     (C : V →L[ℝ] F) (o : DetOrientation L) (v : LinearOrientation V) :
     kernelOrientation (L.coprod C) (augment L C o v) =
-      LinearOrientation.exactSequence (ColumnSplitting.kernelInclusion L C) (ColumnSplitting.kernelProjection L C) (kernelOrientation L o) v := by
+      LinearOrientation.exactSequence (ColumnSplitting.kernelInclusion L C)
+        (ColumnSplitting.kernelProjection L C) (kernelOrientation L o) v := by
   obtain ⟨e, he, he'⟩ := LinearOrientation.exists_split (ColumnSplitting.kIn_injective L C)
     (ColumnSplitting.exact_kIn_kProj L C) (ColumnSplitting.kProj_surjective hs C)
   rw [LinearOrientation.seq_eq_map e he he']
   exact kernelOrientation_aug' hl hs e (fun x => by rw [he]; rfl) he' o v
 
 /-- Adding no columns does nothing. -/
-theorem augment_dim_zero [Subsingleton V] (hl : L.IsFredholm) (C : V →L[ℝ] F) (o : DetOrientation L) :
+theorem augment_dim_zero [Subsingleton V] (hl : L.IsFredholm) (C : V →L[ℝ] F) (o
+  : DetOrientation L) :
     augment L C o (LinearOrientation.pos _) = map L (L.coprod C) (.inl ..) (.id ..) o := by
   let : Unique V := ⟨⟨0⟩, fun _ => Subsingleton.elim ..⟩
   have h : L.IsQuasiIso (L.coprod C) (.inl ..) (.id ..) := by
-    apply OAI.Analysis.Fredholm.IsQuasiIso.of_bijective _ bijective_id
+    apply ExoticFourSphere.Analysis.Fredholm.IsQuasiIso.of_bijective _ bijective_id
     · intro x
       simp
     · exact (LinearEquiv.prodUnique (R := ℝ) (M := E) (M₂ := V)).symm.bijective
@@ -380,4 +392,4 @@ end
 end
 end Yamabe.Fredholm.DetOrientation
 
-end OAI
+end ExoticFourSphere

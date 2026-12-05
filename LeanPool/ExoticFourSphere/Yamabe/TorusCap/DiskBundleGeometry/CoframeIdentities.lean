@@ -14,13 +14,12 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Hexagonal.Identities
 import LeanPool.ExoticFourSphere.Yamabe.Fredholm.LinearSign
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusFlat
 
-namespace OAI
-
 /-!
 Collar transition formula for the cigar coframe.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 noncomputable section
 namespace Yamabe.TorusCap.DiskBundleGeometry
 open DiskBundle Manifolds Filter Set
@@ -52,7 +51,8 @@ private lemma pos_diff {o : LinearOrientation E}
     (h : Solder.pullWithin f s θ z = Solder.rotate (k p) Hexagonal.frame z)
     (hp : o.Pos (LinearOrientation.coordinateOrientation 4) (θ (f z))) :
     (oZ z).Pos o (diffWithin f s z) := by
-  have hr : (LinearOrientation.coordinateOrientation 4).Pos (LinearOrientation.coordinateOrientation 4) (SO4.mat (k p z)) :=
+  have hr : (LinearOrientation.coordinateOrientation 4).Pos
+    (LinearOrientation.coordinateOrientation 4) (SO4.mat (k p z)) :=
     LinearOrientation.pos_iff_det_pos.mpr (SO4.det_pos _)
   refine LinearOrientation.Pos.of_comp_left ?_ hp
   change (oZ z).Pos _ (Solder.pullWithin f s θ z)
@@ -62,7 +62,8 @@ private lemma pos_diff {o : LinearOrientation E}
 end Transition
 
 private lemma cert_coframe (p) : FlatFrame orient (coframe p) :=
-  .of_pos (tangentBundle_flat DiskBundle) (radial_identities.sm_coframe p) (radial_identities.coframe_pos p)
+  .of_pos (tangentBundle_flat DiskBundle) (radial_identities.sm_coframe p)
+    (radial_identities.coframe_pos p)
 
 private lemma cert_ambient (p) : FlatFrame orientAmbient (ambient p) :=
   .of_pos (tangentBundle_flat _) (radial_identities.sm_ambient p) (radial_identities.ambient_pos p)
@@ -76,10 +77,12 @@ private lemma collar_formula (p) {z} (hz : 3/5 ≤ (reverseRadius z).1) (v : Tan
   rfl
 
 private lemma pull_collar (p) {z} (hz : 3/5 ≤ (reverseRadius z).1) :
-    Solder.pull (markedPolar p ∘ reverseRadius) (ambient p) z = Solder.rotate (k p) Hexagonal.frame z := by
+    Solder.pull (markedPolar p ∘ reverseRadius) (ambient p) z = Solder.rotate (k p)
+      Hexagonal.frame z := by
   refine ContinuousLinearMap.ext fun v => ?_
   change ambient p _ (diff (markedPolar p ∘ reverseRadius) z v) = _
-  rw [diff_comp (tube_identities.sm_cyl p).smoothAt tube_identities.sm_revR.smoothAt, ContinuousLinearMap.comp_apply,
+  rw [diff_comp (tube_identities.sm_cyl p).smoothAt tube_identities.sm_revR.smoothAt,
+    ContinuousLinearMap.comp_apply,
     tube_identities.diff_revR, tube_identities.diff_cyl]
   exact collar_formula p hz v
 
@@ -127,9 +130,9 @@ public theorem coframe_identities : CoframeIdentities where
 end Yamabe.TorusCap.DiskBundleGeometry
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap
 
@@ -137,4 +140,4 @@ public theorem coframe_identities : CoframeIdentities := DiskBundleGeometry.cofr
 
 end Yamabe.TorusCap
 
-end OAI
+end ExoticFourSphere

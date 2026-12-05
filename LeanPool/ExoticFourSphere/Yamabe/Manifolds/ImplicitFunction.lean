@@ -13,16 +13,17 @@ import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Topology.MetricSpace.Contracting
 
-namespace OAI
-
 /-!
 # Implicit and inverse function theorems with parameters
 
 * Continuous parameters: `Implicit.implicit_cont`, `Implicit.inverse_cont`.
 * Mixed smooth and continuous parameters: `Parametric.implicit`, `Parametric.inverse`.
-* Manifolds parameters: `SmoothAt.implicit`, `SmoothAt.inverse`, `SmoothWithin.implicit`, `SmoothWithin.inverse`.
+* Manifolds parameters: `SmoothAt.implicit`, `SmoothAt.inverse`, `SmoothWithin.implicit`,
+`SmoothWithin.inverse`.
   The `_of_graph` variants show continuous solutions are smooth.
 -/
+
+namespace ExoticFourSphere
 
 section
 open Set Function Filter Metric Topology
@@ -45,7 +46,7 @@ private theorem fixed {p : P} {x : E} {T : P → E → E} {D : P → E → (E �
   let B := closedBall x r
   have hxB : x ∈ B := mem_closedBall_self rp.le
   have lip (q) (hq : q ∈ U) : LipschitzOnWith (1 / 2) (T q) B :=
-    (convex_closedBall x r).lipschitzOnWith_of_nnnorm_hasFDerivWithin_le
+    (convex_closedBall x r).lipschitzOnWith_of_nnNorm_hasFDerivWithin_le
       (f' := D q)
       (fun y hy => (H (mk_mem_prod hq (hRV hy))).2.1.hasFDerivWithinAt)
       (fun y hy => (H (mk_mem_prod hq (hRV hy))).2.2)
@@ -118,7 +119,7 @@ public theorem implicit_cont {p : P} {x : E} {f : P × E → F} {D : P × E → 
   have tc : ContinuousAt D' (p, x) :=
     continuousAt_const.sub (continuousAt_const.clm_comp hc)
   have hlt : ∀ᶠ z in 𝓝 (p, x), ‖D' z‖₊ < 1 / 2 :=
-    tc.nnnorm.eventually (gt_mem_nhds (by norm_num [dz]))
+    tc.nnNorm.eventually (gt_mem_nhds (by norm_num [dz]))
   obtain ⟨g, hg, cg, eg⟩ := fixed (p := p) (x := x) (T := T)
     (D := fun q y => D' (q, y)) (by
       filter_upwards [h, hlt]
@@ -223,7 +224,8 @@ private theorem pcRule {D : A × E →L[ℝ] F} (k : ℕ)
 
 private theorem pcGraph {g : P × A → E} (hn : 1 ≤ n)
     (h : ∀ᶠ z in 𝓝 (p, a), Parametric n f z.1 (z.2, g z) ∧
-        (verticalDerivative f z.1 z.2 (g z)).IsInvertible ∧ ContinuousAt g z ∧ f z.1 (z.2, g z) = 0) :
+        (verticalDerivative f z.1 z.2 (g z)).IsInvertible ∧ ContinuousAt g z ∧ f z.1 (z.2, g z)
+          = 0) :
     Parametric n (fun q b => g (q, b)) p a := by
   apply Parametric.of_eventually_nat
   filter_upwards [h.eventually_nhds]
@@ -293,7 +295,8 @@ public theorem Parametric.inverse {f : P → E → F} (h : Parametric n f p x) (
       ∀ᶠ z in 𝓝 (p, f p x), f z.1 (g z.1 z.2) = z.2 := by
   have pc : Parametric n (fun q z => f q z.2 - z.1) p (f p x, x) := by
     simp_rw [sub_eq_add_neg]
-    exact Parametric.add (Parametric.comp (g := f) (by exact h) (Parametric.of_contDiff contDiff_snd))
+    exact Parametric.add (Parametric.comp (g := f) (by exact h) (Parametric.of_contDiff
+      contDiff_snd))
       (Parametric.of_contDiff contDiff_fst.neg)
   obtain ⟨g, e, hg, eg⟩ := pc.implicit hn
     (by simpa only [fderiv_sub_const] using hi) (sub_self _)
@@ -378,7 +381,8 @@ public theorem SmoothWithin.implicit (h : SmoothWithin n f (s ×ˢ univ) (p, x))
     (hi : (fderiv ℝ (fun y => f (p, y)) x).IsInvertible) (hz : f (p, x) = 0) :
     ∃ g : X → E, g p = x ∧ SmoothWithin n g s p ∧
       ∀ᶠ z in 𝓝[s ×ˢ univ] (p, x), f z = 0 ↔ g z.1 = z.2 := by
-  obtain ⟨g, rfl, f1, eq, inv⟩ := branch (k := 1) (h.fits.of_le (by simpa using hn)) (by simp) hp hi hz
+  obtain ⟨g, rfl, f1, eq, inv⟩ := branch (k := 1) (h.fits.of_le (by simpa using hn)) (by simp)
+    hp hi hz
   refine ⟨g, rfl, (smoothWithin_iff_of_mem hp).mpr ?_, eq⟩
   have t := tendsto_graph f1.continuous
   filter_upwards [t.eventually h.eventually, self_mem_nhdsWithin, t.eventually inv,
@@ -395,7 +399,8 @@ public theorem SmoothWithin.implicit (h : SmoothWithin n f (s ×ˢ univ) (p, x))
   filter_upwards [t'.eventually eq, t'.eventually eq'] with _ eq eq'
   exact eq.mp (eq'.mpr rfl)
 
-public theorem SmoothWithin.implicit_of_graph {g : X → E} (h : SmoothWithin n f (s ×ˢ univ) (p, g p))
+public theorem SmoothWithin.implicit_of_graph {g : X → E} (h : SmoothWithin n f (s ×ˢ univ) (p,
+  g p))
     (hp : p ∈ s) (hn : 1 ≤ n) (hi : (fderiv ℝ (fun y => f (p, y)) (g p)).IsInvertible)
     (cg : ContinuousWithinAt g s p) (hz : ∀ᶠ q in 𝓝[s] p, f (q, g q) = 0) :
     SmoothWithin n g s p := by
@@ -495,4 +500,4 @@ public theorem SmoothAt.inverse_of_graph {g : X × F → E} {b : F}
 end Yamabe.Manifolds
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,17 +9,16 @@ public import LeanPool.ExoticFourSphere.GeometricTopology.CircleHomeomorphism.Fa
 public import LeanPool.ExoticFourSphere.GeometricTopology.TorusCompression.AngleMarks
 public import LeanPool.ExoticFourSphere.DifferentialTopology.CircleCoordinates
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 Parametrizations on the unit interval that identify just the two endpoints induce
 homeomorphisms between the image spaces.
 -/
 
+namespace ExoticFourSphere
+
+@[expose] public section
+
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace GeometricTopology
 
@@ -77,8 +76,10 @@ lemma push_family {Q : Type}[TopologicalSpace Q][CompactSpace Q][T2Space Q] {m :
  have h : Continuous l := continuousOn_iff_continuous_domRestrict.mp
     (continuous_fst.continuousOn.prodMk (a.cont.comp continuous_snd.continuousOn (fun _ i => i.2)))
  exact (h.isClosedMap.isQuotientMap h
-     (by rintro ⟨q, x⟩; obtain ⟨t, j, rfl⟩ := a.surj x; exact ⟨⟨(q, t), ⟨trivial, j⟩⟩, rfl⟩)).continuous_iff.mpr
-     ((continuousOn_iff_continuous_domRestrict.mp c).congr (fun x => (a.push_apply _ (e _) x.prop.2).symm))
+     (by rintro ⟨q, x⟩; obtain ⟨t, j, rfl⟩ := a.surj x; exact ⟨⟨(q, t), ⟨trivial, j⟩⟩,
+       rfl⟩)).continuous_iff.mpr
+     ((continuousOn_iff_continuous_domRestrict.mp c).congr (fun x =>
+       (a.push_apply _ (e _) x.prop.2).symm))
 
 include b
 omit [T2Space X] [T2Space Y] in
@@ -90,7 +91,8 @@ def homeomorphOfParametrizations : X≃ₜ Y:=⟨⟨a.push g,b.push f,a.push_inv
     a.push_cont _ b.endpoints_eq b.cont, b.push_cont _ a.endpoints_eq a.cont⟩
 lemma homeomorph_apply {t} (i : t ∈ J) : a.homeomorphOfParametrizations b (f t) = g t :=
     a.push_apply _ b.endpoints_eq i
-@[simp] lemma homeomorph_symm : (a.homeomorphOfParametrizations b).symm = b.homeomorphOfParametrizations a := rfl
+@[simp] lemma homeomorph_symm : (a.homeomorphOfParametrizations b).symm
+  = b.homeomorphOfParametrizations a := rfl
 
 end PeriodicCurve
 
@@ -102,7 +104,8 @@ lemma circleAt_eq_fourierCharacter (t : ℝ) : TorusCompression.circleAt t = cir
  unfold circleParam Real.fourierChar
  simp only [div_one]
  rfl
-@[fun_prop] theorem continuous_fourierCharacter : Continuous circleParam := continuous_iff_continuousAt.mpr fun x => (smoothAt_circleParam x).continuousAt
+@[fun_prop] theorem continuous_fourierCharacter : Continuous circleParam :=
+  continuous_iff_continuousAt.mpr fun x => (smoothAt_circleParam x).continuousAt
 
 structure IncreasingLift (h : ℝ → ℝ) : Prop where
   cont : ContinuousOn h J
@@ -146,10 +149,13 @@ theorem periodicCurve_complexCircle : PeriodicCurve (fun r => circleParam (m r))
     zero_le_one a.cont (show y ∈ _ from ⟨j.1, a.add_one.symm ▸ j.2.le⟩)
  exact ⟨z, k, by rw [d]⟩
 
-theorem periodicCurve_squareBoundary : PeriodicCurve (fun r => TorusCompression.circleAt (m r)) := by
- refine ⟨TorusCompression.continuous_circleAt.comp_continuousOn a.cont, fun {s t} h u =>?_, fun x =>?_⟩
+theorem periodicCurve_squareBoundary : PeriodicCurve (fun r => TorusCompression.circleAt (m r))
+  := by
+ refine ⟨TorusCompression.continuous_circleAt.comp_continuousOn a.cont, fun {s t} h u =>?_,
+   fun x =>?_⟩
  ·
-   erw [circleAt_eq_fourierCharacter, circleAt_eq_fourierCharacter, circleEquiv.symm.injective.eq_iff]
+   erw [circleAt_eq_fourierCharacter, circleAt_eq_fourierCharacter,
+     circleEquiv.symm.injective.eq_iff]
    exact a.periodicCurve_complexCircle.eq_iff h u
  obtain ⟨t, h, y⟩ := a.periodicCurve_complexCircle.surj (circleEquiv x)
  exact ⟨t, h, by rw[circleAt_eq_fourierCharacter, y, circleEquiv.symm_apply_apply]⟩
@@ -165,4 +171,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

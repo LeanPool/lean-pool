@@ -25,11 +25,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionExistence
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Bundle
 
-namespace OAI
-
 /-!
 # Resolvent estimates and smoothness
 -/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Continuation.ResolventProbe
@@ -96,15 +96,19 @@ private theorem unique
     (hρ : ∀ k z, ‖ρ k z‖ = ‖z‖)
     (hB : B.Regular ⊤) (hg : g.SmoothMetric ⊤) (hA : B.SmoothConnection 1 A) (he : 0 ≤ ε)
     (hu : (B.push ρ).SmoothSection 2 u) (hv : (B.push ρ).SmoothSection 2 v)
-    (h : Helmholtz (B.push ρ) g (Connection.push ρ A) ε u = Helmholtz (B.push ρ) g (Connection.push ρ A) ε v) :
+    (h : Helmholtz (B.push ρ) g (Connection.push ρ A) ε u = Helmholtz (B.push ρ) g
+      (Connection.push ρ A) ε v) :
     u = v := by
   have hsub : Helmholtz (B.push ρ) g (Connection.push ρ A) ε (u - v) =
-      Helmholtz (B.push ρ) g (Connection.push ρ A) ε u - Helmholtz (B.push ρ) g (Connection.push ρ A) ε v := by
+      Helmholtz (B.push ρ) g (Connection.push ρ A) ε u - Helmholtz (B.push ρ) g (Connection.push
+        ρ A) ε v := by
     funext x
     simp only [Helmholtz, Bundle.laplacian, Pi.sub_apply, Pi.smul_apply]
     have hP := (hB x).push ρ
-    have hd := Bundle.SmoothConnectionWithin.push (hA x) ρ trivial uniqueDiffOnLeaves_univ ((hB x).of_le le_top)
-    rw [Bundle.laplacianWithin_sub uniqueDiffOnLeaves_univ trivial (hP.of_le le_top) hd (hu x) (hv x), smul_sub]
+    have hd := Bundle.SmoothConnectionWithin.push (hA x) ρ trivial uniqueDiffOnLeaves_univ ((hB
+      x).of_le le_top)
+    rw [Bundle.laplacianWithin_sub uniqueDiffOnLeaves_univ trivial (hP.of_le le_top) hd (hu x)
+      (hv x), smul_sub]
     abel
   rw [h, sub_self] at hsub
   suffices h : ∀ x, ‖u x - v x‖ ≤ 0 by
@@ -172,17 +176,20 @@ theorem R_gauge
 variable {m : ℕ} [HighOrder m]
 
 omit [MeasurableSpace X] [BorelSpace X] [Boundaryless X] in
-private theorem smoothSection_h {P : VectorBundle X V} (hP : P.Regular ⊤) (u : P.SobolevSections m) :
+private theorem smoothSection_h {P : VectorBundle X V} (hP : P.Regular ⊤) (u
+  : P.SobolevSections m) :
     P.SmoothSection 2 u.val :=
   Bundle.SobolevSection.smoothSection u.property hP (by exact_mod_cast (show 2 + 4 ≤ m from
     le_trans (by decide) (high_order m)))
 
-omit [MeasurableSpace X] [BorelSpace X] [CompactSpace X] [Boundaryless X] [FiniteDimensional ℝ (Lie G)] in
+omit [MeasurableSpace X] [BorelSpace X] [CompactSpace X] [Boundaryless X] [FiniteDimensional ℝ
+  (Lie G)] in
 private theorem chernSimons_one (hA : B.SobolevConnection m A) :
     B.SmoothConnection 1 A :=
   fun x => Bundle.SmoothConnectionWithin.of_le (hA x).smoothConnectionAt (by decide)
 
-omit [MeasurableSpace X] [BorelSpace X] [CompactSpace X] [Boundaryless X] [FiniteDimensional ℝ (Lie G)] in
+omit [MeasurableSpace X] [BorelSpace X] [CompactSpace X] [Boundaryless X] [FiniteDimensional ℝ
+  (Lie G)] in
 private theorem chernSimons_push (hB : B.Regular ⊤) (hA : B.SobolevConnection m A) :
     (B.push ρ).SobolevConnection m (Connection.push ρ A) :=
   fun x => (hA x).push (hB x) ρ
@@ -208,7 +215,8 @@ private theorem injective_op {a : ℝ} (ha : 0 < a) :
   intro u v heq
   apply HilbertSections.val_injective
   have hP := hB.push ρ
-  refine unique hρ hB hg (chernSimons_one hA) (inv_pos.mpr ha).le (smoothSection_h hP u) (smoothSection_h hP v) ?_
+  refine unique hρ hB hg (chernSimons_one hA) (inv_pos.mpr ha).le (smoothSection_h hP u)
+    (smoothSection_h hP v) ?_
   rw [helm_h hB hg hA (inv_mul_cancel₀ ha.ne'), helm_h hB hg hA (inv_mul_cancel₀ ha.ne'), heq]
 
 omit [MeasurableSpace X] [BorelSpace X] [FiniteDimensional ℝ (Lie G)] in
@@ -216,7 +224,8 @@ private theorem invertible_op {a : ℝ} (ha : 0 < a) :
     (op (B.push ρ) m g (Connection.push ρ A) a).IsInvertible := by
   obtain ⟨A₀, h₀⟩ := hB.exists_conn
   have h₀' : (B.push ρ).SmoothConnection ⊤ (Connection.push ρ A₀) :=
-    fun x => Bundle.SmoothConnectionWithin.push (h₀ x) ρ trivial uniqueDiffOnLeaves_univ ((hB x).of_le le_top)
+    fun x => Bundle.SmoothConnectionWithin.push (h₀ x) ρ trivial uniqueDiffOnLeaves_univ ((hB
+      x).of_le le_top)
   obtain ⟨b, hb, hs⟩ := exists_surjective (hB.push ρ) hg h₀' m
   exact invertible_of_compact_diff (injective_op hρ hB hg hA ha)
     ⟨injective_op hρ hB hg h₀.cSob hb, hs⟩
@@ -285,4 +294,4 @@ theorem R_mix {T : Type} [TopologicalSpace T] [Space T]
 end Yamabe.Continuation.ResolventProbe
 
 end
-end OAI
+end ExoticFourSphere

@@ -13,9 +13,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.LinearMaps
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 
-namespace OAI
+/-!
+# Torus Cap: Hexagonal Certificate
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public section
 noncomputable section
 namespace Yamabe.TorusCap
@@ -64,4 +67,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

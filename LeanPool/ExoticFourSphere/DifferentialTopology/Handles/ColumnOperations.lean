@@ -8,16 +8,16 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.ChangeGenerators
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.MiddleReduction
 
-/-! Handle slides implement elementary column operations on the intersection matrix of the attaching spheres. -/
+/-! Handle slides implement elementary column operations on the intersection matrix of the
+attaching spheres. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -43,7 +43,8 @@ lemma TwoAttachmentTrace.realizes_column_addition
  have : PathConnectedSpace (↥Z) :=.of_locallyPathConnectedSpace
  have z2 := sphereExtension_one_of_joined (X :=↥Z) PathConnectedSpace.joined
  have z : Disjoint (coreImages p) (coreImages l) :=
-    u.targetDisjoint.symm.disj.mono (pivot_surjectiveDifferential _) (pivot_surjectiveDifferential _)
+    u.targetDisjoint.symm.disj.mono (pivot_surjectiveDifferential _)
+      (pivot_surjectiveDifferential _)
  obtain ⟨e, R, H, s⟩ := exists_ambientSlide t.sourceAdmissible r.targetAdmissible i j z z2 z'
  obtain ⟨d, b, inv, _⟩ := r.swap
  have B : RealizesAttachingSpheres t.trace.withCylinder p := ⟨_, _, t, rfl⟩
@@ -51,7 +52,8 @@ lemma TwoAttachmentTrace.realizes_column_addition
     apply compl_injective
     rw [←image_compl_eq e.bijective]
     exact (openExterior_cast _ _).symm
- obtain ⟨L', P', n, k, v⟩ := TwoAttachmentTrace.exists_transported_attachments r (B.transport_isotopy s.ambientIsotopy) inv b
+ obtain ⟨L', P', n, k, v⟩ := TwoAttachmentTrace.exists_transported_attachments r
+   (B.transport_isotopy s.ambientIsotopy) inv b
        (by rw[z0]; exact s.disjointIntersection)
  have U := u.swap b inv
  refine ⟨L', P',?_, by unfold sphereClasses; rw[k], funext fun x => ?_⟩
@@ -75,7 +77,8 @@ lemma closedUnderSlides (h : HasDimension M 4) (w : SphereExtensionProperty M 1)
  let P : FramedTwoSpheres X M := fun u => p u.val
  let e := Equiv.sumCompl b
  have v': combineSphereFamilies L P = (fun t => p (e t)) := by ext (_|_) <;>rfl
- have x : TwoAttachmentTrace s L P := TwoAttachmentTrace.iff_realizesAttachingSpheres.mpr (by rw[v']; exact v.reindex e)
+ have x : TwoAttachmentTrace s L P := TwoAttachmentTrace.iff_realizesAttachingSpheres.mpr (by
+   rw[v']; exact v.reindex e)
 
  let k : X := ⟨j, n⟩
  obtain ⟨L', P', z, w1, w2⟩ := x.realizes_column_addition h w ⟨i, rfl⟩ k
@@ -105,4 +108,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

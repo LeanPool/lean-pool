@@ -7,11 +7,11 @@ module
 public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Topology.Homotopy.Basic
 
-namespace OAI
-
 /-!
 Unbundled shorthand for (continuous) nullhomotopy with specified endpoint 1.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -94,4 +94,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

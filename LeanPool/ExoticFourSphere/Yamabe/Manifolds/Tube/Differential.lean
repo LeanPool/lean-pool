@@ -10,9 +10,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalDifferential
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Thickness
 import Mathlib.Analysis.Calculus.TangentCone.Real
 
-namespace OAI
-
 /-! Tangent maps of tubes and inclusion maps of gluings. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -44,7 +44,8 @@ variable [TopologicalSpace X] [Space X] [Model X E]
 
 lemma Tube.RegularOn.diff_centralSlice {s} (h : t.RegularOn s) (y) :
     diff t.centralSlice y = (diffWithin t.embedding t.domain (0,y)).comp (.inr ℝ ℝ F) :=
-  diffWithin_right (mem_univ _) uniqueDiffOnLeaves_univ t.zero_mem ((h.smoothOn _ (t.centralSlice_domain _)).of_le le_top)
+  diffWithin_right (mem_univ _) uniqueDiffOnLeaves_univ t.zero_mem ((h.smoothOn _
+    (t.centralSlice_domain _)).of_le le_top)
 
 namespace Tube.Regular
 
@@ -53,7 +54,8 @@ include h
 
 /-- Tangent map of the tube. -/
 def diffEquiv {z} (hz : z ∈ t.domain) : (ℝ × F) ≃L[ℝ] E :=
-  ((h.localInverseWithin hz).of_le le_top).diffEquiv (t.uniqueDiffOnLeaves_domain.uniqueDiffWithinLeaf hz) (uniqueDiffWithinLeaf_of_mem univ_mem)
+  ((h.localInverseWithin hz).of_le le_top).diffEquiv
+    (t.uniqueDiffOnLeaves_domain.uniqueDiffWithinLeaf hz) (uniqueDiffWithinLeaf_of_mem univ_mem)
 
 lemma coe_diffEquiv {z} (hz : z ∈ t.domain) :
     (h.diffEquiv hz).toContinuousLinearMap = diffWithin t.embedding t.domain z := rfl
@@ -89,30 +91,35 @@ lemma uniqueDiffOnLeaves_left : UniqueDiffOnLeaves (range g.left) := by
   by_cases ha : a ∈ g.leftTube.seam
   · rcases ha with ⟨y,rfl⟩
     rw [g.left_mid]
-    have h' := (h.localDiffeomorphismAt_tube (g.tube.centralSlice_domain y)).of_le (show (1:ℕ∞) ≤ ⊤ from le_top)
-    exact h'.smoothAt.uniqueDiffWithinLeaf_target (g.leftTube.uniqueDiffOnLeaves_domain.uniqueDiffWithinLeaf (g.leftTube.centralSlice_domain y)) h'.diff_bijective.2
+    have h' := (h.localDiffeomorphismAt_tube (g.tube.centralSlice_domain y)).of_le (show (1:ℕ∞)
+      ≤ ⊤ from le_top)
+    exact h'.smoothAt.uniqueDiffWithinLeaf_target
+      (g.leftTube.uniqueDiffOnLeaves_domain.uniqueDiffWithinLeaf (g.leftTube.centralSlice_domain
+      y)) h'.diff_bijective.2
       (eventually_mem_nhdsWithin.mono fun _ hz => ⟨_,g.left_emb hz⟩)
   · exact uniqueDiffWithinLeaf_of_mem (h.nhds_left ha)
 
 variable [Model A V] [NormedAddCommGroup V] [NormedSpace ℝ V] [RegularModel A 1]
 
 /-- Tangent map of the left inclusion. -/
-def diffEquiv_left (a : A) : V ≃L[ℝ] E :=
+def diffEquivLeft (a : A) : V ≃L[ℝ] E :=
   ((h.localInverseWithin_left a).of_le le_top).diffEquiv (uniqueDiffWithinLeaf_of_mem univ_mem)
     (h.uniqueDiffOnLeaves_left.uniqueDiffWithinLeaf (mem_range_self a))
 
 lemma coe_diffEquiv_left (a) :
-    (h.diffEquiv_left a).toContinuousLinearMap = diff g.left a := rfl
+    (h.diffEquivLeft a).toContinuousLinearMap = diff g.left a := rfl
 
 lemma coe_diffEquiv_left_symm (a) :
-    (h.diffEquiv_left a).symm.toContinuousLinearMap =
+    (h.diffEquivLeft a).symm.toContinuousLinearMap =
       diffWithin g.leftInv (range g.left) (g.left a) := rfl
 
-lemma invertible_left (a) : (diff g.left a).IsInvertible := ⟨h.diffEquiv_left a,rfl⟩
+lemma invertible_left (a) : (diff g.left a).IsInvertible := ⟨h.diffEquivLeft a,rfl⟩
 
 lemma diff_left_tube {z} (hz : z ∈ g.leftTube.domain) :
-    (diff g.left (g.leftTube z)).comp (diffWithin g.leftTube.embedding g.leftTube.domain z) = diff g.tube.embedding z := by
-  rw [← diffWithin_comp_smoothAt hz g.leftTube.uniqueDiffOnLeaves_domain ((h.smooth_left _).of_le le_top)
+    (diff g.left (g.leftTube z)).comp (diffWithin g.leftTube.embedding g.leftTube.domain z)
+      = diff g.tube.embedding z := by
+  rw [← diffWithin_comp_smoothAt hz g.leftTube.uniqueDiffOnLeaves_domain ((h.smooth_left
+    _).of_le le_top)
     ((h.regular_leftTube.smoothOn _ hz).of_le le_top), diffWithin_congr_on hz g.left_eq]
   exact diffWithin_eq_diff hz g.leftTube.uniqueDiffOnLeaves_domain
     ((h.localDiffeomorphismAt_tube (g.leftTube_dom.mp hz).1).smoothAt.of_le le_top)
@@ -126,30 +133,35 @@ lemma uniqueDiffOnLeaves_right : UniqueDiffOnLeaves (range g.right) := by
   by_cases hb : b ∈ g.rightTube.seam
   · rcases hb with ⟨y,rfl⟩
     rw [g.right_mid]
-    have h' := (h.localDiffeomorphismAt_tube (g.tube.centralSlice_domain y)).of_le (show (1:ℕ∞) ≤ ⊤ from le_top)
-    exact h'.smoothAt.uniqueDiffWithinLeaf_target (g.rightTube.uniqueDiffOnLeaves_domain.uniqueDiffWithinLeaf (g.rightTube.centralSlice_domain y)) h'.diff_bijective.2
+    have h' := (h.localDiffeomorphismAt_tube (g.tube.centralSlice_domain y)).of_le (show (1:ℕ∞)
+      ≤ ⊤ from le_top)
+    exact h'.smoothAt.uniqueDiffWithinLeaf_target
+      (g.rightTube.uniqueDiffOnLeaves_domain.uniqueDiffWithinLeaf
+      (g.rightTube.centralSlice_domain y)) h'.diff_bijective.2
       (eventually_mem_nhdsWithin.mono fun _ hz => ⟨_,g.right_emb hz⟩)
   · exact uniqueDiffWithinLeaf_of_mem (h.nhds_right hb)
 
 variable [Model B V] [NormedAddCommGroup V] [NormedSpace ℝ V] [RegularModel B 1]
 
 /-- Tangent map of the right inclusion. -/
-def diffEquiv_right (b : B) : V ≃L[ℝ] E :=
+def diffEquivRight (b : B) : V ≃L[ℝ] E :=
   ((h.localInverseWithin_right b).of_le le_top).diffEquiv (uniqueDiffWithinLeaf_of_mem univ_mem)
     (h.uniqueDiffOnLeaves_right.uniqueDiffWithinLeaf (mem_range_self b))
 
 lemma coe_diffEquiv_right (b) :
-    (h.diffEquiv_right b).toContinuousLinearMap = diff g.right b := rfl
+    (h.diffEquivRight b).toContinuousLinearMap = diff g.right b := rfl
 
 lemma coe_diffEquiv_right_symm (b) :
-    (h.diffEquiv_right b).symm.toContinuousLinearMap =
+    (h.diffEquivRight b).symm.toContinuousLinearMap =
       diffWithin g.rightInv (range g.right) (g.right b) := rfl
 
-lemma invertible_right (b) : (diff g.right b).IsInvertible := ⟨h.diffEquiv_right b,rfl⟩
+lemma invertible_right (b) : (diff g.right b).IsInvertible := ⟨h.diffEquivRight b,rfl⟩
 
 lemma diff_right_tube {z} (hz : z ∈ g.rightTube.domain) :
-    (diff g.right (g.rightTube z)).comp (diffWithin g.rightTube.embedding g.rightTube.domain z) = diff g.tube.embedding z := by
-  rw [← diffWithin_comp_smoothAt hz g.rightTube.uniqueDiffOnLeaves_domain ((h.smooth_right _).of_le le_top)
+    (diff g.right (g.rightTube z)).comp (diffWithin g.rightTube.embedding g.rightTube.domain z)
+      = diff g.tube.embedding z := by
+  rw [← diffWithin_comp_smoothAt hz g.rightTube.uniqueDiffOnLeaves_domain ((h.smooth_right
+    _).of_le le_top)
     ((h.regular_rightTube.smoothOn _ hz).of_le le_top), diffWithin_congr_on hz g.right_eq]
   exact diffWithin_eq_diff hz g.rightTube.uniqueDiffOnLeaves_domain
     ((h.localDiffeomorphismAt_tube (g.rightTube_dom.mp hz).1).smoothAt.of_le le_top)
@@ -163,4 +175,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

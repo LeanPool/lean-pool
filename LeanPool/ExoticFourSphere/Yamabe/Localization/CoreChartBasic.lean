@@ -7,11 +7,10 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.CoreChartDef
 
-namespace OAI
-
 /-! Elementary formulas for physical core coordinates. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 
 namespace Yamabe.Localization.Holonomy
@@ -69,4 +68,4 @@ end Yamabe.Localization.Holonomy
 
 end
 
-end OAI
+end ExoticFourSphere

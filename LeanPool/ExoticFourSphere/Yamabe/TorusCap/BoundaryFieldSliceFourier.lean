@@ -10,13 +10,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.BlockMultipliers
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.EvalDefs
 import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Eval
 
-namespace OAI
-
 /-!
 Paired Hartley coefficients on the boundary three-torus. With this pairing,
 the slice derivatives are Fourier multipliers: they act on the k-th pair by
 `CoefficientPair.J` times the angular frequency.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -80,7 +80,8 @@ theorem cfPair_clm [CompleteSpace E] [CompleteSpace F] (hf : Continuous f)
   apply CoefficientPair.ext <;> simp [hartleyCoefficient_clm hf]
 
 theorem cfPair_sliceDerivative (hf : Smooth 1 f) (i k) :
-    cfPair (sliceDerivative i f) k = Boundary.freq k (Hexagonal.e i) • CoefficientPair.J (cfPair f k) := by
+    cfPair (sliceDerivative i f) k = Boundary.freq k (Hexagonal.e i) • CoefficientPair.J (cfPair
+      f k) := by
   apply CoefficientPair.ext <;> simp [cf_sliceDerivative hf]
 
 theorem cfPair_ext [FiniteDimensional ℝ E] (hf : Continuous f) (hg : Continuous g)
@@ -98,7 +99,8 @@ theorem cfPair_eval [FiniteDimensional ℝ E] {s : ℝ} (hs : 3 / 2 < s)
 theorem hasSum_cfPair_inner {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] {f g : Tor3 → V} (hf : Continuous f) (hg : Continuous g) :
     HasSum (fun k => ⟪cfPair f k, cfPair g k⟫_ℝ / 2) (∫ y, ⟪f y, g y⟫_ℝ) := by
-  have h : HasSum (fun k => ⟪hartleyCoefficient f k, hartleyCoefficient g k⟫_ℝ) (∫ y, ⟪f y, g y⟫_ℝ) :=
+  have h : HasSum (fun k => ⟪hartleyCoefficient f k, hartleyCoefficient g k⟫_ℝ) (∫ y, ⟪f y,
+    g y⟫_ℝ) :=
     parseval_bilinear (innerSL ℝ) hf hg
   have h' := (h.add ((Equiv.neg _).hasSum_iff.2 h)).div_const 2
   rw [add_self_div_two] at h'
@@ -110,4 +112,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

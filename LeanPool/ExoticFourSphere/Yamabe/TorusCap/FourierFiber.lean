@@ -6,8 +6,6 @@ Authors: OpenAI
 module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryFieldTangential
 
-namespace OAI
-
 /-!
 # Boundary fields including the normal component
 
@@ -16,6 +14,8 @@ It splits orthogonally into the normal connection component and the
 physical trace model `TangentialFiber` (connection's three tangential components and
 spinor). We use an opaque wrapper, as for `TangentialFiber`.
 -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.TorusCap
@@ -42,8 +42,11 @@ instance : FiniteDimensional ℝ BoundaryFiber :=
 instance : CompleteSpace BoundaryFiber :=
   show CompleteSpace (WithLp 2 (GaugeAlgebra × TangentialFiber)) from inferInstance
 
+/-- Constructor defined by `WithLp.toLp 2 (c, w)`. -/
 def mk (c : GaugeAlgebra) (w : TangentialFiber) : BoundaryFiber := WithLp.toLp 2 (c, w)
+/-- Normal defined by `(WithLp.ofLp x).1`. -/
 def normal (x : BoundaryFiber) : GaugeAlgebra := (WithLp.ofLp x).1
+/-- Tan defined by `(WithLp.ofLp x).2`. -/
 def tan (x : BoundaryFiber) : TangentialFiber := (WithLp.ofLp x).2
 
 @[simp] lemma normal_mk (c : GaugeAlgebra) (w : TangentialFiber) : (mk c w).normal = c := (rfl)
@@ -162,4 +165,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

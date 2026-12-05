@@ -8,9 +8,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorLiftLie
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeAd
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.MatrixAdjoint
 
-namespace OAI
-
 /-! # Gauge covariance of the infinitesimal action -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.Monopole.Spinor
@@ -34,4 +34,4 @@ end Yamabe.Monopole.Spinor
 
 end
 
-end OAI
+end ExoticFourSphere

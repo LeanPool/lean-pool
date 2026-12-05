@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Chambers.LabelFacts
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.SlopeLabels
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Chambers.Chamber
 
-namespace OAI
+/-!
+# Slope: Slope Facts
+-/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.TorusCap.Slope
@@ -40,4 +44,4 @@ end Yamabe.TorusCap.Slope
 
 end
 
-end OAI
+end ExoticFourSphere

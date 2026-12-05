@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.LpIntegral
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.FunctionalSpaces.SobolevInequality
 
-namespace OAI
-
 /-!
 # Scalar GNS on ℝ⁴ for fields with smooth magnitude squared
 -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 
@@ -53,7 +53,6 @@ lemma smoothMag_deriv {x : E4} {ε : ℝ} (he : 0 < ε)
   unfold smoothMag
   rw [h.fderiv, norm_smul, Real.norm_of_nonneg (by positivity),
     one_div, inv_mul_le_iff₀ (by positivity)]
-
   refine hD.trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
   have hl : ‖f x‖ ≤ Real.sqrt (‖f x‖ ^ 2 + ε ^ 2) :=
     Real.le_sqrt_of_sq_le (le_add_of_nonneg_right (sq_nonneg _))
@@ -75,7 +74,8 @@ lemma gns_scalar {u : E4 → ℝ} (hu : ContDiff ℝ 1 u) (hc : HasCompactSuppor
     (by norm_num) (by simp) (by norm_num)
   norm_num only [ENNReal.coe_ofNat, NNReal.coe_ofNat] at h
   rw [ENNReal.ofReal_mul gnsConst_nonneg]
-  refine h.trans (mul_le_mul' ?_ (hd.eLpNorm_le (hu.continuous_fderiv (by simp)).aestronglyMeasurable))
+  refine h.trans (mul_le_mul' ?_ (hd.eLpNorm_le (hu.continuous_fderiv (by
+    simp)).aestronglyMeasurable))
   rw [← ENNReal.ofReal_coe_nnreal]
   exact ENNReal.ofReal_le_ofReal (le_add_of_nonneg_right zero_le_one)
 
@@ -118,7 +118,6 @@ lemma gns_on (hs : IsOpen s)
     have : x ∈ Kᶜ := fun h => hx (hks h)
     filter_upwards [hk.isClosed.isOpen_compl.mem_nhds this] with y hy
     simp [u, off hy]
-
   have h : LpBound volume 4 (s.indicator f) (gnsConst * C) := by
     apply gns _ _ _ (hg.indicator hs.measurableSet)
     · rw [contDiff_iff_contDiffAt]
@@ -141,4 +140,4 @@ end Yamabe.Uhlenbeck.Estimates
 
 end
 
-end OAI
+end ExoticFourSphere

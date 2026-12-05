@@ -16,15 +16,13 @@ import LeanPool.ExoticFourSphere.Yamabe.Clutching.Trivialization
 import LeanPool.ExoticFourSphere.Yamabe.Clutching.SmoothHopf
 import LeanPool.ExoticFourSphere.Yamabe.Clutching.ChargeNormalization
 
-namespace OAI
-
 /-! Tags by normalized transitions. Working over a fixed wheel and spin bundle.
 * Hopf gives existence.
 * Equal tags give isomorphism.
 * Tags compute charges.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -115,4 +113,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

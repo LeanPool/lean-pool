@@ -8,9 +8,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.ChamberDegree.ExteriorBasic
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.ChamberDegree.RowFlagConditions
 
-namespace OAI
+/-!
+# Chamber Degree: Exterior Flag
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 @[expose] public section
 noncomputable section
@@ -36,4 +39,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

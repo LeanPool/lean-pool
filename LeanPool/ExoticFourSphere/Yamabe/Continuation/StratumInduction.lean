@@ -11,11 +11,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Cohomology.PoincareDuality
 import LeanPool.ExoticFourSphere.Yamabe.Continuation.StratumRemoval
 import LeanPool.ExoticFourSphere.Yamabe.Cohomology.ClosedExtension
 
-namespace OAI
-
 /-!
 # Cohomology by induction on strata
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -58,7 +58,8 @@ private def RegularSupport (s : StratifiedSpace gr) (k : ℕ) (b : cochainComple
 private theorem RegularSupport.compact {b : cochainComplex s.X} (hb : RegularSupport s k b)
     (hc : IsCompact (supp b)) : IsCompact (supp (restrictStratum s k b)) := by
   have he : IsInducing (includeStratum s k) := IsEmbedding.subtypeVal.isInducing
-  refine ((he.isCompact_preimage_iff hb).2 (hc.inter_right (higherStrata_closed s k))).of_isClosed_subset
+  refine ((he.isCompact_preimage_iff hb).2 (hc.inter_right (higherStrata_closed s
+    k))).of_isClosed_subset
     (isClosed_supp _) ?_
   intro x hx
   exact ⟨supp_pull _ _ hx, le_of_eq x.property.1.symm⟩
@@ -70,8 +71,10 @@ private def coord (m : Stabilization s t) : C(t.X, m.E) :=
   ⟨m.f, m.continuous⟩
 
 private theorem pull_res {m : Stabilization s t} (T : cochainComplex t.X) :
-    cochainComplex.pull (iMap m k) (restrictStratum t k T) = restrictStratum s k (cochainComplex.pull (inclusion m) T) :=
-  (cochainComplex.pull_comp _ _ _).symm.trans (cochainComplex.pull_comp (inclusion m) (includeStratum s k) T)
+    cochainComplex.pull (iMap m k) (restrictStratum t k T) = restrictStratum s k
+      (cochainComplex.pull (inclusion m) T) :=
+  (cochainComplex.pull_comp _ _ _).symm.trans (cochainComplex.pull_comp (inclusion m)
+    (includeStratum s k) T)
 
 /-- Fiber support control needed by trace cut and killing via PD. -/
 private theorem RegularSupport.slice {b : cochainComplex s.X} {B : cochainComplex t.X}
@@ -81,7 +84,8 @@ private theorem RegularSupport.slice {b : cochainComplex s.X} {B : cochainComple
       supp (restrictStratum t k B) ∩ {y | fMap m k y = 0} ⊆ range (m.inc k) := by
   let K := (includeStratum s k) ⁻¹' (supp b ∩ higherStrata s k)
   have hj : IsInducing (includeStratum s k) := IsEmbedding.subtypeVal.isInducing
-  have hK : IsCompact K := (hj.isCompact_preimage_iff hb).2 (hc.inter_right (higherStrata_closed s k))
+  have hK : IsCompact K := (hj.isCompact_preimage_iff hb).2 (hc.inter_right (higherStrata_closed
+    s k))
   have hsub : supp (restrictStratum t k B) ∩ {y | fMap m k y = 0} ⊆ iMap m k '' K := by
     rintro y ⟨hy, h0⟩
     obtain ⟨x, hx⟩ : y.val ∈ range m.i := by rw [m.image]; exact h0
@@ -138,14 +142,17 @@ private def suspend (m : Stabilization s t) (B : cochainComplex t.X) : cochainCo
 
 private theorem d_suspend (m : Stabilization s t) (B : cochainComplex t.X) :
     (cochainComplex t.X).d (suspend m B) = suspend m ((cochainComplex t.X).d B) := by
-  simp only [suspend, cochainComplex.d_mul, cochainComplex.d_pull, d_thom, map_zero, mul_zero, add_zero]
+  simp only [suspend, cochainComplex.d_mul, cochainComplex.d_pull, d_thom, map_zero, mul_zero,
+    add_zero]
 
 private theorem res_suspend (m : Stabilization s t) (k : ℕ) (B : cochainComplex t.X) :
-    restrictStratum t k (suspend m B) = restrictStratum t k B * cochainComplex.pull (fMap m k) (thom m.o 0) := by
+    restrictStratum t k (suspend m B) = restrictStratum t k B * cochainComplex.pull (fMap m k)
+      (thom m.o 0) := by
   have hf : fMap m k = (coord m).comp (includeStratum t k) := rfl
   rw [hf, cochainComplex.pull_comp, suspend, map_mul]
 
-private theorem supp_suspend {m : Stabilization s t} {b : cochainComplex s.X} {B : cochainComplex t.X}
+private theorem supp_suspend {m : Stabilization s t} {b : cochainComplex s.X} {B
+  : cochainComplex t.X}
     (he : m.i ⁻¹' supp B ⊆ supp b) : supp (suspend m B) ⊆ m.i '' supp b := by
   intro y hy
   obtain ⟨hB, hT⟩ := supp_mul _ _ hy
@@ -182,7 +189,8 @@ private theorem SupportedClass.susp {m : Stabilization s t} {b : cochainComplex 
     have : MetrizableSpace (t.regularStratum 0) := IsEmbedding.subtypeVal.metrizableSpace
     have he := (s.atlas 0 hg).tr_gysin (t.atlas 0 hg)
       (iMap m 0) (fMap m 0) m.o (m.product 0 hg) hi
-      (restrictStratum t 0 ((cochainComplex _).d B)) (by simp [restrictStratum, cochainComplex.d_pull]) hc hr
+      (restrictStratum t 0 ((cochainComplex _).d B)) (by simp [restrictStratum,
+        cochainComplex.d_pull]) hc hr
     rw [topTrace, he, pull_res, ← cochainComplex.d_pull, hB.pull]
     exact hb.tr
 
@@ -214,7 +222,8 @@ private theorem SupportedClass.cycle {b : cochainComplex s.X} (hb : SupportedCla
 private theorem ExtendedCochain.miss {m : Stabilization s t} {b : cochainComplex s.X}
     {B : cochainComplex t.X}
     (hB : ExtendedCochain m b B) (hb : SupportedClass G s b) (k : ℕ) :
-    Disjoint (supp ((cochainComplex _).d (restrictStratum t (k + 1) B))) {y | fMap m (k + 1) y = 0} := by
+    Disjoint (supp ((cochainComplex _).d (restrictStratum t (k + 1) B))) {y | fMap m (k + 1) y
+      = 0} := by
   rw [cochainComplex.d_pull, disjoint_left]
   intro y hy h0
   obtain ⟨x, hx⟩ : y.val ∈ range m.i := by rw [m.image]; exact h0
@@ -254,20 +263,23 @@ private theorem SupportedClass.lower {b : cochainComplex s.X} (hb : SupportedCla
     (hr : RegularSupport s (k + 1) b)
     (ha : ∃ a, IsCompact (supp a) ∧ (cochainComplex _).d a = restrictStratum s (k + 1) b) :
     ∃ c, SupportedClass G s c ∧ SupportedBelow s k c := by
-  suffices ∃ c : cochainComplex s.X, IsCompact (supp c) ∧ (cochainComplex s.X).d c = (cochainComplex s.X).d b ∧
+  suffices ∃ c : cochainComplex s.X, IsCompact (supp c) ∧ (cochainComplex s.X).d c
+    = (cochainComplex s.X).d b ∧
       Disjoint (supp c) (higherStrata s (k + 1)) by
     obtain ⟨c, hcp, hc, hdis⟩ := this
     have hd : (cochainComplex s.X).d ((cochainComplex s.X).p s.n c) = (cochainComplex s.X).d b := by
       rw [RationalComplex.d_project, hc]
       exact hb.deg.d.eq
-    refine ⟨_, ⟨RationalComplex.hasDegree_p .., hcp.of_isClosed_subset (isClosed_supp _) (supp_p ..),
+    refine ⟨_, ⟨RationalComplex.hasDegree_p .., hcp.of_isClosed_subset (isClosed_supp _) (supp_p
+      ..),
       hd.symm ▸ hb.regularSupport, hd.symm ▸ hb.tr⟩, ?_⟩
     exact fun x hx => le_of_not_gt (disjoint_left.mp hdis (supp_p _ _ hx))
   let Y := higherStrata s (k + 1)
   let i : C(Y, s.X) := ⟨Subtype.val, continuous_subtype_val⟩
   have hi : IsClosedEmbedding i := (higherStrata_closed _ _).isClosedEmbedding_subtypeVal
   -- Primitive on the closed deep subset, via open extension
-  obtain ⟨p, hp, hd⟩ : ∃ p, compactSupport p ∧ (cochainComplex _).d p = cochainComplex.pull i b := by
+  obtain ⟨p, hp, hd⟩ : ∃ p, compactSupport p ∧ (cochainComplex _).d p = cochainComplex.pull i b
+    := by
     obtain ⟨a, hc, ha⟩ := ha
     let f := includeHigherStrata s (k + 1)
     have hf : IsOpenEmbedding f := isOpen_inclusion_higherStrata _ _
@@ -347,7 +359,8 @@ public theorem trace_zero (G : InductionData) (s : StratifiedSpace G.grading)
     (hc : IsCompact (supp b))
     (hr : supp ((cochainComplex s.X).d b) ⊆ range (Subtype.val : s.regularStratum 0 → s.X)) :
     (s.atlas 0 (by rw [G.top]; decide)).trace
-      (cochainComplex.pull (⟨Subtype.val, continuous_subtype_val⟩ : C(s.regularStratum 0, s.X)) ((cochainComplex s.X).d b)) = 0 := by
+      (cochainComplex.pull (⟨Subtype.val, continuous_subtype_val⟩ : C(s.regularStratum 0,
+        s.X)) ((cochainComplex s.X).d b)) = 0 := by
   by_contra h
   have hb : SupportedClass G s b := ⟨hp, hc, inter_subset_left.trans hr, h⟩
   -- bound codes by compactness
@@ -360,4 +373,4 @@ end Yamabe.Continuation.StratumInduction.InductionData
 
 end
 
-end OAI
+end ExoticFourSphere

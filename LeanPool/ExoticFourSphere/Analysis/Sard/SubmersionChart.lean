@@ -9,7 +9,7 @@ public import LeanPool.ExoticFourSphere.Analysis.Sard.FlatPoints
 
 /-! Local coordinates with a prescribed scalar function as first coordinate. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 open Set Function Filter Module ContinuousLinearMap
@@ -21,7 +21,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 lemma exists_smooth_inverse_chart {g : E→F} {x} (c : ∀ᶠ y in 𝓝 x, ContDiffAt ℝ ∞ g y)
     (J : Bijective (fderiv ℝ g x)) : ∃ f : OpenPartialHomeomorph E F, (f:E→F)=g ∧ x∈ f.source ∧
     ∀ᶠ y in 𝓝 (g x), ContDiffAt ℝ ∞ (f.symm) y := by
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   let L := ContinuousLinearEquiv.ofBijective (fderiv ℝ g x) (LinearMap.ker_eq_bot.mpr J.1)
     (LinearMap.range_eq_top.mpr J.2)
   let C := c.self_of_nhds
@@ -35,7 +35,8 @@ lemma exists_smooth_inverse_chart {g : E→F} {x} (c : ∀ᶠ y in 𝓝 x, ContD
     have H := e.continuousAt_symm Z; rw[← a]; simpa [ContinuousAt, e.left_inv E] using H
   refine ⟨e, w, E,?_⟩
   have H := ContinuousLinearEquiv.nhds L
-  have J : ∀ᶠ z in 𝓝 x, (fderiv ℝ g z).IsInvertible := ((C.fderiv_right (m:=∞) (by simp)).continuousAt) H
+  have J : ∀ᶠ z in 𝓝 x, (fderiv ℝ g z).IsInvertible := ((C.fderiv_right (m:=∞) (by
+    simp)).continuousAt) H
   filter_upwards [k.eventually J, k.eventually c, e.open_target.mem_nhds Z] with y ⟨R, m⟩ h i
   apply e.contDiffAt_symm (f₀' := R) i
   · rw[w]; exact m.symm ▸ (h.differentiableAt (by simp)).hasFDerivAt
@@ -61,9 +62,12 @@ lemma exists_equiv_prod_kernel (A : E →L[ℝ] ℝ) (p : A≠0) : ∃ f : E ≃
  let Q := A.toLinearMap.prod p0
  have a := finrank_kernel_add_one p
  have r : Bijective Q := by
-   suffices J : Injective Q from ⟨J, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (by rw[finrank_prod (M := ℝ)]; simp; change finrank ℝ E = _ + finrank ℝ (Kernel A); omega)).mp J⟩
+   suffices J : Injective Q from ⟨J, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+     (by rw[finrank_prod (M := ℝ)]; simp; change finrank ℝ E = _
+     + finrank ℝ (Kernel A); omega)).mp J⟩
    intro x y h
-   let m : K := ⟨x-y, by rw [LinearMap.mem_ker, map_sub, show A.toLinearMap x = A.toLinearMap y from congrArg Prod.fst h, sub_self]⟩
+   let m : K := ⟨x-y, by rw [LinearMap.mem_ker, map_sub, show A.toLinearMap x
+     = A.toLinearMap y from congrArg Prod.fst h, sub_self]⟩
    have w : m = 0 := by
      rw[← LinearMap.id_apply (R := ℝ) m, ← j]
      change p0 (x-y) = _
@@ -77,8 +81,8 @@ structure SubmersionChart (f : E → ℝ) (x : E) where
  smooth_inverse_near : ∀ᶠ y in 𝓝 (chart x), ContDiffAt ℝ ∞ (chart.symm:_→_) y
  fst_eq : ∀ y, (chart y).1 = f y
 
-lemma exists_submersionChart {f : E→ℝ} {x} (j : ∀ᶠ y in 𝓝 x, ContDiffAt ℝ ∞ f y)
-    (p : fderiv ℝ f x≠0) : Nonempty (SubmersionChart f x) := by
+lemma exists_submersionChart {f : E →ℝ} {x} (j : ∀ᶠ y in 𝓝 x, ContDiffAt ℝ ∞ f y)
+    (p : fderiv ℝ f x ≠0) : Nonempty (SubmersionChart f x) := by
  obtain ⟨A, W⟩ := exists_equiv_prod_kernel (fderiv ℝ f x) p
  let r : E → ℝ× Kernel (fderiv ℝ f x) := fun y => (f y, (A y).2)
  have R : ∀ᶠ y in 𝓝 x, ContDiffAt ℝ ∞ r y := j.mono fun y k=> k.prodMk (A.contDiff.contDiffAt.snd)
@@ -88,7 +92,8 @@ lemma exists_submersionChart {f : E→ℝ} {x} (j : ∀ᶠ y in 𝓝 x, ContDiff
    have D := ((j.self_of_nhds.differentiableAt (by simp)).hasFDerivAt.prodMk Q).fderiv
    change fderiv ℝ r x = _ at D
    rw [D]; exact DFunLike.ext _ _ (fun y => Prod.ext (W y).symm rfl)
- obtain ⟨g, b, r, u⟩ := exists_smooth_inverse_chart R (show Bijective (fderiv ℝ r x) from e ▸ A.bijective)
+ obtain ⟨g, b, r, u⟩ := exists_smooth_inverse_chart R (show Bijective (fderiv ℝ r x) from e ▸
+   A.bijective)
  refine ⟨g, r, ?_,?_,?_⟩
  · rw [b]; exact R
  · rwa [show g x = _ from congrFun b _]
@@ -99,4 +104,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

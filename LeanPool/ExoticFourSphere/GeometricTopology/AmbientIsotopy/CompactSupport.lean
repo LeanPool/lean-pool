@@ -8,18 +8,18 @@ module
 public import LeanPool.ExoticFourSphere.GeometricTopology.AmbientIsotopy.Basic
 public import Mathlib.Topology.Piecewise
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # Paste compactly supported Whitney motions (or other motions) to an ambient manifold
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
+
 namespace GeometricTopology.AmbientIsotopy
 open Set Function Topology TopologicalSpace
 open scoped unitInterval
 
-set_option autoImplicit false
 noncomputable section
 
 variable {S M : Type*} [TopologicalSpace S] [TopologicalSpace M]
@@ -54,14 +54,16 @@ theorem extend_supported {f : S → M} (h : IsClosedEmbedding f) {U : Set S} (o 
           (fun x : F => (show x.val.1 ∈ range f from x.prop)))).prodMk
             (continuous_snd.comp continuous_subtype_val)))
       apply a.congr
-      intro x; change _ = P p x.val; dsimp only [P]; rw [dite_eq_left (show x.val.1 ∈ range f from x.prop)]; rfl
+      intro x; change _ = P p x.val; dsimp only [P]; rw [dite_eq_left (show x.val.1 ∈ range f
+        from x.prop)]; rfl
     have m : ContinuousOn (P p) (Prod.fst ⁻¹' (f '' U)ᶜ) :=
       continuous_fst.continuousOn.congr (fun x b => uP p k x.2 x.1 b)
     apply continuousOn_univ.mp
     rw [show (univ : Set (M × I)) = F ∪ (Prod.fst ⁻¹' (f '' U)ᶜ) from Eq.symm
       (eq_univ_of_forall (fun x => by
         by_cases h : x.1 ∈ f '' U; exact Or.inl (image_subset_range _ _ h); exact Or.inr h))]
-    exact j.union_of_isClosed m (h.isClosed_range.preimage continuous_fst) (o.isClosed_compl.preimage continuous_fst)
+    exact j.union_of_isClosed m (h.isClosed_range.preimage continuous_fst)
+      (o.isClosed_compl.preimage continuous_fst)
   have k' : ∀ x, x ∉ U → ∀ t, p.inverse.move t x = x :=
     fun x m t => (p.move t).symm_apply_eq.mpr (k x m t).symm
   let b : AmbientIsotopy M := {
@@ -70,11 +72,13 @@ theorem extend_supported {f : S → M} (h : IsClosedEmbedding f) {U : Set S} (o 
       invFun := fun x => P p.inverse (x, t)
       left_inv := fun x => by
         by_cases w : x ∈ range f
-        · obtain ⟨y, rfl⟩ := w; dsimp only; rw [fP, fP, AmbientIsotopy.inverse, Homeomorph.symm_apply_apply]
+        · obtain ⟨y, rfl⟩ := w; dsimp only; rw [fP, fP, AmbientIsotopy.inverse,
+          Homeomorph.symm_apply_apply]
         dsimp only; rw [nP _ _ _ w, nP _ _ _ w]
       right_inv := fun x => by
         by_cases w : x ∈ range f
-        · obtain ⟨y, rfl⟩ := w; dsimp only; rw [fP, fP, AmbientIsotopy.inverse, Homeomorph.apply_symm_apply]
+        · obtain ⟨y, rfl⟩ := w; dsimp only; rw [fP, fP, AmbientIsotopy.inverse,
+          Homeomorph.apply_symm_apply]
         dsimp only; rw [nP _ _ _ w, nP _ _ _ w]
       continuous_toFun := (cP _ k).comp (Continuous.prodMk_left _)
       continuous_invFun := (cP _ k').comp (Continuous.prodMk_left _) }
@@ -97,7 +101,7 @@ theorem extend_disjoint_family {n : ℕ} (f : Fin n → S → M) {U : Set S}
       ∀ x, x ∉ ⋃ i ∈ J, f i '' U → ∀ t, q.move t x = x := by
     induction J using Finset.induction with
     | empty =>
-      refine ⟨AmbientIsotopy.constant (Homeomorph.refl _), ?_, fun x h t => rfl⟩; simp
+      refine ⟨AmbientIsotopy.constValue (Homeomorph.refl _), ?_, fun x h t => rfl⟩; simp
     | insert e l g y =>
       obtain ⟨r, B, K⟩ := y; refine ⟨r.trans (u e), ?_, ?_⟩
       · intro i w t x; rcases Finset.mem_insert.mp w with rfl|b
@@ -125,4 +129,4 @@ end GeometricTopology.AmbientIsotopy
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -10,7 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Localization.CoreChartDef
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.Coframe
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.Space
 
-namespace OAI
 /-!
 # Initial core model
 
@@ -24,7 +23,8 @@ At each point of the core in local physical cap coordinates:
 
 This allows an exact holonomy computation in the canonical solution.
 -/
-set_option autoImplicit false
+
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -41,7 +41,8 @@ def InitialCore (o : Orientation X) (b : HybridGeometry X) (j : DiskBundle → X
   ∃ M : TangentialFrame, ∃ α : Form E4 ℝ 1, ∀ w : E4, (channels w).1 = 0 →
     let f := j ∘ coreMap M
     SmoothAt ⊤ f w ∧ (diff f w).IsInvertible ∧
-    TwistedAlmostKahler.Presents (o.pull f) (b.pull f).g (b.pull f).kahlerData (fun _ => .id ℝ E4) α w ∧
+    TwistedAlmostKahler.Presents (o.pull f) (b.pull f).g (b.pull f).kahlerData (fun _ =>
+      .id ℝ E4) α w ∧
     α w = 0 ∧
     ∀ᶠ y in 𝓝 w, ∀ v : E4, θ.pull (coreMap M) y v =
       rot01 (M.symm (channels y).2).1 (E4.mk (-v 0) (v 2) (v 1) (v 3))
@@ -50,4 +51,4 @@ end Yamabe.Localization.InitialSolution
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,9 +9,10 @@ public import LeanPool.ExoticFourSphere.Yamabe.RoundSphere.Stereographic
 public import LeanPool.ExoticFourSphere.Yamabe.RoundSphere.Transition
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinAxes
 
-/-! Two compatible stereographic charts, a solder form and a spin bundle describe the round geometry on a manifold diffeomorphic to the standard four-sphere. -/
+/-! Two compatible stereographic charts, a solder form and a spin bundle describe the round
+geometry on a manifold diffeomorphic to the standard four-sphere. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! A package describing the round geometry of a sphere by a pair of charts. -/
 
@@ -85,4 +86,4 @@ end Yamabe.RoundSphere
 
 end
 
-end OAI
+end ExoticFourSphere

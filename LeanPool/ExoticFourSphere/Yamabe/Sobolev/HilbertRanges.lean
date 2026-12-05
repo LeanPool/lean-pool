@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.HilbertSections
 public import LeanPool.ExoticFourSphere.Analysis.Hilbert.Hilbertizable
 
-namespace OAI
-
 /-! RK constructions using Hilbertizable spaces. -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 
@@ -42,4 +42,4 @@ end Yamabe.Sobolev
 
 end
 
-end OAI
+end ExoticFourSphere

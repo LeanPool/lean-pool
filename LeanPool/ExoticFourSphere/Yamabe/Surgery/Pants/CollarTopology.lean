@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.CollarData
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.SurfaceTopology
 
-namespace OAI
-
 /-!
 # Collar charts on a pair of pants
 
@@ -21,6 +19,8 @@ inverses on the cuff collars.
 The seam collars lie in the extended front panel. Near a crossing, the
 transition between the seam and cuff charts is a change of Klein coordinates.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -45,7 +45,7 @@ theorem exists_cAngle (a : A) :
   · refine ⟨true, 1/2 - (r + mark i), abs_le.mpr ⟨by linarith, by linarith⟩, ?_⟩
     simp [cAngle]
 
-private lemma norm_delta {t : ℝ} (ht : |t| ≤ 1/4) :
+private lemma norm_delta {t : ℝ} (ht : |t| ≤ 1 / 4) :
     ‖((1/4 - mark i : ℝ) : A) - cAngle b i t‖ = 1/4 - t := by
   rw [abs_le] at ht
   have h : |(1/4 - mark i) - cAngle b i t| = 1/4 - t := by
@@ -61,7 +61,7 @@ private lemma norm_delta {t : ℝ} (ht : |t| ≤ 1/4) :
   rw [h, abs_one]
   linarith
 
-private lemma opposite {t : ℝ} (ht : |t| ≤ 1/4) :
+private lemma opposite {t : ℝ} (ht : |t| ≤ 1 / 4) :
     (cAngle true i t : A) = cAngle false i t ↔ t = 1/4 ∨ t = -(1/4) := by
   rw [← sub_eq_zero, ← AddCircle.coe_sub,
     show cAngle true i t - cAngle false i t = 1/2 - 2*t by simp [cAngle]; ring]
@@ -72,7 +72,7 @@ private lemma opposite {t : ℝ} (ht : |t| ≤ 1/4) :
   rw [AddCircle.coe_eq_zero_iff_of_mem_Ico ⟨by linarith, by linarith⟩, or_iff_left h.ne']
   constructor <;> intro <;> linarith
 
-private lemma angle_eq {b b' : Bool} {t t' : ℝ} (ht : |t| ≤ 1/4) (ht' : |t'| ≤ 1/4) :
+private lemma angle_eq {b b' : Bool} {t t' : ℝ} (ht : |t| ≤ 1 / 4) (ht' : |t'| ≤ 1 / 4) :
     (cAngle b i t : A) = cAngle b' i t' ↔
     t = t' ∧ (b = b' ∨ t = 1/4 ∨ t = -(1/4)) := by
   by_cases he : t = t'
@@ -247,7 +247,7 @@ private lemma fromCuff_seams (p t : ℝ) (hp : p < width) :
 /-- The identification on the two half-turns is exactly the identification
 in the double. -/
 private lemma panels_eq (b c : Bool) {p t t' : ℝ}
-    (hp : |p| < width) (ht : |t| ≤ 1/4) (ht' : |t'| ≤ 1/4) :
+    (hp : |p| < width) (ht : |t| ≤ 1 / 4) (ht' : |t'| ≤ 1 / 4) :
     panel b (fromCuff i (p, t)) = panel c (fromCuff i (p, t')) ↔
       (cAngle b i t : A) = cAngle c i t' := by
   have inj : Function.Injective (fromCuff i) := Function.LeftInverse.injective (toCuff_fromCuff i)
@@ -255,7 +255,7 @@ private lemma panels_eq (b c : Bool) {p t t' : ℝ}
       angle_eq i ht ht', fromCuff_seams i _ _ (abs_lt.mp hp).2, inj.eq_iff,
       Prod.mk.injEq, and_iff_right rfl]
 
-private lemma cuff_half {p t : ℝ} (hp : |p| < width) (ht : |t| ≤ 1/4) :
+private lemma cuff_half {p t : ℝ} (hp : |p| < width) (ht : |t| ≤ 1 / 4) :
     cuff i (p, cAngle b i t) = panel b (fromCuff i (p, t)) := by
   let P (y : Pants) := ∃ c t', |t'| ≤ 1/4 ∧ (cAngle c i t' : A) = cAngle b i t ∧
     y = panel c (fromCuff i (p, t'))
@@ -497,7 +497,8 @@ theorem seamChart_inverseSeamChart : y ∈ seamCollar i → seamChart i (inverse
 theorem inverseSeamChart_seamChart : z ∈ seamDomain → inverseSeamChart i (seamChart i z) = z := by
   intro hz
   have hy := seamChart_mem_seamCollar i hz
-  exact ((seamChart_injective i i (inverseSeamChart_mem i _ hy) hz).mp (seamChart_inverseSeamChart i _ hy)).2
+  exact ((seamChart_injective i i (inverseSeamChart_mem i _ hy) hz).mp
+    (seamChart_inverseSeamChart i _ hy)).2
 
 theorem seamChart_front : z ∈ seamDomain → (seamChart i z ∈ side false ↔ z.1 ≤ 0) := by
   intro hz
@@ -514,7 +515,8 @@ theorem seamChart_back : z ∈ seamDomain → (seamChart i z ∈ side true ↔ 0
   · rintro ⟨j, hj⟩
     rcases eq_or_ne j i with rfl | h
     · simpa [toSeam_fromSeam] using hj
-    · exact ((width_pos.trans ((toSeam_apart (W_subset_D hw) (toSeam_neg_lt i hz)).2 j h)).not_ge hj).elim
+    · exact ((width_pos.trans ((toSeam_apart (W_subset_D hw) (toSeam_neg_lt i hz)).2 j
+      h)).not_ge hj).elim
   · intro hp
     exact ⟨i, by simpa [toSeam_fromSeam]⟩
 
@@ -595,7 +597,8 @@ theorem seamChart_eq_cuff_start :
   intro hz hx
   rw [seamChart, panel_cuff_iff (i+1) (fromSeam_mem i hz) hx]
   have ht := toSeam_fromCuff_prev (i+1) (toCuff (i+1) (fromSeam i (-z)))
-  rw [add_sub_cancel_right, fromCuff_toCuff _ (fromSeam_mem_D _ _), toSeam_fromSeam, Prod.fst_neg, eq_comm,
+  rw [add_sub_cancel_right, fromCuff_toCuff _ (fromSeam_mem_D _ _), toSeam_fromSeam,
+    Prod.fst_neg, eq_comm,
       bd_eq_iff, neg_div, Real.arsinh_neg, neg_div, sub_neg_eq_add,
       neg_eq_iff_eq_neg, neg_add'] at ht
   rw [ht, toCuff_fromSeam_next, Prod.fst_neg, bd_neg, Prod.snd_neg]
@@ -608,7 +611,8 @@ theorem seamChart_eq_cuff_finish :
   intro hz hx
   rw [seamChart, panel_cuff_iff (i-1) (fromSeam_mem i hz) hx]
   have ht := toSeam_fromCuff_next (i-1) (toCuff (i-1) (fromSeam i (-z)))
-  rw [sub_add_cancel, fromCuff_toCuff _ (fromSeam_mem_D _ _), toSeam_fromSeam, Prod.fst_neg, eq_comm,
+  rw [sub_add_cancel, fromCuff_toCuff _ (fromSeam_mem_D _ _), toSeam_fromSeam, Prod.fst_neg,
+    eq_comm,
       bd_eq_iff, neg_div, Real.arsinh_neg, neg_div, sub_neg_eq_add] at ht
   rw [ht, toCuff_fromSeam_prev, Prod.fst_neg, bd_neg, Prod.snd_neg, neg_neg]
   exact and_congr_right fun hp => by rw [hp]; rfl
@@ -748,4 +752,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

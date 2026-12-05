@@ -19,22 +19,27 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Curvature
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Basic
 
-namespace OAI
+/-!
+# Localization: Core Alignment
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace Yamabe.Localization.Seam.SeamRestriction
 
-open Manifolds Monopole TorusCap TorusCap.Boundary.Collar TorusCap.Boundary.TemporalGauge TorusCap.Marking
+open Manifolds Monopole TorusCap TorusCap.Boundary.Collar TorusCap.Boundary.TemporalGauge
+  TorusCap.Marking
 open Set Filter Topology Manifolds.Bundle
 open scoped Yamabe.NormedInstances
 
 /-- Marking and core power constraints. -/
 structure CorePowerConditions (L : ℝ) (p : Slope) (t : TorusAngles) (δ : ℝ)
-    (w : Configuration Cyl) (y : Configuration DiskBundle) : Prop extends CapAndCollarData L p t δ w y where
+    (w : Configuration Cyl) (y : Configuration DiskBundle) : Prop extends CapAndCollarData L p t
+      δ w y where
   mark : Label.MarkedConfiguration p t y
   holonomyA : dist ((Label.holonomyPair y).1 ^ p.nat) GaugeGroup.z ≤ δ
   holonomyB : dist (Label.holonomyPair y).2 1 ≤ δ
@@ -50,14 +55,18 @@ private theorem smooth_edge {a : Cyl → SpinGaugeGroup} {s : Set Cyl} (ha : Smo
   smoothOn_univ.mp (ha.comp (smoothOn_const.prodMk smoothOn_id) (fun _ _ => hs _))
 
 private theorem cap_null {p : Slope} {t : TorusAngles}
-    (htube : (DiskBundle.tube p).Regular) (hB : (DiskBundle.framedSpinBundle p t).Compatible (DiskBundle.tube p))
+    (htube : (DiskBundle.tube p).Regular) (hB : (DiskBundle.framedSpinBundle p t).Compatible
+      (DiskBundle.tube p))
     {k : DiskBundle → SpinGaugeGroup} (hk : HomotopicToOne k) :
-    HomotopicToOne (gaugePointwiseTrace (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) k) := by
-  have hfr := (smooth_edge (smoothFrameOn_one.mp hB.smooth_frame) (DiskBundle.tube p).centralSlice_domain).continuous
+    HomotopicToOne (gaugePointwiseTrace (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) k)
+      := by
+  have hfr := (smooth_edge (smoothFrameOn_one.mp hB.smooth_frame) (DiskBundle.tube
+    p).centralSlice_domain).continuous
   have h := hfr.comp (continuous_fst (Y := SpinGaugeGroup))
   exact without_expected_type
     (hk.comp htube.smooth_centralSlice.continuous).map
-      (g := fun y x => (edge (DiskBundle.framedSpinBundle p t).frame y)⁻¹ * x * edge (DiskBundle.framedSpinBundle p t).frame y)
+      (g := fun y x => (edge (DiskBundle.framedSpinBundle p t).frame y)⁻¹ * x
+        * edge (DiskBundle.framedSpinBundle p t).frame y)
       ((h.inv.mul continuous_snd).mul h) (fun _ => by simp)
 
 private theorem null_edge {a} (ha : GaugeOnCollar cuffCore ⊤ a) (hn : HomotopicToOne (edge a)) :
@@ -79,7 +88,8 @@ private theorem flat_shift (h : MatchingCollars p t l w y a u z d)
   have hz := (h.collar.conv.of_le (show 1 ≤ (⊤ : ℕ∞) from le_top)).limit
     regularOn_one (uniqueDiffOnLeaves_of_isOpen open_collar)
   have ha := ((hz x hx).smoothConfigAt (open_collar.mem_nhds hx)).A
-  have hb : trivialB.adjointGaugeBundle.RegularWithin 2 univ x := regularWithin_one.push SpinGaugeGroup.adj
+  have hb : trivialB.adjointGaugeBundle.RegularWithin 2 univ x :=
+    regularWithin_one.push SpinGaugeGroup.adj
   have hu := (hg.1 x hx).smoothBundleMapAt (open_collar.mem_nhds hx)
   have he := curvatureWithin_gaugeWithin (mem_univ _) uniqueDiffOnLeaves_univ hb hb ha
     ((hu.push SpinGaugeGroup.adj).of_le le_top)
@@ -93,7 +103,8 @@ private theorem mark_cap (ht : t ∈ p.labels) (hδ : Tendsto δ l (𝓝 0))
     ∃ k, capB.Gauge capB ⊤ k ∧ capB.act capB k d = DiskBundle.referenceConfiguration t ∧
       ∀ᶠ i in l, HomotopicToOne (k * u i) := by
   have root := Slope.root_labels ht
-  obtain ⟨hv,hflat⟩ := smallEnergy_limitFlat regular_one (DiskBundle.collar_compatible root).validEquation hδ
+  obtain ⟨hv,hflat⟩ := smallEnergy_limitFlat regular_one (DiskBundle.collar_compatible
+    root).validEquation hδ
     (.of_forall fun i => ⟨(hs i).smooth, (hs i).bound⟩) isOpen_univ
     (h.gauges.mono fun _ hi => hi.gaugeOn) h.conv
   exact without_expected_type Label.capture root l
@@ -141,4 +152,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

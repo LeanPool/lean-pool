@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Arsinh
 
-namespace OAI
-
 /-!
 # Regular right hexagon and collar coordinates
 
@@ -34,6 +32,8 @@ and `Y` is the other spacelike coordinate
 (-√(1+S²) sinh(C t)).
 -/
 
+namespace ExoticFourSphere
+
 @[expose] public section
 noncomputable section
 
@@ -51,6 +51,7 @@ def z (i : Fin 3) (x : B) := q (i+1) x - q (i-1) x
 def dot (x y : B) : ℝ :=
   (x.1 * y.1 + x.2 * y.2 + (x.1 + x.2)*(y.1 + y.2))/3
 
+/-- The subset of `x` satisfying `dot x x < 1`. -/
 def D : Set B := {x | dot x x < 1}
 
 def T (x : B) : ℝ := 1 / √(1 - dot x x)
@@ -58,8 +59,10 @@ def T (x : B) : ℝ := 1 / √(1 - dot x x)
 def g (x u v : B) : ℝ :=
   T x ^ 2 * dot u v + T x ^ 4 * dot x u * dot x v
 
+/-- Det defined by `u.1 * v.2 - u.2 * v.1`. -/
 def det (u v : B) : ℝ := u.1 * v.2 - u.2 * v.1
 
+/-- Area defined by `T x ^ 3 / √3 * det u v`. -/
 def area (x u v : B) : ℝ := T x ^ 3 / √3 * det u v
 
 def S (i : Fin 3) (x : B) := T x * (1 - q i x)
@@ -71,6 +74,7 @@ def C : ℝ := 4 * arsinh (1 / √2)
 def toCuff (i : Fin 3) (x : B) : B :=
   (C * S i x, arsinh (-Y i x / √(1 + S i x ^ 2)) / C)
 
+/-- To seam defined by `toCuff i (-x)`. -/
 def toSeam (i : Fin 3) (x : B) := toCuff i (-x)
 
 def fromEdgeCoords (i : Fin 3) (a b : ℝ) : B :=
@@ -86,6 +90,7 @@ def fromCuff (i : Fin 3) (w : B) : B :=
   let a := √(1 + s ^ 2)
   fromLorentz i s (a * cosh (C*w.2)) (-a * sinh (C*w.2))
 
+/-- From seam defined by `-fromCuff i w`. -/
 def fromSeam (i : Fin 3) (w : B) := -fromCuff i w
 
 def bd (p t : ℝ) := √(p^2 + C^2) * sinh (C * (1/4 - t))
@@ -99,9 +104,13 @@ def sym (σ : Equiv.Perm (Fin 3)) (x : B) : B :=
 def sg (σ : Equiv.Perm (Fin 3)) : ℝ :=
   if σ 1 = σ 0 + 1 then 1 else -1
 
+/-- Width defined by `1/8`. -/
 def width : ℝ := 1/8
+/-- The subset of `x` satisfying `∀ i, |q i x| ≤ 1`. -/
 def hex : Set B := {x | ∀ i, |q i x| ≤ 1}
+/-- The subset of `x` satisfying `x ∈ D ∧ ∀ i, -width < (toCuff i x).1`. -/
 def collaredHexagon : Set B := {x | x ∈ D ∧ ∀ i, -width < (toCuff i x).1}
+/-- The subset of `x` satisfying `x ∈ collaredHexagon ∧ ∀ i, -1 ≤ q i x`. -/
 def half : Set B := {x | x ∈ collaredHexagon ∧ ∀ i, -1 ≤ q i x}
 
 end Yamabe.Surgery.Klein
@@ -110,4 +119,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

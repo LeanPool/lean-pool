@@ -10,14 +10,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.GluedTopology
 
 /-! Construction of the result of surgery and its smooth retraction. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -33,8 +32,10 @@ structure SurgeryBijection (f : AttachingMaps k h X) (g : AttachingMaps h k Y) (
     ∀ z : attachingChartDomain (h i) (k i), z.2 ≠ 0 → c (f i (swapRadialCoordinates z)) = g i z
 
 omit [TopologicalSpace X] [SmoothRetract X] in
-lemma exists_surgeryBijection [Nonempty X] (f : AttachingMaps k h X) (p : (openExterior f).Nonempty) :
-    ∃ (Y : Type) (_ : Nonempty Y) (g : AttachingMaps h k Y) (c : X → Y), SurgeryBijection f g c := by
+lemma exists_surgeryBijection [Nonempty X] (f : AttachingMaps k h X) (p
+  : (openExterior f).Nonempty) :
+    ∃ (Y : Type) (_ : Nonempty Y) (g : AttachingMaps h k Y) (c : X → Y), SurgeryBijection f g c
+      := by
   classical
   let Y := (openExterior f) ⊕ (Σ i, unitEuclideanSphere (h i))
   obtain ⟨y, u⟩ := p
@@ -76,7 +77,8 @@ lemma inverse_coordinates {i} [Nonempty (unitEuclideanSphere (k i))]
     (p : ‖z.2‖ ≤ δ) (n : z.2 ≠ 0)
     {x} (w : x ∈ openExterior f) (e : g i z = c x) : f i (swapRadialCoordinates z) = x := by
   rw [← a.radialSwitch _ _ n] at e
-  exact a.exteriorBijection.injOn (q.mem_openExterior ((norm_nonneg _).trans p) i ((norm_swapRadialCoordinates z).le.trans p)
+  exact a.exteriorBijection.injOn (q.mem_openExterior ((norm_nonneg _).trans p) i
+    ((norm_swapRadialCoordinates z).le.trans p)
     (swapRadialCoordinates_ne_zero n)) w e
 
 lemma compactHausdorff {i} {z : attachingChartDomain (h i) (k i)} (p : ‖z.2‖ ≤ δ) :
@@ -146,16 +148,15 @@ end DifferentialTopology.Handles
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -165,7 +166,8 @@ variable {I : Type} {k h : I → ℕ} {δ : ℝ}
 
 variable [Finite I]
 namespace SurgeryBijection
-variable (a : SurgeryBijection f g c) (q : ExtendedAttachingMaps f δ) (w : 1 < δ) (r : AdmissibleAttachingMaps f)
+variable (a : SurgeryBijection f g c) (q : ExtendedAttachingMaps f δ) (w : 1 < δ) (r
+  : AdmissibleAttachingMaps f)
 include a q
 open ChartDomain
 
@@ -174,7 +176,8 @@ abbrev openAttachingDomain (δ : ℝ) (n m : ℕ) := {z : attachingChartDomain n
 abbrev germ (f : AttachingMaps k h X) (g : AttachingMaps h k Y) (c : X → Y)
     (δ : ℝ) : Option I → ChartDomain Y
   | none => chartDomain c (openExterior f) (closedExterior f)
-  | some i => chartDomain (g i) (openAttachingDomain δ (h i) (k i)) (closedAttachingDomain (h i) (k i))
+  | some i => chartDomain (g i) (openAttachingDomain δ (h i) (k i)) (closedAttachingDomain (h i)
+    (k i))
 
 include r in
 lemma compatible_exterior_chart (i) : Overlap (germ f g c δ (some i)) (germ f g c δ none) := by
@@ -184,7 +187,8 @@ lemma compatible_exterior_chart (i) : Overlap (germ f g c δ (some i)) (germ f g
     change ‖z.2‖ < δ at m
     have v := (a.compactHausdorff q m.le).mp (e.symm ▸ a.exteriorBijection.mapsTo d)
     have : Nonempty (unitEuclideanSphere (k i)) := ⟨normalize v⟩
-    refine ⟨f i ∘ swapRadialCoordinates, a.inverse_coordinates q m.le v d e, (pivot_localDiffeoAt v).join
+    refine ⟨f i ∘ swapRadialCoordinates, a.inverse_coordinates q m.le v d e,
+      (pivot_localDiffeoAt v).join
       ((q.diffeoOn i).localDiffeoAt _ ((norm_swapRadialCoordinates z).le.trans m.le)),?_⟩
     exact (ContinuousAt.eventually_ne continuousAt_snd v).mono fun _ t => a.radialSwitch _ _ t
   rintro (z : attachingChartDomain _ _) (m : ‖z.2‖ < δ) (x : X) d t
@@ -194,12 +198,14 @@ lemma compatible_exterior_chart (i) : Overlap (germ f g c δ (some i)) (germ f g
   change g i z = c x
   rw [← a.radialSwitch _ _ v]
   congr 1
-  have y := ((q.diffeoOn i).smoothAt _ ((norm_swapRadialCoordinates z).le.trans m.le)).continuousAt.tendsto.comp
+  have y := ((q.diffeoOn i).smoothAt _ ((norm_swapRadialCoordinates z).le.trans
+    m.le)).continuousAt.tendsto.comp
     (((pivot_smoothAt v).continuousAt.tendsto).comp (continuous_fst.tendsto (z, x)))
   refine tendsto_nhds_unique_of_frequently_eq y (continuous_snd.tendsto (z, x)) ?_
   have h : ∀ᶠ p in 𝓝 (z,x), ‖p.1.2‖ < δ ∧ p.1.2 ≠ 0 ∧ p.2 ∈ openExterior f := by
     change x ∈ openExterior f at d
-    exact ((show ContinuousAt (fun p : attachingChartDomain _ _ × X => ‖p.1.2‖) (z, x) by fun_prop).eventually
+    exact ((show ContinuousAt (fun p : attachingChartDomain _ _ × X => ‖p.1.2‖) (z,
+      x) by fun_prop).eventually
       (gt_mem_nhds m)).and
        (((show ContinuousAt (fun p => p.1.2) (z, x) by fun_prop).eventually_ne v).and
          (continuousAt_snd.eventually (r.isOpen_openExterior.eventually_mem d)))
@@ -212,10 +218,12 @@ include r w
 lemma gluingData : GluingData (germ f g c δ) := by
   have o : ∀ i, Valid (germ f g c δ i) := by
     rintro (_|i)
-    · exact ⟨r.isOpen_openExterior, r.closed.isCompact, closedExterior_subset_openExterior f, a.exteriorBijection.injOn⟩
+    · exact ⟨r.isOpen_openExterior, r.closed.isCompact, closedExterior_subset_openExterior f,
+      a.exteriorBijection.injOn⟩
     exact ⟨isOpen_lt (continuous_norm.comp continuous_snd) continuous_const,
       compact_closedAttachingDomain _ _, fun _ y => lt_of_le_of_lt y w, fun _ u _ v e =>
-      sigma_mk_injective (i := i) (β := fun j => attachingChartDomain (h j) (k j)) (a.unique_parameters q u.le v.le e)⟩
+      sigma_mk_injective (i := i) (β := fun j => attachingChartDomain (h j) (k j))
+        (a.unique_parameters q u.le v.le e)⟩
   refine ⟨o,?_,?_⟩
   · intro i j
     by_cases e : i = j
@@ -249,7 +257,8 @@ theorem exists_smooth_surgery : ∃ _ : TopologicalSpace Y, ∃ _ :
   obtain ⟨top, m, n, t⟩ := (a.gluingData q w r).exists_glued_retract
   let := top
   let := n
-  refine ⟨_, n, m, ⟨r, ExtendedAttachingMaps.admissibleAttachments ⟨?_,?_⟩, t none, a.exteriorBijection.image_eq, a.interchange_radii⟩⟩
+  refine ⟨_, n, m, ⟨r, ExtendedAttachingMaps.admissibleAttachments ⟨?_,?_⟩, t none,
+    a.exteriorBijection.image_eq, a.interchange_radii⟩⟩
   · intro i; exact (t (some i)).mono fun _ h => lt_of_le_of_lt h w
   intro i j z y u v e
   exact congr_arg Sigma.fst (a.unique_parameters q (u.trans w.le) (v.trans w.le) e)
@@ -284,4 +293,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

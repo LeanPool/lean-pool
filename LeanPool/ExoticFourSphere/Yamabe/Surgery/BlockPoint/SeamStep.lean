@@ -16,8 +16,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalCharts
 
-namespace OAI
-
 /-!
 # Smooth seam transitions and their affine corner germ
 
@@ -30,6 +28,8 @@ rotation corrections of the pants symmetry are simply constant translations.
 Consequently the gluing formula in corner coordinates is locally affine
 (`Sector.turn`). We do not need a single neighborhood size in this result.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Surgery.BlockPoint
 open Yamabe.Manifolds
@@ -64,7 +64,8 @@ private theorem width_zero {p : ℝ} (h : p = 0) : |p| < width := by
   rw [h]
   norm_num [width]
 
-public theorem invLocalDiffeomorphismAt_shear_pants (e : Seam) {x : CollarProduct} (hx : x.1.1 = 0) :
+public theorem invLocalDiffeomorphismAt_shear_pants (e : Seam) {x : CollarProduct} (hx : x.1.1
+  = 0) :
     LocalInverseAt ⊤ (shear Pants.area e.alpha) (shear Pants.area (-e.alpha)) x :=
   invLA_shear darboux e.smooth_alpha hx
 
@@ -80,7 +81,8 @@ public theorem diff_mirror (e : Seam) (x : Cyl) (v : ℝ × ℝ) :
       (show SmoothWithin 1 Prod.fst univ x from smoothWithin_fst).hasFDerivWithinAt_inChart.neg
   unfold mirror
   rw [diff_prodMk (negFst x) (ang e x), d, diff_prod1, ContinuousLinearMap.prod_apply]
-  have hz := diffWithin_zsmul_circle_apply (mem_univ x) uniqueDiffOnLeaves_univ smoothWithin_snd (-e.sign) v
+  have hz := diffWithin_zsmul_circle_apply (mem_univ x) uniqueDiffOnLeaves_univ smoothWithin_snd
+    (-e.sign) v
   rw [diffWithin_prod2 (mem_univ x) uniqueDiffOnLeaves_univ, zsmul_eq_mul, Int.cast_neg] at hz
   exact Prod.ext rfl hz
 
@@ -226,7 +228,8 @@ private theorem shear_germ (e : Seam) (i : Fin 3) {x : CornerCoord}
         Pants.cuff i (y.2.1 - (e.twist i : ℝ) * y.1.1, y.2.2)) := by
   have hn : ∀ᶠ z in 𝓝 x.2, |z.1| < width :=
     (isOpen_lt continuous_fst.abs continuous_const).mem_nhds hq
-  exact shear_collar darboux e.smooth_alpha _ _ _ hp (Pants.cuff_invLocalDiffeomorphismAt i hq).localDiffeomorphismAt
+  exact shear_collar darboux e.smooth_alpha _ _ _ hp (Pants.cuff_invLocalDiffeomorphismAt i
+    hq).localDiffeomorphismAt
     (hn.mono fun _ hz => Pants.area_cuff i hz)
     (hn.mono fun _ hz => e.alpha_cuff i hz)
 
@@ -251,4 +254,4 @@ public theorem step_sectorMap (s : Sector) {x : CornerCoord}
 
 end Yamabe.Surgery.BlockPoint
 
-end OAI
+end ExoticFourSphere

@@ -11,14 +11,13 @@ public import Mathlib.Topology.Homotopy.LocallyContractible
 import LeanPool.ExoticFourSphere.Yamabe.Cohomology.CochainSheaf
 import LeanPool.ExoticFourSphere.Yamabe.Cohomology.LocalQuasiIsomorphism
 
-namespace OAI
-
 /-! Checking cohomology isomorphisms locally over a base. -/
+
+namespace ExoticFourSphere
 
 open Set Topology TopologicalSpace
 open Yamabe.Cohomology.AlexanderSpanier
 
-set_option autoImplicit false
 
 namespace Yamabe.Continuation.RationalCohomology
 variable {X Y B : Type} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace B]
@@ -165,4 +164,4 @@ public theorem acyclic_prod (X Y : Type) [TopologicalSpace X] [TopologicalSpace 
 
 end Yamabe.Continuation.RationalCohomology
 
-end OAI
+end ExoticFourSphere

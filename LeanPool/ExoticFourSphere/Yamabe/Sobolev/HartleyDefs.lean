@@ -8,12 +8,12 @@ module
 public import Mathlib.Analysis.Fourier.AddCircleMulti
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusQuotient
 
-namespace OAI
-
 /-!
 Hartley Fourier series on the flat torus. This uses **real** coefficients and the
 orthonormal system of sine-plus-cosine waves.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -49,4 +49,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

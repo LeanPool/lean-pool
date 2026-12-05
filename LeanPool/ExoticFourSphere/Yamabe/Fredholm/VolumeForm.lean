@@ -14,11 +14,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Fredholm.FrameSign
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Gram
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Basic
 
-namespace OAI
-
 /-!
 # Volume forms and Gram determinants
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -252,7 +252,8 @@ theorem volForm_cross (o : LinearOrientation E) (p : LinearOrientation F)
   have dim : Module.finrank ℝ (E × F) = n + m := by rw [Module.finrank_prod, hn, hm]
   apply Alternating.ext_col (Density.append_bijective _ _
     (Density.someFrame_bijective hn) (Density.someFrame_bijective hm))
-  rw [volForm_col _ _ dim, density_cross g h _ _ hg, LinearOrientation.sgn_append, Density.col_append,
+  rw [volForm_col _ _ dim, density_cross g h _ _ hg, LinearOrientation.sgn_append,
+    Density.col_append,
     Alternating.scalarWedge_append, smul_eq_mul, volForm_col _ _ hn, volForm_col _ _ hm]
   exact mul_mul_mul_comm ..
 
@@ -269,7 +270,8 @@ private theorem ratio_spec {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V
   rw [← Density.col_ofCol w, h, Alternating.eval_col_comp, Alternating.eval_col_comp, smul_eq_mul,
     mul_smul, smul_inv_smul₀ hne]
 
-private theorem vol_some_ne (o : LinearOrientation E) (hn : Module.finrank ℝ E = n) (hg : IsGram g) :
+private theorem vol_some_ne (o : LinearOrientation E) (hn : Module.finrank ℝ E = n) (hg
+  : IsGram g) :
     volForm g o n (Density.col (Density.someFrame E n)) ≠ 0 :=
   right_ne_zero_of_mul ((volForm_pos o hn hg) _ (Density.someFrame_bijective hn)).ne'
 
@@ -369,4 +371,4 @@ end Manifolds.Gram
 end Yamabe
 
 end
-end OAI
+end ExoticFourSphere

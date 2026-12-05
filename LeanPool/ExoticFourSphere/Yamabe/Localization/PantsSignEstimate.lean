@@ -14,14 +14,14 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.MetricMeasure
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalDifferential
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Bundle
 
-namespace OAI
-
 /-!
 Apply the plotted sign estimate on the two pants-product blocks. Our plots
 are local Fermi charts, taking ones at cuffs for points on the boundary.
 Only ordinary smoothness of the metric, not the explicit Fermi expression,
 is mathematically necessary; we use that expression for an easy local bound.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Localization.Propagation
@@ -107,7 +107,8 @@ private lemma plots {A : ℝ} (hA : 0 ≤ A)
   refine ⟨φ, z, O, j, rfl, {
     dom := op.mem_nhds hz
     cont := so.continuousOn
-    openImg := fun t ht ot => LocalHomeomorphismAt.isOpen_image ot (fun y hy => (la y (ht hy)).localHomeomorphismAt)
+    openImg := fun t ht ot => LocalHomeomorphismAt.isOpen_image ot (fun y hy =>
+      (la y (ht hy)).localHomeomorphismAt)
     jac := jc
     jac_pos := jp z hz
     change := ?_
@@ -140,4 +141,4 @@ public theorem signEstimate_pants {C c A : ℝ}
 end Yamabe.Localization.Propagation
 
 end
-end OAI
+end ExoticFourSphere

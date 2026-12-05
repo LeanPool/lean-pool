@@ -12,8 +12,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Index.DoubletSymmetries
 public import LeanPool.ExoticFourSphere.Yamabe.Index.SymbolSymmetries
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleLinearEquiv
 
-namespace OAI
-
 /-!
 # Factoring a gauge factor's adjoint action
 
@@ -23,7 +21,7 @@ interchanged by quaternion conjugation. The latter extends even outside
 the local frame.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Index.GaugeSign
 open Monopole
@@ -89,7 +87,8 @@ private lemma proj_embed (i : Fin 3) (q) : proj i (embed i q) = q := by
 private lemma proj_ext {i : Fin 3} {v w : GaugeAlgebra} (he : proj i v = proj i w)
     (hne : ∀ j, j ≠ i → GaugeAlgebra.pr j v = GaugeAlgebra.pr j w) : v = w := by
   simp only [proj_def] at he
-  have hl : GaugeAlgebra.last v = GaugeAlgebra.last w := by simpa using congrArg (fun q : ℍ => q.re) he
+  have hl : GaugeAlgebra.last v = GaugeAlgebra.last w := by simpa using congrArg (fun q : ℍ =>
+    q.re) he
   rw [hl, add_right_inj] at he
   refine GaugeAlgebra.ext_pr (fun j => ?_) hl
   obtain rfl | h := eq_or_ne j i
@@ -101,7 +100,8 @@ private lemma proj_reflection (i : Fin 3) (v) :
   simp [proj_def, pr_reflection, last_reflection]
 
 private lemma proj_ad {g : CoveringGaugeGroup} {a : A} (h : IsAdjointAction g a) (i : Fin 3) (v) :
-    proj i (a v) = (CoveringGaugeGroup.pr i g : ℍ) * proj i v * star (CoveringGaugeGroup.pr i g : ℍ) := by
+    proj i (a v) = (CoveringGaugeGroup.pr i g : ℍ) * proj i v * star (CoveringGaugeGroup.pr i g
+      : ℍ) := by
   rw [proj_def, proj_def, h.last, h.pr, Sp1.quat_ad, mul_add, add_mul,
     ← Quaternion.coe_commutes, mul_assoc (GaugeAlgebra.last v : ℍ), Sp1.mul_star, mul_one]
 
@@ -130,7 +130,8 @@ lemma left_cert {i : Fin 3} {g : CoveringGaugeGroup} {a : A}
   ext v : 1
   change left i g (reflection (left i g v)) = a (reflection v)
   apply proj_ext (i := i)
-  · rw [proj_left, proj_reflection, proj_left, proj_ad h, proj_reflection, pr_nodeFactor, ite_eq_left rfl,
+  · rw [proj_left, proj_reflection, proj_left, proj_ad h, proj_reflection, pr_nodeFactor,
+    ite_eq_left rfl,
       star_mul, mul_assoc]
   · intro j hj
     simp [pr_left hj, pr_reflection, h.pr, pr_nodeFactor, hj]
@@ -140,9 +141,9 @@ end Adjoint
 end
 end Yamabe.Index.GaugeSign
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Pointwise factorization of the gauge action
@@ -151,7 +152,6 @@ Factor the action on each summand using the adjoint representation and the two
 copies of the matter representation.
 -/
 
-set_option autoImplicit false
 
 namespace Yamabe.Index.GaugeSign
 open Manifolds Monopole
@@ -163,7 +163,8 @@ open Adjoint
 
 /-- Adjoint formula at combined elements. -/
 @[expose] def FiberAdjointFormula : Prop :=
-  ∀ (s : Spin4) (g : CoveringGaugeGroup), IsAdjointAction g (fiberAction (SpinGaugeGroup.proj (s, GaugeGroup.proj g))).1
+  ∀ (s : Spin4) (g : CoveringGaugeGroup), IsAdjointAction g (fiberAction (SpinGaugeGroup.proj
+    (s, GaugeGroup.proj g))).1
 
 def nodeHalfAction (i : Fin 3) (g : CoveringGaugeGroup) : SymbolAction :=
   (left i g, positiveRestriction (J i) (ρ (nodeFactor i g)))
@@ -178,7 +179,8 @@ lemma H_comm (i : Fin 3) (g : CoveringGaugeGroup) (q : ℍ) : Commute (nodeHalfA
     (Spinor.scalar q) :=
   commute_positiveRestriction (J_comm i q) (ρ_comm _ _)
 
-lemma key_comm (g : CoveringGaugeGroup) (q : ℍ) : Commute (conjugatingAction g).2 (Spinor.scalar q) :=
+lemma key_comm (g : CoveringGaugeGroup) (q : ℍ) : Commute (conjugatingAction g).2 (Spinor.scalar
+  q) :=
   ρ_comm _ _
 
 lemma key_mul_inv (g : CoveringGaugeGroup) : conjugatingAction g * conjugatingAction g⁻¹ = 1 := by
@@ -204,7 +206,9 @@ private lemma fiberAction_snd (g : CoveringGaugeGroup) :
 
 lemma H_cert (had : FiberAdjointFormula) (i : Fin 3) (g a : CoveringGaugeGroup)
     (ha : g ≠ 1 → a = K i) :
-    nodeHalfAction i g * conjugatingAction a * nodeHalfAction i g = fiberAction (SpinGaugeGroup.gauge (GaugeGroup.proj (nodeFactor i g))) * conjugatingAction a := by
+    nodeHalfAction i g * conjugatingAction a * nodeHalfAction i g
+      = fiberAction (SpinGaugeGroup.gauge (GaugeGroup.proj (nodeFactor i g)))
+      * conjugatingAction a := by
   obtain rfl | h := eq_or_ne g 1
   · simp [H_one, nodeFactor_one]
   rw [ha h]
@@ -219,7 +223,8 @@ lemma smooth_nodeFactor (i : Fin 3) : Smooth ⊤ (nodeFactor i) := by
     split_ifs
     · exact CoveringGaugeGroup.smooth_last
     · exact smooth_const
-  exact ((CoveringGaugeGroup.smooth_incl i).comp (CoveringGaugeGroup.smooth_pr i)).gmul (CoveringGaugeGroup.smooth_circle.comp hd)
+  exact ((CoveringGaugeGroup.smooth_incl i).comp (CoveringGaugeGroup.smooth_pr i)).gmul
+    (CoveringGaugeGroup.smooth_circle.comp hd)
 
 private lemma smooth_ρ : Smooth ⊤ ρ := by
   have h := Spinor.gaugeLift.smooth.cle_coe
@@ -233,9 +238,10 @@ lemma smooth_H (i : Fin 3) : Smooth ⊤ (nodeHalfAction i) := by
     have h := (Smooth.of_contDiff (ContinuousLinearMap.mul ℝ ℍ).contDiff).comp
       (Sp1.smooth_coe.comp (CoveringGaugeGroup.smooth_pr i))
     exact smooth_const.add (smooth_const.clm_comp ((h.sub smooth_const).clm_comp smooth_const))
-  exact hl.prodMk (smooth_const.add (((smooth_ρ.comp (smooth_nodeFactor i)).sub smooth_const).clm_comp smooth_const))
+  exact hl.prodMk (smooth_const.add (((smooth_ρ.comp (smooth_nodeFactor i)).sub
+    smooth_const).clm_comp smooth_const))
 
 end
 end Yamabe.Index.GaugeSign
 
-end OAI
+end ExoticFourSphere

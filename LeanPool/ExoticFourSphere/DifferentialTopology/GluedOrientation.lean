@@ -10,13 +10,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Gluing
 
 /-! Prescribing an orientation locally and gluing compatible orientations. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -51,10 +50,13 @@ lemma locallyStable_of_differential {f : X → Y} (a : LocalDiffeoAt f x)
    rfl
 
  obtain ⟨p, q, u⟩ := has_chart x E (a.same.trans (b.height _))
- refine ⟨_, _, u.localDiffeoAt.smoothAt_inverseDifferential.continuousAt, u.smoothAt.differential_smooth.continuousAt,?_⟩
+ refine ⟨_, _, u.localDiffeoAt.smoothAt_inverseDifferential.continuousAt,
+   u.smoothAt.differential_smooth.continuousAt,?_⟩
  filter_upwards [h, u.localDiffeoAt.near,
-   b.orientation (l:=fun z=>differential p z ∘L inverseDifferential f z) (u.localDiffeoAt.coordinate.forward a)
-    a.smoothAt.continuousAt (a.smoothAt.differential_smooth.continuousAt.clm_comp u.localDiffeoAt.smoothAt_inverseDifferential.continuousAt)
+   b.orientation (l:=fun z=>differential p z ∘L inverseDifferential f z)
+     (u.localDiffeoAt.coordinate.forward a)
+    a.smoothAt.continuousAt (a.smoothAt.differential_smooth.continuousAt.clm_comp
+      u.localDiffeoAt.smoothAt_inverseDifferential.continuousAt)
     ((u.localDiffeoAt.near.and a.near).mono fun _ d => d.1.coordinate.forward d.2)]
    with z i j k
  rw [i _ _ j.coordinate, h.self_of_nhds _ _ u.localDiffeoAt.coordinate]
@@ -79,20 +81,20 @@ lemma InverseGerms.orientationSign_eq_inv {f : X → Y} {g : Y → X} (d : Inver
 lemma read_of_orientationSign_one {f : X → Y} (a : LocalDiffeoAt f x)
     (d : orientationSign b c f x = 1) {A L} (v : TangentFrame x A L) :
     c.frameSign (f x) (differential f x ∘L A)=b.frameSign x A:=by
- exact mul_left_cancel ((orientationSign_eq b c a v).symm.trans <| d.trans (Int.units_mul_self _).symm)
+ exact mul_left_cancel ((orientationSign_eq b c a v).symm.trans <| d.trans (Int.units_mul_self
+   _).symm)
 
 end DifferentialTopology
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -125,8 +127,10 @@ lemma separated_across_charts {Xv : X} {Yv : Y}
  by_contra ne
  have t: ∀ᶠz in m, ¬ r (e.symm z) (p.symm z):=(l.prodMk_nhds k).eventually
     (h.separated i j (mt (a.overlaps i j).mpr ne))
- obtain ⟨z, o, v, w⟩ := (t.and ((Eventually.filter_mono inf_le_left (e.open_target.eventually_mem (e.map_source i))).and
-                   (Eventually.filter_mono inf_le_right (p.open_target.eventually_mem (p.map_source j))))).exists
+ obtain ⟨z, o, v, w⟩ := (t.and ((Eventually.filter_mono inf_le_left
+   (e.open_target.eventually_mem (e.map_source i))).and
+                   (Eventually.filter_mono inf_le_right (p.open_target.eventually_mem
+                     (p.map_source j))))).exists
  exact o ((a.overlaps (e.map_target v) (p.map_target w)).mp (by rw[e.right_inv v, p.right_inv w]))
 
 omit [SmoothRetract X] in
@@ -155,10 +159,12 @@ include h a
 lemma transition {w : H} (m : w ∈ e.target) (n : w ∈ p.target) :
    LocalDiffeoAt (p.symm ∘ e) (e.symm w) ∧ orientationSign b c (p.symm ∘ e) (e.symm w) = 1 := by
  obtain ⟨f, i, t, j, k⟩ := h.transition (e.map_target m) (p.map_target n)
-     ((a.overlaps (e.map_target m) (p.map_target n)).mp ((e.right_inv m).trans (p.right_inv n).symm))
+     ((a.overlaps (e.map_target m) (p.map_target n)).mp ((e.right_inv m).trans (p.right_inv
+       n).symm))
  have s : p.symm∘e=ᶠ[𝓝 (e.symm w)] f:=by
    filter_upwards [e.open_source.eventually_mem (e.map_target m), k,
-      i.smoothAt.continuousAt.eventually (p.open_source.eventually_mem (j.symm ▸ p.map_target n))] with z t r o
+      i.smoothAt.continuousAt.eventually (p.open_source.eventually_mem (j.symm ▸ p.map_target
+        n))] with z t r o
    rw[comp_apply, (a.overlaps t o).mpr r, p.left_inv o]
  exact ⟨i.congrNear s, (orientationSign_congrNear _ _ s).trans t⟩
 
@@ -202,7 +208,8 @@ lemma exists_orientation : Nonempty (Orientation H E) := by
     else c.frameSign (p.symm w) (differential (⇑p.symm) w ∘L A)
  refine ⟨Orientation.ofRead P (fun w =>?_)⟩
  by_cases d : w ∈ e.target
- · exact locallyStable_of_differential (f := e.symm) (i w d).localDiffeoAt b ((e.open_target.eventually_mem d).mono fun _ k _ _ _ => ite_eq_left k)
+ · exact locallyStable_of_differential (f := e.symm) (i w d).localDiffeoAt b
+   ((e.open_target.eventually_mem d).mono fun _ k _ _ _ => ite_eq_left k)
  obtain ⟨x, m, rfl⟩ : w ∈ p '' p.source := (a.cover (mem_univ w)).resolve_left <| by
     rintro ⟨y, n, l⟩
     exact d (l ▸ e.map_source n)
@@ -212,7 +219,8 @@ lemma exists_orientation : Nonempty (Orientation H E) := by
  by_cases k : z ∈ e.target
  · refine (ite_eq_left k).trans ?_
    obtain ⟨o, u⟩ := transition h a k y
-   rw [←read_of_orientationSign_one o u (v.forward (show LocalDiffeoAt (⇑e.symm) z from (i _ k).localDiffeoAt))]
+   rw [←read_of_orientationSign_one o u (v.forward (show LocalDiffeoAt (⇑e.symm) z from (i _
+     k).localDiffeoAt))]
    rw[comp_apply, e.right_inv k]
    congr 1
    have t:(p.symm∘e)∘e.symm=ᶠ[𝓝 z]p.symm:=(e.symm.eventually_left_inverse k).mono
@@ -265,4 +273,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

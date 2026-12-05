@@ -13,11 +13,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Curvature
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.GaugeIsomorphisms
 
-namespace OAI
-
 /-! # Spinless flatness is functorial -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.Localization.Seam.Frontier
@@ -36,15 +34,19 @@ structure SpinlessFlatAt (B : Bundle X SpinGaugeGroup) (z : Configuration X) (x 
 variable {B C : Bundle X SpinGaugeGroup} {z : Configuration X}
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F] [MeasurableSpace Y]
-    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F]
+      [MeasurableSpace Y]
+    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y]
+      [Unparameterized Y] in
 lemma SpinlessFlatAt.pull {f : Y → X} {y : Y}
     (h : SpinlessFlatAt B z (f y)) (hf : SmoothAt ⊤ f y) (hb : B.Regular ⊤) :
     SpinlessFlatAt (B.pull f) (Configuration.pull f z) y := by
   refine ⟨h.smooth.pull (hf.of_le le_top) (hb.of_le le_top _), h.spin, ?_⟩
-  rw [Bundle.adjointGaugeBundle_pull, show (Configuration.pull f z).A = Connection.pullWithin f univ z.A from rfl, Bundle.curvature]
+  rw [Bundle.adjointGaugeBundle_pull, show (Configuration.pull f z).A
+    = Connection.pullWithin f univ z.A from rfl, Bundle.curvature]
   have b2 : B.adjointGaugeBundle.Regular 2 := (hb.push SpinGaugeGroup.adj).of_le le_top
-  refine Eq.trans (Bundle.curvatureWithin_pullWithin (mem_univ y) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ
+  refine Eq.trans (Bundle.curvatureWithin_pullWithin (mem_univ y) uniqueDiffOnLeaves_univ
+    uniqueDiffOnLeaves_univ
       (hf.of_le le_top) (mapsTo_univ _ _) (b2 _) (h.smooth.A.of_le le_top)) ?_
   change Alternating.pull _ (B.adjointGaugeBundle.curvature z.A (f y)) = 0
   simp [h.flat]
@@ -68,4 +70,4 @@ end Yamabe.Localization.Seam.Frontier
 
 end
 
-end OAI
+end ExoticFourSphere

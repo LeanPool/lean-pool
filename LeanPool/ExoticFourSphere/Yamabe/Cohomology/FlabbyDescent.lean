@@ -8,11 +8,10 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.Presheaf
 import Mathlib.Order.Zorn
 
-namespace OAI
-
 /-! Descent by flabbiness. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 noncomputable section
 
 namespace Yamabe.Cohomology.AlexanderSpanier.Presheaf
@@ -92,7 +91,7 @@ theorem adjust (hf : F.Flabby)
 public section
 
 /-- Separation of cohomology classes if cohomology vanishes one degree lower. -/
-theorem eq_zero (hf : F.Flabby) (hz : F.Vanishes (n-1))
+theorem eq_zero (hf : F.Flabby) (hz : F.Vanishes (n - 1))
     (a : (F U).H) (ha : (F U).ClassHasDegree n a)
     (loc : ∀ x ∈ U, ∃ V : Opens X, x ∈ V ∧ ∃ e : V ≤ U, (F.res e).onCohomology a = 0) :
     a = 0 := by
@@ -122,7 +121,7 @@ theorem eq_zero (hf : F.Flabby) (hz : F.Vanishes (n-1))
   rw [F.self] at hb
   rw [← hb,(F U).cl_d]
 
-theorem sep (hf : F.Flabby) (hz : F.Vanishes (n-1))
+theorem sep (hf : F.Flabby) (hz : F.Vanishes (n - 1))
     (a b : (F U).H) (ha : (F U).ClassHasDegree n a) (hb : (F U).ClassHasDegree n b)
     (loc : ∀ x ∈ U, ∃ V : Opens X, x ∈ V ∧ ∃ e : V ≤ U,
       (F.res e).onCohomology a = (F.res e).onCohomology b) : a = b := by
@@ -132,14 +131,16 @@ theorem sep (hf : F.Flabby) (hz : F.Vanishes (n-1))
   exact ⟨V,hv,e, by rw [map_sub,h,sub_self]⟩
 
 /-- Descent for cohomology if cohomology vanishes one degree lower. -/
-theorem descent (hf : F.Flabby) (hz : F.Vanishes (n-1))
+theorem descent (hf : F.Flabby) (hz : F.Vanishes (n - 1))
     {ι : Type*} (V : ι → Opens X) (cover : ∀ x ∈ U, ∃ i, x ∈ V i)
     (incl : ∀ i, V i ≤ U)
     (a : ∀ i, (F (V i)).H) (ha : ∀ i, (F (V i)).ClassHasDegree n (a i))
-    (h : ∀ i j, (F.res (inf_le_left (b := V j))).onCohomology (a i) = (F.res inf_le_right).onCohomology (a j)) :
+    (h : ∀ i j, (F.res (inf_le_left (b := V j))).onCohomology (a i)
+      = (F.res inf_le_right).onCohomology (a j)) :
     ∃ b, (F U).ClassHasDegree n b ∧ ∀ i, (F.res (incl i)).onCohomology b = a i := by
   let P W (_e : W ≤ U) c := (F W).HasDegree n c ∧ (F W).d c = 0 ∧
-    ∀ i T (f : T ≤ W) (g : T ≤ V i), (F.res f).onCohomology ((F W).cl c) = (F.res g).onCohomology (a i)
+    ∀ i T (f : T ≤ W) (g : T ≤ V i), (F.res f).onCohomology ((F W).cl c)
+      = (F.res g).onCohomology (a i)
   suffices ∃ c, P U le_rfl c by
     obtain ⟨c,hc,hd,rep⟩ := this
     exact ⟨_, hc.cl hd, fun i => (rep i _ _ le_rfl).trans (F.self_h ..)⟩
@@ -155,7 +156,8 @@ theorem descent (hf : F.Flabby) (hz : F.Vanishes (n-1))
       exact ⟨S,hs,f, by rw [← (F.res f).d,hf,map_zero]⟩)
     refine ⟨hc,hd,?_⟩
     intro i T f g
-    refine sep hf hz _ _ ((F.res f).maps_classHasDegree (hc.cl hd)) ((F.res g).maps_classHasDegree (ha i)) ?_
+    refine sep hf hz _ _ ((F.res f).maps_classHasDegree (hc.cl hd)) ((F.res
+      g).maps_classHasDegree (ha i)) ?_
     intro x hx
     obtain ⟨S,hs,k,_,_,rep⟩ := hh x (f hx)
     refine ⟨T ⊓ S,⟨hx,hs⟩,inf_le_left,?_⟩
@@ -215,4 +217,4 @@ end Yamabe.Cohomology.AlexanderSpanier.Presheaf
 
 end
 
-end OAI
+end ExoticFourSphere

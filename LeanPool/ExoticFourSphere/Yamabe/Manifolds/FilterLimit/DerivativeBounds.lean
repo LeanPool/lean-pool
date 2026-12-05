@@ -10,8 +10,6 @@ import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-namespace OAI
-
 /-!
 # Smooth convergence from derivative bounds
 
@@ -26,6 +24,8 @@ space and the spatial domain.
   locally uniform limits by compactness and equicontinuity; deduce convergence for
   the original filter by uniqueness of derivatives.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -172,7 +172,7 @@ theorem finiteDimensional_cmlm (k : ℕ) : FiniteDimensional ℝ (E [×k]→L[�
 private theorem ultra_tendsto
     {p : I → E → FormalMultilinearSeries ℝ E F}
     (hc : ∀ x ∈ s, ∃ t ∈ 𝓝[s] x, t ⊆ s ∧ Convex ℝ t)
-    (hd : ∀ᶠ i in l, HasFTaylorSeriesUpToOn (n+1 : ℕ∞) (f i) (p i) s)
+    (hd : ∀ᶠ i in l, HasFTaylorSeriesUpToOn (n + 1 : ℕ∞) (f i) (p i) s)
     (hb : ∀ k : ℕ, ↑k ≤ n+1 → ∀ x ∈ s,
       ∃ C, ∀ᶠ z in l ×ˢ 𝓝[s] x, ‖p z.1 z.2 k‖ ≤ C)
     (U : Ultrafilter I) (hU : ↑U ≤ l) (k : ℕ) (hk : ↑k ≤ n) (x : E) (hx : x ∈ s) :
@@ -198,7 +198,7 @@ bounds through order `n+1`. -/
 theorem tendsto_iterated_of_bounded [l.NeBot]
     (hu : UniqueDiffOn ℝ s)
     (hc : ∀ x ∈ s, ∃ t ∈ 𝓝[s] x, t ⊆ s ∧ Convex ℝ t)
-    (hd : ∀ᶠ i in l, ContDiffOn ℝ (n+1 : ℕ∞) (f i) s)
+    (hd : ∀ᶠ i in l, ContDiffOn ℝ (n + 1 : ℕ∞) (f i) s)
     (hp : ∀ x ∈ s, Tendsto (fun i => f i x) l (𝓝 (g x)))
     (hb : ∀ k : ℕ, ↑k ≤ n+1 → ∀ x ∈ s,
       ∃ C, ∀ᶠ z in l ×ˢ 𝓝[s] x, ‖iteratedFDerivWithin ℝ k (f z.1) s z.2‖ ≤ C) :
@@ -231,4 +231,4 @@ end Yamabe.Manifolds.FilterLimit
 
 end
 
-end OAI
+end ExoticFourSphere

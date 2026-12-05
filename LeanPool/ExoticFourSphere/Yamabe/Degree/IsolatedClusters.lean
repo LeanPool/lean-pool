@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Topology.Compactness.Compact
 
-namespace OAI
-
 /-!
 # Persistence of isolated clusters: upper compactness at a parameter
 
@@ -22,6 +20,8 @@ Together with the tube lemmas below, this lets one perturb or run homotopies
 without controlling the whole solution space: compactness only has to hold in an
 isolating neighborhood of the cluster being counted.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -39,4 +39,4 @@ end Yamabe.Degree
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -10,14 +10,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothWithin.PartialDerivative
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.LinearMaps
 
-namespace OAI
-
 /-!
 Regularity of tangential derivatives on products with the three-torus.
 The parameter can be just continuous (using `Param`).
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap
 
@@ -44,10 +42,11 @@ private theorem smooth_shift :
     rw [inverseCoord_torus, coord_torus]
     simp [torusQuotient_add]
   rw [he]
-  exact ht.comp_smoothAt (smoothAt_id.snd.add ((hc.comp (f := Prod.fst) smoothAt_id.fst).add smoothAt_const))
+  exact ht.comp_smoothAt (smoothAt_id.snd.add ((hc.comp (f := Prod.fst) smoothAt_id.fst).add
+    smoothAt_const))
 
 private theorem partial_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {u : P × E → F} {s : Set P} (hu : SmoothOn (n+1) u (s ×ˢ univ)) :
+    {u : P × E → F} {s : Set P} (hu : SmoothOn (n + 1) u (s ×ˢ univ)) :
     SmoothOn n (fun p => fderiv ℝ (fun t => u (p,t)) 0) s := by
   let t : Set (P × E) := s ×ˢ univ
   have ht (p : P) : UniqueDiffOn ℝ (Prod.mk p ⁻¹' t) := by
@@ -66,7 +65,7 @@ private theorem partial_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
 
 /-- Differentiating on torus slices in a smooth family. -/
 public theorem smoothOn_sliceDerivative {u : P × Tor3 → F} {s : Set P}
-    (hu : SmoothOn (n+1) u (s ×ˢ univ)) (i : Fin 3) :
+    (hu : SmoothOn (n + 1) u (s ×ˢ univ)) (i : Fin 3) :
     SmoothOn n (fun p => sliceDerivative i (fun y => u (p.1,y)) p.2) (s ×ˢ univ) := by
   have h : SmoothOn (n+1) (fun x : (P × Tor3) × (Fin 3 → ℝ) =>
       u (x.1.1, inverseCoord x.1.2 x.2)) ((s ×ˢ univ) ×ˢ univ) :=
@@ -83,7 +82,7 @@ public theorem smoothOn_sliceDerivative {u : P × Tor3 → F} {s : Set P}
   rw [hx, fderivWithin_of_mem_nhds hs]
   rfl
 
-public theorem smooth_sliceDerivative {u : Tor3 → F} (hu : Smooth (n+1) u) (i : Fin 3) :
+public theorem smooth_sliceDerivative {u : Tor3 → F} (hu : Smooth (n + 1) u) (i : Fin 3) :
     Smooth n (sliceDerivative i u) := by
   have h : SmoothOn n (fun p : ℝ × Tor3 => sliceDerivative i u p.2) (univ ×ˢ univ) :=
     smoothOn_sliceDerivative (hu.comp_smoothOn smoothOn_id.snd) i
@@ -92,4 +91,4 @@ public theorem smooth_sliceDerivative {u : Tor3 → F} (hu : Smooth (n+1) u) (i 
 
 end Yamabe.TorusCap
 
-end OAI
+end ExoticFourSphere

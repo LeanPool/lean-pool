@@ -9,8 +9,6 @@ public import Mathlib.Algebra.Algebra.Basic
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Module
 
-namespace OAI
-
 /-!
 # Matter-node multiplicity two
 
@@ -19,6 +17,8 @@ commuting with the node action but anti-commuting with each other, where
 `j ^ 2 = 1` and `k` also comes from the gauge action. The ±1 eigenspaces of
 `j` are then preserved by that node, and interchanged by `k`.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Index.GaugeSign
 noncomputable section
@@ -63,7 +63,8 @@ lemma positiveRestriction_mul_positiveRestriction {g j : R} (hj : j * j = 1) (h 
   rw [mul_add, mul_one, add_mul (1 : R), one_mul, mul_assoc (g - 1), hz, mul_zero, add_zero,
     add_assoc, ← mul_add, positiveProjection_compl, mul_one, add_comm, sub_add_cancel]
 
-lemma positiveRestriction_cert {g j k : R} (hj : j * j = 1) (hkj : k * j = -j * k) (hjg : Commute j g)
+lemma positiveRestriction_cert {g j k : R} (hj : j * j = 1) (hkj : k * j = -j * k) (hjg
+  : Commute j g)
     (hkg : Commute k g) :
     positiveRestriction j g * k * positiveRestriction j g = g * k := by
   have hp : k * positiveProjection j = positiveProjection (-j) * k := by
@@ -81,4 +82,4 @@ end
 end
 end Yamabe.Index.GaugeSign
 
-end OAI
+end ExoticFourSphere

@@ -12,8 +12,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Sobolev.CompactEmbedding
 import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Product
 import Mathlib.Analysis.Calculus.MeanValue
 
-namespace OAI
-
 /-!
 # The Sobolev splice
 
@@ -25,6 +23,8 @@ value is zero it kills the Dirac term, leaving only the splice of a
 derivative and a smooth multiplier term. We do this computation only
 on smooth inputs, and conclude by density preserving the zero traces.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 open Set Filter Yamabe.Sobolev Yamabe.Manifolds
@@ -118,7 +118,8 @@ private lemma van_eval {u : Bulk m E} (hu : RapidDecay u.coef)
   rw [hz, iteratedDeriv_zero, AddCircle.coe_zero, ← hx] at h
   simpa [prependNormal, synthesize] using h
 
-private lemma lipschitz {u : Bulk m E} (hu : RapidDecay u.coef) (hz : traceCoefficient u.coef 0 = 0) :
+private lemma lipschitz {u : Bulk m E} (hu : RapidDecay u.coef) (hz : traceCoefficient u.coef 0
+  = 0) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ x, ‖u.eval x‖ ≤ B * ‖x 0‖ := by
   let v : Modes I4 E (3+1) := ⟨_, hu (3+1)⟩
   obtain ⟨B, hb⟩ := isCompact_univ.exists_bound_of_continuousOn
@@ -188,7 +189,8 @@ private lemma base :
 private lemma slope_multiplier (m : ℕ) (i : I4) :
     ∃ M : Bulk m E →L[ℝ] Bulk m E,
       ∀ u, RapidDecay u.coef → (M u).coef = hartleyCoefficient (fun x => slope i x • u.eval x) := by
-  let a : Modes I4 ℝ (max 3 (m:ℝ)) := ⟨hartleyCoefficient (slope i), weightedSquareSummable_hartleyCoefficient_of_contDiff_infty
+  let a : Modes I4 ℝ (max 3 (m:ℝ)) := ⟨hartleyCoefficient (slope i),
+    weightedSquareSummable_hartleyCoefficient_of_contDiff_infty
     (contDiff_slope i) _⟩
   exact ⟨Modes.bilin (ContinuousLinearMap.lsmul ℝ ℝ)
       (threshold.trans_le (le_max_left ..)) (Nat.cast_nonneg _) (le_max_right ..) a,
@@ -251,9 +253,11 @@ public theorem exists_glue (h : HasJointExtension E) (hm : 3 ≤ m) (u v : Bulk 
     (huv : ∀ i < m, traceCoefficient u.coef i = traceCoefficient v.coef i) :
     ∃ w : Bulk m E,
       (∀ᶠ t in 𝓝[≤] (0 : ℝ), ∀ y,
-        w.eval (prependNormal ((t : ℝ) : UnitAddCircle) y) = u.eval (prependNormal ((t : ℝ) : UnitAddCircle) y)) ∧
+        w.eval (prependNormal ((t : ℝ) : UnitAddCircle) y) = u.eval (prependNormal ((t : ℝ)
+          : UnitAddCircle) y)) ∧
       (∀ᶠ t in 𝓝[≥] (0 : ℝ), ∀ y,
-        w.eval (prependNormal ((t : ℝ) : UnitAddCircle) y) = v.eval (prependNormal ((t : ℝ) : UnitAddCircle) y)) := by
+        w.eval (prependNormal ((t : ℝ) : UnitAddCircle) y) = v.eval (prependNormal ((t : ℝ)
+          : UnitAddCircle) y)) := by
   have hs : (Fintype.card I4 : ℝ) / 2 < m := threshold.trans_le (by exact_mod_cast hm)
   have hm' : 0 < m := by omega
   obtain ⟨z, hz⟩ := splice_eval h hs hm' (u-v) ((van_sub le_rfl).mpr huv)
@@ -267,7 +271,8 @@ public theorem exists_glue (h : HasJointExtension E) (hm : 3 ≤ m) (u v : Bulk 
   refine ⟨z+v, ?_, ?_⟩
   · filter_upwards [ht.filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin]
       with t ht' ht0 y
-    rw [e, q_near ht' (Fin.cons_zero ..), ite_eq_left (show t ≤ 0 from ht0), one_smul, sub_add_cancel]
+    rw [e, q_near ht' (Fin.cons_zero ..), ite_eq_left (show t ≤ 0 from ht0), one_smul,
+      sub_add_cancel]
   · have ee : traceL m 0 u = traceL m 0 v := by
       apply Modes.coef_injective
       rw [coef_traceL hm', coef_traceL hm', huv 0 hm']
@@ -283,9 +288,9 @@ public theorem exists_glue (h : HasJointExtension E) (hm : 3 ≤ m) (u v : Bulk 
 end Yamabe.Boundary.TorusJet.JetVanishing
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Gluing lemma on two sides of a seam
@@ -315,13 +320,15 @@ theorem exists_glue (h : HasJointExtension E) (hm : 3 ≤ m) (u v : Bulk m E)
     (huv : ∀ i < m, traceCoefficient u.coef i = traceCoefficient v.coef i) :
     ∃ w : Bulk m E,
       (∀ᶠ t in 𝓝[≤] (0 : ℝ), ∀ y,
-        w.eval (prependNormal ((t : ℝ) : UnitAddCircle) y) = u.eval (prependNormal ((t : ℝ) : UnitAddCircle) y)) ∧
+        w.eval (prependNormal ((t : ℝ) : UnitAddCircle) y) = u.eval (prependNormal ((t : ℝ)
+          : UnitAddCircle) y)) ∧
       (∀ᶠ t in 𝓝[≥] (0 : ℝ), ∀ y,
-        w.eval (prependNormal ((t : ℝ) : UnitAddCircle) y) = v.eval (prependNormal ((t : ℝ) : UnitAddCircle) y)) :=
+        w.eval (prependNormal ((t : ℝ) : UnitAddCircle) y) = v.eval (prependNormal ((t : ℝ)
+          : UnitAddCircle) y)) :=
   JetVanishing.exists_glue h hm u v huv
 
 end Yamabe.Boundary.TorusJet
 
 end
 
-end OAI
+end ExoticFourSphere

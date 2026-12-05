@@ -14,9 +14,6 @@ import Mathlib.MeasureTheory.Function.Jacobian
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
-namespace OAI
-
-section
 /-!
 # Pullback preparatory estimates
 
@@ -33,6 +30,10 @@ source neighborhood. See `slice`, `average`, and `PullTransport.transport`.
 Although we only need fixed pullbacks we give a version uniform in
 additional parameters, since the proof is essentially identical.
 -/
+
+namespace ExoticFourSphere
+
+section
 
 open Yamabe.Manifolds
 open Filter Set Topology MeasureTheory
@@ -138,13 +139,16 @@ private theorem average
 
 variable {P : Type*} [TopologicalSpace P]
 
-private theorem shift_fderiv
+omit [Fintype ι] [Fintype κ] in
+private theorem shift_fderiv [Finite ι] [Finite κ]
     (f : T ι → κ → ℝ)
     (A : T ι → (ι → ℝ) →L[ℝ] (κ → ℝ))
     (hd : ∀ x, HasFDerivAt (fun z => f (x + torusQuotient z)) (A x) 0)
     (L : (κ → ℝ) →L[ℝ] (ι → ℝ)) (x : T ι) (t : κ → ℝ) :
     HasFDerivAt (fun u => f (x + torusQuotient (L u)))
       ((A (x + torusQuotient (L t))).comp L) t := by
+  let := Fintype.ofFinite ι
+  let := Fintype.ofFinite κ
   let g := fun u => L u - L t
   have hg : HasFDerivAt g L t := L.hasFDerivAt.sub_const _
   have et (u) : x + torusQuotient (L t) + torusQuotient (g u) = x + torusQuotient (L u) := by
@@ -179,7 +183,7 @@ private theorem transport_lintegral
   have near : {z : P × T ι |
       ‖B z.1 z.2 - I‖ ≤ 1 / 2 ∧ 1 / 2 ≤ (B z.1 z.2).det ∧
       ∀ i, f z.1 z.2 i ∈ Ioc (a i) (a i + 1)} ∈ 𝓝 (p₀, x₀) := by
-    refine Filter.inter_mem ?_ (Filter.inter_mem ?_ ?_)
+    refine Filter.Eventually.and ?_ (Filter.Eventually.and ?_ ?_)
     · exact ((cb.sub continuous_const).norm.continuousAt).eventually
         (ge_mem_nhds (by change ‖B p₀ x₀ - I‖ < _; rw [b₀]; norm_num))
     · exact (ContinuousLinearMap.continuous_det.comp cb).continuousAt.eventually
@@ -210,7 +214,8 @@ private theorem transport_lintegral
   intro p hp v hvm
   rw [mul_assoc]
   refine average pos measure_ball_lt_top.ne hτ hv.measurableSet ?_ ?_ measurableSet_ball
-  · exact hvm.comp (continuous_torusQuotient.comp (hcf.comp (continuous_const.prodMk continuous_id'))).measurable
+  · exact hvm.comp (continuous_torusQuotient.comp (hcf.comp (continuous_const.prodMk
+    continuous_id'))).measurable
   intro x hx
   have hall (t) (ht : t ∈ D) : (p, x + τ t) ∈ U ×ˢ W := by
     obtain ⟨t₀, ht₀, hV⟩ := hx
@@ -428,4 +433,4 @@ public theorem exists_extend_periodic {E : Type*}
 end Yamabe.Sobolev
 end
 
-end OAI
+end ExoticFourSphere

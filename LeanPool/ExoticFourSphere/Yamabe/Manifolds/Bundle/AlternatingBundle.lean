@@ -13,13 +13,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Pullback
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Form.ExteriorDerivative
 
-namespace OAI
-
 /-!
 # Alternating bundles
 
 Smooth bundle operations needed for differential forms. No connection data.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -44,7 +44,8 @@ section SW
 
 variable {a : X → Alternating E V p}
 
-@[jet] lemma SmoothWithin.alt_pull {f : X → F →L[ℝ] E} (hf : SmoothWithin n f s x) (ha : SmoothWithin n a s x) :
+@[jet] lemma SmoothWithin.alt_pull {f : X → F →L[ℝ] E} (hf : SmoothWithin n f s x) (ha
+  : SmoothWithin n a s x) :
     SmoothWithin n (fun y => Alternating.pull (f y) (a y)) s x :=
   hf.post₂_cd ha Alternating.pull Alternating.contDiff_pull
 
@@ -52,7 +53,8 @@ variable {a : X → Alternating E V p}
     SmoothWithin n (fun y => Alternating.pullL (n := p) (V := V) (f y)) s x :=
   hf.post_cd Alternating.pullL Alternating.contDiff_pullL
 
-@[jet] lemma SmoothWithin.alt_map {f : X → V →L[ℝ] W} (hf : SmoothWithin n f s x) (ha : SmoothWithin n a s x) :
+@[jet] lemma SmoothWithin.alt_map {f : X → V →L[ℝ] W} (hf : SmoothWithin n f s x) (ha
+  : SmoothWithin n a s x) :
     SmoothWithin n (fun y => Alternating.map (f y) (a y)) s x :=
   (hf.clm (Alternating.mapL (E := E) (n := p))).clm_apply ha
 
@@ -60,7 +62,8 @@ variable {a : X → Alternating E V p}
     SmoothWithin n (fun y => Alternating.mapL (E := E) (n := p) (f y)) s x :=
   hf.clm (Alternating.mapL (E := E) (n := p))
 
-@[jet] lemma SmoothWithin.alt_contract {v : X → E} {a : X → Alternating E V (p+1)} (hv : SmoothWithin n v s x)
+@[jet] lemma SmoothWithin.alt_contract {v : X → E} {a : X → Alternating E V (p+1)} (hv
+  : SmoothWithin n v s x)
     (ha : SmoothWithin n a s x) :
     SmoothWithin n (fun y => Alternating.contract (v y) (a y)) s x :=
   (hv.clm (Alternating.contractL (V := V) (n := p))).clm_apply ha
@@ -91,14 +94,16 @@ variable {a : X → Alternating E V p}
     ⟨hh.cle_coe.alt_mapL.clm_comp hg.cle_symm.cle_coe.alt_pullL,
       hh.cle_symm.cle_coe.alt_mapL.clm_comp hg.cle_coe.alt_pullL⟩
 
-@[jet] lemma SmoothWithin.alt_apply {v : X → Fin p → E} (ha : SmoothWithin n a s x) (hv : SmoothWithin n v s x) :
+@[jet] lemma SmoothWithin.alt_apply {v : X → Fin p → E} (ha : SmoothWithin n a s x) (hv
+  : SmoothWithin n v s x) :
     SmoothWithin n (fun y => a y (v y)) s x := by
   induction p with
   | zero =>
     exact ha.alt_to0.congr_of_insert (fun _ _ => Alternating.apply_eq_to0 ..)
   | succ p ih =>
     have ht : SmoothWithin n (fun y (i : Fin p) => v y i.succ) s x := .pi fun _ => hv.apply _
-    exact (ih ((hv.apply 0).alt_contract ha) ht).congr_of_insert (fun _ _ => Alternating.apply_eq_contract ..)
+    exact (ih ((hv.apply 0).alt_contract ha) ht).congr_of_insert (fun _ _ =>
+      Alternating.apply_eq_contract ..)
 
 private lemma smoothWithin_clm_of_apply [FiniteDimensional ℝ E] {f : X → E →L[ℝ] V}
     (h : ∀ v, SmoothWithin n (fun y => f y v) s x) : SmoothWithin n f s x := by
@@ -124,7 +129,8 @@ lemma smoothWithin_alt_iff_test [FiniteDimensional ℝ E] :
   | succ p ih =>
     intro h
     have h' : SmoothWithin n (fun y => (a y).curryLeft) s x :=
-      smoothWithin_clm_of_apply fun v => ih (a := fun y => Alternating.contract v (a y)) (fun _ => h _)
+      smoothWithin_clm_of_apply fun v => ih (a := fun y => Alternating.contract v (a y)) (fun _
+        => h _)
     have hu := h'.clm (alternatizeUncurryFinCLM ℝ E V)
     refine (hu.const_smul ((p : ℝ) + 1)⁻¹).congr_of_insert (fun y _ => ?_)
     rw [alternatizeUncurryFinCLM_apply, alternatizeUncurryFin_curryLeft,
@@ -139,7 +145,8 @@ namespace Bundle
 variable {P : VectorBundle X E} {Q : VectorBundle X V}
 
 omit [TopologicalSpace X] [Space X] in
-@[simp] lemma frame_alternatingTensors (P : VectorBundle X E) (Q : VectorBundle X V) (p : ℕ) (x y : X) :
+@[simp] lemma frame_alternatingTensors (P : VectorBundle X E) (Q : VectorBundle X V) (p
+  : ℕ) (x y : X) :
     (P.alternatingTensors Q p).frame x y = Alternating.frame (P.frame x y) (Q.frame x y) := rfl
 
 omit [TopologicalSpace X] [Space X] in
@@ -148,7 +155,8 @@ omit [TopologicalSpace X] [Space X] in
 
 lemma SmoothFrameWithin.alternatingTensors_frame {g : X → E ≃L[ℝ] E} {h : X → V ≃L[ℝ] V}
     (hg : P.SmoothFrameWithin n g s x) (hh : Q.SmoothFrameWithin n h s x) (p : ℕ) :
-    (P.alternatingTensors Q p).SmoothFrameWithin n (fun y => Alternating.frame (g y) (h y)) s x := by
+    (P.alternatingTensors Q p).SmoothFrameWithin n (fun y => Alternating.frame (g y) (h y)) s x
+      := by
   unfold SmoothFrameWithin at *
   simp only [frame_alternatingTensors, ← Alternating.frame_inv, ← Alternating.frame_mul]
   exact hg.alt_frame hh
@@ -177,11 +185,14 @@ lemma smoothSectionWithin_alternatingTensors_iff :
 
 lemma smoothSectionWithin_alternatingTensors_one_iff :
     (P.alternatingTensors (1 : VectorBundle X V) p).SmoothSectionWithin n a s x ↔
-      SmoothWithin n (fun y => Alternating.pull (P.frame x y).toContinuousLinearMap (a y)) s x := .rfl
+      SmoothWithin n (fun y => Alternating.pull (P.frame x y).toContinuousLinearMap (a y)) s x
+        := .rfl
 
 lemma SmoothSectionWithin.alternatingTensors_pull {S : VectorBundle X F} {f : X → F →L[ℝ] E}
-    (hf : (S.hom P).SmoothSectionWithin n f s x) (ha : (P.alternatingTensors Q p).SmoothSectionWithin n a s x) :
-    (S.alternatingTensors Q p).SmoothSectionWithin n (fun y => Alternating.pull (f y) (a y)) s x := by
+    (hf : (S.hom P).SmoothSectionWithin n f s x) (ha : (P.alternatingTensors Q
+      p).SmoothSectionWithin n a s x) :
+    (S.alternatingTensors Q p).SmoothSectionWithin n (fun y => Alternating.pull (f y) (a y)) s x
+      := by
   unfold SmoothSectionWithin at *
   refine (hf.alt_pull ha).congr_of_insert (fun y _ => ?_)
   ext v
@@ -189,15 +200,18 @@ lemma SmoothSectionWithin.alternatingTensors_pull {S : VectorBundle X F} {f : X 
 
 @[jet] lemma SmoothSectionWithin.alternatingTensors_pullL {S : VectorBundle X F} {f : X → F →L[ℝ] E}
     (hf : (S.hom P).SmoothSectionWithin n f s x) (Q : VectorBundle X V) (p : ℕ) :
-    ((P.alternatingTensors Q p).hom (S.alternatingTensors Q p)).SmoothSectionWithin n (fun y => Alternating.pullL (f y)) s x := by
+    ((P.alternatingTensors Q p).hom (S.alternatingTensors Q p)).SmoothSectionWithin n (fun y =>
+      Alternating.pullL (f y)) s x := by
   unfold SmoothSectionWithin at *
   refine (hf.alt_pullL (p := p) (V := V)).congr_of_insert (fun y _ => ?_)
   ext b v
   simp
 
 lemma SmoothSectionWithin.alternatingTensors_map {R : VectorBundle X W} {f : X → V →L[ℝ] W}
-    (hf : (Q.hom R).SmoothSectionWithin n f s x) (ha : (P.alternatingTensors Q p).SmoothSectionWithin n a s x) :
-    (P.alternatingTensors R p).SmoothSectionWithin n (fun y => Alternating.map (f y) (a y)) s x := by
+    (hf : (Q.hom R).SmoothSectionWithin n f s x) (ha : (P.alternatingTensors Q
+      p).SmoothSectionWithin n a s x) :
+    (P.alternatingTensors R p).SmoothSectionWithin n (fun y => Alternating.map (f y) (a y)) s x
+      := by
   unfold SmoothSectionWithin at *
   refine (hf.alt_map ha).congr_of_insert (fun y _ => ?_)
   ext v
@@ -205,7 +219,8 @@ lemma SmoothSectionWithin.alternatingTensors_map {R : VectorBundle X W} {f : X �
 
 @[jet] lemma SmoothSectionWithin.alternatingTensors_mapL {R : VectorBundle X W} {f : X → V →L[ℝ] W}
     (hf : (Q.hom R).SmoothSectionWithin n f s x) (P : VectorBundle X E) (p : ℕ) :
-    ((P.alternatingTensors Q p).hom (P.alternatingTensors R p)).SmoothSectionWithin n (fun y => Alternating.mapL (f y)) s x := by
+    ((P.alternatingTensors Q p).hom (P.alternatingTensors R p)).SmoothSectionWithin n (fun y =>
+      Alternating.mapL (f y)) s x := by
   unfold SmoothSectionWithin at *
   refine (hf.alt_mapL (p := p) (E := E)).congr_of_insert (fun y _ => ?_)
   ext b v
@@ -216,9 +231,12 @@ lemma SmoothSectionWithin.alternatingTensors_map {R : VectorBundle X W} {f : X �
     (P.alternatingTensors 1 p).SmoothSectionWithin n (fun y => Alternating.map (f y) (a y)) s x :=
   SmoothSectionWithin.alternatingTensors_map (Q := 1) (R := 1) hf ha
 
-@[jet] lemma SmoothSectionWithin.alternatingTensors_contract {a : X → Alternating E V (p+1)} {v : X → E}
-    (hv : P.SmoothSectionWithin n v s x) (ha : (P.alternatingTensors Q (p+1)).SmoothSectionWithin n a s x) :
-    (P.alternatingTensors Q p).SmoothSectionWithin n (fun y => Alternating.contract (v y) (a y)) s x := by
+@[jet] lemma SmoothSectionWithin.alternatingTensors_contract {a : X → Alternating E V (p+1)} {v
+  : X → E}
+    (hv : P.SmoothSectionWithin n v s x) (ha : (P.alternatingTensors Q
+      (p+1)).SmoothSectionWithin n a s x) :
+    (P.alternatingTensors Q p).SmoothSectionWithin n (fun y => Alternating.contract (v y) (a y))
+      s x := by
   unfold SmoothSectionWithin at hv
   rw [smoothSectionWithin_alternatingTensors_iff] at ha ⊢
   refine (hv.alt_contract ha).congr_of_insert (fun y _ => ?_)
@@ -226,7 +244,8 @@ lemma SmoothSectionWithin.alternatingTensors_map {R : VectorBundle X W} {f : X �
   simp
 
 lemma SmoothSectionWithin.alternatingTensors_apply {v : X → Fin p → E}
-    (ha : (P.alternatingTensors Q p).SmoothSectionWithin n a s x) (hv : ∀ i, P.SmoothSectionWithin n (fun y => v y i) s x) :
+    (ha : (P.alternatingTensors Q p).SmoothSectionWithin n a s x) (hv : ∀ i,
+      P.SmoothSectionWithin n (fun y => v y i) s x) :
     Q.SmoothSectionWithin n (fun y => a y (v y)) s x := by
   have hv' : SmoothWithin n (fun y i => (P.frame x y).symm (v y i)) s x := .pi hv
   unfold SmoothSectionWithin at ha ⊢
@@ -253,31 +272,39 @@ lemma SmoothSectionWithin.alternatingTensors_to0 {a : X → Alternating E V 0}
   simpa only [SmoothSectionWithin, Alternating.to0_map, Alternating.to0_pull] using! ha.alt_to0
 
 lemma smoothSectionWithin_alternatingTensors_of0_iff {v : X → V} :
-    (P.alternatingTensors Q 0).SmoothSectionWithin n (fun y => Alternating.of0 (v y)) s x ↔ Q.SmoothSectionWithin n v s x :=
+    (P.alternatingTensors Q 0).SmoothSectionWithin n (fun y => Alternating.of0 (v y)) s x ↔
+      Q.SmoothSectionWithin n v s x :=
   ⟨fun h => h.alternatingTensors_to0, fun h => h.alternatingTensors_of0 P⟩
 
-@[jet] lemma SmoothSectionWithin.alternatingTensors_of1 {v : X → E →L[ℝ] V} (hv : (P.hom Q).SmoothSectionWithin n v s x) :
+@[jet] lemma SmoothSectionWithin.alternatingTensors_of1 {v : X → E →L[ℝ] V} (hv
+  : (P.hom Q).SmoothSectionWithin n v s x) :
     (P.alternatingTensors Q 1).SmoothSectionWithin n (fun y => Alternating.of1 (v y)) s x := by
   unfold SmoothSectionWithin at hv
   exact hv.alt_of1
 
-@[jet] lemma SmoothSectionWithin.alternatingTensors_to1 {a : X → Alternating E V 1} (ha : (P.alternatingTensors Q 1).SmoothSectionWithin n a s x) :
+@[jet] lemma SmoothSectionWithin.alternatingTensors_to1 {a : X → Alternating E V 1} (ha
+  : (P.alternatingTensors Q 1).SmoothSectionWithin n a s x) :
     (P.hom Q).SmoothSectionWithin n (fun y => Alternating.to1 (a y)) s x := by
   unfold SmoothSectionWithin at ha
   exact ha.alt_to1
 
 lemma smoothSectionWithin_alternatingTensors_of1_iff {v : X → E →L[ℝ] V} :
-    (P.alternatingTensors Q 1).SmoothSectionWithin n (fun y => Alternating.of1 (v y)) s x ↔ (P.hom Q).SmoothSectionWithin n v s x :=
+    (P.alternatingTensors Q 1).SmoothSectionWithin n (fun y => Alternating.of1 (v y)) s x ↔
+      (P.hom Q).SmoothSectionWithin n v s x :=
   ⟨fun h => h.alternatingTensors_to1, fun h => h.alternatingTensors_of1⟩
 
-@[jet] lemma SmoothSectionWithin.alternatingTensors_castDegree (ha : (P.alternatingTensors Q p).SmoothSectionWithin n a s x) (h : p = q) :
-    (P.alternatingTensors Q q).SmoothSectionWithin n (fun y => Alternating.castDegree h (a y)) s x := by cases h; exact ha
+@[jet] lemma SmoothSectionWithin.alternatingTensors_castDegree (ha
+  : (P.alternatingTensors Q p).SmoothSectionWithin n a s x) (h : p = q) :
+    (P.alternatingTensors Q q).SmoothSectionWithin n (fun y => Alternating.castDegree h (a y)) s
+      x := by cases h; exact ha
 
 lemma SmoothFrameWithin.smoothSectionWithin_alternatingTensors_iff {g : X → V ≃L[ℝ] V}
     (hg : Q.SmoothFrameWithin n g s x) :
     (P.alternatingTensors Q p).SmoothSectionWithin n a s x ↔
-      (P.alternatingTensors 1 p).SmoothSectionWithin n (fun y => Alternating.map (g y).symm.toContinuousLinearMap (a y)) s x := by
-  rw [Bundle.smoothSectionWithin_alternatingTensors_iff, smoothSectionWithin_alternatingTensors_one_iff]
+      (P.alternatingTensors 1 p).SmoothSectionWithin n (fun y =>
+        Alternating.map (g y).symm.toContinuousLinearMap (a y)) s x := by
+  rw [Bundle.smoothSectionWithin_alternatingTensors_iff,
+    smoothSectionWithin_alternatingTensors_one_iff]
   change SmoothWithin n (fun y => (g y).trans (Q.frame x y).symm) s x at hg
   constructor <;> intro h
   · refine (hg.cle_symm.cle_coe.alt_map h).congr_of_insert (fun y _ => ?_)
@@ -289,7 +316,8 @@ lemma SmoothFrameWithin.smoothSectionWithin_alternatingTensors_iff {g : X → V 
 
 lemma smoothSectionWithin_alternatingTensors_frame_iff :
     (P.alternatingTensors Q p).SmoothSectionWithin n a s x ↔
-      (P.alternatingTensors 1 p).SmoothSectionWithin n (fun y => Alternating.map (Q.frame x y).symm.toContinuousLinearMap (a y)) s x := .rfl
+      (P.alternatingTensors 1 p).SmoothSectionWithin n (fun y =>
+        Alternating.map (Q.frame x y).symm.toContinuousLinearMap (a y)) s x := .rfl
 
 end Bundle
 
@@ -299,4 +327,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

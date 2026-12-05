@@ -5,6 +5,7 @@ Authors: OpenAI
 -/
 module
 
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.EulerComparisonSplit
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.PairIndex
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.PairQuasiIsomorphism
@@ -14,8 +15,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Gauge.Conjugation
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.DeterminantMap
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-namespace OAI
-
 /-!
 # Change of gauge fixing at the linear level
 
@@ -23,7 +22,7 @@ Pairs after restriction of gauges and addition of an extra equation;
 orientation comparison by matching the augmented operators.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -175,7 +174,8 @@ theorem tendsto_adjust (h : SplitQuot i p) (hs : LeftInverse s i)
 
 omit [CompleteSpace X] in
 theorem adjust_compact (h : SplitQuot i p) (hs : LeftInverse s i) {L : G →L[ℝ] X}
-    (hR : CompactOperator (R ∘L L - p)) (hB : CompactOperator (B₀ ∘L L - ContinuousLinearMap.id ..)) :
+    (hR : CompactOperator (R ∘L L - p)) (hB : CompactOperator (B₀ ∘L L - ContinuousLinearMap.id
+      ..)) :
     CompactOperator (adjust p s R B₀ ∘L L - ContinuousLinearMap.id ..) := by
   apply ((hR.prod (hB.post s)).post (p.prod s).inverse).congr
   intro x
@@ -556,7 +556,8 @@ theorem SplitComparison.plim_turn (d : SplitComparison i p P Q s B)
   have dup := ddown.map (OperatorPair.tendsto_augment hq hrow)
     tendsto_const_nhds (tendsto_exchange hp hs) d.quasi (ev.mono fun _ ht => ht.quasi)
   unfold turn
-  exact pairOrientationLimit_via_symm hq d.toChange.isFredholm_lift (ev.mono fun _ ht => ht.toChange.isFredholm_lift)
+  exact pairOrientationLimit_via_symm hq d.toChange.isFredholm_lift (ev.mono fun _ ht =>
+    ht.toChange.isFredholm_lift)
     hrow d.upAdm (ev.mono fun _ ht => ht.upAdm) dup
 
 theorem Change.plim_swap (c : Change i p P Q)
@@ -700,4 +701,4 @@ end Yamabe.TorusCap.EulerDegree
 
 end
 
-end OAI
+end ExoticFourSphere

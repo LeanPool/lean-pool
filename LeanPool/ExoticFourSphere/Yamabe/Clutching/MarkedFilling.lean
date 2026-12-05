@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Combined
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FramedBundle.Collar
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.NullHomotopy
 
-namespace OAI
-
 /-!
 # Markings, sectors and filling
 
@@ -25,6 +23,8 @@ strict (`.rot = Q`). Over cap, *both* SO and combined Bundle literally trivial
 (`= 1`). Even there the **tube** frames are nontrivial.
 -/
 
+namespace ExoticFourSphere
+
 @[expose] public section
 
 noncomputable section
@@ -36,7 +36,8 @@ variable {E D X Y : Type}
 
 /-- Expression in cap coordinates of a closed bundle map, given identifications
 `v` and `v'` of the restrictions to `D` with trivial model. -/
-def capGauge (j : D → X) (v v' : D → SpinGaugeGroup) (h : X → SpinGaugeGroup) : D → SpinGaugeGroup :=
+def capGauge (j : D → X) (v v' : D → SpinGaugeGroup) (h : X → SpinGaugeGroup) : D →
+  SpinGaugeGroup :=
   fun d => v' d * h (j d) * (v d)⁻¹
 
 variable [TopologicalSpace E] [Space E] [TopologicalSpace D] [Space D]
@@ -101,7 +102,8 @@ structure GluingData (g : Glue E D X Y) (Q : BundleGluing E D X Y SO4)
 /-! ## Projections -/
 
 variable {g : Glue E D X Y} {Q : BundleGluing E D X Y SO4}
-  {cap : FramedBundle D Y SpinGaugeGroup} {s : FramedBundle E Y SpinGaugeGroup} {B : Bundle X SpinGaugeGroup} {v : D → SpinGaugeGroup}
+  {cap : FramedBundle D Y SpinGaugeGroup} {s : FramedBundle E Y SpinGaugeGroup} {B
+    : Bundle X SpinGaugeGroup} {v : D → SpinGaugeGroup}
   {P : BundleGluing E D X Y SpinGaugeGroup}
 
 theorem FillingBundle.left (h : FillingBundle g Q P) :
@@ -144,4 +146,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

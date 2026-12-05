@@ -7,14 +7,17 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.RegularBands
 
-namespace OAI
+/-!
+# Handles: Trivial Level
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -87,7 +90,8 @@ lemma LevelTrivialization.sorted_trace (h : LevelTrivialization f univ u a I) (i
    ⟨fun x => (h.end_diffeoOn j).localDiffeoAt x trivial, bijOn_univ.mp (h.end_bij j)⟩
  let w := s.toHomeomorph
  have g : (homeomorphTrace w).withCylinder = levelTrace f l.le := by
-    obtain ⟨r, k, m, e⟩ := h.exists_level_trivialization (ContinuousInjection.identity ↥(levelSet f a))
+    obtain ⟨r, k, m, e⟩ := h.exists_level_trivialization (ContinuousInjection.identity
+      ↥(levelSet f a))
        (by rw [range_id]; rfl) l i j
     obtain ⟨d, t⟩ := k.exists_homeomorph (range_eq_univ.symm.mpr m)
     unfold Trace.withCylinder cylinderTrace levelTrace
@@ -98,11 +102,13 @@ lemma LevelTrivialization.sorted_trace (h : LevelTrivialization f univ u a I) (i
     · have c : y.val = u (b, (w.symm y).val) :=
        (congr_arg Subtype.val (w.apply_symm_apply y).symm).trans
        (h.end_eq j (show w.symm y ∈ _ from trivial))
-      exact Subtype.ext (by rw [show d _ = _ from congrFun t _, comp_apply, cylinderSlice, e, affineTime_right]
+      exact Subtype.ext (by rw [show d _ = _ from congrFun t _, comp_apply, cylinderSlice, e,
+        affineTime_right]
                             exact c.symm)
 
  rw [← g]
- exact (SurgeryBatch.of_diffeomorphism (show IsDiffeomorphism ⇑w from s) 1).sorted (by decide) levelSet_height
+ exact (SurgeryBatch.of_diffeomorphism (show IsDiffeomorphism ⇑w from s) 1).sorted (by decide)
+   levelSet_height
 
 theorem sorted_near_regular_level (q : RegularValue f c) :
    ∀ᶠ z in 𝓝 (c,c), SortedLevelTrace f z.1 z.2 := by
@@ -123,4 +129,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

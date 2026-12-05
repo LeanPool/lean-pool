@@ -8,7 +8,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Dirac.Operator
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Trace
 import Mathlib.Tactic.Module
 
-namespace OAI
+/-! ## Clifford algebra -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -30,8 +32,6 @@ variable
   {ς : E →L[ℝ] T →L[ℝ] S}
   {θ : Solder X E}
 variable {g : Gram S} {h : Gram T}
-
-/-! ## Clifford algebra -/
 
 lemma Clifford.polarize (hc : Clifford σ ς) (e f : E) (u : S) :
     ς e (σ f u) + ς f (σ e u) = -((2 * ⟪e, f⟫) • u) := by
@@ -77,7 +77,8 @@ lemma operatorWithin_add_conn (σ : E →L[ℝ] S →L[ℝ] T) (θ : Solder X E)
   rw [← map_add]
   congr 1
   ext e
-  simp only [Bundle.covariantDerivativeWithin, add_apply, flip_apply, Connection.push, comp_apply, Pi.add_apply,
+  simp only [Bundle.covariantDerivativeWithin, add_apply, flip_apply, Connection.push,
+    comp_apply, Pi.add_apply,
     map_add, add_assoc]
 
 end
@@ -164,7 +165,8 @@ lemma operatorWithin_apply [LieGroup K] [CompleteSpace S] (b : OrthonormalBasis 
     (σ : E →L[ℝ] S →L[ℝ] T) (θ : Solder X E) (ρ : K →G (S ≃L[ℝ] S))
     (P A v s x) :
     operatorWithin σ θ ρ P A v s x =
-      ∑ i, σ (b i) ((P.push ρ).covariantDerivativeWithin (Connection.push ρ A) v s x ((θ x).inverse (b i))) :=
+      ∑ i, σ (b i) ((P.push ρ).covariantDerivativeWithin (Connection.push ρ A) v s x ((θ
+        x).inverse (b i))) :=
   contract_apply_sum b _ _ _
 
 end
@@ -226,4 +228,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

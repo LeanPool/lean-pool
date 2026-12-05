@@ -12,8 +12,6 @@ import Mathlib.Analysis.Calculus.SmoothSeries
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
-namespace OAI
-
 /-!
 # The Fourier trace estimate
 
@@ -21,6 +19,8 @@ The squared ratio between target-trace and bulk weights sums to ≤16 on each
 normal line. We apply Cauchy–Schwarz there to evaluate the normal series.
 Differentiate it `m-1` times termwise on each line.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 open Set Filter Yamabe.Sobolev
@@ -74,7 +74,8 @@ private lemma ratio_point (hs : 1 ≤ s) (k : K) (n : ℤ) :
     Real.rpow_le_rpow (by positivity) hk (by linarith)
   simp only [← frequencyWeight_one, pow_two, ← frequencyWeight_add]
   rw [show s - 1 / 2 + (s - 1 / 2) = 1 + (s + s - 2) by ring, frequencyWeight_add, mul_assoc]
-  have e : frequencyWeight (s + s) (prependNormal n k) = frequencyWeight (s + s - 2) (prependNormal n k) * frequencyWeight (1 + 1) (prependNormal n k) := by
+  have e : frequencyWeight (s + s) (prependNormal n k) = frequencyWeight (s
+    + s - 2) (prependNormal n k) * frequencyWeight (1 + 1) (prependNormal n k) := by
     rw [← frequencyWeight_add]
     congr 1
     ring
@@ -129,9 +130,11 @@ private lemma hasSum_energy : HasSum (energy u) (‖u‖ ^ 2) :=
 
 omit [FiniteDimensional ℝ E] in
 private lemma line_bound (hs : 1 ≤ s) (k : K) (t : Finset ℤ) :
-    (frequencyWeight (s - 1 / 2) k * (∑ n ∈ t, ‖u.coef (prependNormal n k)‖)) ^ 2 ≤ 16 * energy u k := by
+    (frequencyWeight (s - 1 / 2) k * (∑ n ∈ t, ‖u.coef (prependNormal n k)‖)) ^ 2 ≤ 16
+      * energy u k := by
   have h := Finset.sum_mul_sq_le_sq_mul_sq t (ratio s k) (wt u k)
-  have e (n) : ratio s k n * wt u k n = frequencyWeight (s - 1 / 2) k * ‖u.coef (prependNormal n k)‖ := by
+  have e (n) : ratio s k n * wt u k n = frequencyWeight (s - 1 / 2) k
+    * ‖u.coef (prependNormal n k)‖ := by
     rw [ratio, wt, ← mul_assoc, div_mul_cancel₀ _ (frequencyWeight_pos ..).ne']
   simp only [e, ← Finset.mul_sum] at h
   exact h.trans (mul_le_mul (sum_ratio hs k t)
@@ -184,8 +187,10 @@ private def traceBase (hs : 1 ≤ s) :
     { toFun u := ⟨_, modeSq_trace u hs⟩
       map_add' x y := by
         ext k
-        change traceCoefficient (x + y).coef 0 k = traceCoefficient x.coef 0 k + traceCoefficient y.coef 0 k
-        rw [traceCoefficient_zero_eq_sum, traceCoefficient_zero_eq_sum, traceCoefficient_zero_eq_sum, Modes.coef_add]
+        change traceCoefficient (x + y).coef 0 k = traceCoefficient x.coef 0 k
+          + traceCoefficient y.coef 0 k
+        rw [traceCoefficient_zero_eq_sum, traceCoefficient_zero_eq_sum,
+          traceCoefficient_zero_eq_sum, Modes.coef_add]
         exact (summable_line x hs k).tsum_add (summable_line y hs k)
       map_smul' c x := by
         ext k
@@ -241,7 +246,8 @@ private lemma wave_der {r : ℝ} (hr : r + 1 ≤ s) (k : K) (n : ℤ) (t : ℝ) 
   have hc := (h.cos.smul_const (u.coef (prependNormal n k))).sub
     (h.sin.smul_const (u.coef (-(prependNormal n k))))
   convert! hc using 1
-  simp only [wave, Modes.coef_derivative, Pi.neg_apply, prependNormal, Fin.cons_zero, neg_neg, Int.cast_neg]
+  simp only [wave, Modes.coef_derivative, Pi.neg_apply, prependNormal, Fin.cons_zero, neg_neg,
+    Int.cast_neg]
   module
 
 private lemma row_der {r : ℝ} (hr : r + 1 ≤ s) (hr' : 1 ≤ r) (k : K) (t : ℝ) :
@@ -262,7 +268,8 @@ public theorem hasDerivAt_row (hm : 2 ≤ m) (u : Bulk m E) (k : Fin 3 → ℤ)
   rw [e]
   exact row_der u h le_rfl k t
 
-public theorem traceCoefficient_der_normal (hi : i + 1 < m) (u : Bulk m E) {s : ℝ} (hs : s + 1 ≤ m) :
+public theorem traceCoefficient_der_normal (hi : i + 1 < m) (u : Bulk m E) {s : ℝ} (hs : s + 1
+  ≤ m) :
     traceCoefficient (Modes.derivative hs 0 u).coef i = traceCoefficient u.coef (i + 1) := by
   funext k
   have e : deriv (row u.coef k) = row (Modes.derivative hs 0 u).coef k := funext fun t =>
@@ -335,7 +342,8 @@ public theorem traceCoefficient_map (hi : i < m) (u : Bulk m E) (L : E →L[ℝ]
   induction i generalizing m with
   | zero =>
     have hm : (1 : ℝ) ≤ m := by exact_mod_cast hi
-    rw [traceCoefficient_zero_eq_sum, traceCoefficient_zero_eq_sum, Modes.coef_map, L.map_tsum (summable_line u hm k)]
+    rw [traceCoefficient_zero_eq_sum, traceCoefficient_zero_eq_sum, Modes.coef_map,
+      L.map_tsum (summable_line u hm k)]
   | succ i ih =>
     cases m with
     | zero => omega
@@ -368,7 +376,8 @@ private lemma cas_ux (n : ℤ) (k : K) (t : ℝ) (y : T) :
       Real.cos (2 * π * (n : ℝ) * t) * cas k y +
       Real.sin (2 * π * (n : ℝ) * t) * cas (-k) y := by
   obtain ⟨z, rfl⟩ := torusQuotient_surjective y
-  have hz : prependNormal (t : UnitAddCircle) (torusQuotient z) = torusQuotient (prependNormal t z) := by
+  have hz : prependNormal (t : UnitAddCircle) (torusQuotient z) = torusQuotient (prependNormal t
+    z) := by
     ext j
     cases j using Fin.cases <;> simp [prependNormal, torusQuotient]
   rw [hz, cas_twrap, cas_twrap, cas_twrap, Fin.sum_univ_succ]
@@ -452,8 +461,10 @@ private lemma slice_eval (t : ℝ) (y : T) :
 end
 
 public theorem row_eq_hartleyCoefficient (hm : 3 ≤ m) (u : Bulk m E) (k : Fin 3 → ℤ) (t : ℝ) :
-    row u.coef k t = hartleyCoefficient (fun y => u.eval (prependNormal ((t : ℝ) : UnitAddCircle) y)) k := by
-  rw [show (fun y => u.eval (prependNormal (t : UnitAddCircle) y)) = _ from funext (slice_eval hm u t),
+    row u.coef k t = hartleyCoefficient (fun y => u.eval (prependNormal ((t : ℝ)
+      : UnitAddCircle) y)) k := by
+  rw [show (fun y => u.eval (prependNormal (t : UnitAddCircle) y))
+    = _ from funext (slice_eval hm u t),
     hartleyCoefficient_synthesize (summable_row hm u t)]
 
 public theorem eval_traceL_zero (hm : 3 ≤ m) (u : Bulk m E) (y : UnitAddTorus (Fin 3)) :
@@ -467,7 +478,8 @@ public theorem iteratedDerivWithin_hartleyCoefficient (hm : 3 ≤ m) (hi : i < m
     (f : ℝ → UnitAddTorus (Fin 3) → E)
     (hf : ∀ᶠ t in 𝓝[s] (0 : ℝ), ∀ y, f t y = u.eval (prependNormal ((t : ℝ) : UnitAddCircle) y))
     (k : Fin 3 → ℤ) :
-    iteratedDerivWithin i (fun t => hartleyCoefficient (f t) k) s 0 = traceCoefficient u.coef i k := by
+    iteratedDerivWithin i (fun t => hartleyCoefficient (f t) k) s 0
+      = traceCoefficient u.coef i k := by
   have he : (fun t => hartleyCoefficient (f t) k) =ᶠ[𝓝[s] 0] row u.coef k := by
     filter_upwards [hf] with t ht
     rw [row_eq_hartleyCoefficient hm, funext ht]
@@ -523,17 +535,19 @@ public theorem synthesize_traceCoefficient (u : Bulk m E) (hu : RapidDecay u.coe
 public theorem traceCoefficient_eq_hartleyCoefficient (u : Bulk m E) (hu : RapidDecay u.coef)
     (i : ℕ) :
     traceCoefficient u.coef i =
-      hartleyCoefficient (fun y => iteratedDeriv i (fun t : ℝ => u.eval (prependNormal ((t : ℝ) : UnitAddCircle) y)) 0) := by
-  rw [← show synthesize (traceCoefficient u.coef i) = _ from funext (synthesize_traceCoefficient u hu i)]
+      hartleyCoefficient (fun y => iteratedDeriv i (fun t : ℝ => u.eval (prependNormal ((t : ℝ)
+        : UnitAddCircle) y)) 0) := by
+  rw [← show synthesize (traceCoefficient u.coef i) = _ from funext (synthesize_traceCoefficient
+    u hu i)]
   let v : Modes (Fin 3) E 3 := ⟨_, Rapid.traceCoefficient_mem hu i _⟩
   exact (v.hartleyCoefficient_eval (by norm_num)).symm
 
 end Yamabe.Boundary.TorusJet.JetVanishing
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 open Set Filter Yamabe.Sobolev
@@ -574,7 +588,8 @@ theorem traceCoefficient_map (hi : i < m) (u : Bulk m E) (L : E →L[ℝ] F) (k 
   JetVanishing.traceCoefficient_map hi u L k
 
 theorem row_eq_hartleyCoefficient (hm : 3 ≤ m) (u : Bulk m E) (k : Fin 3 → ℤ) (t : ℝ) :
-    row u.coef k t = hartleyCoefficient (fun y => u.eval (prependNormal ((t : ℝ) : UnitAddCircle) y)) k :=
+    row u.coef k t = hartleyCoefficient (fun y => u.eval (prependNormal ((t : ℝ)
+      : UnitAddCircle) y)) k :=
   JetVanishing.row_eq_hartleyCoefficient hm u k t
 
 theorem eval_traceL_zero (hm : 3 ≤ m) (u : Bulk m E) (y : UnitAddTorus (Fin 3)) :
@@ -599,7 +614,8 @@ theorem RapidDecay.traceCoefficient_mem {u : (Fin 4 → ℤ) → E} (hu : RapidD
 
 theorem traceCoefficient_eq_hartleyCoefficient (u : Bulk m E) (hu : RapidDecay u.coef) (i : ℕ) :
     traceCoefficient u.coef i =
-      hartleyCoefficient (fun y => iteratedDeriv i (fun t : ℝ => u.eval (prependNormal ((t : ℝ) : UnitAddCircle) y)) 0) :=
+      hartleyCoefficient (fun y => iteratedDeriv i (fun t : ℝ => u.eval (prependNormal ((t : ℝ)
+        : UnitAddCircle) y)) 0) :=
   JetVanishing.traceCoefficient_eq_hartleyCoefficient u hu i
 
 theorem synthesize_traceCoefficient (u : Bulk m E) (hu : RapidDecay u.coef)
@@ -612,4 +628,4 @@ end Yamabe.Boundary.TorusJet
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -13,8 +13,6 @@ import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 import Mathlib.Analysis.Convex.Contractible
 
-namespace OAI
-
 /-!
 # Sphere product formula
 
@@ -24,6 +22,8 @@ The induction works best with:
 - thick spheres B, so that the overlap itself qualifies at lower n;
 - spaces presented as products X ≃ B × F with a specified projection p.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Continuation.RationalCohomology.LoopCohomology
 
@@ -53,7 +53,8 @@ private abbrev Rn (k : ℕ) := EuclideanSpace ℝ (Fin k)
 private theorem sphere_nonempty : Nonempty (sphereEucl n) :=
   ⟨⟨EuclideanSpace.single 0 (1 : ℝ), by simp⟩⟩
 
-public theorem SphereThickening.of_homeo (e : Nonempty (X ≃ₜ sphereEucl n)) : SphereThickening n X :=
+public theorem SphereThickening.of_homeo (e : Nonempty (X ≃ₜ sphereEucl n))
+  : SphereThickening n X :=
   ⟨Unit, inferInstance, inferInstance, ⟨e.some.trans (Homeomorph.prodUnique _ _).symm⟩⟩
 
 public theorem SphereThickening.nonempty (h : SphereThickening n X) : Nonempty X := by
@@ -110,7 +111,8 @@ public theorem SphereThickening.cover_succ (h : SphereThickening (n+1) X) :
     ∃ u v : Set X, IsOpen u ∧ IsOpen v ∧ u ∪ v = univ ∧
       ContractibleSpace u ∧ ContractibleSpace v ∧ SphereThickening n ↥(u ∩ v) := by
   obtain ⟨u, v, hu, hv, huv, cu, cv, D, _, _, ⟨e⟩⟩ := cover_sphereThickening h
-  have : ContractibleSpace (Ioi (0 : ℝ)) := (convex_Ioi _).contractibleSpace ⟨1, mem_Ioi.mpr zero_lt_one⟩
+  have : ContractibleSpace (Ioi (0 : ℝ)) := (convex_Ioi _).contractibleSpace ⟨1,
+    mem_Ioi.mpr zero_lt_one⟩
   exact ⟨u, v, hu, hv, huv, cu, cv, (Ioi (0 : ℝ)) × D, inferInstance, inferInstance,
     ⟨(e.trans ((homeomorphUnitSphereProd _).prodCongr (.refl D))).trans (.prodAssoc ..)⟩⟩
 
@@ -144,11 +146,13 @@ private theorem SphereBasis.inj (h : SphereBasis n p s) : Function.Injective (H.
 
 public theorem SphereBasis.span_on (h : SphereBasis n p s) {k : ℤ} {x : H X}
     (hx : (cochainComplex X).ClassHasDegree k x) :
-    ∃ a b, (cochainComplex F).ClassHasDegree k a ∧ (cochainComplex F).ClassHasDegree (k-n) b ∧ H.pull p a + s * H.pull p b = x := by
+    ∃ a b, (cochainComplex F).ClassHasDegree k a ∧ (cochainComplex F).ClassHasDegree (k-n) b ∧
+      H.pull p a + s * H.pull p b = x := by
   obtain ⟨a, b, rfl⟩ := h.span x
   have m := H.π_π_mul n (k-n) s (H.pull p b)
   rw [add_sub_cancel, h.deg.eq] at m
-  refine ⟨_, _, (cochainComplex F).classHasDegree_π k a, (cochainComplex F).classHasDegree_π (k-n) b, Eq.trans ?_ hx.eq⟩
+  refine ⟨_, _, (cochainComplex F).classHasDegree_π k a, (cochainComplex F).classHasDegree_π
+    (k-n) b, Eq.trans ?_ hx.eq⟩
   rw [map_add, m, H.π_pull, H.π_pull]
 
 private theorem trivial_empty [IsEmpty X] : Subsingleton (H X) := by
@@ -329,4 +333,4 @@ public theorem sphere (hi : HomotopyInvariant) (hn : 0 < n) (h : Nonempty (X ≃
 
 end Yamabe.Continuation.RationalCohomology.LoopCohomology
 
-end OAI
+end ExoticFourSphere

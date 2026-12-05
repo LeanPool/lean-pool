@@ -15,9 +15,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusBasic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 import LeanPool.ExoticFourSphere.Yamabe.Boundary.JetLemmas
 
-namespace OAI
-
 /-! Linear operations on normal jets: proofs. -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Boundary.Jet
 open Manifolds Sobolev Filter TorusJet NormalDerivatives
@@ -31,7 +31,8 @@ variable {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
 private theorem coeff_eq_tr {a : Modes (Fin 4) E m}
     (h : f =ᶠ[nb s] a.eval ∘ periodize) (hi : i < m) :
     coeff s f i = traceCoefficient a.coef i := by
-  exact funext (iteratedDerivWithin_hartleyCoefficient (three_le m) hi a (uniqueDiffOn_times s) (zero_mem_times s)
+  exact funext (iteratedDerivWithin_hartleyCoefficient (three_le m) hi a (uniqueDiffOn_times s)
+    (zero_mem_times s)
     (fun t y => f (t,y)) (eventually_nb.mp h))
 
 private theorem coeff_eq {a : Modes (Fin 4) E m}
@@ -51,7 +52,8 @@ public theorem SobolevGerm.lower (hf : SobolevGerm m s f) {m' : ℕ} [HighOrder 
   rw [Modes.eval_lower]
   exact ha
 
-public theorem SobolevGerm.synthesize_coeff_zero (hf : SobolevGerm m s f) (y : UnitAddTorus (Fin 3)) :
+public theorem SobolevGerm.synthesize_coeff_zero (hf : SobolevGerm m s f) (y
+  : UnitAddTorus (Fin 3)) :
     synthesize (coeff s f 0) y = f (0,y) := by
   obtain ⟨a, ha⟩ := hf
   rw [coeff_eq ha (by have := high_order m; omega)]
@@ -90,7 +92,8 @@ public theorem SobolevGerm.add (hf : SobolevGerm m s f) (hg : SobolevGerm m s g)
   obtain ⟨b, hb⟩ := hg
   exact ⟨a+b, represents_add ha hb⟩
 
-public theorem SobolevGerm.coeff_add (hf : SobolevGerm m s f) (hg : SobolevGerm m s g) (hi : i < m) :
+public theorem SobolevGerm.coeff_add (hf : SobolevGerm m s f) (hg : SobolevGerm m s g) (hi : i
+  < m) :
     coeff s (fun z => f z + g z) i = coeff s f i + coeff s g i := by
   obtain ⟨a, ha⟩ := hf
   obtain ⟨b, hb⟩ := hg
@@ -146,7 +149,8 @@ private lemma diff_eval_apply (a : Bulk (m+1) E) (x : UnitAddTorus (Fin 4)) (w :
 private lemma diff_eval_periodize (a : Bulk (m+1) E) {z : TorusCylinder} (hz : z ∈ slab s)
     (r : ℝ) (v : Fin 3 → ℝ) :
     diffWithin (a.eval ∘ periodize) (slab s) z (r,v) =
-      (∑ j, (@Fin.cons 3 (fun _ => ℝ) r v j) • Modes.derivative (step m) j a).eval (periodize z) := by
+      (∑ j, (@Fin.cons 3 (fun _ => ℝ) r v j) • Modes.derivative (step m) j a).eval (periodize z)
+        := by
   have hc : SmoothAt 1 periodize z := (smooth_periodize.of_le le_top) z
   have ha : SmoothAt 1 a.eval (periodize z) := smooth_eval a _
   rw [diffWithin_eq_diff hz (ud_slab s) (ha.comp hc), diff_comp ha hc,
@@ -198,9 +202,9 @@ public theorem SobolevGerm.coeff_dt (hf : SobolevGerm (m+1) s f) (v : Fin 3 → 
 
 end Yamabe.Boundary.Jet
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Linear operations on normal jets. -/
 
@@ -225,4 +229,4 @@ end
 
 end Yamabe.Boundary.Jet
 
-end OAI
+end ExoticFourSphere

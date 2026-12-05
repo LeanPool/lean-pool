@@ -8,13 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.BootstrapConstants
 import Mathlib.Tactic.LinearCombination
 
-namespace OAI
-
 /-!
 # Applying the scalar bootstrap with charge accounting
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -43,7 +41,8 @@ private theorem Balance.add (ha : a.Balance) (hb : b.Balance) : (a + b).Balance 
 private theorem sum_target : (∑ i, target i) = -3 := by
   norm_num [Fintype.sum_option, Fin.sum_univ_succ]
 
-private theorem surplus_b (a : ChargeTerms) : a.surplus (some 1) = a.cw (some 1) - volumeTarget := by
+private theorem surplus_b (a : ChargeTerms) : a.surplus (some 1) = a.cw (some 1) - volumeTarget
+  := by
   rw [surplus, target_some]; ring
 
 private theorem sum_surplus (a : ChargeTerms) :
@@ -124,4 +123,4 @@ end Yamabe.Localization.Energy.Bootstrap
 
 end
 
-end OAI
+end ExoticFourSphere

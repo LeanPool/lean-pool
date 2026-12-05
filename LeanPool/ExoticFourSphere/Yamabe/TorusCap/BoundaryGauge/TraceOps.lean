@@ -13,8 +13,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Product
 import LeanPool.ExoticFourSphere.Yamabe.Sobolev.SobolevEmbedding
 import LeanPool.ExoticFourSphere.Yamabe.Sobolev.CompactEmbedding
 
-namespace OAI
-
 /-!
 # Trace operations for the boundary action
 
@@ -23,6 +21,7 @@ namespace OAI
 * differentiation of paths of traces
 -/
 
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -97,7 +96,8 @@ private theorem toTr_apply (B : E →L[ℝ] F →L[ℝ] G) (L : G →L[ℝ] Tang
   change TangentialTrace.mapFrom L (prod B (f u) (g v)) y = _
   rw [TangentialTrace.mapFrom_apply, eval_prod]
 
-def lin : FieldOrderTrace (TangentialFiber →L[ℝ] TangentialFiber) →L[ℝ] TangentialTrace →L[ℝ] TangentialTrace :=
+def lin : FieldOrderTrace (TangentialFiber →L[ℝ] TangentialFiber) →L[ℝ] TangentialTrace →L[ℝ]
+  TangentialTrace :=
   toTangentialTrace (.id ℝ _) (.id ℝ _) (.id ℝ _) TangentialTrace.coeTrace.toContinuousLinearMap
 
 theorem lin_apply (U) (v) (y) :
@@ -154,7 +154,8 @@ theorem velocity_mat (M : GaugeAlgebra →L[ℝ] R)
     M ((w y).connection i) =
       -(sliceDerivative i X y + (M ((u y).connection i) * X y - X y * M ((u y).connection i))) := by
   have hl : HasDerivAt (fun s => M ((F s y).connection i)) (M ((w y).connection i)) 0 := by
-    simpa [Function.comp_def] using (M ∘L TangentialFiber.connectionComponent i ∘L TangentialTrace.eval y).hasFDerivAt.comp_hasDerivAt 0 hw
+    simpa [Function.comp_def] using (M ∘L TangentialFiber.connectionComponent i ∘L
+      TangentialTrace.eval y).hasFDerivAt.comp_hasDerivAt 0 hw
   have h1 := hl.mul (hd y)
   simp only [Pi.mul_def, hu, hU, mul_one, ha] at h1
   have he := h1.unique (((hd y).mul_const _).sub (interchange h hd i y))
@@ -166,7 +167,8 @@ theorem velocity_spin {F : ℝ → TangentialTrace} {w : TangentialTrace} (hw : 
     (v) (h : ∀ s, (F s y).spinor = Q s v) :
     (w y).spinor = X v := by
   have h1 := (TangentialFiber.vL ∘L TangentialTrace.eval y).hasFDerivAt.comp_hasDerivAt 0 hw
-  simp only [Function.comp_def, ContinuousLinearMap.comp_apply, TangentialTrace.eval_apply, TangentialFiber.vL_apply, h] at h1
+  simp only [Function.comp_def, ContinuousLinearMap.comp_apply, TangentialTrace.eval_apply,
+    TangentialFiber.vL_apply, h] at h1
   exact h1.unique (by simpa using hd.clm_apply (hasDerivAt_const 0 v))
 
 end TraceOps
@@ -176,4 +178,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

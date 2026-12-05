@@ -7,14 +7,14 @@ module
 
 public import LeanPool.ExoticFourSphere.GeometricTopology.BallPair.Basic
 
-namespace OAI
+/-! Finite collections of cubical cells represented by bits. Union, intersection and products
+preserve the representation. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Finite collections of cubical cells represented by bits. Union, intersection and products preserve the representation. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace GeometricTopology.CubicalShelling
 
@@ -52,7 +52,7 @@ def productBits (r u a : ℕ) : ℕ → ℕ → ℕ
 | 0, _ => 0
 | n+1, b => ((if b.testBit 0 then a%u else 0) ||| (productBits r u a n (b >>> 1)) <<< r)
 
-lemma testBit_productBits {i j r n a b : ℕ} (m : i<r) (h : j<n) :
+lemma testBit_productBits {i j r n a b : ℕ} (m : i < r) (h : j < n) :
  (productBits r (2^r) a n b).testBit (i + r*j) = (a.testBit i && b.testBit j) := by
  induction n generalizing j b with
  | zero => omega
@@ -77,7 +77,8 @@ def prod (p : EncodedSet X) (q : EncodedSet Y) : EncodedSet (X×Y) where
  bits := productBits (size X) (2^size X) p.bits (size Y) q.bits
  mem_iff x := by
     change _ ↔ x ∈ carrier ×ˢ carrier ∧ (productBits ..).testBit (pos x.1+size X*pos x.2)
-    rw [testBit_productBits (legal _) (legal _), mem_prod, p.mem_iff, q.mem_iff, mem_prod, Bool.and_eq_true]
+    rw [testBit_productBits (legal _) (legal _), mem_prod, p.mem_iff, q.mem_iff, mem_prod,
+      Bool.and_eq_true]
     tauto
 
 def union (p q : EncodedSet X) : EncodedSet X where
@@ -130,7 +131,8 @@ def positiveEnd : EncodedSet ℝ := ⟨{1}, 4, by
 
 def unitSegment : EncodedSet ℝ := ⟨Icc (-1) 1, 7, by
  intro x
- change x ∈ Icc (-1) 1 ↔ x ∈ Icc (-1) 1 ∧ Nat.testBit 7 (if x = -1 then 0 else if x = 1 then 2 else 1) = true
+ change x ∈ Icc (-1) 1 ↔ x ∈ Icc (-1) 1 ∧ Nat.testBit 7 (if x = -1 then 0 else if x
+   = 1 then 2 else 1) = true
  exact (and_iff_left (by split_ifs<;>decide : Nat.testBit 7 _ = true)).symm⟩
 
 end GeometricTopology.CubicalShelling
@@ -139,4 +141,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

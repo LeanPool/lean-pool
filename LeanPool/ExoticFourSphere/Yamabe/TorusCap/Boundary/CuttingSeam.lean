@@ -8,8 +8,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.CuttingWindow
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.CuttingComparison
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.RegularAction
 
-namespace OAI
-
 /-!
 # The seam between two pieces
 
@@ -19,7 +17,7 @@ plus bare restriction maps. The conclusion allows also cutting the closed
 gauge group (provided keeping gauges having connected trace).
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -138,9 +136,11 @@ theorem residuals (y : (i.prod i').EquationSpace) :
     rw [d_coef, Modes.coef_zero, sub_eq_zero] at eq
     exact eq
 
-theorem r_velocity (x : (i.prod i').Configurations) (ξ : Lie (i.prod i').GaugeGroup) (k : Fin (M+1)) :
+theorem r_velocity (x : (i.prod i').Configurations) (ξ : Lie (i.prod i').GaugeGroup) (k
+  : Fin (M+1)) :
     (a.r b).contLinear ((i.prod i').action.velocity x ξ) k =
-      (a.normalJet k).contLinear (i.action.velocity x.1 ξ.1) - (b.normalJet k).contLinear (i'.action.velocity x.2 ξ.2) := by
+      (a.normalJet k).contLinear (i.action.velocity x.1 ξ.1) - (b.normalJet k).contLinear
+        (i'.action.velocity x.2 ξ.2) := by
   change (a.r b).contLinear ((i.action.external i'.action).velocity x ξ) k = _
   rw [AffineAction.external_velocity]
   rfl
@@ -189,19 +189,22 @@ theorem advance (x : (i.prod i').Configurations) (k : Fin M)
     cases l using Fin.cases with
     | zero => rw [a.τ_zero b f, hq, map_zero]; rfl
     | succ j => exact ht j hl
-  have hm : Jet.MatchingJets (M+1) (k.val+1) a.side (a.fieldsOnCollar x.1) b.side (b.fieldsOnCollar x.2) := by
+  have hm : Jet.MatchingJets (M+1) (k.val+1) a.side (a.fieldsOnCollar x.1) b.side
+    (b.fieldsOnCollar x.2) := by
     refine ⟨ha.field_regular _, hb.field_regular _, by omega, fun l hl => ?_⟩
     have hlm : l < M+1 := by omega
     rw [← ha.field_jet_coeff _ _ hlm, ← hb.field_jet_coeff _ _ hlm]
     exact congrArg Modes.coef ((a.xj_eq b x ⟨l, hlm⟩).2
       ⟨congrFun hr _, van _ (Nat.le_of_lt_succ hl)⟩)
   apply Modes.coef_injective
-  rw [d_coef, t, τ_apply, Modes.coef_sub, ha.output_jet_coeff _ _ k.isLt, hb.output_jet_coeff _ _ k.isLt,
+  rw [d_coef, t, τ_apply, Modes.coef_sub, ha.output_jet_coeff _ _ k.isLt,
+    hb.output_jet_coeff _ _ k.isLt,
     ha.coefT _ _ k.succ.isLt, hb.coefT _ _ k.succ.isLt]
   exact funext fun u => (ha.evolution _).jump (hb.evolution _) k.isLt hm u
 
 theorem normal (x : (i.prod i').Configurations) :
-    a.r b x = 0 ↔ Jet.MatchingJets (M+1) (M+1) a.side (a.normalField x.1) b.side (b.normalField x.2) := by
+    a.r b x = 0 ↔ Jet.MatchingJets (M+1) (M+1) a.side (a.normalField x.1) b.side (b.normalField
+      x.2) := by
   constructor
   · intro h
     refine ⟨ha.regN _, hb.regN _, le_rfl, fun k hk => ?_⟩
@@ -216,7 +219,8 @@ theorem normal (x : (i.prod i').Configurations) :
     exact h.agrees k k.isLt
 
 theorem matrix (g : (i.prod i').GaugeGroup) :
-    a.gaugeMatch b g ↔ Jet.MatchingJets (M+2) (M+2) a.side (a.gaugesOnCollar g.1) b.side (b.gaugesOnCollar g.2) := by
+    a.gaugeMatch b g ↔ Jet.MatchingJets (M+2) (M+2) a.side (a.gaugesOnCollar g.1) b.side
+      (b.gaugesOnCollar g.2) := by
   constructor
   · intro h
     refine ⟨ha.gauge_regular _, hb.gauge_regular _, le_rfl, fun k hk => ?_⟩
@@ -248,10 +252,12 @@ theorem liftL (x : (i.prod i').Configurations) (ξ : Lie (i.prod i').GaugeGroup)
     (diag : i.gaugeTrace.dLie ξ.1 = i'.gaugeTrace.dLie ξ.2)
     (hx : a.r b x = 0) (hv : (a.r b).contLinear ((i.prod i').action.velocity x ξ) = 0) :
     a.lieMatch b ξ := by
-  have ht : coeff a.side (a.lieFieldsOnCollar ξ.1) 0 = coeff b.side (b.lieFieldsOnCollar ξ.2) 0 := by
+  have ht : coeff a.side (a.lieFieldsOnCollar ξ.1) 0 = coeff b.side (b.lieFieldsOnCollar ξ.2) 0
+    := by
     rw [← ha.lie_jet_coeff _ _ (Nat.succ_pos _), ← hb.lie_jet_coeff _ _ (Nat.succ_pos _),
       ha.lie_trace, hb.lie_trace, diag]
-  have hw : Jet.MatchingJets (M+1) (M+1) a.side (a.normalVariation x.1 ξ.1) b.side (b.normalVariation x.2 ξ.2) := by
+  have hw : Jet.MatchingJets (M+1) (M+1) a.side (a.normalVariation x.1 ξ.1) b.side
+    (b.normalVariation x.2 ξ.2) := by
     refine ⟨ha.regV .., hb.regV .., le_rfl, fun k hk => ?_⟩
     rw [← ha.coefV _ _ _ hk, ← hb.coefV _ _ _ hk]
     have h := congrFun hv ⟨k, hk⟩
@@ -283,7 +289,9 @@ theorem adjustPair (b : JetTraces i') (k : Fin (M+1)) (e : NormalTrace k) :
 end TraceConditions
 
 variable (c : InteriorProblem p)
-  (cfg : c.Configurations →ᴬ[ℝ] (i.prod i').Configurations) (tgt : c.EquationSpace →L[ℝ] (i.prod i').EquationSpace) (gau : c.GaugeGroup →G (i.prod i').GaugeGroup)
+  (cfg : c.Configurations →ᴬ[ℝ] (i.prod i').Configurations) (tgt
+    : c.EquationSpace →L[ℝ] (i.prod i').EquationSpace) (gau : c.GaugeGroup →G (i.prod
+    i').GaugeGroup)
 
 /-- The restriction maps splice together the windows: they preserve
 the gauge problem data and have image exactly given by matching jets. -/
@@ -354,4 +362,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

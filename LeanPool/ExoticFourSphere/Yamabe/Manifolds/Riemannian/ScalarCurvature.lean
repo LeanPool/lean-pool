@@ -18,11 +18,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.LowDegree
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Bundle
 
-namespace OAI
-
 /-!
 # Riemann tensor and scalar curvature
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -32,7 +32,6 @@ namespace Yamabe.Manifolds
 open Filter Set Topology
 open scoped Yamabe.NormedInstances
 
-set_option autoImplicit false
 
 variable {X : Type*} [TopologicalSpace X] [Space X]
   {E : Type*} [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -55,12 +54,14 @@ lemma curvatureWithin_congr (hx : x ∈ s) (hst : s =ᶠ[𝓝 x] r)
       (eventually_eventually_nhds.2 hst).filter_mono nhdsWithin_le_nhds,
       eventually_eventually_nhdsWithin.2 he] with y hy hst' he'
     exact leviCivitaWithin_congr hy hst' he'
-  rw [curvatureWithin, curvatureWithin, Bundle.curvatureWithin_congr hx h, Bundle.curvatureWithin_congr_set hst]
+  rw [curvatureWithin, curvatureWithin, Bundle.curvatureWithin_congr hx h,
+    Bundle.curvatureWithin_congr_set hst]
 
 lemma scalarWithin_congr (hx : x ∈ s) (hst : s =ᶠ[𝓝 x] r)
     (he : g =ᶠ[𝓝[s] x] g') :
     g.scalarWithin s x = g'.scalarWithin r x := by
-  rw [scalarWithin, scalarWithin, ricciWithin, ricciWithin, curvatureWithin_congr hx hst he, he.eq_of_nhdsWithin hx]
+  rw [scalarWithin, scalarWithin, ricciWithin, ricciWithin, curvatureWithin_congr hx hst he,
+    he.eq_of_nhdsWithin hx]
 
 lemma curvatureWithin_mono (hx : x ∈ r) (hr : UniqueDiffOnLeaves r) (hs : UniqueDiffOnLeaves s)
     (hrs : s ∈ 𝓝[r] x) (hg : g.SmoothMetricWithin 2 s x) :
@@ -71,15 +72,18 @@ lemma curvatureWithin_mono (hx : x ∈ r) (hr : UniqueDiffOnLeaves r) (hs : Uniq
       eventually_eventually_nhdsWithin.2 (show ∀ᶠ y in 𝓝[r] x, y ∈ s from hrs),
       hg.eventually_smoothMetricWithin.filter_mono (nhdsWithin_le_of_mem hrs)] with y hy hrs' hg'
     exact leviCivitaWithin_mono hy hr hs hrs' (hg'.of_le (by decide))
-  rw [curvatureWithin, curvatureWithin, Bundle.curvatureWithin_congr hx h, Bundle.curvatureWithin_mono_of_mem_nhdsWithin
-    hx hr hs hrs (regular_tangentBundle X).regularWithin (hg.smoothConnectionWithin_leviCivitaWithin 1 hx' hs)]
+  rw [curvatureWithin, curvatureWithin, Bundle.curvatureWithin_congr hx h,
+    Bundle.curvatureWithin_mono_of_mem_nhdsWithin
+    hx hr hs hrs (regular_tangentBundle X).regularWithin
+      (hg.smoothConnectionWithin_leviCivitaWithin 1 hx' hs)]
 
 lemma scalarWithin_mono (hx : x ∈ r) (hr : UniqueDiffOnLeaves r) (hs : UniqueDiffOnLeaves s)
     (hrs : s ∈ 𝓝[r] x) (hg : g.SmoothMetricWithin 2 s x) :
     g.scalarWithin r x = g.scalarWithin s x := by
   rw [scalarWithin, scalarWithin, ricciWithin, ricciWithin, curvatureWithin_mono hx hr hs hrs hg]
 
-lemma curvatureWithin_smul (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hg : g.SmoothMetricWithin 2 s x)
+lemma curvatureWithin_smul (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hg
+  : g.SmoothMetricWithin 2 s x)
     {c : ℝ} (hc : 0 < c) :
     curvatureWithin (c • g) s x = g.curvatureWithin s x := by
   have h : leviCivitaWithin (c • g) s =ᶠ[𝓝[s] x] g.leviCivitaWithin s := by
@@ -107,8 +111,10 @@ lemma curvatureWithin_parallel {h : Riemannian Y}
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (ht : UniqueDiffOnLeaves t)
     (hf : SmoothWithin 3 f s x) (hm : ∀ᶠ y in 𝓝[s] x, f y ∈ t)
     (hg : g.SmoothMetricWithin 2 s x) (hh : h.SmoothMetricWithin 2 t (f x))
-    (hp : ∀ᶠ y in 𝓝[s] x, ((tangentBundle X).hom ((tangentBundle Y).pull f)).covariantDerivativeWithin
-      ((g.leviCivitaWithin s).hom (Connection.pullWithin f s (h.leviCivitaWithin t))) (diffWithin f s) s y = 0)
+    (hp : ∀ᶠ y in 𝓝[s] x, ((tangentBundle X).hom ((tangentBundle Y).pull
+      f)).covariantDerivativeWithin
+      ((g.leviCivitaWithin s).hom (Connection.pullWithin f s (h.leviCivitaWithin t)))
+        (diffWithin f s) s y = 0)
     (u v w : E) :
     diffWithin f s x (g.curvatureWithin s x u v w) =
       h.curvatureWithin t (f x) (diffWithin f s x u)
@@ -116,10 +122,12 @@ lemma curvatureWithin_parallel {h : Riemannian Y}
   have hf₂ := hf.of_le (show 2 ≤ (3 : ℕ∞) by decide)
   have hh' := hh.smoothConnectionWithin_leviCivitaWithin 1 (hm.self_of_nhdsWithin hx) ht
   rw [curvatureWithin_apply, curvatureWithin_apply, ← Bundle.curvatureWithin_parallel hx hs
-    (regular_tangentBundle X).regularWithin ((regular_tangentBundle Y).regularWithin.pull' hf₂ hm) (hg.smoothConnectionWithin_leviCivitaWithin 1 hx hs)
+    (regular_tangentBundle X).regularWithin ((regular_tangentBundle Y).regularWithin.pull' hf₂
+      hm) (hg.smoothConnectionWithin_leviCivitaWithin 1 hx hs)
     (hh'.pullWithin' hx hs ht hf₂ hm (regular_tangentBundle Y).regularWithin)
     (hf.smoothSectionWithin_diffWithin le_rfl hx hs) hp,
-    Bundle.curvatureWithin_pullWithin' hx hs ht hf₂ hm (regular_tangentBundle Y).regularWithin hh', pullFormWithin, Alternating.pull_apply]
+    Bundle.curvatureWithin_pullWithin' hx hs ht hf₂ hm (regular_tangentBundle Y).regularWithin
+      hh', pullFormWithin, Alternating.pull_apply]
   have e : (fun i => diffWithin f s x (![u,v] i)) =
       ![diffWithin f s x u, diffWithin f s x v] := by
     ext i; fin_cases i <;> rfl
@@ -133,7 +141,8 @@ lemma curvatureWithin_pullWithin {h : Riemannian Y}
     diffWithin f s x ((h.pullWithin f s).curvatureWithin s x u v w) =
       h.curvatureWithin t (f x) (diffWithin f s x u)
         (diffWithin f s x v) (diffWithin f s x w) := by
-  refine curvatureWithin_parallel hx hs ht hf hm (hh.pullWithin hx hs hf hm hi.injective) hh ?_ u v w
+  refine curvatureWithin_parallel hx hs ht hf hm (hh.pullWithin hx hs hf hm hi.injective) hh ?_
+    u v w
   have htend : Tendsto f (𝓝[s] x) (𝓝[t] (f x)) :=
     tendsto_nhdsWithin_iff.mpr ⟨hf.continuousWithinAt, hm⟩
   filter_upwards [eventually_mem_nhdsWithin, hf.eventually,
@@ -158,18 +167,21 @@ namespace Bundle.SmoothFiberMetricWithin
 
 variable [RegularModel X ⊤] {g : Riemannian X}
 
-lemma curvatureWithin_skew (hg : g.SmoothMetricWithin 2 s x) (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
+lemma curvatureWithin_skew (hg : g.SmoothMetricWithin 2 s x) (hx : x ∈ s) (hs
+  : UniqueDiffOnLeaves s)
     (u v w z : E) :
     g x (g.curvatureWithin s x u v w) z = -g x w (g.curvatureWithin s x u v z) := by
   rw [Riemannian.curvatureWithin_apply, eq_neg_iff_add_eq_zero]
-  refine curvatureWithin_metric hx hs (regular_tangentBundle X).regularWithin (hg.smoothConnectionWithin_leviCivitaWithin 1 hx hs) hg.smoothSectionWithin ?_ _ _ _
+  refine curvatureWithin_metric hx hs (regular_tangentBundle X).regularWithin
+    (hg.smoothConnectionWithin_leviCivitaWithin 1 hx hs) hg.smoothSectionWithin ?_ _ _ _
   filter_upwards [eventually_mem_nhdsWithin, hg.eventually_smoothMetricWithin] with y hy hg'
   exact (hg'.of_le (by decide)).leviCivitaWithin_metric hy hs
 
 lemma curvatureWithin_cyclic (hg : g.SmoothMetricWithin 2 s x) (hx : x ∈ s)
     (hs : UniqueDiffOnLeaves s)
     (u v w : E) :
-    g.curvatureWithin s x u v w + g.curvatureWithin s x v w u + g.curvatureWithin s x w u v = 0 := by
+    g.curvatureWithin s x u v w + g.curvatureWithin s x v w u + g.curvatureWithin s x w u v = 0
+      := by
   -- d∇² on the identity-valued one-form. The first d∇ vanishes by zero torsion.
   have ha : ((tangentBundle X).forms 1).SmoothSectionWithin 2
       (fun _ => Alternating.of1 (ContinuousLinearMap.id ℝ E)) s x :=
@@ -180,12 +192,15 @@ lemma curvatureWithin_cyclic (hg : g.SmoothMetricWithin 2 s x) (hx : x ∈ s)
     ext a
     rw [show a = ![a 0, a 1] by ext i; fin_cases i <;> rfl, covariantExteriorWithin_of1_id]
     exact sub_eq_zero.mpr ((hg'.of_le (by decide)).leviCivitaWithin_symm hy hs _ _)
-  have h := covariantExteriorWithin_covariantExteriorWithin hx hs (regular_tangentBundle X).regularWithin (hg.smoothConnectionWithin_leviCivitaWithin 1 hx hs) ha
-  rw [covariantExteriorWithin_congr _ _ hx he, covariantExteriorWithin_zero, Alternating.castDegree_rfl] at h
+  have h := covariantExteriorWithin_covariantExteriorWithin hx hs (regular_tangentBundle
+    X).regularWithin (hg.smoothConnectionWithin_leviCivitaWithin 1 hx hs) ha
+  rw [covariantExteriorWithin_congr _ _ hx he, covariantExteriorWithin_zero,
+    Alternating.castDegree_rfl] at h
   have hz := DFunLike.congr_fun h.symm ![u,v,w]
   rw [Alternating.wedge_two_one] at hz
   rw [g.curvatureWithin_swap s x w u, neg_apply, add_right_comm, ← sub_eq_add_neg,
-      Riemannian.curvatureWithin_apply, Riemannian.curvatureWithin_apply, Riemannian.curvatureWithin_apply]
+      Riemannian.curvatureWithin_apply, Riemannian.curvatureWithin_apply,
+        Riemannian.curvatureWithin_apply]
   exact hz
 
 private lemma pair_exchange {I : Type*} (b : I → I → I → I → ℝ)
@@ -199,7 +214,8 @@ private lemma pair_exchange {I : Type*} (b : I → I → I → I → ℝ)
     h w x z y, g x w z y,
     g y z w x, g z w y x, g w y z x]
 
-lemma curvatureWithin_pair (hg : g.SmoothMetricWithin 2 s x) (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
+lemma curvatureWithin_pair (hg : g.SmoothMetricWithin 2 s x) (hx : x ∈ s) (hs
+  : UniqueDiffOnLeaves s)
     (u v w z : E) :
     g x (g.curvatureWithin s x u v w) z = g x (g.curvatureWithin s x w z u) v := by
   refine pair_exchange (fun a b c d => g x (g.curvatureWithin s x a b c) d) ?_ ?_ ?_ u v w z
@@ -213,10 +229,13 @@ lemma curvatureWithin_pair (hg : g.SmoothMetricWithin 2 s x) (hx : x ∈ s) (hs 
 
 lemma smoothSectionWithin_curvatureWithin (n : ℕ∞) (hg : g.SmoothMetricWithin (n+1+1) s x)
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) :
-    ((tangentBundle X).hom ((tangentBundle X).hom ((tangentBundle X).hom (tangentBundle X)))).SmoothSectionWithin n (g.curvatureWithin s) s x := by
-  have h := (hg.smoothConnectionWithin_leviCivitaWithin (n+1) hx hs).curvatureWithin n hx hs (regular_tangentBundle X).regularWithin
+    ((tangentBundle X).hom ((tangentBundle X).hom ((tangentBundle X).hom (tangentBundle
+      X)))).SmoothSectionWithin n (g.curvatureWithin s) s x := by
+  have h := (hg.smoothConnectionWithin_leviCivitaWithin (n+1) hx hs).curvatureWithin n hx hs
+    (regular_tangentBundle X).regularWithin
   rw [ad_gl] at h
-  exact Riemannian.smoothSectionWithin_curvatureWithin_of_curvatureWithin (p := id) (g := fun _ => g) h
+  exact Riemannian.smoothSectionWithin_curvatureWithin_of_curvatureWithin (p := id) (g :=
+    fun _ => g) h
 
 lemma smoothSectionWithin_ricciWithin (n : ℕ∞) (hg : g.SmoothMetricWithin (n+1+1) s x)
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) :
@@ -251,7 +270,8 @@ lemma curvature_pair (hg : g.SmoothMetricAt 2 x) (u v w z : E) :
   hg.curvatureWithin_pair (mem_univ _) uniqueDiffOnLeaves_univ u v w z
 
 lemma smoothSectionAt_curvature (n : ℕ∞) (hg : g.SmoothMetricAt (n+1+1) x) :
-    ((tangentBundle X).hom ((tangentBundle X).hom ((tangentBundle X).hom (tangentBundle X)))).SmoothSectionAt n g.curvature x :=
+    ((tangentBundle X).hom ((tangentBundle X).hom ((tangentBundle X).hom (tangentBundle
+      X)))).SmoothSectionAt n g.curvature x :=
   hg.smoothSectionWithin_curvatureWithin n (mem_univ _) uniqueDiffOnLeaves_univ
 
 lemma smoothAt_scalar (n : ℕ∞) (hg : g.SmoothMetricAt (n+1+1) x) :
@@ -315,4 +335,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

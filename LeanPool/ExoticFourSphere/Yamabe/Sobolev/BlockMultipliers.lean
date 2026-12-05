@@ -9,14 +9,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.CoefficientPair
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.CompactEmbedding
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Multiplier
 
-namespace OAI
-
 /-!
 # ± block multipliers on Hartley Fourier coefficients
 
 Block at frequency `n` stores Hartley coefficients at `(n, -n)`, with redundancy: the
 block at `-n` is the swap of the block at `n`.
 -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 
@@ -73,7 +73,8 @@ variable [InnerProductSpace ℝ E]
 lemma hasSum_inner_block (a b : Modes ι E s) :
     HasSum (fun n => frequencyWeight s n ^ 2 * inner ℝ (block n a) (block n b))
       (2 * inner ℝ a b) := by
-  have h : HasSum (fun n => frequencyWeight s n ^ 2 * inner ℝ (a.coef n) (b.coef n)) (inner ℝ a b) := by
+  have h : HasSum (fun n => frequencyWeight s n ^ 2 * inner ℝ (a.coef n) (b.coef n)) (inner ℝ a
+    b) := by
     simpa only [weighted_apply, real_inner_smul_left, real_inner_smul_right,
       ← mul_assoc, ← sq, LinearIsometryEquiv.inner_map_map] using
       lp.hasSum_inner (𝕜 := ℝ) (weighted a) (weighted b)
@@ -156,4 +157,4 @@ end Yamabe.Sobolev.Modes
 
 end
 
-end OAI
+end ExoticFourSphere

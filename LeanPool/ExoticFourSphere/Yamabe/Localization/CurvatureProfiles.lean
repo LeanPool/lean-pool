@@ -12,13 +12,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Operator
 public import LeanPool.ExoticFourSphere.Yamabe.Rn.Coordinates
 import Mathlib.Analysis.Calculus.FDeriv.Add
 
-namespace OAI
-
 /-!
 # Energy accounting and curvature size classes
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -387,4 +385,4 @@ end Yamabe.Localization.Holonomy.CoreEstimates
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,16 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.MayerVietoris
 
-namespace OAI
+/-! A class killed by an attachment lives on the patch. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! A class killed by an attachment lives on the patch. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -40,10 +39,12 @@ theorem CompactPushout.kernel_supported_on_attachment (p : CompactPushout a b i 
  let n (y : V) : K := ⟨j y.val,.inr (mem_image_of_mem _ y.prop)⟩
  let b' z : V := ⟨b z, subset_of_mem_nhdsSet w (mem_range_self _)⟩
  have g : CompactPushout a b' m n := by
-   refine ⟨⟨p.leftInjection.codRestrict (fun z => (m z).prop), ((ContinuousInjection.subtype V).join p.rightInjection).codRestrict (fun y => (n y).prop),?_⟩,
+   refine ⟨⟨p.leftInjection.codRestrict (fun z => (m z).prop), ((ContinuousInjection.subtype
+     V).join p.rightInjection).codRestrict (fun y => (n y).prop),?_⟩,
       p.leftInterface, p.rightInterface.codRestrict (fun z => (b' z).prop),?_⟩
    · intro x y; rw [Subtype.ext_iff]
-     exact (p.intersection x y.val).trans (exists_congr fun z => and_congr_right fun _ => (Subtype.ext_iff (a1 := b' z) (a2 := y)).symm)
+     exact (p.intersection x y.val).trans (exists_congr fun z => and_congr_right fun _ =>
+       (Subtype.ext_iff (a1 := b' z) (a2 := y)).symm)
    rintro ⟨z, ⟨x, rfl⟩|⟨y, w, rfl⟩⟩
    · exact .inl ⟨x, rfl⟩
    exact .inr ⟨⟨_, w⟩, rfl⟩
@@ -52,7 +53,8 @@ theorem CompactPushout.kernel_supported_on_attachment (p : CompactPushout a b i 
     by_cases a' : z ∈ range i
     · refine .inl (mem_interior_iff_mem_nhds.mpr ?_)
       let O := j '' (interior V)ᶜ
-      have c : IsOpen Oᶜ := (p.rightInjection.isClosedEmbedding.isClosedMap _ isOpen_interior.isClosed_compl).isOpen_compl
+      have c : IsOpen Oᶜ := (p.rightInjection.isClosedEmbedding.isClosedMap _
+        isOpen_interior.isClosed_compl).isOpen_compl
       obtain ⟨x, rfl⟩ := a'
       apply mem_of_superset (c.mem_nhds ?_)
       · intro y e
@@ -74,7 +76,8 @@ theorem CompactPushout.kernel_supported_on_attachment (p : CompactPushout a b i 
       (fun z => congr_arg a (d z).symm)
  obtain ⟨s, k⟩ := lift_kernel_class_to_overlap (X :=↥K) IsEmbedding.subtypeVal (B := range j)
       (by simpa [Subtype.range_val (s := K)] using u)
-      (x := inducedMapH₂ m x) ((inducedMapH₂_comp g.leftInjection.continuous continuous_subtype_val x).trans e)
+      (x := inducedMapH₂ m x) ((inducedMapH₂_comp g.leftInjection.continuous
+        continuous_subtype_val x).trans e)
 
  let B : Set K := Subtype.val ⁻¹' range j
  have q (z : B) : z.val ∈ range n := by
@@ -92,7 +95,8 @@ theorem CompactPushout.kernel_supported_on_attachment (p : CompactPushout a b i 
  have y : a ∘ t = F ∘ Subtype.val := funext fun b =>
    (r' (A b)).symm.trans (congr_arg F (H b))
  refine ⟨inducedMapH₂ t s,?_⟩
- rw [inducedMapH₂_comp t' p.leftInterface.continuous, y,← inducedMapH₂_comp continuous_subtype_val c, k, inducedMapH₂_comp g.leftInjection.continuous c,
+ rw [inducedMapH₂_comp t' p.leftInterface.continuous, y,← inducedMapH₂_comp
+   continuous_subtype_val c, k, inducedMapH₂_comp g.leftInjection.continuous c,
      show F ∘ m = id from funext l, inducedMapH₂_id x]
 
 end DifferentialTopology.Handles
@@ -101,4 +105,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

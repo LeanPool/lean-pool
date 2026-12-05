@@ -9,9 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FilterLimit.Space
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Configurations
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.IsolatedPoints
 
-namespace OAI
-
 /-! At a discrete cloud point, slice regularity suffices. -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -60,4 +60,4 @@ end Yamabe.Uhlenbeck.Compactness
 
 end
 
-end OAI
+end ExoticFourSphere

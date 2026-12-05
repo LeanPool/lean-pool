@@ -10,14 +10,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.Intersectio
 
 /-! Pairing intersection points of opposite sign. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -36,7 +35,8 @@ structure FramedDualData (l p : FramedTwoSpheres I M) (D : I → M → twoSphere
 structure AlgebraicallyDual (l p : FramedTwoSpheres I M) (D : I → M → twoSphere)
     : Prop extends FramedDualData l p D where
  dimension : HasDimension M 4
- transverse : ∀ i j x y, coreSphere l i x = coreSphere p j y → TransverseAt (coreSphere l i) (coreSphere p j) x y
+ transverse : ∀ i j x y, coreSphere l i x = coreSphere p j y → TransverseAt (coreSphere l i)
+   (coreSphere p j) x y
 
 def RegularAtNorth (f : twoSphere → twoSphere) :=
   Continuous f ∧ ∀ x, f x=north→LocalDiffeoAt f x
@@ -49,7 +49,8 @@ lemma RegularAtNorth.exists_localDiffeo_preimages {f : twoSphere → twoSphere}
     rw [nhdsWithin_univ]
     by_cases v : f x = north
     · obtain ⟨b, m⟩ := (a.2 x v).inverseGerms
-      exact m.leftInverseNear.mono fun z h w => h.symm.trans ((congr_arg b (w.trans v.symm)).trans m.leftInverse_apply)
+      exact m.leftInverseNear.mono fun z h w => h.symm.trans ((congr_arg b (w.trans
+        v.symm)).trans m.leftInverse_apply)
     exact (a.1.continuousAt.eventually (eventually_ne_nhds v)).mono fun _ d e => (d e).elim)
  refine ⟨h.toFinset, a.1, fun z w => a.2 _ (by simpa using w), fun x => by simp⟩
 
@@ -70,7 +71,8 @@ lemma LocalDiffeoAlong.degree_eq_signed_card
     {f : twoSphere → twoSphere} {K : Finset twoSphere}
     (m : LocalDiffeoAlong f K) :
     degree f = (positivePreimages f K).card - (negativePreimages f K).card := by
- rw [m.degree_eq_sum_localSigns,← Finset.sum_filter_add_sum_filter_not K (fun x => localSign f x = 1),
+ rw [m.degree_eq_sum_localSigns,← Finset.sum_filter_add_sum_filter_not K (fun x => localSign f x
+   = 1),
      Finset.sum_congr rfl (g := fun _ => (1 : ℤ)) (by
        intro _ t; simp [(Finset.mem_filter.mp t).2]),
      Finset.sum_congr rfl (g := fun _ => (-1 : ℤ)) (s₂ := K.filter (fun x => ¬localSign f x = 1))
@@ -90,7 +92,8 @@ lemma AlgebraicallyDual.pair_opposite_signs (a : AlgebraicallyDual l p D) (i j :
  refine ⟨_, h, ⟨Fintype.equivOfCardEq ?_⟩⟩
  rw [Fintype.card_sum, Fintype.card_coe, Fintype.card_coe]
  have t := congr_fun (a.basisMatrix j) i
- rw [intersectionMatrix, degreeHom_sphereClass (a.normalCollapse i).continuous (continuousOn_univ.mp (a.rightAdmissible.core_embeddingOn j).cont),
+ rw [intersectionMatrix, degreeHom_sphereClass (a.normalCollapse i).continuous
+   (continuousOn_univ.mp (a.rightAdmissible.core_embeddingOn j).cont),
      h.degree_eq_signed_card, basisVector] at t
  by_cases v : i = j
  · subst i; rw [ite_eq_left rfl] at t; simp [diagonalIndex]; omega
@@ -107,8 +110,10 @@ def intersectionSign {I N : Type} : intersectionIndex I N → ℤˣ
 /-- Pairing all intersections of opposite sign. -/
 structure IntersectionPairing {N : Type} (l p : FramedTwoSpheres I M) (D : I → M → twoSphere)
     (lft rgt : N → I) (x y : intersectionIndex I N → twoSphere) : Prop where
- intersection_eq : ∀ z, coreSphere l (sphereIndex lft z) (x z) = coreSphere p (sphereIndex rgt z) (y z)
- sign_eq : ∀ z, localSign (D (sphereIndex lft z) ∘ coreSphere p (sphereIndex rgt z)) (y z) = intersectionSign z
+ intersection_eq : ∀ z, coreSphere l (sphereIndex lft z) (x z) = coreSphere p (sphereIndex rgt
+   z) (y z)
+ sign_eq : ∀ z, localSign (D (sphereIndex lft z) ∘ coreSphere p (sphereIndex rgt z)) (y z)
+   = intersectionSign z
  injective : Injective fun z => coreSphere p (sphereIndex rgt z) (y z)
  exhaustive : coreImages l ∩ coreImages p ⊆ range (fun z => coreSphere p (sphereIndex rgt z) (y z))
 
@@ -196,7 +201,8 @@ lemma exists_signed_enumeration
 omit [CompactSpace M] in
 lemma AlgebraicallyDual.exists_intersectionPairing
     (a : AlgebraicallyDual l p D) :
-    ∃ (N : Type) (_ : Finite N) (f g : N → I) (x y : intersectionIndex I N → twoSphere), IntersectionPairing l p D f g x y := by
+    ∃ (N : Type) (_ : Finite N) (f g : N → I) (x y : intersectionIndex I N → twoSphere),
+      IntersectionPairing l p D f g x y := by
  choose K q e using a.pair_opposite_signs
  let U i j := ↥(negativePreimages (D i ∘ coreSphere p j) (K i j))
  choose y m t h using fun i j =>
@@ -216,9 +222,11 @@ lemma AlgebraicallyDual.exists_intersectionPairing
 
  let Y := (fun w : allIntersections U => y w.1 w.2.1 w.2.2) ∘ intersectionEquiv U
  let g : intersectionPairs U → I := fun w => w.2.1
- have eq : (fun w => coreSphere p (sphereIndex g w) (Y w)) = z ∘ intersectionEquiv U := funext fun w =>
+ have eq : (fun w => coreSphere p (sphereIndex g w) (Y w)) = z ∘ intersectionEquiv U :=
+   funext fun w =>
     by unfold g; rw [intersectionIndex_right]; rfl
- refine ⟨intersectionPairs U, inferInstance, Sigma.fst, g, fun a => x (intersectionEquiv _ a), Y,?_,?_, eq.symm ▸
+ refine ⟨intersectionPairs U, inferInstance, Sigma.fst, g, fun a => x (intersectionEquiv _ a),
+   Y,?_,?_, eq.symm ▸
     Injective.comp s (intersectionEquiv _).injective,?_⟩
  · intro w
    rw [congr_fun eq w, intersectionIndex_left]
@@ -243,11 +251,13 @@ lemma AlgebraicallyDual.local_orientation_formula
  ∃ q, LocalDiffeoAt q (x z, y z) ∧
     (∀ u, q (u, y z) = coreSphere l (sphereIndex f z) u) ∧
     (∀ u, q (x z, u) = coreSphere p (sphereIndex g z) u) ∧
-    orientationSign productOrientation b q (x z, y z) = attachmentSign b l (sphereIndex f z) * intersectionSign z := by
+    orientationSign productOrientation b q (x z, y z) = attachmentSign b l (sphereIndex f z)
+      * intersectionSign z := by
  have e := a.transverse _ _ _ _ (k.intersection_eq z)
  have t (x : twoSphere) := height_euclideanSphere 3 x
  obtain ⟨q, d, s, r⟩ := e.exists_product_chart (by rw [a.dimension, t _, t _])
- exact ⟨_, d, s, r, by rw [(a.normalCollapse _).intersectionSign_eq_product a.leftAdmissible b e.swap d s r, k.sign_eq z]⟩
+ exact ⟨_, d, s, r, by rw [(a.normalCollapse _).intersectionSign_eq_product a.leftAdmissible b
+   e.swap d s r, k.sign_eq z]⟩
 
 end DifferentialTopology.Handles
 
@@ -255,4 +265,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

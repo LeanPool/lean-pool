@@ -10,15 +10,14 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.InducedOrientations
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Embeddings
 public import LeanPool.ExoticFourSphere.DifferentialTopology.ChartCompatibleRetracts
 
-namespace OAI
+/-! Smooth oriented assembly from two open domains (with compact cores). Part I: sets, topology. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Smooth oriented assembly from two open domains (with compact cores). Part I: sets, topology. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -46,7 +45,8 @@ lemma LocalRule.flip (h : LocalRule b c U V r) :
    have e := orientationSign_join b c b a q.flip.localDiffeoAt
    rw [orientationSign_congrNear _ _ q.leftInverseNear, orientationSign_id, t, one_mul] at e
    refine ⟨g, q.flip.localDiffeoAt, e.symm, q.leftInverse_apply,?_⟩
-   filter_upwards [q.rightInverseNear, q.inverseSmoothAt.continuousAt.tendsto.eventually (q.leftInverse_apply.symm ▸ w)]
+   filter_upwards [q.rightInverseNear, q.inverseSmoothAt.continuousAt.tendsto.eventually
+     (q.leftInverse_apply.symm ▸ w)]
      with y t w
    rwa [show f (g y) = y from t] at w
  separated {y x} i j n :=
@@ -59,7 +59,8 @@ structure Overlap (U : Set X) (V : Set Y) (r : X → Y → Prop) : Prop where
 variable {H : Type} {s : X → H} {t : Y → H}
 
 /-- Gluing the two underlying spaces. -/
-structure QuotientData (U : Set X) (V : Set Y) (r : X → Y → Prop) (s : X → H) (t : Y → H) : Prop where
+structure QuotientData (U : Set X) (V : Set Y) (r : X → Y → Prop) (s : X → H) (t : Y → H)
+  : Prop where
  injOnLeft : InjOn s U
  injOnRight : InjOn t V
  cover : univ ⊆ s '' U ∪ t '' V
@@ -70,7 +71,8 @@ omit [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract 
 
 lemma QuotientData.flip (n : QuotientData U V r s t) :
    QuotientData V U (fun y x => r x y) t s :=
- ⟨n.injOnRight, n.injOnLeft, by rw[union_comm]; exact n.cover, fun _ _ i j => eq_comm.trans (n.overlaps j i)⟩
+ ⟨n.injOnRight, n.injOnLeft, by rw[union_comm]; exact n.cover, fun _ _ i j =>
+   eq_comm.trans (n.overlaps j i)⟩
 
 lemma exists_gluing (u : U.Nonempty) (g : Overlap U V r) :
    ∃ (H : Type) (s : X → H) (t : Y → H), QuotientData U V r s t := by
@@ -136,11 +138,13 @@ lemma HasFinalTopology.flip (h : HasFinalTopology U V s t) : HasFinalTopology V 
 lemma QuotientData.exists_partialHomeomorph [Nonempty X]
    (a : QuotientData U V r s t) (mapp : HasFinalTopology U V s t) (h : LocalRule b c U V r)
    (o : IsOpen U) (p : IsOpen V) :∃ e : OpenPartialHomeomorph X H, e.source = U ∧ ⇑e = s := by
- have c : ContinuousOn s U := fun x i => ContinuousAt.continuousWithinAt <| show ContinuousAt s x from by
+ have c : ContinuousOn s U := fun x i => ContinuousAt.continuousWithinAt <| show ContinuousAt s
+   x from by
    intro N n
    obtain ⟨W, w, f, j⟩ := _root_.mem_nhds_iff.mp n
    exact (((mapp W).mp f).1 x i j).mono fun z m => w m
- refine ⟨OpenPartialHomeomorph.ofContinuousOpenRestrict (a.injOnLeft.toPartialEquiv s U) c ?_ o, rfl, rfl⟩
+ refine ⟨OpenPartialHomeomorph.ofContinuousOpenRestrict (a.injOnLeft.toPartialEquiv s U) c ?_ o,
+   rfl, rfl⟩
  intro S d
  change IsOpen ((s ∘ (Subtype.val : U → X)) '' S)
  erw [Set.image_comp]
@@ -152,7 +156,8 @@ lemma QuotientData.exists_partialHomeomorph [Nonempty X]
    exact (m.eventually_mem (a.injOnLeft (l u) i e ▸ u)).mono fun _ j => mem_image_of_mem _ j
  rintro y i ⟨x, u, e⟩
  obtain ⟨f, j, _, t', r⟩ := h.flip.transition i (l u) ((a.overlaps (l u) i).mp e)
- filter_upwards [r, j.smoothAt.continuousAt.eventually (m.eventually_mem (t'.symm ▸ u)), p.eventually_mem i] with z n k t
+ filter_upwards [r, j.smoothAt.continuousAt.eventually (m.eventually_mem (t'.symm ▸ u)),
+   p.eventually_mem i] with z n k t
  exact ⟨_, k, (a.overlaps (l k) t).mpr n⟩
 
 end OrientedGluing
@@ -163,4 +168,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

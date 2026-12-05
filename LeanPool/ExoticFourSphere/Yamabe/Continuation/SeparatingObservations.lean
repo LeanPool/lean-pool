@@ -9,14 +9,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MeasuredManifold
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.ConfigurationAction
 public import LeanPool.ExoticFourSphere.Yamabe.Continuation.GaugeConvergence
 
-namespace OAI
-
 /-!
 # Gauge-invariant observations
 
 Countably many real-valued functions separate smooth gauge classes. They
 respect smooth convergence modulo gauge outside a finite set.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -47,7 +47,8 @@ structure SeparatingFamily (Q : Bundle X SO4) (S : Set (Bundle X SpinGaugeGroup)
   tendsto {I : Type} {l : Filter I}
       {B : I → Bundle X SpinGaugeGroup} {u : I → Configuration X}
       {B₀ : Bundle X SpinGaugeGroup} {u₀ : Configuration X} {D : Set X}
-      (hB : ∀ i, (B i).Regular ⊤) (hr : ∀ i, (B i).rotationBundle = Q) (hu : ∀ i, (B i).SmoothConfig ⊤ (u i))
+      (hB : ∀ i, (B i).Regular ⊤) (hr : ∀ i, (B i).rotationBundle = Q) (hu : ∀ i,
+        (B i).SmoothConfig ⊤ (u i))
       (hB₀ : B₀.Regular ⊤) (hr₀ : B₀.rotationBundle = Q) (hu₀ : B₀.SmoothConfig ⊤ u₀)
       (hD : D.Finite) (h : Compactness.GaugeConvergenceOff l B u B₀ u₀ D) :
     Tendsto (fun i => values (B i) (u i)) l (𝓝 (values B₀ u₀))
@@ -56,4 +57,4 @@ end Yamabe.Continuation.PerturbedEquations.Observations
 
 end
 
-end OAI
+end ExoticFourSphere

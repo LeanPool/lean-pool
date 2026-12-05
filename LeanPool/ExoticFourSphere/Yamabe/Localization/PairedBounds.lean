@@ -13,13 +13,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Localization.CollarGluingCompact
 import LeanPool.ExoticFourSphere.Yamabe.Localization.CollarGluingSmooth
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Chambers.Chamber
 
-namespace OAI
-
 /-!
 Smooth estimates imply the required bounds for paired solutions.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Localization.Seam.PairEstimates
 
@@ -34,13 +32,15 @@ variable {P : PairedProblem} {L ε : ℝ} {tx : Bool}
 @[expose]
 public def CurvatureControlled (P : PairedProblem) (L : ℝ) (x : P.ExteriorSpace)
     (y : CapConfigurations) : Prop :=
-  Patch.CurvatureControlled P.s.exteriorEquation P.e.bundle (configuration x) L ∧ Patch.CurvatureControlled P.qC trivialCapBundle (configuration y) L
+  Patch.CurvatureControlled P.s.exteriorEquation P.e.bundle (configuration x) L ∧
+    Patch.CurvatureControlled P.qC trivialCapBundle (configuration y) L
 
 /-- Smooth estimates needed to close the guards and give ready games.
 Tiny ASD curvature energy, bounded spinor, strict guards, exterior freeness, cap proximity. -/
 @[expose]
 public def HasUniformBounds (P : PairedProblem) (L ε : ℝ) : Prop :=
-  ∀ ⦃tx θ h x y⦄, P.Solves tx θ h x y → P.SmoothPair x y → P.CurvatureControlled L x y ∧ P.StrictBounds ε tx θ x y
+  ∀ ⦃tx θ h x y⦄, P.Solves tx θ h x y → P.SmoothPair x y → P.CurvatureControlled L x y ∧
+    P.StrictBounds ε tx θ x y
 
 -- From smooth to Sobolev conclusions
 
@@ -116,7 +116,8 @@ theorem HasUniformBounds.compact (safe : P.HasUniformBounds L ε)
         Tendsto (fun i => P.actE (g i) (x (f i))) atTop (𝓝 x₀) ∧
         Tendsto (fun i => capAct (k i) (y (f i))) atTop (𝓝 y₀) := by
   let U := hyperfilter ℕ
-  obtain ⟨θ₀, alc, hθ⟩ := get_limit (z := θ) Chambers.isCompact_alcove (fun i => (liv i).memAlcove) U
+  obtain ⟨θ₀, alc, hθ⟩ := get_limit (z := θ) Chambers.isCompact_alcove (fun i =>
+    (liv i).memAlcove) U
   obtain ⟨h₀, h01, hh⟩ := get_limit (z := h) isCompact_Icc (fun i => (liv i).parameterRange) U
   obtain ⟨g, k, x₀, y₀, hg, hk, hx, hy⟩ := safe.compact_ultra U liv
   have lim := P.live_limit (fun i => (liv i).act (hg i) (hk i)) alc h01 hθ hh hx hy
@@ -179,7 +180,8 @@ theorem HasUniformBounds.to_transmission (safe : P.HasUniformBounds L ε) {θ h 
   have test : θ = P.φ ∧ Transmission P.φ h (P.exteriorTrace x) (P.capTrace y) := liv.test
   obtain ⟨rfl, seam⟩ := test
   have gain := safe.gain liv
-  exact ⟨liv.parameterRange, ⟨⟨gain.clamp, gain.exteriorSize⟩, gain.capSize⟩, liv.solvesExterior, liv.solvesCap, seam⟩
+  exact ⟨liv.parameterRange, ⟨⟨gain.clamp, gain.exteriorSize⟩, gain.capSize⟩,
+    liv.solvesExterior, liv.solvesCap, seam⟩
 
 public theorem HasUniformBounds.transmissionCompactness (safe : P.HasUniformBounds L ε) :
     TransmissionCompactness P.s P.e P.ρ ε P.p P.φ where
@@ -193,4 +195,4 @@ end PairedProblem
 
 end Yamabe.Localization.Seam.PairEstimates
 
-end OAI
+end ExoticFourSphere

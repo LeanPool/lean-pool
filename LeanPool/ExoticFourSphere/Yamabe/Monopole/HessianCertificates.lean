@@ -5,7 +5,7 @@ Authors: OpenAI
 -/
 module
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # A small checker for inequalities between quadratic forms
@@ -23,16 +23,21 @@ namespace Yamabe.Monopole.Calibration.Hessian
 
 /-- Interval with midpoint `(p−n)/den` and radius `r/den`. -/
 structure DyadicInterval where
+  /-- Positive part of `DyadicInterval`, of type `Nat`. -/
   positivePart : Nat
+  /-- Negative part of `DyadicInterval`, of type `Nat`. -/
   negativePart : Nat
+  /-- Radius of `DyadicInterval`, of type `Nat`. -/
   radius : Nat
 
+/-- Denominator defined by `1099511627776`. -/
 def denominator : Nat := 1099511627776
 
 def DyadicInterval.neg (a : DyadicInterval) : DyadicInterval :=
     ⟨a.negativePart, a.positivePart, a.radius⟩
 def DyadicInterval.add (a b : DyadicInterval) : DyadicInterval :=
-    ⟨Nat.add a.positivePart b.positivePart, Nat.add a.negativePart b.negativePart, Nat.add a.radius b.radius⟩
+    ⟨Nat.add a.positivePart b.positivePart, Nat.add a.negativePart b.negativePart,
+      Nat.add a.radius b.radius⟩
 
 def DyadicInterval.mulRaw (a b : DyadicInterval) : DyadicInterval :=
   let p := Nat.add (Nat.mul a.positivePart b.positivePart) (Nat.mul a.negativePart b.negativePart)
@@ -44,6 +49,7 @@ def DyadicInterval.mulRaw (a b : DyadicInterval) : DyadicInterval :=
 /-- `none` represents exactly zero. -/
 abbrev RealCoefficient := Option DyadicInterval
 
+/-- Cnat defined by `some ⟨Nat.mul k denominator, 0, 0⟩`. -/
 def cnat (k : Nat) : RealCoefficient := some ⟨Nat.mul k denominator, 0, 0⟩
 
 def cneg (a : RealCoefficient) : RealCoefficient :=
@@ -68,7 +74,8 @@ def cmul (a b : RealCoefficient) : RealCoefficient :=
     | some b => some (a.mulRaw b)
 
 def DyadicInterval.bound (a : DyadicInterval) : Nat :=
-  Nat.add (Nat.add (Nat.sub a.positivePart a.negativePart) (Nat.sub a.negativePart a.positivePart)) a.radius
+  Nat.add (Nat.add (Nat.sub a.positivePart a.negativePart) (Nat.sub a.negativePart
+    a.positivePart)) a.radius
 
 /-- Polynomials; monomial tags are sorted during additions to capture cancellation.
 Tags are pairs (`lower key`, `upper key`); linear forms ignore the upper key. -/
@@ -78,6 +85,7 @@ inductive Form where
 
 namespace Form
 
+/-- Key defined by `Nat.add (Nat.mul i 64) j`. -/
 def key (i j : Nat) : Nat := Nat.add (Nat.mul i 64) j
 
 noncomputable def addHead (i j : Nat) (c : DyadicInterval) (t : Form) (step : Form → Form) :
@@ -113,6 +121,7 @@ noncomputable def sq : Form → Form :=
   Form.rec (motive := fun _ => Form) nil fun i _ c t rest =>
     .cons i i (c.mulRaw c) (add (t.prodHead i (c.add c)) rest)
 
+/-- Linear defined by `.cons i 0 ⟨denominator, 0, 0⟩ nil`. -/
 def linear (i : Nat) : Form := .cons i 0 ⟨denominator, 0, 0⟩ nil
 
 noncomputable def bound : Form → Nat :=
@@ -136,27 +145,37 @@ produce bounds on the quadratic forms of interest. The output consists of
 `base` (all three orbit models) and `sharp` (side estimate for the regular model).
 -/
 
+/-- Abbreviation for `(Fin 2 × Fin 2 × Fin 2) ⊕ (Fin 2 × Fin 3 × Fin 2)`. -/
 abbrev W := (Fin 2 × Fin 2 × Fin 2) ⊕ (Fin 2 × Fin 3 × Fin 2)
+/-- Abbreviation for `(Fin 3 × Fin 3) ⊕ Unit`. -/
 abbrev A := (Fin 3 × Fin 3) ⊕ Unit
 
 inductive Center where | reg | plus | minus
 
+/-- Cen defined by `some ⟨k, 0, 1⟩`. -/
 def cen (k : Nat) : RealCoefficient := some ⟨k, 0, 1⟩
 
+/-- Half defined by `some ⟨549755813888, 0, 0⟩`. -/
 def half : RealCoefficient := some ⟨549755813888, 0, 0⟩
 def rt : RealCoefficient := cen 1554944255988
+/-- Kap defined by `cen 388736063997`. -/
 def kap : RealCoefficient := cen 388736063997
 def f : RealCoefficient := cen 595051405018
+/-- A 0 defined by `cen 500376593371`. -/
 def a0 : RealCoefficient := cen 500376593371
 
 /-- Complex interval. -/
 structure ComplexInterval where
+  /-- R of `ComplexInterval`, of type `RealCoefficient`. -/
   r : RealCoefficient
+  /-- I of `ComplexInterval`, of type `RealCoefficient`. -/
   i : RealCoefficient
 
 def rz (a : RealCoefficient) : ComplexInterval := ⟨a, none⟩
 def iz : ComplexInterval := ⟨none, cnat 1⟩
+/-- Negation defined by `⟨cneg a.r, cneg a.i⟩`. -/
 def ComplexInterval.neg (a : ComplexInterval) : ComplexInterval := ⟨cneg a.r, cneg a.i⟩
+/-- Addition defined by `⟨cadd a.r b.r, cadd a.i b.i⟩`. -/
 def ComplexInterval.add (a b : ComplexInterval) : ComplexInterval := ⟨cadd a.r b.r, cadd a.i b.i⟩
 def ComplexInterval.scale (a : ComplexInterval) (b : RealCoefficient) : ComplexInterval :=
     ⟨cmul b a.r, cmul b a.i⟩
@@ -204,6 +223,7 @@ def tri (T : A → ComplexInterval) (u : Fin 3 → RealCoefficient) (b : Fin 3) 
   else if b = 1 then ((f'.scale (u 0)).add (e.scale (u 2))).scale rt
   else ((f'.scale rt).scale (u 1)).add (h.scale (u 2)).neg
 
+/-- Sgn defined by `if i = 0 then cnat 1 else cneg (cnat 1)`. -/
 def sgn (i : Fin 2) : RealCoefficient := if i = 0 then cnat 1 else cneg (cnat 1)
 
 def acted (T : A → ComplexInterval) (v : W → RealCoefficient) : W → ComplexInterval
@@ -259,7 +279,9 @@ def cint : Int → RealCoefficient
 
 noncomputable section
 
+/-- Sum defined by `(u 0).add (u 1)`. -/
 def sum₂ (u : Fin 2 → Form) : Form := (u 0).add (u 1)
+/-- Sum defined by `(u 0).add ((u 1).add (u 2))`. -/
 def sum₃ (u : Fin 3 → Form) : Form := (u 0).add ((u 1).add (u 2))
 def sumW (u : W → Form) : Form :=
   (sum₂ fun i => sum₂ fun j => sum₂ fun k => u (.inl (i, j, k))).add
@@ -273,13 +295,18 @@ def conjDotR (v : W → ComplexInterval) (wr wi : W → Form) : Form :=
 def conjDotI (v : W → ComplexInterval) (wr wi : W → Form) : Form :=
   sumW fun w => ((wi w).smul (v w).r).add ((wr w).smul (v w).i).neg
 
+/-- Xjr defined by `(xr (opp w)).smul (js w)`. -/
 def xjr (w : W) : Form := (xr (opp w)).smul (js w)
+/-- Xji defined by `(xi (opp w)).neg.smul (js w)`. -/
 def xji (w : W) : Form := (xi (opp w)).neg.smul (js w)
+/-- Dm half sq defined by `(conjDotR v xr xi).sq`. -/
 def dmHalfSq (v : W → ComplexInterval) : Form := (conjDotR v xr xi).sq
+/-- Tangent sq defined by `(conjDotI v xr xi).sq`. -/
 def tangentSq (v : W → ComplexInterval) : Form := (conjDotI v xr xi).sq
 def dnHalfSq (v : W → ComplexInterval) : Form :=
   (conjDotR v xjr xji).sq.add (conjDotI v xjr xji).sq
 
+/-- X sq defined by `(xr w).sq.add (xi w).sq`. -/
 def xSq (w : W) : Form := (xr w).sq.add (xi w).sq
 def reserve : RealCoefficient := some ⟨4123168604160, 0, 0⟩ -- 15/4
 
@@ -522,4 +549,4 @@ public theorem sharp_cert : ∃ l, check sharp l = true := ⟨_, sharp_certified
 
 end Yamabe.Monopole.Calibration.Hessian
 
-end OAI
+end ExoticFourSphere

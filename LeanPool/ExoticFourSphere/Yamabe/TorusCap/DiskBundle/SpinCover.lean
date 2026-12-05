@@ -11,13 +11,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.Normed.Module.Convex
 
-namespace OAI
-
 /-!
 The universal cover of the drum and its two deck transformations.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -33,7 +31,8 @@ def coverSection (x : DiskBundle) : UniversalCover := (x.1, circleLog x.2.1, cir
 theorem coverProjection_coverSection (x : DiskBundle) : coverProjection
     (coverSection x) = x := by simp [coverProjection, coverSection]
 
-theorem coverProjection_surjective : Function.Surjective coverProjection := fun x => ⟨coverSection x, coverProjection_coverSection x⟩
+theorem coverProjection_surjective : Function.Surjective coverProjection := fun x =>
+  ⟨coverSection x, coverProjection_coverSection x⟩
 
 def deckA (x : UniversalCover) : UniversalCover := (x.1, x.2.1 + 1, x.2.2)
 def deckB (x : UniversalCover) : UniversalCover := (x.1, x.2.1, x.2.2 + 1)
@@ -162,7 +161,8 @@ theorem coverProjection_merLift (p : Slope) : coverProjection ∘ merLift p = me
   simp [y0, y1, y2]
 
 theorem smooth_coverProjection : Smooth ⊤ coverProjection :=
-  smooth_fst.prodMk ((smooth_coe_circle.comp smooth_snd.fst).prodMk (smooth_coe_circle.comp smooth_snd.snd))
+  smooth_fst.prodMk ((smooth_coe_circle.comp smooth_snd.fst).prodMk (smooth_coe_circle.comp
+    smooth_snd.snd))
 
 /-- Local right inverse up to smooth germs; actually globally right inverse. -/
 theorem localLift (x : DiskBundle) :
@@ -193,11 +193,12 @@ theorem smooth_uncurry_ray (u : Disk) : Smooth ⊤ (Function.uncurry (ray u)) :=
   have hs : Smooth ⊤ (fun z : UniversalCover × ℝ => slide u z.1.1 z.2) := by
     apply smooth_subtype_iff.mpr
     simp only [slide]
-    exact ((smooth_const.sub hr).smul_const _).add (hr.smul (smooth_subtype_val.comp smooth_fst.fst))
+    exact ((smooth_const.sub hr).smul_const _).add (hr.smul (smooth_subtype_val.comp
+      smooth_fst.fst))
   exact hs.prodMk ((smooth_snd.mul smooth_fst.snd.fst).prodMk (smooth_snd.mul smooth_fst.snd.snd))
 
 theorem smooth_ray (u : Disk) (x : UniversalCover) : Smooth ⊤ (ray u x) := by
-  show Smooth ⊤ ((Function.uncurry (ray u)) ∘ fun t => (x,t))
+  change Smooth ⊤ ((Function.uncurry (ray u)) ∘ fun t => (x,t))
   exact (smooth_uncurry_ray u).comp (smooth_const.prodMk smooth_id)
 
 theorem smooth_toZero (y : Tor3) :
@@ -216,7 +217,8 @@ theorem descend_of_monodromy {G : Type} [Group G]
     (hpath : ∀ γ, Smooth ⊤ γ →
       B (coverProjection ∘ γ) = f (γ 1) * A (coverProjection ∘ γ) * (f (γ 0))⁻¹) :
     ∃ g : DiskBundle → G, g ∘ coverProjection = f := by
-  have period (d : UniversalCover → UniversalCover) (dd : coverProjection ∘ d = coverProjection) (sd : Smooth ⊤ d)
+  have period (d : UniversalCover → UniversalCover) (dd : coverProjection ∘ d
+    = coverProjection) (sd : Smooth ⊤ d)
       (hg :
         let p := coverProjection ∘ ray u (d (base u))
         k * A p * k⁻¹ = B p) : f ∘ d = f := by
@@ -229,7 +231,8 @@ theorem descend_of_monodromy {G : Type} [Group G]
     rw [← Function.comp_assoc, dd, hpath _ (smooth_ray u x),
       Function.comp_apply, Function.comp_apply, ray_one, ray_zero, db, hbase] at hx
     exact (mul_right_cancel (mul_right_cancel hx)).symm
-  exact descend f (period _ coverProjection_deckA smooth_deckA hA) (period _ coverProjection_deckB smooth_deckB hB)
+  exact descend f (period _ coverProjection_deckA smooth_deckA hA) (period _
+    coverProjection_deckB smooth_deckB hB)
 
 end Yamabe.TorusCap.DiskBundle.SpinBundle
 
@@ -237,4 +240,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

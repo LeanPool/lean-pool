@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Klein.BasicDefinitions
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
-namespace OAI
-
 /-!
 # Doubling the Klein hexagon: definitions
 
@@ -28,6 +26,8 @@ graphs do *not* define the smooth structure. That will use two charts:
 hyperbolic reflection.
 -/
 
+namespace ExoticFourSphere
+
 public section
 noncomputable section
 
@@ -45,6 +45,7 @@ structure Pants where
   /-- Projection onto the model half. -/
   coordinate : B
   coordinate_mem : coordinate ∈ half
+  /-- Fold height of `Pants`, of type `ℝ`. -/
   foldHeight : ℝ
   foldHeight_mem : ∃ b, foldHeight = Pants.height b coordinate
 
@@ -62,6 +63,7 @@ namespace Pants
 /-- Extended chart domain: allow overrun along any negative edge. -/
 @[expose] def W : Set B := {x | x ∈ collaredHexagon ∧ ∀ i, -width < (toSeam i x).1}
 
+/-- In space defined by `(a.coordinate, a.foldHeight)`. -/
 @[expose] def inSpace (a : Pants) : B × ℝ := (a.coordinate, a.foldHeight)
 
 instance : TopologicalSpace Pants := .induced inSpace inferInstance
@@ -74,7 +76,7 @@ theorem half0 : (0 : B) ∈ half := by
   have hc : 0 < C := mul_pos (by norm_num) (Real.arsinh_pos_iff.mpr (by positivity))
   have hq (i : Fin 3) : q i 0 = 0 := by simp [q]
   refine ⟨⟨?_, fun i => ?_⟩, fun i => ?_⟩
-  · show dot 0 0 < 1
+  · change dot 0 0 < 1
     simp [dot]
   · simpa [toCuff, S, T, dot, hq] using (show -width < C from lt_trans (by norm_num [width]) hc)
   · simp [hq]
@@ -107,7 +109,8 @@ def symm (σ : Equiv.Perm (Fin 3)) (f : Bool) (a : Pants) : Pants :=
   panel (xor f (Classical.choose a.foldHeight_mem)) (Klein.sym σ a.coordinate)
 
 theorem symm_def (σ : Equiv.Perm (Fin 3)) (f : Bool) (a : Pants) :
-    symm σ f a = panel (xor f (Classical.choose a.foldHeight_mem)) (Klein.sym σ a.coordinate) := by rfl
+    symm σ f a = panel (xor f (Classical.choose a.foldHeight_mem)) (Klein.sym σ a.coordinate)
+      := by rfl
 
 end Pants
 end Yamabe.Surgery
@@ -116,4 +119,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

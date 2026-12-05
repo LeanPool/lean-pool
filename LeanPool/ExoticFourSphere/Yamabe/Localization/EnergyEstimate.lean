@@ -27,9 +27,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Localization.ChernWeilTerms
 import LeanPool.ExoticFourSphere.Yamabe.Localization.MaximumBounds
 import LeanPool.ExoticFourSphere.Yamabe.Localization.SignOrbit
 
-namespace OAI
+/-!
+# Localization: Energy Estimate
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 namespace Yamabe.Localization.Energy
 
@@ -51,9 +54,9 @@ public theorem exists_splice_bounds {A C : ℝ} (hA : 1 ≤ A) (hC : A ≤ C)
 
 end Yamabe.Localization.Energy
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # What the guard detects
@@ -62,7 +65,6 @@ A coarse bound from maximum control. A free point for small guard,
 via tube projection.
 -/
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -103,13 +105,15 @@ private theorem exists_radius :
   rw [SpinGaugeGroup.pos_of_rot_eq_one hr] at he
   have hg : SpinGaugeGroup.vert g = 1 := by
     apply reg_orbit_gauge_injective h.mem
-    change Spinor.gauge _ (regularOrbit.nearestPoint v) = Spinor.gauge _ (regularOrbit.nearestPoint v)
+    change Spinor.gauge _ (regularOrbit.nearestPoint v) = Spinor.gauge _
+      (regularOrbit.nearestPoint v)
     rw [map_one]
     symm
     apply h.nearestPoint_eq
     have dist_fix (w) : dist v (Spinor.gauge (SpinGaugeGroup.vert g) w) = dist v w := by
       calc
-        _ = dist (Spinor.gauge (SpinGaugeGroup.vert g) v) (Spinor.gauge (SpinGaugeGroup.vert g) w) := by rw [he]
+        _ = dist (Spinor.gauge (SpinGaugeGroup.vert g) v) (Spinor.gauge (SpinGaugeGroup.vert g)
+          w) := by rw [he]
         _ = _ := by rw [dist_eq_norm, ← map_sub, Spinor.norm_gauge, dist_eq_norm]
     refine ⟨regularOrbit.gauge_mem _ h.mem, fun w hw => ?_⟩
     rw [dist_fix]
@@ -120,7 +124,8 @@ venues X E
 variable [CompactSpace X]
 
 variable {A C ε e t : ℝ}
-variable {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X}
+variable {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B
+  : Bundle X SpinGaugeGroup} {z : Configuration X}
 variable {d r : X → ℝ}
 
 private theorem free_of_guard (h : EstimateHypotheses b o q B z A C t)
@@ -142,7 +147,8 @@ private theorem free_of_guard (h : EstimateHypotheses b o q B z A C t)
       mul_le_mul_of_nonneg_right hm (sq_nonneg _)
     _ = (∫ x, b.energyCutoff x * r ^ 2 ∂q.metric.volumeMeasure) := (integral_mul_const _ _).symm
     _ ≤ _ := integral_mono ((R.integrable R.chi).mul_const _) (R.integrable R.regularOrbitDensity)
-      (fun x => mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hr.le (hx x) _) (b.energyCutoff_nonneg x))
+      (fun x => mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hr.le (hx x) _)
+        (b.energyCutoff_nonneg x))
 
 private theorem coarse {L : ℝ} (h : EstimateHypotheses b o q B z A C t)
     (hb : Bounded q B z L)
@@ -155,7 +161,8 @@ private theorem coarse {L : ℝ} (h : EstimateHypotheses b o q B z A C t)
   exact integral_mono (R.integrable R.regularOrbitDensity) ((R.integrable R.chi).mul_const _)
     (fun x => mul_le_mul_of_nonneg_left
       (pow_le_pow_left₀ (TwistedAlmostKahler.distRegularOrbit_nonneg _ _ _)
-          ((TwistedAlmostKahler.distRegularOrbit_le _ _ _).trans (add_le_add (hb.spin x) le_rfl)) _) (b.energyCutoff_nonneg x))
+          ((TwistedAlmostKahler.distRegularOrbit_le _ _ _).trans (add_le_add (hb.spin x)
+            le_rfl)) _) (b.energyCutoff_nonneg x))
 
 public theorem eventually_detect : ∀ᶠ η in 𝓝 (0 : ℝ), Detect η := by
   obtain ⟨r, hr, hf⟩ := exists_radius
@@ -170,15 +177,14 @@ public theorem exists_clamp (L : ℝ) : ∃ H ≥ 1, ClampBound L H := by
 end Yamabe.Localization.Energy.Bootstrap
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Assembly of the localization energy estimate
 -/
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -195,7 +201,8 @@ private theorem exists_setup (hA : 1 ≤ A) (hC : A ≤ C) : Nonempty (Bootstrap
   obtain ⟨ρ, hρ, P, hP, hsplice⟩ := exists_splice_bounds hA hC L
   obtain ⟨Q, hQ, horbit⟩ := exists_orbit_bounds hA hC L hρ
   obtain ⟨H, hH, hclamp⟩ := exists_clamp L
-  have hev : ∀ᶠ η in 𝓝[>] (0 : ℝ), η ∈ Ioc (0 : ℝ) 1 ∧ Detect η ∧ IntegralTerms.BootstrapEstimate P Q H η :=
+  have hev : ∀ᶠ η in 𝓝[>] (0 : ℝ), η ∈ Ioc (0 : ℝ) 1 ∧ Detect η ∧
+    IntegralTerms.BootstrapEstimate P Q H η :=
     (eventually_mem_nhdsWithin.and
       ((ge_mem_nhds zero_lt_one).filter_mono nhdsWithin_le_nhds)).and
         ((eventually_detect.and (IntegralTerms.eventually_works hP hQ hH)).filter_mono
@@ -211,7 +218,8 @@ section
 venues X E
 variable [CompactSpace X]
 
-variable {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X}
+variable {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B
+  : Bundle X SpinGaugeGroup} {z : Configuration X}
 variable {d r : X → ℝ}
 variable {ε e t : ℝ}
 
@@ -259,11 +267,13 @@ private theorem closed_est
     (h : EstimateHypotheses b o q B z A C t)
     (hc : charge o B.adjointGaugeBundle ≤ target)
     (hg : regularOrbitIntegral b q z ≤ ε ∨
-      (b.VanishingTransitionMarker (HybridGeometry.torsionTolerance A) C ε e ∧ Real.exp (-t) ≤ s.η * ε)) :
+      (b.VanishingTransitionMarker (HybridGeometry.torsionTolerance A) C ε e ∧ Real.exp (-t)
+        ≤ s.η * ε)) :
     EnergyBounds b q B z s.L ε ∧ FreePoint z ∧
     (chargeLattice (charge o B.adjointGaugeBundle) → charge o B.adjointGaugeBundle = target) ∧
     (b.FullyCalibrated (HybridGeometry.torsionTolerance A) C ε e →
-      q.nabla B z.A z.v = 0 ∧ ∀ x, (b.kahlerData x).distRegularOrbit (q.solderForm x) (z.v x) = 0) := by
+      q.nabla B z.A z.v = 0 ∧ ∀ x, (b.kahlerData x).distRegularOrbit (q.solderForm x) (z.v x)
+        = 0) := by
   have hε := hs.scale.1.le
   obtain ⟨hf, he⟩ : EnergyBounds b q B z s.L ε ∧
       (chargeLattice (charge o B.adjointGaugeBundle) → charge o B.adjointGaugeBundle = target) := by
@@ -325,9 +335,9 @@ public theorem estimate (hA : 1 ≤ A) (hC : A ≤ C) :
 end Yamabe.Localization.Energy.Bootstrap
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Energy estimate theorem
@@ -336,7 +346,6 @@ At fixed coarse geometry bounds A then C, choose the output bound L
 and smallness threshold η. See `EstimateConstants`.
 -/
 
-set_option autoImplicit false
 
 namespace Yamabe.Localization.Energy
 
@@ -346,4 +355,4 @@ public theorem estimate {A C : ℝ} (hA : 1 ≤ A) (hC : A ≤ C) :
 
 end Yamabe.Localization.Energy
 
-end OAI
+end ExoticFourSphere

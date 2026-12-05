@@ -14,11 +14,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.CollarCutDefini
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryFieldOps
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ParallelTransport
 
-namespace OAI
-
 /-! The temporal slab. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -138,9 +136,9 @@ end Yamabe.TorusCap.Boundary.TemporalGauge
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Temporal gauge size on a fixed flat collar
@@ -154,7 +152,6 @@ raw configuration.
 @[expose] public section
 noncomputable section
 
-set_option autoImplicit false
 open scoped Yamabe.NormedInstances
 
 namespace Yamabe.TorusCap.Boundary.TemporalGauge
@@ -202,4 +199,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

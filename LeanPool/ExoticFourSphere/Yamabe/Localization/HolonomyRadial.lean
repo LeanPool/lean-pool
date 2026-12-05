@@ -22,12 +22,11 @@ import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.TransportDependence
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 
-namespace OAI
+/-! # Reflections -/
+
+namespace ExoticFourSphere
 
 noncomputable section
-
-
-/-! # Reflections -/
 
 namespace Yamabe.Localization.Holonomy.DistanceEstimates
 open Module Submodule
@@ -88,8 +87,10 @@ variable {a b : ℝ} {B : Bundle X SpinGaugeGroup} {f : ℝ × Y → X} {T : Fra
 local notation "ℰ" => Set.prod (Icc a b) (univ : Set Y)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F] [MeasurableSpace Y]
-    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F]
+      [MeasurableSpace Y]
+    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y]
+      [Unparameterized Y] in
 theorem extend_plain
     (hab : a < b) (hf : SmoothOn ⊤ f ℰ)
     (hB : B.Regular ⊤)
@@ -175,18 +176,21 @@ omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableT
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [MeasurableSpace Y] [T2Space Y]
     [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
 private theorem rotate_frame
-    {B : Bundle X SpinGaugeGroup} {q : Equation X} (hq : Equation.RegularBackground B.rotationBundle q)
+    {B : Bundle X SpinGaugeGroup} {q : Equation X} (hq : Equation.RegularBackground
+      B.rotationBundle q)
     {T : FrameTest X Y} (ht : T.Regular B)
     {τ : Solder Y E4} (hτ : τ.RegularOn 1 ⊤ T.dom)
     (hg : EqOn (Riemannian.pullWithin T.f T.dom q.metric) τ.metric T.dom)
     (hp : Orientation.PreservesOrientationOn τ.orient q.solderForm.orient T.f T.dom) :
     ∃ r : Y → SO4, SmoothOn ⊤ r T.dom ∧ EqOn ((T.θ q.solderForm).rotate r) τ T.dom := by
-  have hθ : T.θ q.solderForm = (q.solderForm.pullWithin T.f T.dom).rotate (SpinGaugeGroup.rot ∘ T.k) := rfl
+  have hθ : T.θ q.solderForm = (q.solderForm.pullWithin T.f T.dom).rotate (SpinGaugeGroup.rot ∘
+    T.k) := rfl
   have hi (y) (hy : y ∈ T.dom) := (hp y hy).isInvertible
   rw [hθ]
   refine Solder.RegularOn.exists_rotate_eq_one ?_ hτ ?_ ?_
   · intro y hy
-    have hv : (B.rotationBundle.pull T.f).SmoothSolderWithin ⊤ (q.solderForm.pullWithin T.f T.dom) T.dom y :=
+    have hv : (B.rotationBundle.pull T.f).SmoothSolderWithin ⊤ (q.solderForm.pullWithin T.f
+      T.dom) T.dom y :=
       (hq.solder _ (mem_univ (T.f y))).pullWithin hy ht.ud ((ht.so _ hy).of_le le_top)
         (Filter.Eventually.of_forall (fun _ => trivial)) (hi y hy)
     have hr := (ht.ho _ hy).push SpinGaugeGroup.rot
@@ -207,7 +211,8 @@ directions. Configuration and equation supply a smooth connection
 for the extension, and the equation specifies the solder on X. -/
 theorem extend_radial
     {B : Bundle X SpinGaugeGroup} {z : Configuration X} {q : Equation X}
-    (hB : B.Regular ⊤) (hz : B.SmoothConfig ⊤ z) (hq : Equation.RegularBackground B.rotationBundle q)
+    (hB : B.Regular ⊤) (hz : B.SmoothConfig ⊤ z) (hq : Equation.RegularBackground
+      B.rotationBundle q)
     {a b : ℝ} (hab : a < b)
     {f : ℝ × Y → X} (hf : SmoothOn ⊤ f (Icc a b ×ˢ univ))
     {τ : Solder (ℝ × Y) E4} (hτ : Solder.RegularOn 1 ⊤ τ (Icc a b ×ˢ univ))
@@ -219,7 +224,8 @@ theorem extend_radial
     ∃ k : ℝ × Y → SpinGaugeGroup,
       let T' : FrameTest X (ℝ × Y) := ⟨Icc a b ×ˢ univ, f, k⟩
       T'.Regular B ∧ EqOn (T'.θ q.solderForm) τ T'.dom ∧ T'.pull (fun y => (a,y)) = T := by
-  have hA := (Bundle.smoothConnectionOn_joinConn_iff uniqueDiffOnLeaves_univ ((hB.of_le le_top).regularOn)).mpr
+  have hA := (Bundle.smoothConnectionOn_joinConn_iff uniqueDiffOnLeaves_univ ((hB.of_le
+    le_top).regularOn)).mpr
     ⟨hq.alpha, show B.adjointGaugeBundle.SmoothConnectionOn ⊤ z.A univ from fun x _ => (hz x).A⟩
   obtain ⟨k,hk,hkt⟩ := Transport.extend_plain hab hf hB hA ht hu htf
   obtain ⟨r,hr,heq⟩ := rotate_frame hq hk hτ hg hp
@@ -233,4 +239,4 @@ end Yamabe.Localization.Holonomy
 
 end
 end
-end OAI
+end ExoticFourSphere

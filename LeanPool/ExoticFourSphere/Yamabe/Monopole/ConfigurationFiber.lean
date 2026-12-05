@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeAlgebra
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorSpace
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinSD
 
-namespace OAI
-
 /-! # Configuration values
 
 All fields are represented by functions on `X`.
@@ -21,6 +19,8 @@ An element of `Config X` can be interpreted either as an actual configuration
 configuration **difference** (a Lie algebra valued one-form, and a positive spinor).
 These have different smoothness and gauge-action rules.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -63,7 +63,8 @@ def pair (a : X → TangentFiber X →L[ℝ] GaugeAlgebra) (u : X → Spinor) : 
   fun x => (a x, u x)
 
 section
-variable (z w : Configuration X) (a : X → TangentFiber X →L[ℝ] GaugeAlgebra) (u : X → Spinor) (x : X)
+variable (z w : Configuration X) (a : X → TangentFiber X →L[ℝ] GaugeAlgebra) (u : X → Spinor) (x
+  : X)
 
 theorem A_apply : z.A x = (z x).1 := rfl
 theorem v_apply : z.v x = (z x).2 := rfl
@@ -108,4 +109,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

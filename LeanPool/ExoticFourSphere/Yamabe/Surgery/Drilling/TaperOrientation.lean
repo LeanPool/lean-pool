@@ -11,9 +11,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.InducedOrientati
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundleGeometry.RadialIdentities
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundleGeometry.Algebra
 
-namespace OAI
+/-!
+# Drilling: Taper Orientation
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 namespace Yamabe.Surgery.Drilling.Taper
 
@@ -33,4 +36,4 @@ public theorem solder_orientation :
 
 end Yamabe.Surgery.Drilling.Taper
 
-end OAI
+end ExoticFourSphere

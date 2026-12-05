@@ -7,11 +7,10 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.DualityRepresentations
 
-namespace OAI
-
 /-! Equivariance of duality projections. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.Monopole.DualityComponents
 open Manifolds
@@ -111,4 +110,4 @@ end Yamabe.Monopole.DualityComponents
 
 end
 
-end OAI
+end ExoticFourSphere

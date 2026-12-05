@@ -8,8 +8,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.ConfigurationBundles
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Connection
 public import Mathlib.Analysis.Normed.Operator.Prod
 
-namespace OAI
-
 /-! # Configurations
 
 On a combined structure a configuration consists of
@@ -20,6 +18,8 @@ On a combined structure a configuration consists of
 The gauge connection combines with any connection on the `SO4`
 bundle to give a connection on the combined structure.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -54,12 +54,14 @@ variable {X : Type} [TopologicalSpace X] [Space X]
 /-- Configuration regularity within at a point. -/
 def SmoothConfigWithin (B : Bundle X SpinGaugeGroup) (n : ℕ∞) (z : Configuration X) (s : Set X)
     (x : X) : Prop :=
-  B.adjointGaugeBundle.SmoothConnectionWithin n z.A s x ∧ B.positiveSpinors.SmoothSectionWithin n z.v s x
+  B.adjointGaugeBundle.SmoothConnectionWithin n z.A s x ∧ B.positiveSpinors.SmoothSectionWithin
+    n z.v s x
 
 def SmoothConfigAt (B : Bundle X SpinGaugeGroup) (n : ℕ∞) (z : Configuration X) (x : X) : Prop :=
   B.SmoothConfigWithin n z Set.univ x
 
-def SmoothConfigOn (B : Bundle X SpinGaugeGroup) (n : ℕ∞) (z : Configuration X) (s : Set X) : Prop :=
+def SmoothConfigOn (B : Bundle X SpinGaugeGroup) (n : ℕ∞) (z : Configuration X) (s : Set X)
+  : Prop :=
   ∀ x ∈ s, B.SmoothConfigWithin n z s x
 
 def SmoothConfig (B : Bundle X SpinGaugeGroup) (n : ℕ∞) (z : Configuration X) : Prop :=
@@ -132,4 +134,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

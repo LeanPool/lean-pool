@@ -7,7 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionConnected
 
-namespace OAI
+/-!
+# Monopole: Gauge Covering Group
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -40,6 +44,7 @@ def equiv : CoveringGaugeGroup ≃* (Fin 3 → Sp1) × Circle :=
 
 theorem isometry_equiv : Isometry equiv := fun _ _ => rfl
 
+/-- Constructor defined by `(g, c)`. -/
 def mk (g : Fin 3 → Sp1) (c : Circle) : CoveringGaugeGroup := (g, c)
 
 def pr (i : Fin 3) : CoveringGaugeGroup →* Sp1 where
@@ -174,4 +179,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

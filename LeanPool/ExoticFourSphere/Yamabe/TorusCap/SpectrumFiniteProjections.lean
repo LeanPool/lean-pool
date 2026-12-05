@@ -7,11 +7,11 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Spectrum
 
-namespace OAI
-
 /-!
 # Finite spectral projection helper for slice modes
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -91,7 +91,8 @@ lemma spectralProjection_disjoint (hA : A.IsSymmetric) {s t : Set ℝ} (hd : Dis
   intro v w hv hw; rw [map_add, hv, hw, add_zero]
 
 lemma spectralProjection_pos_neg_zero (hA : A.IsSymmetric) (x : V) :
-    spectralProjection A (Set.Ioi 0) x + spectralProjection A (Set.Iio 0) x + spectralProjection A {0} x = x := by
+    spectralProjection A (Set.Ioi 0) x + spectralProjection A (Set.Iio 0) x
+      + spectralProjection A {0} x = x := by
   classical
   refine eigen_induction hA x ?_ ?_
   · intro v μ hv
@@ -100,7 +101,8 @@ lemma spectralProjection_pos_neg_zero (hA : A.IsSymmetric) (x : V) :
     · simp [spectralProjection_eigen hA hv]
     · simp [spectralProjection_eigen hA hv, h, h.ne', h.not_gt]
   · intro v w hv hw
-    rw [map_add, map_add, map_add, add_add_add_comm (spectralProjection _ _ v) (spectralProjection _ _ w),
+    rw [map_add, map_add, map_add, add_add_add_comm (spectralProjection _ _ v)
+      (spectralProjection _ _ w),
       add_add_add_comm _ _ (spectralProjection _ _ v), hv, hw]
 
 lemma apply_spectralProjection_singleton (hA : A.IsSymmetric) (μ : ℝ) (x : V) :
@@ -166,4 +168,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

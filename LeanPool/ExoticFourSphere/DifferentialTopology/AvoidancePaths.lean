@@ -9,14 +9,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.MovingPoints
 
 /-! Smooth paths avoiding a set of small dimension. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -41,7 +40,8 @@ lemma frequently_smooth_avoiding (k : IsCompact K) (c : ContinuousOn f K)
  (avoid_position (g := f) k isCompact_empty c (by simp) (fun _ _ => rfl) h dx dy v).mono
    fun _ z => ⟨z.1, fun _ n => z.2.2 _ n (notMem_empty _)⟩
 
-lemma exists_smooth_path_avoiding (h : CountablyParametrized t R) (dy : HasDimension Y m) (v : 1+t<m)
+lemma exists_smooth_path_avoiding (h : CountablyParametrized t R) (dy : HasDimension Y m) (v
+  : 1+t<m)
     (o : IsOpen U)
     {f : ℝ → Y} (c : ContinuousOn f timeInterval) (j : MapsTo f timeInterval U)
     (q : f 0 ∉ R) (r : f 1 ∉ R) :
@@ -87,7 +87,8 @@ lemma CountablyParametrized.cut (h : CountablyParametrized t R) (dy : HasDimensi
  have u : IsPathConnected timeInterval :=
     (convex_Icc (𝕜 := ℝ) (0 : ℝ) 1).isPathConnected ⟨_, zero_mem_timeInterval⟩
  rw [←d.extend_zero,←l,←d.extend_one,←j]
- exact ((u.joinedIn 0 zero_mem_timeInterval 1 one_mem_timeInterval).map (fun x m => (b x m).continuousAt.continuousWithinAt)).mono
+ exact ((u.joinedIn 0 zero_mem_timeInterval 1 one_mem_timeInterval).map (fun x m =>
+   (b x m).continuousAt.continuousWithinAt)).mono
        (image_subset_iff.mpr i)
 
 lemma CountablyParametrized.point (h : CountablyParametrized t R) (dy : HasDimension Y m) (v : t<m)
@@ -95,8 +96,10 @@ lemma CountablyParametrized.point (h : CountablyParametrized t R) (dy : HasDimen
     (U\R).Nonempty := by
  obtain ⟨x, l⟩ := d
  have k := isCompact_singleton (x := (0 : Fin 0 → ℝ))
- have z : HasDimension (Fin 0 → ℝ) 0 := fun x => (localDim_eq_finrank _).trans (finrank_zero_iff.mpr inferInstance)
- obtain ⟨a, d, u⟩ := ((frequently_smooth_avoiding (f := fun _ : Fin 0 → ℝ => x) k continuousOn_const h z dy (by omega)).and_eventually
+ have z : HasDimension (Fin 0 → ℝ) 0 := fun x => (localDim_eq_finrank _).trans
+   (finrank_zero_iff.mpr inferInstance)
+ obtain ⟨a, d, u⟩ := ((frequently_smooth_avoiding (f := fun _ : Fin 0 → ℝ =>
+   x) k continuousOn_const h z dy (by omega)).and_eventually
        (compactOpenNhds_open k Subset.rfl o (fun _ _ => l))).exists
  exact ⟨_, u rfl, d.2 rfl⟩
 
@@ -113,4 +116,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

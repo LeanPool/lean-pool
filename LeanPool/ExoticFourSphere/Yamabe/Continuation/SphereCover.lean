@@ -7,7 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Continuation.PolynomialClasses
 
-namespace OAI
+/-!
+# Continuation: Sphere Cover
+-/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Continuation.RationalCohomology
 
@@ -21,4 +25,4 @@ namespace Yamabe.Continuation.RationalCohomology
 
 end Yamabe.Continuation.RationalCohomology
 
-end OAI
+end ExoticFourSphere

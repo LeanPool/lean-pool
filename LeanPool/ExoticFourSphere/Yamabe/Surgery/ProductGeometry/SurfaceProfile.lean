@@ -11,11 +11,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframeFamily
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusCharts
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 
-namespace OAI
-
 /-! Validity and matching of the profiles. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -43,7 +41,7 @@ theorem profile_congr (hU : U =ᶠ[𝓝 p] U') (hV : V p = V' p) :
   unfold profile Profile.frame Profile.q Profile.logSlope
   rw [hU.eq_of_nhds, hV, hU.deriv_eq]
 
-theorem hyper_ok (h : 0 < p^2 + c^2) : Profile.Valid (hyperU c) (hyperV c) p := by
+theorem hyper_ok (h : 0 < p ^ 2 + c ^ 2) : Profile.Valid (hyperU c) (hyperV c) p := by
   have hn : {q : ℝ | 0 < q^2 + c^2} ∈ 𝓝 p :=
     ((continuousAt_id.pow 2).add continuousAt_const).eventually (lt_mem_nhds h)
   exact {
@@ -59,7 +57,7 @@ theorem hyper_frame (c p : ℝ) :
     complexPair ((hyperH c p)⁻¹ • Cyl.dp) (hyperH c p • Cyl.dt) := by
   rw [Profile.frame, sqrt_hyperU, inv_inv]
 
-theorem profile_hyper (h : 0 < p^2 + c^2) :
+theorem profile_hyper (h : 0 < p ^ 2 + c ^ 2) :
     profile (hyperU c) (hyperV c) p = hyper c p := by
   rw [profile, hyper_q h, hyper_slope h, zero_smul, hyper_frame, hyper]
 
@@ -109,7 +107,7 @@ theorem converted_ok (hs : s ≤ convertWidth) (hp : 0 < s ∨ p ≠ 0) :
       with q hq
     exact V_deriv hq
 
-theorem converted_hyper (hs : s ≤ convertWidth) (hp : 2*convertWidth ≤ |p|) :
+theorem converted_hyper (hs : s ≤ convertWidth) (hp : 2 * convertWidth ≤ |p|) :
     converted s p = hyper Klein.C p :=
   (profile_congr (U_hyper_ev hs hp) (V_hyper hs hp)).trans
     (profile_hyper (sq_pos_add (abs_pos.mp ((mul_pos zero_lt_two width_pos).trans_le hp))))
@@ -133,4 +131,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

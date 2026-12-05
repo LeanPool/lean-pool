@@ -8,21 +8,23 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.PathTransport
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
 
-/-! Based path classes detect endpoint-preserving homotopies through their associated path transport. -/
+/-! Based path classes detect endpoint-preserving homotopies through their associated path
+transport. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
 variable {X : Type}
  [TopologicalSpace X]
 
+/-- Based loop class defined by `Path.Homotopic.Quotient b b`. -/
 def BasedLoopClass (b : X) := Path.Homotopic.Quotient b b
+/-- Abbreviation for `Path.Homotopic.Quotient x y`. -/
 abbrev PathClass (x y : X) := Path.Homotopic.Quotient x y
 open Path.Homotopic.Quotient
 instance (b : X) : Group (BasedLoopClass b) where
@@ -56,7 +58,6 @@ lemma pathToLoopClass_trans (b : X) {x y z} (p : Path x y) (q : Path y z) :
      (X'.trans ((mk p).trans Y.symm)).trans (Y.trans ((mk q).trans Z.symm))
    simp only [trans_assoc]
    rw [← trans_assoc Y.symm, symm_trans, refl_trans]
-
  · have : ¬Joined b y := fun m => w (m.trans ⟨p.symm⟩)
    simp [pathToLoopClass, this, w]
 
@@ -101,6 +102,7 @@ lemma pathToLoopClass_homotopy (b : X) {x y} {p q : Path x y} (s : Path.Homotopy
  · exact (pathToLoopClass_detect b i _ _).mpr (Quotient.sound ⟨s⟩)
  simp [pathToLoopClass, i]
 
+/-- Abbreviation for `timeParameter × timeParameter`. -/
 abbrev parameterSquare := timeParameter × timeParameter
 def bottomPath : Path ((0, 0) : parameterSquare) (1, 0) :=
  ⟨⟨fun t => (t, 0), by fun_prop⟩, rfl, rfl⟩
@@ -113,7 +115,8 @@ def topPath : Path ((0, 1) : parameterSquare) (1, 1) :=
 
 lemma paths_parameterSquare {x y : parameterSquare} (p q : Path x y) {f : parameterSquare → X}
    (c : Continuous f) : Nonempty (Path.Homotopy (p.map c) (q.map c)) :=
- ⟨{ toFun := fun z => f (intervalSegment (p z.2).1 (q z.2).1 z.1, intervalSegment (p z.2).2 (q z.2).2 z.1)
+ ⟨{ toFun := fun z => f (intervalSegment (p z.2).1 (q z.2).1 z.1,
+   intervalSegment (p z.2).2 (q z.2).2 z.1)
     continuous_toFun := by fun_prop
     map_zero_left := fun x => by simp
     map_one_left := fun x => by simp
@@ -127,7 +130,8 @@ lemma paths_parameterSquare {x y : parameterSquare} (p q : Path x y) {f : parame
 lemma loopClass_isPathTransport (b : X) : IsPathTransport univ (loopTransport b) := by
  refine ⟨fun x _ => (loopClass_eq b (.refl x)).trans (pathToLoopClass_refl _ _),?_⟩
  intro p a
- obtain ⟨t⟩ := paths_parameterSquare (bottomPath.trans rightPath) (leftPath.trans topPath) a.continuous
+ obtain ⟨t⟩ := paths_parameterSquare (bottomPath.trans rightPath) (leftPath.trans topPath)
+   a.continuous
  have e := pathToLoopClass_homotopy b t
  rw [Path.map_trans, Path.map_trans, pathToLoopClass_trans, pathToLoopClass_trans,
     ←loopClass_eq,←loopClass_eq,←loopClass_eq,←loopClass_eq] at e
@@ -187,4 +191,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,11 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryGauge.TraceOps
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.BoundaryGroup
 import LeanPool.ExoticFourSphere.Yamabe.Boundary.TraceRegular
 
-namespace OAI
-
 /-! Convenience lemmas on boundary gauge traces. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -60,4 +58,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

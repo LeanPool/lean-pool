@@ -10,9 +10,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Orientation.Standard
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import LeanPool.ExoticFourSphere.Yamabe.Fredholm.LinearSign
 
-namespace OAI
-
 /-! Integration on Euclidean space. -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -39,4 +39,4 @@ end Yamabe.Manifolds.Orientation
 
 end
 
-end OAI
+end ExoticFourSphere

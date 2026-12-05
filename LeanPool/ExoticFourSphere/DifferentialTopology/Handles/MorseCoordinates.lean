@@ -7,14 +7,17 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.CriticalSurgery
 
-namespace OAI
+/-!
+# Handles: Morse Coordinates
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -28,8 +31,10 @@ abbrev openCoordinateBall (p q : ℕ) (R : ℝ) := {x : morseCoordinates p q | r
 
 lemma length_cont : Continuous (radiusSq (p := p) (q := q)) := by unfold radiusSq; fun_prop
 lemma morseForm_cont : Continuous (morseForm (p := p) (q := q)) := by unfold morseForm; fun_prop
-@[fun_prop] lemma length_smoothAt (x : morseCoordinates p q) : SmoothAt radiusSq x := by unfold radiusSq; fun_prop
-@[fun_prop] lemma morseForm_smoothAt (x : morseCoordinates p q) : SmoothAt morseForm x := by unfold morseForm; fun_prop
+@[fun_prop] lemma length_smoothAt (x : morseCoordinates p q) : SmoothAt radiusSq x
+  := by unfold radiusSq; fun_prop
+@[fun_prop] lemma morseForm_smoothAt (x : morseCoordinates p q) : SmoothAt morseForm x
+  := by unfold morseForm; fun_prop
 lemma qnorm (x : morseCoordinates p q) : ‖x‖^2 ≤ radiusSq x := by
  rw [Prod.norm_def]; unfold radiusSq; rcases le_total ‖x.1‖ ‖x.2‖ with g|g
  · rw [max_eq_right g]; nlinarith
@@ -82,14 +87,17 @@ lemma cornerParametrization_fst (a : |t| < R) :
     ‖(cornerParametrization R t x).1‖ = levelRadius R (-t) :=
  norm_fromPolar (q := (x.1, _)) (step_pos (abs_lt_neg' a)).le
 
-lemma cornerParametrization_snd (a : |t| < R) : ‖(cornerParametrization R t x).2‖ = levelRadius R t :=
+lemma cornerParametrization_snd (a : |t| < R) : ‖(cornerParametrization R t x).2‖
+  = levelRadius R t :=
  norm_fromPolar (q := (x.2, _)) (step_pos a).le
 
 lemma cornerParametrization_length (a : |t| < R) : radiusSq (cornerParametrization R t x) = R := by
- rw [radiusSq, cornerParametrization_fst x a, cornerParametrization_snd x a, step_sq (abs_lt_neg' a), step_sq a]; ring
+ rw [radiusSq, cornerParametrization_fst x a, cornerParametrization_snd x a,
+   step_sq (abs_lt_neg' a), step_sq a]; ring
 lemma cornerParametrization_morseForm (a : |t| < R) : morseForm
     (cornerParametrization R t x) = t := by
- rw [morseForm, cornerParametrization_fst x a, cornerParametrization_snd x a, step_sq (abs_lt_neg' a), step_sq a]; ring
+ rw [morseForm, cornerParametrization_fst x a, cornerParametrization_snd x a,
+   step_sq (abs_lt_neg' a), step_sq a]; ring
 
 lemma cornerParametrization_range (a : |t| < R) {z : morseCoordinates p q}
     (b : radiusSq z = R) (c : morseForm z = t) :
@@ -105,7 +113,8 @@ lemma cornerParametrization_range (a : |t| < R) {z : morseCoordinates p q}
    (sq_eq_sq₀ j.le (norm_nonneg _)).mp (by linarith)
  exact ⟨(normalize (norm_pos_iff.mp (p.symm ▸ i)),
       normalize (norm_pos_iff.mp (q.symm ▸ j))),
-      by simp [normalize, cornerParametrization, p, q, norm_ne_zero_iff.mpr (norm_pos_iff.mp (p.symm ▸ i)),
+      by simp [normalize, cornerParametrization, p, q, norm_ne_zero_iff.mpr (norm_pos_iff.mp
+        (p.symm ▸ i)),
           norm_ne_zero_iff.mpr (norm_pos_iff.mp (q.symm ▸ j))]⟩
 
 end DifferentialTopology.Handles
@@ -114,4 +123,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

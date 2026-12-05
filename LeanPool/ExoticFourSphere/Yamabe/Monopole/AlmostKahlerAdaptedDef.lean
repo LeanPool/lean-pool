@@ -8,11 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerDef
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.RotationGroup
 
-namespace OAI
-
 /-! Pointwise adaptation to the twisted almost-Kähler sign-pair of two-forms. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -42,4 +40,4 @@ end Yamabe.Monopole.TwistedAlmostKahler
 
 end
 
-end OAI
+end ExoticFourSphere

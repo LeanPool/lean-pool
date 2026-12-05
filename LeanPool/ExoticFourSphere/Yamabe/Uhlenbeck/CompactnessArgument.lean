@@ -12,8 +12,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 
-namespace OAI
-
 /-!
 # Extending bundles and fields from a dense set
 
@@ -23,6 +21,8 @@ connection whose local representatives extend (`GlueConn`).
 This latter version requires that relative gauges extend away from
 isolated points; this is the hypothesis `CanGlue`.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -336,7 +336,8 @@ public theorem extend_bundle_of_conn [T2Space G]
   intro x hx
   obtain ⟨c, hc, ec⟩ := reg x hx
   have hc' : ∀ᶠ y in 𝓝 x, (1 : Bundle X G).SmoothConnectionAt ⊤ c y := by
-    simpa only [nhdsWithin_univ, Bundle.SmoothConnectionAt] using Bundle.SmoothConnectionWithin.eventually hc uniqueDiffOnLeaves_univ Bundle.regularWithin_one
+    simpa only [nhdsWithin_univ, Bundle.SmoothConnectionAt] using
+      Bundle.SmoothConnectionWithin.eventually hc uniqueDiffOnLeaves_univ Bundle.regularWithin_one
   rw [eventually_nhdsWithin_iff] at ec
   filter_upwards [hs.mem_nhds hx, hc', ec.eventually_nhds, can x hx] with y hy hc ec can
   by_cases e : y = x
@@ -381,7 +382,8 @@ theorem eq_ca_dense {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [Model
     (hx : x ∈ closure u) (ha : P.SmoothConnectionAt ⊤ A x) (hb : P.SmoothConnectionAt ⊤ B x)
     (e : A =ᶠ[𝓝[u] x] B) :
     A x = B x := by
-  exact Bundle.potentialWithin_inj.mp <| eq_va_dense hx ha hb (e.mono fun _ => Bundle.potentialWithin_congr_right)
+  exact Bundle.potentialWithin_inj.mp <| eq_va_dense hx ha hb (e.mono fun _ =>
+    Bundle.potentialWithin_congr_right)
 
 /-- Extend sections by pasting extensions in frame coordinates. -/
 theorem extend_va {B : VectorBundle X V} {v : X → V}
@@ -408,4 +410,4 @@ end Yamabe.Uhlenbeck.Compactness.Extension
 
 end
 
-end OAI
+end ExoticFourSphere

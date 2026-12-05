@@ -22,17 +22,16 @@ import LeanPool.ExoticFourSphere.Yamabe.Index.SymbolInvariance
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.FredholmAugmentation
 import LeanPool.ExoticFourSphere.Yamabe.Dirac.CliffordIndex
 
-namespace OAI
-
 /-! The index of the gauge equations equals the full Dirac symbol index.
 No sphericality required here.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
 namespace Yamabe.Index
 
-set_option autoImplicit false
 open scoped Yamabe.NormedInstances
 open Manifolds Monopole Fredholm Gauge
 
@@ -68,4 +67,4 @@ end Yamabe.Index
 
 end
 
-end OAI
+end ExoticFourSphere

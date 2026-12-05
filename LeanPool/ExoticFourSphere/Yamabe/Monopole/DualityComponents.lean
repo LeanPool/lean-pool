@@ -13,8 +13,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Form.ExteriorDerivative
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.DualityRepresentations
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinForms
 
-namespace OAI
-
 /-!
 # Components via a coframe
 
@@ -27,7 +25,7 @@ Rotation/gauge covariance and the resulting smoothness in bundles handled
 separately.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 
@@ -124,7 +122,8 @@ variable {X : Type} [TopologicalSpace X] [Space X]
 
 omit [FiniteDimensional ℝ V] in
 private theorem sw_pull_aux (hc : SmoothWithin n c s x) (hc' : (c x).IsInvertible) :
-    SmoothWithin n (fun y => (Alternating.pullL (c y).inverse : Alternating E V 2 →L[ℝ] Alternating E4 V 2)) s x :=
+    SmoothWithin n (fun y => (Alternating.pullL (c y).inverse : Alternating E V 2 →L[ℝ]
+      Alternating E4 V 2)) s x :=
   (Smooth.of_contDiff Alternating.contDiff_pullL).comp_smoothWithin (hc.clm_inverse hc')
 
 omit [FiniteDimensional ℝ V] in
@@ -144,9 +143,9 @@ end DualityComponents
 end Yamabe.Monopole
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Components via a coframe: gauge covariance and bundle constructions
@@ -158,7 +157,6 @@ bundle regularity by trivializing. The bundle lemma requires no regularity
 or normalization of frames themselves.
 -/
 
-set_option autoImplicit false
 
 public section
 
@@ -261,4 +259,4 @@ end DualityComponents
 end Yamabe.Monopole
 
 end
-end OAI
+end ExoticFourSphere

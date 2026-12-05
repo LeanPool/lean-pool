@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 public import Mathlib.Analysis.Normed.Operator.Mul
 import Mathlib.Analysis.Normed.Operator.Banach
 
-namespace OAI
-
 /-!
 Pointwise bilinear operations as bundled continuous bilinear maps.
 
@@ -20,6 +18,8 @@ Pointwise bilinear operations as bundled continuous bilinear maps.
 * `HilbertSections.map₂_apply` identifies the resulting section pointwise
   when the pointwise operator preserves membership.
 -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 open scoped Yamabe.NormedInstances
@@ -83,7 +83,8 @@ def map₂ : HilbertSections p →L[ℝ] HilbertSections q →L[ℝ] HilbertSect
     lift₂ (fun x => (D x).bilinearComp (eval x) (eval x)) h
   else 0
 
-theorem map₂_apply (h : ∀ (a : HilbertSections p) (b : HilbertSections q), r (fun x => D x (a x) (b x)))
+theorem map₂_apply (h : ∀ (a : HilbertSections p) (b : HilbertSections q), r (fun x =>
+  D x (a x) (b x)))
     (a : HilbertSections p) (b : HilbertSections q) (x : X) :
     (map₂ D a b : HilbertSections r) x = D x (a x) (b x) := by
   delta map₂
@@ -101,18 +102,21 @@ variable {X E F : Type} [TopologicalSpace X] [Space X]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   (V : VectorBundle X E) (W : VectorBundle X F) (m : ℕ)
 
-@[expose] def smulSobolev : (1 : VectorBundle X ℝ).SobolevSections m →L[ℝ] V.SobolevSections m →L[ℝ] V.SobolevSections m :=
+@[expose] def smulSobolev : (1 : VectorBundle X ℝ).SobolevSections m →L[ℝ] V.SobolevSections m
+  →L[ℝ] V.SobolevSections m :=
   HilbertSections.map₂ (fun _ => ContinuousLinearMap.lsmul ℝ ℝ)
 
 @[expose] def smulRightSobolev :
-    (V.hom (1 : VectorBundle X ℝ)).SobolevSections m →L[ℝ] W.SobolevSections m →L[ℝ] (V.hom W).SobolevSections m :=
+    (V.hom (1 : VectorBundle X ℝ)).SobolevSections m →L[ℝ] W.SobolevSections m →L[ℝ] (V.hom
+      W).SobolevSections m :=
   HilbertSections.map₂ (fun _ => ContinuousLinearMap.smulRightL ℝ E F)
 
-@[expose] def applySobolev : (V.hom W).SobolevSections m →L[ℝ] V.SobolevSections m →L[ℝ] W.SobolevSections m :=
+@[expose] def applySobolev : (V.hom W).SobolevSections m →L[ℝ] V.SobolevSections m →L[ℝ]
+  W.SobolevSections m :=
   HilbertSections.map₂ (fun _ => ContinuousLinearMap.id ℝ (E →L[ℝ] F))
 
 end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

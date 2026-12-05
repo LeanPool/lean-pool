@@ -7,13 +7,13 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.OrientationMaps
 import Mathlib.GroupTheory.Perm.Fin
 
-namespace OAI
-
 /-!
 # Product orientations
 
 The usual associativity and graded-commutativity laws hold.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -90,7 +90,8 @@ theorem map_prodCongr [FiniteDimensional ℝ V] [FiniteDimensional ℝ W]
 
 theorem fmap_prodMap [FiniteDimensional ℝ V] [FiniteDimensional ℝ W]
     {f : V →ₗ[ℝ] U} {g : W →ₗ[ℝ] Z}
-    (hf : Function.Bijective f) (hg : Function.Bijective g) (a : LinearOrientation V) (b : LinearOrientation W) :
+    (hf : Function.Bijective f) (hg : Function.Bijective g) (a : LinearOrientation V) (b
+      : LinearOrientation W) :
     fmap (f.prodMap g) (prod a b) = prod (fmap f a) (fmap g b) := by
   rw [fmap_of_bijective hf, fmap_of_bijective hg, ← map_prodCongr, ← fmap_toLinearMap,
     LinearEquiv.coe_prodCongr]
@@ -145,7 +146,8 @@ theorem map_prodAssoc_symm
 theorem map_prodUnique [FiniteDimensional ℝ V] [Unique W] (a : LinearOrientation V) :
     map .prodUnique (prod a (pos W)) = a := by
   obtain ⟨s, rfl⟩ := exists_smul_finBasis a
-  rw [SignEquiv.map_smul, SignEquiv.smul_apply, SignEquiv.map_smul, ← basis_fin_zero (Basis.empty W),
+  rw [SignEquiv.map_smul, SignEquiv.smul_apply, SignEquiv.map_smul,
+    ← basis_fin_zero (Basis.empty W),
       prod_basis, map_basis]
   congr 1
   apply basis_congr_cast rfl
@@ -157,7 +159,8 @@ theorem map_prodUnique [FiniteDimensional ℝ V] [Unique W] (a : LinearOrientati
 theorem map_uniqueProd [Unique V] [FiniteDimensional ℝ W] (b : LinearOrientation W) :
     map .uniqueProd (prod (pos V) b) = b := by
   obtain ⟨s, rfl⟩ := exists_smul_finBasis b
-  rw [SignEquiv.map_smul, SignEquiv.map_smul, ← basis_fin_zero (Basis.empty V), prod_basis, map_basis]
+  rw [SignEquiv.map_smul, SignEquiv.map_smul, ← basis_fin_zero (Basis.empty V), prod_basis,
+    map_basis]
   congr 1
   symm
   apply basis_congr_cast (Nat.zero_add _).symm
@@ -228,7 +231,7 @@ theorem sign_finAddFlip (n m : ℕ) :
     rw [← Nat.add_assoc, Nat.add_sub_cancel, Nat.add_mul, pow_add,
         (Nat.even_mul_succ_self m).neg_one_pow, mul_one]
 
-theorem basis_reindex_finAddFlip (b : Basis (Fin (n+m)) ℝ V) :
+theorem basis_reindex_finAddFlip (b : Basis (Fin (n + m)) ℝ V) :
     basis (b.reindex finAddFlip) = (-1 : ℤˣ) ^ (n*m) • basis b := by
   rw [← sign_finAddFlip, ← basis_reindex,
       ← basis_reindex_finCongr (b.reindex finAddFlip) (Nat.add_comm m n)]
@@ -250,7 +253,8 @@ theorem map_prodComm [FiniteDimensional ℝ V] [FiniteDimensional ℝ W]
       (-1 : ℤˣ) ^ (finrank ℝ V * finrank ℝ W) • prod b a := by
   obtain ⟨s, rfl⟩ := exists_smul_finBasis a
   obtain ⟨t, rfl⟩ := exists_smul_finBasis b
-  simp only [SignEquiv.map_smul, SignEquiv.smul_apply, prod_basis, map_basis, basis_comm, ← mul_smul]
+  simp only [SignEquiv.map_smul, SignEquiv.smul_apply, prod_basis, map_basis, basis_comm,
+    ← mul_smul]
   congr 1
   ac_rfl
 
@@ -260,4 +264,4 @@ end Yamabe.Fredholm
 
 end
 
-end OAI
+end ExoticFourSphere

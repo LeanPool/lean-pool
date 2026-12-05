@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Continuation.SaturationHypotheses
 import LeanPool.ExoticFourSphere.Yamabe.Continuation.BundleLaplacian
 
-namespace OAI
-
 /-!
 # Saturation of the span of resolvent probes
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Continuation.ResolventProbe.Saturation
 
@@ -71,9 +71,9 @@ public theorem saturation
 
 end Yamabe.Continuation.ResolventProbe.Saturation
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Saturation by resolvent probes. -/
 
@@ -97,4 +97,4 @@ public theorem SaturationHypotheses.saturation
 
 end Yamabe.Continuation.ResolventProbe
 
-end OAI
+end ExoticFourSphere

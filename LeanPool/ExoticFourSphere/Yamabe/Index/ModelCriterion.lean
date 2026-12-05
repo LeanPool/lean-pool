@@ -8,11 +8,10 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Index.BundleEquivalence
 public import LeanPool.ExoticFourSphere.Yamabe.Dirac.CliffordIndexDef
 
-namespace OAI
-
 /-! What it means for a model to have a given index. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 open scoped Yamabe.NormedInstances
 
 @[expose] public noncomputable section
@@ -36,7 +35,8 @@ structure ClutchedBundle (sp : RoundGeometry P) (f : Sp1 → E ≃L[ℝ] E) wher
   southFrame : X → E ≃L[ℝ] E
   smooth_north : bundle.SmoothFrameOn ⊤ northFrame sp.positiveChart.region
   smooth_south : bundle.SmoothFrameOn ⊤ southFrame sp.negativeChart.region
-  clutch : ∀ x ∈ sp.positiveChart.region ∩ sp.negativeChart.region, ∀ v, northFrame x v = southFrame x (f (sp.eqQuat x) v)
+  clutch : ∀ x ∈ sp.positiveChart.region ∩ sp.negativeChart.region, ∀ v, northFrame x v
+    = southFrame x (f (sp.eqQuat x) v)
 
 /-- Covector written in the orthonormal frame set by spinor `t`. -/
 def coeff (sp : RoundGeometry P) (t : Spin4) (x : X) (ξ : Rn 4 →L[ℝ] ℝ) : Rn 4 :=
@@ -62,4 +62,4 @@ end Yamabe.Index.SymbolModel
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerDef
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Form.ExteriorDerivative
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.InducedOrientation
 
-namespace OAI
-
 /-!
 # Validity of calibrated geometry
 
@@ -19,7 +17,7 @@ real one-form α with dα = ω. Smooth families require jointly smooth
 presentations, locally on parameter × space (d taken only in space).
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -41,7 +39,8 @@ def mpull (f : X → Y) (a : Y → TwistedAlmostKahler F) : X → TwistedAlmostK
 
 /-- Bare torsion in a presentation. -/
 def bare (θ : Solder X E4) (α : Form X ℝ 1) : Form X ℂ 3 :=
-  fun x => exteriorDerivative (fun y => beta (θ y)) x + I • Alternating.scalarWedge (α x) (beta (θ x))
+  fun x => exteriorDerivative (fun y => beta (θ y)) x + I • Alternating.scalarWedge (α x) (beta
+    (θ x))
 
 /-- Logarithmic differential. -/
 def logDiff (q : X → ℝ) : Form X ℝ 1 :=
@@ -81,8 +80,10 @@ def Valid (o : Orientation X) (g : Riemannian X) (a : X → TwistedAlmostKahler 
 structure FramePresentation (o : Orientation X) (g : P → Riemannian X)
     (a : P → X → TwistedAlmostKahler E)
     (θ : P → Solder X E4) (α : P → Form X ℝ 1) (p : P) (x : X) : Prop where
-  theta : (((tangentBundle X).hom (1 : VectorBundle X E4)).pull Prod.snd).SmoothSectionAt ⊤ (Function.uncurry θ) (p, x)
-  alpha : (((1 : VectorBundle X ℝ).forms 1).pull Prod.snd).SmoothSectionAt ⊤ (Function.uncurry α) (p, x)
+  theta : (((tangentBundle X).hom (1 : VectorBundle X E4)).pull Prod.snd).SmoothSectionAt ⊤
+    (Function.uncurry θ) (p, x)
+  alpha : (((1 : VectorBundle X ℝ).forms 1).pull Prod.snd).SmoothSectionAt ⊤ (Function.uncurry
+    α) (p, x)
   q : SmoothAt ⊤ (fun y : P × X => (a y.1 y.2).q) (p, x)
   local_match : ∀ᶠ y in 𝓝 (p, x), Matches o (g y.1) (a y.1) (θ y.1) (α y.1) y.2
 
@@ -95,4 +96,4 @@ end Yamabe.Monopole.TwistedAlmostKahler
 
 end
 
-end OAI
+end ExoticFourSphere

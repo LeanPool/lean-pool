@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Continuation.LocalSplitting
 public import Mathlib.Topology.Homotopy.LocallyContractible
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 
-namespace OAI
-
 /-!
 For a homomorphism of topological groups with local sections,
 apply the blocks lemma by identifying preimages of contractible
@@ -19,7 +17,7 @@ windows with a product with the kernel. Path-connectedness of the
 kernel ensures changes of trivialization have no effect on cohomology.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Continuation.RationalCohomology.Hirsch
@@ -154,7 +152,8 @@ theorem locallyStable_of_sections (hp : HasLocalSections p) : LocallyStable (q p
     obtain ⟨U,_,hx,s,hs⟩ := hp x
     exact ⟨_,hs ⟨x,hx⟩⟩
   · intro W n a ha
-    have iso := RationalComplex.Hom.iso_of_bijective (f := cochainComplex.pullbackHom (L W).coord) (L W).bijective
+    have iso := RationalComplex.Hom.iso_of_bijective (f := cochainComplex.pullbackHom (L
+      W).coord) (L W).bijective
     obtain ⟨b,hb,rfl⟩ := iso.surj n _ ha
     exact ⟨⟨fun V => H.pull (L V).coord b,fun _ => hb.H_pull _,
       fun _ _ e => LocalSection.comm _ _ e b⟩,rfl⟩
@@ -175,7 +174,8 @@ theorem kernel_of_windows (hp : HasLocalSections p) (d : ℤ)
 
 variable [MetrizableSpace G] [PreconnectedSpace G] [ContractibleSpace E]
 
-public theorem bound_ker (hp : HasLocalSections p) (hx : VanishesAbove G 0) : VanishesAbove p.ker 0 :=
+public theorem bound_ker (hp : HasLocalSections p) (hx : VanishesAbove G 0)
+  : VanishesAbove p.ker 0 :=
   kernel_of_windows p hp 0 ((locallyStable_of_sections p hp).bound_window hx)
 
 public theorem poly_ker (hp : HasLocalSections p) (hx : PolynomialGenerator G) :
@@ -186,4 +186,4 @@ end Yamabe.Continuation.RationalCohomology.Hirsch
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -28,9 +28,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.Background
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SpinorNorm
 import LeanPool.ExoticFourSphere.Yamabe.Localization.TorusDivergence
 
-namespace OAI
+/-!
+# Localization: Spin Charge
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 namespace Yamabe.Localization.Seam.ChernWeil.ChargeEstimates
 
@@ -65,7 +68,8 @@ private theorem tangential {u : TangentialTrace} (hu : Smooth 1 u)
   have hd : sliceDerivative i (c.v ∘ Prod.mk 0) y = (sliceDerivative i u y).spinor := by
     rw [← he', sliceDerivative_clm hu, TangentialFiber.vL_apply]
   unfold sliceDerivative diff at hd
-  rw [diffWithin_comp (mem_univ y) uniqueDiffOnLeaves_univ hv (smoothWithin_const.prodMk smoothWithin_id) hm,
+  rw [diffWithin_comp (mem_univ y) uniqueDiffOnLeaves_univ hv (smoothWithin_const.prodMk
+    smoothWithin_id) hm,
     diffWithin_inr (mem_univ y) uniqueDiffOnLeaves_univ] at hd
   rw [nabla, TangentialFiber.v_add, TangentialFiber.v_adjoint, he y, pack_a, pack_v]
   exact congrArg (· + Spinor.act (c.A (0,y) (0, Hexagonal.e i)) (c.v (0,y))) hd
@@ -74,7 +78,8 @@ private theorem dirac {u : TangentialTrace} (hu : Smooth 1 u) (hm : MapsTo (Prod
     (y : Tor3) (hv : SmoothWithin 1 c.v S (0, y)) (he : ∀ y, u y = (pack (c (0, y))).tan) :
     cylinderEquation.diracWithin 1 c.A c.v S (0, y) =
       cylinderEquation.nablaW 1 c.A c.v S (0, y) (1,0) + Flux.dirac u y := by
-  change Dirac.contract Spinor.cliff (Hexagonal.frame (0, y)) (cylinderEquation.nablaW 1 c.A c.v S (0, y)) = _
+  change Dirac.contract Spinor.cliff (Hexagonal.frame (0, y)) (cylinderEquation.nablaW 1 c.A c.v
+    S (0, y)) = _
   have hcol i : (Hexagonal.frame (0, y)).inverse (E4.basis i) = Hexagonal.col i := by
     rw [Hexagonal.frame_inverse, ← Hexagonal.frameL_col]
     exact ContinuousLinearEquiv.symm_apply_apply ..
@@ -85,7 +90,8 @@ private theorem dirac {u : TangentialTrace} (hu : Smooth 1 u) (hm : MapsTo (Prod
 end Hex
 
 venues X E
-variable {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup} {z : Configuration X} {u : TangentialTrace}
+variable {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup} {z : Configuration X} {u
+  : TangentialTrace}
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
@@ -110,7 +116,8 @@ public theorem edge (hc : t.Covers) (he : ⇑u = configurationPointwiseTrace t B
   rw [v he, norm_v] at hy
   exact hy
 
-variable {q : Equation X} (hr : CollarCompatible t B q) (hz : B.bundle.SmoothConfig ⊤ z) (hop : q.operator B.bundle z = 0)
+variable {q : Equation X} (hr : CollarCompatible t B q) (hz : B.bundle.SmoothConfig ⊤ z) (hop
+  : q.operator B.bundle z = 0)
   (he : ⇑u = configurationPointwiseTrace t B z)
 include hr hz hop he
 
@@ -129,14 +136,16 @@ private theorem normal (y : Tor3) :
   have hv : SmoothWithin 1 c.v t.domain (0, y) := by
     simpa only [Bundle.positiveSpinors, Bundle.push_one, Bundle.smoothSectionWithin_one] using hc.v
   have hd : cylinderEquation.diracWithin 1 c.A c.v t.domain (0, y) = 0 :=
-    ((Equation.operatorWithin_eq_zero ..).mp (hr.operatorWithin_cutConfig_zero hz1 hop (t.centralSlice_domain y))).2
+    ((Equation.operatorWithin_eq_zero ..).mp (hr.operatorWithin_cutConfig_zero hz1 hop
+      (t.centralSlice_domain y))).2
   rw [dirac hu hm y hv (congrFun he)] at hd
   calc
     _ = diffWithin (fun p => ‖c.v p‖ ^ 2) t.domain (0, y) (1, 0) := by
       simp only [c, Function.comp_def, norm_v]
     _ = 2 * ⟪cylinderEquation.nablaW 1 c.A c.v t.domain (0, y) (1, 0), c.v (0, y)⟫ := by
       rw [real_inner_comm]
-      exact Bundle.diffWithin_norm_sq SpinGaugeGroup.inner_pos t.uniqueDiffOnLeaves_domain (t.centralSlice_domain y) Bundle.regularWithin_one _ hc.v _
+      exact Bundle.diffWithin_norm_sq SpinGaugeGroup.inner_pos t.uniqueDiffOnLeaves_domain
+        (t.centralSlice_domain y) Bundle.regularWithin_one _ hc.v _
     _ = _ := by
       rw [eq_neg_of_add_eq_zero_left hd, inner_neg_left, v he]
       ring
@@ -153,4 +162,4 @@ public theorem spin_identity [CompactSpace X] {o : Orientation X}
 
 end Yamabe.Localization.Seam.ChernWeil.ChargeEstimates
 
-end OAI
+end ExoticFourSphere

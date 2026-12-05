@@ -11,8 +11,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SectionTests
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 
-namespace OAI
-
 /-!
 # Regularity of differential operators
 
@@ -22,6 +20,8 @@ Both are local statements. We work in frames, applying `leibniz_clm`.
 
 We also show an operator with zero symbol is given by a bundle morphism.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -58,7 +58,8 @@ include h
 
 /-- Smoothness of the lifted symbol as a bundle morphism. -/
 theorem symbolLift_smooth (hP : P.Regular ⊤) :
-    ((((tangentBundle X).pull Prod.snd).hom (P.pull Prod.snd)).hom (Q.pull Prod.snd)).SmoothSectionOn ⊤
+    ((((tangentBundle X).pull Prod.snd).hom (P.pull Prod.snd)).hom (Q.pull
+      Prod.snd)).SmoothSectionOn ⊤
       (fun z => symbolLift (σ z.1 z.2)) (s ×ˢ univ) := by
   rintro ⟨t,x⟩ ⟨ht,-⟩
   -- Test on frame inputs based at x.
@@ -79,7 +80,8 @@ theorem symbolLift_smooth (hP : P.Regular ⊤) :
   rfl
 
 theorem symbolBilinear_smooth (hP : P.Regular ⊤) :
-    (((tangentBundle X).pull Prod.snd).dual.hom ((P.pull Prod.snd).hom (Q.pull Prod.snd))).SmoothSectionOn ⊤
+    (((tangentBundle X).pull Prod.snd).dual.hom ((P.pull Prod.snd).hom (Q.pull
+      Prod.snd))).SmoothSectionOn ⊤
       (fun z => symbolBilinear (σ z.1 z.2)) (s ×ˢ univ) := by
   intro z hz
   apply Bundle.smoothSectionWithin_hom_iff_apply.mpr
@@ -129,14 +131,16 @@ theorem regular (hP : P.Regular ⊤)
   have he : ((1 : VectorBundle X V).hom P).SmoothSectionAt ⊤ e x :=
     Bundle.smoothFrameAt_frame.smoothBundleMapAt.smoothSectionAt
   have hw : SmoothWithin (n+1) w a (t,x) := hu.smoothWithin
-  have hdw : (((tangentBundle X).pull Prod.snd).hom (1 : VectorBundle (T × X) V)).SmoothSectionWithin n
+  have hdw : (((tangentBundle X).pull Prod.snd).hom (1 : VectorBundle (T × X)
+    V)).SmoothSectionWithin n
       (fun z => diff (fun y => w (z.1,y)) z.2) a (t,x) := by
     have hw' := hw.smoothSectionWithin_diffWithin_right le_rfl ha uniqueDiffOnLeaves_univ
     rw [tangentBundle_self, Bundle.pull_one] at hw'
     exact hw'
   have hea : ((1 : VectorBundle (T × X) V).hom (P.pull Prod.snd)).SmoothSectionWithin n
       (fun z => e z.2) a (t,x) := by
-    have hea := (he.of_le (le_top (a := n))).pull_smoothWithin (y := (t,x)) (r := a) smoothWithin_snd
+    have hea := (he.of_le (le_top (a := n))).pull_smoothWithin (y := (t,x)) (r :=
+      a) smoothWithin_snd
     rw [← Bundle.hom_pull, Bundle.pull_one] at hea
     exact hea
   have hL := (h.symbolLift_smooth hP _ ha).of_le (le_top (a := n))
@@ -147,7 +151,8 @@ theorem regular (hP : P.Regular ⊤)
   filter_upwards [self_mem_nhdsWithin, hw.eventually,
     hsnd.eventually (he.eventually (Bundle.regular_one.hom hP _))] with ⟨p,y⟩ hz hwy hey
   have hy : SmoothAt 1 (fun b => w (p,b)) y :=
-    (hwy.of_le le_add_self).comp (f := fun b => (p,b)) (x := y) (smoothWithin_const.prodMk smoothWithin_id)
+    (hwy.of_le le_add_self).comp (f := fun b => (p,b)) (x := y) (smoothWithin_const.prodMk
+      smoothWithin_id)
       (fun _ _ => ⟨hz.1, mem_univ _⟩)
   have eq : u p = (fun b => e b (w (p,b))) :=
     funext fun b => ((P.frame x b).apply_symm_apply _).symm
@@ -219,7 +224,8 @@ theorem FirstOrder.pointMap_apply {D σ} (h : FirstOrder P Q D σ)
     pointMap P D x (u x) = D u x := by
   let e (y : X) := (P.frame x y).toContinuousLinearMap
   let w (y : X) := (P.frame x y).symm (u y)
-  have he : ((1 : VectorBundle X V).hom P).SmoothSectionAt 1 e x := Bundle.smoothFrameAt_frame.smoothBundleMapAt.smoothSectionAt
+  have he : ((1 : VectorBundle X V).hom P).SmoothSectionAt 1 e x :=
+    Bundle.smoothFrameAt_frame.smoothBundleMapAt.smoothSectionAt
   have hw : SmoothAt 1 w x := hu.smoothAt
   have eq : (fun y => e y (w y)) = u :=
     funext fun y => (P.frame x y).apply_symm_apply _
@@ -234,8 +240,10 @@ theorem FirstOrderFamilyOn.pointMap_smooth {D σ} (h : FirstOrderFamilyOn P Q D 
   rintro ⟨t,x⟩ ⟨ht,-⟩
   apply Bundle.smoothSectionWithin_hom_iff.mpr
   intro v
-  have he : P.SmoothSectionAt ⊤ (fun y => P.frame x y v) x := Bundle.smoothFrameAt_frame.cle_apply smoothAt_const
-  refine (h.smooth ht he).congr_of_eventuallyEq_of_mem (Filter.EventuallyEq.symm ?_) ⟨ht, mem_univ _⟩
+  have he : P.SmoothSectionAt ⊤ (fun y => P.frame x y v) x :=
+    Bundle.smoothFrameAt_frame.cle_apply smoothAt_const
+  refine (h.smooth ht he).congr_of_eventuallyEq_of_mem (Filter.EventuallyEq.symm ?_) ⟨ht,
+    mem_univ _⟩
   have hsnd : Tendsto Prod.snd (𝓝[s ×ˢ univ] (t,x)) (𝓝 x) :=
     continuous_snd.continuousWithinAt
   filter_upwards [self_mem_nhdsWithin, hsnd.eventually (he.eventually (hP _))] with z hz hy
@@ -253,7 +261,8 @@ theorem FirstOrder.pointMap_smooth {D σ} (h : FirstOrder P Q D σ)
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] in
 /-- The differential on vector-valued functions is a first-order operator. -/
 theorem firstOrder_diff :
-    FirstOrder (1 : VectorBundle X V) ((tangentBundle X).hom 1) diff (fun _ ξ v => ξ.smulRight v) where
+    FirstOrder (1 : VectorBundle X V) ((tangentBundle X).hom 1) diff (fun _ ξ v =>
+      ξ.smulRight v) where
   smooth {x u} hu := by
     have h := (Bundle.smoothSectionAt_one.mp hu).smoothSectionAt_diff (le_top (a := (⊤ : ℕ∞) + 1))
     rw [tangentBundle_self, Bundle.pull_one] at h
@@ -264,7 +273,8 @@ theorem firstOrder_diff :
       (Bundle.smoothSectionAt_one.mp hv).hasFDerivWithinAt_inChart
   leibniz hf hu := by
     apply diffWithin_eq (uniqueDiffOnLeaves_univ.uniqueDiffWithinLeaf (mem_univ _))
-    have h := hf.hasFDerivWithinAt_inChart.smul (Bundle.smoothSectionAt_one.mp hu).hasFDerivWithinAt_inChart
+    have h := hf.hasFDerivWithinAt_inChart.smul (Bundle.smoothSectionAt_one.mp
+      hu).hasFDerivWithinAt_inChart
     simp only [Function.comp_apply, inverseCoord_coord_self] at h
     exact h
 
@@ -274,4 +284,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

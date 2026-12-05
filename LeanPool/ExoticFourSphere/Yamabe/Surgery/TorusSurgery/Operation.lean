@@ -9,7 +9,10 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.TorusSurgery.OperationDat
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.TorusSurgery.Gluing
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasConstruction
 
-namespace OAI
+/-! Each of the two parametrizations is an atlas patch. Postcompose
+with local coordinates to get an actual BasedAtlas. -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -22,9 +25,6 @@ namespace Yamabe.Surgery.TorusSurgery
 namespace Gluing
 
 variable {X Y : Type} [TopologicalSpace X] [Space X]
-
-/-! Each of the two parametrizations is an atlas patch. Postcompose
-with local coordinates to get an actual BasedAtlas. -/
 
 namespace TwoChartAtlas
 
@@ -92,7 +92,9 @@ private theorem localDiffeomorphismAt (j : Bool) {x : X} (hx : x ∈ g.domain j)
     change (g.chartEquiv j).symm (g.chartEquiv j x) ∈ g.domain j
     rwa [Equiv.symm_apply_apply]
   have hl : LocalDiffeomorphismAt ⊤ (g.chartEquiv j) ((g.chartEquiv j).symm (g.chartEquiv j x)) :=
-    (ok.localInverseAt hy (by rw [g.target_p]; exact (g.isOpen_domain _).mem_nhds hy)).symm.localDiffeomorphismAt
+    (ok.localInverseAt hy (by
+      rw [g.target_p]
+      exact (g.isOpen_domain _).mem_nhds hy)).symm.localDiffeomorphismAt
   rwa [Equiv.symm_apply_apply] at hl
 
 end TwoChartAtlas
@@ -119,7 +121,8 @@ private theorem charts (h : S.SurgeryConditions) (m : X ≃ Y) :
     rw [eqz z hz,Equiv.symm_apply_apply] at hy
     have na : z ∉ S.axis := fun ha => hy (mem_image_of_mem _ (h.twist_axis.mapsTo ha))
     refine LocalDiffeomorphismAt.of_comp_right ?_ (h.tube_localDiffeomorphismAt z hz)
-    refine ((h.tube_localDiffeomorphismAt _ (h.twist_bij.mapsTo hz)).comp (h.twist_localDiffeomorphismAt z ⟨hz,na⟩)).congr ?_
+    refine ((h.tube_localDiffeomorphismAt _ (h.twist_bij.mapsTo hz)).comp
+      (h.twist_localDiffeomorphismAt z ⟨hz,na⟩)).congr ?_
     filter_upwards [h.zone_open.mem_nhds hz] with w hw
     simp only [Function.comp_apply, eqz w hw, Equiv.symm_apply_apply]
   refine ⟨⟨dom,e,?_,?_,?_⟩, rfl, rfl,
@@ -139,7 +142,8 @@ private theorem charts (h : S.SurgeryConditions) (m : X ≃ Y) :
   · intro i j x hx hy
     by_cases hij : i = j
     · subst j
-      exact LocalDiffeomorphismAt.id.congr (Eventually.of_forall (fun _ => (e i).symm_apply_apply _))
+      exact LocalDiffeomorphismAt.id.congr (Eventually.of_forall (fun _ =>
+        (e i).symm_apply_apply _))
     cases i <;> cases j
     · exact (hij rfl).elim
     · change LocalDiffeomorphismAt ⊤ (n.symm ∘ m) x
@@ -148,7 +152,8 @@ private theorem charts (h : S.SurgeryConditions) (m : X ≃ Y) :
       have l := overlap (n.symm (m x)) hy (by rw [eq]; exact hx)
       rw [← eq x]
       exact (l.of_left (g := n.symm ∘ m) (Eventually.of_forall fun w => by
-        simp only [Function.comp_apply, Equiv.apply_symm_apply, Equiv.symm_apply_apply])).symm.localDiffeomorphismAt
+        simp only [Function.comp_apply, Equiv.apply_symm_apply,
+          Equiv.symm_apply_apply])).symm.localDiffeomorphismAt
     · exact overlap x hx hy
     · exact (hij rfl).elim
 
@@ -168,7 +173,8 @@ private theorem build [T2Space Z] {E : Type}
       rw [← em]
       exact g.localDiffeomorphismAt ok false (dom.symm ▸ hx)
     · intro z hz
-      refine ((g.localDiffeomorphismAt ok true (tube z hz).1).comp (h.tube_localDiffeomorphismAt z hz)).congr ?_
+      refine ((g.localDiffeomorphismAt ok true (tube z hz).1).comp (h.tube_localDiffeomorphismAt
+        z hz)).congr ?_
       filter_upwards [h.zone_open.mem_nhds hz] with w hw using (tube w hw).2.symm
   have := compact h d
   have := t2 h d
@@ -189,7 +195,8 @@ variable {X Z : Type}
   [SecondCountableTopology X]
 
 omit [FiniteDimensional ℝ E] in
-public theorem SurgeryConditions.exists_operation (h : S.SurgeryConditions) : Nonempty (S.Operation E) :=
+public theorem SurgeryConditions.exists_operation (h : S.SurgeryConditions)
+  : Nonempty (S.Operation E) :=
     Gluing.build h (Equiv.refl X)
 
 /-- Perform the surgery. -/
@@ -200,4 +207,4 @@ end Yamabe.Surgery.TorusSurgery
 
 end
 
-end OAI
+end ExoticFourSphere

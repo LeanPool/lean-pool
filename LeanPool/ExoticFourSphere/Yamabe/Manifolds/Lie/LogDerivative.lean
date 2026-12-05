@@ -9,14 +9,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Adjoint
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Differentiate.Attributes
 
-namespace OAI
-
 /-!
 # Left logarithmic derivative
 
 The leafwise differential in left-translation charts gives the logarithmic
 derivative and its chain rule.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -104,7 +104,8 @@ theorem logDerivativeWithin_mul_apply (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
 theorem logDerivativeWithin_mul (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hf : SmoothWithin 1 f s x) (hg : SmoothWithin 1 g s x) :
     logDerivativeWithin (fun y ↦ f y * g y) s x =
-      (Ad G ((g x)⁻¹)).toContinuousLinearMap ∘L logDerivativeWithin f s x + logDerivativeWithin g s x :=
+      (Ad G ((g x)⁻¹)).toContinuousLinearMap ∘L logDerivativeWithin f s x
+        + logDerivativeWithin g s x :=
   DFunLike.ext _ _ (logDerivativeWithin_mul_apply hx hs hf hg)
 
 theorem logDerivativeWithin_hom (p : G →G H) (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
@@ -118,8 +119,10 @@ theorem logDerivativeWithin_hom_apply (p : G →G H) (hx : x ∈ s) (hs : Unique
     logDerivativeWithin (fun y ↦ p (f y)) s x v = p.dLie (logDerivativeWithin f s x v) :=
   DFunLike.congr_fun (logDerivativeWithin_hom p hx hs hf) v
 
-theorem logDerivativeWithin_inv (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hf : SmoothWithin 1 f s x) :
-    logDerivativeWithin (fun y ↦ (f y)⁻¹) s x = -((Ad G (f x)).toContinuousLinearMap ∘L logDerivativeWithin f s x) := by
+theorem logDerivativeWithin_inv (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hf
+  : SmoothWithin 1 f s x) :
+    logDerivativeWithin (fun y ↦ (f y)⁻¹) s x = -((Ad G (f x)).toContinuousLinearMap ∘L
+      logDerivativeWithin f s x) := by
   have h := (logDerivativeWithin_mul hx hs hf hf.ginv).symm
   simp only [mul_inv_cancel, inv_inv] at h
   rw [eq_neg_iff_add_eq_zero, add_comm, h]
@@ -155,7 +158,8 @@ theorem logDerivative_hom_apply (p : G →G H) (hf : SmoothAt 1 f x) (v : E) :
   logDerivativeWithin_hom_apply p (mem_univ _) uniqueDiffOnLeaves_univ hf v
 
 theorem logDerivative_inv (hf : SmoothAt 1 f x) :
-    logDerivative (fun y ↦ (f y)⁻¹) x = -((Ad G (f x)).toContinuousLinearMap ∘L logDerivative f x) :=
+    logDerivative (fun y ↦ (f y)⁻¹) x = -((Ad G (f x)).toContinuousLinearMap ∘L logDerivative f
+      x) :=
   logDerivativeWithin_inv (mem_univ _) uniqueDiffOnLeaves_univ hf
 
 theorem logDerivative_inv_apply (hf : SmoothAt 1 f x) (v : E) :
@@ -163,8 +167,10 @@ theorem logDerivative_inv_apply (hf : SmoothAt 1 f x) (v : E) :
   logDerivativeWithin_inv_apply (mem_univ _) uniqueDiffOnLeaves_univ hf v
 
 attribute [dy_abbrev] logDerivativeWithin logDerivative
-attribute [dy] logDerivativeWithin_mul_apply logDerivativeWithin_inv_apply logDerivativeWithin_hom_apply
-attribute [dy 1100] logDerivative_mul_apply logDerivative_inv_apply logDerivative_hom_apply logDerivative_exp_smul_apply
+attribute [dy] logDerivativeWithin_mul_apply logDerivativeWithin_inv_apply
+  logDerivativeWithin_hom_apply
+attribute [dy 1100] logDerivative_mul_apply logDerivative_inv_apply logDerivative_hom_apply
+  logDerivative_exp_smul_apply
 
 end Lie
 end Yamabe.Manifolds
@@ -173,4 +179,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

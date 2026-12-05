@@ -11,13 +11,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Localization.SignOrbitDef
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.EnergySpliceDef
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.CalibrationProjection
 
-namespace OAI
-
 /-!
 Integrated energy terms for the localization estimates.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -43,7 +41,8 @@ def APriori (A C L : ℝ) : Prop :=
     [TopologicalSpace X] [Space X] [Model X E] [MeasurableSpace X]
     [T2Space X] [SecondCountableTopology X] [BorelSpace X]
     [Unparameterized X] [RegularModel X ⊤] [CompactSpace X]
-    {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X}
+    {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z
+      : Configuration X}
     {t : ℝ},
     EstimateHypotheses b o q B z A C t → Bounded q B z L
 
@@ -52,7 +51,8 @@ def ClampBound (L H : ℝ) : Prop :=
     [TopologicalSpace X] [Space X] [Model X E] [MeasurableSpace X]
     [T2Space X] [SecondCountableTopology X] [BorelSpace X]
     [Unparameterized X] [RegularModel X ⊤] [CompactSpace X]
-    {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X}
+    {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z
+      : Configuration X}
     {t : ℝ}
     {A C : ℝ},
     EstimateHypotheses b o q B z A C t → Bounded q B z L →
@@ -63,7 +63,8 @@ def Detect (η : ℝ) : Prop :=
     [TopologicalSpace X] [Space X] [Model X E] [MeasurableSpace X]
     [T2Space X] [SecondCountableTopology X] [BorelSpace X]
     [Unparameterized X] [RegularModel X ⊤] [CompactSpace X]
-    {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X}
+    {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z
+      : Configuration X}
     {t : ℝ}
     {A C : ℝ},
     EstimateHypotheses b o q B z A C t →
@@ -146,4 +147,4 @@ end Yamabe.Localization.Energy.Bootstrap
 
 end
 
-end OAI
+end ExoticFourSphere

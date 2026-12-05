@@ -8,9 +8,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryFieldSliceData
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryFieldReference
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryFieldFiber
 
-namespace OAI
-
 /-! Differential operators on the boundary. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -49,4 +49,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

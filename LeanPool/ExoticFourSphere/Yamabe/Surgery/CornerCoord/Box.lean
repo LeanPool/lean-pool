@@ -9,11 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CornerFans
 import Mathlib.Analysis.Normed.Group.AddCircle
 import Mathlib.Topology.MetricSpace.Thickening
 
-namespace OAI
-
 /-! Uniform neighborhoods around a corner torus. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 
@@ -57,4 +55,4 @@ end Yamabe.Surgery.CornerCoord
 
 end
 
-end OAI
+end ExoticFourSphere

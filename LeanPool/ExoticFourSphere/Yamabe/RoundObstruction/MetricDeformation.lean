@@ -16,9 +16,10 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.MaximumBounds
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-/-! The metric and coefficients vary from the calibrated to the ordinary monopole equation along a smooth family that preserves orientation. -/
+/-! The metric and coefficients vary from the calibrated to the ordinary monopole equation along
+a smooth family that preserves orientation. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 The terminal deformation from a calibrated equation to an ordinary equation.
@@ -32,7 +33,6 @@ connections and prescription values can be combined directly and so
 that paths use a single rotation background including both endpoints.
 -/
 
-set_option autoImplicit false
 
 public section
 noncomputable section
@@ -54,7 +54,8 @@ private lemma affine {G : Type} [Group G] [TopologicalSpace G] [Space G] [LieGro
     {w : ℝ → ℝ} (hw : Smooth ⊤ w) :
     P.ConnectionFamilyWithin ⊤ (fun t x ↦ A t x + w t • (B t x - A t x)) s t x := by
   unfold Bundle.ConnectionFamilyWithin at *
-  refine (ha.add ((hb.sub ha).smul (hw.comp_smoothWithin smoothWithin_fst))).congr_of_eventuallyEq_insert ?_
+  refine (ha.add ((hb.sub ha).smul (hw.comp_smoothWithin
+    smoothWithin_fst))).congr_of_eventuallyEq_insert ?_
   refine Eventually.of_forall fun z ↦ ?_
   dsimp only [Bundle.potentialWithin, Bundle.gaugeWithin]
   rw [ContinuousLinearMap.comp_add, ContinuousLinearMap.comp_smul,
@@ -64,7 +65,8 @@ private lemma affine {G : Type} [Group G] [TopologicalSpace G] [Space G] [LieGro
 private def interpolate (q r : Equation X) (w : ℝ → ℝ)
     (θ : ℝ → Solder X E4) (t : ℝ) : Equation X where
   solderForm := θ t
-  rotationConnection x := q.rotationConnection x + w t • (r.rotationConnection x - q.rotationConnection x)
+  rotationConnection x := q.rotationConnection x + w t • (r.rotationConnection x -
+    q.rotationConnection x)
   prescription x := (1 - w t) • q.prescription x + w t • r.prescription x
 
 omit [FiniteDimensional ℝ E] in
@@ -91,7 +93,8 @@ theorem exists_deformation (hP : P.Regular ⊤) (hq : q.RegularBackground P)
       (∀ t, (f t).solderForm.orient = q.solderForm.orient) ∧
       ∃ C : ℝ, 1 ≤ C ∧ ∀ t x, (f t).Coercive C x := by
   let r := Equation.ordinary P (q.solderForm.vary g)
-  have hr : r.RegularBackground P := Equation.good_ordinary hP (fun x ↦ (hq.solder x trivial).vary (hg x))
+  have hr : r.RegularBackground P := Equation.good_ordinary hP (fun x ↦
+    (hq.solder x trivial).vary (hg x))
   let w := Real.smoothTransition
   have hw : Smooth ⊤ w := .of_contDiff Real.smoothTransition.contDiff
   have hb (t : ℝ) : w t ∈ Icc (0 : ℝ) 1 :=
@@ -141,4 +144,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

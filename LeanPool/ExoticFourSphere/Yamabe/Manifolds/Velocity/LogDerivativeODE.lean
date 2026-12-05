@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Velocity.VelocityRescal
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Model
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 
-namespace OAI
-
 /-!
 Local solution of the logarithmic derivative equation. We retain the
 smoothness of the solution operator (mapping small continuous data
@@ -19,6 +17,8 @@ this also for segments of arbitrary length, with data small when
 scaled by the segment length, lets us directly apply the lemma in
 patches.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -35,8 +35,10 @@ open Lie
 variable (G : Type*) [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
 
 structure Solver where
+  /-- Velocities of `Solver`, of type `Set C(I, Lie G)`. -/
   velocities : Set C(I, Lie G)
   mem_nhds_zero : velocities ∈ 𝓝 0
+  /-- Endpoint of `Solver`, of type `C(I, Lie G) → G`. -/
   endpoint : C(I, Lie G) → G
   smoothAt : SmoothAt ⊤ endpoint 0
   solve (v : ℝ → Lie G) (a b : ℝ) (hv : ContinuousOn v (uIcc a b))
@@ -94,4 +96,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

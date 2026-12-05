@@ -9,11 +9,10 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframePairIdentities
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CalibrationTestBound
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.CalibrationBounds
 
-namespace OAI
-
 /-! # Estimates for a pair of Lines -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public noncomputable section
 namespace Yamabe.Surgery.SurfaceCalibration
 
@@ -95,7 +94,8 @@ lemma testBound_pair' (ha : a.Representable) (hb : b.Representable)
     (fun _ hp => (h₂ _ hp).mono_gram (g_le_pair_right ha b))
 
 lemma testBound_l_pair (ha : a.Representable) (hb : b.Representable)
-    (h₁ : UnitBallBound a.metric A a.logDerivative) (h₂ : UnitBallBound b.metric B b.logDerivative) :
+    (h₁ : UnitBallBound a.metric A a.logDerivative) (h₂ : UnitBallBound b.metric B
+      b.logDerivative) :
     UnitBallBound (a.pair b).metric (A+B) (a.pair b).logDerivative :=
   (h₁.mono_gram (g_le_pair_left hb a)).add (h₂.mono_gram (g_le_pair_right ha b))
 
@@ -112,7 +112,8 @@ lemma testBound_prod (ha : a.Representable) (hb : b.Representable)
     (testBound_pull h₁ _) (testBound_pull h₂ _)
 
 lemma testBound_l_prod (ha : a.Representable) (hb : b.Representable)
-    (h₁ : UnitBallBound a.metric A a.logDerivative) (h₂ : UnitBallBound b.metric B b.logDerivative) :
+    (h₁ : UnitBallBound a.metric A a.logDerivative) (h₂ : UnitBallBound b.metric B
+      b.logDerivative) :
     UnitBallBound (a.prod b).metric (A+B) (a.prod b).logDerivative :=
   testBound_l_pair (ha.pull (fst ℝ E F)) (hb.pull (snd ℝ E F))
     (h₁.pull _) (h₂.pull _)
@@ -121,4 +122,4 @@ end Yamabe.Surgery.SurfaceCalibration
 
 end
 
-end OAI
+end ExoticFourSphere

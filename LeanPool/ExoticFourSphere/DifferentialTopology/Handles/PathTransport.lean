@@ -7,14 +7,14 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.Cylinders
 
-/-! A path transport assigns group elements to continuous paths and satisfies a compatibility law on squares. -/
+/-! A path transport assigns group elements to continuous paths and satisfies a compatibility
+law on squares. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -50,7 +50,8 @@ def toPath (a : ContinuousInto p U) : Path (p 0) (p 1) :=
    ⟨⟨p, a.continuous⟩, rfl, rfl⟩
 
 def concatPath (p q : timeParameter → X) (t : timeParameter) :=
- if e : t.val ≤ 1/2 then p ⟨2*t.val, by obtain ⟨m, n⟩ := t.prop; constructor <;> simp at * <;> linarith⟩
+ if e : t.val ≤ 1/2 then p ⟨2*t.val, by obtain ⟨m, n⟩ := t.prop; constructor <;> simp at
+   * <;> linarith⟩
  else q ⟨2*t.val-1, by obtain ⟨m, n⟩ := t.prop; constructor <;> simp at * <;> linarith⟩
 infixr:80 " |>+ " => concatPath
 
@@ -65,11 +66,16 @@ omit [TopologicalSpace X] in
 
 lemma ContinuousInto.link (a : ContinuousInto p U) (b : ContinuousInto q U) (e : p 1 = q 0) :
    ContinuousInto (p |>+ q) U := by
- refine ⟨?_, by intro t; unfold concatPath; split <;> first | exact a.mapsInto _ | exact b.mapsInto _⟩
- convert! ((toPath a).trans ((toPath b).cast e rfl)).continuous
- ext
- rw [Path.trans_apply]
- rfl
+  refine ⟨?_, ?_⟩
+  · convert! ((toPath a).trans ((toPath b).cast e rfl)).continuous
+    ext
+    rw [Path.trans_apply]
+    rfl
+  · intro t
+    unfold concatPath
+    split
+    · exact a.mapsInto _
+    · exact b.mapsInto _
 
 def intervalSegment (a b t : timeParameter) : timeParameter :=
  ⟨(1-t.val)*a.val + t.val*b.val,
@@ -81,9 +87,12 @@ def intervalSegment (a b t : timeParameter) : timeParameter :=
 @[simp] lemma intervalSegment_r (a b) : intervalSegment a b 1 = b := by simp [intervalSegment]
 @[simp] lemma intervalSegment_self (a t) : intervalSegment a a t = a :=
  Subtype.ext (by simp [intervalSegment]; ring)
-@[simp] lemma intervalSegment_unit (t : timeParameter) : intervalSegment 0 1 t = t := by simp [intervalSegment]
-@[simp] lemma intervalSegment_rev (t : timeParameter) : intervalSegment 1 0 t = unitInterval.symm t := by simp [intervalSegment]; rfl
-@[fun_prop] lemma continuous_interpolation {a b t : X → timeParameter} (x : Continuous a) (y : Continuous b)
+@[simp] lemma intervalSegment_unit (t : timeParameter) : intervalSegment 0 1 t = t
+  := by simp [intervalSegment]
+@[simp] lemma intervalSegment_rev (t : timeParameter) : intervalSegment 1 0 t
+  = unitInterval.symm t := by simp [intervalSegment]; rfl
+@[fun_prop] lemma continuous_interpolation {a b t : X → timeParameter} (x : Continuous a) (y
+  : Continuous b)
     (z : Continuous t) : Continuous (fun u => intervalSegment (a u) (b u) (t u)) := by
  unfold intervalSegment; fun_prop
 
@@ -97,15 +106,18 @@ lemma IsPathTransport.pieces (h : IsPathTransport U H) (v : ContinuousInto p U)
     (a b c : timeParameter) :
  H (p ∘ intervalSegment a b) * H (p ∘ intervalSegment b c) = H (p ∘ intervalSegment a c) := by
  have w := h.squareLaw (v.precomp
-    (s := fun z : timeParameter × timeParameter => intervalSegment (intervalSegment a b z.1) (intervalSegment a c z.1) z.2)
+    (s := fun z : timeParameter × timeParameter => intervalSegment (intervalSegment a b z.1)
+      (intervalSegment a c z.1) z.2)
     (by fun_prop))
- simpa only [comp_apply, intervalSegment_l, intervalSegment_r, intervalSegment_self, h.const _ (v.mapsInto a), one_mul] using! w
+ simpa only [comp_apply, intervalSegment_l, intervalSegment_r, intervalSegment_self,
+   h.const _ (v.mapsInto a), one_mul] using! w
 
 lemma IsPathTransport.map_reverse (h : IsPathTransport U H) (a : ContinuousInto p U) :
     H (p ∘ unitInterval.symm) = (H p)⁻¹ := by
   have w := h.pieces a 0 1 0
   apply eq_inv_of_mul_eq_one_right
-  simpa only [comp_def, intervalSegment_unit, intervalSegment_rev, intervalSegment_self, h.const _ (a.mapsInto 0)] using w
+  simpa only [comp_def, intervalSegment_unit, intervalSegment_rev, intervalSegment_self,
+    h.const _ (a.mapsInto 0)] using w
 
 lemma IsPathTransport.map_concat (h : IsPathTransport U H) (a : ContinuousInto p U)
     (b : ContinuousInto q U)
@@ -124,7 +136,7 @@ lemma IsPathTransport.map_concat (h : IsPathTransport U H) (a : ContinuousInto p
    split
    · rename_i m
      simp [intervalSegment, d] at m
-     have : x = 0 := Subtype.ext (by show x.val = 0; linarith [x.prop.1])
+     have : x = 0 := Subtype.ext (by change x.val = 0; linarith [x.prop.1])
      subst x
      rw [←e]
      exact congr_arg p (Subtype.ext (by simp [d]))
@@ -145,4 +157,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

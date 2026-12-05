@@ -8,8 +8,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.FourierBlockData
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryFieldLaws
 import Mathlib.Tactic.LinearCombination
 
-namespace OAI
-
 /-!
 # Boundary Hessian symbols
 
@@ -17,9 +15,11 @@ Weitzenböck square on a Hartley coefficient pair, and consequences:
 block symmetry, kernel, physical constraint, ellipticity estimates.
 -/
 
+namespace ExoticFourSphere
+
 noncomputable section
 namespace Yamabe.TorusCap
-open Yamabe Monopole Sobolev OAI.Yamabe.Boundary Manifolds
+open Yamabe Monopole Sobolev ExoticFourSphere.Yamabe.Boundary Manifolds
 open Yamabe.Gauge (gaugeOrder)
 open scoped RealInnerProductSpace
 
@@ -123,8 +123,10 @@ private theorem symbol_estimates
 
 private theorem inner_ad (a) (x y : BoundaryFiber) :
     ⟪ad a x, y⟫ = -⟪x, ad a y⟫ := by
-  have hb : ⟪GaugeAlgebra.bracket a x.normal, y.normal⟫ = -⟪x.normal, GaugeAlgebra.bracket a y.normal⟫ := by
-    simpa [TangentialFiber.adjoint_vec] using TangentialFiber.inner_adjoint a (TangentialFiber.vec 0 x.normal) (TangentialFiber.vec 0 y.normal)
+  have hb : ⟪GaugeAlgebra.bracket a x.normal, y.normal⟫ = -⟪x.normal,
+    GaugeAlgebra.bracket a y.normal⟫ := by
+    simpa [TangentialFiber.adjoint_vec] using TangentialFiber.inner_adjoint a
+      (TangentialFiber.vec 0 x.normal) (TangentialFiber.vec 0 y.normal)
   simp only [inner_def, normal_ad, tan_ad, hb, TangentialFiber.inner_adjoint]
   abel
 
@@ -172,15 +174,19 @@ private theorem inner_nablaBlock (t k i x y) :
   ring
 
 private theorem nablaBlock_sym (t k i j x) :
-    nablaBlock t k i (CoefficientPair.map (sym j) x) = CoefficientPair.map (sym j) (nablaBlock t k i x) := by
+    nablaBlock t k i (CoefficientPair.map (sym j) x) = CoefficientPair.map (sym j) (nablaBlock t
+      k i x) := by
   apply CoefficientPair.ext <;> simp [nablaBlock, sym_ad]
 
 private theorem nablaBlock_comm (t r k i j x) :
     nablaBlock t k i (nablaBlock r k j x) = nablaBlock r k j (nablaBlock t k i x) := by
   have h :
-      CoefficientPair.map (ad ((flatReference t).connection i)) (CoefficientPair.map (ad ((flatReference r).connection j)) x) =
-      CoefficientPair.map (ad ((flatReference r).connection j)) (CoefficientPair.map (ad ((flatReference t).connection i)) x) := by
-    apply CoefficientPair.ext <;> simp only [CoefficientPair.fst_map, CoefficientPair.snd_map] <;> exact ad_center_comm ..
+      CoefficientPair.map (ad ((flatReference t).connection i)) (CoefficientPair.map (ad
+        ((flatReference r).connection j)) x) =
+      CoefficientPair.map (ad ((flatReference r).connection j)) (CoefficientPair.map (ad
+        ((flatReference t).connection i)) x) := by
+    apply CoefficientPair.ext <;> simp only [CoefficientPair.fst_map,
+      CoefficientPair.snd_map] <;> exact ad_center_comm ..
   simp only [nablaBlock, add_apply, smul_apply,
     map_add, map_smul, smul_add, CoefficientPair.map_J, h]
   rw [smul_comm]
@@ -230,7 +236,8 @@ private theorem nablaBlock_origin (k i x) :
     nablaBlock 0 k i x = freq k (Hexagonal.e i) • CoefficientPair.J x := by simp [nablaBlock]
 
 public theorem hessianBlock_origin (k x) :
-    hessianBlock 0 k x = ∑ i, freq k (Hexagonal.e i) • CoefficientPair.map (sym i) (CoefficientPair.J x) := by
+    hessianBlock 0 k x = ∑ i, freq k (Hexagonal.e i) • CoefficientPair.map (sym i)
+      (CoefficientPair.J x) := by
   simp [hessianBlock_apply, nablaBlock_origin]
 
 public theorem hessianBlock_sq_origin (k x) :
@@ -266,19 +273,24 @@ private theorem full_estimates (M : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∀ t : TorusAngles, ‖t‖ ≤ M → ∀ k x,
       ‖hessianBlock t k x‖ ≤ C * (1 + ‖k‖) * ‖x‖ ∧
       (1 + ‖k‖) * ‖x‖ ≤ C * (‖hessianBlock t k x‖ + ‖x‖) :=
-  symbol_estimates hessianBlock (hessianBlock_symm 0) hessianBlock_sq_origin (CoefficientPair.map ∘L potential)
-    (fun t k => by simpa only [zero_add, ContinuousLinearMap.comp_apply] using hessianBlock_add 0 t k) M
+  symbol_estimates hessianBlock (hessianBlock_symm 0) hessianBlock_sq_origin
+    (CoefficientPair.map ∘L potential)
+    (fun t k => by simpa only [zero_add, ContinuousLinearMap.comp_apply] using hessianBlock_add
+      0 t k) M
 
 /-! ## Normal and tangential components -/
 
 private theorem tan_nablaBlock (t k i x) :
-    CoefficientPair.map tanL (nablaBlock t k i x) = TorusCap.nablaBlock t k i (CoefficientPair.map tanL x) := by
+    CoefficientPair.map tanL (nablaBlock t k i x) = TorusCap.nablaBlock t k i
+      (CoefficientPair.map tanL x) := by
   apply CoefficientPair.ext <;> simp [nablaBlock, TorusCap.nablaBlock]
 
 private theorem normal_nablaBlock (t k i x) :
     CoefficientPair.map normalL (nablaBlock t k i x) =
-      (freq k (Hexagonal.e i) • CoefficientPair.J + CoefficientPair.map (GaugeAlgebra.bracket ((flatReference t).connection i)) :
-        CoefficientPair GaugeAlgebra →L[ℝ] CoefficientPair GaugeAlgebra) (CoefficientPair.map normalL x) := by
+      (freq k (Hexagonal.e i) • CoefficientPair.J + CoefficientPair.map (GaugeAlgebra.bracket
+        ((flatReference t).connection i)) :
+        CoefficientPair GaugeAlgebra →L[ℝ] CoefficientPair GaugeAlgebra) (CoefficientPair.map
+          normalL x) := by
   apply CoefficientPair.ext <;> simp [nablaBlock]
 
 private theorem pair_normal_sym (i x) :
@@ -293,24 +305,28 @@ private theorem pair_tan_sym (i x) :
   apply CoefficientPair.ext <;> simp
 
 public theorem normal_hessianBlock (t k x) :
-    CoefficientPair.map normalL (hessianBlock t k x) = divBlock t k (CoefficientPair.map tanL x) := by
+    CoefficientPair.map normalL (hessianBlock t k x) = divBlock t k (CoefficientPair.map tanL x)
+      := by
   simp only [hessianBlock_apply, map_sum, pair_normal_sym, tan_nablaBlock, divBlock,
     sum_apply, ContinuousLinearMap.comp_apply]
 
 public theorem tan_hessianBlock (t k x) :
     CoefficientPair.map tanL (hessianBlock t k x) =
-      TorusCap.hessianBlock t k (CoefficientPair.map tanL x) - gradBlock t k (CoefficientPair.map normalL x) := by
+      TorusCap.hessianBlock t k (CoefficientPair.map tanL x) - gradBlock t k
+        (CoefficientPair.map normalL x) := by
   simp only [hessianBlock_apply, map_sum, pair_tan_sym, tan_nablaBlock, normal_nablaBlock,
     TorusCap.hessianBlock, gradBlock, sum_apply, ContinuousLinearMap.comp_apply,
     Finset.sum_sub_distrib]
 
 public theorem hessianBlock_ofTan (t k x) :
     hessianBlock t k (CoefficientPair.map ofTan x) =
-      CoefficientPair.map ofNormal (divBlock t k x) + CoefficientPair.map ofTan (TorusCap.hessianBlock t k x) :=
+      CoefficientPair.map ofNormal (divBlock t k x) + CoefficientPair.map ofTan
+        (TorusCap.hessianBlock t k x) :=
   pair_ext (by simp [normal_hessianBlock]) (by simp [tan_hessianBlock])
 
 public theorem hessianBlock_ofNormal (t k x) :
-    hessianBlock t k (CoefficientPair.map ofNormal x) = -CoefficientPair.map ofTan (gradBlock t k x) :=
+    hessianBlock t k (CoefficientPair.map ofNormal x) = -CoefficientPair.map ofTan (gradBlock t
+      k x) :=
   pair_ext (by simp [normal_hessianBlock]) (by simp [tan_hessianBlock])
 
 public theorem hessianBlock_ofTan_zero_iff (t k x) :
@@ -395,10 +411,12 @@ public theorem block_bounds (M : ℝ) :
   refine ⟨C, hC, fun t ht k => ⟨?_, ?_, ?_⟩⟩
   · apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
     intro x
-    simpa [tan_hessianBlock] using (norm_pair_tan_le _).trans (h t ht k (CoefficientPair.map ofTan x)).1
+    simpa [tan_hessianBlock] using (norm_pair_tan_le _).trans (h t ht k (CoefficientPair.map
+      ofTan x)).1
   · apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
     intro x
-    simpa [normal_hessianBlock] using (norm_pair_normal_le _).trans (h t ht k (CoefficientPair.map ofTan x)).1
+    simpa [normal_hessianBlock] using (norm_pair_normal_le _).trans (h t ht k
+      (CoefficientPair.map ofTan x)).1
   · intro x
     have hh := (h t ht k (CoefficientPair.map ofTan x)).2
     rw [norm_pair_ofTan, hessianBlock_ofTan] at hh
@@ -417,4 +435,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

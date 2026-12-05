@@ -9,14 +9,14 @@ import Mathlib.MeasureTheory.Function.LocallyIntegrable
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Analysis.InnerProductSpace.Continuous
 
-namespace OAI
-
 /-!
 # Two absorption estimates
 
 Elementary integral bounds used in slice uniqueness (`absorb`) and small-flat
 rigidity (`rigid`).
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -103,11 +103,12 @@ omit [μ.IsOpenPosMeasure] [NormedSpace ℝ F] in
 theorem energy_sum {K : Type} {C : ℝ} {u : ι → X → F} {l : X → F}
     (hu : ∀ i, Continuous (u i))
     (U : ι → K → ℝ) (L : K → ℝ)
-    (hU : ∀ i, HasSum (fun k => U i k / 2) (∫ x, ‖u i x‖^2 ∂μ))
-    (hL : HasSum (fun k => L k / 2) (∫ x, ‖l x‖^2 ∂μ))
+    (hU : ∀ i, HasSum (fun k => U i k / 2) (∫ x, ‖u i x‖ ^ 2 ∂μ))
+    (hL : HasSum (fun k => L k / 2) (∫ x, ‖l x‖ ^ 2 ∂μ))
     (h : ∀ k, ∑ i, U i k ≤ C * L k) :
     (∫ x, ∑ i, ‖u i x‖^2 ∂μ) ≤ C * ∫ x, ‖l x‖^2 ∂μ := by
-  rw [integral_finsetSum _ (f := fun i x => ‖u i x‖^2) (fun i _ => integrable μ ((hu i).norm.pow 2))]
+  rw [integral_finsetSum _ (f := fun i x => ‖u i x‖^2) (fun i _ =>
+    integrable μ ((hu i).norm.pow 2))]
   refine hasSum_le (fun k => ?_) (hasSum_sum fun i _ => hU i) (hL.mul_left C)
   rw [← Finset.sum_div, ← mul_div_assoc]
   exact div_le_div_of_nonneg_right (h k) (by norm_num)
@@ -178,4 +179,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

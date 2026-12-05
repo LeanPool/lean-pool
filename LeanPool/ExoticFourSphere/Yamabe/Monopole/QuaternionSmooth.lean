@@ -10,11 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionAd
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.SmoothGroups
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
-namespace OAI
-
 /-!
 Smoothness of maps involving unit quaternions.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -119,11 +119,13 @@ private theorem sw_qmul {u v : X → ℍ} (hu : SmoothWithin n u s x) (hv : Smoo
     SmoothWithin n (fun y => u y * v y) s x :=
   (Smooth.of_contDiff (contDiff_fst.mul contDiff_snd)).comp_smoothWithin (hu.prodMk hv)
 
-@[jet] theorem sw_ad (hf : SmoothWithin n f s x) {v : X → ImaginaryQuaternion} (hv : SmoothWithin n v s x) :
+@[jet] theorem sw_ad (hf : SmoothWithin n f s x) {v : X → ImaginaryQuaternion} (hv
+  : SmoothWithin n v s x) :
     SmoothWithin n (fun y => ad (f y) (v y)) s x := by
   simp_rw [ad_apply, ← qstar_apply]
   exact (Smooth.of_contDiff ImaginaryQuaternion.im.contDiff).comp_smoothWithin
-    (sw_qmul (sw_qmul (sw_coe hf) ((Smooth.of_contDiff ImaginaryQuaternion.quat.contDiff).comp_smoothWithin hv))
+    (sw_qmul (sw_qmul (sw_coe hf) ((Smooth.of_contDiff
+      ImaginaryQuaternion.quat.contDiff).comp_smoothWithin hv))
       ((Smooth.of_contDiff qstar.contDiff).comp_smoothWithin (sw_coe hf)))
 
 theorem sa_normalize {q : ℍ} (h : q ≠ 0) : SmoothAt ⊤ normalize q := by
@@ -137,11 +139,14 @@ theorem sa_normalize {q : ℍ} (h : q ≠ 0) : SmoothAt ⊤ normalize q := by
     SmoothWithin n (fun y => normalize (q y)) s x :=
   ((sa_normalize h).of_le le_top).comp_smoothWithin hq
 
-theorem sa_versor {v : ImaginaryQuaternion} (h : v ≠ -ImaginaryQuaternion.Z) : SmoothAt ⊤ versor v :=
-  ((sa_normalize (add_Z_ne h)).comp (f := fun v => ImaginaryQuaternion.quat v + ImaginaryQuaternion.quat ImaginaryQuaternion.Z)
+theorem sa_versor {v : ImaginaryQuaternion} (h : v ≠ -ImaginaryQuaternion.Z)
+  : SmoothAt ⊤ versor v :=
+  ((sa_normalize (add_Z_ne h)).comp (f := fun v => ImaginaryQuaternion.quat v
+    + ImaginaryQuaternion.quat ImaginaryQuaternion.Z)
     (.of_contDiff (by fun_prop))).gmul smoothAt_const
 
-@[jet] theorem sw_versor {v : X → ImaginaryQuaternion} (hv : SmoothWithin n v s x) (h : v x ≠ -ImaginaryQuaternion.Z) :
+@[jet] theorem sw_versor {v : X → ImaginaryQuaternion} (hv : SmoothWithin n v s x) (h
+  : v x ≠ -ImaginaryQuaternion.Z) :
     SmoothWithin n (fun y => versor (v y)) s x :=
   ((sa_versor h).of_le le_top).comp_smoothWithin hv
 
@@ -175,4 +180,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

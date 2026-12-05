@@ -13,7 +13,11 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Inv
 
-namespace OAI
+/-!
+# Toric Corner: Pitch Estimates
+-/
+
+namespace ExoticFourSphere
 
 public section
 open scoped ContDiff
@@ -68,9 +72,9 @@ theorem pow_div_monotoneOn (hw : ValidPitch w) :
 
 theorem le_of_le_twice (hw : ValidPitch w) {x y : ℝ} (hy : 0 < y) (hxy : x ≤ 2 * y)
     (hx : 0 < x) : w x ≤ 64 * w y := by
-  refine (hw.monotoneOn hx (by show 0 < 2 * y; positivity) hxy).trans ?_
+  refine (hw.monotoneOn hx (by change 0 < 2 * y; positivity) hxy).trans ?_
   have h := (div_le_div_iff₀ (hw.pos y) (hw.pos (2 * y))).mp
-    (hw.pow_div_monotoneOn hy (by show 0 < 2 * y; positivity) (by linarith))
+    (hw.pow_div_monotoneOn hy (by change 0 < 2 * y; positivity) (by linarith))
   exact (mul_le_mul_iff_right₀ (pow_pos hy 6)).mp (by convert h using 1; ring)
 
 end ValidPitch
@@ -79,4 +83,4 @@ end Yamabe.Surgery.ToricCorner
 
 end
 
-end OAI
+end ExoticFourSphere

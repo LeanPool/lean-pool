@@ -20,8 +20,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalDifferential
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.NullImages
 
-namespace OAI
-
 /-!
 # Assembling through the Luttinger twist
 
@@ -30,12 +28,13 @@ descend to blockManifold unsigned, twist on the restored band to get arcFilling.
 We certify pinching estimates on arcFilling by the cut-wall comparison map.
 -/
 
+namespace ExoticFourSphere
+
 noncomputable section
 open Filter Set Topology
 
 namespace Yamabe.Surgery.ArcTorus.ReferenceConstruction
 
-set_option autoImplicit false
 
 open Manifolds
 open scoped Yamabe.NormedInstances
@@ -98,7 +97,8 @@ theorem q_pullFamily (D : ℝ) {x} (hx : x ∈ BlockPoint.core) (hw : t.q x ∉ 
         (CalibrationClass.pullField t.ι (t.b D) (blockMap x)) := by
   have h := t.out.la (t.mem_wall.not.mp hw)
   unfold q CalibrationClass.pullFamily CalibrationClass.pullField
-  rw [diff_comp (h.of_le le_top).smoothAt ((localDiffeomorphismAt_blockMap hx).of_le le_top).smoothAt, CalibrationClass.pull_comp]
+  rw [diff_comp (h.of_le le_top).smoothAt ((localDiffeomorphismAt_blockMap hx).of_le
+    le_top).smoothAt, CalibrationClass.pull_comp]
   rfl
 
 def Identical (x : blockManifold) : Prop :=
@@ -127,7 +127,8 @@ theorem q_area (D : ℝ) {x} (hx : x ∈ BlockPoint.core) (hw : t.q x ∉ t.wall
   have eq :
       (CalibrationClass.pullFamily t.q t.b D x).axis =
       (CalibrationClass.pullFamily blockMap t.old D x).axis := by
-    rw [t.q_pullFamily D hx hw, CalibrationClass.axis_pull, t.out.axis (t.mem_wall.not.mp hw) D, ← CalibrationClass.axis_pull]
+    rw [t.q_pullFamily D hx hw, CalibrationClass.axis_pull, t.out.axis (t.mem_wall.not.mp hw) D,
+      ← CalibrationClass.axis_pull]
     rfl
   rw [eq, t.descent D hx, ← (t.bounds.point D hx).area]
   rw [SignedCalibration.axis_forgetSign]
@@ -200,7 +201,8 @@ theorem hardy_cut (D : ℝ) :
       la := t.q_localDiffeomorphismAt
       area := fun hx hw => by
         have p := t.q_area D hx hw
-        rw [CalibrationClass.pullFamily, CalibrationClass.pullField, CalibrationClass.axis_pull] at p
+        rw [CalibrationClass.pullFamily, CalibrationClass.pullField,
+          CalibrationClass.axis_pull] at p
         exact p
       hardy := fun hx hw => by
         have p := t.q_hardy D hx hw
@@ -212,7 +214,8 @@ the twist. A hot (high torsion) point cannot have changed data.
 In old block coordinates it thus comes with a ramp witness. Its rectangle
 uses only safe points; hence still works after twisting. -/
 theorem ramp (D : ℝ) (y : arcFilling) (hot : η < (t.b D y).torsion.norm) :
-    ∃ z, t.q z = y ∧ SectorBounds (K*C) S R D (Riemannian.pull t.q (fun x => (t.b D x).metric)) z := by
+    ∃ z, t.q z = y ∧ SectorBounds (K*C) S R D (Riemannian.pull t.q (fun x =>
+      (t.b D x).metric)) z := by
   obtain ⟨u, rfl⟩ := t.ι.surjective y
   obtain ⟨z, hz, rfl⟩ := blockMap_surjective u
   refine ⟨z, rfl, ?_⟩
@@ -221,7 +224,8 @@ theorem ramp (D : ℝ) (y : arcFilling) (hot : η < (t.b D y).torsion.norm) :
   · exfalso
     have hq := t.q_localDiffeomorphismAt hz hw
     have hi : (diff t.q z).IsInvertible := ⟨(hq.of_le le_top).diffEquiv, rfl⟩
-    rw [← SignedCalibration.torsion_forgetSign, ← he, CalibrationClass.pullFamily, CalibrationClass.pullField, CalibrationClass.torsion_pull hi] at h
+    rw [← SignedCalibration.torsion_forgetSign, ← he, CalibrationClass.pullFamily,
+      CalibrationClass.pullField, CalibrationClass.torsion_pull hi] at h
     exact hot.not_ge h
   refine (h.mono t.grow).congr fun x hx => ?_
   have heq := (t.plain hx.2 (t.outside (t.safe hx))).2 D
@@ -235,7 +239,8 @@ theorem sector (D : ℝ) {s : Sector} (hs : s.fan = 4) {z : CornerCoord}
     let plot := t.q ∘ BlockPoint.sectorMap s
     plot z ∉ t.wall ∧
     CalibrationClass.pullFamily plot t.b D z =
-      (SurfaceCalibration.prod (ProductGeometry.pinchedCollar (thin R 1) z.1.1) (ProductGeometry.pinchedCollar (thin R 1) z.2.1)).forgetSign := by
+      (SurfaceCalibration.prod (ProductGeometry.pinchedCollar (thin R 1) z.1.1)
+        (ProductGeometry.pinchedCollar (thin R 1) z.2.1)).forgetSign := by
   have hrad : min r cornerWidth ≤ radius :=
     (min_le_right _ _).trans (min_le_right _ _)
   have hz : z ∈ CornerCoord.box radius :=
@@ -253,10 +258,12 @@ theorem sector (D : ℝ) {s : Sector} (hs : s.fan = 4) {z : CornerCoord}
   refine ⟨hw, ?_⟩
   have hr := t.bounds.exceptional D (z := z) hs
     ⟨hp.1, hp.2.trans_le (min_le_left ..)⟩ ⟨hq.1, hq.2.trans_le (min_le_left ..)⟩
-  have hl : LocalDiffeomorphismAt ⊤ t.q (BlockPoint.sectorMap s z) := t.q_localDiffeomorphismAt hx hw
+  have hl : LocalDiffeomorphismAt ⊤ t.q (BlockPoint.sectorMap s z) :=
+    t.q_localDiffeomorphismAt hx hw
   have hm := BlockPoint.localDiffeomorphismAt_sectorMap s small
   rw [CalibrationClass.pullFamily, CalibrationClass.pullField,
-    diff_comp (hl.of_le le_top).smoothAt (hm.of_le le_top).smoothAt, CalibrationClass.pull_comp, ← hr]
+    diff_comp (hl.of_le le_top).smoothAt (hm.of_le le_top).smoothAt, CalibrationClass.pull_comp,
+      ← hr]
   change CalibrationClass.pull _ (CalibrationClass.pullFamily t.q t.b D x) = _
   rw [he, ← SignedCalibration.forgetSign_pull]
   rfl
@@ -294,7 +301,7 @@ end Yamabe.Surgery.ArcTorus.ReferenceConstruction
 
 namespace Yamabe.Surgery.ArcTorus
 
-open _root_.OAI.Yamabe.Surgery.ArcTorus.ReferenceConstruction Manifolds
+open _root_.ExoticFourSphere.Yamabe.Surgery.ArcTorus.ReferenceConstruction Manifolds
 open ToricCorner (thin)
 
 /-- Construct reference geometry with a uniform bound on weight and torsion. -/
@@ -321,4 +328,4 @@ public theorem exists_initialReference :
 end Yamabe.Surgery.ArcTorus
 
 end
-end OAI
+end ExoticFourSphere

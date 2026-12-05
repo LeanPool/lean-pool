@@ -9,14 +9,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.RetractionGerms
 
 /-! Construction of a smooth retraction from compatible local charts. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -24,7 +23,8 @@ variable {X ι : Type} [TopologicalSpace X]
 
 section Pi
 variable [SmoothRetract X] [Fintype ι]
- {D : ι → Type} [∀ i, NormedAddCommGroup (D i)] [∀ i, NormedSpace ℝ (D i)] [∀ i, FiniteDimensional ℝ (D i)]
+ {D : ι → Type} [∀ i, NormedAddCommGroup (D i)] [∀ i, NormedSpace ℝ (D i)] [∀ i,
+   FiniteDimensional ℝ (D i)]
 
 lemma SmoothAt.all {f : X →∀ i, D i} {x : X} (d :∀ i, SmoothAt (fun y => f y i) x) :
     SmoothAt f x := by
@@ -46,7 +46,8 @@ structure LocalChartData (u : SmoothChart X) where
  subsetSource : domain ⊆ u.domain
  agrees :∀ x ∈ domain, coordinates x = (1, embed (u.chartMap x))
  separatesPoints :∀ x ∈ domain, ∀ y, coordinates x = coordinates y → x = y
- smooth :∀ b : SmoothChart X, Compatible b u →∀ x ∈ b.domain, SmoothAt (coordinates ∘ b.inverseChart) (b.chartMap x)
+ smooth :∀ b : SmoothChart X, Compatible b u →∀ x ∈ b.domain, SmoothAt (coordinates ∘
+   b.inverseChart) (b.chartMap x)
 
 lemma exists_local_coordinates [T2Space X] (a : SmoothChart X) (x : X) (w : x ∈ a.domain) :
     ∃ g : LocalChartData a, x ∈ g.domain := by
@@ -76,12 +77,14 @@ lemma exists_local_coordinates [T2Space X] (a : SmoothChart X) (x : X) (w : x �
    by_cases l : y ∈ e.source
    · let r (z : a.targetSpace) := (b z, b z • embed z)
      have H : SmoothAt (e ∘ c.inverseChart) (c.chartMap y) := h y ⟨m, l⟩
-     have q : SmoothAt r ((e ∘ c.inverseChart) (c.chartMap y)) := by have := d.smoothAt ((e ∘ c.inverseChart) (c.chartMap y)); unfold r; fun_prop
+     have q : SmoothAt r ((e ∘ c.inverseChart) (c.chartMap y)) := by have :=
+       d.smoothAt ((e ∘ c.inverseChart) (c.chartMap y)); unfold r; fun_prop
      refine (H.thenComp q).congrOfEqOnNhd ?_
      filter_upwards[tcm.eventually (e.open_source.eventually_mem l)] with _ u
      exact ite_eq_left u
    let D := e.symm '' tsupport b
-   have i : IsClosed D := (d.compactSupport.image_of_continuousOn (e.continuousOn_symm.mono (fun x => t x))).isClosed
+   have i : IsClosed D := (d.compactSupport.image_of_continuousOn (e.continuousOn_symm.mono (fun
+     x => t x))).isClosed
    have m : y ∉ D := by rintro ⟨z, u, h⟩; exact l (h ▸ e.map_target (t _ u))
    apply (SmoothAt.const _ 0).congrOfEqOnNhd
    filter_upwards[tcm.eventually (i.isOpen_compl.eventually_mem m)] with z u
@@ -122,7 +125,8 @@ lemma exists_compatible_retract (A : Set (SmoothChart X)) (cov :∀ x : X,∃ a 
    intro x y e
    obtain ⟨i, d⟩ := u x
    exact (g _).separatesPoints x d y (congrFun e i)
- refine exists_retract_of_compatible_embedding A (fun x => ⟨_, sA x, ws x⟩) (ct.isClosedEmbedding inj |>.isEmbedding) ?_
+ refine exists_retract_of_compatible_embedding A (fun x => ⟨_, sA x,
+   ws x⟩) (ct.isClosedEmbedding inj |>.isEmbedding) ?_
  intro a m x l
  refine ⟨T a m x l,?_⟩
  obtain ⟨i, d⟩ := u x
@@ -132,7 +136,8 @@ lemma exists_compatible_retract (A : Set (SmoothChart X)) (cov :∀ x : X,∃ a 
  let q : (∀ i, D i) → b.targetSpace := retract ∘ proj
  have o : q ∘ p=ᶠ[𝓝 x] b.chartMap:=by
    filter_upwards [(g _).isOpen.eventually_mem d] with y h
-   exact (congrArg (retract (X := b.targetSpace) ∘ Prod.snd) ((g i.val).agrees _ h)).trans (SmoothRetract.retract_embed _)
+   exact (congrArg (retract (X := b.targetSpace) ∘ Prod.snd) ((g i.val).agrees _ h)).trans
+     (SmoothRetract.retract_embed _)
  have S : SmoothAt q (p x) :=
    ((SmoothAt.eval (p x) i).thenComp (SmoothAt.snd _)).thenComp (by
      change SmoothAt retract (( (g i.val).coordinates x).2)
@@ -141,7 +146,8 @@ lemma exists_compatible_retract (A : Set (SmoothChart X)) (cov :∀ x : X,∃ a 
  have l' : x ∈ b.domain := (g i.val).subsetSource d
  have y := c _ (sA i.val) a m x ⟨l', l⟩
  rw[←o.eq_of_nhds] at y
- refine ⟨(a.chartMap ∘ b.inverseChart) ∘ q, S.thenComp y, (o.fun_comp (a.chartMap ∘ b.inverseChart)).trans ?_⟩
+ refine ⟨(a.chartMap ∘ b.inverseChart) ∘ q, S.thenComp y, (o.fun_comp (a.chartMap ∘
+   b.inverseChart)).trans ?_⟩
  exact EventuallyEq.fun_comp (b.chart.eventually_left_inverse l') a.chartMap
 
 end SmoothChart
@@ -151,4 +157,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

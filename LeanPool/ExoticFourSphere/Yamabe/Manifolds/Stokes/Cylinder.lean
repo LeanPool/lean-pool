@@ -11,9 +11,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Fredholm.FrameSign
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.Product
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Basic
 
-namespace OAI
-
 /-! # Stokes on a cylinder -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -43,7 +43,8 @@ private lemma int_slice (hy : Module.finrank ℝ F = n) {s : Set ℝ}
   have he (t : ℝ) :
       p.density (part (contract η) t) = fun y e => d (t, y) (Density.cons e) := by
     funext y e
-    simp only [d, Orientation.density, Orientation.prod, Orientation.real, Orientation.const, Fredholm.LinearOrientation.sgn_cons,
+    simp only [d, Orientation.density, Orientation.prod, Orientation.real, Orientation.const,
+      Fredholm.LinearOrientation.sgn_cons,
       Density.col_cons, part_eq]
     rfl
   simp only [Orientation.integralForm, he]
@@ -53,12 +54,14 @@ variable {ω : Form (ℝ × Y) V n}
 
 private lemma stokes_Icc (hy : Module.finrank ℝ F = n) (hp : p.Regular)
     {a b : ℝ} (hab : a < b) (h : (Bundle.forms 1 n).SmoothSectionOn 1 ω (slab (Icc a b))) :
-    (Orientation.real.prod p).integralForm (slab (Icc a b)) (exteriorDerivativeWithin ω (slab (Icc a b))) =
+    (Orientation.real.prod p).integralForm (slab (Icc a b)) (exteriorDerivativeWithin ω (slab
+      (Icc a b))) =
       p.integralForm univ (part ω b) - p.integralForm univ (part ω a) := by
   rw [← integral_contraction hy hp hab h]
   exact int_slice hy measurableSet_Icc
     ((Orientation.regular_real.prod hp).regularOn.integrableForm (cyl_finrank hy)
-      (exteriorDerivative_reg h ((uniqueDiffOnLeaves_of_uniqueDiffOn (uniqueDiffOn_Icc hab)).prod uniqueDiffOnLeaves_univ))
+      (exteriorDerivative_reg h ((uniqueDiffOnLeaves_of_uniqueDiffOn (uniqueDiffOn_Icc
+        hab)).prod uniqueDiffOnLeaves_univ))
       (isCompact_Icc.prod isCompact_univ))
 
 lemma measurable_span (side : Side) (r : ℝ) : MeasurableSet (side.span r) := by
@@ -82,15 +85,18 @@ private lemma bound_K (hK : IsCompact K) (hw : 0 < w) (hs : K ⊆ slab (side.spa
 
 lemma CompactForm.stokes_cyl (h : CompactForm (slab (side.span w)) K ω)
     (hy : Module.finrank ℝ F = n) (hp : p.Regular) (hw : 0 < w) :
-    (Orientation.real.prod p).integralForm (slab (side.span w)) (exteriorDerivativeWithin ω (slab (side.span w))) =
+    (Orientation.real.prod p).integralForm (slab (side.span w)) (exteriorDerivativeWithin ω
+      (slab (side.span w))) =
       side.boundarySign • p.integralForm univ (part ω 0) := by
   obtain ⟨r, ⟨hr, hrw⟩, hbnd⟩ := bound_K h.compact hw h.subset_domain
   have main {a b : ℝ} (hab : a < b) (hs : Icc a b ⊆ side.span w)
       (hc : ∀ z ∈ K, z.1 ∈ Icc a b) :
-      (Orientation.real.prod p).integralForm (slab (side.span w)) (exteriorDerivativeWithin ω (slab (side.span w))) =
+      (Orientation.real.prod p).integralForm (slab (side.span w)) (exteriorDerivativeWithin ω
+        (slab (side.span w))) =
         p.integralForm univ (part ω b) - p.integralForm univ (part ω a) := by
     have sub := Set.prod_mono hs (subset_refl (univ : Set Y))
-    rw [h.shrink ((uniqueDiffOnLeaves_of_uniqueDiffOn (uniqueDiffOn_Icc hab)).prod uniqueDiffOnLeaves_univ) sub
+    rw [h.shrink ((uniqueDiffOnLeaves_of_uniqueDiffOn (uniqueDiffOn_Icc hab)).prod
+      uniqueDiffOnLeaves_univ) sub
       (fun z hz => ⟨hc z hz, trivial⟩) ((measurable_span _ _).prod MeasurableSet.univ)
       (measurableSet_Icc.prod MeasurableSet.univ)]
     exact stokes_Icc hy hp hab (h.smoothOn.mono sub)
@@ -122,4 +128,4 @@ end Yamabe.Manifolds.Stokes
 
 end
 
-end OAI
+end ExoticFourSphere

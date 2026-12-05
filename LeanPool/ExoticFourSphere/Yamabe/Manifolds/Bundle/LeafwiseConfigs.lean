@@ -8,9 +8,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigFamilies
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.FamilyParameters
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleParametricSections
 
-namespace OAI
-
 /-! # Continuous families as leafwise configurations -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -27,15 +27,18 @@ variable {X : Type} [TopologicalSpace X] [Space X]
   {s : Set X} {p : Param T} {x : X}
 
 theorem configDifferences_param (B : Bundle X SpinGaugeGroup) :
-    (B.pull (Prod.snd : Param T × X → X)).configDifferences = B.configDifferences.pull Prod.snd := by
+    (B.pull (Prod.snd : Param T × X → X)).configDifferences = B.configDifferences.pull Prod.snd
+      := by
   unfold configDifferences
   rw [tangentBundle_param]
   rfl
 
 theorem configFamilyWithin_param_iff_smoothConfigWithin :
     B.ConfigFamilyWithin n z s p x ↔
-      (B.pull (Prod.snd : Param T × X → X)).SmoothConfigWithin n (uncurry z) (Prod.snd ⁻¹' s) (p, x) := by
-  rw [ConfigFamilyWithin, SmoothConfigWithin, connectionFamilyWithin_param_iff_smoothConnectionWithin]
+      (B.pull (Prod.snd : Param T × X → X)).SmoothConfigWithin n (uncurry z) (Prod.snd ⁻¹' s)
+        (p, x) := by
+  rw [ConfigFamilyWithin, SmoothConfigWithin,
+    connectionFamilyWithin_param_iff_smoothConnectionWithin]
   rfl
 
 theorem configFamilyAt_param_iff_smoothConfigAt :
@@ -59,4 +62,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

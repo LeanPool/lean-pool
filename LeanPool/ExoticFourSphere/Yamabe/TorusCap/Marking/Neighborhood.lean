@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Marking.NeighborhoodSeed
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.ClosedPathConditions
 
-namespace OAI
+/-!
+# Marking: Neighborhood
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -17,7 +21,6 @@ namespace Yamabe.TorusCap.Marking
 
 open Yamabe.Manifolds Yamabe.Monopole Yamabe.Clutching.MarkedFillings
 open scoped Yamabe.NormedInstances
-set_option autoImplicit false
 
 open Yamabe.Clutching Yamabe.Fredholm Yamabe.Localization.Closed
 
@@ -33,7 +36,8 @@ structure Opening (o : Orientation X) (P : Bundle X SO4)
     (q : Equation X)
     extends PathConditions o P q where
   seed : OpeningSeed o P j r (path 0) (guard 0)
-  window : ∀ B : Bundle X SpinGaugeGroup, B.Regular ⊤ → B.rotationBundle = P → charge o B.adjointGaugeBundle = target →
+  window : ∀ B : Bundle X SpinGaugeGroup, B.Regular ⊤ → B.rotationBundle = P →
+    charge o B.adjointGaugeBundle = target →
     ∀ v, IsMark j r B v → ∀ a ∈ Set.Icc (0 : ℝ) 1, ∀ z,
     SolutionSet (path a) B z → guard a B z →
       Label.holonomyPair (restriction j B v z) ∈ Label.window .old
@@ -44,4 +48,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

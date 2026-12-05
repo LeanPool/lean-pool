@@ -11,9 +11,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Gluing
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Covers
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SpaceLocalDiffeomorphism
 
-namespace OAI
+/-!
+# Torus Cap: Disk Bundle Tube Data
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.TorusCap
 
@@ -52,4 +55,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,9 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Differential
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Covers
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.HalfSpace
 
-namespace OAI
-
 /-! Tubes, boundary and interior. -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -69,7 +69,8 @@ lemma inside_iff {z} (hz : z ∈ t.domain) :
     Inside (t z) ↔ (t.side = .both ∨ z.1 ≠ 0) ∧ Inside z.2 := by
   have k := (h.localInverseWithin hz).of_le (show (1:ℕ∞) ≤ ⊤ from le_top)
   have hi : InsideWithin univ (t z) ↔ InsideWithin t.domain z :=
-    ⟨fun hi => k.eq ▸ k.inv_smoothWithin.insideWithin_target hi (h.diffEquiv hz).symm.surjective k.inv_maps,
+    ⟨fun hi => k.eq ▸ k.inv_smoothWithin.insideWithin_target hi (h.diffEquiv hz).symm.surjective
+      k.inv_maps,
      fun hi => k.smoothWithin.insideWithin_target hi (h.diffEquiv hz).surjective k.maps⟩
   rw [← insideWithin_univ, hi, Tube.domain, insideWithin_prod, insideWithin_selfModel,
     ← mem_interior_iff_mem_nhds, Tube.span, t.side.mem_interior hz.1, insideWithin_univ]
@@ -154,4 +155,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

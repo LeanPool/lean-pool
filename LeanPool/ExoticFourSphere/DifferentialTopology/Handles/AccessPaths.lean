@@ -9,13 +9,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.RegularDisk
 
 /-! Access to the regular locus from the collars in a tower family. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -35,7 +34,8 @@ lemma BoundaryModel.euclideanSphere
  intro x r
  refine ⟨r.2.2.1.mpr ⟨r.1.2, rfl⟩, fun d => r.1.1 ?_⟩
  have j := mem_unitCircleSet.mp (r.2.2.2.mp d).1
- rw [show (f x).1 = x • t.val from rfl, norm_smul, unitSphere.unit, mul_one, Real.norm_of_nonneg r.2.1.le] at j
+ rw [show (f x).1 = x • t.val from rfl, norm_smul, unitSphere.unit, mul_one,
+   Real.norm_of_nonneg r.2.1.le] at j
  exact j
 
 lemma Collar.outer {V}(s:Collar V)(t:unitCircle):∃ᶠy in 𝓝
@@ -44,7 +44,8 @@ lemma Collar.outer {V}(s:Collar V)(t:unitCircle):∃ᶠy in 𝓝
      (show (𝓝[>] (1 : ℝ)).NeBot from inferInstance)
  exact s.boundaryModel.euclideanSphere (j.mono fun r p =>
     ⟨(mem_Ioi.mp p).ne', show 1 ≤ ‖r • t.val‖ from by
-       rw[norm_smul, unitSphere.unit, mul_one, Real.norm_of_nonneg (one_pos.trans (mem_Ioi.mp p)).le]
+       rw[norm_smul, unitSphere.unit, mul_one, Real.norm_of_nonneg (one_pos.trans (mem_Ioi.mp
+         p)).le]
        exact (mem_Ioi.mp p).le⟩)
 
 lemma BoundaryModel.inside {N} {g : FramedCircle} (m : BoundaryModel g N closedUnitDisk)
@@ -63,13 +64,16 @@ variable {V N P B : Set complexTwoSpace} {I : Type} {G : TowerFamily I V}
 /-- The abstract propagation property. -/
 structure CapCondition (G : TowerFamily I V) (N : Set complexTwoSpace) : Prop where
   collarAgreement :∀ i, AgreeNear (G i).collar.interiorSupport (G i).collar.support N
-  propagates :∀ {P}, PropagatesOnSheets N P → (∀ i, (P ∩ (G i).collar.interiorSupport).Nonempty) → CountablyParametrized 1 (N\P)
+  propagates :∀ {P}, PropagatesOnSheets N P → (∀ i, (P ∩ (G i).collar.interiorSupport).Nonempty)
+    → CountablyParametrized 1 (N\P)
 
-lemma CapCondition.collar_subset_regularLocus (b : CapCondition G N) (i : I) : (G i).collar.interiorSupport ⊆ regularLocus N := fun x m =>
+lemma CapCondition.collar_subset_regularLocus (b : CapCondition G N) (i : I)
+  : (G i).collar.interiorSupport ⊆ regularLocus N := fun x m =>
   ((G i).collar.regularInterior x m).congrNear (b.collarAgreement i x m)
 lemma CapCondition.area (b : CapCondition G N) (i : I) :
    AgreeNear (G i).collar.interiorSupport (G i).collar.interiorSupport N := fun x m => by
-  filter_upwards[b.collarAgreement i x m, (G i).collar.boundary.isCompact_image.isClosed.isOpen_compl.mem_nhds m.2] with y u t
+  filter_upwards[b.collarAgreement i x m, (G
+    i).collar.boundary.isCompact_image.isClosed.isOpen_compl.mem_nhds m.2] with y u t
   exact u.trans (and_iff_left t).symm
 lemma CapCondition.reach (b : CapCondition G N) (u : PropagatesOnSheets N P)
    (h :∀ i, (P ∩ (G i).collar.interiorSupport).Nonempty) : P = Handles.regularLocus N :=
@@ -82,8 +86,10 @@ include b
 def collaredPiece (G : TowerFamily I V) (K : I → Set complexTwoSpace) (i : I) :=
     (G i).collar.support ∪ K i
 
-omit [Finite I] in lemma part : collaredPiece G K i ⊆ N := b.union_eq.symm ▸ subset_iUnion (collaredPiece G K) i
-omit [Finite I] in lemma site : collaredPiece G K i ⊆ V := union_subset (G i).collar.subset (b.contained _)
+omit [Finite I] in lemma part : collaredPiece G K i ⊆ N := b.union_eq.symm ▸ subset_iUnion
+  (collaredPiece G K) i
+omit [Finite I] in lemma site : collaredPiece G K i ⊆ V := union_subset (G i).collar.subset
+  (b.contained _)
 omit [Finite I] in lemma proper : IsOpen (V\collaredPiece G K i) := by
  rw[collaredPiece,←sdiff_sdiff]
  exact (G i).collar.openComplement.sdiff (b.pieces _).compact.isClosed
@@ -121,7 +127,8 @@ lemma collarAgreement :
 lemma interiorAgreement :
    AgreeNear (K i\((G i).collar.boundary.support ∪ B)) (K i) N := by
  intro x h
- filter_upwards[b.sheet i x ⟨Or.inr h.1, mt Or.inr h.2⟩, (G i).collar.openComplement.mem_nhds ⟨b.contained _ h.1,
+ filter_upwards[b.sheet i x ⟨Or.inr h.1, mt Or.inr h.2⟩, (G i).collar.openComplement.mem_nhds
+   ⟨b.contained _ h.1,
     fun d => h.2 (Or.inl (b.overlapsCollar i i ⟨d, h.1⟩).2)⟩] with y u v
  exact u.trans (or_iff_right v.2)
 
@@ -131,7 +138,8 @@ lemma seam (m : BoundaryModel (G i).collar.boundary (K i) closedUnitDisk) (t : u
  have e := b.edge i _ (s.containsBoundary (s.boundary.circle_mem_image t))
  have p := circleInPlane_attachingCircle t
  refine ⟨s.boundary.chart, circleInPlane t, rfl, s.boundary.diffeoOn.localDiffeoAt _ p, rfl,?_⟩
- filter_upwards[(s.boundary.diffeoOn.smoothAt _ p).continuousAt.eventually e, m _ p, s.boundaryModel _ p] with y h u v
+ filter_upwards[(s.boundary.diffeoOn.smoothAt _ p).continuousAt.eventually e, m _ p,
+   s.boundaryModel _ p] with y h u v
  rw[h, mem_union, u, v]
  refine ⟨fun a => a.elim (fun t => t.2) (fun t => t.2), fun a =>?_⟩
  exact (le_total 1 ‖y.1‖).imp (fun z => ⟨z, a⟩) (fun z => ⟨mem_closedUnitDisk_iff.mpr z, a⟩)
@@ -152,10 +160,12 @@ lemma propagates : CapCondition G N := by
  refine ⟨b.collarAgreement, fun {P} u h =>?_⟩
  rw[b.union_eq, iUnion_sdiff]
  refine countablyParametrized_iUnion fun i =>?_
- have a := u.propagate_connected (G i).collar.connected (fun x m => ((G i).collar.regularInterior x m).congrNear
+ have a := u.propagate_connected (G i).collar.connected (fun x m =>
+   ((G i).collar.regularInterior x m).congrNear
      (b.collarAgreement i _ m)) (h i)
  rw[union_sdiff_distrib]
- refine ((G i).collar.boundary.parametrizedDimension.subset (fun x m => not_not.mp fun n => m.2 (a ⟨m.1, n⟩))).union ?_
+ refine ((G i).collar.boundary.parametrizedDimension.subset (fun x m => not_not.mp fun n =>
+   m.2 (a ⟨m.1, n⟩))).union ?_
  rcases (b.pieces i).propagation with t|t
  · rw[t]; exact (G i).collar.boundary.parametrizedDimension.subset sdiff_subset
  exact t.2 _ _ (b.interiorAgreement i) u (b.access i t.1 u a)
@@ -175,4 +185,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

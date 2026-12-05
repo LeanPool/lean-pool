@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Model
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.Orientation
 public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 
-namespace OAI
-
 /-!
 # Manifold orientations: definitions
 
@@ -33,6 +31,8 @@ For a map `f : X → Y` between manifolds of equal dimension:
 
 All definitions are totalized.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -126,4 +126,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

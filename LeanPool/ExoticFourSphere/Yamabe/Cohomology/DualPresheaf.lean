@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.GradedSupport
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.DualComplex
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.Presheaf
 
-namespace OAI
-
 /-!
 # The flabby dual of a spread
 -/
+
+namespace ExoticFourSphere
 
 open TopologicalSpace
 
@@ -68,4 +68,4 @@ end Yamabe.Cohomology.AlexanderSpanier.SupportCosheaf.Graded
 
 end
 
-end OAI
+end ExoticFourSphere

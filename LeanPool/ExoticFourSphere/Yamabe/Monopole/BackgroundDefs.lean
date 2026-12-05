@@ -10,13 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.PrescriptionPullbackDef
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Configurations
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinAxes
 
-namespace OAI
-
 /-!
 # Validity of a monopole equation
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -36,7 +34,8 @@ Validity of `P` itself is assumed separately when needed. -/
 structure RegularBackgroundOn (P : Bundle X SO4) (q : Equation X) (s : Set X) : Prop where
   solder : P.SmoothSolderOn ⊤ q.solderForm s
   alpha : P.SmoothConnectionOn ⊤ q.rotationConnection s
-  prescription : Prescription.SmoothEquivariantOn P SpinGaugeGroup.pos SpinGaugeGroup.selfDual q.prescription s
+  prescription : Prescription.SmoothEquivariantOn P SpinGaugeGroup.pos SpinGaugeGroup.selfDual
+    q.prescription s
 
 abbrev RegularBackground (P : Bundle X SO4) (q : Equation X) := RegularBackgroundOn P q univ
 
@@ -48,4 +47,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

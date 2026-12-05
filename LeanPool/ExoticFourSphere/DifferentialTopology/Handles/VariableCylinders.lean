@@ -9,12 +9,11 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.Cylinders
 
 /-! Traces of cylinders whose height varies over the base. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -34,6 +33,7 @@ structure VariableCylinder (x y : X → W) (f : W → X × ℝ) (h : X → ℝ) 
 
 variable {x y : X → W} {f : W → X × ℝ} {h : X → ℝ}
 namespace VariableCylinder
+/-- Sends `z : X × timeParameter` to `(z.1, z.2.val-1)`. -/
 abbrev shiftToLowerEnd (X : Type) := fun z : X × timeParameter => (z.1, z.2.val-1)
 
 omit [T2Space X] [T2Space W] [CompactSpace V] in
@@ -55,7 +55,8 @@ lemma extend_by_unit_cylinder {u : X × timeParameter → V} {v : W → V}
       have j := ((a.range_iff _ _).mp ⟨_, d.symm⟩).1
       have u : t = 1 := Icc.coe_eq_one.mp (le_antisymm t.prop.2 (sub_nonneg.mp j))
       subst t
-      simp [shiftToLowerEnd] at d
+      change (z, (1 : ℝ) - 1) = f v at d
+      rw [sub_self] at d
       exact ⟨z, rfl, a.continuousInjection.injective ((a.bottom z).trans d)⟩
     · rintro ⟨b, k, rfl⟩
       rw [← k]; simp [shiftToLowerEnd, a.bottom]
@@ -126,4 +127,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

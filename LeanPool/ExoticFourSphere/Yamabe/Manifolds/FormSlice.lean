@@ -9,9 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Form.ExteriorDerivative
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleParametricSections
 
-namespace OAI
-
 /-! Exterior differentiation with topological parameters. -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -25,7 +25,8 @@ variable {X : Type*} [TopologicalSpace X] [Space X]
 
 theorem exteriorDerivativeWithin_param (α : Form (Param T × X) V p) (s : Set (Param T × X))
     (t : Param T) (x : X) :
-    exteriorDerivativeWithin α s (t,x) = exteriorDerivativeWithin (α ∘ Prod.mk t) (Prod.mk t ⁻¹' s) x := by
+    exteriorDerivativeWithin α s (t,x) = exteriorDerivativeWithin (α ∘ Prod.mk t) (Prod.mk t ⁻¹'
+      s) x := by
   unfold exteriorDerivativeWithin
   rw [diffWithin_param, tangentBundle_param]
   rfl
@@ -38,4 +39,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

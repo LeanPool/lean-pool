@@ -7,22 +7,24 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Identification
 public import Mathlib.Topology.Instances.AddCircle.Real
 
-namespace OAI
-
 /-! The torus collar and its periodization. -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Boundary
 
 noncomputable section
 @[expose] public section
 
+/-- Abbreviation for `ℝ × UnitAddTorus (Fin 3)`. -/
 abbrev TorusCylinder := ℝ × UnitAddTorus (Fin 3)
 def periodize (z : TorusCylinder) : UnitAddTorus (Fin 4) :=
   @Fin.cons 3 (fun _ => UnitAddCircle) z.1 z.2
 
 @[simp] theorem periodize_zero (z : TorusCylinder) : periodize z 0 = z.1 := rfl
 
-@[simp] theorem periodize_succ (z : TorusCylinder) (i : Fin 3) : periodize z i.succ = z.2 i := by simp [periodize]
+@[simp] theorem periodize_succ (z : TorusCylinder) (i : Fin 3) : periodize z i.succ = z.2 i
+  := by simp [periodize]
 
 open Manifolds Set Filter Topology
 
@@ -31,6 +33,7 @@ def times : Side → Set ℝ
   | .pos => Ici 0
   | .both => univ
 
+/-- Slab defined by `times s ×ˢ univ`. -/
 def slab (s : Side) : Set TorusCylinder := times s ×ˢ univ
 
 theorem mem_slab {s : Side} {x : TorusCylinder} : x ∈ slab s ↔ x.1 ∈ times s := by
@@ -67,7 +70,8 @@ theorem dom_subset_slab {X : Type*} (t : Tube X (UnitAddTorus (Fin 3))) :
 theorem slit_nhdsBasis (s : Side) :
     (𝓝[times s] (0 : ℝ)).HasBasis (0 < ·) s.span := by
   have h : (𝓝 (0 : ℝ)).HasBasis (0 < ·) (fun r => Ioo (-r) r) := by
-    exact (Metric.nhds_basis_ball (x := (0 : ℝ))).congr (fun _ => Iff.rfl) (by simp [Real.ball_eq_Ioo])
+    exact (Metric.nhds_basis_ball (x := (0 : ℝ))).congr (fun _ =>
+      Iff.rfl) (by simp [Real.ball_eq_Ioo])
   exact (h.inf_principal (times s)).congr (by simp) (fun r hr => (span_side s hr).symm)
 
 namespace Jet
@@ -81,7 +85,7 @@ theorem nb_basis (s : Side) :
 theorem eventually_nb {s : Side} {P : TorusCylinder → Prop} :
     (∀ᶠ z in nb s, P z) ↔ ∀ᶠ t in 𝓝[times s] (0 : ℝ), ∀ y, P (t,y) := by
   rw [(nb_basis s).eventually_iff, (slit_nhdsBasis s).eventually_iff]
-  simp
+  simp only [mem_prod, mem_univ, and_true, Prod.forall]
   exact exists_congr fun i => and_congr Iff.rfl ⟨fun h a ha b => h a b ha, fun h a b ha => h ha b⟩
 
 theorem nhdsWithin_le_nb (s : Side) (y : UnitAddTorus (Fin 3)) :
@@ -110,4 +114,4 @@ end
 
 end Yamabe.Boundary
 
-end OAI
+end ExoticFourSphere

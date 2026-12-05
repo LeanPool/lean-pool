@@ -8,16 +8,15 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.NormalCollapse
 public import LeanPool.ExoticFourSphere.DifferentialTopology.ExtendOrientation
 
-namespace OAI
+/-! Conventions for intersection signs. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Conventions for intersection signs. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -57,13 +56,16 @@ lemma NormalCollapse.differential_normalCollapse
     normalCoordinate (l i) x = differential ((splitLastAxis 2).projection ∘ d) (l i (x, 0)) := by
  obtain ⟨p, v⟩ := (a.thickening i x).localDiffeoAt.inverseGerms
  have e := (m.normalForm x).comp_tendsto
-    (show Tendsto p (𝓝 (l i (x, 0))) (𝓝 (x, 0)) from by have h := v.inverseSmoothAt.continuousAt.tendsto; rwa [v.leftInverse_apply] at h)
+    (show Tendsto p (𝓝 (l i (x, 0))) (𝓝 (x, 0)) from by have h :=
+      v.inverseSmoothAt.continuousAt.tendsto; rwa [v.leftInverse_apply] at h)
  have h : ((splitLastAxis 2).projection ∘ d) =ᶠ[𝓝 (l i (x,0))] Prod.snd ∘ p :=
-   v.rightInverseNear.symm.fun_comp ((splitLastAxis 2).projection ∘ d) |>.trans <| (e.fun_comp (splitLastAxis 2).projection).trans
+   v.rightInverseNear.symm.fun_comp ((splitLastAxis 2).projection ∘ d) |>.trans <| (e.fun_comp
+     (splitLastAxis 2).projection).trans
       (Eventually.of_forall fun _ => (splitLastAxis 2).projection_stereographic _)
  refine ContinuousLinearMap.ext fun z => ?_
  rw [normalCoordinate_eq, v.inverseDifferential_eq, differential_congrNear h]
- rw [differential_apply_comp v.inverseSmoothAt (SmoothAt.snd _)]; simp [differentialProc, tangentProjection_eq_id]
+ rw [differential_apply_comp v.inverseSmoothAt (SmoothAt.snd _)]; simp [differentialProc,
+   tangentProjection_eq_id]
 
 omit [CompactSpace M] [Finite I] in
 lemma NormalCollapse.relativeSign_eq_one
@@ -75,14 +77,17 @@ lemma NormalCollapse.relativeSign_eq_one
  have p : SmoothAt ((splitLastAxis 2).projection ∘ d) (l i (x, 0)) :=
     (m.submersion_at_core a x).1.thenComp (by rw [m.core_maps_to_north]; exact smoothAt_proj_north)
  have e := (t.fun_comp (splitLastAxis 2).projection).trans
-    (show _=ᶠ[𝓝 (0:euclidean 2)] id from Eventually.of_forall fun _ => (splitLastAxis 2).projection_stereographic _)
+    (show _=ᶠ[𝓝 (0:euclidean 2)] id from Eventually.of_forall fun _ =>
+      (splitLastAxis 2).projection_stereographic _)
  refine ContinuousLinearMap.ext fun v => ?_
  rw [frameTransition_eq, m.differential_normalCollapse a _]
  -- distinguish j x at 0
- have d := differential_apply_comp r.smoothAt.right (show SmoothAt ((splitLastAxis 2).projection ∘ d) (j (x, 0)) from by rw [r.apply_zero]; exact p) v
+ have d := differential_apply_comp r.smoothAt.right (show SmoothAt ((splitLastAxis 2).projection
+   ∘ d) (j (x, 0)) from by rw [r.apply_zero]; exact p) v
  change differential _ _ _ = differential _ (j (x, 0)) (verticalDifferential j x v) at d
  rw [r.apply_zero] at d
- exact d.symm.trans ((congr_arg (· v) (differential_congrNear e)).trans (tangentProjection_apply_vector ..))
+ exact d.symm.trans ((congr_arg (· v) (differential_congrNear e)).trans
+   (tangentProjection_apply_vector ..))
 
 lemma exists_oriented_inverse {k : twoSphere → twoSphere} {y : twoSphere}
     (a : LocalDiffeoAt k y) (v : k y = north) :
@@ -93,10 +98,13 @@ lemma exists_oriented_inverse {k : twoSphere → twoSphere} {y : twoSphere}
  let p := splitLastAxis 2
  have b := (p.inverseGerms_stereographic 0).localDiffeoAt
  let s := r ∘ p.stereographic
- have t : s 0 = y := by rw [show s 0 = r (p.stereographic 0) from rfl, p.zero_stereographic]; exact (congr_arg r v.symm).trans w.leftInverse_apply
+ have t : s 0 = y := by rw [show s 0 = r (p.stereographic 0) from rfl,
+   p.zero_stereographic]; exact (congr_arg r v.symm).trans w.leftInverse_apply
  have m : k ∘ s=ᶠ[𝓝 0] p.stereographic :=
-    w.rightInverseNear.comp_tendsto (g := p.stereographic) (by rw [show k y = p.stereographic 0 from v.trans p.zero_stereographic.symm]; exact b.smoothAt.continuousAt)
- have n := b.join (show LocalDiffeoAt r (p.stereographic 0) from by rw [p.zero_stereographic]; exact (show LocalDiffeoAt r north from v ▸ w.flip.localDiffeoAt))
+    w.rightInverseNear.comp_tendsto (g := p.stereographic) (by rw [show k y
+      = p.stereographic 0 from v.trans p.zero_stereographic.symm]; exact b.smoothAt.continuousAt)
+ have n := b.join (show LocalDiffeoAt r (p.stereographic 0) from by rw [p.zero_stereographic];
+   exact (show LocalDiffeoAt r north from v ▸ w.flip.localDiffeoAt))
  refine ⟨_, n, t,?_, m⟩
  have z := orientationSign_join (.std _) sphereOrientation sphereOrientation n (t.symm ▸ a)
  change orientationSign _ _ (k ∘ s) _ = orientationSign _ _ s 0 * orientationSign _ _ k (s 0) at z
@@ -123,10 +131,12 @@ lemma NormalCollapse.intersectionSign_eq_product
  have m := m.relativeSign_eq_one a c
     (EventuallyEq.trans (Eventually.of_forall fun z => congr_arg d (h (s z))) j)
  have z := orientationSign_frameTransition attachmentOrientation b c (a.thickening i x)
- rw [orientationSign_join attachmentOrientation productOrientation b n (r.symm ▸ k), r, m, detSign_one, mul_one, a.attachmentSign_core] at z
+ rw [orientationSign_join attachmentOrientation productOrientation b n (r.symm ▸ k), r, m,
+   detSign_one, mul_one, a.attachmentSign_core] at z
 
  unfold attachmentOrientation productOrientation q at z
- rw [orientationSign_prod _ _ _ _ (LocalDiffeoAt.id _) t, orientationSign_id, w, one_mul, mul_comm] at z
+ rw [orientationSign_prod _ _ _ _ (LocalDiffeoAt.id _) t, orientationSign_id, w, one_mul,
+   mul_comm] at z
  rw [←z, mul_assoc, Int.units_mul_self, mul_one]
 
 variable {Y : Type}
@@ -144,7 +154,8 @@ lemma FramedSurgery.exists_productOrientation
  have s : HasDimension M (finrank ℝ planePair) := by
     rw [show finrank ℝ planePair = 4 by simp [planePair]]
     exact h
- exact a.sourceAdmissible.parametrizedDimension.extends_orientation (by simp [planePair]) s (outward p)
+ exact a.sourceAdmissible.parametrizedDimension.extends_orientation (by simp [planePair]) s
+   (outward p)
     (f := cv.toHomeomorph.symm ∘ u) (fun x w => (a.diffeoOn.localDiffeoAt _ w).join
          ((IsDiffeomorphism.symm (g := cv.toHomeomorph) cv).localDiffeoAt _))
 
@@ -174,4 +185,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

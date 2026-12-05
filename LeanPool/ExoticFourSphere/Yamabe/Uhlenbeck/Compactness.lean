@@ -21,8 +21,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.GaugeStabilization
 import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.LocalCompactness
 import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.LimitTransport
 
-namespace OAI
-
 /-!
 # Global compactness
 
@@ -31,6 +29,8 @@ ordinary equations with small energy. The former is the general case;
 use zero auxiliary fields to deduce the latter. The small energy condition
 then excludes concentration.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -184,7 +184,8 @@ omit [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W] 
     [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
 /-- Recognize preservation of finite slices after an extension. -/
 private theorem reset_slice_eq
-    {B : Bundle (FilterLimit U.toFilter × X) SpinGaugeGroup} {z : Configuration (FilterLimit U.toFilter × X)}
+    {B : Bundle (FilterLimit U.toFilter × X) SpinGaugeGroup} {z : Configuration (FilterLimit
+      U.toFilter × X)}
     {y : FilterLimit U.toFilter × X → W}
     (h : ∀ p : FilterLimit U.toFilter × X, p.1 ≠ FilterLimit.limitPoint →
       B.frame p = d.B.frame p ∧ z p = d.z p ∧ y p = d.y p)
@@ -194,7 +195,8 @@ private theorem reset_slice_eq
   congr 1
   · apply Bundle.ext
     funext x b
-    exact congrFun (h (FilterLimit.at i, x) (FilterLimit.at_ne_limitPoint i)).1 (FilterLimit.at i, b)
+    exact congrFun (h (FilterLimit.at i, x) (FilterLimit.at_ne_limitPoint i)).1 (FilterLimit.at
+      i, b)
   · funext x
     exact (h (FilterLimit.at i, x) (FilterLimit.at_ne_limitPoint i)).2.1
   · funext x
@@ -204,13 +206,15 @@ private theorem reset_slice_eq
 on the finite slices have a limit, also filled through the punctures. -/
 private def HasLimit (d : EquationSolution (FilterLimit U.toFilter × X) W)
     (ρ : SpinGaugeGroup →G (W ≃L[ℝ] W)) (s : Set (FilterLimit U.toFilter × X)) (S : Set X) : Prop :=
-  ∃ (B : Bundle (FilterLimit U.toFilter × X) SpinGaugeGroup) (z : Configuration (FilterLimit U.toFilter × X))
+  ∃ (B : Bundle (FilterLimit U.toFilter × X) SpinGaugeGroup) (z : Configuration (FilterLimit
+    U.toFilter × X))
     (y : FilterLimit U.toFilter × X → W),
     B.rotationBundle = d.B.rotationBundle ∧
     (∀ i : I, (d.reset B z y).slice (FilterLimit.at i) = d.slice (FilterLimit.at i)) ∧
     d.q.Solves B ρ z y (s \ ({FilterLimit.limitPoint} ×ˢ S)) ∧
     (d.q.slice FilterLimit.limitPoint).Solves (B.pull (Prod.mk FilterLimit.limitPoint)) ρ
-      (z ∘ Prod.mk FilterLimit.limitPoint) (y ∘ Prod.mk FilterLimit.limitPoint) (Prod.mk FilterLimit.limitPoint ⁻¹' s)
+      (z ∘ Prod.mk FilterLimit.limitPoint) (y ∘ Prod.mk FilterLimit.limitPoint) (Prod.mk
+        FilterLimit.limitPoint ⁻¹' s)
 
 /-- After we have compactness on the complement of S, remove the punctures
 of the limit and incorporate the extended limit as our new limit slice. -/
@@ -225,7 +229,8 @@ private theorem BoundedSolutionOn.finish
     d.HasLimit ρ s S := by
   have hlim := hd.slice FilterLimit.limitPoint
   have hdom :
-      Prod.mk FilterLimit.limitPoint ⁻¹' (s \ ({FilterLimit.limitPoint} ×ˢ S)) = (Prod.mk FilterLimit.limitPoint ⁻¹' s) \ S := by
+      Prod.mk FilterLimit.limitPoint ⁻¹' (s \ ({FilterLimit.limitPoint} ×ˢ S))
+        = (Prod.mk FilterLimit.limitPoint ⁻¹' s) \ S := by
     ext; simp
   rw [hdom] at hlim
 
@@ -261,11 +266,13 @@ private theorem BoundedSolutionOn.of_regularSlices
   have hy := h.aux.continuous_norm (d.B.isometric_push orth)
   refine ⟨hs, hu, hsub, hP, hq, h, ?_, ?_⟩
   · intro p hp
-    have : (𝓝[regularSlices u] p).NeBot := mem_closure_iff_nhdsWithin_neBot.mp (subset_closure_regularSlices hu hp)
+    have : (𝓝[regularSlices u] p).NeBot := mem_closure_iff_nhdsWithin_neBot.mp
+      (subset_closure_regularSlices hu hp)
     exact le_of_tendsto ((hv p hp).mono regularSlices_subset)
       (by filter_upwards [self_mem_nhdsWithin] with q hq; exact (hb q hq).1)
   · intro p hp
-    have : (𝓝[regularSlices u] p).NeBot := mem_closure_iff_nhdsWithin_neBot.mp (subset_closure_regularSlices hu hp)
+    have : (𝓝[regularSlices u] p).NeBot := mem_closure_iff_nhdsWithin_neBot.mp
+      (subset_closure_regularSlices hu hp)
     exact le_of_tendsto ((hy p hp).mono regularSlices_subset)
       (by filter_upwards [self_mem_nhdsWithin] with q hq; exact (hb q hq).2)
 
@@ -277,7 +284,8 @@ private theorem BoundedSolutionOn.extract
     (he : ∀ K, IsCompact K → K ⊆ Prod.mk FilterLimit.limitPoint ⁻¹' s →
       ∀ᶠ i in (U : Filter I), (d.slice (FilterLimit.at i)).en K ≤ M)
     {S : Set X} (hS : S.Finite)
-    (hframe : ∀ x ∈ (Prod.mk FilterLimit.limitPoint ⁻¹' s) \ S, d.lim ρ (regularSlices s) (FilterLimit.limitPoint, x)) :
+    (hframe : ∀ x ∈ (Prod.mk FilterLimit.limitPoint ⁻¹' s) \ S, d.lim ρ (regularSlices s)
+      (FilterLimit.limitPoint, x)) :
     d.HasLimit ρ s S := by
   let u := s \ ({FilterLimit.limitPoint} ×ˢ S)
   have hus : u ⊆ s := sdiff_subset
@@ -288,7 +296,8 @@ private theorem BoundedSolutionOn.extract
     ⟨FilterLimit.isOpen_iff.mpr fun h => (h rfl).elim⟩
   have hu : IsOpen u := hd.so.sdiff (hmiss.prod hS.isClosed)
 
-  have hf' : ∀ x, (FilterLimit.limitPoint, x) ∈ u → BoundaryChartAt ⊤ x := fun x hx => (hf x hx.1).halfAt
+  have hf' : ∀ x, (FilterLimit.limitPoint, x) ∈ u → BoundaryChartAt ⊤ x := fun x hx =>
+    (hf x hx.1).halfAt
   obtain ⟨B, z, y, hr, hsol, hp⟩ :=
     extend_cloud_aug hu hf' (hd.rot.mono hus) (hd.coeff.mono hu hus) rfl (hlu ▸ hd.sol) (by
       rw [hlu]
@@ -321,7 +330,8 @@ private theorem BoundedSolutionOn.locate
     ∃ S : Set X, S.Finite ∧ S ⊆ Prod.mk FilterLimit.limitPoint ⁻¹' s ∧
       (∀ x ∈ S, ∀ K, IsCompact K → K ⊆ Prod.mk FilterLimit.limitPoint ⁻¹' s → K ∈ 𝓝 x →
         ∀ᶠ i in (U : Filter I), ε ρ ≤ (d.slice (FilterLimit.at i)).en K) ∧
-      ∀ x ∈ (Prod.mk FilterLimit.limitPoint ⁻¹' s) \ S, d.lim ρ (regularSlices s) (FilterLimit.limitPoint, x) := by
+      ∀ x ∈ (Prod.mk FilterLimit.limitPoint ⁻¹' s) \ S, d.lim ρ (regularSlices s)
+        (FilterLimit.limitPoint, x) := by
   let Ω := Prod.mk FilterLimit.limitPoint ⁻¹' s
   have hΩ : IsOpen Ω := hd.so.preimage (by fun_prop)
   let S := {x ∈ Ω | ∀ K, IsCompact K → K ⊆ Ω → K ∈ 𝓝 x →
@@ -361,13 +371,15 @@ public theorem compact_aug
     (hq : q.RegularBackgroundOn P ρ s)
     {B : I → Bundle X SpinGaugeGroup} {z : I → Configuration X} {y : I → X → W}
     (hr : ∀ i, (B i).rotationBundle = P.pull (Prod.mk (FilterLimit.at i)))
-    (h : ∀ i, (q.slice (FilterLimit.at i)).Solves (B i) ρ (z i) (y i) (Prod.mk (FilterLimit.at i) ⁻¹' s))
+    (h : ∀ i, (q.slice (FilterLimit.at i)).Solves (B i) ρ (z i) (y i) (Prod.mk (FilterLimit.at
+      i) ⁻¹' s))
     (hv : ∀ i x, (FilterLimit.at i, x) ∈ s → ‖(z i).v x‖ ≤ C)
     (hw : ∀ i x, (FilterLimit.at i, x) ∈ s → ‖y i x‖ ≤ C)
     (he : ∀ K, IsCompact K → K ⊆ Prod.mk FilterLimit.limitPoint ⁻¹' s →
       ∀ᶠ i in (U : Filter I), energy (q.slice (FilterLimit.at i)).toEquation (B i) (z i) K ≤ M) :
     ∃ (S : Set X)
-      (B' : Bundle (FilterLimit U.toFilter × X) SpinGaugeGroup) (z' : Configuration (FilterLimit U.toFilter × X))
+      (B' : Bundle (FilterLimit U.toFilter × X) SpinGaugeGroup) (z'
+        : Configuration (FilterLimit U.toFilter × X))
       (y' : FilterLimit U.toFilter × X → W),
       S.Finite ∧ S ⊆ Prod.mk FilterLimit.limitPoint ⁻¹' s ∧
       B'.rotationBundle = P ∧
@@ -375,9 +387,11 @@ public theorem compact_aug
         y' ∘ Prod.mk (FilterLimit.at i) = y i) ∧
       q.Solves B' ρ z' y' (s \ ({FilterLimit.limitPoint} ×ˢ S)) ∧
       (q.slice FilterLimit.limitPoint).Solves (B'.pull (Prod.mk FilterLimit.limitPoint)) ρ
-        (z' ∘ Prod.mk FilterLimit.limitPoint) (y' ∘ Prod.mk FilterLimit.limitPoint) (Prod.mk FilterLimit.limitPoint ⁻¹' s) ∧
+        (z' ∘ Prod.mk FilterLimit.limitPoint) (y' ∘ Prod.mk FilterLimit.limitPoint) (Prod.mk
+          FilterLimit.limitPoint ⁻¹' s) ∧
       ∀ x ∈ S, ∀ K, IsCompact K → K ⊆ Prod.mk FilterLimit.limitPoint ⁻¹' s → K ∈ 𝓝 x →
-        ∀ᶠ i in (U : Filter I), ε ρ ≤ energy (q.slice (FilterLimit.at i)).toEquation (B i) (z i) K := by
+        ∀ᶠ i in (U : Filter I), ε ρ ≤ energy (q.slice (FilterLimit.at i)).toEquation (B i) (z i)
+          K := by
   obtain ⟨b, z₁, y₁, hr₁, hsol, hpack⟩ := pack hs hP hq hr h
   let d : EquationSolution (FilterLimit U.toFilter × X) W := ⟨q, b, z₁, y₁⟩
   have hsl (i : I) : d.slice (FilterLimit.at i) = ⟨q.slice (FilterLimit.at i), B i, z i, y i⟩ := by
@@ -408,7 +422,8 @@ public theorem compact_aug
 
   refine ⟨S, B', z', y', hS, hSsub, hr'.trans hr₁, fun i => ?_, hsol', hlim, ?_⟩
   · have hsli := (hsl' i).trans (hsl i)
-    exact ⟨congrArg EquationSolution.B hsli, congrArg EquationSolution.z hsli, congrArg EquationSolution.y hsli⟩
+    exact ⟨congrArg EquationSolution.B hsli, congrArg EquationSolution.z hsli,
+      congrArg EquationSolution.y hsli⟩
   · simp_rw [hsl] at hmass
     exact hmass
 
@@ -436,7 +451,8 @@ public theorem localFrame
     (hP : P.RegularOn ⊤ s)
     {q : Equation (FilterLimit U.toFilter × X)}
     (hq : q.RegularBackgroundOn P s)
-    {B : Bundle (FilterLimit U.toFilter × X) SpinGaugeGroup} {z : Configuration (FilterLimit U.toFilter × X)}
+    {B : Bundle (FilterLimit U.toFilter × X) SpinGaugeGroup} {z : Configuration (FilterLimit
+      U.toFilter × X)}
     (hr : B.rotationBundle = P)
     (hB : B.RegularOn ⊤ (regularSlices s))
     (hz : B.SmoothConfigOn ⊤ z (regularSlices s))
@@ -475,12 +491,14 @@ public theorem compact
     (hr : ∀ i, (B i).rotationBundle = P.pull (Prod.mk (FilterLimit.at i)))
     (hB : ∀ i, (B i).RegularOn ⊤ (Prod.mk (FilterLimit.at i) ⁻¹' s))
     (hz : ∀ i, (B i).SmoothConfigOn ⊤ (z i) (Prod.mk (FilterLimit.at i) ⁻¹' s))
-    (h : ∀ i, EqOn ((q.slice (FilterLimit.at i)).operator (B i) (z i)) 0 (Prod.mk (FilterLimit.at i) ⁻¹' s))
+    (h : ∀ i, EqOn ((q.slice (FilterLimit.at i)).operator (B i) (z i)) 0 (Prod.mk
+      (FilterLimit.at i) ⁻¹' s))
     (hv : ∀ i x, (FilterLimit.at i, x) ∈ s → ‖(z i).v x‖ ≤ C)
     (hlt : M < threshold)
     (he : ∀ K, IsCompact K → K ⊆ Prod.mk FilterLimit.limitPoint ⁻¹' s →
       ∀ᶠ i in (U : Filter I), energy (q.slice (FilterLimit.at i)) (B i) (z i) K ≤ M) :
-    ∃ (B' : Bundle (FilterLimit U.toFilter × X) SpinGaugeGroup) (z' : Configuration (FilterLimit U.toFilter × X)),
+    ∃ (B' : Bundle (FilterLimit U.toFilter × X) SpinGaugeGroup) (z'
+      : Configuration (FilterLimit U.toFilter × X)),
       B'.rotationBundle = P ∧
       (∀ i, B'.pull (Prod.mk (FilterLimit.at i)) = B i ∧ z' ∘ Prod.mk (FilterLimit.at i) = z i) ∧
       B'.RegularOn ⊤ s ∧ B'.SmoothConfigOn ⊤ z' s ∧ EqOn (q.operator B' z') 0 s := by
@@ -489,7 +507,8 @@ public theorem compact
       (B i) τ (z i) 0 (Prod.mk (FilterLimit.at i) ⁻¹' s) := by
     have hqi := (hq'.slice hs hP (FilterLimit.at i)).equation
     rw [← hr i] at hqi
-    exact AugmentedEquation.solves_plain (q := q.slice (FilterLimit.at i)) (hs.preimage (by fun_prop))
+    exact AugmentedEquation.solves_plain (q := q.slice (FilterLimit.at i)) (hs.preimage (by
+      fun_prop))
       (hB i) hqi (hz i) (fun _ hp => h i hp)
   obtain ⟨S, B', z', y', -, hsub, hr', hp, hsol, -, hmass⟩ :=
     compact_aug (C := max C 0) (M := M) (z := z) (y := fun _ => 0)
@@ -515,8 +534,10 @@ private theorem fixed_gauges [CompactSpace X] {B : Bundle X SpinGaugeGroup}
     (hB : B.Regular ⊤)
     {q : Equation (FilterLimit U.toFilter × X)}
     (hq : q.RegularBackground (B.rotationBundle.pull Prod.snd))
-    {z : I → Configuration X} {T : Set (FilterLimit U.toFilter)} (hT : IsOpen T) (ha : FilterLimit.limitPoint ∈ T)
-    {B' : Bundle (FilterLimit U.toFilter × X) SpinGaugeGroup} {z₁ : Configuration (FilterLimit U.toFilter × X)}
+    {z : I → Configuration X} {T : Set (FilterLimit U.toFilter)} (hT : IsOpen T) (ha
+      : FilterLimit.limitPoint ∈ T)
+    {B' : Bundle (FilterLimit U.toFilter × X) SpinGaugeGroup} {z₁
+      : Configuration (FilterLimit U.toFilter × X)}
     (hr : B'.rotationBundle = B.rotationBundle.pull Prod.snd)
     (hp : ∀ i, B'.pull (Prod.mk (FilterLimit.at i)) = B ∧ z₁ ∘ Prod.mk (FilterLimit.at i) = z i)
     (hb : B'.RegularOn ⊤ (T ×ˢ univ))
@@ -569,7 +590,8 @@ private theorem fixed_gauges [CompactSpace X] {B : Bundle X SpinGaugeGroup}
       exact (hB.push SpinGaugeGroup.rot).pull smooth_snd
     rw [← hr] at hq
     have hq' := (AugmentedEquation.goodOn_plain isOpen_univ hP.regularOn hq).mono hs (subset_univ _)
-    have hz₂ := (AugmentedEquation.solves_plain hs hb hq'.equation hz (fun _ hx => hop hx)).slice hs hq' FilterLimit.limitPoint
+    have hz₂ := (AugmentedEquation.solves_plain hs hb hq'.equation hz (fun _ hx =>
+      hop hx)).slice hs hq' FilterLimit.limitPoint
     have hq₂ := hq'.slice hs hP.regularOn FilterLimit.limitPoint
     have ha' : Prod.mk FilterLimit.limitPoint ⁻¹' (T ×ˢ (univ : Set X)) = univ :=
       eq_univ_of_forall fun _ => ⟨ha, trivial⟩
@@ -588,11 +610,13 @@ private theorem fixed_gauges [CompactSpace X] {B : Bundle X SpinGaugeGroup}
     by_cases hp' : p ∈ V
     · have hx := (hV.prod isOpen_univ).mem_nhds
         (show (p,x) ∈ V ×ˢ univ from ⟨hp', trivial⟩)
-      exact (hw.smoothConfigAt hx).congr_of_eventuallyEq (mem_of_superset hx fun _ h => ite_eq_left h.1)
+      exact (hw.smoothConfigAt hx).congr_of_eventuallyEq (mem_of_superset hx fun _ h =>
+        ite_eq_left h.1)
     · obtain _ | i := p
       · exact (hp' haV).elim
       apply xa_cloud
-      rw [show z' ∘ Prod.mk (FilterLimit.at i) = w FilterLimit.limitPoint from funext fun _ => ite_eq_right hp']
+      rw [show z' ∘ Prod.mk (FilterLimit.at i) = w FilterLimit.limitPoint from funext fun _ =>
+        ite_eq_right hp']
       exact hsolve.conf x trivial
   · rw [he _ haV]
     exact funext fun x => hsolve.zero_plain x trivial
@@ -641,7 +665,8 @@ public theorem compact_fixed [CompactSpace X] [Boundaryless X]
       ∀ᶠ i in (U : Filter I), energy (q.slice (FilterLimit.at i)) B (z i) K ≤ M := by
     filter_upwards [h] with i hi
     exact le_trans (energy_mono isOpen_univ hB.regularOn
-      (hq'.slice isOpen_univ hP.regularOn (FilterLimit.at i)).equation (Bundle.smoothConfigOn_univ.mpr hi.1)
+      (hq'.slice isOpen_univ hP.regularOn (FilterLimit.at i)).equation
+        (Bundle.smoothConfigOn_univ.mpr hi.1)
       isCompact_univ (Subset.refl _) (subset_univ _))
       hi.2.2.2
 
@@ -665,4 +690,4 @@ end Yamabe.Uhlenbeck.Compactness
 
 end
 
-end OAI
+end ExoticFourSphere

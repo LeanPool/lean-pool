@@ -7,8 +7,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.MonopoleMap
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Linearization
 
-namespace OAI
-
 /-!
 # Lower-order part of monopole map
 
@@ -18,9 +16,10 @@ always computed on deviations from the canonical reference configuration (as in
 `configuration`), but is twisted by an arbitrary auxiliary connection `A` (usually smooth).
 -/
 
+namespace ExoticFourSphere
+
 public noncomputable section
 
-set_option autoImplicit false
 
 namespace Yamabe.Gauge
 open Yamabe.Manifolds Yamabe.Sobolev Yamabe.Monopole
@@ -49,4 +48,4 @@ end Yamabe.Gauge
 
 end
 
-end OAI
+end ExoticFourSphere

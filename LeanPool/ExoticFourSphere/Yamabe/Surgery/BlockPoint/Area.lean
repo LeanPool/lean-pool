@@ -16,8 +16,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Form.Pullback
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.AreaPairing.AreaPair
 
-namespace OAI
-
 /-!
 # Ambient block area
 
@@ -26,6 +24,8 @@ calculation also gives a pullback description implying smoothness. Its square
 witnesses a nonvanishing volume. Record the collar expressions used near the
 seams and corners.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Surgery.BlockPoint
 
@@ -78,7 +78,8 @@ public theorem vsm_area :
       pullForm (fun x : BlockPoint => x.coordinates.2) Pants.area z := by
     funext z
     have h : SmoothAt 1 coordinates z := (smooth_coordinates z).of_le le_top
-    change _ = Alternating.pull (diff (fun x : BlockPoint => x.coordinates.1) z) (Pants.area z.coordinates.1) +
+    change _ = Alternating.pull (diff (fun x : BlockPoint => x.coordinates.1) z) (Pants.area
+      z.coordinates.1) +
       Alternating.pull (diff (fun x : BlockPoint => x.coordinates.2) z) (Pants.area z.coordinates.2)
     rw [diff_fst h, diff_snd h, diff_coordinates]
     rfl
@@ -89,4 +90,4 @@ public theorem vsm_area :
 
 end Yamabe.Surgery.BlockPoint
 
-end OAI
+end ExoticFourSphere

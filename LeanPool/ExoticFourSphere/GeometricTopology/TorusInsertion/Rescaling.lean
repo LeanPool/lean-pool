@@ -7,14 +7,13 @@ module
 
 public import LeanPool.ExoticFourSphere.GeometricTopology.TorusInsertion.AttachingCharts
 
-namespace OAI
+/-! Rescaling linear embeddings of the closed disk for attachment. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Rescaling linear embeddings of the closed disk for attachment. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace GeometricTopology.TorusInsertion
 open TorusSubdivision DifferentialTopology
@@ -41,11 +40,13 @@ lemma norm_inverse_pos (s : Directions Plane) :
 lemma inverse_rescaled_norm_eq_one (s : Directions Plane) : 0<p.radialFactor s ∧ ‖p.L.symm
     (p.radialFactor s • s.val)‖= 1 :=
  have h := (p.norm_inverse_pos s)
- ⟨inv_pos.mpr h, by unfold radialFactor; rw[map_smul, norm_smul_of_nonneg (inv_pos.mpr h).le, inv_mul_cancel₀ h.ne']⟩
+ ⟨inv_pos.mpr h, by unfold radialFactor; rw[map_smul, norm_smul_of_nonneg (inv_pos.mpr h).le,
+   inv_mul_cancel₀ h.ne']⟩
 
 lemma radialFactor_bounds : PositiveRadii p.radialFactor (fun _ => chartRadius) :=
   ⟨Continuous.inv₀ ((p.L.symm.continuous.comp continuous_subtype_val).norm)
-     (fun _ => (p.norm_inverse_pos _).ne'), fun s => (p.inverse_rescaled_norm_eq_one s).1, fun s => by
+     (fun _ => (p.norm_inverse_pos _).ne'), fun s => (p.inverse_rescaled_norm_eq_one s).1,
+       fun s => by
     have t := p.image_unitBall_subset (p.inverse_rescaled_norm_eq_one s).2.le
     rw[p.L.apply_symm_apply, norm_smul_direction _ _ (p.inverse_rescaled_norm_eq_one s).1.le] at t
     exact t.trans (by norm_num [chartRadius]),
@@ -68,10 +69,13 @@ lemma radialExtension_spec : ∀ x : Plane,
  rw[show x =‖x‖ • s.val from show_dir n]
 
  unfold radialExtension
- rw[norm_smul_direction s _ (norm_nonneg _), shift_mag _ _ _ _ (norm_nonneg x), shift_axis _ _ _ _ (norm_nonneg x)]
+ rw[norm_smul_direction s _ (norm_nonneg _), shift_mag _ _ _ _ (norm_nonneg x),
+   shift_axis _ _ _ _ (norm_nonneg x)]
  let h := p.norm_inverse_pos s
- have b := strictMono_adjustment (p.radialFactor_bounds.pos s) (p.radialFactor_bounds.lt s) (one_good.pos s) (one_good.lt s)
- have v {r} := adjust_hi (r := r) (p.radialFactor_bounds.pos s) (p.radialFactor_bounds.lt s) (b := (1 : ℝ))
+ have b := strictMono_adjustment (p.radialFactor_bounds.pos s) (p.radialFactor_bounds.lt s)
+   (one_good.pos s) (one_good.lt s)
+ have v {r} := adjust_hi (r := r) (p.radialFactor_bounds.pos s) (p.radialFactor_bounds.lt s) (b
+   := (1 : ℝ))
  have z := radiusAdjustment_apply (1 : ℝ) (p.radialFactor_bounds.pos s) (p.radialFactor_bounds.lt s)
  refine ⟨fun m => by rw [v m], ?_,?_,?_⟩
  · have d := b.le_iff_le (a :=‖x‖) (b := chartRadius); rwa[v le_rfl] at d
@@ -113,10 +117,13 @@ variable (p : InsertionScales)
 
 def do_slot (i : attachmentIndex) : CompactGraph (attachingChart i '' chartClosure)
     (attachingChart i '' chartClosure) :=
-  CompactGraph.ofImages (isCompact_closedSlot _) (attachingChart i) (attachingChart i ∘ (p.contractions i).fiberMap) (cont_attachingChart i).continuousOn
-    ((cont_attachingChart i).comp (p.contractions i).fiberMap.continuous).continuousOn rfl (by rw [image_comp, LinearContraction.image_neighborhood])
+  CompactGraph.ofImages (isCompact_closedSlot _) (attachingChart i) (attachingChart i ∘
+    (p.contractions i).fiberMap) (cont_attachingChart i).continuousOn
+    ((cont_attachingChart i).comp (p.contractions i).fiberMap.continuous).continuousOn rfl (by
+      rw [image_comp, LinearContraction.image_neighborhood])
     (fun _ v _ w => (attachingChart_inj i |>.eq_iff v w).trans
-       (((attachingChart_inj _).comp (p.contractions i).fiberMap.injective.injOn (mapsTo_iff_image_subset.mpr
+       (((attachingChart_inj _).comp (p.contractions i).fiberMap.injective.injOn
+         (mapsTo_iff_image_subset.mpr
             (p.contractions i).image_neighborhood.le)).eq_iff v w).symm)
 
 def cut := ⋃i ∈ (univ : Set attachmentIndex), attachingChart i '' chartClosure
@@ -125,8 +132,10 @@ def localGraph : CompactGraph cut cut := CompactGraph.glueFamily finite_univ p.d
  rcases eq_or_ne i j with rfl|k
  · intro _ _ _ _ x y; exact (p.do_slot i).injective_iff x y
  intro x y u v l r
- exact iff_of_false (fun d => disjoint_left.mp (disjoint_portImages k) ((p.do_slot i).mem_source l) (d.symm ▸ (p.do_slot j).mem_source r))
-   (fun d => disjoint_left.mp (disjoint_portImages k) ((p.do_slot i).mem_target l) (d.symm ▸ (p.do_slot j).mem_target r)))
+ exact iff_of_false (fun d => disjoint_left.mp (disjoint_portImages k) ((p.do_slot i).mem_source
+   l) (d.symm ▸ (p.do_slot j).mem_source r))
+   (fun d => disjoint_left.mp (disjoint_portImages k) ((p.do_slot i).mem_target l) (d.symm ▸
+     (p.do_slot j).mem_target r)))
 
 def untouchedRegion : Set modelSpace := (⋃i, attachingChart i '' chartInterior)ᶜ
 lemma compact_untouchedRegion : IsCompact untouchedRegion :=
@@ -153,22 +162,27 @@ def globalGraph : CompactGraph (univ : Set modelSpace) (univ : Set modelSpace) :
      obtain ⟨l, rfl⟩ := CompactGraph.refl_iff.mp a
      constructor <;> rintro rfl
      · exact p.localGraph.unique_right u (p.identity_on_overlap x l (p.localGraph.mem_source u))
-     exact p.localGraph.unique_left u (p.identity_on_overlap y l (p.localGraph.mem_target u)))).cast union_eq_univ union_eq_univ
+     exact p.localGraph.unique_left u (p.identity_on_overlap y l (p.localGraph.mem_target
+       u)))).cast union_eq_univ union_eq_univ
 
 def localParametrization (i : attachmentIndex) (x : ℂ) (y : SquareBoundary) : modelSpace :=
     attachingChart i ((p.contractions i).L x, y)
 lemma image_mem_neighborhood (i : attachmentIndex) (y : SquareBoundary) {x : ℂ} (d : ‖x‖ ≤ 1) :
-   ((p.contractions i).L x, y) ∈ chartClosure := into_wide ((mem_closedSlot _ _).mpr ((p.contractions i).image_unitBall_subset d).le)
+   ((p.contractions i).L x, y) ∈ chartClosure := into_wide ((mem_closedSlot _ _).mpr
+     ((p.contractions i).image_unitBall_subset d).le)
 
 lemma port_injective {i k x x' y y'}
- (d :‖x‖ ≤ 1) (a :‖x'‖ ≤ 1) (e : p.localParametrization i x y = p.localParametrization k x' y') : i = k ∧ x = x' ∧ y = y' := by
+ (d :‖x‖ ≤ 1) (a :‖x'‖ ≤ 1) (e : p.localParametrization i x y = p.localParametrization k x' y')
+   : i = k ∧ x = x' ∧ y = y' := by
  obtain rfl : i = k := Classical.byContradiction <| fun t =>
-    disjoint_left.mp (disjoint_portImages t) (mem_image_of_mem _ (p.image_mem_neighborhood _ y d)) ⟨_, p.image_mem_neighborhood _ y' a, e.symm⟩
+    disjoint_left.mp (disjoint_portImages t) (mem_image_of_mem _ (p.image_mem_neighborhood _ y
+      d)) ⟨_, p.image_mem_neighborhood _ y' a, e.symm⟩
  have l := attachingChart_inj i (p.image_mem_neighborhood i y d) (p.image_mem_neighborhood i y' a) e
  exact ⟨rfl, (p.contractions _).L.injective (congrArg Prod.fst l), congrArg Prod.snd l⟩
 
 lemma graph_on_port (i : attachmentIndex) (x : ℂ) (y : SquareBoundary) (d :‖x‖ ≤ 1) :
-   p.globalGraph.rel (p.localParametrization i x y) (attachingChart i ((p.contractions i).rescaledMap x, y)) :=
+   p.globalGraph.rel (p.localParametrization i x y) (attachingChart i ((p.contractions
+     i).rescaledMap x, y)) :=
    Or.inl ⟨i, trivial, _, p.image_mem_neighborhood i y d, rfl, rfl⟩
 
 def Hole (i : attachmentIndex) : Set modelSpace :=
@@ -182,7 +196,8 @@ lemma matches_holes (i : attachmentIndex) : p.globalGraph.Matches (p.Hole i)
    exact ⟨_, (mem_openSlot _ _).mpr (((p.contractions i).open_unit z).mpr l),
       p.globalGraph.unique_right (p.graph_on_port i z x l.le) e⟩
  rintro ⟨⟨z, y⟩, q, rfl⟩
- obtain ⟨x, rfl⟩ :∃ x, (p.contractions i).rescaledMap x = z := (p.contractions i).rescaledMap.surjective z
+ obtain ⟨x, rfl⟩ :∃ x, (p.contractions i).rescaledMap x = z := (p.contractions
+   i).rescaledMap.surjective z
  have t := ((p.contractions i).open_unit x).mp ((mem_openSlot _ _).mp q)
  exact ⟨x, t, y, p.globalGraph.unique_left (p.graph_on_port _ _ _ t.le) e⟩
 
@@ -194,13 +209,16 @@ def modelAttachments : AttachingMaps TorusFactor modelSpace where
 
 lemma matches_boundaries :
     p.globalGraph.Matches p.modelAttachments.boundarySet standardAttachments.boundarySet := by
- exact fun _ _ e => not_congr (mem_iUnion.trans ((exists_congr fun i => p.matches_holes i e).trans mem_iUnion.symm))
+ exact fun _ _ e => not_congr (mem_iUnion.trans ((exists_congr fun i =>
+   p.matches_holes i e).trans mem_iUnion.symm))
 
 def marks : BoundaryMarkings TorusFactor :=
-    ⟨(p.contractions none).boundaryMap, Homeomorph.refl _, fun _ => angleChange, fun i => (p.contractions (some i)).boundaryMap⟩
+    ⟨(p.contractions none).boundaryMap, Homeomorph.refl _, fun _ => angleChange, fun i =>
+      (p.contractions (some i)).boundaryMap⟩
 
 theorem exists_decoration :
-  ∃ C, MarkedReplacement p.modelAttachments C p.marks ∧ C.HasEdgeAngles ∧ ∀ i, Nonempty (CoreParametrization (C.e i)) := by
+  ∃ C, MarkedReplacement p.modelAttachments C p.marks ∧ C.HasEdgeAngles ∧ ∀ i,
+    Nonempty (CoreParametrization (C.e i)) := by
  obtain ⟨C, w, t, o⟩ := exists_model_replacement
  obtain ⟨b, h, u⟩ := w.exists_marked_correspondence
  let z := p.globalGraph.symm.restrict (subset_univ standardAttachments.boundarySet) (subset_univ _)
@@ -212,10 +230,12 @@ theorem exists_decoration :
  · intro x y
    let g := h ((p.contractions none).boundaryMap x) y
    exact ⟨_, g,
-    p.graph_on_port none (circleEquiv x).val y (RadialCoordinates.norm_direction (circleEquiv x)).le, b.mem_target g⟩
+    p.graph_on_port none (circleEquiv x).val y (RadialCoordinates.norm_direction (circleEquiv
+      x)).le, b.mem_target g⟩
  intro i x y
  let g := u i x ((p.contractions (some i)).boundaryMap y)
- exact ⟨_, g, p.graph_on_port (some i) (circleEquiv y).val x (RadialCoordinates.norm_direction _).le, b.mem_target g⟩
+ exact ⟨_, g, p.graph_on_port (some i) (circleEquiv y).val x (RadialCoordinates.norm_direction
+   _).le, b.mem_target g⟩
 
 end InsertionScales
 
@@ -225,4 +245,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerDef
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinAxes
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.FrameConnection
 
-namespace OAI
-
 /-!
 # The spin-connection correction determined by bare torsion
 
@@ -20,7 +18,7 @@ geometry is valid. Taking its unique solution realizes the prescribed
 positive spin connection; the correction vanishes on negative spin.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -67,4 +65,4 @@ end Yamabe.Monopole.TwistedAlmostKahler
 
 end
 
-end OAI
+end ExoticFourSphere

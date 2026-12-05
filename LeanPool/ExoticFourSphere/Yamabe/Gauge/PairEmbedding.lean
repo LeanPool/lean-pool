@@ -11,8 +11,6 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Normed.Operator.Banach
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 
-namespace OAI
-
 /-!
 # Embeddings of Fredholm pairs
 
@@ -25,7 +23,7 @@ We show the following properties.
   gauge inclusion.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -75,12 +73,14 @@ lemma injective_h (e : P.Embedding Q h i j r p) : Injective h :=
 omit [CompleteSpace G] [CompleteSpace X] [CompleteSpace Y] [CompleteSpace G'] [CompleteSpace X']
     [CompleteSpace Y'] [CompleteSpace W] in
 lemma injective_total (e : P.Embedding Q h i j r p) : Injective (j.prodMap h) :=
-  fun _ _ he => Prod.ext (e.injective_j (congrArg Prod.fst he)) (e.injective_h (congrArg Prod.snd he))
+  fun _ _ he => Prod.ext (e.injective_j (congrArg Prod.fst he)) (e.injective_h (congrArg
+    Prod.snd he))
 
 /-! ## Compatible augmentation -/
 
 /-- Compatible rows on both sides. -/
-structure CompatibleRows (_e : P.Embedding Q h i j r p) (B : X →L[ℝ] G) (C : X' →L[ℝ] G') : Prop where
+structure CompatibleRows (_e : P.Embedding Q h i j r p) (B : X →L[ℝ] G) (C : X' →L[ℝ] G')
+  : Prop where
   source : P.Admissible B
   target : Q.Admissible C
   comm : ∀ x, C (i x) = h (B x)
@@ -354,7 +354,9 @@ lemma Step.shift {B : X →L[ℝ] G} {C : X' →L[ℝ] G'}
     -- Under the second alternative, use relative injectivity.
     rcases s.shield with hs | hs
     · exact hs _ hk
-    · obtain ⟨w, hw⟩ := e.augmented_injective (Q.L (C v) - v) (by rw [map_sub]; exact sub_mem (hs _) hd) hk
+    · obtain ⟨w, hw⟩ := e.augmented_injective (Q.L (C v) - v) (by
+        rw [map_sub]
+        exact sub_mem (hs _) hd) hk
       change i w = _ at hw
       rw [← hw, ← s.vertX, e₂.annihilates_image]
 
@@ -365,4 +367,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

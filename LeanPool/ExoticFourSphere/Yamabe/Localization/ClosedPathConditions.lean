@@ -12,8 +12,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Clutching.ChernWeil
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.IsolatedSolutions
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuarticBoundsDef
 
-namespace OAI
-
 /-!
 Interfaces for *closed* equation paths.
 
@@ -26,7 +24,8 @@ Interfaces for *closed* equation paths.
   island, and that there are no solutions in lower charges on the grid.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public section
 
 namespace Yamabe.Localization.Closed
@@ -43,20 +42,24 @@ structure PathConditions (o : Orientation X) (P : Bundle X SO4) (q : Equation X)
   smooth : Equation.RegularFamily P path
   positive : ∀ t, (path t).solderForm.orient = o
   surgery : path 1 = q
-  release (B : Bundle X SpinGaugeGroup) : B.Regular ⊤ → B.rotationBundle = P → charge o B.adjointGaugeBundle = target →
+  release (B : Bundle X SpinGaugeGroup) : B.Regular ⊤ → B.rotationBundle = P →
+    charge o B.adjointGaugeBundle = target →
     ∀ z, B.SmoothConfig ⊤ z → q.operator B z = 0 → guard 1 B z
   guard_iso (t : ℝ) (B C : Bundle X SpinGaugeGroup) :
     B.Regular ⊤ → B.rotationBundle = P → C.Regular ⊤ → C.rotationBundle = P →
     ∀ g, B.Gauge C ⊤ g →
       ∀ z, B.SmoothConfig ⊤ z → guard t B z → guard t C (B.act C g z)
-  isolatedLocusOn (B : Bundle X SpinGaugeGroup) : B.Regular ⊤ → B.rotationBundle = P → charge o B.adjointGaugeBundle = target →
+  isolatedLocusOn (B : Bundle X SpinGaugeGroup) : B.Regular ⊤ → B.rotationBundle = P →
+    charge o B.adjointGaugeBundle = target →
     IsolatedFamily path univ B univ (fun t ↦ guard t B)
-  isolatedLocus (B : Bundle X SpinGaugeGroup) : B.Regular ⊤ → B.rotationBundle = P → charge o B.adjointGaugeBundle = target →
+  isolatedLocus (B : Bundle X SpinGaugeGroup) : B.Regular ⊤ → B.rotationBundle = P →
+    charge o B.adjointGaugeBundle = target →
     IsolatedLocus q B univ (fun _ ↦ True)
 
 /-- Predicate required of a terminal equation before computing degree. -/
 structure EndpointConditions (o : Orientation X) (P : Bundle X SO4) (q : Equation X) : Prop where
-  isolatedLocus (B : Bundle X SpinGaugeGroup) : B.Regular ⊤ → B.rotationBundle = P → charge o B.adjointGaugeBundle = target →
+  isolatedLocus (B : Bundle X SpinGaugeGroup) : B.Regular ⊤ → B.rotationBundle = P →
+    charge o B.adjointGaugeBundle = target →
     IsolatedLocus q B univ (fun _ ↦ True)
   lower (B : Bundle X SpinGaugeGroup) : B.Regular ⊤ → B.rotationBundle = P →
     chargeLattice (charge o B.adjointGaugeBundle) → charge o B.adjointGaugeBundle < target →
@@ -67,4 +70,4 @@ end Yamabe.Localization.Closed
 
 end
 
-end OAI
+end ExoticFourSphere

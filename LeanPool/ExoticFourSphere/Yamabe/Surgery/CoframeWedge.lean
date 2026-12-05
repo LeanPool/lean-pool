@@ -9,9 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Forms
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Forms
 public import Mathlib.Analysis.Complex.Basic
 
-namespace OAI
-
 /-! # Wedge notation on real and complex forms in the AK recipes -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -29,10 +29,13 @@ def complexWedge (a : Alternating E ℂ m) (b : Alternating E ℂ n) : Alternati
 scoped infixl:70 " ⋏ᵣ " => Alternating.scalarWedge
 scoped infixl:70 " ⋏ᵢ " => complexWedge
 
+/-- Re part defined by `Alternating.map Complex.reCLM e`. -/
 def rePart (e : Alternating E ℂ n) : Alternating E ℝ n := Alternating.map Complex.reCLM e
 
+/-- Im part defined by `Alternating.map Complex.imCLM e`. -/
 def imPart (e : Alternating E ℂ n) : Alternating E ℝ n := Alternating.map Complex.imCLM e
 
+/-- Complex defined by `Alternating.map Complex.ofRealCLM a`. -/
 def complex (a : Alternating E ℝ n) : Alternating E ℂ n := Alternating.map Complex.ofRealCLM a
 
 def conjPart (e : Alternating E ℂ n) : Alternating E ℂ n :=
@@ -44,6 +47,7 @@ def complexPair (a b : Alternating E ℝ n) : Alternating E ℂ n :=
 def complexGram (e : Alternating E ℂ 1) : Gram E :=
   Gram.pull e.to1 (Gram.std ℂ)
 
+/-- Complex area defined by `rePart e ⋏ᵣ imPart e`. -/
 def complexArea (e : Alternating E ℂ 1) : Alternating E ℝ 2 := rePart e ⋏ᵣ imPart e
 
 def phaseOrbit {A B : Type*} [SMul ℂ A] [SMul ℂ B] (a : A) (b : B) : Set (A × B) :=
@@ -55,4 +59,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

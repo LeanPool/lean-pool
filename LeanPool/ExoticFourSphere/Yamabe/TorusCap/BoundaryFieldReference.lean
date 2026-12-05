@@ -7,9 +7,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryFieldTrace
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusLieCoord
 
-namespace OAI
-
 /-! The axial reference trace. -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.TorusCap
@@ -31,16 +31,19 @@ theorem center_apply (t) :
     flatReference t = TangentialFiber.vec 0 ((-4 * π) • TorusAngles.lie t) := by rfl
 
 @[simp] theorem a_center (t) :
-    (flatReference t).connection = Pi.single 0 ((-4 * π) • TorusAngles.lie t) := by rw [center_apply, TangentialFiber.a_vec]
+    (flatReference t).connection = Pi.single 0 ((-4 * π) • TorusAngles.lie t)
+      := by rw [center_apply, TangentialFiber.a_vec]
 
 @[simp] theorem v_center (t) : (flatReference t).spinor = 0 := by simp [center_apply]
 
+/-- Reference trace defined by `TangentialTrace.const ∘L flatReference`. -/
 def referenceTrace : TorusAngles →L[ℝ] TangentialTrace := TangentialTrace.const ∘L flatReference
 
-@[simp] theorem referenceTrace_apply (t) (y) : referenceTrace t y = flatReference t := by simp [referenceTrace]
+@[simp] theorem referenceTrace_apply (t) (y) : referenceTrace t y = flatReference t
+  := by simp [referenceTrace]
 
 end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

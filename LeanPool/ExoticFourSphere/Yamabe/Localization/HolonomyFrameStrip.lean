@@ -17,14 +17,14 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.GaugeIsomorphisms
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeGroupAd
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Regularity
 
-namespace OAI
+/-! # Strip estimate for frame tests -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
 
 public section
-
-/-! # Strip estimate for frame tests -/
 
 namespace Yamabe.Localization.Holonomy
 open scoped Yamabe.NormedInstances
@@ -32,7 +32,8 @@ open Manifolds Monopole
 open Set
 
 private def M : ℝ :=
-  max 1 (max ‖DualityComponents.ofPlus (E := GaugeAlgebra)‖ ‖DualityComponents.ofMinus (E := GaugeAlgebra)‖)
+  max 1 (max ‖DualityComponents.ofPlus (E := GaugeAlgebra)‖ ‖DualityComponents.ofMinus (E :=
+    GaugeAlgebra)‖)
 
 private lemma M_pos : 0 < M := lt_of_lt_of_le zero_lt_one (le_max_left _ _)
 
@@ -55,7 +56,8 @@ variable {Y F : Type} [TopologicalSpace Y] [Space Y] [Model Y F]
 
 private lemma sd_via {θ : E →L[ℝ] E4} (hθ : θ.IsInvertible)
     (ω : Alternating E GaugeAlgebra 2) (v : Fin 2 → E) :
-    ‖ω v‖ ≤ M * (‖DualityComponents.plusVia θ ω‖ + ‖DualityComponents.minusVia θ ω‖) * ∏ i, ‖θ (v i)‖ := by
+    ‖ω v‖ ≤ M * (‖DualityComponents.plusVia θ ω‖ + ‖DualityComponents.minusVia θ ω‖) * ∏ i,
+      ‖θ (v i)‖ := by
   have h := (Alternating.pull θ.inverse ω).le_opNorm (fun i => θ (v i))
   change ‖ω (fun i => θ.inverse (θ (v i)))‖ ≤ _ at h
   simp only [hθ.inverse_apply_self] at h
@@ -71,22 +73,28 @@ private lemma curv_frame (hB : B.Regular ⊤) (hz : B.SmoothConfig ⊤ z)
       ‖B.adjointGaugeBundle.curvature z.A (T.f y) (fun i => diffWithin T.f T.dom y (v i))‖ := by
   rw [← Bundle.adjointGaugeBundle_one]
   have ha : B.adjointGaugeBundle.SmoothConnectionWithin 1 z.A univ (T.f y) := (hz _).A.of_le le_top
-  have hb : B.adjointGaugeBundle.RegularWithin 2 univ (T.f y) := ((hB.push SpinGaugeGroup.adj).of_le le_top) _
+  have hb : B.adjointGaugeBundle.RegularWithin 2 univ (T.f y) :=
+    ((hB.push SpinGaugeGroup.adj).of_le le_top) _
   have hd := ht.so _ hy
   have ha' := ha.pullWithin hy ht.ud uniqueDiffOnLeaves_univ (hd.of_le le_top) (mapsTo_univ ..)
     (((hB.push SpinGaugeGroup.adj).of_le le_top) _)
   change ‖(1 : Bundle Y SpinGaugeGroup).adjointGaugeBundle.curvatureWithin
-    ((B.adjointGaugeBundle.pull T.f).gaugeWithin (1 : Bundle Y SpinGaugeGroup).adjointGaugeBundle (SpinGaugeGroup.adj ∘ T.k)
+    ((B.adjointGaugeBundle.pull T.f).gaugeWithin (1 : Bundle Y
+      SpinGaugeGroup).adjointGaugeBundle (SpinGaugeGroup.adj ∘ T.k)
       (Connection.pullWithin T.f T.dom z.A) T.dom) T.dom y v‖ = _
-  rw [Bundle.curvatureWithin_gaugeWithin (Q := (1 : Bundle Y SpinGaugeGroup).adjointGaugeBundle) (u := SpinGaugeGroup.adj ∘ T.k)
+  rw [Bundle.curvatureWithin_gaugeWithin (Q := (1 : Bundle Y SpinGaugeGroup).adjointGaugeBundle)
+    (u := SpinGaugeGroup.adj ∘ T.k)
       hy ht.ud (hb.pull (hd.of_le le_top) (mapsTo_univ ..))
-      (Bundle.regularWithin_one.push SpinGaugeGroup.adj) ha' (((ht.ho _ hy).push SpinGaugeGroup.adj).of_le le_top),
-    Bundle.curvatureWithin_pullWithin hy ht.ud uniqueDiffOnLeaves_univ (hd.of_le le_top) (mapsTo_univ ..) hb ha]
+      (Bundle.regularWithin_one.push SpinGaugeGroup.adj) ha' (((ht.ho _ hy).push
+        SpinGaugeGroup.adj).of_le le_top),
+    Bundle.curvatureWithin_pullWithin hy ht.ud uniqueDiffOnLeaves_univ (hd.of_le le_top)
+      (mapsTo_univ ..) hb ha]
   exact AdjointGaugeGroup.norm_ad _ _
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 private lemma curv_bound (hB : B.Regular ⊤) (hz : B.SmoothConfig ⊤ z)
-    (ht : T.Regular B) (hy : y ∈ T.dom) {q : Equation X} (hq : Equation.RegularBackground B.rotationBundle q)
+    (ht : T.Regular B) (hy : y ∈ T.dom) {q : Equation X} (hq : Equation.RegularBackground
+      B.rotationBundle q)
     (v w : F) :
     ‖(1 : Bundle Y AdjointGaugeGroup).curvatureWithin (T.configuration B z).A T.dom y ![w,v]‖ ≤
       M * ((‖q.Fplus B z.A (T.f y)‖ + ‖q.Fminus B z.A (T.f y)‖) *
@@ -139,4 +147,4 @@ end Yamabe.Localization.Holonomy
 
 end
 end
-end OAI
+end ExoticFourSphere

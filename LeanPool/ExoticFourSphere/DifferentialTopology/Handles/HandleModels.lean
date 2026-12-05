@@ -8,14 +8,17 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.NormalizePair
 public import LeanPool.ExoticFourSphere.DifferentialTopology.SphereCharts
 
-namespace OAI
+/-!
+# Handles: Handle Models
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -40,7 +43,8 @@ def overlapCoordinates (z : centerPair p q) :=
   P.productChart (z.1, (splitLastAxis p).reflect.projection z.2)
 
 lemma entryMap_diffeoOn : DiffeoOn (entryMap (p := p) (q := q)) univ :=
-  ⟨fun x _ => (InverseGerms.identity x.1).localDiffeoAt.prodMap ((splitLastAxis p).inverseGerms_stereographic _).localDiffeoAt,
+  ⟨fun x _ => (InverseGerms.identity x.1).localDiffeoAt.prodMap ((splitLastAxis
+    p).inverseGerms_stereographic _).localDiffeoAt,
     (Function.injective_id.prodMap (splitLastAxis p).stereographic_inj).injOn⟩
 
 abbrev lowerAttachment (I : Type) (p q : ℕ) : UniformAttachingMaps I (q+1) p (centerPair p q) :=
@@ -65,7 +69,8 @@ def oppositeEntry : attachingChartDomain (q+1) p → centerPair p q :=
 
 lemma range_oppositeEntry :
     range (oppositeEntry (p := p) (q := q)) = openExterior (lowerAttachment I p q) := by
-  rw [oppositeEntry, range_prodMap, (splitLastAxis p).reflect.range_stereographic, lowerAttachment_openExterior, (splitLastAxis p).reflect_reflect]
+  rw [oppositeEntry, range_prodMap, (splitLastAxis p).reflect.range_stereographic,
+    lowerAttachment_openExterior, (splitLastAxis p).reflect_reflect]
   ext z; exact (and_iff_right (show z.1 ∈ range id by simp))
 
 lemma overlapCoordinates_south (z : attachingChartDomain (q+1) p) :
@@ -101,28 +106,34 @@ lemma lowerDual_openExterior : openExterior (lowerDual P I) = range P.productCha
 
 lemma oppositeEntry_localDiffeoAt (z : attachingChartDomain (q+1) p) :
     LocalDiffeoAt oppositeEntry z :=
-  (InverseGerms.identity z.1).localDiffeoAt.prodMap ((splitLastAxis p).reflect.inverseGerms_stereographic _).localDiffeoAt
+  (InverseGerms.identity z.1).localDiffeoAt.prodMap ((splitLastAxis
+    p).reflect.inverseGerms_stereographic _).localDiffeoAt
 
 lemma lower_model :
     FramedSurgery (lowerAttachment I p q) (lowerDual P I) (overlapCoordinates P) := by
   let l : range oppositeEntry = openExterior (lowerAttachment I p q) := range_oppositeEntry
-  refine ⟨AdmissibleAttachingMaps.uniform_of_subsingleton _ entryMap_diffeoOn, AdmissibleAttachingMaps.uniform_of_subsingleton _ P.swap.diffeoOn_productChart,?_,?_,?_⟩
+  refine ⟨AdmissibleAttachingMaps.uniform_of_subsingleton _ entryMap_diffeoOn,
+    AdmissibleAttachingMaps.uniform_of_subsingleton _ P.swap.diffeoOn_productChart,?_,?_,?_⟩
   · refine ⟨fun z d => ?_,?_⟩
     · rw [← l] at d
       obtain ⟨z, rfl⟩ := d
       refine LocalDiffeoAt.descend_localDiffeoAt ?_ (oppositeEntry_localDiffeoAt z)
-      rw [show overlapCoordinates P ∘ oppositeEntry = P.productChart from funext (overlapCoordinates_south P)]
+      rw [show overlapCoordinates P ∘ oppositeEntry = P.productChart from funext
+        (overlapCoordinates_south P)]
       exact P.diffeoOn_productChart.localDiffeoAt _ trivial
     · rw [← l]; rintro _ ⟨u, rfl⟩ _ ⟨v, rfl⟩ e
       rw [overlapCoordinates_south, overlapCoordinates_south] at e
       rw [P.productChart_inj e]
   · rw [lowerDual_openExterior,← l,← range_comp,
-      show overlapCoordinates P ∘ oppositeEntry = P.productChart from funext (overlapCoordinates_south P)]
+      show overlapCoordinates P ∘ oppositeEntry = P.productChart from funext
+        (overlapCoordinates_south P)]
   intro i x y r d
   have n := d.1
-  change overlapCoordinates P (x, (splitLastAxis p).stereographic (r • y.val)) = P.swap.productChart (y, r • x.val)
+  change overlapCoordinates P (x, (splitLastAxis p).stereographic (r • y.val))
+    = P.swap.productChart (y, r • x.val)
   rw [overlapCoordinates, (splitLastAxis p).reflect_projection_stereographic]
-  rw [inversion_smul, show sphereInversion y.val = y.val by simp [sphereInversion, y.unit], P.productChart_swap (inv_pos.mpr n), inv_inv]
+  rw [inversion_smul, show sphereInversion y.val = y.val by simp [sphereInversion, y.unit],
+    P.productChart_swap (inv_pos.mpr n), inv_inv]
 
 abbrev upperAttachment (I : Type) (p q : ℕ) : UniformAttachingMaps I (p+1) q (centerPair p q) :=
   fun _ => exitMap
@@ -130,7 +141,8 @@ abbrev upperAttachment (I : Type) (p q : ℕ) : UniformAttachingMaps I (p+1) q (
 variable (Q : OrthogonalSplit (euclidean m) (euclidean (p+1)) (euclidean q))
 lemma upper_model :
     FramedSurgery (upperAttachment I p q) (lowerDual Q I) (overlapCoordinates Q ∘ Prod.swap) := by
-  have e : IsDiffeomorphism ⇑(Homeomorph.prodComm (unitEuclideanSphere (p+1)) (unitEuclideanSphere (q+1))) :=
+  have e : IsDiffeomorphism ⇑(Homeomorph.prodComm (unitEuclideanSphere (p+1))
+    (unitEuclideanSphere (q+1))) :=
     ⟨fun _ => (inverseGerms_fn _).localDiffeoAt, (Homeomorph.prodComm _ _).bijective⟩
   exact (lower_model Q).cast e (IsAmbientIsotopyEnd.refl univ).diffeo
 
@@ -145,4 +157,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

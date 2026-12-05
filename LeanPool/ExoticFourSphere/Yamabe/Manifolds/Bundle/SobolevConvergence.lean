@@ -12,13 +12,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevConfigs
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConvergentFamilies
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ParameterDomains
 
-namespace OAI
-
 /-! Smooth and Sobolev convergence -/
+
+namespace ExoticFourSphere
 
 public section
 
-set_option autoImplicit false
 
 namespace Yamabe.Manifolds.Bundle
 
@@ -42,7 +41,8 @@ theorem configConverges_of_sobolev {m k : ℕ} [HighOrder m] {y : I → Configur
   have ha : Smooth ⊤ (FilterLimit.extend (l := l) y y₀) :=
     smooth_from_param (FilterLimit.continuous_extend.mpr h)
   apply Bundle.configConverges_iff_configFamilyAt.mpr
-  have he : FilterLimit.extend (l := l) (Yamabe.Gauge.configuration ∘ y) (Yamabe.Gauge.configuration y₀) =
+  have he : FilterLimit.extend (l := l) (Yamabe.Gauge.configuration ∘ y)
+    (Yamabe.Gauge.configuration y₀) =
       (fun p => Yamabe.Gauge.configuration (FilterLimit.extend y y₀ p)) := by
     funext p
     cases p <;> rfl
@@ -52,4 +52,4 @@ theorem configConverges_of_sobolev {m k : ℕ} [HighOrder m] {y : I → Configur
 end Yamabe.Manifolds.Bundle
 
 end
-end OAI
+end ExoticFourSphere

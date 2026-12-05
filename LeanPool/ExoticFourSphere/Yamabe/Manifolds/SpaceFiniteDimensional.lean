@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.LinearMaps
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 
-namespace OAI
-
 /-!
 # Finite-dimensional smoothness tests
 
@@ -17,9 +15,10 @@ We work with finite bases in normed spaces over ℝ; in the operator-valued
 case only the source must be finite-dimensional.
 -/
 
+namespace ExoticFourSphere
+
 public section
 noncomputable section
-set_option autoImplicit false
 
 open Filter Topology Set
 open scoped Yamabe.NormedInstances
@@ -41,10 +40,12 @@ theorem smoothWithin_iff_dual :
   let b := Module.finBasis ℝ E
   have e : f = fun y => ∑ i, b.repr (f y) i • b i := funext fun y => (b.sum_repr (f y)).symm
   rw [e]
-  exact SmoothWithin.sum (fun i _ => (h ((b.coord i).toContinuousLinearMap)).smul smoothWithin_const)
+  exact SmoothWithin.sum (fun i _ => (h ((b.coord i).toContinuousLinearMap)).smul
+    smoothWithin_const)
 
-theorem smoothWithin_clm_basis {ι : Type*} [Fintype ι] (b : Module.Basis ι ℝ E) :
+theorem smoothWithin_clm_basis {ι : Type*} [Finite ι] (b : Module.Basis ι ℝ E) :
     SmoothWithin n a s x ↔ ∀ i, SmoothWithin n (fun y => a y (b i)) s x := by
+  let := Fintype.ofFinite ι
   refine ⟨fun h _ => h.clm_apply smoothWithin_const, fun h => ?_⟩
   let T (i : ι) : F →L[ℝ] E →L[ℝ] F :=
     ContinuousLinearMap.smulRightL ℝ E F (b.coord i).toContinuousLinearMap
@@ -71,7 +72,8 @@ theorem smoothOn_iff_dual : SmoothOn n f s ↔ ∀ ξ : E →L[ℝ] ℝ, SmoothO
   ⟨fun h ξ => h.clm ξ, fun h y hy => smoothWithin_iff_dual.mpr (fun ξ => h ξ y hy)⟩
 
 theorem smoothOn_clm_iff : SmoothOn n a s ↔ ∀ v, SmoothOn n (fun y => a y v) s :=
-  ⟨fun h _ => h.clm_apply smoothOn_const, fun h y hy => smoothWithin_clm_iff.mpr (fun v => h v y hy)⟩
+  ⟨fun h _ => h.clm_apply smoothOn_const, fun h y hy => smoothWithin_clm_iff.mpr (fun v =>
+    h v y hy)⟩
 
 theorem smooth_iff_dual : Smooth n f ↔ ∀ ξ : E →L[ℝ] ℝ, Smooth n (fun y => ξ (f y)) :=
   ⟨fun h ξ => h.clm ξ, fun h y => smoothAt_iff_dual.mpr (fun ξ => h ξ y)⟩
@@ -85,4 +87,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

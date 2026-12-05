@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeMoment
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.MomentMapCoordinates
 import LeanPool.ExoticFourSphere.Yamabe.MomentMap.StabilizerNonvanishing
 
-namespace OAI
+/-!
+# Monopole: Gauge Coercive
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -54,4 +58,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.GeometryData
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Seam.RotationData
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ProductGeometry.ShearData
 
-namespace OAI
-
 /-!
 # Seam transitions: definitions
 
@@ -27,6 +25,8 @@ On crossing the seam from first-factor to second-factor side we:
 We write all formulas in ambient open neighborhoods. E.g. the normal
 momentum p takes either sign, though a closed block has p ≥ 0.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -67,4 +67,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

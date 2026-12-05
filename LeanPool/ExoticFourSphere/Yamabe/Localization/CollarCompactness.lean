@@ -17,11 +17,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.ConfigurationPullback
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 
-namespace OAI
-
 /-! # Compactness on a full cuff -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Localization.Seam
@@ -73,7 +71,8 @@ lemma realize {L ε : ℝ} {z : Configuration Cyl} (hz : CollarSolution L ε z) 
   have e : (1 : FramedBundle Y Tor3 SpinGaugeGroup).frame⁻¹ = 1 := inv_one
   rw [e]
   change _ = (1 : Bundle Cyl SpinGaugeGroup).actWithin 1 1 _ _ x
-  rw [Bundle.actWithin_one, Configuration.pullW_of_mem (mem_of_superset (open_core.mem_nhds hx) core_dom)]
+  rw [Bundle.actWithin_one, Configuration.pullW_of_mem (mem_of_superset (open_core.mem_nhds hx)
+    core_dom)]
 
 variable {I : Type} {U : Ultrafilter I} {L : ℝ} {ε : I → ℝ}
   {z : I → Configuration Cyl} {w : I → Configuration Y}
@@ -103,7 +102,8 @@ lemma act_eq {z : Configuration Cyl} {w : Configuration Y}
   refine (Bundle.pullWithin_actWithin (mem_univ x) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ
     (((step_so x hx).smoothAt (open_core.mem_nhds hx)).of_le le_top)
     (mapsTo_univ _ _)
-    (((g.smoothBundleMapOn _ (hm hx)).smoothBundleMapAt (ho.mem_nhds (hm hx))).of_le le_top) w).trans ?_
+    (((g.smoothBundleMapOn _ (hm hx)).smoothBundleMapAt (ho.mem_nhds (hm hx))).of_le le_top)
+      w).trans ?_
   exact Bundle.actWithin_congr (mem_univ x) (EventuallyEq.refl _ _) (he hx)
 
 end CollarRestriction
@@ -127,11 +127,12 @@ public theorem collar_limit
       ((step_so x hx).smoothAt (open_core.mem_nhds hx)) Bundle.regular_one
   refine ⟨fun i => u i ∘ t.embedding, z₀, arr.gauge.mono (fun i g => g.pull step_so hm),
     ?_, fun x hx => (still x hx).spin, fun x hx => (still x hx).flat⟩
-  refine (arr.conv.pull Bundle.regular_one.regularOn (uniqueDiffOnLeaves_of_isOpen ho) open_core step_so hm).congr ?_ (eqOn_refl _ _)
+  refine (arr.conv.pull Bundle.regular_one.regularOn (uniqueDiffOnLeaves_of_isOpen ho) open_core
+    step_so hm).congr ?_ (eqOn_refl _ _)
   filter_upwards [hw, arr.gauge] with i h g
   exact (act_eq h.equation ho hm g).symm
 
 end Yamabe.Localization.Seam
 
 end
-end OAI
+end ExoticFourSphere

@@ -13,11 +13,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.Orientation
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothWithin.TangentMap
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 
-namespace OAI
-
 /-! Validity, congruence, pullback, forms. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Monopole.TwistedAlmostKahler
@@ -53,7 +51,8 @@ private theorem smoothSectionAt_pull {R : Type} [TopologicalSpace R] [Space R] {
 
 section Static
 
-variable {o : Orientation X} {g : Riemannian X} {a : X → TwistedAlmostKahler E} {e : Solder X E4} {α : Form X ℝ 1}
+variable {o : Orientation X} {g : Riemannian X} {a : X → TwistedAlmostKahler E} {e
+  : Solder X E4} {α : Form X ℝ 1}
 variable {o' : Orientation X} {g' : Riemannian X} {a' : X → TwistedAlmostKahler E}
     {e' : Solder X E4} {α' : Form X ℝ 1}
 
@@ -90,7 +89,8 @@ theorem Presents.valid (h : Presents o g a e α x) : Valid o g a x :=
 private theorem Presents.va_form (h : Presents o g a e α x)
     {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {n : ℕ} (b : Alternating E4 V n) :
     ((1 : VectorBundle X V).forms n).SmoothSectionAt ⊤ (fun y => Alternating.pull (e y) b) x := by
-  have hb : ((1 : VectorBundle X E4).alternatingTensors (1 : VectorBundle X V) n).SmoothSectionWithin ⊤ (fun _ => b) Set.univ x := by
+  have hb : ((1 : VectorBundle X E4).alternatingTensors (1 : VectorBundle X V)
+    n).SmoothSectionWithin ⊤ (fun _ => b) Set.univ x := by
     rw [alternatingTensors_one_one, smoothSectionWithin_one]
     exact smoothWithin_const
   exact h.theta.smoothSectionWithin.alternatingTensors_pull hb
@@ -160,7 +160,8 @@ private theorem Presents.pull_data (h : Presents o g a e α (φ y))
   have hb : bare (e.pull φ) (pullForm φ α) y = Alternating.pull (diff φ y) (bare e α (φ y)) := by
     rw [bare, h1, exteriorDerivative_pullForm (h.va_beta.of_le le_top) (hφ.of_le le_top),
       show beta ((e.pull φ) y) = Alternating.pull (diff φ y) (beta (e (φ y))) from beta_comp ..,
-      show pullForm φ α y = Alternating.pull (diff φ y) (α (φ y)) from rfl, ← Alternating.pull_scalarWedge]
+      show pullForm φ α y = Alternating.pull (diff φ y) (α (φ y)) from rfl,
+        ← Alternating.pull_scalarWedge]
     rfl
   have hl : logDiff (q ∘ φ) y = Alternating.pull (diff φ y) (logDiff q (φ y)) := by
     have hq : SmoothAt 1 q (φ y) := h.q.of_le le_top
@@ -206,7 +207,8 @@ omit [FiniteDimensional ℝ E] [RegularModel X ⊤] in
 theorem FramePresentation.slice (h : FramePresentation o g a e α s x) :
     Presents o (g s) (a s) (e s) (α s) x := by
   have hf : SmoothAt ⊤ (Prod.mk s) x := smoothAt_const.prodMk smoothAt_id
-  exact ⟨(smoothSectionAt_pull hf h.theta :), (smoothSectionAt_pull hf h.alpha :), (h.q.comp_of_eq hf rfl :), hf.continuousAt.eventually h.local_match⟩
+  exact ⟨(smoothSectionAt_pull hf h.theta :), (smoothSectionAt_pull hf h.alpha :),
+    (h.q.comp_of_eq hf rfl :), hf.continuousAt.eventually h.local_match⟩
 
 omit [FiniteDimensional ℝ E] [RegularModel X ⊤] in
 theorem FrameValidity.slice (h : FrameValidity o g a s x) : Valid o (g s) (a s) x := by
@@ -268,7 +270,8 @@ theorem FrameValidity.congr (h : FrameValidity o g a s x) (ho : o' =ᶠ[𝓝 x] 
 
 private theorem rej_alt {A B V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (P : VectorBundle A V) (f : B → A) :
-    (P.alternatingTensors (1 : VectorBundle A ℝ) 1).pull f = (P.pull f).alternatingTensors 1 1 := rfl
+    (P.alternatingTensors (1 : VectorBundle A ℝ) 1).pull f = (P.pull f).alternatingTensors 1 1
+      := rfl
 
 omit [FiniteDimensional ℝ E] in
 theorem FramePresentation.pull (h : FramePresentation o g a e α s (φ y))
@@ -317,7 +320,8 @@ theorem FramePresentation.comp (h : FramePresentation o g a e α (f r) x) (hf : 
     FramePresentation o (g ∘ f) (a ∘ f) (e ∘ f) (α ∘ f) r x := by
   have hc : SmoothAt ⊤ (fun z => (f z.1, z.2)) (r,x) :=
     (hf.comp (smoothAt_fst (p := (r,x)))).prodMk smoothAt_snd
-  exact ⟨(smoothSectionAt_pull hc h.theta :), (smoothSectionAt_pull hc h.alpha :), (h.q.comp_of_eq hc rfl :), hc.continuousAt.eventually h.local_match⟩
+  exact ⟨(smoothSectionAt_pull hc h.theta :), (smoothSectionAt_pull hc h.alpha :),
+    (h.q.comp_of_eq hc rfl :), hc.continuousAt.eventually h.local_match⟩
 
 omit [FiniteDimensional ℝ E] [RegularModel X ⊤] in
 theorem FrameValidity.comp (h : FrameValidity o g a (f r) x) (hf : SmoothAt ⊤ f r) :
@@ -329,7 +333,8 @@ end Family
 
 section Static
 
-variable {o : Orientation X} {g : Riemannian X} {a : X → TwistedAlmostKahler E} {e : Solder X E4} {α : Form X ℝ 1}
+variable {o : Orientation X} {g : Riemannian X} {a : X → TwistedAlmostKahler E} {e
+  : Solder X E4} {α : Form X ℝ 1}
 variable {o' : Orientation X} {g' : Riemannian X} {a' : X → TwistedAlmostKahler E}
     {e' : Solder X E4} {α' : Form X ℝ 1}
 
@@ -337,7 +342,8 @@ omit [FiniteDimensional ℝ E] [RegularModel X ⊤] in
 theorem Presents.const (h : Presents o g a e α x) (s : S) :
     FramePresentation o (fun _ => g) (fun _ => a) (fun _ => e) (fun _ => α) s x := by
   have hs : SmoothAt ⊤ Prod.snd (s,x) := smoothAt_snd
-  exact ⟨(smoothSectionAt_pull hs h.theta :), (smoothSectionAt_pull hs h.alpha :), (h.q.comp_of_eq hs rfl :), hs.continuousAt.eventually h.local_match⟩
+  exact ⟨(smoothSectionAt_pull hs h.theta :), (smoothSectionAt_pull hs h.alpha :),
+    (h.q.comp_of_eq hs rfl :), hs.continuousAt.eventually h.local_match⟩
 
 omit [FiniteDimensional ℝ E] in
 theorem Presents.eventually (h : Presents o g a e α x) :
@@ -409,4 +415,4 @@ end Static
 end Yamabe.Monopole.TwistedAlmostKahler
 
 end
-end OAI
+end ExoticFourSphere

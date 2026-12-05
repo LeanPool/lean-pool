@@ -17,15 +17,13 @@ import LeanPool.ExoticFourSphere.Yamabe.Localization.CutoffProperties
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryHolonomyLoopIdentities
 import LeanPool.ExoticFourSphere.Yamabe.Localization.RadialStripSampling
 
-namespace OAI
-
 /-!
 # Holonomy transfer estimate
 
 Conditional here on basic volume facts about corridors, provided separately.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Localization.Holonomy.Transfer
@@ -51,7 +49,8 @@ local instance : IsProbabilityMeasure (volume : Measure Tor3) := by
 
 section envelope
 venue X E4
-variable {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X}
+variable {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B
+  : Bundle X SpinGaugeGroup} {z : Configuration X}
   {L ε R A C t : ℝ} {c : TorusAnnulus X}
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
@@ -72,7 +71,8 @@ private structure CostMajorant (b : HybridGeometry X) (q : Equation X) (B : Bund
   pos : ∀ x ∈ c.domain, 0 ≤ g x
   int : (∫ x in c.domain, g x) ≤ scale R L
   anchor (x) : x ∈ c.outerBand →
-    regularOrbitDensity b q z (c.parametrization x) ≤ x.1 * g x ∧ q.kineticDensity B z (c.parametrization x) ≤ x.1 * g x
+    regularOrbitDensity b q z (c.parametrization x) ≤ x.1 * g x ∧
+      q.kineticDensity B z (c.parametrization x) ≤ x.1 * g x
   strip (x) : x ∈ c.domain → ∀ i : Fin 3, i ≠ 0 →
     (‖q.Fplus B z.A (c.parametrization x)‖ + ‖q.Fminus B z.A (c.parametrization x)‖) *
       ‖c.coframe x (1, 0)‖ * ‖c.coframe x (TorusAnnulus.angular i)‖ ≤ g x
@@ -95,7 +95,8 @@ private lemma density [CompactSpace X]
   have cg : Continuous GK := h.regularOrbitDensity.add h.kineticDensity
   have cpm : Continuous (fun y => P y + M y) := cp.add cm
   have cd : Continuous D := cg.add cpm
-  have ng (y) : 0 ≤ regularOrbitDensity b q z y := mul_nonneg (b.energyCutoff_nonneg y) (sq_nonneg _)
+  have ng (y) : 0 ≤ regularOrbitDensity b q z y := mul_nonneg (b.energyCutoff_nonneg y)
+    (sq_nonneg _)
   have np (y) : 0 ≤ P y := mul_nonneg (sub_nonneg.mpr (b.energyCutoff_le_one y)) (sq_nonneg _)
   have npm (y) : 0 ≤ P y + M y := add_nonneg (np _) (sq_nonneg _)
   have n (y) : 0 ≤ GK y := add_nonneg (ng y) (q.kineticDensity_nonneg B z y)
@@ -134,7 +135,8 @@ private lemma envelope [CompactSpace X] (vol : VolumeFacts) (hR : 0 ≤ R)
   let g x := cost R L x.1 (c.jacobian x * D (c.parametrization x))
   refine ⟨g, continuousOn_cost hc.innerRadius_pos cj',
     fun x hx => cost_nonneg (hx0 hx) (mul_nonneg (nj _) (nd _)),
-    integral_cost_le volume hc.innerRadius_pos (span hc).le hc.log_le cj' ((hj D cd nd id).trans hD),
+    integral_cost_le volume hc.innerRadius_pos (span hc).le hc.log_le cj' ((hj D cd nd id).trans
+      hD),
     ?_, ?_⟩
   · intro x hx
     have le : D (c.parametrization x) ≤ x.1 * g x :=
@@ -204,7 +206,8 @@ end loops
 section
 
 venue X E4
-variable {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X}
+variable {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B
+  : Bundle X SpinGaugeGroup} {z : Configuration X}
   {L R A C t : ℝ} {c : TorusAnnulus X} {g : ℝ × Tor3 → ℝ}
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
@@ -219,7 +222,8 @@ private lemma sample_envelope (hc : c.Valid o b R) (hg : CostMajorant b q B z L 
     torusQuotient (t • fun j => (((Pi.single i 1 : Fin 3 → ℤ) j : ℤ) : ℝ))
   have he (i) : Continuous (e i) :=
     continuous_torusQuotient.comp (continuous_id.smul continuous_const)
-  obtain ⟨y, r, hr, h0, h⟩ := sample volume hc.innerRadius_pos hc.innerRadius_le hg.cont hg.pos hg.int (he 1) (he 2)
+  obtain ⟨y, r, hr, h0, h⟩ := sample volume hc.innerRadius_pos hc.innerRadius_le hg.cont hg.pos
+    hg.int (he 1) (he 2)
   refine ⟨y, r, hr, h0, fun i hi => ?_⟩
   have hi' : i = 1 ∨ i = 2 := by omega
   obtain ⟨hl, hs⟩ := h (e i) (by rcases hi' with rfl|rfl <;> simp)
@@ -229,7 +233,8 @@ private lemma sample_envelope (hc : c.Valid o b R) (hg : CostMajorant b q B z L 
     ← integral_Icc_eq_integral_Ioc]
   exact hl
 
-private def expanded (c : TorusAnnulus X) (k : ℝ × Tor3 → SpinGaugeGroup) : FrameTest X (ℝ × Tor3) :=
+private def expanded (c : TorusAnnulus X) (k : ℝ × Tor3 → SpinGaugeGroup)
+  : FrameTest X (ℝ × Tor3) :=
   ⟨c.domain, c.parametrization, k⟩
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
@@ -319,4 +324,4 @@ end Yamabe.Localization.Holonomy.Transfer
 
 end
 
-end OAI
+end ExoticFourSphere

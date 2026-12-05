@@ -10,14 +10,17 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.OrientedSphereChart
 public import LeanPool.ExoticFourSphere.DifferentialTopology.MatchGerms
 public import LeanPool.ExoticFourSphere.DifferentialTopology.MatchingFrames
 
-namespace OAI
+/-!
+# Handles: Trace Isotopy
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -99,4 +102,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

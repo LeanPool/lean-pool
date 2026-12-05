@@ -15,8 +15,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevMaps
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SmoothConnections
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Tangent
 
-namespace OAI
-
 /-!
 # Mixed regularity and gauge action
 
@@ -31,6 +29,8 @@ namespace OAI
   To use the local-frame calculation we also use the embedding from
   mixed regularity into once spatially differentiable.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -75,7 +75,8 @@ theorem Sobolev.MixedRegularityWithin.leftD (hu : MixedRegularityWithin n (m+1) 
     filter_upwards [ht.eventually (Lie.exp_log_ee G)] with p hp
     exact (congrArg (a * ·) hp).trans (mul_inv_cancel_left a _) |>.symm
 
-  change MixedRegularityWithin n m (fun w y => diff (u w) y ∘L ((tangentBundle X).frame x y).toContinuousLinearMap) s z x
+  change MixedRegularityWithin n m (fun w y => diff (u w) y ∘L ((tangentBundle X).frame x
+    y).toContinuousLinearMap) s z x
   apply hm'.congr
   filter_upwards [hv.eventually, eventually_eventually_nhdsWithin.mpr he,
     self_mem_nhdsWithin] with p hvp hep hp
@@ -100,7 +101,8 @@ theorem Manifolds.Bundle.MixedConnectionWithin.gauge {P Q : Bundle X G} {A : Z �
     (((Lie.Ad G).smooth.of_le le_top).smoothAt.cle_coe)
   have hi := hg.post (g := fun a => a⁻¹) smoothAt_id.ginv
   have hd : MixedRegularityWithin n m
-      (fun w y => Lie.logDerivative (g w)⁻¹ y ∘L ((tangentBundle X).frame x y).toContinuousLinearMap) s z x :=
+      (fun w y => Lie.logDerivative (g w)⁻¹ y ∘L ((tangentBundle X).frame x
+        y).toContinuousLinearMap) s z x :=
     hi.leftD
   change MixedRegularityWithin n m (fun w => P.connectionCoefficient x (A w) univ) s z x at h
   have hm' := hb.clm_comp h
@@ -116,14 +118,15 @@ theorem Manifolds.Bundle.MixedConnectionWithin.gauge {P Q : Bundle X G} {A : Z �
     hu.eventually hP hQ] with p hp hq hpf hqf hup
   have h1 : P.SmoothBundleMapAt Q 1 (u p.1) p.2 := by
     simpa using hup.right 1 (by have := high_order m; omega)
-  exact Bundle.connectionCoefficient_gaugeWithin (mem_univ _) uniqueDiffOnLeaves_univ hp hq hpf hqf h1 _
+  exact Bundle.connectionCoefficient_gaugeWithin (mem_univ _) uniqueDiffOnLeaves_univ hp hq hpf
+    hqf h1 _
 
 end Yamabe
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 
@@ -143,4 +146,4 @@ end Yamabe
 
 end
 
-end OAI
+end ExoticFourSphere

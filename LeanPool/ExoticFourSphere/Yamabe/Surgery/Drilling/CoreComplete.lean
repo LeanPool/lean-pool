@@ -12,11 +12,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Differential
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.Space
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 
-namespace OAI
-
 /-! Transfer the terminal base geometry across the cap replacement. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 open Filter Topology Set
 open Yamabe.Localization Yamabe.Manifolds Yamabe.TorusCap
@@ -40,8 +38,10 @@ private def diagonal (p : X → HybridGeometry X) : HybridGeometry X where
   kahlerData x := (p x).kahlerData x
 
 omit [FiniteDimensional ℝ EA] [MeasurableSpace A] [T2Space A] [SecondCountableTopology A]
-    [LocallyCompactSpace A] [BorelSpace A] [Unparameterized A] [FiniteDimensional ℝ EX] [MeasurableSpace X]
-    [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
+    [LocallyCompactSpace A] [BorelSpace A] [Unparameterized A] [FiniteDimensional ℝ EX]
+      [MeasurableSpace X]
+    [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+      [Unparameterized X] in
 private theorem match_diagonal {f : A → X} {k : X → A} {a : A}
     {b : HybridGeometry A} {p : X → HybridGeometry X}
     (h : LocalInverseAt ⊤ f k a)
@@ -49,7 +49,8 @@ private theorem match_diagonal {f : A → X} {k : X → A} {a : A}
     b.MatchesAt (diagonal p) f a := by
   have e : b.MatchesAt (p (f a)) f a := by
     rw [hp]
-    apply (HybridGeometry.MatchesUnderLinearMap.cancel_right (HybridGeometry.matches_pull k b (f a))).mpr
+    apply (HybridGeometry.MatchesUnderLinearMap.cancel_right (HybridGeometry.matches_pull k b (f
+      a))).mpr
     have ec : diff k (f a) ∘L diff f a = ContinuousLinearMap.id ℝ EA :=
       ContinuousLinearMap.ext ((h.of_le le_top).diff_left)
     rw [ec, h.eq]
@@ -61,14 +62,19 @@ uses within derivatives to also handle the one-sided tubes. -/
 private def TubeMatch (t : Tube X Y) (bY : HybridGeometry (ℝ × Y)) (bX : HybridGeometry X) : Prop :=
   ∀ z ∈ t.domain, bY.MatchesUnderLinearMap bX z (t z) (diffWithin t.embedding t.domain z)
 
-variable {g : Glue A B X Y} {bY : HybridGeometry (ℝ × Y)} {bA : HybridGeometry A} {bB : HybridGeometry B}
+variable {g : Glue A B X Y} {bY : HybridGeometry (ℝ × Y)} {bA : HybridGeometry A} {bB
+  : HybridGeometry B}
 
 omit [FiniteDimensional ℝ EA] [MeasurableSpace A] [T2Space A] [SecondCountableTopology A]
-    [LocallyCompactSpace A] [BorelSpace A] [Unparameterized A] [FiniteDimensional ℝ EB] [MeasurableSpace B]
-    [T2Space B] [SecondCountableTopology B] [LocallyCompactSpace B] [BorelSpace B] [Unparameterized B]
+    [LocallyCompactSpace A] [BorelSpace A] [Unparameterized A] [FiniteDimensional ℝ EB]
+      [MeasurableSpace B]
+    [T2Space B] [SecondCountableTopology B] [LocallyCompactSpace B] [BorelSpace B]
+      [Unparameterized B]
     [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ EY] [MeasurableSpace Y]
-    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ EY]
+      [MeasurableSpace Y]
+    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y]
+      [Unparameterized Y] in
 /-- Glue the raw geometries. On the whole tube we pull the tube model; off
 the tube pull via the inverse of the left/right inclusion. Even though this
 is just a pointwise choice, compatibility lets us characterize the result
@@ -91,7 +97,8 @@ private theorem merge (good : g.Regular) (hl : TubeMatch g.leftTube bY bA)
   · intro a
     by_cases ha : a ∈ g.leftTube.range
     · obtain ⟨z,hz,rfl⟩ := ha
-      apply (HybridGeometry.MatchesUnderLinearMap.cancel_left (hl z hz) (good.regular_leftTube.invertible hz)).mpr
+      apply (HybridGeometry.MatchesUnderLinearMap.cancel_left (hl z hz)
+        (good.regular_leftTube.invertible hz)).mpr
       rw [good.diff_left_tube hz, g.left_emb hz]
       exact tube z (g.leftTube_dom.mp hz).1
     · have hseam := mt (fun h => g.leftTube.seam_subset h) ha
@@ -100,7 +107,8 @@ private theorem merge (good : g.Regular) (hl : TubeMatch g.leftTube bY bA)
   · intro b
     by_cases hb : b ∈ g.rightTube.range
     · obtain ⟨z,hz,rfl⟩ := hb
-      apply (HybridGeometry.MatchesUnderLinearMap.cancel_left (hr z hz) (good.regular_rightTube.invertible hz)).mpr
+      apply (HybridGeometry.MatchesUnderLinearMap.cancel_left (hr z hz)
+        (good.regular_rightTube.invertible hz)).mpr
       rw [good.diff_right_tube hz, g.right_emb hz]
       exact tube z (g.rightTube_dom.mp hz).1
     · have hseam := mt (fun h => g.rightTube.seam_subset h) hb
@@ -131,8 +139,10 @@ omit [NormedAddCommGroup EA] [NormedSpace ℝ EA] [FiniteDimensional ℝ EA] [Mo
     [MeasurableSpace A] [T2Space A] [SecondCountableTopology A] [LocallyCompactSpace A]
     [BorelSpace A] [Unparameterized A] [RegularModel A ⊤] [NormedAddCommGroup EB] [NormedSpace ℝ EB]
     [FiniteDimensional ℝ EB] [Model B EB] [MeasurableSpace B] [T2Space B] [SecondCountableTopology
-    B] [LocallyCompactSpace B] [BorelSpace B] [Unparameterized B] [RegularModel B ⊤] EA EB [MeasurableSpace X]
-    [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+    B] [LocallyCompactSpace B] [BorelSpace B] [Unparameterized B] [RegularModel B ⊤] EA EB
+      [MeasurableSpace X]
+    [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+      [Unparameterized X]
     [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y]
     [BorelSpace Y] [Unparameterized Y] in
 private theorem regularWithBoundAt_tube_iff {bX : HybridGeometry X} {oX : Orientation X}
@@ -140,7 +150,8 @@ private theorem regularWithBoundAt_tube_iff {bX : HybridGeometry X} {oX : Orient
     (good : g.Regular) (hpos : g.tube.Oriented oX oY)
     (htube : ∀ z ∈ g.tube.domain, bY.MatchesAt bX g.tube.embedding z)
     {z} (hz : z ∈ g.tube.domain) :
-    RegularWithBoundAt K C (Orientation.real.prod oY) bY z ↔ RegularWithBoundAt K C oX bX (g.tube z) := by
+    RegularWithBoundAt K C (Orientation.real.prod oY) bY z ↔ RegularWithBoundAt K C oX bX
+      (g.tube z) := by
   have hn := g.isOpen_dom.eventually_mem hz
   apply regularWithBoundAt_iff (good.localDiffeomorphismAt_tube hz) (hn.mono htube)
   filter_upwards [hn] with w hw
@@ -150,11 +161,15 @@ private theorem regularWithBoundAt_tube_iff {bX : HybridGeometry X} {oX : Orient
 omit [MeasurableSpace A] [T2Space A] [SecondCountableTopology A] [LocallyCompactSpace A]
     [BorelSpace A] [Unparameterized A] [MeasurableSpace B] [T2Space B] [SecondCountableTopology B]
     [LocallyCompactSpace B] [BorelSpace B] [Unparameterized B] [MeasurableSpace X] [T2Space X]
-    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [MeasurableSpace
-    Y] [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
+    [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
+      [MeasurableSpace
+    Y] [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y]
+      [Unparameterized Y] in
 private theorem regularWithBoundAt_merged
-    {bX : HybridGeometry X} {oA : Orientation A} {oB : Orientation B} {oX : Orientation X} {oY : Orientation Y}
-    (good : g.Regular) (pla : oA.PreservesOrientation oX g.left) (prb : oB.PreservesOrientation oX g.right)
+    {bX : HybridGeometry X} {oA : Orientation A} {oB : Orientation B} {oX : Orientation X} {oY
+      : Orientation Y}
+    (good : g.Regular) (pla : oA.PreservesOrientation oX g.left) (prb
+      : oB.PreservesOrientation oX g.right)
     (pt : g.tube.Oriented oX oY)
     (hl : bA.Matches bX g.left) (hr : bB.Matches bX g.right)
     (htube : ∀ z ∈ g.tube.domain, bY.MatchesAt bX g.tube.embedding z)
@@ -200,7 +215,8 @@ public theorem extend_to_filling (s : PairedFillings) (ok : s.Compatible)
   obtain ⟨b₃,ml₃,mr₃,mt₃⟩ := merge (ok.glue .new) ml mr
   -- Regularity follows on each of the three opens.
   have fresh : ∀ x, RegularWithBoundAt B C (s.orientation .new) b₃ x := by
-    exact regularWithBoundAt_merged (ok.glue _) (ok.left _) (ok.right _) (ok.positive_filling_collar _)
+    exact regularWithBoundAt_merged (ok.glue _) (ok.left _) (ok.right _)
+      (ok.positive_filling_collar _)
       ml₃ mr₃ mt₃ (fun x => ⟨eg x, eb x⟩)
       (fun x => ⟨good_drumBase _ x, bound_drumBase _ B hc x⟩)
       (fun y => ⟨regular_hexBase _, bound_hexBase B hc _⟩)
@@ -210,4 +226,4 @@ public theorem extend_to_filling (s : PairedFillings) (ok : s.Compatible)
 
 end Yamabe.Surgery.Drilling
 
-end OAI
+end ExoticFourSphere

@@ -7,16 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.LevelIntervals
 
-namespace OAI
+/-! Trivialization over short intervals, also for a closed moving exterior. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Trivialization over short intervals, also for a closed moving exterior. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -73,7 +72,8 @@ theorem exists_level_trivialization (p : IsClosed E)
         obtain ⟨t, u⟩ := Prod.mk.inj r
         change f (v z) = _ at e
         exact ⟨z.2, ⟨i.mpr (u.symm ▸ b.1), show f z.2 = c from by
-              rw [t, u] at e; linarith⟩, by rw [show evaluateFlow _ _ _ = v (f y - c, z.2) from rfl,←t]; exact u⟩)
+              rw [t, u] at e; linarith⟩, by rw [show evaluateFlow _ _ _ = v (f y - c,
+                z.2) from rfl,←t]; exact u⟩)
     filter_upwards [h, Iio_mem_nhds (show c < c+1 by simp)] with t a g
     rintro y ⟨m, e⟩
     have q : f y = t := e
@@ -113,9 +113,11 @@ theorem LevelTrivialization.change_base_level [Nonempty X] (h : LevelTrivializat
     obtain ⟨x, n, rfl⟩ := (h.bijOn g).surjOn m
     exact ⟨(q x n).leftInverse_apply.symm ▸ n, (q x n).flip⟩
  refine ⟨fun w => u (w.1, r w.2), ⟨h.closedRegion, h.connectedTimes, fun t i x m =>
-     ((SmoothAt.fst _).mk ((z m).2.localDiffeoAt.smoothAt.comp (.snd _))).thenComp (h.smoothAt _ i _ (z m).1),
+     ((SmoothAt.fst _).mk ((z m).2.localDiffeoAt.smoothAt.comp (.snd _))).thenComp (h.smoothAt _
+       i _ (z m).1),
      fun x m => (z m).2.leftInverse_apply,
-     fun i => (h.bijOn i).comp (BijOn.symm ⟨fun _ m => (z m).2.leftInverse_apply, fun _ m => (q _ m).leftInverse_apply⟩ (h.bijOn g)),
+     fun i => (h.bijOn i).comp (BijOn.symm ⟨fun _ m => (z m).2.leftInverse_apply, fun _ m =>
+       (q _ m).leftInverse_apply⟩ (h.bijOn g)),
      fun {t x} i m => (z m).2.localDiffeoAt.join (h.localDiffeoAt i (z m).1),?_⟩,
      fun t x m => by simp only [show r (u (a, x)) = x from (q _ m).leftInverse_apply]⟩
  intro t x i m
@@ -156,7 +158,8 @@ open scoped Levels
 lemma LevelTrivialization.end_diffeoOn [RegularLevel f a] [RegularLevel f b]
     (p : LevelTrivialization f E u a I) (i : b ∈ I) :
    DiffeoOn (levelEndpoint f u a b) (levelRestriction E f a) := by
- refine ⟨fun x m => ImmersionAt.localDiffeoAt_of_dim_eq (immersion_of_subtype_val (levelSet_immersionAt _)
+ refine ⟨fun x m => ImmersionAt.localDiffeoAt_of_dim_eq (immersion_of_subtype_val
+   (levelSet_immersionAt _)
      (((levelSet_immersionAt x).join (p.localDiffeoAt i ⟨m, x.prop⟩).toImmersionAt).congrNear ?_))
       ((levelSet_height x).trans (levelSet_height _).symm), (p.end_bij i).injOn⟩
  filter_upwards [continuous_subtype_val.continuousAt.eventually
@@ -171,4 +174,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

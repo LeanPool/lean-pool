@@ -8,15 +8,14 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Degree.AbsoluteCount
 import LeanPool.ExoticFourSphere.Yamabe.Degree.UpperCompactness
 
-namespace OAI
-
 /-!
 # Cutting isolated solution sets by stronger equations
 -/
 
+namespace ExoticFourSphere
+
 public section
 
-set_option autoImplicit false
 
 namespace Yamabe.Degree
 open Yamabe.Gauge Yamabe.Manifolds
@@ -77,7 +76,7 @@ theorem isolatedFamilyAt_zeros {f : P → X → Y} {K : P → Set X}
     (hs : a.Stable (K p))
     (hf : ∀ x ∈ K p, a.Free x)
     (hk : UpperCompact (fun q => a.orbitProjection '' K q) p)
-    (hi : ∀ x ∈ K p, f p x = 0 → ∀ᶠ w : P × X in 𝓝 (p,x), f w.1 w.2 = 0 → w.2 ∈ K w.1) :
+    (hi : ∀ x ∈ K p, f p x = 0 → ∀ᶠ w : P × X in 𝓝 (p, x), f w.1 w.2 = 0 → w.2 ∈ K w.1) :
     IsolatedFamilyAt a f (fun q => zeros (f q) (K q)) p := by
   have hu := upperCompact_zeros he hc hk
   have hj : ∀ x ∈ zeros (f p) (K p), ∀ᶠ w : P × X in 𝓝 (p,x),
@@ -117,4 +116,4 @@ end Yamabe.Degree
 
 end
 
-end OAI
+end ExoticFourSphere

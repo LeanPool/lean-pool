@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Configurations
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.MixedConnections
 
-namespace OAI
-
 /-!
 # Mixed regularity of configurations
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 open scoped Yamabe.NormedInstances
@@ -43,4 +43,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -16,12 +16,15 @@ import LeanPool.ExoticFourSphere.Yamabe.Localization.CapEnergyBounds
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.CollarLink
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Differential
 
-namespace OAI
+/-!
+# Localization: Restrict Closed Solutions
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace Yamabe.Localization.Seam.SeamRestriction
 
@@ -31,7 +34,8 @@ open scoped Yamabe.NormedInstances
 section
 venues X EX
 venues Y EY
-variable {q : Equation X} {B : Bundle X SpinGaugeGroup} {C : Bundle Y SpinGaugeGroup} {z : Configuration X}
+variable {q : Equation X} {B : Bundle X SpinGaugeGroup} {C : Bundle Y SpinGaugeGroup} {z
+  : Configuration X}
 
 omit [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [MeasurableSpace Y] [T2Space Y]
@@ -61,17 +65,21 @@ end
 
 variable {L δ : ℝ} {s : CountTransfer} {p : Slope} {t : TorusAngles}
   {e : FramedBundle s.exterior Tor3 SpinGaugeGroup} {B : Bundle (s.filling p) SpinGaugeGroup}
-  {v : DiskBundle → SpinGaugeGroup} {u : s.exterior → SpinGaugeGroup} {fr : ℝ × Tor3 → SpinGaugeGroup}
+  {v : DiskBundle → SpinGaugeGroup} {u : s.exterior → SpinGaugeGroup} {fr : ℝ × Tor3 →
+    SpinGaugeGroup}
 
 theorem collar_width (hs : s.Compatible) (p : Slope) : (s.glue p).tube.width = 1/4 := by
   rw [← (s.glue p).leftTube_width, hs.left_collar, hs.width]
 
 theorem closed_sight (hs : s.Compatible) (hf : s.Matching p t e B v u fr)
-    {z : Configuration (s.filling p)} (hz : B.SmoothConfig ⊤ z) (hsol : (s.equation p).operator B z = 0)
+    {z : Configuration (s.filling p)} (hz : B.SmoothConfig ⊤ z) (hsol
+      : (s.equation p).operator B z = 0)
     (hd : SmallEnergyOn (s.equation p) B z L δ ((s.glue p).tube.range ∪ range (s.glue p).right)) :
-    CapAndCollarData L p t δ (cutConfig (s.glue p).tube ⟨B,fr⟩ z) (restriction (s.glue p).right B v z) := by
+    CapAndCollarData L p t δ (cutConfig (s.glue p).tube ⟨B,fr⟩ z) (restriction (s.glue p).right
+      B v z) := by
   have hr := hf.glueReady hs
-  obtain ⟨hsm, he⟩ := restricts hr.validEquation hr.bundle.whole.regular_bundle hr.bundle.right.regular_bundle hz hsol
+  obtain ⟨hsm, he⟩ := restricts hr.validEquation hr.bundle.whole.regular_bundle
+    hr.bundle.right.regular_bundle hz hsol
     hr.glue.smooth_right hr.glue.invertible_right hr.bundle.regular_right_map
   refine ⟨?_, ?_, hsm, ?_, ?_⟩
   · exact ⟨s.filling p, (s.glue p).tube, ⟨B,fr⟩, s.equation p, z,
@@ -83,7 +91,8 @@ theorem closed_sight (hs : s.Compatible) (hf : s.Matching p t e B v u fr)
   · rw [← hf.rightEq hs]
     exact he
   · rw [← hf.rightEq hs]
-    exact without_expected_type SmallEnergyOn.right (b := s.bundleGluing p t e B v u fr) hd hr hz subset_union_right
+    exact without_expected_type SmallEnergyOn.right (b := s.bundleGluing p t e B v u fr) hd hr
+      hz subset_union_right
 
 end Yamabe.Localization.Seam.SeamRestriction
 
@@ -91,4 +100,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

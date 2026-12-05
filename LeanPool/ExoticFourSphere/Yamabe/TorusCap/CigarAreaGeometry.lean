@@ -17,8 +17,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Regularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.SolderConnection
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Curvature
 
-namespace OAI
-
 /-!
 # Geometry for the Bochner argument on the cigar
 
@@ -28,7 +26,8 @@ smoothness, compatibility with the metric, and the curvature in both
 the gauge and rotation representations.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public noncomputable section
 namespace Yamabe.TorusCap.CigarArea
 open Monopole Manifolds Gauge Dirac DiskBundle
@@ -50,7 +49,8 @@ theorem kappa_nonneg (x : DiskBundle) : 0 ≤ kappa p x :=
 theorem kappa_pos : ∃ x, 0 < kappa p x := by
   obtain ⟨r, hr, h⟩ := coordinate_identities.gauss_pos p
   refine ⟨ann p (r, 0), ?_⟩
-  rw [kappa, val_ann _ _ ⟨hr.1.le, hr.2.le.trans (by norm_num)⟩, radius_markedPolar, abs_of_pos hr.1]
+  rw [kappa, val_ann _ _ ⟨hr.1.le, hr.2.le.trans (by norm_num)⟩, radius_markedPolar,
+    abs_of_pos hr.1]
   exact h
 
 theorem good_base {n : ℕ∞} : base.Regular n := Bundle.regular_one
@@ -58,7 +58,8 @@ theorem good_base {n : ℕ∞} : base.Regular n := Bundle.regular_one
 private theorem rot_base : base.rotationBundle = 1 :=
   Bundle.push_one SpinGaugeGroup.rot
 
-private theorem smoothSolder_rotationBundle {n : ℕ∞} : base.rotationBundle.SmoothSolder n (frame p) :=
+private theorem smoothSolder_rotationBundle {n : ℕ∞} : base.rotationBundle.SmoothSolder n (frame
+  p) :=
   rot_base.symm ▸ coframe_identities.good p
 
 theorem good_frame : Solder.Regular (base.push SpinGaugeGroup.rotRep) ⊤ (frame p) :=
@@ -71,8 +72,10 @@ theorem smooth_connection {A : Connection DiskBundle AdjointGaugeGroup}
   exact (Bundle.smoothConnection_joinConn_iff good_base).mpr ⟨
     Solder.Regular.smoothConnection_leviCivita ⊤ (smoothSolder_rotationBundle p) SO4.full hg, hA⟩
 
-theorem lc_connection : LeviCivitaCompatible SpinGaugeGroup.rotRep (frame p) base (connection p A) :=
-  leviCivitaCompatible_of_push SO4.full SpinGaugeGroup.rot good_base (smoothSolder_rotationBundle p) (push_rot_joinConn _ _)
+theorem lc_connection : LeviCivitaCompatible SpinGaugeGroup.rotRep (frame p) base (connection p
+  A) :=
+  leviCivitaCompatible_of_push SO4.full SpinGaugeGroup.rot good_base
+    (smoothSolder_rotationBundle p) (push_rot_joinConn _ _)
 
 theorem push_adj : Connection.push SpinGaugeGroup.adj (connection p A) = A :=
   push_adj_joinConn _ _
@@ -86,7 +89,8 @@ private theorem dr : SO4.gl.dLie gen01 = firstPlaneGenerator :=
   curvature_identities.dr_gen01
 
 theorem connection_rot (x : DiskBundle) (z : Vec) :
-    SpinGaugeGroup.rotRep.dLie (connection p A x z) = omega01 p (val x) z • firstPlaneGenerator := by
+    SpinGaugeGroup.rotRep.dLie (connection p A x z) = omega01 p (val x) z • firstPlaneGenerator
+      := by
   change (SO4.gl.comp SpinGaugeGroup.rot).dLie _ = _
   rw [SmoothGroupHom.dLie_comp]
   change SO4.gl.dLie (Connection.push SpinGaugeGroup.rot (connection p A) x z) = _
@@ -129,4 +133,4 @@ end Yamabe.TorusCap.CigarArea
 
 end
 
-end OAI
+end ExoticFourSphere

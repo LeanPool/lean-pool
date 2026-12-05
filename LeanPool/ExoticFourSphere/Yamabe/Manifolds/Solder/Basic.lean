@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.Forms
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.TopNorm
 
-namespace OAI
-
 /-! Pointwise facts about soldered frames and forms. -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -131,4 +131,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

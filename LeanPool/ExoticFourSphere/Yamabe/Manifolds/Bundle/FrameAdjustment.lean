@@ -6,8 +6,6 @@ Authors: OpenAI
 module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.LocalFrames
 
-namespace OAI
-
 /-!
 # Adjusting frames to lift a prescribed bundle
 
@@ -15,6 +13,8 @@ Given a homomorphism with a section and an isomorphism from the projected
 bundle to a target bundle, adjust the frames so that the projection equals
 the target. The section need only be smooth at the identity.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -31,4 +31,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -25,17 +25,16 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.ConnectionFamilies
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SmoothConfigs
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.CovariantDerivative
 
-namespace OAI
-
 /-!
 # Augmentation identities on smooth sections
 -/
+
+namespace ExoticFourSphere
 
 public section
 
 noncomputable section
 
-set_option autoImplicit false
 open scoped Yamabe.NormedInstances
 
 namespace Yamabe.Gauge
@@ -51,13 +50,16 @@ include E hB
 
 /-! ## Smooth intertwiners -/
 
-omit E [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [RegularModel X ⊤] hB
+omit E [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [RegularModel X ⊤] hB
     in
 theorem targetIdentification_vSm :
-    ((B.equationTarget.sum B.gaugeAlgebraBundle).hom (B.push fullSymbol.τ)).SmoothSection ⊤ (fun _ => targetIdentification.toContinuousLinearMap) :=
+    ((B.equationTarget.sum B.gaugeAlgebraBundle).hom (B.push fullSymbol.τ)).SmoothSection ⊤ (fun
+      _ => targetIdentification.toContinuousLinearMap) :=
   fun _ => Bundle.smoothSectionWithin_intertwiner (fun _ _ => rfl)
 
-omit E [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [RegularModel X ⊤] hB
+omit E [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [RegularModel X ⊤] hB
     in
 private theorem targetIdentification_symm_vSm :
     ((B.push fullSymbol.τ).hom (B.equationTarget.sum B.gaugeAlgebraBundle)).SmoothSection ⊤
@@ -67,16 +69,19 @@ private theorem targetIdentification_symm_vSm :
 omit E [TopologicalSpace X] [Space X] [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [RegularModel X ⊤] hB in
 private theorem src_eq :
-    B.push fullSymbol.ρ = ((B.push SpinGaugeGroup.rotRep).hom B.gaugeAlgebraBundle).sum B.positiveSpinors :=
+    B.push fullSymbol.ρ = ((B.push SpinGaugeGroup.rotRep).hom B.gaugeAlgebraBundle).sum
+      B.positiveSpinors :=
   rfl
 
 omit [RegularModel X ⊤] hB in
 private theorem domainIdentification_pull
     {Y : Type} [TopologicalSpace Y] [Space Y] (f : Y → X)
     {θ : Y → Solder X E4}
-    (hθ : (((tangentBundle X).hom (B.push SpinGaugeGroup.rotRep)).pull f).SmoothSection ⊤ (fun y => θ y (f y)))
+    (hθ : (((tangentBundle X).hom (B.push SpinGaugeGroup.rotRep)).pull f).SmoothSection ⊤ (fun y
+      => θ y (f y)))
     (hi : ∀ y, (θ y (f y)).IsInvertible) :
-    ((B.configDifferences.hom (B.push fullSymbol.ρ)).pull f).SmoothSection ⊤ (fun y => domainIdentification (θ y) (f y)) := by
+    ((B.configDifferences.hom (B.push fullSymbol.ρ)).pull f).SmoothSection ⊤ (fun y =>
+      domainIdentification (θ y) (f y)) := by
   rw [src_eq (B := B)]
   simp only [Bundle.configDifferences, domainIdentification, ← Bundle.hom_pull, ← Bundle.sum_pull]
   let P := (tangentBundle X).pull f
@@ -95,7 +100,8 @@ include hθ
 omit hB [RegularModel X ⊤] in
 theorem domainIdentification_vSm :
     (B.configDifferences.hom (B.push fullSymbol.ρ)).SmoothSection ⊤ (domainIdentification θ) :=
-  domainIdentification_pull (B := B) id (θ := fun _ => θ) (Solder.Regular.smoothSection hθ) (Solder.Regular.isInvertible hθ)
+  domainIdentification_pull (B := B) id (θ := fun _ => θ) (Solder.Regular.smoothSection hθ)
+    (Solder.Regular.isInvertible hθ)
 
 omit [FiniteDimensional ℝ E] [RegularModel X ⊤] hB in
 theorem bijective_domainIdentification (x : X) : Bijective (domainIdentification θ x) := by
@@ -123,7 +129,8 @@ theorem joinedConnection_isLC :
 
 omit [FiniteDimensional ℝ E] [RegularModel X ⊤] hB hθ hA in
 private theorem push_ga_joinedConnection :
-    Connection.push SpinGaugeGroup.adGauge (joinedConnection B θ A) = Connection.ad AdjointGaugeGroup A := by
+    Connection.push SpinGaugeGroup.adGauge (joinedConnection B θ A)
+      = Connection.ad AdjointGaugeGroup A := by
   unfold joinedConnection SpinGaugeGroup.adGauge
   rw [Connection.push_comp, push_adj_joinConn]
   rfl
@@ -134,8 +141,10 @@ omit [FiniteDimensional ℝ E] [RegularModel X ⊤] hB hθ hA in
 /-- Orbit derivative matches the negative-gradient Dirac operator. -/
 theorem grad_orbitDerivative {v : X → GaugeAlgebra} {x : X}
     (_hv : B.gaugeAlgebraBundle.SmoothSectionAt 1 v x) :
-    gradientSymbol.operator θ B (joinedConnection B θ A) v x = (domainIdentification θ x (orbitDerivative B A v x)).1 := by
-  have h := AntiSelfDual.operatorWithin_grad θ SpinGaugeGroup.adGauge B (joinedConnection B θ A) v Set.univ x
+    gradientSymbol.operator θ B (joinedConnection B θ A) v x = (domainIdentification θ x
+      (orbitDerivative B A v x)).1 := by
+  have h := AntiSelfDual.operatorWithin_grad θ SpinGaugeGroup.adGauge B (joinedConnection B θ A)
+    v Set.univ x
   rw [push_ga_joinedConnection (θ := θ)] at h
   exact h
 
@@ -148,16 +157,19 @@ theorem full_augmentedOperator {u : Configuration X} {x : X}
       targetIdentification (augmentedOperator B θ A u x) := by
   have hv : (B.push fullSymbol.ρ).SmoothSectionAt 1 (fun y => domainIdentification θ y (u y)) x :=
     Bundle.SmoothSectionAt.clm_apply ((domainIdentification_vSm hθ x).of_le le_top) hu
-  refine (asdSymbol.prod_operatorWithin spinorCliffordPair.toCliffordAction θ (joinedConnection B θ A)
+  refine (asdSymbol.prod_operatorWithin spinorCliffordPair.toCliffordAction θ (joinedConnection
+    B θ A)
     (Set.mem_univ x) uniqueDiffOnLeaves_univ hv).trans ?_
   refine Prod.ext (Prod.ext ?_ ?_) rfl
-  · have h := AntiSelfDual.operatorWithin_fst (r := SpinGaugeGroup.rot) (ρ := SpinGaugeGroup.adGauge)
+  · have h := AntiSelfDual.operatorWithin_fst (r := SpinGaugeGroup.rot) (ρ :=
+    SpinGaugeGroup.adGauge)
       (θ := θ) (A := joinedConnection B θ A) (a := u.A)
       (Set.mem_univ x) uniqueDiffOnLeaves_univ (hB x) (hθ x)
       (joinedConnection_isLC hB hθ x) hu.A
     rw [push_ga_joinedConnection (θ := θ)] at h
     exact h
-  · exact AntiSelfDual.operatorWithin_snd θ SpinGaugeGroup.rot SpinGaugeGroup.adGauge B (joinedConnection B θ A)
+  · exact AntiSelfDual.operatorWithin_snd θ SpinGaugeGroup.rot SpinGaugeGroup.adGauge B
+    (joinedConnection B θ A)
       (fun y => (domainIdentification θ y (u y)).1) Set.univ x
 
 end
@@ -195,7 +207,8 @@ private theorem isOpFamily_full :
       (fun t u => fullSymbol.operator (θ t) B (joinedConnection B (θ t) (A t))
         (fun y => domainIdentification (θ t) y (u y)))
       (fun t x ξ v => fullSymbol.principalSymbol (θ t) x ξ (domainIdentification (θ t) x v)) := by
-  have hd := fullSymbol.adj.toEquivariantSymbol.firstOrderFamily hB (θ := θ) hθ (joinedConnection_cFamSm hB hθ hA)
+  have hd := fullSymbol.adj.toEquivariantSymbol.firstOrderFamily hB (θ :=
+    θ) hθ (joinedConnection_cFamSm hB hθ hA)
   have hc := domainIdentification_fam hθ
   exact hd.pre (f := fun t => domainIdentification (θ t)) (hB.push _) hc.smoothSectionOn
 
@@ -203,9 +216,11 @@ theorem isOpFamily_augmentedOperator :
     FirstOrderFamily B.configDifferences (B.equationTarget.sum B.gaugeAlgebraBundle)
       (fun t => augmentedOperator B (θ t) (A t))
       (fun t => augmentedSymbol (θ t)) := by
-  refine ((isOpFamily_full hB hθ hA).post_const (targetIdentification_symm_vSm (B := B))).of_eq hB.configDifferences ?_
+  refine ((isOpFamily_full hB hθ hA).post_const (targetIdentification_symm_vSm (B :=
+    B))).of_eq hB.configDifferences ?_
   intro t _ x u hu
-  exact (congrArg targetIdentification.symm (full_augmentedOperator (A := A t) hB (slice_θ hθ t) hu)).trans
+  exact (congrArg targetIdentification.symm (full_augmentedOperator (A :=
+    A t) hB (slice_θ hθ t) hu)).trans
     (targetIdentification.symm_apply_apply _)
 
 theorem isOpFamily_principal :
@@ -240,11 +255,13 @@ include hθ hA
 
 theorem joinedConnection_cSm :
     B.SmoothConnection ⊤ (joinedConnection B θ A) :=
-  fun x => Bundle.ConnectionFamilyWithin.smoothConnectionWithin (A := fun _ : ℝ => joinedConnection B θ A)
+  fun x => Bundle.ConnectionFamilyWithin.smoothConnectionWithin (A := fun _ : ℝ =>
+    joinedConnection B θ A)
     (joinedConnection_cFamSm hB (const_θ hθ) (const_A hA) 0 x)
 
 theorem isOp_augmentedOperator :
-    FirstOrder B.configDifferences (B.equationTarget.sum B.gaugeAlgebraBundle) (augmentedOperator B θ A) (augmentedSymbol θ) :=
+    FirstOrder B.configDifferences (B.equationTarget.sum B.gaugeAlgebraBundle)
+      (augmentedOperator B θ A) (augmentedSymbol θ) :=
   (isOpFamily_augmentedOperator hB (const_θ hθ) (const_A hA)).op (Set.mem_univ 0)
 
 theorem isOp_principal :
@@ -258,14 +275,19 @@ theorem isOp_row :
 omit hθ [FiniteDimensional ℝ E] in
 theorem isOp_orbitDerivative :
     FirstOrder B.gaugeAlgebraBundle B.configDifferences (orbitDerivative B A) orbitSymbol := by
-  have h : B.gaugeAlgebraBundle.SmoothConnection ⊤ (Connection.ad AdjointGaugeGroup A) := hA.ad (hB.adjointGaugeBundle.of_le le_top)
-  have hd : FirstOrder B.gaugeAlgebraBundle ((tangentBundle X).hom B.gaugeAlgebraBundle) (B.gaugeAlgebraBundle.covariantDerivative (Connection.ad AdjointGaugeGroup A))
+  have h : B.gaugeAlgebraBundle.SmoothConnection ⊤ (Connection.ad AdjointGaugeGroup A) :=
+    hA.ad (hB.adjointGaugeBundle.of_le le_top)
+  have hd : FirstOrder B.gaugeAlgebraBundle ((tangentBundle X).hom B.gaugeAlgebraBundle)
+    (B.gaugeAlgebraBundle.covariantDerivative (Connection.ad AdjointGaugeGroup A))
       (fun _ ξ v => ξ.smulRight v) := by
     constructor
     · exact fun {x _} hv =>
-        Bundle.SmoothConnectionWithin.covariantDerivativeWithin (n := ⊤) (h x) (Set.mem_univ x) uniqueDiffOnLeaves_univ (hB.gaugeAlgebraBundle x) hv
-    · exact fun hv hw => Bundle.covariantDerivativeWithin_add (Set.mem_univ _) uniqueDiffOnLeaves_univ hv hw
-    · exact fun hf hv => Bundle.covariantDerivativeWithin_smul (Set.mem_univ _) uniqueDiffOnLeaves_univ (hB.gaugeAlgebraBundle _).1 hf hv
+        Bundle.SmoothConnectionWithin.covariantDerivativeWithin (n :=
+          ⊤) (h x) (Set.mem_univ x) uniqueDiffOnLeaves_univ (hB.gaugeAlgebraBundle x) hv
+    · exact fun hv hw => Bundle.covariantDerivativeWithin_add (Set.mem_univ _)
+      uniqueDiffOnLeaves_univ hv hw
+    · exact fun hf hv => Bundle.covariantDerivativeWithin_smul (Set.mem_univ _)
+      uniqueDiffOnLeaves_univ (hB.gaugeAlgebraBundle _).1 hf hv
   exact hd.negative.pair (firstOrder_zero (Q := B.positiveSpinors))
 
 end
@@ -274,4 +296,4 @@ end Yamabe.Gauge
 
 end
 end
-end OAI
+end ExoticFourSphere

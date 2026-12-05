@@ -11,8 +11,6 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-namespace OAI
-
 /-!
 # The cigar radius profile
 
@@ -20,7 +18,7 @@ Integrate a smooth decreasing cutoff, scaling horizontally and vertically
 to set both center slope and final meridian length.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -132,29 +130,29 @@ public theorem lenV_pos : 0 < secondLongitudeLength := by unfold secondLongitude
 
 variable (p : Slope)
 
-public theorem deriv_small {r : ℝ} (hr : r < 1/100) : deriv (profile p) r = 2 * π := by
+public theorem deriv_small {r : ℝ} (hr : r < 1 / 100) : deriv (profile p) r = 2 * π := by
   have h : profile p =ᶠ[𝓝 r] fun x ↦ 2 * π * x :=
     (eventually_le_nhds hr).mono (fun _ hx ↦ (profile_spec p).small hx)
   rw [h.deriv_eq]
   simp
 
-public theorem deriv_large {r : ℝ} (hr : 3/5 < r) : deriv (profile p) r = 0 := by
+public theorem deriv_large {r : ℝ} (hr : 3 / 5 < r) : deriv (profile p) r = 0 := by
   have h : profile p =ᶠ[𝓝 r] fun _ ↦ meridianLength p :=
     (eventually_ge_nhds hr).mono (fun _ hx ↦ (profile_spec p).large hx)
   rw [h.deriv_eq]
   simp
 
-private theorem deriv_twice_small {r : ℝ} (hr : r < 1/100) :
+private theorem deriv_twice_small {r : ℝ} (hr : r < 1 / 100) :
     deriv (deriv (profile p)) r = 0 := by
   have h : deriv (profile p) =ᶠ[𝓝 r] fun _ ↦ 2 * π := by
     filter_upwards [gt_mem_nhds hr] with x hx using deriv_small p hx
   rw [h.deriv_eq]
   simp
 
-public theorem gauss_small {r : ℝ} (hr : r < 1/100) : gauss p r = 0 := by
+public theorem gauss_small {r : ℝ} (hr : r < 1 / 100) : gauss p r = 0 := by
   simp [gauss, deriv_twice_small p hr]
 
-public theorem gauss_large {r : ℝ} (hr : 3/5 < r) : gauss p r = 0 := by
+public theorem gauss_large {r : ℝ} (hr : 3 / 5 < r) : gauss p r = 0 := by
   have h : deriv (profile p) =ᶠ[𝓝 r] fun _ ↦ 0 := by
     filter_upwards [lt_mem_nhds hr] with x hx using deriv_large p hx
   rw [gauss, h.deriv_eq]
@@ -200,4 +198,4 @@ end Yamabe.Surgery.Drilling.CigarProfile
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -13,11 +13,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Dirac.SymbolAlgebra
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.RepresentationDerivative
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.ChiralActionLie
 
-namespace OAI
-
 /-! Frame algebra for the boundary vanishing argument. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap.Bochner.KernelIdentity
 
@@ -33,7 +31,8 @@ private lemma j_succ (i j : Fin 3) :
         - (if j = i+1 then E4.basis (i+2).succ else 0))
         - (if j = i then E4.e0 else 0) := by
   fin_cases i <;> fin_cases j
-  all_goals simp [AntiSelfDual.complexStructure_zero, AntiSelfDual.complexStructure_one, AntiSelfDual.complexStructure_two]
+  all_goals simp [AntiSelfDual.complexStructure_zero, AntiSelfDual.complexStructure_one,
+    AntiSelfDual.complexStructure_two]
   all_goals apply e4ext <;> simp
 
 private lemma fst_succ {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
@@ -53,13 +52,15 @@ private theorem sigma_apply (e : E4) (x : ConfigurationFiber) :
 
 public theorem packEquation_sigma_zero (x : ConfigurationFiber) :
     packEquation (fullSymbol.σ (E4.basis 0) x) = packConfiguration x := by
-  rw [sigma_apply, packEquation_apply, packConfiguration_apply, Spinor.cliff_zero, AntiSelfDual.symbol_snd]
+  rw [sigma_apply, packEquation_apply, packConfiguration_apply, Spinor.cliff_zero,
+    AntiSelfDual.symbol_snd]
   congr 2
   funext i
   rw [AntiSelfDual.symbol_fst, AntiSelfDual.complexStructure_e0]
 
 public theorem packEquation_sigma_succ (i : Fin 3) (x : ConfigurationFiber) :
-    packEquation (fullSymbol.σ (E4.basis i.succ) x) = BoundaryFiber.sym i (packConfiguration x) := by
+    packEquation (fullSymbol.σ (E4.basis i.succ) x) = BoundaryFiber.sym i (packConfiguration x)
+      := by
   rw [sigma_apply, packEquation_apply, packConfiguration_apply, AntiSelfDual.symbol_snd, fst_succ]
   refine BoundaryFiber.ext ?_ (TangentialFiber.ext ?_ ?_) <;> simp [TangentialFiber.a_sym]
 
@@ -69,15 +70,18 @@ public theorem packConfiguration_neg_zero (x : EquationFiber) :
   simp
 
 public theorem packConfiguration_neg_succ (i : Fin 3) (x : EquationFiber) :
-    packConfiguration (fullSymbol.ς (E4.basis i.succ) x) = BoundaryFiber.sym i (packEquation x) := by
+    packConfiguration (fullSymbol.ς (E4.basis i.succ) x) = BoundaryFiber.sym i (packEquation x)
+      := by
   have h := congrArg packEquation (fullSymbol.cliff'.polarize (E4.basis 0) (E4.basis i.succ) x)
-  rw [map_add, packEquation_sigma_zero, packEquation_sigma_succ, packConfiguration_neg_zero, map_neg] at h
+  rw [map_add, packEquation_sigma_zero, packEquation_sigma_succ, packConfiguration_neg_zero,
+    map_neg] at h
   simpa [← sub_eq_add_neg, sub_eq_zero] using h
 
 public theorem inner_packConfiguration (x y : ConfigurationFiber) :
     ⟪packConfiguration x, packConfiguration y⟫ = fullSymbol.g x y := by
   change _ = AntiSelfDual.sourceGram (Gram.std GaugeAlgebra) x.1 y.1 + ⟪x.2, y.2⟫
-  rw [AntiSelfDual.sourceGram_apply, Fin.sum_univ_succ, BoundaryFiber.inner_def, TangentialFiber.inner_eq, ← add_assoc]
+  rw [AntiSelfDual.sourceGram_apply, Fin.sum_univ_succ, BoundaryFiber.inner_def,
+    TangentialFiber.inner_eq, ← add_assoc]
   simp [packConfiguration_apply]
 
 private theorem sig0_surjective : Function.Surjective (fullSymbol.σ (E4.basis 0)) :=
@@ -87,7 +91,8 @@ public theorem inner_packEquation (x y : EquationFiber) :
     ⟪packEquation x, packEquation y⟫ = fullSymbol.h x y := by
   obtain ⟨u, rfl⟩ := sig0_surjective x
   obtain ⟨v, rfl⟩ := sig0_surjective y
-  rw [packEquation_sigma_zero, packEquation_sigma_zero, inner_packConfiguration, fullSymbol.adj.isometry fullSymbol.cliff]
+  rw [packEquation_sigma_zero, packEquation_sigma_zero, inner_packConfiguration,
+    fullSymbol.adj.isometry fullSymbol.cliff]
   simp
 
 private theorem dLie_rot_zero (a : GaugeAlgebra) : SpinGaugeGroup.rotRep.dLie (0, a) = 0 := by
@@ -108,14 +113,16 @@ public theorem packConfiguration_dLie (a : GaugeAlgebra) (x : ConfigurationFiber
       SpinGaugeGroup.dLie_adGauge]
   refine BoundaryFiber.ext ?_ (TangentialFiber.ext (fun i => ?_) ?_)
   · simpa only [BoundaryFiber.normal_ad, BoundaryFiber.normal_mk] using key E4.e0
-  · simpa only [BoundaryFiber.tan_ad, BoundaryFiber.tan_mk, TangentialFiber.a_adjoint, TangentialFiber.a_mk]
+  · simpa only [BoundaryFiber.tan_ad, BoundaryFiber.tan_mk, TangentialFiber.a_adjoint,
+    TangentialFiber.a_mk]
       using key (E4.basis i.succ)
   · simp
 
 public theorem packEquation_dLie (a : GaugeAlgebra) (x : EquationFiber) :
     packEquation (fullSymbol.τ.dLie (0, a) x) = BoundaryFiber.ad a (packEquation x) := by
   obtain ⟨u, rfl⟩ := sig0_surjective x
-  rw [SmoothGroupHom.dLie_link₂ SpinGaugeGroup.rotRep fullSymbol.ρ fullSymbol.τ fullSymbol.σ fullSymbol.sym.equiv]
+  rw [SmoothGroupHom.dLie_link₂ SpinGaugeGroup.rotRep fullSymbol.ρ fullSymbol.τ fullSymbol.σ
+    fullSymbol.sym.equiv]
   rw [dLie_rot_zero, zero_apply, map_zero, zero_apply, zero_add,
     packEquation_sigma_zero, packEquation_sigma_zero, packConfiguration_dLie]
 
@@ -200,7 +207,8 @@ private theorem packConfiguration_eq_zero (x : ConfigurationFiber)
 /-- The primal parallel value vanishes if cylindrical-frame shorts and spin
 vanish, and world-frame disk components vanish. -/
 public theorem tilt_packConfiguration
-    (k : SpinGaugeGroup) (r0 : SpinGaugeGroup.rotRep k e0 = e0) (r1 : SpinGaugeGroup.rotRep k e1 1 ≠ 0)
+    (k : SpinGaugeGroup) (r0 : SpinGaugeGroup.rotRep k e0 = e0) (r1
+      : SpinGaugeGroup.rotRep k e1 1 ≠ 0)
     (x : ConfigurationFiber) (h0 : x.1 e0 = 0) (h1 : x.1 e1 = 0)
     (v : BoundaryFiber) (hv : v = packConfiguration ((fullSymbol.ρ k).symm x))
     (hz : v.tan.connection 1 = 0 ∧ v.tan.connection 2 = 0 ∧ v.tan.spinor = 0) :
@@ -212,7 +220,8 @@ public theorem tilt_packConfiguration
   exact (tilt _ _ _ (fullSymbol.sym.orth k) r0 r1
     (frame_zeros k x) h0 h1 hz.1 hz.2.1).2
 
-private theorem inverse_action_commutes_e0 (k : SpinGaugeGroup) (r0 : SpinGaugeGroup.rotRep k e0 = e0)
+private theorem inverse_action_commutes_e0 (k : SpinGaugeGroup) (r0 : SpinGaugeGroup.rotRep k e0
+  = e0)
     (y : ConfigurationFiber) :
     (fullSymbol.τ k).symm (fullSymbol.σ e0 y) = fullSymbol.σ e0 ((fullSymbol.ρ k).symm y) := by
   apply (fullSymbol.τ k).injective
@@ -222,7 +231,8 @@ private theorem inverse_action_commutes_e0 (k : SpinGaugeGroup) (r0 : SpinGaugeG
 /-- Dual version: cylindrical-frame normal, axial and spin vanish;
 in world frame only disk components can survive under untwist. -/
 public theorem tilt_packEquation
-    (k : SpinGaugeGroup) (r0 : SpinGaugeGroup.rotRep k e0 = e0) (r1 : SpinGaugeGroup.rotRep k e1 1 ≠ 0)
+    (k : SpinGaugeGroup) (r0 : SpinGaugeGroup.rotRep k e0 = e0) (r1
+      : SpinGaugeGroup.rotRep k e1 1 ≠ 0)
     (x : EquationFiber) (h2 : x.1.1 1 = 0) (h3 : x.1.1 2 = 0)
     (v : BoundaryFiber) (hv : v = packEquation ((fullSymbol.τ k).symm x))
     (hz : v.normal = 0 ∧ v.tan.connection 0 = 0 ∧ v.tan.spinor = 0) :
@@ -234,9 +244,10 @@ public theorem tilt_packEquation
     have : y = 0 := by simpa using packConfiguration_eq_zero _ hz.2.2 this
     rw [this, map_zero]
   rw [sigma_apply, AntiSelfDual.symbol_fst, AntiSelfDual.complexStructure_e0] at h2 h3
-  simp only [packConfiguration_apply, BoundaryFiber.normal_mk, BoundaryFiber.tan_mk, TangentialFiber.a_mk] at hz
+  simp only [packConfiguration_apply, BoundaryFiber.normal_mk, BoundaryFiber.tan_mk,
+    TangentialFiber.a_mk] at hz
   exact (tilt' _ _ _ r0 r1 (frame_zeros k y) h2 h3 hz.1 hz.2.1).2
 
 end Yamabe.TorusCap.Bochner.KernelIdentity
 
-end OAI
+end ExoticFourSphere

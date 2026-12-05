@@ -4,12 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: OpenAI
 -/
 module
+import Mathlib.MeasureTheory.Constructions.HaarToSphere
 import Mathlib.Analysis.InnerProductSpace.Calculus
 public import LeanPool.ExoticFourSphere.Yamabe.RoundSphere.Transition
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-
-namespace OAI
 
 /-!
 # Radial Chern–Weil calculation
@@ -20,7 +19,8 @@ cutoff connection in quaternion coordinates. Computes the radial integral,
 the moving frame, and logarithmic derivative pieces used there.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 
 namespace Yamabe.Clutching.Normalize
@@ -70,8 +70,10 @@ theorem integral_radial (E : Type*) [NormedAddCommGroup E] [InnerProductSpace �
 
 open scoped Quaternion
 
+/-- Axis defined by `![1, ⟨0, 1, 0, 0⟩, ⟨0, 0, 1, 0⟩, ⟨0, 0, 0, 1⟩]`. -/
 def axis : Fin 4 → ℍ := ![1, ⟨0, 1, 0, 0⟩, ⟨0, 0, 1, 0⟩, ⟨0, 0, 0, 1⟩]
 
+/-- Abbreviation for `E4.basis.toBasis`. -/
 abbrev std := E4.basis.toBasis
 
 lemma det_vect_raw (p : ℍ) :
@@ -86,7 +88,7 @@ lemma det_vect_raw (p : ℍ) :
 lemma alt_vect (p : ℍ) (hp : ‖p‖ = 1) (f : E4 [⋀^Fin 4]→ₗ[ℝ] ℝ) :
     f (fun i => E4.quat.symm (p * axis i)) = - f std := by
   nth_rw 1 [AlternatingMap.eq_smul_basis_det std f]
-  rw [AlternatingMap.smul_apply, det_vect_raw, Quaternion.normSq_eq_norm_mul_self, hp]
+  rw [smul_apply, det_vect_raw, Quaternion.normSq_eq_norm_mul_self, hp]
   simp
 
 def u (x : E4) : ℍ := RoundSphere.unitQuaternion x
@@ -186,4 +188,4 @@ end Yamabe.Clutching.Normalize
 
 end
 
-end OAI
+end ExoticFourSphere

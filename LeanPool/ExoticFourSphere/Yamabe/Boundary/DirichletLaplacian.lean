@@ -25,13 +25,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevEmbedding
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusCharts
 
-namespace OAI
-
 /-!
 # Dirichlet connection Laplacian
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 open scoped Yamabe.NormedInstances
 
 namespace Yamabe.Boundary.Dirichlet.Laplacian
@@ -92,7 +91,8 @@ private theorem zero_seam
   rintro _ ⟨y,rfl⟩
   apply (P.frame (0,y)).symm.injective
   change P.inTubeFrame t u (0,y) = P.inTubeFrame t (0 : P.bundle.SobolevSections m) (0,y)
-  rw [← FramedBundle.eval_boundaryTrace ht hP u, ← FramedBundle.eval_boundaryTrace ht hP (m:=m) 0, hz, map_zero]
+  rw [← FramedBundle.eval_boundaryTrace ht hP u, ← FramedBundle.eval_boundaryTrace ht hP (m:=m)
+    0, hz, map_zero]
 
 /-- Dirichlet Laplacian kernel lies in the kernel of the Dirac operator. -/
 private theorem positive
@@ -125,13 +125,15 @@ private theorem positive
 variable [ConnectedSpace X]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [DimensionLEFour E] [CompactSpace X] in
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [DimensionLEFour E] [CompactSpace
+      X] in
 /-- The Dirac operator here is the negative gradient. If it vanishes, we have
 a parallel section. -/
 private theorem parallel
     [HasBoundaryCharts X 1]
     {B : Bundle X SpinGaugeGroup} {θ : Solder X E4} {A : Connection X AdjointGaugeGroup}
-    (hB : B.Regular ⊤) (hθ : B.rotationBundle.SmoothSolder ⊤ θ) (hA : B.adjointGaugeBundle.SmoothConnection ⊤ A)
+    (hB : B.Regular ⊤) (hθ : B.rotationBundle.SmoothSolder ⊤ θ) (hA
+      : B.adjointGaugeBundle.SmoothConnection ⊤ A)
     {v : X → GaugeAlgebra} (hv : B.gaugeAlgebraBundle.SmoothSection 1 v)
     (hop : gradientSymbol.operator θ B (joinedConnection B θ A) v = 0)
     {x : X} (hx : v x = 0) :
@@ -140,7 +142,8 @@ private theorem parallel
   have hga : B.gaugeAlgebraBundle.Regular 1 := hb.ad
   have hreg : B.gaugeAlgebraBundle.SmoothConnection 0 (Connection.ad AdjointGaugeGroup A) := by
     intro y
-    exact Bundle.SmoothConnectionWithin.ad (P:=B.adjointGaugeBundle) (A:=A) (Bundle.SmoothConnectionWithin.of_le (hA y) (m:=0) le_top)
+    exact Bundle.SmoothConnectionWithin.ad (P:=B.adjointGaugeBundle) (A:=A)
+      (Bundle.SmoothConnectionWithin.of_le (hA y) (m:=0) le_top)
       (Set.mem_univ y) uniqueDiffOnLeaves_univ (hb y)
   refine hga.parallel_zero hreg hv ?_ hx
   funext y
@@ -153,10 +156,12 @@ private theorem parallel
   exact neg_eq_zero.mp (congrArg Prod.fst ho)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [DimensionLEFour E] [CompactSpace X]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤]
+      [DimensionLEFour E] [CompactSpace X]
     [ConnectedSpace X] in
 private theorem solder
-    {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup} {q : Equation X} (h : CollarCompatible t B q) :
+    {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup} {q : Equation X} (h
+      : CollarCompatible t B q) :
     B.bundle.rotationBundle.SmoothSolder ⊤ q.solderForm :=
   fun x => h.validEquation.solder x (Set.mem_univ _)
 
@@ -165,7 +170,8 @@ private theorem injective
     (h : CollarCompatible t B q) (hc : t.Covers)
     {A : Connection X AdjointGaugeGroup} (hA : B.bundle.adjointGaugeBundle.SmoothConnection ⊤ A)
     (m : ℕ) [HighOrder m] :
-    Injective ((gradientSymbol.sobolevLaplacian m q.solderForm B.bundle (joinedConnection B.bundle q.solderForm A)).prod
+    Injective ((gradientSymbol.sobolevLaplacian m q.solderForm B.bundle (joinedConnection
+      B.bundle q.solderForm A)).prod
       ((B.push gradientSymbol.ρ).boundaryTrace t (m+2))) := by
   have hb := h.bundle.regular_bundle
   have hs := solder h
@@ -197,13 +203,15 @@ variable {g : Glue L R X Tor3} {b : BundleGluing L R X Tor3 SpinGaugeGroup} {q :
 private theorem both
     (m : ℕ) [HighOrder m] (h : GluingCompatible g b q)
     {AL : Connection L AdjointGaugeGroup} {AR : Connection R AdjointGaugeGroup}
-    (hl : b.left.bundle.adjointGaugeBundle.SmoothConnection ⊤ AL) (hr : b.right.bundle.adjointGaugeBundle.SmoothConnection ⊤ AR) :
+    (hl : b.left.bundle.adjointGaugeBundle.SmoothConnection ⊤ AL) (hr
+      : b.right.bundle.adjointGaugeBundle.SmoothConnection ⊤ AR) :
     Function.Bijective
       ((Row b.left.bundle (leftEq g b.rotationBundle q).solderForm AL m ∘L
         sobolevOrbitDerivative b.left.bundle AL (m+1)).prod (lieTrace g.leftTube b.left (m+2))) ∧
     Function.Bijective
       ((Row b.right.bundle (rightEq g b.rotationBundle q).solderForm AR m ∘L
-        sobolevOrbitDerivative b.right.bundle AR (m+1)).prod (lieTrace g.rightTube b.right (m+2))) := by
+        sobolevOrbitDerivative b.right.bundle AR (m+1)).prod (lieTrace g.rightTube b.right
+          (m+2))) := by
   borelize L R X
   have bl := h.left.bundle.regular_bundle
   have br := h.right.bundle.regular_bundle
@@ -224,7 +232,8 @@ public theorem row_orb_bijective_left
     Function.Bijective
       ((Row b.left.bundle (leftEq g b.rotationBundle q).solderForm A m ∘L
         sobolevOrbitDerivative b.left.bundle A (m+1)).prod (lieTrace g.leftTube b.left (m+2))) :=
-  (both m h hA (h.bundle.right.regular_bundle.push SpinGaugeGroup.adj).smoothConnection_defaultConn).1
+  (both m h hA (h.bundle.right.regular_bundle.push
+    SpinGaugeGroup.adj).smoothConnection_defaultConn).1
 
 public theorem row_orb_bijective_right
     (m : ℕ) [HighOrder m] (h : GluingCompatible g b q)
@@ -233,13 +242,14 @@ public theorem row_orb_bijective_right
     Function.Bijective
       ((Row b.right.bundle (rightEq g b.rotationBundle q).solderForm A m ∘L
         sobolevOrbitDerivative b.right.bundle A (m+1)).prod (lieTrace g.rightTube b.right (m+2))) :=
-  (both m h (h.bundle.left.regular_bundle.push SpinGaugeGroup.adj).smoothConnection_defaultConn hA).2
+  (both m h (h.bundle.left.regular_bundle.push SpinGaugeGroup.adj).smoothConnection_defaultConn
+    hA).2
 
 end Yamabe.Boundary.Dirichlet.Laplacian
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Invertibility of gauge Laplacian with Dirichlet conditions
@@ -251,7 +261,6 @@ This is a connection Laplacian, and is bijective with Dirichlet conditions
 by the BVP theorem (index zero on the pair of pieces) and positivity.
 -/
 
-set_option autoImplicit false
 
 namespace Yamabe.Boundary.Dirichlet
 
@@ -287,4 +296,4 @@ public theorem row_orb_bijective_right
 
 end Yamabe.Boundary.Dirichlet
 
-end OAI
+end ExoticFourSphere

@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MeasuredManifold
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SpaceLocalDiffeomorphism
 
-namespace OAI
-
 /-!
 # Compact-core surgery
 
@@ -17,6 +15,8 @@ Suppose we have a core (`axis` in local model coordinates via `tube`) inside
 a closed manifold. Change the gluing of its tubular neighborhood by a
 diffeomorphism `twist` on the punctured neighborhood.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -28,9 +28,13 @@ namespace Yamabe.Surgery
 /-- Data for surgery: an embedded neighborhood of the core and
 the desired new gluing map (extended arbitrarily at the core). -/
 structure TorusSurgery (X Z : Type) where
+  /-- Zone of `TorusSurgery`, of type `Set Z`. -/
   zone : Set Z
+  /-- Axis of `TorusSurgery`, of type `Set Z`. -/
   axis : Set Z
+  /-- Tube of `TorusSurgery`, of type `Z → X`. -/
   tube : Z → X
+  /-- Twist of `TorusSurgery`, of type `Z → Z`. -/
   twist : Z → Z
 
 namespace TorusSurgery
@@ -63,9 +67,11 @@ structure IsSurgeryMarking (S : TorusSurgery X Z) (mark : X ≃ Y) : Prop where
 from the core). The output venue is a closed smooth manifold. -/
 structure Operation (S : TorusSurgery X Z) (E : Type)
     [NormedAddCommGroup E] [NormedSpace ℝ E] where
+  /-- Manifold of `Operation`, of type `MeasuredManifold.{0} E`. -/
   manifold : MeasuredManifold.{0} E
   compact : CompactSpace manifold
   boundaryless : Boundaryless manifold
+  /-- Mark of `Operation`, of type `X ≃ manifold`. -/
   mark : X ≃ manifold
   isMarking : S.IsSurgeryMarking mark
 
@@ -76,4 +82,4 @@ end Yamabe.Surgery
 
 end
 
-end OAI
+end ExoticFourSphere

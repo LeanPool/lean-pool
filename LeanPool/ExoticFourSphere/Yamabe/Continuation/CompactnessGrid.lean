@@ -10,13 +10,13 @@ public import Mathlib.Data.Nat.Pairing
 public import Mathlib.Topology.Ultrafilter
 public import Mathlib.Topology.Separation.Hausdorff
 
-namespace OAI
-
 /-!
 # Compactness grids
 
 An auxiliary formalism expressing compactness surrogates via ultrafilters.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 open Topology Filter
@@ -24,9 +24,12 @@ open Topology Filter
 namespace Yamabe.Continuation.DegreeComparison
 
 structure CompactFamily (I P W : Type) where
+  /-- X of `CompactFamily`, of type `I → Type`. -/
   X : I → Type
   [top : (i : I) → TopologicalSpace (X i)]
+  /-- Observation of `CompactFamily`, of type `(i : I) → X i → W`. -/
   observation : (i : I) → X i → W
+  /-- Accepts of `CompactFamily`, of type `(i : I) → P → X i → Prop`. -/
   accepts : (i : I) → P → X i → Prop
 
 namespace CompactFamily
@@ -105,7 +108,7 @@ theorem Compactness.split {F : CompactFamily I P W} {r : I → ℕ}
     (op : ∀ i, IsOpen (U i))
     (bit : ∀ j x, e j x ∈ U j.1 ↔ j.2 = false)
     (cover : ∀ {i p x}, F.accepts i p x →
-      ∃ b y, G.accepts (i,b) p y ∧ e (i,b) y = x) :
+      ∃ b y, G.accepts (i, b) p y ∧ e (i, b) y = x) :
     G.Compactness (splitRank r) where
   continuous j := by
     rw [show G.observation j = F.observation j.1 ∘ e j from funext (O j)]
@@ -195,7 +198,8 @@ theorem Compactness.extract {F : CompactFamily I P W} {r : I → ℕ} (h : F.Com
   exact ⟨j,y,hy,ht.congr' hw,hk.mono fun a ha => by rw [ha]; exact hj.le⟩
 
 /-- Embedding into observation space on each slot. -/
-theorem Compactness.embedding [T2Space W] {F : CompactFamily I P W} {r : I → ℕ} (h : F.Compactness r)
+theorem Compactness.embedding [T2Space W] {F : CompactFamily I P W} {r : I → ℕ} (h
+  : F.Compactness r)
     (i : I) :
     IsEmbedding (fun v : F.Solution i => (v.val.1, F.observation i v.val.2)) := by
   constructor
@@ -253,6 +257,7 @@ abbrev NegativeCharge : Type := {k : Fin 3 → ℤ // ∀ i, k i < 0}
 
 namespace NegativeCharge
 
+/-- Top defined by `⟨fun _ => -1, fun _ => by dsimp; decide⟩`. -/
 def top : NegativeCharge := ⟨fun _ => -1, fun _ => by dsimp; decide⟩
 
 def rank (k : NegativeCharge) : ℕ :=
@@ -303,4 +308,4 @@ end Yamabe.Continuation.DegreeComparison
 
 end
 
-end OAI
+end ExoticFourSphere

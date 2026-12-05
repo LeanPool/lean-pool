@@ -12,9 +12,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MeasuredManifold
 import LeanPool.ExoticFourSphere.Yamabe.Clutching.Trivialization
 import LeanPool.ExoticFourSphere.Yamabe.RoundSphere.StereographicCharts
 
-namespace OAI
+/-!
+# Round Sphere: Punctured Frames
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 public section
 
@@ -44,11 +47,10 @@ theorem DiffeomorphicSphere.frame_compl (hs : DiffeomorphicSphere X) (x : X)
 end Yamabe.RoundSphere
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
-set_option autoImplicit false
 
 public section
 
@@ -67,4 +69,4 @@ end Yamabe.RoundSphere
 
 end
 
-end OAI
+end ExoticFourSphere

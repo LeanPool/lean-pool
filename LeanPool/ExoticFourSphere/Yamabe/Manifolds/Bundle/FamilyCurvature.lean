@@ -14,14 +14,14 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Curvature
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Form.Pullback
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Wedge
 
-namespace OAI
-
 /-!
 # Families of connections: gauge change and locality
 
 Change of frame and gauge isomorphisms (also parameter-dependent).
 Pullback by a fixed map. Locality of family regularity.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -51,11 +51,13 @@ private theorem eventually_sliceGauge
       (fun z => u z.1 z.2) (Prod.snd ⁻¹' s) (p,x)) :
     ∀ᶠ z in 𝓝[Prod.snd ⁻¹' s] (p,x), P.SmoothBundleMapWithin Q n (u z.1) s z.2 := by
   filter_upwards [hu.eventually (goodProd hP) (goodProd hQ)] with z hz
-  exact hz.pull (a := Prod.mk z.1) (y := z.2) (smoothWithin_const.prodMk smoothWithin_id) (fun _ h => h)
+  exact hz.pull (a := Prod.mk z.1) (y := z.2) (smoothWithin_const.prodMk smoothWithin_id) (fun _
+    h => h)
 
 /-- Gauge transformation by a family. -/
 theorem ConnectionFamilyWithin.gaugeWithin (h : P.ConnectionFamilyWithin n A s p x)
-    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin ⊤ s x) (hQ : Q.RegularWithin ⊤ s x)
+    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin ⊤ s x) (hQ
+      : Q.RegularWithin ⊤ s x)
     (hu : (P.pull Prod.snd).SmoothBundleMapWithin (Q.pull Prod.snd) (n+1)
       (fun z => u z.1 z.2) (Prod.snd ⁻¹' s) (p,x)) :
     Q.ConnectionFamilyWithin n (fun t => P.gaugeWithin Q (u t) (A t) s) s p x := by
@@ -83,7 +85,8 @@ theorem ConnectionFamilyWithin.gaugeWithin (h : P.ConnectionFamilyWithin n A s p
 
 /-- Gauge transformation also reflects family regularity. -/
 theorem connectionFamilyWithin_gaugeWithin_iff
-    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin ⊤ s x) (hQ : Q.RegularWithin ⊤ s x)
+    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin ⊤ s x) (hQ
+      : Q.RegularWithin ⊤ s x)
     (hu : (P.pull Prod.snd).SmoothBundleMapWithin (Q.pull Prod.snd) (n+1)
       (fun z => u z.1 z.2) (Prod.snd ⁻¹' s) (p,x)) :
     Q.ConnectionFamilyWithin n (fun t => P.gaugeWithin Q (u t) (A t) s) s p x ↔
@@ -107,7 +110,8 @@ theorem connectionFamilyWithin_iff_smoothSectionWithin_potentialWithin
     P.ConnectionFamilyWithin n A s p x ↔
       (((tangentBundle X).hom 1).pull Prod.snd).SmoothSectionWithin n
         (fun z => P.potentialWithin g (A z.1) s z.2) (Prod.snd ⁻¹' s) (p,x) := by
-  refine (connectionFamilyWithin_gaugeWithin_iff (u := fun _ => g⁻¹) (Q := 1) hx hs hP regularWithin_one ?_).symm.trans
+  refine (connectionFamilyWithin_gaugeWithin_iff (u := fun _ => g⁻¹) (Q :=
+    1) hx hs hP regularWithin_one ?_).symm.trans
     connectionFamilyWithin_one_iff
   exact hg.smoothBundleMapWithin.inv.pull smoothWithin_id.snd (fun _ h => h)
 
@@ -121,8 +125,10 @@ theorem ConnectionFamilyWithin.potentialWithin (h : P.ConnectionFamilyWithin n A
 /-! ### Locality -/
 
 private theorem goodProdTB :
-    (((tangentBundle X).hom (1 : VectorBundle X (Lie G))).pull Prod.snd).RegularWithin n (Prod.snd ⁻¹' s) (p,x) :=
-  (((regular_tangentBundle X) x).regularWithin.hom regularWithin_one).pull smoothWithin_id.snd (fun _ h => h)
+    (((tangentBundle X).hom (1 : VectorBundle X (Lie G))).pull Prod.snd).RegularWithin n
+      (Prod.snd ⁻¹' s) (p,x) :=
+  (((regular_tangentBundle X) x).regularWithin.hom regularWithin_one).pull smoothWithin_id.snd
+    (fun _ h => h)
 
 theorem ConnectionFamilyWithin.eventually (h : P.ConnectionFamilyWithin n A s p x)
     (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin ⊤ s x) :
@@ -132,11 +138,13 @@ theorem ConnectionFamilyWithin.eventually (h : P.ConnectionFamilyWithin n A s p 
   filter_upwards [eventually_mem_nhdsWithin,
       ht.eventually hP.eventually, ht.eventually hP.eventually_frame,
       h.eventually goodProdTB] with z hz hP hf h
-  exact (connectionFamilyWithin_iff_smoothSectionWithin_potentialWithin (show z.2 ∈ s from hz) hs hP (hf.of_le le_top)).mpr h
+  exact (connectionFamilyWithin_iff_smoothSectionWithin_potentialWithin (show z.2 ∈ s from hz)
+    hs hP (hf.of_le le_top)).mpr h
 
 theorem connectionFamilyWithin_of_eventually_forall_nat
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin ⊤ s x)
-    (h : ∀ᶠ z in 𝓝[Prod.snd ⁻¹' s] (p,x), ∀ k : ℕ, ↑k ≤ n → P.ConnectionFamilyWithin k A s z.1 z.2) :
+    (h : ∀ᶠ z in 𝓝[Prod.snd ⁻¹' s] (p,x), ∀ k : ℕ, ↑k ≤ n → P.ConnectionFamilyWithin k A s z.1
+      z.2) :
     P.ConnectionFamilyWithin n A s p x := by
   unfold ConnectionFamilyWithin
   rw [smoothSectionWithin_iff, smoothWithin_iff_of_mem (show (p,x) ∈ Prod.snd ⁻¹' s from hx)]
@@ -146,7 +154,8 @@ theorem connectionFamilyWithin_of_eventually_forall_nat
       ht.eventually hP.eventually, ht.eventually hP.eventually_frame, h, hb]
     with z hz hP hf h hb
   refine fits_iff_forall_nat.mpr fun k hk => ?_
-  exact (((h k hk).potentialWithin (show z.2 ∈ s from hz) hs hP (hf.of_le le_top)).coord (hb.of_le hk)).fits
+  exact (((h k hk).potentialWithin (show z.2 ∈ s from hz) hs hP (hf.of_le le_top)).coord
+    (hb.of_le hk)).fits
 
 theorem connectionFamilyOn_top_iff_forall_nat (hs : UniqueDiffOnLeaves s) (hP : P.RegularOn ⊤ s) :
     P.ConnectionFamilyOn ⊤ A s ↔ ∀ k : ℕ, P.ConnectionFamilyOn k A s := by
@@ -179,7 +188,8 @@ theorem connectionCoefficient_pullWithin
     ∀ᶠ z in 𝓝[t] y, ∀ a,
       (P.pull f).connectionCoefficient y (Connection.pullWithin f t a) t z =
         P.connectionCoefficient (f y) a s (f z) ∘L
-          (((tangentBundle Y).hom ((tangentBundle X).pull f)).frame y z).symm (diffWithin f t z) := by
+          (((tangentBundle Y).hom ((tangentBundle X).pull f)).frame y z).symm (diffWithin f t z)
+            := by
   have hg : Tendsto f (𝓝[t] y) (𝓝[s] (f y)) :=
     tendsto_nhdsWithin_iff.mpr ⟨hf.continuousWithinAt, hm⟩
   filter_upwards [eventually_mem_nhdsWithin, hf.eventually,
@@ -201,7 +211,8 @@ theorem ConnectionFamilyWithin.pullWithin' (h : P.ConnectionFamilyWithin n A s p
     (hf : SmoothWithin (n+1) f t y) (hm : ∀ᶠ z in 𝓝[t] y, f z ∈ s)
     (hP : P.RegularWithin 1 s (f y)) :
     (P.pull f).ConnectionFamilyWithin n (fun q => Connection.pullWithin f t (A q)) t p y := by
-  have hc : SmoothWithin n (fun z => P.connectionCoefficient (f y) (A z.1) s (f z.2)) (Prod.snd ⁻¹' t) (p,y) :=
+  have hc : SmoothWithin n (fun z => P.connectionCoefficient (f y) (A z.1) s (f z.2)) (Prod.snd
+    ⁻¹' t) (p,y) :=
     h.coeff.comp' (f := fun z : T × Y => (z.1, f z.2)) (x := (p,y))
       (smoothWithin_id.fst.prodMk ((hf.of_le (by simp)).comp smoothWithin_id.snd (fun _ h => h)))
       ((tendsto_snd_famW p).eventually hm)
@@ -224,9 +235,9 @@ theorem ConnectionFamilyWithin.pullWithin (h : P.ConnectionFamilyWithin n A s p 
 end Yamabe.Manifolds.Bundle
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Families of connections: curvature
@@ -263,10 +274,12 @@ theorem curvatureWithin_connectionCoefficient {y : X} (hy : y ∈ s) (hs : Uniqu
       (2⁻¹ : ℝ) • Alternating.wedge (Lie.ad G) (α y) (α y) := by
   dsimp only
   change Alternating.pull ((tangentBundle X).frame x y).toContinuousLinearMap
-    (Alternating.map (Lie.Ad G (P.frame x y)).symm.toContinuousLinearMap (P.curvatureWithin A s y)) = _
+    (Alternating.map (Lie.Ad G (P.frame x y)).symm.toContinuousLinearMap (P.curvatureWithin A s
+      y)) = _
   rw [← curvatureWithin_potentialWithin hy hs hP hA hf, one_curvatureWithin,
     Alternating.pull_add, Alternating.pull_smul, Alternating.pull_wedge]
-  rw [exteriorDerivativeWithin_coord hy hs hc (α := fun z => Alternating.of1 (P.potentialWithin (P.frame x) A s z)) hα]
+  rw [exteriorDerivativeWithin_coord hy hs hc (α := fun z => Alternating.of1 (P.potentialWithin
+    (P.frame x) A s z)) hα]
   rfl
 
 /-- Curvature is smooth in families. -/
@@ -291,12 +304,14 @@ theorem ConnectionFamilyWithin.curvatureWithin (n : ℕ∞) {A : T → Connectio
       h.eventually hs hP, hα.eventually]
     with z hz hc hP hf h hα
   have h1 : 1 ≤ n+1 := by simp
-  exact curvatureWithin_connectionCoefficient (show z.2 ∈ s from hz) hs hc (hP.of_le le_top) (hf.of_le le_top)
+  exact curvatureWithin_connectionCoefficient (show z.2 ∈ s from hz) hs hc (hP.of_le le_top)
+    (hf.of_le le_top)
     (h.of_le h1).smoothConnectionWithin
-    ((hα.of_le h1).comp (f := Prod.mk z.1) (smoothWithin_const.prodMk smoothWithin_id) (fun _ h => h))
+    ((hα.of_le h1).comp (f := Prod.mk z.1) (smoothWithin_const.prodMk smoothWithin_id) (fun _ h
+      => h))
 
 end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

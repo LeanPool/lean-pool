@@ -7,17 +7,18 @@ module
 
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.VanKampen.TransportGrid
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # Fundamental group of a star
 
 A star of open sets with possible multiple edges to each satellite. The sets interpolating the
 edges will be disjoint components of the intersections. We give the universal mapping property
-in groups, with specified base paths (see `OAI.AlgebraicTopology.VanKampen.UniversalProperty`).
+in groups, with specified base paths (see
+`ExoticFourSphere.AlgebraicTopology.VanKampen.UniversalProperty`).
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
 
 noncomputable section
 namespace AlgebraicTopology.VanKampen
@@ -48,7 +49,8 @@ structure StarCover (ι κ X : Type*) [TopologicalSpace X] where
   connE : ∀ i j, PathConnectedSpace (E i j)
   preferred : κ
   leftPath : ∀ i j, Arrow center (Set.inclusion (overlap_subset_left i j) (overlapBasepoint i j))
-  rightPath : ∀ i j, Arrow (sideBasepoint i) (Set.inclusion (overlap_subset_right i j) (overlapBasepoint i j))
+  rightPath : ∀ i j, Arrow (sideBasepoint i) (Set.inclusion (overlap_subset_right i j)
+    (overlapBasepoint i j))
 
 namespace StarCover
 attribute [instance] connU connV connE
@@ -89,23 +91,24 @@ def fromV (i) : P.SideGroup i →* Loops X P.basepoint :=
     mapBasedLoops (into (P.V i)) (P.connectingPath i P.preferred)
 
 lemma bridge_map {i j} {x y : P.E i j} (p : Arrow x y) :
-    (p.map (P.rightInclusion i j)).map (into (P.V i)) = (p.map (P.leftInclusion i j)).map (into P.U) := by
+    (p.map (P.rightInclusion i j)).map (into (P.V i)) = (p.map (P.leftInclusion i j)).map (into
+      P.U) := by
   rw [← Path.Homotopic.Quotient.map_comp, ← Path.Homotopic.Quotient.map_comp]; rfl
 
 /-- Go out on the given leg and back on the preferred one. -/
 def stableLetter (i : ι) (j : κ) : Loops X P.basepoint :=
     toLoop (P.connectingPath i j ▷ (P.connectingPath i P.preferred).symm)
 
-@[simp] lemma stableLetter_preferred (i) : P.stableLetter i P.preferred = 1 := by simp [stableLetter]
+@[simp] lemma stableLetter_preferred (i) : P.stableLetter i P.preferred = 1
+  := by simp [stableLetter]
 
-set_option backward.isDefEq.respectTransparency false in
 lemma fromV_connectingPath (i j p) : conj (P.stableLetter i j) (P.fromV i p) = mapBasedLoops
     (into (P.V i)) (P.connectingPath i j) p := by
   apply toPathClass_injective
-  simp only [MulAut.conj_apply, toPathClass_mul, toPathClass_inv, toPathClass_toLoop, stableLetter, fromV]
+  simp only [MulAut.conj_apply, toPathClass_mul, toPathClass_inv, toPathClass_toLoop,
+    stableLetter, fromV]
   simp
 
-set_option backward.isDefEq.respectTransparency false in
 lemma compat (i j p) : P.fromU (P.left i j p) = conj (P.stableLetter i j)
     (P.fromV i (P.right i j p)) := by
   rw [P.fromV_connectingPath]
@@ -204,4 +207,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

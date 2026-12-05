@@ -21,8 +21,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Localization.CoreChart
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.TaperProfileIdentities
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.GlueCoordinateChartIdentities
 
-namespace OAI
-
 /-!
 Physical pockets theorem. For each taper status choose an identification
 from a short basis on the flat core. This identification is exact not just
@@ -31,10 +29,11 @@ data. As the core and taper freeze, one identification does both jobs:
 giving pockets and controlling explicit coframes for the birth calculation.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Surgery.Drilling.CoreGeometry
-open Yamabe.Manifolds Yamabe.TorusCap Yamabe.Localization Yamabe.Localization.Holonomy Yamabe.Monopole
+open Yamabe.Manifolds Yamabe.TorusCap Yamabe.Localization Yamabe.Localization.Holonomy
+  Yamabe.Monopole
 open Filter Topology Set
 open scoped Yamabe.NormedInstances
 
@@ -48,14 +47,16 @@ private structure LocalGeometry (P : CornerProfile) (act : ℝ) (o : Orientation
     (b : HybridGeometry X)
     (j : DiskBundle → X) (θ : Solder DiskBundle E4) (M : TangentialFrame) (w : E4) : Prop where
   sa : SmoothAt ⊤ (j ∘ coreMap M) w
-  pos : (Fredholm.LinearOrientation.coordinateOrientation 4).Pos (o (j (coreMap M w))) (diff (j ∘ coreMap M) w)
+  pos : (Fredholm.LinearOrientation.coordinateOrientation 4).Pos (o (j (coreMap M w))) (diff (j
+    ∘ coreMap M) w)
   metric : b.g.pull (j ∘ coreMap M) w = Gram.std E4
   sigma : b.σ (j (coreMap M w)) = 1 - act
   ak : act ≠ 1 → TwistedAlmostKahler.mpull (j ∘ coreMap M) b.kahlerData w = modelAK P w
   coframe : ∀ v, θ.pull (coreMap M) w v =
     rot01 ((M.symm (channels w).2).1 : UnitAddCircle) (coreFlip v)
 
-variable {P : CornerProfile} {R act : ℝ} {o : Orientation X} {j : DiskBundle → X} {θ : Solder DiskBundle E4}
+variable {P : CornerProfile} {R act : ℝ} {o : Orientation X} {j : DiskBundle → X} {θ
+  : Solder DiskBundle E4}
 variable {b b₂ : HybridGeometry X} {M : TangentialFrame} {w : E4}
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
@@ -139,7 +140,8 @@ omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompact
 private theorem cal
     (t : DoubleCornerChart δ raw) (ref : P.LocalModel δ R raw o b) (hk : coreRadius R ≤ δ)
     (hM : M.toContinuousLinearMap = Taper.flatMatrix R) (hw : w ∈ tube 1) :
-    TwistedAlmostKahler.mpull ((capped (coreRadius R) raw ∘ DiskBundle.val) ∘ coreMap M) b.kahlerData w = modelAK P w := by
+    TwistedAlmostKahler.mpull ((capped (coreRadius R) raw ∘ DiskBundle.val) ∘ coreMap M)
+      b.kahlerData w = modelAK P w := by
   have nh : ∀ᶠ x in 𝓝 w, x ∈ tube 1 :=
     (isOpen_lt channels.continuous.fst.norm continuous_const).eventually_mem hw
   have h : ((capped (coreRadius R) raw ∘ DiskBundle.val) ∘ coreMap M) =ᶠ[𝓝 w] raw ∘ lift R :=
@@ -205,7 +207,8 @@ open LocalModel
 public theorem exists_core_model (P : CornerProfile) (δ : ℝ) (hδ : 0 < δ) :
     ∃ toy : CoreModel, toy.Regular ∧
       ∀ᶠ R : ℝ in atTop,
-        ∀ X : MeasuredManifold.{0} (Rn 4), ∀ o : Orientation X, ∀ b b₂ : HybridGeometry X, ∀ raw : AmbientCapPoint → X,
+        ∀ X : MeasuredManifold.{0} (Rn 4), ∀ o : Orientation X, ∀ b b₂ : HybridGeometry X, ∀ raw
+          : AmbientCapPoint → X,
         ∀ act tap : ℝ, ∀ hot : Prop,
         DoubleCornerChart δ raw →
         P.LocalModel δ R raw o b →
@@ -256,9 +259,9 @@ end
 
 end Yamabe.Surgery.Drilling.CoreGeometry
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 Physical pockets on the augmented stage. A single toy handles all paths
@@ -266,7 +269,6 @@ and all large levels. During the taper, core identifications needn't vary
 continuously with time.
 -/
 
-set_option autoImplicit false
 
 open Yamabe.Manifolds Yamabe.TorusCap Yamabe.Localization Yamabe.Localization.Holonomy
 open Filter
@@ -277,7 +279,8 @@ namespace Yamabe.Surgery.Drilling
 public theorem exists_core_model (P : CornerProfile) (δ : ℝ) (hδ : 0 < δ) :
     ∃ toy : CoreModel, toy.Regular ∧
       ∀ᶠ R : ℝ in atTop,
-        ∀ X : MeasuredManifold.{0} (Rn 4), ∀ o : Orientation X, ∀ b b₂ : HybridGeometry X, ∀ raw : AmbientCapPoint → X,
+        ∀ X : MeasuredManifold.{0} (Rn 4), ∀ o : Orientation X, ∀ b b₂ : HybridGeometry X, ∀ raw
+          : AmbientCapPoint → X,
         ∀ act tap : ℝ, ∀ hot : Prop,
         DoubleCornerChart δ raw →
         P.LocalModel δ R raw o b →
@@ -294,4 +297,4 @@ public theorem exists_core_model (P : CornerProfile) (δ : ℝ) (hδ : 0 < δ) :
 
 end Yamabe.Surgery.Drilling
 
-end OAI
+end ExoticFourSphere

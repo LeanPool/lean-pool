@@ -8,8 +8,6 @@ module
 public import Mathlib.Topology.Sets.Opens
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 
-namespace OAI
-
 /-!
 # Functional gluing over an open-indexed family of subspaces
 
@@ -19,6 +17,8 @@ They have a useful dual gluing operation: compatible linear functionals on the l
 are induced by one linear functional on the global space.
 -/
 
+namespace ExoticFourSphere
+
 open TopologicalSpace
 
 namespace Yamabe.Cohomology.AlexanderSpanier
@@ -26,6 +26,7 @@ namespace Yamabe.Cohomology.AlexanderSpanier
 /-- A system of subspaces indexed by open sets, preserving joins and binary meets. -/
 public structure SupportCosheaf (X : Type*) [TopologicalSpace X]
     (E : Type*) [AddCommGroup E] [Module ℚ E] where
+  /-- Subspace of `SupportCosheaf`, of type `Opens X → Submodule ℚ E`. -/
   subspace : Opens X → Submodule ℚ E
   sSup : ∀ s, subspace (sSup s) = ⨆ u ∈ s, subspace u
   inf : ∀ u w, subspace (u ⊓ w) = subspace u ⊓ subspace w
@@ -36,7 +37,8 @@ variable {X : Type*} [TopologicalSpace X]
     {E : Type*} [AddCommGroup E] [Module ℚ E]
     (s : SupportCosheaf X E)
 
-public lemma iSup {ι : Sort*} (U : ι → Opens X) : s.subspace (⨆ i, U i) = ⨆ i, s.subspace (U i) := by
+public lemma iSup {ι : Sort*} (U : ι → Opens X) : s.subspace (⨆ i, U i) = ⨆ i, s.subspace (U i)
+  := by
   exact (s.sSup (Set.range U)).trans iSup_range
 
 public lemma mono : Monotone s.subspace :=
@@ -114,4 +116,4 @@ public theorem glue {ι : Type*} (U : ι → Opens X) (g : ι → E →ₗ[ℚ] 
 end SupportCosheaf
 end Yamabe.Cohomology.AlexanderSpanier
 
-end OAI
+end ExoticFourSphere

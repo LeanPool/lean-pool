@@ -5,6 +5,7 @@ Authors: OpenAI
 -/
 module
 
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.ChamberDegree.ExteriorFlag
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Chambers.Wall
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.ChamberDegree.ExteriorIdentities
@@ -15,8 +16,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Degree.AbsoluteDegree
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.ChamberDegree.RowIdentities
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.LowModeAnalysis.Cubic
 import Mathlib.Analysis.Calculus.ContDiff.Operations
-
-namespace OAI
 
 /-!
 # Flag degree transfer at singular axial parameters
@@ -39,7 +38,7 @@ The output includes definedness propagation and is insensitive to choosing
 a sign for the degree.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 open scoped ContDiff
@@ -77,28 +76,34 @@ private lemma disp_smooth (t : TorusAngles) : ContDiff ℝ ∞ (disp e t) :=
   he.good.contDiff_tr.sub contDiff_const
 
 private lemma z_smooth (t : TorusAngles) : ContDiff ℝ ∞ (z e t) :=
-  (LowModes.transverseSpace t).subtypeL.contDiff.comp ((TangentialTrace.transverseProjection t).contDiff.comp (disp_smooth e he t))
+  (LowModes.transverseSpace t).subtypeL.contDiff.comp ((TangentialTrace.transverseProjection
+    t).contDiff.comp (disp_smooth e he t))
 
 private lemma w_smooth (t : TorusAngles) : ContDiff ℝ ∞ (w e t) :=
-  (LowModes.spinorSpace t).subtypeL.contDiff.comp ((TangentialTrace.spinorProjection t).contDiff.comp (disp_smooth e he t))
+  (LowModes.spinorSpace t).subtypeL.contDiff.comp ((TangentialTrace.spinorProjection
+    t).contDiff.comp (disp_smooth e he t))
 
 private lemma disp_eqv (t : TorusAngles) (g : e.i.Group (parallelSubgroup t))
     (x : e.i.Configurations) :
     disp e t ((weakAct e t).act g x) =
       traceGaugeAction.lin (parallelInclusion t (e.cenGauge t g)) (disp e t x) := by
   have h := he.good.tr_action (e.i.gi (parallelSubgroup t) g) x
-  rw [show e.i.gaugeTrace (e.i.gi (parallelSubgroup t) g) = parallelInclusion t (e.cenGauge t g) from g.cond] at h
+  rw [show e.i.gaugeTrace (e.i.gi (parallelSubgroup t) g) = parallelInclusion t (e.cenGauge t g)
+    from g.cond] at h
   unfold disp
   rw [show e.i.traceMap ((weakAct e t).act g x) = _ from h]
   exact parallelInclusion_act_sub ..
 
-private lemma z_eqv (t : TorusAngles) (g : e.i.Group (parallelSubgroup t)) (x : e.i.Configurations) :
+private lemma z_eqv (t : TorusAngles) (g : e.i.Group (parallelSubgroup t)) (x
+  : e.i.Configurations) :
     z e t ((weakAct e t).act g x) =
       ComplexAdjoint.gauge (e.cenGauge t g).val (z e t x) := by
   unfold z
-  rw [disp_eqv e he, TangentialTrace.transverseProjection_equiv, LowModes.transverseRepresentation_coe]
+  rw [disp_eqv e he, TangentialTrace.transverseProjection_equiv,
+    LowModes.transverseRepresentation_coe]
 
-private lemma w_eqv (t : TorusAngles) (g : e.i.Group (parallelSubgroup t)) (x : e.i.Configurations) :
+private lemma w_eqv (t : TorusAngles) (g : e.i.Group (parallelSubgroup t)) (x
+  : e.i.Configurations) :
     w e t ((weakAct e t).act g x) =
       Spinor.gauge (e.cenGauge t g).val (w e t x) := by
   unfold w
@@ -107,7 +112,8 @@ private lemma w_eqv (t : TorusAngles) (g : e.i.Group (parallelSubgroup t)) (x : 
 /-! ### Reordering the flag equation -/
 
 private abbrev auxEquiv (c : Chamber) (t : TorusAngles) :
-    (e.i.EquationSpace × FlagD c t) ≃L[ℝ] (e.i.EquationSpace × WeakBoundaryTarget t) × LowModes.LowSpinor c t × LowModes.LowTransverse t :=
+    (e.i.EquationSpace × FlagD c t) ≃L[ℝ] (e.i.EquationSpace × WeakBoundaryTarget t) ×
+      LowModes.LowSpinor c t × LowModes.LowTransverse t :=
   (ContinuousLinearEquiv.prodAssoc ℝ _ _ _).symm
 
 omit he in
@@ -139,10 +145,12 @@ public theorem nonres_transfer (t : TorusAngles) (c : Chamber)
   refine Eq.trans ?_ (ep.absDegree?_flag (A := e.U t)
     hw hq hs (he.isolatedLocus_weakSol hc.1 hn))
   -- The extra tuple of matter coordinates in the flag equation is empty.
-  let : Unique (LowModes.LowSpinor c t) := ⟨⟨0⟩, fun _ => (LowModes.subsingleton_LowSpinor c hn).elim _ _⟩
+  let : Unique (LowModes.LowSpinor c t) := ⟨⟨0⟩, fun _ => (LowModes.subsingleton_LowSpinor c
+    hn).elim _ _⟩
   let drop : (LowModes.LowSpinor c t × LowModes.LowTransverse t) ≃L[ℝ] LowModes.LowTransverse t :=
     ContinuousLinearEquiv.uniqueProd ℝ _ _
-  let reassoc : (e.i.EquationSpace × FlagD c t) ≃L[ℝ] (e.i.EquationSpace × WeakBoundaryTarget t) × LowModes.LowTransverse t :=
+  let reassoc : (e.i.EquationSpace × FlagD c t) ≃L[ℝ] (e.i.EquationSpace × WeakBoundaryTarget t)
+    × LowModes.LowTransverse t :=
     (auxEquiv e c t).trans
       ((ContinuousLinearEquiv.refl ℝ _).prodCongr drop)
   obtain ⟨_, hf⟩ := he.fredholm_flag c t
@@ -196,7 +204,8 @@ private theorem flag_eq (c : Chamber) (t : TorusAngles) (hc : t ∈ c.cell) :
     e.flagDegree c t =
       Degree.absDegree? ((weakAct e t).pull (e.inc t))
         (((weakRep e t).pull (e.inc t)).prod
-          (((LowModes.lowSpinorRepresentation c t).prod (LowModes.lowTransverseRepresentation t)).pull e.diagGauge))
+          (((LowModes.lowSpinorRepresentation c t).prod (LowModes.lowTransverseRepresentation
+            t)).pull e.diagGauge))
         f (Degree.zeros f (e.U t)) := by
   obtain ⟨_, hf⟩ := he.fredholm_flag c t
   exact Degree.absDegree?_zeros_post (A := e.U t)
@@ -219,4 +228,4 @@ end Yamabe.TorusCap.ChamberDegree.ExteriorData
 
 end
 
-end OAI
+end ExoticFourSphere

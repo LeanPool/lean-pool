@@ -11,9 +11,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasMathlib
 public import LeanPool.ExoticFourSphere.Yamabe.FourSphere
 import LeanPool.ExoticFourSphere.Yamabe.RoundSphere.InverseChart
 
-namespace OAI
-
 /-! Bridge the hypothesis of a hypothetical diffeomorphism to `DiffeomorphicSphere`. -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -52,10 +52,11 @@ theorem exotic_of_not_spherical [Model X (Rn 4)] [Unparameterized X] [RegularMod
   let c := (Rn.vec 4).toContinuousLinearEquiv
   let : ChartedSpace Coord4 X := charted X c
   have : CompatibleCharts (𝓡 4) X := charted_match X c
-  exact ⟨inferInstance, charted_isManifold X c, h, fun ⟨φ⟩ => hs (diffeomorphicSphere_of_diffeomorphism φ)⟩
+  exact ⟨inferInstance, charted_isManifold X c, h, fun ⟨φ⟩ => hs
+    (diffeomorphicSphere_of_diffeomorphism φ)⟩
 
 end Yamabe.RoundSphere
 
 end
 
-end OAI
+end ExoticFourSphere

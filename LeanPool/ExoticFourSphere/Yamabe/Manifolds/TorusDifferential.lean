@@ -11,11 +11,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Differentiate.Attribute
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothVariants
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-namespace OAI
-
 /-!
 # Differentiation on the circle and the torus
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Manifolds
@@ -32,7 +32,8 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 private lemma diffWithin_torusAdd (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hf : SmoothWithin 1 f s x) (hg : SmoothWithin 1 g s x) :
     diffWithin (fun y => f y + g y) s x = diffWithin f s x + diffWithin g s x :=
-  diffWithin_eq (hs.uniqueDiffWithinLeaf hx) (hf.hasFDerivWithinAt_inChart.add hg.hasFDerivWithinAt_inChart)
+  diffWithin_eq (hs.uniqueDiffWithinLeaf hx) (hf.hasFDerivWithinAt_inChart.add
+    hg.hasFDerivWithinAt_inChart)
 
 private lemma diffWithin_torusNeg (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hf : SmoothWithin 1 f s x) :
@@ -51,7 +52,8 @@ lemma diffWithin_coe_circle_comp {f : X → ℝ}
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hf : SmoothWithin 1 f s x) :
     diffWithin (fun y => (f y : UnitAddCircle)) s x = diffWithin f s x := by
-  exact (diffWithin_comp_smoothAt hx hs (smooth_coe_circle _) hf).trans (by rw [diff_coe_circle]; rfl)
+  exact (diffWithin_comp_smoothAt hx hs (smooth_coe_circle _) hf).trans (by rw
+    [diff_coe_circle]; rfl)
 
 @[dy]
 lemma diffWithin_coe_circle_comp_apply {f : X → ℝ}
@@ -64,7 +66,8 @@ lemma diffWithin_coe_circle_comp_apply {f : X → ℝ}
 lemma diffWithin_circleLog_comp (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hf : SmoothWithin 1 f s x) (h : ‖f x‖ < 1/2) :
     diffWithin (fun y => circleLog (f y)) s x = diffWithin f s x := by
-  exact (diffWithin_comp_smoothAt hx hs (smoothAt_circleLog h) hf).trans (by rw [diff_circleLog h]; rfl)
+  exact (diffWithin_comp_smoothAt hx hs (smoothAt_circleLog h) hf).trans (by rw [diff_circleLog
+    h]; rfl)
 
 @[dy]
 lemma diffWithin_circleLog_comp_apply (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
@@ -175,7 +178,8 @@ lemma diffWithin_torusQuotient_comp {f : X → ι → ℝ}
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hf : SmoothWithin 1 f s x) :
     diffWithin (fun y => (torusQuotient (f y) : UnitAddTorus ι)) s x = diffWithin f s x := by
-  exact (diffWithin_comp_smoothAt hx hs (smooth_torusQuotient _) hf).trans (by rw [diff_torusQuotient]; rfl)
+  exact (diffWithin_comp_smoothAt hx hs (smooth_torusQuotient _) hf).trans (by rw
+    [diff_torusQuotient]; rfl)
 
 @[dy]
 lemma diffWithin_torusQuotient_comp_apply {f : X → ι → ℝ}
@@ -188,7 +192,8 @@ lemma diffWithin_torusQuotient_comp_apply {f : X → ι → ℝ}
 lemma diffWithin_torusLog_comp (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hf : SmoothWithin 1 f s x) (h : ‖f x‖ < 1/2) :
     diffWithin (fun y => torusLog (f y)) s x = diffWithin f s x := by
-  exact (diffWithin_comp_smoothAt hx hs (smoothAt_torusLog h) hf).trans (by rw [diff_torusLog h]; rfl)
+  exact (diffWithin_comp_smoothAt hx hs (smoothAt_torusLog h) hf).trans (by rw [diff_torusLog
+    h]; rfl)
 
 @[dy]
 lemma diffWithin_torusLog_comp_apply (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
@@ -306,4 +311,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

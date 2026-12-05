@@ -16,11 +16,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Curvature
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Basic
 
-namespace OAI
-
 /-!
 # Curvature, including solder formula
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -30,7 +30,6 @@ namespace Yamabe.Manifolds
 open Filter Set Topology
 open scoped Yamabe.NormedInstances
 
-set_option autoImplicit false
 
 variable {X : Type*} [TopologicalSpace X] [Space X]
   {E : Type*} [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -49,13 +48,16 @@ namespace RegularWithin
 lemma curvatureWithin_leviCivitaWithin (hθ : P.SmoothSolderWithin 2 θ s x)
     (hfull : OrthogonalAction.FullLieAction G V) (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hP : P.RegularWithin 2 s x) (u v w : E) :
-    OrthogonalAction.actionDerivative G V (P.curvatureWithin (θ.leviCivitaWithin P s) s x ![u,v]) (θ x w) =
+    OrthogonalAction.actionDerivative G V (P.curvatureWithin (θ.leviCivitaWithin P s) s x
+      ![u,v]) (θ x w) =
       θ x (θ.metric.curvatureWithin s x u v w) := by
   let ρ := OrthogonalAction.rot G V
   have hp := hP.of_le (show 1 ≤ (2 : ℕ∞) by decide)
   have hA := hθ.smoothConnectionWithin_leviCivitaWithin 1 hfull hx hs hP
-  rw [Riemannian.curvatureWithin_apply, ← Bundle.curvatureWithin_parallel hx hs (regular_tangentBundle X).regularWithin (hP.push ρ)
-      (hθ.metric.smoothConnectionWithin_leviCivitaWithin 1 hx hs) (hA.push ρ hx hs hp) hθ.smoothSectionWithin ?_,
+  rw [Riemannian.curvatureWithin_apply, ← Bundle.curvatureWithin_parallel hx hs
+    (regular_tangentBundle X).regularWithin (hP.push ρ)
+      (hθ.metric.smoothConnectionWithin_leviCivitaWithin 1 hx hs) (hA.push ρ hx hs hp)
+        hθ.smoothSectionWithin ?_,
       Bundle.curvatureWithin_push ρ hx hs hP hA, Alternating.map_apply]
   filter_upwards [hθ.eventually (hP.push ρ), hp.eventually, eventually_mem_nhdsWithin]
     with y hy hp' hys
@@ -67,7 +69,8 @@ lemma scalarWithin {ι : Type*} [Fintype ι] (hθ : P.SmoothSolderWithin 2 θ s 
     θ.metric.scalarWithin s x =
       ∑ i, ∑ j, Gram.std V
         (OrthogonalAction.actionDerivative G V
-          (P.curvatureWithin (θ.leviCivitaWithin P s) s x ![(θ x).inverse (e i), (θ x).inverse (e j)])
+          (P.curvatureWithin (θ.leviCivitaWithin P s) s x ![(θ x).inverse (e i),
+            (θ x).inverse (e j)])
           (e j)) (e i) := by
   rw [Riemannian.scalarWithin_eq_sum (hθ.iso.frame e)]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
@@ -101,4 +104,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

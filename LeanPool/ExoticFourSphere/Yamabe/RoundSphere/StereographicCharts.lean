@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.RoundSphere.Stereographic
 import LeanPool.ExoticFourSphere.Yamabe.RoundSphere.InverseStereo
 
-namespace OAI
+/-!
+# Round Sphere: Stereographic Charts
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -18,7 +22,8 @@ open Manifolds
 
 variable {X : Type} [TopologicalSpace X] [Space X]
 
-theorem punctured (h : DiffeomorphicSphere X) (x : X) : ∃ s : StereographicCharts X, s.pole = x := by
+theorem punctured (h : DiffeomorphicSphere X) (x : X) : ∃ s : StereographicCharts X, s.pole = x
+  := by
   obtain ⟨e, he, he'⟩ := h
   refine ⟨(InverseChart.stereo (-e x)).pull e he he', ?_⟩
   change e.symm (- -e x) = _
@@ -33,4 +38,4 @@ end Yamabe.RoundSphere.DiffeomorphicSphere
 
 end
 
-end OAI
+end ExoticFourSphere

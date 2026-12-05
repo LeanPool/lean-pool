@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Analysis.Fredholm.Index
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.Orientation
 
-namespace OAI
+/-!
+# Fredholm: Determinant Orientation
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -25,7 +29,7 @@ variable
   {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-private opaque signTorsor (_L : E →L[ℝ] F) :
+@[irreducible] private noncomputable def signTorsor (_L : E →L[ℝ] F) :
     Σ T : Type, Torsor ℤˣ T := ⟨ℤˣ, inferInstance⟩
 
 /-- Sign torsor of determinant orientations of the real Fredholm operator `L`. -/
@@ -41,7 +45,8 @@ namespace DetOrientation
 Changing either orientation changes the sign. -/
 def pair (L : E →L[ℝ] F) :
     LinearOrientation L.ker →ₛ LinearOrientation (F ⧸ L.range) →ₛ DetOrientation L :=
-  SignEquiv.pair (LinearOrientation.pos _) (SignEquiv.pair (LinearOrientation.pos _) (Classical.arbitrary (DetOrientation L)))
+  SignEquiv.pair (LinearOrientation.pos _) (SignEquiv.pair (LinearOrientation.pos _)
+    (Classical.arbitrary (DetOrientation L)))
 
 @[expose] section
 
@@ -80,7 +85,8 @@ def map (L : E →L[ℝ] F) (L' : E' →L[ℝ] F')
 /-- Complex orientation of an operator intertwining complex structures `J, J'`. -/
 @[irreducible]
 def complex (L : E →L[ℝ] F) (J : E →L[ℝ] E) (J' : F →L[ℝ] F) : DetOrientation L :=
-  pair L (LinearOrientation.complex (L.kerMap L J).toLinearMap) (LinearOrientation.complex (L.cokMap L J').toLinearMap)
+  pair L (LinearOrientation.complex (L.kerMap L J).toLinearMap) (LinearOrientation.complex
+    (L.cokMap L J').toLinearMap)
 
 /-- Determinant orientation of a direct sum. -/
 @[irreducible]
@@ -89,8 +95,10 @@ def prod (L : E →L[ℝ] F) (L' : E' →L[ℝ] F') :
   SignEquiv.pair (plus L) (SignEquiv.pair (plus L')
     (((-1 : ℤˣ) ^ ((finrank ℝ (F ⧸ L.range) : ℤ) * L'.index)) •
       pair _
-        (LinearOrientation.map (L.kerProdEquiv L') (LinearOrientation.prod (LinearOrientation.pos _) (LinearOrientation.pos _)))
-        (LinearOrientation.map (L.cokProdEquiv L') (LinearOrientation.prod (LinearOrientation.pos _) (LinearOrientation.pos _)))))
+        (LinearOrientation.map (L.kerProdEquiv L') (LinearOrientation.prod
+          (LinearOrientation.pos _) (LinearOrientation.pos _)))
+        (LinearOrientation.map (L.cokProdEquiv L') (LinearOrientation.prod
+          (LinearOrientation.pos _) (LinearOrientation.pos _)))))
 
 section Aug
 
@@ -101,8 +109,14 @@ Here `U` identifies with the kernel of `V → coker L` and `D` with its image.
 Fields map coordinates into the spaces. -/
 structure ColumnSplitting (U D : Type*) [AddCommGroup U] [Module ℝ U]
     [AddCommGroup D] [Module ℝ D] where
+  /-- Kernel equiv of `ColumnSplitting`, of type `(L.ker × U) ≃ₗ[ℝ] (L.coprod C).ker`. -/
   kernelEquiv : (L.ker × U) ≃ₗ[ℝ] (L.coprod C).ker
+  /-- Column equiv of `ColumnSplitting`, of type `(U × D) ≃ₗ[ℝ] V`. -/
   columnEquiv : (U × D) ≃ₗ[ℝ] V
+  /--
+  Cokernel equiv of `ColumnSplitting`, of type
+  `(D × (F ⧸ (L.coprod C).range)) ≃ₗ[ℝ] F ⧸ L.range`.
+  -/
   cokernelEquiv : (D × (F ⧸ (L.coprod C).range)) ≃ₗ[ℝ] F ⧸ L.range
   inc (x : L.ker) : (kernelEquiv (x, 0)).val = (x.val, 0)
   proj (x : L.ker) (u : U) : (kernelEquiv (x, u)).val.2 = columnEquiv (u, 0)
@@ -113,12 +127,16 @@ structure ColumnSplitting (U D : Type*) [AddCommGroup U] [Module ℝ U]
 @[irreducible]
 def ColumnSplitting.augment {L : E →L[ℝ] F} {C : V →L[ℝ] F}
     {U D : Type*} [AddCommGroup U] [Module ℝ U] [AddCommGroup D] [Module ℝ D]
-    (s : ColumnSplitting L C U D) : DetOrientation L →ₛ LinearOrientation V →ₛ DetOrientation (L.coprod C) :=
+    (s : ColumnSplitting L C U D) : DetOrientation L →ₛ LinearOrientation V →ₛ DetOrientation
+      (L.coprod C) :=
   SignEquiv.pair
-    (pair L (LinearOrientation.pos _) (LinearOrientation.map s.cokernelEquiv (LinearOrientation.prod (LinearOrientation.pos _) (LinearOrientation.pos _))))
-    (SignEquiv.pair (LinearOrientation.map s.columnEquiv (LinearOrientation.prod (LinearOrientation.pos _) (LinearOrientation.pos _)))
+    (pair L (LinearOrientation.pos _) (LinearOrientation.map s.cokernelEquiv
+      (LinearOrientation.prod (LinearOrientation.pos _) (LinearOrientation.pos _))))
+    (SignEquiv.pair (LinearOrientation.map s.columnEquiv (LinearOrientation.prod
+      (LinearOrientation.pos _) (LinearOrientation.pos _)))
       (((-1 : ℤˣ) ^ (finrank ℝ (F ⧸ L.range) * finrank ℝ U)) •
-        pair (L.coprod C) (LinearOrientation.map s.kernelEquiv (LinearOrientation.prod (LinearOrientation.pos _) (LinearOrientation.pos _))) (LinearOrientation.pos _)))
+        pair (L.coprod C) (LinearOrientation.map s.kernelEquiv (LinearOrientation.prod
+          (LinearOrientation.pos _) (LinearOrientation.pos _))) (LinearOrientation.pos _)))
 
 open Classical in
 /-- Add columns `C` with oriented finite-dimensional parameter space `V`, obtaining a
@@ -151,4 +169,4 @@ end Yamabe.Fredholm
 
 end
 
-end OAI
+end ExoticFourSphere

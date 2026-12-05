@@ -12,8 +12,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.MixedBasic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevMaps
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 
-namespace OAI
-
 /-!
 # Smoothness criterion and topology
 
@@ -25,6 +23,8 @@ Sobolev theory for vector bundles, this characterizes smoothness into the gauge 
 The matrix embedding also gives us topological properties, in particular
 second countability.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -228,9 +228,9 @@ end Yamabe.Gauge.SobolevGaugeGroup.MatrixModel
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Lie structure
@@ -250,7 +250,8 @@ open scoped Yamabe.NormedInstances
 open Yamabe.Sobolev
 
 sobDomain X
-variable [Nonempty ProjectionNeighborhood] [CompactSpace X] (B : Bundle X SpinGaugeGroup) [Fact (B.Regular ⊤)]
+variable [Nonempty ProjectionNeighborhood] [CompactSpace X] (B : Bundle X SpinGaugeGroup) [Fact
+  (B.Regular ⊤)]
   (m : ℕ) [HighOrder m]
 
 private lemma sobolev_one : SobolevGauge B m 1 :=
@@ -283,10 +284,12 @@ private lemma sobolev_inv (g : SobolevGaugeGroup B m) :
   change SpinGaugeGroup.rot ((g x)⁻¹) = 1
   rw [map_inv, g.rot, inv_one]
 
-omit [TopologicalSpace X] [Space X] [Domain X] [Nonempty ProjectionNeighborhood] [CompactSpace X] [Fact (B.Regular ⊤)]
+omit [TopologicalSpace X] [Space X] [Domain X] [Nonempty ProjectionNeighborhood] [CompactSpace
+  X] [Fact (B.Regular ⊤)]
     in
 private lemma ga_coord (x y : X) :
-    (B.gaugeAlgebraBundle.frame x y).symm = SpinGaugeGroup.adGauge ((B.frame x y)⁻¹) := by rw [map_inv]; rfl
+    (B.gaugeAlgebraBundle.frame x y).symm = SpinGaugeGroup.adGauge ((B.frame x y)⁻¹)
+      := by rw [map_inv]; rfl
 
 omit [Nonempty ProjectionNeighborhood] in
 private lemma mixedMap_exp (ξ : B.gaugeAlgebraBundle.SobolevSections m) (x : X) :
@@ -327,8 +330,10 @@ private lemma small_ga {P : GaugeAlgebra → Prop} (h : ∀ᶠ v in 𝓝 0, P v)
     ∀ᶠ ξ : B.gaugeAlgebraBundle.SobolevSections m in 𝓝 0, ∀ x, P (ξ x) := by
   apply tube_lemma
   intro x
-  have hc := (v_continuousAt regular_gaugeAlgebraBundle (0 : B.gaugeAlgebraBundle.SobolevSections m) x).tendsto
-  rw [show ((B.gaugeAlgebraBundle.frame x x).symm ((0 : B.gaugeAlgebraBundle.SobolevSections m) x)) = 0 from map_zero _] at hc
+  have hc := (v_continuousAt regular_gaugeAlgebraBundle (0 :
+    B.gaugeAlgebraBundle.SobolevSections m) x).tendsto
+  rw [show ((B.gaugeAlgebraBundle.frame x x).symm ((0 : B.gaugeAlgebraBundle.SobolevSections m)
+    x)) = 0 from map_zero _] at hc
   filter_upwards [hc.eventually (adGauge_small h)] with p hp
   have := hp (B.frame x p.2)
   change P ((B.gaugeAlgebraBundle.frame x p.2) _) at this
@@ -362,9 +367,11 @@ theorem cert : LieGroupLaws B m where
   smooth_exp := smooth_expGG
   smoothAt_log := (log_spec (unitGauge B m) (fun _ => rfl)).1
   log_exp := by
-    have hu : ∀ x, expGauge (0 : B.gaugeAlgebraBundle.SobolevSections m) x = 1 := fun _ => Lie.exp_zero SpinGaugeGroup
+    have hu : ∀ x, expGauge (0 : B.gaugeAlgebraBundle.SobolevSections m) x = 1 := fun _ =>
+      Lie.exp_zero SpinGaugeGroup
     filter_upwards [
-      (smooth_expGG.continuous.tendsto (0 : B.gaugeAlgebraBundle.SobolevSections m)).eventually (log_spec _ hu).2,
+      (smooth_expGG.continuous.tendsto (0 : B.gaugeAlgebraBundle.SobolevSections m)).eventually
+        (log_spec _ hu).2,
       small_ga (B := B) (m := m) logGA_expGA] with ξ h h'
     exact HilbertSections.ext fun x => (h x).trans (h' x)
   exp_log := by
@@ -381,4 +388,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

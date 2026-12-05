@@ -10,9 +10,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.GlueCutData
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundleGeometry.TubeIdentities
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.GlueCoordinateChartIdentities
 
-namespace OAI
+/-!
+# Drilling: Glue Corner
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 namespace Yamabe.Surgery.Drilling
 
@@ -28,4 +31,4 @@ public theorem CornerChart.cornerSurgery_good
 
 end Yamabe.Surgery.Drilling
 
-end OAI
+end ExoticFourSphere

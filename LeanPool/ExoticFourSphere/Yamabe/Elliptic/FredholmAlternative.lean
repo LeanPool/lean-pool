@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Basic
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 
-namespace OAI
-
 /-!
 Algebraic duality for the elliptic bootstrap.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -120,4 +120,4 @@ end Yamabe.Elliptic.Fredholm
 
 end
 
-end OAI
+end ExoticFourSphere

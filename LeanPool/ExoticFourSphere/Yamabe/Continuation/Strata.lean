@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Continuation.FixedLocusSplitting
 public import LeanPool.ExoticFourSphere.Yamabe.Continuation.PerturbedEquation
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.SobolevOrder
 
-namespace OAI
-
 /-!
 # Concrete layers
 
@@ -19,13 +17,15 @@ the comparison argument. Here we set up these layers and apply forced
 compactness to get a sound compactness grid.
 -/
 
+namespace ExoticFourSphere
+
 public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace Yamabe.Continuation.DegreeComparison
-open Manifolds Monopole RoundSphere Clutching Gauge ResolventProbe PerturbedEquations Filter Topology
+open Manifolds Monopole RoundSphere Clutching Gauge ResolventProbe PerturbedEquations Filter
+  Topology
 open scoped Yamabe.NormedInstances
 
 /-- Formal dimension of a layer, without parameters. -/
@@ -74,7 +74,8 @@ variable (s : ParameterStage (Source P))
 private def weight (p : s.parameters) (i : s.L) : ℝ := s.weight i p
 
 omit [Model X (Rn 4)] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [Boundaryless X] [CompactSpace X]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [Boundaryless
+      X] [CompactSpace X]
     [ConnectedSpace X] in
 private theorem continuous_weight : Continuous (weight s) :=
   continuous_pi fun i => (s.weight i).continuous
@@ -122,4 +123,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

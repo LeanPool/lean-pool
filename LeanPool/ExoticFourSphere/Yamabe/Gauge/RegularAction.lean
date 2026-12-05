@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Gauge.ActionOperations
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Product
 public import Mathlib.Analysis.Calculus.BumpFunction.Basic
 
-namespace OAI
-
 /-!
 # Regularity hypotheses on gauge actions
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -123,7 +123,8 @@ theorem SequentiallyProper.external {c : AffineAction H F} (ha : a.SequentiallyP
     (h.snd_nhds.comp hφ.tendsto_atTop) (k.snd_nhds.comp hφ.tendsto_atTop)
   exact ⟨_, _, hφ.comp hψ, (hg.comp hψ.tendsto_atTop).prodMk_nhds hg'⟩
 
-theorem SequentiallyProper.pull (ha : a.SequentiallyProper) (φ : H →G G) (he : IsClosedEmbedding φ) :
+theorem SequentiallyProper.pull (ha : a.SequentiallyProper) (φ : H →G G) (he
+  : IsClosedEmbedding φ) :
     (a.pull φ).SequentiallyProper := by
   intro g x y z h k
   obtain ⟨ψ, b, hψ, hg⟩ := ha (g := φ ∘ g) h k
@@ -198,10 +199,12 @@ theorem Regular.prod (ha : a.Regular) (hb : b.Regular) : (a.prod b).Regular :=
   ha.prod_of_slope hb.compact_derivative hb.has_bumps (ha.bounded_slope.prod hb.bounded_slope)
 
 theorem Regular.prod_triv (ha : a.Regular) (hf : HasBumps F) : (a.prod (triv G F)).Regular :=
-  ha.prod_of_slope (SmoothRepresentation.compactDerivative_triv G F) hf (ha.bounded_slope.prod (boundedSlope_triv G F))
+  ha.prod_of_slope (SmoothRepresentation.compactDerivative_triv G F) hf (ha.bounded_slope.prod
+    (boundedSlope_triv G F))
 
 theorem Regular.triv_prod (hb : b.Regular) (he : HasBumps E) : ((triv G E).prod b).Regular :=
-  hb.prod_of_slope' (SmoothRepresentation.compactDerivative_triv G E) he ((boundedSlope_triv G E).prod hb.bounded_slope)
+  hb.prod_of_slope' (SmoothRepresentation.compactDerivative_triv G E) he ((boundedSlope_triv G
+    E).prod hb.bounded_slope)
 
 end AffineAction
 
@@ -278,7 +281,6 @@ theorem Regular.pull (ha : a.Regular) (φ : H →G G) (he : IsClosedEmbedding φ
     rw [pull_velocity, ← hC]
     open ContinuousLinearMap in
       rw [comp_assoc, ← comp_sub]
-
     exact (hB.comp_clm φ.dLie).clm_comp C
 
 end AffineAction
@@ -325,4 +327,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

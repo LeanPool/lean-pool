@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CornerCoordinates
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.Labels
 
-namespace OAI
-
 /-!
 # Toric labels on the block/gluing combinatorics
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 namespace Yamabe.Surgery
@@ -38,7 +38,8 @@ def toricLabel (s : Sector) : ToricCorner.Sector :=
 
 @[simp] theorem toricLabel_y (s : Sector) : s.toricLabel.y = s.prev.ray.rev := rfl
 
-@[simp] theorem toricLabel_exceptional (s : Sector) : s.toricLabel.exceptional = decide (s.fan = 4) := rfl
+@[simp] theorem toricLabel_exceptional (s : Sector) : s.toricLabel.exceptional = decide (s.fan
+  = 4) := rfl
 
 @[simp] theorem ray_deep : ∀ s : Sector, s.ray.pace = .deep ↔ s.edge.deep = true := by decide
 
@@ -68,4 +69,4 @@ end Yamabe.Surgery
 
 end
 
-end OAI
+end ExoticFourSphere

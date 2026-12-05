@@ -10,9 +10,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.Reference
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.Prod
 
-namespace OAI
-
 /-! # Integrating the time derivative -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -69,7 +69,8 @@ private lemma coeff_cont (hy : Module.finrank ℝ F = n) (hp : p.Regular)
 omit [FiniteDimensional ℝ F] [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y]
     [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
 private lemma coeff_deriv (p : Orientation Y)
-    (h : (forms 1 n).SmoothSectionOn 1 ω (slab s)) (hs : UniqueDiffOnLeaves s) {t : ℝ} (ht : t ∈ s) (y : Y) :
+    (h : (forms 1 n).SmoothSectionOn 1 ω (slab s)) (hs : UniqueDiffOnLeaves s) {t : ℝ} (ht
+      : t ∈ s) (y : Y) :
     HasDerivWithinAt (fun a => coeff p ω a y)
       (coeff p (rate ω (slab s)) t y) s t := by
   let col : Fin n → ℝ × F := fun i => (0, Density.col (Density.someFrame F n) i)
@@ -80,15 +81,18 @@ private lemma coeff_deriv (p : Orientation Y)
       cont := continuous_id.eval_const col }
   simp only [coeff, Density.ratio, Orientation.density, part_eq]
   exact ((L.hasFDerivAt.comp_hasDerivWithinAt t (rate_deriv h hs ht y)).const_smul
-    ((p y).sgn (Density.someFrame F n))).const_smul (Density.referenceDensity Y n y (Density.someFrame F n))⁻¹
+    ((p y).sgn (Density.someFrame F n))).const_smul (Density.referenceDensity Y n y
+      (Density.someFrame F n))⁻¹
 
 variable [CompactSpace Y] [Boundaryless Y] [CompleteSpace V] {a b : ℝ}
 
 lemma integral_contraction (hy : Module.finrank ℝ F = n) (hp : p.Regular) (hab : a < b)
     (h : (forms 1 n).SmoothSectionOn 1 ω (slab (Icc a b))) :
-    ∫ t in Icc a b, p.integralForm univ (part (contract (exteriorDerivativeWithin ω (slab (Icc a b)))) t) =
+    ∫ t in Icc a b, p.integralForm univ (part (contract (exteriorDerivativeWithin ω (slab (Icc a
+      b)))) t) =
       p.integralForm univ (part ω b) - p.integralForm univ (part ω a) := by
-  have hs : UniqueDiffOnLeaves (Icc a b) := uniqueDiffOnLeaves_of_uniqueDiffOn (uniqueDiffOn_Icc hab)
+  have hs : UniqueDiffOnLeaves (Icc a b) := uniqueDiffOnLeaves_of_uniqueDiffOn (uniqueDiffOn_Icc
+    hab)
   have hs' : UniqueDiffOnLeaves (slab (Y := Y) (Icc a b)) := hs.prod uniqueDiffOnLeaves_univ
   rw [← setIntegral_congr_fun measurableSet_Icc
     (fun _ ht => int_part_rate hy hp hs' h ht)]
@@ -126,4 +130,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

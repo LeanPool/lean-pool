@@ -11,13 +11,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.DimensionBounds
 
 /-! Generic disk systems, their transverse double points and relative perturbations. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -25,8 +24,10 @@ abbrev complexTwoSpace := ℂ × ℂ
 def closedUnitDisk : Set ℂ := closedBall 0 1
 @[simp] lemma mem_closedUnitDisk_iff {z} : z ∈ closedUnitDisk ↔ ‖z‖ ≤ 1 := mem_closedBall_zero_iff
 
-@[simp] lemma localDim_complex (z : ℂ) : localDim z = 2 := Eq.trans (localDim_eq_finrank z) Complex.finrank_real_complex
-@[simp] lemma localDim_complexTwoSpace (w : complexTwoSpace) : localDim w = 4 := by simp [localDim_split]
+@[simp] lemma localDim_complex (z : ℂ) : localDim z = 2 := Eq.trans (localDim_eq_finrank z)
+  Complex.finrank_real_complex
+@[simp] lemma localDim_complexTwoSpace (w : complexTwoSpace) : localDim w = 4
+  := by simp [localDim_split]
 lemma dimension_complexTwoSpace : HasDimension complexTwoSpace 4 := localDim_complexTwoSpace
 
 lemma isCompact_closedUnitDisk : IsCompact closedUnitDisk := isCompact_closedBall ..
@@ -37,7 +38,8 @@ def diskMap (d : ambientSelfMap) : ℂ → complexTwoSpace := fun z => d (z, 0)
 variable {I : Type}
 
 def diskParameters (A : Set I) : Set (I× ℂ) := A ×ˢ closedUnitDisk
-def evaluateDiskFamily (d : I → ambientSelfMap) : I× ℂ → complexTwoSpace := fun s => diskMap (d s.1) s.2
+def evaluateDiskFamily (d : I → ambientSelfMap) : I× ℂ → complexTwoSpace := fun s =>
+  diskMap (d s.1) s.2
 def diskImages (d : I → ambientSelfMap) (A : Set I) : Set complexTwoSpace :=
     (evaluateDiskFamily d) '' diskParameters A
 
@@ -49,7 +51,8 @@ def DoublePointCondition (d : I → ambientSelfMap) (A : Set I) (p q : I× ℂ) 
 structure GenericDiskFamily (d : I → ambientSelfMap) (A : Set I) (V : Set complexTwoSpace) :
     Prop where
    localDiffeoAt :∀ p ∈ diskParameters A, LocalDiffeoAt (d p.1) (p.2, 0)
-   doublePoints :∀ {p q}, p ∈ diskParameters A → q ∈ diskParameters A → p ≠ q → evaluateDiskFamily d p ∈ V → evaluateDiskFamily d p = evaluateDiskFamily d q →
+   doublePoints :∀ {p q}, p ∈ diskParameters A → q ∈ diskParameters A → p ≠ q →
+     evaluateDiskFamily d p ∈ V → evaluateDiskFamily d p = evaluateDiskFamily d q →
        DoublePointCondition d A p q
 
 def BoundaryOutside (d : I → ambientSelfMap) (A : Set I) (V : Set complexTwoSpace) :=
@@ -77,7 +80,8 @@ lemma BoundaryOutside.mono (e : BoundaryOutside d A V) (h : B ⊆ A) (l : U ⊆ 
  fun p i u => e p (diskParameters_mono h i) (l u)
 
 lemma immersionAt_column (z : ℂ) : ImmersionAt (fun x : ℂ => (x, (0 : ℂ))) z :=
- (show LeftInverseGerm _ Prod.fst z from ⟨by fun_prop, by fun_prop, Eventually.of_forall fun _ => rfl⟩).immersionAt
+ (show LeftInverseGerm _ Prod.fst z from ⟨by fun_prop, by fun_prop,
+   Eventually.of_forall fun _ => rfl⟩).immersionAt
 
 lemma GenericDiskFamily.immersionAt (b : GenericDiskFamily d A V) {i z} (x : i ∈ A)
     (y : z ∈ closedUnitDisk) : ImmersionAt (diskMap (d i)) z :=
@@ -94,7 +98,8 @@ lemma GenericDiskFamily.parametrizedDimension [Countable I] (b : GenericDiskFami
 lemma GenericDiskFamily.isCompact_diskImages [Finite I] (b : GenericDiskFamily d A V) :
     IsCompact (diskImages d A) := by
  rw[diskImages_eq]
- exact (toFinite A).isCompact_biUnion fun _ i => isCompact_closedUnitDisk.image_of_continuousOn (b.continuousOn_diskMap i)
+ exact (toFinite A).isCompact_biUnion fun _ i => isCompact_closedUnitDisk.image_of_continuousOn
+   (b.continuousOn_diskMap i)
 
 variable {f g : I → ambientSelfMap}
 
@@ -127,11 +132,14 @@ lemma RelativeDiskPerturbation.mono (t : RelativeDiskPerturbation d f A V) (h : 
 lemma RelativeDiskPerturbation.mem_iff (t : RelativeDiskPerturbation d f A V) {p : I× ℂ}
     (i : p ∈ diskParameters A) :
  evaluateDiskFamily f p ∈ V ↔ evaluateDiskFamily d p ∈ V :=
-  not_iff_not.mp ⟨fun u => by rwa[ (t.movesInside p i u).eval_eq], fun u => by rwa[(t.fixedOutside p i u).eval_eq]⟩
+  not_iff_not.mp ⟨fun u => by rwa[ (t.movesInside p i u).eval_eq], fun u =>
+    by rwa[(t.fixedOutside p i u).eval_eq]⟩
 lemma RelativeDiskPerturbation.trans (t : RelativeDiskPerturbation d f A V)
     (s : RelativeDiskPerturbation f g A V) : RelativeDiskPerturbation d g A V :=
- ⟨fun p i v => EventuallyEq.trans (s.fixedOutside p i ((t.mem_iff i).not.mpr v)) (t.fixedOutside p i v),
-  fun p i v => EventuallyEq.trans (t.movesInside p i ((s.mem_iff i).not.mp v)) (s.movesInside p i v)⟩
+ ⟨fun p i v => EventuallyEq.trans (s.fixedOutside p i ((t.mem_iff i).not.mpr v)) (t.fixedOutside
+   p i v),
+  fun p i v => EventuallyEq.trans (t.movesInside p i ((s.mem_iff i).not.mp v)) (s.movesInside p
+    i v)⟩
 lemma RelativeDiskPerturbation.mem_diskImages_of_not_mem (t : RelativeDiskPerturbation d f A V)
     {x} (v : x ∉ V) (i : x ∈ diskImages f A) : x ∈ diskImages d A := by
  obtain ⟨p, m, rfl⟩ := i
@@ -139,12 +147,14 @@ lemma RelativeDiskPerturbation.mem_diskImages_of_not_mem (t : RelativeDiskPertur
 
 lemma RelativeDiskPerturbation.preserves_disjoint (t : RelativeDiskPerturbation d f A V) {P}
     (l : Disjoint P V) (h : Disjoint P (diskImages d A)) : Disjoint P (diskImages f A) :=
- disjoint_left.mpr fun _ i j => disjoint_left.mp h i (t.mem_diskImages_of_not_mem (disjoint_left.mp l i) j)
+ disjoint_left.mpr fun _ i j => disjoint_left.mp h i (t.mem_diskImages_of_not_mem
+   (disjoint_left.mp l i) j)
 
 lemma RelativeDiskPerturbation.preserves_doublePointCondition (t : RelativeDiskPerturbation d f A V)
    {p q : I× ℂ} (i : p ∈ diskParameters A) (j : q ∈ diskParameters A)
    (v : evaluateDiskFamily f p ∉ V) (e : evaluateDiskFamily f p = evaluateDiskFamily f q)
-   (a : evaluateDiskFamily d p = evaluateDiskFamily f p → evaluateDiskFamily d p = evaluateDiskFamily d q → DoublePointCondition d A p q) :
+   (a : evaluateDiskFamily d p = evaluateDiskFamily f p → evaluateDiskFamily d p
+     = evaluateDiskFamily d q → DoublePointCondition d A p q) :
    DoublePointCondition f A p q := by
  have g := t.movesInside p i v
  have h := t.movesInside q j (e ▸ v)
@@ -181,4 +191,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

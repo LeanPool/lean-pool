@@ -6,13 +6,13 @@ Authors: OpenAI
 module
 public import LeanPool.ExoticFourSphere.Yamabe.Continuation.ConstrainedMaps
 
-namespace OAI
-
 /-!
 # Equivalences on pinned mapping spaces
 
 Cubical currying with prescribed boundary and pair quotients.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -25,7 +25,9 @@ variable {X : Type*}
 @[expose] def side (S : Set X) : Set (X × I) :=
   {p | p.1 ∈ S ∨ p.2 ∈ ({0, 1} : Set I)}
 
+/-- Abbreviation for `side (side {(0 : I), 1})`. -/
 abbrev side3 : Set ((I × I) × I) := side (side {(0 : I), 1})
+/-- Abbreviation for `side side3`. -/
 abbrev side4 : Set (((I × I) × I) × I) := side side3
 
 variable [TopologicalSpace X] [CompactSpace X] [T2Space X]
@@ -178,4 +180,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

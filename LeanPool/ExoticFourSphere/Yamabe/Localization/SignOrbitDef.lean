@@ -7,15 +7,13 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.EnergyHypotheses
 
-namespace OAI
-
 /-!
 # Orbit estimates: interface
 
 Use only energy geometry hypotheses and a pointwise bound on the matter field.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -28,7 +26,8 @@ def OrbitBounds (A C H ρ L : ℝ) : Prop :=
     [TopologicalSpace X] [Space X] [Model X E] [MeasurableSpace X] [T2Space X]
     [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
     [RegularModel X ⊤] [CompactSpace X]
-    {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X}
+    {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z
+      : Configuration X}
     {t ν ε e : ℝ} {d r : X → ℝ},
     EstimateHypotheses b o q B z A C t →
     b.CutoffEstimates ν C ε e d r →
@@ -48,4 +47,4 @@ end Yamabe.Localization.Energy
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -10,9 +10,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusBasic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 import LeanPool.ExoticFourSphere.Yamabe.Boundary.JetLemmas
 
-namespace OAI
-
 /-! Differential of the cyclic cover; slab derivatives. -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Boundary
 open Manifolds Set Filter Topology Jet.NormalDerivatives
@@ -51,7 +51,8 @@ public theorem diff_periodize (z : TorusCylinder) (v : ℝ × (Fin 3 → ℝ)) :
 
 public theorem isInvertible_diff_periodize (z : TorusCylinder) :
     (Manifolds.diff periodize z).IsInvertible :=
-  ⟨Fin.consEquivL ℝ (fun _ : Fin 4 => ℝ), ContinuousLinearMap.ext fun v => (diff_periodize z v).symm⟩
+  ⟨Fin.consEquivL ℝ (fun _ : Fin 4 => ℝ), ContinuousLinearMap.ext fun v =>
+    (diff_periodize z v).symm⟩
 
 private theorem ud_times (s : Side) : UniqueDiffOnLeaves (times s) :=
   uniqueDiffOnLeaves_selfModel.mpr (uniqueDiffOn_times s)
@@ -100,4 +101,4 @@ public theorem Jet.diffWithin_congr {s : Side} {f g : TorusCylinder → Y} (h : 
 
 end Yamabe.Boundary
 
-end OAI
+end ExoticFourSphere

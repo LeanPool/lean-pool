@@ -9,9 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CalibrationAlmostKahlerDa
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CalibrationPoint
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframeWedgePoint
 
-namespace OAI
+/-!
+# Surgery: Calibration Almost Kahler Point
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public noncomputable section
 namespace Yamabe.Surgery
 open Manifolds
@@ -78,19 +81,24 @@ lemma Bound.mono {w : SignedCalibration E} (h : Bound B C w) {B' C' : ℝ}
     Bound B' C' w :=
   (bound_forgetSign w).mp (h.forgetSign.mono hB hB' hC')
 
-@[simp] lemma almostKahler_flip : w.flip.almostKahler = w.almostKahler := congrArg CalibrationClass.almostKahler w.forgetSign_flip
-@[simp] lemma torsion_flip : w.flip.torsion = w.torsion := congrArg CalibrationClass.torsion w.forgetSign_flip
+@[simp] lemma almostKahler_flip : w.flip.almostKahler = w.almostKahler :=
+  congrArg CalibrationClass.almostKahler w.forgetSign_flip
+@[simp] lemma torsion_flip : w.flip.torsion = w.torsion := congrArg CalibrationClass.torsion
+  w.forgetSign_flip
 @[simp] lemma bound_flip : Bound B C w.flip ↔ Bound B C w := by
   rw [← bound_forgetSign, forgetSign_flip, bound_forgetSign]
 
-@[simp] lemma almostKahler_signed (s : ℤ) : (signed s w).almostKahler = w.almostKahler := congrArg CalibrationClass.almostKahler (w.forgetSign_signed s)
-@[simp] lemma torsion_signed (s : ℤ) : (signed s w).torsion = w.torsion := congrArg CalibrationClass.torsion (w.forgetSign_signed s)
+@[simp] lemma almostKahler_signed (s : ℤ) : (signed s w).almostKahler = w.almostKahler :=
+  congrArg CalibrationClass.almostKahler (w.forgetSign_signed s)
+@[simp] lemma torsion_signed (s : ℤ) : (signed s w).torsion = w.torsion :=
+  congrArg CalibrationClass.torsion (w.forgetSign_signed s)
 @[simp] lemma bound_signed (s : ℤ) : Bound B C (signed s w) ↔ Bound B C w := by
   rw [← bound_forgetSign, forgetSign_signed, bound_forgetSign]
 
 lemma tripod_almostKahler : w.almostKahler.formOrbit = w.trio ∪ w.flip.trio := by
   ext t : 1
-  simp only [almostKahler, CalibrationClass.almostKahler, Set.mem_iUnion, forgetSign_eq_iff, Set.mem_union]
+  simp only [almostKahler, CalibrationClass.almostKahler, Set.mem_iUnion, forgetSign_eq_iff,
+    Set.mem_union]
   constructor
   · rintro ⟨v, (rfl | rfl), hv⟩
     · exact Or.inl hv
@@ -135,7 +143,8 @@ lemma mkQuad_apply (x : E) :
 lemma mkQuad_pull (L : F →L[ℝ] E) :
     mkQuad (e.pull L) (f.pull L) = mkQuad e f ∘L L := rfl
 
-@[simp] lemma gram_mkQuad : TwistedAlmostKahler.gram (mkQuad e f) = complexGram e + complexGram f := by
+@[simp] lemma gram_mkQuad : TwistedAlmostKahler.gram (mkQuad e f) = complexGram e
+  + complexGram f := by
   ext x y
   change ⟪mkQuad e f x, mkQuad e f y⟫ = ⟪e.to1 x, e.to1 y⟫ + ⟪f.to1 x, f.to1 y⟫
   rw [E4.inner_eq_sum, Fin.sum_univ_four, mkQuad_apply, mkQuad_apply]
@@ -147,15 +156,17 @@ lemma co_mkQuad (i : Fin 4) :
   refine Eq.trans ?_ (Alternating.equiv1.apply_symm_apply _)
   fin_cases i <;> rfl
 
-@[simp] lemma omega_mkQuad : TwistedAlmostKahler.omega (mkQuad e f) = complexArea e + complexArea f := by
+@[simp] lemma omega_mkQuad : TwistedAlmostKahler.omega (mkQuad e f) = complexArea e
+  + complexArea f := by
   simp [TwistedAlmostKahler.omega, co_mkQuad, complexArea]
 
 @[simp] lemma beta_mkQuad : TwistedAlmostKahler.beta (mkQuad e f) = e ⋏ᵢ f := by
-  have zip (a : Alternating E ℂ 1) : TwistedAlmostKahler.zip (rePart a) (imPart a) = a := complexPair_parts a
+  have zip (a : Alternating E ℂ 1) : TwistedAlmostKahler.zip (rePart a) (imPart a) = a :=
+    complexPair_parts a
   simp [TwistedAlmostKahler.beta, co_mkQuad, zip, complexWedge]
 
 end Yamabe.Surgery
 
 end
 
-end OAI
+end ExoticFourSphere

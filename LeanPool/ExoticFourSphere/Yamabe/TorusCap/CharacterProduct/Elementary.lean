@@ -7,11 +7,6 @@ module
 
 public import Mathlib.Analysis.Complex.Circle
 
-namespace OAI
-
-@[expose] public section
-noncomputable section
-
 /-!
 # Rotation of a lowering-root equation to a product equation
 
@@ -20,9 +15,13 @@ In scalar coordinates at an interior slot, rotate
 The cubic stays nonnegative on zeros.
 -/
 
+namespace ExoticFourSphere
+
+@[expose] public section
+noncomputable section
+
 namespace Yamabe.TorusCap.CharacterProduct
 
-set_option autoImplicit false
 
 open scoped ComplexConjugate
 
@@ -42,8 +41,8 @@ theorem anti_equiv (hκ : κ ≠ 0) (w : ℂ) (a b : Circle) (h : b * a = 1) :
   rw [anti_apply, anti_apply, mul_left_comm, map_mul]
   rw [show b = a⁻¹ from eq_inv_of_mul_eq_one_left h, Circle.coe_inv_eq_conj, mul_neg]
 
-private theorem rotation {z w : ℂ} {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1)
-    (h : (1-t) • z = t • conj w) : 0 ≤ (w * z).re := by
+private theorem rotation {z w : ℂ} {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1)
+    (h : (1 - t) • z = t • conj w) : 0 ≤ (w * z).re := by
   rcases ht.2.eq_or_lt with rfl | hlt
   · have : w = 0 := by simpa using h.symm
     simp [this]
@@ -55,8 +54,8 @@ private theorem rotation {z w : ℂ} {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1)
       _ = _ := by simp
 
 theorem rotation_nonneg (hκ : κ ≠ 0) (z x y : ℂ)
-    (t : ℝ) (ht : t ∈ Set.Icc (0:ℝ) 1)
-    (h : (1-t) • z + t • anti hκ (x * y) = 0) :
+    (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1)
+    (h : (1 - t) • z + t • anti hκ (x * y) = 0) :
     0 ≤ (κ * z * x * y).re := by
   rw [show κ * z * x * y = κ * (x * y) * z by ac_rfl]
   apply rotation ht
@@ -71,10 +70,10 @@ end Yamabe.TorusCap.CharacterProduct
 
 namespace Yamabe.TorusCap.CharacterProduct
 
-set_option autoImplicit false
 
 variable {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {n : ℕ}
 
+/-- Abbreviation for `(Y × (Fin n → ℂ)) × ℂ`. -/
 abbrev Target (Y : Type) (n : ℕ) := (Y × (Fin n → ℂ)) × ℂ
 
 section
@@ -161,10 +160,9 @@ slots are zero. (Same would work on a tree.)
 
 namespace Yamabe.TorusCap.CharacterProduct
 
-set_option autoImplicit false
 
 variable {n : ℕ}
-variable (D : Fin (n+1) → Option ℕ) (B : Fin n → Option ℕ) (k : Fin (n+1))
+variable (D : Fin (n + 1) → Option ℕ) (B : Fin n → Option ℕ) (k : Fin (n + 1))
 
 /-- Zero message from edge to left. -/
 def Left : Prop :=
@@ -183,7 +181,7 @@ structure Rule : Prop where
 variable {D B k}
 
 /-- Global defined-ness propagation. -/
-theorem none_at (hr : ∀ k, Rule D B k) (i j : Fin (n+1)) :
+theorem none_at (hr : ∀ k, Rule D B k) (i j : Fin (n + 1)) :
     D i = none → D j = none := by
   suffices h : ∀ l, D l = none ↔ D 0 = none from
     ((h i).trans (h j).symm).mp
@@ -193,7 +191,7 @@ theorem none_at (hr : ∀ k, Rule D B k) (i j : Fin (n+1)) :
     rw [(hr _).none_left k rfl, ← (hr k.castSucc).none_right k rfl, ih]
 
 /-- Global zero message passing. -/
-theorem zero_at (hr : ∀ k, Rule D B k) (i : Fin (n+1))
+theorem zero_at (hr : ∀ k, Rule D B k) (i : Fin (n + 1))
     (h : ∀ j, j ≠ i → D j = some 0) : D i = some 0 := by
   have l : ∀ k, k.val ≤ i.val → Left B k := by
     apply Fin.induction
@@ -287,4 +285,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

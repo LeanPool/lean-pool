@@ -11,14 +11,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Index.SquareCriterion
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothBumps
 import LeanPool.ExoticFourSphere.Yamabe.Index.PositiveSign
 
-namespace OAI
-
 /-!
 A gauge has positive sign under every sign character of the symbol symmetry group, assuming
 the bundle admits frames away from individual points.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Index.GaugeSign
 open Manifolds Monopole
@@ -35,4 +33,4 @@ public theorem chi_gaugeAutomorphism_eq_one_of_frames
 
 end Yamabe.Index.GaugeSign
 
-end OAI
+end ExoticFourSphere

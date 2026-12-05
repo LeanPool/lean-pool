@@ -7,7 +7,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Identification
 
-namespace OAI
+/-!
+# Disk Bundle: Tube
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -55,7 +59,8 @@ lemma uncyl_fst (p : Slope) (w) : (uncyl p w).1 = radius w := rfl
 lemma markedPolar_uncyl (p : Slope) (w) : markedPolar p (uncyl p w) = w := by
   simp [markedPolar, polar, uncyl, radius, norm_mul_toCircle_arg]
 
-lemma uncyl_markedPolar (p : Slope) {v : ℝ × Tor3} (h : 0 < v.1) : uncyl p (markedPolar p v) = v := by
+lemma uncyl_markedPolar (p : Slope) {v : ℝ × Tor3} (h : 0 < v.1) : uncyl p (markedPolar p v) = v
+  := by
   simp only [uncyl, radius_markedPolar, abs_of_pos h, arg_markedPolar _ h]
   refine Prod.ext rfl ?_
   funext i; fin_cases i <;> simp [markedPolar, polar]
@@ -74,7 +79,8 @@ lemma ann_uncyl (p : Slope) (w : DiskBundle) : ann p (uncyl p (val w)) = w :=
 /-- Collar parameter s ↔ radius. -/
 def reverseRadius (v : ℝ × Tor3) : ℝ × Tor3 := (1 - v.1, v.2)
 
-lemma reverseRadius_reverseRadius (v) : reverseRadius (reverseRadius v) = v := by simp [reverseRadius]
+lemma reverseRadius_reverseRadius (v) : reverseRadius (reverseRadius v) = v
+  := by simp [reverseRadius]
 
 /-- One-sided collar of the cap. -/
 def tube (p : Slope) : Tube DiskBundle Tor3 where
@@ -127,7 +133,8 @@ lemma mem_tube_range {p w} : w ∈ (tube p).range ↔ 3/4 < radius (val w) := by
 lemma mem_tube_seam {p w} : w ∈ (tube p).seam ↔ radius (val w) = 1 := by
   constructor
   · rintro ⟨x,rfl⟩
-    rw [Tube.centralSlice, radius_val_tube (mem_tube_domain.mpr ⟨le_refl 0,(tube p).width_pos⟩)]; simp
+    rw [Tube.centralSlice, radius_val_tube (mem_tube_domain.mpr ⟨le_refl 0,(tube
+      p).width_pos⟩)]; simp
   · intro h
     use ((tube p).inv w).2
     rw [Tube.centralSlice, show (0 : ℝ) = ((tube p).inv w).1 from (sub_eq_zero.mpr h.symm).symm]
@@ -139,4 +146,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

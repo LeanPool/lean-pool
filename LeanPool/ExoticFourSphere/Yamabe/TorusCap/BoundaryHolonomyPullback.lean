@@ -12,11 +12,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Differential
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.ConfigurationPullback
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 
-namespace OAI
-
 /-! # Absolute pullback of cut fields -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.TorusCap
@@ -55,4 +53,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

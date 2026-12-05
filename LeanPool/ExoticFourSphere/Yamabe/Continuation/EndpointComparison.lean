@@ -14,8 +14,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Degree.TransversePaths
 import LeanPool.ExoticFourSphere.Yamabe.Degree.PathInvariance
 import LeanPool.ExoticFourSphere.Yamabe.Cohomology.SupportedHomotopy
 
-namespace OAI
-
 /-!
 # Endpoint bridge
 
@@ -30,7 +28,7 @@ of the Fredholm problem. Thus, given a vanishing theorem for such traces,
 we get zero absolute degree on the initial slice.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -79,7 +77,8 @@ The compactly supported primitive may spill out of M, so this does not follow
 just from the usual properties of the trace. -/
 def TraceVanish {M : Set Z} {d : ℤ} (t : TraceAtlas d M) (P : Type)
     [NormedAddCommGroup P] [NormedSpace ℝ P] : Prop :=
-  ∀ b : cochainComplex Z, (cochainComplex Z).HasDegree (Module.finrank ℝ P - 1) b → IsCompact (supp b) →
+  ∀ b : cochainComplex Z, (cochainComplex Z).HasDegree (Module.finrank ℝ P - 1) b →
+    IsCompact (supp b) →
     supp ((cochainComplex Z).d b) ⊆ M →
     t.trace (cochainComplex.pull ⟨Subtype.val, continuous_subtype_val⟩ ((cochainComplex Z).d b)) = 0
 
@@ -95,7 +94,8 @@ lemma trace_zero {π : C(Z, P)} {M : Set Z} {d : ℤ} (t : TraceAtlas d M)
     (supp_pull ..).trans (preimage_mono (supp_thom o r))
   have h0 : cochainComplex.pull π (thom o e) = 0 := supp_eq_empty.mp
     (subset_empty_iff.mp <| (hs e).trans he.le)
-  have hd' : (cochainComplex Z).d ((cochainComplex Z).p (Module.finrank ℝ P - 1) b) = cochainComplex.pull π (thom o p) := by
+  have hd' : (cochainComplex Z).d ((cochainComplex Z).p (Module.finrank ℝ P - 1) b)
+    = cochainComplex.pull π (thom o p) := by
     rw [← (cochainComplex Z).pd, hd, h0, sub_zero, ((is_thom ..).A_pull π).eq]
   change t.trace (cochainComplex.pull (π.comp ⟨Subtype.val, continuous_subtype_val⟩) _) = _
   rw [cochainComplex.pull_comp, ← hd']
@@ -210,7 +210,8 @@ lemma absoluteDegree_zero {d : ℤ} [TopologicalSpace.MetrizableSpace Z]
     (fun _ hx => (h.reg _ _ hx).surj)
   have heq := eventually_degree_eq hfam
   have := Transversality.residual_neBot (0 : P)
-  obtain ⟨p, hr, hp', hf, heq⟩ := (ht.and ((hnear.and (hfam.and heq)).filter_mono inf_le_left)).exists
+  obtain ⟨p, hr, hp', hf, heq⟩ := (ht.and ((hnear.and (hfam.and heq)).filter_mono
+    inf_le_left)).exists
   have hzero : degree a b (F p) (K π q p) (o p) = 0 := by
     apply Int.cast_injective (α := ℚ)
     rw [← trace_signed h oP dim rfl hf.valid hr, Int.cast_zero]
@@ -228,12 +229,14 @@ open Yamabe.Cohomology.AlexanderSpanier
 and trace vanishes there on coboundaries from the total space, the initial count vanishes. -/
 public theorem count_eq_zero_of_trace_vanish
     {I : Type} {S : LayerFamily I} (h : S.Comparison)
-    (s : ParameterStage I) (o : LinearOrientation s.parameters) (hr : ∀ z : S.SolutionSpace s, z.p = 0 → z.reg)
+    (s : ParameterStage I) (o : LinearOrientation s.parameters) (hr : ∀ z : S.SolutionSpace s,
+      z.p = 0 → z.reg)
     (hvan : ∀ b : cochainComplex (S.SolutionSpace s),
       (cochainComplex (S.SolutionSpace s)).HasDegree (h.state s o).n b → IsCompact (supp b) →
       supp ((cochainComplex (S.SolutionSpace s)).d b) ⊆ {z | z.k = 0 ∧ z.reg} →
       ∀ hg, ((h.state s o).atlas 0 hg).trace
-        (cochainComplex.pull ⟨Subtype.val, continuous_subtype_val⟩ ((cochainComplex (S.SolutionSpace s)).d b)) = 0) :
+        (cochainComplex.pull ⟨Subtype.val, continuous_subtype_val⟩ ((cochainComplex
+          (S.SolutionSpace s)).d b)) = 0) :
     (S.layer 0).count = 0 := by
   let π : C(S.SolutionSpace s, s.parameters) := ⟨SolutionSpace.p, continuous_p⟩
   let M : Set (S.SolutionSpace s) := {z | z.k = 0 ∧ z.reg}
@@ -285,4 +288,4 @@ end Yamabe.Continuation.LayerFamily.Comparison
 
 end
 
-end OAI
+end ExoticFourSphere

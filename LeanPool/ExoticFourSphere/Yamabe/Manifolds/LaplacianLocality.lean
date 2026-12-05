@@ -10,11 +10,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.CovariantDerivative
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 
-namespace OAI
-
 /-!
 # Locality of Laplacian and divergence
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -34,7 +34,8 @@ variable {g' : Riemannian X} {A' : VectorConnection X V} {t : Set X}
 omit [FiniteDimensional ℝ E] in
 private theorem leviCivita_congr (hx : x ∈ s) (hg : g =ᶠ[𝓝[s] x] g') :
     g.leviCivitaWithin s x = g'.leviCivitaWithin s x := by
-  rw [Riemannian.leviCivitaWithin, Riemannian.leviCivitaWithin, Bundle.covariantDerivativeWithin_congr hx rfl hg, hg.eq_of_nhdsWithin hx]
+  rw [Riemannian.leviCivitaWithin, Riemannian.leviCivitaWithin,
+    Bundle.covariantDerivativeWithin_congr hx rfl hg, hg.eq_of_nhdsWithin hx]
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ E] in
 theorem Bundle.derivativeOneFormWithin_congr
@@ -144,10 +145,12 @@ theorem Bundle.covariantDivergenceWithin_mono (hs : UniqueDiffOnLeaves s) (hx : 
 omit [FiniteDimensional ℝ E] in
 theorem Bundle.hessianWithin_mono (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (st : s ⊆ t)
     (ht : UniqueDiffOnLeaves t)
-    (hP : P.RegularWithin 2 t x) (hg : g.SmoothMetricWithin 1 t x) (hA : P.SmoothConnectionWithin 1 A t x) (h : P.SmoothSectionWithin 2 v t x) :
+    (hP : P.RegularWithin 2 t x) (hg : g.SmoothMetricWithin 1 t x) (hA
+      : P.SmoothConnectionWithin 1 A t x) (h : P.SmoothSectionWithin 2 v t x) :
     P.hessianWithin g A v s x = P.hessianWithin g A v t x := by
   unfold Bundle.hessianWithin
-  rw [← Bundle.derivativeOneFormWithin_mono hs hx st hg (hA.covariantDerivativeWithin (st hx) ht hP h)]
+  rw [← Bundle.derivativeOneFormWithin_mono hs hx st hg (hA.covariantDerivativeWithin (st hx) ht
+    hP h)]
   refine Bundle.derivativeOneFormWithin_congr hx .rfl rfl ?_
   filter_upwards [eventually_mem_nhdsWithin,
     (h.eventually hP).filter_mono (nhdsWithin_mono x st)] with y hy hv
@@ -156,7 +159,8 @@ theorem Bundle.hessianWithin_mono (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (st
 omit [FiniteDimensional ℝ E] in
 theorem Bundle.laplacianWithin_mono (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (st : s ⊆ t)
     (ht : UniqueDiffOnLeaves t)
-    (hP : P.RegularWithin 2 t x) (hg : g.SmoothMetricWithin 1 t x) (hA : P.SmoothConnectionWithin 1 A t x) (h : P.SmoothSectionWithin 2 v t x) :
+    (hP : P.RegularWithin 2 t x) (hg : g.SmoothMetricWithin 1 t x) (hA
+      : P.SmoothConnectionWithin 1 A t x) (h : P.SmoothSectionWithin 2 v t x) :
     P.laplacianWithin g A v s x = P.laplacianWithin g A v t x :=
   congrArg (fun H => (g x).trace H) (Bundle.hessianWithin_mono hs hx st ht hP hg hA h)
 
@@ -234,7 +238,8 @@ theorem laplacianWithin_mono (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (st : s 
     (ht : UniqueDiffOnLeaves t)
     (hg : g.SmoothMetricWithin 1 t x) (hf : SmoothWithin 2 f t x) :
     laplacianWithin g f s x = laplacianWithin g f t x :=
-  Bundle.laplacianWithin_mono hs hx st ht Bundle.regularWithin_one hg (Bundle.smoothConnectionWithin_one_iff.mpr Bundle.smoothSectionWithin_zero) hf
+  Bundle.laplacianWithin_mono hs hx st ht Bundle.regularWithin_one hg
+    (Bundle.smoothConnectionWithin_one_iff.mpr Bundle.smoothSectionWithin_zero) hf
 
 omit [FiniteDimensional ℝ E] in
 theorem gradientWithin_congr (hx : x ∈ s) (hg : g x = g' x) (h : f =ᶠ[𝓝[s] x] f') :
@@ -251,4 +256,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

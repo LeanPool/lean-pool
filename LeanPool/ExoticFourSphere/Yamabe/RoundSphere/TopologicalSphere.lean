@@ -8,11 +8,14 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.FourSphere
 public import Mathlib.Analysis.Convex.Contractible
 
-namespace OAI
+/-!
+# Round Sphere: Topological Sphere
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-set_option autoImplicit false
 namespace Yamabe.RoundSphere
 
 /-- Homeomorphic to the four-sphere. -/
@@ -45,4 +48,4 @@ end Yamabe.RoundSphere
 
 end
 
-end OAI
+end ExoticFourSphere

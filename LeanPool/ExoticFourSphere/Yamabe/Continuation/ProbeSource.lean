@@ -8,7 +8,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Continuation.EvaluatedProbes
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.Configuration
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.NonlinearMaps
 
-namespace OAI
+/-!
+# Continuation: Probe Source
+-/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -16,7 +20,6 @@ noncomputable section
 namespace Yamabe.Continuation.ResolventProbe
 open Manifolds Monopole Gauge
 open scoped Yamabe.NormedInstances
-set_option autoImplicit false
 
 variable {X : Type} [TopologicalSpace X] [Space X] [Model X (Rn 4)]
 variable {P : Bundle X SO4}
@@ -48,7 +51,8 @@ theorem Source.mul_eval (σ : Source P) {a : X → ℝ} (ha : Smooth ⊤ a)
 
 /-- Source as perturbation on Sobolev configuration space. -/
 @[expose]
-def Source.configurationOperator (σ : Source P) (q : Equation X) (B : Bundle X SpinGaugeGroup) (m : ℕ)
+def Source.configurationOperator (σ : Source P) (q : Equation X) (B
+  : Bundle X SpinGaugeGroup) (m : ℕ)
     (x : ConfigurationSpace B (m+1)) : OutputSpace B m :=
   B.equationTarget.toSobolev m (σ.eval q B (configuration x))
 
@@ -58,4 +62,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

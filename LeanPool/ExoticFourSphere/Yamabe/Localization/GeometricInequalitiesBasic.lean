@@ -7,13 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.GeometricInequalities
 
-namespace OAI
-
 /-!
 # Monotonicity of the intrinsic hypotheses
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 
@@ -25,12 +23,14 @@ open scoped Yamabe.NormedInstances
 venues X E
 variable {b : HybridGeometry X} {ν C C' ε e e' : ℝ} {d r : X → ℝ}
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X] [RegularModel
     X ⊤] in
 theorem FullyCalibrated.strong (h : b.FullyCalibrated ν C ε e) : b.GeometricEstimates ν C ε e :=
     ⟨0, h.strong_zero⟩
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X] [RegularModel
     X ⊤] in
 theorem VanishingTransitionMarker.strong (h : b.VanishingTransitionMarker ν C ε e) :
     b.GeometricEstimates ν C ε e := by
@@ -47,7 +47,8 @@ theorem ControlledAt.mono {x : X} {d r : ℝ} (h : b.ControlledAt ν C x d r)
 
 section
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X] [RegularModel
     X ⊤]
 
 theorem CutoffControl.mono (h : b.CutoffControl ν C d r) (hC : C ≤ C') : b.CutoffControl ν C' d r :=
@@ -88,4 +89,4 @@ end Yamabe.Localization.HybridGeometry
 
 end
 
-end OAI
+end ExoticFourSphere

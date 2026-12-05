@@ -7,8 +7,6 @@ module
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
-namespace OAI
-
 /-!
 # Propagation on two slit product blocks
 
@@ -24,6 +22,9 @@ for the labels. A seam consists of a family of bridges. Each bridge is an interv
 side and endpoint comparisons between sides. One only needs the measure of the bridges after
 restriction and the energy bound in the direction along the bridge.
 -/
+
+namespace ExoticFourSphere
+
 @[expose] public section
 
 noncomputable section
@@ -88,4 +89,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

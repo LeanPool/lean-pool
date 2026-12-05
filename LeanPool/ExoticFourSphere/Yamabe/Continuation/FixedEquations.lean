@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Continuation.MatterSign
 import LeanPool.ExoticFourSphere.Yamabe.Continuation.MatterInvolution
 
-namespace OAI
+/-!
+# Continuation: Fixed Equations
+-/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Continuation.PerturbedEquations
@@ -26,10 +30,13 @@ variable [CompactSpace X] (B : Bundle X SpinGaugeGroup) [Fact (B.Regular ⊤)]
   (m : ℕ) [HighOrder m]
 include E
 
-omit [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [DimensionLEFour E]
-    [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤]
+omit [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [DimensionLEFour E]
+    [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X]
+      [RegularModel X ⊤]
     [CompactSpace X] [Fact (B.Regular ⊤)] E in
-theorem outSign_smooth : (B.equationTarget.hom B.equationTarget).SmoothSection ⊤ (fun _ => outSign) :=
+theorem outSign_smooth : (B.equationTarget.hom B.equationTarget).SmoothSection ⊤ (fun _ =>
+  outSign) :=
   CircleFixed.outSign_smooth B
 
 theorem gaugeCircle_apply (z : Circle) (x : X) :
@@ -85,4 +92,4 @@ end Yamabe.Continuation.PerturbedEquations
 
 end
 
-end OAI
+end ExoticFourSphere

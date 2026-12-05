@@ -14,9 +14,8 @@ The integral of the distance to the regular orbit detects a regular point under 
 localization hypotheses.
 -/
 
-namespace OAI
+namespace ExoticFourSphere
 
-set_option autoImplicit false
 
 @[expose] public noncomputable section
 
@@ -49,7 +48,8 @@ structure AuxiliaryHypotheses (o : Orientation X) (q : Equation X) (B : Bundle X
 
 def surplus (o : Orientation X) (B : Bundle X SpinGaugeGroup) (z : Configuration X)
     (o' : Orientation Y) (B' : Bundle Y SpinGaugeGroup) (z' : Configuration Y) (i : Node) : ℝ :=
-  o.integralForm univ (chernWeil B.adjointGaugeBundle z.A i) + o'.integralForm univ (chernWeil B'.adjointGaugeBundle z'.A i) + volumeTarget * target i
+  o.integralForm univ (chernWeil B.adjointGaugeBundle z.A i) + o'.integralForm univ (chernWeil
+    B'.adjointGaugeBundle z'.A i) + volumeTarget * target i
 
 def heatFlux (q : Equation X) (z : Configuration X) : ℝ :=
   ∫ x, q.heat z x ∂q.metric.volumeMeasure
@@ -73,12 +73,14 @@ structure EstimateConstants (A C L η : ℝ) : Prop where
       [TopologicalSpace X] [Space X] [Model X E] [MeasurableSpace X]
       [T2Space X] [SecondCountableTopology X] [BorelSpace X]
       [Unparameterized X] [RegularModel X ⊤] [CompactSpace X] [Boundaryless X]
-      {ε e t : ℝ} {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X} :
+      {ε e t : ℝ} {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B
+        : Bundle X SpinGaugeGroup} {z : Configuration X} :
       Energy.Small η ε e t →
       b.GeometricEstimates (HybridGeometry.torsionTolerance A) C ε e →
       EstimateHypotheses b o q B z A C t →
       charge o B.adjointGaugeBundle ≤ target →
-      (regularOrbitIntegral b q z ≤ ε ∨ (b.VanishingTransitionMarker (HybridGeometry.torsionTolerance A) C ε e ∧ Real.exp (-t) ≤ η * ε)) →
+      (regularOrbitIntegral b q z ≤ ε ∨ (b.VanishingTransitionMarker
+        (HybridGeometry.torsionTolerance A) C ε e ∧ Real.exp (-t) ≤ η * ε)) →
       EnergyBounds b q B z L ε ∧ FreePoint z ∧
       (chargeLattice (charge o B.adjointGaugeBundle) → charge o B.adjointGaugeBundle = target) ∧
       (b.FullyCalibrated (HybridGeometry.torsionTolerance A) C ε e →
@@ -93,7 +95,8 @@ structure EstimateConstants (A C L η : ℝ) : Prop where
       [TopologicalSpace Y] [Space Y] [Model Y F] [MeasurableSpace Y]
       [T2Space Y] [SecondCountableTopology Y] [BorelSpace Y]
       [Unparameterized Y] [RegularModel Y ⊤] [CompactSpace Y]
-      {ε e t : ℝ} {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X}
+      {ε e t : ℝ} {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B
+        : Bundle X SpinGaugeGroup} {z : Configuration X}
       {o' : Orientation Y} {q' : Equation Y} {B' : Bundle Y SpinGaugeGroup} {z' : Configuration Y} :
       Energy.Small η ε e t →
       b.GeometricEstimates (HybridGeometry.torsionTolerance A) C ε e →
@@ -110,4 +113,4 @@ end Yamabe.Localization.Energy
 
 end
 
-end OAI
+end ExoticFourSphere

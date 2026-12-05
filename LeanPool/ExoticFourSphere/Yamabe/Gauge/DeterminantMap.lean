@@ -10,13 +10,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Gauge.Conjugation
 import LeanPool.ExoticFourSphere.Yamabe.Fredholm.ColumnStabilization
 import LeanPool.ExoticFourSphere.Yamabe.Fredholm.DeterminantTransport
 
-namespace OAI
-
 /-!
 # Auxiliary quasi-map lemmas
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public noncomputable section
 
@@ -125,7 +123,8 @@ omit [CompleteSpace G] [CompleteSpace X] [CompleteSpace Y] [CompleteSpace G'] [C
     [CompleteSpace Y'] in
 private theorem Augments.viaRow_lift
     (h : P.Augments Q a b P.leftInverse Q.leftInverse s t) (o : P.Orientation) :
-    DetOrientation.map (P.augment P.leftInverse) (Q.augment Q.leftInverse) s t (P.viaRow P.leftInverse o) =
+    DetOrientation.map (P.augment P.leftInverse) (Q.augment Q.leftInverse) s t (P.viaRow
+      P.leftInverse o) =
       Q.viaRow Q.leftInverse (P.quasiTransport Q a b o) := by
   have k := h.toIntertwines.augments_horizontalProjection h.src h.tgt h.left h.right
   rw [DetOrientation.map_congr' h.square_augment k.square_augment, quasiTransport]
@@ -154,20 +153,23 @@ theorem quasiTransport_id (hp : P.Free) (o : P.Orientation) :
 omit [CompleteSpace X] [CompleteSpace Y] [CompleteSpace X'] [CompleteSpace Y'] in
 private theorem QuasiIso.canon
     (h : P.QuasiIso Q a b) (hp : P.Free) (hq : Q.Free) :
-    P.Augments Q a b P.leftInverse Q.leftInverse ((Q.horizontalProjection Q.leftInverse).comp a) (auxZero G G' b) :=
+    P.Augments Q a b P.leftInverse Q.leftInverse ((Q.horizontalProjection Q.leftInverse).comp a)
+      (auxZero G G' b) :=
   h.toIntertwines.augments_horizontalProjection hp hq hp.lift hq.lift
 
 omit [CompleteSpace X] [CompleteSpace Y] [CompleteSpace X'] [CompleteSpace Y'] in
 private theorem QuasiIso.cq
     (h : P.QuasiIso Q a b) (hp : P.Free) (hq : Q.Free) :
-    (P.augment P.leftInverse).IsQuasiIso (Q.augment Q.leftInverse) ((Q.horizontalProjection Q.leftInverse).comp a) (auxZero G G' b) :=
+    (P.augment P.leftInverse).IsQuasiIso (Q.augment Q.leftInverse) ((Q.horizontalProjection
+      Q.leftInverse).comp a) (auxZero G G' b) :=
   (h.canon hp hq).quasi_iff.mpr h
 
 omit [CompleteSpace X] [CompleteSpace Y] [CompleteSpace X'] [CompleteSpace Y'] [CompleteSpace X'']
     [CompleteSpace Y''] in
 theorem QuasiIso.quasiTransport_trans (h : P.QuasiIso Q a b) (k : Q.QuasiIso R a' b')
     (hp : P.Free) (hq : Q.Free) (hr : R.Free) (o : P.Orientation) :
-    Q.quasiTransport R a' b' (P.quasiTransport Q a b o) = P.quasiTransport R (a'.comp a) (b'.comp b) o := by
+    Q.quasiTransport R a' b' (P.quasiTransport Q a b o) = P.quasiTransport R (a'.comp a)
+      (b'.comp b) o := by
   apply (R.viaRow R.leftInverse).injective
   rw [← ((h.canon hp hq).trans (k.canon hq hr)).viaRow_lift,
     DetOrientation.map_comp (h.cq hp hq) (k.cq hq hr),
@@ -207,11 +209,14 @@ private theorem Free.shear_augments (hp : P.Free) {E : X →L[ℝ] G}
 omit [CompleteSpace X] [CompleteSpace Y] [CompleteSpace X'] [CompleteSpace Y'] in
 private theorem Augments.reduce
     (h : P.Augments Q a b B C s t) (hq : P.QuasiIso Q a b) (o : P.Orientation)
-    (src : DetOrientation.map (P.augment P.leftInverse) (P.augment B) (P.shear P.leftInverse B) (.id ..)
+    (src : DetOrientation.map (P.augment P.leftInverse) (P.augment B) (P.shear P.leftInverse B)
+      (.id ..)
       (P.viaRow P.leftInverse o) = P.viaRow B o)
-    (tgt : ∀ o', DetOrientation.map (Q.augment C) (Q.augment Q.leftInverse) (Q.shear C Q.leftInverse) (.id ..)
+    (tgt : ∀ o', DetOrientation.map (Q.augment C) (Q.augment Q.leftInverse) (Q.shear C
+      Q.leftInverse) (.id ..)
       (Q.viaRow C o') = Q.viaRow Q.leftInverse o') :
-    DetOrientation.map (P.augment B) (Q.augment C) s t (P.viaRow B o) = Q.viaRow C (P.quasiTransport Q a b o) := by
+    DetOrientation.map (P.augment B) (Q.augment C) s t (P.viaRow B o)
+      = Q.viaRow C (P.quasiTransport Q a b o) := by
   have l := h.src.shear_augments h.src.lift h.left
   have r := h.tgt.shear_augments h.right h.tgt.lift
   have w := ((l.trans h).trans r).viaRow_lift o
@@ -266,7 +271,8 @@ end lim
 
 theorem Augments.quasiTransport_viaRow (h : P.Augments Q a b B C s t) (hq : P.QuasiIso Q a b)
     (o : P.Orientation) :
-    DetOrientation.map (P.augment B) (Q.augment C) s t (P.viaRow B o) = Q.viaRow C (P.quasiTransport Q a b o) := by
+    DetOrientation.map (P.augment B) (Q.augment C) s t (P.viaRow B o)
+      = Q.viaRow C (P.quasiTransport Q a b o) := by
   exact h.reduce hq o
     (h.src.viaRow_left h.src.lift h.left o)
     (h.tgt.viaRow_left h.right h.tgt.lift)
@@ -298,8 +304,10 @@ theorem QuasiIso.pairOrientationLimit_quasiTransport (h : P.QuasiIso Q a b) (hp 
     (hP : PairOrientationLimit l Ps os P o) (hQ : Tendsto Qs l (𝓝 Q))
     (ha : Tendsto A l (𝓝 a)) (hb : Tendsto U l (𝓝 b))
     (he : ∀ᶠ i in l, (Ps i).Free ∧ (Qs i).Free ∧ (Ps i).QuasiIso (Qs i) (A i) (U i)) :
-    PairOrientationLimit l Qs (fun i => (Ps i).quasiTransport (Qs i) (A i) (U i) (os i)) Q (P.quasiTransport Q a b o) := by
-  rw [pairOrientationLimit_iff_determinantLimit_via hQ hq.fredholm (he.mono fun _ w => w.2.1.fredholm)
+    PairOrientationLimit l Qs (fun i => (Ps i).quasiTransport (Qs i) (A i) (U i) (os i)) Q
+      (P.quasiTransport Q a b o) := by
+  rw [pairOrientationLimit_iff_determinantLimit_via hQ hq.fredholm (he.mono fun _ w =>
+    w.2.1.fredholm)
     (hq.continuousAt_lift.tendsto.comp hQ) hq.lift.adm
     (he.mono fun _ w => w.2.1.lift.adm)]
   have t := DeterminantLimit.map (PairOrientationLimit.via_lift hP hp) (hq.ta hQ)
@@ -312,4 +320,4 @@ end Yamabe.Gauge.OperatorPair
 
 end
 
-end OAI
+end ExoticFourSphere

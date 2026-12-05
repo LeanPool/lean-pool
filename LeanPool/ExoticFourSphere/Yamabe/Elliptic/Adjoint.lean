@@ -20,14 +20,13 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.LaplacianRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SectionTests
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Density.MetricMeasure
 
-namespace OAI
-
 /-!
 # Existence of formal adjoints
 
 Proof outline.
 -/
 
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -110,7 +109,8 @@ private theorem descend {x : X} (r : (X → V) → ℝ)
     simp only [Finset.sum_apply, Pi.smul_apply', e, ← map_smul, ← map_sum]
     exact (congrArg (P.frame x y) (b.sum_repr _)).trans ((P.frame x y).apply_symm_apply _)
   have hf i : SmoothAt 1 (f i) x := hu.smoothAt.clm (c i)
-  have he i : P.SmoothSectionAt 1 (e i) x := Bundle.smoothSectionWithin_frame_apply smoothWithin_const
+  have he i : P.SmoothSectionAt 1 (e i) x := Bundle.smoothSectionWithin_frame_apply
+    smoothWithin_const
   have hsumm (s) : P.SmoothSectionAt 1 (∑ i ∈ s, f i • e i) x ∧
       r (∑ i ∈ s, f i • e i) = ∑ i ∈ s, r (e i) * f i x := by
     induction s using Finset.induction_on with
@@ -149,7 +149,8 @@ private structure RegularOperator (g : Riemannian X) (P : VectorBundle X V) (Q :
 omit [FiniteDimensional ℝ V] in
 private theorem realize (P : VectorBundle X V) (x : X) (v : V) :
     ∃ u, P.SmoothSectionAt ⊤ u x ∧ u x = v :=
-  ⟨fun y => P.frame x y ((P.frame x x).symm v), Bundle.smoothSectionWithin_frame_apply smoothWithin_const,
+  ⟨fun y => P.frame x y ((P.frame x x).symm v), Bundle.smoothSectionWithin_frame_apply
+    smoothWithin_const,
     (P.frame x x).apply_symm_apply _⟩
 
 namespace RegularOperator
@@ -281,7 +282,8 @@ private theorem smooth (hv : Q.SmoothSectionAt ⊤ v x) :
   have hr : SmoothAt ⊤ (residual g k D σ u v) x := by
     apply (sa_gram S.hk (S.op.smooth hu) hv).sub
     have hf := flux_regular S.op S.hP S.hQ S.hk hu hv
-    exact Bundle.SmoothSectionWithin.divergence (n := ⊤) uniqueDiffOnLeaves_univ (Set.mem_univ _) (S.hg x) hf
+    exact Bundle.SmoothSectionWithin.divergence (n := ⊤) uniqueDiffOnLeaves_univ (Set.mem_univ
+      _) (S.hg x) hf
   apply hr.congr_of_eventuallyEq
   filter_upwards [hu.eventually (S.hP x), hv.eventually (S.hQ x)] with y huy hvy
   rw [← S.pairing (huy.of_le le_top) (hvy.of_le le_top)]
@@ -404,13 +406,15 @@ variable [MeasurableSpace X] [BorelSpace X]
 
 section Dot
 
-omit [FiniteDimensional ℝ E] [RegularModel X ⊤] [FiniteDimensional ℝ V] [Unparameterized X] [T2Space X]
+omit [FiniteDimensional ℝ E] [RegularModel X ⊤] [FiniteDimensional ℝ V] [Unparameterized X]
+  [T2Space X]
     [SecondCountableTopology X] [CompactSpace X] [BorelSpace X] in
 public theorem l2Pairing_comm (g : Riemannian X) (hh : P.SmoothFiberMetric ⊤ h) (u v : X → V) :
     l2Pairing g h u v = l2Pairing g h v u :=
   integral_congr_ae (Eventually.of_forall fun x => (hh.isGram x).symm _ _)
 
-omit [Unparameterized X] [T2Space X] [SecondCountableTopology X] [CompactSpace X] [MeasurableSpace X]
+omit [Unparameterized X] [T2Space X] [SecondCountableTopology X] [CompactSpace X]
+  [MeasurableSpace X]
     [BorelSpace X] [FiniteDimensional ℝ V] in
 private theorem continuous_gram (hh : P.SmoothFiberMetric ⊤ h)
     {u v : X → V} (hu : P.SmoothSection 0 u) (hv : P.SmoothSection 0 v) :
@@ -530,9 +534,9 @@ public theorem l2Pairing_eq [Boundaryless X] :
 end Yamabe.Elliptic.IntegrationByParts
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Formal adjoints and integration by parts for first-order operators
@@ -540,7 +544,6 @@ namespace OAI
 
 public section
 
-set_option autoImplicit false
 
 namespace Yamabe.Elliptic
 
@@ -569,7 +572,8 @@ theorem FirstOrder.eval_flux (hP : P.Regular ⊤) (hQ : Q.Regular ⊤) (k : X �
 
 omit [FiniteDimensional ℝ W] in
 theorem FirstOrder.flux_regular (hP : P.Regular ⊤) (hQ : Q.Regular ⊤) (hk : Q.SmoothFiberMetric ⊤ k)
-    {n : ℕ∞} {u : X → V} {v : X → W} {x : X} (hu : P.SmoothSectionAt n u x) (hv : Q.SmoothSectionAt n v x) :
+    {n : ℕ∞} {u : X → V} {v : X → W} {x : X} (hu : P.SmoothSectionAt n u x) (hv
+      : Q.SmoothSectionAt n v x) :
     (tangentBundle X).SmoothSectionAt n (flux k σ u v) x :=
   IntegrationByParts.flux_regular hd hP hQ hk hu hv
 
@@ -628,7 +632,8 @@ variable [MeasurableSpace X] [BorelSpace X]
 
 section Dot
 
-omit [FiniteDimensional ℝ E] [RegularModel X ⊤] [FiniteDimensional ℝ V] [Unparameterized X] [T2Space X]
+omit [FiniteDimensional ℝ E] [RegularModel X ⊤] [FiniteDimensional ℝ V] [Unparameterized X]
+  [T2Space X]
     [SecondCountableTopology X] [CompactSpace X] [BorelSpace X] in
 theorem l2Pairing_comm (g : Riemannian X) (hh : P.SmoothFiberMetric ⊤ h) (u v : X → V) :
     l2Pairing g h u v = l2Pairing g h v u :=
@@ -692,4 +697,4 @@ end Yamabe.Elliptic
 
 end
 
-end OAI
+end ExoticFourSphere

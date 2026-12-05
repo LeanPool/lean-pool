@@ -8,23 +8,22 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.Relabeling
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.ComposeSurgeries
 
-namespace OAI
+/-! Sums of families. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Sums of families. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
 variable {I J X : Type} {k h : I → ℕ} {s t : J → ℕ}
 
 abbrev sumIndex (k : I → ℕ) (s : J → ℕ) := Sum.elim k s
-infixr:64 " ✣ " => sumIndex
+infixr:64 " ⊕ᵢ " => sumIndex
 
 def splitSigma {I J : Type} (P : I ⊕ J → Type) [∀ i, TopologicalSpace (P i)] :
     (Σ i, P i) ≃ₜ
@@ -47,15 +46,16 @@ def splitSigma {I J : Type} (P : I ⊕ J → Type) [∀ i, TopologicalSpace (P i
            continuous_sigma fun _ => continuous_sigmaMk⟩
 
 abbrev splitRegions (k h : I → ℕ) (s t : J → ℕ) :
-    attachingRegions (k ✣ s) (h ✣ t) ≃ₜ attachingRegions k h ⊕ attachingRegions s t := splitSigma (fun z =>
-      attachingRegion (euclidean ((k ✣ s) z)) (euclidean ((h ✣ t) z)))
+    attachingRegions (k ⊕ᵢ s) (h ⊕ᵢ t) ≃ₜ attachingRegions k h ⊕ attachingRegions s t :=
+      splitSigma (fun z =>
+      attachingRegion (euclidean ((k ⊕ᵢ s) z)) (euclidean ((h ⊕ᵢ t) z)))
 
 abbrev splitBlocks (k h : I → ℕ) (s t : J → ℕ) :
-    handleBlocks (k ✣ s) (h ✣ t) ≃ₜ handleBlocks k h ⊕ handleBlocks s t := splitSigma (fun z =>
-      handleBlock (euclidean ((k ✣ s) z)) (euclidean ((h ✣ t) z)))
+    handleBlocks (k ⊕ᵢ s) (h ⊕ᵢ t) ≃ₜ handleBlocks k h ⊕ handleBlocks s t := splitSigma (fun z =>
+      handleBlock (euclidean ((k ⊕ᵢ s) z)) (euclidean ((h ⊕ᵢ t) z)))
 
-def sumAttachingMaps (f : AttachingMaps k h X) (z : AttachingMaps s t X) : AttachingMaps (k ✣ s)
-    (h ✣ t) X
+def sumAttachingMaps (f : AttachingMaps k h X) (z : AttachingMaps s t X) : AttachingMaps (k ⊕ᵢ s)
+    (h ⊕ᵢ t) X
   | .inl i => f i
   | .inr j => z j
 
@@ -64,11 +64,14 @@ variable (f : AttachingMaps k h X) (z : AttachingMaps s t X)
 @[simp] lemma sumAttachingMaps_inl (i) : sumAttachingMaps f z (.inl i) = f i := rfl
 @[simp] lemma sumAttachingMaps_inr (i) : sumAttachingMaps f z (.inr i) = z i := rfl
 
-@[simp] lemma coreImages_sumAttachingMaps : coreImages (sumAttachingMaps f z) = coreImages f ∪ coreImages z := by
+@[simp] lemma coreImages_sumAttachingMaps : coreImages (sumAttachingMaps f z)
+  = coreImages f ∪ coreImages z := by
   simp only [coreImages, iUnion_sum]; rfl
 
-@[simp] lemma openExterior_sumAttachingMaps : openExterior (sumAttachingMaps f z) = openExterior f ∩ openExterior z := by simp [openExterior]
-@[simp] lemma closedExterior_sumAttachingMaps : closedExterior (sumAttachingMaps f z) = closedExterior f ∩ closedExterior z := by
+@[simp] lemma openExterior_sumAttachingMaps : openExterior (sumAttachingMaps f z)
+  = openExterior f ∩ openExterior z := by simp [openExterior]
+@[simp] lemma closedExterior_sumAttachingMaps : closedExterior (sumAttachingMaps f z)
+  = closedExterior f ∩ closedExterior z := by
   simp only [closedExterior, iUnion_sum, compl_union]; rfl
 
 lemma splitSigma_marks : attachingMap (sumAttachingMaps f z) =
@@ -79,7 +82,8 @@ def DisjointAttachments : Prop := ∀ x y, attachingMap f x ≠ attachingMap z y
 
 variable {f z}
 
-lemma DisjointAttachments.symm (e : DisjointAttachments f z) : DisjointAttachments z f := fun _ _ => (e _ _).symm
+lemma DisjointAttachments.symm (e : DisjointAttachments f z) : DisjointAttachments z f :=
+  fun _ _ => (e _ _).symm
 
 lemma DisjointAttachments.disj (e : DisjointAttachments f z) : Disjoint (range (attachingMap f))
     (range (attachingMap z)) := by
@@ -102,10 +106,12 @@ variable [TopologicalSpace X] [SmoothRetract X]
 
 lemma DisjointAttachments.sum_injection (e : DisjointAttachments f z)
     (a : AdmissibleAttachingMaps f) (b : AdmissibleAttachingMaps z) :
-    ContinuousInjection (Sum.elim (attachingMap f) (attachingMap z)) := a.continuousInjection.elim b.continuousInjection e
+    ContinuousInjection (Sum.elim (attachingMap f) (attachingMap z)) :=
+      a.continuousInjection.elim b.continuousInjection e
 
 lemma AdmissibleAttachingMaps.sumAttachingMaps_iff :
-    AdmissibleAttachingMaps (sumAttachingMaps f z) ↔ AdmissibleAttachingMaps f ∧ AdmissibleAttachingMaps z ∧ DisjointAttachments f z := by
+    AdmissibleAttachingMaps (sumAttachingMaps f z) ↔ AdmissibleAttachingMaps f ∧
+      AdmissibleAttachingMaps z ∧ DisjointAttachments f z := by
   constructor
   · intro a
     have d := a.injective
@@ -135,4 +141,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

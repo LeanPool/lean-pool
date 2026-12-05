@@ -12,11 +12,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerFrameBasic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.SolderRotations
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 
-namespace OAI
-
 /-! Realizing presentations by bundle frames. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Monopole.TwistedAlmostKahler
@@ -30,7 +28,8 @@ variable {X E : Type} [TopologicalSpace X] [Space X] [Model X E]
 variable {P : Bundle X SO4}
 
 section Static
-variable {o : Orientation X} {g : Riemannian X} {a : X → TwistedAlmostKahler E} {e : Solder X E4} {α : Form X ℝ 1}
+variable {o : Orientation X} {g : Riemannian X} {a : X → TwistedAlmostKahler E} {e
+  : Solder X E4} {α : Form X ℝ 1}
     {θ : Solder X E4}
 
 omit [FiniteDimensional ℝ E] [RegularModel X ⊤] in
@@ -88,4 +87,4 @@ theorem FramePresentation.frame (h : FramePresentation o (fun t => (θ t).metric
 end Yamabe.Monopole.TwistedAlmostKahler
 
 end
-end OAI
+end ExoticFourSphere

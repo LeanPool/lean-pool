@@ -11,8 +11,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CalibrationFamilies
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockPointAreaProduct
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
-namespace OAI
-
 /-!
 # Geometry along the thick part of an open seam
 
@@ -26,6 +24,8 @@ and tiny weighted torsion.
 Here is the interface common to either side of a seam.
 -/
 
+namespace ExoticFourSphere
+
 @[expose] public section
 
 noncomputable section
@@ -34,9 +34,13 @@ namespace Yamabe.Surgery.ProductGeometry.CollarSystem
 
 open Manifolds Filter Topology
 
+/-- Abbreviation for `Collar Pants`. -/
 abbrev Face := Collar Pants
+/-- Abbreviation for `Cyl × Cyl`. -/
 abbrev Pair := Cyl × Cyl
+/-- Abbreviation for `Face → SignedCalibration (TangentFiber Face)`. -/
 abbrev Sewn := Face → SignedCalibration (TangentFiber Face)
+/-- Abbreviation for `ℝ → Sewn`. -/
 abbrev Panels := ℝ → Sewn
 
 /-- Exact model overlapping block interior. -/
@@ -79,4 +83,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

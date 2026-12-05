@@ -7,16 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.Connectivity
 
-namespace OAI
+/-! Closing a disk up in an exterior. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Closing a disk up in an exterior. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -29,7 +28,8 @@ lemma close_disk_in_exterior {n : ℕ} {v : euclidean n → X}
     ∃ f : unitEuclideanSphere (n+1) → X, Continuous f ∧
       (∀ z, f (stereographicCap (splitLastAxis n) 1 z) = v z.val) ∧
       MapsTo f (openCap (splitLastAxis n) 1)ᶜ U := by
-  have c := h.comp_continuous (ContinuousInjection.subtype _).continuous (fun z : unitEuclideanDisk n => z.prop)
+  have c := h.comp_continuous (ContinuousInjection.subtype _).continuous (fun z
+    : unitEuclideanDisk n => z.prop)
   let k : unitEuclideanSphere n → U := fun x => ⟨_, d x⟩
   obtain ⟨a, i, j⟩ := w k ((c.comp (continuousInjection_sphereToDisk _).continuous).subtype_mk d)
   obtain ⟨f, m, p, q⟩ := (stereographicCap_compactPushout (splitLastAxis n) zero_lt_one).paste c
@@ -47,7 +47,8 @@ lemma path_sphereExtensionProperty (d : IsPathConnected U) : SphereExtensionProp
   have h := isPathConnected_iff_pathConnectedSpace.mp d
   let a := fun i => (PathConnectedSpace.somePath (f i) y)
   exact HasDiskExtension.edges (homotopicOn_of_unitInterval (a := fun z => a z.2 z.1)
-    (((show Continuous (fun i => (a i).toContinuousMap) from continuous_of_discreteTopology).comp continuous_snd).eval continuous_fst)
+    (((show Continuous (fun i => (a i).toContinuousMap) from
+      continuous_of_discreteTopology).comp continuous_snd).eval continuous_fst)
     (fun i => (a i).source) (fun i => (a i).target)) (HasDiskExtension.const y)
 
 variable [SmoothRetract X]
@@ -85,4 +86,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

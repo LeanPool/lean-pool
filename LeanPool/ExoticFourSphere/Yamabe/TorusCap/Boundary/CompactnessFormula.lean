@@ -19,9 +19,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Trace
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Wedge
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 
-namespace OAI
-
 /-! # The cylinder formula -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.TorusCap.Boundary.Compactness.FourierAnalysis
@@ -29,7 +29,6 @@ namespace Yamabe.TorusCap.Boundary.Compactness.FourierAnalysis
 open Manifolds Monopole Collar
 open scoped Yamabe.NormedInstances
 
-set_option autoImplicit false
 
 /-! ## Flat computation of the first-order curvature term -/
 
@@ -84,7 +83,8 @@ theorem plus_dr_hex (ht : tangentBundle (ℝ × Tor3) = 1)
     (A : ℝ × Tor3 → (Tan4) →L[ℝ] V) {s : Set (ℝ × Tor3)} {x : ℝ × Tor3}
     (hx : UniqueDiffWithinLeaf s x) (j : Fin 3) :
     let D i j := diffWithin A s x (Hexagonal.col i) (Hexagonal.col j)
-    DualityComponents.plusVia (Hexagonal.frame x) (exteriorDerivativeWithin (fun y => Alternating.of1 (A y)) s x) j =
+    DualityComponents.plusVia (Hexagonal.frame x) (exteriorDerivativeWithin (fun y =>
+      Alternating.of1 (A y)) s x) j =
       D 0 j.succ + ∑ i : Fin 3,
         ((if j = i + 2 then D i.succ (i + 1).succ else 0) -
           (if j = i + 1 then D i.succ (i + 2).succ else 0) -
@@ -93,10 +93,12 @@ theorem plus_dr_hex (ht : tangentBundle (ℝ × Tor3) = 1)
   rw [DualityComponents.plusVia_apply]
   refine plus_symbol D _ ?_ j
   intro i j
-  have he : (Hexagonal.frame x).inverse ∘ ![E4.basis i, E4.basis j] = ![Hexagonal.col i, Hexagonal.col j] := by
+  have he : (Hexagonal.frame x).inverse ∘ ![E4.basis i, E4.basis j] = ![Hexagonal.col i,
+    Hexagonal.col j] := by
     funext k
     fin_cases k <;> simp [col_hex]
-  change exteriorDerivativeWithin _ s x ((Hexagonal.frame x).inverse ∘ ![E4.basis i, E4.basis j]) = _
+  change exteriorDerivativeWithin _ s x ((Hexagonal.frame x).inverse ∘ ![E4.basis i,
+    E4.basis j]) = _
   rw [he]
   exact drW_of1_flat ht A hx _ _
 
@@ -143,9 +145,11 @@ variable {s : Set Cyl} {z : Configuration Cyl} {x : Cyl}
 /-- Curvature split into first order and quadratic. -/
 theorem split_curvature :
     (cylinderEquation.operatorWithin 1 z s x).1 =
-      DualityComponents.plusVia (Hexagonal.frame x) (exteriorDerivativeWithin (fun y => Alternating.of1 (z.A y)) s x) +
+      DualityComponents.plusVia (Hexagonal.frame x) (exteriorDerivativeWithin (fun y =>
+        Alternating.of1 (z.A y)) s x) +
       curvature (z x) (z x) := by
-  change DualityComponents.plusVia (Hexagonal.frame x) ((1 : Bundle Cyl SpinGaugeGroup).adjointGaugeBundle.curvatureWithin _ _ _) -
+  change DualityComponents.plusVia (Hexagonal.frame x) ((1 : Bundle Cyl
+    SpinGaugeGroup).adjointGaugeBundle.curvatureWithin _ _ _) -
     Spinor.moment (z x).2 = _
   rw [Bundle.adjointGaugeBundle_one, Bundle.one_curvatureWithin, map_add, add_sub_assoc]
   rfl
@@ -156,7 +160,8 @@ theorem split_dirac :
       Dirac.contract Spinor.cliff (Hexagonal.frame x) (diffWithin z.v s x) +
       dirac (z x) (z x) := by
   change cylinderEquation.diracWithin 1 z.A z.v s x = _
-  rw [Equation.diracWithin, Dirac.operatorWithin, Bundle.push_one, Bundle.one_covariantDerivativeWithin, map_add]
+  rw [Equation.diracWithin, Dirac.operatorWithin, Bundle.push_one,
+    Bundle.one_covariantDerivativeWithin, map_add]
   rfl
 
 /-! ## The first-order term -/
@@ -172,12 +177,15 @@ theorem diffWithin_pack (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) :
   pack.comp_fderivWithin (f := z ∘ inverseCoord x) (hs.uniqueDiffWithinLeaf hx)
 
 theorem first_curvature (hs : UniqueDiffOnLeaves s) (hz : SmoothOn 1 z s) (hx : x ∈ s) (i : Fin 3) :
-    DualityComponents.plusVia (Hexagonal.frame x) (exteriorDerivativeWithin (fun y => Alternating.of1 (z.A y)) s x) i =
+    DualityComponents.plusVia (Hexagonal.frame x) (exteriorDerivativeWithin (fun y =>
+      Alternating.of1 (z.A y)) s x) i =
       (firstW (pack ∘ z) s x).connection i := by
   have hd : diffWithin z.A s x = fst ℝ _ _ ∘L diffWithin z s x :=
     diffWithin_fst hx hs (hz x hx)
-  rw [plus_dr_hex (tangentBundle_flat Cyl) _ (hs.uniqueDiffWithinLeaf hx), firstW, diffWithin_pack hs hx]
-  simp [Hexagonal.col_zero, Hexagonal.col_succ, hd, Finset.sum_apply, TangentialFiber.a_sym, Pi.single_apply]
+  rw [plus_dr_hex (tangentBundle_flat Cyl) _ (hs.uniqueDiffWithinLeaf hx), firstW,
+    diffWithin_pack hs hx]
+  simp [Hexagonal.col_zero, Hexagonal.col_succ, hd, Finset.sum_apply, TangentialFiber.a_sym,
+    Pi.single_apply]
 
 theorem first_dirac (hs : UniqueDiffOnLeaves s) (hz : SmoothOn 1 z s) (hx : x ∈ s) :
     Dirac.contract Spinor.cliff (Hexagonal.frame x) (diffWithin z.v s x) =
@@ -185,7 +193,8 @@ theorem first_dirac (hs : UniqueDiffOnLeaves s) (hz : SmoothOn 1 z s) (hx : x �
   have hd : diffWithin z.v s x = snd ℝ _ _ ∘L diffWithin z s x :=
     diffWithin_snd hx hs (hz x hx)
   rw [Dirac.contract_apply, cntr_sum, Fin.sum_univ_succ, hd, firstW, diffWithin_pack hs hx]
-  simp only [ContinuousLinearMap.comp_apply, col_hex, Hexagonal.col_zero, Hexagonal.col_succ, Spinor.cliff_zero]
+  simp only [ContinuousLinearMap.comp_apply, col_hex, Hexagonal.col_zero, Hexagonal.col_succ,
+    Spinor.cliff_zero]
   simp
 
 /-- Formula for the operator. -/
@@ -216,7 +225,8 @@ theorem first_line (hs : UniqueDiffOnLeaves s) (hz : SmoothOn 1 z s) (hdz : Smoo
     rfl
   simp only [firstW, diffWithin_pack hs hx, hd, ContinuousLinearMap.comp_apply,
     add_apply, smul_apply, map_add, map_smul,
-    BoundaryFiber.tan_add, BoundaryFiber.tan_smul, Finset.sum_add_distrib, smul_add, Finset.smul_sum]
+    BoundaryFiber.tan_add, BoundaryFiber.tan_smul, Finset.sum_add_distrib, smul_add,
+      Finset.smul_sum]
   abel
 
 theorem hasDeriv_formula (u v : BoundaryFiber) (a b : TangentialFiber) :
@@ -227,7 +237,8 @@ theorem hasDeriv_formula (u v : BoundaryFiber) (a b : TangentialFiber) :
   apply HasDerivAt.add
 
   · simpa using ((hasDerivAt_id' (0:ℝ)).smul_const b).const_add a
-  · simpa only [Function.comp_def, zero_smul, add_zero, add_comm (quadraticTerm v u) (quadraticTerm u v)] using
+  · simpa only [Function.comp_def, zero_smul, add_zero, add_comm (quadraticTerm v u)
+    (quadraticTerm u v)] using
       (quadraticTerm.hasFDerivAt.comp_hasDerivAt 0 h).clm_apply h
 
 public theorem formula : ∃ Q, Formula Q := by
@@ -255,13 +266,12 @@ public theorem formula : ∃ Q, Formula Q := by
 end Yamabe.TorusCap.Boundary.Compactness.FourierAnalysis
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap.Boundary.Compactness
 open scoped Yamabe.NormedInstances
-set_option autoImplicit false
 
 /-- On a Hex cylinder, the ordinary monopole operator is the constant
 coefficient first-order operator `firstW` plus a quadratic with constant
@@ -271,4 +281,4 @@ public theorem formula : ∃ Q, Formula Q :=
 
 end Yamabe.TorusCap.Boundary.Compactness
 
-end OAI
+end ExoticFourSphere

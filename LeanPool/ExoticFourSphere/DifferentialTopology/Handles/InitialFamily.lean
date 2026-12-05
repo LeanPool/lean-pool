@@ -9,13 +9,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.SheetJuncti
 
 /-! Finite families of distinct regular points with disjoint meridian supports. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -77,7 +76,8 @@ lemma exists_distinct_representatives {I X : Type}[Nonempty X] {P : I → Set X}
    · exact (show v j = y from update_self ..) ▸ ⟨t, (not_or.mp m).1⟩
    exact g p ▸ d _ p
 
-lemma RegularSheetGerm.infinite {P : Set complexTwoSpace} (a : RegularSheetGerm W P) (m : P.Nonempty) : P.Infinite := fun e =>
+lemma RegularSheetGerm.infinite {P : Set complexTwoSpace} (a : RegularSheetGerm W P) (m
+  : P.Nonempty) : P.Infinite := fun e =>
    let ⟨_, i⟩ := m
    let ⟨_, h, t⟩ := (a.frequently_outside_finite e i).exists
    t h
@@ -88,7 +88,8 @@ variable {I : Type} {G : TowerFamily I V}
 lemma CapCondition.supports_of_distinct_representatives (w : CapCondition G W)
    (h : SupportConditions V W S)
    (g :∀ {J : Type}[Finite J],∀ i : J → I,∃ z : J → complexTwoSpace,
-       Injective z ∧ (∀ j, z j ∈ (G (i j)).collar.interiorSupport) ∧ HasDisjointSupports V W S (range z)) :
+       Injective z ∧ (∀ j, z j ∈ (G (i j)).collar.interiorSupport) ∧
+         HasDisjointSupports V W S (range z)) :
     HasFiniteDisjointSupports V W S (Handles.regularLocus W) := by
  apply w.regularLocus_hasFiniteDisjointSupports h
  intro F k l
@@ -98,7 +99,8 @@ lemma CapCondition.supports_of_distinct_representatives (w : CapCondition G W)
  let X (j : F) : Set complexTwoSpace := (G (i j)).collar.interiorSupport
  have m (j : F) : RegularSheetGerm W (X j) := ⟨w.collar_subset_regularLocus _, w.area _⟩
  have e := finite_range z
- obtain ⟨q, kq, p⟩ := exists_distinct_representatives (s := univ) finite_univ (fun j _ => (m j).infinite ⟨_, r j⟩)
+ obtain ⟨q, kq, p⟩ := exists_distinct_representatives (s := univ) finite_univ (fun j _ =>
+   (m j).infinite ⟨_, r j⟩)
     (e.union k)
 
  have qd :∀ j, q j ∈ X j := fun j => (p j trivial).1
@@ -114,7 +116,8 @@ lemma CapCondition.supports_of_distinct_representatives (w : CapCondition G W)
    rw[image_univ, union_empty]; exact b
  have y : (Subtype.val : F → complexTwoSpace) '' univ ∪ ∅= F := by simp
  rw[←y]
- exact HasDisjointSupports.image_union (P := X) h finite_univ (fun j _ => ⟨(m j).1, (G _).collar.connected, qd j, r j⟩)
+ exact HasDisjointSupports.image_union (P := X) h finite_univ (fun j _ => ⟨(m j).1,
+   (G _).collar.connected, qd j, r j⟩)
     kq Subtype.val_injective.injOn (disjoint_left.mpr (by
       rintro _ ⟨x, _, rfl⟩ ⟨y, _, e⟩; exact (not_or.mp (qn _)).2 (e ▸ y.property)))
     finite_empty (disjoint_empty _) (disjoint_empty _) f
@@ -145,4 +148,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

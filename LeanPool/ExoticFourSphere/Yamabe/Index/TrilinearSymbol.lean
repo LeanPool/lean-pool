@@ -10,9 +10,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Index.SymbolData
 public import LeanPool.ExoticFourSphere.Yamabe.Dirac.Matter
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleLinearEquiv
 
-namespace OAI
-
 /-! Trilinear summand and its inclusion and projection. -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 
@@ -61,13 +61,12 @@ end TrilinearSummand
 end Yamabe.Index
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Restriction of the matter symbol to the trilinear summand. -/
 
-set_option autoImplicit false
 
 noncomputable section
 namespace Yamabe.Index
@@ -79,7 +78,8 @@ namespace TrilinearSummand
 open ContinuousLinearMap
 
 private def cut : (Spinor →L[ℝ] Spinor) →L[ℝ] TrilinearSummand →L[ℝ] TrilinearSummand :=
-  (compL ℝ TrilinearSummand Spinor TrilinearSummand pr) ∘L ((compL ℝ TrilinearSummand Spinor Spinor).flip incl)
+  (compL ℝ TrilinearSummand Spinor TrilinearSummand pr) ∘L ((compL ℝ TrilinearSummand Spinor
+    Spinor).flip incl)
 
 private def respects (f : Spinor →L[ℝ] Spinor) : Prop :=
   ∀ x, Spinor.tri (f x) = f (Spinor.tri x)
@@ -211,4 +211,4 @@ end Yamabe.Index
 
 end
 
-end OAI
+end ExoticFourSphere

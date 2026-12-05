@@ -5,6 +5,7 @@ Authors: OpenAI
 -/
 module
 
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.SectorEstimates.Block
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.Geometry
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricLabels
@@ -15,11 +16,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.FormsCalibrationBoun
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.LabelLemmas
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.CollarTopology
 
-namespace OAI
-
 /-!
 # From toric high torsion to rectangular witnesses
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -89,7 +90,8 @@ private lemma safe_rectangle {S R D x w y : ℝ} {s : Sector} {b : Bool}
 end Safety
 
 section Cost
-variable {C S R ε δ : ℝ} {f : ToricCorner.Sector → ℝ → ToricCorner.Vec → ToricCorner.MetricCoefficients}
+variable {C S R ε δ : ℝ} {f : ToricCorner.Sector → ℝ → ToricCorner.Vec →
+  ToricCorner.MetricCoefficients}
   (ht : ToricCorner.SectorConditions C S R ε δ f)
 
 /-! ## Metric in both coordinate orders -/
@@ -131,7 +133,8 @@ include ht in
 private lemma metric_swap (D : ℝ) {t : ToricCorner.Sector} (hv : t.Valid)
     {p : CornerCoord} (hq : p.InQuadrant) (v v' : ToricCorner.CornerTangent) :
     (ToricCorner.signedCalibration (f t D) (ToricCorner.momentum p)).metric v v' =
-      (ToricCorner.signedCalibration (f t.swap D) (ToricCorner.momentum p.swap)).metric v.swap v'.swap := by
+      (ToricCorner.signedCalibration (f t.swap D) (ToricCorner.momentum p.swap)).metric v.swap
+        v'.swap := by
   rw [signedCalibration_swap ht D hv hq]
   rfl
 
@@ -139,10 +142,12 @@ include ht in
 private lemma plot_metric {g : Riemannian BlockPoint} {r D : ℝ} (hr : r ≤ Klein.width)
     (s : Sector)
     (hg : ∀ p ∈ CornerCoord.box r, CornerCoord.InQuadrant p →
-      Riemannian.pull (BlockPoint.sectorMap s) g p = (ToricCorner.signedCalibration (f s.toricLabel D) (ToricCorner.momentum p)).metric)
+      Riemannian.pull (BlockPoint.sectorMap s) g p = (ToricCorner.signedCalibration (f
+        s.toricLabel D) (ToricCorner.momentum p)).metric)
     (b : Bool) {p : CornerCoord} (hp : p ∈ CornerCoord.box r)
     (hq : p.InQuadrant) :
-    Riemannian.pull (plot (s,b)) g p = (ToricCorner.signedCalibration (f (label s b) D) (ToricCorner.momentum p)).metric := by
+    Riemannian.pull (plot (s,b)) g p = (ToricCorner.signedCalibration (f (label s b) D)
+      (ToricCorner.momentum p)).metric := by
   cases b
   · exact hg _ hp hq
   refine ContinuousLinearMap.ext (fun v ↦ ContinuousLinearMap.ext fun v' ↦ ?_)
@@ -200,7 +205,8 @@ private lemma of_bad {r D : ℝ} {g : Riemannian BlockPoint}
     (hw : 2 * ToricCorner.thin R 0.9 < r)
     (s : Sector)
     (hg : ∀ p ∈ CornerCoord.box r, CornerCoord.InQuadrant p →
-      Riemannian.pull (BlockPoint.sectorMap s) g p = (ToricCorner.signedCalibration (f s.toricLabel D) (ToricCorner.momentum p)).metric)
+      Riemannian.pull (BlockPoint.sectorMap s) g p = (ToricCorner.signedCalibration (f
+        s.toricLabel D) (ToricCorner.momentum p)).metric)
     (b : Bool) (p : CornerCoord)
     (hb : ToricCorner.BadZone C S R D (label s b) (f (label s b) D) (ToricCorner.momentum p)) :
     SectorBounds (4*C) S R D g (plot (s,b) p) := by
@@ -231,7 +237,8 @@ public theorem of_toric {C S R ε δ η r D : ℝ}
     (hη : 20000 * ε ≤ η)
     (s : Sector)
     (hg : ∀ p ∈ CornerCoord.box r, CornerCoord.InQuadrant p →
-      Riemannian.pull (BlockPoint.sectorMap s) g p = (ToricCorner.signedCalibration (f s.toricLabel D) (ToricCorner.momentum p)).metric)
+      Riemannian.pull (BlockPoint.sectorMap s) g p = (ToricCorner.signedCalibration (f
+        s.toricLabel D) (ToricCorner.momentum p)).metric)
     {p : CornerCoord}
     (_hbox : p ∈ CornerCoord.box r)
     (hq : p.InQuadrant) :
@@ -239,7 +246,8 @@ public theorem of_toric {C S R ε δ η r D : ℝ}
     SectorBounds (4*C) S R D g (BlockPoint.sectorMap s p) := by
   rcases ht.classify D (p := ToricCorner.momentum p) s.valid_toricLabel hq.1 hq.2 with h|h|h
   · left
-    apply (ToricCorner.signedCalibration_tau_norm (ht.point D s.valid_toricLabel hq.1 hq.2).good).trans
+    apply (ToricCorner.signedCalibration_tau_norm (ht.point D s.valid_toricLabel hq.1
+      hq.2).good).trans
     linarith [h.1,h.2]
   · exact .inr (of_bad ht hC hr hw s hg false p h)
   · rw [mom_swap] at h
@@ -248,4 +256,4 @@ public theorem of_toric {C S R ε δ η r D : ℝ}
 end Yamabe.Surgery.SectorEstimates
 
 end
-end OAI
+end ExoticFourSphere

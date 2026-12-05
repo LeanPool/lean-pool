@@ -12,11 +12,11 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Analysis.Calculus.FDeriv.Pow
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 
-namespace OAI
-
 /-!
 # Computing vector-valued derivatives
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -37,18 +37,21 @@ variable {X D : Type*} [TopologicalSpace X] [Space X] [Model X D]
 
 lemma diffWithin_eq_apply {f : X → E} {L : D →L[ℝ] E}
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
-    (h : HasFDerivWithinAt (fun z => f (inverseCoord x z)) L (leafTargetOn x s) (coord x x)) (v : D) :
+    (h : HasFDerivWithinAt (fun z => f (inverseCoord x z)) L (leafTargetOn x s) (coord x x)) (v
+      : D) :
     diffWithin f s x v = L v :=
   congrArg (fun L : D →L[ℝ] E => L v) (diffWithin_eq (hs.uniqueDiffWithinLeaf hx) h)
 
 variable [RegularModel X 1]
 
 lemma SmoothWithin.deriv_inverseCoord {f : X → E} (hf : SmoothWithin 1 f s x) :
-    HasFDerivWithinAt (fun z => f (inverseCoord x z)) (diffWithin f s x) (leafTargetOn x s) (coord x x) :=
+    HasFDerivWithinAt (fun z => f (inverseCoord x z)) (diffWithin f s x) (leafTargetOn x s)
+      (coord x x) :=
   hf.hasFDerivWithinAt_inChart
 
 lemma diffWithin_post_apply {f : X → E} {g : E → F} {L : E →L[ℝ] F}
-    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hf : SmoothWithin 1 f s x) (h : HasFDerivAt g L (f x)) (v : D) :
+    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hf : SmoothWithin 1 f s x) (h
+      : HasFDerivAt g L (f x)) (v : D) :
     diffWithin (fun y => g (f y)) s x v = L (diffWithin f s x v) := by
   have h' : HasFDerivAt g L (f (inverseCoord x (coord x x))) := by
     rwa [inverseCoord_coord_self]
@@ -74,7 +77,8 @@ lemma diffWithin_clm_apply {f : X → E}
 
 @[dy]
 lemma diffWithin_clm_apply_apply {f : X → E →L[ℝ] F} {g : X → E}
-    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hf : SmoothWithin 1 f s x) (hg : SmoothWithin 1 g s x) (v : D) :
+    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hf : SmoothWithin 1 f s x) (hg
+      : SmoothWithin 1 g s x) (v : D) :
     diffWithin (fun y => f y (g y)) s x v =
       f x (diffWithin g s x v) + diffWithin f s x v (g x) :=
   diffWithin_bilinear_apply hx hs hf hg (.id ℝ (E →L[ℝ] F)) v
@@ -88,14 +92,16 @@ lemma diffWithin_clm_apply_const_apply {f : X → E →L[ℝ] F}
 @[dy 900]
 lemma diffWithin_addCont_apply {A : Type*} [FunLike A E F]
     [AddMonoidHomClass A E F] [ContinuousMapClass A E F]
-    {f : X → E} (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hf : SmoothWithin 1 f s x) (a : A) (v : D) :
+    {f : X → E} (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hf : SmoothWithin 1 f s x) (a : A) (v
+      : D) :
     diffWithin (fun y => a (f y)) s x v = a (diffWithin f s x v) :=
   diffWithin_clm_apply hx hs hf
-    ((AddMonoidHomClass.toAddMonoidHom a).toRealLinearMap (map_continuous a)) v
+    ((AddMonoidHom.ofClass a).toRealLinearMap (map_continuous a)) v
 
 @[dy]
 lemma diffWithin_clm_comp_apply {f : X → F →L[ℝ] G} {g : X → E →L[ℝ] F}
-    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hf : SmoothWithin 1 f s x) (hg : SmoothWithin 1 g s x) (v : D) :
+    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hf : SmoothWithin 1 f s x) (hg
+      : SmoothWithin 1 g s x) (v : D) :
     diffWithin (fun y => (f y).comp (g y)) s x v =
       (f x).comp (diffWithin g s x v) + (diffWithin f s x v).comp (g x) :=
   diffWithin_bilinear_apply hx hs hf hg (.compL ℝ E F G) v
@@ -121,13 +127,15 @@ variable {f g : X → E}
 lemma diffWithin_add_apply (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hf : SmoothWithin 1 f s x) (hg : SmoothWithin 1 g s x) (v : D) :
     diffWithin (fun y => f y + g y) s x v = diffWithin f s x v + diffWithin g s x v :=
-  diffWithin_eq_apply (f := fun y => f y + g y) hx hs (hf.deriv_inverseCoord.add hg.deriv_inverseCoord) v
+  diffWithin_eq_apply (f := fun y => f y + g y) hx hs (hf.deriv_inverseCoord.add
+    hg.deriv_inverseCoord) v
 
 @[dy]
 lemma diffWithin_sub_apply (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hf : SmoothWithin 1 f s x) (hg : SmoothWithin 1 g s x) (v : D) :
     diffWithin (fun y => f y - g y) s x v = diffWithin f s x v - diffWithin g s x v :=
-  diffWithin_eq_apply (f := fun y => f y - g y) hx hs (hf.deriv_inverseCoord.sub hg.deriv_inverseCoord) v
+  diffWithin_eq_apply (f := fun y => f y - g y) hx hs (hf.deriv_inverseCoord.sub
+    hg.deriv_inverseCoord) v
 
 omit [RegularModel X 1]
 
@@ -226,7 +234,8 @@ lemma diffWithin_const_smul_apply {R : Type*} [DistribSMul R E]
 
 @[dy]
 lemma diffWithin_pow_apply {A : Type*} [NormedCommRing A] [NormedAlgebra ℝ A]
-    {f : X → A} (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hf : SmoothWithin 1 f s x) (n : ℕ) (v : D) :
+    {f : X → A} (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hf : SmoothWithin 1 f s x) (n : ℕ) (v
+      : D) :
     diffWithin (fun y => f y ^ n) s x v =
       (n : A) * f x ^ (n-1) * diffWithin f s x v := by
   rw [← nsmul_eq_mul]
@@ -270,4 +279,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

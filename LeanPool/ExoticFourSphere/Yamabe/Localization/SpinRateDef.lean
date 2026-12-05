@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerValidDef
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.InducedOrientation
 
-namespace OAI
-
 /-!
 # Tiny spin rate in a periodic annulus coframe
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -47,4 +47,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

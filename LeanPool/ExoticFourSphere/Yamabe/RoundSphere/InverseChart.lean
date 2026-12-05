@@ -9,9 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.RoundSphere.ConformalFactor
 public import LeanPool.ExoticFourSphere.Yamabe.Round.Metric
 import Mathlib.Tactic.Module
 
-namespace OAI
-
 /-! A rescaled inverse chart on Mathlib's sphere. -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -118,4 +118,4 @@ end Yamabe.RoundSphere.InverseChart
 
 end
 
-end OAI
+end ExoticFourSphere

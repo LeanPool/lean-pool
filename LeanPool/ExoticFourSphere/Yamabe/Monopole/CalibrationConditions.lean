@@ -15,15 +15,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorLift
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeAd
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.DualityRepresentations
 
-namespace OAI
-
 /-!
 # Calibration specification
 
 This is the finite-dimensional algebraic input to the defect identity.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.Monopole.Calibration
@@ -59,12 +57,14 @@ structure CalibrationConditions (k : Coefficients) : Prop where
   smooth_tau : ContDiff ℝ ∞ k.adjustedPotential
   smooth_theta : ContDiff ℝ ∞ k.auxiliaryForm
   prescription_gaugeLift (t h : ℝ) (g : CoveringGaugeGroup) (v : Spinor) :
-    k.prescription t h (Spinor.gaugeLift g v) = DualityComponents.mapG (CoveringGaugeGroup.ad g) (k.prescription t h v)
+    k.prescription t h (Spinor.gaugeLift g v) = DualityComponents.mapG (CoveringGaugeGroup.ad g)
+      (k.prescription t h v)
   prescription_phase (t h : ℝ) (z : Circle) (v : Spinor) :
     k.prescription t h ((z : ℂ) • v) = DualityComponents.spin (Sp1.diag z) (k.prescription t h v)
   prescription_j (t h : ℝ) (v : Spinor) :
     k.prescription t h (Spinor.j v) = DualityComponents.spin Sp1.j (k.prescription t h v)
-  phi_gaugeLift (g : CoveringGaugeGroup) (v : Spinor) : k.potentialCorrection (Spinor.gaugeLift g v) = k.potentialCorrection v
+  phi_gaugeLift (g : CoveringGaugeGroup) (v : Spinor) : k.potentialCorrection (Spinor.gaugeLift
+    g v) = k.potentialCorrection v
   phi_phase (z : Circle) (v : Spinor) :
     k.potentialCorrection ((z : ℂ) • v) = (z : ℂ)^2 * k.potentialCorrection v
   phi_j (v : Spinor) : k.potentialCorrection (Spinor.j v) = conj (k.potentialCorrection v)
@@ -72,21 +72,25 @@ structure CalibrationConditions (k : Coefficients) : Prop where
     k.adjustedPotential (Spinor.gaugeLift g v) (Spinor.gaugeLift g u) = k.adjustedPotential v u
   tau_phase (z : Circle) (v u : Spinor) :
     k.adjustedPotential ((z : ℂ) • v) ((z : ℂ) • u) = (z : ℂ)^2 * k.adjustedPotential v u
-  tau_j (v u : Spinor) : k.adjustedPotential (Spinor.j v) (Spinor.j u) = conj (k.adjustedPotential v u)
+  tau_j (v u : Spinor) : k.adjustedPotential (Spinor.j v) (Spinor.j u)
+    = conj (k.adjustedPotential v u)
   theta_gaugeLift (g : CoveringGaugeGroup) (v u : Spinor) :
     k.auxiliaryForm (Spinor.gaugeLift g v) (Spinor.gaugeLift g u) = k.auxiliaryForm v u
   theta_phase (z : Circle) (v u : Spinor) :
     k.auxiliaryForm ((z : ℂ) • v) ((z : ℂ) • u) = k.auxiliaryForm v u
   theta_j (v u : Spinor) : k.auxiliaryForm (Spinor.j v) (Spinor.j u) = -k.auxiliaryForm v u
-  prescription_reg (t h : ℝ) : k.prescription t h regularOrbit.v = DualityComponents.single 0 regularOrbit.grade
+  prescription_reg (t h : ℝ) : k.prescription t h regularOrbit.v
+    = DualityComponents.single 0 regularOrbit.grade
   two_le_low : 2 ≤ k.lowerThreshold
   one_le_high (L : ℝ) : 1 ≤ k.estimateConstant L
   norm_prescription {h L : ℝ} (hl : k.lowerThreshold ≤ h) (hu : h ≤ L) (t : ℝ) (v : Spinor) :
     ‖k.prescription t h v‖ ≤ k.estimateConstant L * (1 + ‖v‖^2)
   quartic {h L : ℝ} (hl : k.lowerThreshold ≤ h) (hu : h ≤ L) (t : ℝ) (v : Spinor) :
-    (k.estimateConstant L)⁻¹ * ‖v‖^4 - k.estimateConstant L ≤ ⟪k.prescription t h v, Spinor.moment v⟫
+    (k.estimateConstant L)⁻¹ * ‖v‖^4 - k.estimateConstant L ≤ ⟪k.prescription t h v,
+      Spinor.moment v⟫
   defect {h L : ℝ} (hl : k.lowerThreshold ≤ h) (hu : h ≤ L)
-      (t : ℝ) (N : WedgeCoefficients) (v : Spinor) (w : Fin 4 → Spinor) (F : DualityComponents GaugeAlgebra)
+      (t : ℝ) (N : WedgeCoefficients) (v : Spinor) (w : Fin 4 → Spinor) (F
+        : DualityComponents GaugeAlgebra)
       {err : ℝ} (he : ErrorBounds (k.estimateConstant L) t h N v err) :
     (k.estimateConstant L)⁻¹ * (v.distCalibratedOrbits^2 + ∑ i, ‖w i‖^2) ≤
       1 + k.source h N v w F - ‖DualityComponents.partB F‖^2 + ‖F - k.prescription t h v‖^2 + err
@@ -108,4 +112,4 @@ end Yamabe.Monopole.Calibration
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,8 +7,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Rn.Coordinates
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Connection
 
-namespace OAI
-
 /-!
 # Local gauge-covariant jets
 
@@ -17,7 +15,7 @@ These jets are taken using coordinate vector fields (flat connection on
 the base), while gauge-covariant in the fibers.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -103,4 +101,4 @@ end Yamabe.Uhlenbeck.RadialGauge
 
 end
 
-end OAI
+end ExoticFourSphere

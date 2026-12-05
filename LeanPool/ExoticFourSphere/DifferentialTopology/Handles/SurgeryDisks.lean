@@ -7,14 +7,13 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.DiskCollars
 
-namespace OAI
+/-! Two-disk plugs for surgery. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Two-disk plugs for surgery. -/
-
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -46,7 +45,8 @@ lemma continuousInjection_attachingEdge : ContinuousInjection
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [InnerProductSpace ℝ F] [FiniteDimensional ℝ
     F] in
 lemma continuousInjection_beltEdge : ContinuousInjection (beltEdge (E := E) (F := F)) :=
-  (ContinuousInjection.of_homeomorph (Homeomorph.prodComm _ _)).join continuousInjection_attachingEdge
+  (ContinuousInjection.of_homeomorph (Homeomorph.prodComm _ _)).join
+    continuousInjection_attachingEdge
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [InnerProductSpace ℝ F] [FiniteDimensional ℝ
     F] in
 lemma continuousInjection_attachingFace : ContinuousInjection
@@ -55,7 +55,8 @@ lemma continuousInjection_attachingFace : ContinuousInjection
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [InnerProductSpace ℝ F] [FiniteDimensional ℝ
     F] in
 lemma continuousInjection_beltFace : ContinuousInjection (beltFace (E := E) (F := F)) :=
-  continuousInjection_attachingFace.join (ContinuousInjection.of_homeomorph (Homeomorph.prodComm _ _))
+  continuousInjection_attachingFace.join (ContinuousInjection.of_homeomorph (Homeomorph.prodComm
+    _ _))
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [InnerProductSpace ℝ F] [FiniteDimensional ℝ
     F] in
@@ -95,7 +96,8 @@ lemma continuousInjection_halfBlock : ContinuousInjection (halfBlock (E := E) (F
 omit [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] in
 lemma compactPushout_plug :
     CompactPushout (cylinderSlice (attachingRegion E F) 1) attachingFace faceCollar halfBlock := by
-  refine ⟨⟨continuousInjection_slab, continuousInjection_halfBlock,?_⟩, cylinderSlice_continuousInjection _ _, continuousInjection_attachingFace,?_⟩
+  refine ⟨⟨continuousInjection_slab, continuousInjection_halfBlock,?_⟩,
+    cylinderSlice_continuousInjection _ _, continuousInjection_attachingFace,?_⟩
   · rintro ⟨⟨x, y⟩, t⟩ ⟨a, b⟩
     constructor
     · intro h
@@ -135,7 +137,8 @@ lemma boundaryGluing_blocks :
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
 lemma compactPushout_reverse :
-    CompactPushout (cylinderSlice (attachingRegion F E) 1) beltFace faceCollar (halfBlock ∘ Prod.swap) :=
+    CompactPushout (cylinderSlice (attachingRegion F E) 1) beltFace faceCollar (halfBlock ∘
+      Prod.swap) :=
   (compactPushout_plug (E := F) (F := E)).iso (.refl _) (.prodComm _ _) (.refl _)
     (fun _ => rfl) (fun _ => rfl)
 
@@ -143,7 +146,8 @@ lemma boundaryGluing_reverse :
     BoundaryGluing (attachingEdge (E := E) (F := F)) beltEdge
       (halfBlock ∘ Prod.swap ∘ attachingFace) (faceCollar ∘ cylinderSlice _ 0)
       (faceCollar ∘ Prod.map beltEdge unitInterval.symm) :=
-  boundaryGluing_blocks.swap.iso (.refl _) (.refl _) (.prodComm _ _) (a' := attachingEdge) (b' := beltEdge)
+  boundaryGluing_blocks.swap.iso (.refl _) (.refl _) (.prodComm _ _) (a' := attachingEdge) (b'
+    := beltEdge)
     (fun _ => rfl) (fun _ => rfl)
 end DifferentialTopology.Handles
 
@@ -151,4 +155,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

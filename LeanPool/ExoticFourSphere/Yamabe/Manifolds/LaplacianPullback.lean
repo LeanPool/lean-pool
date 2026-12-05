@@ -15,11 +15,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothWithin.TangentMap
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.LeviCivita
 
-namespace OAI
-
 /-!
 # Naturality of Laplacian and divergence
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -51,7 +51,8 @@ omit [FiniteDimensional ℝ V] in
 theorem Bundle.derivativeOneFormWithin_pull
     (hP : P.RegularWithin 1 t (f x))
     {α : Z → F →L[ℝ] V} (hα : ((tangentBundle Z).hom P).SmoothSectionWithin 1 α t (f x)) (u v : E) :
-    (P.pull f).derivativeOneFormWithin g (Connection.pullWithin f s A) (Connection.pullWithin f s α) s x u v =
+    (P.pull f).derivativeOneFormWithin g (Connection.pullWithin f s A) (Connection.pullWithin f
+      s α) s x u v =
       P.derivativeOneFormWithin g' A α t (f x) (diffWithin f s x u) (diffWithin f s x v) := by
   have he : g =ᶠ[𝓝[s] x] g'.pullWithin f s := hi.mono fun _ hy => hy.pull_eq.symm
   rw [Bundle.derivativeOneFormWithin_congr hx he rfl .rfl]
@@ -60,13 +61,16 @@ theorem Bundle.derivativeOneFormWithin_pull
   have hf1 := hf.of_le (show (1 : ℕ∞) ≤ 2 by decide)
   have hdf := hf.smoothSectionWithin_diffWithin (m := 1) (by decide) hx hs
   have htX : (tangentBundle X).RegularWithin 1 s x := (regular_tangentBundle X x).regularWithin
-  have htZ : (tangentBundle Z).RegularWithin 1 t (f x) := (regular_tangentBundle Z (f x)).regularWithin
+  have htZ : (tangentBundle Z).RegularWithin 1 t (f x) := (regular_tangentBundle Z (f
+    x)).regularWithin
   unfold Bundle.derivativeOneFormWithin
   change ((tangentBundle X).hom (P.pull f)).covariantDerivativeWithin _
     (fun x => (α ∘ f) x ∘L diffWithin f s x) s x u v = _
-  rw [Bundle.covariantDerivativeWithin_comp hx hs htX.self (htZ.pull' hf1 hm).self (hP.pull' hf1 hm).self
+  rw [Bundle.covariantDerivativeWithin_comp hx hs htX.self (htZ.pull' hf1 hm).self (hP.pull' hf1
+    hm).self
     (hα.pull' hf1 hm) hdf _ (Connection.pullWithin f s (g'.leviCivitaWithin t)), hd, hom_pull,
-    ← VectorConnection.pullWithin_hom, Bundle.covariantDerivativeWithin_pullWithin' hx hs ht hf1 hm hα]
+    ← VectorConnection.pullWithin_hom, Bundle.covariantDerivativeWithin_pullWithin' hx hs ht hf1
+      hm hα]
   simp only [zero_apply, ContinuousLinearMap.comp_zero, add_zero]
   rfl
 
@@ -74,7 +78,8 @@ omit [FiniteDimensional ℝ V] in
 theorem Bundle.covariantDivergenceWithin_pull
     (hP : P.RegularWithin 1 t (f x))
     {α : Z → F →L[ℝ] V} (hα : ((tangentBundle Z).hom P).SmoothSectionWithin 1 α t (f x)) :
-    (P.pull f).covariantDivergenceWithin g (Connection.pullWithin f s A) (Connection.pullWithin f s α) s x =
+    (P.pull f).covariantDivergenceWithin g (Connection.pullWithin f s A) (Connection.pullWithin
+      f s α) s x =
       P.covariantDivergenceWithin g' A α t (f x) := by
   have hi' := hi.self_of_nhdsWithin hx
   exact (hi'.trace_map (hi'.isGram_of_target hg'.isGram)
@@ -110,7 +115,8 @@ theorem Bundle.laplacianWithin_pull
 
 theorem covariantDivergenceWithin_pull
     {α : Z → F →L[ℝ] ℝ} (hα : (tangentBundle Z).dual.SmoothSectionWithin 1 α t (f x)) :
-    covariantDivergenceWithin g (Connection.pullWithin f s α) s x = covariantDivergenceWithin g' α t (f x) := by
+    covariantDivergenceWithin g (Connection.pullWithin f s α) s x
+      = covariantDivergenceWithin g' α t (f x) := by
   simpa only [Connection.pullWithin_zero, Bundle.pull_one] using
     Bundle.covariantDivergenceWithin_pull (A := 0) hs hx ht hf hm hg' hi Bundle.regularWithin_one hα
 
@@ -119,7 +125,8 @@ theorem laplacianWithin_pull
     laplacianWithin g (v ∘ f) s x = laplacianWithin g' v t (f x) := by
   simpa only [Connection.pullWithin_zero, Bundle.pull_one] using
     Bundle.laplacianWithin_pull (A := 0) hs hx ht hf hm hg' hi Bundle.regularWithin_one
-      (Bundle.smoothConnectionWithin_one_iff.mpr Bundle.smoothSectionWithin_zero) (Bundle.smoothSectionWithin_one.mpr hv)
+      (Bundle.smoothConnectionWithin_one_iff.mpr Bundle.smoothSectionWithin_zero)
+        (Bundle.smoothSectionWithin_one.mpr hv)
 
 theorem divergenceWithin_pull
     (hg : g.SmoothMetricWithin 1 s x)
@@ -145,4 +152,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

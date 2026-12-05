@@ -10,14 +10,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.SublevelBou
 
 /-! Exterior charts for sublevel sets obtained by removing the interior of a cap. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -48,9 +47,11 @@ variable [CompactSpace X]
 lemma PuncturedSublevel.double :
     Nonempty (Double h.puncture.collar (levelSet (quadraticLift f) b)) := by
  have v := level_is_double h.morsePresentation.cont b
- have : CompactSpace (Handles.sublevelSet f b) := isCompact_iff_compactSpace.mp (exists_sublevel_chart h.morsePresentation.cont b)
+ have : CompactSpace (Handles.sublevelSet f b) := isCompact_iff_compactSpace.mp
+   (exists_sublevel_chart h.morsePresentation.cont b)
  let p := Homeomorph.setCongr h.exterior_eq
- refine ⟨⟨upperGraph f b ∘ p, Handles.lowerGraph f b ∘ p, v.leftInjection.isClosedEmbedding.comp p.isClosedEmbedding,
+ refine ⟨⟨upperGraph f b ∘ p, Handles.lowerGraph f b ∘ p, v.leftInjection.isClosedEmbedding.comp
+   p.isClosedEmbedding,
     v.rightInjection.isClosedEmbedding.comp p.isClosedEmbedding,?_,?_⟩⟩
  · intro x y
    rw [comp_apply, comp_apply, v.intersection, h.puncture.collar_boundary, h.boundarySphere_eq]
@@ -87,7 +88,8 @@ lemma PuncturedSublevel.wall {p : X} (q : c 0 = p) {J : Set X} (away : Disjoint 
  simp [d, y]
 
 /-- Existence of auxiliary disks satisfying the smooth sublevel conditions. -/
-def admissibleAuxiliaryDisks := ∀ {X : Type} [TopologicalSpace X] [SmoothRetract X] [CompactSpace X],
+def admissibleAuxiliaryDisks := ∀ {X : Type} [TopologicalSpace X] [SmoothRetract X]
+  [CompactSpace X],
     TwoConnected X → ∀ {f : X → ℝ} {a b : ℝ} {c : euclidean 4 → X}, PuncturedSublevel f a b c →
     Nonempty (↥(levelSet (quadraticLift f) b) ≃ₜ unitEuclideanSphere 5)
 
@@ -97,4 +99,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

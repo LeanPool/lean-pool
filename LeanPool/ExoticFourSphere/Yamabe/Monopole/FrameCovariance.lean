@@ -14,9 +14,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.OperatorNaturality
 
-namespace OAI
+/-!
+# Monopole: Frame Covariance
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 @[expose] public noncomputable section
 namespace Yamabe.Monopole.Defect.PointwiseIdentity
@@ -26,14 +29,16 @@ open Complex (I)
 
 variable {X : Type} [TopologicalSpace X] [Space X]
   {E : Type} [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E]
-variable {q : Equation X} {z : Configuration X} {B : Bundle X SpinGaugeGroup} {g : X → SpinGaugeGroup}
+variable {q : Equation X} {z : Configuration X} {B : Bundle X SpinGaugeGroup} {g : X →
+  SpinGaugeGroup}
 variable [FiniteDimensional ℝ E] [RegularModel X ⊤]
 variable {x : X} {a : X → TwistedAlmostKahler E} {α : Form X ℝ 1}
 
 lemma fq_pot (hB : B.Regular ⊤) (hq : q.RegularBackground B.rotationBundle)
     (hg : B.SmoothFrameAt ⊤ g x)
     (hp : TwistedAlmostKahler.Presents q.solderForm.orient q.metric a (fq B g q).solderForm α x)
-    (he : q.rotationConnection x = TwistedAlmostKahler.conn B.rotationBundle q.solderForm a x) (p : E) :
+    (he : q.rotationConnection x = TwistedAlmostKahler.conn B.rotationBundle q.solderForm a x)
+      (p : E) :
     ((fq B g q).rotationConnection x p).1 = halfSpin ((α x).to1 p) := by
   rw [fq_theta] at hp
   rw [fq_alpha, Bundle.potential, Bundle.potentialWithin_congr_right he, halfSpin, ← neg_div]
@@ -52,4 +57,4 @@ end Yamabe.Monopole.Defect.PointwiseIdentity
 
 end
 
-end OAI
+end ExoticFourSphere

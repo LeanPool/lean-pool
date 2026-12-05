@@ -8,13 +8,13 @@ module
 public import Mathlib.Analysis.Quaternion
 public import Mathlib.Analysis.Complex.Circle
 
-namespace OAI
-
 /-!
 # Unit quaternions and their Lie algebra
 
 Concrete coordinate convention Z,X,Y ←→ i,k,j.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -37,8 +37,10 @@ instance : InnerProductSpace ℝ ImaginaryQuaternion :=
 instance : FiniteDimensional ℝ ImaginaryQuaternion :=
   inferInstanceAs (FiniteDimensional ℝ (EuclideanSpace ℝ (Fin 3)))
 
+/-- Vec defined by `LinearIsometryEquiv.refl ℝ _`. -/
 def vec : ImaginaryQuaternion ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3) := LinearIsometryEquiv.refl ℝ _
 
+/-- Sends `i` to `vec u i`. -/
 @[coe] def coord (u : ImaginaryQuaternion) : Fin 3 → ℝ := fun i => vec u i
 
 instance : CoeFun ImaginaryQuaternion (fun _ ↦ Fin 3 → ℝ) :=
@@ -67,15 +69,18 @@ def proj (i : Fin 3) : ImaginaryQuaternion →L[ℝ] ℝ :=
 @[simp] theorem sum_apply {ι : Type*} (s : Finset ι) (f : ι → ImaginaryQuaternion) :
     (∑ j ∈ s, f j) i = ∑ j ∈ s, f j i := map_sum (proj i) _ _
 
+/-- Of fun defined by `vec.symm (WithLp.toLp 2 f)`. -/
 def ofFun (f : Fin 3 → ℝ) : ImaginaryQuaternion := vec.symm (WithLp.toLp 2 f)
 @[simp] theorem ofFun_apply (f : Fin 3 → ℝ) : ofFun f i = f i := rfl
 
+/-- Constructor defined by `ofFun ![z, x, y]`. -/
 def mk (z x y : ℝ) : ImaginaryQuaternion := ofFun ![z, x, y]
 @[simp] theorem mk_apply (z x y : ℝ) : mk z x y i = ![z, x, y] i := rfl
 
 @[simp] theorem mk_eta : mk (u 0) (u 1) (u 2) = u := by
   ext i; fin_cases i <;> rfl
 
+/-- Basis defined by `EuclideanSpace.basisFun _ _`. -/
 def basis : OrthonormalBasis (Fin 3) ℝ ImaginaryQuaternion := EuclideanSpace.basisFun _ _
 
 @[simp] theorem basis_apply (i j : Fin 3) : basis i j = if j = i then 1 else 0 := by
@@ -84,12 +89,14 @@ def basis : OrthonormalBasis (Fin 3) ℝ ImaginaryQuaternion := EuclideanSpace.b
 
 @[simp] theorem basis_repr : basis.repr = vec := rfl
 
+/-- Abbreviation for `basis 0`. -/
 abbrev Z : ImaginaryQuaternion := basis 0
+/-- Abbreviation for `basis 1`. -/
 abbrev X : ImaginaryQuaternion := basis 1
+/-- Abbreviation for `basis 2`. -/
 abbrev Y : ImaginaryQuaternion := basis 2
 
 theorem inner_def : inner ℝ u v = ∑ i, u i * v i := by
-
   rw [← vec.inner_map_map, PiLp.inner_apply]
   simp [mul_comm]
 
@@ -150,6 +157,7 @@ instance : CompactSpace Sp1 := inferInstanceAs (CompactSpace (sphere (0 : ℍ) 1
 instance : IsTopologicalGroup Sp1 := inferInstanceAs (IsTopologicalGroup (sphere (0 : ℍ) 1))
 instance : ContinuousNeg Sp1 := inferInstanceAs (ContinuousNeg (sphere (0 : ℍ) 1))
 
+/-- Coercion defined by `g.1`. -/
 @[coe] def coe (g : Sp1) : ℍ := g.1
 
 instance : CoeOut Sp1 ℍ := ⟨coe⟩
@@ -160,6 +168,7 @@ theorem coe_injective : Injective coe := @ext
 
 @[simp] theorem coe_inj {g h : Sp1} : (g : ℍ) = h ↔ g = h := coe_injective.eq_iff
 
+/-- Constructor defined by `⟨q, mem_sphere_zero_iff_norm.mpr h⟩`. -/
 def mk (q : ℍ) (h : ‖q‖ = 1) : Sp1 := ⟨q, mem_sphere_zero_iff_norm.mpr h⟩
 
 variable (g h : Sp1)
@@ -196,10 +205,10 @@ theorem isometry_coe : Isometry coe := fun _ _ => rfl
 
 @[fun_prop] theorem continuous_coe : Continuous coe := isometry_coe.continuous
 
-@[simp] theorem dist_mul_left (k g h : Sp1) : dist (k*g) (k*h) = dist g h := by
+theorem dist_mul_left (k g h : Sp1) : dist (k*g) (k*h) = dist g h := by
   simp [dist_def, ← mul_sub]
 
-@[simp] theorem dist_mul_right (g h k : Sp1) : dist (g*k) (h*k) = dist g h := by
+theorem dist_mul_right (g h k : Sp1) : dist (g*k) (h*k) = dist g h := by
   simp [dist_def, ← sub_mul]
 
 instance : IsIsometricSMul Sp1 Sp1 :=
@@ -271,7 +280,7 @@ theorem qb_mul : qb (q*r) = qa q * qb r + qb q * conj (qa r) := by
 
 @[simp] theorem qb_star : qb (star q) = - qb q := rfl
 
-@[simp] theorem qab_eta : ((qa q : ℂ) : ℍ) + ((qb q : ℂ) : ℍ) * (j : ℍ) = q := by
+theorem qab_eta : ((qa q : ℂ) : ℍ) + ((qb q : ℂ) : ℍ) * (j : ℍ) = q := by
   ext <;> simp [ImaginaryQuaternion.Y]
 
 theorem qab_normSq : Complex.normSq (qa q) + Complex.normSq (qb q) =
@@ -311,7 +320,7 @@ theorem b_mul : (g*h).b = g.a * h.b + g.b * conj h.a := qb_mul _ _
 @[fun_prop] theorem continuous_a : Continuous a := qa.continuous.comp continuous_coe
 @[fun_prop] theorem continuous_b : Continuous b := qb.continuous.comp continuous_coe
 
-@[simp] theorem ab_eta : (g.a : ℍ) + (g.b : ℍ) * (j : ℍ) = (g : ℍ) := qab_eta _
+theorem ab_eta : (g.a : ℍ) + (g.b : ℍ) * (j : ℍ) = (g : ℍ) := qab_eta _
 
 theorem ext_ab {g h : Sp1} (ha : g.a = h.a) (hb : g.b = h.b) : g = h := by
   apply ext
@@ -413,4 +422,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

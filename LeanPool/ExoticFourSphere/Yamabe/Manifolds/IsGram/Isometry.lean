@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Trace
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 
-namespace OAI
-
 /-! Positive isometry between metrics. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -209,4 +209,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

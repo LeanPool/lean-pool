@@ -13,14 +13,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.InducedOrientati
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MeasuredManifold
 import LeanPool.ExoticFourSphere.Yamabe.Index.SphericalFormula
 
-namespace OAI
-
 /-! Index formula on a manifold diffeomorphic to the 4-sphere.
 -/
 
+namespace ExoticFourSphere
+
 public section
 
-set_option autoImplicit false
 
 namespace Yamabe.Index
 
@@ -49,4 +48,4 @@ end Yamabe.Index
 
 end
 
-end OAI
+end ExoticFourSphere

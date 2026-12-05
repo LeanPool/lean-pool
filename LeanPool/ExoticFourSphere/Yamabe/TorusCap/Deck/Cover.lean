@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Index.SymbolSymmetries
 import LeanPool.ExoticFourSphere.Yamabe.Index.SquareCriterion
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinGaugeAdjoint
 
-namespace OAI
-
 /-!
 # Deck parity by an explicit symbol square root
 
@@ -19,7 +17,7 @@ namespace OAI
 `Yamabe.TorusCap.Deck.Witness.pattern_sq`.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.TorusCap.Deck
@@ -73,7 +71,8 @@ private def jA : GaugeAlgebra →L[ℝ] GaugeAlgebra :=
   (GaugeAlgebra.incl 2).comp (GaugeAlgebra.pr 1) - (GaugeAlgebra.incl 1).comp (GaugeAlgebra.pr 2)
 
 private theorem comm_ad (r : SO4) (v : GaugeAlgebra) :
-    SpinGaugeGroup.adGauge (SpinGaugeGroup.split r) (jA v) = jA (SpinGaugeGroup.adGauge (SpinGaugeGroup.split r) v) := by
+    SpinGaugeGroup.adGauge (SpinGaugeGroup.split r) (jA v) = jA (SpinGaugeGroup.adGauge
+      (SpinGaugeGroup.split r) v) := by
   obtain ⟨s, rfl⟩ := Spin4.surjective_rot r
   rw [SpinGaugeGroup.split_rot, SpinGaugeGroup.adGauge_proj]
   simp [jA, CoveringGaugeGroup.ad_incl_vec]
@@ -192,10 +191,12 @@ private theorem comm_diag (p : Sp1) (v : Spinor) :
       Finset.sum_congr rfl fun _ _ => mul_left_comm ..
 
 private theorem comm_pos (r : SO4) (v : Spinor) :
-    SpinGaugeGroup.pos (SpinGaugeGroup.split r) (jM v) = jM (SpinGaugeGroup.pos (SpinGaugeGroup.split r) v) := by
+    SpinGaugeGroup.pos (SpinGaugeGroup.split r) (jM v) = jM (SpinGaugeGroup.pos
+      (SpinGaugeGroup.split r) v) := by
   obtain ⟨s, rfl⟩ := Spin4.surjective_rot r
   rw [SpinGaugeGroup.split_rot]
-  simp only [SpinGaugeGroup.pos_proj_apply, Spinor.gauge_proj, Spinor.spin_def, comm_scalar, comm_diag]
+  simp only [SpinGaugeGroup.pos_proj_apply, Spinor.gauge_proj, Spinor.spin_def, comm_scalar,
+    comm_diag]
 
 private def hM : Spinor →L[ℝ] Spinor :=
   (SpinGaugeGroup.pos base).toContinuousLinearMap
@@ -328,4 +329,4 @@ end Yamabe.TorusCap.Deck
 
 end
 
-end OAI
+end ExoticFourSphere

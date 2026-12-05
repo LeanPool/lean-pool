@@ -7,20 +7,22 @@ module
 
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.AugmentedComplex.Subcomplex
 
-namespace OAI
-
-@[expose] public section
 /-!
 Chain homotopies induce equal maps on homology. Homotopies preserving subcomplexes descend to
 relative complexes.
 -/
-set_option autoImplicit false
+
+namespace ExoticFourSphere
+
+@[expose] public section
+
 noncomputable section
 namespace AlgebraicTopology.AugmentedComplex
-open Function LinearMap _root_.OAI.AlgebraicTopology.AugmentedComplex.Subcomplex
+open Function LinearMap _root_.ExoticFourSphere.AlgebraicTopology.AugmentedComplex.Subcomplex
 universe u v w w'
 variable {k : Type u} [CommRing k]
-variable {A : AugmentedComplex.{u, v} k} {B : AugmentedComplex.{u, w} k} {C : AugmentedComplex.{u, w'} k}
+variable {A : AugmentedComplex.{u, v} k} {B : AugmentedComplex.{u, w} k} {C
+  : AugmentedComplex.{u, w'} k}
 variable {n : ℕ} {f g h : Hom A B}
 
 structure ChainHomotopy (f g : Hom A B) where
@@ -30,10 +32,13 @@ structure ChainHomotopy (f g : Hom A B) where
 namespace ChainHomotopy
 variable (O : ChainHomotopy f g) (P : C.Hom A)
 def trans (K : ChainHomotopy g h) : ChainHomotopy f h :=
-  ⟨O.l+K.l, fun x => by rw [← sub_add_sub_cancel (f.f x) (g.f x), O.homotopy_zero, K.homotopy_zero, add_apply, map_add], fun x => by
-   rw [← sub_add_sub_cancel (f.f x) (g.f x), O.homotopy_succ, K.homotopy_succ, add_apply, add_apply, map_add]; abel⟩
+  ⟨O.l+K.l, fun x => by rw [← sub_add_sub_cancel (f.f x) (g.f x), O.homotopy_zero,
+    K.homotopy_zero, add_apply, map_add], fun x => by
+   rw [← sub_add_sub_cancel (f.f x) (g.f x), O.homotopy_succ, K.homotopy_succ, add_apply,
+     add_apply, map_add]; abel⟩
 def pre : ChainHomotopy (P.compose f) (P.compose g) :=
-  ⟨O.l ∘ₗ P.f, fun x => O.homotopy_zero (P.f x), fun x => (O.homotopy_succ (P.f x)).trans (congrArg₂ (·+·) rfl (congrArg (fun y => O.l y) (P.comm x)))⟩
+  ⟨O.l ∘ₗ P.f, fun x => O.homotopy_zero (P.f x), fun x => (O.homotopy_succ (P.f x)).trans
+    (congrArg₂ (·+·) rfl (congrArg (fun y => O.l y) (P.comm x)))⟩
 include O in
 theorem homologous : f.homologyMap n = g.homologyMap n := by
   apply LinearMap.ext; intro x; obtain ⟨x, hx, rfl⟩ := eq_class x
@@ -54,8 +59,10 @@ def quotientHomotopy (F : T.MapsInto U f) (G : T.MapsInto U g) (H : O.PreservesS
   let l (n) : T.quotientComplex.M n →ₗ[k] U.quotientComplex.M (n+1) := T.S.mapQ U.S O.l (H n)
   have u {n : ℕ} (x : A.M n) : l n (T.quotientMap.f x) = U.quotientMap.f (O.l x) := rfl
   refine ⟨l _, fun x => ?_, fun {_} x => ?_⟩
-  · obtain ⟨x, rfl⟩ := T.exists_lift x; rw [u, U.quotientMap.comm, relativeMap_proj, relativeMap_proj, ← map_sub, O.homotopy_zero]
-  obtain ⟨x, rfl⟩ := T.exists_lift x; rw [u, U.quotientMap.comm, T.quotientMap.comm, u, relativeMap_proj, relativeMap_proj, ← map_sub, O.homotopy_succ, map_add]
+  · obtain ⟨x, rfl⟩ := T.exists_lift x; rw [u, U.quotientMap.comm, relativeMap_proj,
+    relativeMap_proj, ← map_sub, O.homotopy_zero]
+  obtain ⟨x, rfl⟩ := T.exists_lift x; rw [u, U.quotientMap.comm, T.quotientMap.comm, u,
+    relativeMap_proj, relativeMap_proj, ← map_sub, O.homotopy_succ, map_add]
 end ChainHomotopy
 end AlgebraicTopology.AugmentedComplex
 
@@ -63,4 +70,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

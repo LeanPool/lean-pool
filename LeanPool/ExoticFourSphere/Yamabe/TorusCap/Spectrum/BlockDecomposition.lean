@@ -6,8 +6,6 @@ Authors: OpenAI
 module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.SpectrumFiniteProjections
 
-namespace OAI
-
 /-!
 # Spectral decomposition from finite blocks
 
@@ -16,6 +14,8 @@ pairs: instead we have multipliers realizing arbitrary spectral projections
 on blocks, and singleton projections already suffice to prove global density
 of the eigenvectors' span.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap.Spectrum
 public noncomputable section
@@ -31,6 +31,7 @@ a possibly unbounded operator; `pi`: spectral projections by multiplier. -/
 structure Decomposition (b : ι → E →L[ℝ] V) (A : ι → V →L[ℝ] V) where
   ext : ∀ {x y}, (∀ k, b k x = b k y) → x = y
   symm : ∀ k, (A k).IsSymmetric
+  /-- Pi of `Decomposition`, of type `Set ℝ → E →L[ℝ] E`. -/
   pi : Set ℝ → E →L[ℝ] E
   block : ∀ s k x, b k (pi s x) = spectralProjection (A k) s (b k x)
   inner : ∀ s x y, ⟪pi s x, y⟫ = ⟪x, pi s y⟫
@@ -136,4 +137,4 @@ lemma Decomposition.intrinsic {b : ι → E →L[ℝ] V} {A : ι → V →L[ℝ]
 end
 end Yamabe.TorusCap.Spectrum
 
-end OAI
+end ExoticFourSphere

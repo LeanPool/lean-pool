@@ -11,11 +11,11 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.SpinHolonomy
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.SpinClassify
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.GaugeIsomorphisms
 
-namespace OAI
-
 /-!
 Capture argument.
 -/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.TorusCap.Marking.Label
@@ -25,7 +25,8 @@ open Filter Topology
 
 theorem lift_reference (t : TorusAngles) : liftedHolonomy
     (DiskBundle.referenceConfiguration t) = base t :=
-  Prod.ext ((DiskBundle.liftHolonomy_referenceConfiguration_loopA t).trans (liftedExponential_eq t)) (DiskBundle.liftHolonomy_referenceConfiguration_loopB t)
+  Prod.ext ((DiskBundle.liftHolonomy_referenceConfiguration_loopA t).trans (liftedExponential_eq
+    t)) (DiskBundle.liftHolonomy_referenceConfiguration_loopB t)
 
 theorem mark_reference (p : Slope) (t : TorusAngles) :
     MarkedConfiguration p t (DiskBundle.referenceConfiguration t) :=
@@ -33,7 +34,8 @@ theorem mark_reference (p : Slope) (t : TorusAngles) :
 
 /-- Distance to central element is a conjugacy invariant, so even when the
 conjugators are uncontrolled, limits conjugated to a central limit coincide. -/
-theorem eq_of_conj_limit {I : Type} {l : Filter I} [l.NeBot] {x z : GaugeGroup} {f g : I → GaugeGroup}
+theorem eq_of_conj_limit {I : Type} {l : Filter I} [l.NeBot] {x z : GaugeGroup} {f g : I →
+  GaugeGroup}
     (hz : ∀ a, Commute z a)
     (hf : Tendsto f l (𝓝 x)) (hg : Tendsto g l (𝓝 z))
     (e : ∀ᶠ i in l, IsConj (f i) (g i)) :
@@ -62,13 +64,16 @@ theorem common_conjugator {t : TorusAngles} {x v : LiftedPair}
 /-- At exact lifted conjugacy, flat-limit identification with reference gauge
 of exactly specified winding. -/
 theorem gauge_reference {d : Configuration DiskBundle} {t : TorusAngles} {v : LiftedPair}
-    (hd : Bundle.SmoothConfig 1 ⊤ d) (hflat : (1 : Bundle DiskBundle SpinGaugeGroup).adjointGaugeBundle.curvature d.A = 0) (hspin : d.v = 0)
+    (hd : Bundle.SmoothConfig 1 ⊤ d) (hflat : (1 : Bundle DiskBundle
+      SpinGaugeGroup).adjointGaugeBundle.curvature d.A = 0) (hspin : d.v = 0)
     (hv : pairProjection v = 1) (h : IsConj (liftedHolonomy d) (v * base t)) :
-    ∃ k, Bundle.Gauge 1 1 ⊤ k ∧ Bundle.act 1 1 k d = DiskBundle.referenceConfiguration t ∧ windingPair k * v = 1 := by
+    ∃ k, Bundle.Gauge 1 1 ⊤ k ∧ Bundle.act 1 1 k d = DiskBundle.referenceConfiguration t ∧
+      windingPair k * v = 1 := by
   obtain ⟨g, hg⟩ := common_conjugator hv h
   have hd0 : Bundle.SmoothConfig 1 0 d := xsm0 hd
   have e := congrArg pairProjection hg
-  rw [map_mul, map_mul, map_inv, coverProjection_liftedHolonomy hd0, map_mul, hv, one_mul, coverProjection_base] at e
+  rw [map_mul, map_mul, map_inv, coverProjection_liftedHolonomy hd0, map_mul, hv, one_mul,
+    coverProjection_base] at e
   have e₂ : (holonomyPair d).2 = 1 := by
     apply isConj_one_left.mp
     exact isConj_iff.mpr ⟨coverProjection g, congrArg Prod.snd e⟩
@@ -81,19 +86,22 @@ theorem gauge_reference {d : Configuration DiskBundle} {t : TorusAngles} {v : Li
   rw [ek, lift_reference, hg, ← mul_assoc] at el
   exact mul_right_cancel (el.symm.trans (one_mul _).symm)
 
-theorem capture {p : Slope} {t : TorusAngles} (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
+theorem capture {p : Slope} {t : TorusAngles} (ht : DiagonalTorus.gauge t.diag ^ p.nat
+  = GaugeGroup.z)
     {I : Type} (U : Ultrafilter I)
     {c : I → Configuration DiskBundle} {g : I → DiskBundle → SpinGaugeGroup}
     (h : ∀ᶠ i in (U : Filter I),
       Bundle.SmoothConfig 1 ⊤ (c i) ∧ MarkedConfiguration p t (c i) ∧ Bundle.Gauge 1 1 ⊤ (g i))
     {d : Configuration DiskBundle} (hd : Bundle.SmoothConfig 1 ⊤ d)
     (hconv : ∀ x, Bundle.ConfigFamilyAt 1 ⊤
-      (FilterLimit.extend (fun i => Bundle.act 1 1 (g i) (c i)) d) (.limitPoint : FilterLimit (U : Filter I)) x)
+      (FilterLimit.extend (fun i => Bundle.act 1 1 (g i) (c i)) d) (.limitPoint : FilterLimit (U
+        : Filter I)) x)
     (hflat : (1 : Bundle DiskBundle SpinGaugeGroup).adjointGaugeBundle.curvature d.A = 0)
     (hspin : d.v = 0)
     (hA : Tendsto (fun i => (holonomyPair (c i)).1 ^ p.nat) (U : Filter I) (𝓝 GaugeGroup.z))
     (hB : Tendsto (fun i => (holonomyPair (c i)).2) (U : Filter I) (𝓝 1)) :
-    ∃ k : DiskBundle → SpinGaugeGroup, Bundle.Gauge 1 1 ⊤ k ∧ Bundle.act 1 1 k d = DiskBundle.referenceConfiguration t ∧
+    ∃ k : DiskBundle → SpinGaugeGroup, Bundle.Gauge 1 1 ⊤ k ∧ Bundle.act 1 1 k d
+      = DiskBundle.referenceConfiguration t ∧
       ∀ᶠ i in (U : Filter I), HomotopicToOne (k * g i) := by
   let x i := pairProjection (liftedHolonomy (Bundle.act 1 1 (g i) (c i)))
   have hd0 : Bundle.SmoothConfig 1 0 d := xsm0 hd
@@ -131,4 +139,4 @@ theorem capture {p : Slope} {t : TorusAngles} (ht : DiagonalTorus.gauge t.diag ^
 end Yamabe.TorusCap.Marking.Label
 
 end
-end OAI
+end ExoticFourSphere

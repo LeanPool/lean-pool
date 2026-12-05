@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Model
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorBundle
 
-namespace OAI
-
 /-!
 # First-order differential operators
 
@@ -27,6 +25,8 @@ is bilinear on fibers, and prove smoothness of coefficients in local frames.
 `FirstOrderFamily(On)` adds smooth dependence on parameters, tested on fixed smooth
 sections.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -84,4 +84,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

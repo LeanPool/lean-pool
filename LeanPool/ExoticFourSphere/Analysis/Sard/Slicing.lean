@@ -9,7 +9,7 @@ public import LeanPool.ExoticFourSphere.Analysis.Sard.RankZero
 
 /-! Critical values of maps preserving the first coordinate are null by slicing. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 open Set Function Filter Module MeasureTheory Measure ContinuousLinearMap
@@ -53,10 +53,14 @@ lemma criticalPoint_slice {S : Set (ℝ × E)} (o : IsOpen S) (f : ℝ×E → �
  let y : ℝ×E := (I, x)
  let z := inr ℝ ℝ E
  have r u : (Q u).1 = u.1 := by
-   have v : Prod.fst ∘ f =ᶠ[𝓝 (I,x)] Prod.fst := Filter.eventuallyEq_of_mem (o.mem_nhds h.1) (fun x m=> p x m)
-   exact DFunLike.congr_fun ((show (fst ℝ ℝ F).comp Q = fst ℝ ℝ E from (((fst ℝ ℝ F).hasFDerivAt.comp y ((k y h.1).differentiableAt (by simp)).hasFDerivAt).fderiv).symm.trans (v.fderiv_eq.trans ((fst ℝ ℝ E).fderiv)))) u
+   have v : Prod.fst ∘ f =ᶠ[𝓝 (I,x)] Prod.fst := Filter.eventuallyEq_of_mem (o.mem_nhds h.1)
+     (fun x m=> p x m)
+   exact DFunLike.congr_fun ((show (fst ℝ ℝ F).comp Q = fst ℝ ℝ E from (((fst ℝ ℝ
+     F).hasFDerivAt.comp y ((k y h.1).differentiableAt (by
+     simp)).hasFDerivAt).fderiv).symm.trans (v.fderiv_eq.trans ((fst ℝ ℝ E).fderiv)))) u
  have l : HasFDerivAt (fun y => (I, y)) z x := (hasFDerivAt_const _ _).prodMk (hasFDerivAt_id _)
- have J := ((((snd ℝ ℝ F).hasFDerivAt.comp y ((k y h.1).differentiableAt (by simp)).hasFDerivAt)).comp x l).fderiv
+ have J := ((((snd ℝ ℝ F).hasFDerivAt.comp y ((k y h.1).differentiableAt (by
+   simp)).hasFDerivAt)).comp x l).fderiv
  refine ⟨h.1, fun m => h.2 ?_⟩
  rintro ⟨a, b⟩
  obtain ⟨w, c⟩ := m (b-(Q (a, 0)).2)
@@ -73,7 +77,8 @@ variable [MeasurableSpace F] [BorelSpace F]
 lemma measure_criticalValues_of_preserves_fst
  (H : SardProperty E F)
  {ν : Measure (ℝ×F)} [IsAddHaarMeasure ν] (f : ℝ×E → ℝ×F) (S : Set (ℝ×E)) (o : IsOpen S)
-    (k : ∀ x ∈ S, ContDiffAt ℝ ∞ f x) (p : ∀ x ∈ S, (f x).1 = x.1) : ν (f '' criticalPoints f S) = 0 := by
+    (k : ∀ x ∈ S, ContDiffAt ℝ ∞ f x) (p : ∀ x ∈ S, (f x).1 = x.1) : ν (f '' criticalPoints f S)
+      = 0 := by
  classical
  refine measure_image_eq_zero_of_local ν f _ (fun x m => ?_)
  let := FiniteDimensional.proper_real E
@@ -82,7 +87,8 @@ lemma measure_criticalValues_of_preserves_fst
  have B := isCompact_inter_criticalPoints j C k
  refine ⟨K, q,?_⟩
  let T := f '' (K ∩ criticalPoints f S)
- have L : MeasurableSet T := (B.image_of_continuousOn (fun y ℓ => (k y (C ℓ.1)).continuousAt.continuousWithinAt)).measurableSet
+ have L : MeasurableSet T := (B.image_of_continuousOn (fun y ℓ =>
+   (k y (C ℓ.1)).continuousAt.continuousWithinAt)).measurableSet
  let μ : Measure F := addHaar
  suffices R : ((volume : Measure ℝ).prod μ) T = 0 from (absolutelyContinuous_isAddHaarMeasure _ _) R
  rw [ Measure.prod_apply L ]
@@ -90,7 +96,8 @@ lemma measure_criticalValues_of_preserves_fst
  refine Filter.Eventually.of_forall fun I => ?_
  let G (x : E) := (f (I, x)).2
  let U := Prod.mk I ⁻¹' S
- have c : ∀ x ∈ U, ContDiffAt ℝ ∞ G x := fun x g => ((k _ g).comp x (contDiffAt_const.prodMk contDiffAt_id)).snd
+ have c : ∀ x ∈ U, ContDiffAt ℝ ∞ G x := fun x g => ((k _ g).comp x (contDiffAt_const.prodMk
+   contDiffAt_id)).snd
  refine measure_mono_null ?_ (H _ U (o.preimage (continuous_const.prodMk continuous_id)) c μ)
  rintro y ⟨⟨z, v⟩, r, r'⟩
  have Z : z = I := (p _ r.2.1).symm.trans (congrArg Prod.fst r')
@@ -102,4 +109,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

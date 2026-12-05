@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ConvexGluing
 
-namespace OAI
-
 /-!
 Sections satisfying convex pointwise constraints.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -48,7 +48,8 @@ lemma Regular.exists_smoothSection_mem_convex [LindelofSpace X] (hP : P.Regular 
   have : LindelofSpace (univ : Set X) := isLindelof_iff_lindelofSpace.mp isLindelof_univ
   have hP' : P.RegularOn n univ := fun x _ ↦ hP x
   simpa only [smoothSectionOn_univ, mem_univ, true_implies] using
-    hP'.exists_smoothSectionOn_mem_convex (fun x _ ↦ hc x) (fun x _ ↦ by rw [nhdsWithin_univ]; exact h x)
+    hP'.exists_smoothSectionOn_mem_convex (fun x _ ↦ hc x) (fun x _ ↦
+      by rw [nhdsWithin_univ]; exact h x)
 
 end Yamabe.Manifolds.Bundle
 
@@ -56,4 +57,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

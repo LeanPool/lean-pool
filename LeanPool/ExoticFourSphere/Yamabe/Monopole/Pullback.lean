@@ -7,9 +7,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Configurations
 
-namespace OAI
-
 /-! # Pullback and gauge actions on configurations -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 open scoped Yamabe.NormedInstances
@@ -46,10 +46,12 @@ abbrev Manifolds.Bundle.act (B C : Bundle X SpinGaugeGroup) (k : X → SpinGauge
 def Monopole.SpinGaugeGroup.cfgAct (X : Type) [TopologicalSpace X] [Space X]
     {E : Type} [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E]
     (g : SpinGaugeGroup) : ConfigurationFiber X ≃L[ℝ] ConfigurationFiber X :=
-  ((ContinuousLinearEquiv.refl ℝ E).arrowCongr (SpinGaugeGroup.adGauge g)).prodCongr (SpinGaugeGroup.pos g)
+  ((ContinuousLinearEquiv.refl ℝ E).arrowCongr (SpinGaugeGroup.adGauge g)).prodCongr
+    (SpinGaugeGroup.pos g)
 
 /-- Linear part of the gauge action. -/
-def Monopole.Configuration.linAct (k : X → SpinGaugeGroup) (z : Configuration X) : Configuration X :=
+def Monopole.Configuration.linAct (k : X → SpinGaugeGroup) (z : Configuration X)
+  : Configuration X :=
   fun x => SpinGaugeGroup.cfgAct X (k x) (z x)
 
 /-- Gauge action on outputs. -/
@@ -62,4 +64,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

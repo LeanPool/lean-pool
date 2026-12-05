@@ -11,17 +11,6 @@ public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 
-namespace OAI
-
-@[expose] public section
-
-open Set Function Filter Topology Module MeasureTheory Measure
-open scoped NNReal Topology ContDiff
-
-noncomputable section
-
-namespace AlgebraicTopology.GeneralPosition
-
 /-!
 # Parametric transversality, sparse dimension range
 
@@ -35,6 +24,17 @@ The case of *equal* dimension (2+2 intersection in dim4) uses Sard
 locus lives on the same dimension chart now, shrinking around one base point does not
 produce null images. Need det-zero at every bad parameter.
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
+
+open Set Function Filter Topology Module MeasureTheory Measure
+open scoped NNReal Topology ContDiff
+
+noncomputable section
+
+namespace AlgebraicTopology.GeneralPosition
 
 variable {Θ : Type*} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ] [FiniteDimensional ℝ Θ]
 variable {J : Type*} [NormedAddCommGroup J] [NormedSpace ℝ J] [FiniteDimensional ℝ J]
@@ -56,7 +56,8 @@ lemma image_critical_null_eq {E : Type*} [NormedAddCommGroup E]
         intro x hx
         by_contra hn
         apply crit _ hx
-        have u := Module.End.isUnit_iff ((fderiv ℝ f (e x)).comp e.toContinuousLinearMap).toLinearMap
+        have u := Module.End.isUnit_iff ((fderiv ℝ f (e x)).comp
+          e.toContinuousLinearMap).toLinearMap
         have h := (u.mp ((LinearMap.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr hn))).2
         intro y
         obtain ⟨z, hz⟩ := h y
@@ -142,7 +143,7 @@ lemma local_measure {B : Set (J × Θ)} {g : J × Θ → M} {z : J × Θ}
     exact sub_eq_zero.mp (congrArg Subtype.val w)
   let c := (LinearEquiv.ofBijective q ⟨k, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
     (by rw [finrank_prod (M := M), d])).mp k⟩).toContinuousLinearEquiv
-  let : CompleteSpace (J × Θ) := FiniteDimensional.complete ℝ _
+  let : CompleteSpace (J × Θ) := FiniteDimensional.completeSpace ℝ _
   let o := h.prodMk p.contDiff.contDiffAt
   have a : HasFDerivAt (fun t => (g t, p t)) c.toContinuousLinearMap z :=
     (h.differentiableAt one_ne_zero).hasFDerivAt.prodMk p.hasFDerivAt
@@ -177,8 +178,11 @@ lemma local_measure {B : Set (J × Θ)} {g : J × Θ → M} {z : J × Θ}
   apply image_critical_null_eq μ (by omega) (fun x hx => (lf x hx).differentiableAt one_ne_zero)
   rintro _ ⟨w, hw, rfl⟩ hf
   apply (hw.1.1.1.1 hw.2).2.2
-  have htj : DifferentiableAt ℝ t (p w) := (show ContDiffAt ℝ 1 t _ from hw.1.1.2).differentiableAt one_ne_zero
-  have dg : DifferentiableAt ℝ g (t (p w)) := by rw [hj hw]; exact (show ContDiffAt ℝ 1 g _ from hw.1.2).differentiableAt one_ne_zero
+  have htj : DifferentiableAt ℝ t (p w) := (show ContDiffAt ℝ 1 t _ from
+    hw.1.1.2).differentiableAt one_ne_zero
+  have dg : DifferentiableAt ℝ g (t (p w)) := by
+    rw [hj hw]
+    exact (show ContDiffAt ℝ 1 g _ from hw.1.2).differentiableAt one_ne_zero
   apply full_slice _ (hw.1.1.1.1 hw.2).2.1
   intro θ
   obtain ⟨e, he⟩ := hf θ
@@ -264,4 +268,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

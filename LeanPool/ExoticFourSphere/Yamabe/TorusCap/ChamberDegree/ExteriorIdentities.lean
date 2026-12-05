@@ -13,9 +13,10 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Chambers.Chamber
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.OrbitSpace
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.ChamberDegree.RowIdentities
 
-namespace OAI
+/-! ### Gauge groups: flags versus weak test -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 public section
 noncomputable section
@@ -26,8 +27,6 @@ open Yamabe.Manifolds Yamabe.Gauge Yamabe.Monopole Yamabe.TorusCap.Chambers
 namespace Yamabe.TorusCap.ChamberDegree.ExteriorData
 
 variable (e : ExteriorData)
-
-/-! ### Gauge groups: flags versus weak test -/
 
 @[expose] section
 
@@ -41,7 +40,8 @@ abbrev diagGauge : e.i.Group torusSubgroup →G CentralizerGroup ∅ :=
 
 /-- Inclusion of flag gauges in the weak test group. -/
 def inc (t : TorusAngles) : e.i.Group torusSubgroup →G e.i.Group (parallelSubgroup t) :=
-  LiePullback.lift (e.i.gi torusSubgroup) ((CentralizerGroup.incl (Finset.empty_subset _)).comp e.diagGauge)
+  LiePullback.lift (e.i.gi torusSubgroup) ((CentralizerGroup.incl (Finset.empty_subset _)).comp
+    e.diagGauge)
     fun g => g.cond.trans (parallelInclusion_incl t (e.diagGauge g)).symm
 
 end
@@ -53,7 +53,8 @@ lemma cenGauge_inc (t : TorusAngles) (g : e.i.Group torusSubgroup) :
     e.cenGauge t (e.inc t g) = CentralizerGroup.incl (Finset.empty_subset _) (e.diagGauge g) := rfl
 
 lemma actF_eq_pull (t : TorusAngles) :
-    e.i.constrainedAction torusSubgroup = (e.i.constrainedAction (parallelSubgroup t)).pull (e.inc t) := rfl
+    e.i.constrainedAction torusSubgroup = (e.i.constrainedAction (parallelSubgroup t)).pull
+      (e.inc t) := rfl
 
 /-- Passing to diagonal boundary gauge is restriction along a fiber product.
 The centralizer projection is submersive on Lie algebras since
@@ -76,7 +77,8 @@ theorem DegreeHypotheses.flagSide {e : ExteriorData} (he : e.DegreeHypotheses) (
         g.cond.trans ((congrArg (parallelInclusion t) hk).symm.trans (parallelInclusion_incl t k))
       exact ⟨LiePullback.mk g.fst k h, LiePullback.ext rfl hk⟩
   comm g := (e.cenGauge_inc t g).symm
-  surjective := LiePullback.surjective_dLie_sndG e.i.gaugeTrace (parallelSubgroup t).traceHom he.good.surjective
+  surjective := LiePullback.surjective_dLie_sndG e.i.gaugeTrace (parallelSubgroup t).traceHom
+    he.good.surjective
 
 /-! ### Guard and ellipticity -/
 
@@ -91,7 +93,8 @@ lemma isOpen_U (ht : t ∈ alcove) : IsOpen (e.U t) :=
 lemma stableT (ht : t ∈ alcove) : (e.i.constrainedAction torusSubgroup).Stable (e.U t) :=
   fun g => he.stable ht (e.inc t g)
 
-lemma freeT {x : e.i.Configurations} (hx : e.Admitted t x) : (e.i.constrainedAction torusSubgroup).Free x :=
+lemma freeT {x : e.i.Configurations} (hx : e.Admitted t x) : (e.i.constrainedAction
+  torusSubgroup).Free x :=
   fun {g} h => (he.flagSide t).embedding.injective
     ((he.free hx (g := e.inc t g) h).trans (map_one _).symm)
 
@@ -118,7 +121,8 @@ variable {e} (he : e.DegreeHypotheses)
 include he
 
 theorem admitted_compact (t : TorusAngles) :
-    IsCompact ((e.i.constrainedAction (parallelSubgroup t)).orbitProjection '' {x | e.Admitted t x}) := by
+    IsCompact ((e.i.constrainedAction (parallelSubgroup t)).orbitProjection '' {x | e.Admitted t
+      x}) := by
   obtain ⟨_, h⟩ := he.fredholm_weak t
   have := h.aGood.metrizableSpace
   apply IsSeqCompact.isCompact
@@ -134,7 +138,8 @@ theorem admitted_compact (t : TorusAngles) :
 /-- All guarded zeros of the weak test form an island when t is matter-nonresonant.
 At matter resonance one would need further conditions. -/
 theorem isolatedLocus_weakSol {t : TorusAngles} (ht : t ∈ alcove) (hn : t.res = ∅) :
-    Degree.IsolatedLocus (e.i.constrainedAction (parallelSubgroup t)) (e.i.equationWithTrace (weakRow t)) (e.weakSol t) where
+    Degree.IsolatedLocus (e.i.constrainedAction (parallelSubgroup t)) (e.i.equationWithTrace
+      (weakRow t)) (e.weakSol t) where
   stable := by
     intro g _ hx
     refine ⟨he.stable ht g hx.1, ?_⟩
@@ -175,14 +180,16 @@ private lemma flag_closed (c : Chamber) :
   simp only [flagRow_eq_zero_iff]
   refine isClosed_eq ?_ continuous_const
   exact (((continuousOn_reject c).domRestrict).comp continuous_fst).clm_apply
-    (continuous_snd.sub (referenceTrace.continuous.comp (continuous_subtype_val.comp continuous_fst)))
+    (continuous_snd.sub (referenceTrace.continuous.comp (continuous_subtype_val.comp
+      continuous_fst)))
 
 /-- The guarded flag-test zeros (modulo gauges) satisfy UpperCompact over
 a *closed* chamber. Each such solution belongs to the admitted envelope.
 Joint limits in that envelope are guarded solutions by continuous variation
 of the rejected-mode projection up to chamber boundaries. -/
 theorem flag_upper (c : Chamber) (t : c.cell) :
-    Degree.UpperCompact (fun u : c.cell => (e.i.constrainedAction torusSubgroup).orbitProjection '' e.flagSol c u) t := by
+    Degree.UpperCompact (fun u : c.cell => (e.i.constrainedAction torusSubgroup).orbitProjection
+      '' e.flagSol c u) t := by
   obtain ⟨_, h⟩ := he.fredholm_flag c t
   have := h.aGood.metrizableSpace
   apply Degree.UpperCompact.of_compact_graph
@@ -205,7 +212,8 @@ theorem flag_upper (c : Chamber) (t : c.cell) :
       fun n => ((e.i.constrainedAction torusSubgroup).q_act (g n) _).trans (hxz _)
 
 theorem isolatedLocus_with_constraint (c : Chamber) {t : TorusAngles} (ht : t ∈ c.cell) :
-    Degree.IsolatedLocus (e.i.constrainedAction torusSubgroup) (e.i.equationWithTrace (flagRow c t)) (e.flagSol c t) where
+    Degree.IsolatedLocus (e.i.constrainedAction torusSubgroup) (e.i.equationWithTrace (flagRow c
+      t)) (e.flagSol c t) where
   stable := he.stable_flag c ht
   zero _ hx := hx.2
   free _ hx := he.freeT (e.admitted_flag c ht hx)
@@ -219,4 +227,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

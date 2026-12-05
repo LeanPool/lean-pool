@@ -8,9 +8,10 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Smoothness
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
-/-! A manifold is diffeomorphic to the standard four-sphere if it admits a homeomorphism to the unit sphere in Euclidean five-space that is smooth in both directions. -/
+/-! A manifold is diffeomorphic to the standard four-sphere if it admits a homeomorphism to the
+unit sphere in Euclidean five-space that is smooth in both directions. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Hypothesis obtained from a putative diffeomorphism to the sphere. -/
 
@@ -20,7 +21,9 @@ namespace Yamabe.RoundSphere
 
 open Manifolds
 
+/-- Abbreviation for `EuclideanSpace ℝ (Fin (4 + 1))`. -/
 abbrev R5 := EuclideanSpace ℝ (Fin (4 + 1))
+/-- Abbreviation for `↥(Metric.sphere (0 : R5) 1)`. -/
 abbrev S4 := ↥(Metric.sphere (0 : R5) 1)
 
 /-- Diffeomorphic to the four-sphere (as embedded in Euclidean space). -/
@@ -31,4 +34,4 @@ end Yamabe.RoundSphere
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -10,11 +10,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionSlice
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleParametricSections
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 
-namespace OAI
-
 /-!
 Metric and solder formulas with topological parameters.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -45,7 +45,8 @@ variable [FiniteDimensional ℝ E]
 theorem curvatureWithin_slice (g : Riemannian (Param T × X)) (s : Set (Param T × X))
     (t : Param T) (x : X) :
     curvatureWithin g s (t,x) = curvatureWithin (X := X) (g ∘ Prod.mk t) (Prod.mk t ⁻¹' s) x := by
-  simp only [curvatureWithin, Bundle.curvatureWithin_slice, Function.comp_def, leviCivitaWithin_slice, tangentBundle_param]
+  simp only [curvatureWithin, Bundle.curvatureWithin_slice, Function.comp_def,
+    leviCivitaWithin_slice, tangentBundle_param]
   rfl
 
 theorem curvature_slice (g : Riemannian (Param T × X)) (t : Param T) (x : X) :
@@ -84,7 +85,8 @@ theorem vectorLeviCivitaWithin_slice (P : VectorBundle (Param T × X) V) (θ : S
     (s : Set (Param T × X)) (t : Param T) (x : X) :
     vectorLeviCivitaWithin P θ s (t,x) =
       vectorLeviCivitaWithin (P.pull (Prod.mk t)) (θ ∘ Prod.mk t) (Prod.mk t ⁻¹' s) x := by
-  simp only [vectorLeviCivitaWithin, Bundle.covariantDerivativeWithin_slice, Function.comp_def, VectorConnection.hom, Riemannian.leviCivitaWithin_slice,
+  simp only [vectorLeviCivitaWithin, Bundle.covariantDerivativeWithin_slice, Function.comp_def,
+    VectorConnection.hom, Riemannian.leviCivitaWithin_slice,
     tangentBundle_param]
   rfl
 
@@ -117,7 +119,7 @@ variable {s : Set (Param T × X)} {n : ℕ∞} {t : Param T} {x : X}
 
 private theorem smoothSectionWithin_slice {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {P : VectorBundle (Param T × X) V} {f : (Param T × X) → V}
-    (h : P.SmoothSectionWithin n f s (t,x)) :
+    (h : P.SmoothSectionWithin n f s (t, x)) :
     (P.pull (Prod.mk t)).SmoothSectionWithin n (f ∘ Prod.mk t) (Prod.mk t ⁻¹' s) x := by
   unfold Bundle.SmoothSectionWithin at *
   exact h.comp (f := Prod.mk t) (smoothWithin_const.prodMk smoothWithin_id) (fun _ h => h)
@@ -133,7 +135,7 @@ private theorem nhdsWithin_slice :
 
 private theorem smoothFiberMetricWithin_slice {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {P : VectorBundle (Param T × X) V} {g : Param T × X → Gram V}
-    (h : P.SmoothFiberMetricWithin n g s (t,x)) :
+    (h : P.SmoothFiberMetricWithin n g s (t, x)) :
     (P.pull (Prod.mk t)).SmoothFiberMetricWithin n (g ∘ Prod.mk t) (Prod.mk t ⁻¹' s) x :=
   ⟨smoothSectionWithin_slice (P := P.gram) h.1, nhdsWithin_slice.eventually h.2⟩
 
@@ -141,13 +143,13 @@ namespace Riemannian
 
 variable {g : Riemannian (Param T × X)}
 
-theorem SmoothMetricWithin.slice (h : SmoothMetricWithin n g s (t,x)) :
+theorem SmoothMetricWithin.slice (h : SmoothMetricWithin n g s (t, x)) :
     SmoothMetricWithin n (X := X) (g ∘ Prod.mk t) (Prod.mk t ⁻¹' s) x := by
   unfold SmoothMetricWithin at h
   rw [tangentBundle_param] at h
   exact smoothFiberMetricWithin_slice (P := (tangentBundle X).pull Prod.snd) h
 
-theorem SmoothMetricAt.slice (h : SmoothMetricAt n g (t,x)) :
+theorem SmoothMetricAt.slice (h : SmoothMetricAt n g (t, x)) :
     SmoothMetricAt n (X := X) (g ∘ Prod.mk t) x :=
   SmoothMetricWithin.slice (s := univ) h
 
@@ -166,13 +168,14 @@ namespace Solder
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {P : VectorBundle (Param T × X) V} {θ : Solder (Param T × X) V}
 
-theorem RegularWithin.slice (h : RegularWithin P n θ s (t,x)) :
+theorem RegularWithin.slice (h : RegularWithin P n θ s (t, x)) :
     RegularWithin (P.pull (Prod.mk t)) n (θ ∘ Prod.mk t) (Prod.mk t ⁻¹' s) x := by
   unfold RegularWithin at h
   rw [tangentBundle_param] at h
-  exact ⟨smoothSectionWithin_slice (P := ((tangentBundle X).pull Prod.snd).hom P) h.1, nhdsWithin_slice.eventually h.2⟩
+  exact ⟨smoothSectionWithin_slice (P := ((tangentBundle X).pull Prod.snd).hom P) h.1,
+    nhdsWithin_slice.eventually h.2⟩
 
-theorem RegularAt.slice (h : RegularAt P n θ (t,x)) :
+theorem RegularAt.slice (h : RegularAt P n θ (t, x)) :
     RegularAt (P.pull (Prod.mk t)) n (θ ∘ Prod.mk t) x :=
   RegularWithin.slice (s := univ) h
 
@@ -192,11 +195,11 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [Space G]
   {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [OrthogonalAction G V]
   {P : Bundle (Param T × X) G} {θ : Solder (Param T × X) V}
 
-theorem SmoothSolderWithin.slice (h : SmoothSolderWithin P n θ s (t,x)) :
+theorem SmoothSolderWithin.slice (h : SmoothSolderWithin P n θ s (t, x)) :
     SmoothSolderWithin (P.pull (Prod.mk t)) n (θ ∘ Prod.mk t) (Prod.mk t ⁻¹' s) x := by
   exact Solder.RegularWithin.slice (P := P.push (OrthogonalAction.rot G V)) h
 
-theorem SmoothSolderAt.slice (h : SmoothSolderAt P n θ (t,x)) :
+theorem SmoothSolderAt.slice (h : SmoothSolderAt P n θ (t, x)) :
     SmoothSolderAt (P.pull (Prod.mk t)) n (θ ∘ Prod.mk t) x :=
   SmoothSolderWithin.slice (s := univ) h
 
@@ -214,4 +217,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

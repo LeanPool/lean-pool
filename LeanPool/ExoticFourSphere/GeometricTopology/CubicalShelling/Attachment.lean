@@ -8,16 +8,15 @@ module
 public import LeanPool.ExoticFourSphere.GeometricTopology.BallFace.Product
 public import LeanPool.ExoticFourSphere.GeometricTopology.CubicalShelling.Sets
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 Certifying ball pairs and attaching faces in the cubical partition.
 -/
 
+namespace ExoticFourSphere
+
+@[expose] public section
+
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace GeometricTopology.CubicalShelling
 
@@ -44,10 +43,12 @@ def EncodedFace.inv (p : EncodedFace X n) : EncodedFace X n :=
     ⟨p.U, p.C, p.A, p.E, p.ballFace.swap_faces⟩
 
 def EncodedFace.prod (p : EncodedFace X n) (q : EncodedBall Y m) : EncodedFace (X×Y) (n+m) :=
- ⟨p.U ×ⁿ q.U, p.A ×ⁿ q.U, p.U ×ⁿ q.R ∪ p.C ×ⁿ q.U, p.A ×ⁿ q.R ∪ p.E ×ⁿ q.U, p.ballFace.prod_right q.ballPair⟩
+ ⟨p.U ×ⁿ q.U, p.A ×ⁿ q.U, p.U ×ⁿ q.R ∪ p.C ×ⁿ q.U, p.A ×ⁿ q.R ∪ p.E ×ⁿ q.U,
+   p.ballFace.prod_right q.ballPair⟩
 
 def EncodedBall.prodFace (p : EncodedBall X n) (q : EncodedFace Y m) : EncodedFace (X×Y) (n+m) :=
- ⟨p.U ×ⁿ q.U, p.U ×ⁿ q.A, p.R ×ⁿ q.U ∪ p.U ×ⁿ q.C, p.R ×ⁿ q.A ∪ p.U ×ⁿ q.E, q.ballFace.prod_left p.ballPair⟩
+ ⟨p.U ×ⁿ q.U, p.U ×ⁿ q.A, p.R ×ⁿ q.U ∪ p.U ×ⁿ q.C, p.R ×ⁿ q.A ∪ p.U ×ⁿ q.E,
+   q.ballFace.prod_left p.ballPair⟩
 
 def tripleProductFace (p : EncodedBall X n) (q : EncodedBall Y m) (r : EncodedFace Z k) :
     EncodedFace ((X×Y)×Z) (n+m+k) :=
@@ -76,7 +77,8 @@ def segmentBall : EncodedBall ℝ 1 := ⟨unitSegment, negativeEnd ∪ positiveE
    exact h⟩
 
 def negativeFace : EncodedFace ℝ 0 :=
-    ⟨unitSegment, negativeEnd, positiveEnd, EncodedSet.empty ℝ, segmentBall.ballPair, negativeEndpoint.ballPair, positiveEndpoint.ballPair, by
+    ⟨unitSegment, negativeEnd, positiveEnd, EncodedSet.empty ℝ, segmentBall.ballPair,
+      negativeEndpoint.ballPair, positiveEndpoint.ballPair, by
  ext x; change x = -1 ∧ x = 1 ↔ False; exact iff_of_false (by rintro ⟨rfl, h⟩; norm_num at h) id⟩
 def positiveFace : EncodedFace ℝ 0 := negativeFace.inv
 
@@ -92,4 +94,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -33,23 +33,18 @@ public import LeanPool.ExoticFourSphere.Yamabe.ExoticSphere
 
 public section
 
-
 universe u
 
-namespace OAI.Geometry.SmoothPoincare
+namespace ExoticFourSphere.Geometry.SmoothPoincare
 
 open scoped Manifold ContDiff ContinuousMap
 
 local notation "ℝ^" n:65 => EuclideanSpace ℝ (Fin n)
 
-local macro:max "𝕊" noWs n:superscript(term) : term =>
-  `(Metric.sphere (0 : EuclideanSpace ℝ (Fin ($(⟨n.raw[0]⟩) + 1))) 1)
-
-/-- Every Hausdorff smooth manifold of dimension `n` homotopy equivalent to the
-standard sphere is diffeomorphic to it. -/
-def SmoothConjectureFor (n : ℕ) : Prop :=
-  ∀ (M : Type u) [TopologicalSpace M] [T2Space M] [ChartedSpace (ℝ^n) M]
-    [IsManifold (𝓡 n) ∞ M], M ≃ₕ 𝕊ⁿ → Nonempty (M ≃ₘ⟮𝓡 n, 𝓡 n⟯ 𝕊ⁿ)
+/-- Mathlib's smooth Poincaré statement for every Hausdorff manifold in a fixed universe. -/
+abbrev SmoothConjectureFor (n : ℕ) : Prop :=
+  ∀ (M : Type u) [TopologicalSpace M] [T2Space M],
+    ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M n
 
 variable {M : Type} [TopologicalSpace M] [ChartedSpace (ℝ^4) M]
 
@@ -87,7 +82,7 @@ theorem smooth_dimension_four_false : ¬ SmoothConjectureFor.{u} 4 := by
   let f := liftDiffeomorph.{u} (M := M)
   let g := f.toHomeomorph.trans e
   have : T2Space (ULift.{u} M) := g.symm.t2Space
-  obtain ⟨d⟩ := h (ULift.{u} M) g.toHomotopyEquiv
+  obtain ⟨d⟩ := h (ULift.{u} M) inferInstance inferInstance g.toHomotopyEquiv
   exact hd ⟨f.symm.trans d⟩
 
-end OAI.Geometry.SmoothPoincare
+end ExoticFourSphere.Geometry.SmoothPoincare

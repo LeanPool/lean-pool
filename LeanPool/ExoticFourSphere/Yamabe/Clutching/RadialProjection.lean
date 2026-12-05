@@ -10,7 +10,11 @@ public import Mathlib.Analysis.Normed.Field.UnitBall
 public import Mathlib.Topology.ContinuousMap.Algebra
 import Mathlib.Analysis.Normed.Module.Connected
 
-namespace OAI
+/-!
+# Clutching: Radial Projection
+-/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -19,6 +23,7 @@ namespace Yamabe.Clutching.Hopf
 open Quaternion ContinuousMap
 open scoped Quaternion unitInterval
 
+/-- The metric sphere given by `Metric.sphere (0 : ℍ) 1`. -/
 public abbrev S : Type := Metric.sphere (0 : ℍ) 1
 
 public section
@@ -125,4 +130,4 @@ end Yamabe.Clutching.Hopf
 
 end
 
-end OAI
+end ExoticFourSphere

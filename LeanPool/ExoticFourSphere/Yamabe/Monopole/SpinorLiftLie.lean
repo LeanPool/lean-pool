@@ -13,9 +13,9 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.SpecialFunctions.Exponential
 
-namespace OAI
-
 /-! # Derivative of the actions -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.Monopole.Spinor
@@ -139,7 +139,8 @@ theorem gaugeLift_exp (x : GaugeAlgebra) :
     (gaugeLift (Lie.exp CoveringGaugeGroup x)).toContinuousLinearMap = NormedSpace.exp (act x) := by
   rw [gaugeLift.map_exp, dLie_gaugeLift, Lie.exp_gl]
 
-theorem dLie_spin (x : ImaginaryQuaternion) : spin.dLie x = scalar (ImaginaryQuaternion.quat x) := by
+theorem dLie_spin (x : ImaginaryQuaternion) : spin.dLie x = scalar (ImaginaryQuaternion.quat x)
+  := by
   apply (hdLie spin x).unique
   have h (p : Sp1) : (spin p).toContinuousLinearMap = scalar (p : ℍ) := by
     ext v : 1; exact spin_def ..
@@ -155,4 +156,4 @@ end Yamabe.Monopole.Spinor
 
 end
 
-end OAI
+end ExoticFourSphere

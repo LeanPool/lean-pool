@@ -10,13 +10,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.FormsBasic
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
-namespace OAI
-
 /-!
 Elementary calculus of two-jets for computing Hessians. A smooth convex
 regularization used in the corner center. Ideal toric data from a strictly convex
 potential.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -44,7 +44,8 @@ lemma const (c : ℝ) : Jet (fun _ => c) p (fun _ => 0) (fun _ _ => 0) :=
   ⟨contDiffAt_const, by simp, by simp⟩
 
 lemma linear (L : E →L[ℝ] ℝ) : Jet L p L (fun _ _ => 0) :=
-  ⟨L.contDiff.contDiffAt, by simp, by simp [show fderiv ℝ L = fun _ => L from funext fun _ => by simp]⟩
+  ⟨L.contDiff.contDiffAt, by simp, by simp [show fderiv ℝ L = fun _ => L from funext fun _ =>
+    by simp]⟩
 
 private lemma evdiff (hf : ContDiffAt ℝ ∞ f p) :
     ∀ᶠ x in 𝓝 p, DifferentiableAt ℝ f x :=
@@ -310,4 +311,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

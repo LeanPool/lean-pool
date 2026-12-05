@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeAdjointIdentities
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionLieAdjoint
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Bracket
 
-namespace OAI
+/-!
+# Monopole: Gauge Bracket
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -73,4 +77,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

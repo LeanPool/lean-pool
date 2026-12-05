@@ -22,8 +22,6 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.GaugeTube
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Curvature
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Differential
 
-namespace OAI
-
 /-!
 # Temporal gauge representatives
 
@@ -33,7 +31,8 @@ namespace OAI
   the new gauge is just restriction to the seam extended constantly.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 open scoped Yamabe.NormedInstances
 
 noncomputable section
@@ -62,7 +61,8 @@ variable {k : Cyl → SpinGaugeGroup}
 
 public theorem GaugeEquivalence.reg' (h : GaugeEquivalence side k z z') : P0.SmoothConfigOn 6 z'
     (slab side) :=
-  (h.reg.actWithin (ud_slab _) regularOn_one regularOn_one h.gauge.smoothBundleMapOn).congr (fun _ hx => h.eqOn hx)
+  (h.reg.actWithin (ud_slab _) regularOn_one regularOn_one h.gauge.smoothBundleMapOn).congr (fun
+    _ hx => h.eqOn hx)
 
 @[expose] public def frozen (k : Cyl → SpinGaugeGroup) (x : Cyl) : SpinGaugeGroup :=
   k (0,x.2)
@@ -76,9 +76,11 @@ private theorem GaugeEquivalence.join (h : GaugeEquivalence side k z z') :
       (P0.gaugeWithin P0 k (joinConn 0 z.A) (slab side)) (slab side) := by
   intro x hx
   have hz' : z'.A x =
-      P0.adjointGaugeBundle.gaugeWithin P0.adjointGaugeBundle (SpinGaugeGroup.adj ∘ k) z.A (slab side) x :=
+      P0.adjointGaugeBundle.gaugeWithin P0.adjointGaugeBundle (SpinGaugeGroup.adj ∘ k) z.A (slab
+        side) x :=
     congrArg Prod.fst (h.eqOn hx)
-  have hr : P0.rotationBundle.gaugeWithin P0.rotationBundle (SpinGaugeGroup.rot ∘ k) 0 (slab side) x = (0 : Connection Cyl SO4) x := by
+  have hr : P0.rotationBundle.gaugeWithin P0.rotationBundle (SpinGaugeGroup.rot ∘ k) 0 (slab
+    side) x = (0 : Connection Cyl SO4) x := by
     have he : SpinGaugeGroup.rot ∘ k =ᶠ[𝓝[slab side] x] 1 :=
       eventually_nhdsWithin_of_forall h.gauge.rotationBundle
     rw [gaugeWithin_congr hx he rfl, gaugeWithin_one]
@@ -89,7 +91,8 @@ private theorem GaugeEquivalence.compare (h : GaugeEquivalence side k z z') :
     EqOn (tempGauge z' * k) (frozen k * tempGauge z) (slab side) := by
   intro x hx
   have he := parallelTransport_gaugeWithin (ud_slab _) regularOn_one regularOn_one
-    (co_join h.reg) (h.gauge.smoothBundleMapOn.of_le (by decide)) h.join (smooth_line x).smoothOn (mapsTo_line hx)
+    (co_join h.reg) (h.gauge.smoothBundleMapOn.of_le (by decide)) h.join (smooth_line
+      x).smoothOn (mapsTo_line hx)
   rw [line_one, line_zero] at he
   simp only [Pi.mul_apply, tempGauge, he, frozen]
   simp [mul_assoc]
@@ -110,9 +113,9 @@ public theorem GaugeEquivalence.eqOn_temp (h : GaugeEquivalence side k z z') :
 end Yamabe.TorusCap.Boundary.TemporalGauge.Construction
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Size and changes of gauge
@@ -126,7 +129,6 @@ the norm used to measure these.
 Furthermore size controls the initial difference from reference.
 -/
 
-set_option autoImplicit false
 open scoped Yamabe.NormedInstances
 
 noncomputable section
@@ -154,7 +156,8 @@ public theorem temp_start (hz : P0.SmoothConfigOn 6 z (slab side)) (y : Tor3) :
   have h1 : (fun y => SpinGaugeGroup.vert (tempGauge z (0,y))) = 1 := by
     funext y
     simp [tempGauge_start z]
-  rw [temp, tan_pack_actW (ud_slab _) (smoothOn_of_ho hg.smoothBundleMapOn) hg.rotationBundle z (seam_mem_slab _),
+  rw [temp, tan_pack_actW (ud_slab _) (smoothOn_of_ho hg.smoothBundleMapOn) hg.rotationBundle z
+    (seam_mem_slab _),
     h1, onGauge_one]
 
 public theorem le_size (hz : P0.SmoothConfigOn 6 z (slab side))
@@ -220,7 +223,8 @@ public theorem GaugeEquivalence.size_eq_of_reference (h : GaugeEquivalence side 
   refine iSup_congr fun p => ?_
   rw [h.cov href _ (by omega) p.2.property.1, TangentialFiber.norm_uniformAct]
 
-public theorem GaugeEquivalence.size_eq_of_start (h : GaugeEquivalence side k z z') (θ : TorusAngles)
+public theorem GaugeEquivalence.size_eq_of_start (h : GaugeEquivalence side k z z') (θ
+  : TorusAngles)
     (h1 : ∀ y, k (0,y) = 1) :
     size side θ z' = size side θ z := by
   have he : seamG k = 1 := by
@@ -258,16 +262,15 @@ public theorem size_local (he : EqOn z z' (slab side)) (θ : TorusAngles) :
 end Yamabe.TorusCap.Boundary.TemporalGauge.Construction
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 Transition from tubes to the fixed temporal slab. Helper lemmas for
 regularity, flatness, and gauge invariance.
 -/
 
-set_option autoImplicit false
 open scoped Yamabe.NormedInstances
 
 noncomputable section
@@ -306,12 +309,14 @@ public theorem cut_flat
     (ht : t.Regular) (hw : 1/8 < t.width) (hB : B.Compatible t)
     (hz : ∀ x ∈ core t, B.bundle.SmoothConfigAt 6 z x)
     (hflat : ∀ x ∈ core t, B.bundle.adjointGaugeBundle.curvature z.A x = 0) :
-    ∀ x ∈ slab t.side, P0.adjointGaugeBundle.curvatureWithin (cutConfig t B z).A (slab t.side) x = 0 := by
+    ∀ x ∈ slab t.side, P0.adjointGaugeBundle.curvatureWithin (cutConfig t B z).A (slab t.side) x
+      = 0 := by
   intro x hx
   have hxd := slab_subset_domain hw hx
   have hxa : t x ∈ core t := ⟨x,hx,rfl⟩
   have hzs := (hz _ hxa).of_le (by decide : (1 : ℕ∞) ≤ 6)
-  have hp0 : P0.adjointGaugeBundle.RegularWithin 2 t.domain x := regularWithin_one.push SpinGaugeGroup.adj
+  have hp0 : P0.adjointGaugeBundle.RegularWithin 2 t.domain x :=
+    regularWithin_one.push SpinGaugeGroup.adj
   -- Restrict to the slab.
   rw [curvatureWithin_mono_of_mem_nhdsWithin hx (ud_slab _) t.uniqueDiffOnLeaves_domain
     (mem_of_superset self_mem_nhdsWithin (slab_subset_domain hw)) hp0
@@ -325,16 +330,21 @@ public theorem cut_flat
   have hf := (ht.smoothOn x hxd).of_le (show (2 : ℕ∞) ≤ ⊤ from le_top)
   have hq : q.RegularWithin 2 t.domain x := hb'.pull hf (mapsTo_univ _ _)
   have ha : q.SmoothConnectionWithin 1 A t.domain x :=
-    SmoothConnectionWithin.pullWithin hzs.A hxd t.uniqueDiffOnLeaves_domain uniqueDiffOnLeaves_univ hf (mapsTo_univ _ _)
+    SmoothConnectionWithin.pullWithin hzs.A hxd t.uniqueDiffOnLeaves_domain
+      uniqueDiffOnLeaves_univ hf (mapsTo_univ _ _)
       (hb'.of_le (by decide))
-  have hu : q.SmoothBundleMapWithin P0.adjointGaugeBundle 2 (SpinGaugeGroup.adj ∘ B.frame⁻¹) t.domain x :=
+  have hu : q.SmoothBundleMapWithin P0.adjointGaugeBundle 2 (SpinGaugeGroup.adj ∘ B.frame⁻¹)
+    t.domain x :=
     ((hB.smooth_frame x hxd).smoothBundleMapWithin.inv.of_le le_top).push SpinGaugeGroup.adj
   have he : q.curvatureWithin A t.domain x = 0 := by
     unfold q A
-    rw [curvatureWithin_pullWithin hxd t.uniqueDiffOnLeaves_domain uniqueDiffOnLeaves_univ hf (mapsTo_univ _ _) hb' hzs.A,
-      pullFormWithin, show B.bundle.adjointGaugeBundle.curvatureWithin z.A univ (t x) = 0 from hflat _ hxa]
+    rw [curvatureWithin_pullWithin hxd t.uniqueDiffOnLeaves_domain uniqueDiffOnLeaves_univ hf
+      (mapsTo_univ _ _) hb' hzs.A,
+      pullFormWithin, show B.bundle.adjointGaugeBundle.curvatureWithin z.A univ (t x)
+        = 0 from hflat _ hxa]
     exact map_zero (Alternating.pullL _)
-  change P0.adjointGaugeBundle.curvatureWithin (q.gaugeWithin P0.adjointGaugeBundle (SpinGaugeGroup.adj ∘ B.frame⁻¹) A t.domain) t.domain x = 0
+  change P0.adjointGaugeBundle.curvatureWithin (q.gaugeWithin P0.adjointGaugeBundle
+    (SpinGaugeGroup.adj ∘ B.frame⁻¹) A t.domain) t.domain x = 0
   rw [curvatureWithin_gaugeWithin hxd t.uniqueDiffOnLeaves_domain hq hp0 ha hu, he]
   exact map_zero (Alternating.mapL _)
 
@@ -350,7 +360,8 @@ public theorem via_cut
   have mem {p} (hp : p ∈ slab t.side) : t p ∈ U := hcore ⟨p,hp,rfl⟩
   have ha {p} (hp : p ∈ slab t.side) : B.bundle.SmoothBundleMapAt B.bundle 7 g (t p) :=
     hg.smoothBundleMapOn.smoothBundleMapAt (hU.mem_nhds (mem hp))
-  have hc {p} (hp : p ∈ slab t.side) : P0.SmoothBundleMapWithin P0 7 (gaugeLocal t B g) t.domain p :=
+  have hc {p} (hp : p ∈ slab t.side) : P0.SmoothBundleMapWithin P0 7 (gaugeLocal t B g) t.domain
+    p :=
     smoothBundleMapWithin_one_left.mpr (smoothFrameWithin_one.mpr
       ((smoothWithinAt_cutH_iff ht hB hB _ _ (slab_subset_domain hw hp)).mpr (ha hp)))
   refine ⟨cut_regular ht hw hB hz, ⟨?_, ?_⟩, ?_⟩
@@ -366,4 +377,4 @@ end Yamabe.TorusCap.Boundary.TemporalGauge.Construction
 
 end
 
-end OAI
+end ExoticFourSphere

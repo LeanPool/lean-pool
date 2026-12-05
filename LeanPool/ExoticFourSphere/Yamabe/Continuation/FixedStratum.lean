@@ -11,8 +11,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Continuation.InvariantActions
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.ActionDifferential
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.PairIndex
 
-namespace OAI
-
 /-!
 # The fixed layer
 
@@ -24,6 +22,8 @@ therefore the orientation condition for this layer is vacuous.
 Its equations are exactly the old equations restricted to fixed points. Thus
 the new layer is a `FixedStratum`.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -210,7 +210,8 @@ private theorem finish : Nonempty (FixedStratum l Utri) := by
     constructor
     · rintro ⟨x, _, hx, he⟩
       change Fixed Uop at x
-      exact ⟨x, (eq x).symm.trans (congrArg F hx), (eval s p x).symm.trans (congrArg Subtype.val he)⟩
+      exact ⟨x, (eq x).symm.trans (congrArg F hx), (eval s p x).symm.trans (congrArg Subtype.val
+        he)⟩
     · rcases q with ⟨q, y, hy, rfl⟩
       rintro ⟨x, hx, he⟩
       change Fixed Uop at y
@@ -234,9 +235,9 @@ public theorem partner {I : Type}
 end Yamabe.Continuation.PerturbedEquations.CentralQuotient
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 
@@ -253,4 +254,4 @@ end Yamabe.Continuation.PerturbedEquations
 
 end
 
-end OAI
+end ExoticFourSphere

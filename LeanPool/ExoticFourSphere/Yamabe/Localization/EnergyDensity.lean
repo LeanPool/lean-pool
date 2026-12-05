@@ -10,13 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.MetricDensit
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitDistancesDef
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.KineticEnergyDef
 
-namespace OAI
-
 /-!
 # Localization energy densities, guard and conclusions
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 
@@ -39,7 +37,8 @@ def regularOrbitIntegral (b : HybridGeometry X) (q : Equation X) (z : Configurat
   ∫ x, regularOrbitDensity b q z x ∂q.metric.volumeMeasure
 
 /-- Density of the distance to the union of the three orbits. -/
-def orbitDistanceDensity (b : HybridGeometry X) (q : Equation X) (z : Configuration X) (x : X) : ℝ :=
+def orbitDistanceDensity (b : HybridGeometry X) (q : Equation X) (z : Configuration X) (x : X)
+  : ℝ :=
   b.energyCutoff x * ((b.kahlerData x).distCalibratedOrbits (q.solderForm x) (z.v x)) ^ 2
 
 def orbitDistanceIntegral (b : HybridGeometry X) (q : Equation X) (z : Configuration X) : ℝ :=
@@ -57,7 +56,8 @@ def actionIntegral (b : HybridGeometry X) (q : Equation X) (B : Bundle X SpinGau
 /-- Error density allowed in the ramp region. -/
 def transitionDensity (b : HybridGeometry X) (q : Equation X) (z : Configuration X) (r : X → ℝ)
     (ρ : ℝ) (x : X) : ℝ :=
-  r x * b.energyCutoff x ^ 8 * max 0 ((b.kahlerData x).distRegularOrbit (q.solderForm x) (z.v x) - ρ)
+  r x * b.energyCutoff x ^ 8 * max 0 ((b.kahlerData x).distRegularOrbit (q.solderForm x) (z.v x)
+    - ρ)
 
 def transitionIntegral (b : HybridGeometry X) (q : Equation X) (z : Configuration X) (r : X → ℝ)
     (ρ : ℝ) : ℝ :=
@@ -78,4 +78,4 @@ end Yamabe.Localization.Energy
 
 end
 
-end OAI
+end ExoticFourSphere

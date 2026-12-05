@@ -9,13 +9,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.RegularPatc
 
 /-! Triviality of loop transport in small neighborhoods of a sheet junction. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -35,13 +34,15 @@ def closedTransverseHalfPlane : Set complexTwoSpace := {z|z.1.im = 0 ∧ z.2.im 
 lemma closedTransverseHalfPlane_closed : IsClosed closedTransverseHalfPlane :=
    ((isClosed_eq (by fun_prop) continuous_const).inter
       ((isClosed_eq (by fun_prop) continuous_const).inter
-      (isClosed_le continuous_const (show Continuous (fun z : complexTwoSpace => z.2.re) from by fun_prop))))
+      (isClosed_le continuous_const (show Continuous (fun z : complexTwoSpace =>
+        z.2.re) from by fun_prop))))
 
 lemma closedTransverseHalfPlane_star {K : Set complexTwoSpace} (n : K ∈ 𝓝 0) (v : Convex ℝ K) :
     ∃ x ∈ K\closedTransverseHalfPlane, StarConvex ℝ x (K\closedTransverseHalfPlane) := by
  let L (r : ℝ) : complexTwoSpace := (0,-↑r)
  have e : Tendsto L (𝓝[>] 0) (𝓝 0) := by
-   simpa[L, show (0, 0) = (0 : complexTwoSpace) from rfl] using ((show Continuous L from by unfold L; fun_prop).continuousWithinAt
+   simpa[L, show (0, 0) = (0 : complexTwoSpace) from rfl] using ((show Continuous L from by
+     unfold L; fun_prop).continuousWithinAt
       (x := 0) (s := Ioi 0)).tendsto
  obtain ⟨r,m,h⟩:=((show ∀ᶠr in 𝓝[>]0, L r∈K from e n).and self_mem_nhdsWithin).exists
  have p : r>0 := h
@@ -74,9 +75,11 @@ lemma margin_pass
      (a.near.and ((a.smoothAt.continuousAt.eventually (p := fun z => z ∈ A) c).and (e.and h))))
   let C := ball (0 : complexTwoSpace) r
   have s : DiffeoOn χ C := ⟨fun _ y => (w y).2.1, i.mono (fun _ m => (w m).1)⟩
-  obtain ⟨x, m, j⟩ := closedTransverseHalfPlane_star (ball_mem_nhds _ p) (convex_ball (0 : complexTwoSpace) _)
+  obtain ⟨x, m, j⟩ := closedTransverseHalfPlane_star (ball_mem_nhds _ p) (convex_ball (0
+    : complexTwoSpace) _)
   let L := χ '' (C\closedTransverseHalfPlane)
-  have o := isOpen_ball (x := (0 : complexTwoSpace)) (ε := r) |>.sdiff closedTransverseHalfPlane_closed
+  have o := isOpen_ball (x := (0 : complexTwoSpace)) (ε := r) |>.sdiff
+    closedTransverseHalfPlane_closed
   have g : IsOpen L := by
     obtain ⟨v, t, d⟩ := (s.mono sdiff_subset).exists_partialHomeomorph o
     unfold L; rw[←d,←t, v.image_source_eq_target]; exact v.open_target
@@ -105,10 +108,12 @@ lemma HasJunctionModel.first (e : HasJunctionModel W χ) :
 
 lemma HasJunctionModel.transfer_boundaryModel (e : HasJunctionModel W χ) :
     ∀ᶠz in 𝓝 0,z∈transverseHalfPlane→RegularSheetPoint W (χ z):= by
-  let j (u : complexTwoSpace) : complexTwoSpace := (toComplex u.1.re u.2.re, toComplex u.1.im u.2.im)
+  let j (u : complexTwoSpace) : complexTwoSpace := (toComplex u.1.re u.2.re,
+    toComplex u.1.im u.2.im)
   have c (u) : SmoothAt j u := by unfold j; fun_prop
   have swap (u) : j (j u) = u := Prod.ext (by simp[j, toComplex_pair]) (by simp[j, toComplex_pair])
-  have p(u):LocalDiffeoAt j u:=LeftInverseGerm.immersionAt (f:=j) (g:=j) ⟨c u,c _,Eventually.of_forall swap⟩ |>.localDiffeoAt_of_dim_eq (by simp)
+  have p(u):LocalDiffeoAt j u:=LeftInverseGerm.immersionAt (f:=j) (g:=j) ⟨c u,c
+    _,Eventually.of_forall swap⟩ |>.localDiffeoAt_of_dim_eq (by simp)
   filter_upwards[e.chart.near, eventually_eventually_nhds.mpr e.modelsJunction] with z a l t
   refine ⟨χ ∘ j, j z, congr_arg χ (swap z), (p _).join (swap z ▸ a), by simp[j, t.1, t.2.1],?_⟩
   have h : ContinuousAt (fun q : complexTwoSpace => q.1.im) (j z) := by fun_prop
@@ -140,12 +145,14 @@ lemma HasJunctionModel.pass
  have k := margin_pass u v a.chart
      (a.modelsJunction.mono fun _ r t => r.mpr (closedTransverseHalfPlane_in t))
      (h.mp (a.modelsJunction.mono fun _ r d m n => d <| junctionModel_no ⟨r.mp n, m⟩))
- exact a.transfer_boundaryModel.mp ((a.chart.smoothAt.continuousAt.eventually k).mono fun _ g j x => g (j x))
+ exact a.transfer_boundaryModel.mp ((a.chart.smoothAt.continuousAt.eventually k).mono fun _ g j
+   x => g (j x))
 
 lemma frequently_mem_thirdSheet:∃ᶠz in 𝓝 0, z∈transverseHalfPlane:=by
  let L (r : ℝ) : complexTwoSpace := (0,↑r)
  have e : Tendsto L (𝓝[>] 0) (𝓝 0) := by
-   simpa[L, show (0, 0) = (0 : complexTwoSpace) from rfl] using ((show Continuous L from by unfold L; fun_prop).continuousWithinAt
+   simpa[L, show (0, 0) = (0 : complexTwoSpace) from rfl] using ((show Continuous L from by
+     unfold L; fun_prop).continuousWithinAt
       (x := 0) (s := Ioi 0)).tendsto
  exact e.frequently (((show ∀ᶠr in 𝓝[>]0,(0:ℝ)<r from self_mem_nhdsWithin).mono
     fun _ i => (show L _ ∈ transverseHalfPlane from ⟨rfl, rfl, i⟩)).frequently)
@@ -156,4 +163,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -10,15 +10,15 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorAct
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.NearestPoint
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.NormalTubeAction
 
-namespace OAI
+/-!
+Uniform radii over a finite family of compact orbits.
+-/
+
+namespace ExoticFourSphere
 
 noncomputable section
 open Set Function Filter Metric
 open scoped Topology ContDiff RealInnerProductSpace
-
-/-!
-Uniform radii over a finite family of compact orbits.
--/
 
 namespace Yamabe.Monopole.NormalTube.Representation
 
@@ -70,7 +70,8 @@ theorem uniform_normal (x : ι → E) :
       HasUniqueNearestPoint (R.orbit (x i)) (v + w) ∧
       nearestPoint (R.orbit (x i)) (v + w) = v := by
   have loc : ∀ᶠ n in 𝓝 (0 : E), ∀ i, n ∈ (R.tangent (x i))ᗮ →
-      HasUniqueNearestPoint (R.orbit (x i)) (x i + n) ∧ nearestPoint (R.orbit (x i)) (x i + n) = x i := by
+      HasUniqueNearestPoint (R.orbit (x i)) (x i + n) ∧ nearestPoint (R.orbit (x i)) (x i + n)
+        = x i := by
     rw [eventually_all]
     intro i
     have ht : Tendsto (x i + ·) (𝓝 (0 : E)) (𝓝 (x i)) := by
@@ -103,7 +104,8 @@ private theorem finite_radius {p : ι → ℝ → Prop}
 
 theorem uniform_tube (x : ι → E) :
     ∃ r > 0, ∀ i y, infDist y (R.orbit (x i)) < r →
-      HasUniqueNearestPoint (R.orbit (x i)) y ∧ ContDiffAt ℝ ∞ (nearestPoint (R.orbit (x i))) y := by
+      HasUniqueNearestPoint (R.orbit (x i)) y ∧ ContDiffAt ℝ ∞ (nearestPoint (R.orbit (x i))) y
+        := by
   apply finite_radius
   · exact fun _ _ _ hab hb y hy => hb y (hy.trans hab)
   · exact fun i => R.exists_tube (x i)
@@ -137,7 +139,8 @@ theorem exists_smooth_infDist_sq :
 theorem exists_normal :
     ∃ r > 0, ∀ (i : CalibratedOrbit) (v w : Spinor), v ∈ i.orbit →
       (∀ T, ⟪Spinor.act T v, w⟫ = 0) → ‖w‖ < r →
-      infDist (v + w) i.orbit = ‖w‖ ∧ HasUniqueNearestPoint i.orbit (v + w) ∧ (nearestPoint i.orbit) (v + w) = v := by
+      infDist (v + w) i.orbit = ‖w‖ ∧ HasUniqueNearestPoint i.orbit (v + w) ∧
+        (nearestPoint i.orbit) (v + w) = v := by
   obtain ⟨r, hr, ht⟩ := rep.uniform_normal CalibratedOrbit.v
   refine ⟨r, hr, ?_⟩
   intro i v w hv hn hw
@@ -169,9 +172,9 @@ end Yamabe.Monopole.NormalTube.OrbitModel
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Nearest projection to the calibrated orbits. -/
 
@@ -216,7 +219,8 @@ theorem exists_smooth_infDist_sq :
 theorem exists_normal :
     ∃ r > 0, ∀ (i : CalibratedOrbit) (v w : Spinor), v ∈ i.orbit →
       (∀ T, ⟪Spinor.act T v, w⟫ = 0) → ‖w‖ < r →
-      infDist (v + w) i.orbit = ‖w‖ ∧ i.HasUniqueNearestPoint (v + w) ∧ i.nearestPoint (v + w) = v :=
+      infDist (v + w) i.orbit = ‖w‖ ∧ i.HasUniqueNearestPoint (v + w) ∧ i.nearestPoint (v + w)
+        = v :=
   NormalTube.OrbitModel.exists_normal
 
 theorem normal_rep (i : CalibratedOrbit) (v : Spinor) :
@@ -232,4 +236,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

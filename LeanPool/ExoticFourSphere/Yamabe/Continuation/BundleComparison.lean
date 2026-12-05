@@ -10,13 +10,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Continuation.LocalMetrizability
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import LeanPool.ExoticFourSphere.Yamabe.Continuation.LocalComparison
 
-namespace OAI
-
 /-! The associated bundle with fiber a second topological group. -/
+
+namespace ExoticFourSphere
 
 open Set Topology TopologicalSpace Function
 
-set_option autoImplicit false
 
 public section
 namespace Yamabe.Continuation.RationalCohomology.Principal
@@ -250,9 +249,9 @@ theorem hom_box [IsTopologicalGroup T] {V : Set Y}
 end Yamabe.Continuation.RationalCohomology.Principal
 end
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Comparing via the associated bundle
@@ -277,7 +276,6 @@ The locality here uses stalk comparison for flabby complexes, via `cohomologyEqu
 open Set Topology TopologicalSpace
 open scoped ContinuousMap
 
-set_option autoImplicit false
 
 namespace Yamabe.Continuation.RationalCohomology.Principal
 
@@ -373,4 +371,4 @@ public theorem acyclic_via_model [ContractibleSpace T]
 
 end Yamabe.Continuation.RationalCohomology.Principal
 
-end OAI
+end ExoticFourSphere

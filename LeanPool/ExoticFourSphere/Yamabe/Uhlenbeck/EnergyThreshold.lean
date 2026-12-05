@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.HardyClifford
 public import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.SobolevInequality
 
-namespace OAI
-
 /-! # Smallness threshold -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Uhlenbeck.Estimates
 
@@ -33,4 +33,4 @@ public lemma Hardy.small_formula :
 
 end Yamabe.Uhlenbeck.Estimates
 
-end OAI
+end ExoticFourSphere

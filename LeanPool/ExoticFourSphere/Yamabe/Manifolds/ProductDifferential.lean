@@ -5,11 +5,12 @@ Authors: OpenAI
 -/
 module
 
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 
-namespace OAI
-
 /-! Differentiating products and swap. -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -24,7 +25,8 @@ variable {X Y E F : Type*}
 lemma diffWithin_swap {s : Set (X × Y)} (hz : z ∈ s) (hs : UniqueDiffOnLeaves s) :
     diffWithin Prod.swap s z = (ContinuousLinearEquiv.prodComm ℝ E F).toContinuousLinearMap := by
   change diffWithin (fun p => (p.2, p.1)) s z = _
-  rw [diffWithin_prodMk hz hs smoothWithin_snd smoothWithin_fst, diffWithin_prod2 hz hs, diffWithin_prod1 hz hs]
+  rw [diffWithin_prodMk hz hs smoothWithin_snd smoothWithin_fst, diffWithin_prod2 hz hs,
+    diffWithin_prod1 hz hs]
   rfl
 
 lemma diff_swap (z : X × Y) :
@@ -53,10 +55,11 @@ lemma diffWithin_prodMap (hz : z ∈ s ×ˢ t) (hs : UniqueDiffOnLeaves s) (ht :
 lemma diff_prodMap (hf : SmoothAt 1 f z.1) (hg : SmoothAt 1 g z.2) :
     diff (Prod.map f g) z = (diff f z.1).prodMap (diff g z.2) := by
   simpa only [univ_prod_univ] using
-    diffWithin_prodMap (z := z) ⟨mem_univ _, mem_univ _⟩ uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ hf hg
+    diffWithin_prodMap (z := z) ⟨mem_univ _, mem_univ _⟩ uniqueDiffOnLeaves_univ
+      uniqueDiffOnLeaves_univ hf hg
 
 end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

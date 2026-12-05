@@ -11,13 +11,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Curvature
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Wedge
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Bracket
 
-namespace OAI
-
 /-! Curvature in local gauge calculus; commutator and Bianchi identities. -/
+
+namespace ExoticFourSphere
 
 public section
 
-set_option autoImplicit false
 
 namespace Yamabe.Uhlenbeck.RadialGauge
 
@@ -57,15 +56,18 @@ private theorem bracket (l : E4 →L[ℝ] Lie G) (a b : E4) :
 
 private theorem one_curvature (A : Connection E4 G) (x a b : E4) :
     (1 : Bundle E4 G).curvatureWithin A univ x ![a, b] = Formula.curvature (Lie.ad G) A x a b := by
-  rw [Bundle.one_curvatureWithin, ContinuousAlternatingMap.add_apply, dr_of1, bracket, Formula.curvature]
+  rw [Bundle.one_curvatureWithin, ContinuousAlternatingMap.add_apply, dr_of1, bracket,
+    Formula.curvature]
 
 theorem RegularConnection.curvature_framed (hn : RegularConnection P A s) {g : E4 → G}
     (hg : P.SmoothFrameOn ⊤ g s) (hx : x ∈ s) (a b : E4) :
     Lie.Ad G ((g x)⁻¹) (P.curvature A x ![a, b]) =
       fderiv ℝ (P.potential g A) x a b - fderiv ℝ (P.potential g A) x b a
       + Lie.ad G (P.potential g A x a) (P.potential g A x b) := by
-  have h := Bundle.curvatureWithin_potentialWithin (mem_univ x) univ_ud ((bundle_regularWithin_univ hn hx).of_le le_top)
-    ((smoothConnectionWithin_univ hn hx).of_le le_top) ((frame_smoothWithin_univ hn.op hg hx).of_le le_top)
+  have h := Bundle.curvatureWithin_potentialWithin (mem_univ x) univ_ud
+    ((bundle_regularWithin_univ hn hx).of_le le_top)
+    ((smoothConnectionWithin_univ hn hx).of_le le_top) ((frame_smoothWithin_univ hn.op hg
+      hx).of_le le_top)
   rw [map_inv]
   exact (DFunLike.congr_fun h.symm ![a, b]).trans (one_curvature _ x a b)
 
@@ -187,9 +189,11 @@ theorem covariantDeriv_comm_field (hn : RegularConnection P A s) (hv : SmoothSec
 
 theorem covariantDeriv_comm (hn : RegularConnection P A s) (hv : SmoothSection P ρ v s)
     (hx : x ∈ s) (a b : E4) :
-    covariantDeriv P A ρ a (covariantDeriv P A ρ b v) x - covariantDeriv P A ρ b (covariantDeriv P A ρ a v) x =
+    covariantDeriv P A ρ a (covariantDeriv P A ρ b v) x - covariantDeriv P A ρ b (covariantDeriv
+      P A ρ a v) x =
       ρ.dLie (P.curvature A x ![a, b]) (v x) := by
-  simpa only [fderiv_fun_const, Pi.zero_apply, zero_apply, sub_zero, covariantDeriv_zero_left, add_zero]
+  simpa only [fderiv_fun_const, Pi.zero_apply, zero_apply, sub_zero, covariantDeriv_zero_left,
+    add_zero]
     using covariantDeriv_comm_field (X := fun _ => a) (Y := fun _ => b)
       hn hv contDiffOn_const contDiffOn_const hx
 
@@ -201,10 +205,12 @@ theorem dv_comm (hn : RegularConnection P A s) (hv : SmoothSection P ρ v s) (hx
 
 theorem dv_covariantDeriv_comm (hn : RegularConnection P A s) (hv : SmoothSection P ρ v s)
     (hX : ContDiffOn ℝ ∞ X s) (hx : x ∈ s) (i : Fin 4) :
-    dv P A ρ i (fun y => covariantDeriv P A ρ (X y) v y) x - covariantDeriv P A ρ (X x) (dv P A ρ i v) x =
+    dv P A ρ i (fun y => covariantDeriv P A ρ (X y) v y) x - covariantDeriv P A ρ (X x) (dv P A
+      ρ i v) x =
       ρ.dLie (P.curvature A x ![E4.basis i, X x]) (v x)
       + covariantDeriv P A ρ (fderiv ℝ X x (E4.basis i)) v x := by
-  refine (covariantDeriv_comm_field (X := fun _ => E4.basis i) hn hv contDiffOn_const hX hx).trans ?_
+  refine (covariantDeriv_comm_field (X := fun _ => E4.basis i) hn hv contDiffOn_const hX
+    hx).trans ?_
   rw [fderiv_fun_const, Pi.zero_apply, zero_apply, sub_zero]
 
 theorem covariantDeriv_bianchi_field (hn : RegularConnection P A s)
@@ -217,7 +223,8 @@ theorem covariantDeriv_bianchi_field (hn : RegularConnection P A s)
         P.curvature A x ![fderiv ℝ Z x (Y x) - fderiv ℝ Y x (Z x), X x] +
         P.curvature A x ![fderiv ℝ X x (Z x) - fderiv ℝ Z x (X x), Y x] := by
   obtain ⟨t, ht, g, h⟩ := get_normal hn hx
-  rw [h.covariantDeriv_curvature (hY.mono ht) (hZ.mono ht), h.covariantDeriv_curvature (hZ.mono ht) (hX.mono ht),
+  rw [h.covariantDeriv_curvature (hY.mono ht) (hZ.mono ht), h.covariantDeriv_curvature (hZ.mono
+    ht) (hX.mono ht),
     h.covariantDeriv_curvature (hX.mono ht) (hY.mono ht), h.curvature, h.curvature, h.curvature]
   have mem := hn.op.mem_nhds hx
   exact Formula.bianchi _ h.smooth h.zero
@@ -226,4 +233,4 @@ theorem covariantDeriv_bianchi_field (hn : RegularConnection P A s)
 end Yamabe.Uhlenbeck.RadialGauge
 
 end
-end OAI
+end ExoticFourSphere

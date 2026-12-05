@@ -7,14 +7,17 @@ module
 
 public import LeanPool.ExoticFourSphere.GeometricTopology.SmoothEmbedding.LocalRegularity
 
-namespace OAI
+/-!
+# Smooth Embedding: Supported Motion
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 namespace GeometricTopology.SmoothEmbedding
 open Set Function Filter Metric Topology TopologicalSpace
 open scoped NNReal ContDiff
-set_option autoImplicit false
 noncomputable section
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
  [NormedAddCommGroup F] [NormedSpace ℝ F] {U V : Set E}
@@ -48,7 +51,10 @@ lemma SupportedIn.mono (t : a.SupportedIn U) (d : U ⊆ V) : a.SupportedIn V := 
 lemma SupportedIn.mem_iff (t : a.SupportedIn U) (x : E) : a x ∈ U ↔ x ∈ U := by
  constructor
  · intro v; by_contra h; exact h (by rwa [t.apply_of_notMem a h] at v)
- intro h; by_contra v; rw [show a x = x from a.homeomorph.injective (t.apply_of_notMem a v)] at v; exact v h
+ intro h
+ by_contra v
+ have eq := a.homeomorph.injective (t.apply_of_notMem a v)
+ exact v (eq.symm ▸ h)
 lemma SupportedIn.compose (x : a.SupportedIn U) (y : b.SupportedIn U) :
     (a.compose b).SupportedIn U := by
  obtain ⟨l, d, h, c⟩ := x; obtain ⟨k, m, v, w⟩ := y
@@ -59,7 +65,8 @@ lemma supported_identity : identity.SupportedIn U :=
     ⟨∅, empty_subset _, isCompact_empty, fun _ _ => rfl⟩
 variable [CompleteSpace E]
 def inverse (a : SmoothHomeomorph E) : SmoothHomeomorph E := ⟨a.homeomorph.symm, fun x =>
- RegularAt.inverse (e := a.homeomorph.toOpenPartialHomeomorph) (fun x _ => a.regularAt x) (mem_univ x)⟩
+ RegularAt.inverse (e := a.homeomorph.toOpenPartialHomeomorph) (fun x _ =>
+   a.regularAt x) (mem_univ x)⟩
 lemma SupportedIn.inverse (t : a.SupportedIn U) : a.inverse.SupportedIn U := by
  obtain ⟨k, u, v, w⟩ := t; exact ⟨k, u, v, fun x t => a.homeomorph.symm_apply_eq.mpr (w x t).symm⟩
 lemma of_gluing (v : E → E) (d : Continuous v) (b : Bijective v) (h : ∀ x, RegularAt v x) :
@@ -68,9 +75,10 @@ lemma of_gluing (v : E → E) (d : Continuous v) (b : Bijective v) (h : ∀ x, R
  have g := isOpenMap_iff_nhds_le.mpr (fun x => (h x).map_nhds.ge)
  exact ⟨⟨e.toHomeomorphOfContinuousOpen d g, h⟩, rfl⟩
 
-/-- Small ambient pushes specified by *any* smooth vector field displacement of sufficiently small constant. -/
+/-- Small ambient pushes specified by *any* smooth vector field displacement of sufficiently
+small constant. -/
 theorem from_lip [Nontrivial E] {V : E → E} (v : ContDiff ℝ ∞ V)
-    {K : ℝ≥0} (w : LipschitzWith K V) (k : K<1) : ∃ a : SmoothHomeomorph E, ∀ x, a x=x+V x := by
+    {K : ℝ≥0} (w : LipschitzWith K V) (k : K < 1) : ∃ a : SmoothHomeomorph E, ∀ x, a x=x+V x := by
  let A := ContinuousLinearEquiv.refl ℝ E
  let f (x : E) := x+V x
  have F : ApproximatesLinearOn f (A : E →L[ℝ] E) univ K := w.lipschitzOnWith |> fun t =>
@@ -87,7 +95,8 @@ theorem from_lip [Nontrivial E] {V : E → E} (v : ContDiff ℝ ∞ V)
  let q := fderiv ℝ V x
  have u : ‖q‖<1 := lt_of_le_of_lt (norm_fderiv_le_of_lipschitz ℝ w) k
  let X := Units.add (1 : (E →L[ℝ] E)ˣ) q (by simpa using u)
- exact ⟨ContinuousLinearEquiv.ofUnit X, (hasFDerivAt_id x).add ((v.differentiable (by simp)).differentiableAt.hasFDerivAt)⟩
+ exact ⟨ContinuousLinearEquiv.ofUnit X, (hasFDerivAt_id x).add ((v.differentiable (by
+   simp)).differentiableAt.hasFDerivAt)⟩
 
 /-- Compile foreach small positive OR negative real amount. -/
 theorem exists_small_perturbation [Nontrivial E] {V : E → E} (v : ContDiff ℝ ∞ V)
@@ -95,9 +104,10 @@ theorem exists_small_perturbation [Nontrivial E] {V : E → E} (v : ContDiff ℝ
     ∀ᶠ t : ℝ in 𝓝 (0:ℝ), ∃ b : SmoothHomeomorph E, b.SupportedIn U ∧ ∀ x, b x = x+t • V x := by
  obtain ⟨k, w⟩ := ContDiff.lipschitzWith_of_hasCompactSupport s v (by simp)
  have e : ∀ᶠ t:ℝ in 𝓝 0, ‖t‖₊*k<1 :=
-   (continuous_nnnorm.mul_const k).continuousAt.eventually_lt continuousAt_const (by simp)
+   (continuous_nnNorm.mul_const k).continuousAt.eventually_lt continuousAt_const (by simp)
  filter_upwards [e] with t e
- obtain ⟨b, v⟩ := from_lip (E := E) (show ContDiff ℝ ∞ (fun x => t • V x) from contDiff_const.smul v)
+ obtain ⟨b, v⟩ := from_lip (E := E) (show ContDiff ℝ ∞ (fun x =>
+   t • V x) from contDiff_const.smul v)
    ((lipschitzWith_smul t).comp w) e
  exact ⟨b, ⟨_, u, s, fun x d => by rw [v, image_eq_zero_of_notMem_tsupport d]; simp⟩, v⟩
 end SmoothHomeomorph
@@ -106,4 +116,4 @@ end GeometricTopology.SmoothEmbedding
 
 end
 
-end OAI
+end ExoticFourSphere

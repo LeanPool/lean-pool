@@ -13,8 +13,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Gauge.VelocityEquivariance
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.RegularAction
 import Mathlib.Analysis.Normed.Operator.Banach
 
-namespace OAI
-
 /-!
 # Closed/seam comparison on an abstract trace port
 
@@ -22,7 +20,7 @@ A slice for the boundary action gives a partial gauge fixing on the closed
 problem. With a match to the broken problem, get closed-to-broken comparison.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -91,7 +89,8 @@ include s
 
 private theorem gi_injective : Injective (c.gi w) := by
   intro a b h
-  exact LiePullback.ext h (s.k_injective (a.cond.symm.trans ((congrArg c.gaugeTrace h).trans b.cond)))
+  exact LiePullback.ext h (s.k_injective (a.cond.symm.trans ((congrArg c.gaugeTrace h).trans
+    b.cond)))
 
 /-- Exact sequence from transversality of the trace slice.
 The Lie algebra of gauges preserving the boundary condition (fiber product
@@ -184,7 +183,8 @@ private theorem regauge (hc : c.IsEquivariantProblem) (x : c.Configurations)
     (hx : s.small (c.traceMap x)) :
     ∃ f : c.Configurations → c.Configurations,
       Tendsto f (𝓝 x) (𝓝 x) ∧
-      ∀ᶠ y in 𝓝 x, s.small (c.traceMap (f y)) ∧ c.action.orbitProjection (f y) = c.action.orbitProjection y := by
+      ∀ᶠ y in 𝓝 x, s.small (c.traceMap (f y)) ∧ c.action.orbitProjection (f y)
+        = c.action.orbitProjection y := by
   obtain ⟨a, ha, ha1, ea⟩ := s.normalize _ hx
   obtain ⟨b, hb1, hb, eb⟩ := c.gaugeTrace.exists_section_one hc.surjective
   have ctr : Tendsto c.traceMap (𝓝 x) (𝓝 (c.traceMap x)) :=
@@ -209,12 +209,15 @@ private theorem compact (hc : c.IsEquivariantProblem)
     (h : IsCompact (c.action.orbitProjection '' W)) :
     IsCompact ((c.constrainedAction w).orbitProjection '' W) := by
   -- An inverse on the orbit quotient, defined wherever a small representative exists
-  let rep (y : c.action.OrbitSpace) : c.Configurations := Classical.epsilon fun x => s.small (c.traceMap x) ∧ c.action.orbitProjection x = y
+  let rep (y : c.action.OrbitSpace) : c.Configurations := Classical.epsilon fun x =>
+    s.small (c.traceMap x) ∧ c.action.orbitProjection x = y
   let inv := (c.constrainedAction w).orbitProjection ∘ rep
-  have mapConvergesOn_inv (x : c.Configurations) (hx : s.small (c.traceMap x)) : inv (c.action.orbitProjection x) = (c.constrainedAction w).orbitProjection x := by
+  have mapConvergesOn_inv (x : c.Configurations) (hx : s.small (c.traceMap x))
+    : inv (c.action.orbitProjection x) = (c.constrainedAction w).orbitProjection x := by
     let y := rep (c.action.orbitProjection x)
     have hrep : s.small (c.traceMap y) ∧ c.action.orbitProjection y = c.action.orbitProjection x :=
-      Classical.epsilon_spec (p := fun z => s.small (c.traceMap z) ∧ c.action.orbitProjection z = c.action.orbitProjection x) ⟨x, hx, rfl⟩
+      Classical.epsilon_spec (p := fun z => s.small (c.traceMap z) ∧ c.action.orbitProjection z
+        = c.action.orbitProjection x) ⟨x, hx, rfl⟩
     obtain ⟨g, hg⟩ := c.action.q_eq_q.mp hrep.2
     obtain ⟨k, rfl⟩ := s.lift_gauge hc htg y hrep.1 g (hg ▸ hx)
     exact (c.constrainedAction w).q_eq_q.mpr ⟨k, hg⟩
@@ -230,7 +233,8 @@ private theorem compact (hc : c.IsEquivariantProblem)
     filter_upwards [ef] with y hy
     exact ((mapConvergesOn_inv (f y) hy.1).symm.trans (congrArg inv hy.2))
   have compact := h.image_of_continuousOn hc_inv
-  have hEq : EqOn (inv ∘ c.action.orbitProjection) (c.constrainedAction w).orbitProjection W := fun _ hx => mapConvergesOn_inv _ (small _ hx)
+  have hEq : EqOn (inv ∘ c.action.orbitProjection) (c.constrainedAction w).orbitProjection W :=
+    fun _ hx => mapConvergesOn_inv _ (small _ hx)
   rwa [← image_comp, hEq.image_eq] at compact
 
 /-- Lifting island property to a subset of small-slice solutions. -/
@@ -269,7 +273,8 @@ orientation reflection. -/
 theorem joint
     {b : BoundaryTarget w.diag} {t : (p.prod p).TraceSpace → b.Target}
     (hb : b.Valid t) (rows : Cutting.Rows r b row t)
-    {e p' : InteriorProblem p} (cfg : c.Configurations → e.Configurations × p'.Configurations) (gau : c.GaugeGroup → e.GaugeGroup × p'.GaugeGroup)
+    {e p' : InteriorProblem p} (cfg : c.Configurations → e.Configurations × p'.Configurations)
+      (gau : c.GaugeGroup → e.GaugeGroup × p'.GaugeGroup)
     (U : Set c.Configurations) (V : Set (e.Configurations × p'.Configurations))
     (hc : c.IsEquivariantProblem) (he : e.IsEquivariantProblem) (hp : p'.IsEquivariantProblem)
     (hm : Cutting.Match c (e.prod p') cfg gau)
@@ -364,4 +369,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

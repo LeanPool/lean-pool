@@ -16,8 +16,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.KineticEnergy
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Local
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.NormalErrorBound
 
-namespace OAI
-
 /-!
 # Working in frames
 
@@ -25,7 +23,7 @@ namespace OAI
 * Infinitesimal projection to normal spinor variations.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Localization.InitialSolution.Exact
@@ -64,14 +62,17 @@ private lemma regularSpinor_lift {a : Spinor} (h : RegularSpinor a) :
     rw [map_one]
     exact h.free (SpinGaugeGroup.rot_gauge _) ((SpinGaugeGroup.pos_gauge g).symm ▸ hg)
   obtain ⟨ψ, hs, he⟩ := lift_action (fun g v => Spinor.gauge g v) hc
-    (Lie.exp GaugeGroup) (Lie.log GaugeGroup) (Lie.tendsto_log GaugeGroup) (Lie.exp_log_ee GaugeGroup)
+    (Lie.exp GaugeGroup) (Lie.log GaugeGroup) (Lie.tendsto_log GaugeGroup) (Lie.exp_log_ee
+      GaugeGroup)
     Spinor.act (fun ξ v => DFunLike.congr_fun (Spinor.gauge_exp ξ) v)
     a hf h.injective_act
-  refine ⟨_, SpinGaugeGroup.gauge.smooth.comp_smoothAt ((Lie.smooth_exp GaugeGroup).comp_smoothAt (sa_omega hs)), ?_⟩
+  refine ⟨_, SpinGaugeGroup.gauge.smooth.comp_smoothAt ((Lie.smooth_exp
+    GaugeGroup).comp_smoothAt (sa_omega hs)), ?_⟩
   filter_upwards [he] with q hq
   intro g rg eg
   rw [← SpinGaugeGroup.gauge_vert_of_rot_eq_one rg, SpinGaugeGroup.pos_gauge] at eg
-  exact (SpinGaugeGroup.gauge_vert_of_rot_eq_one rg).symm.trans (congrArg SpinGaugeGroup.gauge (hq _ eg))
+  exact (SpinGaugeGroup.gauge_vert_of_rot_eq_one rg).symm.trans (congrArg SpinGaugeGroup.gauge
+    (hq _ eg))
 
 private lemma sa_match {g : X → SpinGaugeGroup}
     (hv : SmoothAt ⊤ v x) (hw : SmoothAt ⊤ w x) (h : RegularSpinor (v x))
@@ -96,7 +97,8 @@ private lemma sa_match {g : X → SpinGaugeGroup}
 is a smooth gauge isomorphism. In frames e.g. at x, prescribe its
 value at x and recover it smoothly near x. -/
 lemma gauge_match {g : X → SpinGaugeGroup} (r : B.rotationBundle = C.rotationBundle)
-    (hv : B.positiveSpinors.SmoothSection ⊤ v) (hw : C.positiveSpinors.SmoothSection ⊤ w) (h : ∀ x, RegularSpinor (v x))
+    (hv : B.positiveSpinors.SmoothSection ⊤ v) (hw : C.positiveSpinors.SmoothSection ⊤ w) (h
+      : ∀ x, RegularSpinor (v x))
     (rg : ∀ y, rot (g y) = 1)
     (e : ∀ y, pos (g y) (v y) = w y) :
     B.Gauge C ⊤ g := by
@@ -125,8 +127,10 @@ private lemma fit_rotate (k : SpinGaugeGroup) {a w : Spinor} (ha : RegularSpinor
     (fun ξ => SpinGaugeGroup.act_pos k ξ a) w
 
 lemma exists_normal
-    (hv : B.positiveSpinors.SmoothSection ⊤ v) (hw : B.positiveSpinors.SmoothSection ⊤ w) (h : ∀ x, RegularSpinor (v x)) :
-    ∃ ξ, B.gaugeAlgebraBundle.SmoothSection ⊤ ξ ∧ ∀ x, NormalToGaugeOrbit (v x) (w x - Spinor.act (ξ x) (v x)) := by
+    (hv : B.positiveSpinors.SmoothSection ⊤ v) (hw : B.positiveSpinors.SmoothSection ⊤ w) (h
+      : ∀ x, RegularSpinor (v x)) :
+    ∃ ξ, B.gaugeAlgebraBundle.SmoothSection ⊤ ξ ∧ ∀ x, NormalToGaugeOrbit (v x) (w x -
+      Spinor.act (ξ x) (v x)) := by
   refine ⟨fun x => fit (v x, w x), ?_, fun x η => inner_pinv (h x).injective_act (w x) η⟩
   intro x
   have hs : SmoothAt ⊤ (fun y =>
@@ -140,9 +144,9 @@ lemma exists_normal
 end Yamabe.Localization.InitialSolution.Exact
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Parallel spinors
@@ -155,7 +159,6 @@ We record also the exact quadratic scaling of `kin` for varying a
 connection away from a parallel configuration.
 -/
 
-set_option autoImplicit false
 
 public section
 namespace Yamabe.Localization.InitialSolution.Exact
@@ -168,7 +171,8 @@ variable
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
-lemma frame_inv (hq : q.RegularBackground B.rotationBundle) (x : X) : (q.solderForm x).IsInvertible :=
+lemma frame_inv (hq : q.RegularBackground B.rotationBundle) (x : X)
+  : (q.solderForm x).IsInvertible :=
   (hq.solder x (Set.mem_univ x)).2.self_of_nhdsWithin (Set.mem_insert ..)
 
 private lemma nabla_shift_aux
@@ -221,7 +225,8 @@ private lemma transport {g : X → SpinGaugeGroup}
   have hg' : B.Gauge C 2 g := ⟨fun x => SmoothWithin.of_le (hg.1 x) le_top, hg.2⟩
   funext x
   rw [Pi.zero_apply, ← Equation.kineticDensity_eq_zero (frame_inv hq x),
-      Equation.kineticDensity_act_gauge hB hC r hq hz' hg', Equation.kineticDensity_eq_zero (frame_inv hq x), par]
+      Equation.kineticDensity_act_gauge hB hC r hq hz' hg', Equation.kineticDensity_eq_zero
+        (frame_inv hq x), par]
   rfl
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
@@ -247,7 +252,8 @@ lemma parallel_scale (par : q.nabla B z.A z.v = 0)
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i _
-  simp only [Configuration.add_A, Configuration.add_v, Configuration.smul_A, Configuration.smul_v, hw, smul_zero, add_zero]
+  simp only [Configuration.add_A, Configuration.add_v, Configuration.smul_A,
+    Configuration.smul_v, hw, smul_zero, add_zero]
   rw [nabla_shift par (t • dz.A), nabla_shift par dz.A, Pi.smul_apply,
     smul_apply, map_smul, smul_apply,
     norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
@@ -255,9 +261,9 @@ lemma parallel_scale (par : q.nabla B z.A z.v = 0)
 end Yamabe.Localization.InitialSolution.Exact
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Vanishing argument
@@ -267,7 +273,6 @@ smooth configurations and a continuously differentiable residual,
 with no first-order term by hypothesis.
 -/
 
-set_option autoImplicit false
 
 public section
 
@@ -340,4 +345,4 @@ end Yamabe.Localization.InitialSolution.Exact
 
 end
 
-end OAI
+end ExoticFourSphere

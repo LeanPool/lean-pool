@@ -9,8 +9,6 @@ public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.Analysis.Normed.Lp.WithLp
 public import Mathlib.Topology.Order
 
-namespace OAI
-
 /-!
 # Sign torsors of orientations
 
@@ -30,8 +28,10 @@ We also define these sign torsors when `V` is infinite-dimensional, so
 that operations do not need finite-dimensionality proofs in their
 signatures. Many lemmas then assume finite-dimensionality.
 
-This module provides definitions; see `OAI.Yamabe.Fredholm.OrientationMaps` for the induced maps.
+See `ExoticFourSphere.Yamabe.Fredholm.OrientationMaps` for the induced maps.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -39,7 +39,7 @@ namespace Yamabe.Fredholm
 
 open Module
 
-private opaque orient (V : Type*) [AddCommGroup V] [Module ℝ V] :
+@[irreducible] private noncomputable def orient (V : Type*) [AddCommGroup V] [Module ℝ V] :
     Σ T : Type, Torsor ℤˣ T := ⟨ℤˣ, inferInstance⟩
 
 public section
@@ -71,8 +71,6 @@ variable {U V W : Type*}
 instance : TopologicalSpace (LinearOrientation V) := ⊥
 instance : DiscreteTopology (LinearOrientation V) := ⟨rfl⟩
 
-open scoped Classical
-
 /-- `ℤˣ`-valued sign (intended for nonzero reals). -/
 def sign (x : ℝ) : ℤˣ := if 0 < x then 1 else -1
 
@@ -85,15 +83,17 @@ def basis {n : ℕ} (b : Basis (Fin n) ℝ V) : LinearOrientation V :=
 
 /-- Push-forward of orientations. -/
 @[irreducible]
-def map (e : V ≃ₗ[ℝ] W) : LinearOrientation V →ₛ LinearOrientation W :=
-  if _h : FiniteDimensional ℝ V then SignEquiv.pair (pos V) (basis ((finBasis ℝ V).map e))
+def map (e : V ≃ₗ[ℝ] W) : LinearOrientation V →ₛ LinearOrientation W := by
+  classical
+  exact if _h : FiniteDimensional ℝ V then SignEquiv.pair (pos V) (basis ((finBasis ℝ V).map e))
   else SignEquiv.pair (pos V) (pos W)
 
 /-- Push-forward of orientations by a bijective linear map,
 totalized to all linear maps. -/
 @[irreducible]
-def fmap (f : V →ₗ[ℝ] W) : LinearOrientation V →ₛ LinearOrientation W :=
-  if h : Function.Bijective f then map (.ofBijective f h)
+def fmap (f : V →ₗ[ℝ] W) : LinearOrientation V →ₛ LinearOrientation W := by
+  classical
+  exact if h : Function.Bijective f then map (.ofBijective f h)
   else SignEquiv.pair (pos V) (pos W)
 
 /-- Concatenation of bases. -/
@@ -103,8 +103,9 @@ def basisProd {n m : ℕ} (b : Basis (Fin n) ℝ V) (c : Basis (Fin m) ℝ W) :
 
 /-- Product orientation: first factor first. -/
 @[irreducible]
-def prod : LinearOrientation V →ₛ LinearOrientation W →ₛ LinearOrientation (V × W) :=
-  SignEquiv.pair (pos V) (SignEquiv.pair (pos W)
+def prod : LinearOrientation V →ₛ LinearOrientation W →ₛ LinearOrientation (V × W) := by
+  classical
+  exact SignEquiv.pair (pos V) (SignEquiv.pair (pos W)
     (if _ : FiniteDimensional ℝ V then
       if _ : FiniteDimensional ℝ W then
         basis (basisProd (finBasis ℝ V) (finBasis ℝ W))
@@ -148,4 +149,4 @@ end Yamabe.Fredholm
 
 end
 
-end OAI
+end ExoticFourSphere

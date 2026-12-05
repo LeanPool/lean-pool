@@ -9,13 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigFamilies
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SmoothConvergence
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.LeafwiseConfigs
 
-namespace OAI
-
 /-! ConfigConverges in family notation -/
+
+namespace ExoticFourSphere
 
 public section
 
-set_option autoImplicit false
 
 namespace Yamabe.Manifolds.Bundle
 
@@ -32,7 +31,8 @@ variable {g g' : I → X → SpinGaugeGroup} {g₀ g₀' : X → SpinGaugeGroup}
 omit [FiniteDimensional ℝ E] [RegularModel X ⊤] in
 theorem configConvergesOn_iff_configFamilyWithin :
     B.ConfigConvergesOn l n z z₀ s ↔
-      ∀ x ∈ s, B.ConfigFamilyWithin n (FilterLimit.extend z z₀) s (.limitPoint : FilterLimit l) x := by
+      ∀ x ∈ s, B.ConfigFamilyWithin n (FilterLimit.extend z z₀) s (.limitPoint
+        : FilterLimit l) x := by
   simp_rw [configFamilyWithin_param_iff_smoothConfigWithin]
   rfl
 
@@ -56,4 +56,4 @@ theorem ConfigConverges.configFamilyAt (h : B.ConfigConverges l n z z₀) (x : X
 end Yamabe.Manifolds.Bundle
 
 end
-end OAI
+end ExoticFourSphere

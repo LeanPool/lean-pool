@@ -20,20 +20,18 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinOriented
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Regularity
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.TaperOrientation
 
-namespace OAI
-
 /-! # The local half lift
 Generic interface for both the flat identification on the cap and the
 outer holonomy corridor formulas.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public noncomputable section
 namespace Yamabe.Surgery.Drilling.HolonomyTransfer
 
 open Filter Topology
-open Manifolds Monopole _root_.OAI.Yamabe.Localization
+open Manifolds Monopole _root_.ExoticFourSphere.Yamabe.Localization
 open scoped Yamabe.NormedInstances
 
 variable {Y F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -79,7 +77,8 @@ include F in
 omit [FiniteDimensional ℝ F] in
 lemma Lift.diff_lift (h : Lift f v y) (u : F) :
     diff v y u = ((diff f y u).1, (diff f y u).2.1 / 2, (diff f y u).2.2) := by
-  rw [← diff_congr h.lifts, diff_comp ((localDiffeomorphismAt_doubleAngle _).smoothAt.of_le le_top) (h.la.smoothAt.of_le le_top),
+  rw [← diff_congr h.lifts, diff_comp ((localDiffeomorphismAt_doubleAngle _).smoothAt.of_le
+    le_top) (h.la.smoothAt.of_le le_top),
     ContinuousLinearMap.comp_apply, diff_doubleAngle]
   simp
 
@@ -92,7 +91,8 @@ lemma Lift.diff_back (h : Lift f v y) (R : ℝ) (u : F) :
           ((diff v y u).1 + ((2 * π : ℝ) : ℂ) * Complex.I * (f y).1 * ((diff v y u).2.1 : ℂ)),
        mixC (diff v y u).2.1 (diff v y u).2.2,
        mixF (diff v y u).2.1 (diff v y u).2.2) := by
-  rw [back, diff_comp ((localDiffeomorphismAt_halfBack (k_pos R) _).smoothAt.of_le le_top) (h.la.smoothAt.of_le le_top),
+  rw [back, diff_comp ((localDiffeomorphismAt_halfBack (k_pos R) _).smoothAt.of_le le_top)
+    (h.la.smoothAt.of_le le_top),
     ContinuousLinearMap.comp_apply, diff_halfBack, h.zeta, mixC, mixF, neg_mul]
 
 section Pull
@@ -117,10 +117,12 @@ lemma orien_comp (o : Orientation X) (hg : LocalDiffeomorphismAt ⊤ g (u y))
     o.pull m y = (o.pull g).pull u y := by
   change (Fredholm.LinearOrientation.cmap (diff m y)).symm (o (m y)) = _
   rw [hm.eq_of_nhds, diff_congr hm, diff_comp (hg.smoothAt.of_le le_top) (hu.smoothAt.of_le le_top)]
-  change (Fredholm.LinearOrientation.fmap (((diff g (u y)).toLinearMap).comp (diff u y).toLinearMap)).symm _ = _
+  change (Fredholm.LinearOrientation.fmap (((diff g (u y)).toLinearMap).comp (diff u
+    y).toLinearMap)).symm _ = _
   rw [Fredholm.LinearOrientation.fmap_comp]
   · rw [Fredholm.SignEquiv.symm_apply_eq, Fredholm.SignEquiv.trans_apply]
-    simp only [Orientation.pull, Orientation.pullWithin, Fredholm.LinearOrientation.cmap, diff, Fredholm.SignEquiv.apply_symm_apply,
+    simp only [Orientation.pull, Orientation.pullWithin, Fredholm.LinearOrientation.cmap, diff,
+      Fredholm.SignEquiv.apply_symm_apply,
       Function.comp_apply]
   · exact (inv_diff hg).bijective
   · exact (inv_diff hu).bijective
@@ -139,7 +141,8 @@ omit [FiniteDimensional ℝ F] [FiniteDimensional ℝ G] in
 lemma ak_comp (a : X → TwistedAlmostKahler E) (hg : LocalDiffeomorphismAt ⊤ g (u y))
     (hu : LocalDiffeomorphismAt ⊤ u y)
     (hm : m =ᶠ[𝓝 y] g ∘ u) :
-    TwistedAlmostKahler.mpull m a y = TwistedAlmostKahler.mpull u (TwistedAlmostKahler.mpull g a) y := by
+    TwistedAlmostKahler.mpull m a y = TwistedAlmostKahler.mpull u (TwistedAlmostKahler.mpull g
+      a) y := by
   rw [← TwistedAlmostKahler.mpull_comp (hg.smoothAt.of_le le_top) (hu.smoothAt.of_le le_top)]
   rw [TwistedAlmostKahler.mpull, hm.eq_of_nhds, diff_congr hm]
   rfl
@@ -147,10 +150,12 @@ lemma ak_comp (a : X → TwistedAlmostKahler E) (hg : LocalDiffeomorphismAt ⊤ 
 omit [FiniteDimensional ℝ G] in
 lemma presents_comp {o : Orientation X} {a : Riemannian X} {b : X → TwistedAlmostKahler E}
     {e : Solder Z E4} {α : Form Z ℝ 1}
-    (h : TwistedAlmostKahler.Presents (o.pull g) (a.pull g) (TwistedAlmostKahler.mpull g b) e α (u y))
+    (h : TwistedAlmostKahler.Presents (o.pull g) (a.pull g) (TwistedAlmostKahler.mpull g b) e α
+      (u y))
     (hg : LocalDiffeomorphismAt ⊤ g (u y)) (hu : LocalDiffeomorphismAt ⊤ u y)
     (hm : m =ᶠ[𝓝 y] g ∘ u) :
-    TwistedAlmostKahler.Presents (o.pull m) (a.pull m) (TwistedAlmostKahler.mpull m b) (e.pull u) (pullForm u α) y := by
+    TwistedAlmostKahler.Presents (o.pull m) (a.pull m) (TwistedAlmostKahler.mpull m b) (e.pull
+      u) (pullForm u α) y := by
   apply (h.pull hu.smoothAt (inv_diff hu)).congr
   all_goals
     filter_upwards [hu.continuousAt.eventually hg.eventually, hu.eventually,
@@ -162,7 +167,8 @@ lemma presents_comp {o : Orientation X} {a : Riemannian X} {b : X → TwistedAlm
 end Pull
 
 venues X E
-variable {P : CornerProfile} {δ : ℝ} {raw : AmbientCapPoint → X} {o : Orientation X} {b : HybridGeometry X}
+variable {P : CornerProfile} {δ : ℝ} {raw : AmbientCapPoint → X} {o : Orientation X} {b
+  : HybridGeometry X}
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] in
@@ -182,27 +188,27 @@ lemma Lift.presents (h : Lift f v y) (hb : P.LocalModel δ R raw o b) (ht : Doub
       ((P.wedge R).pull (back R v)) (pullForm (back R v) CornerProfile.alpha) y := by
   rw [← h.norm_back] at hs
   refine presents_comp (hb.presents _ hs) (ht.la _ hs) (h.back_localDiffeomorphismAt R) ?_
-  filter_upwards [h.eventually, (h.back_localDiffeomorphismAt R).continuousAt.fst.norm.eventually (gt_mem_nhds hs)]
+  filter_upwards [h.eventually, (h.back_localDiffeomorphismAt
+    R).continuousAt.fst.norm.eventually (gt_mem_nhds hs)]
     with z hz hz' using hz.cap_eq ht hz'
 
 end Yamabe.Surgery.Drilling.HolonomyTransfer
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! # Rotation to a single-valued coframe
 We use `swivel` both on the cap and in cylindrical coordinates.
 -/
 
-set_option autoImplicit false
 
 @[expose] public noncomputable section
 namespace Yamabe.Surgery.Drilling.HolonomyTransfer
 
 open Filter Topology
-open Manifolds Monopole _root_.OAI.Yamabe.Localization
+open Manifolds Monopole _root_.ExoticFourSphere.Yamabe.Localization
 open scoped Yamabe.NormedInstances
 
 open TorusCap
@@ -219,7 +225,8 @@ def swivel (a : UnitAddCircle) : SO4 :=
 
 lemma swivel_apply (a : UnitAddCircle) (s t u v : ℝ) :
     SO4.mat (swivel a) (E4.mk s t u v) = concat (wave a * Complex.mk (-s) u) (t, v) := by
-  rw [swivel, map_mul, coordinate_identities.mat_rot01SO, Holonomy.coreFlipSO_mat, mul_apply_eq_comp,
+  rw [swivel, map_mul, coordinate_identities.mat_rot01SO, Holonomy.coreFlipSO_mat,
+    mul_apply_eq_comp,
     Holonomy.coreFlip_apply, rot01_apply]
   simp [rotCos, rotSin, concat, wave, add_comm]
 
@@ -308,4 +315,4 @@ end Yamabe.Surgery.Drilling.HolonomyTransfer
 
 end
 
-end OAI
+end ExoticFourSphere

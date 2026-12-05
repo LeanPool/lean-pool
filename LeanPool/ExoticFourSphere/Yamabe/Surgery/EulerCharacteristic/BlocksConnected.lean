@@ -9,14 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockAssembly
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockPoint.Topology
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalCharts
 
-namespace OAI
-
 /-!
 The two compact connected pieces of `blockManifold` meet in particular on the first
 corner stratum (fan 0).
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 
@@ -49,4 +47,4 @@ open Set BlockPoint
 end Yamabe.Surgery.EulerCharacteristic
 
 end
-end OAI
+end ExoticFourSphere

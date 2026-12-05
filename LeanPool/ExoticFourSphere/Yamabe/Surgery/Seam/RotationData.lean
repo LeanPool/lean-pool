@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.CollarData
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockLabels
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-namespace OAI
-
 /-!
 # Rotations and shear for a pants identification
 
@@ -36,6 +34,8 @@ twists; we blend the prescribed cuff values in Klein coordinates.
 `e.rotPhase` will be used to interpolate on the geometry side.
 -/
 
+namespace ExoticFourSphere
+
 public section
 noncomputable section
 namespace Yamabe.Surgery.Seam
@@ -48,14 +48,18 @@ variable (e : Seam)
 @[expose] def flip : Seam → Bool :=
   six false true false false false false
 
+/-- Iso defined by `Pants.symm e.perm e.flip`. -/
 @[expose] def iso : Pants → Pants := Pants.symm e.perm e.flip
 
+/-- Iso inv defined by `Pants.symm e.perm.symm e.flip`. -/
 @[expose] def isoInv : Pants → Pants := Pants.symm e.perm.symm e.flip
 
 /-! ## Rotation -/
 
+/-- Rot lo defined by `1/2000`. -/
 @[expose] def rotLo : ℝ := 1/2000
 
+/-- Rot hi defined by `1/1000`. -/
 @[expose] def rotHi : ℝ := 1/1000
 
 /-- Which lift of rear panel to use at target cuff j. At seam 1:
@@ -94,6 +98,7 @@ def rot : Pants → Pants := rotateBy e.rotAdd
 
 theorem rot_def : e.rot = rotateBy e.rotAdd := by rfl
 
+/-- Rot inv defined by `rotateBy (-e.rotAdd)`. -/
 def rotInv : Pants → Pants := rotateBy (-e.rotAdd)
 
 theorem rotInv_def : e.rotInv = rotateBy (-e.rotAdd) := by rfl
@@ -144,4 +149,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

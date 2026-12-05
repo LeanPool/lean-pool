@@ -10,14 +10,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.BoundaryCom
 
 /-! Conditions for attachment classes to generate homology. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -59,7 +58,8 @@ lemma NormalCollapse.spansBasis_intersectionMatrix
  obtain ⟨t, s, y⟩ := span_of_attaching_classes d a b w h
  refine ⟨s, funext fun r => (Eq.trans ?_ (j r _ (m r)))⟩
  rw [y, map_add, map_sum, map_sum]
- simp [map_smul, (m r).degreeHom_coreClass a.sourceAdmissible, intersectionMatrix, columnCombination]
+ simp [map_smul, (m r).degreeHom_coreClass a.sourceAdmissible, intersectionMatrix,
+   columnCombination]
 
 /-- Predicates admitting column operations. -/
 structure ClosedUnderColumnOperations (P : integerColumns I J → Prop) [DecidableEq J] : Prop where
@@ -101,7 +101,8 @@ lemma ContainsBasisVectors.preserved_by_update
 omit [DecidableEq I] [Fintype I] in
 lemma columnCombination_step (A : integerColumns I J)
  {j k} (q : j ≠ k) (u : ℤ) (t : J → ℤ) :
-   columnCombination (update A j (A j + fun r => u*A k r)) (update t k (t k-u*t j)) = columnCombination A t := by
+   columnCombination (update A j (A j + fun r => u*A k r)) (update t k (t k-u*t j))
+     = columnCombination A t := by
  unfold columnCombination; ext i
  have e (f : J → ℤ) := Finset.add_sum_erase Finset.univ f (Finset.mem_univ j)
  have v (f : J → ℤ) := Finset.add_sum_erase (Finset.univ.erase j) f
@@ -133,9 +134,11 @@ lemma ClosedUnderColumnOperations.reduce_coefficient_norm
  (t : J → ℤ)
  {j k} (q : j ≠ k) (a : t j ≠ 0)
  (b : (t j).natAbs ≤ (t k).natAbs) (c : A j i ≠ 0) :
- ∃ B, P B ∧ ContainsBasisVectors B s ∧ ∃ u, sumNatAbs u < sumNatAbs t ∧ columnCombination B u = columnCombination A t := by
+ ∃ B, P B ∧ ContainsBasisVectors B s ∧ ∃ u, sumNatAbs u < sumNatAbs t ∧ columnCombination B u
+   = columnCombination A t := by
  obtain ⟨u, e, v⟩ := exists_signed_difference_smaller a b
- refine ⟨_, o.add_signed_column p e q, ContainsBasisVectors.preserved_by_update h g c _, _,?_, columnCombination_step _ q u _⟩
+ refine ⟨_, o.add_signed_column p e q, ContainsBasisVectors.preserved_by_update h g c _, _,?_,
+   columnCombination_step _ q u _⟩
  refine Finset.sum_lt_sum ?_ ⟨k, Finset.mem_univ _, by simpa using v⟩
  intro z _
  by_cases w : z = k
@@ -196,7 +199,8 @@ lemma ClosedUnderColumnOperations.exists_injection_of_basis (o : ClosedUnderColu
  suffices k : ∀ s,∃ A, P A ∧ ContainsBasisVectors A s by
     obtain ⟨A, d, v⟩ := k Finset.univ
     choose f e using (fun i => v i (Finset.mem_univ _))
-    exact ⟨_, d, f, fun i j h => basisVector_inj ((e _).symm.trans ((congr_arg _ h).trans (e _))), e⟩
+    exact ⟨_, d, f, fun i j h => basisVector_inj ((e _).symm.trans ((congr_arg _ h).trans (e
+      _))), e⟩
  intro s
  induction s using Finset.induction_on with
  | empty =>
@@ -221,4 +225,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

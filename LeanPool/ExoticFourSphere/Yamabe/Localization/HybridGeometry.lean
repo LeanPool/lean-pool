@@ -10,9 +10,10 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MeasuredManifold
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Metric
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerDef
 
-/-! A metric, pointwise almost-Kähler data and a scalar cutoff interpolate between ordinary and calibrated regions. Separate cutoff functions enter the equation and the energy estimates. -/
+/-! A metric, pointwise almost-Kähler data and a scalar cutoff interpolate between ordinary and
+calibrated regions. Separate cutoff functions enter the equation and the energy estimates. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Hybrid geometry for localization
@@ -21,7 +22,6 @@ Raw geometry. `σ` switches between ordinary (`0`) and calibrated (`1`) equation
 Energy cutoff `chi` switches separately.
 -/
 
-set_option autoImplicit false
 @[expose] public noncomputable section
 
 open Set Filter Topology
@@ -39,7 +39,9 @@ variable (X)
 
 /-- Input geometry. twisted almost-Kähler data are used only where `σ` is positive. -/
 structure HybridGeometry where
+  /-- G of `HybridGeometry`, of type `Riemannian X`. -/
   g : Riemannian X
+  /-- Kahler data of `HybridGeometry`, of type `X → TwistedAlmostKahler E`. -/
   kahlerData : X → TwistedAlmostKahler E
   σ : X → ℝ
 
@@ -94,4 +96,4 @@ end Yamabe.Localization
 
 end
 
-end OAI
+end ExoticFourSphere

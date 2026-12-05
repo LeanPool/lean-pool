@@ -9,14 +9,15 @@ public import LeanPool.ExoticFourSphere.GeometricTopology.TorusSubdivision.Simul
 
 /-! Each subdivision stage records the identified closed sets and the remaining cells. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 namespace GeometricTopology.TorusSubdivision
-open Function Set Topology TopologicalSpace Metric Filter _root_.OAI.GeometricTopology.Shrinking NestedDecomposition InvarianceOfDomain
+open Function Set Topology TopologicalSpace Metric Filter
+  _root_.ExoticFourSphere.GeometricTopology.Shrinking
+  NestedDecomposition InvarianceOfDomain
 open scoped TorusSubdivision InvarianceOfDomain.Point OnePoint
-set_option autoImplicit false
 noncomputable section
 
 /-- Bookkeeping for the plugs to maintain agreement at the NEXT stage only. -/
@@ -43,7 +44,8 @@ abbrev identifiedPart (x : Set CompactifiedSpace) := g.wholeBand ∩ x
 
 structure Compatible (g : SubdivisionCell) {S V : Set CompactifiedSpace} (b : CompactGraph S V)
     (G : Set CompactifiedSpace) : Prop where
-  boundary_match (x y : SquareBoundary) (k) (v : k ∈ g.I.closedInterval) : b.rel (g.chart.map ((circlePoint x, y), k)) (g.region.attachingMap (x, g.profile.disk y v))
+  boundary_match (x y : SquareBoundary) (k) (v : k ∈ g.I.closedInterval)
+    : b.rel (g.chart.map ((circlePoint x, y), k)) (g.region.attachingMap (x, g.profile.disk y v))
   wall : g.identifiedPart S ⊆ g.lateralBoundary
   interior_disjoint : Disjoint (interior g.region.carrier) V
   removed_subset : g.wholeBand \ g.remainder ⊆ G
@@ -58,7 +60,8 @@ lemma remainder_subset : g.remainder ⊆ g.wholeBand :=
     g.chart.region_mono g.subdivision.intervals_subset
 
 lemma rest_compact : IsCompact g.remainder := g.chart.compact_region (IsCompact.of_isClosed_subset
-  (isCompact_Icc (α := ℝ) (a := g.I.a) (b := g.I.z)) g.subdivision.run_closed g.subdivision.intervals_subset)
+  (isCompact_Icc (α := ℝ) (a := g.I.a) (b := g.I.z)) g.subdivision.run_closed
+    g.subdivision.intervals_subset)
 
 include p
 lemma Compatible.mem_region {x y} (h : x ∈ g.lateralBoundary) (f : b.rel x y) :
@@ -69,9 +72,11 @@ lemma Compatible.mem_region {x y} (h : x ∈ g.lateralBoundary) (f : b.rel x y) 
 
 lemma Compatible.boundary_subset : g.lateralBoundary ⊆ S := by
   rintro _ ⟨x, ⟨v, i⟩, rfl⟩
-  exact b.mem_source (p.boundary_match (boundaryEquivSphere.symm ⟨x.1.1, (show x.1 ∈ boundaryTorus from v).1⟩) x.1.2 x.2 i)
+  exact b.mem_source (p.boundary_match (boundaryEquivSphere.symm ⟨x.1.1,
+    (show x.1 ∈ boundaryTorus from v).1⟩) x.1.2 x.2 i)
 
-lemma Compatible.intersects_both : (S ∩ g.wholeBand).Nonempty ∧ (V ∩ g.region.carrier).Nonempty := by
+lemma Compatible.intersects_both : (S ∩ g.wholeBand).Nonempty ∧ (V ∩ g.region.carrier).Nonempty
+  := by
   let x : BandSpace := ((circlePoint markedAngle, markedAngle), g.I.a)
   have v : g.chart.map x ∈ g.lateralBoundary := mem_image_of_mem _ (show x ∈ boundaryTorus ×ˢ _ from
     ⟨(mem_boundaryTorus _).mpr (norm_ring _), g.I.low⟩)
@@ -105,7 +110,8 @@ namespace SubdivisionStage
 variable {f : AttachingRegion → Prop} (p : SubdivisionStage f)
 include p
 lemma regions_disjoint : Pairwise (Disjoint on fun i => (p.cells i).region.carrier) := fun i j h =>
-  Disjoint.mono ((p.cells i).region_subset.trans interior_subset) ((p.cells j).region_subset.trans interior_subset) (p.disjoint_balls h)
+  Disjoint.mono ((p.cells i).region_subset.trans interior_subset) ((p.cells
+    j).region_subset.trans interior_subset) (p.disjoint_balls h)
 end SubdivisionStage
 
 end
@@ -113,4 +119,4 @@ end GeometricTopology.TorusSubdivision
 
 end
 
-end OAI
+end ExoticFourSphere

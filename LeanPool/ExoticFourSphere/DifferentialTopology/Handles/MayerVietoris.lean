@@ -9,14 +9,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.SecondHomol
 
 /-! Mayer–Vietoris arguments for the homology of a handle attachment. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -43,7 +42,8 @@ lemma chainMap_eq_of_support {A : Set X} {f g : C(X, Y)}
    (e : EqOn f g A) (x : ChainGroup ℤ X 3) (a : SupportedIn A x) :
  (mapChains f).f x = (mapChains g).f x := by
  obtain ⟨z, rfl⟩ := (subspaceInclusion_range (n := 3) (k := ℤ) A).ge a
- rw [pushforward_comp, pushforward_comp, show f.comp (subtypeMap A) = g.comp (subtypeMap A) from ContinuousMap.ext
+ rw [pushforward_comp, pushforward_comp, show f.comp (subtypeMap A)
+   = g.comp (subtypeMap A) from ContinuousMap.ext
       fun _ => e (Subtype.prop _)]
 
 lemma chainMap_sub_eq_on_cover
@@ -51,7 +51,8 @@ lemma chainMap_sub_eq_on_cover
     (w : univ ⊆ interior A ∪ interior B)
     (a : EqOn f g A) (b : EqOn h i A)
     (l : EqOn f h B) (r : EqOn g i B) :
-    (mapChains (k := ℤ) f).homologyMap 3 - (mapChains g).homologyMap 3 = (mapChains h).homologyMap 3 - (mapChains i).homologyMap 3 := by
+    (mapChains (k := ℤ) f).homologyMap 3 - (mapChains g).homologyMap 3
+      = (mapChains h).homologyMap 3 - (mapChains i).homologyMap 3 := by
  rw [← Hom.homologyMap_sub,← Hom.homologyMap_sub]
  apply LinearMap.ext
  intro v
@@ -82,4 +83,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

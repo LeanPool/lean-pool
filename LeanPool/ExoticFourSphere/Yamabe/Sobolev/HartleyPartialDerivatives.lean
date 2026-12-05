@@ -9,14 +9,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.HartleyKernel
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.Calculus.ParametricIntegral
 
-namespace OAI
-
 /-!
 # Hartley coefficients of a partial derivative
 
 `hartleyCoefficient_partial` is integration by parts in one coordinate. It need not be
 assumed that the function is differentiable in other coordinates.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -59,11 +59,13 @@ lemma hasFDerivAt_cas_twrap (n : ι → ℤ) (x : ι → ℝ) :
 
 variable [DecidableEq ι]
 
-lemma hasDerivAt_axis
+omit [Fintype ι] in
+lemma hasDerivAt_axis [Finite ι]
     {f : UnitAddTorus ι → E} {x : ι → ℝ} {L : (ι → ℝ) →L[ℝ] E}
     (hf : HasFDerivAt (f ∘ torusQuotient) L x) (i : ι) :
     HasDerivAt (fun r : ℝ => f (torusQuotient x + torusQuotient (Pi.single i r)))
       (L (Pi.single i 1)) 0 := by
+  let := Fintype.ofFinite ι
   have h : HasDerivAt (fun r : ℝ => x + Pi.single i r) (Pi.single i 1) 0 :=
     (ContinuousLinearMap.single ℝ (fun _ : ι => ℝ) i).hasFDerivAt.hasDerivAt.const_add x
   have hf' : HasFDerivAt (f ∘ torusQuotient) L (x + Pi.single i 0) := by simpa
@@ -131,4 +133,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -13,8 +13,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.TensorConnection
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionTransport
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothAt.SecondDifferential
 
-namespace OAI
-
 /-!
 # The Levi-Civita connection
 
@@ -31,6 +29,8 @@ derivative of its differential is both symmetric and skew after using
 opposite slots of the metric, hence zero.
 -/
 
+namespace ExoticFourSphere
+
 public section
 
 noncomputable section
@@ -39,7 +39,6 @@ namespace Yamabe.Manifolds
 open Filter Set Topology
 open scoped Yamabe.NormedInstances
 
-set_option autoImplicit false
 -- We keep uniform base hypotheses in API lemmas.
 
 variable {X : Type*} [TopologicalSpace X] [Space X]
@@ -131,8 +130,10 @@ omit [FiniteDimensional ℝ E] in
 private lemma zero_covariantDerivativeWithin_symm (hg : g.SmoothMetricWithin 1 s x) (hx : x ∈ s)
     (hs : UniqueDiffOnLeaves s)
     (u v w : E) :
-    (tangentBundle X).gram.covariantDerivativeWithin 0 g s x u v w = (tangentBundle X).gram.covariantDerivativeWithin 0 g s x u w v := by
-  simpa only [VectorConnection.gram_zero] using Bundle.covariantDerivativeWithin_gram_symm hx hs (tangentBundle_frame_self x) hg 0 u v w
+    (tangentBundle X).gram.covariantDerivativeWithin 0 g s x u v w
+      = (tangentBundle X).gram.covariantDerivativeWithin 0 g s x u w v := by
+  simpa only [VectorConnection.gram_zero] using Bundle.covariantDerivativeWithin_gram_symm hx hs
+    (tangentBundle_frame_self x) hg 0 u v w
 
 /-- Torsion-freeness, expressed in centered coordinate frames. -/
 lemma leviCivitaWithin_symm (hg : g.SmoothMetricWithin 1 s x) (hx : x ∈ s)
@@ -146,33 +147,39 @@ lemma leviCivitaWithin_metric (hg : g.SmoothMetricWithin 1 s x) (hx : x ∈ s)
     (tangentBundle X).gram.covariantDerivativeWithin (g.leviCivitaWithin s).gram g s x = 0 := by
   ext u v w
   rw [Bundle.covariantDerivativeWithin_gram]
-  have b := Riemannian.christoffel_metric hg.isGram (zero_covariantDerivativeWithin_symm hg hx hs) u v w
+  have b := Riemannian.christoffel_metric hg.isGram (zero_covariantDerivativeWithin_symm hg hx
+    hs) u v w
   rw [Riemannian.leviCivitaWithin]
   exact sub_eq_zero.mpr b
 
 omit [RegularModel X ⊤] in
-lemma leviCivitaWithin_eq (hg : g.SmoothMetricWithin 1 s x) (_hx : x ∈ s) (_hs : UniqueDiffOnLeaves s)
+lemma leviCivitaWithin_eq (hg : g.SmoothMetricWithin 1 s x) (_hx : x ∈ s) (_hs
+  : UniqueDiffOnLeaves s)
     {A : VectorConnection X E}
     (hm : (tangentBundle X).gram.covariantDerivativeWithin A.gram g s x = 0)
     (ht : ∀ u v, A x u v = A x v u) :
     g.leviCivitaWithin s x = A x := by
-  rw [Riemannian.leviCivitaWithin_eq_add hg.isGram A ht, hm, Riemannian.christoffel_zero hg.isGram, add_zero]
+  rw [Riemannian.leviCivitaWithin_eq_add hg.isGram A ht, hm, Riemannian.christoffel_zero
+    hg.isGram, add_zero]
 
 omit [RegularModel X ⊤] in
 lemma leviCivitaWithin_eq_add (hg : g.SmoothMetricWithin 1 s x) (_hx : x ∈ s)
     (_hs : UniqueDiffOnLeaves s)
     (A : VectorConnection X E) (ht : ∀ u v, A x u v = A x v u) :
     g.leviCivitaWithin s x =
-      A x + Riemannian.christoffel (g x) ((tangentBundle X).gram.covariantDerivativeWithin A.gram g s x) :=
+      A x + Riemannian.christoffel (g x) ((tangentBundle X).gram.covariantDerivativeWithin
+        A.gram g s x) :=
   Riemannian.leviCivitaWithin_eq_add hg.isGram A ht
 
 lemma diffWithin_pairing (hg : g.SmoothMetricWithin 1 s x) (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     {v w : X → E}
-    (hv : (tangentBundle X).SmoothSectionWithin 1 v s x) (hw : (tangentBundle X).SmoothSectionWithin 1 w s x) (z : E) :
+    (hv : (tangentBundle X).SmoothSectionWithin 1 v s x) (hw : (tangentBundle
+      X).SmoothSectionWithin 1 w s x) (z : E) :
     diffWithin (fun y => g y (v y) (w y)) s x z =
       g x ((tangentBundle X).covariantDerivativeWithin (g.leviCivitaWithin s) v s x z) (w x) +
       g x (v x) ((tangentBundle X).covariantDerivativeWithin (g.leviCivitaWithin s) w s x z) := by
-  rw [Bundle.diffWithin_pairing hx hs (tangentBundle_frame_self x) hg.smoothSectionWithin hv hw (g.leviCivitaWithin s), hg.leviCivitaWithin_metric hx hs]
+  rw [Bundle.diffWithin_pairing hx hs (tangentBundle_frame_self x) hg.smoothSectionWithin hv hw
+    (g.leviCivitaWithin s), hg.leviCivitaWithin_metric hx hs]
   simp
 
 end Bundle.SmoothFiberMetricWithin
@@ -185,7 +192,8 @@ variable [FiniteDimensional ℝ E] {g : Riemannian E} {s : Set E} {x : E}
 omit [FiniteDimensional ℝ E] in
 private lemma covariantDerivativeWithin_normed :
     (tangentBundle E).gram.covariantDerivativeWithin 0 g s x = diffWithin g s x := by
-  rw [tangentBundle_self, Bundle.gram, Bundle.hom_one_one, Bundle.hom_one_one, Bundle.one_covariantDerivativeWithin_zero_conn]
+  rw [tangentBundle_self, Bundle.gram, Bundle.hom_one_one, Bundle.hom_one_one,
+    Bundle.one_covariantDerivativeWithin_zero_conn]
 
 omit [FiniteDimensional ℝ E] in
 lemma Riemannian.leviCivitaWithin_normed (_hx : x ∈ s) :
@@ -224,11 +232,14 @@ lemma Bundle.covariantDerivativeWithin_diffWithin_asymm (A : VectorConnection X 
       (A.hom (Connection.pullWithin f s B)) (diffWithin f s) s x
     H u v - H v u = diffWithin f s x (A x v u - A x u v) := by
   have h : diffWithin (fun y =>
-        (((tangentBundle X).hom ((tangentBundle Y).pull f)).frame x y).symm (diffWithin f s y)) s x u v =
+        (((tangentBundle X).hom ((tangentBundle Y).pull f)).frame x y).symm (diffWithin f s y))
+          s x u v =
       diffWithin (fun y =>
-        (((tangentBundle X).hom ((tangentBundle Y).pull f)).frame x y).symm (diffWithin f s y)) s x v u :=
+        (((tangentBundle X).hom ((tangentBundle Y).pull f)).frame x y).symm (diffWithin f s y))
+          s x v u :=
     hf.isSymmDiffWithin hx hs u v
-  simp only [covariantDerivativeWithin, add_apply, ContinuousLinearMap.flip_apply, VectorConnection.hom_apply,
+  simp only [covariantDerivativeWithin, add_apply, ContinuousLinearMap.flip_apply,
+    VectorConnection.hom_apply,
     sub_apply, Connection.pullWithin, ContinuousLinearMap.comp_apply]
   rw [h, hB, map_sub]
   abel
@@ -241,14 +252,18 @@ lemma Riemannian.exists_symmetric_ref [RegularModel X ⊤] [CompleteSpace E] (x 
   let e := (tangentBundle X).frame x
   let A : VectorConnection X E := (1 : VectorBundle X E).gauge (tangentBundle X) e 0
   refine ⟨A, ?_, ?_⟩
-  · have h0 : (1 : VectorBundle X E).SmoothConnectionWithin ⊤ 0 univ x := Bundle.smoothConnectionWithin_one_iff.mpr Bundle.smoothSectionWithin_zero
-    exact h0.gaugeWithin (mem_univ x) uniqueDiffOnLeaves_univ Bundle.regularWithin_one (regular_tangentBundle X).regularWithin Bundle.smoothFrameWithin_frame.smoothBundleMapWithin
+  · have h0 : (1 : VectorBundle X E).SmoothConnectionWithin ⊤ 0 univ x :=
+    Bundle.smoothConnectionWithin_one_iff.mpr Bundle.smoothSectionWithin_zero
+    exact h0.gaugeWithin (mem_univ x) uniqueDiffOnLeaves_univ Bundle.regularWithin_one
+      (regular_tangentBundle X).regularWithin Bundle.smoothFrameWithin_frame.smoothBundleMapWithin
   filter_upwards [chartSource_mem x] with y hy
-  have he : (1 : VectorBundle X E).SmoothBundleMapWithin (tangentBundle X) 1 e univ y := Bundle.SmoothFrameWithin.smoothBundleMapWithin (smoothFrameAt_tangentBundle_frame hy)
+  have he : (1 : VectorBundle X E).SmoothBundleMapWithin (tangentBundle X) 1 e univ y :=
+    Bundle.SmoothFrameWithin.smoothBundleMapWithin (smoothFrameAt_tangentBundle_frame hy)
   have hi : (tangentBundle X).gaugeWithin 1 e⁻¹ A univ y = 0 :=
     Bundle.gaugeWithin_inv_gaugeWithin (mem_univ y) uniqueDiffOnLeaves_univ Bundle.regularWithin_one
       (regular_tangentBundle X).regularWithin he 0
-  rw [← Bundle.transportWithin_eq_gaugeWithin (mem_univ y) uniqueDiffOnLeaves_univ (tangentBundle_frame_self y)
+  rw [← Bundle.transportWithin_eq_gaugeWithin (mem_univ y) uniqueDiffOnLeaves_univ
+    (tangentBundle_frame_self y)
     (Q := 1) rfl (show (tangentBundle X).SmoothBundleMapWithin 1 1 e⁻¹ univ y from he.inv)] at hi
   -- The coframe is parallel.
   have hall : ((tangentBundle X).hom ((tangentBundle E).pull (coord x))).covariantDerivativeWithin
@@ -279,14 +294,17 @@ omit [FiniteDimensional ℝ E] in
 lemma Riemannian.leviCivitaWithin_congr (hx : x ∈ s) (hst : s =ᶠ[𝓝 x] r)
     (he : g =ᶠ[𝓝[s] x] g') :
     g.leviCivitaWithin s x = g'.leviCivitaWithin r x := by
-  rw [leviCivitaWithin, leviCivitaWithin, he.eq_of_nhdsWithin hx, Bundle.covariantDerivativeWithin_congr hx rfl he, Bundle.covariantDerivativeWithin_congr_set hst]
+  rw [leviCivitaWithin, leviCivitaWithin, he.eq_of_nhdsWithin hx,
+    Bundle.covariantDerivativeWithin_congr hx rfl he, Bundle.covariantDerivativeWithin_congr_set
+    hst]
 
 omit [FiniteDimensional ℝ E] in
 lemma Riemannian.leviCivitaWithin_mono (hx : x ∈ r) (hr : UniqueDiffOnLeaves r)
     (hs : UniqueDiffOnLeaves s)
     (hrs : s ∈ 𝓝[r] x) (hg : g.SmoothMetricWithin 1 s x) :
     g.leviCivitaWithin r x = g.leviCivitaWithin s x := by
-  rw [leviCivitaWithin, leviCivitaWithin, Bundle.covariantDerivativeWithin_mono_of_mem_nhdsWithin hg.smoothSectionWithin hx hr hs hrs]
+  rw [leviCivitaWithin, leviCivitaWithin,
+    Bundle.covariantDerivativeWithin_mono_of_mem_nhdsWithin hg.smoothSectionWithin hx hr hs hrs]
 
 lemma Riemannian.leviCivitaWithin_smul (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hg : g.SmoothMetricWithin 1 s x)
@@ -294,7 +312,8 @@ lemma Riemannian.leviCivitaWithin_smul (hx : x ∈ s) (hs : UniqueDiffOnLeaves s
     Riemannian.leviCivitaWithin (c • g) s x = g.leviCivitaWithin s x := by
   have hg' : Riemannian.SmoothMetricWithin 1 (c • g) s x := hg.smul smoothWithin_const hc
   refine hg'.leviCivitaWithin_eq hx hs ?_ (hg.leviCivitaWithin_symm hx hs)
-  rw [Bundle.covariantDerivativeWithin_const_smul hx hs, hg.leviCivitaWithin_metric hx hs, smul_zero]
+  rw [Bundle.covariantDerivativeWithin_const_smul hx hs, hg.leviCivitaWithin_metric hx hs,
+    smul_zero]
 
 variable [RegularModel Y ⊤] [FiniteDimensional ℝ F]
 
@@ -304,7 +323,8 @@ lemma Riemannian.parallel_pullWithin {h : Riemannian Y}
     (hi : (diffWithin f s x).IsInvertible)
     (hh : h.SmoothMetricWithin 1 t (f x)) :
     ((tangentBundle X).hom ((tangentBundle Y).pull f)).covariantDerivativeWithin
-      (((h.pullWithin f s).leviCivitaWithin s).hom (Connection.pullWithin f s (h.leviCivitaWithin t)))
+      (((h.pullWithin f s).leviCivitaWithin s).hom (Connection.pullWithin f s
+        (h.leviCivitaWithin t)))
       (diffWithin f s) s x = 0 := by
   have hx' := hm.self_of_nhdsWithin hx
   have hf₁ := hf.of_le (show 1 ≤ (2 : ℕ∞) by decide)
@@ -312,20 +332,25 @@ lemma Riemannian.parallel_pullWithin {h : Riemannian Y}
   refine Bundle.parallel_of_symm hx hs (tangentBundle_frame_self x) (tangentBundle_frame_self (f x))
     (hh.comp' hf₁ hm) (hf.smoothSectionWithin_diffWithin (m := 1) le_rfl hx hs) hi
     (hg.leviCivitaWithin_metric hx hs)
-    (Bundle.gram_parallel_pullWithin hx hs ht hf₁ hm hh.smoothSectionWithin (hh.leviCivitaWithin_metric hx' ht)) ?_
+    (Bundle.gram_parallel_pullWithin hx hs ht hf₁ hm hh.smoothSectionWithin
+      (hh.leviCivitaWithin_metric hx' ht)) ?_
   intro u v
-  rw [← sub_eq_zero, Bundle.covariantDerivativeWithin_diffWithin_asymm _ _ hx hs hf (hh.leviCivitaWithin_symm hx' ht),
+  rw [← sub_eq_zero, Bundle.covariantDerivativeWithin_diffWithin_asymm _ _ hx hs hf
+    (hh.leviCivitaWithin_symm hx' ht),
     hg.leviCivitaWithin_symm hx hs, sub_self, map_zero]
 
 lemma Bundle.SmoothFiberMetricWithin.smoothConnectionWithin_leviCivitaWithin (n : ℕ∞)
-    (hg : g.SmoothMetricWithin (n+1) s x)
+    (hg : g.SmoothMetricWithin (n +1) s x)
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) :
     (tangentBundle X).SmoothConnectionWithin n (g.leviCivitaWithin s) s x := by
   obtain ⟨A,hA,hsymm⟩ := Riemannian.exists_symmetric_ref x
-  have ha : (tangentBundle X).SmoothConnectionWithin n A s x := (hA.smoothConnectionWithin hx hs (regular_tangentBundle X x)).of_le le_top
+  have ha : (tangentBundle X).SmoothConnectionWithin n A s x := (hA.smoothConnectionWithin hx hs
+    (regular_tangentBundle X x)).of_le le_top
   have hgram : (tangentBundle X).gram.RegularWithin (n+1) s x :=
-    (regular_tangentBundle X).regularWithin.hom ((regular_tangentBundle X).regularWithin.hom regularWithin_one)
-  have hb := (ha.gram hx hs (regular_tangentBundle X).regularWithin).covariantDerivativeWithin hx hs hgram hg.smoothSectionWithin
+    (regular_tangentBundle X).regularWithin.hom ((regular_tangentBundle X).regularWithin.hom
+      regularWithin_one)
+  have hb := (ha.gram hx hs (regular_tangentBundle X).regularWithin).covariantDerivativeWithin
+    hx hs hgram hg.smoothSectionWithin
   apply ha.of_sub
   rw [ad_gl]
   have h := (hg.of_le le_self_add).christoffel hb
@@ -345,22 +370,24 @@ lemma SmoothFiberMetricAt.leviCivita_symm (hg : g.SmoothMetricAt 1 x) (u v : E) 
 
 lemma SmoothFiberMetricAt.diff_pairing (hg : g.SmoothMetricAt 1 x)
     {v w : X → E}
-    (hv : (tangentBundle X).SmoothSectionAt 1 v x) (hw : (tangentBundle X).SmoothSectionAt 1 w x) (z : E) :
+    (hv : (tangentBundle X).SmoothSectionAt 1 v x) (hw : (tangentBundle X).SmoothSectionAt 1 w
+      x) (z : E) :
     diff (fun y => g y (v y) (w y)) x z =
       g x ((tangentBundle X).covariantDerivative g.leviCivita v x z) (w x) +
       g x (v x) ((tangentBundle X).covariantDerivative g.leviCivita w x z) :=
   SmoothFiberMetricWithin.diffWithin_pairing hg (mem_univ _) uniqueDiffOnLeaves_univ hv hw z
 
-lemma SmoothFiberMetricAt.smoothConnectionAt_leviCivita (n : ℕ∞) (hg : g.SmoothMetricAt (n+1) x) :
+lemma SmoothFiberMetricAt.smoothConnectionAt_leviCivita (n : ℕ∞) (hg : g.SmoothMetricAt (n +1) x) :
     (tangentBundle X).SmoothConnectionAt n g.leviCivita x :=
-  SmoothFiberMetricWithin.smoothConnectionWithin_leviCivitaWithin n hg (mem_univ _) uniqueDiffOnLeaves_univ
+  SmoothFiberMetricWithin.smoothConnectionWithin_leviCivitaWithin n hg (mem_univ _)
+    uniqueDiffOnLeaves_univ
 
 lemma SmoothFiberMetricOn.smoothConnectionOn_leviCivitaWithin (n : ℕ∞)
-    (hg : g.SmoothMetricOn (n+1) s) (hs : UniqueDiffOnLeaves s) :
+    (hg : g.SmoothMetricOn (n +1) s) (hs : UniqueDiffOnLeaves s) :
     (tangentBundle X).SmoothConnectionOn n (g.leviCivitaWithin s) s :=
   fun x hx => (hg x hx).smoothConnectionWithin_leviCivitaWithin n hx hs
 
-lemma SmoothFiberMetric.smoothConnection_leviCivita (n : ℕ∞) (hg : g.SmoothMetric (n+1)) :
+lemma SmoothFiberMetric.smoothConnection_leviCivita (n : ℕ∞) (hg : g.SmoothMetric (n +1)) :
     (tangentBundle X).SmoothConnection n g.leviCivita :=
   fun x => (hg x).smoothConnectionAt_leviCivita n
 
@@ -387,7 +414,8 @@ lemma Riemannian.parallel_pull {h : Riemannian Y}
     (hh : h.SmoothMetricAt 1 (f x)) :
     ((tangentBundle X).hom ((tangentBundle Y).pull f)).covariantDerivative
       ((h.pull f).leviCivita.hom (Connection.pull f h.leviCivita)) (diff f) x = 0 :=
-  parallel_pullWithin (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ hf (.of_forall fun _ => mem_univ _) hi hh
+  parallel_pullWithin (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ hf
+    (.of_forall fun _ => mem_univ _) hi hh
 
 end More
 
@@ -397,4 +425,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

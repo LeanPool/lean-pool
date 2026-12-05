@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Parametric.SpatialDerivatives
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-namespace OAI
-
 /-!
 # Spatial smoothness with continuous dependence on parameters
 -/
+
+namespace ExoticFourSphere
 
 open Filter
 open scoped Topology
@@ -162,7 +162,8 @@ public theorem fderiv (hf : Parametric n f p x) {k : ℕ∞} (hk : k + 1 ≤ n) 
     exact (add_le_add_left hm 1).trans hk
   have hc := hy.continuousAt_iteratedFDeriv hm'
   simp_rw [iteratedFDeriv_succ_eq_comp_right, Function.comp_apply] at hc
-  exact (continuousMultilinearCurryRightEquiv' ℝ m E F).symm.toHomeomorph.isInducing.continuousAt_iff.mpr hc
+  exact (continuousMultilinearCurryRightEquiv' ℝ m E
+    F).symm.toHomeomorph.isInducing.continuousAt_iff.mpr hc
 
 public theorem of_eventually_nat
     (h : ∀ᶠ y in 𝓝 (p, x), ∀ k : ℕ, ↑k ≤ n → Parametric k f y.1 y.2) :
@@ -176,4 +177,4 @@ public theorem of_eventually_nat
 
 end Yamabe.Manifolds.Parametric
 
-end OAI
+end ExoticFourSphere

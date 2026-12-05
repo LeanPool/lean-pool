@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FramedBundle.BoundaryTrace
 
-namespace OAI
-
 /-!
 # Helpers for jets
 
@@ -18,13 +16,13 @@ from that section's framed-bundle jets. This uses regularity in the collar,
 not pointwise existence of all the normal derivatives.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
 
 namespace Yamabe.TorusCap.Boundary.Collar.RestrictionCalculus
-open Manifolds Sobolev OAI.Yamabe.Boundary Jet Filter Function
+open Manifolds Sobolev ExoticFourSphere.Yamabe.Boundary Jet Filter Function
 
 variable {m i : ℕ} [HighOrder m]
 variable {E F : Type}
@@ -90,4 +88,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

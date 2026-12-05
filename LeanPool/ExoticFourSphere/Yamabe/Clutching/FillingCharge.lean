@@ -17,11 +17,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionExistence
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 
-namespace OAI
-
 /-!
 # Relative charge and gluing
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -54,11 +54,14 @@ private theorem frame_smooth (hs : s.Compatible t) :
     (s.bundle.adjointGaugeBundle.pull t.centralSlice).SmoothFrame ⊤ (frame s) := by
   have so : SmoothOn ⊤ (fun y : Y => ((0:ℝ), y)) univ :=
     smoothOn_const.prodMk smoothOn_id
-  exact (Bundle.smoothFrameOn_univ.mp (hs.smooth_frame.pull so (fun y _ => t.centralSlice_domain y))).push SpinGaugeGroup.adj
+  exact (Bundle.smoothFrameOn_univ.mp (hs.smooth_frame.pull so (fun y _ =>
+    t.centralSlice_domain y))).push SpinGaugeGroup.adj
 
 omit [FiniteDimensional ℝ EE] [MeasurableSpace E] [T2Space E] [SecondCountableTopology E]
-    [LocallyCompactSpace E] [BorelSpace E] [Unparameterized E] [FiniteDimensional ℝ EY] [MeasurableSpace Y]
-    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
+    [LocallyCompactSpace E] [BorelSpace E] [Unparameterized E] [FiniteDimensional ℝ EY]
+      [MeasurableSpace Y]
+    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y]
+      [Unparameterized Y] in
 private theorem pull_csm {P : Bundle E AdjointGaugeGroup} {j : Y → E}
     {A : Connection E AdjointGaugeGroup}
     (hP : P.Regular ⊤) (hj : Smooth ⊤ j) (hA : P.SmoothConnection n A) :
@@ -66,8 +69,10 @@ private theorem pull_csm {P : Bundle E AdjointGaugeGroup} {j : Y → E}
   hA.pull (hj.of_le le_top) (hP.of_le le_top)
 
 omit [FiniteDimensional ℝ EE] [MeasurableSpace E] [T2Space E] [SecondCountableTopology E]
-    [LocallyCompactSpace E] [BorelSpace E] [Unparameterized E] [FiniteDimensional ℝ EY] [MeasurableSpace Y]
-    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
+    [LocallyCompactSpace E] [BorelSpace E] [Unparameterized E] [FiniteDimensional ℝ EY]
+      [MeasurableSpace Y]
+    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y]
+      [Unparameterized Y] in
 public theorem seamConn_csm {A : Connection E AdjointGaugeGroup}
     (ht : t.Regular) (hs : s.Compatible t) (hA : s.bundle.adjointGaugeBundle.SmoothConnection n A) :
     (1 : Bundle Y AdjointGaugeGroup).SmoothConnection n (seamConn t s A) :=
@@ -87,17 +92,22 @@ strictly in these frames. -/
 variable {T : Tube X Y} {S : FramedBundle X Y SpinGaugeGroup} {j : E → X} {u : E → SpinGaugeGroup}
 
 private def toSide (s : FramedBundle E Y SpinGaugeGroup) (S : FramedBundle X Y SpinGaugeGroup)
-    (j : E → X) (u : E → SpinGaugeGroup) (A : Connection X AdjointGaugeGroup) : Connection E AdjointGaugeGroup :=
-  (S.bundle.adjointGaugeBundle.pull j).gauge s.bundle.adjointGaugeBundle (SpinGaugeGroup.adj ∘ u) (Connection.pull j A)
+    (j : E → X) (u : E → SpinGaugeGroup) (A : Connection X AdjointGaugeGroup)
+      : Connection E AdjointGaugeGroup :=
+  (S.bundle.adjointGaugeBundle.pull j).gauge s.bundle.adjointGaugeBundle (SpinGaugeGroup.adj ∘
+    u) (Connection.pull j A)
 
 omit [MeasurableSpace E] [T2Space E] [SecondCountableTopology E] [LocallyCompactSpace E]
-    [BorelSpace E] [Unparameterized E] [TopologicalSpace Y] [Space Y] [MeasurableSpace Y] [T2Space Y]
-    [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] [TopologicalSpace
+    [BorelSpace E] [Unparameterized E] [TopologicalSpace Y] [Space Y] [MeasurableSpace Y]
+      [T2Space Y]
+    [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y]
+      [TopologicalSpace
     X] [Space X] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace
     X] [BorelSpace X] [Unparameterized X] in
 private theorem gaugeAdjSm
     (hu : (S.bundle.pull j).SmoothBundleMap s.bundle ⊤ u) :
-    (S.bundle.adjointGaugeBundle.pull j).SmoothBundleMap s.bundle.adjointGaugeBundle ⊤ (SpinGaugeGroup.adj ∘ u) :=
+    (S.bundle.adjointGaugeBundle.pull j).SmoothBundleMap s.bundle.adjointGaugeBundle ⊤
+      (SpinGaugeGroup.adj ∘ u) :=
   hu.push SpinGaugeGroup.adj
 
 omit [FiniteDimensional ℝ EE] [MeasurableSpace E] [T2Space E] [SecondCountableTopology E]
@@ -115,7 +125,8 @@ private theorem toSide_sm
     ((gaugeAdjSm hu).of_le le_top)
 
 omit [FiniteDimensional ℝ EE] [FiniteDimensional ℝ EY] [FiniteDimensional ℝ EX] [MeasurableSpace
-    E] [T2Space E] [SecondCountableTopology E] [LocallyCompactSpace E] [BorelSpace E] [Unparameterized E]
+    E] [T2Space E] [SecondCountableTopology E] [LocallyCompactSpace E] [BorelSpace E]
+      [Unparameterized E]
     [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y]
     [BorelSpace Y] [Unparameterized Y] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
@@ -176,13 +187,17 @@ private theorem transgression {A B : Connection E AdjointGaugeGroup}
     (dimE : Module.finrank ℝ EE = 4) (dimY : Module.finrank ℝ EY = 3)
     (ht : t.Regular) (hc : t.Covers)
     (ho : o.Regular) (hp : p.Regular) (pos : t.Oriented o p)
-    (hs : s.Compatible t) (hA : s.bundle.adjointGaugeBundle.SmoothConnection 2 A) (hB : s.bundle.adjointGaugeBundle.SmoothConnection 2 B) (i : Node) :
-    o.integralForm univ (chernWeil s.bundle.adjointGaugeBundle A i) - o.integralForm univ (chernWeil s.bundle.adjointGaugeBundle B i) =
-      t.side.boundarySign * p.integralForm univ (chernSimons 1 (seamConn t s B) (seamConn t s A) i) := by
+    (hs : s.Compatible t) (hA : s.bundle.adjointGaugeBundle.SmoothConnection 2 A) (hB
+      : s.bundle.adjointGaugeBundle.SmoothConnection 2 B) (i : Node) :
+    o.integralForm univ (chernWeil s.bundle.adjointGaugeBundle A i) - o.integralForm univ
+      (chernWeil s.bundle.adjointGaugeBundle B i) =
+      t.side.boundarySign * p.integralForm univ (chernSimons 1 (seamConn t s B) (seamConn t s A)
+        i) := by
   have h := goodAdj hs
   rw [intF_chernWeil_boundary dimE dimY ho hp ht hc pos h hB hA i]
   have e : chernSimons 1 (seamConn t s B) (seamConn t s A) i =
-      chernSimons (s.bundle.adjointGaugeBundle.pull t.centralSlice) (Connection.pull t.centralSlice B) (Connection.pull t.centralSlice A) i :=
+      chernSimons (s.bundle.adjointGaugeBundle.pull t.centralSlice) (Connection.pull
+        t.centralSlice B) (Connection.pull t.centralSlice A) i :=
     chernSimons_pot (h.pull ht.smooth_centralSlice) ((frame_smooth hs).of_le le_top)
       ((pull_csm h ht.smooth_centralSlice hB).of_le one_le_two)
       ((pull_csm h ht.smooth_centralSlice hA).of_le one_le_two) i
@@ -207,7 +222,8 @@ public theorem relativeCharge_formula {A : Connection E AdjointGaugeGroup}
     -8 * Real.pi ^ 2 * relativeCharge t o p s i =
       o.integralForm univ (chernWeil s.bundle.adjointGaugeBundle A i) -
         t.side.boundarySign * p.integralForm univ (chernSimons 1 0 (seamConn t s A) i) := by
-  have hB : s.bundle.adjointGaugeBundle.SmoothConnection 2 s.bundle.adjointGaugeBundle.defaultConn :=
+  have hB : s.bundle.adjointGaugeBundle.SmoothConnection 2
+    s.bundle.adjointGaugeBundle.defaultConn :=
     (goodAdj hs).smoothConnection_defaultConn.of_le le_top
   rw [relativeCharge_def]
   refine arith coeff_ne (transgression dimE dimY ht hc ho hp pos hs hA hB i) ?_
@@ -232,13 +248,15 @@ private theorem relativeCharge_toSide {T : Tube X Y} {S : FramedBundle X Y SpinG
     (hjT : j ∘ t.centralSlice = T.centralSlice)
     (hu : (S.bundle.pull j).SmoothBundleMap s.bundle ⊤ u)
     (hf : ∀ z ∈ t.domain, u (t.embedding z) * S.frame z = s.frame z)
-    {A : Connection X AdjointGaugeGroup} (hA : S.bundle.adjointGaugeBundle.SmoothConnection 2 A) (i : Node) :
+    {A : Connection X AdjointGaugeGroup} (hA : S.bundle.adjointGaugeBundle.SmoothConnection 2 A)
+      (i : Node) :
     -8 * Real.pi ^ 2 * relativeCharge t oe p s i =
       ox.integralForm (range j) (chernWeil S.bundle.adjointGaugeBundle A i) -
         t.side.boundarySign * p.integralForm univ (chernSimons 1 0 (seamConn T S A) i) := by
   rw [relativeCharge_formula dimE dimY ht hc hoe hp pos hs (toSide_sm hs hS hj hu hA)]
   rw [seamConn_toSide hs hS ht hj hjT hu hf]
-  have ec : chernWeil s.bundle.adjointGaugeBundle (toSide s S j u A) i = pullForm j (chernWeil S.bundle.adjointGaugeBundle A i) := by
+  have ec : chernWeil s.bundle.adjointGaugeBundle (toSide s S j u A) i
+    = pullForm j (chernWeil S.bundle.adjointGaugeBundle A i) := by
     have h := goodAdj hS
     exact (chernWeil_gauge (h.pull hj) (goodAdj hs)
       ((gaugeAdjSm hu).of_le le_top)
@@ -250,12 +268,14 @@ variable {g : Glue E D X Y}
 
 omit [MeasurableSpace E] [T2Space E] [SecondCountableTopology E] [LocallyCompactSpace E]
     [BorelSpace E] [Unparameterized E] [MeasurableSpace D] [T2Space D] [SecondCountableTopology D]
-    [LocallyCompactSpace D] [BorelSpace D] [Unparameterized D] [CompactSpace E] [CompactSpace Y] [Boundaryless Y]
+    [LocallyCompactSpace D] [BorelSpace D] [Unparameterized D] [CompactSpace E] [CompactSpace Y]
+      [Boundaryless Y]
     [CompactSpace D] [CompactSpace X] [Boundaryless X] in
 private theorem intF_split
     (dimX : Module.finrank ℝ EX = 4) (dimY : Module.finrank ℝ EY = 3)
     (hg : g.Regular) {ω : Form X ℝ 4} (hω : ox.IntegrableForm univ ω) :
-    ox.integralForm univ ω = ox.integralForm (range g.left) ω + ox.integralForm (range g.right) ω := by
+    ox.integralForm univ ω = ox.integralForm (range g.left) ω + ox.integralForm (range g.right)
+      ω := by
   rw [← g.cover]
   refine Orientation.integralForm_union₀ ?_ hg.closed_right.measurableSet.nullMeasurableSet
     (hω.mono (subset_univ _)) (hω.mono (subset_univ _))
@@ -284,24 +304,30 @@ public theorem Fits.add_charge
     (hg : g.Regular)
     (hoe : oe.Regular) (hod : od.Regular) (ho : ox.Regular) (hp : p.Regular)
     (pos : g.Oriented oe od ox p) :
-    charge ox B.adjointGaugeBundle = relativeCharge g.leftTube oe p s + relativeCharge g.rightTube od p cap := by
+    charge ox B.adjointGaugeBundle = relativeCharge g.leftTube oe p s
+      + relativeCharge g.rightTube od p cap := by
   obtain ⟨P, hw, rfl, rfl, rfl, -⟩ := h
   have hh := hw.compatible
   have hB := goodAdj hh.whole
-  have hA : P.whole.bundle.adjointGaugeBundle.SmoothConnection 2 P.whole.bundle.adjointGaugeBundle.defaultConn :=
+  have hA : P.whole.bundle.adjointGaugeBundle.SmoothConnection 2
+    P.whole.bundle.adjointGaugeBundle.defaultConn :=
     hB.smoothConnection_defaultConn.of_le le_top
   funext i
   apply mul_left_cancel₀ coeff_ne
   rw [charge_formula dimX ho hB hA, Pi.add_apply, mul_add]
   rw [intF_split dimX dimY hg (intable_chernWeil dimX ho hB (hA.of_le one_le_two) i)]
-  rw [relativeCharge_toSide dimE dimX dimY hg.regular_leftTube hg.covers_left hoe hp pos.leftTube pos.left
-      hh.left hh.whole hg.smooth_left g.left_inj (funext g.left_mid) hh.regular_left_map hh.left_frame hA,
-    relativeCharge_toSide dimD dimX dimY hg.regular_rightTube hg.covers_right hod hp pos.rightTube pos.right
-      hh.right hh.whole hg.smooth_right g.right_inj (funext g.right_mid) hh.regular_right_map hh.right_frame hA,
+  rw [relativeCharge_toSide dimE dimX dimY hg.regular_leftTube hg.covers_left hoe hp
+    pos.leftTube pos.left
+      hh.left hh.whole hg.smooth_left g.left_inj (funext g.left_mid) hh.regular_left_map
+        hh.left_frame hA,
+    relativeCharge_toSide dimD dimX dimY hg.regular_rightTube hg.covers_right hod hp
+      pos.rightTube pos.right
+      hh.right hh.whole hg.smooth_right g.right_inj (funext g.right_mid) hh.regular_right_map
+        hh.right_frame hA,
     g.leftTube_side, g.rightTube_side]
   exact cancel_boundary
 
 end Yamabe.Clutching.MarkedFillings
 
 end
-end OAI
+end ExoticFourSphere

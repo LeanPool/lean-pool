@@ -8,11 +8,11 @@ module
 public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 public import Mathlib.Topology.IsLocalHomeomorph
 
-namespace OAI
-
 /-!
 # Pointwise local homeomorphisms
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -123,7 +123,8 @@ theorem of_comp_left {g : Y → Z} (h : LocalHomeomorphismAt (g ∘ f) x)
   rw [iff_singleton] at *
   exact h.of_comp_left (by rwa [image_singleton]) (by simpa)
 
-theorem prodMap {g : Z → W} {z : Z} (hf : LocalHomeomorphismAt f x) (hg : LocalHomeomorphismAt g z) :
+theorem prodMap {g : Z → W} {z : Z} (hf : LocalHomeomorphismAt f x) (hg
+  : LocalHomeomorphismAt g z) :
     LocalHomeomorphismAt (Prod.map f g) (x, z) := by
   obtain ⟨e, hx, rfl⟩ := hf
   obtain ⟨e', hz, rfl⟩ := hg
@@ -203,4 +204,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

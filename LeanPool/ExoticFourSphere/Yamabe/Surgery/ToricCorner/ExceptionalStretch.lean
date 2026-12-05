@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.ExceptionalPr
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
-namespace OAI
-
 /-!
 # Stretching over moving pins
 
@@ -35,6 +33,8 @@ to √j, making the second term small too. There are no d' terms.
 
 All constants fixed here are universal: they are chosen before any other scale.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -174,8 +174,10 @@ theorem stretchWeight_exists : ∃ K b, WeightBounds K b := by
       norm_num
   }
 
+/-- Cut defined by `stretchWeight_exists.choose`. -/
 def cut : ℝ := stretchWeight_exists.choose
 
+/-- Stretch weight defined by `stretchWeight_exists.choose_spec.choose`. -/
 def stretchWeight : ℝ → ℝ := stretchWeight_exists.choose_spec.choose
 
 theorem stretchWeight_bounds : WeightBounds cut stretchWeight :=
@@ -188,7 +190,7 @@ theorem cut_one : 1 ≤ cut := stretchWeight_bounds.one_le
 
 theorem stretchFactor_zero (s x : ℝ) : stretchFactor s 0 x = 1 := by simp [stretchFactor]
 
-theorem stretchFactor_tail {s x : ℝ} (hs : 0 < s) (d : ℝ) (hx : cut*s ≤ |x|) :
+theorem stretchFactor_tail {s x : ℝ} (hs : 0 < s) (d : ℝ) (hx : cut * s ≤ |x|) :
     stretchFactor s d x = 1 := by
   rw [stretchFactor, stretchWeight_bounds.tail, mul_zero, add_zero]
   rw [abs_div, abs_of_pos hs, le_div_iff₀ hs]
@@ -209,4 +211,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

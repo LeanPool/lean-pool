@@ -20,16 +20,15 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.PointwiseStabilizers
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.StabilizingTuples
 import LeanPool.ExoticFourSphere.Yamabe.Continuation.PrescribedValues
 
-namespace OAI
-
 /-!
 # Hitting by probe sources
 -/
 
+namespace ExoticFourSphere
+
 namespace Yamabe.Continuation.ResolventProbe.Source
 open Manifolds Sobolev Monopole Gauge RoundSphere Clutching
 open scoped Yamabe.NormedInstances
-set_option autoImplicit false
 
 venue X (Rn 4)
 variable [CompactSpace X] [Boundaryless X] [ConnectedSpace X]
@@ -43,7 +42,8 @@ public theorem hit_aux (hs : DiffeomorphicSphere X)
     (hw : x ∉ freeLocus B (m+1) → Spinor.charged w.2 = 0) :
     ∃ σ : Source P, σ.configurationOperator q B m x y = w := by
   -- Choose probes exhibiting sufficient rank.
-  obtain ⟨S, ⟨s₀, hs₀, hn₀⟩, hstab⟩ := exists_stab_tuple hs hB hr hq hn (sobolevConfig_config x) hx y
+  obtain ⟨S, ⟨s₀, hs₀, hn₀⟩, hstab⟩ := exists_stab_tuple hs hB hr hq hn (sobolevConfig_config x)
+    hx y
   let v : Spinor × ProbeTuple (↥S) :=
     ((configuration x).v y, ProbeTuple.mk fun s => s.val.eval q B (configuration x) y)
   have hv : ∃ i, AuxiliaryFiber.tri (v.2 i) ≠ 0 := by
@@ -51,10 +51,12 @@ public theorem hit_aux (hs : DiffeomorphicSphere X)
     simpa only [v, ProbeTuple.mk_apply] using hn₀
 
   -- Orbit compatibility: the stabilizer of this input preserves the desired output.
-  have he : ∀ g : GaugeGroup, finishRep _ (SpinGaugeGroup.gauge g) v = v → outRep (SpinGaugeGroup.gauge g) w = w := by
+  have he : ∀ g : GaugeGroup, finishRep _ (SpinGaugeGroup.gauge g) v = v →
+    outRep (SpinGaugeGroup.gauge g) w = w := by
     intro g hg
     have hg' : ∀ s ∈ S,
-        uRep (SpinGaugeGroup.gauge g) (s.eval q B (configuration x) y) = s.eval q B (configuration x) y := by
+        uRep (SpinGaugeGroup.gauge g) (s.eval q B (configuration x) y)
+          = s.eval q B (configuration x) y := by
       intro s hs'
       simpa only [finishRep_apply, manyRep_apply, v, ProbeTuple.mk_apply] using
         congrArg (fun p : Spinor × ProbeTuple (↥S) => p.2 ⟨s, hs'⟩) hg
@@ -74,16 +76,15 @@ public theorem hit_aux (hs : DiffeomorphicSphere X)
 
 end Yamabe.Continuation.ResolventProbe.Source
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 
 namespace Yamabe.Continuation.ResolventProbe.Source
 open Manifolds Sobolev Monopole Gauge RoundSphere Clutching
 open scoped Yamabe.NormedInstances
-set_option autoImplicit false
 
 venue X (Rn 4)
 variable [CompactSpace X] [Boundaryless X] [ConnectedSpace X]
@@ -109,4 +110,4 @@ end Yamabe.Continuation.ResolventProbe.Source
 
 end
 
-end OAI
+end ExoticFourSphere

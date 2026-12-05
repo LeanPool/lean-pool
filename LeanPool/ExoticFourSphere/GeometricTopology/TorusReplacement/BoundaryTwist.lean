@@ -7,17 +7,16 @@ module
 
 public import LeanPool.ExoticFourSphere.GeometricTopology.TorusReplacement.Markings
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 Extending a twist of the boundary coordinates across the exterior of a parametrized solid
 torus.
 -/
 
+namespace ExoticFourSphere
+
+@[expose] public section
+
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace GeometricTopology
 open TorusSubdivision SquareCircle
@@ -59,7 +58,8 @@ lemma isCompact_innerCylinder : IsCompact innerCylinder :=
 
 lemma mem_innerCylinder (x) :
     x ∈ innerCylinder ↔ ‖x.1‖ ≤ 1/2 ∧ |x.2| ≤ 1 := by simp [innerCylinder, Real.norm_eq_abs]
-lemma innerCylinder_subset : innerCylinder ⊆ closedUnitBall ProductThreeSpace := fun _ u => mem_closedBall_zero_iff.mpr
+lemma innerCylinder_subset : innerCylinder ⊆ closedUnitBall ProductThreeSpace := fun _ u =>
+  mem_closedBall_zero_iff.mpr
   (max_le (le_trans ((mem_innerCylinder _).mp u).1 (by norm_num)) ((mem_innerCylinder _).mp u).2)
 
 def innerTube := h.tube '' innerCylinder
@@ -68,13 +68,16 @@ def tubeComplement := C.singleComplement i \ h.tube '' ball 0 1
 omit [Finite ι] in
 lemma isCompact_tubeComplement : IsCompact h.tubeComplement :=
     (C.isCompact_singleComplement i).inter_right
- (isOpen_image_of_injOn (euclideanAt_normedSpace (by simp [ProductThreeSpace, Plane, finrank_prod])) euclideanAt_openSolidTorus h.cont h.inj ball_subset_closedBall isOpen_ball).isClosed_compl
+ (isOpen_image_of_injOn (euclideanAt_normedSpace (by simp [ProductThreeSpace, Plane,
+   finrank_prod])) euclideanAt_openSolidTorus h.cont h.inj ball_subset_closedBall
+   isOpen_ball).isClosed_compl
 
 def tubeRadius (s : ℝ) := (s+3)/4
 omit [Finite ι] in
 lemma exists_tube_coordinates (t : Plane) (y : SquareBoundary) (u :‖t‖ ≤ 1) :
     let z : ProductThreeSpace := (tubeRadius t.1 • circlePoint y, t.2)
-    tubeRadius t.1 ∈ Icc ((1 : ℝ)/2) 1 ∧ ‖z.1‖= tubeRadius t.1 ∧ z ∈ closedUnitBall ProductThreeSpace ∧
+    tubeRadius t.1 ∈ Icc ((1 : ℝ)/2) 1 ∧ ‖z.1‖= tubeRadius t.1 ∧
+      z ∈ closedUnitBall ProductThreeSpace ∧
       h.tube z = C.e i (t, y) := by
   intro z
   have d :|t.1| ≤ 1 ∧ |t.2| ≤ 1 := max_le_iff.mp u
@@ -103,7 +106,8 @@ lemma innerTube_subset : h.innerTube ⊆ C.singleComplement i := by
 
  let d := (mem_solid _).mp (interior_subset b)
  have g := h.on_leftEdge_of_mem_innerTube d ⟨x, u, e⟩
- have l : (t, y) ∈ boundaryTorus := (mem_boundaryTorus _).mpr (d.antisymm (le_max_of_le_left (by simp [show t.1 = -1 from g])))
+ have l : (t, y) ∈ boundaryTorus := (mem_boundaryTorus _).mpr (d.antisymm (le_max_of_le_left (by
+   simp [show t.1 = -1 from g])))
  rw [← boundaryTorus_ring] at l; exact l.2 b
 
 omit [Finite ι] in
@@ -116,14 +120,18 @@ lemma innerTube_union_complement : h.innerTube ∪ h.tubeComplement = C.singleCo
  have e :‖y‖<1 ∧ |s|<1 := max_lt_iff.mp (mem_ball_zero_iff.mp v)
  refine Or.inl ⟨_, (mem_innerCylinder _).mpr ⟨?_, e.2.le⟩, rfl⟩
  dsimp; by_contra! k
- let a : SquareBoundary := boundaryEquivSphere.symm (RadialCoordinates.direction (show y ≠ 0 from norm_pos_iff.mp ((by norm_num : 0<(1 : ℝ)/2).trans k)))
+ let a : SquareBoundary := boundaryEquivSphere.symm (RadialCoordinates.direction (show y ≠ 0
+   from norm_pos_iff.mp ((by norm_num : 0<(1 : ℝ)/2).trans k)))
  let t := rescaleRectangle ‖y‖ s
- have l :‖t‖<1 := max_lt (abs_lt.mpr (by dsimp only [t, rescaleRectangle]; constructor<;>linarith [e.1])) e.2
+ have l :‖t‖<1 := max_lt (abs_lt.mpr (by dsimp only [t, rescaleRectangle];
+   constructor<;>linarith [e.1])) e.2
  have m : C.e i (t, a) = h.tube (y, s) := by
    calc
     _ = h.tube (‖y‖ • circlePoint a, s) := (h.agrees_on_annulus ⟨k.le, e.1.le⟩ e.2.le a).symm
-    _ = h.tube (y, s) := (congrArg _ (Prod.ext (RadialCoordinates.show_dir (norm_pos_iff.mp ((by norm_num : 0<(1 : ℝ)/2).trans k))).symm rfl))
- exact l.ne ((mem_boundaryTorus _).mp ((C.mem_singleComplement_iff i ((mem_solid _).mpr l.le)).mp (m.symm ▸ d)))
+    _ = h.tube (y, s) := (congrArg _ (Prod.ext (RadialCoordinates.show_dir (norm_pos_iff.mp ((by
+      norm_num : 0<(1 : ℝ)/2).trans k))).symm rfl))
+ exact l.ne ((mem_boundaryTorus _).mp ((C.mem_singleComplement_iff i ((mem_solid _).mpr
+   l.le)).mp (m.symm ▸ d)))
 
 /-- supported on interior of left edge -/
 def SupportedOnLeftEdge (ξ : SquareBoundary → CircleHomeomorphism) : Prop :=
@@ -138,14 +146,17 @@ def fiberRotation (c:Continuous ξ):ProductThreeSpace≃ₜ ProductThreeSpace wh
     left_inv z := Prod.ext ((radialExtension _).symm_apply_apply z.1) rfl
     right_inv z := Prod.ext ((radialExtension _).apply_symm_apply z.1) rfl
     continuous_toFun := by unfold leftEdgeFamily leftParameter; fun_prop
-    continuous_invFun := by simp_rw [radialExtension_symm]; unfold leftEdgeFamily leftParameter; fun_prop
+    continuous_invFun := by simp_rw [radialExtension_symm]; unfold leftEdgeFamily leftParameter;
+      fun_prop
 variable (c : Continuous ξ)
 
 lemma fiberRotation_mem_iff {x} : fiberRotation ξ c x ∈ innerCylinder ↔ x ∈ innerCylinder := by
  simp only [mem_innerCylinder]
- exact and_congr (iff_of_eq (by rw [show ‖(fiberRotation ξ c x).1‖=‖x.1‖ from norm_radialExtension ..])) Iff.rfl
+ exact and_congr (iff_of_eq (by rw [show ‖(fiberRotation ξ c x).1‖=‖x.1‖ from
+   norm_radialExtension ..])) Iff.rfl
 
-lemma mapsTo_fiberRotation : MapsTo (fiberRotation ξ c) innerCylinder (closedUnitBall ProductThreeSpace) := fun _ u =>
+lemma mapsTo_fiberRotation : MapsTo (fiberRotation ξ c) innerCylinder (closedUnitBall
+  ProductThreeSpace) := fun _ u =>
  innerCylinder_subset ((fiberRotation_mem_iff ξ c).mpr u)
 
 lemma image_fiberRotation : (fiberRotation ξ c) '' innerCylinder = innerCylinder := by
@@ -185,9 +196,11 @@ omit [Finite ι] in
 fixes all the foot. Does move other tori as necessary. -/
 theorem exists_boundary_twist (ℓ : SupportedOnLeftEdge ξ) :
    ∃ p : CompactGraph (C.singleComplement i) (C.singleComplement i),
-     (∀ x ∈ boundaryTorus, p.rel x x) ∧ ∀ u v : SquareBoundary, p.rel (C.e i (circlePoint u, v)) (C.e i (circlePoint u, ξ u v)) := by
+     (∀ x ∈ boundaryTorus, p.rel x x) ∧ ∀ u v : SquareBoundary, p.rel (C.e i (circlePoint u,
+       v)) (C.e i (circlePoint u, ξ u v)) := by
  let f := h.rotationGraph ξ c
- refine ⟨(f.glueUnion (CompactGraph.refl h.isCompact_tubeComplement) ?a).cast h.innerTube_union_complement h.innerTube_union_complement,?_,?_⟩
+ refine ⟨(f.glueUnion (CompactGraph.refl h.isCompact_tubeComplement) ?a).cast
+   h.innerTube_union_complement h.innerTube_union_complement,?_,?_⟩
  case a =>
    intro x y z t b e; obtain ⟨m, rfl⟩ := CompactGraph.refl_iff.mp e
    constructor <;> rintro rfl
@@ -204,21 +217,26 @@ theorem exists_boundary_twist (ℓ : SupportedOnLeftEdge ξ) :
  · refine Or.inl ?_
    let r := (circlePoint u).2
    have a : |r| ≤ 1 := le_trans (le_max_right _ _) (norm_ring u).le
-   have eq : rescaleRectangle (1/2) r = circlePoint u := Prod.ext (e ▸ (by unfold rescaleRectangle; norm_num)) rfl
+   have eq : rescaleRectangle (1/2) r = circlePoint u := Prod.ext (e ▸ (by unfold
+     rescaleRectangle; norm_num)) rfl
    have k (y) : h.tube ((1/2 : ℝ) • circlePoint y, r) = C.e i (circlePoint u, y) :=
        (h.agrees_on_annulus (by norm_num) a y).trans (congrArg _ (Prod.ext eq rfl))
 
-   refine ⟨_, (mem_innerCylinder _).mpr ⟨(show ‖(1/2 : ℝ) • circlePoint v‖ ≤ _ by simp [norm_smul]), a⟩,
+   refine ⟨_, (mem_innerCylinder _).mpr ⟨(show ‖(1/2 : ℝ) • circlePoint v‖
+     ≤ _ by simp [norm_smul]), a⟩,
        k v,?_⟩
 
    change h.tube (radialExtension (leftEdgeFamily ξ r) _, r) = _
    rw [radialExtension_smul _ _ _ (by norm_num)]
-   rw [leftEdgeFamily, injective_circlePoint ((squarePath_left (abs_le.mp a)).2.trans (show (-1, r) = circlePoint u from Prod.ext e.symm rfl))]
+   rw [leftEdgeFamily, injective_circlePoint ((squarePath_left (abs_le.mp a)).2.trans (show (-1,
+     r) = circlePoint u from Prod.ext e.symm rfl))]
    exact k _
  rw[ℓ u (fun d => e d.1)]
  refine Or.inr (CompactGraph.refl_iff.mpr ⟨?_, rfl⟩)
- have n := C.drilledTorus_outer i (C.mapsTo_drilledTorus i ((mem_boundaryTorus (circlePoint u, v)).mpr (norm_ring _)))
- exact (h.innerTube_union_complement.symm.le n).resolve_left fun j => e (h.on_leftEdge_of_mem_innerTube (norm_ring u).le j)
+ have n := C.drilledTorus_outer i (C.mapsTo_drilledTorus i ((mem_boundaryTorus (circlePoint u,
+   v)).mpr (norm_ring _)))
+ exact (h.innerTube_union_complement.symm.le n).resolve_left fun j =>
+   e (h.on_leftEdge_of_mem_innerTube (norm_ring u).le j)
 
 end CoreParametrization
 
@@ -228,4 +246,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

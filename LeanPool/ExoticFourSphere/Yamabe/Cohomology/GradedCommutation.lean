@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.CupHomotopy
 import Mathlib.Tactic.Module
 import Mathlib.LinearAlgebra.BilinearMap
 
-namespace OAI
-
 /-!
 # Graded commutation of the cup product
 
@@ -18,6 +16,8 @@ Descend the raw cup-1 product to Alexander-Spanier cochains. This homotopy
 works on arbitrary (even nonhomogeneous) elements, is natural, and respects
 supports. In particular it proves graded commutativity for cohomology.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Cohomology.AlexanderSpanier
 
@@ -54,7 +54,8 @@ theorem pull_swap (f : C(X,Y)) (a b : cochainComplex Y) :
   rw [swap_of, pull_of, pull_of, pull_of, swap_of, TupleCochain.pull_cupOne]
 
 theorem d_swap (a b : cochainComplex X) :
-    (cochainComplex X).d (swap a b) + swap ((cochainComplex X).d a) b + swap (σ a) ((cochainComplex X).d b) =
+    (cochainComplex X).d (swap a b) + swap ((cochainComplex X).d a) b
+      + swap (σ a) ((cochainComplex X).d b) =
     a*b - b*a + (1/2:ℚ) • ((b - σ b)*(a - σ a)) := by
   induction a using cochainComplex.induction with | of a =>
   induction b using cochainComplex.induction with | of b =>
@@ -64,7 +65,8 @@ theorem d_swap (a b : cochainComplex X) :
 
 theorem d_swap_graded {m n : ℤ} {a b : cochainComplex X} (ha : (cochainComplex X).HasDegree m a)
     (hb : (cochainComplex X).HasDegree n b) :
-    (cochainComplex X).d (swap a b) + swap ((cochainComplex X).d a) b + swap (σ a) ((cochainComplex X).d b) =
+    (cochainComplex X).d (swap a b) + swap ((cochainComplex X).d a) b
+      + swap (σ a) ((cochainComplex X).d b) =
     a*b - (-1:ℚ)^(m*n) • (b*a) := by
   rw [d_swap, ha.σ_eq, hb.σ_eq]
   rcases Int.even_or_odd m with h|h
@@ -109,17 +111,22 @@ theorem graded_comm {m n : ℤ} {a b : H X} (ha : (cochainComplex X).ClassHasDeg
     a*b = (-1:ℚ)^(m*n) • (b*a) := by
   obtain ⟨a,pa,da,rfl⟩ := ha.rep
   obtain ⟨b,pb,db,rfl⟩ := hb.rep
-  rw [← sub_eq_zero, ← cochainComplex.cl_mul da db, ← cochainComplex.cl_mul db da, ← map_smul, ← map_sub,
+  rw [← sub_eq_zero, ← cochainComplex.cl_mul da db, ← cochainComplex.cl_mul db da, ← map_smul,
+    ← map_sub,
     ← cochainComplex.d_swap_closed pa pb da db, RationalComplex.cl_d]
 
 theorem super_comm (a b : H X) :
     a*b - b*a + (1/2:ℚ) • ((b - σ b)*(a - σ a)) = 0 := by
   obtain ⟨a,ha,rfl⟩ := (cochainComplex X).cl_surjective a
   obtain ⟨b,hb,rfl⟩ := (cochainComplex X).cl_surjective b
-  have ka : (cochainComplex X).d (a - cochainComplex.σ a) = 0 := by rw [map_sub, cochainComplex.d_σ, ha]; simp
-  have kb : (cochainComplex X).d (b - cochainComplex.σ b) = 0 := by rw [map_sub, cochainComplex.d_σ, hb]; simp
-  rw [σ_cl ha, σ_cl hb, ← map_sub, ← map_sub, ← cochainComplex.cl_mul ha hb, ← cochainComplex.cl_mul hb ha,
-    ← cochainComplex.cl_mul kb ka, ← map_sub, ← map_smul, ← map_add, ← cochainComplex.d_swap, ha, hb]
+  have ka : (cochainComplex X).d (a - cochainComplex.σ a) = 0 := by rw [map_sub,
+    cochainComplex.d_σ, ha]; simp
+  have kb : (cochainComplex X).d (b - cochainComplex.σ b) = 0 := by rw [map_sub,
+    cochainComplex.d_σ, hb]; simp
+  rw [σ_cl ha, σ_cl hb, ← map_sub, ← map_sub, ← cochainComplex.cl_mul ha hb,
+    ← cochainComplex.cl_mul hb ha,
+    ← cochainComplex.cl_mul kb ka, ← map_sub, ← map_smul, ← map_add, ← cochainComplex.d_swap,
+      ha, hb]
   simp
 
 theorem commute {a : H X} (ha : σ a = a) (b : H X) : Commute a b := by
@@ -133,4 +140,4 @@ end
 end
 end Yamabe.Cohomology.AlexanderSpanier
 
-end OAI
+end ExoticFourSphere

@@ -11,14 +11,13 @@ public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 /-! Extension of strictly increasing smooth maps of the real line. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -38,7 +37,8 @@ structure IncreasingAt (f : ℝ → ℝ) (x : ℝ) : Prop where
 
 namespace IncreasingAt
 lemma localDiffeoAt (a : IncreasingAt f x) : LocalDiffeoAt f x :=
-    LocalDiffeoAt.of_iso a.smoothAt <| iso_det.mpr (det_real (differential f x) |>.trans_ne a.positiveDerivative.ne')
+    LocalDiffeoAt.of_iso a.smoothAt <| iso_det.mpr (det_real (differential f x) |>.trans_ne
+      a.positiveDerivative.ne')
 lemma orientationSign (a : IncreasingAt f x) :
     DifferentialTopology.orientationSign (.std ℝ) (.std ℝ) f x = 1 := by
  rw[orientationSign_flat a.localDiffeoAt]
@@ -50,19 +50,24 @@ lemma of_orientationSign (a : LocalDiffeoAt f x)
 lemma identity (x : ℝ) : IncreasingAt id x :=
     of_orientationSign (LocalDiffeoAt.id _) (orientationSign_id ..)
 lemma join (a : IncreasingAt f x) (b : IncreasingAt g (f x)) : IncreasingAt (g ∘ f) x :=
- of_orientationSign (a.localDiffeoAt.join b.localDiffeoAt) (by rw[orientationSign_join _ (.std ℝ) _ a.localDiffeoAt b.localDiffeoAt, a.orientationSign, b.orientationSign, one_mul])
+ of_orientationSign (a.localDiffeoAt.join b.localDiffeoAt) (by rw[orientationSign_join _ (.std
+   ℝ) _ a.localDiffeoAt b.localDiffeoAt, a.orientationSign, b.orientationSign, one_mul])
 
 lemma congrNear (a:IncreasingAt f x)(e:g =ᶠ[𝓝 x] f):
-    IncreasingAt g x:=⟨a.smoothAt.congrOfEqOnNhd e,by rw[differential_congrNear e];exact a.positiveDerivative⟩
+    IncreasingAt g x:=⟨a.smoothAt.congrOfEqOnNhd e,by rw[differential_congrNear e];exact
+      a.positiveDerivative⟩
 lemma near (a:IncreasingAt f x): ∀ᶠy in 𝓝 x,IncreasingAt f y:=
- (a.localDiffeoAt.near.and (a.localDiffeoAt.orientationSign_near (.std ℝ) (.std ℝ))).mono fun _ h => of_orientationSign h.1 (h.2.trans a.orientationSign)
+ (a.localDiffeoAt.near.and (a.localDiffeoAt.orientationSign_near (.std ℝ) (.std ℝ))).mono fun _
+   h => of_orientationSign h.1 (h.2.trans a.orientationSign)
 lemma deriv_pos (a : IncreasingAt f x) :
-    0<deriv f x := by rw[←fderiv_apply_one_eq_deriv]; exact differential_eq_fderiv f x ▸ a.positiveDerivative
+    0<deriv f x := by rw[←fderiv_apply_one_eq_deriv]; exact differential_eq_fderiv f x ▸
+      a.positiveDerivative
 
 lemma scale {s : ℝ} (u : 0<s) (x : ℝ) : IncreasingAt (fun y => s * y) x :=
     ⟨by fun_prop, by simp [differentialProc, tangentProjection_eq_id, u]⟩
 lemma aff {s : ℝ} (u : 0<s) (b x : ℝ) :
-    IncreasingAt (fun y => b + s*y) x := ⟨by fun_prop, by simp [differentialProc, tangentProjection_eq_id, u]⟩
+    IncreasingAt (fun y => b + s*y) x := ⟨by fun_prop, by simp [differentialProc,
+      tangentProjection_eq_id, u]⟩
 
 lemma along {D : Set ℝ} (m : Convex ℝ D) (a :∀ x ∈ D, IncreasingAt f x) : StrictMonoOn f D :=
  strictMonoOn_of_deriv_pos m (fun _ n => (a _ n).smoothAt.continuousAt.continuousWithinAt)
@@ -110,7 +115,8 @@ lemma increasingAt_pair {y : ℝ} (a : IncreasingAt f x) (b : IncreasingAt g y) 
  obtain ⟨e, s, v⟩ := increasingAt_point isOpen_univ convex_univ a (mem_univ _) (mem_univ _)
  have q := s.increasing r
  obtain ⟨h, t, w⟩ := increasingAt_point isOpen_Ioi (convex_Ioi (e x))
-      ((s.symm.increasingAt (e y)).join (by simpa using b)) q (by rw [mem_Ioi, v.eq_of_nhds, comp_apply, e.symm_apply_apply]; exact p)
+      ((s.symm.increasingAt (e y)).join (by simpa using b)) q (by rw [mem_Ioi, v.eq_of_nhds,
+        comp_apply, e.symm_apply_apply]; exact p)
  refine ⟨_, s.trans (t.weaken (subset_univ _)),?_,?_⟩
  · exact (((t.germ.filter_mono <| nhds_le_nhdsSet (show e x ∈ (Ioi (e x))ᶜ by simp)).comp_tendsto
       e.continuous.continuousAt.tendsto).trans v)
@@ -124,4 +130,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

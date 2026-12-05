@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Elliptic.FirstOrderDef
 public import LeanPool.ExoticFourSphere.Yamabe.Elliptic.SobolevOperatorDef
 public import LeanPool.ExoticFourSphere.Analysis.Fredholm.Index
 
-namespace OAI
+/-!
+# Index: Elliptic Symbol
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -42,7 +46,8 @@ noncomputable def symbolIndex (P : VectorBundle X V) (Q : VectorBundle X W)
   else 0
 
 theorem EllipticSymbol.exists_realizer_index
-    {P : VectorBundle X V} {Q : VectorBundle X W} {σ : X → (E →L[ℝ] ℝ) → V → W} (h : EllipticSymbol P Q σ) :
+    {P : VectorBundle X V} {Q : VectorBundle X W} {σ : X → (E →L[ℝ] ℝ) → V → W} (h
+      : EllipticSymbol P Q σ) :
     ∃ D, FirstOrder P Q D σ ∧ symbolIndex P Q σ = (sobolevOperator 16 P Q D).index := by
   refine ⟨Classical.choose h.exists_op, Classical.choose_spec h.exists_op, ?_⟩
   rw [symbolIndex, dite_eq_left h]
@@ -51,4 +56,4 @@ end Yamabe.Index
 
 end
 
-end OAI
+end ExoticFourSphere

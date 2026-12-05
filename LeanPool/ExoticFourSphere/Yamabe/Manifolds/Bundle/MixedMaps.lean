@@ -8,13 +8,13 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.MixedDef
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.LocalFrames
 
-namespace OAI
-
 /-!
 # Mixed Sobolev regularity of principal bundle isomorphisms
 
 Bundles over fixed base `X`, parameterized families of bundle isomorphisms.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -31,11 +31,13 @@ variable {Z X G : Type}
 
 /-- Mixed regularity of `u`, a family of bundle maps `P → Q`.
 
-Mixed Sobolev analogue of `SmoothBundleMapWithin`. `s` restricts the parameter variable as in `MixedRegularityWithin`. -/
+Mixed Sobolev analogue of `SmoothBundleMapWithin`. `s` restricts the parameter variable as in
+`MixedRegularityWithin`. -/
 structure MixedMapWithin (P Q : Bundle X G) (n : ℕ∞) (m : ℕ)
     (u : Z → X → G) (s : Set Z) (z : Z) (x : X) : Prop where
   frame : MixedRegularityWithin n m (fun w y => (Q.frame x y)⁻¹ * u w y * P.frame x y) s z x
 
+/-- Abbreviation for `P.MixedMapWithin Q n m u univ z x`. -/
 abbrev MixedMap (P Q : Bundle X G) (n : ℕ∞) (m : ℕ)
     (u : Z → X → G) (z : Z) (x : X) : Prop :=
   P.MixedMapWithin Q n m u univ z x
@@ -47,4 +49,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

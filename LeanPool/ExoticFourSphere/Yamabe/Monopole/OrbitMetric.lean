@@ -7,9 +7,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitDecomposition
 import Mathlib.Tactic.Linarith
 
-namespace OAI
-
 /-! Orbit topology, distances, and symmetries. -/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Monopole
@@ -98,7 +98,8 @@ theorem distCalibratedOrbits_eq_small :
 
 /-! Symmetries -/
 
-theorem gaugeLift0_mem (i : CalibratedOrbit) (g : CoveringGaugeGroup) {x : Spinor} (h : x ∈ i.orbit) :
+theorem gaugeLift0_mem (i : CalibratedOrbit) (g : CoveringGaugeGroup) {x : Spinor} (h
+  : x ∈ i.orbit) :
     Spinor.gaugeLift0 g x ∈ i.orbit := by
   rcases h with ⟨f,rfl⟩
   exact ⟨g*f, by simp only [map_mul]; rfl⟩
@@ -179,7 +180,8 @@ theorem distCalibratedOrbits_le_distRegularOrbit (x : Spinor) :
   CalibratedOrbit.regularOrbit.distCalibratedOrbits_le _
 
 theorem distRegularOrbit_eq_distCalibratedOrbits_small :
-    ∃ r : ℝ, 0 < r ∧ ∀ x : Spinor, x.distRegularOrbit ≤ r → x.distRegularOrbit = x.distCalibratedOrbits := by
+    ∃ r : ℝ, 0 < r ∧ ∀ x : Spinor, x.distRegularOrbit ≤ r → x.distRegularOrbit
+      = x.distCalibratedOrbits := by
   obtain ⟨r,hr,h⟩ := CalibratedOrbit.distCalibratedOrbits_eq_small
   exact ⟨r,hr,fun x hx => (h .regularOrbit x hx).symm⟩
 
@@ -219,17 +221,20 @@ theorem continuous_distCalibratedOrbits : Continuous distCalibratedOrbits :=
 
 theorem distCalibratedOrbits_gaugeLift0 (g : CoveringGaugeGroup) (x : Spinor) :
     distCalibratedOrbits (gaugeLift0 g x) = x.distCalibratedOrbits :=
-  CalibratedOrbit.distCalibratedOrbits_congr _ _ id Function.surjective_id (fun i => i.infDist_gaugeLift0 g x)
+  CalibratedOrbit.distCalibratedOrbits_congr _ _ id Function.surjective_id (fun i =>
+    i.infDist_gaugeLift0 g x)
 
 theorem distCalibratedOrbits_phase (z : Circle) (x : Spinor) :
     distCalibratedOrbits ((z:ℂ) • x) = x.distCalibratedOrbits :=
-  CalibratedOrbit.distCalibratedOrbits_congr _ _ id Function.surjective_id (fun i => i.infDist_phase z x)
+  CalibratedOrbit.distCalibratedOrbits_congr _ _ id Function.surjective_id (fun i =>
+    i.infDist_phase z x)
 
 theorem distCalibratedOrbits_j (x : Spinor) : distCalibratedOrbits (j x) = x.distCalibratedOrbits :=
-  CalibratedOrbit.distCalibratedOrbits_congr _ _ CalibratedOrbit.rev (fun i => ⟨_,i.rev_rev⟩) (fun i => i.infDist_j x)
+  CalibratedOrbit.distCalibratedOrbits_congr _ _ CalibratedOrbit.rev (fun i =>
+    ⟨_,i.rev_rev⟩) (fun i => i.infDist_j x)
 
 end Spinor
 end Yamabe.Monopole
 end
 
-end OAI
+end ExoticFourSphere

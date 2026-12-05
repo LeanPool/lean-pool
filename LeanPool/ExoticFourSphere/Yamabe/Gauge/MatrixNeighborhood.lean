@@ -10,14 +10,14 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.ChiralActionFaithful
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MatrixTube
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MatrixRepresentations
 
-namespace OAI
-
 /-! # Equivariant positive-matrix tube
 
 The positive representation embeds the gauge fiber group into orthogonal matrices.
 Apply the matrix tube theorem. Its equivariance for the normalizer gives the
 equivariance under conjugation by positive matrices of all of SpinGaugeGroup that we use.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -40,7 +40,8 @@ private lemma conj_eq (c : SpinGaugeGroup) (g : GaugeGroup) :
   rw [SpinGaugeGroup.gauge_conj, map_mul, map_mul, map_inv]
   rfl
 
-private lemma normalizes (c : SpinGaugeGroup) (g : GaugeGroup) : P c * Q g * (P c)⁻¹ ∈ Set.range Q :=
+private lemma normalizes (c : SpinGaugeGroup) (g : GaugeGroup) : P c * Q g
+  * (P c)⁻¹ ∈ Set.range Q :=
   ⟨_, conj_eq c g⟩
 
 public theorem nonempty_tube : Nonempty ProjectionNeighborhood := by
@@ -69,4 +70,4 @@ end Yamabe.Gauge.SobolevGaugeGroup.MatrixModel
 
 end
 
-end OAI
+end ExoticFourSphere

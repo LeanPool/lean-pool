@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.Trace
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.TraceConstruction
 
-namespace OAI
-
 /-!
 # Alexander–Spanier trace, Poincaré duality and Gysin
 -/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Cohomology.AlexanderSpanier.TraceAtlas
@@ -33,4 +33,4 @@ end Yamabe.Cohomology.AlexanderSpanier.TraceAtlas
 
 end
 
-end OAI
+end ExoticFourSphere

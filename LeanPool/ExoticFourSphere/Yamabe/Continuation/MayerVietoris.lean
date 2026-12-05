@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.CohomologyAlgebra
 public import Mathlib.Topology.Separation.Regular
 import LeanPool.ExoticFourSphere.Yamabe.Cohomology.ExactSequence
 
-namespace OAI
-
 /-!
 # Mayer–Vietoris for Alexander–Spanier cohomology
 
@@ -19,7 +17,7 @@ For a two-open cover of a normal space we have a short exact sequence of
 connecting morphism is right-linear over global classes.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -84,11 +82,13 @@ private theorem cut [NormalSpace X] (c : Cover u v) :
     exact indicator_of_mem hy _
 
 private theorem pull_L' (u v : Set X) (a : cochainComplex X) :
-    cochainComplex.pull (L u v) (cochainComplex.pull (incl u) a) = cochainComplex.pull (incl (u ∩ v)) a :=
+    cochainComplex.pull (L u v) (cochainComplex.pull (incl u) a)
+      = cochainComplex.pull (incl (u ∩ v)) a :=
   (cochainComplex.pull_comp ..).symm
 
 private theorem pull_R' (u v : Set X) (a : cochainComplex X) :
-    cochainComplex.pull (R u v) (cochainComplex.pull (incl v) a) = cochainComplex.pull (incl (u ∩ v)) a :=
+    cochainComplex.pull (R u v) (cochainComplex.pull (incl v) a)
+      = cochainComplex.pull (incl (u ∩ v)) a :=
   (cochainComplex.pull_comp ..).symm
 
 private theorem glue [NormalSpace X] (c : Cover u v) {l : cochainComplex u} {r : cochainComplex v}
@@ -100,7 +100,8 @@ private theorem glue [NormalSpace X] (c : Cover u v) {l : cochainComplex u} {r :
   obtain ⟨t, htu, htv⟩ := cut c
   let z := t * (a - b) + b
   have ov (x) (hx : x ∈ u ∩ v) : GermEq x z b := by
-    simpa using (GermEq.refl (a := t) |>.mul (GermEq.sub_zero.mpr (h x hx))).add (GermEq.refl (a := b))
+    simpa using (GermEq.refl (a := t) |>.mul (GermEq.sub_zero.mpr (h x hx))).add (GermEq.refl (a
+      := b))
   refine ⟨z, (res_eq c.left ..).mpr fun x hu => ?_, (res_eq c.right ..).mpr fun x hv => ?_⟩
   · by_cases hv : x ∈ v
     · exact (ov x ⟨hu, hv⟩).trans (h x ⟨hu, hv⟩).symm
@@ -180,7 +181,8 @@ variable {u v} [NormalSpace X]
 private theorem short (c : Cover u v) : RationalComplex.ShortExact (f u v) (g u v) where
   inj _ _ h := separated c (congrArg Prod.fst h) (congrArg Prod.snd h)
   surj a := by
-    obtain ⟨x, rfl⟩ := cochainComplex.pull_surjective (L u v) (Set.inclusion_injective inter_subset_left) a
+    obtain ⟨x, rfl⟩ := cochainComplex.pull_surjective (L u v) (Set.inclusion_injective
+      inter_subset_left) a
     exact ⟨(x, 0), by rw [g_apply u v (x, 0)]; simp⟩
   middle y := by
     rw [g_apply, sub_eq_zero]
@@ -194,7 +196,8 @@ public def δ (c : Cover u v) : H ↥(u ∩ v) →ₗ[ℚ] H X :=
   (short c).δ
 
 public theorem on_δ (c : Cover u v) {k : ℤ} {x : H ↥(u ∩ v)}
-    (hx : (cochainComplex _).ClassHasDegree k x) : (cochainComplex X).ClassHasDegree (k+1) (c.δ x) :=
+    (hx : (cochainComplex _).ClassHasDegree k x) : (cochainComplex X).ClassHasDegree (k+1) (c.δ
+      x) :=
   (short c).maps_classHasDegree hx
 
 public theorem atX (c : Cover u v) (a : H X) :
@@ -231,7 +234,8 @@ public theorem projection (c : Cover u v) (x : H ↥(u ∩ v)) (a : H X) :
   rw [δ, (short c).δ_eq h, H.pull_cl _ hz,
     ← cochainComplex.cl_mul ((short c).dgy h) (by rw [cochainComplex.d_pull, hz, map_zero]),
     ← cochainComplex.cl_mul ((short c).dx h) hz]
-  let b' : Pair (cochainComplex u) (cochainComplex v) := (b.1 * cochainComplex.pull (incl u) z, b.2 * cochainComplex.pull (incl v) z)
+  let b' : Pair (cochainComplex u) (cochainComplex v) := (b.1 * cochainComplex.pull (incl u) z,
+    b.2 * cochainComplex.pull (incl v) z)
   have he : (g u v).f b' = (g u v).f b * cochainComplex.pull (incl (u ∩ v)) z := by
     rw [g_apply, g_apply]
     simp [b', pull_L', pull_R', sub_mul]
@@ -250,4 +254,4 @@ end Yamabe.Continuation.RationalCohomology.LoopCohomology
 
 end
 
-end OAI
+end ExoticFourSphere

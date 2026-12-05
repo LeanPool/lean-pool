@@ -7,17 +7,16 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.VariableCylinders
 
-namespace OAI
-
-@[expose] public section
-
 /-! A site in a compact overlap. If the site plug can be given column
 coordinates (perhaps several columns, via a parameter product), the
 augmented trace gives a cylinder matching even an induced marking
 between the ends. -/
 
+namespace ExoticFourSphere
+
+@[expose] public section
+
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -53,7 +52,8 @@ variable {x : X → W} {y : Y → W} {n : U → W} {l : P → U}
 omit [CompactSpace U] [T2Space U] [T2Space X] [CompactSpace W] [CompactSpace P] [T2Space P] in
 lemma SurgerySite.push (a : SurgerySite l x n) : ∃ k, CompactPushout k l x n := by
   obtain ⟨k, p, e⟩ :=
-    (a.boundaryInjection.join a.blockInjection).factor a.exteriorInjection fun z => (a.intersection _).mpr ⟨z, rfl⟩
+    (a.boundaryInjection.join a.blockInjection).factor a.exteriorInjection fun z =>
+      (a.intersection _).mpr ⟨z, rfl⟩
   refine ⟨k, ⟨a.exteriorInjection, a.blockInjection,?_⟩, p, a.boundaryInjection, a.cover⟩
   intro z u
   constructor
@@ -65,7 +65,8 @@ lemma SurgerySite.push (a : SurgerySite l x n) : ∃ k, CompactPushout k l x n :
 omit [CompactSpace X] [T2Space X] [CompactSpace W] [T2Space W] [CompactSpace U] [T2Space U]
     [CompactSpace P] [T2Space P] [CompactSpace Q] [T2Space Q] in
 lemma SurgerySite.iso (a : SurgerySite l x n) (e : Q ≃ₜ P) : SurgerySite (l ∘ e) x n := by
-  refine ⟨a.blockInjection, a.exteriorInjection, a.cover, a.boundaryInjection.comp (.of_homeomorph _),?_⟩
+  refine ⟨a.blockInjection, a.exteriorInjection, a.cover, a.boundaryInjection.comp
+    (.of_homeomorph _),?_⟩
   rw [range_comp, e.surjective.range_eq, image_univ]; exact a.intersection
 
 variable {r : P → U}
@@ -92,11 +93,13 @@ omit [T2Space U] [CompactSpace P] [T2Space P] in
 lemma SurgerySite.column {f : U → P × ℝ} {h : P → ℝ}
     (a : SurgerySite l x n) (b : SurgerySite r y n)
     (c : VariableCylinder l r f h) :
-    ∃ e, AgreesOnPieces x y n l r e ∧ (a.exteriorInjection.trace b.exteriorInjection).withCylinder = (homeomorphTrace e).withCylinder := by
+    ∃ e, AgreesOnPieces x y n l r e ∧ (a.exteriorInjection.trace
+      b.exteriorInjection).withCylinder = (homeomorphTrace e).withCylinder := by
   obtain ⟨p, hp⟩ := a.push
   let g := Prod.map p id ∘ f
   obtain ⟨w, s, i, j⟩ := hp.into (p := fun z => (z, (0 : ℝ))) (q := g) (by
-    refine ⟨(ContinuousInjection.identity _).carry _, c.continuousInjection.join (hp.leftInterface.prod (.identity _)),?_⟩
+    refine ⟨(ContinuousInjection.identity _).carry _, c.continuousInjection.join
+      (hp.leftInterface.prod (.identity _)),?_⟩
     intro z u
     constructor
     · intro d
@@ -117,7 +120,8 @@ lemma SurgerySite.column {f : U → P × ℝ} {h : P → ℝ}
           obtain ⟨rfl, rfl⟩ := Prod.mk.inj e
           exact ⟨l v, (hp.eqn v).symm, c.bottom v⟩
         rw [j] at e
-        exact ⟨o, rfl, Prod.ext (hp.leftInterface.injective (congr_arg Prod.fst e)) (congr_arg (Prod.snd (α := X)) e)⟩
+        exact ⟨o, rfl, Prod.ext (hp.leftInterface.injective (congr_arg Prod.fst e)) (congr_arg
+          (Prod.snd (α := X)) e)⟩
       refine ⟨h v, fun u => ?_, fun u => ?_⟩
       · rw [← c.range_iff]
         constructor
@@ -154,7 +158,8 @@ lemma SurgerySite.column {f : U → P × ℝ} {h : P → ℝ}
     exact ⟨v, by simp [e, i]⟩
   have u (v : Y) : (w (y v)).2 = t (w (y v)).1 := (t2 _ _).mp ⟨v, rfl⟩
   have k : ContinuousInjection (fun v => (w (y v)).1) :=
-    ⟨(b.exteriorInjection.join s).continuous.fst, fun z v e => (b.exteriorInjection.join s).injective (Prod.ext e
+    ⟨(b.exteriorInjection.join s).continuous.fst, fun z v e => (b.exteriorInjection.join
+      s).injective (Prod.ext e
       ((u z).trans ((congr_arg t e).trans (u v).symm)))⟩
   obtain ⟨e, l⟩ := k.exists_homeomorph (by
     intro z
@@ -171,9 +176,10 @@ lemma SurgerySite.column {f : U → P × ℝ} {h : P → ℝ}
     rw [z0,← u0, e.symm_apply_apply, d]
   have col : VariableCylinder x (y ∘ e.symm) w t := ⟨s, t1, i, t'⟩
   have q := congr_arg (· •• homeomorphTrace e.symm)
-    (col.trace a.exteriorInjection ((ContinuousInjection.of_homeomorph e.symm).join b.exteriorInjection))
-  simp [Trace.withCylinder, trace_assoc, homeomorphTrace_right] at q
-  rw [← show _ = (homeomorphTrace e.symm).withCylinder from q]
+    (col.trace a.exteriorInjection ((ContinuousInjection.of_homeomorph e.symm).join
+      b.exteriorInjection))
+  rw [← show _ = (homeomorphTrace e.symm).withCylinder from by
+    simpa [Trace.withCylinder, trace_assoc, homeomorphTrace_right] using q]
   congr 1
   apply trace_congr <;> simp
 
@@ -222,4 +228,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

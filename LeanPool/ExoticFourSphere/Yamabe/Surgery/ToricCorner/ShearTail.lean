@@ -11,8 +11,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.ExceptionalSt
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.Labels
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.Pitch
 
-namespace OAI
-
 /-!
 Geometry near one ray of a developed corner. From the ray towards infinity
 one momentum `p 0` is the pin-normal coordinate; the other `p 1` is
@@ -28,6 +26,8 @@ transverse and positive. `tail` is pin times transverse cusp, up to:
 We keep the strip in which the amount of shear varies disjoint from the
 support of the stretch, making both estimates simpler.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -79,4 +79,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

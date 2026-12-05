@@ -14,7 +14,7 @@ Resonant boundary modes split into axial, complex transverse and spinor componen
 basepoint.
 -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 public noncomputable section
 
@@ -59,4 +59,4 @@ end Yamabe.TorusCap.LowModes
 
 end
 
-end OAI
+end ExoticFourSphere

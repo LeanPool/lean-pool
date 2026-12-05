@@ -11,11 +11,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.TaperData
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.Orientation
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.AnnulusCoordinates
 
-namespace OAI
-
 /-! # Matching through the corner cover -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 
@@ -23,7 +21,7 @@ namespace Yamabe.Surgery.Drilling.CornerProfile.LocalModel
 
 open Yamabe.Surgery.Drilling.HolonomyTransfer
 
-open Manifolds TorusCap _root_.OAI.Yamabe.Localization
+open Manifolds TorusCap _root_.ExoticFourSphere.Yamabe.Localization
 open scoped Yamabe.NormedInstances
 
 venues X E
@@ -33,7 +31,8 @@ omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompact
 /-- Identification for the metric and orientation in the would-be drill
 disk, before any drilling modification of the geometry. -/
 theorem capped_flat
-    {P : CornerProfile} {δ R : ℝ} {raw : AmbientCapPoint → X} {o : Orientation X} {b : HybridGeometry X}
+    {P : CornerProfile} {δ R : ℝ} {raw : AmbientCapPoint → X} {o : Orientation X} {b
+      : HybridGeometry X}
     (h : P.LocalModel δ R raw o b) (ht : DoubleCornerChart δ raw)
     (hR : 1 ≤ R) (hs : Real.exp (-R) / 40 * 10 ≤ δ)
     (w : AmbientCapPoint) (hw : ‖w.1‖ < 10) :
@@ -47,4 +46,4 @@ theorem capped_flat
 end Yamabe.Surgery.Drilling.CornerProfile.LocalModel
 
 end
-end OAI
+end ExoticFourSphere

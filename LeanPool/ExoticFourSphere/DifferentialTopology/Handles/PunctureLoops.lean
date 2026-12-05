@@ -5,17 +5,17 @@ Authors: OpenAI
 -/
 module
 
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.RectangleBoundary
 public import LeanPool.ExoticFourSphere.DifferentialTopology.LinearGroupComponents
 
-namespace OAI
+/-! Meridians near a puncture. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Meridians near a puncture. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -33,9 +33,11 @@ lemma eventually_punctured_iff {X : Type*} [TopologicalSpace X] {x : X} {P : X �
 lemma localSquareLoop_small (u : U ∈ 𝓝[≠] z) :
    ∀ᶠr:ℝ in 𝓝[>] 0,ContinuousInto (localSquareLoop z r) U:=by
  obtain ⟨δ, m, k⟩ := nhds_basis_closedBall.mem_iff.mp (eventually_punctured_iff.mp u)
- filter_upwards[self_mem_nhdsWithin, (eventually_le_nhds m).filter_mono nhdsWithin_le_nhds] with r (s : 0<r) t
+ filter_upwards[self_mem_nhdsWithin, (eventually_le_nhds m).filter_mono nhdsWithin_le_nhds] with
+   r (s : 0<r) t
  rw [localSquareLoop, rectangleLoop_rescaleSquare z s]
- suffices h : PuncturedRectangle U {z} (centeredInterval z.1 r s) (centeredInterval z.2 r s) from h.admissibleBoundary.compactOpenNhds
+ suffices h : PuncturedRectangle U {z} (centeredInterval z.1 r s) (centeredInterval z.2 r s)
+   from h.admissibleBoundary.compactOpenNhds
  constructor
  · simp[openRectangle, round_interior, s]
  · rw[rectangle_round]
@@ -47,13 +49,15 @@ lemma Quiver.conjugate_of_homotopy {X Y : Type}[TopologicalSpace X][TopologicalS
  {f g : Y → X} {J : (timeParameter → X) → G}
  {p : timeParameter → Y}
  (k : IsPathTransport V J) (q : HomotopicOn f g A V R) (b : ContinuousInto p A) (l : p 1 = p 0) :
- ∃ d ∈ transportValues V J (f (p 0)) (g (p 0)), J (f ∘ p) = d ◩ J (g ∘ p) := by
+ ∃ d ∈ transportValues V J (f (p 0)) (g (p 0)), J (f ∘ p) = d ◁ₘ J (g ∘ p) := by
  obtain ⟨a, t⟩ := q
  have := b.continuous
  let m : timeParameter×timeParameter → X := fun z => a (z.2.val, p z.1)
  have w : ContinuousInto m V :=
-      ContinuousInto.comp (g := a) (show ContinuousInto (fun z : timeParameter×timeParameter => (z.2.val, p z.1))
-           (timeInterval ×ˢ A) from ⟨by fun_prop, fun z => ⟨z.2.prop, b.mapsInto _⟩⟩) t.continuousOn t.mapsTo
+      ContinuousInto.comp (g := a) (show ContinuousInto (fun z : timeParameter×timeParameter =>
+        (z.2.val, p z.1))
+           (timeInterval ×ˢ A) from ⟨by fun_prop, fun z => ⟨z.2.prop,
+             b.mapsInto _⟩⟩) t.continuousOn t.mapsTo
  have n := k.conjugate_of_homotopy w (by simp [m, l])
  have c1 (r) : m (r, 0) = f (p r) := t.initial (b.mapsInto r)
  have c2 (r) : m (r, 1) = g (p r) := t.final (b.mapsInto r)
@@ -85,8 +89,10 @@ lemma linearize
    obtain ⟨P, o, j⟩ := (d t).toImmersionAt.inj
    have h : SmoothAt g (t, z) := by have := a.smoothAt; unfold g; fun_prop
    filter_upwards[l.eventually h.eventually, l.eventually o,
-       (show Tendsto (fun v : coordinatePlane×ℝ => (v.2, z)) (𝓝 (z, t)) (𝓝 (t, z)) from continuousAt_snd.prodMk_nhds tendsto_const_nhds).eventually o,
-       (h.continuousAt.tendsto.comp l).eventually (ef t ▸ eventually_punctured_iff.mp k)] with v l i r m
+       (show Tendsto (fun v : coordinatePlane×ℝ => (v.2, z)) (𝓝 (z, t)) (𝓝 (t,
+         z)) from continuousAt_snd.prodMk_nhds tendsto_const_nhds).eventually o,
+       (h.continuousAt.tendsto.comp l).eventually (ef t ▸ eventually_punctured_iff.mp k)] with v
+         l i r m
    refine ⟨l.continuousAt, fun u => m (fun b => u (congr_arg Prod.snd (j i r (Prod.ext rfl ?_))))⟩
    exact b.trans ((ef _).trans (ef _).symm)
  specialize K (fun t _ => w t)
@@ -116,7 +122,8 @@ lemma homotopicOn_linearization
          simpa [g] using this).eventually (eventually_punctured_iff.mp k)).mono fun v h hne =>
            h (fun y => sub_ne_zero.mpr hne ((r v.2).injective (by simpa [g] using y))))
  let T := {u | u ≠ z ∧∀ t ∈ timeInterval, g (t, u) ∈ U}
- refine ⟨V ∩ T, inter_mem l (eventually_punctured_iff.mpr (K.mono fun _ h e' => ⟨e', fun t u => h t u e'⟩)),
+ refine ⟨V ∩ T, inter_mem l (eventually_punctured_iff.mpr (K.mono fun _ h e' => ⟨e', fun t u =>
+   h t u e'⟩)),
    (w.weaken inter_subset_left Subset.rfl Subset.rfl).trans
      ⟨g, B.continuousOn, fun _ h => h.2.2.2 _ h.1, fun _ _ => by simp[g, i, lineAt],
         fun _ _ => by simp[g, j, lineAt], fun _ _ _ _ n => n.elim⟩⟩
@@ -157,7 +164,8 @@ lemma rectangleLoop_exchangePlanes (h : IsPathTransport U H) {x : Interval}
  have j := b.top.link i (by simp[horizontalPath, verticalPath])
  rw [rectangleLoop_val h b, rectangleLoop, comp_concat, comp_concat, comp_concat]
  change H (verticalPath x x.lowerEndpoint |>+ horizontalPath x x.upperEndpoint |>+
-    (verticalPath x x.upperEndpoint ∘ unitInterval.symm) |>+ (horizontalPath x x.lowerEndpoint ∘ unitInterval.symm)) = _
+    (verticalPath x x.upperEndpoint ∘ unitInterval.symm) |>+ (horizontalPath x x.lowerEndpoint ∘
+      unitInterval.symm)) = _
  rw [h.map_concat b.left j (by simp[horizontalPath, verticalPath]),
    h.map_concat b.top i (by simp[horizontalPath, verticalPath]),
    h.map_concat P Q (by simp[horizontalPath, verticalPath]),
@@ -167,9 +175,11 @@ lemma rectangleLoop_exchangePlanes (h : IsPathTransport U H) {x : Interval}
 lemma swapAxes_inverts_meridian (h : IsPathTransport U H) (u : U ∈ 𝓝[≠] (0 : coordinatePlane)) :
     ∀ᶠr in 𝓝[>] 0, H (exchangePlanes ∘ localSquareLoop 0 r)=(H (localSquareLoop 0 r))⁻¹:=by
  obtain ⟨δ, m, k⟩ := nhds_basis_closedBall.mem_iff.mp (eventually_punctured_iff.mp u)
- filter_upwards[self_mem_nhdsWithin, (eventually_le_nhds m).filter_mono nhdsWithin_le_nhds] with r (s : 0<r) l
+ filter_upwards[self_mem_nhdsWithin, (eventually_le_nhds m).filter_mono nhdsWithin_le_nhds] with
+   r (s : 0<r) l
  rw [localSquareLoop, rectangleLoop_rescaleSquare _ s]
- suffices b : PuncturedRectangle U {0} (centeredInterval (0 : coordinatePlane).1 r s) (centeredInterval (0 : coordinatePlane).2 r s) from
+ suffices b : PuncturedRectangle U {0} (centeredInterval (0 : coordinatePlane).1 r s)
+   (centeredInterval (0 : coordinatePlane).2 r s) from
     rectangleLoop_exchangePlanes h b.admissibleBoundary
  constructor
  · simp[openRectangle, round_interior, s]
@@ -178,22 +188,31 @@ lemma swapAxes_inverts_meridian (h : IsPathTransport U H) (u : U ∈ 𝓝[≠] (
  exact k (closedBall_subset_closedBall l i.1) (by simpa using i.2)
 
 lemma localSquareLoop_conjugate_linearization
- (h : IsPathTransport U H) (k : U ∈ 𝓝[≠] (0 : coordinatePlane)) (a : LocalDiffeoAt f z) (e : f z = 0)
+ (h : IsPathTransport U H) (k : U ∈ 𝓝[≠] (0 : coordinatePlane)) (a : LocalDiffeoAt f z) (e : f z
+   = 0)
  (b : M.IsInvertible) (m : detSign M = detSign (differential f z)) :
- ∀ᶠr in 𝓝[>]0, ∃g∈transportValues U H (f (localSquareLoop z r 0)) (M (localSquareLoop 0 r 0)),H (f∘localSquareLoop z r)=
-   g ◩ H (M ∘ localSquareLoop 0 r) := by
+ ∀ᶠr in 𝓝[>]0, ∃g∈transportValues U H (f (localSquareLoop z r 0)) (M (localSquareLoop 0 r 0)),H
+   (f∘localSquareLoop z r)=
+   g ◁ₘ H (M ∘ localSquareLoop 0 r) := by
   obtain ⟨V, v, j⟩ := homotopicOn_linearization k a e b m
   filter_upwards[localSquareLoop_small v] with r i
-  simpa[localSquareLoop, lineAt, rescaleSquare, comp_def] using! Quiver.conjugate_of_homotopy h j i (localSquareLoop_closed r)
+  simpa[localSquareLoop, lineAt, rescaleSquare, comp_def] using! Quiver.conjugate_of_homotopy h
+    j i (localSquareLoop_closed r)
 
 theorem localSquareLoop_detSign
- (h : IsPathTransport U H) (k : U ∈ 𝓝[≠] (0 : coordinatePlane)) (a : LocalDiffeoAt f z) (e : f z = 0) :
- ∀ᶠr in 𝓝[>]0, ∃g∈transportValues U H (f (localSquareLoop z r 0)) (localSquareLoop 0 r 0),H (f∘localSquareLoop z r)=
-   g ◩ ((H (localSquareLoop 0 r)) ^ (detSign (differential f z) : ℤ)) := by
+ (h : IsPathTransport U H) (k : U ∈ 𝓝[≠] (0 : coordinatePlane)) (a : LocalDiffeoAt f z) (e : f z
+   = 0) :
+ ∀ᶠr in 𝓝[>]0, ∃g∈transportValues U H (f (localSquareLoop z r 0)) (localSquareLoop 0 r 0),H
+   (f∘localSquareLoop z r)=
+   g ◁ₘ ((H (localSquareLoop 0 r)) ^ (detSign (differential f z) : ℤ)) := by
  rcases detSign_split a.iso with ⟨s,-⟩|⟨s,-⟩
- · erw[s];simpa[show ⇑(1:coordinatePlane→L[ℝ]coordinatePlane)=id from rfl] using localSquareLoop_conjugate_linearization h k a e (iso_one coordinatePlane) ((detSign_one coordinatePlane).trans s.symm)
- filter_upwards[swapAxes_inverts_meridian h k, localSquareLoop_conjugate_linearization h k a e iso_exchangePlanes (detSign_exchangePlanes.trans s.symm)] with r u v
- have Z : exchangePlanes (localSquareLoop 0 r 0) = localSquareLoop 0 r 0 := by simp[exchangePlanes, localSquareLoop, unitSquareLoop, rescaleSquare, lowerLeft]
+ · erw[s];simpa[show ⇑(1:coordinatePlane→L[ℝ]coordinatePlane)=id from rfl] using
+   localSquareLoop_conjugate_linearization h k a e (iso_one coordinatePlane) ((detSign_one
+   coordinatePlane).trans s.symm)
+ filter_upwards[swapAxes_inverts_meridian h k, localSquareLoop_conjugate_linearization h k a e
+   iso_exchangePlanes (detSign_exchangePlanes.trans s.symm)] with r u v
+ have Z : exchangePlanes (localSquareLoop 0 r 0) = localSquareLoop 0 r 0
+   := by simp[exchangePlanes, localSquareLoop, unitSquareLoop, rescaleSquare, lowerLeft]
  erw [s]; simpa [Z, u] using v
 
 end DifferentialTopology.Handles
@@ -202,4 +221,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

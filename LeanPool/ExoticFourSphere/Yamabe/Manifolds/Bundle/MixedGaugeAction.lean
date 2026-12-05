@@ -17,8 +17,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevFamilies
 import LeanPool.ExoticFourSphere.Yamabe.Sobolev.MixedTrace
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Projections
 
-namespace OAI
-
 /-!
 # Functoriality of mixed configurations
 
@@ -29,6 +27,8 @@ vector bundle calculus (including composition of bundle maps).
 Pullback under submersions also follows immediately from connection and
 vector bundle results.
 -/
+
+namespace ExoticFourSphere
 
 public section
 open scoped Yamabe.NormedInstances
@@ -59,8 +59,10 @@ theorem MixedConfigWithin.act (h : B.MixedConfigWithin n m c s z x)
 
 theorem MixedSectionWithin.linAct (h : B.configDifferences.MixedSectionWithin n m c s z x)
     (hu : B.MixedMapWithin B' n m u s z x) :
-    B'.configDifferences.MixedSectionWithin n m (fun w => Configuration.linAct (u w) (c w)) s z x := by
-  have hA : ((tangentBundle X).hom B.gaugeAlgebraBundle).MixedSectionWithin n m (fun w => (c w).A) s z x := h.fst
+    B'.configDifferences.MixedSectionWithin n m (fun w => Configuration.linAct (u w) (c w)) s z
+      x := by
+  have hA : ((tangentBundle X).hom B.gaugeAlgebraBundle).MixedSectionWithin n m (fun w =>
+    (c w).A) s z x := h.fst
   have hv : B.positiveSpinors.MixedSectionWithin n m (fun w => (c w).v) s z x := h.snd
   exact (((hu.push SpinGaugeGroup.adGauge).mixedSectionWithin).clm_comp hA).prodMk
     (hu.act_push SpinGaugeGroup.pos hv)
@@ -83,4 +85,4 @@ end Manifolds.Bundle
 end Yamabe
 
 end
-end OAI
+end ExoticFourSphere

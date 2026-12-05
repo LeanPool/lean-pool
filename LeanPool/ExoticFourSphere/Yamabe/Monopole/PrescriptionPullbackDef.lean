@@ -8,8 +8,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinGauge
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.FiberMaps
 
-namespace OAI
-
 /-!
 # Prescriptions
 
@@ -23,6 +21,8 @@ we represent prescriptions by raw fields `f : X → V → W` and impose
 `SmoothEquivariantOn` requiring gauge-equivariance and smoothness.
 
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 open scoped Yamabe.NormedInstances
@@ -57,7 +57,8 @@ structure SmoothEquivariantOn (P : Bundle X SO4) (ρ : SpinGaugeGroup →G (V �
     (σ : SpinGaugeGroup →G (W ≃L[ℝ] W))
     (f : X → V → W) (s : Set X) : Prop where
   eqv : ∀ x ∈ s, GaugeEquivariant ρ σ (f x)
-  smooth : ((P.push SpinGaugeGroup.split).push ρ).SmoothFiberMapOn ((P.push SpinGaugeGroup.split).push σ) ⊤ f s
+  smooth : ((P.push SpinGaugeGroup.split).push ρ).SmoothFiberMapOn ((P.push
+    SpinGaugeGroup.split).push σ) ⊤ f s
 
 end Yamabe.Monopole.Prescription
 
@@ -65,4 +66,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

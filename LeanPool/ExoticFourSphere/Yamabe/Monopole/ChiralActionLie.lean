@@ -10,11 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinGaugeLie
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorGaugeLie
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.RepresentationDerivative
 
-namespace OAI
-
 /-!
 # Infinitesimal combined actions
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -39,7 +39,8 @@ private theorem act_cov (ρ : SpinGaugeGroup →G (Spinor ≃L[ℝ] Spinor))
   have link (g : SpinGaugeGroup) (u : Spinor) :
       ρ k (ρ g u) = ρ.comp (SmoothGroupHom.conj k) g (ρ k u) := by
     have e : ρ k * ρ g = ρ.comp (SmoothGroupHom.conj k) g * ρ k := by
-      rw [SmoothGroupHom.comp_apply, ← map_mul, ← map_mul, SmoothGroupHom.conj_apply, inv_mul_cancel_right]
+      rw [SmoothGroupHom.comp_apply, ← map_mul, ← map_mul, SmoothGroupHom.conj_apply,
+        inv_mul_cancel_right]
     exact DFunLike.congr_fun e u
   have h := ρ.dLie_link (ρ.comp (SmoothGroupHom.conj k)) (ρ k).toContinuousLinearMap link (0, t) v
   rw [SmoothGroupHom.dLie_comp, SmoothGroupHom.dLie_conj] at h
@@ -100,4 +101,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

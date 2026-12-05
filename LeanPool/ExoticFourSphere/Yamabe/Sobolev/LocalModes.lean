@@ -18,8 +18,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Sobolev.TorusDerivatives
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BumpExistence
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 
-namespace OAI
-
 /-! Extending Sobolev families over compact sets.
 
 Patch local extensions by finite cutoff induction for each finite order
@@ -28,6 +26,8 @@ once restricted to one common neighborhood; with the same compact set B).
 Make these lifts consistent across all orders and neighborhoods by replacing
 them via a fixed bounded linear splitting of the quotient by functions vanishing
 on B in coordinates. The resulting parameterized lift is then SmoothWithin. -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe
@@ -168,4 +168,4 @@ end Yamabe
 
 end
 
-end OAI
+end ExoticFourSphere

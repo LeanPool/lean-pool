@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.Bounds
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.FormsContinuity
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.Labels
 
-namespace OAI
+/-!
+# Toric Corner: Bounds Lemmas
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -19,12 +23,14 @@ open Filter Topology
 
 namespace Yamabe.Surgery.ToricCorner
 
-variable {d : MetricCoefficients} {f g : Vec → MetricCoefficients} {p : Vec} {C D ε ε' X Y X' Y' : ℝ} {A : Mat}
+variable {d : MetricCoefficients} {f g : Vec → MetricCoefficients} {p : Vec} {C D ε ε' X Y X' Y'
+  : ℝ} {A : Mat}
 
 theorem Bounds.congr (h : Bounds f p C X Y) (heq : g =ᶠ[𝓝 p] f) :
     Bounds g p C X Y :=
   ⟨heq.eq_of_nhds ▸ h.good, heq.eq_of_nhds ▸ h.lower, heq.eq_of_nhds ▸ h.upper,
-   heq.eq_of_nhds ▸ h.balanced, P_congr heq ▸ h.p_le, defectNorm_congr heq ▸ h.q_le, logWeightGradientNorm_congr heq ▸ h.grad⟩
+   heq.eq_of_nhds ▸ h.balanced, P_congr heq ▸ h.p_le, defectNorm_congr heq ▸ h.q_le,
+     logWeightGradientNorm_congr heq ▸ h.grad⟩
 
 theorem SmallDefects.congr (h : SmallDefects f p ε) (heq : g =ᶠ[𝓝 p] f) :
     SmallDefects g p ε :=
@@ -184,7 +190,8 @@ theorem MetricCoefficients.Balanced.pull_dil (h : d.Balanced C X Y) (ha : a ≠ 
 theorem MetricCoefficients.Balanced.of_pull_dil (h : (d.pull (dil a b)).Balanced C X Y)
     (ha : a ≠ 0) (hb : b ≠ 0) : d.Balanced C (X * a) (Y * b) := by
   have h' := h.pull_dil (inv_ne_zero ha) (inv_ne_zero hb)
-  rwa [MetricCoefficients.pull_pull _ (dil_det_ne ha hb) (dil_det_ne (inv_ne_zero ha) (inv_ne_zero hb)),
+  rwa [MetricCoefficients.pull_pull _ (dil_det_ne ha hb) (dil_det_ne (inv_ne_zero ha)
+    (inv_ne_zero hb)),
     ← dil_inv ha hb, Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr (dil_det_ne ha hb)),
     MetricCoefficients.pull_one, div_inv_eq_mul, div_inv_eq_mul] at h'
 
@@ -207,7 +214,7 @@ private def height (f : Vec → MetricCoefficients) (p : Vec) : ℝ :=
   max (max (max d.weight⁻¹ d.weight) (max (defectNorm f p) (logWeightGradientNorm f p)))
       (max (max (d.matrix 0 0) (d.matrix 1 1)) (max (d.matrix⁻¹ 0 0) (d.matrix⁻¹ 1 1)))
 
-private theorem height_iff (hg : (f p).IsPositive) (hp : normalizedCurl f p ≤ 1/1000000)
+private theorem height_iff (hg : (f p).IsPositive) (hp : normalizedCurl f p ≤ 1 / 1000000)
     (hC : 0 < C) :
     height f p ≤ C ↔ Bounds f p C 1 1 := by
   have he : (f p).weight⁻¹ ≤ C ↔ C⁻¹ ≤ (f p).weight := by
@@ -231,13 +238,14 @@ private theorem height_continuousAt (hf : ContDiffAt ℝ 1 (Function.uncurry F) 
   have hw := (hg.weight_contDiffAt.comp x hf).continuousAt
   have hm (i : Fin 2) := continuousAt_pi.mp (continuousAt_pi.mp hd.fst i) i
   exact (((hw.inv₀ (MetricCoefficients.weight_pos _).ne').max hw).max
-    ((continuousAt_defectNorm_family hf hg).max (continuousAt_logWeightGradientNorm_family hf hg))).max
+    ((continuousAt_defectNorm_family hf hg).max (continuousAt_logWeightGradientNorm_family hf
+      hg))).max
     (((hm 0).max (hm 1)).max
       ((continuousAt_inv_entry hd hg 0 0).max (continuousAt_inv_entry hd hg 1 1)))
 
 theorem Bounds.exists_compact {K : Set Vec} (hk : IsCompact K)
     (hf : ∀ p ∈ K, ContDiffAt ℝ 1 f p) (hg : ∀ p ∈ K, (f p).IsPositive)
-    (hp : ∀ p ∈ K, normalizedCurl f p ≤ 1/1000000) :
+    (hp : ∀ p ∈ K, normalizedCurl f p ≤ 1 / 1000000) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ p ∈ K, Bounds f p C 1 1 := by
   have hc : ContinuousOn (height f) K := by
     intro p hp
@@ -268,7 +276,8 @@ theorem Bounds.stability (h : Bounds (F x.1) x.2 C 1 1)
     he.eventually (lt_mem_nhds (h.good.diag_pos 0)),
     hd.eventually (lt_mem_nhds h.good.det_pos)] with y hheight hp hp' hq hu hdet
   intro hs
-  exact ⟨(height_iff (MetricCoefficients.good_iff.mpr ⟨hs,hu,hdet⟩) hp.le (h.pos.trans hCD)).mp hheight.le,
+  exact ⟨(height_iff (MetricCoefficients.good_iff.mpr ⟨hs,hu,hdet⟩) hp.le (h.pos.trans hCD)).mp
+    hheight.le,
     hp'.le, hq.le⟩
 
 end compact
@@ -279,4 +288,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,9 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.TopDegree
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.Orientation
 
-namespace OAI
-
 /-! The operator norm of a top degree form. -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -45,4 +45,4 @@ end Yamabe.Manifolds.Alternating
 
 end
 
-end OAI
+end ExoticFourSphere

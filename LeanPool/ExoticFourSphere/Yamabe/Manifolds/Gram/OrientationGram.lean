@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.ManifoldOrientation
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Forms
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.GramVolume
 
-namespace OAI
+/-!
+# Gram: Orientation Gram
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -25,7 +29,8 @@ variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-- The top form `a` is positive. -/
-def _root_.OAI.Yamabe.Fredholm.LinearOrientation.PositiveForm (o : LinearOrientation E) {n : ℕ}
+def _root_.ExoticFourSphere.Yamabe.Fredholm.LinearOrientation.PositiveForm (o
+  : LinearOrientation E) {n : ℕ}
     (a : Alternating E ℝ n) : Prop :=
   ∀ e : (Fin n → ℝ) →L[ℝ] E, Function.Bijective e → 0 < o.sgn e * a (Density.col e)
 
@@ -37,7 +42,8 @@ namespace Gram
     ∀ e : (Fin n → ℝ) →L[ℝ] E, μ (Density.col e) = o.sgn e * Gram.density g e
 
 /-- Ratio by the oriented volume form. -/
-@[irreducible] def ratio (g : Gram E) (o : LinearOrientation E) {n : ℕ} (α : Alternating E V n) : V :=
+@[irreducible] def ratio (g : Gram E) (o : LinearOrientation E) {n : ℕ} (α : Alternating E V n)
+  : V :=
   Classical.epsilon fun v => ∀ w, α w = volForm g o n w • v
 
 end Gram
@@ -48,4 +54,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

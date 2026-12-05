@@ -8,7 +8,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockPointAreaProduct
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ProductGeometry.SurfaceCylinder
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.ScalarWedge
 
-namespace OAI
+/-!
+# Area Pairing: Area Pair
+-/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Surgery.AreaPairing
@@ -43,4 +47,4 @@ end Yamabe.Surgery.AreaPairing
 
 end
 
-end OAI
+end ExoticFourSphere

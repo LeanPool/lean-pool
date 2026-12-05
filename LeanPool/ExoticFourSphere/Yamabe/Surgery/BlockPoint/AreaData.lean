@@ -8,14 +8,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockPointAreaProduct
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockPoint.PantsProducts
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.GeometryData
 
-namespace OAI
-
 /-!
 # Block area
 
 This form is symplectic on each ambient block. It will descend with
 signs to the block manifold via the seam transitions.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -35,4 +35,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,7 +7,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Equation
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeMoment
 
-namespace OAI
+/-!
+# Monopole: Quartic Bounds Def
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -35,4 +39,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

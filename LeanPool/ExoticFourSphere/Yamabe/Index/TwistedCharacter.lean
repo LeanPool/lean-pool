@@ -9,11 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.AntiSelfDual.DiracBlock
 public import LeanPool.ExoticFourSphere.Yamabe.Index.LiftedCharacter
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeFactors
 
-namespace OAI
-
 /-! Target character computation for anti-self-dual blocks. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -58,7 +56,8 @@ omit [FiniteDimensional ℝ W] in
 private lemma source (R : SpinGaugeGroup →G (W ≃L[ℝ] W)) (u : Sp1)
     (hu : R (SpinGaugeGroup.spin (1,u)) = 1) (x : AntiSelfDual.Target W) :
     AntiSelfDual.targetRepresentation SpinGaugeGroup.rot R (SpinGaugeGroup.spin (1,u)) x = x := by
-  simp [AntiSelfDual.targetRepresentation, AntiSelfDual.selfDualRepresentation, DualityComponents.rotMap_apply, hu]
+  simp [AntiSelfDual.targetRepresentation, AntiSelfDual.selfDualRepresentation,
+    DualityComponents.rotMap_apply, hu]
   apply Prod.ext _ rfl
   ext i
   rfl
@@ -91,4 +90,4 @@ end Yamabe.Index.Character
 
 end
 
-end OAI
+end ExoticFourSphere

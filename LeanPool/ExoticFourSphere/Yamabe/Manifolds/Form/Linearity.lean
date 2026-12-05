@@ -10,11 +10,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.AlternatingBundle
 public import Mathlib.Analysis.Calculus.DifferentialForm.Basic
 
-namespace OAI
-
 /-!
 # Exterior derivative: locality and linearity
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -41,13 +41,15 @@ variable {α β : Form X V p} {t : Set X}
 
 lemma exteriorDerivativeWithin_def (α : Form X V p) (s : Set X) (x : X) :
     exteriorDerivativeWithin α s x = .alternatizeUncurryFin
-      (diffWithin (fun y => Alternating.pull ((tangentBundle X).frame x y).toContinuousLinearMap (α y)) s x) := rfl
+      (diffWithin (fun y => Alternating.pull ((tangentBundle X).frame x y).toContinuousLinearMap
+        (α y)) s x) := rfl
 
 lemma exteriorDerivativeWithin_leaf (α : Form X V p) (s : Set X) (x : X) :
     exteriorDerivativeWithin α s x =
       extDerivWithin
         (fun z =>
-          Alternating.pull ((tangentBundle X).frame x (inverseCoord x z)).toContinuousLinearMap (α (inverseCoord x z)))
+          Alternating.pull ((tangentBundle X).frame x (inverseCoord x z)).toContinuousLinearMap
+            (α (inverseCoord x z)))
         (leafTargetOn x s) (coord x x) := rfl
 
 /-- Shorthand for the coordinate expression of a differential form near `x`. -/
@@ -58,7 +60,8 @@ lemma Bundle.smoothSectionWithin_forms_one_iff :
     (forms 1 p).SmoothSectionWithin n α s x ↔ SmoothWithin n (α.toContinuousMap x) s x := .rfl
 
 lemma exteriorDerivativeWithin_eq (α : Form X V p) (s : Set X) (x : X) :
-    exteriorDerivativeWithin α s x = .alternatizeUncurryFin (diffWithin (α.toContinuousMap x) s x) := rfl
+    exteriorDerivativeWithin α s x = .alternatizeUncurryFin (diffWithin (α.toContinuousMap x) s
+      x) := rfl
 
 section Normed
 
@@ -87,23 +90,26 @@ lemma exteriorDerivativeWithin_normed (α : Form E V p) (s : Set E) (x : E) :
   rw [exteriorDerivativeWithin_eq, Form.toContinuousMap_normed, diffWithin_selfModel]; rfl
 
 lemma exteriorDerivative_normed (α : Form E V p) (x : E) :
-    exteriorDerivative α x = extDeriv α x := by rw [exteriorDerivative, exteriorDerivativeWithin_normed, extDerivWithin_univ]
+    exteriorDerivative α x = extDeriv α x := by rw [exteriorDerivative,
+      exteriorDerivativeWithin_normed, extDerivWithin_univ]
 
 end Normed
 
 lemma exteriorDerivativeWithin_castDegree (h : p = q) (α : Form X V p) (s : Set X) (x : X) :
     exteriorDerivativeWithin (fun y => Alternating.castDegree h (α y)) s x =
-      Alternating.castDegree (congrArg Nat.succ h) (exteriorDerivativeWithin α s x) := by cases h; rfl
+      Alternating.castDegree (congrArg Nat.succ h) (exteriorDerivativeWithin α s x)
+        := by cases h; rfl
 
 lemma exteriorDerivativeWithin_of0 (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (f : X → V) :
-    exteriorDerivativeWithin (fun y => Alternating.of0 (f y)) s x = Alternating.of1 (diffWithin f s x) := by
+    exteriorDerivativeWithin (fun y => Alternating.of0 (f y)) s x
+      = Alternating.of1 (diffWithin f s x) := by
   exact extDerivWithin_constOfIsEmpty (f ∘ inverseCoord x) (hs x hx)
 
 @[simp] lemma exteriorDerivativeWithin_zero (s : Set X) (x : X) :
     exteriorDerivativeWithin (0 : Form X V p) s x = 0 := by
   change extDerivWithin (fun _ => (0 : Alternating E V p)) _ _ = _
-  simp [extDerivWithin]
-  rw [ContinuousAlternatingMap.alternatizeUncurryFin, map_zero]
+  simp only [extDerivWithin, fderivWithin_const, ContinuousAlternatingMap.alternatizeUncurryFin,
+    map_zero]
 
 lemma exteriorDerivativeWithin_const_smul (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (c : ℝ)
     (α : Form X V p) :
@@ -154,7 +160,8 @@ lemma exteriorDerivativeWithin_mono_uniqueDiffWithinLeaf (hs : UniqueDiffWithinL
 lemma exteriorDerivativeWithin_subset (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hst : s ⊆ t)
     (hα : (forms 1 p).SmoothSectionWithin 1 α t x) :
     exteriorDerivativeWithin α s x = exteriorDerivativeWithin α t x :=
-  exteriorDerivativeWithin_mono_uniqueDiffWithinLeaf (hs.uniqueDiffWithinLeaf hx) (mem_of_superset self_mem_nhdsWithin hst) hα
+  exteriorDerivativeWithin_mono_uniqueDiffWithinLeaf (hs.uniqueDiffWithinLeaf hx)
+    (mem_of_superset self_mem_nhdsWithin hst) hα
 
 lemma exteriorDerivativeWithin_eq_exteriorDerivative (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hα : (forms 1 p).SmoothSectionAt 1 α x) :
@@ -162,24 +169,30 @@ lemma exteriorDerivativeWithin_eq_exteriorDerivative (hx : x ∈ s) (hs : Unique
   exteriorDerivativeWithin_subset hx hs (subset_univ _) hα
 
 private lemma leaf_diff (hα : (forms 1 p).SmoothSectionWithin 1 α s x) :
-    DifferentiableWithinAt ℝ ((α.toContinuousMap x) ∘ inverseCoord x) (leafTargetOn x s) (coord x x) :=
+    DifferentiableWithinAt ℝ ((α.toContinuousMap x) ∘ inverseCoord x) (leafTargetOn x s) (coord
+      x x) :=
   (smoothSectionWithin_forms_one_iff.mp hα).hasFDerivWithinAt_inChart.differentiableWithinAt
 
 lemma exteriorDerivativeWithin_add (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hα : (forms 1 p).SmoothSectionWithin 1 α s x) (hβ : (forms 1 p).SmoothSectionWithin 1 β s x) :
-    exteriorDerivativeWithin (fun y => α y + β y) s x = exteriorDerivativeWithin α s x + exteriorDerivativeWithin β s x :=
+    exteriorDerivativeWithin (fun y => α y + β y) s x = exteriorDerivativeWithin α s x
+      + exteriorDerivativeWithin β s x :=
   extDerivWithin_fun_add (hs x hx) (leaf_diff hα) (leaf_diff hβ)
 
 lemma exteriorDerivativeWithin_sub (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hα : (forms 1 p).SmoothSectionWithin 1 α s x) (hβ : (forms 1 p).SmoothSectionWithin 1 β s x) :
-    exteriorDerivativeWithin (fun y => α y - β y) s x = exteriorDerivativeWithin α s x - exteriorDerivativeWithin β s x := by
-  have h : (forms 1 p).SmoothSectionWithin 1 (fun y => -β y) s x := (smoothSectionWithin_forms_one_iff.mp hβ).neg
+    exteriorDerivativeWithin (fun y => α y - β y) s x = exteriorDerivativeWithin α s x -
+      exteriorDerivativeWithin β s x := by
+  have h : (forms 1 p).SmoothSectionWithin 1 (fun y => -β y) s x :=
+    (smoothSectionWithin_forms_one_iff.mp hβ).neg
   simp only [sub_eq_add_neg]
   rw [exteriorDerivativeWithin_add hx hs hα h, exteriorDerivativeWithin_neg hx hs]
 
 lemma exteriorDerivativeWithin_sum {ι : Type*} {r : Finset ι} {α : ι → Form X V p}
-    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (h : ∀ i ∈ r, (forms 1 p).SmoothSectionWithin 1 (α i) s x) :
-    exteriorDerivativeWithin (fun y => ∑ i ∈ r, α i y) s x = ∑ i ∈ r, exteriorDerivativeWithin (α i) s x := by
+    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (h : ∀ i ∈ r, (forms 1 p).SmoothSectionWithin 1 (α
+      i) s x) :
+    exteriorDerivativeWithin (fun y => ∑ i ∈ r, α i y) s x = ∑ i ∈ r,
+      exteriorDerivativeWithin (α i) s x := by
   simp only [exteriorDerivativeWithin_leaf, Alternating.pull_sum, extDerivWithin]
   have hd := fderivWithin_fun_sum (hs x hx) (fun i hi => leaf_diff (h i hi))
   erw [hd]
@@ -187,7 +200,8 @@ lemma exteriorDerivativeWithin_sum {ι : Type*} {r : Finset ι} {α : ι → For
 
 open ContinuousAlternatingMap in
 lemma Form.au_map (L : V →L[ℝ] W) (a : E →L[ℝ] Alternating E V p) :
-    alternatizeUncurryFin (Alternating.mapL L ∘L a) = Alternating.map L (alternatizeUncurryFin a) := by
+    alternatizeUncurryFin (Alternating.mapL L ∘L a) = Alternating.map L (alternatizeUncurryFin
+      a) := by
   ext v
   simp [alternatizeUncurryFin_apply]
 
@@ -201,7 +215,8 @@ lemma Form.au_pull (L : E →L[ℝ] F) (a : F →L[ℝ] Alternating F V p) :
 
 lemma exteriorDerivativeWithin_map_const (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hα : (forms 1 p).SmoothSectionWithin 1 α s x) (L : V →L[ℝ] W) :
-    exteriorDerivativeWithin (fun y => Alternating.map L (α y)) s x = Alternating.map L (exteriorDerivativeWithin α s x) := by
+    exteriorDerivativeWithin (fun y => Alternating.map L (α y)) s x
+      = Alternating.map L (exteriorDerivativeWithin α s x) := by
   let M := Alternating.mapL (E := E) (n := p) L
   have hd : diffWithin (M ∘ α.toContinuousMap x) s x = M ∘L diffWithin (α.toContinuousMap x) s x :=
     diffWithin_eq (hs.uniqueDiffWithinLeaf hx)
@@ -211,10 +226,11 @@ lemma exteriorDerivativeWithin_map_const (hx : x ∈ s) (hs : UniqueDiffOnLeaves
   exact congrArg _ hd
 
 lemma exteriorDerivativeWithin_apply (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
-    (hα : (forms 1 p).SmoothSectionWithin 1 α s x) (v : Fin (p+1) → E) :
+    (hα : (forms 1 p).SmoothSectionWithin 1 α s x) (v : Fin (p + 1) → E) :
     exteriorDerivativeWithin α s x v =
       ∑ i, (-1 : ℝ) ^ i.val •
-        diffWithin (fun y => α y (fun j => (tangentBundle X).frame x y (i.removeNth v j))) s x (v i) := by
+        diffWithin (fun y => α y (fun j => (tangentBundle X).frame x y (i.removeNth v j))) s x
+          (v i) := by
   refine (extDerivWithin_apply (leaf_diff hα) (hs x hx) v).trans ?_
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [← Int.cast_smul_eq_zsmul ℝ]
@@ -222,7 +238,8 @@ lemma exteriorDerivativeWithin_apply (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
   rfl
 
 -- ![v,w]
-lemma exteriorDerivativeWithin_of1_apply {a : X → E →L[ℝ] V} (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
+lemma exteriorDerivativeWithin_of1_apply {a : X → E →L[ℝ] V} (hx : x ∈ s) (hs
+  : UniqueDiffOnLeaves s)
     (ha : ((tangentBundle X).hom 1).SmoothSectionWithin 1 a s x) (v w : E) :
     exteriorDerivativeWithin (fun y => Alternating.of1 (a y)) s x ![v,w] =
       diffWithin (fun y => a y ((tangentBundle X).frame x y w)) s x v -
@@ -234,12 +251,14 @@ lemma exteriorDerivativeWithin_of1_apply {a : X → E →L[ℝ] V} (hx : x ∈ s
 
 lemma exteriorDerivativeWithin_add' (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hα : (forms 1 p).SmoothSectionWithin 1 α s x) (hβ : (forms 1 p).SmoothSectionWithin 1 β s x) :
-    exteriorDerivativeWithin (α + β) s x = exteriorDerivativeWithin α s x + exteriorDerivativeWithin β s x :=
+    exteriorDerivativeWithin (α + β) s x = exteriorDerivativeWithin α s x
+      + exteriorDerivativeWithin β s x :=
   exteriorDerivativeWithin_add hx hs hα hβ
 
 lemma exteriorDerivativeWithin_sub' (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hα : (forms 1 p).SmoothSectionWithin 1 α s x) (hβ : (forms 1 p).SmoothSectionWithin 1 β s x) :
-    exteriorDerivativeWithin (α - β) s x = exteriorDerivativeWithin α s x - exteriorDerivativeWithin β s x :=
+    exteriorDerivativeWithin (α - β) s x = exteriorDerivativeWithin α s x -
+      exteriorDerivativeWithin β s x :=
   exteriorDerivativeWithin_sub hx hs hα hβ
 
 omit [RegularModel X 1] in
@@ -295,7 +314,8 @@ lemma exteriorDerivative_const_smul' (c : ℝ) (α : Form X V p) :
 
 lemma exteriorDerivative_map_const
     (hα : (forms 1 p).SmoothSectionAt 1 α x) (L : V →L[ℝ] W) :
-    exteriorDerivative (fun y => Alternating.map L (α y)) x = Alternating.map L (exteriorDerivative α x) :=
+    exteriorDerivative (fun y => Alternating.map L (α y)) x = Alternating.map L
+      (exteriorDerivative α x) :=
   exteriorDerivativeWithin_map_const (mem_univ x) uniqueDiffOnLeaves_univ hα L
 
 end Yamabe.Manifolds
@@ -304,4 +324,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

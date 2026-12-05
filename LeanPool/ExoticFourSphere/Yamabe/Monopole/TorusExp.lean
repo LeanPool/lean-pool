@@ -9,11 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusLieCoord
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeGroupLie
 import Mathlib.Analysis.Normed.Algebra.QuaternionExponential
 
-namespace OAI
-
 /-!
 Exponential coordinates on centralizers.
 -/
+
+namespace ExoticFourSphere
+
 public section
 namespace Yamabe.Monopole
 open Manifolds
@@ -48,7 +49,8 @@ theorem eventually_exp_mem_Cen (s) :
     ⟨π, Real.pi_pos, fun x h => exp_mem_Cen s x (by simpa using h)⟩
 
 theorem exp_lift_lie (t : TorusAngles) :
-    Lie.exp CoveringGaugeGroup (TorusAngles.lie t) = DiagonalTorus.lift (fun i => Circle.exp (t i)) := by
+    Lie.exp CoveringGaugeGroup (TorusAngles.lie t) = DiagonalTorus.lift (fun i =>
+      Circle.exp (t i)) := by
   apply CoveringGaugeGroup.ext
   · intro i
     rw [CoveringGaugeGroup.pr_exp, TorusAngles.pr_lie]
@@ -68,4 +70,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

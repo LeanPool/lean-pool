@@ -25,14 +25,14 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.DensityCompactSet
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.DualityComponents
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.AdjointDuality
 
-namespace OAI
-
 /-!
 Charge via self-dual and anti-self-dual splitting. Evaluate the characteristic form on
 the solder frame, where it is a difference of squared norms.
 After verifying regularity of these scalar functions, we integrate
 to get the Chern–Weil energy formula.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -60,13 +60,15 @@ theorem topScalar_chernWeilWithin (θ : Solder X E4) (B : Bundle X AdjointGaugeG
       ‖DualityComponents.node i (θ.asd (B.curvatureWithin A s) x)‖ ^ 2 := by
   let F : Alternating E GaugeAlgebra 2 := B.curvatureWithin A s x
   have h (j k : Fin 4) :
-      Alternating.map (GaugeAlgebra.node i) (Alternating.pull (θ x).inverse F) ![E4.basis j, E4.basis k] =
+      Alternating.map (GaugeAlgebra.node i) (Alternating.pull (θ x).inverse F) ![E4.basis j,
+        E4.basis k] =
       GaugeAlgebra.node i (F ![θ.frame x j, θ.frame x k]) := by
     rw [Alternating.map_apply, Alternating.pull_apply]
     congr 2
     funext z
     fin_cases z <;> rfl
-  have q := DualityComponents.plus_sq_sub_minus_sq (Alternating.map (GaugeAlgebra.node i) (Alternating.pull (θ x).inverse F))
+  have q := DualityComponents.plus_sq_sub_minus_sq (Alternating.map (GaugeAlgebra.node i)
+    (Alternating.pull (θ x).inverse F))
   simp only [DualityComponents.plus_map, DualityComponents.minus_map, h] at q
   rw [Solder.topScalar, chernWeilWithin_eval]
   exact q.symm
@@ -98,7 +100,8 @@ private theorem smoothWithin_total_norm {v : X → DualityComponents GaugeAlgebr
 theorem smoothWithin_norm_node_sd_curvW_sq (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (_hP : P.RegularWithin ⊤ s x) (hθ : P.SmoothSolderWithin n θ s x)
     (hB : B.RegularWithin ⊤ s x) (hA : B.SmoothConnectionWithin (n+1) A s x) (i) :
-    SmoothWithin n (fun y => ‖DualityComponents.node i (θ.sd (B.curvatureWithin A s) y)‖ ^ 2) s x := by
+    SmoothWithin n (fun y => ‖DualityComponents.node i (θ.sd (B.curvatureWithin A s) y)‖ ^ 2) s
+      x := by
   have hv := (DualityComponents.vw_plusVia (P := P) (Q := B.ad) hθ.1 hθ.isInvertible).clm_apply
      (hA.curvatureWithin n hx hs (hB.of_le le_top))
   apply smoothWithin_node_norm i hv
@@ -109,12 +112,14 @@ theorem smooth_norm_node_sd_curv_sq
     (hP : P.Regular ⊤) (hθ : P.SmoothSolder n θ)
     (hB : B.Regular ⊤) (hA : B.SmoothConnection (n+1) A) (i) :
     Smooth n (fun x => ‖DualityComponents.node i (θ.sd (B.curvature A) x)‖ ^ 2) :=
-  fun x => smoothWithin_norm_node_sd_curvW_sq (mem_univ x) uniqueDiffOnLeaves_univ (hP x) (hθ x) (hB x) (hA x) i
+  fun x => smoothWithin_norm_node_sd_curvW_sq (mem_univ x) uniqueDiffOnLeaves_univ (hP x) (hθ x)
+    (hB x) (hA x) i
 
 theorem smoothWithin_norm_node_asd_curvW_sq (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (_hP : P.RegularWithin ⊤ s x) (hθ : P.SmoothSolderWithin n θ s x)
     (hB : B.RegularWithin ⊤ s x) (hA : B.SmoothConnectionWithin (n+1) A s x) (i) :
-    SmoothWithin n (fun y => ‖DualityComponents.node i (θ.asd (B.curvatureWithin A s) y)‖ ^ 2) s x := by
+    SmoothWithin n (fun y => ‖DualityComponents.node i (θ.asd (B.curvatureWithin A s) y)‖ ^ 2) s
+      x := by
   have hv := (DualityComponents.vw_minusVia (P := P) (Q := B.ad) hθ.1 hθ.isInvertible).clm_apply
      (hA.curvatureWithin n hx hs (hB.of_le le_top))
   apply smoothWithin_node_norm i hv
@@ -125,7 +130,8 @@ theorem smooth_norm_node_asd_curv_sq
     (hP : P.Regular ⊤) (hθ : P.SmoothSolder n θ)
     (hB : B.Regular ⊤) (hA : B.SmoothConnection (n+1) A) (i) :
     Smooth n (fun x => ‖DualityComponents.node i (θ.asd (B.curvature A) x)‖ ^ 2) :=
-  fun x => smoothWithin_norm_node_asd_curvW_sq (mem_univ x) uniqueDiffOnLeaves_univ (hP x) (hθ x) (hB x) (hA x) i
+  fun x => smoothWithin_norm_node_asd_curvW_sq (mem_univ x) uniqueDiffOnLeaves_univ (hP x) (hθ
+    x) (hB x) (hA x) i
 
 theorem smoothWithin_norm_sd_curvW_sq (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hP : P.RegularWithin ⊤ s x) (hθ : P.SmoothSolderWithin n θ s x)
@@ -137,7 +143,8 @@ theorem smooth_norm_sd_curv_sq
     (hP : P.Regular ⊤) (hθ : P.SmoothSolder n θ)
     (hB : B.Regular ⊤) (hA : B.SmoothConnection (n+1) A) :
     Smooth n (fun x => ‖θ.sd (B.curvature A) x‖ ^ 2) :=
-  fun x => smoothWithin_norm_sd_curvW_sq (mem_univ x) uniqueDiffOnLeaves_univ (hP x) (hθ x) (hB x) (hA x)
+  fun x => smoothWithin_norm_sd_curvW_sq (mem_univ x) uniqueDiffOnLeaves_univ (hP x) (hθ x) (hB
+    x) (hA x)
 
 theorem smoothWithin_norm_asd_curvW_sq (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hP : P.RegularWithin ⊤ s x) (hθ : P.SmoothSolderWithin n θ s x)
@@ -149,7 +156,8 @@ theorem smooth_norm_asd_curv_sq
     (hP : P.Regular ⊤) (hθ : P.SmoothSolder n θ)
     (hB : B.Regular ⊤) (hA : B.SmoothConnection (n+1) A) :
     Smooth n (fun x => ‖θ.asd (B.curvature A) x‖ ^ 2) :=
-  fun x => smoothWithin_norm_asd_curvW_sq (mem_univ x) uniqueDiffOnLeaves_univ (hP x) (hθ x) (hB x) (hA x)
+  fun x => smoothWithin_norm_asd_curvW_sq (mem_univ x) uniqueDiffOnLeaves_univ (hP x) (hθ x) (hB
+    x) (hA x)
 
 end
 
@@ -173,7 +181,8 @@ theorem integrableOn_norm_node_sd_curvW_sq (hs : UniqueDiffOnLeaves s)
     (hP : P.RegularOn ⊤ s) (hθ : P.SmoothSolderOn ⊤ θ s)
     (hB : B.RegularOn ⊤ s) (hA : B.SmoothConnectionOn 1 A s)
     {K : Set X} (hK : IsCompact K) (hKs : K ⊆ s) (i) :
-    IntegrableOn (fun x => ‖DualityComponents.node i (θ.sd (B.curvatureWithin A s) x)‖ ^ 2) K θ.metric.volumeMeasure :=
+    IntegrableOn (fun x => ‖DualityComponents.node i (θ.sd (B.curvatureWithin A s) x)‖ ^ 2) K
+      θ.metric.volumeMeasure :=
   int_aux hP hθ hK hKs fun x hx =>
     smoothWithin_norm_node_sd_curvW_sq hx hs (hP x hx) ((hθ x hx).of_le le_top)
       (hB x hx) (hA x hx) i
@@ -181,7 +190,8 @@ theorem integrableOn_norm_node_sd_curvW_sq (hs : UniqueDiffOnLeaves s)
 theorem integrable_norm_node_sd_curv_sq [CompactSpace X]
     (hP : P.Regular ⊤) (hθ : P.SmoothSolder ⊤ θ)
     (hB : B.Regular ⊤) (hA : B.SmoothConnection 1 A) (i) :
-    Integrable (fun x => ‖DualityComponents.node i (θ.sd (B.curvature A) x)‖ ^ 2) θ.metric.volumeMeasure :=
+    Integrable (fun x => ‖DualityComponents.node i (θ.sd (B.curvature A) x)‖ ^ 2)
+      θ.metric.volumeMeasure :=
   integrableOn_univ.mp <| integrableOn_norm_node_sd_curvW_sq uniqueDiffOnLeaves_univ
     (P := P) (fun x _ => hP x) (fun x _ => hθ x)
     (fun x _ => hB x) (fun x _ => hA x) isCompact_univ (Subset.refl _) i
@@ -190,7 +200,8 @@ theorem integrableOn_norm_node_asd_curvW_sq (hs : UniqueDiffOnLeaves s)
     (hP : P.RegularOn ⊤ s) (hθ : P.SmoothSolderOn ⊤ θ s)
     (hB : B.RegularOn ⊤ s) (hA : B.SmoothConnectionOn 1 A s)
     {K : Set X} (hK : IsCompact K) (hKs : K ⊆ s) (i) :
-    IntegrableOn (fun x => ‖DualityComponents.node i (θ.asd (B.curvatureWithin A s) x)‖ ^ 2) K θ.metric.volumeMeasure :=
+    IntegrableOn (fun x => ‖DualityComponents.node i (θ.asd (B.curvatureWithin A s) x)‖ ^ 2) K
+      θ.metric.volumeMeasure :=
   int_aux hP hθ hK hKs fun x hx =>
     smoothWithin_norm_node_asd_curvW_sq hx hs (hP x hx) ((hθ x hx).of_le le_top)
       (hB x hx) (hA x hx) i
@@ -198,7 +209,8 @@ theorem integrableOn_norm_node_asd_curvW_sq (hs : UniqueDiffOnLeaves s)
 theorem integrable_norm_node_asd_curv_sq [CompactSpace X]
     (hP : P.Regular ⊤) (hθ : P.SmoothSolder ⊤ θ)
     (hB : B.Regular ⊤) (hA : B.SmoothConnection 1 A) (i) :
-    Integrable (fun x => ‖DualityComponents.node i (θ.asd (B.curvature A) x)‖ ^ 2) θ.metric.volumeMeasure :=
+    Integrable (fun x => ‖DualityComponents.node i (θ.asd (B.curvature A) x)‖ ^ 2)
+      θ.metric.volumeMeasure :=
   integrableOn_univ.mp <| integrableOn_norm_node_asd_curvW_sq uniqueDiffOnLeaves_univ
     (P := P) (fun x _ => hP x) (fun x _ => hθ x)
     (fun x _ => hB x) (fun x _ => hA x) isCompact_univ (Subset.refl _) i
@@ -244,8 +256,10 @@ theorem intF_chernWeilWithin (hs : UniqueDiffOnLeaves s)
     (hB : B.RegularOn ⊤ s) (hA : B.SmoothConnectionOn 1 A s)
     {K : Set X} (hK : IsCompact K) (hKs : K ⊆ s) (i) :
     θ.orient.integralForm K (chernWeilWithin B A s i) =
-      (∫ x in K, ‖DualityComponents.node i (θ.sd (B.curvatureWithin A s) x)‖ ^ 2 ∂θ.metric.volumeMeasure) -
-      (∫ x in K, ‖DualityComponents.node i (θ.asd (B.curvatureWithin A s) x)‖ ^ 2 ∂θ.metric.volumeMeasure) := by
+      (∫ x in K, ‖DualityComponents.node i (θ.sd (B.curvatureWithin A s) x)‖ ^ 2
+        ∂θ.metric.volumeMeasure) -
+      (∫ x in K, ‖DualityComponents.node i (θ.asd (B.curvatureWithin A s) x)‖ ^ 2
+        ∂θ.metric.volumeMeasure) := by
   rw [← (hθ.mono hKs).integral_topScalar hK.measurableSet (chernWeilWithin B A s i)]
   simp only [topScalar_chernWeilWithin]
   exact integral_sub
@@ -346,4 +360,4 @@ end Yamabe.Clutching
 
 end
 end
-end OAI
+end ExoticFourSphere

@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Marking.Restriction
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Marking.LabelData
 
-namespace OAI
+/-!
+# Marking: Marker
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -17,7 +21,6 @@ namespace Yamabe.TorusCap.Marking
 
 open Yamabe.Manifolds Yamabe.Monopole Yamabe.Clutching.MarkedFillings
 open scoped Yamabe.NormedInstances
-set_option autoImplicit false
 
 variable {X : Type} [TopologicalSpace X] [Space X]
   {E : Type} [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -33,4 +36,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

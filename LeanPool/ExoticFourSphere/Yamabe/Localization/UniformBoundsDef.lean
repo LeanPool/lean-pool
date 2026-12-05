@@ -8,11 +8,10 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.EquationConstructionDef
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinControl
 
-namespace OAI
-
 /-! Uniform equation bounds from geometry constants. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 
 open Set Filter Topology
@@ -27,7 +26,8 @@ namespace HybridGeometry
 def IsControl (B C K : ℝ) : Prop :=
   1 ≤ K ∧ ∀ (_ : 1 ≤ B) (_ : 1 ≤ C)
     (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    (X : MeasuredManifold.{0, 0} E) (b : HybridGeometry X) (o : Orientation X) (P : Bundle X SO4) (q : Equation X) (t : ℝ),
+    (X : MeasuredManifold.{0, 0} E) (b : HybridGeometry X) (o : Orientation X) (P
+      : Bundle X SO4) (q : Equation X) (t : ℝ),
     P.Regular ⊤ → b.Regular o → b.Bound B C → b.AssociatedEquation o P q B t →
     ∀ x, q.ControlAt P K x ∧ q.Growth K x
 
@@ -40,4 +40,4 @@ end Yamabe.Localization
 
 end
 
-end OAI
+end ExoticFourSphere

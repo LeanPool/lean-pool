@@ -12,14 +12,14 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionTransport
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 
-namespace OAI
-
 /-!
 # Families of connections: tensor operations
 
 Regularity of covariant derivatives, induced connections on hom bundles,
 and transport by a vector bundle isomorphism.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -53,7 +53,8 @@ theorem connectionCoefficient_prod
 
 theorem ConnectionFamilyWithin.prod (h : P.ConnectionFamilyWithin n A s p x)
     (h' : Q.ConnectionFamilyWithin n B s p x)
-    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin 1 s x) (hQ : Q.RegularWithin 1 s x) :
+    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin 1 s x) (hQ
+      : Q.RegularWithin 1 s x) :
     (P.prod Q).ConnectionFamilyWithin n (fun t => Connection.prod (A t) (B t)) s p x := by
   refine connectionFamilyWithin_iff_connectionCoefficient.mpr ?_
   refine (h.coeff.clm_prod h'.coeff).congr_of_eventuallyEq_of_mem ?_ hx
@@ -82,7 +83,8 @@ theorem connectionCoefficient_hom
 
 theorem ConnectionFamilyWithin.hom (h : P.ConnectionFamilyWithin n A s p x)
     (h' : Q.ConnectionFamilyWithin n B s p x)
-    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin 1 s x) (hQ : Q.RegularWithin 1 s x) :
+    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin 1 s x) (hQ
+      : Q.RegularWithin 1 s x) :
     (P.hom Q).ConnectionFamilyWithin n (fun t => VectorConnection.hom (A t) (B t)) s p x := by
   refine connectionFamilyWithin_iff_connectionCoefficient.mpr ?_
   refine (((smoothWithin_const (y := ContinuousLinearMap.compL ℝ V W W)).clm_comp h'.coeff).sub
@@ -104,12 +106,13 @@ theorem covariantDerivativeWithin_connectionCoefficient {y : X} (hy : y ∈ s)
       (P.connectionCoefficient x a s y).flip ((P.frame x y).symm (v y)) := by
   change ((P.frame x y).symm.toContinuousLinearMap ∘L P.covariantDerivativeWithin a v s y) ∘L
     ((tangentBundle X).frame x y).toContinuousLinearMap = _
-  rw [← covariantDerivativeWithin_potentialWithin hy hs hP hf hv, one_covariantDerivativeWithin, ContinuousLinearMap.add_comp]
+  rw [← covariantDerivativeWithin_potentialWithin hy hs hP hf hv, one_covariantDerivativeWithin,
+    ContinuousLinearMap.add_comp]
   rfl
 
 omit [CompleteSpace V] in
 theorem smoothWithin_diffWithin_right_famW {u : T × X → V}
-    (hu : SmoothWithin (n+1) u (Prod.snd ⁻¹' s) (p,x))
+    (hu : SmoothWithin (n +1) u (Prod.snd ⁻¹' s) (p, x))
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) :
     SmoothWithin n (fun z => diffWithin (fun y => u (z.1,y)) s z.2 ∘L
       ((tangentBundle X).frame x z.2).toContinuousLinearMap) (Prod.snd ⁻¹' s) (p,x) := by
@@ -121,7 +124,7 @@ theorem smoothWithin_diffWithin_right_famW {u : T × X → V}
 
 omit [CompleteSpace V] [RegularModel X ⊤] in
 private theorem sliceVW {v : T → X → V}
-    (hv : (P.pull Prod.snd).SmoothSectionWithin n (fun z => v z.1 z.2) (Prod.snd ⁻¹' s) (p,x)) :
+    (hv : (P.pull Prod.snd).SmoothSectionWithin n (fun z => v z.1 z.2) (Prod.snd ⁻¹' s) (p, x)) :
     P.SmoothSectionWithin n (v p) s x :=
   hv.pull (p := Prod.mk p) (smoothWithin_const.prodMk smoothWithin_id) (fun _ h => h)
 
@@ -129,10 +132,11 @@ private theorem sliceVW {v : T → X → V}
 theorem ConnectionFamilyWithin.covariantDerivativeWithin (h : P.ConnectionFamilyWithin n A s p x)
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin ⊤ s x)
     {v : T → X → V}
-    (hv : (P.pull Prod.snd).SmoothSectionWithin (n+1) (fun z => v z.1 z.2) (Prod.snd ⁻¹' s) (p,x)) :
+    (hv : (P.pull Prod.snd).SmoothSectionWithin (n +1) (fun z => v z.1 z.2) (Prod.snd ⁻¹' s) (p, x)) :
     (((tangentBundle X).hom P).pull Prod.snd).SmoothSectionWithin n
       (fun z => P.covariantDerivativeWithin (A z.1) (v z.1) s z.2) (Prod.snd ⁻¹' s) (p,x) := by
-  have hv' : SmoothWithin (n+1) (fun z => (P.frame x z.2).symm (v z.1 z.2)) (Prod.snd ⁻¹' s) (p,x) := hv
+  have hv' : SmoothWithin (n+1) (fun z => (P.frame x z.2).symm (v z.1 z.2)) (Prod.snd ⁻¹' s)
+    (p,x) := hv
   unfold SmoothSectionWithin
   refine ((smoothWithin_diffWithin_right_famW hv' hx hs).add
       (h.coeff.clm_flip.clm_apply (hv'.of_le (by simp))))
@@ -143,7 +147,8 @@ theorem ConnectionFamilyWithin.covariantDerivativeWithin (h : P.ConnectionFamily
   filter_upwards [eventually_mem_nhdsWithin, ht.eventually hP.eventually,
       ht.eventually hP.eventually_frame, hv.eventually hg]
     with z hz hP hf hv
-  exact covariantDerivativeWithin_connectionCoefficient (show z.2 ∈ s from hz) hs hP.1 (hf.of_le le_top) _
+  exact covariantDerivativeWithin_connectionCoefficient (show z.2 ∈ s from hz) hs hP.1 (hf.of_le
+    le_top) _
     ((sliceVW (v := v) hv).of_le (by simp))
 
 /-! ### Transport -/
@@ -154,17 +159,19 @@ Subtract a fixed connection on the target, obtained by transport on
 the slice at the basepoint of the parameter space. The difference
 can be expressed by a covariant derivative. -/
 theorem ConnectionFamilyWithin.transportWithin (h : P.ConnectionFamilyWithin n A s p x)
-    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin ⊤ s x) (hQ : Q.RegularWithin ⊤ s x)
+    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin ⊤ s x) (hQ
+      : Q.RegularWithin ⊤ s x)
     {u : T → X → V ≃L[ℝ] W}
-    (hu : ((P.hom Q).pull Prod.snd).SmoothSectionWithin (n+1)
-      (fun z => (u z.1 z.2).toContinuousLinearMap) (Prod.snd ⁻¹' s) (p,x)) :
+    (hu : ((P.hom Q).pull Prod.snd).SmoothSectionWithin (n +1)
+      (fun z => (u z.1 z.2).toContinuousLinearMap) (Prod.snd ⁻¹' s) (p, x)) :
     Q.ConnectionFamilyWithin n (fun t => P.transportWithin Q (u t) (A t) s) s p x := by
   let v := fun t y => (u t y).toContinuousLinearMap
   let b := P.transportWithin Q (u p) (A p) s
   have hb : Q.ConnectionFamilyWithin n (fun _ => b) s p x :=
     (h.smoothConnectionWithin.transportWithin hx hs (hP.of_le le_top) (hQ.of_le le_top)
       (sliceVW (v := v) hu)).connectionFamilyWithin
-  let D := fun z : T × X => (P.hom Q).covariantDerivativeWithin (VectorConnection.hom (A z.1) b) (v z.1) s z.2
+  let D := fun z : T × X => (P.hom Q).covariantDerivativeWithin (VectorConnection.hom (A z.1) b)
+    (v z.1) s z.2
   have hD : (((tangentBundle X).pull Prod.snd).hom
       ((P.pull Prod.snd).hom (Q.pull Prod.snd))).SmoothSectionWithin n D (Prod.snd ⁻¹' s) (p,x) :=
     (h.hom hb hx hs (hP.of_le le_top) (hQ.of_le le_top)).covariantDerivativeWithin
@@ -185,7 +192,8 @@ theorem ConnectionFamilyWithin.transportWithin (h : P.ConnectionFamilyWithin n A
   intro w
   change _ = -(D z ξ ((u z.1 z.2).symm w))
   unfold D v
-  rw [covariantDerivativeWithin_of_cle, ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
+  rw [covariantDerivativeWithin_of_cle, ContinuousLinearMap.comp_apply,
+    ContinuousLinearEquiv.coe_coe,
     ContinuousLinearEquiv.apply_symm_apply]
   rw [← neg_apply, ← neg_apply, neg_sub]
 
@@ -193,4 +201,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

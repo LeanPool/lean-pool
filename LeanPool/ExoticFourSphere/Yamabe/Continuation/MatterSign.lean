@@ -11,14 +11,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorBlocks
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionGroup
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.SmoothGroups
 
-namespace OAI
-
 /-!
 # Involutions defining the fixed locus
 
 The circle in the gauge group acts, in particular the involution at -1 acts.
 The involution leaves everything except charged spinors fixed.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -38,7 +38,8 @@ variable [CompactSpace X] (B : Bundle X SpinGaugeGroup) [Fact (B.Regular ⊤)]
 /-- Circle of constant gauges. -/
 def gaugeCircle : Circle →G SobolevGaugeGroup B m :=
   letI : Nonempty (Circle →G SobolevGaugeGroup B m) := ⟨1⟩
-  Classical.epsilon fun c : Circle →G SobolevGaugeGroup B m => ∀ z x, c z x = SpinGaugeGroup.gauge (GaugeGroup.circle z)
+  Classical.epsilon fun c : Circle →G SobolevGaugeGroup B m => ∀ z x, c z x
+    = SpinGaugeGroup.gauge (GaugeGroup.circle z)
 
 def cfgSign : ConfigurationSpace B m →L[ℝ] ConfigurationSpace B m :=
   (configurationAction B m).lin (gaugeCircle B (m+1) (-1))
@@ -52,4 +53,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

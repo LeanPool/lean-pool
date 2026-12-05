@@ -12,14 +12,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.DiscreteSources
 
 /-! Matching oriented germs at points by ambient isotopies. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -42,7 +41,8 @@ lemma pointed {f g : E → Y}
  let c (_ : Unit) := f 0
  have d := (inverseGerms_prod_discrete () (0 : E)).flip
  have h (r : E → Y) (m : LocalDiffeoAt r 0) (e : r 0 = f 0) :
-     ThickeningAt (r ∘ Prod.snd) c () := ⟨d.localDiffeoAt.join m, Filter.Eventually.of_forall fun _ => e⟩
+     ThickeningAt (r ∘ Prod.snd) c () := ⟨d.localDiffeoAt.join m,
+       Filter.Eventually.of_forall fun _ => e⟩
  have i := h f a rfl
  have j := h g b e.symm
 
@@ -50,7 +50,8 @@ lemma pointed {f g : E → Y}
    apply ContinuousLinearMap.ext; intro v
    rw[frameTransition_eq, normalCoordinate_eq, d.localDiffeoAt.inv_comp a, d.inverseDifferential_eq]
    simp[verticalDifferential, differentialProc, tangentProjection_eq_id]
- obtain ⟨r, m, y, z⟩ := isotopy_of_frames (K := {()}) isCompact_singleton (fun _ _ => i) (fun _ _ => j)
+ obtain ⟨r, m, y, z⟩ := isotopy_of_frames (K := {()}) isCompact_singleton (fun _ _ =>
+   i) (fun _ _ => j)
      (injOn_singleton ..) (U := U)
      (by rw[image_singleton, nhdsSet_singleton]; exact u)
      ((HomotopicOn.single (j.invert i) (p.symm ▸ s)).congrNear (fun _ _ => rfl) (fun _ _ => rfl))
@@ -77,7 +78,8 @@ lemma IsAmbientIsotopyEnd.orientationSign_eq_one (b:Orientation Y E)
  obtain ⟨p, m, u, r, _⟩ := a
  let t (s : ℝ) := orientationSign b b (fun y => p (s, y)) x
  have d(s:ℝ): t =ᶠ[𝓝 s] fun _=>t s:=
-    (continuousAt_id.prodMk (continuousAt_const (y := x))).eventually (orientationSign_track b b (m.localDiffeoAt (s, x)))
+    (continuousAt_id.prodMk (continuousAt_const (y := x))).eventually (orientationSign_track b b
+      (m.localDiffeoAt (s, x)))
 
  have h := isPreconnected_Icc.induction₂' (fun s r => t s = t r)
     (fun s _ => ((d s).mono fun _ e => ⟨e.symm, e⟩).filter_mono nhdsWithin_le_nhds)
@@ -86,7 +88,8 @@ lemma IsAmbientIsotopyEnd.orientationSign_eq_one (b:Orientation Y E)
     _ = t 1 := orientationSign_congrNear b b (Filter.Eventually.of_forall fun _ => (r _).symm)
     _ = t 0 := h
     _ = _ := by rw[
-     show t 0 = orientationSign b b id x from orientationSign_congrNear b b (Filter.Eventually.of_forall u), orientationSign_id]
+     show t 0 = orientationSign b b id x from orientationSign_congrNear b b
+       (Filter.Eventually.of_forall u), orientationSign_id]
 
 section
 variable {x : X} {f g : X → Y}
@@ -114,7 +117,8 @@ lemma point_orientationSign
  refine pointed_chart v.localDiffeoAt w a b e ?_ u
  have d := h.forward b
  rw[←e] at d
- rw[orientationSign_eq _ _ a h, orientationSign_eq _ _ b h, mul_right_inj,←e, t.change_frame (h.forward a) d] at m
+ rw[orientationSign_eq _ _ a h, orientationSign_eq _ _ b h, mul_right_inj,←e,
+   t.change_frame (h.forward a) d] at m
  rw [v.localDiffeoAt.inv_comp (w.symm ▸ a), differential_comp v.smoothAt (w.symm ▸ b.smoothAt), w]
  exact mul_left_cancel (m.symm.trans (mul_one _).symm)
 
@@ -133,7 +137,8 @@ lemma point_move
  let ⟨M, p, e⟩ := isAmbientIsotopyEnd_point c u i j
  (p.orbit _ _).trans
     (point_orientationSign r t (a.join (p.localDiffeoAt _)) b e
-      (by rw[orientationSign_join r t t a (p.localDiffeoAt _), p.orientationSign_eq_one, mul_one, m])
+      (by rw[orientationSign_join r t t a (p.localDiffeoAt _), p.orientationSign_eq_one,
+        mul_one, m])
       (show U ∈ 𝓝 (M (f x)) from e.symm ▸ nhds_le_nhdsSet j u))
 end
 
@@ -143,4 +148,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

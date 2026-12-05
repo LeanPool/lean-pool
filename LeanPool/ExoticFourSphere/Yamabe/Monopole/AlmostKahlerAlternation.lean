@@ -20,8 +20,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Regularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.LeviCivita
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.AlternatingBundle
 
-namespace OAI
-
 /-!
 # Solving the alternation system
 
@@ -31,7 +29,7 @@ can test the constraints just on a single representative. Finally solve
 for the correction given the alternations of Levi-Civita.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public noncomputable section
 
@@ -69,7 +67,8 @@ private theorem action {θ : E →L[ℝ] E4} (hθ : θ.IsInvertible)
   change -(omega θ ![A x,y], beta θ ![A x,y]) -
     (omega θ ![x,A y], beta θ ![x,A y]) = _
   have ha (u : E) :
-      quat (θ (A u)) = ImaginaryQuaternion.quat t.2 * quat (θ u) - quat (θ u) * ImaginaryQuaternion.quat t.1 := by
+      quat (θ (A u)) = ImaginaryQuaternion.quat t.2 * quat (θ u) - quat (θ u)
+        * ImaginaryQuaternion.quat t.1 := by
     simp only [A, ContinuousLinearMap.comp_apply, hθ.self_apply_inverse, axes_quat]
   rw [pair_quat, pair_quat, ← map_neg, ← map_sub, ha, ha, response_def]
   apply congrArg proj
@@ -212,7 +211,8 @@ private theorem beta_swap (θ : E →L[ℝ] E4) (x y : E) :
   simp only [beta_apply, Matrix.cons_val_zero, Matrix.cons_val_one, neg_sub]
 
 private theorem cycle_diagonal {θ : E →L[ℝ] E4} (hθ : θ.IsInvertible)
-    (A : HolonomyTransfer) (α : Alternating E ℝ 1) (ha : ∀ x, posProj (A x) = gen (Alternating.to1 α x))
+    (A : HolonomyTransfer) (α : Alternating E ℝ 1) (ha : ∀ x, posProj (A x)
+      = gen (Alternating.to1 α x))
     (x y z : E) :
     (cycle θ A (omega θ) x y z, cycle θ A (beta θ) x y z) =
       (0, -I * Alternating.scalarWedge α (beta θ) ![x,y,z]) := by
@@ -253,9 +253,9 @@ end Solving
 end Yamabe.Monopole.TwistedAlmostKahler.Correction
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Alternating the Levi-Civita action
@@ -266,7 +266,6 @@ first structure equation and Leibniz. Specialized to an twisted almost-Kähler p
 this lets us solve the alternation constraints.
 -/
 
-set_option autoImplicit false
 
 public noncomputable section
 namespace Yamabe.Monopole.TwistedAlmostKahler
@@ -282,14 +281,17 @@ local notation "𝟙" => (1 : Bundle X SO4)
 
 private theorem first (he : 𝟙.SmoothSolderAt 1 e x) (u v : E) :
     exteriorDerivative (fun y => Alternating.of1 (e y)) x ![u,v] =
-      OrthogonalAction.actionDerivative SO4 E4 (e.leviCivita 𝟙 x v) (e x u) - OrthogonalAction.actionDerivative SO4 E4 (e.leviCivita 𝟙 x u) (e x v) := by
+      OrthogonalAction.actionDerivative SO4 E4 (e.leviCivita 𝟙 x v) (e x u) -
+        OrthogonalAction.actionDerivative SO4 E4 (e.leviCivita 𝟙 x u) (e x v) := by
   have hp := he.leviCivita_parallel SO4.full Bundle.regularAt_one
   rw [Bundle.push_one] at hp
   let A := Connection.push (OrthogonalAction.rot SO4 E4) (e.leviCivita 𝟙)
   have hz : Bundle.covariantExterior 1 A (fun y => Alternating.of1 (e y)) x ![u,v] = 0 := by
-    rw [Bundle.covariantExterior_of1_apply _ _ _ e.metric.leviCivita, hp, Bundle.SmoothFiberMetricAt.leviCivita_symm he.metric u v]
+    rw [Bundle.covariantExterior_of1_apply _ _ _ e.metric.leviCivita, hp,
+      Bundle.SmoothFiberMetricAt.leviCivita_symm he.metric u v]
     simp
-  rw [Bundle.covariantExterior, Bundle.covariantExteriorWithin_trivial, Alternating.castDegree_rfl, ContinuousAlternatingMap.add_apply,
+  rw [Bundle.covariantExterior, Bundle.covariantExteriorWithin_trivial,
+    Alternating.castDegree_rfl, ContinuousAlternatingMap.add_apply,
     Alternating.wedge_one_one, Alternating.to1_of1, Alternating.to1_of1] at hz
   have hz' := eq_neg_of_add_eq_zero_left hz
   rw [neg_sub] at hz'
@@ -299,9 +301,12 @@ variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 private theorem cycle_wedge (he : 𝟙.SmoothSolderAt 1 e x)
     (B : E4 →L[ℝ] E4 →L[ℝ] V) (u v w : E) :
-    cycle (e x) (e.leviCivita 𝟙 x) (Alternating.wedge B (Alternating.of1 (e x)) (Alternating.of1 (e x))) u v w =
-      exteriorDerivative (fun y => Alternating.wedge B (Alternating.of1 (e y)) (Alternating.of1 (e y))) x ![u,v,w] := by
-  have hv : ((1 : VectorBundle X E4).forms 1).SmoothSectionAt 1 (fun y => Alternating.of1 (e y)) x := he.1.alternatingTensors_of1
+    cycle (e x) (e.leviCivita 𝟙 x) (Alternating.wedge B (Alternating.of1 (e x)) (Alternating.of1
+      (e x))) u v w =
+      exteriorDerivative (fun y => Alternating.wedge B (Alternating.of1 (e y)) (Alternating.of1
+        (e y))) x ![u,v,w] := by
+  have hv : ((1 : VectorBundle X E4).forms 1).SmoothSectionAt 1 (fun y =>
+    Alternating.of1 (e y)) x := he.1.alternatingTensors_of1
   rw [exteriorDerivative_wedge hv hv, pow_one, neg_one_smul, Alternating.castDegree_rfl,
     ContinuousAlternatingMap.add_apply, ContinuousAlternatingMap.neg_apply,
     Alternating.wedge_two_one, Alternating.wedge_one_two]
@@ -316,7 +321,8 @@ private theorem cycle_constant (he : 𝟙.SmoothSolderAt 1 e x)
     (u v w : E) :
     cycle (e x) (e.leviCivita 𝟙 x) (ω x) u v w = exteriorDerivative ω x ![u,v,w] := by
   let B := ((2:ℝ)⁻¹) •
-    (Alternating.equiv1.symm.toContinuousLinearEquiv.toContinuousLinearMap ∘L Alternating.contractL.flip ρ)
+    (Alternating.equiv1.symm.toContinuousLinearEquiv.toContinuousLinearMap ∘L
+      Alternating.contractL.flip ρ)
   have hb (x y : E4) : B x y = (2:ℝ)⁻¹ • ρ ![x,y] :=
     congrArg ((2:ℝ)⁻¹ • ·) (Alternating.to1_contract x ρ y)
   have hw : ω = fun y => Alternating.wedge B (Alternating.of1 (e y)) (Alternating.of1 (e y)) := by
@@ -355,4 +361,4 @@ end Yamabe.Monopole.TwistedAlmostKahler
 
 end
 
-end OAI
+end ExoticFourSphere

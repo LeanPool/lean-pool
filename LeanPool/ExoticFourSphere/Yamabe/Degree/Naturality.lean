@@ -19,13 +19,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Gauge.OrbitSpace
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.Slice
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.Representation
 
-namespace OAI
-
 /-!
 # Assembly of degree naturality
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public noncomputable section
 
@@ -71,7 +69,8 @@ theorem intertwines_at {x : X}
     (hf : DifferentiableAt ℝ f x) (hf' : DifferentiableAt ℝ f' (F x))
     (hF : DifferentiableAt ℝ F x) (hA : DifferentiableAt ℝ A x)
     (hc : ∀ᶠ z in 𝓝 x, f' (F z) = A z (f z)) (hx : f x = 0) :
-    OperatorPair.Intertwines (linearization a f x) (linearization a' f' (F x)) (fderiv ℝ F x) (A x) := by
+    OperatorPair.Intertwines (linearization a f x) (linearization a' f' (F x)) (fderiv ℝ F x) (A
+      x) := by
   exact intertwine gauge_rule he hf hf' hF hA hc hx
 
 variable {i j : ℤ}
@@ -82,11 +81,13 @@ theorem exists_aligned (hf : FredholmEquation a b f i) (hf' : FredholmEquation a
     (hc : ∀ {o}, ContinuousOrientation a f o → ∀ x,
       PairOrientationLimit (𝓝 x) (fun z => linearization a' f' (F z)) (fun z => u z (o z))
         (linearization a' f' (F x)) (u x (o x))) :
-    ∃ o o', ContinuousOrientation a f o ∧ ContinuousOrientation a' f' o' ∧ ∀ x, u x (o x) = o' (F x) := by
+    ∃ o o', ContinuousOrientation a f o ∧ ContinuousOrientation a' f' o' ∧ ∀ x, u x (o x)
+      = o' (F x) := by
   obtain ⟨o,ho⟩ := hf.exists_orient
   obtain ⟨o',ho',he⟩ := hf'.exists_orient_eq (F 0) (u 0 (o 0))
   refine ⟨o,o',ho,ho',?_⟩
-  have h : OperatorPair.orientationBundle.ContinuousSection (linearization a' f' ∘ F) (fun x => u x (o x)) := hc ho
+  have h : OperatorPair.orientationBundle.ContinuousSection (linearization a' f' ∘ F) (fun x =>
+    u x (o x)) := hc ho
   have h' : OperatorPair.orientationBundle.ContinuousSection (linearization a' f') o' := ho'
   exact congrFun (h.eq (i := 0) (h'.comp hF) he.symm)
 
@@ -96,8 +97,10 @@ theorem matches_of_continuous (hf : FredholmEquation a b f i)
     (hc : ∀ {o}, ContinuousOrientation a f o → ∀ x,
       PairOrientationLimit (𝓝 x) (fun z => linearization a' f' (F z)) (fun z => u z (o z))
         (linearization a' f' (F x)) (u x (o x)))
-    (he : ∀ x ∈ K, OperatorPair.quasiTransport (linearization a f x) (linearization a' f' (F x)) (fderiv ℝ F x) (A x) = u x) :
-    ∃ o o', ContinuousOrientation a f o ∧ ContinuousOrientation a' f' o' ∧ Matches a f K a' f' F A o o' := by
+    (he : ∀ x ∈ K, OperatorPair.quasiTransport (linearization a f x) (linearization a' f' (F x))
+      (fderiv ℝ F x) (A x) = u x) :
+    ∃ o o', ContinuousOrientation a f o ∧ ContinuousOrientation a' f' o' ∧
+      Matches a f K a' f' F A o o' := by
   obtain ⟨o,o',ho,ho',heq⟩ := exists_aligned hf hf' hF u hc
   exact ⟨o,o',ho,ho',fun x hx => by rw [he x hx]; exact heq x⟩
 
@@ -110,12 +113,14 @@ private theorem gauge_lim {x B} (s : a.Slice x B) : Tendsto s.gauge (𝓝 x) (�
 omit [CompleteSpace X] in
 private theorem geometry_good (ha : a.Regular) : Geometry a where
   t2 := by have := ha.metrizableSpace; infer_instance
-  orbit_smooth x := (smooth_iff.mp (a.smooth_act.comp (((Lie.smooth_exp G).comp smooth_fst).prodMk smooth_snd))).contDiffAt
+  orbit_smooth x := (smooth_iff.mp (a.smooth_act.comp (((Lie.smooth_exp G).comp
+    smooth_fst).prodMk smooth_snd))).contDiffAt
   orbit_zero := by simp [orbit]
   project x hx := by
     obtain ⟨B,⟨s⟩⟩ := ha.has_slice hx
     refine ⟨B,s.proj,fun ξ => DFunLike.congr_fun s.left ξ,?_,?_⟩
-    · have h := (a.continuous_act.tendsto ((1 : G)⁻¹,x)).comp ((gauge_lim s).inv.prodMk_nhds tendsto_id)
+    · have h := (a.continuous_act.tendsto ((1 : G)⁻¹,x)).comp ((gauge_lim s).inv.prodMk_nhds
+      tendsto_id)
       rw [inv_one, a.one_act] at h
       exact h
     · filter_upwards [s.isOpen.mem_nhds s.mem] with y hy
@@ -145,7 +150,8 @@ private theorem solver {o : OrientationField a f} {o' : OrientationField a' f'}
   let J := fun x => (linearization a' f' (F x)).cokernelCone (A x)
   have eqv : ∀ g x y, J (a.act g x) (w.lin g y) = v.lin g (J x y) := by
     intro g x y
-    simp only [J, v, w, OperatorPair.cokernelCone_apply, h.equiv, SmoothRepresentation.prod_lin_apply,
+    simp only [J, v, w, OperatorPair.cokernelCone_apply, h.equiv,
+      SmoothRepresentation.prod_lin_apply,
       SmoothRepresentation.pull_lin, h.equiv_op, (hf'.equiv.iso (ρ g) (F x)).eqn, map_sub]
   have smooth : ∀ x ∈ K, ∀ᶠ z in 𝓝 x, ContDiffAt ℝ ∞ J z := by
     intro x hx
@@ -232,4 +238,4 @@ end Yamabe.Degree
 
 end
 
-end OAI
+end ExoticFourSphere

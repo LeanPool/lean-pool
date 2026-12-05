@@ -8,11 +8,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusCartan
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.CharacterIdentities
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeCoveringGroup
 
-namespace OAI
-
 /-!
 # Lifted diagonal and its centralizers
 -/
+
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.Monopole
 
@@ -76,7 +77,8 @@ theorem turns_exp_inj_Ioc : Set.InjOn fourierChar (Set.Ioc (-1/2) (1/2)) := by
 namespace TorusAngles
 
 theorem exists_dominant (g : CoveringGaugeGroup) :
-    ∃ t : TorusAngles, t.Dominant ∧ t 3 ∈ Set.Ioc (-1/2) (1/2) ∧ IsConj g (DiagonalTorus.lift t.diag) := by
+    ∃ t : TorusAngles, t.Dominant ∧ t 3 ∈ Set.Ioc (-1/2) (1/2) ∧
+      IsConj g (DiagonalTorus.lift t.diag) := by
   choose x hx hc using fun i => Sp1.exists_dominant (pr i g)
   rcases turns_exp_surj_Ioc (last g) with ⟨y,hy,he⟩
   let t : TorusAngles := Fin.snoc x y
@@ -101,7 +103,7 @@ theorem Dominant.diag_eq : t.diag = t'.diag := by
   · intro j; rw [diag_apply, diag_apply, ht.eq_castSucc ht' hc]
 
 theorem Dominant.unique
-    (hl : t 3 ∈ Set.Ioc (-1/2) (1/2)) (hl' : t' 3 ∈ Set.Ioc (-1/2) (1/2)) : t = t' := by
+    (hl : t 3 ∈ Set.Ioc (-1 / 2) (1 / 2)) (hl' : t' 3 ∈ Set.Ioc (-1 / 2) (1 / 2)) : t = t' := by
   funext i
   exact Fin.lastCases (turns_exp_inj_Ioc hl hl' (congrFun (ht.diag_eq ht' hc) 3))
     (ht.eq_castSucc ht' hc) i
@@ -120,7 +122,8 @@ def LiftedCentralizer (s : Finset (Fin 3)) : Subgroup CoveringGaugeGroup where
 theorem mem_CenLift {g : CoveringGaugeGroup} :
     g ∈ LiftedCentralizer s ↔ ∀ i ∉ s, pr i g ∈ Sp1.diag.range := Iff.rfl
 
-theorem DiagonalTorus.lift_mem (d : DiagonalTorus) (s) : DiagonalTorus.lift d ∈ LiftedCentralizer s :=
+theorem DiagonalTorus.lift_mem (d : DiagonalTorus) (s) : DiagonalTorus.lift d ∈
+  LiftedCentralizer s :=
   fun _ _ => ⟨_,rfl⟩
 
 namespace LiftedCentralizer
@@ -200,4 +203,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

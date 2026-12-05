@@ -10,13 +10,13 @@ import LeanPool.ExoticFourSphere.Yamabe.Gauge.GroupSmoothness
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.MatrixNeighborhood
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Exponential
 
-namespace OAI
-
 /-!
 # The Sobolev gauge group as a Lie group
 
-See `OAI.Yamabe.Gauge.GaugeEvaluation` for e.g. mixed regularity.
+See `ExoticFourSphere.Yamabe.Gauge.GaugeEvaluation` for e.g. mixed regularity.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -101,7 +101,8 @@ def eval (x : X) : SobolevGaugeGroup B m →G SpinGaugeGroup where
 @[simp] theorem dLie_eval (x : X) (ξ : Lie (SobolevGaugeGroup B m)) :
     (eval (B := B) (m := m) x).dLie ξ = (0, ξ x) := by
   rw [(eval (B := B) (m := m) x).dLie_unique
-    ((ContinuousLinearMap.inr ℝ (Lie Spin4) GaugeAlgebra).comp (HilbertSections.eval x)) (fun _ => rfl)]
+    ((ContinuousLinearMap.inr ℝ (Lie Spin4) GaugeAlgebra).comp (HilbertSections.eval x)) (fun _
+      => rfl)]
   rfl
 
 @[jet] theorem smoothWithin_eval {T : Type*} [TopologicalSpace T] [Space T] {n : ℕ∞}
@@ -132,4 +133,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorSpace
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusTorsion
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.CharacterIdentities
 
-namespace OAI
-
 /-!
 # Slots for rank-one wall tests
 
@@ -19,6 +17,8 @@ At a wall `u`, a chamber-sector chooses half of the resonant matter weights.
 equation imposed on the matter field. In string order, consecutive sectors
 exchange the entry of just one weight pair.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.TorusCap.Chambers.Wall
@@ -33,6 +33,7 @@ theorem roots_eq : u.t.roots = {u.axis} := by
   ext
   rw [TorusAngles.mem_roots, u.roots, Finset.mem_singleton]
 
+/-- Root defined by `⟨u.axis, TorusAngles.mem_roots.mpr ((u.roots _).mpr rfl)⟩`. -/
 @[expose] def root : ↥u.t.roots := ⟨u.axis, TorusAngles.mem_roots.mpr ((u.roots _).mpr rfl)⟩
 
 theorem eq_root (a : ↥u.t.roots) : a = u.root :=
@@ -52,7 +53,7 @@ theorem weight_ne_flip (i j : Fin u.n) : u.weight i ≠ (u.weight j).flip := by
   intro h
   obtain ⟨k, hk, hmove⟩ := u.moving
   have e := congrArg (fun w : Weight => w.coeff k) h
-  simp only [Weight.coeff_flip, Pi.neg_apply, u.constant _ hk i j] at e
+  simp only [Weight.coeff_flip, Pi.neg_apply, u.constValue _ hk i j] at e
   exact hmove j (by omega)
 
 theorem weight_eq_index {i j : Fin u.n} {a : Weight}
@@ -151,4 +152,4 @@ end Yamabe.TorusCap.Chambers.Wall
 
 end
 
-end OAI
+end ExoticFourSphere

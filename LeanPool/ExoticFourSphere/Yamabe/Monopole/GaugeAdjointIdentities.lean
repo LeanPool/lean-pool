@@ -8,15 +8,15 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeAd
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionAd
 
-namespace OAI
+/-! Factor formulas and orthogonality of the gauge adjoint representation. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 noncomputable section
 
 namespace Yamabe.Monopole
-
-/-! Factor formulas and orthogonality of the gauge adjoint representation. -/
 
 open Manifolds
 open scoped RealInnerProductSpace
@@ -103,4 +103,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

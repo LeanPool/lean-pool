@@ -6,7 +6,11 @@ Authors: OpenAI
 module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.ChiralAction
 
-namespace OAI
+/-!
+# Monopole: Chiral Action Faithful
+-/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -29,4 +33,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -11,7 +11,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Calculus.FDeriv.Linear
 
-namespace OAI
+/-! ### Shared helpers -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -28,8 +30,6 @@ variable {X E : Type*} [TopologicalSpace X] [Space X] [Model X E]
 variable {V W : Type*}
   [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup W] [NormedSpace ℝ W]
-
-/-! ### Shared helpers -/
 
 theorem va_one_const {n} {x : X} {c : V} :
     (1 : VectorBundle X V).SmoothSectionAt n (fun _ => c) x :=
@@ -494,7 +494,8 @@ private theorem exists_test (P : VectorBundle X V) (Q : VectorBundle X W) (x : X
     have dL : diff L (coord x x) = ContinuousLinearMap.id ℝ E := by
       rw [diff_selfModel]
       exact ((hasFDerivAt_id ..).sub_const _).fderiv
-    rw [show p = L ∘ coord x from rfl, diff_comp hL (smoothAt_coord_self x), dL, diff_coord_self]; rfl
+    rw [show p = L ∘ coord x from rfl, diff_comp hL (smoothAt_coord_self x), dL,
+      diff_coord_self]; rfl
   -- Normalize the frame at x (to work even without `Regular`).
   let e (y : X) : V →L[ℝ] V :=
     (P.frame x y).toContinuousLinearMap ∘L (P.frame x x).symm.toContinuousLinearMap
@@ -656,7 +657,8 @@ theorem symbolLift_diff_smooth (hP : P.Regular ⊤) (ht : t ∈ s)
     (Q.pull Prod.snd).SmoothSectionWithin ⊤
       (fun z => symbolLift (σ z.1 z.2) (g z.2 ∘L diff w z.2)) (s ×ˢ univ) (t,x) := by
   have h₁ := h.smooth ht (hg.clm_apply (Bundle.smoothSectionAt_one.mpr hw))
-  have h₂ := (h.opMap_smooth_fixed hP ht hg).clm_apply (Bundle.smoothSectionWithin_one.mpr (hw.comp_smoothWithin smoothWithin_snd))
+  have h₂ := (h.opMap_smooth_fixed hP ht hg).clm_apply (Bundle.smoothSectionWithin_one.mpr
+    (hw.comp_smoothWithin smoothWithin_snd))
   refine (h₁.sub h₂).congr_of_eventuallyEq_of_mem (Filter.EventuallyEq.symm ?_) ⟨ht, mem_univ _⟩
   have hsnd : Tendsto Prod.snd (𝓝[s ×ˢ univ] (t,x)) (𝓝 x) :=
     continuous_snd.continuousWithinAt
@@ -703,7 +705,8 @@ theorem frame (hP : P.Regular ⊤)
           k y (A y (diff u (φ y)) + B y (u (φ y)))) := by
   let e y := (g y).toContinuousLinearMap
   let l y := (k y).symm.toContinuousLinearMap
-  have he : ((1 : VectorBundle X V).hom P).SmoothSectionAt ⊤ e x := hg.smoothBundleMapAt.smoothSectionAt
+  have he : ((1 : VectorBundle X V).hom P).SmoothSectionAt ⊤ e x :=
+    hg.smoothBundleMapAt.smoothSectionAt
   let A (y : X) : (Z →L[ℝ] V) →L[ℝ] W :=
     l y ∘L symbolLift (σ y) ∘L compL ℝ E V V (e y) ∘L (compL ℝ E Z V).flip (diff φ y)
   let B (y : X) := l y ∘L opMap D e y
@@ -738,4 +741,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

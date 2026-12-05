@@ -8,13 +8,13 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.Order.Filter.Ultrafilter.Basic
 
-namespace OAI
-
 /-!
 # Logic of compactness and vanishing energy
 
 Small topological-measure tools for Frontier.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -92,4 +92,4 @@ end Yamabe.Localization.Seam.Frontier
 
 end
 
-end OAI
+end ExoticFourSphere

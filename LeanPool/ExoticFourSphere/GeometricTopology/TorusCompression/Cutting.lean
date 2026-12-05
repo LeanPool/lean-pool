@@ -7,14 +7,18 @@ module
 
 public import LeanPool.ExoticFourSphere.GeometricTopology.TorusCompression.Composition
 
-namespace OAI
+/-!
+# Torus Compression: Cutting
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 namespace GeometricTopology.TorusCompression
-open Function Set Filter Topology TopologicalSpace Metric TorusEmbedding TorusSubdivision _root_.OAI.GeometricTopology.Shrinking InvarianceOfDomain
+open Function Set Filter Topology TopologicalSpace Metric TorusEmbedding TorusSubdivision
+  _root_.ExoticFourSphere.GeometricTopology.Shrinking InvarianceOfDomain
 open scoped InvarianceOfDomain.Point TorusSubdivision
-set_option autoImplicit false
 noncomputable section
 variable {ι : Type} [Finite ι] {κ : ι → Type} [∀ i, Finite (κ i)] {q : TorusParametrization}
 
@@ -58,10 +62,12 @@ def CompatibleCuts.composeCuts : Cut q (Σ i, κ i) where
  childEmbeddings i := (b i.1).childEmbeddings i.2
  compact := a.compact.union (isCompact_iUnion (fun i => (b i).compact))
  boundary := a.boundary ∪⋃ i, (b i).boundary
- boundary_subset := union_subset_union a.boundary_subset (iUnion_mono (fun i => (b i).boundary_subset))
+ boundary_subset := union_subset_union a.boundary_subset (iUnion_mono (fun i =>
+   (b i).boundary_subset))
  compact_boundary := a.compact_boundary.union (isCompact_iUnion (fun i => (b i).compact_boundary))
  attachment_subset := a.attachment_subset.trans subset_union_left
- final_le i := ((b i.1).final_le i.2).trans ((subset_iUnion (fun i => (b i).K) i.1).trans subset_union_right)
+ final_le i := ((b i.1).final_le i.2).trans ((subset_iUnion (fun i =>
+   (b i).K) i.1).trans subset_union_right)
  flavor i := (r.disjoint_parent_attachment i.1).mono_right ((b i.1).final_le i.2)
  disjoint_roots j k v := by
    rcases j with ⟨j, k'⟩; rcases k with ⟨k, v'⟩
@@ -78,17 +84,21 @@ structure Realization (C : DisjointTori ι) {T} (d : RadiusProfile T) (a : Cut q
  patch : Set ComplexPlanePair
  patch_subset : patch ⊆ a.K
  identification : CompactGraph (C.drilledTorus ×ˢ T.closedInterval) patch
- attach x y s (h : s ∈ T.closedInterval) : identification.rel ((circlePoint x, y), s) (radialPoint q x y (d.r s))
- plug i x y s (h : s ∈ T.closedInterval) : identification.rel ((C.charts i).e (circlePoint x, y), s) (radialPoint (a.childEmbeddings i) x y (d.r s))
+ attach x y s (h : s ∈ T.closedInterval) : identification.rel ((circlePoint x, y),
+   s) (radialPoint q x y (d.r s))
+ plug i x y s (h : s ∈ T.closedInterval) : identification.rel ((C.charts i).e (circlePoint x,
+   y), s) (radialPoint (a.childEmbeddings i) x y (d.r s))
  intersection_subset : patch ∩ attachingImage q ⊆ boundaryParametrization q d
- footUpper i : patch ∩ attachingImage (a.childEmbeddings i) ⊆ boundaryParametrization (a.childEmbeddings i) d
+ footUpper i : patch ∩ attachingImage (a.childEmbeddings i) ⊆ boundaryParametrization
+   (a.childEmbeddings i) d
 
 def Realizable (A : Cut q ι) (C : DisjointTori ι) : Prop :=
- ∀ V, IsOpen V → A.boundary⊆ V → ∀ᶠ ε in 𝓝[<] (1:ℝ), ∀ T : HeightInterval, ∀ d : RadiusProfile T, ε < d.r T.a → ∃ x : Realization C d A,x.patch⊆ V
+ ∀ V, IsOpen V → A.boundary⊆ V → ∀ᶠ ε in 𝓝[<] (1:ℝ), ∀ T : HeightInterval, ∀ d
+   : RadiusProfile T, ε < d.r T.a → ∃ x : Realization C d A,x.patch⊆ V
 end Cut
 end
 end GeometricTopology.TorusCompression
 
 end
 
-end OAI
+end ExoticFourSphere

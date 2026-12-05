@@ -8,8 +8,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Basic
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
 import Mathlib.Topology.Algebra.OpenSubgroup
 
-namespace OAI
-
 /-!
 # Exponential calculus and the differential of a smooth homomorphism
 
@@ -17,6 +15,8 @@ We prove `SmoothGroupHom.map_exp` without integrating vector fields: linearize,
 raise to powers, and pass to the limit. A similar argument gives
 the Lie product formula (`Lie.exp_trotter`).
 -/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Manifolds
@@ -47,7 +47,8 @@ lemma exp_smul_inj_ee {x y : Lie G}
     (h : ∀ᶠ t : ℝ in 𝓝 0, exp G (t • x) = exp G (t • y)) : x = y := by
   have aux (z : Lie G) : ∀ᶠ t : ℝ in 𝓝 0, log G (exp G (t • z)) = t • z := by
     have ht : Tendsto (fun t : ℝ => t • z) (𝓝 0) (𝓝 0) := by
-      simpa only [zero_smul] using! (tendsto_id (α := ℝ) (x := 𝓝 0)).smul (tendsto_const_nhds (x := z))
+      simpa only [zero_smul] using! (tendsto_id (α := ℝ) (x := 𝓝 0)).smul (tendsto_const_nhds (x
+        := z))
     exact ht.eventually (log_exp_ee G)
   obtain ⟨t, ht, he, hx, hy⟩ := ((eventually_mem_nhdsWithin (s := {0}ᶜ)).and
     ((h.and ((aux x).and (aux y))).filter_mono nhdsWithin_le_nhds)).exists
@@ -224,4 +225,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

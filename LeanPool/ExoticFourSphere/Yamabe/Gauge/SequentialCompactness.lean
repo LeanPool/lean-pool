@@ -9,8 +9,6 @@ public import Mathlib.Topology.Sequences
 public import LeanPool.ExoticFourSphere.Yamabe.Degree.IsolatedClusters
 public import LeanPool.ExoticFourSphere.Yamabe.Gauge.AffineAction
 
-namespace OAI
-
 /-!
 # Sequential ultralimit criterion
 
@@ -19,7 +17,7 @@ namespace OAI
 `AffineAction.upperCompact_iff` tests upper compactness on the quotient via regauging sequences.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 open Set Filter Topology
@@ -124,7 +122,8 @@ theorem exists_tendsto_act [T1Space a.OrbitSpace]
     (hx.mono fun _ hi => mem_image_of_mem _ hi)
   exact ⟨y, hy, a.tendsto_q_iff.mp hl⟩
 
-theorem upperCompact_iff [FirstCountableTopology P] [TopologicalSpace.MetrizableSpace a.OrbitSpace] :
+theorem upperCompact_iff [FirstCountableTopology P] [TopologicalSpace.MetrizableSpace
+  a.OrbitSpace] :
     UpperCompact (fun t => a.orbitProjection '' k t) p ↔
       ∀ (U : Ultrafilter ℕ) (t : ℕ → P) (x : ℕ → X), Tendsto t U (𝓝 p) →
         (∀ᶠ n in (U : Filter ℕ), x n ∈ k (t n)) →
@@ -142,4 +141,4 @@ end Yamabe.Gauge.AffineAction
 
 end
 
-end OAI
+end ExoticFourSphere

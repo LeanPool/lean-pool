@@ -9,13 +9,13 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.LinearAlgebra.Matrix.Transvection
 import Mathlib.Topology.Instances.Matrix
 
-namespace OAI
-
 /-!
 # A linear map deforms to a diagonal matrix
 
 For the comparison of coordinate Thom classes.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Cohomology.AlexanderSpanier.ThomCocycle
 
@@ -77,4 +77,4 @@ public lemma diagonal_homotopy_apply (L : (ι → ℝ) ≃ₗ[ℝ] ι → ℝ) :
 
 end Yamabe.Cohomology.AlexanderSpanier.ThomCocycle
 
-end OAI
+end ExoticFourSphere

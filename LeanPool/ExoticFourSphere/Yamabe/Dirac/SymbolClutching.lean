@@ -9,9 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Index.SymbolModel
 public import LeanPool.ExoticFourSphere.Yamabe.Index.SymbolData
 public import LeanPool.ExoticFourSphere.Yamabe.Clutching.QuaternionPowers
 
-namespace OAI
+/-!
+# Dirac: Symbol Clutching
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 open scoped Yamabe.NormedInstances
 
 @[expose] public noncomputable section
@@ -33,9 +36,11 @@ def symbolModel : SymbolModel E F where
   targetAction u := r.τ (combinedClutch k u)
   symbol v := r.σ v
 
-@[simp] theorem symbolModel_src (u : Sp1) : (r.symbolModel k).sourceAction u = r.ρ (combinedClutch k u) := rfl
+@[simp] theorem symbolModel_src (u : Sp1) : (r.symbolModel k).sourceAction u
+  = r.ρ (combinedClutch k u) := rfl
 
-@[simp] theorem symbolModel_tgt (u : Sp1) : (r.symbolModel k).targetAction u = r.τ (combinedClutch k u) := rfl
+@[simp] theorem symbolModel_tgt (u : Sp1) : (r.symbolModel k).targetAction u
+  = r.τ (combinedClutch k u) := rfl
 
 @[simp] theorem symbolModel_sig (v : Rn 4) : (r.symbolModel k).symbol v = r.σ v := rfl
 
@@ -43,4 +48,4 @@ end Yamabe.Dirac.CliffordPair
 
 end
 
-end OAI
+end ExoticFourSphere

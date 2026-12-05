@@ -9,9 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.SobolevEmbedding
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusBasic
 import LeanPool.ExoticFourSphere.Yamabe.Sobolev.CompactEmbedding
 
-namespace OAI
-
 /-! # Manifolds derivatives and smoothness of Hartley series -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -89,4 +89,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

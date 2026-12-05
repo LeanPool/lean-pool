@@ -11,13 +11,13 @@ public import Mathlib.Analysis.Analytic.Constructions
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.SpectralDecomposition
 
-namespace OAI
-
 /-!
 # Boundary spectral projections
 
 Composition, reference dependence and energy identities for spectral projections.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap
 public noncomputable section
@@ -37,7 +37,8 @@ lemma projection_projection (t : TorusAngles) (s r : SpectralComponent) (u : Tan
   (SpectralAnalysis.proj_proj t s r u)
 
 lemma projection_split (t : TorusAngles) (u : TangentialTrace) :
-    projection t .positive u + projection t .negative u + projection t .longitudinal u + projection t .low u = u :=
+    projection t .positive u + projection t .negative u + projection t .longitudinal u
+      + projection t .low u = u :=
   (SpectralAnalysis.proj_split t u)
 
 lemma inner_projection (t : TorusAngles) (s : SpectralComponent) (u v : TangentialTrace) :
@@ -149,7 +150,8 @@ end TangentialTrace
 
 namespace FullTrace
 
-lemma plus_minus_lowMode (t : TorusAngles) (u : FullTrace) : plus t u + minus t u + lowMode t u = u :=
+lemma plus_minus_lowMode (t : TorusAngles) (u : FullTrace) : plus t u + minus t u + lowMode t u
+  = u :=
   (SpectralAnalysis.plus_minus_lowMode t u)
 
 lemma inner_plus (t : TorusAngles) (u v : FullTrace) :
@@ -237,7 +239,8 @@ lemma minus_reflect_minus (t : TorusAngles) (u : FullTrace) :
 
 lemma plus_reflect_sub (t : TorusAngles) (u : FullTrace) :
     plus t (reflect u) - reflect (minus t u) =
-      ofTan (TangentialTrace.projection t .positive (tan u) - TangentialTrace.projection t .negative (tan u)) :=
+      ofTan (TangentialTrace.projection t .positive (tan u) - TangentialTrace.projection t
+        .negative (tan u)) :=
   (SpectralAnalysis.plus_reflect_sub t u)
 
 lemma energy_nonneg {t : TorusAngles} {u : FullTrace} (hu : minus t u = 0) :
@@ -245,7 +248,8 @@ lemma energy_nonneg {t : TorusAngles} {u : FullTrace} (hu : minus t u = 0) :
   (SpectralAnalysis.energy_nonneg hu)
 
 lemma energy_nonpos {t : TorusAngles} {u : FullTrace}
-    (hp : TangentialTrace.projection t .positive (tan u) = 0) (hl : TangentialTrace.projection t .longitudinal (tan u) = 0) :
+    (hp : TangentialTrace.projection t .positive (tan u) = 0) (hl
+      : TangentialTrace.projection t .longitudinal (tan u) = 0) :
     (∫ y, ⟪BoundaryFiber.boundaryHessian t u.eval y, u.eval y⟫) ≤ 0 :=
   (SpectralAnalysis.energy_nonpos hp hl)
 
@@ -254,4 +258,4 @@ end FullTrace
 end
 end Yamabe.TorusCap
 
-end OAI
+end ExoticFourSphere

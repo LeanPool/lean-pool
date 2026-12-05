@@ -9,14 +9,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.FormsBasic
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.ExceptionalProfile
 import Mathlib.Algebra.Order.Star.Real
 
-namespace OAI
-
 /-!
 # Diagonal toric pins: calculus
 
 A pointwise framework recording units of the two coordinates at a point,
 for the pin ramp and for the static product pin.
 -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 
@@ -59,7 +59,8 @@ theorem const (p : Vec) (s t c : ℝ) : Jet p s t (fun _ => c) 0 0 :=
 
 private theorem grad_proj (p : Vec) (i k : Fin 2) :
     grad2 (fun z => z i) p k = if i = k then 1 else 0 := by
-  have e := fderiv_apply (𝕜 := ℝ) (show DifferentiableAt ℝ (fun z => z) p from differentiableAt_id) i
+  have e := fderiv_apply (𝕜 := ℝ) (show DifferentiableAt ℝ (fun z =>
+    z) p from differentiableAt_id) i
   simp [grad2, e, Pi.single_apply]
 
 theorem zero (p : Vec) (s t : ℝ) : Jet p s t (fun z => z 0) s 0 :=
@@ -173,8 +174,8 @@ theorem dual_sq (z : Vec) :
 variable {x y u w : ℝ}
 
 theorem P_sq
-    (dX : Jet p s t (fun q => (d q).1 0 0) u (x/s^2))
-    (dY : Jet p s t (fun q => (d q).1 1 1) (y/t^2) w) :
+    (dX : Jet p s t (fun q => (d q).1 0 0) u (x / s ^ 2))
+    (dY : Jet p s t (fun q => (d q).1 1 1) (y / t ^ 2) w) :
     normalizedCurl d p ^ 2 = x^2 / (B*A^2) + y^2 / (A*B^2) := by
   have ex : curlVec d p 0 = - (x/s^2) / t := by
     rw [curlVec, show (fun q => (d q).1 0 1) = fun _ => 0 from funext fun q => (h.cross q).1,
@@ -190,7 +191,7 @@ theorem P_sq
   field_simp
 
 theorem Q_sq
-    (dv : Jet p s t (fun q => (d q).2) (A*(p 0/s) + x) (B*(p 1/t) + y)) :
+    (dv : Jet p s t (fun q => (d q).2) (A * (p 0 / s) + x) (B * (p 1 / t) + y)) :
     defectNorm d p ^ 2 = x^2 / A + y^2 / B := by
   rw [defectNorm, h.dual_sq]
   suffices defectVec d p 0 * s = x ∧ defectVec d p 1 * t = y by rw [this.1, this.2]
@@ -239,4 +240,4 @@ end Yamabe.Surgery.ToricCorner.ExceptionalProfile
 
 end
 
-end OAI
+end ExoticFourSphere

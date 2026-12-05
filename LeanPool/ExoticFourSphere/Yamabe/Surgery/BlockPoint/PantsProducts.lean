@@ -13,7 +13,7 @@ Each raw block is the product of two extended pairs of pants, together with a la
 the two copies.
 -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Raw pants blocks
@@ -46,7 +46,9 @@ open Set Filter Topology
 The tag is false for P012 × P345, true for P9ℓk × P867. -/
 @[ext]
 structure BlockPoint where
+  /-- Block of `BlockPoint`, of type `Bool`. -/
   block : Bool
+  /-- Coordinates of `BlockPoint`, of type `Pants × Pants`. -/
   coordinates : Pants × Pants
 deriving Inhabited
 
@@ -94,7 +96,8 @@ theorem mem_core {z : BlockPoint} :
   Iff.rfl
 
 theorem mem_interior {z : BlockPoint} :
-    z ∈ interior core ↔ z.coordinates.1 ∈ interior Pants.core ∧ z.coordinates.2 ∈ interior Pants.core := by
+    z ∈ interior core ↔ z.coordinates.1 ∈ interior Pants.core ∧ z.coordinates.2 ∈ interior
+      Pants.core := by
   rw [core, ← isOpenMap_coordinates.preimage_interior_eq_interior_preimage continuous_coordinates,
       interior_prod_eq]
   rfl
@@ -172,4 +175,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

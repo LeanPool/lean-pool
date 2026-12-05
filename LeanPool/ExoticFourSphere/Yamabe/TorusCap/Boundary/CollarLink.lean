@@ -9,9 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.CollarCutDefini
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MeasuredManifold
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.CollarCompatibility
 
-namespace OAI
+/-!
+# Boundary: Collar Link
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 public section
 
@@ -26,7 +29,8 @@ include EX EL ER
 
 variable {g : Glue L R X Tor3} {b : BundleGluing L R X Tor3 SpinGaugeGroup}
 
-omit [NormedAddCommGroup ER] [NormedSpace ℝ ER] [FiniteDimensional ℝ ER] [Model R ER] [RegularModel R ⊤] ER
+omit [NormedAddCommGroup ER] [NormedSpace ℝ ER] [FiniteDimensional ℝ ER] [Model R ER]
+  [RegularModel R ⊤] ER
     [MeasurableSpace R] [T2Space R] [SecondCountableTopology R] [LocallyCompactSpace R]
     [BorelSpace R] [Unparameterized R] [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X]
     [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
@@ -34,11 +38,13 @@ omit [NormedAddCommGroup ER] [NormedSpace ℝ ER] [FiniteDimensional ℝ ER] [Mo
     [LocallyCompactSpace L] [BorelSpace L] [Unparameterized L] in
 theorem cutConfig_left (hg : g.Regular) (hb : b.Compatible g) (z : Configuration X) :
     EqOn (cutConfig g.leftTube b.left
-        ((b.whole.bundle.pull g.left).act b.left.bundle b.identifyLeft (Configuration.pull g.left z)))
+        ((b.whole.bundle.pull g.left).act b.left.bundle b.identifyLeft (Configuration.pull
+          g.left z)))
       (cutConfig g.tube b.whole z) g.leftTube.domain :=
   (linkLeft hg hb).cut z
 
-omit [NormedAddCommGroup EL] [NormedSpace ℝ EL] [FiniteDimensional ℝ EL] [Model L EL] [RegularModel L ⊤] EL
+omit [NormedAddCommGroup EL] [NormedSpace ℝ EL] [FiniteDimensional ℝ EL] [Model L EL]
+  [RegularModel L ⊤] EL
     [MeasurableSpace L] [T2Space L] [SecondCountableTopology L] [LocallyCompactSpace L]
     [BorelSpace L] [Unparameterized L] [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X]
     [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X]
@@ -46,11 +52,12 @@ omit [NormedAddCommGroup EL] [NormedSpace ℝ EL] [FiniteDimensional ℝ EL] [Mo
     [LocallyCompactSpace R] [BorelSpace R] [Unparameterized R] in
 theorem cutConfig_right (hg : g.Regular) (hb : b.Compatible g) (z : Configuration X) :
     EqOn (cutConfig g.rightTube b.right
-        ((b.whole.bundle.pull g.right).act b.right.bundle b.identifyRight (Configuration.pull g.right z)))
+        ((b.whole.bundle.pull g.right).act b.right.bundle b.identifyRight (Configuration.pull
+          g.right z)))
       (cutConfig g.tube b.whole z) g.rightTube.domain :=
   (linkRight hg hb).cut z
 
 end Yamabe.TorusCap.Boundary.Collar
 
 end
-end OAI
+end ExoticFourSphere

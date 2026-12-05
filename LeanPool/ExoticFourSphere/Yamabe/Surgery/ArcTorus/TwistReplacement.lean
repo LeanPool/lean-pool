@@ -10,11 +10,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusBasic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalCharts
 
-namespace OAI
-
 /-! The meridian twist is a local diffeomorphism off the axis and defines a torus surgery. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Surgery.ArcTorus.MeridianTwist
 
@@ -61,7 +59,8 @@ public theorem jump_localDiffeomorphismAt_above (w : ℝ) {v : ℝ} (hz : v < z.
     LocalDiffeomorphismAt ⊤ (jump w v) z := by
   apply LocalDiffeomorphismAt.congr _ (jump_above w hz)
   apply shift_localDiffeomorphismAt
-  exact smooth_coe_circle.smoothAt.comp ((smooth_iff.mpr (smooth_gain w)).smoothAt.comp smoothAt_id.fst)
+  exact smooth_coe_circle.smoothAt.comp ((smooth_iff.mpr (smooth_gain w)).smoothAt.comp
+    smoothAt_id.fst)
 
 end Yamabe.Surgery.ArcTorus.MeridianTwist
 
@@ -83,11 +82,12 @@ public theorem replacement_good {X : Type} [TopologicalSpace X] [Space X]
   twist_axis := shift_bijOn _ fun p u => p = 0 ∧ u = 0
   twist_localDiffeomorphismAt := fun _ hz => twist_localDiffeomorphismAt hw hz.2
   stable := by
-    refine ⟨closedTubeDomain (w / 2), closedTubeDomain_subset (by linarith), closedTubeDomain_compact _, ?_, ?_⟩
+    refine ⟨closedTubeDomain (w / 2), closedTubeDomain_subset (by linarith),
+      closedTubeDomain_compact _, ?_, ?_⟩
     · exact (axis_subset_tubeDomain (half_pos hw)).trans
         (interior_maximal (tubeDomain_subset_closedTubeDomain _) (tubeDomain_open _))
     · exact shift_bijOn _ fun p u => |p| ≤ w / 2 ∧ |u| ≤ w / 2
 
 end Yamabe.Surgery.ArcTorus
 
-end OAI
+end ExoticFourSphere

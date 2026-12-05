@@ -6,7 +6,11 @@ Authors: OpenAI
 module
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.ModesDefs
 
-namespace OAI
+/-!
+# Sobolev: Weighted Modes
+-/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -22,7 +26,8 @@ variable {f g : (ι → ℤ) → E}
 
 lemma of_le (hf : WeightedSquareSummable s f)
     {g : (ι → ℤ) → F} (C : ℝ)
-    (h : ∀ n, frequencyWeight t n * ‖g n‖ ≤ C * (frequencyWeight s n * ‖f n‖)) : WeightedSquareSummable t g := by
+    (h : ∀ n, frequencyWeight t n * ‖g n‖ ≤ C * (frequencyWeight s n * ‖f n‖))
+      : WeightedSquareSummable t g := by
   unfold WeightedSquareSummable at *
   refine Summable.of_nonneg_of_le (fun n => sq_nonneg _) (fun n => ?_)
     (hf.mul_left (C^2))
@@ -115,7 +120,8 @@ instance : Module ℝ (Modes ι E s) :=
 lemma weighted_mem (f : (ι → ℤ) → E) :
     Memℓp (fun n => frequencyWeight s n • f n) 2 ↔ WeightedSquareSummable s f := by
   rw [memℓp_gen_iff (by norm_num)]
-  simp only [norm_smul, Real.norm_eq_abs, abs_of_pos (frequencyWeight_pos _ _), ENNReal.toReal_ofNat,
+  simp only [norm_smul, Real.norm_eq_abs, abs_of_pos (frequencyWeight_pos _ _),
+    ENNReal.toReal_ofNat,
     Real.rpow_ofNat, WeightedSquareSummable]
 
 def weightedLinear : Modes ι E s ≃ₗ[ℝ] lp (fun _n : ι → ℤ => E) 2 where
@@ -175,4 +181,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

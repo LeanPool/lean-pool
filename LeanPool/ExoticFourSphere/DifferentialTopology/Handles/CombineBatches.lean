@@ -7,16 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.TransferAttachingRegion
 
-namespace OAI
+/-! Combine two independent batches. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Combine two independent batches. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -37,14 +36,18 @@ namespace AttachmentTransfer
 omit [CompactSpace X] [CompactSpace Y] [CompactSpace Z] [Finite I] [Finite J] in
 lemma combine (u : AttachmentTransfer a z j) (v : AttachmentTransfer b g o) :
     FramedSurgery (sumAttachingMaps f z) (sumAttachingMaps o l) (d ∘ c) := by
-  refine ⟨u.left, v.targetDisjoint.symm.sum_admissible v.targetAdmissible b.targetAdmissible,?_,?_,?_⟩
+  refine ⟨u.left, v.targetDisjoint.symm.sum_admissible v.targetAdmissible
+    b.targetAdmissible,?_,?_,?_⟩
   · rw [openExterior_sumAttachingMaps]
     exact (a.diffeoOn.mono inter_subset_left).join b.diffeoOn fun _ h =>
       (u.bij.mapsTo h).2
-  · rw [openExterior_sumAttachingMaps, image_comp, u.bij.image_eq, inter_comm, openExterior_sumAttachingMaps, v.bij.image_eq, inter_comm]
+  · rw [openExterior_sumAttachingMaps, image_comp, u.bij.image_eq, inter_comm,
+    openExterior_sumAttachingMaps, v.bij.image_eq, inter_comm]
   rintro (i|i) x y r w
-  · exact (congr_arg _ (a.switchesRadialCoordinates i x y w)).trans (v.agrees_on_attachment (radialCoordinates_mem _ _ w))
-  exact (congr_arg _ (u.agrees_on_attachment (i := i) (radialCoordinates_mem x y w))).trans (b.switchesRadialCoordinates _ _ _ w)
+  · exact (congr_arg _ (a.switchesRadialCoordinates i x y w)).trans (v.agrees_on_attachment
+    (radialCoordinates_mem _ _ w))
+  exact (congr_arg _ (u.agrees_on_attachment (i := i) (radialCoordinates_mem x y w))).trans
+    (b.switchesRadialCoordinates _ _ _ w)
 
 lemma product {m : X → Z} (n : FramedSurgery (sumAttachingMaps f z) (sumAttachingMaps o l) m)
     (u : AttachmentTransfer a z j) (v : AttachmentTransfer b g o)
@@ -52,7 +55,8 @@ lemma product {m : X → Z} (n : FramedSurgery (sumAttachingMaps f z) (sumAttach
     n.trace = a.trace •• b.trace := by
   apply n.trace_eq_of_presentation
   rw [← one_left (a.trace •• _),← one_right (a.trace •• b.trace)]
-  have r := a.isSurgeryTrace.composite_surgeryTrace b.isSurgeryTrace (u.sourceDisjoint.sum_injection a.sourceAdmissible u.sourceAdmissible)
+  have r := a.isSurgeryTrace.composite_surgeryTrace b.isSurgeryTrace
+    (u.sourceDisjoint.sum_injection a.sourceAdmissible u.sourceAdmissible)
        (v.targetDisjoint.symm.sum_injection v.targetAdmissible b.targetAdmissible)
        (fun x => ⟨u.sourceDisjoint.mem_closedExterior x, u.agrees x⟩)
        (fun y => ⟨v.sourceDisjoint.mem_closedExterior y, v.agrees y⟩)
@@ -88,4 +92,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

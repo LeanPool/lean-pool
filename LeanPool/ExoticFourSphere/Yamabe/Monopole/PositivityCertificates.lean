@@ -10,9 +10,10 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.HessianCertificates
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Mathlib.Analysis.Normed.Module.HahnBanach
 
-/-! The interval calculations imply the corresponding real and complex quadratic form inequalities. -/
+/-! The interval calculations imply the corresponding real and complex quadratic form
+inequalities. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Soundness of the PSD checker. -/
 
@@ -46,7 +47,8 @@ theorem add (h : Covers a x) (k : Covers b y) : Covers (a.add b) (x+y) := by
 theorem mag (a : DyadicInterval) : |(a.positivePart : ℝ)-a.negativePart| ≤ a.positivePart +
     (a.negativePart : ℝ) := by
   rw [abs_le]
-  constructor <;> linarith [Nat.cast_nonneg (α := ℝ) a.positivePart, Nat.cast_nonneg (α := ℝ) a.negativePart]
+  constructor <;> linarith [Nat.cast_nonneg (α := ℝ) a.positivePart, Nat.cast_nonneg (α :=
+    ℝ) a.negativePart]
 
 theorem mag' (h : Covers a x) :
     |denominator*x| ≤ a.positivePart + (a.negativePart : ℝ) + a.radius := by
@@ -55,12 +57,13 @@ theorem mag' (h : Covers a x) :
   exact (abs_add_le _ _).trans (add_le_add (mag a) h)
 
 theorem div_bound (k : Nat) :
-    denominator * ((k / denominator : Nat) : ℝ) ≤ k ∧ (k : ℝ) ≤ denominator * (((k / denominator : Nat) : ℝ) + 1) := by
+    denominator * ((k / denominator : Nat) : ℝ) ≤ k ∧ (k : ℝ) ≤ denominator * (((k / denominator
+      : Nat) : ℝ) + 1) := by
   constructor
   · exact_mod_cast Nat.mul_div_le k denominator
   · exact_mod_cast (Nat.lt_mul_div_succ k dpN).le
 
-theorem toround (p n r : Nat) (x : ℝ) (h : |denominator*(denominator*x) - (p - (n : ℝ))| ≤ r) :
+theorem toround (p n r : Nat) (x : ℝ) (h : |denominator *(denominator*x) - (p - (n : ℝ))| ≤ r) :
     Covers ⟨p/denominator, n/denominator, r/denominator + 2⟩ x := by
   simp only [Covers, Nat.cast_add, Nat.cast_ofNat]
   apply le_of_mul_le_mul_left _ dp
@@ -73,8 +76,10 @@ theorem mul (h : Covers a x) (k : Covers b y) : Covers (a.mulRaw b) (x*y) := by
   apply toround
   simp only [Nat.add_eq, Nat.mul_eq, Nat.cast_add, Nat.cast_mul]
   rw [show denominator * (denominator * (x*y)) -
-    ((a.positivePart*b.positivePart + a.negativePart*b.negativePart : ℝ) - (a.positivePart*b.negativePart + a.negativePart*b.positivePart : ℝ)) =
-    (a.positivePart - (a.negativePart : ℝ)) * (denominator*y - (b.positivePart - (b.negativePart : ℝ))) +
+    ((a.positivePart*b.positivePart + a.negativePart*b.negativePart
+      : ℝ) - (a.positivePart*b.negativePart + a.negativePart*b.positivePart : ℝ)) =
+    (a.positivePart - (a.negativePart : ℝ)) * (denominator*y - (b.positivePart - (b.negativePart
+      : ℝ))) +
     (denominator*x - (a.positivePart - (a.negativePart : ℝ))) * (denominator*y) from by ring]
   apply (abs_add_le _ _).trans
   rw [abs_mul, abs_mul]
@@ -82,7 +87,8 @@ theorem mul (h : Covers a x) (k : Covers b y) : Covers (a.mulRaw b) (x*y) := by
     (mul_le_mul h k.mag' (abs_nonneg _) (by positivity))
 
 theorem bound (h : Covers a x) : |denominator*x| ≤ (a.bound : ℝ) := by
-  suffices |(a.positivePart : ℝ) - a.negativePart| ≤ ((a.positivePart - a.negativePart + (a.negativePart - a.positivePart) : Nat) : ℝ) by
+  suffices |(a.positivePart : ℝ) - a.negativePart| ≤ ((a.positivePart - a.negativePart
+    + (a.negativePart - a.positivePart) : Nat) : ℝ) by
     rw [← sub_add_cancel (denominator*x) (a.positivePart - (a.negativePart : ℝ)), add_comm]
     unfold DyadicInterval.bound
     rw [Nat.add_eq, Nat.cast_add]
@@ -245,7 +251,7 @@ theorem residual_le (h : Quad u p x) (s : List Form) :
     exact ⟨-(r^2)+y, by linarith [sq_nonneg r], Eval.add (Eval.sq hr).neg he⟩
 
 theorem lower {M : ℝ} (h : Quad u p x) (hc : ∃ s, check p s = true)
-    (hv : ∀ i, (u i)^2 ≤ M) : -(M/16) ≤ x := by
+    (hv : ∀ i, (u i) ^2 ≤ M) : -(M/16) ≤ x := by
   obtain ⟨s, hcheck⟩ := hc
   have hcheck' : (16 : ℝ) * (residual p s).bound ≤ denominator := by
     exact_mod_cast (show 16 * (residual p s).bound ≤ denominator from Nat.le_of_ble_eq_true hcheck)
@@ -293,8 +299,8 @@ theorem sqrt_two_bounds :
     norm_num
 
 theorem encl_sqrt {x : ℝ} (hx : 0 ≤ x) (n : Nat)
-    (h1 : (((n:ℝ) - 1)/denominator)^2 ≤ x)
-    (h2 : x ≤ (((n:ℝ) + 1)/denominator)^2) :
+    (h1 : (((n :ℝ) - 1) /denominator)^2 ≤ x)
+    (h2 : x ≤ (((n :ℝ) + 1) /denominator)^2) :
     Pure (cen n) (Real.sqrt x) := by
   have hd : (0:ℝ) < denominator := by norm_num [denominator]
   have l : ((n:ℝ)-1)/denominator ≤ Real.sqrt x :=
@@ -533,7 +539,8 @@ theorem pairing_certified {p : W → ComplexInterval} {qr qi : W → Form} {x y 
 
 abbrev coordinateWeights (ξ : CoefficientSpace) := fun i (_ : Nat) => coords ξ i
 
-theorem x_certified (ξ : CoefficientSpace) (w : W) : PairEval (coordinateWeights ξ) (xr w) (xi w) (ξ w) := by
+theorem x_certified (ξ : CoefficientSpace) (w : W) : PairEval (coordinateWeights ξ) (xr w) (xi
+  w) (ξ w) := by
   have hi := Function.leftInverse_invFun injective_idx w
   constructor
   · rw [show (ξ w).re = coords ξ (idx w) from by simp [coords, idx_lt_twenty, hi]]
@@ -541,11 +548,13 @@ theorem x_certified (ξ : CoefficientSpace) (w : W) : PairEval (coordinateWeight
   · rw [show (ξ w).im = coords ξ (20 + idx w) from by simp [coords, hi]]
     exact linear _ _
 
-theorem xj_certified (ξ : CoefficientSpace) (w : W) : PairEval (coordinateWeights ξ) (xjr w) (xji w) (J ξ w) := by
+theorem xj_certified (ξ : CoefficientSpace) (w : W) : PairEval (coordinateWeights ξ) (xjr w)
+  (xji w) (J ξ w) := by
   rw [J_opp]
   simp only [PairEval, Complex.mul_re, Complex.mul_im, (js_certified w).2, zero_mul, sub_zero,
     add_zero, Complex.conj_re, Complex.conj_im]
-  exact ⟨(x_certified ξ _).1.smul (js_certified w).1, (x_certified ξ _).2.neg.smul (js_certified w).1⟩
+  exact ⟨(x_certified ξ _).1.smul (js_certified w).1, (x_certified ξ _).2.neg.smul (js_certified
+    w).1⟩
 
 theorem sq_certified {r i : Form} {z : ℂ} {u : Nat → ℝ}
     (h : PairEval (fun j _ => u j) r i z) :
@@ -622,7 +631,8 @@ theorem base_lower (s : Center) (ξ : CoefficientSpace) :
   have he : Quad (coords ξ) (base s) (diag + pen) := by
     unfold base
     apply Eval.add
-    · exact Eval.sumW_certified fun w => Eval.smul (Eval.xSq_certified ξ w) (Eval.diag_certified s w)
+    · exact Eval.sumW_certified fun w => Eval.smul (Eval.xSq_certified ξ w) (Eval.diag_certified
+      s w)
     · apply Eval.sumA_certified
       intro i
       convert Eval.add (Eval.smul (dm_certified s ξ i) (weight_certified i))
@@ -630,7 +640,6 @@ theorem base_lower (s : Center) (ξ : CoefficientSpace) :
           (Eval.smul (dn_certified s ξ i) (EnclosesReal.cnat 1024))) using 1
       push_cast
       ring
-
   have hw := Eval.lower he (base_cert s) (coord_sq ξ)
   have hd : diag =
       (∑ w, (2*((grade s w : ℝ)-1)+8*(tilt s w : ℝ)) * (ξ w).normSq) - 15/4 * normSq ξ := by
@@ -649,7 +658,8 @@ theorem sharp_lower (ξ : CoefficientSpace) :
     apply Eval.add
     · apply Eval.sumA_certified
       intro i
-      convert Eval.add (Eval.smul (Eval.add (dm_certified .reg ξ i) (tang_certified .reg ξ i)) (EnclosesReal.cnat 256))
+      convert Eval.add (Eval.smul (Eval.add (dm_certified .reg ξ i) (tang_certified .reg ξ i))
+        (EnclosesReal.cnat 256))
           (Eval.smul (dn_certified .reg ξ i) (weight_certified i)) using 1
       rfl
       push_cast
@@ -689,7 +699,8 @@ theorem jsign_prop (w : W) : (jsign w).normSq = 1 ∧ jsign (opp w) = -jsign w :
 
 abbrev Triple := WithLp 2 (ℝ × ℂ)
 
-@[expose] public def diagSpin (f : W → ℤ) (ξ : CoefficientSpace) : CoefficientSpace := fun w => f w * ξ w
+@[expose] public def diagSpin (f : W → ℤ) (ξ : CoefficientSpace) : CoefficientSpace := fun w =>
+  f w * ξ w
 
 theorem diagRe (f : W → ℤ) (ξ : CoefficientSpace) (w : W) :
     (conj (ξ w) * diagSpin f ξ w).re = f w * (ξ w).normSq := by
@@ -708,7 +719,6 @@ theorem norm_terms (s : Center) (ξ : CoefficientSpace) (w : W) :
   refine (sq_eq_sq₀ (norm_nonneg _) (mul_nonneg (Nat.cast_nonneg _)
     (add_nonneg (Complex.normSq_nonneg _) (Complex.normSq_nonneg _)))).mp ?_
   rw [WithLp.prod_norm_sq_eq_of_L2, Complex.sq_norm, Real.norm_eq_abs, sq_abs]
-
   have h₁ : (terms s ξ w + terms s ξ (opp w)).fst =
       stab s w * ((ξ w).normSq - (ξ (opp w)).normSq) := by
     simp [terms, WithLp.fst, stab_opp]; ring
@@ -718,7 +728,6 @@ theorem norm_terms (s : Center) (ξ : CoefficientSpace) (w : W) :
     ring
   rw [h₁, h₂, mul_pow ((stab s w).natAbs : ℝ)]
   simp [(jsign_prop w).1]
-
   ring
 
 @[expose] public def stabNorm (s : Center) (ξ : CoefficientSpace) : ℝ :=
@@ -789,4 +798,4 @@ public theorem sharpEstimate (ξ : CoefficientSpace) (hn : ∀ i, pairing (respo
 end Yamabe.Monopole.Calibration.Hessian
 end
 
-end OAI
+end ExoticFourSphere

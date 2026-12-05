@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleLinearEquivCharts
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.LocalFrames
 
-namespace OAI
+/-!
+# Bundle: Vector Bundle
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -18,6 +22,7 @@ namespace Yamabe.Manifolds
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
+/-- Abbreviation for `Bundle X (E ≃L[ℝ] E)`. -/
 abbrev VectorBundle (X E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] := Bundle X (E ≃L[ℝ] E)
 
 namespace Bundle
@@ -30,6 +35,7 @@ def hom (P : VectorBundle X E) (Q : VectorBundle X F) : VectorBundle X (E →L[�
 @[simp] theorem frame_hom (P : VectorBundle X E) (Q : VectorBundle X F) (x y : X) :
     (P.hom Q).frame x y = (P.frame x y).arrowCongr (Q.frame x y) := rfl
 
+/-- Abbreviation for `P.hom 1`. -/
 abbrev dual (P : VectorBundle X E) : VectorBundle X (E →L[ℝ] ℝ) := P.hom 1
 
 def sum (P : VectorBundle X E) (Q : VectorBundle X F) : VectorBundle X (E × F) :=
@@ -49,6 +55,7 @@ def SmoothSectionAt (P : VectorBundle X E) (n : ℕ∞) (f : X → E) (x : X) : 
 def SmoothSectionOn (P : VectorBundle X E) (n : ℕ∞) (f : X → E) (s : Set X) : Prop :=
     ∀ x ∈ s, P.SmoothSectionWithin n f s x
 
+/-- The condition `∀ x, P.SmoothSectionAt n f x`. -/
 def SmoothSection (P : VectorBundle X E) (n : ℕ∞) (f : X → E) : Prop := ∀ x, P.SmoothSectionAt n f x
 
 attribute [jet_goal f] SmoothSectionWithin
@@ -61,4 +68,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

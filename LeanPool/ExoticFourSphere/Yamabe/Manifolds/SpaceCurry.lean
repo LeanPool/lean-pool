@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Parametric.Curry
 import Mathlib.Topology.PartitionOfUnity
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-namespace OAI
-
 /-!
 # Currying a compact parameter of a smooth family
 
@@ -23,6 +21,8 @@ integral equations etc. with smooth parameters.
 We glue local representatives by continuous partitions of unity on the
 parameter space.
 -/
+
+namespace ExoticFourSphere
 
 open Filter Set
 open scoped Topology
@@ -65,7 +65,8 @@ private theorem parametric_partitionOfUnity (ρ : PartitionOfUnity K K univ)
   | @insert i t hit ih =>
     simp_rw [Finset.sum_insert hit]
     have hc : Parametric n (fun q _ => ρ i q.2) p z :=
-      Parametric.param (Eventually.of_forall fun _ => ((ρ i).continuous.comp continuous_snd).continuousAt)
+      Parametric.param (Eventually.of_forall fun _ => ((ρ i).continuous.comp
+        continuous_snd).continuousAt)
     exact ((hc.prodMk (hg i (by simp))).post contDiff_smul).add
       (ih (fun j hj => hg j (by simp [hj])))
 
@@ -135,7 +136,8 @@ theorem SmoothWithin.curry_toContinuousMap (hx : x ∈ s)
       Fits n (fun z : X × Param K => f z.1 z.2) (s ×ˢ univ) (y, k) := by
     refine eventually_all_compact (K := K) (fun k => ?_)
     have ht := (h k).test
-    rw [insert_eq_of_mem (by exact ⟨hx, trivial⟩), nhdsWithin_prod_eq (y := (show Param K from k)), nhdsWithin_univ] at ht
+    rw [insert_eq_of_mem (by exact ⟨hx, trivial⟩), nhdsWithin_prod_eq (y :=
+      (show Param K from k)), nhdsWithin_univ] at ht
     exact ht
   constructor
   rw [insert_eq_of_mem hx]
@@ -147,12 +149,12 @@ theorem SmoothAt.curry_toContinuousMap
     SmoothAt n (fun y => toContinuousMap (f y)) x :=
   SmoothWithin.curry_toContinuousMap (mem_univ _) (by rw [univ_prod_univ]; exact h)
 
-theorem SmoothWithin.curry_C {f : X → C(K,F)} (hx : x ∈ s)
+theorem SmoothWithin.curry_C {f : X → C(K, F)} (hx : x ∈ s)
     (h : ∀ k, SmoothWithin n (fun z : X × Param K => f z.1 z.2) (s ×ˢ univ) (x, k)) :
     SmoothWithin n f s x := by
   simpa only [toContinuousMap_coe] using SmoothWithin.curry_toContinuousMap (f := fun y => f y) hx h
 
-theorem SmoothAt.curry_C {f : X → C(K,F)}
+theorem SmoothAt.curry_C {f : X → C(K, F)}
     (h : ∀ k, SmoothAt n (fun z : X × Param K => f z.1 z.2) (x, k)) :
     SmoothAt n f x :=
   SmoothWithin.curry_C (mem_univ _) (by rw [univ_prod_univ]; exact h)
@@ -161,7 +163,7 @@ end Curry
 
 section Eval
 
-variable [CompactSpace K] [FiniteDimensional ℝ (ambient X)] {f : X → C(K,F)}
+variable [CompactSpace K] [FiniteDimensional ℝ (ambient X)] {f : X → C(K, F)}
 
 theorem SmoothWithin.eval_C (hf : SmoothWithin n f s x) {k : X → K}
     (hk : SmoothWithin n (Y := Param K) k s x) :
@@ -209,4 +211,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -14,8 +14,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusFlat
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 
-namespace OAI
-
 /-!
 # Temporal gauge gauges and parallel transport
 
@@ -30,7 +28,8 @@ property of temporal gauge (killing the normal component) is treated
 separately.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 open scoped Yamabe.NormedInstances
 
 noncomputable section
@@ -90,7 +89,8 @@ public theorem co_join (hz : P0.SmoothConfigOn n z (slab side)) :
 
 public theorem ho_tempGauge (hz : P0.SmoothConfigOn n z (slab side)) :
     P0.SmoothBundleMapOn P0 n (tempGauge z) (slab side) :=
-  ((co_join hz).smoothBundleMapOn_parallelTransport (ud_slab _) regularOn_one smooth_uncurry_line.smoothOn
+  ((co_join hz).smoothBundleMapOn_parallelTransport (ud_slab _) regularOn_one
+    smooth_uncurry_line.smoothOn
     (mapsTo_uncurry_line _)).inv
 
 public theorem tempGauge_start (z : Configuration Cyl) (y : Tor3) :
@@ -105,7 +105,8 @@ public theorem gaugeOn_tempGauge (hz : P0.SmoothConfigOn n z (slab side)) :
   intro x hx
   have hj := (co_join hz).admissiblePath (ud_slab _) regularOn_one (smooth_line x).smoothOn
     (mapsTo_line hx)
-  rw [tempGauge, map_inv, ← hj.parallelTransport_push SpinGaugeGroup.rot, push_rot_joinConn, push_one, parallelTransport, parallelTransportAlong_zero,
+  rw [tempGauge, map_inv, ← hj.parallelTransport_push SpinGaugeGroup.rot, push_rot_joinConn,
+    push_one, parallelTransport, parallelTransportAlong_zero,
     inv_one]
 
 public theorem adj_tempGauge (hz : P0.SmoothConfigOn n z (slab side)) :
@@ -114,11 +115,12 @@ public theorem adj_tempGauge (hz : P0.SmoothConfigOn n z (slab side)) :
   intro x hx
   have hj := (co_join hz).admissiblePath (ud_slab _) regularOn_one (smooth_line x).smoothOn
     (mapsTo_line hx)
-  rw [Function.comp_apply, tempGauge, map_inv, ← hj.parallelTransport_push SpinGaugeGroup.adj, push_adj_joinConn]
+  rw [Function.comp_apply, tempGauge, map_inv, ← hj.parallelTransport_push SpinGaugeGroup.adj,
+    push_adj_joinConn]
   rfl
 
 end Yamabe.TorusCap.Boundary.TemporalGauge.Construction
 
 end
 
-end OAI
+end ExoticFourSphere

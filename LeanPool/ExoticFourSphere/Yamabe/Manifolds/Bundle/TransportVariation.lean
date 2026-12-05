@@ -7,9 +7,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.StripConnection
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
-namespace OAI
-
 /-! Variation of parallel transport. -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -57,7 +57,8 @@ theorem SmoothConnectionOn.variation_seg
   refine (intervalIntegral.integral_eq_sub_of_hasDeriv_right
     (f := fun r => P.sliceParallelTransport A γ S a r x v)
     (fun r hr => (h r (hi hr)).1.continuousWithinAt.mono hi) ?_
-    ((hA.continuousOn_forcedTransport hs hP hγ hm hS hc hI ha hx v).mono hi).intervalIntegrable).symm
+    ((hA.continuousOn_forcedTransport hs hP hγ hm hS hc hI ha hx v).mono
+      hi).intervalIntegrable).symm
   intro r hr
   exact (((h r (hi (Ioo_subset_Icc_self hr))).2.mono hi).hasDerivAt
       (Icc_mem_nhds hr.1 hr.2)).hasDerivWithinAt
@@ -71,7 +72,8 @@ theorem SmoothConnectionOn.variation
     (hγ : SmoothOn 3 (uncurry γ) (S ×ˢ Icc 0 1)) (hm : MapsTo (uncurry γ) (S ×ˢ Icc 0 1) s)
     (hS : UniqueDiffOnLeaves S) (hx : x ∈ S) (v : F) :
     (P.pull (fun p => γ p 1)).gaugeWithin (P.pull (fun p => γ p 0))
-        (fun p => P.parallelTransport A (γ p))⁻¹ (Connection.pullWithin (fun p => γ p 1) S A) S x v -
+        (fun p => P.parallelTransport A (γ p))⁻¹ (Connection.pullWithin (fun p =>
+          γ p 1) S A) S x v -
       Connection.pullWithin (fun p => γ p 0) S A x v =
       ∫ t in (0:ℝ)..1, P.forcedTransport A s γ S (Icc 0 1) 0 x v t :=
   hA.variation_seg hs hP hγ hm hS (convex_Icc ..)
@@ -122,4 +124,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

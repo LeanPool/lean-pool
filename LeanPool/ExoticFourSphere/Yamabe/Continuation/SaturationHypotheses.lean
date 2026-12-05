@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Continuation.EvaluatedProbes
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MeasuredManifold
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.SmoothMetric
 
-namespace OAI
+/-!
+# Continuation: Saturation Hypotheses
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -55,4 +59,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

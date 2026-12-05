@@ -23,9 +23,12 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.TemporalGaugeCompact
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevConvergence
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.GaugeIsomorphisms
 
-namespace OAI
+/-!
+# Localization: Collar Gluing Smooth
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 open scoped Yamabe.NormedInstances
 
 namespace Yamabe.Localization.Seam.Patch.SobolevRegularity
@@ -57,12 +60,14 @@ public theorem dir_sob {I : Type} {l : Filter I}
     {z : I → ConfigurationSpace B (gaugeOrder + 1)}
     (h : DirichletCompactOn l q B (fun i => configuration (z i))) :
     ∃ g : I → SobolevGaugeGroup B (gaugeOrder + 2), (∀ i x, ¬Inside x → g i x = 1) ∧
-      ∃ z₀, Tendsto (fun i => (configurationAction B (gaugeOrder + 1)).act (g i) (z i)) l (𝓝 z₀) := by
+      ∃ z₀, Tendsto (fun i => (configurationAction B (gaugeOrder + 1)).act (g i) (z i)) l (𝓝 z₀)
+        := by
   obtain ⟨u, z₀, ha, hu⟩ := h.whole
   -- include smooth gauges in Sobolev gauge group
   obtain ⟨g, hg, hg'⟩ : ∃ g : I → SobolevGaugeGroup B (gaugeOrder + 2),
       (∀ i x, ¬Inside x → g i x = 1) ∧ ∀ᶠ i in l, (g i).val = u i := by
-    refine eventually_choose (Q := fun g : SobolevGaugeGroup B (gaugeOrder + 2) => ∀ x, ¬Inside x → g x = 1)
+    refine eventually_choose (Q := fun g : SobolevGaugeGroup B (gaugeOrder + 2) => ∀ x,
+      ¬Inside x → g x = 1)
       (P := fun i g => g.val = u i) ⟨1, fun x _ => by simp⟩ ?_
     filter_upwards [ha.gauge, hu] with i hi hi'
     have hgi := Bundle.gaugeOn_univ.mp hi
@@ -89,7 +94,8 @@ section Single
 variable {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup} {q : Equation X}
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [DimensionLEFour E] [CompactSpace X] [HasBoundaryCharts X
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤]
+      [DimensionLEFour E] [CompactSpace X] [HasBoundaryCharts X
     ⊤] in
 /-- Smooth collar frame as a function on X. -/
 private theorem frame (hR : Collar.CollarCompatible t B q) {x : X} (hx : x ∈ t.range) :
@@ -113,7 +119,8 @@ private theorem smooth_one
     (hz : monopoleMap B.bundle q gaugeOrder z = 0)
     (hs : TemporalGauge.SeamConv t B (pure ()) 6 (fun _ => configuration z)) :
     ∃ g : SobolevGaugeGroup B.bundle (gaugeOrder + 2), (∀ y, g (t.centralSlice y) = 1) ∧
-      B.bundle.SmoothConfig ⊤ (configuration ((configurationAction B.bundle (gaugeOrder + 1)).act g z)) := by
+      B.bundle.SmoothConfig ⊤ (configuration ((configurationAction B.bundle (gaugeOrder
+        + 1)).act g z)) := by
   -- collar gauge
   obtain ⟨V, u, _, hV, hseam, hrange, hu, _⟩ := hs
   obtain ⟨hu, hu_dir, hu_z⟩ := eventually_pure.mp hu
@@ -154,7 +161,8 @@ public theorem smooth_pair
     {B : FramedBundle X Tor3 SpinGaugeGroup} {B' : FramedBundle X' Tor3 SpinGaugeGroup}
     {q : Equation X} {q' : Equation X'}
     [Fact (B.bundle.Regular ⊤)] [Fact (B'.bundle.Regular ⊤)]
-    {z : ConfigurationSpace B.bundle (gaugeOrder + 1)} {z' : ConfigurationSpace B'.bundle (gaugeOrder + 1)}
+    {z : ConfigurationSpace B.bundle (gaugeOrder + 1)} {z' : ConfigurationSpace B'.bundle
+      (gaugeOrder + 1)}
     {tx : Bool} {φ θ : TorusAngles} {h ρ : ℝ} {u v : TangentialTrace}
     (hR : Collar.CollarCompatible t B q)
     (hs : t.side = .neg) (hw : 1 / 8 < t.width) (hc : t.Covers)
@@ -166,9 +174,11 @@ public theorem smooth_pair
     (hz' : monopoleMap B'.bundle q' gaugeOrder z' = 0)
     (he : BoundaryConditions tx φ θ h u v ρ t B (configuration z) t' B' (configuration z')) :
     (∃ g : SobolevGaugeGroup B.bundle (gaugeOrder + 2), (∀ y, g (t.centralSlice y) = 1) ∧
-      B.bundle.SmoothConfig ⊤ (configuration ((configurationAction B.bundle (gaugeOrder + 1)).act g z))) ∧
+      B.bundle.SmoothConfig ⊤ (configuration ((configurationAction B.bundle (gaugeOrder
+        + 1)).act g z))) ∧
     (∃ g : SobolevGaugeGroup B'.bundle (gaugeOrder + 2), (∀ y, g (t'.centralSlice y) = 1) ∧
-      B'.bundle.SmoothConfig ⊤ (configuration ((configurationAction B'.bundle (gaugeOrder + 1)).act g z'))) := by
+      B'.bundle.SmoothConfig ⊤ (configuration ((configurationAction B'.bundle (gaugeOrder
+        + 1)).act g z'))) := by
   have z6 := six hR.validEquation hz
   have z6' := six hR'.validEquation hz'
   obtain ⟨hc1, hc2⟩ := TemporalGauge.compact_edges le_rfl hR hs hw hR' hs' hw'
@@ -181,15 +191,14 @@ public theorem smooth_pair
 
 end Yamabe.Localization.Seam.Patch.SobolevRegularity
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! # Sobolev interface for patching -/
 
 public section
 
-set_option autoImplicit false
 
 namespace Yamabe.Localization.Seam.Patch
 
@@ -220,7 +229,8 @@ theorem smooth_pair
     {B : FramedBundle X Tor3 SpinGaugeGroup} {B' : FramedBundle X' Tor3 SpinGaugeGroup}
     {q : Equation X} {q' : Equation X'}
     [Fact (B.bundle.Regular ⊤)] [Fact (B'.bundle.Regular ⊤)]
-    {z : ConfigurationSpace B.bundle (gaugeOrder + 1)} {z' : ConfigurationSpace B'.bundle (gaugeOrder + 1)}
+    {z : ConfigurationSpace B.bundle (gaugeOrder + 1)} {z' : ConfigurationSpace B'.bundle
+      (gaugeOrder + 1)}
     {tx : Bool} {φ θ : TorusAngles} {h ρ : ℝ} {u v : TangentialTrace}
     (hR : Collar.CollarCompatible t B q)
     (hs : t.side = .neg) (hw : 1 / 8 < t.width) (hc : t.Covers)
@@ -232,13 +242,15 @@ theorem smooth_pair
     (hz' : monopoleMap B'.bundle q' gaugeOrder z' = 0)
     (he : BoundaryConditions tx φ θ h u v ρ t B (configuration z) t' B' (configuration z')) :
     (∃ g : SobolevGaugeGroup B.bundle (gaugeOrder + 2), (∀ y, g (t.centralSlice y) = 1) ∧
-      B.bundle.SmoothConfig ⊤ (configuration ((configurationAction B.bundle (gaugeOrder + 1)).act g z))) ∧
+      B.bundle.SmoothConfig ⊤ (configuration ((configurationAction B.bundle (gaugeOrder
+        + 1)).act g z))) ∧
     (∃ g : SobolevGaugeGroup B'.bundle (gaugeOrder + 2), (∀ y, g (t'.centralSlice y) = 1) ∧
-      B'.bundle.SmoothConfig ⊤ (configuration ((configurationAction B'.bundle (gaugeOrder + 1)).act g z'))) :=
+      B'.bundle.SmoothConfig ⊤ (configuration ((configurationAction B'.bundle (gaugeOrder
+        + 1)).act g z'))) :=
   SobolevRegularity.smooth_pair hR hs hw hc hR' hs' hw' hc' hm hm' hz hz' he
 
 end Yamabe.Localization.Seam.Patch
 
 end
 
-end OAI
+end ExoticFourSphere

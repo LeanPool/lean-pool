@@ -11,8 +11,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Degree.FamilyContinuity
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Tactic.Linarith
 
-namespace OAI
-
 /-!
 # Families and links
 
@@ -20,7 +18,7 @@ Families reparameterize and satisfy locality in the parameter.
 Construct the equivalence relation on valid data given by smooth links.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -240,9 +238,11 @@ private theorem germs_sound
 
 omit [CompleteSpace X] in
 private theorem germs_family
-    (h : OrientedFamilyAt a b (fun q => (d q).f) (fun q => (d q).isolatedSet) (fun q => (d q).orientation) p)
+    (h : OrientedFamilyAt a b (fun q => (d q).f) (fun q => (d q).isolatedSet) (fun q =>
+      (d q).orientation) p)
     (he : d =ᶠ[𝓝 p] e) :
-    OrientedFamilyAt a b (fun q => (e q).f) (fun q => (e q).isolatedSet) (fun q => (e q).orientation) p := by
+    OrientedFamilyAt a b (fun q => (e q).f) (fun q => (e q).isolatedSet) (fun q =>
+      (e q).orientation) p := by
   have hep := he.self_of_nhds
   refine ⟨⟨?_, ?_, ?_⟩, h.aGood, h.bGood, ?_, ?_⟩
   · rw [← hep]; exact h.toIsolatedLocus
@@ -250,7 +250,8 @@ private theorem germs_family
     intro x hx
     filter_upwards [germs_joint he x, h.isol_joint x hx] with z hz hi
     rwa [← hz]
-  · exact h.upper.congr (he.mono fun _ hq => congrArg (fun r => a.orbitProjection '' r.isolatedSet) hq)
+  · exact h.upper.congr (he.mono fun _ hq => congrArg (fun r => a.orbitProjection ''
+    r.isolatedSet) hq)
   · rw [← hep]; exact h.equiv
   · rw [← hep]
     intro x hx
@@ -291,7 +292,8 @@ variable {d e : ℝ → DegreeData a Y} {t : ℝ}
 
 private abbrev SmoothAtParameter (b : SmoothRepresentation G Y) (d : ℝ → DegreeData a Y)
     (t : ℝ) : Prop :=
-  (∀ᶠ s in 𝓝 t, OrientedFamilyAt a b (fun u => (d u).f) (fun u => (d u).isolatedSet) (fun u => (d u).orientation) s) ∧
+  (∀ᶠ s in 𝓝 t, OrientedFamilyAt a b (fun u => (d u).f) (fun u => (d u).isolatedSet) (fun u =>
+    (d u).orientation) s) ∧
     ∀ x ∈ (d t).isolatedSet, ∀ᶠ z in 𝓝 (t,x),
       ContDiffAt ℝ ∞ (fun w : ℝ × X => (d w.1).f w.2) z
 
@@ -437,7 +439,8 @@ variable [T2Space a.OrbitSpace]
 
 omit [LieGroup G] [NormedSpace ℝ Y] [CompleteSpace X] [CompleteSpace Y] in
 theorem isolatedLocus_closed_T2 (h : IsolatedLocus a f K) : IsClosed K := by
-  have he : a.orbitProjection ⁻¹' (a.orbitProjection '' K) = K := Set.ext fun _ => isolatedLocus_q_image h
+  have he : a.orbitProjection ⁻¹' (a.orbitProjection '' K) = K := Set.ext fun _ =>
+    isolatedLocus_q_image h
   exact he ▸ h.compact.isClosed.preimage a.continuous_q
 
 omit [LieGroup G] [NormedSpace ℝ Y] [CompleteSpace X] [CompleteSpace Y] in
@@ -486,4 +489,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

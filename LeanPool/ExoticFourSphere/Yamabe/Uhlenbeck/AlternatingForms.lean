@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Forms
 import Mathlib.Tactic.FinCases
 
-namespace OAI
+/-!
+# Uhlenbeck: Alternating Forms
+-/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Uhlenbeck.Estimates.DiracClosure
@@ -38,4 +42,4 @@ end Yamabe.Uhlenbeck.Estimates.DiracClosure
 
 end
 
-end OAI
+end ExoticFourSphere

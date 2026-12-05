@@ -16,9 +16,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalCharts
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.ScalarWedge
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframeWedgePoint
 
-namespace OAI
+/-!
+# Surgery: Calibration Pullback
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public noncomputable section
 namespace Yamabe.Surgery
 open Manifolds Filter Topology
@@ -46,7 +49,8 @@ lemma pullFamily_signed (f : X → Y) (w : P → Y → SignedCalibration F) (s :
   pull_signed ..
 
 lemma forgetSign_pullFamily (f : X → Y) (w : P → Y → SignedCalibration F) (p : P) (x : X) :
-    (pullFamily f w p x).forgetSign = CalibrationClass.pullFamily f (fun p y => (w p y).forgetSign) p x := rfl
+    (pullFamily f w p x).forgetSign = CalibrationClass.pullFamily f (fun p y =>
+      (w p y).forgetSign) p x := rfl
 
 end SignedCalibration
 
@@ -108,9 +112,9 @@ end CalibrationClass
 end Yamabe.Surgery
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Pullback along smooth maps
@@ -120,7 +124,6 @@ fixed spatial map. These preserve regularity even on singular loci.
 For local diffeomorphisms pullback also reflects regularity.
 -/
 
-set_option autoImplicit false
 public noncomputable section
 namespace Yamabe.Surgery
 open Manifolds Filter Topology
@@ -163,10 +166,12 @@ variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {n : ℕ} {a : P 
     SmoothFormFamilyAt (fun p => pullForm (g p) (a p)) p x := by
   let k : P × X → P × Y := fun z => (z.1, g z.1 z.2)
   have hk : SmoothAt ⊤ k (p, x) := smoothAt_fst.prodMk hg
-  have hb : (((tangentBundle Y).pull (fun z : P × X => g z.1 z.2)).alternatingTensors 1 n).SmoothSectionWithin ⊤
+  have hb : (((tangentBundle Y).pull (fun z : P × X => g z.1 z.2)).alternatingTensors 1
+    n).SmoothSectionWithin ⊤
       (fun z => a z.1 (g z.1 z.2)) Set.univ (p, x) :=
     Bundle.smoothSectionWithin_alternatingTensors_one_iff.mpr (ha.fr.comp_of_eq hk rfl)
-  have hc := Bundle.SmoothSectionWithin.alternatingTensors_pull (hg.smoothSectionAt_diff_right (m := ⊤) le_top) hb
+  have hc := Bundle.SmoothSectionWithin.alternatingTensors_pull (hg.smoothSectionAt_diff_right
+    (m := ⊤) le_top) hb
   exact fr_iff.mp (Bundle.smoothSectionWithin_alternatingTensors_one_iff.mp hc)
 
 lemma pullFamily (ha : SmoothFormFamilyAt a p (k x)) (hk : SmoothAt ⊤ k x) :
@@ -181,13 +186,15 @@ variable {w : P → Y → SignedCalibration F} {e f : P → Form Y ℂ 1} {a : P
 private lemma dr_pullFamily_aux {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {n : ℕ} {b : P → Form Y V n}
     (hb : SmoothFormFamilyAt b p (k x)) (hk : SmoothAt ⊤ k x) :
-    exteriorDerivative (Manifolds.pullForm k (b p)) x = (exteriorDerivative (b p) (k x)).pull (diff k x) :=
+    exteriorDerivative (Manifolds.pullForm k (b p)) x = (exteriorDerivative (b p) (k x)).pull
+      (diff k x) :=
   exteriorDerivative_pullForm (f := k) (hb.slice.of_le le_top) (hk.of_le le_top)
 
 private lemma weightedTorsion_pullFamily (he : SmoothFormFamilyAt e p (k x))
     (hf : SmoothFormFamilyAt f p (k x))
     (a : Form Y ℝ 1) (l : Alternating F ℝ 1) (hk : SmoothAt ⊤ k x) :
-    weightedTorsion (Manifolds.pullForm k (e p)) (Manifolds.pullForm k (f p)) (Manifolds.pullForm k a) (l.pull (diff k x)) x =
+    weightedTorsion (Manifolds.pullForm k (e p)) (Manifolds.pullForm k (f p))
+      (Manifolds.pullForm k a) (l.pull (diff k x)) x =
       (weightedTorsion (e p) (f p) a l (k x)).pull (diff k x) := by
   let b := fun p y => e p y ⋏ᵢ f p y
   have hβ : (fun x => Manifolds.pullForm k (e p) x ⋏ᵢ Manifolds.pullForm k (f p) x) =
@@ -200,7 +207,8 @@ private lemma weightedTorsion_pullFamily (he : SmoothFormFamilyAt e p (k x))
   rfl
 
 private lemma LocalFrame.law_pullFamily (h : LocalFrame w e f a p (k x)) (hk : SmoothAt ⊤ k x) :
-    FrameIdentities (pullFamily k w p) (Manifolds.pullForm k (e p)) (Manifolds.pullForm k (f p)) (Manifolds.pullForm k (a p)) x := by
+    FrameIdentities (pullFamily k w p) (Manifolds.pullForm k (e p)) (Manifolds.pullForm k (f p))
+      (Manifolds.pullForm k (a p)) x := by
   refine ⟨h.law.weight_pos, ?_, ?_, ?_⟩
   · let b := fun y => Real.log (w p y).weight
     have hb : SmoothAt ⊤ b (k x) :=
@@ -222,7 +230,8 @@ lemma LocalFrame.pull (h : LocalFrame w e f a p (g p x))
       (fun p => Manifolds.pullForm (g p) (a p)) p x := by
   have ht : SmoothAt ⊤ (fun z : P × X => (z.1, g z.1 z.2)) (p, x) :=
     smoothAt_fst.prodMk hg
-  refine ⟨h.smoothWeight.comp_of_eq ht rfl, h.smoothFirst.pull hg, h.smoothSecond.pull hg, h.smoothConnection.pull hg, ?_⟩
+  refine ⟨h.smoothWeight.comp_of_eq ht rfl, h.smoothFirst.pull hg, h.smoothSecond.pull hg,
+    h.smoothConnection.pull hg, ?_⟩
   filter_upwards [ht.continuousAt.eventually h.eventually, hg.eventually] with ⟨t, y⟩ hs hy
   exact hs.law_pullFamily (hy.comp (f := Prod.mk t) (smoothAt_const.prodMk smoothAt_id))
 
@@ -251,7 +260,8 @@ lemma regular_pullFamily_iff (hk : LocalDiffeomorphismAt ⊤ k x) :
   have h' : RegularAt (pullFamily k w) p (j (k x)) := hj.eq.symm ▸ h
   apply (h'.pullFamily hj.inv_smoothAt).congr
   filter_upwards [continuous_snd.continuousAt.eventually hj.symm.eventually] with z hz
-  rw [← pullFamily_comp hz.inv_smoothAt hz.smoothAt, pullFamily_congr (f := k ∘ j) (f' := id) hz.left, pullFamily_id]
+  rw [← pullFamily_comp hz.inv_smoothAt hz.smoothAt, pullFamily_congr (f := k ∘ j) (f' :=
+    id) hz.left, pullFamily_id]
 
 end SignedCalibration
 
@@ -264,7 +274,8 @@ lemma RegularAt.pull (h : RegularAt w p (g p x))
   obtain ⟨v, hv, he⟩ := h
   have ht : SmoothAt ⊤ (fun z : P × X => (z.1, g z.1 z.2)) (p, x) := smoothAt_fst.prodMk hg
   exact ⟨_, hv.pull hg,
-    (ht.continuousAt.eventually he).mono fun z => congrArg (CalibrationClass.pull (diff (g z.1) z.2))⟩
+    (ht.continuousAt.eventually he).mono fun z => congrArg (CalibrationClass.pull (diff (g z.1)
+      z.2))⟩
 
 lemma RegularAt.pullFamily (h : RegularAt w p (k x)) (hk : SmoothAt ⊤ k x) : RegularAt
     (pullFamily k w) p x :=
@@ -278,11 +289,12 @@ lemma regular_pullFamily_iff (hk : LocalDiffeomorphismAt ⊤ k x) :
   have h' : RegularAt (pullFamily k w) p (j (k x)) := hj.eq.symm ▸ h
   apply (h'.pullFamily hj.inv_smoothAt).congr
   filter_upwards [continuous_snd.continuousAt.eventually hj.symm.eventually] with z hz
-  rw [← pullFamily_comp hz.inv_smoothAt hz.smoothAt, pullFamily_congr (f := k ∘ j) (f' := id) hz.left, pullFamily_id]
+  rw [← pullFamily_comp hz.inv_smoothAt hz.smoothAt, pullFamily_congr (f := k ∘ j) (f' :=
+    id) hz.left, pullFamily_id]
 
 end CalibrationClass
 end Yamabe.Surgery
 
 end
 
-end OAI
+end ExoticFourSphere

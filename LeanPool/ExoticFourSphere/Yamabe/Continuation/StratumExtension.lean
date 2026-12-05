@@ -10,8 +10,6 @@ public import Mathlib.Topology.Metrizable.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.AlexanderSpanier
 public import Mathlib.Topology.Homotopy.LocallyContractible
 
-namespace OAI
-
 /-!
 # Stabilization of a stratified space
 
@@ -19,6 +17,8 @@ The regular part of each stratum has a dimension and, when its virtual
 dimension is nonnegative, an orientation. Adding parameters shifts the
 dimensions and gives an inclusion into the enlarged space.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -88,17 +88,19 @@ structure InductionData where
   admissible : StratifiedSpace grading → Prop
   stabilize (s : StratifiedSpace grading) (hs : admissible s) (k : ℕ)
       (K : Set s.X) (hk : ∀ x ∈ K, s.stratumIndex x = k) (hc : IsCompact K) :
-    ∃ (t : StratifiedSpace grading) (_ : admissible t) (m : Stabilization s t), ∀ x ∈ K, t.regular (m.i x)
+    ∃ (t : StratifiedSpace grading) (_ : admissible t) (m : Stabilization s t), ∀ x ∈ K,
+      t.regular (m.i x)
   lift (s : StratifiedSpace grading) (hs : admissible s) (k : ℕ) (hk : k ≠ 0) (hg : 0 ≤ grading k) :
     ∃ (C : Type) (_ : TopologicalSpace C) (f : s.regularStratum k → C),
       MetrizableSpace C ∧ StronglyLocallyContractibleSpace C ∧
       (cochainComplex C).Vanishes (grading k) ∧ Continuous f ∧
       ∀ L : Set C, IsCompact L →
-      ∃ (t : StratifiedSpace grading) (_ : admissible t) (m : Stabilization s t) (g : L → t.regularStratum k),
+      ∃ (t : StratifiedSpace grading) (_ : admissible t) (m : Stabilization s t) (g : L →
+        t.regularStratum k),
         Continuous g ∧ ∀ x : s.regularStratum k, ∀ h, g ⟨f x, h⟩ = m.inc k x
 
 end Yamabe.Continuation.StratumInduction
 
 end
 
-end OAI
+end ExoticFourSphere

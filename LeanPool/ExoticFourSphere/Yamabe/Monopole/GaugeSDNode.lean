@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeAlgebra
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinSD
 
-namespace OAI
+/-!
+# Monopole: Gauge SD Node
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -28,7 +32,9 @@ def node (i : Node) : DualityComponents GaugeAlgebra →L[ℝ] DualityComponents
 
 @[simp] theorem node_node (i j : Node) (x : DualityComponents GaugeAlgebra) :
     node i (node j x) = if i = j then node i x else 0 :=
-  DualityComponents.ext (fun a => by rw [node_apply, node_apply, GaugeAlgebra.node_node]; split <;> rfl)
+  DualityComponents.ext (fun a => by
+    rw [node_apply, node_apply, GaugeAlgebra.node_node]
+    split <;> rfl)
 
 theorem sum_node (x : DualityComponents GaugeAlgebra) : ∑ i, node i x = x :=
   DualityComponents.ext (fun a => by simp only [sum_apply, node_apply, GaugeAlgebra.sum_node])
@@ -54,4 +60,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

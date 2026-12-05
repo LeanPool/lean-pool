@@ -17,8 +17,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.LeviCivita
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.CovariantExterior
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 
-namespace OAI
-
 /-!
 # Intrinsic expressions for the anti-self-dual block
 
@@ -29,7 +27,8 @@ is that the coframe is parallel and the Levi-Civita connection is
 torsion-free.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public section
 namespace Yamabe.AntiSelfDual
 open OperatorIdentities
@@ -69,10 +68,12 @@ variable {θ : Solder X E4} {r : K →G SO4} {ρ : K →G (W ≃L[ℝ] W)}
 local notation "L" => θ.metric.leviCivitaWithin s
 local notation "Ξ" => ContinuousLinearMap.inverse (θ x)
 local notation "Da" =>
-  Bundle.covariantDerivativeWithin (Bundle.hom (tangentBundle X) (P.push ρ)) (VectorConnection.hom L (Connection.push ρ A)) a s x
+  Bundle.covariantDerivativeWithin (Bundle.hom (tangentBundle X) (P.push ρ))
+    (VectorConnection.hom L (Connection.push ρ A)) a s x
 local notation "aE" => fun y => a y ∘L ContinuousLinearMap.inverse (θ y)
 local notation "DaE" =>
-  Bundle.covariantDerivativeWithin (P.push (sourceRepresentation r ρ)) (Connection.push (sourceRepresentation r ρ) A) (aE) s x
+  Bundle.covariantDerivativeWithin (P.push (sourceRepresentation r ρ)) (Connection.push
+    (sourceRepresentation r ρ) A) (aE) s x
 
 include hx hs hP hθ hlc ha
 
@@ -86,7 +87,8 @@ private theorem cov_frame (z : F) :
   unfold sourceRepresentation
   rw [Connection.push_arrowGL]
   change ((P.push (SO4.gl.comp r)).hom (P.push ρ)).covariantDerivativeWithin _ (aE) s x z = _
-  rw [Bundle.covariantDerivativeWithin_comp hx hs hr ht (hP.push ρ).self ha (he.clm_inverse hi) _ L _,
+  rw [Bundle.covariantDerivativeWithin_comp hx hs hr ht (hP.push ρ).self ha (he.clm_inverse hi)
+    _ L _,
     Bundle.covariantDerivativeWithin_inverse hx hs ht hr he hi]
   unfold Dirac.LeviCivitaCompatibleWithin at hlc
   rw [hlc]
@@ -94,7 +96,8 @@ private theorem cov_frame (z : F) :
 
 private theorem alt_frame :
     (∑ i, atom (E4.basis i) (DaE (Ξ (E4.basis i)))) =
-      Alternating.pull Ξ ((P.push ρ).covariantExteriorWithin (Connection.push ρ A) (fun y => Alternating.of1 (a y)) s x) := by
+      Alternating.pull Ξ ((P.push ρ).covariantExteriorWithin (Connection.push ρ A) (fun y =>
+        Alternating.of1 (a y)) s x) := by
   -- Need torsion freeness for the metric induced by θ.
   let : OrthogonalAction K E4 := ⟨SO4.gl.comp r, orth r⟩
   have hg : θ.metric.SmoothMetricWithin 1 s x :=
@@ -102,7 +105,8 @@ private theorem alt_frame :
   ext v
   refine (sum_atom (DaE ∘L Ξ) v).trans ?_
   change DaE (Ξ (v 0)) (v 1) - DaE (Ξ (v 1)) (v 0) =
-    (P.push ρ).covariantExteriorWithin (Connection.push ρ A) (fun y => Alternating.of1 (a y)) s x (Ξ ∘ v)
+    (P.push ρ).covariantExteriorWithin (Connection.push ρ A) (fun y =>
+      Alternating.of1 (a y)) s x (Ξ ∘ v)
   have hv : Ξ ∘ v = ![Ξ (v 0), Ξ (v 1)] := by
     ext i; fin_cases i <;> rfl
   rw [hv, Bundle.covariantExteriorWithin_of1_apply _ _ hx hs _ L,
@@ -113,7 +117,8 @@ private theorem alt_frame :
 theorem operatorWithin_fst :
     (Dirac.operatorWithin symbol θ (sourceRepresentation r ρ) P A (aE) s x).1 =
       DualityComponents.plus (Alternating.pull (θ x).inverse
-        ((P.push ρ).covariantExteriorWithin (Connection.push ρ A) (fun y => Alternating.of1 (a y)) s x)) := by
+        ((P.push ρ).covariantExteriorWithin (Connection.push ρ A) (fun y =>
+          Alternating.of1 (a y)) s x)) := by
   rw [Dirac.operatorWithin_apply E4.basis, Prod.fst_sum,
     ← alt_frame hx hs hP hθ hlc ha, map_sum]
   exact Finset.sum_congr rfl fun _ _ => plus_atom _ _
@@ -121,4 +126,4 @@ theorem operatorWithin_fst :
 end Yamabe.AntiSelfDual
 
 end
-end OAI
+end ExoticFourSphere

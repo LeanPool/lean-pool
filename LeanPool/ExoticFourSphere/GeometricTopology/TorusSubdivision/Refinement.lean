@@ -10,15 +10,16 @@ public import LeanPool.ExoticFourSphere.GeometricTopology.TorusSubdivision.Inter
 
 /-! The attaching region, perforated bands and plug templates used in one refinement. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 namespace GeometricTopology.TorusSubdivision
 
-open Function Set Topology TopologicalSpace Metric Filter _root_.OAI.GeometricTopology.Shrinking InvarianceOfDomain
+open Function Set Topology TopologicalSpace Metric Filter
+  _root_.ExoticFourSphere.GeometricTopology.Shrinking
+  InvarianceOfDomain
 open scoped TorusSubdivision InvarianceOfDomain.Point OnePoint
-set_option autoImplicit false
 noncomputable section
 
 /-- Resource in the actor sphere; the hitch is a framed *attaching* region with thickness.
@@ -68,7 +69,8 @@ structure PlugTemplate (p : DisjointTori ι) (i : ι) where
   open_all : IsOpen (chart '' rimᶜ)
   contains_torus : (p.charts i).solidImage ×ˢ interval.closedInterval ⊆ chart '' shape
   inside_solid : chart '' shape ⊆ interior solid ×ˢ univ
-  boundary_control : (((p.charts i).boundaryImage ×ˢ interval.openInterval) ∩ frontier (chart '' shape)).Nonempty
+  boundary_control : (((p.charts i).boundaryImage ×ˢ interval.openInterval) ∩ frontier (chart ''
+    shape)).Nonempty
   height_control (j : ι) : (Prod.snd '' (((p.charts j).solidImage ×ˢ (univ : Set ℝ)) ∩
     ((chart '' shape) \ ((p.charts i).solidImage ×ˢ interval.closedInterval)))).Finite
 
@@ -81,19 +83,23 @@ structure InteriorBall (p : AttachingRegion) where
 one-sided-collared skin sits in the available space. Carries incubators along its attaching zones
 higher up. -/
 structure PerforatedBand (H : AttachingRegion) {p : HeightInterval} (r : RadiusProfile p)
-    (f : AttachingRegion → Prop) (T : HeightInterval) (u : T.closedInterval ⊆ p.closedInterval) where
+    (f : AttachingRegion → Prop) (T : HeightInterval) (u : T.closedInterval ⊆ p.closedInterval)
+      where
   Index : Type
   [fin : Finite Index]
   tori : DisjointTori Index
   patch : Set CompactifiedSpace
   identification : CompactGraph (tori.drilledTorus ×ˢ T.closedInterval) patch
   patch_subset : patch ⊆ H.carrier
-  outer_boundary (x : SquareBoundary) (y : SquareBoundary) (s) (h : s ∈ T.closedInterval) : identification.rel ((circlePoint x, y), s) (H.attachingMap (x, r.disk y (u h)))
-  frontier_subset : patch \ interior H.carrier ⊆ {a | ∃ (x y : SquareBoundary) (s : ℝ) (h : s ∈ T.closedInterval), a = H.attachingMap (x, r.disk y (u h))}
+  outer_boundary (x : SquareBoundary) (y : SquareBoundary) (s) (h : s ∈ T.closedInterval)
+    : identification.rel ((circlePoint x, y), s) (H.attachingMap (x, r.disk y (u h)))
+  frontier_subset : patch \ interior H.carrier ⊆ {a | ∃ (x y : SquareBoundary) (s : ℝ) (h
+    : s ∈ T.closedInterval), a = H.attachingMap (x, r.disk y (u h))}
   child (i : Index) : AttachingRegion
   refinable (i : Index) : f (child i)
   profile (i : Index) : RadiusProfile T
-  child_boundary (i : Index) (x y : SquareBoundary) (s) (h : s ∈ T.closedInterval) : identification.rel ((tori.charts i).e (circlePoint x, y), s)
+  child_boundary (i : Index) (x y : SquareBoundary) (s) (h : s ∈ T.closedInterval)
+    : identification.rel ((tori.charts i).e (circlePoint x, y), s)
     ((child i).attachingMap (x, (profile i).disk y h))
   childBall (i : Index) : InteriorBall H
   child_subset (i) : (child i).carrier ⊆ interior ((childBall i).carrier)
@@ -109,13 +115,18 @@ variable (f : AttachingRegion → Prop)
 structure BandRefinement (f : AttachingRegion → Prop) (H : AttachingRegion) (p : HeightInterval)
     (r : RadiusProfile p) (k : IntervalSubdivision p) (δ : ℝ) where
   band (i : k.intervals) : PerforatedBand H r f i.val (Subset.trans (by
-    exact subset_iUnion₂ (s := fun (p : HeightInterval) (_ : p ∈ k.intervals) => p.closedInterval) i.val i.prop) k.intervals_subset)
+    exact subset_iUnion₂ (s := fun (p : HeightInterval) (_ : p ∈ k.intervals) =>
+      p.closedInterval) i.val i.prop) k.intervals_subset)
   patches_disjoint : Pairwise (fun (i j : k.intervals) => Disjoint (band i).patch (band j).patch)
-  patches_avoid_children (i j : k.intervals) (h : i ≠ j) : ∀ n : (band i).Index, Disjoint (((band i).child n).carrier) (band j).patch
-  balls_disjoint : Pairwise (fun i j : Σ y : k.intervals, (band y).Index => Disjoint ((band i.1).childBall i.2).carrier
+  patches_avoid_children (i j : k.intervals) (h : i ≠ j) : ∀ n : (band i).Index,
+    Disjoint (((band i).child n).carrier) (band j).patch
+  balls_disjoint : Pairwise (fun i j : Σ y : k.intervals, (band y).Index =>
+    Disjoint ((band i.1).childBall i.2).carrier
     ((band j.1).childBall j.2).carrier)
-  small_balls (i : k.intervals) (v : (band i).Index) : HasSmallImage δ id ((band i).childBall v).carrier
-  small_tori (i : k.intervals) (v : (band i).Index) : HasSmallImage δ id ((band i).tori.charts v).solidImage
+  small_balls (i : k.intervals) (v : (band i).Index) : HasSmallImage δ id ((band i).childBall
+    v).carrier
+  small_tori (i : k.intervals) (v : (band i).Index) : HasSmallImage δ id ((band i).tori.charts
+    v).solidImage
 
 /-- The finite obligation: no shape recognition assumptions on skyscrapers. -/
 def Refinable : Prop := ∀ H, f H → ∀ p r k, ∀ δ >0, Nonempty (BandRefinement f H p r k δ)
@@ -125,4 +136,4 @@ end GeometricTopology.TorusSubdivision
 
 end
 
-end OAI
+end ExoticFourSphere

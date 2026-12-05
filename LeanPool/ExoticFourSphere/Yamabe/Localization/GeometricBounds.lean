@@ -9,13 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Localization.HybridGeometry
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerValidDef
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Christoffel
 
-namespace OAI
-
 /-!
 # Smoothness and bounds of base geometry
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 
 open Set Filter Topology
@@ -39,7 +38,8 @@ structure RegularAt (b : HybridGeometry X) (o : Orientation X) (x : X) : Prop wh
 def Regular (b : HybridGeometry X) (o : Orientation X) : Prop :=
   ∀ x, RegularAt b o x
 
-structure RegularFamilyAt (o : Orientation X) (b : P → HybridGeometry X) (p : P) (x : X) : Prop where
+structure RegularFamilyAt (o : Orientation X) (b : P → HybridGeometry X) (p : P) (x : X)
+  : Prop where
   g : ((tangentBundle X).pull (@Prod.snd P X)).SmoothFiberMetricAt ⊤ (fun z => (b z.1).g z.2) (p, x)
   σ : SmoothAt ⊤ (fun z : P × X => (b z.1).σ z.2) (p, x)
   almostKahler : 0 < (b p).σ x →
@@ -98,4 +98,4 @@ end Yamabe.Localization
 
 end
 
-end OAI
+end ExoticFourSphere

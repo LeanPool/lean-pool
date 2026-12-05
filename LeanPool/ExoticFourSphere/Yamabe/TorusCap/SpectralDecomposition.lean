@@ -9,13 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.SpectralAnalysis.Referen
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.SpectralAnalysis.Gradient
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.SpectralAnalysis.Energy
 
-namespace OAI
-
 /-!
 # Slice spectra (implementation overview)
 
 The spectral projection identities are collected in
-`OAI.Yamabe.TorusCap.FullTrace.Identities`.
+`ExoticFourSphere.Yamabe.TorusCap.FullTrace.Identities`.
 
 ### Two spectral decompositions
 
@@ -91,4 +89,6 @@ To control center dependence outside the soft part at r:
   component zero). Sum blockwise energy bounds by Parseval.
 -/
 
-end OAI
+namespace ExoticFourSphere
+
+end ExoticFourSphere

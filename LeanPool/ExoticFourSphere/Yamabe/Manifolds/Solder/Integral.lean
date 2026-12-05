@@ -18,9 +18,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Orientation.IntegralLinearity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.Frame
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Regularity
 
-namespace OAI
-
 /-! Integrating top forms in a solder field. -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -79,4 +79,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

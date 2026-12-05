@@ -7,11 +7,9 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.LocalFrames
 
-namespace OAI
-
-set_option autoImplicit false
-
 /-! Two-chart principal bundles from a transition function. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -38,4 +36,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

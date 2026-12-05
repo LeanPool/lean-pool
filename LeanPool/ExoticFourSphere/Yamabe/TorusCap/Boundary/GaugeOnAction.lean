@@ -8,9 +8,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.GaugeOnData
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryGauge.Action
 
-namespace OAI
+/-!
+# Boundary: Gauge On Action
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 public section
 noncomputable section
@@ -28,4 +31,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

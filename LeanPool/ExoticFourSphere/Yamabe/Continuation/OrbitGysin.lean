@@ -18,13 +18,13 @@ import LeanPool.ExoticFourSphere.Yamabe.Continuation.LoopCohomology
 import Mathlib.Topology.Covering.Quotient
 import Mathlib.Analysis.Normed.Module.Connected
 
-namespace OAI
-
 /-!
 # Gysin argument for the almost-free orbit quotient
 
-Proof behind `OAI.Yamabe.Continuation.OrbitVanishing`.
+Proof behind `ExoticFourSphere.Yamabe.Continuation.OrbitVanishing`.
 -/
+
+namespace ExoticFourSphere
 
 open Set Function Topology Filter TopologicalSpace
 open Yamabe.Cohomology.AlexanderSpanier
@@ -171,7 +171,8 @@ theorem local_global (bd : Bounded M) (n : ℤ) (van : ∀ i ≤ n, g.Vanishes i
     ∃ b, M.HasDegree (n-1) b ∧ M.d b = a := by
   obtain ⟨b,hb⟩ := g.canGlue_of_van_below bd n (fun i hi => van i hi.le)
       univ isOpen_univ a ha (fun x _ => van n le_rfl x a ha (da ▸ g.refl))
-  exact ⟨M.p _ b, M.hasDegree_p .., g.ext (fun x => g.homogeneous_correction ha (hb x (mem_univ _)))⟩
+  exact ⟨M.p _ b, M.hasDegree_p .., g.ext (fun x => g.homogeneous_correction ha (hb x (mem_univ
+    _)))⟩
 
 end Germs
 
@@ -342,7 +343,8 @@ section Lift
 theorem lift {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     [MetrizableSpace X] (i : C(Y,X)) (hi : IsClosedEmbedding i)
     (a : cochainComplex X) (b : cochainComplex Y)
-    (ha : ∀ y, GermEq (i y) ((cochainComplex X).d a) 0) (hb : cochainComplex.pull i a = (cochainComplex Y).d b) :
+    (ha : ∀ y, GermEq (i y) ((cochainComplex X).d a) 0) (hb : cochainComplex.pull i a
+      = (cochainComplex Y).d b) :
     ∃ c, (∀ y, GermEq (i y) ((cochainComplex X).d c) a) ∧ cochainComplex.pull i c = b := by
   obtain ⟨c,h₁,h₂,-⟩ := cochainComplex.extend_d hi hb.symm
     (fun y => notMem_supp.mpr (ha y)) isOpen_univ (by simp)
@@ -461,7 +463,8 @@ theorem transfer {X Y D : Type} [TopologicalSpace X] [TopologicalSpace Y]
     [MetrizableSpace Y] [Group D] [Finite D] [MulAction D X] [ContinuousConstSMul D X]
     (p : C(X,Y)) (h : IsQuotientCoveringMap p D)
     (triv : ∀ (g : D) (a : cochainComplex X), (cochainComplex X).d a = 0 →
-      (cochainComplex X).cl (cochainComplex.pull ⟨_, continuous_const_smul g⟩ a) = (cochainComplex X).cl a) :
+      (cochainComplex X).cl (cochainComplex.pull ⟨_, continuous_const_smul g⟩ a)
+        = (cochainComplex X).cl a) :
     (cochainComplex.pullbackHom p).QuasiIso := by
   let := Fintype.ofFinite D
   let s (g : D) : C(X,X) := ⟨_, continuous_const_smul g⟩
@@ -476,7 +479,8 @@ theorem transfer {X Y D : Type} [TopologicalSpace X] [TopologicalSpace Y]
     simp only [t, map_smul, map_sum, ← cochainComplex.pull_comp, e]
     congr 1
     exact Equiv.sum_comp (Equiv.mulRight g) (fun i => cochainComplex.pull (s i) a)
-  have dt (a) : (cochainComplex X).d (t a) = t ((cochainComplex X).d a) := by simp [t, cochainComplex.d_pull]
+  have dt (a) : (cochainComplex X).d (t a) = t ((cochainComplex X).d a) := by simp [t,
+    cochainComplex.d_pull]
   intro n
   constructor
   · rw [RationalComplex.Hom.injective_iff]
@@ -511,7 +515,8 @@ theorem family {Y X : Type} [TopologicalSpace Y] [MetrizableSpace Y]
     (hf : Continuous fun z : G × Y => f z.2 z.1)
     (a : cochainComplex X) (y : Y) (ha : ∀ g, GermEq (f y g) ((cochainComplex X).d a) 0) :
     ∀ᶠ z in 𝓝 y,
-      (cochainComplex G).cl (cochainComplex.pull (f z) a) = (cochainComplex G).cl (cochainComplex.pull (f y) a) := by
+      (cochainComplex G).cl (cochainComplex.pull (f z) a) = (cochainComplex G).cl
+        (cochainComplex.pull (f y) a) := by
   let F : C(G×Y,X) := ⟨_, hf⟩
   let K : C(G×Y,X) := ⟨fun z => f y z.1, (f y).continuous.comp continuous_fst⟩
   let b := cochainComplex.pull F a - cochainComplex.pull K a
@@ -522,7 +527,8 @@ theorem family {Y X : Type} [TopologicalSpace Y] [MetrizableSpace Y]
     have e : GermEq (F (i y g)) ((cochainComplex X).d a) 0 := ha g
     have e' : GermEq (K (i y g)) ((cochainComplex X).d a) 0 := ha g
     simpa [b, cochainComplex.d_pull] using e.pull.sub e'.pull
-  have ib (z) : cochainComplex.pull (i z) b = cochainComplex.pull (f z) a - cochainComplex.pull (f y) a := by
+  have ib (z) : cochainComplex.pull (i z) b = cochainComplex.pull (f z) a - cochainComplex.pull
+    (f y) a := by
     dsimp only [b]
     rw [map_sub, ← cochainComplex.pull_comp, ← cochainComplex.pull_comp]
     rfl
@@ -591,12 +597,14 @@ theorem orbit_iso (hp : AlmostFreeQuotient G p) (b : B) (x : E) (hx : p x = b) :
 omit [MetrizableSpace E] in
 theorem orbit_eq (hp : AlmostFreeQuotient G p) (b : B) (x y : E) (hx : p x = b) (hy : p y = b)
     (u : (cochainComplex (p ⁻¹' {b})).H) :
-    (cochainComplex.pullbackHom (hp.orbitMap b x hx)).onCohomology u = (cochainComplex.pullbackHom (hp.orbitMap b y hy)).onCohomology u := by
+    (cochainComplex.pullbackHom (hp.orbitMap b x hx)).onCohomology u
+      = (cochainComplex.pullbackHom (hp.orbitMap b y hy)).onCohomology u := by
   obtain ⟨g,hg⟩ := (hp.rel _ _).mp (hx.trans hy.symm)
   have e : (hp.orbitMap b y hy).comp (right g) = hp.orbitMap b x hx :=
     ContinuousMap.ext fun z => Subtype.ext ((mul_smul z g y).trans (congrArg (z • ·) hg))
   obtain ⟨a, da, rfl⟩ := (cochainComplex _).cl_surjective u
-  rw [← e, RationalComplex.Hom.h_cl _ da, RationalComplex.Hom.h_cl _ da, cochainComplex.pullHom_apply, cochainComplex.pull_comp]
+  rw [← e, RationalComplex.Hom.h_cl _ da, RationalComplex.Hom.h_cl _ da,
+    cochainComplex.pullHom_apply, cochainComplex.pull_comp]
   exact right_cl _ _ (by rw [cochainComplex.d_pull, da, map_zero])
 
 end AlmostFreeQuotient
@@ -647,7 +655,8 @@ theorem line_point : CyclicGenerator (cochainComplex Unit) 0 1 where
   span _ := ⟨_,(H.eq_smul_point_of_subsingleton () _).symm⟩
 
 theorem line_point_shift (k : ℤ) :
-    CyclicGenerator ((cochainComplex Unit).shift k) k (((cochainComplex Unit).shift k).cl (1 : cochainComplex Unit)) := by
+    CyclicGenerator ((cochainComplex Unit).shift k) k (((cochainComplex Unit).shift k).cl (1
+      : cochainComplex Unit)) := by
   let f := (cochainComplex Unit).unshift k
   have e : f (((cochainComplex Unit).shift k).cl (1 : cochainComplex Unit)) = 1 :=
     ((cochainComplex Unit).unshift_cl k cochainComplex.d_one).trans cochainComplex.cl_one
@@ -732,16 +741,19 @@ lemma pmul {a : cochainComplex X} (ha : (cochainComplex X).HasDegree k a) (b : c
   simpa [ha.eq] using cochainComplex.p_p_mul k (n-k) a b
 
 def cupHom (f : C(X,Y)) (hk : Even k)
-    (z : (cochainComplex.pullbackHom f).cone) (hz : (cochainComplex.pullbackHom f).cone.HasDegree k z)
+    (z : (cochainComplex.pullbackHom f).cone) (hz : (cochainComplex.pullbackHom
+      f).cone.HasDegree k z)
     (dz : (cochainComplex.pullbackHom f).cone.d z = 0) :
     ((cochainComplex Y).shift k).Hom (cochainComplex.pullbackHom f).cone where
   f :=
-    { toFun := fun a => (z.1 * (show (cochainComplex Y).carrier from a), z.2 * cochainComplex.pull f a)
+    { toFun := fun a => (z.1 * (show (cochainComplex Y).carrier from a), z.2
+      * cochainComplex.pull f a)
       map_add' := by
         intro (a : cochainComplex Y) b
         apply Prod.ext
         · exact mul_add z.1 a b
-        · change z.2 * cochainComplex.pull f ((show (cochainComplex Y).carrier from a)+(show (cochainComplex Y).carrier from b)) = _ + (_ : cochainComplex X)
+        · change z.2 * cochainComplex.pull f ((show (cochainComplex Y).carrier from a)+(show
+          (cochainComplex Y).carrier from b)) = _ + (_ : cochainComplex X)
           rw [map_add, mul_add]
       map_smul' := by
         intro r (a : cochainComplex Y)
@@ -753,17 +765,21 @@ def cupHom (f : C(X,Y)) (hk : Even k)
     obtain ⟨h₁,h₂⟩ := ((cochainComplex.pullbackHom f).cone_hasDegree k z).mp hz
     apply Prod.ext
     · exact pmul h₁ a n
-    · change (cochainComplex X).p (n-1) (z.2 * cochainComplex.pull f a) = z.2 * cochainComplex.pull f ((cochainComplex Y).p (n-k) a)
+    · change (cochainComplex X).p (n-1) (z.2 * cochainComplex.pull f a) = z.2
+      * cochainComplex.pull f ((cochainComplex Y).p (n-k) a)
       rw [pmul h₂, cochainComplex.p_pull, sub_sub_sub_cancel_right]
   d a := by
     obtain ⟨h₁,h₂⟩ := ((cochainComplex.pullbackHom f).cone_hasDegree k z).mp hz
     obtain ⟨d₁,d₂⟩ := ((cochainComplex.pullbackHom f).cone_cocycle z).mp dz
     apply Prod.ext
-    · change (cochainComplex Y).d (z.1 * (show (cochainComplex Y).carrier from a)) = z.1 * (cochainComplex Y).d a
+    · change (cochainComplex Y).d (z.1 * (show (cochainComplex Y).carrier from a)) = z.1
+      * (cochainComplex Y).d a
       rw [cochainComplex.d_mul, d₁, zero_mul, zero_add, h₁.σ_eq, hk.neg_one_zpow, one_smul]
-    · change cochainComplex.pull f (z.1 * (show (cochainComplex Y).carrier from a)) - (cochainComplex X).d (z.2 * cochainComplex.pull f a)
+    · change cochainComplex.pull f (z.1 * (show (cochainComplex Y).carrier from a)) -
+      (cochainComplex X).d (z.2 * cochainComplex.pull f a)
           = z.2 * cochainComplex.pull f ((cochainComplex Y).d a)
-      rw [cochainComplex.d_mul, d₂, cochainComplex.pullHom_apply, cochainComplex.d_pull, map_mul, h₂.σ_eq,
+      rw [cochainComplex.d_mul, d₂, cochainComplex.pullHom_apply, cochainComplex.d_pull,
+        map_mul, h₂.σ_eq,
         zpow_sub₀ (by decide : (-1:ℚ) ≠ 0), hk.neg_one_zpow,
         zpow_one, div_neg, one_div_one, neg_one_smul, neg_mul,
         ← sub_eq_add_neg, sub_sub_cancel]
@@ -789,11 +805,14 @@ def cup (p : C(X,Y)) (h : IsClosedMap p) (hk : Even k)
     change (cochainComplex.pullbackHom p).cone at z
     change cochainComplex Y at a
     apply Prod.ext
-    · exact map_mul (cochainComplex.pull (.const Unit y)) (z.1 : cochainComplex Y) (a : cochainComplex Y)
+    · exact map_mul (cochainComplex.pull (.const Unit y)) (z.1 : cochainComplex Y) (a
+      : cochainComplex Y)
     · let i := inc p y
-      have e : cochainComplex.pull i (cochainComplex.pull p a) = cochainComplex.pull (ptMap (p ⁻¹' {y})) (cochainComplex.pull (.const Unit y) a) :=
+      have e : cochainComplex.pull i (cochainComplex.pull p a) = cochainComplex.pull (ptMap (p
+        ⁻¹' {y})) (cochainComplex.pull (.const Unit y) a) :=
         (rel p h).comm y a
-      exact (map_mul (cochainComplex.pull i) (z.2 : cochainComplex X) (cochainComplex.pull p a)).trans (congrArg _ e)
+      exact (map_mul (cochainComplex.pull i) (z.2 : cochainComplex X) (cochainComplex.pull p
+        a)).trans (congrArg _ e)
 
 /-- It suffices to construct a Thom cocycle. -/
 theorem even_of_thom (p : C(X,Y)) (h : IsClosedMap p)
@@ -880,9 +899,11 @@ def act (G : Type) [Group G] [TopologicalSpace G]
 omit [MetrizableSpace G] [IsTopologicalGroup G] [PreconnectedSpace G] in
 lemma compare (b : B) (x : E) (hx : p x = b) (c : cochainComplex E)
     (dc : (over p hp.isClosedMap).g.Eq b ((cochainComplex E).d c) 0) :
-    (cochainComplex.pullbackHom (hp.orbitMap b x hx)).onCohomology ((cochainComplex (p ⁻¹' {b})).cl (cochainComplex.pull (inc p b) c)) =
+    (cochainComplex.pullbackHom (hp.orbitMap b x hx)).onCohomology ((cochainComplex (p ⁻¹'
+      {b})).cl (cochainComplex.pull (inc p b) c)) =
       (cochainComplex G).cl (cochainComplex.pull (act G x) c) := by
-  have h : (cochainComplex (p ⁻¹' {b})).d (cochainComplex.pull (inc p b) c) = 0 := (over p hp.isClosedMap).res_closed dc
+  have h : (cochainComplex (p ⁻¹' {b})).d (cochainComplex.pull (inc p b) c) = 0 :=
+    (over p hp.isClosedMap).res_closed dc
   rw [RationalComplex.Hom.h_cl _ h, cochainComplex.pullHom_apply,
     ← cochainComplex.pull_comp]
   rfl
@@ -891,8 +912,10 @@ lemma compare (b : B) (x : E) (hx : p x = b) (c : cochainComplex E)
 on G, extension at one fiber already realizes the classes nearby. -/
 lemma nearby {d : ℤ} {w : H G} {u : (b : B) → H (p ⁻¹' {b})}
     (hu : ∀ b, (cochainComplex (p ⁻¹' {b})).ClassHasDegree d (u b))
-    (eu : ∀ b x hx, (cochainComplex.pullbackHom (hp.orbitMap b x hx)).onCohomology (u b) = w) (b : B) :
-    ∃ c : cochainComplex E, (cochainComplex E).HasDegree d c ∧ (over p hp.isClosedMap).g.Eq b ((cochainComplex E).d c) 0 ∧
+    (eu : ∀ b x hx, (cochainComplex.pullbackHom (hp.orbitMap b x hx)).onCohomology (u b) = w) (b
+      : B) :
+    ∃ c : cochainComplex E, (cochainComplex E).HasDegree d c ∧ (over p hp.isClosedMap).g.Eq b
+      ((cochainComplex E).d c) 0 ∧
       ∀ᶠ y in 𝓝 b, (cochainComplex (p ⁻¹' {y})).cl (cochainComplex.pull (inc p y) c) = u y := by
   obtain ⟨c,hc,dc,vc⟩ := extend hp.isClosedMap b (hu b)
   have ev := hp.isClosedMap.eventually_nhds_fiber
@@ -912,7 +935,8 @@ lemma nearby {d : ℤ} {w : H G} {u : (b : B) → H (p ⁻¹' {b})}
 
 lemma realizable {d : ℤ} {w : H G} {u : (b : B) → H (p ⁻¹' {b})}
     (hu : ∀ b, (cochainComplex (p ⁻¹' {b})).ClassHasDegree d (u b))
-    (eu : ∀ b x hx, (cochainComplex.pullbackHom (hp.orbitMap b x hx)).onCohomology (u b) = w) (b : B) :
+    (eu : ∀ b x hx, (cochainComplex.pullbackHom (hp.orbitMap b x hx)).onCohomology (u b) = w) (b
+      : B) :
     let C := cone p hp.isClosedMap
     ∃ z, C.M.HasDegree (d+1) z ∧ C.g.Eq b (C.M.d z) 0 ∧
       ∀ᶠ y in 𝓝 b, (C.S y).cl (C.ρ y z) = (ptPull (p ⁻¹' {y})).send (u y) := by
@@ -1035,4 +1059,4 @@ end Yamabe.Continuation.RationalCohomology.Orbit
 
 end
 
-end OAI
+end ExoticFourSphere

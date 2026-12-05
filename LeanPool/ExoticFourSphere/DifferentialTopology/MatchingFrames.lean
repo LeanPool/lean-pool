@@ -10,14 +10,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.IsotopyExtension
 
 /-! Matching embedding germs along a compact subset with a prescribed normal framing. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -85,7 +84,8 @@ lemma ThickeningAt.relative_germ (a : ThickeningAt j f x) (p : RelativeChartCond
     obtain ⟨t, ⟨r, s⟩, rfl⟩ := u i
     exact congrArg Prod.snd ((congrArg g r.symm).trans s)
 
- filter_upwards[d.leftInverseNear, a.smoothAt.continuousAt.eventually e] with _ u r m using congrArg Prod.snd u.symm |>.trans (r m)
+ filter_upwards[d.leftInverseNear, a.smoothAt.continuousAt.eventually e] with _ u r m using
+   congrArg Prod.snd u.symm |>.trans (r m)
 
 section
 variable {J : ℝ×(X×E) → Y}
@@ -100,7 +100,8 @@ lemma ThickeningFamily.relative_germ {t : ℝ} (a : ThickeningFamily J f t x)
     (p : RelativeChartCondition f x P) :
     ∀ᶠv in 𝓝 (t,x,(0:E)), J (t,v.2)∈P→J v=J (t,v.2):=by
  have c : ContinuousAt (fun v : ℝ×(X×E) => (v.1, v.2.1)) (t, x, 0) := by fun_prop
- filter_upwards[c.eventually a.restrictsOnZero, (continuousAt_snd.fst).eventually a.thickening.agreesOnZero
+ filter_upwards[c.eventually a.restrictsOnZero, (continuousAt_snd.fst).eventually
+   a.thickening.agreesOnZero
     , continuousAt_snd.eventually (a.thickening.relative_germ p)] with v b d e m
  obtain ⟨s, y, r⟩ := v; obtain rfl := e m; exact b.trans d.symm
 
@@ -111,7 +112,8 @@ lemma cospan_orbit
     (e:∀x∈K,(fun v=>J (0,v)) =ᶠ[𝓝 (x,0)] j)
     (r:∀x∈K,(fun v=>J (1,v)) =ᶠ[𝓝 (x,0)] h):
     AmbientIsotopicOn j h (K ×ˢ {0}) U P := by
- have a (t : ℝ) (n : t ∈ timeInterval) := thickeningAt_diffeoOn (fun x s => (d t n x s).thickening) m
+ have a (t : ℝ) (n : t ∈ timeInterval) := thickeningAt_diffeoOn (fun x s =>
+   (d t n x s).thickening) m
  have b : AmbientIsotopicOn (fun v => J (0, v)) (fun v => J (1, v)) (K ×ˢ {0}) U P := by
     refine orbit_embeddingFamily_rel isPreconnected_Icc (fun t n => ⟨(a t n).embeddingOn,?_⟩)
            (fun t n => fixedGermCondition_open (fun z s => ((a t n).localDiffeoAt z s).same) ?_)
@@ -122,7 +124,8 @@ lemma cospan_orbit
     refine nhdsSet_mono ?_ u
     rintro _ ⟨⟨_, _⟩, ⟨i, rfl⟩, rfl⟩; exact ⟨_, i, (d t n _ i).thickening.apply_zero.symm⟩
 
- refine AmbientIsotopicOn.trans (AmbientIsotopicOn.congrNear ?_) (b.trans (AmbientIsotopicOn.congrNear ?_))
+ refine AmbientIsotopicOn.trans (AmbientIsotopicOn.congrNear ?_) (b.trans
+   (AmbientIsotopicOn.congrNear ?_))
  · apply eventually_nhdsSet_iff_forall.mpr
    rintro ⟨_, _⟩ ⟨s, rfl⟩; exact (e _ s).symm
  · apply eventually_nhdsSet_iff_forall.mpr
@@ -150,18 +153,24 @@ lemma relative_isotopy_of_frames
      exact SmoothAt.comp (show SmoothAt j ((t, x, (0 : E)).2.1, M (t, x) 0) by
          rw [map_zero]; exact (a x v).smoothAt) (by fun_prop)
    · intro x v
-     filter_upwards[(((continuousAt_const (x := (x, (0 : E))) (y := (0 : ℝ))).prodMk continuousAt_fst)).eventually (l x v)] with _ e
+     filter_upwards[(((continuousAt_const (x := (x, (0 : E))) (y := (0
+       : ℝ))).prodMk continuousAt_fst)).eventually (l x v)] with _ e
      rw[e]; rfl
    intro x v
-   filter_upwards[(((continuousAt_const (x := (x, (0 : E))) (y := (1 : ℝ))).prodMk continuousAt_fst)).eventually (r x v)] with _ e
+   filter_upwards[(((continuousAt_const (x := (x, (0 : E))) (y := (1
+     : ℝ))).prodMk continuousAt_fst)).eventually (r x v)] with _ e
    rw[e]; rfl
  refine T.trans (cospan_orbit (J := interpolateMaps n h) k m u p ?_ ?_ ?_)
  · intro t _ x i
-   have c : ThickeningAt n f x := (a _ i).tilt ((b _ i).frameTransition_smoothAt (a _ i)) ((b _ i).invert (a _ i))
-   refine ⟨((a _ i).combine c (b _ i) ((a _ i).frameTransition_changeNormalFrame _) (SmoothAt.const _ t)).1,?_,?_⟩
-   · exact mix_at ((SmoothAt.snd (t, x, 0)).thenComp c.smoothAt) ((SmoothAt.snd _).thenComp (b _ i).smoothAt)
+   have c : ThickeningAt n f x := (a _ i).tilt ((b _ i).frameTransition_smoothAt (a _ i)) ((b _
+     i).invert (a _ i))
+   refine ⟨((a _ i).combine c (b _ i) ((a _ i).frameTransition_changeNormalFrame _)
+     (SmoothAt.const _ t)).1,?_,?_⟩
+   · exact mix_at ((SmoothAt.snd (t, x, 0)).thenComp c.smoothAt) ((SmoothAt.snd _).thenComp (b _
+     i).smoothAt)
         (c.apply_zero.trans (b _ i).apply_zero.symm) (SmoothAt.fst _)
-   filter_upwards[(continuousAt_snd (p := (t, x))).eventually (c.agreesOnZero.and (b _ i).agreesOnZero)]
+   filter_upwards[(continuousAt_snd (p := (t, x))).eventually (c.agreesOnZero.and (b _
+     i).agreesOnZero)]
        with _ e
    rw[interpolateMaps, e.1, e.2, interpolatePoints_same]
  · exact fun _ _ => Filter.Eventually.of_forall (fun _ => interpolateMaps_zero ..)
@@ -180,4 +189,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

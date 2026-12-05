@@ -8,9 +8,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.Dirac.Operator
 public import LeanPool.ExoticFourSphere.Yamabe.Elliptic.SobolevOperatorDef
 
-namespace OAI
-
 /-! Sobolev realizations of Dirac operators. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -46,4 +46,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

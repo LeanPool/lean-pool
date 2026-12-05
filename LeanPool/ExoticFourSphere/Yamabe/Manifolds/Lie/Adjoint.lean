@@ -8,14 +8,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Exponential
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.GeneralLinear
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothWithin.PartialDerivative
 
-namespace OAI
-
 /-!
 # Adjoint representation
 
 The smooth adjoint action (`Lie.Ad`) and the infinitesimal Lie bracket
-(`Lie.ad`). See also `OAI.Yamabe.Manifolds.Lie.Bracket`.
+(`Lie.ad`). See also `ExoticFourSphere.Yamabe.Manifolds.Lie.Bracket`.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -39,7 +39,8 @@ theorem SmoothGroupHom.smoothAt_dLie {X : Type*} [TopologicalSpace X] [Space X] 
     apply SmoothAt.comp (g := fun z : X × G ↦ p z.1 z.2)
       (f := fun z : X × Lie G ↦ (z.1, exp G z.2))
     · simpa only [exp_zero]
-    · exact SmoothWithin.prodMk smooth_fst.smoothWithin (SmoothWithin.lie_exp _ smooth_snd.smoothWithin)
+    · exact SmoothWithin.prodMk smooth_fst.smoothWithin (SmoothWithin.lie_exp _
+      smooth_snd.smoothWithin)
   have h' : SmoothAt n (fun z : X × Lie G ↦ log H (p z.1 (exp G z.2))) (x, 0) :=
     SmoothWithin.lie_log h (by simp)
   exact (h'.fderiv_right hm).comp (f := fun y ↦ (y, 0)) (smooth_id.prodMk smooth_const).smoothAt
@@ -73,7 +74,8 @@ def Ad : G →G (Lie G ≃L[ℝ] Lie G) where
     rfl
   smooth' g := by
     apply smoothWithin_cle_iff.mpr
-    exact SmoothGroupHom.smoothAt_dLie SmoothGroupHom.conj ((smooth_fst.gmul smooth_snd).gmul smooth_fst.ginv).smoothAt le_top
+    exact SmoothGroupHom.smoothAt_dLie SmoothGroupHom.conj ((smooth_fst.gmul smooth_snd).gmul
+      smooth_fst.ginv).smoothAt le_top
 
 theorem exp_Ad (g : G) (x : Lie G) :
     exp G (Ad G g x) = g * exp G x * g⁻¹ :=
@@ -111,4 +113,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -12,11 +12,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Bundle
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 
-namespace OAI
-
 /-!
 # Regularity of families
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -26,7 +26,6 @@ namespace Yamabe.Manifolds
 open Filter Set Topology
 open scoped Yamabe.NormedInstances
 
-set_option autoImplicit false
 
 variable {X : Type*} [TopologicalSpace X] [Space X]
   {E : Type*} [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -58,7 +57,8 @@ lemma MetricFamilyWithin.comp (h : MetricFamilyWithin n g s (φ q) x) (hφ : Smo
   have hs : SmoothWithin n (fun z => (φ z.1, z.2)) (Prod.snd ⁻¹' s) (q,x) :=
     (SmoothAt.comp_smoothWithin (f := Prod.fst) hφ smoothWithin_fst).prodMk smoothWithin_snd
   have hm : MapsTo (fun z => (φ z.1, z.2)) (Prod.snd ⁻¹' s) (Prod.snd ⁻¹' s) := fun _ => id
-  have hh := Bundle.SmoothFiberMetricWithin.comp (f := (fun z : U × X => (φ z.1, z.2))) (y := (q,x)) h hs hm
+  have hh := Bundle.SmoothFiberMetricWithin.comp (f := (fun z : U × X => (φ z.1, z.2))) (y :=
+    (q,x)) h hs hm
   exact hh
 
 -- preserve alias across SmoothFiberMetricWithin combinators
@@ -81,7 +81,8 @@ section Vector
 variable [NormedSpace ℝ V] {P : VectorBundle X V} {θ : T → Solder X V}
 
 lemma RegularFamilyWithin.smoothSectionWithin (h : RegularFamilyWithin P n θ s p x) :
-    (((tangentBundle X).hom P).pull Prod.snd).SmoothSectionWithin n (fun z => θ z.1 z.2) (Prod.snd ⁻¹' s) (p,x) := h.1
+    (((tangentBundle X).hom P).pull Prod.snd).SmoothSectionWithin n (fun z =>
+      θ z.1 z.2) (Prod.snd ⁻¹' s) (p,x) := h.1
 
 lemma RegularFamilyWithin.regularWithin (h : RegularFamilyWithin P n θ s p x) :
     (θ p).RegularWithin P n s x := by
@@ -95,7 +96,8 @@ lemma RegularFamilyWithin.const {θ : Solder X V} (h : θ.RegularWithin P n s x)
     RegularFamilyWithin P n (fun _ => θ) s p x := by
   have hs : SmoothWithin n Prod.snd (Prod.snd ⁻¹' s) (p,x) := smoothWithin_snd
   have hm : MapsTo (@Prod.snd T X) (Prod.snd ⁻¹' s) s := fun _ => id
-  have h' := Bundle.SmoothSectionWithin.pull (p := (@Prod.snd T X)) (y := (p,x)) h.smoothSectionWithin hs hm
+  have h' := Bundle.SmoothSectionWithin.pull (p := (@Prod.snd T X)) (y :=
+    (p,x)) h.smoothSectionWithin hs hm
   refine ⟨h', ?_⟩
   exact (hs.insert_self.continuousWithinAt.tendsto_nhdsWithin (hm.insert _)).eventually h.2
 
@@ -104,7 +106,8 @@ lemma RegularFamilyWithin.comp (h : RegularFamilyWithin P n θ s (φ q) x) (hφ 
   have hs : SmoothWithin n (fun z => (φ z.1, z.2)) (Prod.snd ⁻¹' s) (q,x) :=
     (SmoothAt.comp_smoothWithin (f := Prod.fst) hφ smoothWithin_fst).prodMk smoothWithin_snd
   have hm : MapsTo (fun z => (φ z.1, z.2)) (Prod.snd ⁻¹' s) (Prod.snd ⁻¹' s) := fun _ => id
-  have h' := Bundle.SmoothSectionWithin.pull (p := (fun z : U × X => (φ z.1, z.2))) (y := (q,x)) h.smoothSectionWithin hs hm
+  have h' := Bundle.SmoothSectionWithin.pull (p := (fun z : U × X => (φ z.1, z.2))) (y :=
+    (q,x)) h.smoothSectionWithin hs hm
   refine ⟨h', ?_⟩
   exact (hs.insert_self.continuousWithinAt.tendsto_nhdsWithin (hm.insert _)).eventually h.2
 
@@ -118,7 +121,8 @@ lemma RegularFamilyWithin.mono (h : RegularFamilyWithin P n θ s p x) {r : Set X
     h.2.filter_mono (nhdsWithin_mono _ (insert_subset_insert (preimage_mono hrs)))⟩
 
 lemma regularFamilyWithin_of_invertible [CompleteSpace E]
-    (h : (((tangentBundle X).hom P).pull Prod.snd).SmoothSectionWithin n (fun z => θ z.1 z.2) (Prod.snd ⁻¹' s) (p,x))
+    (h : (((tangentBundle X).hom P).pull Prod.snd).SmoothSectionWithin n (fun z =>
+      θ z.1 z.2) (Prod.snd ⁻¹' s) (p, x))
     (hi : (θ p x).IsInvertible) :
     RegularFamilyWithin P n θ s p x := by
   rw [← Bundle.hom_pull] at h
@@ -143,7 +147,7 @@ variable {Y : Type*} [TopologicalSpace Y] [Space Y]
 
 lemma RegularFamilyWithin.pullWithin {θ : T → Solder Y V} (h : RegularFamilyWithin Q n θ t p (f x))
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
-    (hf : SmoothWithin (n+1) f s x) (hm : ∀ᶠ y in 𝓝[s] x, f y ∈ t)
+    (hf : SmoothWithin (n +1) f s x) (hm : ∀ᶠ y in 𝓝[s] x, f y ∈ t)
     (hi : (diffWithin f s x).IsInvertible) :
     RegularFamilyWithin (Q.pull f) n (fun q => (θ q).pullWithin f s) s p x := by
   refine regularFamilyWithin_of_invertible ?_ (h.regularWithin.isInvertible.comp hi)
@@ -155,16 +159,18 @@ lemma RegularFamilyWithin.pullWithin {θ : T → Solder Y V} (h : RegularFamilyW
   have hmF : ∀ᶠ z in 𝓝[Prod.snd ⁻¹' s] (p,x), F' z ∈ Prod.snd ⁻¹' t :=
     (hπ.continuousWithinAt.tendsto_nhdsWithin mp).eventually hm
   have hv := Bundle.SmoothSectionWithin.pull' (p := F') (y := (p,x)) h.smoothSectionWithin hsF hmF
-  have hd := (hf.smoothSectionWithin_diffWithin le_rfl hx hs).pull (p := Prod.snd) (y := (p,x)) hπ mp
+  have hd := (hf.smoothSectionWithin_diffWithin le_rfl hx hs).pull (p := Prod.snd) (y :=
+    (p,x)) hπ mp
   rw [← Bundle.hom_pull, ← Bundle.hom_pull] at hv
   rw [← Bundle.hom_pull] at hd
   have hh := hv.clm_comp hd
   exact hh
 
 lemma RegularFamilyAt.pull {θ : T → Solder Y V} (h : RegularFamilyAt Q n θ p (f x))
-    (hf : SmoothAt (n+1) f x) (hi : (diff f x).IsInvertible) :
+    (hf : SmoothAt (n +1) f x) (hi : (diff f x).IsInvertible) :
     RegularFamilyAt (Q.pull f) n (fun q => (θ q).pull f) p x :=
-  RegularFamilyWithin.pullWithin h (mem_univ _) uniqueDiffOnLeaves_univ hf (.of_forall fun _ => mem_univ _) hi
+  RegularFamilyWithin.pullWithin h (mem_univ _) uniqueDiffOnLeaves_univ hf (.of_forall fun _ =>
+    mem_univ _) hi
 
 end Pull
 
@@ -179,14 +185,16 @@ lemma RegularFamilyWithin.metric [FiniteDimensional ℝ E]
     Riemannian.MetricFamilyWithin n (fun p => (θ p).metric) s p x := by
   have hv := h.smoothSectionWithin
   rw [← Bundle.hom_pull] at hv
-  exact (OrthogonalAction.smoothFiberMetric (P.pull (@Prod.snd T X)) V).smoothFiberMetricWithin.pull hv h.regularWithin.isInvertible.injective
+  exact (OrthogonalAction.smoothFiberMetric (P.pull (@Prod.snd T X))
+    V).smoothFiberMetricWithin.pull hv h.regularWithin.isInvertible.injective
 
 lemma RegularFamilyWithin.metric_one [FiniteDimensional ℝ E]
     (h : RegularFamilyWithin 1 n θ s p x) :
     Riemannian.MetricFamilyWithin n (fun p => (θ p).metric) s p x := by
   have hv := h.smoothSectionWithin
   rw [← Bundle.hom_pull] at hv
-  exact (Bundle.smoothFiberMetricWithin_const (.std V)).pull hv h.regularWithin.isInvertible.injective
+  exact (Bundle.smoothFiberMetricWithin_const (.std V)).pull hv
+    h.regularWithin.isInvertible.injective
 
 lemma solderFamilyWithin_one :
     (1 : Bundle X G).SolderFamilyWithin n θ s p x ↔ RegularFamilyWithin 1 n θ s p x := by
@@ -212,4 +220,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

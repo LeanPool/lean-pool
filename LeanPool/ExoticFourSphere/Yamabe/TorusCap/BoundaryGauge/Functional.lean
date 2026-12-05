@@ -10,11 +10,11 @@ public import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Analysis.Normed.Module.Complemented
 
-namespace OAI
-
 /-!
 # Functional analytic steps for boundary action and slice
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -40,7 +40,7 @@ theorem split {A : E →L[ℝ] F} (h : Surjective A) :
 /-- Surjectivity persists under compact perturbation provided the kernel
 of the new operator sits inside the kernel of the old one. -/
 theorem surjective_perturb {A B : E →L[ℝ] F} (h : Surjective A)
-    (hc : IsCompactOperator ⇑(A-B)) (hk : ∀ x, B x = 0 → A x = 0) :
+    (hc : IsCompactOperator ⇑(A - B)) (hk : ∀ x, B x = 0 → A x = 0) :
     Surjective B := by
   obtain ⟨s, hs⟩ := split h
   let T := (A-B) ∘L s
@@ -82,4 +82,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

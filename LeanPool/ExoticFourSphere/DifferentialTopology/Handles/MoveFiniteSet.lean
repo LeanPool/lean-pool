@@ -7,15 +7,14 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.ReplaceDisks
 
-namespace OAI
+/-! Point moving for finite sets in dimension ≥2. Finite families of ports. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Point moving for finite sets in dimension ≥2. Finite families of ports. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -35,7 +34,8 @@ theorem ambientIsotopy_finite {X : Type}[TopologicalSpace X][SmoothRetract X]
    have hxp : e (f i) ∈ U\(g '' r) := ⟨w.mapsTo_support (a t), fun ⟨_, z, v⟩ =>
         j (c t (u z) (e.injective (v.symm.trans (q _ z).symm)) ▸ z)⟩
    have hyp : g i ∈ U\(g '' r) := ⟨b t, fun ⟨_, z, v⟩ => j (m (u z) t v ▸ z)⟩
-   obtain ⟨v, r1, h⟩ := isAmbientIsotopyEnd_point (L.countable.countablyParametrized.isPathConnected_complement (t := 0) k (by omega) o
+   obtain ⟨v, r1, h⟩ := isAmbientIsotopyEnd_point
+     (L.countable.countablyParametrized.isPathConnected_complement (t := 0) k (by omega) o
        ⟨⟨_, a t⟩, p⟩).isConnected.isPreconnected
        ((o.sdiff L.isClosed).mem_nhdsSet.mpr Subset.rfl) hxp hyp
 
@@ -61,7 +61,8 @@ lemma exists_pairwiseDisjoint_point_neighborhoods {X : Type}
    [MetricSpace X]
    {s : Set I} (k : s.Finite) {z : I → X} (i : InjOn z s) :
    ∃ U : I → Set X, (∀ j ∈ s, U j ∈ 𝓝 (z j)) ∧ s.PairwiseDisjoint U := by
- refine ⟨fun j => {x|∀ l ∈ s, l ≠ j → dist x (z j)<dist x (z l)}, fun j m => (eventually_all_finite k).mpr ?_,
+ refine ⟨fun j => {x|∀ l ∈ s, l ≠ j → dist x (z j)<dist x (z l)}, fun j m =>
+   (eventually_all_finite k).mpr ?_,
    fun _ _ _ _ n =>?_⟩
  · intro l p
    by_cases w : l ≠ j
@@ -77,10 +78,12 @@ lemma exists_pairwiseDisjoint_point_neighborhoods {X : Type}
 
 lemma exists_handleSites_with_small_radii {s : Set I} (k : s.Finite) {z : I → ℂ} (i : InjOn z s)
     (m : MapsTo z s (ball 0 1)) :
-  ∀ᶠr in 𝓝 (0:ℝ),∀b:I→ScaledDisk,(∀j∈s,(b j).center=z j∧(b j).radius≤r)→∃C:HandleSites,C.sites=b '' s:=by
+  ∀ᶠr in 𝓝 (0:ℝ),∀b:I→ScaledDisk,(∀j∈s,(b j).center=z j∧(b j).radius≤r)→∃C:HandleSites,C.sites=b
+    '' s:=by
  obtain ⟨U, o, v⟩ := exists_pairwiseDisjoint_point_neighborhoods k i
  have h:∀ᶠr in 𝓝 (0:ℝ),∀j∈s,∀p:ScaledDisk,p.center=z j→p.radius≤r→p.doubleDisk⊆U j∩ball 0 1:=
-    (eventually_all_finite k).mpr fun j a => ScaledDisk.exists_radius_doubleDisk_subset (inter_mem (o _ a) (isOpen_ball.mem_nhds (m a)))
+    (eventually_all_finite k).mpr fun j a => ScaledDisk.exists_radius_doubleDisk_subset
+      (inter_mem (o _ a) (isOpen_ball.mem_nhds (m a)))
  filter_upwards [h] with r a b y
  have q (l) (t : l ∈ s) := a l t _ (y l t).1 (y l t).2
  refine ⟨⟨_, k.image _,?_,?_⟩, rfl⟩
@@ -94,7 +97,8 @@ lemma exists_handleSites_indexed_by {s : Set I} (k : s.Finite) [Nonempty I] :
    ∃ C : HandleSites,∃ p : ScaledDisk → I, BijOn p C.sites s := by
  have T : (ball (0 : ℂ) 1).Infinite := by
    intro d
-   obtain ⟨_, a, b⟩ := CountablyParametrized.point d.countable.countablyParametrized (m := 2) (t := 0)
+   obtain ⟨_, a, b⟩ := CountablyParametrized.point d.countable.countablyParametrized (m := 2) (t
+     := 0)
       (fun _ => by simp[localDim_eq_finrank, Complex.finrank_real_complex]) (by decide)
       (isOpen_ball (x := (0 : ℂ)) (ε := 1)) ⟨_, mem_ball_self one_pos⟩
    exact b a
@@ -110,7 +114,8 @@ lemma exists_handleSites_indexed_by {s : Set I} (k : s.Finite) [Nonempty I] :
     exact congrArg Subtype.val (inj (y.injective (Subtype.ext e)))
 
  obtain ⟨r,a,t⟩:=((show ∀ᶠr in 𝓝[>] (0:ℝ),0<r from self_mem_nhdsWithin).and
-    (nhdsWithin_le_nhds (exists_handleSites_with_small_radii k n (fun _ u => m _ u ▸ (y _).property)))).exists
+    (nhdsWithin_le_nhds (exists_handleSites_with_small_radii k n (fun _ u =>
+      m _ u ▸ (y _).property)))).exists
  let f (x : I) : ScaledDisk := ⟨z x, r, a⟩
  obtain ⟨C, b⟩ := t f (fun _ _ => ⟨rfl, le_rfl⟩)
  have g : BijOn f s C.sites := by
@@ -124,4 +129,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

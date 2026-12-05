@@ -7,7 +7,11 @@ module
 
 public import LeanPool.ExoticFourSphere.GeometricTopology.EmbeddedArc.Collar
 
-namespace OAI
+/-!
+# Ball Pair: Faces
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -16,7 +20,6 @@ namespace GeometricTopology
 open Set Function Topology TopologicalSpace Metric
 open scoped unitInterval
 
-set_option autoImplicit false
 -- Keep Hausdorff hypotheses on the brick API even when not needed in the implication.
 noncomputable section
 
@@ -55,12 +58,15 @@ omit [T2Space X] in
 theorem point (a : X) : BallPair 0 ({a} : Set X) ∅ := by
   let Z := CoordinateSpace 0
   have i : IsCompact (closedUnitBall (CoordinateSpace 0)) := isCompact_closedBall ..
-  let p := CompactGraph.ofInjection (f := fun _ : CoordinateSpace 0 => a) i continuous_const.continuousOn
-    (show (fun _ => a) '' closedUnitBall (CoordinateSpace 0) = {a} from Set.Nonempty.image_const (by simp [closedUnitBall]) a)
+  let p := CompactGraph.ofInjection (f := fun _ : CoordinateSpace 0 =>
+    a) i continuous_const.continuousOn
+    (show (fun _ => a) '' closedUnitBall (CoordinateSpace 0) = {a} from Set.Nonempty.image_const
+      (by simp [closedUnitBall]) a)
     (fun _ _ _ _ _ => Subsingleton.elim ..)
   refine ⟨empty_subset _, p, fun x y _ => iff_of_false (fun h => ?_) (notMem_empty _)⟩
   rw [show x = 0 from Subsingleton.elim ..] at h
-  exact zero_ne_one ((norm_zero (E := CoordinateSpace 0)).symm.trans (mem_sphere_zero_iff_norm.mp h))
+  exact zero_ne_one ((norm_zero (E := CoordinateSpace 0)).symm.trans
+    (mem_sphere_zero_iff_norm.mp h))
 
 omit [T2Space X] [T2Space Y] in
 theorem layer (a : BallPair n U A) (b : Y) : BallPair n (U ×ˢ {b}) (A ×ˢ {b}) := by
@@ -77,7 +83,8 @@ def prodSingleton (q : IsCompact U) (y : Y) : CompactGraph U (U ×ˢ {y}) :=
 omit [T2Space X] [T2Space Y] in
 theorem ontoLayer_pass (q : IsCompact U) (y : Y) :
     (prodSingleton q y).Matches A (A ×ˢ {y}) := by
-  rintro x z h; obtain ⟨-, rfl⟩ := CompactGraph.ofInjection_iff.mp (show (prodSingleton q y).rel _ _ from h); simp
+  rintro x z h; obtain ⟨-, rfl⟩ := CompactGraph.ofInjection_iff.mp (show (prodSingleton q y).rel
+    _ _ from h); simp
 
 end CompactGraph
 
@@ -153,7 +160,8 @@ include p in
 theorem align [T2Space Z] {u v : Z} (q : EmbeddedArc S u v) :
     ∃ r : CompactGraph U (A ×ˢ S), r.Enlarges (CompactGraph.prodSingleton p.face.compact u) ∧
       r.Matches C ((A ×ˢ {v}) ∪ (E ×ˢ S)) ∧ r.Matches E (E ×ˢ {u}) :=
-  p.chooseFace (prism p.face q) (CompactGraph.prodSingleton p.face.compact u) (CompactGraph.ontoLayer_pass ..)
+  p.chooseFace (prism p.face q) (CompactGraph.prodSingleton p.face.compact u)
+    (CompactGraph.ontoLayer_pass ..)
 
 omit [T2Space X] in
 theorem opposite {A C C' U U' E : Set X}
@@ -189,12 +197,14 @@ theorem glue (q : BallFace n U' A C' E) (s : U ∩ U' = A) :
   have join := L.agrees_compare N A0 Lr Nr (subset_of_eq s) (subset_of_eq K)
   have c : C ∩ C' = E := by
     ext x; constructor
-    · rintro ⟨a, b⟩; rw [← p.seam]; exact ⟨(subset_of_eq s) ⟨p.swap_faces.face_sub a, q.swap_faces.face_sub b⟩, a⟩
+    · rintro ⟨a, b⟩; rw [← p.seam]; exact ⟨(subset_of_eq s) ⟨p.swap_faces.face_sub a,
+      q.swap_faces.face_sub b⟩, a⟩
     exact fun i => ⟨p.other.1 i, q.other.1 i⟩
   refine ⟨?_, p.other, q.other, c⟩
   let G := (L.glueUnion N join).cast rfl (show A ×ˢ V ∪ A ×ˢ V' = A ×ˢ VV from
     (prod_union ..).symm.trans (by rw [W]))
-  apply (p.face.prod z.intervalPair).copy (union_subset_union p.swap_faces.face_sub q.swap_faces.face_sub)
+  apply (p.face.prod z.intervalPair).copy (union_subset_union p.swap_faces.face_sub
+    q.swap_faces.face_sub)
     G.symm (G.matchesSymm ?_)
   let K := (A ×ˢ {(1 : ℝ)}) ∪ E ×ˢ V
   let H := (A ×ˢ {(-1 : ℝ)}) ∪ E ×ˢ V'
@@ -226,4 +236,4 @@ end GeometricTopology
 
 end
 
-end OAI
+end ExoticFourSphere

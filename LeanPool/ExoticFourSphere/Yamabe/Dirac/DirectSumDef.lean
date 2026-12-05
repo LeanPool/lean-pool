@@ -9,15 +9,14 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.Represen
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Basic
 public import Mathlib.Analysis.Normed.Operator.Prod
 
-namespace OAI
-
 /-! # Direct sums of Dirac representations -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 noncomputable section
 
-set_option autoImplicit false
 open scoped Yamabe.NormedInstances
 
 namespace Yamabe.Dirac
@@ -33,6 +32,7 @@ variable {K : Type} [Group K] [TopologicalSpace K] [Space K]
   [NormedAddCommGroup T₂] [NormedSpace ℝ T₂] [FiniteDimensional ℝ T₂]
   {r : K →G (E ≃L[ℝ] E)}
 
+/-- Sum sym defined by `prodMapL ℝ S₁ T₁ S₂ T₂ ∘L σ₁.prod σ₂`. -/
 def sumSym (σ₁ : E →L[ℝ] S₁ →L[ℝ] T₁) (σ₂ : E →L[ℝ] S₂ →L[ℝ] T₂) :
     E →L[ℝ] S₁ × S₂ →L[ℝ] T₁ × T₂ :=
   prodMapL ℝ S₁ T₁ S₂ T₂ ∘L σ₁.prod σ₂
@@ -53,7 +53,8 @@ variable
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ S₁] [FiniteDimensional ℝ T₁] [FiniteDimensional
     ℝ S₂] [FiniteDimensional ℝ T₂] in
-theorem EquivariantSymbol.prod (h : EquivariantSymbol r ρ₁ τ₁ σ₁) (k : EquivariantSymbol r ρ₂ τ₂ σ₂) :
+theorem EquivariantSymbol.prod (h : EquivariantSymbol r ρ₁ τ₁ σ₁) (k
+  : EquivariantSymbol r ρ₂ τ₂ σ₂) :
     EquivariantSymbol r (ρ₁.prodGL ρ₂) (τ₁.prodGL τ₂) (sumSym σ₁ σ₂) where
   orth := h.orth
   equiv a e u := Prod.ext (h.equiv a e u.1) (k.equiv a e u.2)
@@ -141,4 +142,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

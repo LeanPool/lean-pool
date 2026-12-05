@@ -17,14 +17,14 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Tube.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionExistence
 
-namespace OAI
-
 /-!
 Charge invariance and relative formulas. We integrate both
 transgression identities and use Stokes. Then charge can be
 computed with any connection, so in particular it is invariant under
 bundle isomorphisms.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -69,25 +69,32 @@ theorem intF_chernWeil_boundary (hd : Module.finrank ℝ E = 4) (he : Module.fin
     (hB : B.Regular ⊤) (h0 : B.SmoothConnection 2 A₀) (h1 : B.SmoothConnection 2 A₁) (i) :
     o.integralForm univ (chernWeil B A₁ i) - o.integralForm univ (chernWeil B A₀ i) =
       t.side.boundarySign * p.integralForm univ
-        (chernSimons (B.pull t.centralSlice) (Connection.pull t.centralSlice A₀) (Connection.pull t.centralSlice A₁) i) := by
+        (chernSimons (B.pull t.centralSlice) (Connection.pull t.centralSlice A₀)
+          (Connection.pull t.centralSlice A₁) i) := by
   rw [intF_chernWeil_sub hd ho hB h0 h1,
-    chernSimons_pull (ht.smooth_centralSlice.of_le le_top) hB (h0.of_le one_le_two) (h1.of_le one_le_two)]
+    chernSimons_pull (ht.smooth_centralSlice.of_le le_top) hB (h0.of_le one_le_two) (h1.of_le
+      one_le_two)]
   exact t.stokes hd he ho ht hc hpos (smoothSection_chernSimons hB h0 h1 i) (.of_compactSpace _)
 
 variable [Boundaryless X]
 
 theorem intF_chernSimons_triangle (hd : Module.finrank ℝ E = 3) (ho : o.Regular)
-    (hB : B.Regular ⊤) (h0 : B.SmoothConnection 1 A₀) (h1 : B.SmoothConnection 1 A₁) (h2 : B.SmoothConnection 1 A₂) (i) :
+    (hB : B.Regular ⊤) (h0 : B.SmoothConnection 1 A₀) (h1 : B.SmoothConnection 1 A₁) (h2
+      : B.SmoothConnection 1 A₂) (i) :
     o.integralForm univ (chernSimons B A₀ A₁ i) + o.integralForm univ (chernSimons B A₁ A₂ i) =
       o.integralForm univ (chernSimons B A₀ A₂ i) := by
   have h01 := intable_chernSimons hd ho hB h0 h1 i
   have h12 := intable_chernSimons hd ho hB h1 h2 i
   have h02 := intable_chernSimons hd ho hB h0 h2 i
   have hv : ((1 : VectorBundle X ℝ).forms 2).SmoothSection 1 (cornerTransgression A₀ A₁ A₂ i) :=
-    fun x => vw_cornerTransgression (mem_univ x) uniqueDiffOnLeaves_univ (hB x) (h0 x) (h1 x) (h2 x) i
-  have hdcorner : exteriorDerivative (cornerTransgression A₀ A₁ A₂ i) = chernSimons B A₀ A₁ i + chernSimons B A₁ A₂ i - chernSimons B A₀ A₂ i :=
-    funext fun x => drW_cornerTransgression (mem_univ x) uniqueDiffOnLeaves_univ (hB x) (h0 x) (h1 x) (h2 x) i
-  rw [← Orientation.integralForm_add h01 h12, ← sub_eq_zero, ← Orientation.integralForm_sub (h01.add h12) h02,
+    fun x => vw_cornerTransgression (mem_univ x) uniqueDiffOnLeaves_univ (hB x) (h0 x) (h1 x)
+      (h2 x) i
+  have hdcorner : exteriorDerivative (cornerTransgression A₀ A₁ A₂ i) = chernSimons B A₀ A₁ i
+    + chernSimons B A₁ A₂ i - chernSimons B A₀ A₂ i :=
+    funext fun x => drW_cornerTransgression (mem_univ x) uniqueDiffOnLeaves_univ (hB x) (h0 x)
+      (h1 x) (h2 x) i
+  rw [← Orientation.integralForm_add h01 h12, ← sub_eq_zero, ← Orientation.integralForm_sub
+    (h01.add h12) h02,
       ← hdcorner]
   exact Orientation.stokes_zero hd ho hv (.of_compactSpace _)
 
@@ -114,7 +121,8 @@ theorem charge_eq_of_smoothBundleMap (hd : Module.finrank ℝ E = 4) (ho : o.Reg
 
 theorem charge_pull (hd : Module.finrank ℝ E = 4) (he : Module.finrank ℝ F = 4)
     (ho : o.Regular) (hp : p.Regular) (hB : B.Regular ⊤)
-    {f : Y → X} (hf : Smooth ⊤ f) (hbij : Function.Bijective f) (hpos : p.PreservesOrientation o f) :
+    {f : Y → X} (hf : Smooth ⊤ f) (hbij : Function.Bijective f) (hpos
+      : p.PreservesOrientation o f) :
     charge p (B.pull f) = charge o B := by
   have hD : B.SmoothConnection 2 B.defaultConn := hB.smoothConnection_defaultConn.of_le le_top
   have hD' := hD.pull (hf.of_le le_top) (hB.of_le le_top)
@@ -128,4 +136,4 @@ end Yamabe.Clutching
 
 end
 end
-end OAI
+end ExoticFourSphere

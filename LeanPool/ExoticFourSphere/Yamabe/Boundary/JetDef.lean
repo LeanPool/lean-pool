@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.EvalDefs
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 
-namespace OAI
-
 /-!
 # Sobolev germs and normal jets on the half-cylinder
 
@@ -19,6 +17,8 @@ each slice, then the classical iterated derivative at 0 (one-sided on a half-cyl
 This gives a single definition uniform in the Sobolev exponent even at the top order.
 Agreement to order k means equality of the first k jets (index < k).
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Boundary.Jet
 
@@ -120,4 +120,4 @@ end
 
 end Yamabe.Boundary.Jet
 
-end OAI
+end ExoticFourSphere

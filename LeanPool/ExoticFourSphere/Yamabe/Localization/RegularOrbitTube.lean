@@ -12,9 +12,12 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitGauge
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitRepresentatives
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.NormalTubeProjection
 
-namespace OAI
+/-!
+# Localization: Regular Orbit Tube
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 @[expose] public section
 namespace Yamabe.Localization.InitialSolution.Exact
@@ -40,7 +43,8 @@ lemma pos_mul (g h : SpinGaugeGroup) (v : Spinor) :
 
 lemma pos_one (v : Spinor) : pos 1 v = v := by rw [map_one]; rfl
 
-lemma RegularSpinor.rotate (h : RegularSpinor v) (g : SpinGaugeGroup) : RegularSpinor (pos g v) := by
+lemma RegularSpinor.rotate (h : RegularSpinor v) (g : SpinGaugeGroup) : RegularSpinor (pos g v)
+  := by
   obtain ⟨k, rfl⟩ := h
   exact ⟨g * k, pos_mul ..⟩
 
@@ -75,7 +79,8 @@ lemma RegularSpinor.act_ne (h : RegularSpinor v) (ξ : GaugeAlgebra) (e : Spinor
     rw [map_zero, ← SpinGaugeGroup.act_pos, e]
   rw [CalibratedOrbit.reg_act_zero ξ e', map_zero]
 
-lemma RegularSpinor.injective_act (h : RegularSpinor v) : Function.Injective (Spinor.act.flip v) := by
+lemma RegularSpinor.injective_act (h : RegularSpinor v) : Function.Injective (Spinor.act.flip v)
+  := by
   intro ξ η e
   rw [← sub_eq_zero, ← map_sub] at e
   exact sub_eq_zero.mp (h.act_ne _ e)
@@ -132,4 +137,4 @@ end Yamabe.Localization.InitialSolution.Exact
 
 end
 
-end OAI
+end ExoticFourSphere

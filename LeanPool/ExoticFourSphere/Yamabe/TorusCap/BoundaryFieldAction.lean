@@ -8,9 +8,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryFieldFiber
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeGroupLie
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorGauge
 
-namespace OAI
-
 /-! Linear gauge action on a fixed fiber. -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.TorusCap.TangentialFiber
@@ -42,7 +42,8 @@ def uniformAct : GaugeGroup →G (TangentialFiber ≃L[ℝ] TangentialFiber) whe
 
 theorem uniformAct_clm (g) :
     (uniformAct g).toContinuousLinearMap =
-    diag (Lie.Ad GaugeGroup g).toContinuousLinearMap (Spinor.gauge g).toContinuousLinearMap := by rfl
+    diag (Lie.Ad GaugeGroup g).toContinuousLinearMap (Spinor.gauge g).toContinuousLinearMap
+      := by rfl
 
 @[simp] theorem a_uniformAct (g w i) :
     (uniformAct g w).connection i = Lie.Ad GaugeGroup g (w.connection i) := by
@@ -58,4 +59,4 @@ end Yamabe.TorusCap.TangentialFiber
 
 end
 
-end OAI
+end ExoticFourSphere

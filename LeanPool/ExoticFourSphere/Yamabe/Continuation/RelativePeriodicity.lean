@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.DegreeShift
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.CochainSheaf
 public import LeanPool.ExoticFourSphere.Yamabe.Cohomology.HomotopyInvariance
 
-namespace OAI
-
 /-!
 For a continuous map E → X, compare Alexander–Spanier complexes on
 X and E, locally on X. We give an application of detection on windows:
@@ -29,7 +27,7 @@ This determines relative cohomology on windows, giving the result via
 the cone sequence.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -45,7 +43,8 @@ def VanishesAbove (X : Type) [TopologicalSpace X] (d : ℤ) : Prop :=
 def PolynomialGenerator (X : Type) [TopologicalSpace X] : Prop :=
   ∃ u : H X, (cochainComplex X).ClassHasDegree 2 u ∧ ∀ k : ℤ,
     (∀ y, (cochainComplex X).ClassHasDegree k y → u*y = 0 → y = 0) ∧
-    (1 ≤ k + 2 → ∀ z, (cochainComplex X).ClassHasDegree (k+2) z → ∃ y, (cochainComplex X).ClassHasDegree k y ∧ u*y = z)
+    (1 ≤ k + 2 → ∀ z, (cochainComplex X).ClassHasDegree (k+2) z → ∃ y,
+      (cochainComplex X).ClassHasDegree k y ∧ u*y = z)
 
 variable {X E : Type} [TopologicalSpace X] [TopologicalSpace E]
 
@@ -81,7 +80,8 @@ theorem PolynomialGenerator.homeo (h : PolynomialGenerator X) (e : E ≃ₜ X) :
   obtain ⟨u,hu,hu'⟩ := h
   let p : C(E,X) := e
   obtain ⟨hi,hs⟩ : Bijective (H.pull p) := pull_homeo e
-  have refl {n a} (h : (cochainComplex E).ClassHasDegree n (H.pull p a)) : (cochainComplex X).ClassHasDegree n a :=
+  have refl {n a} (h : (cochainComplex E).ClassHasDegree n (H.pull p a))
+    : (cochainComplex X).ClassHasDegree n a :=
     hi ((H.π_pull _ _ _).symm.trans h.eq)
   refine ⟨_,hu.H_pull p,fun k => ⟨?_,?_⟩⟩
   · intro b hb hz
@@ -142,7 +142,8 @@ def period (z : relativeComplex p) (hz : (relativeComplex p).HasDegree 2 z)
     (dz : (relativeComplex p).d z = 0) :
     ((cochainComplex X).shift 2).Hom (relativeComplex p) where
   f :=
-    { toFun := fun a => (z.1 * (show (cochainComplex X).carrier from a),z.2 * cochainComplex.pull p a)
+    { toFun := fun a => (z.1 * (show (cochainComplex X).carrier from a),z.2
+      * cochainComplex.pull p a)
       map_add' := by
         intro a b
         exact Prod.ext (mul_add ..) (by
@@ -160,10 +161,12 @@ def period (z : relativeComplex p) (hz : (relativeComplex p).HasDegree 2 z)
     obtain ⟨d₂,d₁⟩ := ((cochainComplex.pullbackHom p).cone_cocycle _).mp dz
     change (cochainComplex E).d z.2 = cochainComplex.pull p z.1 at d₁
     apply Prod.ext
-    · change (cochainComplex X).d (z.1 * (show (cochainComplex X).carrier from a)) = z.1 * (cochainComplex X).d a
+    · change (cochainComplex X).d (z.1 * (show (cochainComplex X).carrier from a)) = z.1
+      * (cochainComplex X).d a
       rw [cochainComplex.d_mul,d₂,h₂.σ_eq]
       norm_num
-    · change cochainComplex.pull p (z.1 * (show (cochainComplex X).carrier from a)) - (cochainComplex E).d (z.2 * cochainComplex.pull p a) =
+    · change cochainComplex.pull p (z.1 * (show (cochainComplex X).carrier from a)) -
+      (cochainComplex E).d (z.2 * cochainComplex.pull p a) =
         z.2 * cochainComplex.pull p ((cochainComplex X).d a)
       rw [map_mul,cochainComplex.d_mul,d₁,cochainComplex.d_pull,h₁.σ_eq]
       simp
@@ -171,14 +174,17 @@ def period (z : relativeComplex p) (hz : (relativeComplex p).HasDegree 2 z)
     obtain ⟨h₂,h₁⟩ := ((cochainComplex.pullbackHom p).cone_hasDegree ..).mp hz
     change (cochainComplex E).HasDegree 1 z.2 at h₁
     apply Prod.ext
-    · change (cochainComplex X).p n (z.1 * (show (cochainComplex X).carrier from a)) = z.1 * (cochainComplex X).p (n-2) a
+    · change (cochainComplex X).p n (z.1 * (show (cochainComplex X).carrier from a)) = z.1
+      * (cochainComplex X).p (n-2) a
       simpa only [h₂.eq,show 2+(n-2)=n by omega] using cochainComplex.p_p_mul 2 (n-2) z.1 a
-    · change (cochainComplex E).p (n-1) (z.2 * cochainComplex.pull p a) = z.2 * cochainComplex.pull p ((cochainComplex X).p (n-2) a)
+    · change (cochainComplex E).p (n-1) (z.2 * cochainComplex.pull p a) = z.2
+      * cochainComplex.pull p ((cochainComplex X).p (n-2) a)
       simpa only [h₁.eq,cochainComplex.p_pull,show 1+(n-2)=n-1 by omega] using
         cochainComplex.p_p_mul 1 (n-2) z.2 (cochainComplex.pull p a)
 
 theorem period_apply (z hz dz a) :
-    period p z hz dz a = (z.1 * (show (cochainComplex X).carrier from a),z.2 * cochainComplex.pull p a) := rfl
+    period p z hz dz a = (z.1 * (show (cochainComplex X).carrier from a),z.2
+      * cochainComplex.pull p a) := rfl
 
 theorem period_h (z hz dz a) :
     (cochainComplex.pullbackHom p).fst.onCohomology ((period p z hz dz).onCohomology a) =
@@ -271,7 +277,8 @@ abbrev base (X : Type) [TopologicalSpace X] := blocks (.id X)
 theorem natural (e : V ≤ U) (a) :
     cochainComplex.pull (incl p e) (cochainComplex.pull (restrict p U) a) =
     cochainComplex.pull (restrict p V) (cochainComplex.pull (incl (.id X) e) a) :=
-  (cochainComplex.pull_comp _ _ _).symm.trans (cochainComplex.pull_comp (incl (.id X) e) (restrict p V) a)
+  (cochainComplex.pull_comp _ _ _).symm.trans (cochainComplex.pull_comp (incl (.id X) e)
+    (restrict p V) a)
 
 @[implicit_reducible] def restriction : (base X).Map (blocks p) where
   onSections U := cochainComplex.pullbackHom (restrict p U)
@@ -291,7 +298,8 @@ theorem period_natural (e : V ≤ U) (z : relativeComplex (restrict p U)) (hz dz
   apply Prod.ext
   · exact map_mul ..
   · change cochainComplex.pull (incl p e) (z.2 * cochainComplex.pull (restrict p U) a) =
-      cochainComplex.pull (incl p e) z.2 * cochainComplex.pull (restrict p V) (cochainComplex.pull (incl (.id X) e) a)
+      cochainComplex.pull (incl p e) z.2 * cochainComplex.pull (restrict p V)
+        (cochainComplex.pull (incl (.id X) e) a)
     rw [map_mul,natural]
 
 def periodic (z : relBlocks p ⊤) (hz : (relBlocks p ⊤).HasDegree 2 z)
@@ -380,7 +388,8 @@ theorem bound_window (hx : VanishesAbove X 0) (W : B.Index) : VanishesAbove (pie
   have az : a = 0 := z_contractible (X := baseSet W.val) n hn.ne' a ha
   exact eq.symm.trans (by rw [az]; exact map_zero _)
 
-theorem poly_window (hx : PolynomialGenerator X) (W : B.Index) : VanishesAbove (piece p W.val) 1 := by
+theorem poly_window (hx : PolynomialGenerator X) (W : B.Index) : VanishesAbove (piece p W.val) 1
+  := by
   obtain ⟨f,hf⟩ := periodic_exists p h.surj hx
   have hw := f.iso_localBasis (h.shift_stable 2) h.rel_stable hf W
   let := h.small W
@@ -404,4 +413,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

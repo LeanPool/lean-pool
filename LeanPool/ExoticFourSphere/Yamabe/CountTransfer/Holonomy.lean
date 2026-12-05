@@ -9,12 +9,15 @@ public import LeanPool.ExoticFourSphere.Yamabe.CountTransfer.Sectors
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Marking.Marker
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Operator
 
-namespace OAI
+/-!
+# Count Transfer: Holonomy
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace Yamabe.CountTransfer
 open Yamabe.Manifolds Yamabe.Monopole Yamabe.TorusCap Yamabe.Clutching
@@ -33,4 +36,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

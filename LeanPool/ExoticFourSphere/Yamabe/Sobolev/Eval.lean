@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Hartley
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Modes
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.EvalDefs
 
-namespace OAI
+/-!
+# Sobolev: Eval
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -58,7 +62,7 @@ def modeOfL : C(UnitAddTorus ι,E) →L[ℝ] Modes ι E 0 :=
       (integrable_torus (f.continuous.norm.pow 2)) (integrable_const (‖f‖^2)) (fun x =>
         pow_le_pow_left₀ (norm_nonneg _) (f.norm_coe_le_norm x) 2))
 
-lemma coef_modeOfL (u : C(UnitAddTorus ι,E)) : (modeOfL u).coef = hartleyCoefficient u := by rfl
+lemma coef_modeOfL (u : C(UnitAddTorus ι, E)) : (modeOfL u).coef = hartleyCoefficient u := by rfl
 
 namespace Modes
 
@@ -83,7 +87,8 @@ lemma eval_eq (hf : Continuous f) {a : Modes ι E s} (h : a.coef = hartleyCoeffi
 
 lemma eval_add (a b : Modes ι E s) : (a+b).eval = a.eval + b.eval := by
   refine eval_eq hs ((a.continuous_eval hs).add (b.continuous_eval hs)) ?_
-  rw [coef_add, hartleyCoefficient_add (a.continuous_eval hs) (b.continuous_eval hs), a.hartleyCoefficient_eval hs, b.hartleyCoefficient_eval hs]
+  rw [coef_add, hartleyCoefficient_add (a.continuous_eval hs) (b.continuous_eval hs),
+    a.hartleyCoefficient_eval hs, b.hartleyCoefficient_eval hs]
 
 lemma eval_smul (r : ℝ) (a : Modes ι E s) : (r • a).eval = r • a.eval := by
   refine eval_eq hs ((a.continuous_eval hs).const_smul r) ?_
@@ -92,7 +97,8 @@ lemma eval_smul (r : ℝ) (a : Modes ι E s) : (r • a).eval = r • a.eval := 
 lemma eval_map (L : E →L[ℝ] F) (a : Modes ι E s) :
     (map L a).eval = fun t => L (a.eval t) := by
   refine eval_eq hs (L.continuous.comp (a.continuous_eval hs)) ?_
-  simp [Function.comp_def, hartleyCoefficient_clm (a.continuous_eval hs), a.hartleyCoefficient_eval hs]
+  simp [Function.comp_def, hartleyCoefficient_clm (a.continuous_eval hs),
+    a.hartleyCoefficient_eval hs]
 
 private def eval₀ : Modes ι E s →ₗ[ℝ] C(UnitAddTorus ι,E) where
   toFun a := ⟨a.eval, a.continuous_eval hs⟩
@@ -132,4 +138,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

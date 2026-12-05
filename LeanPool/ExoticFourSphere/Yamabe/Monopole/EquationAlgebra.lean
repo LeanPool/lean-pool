@@ -14,8 +14,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.CovariantExterior
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.CovariantDerivative
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Curvature
 
-namespace OAI
-
 /-!
 # Linearity, expansions and differentiation
 
@@ -28,7 +26,7 @@ namespace OAI
   linearization.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 
@@ -42,7 +40,8 @@ variable {X : Type} [TopologicalSpace X] [Space X]
 variable [RegularModel X ⊤] [FiniteDimensional ℝ E]
 
 variable {B : Bundle X SpinGaugeGroup} {θ : Solder X E4} {q : Equation X} {s : Set X} {x : X}
-  {A : Connection X AdjointGaugeGroup} {a b : X → TangentFiber X →L[ℝ] GaugeAlgebra} {v : X → Spinor}
+  {A : Connection X AdjointGaugeGroup} {a b : X → TangentFiber X →L[ℝ] GaugeAlgebra} {v : X →
+    Spinor}
   {z z' dz dz' : Configuration X}
 
 omit [RegularModel X ⊤] [FiniteDimensional ℝ E] in
@@ -58,7 +57,8 @@ private theorem configuration_v (hz : B.configDifferences.SmoothSectionWithin 1 
 omit [FiniteDimensional ℝ E] in
 private theorem Equation.FplusWithin_add_two_aux
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hB : B.RegularWithin 2 s x)
-    (hA : B.adjointGaugeBundle.SmoothConnectionWithin 1 A s x) (ha : ((tangentBundle X).hom B.gaugeAlgebraBundle).SmoothSectionWithin 1 a s x) :
+    (hA : B.adjointGaugeBundle.SmoothConnectionWithin 1 A s x) (ha
+      : ((tangentBundle X).hom B.gaugeAlgebraBundle).SmoothSectionWithin 1 a s x) :
     q.FplusWithin B (A + a) s x = q.FplusWithin B A s x + dPlusW B q.solderForm A a s x +
       DualityComponents.plusVia (q.solderForm x) (GaugeAlgebra.curvTerm (a x)) := by
   unfold Equation.FplusWithin Solder.sd
@@ -68,7 +68,8 @@ private theorem Equation.FplusWithin_add_two_aux
 omit [FiniteDimensional ℝ E] in
 theorem Equation.FplusWithin_add
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hB : B.RegularWithin ⊤ s x)
-    (hA : B.adjointGaugeBundle.SmoothConnectionWithin 1 A s x) (ha : ((tangentBundle X).hom B.gaugeAlgebraBundle).SmoothSectionWithin 1 a s x) :
+    (hA : B.adjointGaugeBundle.SmoothConnectionWithin 1 A s x) (ha
+      : ((tangentBundle X).hom B.gaugeAlgebraBundle).SmoothSectionWithin 1 a s x) :
     q.FplusWithin B (A + a) s x = q.FplusWithin B A s x + dPlusW B q.solderForm A a s x +
       DualityComponents.plusVia (q.solderForm x) (GaugeAlgebra.curvTerm (a x)) :=
   Equation.FplusWithin_add_two_aux hx hs (hB.of_le le_top) hA ha
@@ -83,7 +84,8 @@ theorem Equation.diracWithin_zero : q.diracWithin B A 0 s = 0 := by
 omit [FiniteDimensional ℝ E] in
 private theorem Equation.diracWithin_add_two_aux {w : X → Spinor}
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (_hB : B.RegularWithin 2 s x)
-    (hv : B.positiveSpinors.SmoothSectionWithin 1 v s x) (hw : B.positiveSpinors.SmoothSectionWithin 1 w s x) :
+    (hv : B.positiveSpinors.SmoothSectionWithin 1 v s x) (hw :
+      B.positiveSpinors.SmoothSectionWithin 1 w s x) :
     q.diracWithin B A (v + w) s x =
       q.diracWithin B A v s x + q.diracWithin B A w s x := by
   unfold Equation.diracWithin Dirac.operatorWithin
@@ -93,7 +95,8 @@ private theorem Equation.diracWithin_add_two_aux {w : X → Spinor}
 omit [FiniteDimensional ℝ E] in
 theorem Equation.diracWithin_add {w : X → Spinor}
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hB : B.RegularWithin ⊤ s x)
-    (hv : B.positiveSpinors.SmoothSectionWithin 1 v s x) (hw : B.positiveSpinors.SmoothSectionWithin 1 w s x) :
+    (hv : B.positiveSpinors.SmoothSectionWithin 1 v s x) (hw :
+      B.positiveSpinors.SmoothSectionWithin 1 w s x) :
     q.diracWithin B A (v + w) s x =
       q.diracWithin B A v s x + q.diracWithin B A w s x :=
   Equation.diracWithin_add_two_aux hx hs (hB.of_le le_top) hv hw
@@ -172,12 +175,14 @@ theorem dPlusW_zero : dPlusW B θ A 0 s = 0 := by
 omit [FiniteDimensional ℝ E] in
 theorem dPlusW_add
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (_hB : B.RegularWithin ⊤ s x)
-    (ha : ((tangentBundle X).hom B.gaugeAlgebraBundle).SmoothSectionWithin 1 a s x) (hb : ((tangentBundle X).hom B.gaugeAlgebraBundle).SmoothSectionWithin 1 b s x) :
+    (ha : ((tangentBundle X).hom B.gaugeAlgebraBundle).SmoothSectionWithin 1 a s x) (hb
+      : ((tangentBundle X).hom B.gaugeAlgebraBundle).SmoothSectionWithin 1 b s x) :
     dPlusW B θ A (a + b) s x =
       dPlusW B θ A a s x + dPlusW B θ A b s x := by
   unfold dPlusW Solder.sd
   simp only [Pi.add_apply, Alternating.of1_add]
-  rw [Bundle.covariantExteriorWithin_add _ _ hx hs ha.alternatingTensors_of1 hb.alternatingTensors_of1, map_add]
+  rw [Bundle.covariantExteriorWithin_add _ _ hx hs ha.alternatingTensors_of1
+    hb.alternatingTensors_of1, map_add]
 
 omit [RegularModel X ⊤] [FiniteDimensional ℝ E] in
 private theorem dPlusW_smul_two_aux
@@ -186,7 +191,8 @@ private theorem dPlusW_smul_two_aux
     dPlusW B θ A (t • a) s x = t • dPlusW B θ A a s x := by
   unfold dPlusW Solder.sd
   simp only [Pi.smul_apply, Alternating.of1_smul]
-  rw [Bundle.covariantExteriorWithin_const_smul _ _ hx hs t (fun y => Alternating.of1 (a y)), map_smul]
+  rw [Bundle.covariantExteriorWithin_const_smul _ _ hx hs t (fun y => Alternating.of1 (a y)),
+    map_smul]
 
 omit [RegularModel X ⊤] [FiniteDimensional ℝ E] in
 theorem dPlusW_smul
@@ -207,16 +213,19 @@ private theorem linearizationWithin_apply :
 omit [RegularModel X ⊤] [FiniteDimensional ℝ E] in
 theorem Equation.linearizationWithin_zero : q.linearizationWithin B z 0 s = 0 := by
   funext x
-  rw [linearizationWithin_apply, Configuration.zero_A, Configuration.zero_v, dPlusW_zero, Equation.diracWithin_zero]
+  rw [linearizationWithin_apply, Configuration.zero_A, Configuration.zero_v, dPlusW_zero,
+    Equation.diracWithin_zero]
   simp
 
 omit [FiniteDimensional ℝ E] in
 theorem Equation.linearizationWithin_add
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hB : B.RegularWithin ⊤ s x)
-    (hdz : B.configDifferences.SmoothSectionWithin 1 dz s x) (hdz' : B.configDifferences.SmoothSectionWithin 1 dz' s x) :
+    (hdz : B.configDifferences.SmoothSectionWithin 1 dz s x) (hdz'
+      : B.configDifferences.SmoothSectionWithin 1 dz' s x) :
     q.linearizationWithin B z (dz + dz') s x =
       q.linearizationWithin B z dz s x + q.linearizationWithin B z dz' s x := by
-  rw [linearizationWithin_apply, linearizationWithin_apply, linearizationWithin_apply, Configuration.add_A, Configuration.add_v,
+  rw [linearizationWithin_apply, linearizationWithin_apply, linearizationWithin_apply,
+    Configuration.add_A, Configuration.add_v,
     dPlusW_add hx hs hB (configuration_A hdz) (configuration_A hdz'),
     Equation.diracWithin_add hx hs hB (configuration_v hdz) (configuration_v hdz')]
   rw [Pi.add_apply, Pi.add_apply, map_add, map_add, add_apply]
@@ -227,7 +236,8 @@ theorem Equation.linearizationWithin_smul
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hB : B.RegularWithin ⊤ s x)
     (hdz : B.configDifferences.SmoothSectionWithin 1 dz s x) (t : ℝ) :
     q.linearizationWithin B z (t • dz) s x = t • q.linearizationWithin B z dz s x := by
-  rw [linearizationWithin_apply, linearizationWithin_apply, Configuration.smul_A, Configuration.smul_v,
+  rw [linearizationWithin_apply, linearizationWithin_apply, Configuration.smul_A,
+    Configuration.smul_v,
     dPlusW_smul hx hs hB (configuration_A hdz),
     Equation.diracWithin_smul hx hs hB (configuration_v hdz)]
   rw [Pi.smul_apply, Pi.smul_apply, map_smul, map_smul, smul_apply]
@@ -254,10 +264,12 @@ theorem principalWithin_zero : principalWithin B θ A 0 s = 0 := by
 omit [FiniteDimensional ℝ E] in
 theorem principalWithin_add
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hB : B.RegularWithin ⊤ s x)
-    (hz : B.configDifferences.SmoothSectionWithin 1 z s x) (hz' : B.configDifferences.SmoothSectionWithin 1 z' s x) :
+    (hz : B.configDifferences.SmoothSectionWithin 1 z s x) (hz' :
+      B.configDifferences.SmoothSectionWithin 1 z' s x) :
     principalWithin B θ A (z + z') s x =
       principalWithin B θ A z s x + principalWithin B θ A z' s x := by
-  rw [principalWithin_apply, principalWithin_apply, principalWithin_apply, Configuration.add_A, Configuration.add_v,
+  rw [principalWithin_apply, principalWithin_apply, principalWithin_apply, Configuration.add_A,
+    Configuration.add_v,
     dPlusW_add hx hs hB (configuration_A hz) (configuration_A hz'),
     Equation.diracWithin_add hx hs hB (configuration_v hz) (configuration_v hz')]
   rfl
@@ -275,14 +287,17 @@ theorem principalWithin_smul
 omit [FiniteDimensional ℝ E] in
 theorem Equation.operatorWithin_eq_principalWithin_add
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hB : B.RegularWithin ⊤ s x)
-    (hA : B.adjointGaugeBundle.SmoothConnectionWithin 1 A s x) (hz : B.configDifferences.SmoothSectionWithin 1 z s x) :
+    (hA : B.adjointGaugeBundle.SmoothConnectionWithin 1 A s x) (hz
+      : B.configDifferences.SmoothSectionWithin 1 z s x) :
     q.operatorWithin B (Configuration.pair A 0 + z) s x =
       principalWithin B q.solderForm A z s x + q.zeroW B A s x (z x) := by
   let r := principalEq B q.solderForm s
   unfold Equation.operatorWithin
-  rw [principalWithin_apply, Configuration.add_A, Configuration.add_v, Configuration.pair_A, Configuration.pair_v, zero_add,
+  rw [principalWithin_apply, Configuration.add_A, Configuration.add_v, Configuration.pair_A,
+    Configuration.pair_v, zero_add,
     Equation.FplusWithin_add hx hs hB hA (configuration_A hz),
-    diracWithin_diff (q := r) q (q.rotationConnection - r.rotationConnection) rfl (add_sub_cancel _ _).symm]
+    diracWithin_diff (q := r) q (q.rotationConnection - r.rotationConnection) rfl
+      (add_sub_cancel _ _).symm]
   unfold Equation.zeroW
   rw [termL_eq]
   apply Prod.ext
@@ -318,7 +333,8 @@ end
 omit [FiniteDimensional ℝ E] in
 private theorem hd_dirac {w : X → Spinor}
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hB : B.RegularWithin 2 s x)
-    (hv : B.positiveSpinors.SmoothSectionWithin 1 v s x) (hw : B.positiveSpinors.SmoothSectionWithin 1 w s x) :
+    (hv : B.positiveSpinors.SmoothSectionWithin 1 v s x) (hw :
+      B.positiveSpinors.SmoothSectionWithin 1 w s x) :
     HasDerivAt (fun t : ℝ => q.diracWithin B (A + t • a) (v + t • w) s x)
       (q.diracWithin B A w s x + termGauge (q.solderForm x) (a x) (v x)) 0 := by
   refine (hd_quad (q.diracWithin B A v s x) _ (termGauge (q.solderForm x) (a x) (w x)))
@@ -334,16 +350,21 @@ omit [FiniteDimensional ℝ E] in
 private theorem curvTerm_smul (t : ℝ) (a : E →L[ℝ] GaugeAlgebra) :
     GaugeAlgebra.curvTerm (t • a) = (t * t) • GaugeAlgebra.curvTerm a := by
   unfold GaugeAlgebra.curvTerm
-  rw [Alternating.of1_smul, Alternating.wedge_smul_left, Alternating.wedge_smul_right, smul_smul t, smul_comm]
+  rw [Alternating.of1_smul, Alternating.wedge_smul_left, Alternating.wedge_smul_right,
+    smul_smul t, smul_comm]
 
 omit [FiniteDimensional ℝ E] in
 theorem Equation.hasDerivAt_FplusWithin_two
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hB : B.RegularWithin 2 s x)
-    (hA : B.adjointGaugeBundle.SmoothConnectionWithin 1 A s x) (ha : ((tangentBundle X).hom B.gaugeAlgebraBundle).SmoothSectionWithin 1 a s x) :
-    HasDerivAt (fun t : ℝ => q.FplusWithin B (A + t • a) s x) (dPlusW B q.solderForm A a s x) 0 := by
-  refine (hd_quad (q.FplusWithin B A s x) _ (DualityComponents.plusVia (q.solderForm x) (GaugeAlgebra.curvTerm (a x))))
+    (hA : B.adjointGaugeBundle.SmoothConnectionWithin 1 A s x) (ha
+      : ((tangentBundle X).hom B.gaugeAlgebraBundle).SmoothSectionWithin 1 a s x) :
+    HasDerivAt (fun t : ℝ => q.FplusWithin B (A + t • a) s x) (dPlusW B q.solderForm A a s x) 0
+      := by
+  refine (hd_quad (q.FplusWithin B A s x) _ (DualityComponents.plusVia (q.solderForm x)
+    (GaugeAlgebra.curvTerm (a x))))
     |>.congr_of_eventuallyEq (Eventually.of_forall fun t => ?_)
-  have ht : ((tangentBundle X).hom B.gaugeAlgebraBundle).SmoothSectionWithin 1 (t • a) s x := ha.const_smul t
+  have ht : ((tangentBundle X).hom B.gaugeAlgebraBundle).SmoothSectionWithin 1 (t • a) s x :=
+    ha.const_smul t
   dsimp only
   rw [Equation.FplusWithin_add_two_aux hx hs hB hA ht, dPlusW_smul_two_aux hx hs hB ha,
     Pi.smul_apply, curvTerm_smul, map_smul]
@@ -351,7 +372,8 @@ theorem Equation.hasDerivAt_FplusWithin_two
 omit [FiniteDimensional ℝ E] in
 theorem Equation.hasDerivAt_FplusWithin
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hB : B.RegularWithin ⊤ s x)
-    (hA : B.adjointGaugeBundle.SmoothConnectionWithin 1 A s x) (ha : ((tangentBundle X).hom B.gaugeAlgebraBundle).SmoothSectionWithin 1 a s x) :
+    (hA : B.adjointGaugeBundle.SmoothConnectionWithin 1 A s x) (ha
+      : ((tangentBundle X).hom B.gaugeAlgebraBundle).SmoothSectionWithin 1 a s x) :
     HasDerivAt (fun t : ℝ => q.FplusWithin B (A + t • a) s x) (dPlusW B q.solderForm A a s x) 0 :=
   Equation.hasDerivAt_FplusWithin_two hx hs (hB.of_le le_top) hA ha
 
@@ -360,7 +382,8 @@ theorem Equation.hasDerivAt_operatorWithin_two
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hB : B.RegularWithin 2 s x)
     (hz : B.SmoothConfigWithin 1 z s x) (hdz : B.configDifferences.SmoothSectionWithin 1 dz s x)
     (hrx : DifferentiableAt ℝ (q.prescription x) (z.v x)) :
-    HasDerivAt (fun t : ℝ => q.operatorWithin B (z + t • dz) s x) (q.linearizationWithin B z dz s x) 0 := by
+    HasDerivAt (fun t : ℝ => q.operatorWithin B (z + t • dz) s x) (q.linearizationWithin B z dz
+      s x) 0 := by
   rw [linearizationWithin_apply]
   exact ((Equation.hasDerivAt_FplusWithin_two hx hs hB hz.A (configuration_A hdz)).sub
     (hd_chain (q.prescription x) (z.v x) (dz.v x) hrx)).prodMk
@@ -371,7 +394,8 @@ theorem Equation.hasDerivAt_operatorWithin
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hB : B.RegularWithin ⊤ s x)
     (hz : B.SmoothConfigWithin 1 z s x) (hdz : B.configDifferences.SmoothSectionWithin 1 dz s x)
     (hrx : DifferentiableAt ℝ (q.prescription x) (z.v x)) :
-    HasDerivAt (fun t : ℝ => q.operatorWithin B (z + t • dz) s x) (q.linearizationWithin B z dz s x) 0 :=
+    HasDerivAt (fun t : ℝ => q.operatorWithin B (z + t • dz) s x) (q.linearizationWithin B z dz
+      s x) 0 :=
   Equation.hasDerivAt_operatorWithin_two hx hs (hB.of_le le_top) hz hdz hrx
 
 omit [RegularModel X ⊤] [FiniteDimensional ℝ E] in
@@ -400,10 +424,13 @@ theorem Equation.hasDerivAt_operatorWithin_line
 
 omit [FiniteDimensional ℝ E] in
 private theorem diff_curvTerm :
-    Differentiable ℝ (GaugeAlgebra.curvTerm : (E →L[ℝ] GaugeAlgebra) → Alternating E GaugeAlgebra 2) := by
-  have h : Differentiable ℝ (Alternating.of1 : (E →L[ℝ] GaugeAlgebra) → Alternating E GaugeAlgebra 1) :=
+    Differentiable ℝ (GaugeAlgebra.curvTerm : (E →L[ℝ] GaugeAlgebra) →
+      Alternating E GaugeAlgebra 2) := by
+  have h : Differentiable ℝ (Alternating.of1 : (E →L[ℝ] GaugeAlgebra) →
+    Alternating E GaugeAlgebra 1) :=
     Alternating.equiv1.differentiable
-  exact (((Alternating.wedgeL (Lie.ad AdjointGaugeGroup)).differentiable.comp h).clm_apply h).const_smul (2⁻¹:ℝ)
+  exact (((Alternating.wedgeL (Lie.ad AdjointGaugeGroup)).differentiable.comp h).clm_apply
+    h).const_smul (2⁻¹:ℝ)
 
 omit [RegularModel X ⊤] [FiniteDimensional ℝ E] in
 theorem Equation.differentiable_zeroW (hrx : Differentiable ℝ (q.prescription x)) :
@@ -412,7 +439,8 @@ theorem Equation.differentiable_zeroW (hrx : Differentiable ℝ (q.prescription 
   simp -index only [termL_eq]
   refine Differentiable.prodMk ?_ ?_
   · exact ((differentiable_const _).add
-      ((DualityComponents.plusVia _).differentiable.comp (diff_curvTerm.comp differentiable_fst))).sub
+      ((DualityComponents.plusVia _).differentiable.comp (diff_curvTerm.comp
+        differentiable_fst))).sub
         (hrx.comp differentiable_snd)
   · exact ((termL _).differentiable.comp
       ((differentiable_const _).prodMk differentiable_fst)).clm_apply differentiable_snd
@@ -420,7 +448,9 @@ theorem Equation.differentiable_zeroW (hrx : Differentiable ℝ (q.prescription 
 omit [FiniteDimensional ℝ E] in
 theorem Equation.linearizationWithin_eq_principalWithin_add
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hB : B.RegularWithin ⊤ s x)
-    (hA : B.adjointGaugeBundle.SmoothConnectionWithin 1 A s x) (hz : B.configDifferences.SmoothSectionWithin 1 z s x) (hdz : B.configDifferences.SmoothSectionWithin 1 dz s x)
+    (hA : B.adjointGaugeBundle.SmoothConnectionWithin 1 A s x) (hz
+      : B.configDifferences.SmoothSectionWithin 1 z s x) (hdz :
+      B.configDifferences.SmoothSectionWithin 1 dz s x)
     (hrx : Differentiable ℝ (q.prescription x)) :
     q.linearizationWithin B (Configuration.pair A 0 + z) dz s x =
       principalWithin B q.solderForm A dz s x + fderiv ℝ (q.zeroW B A s x) (z x) (dz x) := by
@@ -442,4 +472,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -10,9 +10,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.DualityRepresentations
 public import LeanPool.ExoticFourSphere.Yamabe.Dirac.Symbol
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.Representation
 
-namespace OAI
+/-!
+# Anti Self Dual: Representations
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public noncomputable section
 
 namespace Yamabe.AntiSelfDual
@@ -38,4 +41,4 @@ end Yamabe.AntiSelfDual
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -11,9 +11,12 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.TangentialFiber.Isometry
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.CovariantDerivative
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 
-namespace OAI
+/-!
+# Boundary: Temporal Gauge Covariant Derivative
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 open scoped Yamabe.NormedInstances
 
 noncomputable section
@@ -28,7 +31,8 @@ private theorem via_connection {θ : TorusAngles} {i : Fin 3} {y : Tor3}
     {A : Connection Tor3 GaugeGroup} (h : A y (Hexagonal.e i) = (flatReference θ).connection i)
     (v : Tor3 → TangentialFiber) :
     nablaTangentialFiber θ i v y =
-      (1 : VectorBundle Tor3 TangentialFiber).covariantDerivativeWithin (Connection.push TangentialFiber.uniformAct A) v univ y (Hexagonal.e i) := by
+      (1 : VectorBundle Tor3 TangentialFiber).covariantDerivativeWithin (Connection.push
+        TangentialFiber.uniformAct A) v univ y (Hexagonal.e i) := by
   rw [one_covariantDerivativeWithin, add_apply, ContinuousLinearMap.flip_apply,
     Connection.push_apply, ContinuousLinearMap.comp_apply, h, TangentialFiber.dLie_uniformAct]
   rfl
@@ -41,8 +45,10 @@ public theorem nablaTangentialFiber_onGauge {u : Tor3 → GaugeGroup} {θ φ : T
       TangentialFiber.uniformAct (u y) (nablaTangentialFiber θ i v y) := by
   let coordinate : TangentFiber Tor3 →L[ℝ] ℝ :=
     (ContinuousLinearMap.proj i).comp Hexagonal.hex.toContinuousLinearMap
-  let A : Connection Tor3 GaugeGroup := fun _ => coordinate.smulRight ((flatReference θ).connection i)
-  have h : A y (Hexagonal.e i) = (flatReference θ).connection i := by simp [A, coordinate, Hexagonal.hex_e]
+  let A : Connection Tor3 GaugeGroup := fun _ => coordinate.smulRight ((flatReference
+    θ).connection i)
+  have h : A y (Hexagonal.e i) = (flatReference θ).connection i := by simp [A, coordinate,
+    Hexagonal.hex_e]
   let A' := (1 : Bundle Tor3 GaugeGroup).gaugeWithin 1 u A univ
   have h' : A' y (Hexagonal.e i) = (flatReference φ).connection i := by
     have he := onGauge_a u (fun _ => flatReference θ) y i
@@ -56,18 +62,21 @@ public theorem nablaTangentialFiber_onGauge {u : Tor3 → GaugeGroup} {θ φ : T
   have hku := (hk y).push TangentialFiber.uniformAct
   rw [push_one] at hku
   have heq : (1 : VectorBundle Tor3 TangentialFiber).gaugeWithin 1 (TangentialFiber.uniformAct ∘ u)
-      (Connection.push TangentialFiber.uniformAct A) univ = Connection.push TangentialFiber.uniformAct A' := by
+      (Connection.push TangentialFiber.uniformAct A) univ = Connection.push
+        TangentialFiber.uniformAct A' := by
     funext z
-    have h0 := gaugeWithin_push TangentialFiber.uniformAct (mem_univ z) uniqueDiffOnLeaves_univ (hk z) A
+    have h0 := gaugeWithin_push TangentialFiber.uniformAct (mem_univ z) uniqueDiffOnLeaves_univ
+      (hk z) A
     rw [push_one] at h0
     exact h0
 
   rw [via_connection h', via_connection h, ← heq]
   exact DFunLike.congr_fun
-    (covariantDerivativeWithin_gaugeWithin (A := Connection.push TangentialFiber.uniformAct A) (mem_univ y) uniqueDiffOnLeaves_univ
+    (covariantDerivativeWithin_gaugeWithin (A := Connection.push TangentialFiber.uniformAct A)
+      (mem_univ y) uniqueDiffOnLeaves_univ
       rfl rfl hku (smoothSectionWithin_one.mpr (hv y))) (Hexagonal.e i)
 
 end Yamabe.TorusCap.Boundary.TemporalGauge
 
 end
-end OAI
+end ExoticFourSphere

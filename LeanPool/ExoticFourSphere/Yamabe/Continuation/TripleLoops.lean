@@ -16,13 +16,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Continuation.SphereConnectivity
 import LeanPool.ExoticFourSphere.Yamabe.Continuation.LoopCohomology
 import LeanPool.ExoticFourSphere.Yamabe.Continuation.LoopVanishing
 
-namespace OAI
-
 /-!
 # Rational acyclicity of the third iterated loop space
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Continuation.RationalCohomology
@@ -85,4 +83,4 @@ end Yamabe.Continuation.RationalCohomology
 
 end
 
-end OAI
+end ExoticFourSphere

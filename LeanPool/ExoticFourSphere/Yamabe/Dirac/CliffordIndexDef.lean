@@ -10,9 +10,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Index.SymbolData
 public import LeanPool.ExoticFourSphere.Yamabe.Index.EllipticSymbol
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MeasuredManifold
 
-namespace OAI
+/-!
+# Dirac: Clifford Index Def
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 open scoped Yamabe.NormedInstances
 
 @[expose] public noncomputable section
@@ -37,4 +40,4 @@ end Yamabe.Dirac.CliffordPair
 
 end
 
-end OAI
+end ExoticFourSphere

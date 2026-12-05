@@ -12,13 +12,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.Pullback
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.MatrixEstimates
 
-namespace OAI
-
-open scoped Yamabe.Manifolds.LieCharts
-
 /-! Restriction of gauge action to tangential data on each slice of a cylinder. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
+open scoped Yamabe.Manifolds.LieCharts
 
 public section
 noncomputable section
@@ -64,4 +62,4 @@ end Yamabe.TorusCap.Boundary.Collar
 
 end
 end
-end OAI
+end ExoticFourSphere

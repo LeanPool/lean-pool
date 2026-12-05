@@ -12,15 +12,13 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Cigar.TransmissionIdentities
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.CollarGauge.GaugeParallelIdentities
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.DegreeComparisonSlice
 
-namespace OAI
-
 /-!
 # Closed-to-transmission joint
 
 Specialize the abstract trace-slice comparison.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.TorusCap.Boundary.DegreeComparison.SliceComparison
@@ -47,7 +45,8 @@ private def traceSlice (t : Yamabe.Monopole.TorusAngles) : Slice (bBoundaryTarge
 
 public theorem joint
     (t : Yamabe.Monopole.TorusAngles) (ht : t.res = ∅) (c e p : InteriorProblem traceAction)
-    (cfg : c.Configurations → e.Configurations × p.Configurations) (gau : c.GaugeGroup → e.GaugeGroup × p.GaugeGroup)
+    (cfg : c.Configurations → e.Configurations × p.Configurations) (gau : c.GaugeGroup →
+      e.GaugeGroup × p.GaugeGroup)
     (U : Set c.Configurations) (V : Set (e.Configurations × p.Configurations))
     (hc : c.IsEquivariantProblem) (he : e.IsEquivariantProblem) (hp : p.IsEquivariantProblem)
     (hm : Cutting.Match c (e.prod p) cfg gau)
@@ -57,8 +56,10 @@ public theorem joint
     (hV : (e.prod p).IsIsolatedSolutionLocus (transmissionSubgroup t) (transmissionRow t 1) V)
     (hext : ∀ g, ∃ g' ∈ connectedComponent g, (gau g').2 = 1)
     (hin : ∀ x ∈ U, ∃ g,
-      TangentialTrace.longitudinalProjection t (c.traceMap (c.action.act g x) - referenceTrace t) = 0 ∧ cfg (c.action.act g x) ∈ V)
-    (hout : ∀ x, c.equation x = 0 → TangentialTrace.longitudinalProjection t (c.traceMap x - referenceTrace t) = 0 →
+      TangentialTrace.longitudinalProjection t (c.traceMap (c.action.act g x) - referenceTrace
+        t) = 0 ∧ cfg (c.action.act g x) ∈ V)
+    (hout : ∀ x, c.equation x = 0 → TangentialTrace.longitudinalProjection t (c.traceMap x -
+      referenceTrace t) = 0 →
       cfg x ∈ transmissionSolutions t e p 1 V →
       x ∈ U ∧ smallTrace t (c.traceMap x)) :
     Degree.absDegree? c.action c.representation c.equation U = transmissionDegree? t e p 1 V ∧
@@ -69,9 +70,9 @@ public theorem joint
 end Yamabe.TorusCap.Boundary.DegreeComparison.SliceComparison
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Closed-to-transmission joint
@@ -79,7 +80,6 @@ namespace OAI
 Degree comparison through a partial gauge fixing at the boundary.
 -/
 
-set_option autoImplicit false
 
 public section
 noncomputable section
@@ -99,7 +99,8 @@ and `V` the transmission **guard**.
 * `hout`: such representatives are in the closed island, with small trace. -/
 theorem joint
     (t : Yamabe.Monopole.TorusAngles) (ht : t.res = ∅) (c e p : InteriorProblem traceAction)
-    (cfg : c.Configurations → e.Configurations × p.Configurations) (gau : c.GaugeGroup → e.GaugeGroup × p.GaugeGroup)
+    (cfg : c.Configurations → e.Configurations × p.Configurations) (gau : c.GaugeGroup →
+      e.GaugeGroup × p.GaugeGroup)
     (U : Set c.Configurations) (V : Set (e.Configurations × p.Configurations))
     (hc : c.IsEquivariantProblem) (he : e.IsEquivariantProblem) (hp : p.IsEquivariantProblem)
     (hm : Cutting.Match c (e.prod p) cfg gau)
@@ -109,8 +110,10 @@ theorem joint
     (hV : (e.prod p).IsIsolatedSolutionLocus (transmissionSubgroup t) (transmissionRow t 1) V)
     (hext : ∀ g, ∃ g' ∈ connectedComponent g, (gau g').2 = 1)
     (hin : ∀ x ∈ U, ∃ g,
-      TangentialTrace.longitudinalProjection t (c.traceMap (c.action.act g x) - referenceTrace t) = 0 ∧ cfg (c.action.act g x) ∈ V)
-    (hout : ∀ x, c.equation x = 0 → TangentialTrace.longitudinalProjection t (c.traceMap x - referenceTrace t) = 0 →
+      TangentialTrace.longitudinalProjection t (c.traceMap (c.action.act g x) - referenceTrace
+        t) = 0 ∧ cfg (c.action.act g x) ∈ V)
+    (hout : ∀ x, c.equation x = 0 → TangentialTrace.longitudinalProjection t (c.traceMap x -
+      referenceTrace t) = 0 →
       cfg x ∈ transmissionSolutions t e p 1 V →
       x ∈ U ∧ smallTrace t (c.traceMap x)) :
     Degree.absDegree? c.action c.representation c.equation U = transmissionDegree? t e p 1 V ∧
@@ -123,4 +126,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

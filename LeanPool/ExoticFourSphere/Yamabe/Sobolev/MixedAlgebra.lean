@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.LinearMaps
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 
-namespace OAI
-
 /-!
 # Algebraic operations on mixed plots
 
@@ -19,6 +17,8 @@ Convenience lemmas for vector space and continuous linear map operations.
 Smooth operations on pairs of fields preserve mixed regularity by
 `MixedRegularityWithin.prodMk` and `MixedRegularityWithin.post`.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -102,7 +102,8 @@ theorem const_smul {u : P → X → E} (a : ℝ) (hu : b.MixedSectionWithin n m 
   hu.smul MixedRegularityWithin.const
 
 theorem clm_prod {f : P → X → E →L[ℝ] F} {g : P → X → E →L[ℝ] G}
-    (hf : (b.hom c).MixedSectionWithin n m f s p x) (hg : (b.hom d).MixedSectionWithin n m g s p x) :
+    (hf : (b.hom c).MixedSectionWithin n m f s p x) (hg : (b.hom d).MixedSectionWithin n m g s p
+      x) :
     (b.hom (c.sum d)).MixedSectionWithin n m (fun q y => (f q y).prod (g q y)) s p x :=
   hf.localFrame.clm_prod hg.localFrame
 
@@ -116,4 +117,4 @@ end Yamabe
 
 end
 
-end OAI
+end ExoticFourSphere

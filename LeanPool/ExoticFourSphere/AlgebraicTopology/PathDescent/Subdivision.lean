@@ -8,15 +8,14 @@ module
 public import Mathlib.Topology.Subpath
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 
-namespace OAI
-
-@[expose] public section
-
 /-! # Intervals and squares for van Kampen
 
 Auxiliary definitions for working mostly with paths of variable starting and ending points.
 -/
-set_option autoImplicit false
+
+namespace ExoticFourSphere
+
+@[expose] public section
 
 namespace AlgebraicTopology.PathDescent
 
@@ -28,6 +27,7 @@ noncomputable section
 
 /-- Path with endpoints read off instead of imposed. -/
 abbrev Curve (X : Type*) [TopologicalSpace X] := C(I, X)
+/-- Abbreviation for `C(I × I, X)`. -/
 abbrev ParamSquare (X : Type*) [TopologicalSpace X] := C(I × I, X)
 
 /-- Path read over `[a,b]` (reversal allowed). -/
@@ -77,7 +77,9 @@ def asPath (γ : Curve X) : Path (γ 0) (γ 1) := ⟨γ, rfl, rfl⟩
 lemma subpath_curve {x y : X} (p : Path x y) (a b : I) :
     (p.subpath a b).toContinuousMap = part p.toContinuousMap a b := rfl
 
+/-- Row defined by `⟨fun u => H (t, u), by fun_prop⟩`. -/
 def row (H : ParamSquare X) (t : I) : Curve X := ⟨fun u => H (t, u), by fun_prop⟩
+/-- Col defined by `⟨fun t => H (t, u), by fun_prop⟩`. -/
 def col (H : ParamSquare X) (u : I) : Curve X := ⟨fun t => H (t, u), by fun_prop⟩
 @[simp] lemma row_apply (H : ParamSquare X) (t s : I) : row H t s = H (t, s) := rfl
 @[simp] lemma col_apply (H : ParamSquare X) (s t : I) : col H s t = H (t, s) := rfl
@@ -101,6 +103,7 @@ lemma col_rect (H : ParamSquare X) (a b c d t : I) :
 -- rectangle parameter path operations
 lemma path_refl_curve (x : X) : (Path.refl x).toContinuousMap = .const I x := rfl
 
+/-- Half i defined by `⟨1 / 2, by norm_num⟩`. -/
 def halfI : I := ⟨1 / 2, by norm_num⟩
 
 lemma trans_left {x y z : X} (p : Path x y) (q : Path y z) :
@@ -135,4 +138,4 @@ end AlgebraicTopology.PathDescent
 
 end
 
-end OAI
+end ExoticFourSphere

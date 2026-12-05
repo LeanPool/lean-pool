@@ -27,20 +27,18 @@ import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.AssemblyEstimates
 import LeanPool.ExoticFourSphere.Yamabe.Localization.GeometricInequalitiesBasic
 import LeanPool.ExoticFourSphere.Yamabe.Localization.CutoffProperties
 
-namespace OAI
-
 /-! # Disk bundle alignment of the patch
 
 Install a taper extending the drum and provide the tangent transports
 and collar identities for initial cap matching. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Surgery.Drilling.Assembly
 
 open Set Filter Topology MeasureTheory
-open Manifolds Monopole _root_.OAI.Yamabe.Localization TorusCap
+open Manifolds Monopole _root_.ExoticFourSphere.Yamabe.Localization TorusCap
 open scoped Yamabe.NormedInstances
 
 namespace PatchData.Valid
@@ -159,9 +157,9 @@ public theorem PatchData.Valid.exists_initialCapMatching
 end Yamabe.Surgery.Drilling.Assembly
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Drill assembly
@@ -175,16 +173,17 @@ Reference geometry, patch in cap coordinates, then supply:
 * geometry for holonomy (pocket and corridor)
 -/
 
-set_option autoImplicit false
 
 noncomputable section
 namespace Yamabe.Surgery.Drilling.Assembly
 
 open Set Filter Topology MeasureTheory
-open Manifolds Monopole _root_.OAI.Yamabe.Localization TorusCap
+open Manifolds Monopole _root_.ExoticFourSphere.Yamabe.Localization TorusCap
 open scoped Yamabe.NormedInstances
 
-public theorem _root_.OAI.Yamabe.Surgery.Drilling.exists_drilling_geometry (B ν : ℝ) (hB : 1 ≤ B) (U : ReferenceConstants) :
+public theorem _root_.ExoticFourSphere.Yamabe.Surgery.Drilling.exists_drilling_geometry (B ν
+  : ℝ) (hB : 1
+  ≤ B) (U : ReferenceConstants) :
     ∃ toy : Holonomy.CoreModel, toy.Regular ∧ ∃ C : ℝ, B ≤ C ∧
       ∀ e : ℝ, 0 < e → ∀ᶠ R in atTop,
         ∀ s : PairedFillings, s.Compatible →
@@ -276,4 +275,4 @@ end Yamabe.Surgery.Drilling.Assembly
 
 end
 
-end OAI
+end ExoticFourSphere

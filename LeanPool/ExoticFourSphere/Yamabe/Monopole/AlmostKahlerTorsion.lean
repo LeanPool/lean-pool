@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerOrbits
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.LowDegree
 
-namespace OAI
-
 /-!
 # Well-definedness and invariance of torsion sizes
 
@@ -22,7 +20,7 @@ The vectors u,v express the real and imaginary parts of the map on covectors
 α ↦ N ∧ α, scalarized by common oriented volume.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 
@@ -51,7 +49,8 @@ theorem to1_zip_co (j k : Fin 4) (x : E) :
 theorem omega_apply (v : Fin 2 → E) :
     omega θ v = θ (v 0) 0 * θ (v 1) 1 - θ (v 1) 0 * θ (v 0) 1 +
       (θ (v 0) 2 * θ (v 1) 3 - θ (v 1) 2 * θ (v 0) 3) := by
-  simp only [omega, ContinuousAlternatingMap.add_apply, Alternating.scalarWedge_one_one, to1_co, smul_eq_mul]
+  simp only [omega, ContinuousAlternatingMap.add_apply, Alternating.scalarWedge_one_one, to1_co,
+    smul_eq_mul]
 
 theorem beta_apply (v : Fin 2 → E) :
     beta θ v = (θ (v 0) 0 + I * θ (v 0) 1) * (θ (v 1) 2 + I * θ (v 1) 3) -
@@ -189,7 +188,8 @@ private theorem eq_of_eval (hθ : θ.IsInvertible) (u v : E)
   Function.LeftInverse.injective hθ.inverse_apply_self (Rn.ext h)
 
 private theorem vec_dual (p : ℂ →L[ℝ] ℝ) (α : E →L[ℝ] ℝ) (hθ : θ.IsInvertible) :
-    α (vec θ N p) = (Alternating.map p (-Alternating.scalarWedge (Alternating.of1 α) N)) (frame θ) := by
+    α (vec θ N p) = (Alternating.map p (-Alternating.scalarWedge (Alternating.of1 α) N)) (frame
+      θ) := by
   change _ = p (-Alternating.scalarWedge (Alternating.of1 α) N (frame θ))
   rw [swedge_wedgeCoefficients _ _ _ hθ]
   change _ = p (∑ i, α (frame θ i) • wedgeCoefficients θ N i)
@@ -257,7 +257,8 @@ variable (θ' : E →L[ℝ] E4)
 private theorem sizes_ext {N₀' N' : Alternating E ℂ 3}
     (hbare : ‖wedgeCoefficients θ' N₀'‖ ^ 2 = ‖wedgeCoefficients θ N₀‖ ^ 2)
     (hnorm : ‖wedgeCoefficients θ' N'‖ ^ 2 = ‖wedgeCoefficients θ N‖ ^ 2)
-    (hp : Calibration.short (wedgeCoefficients θ' N') ^ 2 = Calibration.short (wedgeCoefficients θ N) ^ 2) :
+    (hp : Calibration.short (wedgeCoefficients θ' N') ^ 2 = Calibration.short (wedgeCoefficients
+      θ N) ^ 2) :
     sizes θ' N₀' N' = sizes θ N₀ N :=
   Torsion.ext
     ((sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hbare)
@@ -277,7 +278,8 @@ theorem sizes_eq_of_omega (hθ : θ.IsInvertible) (hθ' : θ'.IsInvertible)
 theorem sizes_bar (hθ : θ.IsInvertible) (hθ' : θ'.IsInvertible)
     (hg : gram θ' = gram θ) (h : omega θ' = -omega θ) :
     sizes θ' (bar N₀) (bar N) = sizes θ N₀ N := by
-  have nt (M : Alternating E ℂ 3) : ‖wedgeCoefficients θ' (bar M)‖ ^ 2 = ‖wedgeCoefficients θ M‖ ^ 2 := by
+  have nt (M : Alternating E ℂ 3) : ‖wedgeCoefficients θ' (bar M)‖ ^ 2
+    = ‖wedgeCoefficients θ M‖ ^ 2 := by
     rw [norm_formula _ _ hθ', norm_formula _ _ hθ, hg, vec_bar_re, vec_bar_im]
     simp [vec_eq _ _ _ hθ hθ' (Or.inr h)]
   refine sizes_ext _ _ _ _ (nt _) (nt _) ?_
@@ -290,7 +292,8 @@ end sizes
 
 section torsion
 
-variable {g : Gram E} {a : TwistedAlmostKahler E} {θ θ' : E →L[ℝ] E4} {N₀ N N₀' N' : Alternating E ℂ 3}
+variable {g : Gram E} {a : TwistedAlmostKahler E} {θ θ' : E →L[ℝ] E4} {N₀ N N₀' N'
+  : Alternating E ℂ 3}
 
 theorem Represents.sizes_eq (h : Represents g a θ N₀ N) (h' : Represents g a θ' N₀' N') :
     sizes θ' N₀' N' = sizes θ N₀ N := by
@@ -344,12 +347,14 @@ theorem wedgeCoefficients_pull (L : F →L[ℝ] E) (θ : E →L[ℝ] E4) (N : Al
     rw [apply_frame _ hθ]
     exact apply_frame _ (hθ.comp hL) i
   ext i : 1
-  rw [wedgeCoefficients_apply, wedgeCoefficients_apply, show co (θ ∘L L) i = Alternating.pull L (co θ i) from rfl,
+  rw [wedgeCoefficients_apply, wedgeCoefficients_apply, show co (θ ∘L L) i
+    = Alternating.pull L (co θ i) from rfl,
       ← Alternating.pull_scalarWedge]
   change -Alternating.scalarWedge (co θ i) N (L ∘ frame (θ ∘L L)) = _
   rw [he]
 
-theorem torsion_pull (L : F →L[ℝ] E) (g : Gram E) (a : TwistedAlmostKahler E) (hL : L.IsInvertible) :
+theorem torsion_pull (L : F →L[ℝ] E) (g : Gram E) (a : TwistedAlmostKahler E) (hL
+  : L.IsInvertible) :
     torsion (g.pull L) (a.pull L) = torsion g a := by
   by_cases h : ∃ θ N₀ N, Represents g a θ N₀ N
   · obtain ⟨θ, M₀, M, h⟩ := h
@@ -381,4 +386,4 @@ end Yamabe.Monopole.TwistedAlmostKahler
 
 end
 
-end OAI
+end ExoticFourSphere

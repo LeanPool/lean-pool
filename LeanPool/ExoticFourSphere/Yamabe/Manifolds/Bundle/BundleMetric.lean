@@ -8,12 +8,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Forms
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorBundle
 
-namespace OAI
-
 /-! A metric on a vector bundle is represented by a field of bilinear forms.
 Local metric hypotheses are bundled in the predicate `P.SmoothFiberMetricWithin n g s x`: a section
 of `P.gram` of regularity n within s at x, which is a metric near x within s
 (and at x itself, even if x ∉ s). -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
@@ -30,6 +30,10 @@ abbrev gram (P : VectorBundle X E) : VectorBundle X (Gram E) :=
 
 variable [TopologicalSpace X] [Space X]
 
+/--
+Smooth fiber metric within defined by
+`P.gram.SmoothSectionWithin n g s x ∧ ∀ᶠ y in 𝓝[insert x s] x, IsGram (g y)`.
+-/
 def SmoothFiberMetricWithin (P : VectorBundle X E) (n : ℕ∞) (g : X → Gram E) (s : Set X)
     (x : X) : Prop :=
   P.gram.SmoothSectionWithin n g s x ∧ ∀ᶠ y in 𝓝[insert x s] x, IsGram (g y)
@@ -52,4 +56,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -15,11 +15,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorLiftLie
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Curvature
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Basic
 
-namespace OAI
-
 /-!
 # Spinor spin curvature
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -44,10 +44,12 @@ private lemma wPos_eq (X : Lie SO4) (a : Spinor) :
   change Spinor.spin.dLie X.1 a = _
   rw [Spinor.dLie_spin, SO4.positive_eq_sum X]
   simp only [map_smul, map_sum, smul_apply, sum_apply, ← Spinor.scalar_mul, Spinor.cliff_apply,
-    Spinor.cliff'_apply, map_neg, neg_apply, smul_neg, Finset.sum_neg_distrib, neg_div, one_div, neg_smul]
+    Spinor.cliff'_apply, map_neg, neg_apply, smul_neg, Finset.sum_neg_distrib, neg_div, one_div,
+      neg_smul]
 
 private lemma dLie_pos :
-    SpinGaugeGroup.pos.dLie = (wPos ∘L SpinGaugeGroup.rot.dLie) + (Spinor.act ∘L SpinGaugeGroup.adj.dLie) := by
+    SpinGaugeGroup.pos.dLie = (wPos ∘L SpinGaugeGroup.rot.dLie) + (Spinor.act ∘L
+      SpinGaugeGroup.adj.dLie) := by
   refine DFunLike.ext _ _ fun x ↦ ?_
   simp only [SpinGaugeGroup.dLie_pos, add_apply, wPos, comp_apply,
     SpinGaugeGroup.dLie_rot, SpinGaugeGroup.dLie_adj]
@@ -64,10 +66,12 @@ private lemma wNeg_eq (X : Lie SO4) (a : Spinor) :
   change Spinor.spin.dLie X.2 a = _
   rw [Spinor.dLie_spin, SO4.negative_eq_sum X]
   simp only [map_smul, map_sum, smul_apply, sum_apply, ← Spinor.scalar_mul, Spinor.cliff_apply,
-    Spinor.cliff'_apply, map_neg, neg_apply, smul_neg, Finset.sum_neg_distrib, neg_div, one_div, neg_smul]
+    Spinor.cliff'_apply, map_neg, neg_apply, smul_neg, Finset.sum_neg_distrib, neg_div, one_div,
+      neg_smul]
 
 private lemma dLie_neg :
-    SpinGaugeGroup.neg.dLie = (wNeg ∘L SpinGaugeGroup.rot.dLie) + (Spinor.act ∘L SpinGaugeGroup.adj.dLie) := by
+    SpinGaugeGroup.neg.dLie = (wNeg ∘L SpinGaugeGroup.rot.dLie) + (Spinor.act ∘L
+      SpinGaugeGroup.adj.dLie) := by
   refine DFunLike.ext _ _ fun x ↦ ?_
   simp only [SpinGaugeGroup.dLie_neg, add_apply, wNeg, comp_apply,
     SpinGaugeGroup.dLie_rot, SpinGaugeGroup.dLie_adj]
@@ -82,25 +86,29 @@ theorem spin_lichnerowicz
     (hα : P.SmoothConnection ⊤ α)
     (hlc : LeviCivitaCompatible SO4.gl θ P α) (x : X) (v : Spinor) :
     curvatureTerm (V := ImaginaryQuaternion) Spinor.cliff Spinor.cliff' Spinor.spin.dLie
-      (Alternating.map (fst ℝ ImaginaryQuaternion ImaginaryQuaternion) (Alternating.pull (θ x).inverse (P.curvature α x))) v =
+      (Alternating.map (fst ℝ ImaginaryQuaternion ImaginaryQuaternion) (Alternating.pull (θ
+        x).inverse (P.curvature α x))) v =
       (θ.metric.scalar x / 4) • v := by
   have ht : Solder.RegularWithin (P.push SO4.gl) 2 θ univ x :=
     ⟨Bundle.SmoothSectionWithin.of_le (hθ x).1 le_top, (hθ x).2⟩
   rw [curvatureTerm_map]
   exact lichnerowicz (rot := SO4.gl) (by simp)
     Spinor.cliff'_cliff Spinor.cliff_cliff' (mem_univ x) uniqueDiffOnLeaves_univ
-    (Bundle.RegularWithin.of_le (hP x) le_top) ht (Bundle.SmoothConnectionWithin.of_le (hα x) le_top) (.of_forall hlc)
+    (Bundle.RegularWithin.of_le (hP x) le_top) ht (Bundle.SmoothConnectionWithin.of_le (hα x)
+      le_top) (.of_forall hlc)
     wPos E4.basis wPos_eq v
 
 /-- Split matter curvature according to the Lie algebra factors. -/
 theorem matter_curvatureTerm (F : Alternating E4 (Lie SpinGaugeGroup) 2) :
     spinorCliffordPair.curvatureTerm F =
       curvatureTerm (V := ImaginaryQuaternion) Spinor.cliff Spinor.cliff' Spinor.spin.dLie
-        (Alternating.map (fst ℝ ImaginaryQuaternion ImaginaryQuaternion) (Alternating.map SpinGaugeGroup.rot.dLie F)) +
+        (Alternating.map (fst ℝ ImaginaryQuaternion ImaginaryQuaternion) (Alternating.map
+          SpinGaugeGroup.rot.dLie F)) +
       curvatureTerm Spinor.cliff Spinor.cliff' Spinor.act
         (Alternating.map SpinGaugeGroup.adj.dLie F) := by
   change curvatureTerm Spinor.cliff Spinor.cliff' SpinGaugeGroup.pos.dLie F = _
-  rw [dLie_pos, curvatureTerm_add, add_apply, curvatureTerm_map, curvatureTerm_map, curvatureTerm_map]
+  rw [dLie_pos, curvatureTerm_add, add_apply, curvatureTerm_map, curvatureTerm_map,
+    curvatureTerm_map]
 
 /-- Spinor curvature, scalar case (flat gauge part), both chiralities. -/
 theorem matter_lichnerowicz
@@ -109,7 +117,8 @@ theorem matter_lichnerowicz
     (hθ : Solder.Regular (B.push SpinGaugeGroup.rotRep) ⊤ θ)
     (hA : B.SmoothConnection ⊤ A)
     (hlc : LeviCivitaCompatible SpinGaugeGroup.rotRep θ B A) (x : X)
-    (hz : (B.push SpinGaugeGroup.adj).curvature (Connection.push SpinGaugeGroup.adj A) x = 0) (v : Spinor) :
+    (hz : (B.push SpinGaugeGroup.adj).curvature (Connection.push SpinGaugeGroup.adj A) x = 0) (v
+      : Spinor) :
     spinorCliffordPair.curvatureTerm (Alternating.pull (θ x).inverse (B.curvature A x)) v =
       (θ.metric.scalar x / 4) • v ∧
     spinorCliffordPair.flip.curvatureTerm (Alternating.pull (θ x).inverse (B.curvature A x)) v =
@@ -118,9 +127,11 @@ theorem matter_lichnerowicz
     ⟨Bundle.SmoothSectionWithin.of_le (hθ x).1 le_top, (hθ x).2⟩
   have hb : B.RegularWithin 2 univ x := Bundle.RegularWithin.of_le (hB x) le_top
   have ha : B.SmoothConnectionWithin 1 A univ x := Bundle.SmoothConnectionWithin.of_le (hA x) le_top
-  have hz' : Alternating.map SpinGaugeGroup.adj.dLie (Alternating.pull (θ x).inverse (B.curvature A x)) = 0 := by
+  have hz' : Alternating.map SpinGaugeGroup.adj.dLie (Alternating.pull (θ x).inverse
+    (B.curvature A x)) = 0 := by
     unfold Bundle.curvature at *
-    rw [← Alternating.pull_map, ← Bundle.curvatureWithin_push _ (mem_univ _) uniqueDiffOnLeaves_univ hb ha, hz, Alternating.pull_zero]
+    rw [← Alternating.pull_map, ← Bundle.curvatureWithin_push _ (mem_univ _)
+      uniqueDiffOnLeaves_univ hb ha, hz, Alternating.pull_zero]
   constructor
   · change curvatureTerm Spinor.cliff Spinor.cliff' SpinGaugeGroup.pos.dLie _ v = _
     rw [dLie_pos, curvatureTerm_add, add_apply, ← curvatureTerm_map (w := Spinor.act),
@@ -141,4 +152,4 @@ end Yamabe.Dirac
 
 end
 end
-end OAI
+end ExoticFourSphere

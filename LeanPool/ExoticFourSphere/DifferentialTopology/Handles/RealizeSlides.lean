@@ -8,16 +8,15 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.PairIntersections
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.PrescribeAttachingCircle
 
-namespace OAI
+/-! Applying the column move. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-
-/-! Applying the column move. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -29,7 +28,8 @@ variable {M X Y : Type}
 
 variable {l : FramedTwoSpheres I M} {p : FramedTwoSpheres J M} {D : I → M → twoSphere}
 
-def sphereClasses (p : FramedTwoSpheres J M) : J → reducedH₂ M := fun j => sphereClass (coreSphere p j)
+def sphereClasses (p : FramedTwoSpheres J M) : J → reducedH₂ M := fun j =>
+  sphereClass (coreSphere p j)
 
 -- Geometric realization of the initial slide.
 def RealizesAttachingSpheres (s : Trace M Y) (p : FramedTwoSpheres J M) :=
@@ -56,16 +56,19 @@ lemma RealizesAttachingSpheres.reindex [Finite I] (a : RealizesAttachingSpheres 
 
 lemma RealizesAttachingSpheres.negate_sphereClass (a : RealizesAttachingSpheres s p)
     (j : J) :
-   ∃ q, RealizesAttachingSpheres s q ∧ sphereClasses q = update (sphereClasses p) j (-sphereClasses p j) := by
+   ∃ q, RealizesAttachingSpheres s q ∧ sphereClasses q = update (sphereClasses p) j
+     (-sphereClasses p j) := by
  obtain ⟨g, c, b, rfl⟩ := a
  let z := (splitLastAxis 2).reflect.transition (splitLastAxis 2)
  let h (k : J) := if k = j then z else LinearIsometryEquiv.refl ℝ _
  let l (_ : J) := LinearIsometryEquiv.refl ℝ (euclidean 2)
- refine ⟨_, ⟨_, _, b.reframe (e :=.refl _) (k' := constantIndex J 3) (h' := constantIndex J 2) h l, by rw [b.trace_reframe]⟩, funext fun k => ?_⟩
+ refine ⟨_, ⟨_, _, b.reframe (e :=.refl _) (k' := constantIndex J 3) (h' :=
+   constantIndex J 2) h l, by rw [b.trace_reframe]⟩, funext fun k => ?_⟩
  change sphereClass (coreSphere p k ∘ sphereIsometry (h k)) = _
  by_cases v : k = j
  · obtain rfl := v
-   simp [h, update_self, sphereClass_pre (continuousOn_univ.mp (b.sourceAdmissible.core_embeddingOn _).cont)
+   simp [h, update_self, sphereClass_pre (continuousOn_univ.mp
+     (b.sourceAdmissible.core_embeddingOn _).cont)
      (diffeo_sphereIsometry z).cont, z, degree_flip, sphereClasses]
  simp [v, h]; rfl
 
@@ -119,7 +122,8 @@ lemma ClosedUnderSlides.exists_framedDualData
  let := Fintype.ofFinite J
  choose D m using a.admissibleAttachments.exists_normalCollapse
  choose G g using u.admissibleAttachments.exists_normalCollapse
- obtain ⟨_, ⟨q, r, rfl⟩, e, h⟩ := (d.closedUnderColumnOperations a u f c v m).exists_reindexing_by_basis
+ obtain ⟨_, ⟨q, r, rfl⟩, e, h⟩ := (d.closedUnderColumnOperations a u f c v
+   m).exists_reindexing_by_basis
       (o.closedUnderColumnOperations u a f (by simpa using c.rev) w g)
  exact ⟨_, _, ⟨a.admissibleAttachments, (r.reindex e).admissibleAttachments, m, h⟩, r.reindex e⟩
 
@@ -139,9 +143,11 @@ lemma FramedDualData.transport_isotopy {U : Set M} {e : M ≃ₜ M}
    ⟨a.leftAdmissible, a.rightAdmissible.cast k.diffeo, a.normalCollapse, fun j => by
         unfold intersectionMatrix
         have r := congr_arg (· sphereGenerator)
-           (inducedMapH₂_homotopicOn ((k.homotopicOn.weaken Subset.rfl Subset.rfl (empty_subset _)).front
+           (inducedMapH₂_homotopicOn ((k.homotopicOn.weaken Subset.rfl Subset.rfl (empty_subset
+             _)).front
               (a.rightAdmissible.core_embeddingOn j).cont (mapsTo_univ _ _)))
-        change sphereClass (coreSphere p j) = sphereClass (coreSphere (mapAttachingFamily e p) j) at r
+        change sphereClass (coreSphere p j) = sphereClass (coreSphere (mapAttachingFamily e p)
+          j) at r
         rw [←r]; exact a.basisMatrix j⟩
 
 lemma FramedDualData.exists_algebraicallyDual
@@ -150,7 +156,8 @@ lemma FramedDualData.exists_algebraicallyDual
   (d : HasDimension M 4) :
   ∃ p, AlgebraicallyDual l p D ∧ RealizesAttachingSpheres s p := by
  obtain ⟨_, _, _, k, t⟩ := (a.rightAdmissible.transverse_core_spheres a.leftAdmissible).exists
- refine ⟨_, ⟨a.transport_isotopy k, d, fun i j x y e => (t j i y x ?_ e.symm).swap⟩, u.transport_isotopy k⟩
+ refine ⟨_, ⟨a.transport_isotopy k, d, fun i j x y e => (t j i y x ?_ e.symm).swap⟩,
+   u.transport_isotopy k⟩
  rw [height_euclideanSphere 3 x, height_euclideanSphere 3 y, d]
 
 end DifferentialTopology.Handles
@@ -159,4 +166,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

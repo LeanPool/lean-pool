@@ -8,13 +8,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CalibrationTestBound
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.WedgeBound
 
-namespace OAI
-
 /-!
 # Wedge estimates on unit tuples
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public noncomputable section
 namespace Yamabe.Surgery
 open Manifolds
@@ -56,11 +55,12 @@ end UnitBallBound
 lemma SignedCalibration.bound_beta (e f : Alternating E ℂ 1) (q : ℝ) (l : Alternating E ℝ 1)
     (n : Alternating E ℂ 3) :
     UnitBallBound (SignedCalibration.ofFrame e f q l n).metric 2 (e ⋏ᵢ f) := by
-  apply ((SignedCalibration.bound_e e f q l n).complexWedge (SignedCalibration.bound_f e f q l n)).mono
+  apply ((SignedCalibration.bound_e e f q l n).complexWedge (SignedCalibration.bound_f e f q l
+    n)).mono
   norm_num [Nat.choose]
 
 end Yamabe.Surgery
 
 end
 
-end OAI
+end ExoticFourSphere

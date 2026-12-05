@@ -8,11 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ProductGeometry.SurfaceConvertedData
 import Mathlib.Analysis.Calculus.Deriv.CompMul
 
-namespace OAI
-
 /-!
 # Scalar analysis of converted profiles
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -26,11 +26,11 @@ variable {s c p : ℝ}
 
 /-! ### Hyperbolic model -/
 
-lemma hyperV_contDiffAt (h : 0 < p^2 + c^2) : ContDiffAt ℝ ∞ (hyperV c) p :=
+lemma hyperV_contDiffAt (h : 0 < p ^ 2 + c ^ 2) : ContDiffAt ℝ ∞ (hyperV c) p :=
   (((contDiffAt_id.pow 2).add contDiffAt_const).sqrt h.ne').log
     (Real.sqrt_pos.mpr h).ne'
 
-lemma hyperV_deriv (h : 0 < p^2 + c^2) : HasDerivAt (hyperV c) (p * hyperU c p) p := by
+lemma hyperV_deriv (h : 0 < p ^ 2 + c ^ 2) : HasDerivAt (hyperV c) (p * hyperU c p) p := by
   have H := Real.sqrt_pos.mpr h
   have d : HasDerivAt (fun r : ℝ => r^2+c^2) (2*p) p := by
     simpa using (hasDerivAt_pow 2 p).add_const (c^2)
@@ -39,7 +39,7 @@ lemma hyperV_deriv (h : 0 < p^2 + c^2) : HasDerivAt (hyperV c) (p * hyperU c p) 
   field_simp
   rw [Real.sq_sqrt h.le]
 
-lemma hyperU_deriv (h : 0 < p^2 + c^2) :
+lemma hyperU_deriv (h : 0 < p ^ 2 + c ^ 2) :
     HasDerivAt (hyperU c) (-(2*p)/(p^2+c^2)^2) p := by
   have d : HasDerivAt (fun r : ℝ => r^2+c^2) (2*p) p := by
     simpa using (hasDerivAt_pow 2 p).add_const (c^2)
@@ -69,9 +69,10 @@ lemma cutoff_inner (hp : |p| ≤ w) : cutoff =ᶠ[𝓝 p] fun _ => 0 := by
   have h : p^2 < 2*w^2 :=
     lt_of_le_of_lt (sq_le_sq.mpr (hp.trans (le_abs_self _))) (by nlinarith)
   filter_upwards [(continuousAt_id.pow 2).eventually (gt_mem_nhds h)] with t ht
-  exact Real.smoothTransition.zero_of_nonpos (sub_nonpos.mpr ((div_lt_iff₀ (pow_pos hw _)).mpr ht).le)
+  exact Real.smoothTransition.zero_of_nonpos (sub_nonpos.mpr ((div_lt_iff₀ (pow_pos hw _)).mpr
+    ht).le)
 
-lemma cutoff_outer (hp : 2*w ≤ |p|) : cutoff =ᶠ[𝓝 p] fun _ => 1 := by
+lemma cutoff_outer (hp : 2 * w ≤ |p|) : cutoff =ᶠ[𝓝 p] fun _ => 1 := by
   have hw := width_pos
   have h : 3*w^2 < p^2 :=
     lt_of_lt_of_le (show 3*w^2 < (2*w)^2 by nlinarith)
@@ -129,7 +130,7 @@ lemma deltaV_deriv (p : ℝ) : HasDerivAt deltaV (p * deltaU p) p := by
   · rw [deltaU, mul_div_cancel₀ _ hp]
     exact (deltaV_contDiff.differentiable (by simp) p).hasDerivAt
 
-lemma staticV_outer (hp : 2*w ≤ |p|) :
+lemma staticV_outer (hp : 2 * w ≤ |p|) :
     (fun t => Real.log t + deltaV t) =ᶠ[𝓝 p] hyperV c₀ := by
   filter_upwards [cutoff_outer hp] with t ht
   rw [deltaV, ht, one_mul, add_sub_cancel]
@@ -139,7 +140,7 @@ lemma staticV_deriv (hp : p ≠ 0) :
   rw [mul_add, show p * (p^2)⁻¹ = p⁻¹ by field_simp]
   exact (Real.hasDerivAt_log hp).add (deltaV_deriv p)
 
-lemma staticU_outer (hp : 2*w ≤ |p|) :
+lemma staticU_outer (hp : 2 * w ≤ |p|) :
     (fun t => (t^2)⁻¹ + deltaU t) =ᶠ[𝓝 p] hyperU c₀ := by
   have hne : p ≠ 0 := abs_pos.mp ((mul_pos zero_lt_two width_pos).trans_le hp)
   filter_upwards [(staticV_outer hp).deriv, eventually_ne_nhds hne] with t ht hne'
@@ -154,9 +155,9 @@ lemma staticU_pos (hp : p ≠ 0) : 0 < (p^2)⁻¹ + deltaU p := by
     apply sub_nonneg.mpr
     rw [← Real.log_abs]
     exact Real.log_le_log (abs_pos.mpr hp)
-      (by rw [← Real.sqrt_sq_eq_abs]; exact Real.sqrt_le_sqrt (le_add_of_nonneg_right (sq_nonneg _)))
+      (by rw [← Real.sqrt_sq_eq_abs]; exact Real.sqrt_le_sqrt (le_add_of_nonneg_right (sq_nonneg
+        _)))
   have hcut : 0 ≤ deriv cutoff p / p := by
-
     let g := fun r : ℝ => Real.smoothTransition (r / w^2 - 2)
     have hm : Monotone g := fun _ _ hxy =>
       Real.smoothTransition.monotone
@@ -219,7 +220,8 @@ lemma U_pinchedCollar_ev (hs : 0 < s) (hp : |p| ≤ w) :
 lemma U_pinchedCollar (hs : 0 < s) (hp : |p| ≤ w) :
     U s p = ToricCorner.ExceptionalProfile.U s p := (U_pinchedCollar_ev hs hp).eq_of_nhds
 
-lemma V_pinchedCollar (hs : 0 < s) (hp : |p| ≤ w) : V s p = ToricCorner.ExceptionalProfile.V s p := by
+lemma V_pinchedCollar (hs : 0 < s) (hp : |p| ≤ w) : V s p = ToricCorner.ExceptionalProfile.V s p
+  := by
   rw [V_seed hs, (deltaV_inner hp).eq_of_nhds, add_zero]
 
 lemma U_cusp (hs : s ≤ |p|) (hp : |p| ≤ w) : U s p = hyperU 0 p := by
@@ -231,17 +233,17 @@ lemma U_cusp_ev (hs : s < |p|) (hp : |p| ≤ w) : U s =ᶠ[𝓝 p] hyperU 0 := b
   filter_upwards [deltaU_inner hp, continuousAt_id.abs.eventually (lt_mem_nhds hs)] with t ht hs'
   rw [U_base (show s ≤ |t| from le_of_lt hs'), ht, add_zero, hyperU_zero]
 
-lemma U_hyper_ev (hs : s ≤ w) (hp : 2*w ≤ |p|) :
+lemma U_hyper_ev (hs : s ≤ w) (hp : 2 * w ≤ |p|) :
     U s =ᶠ[𝓝 p] hyperU c₀ := by
   have hp' : s < |p| := lt_of_le_of_lt hs (lt_of_lt_of_le (by linarith [width_pos]) hp)
   filter_upwards [staticU_outer hp, continuousAt_id.abs.eventually (lt_mem_nhds hp')]
     with t ht hp''
   exact (U_base (le_of_lt hp'')).trans ht
 
-lemma U_hyper (hs : s ≤ w) (hp : 2*w ≤ |p|) :
+lemma U_hyper (hs : s ≤ w) (hp : 2 * w ≤ |p|) :
     U s p = hyperU c₀ p := (U_hyper_ev hs hp).eq_of_nhds
 
-lemma V_hyper (hs : s ≤ w) (hp : 2*w ≤ |p|) :
+lemma V_hyper (hs : s ≤ w) (hp : 2 * w ≤ |p|) :
     V s p = hyperV c₀ p := by
   have hp' : s < |p| := lt_of_le_of_lt hs (lt_of_lt_of_le (by linarith [width_pos]) hp)
   exact (V_base hp'.le).trans (staticV_outer hp).eq_of_nhds
@@ -257,7 +259,8 @@ lemma U_pos (hs : s ≤ w) (hp : 0 < s ∨ p ≠ 0) : 0 < U s p := by
 
 lemma V_deriv (hp : 0 < s ∨ p ≠ 0) : HasDerivAt (V s) (p * U s p) p := by
   by_cases hs : 0 < s
-  · rw [show V s = fun t => ToricCorner.ExceptionalProfile.V s t + deltaV t from funext (V_seed hs), U_seed hs, mul_add]
+  · rw [show V s = fun t => ToricCorner.ExceptionalProfile.V s t
+    + deltaV t from funext (V_seed hs), U_seed hs, mul_add]
     exact (ToricCorner.ExceptionalProfile.V_hasDerivAt hs _).add (deltaV_deriv p)
   · have h (t : ℝ) : s ≤ |t| := (not_lt.mp hs).trans (abs_nonneg _)
     rw [show V s = fun t => Real.log t + deltaV t from funext (fun t => V_base (h t)), U_base (h p)]
@@ -311,7 +314,7 @@ the origin before invoking compactness.
 variable {a : ℝ}
 
 lemma slope_dilate {u v : ℝ → ℝ} (ha : 0 < a)
-    (h : u =ᶠ[𝓝 p] fun t => a^2 * v (a*t)) :
+    (h : u =ᶠ[𝓝 p] fun t => a ^ 2 * v (a * t)) :
     |Profile.logSlope u p| / Real.sqrt (u p) =
       |Profile.logSlope v (a*p)| / Real.sqrt (v (a*p)) := by
   have hm : Profile.logSlope u p = a * Profile.logSlope v (a*p) := by
@@ -329,7 +332,7 @@ lemma pinchedCollarU_dilate (ha : 0 < a) (s p : ℝ) :
   rw [mul_div_mul_left _ _ ha.ne', mul_pow, ← mul_div_assoc,
     mul_div_mul_left _ _ (pow_ne_zero _ ha.ne')]
 
-lemma U_dilate (ha : 0 < a) (hp : |p| ≤ w) (hap : |a*p| ≤ w) :
+lemma U_dilate (ha : 0 < a) (hp : |p| ≤ w) (hap : |a * p| ≤ w) :
     ∀ᶠ t in 𝓝 p, ∀ s, U s t = a^2 * U (a*s) (a*t) := by
   filter_upwards [deltaU_inner hp,
     (continuousAt_const.mul continuousAt_id).eventually (deltaU_inner hap)] with t ht ht' s
@@ -339,7 +342,7 @@ lemma U_dilate (ha : 0 < a) (hp : |p| ≤ w) (hap : |a*p| ≤ w) :
   · exact pinchedCollarU_dilate ha _ _
   · rw [mul_pow, mul_inv, ← mul_assoc, mul_inv_cancel₀ (pow_ne_zero _ ha.ne'), one_mul]
 
-lemma V_dilate (ha : 0 < a) (hp : |p| ≤ w) (hap : |a*p| ≤ w) (hn : 0 < s ∨ p ≠ 0) :
+lemma V_dilate (ha : 0 < a) (hp : |p| ≤ w) (hap : |a * p| ≤ w) (hn : 0 < s ∨ p ≠ 0) :
     (fun t => V t p) =ᶠ[𝓝 s] fun t => V (a*t) (a*p) - Real.log a := by
   have ev : ∀ᶠ t in 𝓝 s, 0 < t ∨ p ≠ 0 :=
     hn.elim (fun h => (lt_mem_nhds h).mono fun _ => Or.inl)
@@ -366,7 +369,7 @@ def profileBound (s p : ℝ) : ℝ :=
     |Profile.logSlope (U s) p| / Real.sqrt (U s p)
 
 lemma profileBound_dilate (ha' : 1 ≤ a) (hs : s ≤ w) (hp : |p| ≤ w)
-    (hap : |a*p| ≤ w) (hn : 0 < s ∨ p ≠ 0) :
+    (hap : |a * p| ≤ w) (hn : 0 < s ∨ p ≠ 0) :
     profileBound s p ≤ profileBound (a*s) (a*p) := by
   have ha := zero_lt_one.trans_le ha'
   have huall : ∀ t, U t p = a^2 * U (a*t) (a*p) :=
@@ -379,7 +382,6 @@ lemma profileBound_dilate (ha' : 1 ≤ a) (hs : s ≤ w) (hp : |p| ≤ w)
     rw [Profile.q, Profile.q, hu, show V s p = _ from hv.eq_of_nhds, Real.exp_sub,
       Real.exp_log ha, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq ha.le]
     field_simp
-
   have quad : p^2 * U s p = (a*p)^2 * U (a*s) (a*p) := by rw [hu]; ring
   have du : s * deriv (fun t => U t p) s / U s p =
       a*s * deriv (fun t => U t (a*p)) (a*s) / U (a*s) (a*p) := by
@@ -398,7 +400,7 @@ lemma profileBound_dilate (ha' : 1 ≤ a) (hs : s ≤ w) (hp : |p| ≤ w)
   rw [hu]
   exact inv_anti₀ hpos (le_mul_of_one_le_left hpos.le (one_le_pow₀ ha'))
 
-lemma cder_first {f : ℝ → ℝ → ℝ} (hf : ContDiffAt ℝ ∞ (Function.uncurry f) (s,p)) :
+lemma cder_first {f : ℝ → ℝ → ℝ} (hf : ContDiffAt ℝ ∞ (Function.uncurry f) (s, p)) :
     ContinuousAt (fun z : ℝ × ℝ => deriv (fun t => f t z.2) z.1) (s,p) := by
   let g := fun (z : ℝ × ℝ) (t : ℝ) => f t z.2
   have h : ContDiffAt ℝ ∞ (Function.uncurry g) ((s,p), s) :=
@@ -407,7 +409,7 @@ lemma cder_first {f : ℝ → ℝ → ℝ} (hf : ContDiffAt ℝ ∞ (Function.un
     h.fderiv contDiffAt_fst (by simp)
   exact h'.continuousAt.clm_apply continuousAt_const
 
-lemma cder_second {f : ℝ → ℝ → ℝ} (hf : ContDiffAt ℝ ∞ (Function.uncurry f) (s,p)) :
+lemma cder_second {f : ℝ → ℝ → ℝ} (hf : ContDiffAt ℝ ∞ (Function.uncurry f) (s, p)) :
     ContinuousAt (fun z : ℝ × ℝ => deriv (f z.1) z.2) (s,p) := by
   exact (cder_first (f := fun t r => f r t)
     (hf.comp (p,s) (contDiffAt_snd.prodMk contDiffAt_fst))).comp_of_eq (x := (s,p))
@@ -447,7 +449,8 @@ lemma profileBound_bound : ∃ K : ℝ, 1 ≤ K ∧ ∀ s p, 0 ≤ s → s ≤ w
   have hco : ContinuousOn (Function.uncurry profileBound) shell := by
     rintro ⟨s,p⟩ ⟨⟨hs,_⟩,hh⟩
     have hn : 0 < max s |p| := hw.trans_le hh
-    exact (profileBound_continuous hs.2 ((lt_max_iff.mp hn).imp_right abs_pos.mp)).continuousWithinAt
+    exact (profileBound_continuous hs.2 ((lt_max_iff.mp hn).imp_right
+      abs_pos.mp)).continuousWithinAt
   obtain ⟨K,hK⟩ := hc.bddAbove_image hco
   have hk (s p : ℝ) (hs0 : 0 ≤ s) (hs : s ≤ w) (hp : |p| ≤ 1) (h : w ≤ max s |p|) :
       profileBound s p ≤ max K 1 :=
@@ -457,7 +460,6 @@ lemma profileBound_bound : ∃ K : ℝ, 1 ≤ K ∧ ∀ s p, 0 ≤ s → s ≤ w
   intro s p hs0 hs hn hp
   by_cases hh : w ≤ max s |p|
   · exact hk s p hs0 hs hp hh
-
   obtain ⟨a,ha,h,ha'⟩ := normalize hn
   have hm := lt_of_not_ge hh
   obtain ⟨hs',hp'⟩ := max_le_iff.mp h.le
@@ -485,7 +487,8 @@ lemma converted_bounds : ∃ K : ℝ, 1 ≤ K ∧ ∀ s p, 0 ≤ s → s ≤ con
     (inv_le_comm₀ (zero_lt_one.trans_le hK) hq).mpr h₃,h₄,h₅,h₆,(div_le_iff₀ hsq).mp h₇⟩
 
 lemma pinchedCollar_slope_bound : ∃ K : ℝ, 1 ≤ K ∧ ∀ s p, 0 < s →
-    |Profile.logSlope (ToricCorner.ExceptionalProfile.U s) p| ≤ K * Real.sqrt (ToricCorner.ExceptionalProfile.U s p) := by
+    |Profile.logSlope (ToricCorner.ExceptionalProfile.U s) p| ≤ K
+      * Real.sqrt (ToricCorner.ExceptionalProfile.U s p) := by
   obtain ⟨K,hK,h⟩ := converted_bounds
   refine ⟨K,hK,?_⟩
   intro s p hs
@@ -493,7 +496,8 @@ lemma pinchedCollar_slope_bound : ∃ K : ℝ, 1 ≤ K ∧ ∀ s p, 0 < s →
   obtain ⟨hs',hp'⟩ := max_le_iff.mp hw.le
   have has := mul_pos ha hs
   have he : ToricCorner.ExceptionalProfile.U s =ᶠ[𝓝 p] fun t => a^2 * U (a*s) (a*t) := by
-    filter_upwards [(continuousAt_const.mul continuousAt_id).eventually (U_pinchedCollar_ev has hp')]
+    filter_upwards [(continuousAt_const.mul continuousAt_id).eventually (U_pinchedCollar_ev has
+      hp')]
       with t ht
     rw [show U (a*s) (a*t) = ToricCorner.ExceptionalProfile.U (a*s) (a*t) from ht]
     exact pinchedCollarU_dilate ha _ _
@@ -507,12 +511,12 @@ lemma pinchedCollar_slope_bound : ∃ K : ℝ, 1 ≤ K ∧ ∀ s p, 0 < s →
 lemma sqrt_hyperU (p c : ℝ) :
     Real.sqrt (hyperU c p) = (hyperH c p)⁻¹ := Real.sqrt_inv _
 
-lemma hyper_q (h : 0 < p^2 + c^2) :
+lemma hyper_q (h : 0 < p ^ 2 + c ^ 2) :
     Profile.q (hyperU c) (hyperV c) p = 1 := by
   have hh : 0 < hyperH c p := Real.sqrt_pos.mpr h
   rw [Profile.q, hyperV, Real.exp_log hh, sqrt_hyperU, mul_inv_cancel₀ hh.ne']
 
-lemma hyper_slope (h : 0 < p^2 + c^2) :
+lemma hyper_slope (h : 0 < p ^ 2 + c ^ 2) :
     Profile.logSlope (hyperU c) p = 0 := by
   rw [Profile.logSlope, (hyperU_deriv h).deriv, hyperU]
   field_simp
@@ -549,7 +553,7 @@ lemma angular_deriv {u : ℝ → ℝ} (hu : DifferentiableAt ℝ u p) (hp : 0 < 
   grind [Real.sq_sqrt]
 
 lemma l_bound_model {u b K : ℝ} (hu : 0 < u) (hb : |b| ≤ K * Real.sqrt u)
-    (v : ℝ×ℝ) (hv : u * v.1 * v.1 + u⁻¹ * v.2 * v.2 ≤ 1) :
+    (v : ℝ × ℝ) (hv : u * v.1 * v.1 + u⁻¹ * v.2 * v.2 ≤ 1) :
     |b * v.1| ≤ K := by
   have hs := Real.sqrt_pos.mpr hu
   have hk : 0 ≤ K :=
@@ -565,20 +569,25 @@ lemma l_bound_model {u b K : ℝ} (hu : 0 < u) (hb : |b| ≤ K * Real.sqrt u)
     (by rw [mul_assoc]; exact mul_le_of_le_one_right hk h)
 
 lemma pinchedCollar_metric_bound (hs : 0 < s) (hs' : s ≤ 1) (hp : |p| ≤ 1) (v : ℝ × ℝ) :
-    p^2 * (ToricCorner.ExceptionalProfile.U s p * v.1 * v.1 + (ToricCorner.ExceptionalProfile.U s p)⁻¹ * v.2 * v.2) ≤ 1602 * ‖v‖^2 := by
+    p^2 * (ToricCorner.ExceptionalProfile.U s p * v.1 * v.1 + (ToricCorner.ExceptionalProfile.U
+      s p)⁻¹ * v.2 * v.2) ≤ 1602 * ‖v‖^2 := by
   have hx : p^2 * ToricCorner.ExceptionalProfile.U s p ≤ 1600 := by
     rw [mul_comm]
     exact (mul_le_mul_of_nonneg_left (by
       simpa using pow_le_pow_left₀ (abs_nonneg p) (le_max_left |p| s) 2)
-      (ToricCorner.ExceptionalProfile.U_pos hs p).le).trans (ToricCorner.ExceptionalProfile.U_max hs p)
+      (ToricCorner.ExceptionalProfile.U_pos hs p).le).trans
+        (ToricCorner.ExceptionalProfile.U_max hs p)
   have hp' : p^2 ≤ 1 := by simpa using pow_le_pow_left₀ (abs_nonneg p) hp 2
   have hy : p^2 * (ToricCorner.ExceptionalProfile.U s p)⁻¹ ≤ 2 := by
-    have h := inv_anti₀ (show 0 < (p^2 + s^2)⁻¹ by positivity) (ToricCorner.ExceptionalProfile.U_lower hs p)
+    have h := inv_anti₀ (show 0 < (p^2 + s^2)⁻¹ by positivity)
+      (ToricCorner.ExceptionalProfile.U_lower hs p)
     rw [inv_inv] at h
-    exact (mul_le_of_le_one_left (inv_nonneg.mpr (ToricCorner.ExceptionalProfile.U_pos hs p).le) hp').trans
+    exact (mul_le_of_le_one_left (inv_nonneg.mpr (ToricCorner.ExceptionalProfile.U_pos hs p).le)
+      hp').trans
       (h.trans (by nlinarith))
   calc
-    _ = p^2 * ToricCorner.ExceptionalProfile.U s p * ‖v.1‖^2 + p^2 * (ToricCorner.ExceptionalProfile.U s p)⁻¹ * ‖v.2‖^2 := by
+    _ = p^2 * ToricCorner.ExceptionalProfile.U s p * ‖v.1‖^2 + p^2
+      * (ToricCorner.ExceptionalProfile.U s p)⁻¹ * ‖v.2‖^2 := by
       simp only [Real.norm_eq_abs, sq_abs]
       ring
     _ ≤ 1600 * ‖v‖^2 + 2 * ‖v‖^2 := by
@@ -594,4 +603,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

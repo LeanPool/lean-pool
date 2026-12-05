@@ -7,9 +7,9 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Forms
 
-namespace OAI
-
 /-! Pulling forms by a surjective isometry preserves the norm. -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -48,4 +48,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

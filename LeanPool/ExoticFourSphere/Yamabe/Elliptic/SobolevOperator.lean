@@ -17,8 +17,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 import Mathlib.Analysis.Calculus.FDeriv.Linear
 import Mathlib.Topology.Instances.RealVectorSpace
 
-namespace OAI
-
 /-!
 # Sobolev theory of a differential operator
 
@@ -33,6 +31,7 @@ If zero symbol, compactness follows by factoring as an order zero operator
 followed by a compact inclusion.
 -/
 
+namespace ExoticFourSphere
 
 namespace Yamabe.Elliptic.SobolevRealization
 
@@ -66,7 +65,8 @@ public theorem mix (h : FirstOrderFamilyOn P Q D σ s)
   have he : ((1 : VectorBundle X V).hom P).SmoothSectionAt ⊤ e x :=
     Bundle.smoothFrameAt_frame.smoothBundleMapAt.smoothSectionAt
   have hw : MixedRegularityWithin n (m+1) w s t x := hu
-  have hdw : ((tangentBundle X).hom P).MixedSectionWithin n m (fun p y => e y ∘L diff (w p) y) s t x := by
+  have hdw : ((tangentBundle X).hom P).MixedSectionWithin n m (fun p y =>
+    e y ∘L diff (w p) y) s t x := by
     -- Frame on Hom(T,P) cancels the P-frame e.
     have hd := hw.dx
     unfold Bundle.MixedSectionWithin at hd ⊢
@@ -75,11 +75,13 @@ public theorem mix (h : FirstOrderFamilyOn P Q D σ s)
     ext v
     rw [Bundle.frame_hom_symm_apply, Bundle.frame_hom_symm_apply]
     exact (P.frame x z.2).symm_apply_apply _
-  have hB : ((1 : VectorBundle X V).hom Q).MixedSectionWithin n m (fun p => opMap (D p) e) s t x := by
+  have hB : ((1 : VectorBundle X V).hom Q).MixedSectionWithin n m (fun p => opMap (D p) e) s t x
+    := by
     apply Bundle.MixedSectionWithin.of_joint
     rw [insert_eq_of_mem ht, ← Bundle.hom_pull, Bundle.pull_one]
     exact (h.opMap_smooth_fixed hP ht he).of_le le_top
-  have hA : (((tangentBundle X).hom P).hom Q).MixedSectionWithin n m (fun p y => symbolLift (σ p y)) s t x := by
+  have hA : (((tangentBundle X).hom P).hom Q).MixedSectionWithin n m (fun p y =>
+    symbolLift (σ p y)) s t x := by
     apply Bundle.MixedSectionWithin.of_joint
     rw [insert_eq_of_mem ht, ← Bundle.hom_pull, ← Bundle.hom_pull]
     exact (h.symbolLift_smooth hP (t,x) ⟨ht, mem_univ _⟩).of_le le_top
@@ -92,7 +94,8 @@ public theorem mix (h : FirstOrderFamilyOn P Q D σ s)
     continuous_snd.continuousWithinAt
   filter_upwards [self_mem_nhdsWithin, hw_ev,
     hsnd.eventually (he.eventually (Bundle.regular_one.hom hP _))] with ⟨p,y⟩ hz hwy hey
-  have hy : SmoothAt 1 (w p) y := hwy.right (show 1 + 3 ≤ m+1 from le_trans (by decide) (high_order (m+1)))
+  have hy : SmoothAt 1 (w p) y := hwy.right (show 1 + 3 ≤ m+1 from le_trans (by decide)
+    (high_order (m+1)))
   have eq : u p = (fun b => e b (w p b)) :=
     funext fun b => ((P.frame x b).apply_symm_apply _).symm
   rw [eq]
@@ -140,7 +143,8 @@ public theorem apply (h : FirstOrder P Q D σ) (hP : P.Regular ⊤) (hQ : Q.Regu
     (u : P.SobolevSections (m+1)) (x : X) :
     sobolevOperator m P Q D u x = D u x := by
   let f (u : P.SobolevSections (m+1)) := Q.toSobolev m (D u)
-  have val (u : P.SobolevSections (m+1)) : (f u).val = D u := Bundle.val_toSobolev (sobolev h hP hQ u.property)
+  have val (u : P.SobolevSections (m+1)) : (f u).val = D u := Bundle.val_toSobolev (sobolev h hP
+    hQ u.property)
   have add : ∀ u v, f (u+v) = f u + f v := by
     intro u v
     apply HilbertSections.val_injective
@@ -169,7 +173,8 @@ public theorem compact (h : FirstOrder P Q D σ) (hP : P.Regular ⊤) (hQ : Q.Re
     dsimp only [G]
     rw [Function.comp_apply, apply h hP hQ, Bundle.lower_apply hQ (Nat.le_succ _),
       Bundle.mapSobolev_apply hP hQ hM]
-    exact (h.pointMap_apply (congrFun hσ x) (Bundle.SobolevSection.smoothSection u.property hP (one_low _) x)).symm
+    exact (h.pointMap_apply (congrFun hσ x) (Bundle.SobolevSection.smoothSection u.property hP
+      (one_low _) x)).symm
   rw [eq]
   exact (Bundle.compact_lower hQ (Nat.lt_succ_self m)).comp_clm G
 
@@ -177,7 +182,8 @@ public theorem compact_sub {D'}
     (h : FirstOrder P Q D σ) (h' : FirstOrder P Q D' σ)
     (hP : P.Regular ⊤) (hQ : Q.Regular ⊤) :
     IsCompactOperator ⇑(sobolevOperator m P Q D - sobolevOperator m P Q D') := by
-  have eq : sobolevOperator m P Q D - sobolevOperator m P Q D' = sobolevOperator m P Q (D - D') := by
+  have eq : sobolevOperator m P Q D - sobolevOperator m P Q D' = sobolevOperator m P Q (D - D')
+    := by
     ext u x
     rw [sub_apply, HilbertSections.val_sub, Pi.sub_apply,
       apply h hP hQ, apply h' hP hQ, apply (h.minus h') hP hQ]
@@ -187,9 +193,9 @@ public theorem compact_sub {D'}
 
 end Yamabe.Elliptic.SobolevRealization
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 public section
 
@@ -261,4 +267,4 @@ end Yamabe.Elliptic
 
 end
 
-end OAI
+end ExoticFourSphere

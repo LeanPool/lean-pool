@@ -7,15 +7,15 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.AttachingCircle
 
-/-! A surface with handles is equipped with a thickening and a framing along each outgoing circle. -/
+/-! A surface with handles is equipped with a thickening and a framing along each outgoing
+circle. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -37,41 +37,51 @@ lemma thickenedBase_boundaryCircle (v) : C.thickenedBase (circleInPlane v) =
     (C.boundaryCircle v, 0) := rfl
 lemma outletChart_on_circle (p) (a) (v) :
     C.outletChart p r a (circleInPlane v) = (C.generatingCircle p r v, 0) := by
- simp only [outletChart, comp_apply, show rotateNormal a (circleInPlane v) = circleInPlane v from rotateNormal_base .., r.outletCoordinates_coordinateCircle]
+ simp only [outletChart, comp_apply, show rotateNormal a (circleInPlane v)
+   = circleInPlane v from rotateNormal_base .., r.outletCoordinates_coordinateCircle]
  rfl
 
 def zeroSection : Set (C.ambientSurface × ℂ) := C.surface ×ˢ {0}
-lemma isCompact_zeroSection : IsCompact C.zeroSection := C.isCompact_surface.prod isCompact_singleton
+lemma isCompact_zeroSection : IsCompact C.zeroSection := C.isCompact_surface.prod
+  isCompact_singleton
 lemma thickenedBase_diffeoOn : DiffeoOn C.thickenedBase (zeroSlice C.puncturedDisk) :=
  ((C.diffeoOn_planeInclusion.mono C.puncturedDisk_subset_chart).prodMap (DiffeoOn.id _))
 
-lemma thickenedBase_maps : MapsTo C.thickenedBase (zeroSlice C.puncturedDisk) C.zeroSection := fun _ i => ⟨C.plane_mem_surface i.1, i.2⟩
+lemma thickenedBase_maps : MapsTo C.thickenedBase (zeroSlice C.puncturedDisk) C.zeroSection :=
+  fun _ i => ⟨C.plane_mem_surface i.1, i.2⟩
 lemma thickenedBase_mapsTo_zeroSection : MapsTo C.thickenedBase attachingCircle C.zeroSection :=
     C.thickenedBase_maps.mono_left
    (zeroSlice_unitCircleSet ▸ zeroSlice_mono C.unitCircle_subset_puncturedDisk)
 
 lemma diffeoOn_thickenedBase_attachingCircle : DiffeoOn C.thickenedBase attachingCircle :=
-    C.thickenedBase_diffeoOn.mono (zeroSlice_unitCircleSet ▸ zeroSlice_mono C.unitCircle_subset_puncturedDisk)
+    C.thickenedBase_diffeoOn.mono (zeroSlice_unitCircleSet ▸ zeroSlice_mono
+      C.unitCircle_subset_puncturedDisk)
 lemma outletChart_diffeoOn (i : p ∈ C.sites) (s :∀ x, SmoothAt a x) :
    DiffeoOn (C.outletChart p r a) attachingCircle := by
  constructor
  · rintro _ ⟨v, rfl⟩
    exact ((localDiffeoAt_rotateNormal s (z := circleInPlane v) (unitSphere.ne _)).join
          ((rotateNormal_base a v).symm ▸ r.localDiffeoAt_outletCoordinates v)).join <|
-     LocalDiffeoAt.prodMap ((C.diffeoOn_torusInclusion i).localDiffeoAt _ (show (r.outletCoordinates (rotateNormal a (circleInPlane v))).1 ∈ torusChartSource by
-       rw[show rotateNormal a (circleInPlane v) = circleInPlane v from rotateNormal_base .., r.outletCoordinates_coordinateCircle]
-       exact puncturedTorus_subset_chart (axes_subset_puncturedTorus (coordinateCircle_axes ..)))) ((InverseGerms.identity _).localDiffeoAt)
+     LocalDiffeoAt.prodMap ((C.diffeoOn_torusInclusion i).localDiffeoAt _ (show
+       (r.outletCoordinates (rotateNormal a (circleInPlane v))).1 ∈ torusChartSource by
+       rw[show rotateNormal a (circleInPlane v) = circleInPlane v from rotateNormal_base ..,
+         r.outletCoordinates_coordinateCircle]
+       exact puncturedTorus_subset_chart (axes_subset_puncturedTorus (coordinateCircle_axes
+         ..)))) ((InverseGerms.identity _).localDiffeoAt)
  rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩ e
  rw[C.outletChart_on_circle, C.outletChart_on_circle] at e
- exact congr_arg _ ((C.generatingCircle_embeddingOn i r).injOn trivial trivial (congr_arg Prod.fst e))
+ exact congr_arg _ ((C.generatingCircle_embeddingOn i r).injOn trivial trivial (congr_arg
+   Prod.fst e))
 
 lemma outletChart_maps (i : p ∈ C.sites) : MapsTo
     (C.outletChart p r a) attachingCircle C.zeroSection := by
  rintro _ ⟨x, rfl⟩
- rw[outletChart_on_circle]; exact ⟨(C.axisCircles_subset_interior (C.generatingCircle_axisCircles i r x)).1, rfl⟩
+ rw[outletChart_on_circle]; exact ⟨(C.axisCircles_subset_interior
+   (C.generatingCircle_axisCircles i r x)).1, rfl⟩
 
 lemma outletChart_base (p) (a) (x : ℂ) :
- C.outletChart p r a (x, 0) = (C.generatingCircle p r (radialDirection x), ↑(r.signedDistance (1-‖x‖))) := by
+ C.outletChart p r a (x, 0) = (C.generatingCircle p r (radialDirection x),
+   ↑(r.signedDistance (1-‖x‖))) := by
  simp [outletChart, TorusFactor.outletCoordinates, TorusFactor.coordinateCircle, generatingCircle]
 
 end HandleSites
@@ -87,7 +97,8 @@ structure FramedSurface where
   boundaryFraming : HasNullFrameLoop (chart ∘ sites.thickenedBase)
   twists : ScaledDisk → TorusFactor → unitCircle → unitCircle
   smoothTwists : ∀ p ∈ sites.sites,∀ r x, SmoothAt (twists p r) x
-  outletFraming : ∀ p ∈ sites.sites,∀ r, HasNullFrameLoop (chart ∘ sites.outletChart p r (twists p r))
+  outletFraming : ∀ p ∈ sites.sites,∀ r, HasNullFrameLoop (chart ∘ sites.outletChart p r (twists
+    p r))
 
 namespace FramedSurface
 variable (t : FramedSurface)
@@ -95,7 +106,8 @@ variable (t : FramedSurface)
 abbrev Outlet := t.sites.Outlet
 
 def attachingBoundary : FramedCircle :=
-    ⟨_, t.sites.diffeoOn_thickenedBase_attachingCircle.join t.diffeoOn t.sites.thickenedBase_mapsTo_zeroSection, t.boundaryFraming⟩
+    ⟨_, t.sites.diffeoOn_thickenedBase_attachingCircle.join t.diffeoOn
+      t.sites.thickenedBase_mapsTo_zeroSection, t.boundaryFraming⟩
 def outletRotation (i : t.Outlet) : unitCircle → unitCircle := t.twists i.1 i.2
 def outgoingBoundary (i : t.Outlet) : FramedCircle :=
   ⟨_, (t.sites.outletChart_diffeoOn _ i.1.prop (t.smoothTwists _ i.1.prop i.2)).join
@@ -117,7 +129,8 @@ lemma image_eq : t.image = t.chart '' t.sites.zeroSection := by
 
 lemma embeddingOn_parametrization : EmbeddingOn t.parametrization t.sites.surface := by
  have m : EmbeddingOn (fun x => (x, (0 : ℂ))) t.sites.surface :=
-   ⟨fun x _ => (show LeftInverseGerm _ Prod.fst x from ⟨by fun_prop, by fun_prop, Eventually.of_forall fun _ => rfl⟩).immersionAt,
+   ⟨fun x _ => (show LeftInverseGerm _ Prod.fst x from ⟨by fun_prop, by fun_prop,
+     Eventually.of_forall fun _ => rfl⟩).immersionAt,
      fun _ _ _ _ e => congr_arg Prod.fst e⟩
  exact m.join t.diffeoOn.embeddingOn (fun _ i => ⟨i, rfl⟩)
 
@@ -125,7 +138,8 @@ lemma continuousOn_parametrization : ContinuousOn t.parametrization t.sites.surf
     t.embeddingOn_parametrization.cont
 lemma isCompact_image : IsCompact t.image :=
     t.sites.isCompact_surface.image_of_continuousOn t.continuousOn_parametrization
-lemma mapsTo_image : MapsTo t.parametrization t.sites.surface t.image := fun _ w => mem_image_of_mem _ w
+lemma mapsTo_image : MapsTo t.parametrization t.sites.surface t.image := fun _ w =>
+  mem_image_of_mem _ w
 
 lemma circle_attachingBoundary :
     t.attachingBoundary.circle = t.parametrization ∘ t.sites.boundaryCircle := rfl
@@ -140,18 +154,22 @@ lemma attachingBoundary_subset_image : t.attachingBoundary.support ⊆ t.image :
 lemma image_boundary_eq_support :
     t.parametrization '' t.sites.boundary = t.attachingBoundary.support := by
  rw[t.attachingBoundary.image_eq_range_circle, circle_attachingBoundary, range_comp]
- simp only [HandleSites.boundary, HandleSites.boundaryCircle, restrictedFamily, range_comp, Subtype.range_val]
+ simp only [HandleSites.boundary, HandleSites.boundaryCircle, restrictedFamily, range_comp,
+   Subtype.range_val]
  rfl
 
 lemma interiorImage_eq_image : t.interiorImage = t.parametrization '' t.sites.interior := by
  change _ \ _ = _ '' (t.sites.surface \ t.sites.boundary)
- rw[←image_boundary_eq_support, t.embeddingOn_parametrization.injOn.image_sdiff_subset t.sites.boundary_subset_surface]
+ rw[←image_boundary_eq_support, t.embeddingOn_parametrization.injOn.image_sdiff_subset
+   t.sites.boundary_subset_surface]
  rfl
 
 lemma outgoingBoundary_subset_interior (i : t.Outlet) :
     (t.outgoingBoundary i).support ⊆ t.interiorImage := by
- rw[interiorImage_eq_image, (t.outgoingBoundary i).image_eq_range_circle, circle_outgoingBoundary, range_comp]
- exact image_mono (range_subset_iff.mpr fun _ => t.sites.axisCircles_subset_interior (t.sites.generatingCircle_axisCircles i.1.prop i.2 _))
+ rw[interiorImage_eq_image, (t.outgoingBoundary i).image_eq_range_circle,
+   circle_outgoingBoundary, range_comp]
+ exact image_mono (range_subset_iff.mpr fun _ => t.sites.axisCircles_subset_interior
+   (t.sites.generatingCircle_axisCircles i.1.prop i.2 _))
 
 lemma image_eq_interior_union_boundary :
     t.image = t.interiorImage ∪ t.attachingBoundary.support :=
@@ -165,4 +183,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

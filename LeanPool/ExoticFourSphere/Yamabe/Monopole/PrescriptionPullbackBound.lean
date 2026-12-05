@@ -10,8 +10,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Local
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 
-namespace OAI
-
 /-!
 # Uniform bound for prescriptions
 
@@ -19,6 +17,8 @@ Though a prescription need not be continuous in raw coordinates, it is
 bounded over compact sets of fiber values, uniformly near compact sets of
 base points. This uses continuity in frames and compactness of the group.
 -/
+
+namespace ExoticFourSphere
 
 open Filter Set Topology
 open scoped Yamabe.NormedInstances
@@ -120,4 +120,4 @@ public theorem SmoothEquivariantOn.exists_bound [FiniteDimensional ℝ V]
 
 end Yamabe.Monopole.Prescription
 
-end OAI
+end ExoticFourSphere

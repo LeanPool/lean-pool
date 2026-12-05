@@ -7,8 +7,6 @@ module
 public import Mathlib.Util.AddRelatedDecl
 public import Mathlib.Data.Set.Function
 
-namespace OAI
-
 /-!
 # Generating regularity lemmas
 
@@ -17,6 +15,8 @@ point, a whole set or the whole space. All variants are applications of the
 original lemma. The optional arguments `A`, `O` and `Sm` select the desired
 variants and can specify their names.
 -/
+
+namespace ExoticFourSphere
 
 public meta section
 open Lean Meta Elab Mathlib.Tactic
@@ -47,7 +47,7 @@ private def variant? (env : Environment) (m : Mode) (src : Name) : Option Varian
   let .str pre s := src | none
   let w := s.endsWith "W"
   guard (w || s.endsWith "Within")
-  guard (Name.isPrefixOf `OAI.Yamabe (privateToUserName src))
+  guard (Name.isPrefixOf `ExoticFourSphere.Yamabe (privateToUserName src))
   let i ← env.find? src
   let stem := (s.dropEnd (if w then 1 else 6)).toString
   if i.type.getForallBody.consumeMData.isProp then
@@ -125,9 +125,11 @@ private def specializeArg? (type : Expr) : MetaM (Option Expr) := do
     return some (← mkAppM ``Set.mem_univ #[type.appArg!])
   if type.isAppOfArity ``Set.MapsTo 5 && isUniv type.appArg! then
     return some (← mkAppM ``Set.mapsTo_univ #[type.getArg! 2, type.getArg! 3])
-  if type.isApp && type.isAppOf `OAI.Yamabe.Manifolds.UniqueDiffOnLeaves && isUniv type.appArg! then
+  if type.isApp && type.isAppOf `ExoticFourSphere.Yamabe.Manifolds.UniqueDiffOnLeaves &&
+    isUniv type.appArg! then
     let pr ← mkFreshExprMVar type
-    let gs ← pr.mvarId!.apply (← mkConstWithFreshMVarLevels `OAI.Yamabe.Manifolds.uniqueDiffOnLeaves_univ)
+    let gs ← pr.mvarId!.apply (← mkConstWithFreshMVarLevels
+      `ExoticFourSphere.Yamabe.Manifolds.uniqueDiffOnLeaves_univ)
     unless gs.isEmpty do throwError "aos could not specialize UniqueDiffOnLeaves: {gs}"
     return some (← instantiateMVars pr)
   return none
@@ -137,15 +139,18 @@ private structure Result where
   proof : Expr
 
 /-- Opens lemma arguments, specializing sets as needed. -/
-private partial def withArgs (m : Mode) (pr type : Expr) (xs : Array Expr)
+private def withArgs (remaining : Nat) (m : Mode) (pr type : Expr) (xs : Array Expr)
     (k : Array Expr → Result → MetaM Result) : MetaM Result := do
-  if let .forallE n d b bi := type.consumeMData then
-    if m != .on then
-      if let some arg ← specializeArg? d then
-        return ← withArgs m (mkApp pr arg) (b.instantiate1 arg) xs k
-    withLocalDecl n bi d fun x =>
-      withArgs m (mkApp pr x) (b.instantiate1 x) (xs.push x) k
-  else k xs ⟨type.consumeMData, pr⟩
+  match remaining with
+  | 0 => k xs ⟨type.consumeMData, pr⟩
+  | remaining + 1 =>
+    if let .forallE n d b bi := type.consumeMData then
+      if m != .on then
+        if let some arg ← specializeArg? d then
+          return ← withArgs remaining m (mkApp pr arg) (b.instantiate1 arg) xs k
+      withLocalDecl n bi d fun x =>
+        withArgs remaining m (mkApp pr x) (b.instantiate1 x) (xs.push x) k
+    else k xs ⟨type.consumeMData, pr⟩
 
 private structure Generalization where
   point : Expr
@@ -187,17 +192,17 @@ private structure GenContext where
 /-- Generalize point-dependent hypotheses. Others unchanged. Assumes no
 inter-hypothesis dependencies on changing arguments (proof would contain
 dangling free variables). -/
-private partial def genHyps (ctx : GenContext) (ys : Array Expr)
+private def genHyps (ctx : GenContext) (pending : List Expr) (ys : Array Expr)
     (args : Array Expr) : MetaM Result := do
   let {m, g, iffConclusion, xs, r, hx?} := ctx
-  if let some arg := xs[args.size]? then
-    if arg == g.point then return ← genHyps ctx ys (args.push arg)
+  if let arg :: rest := pending then
+    if arg == g.point then return ← genHyps ctx rest ys (args.push arg)
     let d ← arg.fvarId!.getDecl
     if !d.type.containsFVar g.point.fvarId! then
-      return ← genHyps ctx (ys.push arg) (args.push arg)
+      return ← genHyps ctx rest (ys.push arg) (args.push arg)
     if let some hx := hx? then
       if d.type.consumeMData == (← inferType hx) then
-        return ← genHyps ctx ys (args.push hx)
+        return ← genHyps ctx rest ys (args.push hx)
     let h ← genPred m d.type
     -- Check before using the generated binder type; a misidentified
     -- variant (e.g. binder order change) could be ill-typed.
@@ -207,7 +212,7 @@ private partial def genHyps (ctx : GenContext) (ys : Array Expr)
       let app ← if let some hx := hx? then
         pure <| mkApp app (← membership xs g.point g.set hx h.point h.set)
       else pure app
-      genHyps ctx (ys.push hyp) (args.push app)
+      genHyps ctx rest (ys.push hyp) (args.push app)
   else
     let type ← mkForallFVars ys g.result
     let pointProof := r.proof.replaceFVars xs args
@@ -228,20 +233,20 @@ private def generalizeLemma (m : Mode) (xs : Array Expr) (r : Result) : MetaM Re
       pure { l with result := mkApp2 (mkConst ``Iff) l.result r.result }
     else genPred m r.type
   unless xs.contains g.point do throwError "expected point variable, got {g.point}"
-  let k hx? := genHyps {m, g, iffConclusion, xs, r, hx?} #[] #[]
+  let k hx? := genHyps {m, g, iffConclusion, xs, r, hx?} xs.toList #[] #[]
   if m == .on then
     withLocalDeclD `hx (← mkAppM ``Membership.mem #[g.set, g.point]) (fun hx => k (some hx))
   else k none
 
 private def variantProof (m : Mode) (pr : Expr) : MetaM Expr := do
-  let ⟨t, p⟩ ← withArgs m pr (← inferType pr) #[] fun xs r => do
+  let type ← inferType pr
+  let ⟨t, p⟩ ← withArgs type.getForallArity m pr type #[] fun xs r => do
     if m == .a then
       return ⟨← mkForallFVars xs r.type, ← mkLambdaFVars xs r.proof⟩
     generalizeLemma m xs r
   let t ← if m == .on then pure t else rewrapUniv t
   if t.hasFVar || p.hasFVar then
     throwError "dangling variables: unsupported dependency on point or hypothesis"
-
   let p := mkExpectedPropHint p t
   check p
   return p
@@ -276,4 +281,4 @@ end Yamabe.Manifolds.SmoothVariants
 
 end
 
-end OAI
+end ExoticFourSphere

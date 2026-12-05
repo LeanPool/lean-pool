@@ -11,8 +11,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 import Mathlib.Algebra.Group.Commute.Units
 import Mathlib.Data.Int.Order.Units
 
-namespace OAI
-
 /-!
 # Squares of symbol symmetries
 
@@ -20,7 +18,7 @@ Every sign character takes a square to one. Apply this criterion to the
 symbol symmetry induced by a smooth gauge.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Index.GaugeSign
 open Manifolds Monopole
@@ -31,12 +29,14 @@ public noncomputable section
 variable {X : Type} [TopologicalSpace X] [Space X]
   {B : Bundle X SpinGaugeGroup} {u v : X → SpinGaugeGroup} {p q : X → SymbolAction}
 
-lemma isSymbolSymmetry_sectionAction (hu : B.Gauge B ⊤ u) : IsSymbolSymmetry B (sectionAction u) where
+lemma isSymbolSymmetry_sectionAction (hu : B.Gauge B ⊤ u) : IsSymbolSymmetry B (sectionAction u)
+  where
   ga := (hu.smoothBundleMap.push SpinGaugeGroup.adGauge).smoothSection
   plus := (hu.smoothBundleMap.push SpinGaugeGroup.pos).smoothSection
   comm x h := by
     apply ContinuousLinearMap.ext; intro a
-    change SpinGaugeGroup.pos (u x) (Spinor.scalar h a) = Spinor.scalar h (SpinGaugeGroup.pos (u x) a)
+    change SpinGaugeGroup.pos (u x) (Spinor.scalar h a) = Spinor.scalar h (SpinGaugeGroup.pos (u
+      x) a)
     rw [SpinGaugeGroup.pos_of_rot_eq_one (hu.rotationBundle x), Spinor.gauge_scalar]
 
 namespace IsSymbolSymmetry
@@ -108,4 +108,4 @@ theorem chi_gaugeAutomorphism_eq_one_of_sq (hu : B.Gauge B ⊤ u) (hp : IsSymbol
 end
 end Yamabe.Index.GaugeSign
 
-end OAI
+end ExoticFourSphere

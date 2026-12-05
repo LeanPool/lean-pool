@@ -8,15 +8,15 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.FramedPairs
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Homotopies
 
-namespace OAI
+/-! A disk extension criterion. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
-/-! A disk extension criterion. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -48,7 +48,8 @@ lemma HasDiskExtension.edges
   obtain ⟨b, v⟩ := e
   obtain ⟨h, i, rfl⟩ := w
   obtain ⟨l, j, k, _⟩ := (radialCollar_compactPushout (euclidean n)).paste
-    (v.continuousOn.comp_continuous (f := (fun p : unitEuclideanSphere n × timeParameter => (p.2.val, p.1)))
+    (v.continuousOn.comp_continuous (f := (fun p : unitEuclideanSphere n × timeParameter =>
+      (p.2.val, p.1)))
       (by fun_prop) (fun x => ⟨x.2.prop, trivial⟩))
     i (fun _ => v.final trivial)
   exact ⟨l, j, funext fun x => by rw [comp_apply,← radialCollar_top, k]; exact v.initial trivial⟩
@@ -80,9 +81,11 @@ lemma mem_two_poles (x : unitEuclideanSphere 1) : x = positivePole ∨ x = negat
   by_cases v : x = negativePole
   · exact .inr v
   exact .inl <| Eq.trans ((splitLastAxis 0).stereographic_projection v).symm
-    (by rw [show (splitLastAxis 0).projection x = 0 from Subsingleton.elim _ _, OrthogonalSplit.zero_stereographic])
+    (by rw [show (splitLastAxis 0).projection x = 0 from Subsingleton.elim _ _,
+      OrthogonalSplit.zero_stereographic])
 
-lemma poles_ne : positivePole ≠ negativePole := by simpa [positivePole, negativePole] using (splitLastAxis 0).stereographic_ne (0 : euclidean 0)
+lemma poles_ne : positivePole ≠ negativePole := by simpa [positivePole,
+  negativePole] using (splitLastAxis 0).stereographic_ne (0 : euclidean 0)
 
 instance : Finite (unitEuclideanSphere 1) :=
   .of_surjective (fun b : Bool => if b then positivePole else negativePole) (fun x => by
@@ -100,7 +103,8 @@ lemma SphereExtensionProperty.joined (w : SphereExtensionProperty X 1) (x y : X)
   classical
   let f := fun v => if v = positivePole then x else y
   obtain ⟨z, c⟩ := (w f continuous_of_discreteTopology).trivialTransport
-  simpa [f, Ne.symm poles_ne] using (joined_of_homotopicOn c positivePole).trans (joined_of_homotopicOn c negativePole).symm
+  simpa [f, Ne.symm poles_ne] using (joined_of_homotopicOn c positivePole).trans
+    (joined_of_homotopicOn c negativePole).symm
 
 lemma SphereExtensionProperty.isPathConnected [Nonempty X] (w : SphereExtensionProperty X 1) :
     IsPathConnected (univ : Set X) :=
@@ -136,4 +140,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

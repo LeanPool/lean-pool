@@ -6,11 +6,11 @@ Authors: OpenAI
 module
 public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.SignLocalSystem
 
-namespace OAI
-
 /-!
 # Path lifting in a sign local system
 -/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Fredholm.SignBundle
@@ -22,21 +22,23 @@ variable {B : Type*} {P : B → Type*} [TopologicalSpace B] [∀ b, Torsor ℤˣ
 
 theorem ContinuousSectionOn.smul {X : Type*} [TopologicalSpace X] {f : X → B}
     {s : (i : X) → P (f i)} {u : Set X}
-    (h : D.ContinuousSectionOn f s u) (hd : D.Coherent) (a : ℤˣ) : D.ContinuousSectionOn f (fun i => a • s i) u :=
+    (h : D.ContinuousSectionOn f s u) (hd : D.Coherent) (a : ℤˣ)
+      : D.ContinuousSectionOn f (fun i => a • s i) u :=
   fun i hi => (h i hi).smul hd a
 
 theorem ContinuousSection.smul {X : Type*} [TopologicalSpace X] {f : X → B} {s : (i : X) → P (f i)}
-    (h : D.ContinuousSection f s) (hd : D.Coherent) (a : ℤˣ) : D.ContinuousSection f (fun i => a • s i) :=
+    (h : D.ContinuousSection f s) (hd : D.Coherent) (a : ℤˣ) : D.ContinuousSection f (fun i =>
+      a • s i) :=
   fun i => (h i).smul hd a
 
 private theorem splice (hd : D.Coherent) (f : I → B) (a b : I) (hab : a ≤ b)
-    (ha : ∃ s, D.ContinuousSectionOn f s (Icc 0 a)) (hb : ∃ s, D.ContinuousSectionOn f s (Icc a b)) :
+    (ha : ∃ s, D.ContinuousSectionOn f s (Icc 0 a)) (hb : ∃ s, D.ContinuousSectionOn f s (Icc a
+      b)) :
     ∃ s, D.ContinuousSectionOn f s (Icc 0 b) := by
   obtain ⟨s, hs⟩ := ha
   obtain ⟨t, ht⟩ := hb
   let u i := (s a /ₛ t a) • t i
   have hu : D.ContinuousSectionOn f u _ := ht.smul hd _
-
   refine ⟨fun i => if i ≤ a then s i else u i, ?_⟩
   rw [← Icc_union_Icc_eq_Icc (show (0 : I) ≤ a from bot_le) hab]
   refine ContinuousSectionOn.closed_union (hs.congr ?_) (hu.congr ?_) isClosed_Icc isClosed_Icc
@@ -60,7 +62,6 @@ theorem lift (hd : D.Coherent) (f : I → B) (hf : Continuous f) (hg : ∀ i, D.
   choose u hu ho hs using step
   obtain ⟨a, ha, hm, ⟨n,hn⟩, h⟩ := exists_monotone_Icc_subset_open_cover_unitInterval ho
     (fun i _ => mem_iUnion.mpr ⟨i,hu i⟩)
-
   have aux (m : ℕ) : ∃ s, D.ContinuousSectionOn f s (Icc 0 (a m)) := by
     induction m with
     | zero =>
@@ -81,7 +82,8 @@ variable {X : Type*}
 omit [∀ b, Torsor ℤˣ (P b)] in
 theorem ContinuousSectionOn.identify_constant [TopologicalSpace X] {f : X → B}
     {s : (i : X) → P (f i)} {u : Set X}
-    (hs : D.ContinuousSectionOn f s u) (hu : IsPreconnected u) {a : B} (hc : ∀ i ∈ u, D.Chart a (f i))
+    (hs : D.ContinuousSectionOn f s u) (hu : IsPreconnected u) {a : B} (hc : ∀ i ∈ u,
+      D.Chart a (f i))
     {i j} (hi : i ∈ u) (hj : j ∈ u) :
     D.identify a (f i) (s i) = D.identify a (f j) (s j) :=
   lc_constant hu _ (fun k hk => (hs k hk).identify_eq (hc k hk)) hi hj
@@ -95,7 +97,6 @@ theorem lift_lim (hd : D.Coherent) (l : Filter X) (f : X → I → B) (g : I →
     (a b : I) (ha : D.Converges l (f · a) (s · a) (g a) (t a)) :
     D.Converges l (f · b) (s · b) (g b) (t b) := by
   let R i := D.Converges l (f · i) (s · i) (g i) (t i)
-
   refine Eq.mp (lc_constant isPreconnected_univ R ?_ (mem_univ a) (mem_univ b)) ha
   intro i _
   have hc := hd.eventually_chart (ht i).admissible
@@ -115,7 +116,6 @@ theorem lift_lim (hd : D.Coherent) (l : Filter X) (f : X → I → B) (g : I →
       fun j hj => @huv (x,j) ⟨hx, (hvw hj).1⟩ (hs j).admissible
     exact ((hs.on _).identify_constant hw hc3 hy hz).trans
       (he.trans ((ht.on _).identify_constant hw hc'' hz hy))
-
   rw [nhdsWithin_univ]
   filter_upwards [w] with j hj using propext ⟨go _ _ hj hi, go _ _ hi hj⟩
 
@@ -123,4 +123,4 @@ end Yamabe.Fredholm.SignBundle
 
 end
 
-end OAI
+end ExoticFourSphere

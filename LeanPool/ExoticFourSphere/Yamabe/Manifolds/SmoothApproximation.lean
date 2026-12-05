@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 public import Mathlib.Topology.Homotopy.Basic
 public import Mathlib.Topology.PartitionOfUnity
 
-namespace OAI
-
 /-!
 # Smooth approximation
 
@@ -22,6 +20,8 @@ Proof by countably many local modifications. At each step we work in one chart a
 smooth vector-valued approximation, fading out using a bump function. A fixed open graph
 constraint makes sure necessary charts keep working throughout the construction.
 -/
+
+namespace ExoticFourSphere
 
 open Set Filter Topology
 
@@ -65,7 +65,8 @@ public theorem smooth_bump_cover {ι : Type*} (hk : IsClosed k) (U : ι → Set 
 
 /-- Region allowing smooth change to coordinates and back. -/
 private def patch (c : Y) : Set Y :=
-  interior {y | SmoothAt n (coord c) y ∧ inverseCoord c (coord c y) = y ∧ SmoothAt n (inverseCoord c) (coord c y)}
+  interior {y | SmoothAt n (coord c) y ∧ inverseCoord c (coord c y) = y ∧
+    SmoothAt n (inverseCoord c) (coord c y)}
 
 private theorem center_mem_patch [Unparameterized Y] [RegularModel Y n] [Boundaryless Y]
     (c : Y) : c ∈ patch n c := by
@@ -94,7 +95,7 @@ private theorem modify (ht : IsOpen t) (c : Y) (b : X → ℝ)
     (interior_subset (hc hx)).1.continuousAt.comp hf.continuousAt
   let w := {p : X × E | SmoothAt n (inverseCoord c) p.2 ∧ (p.1, inverseCoord c p.2) ∈ t}
   have hw : IsOpen w := by
-    refine isOpen_iff_mem_nhds.mpr fun p hp => inter_mem ?_ ?_
+    refine isOpen_iff_mem_nhds.mpr fun p hp => Filter.Eventually.and ?_ ?_
     · exact continuousAt_snd.eventually hp.1.eventually
     · exact (continuousAt_fst.prodMk (hp.1.continuousAt.comp continuousAt_snd))
         (ht.mem_nhds hp.2)
@@ -226,7 +227,8 @@ public theorem approx_smooth (hf : Continuous f) (hk : IsClosed k)
 
 end
 
-variable {n : ℕ∞} [HasSmoothBumps n X] [SecondCountableTopology X] [Unparameterized Y] [RegularModel Y n] [Boundaryless Y]
+variable {n : ℕ∞} [HasSmoothBumps n X] [SecondCountableTopology X] [Unparameterized Y]
+  [RegularModel Y n] [Boundaryless Y]
 include E
 
 open scoped unitInterval
@@ -280,4 +282,4 @@ public theorem exists_smooth_homotopy {f g : X → Y}
 
 end Yamabe.Manifolds
 
-end OAI
+end ExoticFourSphere

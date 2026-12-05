@@ -7,14 +7,17 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.CriticalCollars
 
-namespace OAI
+/-!
+# Handles: Level Stretch
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -51,18 +54,20 @@ lemma shiftLevel_smoothAt (h : |morseForm z| < radiusSq z) : SmoothAt shiftLevel
  unfold shiftLevel levelRadius scaleToRadius
  have y := norm_pos_iff.mp n
  have w := norm_pos_iff.mp m
- fun_prop (disch := first | positivity |dsimp ; linarith)
+ fun_prop (disch := first | positivity |dsimp; linarith)
 
 lemma norm_scaleToRadius {z : euclidean p} (p : 0 ≤ t) (n : 0 < ‖z‖) : ‖scaleToRadius t z‖ = t := by
  simp [scaleToRadius, norm_smul, abs_of_nonneg, n.ne', p]
 
 lemma shiftLevel_near (h : |morseForm z| < radiusSq z) :
-    ∀ᶠ w in 𝓝 (0,z), radiusSq (shiftLevel w) = radiusSq w.2 ∧ morseForm (shiftLevel w) = w.1+morseForm w.2 := by
+    ∀ᶠ w in 𝓝 (0,z), radiusSq (shiftLevel w) = radiusSq w.2 ∧ morseForm (shiftLevel w)
+      = w.1+morseForm w.2 := by
  have C := isOpen_lt
     (((continuous_fst (Y := morseCoordinates p q)).add (morseForm_cont.comp continuous_snd)).abs)
     (length_cont.comp continuous_snd)
  have D := isOpen_lt (morseForm_cont (p := p) (q := q)).abs length_cont
- filter_upwards [C.eventually_mem (show ((0 : ℝ), z) ∈ _ from show |0+morseForm z| < radiusSq z by simpa using h),
+ filter_upwards [C.eventually_mem (show ((0 : ℝ), z) ∈ _ from show |0+morseForm z|
+   < radiusSq z by simpa using h),
      continuousAt_snd.eventually (D.eventually_mem h)] with w k t
  have n := step_pos (abs_lt_neg' t)
  have m := step_pos t
@@ -70,7 +75,8 @@ lemma shiftLevel_near (h : |morseForm z| < radiusSq z) :
  change |w.1 + morseForm w.2| < radiusSq w.2 at k
  rw [(levelRadius_eq_norm w.2).1] at n
  rw [(levelRadius_eq_norm w.2).2] at m
- rw [radiusSq, morseForm, shiftLevel, norm_scaleToRadius (step_pos k).le m, norm_scaleToRadius (step_pos (abs_lt_neg' k)).le n,
+ rw [radiusSq, morseForm, shiftLevel, norm_scaleToRadius (step_pos k).le m,
+   norm_scaleToRadius (step_pos (abs_lt_neg' k)).le n,
      step_sq k, step_sq (abs_lt_neg' k)]
  constructor <;> ring
 
@@ -80,13 +86,16 @@ lemma scaleToRadius_rad {r : ℝ} (x : unitEuclideanSphere p) (h : 0 < t) :
     div_mul_cancel₀ _ h.ne']
 lemma shiftLevel_cornerParametrization (e : |(0 : ℝ)| < R) (x : cornerSphereProduct p q) :
    shiftLevel (t, cornerParametrization R 0 x) = cornerParametrization R t x := by
- rw [shiftLevel, cornerParametrization_length x e, cornerParametrization_morseForm x e, add_zero, cornerParametrization,
-     scaleToRadius_rad _ (step_pos (abs_lt_neg' e)), scaleToRadius_rad _ (step_pos e), cornerParametrization]
+ rw [shiftLevel, cornerParametrization_length x e, cornerParametrization_morseForm x e,
+   add_zero, cornerParametrization,
+     scaleToRadius_rad _ (step_pos (abs_lt_neg' e)), scaleToRadius_rad _ (step_pos e),
+       cornerParametrization]
 
 variable {g : morseCoordinates p q → X} {f : X → ℝ}
 namespace MorseBlock
 
-lemma mem_chartExterior_eventually (a : MorseBlock f g c R) {x} (h : x ∈ closedCoordinateBall p q R) :
+lemma mem_chartExterior_eventually (a : MorseBlock f g c R) {x} (h
+  : x ∈ closedCoordinateBall p q R) :
    ∀ᶠ y in 𝓝 x, g y ∈ chartExterior g R ↔ R ≤ radiusSq y := by
  obtain ⟨U, o, d, Q⟩ := a.diffeoOn.extends_to_open (round_compact _ _ _)
  filter_upwards [o.eventually_mem (d h)] with y m
@@ -104,11 +113,13 @@ lemma centralBoundary_sub (a : MorseBlock f g c R) :
  exact ⟨(a.mem p.le).mpr p, (a.localForm _ p.le).eq_of_nhds.trans (by simp [q])⟩
 
 lemma centralBoundary_compact (a : MorseBlock f g c R) : IsCompact (centralBoundary g R) :=
-   have sub : {z : morseCoordinates p q | radiusSq z = R ∧ morseForm z = 0} ⊆ closedCoordinateBall p q R :=
+   have sub : {z : morseCoordinates p q | radiusSq z = R ∧ morseForm z
+     = 0} ⊆ closedCoordinateBall p q R :=
      fun _ m => m.1.le
    ((round_compact p q R).of_isClosed_subset
       ((isClosed_eq length_cont continuous_const).inter
-        (isClosed_eq morseForm_cont continuous_const)) sub).image_of_continuousOn (a.diffeoOn.cont.mono sub)
+        (isClosed_eq morseForm_cont continuous_const)) sub).image_of_continuousOn
+          (a.diffeoOn.cont.mono sub)
 
 lemma interior_of_chartExterior (a : MorseBlock f g c R) {x : X}
     (w : x ∈ restrictedLevel (chartExterior g R) f c) (m : x ∉ centralBoundary g R) :
@@ -134,10 +145,12 @@ lemma on_centralBoundary (a : MorseBlock f g c R) {r : X → morseCoordinates p 
  have d : |morseForm y| < radiusSq y := by simpa [q, p] using a.radius_pos
  let m (z : ℝ × X) := (z.1, r z.2)
  have m0 : m (0, g y) = (0, y) := Prod.ext rfl j.leftInverse_apply
- have n : SmoothAt m (0, g y) := (.fst _ : SmoothAt _ _).mk ((SmoothAt.snd _).thenComp j.inverseSmoothAt)
+ have n : SmoothAt m (0, g y) := (.fst _ : SmoothAt _ _).mk ((SmoothAt.snd _).thenComp
+   j.inverseSmoothAt)
  have t : Tendsto m (𝓝 (0, g y)) (𝓝 (0, y)) := m0 ▸ n.continuousAt.tendsto
  have u : Tendsto (fun z => shiftLevel (m z)) (𝓝 (0, g y)) (𝓝 y) :=
-    (show Tendsto shiftLevel (𝓝 (0, y)) (𝓝 y) by simpa [flow_zero] using (shiftLevel_smoothAt d).continuousAt.tendsto).comp t
+    (show Tendsto shiftLevel (𝓝 (0, y)) (𝓝 y) by simpa [flow_zero] using (shiftLevel_smoothAt
+      d).continuousAt.tendsto).comp t
 
  refine ⟨⟨(n.thenComp (g := shiftLevel) (by rw [m0]; exact shiftLevel_smoothAt d)).thenComp
           (g := g) (by rw [comp_apply, m0, flow_zero]; exact j.smoothAt),?_,?_⟩,?_⟩
@@ -166,7 +179,8 @@ theorem sorted_near_critical_value [P : MorseData f] (a : MorseBlock f g c R) :
  have b (x) (m : x ∈ closedCoordinateBall p q R) :=
     (j x m).inverseGerms_of_dim_eq ((a.diffeoOn.localDiffeoAt _ m).same)
  obtain ⟨u, h, e⟩ :=
-   exists_relative_transverse_flow P.morsePresentation.smoothAt (restrictedLevel_compact (isClosed_chartExterior a.diffeoOn) c)
+   exists_relative_transverse_flow P.morsePresentation.smoothAt (restrictedLevel_compact
+     (isClosed_chartExterior a.diffeoOn) c)
      a.regularOutside a.centralBoundary_compact a.centralBoundary_sub (v := shiftInChart g r)
      (fun x m => (a.on_centralBoundary b x m).1)
  apply a.trivialize_exterior_band h
@@ -176,7 +190,8 @@ theorem sorted_near_critical_value [P : MorseData f] (a : MorseBlock f g c R) :
      rw [v, d]
    have i := a.interior_of_chartExterior m w
    filter_upwards [continuousAt_snd.eventually i,
-      (h _ m).smoothAt.continuousAt.eventually (show _ by rw [(h _ m).initial.eq_of_nhds]; exact i)] with z v d
+      (h _ m).smoothAt.continuousAt.eventually (show _ by rw [(h _ m).initial.eq_of_nhds]; exact
+        i)] with z v d
       using iff_of_true v d
  intro z
  let x := cornerParametrization R 0 z
@@ -187,7 +202,8 @@ theorem sorted_near_critical_value [P : MorseData f] (a : MorseBlock f g c R) :
  have t : Tendsto A (𝓝 ((R, 0), z)) (𝓝 x) :=
     cornerParametrization_cont.continuousAt.tendsto.comp ((continuousAt_fst.fst).prodMk
          (continuousAt_const.prodMk continuousAt_snd))
- filter_upwards [t.eventually (i.leftInverseNear.and ((a.localForm _ L.le).and (a.mem_chartExterior_eventually L.le))),
+ filter_upwards [t.eventually (i.leftInverseNear.and ((a.localForm _ L.le).and
+   (a.mem_chartExterior_eventually L.le))),
     ((continuousAt_fst.snd.tendsto.prodMk_nhds (i.smoothAt.continuousAt.tendsto.comp t)).eventually
        (e _ ⟨x, ⟨L, cornerParametrization_morseForm _ H⟩, rfl⟩)),
     continuousAt_fst.fst.eventually (lt_mem_nhds H)] with w n eq d
@@ -206,4 +222,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

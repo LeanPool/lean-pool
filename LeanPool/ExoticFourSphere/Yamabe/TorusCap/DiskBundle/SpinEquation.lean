@@ -9,9 +9,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusCharts
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Equation
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeMoment
 
-namespace OAI
+/-!
+# Disk Bundle: Spin Equation
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 @[expose] public section
 noncomputable section
@@ -36,4 +39,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

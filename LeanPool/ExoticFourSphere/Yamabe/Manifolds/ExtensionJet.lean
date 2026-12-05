@@ -11,14 +11,14 @@ public import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Normed.Group.Tannery
 
-namespace OAI
-
 /-!
 # Parametric jets
 
 Calculus with Taylor series on a subset of a normed space, depending
 continuously on parameters.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -36,7 +36,8 @@ structure ParametricJet (n : ℕ∞) (f : P → E → F) (J : P → E → Formal
   order_zero : ∀ p ∈ u, ∀ x ∈ s, (J p x 0).curry0 = f p x
   hasFDerivWithinAt : ∀ p ∈ u, ∀ k : ℕ, (k : ℕ∞) < n → ∀ x ∈ s,
     HasFDerivWithinAt (fun y => J p y k) (J p x k.succ).curryLeft s x
-  continuousOn_coefficients : ∀ k : ℕ, (k : ℕ∞) ≤ n → ContinuousOn (fun z : P × E => J z.1 z.2 k) (u ×ˢ s)
+  continuousOn_coefficients : ∀ k : ℕ, (k : ℕ∞) ≤ n → ContinuousOn (fun z : P × E =>
+    J z.1 z.2 k) (u ×ˢ s)
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
   {n : ℕ∞} {f g : P → E → F} {J K : P → E → FormalMultilinearSeries ℝ E F}
@@ -74,6 +75,7 @@ theorem parametric (h : ParametricJet n f J u s) (hs : UniqueDiffOn ℝ s) : Par
 
 end ParametricJet
 
+/-- Taylor jet within defined by `ftaylorSeriesWithin ℝ (f p) s`. -/
 def taylorJetWithin (f : P → E → F) (s : Set E) (p : P) := ftaylorSeriesWithin ℝ (f p) s
 
 theorem ParametricOn.jet (hf : ParametricOn n f u s) (hs : UniqueDiffOn ℝ s) :
@@ -107,7 +109,8 @@ theorem of_local (h : ∀ x ∈ s, ∃ t ∈ 𝓝[s] x, ParametricJet n f J u t)
   continuousOn_coefficients k hk := by
     rintro ⟨p,x⟩ ⟨hp,hx⟩
     obtain ⟨t, ht, hj⟩ := h x hx
-    apply (hj.continuousOn_coefficients k hk (p,x) ⟨hp, mem_of_mem_nhdsWithin hx ht⟩).mono_of_mem_nhdsWithin
+    apply (hj.continuousOn_coefficients k hk (p,x) ⟨hp, mem_of_mem_nhdsWithin hx
+      ht⟩).mono_of_mem_nhdsWithin
     rw [nhdsWithin_prod_eq]
     exact prod_mem_prod self_mem_nhdsWithin ht
 
@@ -137,7 +140,8 @@ theorem glue {a b : Set E} (ha : IsClosed a) (hb : IsClosed b) (hsub : s ⊆ a �
     exact hc.order_zero p hp x hxc
   · intro p hp k hk x hx
     obtain ⟨_, _, hxc, hxd, hu, hc, hd⟩ := split x hx
-    exact ((hc.hasFDerivWithinAt p hp k hk x hxc).union (hd.hasFDerivWithinAt p hp k hk x hxd)).mono_of_mem_nhdsWithin hu
+    exact ((hc.hasFDerivWithinAt p hp k hk x hxc).union (hd.hasFDerivWithinAt p hp k hk x
+      hxd)).mono_of_mem_nhdsWithin hu
   · rintro k hk ⟨p,x⟩ ⟨hp,hx⟩
     obtain ⟨_, _, hxc, hxd, hu, hc, hd⟩ := split x hx
     apply ((hc.continuousOn_coefficients k hk (p,x) ⟨hp,hxc⟩).union
@@ -154,7 +158,8 @@ theorem const_smul (h : ParametricJet n f J u s) (a : ℝ) :
     ParametricJet n (fun p x => a • f p x) (fun p x k => a • J p x k) u s where
   order_zero p hp x hx := congrArg (a • ·) (h.order_zero p hp x hx)
   hasFDerivWithinAt p hp k hk x hx := (h.hasFDerivWithinAt p hp k hk x hx).const_smul a
-  continuousOn_coefficients k hk := (continuousOn_const (c := a)).smul (h.continuousOn_coefficients k hk)
+  continuousOn_coefficients k hk := (continuousOn_const (c := a)).smul
+    (h.continuousOn_coefficients k hk)
 
 theorem pre_affine (h : ParametricJet n f J u s) (A : G →ᴬ[ℝ] E) {v : Set G} (hv : MapsTo A v s) :
     ParametricJet n (fun p x => f p (A x))
@@ -187,7 +192,8 @@ theorem comp {g : P → F → G} {L : P → F → FormalMultilinearSeries ℝ F 
   have h₁ := (hg.continuousOn_coefficients c.length ((Nat.cast_le.mpr c.length_le).trans hk)).comp
     (continuous_fst.continuousOn.prodMk h.continuousOn) (fun _ hz => ⟨hz.1, hv _ hz.1 hz.2⟩)
   have h₂ : ContinuousOn (fun z : P × E => fun i => J z.1 z.2 (c.partSize i)) (u ×ˢ s) :=
-    continuousOn_pi.mpr fun i => h.continuousOn_coefficients _ ((Nat.cast_le.mpr (c.partSize_le i)).trans hk)
+    continuousOn_pi.mpr fun i => h.continuousOn_coefficients _ ((Nat.cast_le.mpr (c.partSize_le
+      i)).trans hk)
   exact B.continuous_uncurry_of_multilinear.comp_continuousOn (h₁.prodMk h₂)
 
 theorem of_contDiffOn {φ : E → F} (h : ContDiffOn ℝ n φ s) (hs : UniqueDiffOn ℝ s) :
@@ -286,8 +292,9 @@ lemma deriv_sum {s : Set E} {x : E} {f : ι → E → F} {g : E → F}
     · rw [inv_mul_le_iff₀ (norm_pos_iff.mpr (sub_ne_zero.mpr h)), mul_comm, add_mul]
       apply (norm_sub_le _ _).trans
       apply add_le_add
-      · exact ((convex_ball x r).inter hconv).norm_image_sub_le_of_norm_hasFDerivWithin_le
-          (fun z hz => (hc i z hz.2).mono inter_subset_right)
+      · have hball : Convex ℝ (Metric.ball x r ∩ s) := (convex_ball x r).inter hconv
+        exact hball.norm_image_sub_le_of_norm_hasFDerivWithin_le
+          (fun z (hz : z ∈ Metric.ball x r ∩ s) => (hc i z hz.2).mono inter_subset_right)
           (fun _ hz => hr' hz i) hx' ⟨hy.2, hy.1⟩
       · exact ((D i x).le_opNorm _).trans (mul_le_mul_of_nonneg_right hxb (norm_nonneg _))
   · exact fun i => hasFDerivWithinAt_iff_tendsto.mp (hc i x hx)
@@ -310,7 +317,8 @@ public theorem ParametricJet.tsum {ι : Type*} {n : ℕ∞} {u : Set P} {s : Set
     rw [eq]
     exact (hs 0 (by simp) p hp x hx).hasSum.map (continuousMultilinearCurryFin0 ℝ E F)
       (continuousMultilinearCurryFin0 ℝ E F).continuous
-  continuousOn_coefficients k hk := Seeley.continuous_sum (fun i => (hf i).continuousOn_coefficients k hk)
+  continuousOn_coefficients k hk := Seeley.continuous_sum (fun i =>
+    (hf i).continuousOn_coefficients k hk)
     (fun _ hz => (hs k hk _ hz.1 _ hz.2).hasSum) (hb k hk)
   hasFDerivWithinAt p hp k hk x hx := by
     have hk' : (k.succ : ℕ∞) ≤ n := by
@@ -331,4 +339,4 @@ public theorem ParametricJet.tsum {ι : Type*} {n : ℕ∞} {u : Set P} {s : Set
 end Yamabe.Manifolds
 end
 
-end OAI
+end ExoticFourSphere

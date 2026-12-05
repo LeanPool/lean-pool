@@ -9,7 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.RoundSphere.Spherical
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import LeanPool.ExoticFourSphere.Yamabe.RoundSphere.RadialSegments
 
-namespace OAI
+/-!
+# Round Sphere: Sphere Topology
+-/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.RoundSphere.DiffeomorphicSphere
@@ -43,4 +47,4 @@ end Yamabe.RoundSphere.DiffeomorphicSphere
 
 end
 
-end OAI
+end ExoticFourSphere

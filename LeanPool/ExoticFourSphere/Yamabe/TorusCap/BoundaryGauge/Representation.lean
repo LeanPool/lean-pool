@@ -13,15 +13,13 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleLinearEquiv
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.LogDerivative
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.RepresentationDerivative
 
-namespace OAI
-
 /-!
 # Matrix formulas
 
 Purely pointwise identities in the matter representation.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -69,7 +67,8 @@ theorem act_Ad (g : GaugeGroup) (x : GaugeAlgebra) :
   exact d.unique ((rep_deriv x).const_mul _)
 
 theorem act_ad (x y : GaugeAlgebra) :
-    Spinor.act (Lie.ad GaugeGroup x y) = Spinor.act x * Spinor.act y - Spinor.act y * Spinor.act x := by
+    Spinor.act (Lie.ad GaugeGroup x y) = Spinor.act x * Spinor.act y - Spinor.act y
+      * Spinor.act x := by
   have h := (Lie.Ad GaugeGroup).dLie_link₂ Spinor.gauge Spinor.gauge Spinor.act
     (fun g x u => DFunLike.congr_fun (act_Ad g x) u) x y
   rw [Spinor.dLie_gauge, Lie.dLie_Ad_eq_ad] at h
@@ -86,7 +85,8 @@ private theorem diff_rep (g : GaugeGroup) :
     Spinor.gauge.hasFDerivAt_expGL).fderiv
 
 theorem sliceDerivative_rep {g : Tor3 → GaugeGroup} (hg : Smooth 1 g) (y : Tor3) (i : Fin 3) :
-    sliceDerivative i (rep ∘ g) y = rep (g y) * Spinor.act (Lie.logDerivative g y (Hexagonal.e i)) := by
+    sliceDerivative i (rep ∘ g) y = rep (g y) * Spinor.act (Lie.logDerivative g y (Hexagonal.e
+      i)) := by
   rw [sliceDerivative, diff_comp ((smooth_rep.of_le le_top).smoothAt) hg.smoothAt, diff_rep]
   rfl
 
@@ -101,7 +101,8 @@ theorem mat_connection {g : Tor3 → GaugeGroup} (hg : Smooth 1 g) (u : Tor3 →
     (y) (i) :
     Spinor.act ((onGauge g u y).connection i) * rep (g y) =
       rep (g y) * Spinor.act ((u y).connection i) - sliceDerivative i (rep ∘ g) y := by
-  rw [onGauge_a, map_add, add_mul, act_Ad, Lie.logDerivative_inv_apply hg.smoothAt, map_neg, neg_mul,
+  rw [onGauge_a, map_add, add_mul, act_Ad, Lie.logDerivative_inv_apply hg.smoothAt, map_neg,
+    neg_mul,
     act_Ad, sliceDerivative_rep hg, sub_eq_add_neg]
 
 end Yamabe.TorusCap.BoundaryGauge
@@ -110,4 +111,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

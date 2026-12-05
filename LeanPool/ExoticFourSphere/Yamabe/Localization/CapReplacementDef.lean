@@ -11,8 +11,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.Coframe
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Hexagonal.Frame
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.GeometricBounds
 
-namespace OAI
-
 /-!
 # Compatible base geometries for cap replacement
 
@@ -22,7 +20,8 @@ path with the cap trivialization (`capFrame`), we record an explicit
 metric transport (`transFrame`) as well.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 
 open Set Filter Topology
@@ -40,16 +39,20 @@ def hexBase : HybridGeometry (ℝ × Tor3) :=
   HybridGeometry.ordinary (Solder.metric Hexagonal.frame)
 
 structure InitialCapMatching (s : PairedFillings) where
+  /-- B of `InitialCapMatching`, of type `ℝ → HybridGeometry (s.filling .old)`. -/
   b₂ : ℝ → HybridGeometry (s.filling .old)
   good : HybridGeometry.RegularFamily (s.orientation .old) b₂
   right : (drumBase .old).Matches (b₂ 1) (s.glue .old).right
   tube : ∀ x ∈ (s.glue .old).tube.domain,
     hexBase.MatchesAt (b₂ 1) (s.glue .old).tube.embedding x
+  /-- Cap frame of `InitialCapMatching`, of type `ℝ → Solder DiskBundle E4`. -/
   capFrame : ℝ → Solder DiskBundle E4
+  /-- Trans frame of `InitialCapMatching`, of type `ℝ → s.filling .old → E4 →L[ℝ] E4`. -/
   transFrame : ℝ → s.filling .old → E4 →L[ℝ] E4
   trans_iso : ∀ t x, IsGramIso ((b₂ t).g x) ((b₂ 1).g x) (transFrame t x)
   trans_smooth :
-    (((tangentBundle (s.filling .old)).hom (tangentBundle (s.filling .old))).pull (@Prod.snd ℝ _)).SmoothSection ⊤
+    (((tangentBundle (s.filling .old)).hom (tangentBundle (s.filling .old))).pull (@Prod.snd ℝ
+      _)).SmoothSection ⊤
       (fun z => transFrame z.1 z.2)
   trans_one : ∀ x, transFrame 1 x = ContinuousLinearMap.id ℝ _
   cap_eq : let j := (s.glue .old).right
@@ -70,4 +73,4 @@ end Yamabe.Localization
 
 end
 
-end OAI
+end ExoticFourSphere

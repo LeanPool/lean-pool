@@ -8,7 +8,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Modes
 public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
-namespace OAI
+/-!
+# Sobolev: Compact Embedding
+-/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -44,7 +48,8 @@ lemma hasSum_lower (hst : t < s) :
   rw [Metric.tendsto_nhds]
   intro ε hε
   have h := eventually_cofinite.mp
-    ((tendsto_frequencyWeight_cofinite (ι:=ι) (sub_neg.mpr hst)).eventually (gt_mem_nhds (half_pos hε)))
+    ((tendsto_frequencyWeight_cofinite (ι:=ι) (sub_neg.mpr hst)).eventually (gt_mem_nhds
+      (half_pos hε)))
   filter_upwards [eventually_ge_atTop h.toFinset] with u hu
   rw [dist_comm, dist_eq_norm_sub]
   refine lt_of_le_of_lt (ContinuousLinearMap.opNorm_le_bound _ (half_pos hε).le ?_)
@@ -62,7 +67,8 @@ lemma hasSum_lower (hst : t < s) :
     not_not.mp fun hne => hn (hu (h.mem_toFinset.mpr hne))
   refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
   exact calc
-    frequencyWeight t n = frequencyWeight (t - s) n * frequencyWeight s n := by rw [← frequencyWeight_add, sub_add_cancel]
+    frequencyWeight t n = frequencyWeight (t - s) n * frequencyWeight s n
+      := by rw [← frequencyWeight_add, sub_add_cancel]
     _ ≤ _ := mul_le_mul_of_nonneg_right he.le (frequencyWeight_pos _ _).le
 
 lemma isCompactOperator_lower [FiniteDimensional ℝ E] (hst : t < s) :
@@ -117,4 +123,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

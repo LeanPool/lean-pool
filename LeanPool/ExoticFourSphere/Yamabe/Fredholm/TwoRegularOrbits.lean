@@ -7,13 +7,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Degree.SignedDegree
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.Conjugation
 
-namespace OAI
-
 /-!
 # Degree of two regular orbits
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Fredholm.Monopoles
 
@@ -30,7 +28,8 @@ variable {G : Type} [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
 public theorem degree_two_orbits (hf : FredholmEquation a b f 0) (ho : Orientable a b f)
     (hK : Degree.IsolatedLocus a f K)
     {x y : X} (hx : x ∈ K) (hy : y ∈ K) (hd : a.orbitProjection x ≠ a.orbitProjection y)
-    (he : ∀ z ∈ K, a.orbitProjection x = a.orbitProjection z ∨ a.orbitProjection y = a.orbitProjection z)
+    (he : ∀ z ∈ K, a.orbitProjection x = a.orbitProjection z ∨ a.orbitProjection y
+      = a.orbitProjection z)
     (hr : (linearization a f x).D.ker ≤ (linearization a f x).L.range)
     (hi : OperatorPair.Iso (linearization a f x) (linearization a f y) u v w)
     (hp : ∀ o, ContinuousOrientation a f o →
@@ -75,4 +74,4 @@ public theorem degree_two_orbits (hf : FredholmEquation a b f 0) (ho : Orientabl
 
 end Yamabe.Fredholm.Monopoles
 
-end OAI
+end ExoticFourSphere

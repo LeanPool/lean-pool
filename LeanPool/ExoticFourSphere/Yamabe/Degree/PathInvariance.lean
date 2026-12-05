@@ -7,13 +7,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Degree.GaugeDegree
 import LeanPool.ExoticFourSphere.Yamabe.Degree.OrientedCobordism
 
-namespace OAI
-
 /-!
 # Conservation along a transverse link
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -53,4 +51,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

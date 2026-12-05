@@ -10,11 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Boundary.CollarDerivatives
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevSpace
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FramedBundle.Sections
 
-namespace OAI
-
 /-!
 Model operator on the flat product collar.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -46,7 +46,7 @@ local notation "T" => UnitAddTorus (Fin 3)
 /-- A local operator modeled on `flatD` near the seam. -/
 structure Flat (σ : Fin 4 → E →L[ℝ] F)
     (t : Tube X T) (V : FramedVectorBundle X T E) (W : FramedVectorBundle X T F) {m : ℕ}
-    (D : V.bundle.SobolevSections (m+1) →L[ℝ] W.bundle.SobolevSections m) : Prop where
+    (D : V.bundle.SobolevSections (m + 1) →L[ℝ] W.bundle.SobolevSections m) : Prop where
   isLocal (u : V.bundle.SobolevSections (m+1)) (x : X) :
     (u : X → E) =ᶠ[𝓝 x] 0 → D u x = 0
   formula : ∃ δ : ℝ, 0 < δ ∧
@@ -59,4 +59,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,8 +7,6 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Normed.Operator.Banach
 
-namespace OAI
-
 /-!
 # Fourier-mode covariant Poincaré inequality
 
@@ -20,6 +18,8 @@ uniform constant times ‖∆X‖². (No commutation assumptions needed.)
 
 Also: Hilbert–Schmidt inner product space via columns in an ONB.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -80,8 +80,8 @@ private theorem gap_mono {C C' : ℝ} (h : Gap P C) (hle : C ≤ C') :
 
 private theorem exists_gap [FiniteDimensional ℝ E] (h : ∀ i, Skew (P i)) :
     ∃ C, Gap P C := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : CompleteSpace ((lap P).toLinearMap.range) := FiniteDimensional.complete ℝ _
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : CompleteSpace ((lap P).toLinearMap.range) := FiniteDimensional.completeSpace ℝ _
   obtain ⟨C, -, hC⟩ := (lap P).rangeRestrict.exists_preimage_norm_le (by
     rintro ⟨z, y, rfl⟩
     exact ⟨y, rfl⟩)
@@ -137,7 +137,7 @@ theorem uniform [FiniteDimensional ℝ E] {K : Type} {P : K → ι → E →L[�
     (hP : ∀ k i, P k i = f k i • J + S i)
     (hJ : Skew J) (hJn : ∀ x, ‖J x‖ = ‖x‖)
     (hS : ∀ i, Skew (S i))
-    (hf : Tendsto (fun k => ∑ i, (f k i)^2) cofinite atTop) :
+    (hf : Tendsto (fun k => ∑ i, (f k i) ^ 2) cofinite atTop) :
     ∃ C > 0, ∀ k x, ∑ i, ‖P k i x‖^2 ≤ C * ‖∑ i, P k i (P k i x)‖^2 := by
   have hp k i : Skew (P k i) := by rw [hP]; exact (hJ.smul _).add (hS i)
   obtain ⟨C, hC, h⟩ := exists_gap_uniform P hp (by
@@ -213,4 +213,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

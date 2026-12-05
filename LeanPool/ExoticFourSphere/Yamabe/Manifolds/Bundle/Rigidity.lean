@@ -12,11 +12,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Lie.Exponential
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
 
-namespace OAI
-
 /-!
 Implementation of principal bundle rigidity by patch upgrades.
 -/
+
+namespace ExoticFourSphere
 
 open Set Filter Topology
 
@@ -91,7 +91,8 @@ private theorem mixing (ρ : G →G H) :
   · intro r
     have hf : SmoothAt ⊤ f (r, 1) :=
       (Lie.smooth_exp G).smoothAt.comp
-        ((smoothAt_const.sub smoothAt_id.fst).smul ((Lie.smoothAt_log G).comp (f := Prod.snd) (x := (r, 1)) smoothAt_id.snd))
+        ((smoothAt_const.sub smoothAt_id.fst).smul ((Lie.smoothAt_log G).comp (f := Prod.snd) (x
+          := (r, 1)) smoothAt_id.snd))
     apply hf.congr_of_eventuallyEq
     filter_upwards [((continuous_snd.tendsto (r, 1)).eventually hok)] with p hp
     exact ite_eq_left hp
@@ -149,7 +150,6 @@ public theorem stable_over_rel {v : T × X → G}
     have h : B.SmoothBundleMapAt B₀ n v (t₀, x) := hv x ⟨hx, hl⟩
     exact Or.inl (hx0.eventually (h.eventually gb gb₀))
   right
-
   -- Choose a patch and a cutoff χ.
   let f := B.frame (t₀, x)
   let U := {y | y ∉ L ∧ B.SmoothFrameAt n f (t₀, y)}
@@ -158,7 +158,6 @@ public theorem stable_over_rel {v : T × X → G}
   obtain ⟨χ, sχ, χsupp, χx, -⟩ := HasSmoothBumps.bump (n := n) hu
   let D := {y | y ∈ U ∧ χ =ᶠ[𝓝 y] (fun _ => 1)}
   refine ⟨D, inter_mem hu χx.eventually_nhds, ?_⟩
-
   -- Given u, interpolate to the identity iso in these frames.
   rintro u ⟨fix, ker, rel⟩
   let g := f ∘ r
@@ -170,7 +169,6 @@ public theorem stable_over_rel {v : T × X → G}
     have : y ∉ tsupport χ := fun h => hy (χsupp h)
     have hh : χ =ᶠ[𝓝 y] (fun _ => 0) := notMem_tsupport_iff_eventuallyEq.mp this
     exact hh.mono fun z h t => by simp [w, md, h, mstart, d, mul_assoc]
-
   refine ⟨w, ⟨?_, ?_, ?_⟩, ?_⟩
   · intro y
     simp [w, md, dfix, mfix, g, r]
@@ -244,9 +242,9 @@ public theorem stable
 
 end Yamabe.Manifolds.Bundle.LocalRigidity
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Local rigidity of a family of principal bundles
@@ -319,4 +317,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

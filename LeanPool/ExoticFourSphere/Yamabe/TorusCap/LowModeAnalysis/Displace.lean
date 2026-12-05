@@ -11,8 +11,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.TraceDecomposition
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.LowModeAnalysis.MovingProjection
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.ResonanceSupport
 
-namespace OAI
-
 /-!
 # Consequences of displacement
 
@@ -23,7 +21,7 @@ the cubic on the loose boundary condition and the rejection projector for
 the flag condition.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -55,13 +53,17 @@ private theorem read_split (h : Close r t) {u v : TangentialTrace} (i : ModeTest
     i.coeff r v =
       (if 0 < i.shift (t-r) then i.coeff r u else 0) + i.coeff t v := by
   calc
-    _ = i.coeff r (projection t .positive u) + i.coeff r (projection t .low v) := by rw [← map_add, hs]
+    _ = i.coeff r (projection t .positive u) + i.coeff r (projection t .low v)
+      := by rw [← map_add, hs]
     _ = _ := by
-      rw [coeff_pos, coeff_move_lowMode h i (u := projection t .low v) (by simp), coeff_proj_lowMode]
+      rw [coeff_pos, coeff_move_lowMode h i (u := projection t .low v) (by simp),
+        coeff_proj_lowMode]
 
 public theorem eventually_lowModeCubic (r : TorusAngles) :
-    ∀ᶠ t in 𝓝 r, ∀ u : TangentialTrace, negativeProjection t u = 0 → longitudinalProjection t u = 0 → axialProjection t u = 0 →
-      axialProjection r u = 0 ∧ lowModeCubic (transverseProjection r u) (spinorProjection r u) = lowModeCubic (transverseProjection t u) (spinorProjection t u) := by
+    ∀ᶠ t in 𝓝 r, ∀ u : TangentialTrace, negativeProjection t u = 0 → longitudinalProjection t u
+      = 0 → axialProjection t u = 0 →
+      axialProjection r u = 0 ∧ lowModeCubic (transverseProjection r u) (spinorProjection r u)
+        = lowModeCubic (transverseProjection t u) (spinorProjection t u) := by
   filter_upwards [eventually_close r] with t h
   intro u hn hl hx
   have hle (i : ModeTest) (hi : i.shift (t-r) ≤ 0) : i.coeff t u = i.coeff r u := by
@@ -140,7 +142,8 @@ private theorem ext_lowMode {u v : TangentialTrace} (hu : projection r .low u = 
     intro a
     rw [← axial_eq, ← axial_eq]
     exact he _))
-  have hz : transverseProjection r u = transverseProjection r v := Subtype.ext (ComplexAdjoint.ext (by
+  have hz : transverseProjection r u = transverseProjection r v :=
+    Subtype.ext (ComplexAdjoint.ext (by
     intro a
     rw [← transverse_eq, ← transverse_eq]
     exact he _))
@@ -167,20 +170,21 @@ public theorem eventually_reject {r : TorusAngles} {c : Chamber} (hr : r ∈ c.c
 end Yamabe.TorusCap.LowModeAnalysis
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Exact soft-mode displacement at nearby references. -/
 
-set_option autoImplicit false
 
 namespace Yamabe.TorusCap.TangentialTrace
 open Yamabe.Monopole LowModes Chambers Filter Topology
 
 public theorem eventually_lowModeCubic (r : TorusAngles) :
-    ∀ᶠ t in 𝓝 r, ∀ u : TangentialTrace, negativeProjection t u = 0 → longitudinalProjection t u = 0 → axialProjection t u = 0 →
-      axialProjection r u = 0 ∧ lowModeCubic (transverseProjection r u) (spinorProjection r u) = lowModeCubic (transverseProjection t u) (spinorProjection t u) :=
+    ∀ᶠ t in 𝓝 r, ∀ u : TangentialTrace, negativeProjection t u = 0 → longitudinalProjection t u
+      = 0 → axialProjection t u = 0 →
+      axialProjection r u = 0 ∧ lowModeCubic (transverseProjection r u) (spinorProjection r u)
+        = lowModeCubic (transverseProjection t u) (spinorProjection t u) :=
   LowModeAnalysis.eventually_lowModeCubic r
 
 public theorem eventually_reject {r : TorusAngles} {c : Chamber} (hr : r ∈ c.cell) :
@@ -191,4 +195,4 @@ public theorem eventually_reject {r : TorusAngles} {c : Chamber} (hr : r ∈ c.c
 
 end Yamabe.TorusCap.TangentialTrace
 
-end OAI
+end ExoticFourSphere

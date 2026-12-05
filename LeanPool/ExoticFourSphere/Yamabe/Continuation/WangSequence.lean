@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Continuation.SphereProduct
 
-namespace OAI
-
 /-!
 # Wang derivation and rational periodicity
 
@@ -24,7 +22,7 @@ x Dy = (|y|/2) y; this gives the periodicity of multiplication by x.
 D is only used relationally below.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Continuation.RationalCohomology.LoopCohomology
 
@@ -35,7 +33,8 @@ variable {F : Type} [TopologicalSpace F]
 @[expose] public def Periodic (F : Type) [TopologicalSpace F] : Prop :=
   ∃ x : H F, (cochainComplex F).ClassHasDegree 2 x ∧ ∀ k : ℤ,
     (∀ y : H F, (cochainComplex F).ClassHasDegree k y → x*y = 0 → y = 0) ∧
-    (k+2 ≥ 1 → ∀ z : H F, (cochainComplex F).ClassHasDegree (k+2) z → ∃ y : H F, (cochainComplex F).ClassHasDegree k y ∧ x*y = z)
+    (k+2 ≥ 1 → ∀ z : H F, (cochainComplex F).ClassHasDegree (k+2) z → ∃ y : H F,
+      (cochainComplex F).ClassHasDegree k y ∧ x*y = z)
 
 private theorem periodic_of_slice {B : Type} [Ring B] [Algebra ℚ B]
     (φ ψ : H F →ₐ[ℚ] B) {x : H F} {s : B} (hx : (cochainComplex F).ClassHasDegree 2 x)
@@ -51,7 +50,8 @@ private theorem periodic_of_slice {B : Type} [Ring B] [Algebra ℚ B]
       add_mul, mul_add, mul_add, ← mul_assoc s, nil, zero_mul, zero_add,
       ← mul_assoc (φ x), comm, ← add_assoc, add_sub_cancel_right,
       map_add, map_mul, mul_add, mul_assoc]
-  have euler (k : ℤ) (y z) (hy : (cochainComplex F).ClassHasDegree k y) (hz : (cochainComplex F).ClassHasDegree (k-2) z)
+  have euler (k : ℤ) (y z) (hy : (cochainComplex F).ClassHasDegree k y) (hz
+    : (cochainComplex F).ClassHasDegree (k-2) z)
       (hd : ψ y - φ y = s * φ z) :
       x*z = ((k : ℚ)/2) • y := by
     induction hk' : k.toNat using Nat.strong_induction_on generalizing k y z with
@@ -106,13 +106,15 @@ private theorem delta_injective (k : ℤ) (hk : 0 < k) (y : H F)
   calc
     H.pull p y = H.pull (incl u) ((cochainComplex X).π k a) := by
       rw [← H.π_pull, ha, H.π_pull, hy.eq]
-    _ = H.pull p 0 := by rw [hZ k hk _ ((cochainComplex X).classHasDegree_π k a), map_zero, map_zero]
+    _ = H.pull p 0 := by rw [hZ k hk _ ((cochainComplex X).classHasDegree_π k a), map_zero,
+      map_zero]
 
 include hq
 
 private theorem periodic_cover
     (s : H ↥(u ∩ v)) (frame : SphereBasis 2 (p.comp (L u v)) s)
-    (nil : s*s = 0) (comm : ∀ a : H ↥(u ∩ v), (cochainComplex ↥(u ∩ v)).ClassHasDegree 2 a → a*s = s*a)
+    (nil : s*s = 0) (comm : ∀ a : H ↥(u ∩ v), (cochainComplex ↥(u ∩ v)).ClassHasDegree 2 a → a*s
+      = s*a)
     (ε : H ↥(u ∩ v) →ₐ[ℚ] H F) (zero : ε s = 0)
     (left : ∀ a, ε (φ a) = a) (right : ∀ a, ε (ψ a) = a) :
     Periodic F := by
@@ -127,7 +129,8 @@ private theorem periodic_cover
     have hba := congrArg ε e
     rw [map_sub, left, right, zero, sub_eq_zero] at hba
     subst b
-    exact ⟨_, (cochainComplex F).classHasDegree_π 2 a, by rw [← H.π_pull, ← H.π_pull, ← map_sub, e, ds.eq]⟩
+    exact ⟨_, (cochainComplex F).classHasDegree_π 2 a, by rw [← H.π_pull, ← H.π_pull, ← map_sub,
+      e, ds.eq]⟩
   refine periodic_of_slice φ ψ hx hslice nil (comm _ (hx.H_pull _))
     ?_ (delta_injective c p q hp hZ) ?_
   · intro k y hy
@@ -168,4 +171,4 @@ public theorem Clutched.periodic (hi : HomotopyInvariant) (hc : GradedCommutativ
 
 end Yamabe.Continuation.RationalCohomology.LoopCohomology
 
-end OAI
+end ExoticFourSphere

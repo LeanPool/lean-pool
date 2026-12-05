@@ -7,15 +7,14 @@ module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.WhitneyDisk.LensCoordinates
 
-namespace OAI
+/-! Collars approaching the boundary of the bigon. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Collars approaching the boundary of the bigon. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles.WhitneyDisk
 
@@ -29,10 +28,13 @@ lemma bigonBoundary_truncatedBigon : inFirstPlane bigonBoundary ⊆ truncatedBig
     prod_mono (sdiff_subset_sdiff Subset.rfl (fun _ x => x.1)) Subset.rfl
 lemma isOpen_innerBigon (r : ℝ) : IsOpen {x|x ∈ openBigon ∧ ‖bigonToPlane x‖<r} := by
  exact isOpen_iff_mem_nhds.mpr (fun _ h => inter_mem
-  (isOpen_openBigon.mem_nhds h.1) (((smoothAt_bigonToPlane h.1).continuousAt.norm).eventually <| gt_mem_nhds h.2))
+  (isOpen_openBigon.mem_nhds h.1) (((smoothAt_bigonToPlane h.1).continuousAt.norm).eventually <|
+    gt_mem_nhds h.2))
 lemma isCompact_truncatedBigon (r) : IsCompact (truncatedBigon r) := by
- suffices truncatedBigon r = inFirstPlane closedBigon\Prod.fst ⁻¹' {x|x ∈ openBigon ∧ ‖bigonToPlane x‖<r} by
-   rw[this]; exact isCompact_planarBigon.inter_right ((isOpen_innerBigon r).preimage continuous_fst).isClosed_compl
+ suffices truncatedBigon r = inFirstPlane closedBigon\Prod.fst ⁻¹' {x|x ∈ openBigon ∧
+   ‖bigonToPlane x‖<r} by
+   rw[this]; exact isCompact_planarBigon.inter_right ((isOpen_innerBigon r).preimage
+     continuous_fst).isClosed_compl
  ext
  simp[mem_inFirstPlane, truncatedBigon]; tauto
 
@@ -43,7 +45,8 @@ lemma truncatedBigon_thin {U} (v : U ∈ 𝓝ˢ (inFirstPlane bigonBoundary)) :
    rintro _ ⟨⟨u, w⟩, p⟩
    exact by_contra fun q => p <|e ⟨⟨u, q⟩, w⟩
  obtain ⟨a, h⟩ := (isCompact_planarBigon.inter_right o.isClosed_compl).exists_bound_of_continuousOn
-   (f := bigonToPlane ∘ Prod.fst) (fun _ l => ((smoothAt_bigonToPlane (j _ l)).continuousAt.comp continuousAt_fst).continuousWithinAt)
+   (f := bigonToPlane ∘ Prod.fst) (fun _ l => ((smoothAt_bigonToPlane (j _ l)).continuousAt.comp
+     continuousAt_fst).continuousWithinAt)
  exact (eventually_gt_atTop a).mono fun _ w => fun z x => b <|by_contra fun q =>
    let v := And.intro (truncatedBigon_subset x) (show z ∈ Vᶜ from q)
    x.1.2 ⟨j _ v, (h _ v).trans_lt w⟩
@@ -54,7 +57,8 @@ variable {x : complexTwoSpace}
 
 @[simp] lemma scaledDiskChart_snd : (scaledDiskChart r x).2 = x.2 := rfl
 lemma scaledDiskChart_fst_mem (x) : (scaledDiskChart r x).1 ∈ openBigon := planeToBigon_in _
-@[simp] lemma bigonToPlane_scaledDiskChart (x) : bigonToPlane (scaledDiskChart r x).1 = r • x.1 := bigonToPlane_planeToBigon _
+@[simp] lemma bigonToPlane_scaledDiskChart (x) : bigonToPlane (scaledDiskChart r x).1 = r • x.1
+  := bigonToPlane_planeToBigon _
 lemma inverseDiskChart_scaledDiskChart (p : 0<r) (x) : inverseDiskChart r
     (scaledDiskChart r x) = x := by
 
@@ -68,28 +72,36 @@ lemma scaledDiskChart_inverseDiskChart (p : 0<r) (h : x.1 ∈ openBigon) : scale
  rw [smul_inv_smul₀ p.ne', planeToBigon_bigonToPlane h]
 
 lemma diffeoOn_scaledDiskChart (p : 0<r) (K) : DiffeoOn (scaledDiskChart r) K :=
- DiffeoOn.join (f := radialScaling r) ⟨fun _ _ => radialScaling_localDiffeoAt p.ne' _, (radialScaling_iso p.ne').injective.injOn⟩
+ DiffeoOn.join (f := radialScaling r) ⟨fun _ _ => radialScaling_localDiffeoAt p.ne' _,
+   (radialScaling_iso p.ne').injective.injOn⟩
    ((diffeoOn_planeToBigon univ).prodMap (DiffeoOn.id univ)) (fun _ _ => ⟨trivial, trivial⟩)
 lemma inverseGerms_scaledDiskChart (p : 0<r) (x) : InverseGerms (scaledDiskChart r)
     (inverseDiskChart r) x := by
  exact ⟨⟨(diffeoOn_scaledDiskChart p univ).smoothAt _ trivial, by
      have := scaledDiskChart_fst_mem (r := r) x
-     exact (show SmoothAt (Prod.map bigonToPlane id) _ by change SmoothAt (fun x : complexTwoSpace => (bigonToPlane x.1, x.2)) _; fun_prop (disch := assumption)).thenComp (SmoothAt.lin _ _),
+     exact (show SmoothAt (Prod.map bigonToPlane id) _ by change SmoothAt (fun x
+       : complexTwoSpace => (bigonToPlane x.1, x.2)) _; fun_prop (disch :=
+       assumption)).thenComp (SmoothAt.lin _ _),
    Eventually.of_forall <| inverseDiskChart_scaledDiskChart p⟩,
    Eventually.mono ((isOpen_openBigon.preimage continuous_fst).eventually_mem
-     (x := scaledDiskChart r x) (scaledDiskChart_fst_mem _)) (fun _ => scaledDiskChart_inverseDiskChart p)⟩
+     (x := scaledDiskChart r x) (scaledDiskChart_fst_mem _)) (fun _ =>
+       scaledDiskChart_inverseDiskChart p)⟩
 lemma scaledDiskChart_truncatedBigon (p : 0<r) :
     scaledDiskChart r x ∈ truncatedBigon r ↔ 1 ≤‖x.1‖ ∧ x.2 = 0 := by
-   simp [truncatedBigon, mem_inFirstPlane, openBigon_closedBigon (scaledDiskChart_fst_mem _), scaledDiskChart_fst_mem,
+   simp [truncatedBigon, mem_inFirstPlane, openBigon_closedBigon (scaledDiskChart_fst_mem _),
+     scaledDiskChart_fst_mem,
       abs_of_pos p, le_mul_iff_one_le_right p]
 
 lemma mem_boundary_iff {x : complexTwoSpace} (w : x ∈ truncatedBigon r) :
     x ∈ inFirstPlane bigonBoundary ↔ x.1 ∉ openBigon := ⟨fun y => y.1.2, fun h => ⟨⟨w.1.1, h⟩, w.2⟩⟩
-lemma scaledDiskChart_side (p : 0<r) : MapsTo (scaledDiskChart r) attachingCircle (truncatedBigon r) := fun _ x =>
-    (scaledDiskChart_truncatedBigon p).mpr ⟨(attachingCircle_iff.mp x).1.ge, (attachingCircle_iff.mp x).2⟩
+lemma scaledDiskChart_side (p : 0<r) : MapsTo (scaledDiskChart r) attachingCircle
+  (truncatedBigon r) := fun _ x =>
+    (scaledDiskChart_truncatedBigon p).mpr ⟨(attachingCircle_iff.mp x).1.ge,
+      (attachingCircle_iff.mp x).2⟩
 
 lemma scaledDiskChart_closedBigon (p : 0<r) :
-    truncatedBigon r ∪ scaledDiskChart r '' zeroSlice closedUnitDisk = inFirstPlane closedBigon := by
+    truncatedBigon r ∪ scaledDiskChart r '' zeroSlice closedUnitDisk = inFirstPlane closedBigon
+      := by
  apply Subset.antisymm
  · exact union_subset truncatedBigon_subset (image_subset_iff.mpr fun _ x =>
      ⟨openBigon_closedBigon (scaledDiskChart_fst_mem _), x.2⟩)
@@ -109,7 +121,8 @@ lemma openCollar_eq (p : 0<r) :
 
   apply Subset.antisymm
   · intro x h
-    have w := scaledDiskChart_inverseDiskChart p (by_contra fun q => h.2 ((mem_boundary_iff h.1).mpr q))
+    have w := scaledDiskChart_inverseDiskChart p (by_contra fun q =>
+      h.2 ((mem_boundary_iff h.1).mpr q))
     exact ⟨_, (scaledDiskChart_truncatedBigon p).mp (w.symm ▸ h.1), w⟩
   rintro _ ⟨z, h, rfl⟩
   exact ⟨(scaledDiskChart_truncatedBigon p).mpr h,
@@ -164,4 +177,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

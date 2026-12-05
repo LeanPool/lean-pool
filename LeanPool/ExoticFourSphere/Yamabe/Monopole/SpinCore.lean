@@ -10,11 +10,10 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.RotationGroup
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionBasic
 import Mathlib.Analysis.Normed.Module.Connected
 
-namespace OAI
-
 /-! The spin action. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.Monopole
 open scoped Quaternion
@@ -116,7 +115,8 @@ private lemma reflection_normal (v : E4) (hv : v ≠ 0) :
       -(a : ℍ) * star (E4.quat x) * a := by
   constructor
   · change LinearMap.det _ = _
-    rw [Submodule.det_reflection, Submodule.orthogonal_orthogonal, finrank_span_singleton hv, pow_one]
+    rw [Submodule.det_reflection, Submodule.orthogonal_orthogonal, finrank_span_singleton hv,
+      pow_one]
   · let u := ‖v‖⁻¹ • v
     have h := norm_ne_zero_iff.mpr hv
     have hu : ‖u‖ = 1 := by simp [u, norm_smul, h]
@@ -191,7 +191,11 @@ lemma sum_mul_mul_star (x : ℍ) :
 def extract : (E4 →L[ℝ] E4) →L[ℝ] ℍ := LinearMap.toContinuousLinearMap {
   toFun A := (1/4:ℝ) • ∑ i, star (quat (A (b i))) * quat (b i)
   map_add' := by intros; simp [add_mul, Finset.sum_add_distrib]
-  map_smul' := by intros; simp [← Finset.smul_sum]; rw [smul_comm]
+  map_smul' := by
+    intros
+    simp only [one_div, E4.basis, smul_apply, map_smul, QuaternionAlgebra.star_smul,
+      Algebra.smul_mul_assoc, RingHom.id_apply, Finset.smul_sum]
+    simp only [smul_comm]
 }
 
 lemma extract_coverHom (s : Spin4) :
@@ -261,4 +265,4 @@ end Yamabe.Monopole
 
 end
 
-end OAI
+end ExoticFourSphere

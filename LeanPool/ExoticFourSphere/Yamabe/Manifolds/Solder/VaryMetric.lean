@@ -9,9 +9,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Bundle
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Families
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.LinearMaps
 
-namespace OAI
-
 /-! Vary the metric of a solder field by positive transport. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -98,7 +98,8 @@ private lemma comp_aux {A : Z → W →L[ℝ] V} {B : Z → W →L[ℝ] W}
 
 private lemma vary_aux [FiniteDimensional ℝ W] {A : Z → W →L[ℝ] V} {g : Z → Gram W}
     (ha : (D.hom Q).SmoothSectionWithin n A s z ∧ ∀ᶠ y in 𝓝[insert z s] z, (A y).IsInvertible)
-    (hg : D.SmoothFiberMetricWithin n g s z) (hs : Q.SmoothFiberMetricWithin n (fun _ ↦ Gram.std V) s z) :
+    (hg : D.SmoothFiberMetricWithin n g s z) (hs : Q.SmoothFiberMetricWithin n (fun _ ↦
+      Gram.std V) s z) :
     let B := fun y ↦ A y ∘L (g y).transport ((Gram.std V).pull (A y))
     (D.hom Q).SmoothSectionWithin n B s z ∧ ∀ᶠ y in 𝓝[insert z s] z, (B y).IsInvertible := by
   have hz : (A z).IsInvertible := ha.2.self_of_nhdsWithin (mem_insert _ _)
@@ -117,7 +118,8 @@ variable {θ : Solder X V} {g : Riemannian X}
 lemma RegularWithin.vary [OrthogonalAction G V] (hθ : P.SmoothSolderWithin n θ s x)
     (hg : g.SmoothMetricWithin n s x) :
     P.SmoothSolderWithin n (θ.vary g) s x :=
-  vary_aux hθ hg (Bundle.smoothFiberMetricWithin_of_invariant (.std V) (.of_forall fun _ ↦ OrthogonalAction.iso _))
+  vary_aux hθ hg (Bundle.smoothFiberMetricWithin_of_invariant (.std V) (.of_forall fun _ ↦
+    OrthogonalAction.iso _))
 
 lemma RegularWithin.vary_one (hθ : θ.RegularWithin 1 n s x) (hg : g.SmoothMetricWithin n s x) :
     (θ.vary g).RegularWithin 1 n s x :=
@@ -132,14 +134,17 @@ lemma RegularFamilyWithin.vary [OrthogonalAction G V] (hθ : P.SolderFamilyWithi
     (hg : Riemannian.MetricFamilyWithin n g s p x) :
     P.SolderFamilyWithin n (fun t ↦ (θ t).vary (g t)) s p x :=
   vary_aux (D := (tangentBundle X).pull (Prod.snd : T × X → X))
-    (g := fun z ↦ g z.1 z.2) (A := fun z ↦ θ z.1 z.2) (Q := (P.push (OrthogonalAction.rot G V)).pull Prod.snd) hθ hg
-    (Bundle.smoothFiberMetricWithin_of_invariant (.std V) (.of_forall fun _ ↦ OrthogonalAction.iso _))
+    (g := fun z ↦ g z.1 z.2) (A := fun z ↦ θ z.1 z.2) (Q := (P.push (OrthogonalAction.rot G
+      V)).pull Prod.snd) hθ hg
+    (Bundle.smoothFiberMetricWithin_of_invariant (.std V) (.of_forall fun _ ↦
+      OrthogonalAction.iso _))
 
 lemma RegularFamilyWithin.vary_one (hθ : RegularFamilyWithin 1 n θ s p x)
     (hg : Riemannian.MetricFamilyWithin n g s p x) :
     RegularFamilyWithin 1 n (fun t ↦ (θ t).vary (g t)) s p x :=
   vary_aux (D := (tangentBundle X).pull (Prod.snd : T × X → X))
-    (g := fun z ↦ g z.1 z.2) (A := fun z ↦ θ z.1 z.2) (Q := 1) hθ hg (Bundle.smoothFiberMetricWithin_const (.std V))
+    (g := fun z ↦ g z.1 z.2) (A := fun z ↦ θ z.1 z.2) (Q := 1) hθ hg
+      (Bundle.smoothFiberMetricWithin_const (.std V))
 
 end Yamabe.Manifolds.Solder
 
@@ -147,4 +152,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

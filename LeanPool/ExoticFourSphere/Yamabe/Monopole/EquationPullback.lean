@@ -12,9 +12,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Regularity
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.Background
 
-namespace OAI
-
 /-! # Transporting equations -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -43,7 +43,8 @@ theorem metric_pullW : (q.pullW f s).metric = Riemannian.pullWithin f s q.metric
   Solder.metric_pullWithin _ _ _
 
 theorem pullW_id (hs : UniqueDiffOnLeaves s) (q : Equation X) : (q.pullW id s).AgreesOn q s :=
-  ⟨fun _ hx => Connection.pullWithin_id hx hs q.solderForm, fun _ hx => Connection.pullWithin_id hx hs q.rotationConnection,
+  ⟨fun _ hx => Connection.pullWithin_id hx hs q.solderForm, fun _ hx =>
+    Connection.pullWithin_id hx hs q.rotationConnection,
     fun _ _ => rfl⟩
 
 theorem pullW_comp {g : Y → Z} (hs : UniqueDiffOnLeaves s) (ht : UniqueDiffOnLeaves t)
@@ -58,7 +59,8 @@ theorem pullW_frameW {a : Y → SO4} (hs : UniqueDiffOnLeaves s) (ht : UniqueDif
     ((q.frameW P Q a t).pullW f s).AgreesOn
       ((q.pullW f s).frameW (P.pull f) (Q.pull f) (a ∘ f) s) s :=
   ⟨fun _ _ => rfl,
-   fun _ hx => (Bundle.gaugeWithin_pullWithin hx hs ht (hf _ hx) hm (ha _ (hm hx)) q.rotationConnection).symm,
+   fun _ hx => (Bundle.gaugeWithin_pullWithin hx hs ht (hf _ hx) hm (ha _ (hm hx))
+     q.rotationConnection).symm,
    fun _ _ => rfl⟩
 
 omit [RegularModel X ⊤] [RegularModel Y ⊤] in
@@ -101,18 +103,22 @@ theorem pullW_of_isOpen (hs : IsOpen s) (f : X → Y) (q : Equation Y) :
 theorem pull_comp_on {g : Y → Z}
     (hg : ∀ x ∈ s, SmoothAt 1 g (f x)) (hf : ∀ x ∈ s, SmoothAt 1 f x) (q : Equation Z) :
     (q.pull (g ∘ f)).AgreesOn ((q.pull g).pull f) s :=
-  ⟨fun x hx => Connection.pullWithin_comp (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ
+  ⟨fun x hx => Connection.pullWithin_comp (mem_univ _) uniqueDiffOnLeaves_univ
+    uniqueDiffOnLeaves_univ
       (hg x hx) (hf x hx) (mapsTo_univ _ _) q.solderForm,
-   fun x hx => Connection.pullWithin_comp (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ
+   fun x hx => Connection.pullWithin_comp (mem_univ _) uniqueDiffOnLeaves_univ
+     uniqueDiffOnLeaves_univ
       (hg x hx) (hf x hx) (mapsTo_univ _ _) q.rotationConnection,
    fun _ _ => rfl⟩
 
 theorem pull_frame_on {a : Y → SO4}
-    (hf : ∀ x ∈ s, SmoothAt 1 f x) (ha : ∀ x ∈ s, P.SmoothBundleMapAt Q 1 a (f x)) (q : Equation Y) :
+    (hf : ∀ x ∈ s, SmoothAt 1 f x) (ha : ∀ x ∈ s, P.SmoothBundleMapAt Q 1 a (f x)) (q
+      : Equation Y) :
     ((q.frame P Q a).pull f).AgreesOn
       ((q.pull f).frame (P.pull f) (Q.pull f) (a ∘ f)) s :=
   ⟨fun _ _ => rfl,
-   fun x hx => (Bundle.gaugeWithin_pullWithin (mem_univ _) uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ (hf x hx)
+   fun x hx => (Bundle.gaugeWithin_pullWithin (mem_univ _) uniqueDiffOnLeaves_univ
+     uniqueDiffOnLeaves_univ (hf x hx)
      (mapsTo_univ _ _) (ha x hx) q.rotationConnection).symm,
    fun _ _ => rfl⟩
 
@@ -121,11 +127,13 @@ theorem pull_id (q : Equation X) : q.pull id = q :=
 
 theorem pull_comp {g : Y → Z} (hg : Smooth 1 g) (hf : Smooth 1 f) (q : Equation Z) :
     q.pull (g ∘ f) = (q.pull g).pull f :=
-  agreesOn_univ.mp <| pullW_comp uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ hg.smoothOn hf.smoothOn (mapsTo_univ _ _) q
+  agreesOn_univ.mp <| pullW_comp uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ hg.smoothOn
+    hf.smoothOn (mapsTo_univ _ _) q
 
 theorem pull_frame {a : Y → SO4} (hf : Smooth 1 f) (ha : P.SmoothBundleMap Q 1 a) (q : Equation Y) :
     (q.frame P Q a).pull f = (q.pull f).frame (P.pull f) (Q.pull f) (a ∘ f) :=
-  agreesOn_univ.mp <| pullW_frameW uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ hf.smoothOn (mapsTo_univ _ _) ha.smoothBundleMapOn q
+  agreesOn_univ.mp <| pullW_frameW uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ hf.smoothOn
+    (mapsTo_univ _ _) ha.smoothBundleMapOn q
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 
@@ -145,14 +153,16 @@ omit [FiniteDimensional ℝ F] in
 theorem RegularBackground.pull (hq : q.RegularBackground P) (hf : Smooth ⊤ f)
     (hi : ∀ x, (diff f x).IsInvertible) (hP : P.Regular ⊤) :
     (q.pull f).RegularBackground (P.pull f) :=
-  hq.pullW uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ hf.smoothOn (mapsTo_univ _ _) (fun _ _ => hi _) hP.regularOn
+  hq.pullW uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ hf.smoothOn (mapsTo_univ _ _) (fun _
+    _ => hi _) hP.regularOn
 
 omit [FiniteDimensional ℝ F] in
 theorem RegularBackgroundOn.pull (hq : q.RegularBackgroundOn P t) (hs : IsOpen s) (ht : IsOpen t)
     (hf : SmoothOn ⊤ f s) (hm : MapsTo f s t)
     (hi : ∀ x ∈ s, (diff f x).IsInvertible) (hP : P.RegularOn ⊤ t) :
     (q.pull f).RegularBackgroundOn (P.pull f) s := by
-  refine (hq.pullW (uniqueDiffOnLeaves_of_isOpen hs) (uniqueDiffOnLeaves_of_isOpen ht) hf hm (fun x hx => ?_) hP).congr
+  refine (hq.pullW (uniqueDiffOnLeaves_of_isOpen hs) (uniqueDiffOnLeaves_of_isOpen ht) hf hm
+    (fun x hx => ?_) hP).congr
     (pullW_of_isOpen hs f q).symm
   rw [diffWithin_of_mem f (hs.mem_nhds hx)]
   exact hi x hx
@@ -182,7 +192,8 @@ theorem frameW_mul (hs : UniqueDiffOnLeaves s)
     (q.frameW P R (b*a) s).AgreesOn ((q.frameW P Q a s).frameW Q R b s) s := by
   constructor <;> intro x hx
   · simp only [frameW, Solder.rotate, Pi.mul_apply, map_mul]; rfl
-  · exact (Bundle.gaugeWithin_gaugeWithin hx hs (hP x hx) (hQ x hx) (hR x hx) (ha x hx) (hb x hx) q.rotationConnection).symm
+  · exact (Bundle.gaugeWithin_gaugeWithin hx hs (hP x hx) (hQ x hx) (hR x hx) (ha x hx) (hb x
+    hx) q.rotationConnection).symm
   · exact Prescription.rotate_mul _ _ _ _ _
 
 theorem AgreesOn.frameW_congr {P' Q' : Bundle X SO4}
@@ -216,11 +227,13 @@ theorem frameW_of_isOpen (hs : IsOpen s) :
 
 theorem frame_mul_on
     (hP : ∀ x ∈ s, P.RegularAt 1 x) (hQ : ∀ x ∈ s, Q.RegularAt 1 x) (hR : ∀ x ∈ s, R.RegularAt 1 x)
-    (ha : ∀ x ∈ s, P.SmoothBundleMapAt Q 1 a x) (hb : ∀ x ∈ s, Q.SmoothBundleMapAt R 1 b x) (q : Equation X) :
+    (ha : ∀ x ∈ s, P.SmoothBundleMapAt Q 1 a x) (hb : ∀ x ∈ s, Q.SmoothBundleMapAt R 1 b x) (q
+      : Equation X) :
     (q.frame P R (b*a)).AgreesOn ((q.frame P Q a).frame Q R b) s := by
   constructor <;> intro x hx
   · simp only [frame, frameW, Solder.rotate, Pi.mul_apply, map_mul]; rfl
-  · exact (Bundle.gaugeWithin_gaugeWithin (mem_univ _) uniqueDiffOnLeaves_univ (hP x hx) (hQ x hx) (hR x hx)
+  · exact (Bundle.gaugeWithin_gaugeWithin (mem_univ _) uniqueDiffOnLeaves_univ (hP x hx) (hQ x
+    hx) (hR x hx)
       (ha x hx) (hb x hx) q.rotationConnection).symm
   · exact Prescription.rotate_mul _ _ _ _ _
 
@@ -230,7 +243,8 @@ theorem frame_one (P : Bundle X SO4) (q : Equation X) : q.frame P P 1 = q := fra
 theorem frame_mul (hP : P.Regular 1) (hQ : Q.Regular 1) (hR : R.Regular 1)
     (ha : P.SmoothBundleMap Q 1 a) (hb : Q.SmoothBundleMap R 1 b) (q : Equation X) :
     q.frame P R (b*a) = (q.frame P Q a).frame Q R b :=
-  agreesOn_univ.mp <| frameW_mul uniqueDiffOnLeaves_univ hP.regularOn hQ.regularOn hR.regularOn ha.smoothBundleMapOn hb.smoothBundleMapOn q
+  agreesOn_univ.mp <| frameW_mul uniqueDiffOnLeaves_univ hP.regularOn hQ.regularOn hR.regularOn
+    ha.smoothBundleMapOn hb.smoothBundleMapOn q
 
 variable [FiniteDimensional ℝ E]
 
@@ -261,4 +275,4 @@ end Yamabe
 
 end
 
-end OAI
+end ExoticFourSphere

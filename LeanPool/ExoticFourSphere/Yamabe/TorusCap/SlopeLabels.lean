@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Chambers.Labels
 
-namespace OAI
+/-!
+# Torus Cap: Slope Labels
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -30,4 +34,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

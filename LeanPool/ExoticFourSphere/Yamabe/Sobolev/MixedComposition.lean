@@ -10,9 +10,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Domain
 import LeanPool.ExoticFourSphere.Yamabe.Sobolev.MixedBasic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.LinearMaps
 
-namespace OAI
-
 /-! # Mixed Sobolev families: composition of bundle maps -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -52,4 +52,4 @@ end Yamabe
 
 end
 
-end OAI
+end ExoticFourSphere

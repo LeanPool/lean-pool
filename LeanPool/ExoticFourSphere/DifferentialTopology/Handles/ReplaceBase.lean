@@ -8,15 +8,14 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.TowerCoordinates
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.MoveOutlets
 
-namespace OAI
+/-! Replacing a base. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Replacing a base. -/
-
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -56,7 +55,8 @@ def reparametrize (j : r.surface.Reparametrization k φ)
 lemma replace_framedSurface (j : r.surface.Reparametrization k φ)
     (p : Disjoint k.image r.capInteriors) :
    ∃ s : TowerStage m, s.surface = k ∧ s.support = r.replaceSurface k.image ∧
-      ∃ D : s.Outlet → r.Outlet, Bijective D ∧ ∀ i, SameBoundaryGerm (s.outletCircle i).chart (r.outletCircle (D i)).chart := by
+      ∃ D : s.Outlet → r.Outlet, Bijective D ∧ ∀ i, SameBoundaryGerm (s.outletCircle i).chart
+        (r.outletCircle (D i)).chart := by
  let s := r.reparametrize j p
  refine ⟨s, rfl,?_, (fun i => ⟨(⟨_, j.bijOn.mapsTo i.val.1.2⟩, i.val.2), i.prop⟩), ⟨?_,?_⟩,
     (fun z => j.matchesOutlets _ z.1.1.2 z.1.2)⟩
@@ -111,7 +111,8 @@ lemma upperStages_interiorSupport (o : (attach r h).Admissible) :
 lemma dis_upperStages (o : (attach r h).Admissible) :
    Disjoint r.surface.image (upperStages r h) := by
  apply disjoint_union_right.mpr
- refine ⟨disjoint_right.mpr ?_, disjoint_iUnion_right.mpr fun i => (o.interior_disjoint i).symm.mono_left r.body⟩
+ refine ⟨disjoint_right.mpr ?_, disjoint_iUnion_right.mpr fun i =>
+   (o.interior_disjoint i).symm.mono_left r.body⟩
  rintro x ⟨e, y, i, z⟩ d
  exact disjoint_left.mp (r.disjointFromSurface e _ i) d z
 
@@ -146,4 +147,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -9,14 +9,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.MorseCoordi
 
 /-! Parametrizations of the attaching regions near a Morse critical level. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -63,12 +62,14 @@ lemma levelParametrization_norm' (h : t ∈ Ioo 0 R) (y : attachingChartDomain p
 
 lemma levelParametrization_length (h : t ∈ Ioo 0 R) (y : attachingChartDomain p q) :
    radiusSq (levelParametrization R t y) = radiusSqAt R t ‖y.2‖ := by
- rw [radiusSq, levelParametrization_norm h, levelParametrization_norm' h, longitudinalRadius_sq h, mul_pow, transverseRadius_sq h.2]
+ rw [radiusSq, levelParametrization_norm h, levelParametrization_norm' h,
+   longitudinalRadius_sq h, mul_pow, transverseRadius_sq h.2]
  unfold radiusSqAt; ring
 
 lemma levelParametrization_morseForm (h : t ∈ Ioo 0 R) (y : attachingChartDomain p q) :
    morseForm (levelParametrization R t y) = -t := by
- rw [morseForm, levelParametrization_norm h, levelParametrization_norm' h, longitudinalRadius_sq h, mul_pow, transverseRadius_sq h.2]; ring
+ rw [morseForm, levelParametrization_norm h, levelParametrization_norm' h,
+   longitudinalRadius_sq h, mul_pow, transverseRadius_sq h.2]; ring
 
 def levelCoordinates (R t : ℝ) [Nonempty (unitEuclideanSphere p)] (z : morseCoordinates p q) :
     attachingChartDomain p q :=
@@ -87,7 +88,8 @@ lemma levelParametrization_embeddingOn (h : t ∈ Ioo 0 R) : EmbeddingOn (levelP
    have w : (levelParametrization R t x).1 ≠ 0 :=
       norm_pos_iff.mp ((levelParametrization_norm h x).symm ▸ longitudinalRadius_pos h _)
    exact LeftInverseGerm.immersionAt (g := levelCoordinates R t)
-     ⟨levelParametrization_smoothAt h _, ((SmoothAt.fst _).thenComp (SmoothAt.radialDirection_smoothAt w)).mk (by fun_prop),
+     ⟨levelParametrization_smoothAt h _, ((SmoothAt.fst _).thenComp
+       (SmoothAt.radialDirection_smoothAt w)).mk (by fun_prop),
        .of_forall (leftInverse_levelCoordinates h)⟩
  · have : Nonempty (unitEuclideanSphere p) := ⟨x.1⟩
    exact LeftInverse.injective (f := levelParametrization R t) (leftInverse_levelCoordinates h) n
@@ -110,9 +112,12 @@ lemma levelParametrization_range (h : t ∈ Ioo 0 R) (z : morseCoordinates p q) 
 lemma attach_radialCoordinates (h : t ∈ Ioo 0 R) (x : unitEuclideanSphere p)
     (y : unitEuclideanSphere q)
     (r : ℝ) (u : 0 ≤ r) :
-    levelParametrization R t (radialCoordinates x y r) = cornerParametrization (radiusSqAt R t r) (-t) (x, y) := by
- have e : longitudinalRadius R t (radialCoordinates x y r).2 = levelRadius (radiusSqAt R t r) (- -t) := by
-    rw [longitudinalRadius, norm_snd_radialCoordinates _ _ u, levelRadius, radiusSqAt]; congr 1; ring
+    levelParametrization R t (radialCoordinates x y r) = cornerParametrization (radiusSqAt R t
+      r) (-t) (x, y) := by
+ have e : longitudinalRadius R t (radialCoordinates x y r).2 = levelRadius (radiusSqAt R t r) (-
+   -t) := by
+    rw [longitudinalRadius, norm_snd_radialCoordinates _ _ u, levelRadius,
+      radiusSqAt]; congr 1; ring
  have b : transverseRadius R t * r = levelRadius (radiusSqAt R t r) (-t) := by
     rw [levelRadius, radiusSqAt, show (t + (R-t)*r^2+-t)/2 =
         ((R-t)/2)*r^2 by ring, Real.sqrt_mul (show 0 ≤ (R-t)/2 by linarith [h.2]),
@@ -144,4 +149,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

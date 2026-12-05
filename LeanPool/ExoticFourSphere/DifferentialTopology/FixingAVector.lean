@@ -10,13 +10,12 @@ public import Mathlib.Analysis.Quaternion
 
 /-! Deformation of a matrix family to one fixing the first coordinate vector. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -28,7 +27,8 @@ def stabilizer (v:E) := {A:E→L[ℝ] E|A.IsInvertible ∧ A v=v}
 
 open scoped Quaternion in
 lemma stabilizer_retract (h : finrank ℝ E = 4) {v : E} (w : v ≠ 0) :
-   ∃r:(E→L[ℝ] E)→(E→L[ℝ] E), ContinuousOn r (isomorphismLocus E E) ∧ MapsTo r (isomorphismLocus E E) (stabilizer v) ∧
+   ∃r:(E→L[ℝ] E)→(E→L[ℝ] E), ContinuousOn r (isomorphismLocus E E) ∧
+     MapsTo r (isomorphismLocus E E) (stabilizer v) ∧
       ∀ A, A v = v → r A = A := by
  let C: E ≃L[ℝ] ℍ:= (LinearEquiv.ofFinrankEq E ℍ
    (h.trans Quaternion.finrank_eq_four.symm)).toContinuousLinearEquiv
@@ -76,4 +76,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

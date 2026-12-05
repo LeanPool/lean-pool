@@ -15,9 +15,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FilterLimit.Space
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionSlice
 
-namespace OAI
-
 /-! # Gauge stabilization in smooth families -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -113,13 +113,15 @@ theorem stable_configuration
     exact ((hgood tv x xu).1.pull hs).smoothBundleMapWithin
   · have hz' : C.SmoothConfigOn ⊤ z' (V ×ˢ U) := by
       intro p hp
-      exact (Bundle.smoothConfigWithin_iff_smoothConfigAt (op.mem_nhds hp)).mpr (hgood hp.1 p.2 hp.2).2
+      exact (Bundle.smoothConfigWithin_iff_smoothConfigAt (op.mem_nhds hp)).mpr (hgood hp.1 p.2
+        hp.2).2
     have e (t) (x) : z' (t, x) =
         (B.pull (Prod.mk t)).act B₁ (fun y => b (t, y)) (z ∘ Prod.mk t) x :=
-      Prod.ext (B.adjointGaugeBundle.gauge_slice C.adjointGaugeBundle (SpinGaugeGroup.adj ∘ b) z.A t x) rfl
+      Prod.ext (B.adjointGaugeBundle.gauge_slice C.adjointGaugeBundle (SpinGaugeGroup.adj ∘ b)
+        z.A t x) rfl
     simpa only [show z' = _ from funext (fun p => e p.1 p.2)] using hz'
 
 end Yamabe.Uhlenbeck.Compactness
 
 end
-end OAI
+end ExoticFourSphere

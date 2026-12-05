@@ -8,16 +8,16 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.MomentMap.Representation
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # Infinitesimal geometry of the regular spinor
 
 This is part of the calibration argument in the companion paper.
 Completing the square in the tangent Gram matrix separates B from H = A,C,D.
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
 
 namespace Yamabe.MomentMap
 
@@ -28,7 +28,8 @@ noncomputable section
 /-- Coordinates diagonalizing the Hermitian Gram matrix of the infinitesimal action. -/
 def tangentCoords (T : LieCoordinates) : LieCoordinates
   | .inl (k, h) =>
-      if k = 1 then T (.inl (k, h)) else if h = 0 then diagonalCoefficient T k - diagonalCoefficient T 1
+      if k = 1 then T (.inl (k, h)) else if h = 0 then diagonalCoefficient T k -
+        diagonalCoefficient T 1
       else if k = 0 then T (.inl (k, h)) else T (.inl (k, h)) + T (.inl (1, h))
   | .inr _ => circle T
 
@@ -49,7 +50,8 @@ theorem tangent_gram (T U : LieCoordinates) :
     pairing (act T referenceVector) (act U referenceVector) =
       ∑ i, (tangentWeight i : ℂ) * conj (tangentCoords T i) * tangentCoords U i := by
   simp [pairing, Fintype.sum_sum_type, Fintype.sum_prod_type, Fin.sum_univ_succ,
-    act, doublet, triplet, referenceVector, regular, sign, kappa, tangentCoords, tangentWeight, map_ofNat, diagonalCoefficient, raise, lower]
+    act, doublet, triplet, referenceVector, regular, sign, kappa, tangentCoords, tangentWeight,
+      map_ofNat, diagonalCoefficient, raise, lower]
   ring_nf
   simp only [root_sq, root_four]
   ring
@@ -75,7 +77,8 @@ theorem tangent_norm (T : LieCoordinates) :
 
 theorem tangentWeight_pos (i : Axis) : 0 < tangentWeight i := by
   rcases i with ⟨k, h⟩ | ⟨⟩
-  · fin_cases k <;> fin_cases h <;> first | exact zero_lt_one | exact div_pos (by norm_num) (by norm_num)
+  · fin_cases k <;> fin_cases h <;> first | exact zero_lt_one | exact div_pos (by norm_num) (by
+    norm_num)
   · norm_num [tangentWeight]
 
 theorem coords_zero (T : LieCoordinates) (h : ∀ i, tangentCoords T i = 0) : T = 0 := by
@@ -127,12 +130,16 @@ theorem star_injective : Function.Injective (infinitesimal referenceVector) := b
 
 /-- The orbit tangent is isotropic of complex dimension ten in dimension twenty. -/
 theorem star_lagrangian :
-    Module.finrank ℂ CoefficientSpace = 20 ∧ Module.finrank ℂ (infinitesimal referenceVector).range = 10 ∧
-      ∀ x ∈ (infinitesimal referenceVector).range, ∀ y ∈ (infinitesimal referenceVector).range, omega x y = 0 := by
+    Module.finrank ℂ CoefficientSpace = 20 ∧ Module.finrank ℂ (infinitesimal
+      referenceVector).range = 10 ∧
+      ∀ x ∈ (infinitesimal referenceVector).range, ∀ y ∈ (infinitesimal referenceVector).range,
+        omega x y = 0 := by
   refine ⟨?_, ?_, ?_⟩
-  · simp [CoefficientSpace, Weight, Module.finrank_fintype_fun_eq_card, Fintype.card_sum, Fintype.card_prod]
+  · simp [CoefficientSpace, Weight, Module.finrank_fintype_fun_eq_card, Fintype.card_sum,
+    Fintype.card_prod]
   · rw [LinearMap.finrank_range_of_inj star_injective]
-    simp [LieCoordinates, Axis, Module.finrank_fintype_fun_eq_card, Fintype.card_sum, Fintype.card_prod]
+    simp [LieCoordinates, Axis, Module.finrank_fintype_fun_eq_card, Fintype.card_sum,
+      Fintype.card_prod]
   · rintro _ ⟨T, rfl⟩ _ ⟨U, rfl⟩
     exact tangent_isotropic T U
 
@@ -176,7 +183,8 @@ The horizontal generator is the grading (1,1,1,0). -/
 theorem radial : act (horizontal (direction (.inl (1, 0)))) referenceVector = referenceVector := by
   funext i
   rcases i with ⟨a, b, c⟩ | ⟨a, b, c⟩ <;> fin_cases a <;> fin_cases b <;> fin_cases c <;>
-    simp [act, doublet, triplet, diagonalCoefficient, raise, lower, circle, horizontal, direction, referenceVector, regular]
+    simp [act, doublet, triplet, diagonalCoefficient, raise, lower, circle, horizontal,
+      direction, referenceVector, regular]
   all_goals ring
 
 end
@@ -184,4 +192,4 @@ end Yamabe.MomentMap
 
 end
 
-end OAI
+end ExoticFourSphere

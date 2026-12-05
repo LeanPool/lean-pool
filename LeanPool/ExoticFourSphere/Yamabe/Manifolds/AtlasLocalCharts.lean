@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalHomeomorphism
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SpaceLocalDiffeomorphism
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 
-namespace OAI
-
 /-!
 # Local diffeomorphisms
 
@@ -19,6 +17,8 @@ namespace OAI
 * `LocalInverseAt`: explicitly paired inverse germs
 * `LocalDiffeomorphismAt`: diffeomorphism germ (inverse exists)
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -45,7 +45,8 @@ theorem tendsto : Tendsto f (𝓝[s] x) (𝓝[t] (f x)) :=
 
 theorem inv_tendsto : Tendsto g (𝓝[t] (f x)) (𝓝[s] x) :=
   tendsto_nhdsWithin_iff.mpr
-    ⟨by simpa only [ContinuousWithinAt, h.eq] using h.inv_smoothWithin.continuousWithinAt, h.inv_maps⟩
+    ⟨by simpa only [ContinuousWithinAt, h.eq] using h.inv_smoothWithin.continuousWithinAt,
+      h.inv_maps⟩
 
 theorem map_nhds_eq : map f (𝓝[s] x) = 𝓝[t] (f x) :=
   le_antisymm h.tendsto (le_map_of_right_inverse h.right h.inv_tendsto)
@@ -63,7 +64,8 @@ theorem symm : LocalInverseWithin n g f t s (f x) :=
     h.inv_maps, by rw [h.eq]; exact h.maps, h.right, by rw [h.eq]; exact h.left⟩
 
 theorem eventually : ∀ᶠ z in 𝓝[s] x, LocalInverseWithin n f g s t z := by
-  filter_upwards [eventually_mem_nhdsWithin, h.smoothWithin.eventually, h.tendsto.eventually h.inv_smoothWithin.eventually,
+  filter_upwards [eventually_mem_nhdsWithin, h.smoothWithin.eventually,
+    h.tendsto.eventually h.inv_smoothWithin.eventually,
     eventually_eventually_nhdsWithin.mpr h.maps,
     h.tendsto.eventually (eventually_eventually_nhdsWithin.mpr h.inv_maps),
     eventually_eventually_nhdsWithin.mpr h.left,
@@ -89,13 +91,15 @@ theorem congr (hf : f' =ᶠ[𝓝[s] x] f) (hg : g' =ᶠ[𝓝[t] (f x)] g) :
 theorem restrict (hx : x ∈ s') (hs : s ∈ 𝓝[s'] x) (ht : t ∈ 𝓝[t'] (f x))
     (hm : ∀ᶠ z in 𝓝[s'] x, f z ∈ t') (hn : ∀ᶠ w in 𝓝[t'] (f x), g w ∈ s') :
     LocalInverseWithin n f g s' t' x :=
-  ⟨hx, h.smoothWithin.mono_of_mem_nhdsWithin hs, h.inv_smoothWithin.mono_of_mem_nhdsWithin ht, hm, hn,
+  ⟨hx, h.smoothWithin.mono_of_mem_nhdsWithin hs, h.inv_smoothWithin.mono_of_mem_nhdsWithin ht,
+    hm, hn,
     h.left.filter_mono (nhdsWithin_le_of_mem hs),
     h.right.filter_mono (nhdsWithin_le_of_mem ht)⟩
 
 theorem localInverseAt (hs : s ∈ 𝓝 x) (ht : t ∈ 𝓝 (f x)) : LocalInverseAt n f g x :=
-  ⟨h.smoothWithin.smoothAt hs, h.inv_smoothWithin.smoothAt ht, by simpa only [nhdsWithin_eq_nhds.mpr hs] using h.left,
-    by simpa only [nhdsWithin_eq_nhds.mpr ht] using h.right⟩
+  ⟨h.smoothWithin.smoothAt hs, h.inv_smoothWithin.smoothAt ht,
+    (by simpa only [nhdsWithin_eq_nhds.mpr hs] using h.left),
+    (by simpa only [nhdsWithin_eq_nhds.mpr ht] using h.right)⟩
 
 omit h
 
@@ -136,7 +140,8 @@ theorem inv_tendsto : Tendsto g (𝓝 (f x)) (𝓝 x) := by
 
 theorem exists_partialHomeomorph :
     ∃ e : OpenPartialHomeomorph X Y, x ∈ e.source ∧ f = e ∧ g = e.symm :=
-  LocalHomeomorphismAt.partialHomeomorph_of_inverse (h.smoothAt.eventually.mono (fun _ hz ↦ hz.continuousAt))
+  LocalHomeomorphismAt.partialHomeomorph_of_inverse (h.smoothAt.eventually.mono (fun _ hz ↦
+    hz.continuousAt))
     (h.inv_smoothAt.eventually.mono (fun _ hw ↦ hw.continuousAt)) h.left h.right
 
 theorem localHomeomorphismAt : LocalHomeomorphismAt f x := by
@@ -265,8 +270,10 @@ variable {W : Type*} [TopologicalSpace W] [Space W]
 
 theorem LocalInverseAt.prodMap (hf : LocalInverseAt n f g x) (hk : LocalInverseAt n k l z) :
     LocalInverseAt n (Prod.map f k) (Prod.map g l) (x, z) where
-  smoothAt := (hf.smoothAt.comp_of_eq smoothAt_fst rfl).prodMk (hk.smoothAt.comp_of_eq smoothAt_snd rfl)
-  inv_smoothAt := (hf.inv_smoothAt.comp_of_eq smoothAt_fst rfl).prodMk (hk.inv_smoothAt.comp_of_eq smoothAt_snd rfl)
+  smoothAt := (hf.smoothAt.comp_of_eq smoothAt_fst rfl).prodMk (hk.smoothAt.comp_of_eq
+    smoothAt_snd rfl)
+  inv_smoothAt := (hf.inv_smoothAt.comp_of_eq smoothAt_fst rfl).prodMk
+    (hk.inv_smoothAt.comp_of_eq smoothAt_snd rfl)
   left := by
     filter_upwards [continuousAt_fst.eventually hf.left,
       continuousAt_snd.eventually hk.left] with p hp hq
@@ -322,7 +329,7 @@ theorem LocalInverseWithin.congr_set (h : LocalInverseWithin n f g s t x)
     LocalInverseWithin n f g s' t' x := by
   have hs' := nhdsWithin_eq_iff_eventuallyEqSet.mpr hs
   have ht' := nhdsWithin_eq_iff_eventuallyEqSet.mpr ht
-  have hx : x ∈ s' := (show (x ∈ s) = (x ∈ s') from hs.self_of_nhds) ▸ h.mem
+  have hx : x ∈ s' := (show x ∈ s ↔ x ∈ s' from hs.self_of_nhds).mp h.mem
   refine h.restrict hx (by rw [← hs']; exact self_mem_nhdsWithin)
     (by rw [← ht']; exact self_mem_nhdsWithin) ?_ ?_
   · rw [← hs']
@@ -346,10 +353,16 @@ theorem LocalInverseWithin.prodMap {W : Type*} [TopologicalSpace W] [Space W]
     (hf : LocalInverseWithin n f g s t x) (hk : LocalInverseWithin n k l u v z) :
     LocalInverseWithin n (Prod.map f k) (Prod.map g l) (s ×ˢ u) (t ×ˢ v) (x, z) where
   mem := ⟨hf.mem, hk.mem⟩
-  smoothWithin := (hf.smoothWithin.comp_of_eq smoothWithin_fst (fun _ hp ↦ hp.1) rfl).prodMk
-    (hk.smoothWithin.comp_of_eq smoothWithin_snd (fun _ hp ↦ hp.2) rfl)
-  inv_smoothWithin := (hf.inv_smoothWithin.comp_of_eq smoothWithin_fst (fun _ hp ↦ hp.1) rfl).prodMk
-    (hk.inv_smoothWithin.comp_of_eq smoothWithin_snd (fun _ hp ↦ hp.2) rfl)
+  smoothWithin := by
+    have hfst : MapsTo Prod.fst (s ×ˢ u) s := fun _ hp ↦ hp.1
+    have hsnd : MapsTo Prod.snd (s ×ˢ u) u := fun _ hp ↦ hp.2
+    exact (hf.smoothWithin.comp_of_eq smoothWithin_fst hfst rfl).prodMk
+      (hk.smoothWithin.comp_of_eq smoothWithin_snd hsnd rfl)
+  inv_smoothWithin := by
+    have hfst : MapsTo Prod.fst (t ×ˢ v) t := fun _ hp ↦ hp.1
+    have hsnd : MapsTo Prod.snd (t ×ˢ v) v := fun _ hp ↦ hp.2
+    exact (hf.inv_smoothWithin.comp_of_eq smoothWithin_fst hfst rfl).prodMk
+      (hk.inv_smoothWithin.comp_of_eq smoothWithin_snd hsnd rfl)
   maps := by
     rw [nhdsWithin_prod_eq]
     exact (hf.maps.prod_mk hk.maps)
@@ -395,4 +408,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,16 +8,16 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.ChartCompatibleRetracts
 public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 
-/-! The extended charts of a compact Hausdorff smooth manifold give a smooth neighborhood retraction of the same dimension. -/
+/-! The extended charts of a compact Hausdorff smooth manifold give a smooth neighborhood
+retraction of the same dimension. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
@@ -47,7 +47,8 @@ theorem exists_retract_of_manifold [CompactSpace X] [T2Space X] [IsManifold I �
      ⟨(extChartAt I x).map_source h.1, by
        change (extChartAt I x).symm (extChartAt I x z) ∈ (extChartAt I y).source
        rw [(extChartAt I x).left_inv h.1]; exact h.2⟩
-   exact SmoothAt.of_contDiffOn (E := E) (F := E) (contDiffOn_ext_coord_change (I := I) y x) (L.open_source.mem_nhds v)
+   exact SmoothAt.of_contDiffOn (E := E) (F := E) (contDiffOn_ext_coord_change (I :=
+     I) y x) (L.open_source.mem_nhds v)
 
  obtain ⟨g, h⟩ := SmoothChart.exists_compatible_retract A (fun x => ⟨_, mem_range_self _, m x⟩)
    (by rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩; exact c x y)
@@ -61,4 +62,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

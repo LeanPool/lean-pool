@@ -15,8 +15,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.GaugeCalculus
 import LeanPool.ExoticFourSphere.Yamabe.Uhlenbeck.GaugeCommutators
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.RepresentationDerivative
 
-namespace OAI
-
 /-!
 # Weighted expressions
 
@@ -30,7 +28,7 @@ The bootstrap uses a stronger zero-shift rule specific to applying a Dirac
 operator to a pure jet of w.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -86,7 +84,8 @@ def covariantJetFamily (L : List (Fin 4)) : ι → E4 → W :=
   fun i => covariantJet (b.bundle i) (b.connection i) b.symbol L (b.w i)
 
 /-- A field belongs to filtration level n. -/
-inductive PolynomialOrder : ∀ {T : Type} [NormedAddCommGroup T] [NormedSpace ℝ T] [FiniteDimensional ℝ T],
+inductive PolynomialOrder : ∀ {T : Type} [NormedAddCommGroup T] [NormedSpace ℝ T]
+  [FiniteDimensional ℝ T],
     (G →G (T ≃L[ℝ] T)) → ℕ → (ι → E4 → T) → Prop
   | coeff {T : Type} [NormedAddCommGroup T] [NormedSpace ℝ T] [FiniteDimensional ℝ T]
       {τ : G →G (T ≃L[ℝ] T)} {F : FilterLimit b.filter × E4 × Q → T}
@@ -125,7 +124,8 @@ inductive PolynomialOrder : ∀ {T : Type} [NormedAddCommGroup T] [NormedSpace �
 
 /-- Weight-one control of the first covariant derivative of q. -/
 def PolynomialGradient : Prop :=
-  ∀ j, b.PolynomialOrder b.representation 1 (fun i => dv (b.bundle i) (b.connection i) b.representation j (b.q i))
+  ∀ j, b.PolynomialOrder b.representation 1 (fun i => dv (b.bundle i) (b.connection i)
+    b.representation j (b.q i))
 
 variable {b}
 variable {T : Type} [NormedAddCommGroup T] [NormedSpace ℝ T] [FiniteDimensional ℝ T]
@@ -372,11 +372,13 @@ lemma fderiv_coeff (h : b.Coeff τ F) :
   · exact fun x hx y => (h.lim x hx y).fderiv_right le_top
   · filter_upwards [h.ev, h.ev_slice] with i hi hs x hx y
     refine ⟨(hi x hx y).1.fderiv_right le_top, fun g => arrow_ext fun v => ?_⟩
-    exact fderiv_equiv b.dom_open b.representation τ (fun z => F (.at i, z)) hs.1 hs.2 hx g y v.1 v.2
+    exact fderiv_equiv b.dom_open b.representation τ (fun z => F (.at i,
+      z)) hs.1 hs.2 hx g y v.1 v.2
 
 omit [FiniteDimensional ℝ (Lie G)] in
 lemma dv_poly (h : b.Coeff τ F) (hv : b.EventuallySmooth) (hq : b.PolynomialGradient) (j : Fin 4) :
-    b.PolynomialOrder τ 1 (fun i => RadialGauge.dv (b.bundle i) (b.connection i) τ j (fun x => F (.at i, x, b.q i x))) := by
+    b.PolynomialOrder τ 1 (fun i => RadialGauge.dv (b.bundle i) (b.connection i) τ j (fun x =>
+      F (.at i, x, b.q i x))) := by
   have he : b.PolynomialOrder (SmoothGroupHom.trivialGL G E4) 1 (fun _ _ => E4.basis j) :=
     (PolynomialOrder.const _ (fun _ => rfl)).mono (Nat.zero_le _)
   refine ((PolynomialOrder.coeff h.fderiv_coeff).clm_apply (he.prodMk (hq j))).congr ?_
@@ -404,7 +406,8 @@ lemma PolynomialOrder.sec (h : b.PolynomialOrder τ n f) (hv : b.EventuallySmoot
 omit [FiniteDimensional ℝ (Lie G)] in
 lemma PolynomialOrder.dv (h : b.PolynomialOrder τ n f) (hv : b.EventuallySmooth)
     (hq : b.PolynomialGradient) (j : Fin 4) :
-    b.PolynomialOrder τ (n + 1) (fun i => RadialGauge.dv (b.bundle i) (b.connection i) τ j (f i)) := by
+    b.PolynomialOrder τ (n + 1) (fun i => RadialGauge.dv (b.bundle i) (b.connection i) τ j (f
+      i)) := by
   induction h with
   | coeff h => exact h.dv_poly hv hq j
   | covariantJetFamily L => exact .covariantJetFamily (j :: L)
@@ -432,14 +435,17 @@ omit [FiniteDimensional ℝ (Lie G)] in
 lemma PolynomialOrder.covariantDeriv (h : b.PolynomialOrder τ n f) (hv : b.EventuallySmooth)
     (hq : b.PolynomialGradient)
     {X : ι → E4 → E4} (hX : b.PolynomialOrder (SmoothGroupHom.trivialGL G E4) 0 X) :
-    b.PolynomialOrder τ (n + 1) (fun i x => RadialGauge.covariantDeriv (b.bundle i) (b.connection i) τ (X i x) (f i) x) := by
+    b.PolynomialOrder τ (n + 1) (fun i x => RadialGauge.covariantDeriv (b.bundle i)
+      (b.connection i) τ (X i x) (f i) x) := by
   exact (PolynomialOrder.sum_all fun j => (hX.coord j).smul0 (h.dv hv hq j)).congr
-    (.of_forall fun i x _ => (covariantDeriv_eq_sum (b.bundle i) (b.connection i) τ (X i x) (f i) x).symm)
+    (.of_forall fun i x _ => (covariantDeriv_eq_sum (b.bundle i) (b.connection i) τ (X i x) (f
+      i) x).symm)
 
 omit [FiniteDimensional ℝ (Lie G)] in
 lemma PolynomialOrder.covariantJet (h : b.PolynomialOrder τ n f) (hv : b.EventuallySmooth)
     (hq : b.PolynomialGradient) (L : List (Fin 4)) :
-    b.PolynomialOrder τ (n + L.length) (fun i => RadialGauge.covariantJet (b.bundle i) (b.connection i) τ L (f i)) := by
+    b.PolynomialOrder τ (n + L.length) (fun i => RadialGauge.covariantJet (b.bundle i)
+      (b.connection i) τ L (f i)) := by
   induction L with
   | nil => exact h
   | cons j _ ih => exact ih.dv hv hq j
@@ -453,12 +459,15 @@ just weight one; ensured here by using coefficients independent of q.
 -/
 
 lemma PolynomialOrder.curvature
-    (hcurv : ∀ k j, b.PolynomialOrder (Lie.Ad G) 1 (fun i => curvatureComponents (b.bundle i) (b.connection i) k j))
+    (hcurv : ∀ k j, b.PolynomialOrder (Lie.Ad G) 1 (fun i => curvatureComponents (b.bundle i)
+      (b.connection i) k j))
     {X Y : ι → E4 → E4}
     (hX : b.PolynomialOrder (SmoothGroupHom.trivialGL G E4) 0 X)
     (hY : b.PolynomialOrder (SmoothGroupHom.trivialGL G E4) 0 Y) :
-    b.PolynomialOrder (Lie.Ad G) 1 (fun i x => (b.bundle i).curvature (b.connection i) x ![X i x, Y i x]) := by
-  exact PolynomialOrder.alt_expand (fun i => (b.bundle i).curvature (b.connection i)) (fun j _ _ => E4.basis j) hcurv
+    b.PolynomialOrder (Lie.Ad G) 1 (fun i x => (b.bundle i).curvature (b.connection i) x ![X i
+      x, Y i x]) := by
+  exact PolynomialOrder.alt_expand (fun i => (b.bundle i).curvature (b.connection i)) (fun j _ _
+    => E4.basis j) hcurv
     (fun j => hX.coord j) (fun j => hY.coord j)
     (.of_forall fun _ _ _ => E4.sum_smul_basis _) (.of_forall fun _ _ _ => E4.sum_smul_basis _)
 
@@ -485,8 +494,10 @@ lemma PolynomialOrder.dLie {z : ι → E4 → Lie G}
 
 lemma PolynomialOrder.covariantDeriv_comm (h : b.PolynomialOrder τ n f)
     (hv : b.EventuallySmooth) (hq : b.PolynomialGradient)
-    (hcurv : ∀ k j, b.PolynomialOrder (Lie.Ad G) 1 (fun i => curvatureComponents (b.bundle i) (b.connection i) k j))
-    {X Y : FilterLimit b.filter × E4 → E4} (hX : b.SmoothCoefficient X) (hY : b.SmoothCoefficient Y) :
+    (hcurv : ∀ k j, b.PolynomialOrder (Lie.Ad G) 1 (fun i => curvatureComponents (b.bundle i)
+      (b.connection i) k j))
+    {X Y : FilterLimit b.filter × E4 → E4} (hX : b.SmoothCoefficient X) (hY
+      : b.SmoothCoefficient Y) :
     b.PolynomialOrder τ (n + 1) (fun i x => b.D τ X (b.D τ Y f) i x - b.D τ Y (b.D τ X f) i x) := by
   have hbr := (hY.fderiv_poly.clm_apply_trivial hX.field).sub
     (hX.fderiv_poly.clm_apply_trivial hY.field)
@@ -537,7 +548,8 @@ lemma Coeff.bound {F : FilterLimit b.filter × E4 × Q → T} (h : b.Coeff τ F)
       mem_closedBall_zero_iff.mpr (hi.2 x hx)⟩).le⟩
 
 omit [FiniteDimensional ℝ (Lie G)] in
-private lemma PolynomialOrder.growth_of_jet_bounds (h : b.PolynomialOrder τ n f) (hb : b.FieldBounded)
+private lemma PolynomialOrder.growth_of_jet_bounds (h : b.PolynomialOrder τ n f) (hb
+  : b.FieldBounded)
     (s : ℝ) (hs : 0 < s) (hsr : s < b.radius)
     (N : ℕ) (M : ι → E4 → ℝ) (hM : ∀ i x, 1 ≤ M i x)
     (hj : ∀ L : List (Fin 4), L.length + 1 ≤ N →
@@ -619,4 +631,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

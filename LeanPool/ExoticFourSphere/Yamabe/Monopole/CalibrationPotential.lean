@@ -9,13 +9,13 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.CalibrationProjection
 
-namespace OAI
-
 /-!
 # The curvature prescription and square completion
 
 Algebra independent of Matter, in the space of self-dual triples.
 -/
+
+namespace ExoticFourSphere
 
 /-!
 ## Scalar regularization for the length penalty
@@ -27,7 +27,6 @@ the inverse length, with an ε-regularization at 0. This file records
 properties of the multiplier for use in the prescription.
 -/
 
-set_option autoImplicit false
 
 public noncomputable section
 namespace Yamabe.Monopole.Calibration.Construction
@@ -156,17 +155,21 @@ def prescribe (p ε h : ℝ) (m : DualityComponents GaugeAlgebra) (J : GaugeAlge
   up h (partB m) +
     (DualityComponents.single 0 (GaugeAlgebra.partH J) + stiffness p ε h χ (‖partH m‖^2) • partH m)
 
-theorem partB_prescribe (p ε h : ℝ) (m : DualityComponents GaugeAlgebra) (J : GaugeAlgebra) (χ : ℝ) :
+theorem partB_prescribe (p ε h : ℝ) (m : DualityComponents GaugeAlgebra) (J : GaugeAlgebra) (χ
+  : ℝ) :
     partB (prescribe p ε h m J χ) = up h (partB m) := by
   simp [prescribe, partB_up]
 
-theorem partH_prescribe (p ε h : ℝ) (m : DualityComponents GaugeAlgebra) (J : GaugeAlgebra) (χ : ℝ) :
+theorem partH_prescribe (p ε h : ℝ) (m : DualityComponents GaugeAlgebra) (J : GaugeAlgebra) (χ
+  : ℝ) :
     partH (prescribe p ε h m J χ) =
-      DualityComponents.single 0 (GaugeAlgebra.partH J) + stiffness p ε h χ (‖partH m‖^2) • partH m := by
+      DualityComponents.single 0 (GaugeAlgebra.partH J) + stiffness p ε h χ (‖partH m‖^2) •
+        partH m := by
   simp [prescribe, partH_up]
 
 theorem prescribe_grade (p ε h : ℝ) (J : GaugeAlgebra) (χ : ℝ) :
-    prescribe p ε h (DualityComponents.single 0 (GaugeAlgebra.partB J)) J χ = DualityComponents.single 0 J := by
+    prescribe p ε h (DualityComponents.single 0 (GaugeAlgebra.partB J)) J χ
+      = DualityComponents.single 0 J := by
   simp only [prescribe, partB_single, GaugeAlgebra.partB_partB, up_single_zero,
     partH_single, GaugeAlgebra.partH_partB, map_zero, smul_zero, add_zero]
   rw [← map_add, GaugeAlgebra.parts.add]
@@ -238,7 +241,7 @@ private theorem residual (hh : 1 ≤ h) (f r y : DualityComponents GaugeAlgebra)
   linear_combination hn + norm_up_sq_le hh y
 
 /-- Scalar inequality collecting the y terms. -/
-private theorem coeff (hh : 1 ≤ h) (hp : p ≤ 0.1*h^2)
+private theorem coeff (hh : 1 ≤ h) (hp : p ≤ 0.1 * h ^ 2)
     (he : 0 < ε) (hχ : 0 ≤ χ) (y : ℝ) :
     (p + 301*h^2)*y^2 + p*χ*y ≤
       2*stiffness p ε h χ (y^2)*y^2 + ε*χ := by
@@ -255,8 +258,9 @@ private theorem H_main (hh : 1 ≤ h) (hχ : 0 ≤ χ) (p ε : ℝ)
   exact add_le_add_right (mul_le_mul_of_nonneg_left (inner_up_ge hh _)
     (zero_le_one.trans (one_le_stiffness hh hχ p ε _))) _
 
-private theorem on_H (hh : 1 ≤ h) (hp : p ≤ 0.1*h^2)
-    (he : 0 < ε) (hχ : 0 ≤ χ) (m : DualityComponents GaugeAlgebra) (J : GaugeAlgebra) (F : DualityComponents GaugeAlgebra) :
+private theorem on_H (hh : 1 ≤ h) (hp : p ≤ 0.1 * h ^ 2)
+    (he : 0 < ε) (hχ : 0 ≤ χ) (m : DualityComponents GaugeAlgebra) (J : GaugeAlgebra) (F
+      : DualityComponents GaugeAlgebra) :
     2*⟪GaugeAlgebra.partH J, m 0⟫ + (p + 300*h^2)*‖partH m‖^2 + p*χ*‖partH m‖ ≤
       2*⟪partH F, up h (partH m)⟫ +
         ‖partH (F - prescribe p ε h m J χ)‖^2 + ε*χ := by
@@ -266,7 +270,7 @@ private theorem on_H (hh : 1 ≤ h) (hp : p ≤ 0.1*h^2)
     2 * H_main hh hχ p ε m J +
     coeff hh hp he hχ ‖partH m‖
 
-private theorem on_B (hp : p ≤ 0.1*h^2) (ε χ : ℝ)
+private theorem on_B (hp : p ≤ 0.1 * h ^ 2) (ε χ : ℝ)
     (m : DualityComponents GaugeAlgebra) (J : GaugeAlgebra) (F : DualityComponents GaugeAlgebra) :
     ‖partB m 0‖^2 + (p + 0.9*h^2)*‖crossPart (partB m)‖^2 ≤
       2*⟪partB F, up h (partB m)⟫ - ‖partB F‖^2 +
@@ -276,8 +280,9 @@ private theorem on_B (hp : p ≤ 0.1*h^2) (ε χ : ℝ)
 
 /-- Potential estimate with residual. The length penalty is paid for up
 to a loss εχ; the hypothesis on p leaves room for the sharp reserve. -/
-public theorem potential (hh : 1 ≤ h) (hp : p ≤ 0.1*h^2)
-    (he : 0 < ε) (hχ : 0 ≤ χ) (x : ℝ) (m : DualityComponents GaugeAlgebra) (J : GaugeAlgebra) (F : DualityComponents GaugeAlgebra) :
+public theorem potential (hh : 1 ≤ h) (hp : p ≤ 0.1 * h ^ 2)
+    (he : 0 < ε) (hχ : 0 ≤ χ) (x : ℝ) (m : DualityComponents GaugeAlgebra) (J : GaugeAlgebra) (F
+      : DualityComponents GaugeAlgebra) :
     core x m J + p * penalty m χ + reserve h m ≤
       1 - 2*x^2 + 2*⟪up h F, m⟫ - ‖partB F‖^2 +
         ‖F - prescribe p ε h m J χ‖^2 + ε*χ := by
@@ -316,7 +321,7 @@ public theorem penalty_eq_zero {m : DualityComponents GaugeAlgebra} (hχ : 0 ≤
 /-- At large radius x (where grading is off),
 moment coercivity suffices with unit penalty. -/
 public theorem core_far {m : DualityComponents GaugeAlgebra} {a x : ℝ} (ha : 0 < a) (hx : 1 ≤ x)
-    (hfar : 3/a ≤ x) (hχ : 0 ≤ χ) (hm : a*x^2 ≤ ‖m‖) :
+    (hfar : 3 / a ≤ x) (hχ : 0 ≤ χ) (hm : a * x ^ 2 ≤ ‖m‖) :
     (x+1)^2 ≤ core x m 0 + penalty m χ := by
   have hx₀ : 0 ≤ x := zero_le_one.trans hx
   have h : 3*x ≤ ‖m‖ := by
@@ -338,7 +343,8 @@ private theorem deviation (F : DualityComponents GaugeAlgebra) (J : GaugeAlgebra
 
 /-- Secondary formula where the length cutoff vanishes. Linear term to
 be identified using the normal grading and the auxiliary one-form. -/
-public theorem secondary_formula (p ε h : ℝ) (m : DualityComponents GaugeAlgebra) (J : GaugeAlgebra) :
+public theorem secondary_formula (p ε h : ℝ) (m : DualityComponents GaugeAlgebra) (J
+  : GaugeAlgebra) :
     ‖partH (prescribe p ε h m J 0)‖^2 = ‖GaugeAlgebra.partH J‖^2 +
       2*⟪GaugeAlgebra.partH J, prescribe p ε h m J 0 0 - J⟫ +
       (1000*h^2 * ‖partH m‖)^2 := by
@@ -349,4 +355,4 @@ end Yamabe.Monopole.Calibration.Construction
 
 end
 
-end OAI
+end ExoticFourSphere

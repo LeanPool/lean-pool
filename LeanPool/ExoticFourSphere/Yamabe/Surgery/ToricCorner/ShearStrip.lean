@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.ShearLimit
 
-namespace OAI
-
 /-!
 # Estimates on the strip where the shear coefficient varies
 
@@ -22,6 +20,8 @@ The stretch disappears since x is larger than its support radius.
 The width has controlled first jet at u = 1+A as long as |A| ≤ 1/2.
 Thus the stability estimate applies for A sufficiently small.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 open scoped Matrix ContDiff
@@ -83,7 +83,8 @@ private theorem model_germ (hw : ValidPitch w) (hx : 0 < x) (hy : 0 < y)
   have hs₀ := hw.pos (a.ax (dil x y *ᵥ z))
   have he : Real.smoothTransition (2 - r * (dil x y *ᵥ z) 1) = cutoff (r * y) z := by
     simp [cutoff, dil_mulVec, mul_assoc]
-  rw [pullCoord, rayField, tail_eq_recipe, ExceptionalProfile.stretchFactor_tail hs₀ _ (hkz.le.trans (le_abs_self _)),
+  rw [pullCoord, rayField, tail_eq_recipe, ExceptionalProfile.stretchFactor_tail hs₀ _
+    (hkz.le.trans (le_abs_self _)),
     recipe_dil hx.ne' hy.ne' hs₀.ne' hnz, model, pitch_dev hy, he]
 
 /-- Strip estimate, to be applied with a sufficiently small aspect ratio.
@@ -92,7 +93,8 @@ public theorem strip {C ε : ℝ} (hC : CuspLaw C) (hε : 0 < ε) :
     ∃ η : ℝ, 0 < η ∧ η ≤ 1/2 ∧
     ∀ (a : Seam) (w : ℝ → ℝ) (r : ℝ) (p : Vec),
       ValidPitch w → 0 < p 1 →
-      2 * ExceptionalProfile.cut * w (a.ax p) ≤ p 0 → p 0 ≤ 3 * ExceptionalProfile.cut * w (a.ax p) →
+      2 * ExceptionalProfile.cut * w (a.ax p) ≤ p 0 → p 0 ≤ 3 * ExceptionalProfile.cut
+        * w (a.ax p) →
       |a.amt * p 0 / p 1| < η →
       disp a.amt (w (a.ax p)) p ≠ 0 ∧
       Bounds (rayField a w r) p (C+1) (max (p 0) (w (a.ax p))) (p 1) ∧
@@ -111,7 +113,8 @@ public theorem strip {C ε : ℝ} (hC : CuspLaw C) (hε : 0 < ε) :
   change |A| < _ at haspect
   have hs : 0 < s := hw.pos _
   have hsx : 2 * s ≤ x :=
-    (mul_le_mul_of_nonneg_right (le_mul_of_one_le_right (by norm_num) ExceptionalProfile.cut_one) hs.le).trans hlo
+    (mul_le_mul_of_nonneg_right (le_mul_of_one_le_right (by norm_num)
+      ExceptionalProfile.cut_one) hs.le).trans hlo
   have hsx' : s ≤ x := by linarith only [hs, hsx]
   have hx : 0 < x := hs.trans_le hsx'
   have hp : dil x y *ᵥ 1 = p := by
@@ -148,4 +151,4 @@ end Yamabe.Surgery.ToricCorner.Shear
 
 end
 
-end OAI
+end ExoticFourSphere

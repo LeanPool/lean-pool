@@ -12,9 +12,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Bundle
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Exists
 
-namespace OAI
-
 /-! Product measures. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -81,7 +81,8 @@ lemma Density.diffWithin_prodMap {p : A → X} {q : B → Y}
   have hu := hs.prod ht
   have h1 : MapsTo Prod.fst (s ×ˢ t) s := fun _ h => h.1
   have h2 : MapsTo Prod.snd (s ×ˢ t) t := fun _ h => h.2
-  refine (diffWithin_prodMk hz hu (hp.comp smoothWithin_fst h1) (hq.comp smoothWithin_snd h2)).trans ?_
+  refine (diffWithin_prodMk hz hu (hp.comp smoothWithin_fst h1) (hq.comp smoothWithin_snd
+    h2)).trans ?_
   rw [diffWithin_comp hz hu hp smoothWithin_fst h1, diffWithin_comp hz hu hq smoothWithin_snd h2,
     diffWithin_prod1 hz hu, diffWithin_prod2 hz hu]
   rfl
@@ -134,14 +135,17 @@ lemma volume_prod : r.volume = d.volume.prod b.volume := by
   symm
   apply ((hd.cov_plaque hx hp).prod (hb.cov_plaque hy hq)).target_unique
   have hso : SmoothOn 1 (Prod.map p q) (s ×ˢ t) :=
-    (hp.smoothOn.comp smoothOn_fst (fun _ h => h.1)).prodMk (hq.smoothOn.comp smoothOn_snd (fun _ h => h.2))
+    (hp.smoothOn.comp smoothOn_fst (fun _ h => h.1)).prodMk (hq.smoothOn.comp smoothOn_snd (fun
+      _ h => h.2))
   have hn : Module.finrank ℝ (E × F) = n + m := by rw [Module.finrank_prod, hx, hy]
-  refine (((UnitFrame.id n).append (UnitFrame.id m)).cov hn (hp.uniqueDiffOnLeaves.prod hq.uniqueDiffOnLeaves)
+  refine (((UnitFrame.id n).append (UnitFrame.id m)).cov hn (hp.uniqueDiffOnLeaves.prod
+    hq.uniqueDiffOnLeaves)
     (hp.measurableSet.prod hq.measurableSet) hso (hp.injOn.prodMap hq.injOn)
     (hr.toRegularOn.mono (subset_univ _)) (fun _ _ => hr.nonneg hn (mem_univ _))).congr_weight
     (fun w hw => ?_)
   beta_reduce
-  rw [diffWithin_prodMap hp.uniqueDiffOnLeaves hq.uniqueDiffOnLeaves hw (hp.smoothOn _ hw.1) (hq.smoothOn _ hw.2)]
+  rw [diffWithin_prodMap hp.uniqueDiffOnLeaves hq.uniqueDiffOnLeaves hw (hp.smoothOn _ hw.1)
+    (hq.smoothOn _ hw.2)]
   exact ha _ _ (diffWithin p s w.1) (diffWithin q t w.2)
 
 end
@@ -154,8 +158,10 @@ variable {g : Riemannian X} {h : Riemannian Y} {k l : ℕ∞}
 
 open scoped Yamabe.NormedInstances in
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F] [MeasurableSpace Y]
-    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] in
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F]
+      [MeasurableSpace Y]
+    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y]
+      [Unparameterized Y] in
 lemma SmoothMetric.cross_zero (hg : g.SmoothMetric k) (hh : h.SmoothMetric l) :
     (g.cross h).SmoothMetric 0 := by
   intro z
@@ -164,8 +170,10 @@ lemma SmoothMetric.cross_zero (hg : g.SmoothMetric k) (hh : h.SmoothMetric l) :
   have g₂ := Bundle.SmoothFiberMetricWithin.comp (f := Prod.snd) (u := univ) (y := z)
     (Bundle.SmoothFiberMetricWithin.of_le (hh _) zero_le) smoothWithin_snd (mapsTo_univ ..)
   refine ⟨?_, (g₁.2.and g₂.2).mono (fun _ h => h.1.cross h.2)⟩
-  have π₁ := (smoothWithin_fst : SmoothWithin 1 _ _ z).smoothSectionWithin_diffWithin (m := 0) (by simp) (mem_univ _) uniqueDiffOnLeaves_univ
-  have π₂ := (smoothWithin_snd : SmoothWithin 1 _ _ z).smoothSectionWithin_diffWithin (m := 0) (by simp) (mem_univ _) uniqueDiffOnLeaves_univ
+  have π₁ := (smoothWithin_fst : SmoothWithin 1 _ _ z).smoothSectionWithin_diffWithin (m :=
+    0) (by simp) (mem_univ _) uniqueDiffOnLeaves_univ
+  have π₂ := (smoothWithin_snd : SmoothWithin 1 _ _ z).smoothSectionWithin_diffWithin (m :=
+    0) (by simp) (mem_univ _) uniqueDiffOnLeaves_univ
   rw [show diffWithin Prod.fst univ = _ from funext (diff_prod1 (X := X) (Y := Y))] at π₁
   rw [show diffWithin Prod.snd univ = _ from funext (diff_prod2 (X := X) (Y := Y))] at π₂
   exact (g₁.smoothSectionWithin.gram_pull π₁).add (g₂.smoothSectionWithin.gram_pull π₂)
@@ -177,7 +185,8 @@ lemma SmoothMetric.density_goodPosOn (hg : g.SmoothMetric k) (n : ℕ) :
   SmoothMetricOn.density_goodPosOn (fun x _ => hg x) n
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X 1] [FiniteDimensional ℝ F]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X 1]
+      [FiniteDimensional ℝ F]
     [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y]
     [BorelSpace Y] [Unparameterized Y] [RegularModel Y 1] in
 lemma density_append (hg : g.SmoothMetric k) (h : Riemannian Y) (x y)
@@ -214,8 +223,10 @@ lemma integral_prod_frame {l : ℕ} {ρ : Density (X × Y) l V} {s : Set X} {t :
   have hn : Module.finrank ℝ (E × F) = n + m := by rw [Module.finrank_prod, hx, hy]
   have hc := ((hg.cross_zero hh).density_goodPosOn (n+m)).mono (subset_univ (s ×ˢ t))
   have ht' := (hh.density_goodPosOn m).mono (subset_univ t)
-  rw [hc.integrable_iff hn (hs.prod ht), Riemannian.volume_density hn, Riemannian.volumeMeasure_cross hg hh] at hi
-  rw [hc.integral_eq hn (hs.prod ht), Riemannian.volume_density hn, Riemannian.volumeMeasure_cross hg hh,
+  rw [hc.integrable_iff hn (hs.prod ht), Riemannian.volume_density hn,
+    Riemannian.volumeMeasure_cross hg hh] at hi
+  rw [hc.integral_eq hn (hs.prod ht), Riemannian.volume_density hn,
+    Riemannian.volumeMeasure_cross hg hh,
     setIntegral_prod _ hi]
   refine setIntegral_congr_fun hs fun x hx' => ?_
   rw [ht'.integral_eq hy ht, Riemannian.volume_density hy, ←MeasureTheory.integral_smul]
@@ -232,7 +243,8 @@ lemma integral_prod {ρ : Density (X × Y) (n+m) V} {s : Set X} {t : Set Y}
     ρ.integral (s ×ˢ t) =
       Density.integral (fun x e => Density.integral (fun y f => ρ (x,y) (append e f)) t) s := by
   obtain ⟨g,hg⟩ := Riemannian.exists_smoothMetric_zero X
-  rw [((hg.density_goodPosOn n).mono (subset_univ s)).integral_eq hx hs, Riemannian.volume_density hx]
+  rw [((hg.density_goodPosOn n).mono (subset_univ s)).integral_eq hx hs,
+    Riemannian.volume_density hx]
   exact integral_prod_frame hx hy rfl hs ht hρ hi hg (someFrame_bijective hx)
 
 lemma UnitFrame.integral_prod [MeasurableSpace E] [BorelSpace E]
@@ -270,4 +282,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

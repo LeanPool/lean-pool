@@ -12,11 +12,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.FDeriv.Add
 
-namespace OAI
-
 /-! Smoothness and differentials of toTubeCoordinates. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -98,7 +96,8 @@ private lemma toTubeCoordinates_eq (b : Bool) :
 
 private lemma laSeamChartCoordinates (b : Bool) (x : P) : LocalDiffeomorphismAt ⊤
     (seamChartCoordinates b) x := by
-  have h (x : P) : LocalDiffeomorphismAt ⊤ (Prod.map id ringMap) x := LocalDiffeomorphismAt.id.prodMap (laRing _)
+  have h (x : P) : LocalDiffeomorphismAt ⊤ (Prod.map id ringMap) x :=
+    LocalDiffeomorphismAt.id.prodMap (laRing _)
   cases b
   · exact h x
   · exact (h _).comp (laNegturn x)
@@ -113,7 +112,8 @@ private lemma diffSeamChartCoordinates (b : Bool) (x : P) :
   cases b
   · exact h x
   · change diff ((seamChartCoordinates false) ∘ negturn) x = _
-    rw [diff_comp ((laSeamChartCoordinates _ _).smoothAt.of_le le_top) ((laNegturn _).smoothAt.of_le le_top),
+    rw [diff_comp ((laSeamChartCoordinates _ _).smoothAt.of_le le_top) ((laNegturn
+      _).smoothAt.of_le le_top),
       h, diffNegturn]
     rfl
 
@@ -126,7 +126,8 @@ lemma diffToTubeCoordinates (b : Bool) (x : ChartDomain) :
     diff (toTubeCoordinates b) x =
       (if b then -ContinuousLinearMap.id ℝ P else ContinuousLinearMap.id ℝ P).prodMap
         (ContinuousLinearMap.id ℝ P) := by
-  rw [toTubeCoordinates_eq, diffProdMap ((laSeamChartCoordinates _ _).smoothAt.of_le le_top) smoothAt_id, diffSeamChartCoordinates, diff_id]
+  rw [toTubeCoordinates_eq, diffProdMap ((laSeamChartCoordinates _ _).smoothAt.of_le le_top)
+    smoothAt_id, diffSeamChartCoordinates, diff_id]
 
 lemma toTubeCoordinatesInvertible (b : Bool) (x : ChartDomain) :
     (diff (toTubeCoordinates b) x).IsInvertible := by
@@ -142,4 +143,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

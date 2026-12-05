@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.SmoothHo
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothGroupHom.SmoothGroups
 import Mathlib.Tactic.Group
 
-namespace OAI
-
 /-!
 # Bundle isomorphisms in tube coordinates
 
@@ -20,6 +18,8 @@ the whole manifold restricts to a map on the cylinder in the provided tube
 frames. Smoothness of this restriction as an ordinary function is equivalent
 (at points of the tube) to smoothness as a bundle map.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -81,7 +81,6 @@ lemma smoothWithinAt_cutH_iff (n) (g) {z} (hz : z ∈ t.domain) :
   change _ ↔ SmoothAt n
     (fun y => (C.bundle.frame (t z) y)⁻¹ * g y * B.bundle.frame (t z) y) (t z)
   rw [← lift_smoothWithinAt ht n _ hz]
-
   have h1 : SmoothWithin n (fun w => (B.bundle.frame (t z) (t w))⁻¹ * B.frame w) t.domain z :=
     SmoothWithin.of_le (hB.smooth_frame _ hz) le_top
   have h2 : SmoothWithin n (fun w => (C.bundle.frame (t z) (t w))⁻¹ * C.frame w) t.domain z :=
@@ -112,4 +111,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

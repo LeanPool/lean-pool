@@ -18,8 +18,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.BlockPoint.SmoothStructure
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ProductGeometry.CollarsProperties
 
-namespace OAI
-
 /-!
 # Recipes on the limiting strata of the blocks
 
@@ -35,6 +33,8 @@ We also describe the strata and charts of interest, culminating in:
   exists, by gluing.
 -/
 
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 namespace Yamabe.Surgery.BlockGeometry
 
@@ -42,7 +42,6 @@ open Set Filter Topology
 open Manifolds hiding pullForm
 open scoped Yamabe.NormedInstances
 
-set_option autoImplicit false
 
 /-!
 ## Pulling recipe germs
@@ -124,7 +123,8 @@ theorem pull_back {b : Y → X} (u : CalibrationField X) (hf : LocalInverseAt �
 
 /-- Transfer a signed fit through a commutative square. -/
 theorem fit_via {g : Z → A} {k : X → Z} {t : Y → A} {s : ℤ}
-    {u : CalibrationField X} {v : CalibrationField Z} {a : CalibrationField Y} {b : CalibrationField A}
+    {u : CalibrationField X} {v : CalibrationField Z} {a : CalibrationField Y} {b
+      : CalibrationField A}
     (hf : LocalDiffeomorphismAt ⊤ f x) (hk : SmoothAt ⊤ k x)
     (hg : SmoothAt ⊤ g (k x)) (ht : SmoothAt ⊤ t (f x))
     (sq : t ∘ f =ᶠ[𝓝 x] g ∘ k)
@@ -183,7 +183,8 @@ theorem agree_chart {b : Y → X} {u : CalibrationFamily X} {v : CalibrationFami
     (hf : LocalInverseAt ⊤ f b x) (hl : ∀ᶠ y in 𝓝 x, f y ∈ L ↔ y ∈ K) :
     Agrees L (f x) (along b u) v ↔ Agrees K x u (along f v) :=
   ⟨fun h => (along_back u hf).symm.trans (h.pull hf.smoothAt (hl.mono fun _ => Iff.mpr)),
-    fun h => agree_of_pull hf.localDiffeomorphismAt (hl.mono fun _ => Iff.mp) ((along_back u hf).trans h)⟩
+    fun h => agree_of_pull hf.localDiffeomorphismAt (hl.mono fun _ =>
+      Iff.mp) ((along_back u hf).trans h)⟩
 
 end pull
 
@@ -251,21 +252,25 @@ theorem toric_change (hf : ToricCorner.SectorConditions C S R ε δ f)
   unfold Same
   filter_upwards [
     (ToricCorner.continuous_momentum.tendsto z).eventually (eventually_eventually_nhds.mpr he),
-    (hg.smooth z).continuousAt.eventually ((ToricCorner.continuous_momentum.tendsto _).eventually reg)
+    (hg.smooth z).continuousAt.eventually ((ToricCorner.continuous_momentum.tendsto
+      _).eventually reg)
   ] with y he reg D
   have he' : f a D =ᶠ[𝓝 (momentum y)] ToricCorner.pullCoord M (f b D) :=
     he.mono fun _ h => h D
-  rw [SignedCalibration.pullFamily, SignedCalibration.pullField, markSign, toric, toric, ToricCorner.signedCalibration_congr he', hg.pos]
+  rw [SignedCalibration.pullFamily, SignedCalibration.pullField, markSign, toric, toric,
+    ToricCorner.signedCalibration_congr he', hg.pos]
   rw [hg.pos] at reg
   have diffable : DifferentiableAt ℝ (f b D) (M *ᵥ momentum y) :=
     ((reg D).2.differentiableAt (by simp)).comp _
       (differentiableAt_const D |>.prodMk differentiableAt_id)
   rcases hg.unit with hk|hk
   · subst k
-    rw [SignedCalibration.signed_one, ToricCorner.signedCalibration_pull hg.det diffable (reg D).1 _ (hg.radial y)
+    rw [SignedCalibration.signed_one, ToricCorner.signedCalibration_pull hg.det diffable (reg
+      D).1 _ (hg.radial y)
         (fun v => by rw [hg.angle, one_smul])]
   · subst k
-    rw [SignedCalibration.signed_neg_one, ToricCorner.signedCalibration_flip_pull hg.det diffable (reg D).1 _ (hg.radial y)
+    rw [SignedCalibration.signed_neg_one, ToricCorner.signedCalibration_flip_pull hg.det
+      diffable (reg D).1 _ (hg.radial y)
         (fun v => by rw [hg.angle, neg_one_smul]), SignedCalibration.flip_flip]
 
 theorem toric_swap (hf : ToricCorner.SectorConditions C S R ε δ f) (ha : a.Valid) (hz : z ∈ quad) :
@@ -304,7 +309,8 @@ theorem toric_plain (hf : ToricCorner.SectorConditions C S R ε δ f) (ha : a.Va
     (hz : z ∈ quad)
     (edge : δ ≤ z.2.1 ∨ (a.x.pace = .special ∧ ToricCorner.thin R (0.55*S) ≤ z.2.1)) :
     Same z (toric f a)
-      (fun _ y => ToricCorner.signedCalibration (a.x.seam.plain (a.x.pace.base S R)) (momentum y)) := by
+      (fun _ y => ToricCorner.signedCalibration (a.x.seam.plain (a.x.pace.base S R)) (momentum
+        y)) := by
   have hp := hf.plain ha (p := momentum z) hz.1 hz.2 edge
   unfold Same
   filter_upwards [(ToricCorner.continuous_momentum.tendsto z).eventually
@@ -334,7 +340,8 @@ theorem toric_bound (hf : ToricCorner.SectorConditions C S R ε δ f) (ha : a.Va
   have hbig : C ≤ 40000*C := by linarith
   unfold toric
   refine ⟨⟨?_, h.weight_upper.trans hbig⟩,
-    (ToricCorner.signedCalibration_tau_bare h.good).trans ?_, (ToricCorner.signedCalibration_tau_norm h.good).trans ?_,
+    (ToricCorner.signedCalibration_tau_bare h.good).trans ?_,
+      (ToricCorner.signedCalibration_tau_norm h.good).trans ?_,
     (ToricCorner.signedCalibration_tau_p h.good).trans ?_⟩
   · exact (inv_anti₀ (zero_lt_one.trans_le hC) hbig).trans h.weight_lower
   · linarith [h.grad_le]
@@ -639,4 +646,4 @@ end Yamabe.Surgery.BlockGeometry
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -11,11 +11,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductDifferential
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothWithin.TangentMap
 import Mathlib.Topology.Connected.TotallyDisconnected
 
-namespace OAI
-
 /-!
 # Regular orientations and orientation-preserving maps
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -97,7 +97,9 @@ private theorem stable_constant {T A : Type*} [TopologicalSpace T] {s : Set T}
     {x y : T} (hx : x ∈ s) (hy : y ∈ s) : f x = f y := by
   let : TopologicalSpace A := ⊥
   let : DiscreteTopology A := ⟨rfl⟩
-  exact hs.constant (fun x h => tendsto_const_nhds.congr' (EventuallyEq.symm (hf x h))) hx hy
+  have hc : ContinuousOn f s := fun x h =>
+    tendsto_const_nhds.congr' (EventuallyEq.symm (hf x h))
+  exact (hs.image f hc).subsingleton (mem_image_of_mem f hx) (mem_image_of_mem f hy)
 
 theorem RegularOn.eqOn (ho : o.RegularOn s) (ho' : o'.RegularOn s)
     (hs : IsPreconnected s) (hx : x ∈ s) (he : o x = o' x) : EqOn o o' s := by
@@ -186,7 +188,8 @@ theorem preservesOrientation_id (o : Orientation X) : o.PreservesOrientation o i
 
 theorem PreservesOrientationOn.comp (h₂ : p.PreservesOrientationOn q g t)
     (h₁ : o.PreservesOrientationOn p f s)
-    (hg : SmoothOn 1 g t) (hf : SmoothOn 1 f s) (hs : UniqueDiffOnLeaves s) (_ht : UniqueDiffOnLeaves t) (hm : MapsTo f s t) :
+    (hg : SmoothOn 1 g t) (hf : SmoothOn 1 f s) (hs : UniqueDiffOnLeaves s) (_ht
+      : UniqueDiffOnLeaves t) (hm : MapsTo f s t) :
     o.PreservesOrientationOn q (g ∘ f) s := by
   intro x hx
   rw [diffWithin_comp hx hs (hg.smoothWithin (hm hx)) (hf.smoothWithin hx) hm]
@@ -195,11 +198,13 @@ theorem PreservesOrientationOn.comp (h₂ : p.PreservesOrientationOn q g t)
 theorem PreservesOrientation.comp (h₂ : p.PreservesOrientation q g)
     (h₁ : o.PreservesOrientation p f) (hg : Smooth 1 g) (hf : Smooth 1 f) :
     o.PreservesOrientation q (g ∘ f) :=
-  PreservesOrientationOn.comp h₂ h₁ hg.smoothOn hf.smoothOn uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ (mapsTo_univ ..)
+  PreservesOrientationOn.comp h₂ h₁ hg.smoothOn hf.smoothOn uniqueDiffOnLeaves_univ
+    uniqueDiffOnLeaves_univ (mapsTo_univ ..)
 
 theorem PreservesOrientationOn.of_comp_left (h : o.PreservesOrientationOn q (g ∘ f) s)
     (h₂ : p.PreservesOrientationOn q g t)
-    (hg : SmoothOn 1 g t) (hf : SmoothOn 1 f s) (hs : UniqueDiffOnLeaves s) (_ht : UniqueDiffOnLeaves t) (hm : MapsTo f s t) :
+    (hg : SmoothOn 1 g t) (hf : SmoothOn 1 f s) (hs : UniqueDiffOnLeaves s) (_ht
+      : UniqueDiffOnLeaves t) (hm : MapsTo f s t) :
     o.PreservesOrientationOn p f s := by
   intro x hx
   have hx' := h x hx
@@ -207,7 +212,8 @@ theorem PreservesOrientationOn.of_comp_left (h : o.PreservesOrientationOn q (g �
   exact hx'.of_comp_left (h₂ _ (hm hx))
 
 theorem PreservesOrientationOn.inverse {g : Y → X} (h : o.PreservesOrientationOn p f s)
-    (hf : SmoothOn 1 f s) (hg : SmoothOn 1 g t) (hs : UniqueDiffOnLeaves s) (ht : UniqueDiffOnLeaves t)
+    (hf : SmoothOn 1 f s) (hg : SmoothOn 1 g t) (hs : UniqueDiffOnLeaves s) (ht
+      : UniqueDiffOnLeaves t)
     (hm : MapsTo g t s) (hi : LeftInvOn f g t) : p.PreservesOrientationOn o g t :=
   PreservesOrientationOn.of_comp_left
     ((preservesOrientationOn_id p ht).congr_f (f' := f ∘ g) hi) h hf hg ht hs hm
@@ -225,12 +231,14 @@ theorem regular_real : real.Regular :=
   regular_const _
 
 theorem regularWithin_iff_frame [FiniteDimensional ℝ E] :
-    o.RegularWithin s x ↔ ∀ᶠ y in 𝓝[s] x, LinearOrientation.cmap ((tangentBundle X).frame x y).toContinuousLinearMap (o x) = o y := by
+    o.RegularWithin s x ↔ ∀ᶠ y in 𝓝[s] x, LinearOrientation.cmap ((tangentBundle X).frame x
+      y).toContinuousLinearMap (o x) = o y := by
   have hc : chartSource x ∈ 𝓝[s] x := mem_nhdsWithin_of_mem_nhds (chartSource_mem x)
   constructor
   · intro h
     filter_upwards [hc, h] with y hy hy'
-    have pos : LinearOrientation.Pos (o y) (o x) (coordDiff x hy) := ⟨(coordDiff x hy).bijective, hy'⟩
+    have pos : LinearOrientation.Pos (o y) (o x) (coordDiff x hy) :=
+      ⟨(coordDiff x hy).bijective, hy'⟩
     rw [tangentBundle_frame hy]
     exact pos.symm.2
   · intro h
@@ -250,10 +258,12 @@ theorem pos_ofCLM (r : LinearOrientation F) {θ : X → E →L[ℝ] F} (hb : Bij
 private theorem regularWithin_transport [FiniteDimensional ℝ E]
     (Q : VectorBundle X F) (hq : Q.frame x x = 1) (r : X → LinearOrientation F)
     (hr : ∀ᶠ y in 𝓝[s] x, LinearOrientation.cmap (Q.frame x y) (r x) = r y)
-    {θ : X → E →L[ℝ] F} (hθ : ((tangentBundle X).hom Q).SmoothSectionWithin 0 θ s x) (hb : Bijective (θ x)) :
+    {θ : X → E →L[ℝ] F} (hθ : ((tangentBundle X).hom Q).SmoothSectionWithin 0 θ s x) (hb
+      : Bijective (θ x)) :
     RegularWithin (fun y => (LinearOrientation.cmap (θ y)).symm (r y)) s x := by
   let o y := (LinearOrientation.cmap (θ y)).symm (r y)
-  let T y := ((Q.frame x y).symm : F →L[ℝ] F) ∘L (θ y ∘L ((tangentBundle X).frame x y).toContinuousLinearMap)
+  let T y := ((Q.frame x y).symm : F →L[ℝ] F) ∘L (θ y ∘L ((tangentBundle X).frame x
+    y).toContinuousLinearMap)
   have hx : LinearOrientation.Pos (o x) (r x) (T x) := by
     dsimp only [T]
     rw [tangentBundle_frame_self, hq]
@@ -262,10 +272,13 @@ private theorem regularWithin_transport [FiniteDimensional ℝ E]
   apply regularWithin_iff_frame.mpr
   filter_upwards [hc.eventually hx.eventually, hr] with y hy hy'
   have hq' : LinearOrientation.Pos (r x) (r y) (Q.frame x y) := ⟨(Q.frame x y).bijective, hy'⟩
-  have h : LinearOrientation.Pos (o x) (r y) (θ y ∘L ((tangentBundle X).frame x y).toContinuousLinearMap) :=
+  have h : LinearOrientation.Pos (o x) (r y) (θ y ∘L ((tangentBundle X).frame x
+    y).toContinuousLinearMap) :=
     hy.of_comp_left hq'.symm
-  have h' := h.of_comp_right (LinearOrientation.pos_cmap (o x) ((tangentBundle X).frame x y).bijective)
-  change LinearOrientation.cmap ((tangentBundle X).frame x y) (o x) = (LinearOrientation.cmap (θ y)).symm (r y)
+  have h' := h.of_comp_right (LinearOrientation.pos_cmap (o x) ((tangentBundle X).frame x
+    y).bijective)
+  change LinearOrientation.cmap ((tangentBundle X).frame x y) (o x)
+    = (LinearOrientation.cmap (θ y)).symm (r y)
   rw [← h'.2, SignEquiv.symm_apply_apply]
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
@@ -274,7 +287,8 @@ omit [FiniteDimensional ℝ F] in
 theorem regularWithin_ofCLM (r : LinearOrientation F) {θ : X → E →L[ℝ] F}
     (hθ : ((tangentBundle X).hom 1).SmoothSectionWithin 0 θ s x) (hb : Bijective (θ x)) :
     (ofCLM r θ).RegularWithin s x :=
-  regularWithin_transport 1 rfl (fun _ => r) (Eventually.of_forall (fun _y => (LinearOrientation.pos_id r).2)) hθ hb
+  regularWithin_transport 1 rfl (fun _ => r) (Eventually.of_forall (fun _y =>
+    (LinearOrientation.pos_id r).2)) hθ hb
 
 omit [FiniteDimensional ℝ F] in
 theorem regularOn_ofCLM (r : LinearOrientation F) {θ : X → E →L[ℝ] F}
@@ -287,7 +301,8 @@ theorem RegularOn.pullWithin (hp : p.RegularOn t)
     (hb : ∀ x ∈ s, Bijective (diffWithin f s x)) :
     (p.pullWithin f s).RegularOn s := by
   intro x hx
-  apply regularWithin_transport ((tangentBundle Y).pull f) (tangentBundle_frame_self _) (p ∘ f) _ _ (hb x hx)
+  apply regularWithin_transport ((tangentBundle Y).pull f) (tangentBundle_frame_self _) (p ∘ f)
+    _ _ (hb x hx)
   · exact ((hf.continuousOn x hx).tendsto_nhdsWithin hm).eventually
       (regularWithin_iff_frame.mp (hp _ (hm hx)))
   · exact (hf.smoothWithin hx).smoothSectionWithin_diffWithin (by simp) hx hs
@@ -311,7 +326,8 @@ theorem RegularOn.preservesOrientationOn_of_isPreconnected (ho : o.RegularOn s)
     (hb : ∀ x ∈ s, Bijective (diffWithin f s x)) (hc : IsPreconnected s)
     (hx : x ∈ s) (h : LinearOrientation.Pos (o x) (p (f x)) (diffWithin f s x)) :
     o.PreservesOrientationOn p f s := by
-  have he : o x = p.pullWithin f s x := by rw [Orientation.pullWithin, ← h.2, SignEquiv.symm_apply_apply]
+  have he : o x = p.pullWithin f s x := by rw [Orientation.pullWithin, ← h.2,
+    SignEquiv.symm_apply_apply]
   have he' := ho.eqOn (hp.pullWithin hf hm hs hb) hc hx he
   intro y hy
   rw [he' hy]
@@ -320,13 +336,15 @@ theorem RegularOn.preservesOrientationOn_of_isPreconnected (ho : o.RegularOn s)
 theorem Regular.pos_of_preconnected [PreconnectedSpace X] (ho : o.Regular) (hp : p.Regular)
     (hf : Smooth 1 f) (hb : ∀ x, Bijective (diff f x))
     (h : LinearOrientation.Pos (o x) (p (f x)) (diff f x)) : o.PreservesOrientation p f :=
-  RegularOn.preservesOrientationOn_of_isPreconnected ho hp hf.smoothOn (mapsTo_univ ..) uniqueDiffOnLeaves_univ
+  RegularOn.preservesOrientationOn_of_isPreconnected ho hp hf.smoothOn (mapsTo_univ ..)
+    uniqueDiffOnLeaves_univ
     (fun x _ => hb x) isPreconnected_univ (mem_univ x) h
 
 theorem regularOn_chartSource (x : X) (r : LinearOrientation E) :
     ((const r).pull (coord x)).RegularOn (chartSource x) := by
   refine PreservesOrientationOn.regularOn (p := const r) (f := coord x) ?_ (regular_const _)
-    (fun _ hy => (smoothAt_coord hy).smoothWithin) (mapsTo_univ ..) (uniqueDiffOnLeaves_chartSource x)
+    (fun _ hy => (smoothAt_coord hy).smoothWithin) (mapsTo_univ ..)
+      (uniqueDiffOnLeaves_chartSource x)
   intro y hy
   rw [diffWithin_of_mem _ ((isOpen_chartSource x).mem_nhds hy)]
   exact LinearOrientation.pos_cmap_symm _ ((coordDiff x hy).bijective)
@@ -334,7 +352,8 @@ theorem regularOn_chartSource (x : X) (r : LinearOrientation E) :
 omit [FiniteDimensional ℝ E] in
 /-- A positive chart near each point. -/
 theorem Regular.exists_pos_coord (ho : o.Regular) (x : X) :
-    ∃ s ∈ 𝓝 x, IsOpen s ∧ s ⊆ chartSource x ∧ o.PreservesOrientationOn (const (o x)) (coord x) s := by
+    ∃ s ∈ 𝓝 x, IsOpen s ∧ s ⊆ chartSource x ∧ o.PreservesOrientationOn (const (o x)) (coord x) s
+      := by
   have hev := ho x (mem_univ x)
   rw [RegularWithin, nhdsWithin_univ] at hev
   obtain ⟨s, hs, hso, hx⟩ := mem_nhds_iff.mp (inter_mem (chartSource_mem x) hev)
@@ -348,9 +367,11 @@ theorem Regular.exists_pos_coord (ho : o.Regular) (x : X) :
 theorem RegularOn.prod (ho : o.RegularOn s) (hp : p.RegularOn t) :
     (o.prod p).RegularOn (s ×ˢ t) := by
   intro z hz
-  have ho' : ∀ᶠ x in 𝓝[s] z.1, x ∈ chartSource z.1 ∧ LinearOrientation.cmap (diff (coord z.1) x) (o x) = o z.1 :=
+  have ho' : ∀ᶠ x in 𝓝[s] z.1, x ∈ chartSource z.1 ∧ LinearOrientation.cmap (diff (coord z.1) x)
+    (o x) = o z.1 :=
     Eventually.and (mem_nhdsWithin_of_mem_nhds (chartSource_mem _)) (ho _ hz.1)
-  have hp' : ∀ᶠ y in 𝓝[t] z.2, y ∈ chartSource z.2 ∧ LinearOrientation.cmap (diff (coord z.2) y) (p y) = p z.2 :=
+  have hp' : ∀ᶠ y in 𝓝[t] z.2, y ∈ chartSource z.2 ∧ LinearOrientation.cmap (diff (coord z.2) y)
+    (p y) = p z.2 :=
     Eventually.and (mem_nhdsWithin_of_mem_nhds (chartSource_mem _)) (hp _ hz.2)
   rw [RegularWithin, nhdsWithin_prod_eq]
   filter_upwards [tendsto_fst.eventually ho', tendsto_snd.eventually hp'] with w h k
@@ -374,7 +395,8 @@ variable {Z' G' : Type*} [TopologicalSpace Z'] [Space Z'] [Model Z' G']
 omit [FiniteDimensional ℝ F] [FiniteDimensional ℝ G'] in
 theorem PreservesOrientationOn.prodMap (h : o.PreservesOrientationOn p f s)
     {k : Z → Z'} {u : Set Z} (h' : q.PreservesOrientationOn q' k u)
-    (hf : SmoothOn 1 f s) (hk : SmoothOn 1 k u) (hs : UniqueDiffOnLeaves s) (hu : UniqueDiffOnLeaves u) :
+    (hf : SmoothOn 1 f s) (hk : SmoothOn 1 k u) (hs : UniqueDiffOnLeaves s) (hu
+      : UniqueDiffOnLeaves u) :
     (o.prod q).PreservesOrientationOn (p.prod q') (Prod.map f k) (s ×ˢ u) := by
   intro z hz
   have hd : diffWithin (Prod.map f k) (s ×ˢ u) z =
@@ -388,7 +410,8 @@ theorem PreservesOrientation.prodMap (h : o.PreservesOrientation p f) {k : Z →
     (h' : q.PreservesOrientation q' k)
     (hf : Smooth 1 f) (hk : Smooth 1 k) :
     (o.prod q).PreservesOrientation (p.prod q') (Prod.map f k) := by
-  simpa only [univ_prod_univ] using PreservesOrientationOn.prodMap h h' hf.smoothOn hk.smoothOn uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ
+  simpa only [univ_prod_univ] using PreservesOrientationOn.prodMap h h' hf.smoothOn hk.smoothOn
+    uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ
 
 /-! ### Parameter and subtype -/
 
@@ -442,4 +465,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

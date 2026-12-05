@@ -10,13 +10,11 @@ public import Mathlib.Topology.Homotopy.LocallyContractible
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothPaths
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 
-namespace OAI
-
 /-!
 A manifold with half-manifold charts is strongly locally contractible.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Manifolds
 open Set Filter ContinuousMap
@@ -44,4 +42,4 @@ public theorem HasBoundaryCharts.stronglyLocallyContractibleSpace
 
 end Yamabe.Manifolds
 
-end OAI
+end ExoticFourSphere

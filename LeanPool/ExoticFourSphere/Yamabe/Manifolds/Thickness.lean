@@ -9,8 +9,6 @@ import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 
-namespace OAI
-
 /-!
 # Transport of thickness and interior
 
@@ -18,6 +16,8 @@ Push forward the `UniqueDiffOnLeaves` property of sets along maps with pointwise
 differential. Likewise, at (leafwise) interior points, the image point
 is interior in the target set (assuming complete models).
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -113,7 +113,8 @@ lemma UniqueDiffOnLeaves.image_coord (hs : UniqueDiffOnLeaves s) (h : s ⊆ char
 lemma UniqueDiffOnLeaves.uniqueDiffOn_leafTargetOn (hs : UniqueDiffOnLeaves s) (x : X) :
     UniqueDiffOn ℝ (leafTargetOn x s) := by
   rw [leafTargetOn, inter_assoc, inter_comm _ s]
-  exact (((hs.inter_leafSet x).inter_left (isOpen_chartSource x)).image_coord inter_subset_left).uniqueDiffOn
+  exact (((hs.inter_leafSet x).inter_left (isOpen_chartSource x)).image_coord
+    inter_subset_left).uniqueDiffOn
 
 lemma UniqueDiffOnLeaves.chartImageOn (hs : UniqueDiffOnLeaves s) (x : X) : UniqueDiffOnLeaves
     (chartImageOn x s) :=
@@ -198,7 +199,7 @@ variable [RegularModel X 1] [RegularModel Y 1] [CompleteSpace E] [CompleteSpace 
 lemma SmoothWithin.insideWithin_target (hf : SmoothWithin 1 f s x) (hx : InsideWithin s x)
     (hd : Function.Surjective (diffWithin f s x))
     (hm : ∀ᶠ y in 𝓝[s] x, f y ∈ t) : InsideWithin t (f x) := by
-  have h := (hf.inChart.smoothAt hx).contDiffAt.hasStrictFDerivAt'
+  have h := (hf.inChart.smoothAt hx).contDiffAt.hasStrictFDerivAt
     (hf.hasFDerivWithinAt_inChart.hasFDerivAt hx) (by simp)
   have he := h.map_nhds_eq_of_surj (LinearMap.range_eq_top.mpr hd)
   simp only [Function.comp_apply, inverseCoord_coord_self] at he
@@ -238,7 +239,8 @@ lemma mapsTo_cbackOn [RegularModel X 0] (x : X) (s : Set X) : MapsTo (chartInver
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
 lemma chartImageOn_slice (x : X) (s : Set X) (y : X) :
-    Prod.mk (fullChart x y).1 ⁻¹' chartImageOn x s = coord x '' ((chartSource x ∩ leafSet y) ∩ s) := by
+    Prod.mk (fullChart x y).1 ⁻¹' chartImageOn x s = coord x '' ((chartSource x ∩ leafSet y) ∩
+      s) := by
   ext z
   constructor
   · rintro ⟨w,⟨hw,h⟩,e⟩
@@ -263,7 +265,8 @@ lemma uniqueDiffWithinLeaf_fullChart_iff (hy : y ∈ chartSource x) : UniqueDiff
     rw [← chartInverse_fullChart hy]
     refine (hb.mono (chartImageOn_subset x s)).uniqueDiffWithinLeaf_target h ?_
       (eventually_mem_nhdsWithin.mono (mapsTo_cbackOn x s))
-    rw [diffWithin_mono_uniqueDiffWithinLeaf h hb (mem_of_superset self_mem_nhdsWithin (chartImageOn_subset ..))]
+    rw [diffWithin_mono_uniqueDiffWithinLeaf h hb (mem_of_superset self_mem_nhdsWithin
+      (chartImageOn_subset ..))]
     exact (coordDiff x hy).symm.surjective
   · exact fun h => (smoothAt_fullChart hy).uniqueDiffWithinLeaf_target h (coordDiff x hy).surjective
       (eventually_cposOn hy)
@@ -278,20 +281,24 @@ lemma insideWithin_fullChart_iff (hy : y ∈ chartSource x) : InsideWithin (char
     rw [← chartInverse_fullChart hy]
     refine (hb.mono (chartImageOn_subset x s)).insideWithin_target h ?_
       (eventually_mem_nhdsWithin.mono (mapsTo_cbackOn x s))
-    rw [diffWithin_mono_uniqueDiffWithinLeaf h.uniqueDiffWithinLeaf hb (mem_of_superset self_mem_nhdsWithin (chartImageOn_subset ..))]
+    rw [diffWithin_mono_uniqueDiffWithinLeaf h.uniqueDiffWithinLeaf hb (mem_of_superset
+      self_mem_nhdsWithin (chartImageOn_subset ..))]
     exact (coordDiff x hy).symm.surjective
   · exact fun h => (smoothAt_fullChart hy).insideWithin_target h (coordDiff x hy).surjective
       (eventually_cposOn hy)
 
 omit [CompleteSpace E] in
 lemma uniqueDiffWithinLeaf_iff_coord (hy : y ∈ chartSource x) :
-    UniqueDiffWithinLeaf s y ↔ UniqueDiffWithinAt ℝ (coord x '' ((chartSource x ∩ leafSet y) ∩ s)) (coord x y) := by
-  rw [← uniqueDiffWithinLeaf_fullChart_iff hy, uniqueDiffWithinLeaf_param, chartImageOn_slice, uniqueDiffWithinLeaf_selfModel]
+    UniqueDiffWithinLeaf s y ↔ UniqueDiffWithinAt ℝ (coord x '' ((chartSource x ∩ leafSet y) ∩
+      s)) (coord x y) := by
+  rw [← uniqueDiffWithinLeaf_fullChart_iff hy, uniqueDiffWithinLeaf_param, chartImageOn_slice,
+    uniqueDiffWithinLeaf_selfModel]
   rfl
 
 lemma insideWithin_iff_coord (hy : y ∈ chartSource x) :
     InsideWithin s y ↔ coord x '' ((chartSource x ∩ leafSet y) ∩ s) ∈ 𝓝 (coord x y) := by
-  rw [← insideWithin_fullChart_iff hy, insideWithin_param, chartImageOn_slice, insideWithin_selfModel]
+  rw [← insideWithin_fullChart_iff hy, insideWithin_param, chartImageOn_slice,
+    insideWithin_selfModel]
   rfl
 
 lemma inside_iff (x y : X) (hy : y ∈ chartSource x) :
@@ -318,7 +325,8 @@ lemma isOpen_inside [Unparameterized X] : IsOpen {x : X | Inside x} :=
 lemma inside_leaf_mem_closure (x : X) : x ∈ closure ({y | Inside y} ∩ leafSet x) := by
   have hc : coord x x ∈ closure (interior (leafTarget x)) :=
     RegularModel.denseInterior 0 x x (mem_leafTarget x)
-  have hd := ((continuousOn_inverseCoord x _ (mem_leafTarget x)).mono interior_subset).mem_closure_image hc
+  have hd := ((continuousOn_inverseCoord x _ (mem_leafTarget x)).mono
+    interior_subset).mem_closure_image hc
   rw [inverseCoord_coord_self] at hd
   refine closure_mono ?_ hd
   rintro _ ⟨z,hz,rfl⟩
@@ -348,4 +356,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

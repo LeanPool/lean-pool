@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Index.GaugeFactors
 public import LeanPool.ExoticFourSphere.Yamabe.Index.RepeatedSummands
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorTensor
 
-namespace OAI
-
 /-!
 # Multiplicity two witnesses on matter
 
@@ -25,7 +23,7 @@ commute with that gauge factor, but they anti-commute with each other. Thus the
 gauge representation on matter at each gauge factor is duplicated (both eigenspaces of J).
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Index.GaugeSign
 open Monopole CoveringGaugeGroup
@@ -80,7 +78,8 @@ private def invertCircle (g : CoveringGaugeGroup) : CoveringGaugeGroup :=
 private lemma intertwine (g : CoveringGaugeGroup) : swapDoublet * ρ g = ρ
     (invertCircle g) * swapDoublet := by
   ext v w : 2
-  change swapDoublet (Spinor.gaugeLift0 g v) w = Spinor.gaugeLift0 (invertCircle g) (swapDoublet v) w
+  change swapDoublet (Spinor.gaugeLift0 g v) w = Spinor.gaugeLift0 (invertCircle g) (swapDoublet
+    v) w
   rw [swapDoublet_apply]
   rcases w with ⟨a, b, c⟩ | ⟨a, b, d⟩
   · simp only [swap, invertCircle, Spinor.gaugeLift0_inl, pr_mk, swapDoublet_apply]
@@ -92,7 +91,8 @@ private def k1 : CoveringGaugeGroup := CoveringGaugeGroup.mk ![-1, 1, -1] (-1)
 private def k2 : CoveringGaugeGroup := CoveringGaugeGroup.mk ![1, -1, -1] 1
 private def z : CoveringGaugeGroup := CoveringGaugeGroup.mk ![-1, -1, -1] 1
 
-private lemma ρ_gaugeMatrix (g : CoveringGaugeGroup) : ρ g = Spinor.operator (Spinor.gaugeMatrix g) :=
+private lemma ρ_gaugeMatrix (g : CoveringGaugeGroup) : ρ g = Spinor.operator (Spinor.gaugeMatrix
+  g) :=
   ContinuousLinearMap.ext fun v => Spinor.gaugeLift0_def g v
 
 private lemma ρ_k1 : ρ k1 = 1 := by
@@ -183,4 +183,4 @@ lemma KJ (i : Fin 3) : ρ (K i) * J i = -(J i) * ρ (K i) := by
 end
 end Yamabe.Index.GaugeSign
 
-end OAI
+end ExoticFourSphere

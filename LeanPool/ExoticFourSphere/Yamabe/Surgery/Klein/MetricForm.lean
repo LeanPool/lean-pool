@@ -10,13 +10,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Klein.BasicDefinitions
 public import Mathlib.Analysis.Normed.Module.Alternating.Curry
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
-namespace OAI
-
 /-!
 # Bundling the Klein model tensors as continuous multilinear maps
 
 We do this here to keep the earlier Klein model file purely scalar.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Surgery.Klein
@@ -31,7 +31,11 @@ private def detAlt : Alternating where
   map_update_smul' m i c x := by fin_cases i <;> simp [det] <;> ring
   map_eq_zero_of_eq' v i j e hij := by
     have : v 0 = v 1 := by
-      fin_cases i <;> fin_cases j <;> simp at * <;> first | exact e | exact e.symm
+      fin_cases i <;> fin_cases j
+      · exact (hij rfl).elim
+      · exact e
+      · exact e.symm
+      · exact (hij rfl).elim
     rw [this]
     unfold det
     ring
@@ -82,4 +86,4 @@ end Yamabe.Surgery.Klein
 
 end
 
-end OAI
+end ExoticFourSphere

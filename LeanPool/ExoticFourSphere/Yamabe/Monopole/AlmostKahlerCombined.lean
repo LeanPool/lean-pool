@@ -11,11 +11,9 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorLift
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.AlmostKahlerAdapted
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 
-namespace OAI
-
 /-! Combined frames. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Monopole.TwistedAlmostKahler
@@ -30,7 +28,8 @@ open scoped ComplexConjugate
 /-- Across an overlap, phase-modified gauge action or its quaternionic conjugate. -/
 theorem Regular.transition {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {a : TwistedAlmostKahler E} {θ : E →L[ℝ] E4} (h : Regular a θ)
-    {r s : SpinGaugeGroup} (hr : Adapted a θ (SpinGaugeGroup.rot r)) (hs : Adapted a θ (SpinGaugeGroup.rot s)) :
+    {r s : SpinGaugeGroup} (hr : Adapted a θ (SpinGaugeGroup.rot r)) (hs
+      : Adapted a θ (SpinGaugeGroup.rot s)) :
     let f := inFrame θ (SpinGaugeGroup.rot r)
     let g := inFrame θ (SpinGaugeGroup.rot s)
     ∃ (z : Circle) (k : CoveringGaugeGroup),
@@ -63,7 +62,8 @@ private theorem lift_frame {X : Type} [TopologicalSpace X] [Space X]
     (hr : (B.push SpinGaugeGroup.rot).SmoothFrameAt ⊤ r x) :
     ∃ f, B.SmoothFrameAt ⊤ f x ∧ ∀ y, SpinGaugeGroup.rot (f y) = r y := by
   have h : B.SmoothFrameAt ⊤ (B.frame x) x := Bundle.smoothFrameAt_frame
-  refine ⟨fun y => B.frame x y * SpinGaugeGroup.split ((SpinGaugeGroup.rot (B.frame x y))⁻¹ * r y), ?_, by simp⟩
+  refine ⟨fun y => B.frame x y * SpinGaugeGroup.split ((SpinGaugeGroup.rot (B.frame x y))⁻¹
+    * r y), ?_, by simp⟩
   exact h.mul (SpinGaugeGroup.split.smooth.comp_smoothAt ((h.push SpinGaugeGroup.rot).inv_mul hr))
 
 variable {X E : Type} [TopologicalSpace X] [Space X] [Model X E]
@@ -104,4 +104,4 @@ theorem FramePresentation.comb_frame (h : FramePresentation o (fun t => (θ t).m
 end Yamabe.Monopole.TwistedAlmostKahler
 
 end
-end OAI
+end ExoticFourSphere

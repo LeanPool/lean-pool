@@ -11,11 +11,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SpaceParameters
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ExtensionSeeley
 
-namespace OAI
-
 /-!
 # Seeley extension and space smoothness
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -61,7 +61,8 @@ end
 theorem smoothWithin_of_contDiffOn {f : E → F} (hs : IsWedgeAt s x) (hf : ContDiffOn ℝ n f s) :
     SmoothWithin n f s x := by
   obtain ⟨V,hV,hx,g,hg,he⟩ := hs.extend_contDiffOn hf
-  refine (SmoothAt.of_contDiffOn hg (hV.mem_nhds hx)).smoothWithin.congr_of_eventuallyEq_of_mem ?_ hs.mem
+  refine (SmoothAt.of_contDiffOn hg (hV.mem_nhds hx)).smoothWithin.congr_of_eventuallyEq_of_mem
+    ?_ hs.mem
   filter_upwards [inter_mem_nhdsWithin s (hV.mem_nhds hx)] with y hy using (he hy).symm
 
 theorem smoothOn_iff_contDiffOn_of_wedge {f : E → F} (hs : ∀ y ∈ s, IsWedgeAt s y) :
@@ -83,9 +84,9 @@ end Yamabe.Manifolds
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Global smooth-family extension from a ray
@@ -242,4 +243,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

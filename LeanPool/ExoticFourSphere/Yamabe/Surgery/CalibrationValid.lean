@@ -16,8 +16,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.LinearMaps
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 import Mathlib.Topology.LocallyConstant.Basic
 
-namespace OAI
-
 /-!
 # Orientation and twisted almost Kähler validity
 
@@ -27,7 +25,8 @@ Connected families need only nonvanishing volume: a suitable global
 orientation then exists.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public noncomputable section
 namespace Yamabe.Surgery
 open Manifolds Filter Topology
@@ -50,7 +49,8 @@ lemma SignedCalibration.volForm_ofFrame {o : LinearOrientation E}
     {e f : Alternating E ℂ 1} (h : o.Pos (LinearOrientation.coordinateOrientation 4) (mkQuad e f))
     (q : ℝ) (l : Alternating E ℝ 1) (n : Alternating E ℂ 3) :
     (ofFrame e f q l n).metric.volForm o 4 = (ofFrame e f q l n).volume := by
-  have ho : o = (LinearOrientation.cmap (mkQuad e f)).symm (LinearOrientation.coordinateOrientation 4) := by
+  have ho : o = (LinearOrientation.cmap (mkQuad e f)).symm
+    (LinearOrientation.coordinateOrientation 4) := by
     rw [← h.2, SignEquiv.symm_apply_apply]
   rw [ho, g_ofFrame, ← gram_mkQuad, TwistedAlmostKahler.volForm_gram h.isInvertible,
       volume, area_ofFrame, omega_mkQuad, one_div]
@@ -58,8 +58,10 @@ lemma SignedCalibration.volForm_ofFrame {o : LinearOrientation E}
 lemma SignedCalibration.posAlt_ofFrame_iff
     (hd : finrank ℝ E = 4) (o : LinearOrientation E)
     (e f : Alternating E ℂ 1) (q : ℝ) (l : Alternating E ℝ 1) (n : Alternating E ℂ 3) :
-    o.PositiveForm (ofFrame e f q l n).volume ↔ o.Pos (LinearOrientation.coordinateOrientation 4) (mkQuad e f) := by
-  have pos {o : LinearOrientation E} (h : o.Pos (LinearOrientation.coordinateOrientation 4) (mkQuad e f)) : o.PositiveForm (ofFrame e f q l n).volume := by
+    o.PositiveForm (ofFrame e f q l n).volume ↔ o.Pos (LinearOrientation.coordinateOrientation
+      4) (mkQuad e f) := by
+  have pos {o : LinearOrientation E} (h : o.Pos (LinearOrientation.coordinateOrientation 4)
+    (mkQuad e f)) : o.PositiveForm (ofFrame e f q l n).volume := by
     rw [← volForm_ofFrame h]
     exact Gram.volForm_pos o hd ((isGram_ofFrame_iff ..).mpr h.1.1)
   refine ⟨fun hp => ?_, pos⟩
@@ -138,12 +140,15 @@ lemma LocalFrame.ak_matches (h : LocalFrame w e f a p x) (hd : finrank ℝ E = 4
       (fun y => mkQuad (e p y) (f p y)) (a p) x := by
   rw [h.law.frame, posAlt_ofFrame_iff hd] at hv
   refine ⟨h.law.weight_pos, hv.isInvertible, ?_, ?_, ?_, ?_⟩
-  · change o x = (LinearOrientation.cmap (mkQuad _ _)).symm (LinearOrientation.coordinateOrientation 4)
+  · change o x = (LinearOrientation.cmap (mkQuad _ _)).symm
+    (LinearOrientation.coordinateOrientation 4)
     rw [← hv.2, SignEquiv.symm_apply_apply]
   · exact h.law.g.trans (gram_mkQuad _ _).symm
   · exact h.law.curvature.trans (h.law.area.trans (omega_mkQuad _ _).symm)
-  · have hl : TwistedAlmostKahler.logDiff (fun y => (w p y).weight) x = (w p x).logDerivative := h.regular.l_eq'.symm
-    simp only [TwistedAlmostKahler.ofPresentation, q_almostKahler, TwistedAlmostKahler.weighted, TwistedAlmostKahler.bare, beta_mkQuad, hl]
+  · have hl : TwistedAlmostKahler.logDiff (fun y => (w p y).weight) x = (w p x).logDerivative :=
+    h.regular.l_eq'.symm
+    simp only [TwistedAlmostKahler.ofPresentation, q_almostKahler, TwistedAlmostKahler.weighted,
+      TwistedAlmostKahler.bare, beta_mkQuad, hl]
     rw [congrArg almostKahler h.law.frame, almostKahler_ofFrame]
     congr 1
     · apply (sub_eq_iff_eq_add).mpr
@@ -152,7 +157,8 @@ lemma LocalFrame.ak_matches (h : LocalFrame w e f a p x) (hd : finrank ℝ E = 4
 
 lemma LocalFrame.framePresentation_of_localFrame (h : LocalFrame w e f a p x) (hd : finrank ℝ E = 4)
     (ho : o.RegularWithin Set.univ x) (hv : (o x).PositiveForm (w p x).volume) :
-    TwistedAlmostKahler.FramePresentation o (fun p x => (w p x).metric) (fun p x => (w p x).almostKahler)
+    TwistedAlmostKahler.FramePresentation o (fun p x => (w p x).metric) (fun p x =>
+      (w p x).almostKahler)
       (fun p x => mkQuad (e p x) (f p x)) a p x := by
   refine ⟨?_, h.smoothConnection, h.smoothWeight, ?_⟩
   · have h₁ {u : P → Form X ℂ 1} (hu : SmoothFormFamilyAt u p x) :
@@ -165,7 +171,8 @@ lemma LocalFrame.framePresentation_of_localFrame (h : LocalFrame w e f a p x) (h
 
 lemma RegularAt.fvalid (h : RegularAt w p x) (hd : finrank ℝ E = 4)
     (ho : o.RegularWithin Set.univ x) (hv : (o x).PositiveForm (w p x).volume) :
-    TwistedAlmostKahler.FrameValidity o (fun p x => (w p x).metric) (fun p x => (w p x).almostKahler) p x := by
+    TwistedAlmostKahler.FrameValidity o (fun p x => (w p x).metric) (fun p x =>
+      (w p x).almostKahler) p x := by
   obtain ⟨_, _, _, h⟩ := h
   exact ⟨_, _, h.framePresentation_of_localFrame hd ho hv⟩
 
@@ -174,8 +181,10 @@ end SignedCalibration
 lemma CalibrationClass.RegularAt.fvalid {w : P → X → CalibrationClass E} (h : RegularAt w p x)
     (hd : finrank ℝ E = 4)
     (ho : o.RegularWithin Set.univ x) (hv : (o x).PositiveForm (w p x).volume) :
-    TwistedAlmostKahler.FrameValidity o (fun p x => (w p x).metric) (fun p x => (w p x).almostKahler) p x := by
-  obtain ⟨u, hu, rfl⟩ : ∃ u, SignedCalibration.RegularAt u p x ∧ w = fun p x => (u p x).forgetSign := by
+    TwistedAlmostKahler.FrameValidity o (fun p x => (w p x).metric) (fun p x =>
+      (w p x).almostKahler) p x := by
+  obtain ⟨u, hu, rfl⟩ : ∃ u, SignedCalibration.RegularAt u p x ∧ w = fun p x =>
+    (u p x).forgetSign := by
     classical
     obtain ⟨v, hr, he⟩ := h
     refine ⟨fun p x => if (v p x).forgetSign = w p x then v p x else Quot.out (w p x),
@@ -192,4 +201,4 @@ end Yamabe.Surgery
 
 end
 
-end OAI
+end ExoticFourSphere

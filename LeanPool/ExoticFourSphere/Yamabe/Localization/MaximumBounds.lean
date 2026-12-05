@@ -13,13 +13,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.LaplacianIntegrals
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.Background
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConfigRegularity
 
-namespace OAI
-
 /-!
 # Maximum control; flux; the auxiliary ordinary piece
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -33,7 +31,8 @@ venues X E
 variable [CompactSpace X]
 
 variable {A C ε e t : ℝ}
-variable {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z : Configuration X}
+variable {b : HybridGeometry X} {o : Orientation X} {q : Equation X} {B
+  : Bundle X SpinGaugeGroup} {z : Configuration X}
 variable {d r : X → ℝ}
 
 private theorem bounded (hA : 1 ≤ A) (hC : A ≤ C)
@@ -45,12 +44,14 @@ private theorem bounded (hA : 1 ≤ A) (hC : A ≤ C)
   have hD := HybridGeometry.one_le_controlConstant A C
   have hctrl := h.associatedEquation.control h.bundle.rotationBundle h.base h.bound hA (hA.trans hC)
   have hv (x) : ‖z.v x‖ ≤ M :=
-    Equation.bound_of_compact h.bundle h.associatedEquation.good (h.config.of_le le_top) h.op hD hctrl
+    Equation.bound_of_compact h.bundle h.associatedEquation.good (h.config.of_le le_top) h.op hD
+      hctrl
       (fun y hy => (h.edge y hy).trans hD) x
   refine ⟨fun x => (hv x).trans (le_max_left _ _), fun x => ?_⟩
   have heq : q.Fplus B z.A x = q.prescription x (z.v x) :=
     ((q.operatorWithin_eq_zero ..).mp (congrFun h.op x)).1
-  have hg := h.associatedEquation.growth h.bundle.rotationBundle h.base h.bound hA (hA.trans hC) x (z.v x)
+  have hg := h.associatedEquation.growth h.bundle.rotationBundle h.base h.bound hA (hA.trans hC)
+    x (z.v x)
   rw [heq]
   exact hg.trans ((mul_le_mul_of_nonneg_left (by
     exact add_le_add le_rfl (pow_le_pow_left₀ (norm_nonneg _) (hv x) _))
@@ -112,4 +113,4 @@ end Yamabe.Localization.Energy.Bootstrap
 
 end
 
-end OAI
+end ExoticFourSphere

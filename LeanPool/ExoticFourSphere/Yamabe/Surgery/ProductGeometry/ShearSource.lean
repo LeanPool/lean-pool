@@ -18,14 +18,14 @@ import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframeRegularity
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ProductGeometry.CollarsSourceProperties
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusDifferential
 
-namespace OAI
-
 /-!
 # Local estimates for the Hamiltonian drift
 
 Comparisons use smooth metrics, *not* the raw coordinate norms
 on tangent spaces of X (which need not vary continuously).
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -48,7 +48,8 @@ private lemma pullField_va (hf : SmoothAt ⊤ f x)
   (hh.comp hf (Set.mapsTo_univ ..)).smoothSectionWithin.gram_pull (hf.smoothSectionAt_diff le_top)
 
 private lemma dominates [FiniteDimensional ℝ E]
-    (hf : SmoothAt ⊤ f x) (hg : (tangentBundle X).SmoothFiberMetricAt ⊤ g x) (hh : (tangentBundle Y).SmoothFiberMetricAt ⊤ h (f x)) :
+    (hf : SmoothAt ⊤ f x) (hg : (tangentBundle X).SmoothFiberMetricAt ⊤ g x) (hh
+      : (tangentBundle Y).SmoothFiberMetricAt ⊤ h (f x)) :
     ∃ K : ℝ, 1 ≤ K ∧ ∀ᶠ z in 𝓝 x, ∀ v, h (f z) (diff f z v) (diff f z v) ≤ K * g z v v := by
   simpa only [Set.insert_eq_of_mem (Set.mem_univ _), nhdsWithin_univ] using!
     hg.dominates (pullField_va hf hh)
@@ -72,14 +73,16 @@ variable {X : Type*} [TopologicalSpace X] [Space X] [Model X Plane] [RegularMode
 
 private lemma sq_std (t : ℝ) : Gram.std ℝ t t = t ^ 2 := by simp [sq]
 
-public lemma angularDerivativeBound_near (ha : SmoothAt ⊤ a x) (hg : (tangentBundle X).SmoothFiberMetricAt ⊤ g x) :
+public lemma angularDerivativeBound_near (ha : SmoothAt ⊤ a x) (hg
+  : (tangentBundle X).SmoothFiberMetricAt ⊤ g x) :
     ∃ L, 1 ≤ L ∧ ∀ᶠ y in 𝓝 x, HasAngularDerivativeBound a g L y := by
   have ha' : (tangentBundle UnitAddCircle).SmoothFiberMetricAt ⊤ (fun _ => Gram.std ℝ) (a x) := by
     rw [tangentBundle_circle]; exact Bundle.smoothFiberMetricWithin_const (.std _)
   simpa only [HasAngularDerivativeBound, sq_std] using dominates ha hg ha'
 
 public lemma moving_local [T2Space X] (hw : Darboux w) (ha : Smooth ⊤ a)
-    (hm : (tangentBundle X).SmoothFiberMetricAt ⊤ m x) (hg : (tangentBundle X).SmoothFiberMetricAt ⊤ g x) :
+    (hm : (tangentBundle X).SmoothFiberMetricAt ⊤ m x) (hg : (tangentBundle
+      X).SmoothFiberMetricAt ⊤ g x) :
     ∃ K, 1 ≤ K ∧ ∀ᶠ p in 𝓝 (0,x), Moving w a m g K p := by
   have hs := (hw.local_hflow ha x).1
   have hg' : (tangentBundle X).SmoothFiberMetricAt ⊤ g (hflow w a (0,x)) := by
@@ -91,9 +94,9 @@ public lemma moving_local [T2Space X] (hw : Darboux w) (ha : Smooth ⊤ a)
 end Yamabe.Surgery.ProductGeometry.Shear
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Estimates in the open-seam regime
@@ -184,7 +187,8 @@ private lemma tiny (hl : 1 ≤ L)
   have hn : ∀ p ∈ (N e s z).phaseClass,
       UnitBallBound (panel e s z).metric (s * C * (4 * L)) p.2 :=
     SurfaceCalibration.testBound_ofFrame (torsion_bound hl hd ha hf) _ _ _
-  have ht : ∀ p ∈ (transverseCalibration e s z).phaseClass, UnitBallBound (panel e s z).metric 0 p.2 :=
+  have ht : ∀ p ∈ (transverseCalibration e s z).phaseClass, UnitBallBound (panel e s z).metric 0
+    p.2 :=
     fun _ hp => (across_flat _ hp).symm ▸ UnitBallBound.zero
   intro n h
   apply (SurfaceCalibration.testBound_pair (rep_normal ..) across_rep hn ht n h).mono
@@ -198,7 +202,8 @@ private lemma g_direction (hs : 0 < s) (hs1 : s ≤ 1) {p : ℝ} (hp : |p| ≤ 1
 
 private lemma slope {A B : ℝ}
     (hn : UnitBallBound (pinchedCollar s z.1.1).metric A (pinchedCollar s z.1.1).logDerivative)
-    (ht : UnitBallBound (pantsStatic (traj e s z)).metric B (pantsStatic (traj e s z)).logDerivative) :
+    (ht : UnitBallBound (pantsStatic (traj e s z)).metric B (pantsStatic (traj e s
+      z)).logDerivative) :
     UnitBallBound (panel e s z).metric (A+B) (panel e s z).logDerivative :=
   SurfaceCalibration.testBound_l_pair (rep_normal ..) across_rep
     (hn.pull (proj e.alpha (scaledShear s) z)) (ht.pull (diff (traj e s) z))
@@ -225,7 +230,8 @@ public lemma panel_ok : ∃ B : ℝ, 1 ≤ B ∧ ∀ e, CollarConditions (panel 
     continuousAt_snd.tendsto.comp hz
   obtain ⟨ht,driftGood⟩ := darboux.limit_drift e.smooth_alpha ToricCorner.wave_contDiff
     ToricCorner.wave_hasCompactSupport scale_limit hz'
-  have ht' := tendsto_probe ToricCorner.wave_contDiff.continuous ToricCorner.wave_hasCompactSupport scale_limit hz'
+  have ht' := tendsto_probe ToricCorner.wave_contDiff.continuous
+    ToricCorner.wave_hasCompactSupport scale_limit hz'
   have mom : Tendsto (fun p => |p.2.1.1|) (regime y) (𝓝 0) := by
     simpa only [hy, abs_zero] using! (continuousAt_fst.fst.tendsto.comp hz).abs
   have eta : Tendsto (fun p => 3 * (p.1 * C * (4*L))) (regime y) (𝓝 0) := by
@@ -266,9 +272,9 @@ public lemma panel_ok : ∃ B : ℝ, 1 ≤ B ∧ ∀ e, CollarConditions (panel 
 end Yamabe.Surgery.ProductGeometry.Shear
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Source-side assembly
@@ -343,4 +349,4 @@ public theorem CollarSystem.exists_source :
 end Yamabe.Surgery.ProductGeometry
 
 end
-end OAI
+end ExoticFourSphere

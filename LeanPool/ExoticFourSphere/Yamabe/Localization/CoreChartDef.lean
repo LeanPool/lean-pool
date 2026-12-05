@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Rn.Coordinates
 public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.Basic
 
-namespace OAI
-
 /-!
 # Physical core chart
 
@@ -20,7 +18,8 @@ to physical coordinates. Coordinate orientation on E4 is arranged to be
 positive both for disk bundle (negative disk×torus) and almost Kähler conventions.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 @[expose] public noncomputable section
 
 namespace Yamabe.Localization.Holonomy
@@ -48,6 +47,7 @@ def tube (c : ℝ) : Set E4 :=
 def clip (z : ℂ) : Disk :=
   if h : ‖z‖ ≤ 1 then ⟨z, h⟩ else ⟨0, by simp⟩
 
+/-- Abbreviation for `(ℝ × ℝ) ≃L[ℝ] (ℝ × ℝ)`. -/
 abbrev TangentialFrame := (ℝ × ℝ) ≃L[ℝ] (ℝ × ℝ)
 
 /-- Raw chart: Euclidean-normal, lattice-tangent coordinates. -/
@@ -63,4 +63,4 @@ end Yamabe.Localization.Holonomy
 
 end
 
-end OAI
+end ExoticFourSphere

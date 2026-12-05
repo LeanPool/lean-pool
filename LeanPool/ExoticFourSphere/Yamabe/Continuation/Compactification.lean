@@ -11,7 +11,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.FamilyDef
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Solder.InducedOrientation
 import LeanPool.ExoticFourSphere.Yamabe.Continuation.CanonicalCompactification
 
-namespace OAI
+/-!
+# Continuation: Compactification
+-/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -19,7 +23,6 @@ namespace Yamabe.Continuation.PerturbedEquations
 open Manifolds Sobolev Monopole RoundSphere
 
 open scoped Yamabe.NormedInstances
-set_option autoImplicit false
 
 venue X (Rn 4)
 variable [CompactSpace X] [ConnectedSpace X] [Boundaryless X]
@@ -42,4 +45,4 @@ end Yamabe.Continuation.PerturbedEquations
 
 end
 
-end OAI
+end ExoticFourSphere

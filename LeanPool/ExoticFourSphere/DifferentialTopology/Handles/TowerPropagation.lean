@@ -9,13 +9,12 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.PathPropaga
 
 /-! Propagation through a tower built by attaching smaller towers. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -32,8 +31,10 @@ lemma propagationPiece
    PropagationPiece r.surface.attachingBoundary (r.support ∪ ⋃i, C i) B := by
   classical
   let Y (i : r.surface.Outlet) := if h : IsFreeFactor m i.2 then C ⟨i, h⟩ else (r.cap i.1).image
-  have w (i : r.Outlet) : (r.outletCircle i).support ⊆ r.surface.image := (r.surface.outgoingBoundary_subset_interior i.val).trans sdiff_subset
-  have l :∀ p : r.surface.sites.sites, m =.partiallyCapped → (r.cap p).image ⊆ r.support := fun p e =>
+  have w (i : r.Outlet) : (r.outletCircle i).support ⊆ r.surface.image :=
+    (r.surface.outgoingBoundary_subset_interior i.val).trans sdiff_subset
+  have l :∀ p : r.surface.sites.sites, m =.partiallyCapped → (r.cap p).image ⊆ r.support :=
+    fun p e =>
     (r.caps e p.prop).trans r.nostrict
   have m'(i : r.surface.Outlet) : Y i ⊆ r.support ∪⋃i, C i := by
      unfold Y
@@ -58,10 +59,12 @@ lemma propagationPiece
     · rename_i h; exact c ⟨(p, s), h⟩
     rename_i h
     obtain ⟨e, rfl⟩ := stage_and_factor_of_not_isFreeFactor h
-    exact (FramedSurface.propagationPiece _ (b.mono_left (l p e))).congrNear (r.boundaryMatches e p).symm
+    exact (FramedSurface.propagationPiece _ (b.mono_left (l p e))).congrNear (r.boundaryMatches
+      e p).symm
 
   have s1 (i) : r.surface.image ∩ Y i = (r.surface.outgoingBoundary i).support := by
-     refine Subset.antisymm ?_ (subset_inter ((r.surface.outgoingBoundary_subset_interior i).trans sdiff_subset) (s0 i).containsBoundary)
+     refine Subset.antisymm ?_ (subset_inter ((r.surface.outgoingBoundary_subset_interior
+       i).trans sdiff_subset) (s0 i).containsBoundary)
      obtain ⟨p, s⟩ := i; unfold Y
      split
      ·rename_i h
@@ -72,7 +75,8 @@ lemma propagationPiece
   rw [←yeq]
   apply PropagationStage.propagationPiece
   refine ⟨b.mono_left r.body, s0, s1,?_⟩
-  have yC (i : r.Outlet) (k : r.surface.Outlet) (n : i.val ≠ k) : C i ∩ Y k ⊆ r.surface.image ∪ B := by
+  have yC (i : r.Outlet) (k : r.surface.Outlet) (n : i.val ≠ k) : C i ∩ Y k ⊆ r.surface.image ∪
+    B := by
      intro x q
 
      suffices v : x ∈ r.support ∪ B from Or.imp (fun t => w _ (j i ⟨t, q.1⟩)) id v
@@ -112,7 +116,8 @@ def terminalPieces (a : (attach r h).Terminal → Set complexTwoSpace) (i : r.Ou
 def childSupport (a : (attach r h).Terminal → Set complexTwoSpace) (i : r.Outlet) :=
     extendedSupport (h i) (terminalPieces a i)
 
-lemma extendedSupport_extend : extendedSupport (attach r h) a = r.support ∪ ⋃i, childSupport a i := by
+lemma extendedSupport_extend : extendedSupport (attach r h) a = r.support ∪ ⋃i, childSupport a i
+  := by
   have e : (⋃j, a j) = ⋃i,⋃j, terminalPieces a i j := iUnion_sigma _
   rw[extendedSupport, support, e]
   simp_rw[childSupport, extendedSupport, iUnion_union_distrib]
@@ -121,7 +126,8 @@ lemma extendedSupport_extend : extendedSupport (attach r h) a = r.support ∪ �
 variable (g : (attach r h).Admissible) (l : CompatibleSubsets (attach r h) a B) (i : r.Outlet)
 include g l
 
-omit g in lemma CompatibleSubsets.child_compatible : CompatibleSubsets (h i) (terminalPieces a i) B := by
+omit g in lemma CompatibleSubsets.child_compatible : CompatibleSubsets (h i) (terminalPieces a
+  i) B := by
   refine ⟨fun j => l.pieces ⟨i, j⟩, fun j => (inter_subset_inter_left _ (child_subset h i)).trans
      (l.overlap ⟨i, j⟩),?_⟩
   intro j k n p w
@@ -130,7 +136,8 @@ omit g in lemma CompatibleSubsets.child_compatible : CompatibleSubsets (h i) (te
   · exact Or.inl <| (h i).outlet_subset _ <| l.overlap ⟨i, j⟩ ⟨v, w.1⟩
   exact Or.inr b
 
-omit g in lemma CompatibleSubsets.extension_inter_subset_child : (attach r h).support ∩ childSupport a i ⊆ (h i).support := by
+omit g in lemma CompatibleSubsets.extension_inter_subset_child : (attach r h).support ∩
+  childSupport a i ⊆ (h i).support := by
  rintro x ⟨v, (m|u)⟩
  · exact m
  obtain ⟨j, w⟩ := mem_iUnion.mp u
@@ -145,7 +152,8 @@ lemma CompatibleSubsets.apart :
     Pairwise (fun i j => childSupport a i ∩ childSupport a j ⊆ r.support ∪ B) := by
   intro i j n x w
   by_cases t : x ∈ (attach r h).support
-  · exact Or.inl (g.sibling_inter_subset n ⟨l.extension_inter_subset_child _ ⟨t, w.1⟩, l.extension_inter_subset_child _ ⟨t, w.2⟩⟩)
+  · exact Or.inl (g.sibling_inter_subset n ⟨l.extension_inter_subset_child _ ⟨t, w.1⟩,
+    l.extension_inter_subset_child _ ⟨t, w.2⟩⟩)
   obtain ⟨q, c⟩ := mem_iUnion.mp <| Or.resolve_left w.1 (fun y => t (child_subset h i y))
   obtain ⟨p, d⟩ := mem_iUnion.mp <| Or.resolve_left w.2 (fun y => t (child_subset h j y))
   right
@@ -161,7 +169,8 @@ lemma CompatibleSubsets.propagationPiece {y : x.Terminal → Set complexTwoSpace
     have : (⋃i, y i) = y () := by
        refine Subset.antisymm (iUnion_subset ?_) (subset_iUnion y _)
        rintro ⟨⟩; exact .rfl
-    rw[extendedSupport, this, union_eq_self_of_subset_left (show (terminal f).support ⊆ y () from (a.pieces ()).containsBoundary)]
+    rw[extendedSupport, this, union_eq_self_of_subset_left (show (terminal f).support ⊆ y ()
+      from (a.pieces ()).containsBoundary)]
     exact a.pieces ()
  | attach r h c =>
     rw[extendedSupport_extend]
@@ -187,4 +196,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

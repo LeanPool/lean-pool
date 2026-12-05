@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusBasic
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
-namespace OAI
-
 /-!
 Circle character as a complex-valued function.
 -/
+
+namespace ExoticFourSphere
 
 open scoped Real
 
@@ -52,4 +52,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

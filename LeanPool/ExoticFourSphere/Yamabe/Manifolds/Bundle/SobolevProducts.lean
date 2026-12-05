@@ -10,7 +10,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Domain
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevSections
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Tensors
 
-namespace OAI
+/-!
+# Bundle: Sobolev Products
+-/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 open scoped Yamabe.NormedInstances
@@ -93,4 +97,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,7 +8,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.AlgebraData
 import LeanPool.ExoticFourSphere.Yamabe.Surgery.Drilling.TaperCigarProfile
 
-namespace OAI
+/-!
+# Disk Bundle Geometry: Profile
+-/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap.DiskBundleGeometry
 
@@ -20,4 +24,4 @@ public theorem profileIdentities : DiskBundle.ProfileBounds :=
 
 end Yamabe.TorusCap.DiskBundleGeometry
 
-end OAI
+end ExoticFourSphere

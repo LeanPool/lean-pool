@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 
-namespace OAI
-
 /-! # Local Lipschitz regularity of smooth functions -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Manifolds
 
@@ -38,4 +38,4 @@ public theorem SmoothOn.locallyLipschitzOn (hf : SmoothOn 1 f s) : LocallyLipsch
 
 end Yamabe.Manifolds
 
-end OAI
+end ExoticFourSphere

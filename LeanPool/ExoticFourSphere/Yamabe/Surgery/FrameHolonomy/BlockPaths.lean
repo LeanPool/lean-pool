@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.Pants.CollarTopology
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.DiscreteConnection.HorizontalSections
 import Mathlib.Tactic.Group
 
-namespace OAI
-
 /-!
 # Horizontal sections, I: individual blocks
 
@@ -25,10 +23,11 @@ to cuffs. In particular `HorizontalSection.cornerSection` lives on a product of 
 cuff charts.
 -/
 
+namespace ExoticFourSphere
+
 @[expose] public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace Yamabe.Surgery.FrameHolonomy
 
@@ -587,13 +586,15 @@ def swap : HorizontalSection (Prod.swap ⁻¹' B) (pull A Prod.swap) where
   sandwich := ⟨fun _ hx => C.sandwich.1 ⟨hx.2, hx.1⟩,
     fun _ hx => ⟨(C.sandwich.2 hx).2, (C.sandwich.2 hx).1⟩⟩
   sectionMap a b x := C.sectionMap b a x.swap
-  horizontal a b := (C.horizontal b a).pull continuous_swap.continuousOn fun _ hx => ⟨hx.1, hx.2.2, hx.2.1⟩
+  horizontal a b := (C.horizontal b a).pull continuous_swap.continuousOn fun _ hx => ⟨hx.1,
+    hx.2.2, hx.2.1⟩
   norm a b := C.norm b a
 
 /-! ### Jumps -/
 
 def r (i : Fin 3) : G :=
-  C.sectionMap false false (dotSeamChart i, dotSeamChart 2) / C.sectionMap true false (dotSeamChart i, dotSeamChart 2)
+  C.sectionMap false false (dotSeamChart i, dotSeamChart 2) / C.sectionMap true false
+    (dotSeamChart i, dotSeamChart 2)
 
 def s : Fin 3 → G := C.swap.r
 
@@ -611,7 +612,8 @@ private theorem pair_mem (i j : Fin 3) :
 private theorem ratio_edge (i : Fin 3) (b : Bool) {z : Pair}
     (hz : z ∈ B) (hx : z.1 ∈ edge i) (hy : z.2 ∈ side b) :
     C.sectionMap false b z / C.sectionMap true b z =
-      C.sectionMap false b (dotSeamChart i, dotSeamChart 2) / C.sectionMap true b (dotSeamChart i, dotSeamChart 2) := by
+      C.sectionMap false b (dotSeamChart i, dotSeamChart 2) / C.sectionMap true b (dotSeamChart
+        i, dotSeamChart 2) := by
   have hc := (C.sandwich.radial (radial_edge i) (radial_side b)).connection
   have hh (a : Bool) : Horizontal A (B ∩ edge i ×ˢ side b) (C.sectionMap a b) :=
     (C.horizontal a b).mono fun _ h => ⟨h.1, edge_subset_side i a h.2.1, h.2.2⟩
@@ -632,7 +634,8 @@ private theorem agree_two (a b : Bool) {z : Pair}
 theorem edge_fst (i : Fin 3) (b : Bool) {z : Pair}
     (hz : z ∈ B) (hx : z.1 ∈ edge i) (hy : z.2 ∈ side b) :
     C.sectionMap false b z = C.r i * C.sectionMap true b z := by
-  have he (a : Bool) : C.sectionMap a b (dotSeamChart i, dotSeamChart 2) = C.sectionMap a false (dotSeamChart i, dotSeamChart 2) :=
+  have he (a : Bool) : C.sectionMap a b (dotSeamChart i, dotSeamChart 2)
+    = C.sectionMap a false (dotSeamChart i, dotSeamChart 2) :=
     C.swap.agree_two b a (z := (dotSeamChart 2, dotSeamChart i))
       (C.pair_mem i 2) (dotSeamChart_edge _) (dotSeamChart_side _ _)
   apply eq_mul_of_div_eq
@@ -679,7 +682,8 @@ variable {X : Type} [TopologicalSpace X] {d : Set X}
 theorem horizontal_firstSection (i : Fin 3) (b : Bool) (x : X → ℝ × ℝ) (y : X → Pants)
     (hxc : ContinuousOn x d) (hyc : ContinuousOn y d)
     (hm : ∀ z ∈ d, x z ∈ ribbon ∧ y z ∈ side b ∧ (cuffL i (x z), y z) ∈ B) :
-    Horizontal (pull A (fun z => (cuffL i (x z), y z))) d (fun z => C.firstSection i b (x z) (y z)) := by
+    Horizontal (pull A (fun z => (cuffL i (x z), y z))) d (fun z =>
+      C.firstSection i b (x z) (y z)) := by
   have hx : MapsTo x d ribbon := fun _ hz => (hm _ hz).1
   have hc := ((continuousOn_ribbon i).comp' hxc hx).prodMk hyc
   refine horizontal_hat x C.r i (fun z a => C.sectionMap a b (cuffL i (x z), y z)) hxc hx ?_ ?_
@@ -692,7 +696,8 @@ theorem horizontal_firstSection (i : Fin 3) (b : Bool) (x : X → ℝ × ℝ) (y
 theorem horizontal_secondSection (j : Fin 3) (a : Bool) (x : X → Pants) (y : X → ℝ × ℝ)
     (hxc : ContinuousOn x d) (hyc : ContinuousOn y d)
     (hm : ∀ z ∈ d, x z ∈ side a ∧ y z ∈ ribbon ∧ (x z, cuffL j (y z)) ∈ B) :
-    Horizontal (pull A (fun z => (x z, cuffL j (y z)))) d (fun z => C.secondSection j a (x z) (y z)) :=
+    Horizontal (pull A (fun z => (x z, cuffL j (y z)))) d (fun z =>
+      C.secondSection j a (x z) (y z)) :=
   C.swap.horizontal_firstSection j a y x hyc hxc fun _ hz =>
     ⟨(hm _ hz).2.1, (hm _ hz).1, (hm _ hz).2.2⟩
 
@@ -839,4 +844,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -20,8 +20,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.Families
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.HalfSpace
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ParameterDomains
 
-namespace OAI
-
 /-!
 # Closed manifolds: from localization energy to guarded and released islands.
 
@@ -31,7 +29,8 @@ an island, not just compactness of the family over one gauge class.
 A posteriori guard is simultaneously open and closed among solutions.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 noncomputable section
 
 namespace Yamabe.Localization.Closed
@@ -82,7 +81,8 @@ private theorem compact_mod_gauge {B : Bundle X SpinGaugeGroup} {q : ℝ → Equ
     exact fun _ _ => hZ.smoothConfigAt
   have eqn : Q.slice .limitPoint = q s' := rfl
   rw [eqn] at hz'
-  refine ⟨_, g, ⟨hw.limit hB, hz'⟩, hg.mono fun _ hn => ⟨hn.1, hn.2.1⟩, hw.congr ?_ (fun _ _ => rfl)⟩
+  refine ⟨_, g, ⟨hw.limit hB, hz'⟩, hg.mono fun _ hn => ⟨hn.1, hn.2.1⟩, hw.congr ?_ (fun _ _ =>
+    rfl)⟩
   filter_upwards [hg] with n hn
   exact fun x _ => congrFun hn.2.2.symm x
 
@@ -93,7 +93,8 @@ private theorem compact_mod_gauge {B : Bundle X SpinGaugeGroup} {q : ℝ → Equ
 private theorem isolatedLocusOn_of_clamped {B : Bundle X SpinGaugeGroup} {q : ℝ → Equation X}
     (hB : B.Regular ⊤) (hq : Equation.RegularFamily B.rotationBundle q)
     (f : ℝ → Configuration X → ℝ)
-    (hcont : ∀ (U : Ultrafilter ℕ) (s : ℕ → ℝ) (s' : ℝ) (z : ℕ → Configuration X) (z' : Configuration X),
+    (hcont : ∀ (U : Ultrafilter ℕ) (s : ℕ → ℝ) (s' : ℝ) (z : ℕ → Configuration X) (z'
+      : Configuration X),
       Tendsto s U (𝓝 s') → B.ConfigConverges U ⊤ z z' →
       Tendsto (fun n ↦ f (s n) (z n)) U (𝓝 (f s' z')))
     (hinv : ∀ s z g, SolutionSet (q s) B z → f s z ≤ 0 → B.Gauge B ⊤ g → f s (B.act B g z) ≤ 0)
@@ -149,9 +150,11 @@ include S
 open Energy (regularOrbitIntegral)
 variable {B : Bundle X SpinGaugeGroup} {z : Configuration X}
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+  [Unparameterized X] [RegularModel
     X ⊤] [CompactSpace X] [ConnectedSpace X] in
-private theorem estimateHypotheses (hB : B.Regular ⊤) (hr : B.rotationBundle = P) (hz : SolutionSet q B z) :
+private theorem estimateHypotheses (hB : B.Regular ⊤) (hr : B.rotationBundle = P) (hz
+  : SolutionSet q B z) :
     Energy.EstimateHypotheses b o q B z A C t :=
   { base := S.base
     bound := S.bound
@@ -169,7 +172,8 @@ private theorem guard_iff_exact (hx : b.FullyCalibrated (HybridGeometry.torsionT
     (hB : B.Regular ⊤) (hr : B.rotationBundle = P) (ht : charge o B.adjointGaugeBundle = target)
     (hz : SolutionSet q B z) :
     regularOrbitIntegral b q z - ε ≤ 0 ↔
-      q.nabla B z.A z.v = 0 ∧ ∀ x, (b.kahlerData x).distRegularOrbit (q.solderForm x) (z.v x) = 0 := by
+      q.nabla B z.A z.v = 0 ∧ ∀ x, (b.kahlerData x).distRegularOrbit (q.solderForm x) (z.v x)
+        = 0 := by
   rw [sub_nonpos]
   constructor
   · intro h
@@ -184,7 +188,8 @@ private theorem release (hf : b.VanishingTransitionMarker (HybridGeometry.torsio
     (hz : SolutionSet q B z) :
     regularOrbitIntegral b q z - ε ≤ 0 := by
   rw [sub_nonpos]
-  obtain ⟨he, _⟩ := S.eff.closed S.small S.strong (S.estimateHypotheses hB hr hz) ht.le (.inr ⟨hf, hf'⟩)
+  obtain ⟨he, _⟩ := S.eff.closed S.small S.strong (S.estimateHypotheses hB hr hz) ht.le (.inr
+    ⟨hf, hf'⟩)
   exact he.clamp.trans (half_lt_self S.tiny.1).le
 
 /-- For released equations we can apply the clamp argument with a
@@ -202,16 +207,19 @@ private theorem closing (hf : b.VanishingTransitionMarker (HybridGeometry.torsio
       (fun _ _ _ _ _ _ _ => tendsto_const_nhds)
       (fun _ _ _ _ h _ => h) S.uh (by
         intro _ z hz _
-        obtain ⟨he, hfree, _⟩ := S.eff.closed S.small S.strong (S.estimateHypotheses hB hr hz) ht.le (.inr ⟨hf, hf'⟩)
+        obtain ⟨he, hfree, _⟩ := S.eff.closed S.small S.strong (S.estimateHypotheses hB hr hz)
+          ht.le (.inr ⟨hf, hf'⟩)
         exact ⟨neg_one_lt_zero, hfree, he.spin, he.asd.trans S.tiny.2⟩)
     rw [← eq_true (show (-1 : ℝ) ≤ 0 from neg_one_lt_zero.le)]
     exact hi.isolatedLocus (mem_univ (0 : ℝ))
   lower B hB hr hg ht z hz h := by
-    have he := S.eff.closed S.small S.strong (S.estimateHypotheses hB hr ⟨hz, h⟩) ht.le (.inr ⟨hf, hf'⟩)
+    have he := S.eff.closed S.small S.strong (S.estimateHypotheses hB hr ⟨hz,
+      h⟩) ht.le (.inr ⟨hf, hf'⟩)
     exact ht.ne (he.2.2.1 hg)
   coercive := by
     have hA := S.eff.A_one
-    refine ⟨HybridGeometry.controlConstant A C, HybridGeometry.one_le_controlConstant .., fun x => ?_⟩
+    refine ⟨HybridGeometry.controlConstant A C, HybridGeometry.one_le_controlConstant ..,
+      fun x => ?_⟩
     exact (S.associatedEquation.control S.p S.base S.bound hA (hA.trans S.eff.A_le) x).quartic
 
 end SmallEnergyHypotheses
@@ -225,7 +233,8 @@ variable {A C L η R : ℝ} {o : Orientation X} {P : Bundle X SO4} {b : ℝ → 
 private theorem path_isolatedLocusOn
     (S : ∀ s, SmallEnergyHypotheses A C L η R o P (b s) (q s) (ε s) (t s) e)
     (hb : HybridGeometry.RegularFamily o b) (hq : Equation.RegularFamily P q) (hc : Continuous ε)
-    {B : Bundle X SpinGaugeGroup} (hB : B.Regular ⊤) (hr : B.rotationBundle = P) (ht : charge o B.adjointGaugeBundle = target) :
+    {B : Bundle X SpinGaugeGroup} (hB : B.Regular ⊤) (hr : B.rotationBundle = P) (ht
+      : charge o B.adjointGaugeBundle = target) :
     IsolatedFamily q univ B univ (fun s z ↦ regularOrbitIntegral (b s) (q s) z - ε s ≤ 0) := by
   subst P
   refine isolatedLocusOn_of_clamped (L := L) hB hq
@@ -233,8 +242,10 @@ private theorem path_isolatedLocusOn
   · intro U s s' z z' hs hz
     let sbar : FilterLimit U.toFilter → ℝ := FilterLimit.extend s s'
     let zbar : FilterLimit U.toFilter → Configuration X := FilterLimit.extend z z'
-    have cont : ContinuousAt (fun i ↦ regularOrbitIntegral (b (sbar i)) (q (sbar i)) (zbar i)) .limitPoint := by
-      apply Energy.continuousAt_regularOrbitIntegral hb hq (fun s ↦ (S s).associatedEquation.orient) (fun s ↦ (S s).associatedEquation.metric)
+    have cont : ContinuousAt (fun i ↦ regularOrbitIntegral (b (sbar i)) (q (sbar i)) (zbar i))
+      .limitPoint := by
+      apply Energy.continuousAt_regularOrbitIntegral hb hq (fun s ↦
+        (S s).associatedEquation.orient) (fun s ↦ (S s).associatedEquation.metric)
         hB (FilterLimit.continuous_extend.mpr hs)
       intro x
       exact ((hz.of_le (show 0 ≤ _ from le_top)).smoothConfigAt isOpen_univ (mem_univ x)).v
@@ -243,7 +254,8 @@ private theorem path_isolatedLocusOn
     rw [Energy.regularOrbitIntegral_act _ _ _ hg.rotationBundle]
     exact hw
   · intro s z hz hw
-    obtain ⟨he, hfree, _⟩ := (S s).eff.closed (S s).small (S s).strong ((S s).estimateHypotheses hB rfl hz)
+    obtain ⟨he, hfree, _⟩ := (S s).eff.closed (S s).small (S s).strong ((S s).estimateHypotheses
+      hB rfl hz)
       ht.le (.inl (sub_nonpos.mp hw))
     exact ⟨sub_neg.mpr (he.clamp.trans_lt (half_lt_self (S s).tiny.1)), hfree, he.spin,
       he.asd.trans (S s).tiny.2⟩
@@ -281,14 +293,16 @@ public theorem effective_aux : HasClosedEstimates := by
     · intro s B C hB hBr hC hCr g hg z hz hw
       rw [Energy.regularOrbitIntegral_act _ _ _ hg.rotationBundle]
       exact hw
-    · refine InitialSolution.exists_canonical_solution ho hP (S 0).base heff.A_one heff.A_le (hbnd 0) hx.σ hx.vol (hsy 0)
+    · refine InitialSolution.exists_canonical_solution ho hP (S 0).base heff.A_one heff.A_le
+      (hbnd 0) hx.σ hx.vol (hsy 0)
         hj hr (hfr 0) hbirth ?_
       intro B hB hrot hcharge z hz ez
       exact (S 0).guard_iff_exact hx hB hrot hcharge ⟨hz, ez⟩
     · intro B hB hrot hcharge v hv s _ z hz hw
       have hready := (S s).estimateHypotheses hB hrot hz
       have he := (heff.closed (hsmall s) (hstrong s) hready hcharge.le (.inl (sub_nonpos.mp hw))).1
-      have hε' : ε s ≤ Real.exp (-R) := (htiny s).2.trans (Real.exp_le_exp.mpr (by linarith only [hR]))
+      have hε' : ε s ≤ Real.exp (-R) := (htiny s).2.trans (Real.exp_le_exp.mpr (by linarith only
+        [hR]))
       refine hhol (X := X) hj hj_inj hv hready he hε' (ht s) ?_
       rw [hfr]
       exact hpocket s
@@ -300,11 +314,10 @@ public theorem effective_aux : HasClosedEstimates := by
 end Yamabe.Localization.Closed
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
-set_option autoImplicit false
 
 namespace Yamabe.Localization.Closed
 
@@ -314,4 +327,4 @@ public theorem effective : HasClosedEstimates :=
 
 end Yamabe.Localization.Closed
 
-end OAI
+end ExoticFourSphere

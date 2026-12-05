@@ -11,14 +11,14 @@ import Mathlib.Analysis.Normed.Group.Quotient
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 import Mathlib.Analysis.Calculus.FDeriv.Add
 
-namespace OAI
-
-public section
-
 /-!
 Smoothing device: a dense linear space is met frequently whenever the derivative
 is lower semi-Fredholm. We add smooth cokernel columns and exploit the submersion theorem.
 -/
+
+namespace ExoticFourSphere
+
+public section
 
 open Filter Topology
 
@@ -39,7 +39,7 @@ theorem exists_columns (S U : Submodule ℝ F) (hS : Dense (S : Set F))
   have : IsClosed (U : Set F) := hc
   have hA : A.range = ⊤ := by
     have h : IsClosed (q ⁻¹' (A.range : Set _)) :=
-      A.range.closed_of_finiteDimensional.preimage q.continuous
+      A.range.isClosed_of_finiteDimensional.preimage q.continuous
     rw [LinearMap.range_eq_top]
     intro z
     obtain ⟨y, hy⟩ := U.mkQ_surjective z
@@ -47,10 +47,8 @@ theorem exists_columns (S U : Submodule ℝ F) (hS : Dense (S : Set F))
     rw [← hy]
     refine closure_minimal ?_ h (hS y)
     exact fun a ha ↦ ⟨⟨a, ha⟩, rfl⟩
-
   obtain ⟨b, hb⟩ := A.exists_rightInverse_of_surjective hA
   let R := (S.subtype.comp b).toContinuousLinearMap
-
   refine ⟨R.range, ?_, by infer_instance, ?_⟩
   · rintro _ ⟨z, rfl⟩
     exact (b z).property
@@ -142,7 +140,6 @@ theorem parametric_columns
       (l.hasStrictFDerivAt.prodMk
         (HasStrictFDerivAt.add (hd.comp x' (ContinuousLinearMap.fst ℝ (P × E) K).hasStrictFDerivAt)
         (K.subtypeL.comp (ContinuousLinearMap.snd ℝ (P × E) K)).hasStrictFDerivAt)) ?_
-
     rw [LinearMap.range_eq_top]
     rintro ⟨q, y⟩
     obtain ⟨k, z, hz⟩ := hs (y - tupleHomotopy (q, 0))
@@ -188,7 +185,6 @@ theorem fredholm_estimate (L : E →L[ℝ] F)
   obtain ⟨y, hy, hy'⟩ := ha (L.rangeRestrict x)
   change ‖y‖ ≤ A * ‖L x‖ at hy'
   have hLy : L y = L x := congrArg Subtype.val hy
-
   calc
     ‖x‖ ≤ ‖x - y‖ + ‖y‖ := norm_le_norm_sub_add _ _
     _ ≤ B * ‖w (x - y)‖ + A * ‖L x‖ :=
@@ -221,7 +217,6 @@ theorem converge_strong (L : E →L[ℝ] F)
       (hweak.sub (tendsto_const_nhds (x := w x₀))).norm).const_mul (2 * C))
   suffices h : Tendsto (fun i => x i - x₀) l (𝓝 0) by
     simpa using (h.add (tendsto_const_nhds (x := x₀)))
-
   refine squeeze_zero_norm' ?_ hbound
   have hsmall : Tendsto (fun i => C * ‖L - M i‖) l (𝓝 0) := by
     simpa using (((tendsto_const_nhds (x := L)).sub hM).norm.const_mul C)
@@ -264,4 +259,4 @@ end Yamabe.Gauge.Regularity
 
 end
 
-end OAI
+end ExoticFourSphere

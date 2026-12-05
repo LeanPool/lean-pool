@@ -7,11 +7,11 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Boundary.JetCylinder
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusCharts
 
-namespace OAI
-
 /-!
 # Product directional derivatives for torus collars
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Boundary
 
@@ -35,4 +35,4 @@ end
 
 end Yamabe.Boundary
 
-end OAI
+end ExoticFourSphere

@@ -14,18 +14,19 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Leibniz
 import Mathlib.Analysis.Calculus.FDeriv.ContinuousAlternatingMap
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 
-namespace OAI
-
 /-!
 # Covariant tensor derivative of a bundle-valued form
 
-* `VectorConnection.alt_apply` and `Bundle.covariantDerivativeWithin_alternatingTensors_apply`: Leibniz rule for evaluation.
+* `VectorConnection.alt_apply` and `Bundle.covariantDerivativeWithin_alternatingTensors_apply`:
+Leibniz rule for evaluation.
 * `Bundle.covariantDerivativeWithin_alternatingTensors_contract`: contraction.
 * `Bundle.covariantExteriorWithin_eq_alternatize`: covariant exterior derivative via alternation,
   using any torsion-free tangent connection.
 
 No completeness assumptions needed.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -70,7 +71,8 @@ lemma alt_apply' (x : X) (z : E) (a : Alternating U V p) :
   rfl
 
 lemma alt_apply (x : X) (z : E) (a : Alternating U V p) (v : Fin p → U) :
-    VectorConnection.alt A B p x z a v = B x z (a v) - ∑ i, a (Function.update v i (A x z (v i))) := by
+    VectorConnection.alt A B p x z a v = B x z (a v) - ∑ i, a (Function.update v i (A x z (v
+      i))) := by
   rw [alt_apply', ContinuousAlternatingMap.sub_apply, Alternating.map_apply,
       ContinuousAlternatingMap.fderivCompContinuousLinearMap_apply]
   refine congrArg (_ - ·) (Finset.sum_congr rfl fun i _ => congrArg a (funext fun j => ?_))
@@ -87,7 +89,8 @@ lemma alt_of0 (x : X) (z : E) (a : V) :
 lemma alt_of1 (x : X) (z : E) (a : U →L[ℝ] V) :
     VectorConnection.alt A B 1 x z (Alternating.of1 a) = Alternating.of1 (A.hom B x z a) := by
   ext v
-  rw [alt_apply, Fin.sum_univ_one, Alternating.of1_apply, Alternating.of1_apply, Function.update_self]
+  rw [alt_apply, Fin.sum_univ_one, Alternating.of1_apply, Alternating.of1_apply,
+    Function.update_self]
   rfl
 
 end VectorConnection
@@ -102,7 +105,8 @@ lemma covariantExteriorWithin_eq_alternatize (P : VectorBundle X V) (K : VectorC
     (A : VectorConnection X V)
     (α : Form X V p) (s : Set X) (x : X) (h : ∀ v w, K x v w = K x w v) :
     P.covariantExteriorWithin A α s x =
-      alternatizeUncurryFin ((P.forms p).covariantDerivativeWithin (VectorConnection.alt K A p) α s x) := by
+      alternatizeUncurryFin ((P.forms p).covariantDerivativeWithin (VectorConnection.alt K A p)
+        α s x) := by
   have hop : (VectorConnection.alt K A p x).flip (α x) =
       (Alternating.mapL (E := E) (U := V) (V := V) (n := p)).flip (α x) ∘L A x -
       (α x).fderivCompContinuousLinearMap (ContinuousLinearMap.id ℝ E) ∘L K x :=
@@ -122,7 +126,8 @@ private lemma covariantDerivativeWithin_alternatingTensors_post
     (h : ∀ y u, (Q.frame x y).symm (e u) = e ((P.frame x y).symm u))
     (h' : ∀ z u, B x z (e u) = e (A x z u))
     (a : X → U) (z : E) :
-    Q.covariantDerivativeWithin B (fun y => e (a y)) s x z = e (P.covariantDerivativeWithin A a s x z) := by
+    Q.covariantDerivativeWithin B (fun y => e (a y)) s x z = e (P.covariantDerivativeWithin A a
+      s x z) := by
   simp only [covariantDerivativeWithin, add_apply, ContinuousLinearMap.flip_apply,
     h, h', map_add]
   refine congrArg (· + _) ?_
@@ -130,33 +135,45 @@ private lemma covariantDerivativeWithin_alternatingTensors_post
     (f := fun v => (P.frame x (inverseCoord x v)).symm (a (inverseCoord x v))) (hs x hx)) z
 
 lemma covariantDerivativeWithin_alternatingTensors_of0 (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
-    (P : VectorBundle X U) (Q : VectorBundle X V) (A : VectorConnection X U) (B : VectorConnection X V)
+    (P : VectorBundle X U) (Q : VectorBundle X V) (A : VectorConnection X U) (B
+      : VectorConnection X V)
     (a : X → V) (z : E) :
-    (P.alternatingTensors Q 0).covariantDerivativeWithin (VectorConnection.alt A B 0) (fun y => Alternating.of0 (a y)) s x z =
+    (P.alternatingTensors Q 0).covariantDerivativeWithin (VectorConnection.alt A B 0) (fun y =>
+      Alternating.of0 (a y)) s x z =
       Alternating.of0 (Q.covariantDerivativeWithin B a s x z) :=
-  covariantDerivativeWithin_alternatingTensors_post hx hs Alternating.equiv0 (fun _ _ => rfl) (A.alt_of0 B x) a z
+  covariantDerivativeWithin_alternatingTensors_post hx hs Alternating.equiv0 (fun _ _ =>
+    rfl) (A.alt_of0 B x) a z
 
 lemma covariantDerivativeWithin_alternatingTensors_to0 (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
-    (P : VectorBundle X U) (Q : VectorBundle X V) (A : VectorConnection X U) (B : VectorConnection X V)
+    (P : VectorBundle X U) (Q : VectorBundle X V) (A : VectorConnection X U) (B
+      : VectorConnection X V)
     (a : X → Alternating U V 0) (z : E) :
     Q.covariantDerivativeWithin B (fun y => Alternating.to0 (a y)) s x z =
-      Alternating.to0 ((P.alternatingTensors Q 0).covariantDerivativeWithin (VectorConnection.alt A B 0) a s x z) := by
-  rw [← Alternating.to0_of0 (E := U) (Q.covariantDerivativeWithin B _ s x z), ← covariantDerivativeWithin_alternatingTensors_of0 hx hs P Q A B]
+      Alternating.to0 ((P.alternatingTensors Q 0).covariantDerivativeWithin
+        (VectorConnection.alt A B 0) a s x z) := by
+  rw [← Alternating.to0_of0 (E := U) (Q.covariantDerivativeWithin B _ s x z),
+    ← covariantDerivativeWithin_alternatingTensors_of0 hx hs P Q A B]
   simp only [Alternating.of0_to0]
 
 lemma covariantDerivativeWithin_alternatingTensors_of1 (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
-    (P : VectorBundle X U) (Q : VectorBundle X V) (A : VectorConnection X U) (B : VectorConnection X V)
+    (P : VectorBundle X U) (Q : VectorBundle X V) (A : VectorConnection X U) (B
+      : VectorConnection X V)
     (a : X → U →L[ℝ] V) (z : E) :
-    (P.alternatingTensors Q 1).covariantDerivativeWithin (VectorConnection.alt A B 1) (fun y => Alternating.of1 (a y)) s x z =
+    (P.alternatingTensors Q 1).covariantDerivativeWithin (VectorConnection.alt A B 1) (fun y =>
+      Alternating.of1 (a y)) s x z =
       Alternating.of1 ((P.hom Q).covariantDerivativeWithin (A.hom B) a s x z) :=
-  covariantDerivativeWithin_alternatingTensors_post hx hs Alternating.equiv1 (fun _ _ => rfl) (A.alt_of1 B x) a z
+  covariantDerivativeWithin_alternatingTensors_post hx hs Alternating.equiv1 (fun _ _ =>
+    rfl) (A.alt_of1 B x) a z
 
 lemma covariantDerivativeWithin_alternatingTensors_to1 (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
-    (P : VectorBundle X U) (Q : VectorBundle X V) (A : VectorConnection X U) (B : VectorConnection X V)
+    (P : VectorBundle X U) (Q : VectorBundle X V) (A : VectorConnection X U) (B
+      : VectorConnection X V)
     (a : X → Alternating U V 1) (z : E) :
     (P.hom Q).covariantDerivativeWithin (A.hom B) (fun y => Alternating.to1 (a y)) s x z =
-      Alternating.to1 ((P.alternatingTensors Q 1).covariantDerivativeWithin (VectorConnection.alt A B 1) a s x z) := by
-  rw [← Alternating.to1_of1 (E := U) ((P.hom Q).covariantDerivativeWithin (A.hom B) _ s x z), ← covariantDerivativeWithin_alternatingTensors_of1 hx hs P Q A B]
+      Alternating.to1 ((P.alternatingTensors Q 1).covariantDerivativeWithin
+        (VectorConnection.alt A B 1) a s x z) := by
+  rw [← Alternating.to1_of1 (E := U) ((P.hom Q).covariantDerivativeWithin (A.hom B) _ s x z),
+    ← covariantDerivativeWithin_alternatingTensors_of1 hx hs P Q A B]
   simp only [Alternating.of1_to1]
 
 variable [RegularModel X 1]
@@ -178,11 +195,14 @@ private lemma diff_alternatingTensors_apply (hx : x ∈ s) (hs : UniqueDiffOnLea
 lemma covariantDerivativeWithin_alternatingTensors_apply (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hP : P.frame x x = 1) (hQ : Q.frame x x = 1)
     {a : X → Alternating U V p} {v : X → Fin p → U}
-    (ha : (P.alternatingTensors Q p).SmoothSectionWithin 1 a s x) (hv : ∀ i, P.SmoothSectionWithin 1 (fun y => v y i) s x)
+    (ha : (P.alternatingTensors Q p).SmoothSectionWithin 1 a s x) (hv : ∀ i,
+      P.SmoothSectionWithin 1 (fun y => v y i) s x)
     (A : VectorConnection X U) (B : VectorConnection X V) (z : E) :
     Q.covariantDerivativeWithin B (fun y => a y (v y)) s x z =
-      (P.alternatingTensors Q p).covariantDerivativeWithin (VectorConnection.alt A B p) a s x z (v x) +
-      ∑ i, a x (Function.update (v x) i (P.covariantDerivativeWithin A (fun y => v y i) s x z)) := by
+      (P.alternatingTensors Q p).covariantDerivativeWithin (VectorConnection.alt A B p) a s x z
+        (v x) +
+      ∑ i, a x (Function.update (v x) i (P.covariantDerivativeWithin A (fun y => v y i) s x z))
+        := by
   let a₀ y := ((P.alternatingTensors Q p).frame x y).symm (a y)
   let v₀ y i := (P.frame x y).symm (v y i)
   have e : (fun y => (Q.frame x y).symm (a y (v y))) = fun y => a₀ y (v₀ y) := by
@@ -207,7 +227,8 @@ lemma covariantDerivativeWithin_alternatingTensors_eq_of_apply (hx : x ∈ s)
     (h : ∀ v : X → Fin p → U, (∀ i, P.SmoothSectionWithin 1 (fun y => v y i) s x) →
       Q.covariantDerivativeWithin B (fun y => a y (v y)) s x z = L (v x) +
       ∑ i, a x (Function.update (v x) i (P.covariantDerivativeWithin A (fun y => v y i) s x z))) :
-    (P.alternatingTensors Q p).covariantDerivativeWithin (VectorConnection.alt A B p) a s x z = L := by
+    (P.alternatingTensors Q p).covariantDerivativeWithin (VectorConnection.alt A B p) a s x z
+      = L := by
   ext u
   let v y i := P.frame x y (u i)
   have hv i : P.SmoothSectionWithin 1 (fun y => v y i) s x := by
@@ -216,17 +237,22 @@ lemma covariantDerivativeWithin_alternatingTensors_eq_of_apply (hx : x ∈ s)
     exact smoothWithin_const
   have ev : v x = u := by funext i; unfold v; rw [hP]; rfl
   rw [← ev]
-  exact add_right_cancel ((covariantDerivativeWithin_alternatingTensors_apply hx hs hP hQ (v := v) ha hv A B z).symm.trans (h v hv))
+  exact add_right_cancel ((covariantDerivativeWithin_alternatingTensors_apply hx hs hP hQ (v :=
+    v) ha hv A B z).symm.trans (h v hv))
 
 lemma covariantDerivativeWithin_alternatingTensors_contract (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hP : P.frame x x = 1) (hQ : Q.frame x x = 1)
     {a : X → Alternating U V (p+1)} {v : X → U}
-    (hv : P.SmoothSectionWithin 1 v s x) (ha : (P.alternatingTensors Q (p+1)).SmoothSectionWithin 1 a s x)
+    (hv : P.SmoothSectionWithin 1 v s x) (ha : (P.alternatingTensors Q
+      (p+1)).SmoothSectionWithin 1 a s x)
     (A : VectorConnection X U) (B : VectorConnection X V) (z : E) :
-    (P.alternatingTensors Q p).covariantDerivativeWithin (VectorConnection.alt A B p) (fun y => Alternating.contract (v y) (a y)) s x z =
+    (P.alternatingTensors Q p).covariantDerivativeWithin (VectorConnection.alt A B p) (fun y =>
+      Alternating.contract (v y) (a y)) s x z =
       Alternating.contract (P.covariantDerivativeWithin A v s x z) (a x) +
-      Alternating.contract (v x) ((P.alternatingTensors Q (p+1)).covariantDerivativeWithin (VectorConnection.alt A B (p+1)) a s x z) := by
-  refine covariantDerivativeWithin_alternatingTensors_eq_of_apply hx hs hP hQ (hv.alternatingTensors_contract ha) fun w hw => ?_
+      Alternating.contract (v x) ((P.alternatingTensors Q (p+1)).covariantDerivativeWithin
+        (VectorConnection.alt A B (p+1)) a s x z) := by
+  refine covariantDerivativeWithin_alternatingTensors_eq_of_apply hx hs hP hQ
+    (hv.alternatingTensors_contract ha) fun w hw => ?_
   have hw' i : P.SmoothSectionWithin 1 (fun y => (Fin.cons (v y) (w y) : Fin (p+1) → U) i) s x := by
     cases i using Fin.cases
     · exact hv
@@ -244,4 +270,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

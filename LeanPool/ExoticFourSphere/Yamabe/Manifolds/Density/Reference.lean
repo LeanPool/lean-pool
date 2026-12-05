@@ -10,9 +10,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Riemannian
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Exists
 
-namespace OAI
-
 /-! A continuous positive reference density and its volume. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -76,7 +76,8 @@ variable (X)
 omit [MeasurableSpace X] [BorelSpace X] in
 lemma ref_goodPosOn (n : ℕ) : (referenceDensity X n).RegularPositiveOn univ := by
   obtain ⟨g,hg⟩ := Riemannian.exists_smoothMetric_zero X
-  have hd := Riemannian.SmoothMetricOn.density_goodPosOn (show g.SmoothMetricOn 0 univ from fun x _ => hg x) n
+  have hd := Riemannian.SmoothMetricOn.density_goodPosOn (show g.SmoothMetricOn 0 univ from fun
+    x _ => hg x) n
   have he := (selectDen X n).property ⟨_, hd.toRegularOn, hd.positiveOn⟩
   exact ⟨he.1, he.2⟩
 
@@ -111,4 +112,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

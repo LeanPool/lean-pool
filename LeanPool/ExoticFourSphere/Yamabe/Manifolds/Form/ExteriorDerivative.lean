@@ -9,18 +9,20 @@ public import Mathlib.Analysis.Normed.Module.Alternating.Uncurry.Fin
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangent
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Alternating.Frame
 
-namespace OAI
-
 /-!
 # Exterior derivative
 
-`exteriorDerivativeWithin α s` is the exterior derivative within `s` of an ordinary (trivial coefficients)
+`exteriorDerivativeWithin α s` is the exterior derivative within `s` of an ordinary (trivial
+coefficients)
 differential form on a Space with Model. `dr α` takes `s = univ`.
 
 Smoothness of a raw differential form `α : Form X V p` valued in a vector bundle `Q`
-is expressed by the VectorBundle predicates `(Q.forms p).SmoothSectionWithin` etc. For trivial coefficients,
+is expressed by the VectorBundle predicates `(Q.forms p).SmoothSectionWithin` etc. For trivial
+coefficients,
 one may put `Q := 1`.
 -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -62,8 +64,10 @@ abbrev pullForm (f : X → Y) := pullFormWithin (V := V) (p := p) f Set.univ
 standard coordinate frame at the given point. -/
 def exteriorDerivativeWithin (α : Form X V p) (s : Set X) : Form X V (p + 1) :=
   fun x => .alternatizeUncurryFin
-    (diffWithin (fun y => Alternating.pull ((tangentBundle X).frame x y).toContinuousLinearMap (α y)) s x)
+    (diffWithin (fun y => Alternating.pull ((tangentBundle X).frame x y).toContinuousLinearMap
+      (α y)) s x)
 
+/-- Abbreviation for `exteriorDerivativeWithin α Set.univ`. -/
 abbrev exteriorDerivative (α : Form X V p) := exteriorDerivativeWithin α Set.univ
 
 end Yamabe.Manifolds
@@ -72,4 +76,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

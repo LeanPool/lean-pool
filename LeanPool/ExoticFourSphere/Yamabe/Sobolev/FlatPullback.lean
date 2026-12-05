@@ -14,8 +14,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Sobolev.HartleyPartialDerivatives
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
-namespace OAI
-
 /-!
 # Local pullback at fixed submersions
 
@@ -30,6 +28,8 @@ related cutoffs). It suffices to verify this recursion on smooth inputs,
 where we have classical derivatives. Finally pass from smooth modes to
 all modes by summation.
 -/
+
+namespace ExoticFourSphere
 
 open Filter Set MeasureTheory Topology Yamabe.Manifolds
 open scoped ContDiff Real
@@ -143,8 +143,9 @@ omit [DecidableEq κ] in
 private lemma smooth_weight
     (hF : ContDiff ℝ (j + 1) (F ∘ torusQuotient)) (hχ : ContDiff ℝ (j + 1) (χ ∘ torusQuotient))
     (i : ι) (k : κ) :
-    ContDiff ℝ j (weight F χ i k ∘ torusQuotient) :=
-  (hχ.of_le (by simp)).mul ((contDiff_apply ℝ ℝ k).comp (smooth_pd hF i))
+    ContDiff ℝ j (weight F χ i k ∘ torusQuotient) := by
+  have hpd := (contDiff_apply ℝ ℝ k).comp (smooth_pd hF i)
+  exact (hχ.of_le (by simp)).mul hpd
 
 omit [DecidableEq κ] [Fintype ι] in
 private lemma tsupport_weight (i : ι) (k : κ) :
@@ -392,4 +393,4 @@ public theorem Modes.exists_pull {ι κ : Type*} [Fintype ι] [Fintype κ]
 end
 end Yamabe.Sobolev
 
-end OAI
+end ExoticFourSphere

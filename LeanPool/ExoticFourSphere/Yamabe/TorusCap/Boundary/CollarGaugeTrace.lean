@@ -11,9 +11,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Domain
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.CollarGaugeOutputJets
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.LinearMaps
 
-namespace OAI
+/-!
+# Boundary: Collar Gauge Trace
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public section
 
 noncomputable section
@@ -21,7 +24,7 @@ namespace Yamabe.TorusCap.Boundary.Collar
 open RestrictionCalculus
 open Yamabe.Manifolds Yamabe.Monopole
 
-open Gauge Sobolev OAI.Yamabe.Boundary
+open Gauge Sobolev ExoticFourSphere.Yamabe.Boundary
 
 venues X EX
 include EX
@@ -90,7 +93,8 @@ theorem gaugeJets_coef (hi : i < m) (x : SobolevGaugeGroup B.bundle m) :
   gaugeJets_spec ht hB hi x
 
 theorem gaugeJets_eval_zero (x : SobolevGaugeGroup B.bundle m) :
-    (gaugeJets t B m 0 x).eval = (fun y => (SpinGaugeGroup.pos (gaugePointwiseTrace t B x y) : Spinor →L[ℝ] Spinor)) :=
+    (gaugeJets t B m 0 x).eval = (fun y => (SpinGaugeGroup.pos (gaugePointwiseTrace t B x y)
+      : Spinor →L[ℝ] Spinor)) :=
   eval_of_coef (regGerm_cutMatrix ht hB x) (gaugeJets_coef ht hB level_pos x)
 
 theorem smooth_gaugeJets (hi : i < m) : Smooth ⊤ (gaugeJets t B m i) := by
@@ -103,4 +107,4 @@ end Yamabe.TorusCap.Boundary.Collar
 
 end
 end
-end OAI
+end ExoticFourSphere

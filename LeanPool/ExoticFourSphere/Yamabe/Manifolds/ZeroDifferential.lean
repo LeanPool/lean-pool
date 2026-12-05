@@ -8,8 +8,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothPaths
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Constancy
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 
-namespace OAI
-
 /-!
 # Maps with zero differential
 
@@ -18,6 +16,8 @@ is constant on any connected open domain.
 
 On arbitrary domains we only claim constancy along smooth paths.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -49,7 +49,8 @@ theorem SmoothOn.is_const_of_diffWithin_eq_zero [HasBoundaryCharts X 1]
     (hf : SmoothOn 1 f s) (hs : IsOpen s) (hc : IsPreconnected s)
     (hd : ∀ x ∈ s, diffWithin f s x = 0)
     {x y : X} (hx : x ∈ s) (hy : y ∈ s) : f x = f y := by
-  obtain ⟨γ, hγ, rfl, rfl, hm⟩ := exists_smooth_path_in 1 hs hc (fun _ _ => HasBoundaryCharts.chart _) hx hy
+  obtain ⟨γ, hγ, rfl, rfl, hm⟩ := exists_smooth_path_in 1 hs hc (fun _ _ =>
+    HasBoundaryCharts.chart _) hx hy
   exact hf.eq_of_path_of_diffWithin_eq_zero hd hγ hm
 
 theorem Smooth.is_const_of_diff_eq_zero [HasBoundaryCharts X 1] [PreconnectedSpace X]
@@ -62,4 +63,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

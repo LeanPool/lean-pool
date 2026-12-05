@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorGauge
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleLinearEquiv
 import Mathlib.GroupTheory.NoncommCoprod
 
-namespace OAI
-
 /-!
 # Combined chiral representations
 
@@ -18,6 +16,8 @@ Tensor-like action on the coefficient space `Spinor`, combining quaternionic
 spin action with gauge action. It descends through `SpinGaugeGroup` because each
 central element in the kernel pair acts by minus one.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -81,7 +81,8 @@ theorem inner_pos (k : SpinGaugeGroup) (v w : Spinor) :
     ⟪pos k v, pos k w⟫_ℝ = ⟪v, w⟫_ℝ :=
   (LinearMap.norm_map_iff_inner_map_map (𝕜 := ℝ) (pos k)).mp (norm_pos k) v w
 
-theorem tri_pos (k : SpinGaugeGroup) (v : Spinor) : Spinor.tri (pos k v) = pos k (Spinor.tri v) := by
+theorem tri_pos (k : SpinGaugeGroup) (v : Spinor) : Spinor.tri (pos k v) = pos k (Spinor.tri v)
+  := by
   obtain ⟨x, rfl⟩ := proj_surjective k
   rw [pos_proj_apply, pos_proj_apply, ← Spinor.spin_tri, ← Spinor.gauge_tri]
 
@@ -122,7 +123,8 @@ theorem inner_neg (k : SpinGaugeGroup) (v w : Spinor) :
     ⟪neg k v, neg k w⟫_ℝ = ⟪v, w⟫_ℝ :=
   (LinearMap.norm_map_iff_inner_map_map (𝕜 := ℝ) (neg k)).mp (norm_neg k) v w
 
-theorem tri_neg (k : SpinGaugeGroup) (v : Spinor) : Spinor.tri (neg k v) = neg k (Spinor.tri v) := by
+theorem tri_neg (k : SpinGaugeGroup) (v : Spinor) : Spinor.tri (neg k v) = neg k (Spinor.tri v)
+  := by
   obtain ⟨x, rfl⟩ := proj_surjective k
   rw [neg_proj_apply, neg_proj_apply, ← Spinor.spin_tri, ← Spinor.gauge_tri]
 
@@ -137,4 +139,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

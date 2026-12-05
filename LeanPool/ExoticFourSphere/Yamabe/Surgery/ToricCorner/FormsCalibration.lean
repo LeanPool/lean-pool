@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.ToricCorner.FormsFrame
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CalibrationData
 
-namespace OAI
-
 /-!
 Raw signed calibration tensor over momentum-angle coordinates.
 
@@ -20,6 +18,8 @@ Then `defectVec` absorbs the connection into the scalar,
 and non-closedness of ζ is measured just by `curlVec`.
 -/
 
+namespace ExoticFourSphere
+
 @[expose] public section
 
 noncomputable section
@@ -28,6 +28,7 @@ namespace Yamabe.Surgery.ToricCorner
 
 open Manifolds
 
+/-- Pform defined by `p 0 • dp₀ + p 1 • dp₁`. -/
 def pform (p : Vec) : Alternating CornerTangent ℝ 1 := p 0 • dp₀ + p 1 • dp₁
 
 def MetricCoefficients.z0 (d : MetricCoefficients) : Alternating CornerTangent ℂ 1 :=
@@ -35,10 +36,17 @@ def MetricCoefficients.z0 (d : MetricCoefficients) : Alternating CornerTangent �
 def MetricCoefficients.z1 (d : MetricCoefficients) : Alternating CornerTangent ℂ 1 :=
     complexPair (pform (d.1 1)) dt₁
 
-def MetricCoefficients.curlPiece (d : MetricCoefficients) (b : Vec) : Alternating CornerTangent ℂ 3 :=
+/--
+Curl piece defined by
+`(Real.sqrt d.matrix.det)⁻¹ • ((dp₀ ⋏ᵣ dp₁) ⋏ᵣ (b 0 • d.z1 - b 1 • d.z0))`.
+-/
+def MetricCoefficients.curlPiece (d : MetricCoefficients) (b : Vec)
+  : Alternating CornerTangent ℂ 3 :=
   (Real.sqrt d.matrix.det)⁻¹ • ((dp₀ ⋏ᵣ dp₁) ⋏ᵣ (b 0 • d.z1 - b 1 • d.z0))
 
-def MetricCoefficients.nPiece (d : MetricCoefficients) (a b : Vec) : Alternating CornerTangent ℂ 3 :=
+/-- N piece defined by `(pform a ⋏ᵣ (d.firstForm ⋏ᵢ d.secondForm)) + d.curlPiece b`. -/
+def MetricCoefficients.nPiece (d : MetricCoefficients) (a b : Vec)
+  : Alternating CornerTangent ℂ 3 :=
   (pform a ⋏ᵣ (d.firstForm ⋏ᵢ d.secondForm)) + d.curlPiece b
 
 def slopeVec (f : Vec → MetricCoefficients) : Vec → Vec :=
@@ -67,4 +75,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

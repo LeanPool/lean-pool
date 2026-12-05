@@ -14,15 +14,13 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionExistence
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.GaugeIsomorphisms
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.ConfigurationJoin
 
-namespace OAI
-
 /-!
 PT proof of stabilizer uniqueness. Joining to a connection on the
 combined bundle allows propagation of the gauge itself, not just
 its image in the adjoint bundle.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 namespace Yamabe.Manifolds.Bundle
 
@@ -41,7 +39,8 @@ public theorem gauge_eq_one_of_act (hB : B.Regular ⊤)
   obtain ⟨α, hα⟩ := hB.rotationBundle.exists_conn
   let A := joinConn α z.A
   have hB1 : B.Regular 1 := hB.of_le le_top
-  have hA : B.SmoothConnection 1 A := (smoothConnection_joinConn_iff hB1).mpr ⟨hα.of_le le_top, hz.A⟩
+  have hA : B.SmoothConnection 1 A := (smoothConnection_joinConn_iff hB1).mpr ⟨hα.of_le le_top,
+    hz.A⟩
   have he : B.gauge B g A = A := by
     refine (gauge_joinConn_fixed rfl hg α z.A).trans ?_
     change joinConn α (B.act B g z).A = A
@@ -55,9 +54,9 @@ public theorem gauge_eq_one_of_act (hB : B.Regular ⊤)
 
 end Yamabe.Manifolds.Bundle
 
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Gauge stabilizers
@@ -67,7 +66,6 @@ A configuration witnessing pointwise freeness of its spinor somewhere is
 therefore free.
 -/
 
-set_option autoImplicit false
 public section
 
 namespace Yamabe.Manifolds.Bundle
@@ -81,7 +79,8 @@ variable {B : Bundle X SpinGaugeGroup} {z : Configuration X} {g : X → SpinGaug
 omit [MeasurableSpace X] [BorelSpace X] in
 theorem gauge_eq_one_of_act_of_free (hB : B.Regular ⊤)
     (hz : B.SmoothConfig 1 z) (hg : B.Gauge B 1 g) (h : B.act B g z = z)
-    (hf : ∃ x, ∀ u : SpinGaugeGroup, SpinGaugeGroup.rot u = 1 → SpinGaugeGroup.pos u (z.v x) = z.v x → u = 1) :
+    (hf : ∃ x, ∀ u : SpinGaugeGroup, SpinGaugeGroup.rot u = 1 → SpinGaugeGroup.pos u (z.v x)
+      = z.v x → u = 1) :
     g = 1 := by
   obtain ⟨x, hx⟩ := hf
   have he := congrArg (fun c : Configuration X => c.v x) h
@@ -91,4 +90,4 @@ end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

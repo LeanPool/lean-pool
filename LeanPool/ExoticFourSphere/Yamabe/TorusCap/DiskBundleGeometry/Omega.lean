@@ -11,13 +11,12 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundleGeometry.TubeIdentiti
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SpaceFiniteDimensional
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
-namespace OAI
-
 /-!
 The proposed LC form is smooth globally (constant near the axis).
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public section
 noncomputable section
 namespace Yamabe.TorusCap.DiskBundleGeometry
@@ -53,7 +52,8 @@ lemma smooth_omega01 (p) : Smooth n (omega01 p) := by
       ((ht.div_const 2).smul (smoothAt_const (y := L)))
   · have hw' : radius w < 1/100 := (not_lt.mp hw).trans_lt (by norm_num)
     apply (smoothAt_const (y := omega01 p w)).congr_of_eventuallyEq
-    filter_upwards [tube_identities.continuous_rd.continuousAt.eventually (gt_mem_nhds hw')] with x hx
+    filter_upwards [tube_identities.continuous_rd.continuousAt.eventually (gt_mem_nhds hw')]
+      with x hx
     refine ContinuousLinearMap.ext fun v => ?_
     rw [coordinate_identities.omega01_small p _ hx, coordinate_identities.omega01_small p _ hw']
 
@@ -68,7 +68,8 @@ lemma alpha_tube {p z} (hz : z ∈ (tube p).domain) (v) :
   unfold markedPolar markedPolarTan
   have hr := (tube_r_mem hz).1
   rw [coordinate_identities.omega01_polar p
-    ((reverseRadius z).1, -(reverseRadius z).2 1, (reverseRadius z).2 0 + p.nat • (reverseRadius z).2 1, (reverseRadius z).2 2)
+    ((reverseRadius z).1, -(reverseRadius z).2 1, (reverseRadius z).2 0
+      + p.nat • (reverseRadius z).2 1, (reverseRadius z).2 2)
     (lt_trans (by norm_num) hr)]
   dsimp only
   rw [coordinate_identities.deriv_large p (lt_trans (by norm_num) hr)]
@@ -80,4 +81,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

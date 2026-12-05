@@ -11,8 +11,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Cohomology.LocalDuality
 import LeanPool.ExoticFourSphere.Yamabe.Cohomology.HomotopyInvariance
 import LeanPool.ExoticFourSphere.Yamabe.Cohomology.DualComplex
 
-namespace OAI
-
 /-!
 # Detection on compact carriers
 
@@ -26,6 +24,8 @@ subsets (i.e. factoring through restriction there). This shows that in the
 corresponding degree this complex has zero homology. Its local computation
 uses compact restrictions of local contractions.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Continuation.StratumInduction
@@ -93,7 +93,8 @@ private lemma cut_mem (h : Carried ℓ K) (hK : IsCompact K)
       intro x hx
       apply hu
       exact ⟨x.prop, (supp_embed f) ▸
-        (show inc K x ∈ supp (cochainComplex.embed f) from supp_pull (inc K) (cochainComplex.embed f) hx)⟩)
+        (show inc K x ∈ supp (cochainComplex.embed f) from supp_pull (inc K)
+          (cochainComplex.embed f) hx)⟩)
   refine ⟨_, (isClosed_closure (s := T)).isCompact.image (inc K).continuous,
     image_subset_iff.mpr hcl, ?_⟩
   intro a ha
@@ -130,7 +131,8 @@ private lemma sup_le (s : Set (Opens X)) : live (sSup s) ≤ ⨆ U ∈ s, live U
     let g := T.indicator f
     have eq : cut ℓ f = cut ℓ (f - g) + cut ℓ g := by
       ext a
-      change ℓ (cochainComplex.embed f * a) = ℓ (cochainComplex.embed _ * a) + ℓ (cochainComplex.embed _ * a)
+      change ℓ (cochainComplex.embed f * a) = ℓ (cochainComplex.embed _ * a)
+        + ℓ (cochainComplex.embed _ * a)
       rw [map_sub, sub_mul, map_sub, sub_add_cancel]
     rw [eq]
     refine Submodule.add_mem _ (hS _ ?_) (hT _ support_indicator_subset)
@@ -183,7 +185,8 @@ private lemma enlarge (U : Set X) (hK : IsCompact K) (hs : K ⊆ U)
 omit [MetrizableSpace X] in
 private lemma nul : ∀ K L : Set X, ∀ e : K ⊆ L, (ContinuousMap.inclusion e).Nullhomotopic →
   ∀ a, (cochainComplex L).d a = 0 → ∃ c : ℚ,
-    (cochainComplex K).cl (cochainComplex.pull (ContinuousMap.inclusion e) a) = c • (cochainComplex K).cl 1 := by
+    (cochainComplex K).cl (cochainComplex.pull (ContinuousMap.inclusion e) a)
+      = c • (cochainComplex K).cl 1 := by
   rintro K L e ⟨y,h⟩ a ha
   rw [← H.pull_cl _ ha, H.pull_homotopic h, H.pull_const,cochainComplex.cl_one]
   exact ⟨_, rfl⟩
@@ -199,10 +202,12 @@ private lemma fill (hK : IsCompact K) (hs : K ⊆ U)
   let p := (cochainComplex.pull (inc L)).toLinearMap
   suffices ℓ ∈ LinearMap.range ((p.comp (cochainComplex X).d).dualMap) by
     obtain ⟨g,hg⟩ := this
-    exact ⟨g.comp p, ⟨L,hL,hs,fun a ha => by change g (cochainComplex.pull _ _) = _; rw [ha,map_zero]⟩, hg⟩
+    exact ⟨g.comp p, ⟨L,hL,hs,fun a ha => by change g (cochainComplex.pull _ _)
+      = _; rw [ha,map_zero]⟩, hg⟩
   rw [LinearMap.range_dualMap_eq_dualAnnihilator_ker, Submodule.mem_dualAnnihilator]
   intro a ha
-  have ha' : (cochainComplex L).d (cochainComplex.pull (inc L) a) = 0 := by rw [cochainComplex.d_pull]; exact ha
+  have ha' : (cochainComplex L).d (cochainComplex.pull (inc L) a) = 0
+    := by rw [cochainComplex.d_pull]; exact ha
   obtain ⟨c,hc'⟩ := nul K L e hnull _ ha'
   rw [← map_smul, (cochainComplex K).cl_eq (by rw [cochainComplex.d_pull,ha',map_zero])
     (by rw [map_smul,cochainComplex.d_one,smul_zero])] at hc'
@@ -216,10 +221,12 @@ private lemma fill (hK : IsCompact K) (hs : K ⊆ U)
 private lemma graded : (spread X).Graded where
   d := by
     rintro U ℓ ⟨K,hK,hs,h⟩
-    exact ⟨K,hK,hs,fun a ha => h ((cochainComplex X).d a) (by rw [← cochainComplex.d_pull,ha,map_zero])⟩
+    exact ⟨K,hK,hs,fun a ha => h ((cochainComplex X).d a) (by rw [←
+      cochainComplex.d_pull,ha,map_zero])⟩
   p := by
     rintro n U ℓ ⟨K,hK,hs,h⟩
-    exact ⟨K,hK,hs,fun a ha => h ((cochainComplex X).p _ a) (by rw [← cochainComplex.p_pull,ha,map_zero])⟩
+    exact ⟨K,hK,hs,fun a ha => h ((cochainComplex X).p _ a) (by rw [←
+      cochainComplex.p_pull,ha,map_zero])⟩
 
 private lemma duality (hl : LocallyContractibleSpace X) :
     (spread X).Duality 0 LinearMap.id where
@@ -270,7 +277,8 @@ public theorem detect {X K : Type*} [TopologicalSpace X] [MetrizableSpace X]
     (hd : ∀ a, ℓ ((cochainComplex K).d a) = 0) :
     ∃ L : Set X, IsCompact L ∧ ∃ hf : ∀ k, f k ∈ L,
       ∀ a : cochainComplex L, (cochainComplex L).HasDegree n a → (cochainComplex L).d a = 0 →
-        ℓ (cochainComplex.pull (⟨fun k => ⟨f k, hf k⟩, f.continuous.subtype_mk _⟩ : C(K, L)) a) = 0 := by
+        ℓ (cochainComplex.pull (⟨fun k => ⟨f k, hf k⟩, f.continuous.subtype_mk _⟩ : C(K, L)) a)
+          = 0 := by
   -- Push and project to degree -n.
   let j : E X := ℓ.comp (cochainComplex.pull f).toLinearMap
   have hk := isCompact_range f.continuous
@@ -282,8 +290,10 @@ public theorem detect {X K : Type*} [TopologicalSpace X] [MetrizableSpace X]
     change ℓ (cochainComplex.pull f ((cochainComplex X).d a)) = 0
     rw [← cochainComplex.d_pull,hd]
   let v : E X := ((cochainComplex X).dual 0).p (-n) j
-  have vd : ((cochainComplex X).dual 0).d v = 0 := by unfold v; rw [((cochainComplex X).dual 0).d_project (-n) j,jd,map_zero]
-  have van (a) (hp : (cochainComplex X).HasDegree (0 - -n) a) (ha : (cochainComplex X).d a = 0) : v a = 0 := by
+  have vd : ((cochainComplex X).dual 0).d v = 0 := by unfold v; rw [((cochainComplex X).dual
+    0).d_project (-n) j,jd,map_zero]
+  have van (a) (hp : (cochainComplex X).HasDegree (0 - -n) a) (ha : (cochainComplex X).d a = 0)
+    : v a = 0 := by
     rw [show 0 - -n = n by omega] at hp
     obtain ⟨b,rfl⟩ := ((cochainComplex X).cl_zero ha).mp (h _ (hp.cl ha))
     exact LinearMap.congr_fun vd b
@@ -307,4 +317,4 @@ end Yamabe.Continuation.StratumInduction
 
 end
 
-end OAI
+end ExoticFourSphere

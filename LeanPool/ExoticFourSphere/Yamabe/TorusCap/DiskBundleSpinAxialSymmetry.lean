@@ -8,9 +8,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.TorusLift
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeQuotients
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusQuotient
 
-namespace OAI
+/-!
+# Torus Cap: Disk Bundle Spin Axial Symmetry
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 @[expose] public section
 noncomputable section
@@ -31,4 +34,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

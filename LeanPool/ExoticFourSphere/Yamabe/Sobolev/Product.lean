@@ -8,8 +8,6 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.WeightedModes
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.Eval
 
-namespace OAI
-
 /-!
 # Flat Sobolev products: estimate in coefficient space
 
@@ -18,6 +16,8 @@ convolutions with some indices sign-reversed. The resulting Hartley
 convolution operation `Modes.bilin` represents pointwise product with
 any bounded bilinear map (see `Product`).
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 open Filter Topology
@@ -34,7 +34,8 @@ variable {s t : ℝ}
 -- put all output derivatives on whichever input is larger.
 lemma frequencyWeight_conv {k m n : ι → ℤ}
     (h : ‖k‖ ≤ ‖m‖ + ‖n‖) (ht : 0 ≤ t) (hts : t ≤ s) :
-    frequencyWeight t k ≤ (2 : ℝ) ^ t * (frequencyWeight (-s) m + frequencyWeight (-s) n) * frequencyWeight s m * frequencyWeight t n := by
+    frequencyWeight t k ≤ (2 : ℝ) ^ t * (frequencyWeight (-s) m + frequencyWeight (-s) n)
+      * frequencyWeight s m * frequencyWeight t n := by
   have hm := frequencyWeight_pos s m
   have hn := frequencyWeight_pos t n
   have scale (i : ι → ℤ) (hi : ‖k‖ ≤ 2 * ‖i‖) :
@@ -45,7 +46,8 @@ lemma frequencyWeight_conv {k m n : ι → ℤ}
   · calc
       _ ≤ _ := scale n (by linarith)
       _ = (2:ℝ) ^ t * frequencyWeight (-s) m * frequencyWeight s m * frequencyWeight t n := by
-        rw [mul_assoc _ (frequencyWeight (-s) m), ← frequencyWeight_add, neg_add_cancel, frequencyWeight_zero, mul_one]
+        rw [mul_assoc _ (frequencyWeight (-s) m), ← frequencyWeight_add, neg_add_cancel,
+          frequencyWeight_zero, mul_one]
       _ ≤ _ := by gcongr; exact le_add_of_nonneg_right (frequencyWeight_pos _ _).le
   · have ratio : frequencyWeight (t-s) m ≤ frequencyWeight (t-s) n :=
       Real.rpow_le_rpow_of_nonpos (by positivity) (by gcongr) (by linarith)
@@ -161,7 +163,8 @@ lemma conv_bound
     apply conv_cs (f k) d (u k) hd (hu.prod_factor k) (hσ k) (frequencyWeight_pos t k)
     intro m
     refine (mul_le_mul_of_nonneg_left (B.le_opNorm₂ _ _) (frequencyWeight_pos _ _).le).trans ?_
-    refine (mul_le_mul_of_nonneg_right (frequencyWeight_conv (tri k m) ht hts) (by positivity)).trans ?_
+    refine (mul_le_mul_of_nonneg_right (frequencyWeight_conv (tri k m) ht hts) (by
+      positivity)).trans ?_
     unfold C d u U V
     apply le_of_eq
     ring
@@ -251,9 +254,9 @@ end
 end Yamabe.Sobolev.Modes
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Flat Sobolev products
@@ -277,7 +280,8 @@ variable {f : UnitAddTorus ι → E} {g : UnitAddTorus ι → F}
 
 lemma hartleyCoefficient_cas_smul (hg : Continuous g) (k m : ι → ℤ) :
     hartleyCoefficient (fun x => cas k x • g x) m =
-      (2⁻¹:ℝ) • (hartleyCoefficient g (k-m) + hartleyCoefficient g (m-k) + hartleyCoefficient g (k+m) - hartleyCoefficient g (-(k+m))) := by
+      (2⁻¹:ℝ) • (hartleyCoefficient g (k-m) + hartleyCoefficient g (m-k)
+        + hartleyCoefficient g (k+m) - hartleyCoefficient g (-(k+m))) := by
   unfold hartleyCoefficient
   simp_rw [smul_smul, mul_comm (cas m _), cas_mul_cas k m,
            div_eq_inv_mul, mul_smul, sub_smul, add_smul]
@@ -291,7 +295,8 @@ lemma parseval_bilinear_vector [CompleteSpace F]
     (hf : Continuous f) (hg : Continuous g) :
     HasSum (fun n => B (hartleyCoefficient f n) (hartleyCoefficient g n)) (∫ x, B (f x) (g x)) := by
   have h (p : G →L[ℝ] ℝ) :
-      HasSum (fun n => p (B (hartleyCoefficient f n) (hartleyCoefficient g n))) (p (∫ x, B (f x) (g x))) := by
+      HasSum (fun n => p (B (hartleyCoefficient f n) (hartleyCoefficient g n))) (p (∫ x,
+        B (f x) (g x))) := by
     rw [← p.integral_comp_comm (integrable_torus (by fun_prop))]
     exact parseval_bilinear ((ContinuousLinearMap.compL ℝ F G ℝ p).comp B) hf hg
   let e := (Module.finBasis ℝ G).equivFun.toContinuousLinearEquiv
@@ -302,7 +307,8 @@ lemma hasSum_hartleyCoefficient_bilin [CompleteSpace F]
     (B : E →L[ℝ] F →L[ℝ] G)
     (hf : Continuous f) (hg : Continuous g) (k : ι → ℤ) :
     HasSum (fun m => B (hartleyCoefficient f m)
-      ((2⁻¹:ℝ) • (hartleyCoefficient g (k-m) + hartleyCoefficient g (m-k) + hartleyCoefficient g (k+m) - hartleyCoefficient g (-(k+m)))))
+      ((2⁻¹:ℝ) • (hartleyCoefficient g (k-m) + hartleyCoefficient g (m-k)
+        + hartleyCoefficient g (k+m) - hartleyCoefficient g (-(k+m)))))
       (hartleyCoefficient (fun x => B (f x) (g x)) k) := by
   have hg' : Continuous (fun x => cas k x • g x) := by fun_prop
   simpa only [hartleyCoefficient_cas_smul hg, map_smul] using! parseval_bilinear_vector B hf hg'
@@ -315,7 +321,8 @@ lemma coef_bilin [CompleteSpace F]
     (B : E →L[ℝ] F →L[ℝ] G)
     (hs : (Fintype.card ι : ℝ) / 2 < s) (ht : 0 ≤ t) (hts : t ≤ s)
     {a : Modes ι E s} {b : Modes ι F t}
-    (hf : Continuous f) (hg : Continuous g) (ha : a.coef = hartleyCoefficient f) (hb : b.coef = hartleyCoefficient g) :
+    (hf : Continuous f) (hg : Continuous g) (ha : a.coef = hartleyCoefficient f) (hb : b.coef
+      = hartleyCoefficient g) :
     (bilin B hs ht hts a b).coef = hartleyCoefficient (fun x => B (f x) (g x)) := by
   funext k
   have h := hasSum_bilin B hs ht hts a b k
@@ -331,7 +338,8 @@ lemma eval_bilin [FiniteDimensional ℝ F]
   have hf := a.continuous_eval hs
   have hg := b.continuous_eval ht'
   exact congrFun (eval_eq ht' (by fun_prop)
-    (coef_bilin B hs ht hts hf hg (a.hartleyCoefficient_eval hs).symm (b.hartleyCoefficient_eval ht').symm)) x
+    (coef_bilin B hs ht hts hf hg (a.hartleyCoefficient_eval hs).symm (b.hartleyCoefficient_eval
+      ht').symm)) x
 
 end Modes
 end Yamabe.Sobolev
@@ -340,4 +348,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,8 +7,6 @@ module
 
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.LowModes.Spaces
 
-namespace OAI
-
 /-!
 # Flag rows
 
@@ -23,12 +21,16 @@ coordinates. Their composites with the rows, in reverse order, are
 the projections `rejZ` and `rejW` onto the discarded subspaces.
 -/
 
+namespace ExoticFourSphere
+
 public noncomputable section
 
 namespace Yamabe.TorusCap.LowModes
 open Yamabe.Monopole Chambers
 
+/-- Abbreviation for `↥t.roots → ℂ`. -/
 abbrev LowTransverse (t : TorusAngles) := ↥t.roots → ℂ
+/-- Abbreviation for `↥(t.res \ c.plus t) → ℂ`. -/
 abbrev LowSpinor (c : Chamber) (t : TorusAngles) := ↥(t.res \ c.plus t) → ℂ
 
 def zLow (t : TorusAngles) : ComplexAdjoint →L[ℝ] LowTransverse t :=
@@ -63,7 +65,8 @@ private def transverseLiftFull (t : TorusAngles) : LowTransverse t →ₗ[ℝ] C
     simp only [ComplexAdjoint.root_real_smul, ComplexAdjoint.root_ofFun, map_smul, RingHom.id_apply]
 
 def transverseLift (t : TorusAngles) : LowTransverse t →L[ℝ] transverseSpace t :=
-  (transverseLiftFull t).toContinuousLinearMap.codRestrict _ fun v => mem_transverseSpace.mpr fun a ha => by
+  (transverseLiftFull t).toContinuousLinearMap.codRestrict _ fun v =>
+    mem_transverseSpace.mpr fun a ha => by
     change ComplexAdjoint.root a (ComplexAdjoint.ofFun _) = 0
     rw [ComplexAdjoint.root_ofFun, zRow_zero (fun h => ha (lows_subset_axes t h))]
     rfl
@@ -81,7 +84,8 @@ theorem root_transverseLift_zero {t : TorusAngles} (v : LowTransverse t) {a : Ax
   rw [ComplexAdjoint.root_ofFun, zRow_zero ha]
   rfl
 
-@[simp] theorem zLow_transverseLift (t : TorusAngles) (v : LowTransverse t) : zLow t (transverseLift t v) = v := by
+@[simp] theorem zLow_transverseLift (t : TorusAngles) (v : LowTransverse t)
+  : zLow t (transverseLift t v) = v := by
   funext i; rw [zLow_apply, root_transverseLift]
 
 def rejZ (t : TorusAngles) : transverseSpace t →L[ℝ] transverseSpace t :=
@@ -113,7 +117,8 @@ private def spinorLiftFull (c : Chamber) (t : TorusAngles) : LowSpinor c t →�
     · rw [mul_zero]
 
 def spinorLift (c : Chamber) (t : TorusAngles) : LowSpinor c t →L[ℝ] spinorSpace t :=
-  (spinorLiftFull c t).toContinuousLinearMap.codRestrict _ fun v => mem_spinorSpace.mpr fun j hj => by
+  (spinorLiftFull c t).toContinuousLinearMap.codRestrict _ fun v =>
+    mem_spinorSpace.mpr fun j hj => by
     change Spinor.mk _ j = 0
     rw [Spinor.mk_apply, dite_eq_right]
     exact fun hj' => hj (Finset.mem_sdiff.mp hj').1
@@ -146,4 +151,4 @@ end Yamabe.TorusCap.LowModes
 
 end
 
-end OAI
+end ExoticFourSphere

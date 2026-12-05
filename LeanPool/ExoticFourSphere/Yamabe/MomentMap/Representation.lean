@@ -12,10 +12,6 @@ public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Linarith
 
-namespace OAI
-
-@[expose] public section
-
 /-!
 # The coefficient representation for the companion filling X(3,4,0)
 
@@ -23,6 +19,10 @@ We use the matter representation and moment equations of the companion paper.
 Weights are ordered from highest to lowest. Tensor coefficients refer to
 orthonormal weight bases. We use conjugate-linearity in the first argument.
 -/
+
+namespace ExoticFourSphere
+
+@[expose] public section
 
 namespace Yamabe.MomentMap
 
@@ -49,7 +49,8 @@ def sign (i : Fin 2) : ℂ := if i = 0 then 1 else -1
 
 /-- Complexification of the Hermitian action on a defining doublet. -/
 def doublet (T : LieCoordinates) (k : Fin 3) (u : Fin 2 → ℂ) : Fin 2 → ℂ :=
-  ![diagonalCoefficient T k * u 0 + raise T k * u 1, lower T k * u 0 - diagonalCoefficient T k * u 1]
+  ![diagonalCoefficient T k * u 0 + raise T k * u 1, lower T k * u 0 - diagonalCoefficient T k
+    * u 1]
 
 /-- The symmetric-square action in an orthonormal basis. -/
 def triplet (T : LieCoordinates) (u : Fin 3 → ℂ) : Fin 3 → ℂ :=
@@ -119,7 +120,8 @@ theorem regular_norm (f g u s l t : ℂ) :
 /-- All off-diagonal real moment components vanish in this support. -/
 theorem regular_pairing (f g u s l t : ℂ) (T : LieCoordinates) :
     pairing (regular f g u s l t) (act T (regular f g u s l t)) =
-      diagonalCoefficient T 0 * (f.normSq + g.normSq + u.normSq + l.normSq - s.normSq - t.normSq : ℝ) +
+      diagonalCoefficient T 0 * (f.normSq + g.normSq + u.normSq + l.normSq - s.normSq - t.normSq
+        : ℝ) +
       diagonalCoefficient T 1 * (-f.normSq + g.normSq + 2 * s.normSq + 2 * t.normSq : ℝ) +
       diagonalCoefficient T 2 * (f.normSq - g.normSq : ℝ) +
       circle T * (u.normSq + s.normSq - l.normSq - t.normSq : ℝ) := by
@@ -137,7 +139,8 @@ theorem regular_omega (f g u s l t : ℂ) (T : LieCoordinates) :
 
 /-- The moment value at a unit calibrated spinor in an adapted weight basis. -/
 def calibrated (v : CoefficientSpace) : Prop :=
-  normSq v = 1 ∧ (∀ i, realMoment v i = if i = .inl (1, 0) then 1 else 0) ∧ ∀ i, complexMoment v i = 0
+  normSq v = 1 ∧ (∀ i, realMoment v i = if i = .inl (1, 0) then 1 else 0) ∧ ∀ i,
+    complexMoment v i = 0
 
 theorem generator_diag (i : Axis) : diagonalCoefficient (generator i) 1 = if i = .inl
     (1, 0) then 1 else 0 := by
@@ -158,15 +161,23 @@ theorem regular_iff (f g u s l t : ℂ) :
       s.normSq = 1/4 ∧ l.normSq = 1/8 ∧ t.normSq = 1/4 := by
   constructor
   · rintro ⟨hv, hm, hn⟩
-    have hA := hm (.inl (0, 0))
-    have hC := hm (.inl (2, 0))
-    have hD := hm (.inr ())
-    simp [realMoment, regular_pairing, diagonalCoefficient, circle, generator, direction] at hA hC hD
+    have hA : f.normSq + g.normSq + u.normSq + l.normSq - s.normSq - t.normSq = 0 := by
+      simpa [realMoment, regular_pairing, diagonalCoefficient, circle, generator, direction] using
+        hm (.inl (0, 0))
+    have hC : f.normSq - g.normSq = 0 := by
+      simpa [realMoment, regular_pairing, diagonalCoefficient, circle, generator, direction] using
+        hm (.inl (2, 0))
+    have hD : u.normSq + s.normSq - l.normSq - t.normSq = 0 := by
+      simpa [realMoment, regular_pairing, diagonalCoefficient, circle, generator, direction] using
+        hm (.inr ())
     rw [regular_norm] at hv
-    have hfg := (n_eq_zero _ _).mp (hn (.inl (0, 1)))
-    have hut := (n_eq_zero _ _).mp (hn (.inl (1, 1)))
     have hr : (Real.sqrt 2 : ℂ) ≠ 0 := by exact_mod_cast (by positivity : Real.sqrt 2 ≠ 0)
-    simp [regular_omega, lower, generator, direction, hr] at hfg hut
+    have hfg : f * g + u * l = 0 := by
+      simpa [regular_omega, lower, generator, direction, hr] using
+        (n_eq_zero _ _).mp (hn (.inl (0, 1)))
+    have hut : u * t + l * s = 0 := by
+      simpa [regular_omega, lower, generator, direction, hr] using
+        (n_eq_zero _ _).mp (hn (.inl (1, 1)))
     refine ⟨hfg, hut, ?_⟩
     have hprod := congrArg Complex.normSq (eq_neg_of_add_eq_zero_left hfg)
     have hprod' := congrArg Complex.normSq (eq_neg_of_add_eq_zero_left hut)
@@ -212,4 +223,4 @@ end Yamabe.MomentMap
 
 end
 
-end OAI
+end ExoticFourSphere

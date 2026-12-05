@@ -17,8 +17,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.LinearMaps
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleLinearEquiv
 import LeanPool.ExoticFourSphere.Yamabe.Gauge.ActionDifferential
 
-namespace OAI
-
 /-!
 # Constructing the boundary gauge action
 
@@ -27,7 +25,7 @@ pointwise with `onGauge` to deduce the action axioms. Differentiate along
 one-parameter subgroups.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.TorusCap.BoundaryGauge.Action
@@ -38,7 +36,8 @@ local notation "BoundaryGauges" => GaugeTrace (gaugeOrder + 2)
 
 private theorem lin_exists :
     ∃ ρ : SmoothRepresentation BoundaryGauges TangentialTrace, ρ.CompactDerivative ∧
-      ∀ (g : BoundaryGauges) (u : TangentialTrace) (y : Tor3), ρ.lin g u y = TangentialFiber.uniformAct (g y) (u y) := by
+      ∀ (g : BoundaryGauges) (u : TangentialTrace) (y : Tor3), ρ.lin g u y
+        = TangentialFiber.uniformAct (g y) (u y) := by
   obtain ⟨T, hT, he⟩ := GaugeTrace.exists_postcomp (gaugeOrder+2)
     (fun z => (TangentialFiber.uniformAct z).toContinuousLinearMap)
     (smooth_cle_iff.mp TangentialFiber.uniformAct.smooth)
@@ -61,11 +60,13 @@ private theorem shift_exists :
 
 private theorem action_exists :
     ∃ a : AffineAction BoundaryGauges TangentialTrace, a.toSmoothRepresentation.CompactDerivative ∧
-      (∀ (g : BoundaryGauges) (u : TangentialTrace) (y : Tor3), a.lin g u y = TangentialFiber.uniformAct (g y) (u y)) ∧
+      (∀ (g : BoundaryGauges) (u : TangentialTrace) (y : Tor3), a.lin g u y
+        = TangentialFiber.uniformAct (g y) (u y)) ∧
       (∀ (g : BoundaryGauges) (u : TangentialTrace) (y : Tor3), a.act g u y = onGauge g u y) := by
   obtain ⟨ρ, hgood, hl⟩ := lin_exists
   obtain ⟨S, hS, hs⟩ := shift_exists
-  have ha (g : BoundaryGauges) (u : TangentialTrace) (y) : (ρ.lin g u + S g : TangentialTrace) y = onGauge g u y := by
+  have ha (g : BoundaryGauges) (u : TangentialTrace) (y) : (ρ.lin g u + S g : TangentialTrace) y
+    = onGauge g u y := by
     rw [TangentialTrace.add_apply, hl, hs]
     have h := onGauge_sub g u 0 y
     rw [Pi.zero_apply, sub_zero] at h
@@ -92,7 +93,8 @@ private theorem action_eq (g : BoundaryGauges) (u : TangentialTrace) (y : Tor3) 
 
 public theorem act_a (g : BoundaryGauges) (u : TangentialTrace) (y : Tor3) (i : Fin 3) :
     (traceGaugeAction.act g u y).connection i =
-      Lie.Ad GaugeGroup (g y) ((u y).connection i) + Lie.logDerivative (fun z => (g z)⁻¹) y (Hexagonal.e i) := by
+      Lie.Ad GaugeGroup (g y) ((u y).connection i) + Lie.logDerivative (fun z =>
+        (g z)⁻¹) y (Hexagonal.e i) := by
   rw [action_eq, onGauge_a]
 
 public theorem act_v (g : BoundaryGauges) (u : TangentialTrace) (y : Tor3) :
@@ -134,13 +136,12 @@ public theorem velocity_a (u : TangentialTrace)
 end Yamabe.TorusCap.BoundaryGauge.Action
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Boundary gauge action. -/
 
-set_option autoImplicit false
 
 public noncomputable section
 namespace Yamabe.TorusCap
@@ -159,7 +160,8 @@ theorem lin_apply (g : BoundaryGauges) (u : TangentialTrace) (y : Tor3) :
 
 theorem act_a (g : BoundaryGauges) (u : TangentialTrace) (y : Tor3) (i : Fin 3) :
     (traceGaugeAction.act g u y).connection i =
-      Lie.Ad GaugeGroup (g y) ((u y).connection i) + Lie.logDerivative (fun z => (g z)⁻¹) y (Hexagonal.e i) :=
+      Lie.Ad GaugeGroup (g y) ((u y).connection i) + Lie.logDerivative (fun z =>
+        (g z)⁻¹) y (Hexagonal.e i) :=
   BoundaryGauge.Action.act_a g u y i
 
 theorem act_v (g : BoundaryGauges) (u : TangentialTrace) (y : Tor3) :
@@ -185,4 +187,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

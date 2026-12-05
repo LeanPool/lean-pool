@@ -17,7 +17,7 @@ For composition we use Mathlib's `LinearMap.index_comp`.
 noncomputable section
 public section
 
-namespace OAI.Analysis.Fredholm
+namespace ExoticFourSphere.Analysis.Fredholm
 
 open _root_.ContinuousLinearMap
 
@@ -151,7 +151,8 @@ theorem finiteDimensional_cok_comp
 
 theorem IsFredholm.comp (hM : M.IsFredholm) (hL : L.IsFredholm) :
     (M.comp L).IsFredholm :=
-  ⟨finiteDimensional_ker_comp hM.ker_finiteDimensional hL.ker_finiteDimensional, finiteDimensional_cok_comp hM.cok_finiteDimensional hL.cok_finiteDimensional⟩
+  ⟨finiteDimensional_ker_comp hM.ker_finiteDimensional hL.ker_finiteDimensional,
+    finiteDimensional_cok_comp hM.cok_finiteDimensional hL.cok_finiteDimensional⟩
 
 theorem IsFredholm.index_comp (hM : M.IsFredholm) (hL : L.IsFredholm) :
     (M.comp L).index = M.index + L.index := by
@@ -228,11 +229,13 @@ theorem finiteDimensional_cok_right
 
 theorem IsFredholm.of_comp_left
     (hM : M.IsFredholm) (h : (M.comp L).IsFredholm) : L.IsFredholm :=
-  ⟨finiteDimensional_ker_right_of_comp h.ker_finiteDimensional, finiteDimensional_cok_right h.cok_finiteDimensional hM.ker_finiteDimensional⟩
+  ⟨finiteDimensional_ker_right_of_comp h.ker_finiteDimensional, finiteDimensional_cok_right
+    h.cok_finiteDimensional hM.ker_finiteDimensional⟩
 
 theorem IsFredholm.of_comp_right
     (hL : L.IsFredholm) (h : (M.comp L).IsFredholm) : M.IsFredholm :=
-  ⟨finiteDimensional_ker_left h.ker_finiteDimensional hL.cok_finiteDimensional, finiteDimensional_cok_left_of_comp h.cok_finiteDimensional⟩
+  ⟨finiteDimensional_ker_left h.ker_finiteDimensional hL.cok_finiteDimensional,
+    finiteDimensional_cok_left_of_comp h.cok_finiteDimensional⟩
 
 theorem IsFredholm.comp_left_iff (hM : M.IsFredholm) :
     (M.comp L).IsFredholm ↔ L.IsFredholm := ⟨hM.of_comp_left, hM.comp⟩
@@ -256,7 +259,8 @@ theorem isFredholm_prodMap_iff :
     Module.Finite.equiv_iff (L.kerProdEquiv L')
   have hc : FiniteDimensional ℝ ((F ⧸ L.range) × (F' ⧸ L'.range)) ↔ _ :=
     Module.Finite.equiv_iff (L.cokProdEquiv L')
-  exact (and_congr (hk.symm.trans (finiteDimensional_prod _ _)) (hc.symm.trans (finiteDimensional_prod _ _))).trans and_and_and_comm
+  exact (and_congr (hk.symm.trans (finiteDimensional_prod _ _)) (hc.symm.trans
+    (finiteDimensional_prod _ _))).trans and_and_and_comm
 
 theorem IsFredholm.prodMap (h : L.IsFredholm) (h' : L'.IsFredholm) :
     (L.prodMap L').IsFredholm := isFredholm_prodMap_iff.mpr ⟨h, h'⟩
@@ -371,23 +375,25 @@ theorem IsFredholm.index_coprodLeft (h : L.IsFredholm) (C : G →L[ℝ] F) :
 
 end
 
-end OAI.Analysis.Fredholm
+end ExoticFourSphere.Analysis.Fredholm
 
 namespace ContinuousLinearMap.IsQuasiIso
 
-export OAI.Analysis.Fredholm.IsQuasiIso
+export ExoticFourSphere.Analysis.Fredholm.IsQuasiIso
   (kerEquiv cokEquiv isFredholm_iff index_eq)
 
 end ContinuousLinearMap.IsQuasiIso
 
 namespace ContinuousLinearMap
 
-export OAI.Analysis.Fredholm
+export ExoticFourSphere.Analysis.Fredholm
   (index_of_injective index_of_surjective index_of_bijective isFredholm_of_bijective
     isFredholm_iff_of_injective isFredholm_iff_of_surjective index_nonneg_of_surjective
     index_nonpos_of_injective isFredholm_id index_id isFredholm_of_finiteDimensional
-    index_of_finiteDimensional finiteDimensional_ker_comp finiteDimensional_cok_comp finiteDimensional_ker_right_of_comp finiteDimensional_cok_left_of_comp
-    finiteDimensional_ker_left finiteDimensional_cok_right isFredholm_prodMap_iff isFredholm_fst index_fst isFredholm_inl
+    index_of_finiteDimensional finiteDimensional_ker_comp finiteDimensional_cok_comp
+      finiteDimensional_ker_right_of_comp finiteDimensional_cok_left_of_comp
+    finiteDimensional_ker_left finiteDimensional_cok_right isFredholm_prodMap_iff isFredholm_fst
+      index_fst isFredholm_inl
     index_inl isFredholm_prod_iff isFredholm_coprod_iff isFredholm_snd index_snd isFredholm_inr
     index_inr isFredholm_prodLeft_iff isFredholm_coprodLeft_iff)
 
@@ -395,7 +401,7 @@ end ContinuousLinearMap
 
 namespace ContinuousLinearMap.IsFredholm
 
-export OAI.Analysis.Fredholm.IsFredholm
+export ExoticFourSphere.Analysis.Fredholm.IsFredholm
   (injective_iff_surjective bijective_of_surjective bijective_of_injective comp index_comp
     of_comp_left of_comp_right comp_left_iff comp_right_iff prodMap index_prodMap prod index_prod
     coprod index_coprod prodLeft index_prodLeft coprodLeft index_coprodLeft)
@@ -404,6 +410,6 @@ end ContinuousLinearMap.IsFredholm
 
 namespace ContinuousLinearEquiv
 
-export OAI.Analysis.Fredholm (isFredholm index_eq_zero)
+export ExoticFourSphere.Analysis.Fredholm (isFredholm index_eq_zero)
 
 end ContinuousLinearEquiv

@@ -9,13 +9,13 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CornerCoordinates
 import Mathlib.Data.Fintype.Lattice
 import Mathlib.Tactic.Module
 
-namespace OAI
-
 /-!
 # The fan calculation
 
 The positive quadrants develop once around each complete fan.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Surgery
 namespace CornerCoord
@@ -224,8 +224,8 @@ private theorem adjacent {x : CornerCoord} {p : DevelopedSector}
   exact le_antisymm (nonpos_of_neg_nonneg g.2) h.1
 
 private theorem two_step_aux (m n D E : ℝ)
-    (hm : 0 ≤ m) (hn : 0 ≤ n) (ha : 0 ≤ -m - E * (n-D*m))
-    (hb : 0 ≤ -(n-D*m)) (h : D ≤ 0 ∨ E ≤ 0) :
+    (hm : 0 ≤ m) (hn : 0 ≤ n) (ha : 0 ≤ -m - E * (n - D * m))
+    (hb : 0 ≤ -(n - D * m)) (h : D ≤ 0 ∨ E ≤ 0) :
     m = 0 ∧ n = 0 := by
   have he : E * (n-D*m) ≥ 0 := by
     rcases h with h|h
@@ -272,7 +272,8 @@ public section
 theorem develop_injective (p : DevelopedSector) : Function.Injective p.develop :=
   (show Function.LeftInverse p.undevelop p.develop from p.undevelop_develop).injective
 
-theorem sector_develop_eq_iff {p q : DevelopedSector} (hs : p.sector = q.sector) (x y : CornerCoord) :
+theorem sector_develop_eq_iff {p q : DevelopedSector} (hs : p.sector = q.sector) (x y
+  : CornerCoord) :
     p.develop x = q.develop y ↔ (p = q ∧ x = y) ∨ (p ≠ q ∧ x = deck y) := by
   by_cases hp : p = q
   · subst q
@@ -314,4 +315,4 @@ end
 end DevelopedSector
 end Yamabe.Surgery
 
-end OAI
+end ExoticFourSphere

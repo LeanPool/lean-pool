@@ -9,11 +9,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.SectorEstimates.SectorCha
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusBasic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 
-namespace OAI
-
 /-!
 # Parametrizing a witness box by the unit cube
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -137,4 +137,4 @@ end Yamabe.Surgery.SectorEstimates
 
 end
 
-end OAI
+end ExoticFourSphere

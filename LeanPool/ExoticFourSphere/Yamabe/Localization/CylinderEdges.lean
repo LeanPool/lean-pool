@@ -8,9 +8,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Localization.CylinderTraceTest
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Boundary.TemporalGaugeData
 
-namespace OAI
+/-!
+# Localization: Cylinder Edges
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 
 @[expose] public section
 noncomputable section
@@ -28,7 +31,8 @@ variable {X' E' : Type} [TopologicalSpace X'] [Space X'] [Model X' E']
 NormalTube conventions side neg (first), pos (second); here only raw predicates. -/
 structure BoundaryConditions (tx : Bool) (φ θ : TorusAngles) (h : ℝ) (u v : TangentialTrace) (ρ : ℝ)
     (t : Tube X Tor3) (B : FramedBundle X Tor3 SpinGaugeGroup) (x : Configuration X)
-    (t' : Tube X' Tor3) (B' : FramedBundle X' Tor3 SpinGaugeGroup) (x' : Configuration X') : Prop where
+    (t' : Tube X' Tor3) (B' : FramedBundle X' Tor3 SpinGaugeGroup) (x' : Configuration X')
+      : Prop where
   test : TraceTest tx φ θ h u v
   parameterRange : h ∈ Set.Icc 0 1
   exteriorTrace : ⇑u = configurationPointwiseTrace t B x
@@ -42,4 +46,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -15,12 +15,15 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Operator
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Pullback
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.MetricDensity
 
-namespace OAI
+/-!
+# Localization: Collar Gluing Def
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace Yamabe.Localization.Seam.Patch
 
@@ -43,7 +46,8 @@ structure CurvatureControlled (q : Equation X) (B : Bundle X SpinGaugeGroup)
 
 /-- On the open set W: smooth convergence after gauge to a limiting solution. -/
 structure SmoothGaugeLimit (l : Filter I) (q : Equation X) (B : Bundle X SpinGaugeGroup)
-    (z : I → Configuration X) (u : I → X → SpinGaugeGroup) (z₀ : Configuration X) (W : Set X) : Prop where
+    (z : I → Configuration X) (u : I → X → SpinGaugeGroup) (z₀ : Configuration X) (W : Set X)
+      : Prop where
   gauge : ∀ᶠ i in l, B.GaugeOn B ⊤ (u i) W
   conv : B.ConfigConvergesOn l ⊤ (fun i => B.act B (u i) (z i)) z₀ W
   smooth : ∀ x ∈ W, B.SmoothConfigAt ⊤ z₀ x
@@ -76,4 +80,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

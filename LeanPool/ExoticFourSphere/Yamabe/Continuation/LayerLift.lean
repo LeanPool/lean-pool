@@ -13,8 +13,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Local
 import LeanPool.ExoticFourSphere.Yamabe.Continuation.StableLift
 import LeanPool.ExoticFourSphere.Yamabe.Continuation.LinearStabilization
 
-namespace OAI
-
 /-!
 # Stabilizing a layer of equations
 
@@ -22,6 +20,8 @@ Apply the lifting lemma to the product of the parameter and configuration
 spaces. Gauge slices supply local sections and Fredholm augmentation gives
 the derivative splitting.
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -39,7 +39,8 @@ variable {I : Type} {l : EquationLayer I} (h : l.RegularEquation) (s : Parameter
 private def probes (l : EquationLayer I) (s : ParameterStage I) (i : I)
     (z : s.parameters × l.X) : l.Y := l.probe i (s.time z.1) z.2
 
-private def stabilized (l : EquationLayer I) (s : ParameterStage I) {J : Type} [Fintype J] (j : J → I)
+private def stabilized (l : EquationLayer I) (s : ParameterStage I) {J : Type} [Fintype J] (j
+  : J → I)
     (z : (s.parameters × l.X) × (J → ℝ)) : l.Y :=
   l.eval s z.1.1 z.1.2 + ∑ i, z.2 i • probes l s (j i) z.1
 
@@ -172,9 +173,9 @@ public theorem lift_regular_solution {I : Type} {l : EquationLayer I} (h : l.Reg
 end Yamabe.Continuation.EquationLayer.RegularEquation
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-!
 # Stable lifting in one layer
@@ -202,4 +203,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

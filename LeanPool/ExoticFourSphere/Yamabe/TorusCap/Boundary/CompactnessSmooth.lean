@@ -20,8 +20,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Parametric.HigherDerivatives
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.LinearMaps
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.TorusBasic
 
-namespace OAI
-
 /-!
 # Smooth limit from rapid decay
 
@@ -36,6 +34,8 @@ All time derivatives then follow inductively, using
 `SmoothOn_succ_of_interval` to obtain extendible smoothness at time zero.
 -/
 
+namespace ExoticFourSphere
+
 noncomputable section
 
 namespace Yamabe.TorusCap.Boundary.Compactness
@@ -43,7 +43,6 @@ namespace Yamabe.TorusCap.Boundary.Compactness
 open Manifolds Sobolev Set Filter Topology
 open scoped Yamabe.NormedInstances
 
-set_option autoImplicit false
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -78,7 +77,8 @@ private theorem bounded_levels {a : ℝ} {u : I → ℝ → T → E}
     (summable_frequencyWeight (by norm_num)).mul_left _
   refine ⟨Real.sqrt (∑' k : Fin 3 → ℤ, C ^ 2 * frequencyWeight (-4) k), ?_⟩
   intro i t ht
-  have hh k : (frequencyWeight s k * ‖hartleyCoefficient (u i t) k‖) ^ 2 ≤ C ^ 2 * frequencyWeight (-4) k := by
+  have hh k : (frequencyWeight s k * ‖hartleyCoefficient (u i t) k‖) ^ 2 ≤ C ^ 2
+    * frequencyWeight (-4) k := by
     rw [show s = (-2) + (s + 2) by ring, frequencyWeight_add, mul_assoc, mul_pow, mul_comm,
       sq (frequencyWeight (-2) k), ← frequencyWeight_add, show (-2 : ℝ) + -2 = -4 by norm_num]
     exact mul_le_mul_of_nonneg_right
@@ -98,7 +98,8 @@ structure Rapid (a σ : ℝ) (A : ((Fin 3 → ℝ) →L[ℝ] E) →L[ℝ] E) (Q 
     (fun x => u i x y)
     (-σ • (A (Manifolds.diff (u i t) y) + Q (u i t y) (u i t y)))
     (Icc 0 a) t
-  decay : ∀ s : ℝ, ∃ C : ℝ, ∀ i, ∀ t ∈ Icc 0 a, ∀ k, frequencyWeight s k * ‖hartleyCoefficient (u i t) k‖ ≤ C
+  decay : ∀ s : ℝ, ∃ C : ℝ, ∀ i, ∀ t ∈ Icc 0 a, ∀ k, frequencyWeight s k
+    * ‖hartleyCoefficient (u i t) k‖ ≤ C
 
 namespace Rapid
 
@@ -318,4 +319,4 @@ end Yamabe.TorusCap.Boundary.Compactness
 
 end
 
-end OAI
+end ExoticFourSphere

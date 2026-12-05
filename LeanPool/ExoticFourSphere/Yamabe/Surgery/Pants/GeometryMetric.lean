@@ -12,8 +12,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Surgery.Klein.MetricForm
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalCharts
 
-namespace OAI
-
 /-!
 # Metric and area of the reference pants
 
@@ -24,6 +22,8 @@ namespace OAI
 * Area form density matches metric volume
 * Fermi chart formulas
 -/
+
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.Surgery.Pants.MetricGeometry
@@ -112,7 +112,8 @@ public theorem area_symm (σ b y u v) :
   have h := symm_panel σ b (pick y) (pt_mem_W y)
   rw [panel_pick_coordinate] at h
   have h' := panelArea (pick y) _ (pt_mem_W y) u v
-  rw [panel_pick_coordinate, diff_pick, ContinuousLinearMap.id_apply, ContinuousLinearMap.id_apply] at h'
+  rw [panel_pick_coordinate, diff_pick, ContinuousLinearMap.id_apply,
+    ContinuousLinearMap.id_apply] at h'
   rw [h, diff_symm, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
     panelArea _ _ ((sym_mem_W _ _).mpr (pt_mem_W y)), area_sym, h']
   cases b <;> cases pick y <;> simp
@@ -148,7 +149,8 @@ private theorem metric_vsm : (tangentBundle Pants).gram.SmoothSection ⊤ metric
   refine (g.comp (smoothAt_unpanel hy)).congr_of_eventuallyEq ?_
   filter_upwards [(isOpen_panel _).mem_nhds hy] with z hz
   refine ContinuousLinearMap.ext fun u => ContinuousLinearMap.ext fun v => ?_
-  change metric z ((tangentBundle Pants).frame y z u) ((tangentBundle Pants).frame y z v) = gCLM (coord y z) u v
+  change metric z ((tangentBundle Pants).frame y z u) ((tangentBundle Pants).frame y z v)
+    = gCLM (coord y z) u v
   rw [fr_eq hz, fr_eq hz, gCLM_apply]
   have h := panelMetric (pick y) _ (unpanel_mem hz) u v
   rw [panel_unpanel hz] at h
@@ -176,7 +178,8 @@ public theorem area_smooth : ((1 : VectorBundle Pants ℝ).forms 2).SmoothSectio
 private theorem localDiffeomorphismAt_fromCuff (i) (x : B) : LocalDiffeomorphismAt ⊤
     (fromCuff i) x := by
   have hD := isOpen_D.mem_nhds (fromCuff_mem_D i x)
-  refine ⟨toCuff i, SmoothAt.of_contDiff (contDiff_fromCuff i), SmoothAt.of_eventually_contDiffAt ?_,
+  refine ⟨toCuff i, SmoothAt.of_contDiff (contDiff_fromCuff i),
+    SmoothAt.of_eventually_contDiffAt ?_,
     Eventually.of_forall (toCuff_fromCuff i), ?_⟩
   · filter_upwards [hD] with z hz using contDiffAt_toCuff i hz
   · filter_upwards [hD] with z hz using fromCuff_toCuff i hz
@@ -184,7 +187,8 @@ private theorem localDiffeomorphismAt_fromCuff (i) (x : B) : LocalDiffeomorphism
 private theorem localDiffeomorphismAt_fromSeam (i) (x : B) : LocalDiffeomorphismAt ⊤
     (fromSeam i) x := by
   have hD := isOpen_D.mem_nhds (fromSeam_mem_D i x)
-  refine ⟨toSeam i, SmoothAt.of_contDiff (contDiff_fromSeam i), SmoothAt.of_eventually_contDiffAt ?_,
+  refine ⟨toSeam i, SmoothAt.of_contDiff (contDiff_fromSeam i),
+    SmoothAt.of_eventually_contDiffAt ?_,
     Eventually.of_forall (toSeam_fromSeam i), ?_⟩
   · filter_upwards [hD] with z hz using contDiffAt_toSeam i hz
   · filter_upwards [hD] with z hz using fromSeam_toSeam i hz
@@ -238,20 +242,24 @@ public theorem exists_fermiChart (y : Pants) :
   refine ⟨(panel (pick y) ∘ fromCuff 0) ∘ reang (pick y) 0, x,
     by rw [Function.comp_apply, Function.comp_apply, hx, panel_pick_coordinate], ?_⟩
   have hm : fromCuff 0 (reang (pick y) 0 x) ∈ W := hx.symm ▸ pt_mem_W y
-  have hc := ((localDiffeomorphismAt_fromCuff 0 _).comp (localDiffeomorphismAt_reang (pick y) 0 x)).smoothAt.continuousAt
-  filter_upwards [hc.eventually (isOpen_W.eventually_mem hm)] with z hz using fermi_fromCuff _ _ _ hz
+  have hc := ((localDiffeomorphismAt_fromCuff 0 _).comp (localDiffeomorphismAt_reang (pick y) 0
+    x)).smoothAt.continuousAt
+  filter_upwards [hc.eventually (isOpen_W.eventually_mem hm)] with z hz using fermi_fromCuff _ _
+    _ hz
 
 public theorem seamChart_fermiChart (i) {x : B} (hx : x ∈ seamDomain) :
     FermiChart (seamChart i) x := by
   have hm := fromSeam_mem i hx
   have hp := localDiffeomorphismAt_panel false hm
   have he := localDiffeomorphismAt_fromSeam i (-x)
-  have hr : LocalDiffeomorphismAt ⊤ (fun z : B => -z) x := LocalDiffeomorphismAt.cle (ContinuousLinearEquiv.neg ℝ (M := B))
+  have hr : LocalDiffeomorphismAt ⊤ (fun z : B => -z) x := LocalDiffeomorphismAt.cle
+    (ContinuousLinearEquiv.neg ℝ (M := B))
   have hd (u) : diff (seamChart i) x u =
       diff (panel false) (fromSeam i (-x)) (fderiv ℝ (fromSeam i) (-x) (-u)) := by
     change diff ((panel false ∘ fromSeam i) ∘ (fun z => -z)) x u = _
     rw [diff_comp ((hp.comp he).smoothAt.of_le le_top) (hr.smoothAt.of_le le_top)]
-    rw [diff_comp (hp.smoothAt.of_le le_top) (he.smoothAt.of_le le_top), diff_selfModel, diff_selfModel,
+    rw [diff_comp (hp.smoothAt.of_le le_top) (he.smoothAt.of_le le_top), diff_selfModel,
+      diff_selfModel,
       ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
       (show HasFDerivAt (fun z => -z) _ x from (hasFDerivAt_id x (𝕜 := ℝ)).neg).fderiv]
     rfl
@@ -274,7 +282,8 @@ public theorem cuffL_fermiChart (i) {x : B} (hx : |x.1| < width) :
   have he : cuffL i =ᶠ[𝓝 x] ((panel b ∘ fromCuff i) ∘ reang b r) := by
     have h := cuff_panel_local i b (x.1,t) hx ht
     rw [← hex] at h
-    filter_upwards [(localDiffeomorphismAt_reang b r x).smoothAt.continuousAt.eventually h] with z hz
+    filter_upwards [(localDiffeomorphismAt_reang b r x).smoothAt.continuousAt.eventually h] with
+      z hz
     rw [Function.comp_apply, Function.comp_apply, ← hz]
     have ha : cAngle b i (reang b r z).2 = cAngle b i t + z.2 - x.2 := by
       unfold cAngle reang
@@ -282,7 +291,8 @@ public theorem cuffL_fermiChart (i) {x : B} (hx : |x.1| < width) :
       split <;> ring
     rw [ha, AddCircle.coe_sub, AddCircle.coe_add, ← hxt, add_sub_cancel_left]
     rfl
-  have hf := fermi_fromCuff b i r (x := x) (by rw [hex]; exact half_subset_W (fromCuff_half _ _ _ hx ht))
+  have hf := fermi_fromCuff b i r (x := x) (by rw [hex]; exact half_subset_W (fromCuff_half _ _
+    _ hx ht))
   refine ⟨hf.la.congr he, ?_, ?_⟩
   · intro u v
     rw [diff_congr he, he.eq_of_nhds]
@@ -292,7 +302,8 @@ public theorem cuffL_fermiChart (i) {x : B} (hx : |x.1| < width) :
     exact hf.area_eq u v
 
 private theorem transfer (i) {x : ℝ × A} (hx : |x.1| < width) :
-    cuff i x = cuffL i (x.1, circleLog x.2) ∧ diff (cuff i) x = diff (cuffL i) (x.1, circleLog x.2) := by
+    cuff i x = cuffL i (x.1, circleLog x.2) ∧ diff (cuff i) x = diff (cuffL i) (x.1,
+      circleLog x.2) := by
   have he : cuff i = cuffL i ∘ (reang false (circleLog x.2) ∘ coord x) := by
     funext z
     rw [Function.comp_apply, Function.comp_apply, cuffL]
@@ -307,7 +318,8 @@ private theorem transfer (i) {x : ℝ × A} (hx : |x.1| < width) :
   constructor
   · rw [Function.comp_apply, Function.comp_apply, hx']
   · have hc := smoothAt_coord_self (n := 1) x
-    have hr := ((localDiffeomorphismAt_reang false (circleLog x.2) (coord x x)).smoothAt.of_le (show 1 ≤ ⊤ from le_top))
+    have hr := ((localDiffeomorphismAt_reang false (circleLog x.2) (coord x x)).smoothAt.of_le
+      (show 1 ≤ ⊤ from le_top))
     rw [diff_comp _ (hr.comp hc), diff_comp hr hc, diff_coord_self, Function.comp_apply, hx']
     · refine ContinuousLinearMap.ext fun u => ?_
       rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply, diff_reang]
@@ -385,4 +397,4 @@ end Yamabe.Surgery.Pants.MetricGeometry
 
 end
 
-end OAI
+end ExoticFourSphere

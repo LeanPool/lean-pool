@@ -7,9 +7,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.ConfigurationJoin
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Curvature
 
-namespace OAI
-
 /-! # Curvature of combined connection -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -29,19 +29,23 @@ theorem curvatureWithin_rotationBundle_adjointGaugeBundle {D : Connection X Spin
       (B.rotationBundle.curvatureWithin (Connection.push SpinGaugeGroup.rot D) s x).prod
         (B.adjointGaugeBundle.curvatureWithin (Connection.push SpinGaugeGroup.adj D) s x) := by
   unfold rotationBundle adjointGaugeBundle
-  rw [curvatureWithin_push _ hx hs hB hD, curvatureWithin_push _ hx hs hB hD, SpinGaugeGroup.dLie_rot, SpinGaugeGroup.dLie_adj]
+  rw [curvatureWithin_push _ hx hs hB hD, curvatureWithin_push _ hx hs hB hD,
+    SpinGaugeGroup.dLie_rot, SpinGaugeGroup.dLie_adj]
   rfl
 
 theorem curvatureWithin_joinConn {α : Connection X SO4} {A : Connection X AdjointGaugeGroup}
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
-    (hB : B.RegularWithin 2 s x) (hα : B.rotationBundle.SmoothConnectionWithin 1 α s x) (hA : B.adjointGaugeBundle.SmoothConnectionWithin 1 A s x) :
+    (hB : B.RegularWithin 2 s x) (hα : B.rotationBundle.SmoothConnectionWithin 1 α s x) (hA
+      : B.adjointGaugeBundle.SmoothConnectionWithin 1 A s x) :
     B.curvatureWithin (joinConn α A) s x =
-      (B.rotationBundle.curvatureWithin α s x).prod (B.adjointGaugeBundle.curvatureWithin A s x) := by
-  rw [curvatureWithin_rotationBundle_adjointGaugeBundle hx hs hB (hα.joinConn hA hx hs (hB.of_le (by decide))),
+      (B.rotationBundle.curvatureWithin α s x).prod (B.adjointGaugeBundle.curvatureWithin A s x)
+        := by
+  rw [curvatureWithin_rotationBundle_adjointGaugeBundle hx hs hB (hα.joinConn hA hx hs (hB.of_le
+    (by decide))),
       push_rot_joinConn, push_adj_joinConn]
 
 end Yamabe.Manifolds.Bundle
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -11,20 +11,19 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryGauge.Estimates
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.BoundaryFieldSliceFourier
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.LinearMaps
 
-namespace OAI
-
 /-!
 # Matrix-valued covariant gap estimate
 
 Apply the Fourier mode estimate in Hilbert–Schmidt norm and absorb in L².
 -/
 
+namespace ExoticFourSphere
 
 noncomputable section
 namespace Yamabe.TorusCap.BoundaryGauge.Matrix
 
 open Filter MeasureTheory
-open Yamabe Manifolds Sobolev OAI.Yamabe.Boundary
+open Yamabe Manifolds Sobolev ExoticFourSphere.Yamabe.Boundary
 open scoped Yamabe.NormedInstances
 
 private abbrev K := Fin 3 → ℤ
@@ -140,4 +139,4 @@ end Yamabe.TorusCap.BoundaryGauge.Matrix
 
 end
 
-end OAI
+end ExoticFourSphere

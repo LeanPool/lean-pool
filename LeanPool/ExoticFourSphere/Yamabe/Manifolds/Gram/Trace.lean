@@ -8,9 +8,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Gram.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
-namespace OAI
-
 /-! Gram frames and trace. -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -286,4 +286,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

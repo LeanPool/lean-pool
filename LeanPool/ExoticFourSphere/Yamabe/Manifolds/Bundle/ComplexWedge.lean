@@ -9,11 +9,10 @@ public import LeanPool.ExoticFourSphere.Yamabe.Surgery.CoframeWedge
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FormWedge
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothVariants
 
-namespace OAI
-
 /-! # Smoothness of complex wedge operations -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public noncomputable section
 namespace Yamabe.Manifolds
 open Surgery
@@ -45,7 +44,8 @@ variable {X E : Type*}
 @[jet, aos A] lemma Bundle.SmoothSectionWithin.conjPart
     (he : (P.alternatingTensors 1 m).SmoothSectionWithin k e s x) :
     (P.alternatingTensors 1 m).SmoothSectionWithin k (fun y => conjPart (e y)) s x :=
-  he.alternatingTensors_map_one (f := fun _ => Complex.conjCLE.toContinuousLinearMap) smoothWithin_const
+  he.alternatingTensors_map_one (f := fun _ => Complex.conjCLE.toContinuousLinearMap)
+    smoothWithin_const
 
 @[jet, aos A] lemma Bundle.SmoothSectionWithin.alternatingTensors_csmul
     (hc : SmoothWithin k c s x) (he : (P.alternatingTensors 1 m).SmoothSectionWithin k e s x) :
@@ -53,12 +53,14 @@ variable {X E : Type*}
   he.alternatingTensors_map_one (hc.clm (ContinuousLinearMap.mul ℝ ℂ))
 
 @[jet, aos A] lemma Bundle.SmoothSectionWithin.pairC
-    (ha : (P.alternatingTensors 1 m).SmoothSectionWithin k a s x) (hb : (P.alternatingTensors 1 m).SmoothSectionWithin k b s x) :
+    (ha : (P.alternatingTensors 1 m).SmoothSectionWithin k a s x) (hb
+      : (P.alternatingTensors 1 m).SmoothSectionWithin k b s x) :
     (P.alternatingTensors 1 m).SmoothSectionWithin k (fun y => complexPair (a y) (b y)) s x :=
   ha.complex.add (hb.complex.alternatingTensors_csmul smoothWithin_const)
 
 @[jet, aos A] lemma Bundle.SmoothSectionWithin.cwedge
-    (he : (P.alternatingTensors 1 m).SmoothSectionWithin k e s x) (hf : (P.alternatingTensors 1 n).SmoothSectionWithin k f s x) :
+    (he : (P.alternatingTensors 1 m).SmoothSectionWithin k e s x) (hf
+      : (P.alternatingTensors 1 n).SmoothSectionWithin k f s x) :
     (P.alternatingTensors 1 (m+n)).SmoothSectionWithin k (fun y => e y ⋏ᵢ f y) s x :=
   he.alternatingTensors_wedge_one (L := fun _ => ContinuousLinearMap.mul ℝ ℂ) hf smoothWithin_const
 
@@ -66,13 +68,15 @@ variable {X E : Type*}
     (hu : (P.alternatingTensors 1 1).SmoothSectionWithin k u s x) :
     (P.alternatingTensors 1 2).SmoothSectionWithin k (fun y => complexArea (u y)) s x := by
   unfold Surgery.complexArea
-  exact Bundle.SmoothSectionWithin.alternatingTensors_scalarWedge (S := 1) (P := P) (a := fun y => Surgery.rePart (u y))
+  exact Bundle.SmoothSectionWithin.alternatingTensors_scalarWedge (S := 1) (P := P) (a :=
+    fun y => Surgery.rePart (u y))
       (β := fun y => Surgery.imPart (u y)) hu.rePart hu.imPart
 
 @[jet, aos A] lemma Bundle.SmoothSectionWithin.gramC
     (hu : (P.alternatingTensors 1 1).SmoothSectionWithin k u s x) :
     (P.hom P.dual).SmoothSectionWithin k (fun y => complexGram (u y)) s x := by
-  have hg : ((1 : VectorBundle X ℂ).hom (1 : VectorBundle X ℂ).dual).SmoothSectionWithin k (fun _ => Gram.std ℂ) s x :=
+  have hg : ((1 : VectorBundle X ℂ).hom (1 : VectorBundle X ℂ).dual).SmoothSectionWithin k (fun
+    _ => Gram.std ℂ) s x :=
     (show SmoothWithin k (fun _ => Gram.std ℂ) s x from smoothWithin_const)
   have h := hu.alternatingTensors_to1
   exact ((hg.clm_comp h).clm_flip.clm_comp h).clm_flip
@@ -121,4 +125,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

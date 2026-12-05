@@ -10,13 +10,14 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Space.Basic
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.Convex.Basic
 
-namespace OAI
-
 /-!
 # Smooth paths
 
-HasBoundaryCharts-manifolds admit local contractions. Smooth path connectivity follows from connectivity.
+HasBoundaryCharts-manifolds admit local contractions. Smooth path connectivity follows from
+connectivity.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -40,13 +41,15 @@ private theorem shrink_chart {f : X → E} {g : E → X} {t : Set E}
         LeftInvOn g f u ∧ SmoothOn n f u ∧ SmoothOn n g c := by
   have hev : ∀ᶠ y in 𝓝 x, y ∈ s ∧ f y ∈ t ∧ g (f y) = y ∧ SmoothAt n f y := by
     rw [← nhdsWithin_univ x] at hs ⊢
-    filter_upwards [hs, h.maps, h.left, h.smoothWithin.eventually] with y h₁ h₂ h₃ h₄ using ⟨h₁, h₂, h₃, h₄⟩
+    filter_upwards [hs, h.maps, h.left, h.smoothWithin.eventually] with y h₁ h₂ h₃ h₄ using ⟨h₁,
+      h₂, h₃, h₄⟩
   obtain ⟨w, hw, hwo, hx⟩ := mem_nhds_iff.mp hev
   have hws : ∀ y ∈ w, y ∈ s ∧ f y ∈ t ∧ g (f y) = y ∧ SmoothAt n f y :=
     fun _ hy => hw hy
   have hev' : ∀ᶠ z in 𝓝[t] (f x), g z ∈ w ∧ f (g z) = z ∧ SmoothWithin n g t z := by
     have : w ∈ 𝓝 (g (f x)) := by rw [(hws x hx).2.2.1]; exact hwo.mem_nhds hx
-    exact Eventually.and (h.inv_smoothWithin.continuousWithinAt this) (h.right.and h.inv_smoothWithin.eventually)
+    exact Eventually.and (h.inv_smoothWithin.continuousWithinAt this) (h.right.and
+      h.inv_smoothWithin.eventually)
   obtain ⟨r, hr, hb⟩ := Metric.mem_nhdsWithin_iff.mp hev'
   let b := Metric.ball (f x) r
   have hcb : ∀ z ∈ b ∩ t, g z ∈ w ∧ f (g z) = z ∧ SmoothWithin n g t z := fun _ hz => hb hz
@@ -119,7 +122,7 @@ theorem BoundaryChartAt.exists_contract {n : ℕ∞} {x : X} (hx : BoundaryChart
     fun_prop
   let hline : X × ℝ → E := fun p => line (f p.1, p.2)
   have hls : SmoothOn n hline (u ×ˢ univ) :=
-    hl.smoothOn.comp ((hf.comp smoothOn_fst fun _ hp => hp.1).prodMk smoothOn_snd) (mapsTo_univ ..)
+    hl.smoothOn.comp ((hf.comp smoothOn_fst mapsTo_fst_prod).prodMk smoothOn_snd) (mapsTo_univ ..)
   have hm : MapsTo hline (u ×ˢ univ) c :=
     fun p hp => hc (hfu hxu) (hfu hp.1)
       (sub_nonneg.mpr (Real.smoothTransition.le_one _))
@@ -160,4 +163,4 @@ end Yamabe.Manifolds
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -8,8 +8,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.ChiralAction
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.DualityActionLaws
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.AdjointFactors
 
-namespace OAI
-
 /-!
 # Pointwise fixed vectors for a simple node
 
@@ -19,12 +17,15 @@ from just this spinor (as for solutions without perturbation), its
 C component would vanish.
 -/
 
+namespace ExoticFourSphere
+
 public section
 noncomputable section
 namespace Yamabe.Monopole
 open scoped Yamabe.NormedInstances
 
-private theorem Sp1.zero_of_ad_fixed (v : ImaginaryQuaternion) (h : ∀ g, Sp1.ad g v = v) : v = 0 := by
+private theorem Sp1.zero_of_ad_fixed (v : ImaginaryQuaternion) (h : ∀ g, Sp1.ad g v = v) : v = 0
+  := by
   by_contra hv
   let w := ‖v‖⁻¹ • v
   have hw : ‖w‖ = 1 := by
@@ -69,4 +70,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -17,7 +17,7 @@ open scoped Topology ContDiff
 
 noncomputable section
 
-namespace OAI.Analysis.LocalFlow
+namespace ExoticFourSphere.Analysis.LocalFlow
 
 variable {X E F : Type*} [TopologicalSpace X] [CompactSpace X]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -58,6 +58,7 @@ lemma norm_eval_le_one (x : X) : ‖(ContinuousMap.evalCLM ℝ x : C(X, E) →L[
   ContinuousLinearMap.opNorm_le_bound _ (by norm_num)
     (fun p => by rw [one_mul]; exact p.norm_coe_le_norm _)
 
+/-- Postcompose defined by `(⟨f, hf⟩ : C(E, F)).comp`. -/
 def postcompose {f : E → F} (hf : Continuous f) : C(X, E) → C(X, F) := (⟨f, hf⟩ : C(E, F)).comp
 
 omit [CompactSpace X] [NormedSpace ℝ E] [NormedSpace ℝ F] in
@@ -122,4 +123,4 @@ theorem contDiff_postcompose {K G : Type u} [NormedAddCommGroup K] [NormedSpace 
     ContDiff ℝ ∞ (postcompose (X := X) h.continuous) :=
   contDiff_infty.mpr fun n => contDiff_nat_postcompose n h
 
-end OAI.Analysis.LocalFlow
+end ExoticFourSphere.Analysis.LocalFlow

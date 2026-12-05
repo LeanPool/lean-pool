@@ -10,12 +10,15 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.BoundaryCom
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.ClosedAttachments
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.SitePushout
 
-namespace OAI
+/-!
+# Handles: Cancellation Model
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -83,7 +86,9 @@ lemma lowerThickening_test (w : CoversBoundary 1 g) (z : thickenedBlock P Q) :
 lemma exists_compatible_boundary_homeomorph (w : CoversBoundary 0 f) (v : CoversBoundary 1 g) :
     HasCompatibleHomeomorphism (upperThickening f) (lowerThickening g) := by
   have e := (RadialBody.disk P).prod (RadialBody.disk Q)
-  apply radialBody_ambientMap e (by simp [comp_def, Prod.map]; fun_prop) (continuousInjection_upperThickening w.continuousInjection) (continuousInjection_lowerThickening v.continuousInjection)
+  apply radialBody_ambientMap e (by simp [comp_def, Prod.map]; fun_prop)
+    (continuousInjection_upperThickening w.continuousInjection)
+    (continuousInjection_lowerThickening v.continuousInjection)
   · convert (e.prod RadialBody.radialBody_interval).compactRadialBody using 1
     ext z; rw [mem_union, upperThickening_test w, lowerThickening_test v]
     simp only [mem_ofPred_eq]; tauto
@@ -103,16 +108,16 @@ end DifferentialTopology.Handles
 
 end
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
-/-! Assembly of the cancelling pair model. Lower handle: thickenedBlock = Dp×Dq×I, upper handle also thickenedBlock, glued top to bottom. -/
+/-! Assembly of the cancelling pair model. Lower handle: thickenedBlock = Dp×Dq×I, upper handle
+also thickenedBlock, glued top to bottom. -/
 
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -164,17 +169,20 @@ omit [CompactSpace A] [T2Space A] [CompactSpace B] [T2Space B] [CompactSpace X] 
     [CompactSpace Y] [T2Space Y] [CompactSpace M] [T2Space M] [CompactSpace W] [T2Space W] in
 lemma exists_common_surgery_site
     (c : LowerCover x u l) (d : UpperCover y v r) (g : CompactPushout u v a b)
-    (e : GluedEmbeddings (prodMapRight I (cylinderSlice (handleBlock P Q) 1)) (prodMapRight I (cylinderSlice (handleBlock P Q) 0))
+    (e : GluedEmbeddings (prodMapRight I (cylinderSlice (handleBlock P Q) 1)) (prodMapRight I
+      (cylinderSlice (handleBlock P Q) 0))
       (a ∘ l) (b ∘ r)) :
     ∃ (z w : handleBlock P Q → thickenedBlock P Q) (n : I × thickenedBlock P Q → W),
-      HasCompatibleHomeomorphism z w ∧ SurgerySite (prodMapRight I z) (a ∘ x) n ∧ SurgerySite (prodMapRight I w) (b ∘ y) n := by
+      HasCompatibleHomeomorphism z w ∧ SurgerySite (prodMapRight I z) (a ∘ x) n ∧
+        SurgerySite (prodMapRight I w) (b ∘ y) n := by
   have h := (lo_compactPushout (handleBlock P Q)).idprod I
   obtain ⟨n, p, i, j⟩ := h.into e
   obtain ⟨f, k⟩ := coversBoundary_top (E := P)
   obtain ⟨t, m⟩ := coversBoundary_bottom (E := Q)
   refine ⟨_, _, n, exists_compatible_boundary_homeomorph k m,?_,?_⟩
   · apply SurgerySite.transfer_site g c.continuousInjection c.lowerCover d.upperCover p h.cover i j
-      (continuousInjection_prodMapRight _ (continuousInjection_upperThickening k.continuousInjection))
+      (continuousInjection_prodMapRight _ (continuousInjection_upperThickening
+        k.continuousInjection))
     · rintro ⟨i, z⟩
       rw [range_prodMapRight, upperThickening_test k, c.lower_eq]
       simp [prodMapRight, Prod.map]
@@ -187,8 +195,10 @@ lemma exists_common_surgery_site
         rw [v]; exact Prod.ext rfl (Prod.ext rfl ((lo_hi _ _).mpr ⟨rfl, rfl⟩))
       rw [range_prodMapRight, upperThickening_test k, d.upper_eq]
       simp [prodMapRight, Prod.map, isEndpoint, w]
-  · apply SurgerySite.transfer_site g.swap d.continuousInjection d.lowerCover c.upperCover p h.cover.swap j i
-      (continuousInjection_prodMapRight _ (continuousInjection_lowerThickening m.continuousInjection))
+  · apply SurgerySite.transfer_site g.swap d.continuousInjection d.lowerCover c.upperCover p
+    h.cover.swap j i
+      (continuousInjection_prodMapRight _ (continuousInjection_lowerThickening
+        m.continuousInjection))
     · rintro ⟨i, z⟩
       rw [range_prodMapRight, lowerThickening_test m, d.lower_eq]
       simp [prodMapRight, Prod.map]
@@ -208,4 +218,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

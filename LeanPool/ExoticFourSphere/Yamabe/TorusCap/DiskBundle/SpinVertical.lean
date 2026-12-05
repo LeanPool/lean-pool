@@ -8,9 +8,12 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Pullback
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.GaugeTransform
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
 
-namespace OAI
+/-!
+# Disk Bundle: Spin Vertical
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public section
 noncomputable section
 namespace Yamabe.TorusCap.DiskBundle.SpinBundle
@@ -39,7 +42,8 @@ theorem actW_A_lift {k : X → SpinGaugeGroup} {u : X → GaugeGroup}
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hu : SmoothWithin 1 u s x)
     (hk : SpinGaugeGroup.adj ∘ k = AdjointGaugeGroup.proj ∘ u) (c : Configuration X) :
     (Bundle.actWithin 1 1 k c s).A x = Bundle.gaugeWithin 1 1 u c.A s x := by
-  have hw : Bundle.SmoothBundleMapWithin 1 1 1 u s x := (Bundle.smoothFrameWithin_one.mpr hu).smoothBundleMapWithin
+  have hw : Bundle.SmoothBundleMapWithin 1 1 1 u s x := (Bundle.smoothFrameWithin_one.mpr
+    hu).smoothBundleMapWithin
   have he := Bundle.gaugeWithin_push AdjointGaugeGroup.proj hx hs hw c.A
   rw [Bundle.push_one, proj_push, proj_push] at he
   rw [Bundle.actWithin, Configuration.pair_A, nadj, hk]
@@ -64,4 +68,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -7,9 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
-namespace OAI
-
 /-! # Compact-set integrals -/
+
+namespace ExoticFourSphere
 
 open Set Filter Topology MeasureTheory
 
@@ -54,4 +54,4 @@ public theorem continuousOn_setIntegral_of_compact
 
 end Yamabe.Manifolds
 
-end OAI
+end ExoticFourSphere

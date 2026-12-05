@@ -8,9 +8,12 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.AntiSelfDual.DiracBlock
 public import LeanPool.ExoticFourSphere.Yamabe.Index.SymbolData
 
-namespace OAI
+/-!
+# Index: Round Symbol
+-/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 open scoped Yamabe.NormedInstances
 
 @[expose] public noncomputable section
@@ -19,7 +22,8 @@ namespace Yamabe.Index
 open Manifolds Monopole
 
 /-- Real scalar adjoint augmented anti-self-dual symbol. -/
-@[implicit_reducible] def scalarSymbol : SymbolData (AntiSelfDual.Target ℝ) (AntiSelfDual.Source ℝ) :=
+@[implicit_reducible] def scalarSymbol : SymbolData (AntiSelfDual.Target ℝ) (AntiSelfDual.Source
+  ℝ) :=
   (AntiSelfDual.block SpinGaugeGroup.rot 1 (Gram.std ℝ)
     ⟨fun x y => real_inner_comm y x, fun {_} => real_inner_self_pos.mpr⟩
     (fun _ _ _ => rfl)).flip
@@ -28,4 +32,4 @@ end Yamabe.Index
 
 end
 
-end OAI
+end ExoticFourSphere

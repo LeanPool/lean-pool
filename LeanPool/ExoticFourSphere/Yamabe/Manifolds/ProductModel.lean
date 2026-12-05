@@ -7,9 +7,9 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ChartCalculus
 import Mathlib.Analysis.Calculus.TangentCone.Prod
 
-namespace OAI
-
 /-! # Products and parameters -/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -46,7 +46,8 @@ lemma leafTargetOn_prod (p : X × Y) (s : Set X) (t : Set Y) :
 
 lemma coord_leafImage_prod (p q : X × Y) :
     coord p '' (chartSource p ∩ leafSet q) =
-      (coord p.1 '' (chartSource p.1 ∩ leafSet q.1)) ×ˢ (coord p.2 '' (chartSource p.2 ∩ leafSet q.2)) := by
+      (coord p.1 '' (chartSource p.1 ∩ leafSet q.1)) ×ˢ (coord p.2 '' (chartSource p.2 ∩ leafSet
+        q.2)) := by
   have hl : leafSet q = leafSet q.1 ×ˢ leafSet q.2 := Set.ext fun _ => Prod.ext_iff
   rw [chartSource_prod, hl, prod_inter_prod, coord_prod, prodMap_image_prod]
 
@@ -84,7 +85,8 @@ lemma smoothOn_back_projected [RegularModel X n] (z : Z) (g : Z → X)
     {e : G → E} (he : Smooth n e)
     (hgp : ∀ w, p (Space.parameter w) = Space.parameter (g w))
     (hge : ∀ w, e (coord z w) = coord (g z) (g w)) :
-    SmoothOn n (fun w => fromCoords (g z) (Param.mk (p (Param.val w.1))) (e w.2)) (chartImage z) := by
+    SmoothOn n (fun w => fromCoords (g z) (Param.mk (p (Param.val w.1))) (e w.2)) (chartImage z)
+      := by
   let p' : Param (Space.parameters Z) → Param (Space.parameters X) := p
   let f := Prod.map p' e
   have h : MapsTo f (chartImage z) (chartImage (g z)) := by
@@ -93,18 +95,22 @@ lemma smoothOn_back_projected [RegularModel X n] (z : Z) (g : Z → X)
   have hp' : Smooth n p' := smooth_reparam hp
   intro w hw
   have hf : SmoothWithin n f (chartImage z) w :=
-    ((hp' w.1).comp_smoothWithin smoothWithin_id.fst).prodMk ((he w.2).comp_smoothWithin smoothWithin_id.snd)
+    ((hp' w.1).comp_smoothWithin smoothWithin_id.fst).prodMk ((he w.2).comp_smoothWithin
+      smoothWithin_id.snd)
   exact (RegularModel.smoothOn_chartInverse (g z) (f w) (h hw)).comp hf h
 
 instance RegularModel.prod [RegularModel X n] [RegularModel Y n] : RegularModel (X × Y) n where
   mem z := by rw [chartSource_prod]; exact ⟨RegularModel.mem n _, RegularModel.mem n _⟩
-  isOpen z := by rw [chartSource_prod]; exact (RegularModel.isOpen n _).prod (RegularModel.isOpen n _)
+  isOpen z := by
+    rw [chartSource_prod]
+    exact (RegularModel.isOpen n _).prod (RegularModel.isOpen n _)
   leftInv z w hw := by
     rw [chartSource_prod] at hw
     exact Prod.ext (RegularModel.leftInv n z.1 hw.1) (RegularModel.leftInv n z.2 hw.2)
   smoothOn_coord z w hw := by
     rw [chartSource_prod] at hw
-    exact ((smoothAt_coord hw.1).comp_smoothWithin smoothWithin_id.fst).prodMk ((smoothAt_coord hw.2).comp_smoothWithin smoothWithin_id.snd)
+    exact ((smoothAt_coord hw.1).comp_smoothWithin smoothWithin_id.fst).prodMk ((smoothAt_coord
+      hw.2).comp_smoothWithin smoothWithin_id.snd)
   smoothOn_chartInverse z w hw :=
     (smoothOn_back_projected (n := n) z Prod.fst (by rw [chartSource_prod]; exact fun _ h => h.1)
       continuous_fst (e := Prod.fst) (by intro w; exact smoothWithin_id.fst)
@@ -129,7 +135,8 @@ lemma diffWithin_prodMk (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hf : SmoothW
     (hg : SmoothWithin 1 g s x) :
     diffWithin (fun x => (f x,g x)) s x =
       (diffWithin f s x).prod (diffWithin g s x) :=
-  diffWithin_eq (hs.uniqueDiffWithinLeaf hx) (hf.hasFDerivWithinAt_inChart.prodMk hg.hasFDerivWithinAt_inChart)
+  diffWithin_eq (hs.uniqueDiffWithinLeaf hx) (hf.hasFDerivWithinAt_inChart.prodMk
+    hg.hasFDerivWithinAt_inChart)
 
 lemma diff_prodMk (hf : SmoothAt 1 f x) (hg : SmoothAt 1 g x) :
     diff (fun x => (f x,g x)) x = (diff f x).prod (diff g x) :=
@@ -176,7 +183,8 @@ lemma diff_prod2 (z : X × Y) : diff Prod.snd z = .snd ℝ E F :=
 end
 
 section
-variable [RegularModel X 1] [RegularModel Y 1] [RegularModel Z 1] {y : Y} {t : Set Y} {f : X × Y → Z}
+variable [RegularModel X 1] [RegularModel Y 1] [RegularModel Z 1] {y : Y} {t : Set Y} {f : X × Y
+  → Z}
 
 lemma diffWithin_inl (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (y : Y) :
     diffWithin (fun x => (x,y)) s x = .inl ℝ E F := by
@@ -191,7 +199,7 @@ lemma diffWithin_inr (hy : y ∈ t) (ht : UniqueDiffOnLeaves t) (x : X) :
   exact h
 
 lemma diffWithin_left (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hy : y ∈ t)
-    (hf : SmoothWithin 1 f (s ×ˢ t) (x,y)) :
+    (hf : SmoothWithin 1 f (s ×ˢ t) (x, y)) :
     diffWithin (fun x => f (x,y)) s x =
       (diffWithin f (s ×ˢ t) (x,y)).comp (.inl ℝ E F) := by
   rw [← diffWithin_inl hx hs y]
@@ -199,19 +207,19 @@ lemma diffWithin_left (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hy : y ∈ t)
     (fun _ h => ⟨h,hy⟩)
 
 lemma diffWithin_right (hy : y ∈ t) (ht : UniqueDiffOnLeaves t) (hx : x ∈ s)
-    (hf : SmoothWithin 1 f (s ×ˢ t) (x,y)) :
+    (hf : SmoothWithin 1 f (s ×ˢ t) (x, y)) :
     diffWithin (fun y => f (x,y)) t y =
       (diffWithin f (s ×ˢ t) (x,y)).comp (.inr ℝ E F) := by
   rw [← diffWithin_inr hy ht x]
   exact diffWithin_comp (f := Prod.mk x) hy ht hf (smoothWithin_const.prodMk smoothWithin_id)
     (fun _ h => ⟨hx,h⟩)
 
-lemma diff_left (hf : SmoothAt 1 f (x,y)) :
+lemma diff_left (hf : SmoothAt 1 f (x, y)) :
     diff (fun x => f (x,y)) x = (diff f (x,y)).comp (.inl ℝ E F) := by
   have h := diffWithin_left (mem_univ x) uniqueDiffOnLeaves_univ (mem_univ y) hf.smoothWithin
   rwa [univ_prod_univ] at h
 
-lemma diff_right (hf : SmoothAt 1 f (x,y)) :
+lemma diff_right (hf : SmoothAt 1 f (x, y)) :
     diff (fun y => f (x,y)) y = (diff f (x,y)).comp (.inr ℝ E F) := by
   have h := diffWithin_right (mem_univ y) uniqueDiffOnLeaves_univ (mem_univ x) hf.smoothWithin
   rwa [univ_prod_univ] at h
@@ -338,16 +346,20 @@ section
 variable [RegularModel X 1]
 
 lemma chartInverse_diff_comp (hy : y ∈ chartSource x) :
-    (diffWithin (chartInverse x) (chartImage x) (fullChart x y)).comp (diff (coord x) y) = .id ℝ E := by
+    (diffWithin (chartInverse x) (chartImage x) (fullChart x y)).comp (diff (coord x) y)
+      = .id ℝ E := by
   have h := diffWithin_comp hy (uniqueDiffOnLeaves_chartSource x)
-    (RegularModel.smoothOn_chartInverse x (fullChart x y) ⟨_,hy,rfl⟩) (smoothOn_fullChart x _ hy) (fun _ h => ⟨_,h,rfl⟩)
+    (RegularModel.smoothOn_chartInverse x (fullChart x y) ⟨_,hy,rfl⟩) (smoothOn_fullChart x _
+      hy) (fun _ h => ⟨_,h,rfl⟩)
   rw [diffWithin_congr_on (f := chartInverse x ∘ fullChart x) (g := id) hy
       (fun _ h => chartInverse_fullChart h),
-    diffWithin_id hy (uniqueDiffOnLeaves_chartSource _), diffWithin_of_mem _ ((isOpen_chartSource x).mem_nhds hy)] at h
+    diffWithin_id hy (uniqueDiffOnLeaves_chartSource _), diffWithin_of_mem _
+      ((isOpen_chartSource x).mem_nhds hy)] at h
   exact h.symm
 
 lemma coord_diff_comp (hy : y ∈ chartSource x) :
-    (diff (coord x) y).comp (diffWithin (chartInverse x) (chartImage x) (fullChart x y)) = .id ℝ E := by
+    (diff (coord x) y).comp (diffWithin (chartInverse x) (chartImage x) (fullChart x y))
+      = .id ℝ E := by
   have hy' : fullChart x y ∈ chartImage x := ⟨_,hy,rfl⟩
   have h := diffWithin_comp_smoothAt hy' (uniqueDiffOnLeaves_chartImage _)
     (smoothAt_fullChart (mapsTo_chartInverse _ hy')) (RegularModel.smoothOn_chartInverse x _ hy')
@@ -366,11 +378,13 @@ lemma coe_coordDiff (hy : y ∈ chartSource x) :
     (coordDiff x hy : E →L[ℝ] E) = diff (coord x) y := rfl
 
 lemma coe_coordDiff_symm (hy : y ∈ chartSource x) :
-    ((coordDiff x hy).symm : E →L[ℝ] E) = diffWithin (chartInverse x) (chartImage x) (fullChart x y) := rfl
+    ((coordDiff x hy).symm : E →L[ℝ] E) = diffWithin (chartInverse x) (chartImage x) (fullChart
+      x y) := rfl
 
 lemma coe_coordDiff_symm_leaf (hy : y ∈ chartSource x) :
     ((coordDiff x hy).symm : E →L[ℝ] E) =
-      diffWithin (fromCoords x (fullChart x y).1) (coord x '' (chartSource x ∩ leafSet y)) (coord x y) := by
+      diffWithin (fromCoords x (fullChart x y).1) (coord x '' (chartSource x ∩ leafSet y))
+        (coord x y) := by
   rw [coe_coordDiff_symm, diffWithin_param, chartImage_slice]
   rfl
 
@@ -389,4 +403,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

@@ -11,11 +11,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.OrbitGrade
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorLift
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeAd
 
-namespace OAI
-
 /-!
 Ingredients for the calibration correction and prescriptions.
 -/
+
+namespace ExoticFourSphere
 
 public section
 
@@ -83,4 +83,4 @@ end Yamabe.Monopole.Calibration
 
 end
 
-end OAI
+end ExoticFourSphere

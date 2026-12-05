@@ -9,14 +9,13 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.Resizing
 
 /-! Changing the attaching frames of a surgery. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -34,7 +33,8 @@ lemma pivot_radialCoordinates (x : unitEuclideanSphere n) (y : unitEuclideanSphe
     change ‖(radialCoordinates x y r).2‖ • _ = _
     rw [norm_snd_radialCoordinates x y p.le])
 
-@[simp] lemma norm_swapRadialCoordinates (u : attachingChartDomain n m) : ‖(swapRadialCoordinates u).2‖ = ‖u.2‖ :=
+@[simp] lemma norm_swapRadialCoordinates (u : attachingChartDomain n m)
+  : ‖(swapRadialCoordinates u).2‖ = ‖u.2‖ :=
   norm_snd_radialCoordinates _ _ (norm_nonneg _)
 
 lemma swapRadialCoordinates_ne_zero (p : u.2 ≠ 0) : (swapRadialCoordinates u).2 ≠ 0 :=
@@ -42,7 +42,8 @@ lemma swapRadialCoordinates_ne_zero (p : u.2 ≠ 0) : (swapRadialCoordinates u).
 
 @[fun_prop] lemma pivot_smoothAt (p : u.2 ≠ 0) : SmoothAt swapRadialCoordinates u :=
   ((SmoothAt.snd _).thenComp (SmoothAt.radialDirection_smoothAt p)).mk
-    (((SmoothAt.snd _).thenComp (SmoothAt.norm' p)).smul ((SmoothAt.fst _).thenComp (SmoothAt.sphere_inclusion _)))
+    (((SmoothAt.snd _).thenComp (SmoothAt.norm' p)).smul ((SmoothAt.fst _).thenComp
+      (SmoothAt.sphere_inclusion _)))
 
 lemma swapRadialCoordinates_involutive [Nonempty (unitEuclideanSphere n)] (p : u.2 ≠ 0) :
     swapRadialCoordinates (swapRadialCoordinates u) = u := by
@@ -53,8 +54,10 @@ lemma swapRadialCoordinates_involutive [Nonempty (unitEuclideanSphere n)] (p : u
 lemma pivot_inverseGerms [Nonempty (unitEuclideanSphere n)] (p : u.2 ≠ 0) :
     InverseGerms swapRadialCoordinates swapRadialCoordinates u :=
   ⟨⟨pivot_smoothAt p, pivot_smoothAt (swapRadialCoordinates_ne_zero p), (ContinuousAt.eventually_ne
-    continuousAt_snd p).mono fun _ h => swapRadialCoordinates_involutive h⟩, (ContinuousAt.eventually_ne
-    continuousAt_snd (swapRadialCoordinates_ne_zero p)).mono fun _ h => swapRadialCoordinates_involutive h⟩
+    continuousAt_snd p).mono fun _ h => swapRadialCoordinates_involutive h⟩,
+      (ContinuousAt.eventually_ne
+    continuousAt_snd (swapRadialCoordinates_ne_zero p)).mono fun _ h =>
+      swapRadialCoordinates_involutive h⟩
 
 lemma pivot_localDiffeoAt (p : u.2 ≠ 0) : LocalDiffeoAt swapRadialCoordinates u := by
   have : Nonempty (unitEuclideanSphere n) := ⟨u.1⟩
@@ -65,7 +68,8 @@ lemma turn_radialDirection {x : euclidean m} (p : x ≠ 0) :
 
 omit [Nonempty (unitEuclideanSphere m)] in
 lemma unitEuclideanSphere_ne (q : 0 < n) : Nonempty (unitEuclideanSphere n) := by
-  have : Nontrivial (euclidean n) := finrank_pos_iff.mp (show 0 < finrank ℝ (euclidean n) by simpa using q)
+  have : Nontrivial (euclidean n) := finrank_pos_iff.mp (show 0 < finrank ℝ (euclidean n) by
+    simpa using q)
   exact ⟨normalize (Classical.choose_spec (exists_ne (0 : euclidean n)))⟩
 
 omit [Nonempty (unitEuclideanSphere m)] in
@@ -100,4 +104,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

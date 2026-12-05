@@ -8,8 +8,6 @@ module
 public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Basic.Real.Basic
 
-namespace OAI
-
 /-!
 # Pants block labels
 
@@ -35,20 +33,26 @@ crosses 2→7, then k→5, and `τ` closes it by a *negative* half-turn
 in the cuff-5 angle.
 -/
 
+namespace ExoticFourSphere
+
 @[expose] public section
 namespace Yamabe.Surgery
 
 /-- A block and a cuff index; as seam, always based at the first factor. -/
 @[ext]
 structure Seam where
+  /-- Block of `Seam`, of type `Bool`. -/
   block : Bool
+  /-- Cuff of `Seam`, of type `Fin 3`. -/
   cuff : Fin 3
 deriving DecidableEq, Inhabited
 
 /-- One of the 18 corners in the two blocks before gluings. -/
 @[ext]
 structure Sector where
+  /-- Edge of `Sector`, of type `Seam`. -/
   edge : Seam
+  /-- Cuff of `Sector`, of type `Fin 3`. -/
   cuff : Fin 3
 deriving DecidableEq, Inhabited
 
@@ -103,6 +107,7 @@ def dst : Seam → Seam :=
 def source : Seam → Seam :=
   six ⟨false,0⟩ ⟨true,0⟩ ⟨true,2⟩   ⟨true,1⟩ ⟨false,1⟩ ⟨false,2⟩
 
+/-- Sign defined by `six (-1) 1 1 1 (-1) (-1)`. -/
 def sign : Seam → ℤ := six (-1) 1 1 1 (-1) (-1)
 
 def twist : Seam → Fin 3 → ℤ :=
@@ -133,6 +138,7 @@ end Seam
 
 namespace Sector
 
+/-- Second defined by `⟨s.edge.block,s.cuff⟩`. -/
 def second (s : Sector) : Seam := ⟨s.edge.block,s.cuff⟩
 
 def next (s : Sector) : Sector :=
@@ -153,4 +159,4 @@ end Yamabe.Surgery
 
 end
 
-end OAI
+end ExoticFourSphere

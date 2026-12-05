@@ -9,20 +9,20 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.TerminalMod
 
 /-! Propagating a local condition across regular sheets and their junctions. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
 structure PropagatesOnSheets (W P : Set complexTwoSpace) : Prop where
   regular : P ⊆ regularLocus W
   locallyConstant:∀x∈regularLocus W,∀ᶠy in 𝓝 x, y∈regularLocus W→(x∈P ↔ y∈P)
-  crossesJunction:∀{χ},HasJunctionModel W χ→(∀ᶠy in 𝓝 0,y∈offAxisSheet→χ y∈P)→∃ᶠz in 𝓝 0,z∈transverseHalfPlane ∧ χ z∈P
+  crossesJunction:∀{χ},HasJunctionModel W χ→(∀ᶠy in 𝓝 0,y∈offAxisSheet→χ y∈P)→∃ᶠz in 𝓝
+    0,z∈transverseHalfPlane ∧ χ z∈P
 
 /-- Frequent on H near A. -/
 def AccessibleFrom(A H P:Set complexTwoSpace):Prop:=∃x∈A, ∃ᶠy in 𝓝 x, y∈H ∧ y∈P
@@ -37,12 +37,15 @@ structure PropagationPiece (g : FramedCircle) (M B : Set complexTwoSpace) : Prop
   propagation : M = g.support ∨ (BoundaryModel g M closedUnitDisk ∧
       ∀ W P,
        AgreeNear (M\(g.support ∪ B)) M W →
-       PropagatesOnSheets W P → AccessibleFrom g.support (M\g.support) P → CountablyParametrized 1 (M\P))
+       PropagatesOnSheets W P → AccessibleFrom g.support (M\g.support) P →
+         CountablyParametrized 1 (M\P))
 
 variable {g : FramedCircle} {A B K H M N W P S : Set complexTwoSpace}
-lemma FramedCircle.parametrizedDimension (g : FramedCircle) : CountablyParametrized 1 g.support := by
+lemma FramedCircle.parametrizedDimension (g : FramedCircle) : CountablyParametrized 1 g.support
+  := by
  rw [g.image_eq_range_circle,←image_univ]
- exact countablyParametrized_source g.circle (fun _ _ => g.smoothAt _) (by intro _ _; rw[size_unitCircle])
+ exact countablyParametrized_source g.circle (fun _ _ => g.smoothAt _) (by intro _ _;
+   rw[size_unitCircle])
 
 lemma FramedCircle.propagationPiece (g : FramedCircle) : PropagationPiece g g.support B :=
     ⟨g.isCompact_image, Subset.rfl, Or.inl rfl⟩
@@ -59,7 +62,8 @@ lemma PropagatesOnSheets.full (u : PropagatesOnSheets W P) (h : CountablyParamet
     P = regularLocus W := by
  refine Subset.antisymm u.regular ?_
  intro x i
- obtain ⟨z, ⟨m, b⟩, t⟩ := ((RegularSheetPoint.frequently_regular_outside i h).and_eventually (u.locallyConstant _ i)).exists
+ obtain ⟨z, ⟨m, b⟩, t⟩ := ((RegularSheetPoint.frequently_regular_outside i h).and_eventually
+   (u.locallyConstant _ i)).exists
  exact (t m).mpr <| not_not.mp fun v => b ⟨regularLocus_sub m, v⟩
 
 lemma PropagatesOnSheets.propagate_connected (u : PropagatesOnSheets W P)
@@ -102,17 +106,22 @@ lemma regularImage_eq : t.regularImage = t.interiorImage \ ⋃i, (t.outgoingBoun
       obtain ⟨p, i, r, u⟩ := (t.sites.axisCircles_iff).mp m; exact mem_iUnion.mpr ⟨(⟨_, i⟩, r), u⟩
     intro m
     obtain ⟨i, x, rfl⟩ := mem_iUnion.mp m; exact t.sites.generatingCircle_axisCircles i.1.prop _ x
- rw[t.interiorImage_eq_image, regularImage, HandleSites.regularInterior, (t.embeddingOn_parametrization.injOn.mono (show t.sites.interior ⊆ t.sites.surface from sdiff_subset)).image_sdiff_subset
-     (show t.sites.axisCircles ⊆ t.sites.interior from t.sites.axisCircles_subset_interior), h, image_iUnion]
+ rw[t.interiorImage_eq_image, regularImage, HandleSites.regularInterior,
+   (t.embeddingOn_parametrization.injOn.mono (show t.sites.interior ⊆ t.sites.surface from
+   sdiff_subset)).image_sdiff_subset
+     (show t.sites.axisCircles ⊆ t.sites.interior from t.sites.axisCircles_subset_interior), h,
+       image_iUnion]
  simp_rw[←range_comp t.parametrization]
  congr; ext i
  simp[FramedCircle.image_eq_range_circle, t.circle_outgoingBoundary]
 
-lemma regularImage_pre : IsPreconnected t.regularImage := t.sites.preconnected_regularInterior.image _
+lemma regularImage_pre : IsPreconnected t.regularImage :=
+  t.sites.preconnected_regularInterior.image _
     (t.continuousOn_parametrization.mono (sdiff_subset.trans sdiff_subset))
 lemma regularImage_parametrizedDimension : CountablyParametrized 1 (t.image\t.regularImage) := by
  rw[regularImage_eq]
- apply (t.attachingBoundary.parametrizedDimension.union (countablyParametrized_iUnion (fun i => (t.outgoingBoundary i).parametrizedDimension))).subset
+ apply (t.attachingBoundary.parametrizedDimension.union (countablyParametrized_iUnion (fun i =>
+   (t.outgoingBoundary i).parametrizedDimension))).subset
  unfold interiorImage; grind
 end FramedSurface
 
@@ -122,7 +131,8 @@ include h
 
 lemma covers (i : t.Outlet) : C i ⊆ supportWithOutlets t C \ t.attachingBoundary.support := by
  refine fun x m => ⟨Or.inr (mem_iUnion.mpr ⟨_, m⟩), fun v =>?_⟩
- exact (t.outgoingBoundary_subset_interior i (h.overlaps i ▸ mem_inter (t.attachingBoundary_subset_image v) m)).2 v
+ exact (t.outgoingBoundary_subset_interior i (h.overlaps i ▸ mem_inter
+   (t.attachingBoundary_subset_image v) m)).2 v
 lemma contains (i : t.Outlet) : Disjoint t.regularImage (C i) := by
  rw[t.regularImage_eq]
  exact disjoint_left.mpr fun _ x y =>
@@ -130,7 +140,8 @@ lemma contains (i : t.Outlet) : Disjoint t.regularImage (C i) := by
 lemma markedPoint_free (i : t.Outlet) {j : t.Outlet} (n : i ≠ j) : t.markedPoint i ∉ C j :=
    fun y => t.markedPoint_only i n (h.overlaps j ▸ mem_inter (t.exit_node i).1 y)
 
-lemma regularImage_attachingRegion:∀x∈t.attachingBoundary.support,∀ᶠw in 𝓝 x,w∈supportWithOutlets t C \ t.attachingBoundary.support→w∈t.regularImage:=by
+lemma regularImage_attachingRegion:∀x∈t.attachingBoundary.support,∀ᶠw in 𝓝
+  x,w∈supportWithOutlets t C \ t.attachingBoundary.support→w∈t.regularImage:=by
  intro x m
  filter_upwards [eventually_all.mpr (fun i =>
    (h.propagationPieces i).compact.isClosed.isOpen_compl.mem_nhds (fun u => (h.covers i u).2 m))]
@@ -138,37 +149,44 @@ lemma regularImage_attachingRegion:∀x∈t.attachingBoundary.support,∀ᶠw in
  rw[t.regularImage_eq]
  have e : w ∉⋃i, C i := fun y => by obtain ⟨i, q⟩ := mem_iUnion.mp y; exact d i q
 
- exact ⟨⟨v.1.resolve_right e, v.2⟩, fun y => e (iUnion_mono (fun i => (h.propagationPieces i).containsBoundary) y)⟩
+ exact ⟨⟨v.1.resolve_right e, v.2⟩, fun y => e (iUnion_mono (fun i =>
+   (h.propagationPieces i).containsBoundary) y)⟩
 
 lemma regularImage_rest :
     AgreeNear t.regularImage t.image (supportWithOutlets t C) := by
  intro x m
  filter_upwards [eventually_all.mpr (fun i =>
-   (h.propagationPieces i).compact.isClosed.isOpen_compl.mem_nhds (disjoint_left.mp (h.contains i) m))]
+   (h.propagationPieces i).compact.isClosed.isOpen_compl.mem_nhds (disjoint_left.mp (h.contains
+     i) m))]
      with w d
  exact or_iff_left (fun y => by obtain ⟨_, q⟩ := mem_iUnion.mp y; exact d _ q)
 
 lemma regularSheet_subset
    (u : PropagatesOnSheets W P)
-   (a : AgreeNear (supportWithOutlets t C \ (t.attachingBoundary.support ∪ B)) (supportWithOutlets t C) W)
-   (r : AccessibleFrom t.attachingBoundary.support (supportWithOutlets t C\t.attachingBoundary.support) P) :
+   (a : AgreeNear (supportWithOutlets t C \ (t.attachingBoundary.support ∪ B))
+     (supportWithOutlets t C) W)
+   (r : AccessibleFrom t.attachingBoundary.support (supportWithOutlets t
+     C\t.attachingBoundary.support) P) :
    t.regularImage ⊆ P := by
  refine u.propagate_connected (t.regularImage_pre) (fun x i => ?_)
     (r.nonempty_inter_of_local_inclusion h.regularImage_attachingRegion)
  have j := t.regularImage_eq ▸ i
  exact (show RegularSheetPoint t.image x from t.regularLocus j.1).congrNear
-   ((h.regularImage_rest _ i).mp ((a _ ⟨Or.inl j.1.1, not_or.mpr ⟨j.1.2, disjoint_left.mp h.disjoint j.1.1⟩⟩).mono fun _ h e => h.trans e))
+   ((h.regularImage_rest _ i).mp ((a _ ⟨Or.inl j.1.1, not_or.mpr ⟨j.1.2,
+     disjoint_left.mp h.disjoint j.1.1⟩⟩).mono fun _ h e => h.trans e))
 
 lemma attached_subset (i : t.Outlet) : C i ⊆ supportWithOutlets t C :=
    (h.covers i).trans sdiff_subset
 
 lemma local_union_eq (i : t.Outlet)
-   (a : AgreeNear (supportWithOutlets t C \ (t.attachingBoundary.support ∪ B)) (supportWithOutlets t C) W) :
+   (a : AgreeNear (supportWithOutlets t C \ (t.attachingBoundary.support ∪ B))
+     (supportWithOutlets t C) W) :
    ∀ᶠx in 𝓝 (t.markedPoint i),x∈W ↔ x∈t.image∪C i:=by
  filter_upwards[a _ ⟨Or.inl (t.exit_node i).1,
     not_or.mpr ⟨(t.exit_node i).2, disjoint_left.mp h.disjoint (t.exit_node i).1⟩⟩,
     eventually_all.mpr (fun j => eventually_all.mpr fun n : i ≠ j =>
-     (show ∀ᶠx in 𝓝 (t.markedPoint i),x∉C j from (h.propagationPieces j).compact.isClosed.isOpen_compl.mem_nhds (h.markedPoint_free _ n)))]
+     (show ∀ᶠx in 𝓝 (t.markedPoint i),x∉C j from (h.propagationPieces
+       j).compact.isClosed.isOpen_compl.mem_nhds (h.markedPoint_free _ n)))]
     with x u d
  rw[u]
  refine ⟨?_, fun y => union_subset (show t.image ⊆ supportWithOutlets t C from subset_union_left)
@@ -180,7 +198,8 @@ lemma local_union_eq (i : t.Outlet)
 
 lemma accessible_outlet (i : t.Outlet)
    (u : PropagatesOnSheets W P)
-   (a : AgreeNear (supportWithOutlets t C \ (t.attachingBoundary.support ∪ B)) (supportWithOutlets t C) W)
+   (a : AgreeNear (supportWithOutlets t C \ (t.attachingBoundary.support ∪ B))
+     (supportWithOutlets t C) W)
    (z : t.regularImage ⊆ P)
    (d : BoundaryModel (t.outgoingBoundary i) (C i) closedUnitDisk) :
    AccessibleFrom (t.outgoingBoundary i).support (C i\(t.outgoingBoundary i).support) P := by
@@ -188,14 +207,16 @@ lemma accessible_outlet (i : t.Outlet)
  let n := t.junctionChart_app i
  rw [←t.at_markedPoint i]
  apply n.smoothAt.continuousAt.frequently
- have l := u.crossesJunction (t.hasJunctionModel _ d (h.local_union_eq _ a)) ((t.firstSheet_model i).mono fun _ w m => z (w.2 m))
+ have l := u.crossesJunction (t.hasJunctionModel _ d (h.local_union_eq _ a))
+   ((t.firstSheet_model i).mono fun _ w m => z (w.2 m))
  refine (l.and_eventually ((t.firstSheet_model i).and (t.secondSheet_model i d))).mono ?_
  rintro y ⟨⟨⟨m, k, f⟩, p⟩, ⟨x,-⟩, j⟩
  refine ⟨⟨j.mpr ⟨m, k, f.le⟩, fun v => f.ne' ?_⟩, p⟩
  exact congr_arg Complex.re (x.mp (t.outgoingBoundary_subset_interior _ v).1)
 
 lemma restrict
-   (a : AgreeNear (supportWithOutlets t C \ (t.attachingBoundary.support ∪ B)) (supportWithOutlets t C) W) (i : t.Outlet) :
+   (a : AgreeNear (supportWithOutlets t C \ (t.attachingBoundary.support ∪ B))
+     (supportWithOutlets t C) W) (i : t.Outlet) :
    AgreeNear (C i\((t.outgoingBoundary i).support ∪ B)) (C i) W := by
  intro x m
  have b := not_or.mp m.2
@@ -223,7 +244,8 @@ lemma propagationPiece : PropagationPiece t.attachingBoundary (supportWithOutlet
  intro W P a u r
  have e := h.regularSheet_subset u a r
  rw[supportWithOutlets, union_sdiff_distrib, iUnion_sdiff]
- refine CountablyParametrized.union (t.regularImage_parametrizedDimension.subset (sdiff_subset_sdiff_right e)) (countablyParametrized_iUnion fun i =>?_)
+ refine CountablyParametrized.union (t.regularImage_parametrizedDimension.subset
+   (sdiff_subset_sdiff_right e)) (countablyParametrized_iUnion fun i =>?_)
  rcases (h.propagationPieces i).propagation with z|z
  · rw[z]; exact (FramedCircle.parametrizedDimension _).subset sdiff_subset
  exact z.2 _ _ (h.restrict a i) u <| h.accessible_outlet i u a e z.1
@@ -245,4 +267,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

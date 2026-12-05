@@ -8,11 +8,11 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorScalar
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeAlgebra
 import Mathlib.Tactic.FinCases
 
-namespace OAI
-
 /-!
 The infinitesimal gauge action on spinors is given by skew-Hermitian operators.
 -/
+
+namespace ExoticFourSphere
 
 public noncomputable section
 namespace Yamabe.Monopole.Spinor
@@ -21,6 +21,7 @@ open scoped Quaternion Matrix ComplexConjugate
 
 /-! ## Matrix helpers -/
 
+/-- Abbreviation for `Matrix Weight Weight ℂ`. -/
 abbrev Mat := Matrix Weight Weight ℂ
 
 private def mulVec (A : Mat) : Spinor →L[ℝ] Spinor := by
@@ -70,7 +71,9 @@ theorem CommutesJ.add {A B : Mat} (h : CommutesJ A) (h' : CommutesJ B) : Commute
   intro v
   rw [map_add, _root_.add_apply, _root_.add_apply, h v, h' v, map_add]
 
+/-- Abbreviation for `Matrix (Fin 2) (Fin 2) ℂ`. -/
 abbrev M₂ := Matrix (Fin 2) (Fin 2) ℂ
+/-- Abbreviation for `Matrix (Fin 3) (Fin 3) ℂ`. -/
 abbrev M₃ := Matrix (Fin 3) (Fin 3) ℂ
 
 /-- Tensor product on both summands. -/
@@ -88,8 +91,8 @@ theorem flipReal_one {n : ℕ} (s : Fin n → ℂ) : FlipReal s 1 := by
   by_cases h : i = k <;> simp [Matrix.one_apply, h]
 
 theorem commutesJ_tensor {A B C : M₂} {S : M₃} {D : M₂}
-    (hA : FlipReal ![1,-1] A) (hB : FlipReal ![1,-1] B)
-    (hC : FlipReal ![1,-1] C) (hS : FlipReal ![1,-1,1] S)
+    (hA : FlipReal ![1, -1] A) (hB : FlipReal ![1, -1] B)
+    (hC : FlipReal ![1, -1] C) (hS : FlipReal ![1, -1, 1] S)
     (hD : FlipReal (fun _ => 1) D) :
     CommutesJ (tensor A B C S D) := by
   apply commutesJ_of
@@ -127,6 +130,7 @@ theorem tensor_adjoint (A B C : M₂) (S : M₃) (D : M₂) :
 @[expose] def charge (x : GaugeAlgebra) : Fin 2 → ℂ :=
   ![Complex.I * x (.inr ()), -(Complex.I * x (.inr ()))]
 
+/-- Charge mat defined by `Matrix.diagonal (charge x)`. -/
 @[expose] def chargeMat (x : GaugeAlgebra) : M₂ := Matrix.diagonal (charge x)
 
 @[expose] def infMat (x : GaugeAlgebra) : Mat :=
@@ -139,11 +143,13 @@ private theorem doubleMat_linearization (r : Fin 3) (c : ℝ) (x y : GaugeAlgebr
   apply Matrix.ext; intro i k
   fin_cases i <;> fin_cases k <;> simp [doubleMat, cart, upper] <;> ring
 
-private theorem doubleMat_flip (r : Fin 3) (x : GaugeAlgebra) : FlipReal ![1,-1] (doubleMat r x) := by
+private theorem doubleMat_flip (r : Fin 3) (x : GaugeAlgebra) : FlipReal ![1,-1] (doubleMat r x)
+  := by
   intro i k
   fin_cases i <;> fin_cases k <;> simp [doubleMat, cart]
 
-private theorem doubleMat_adj (r : Fin 3) (x : GaugeAlgebra) : (doubleMat r x)ᴴ = -doubleMat r x := by
+private theorem doubleMat_adj (r : Fin 3) (x : GaugeAlgebra) : (doubleMat r x)ᴴ = -doubleMat r x
+  := by
   apply Matrix.ext; intro i k
   fin_cases i <;> fin_cases k <;> simp [doubleMat, cart]
 
@@ -193,7 +199,8 @@ end
 private theorem infMat_linearization (c : ℝ) (x y : GaugeAlgebra) :
     infMat (c • x + y) = c • infMat x + infMat y := by
   unfold infMat
-  rw [doubleMat_linearization, doubleMat_linearization, doubleMat_linearization, tripMat_linearization, chargeMat_linearization]
+  rw [doubleMat_linearization, doubleMat_linearization, doubleMat_linearization,
+    tripMat_linearization, chargeMat_linearization]
   apply Matrix.ext
   rintro (⟨a,b,c'⟩ | ⟨a,b,d⟩) (⟨u,v,w⟩ | ⟨u,v,w⟩) <;>
     simp <;> ring
@@ -217,7 +224,8 @@ private theorem infMat_add (x y : GaugeAlgebra) : infMat (x+y) = infMat x + infM
 
 /-- The skew infinitesimal gauge action. -/
 def act : GaugeAlgebra →L[ℝ] Spinor →L[ℝ] Spinor := by
-  refine LinearMap.toContinuousLinearMap (operator.comp (⟨⟨infMat,infMat_add⟩,?_⟩ : GaugeAlgebra →ₗ[ℝ] Mat))
+  refine LinearMap.toContinuousLinearMap (operator.comp (⟨⟨infMat,infMat_add⟩,?_⟩
+    : GaugeAlgebra →ₗ[ℝ] Mat))
   intro c x
   exact add_right_cancel ((infMat_add (c • x) 0).symm.trans (infMat_linearization _ _ _))
 
@@ -336,4 +344,4 @@ end Yamabe.Monopole.Spinor
 
 end
 
-end OAI
+end ExoticFourSphere

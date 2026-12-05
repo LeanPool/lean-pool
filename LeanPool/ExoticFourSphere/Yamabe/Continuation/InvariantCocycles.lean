@@ -22,8 +22,6 @@ import Mathlib.Topology.EMetricSpace.Paracompact
 import Mathlib.Topology.LocallyConstant.Basic
 import Mathlib.Topology.Metrizable.Uniformity
 
-namespace OAI
-
 /-!
 # Making a cocycle simultaneously invariant
 
@@ -55,6 +53,8 @@ values of the differences by a single b again reduces to doing it in the
 coinduced module; there we take pointwise "limits" (`limitDifferences`).
 `allDifferences` organizes this using Zorn's lemma.
 -/
+
+namespace ExoticFourSphere
 
 namespace Yamabe.Continuation.RationalCohomology.Deck
 
@@ -230,7 +230,8 @@ theorem allDifferences (hd : IntegratesDiff D M) (P : D → M → Prop)
     have : IsDirectedOrder s := by
       constructor
       intro a b
-      exact (hs.total a.property b.property).elim (fun h => ⟨b, h, le_rfl⟩) (fun h => ⟨a, le_rfl, h⟩)
+      exact (hs.total a.property b.property).elim (fun h => ⟨b, h, le_rfl⟩) (fun h => ⟨a,
+        le_rfl, h⟩)
     have := ne.coe_sort
     -- Take the limit in coinduced coordinates. This need not preserve any
     -- structure beyond the stabilizing differences!
@@ -280,7 +281,7 @@ variable {A G : Type*} [TopologicalSpace A] [Group A] [IsTopologicalGroup A]
     [TopologicalSpace G] [Group G] (f : A →ₜ* G)
 
 omit [IsTopologicalGroup A] in
-lemma constant (hf : IsLocalHomeomorph f) {d : A → A} {x : A} (hd : ContinuousAt d x)
+lemma constValue (hf : IsLocalHomeomorph f) {d : A → A} {x : A} (hd : ContinuousAt d x)
     (he : ∀ᶠ y in 𝓝 x, f (d y) = 1) :
     ∀ᶠ y in 𝓝 x, d y = d x := by
   obtain ⟨U, ho, hx, hi⟩ := hf.isLocallyInjective (d x)
@@ -296,7 +297,7 @@ public theorem central [PreconnectedSpace A] (hf : IsLocalHomeomorph f) (g : f.k
   have lc : IsLocallyConstant d := by
     rw [IsLocallyConstant.iff_eventually_eq]
     intro y
-    refine constant f hf hd.continuousAt (Eventually.of_forall fun z => ?_)
+    refine constValue f hf hd.continuousAt (Eventually.of_forall fun z => ?_)
     dsimp only [d]
     rw [map_mul, map_mul, show f g = 1 from g.property, mul_one, map_inv, mul_inv_cancel]
   have h := lc.apply_eq_of_preconnectedSpace x 1
@@ -338,7 +339,7 @@ public theorem labels [MetrizableSpace G] (hf : IsLocalHomeomorph f) (surj : Sur
     rw [map_mul, map_inv, h, mul_inv_cancel]
   have lc (x : A) (i : G) (hi : f x ∈ V i) : ∀ᶠ y in 𝓝 x, d i y = d i x := by
     have hx := sub i hi
-    apply constant f hf
+    apply constValue f hf
     · exact continuousAt_id.mul (((e i).symm.continuousAt hx).comp f.continuous.continuousAt).inv
     · have hevent : ∀ᶠ y in 𝓝 x, f y ∈ (e i).target :=
         f.continuous.continuousAt ((e i).open_target.mem_nhds hx)
@@ -382,7 +383,8 @@ theorem integrates {D X : Type*} [CommGroup D] [TopologicalSpace X]
   let b : TupleCochain X := ⟨fun x => (a (L x)).run x⟩
   refine ⟨cochainComplex.of b, fun g z h => ?_⟩
   have aux (k : D) :
-      cochainComplex.of (TupleCochain.pull (t g) (a (g * k)) - a k) = cochainComplex.of (cochainComplex.representative z) := by
+      cochainComplex.of (TupleCochain.pull (t g) (a (g * k)) - a k)
+        = cochainComplex.of (cochainComplex.representative z) := by
     rw [map_sub, ← cochainComplex.pull_of, ← act]
     simp only [a, cochainComplex.of_rep]
     rw [mul_comm g k, ← mul_smul, mul_inv_rev, ← mul_assoc, mul_inv_cancel, one_mul,
@@ -408,7 +410,8 @@ public theorem invariant {D X : Type*} [CommGroup D] [TopologicalSpace X]
       ∃ z, (cochainComplex X).d z = cochainComplex.pull (t g) a - a ∧
         ∀ h, cochainComplex.pull (t h) a = a → cochainComplex.pull (t h) z = z)
     {c : cochainComplex X} (hc : (cochainComplex X).d c = 0) :
-    ∃ b, ∀ g, cochainComplex.pull (t g) (c - (cochainComplex X).d b) = c - (cochainComplex X).d b := by
+    ∃ b, ∀ g, cochainComplex.pull (t g) (c - (cochainComplex X).d b)
+      = c - (cochainComplex X).d b := by
   let : DistribMulAction D (cochainComplex X) := {
     smul g a := cochainComplex.pull (t g) a
     one_smul a := by
@@ -438,7 +441,8 @@ theorem point_constant {X : Type*} [TopologicalSpace X] [PreconnectedSpace X]
   have h : IsLocallyConstant (cochainComplex.point a) := by
     rw [IsLocallyConstant.iff_eventually_eq]
     intro z
-    rw [← cochainComplex.notMem_supp_d_embed, cochainComplex.embed_point, RationalComplex.d_project, ha, map_zero, supp_zero]
+    rw [← cochainComplex.notMem_supp_d_embed, cochainComplex.embed_point,
+      RationalComplex.d_project, ha, map_zero, supp_zero]
     exact id
   exact h.apply_eq_of_preconnectedSpace _ _
 
@@ -448,11 +452,13 @@ on fibers, so descend. Stated for homomorphisms for convenience. -/
 public theorem one_injective {E X : Type*} [TopologicalSpace E] [Group E] [IsTopologicalGroup E]
     [TopologicalSpace X] [Group X]
     (q : E →ₜ* X) (hs : Surjective q) (ho : IsOpenMap q) [PreconnectedSpace q.ker]
-    {a : H X} (ha : (cochainComplex X).ClassHasDegree 1 a) (hz : H.pull ⟨q, q.continuous⟩ a = 0) : a = 0 := by
+    {a : H X} (ha : (cochainComplex X).ClassHasDegree 1 a) (hz : H.pull ⟨q, q.continuous⟩ a = 0)
+      : a = 0 := by
   let Q : C(E, X) := ⟨q, q.continuous⟩
   obtain ⟨c, hi, hc, rfl⟩ := ha.rep
   change H.pull Q _ = 0 at hz
-  rw [H.pull_cl _ hc, (cochainComplex E).cl_zero (by rw [cochainComplex.d_pull, hc, map_zero])] at hz
+  rw [H.pull_cl _ hc, (cochainComplex E).cl_zero (by rw [cochainComplex.d_pull, hc,
+    map_zero])] at hz
   obtain ⟨b, hb⟩ := hz
   have fiber (x y : E) (h : q x = q y) : cochainComplex.point b x = cochainComplex.point b y := by
     let u : C(q.ker, E) := ⟨fun k => x * k, continuous_const.mul continuous_subtype_val⟩
@@ -461,20 +467,25 @@ public theorem one_injective {E X : Type*} [TopologicalSpace E] [Group E] [IsTop
       ext k
       change q (x * k) = q x
       rw [map_mul, show q k = 1 from k.property, mul_one]
-    have hc' : (cochainComplex q.ker).d (cochainComplex.pull u b - cochainComplex.pull v b) = 0 := by
-      rw [map_sub, cochainComplex.d_pull, cochainComplex.d_pull, hb, ← cochainComplex.pull_comp, ← cochainComplex.pull_comp, eq, sub_self]
+    have hc' : (cochainComplex q.ker).d (cochainComplex.pull u b - cochainComplex.pull v b) = 0
+      := by
+      rw [map_sub, cochainComplex.d_pull, cochainComplex.d_pull, hb, ← cochainComplex.pull_comp,
+        ← cochainComplex.pull_comp, eq, sub_self]
     let k : q.ker := ⟨x⁻¹ * y, by change q _ = 1; rw [map_mul, map_inv, h, inv_mul_cancel]⟩
     have e := point_constant _ hc' 1 k
     rw [map_sub, cochainComplex.point_pull, cochainComplex.point_pull] at e
-    change cochainComplex.point b (x * 1) - cochainComplex.point b x = cochainComplex.point b (x * (x⁻¹ * y)) - cochainComplex.point b x at e
+    change cochainComplex.point b (x * 1) - cochainComplex.point b x = cochainComplex.point b (x
+      * (x⁻¹ * y)) - cochainComplex.point b x at e
     rw [mul_one, mul_inv_cancel_left] at e
     exact sub_left_inj.mp e
   choose s h using hs
   let g := cochainComplex.point b ∘ s
   have eq : g ∘ Q = cochainComplex.point b := funext fun x => fiber _ _ (h _)
   refine ((cochainComplex X).cl_zero hc).mpr ⟨cochainComplex.embed g, ?_⟩
-  have pullEq : cochainComplex.pull Q ((cochainComplex X).d (cochainComplex.embed g)) = cochainComplex.pull Q c := by
-    rw [← cochainComplex.d_pull, cochainComplex.pull_embed, eq, cochainComplex.embed_point, RationalComplex.d_project, hb, cochainComplex.p_pull, zero_add, hi.eq]
+  have pullEq : cochainComplex.pull Q ((cochainComplex X).d (cochainComplex.embed g))
+    = cochainComplex.pull Q c := by
+    rw [← cochainComplex.d_pull, cochainComplex.pull_embed, eq, cochainComplex.embed_point,
+      RationalComplex.d_project, hb, cochainComplex.p_pull, zero_add, hi.eq]
   apply GermEq.ext
   intro x
   rw [← h x]
@@ -482,4 +493,4 @@ public theorem one_injective {E X : Type*} [TopologicalSpace E] [Group E] [IsTop
 
 end Yamabe.Continuation.RationalCohomology.Deck
 
-end OAI
+end ExoticFourSphere

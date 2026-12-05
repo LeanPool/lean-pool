@@ -9,8 +9,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.CountTransfer.Sectors
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.SlopeLabels
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundle.SpinCollar
 
-namespace OAI
-
 /-!
 # Fitting sectors
 
@@ -19,15 +17,17 @@ framing. Gluing an exterior sector now yields a marked (actual) closed
 combined structure.
 -/
 
+namespace ExoticFourSphere
+
 @[expose] public section
 noncomputable section
 
 namespace Yamabe.CountTransfer
 open Yamabe.Manifolds Yamabe.Monopole Yamabe.TorusCap Yamabe.Clutching
 
-set_option autoImplicit false
 
-variable (s : CountTransfer) (p : Slope) (t : TorusAngles) (e : FramedBundle s.exterior Tor3 SpinGaugeGroup)
+variable (s : CountTransfer) (p : Slope) (t : TorusAngles) (e : FramedBundle s.exterior Tor3
+  SpinGaugeGroup)
   (B : Bundle (s.filling p) SpinGaugeGroup) (v : DiskBundle → SpinGaugeGroup)
 
 /-- The bundle gluing data determined by a witness: exterior identification
@@ -50,4 +50,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

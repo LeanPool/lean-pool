@@ -13,8 +13,6 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
-namespace OAI
-
 /-!
 # Hamiltonian flows and seam shears
 
@@ -23,6 +21,8 @@ maps. Also contains conservation laws used to build metrics.
 
 ## Calculus shorthands
 -/
+
+namespace ExoticFourSphere
 
 public section
 namespace Yamabe.Surgery.ProductGeometry.Shear
@@ -51,7 +51,8 @@ lemma df_over (hf : SmoothAt ⊤ f x) (z : Z) (v : G × E) :
     diff (fun p : Z × X => (p.1, f p.2)) (z,x) v = (v.1, diff f x v.2) := by
   have hd : SmoothAt 1 f (z,x).2 := hf.of_le le_top
   change diff (fun p : Z × X => (p.1, (f ∘ Prod.snd) p)) _ _ = _
-  rw [diff_prodMk smoothAt_fst (hd.comp smoothAt_snd), diff_comp hd smoothAt_snd, diff_prod1, diff_prod2]
+  rw [diff_prodMk smoothAt_fst (hd.comp smoothAt_snd), diff_comp hd smoothAt_snd, diff_prod1,
+    diff_prod2]
   rfl
 
 lemma df_coord_angle (c : UnitAddCircle) :
@@ -147,7 +148,7 @@ public lemma UniquePath.endpoint (hu : UniquePath V) (t : ℝ) (γ : ℝ → X)
 
 public lemma UniquePath.family (hu : UniquePath V) {Y : Type*} [TopologicalSpace Y]
     (y : Y) (γ : Y → ℝ → X)
-    (h : ∀ᶠ p in 𝓝 (0,y), Solves V (γ p.2) p.1) :
+    (h : ∀ᶠ p in 𝓝 (0, y), Solves V (γ p.2) p.1) :
     ∀ᶠ p in 𝓝 (0,y), flow V (p.1, γ p.2 0) = γ p.2 p.1 := by
   filter_upwards [ev_segment h.eventually_nhds] with p hp
   exact hu.endpoint p.1 _ (fun r hr =>
@@ -189,7 +190,7 @@ private lemma Solves.rev {γ : ℝ → X} {t s : ℝ} (h : Solves V γ (t - s)) 
 
 public lemma UniquePath.backward [T2Space X] (hu : UniquePath (-V))
     {P : Type*} [TopologicalSpace P] (p : P) (γ : P → ℝ → X)
-    (h : ∀ᶠ z in 𝓝 (0,p), Solves V (γ z.2) z.1) :
+    (h : ∀ᶠ z in 𝓝 (0, p), Solves V (γ z.2) z.1) :
     ∀ᶠ z in 𝓝 (0,p), flow (-V) (z.1, γ z.2 z.1) = γ z.2 0 := by
   have hshift : Tendsto (fun z : ℝ × ℝ × P => (z.2.1 - z.1, z.2.2))
       (𝓝 (0,0,p)) (𝓝 (0,p)) := by
@@ -228,7 +229,8 @@ public lemma transfer_unique (hf : LocalDiffeomorphismAt ⊤ f x)
     have hc : Tendsto α (𝓝 t) (𝓝 (f x)) := ht ▸ hα.self_of_nhds.1.continuousAt
     refine ⟨?_, by simp only [Function.comp_apply, ht, hi.left.self_of_nhds],
       (hc.eventually hi.right).mono (fun _ h => h.symm)⟩
-    filter_upwards [hα, hc.eventually hi.inv_smoothAt.eventually, hc.eventually (inverse_field hi hV)]
+    filter_upwards [hα, hc.eventually hi.inv_smoothAt.eventually,
+      hc.eventually (inverse_field hi hV)]
       with s hs hg h
     exact hs.map hg h
   obtain ⟨sγ,eγ,iγ⟩ := path hγ hγt
@@ -237,12 +239,13 @@ public lemma transfer_unique (hf : LocalDiffeomorphismAt ⊤ f x)
 
 omit [RegularModel X ⊤] [RegularModel Y ⊤] in
 public lemma descend (hf : LocalDiffeomorphismAt ⊤ f x) {H : ℝ × Y → Y} {P : ℝ × Y → Prop}
-    (h : SmoothAt ⊤ (fun z => H (z.1, f z.2)) (0,x))
-    (hP : SmoothAt ⊤ H (0,f x) → ∀ᶠ z in 𝓝 (0,x), P (z.1, f z.2)) :
+    (h : SmoothAt ⊤ (fun z => H (z.1, f z.2)) (0, x))
+    (hP : SmoothAt ⊤ H (0, f x) → ∀ᶠ z in 𝓝 (0, x), P (z.1, f z.2)) :
     SmoothAt ⊤ H (0,f x) ∧ (∀ᶠ z in 𝓝 (0, f x), P z) := by
   obtain ⟨g, hi⟩ := hf
   let G (z : ℝ × Y) := (z.1, g z.2)
-  have hg : SmoothAt ⊤ G (0,f x) := smoothAt_fst.prodMk (hi.inv_smoothAt.comp_of_eq smoothAt_snd rfl)
+  have hg : SmoothAt ⊤ G (0,f x) := smoothAt_fst.prodMk (hi.inv_smoothAt.comp_of_eq smoothAt_snd
+    rfl)
   have eq : G (0,f x) = (0,x) := Prod.ext rfl hi.left.self_of_nhds
   have he := (continuousAt_snd (p := ((0:ℝ), f x))).eventually hi.right
   have hH : SmoothAt ⊤ H (0,f x) := by
@@ -398,9 +401,9 @@ private lemma area_transfer {p : ℝ × Plane}
     (hy : DarAt w a f c A (F p))
     (hd : ∀ u v, det (fderiv ℝ F p u) (fderiv ℝ F p v) =
       det u.2 v.2 - (u.1 * fderiv ℝ A p.2 v.2 - v.1 * fderiv ℝ A p.2 u.2))
-    (he : hflow w a ∘ (fun r => (r.1,f r.2)) =ᶠ[𝓝 p] f ∘ F)
+    (he : hflow w a ∘ (fun r => (r.1, f r.2)) =ᶠ[𝓝 p] f ∘ F)
     (hF : SmoothAt ⊤ F p)
-    (hH : SmoothAt ⊤ (hflow w a) (p.1,f p.2))
+    (hH : SmoothAt ⊤ (hflow w a) (p.1, f p.2))
     (u v : ℝ × Plane) :
     w (hflow w a (p.1,f p.2))
       ![diff (hflow w a) (p.1,f p.2) u, diff (hflow w a) (p.1,f p.2) v] =
@@ -555,4 +558,4 @@ public theorem geometry (X : Type*) [TopologicalSpace X] [Space X] [Model X (ℝ
 
 end Yamabe.Surgery.ProductGeometry.Shear
 
-end OAI
+end ExoticFourSphere

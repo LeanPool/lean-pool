@@ -21,11 +21,11 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.VectorSections
 import LeanPool.ExoticFourSphere.Yamabe.Localization.LiftedHolonomyConfiguration
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.Chambers.LabelRoots
 
-namespace OAI
-
 /-!
 Gauge winding and the transformation law for lifted holonomy.
 -/
+
+namespace ExoticFourSphere
 
 public section
 noncomputable section
@@ -41,7 +41,8 @@ open scoped Real
 theorem liftedExponential_eq (t : TorusAngles) :
     Lie.exp UniversalGaugeCover ((2 * π : ℝ) • TorusAngles.lie t) = liftedExponential t := by
   -- Both sides continuous lifts of same parameterized function, equal at zero.
-  have h : (fun t : TorusAngles => Lie.exp UniversalGaugeCover ((2 * π : ℝ) • TorusAngles.lie t)) = liftedExponential := by
+  have h : (fun t : TorusAngles => Lie.exp UniversalGaugeCover ((2 * π
+    : ℝ) • TorusAngles.lie t)) = liftedExponential := by
     apply coverProjection_cover.eq_of_comp_eq ?_ ?_ ?_ 0
     · apply UniversalGaugeCover.ext <;> simp [liftedExponential, TorusAngles.diag]
     · exact (Lie.continuous_exp _).comp (TorusAngles.lie.continuous.const_smul (2 * π))
@@ -62,8 +63,10 @@ open scoped unitInterval
 private def A : ℝ → DiskBundle := DiskBundle.core ∘ CoreTorus.loopA
 private def B : ℝ → DiskBundle := DiskBundle.core ∘ CoreTorus.loopB
 
-private theorem smA : Smooth 1 A := (DiskBundle.smooth_core.comp CoreTorus.smooth_loopA).of_le le_top
-private theorem smB : Smooth 1 B := (DiskBundle.smooth_core.comp CoreTorus.smooth_loopB).of_le le_top
+private theorem smA : Smooth 1 A := (DiskBundle.smooth_core.comp CoreTorus.smooth_loopA).of_le
+  le_top
+private theorem smB : Smooth 1 B := (DiskBundle.smooth_core.comp CoreTorus.smooth_loopB).of_le
+  le_top
 private theorem A0 : A 0 = DiskBundle.core 0 := rfl
 private theorem B0 : B 0 = DiskBundle.core 0 := rfl
 private theorem A1 : A 1 = A 0 := by simp [A, CoreTorus.loopA, AddCircle.coe_period]
@@ -78,14 +81,16 @@ theorem gauge_coe {n : ℕ∞} (hg : Bundle.Gauge 1 1 n g) :
 
 theorem vert_continuous {n : ℕ∞} (hg : Bundle.Gauge 1 1 n g) :
     Continuous (SpinGaugeGroup.vert ∘ g) :=
-  SpinGaugeGroup.smooth_vert.continuous.comp (Bundle.smoothFrame_one.mp hg.smoothBundleMap.smoothFrame).continuous
+  SpinGaugeGroup.smooth_vert.continuous.comp (Bundle.smoothFrame_one.mp
+    hg.smoothBundleMap.smoothFrame).continuous
 
 theorem homotopicToOne_vert (hg : Bundle.Gauge 1 1 0 g) :
     HomotopicToOne (SpinGaugeGroup.vert ∘ g) ↔ HomotopicToOne g := by
   constructor
   · intro h
     rw [← gauge_coe hg]
-    exact h.map (g := fun _ => SpinGaugeGroup.gauge) (SpinGaugeGroup.gauge.continuous.comp continuous_snd)
+    exact h.map (g := fun _ => SpinGaugeGroup.gauge) (SpinGaugeGroup.gauge.continuous.comp
+      continuous_snd)
       (fun _ => map_one _)
   · exact fun h => h.map (g := fun _ => SpinGaugeGroup.vert)
       (SpinGaugeGroup.smooth_vert.continuous.comp continuous_snd)
@@ -108,7 +113,8 @@ theorem homotopicToOne_core {f : DiskBundle → GaugeGroup} (hf : Continuous f) 
 theorem windingPair_eq_one_iff (hg : Bundle.Gauge 1 1 0 g) :
     windingPair g = 1 ↔ HomotopicToOne g := by
   rw [← homotopicToOne_vert hg, ← homotopicToOne_core (vert_continuous hg), Prod.ext_iff]
-  exact (UniversalGaugeCover.null_iff ((vert_continuous hg).comp (DiskBundle.smooth_core (n := 0)).continuous)).symm
+  exact (UniversalGaugeCover.null_iff ((vert_continuous hg).comp (DiskBundle.smooth_core (n :=
+    0)).continuous)).symm
 
 theorem windingPair_one : windingPair 1 = 1 :=
   (windingPair_eq_one_iff Bundle.Gauge.one).mpr HomotopicToOne.one
@@ -117,13 +123,15 @@ theorem windingPair_ker {n : ℕ∞} (hg : Bundle.Gauge 1 1 n g) :
     pairProjection (windingPair g) = 1 := by
   have H (γ : ℝ → DiskBundle) (hγ : Smooth 1 γ) (e : γ 1 = γ 0) :
       coverProjection (UniversalGaugeCover.wind (fun s => SpinGaugeGroup.vert (g (γ s)))) = 1 :=
-    UniversalGaugeCover.proj_wind_loop ((vert_continuous hg).comp (hγ.continuous.comp continuous_subtype_val))
+    UniversalGaugeCover.proj_wind_loop ((vert_continuous hg).comp (hγ.continuous.comp
+      continuous_subtype_val))
       (by simp [e])
   exact Prod.ext (H A smA A1) (H B smB B1)
 
 theorem windingPair_mul (hg : Bundle.Gauge 1 1 0 g) (hh : Bundle.Gauge 1 1 0 h) :
     windingPair (g * h) = windingPair g * windingPair h := by
-  let run (k : DiskBundle → SpinGaugeGroup) (γ : ℝ → DiskBundle) (s : I) := SpinGaugeGroup.vert (k (γ s))
+  let run (k : DiskBundle → SpinGaugeGroup) (γ : ℝ → DiskBundle) (s : I) :=
+    SpinGaugeGroup.vert (k (γ s))
   have H (γ : ℝ → DiskBundle) (hγ : Smooth 1 γ) (e : γ 1 = γ 0) :
       UniversalGaugeCover.wind (run (g * h) γ) =
         UniversalGaugeCover.wind (run g γ) * UniversalGaugeCover.wind (run h γ) := by
@@ -131,7 +139,8 @@ theorem windingPair_mul (hg : Bundle.Gauge 1 1 0 g) (hh : Bundle.Gauge 1 1 0 h) 
       funext s
       simp only [run, Pi.mul_apply]
       rw [← SpinGaugeGroup.vert_gauge (SpinGaugeGroup.vert (g _) * SpinGaugeGroup.vert (h _)),
-        map_mul, SpinGaugeGroup.gauge_vert, SpinGaugeGroup.gauge_vert, hg.rotationBundle, hh.rotationBundle]
+        map_mul, SpinGaugeGroup.gauge_vert, SpinGaugeGroup.gauge_vert, hg.rotationBundle,
+          hh.rotationBundle]
       simp
     rw [eq]
     exact UniversalGaugeCover.wind_mul
@@ -182,21 +191,26 @@ theorem continuousAt_liftedHolonomy
     (h : ∀ x, Bundle.ConfigFamilyAt 1 n c i x) :
     ContinuousAt (fun j => liftedHolonomy (c j)) i := by
   have h0 : ∀ x, Bundle.ConfigFamilyAt 1 0 c i x := fun x =>
-    ⟨Bundle.SmoothSectionWithin.of_le (h x).1 zero_le, Bundle.SmoothSectionWithin.of_le (h x).2 zero_le⟩
-  exact (Yamabe.Localization.Holonomy.continuousAt_liftedHolonomy h0 smA.smoothOn).prodMk (Yamabe.Localization.Holonomy.continuousAt_liftedHolonomy h0 smB.smoothOn)
+    ⟨Bundle.SmoothSectionWithin.of_le (h x).1 zero_le, Bundle.SmoothSectionWithin.of_le (h x).2
+      zero_le⟩
+  exact (Yamabe.Localization.Holonomy.continuousAt_liftedHolonomy h0 smA.smoothOn).prodMk
+    (Yamabe.Localization.Holonomy.continuousAt_liftedHolonomy h0 smB.smoothOn)
 
 theorem tendsto_liftedHolonomy
-    {I : Type} {l : Filter I} {c : I → Configuration DiskBundle} {d : Configuration DiskBundle} {n : ℕ∞}
+    {I : Type} {l : Filter I} {c : I → Configuration DiskBundle} {d
+      : Configuration DiskBundle} {n : ℕ∞}
     (h : ∀ x, Bundle.ConfigFamilyAt 1 n (FilterLimit.extend c d) (.limitPoint : FilterLimit l) x) :
     Tendsto (fun i => liftedHolonomy (c i)) l (𝓝 (liftedHolonomy d)) :=
   FilterLimit.continuousAt_limitPoint.mp (continuousAt_liftedHolonomy h)
 
 section Act
 
-variable {p : Slope} {t u : TorusAngles} {c : Configuration DiskBundle} {g : DiskBundle → SpinGaugeGroup}
+variable {p : Slope} {t u : TorusAngles} {c : Configuration DiskBundle} {g : DiskBundle →
+  SpinGaugeGroup}
 
 theorem liftedHolonomy_act (hc : Bundle.SmoothConfig 1 0 c) (hg : Bundle.Gauge 1 1 1 g)
-    (h : UniversalGaugeCover) (hh : coverProjection h = SpinGaugeGroup.vert (g (DiskBundle.core 0))) :
+    (h : UniversalGaugeCover) (hh : coverProjection h = SpinGaugeGroup.vert (g (DiskBundle.core
+      0))) :
     liftedHolonomy (Bundle.act 1 1 g c) =
       windingPair g * ((h, h) * liftedHolonomy c * (h, h)⁻¹) :=
   Prod.ext
@@ -212,16 +226,19 @@ theorem conj_act (hc : Bundle.SmoothConfig 1 0 c) (hg : Bundle.Gauge 1 1 1 g) :
 /-- Gauge action shifts matching classes by winding. -/
 theorem near_act (hc : Bundle.SmoothConfig 1 0 c) (hg : Bundle.Gauge 1 1 1 g) {r : ℝ}
     {x : LiftedPair} :
-    Near r (liftedHolonomy (Bundle.act 1 1 g c)) (windingPair g * x) ↔ Near r (liftedHolonomy c) x := by
+    Near r (liftedHolonomy (Bundle.act 1 1 g c)) (windingPair g * x) ↔ Near r (liftedHolonomy c)
+      x := by
   rw [← near_kernel_iff (windingPair_ker hg) (x := liftedHolonomy c)]
   exact ⟨fun h => h.left (conj_act hc hg).symm, fun h => h.left (conj_act hc hg)⟩
 
 theorem conj_of_two
-    (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z) (hu : DiagonalTorus.gauge u.diag ^ p.nat = GaugeGroup.z)
+    (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z) (hu
+      : DiagonalTorus.gauge u.diag ^ p.nat = GaugeGroup.z)
     (hc : Bundle.SmoothConfig 1 0 c) (hg : Bundle.Gauge 1 1 1 g)
     (hm : MarkedConfiguration p t c) (hm' : MarkedConfiguration p u (Bundle.act 1 1 g c)) :
     IsConj (windingPair g * base t) (base u) := by
-  have n : Near (separationRadius p) (liftedHolonomy (Bundle.act 1 1 g c)) (windingPair g * base t) :=
+  have n : Near (separationRadius p) (liftedHolonomy (Bundle.act 1 1 g c)) (windingPair g
+    * base t) :=
     (near_act hc hg).mpr hm
   refine near_unique ?_ (base_core hu) n hm'
   rw [map_mul, windingPair_ker hg, one_mul]
@@ -254,7 +271,8 @@ theorem mark_act_iff {p : Slope} {t : TorusAngles}
     {g : DiskBundle → SpinGaugeGroup} (hg : Bundle.Gauge 1 1 1 g)
     (hw : Permits t (windingPair g)) :
     MarkedConfiguration p t (Bundle.act 1 1 g c) ↔ MarkedConfiguration p t c := by
-  change Near (separationRadius p) _ (base t) ↔ Near (separationRadius p) (liftedHolonomy c) (base t)
+  change Near (separationRadius p) _ (base t) ↔ Near (separationRadius p) (liftedHolonomy c)
+    (base t)
   rw [← near_act hc hg]
   exact ⟨fun h => h.right hw.2.symm, fun h => h.right hw.2⟩
 
@@ -267,7 +285,8 @@ theorem mark_act_null {p : Slope} {t : TorusAngles}
   exact ⟨map_one _, by rw [one_mul]⟩
 
 theorem isConj_of_mark {p : Slope} {t u : TorusAngles}
-    (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z) (hu : DiagonalTorus.gauge u.diag ^ p.nat = GaugeGroup.z)
+    (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z) (hu
+      : DiagonalTorus.gauge u.diag ^ p.nat = GaugeGroup.z)
     {c : Configuration DiskBundle} (hc : Bundle.SmoothConfig 1 0 c)
     {g : DiskBundle → SpinGaugeGroup} (hg : Bundle.Gauge 1 1 1 g)
     (hm : MarkedConfiguration p t c) (hm' : MarkedConfiguration p u (Bundle.act 1 1 g c)) :
@@ -306,7 +325,8 @@ theorem mark_open {p : Slope} {t : TorusAngles}
   (continuousAt_liftedHolonomy h).tendsto.eventually (Near.eventually hm)
 
 theorem mark_eventually {p : Slope} {t : TorusAngles}
-    {I : Type} {l : Filter I} {c : I → Configuration DiskBundle} {d : Configuration DiskBundle} {n : ℕ∞}
+    {I : Type} {l : Filter I} {c : I → Configuration DiskBundle} {d
+      : Configuration DiskBundle} {n : ℕ∞}
     (h : ∀ x, Bundle.ConfigFamilyAt 1 n (FilterLimit.extend c d) (.limitPoint : FilterLimit l) x)
     (hm : MarkedConfiguration p t d) :
     ∀ᶠ i in l, MarkedConfiguration p t (c i) :=
@@ -314,8 +334,10 @@ theorem mark_eventually {p : Slope} {t : TorusAngles}
 
 /-! ## Convergence modulo gauge -/
 
-theorem xsm0 {c : Configuration DiskBundle} (hc : Bundle.SmoothConfig 1 ⊤ c) : Bundle.SmoothConfig 1 0 c := fun x =>
-  ⟨Bundle.SmoothSectionWithin.of_le (hc x).1 le_top, Bundle.SmoothSectionWithin.of_le (hc x).2 le_top⟩
+theorem xsm0 {c : Configuration DiskBundle} (hc : Bundle.SmoothConfig 1 ⊤ c)
+  : Bundle.SmoothConfig 1 0 c := fun x =>
+  ⟨Bundle.SmoothSectionWithin.of_le (hc x).1 le_top, Bundle.SmoothSectionWithin.of_le (hc x).2
+    le_top⟩
 
 theorem mark_limit {p : Slope} {t : TorusAngles}
     (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
@@ -325,7 +347,8 @@ theorem mark_limit {p : Slope} {t : TorusAngles}
       Bundle.SmoothConfig 1 ⊤ (c i) ∧ MarkedConfiguration p t (c i) ∧ Bundle.Gauge 1 1 ⊤ (g i))
     {d : Configuration DiskBundle} (hd : Bundle.SmoothConfig 1 ⊤ d)
     (hconv : ∀ x, Bundle.ConfigFamilyAt 1 ⊤
-      (FilterLimit.extend (fun i => Bundle.act 1 1 (g i) (c i)) d) (.limitPoint : FilterLimit (U : Filter I)) x)
+      (FilterLimit.extend (fun i => Bundle.act 1 1 (g i) (c i)) d) (.limitPoint : FilterLimit (U
+        : Filter I)) x)
     (hw : holonomyPair d ∈ window p) :
     ∃ v, pairProjection v = 1 ∧ Near (separationRadius p) (liftedHolonomy d) (v * base t) ∧
       ∀ᶠ i in (U : Filter I), windingPair (g i) = v := by
@@ -342,7 +365,8 @@ theorem mark_compact {p : Slope} {t : TorusAngles}
       Bundle.SmoothConfig 1 ⊤ (c i) ∧ MarkedConfiguration p t (c i) ∧ Bundle.Gauge 1 1 ⊤ (g i))
     {d : Configuration DiskBundle} (hd : Bundle.SmoothConfig 1 ⊤ d)
     (hconv : ∀ x, Bundle.ConfigFamilyAt 1 ⊤
-      (FilterLimit.extend (fun i => Bundle.act 1 1 (g i) (c i)) d) (.limitPoint : FilterLimit (U : Filter I)) x)
+      (FilterLimit.extend (fun i => Bundle.act 1 1 (g i) (c i)) d) (.limitPoint : FilterLimit (U
+        : Filter I)) x)
     (hw : holonomyPair d ∈ window p) :
     ∀ᶠ i in (U : Filter I),
       MarkedConfiguration p t (Bundle.act 1 1 (g i)⁻¹ d) ∧
@@ -366,4 +390,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

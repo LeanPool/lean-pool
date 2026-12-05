@@ -9,7 +9,7 @@ import Mathlib.Analysis.Normed.Operator.Banach
 
 /-! A bounded surjection from a Hilbertizable space splits. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 namespace Analysis.Hilbert
 
@@ -45,4 +45,4 @@ public theorem Hilbertizable.exists_rightInverse [Hilbertizable E] (f : E â†’L[â
 
 end Analysis.Hilbert
 
-end OAI
+end ExoticFourSphere

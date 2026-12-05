@@ -11,8 +11,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Monopole.Configurations
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.CliffordSymbol
 public import LeanPool.ExoticFourSphere.Yamabe.Dirac.Operator
 
-namespace OAI
-
 /-!
 # The monopole operator
 
@@ -20,7 +18,7 @@ Raw formulae, using covariant derivatives within a set. Away from a
 sufficiently-regular locus they need not have any valid interpretation.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -95,4 +93,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

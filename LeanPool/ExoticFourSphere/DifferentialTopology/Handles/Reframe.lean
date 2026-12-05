@@ -8,12 +8,15 @@ module
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Handles.Relabeling
 public import LeanPool.ExoticFourSphere.DifferentialTopology.OrthogonalSplitting
 
-namespace OAI
+/-!
+# Handles: Reframe
+-/
+
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology.Handles
 
@@ -40,8 +43,10 @@ def sphereHomeomorph (a : E ≃ₗᵢ[ℝ] F) : unitSphere E ≃ₜ unitSphere F
   invFun := sphereIsometry a.symm
   left_inv x := sphereIsometry_symm a x
   right_inv x := symm_sphereIsometry a x
-  continuous_toFun := continuous_iff_continuousAt.mpr fun _ => (smoothAt_sphereIsometry _ _).continuousAt
-  continuous_invFun := continuous_iff_continuousAt.mpr fun _ => (smoothAt_sphereIsometry _ _).continuousAt
+  continuous_toFun := continuous_iff_continuousAt.mpr fun _ => (smoothAt_sphereIsometry _
+    _).continuousAt
+  continuous_invFun := continuous_iff_continuousAt.mpr fun _ => (smoothAt_sphereIsometry _
+    _).continuousAt
 
 variable {X Y : Type}
  [TopologicalSpace X] [SmoothRetract X] [CompactSpace X]
@@ -84,7 +89,8 @@ omit [CompactSpace X] [SmoothRetract X] in
 lemma reframe_openExterior :
     openExterior (reframe e a b f) = openExterior f := by
   ext x
-  refine mem_openExterior_iff (m := f) (f := reframe e a b f) (.refl X) (reframeAttachments a b) (reframe_boundary (f := f) a b) ?_ x
+  refine mem_openExterior_iff (m := f) (f := reframe e a b f) (.refl X) (reframeAttachments a b)
+    (reframe_boundary (f := f) a b) ?_ x
   intro z
   rw [Subtype.ext_iff, Subtype.ext_iff]
   change z.2.2.val = 0 ↔ (b z.1) z.2.2.val = 0
@@ -143,4 +149,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

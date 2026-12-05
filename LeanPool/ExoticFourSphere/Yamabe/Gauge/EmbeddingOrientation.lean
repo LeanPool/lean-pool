@@ -12,8 +12,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Gauge.Conjugation
 import LeanPool.ExoticFourSphere.Yamabe.Fredholm.ColumnStabilization
 import LeanPool.ExoticFourSphere.Yamabe.Fredholm.DeterminantTransport
 
-namespace OAI
-
 /-!
 # Canonical and natural transport of determinant orientations
 
@@ -26,7 +24,7 @@ the embedding:
 * naturality for isomorphisms.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -59,7 +57,8 @@ def viaMap : P.Orientation →ₛ Q.Orientation :=
 omit [CompleteSpace G] [CompleteSpace X] [CompleteSpace Y] [CompleteSpace G'] [CompleteSpace X']
     [CompleteSpace Y'] in
 lemma viaMap_eq (o : P.Orientation) :
-    DetOrientation.map _ _ i (j.prodMap h) (P.viaRow B o) = Q.viaRow C (viaMap P Q h i j B C o) := by
+    DetOrientation.map _ _ i (j.prodMap h) (P.viaRow B o) = Q.viaRow C (viaMap P Q h i j B C o)
+      := by
   rw [viaMap, SignEquiv.trans_apply, SignEquiv.trans_apply, SignEquiv.apply_symm_apply]
 
 variable {P Q h i j r p B C} (e : P.Embedding Q h i j r p)
@@ -84,12 +83,15 @@ lemma cont_viaMap {Bs : T → X →L[ℝ] G} {Cs : T → X' →L[ℝ] G'}
     (bc : ∀ t, (es t).CompatibleRows (Bs t) (Cs t))
     (hb : Continuous Bs) (hc : Continuous Cs)
     (ho : orientationBundle.ContinuousSection Ps os) (hq : Continuous Qs) :
-    orientationBundle.ContinuousSection Qs (fun t => viaMap (Ps t) (Qs t) h i j (Bs t) (Cs t) (os t)) := by
+    orientationBundle.ContinuousSection Qs (fun t => viaMap (Ps t) (Qs t) h i j (Bs t) (Cs t)
+      (os t)) := by
   intro t
-  have h1 := PairOrientationLimit.via (ho t) (hb.tendsto t) (bc t).source (.of_forall fun u => (bc u).source)
+  have h1 := PairOrientationLimit.via (ho t) (hb.tendsto t) (bc t).source (.of_forall fun u =>
+    (bc u).source)
   have h2 := DeterminantLimit.map h1 (OperatorPair.tendsto_augment (hq.tendsto t) (hc.tendsto t))
     tendsto_const_nhds tendsto_const_nhds (bc t).quasi (.of_forall fun u => (bc u).quasi)
-  exact pairOrientationLimit_via_symm (hq.tendsto t) (es t).target (.of_forall fun u => (es u).target)
+  exact pairOrientationLimit_via_symm (hq.tendsto t) (es t).target (.of_forall fun u =>
+    (es u).target)
     (hc.tendsto t) (bc t).target (.of_forall fun u => (bc u).target) h2
 
 lemma cont_transport (es : ∀ t, (Ps t).Embedding (Qs t) h i j r p)
@@ -171,4 +173,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

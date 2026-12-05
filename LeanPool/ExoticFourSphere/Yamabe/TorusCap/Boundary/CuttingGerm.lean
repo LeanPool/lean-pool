@@ -8,8 +8,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.Boundary.JetComposition
 public import LeanPool.ExoticFourSphere.Yamabe.NormedInstances.Basic
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.LinearMaps
 
-namespace OAI
-
 /-!
 # Triangular jump identities
 
@@ -18,7 +16,7 @@ of jets through a variable order; this way, even for the nonlinear terms at high
 derivative orders we never have to take products of low-regularity sections.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -205,4 +203,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

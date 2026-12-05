@@ -9,8 +9,6 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
-namespace OAI
-
 /-!
 We encode toric geometry with a positive definite matrix U in p-coordinates and
 a real scalar v. The metric and calibration weight are
@@ -21,13 +19,18 @@ a real scalar v. The metric and calibration weight are
 Angles have the same convention as momenta (e.g., torus periods 1). This module
 defines coordinates and scalar quantities P, Q, R measuring first derivatives.
 -/
+
+namespace ExoticFourSphere
+
 @[expose] public section
 
 noncomputable section
 open scoped Matrix
 namespace Yamabe.Surgery.ToricCorner
 
+/-- Abbreviation for `Fin 2 → ℝ`. -/
 abbrev Vec := Fin 2 → ℝ
+/-- Abbreviation for `Matrix (Fin 2) (Fin 2) ℝ`. -/
 abbrev Mat := Matrix (Fin 2) (Fin 2) ℝ
 
 /-- Toric geometry at a point. First projection: entries of U; second projection: v.
@@ -36,12 +39,17 @@ abbrev MetricCoefficients := (Fin 2 → Fin 2 → ℝ) × ℝ
 
 namespace MetricCoefficients
 
+/-- Pack defined by `((fun i j => U i j), v)`. -/
 def pack (U : Mat) (v : ℝ) : MetricCoefficients := ((fun i j => U i j), v)
+/-- Matrix defined by `Matrix.of d.1`. -/
 def matrix (d : MetricCoefficients) : Mat := Matrix.of d.1
 
+/-- Is positive defined by `d.matrix.PosDef`. -/
 def IsPositive (d : MetricCoefficients) : Prop := d.matrix.PosDef
 
+/-- Log weight defined by `d.2 + Real.log d.matrix.det / 2`. -/
 def logWeight (d : MetricCoefficients) : ℝ := d.2 + Real.log d.matrix.det / 2
+/-- Weight defined by `Real.exp d.logWeight`. -/
 def weight (d : MetricCoefficients) : ℝ := Real.exp d.logWeight
 
 /-- Pointwise pullback; A is Jacobian p_new → p_old. -/
@@ -85,4 +93,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

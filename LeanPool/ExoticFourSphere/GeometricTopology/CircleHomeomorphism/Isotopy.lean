@@ -9,14 +9,13 @@ public import LeanPool.ExoticFourSphere.GeometricTopology.PeriodicCurve.Parametr
 
 /-! Paths of circle homeomorphisms obtained by interpolation of angle lifts. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 /-! Paths of homeomorphisms in CircleHomeomorphism. -/
 
 open Set Function Filter Topology TopologicalSpace Metric Module
-set_option autoImplicit false
 noncomputable section
 namespace GeometricTopology
 
@@ -47,7 +46,8 @@ def rotation (k : ℝ) : CircleHomeomorphism := complexCircleEquiv.trans
      ((Homeomorph.mulLeft (circleParam k)).trans complexCircleEquiv.symm)
 lemma cont_rot : Continuous rotation := by
  apply continuous_of_uncurry
- exact complexCircleEquiv.symm.continuous.comp ((continuous_fourierCharacter.comp continuous_fst).mul (complexCircleEquiv.continuous.comp continuous_snd))
+ exact complexCircleEquiv.symm.continuous.comp ((continuous_fourierCharacter.comp
+   continuous_fst).mul (complexCircleEquiv.continuous.comp continuous_snd))
 
 lemma rotation_zero : rotation 0 = Homeomorph.refl SquareBoundary := by
  ext x : 1
@@ -78,7 +78,8 @@ structure AngleLift (k : ℝ) (f : CircleHomeomorphism) (v : ℝ → ℝ) : Prop
 
 lemma injOn_shiftedParam (k) : InjOn (shiftedParam k) K := by
  intro s i t l h
- have a := ((periodicCurve_shiftedParam k).eq_iff (Ioo_subset_Icc_self i) (Ioo_subset_Icc_self l)).mp h
+ have a := ((periodicCurve_shiftedParam k).eq_iff (Ioo_subset_Icc_self i) (Ioo_subset_Icc_self
+   l)).mp h
  exact a.resolve_right (by rw[mem_Ioo] at i; grind)
 
 lemma complexCircleEquiv_shiftedParam (x) : complexCircleEquiv (shiftedParam k x) = circleParam
@@ -91,7 +92,8 @@ lemma shiftedParam_ne_basepoint {t} (i : t ∈ K) : complexCircleEquiv
  rw[complexCircleEquiv_shiftedParam, circleParam_add]
  have a : t ≠ 0 := i.1.ne'
  intro h
- have r : (k+t) = k := (circleParam_eq_of_close (abs_lt.mpr (by rw[mem_Ioo] at i; constructor<;>linarith))).mp
+ have r : (k+t) = k := (circleParam_eq_of_close (abs_lt.mpr (by rw[mem_Ioo] at i;
+   constructor<;>linarith))).mp
      (circleParam_add k t|>.trans h)
  grind
 
@@ -99,7 +101,8 @@ lemma exists_angleLift {f : CircleHomeomorphism} (b : f (shiftedParam k 0) = shi
    ∃ v, AngleLift k f v ∧ ContinuousOn v K := by
  have n {t} (i : t ∈ K) : complexCircleEquiv (f (shiftedParam k t)) ≠ circleParam k := by
    intro q
-   have u := f.injective (show f (shiftedParam k t) = f (shiftedParam k 0) from complexCircleEquiv.injective (by rw[b, q, complexCircleEquiv_shiftedParam, add_zero]))
+   have u := f.injective (show f (shiftedParam k t) = f (shiftedParam k 0) from
+     complexCircleEquiv.injective (by rw[b, q, complexCircleEquiv_shiftedParam, add_zero]))
    exact shiftedParam_ne_basepoint i (by rw [u, complexCircleEquiv_shiftedParam, add_zero])
  let v := fun t => argumentLift k (complexCircleEquiv (f (shiftedParam k t)))-k
  refine ⟨v, ⟨b,?_,?_⟩,?_⟩
@@ -107,13 +110,16 @@ lemma exists_angleLift {f : CircleHomeomorphism} (b : f (shiftedParam k 0) = shi
    have u := argumentLift_gt (n i)
    exact ⟨sub_pos.mpr u.1, by unfold v; linarith [u.2]⟩
  · intro t _
-   exact complexCircleEquiv.injective (by rw[complexCircleEquiv_shiftedParam]; simp only [v, add_sub_cancel, circleParam_argumentLift])
+   exact complexCircleEquiv.injective (by rw[complexCircleEquiv_shiftedParam]; simp only [v,
+     add_sub_cancel, circleParam_argumentLift])
  intro t i
 
  have a : ContinuousAt (shiftedParam k) t :=
-   (periodicCurve_shiftedParam k).cont.continuousAt (mem_interior_iff_mem_nhds.mp (by rw [interior_Icc]; exact i))
+   (periodicCurve_shiftedParam k).cont.continuousAt (mem_interior_iff_mem_nhds.mp (by rw
+     [interior_Icc]; exact i))
  have c := (smoothAt_argumentLift (n i)).continuousAt.comp_of_eq
-   (complexCircleEquiv.continuous.continuousAt.comp_of_eq (f.continuous.continuousAt.comp a) (y := f (shiftedParam k t)) rfl)
+   (complexCircleEquiv.continuous.continuousAt.comp_of_eq (f.continuous.continuousAt.comp a) (y
+     := f (shiftedParam k t)) rfl)
    rfl
  exact (c.sub (continuousAt_const (y := k))).continuousWithinAt
 
@@ -130,7 +136,8 @@ lemma AngleLift.onto (p : AngleLift k f v) : SurjOn v K K := by
 
 -- extend mono preserving endpoints
 theorem extend_increasing_lift (p : AngleLift k f v) (a : StrictMonoOn v K) :
-    ∃ q : ℝ → ℝ, IncreasingLift q ∧ q 0 = 0 ∧ ∀ t ∈ J, f (shiftedParam k t) = shiftedParam k (q t) := by
+    ∃ q : ℝ → ℝ, IncreasingLift q ∧ q 0 = 0 ∧ ∀ t ∈ J, f (shiftedParam k t)
+      = shiftedParam k (q t) := by
  let l := fun x : ℝ => if x ∈ K then v x else x
  have e {x} (h : x ∈ K) : l x = v x := ite_eq_left h
  have z : l 0 = 0 := ite_eq_right (by simp)
@@ -177,7 +184,8 @@ def interpolate (ℓ : unitInterval) (s t : ℝ) := (1-ℓ.val)*s+ℓ.val*t
 @[simp] lemma interpolate_all (x y) : interpolate 1 x y = y := by simp [interpolate]
 @[simp] lemma interpolate_diag (ℓ x) : interpolate ℓ x x = x := by unfold interpolate; ring
 
-@[fun_prop] lemma continuous_interpolate : Continuous fun p : (↥unitInterval×ℝ)×ℝ => interpolate p.1.1 p.1.2 p.2 := by unfold interpolate; fun_prop
+@[fun_prop] lemma continuous_interpolate : Continuous fun p : (↥unitInterval×ℝ)×ℝ =>
+  interpolate p.1.1 p.1.2 p.2 := by unfold interpolate; fun_prop
 
 lemma interpolate_soft {ℓ : unitInterval} (p : 0<ℓ.val) {x x' y y': ℝ} (a : x ≤ x') (b : y<y') :
     interpolate ℓ x y < interpolate ℓ x' y' :=
@@ -198,22 +206,26 @@ lemma joined_refl_of_increasing_lift (p : AngleLift k f v) (a : StrictMonoOn v K
    ⟨by have q := r.cont; unfold interpolate; fun_prop, fun _ h _ g m => by
 
      exact add_lt_add_right (interpolate_strong d (r.mono h g m) m) k, by rw[t, i]; simp⟩
- let g (d : unitInterval) : CircleHomeomorphism := (periodicCurve_shiftedParam k).homeomorphOfParametrizations (x d).periodicCurve_squareBoundary
+ let g (d : unitInterval) : CircleHomeomorphism := (periodicCurve_shiftedParam
+   k).homeomorphOfParametrizations (x d).periodicCurve_squareBoundary
  refine ⟨{
    toFun := g
-   continuous_toFun := continuous_of_uncurry ((periodicCurve_shiftedParam k).push_family (m := fun d t => circleAt (k+interpolate d (l t) t))
+   continuous_toFun := continuous_of_uncurry ((periodicCurve_shiftedParam k).push_family (m :=
+     fun d t => circleAt (k+interpolate d (l t) t))
        (fun d => (x d).periodicCurve_squareBoundary.endpoints_eq) ?_)
    source' :=?_
    target' :=?_
  }⟩
  · have q : ContinuousOn (fun p : unitInterval×ℝ => l p.2) (univ ×ˢ J) :=
         r.cont.comp continuous_snd.continuousOn (fun _ m => m.2)
-   exact continuous_circleAt.comp_continuousOn (continuousOn_const.add (continuous_interpolate.comp_continuousOn
+   exact continuous_circleAt.comp_continuousOn (continuousOn_const.add
+     (continuous_interpolate.comp_continuousOn
        ((continuous_fst.continuousOn.prodMk q).prodMk continuous_snd.continuousOn)))
  · ext y : 1
    obtain ⟨b, j, rfl⟩ := (periodicCurve_shiftedParam k).surj y
    unfold g
-   rw [PeriodicCurve.homeomorph_apply _ (x _|>.periodicCurve_squareBoundary) j, interpolate_none, u b j]
+   rw [PeriodicCurve.homeomorph_apply _ (x _|>.periodicCurve_squareBoundary) j,
+     interpolate_none, u b j]
    rfl
  · ext y : 1
    obtain ⟨b, j, rfl⟩ := (periodicCurve_shiftedParam k).surj y
@@ -231,7 +243,8 @@ lemma not_strictMonoOn (p : Reflection f) (g : AngleLift k f v) :
  obtain ⟨x, h⟩ := p.flips
  obtain ⟨t, i, rfl⟩ := (periodicCurve_shiftedParam k).surj x
  have j : t ∈ K := by
-   refine ⟨i.1.lt_of_ne (by rintro rfl; exact h g.base), i.2.lt_of_ne (by rintro rfl; rw [← (periodicCurve_shiftedParam k).endpoints_eq] at h; exact h g.base)⟩
+   refine ⟨i.1.lt_of_ne (by rintro rfl; exact h g.base), i.2.lt_of_ne (by rintro rfl; rw [←
+     (periodicCurve_shiftedParam k).endpoints_eq] at h; exact h g.base)⟩
  have a : v (v t) = t := injOn_shiftedParam k (g.maps (g.maps j)) j
    (by rw[←g.rule _ (g.maps j),←g.rule _ j, p.invol])
  rcases lt_trichotomy (v t) t with b|b|b
@@ -242,7 +255,8 @@ lemma not_strictMonoOn (p : Reflection f) (g : AngleLift k f v) :
  exact z.not_ge b.le
 
 theorem joined_refl_or_reflection (p : Reflection r) (f : CircleHomeomorphism) :
-   Joined f (Homeomorph.refl SquareBoundary) ∨ Joined (r.trans f) (Homeomorph.refl SquareBoundary) := by
+   Joined f (Homeomorph.refl SquareBoundary) ∨ Joined (r.trans f) (Homeomorph.refl
+     SquareBoundary) := by
  obtain ⟨y, h⟩ := p.fixed
  obtain ⟨k,-, j⟩ := exists_parameter y
  have a : r (shiftedParam k 0) = shiftedParam k 0 := by rw[shiftedParam, add_zero, j, h]
@@ -251,7 +265,8 @@ theorem joined_refl_or_reflection (p : Reflection r) (f : CircleHomeomorphism) :
  rcases ContinuousOn.strictMonoOn_of_injOn_Ioo zero_lt_one v' d.inj with ℓ|ℓ
  · exact Or.inl (c.trans (joined_refl_of_increasing_lift d ℓ))
  obtain ⟨w, e, w'⟩ := exists_angleLift a
- have u := (ContinuousOn.strictMonoOn_of_injOn_Ioo zero_lt_one w' e.inj).resolve_left (not_strictMonoOn p e)
+ have u := (ContinuousOn.strictMonoOn_of_injOn_Ioo zero_lt_one w' e.inj).resolve_left
+   (not_strictMonoOn p e)
  have q : AngleLift k (r.trans b) (v ∘ w) :=
    ⟨by simp [e.base, d.base], fun _ i => d.maps (e.maps i), fun x i =>
       (congrArg b (e.rule x i)).trans (d.rule _ (e.maps i))⟩
@@ -261,7 +276,8 @@ theorem joined_refl_or_reflection (p : Reflection r) (f : CircleHomeomorphism) :
 /-- Isotopy up to a single choice of axis flip -/
 theorem either_joined (p : Reflection r) (f g : CircleHomeomorphism) :
    Joined f g ∨ Joined (r.trans f) g := by
- have e (b : CircleHomeomorphism) : Joined (b.trans g.symm) (Homeomorph.refl SquareBoundary) → Joined b g := by
+ have e (b : CircleHomeomorphism) : Joined (b.trans g.symm) (Homeomorph.refl SquareBoundary) →
+   Joined b g := by
     intro u
     have k : (b.trans g.symm).trans g = b := by ext : 1; simp
     rw [←k]; exact joined_trans u (Joined.refl g)
@@ -275,4 +291,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

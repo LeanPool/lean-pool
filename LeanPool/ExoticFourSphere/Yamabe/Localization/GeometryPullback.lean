@@ -15,11 +15,10 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Riemannian.Regularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.AtlasLocalDifferential
 import LeanPool.ExoticFourSphere.Yamabe.Fredholm.LinearSign
 
-namespace OAI
-
 /-! Transfer geometry by pullback. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 noncomputable section
 open Set Filter Topology
 
@@ -43,10 +42,13 @@ public theorem MatchesUnderLinearMap.refl (a : HybridGeometry X) (x : X) :
   ⟨(Gram.pull_id _).symm, rfl, fun _ => (TwistedAlmostKahler.pull_id _).symm⟩
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ F]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤]
+      [FiniteDimensional ℝ F]
     [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y]
-    [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤] [FiniteDimensional ℝ G] [MeasurableSpace Z] [T2Space Z]
-    [SecondCountableTopology Z] [LocallyCompactSpace Z] [BorelSpace Z] [Unparameterized Z] [RegularModel Z ⊤] in
+    [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤] [FiniteDimensional ℝ G]
+      [MeasurableSpace Z] [T2Space Z]
+    [SecondCountableTopology Z] [LocallyCompactSpace Z] [BorelSpace Z] [Unparameterized Z]
+      [RegularModel Z ⊤] in
 public theorem MatchesUnderLinearMap.trans (h : MatchesUnderLinearMap a b x y L)
     (k : MatchesUnderLinearMap b c y z M) :
     MatchesUnderLinearMap a c x z (M ∘L L) := by
@@ -55,10 +57,13 @@ public theorem MatchesUnderLinearMap.trans (h : MatchesUnderLinearMap a b x y L)
   · rw [h.almostKahler hx, k.almostKahler (h.σ ▸ hx), TwistedAlmostKahler.pull_comp]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ F]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤]
+      [FiniteDimensional ℝ F]
     [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y]
-    [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤] [FiniteDimensional ℝ G] [MeasurableSpace Z] [T2Space Z]
-    [SecondCountableTopology Z] [LocallyCompactSpace Z] [BorelSpace Z] [Unparameterized Z] [RegularModel Z ⊤] in
+    [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤] [FiniteDimensional ℝ G]
+      [MeasurableSpace Z] [T2Space Z]
+    [SecondCountableTopology Z] [LocallyCompactSpace Z] [BorelSpace Z] [Unparameterized Z]
+      [RegularModel Z ⊤] in
 public theorem MatchesUnderLinearMap.cancel_right (h : MatchesUnderLinearMap b c y z M) :
     MatchesUnderLinearMap a b x y L ↔ MatchesUnderLinearMap a c x z (M ∘L L) := by
   refine ⟨fun k => k.trans h, fun k => ?_⟩
@@ -68,7 +73,8 @@ public theorem MatchesUnderLinearMap.cancel_right (h : MatchesUnderLinearMap b c
   · rw [k.almostKahler hx, h.almostKahler (e ▸ hx), TwistedAlmostKahler.pull_comp]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ F]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤]
+      [FiniteDimensional ℝ F]
     [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y]
     [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤] in
 public theorem MatchesUnderLinearMap.symm (h : MatchesUnderLinearMap a b x y L)
@@ -77,10 +83,13 @@ public theorem MatchesUnderLinearMap.symm (h : MatchesUnderLinearMap a b x y L)
   exact .refl ..
 
 omit [FiniteDimensional ℝ G] [MeasurableSpace Z] [T2Space Z] [SecondCountableTopology Z]
-    [LocallyCompactSpace Z] [BorelSpace Z] [Unparameterized Z] [RegularModel Z ⊤] [FiniteDimensional ℝ E]
+    [LocallyCompactSpace Z] [BorelSpace Z] [Unparameterized Z] [RegularModel Z ⊤]
+      [FiniteDimensional ℝ E]
     [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
-    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ F] [MeasurableSpace Y] [T2Space Y]
-    [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤] in
+    [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ F]
+      [MeasurableSpace Y] [T2Space Y]
+    [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y]
+      [RegularModel Y ⊤] in
 public theorem MatchesUnderLinearMap.cancel_left (h : MatchesUnderLinearMap a b x y L)
     (hL : L.IsInvertible) :
     MatchesUnderLinearMap b c y z M ↔ MatchesUnderLinearMap a c x z (M ∘L L) := by
@@ -92,7 +101,8 @@ public theorem MatchesUnderLinearMap.cancel_left (h : MatchesUnderLinearMap a b 
 section
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ F]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤]
+      [FiniteDimensional ℝ F]
     [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y]
     [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤]
 
@@ -126,8 +136,10 @@ section
 variable {g : Y → Z}
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F] [MeasurableSpace Y]
-    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F]
+      [MeasurableSpace Y]
+    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y]
+      [Unparameterized Y]
     [FiniteDimensional ℝ G] [MeasurableSpace Z] [T2Space Z] [SecondCountableTopology Z]
     [LocallyCompactSpace Z] [BorelSpace Z] [Unparameterized Z] in
 public theorem MatchesAt.trans (h : a.MatchesAt b f x) (k : b.MatchesAt c g (f x))
@@ -138,8 +150,10 @@ public theorem MatchesAt.trans (h : a.MatchesAt b f x) (k : b.MatchesAt c g (f x
   exact MatchesUnderLinearMap.trans h k
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F] [MeasurableSpace Y]
-    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F]
+      [MeasurableSpace Y]
+    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y]
+      [Unparameterized Y]
     [FiniteDimensional ℝ G] [MeasurableSpace Z] [T2Space Z] [SecondCountableTopology Z]
     [LocallyCompactSpace Z] [BorelSpace Z] [Unparameterized Z] in
 public theorem Matches.trans (h : a.Matches b f) (k : b.Matches c g)
@@ -150,8 +164,10 @@ public theorem Matches.trans (h : a.Matches b f) (k : b.Matches c g)
 end
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F] [MeasurableSpace Y]
-    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y] [RegularModel
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F]
+      [MeasurableSpace Y]
+    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y]
+      [Unparameterized Y] [RegularModel
     Y ⊤] in
 public theorem MatchesAt.congr (h : a.MatchesAt b f x) (hff : f' =ᶠ[𝓝 x] f) :
     a.MatchesAt b f' x := by
@@ -160,7 +176,8 @@ public theorem MatchesAt.congr (h : a.MatchesAt b f x) (hff : f' =ᶠ[𝓝 x] f)
   exact h
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ F]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤]
+      [FiniteDimensional ℝ F]
     [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y]
     [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤] in
 public theorem MatchesAt.axis (h : a.MatchesAt b f x) (hx : 0 < a.σ x) :
@@ -168,12 +185,14 @@ public theorem MatchesAt.axis (h : a.MatchesAt b f x) (hx : 0 < a.σ x) :
   rw [h.almostKahler hx, TwistedAlmostKahler.axis_pull]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ F]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤]
+      [FiniteDimensional ℝ F]
     [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y]
     [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤] in
 public theorem MatchesAt.torsion (h : a.MatchesAt b f x) (hx : 0 < a.σ x)
     (hL : (diff f x).IsInvertible) :
-    TwistedAlmostKahler.torsion (a.g x) (a.kahlerData x) = TwistedAlmostKahler.torsion (b.g (f x)) (b.kahlerData (f x)) := by
+    TwistedAlmostKahler.torsion (a.g x) (a.kahlerData x) = TwistedAlmostKahler.torsion (b.g (f
+      x)) (b.kahlerData (f x)) := by
   rw [h.g, h.almostKahler hx, TwistedAlmostKahler.torsion_pull _ _ _ hL]
 
 -- Transfer
@@ -195,7 +214,8 @@ public theorem RegularAt.transfer (h : b.RegularAt o' (f x))
     hs, fun hx => ?_⟩
   have hb := h.almostKahler (hm.self_of_nhds.σ ▸ hx)
   refine (hb.pull hf hi).congr ?_ hg ?_
-  · exact hp.mono fun z hz => ((Fredholm.LinearOrientation.cmap (diff f z)).eq_symm_apply).mpr hz.cmap_eq
+  · exact hp.mono fun z hz => ((Fredholm.LinearOrientation.cmap (diff f z)).eq_symm_apply).mpr
+    hz.cmap_eq
   · filter_upwards [hm, hs.continuousAt.eventually (lt_mem_nhds hx)] with z hz hpos
     exact hz.almostKahler hpos
 
@@ -253,8 +273,10 @@ end
 section
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F] [MeasurableSpace Y]
-    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y] [Unparameterized Y]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ F]
+      [MeasurableSpace Y]
+    [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [BorelSpace Y]
+      [Unparameterized Y]
 
 public theorem MatchesAt.inv (h : a.MatchesAt b f x)
     {g : Y → X} (hg : LocalInverseAt ⊤ f g x) :
@@ -318,13 +340,12 @@ public theorem carry_iff (hf : LocalDiffeomorphismAt ⊤ f x)
 end Yamabe.Localization.HybridGeometry
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
 /-! Transfer geometry by pullback. -/
 
-set_option autoImplicit false
 public section
 open Set Filter Topology
 
@@ -344,7 +365,8 @@ variable {a a' : HybridGeometry X} {b : HybridGeometry Y} {c : HybridGeometry Z}
 section
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ F]
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤]
+      [FiniteDimensional ℝ F]
     [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y] [LocallyCompactSpace Y]
     [BorelSpace Y] [Unparameterized Y] [RegularModel Y ⊤]
 
@@ -364,4 +386,4 @@ end Yamabe.Localization.HybridGeometry
 
 end
 
-end OAI
+end ExoticFourSphere

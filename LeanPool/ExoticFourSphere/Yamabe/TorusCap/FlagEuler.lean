@@ -10,8 +10,6 @@ public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.EulerProblem
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.FlagCombine
 public import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DivisorCharacter
 
-namespace OAI
-
 /-!
 # Euler coefficient for the boundary flag
 
@@ -23,7 +21,7 @@ factors. This covers root rows (m = 2), and at one-wall matter jumps also
 the extreme matter row.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 public section
 open Yamabe.Manifolds Yamabe.Monopole Yamabe.Gauge
@@ -52,11 +50,10 @@ theorem FlagSide.euler
 end Yamabe.TorusCap
 
 end
-end OAI
+end ExoticFourSphere
 
-namespace OAI
+namespace ExoticFourSphere
 
-set_option autoImplicit false
 
 public section
 open Yamabe.Manifolds Yamabe.Monopole Yamabe.Gauge
@@ -94,4 +91,4 @@ end Yamabe.TorusCap
 
 end
 
-end OAI
+end ExoticFourSphere

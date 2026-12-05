@@ -9,19 +9,19 @@ public import LeanPool.ExoticFourSphere.DifferentialTopology.PerturbTwoMaps
 
 /-! Generic perturbations avoiding triple coincidences. -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 @[expose] public section
 
 open Set Function Filter Topology TopologicalSpace Metric Module
 open scoped ContDiff
 open GeometricTopology.SmoothEmbedding
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialTopology
 
 variable {X Y Z W S : Type}
- [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y] [TopologicalSpace Z] [SmoothRetract Z] [TopologicalSpace W] [SmoothRetract W]
+ [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y] [TopologicalSpace
+   Z] [SmoothRetract Z] [TopologicalSpace W] [SmoothRetract W]
  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
 
 variable (f : S×X → W) (g : S×Y → W) (h : S×Z → W)
@@ -57,10 +57,12 @@ lemma transverse_triple_family
  use (q, 0, u, t)
  unfold firstPair secondPair
  simp only [differentialProc]
- simp only [differential_apply_sum a, differential_apply_sum b, differential_apply_sum d, tangentProjection_applied, tangentProjection_tangentProjection]
+ simp only [differential_apply_sum a, differential_apply_sum b, differential_apply_sum d,
+   tangentProjection_applied, tangentProjection_tangentProjection]
  rw [tangentProjection_applied (x, y, z)]
  simp only [tangentProjection_applied (y, z)]
- simp [a.left.differential_project, b.left.differential_project, b.right.differential_project, d.left.differential_project, d.right.differential_project, j, k, l, i]
+ simp [a.left.differential_project, b.left.differential_project, b.right.differential_project,
+   d.left.differential_project, d.right.differential_project, j, k, l, i]
 
 lemma triple_point_exclusion (f : S×X → W) (g : S×Y → W) (h : S×Z → W) :
     ∀ᶠs in genericParameters S,∀x:X,∀y:Y,∀z:Z,
@@ -69,7 +71,8 @@ lemma triple_point_exclusion (f : S×X → W) (g : S×Y → W) (h : S×Z → W) 
         ParameterSubmersion f g h s x y z →
         localDim x+localDim y+localDim z < 2*localDim (f (s, x)) →
         f (s, x) ≠ g (s, y) := by
- filter_upwards[transverseCoincidence_strict (firstPair (Z := Z) f g) (secondPair g h)] with s A x y z a b d c n m e
+ filter_upwards[transverseCoincidence_strict (firstPair (Z := Z) f g) (secondPair g h)] with s A
+   x y z a b d c n m e
  apply A (x, y, z) _ (transverse_triple_family a b d c n e)
  change localDim (x, y, z)<localDim (f (s, x), g (s, y))
  simpa only [localDim_split, two_mul,←e,←add_assoc] using m
@@ -78,7 +81,8 @@ variable {n:X→S→L[ℝ] Ambient W} (f:X→W)(d:PerturbationFamily n)(b:X→�
 include d in
 lemma genericParameters_triples :
     ∀ᶠs in genericParameters S,∀x y z:X,
-      RegularPerturbation f n b s x → RegularPerturbation f n b s y → RegularPerturbation f n b s z →
+      RegularPerturbation f n b s x → RegularPerturbation f n b s y →
+        RegularPerturbation f n b s z →
       localDim x+localDim y+localDim z < 2*localDim (perturbedMap f n b s x) →
       b x ≠ 0 → x ≠ y → x ≠ z →
       TransverseAt (perturbedMap f n b s) (perturbedMap f n b s) y z →
@@ -111,4 +115,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

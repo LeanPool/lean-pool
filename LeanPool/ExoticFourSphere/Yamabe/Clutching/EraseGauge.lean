@@ -14,11 +14,9 @@ import LeanPool.ExoticFourSphere.Yamabe.Monopole.SmoothHomotopy
 import LeanPool.ExoticFourSphere.Yamabe.Monopole.QuaternionConnected
 import Mathlib.Topology.Homotopy.Path
 
-namespace OAI
-
 /-! A projective section lets us delete a tag coordinate. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
 
 @[expose] public section
 noncomputable section
@@ -83,12 +81,14 @@ private theorem erased (h : HasClutchDegrees w S B n) (i : Fin 3)
   obtain ⟨P, hB, hp⟩ := h
   refine ⟨P, hB, w.presents_homotopic hp (GaugeGroup.proj.smooth.comp hF) ?_ ?_⟩
   · intro q
-    refine congrArg GaugeGroup.proj (congrArg (fun g => CoveringGaugeGroup.mk g 1) (funext fun j => ?_))
+    refine congrArg GaugeGroup.proj (congrArg (fun g => CoveringGaugeGroup.mk g 1) (funext fun j
+      => ?_))
     by_cases hj : j = i
     · rw [ite_eq_left hj, hj, h₀]
     · rw [ite_eq_right hj]
   · intro q
-    refine congrArg GaugeGroup.proj (congrArg (fun g => CoveringGaugeGroup.mk g 1) (funext fun j => ?_))
+    refine congrArg GaugeGroup.proj (congrArg (fun g => CoveringGaugeGroup.mk g 1) (funext fun j
+      => ?_))
     by_cases hj : j = i
     · rw [ite_eq_left hj, h₁, zeroComponent, ite_eq_left hj, neg_zero, zpow_zero]
     · rw [ite_eq_right hj, zeroComponent, ite_eq_right hj]
@@ -109,4 +109,4 @@ end
 
 end
 
-end OAI
+end ExoticFourSphere

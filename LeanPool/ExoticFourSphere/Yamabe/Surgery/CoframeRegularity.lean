@@ -14,8 +14,6 @@ import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Form.Pullback
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.ProductModel
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
-namespace OAI
-
 /-!
 # Regularity of surface calibration recipes: operations
 
@@ -25,7 +23,8 @@ the torsion law in a signed calibration by the product rule. Therefore families 
 Lines can be used as building blocks for AK recipes.
 -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 public noncomputable section
 namespace Yamabe.Surgery.SurfaceCalibration
 
@@ -48,7 +47,8 @@ variable {w : P → X → SurfaceCalibration E} {e : P → Form X ℂ 1} {a : P 
 
 lemma LocalFrame.eventually (h : LocalFrame w e a p x) :
     ∀ᶠ z in 𝓝 (p,x), LocalFrame w e a z.1 z.2 := by
-  filter_upwards [h.smoothWeight.eventually, h.smoothFirst.eventually, h.smoothConnection.eventually, h.laws.eventually_nhds]
+  filter_upwards [h.smoothWeight.eventually, h.smoothFirst.eventually,
+    h.smoothConnection.eventually, h.laws.eventually_nhds]
     with z hq he ha hl
   exact ⟨hq,he,ha,hl⟩
 
@@ -67,11 +67,14 @@ lemma RegularAt.logq (h : RegularAt w p x) :
   (log_smoothAt h.pos).comp_of_eq h.q rfl
 
 lemma RegularAt.l_eq' (h : RegularAt w p x) :
-    (w p x).logDerivative = (w p x).weight⁻¹ • Alternating.of1 (diff (fun y => (w p y).weight) x) := by
+    (w p x).logDerivative = (w p x).weight⁻¹ • Alternating.of1 (diff (fun y =>
+      (w p y).weight) x) := by
   have hq : SmoothAt ⊤ (fun y => (w p y).weight) x :=
     h.q.comp (f := Prod.mk p) (smoothAt_const.prodMk smoothAt_id)
-  rw [h.l_eq, show (fun y => Real.log (w p y).weight) = Real.log ∘ (fun y => (w p y).weight) from rfl,
-      diff_comp (f := fun y => (w p y).weight) (x := x) ((log_smoothAt h.pos).of_le le_top) (hq.of_le le_top),
+  rw [h.l_eq, show (fun y => Real.log (w p y).weight) = Real.log ∘ (fun y =>
+    (w p y).weight) from rfl,
+      diff_comp (f := fun y => (w p y).weight) (x := x) ((log_smoothAt h.pos).of_le le_top)
+        (hq.of_le le_top),
       diff_selfModel, (Real.hasDerivAt_log h.pos.ne').hasFDerivAt.fderiv]
   ext v
   exact mul_comm _ _
@@ -81,7 +84,8 @@ lemma RegularAt.slice_logq (h : RegularAt w p x) :
     SmoothAt ⊤ (fun y => Real.log (w p y).weight) x :=
   h.logq.comp (f := Prod.mk p) (smoothAt_const.prodMk smoothAt_id)
 
-lemma RegularAt.l (h : RegularAt w p x) : SmoothFormFamilyAt (fun p x => (w p x).logDerivative) p x :=
+lemma RegularAt.l (h : RegularAt w p x) : SmoothFormFamilyAt (fun p x =>
+  (w p x).logDerivative) p x :=
   (SmoothFormFamilyAt.diff (f := fun p x => Real.log (w p x).weight) h.logq).congr
     (h.eventually.mono fun _ h => h.l_eq)
 
@@ -97,7 +101,8 @@ lemma LocalFrame.flip (h : LocalFrame w e a p x) :
   · simp only [q_flip, l_flip]
     conv_lhs => rw [h.law.frame, flip_ofFrame]
     congr 1
-    rw [weightedTorsion, weightedTorsion, exteriorDerivative_conjPart (h.smoothFirst.slice.of_le le_top)]
+    rw [weightedTorsion, weightedTorsion, exteriorDerivative_conjPart (h.smoothFirst.slice.of_le
+      le_top)]
     blade
 
 lemma RegularAt.flip (h : RegularAt w p x) : RegularAt (fun p x => (w p x).flip) p x := by
@@ -135,12 +140,15 @@ lemma LocalFrame.pull {f : P → X → Y}
     rw [h.law.logDerivative]
     exact (congrArg Alternating.of1
       (diff_comp (h.regular.slice_logq.of_le le_top) (hs.of_le le_top))).symm
-  · rw [exteriorDerivative_pullForm (h.smoothConnection.slice.of_le le_top) (hs.of_le le_top), area_pull]
+  · rw [exteriorDerivative_pullForm (h.smoothConnection.slice.of_le le_top) (hs.of_le le_top),
+    area_pull]
     exact congrArg _ h.law.curvature
   · simp only [q_pull, l_pull]
     conv_lhs => rw [h.law.frame, pull_ofFrame]
-    rw [weightedTorsion, weightedTorsion, exteriorDerivative_pullForm (h.smoothFirst.slice.of_le le_top) (hs.of_le le_top),
-      Alternating.pull_add, Alternating.pull_add, pull_smul_complex, Alternating.pull_scalarWedge, Alternating.pull_scalarWedge]
+    rw [weightedTorsion, weightedTorsion, exteriorDerivative_pullForm (h.smoothFirst.slice.of_le
+      le_top) (hs.of_le le_top),
+      Alternating.pull_add, Alternating.pull_add, pull_smul_complex,
+        Alternating.pull_scalarWedge, Alternating.pull_scalarWedge]
     rfl
 
 lemma LocalFrame.pullFamily {f : X → Y}
@@ -181,7 +189,8 @@ variable {w v : P → X → SurfaceCalibration E} {e f : P → Form X ℂ 1} {a 
 
 private lemma diff_add_real {f g : X → ℝ} (hf : SmoothAt 1 f x) (hg : SmoothAt 1 g x) :
     diff (fun y => f y + g y) x = diff f x + diff g x :=
-  diffWithin_eq (uniqueDiffOnLeaves_univ.uniqueDiffWithinLeaf (Set.mem_univ _)) ((SmoothWithin.hasFDerivWithinAt_inChart hf).add
+  diffWithin_eq (uniqueDiffOnLeaves_univ.uniqueDiffWithinLeaf (Set.mem_univ _))
+    ((SmoothWithin.hasFDerivWithinAt_inChart hf).add
     (SmoothWithin.hasFDerivWithinAt_inChart hg))
 
 private lemma log_rule (hw : RegularAt w p x) (hv : RegularAt v p x) :
@@ -200,15 +209,18 @@ private lemma log_rule (hw : RegularAt w p x) (hv : RegularAt v p x) :
 lemma LocalFrame.pair (hw : LocalFrame w e a p x) (hv : LocalFrame v f b p x) :
     SignedCalibration.LocalFrame (fun p x => SurfaceCalibration.pair (w p x) (v p x)) e f
       (fun p x => a p x + b p x) p x := by
-  refine ⟨hw.smoothWeight.mul hv.smoothWeight, hw.smoothFirst, hv.smoothFirst, hw.smoothConnection.add hv.smoothConnection, ?_⟩
+  refine ⟨hw.smoothWeight.mul hv.smoothWeight, hw.smoothFirst, hv.smoothFirst,
+    hw.smoothConnection.add hv.smoothConnection, ?_⟩
   filter_upwards [hw.eventually,hv.eventually] with ⟨p,x⟩ hw hv
   dsimp only at hw hv ⊢
   refine ⟨mul_pos hw.law.weight_pos hv.law.weight_pos, log_rule hw.regular hv.regular, ?_, ?_⟩
-  · rw [exteriorDerivative_add (hw.smoothConnection.slice.of_le le_top) (hv.smoothConnection.slice.of_le le_top),
+  · rw [exteriorDerivative_add (hw.smoothConnection.slice.of_le le_top)
+    (hv.smoothConnection.slice.of_le le_top),
       hw.law.curvature, hv.law.curvature, area_pair]
   · simp only [l_pair,q_pair]
     conv_lhs => rw [hw.law.frame, hv.law.frame, pair_ofFrame]
-    rw [weightedTorsion_pair (hw.smoothFirst.slice.of_le le_top) (hv.smoothFirst.slice.of_le le_top)]
+    rw [weightedTorsion_pair (hw.smoothFirst.slice.of_le le_top) (hv.smoothFirst.slice.of_le
+      le_top)]
 
 lemma RegularAt.pair (hw : RegularAt w p x) (hv : RegularAt v p x) :
     SignedCalibration.RegularAt (fun p x => SurfaceCalibration.pair (w p x) (v p x)) p x := by
@@ -273,4 +285,4 @@ end Yamabe.Surgery.SurfaceCalibration
 
 end
 
-end OAI
+end ExoticFourSphere

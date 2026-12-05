@@ -20,7 +20,7 @@ Construction of the calibrated filling. The homeomorphism and the uniform geomet
 give the inputs for the gauge-theoretic degree computation.
 -/
 
-namespace OAI
+namespace ExoticFourSphere
 
 noncomputable section
 
@@ -32,7 +32,7 @@ namespace Yamabe.Surgery
 open ExceptionalCap
 
 /-- The closed manifold X(3,4,0) with the specified smooth structure.
-See `OAI.Yamabe.Surgery.ExceptionalCap.Filling`. -/
+See `ExoticFourSphere.Yamabe.Surgery.ExceptionalCap.Filling`. -/
 @[expose] public def filling : MeasuredManifold.{0} (Rn 4) :=
   filledManifold
 
@@ -69,13 +69,15 @@ public theorem filling_calibration : Localization.GeometricInput filling := by
   -- Cut out a corner tube at the appropriate scale. This realizes
   -- the two fixed spaces as the paired fillings. Drilling supplies
   -- the geometry interpolating between the two fillings.
-  let P (X Y : MeasuredManifold.{0} (Rn 4)) (o : Orientation X) (raw : AmbientCapPoint → X) : Prop :=
+  let P (X Y : MeasuredManifold.{0} (Rn 4)) (o : Orientation X) (raw : AmbientCapPoint → X)
+    : Prop :=
     ∀ b, ReferenceGeometry o b B ν U R raw →
       ∃ s : PairedFillings, s.Compatible ∧ s.filling .new = Y ∧
         Nonempty (Localization.GeometryPath s coreModel B ν C R e)
   have hP : P ArcTorus.operation.manifold filledManifold o arcFillingChart.raw := by
     have : ConnectedSpace filledManifold := euler_connected
-    refine Drilling.stage ArcTorus.operation.manifold filledManifold arcFillingChart.cornerChart operation.isMarking href.orientation (by positivity)
+    refine Drilling.stage ArcTorus.operation.manifold filledManifold arcFillingChart.cornerChart
+      operation.isMarking href.orientation (by positivity)
       hsmall ?_ P ?_
     · intro w hw
       exact ((href.corner 0).capped_flat href.cornerChart hR hsize w
@@ -88,4 +90,4 @@ end Yamabe.Surgery
 
 end
 
-end OAI
+end ExoticFourSphere

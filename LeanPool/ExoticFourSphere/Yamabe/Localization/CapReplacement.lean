@@ -15,11 +15,10 @@ import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundleGeometry.Algebra
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.FiniteProducts
 import LeanPool.ExoticFourSphere.Yamabe.TorusCap.DiskBundleGeometry.Gauss
 
-namespace OAI
-
 /-! Standard cap/tube geometries. -/
 
-set_option autoImplicit false
+namespace ExoticFourSphere
+
 noncomputable section
 open Set Filter Topology
 
@@ -59,4 +58,4 @@ public theorem matches_tube_drumBase (p : Slope) (x : ℝ × Tor3)
 end Yamabe.Localization
 
 end
-end OAI
+end ExoticFourSphere
