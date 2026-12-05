@@ -3099,63 +3099,134 @@ theorem eq_max4_of_ge4 {a b c d : ℚ} (h1 : a ≤ d) (h2 : b ≤ d) (h3 : c ≤
     d = max4 a b c d := le_antisymm (all_le_max4 _ _ _ _).2.2.2 ((max4_le_iff _ _ _ _ _).mpr ⟨h1,
       h2, h3, le_refl _⟩)
 
-/-- mulFast endpoints match mul endpoints: lo -/
-private theorem mulFast_lo (I J : IntervalRat) : (mulFast I J).lo = (mul I J).lo := by
+private theorem mulFast_endpoints (I J : IntervalRat) :
+    (mulFast I J).lo = (mul I J).lo ∧ (mulFast I J).hi = (mul I J).hi := by
   simp only [mulFast, mul]
   split
-  · split
-    · exact eq_min4_of_le (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-        (by nlinarith [I.le, J.le])
-    · split
-      · exact eq_min4_of_le3 (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-          (by nlinarith [I.le, J.le])
-      · exact eq_min4_of_le3 (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-          (by nlinarith [I.le, J.le])
-  · split
-    · split
-      · exact eq_min4_of_le2 (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-          (by nlinarith [I.le, J.le])
-      · split
-        · exact eq_min4_of_le4 (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-            (by nlinarith [I.le, J.le])
-        · exact eq_min4_of_le2 (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-            (by nlinarith [I.le, J.le])
-    · split
-      · exact eq_min4_of_le2 (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-          (by nlinarith [I.le, J.le])
-      · split
-        · exact eq_min4_of_le3 (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-            (by nlinarith [I.le, J.le])
-        · rfl
+  · rename_i hIlo
+    split
+    · rename_i hJlo
+      have hIhi := hIlo.trans I.le
+      have hJhi := hJlo.trans J.le
+      refine ⟨eq_min4_of_le ?_ ?_ ?_, eq_max4_of_ge4 ?_ ?_ ?_⟩
+      · exact mul_le_mul_of_nonneg_left J.le hIlo
+      · exact mul_le_mul_of_nonneg_right I.le hJlo
+      · exact (mul_le_mul_of_nonneg_right I.le hJlo).trans
+          (mul_le_mul_of_nonneg_left J.le hIhi)
+      · exact (mul_le_mul_of_nonneg_right I.le hJlo).trans
+          (mul_le_mul_of_nonneg_left J.le hIhi)
+      · exact mul_le_mul_of_nonneg_right I.le hJhi
+      · exact mul_le_mul_of_nonneg_left J.le hIhi
+    · rename_i notJlo
+      split
+      · rename_i hJhi
+        have hIhi := hIlo.trans I.le
+        have hJlo := J.le.trans hJhi
+        refine ⟨eq_min4_of_le3 ?_ ?_ ?_, eq_max4_of_ge2 ?_ ?_ ?_⟩
+        · exact mul_le_mul_of_nonpos_right I.le hJlo
+        · exact (mul_le_mul_of_nonpos_right I.le hJlo).trans
+            (mul_le_mul_of_nonneg_left J.le hIlo)
+        · exact mul_le_mul_of_nonneg_left J.le hIhi
+        · exact mul_le_mul_of_nonneg_left J.le hIlo
+        · exact (mul_le_mul_of_nonpos_right I.le hJlo).trans
+            (mul_le_mul_of_nonneg_left J.le hIlo)
+        · exact mul_le_mul_of_nonpos_right I.le hJhi
+      · rename_i notJhi
+        have hIhi := hIlo.trans I.le
+        have hJlo := le_of_not_ge notJlo
+        have hJhi := le_of_not_ge notJhi
+        refine ⟨eq_min4_of_le3 ?_ ?_ ?_, eq_max4_of_ge4 ?_ ?_ ?_⟩
+        · exact mul_le_mul_of_nonpos_right I.le hJlo
+        · exact (mul_le_mul_of_nonpos_right I.le hJlo).trans
+            (mul_le_mul_of_nonneg_left J.le hIlo)
+        · exact mul_le_mul_of_nonneg_left J.le hIhi
+        · exact (mul_le_mul_of_nonneg_left J.le hIlo).trans
+            (mul_le_mul_of_nonneg_right I.le hJhi)
+        · exact mul_le_mul_of_nonneg_right I.le hJhi
+        · exact mul_le_mul_of_nonneg_left J.le hIhi
+  · rename_i notIlo
+    split
+    · rename_i hIhi
+      split
+      · rename_i hJlo
+        have hIlo := I.le.trans hIhi
+        have hJhi := hJlo.trans J.le
+        refine ⟨eq_min4_of_le2 ?_ ?_ ?_, eq_max4_of_ge3 ?_ ?_ ?_⟩
+        · exact mul_le_mul_of_nonpos_left J.le hIlo
+        · exact (mul_le_mul_of_nonneg_right I.le hJhi).trans
+            (mul_le_mul_of_nonpos_left J.le hIhi)
+        · exact mul_le_mul_of_nonneg_right I.le hJhi
+        · exact mul_le_mul_of_nonneg_right I.le hJlo
+        · exact (mul_le_mul_of_nonneg_right I.le hJhi).trans
+            (mul_le_mul_of_nonpos_left J.le hIhi)
+        · exact mul_le_mul_of_nonpos_left J.le hIhi
+      · rename_i notJlo
+        split
+        · rename_i hJhi
+          have hIlo := I.le.trans hIhi
+          have hJlo := J.le.trans hJhi
+          refine ⟨eq_min4_of_le4 ?_ ?_ ?_, eq_max4_of_ge ?_ ?_ ?_⟩
+          · exact (mul_le_mul_of_nonpos_right I.le hJhi).trans
+              (mul_le_mul_of_nonpos_left J.le hIlo)
+          · exact mul_le_mul_of_nonpos_right I.le hJhi
+          · exact mul_le_mul_of_nonpos_left J.le hIhi
+          · exact mul_le_mul_of_nonpos_left J.le hIlo
+          · exact mul_le_mul_of_nonpos_right I.le hJlo
+          · exact (mul_le_mul_of_nonpos_right I.le hJhi).trans
+              (mul_le_mul_of_nonpos_left J.le hIlo)
+        · rename_i notJhi
+          have hIlo := I.le.trans hIhi
+          have hJlo := le_of_not_ge notJlo
+          have hJhi := le_of_not_ge notJhi
+          refine ⟨eq_min4_of_le2 ?_ ?_ ?_, eq_max4_of_ge ?_ ?_ ?_⟩
+          · exact mul_le_mul_of_nonpos_left J.le hIlo
+          · exact (mul_le_mul_of_nonneg_right I.le hJhi).trans
+              (mul_le_mul_of_nonpos_left J.le hIhi)
+          · exact mul_le_mul_of_nonneg_right I.le hJhi
+          · exact mul_le_mul_of_nonpos_left J.le hIlo
+          · exact mul_le_mul_of_nonpos_right I.le hJlo
+          · exact (mul_le_mul_of_nonpos_left J.le hIhi).trans
+              (mul_le_mul_of_nonpos_right I.le hJlo)
+    · rename_i notIhi
+      split
+      · rename_i hJlo
+        have hIlo := le_of_not_ge notIlo
+        have hIhi := le_of_not_ge notIhi
+        have hJhi := hJlo.trans J.le
+        refine ⟨eq_min4_of_le2 ?_ ?_ ?_, eq_max4_of_ge4 ?_ ?_ ?_⟩
+        · exact mul_le_mul_of_nonpos_left J.le hIlo
+        · exact (mul_le_mul_of_nonpos_left J.le hIlo).trans
+            (mul_le_mul_of_nonneg_right I.le hJlo)
+        · exact mul_le_mul_of_nonneg_right I.le hJhi
+        · exact (mul_le_mul_of_nonneg_right I.le hJlo).trans
+            (mul_le_mul_of_nonneg_left J.le hIhi)
+        · exact mul_le_mul_of_nonneg_right I.le hJhi
+        · exact mul_le_mul_of_nonneg_left J.le hIhi
+      · rename_i notJlo
+        split
+        · rename_i hJhi
+          have hIlo := le_of_not_ge notIlo
+          have hIhi := le_of_not_ge notIhi
+          have hJlo := J.le.trans hJhi
+          refine ⟨eq_min4_of_le3 ?_ ?_ ?_, eq_max4_of_ge ?_ ?_ ?_⟩
+          · exact mul_le_mul_of_nonpos_right I.le hJlo
+          · exact (mul_le_mul_of_nonneg_left J.le hIhi).trans
+              (mul_le_mul_of_nonpos_right I.le hJhi)
+          · exact mul_le_mul_of_nonneg_left J.le hIhi
+          · exact mul_le_mul_of_nonpos_left J.le hIlo
+          · exact mul_le_mul_of_nonpos_right I.le hJlo
+          · exact (mul_le_mul_of_nonpos_right I.le hJhi).trans
+              (mul_le_mul_of_nonpos_left J.le hIlo)
+        · rename_i notJhi
+          exact ⟨rfl, rfl⟩
+
+/-- mulFast endpoints match mul endpoints: lo -/
+private theorem mulFast_lo (I J : IntervalRat) : (mulFast I J).lo = (mul I J).lo :=
+  (mulFast_endpoints I J).1
 
 /-- mulFast endpoints match mul endpoints: hi -/
-private theorem mulFast_hi (I J : IntervalRat) : (mulFast I J).hi = (mul I J).hi := by
-  simp only [mulFast, mul]
-  split
-  · split
-    · exact eq_max4_of_ge4 (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-        (by nlinarith [I.le, J.le])
-    · split
-      · exact eq_max4_of_ge2 (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-          (by nlinarith [I.le, J.le])
-      · exact eq_max4_of_ge4 (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-          (by nlinarith [I.le, J.le])
-  · split
-    · split
-      · exact eq_max4_of_ge3 (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-          (by nlinarith [I.le, J.le])
-      · split
-        · exact eq_max4_of_ge (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-            (by nlinarith [I.le, J.le])
-        · exact eq_max4_of_ge (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-            (by nlinarith [I.le, J.le])
-    · split
-      · exact eq_max4_of_ge4 (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-          (by nlinarith [I.le, J.le])
-      · split
-        · exact eq_max4_of_ge (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-            (by nlinarith [I.le, J.le])
-        · rfl
+private theorem mulFast_hi (I J : IntervalRat) : (mulFast I J).hi = (mul I J).hi :=
+  (mulFast_endpoints I J).2
 
 /-- Sign-based multiplication computes the same interval as the four-product formula. -/
 theorem mulFast_eq_mul (I J : IntervalRat) : mulFast I J = mul I J := by
@@ -8233,139 +8304,31 @@ private theorem toRat_neg_of_not_le {d : Dyadic} (h : ¬ Dyadic.le 0 d) : d.toRa
 private theorem toRat_pos_of_not_le {d : Dyadic} (h : ¬ Dyadic.le d 0) : 0 < d.toRat := by
   exact lt_of_not_ge fun h' => h ((Dyadic.le_iff_toRat_le d 0).mpr (by rwa [Dyadic.toRat_zero]))
 
+private theorem mul_toIntervalRat (I J : IntervalDyadic) :
+    (mul I J).toIntervalRat = IntervalRat.mul I.toIntervalRat J.toIntervalRat := by
+  simp only [toIntervalRat, mul, IntervalRat.mul, Dyadic.toRat_mul, min4_toRat, max4_toRat]
+
+private theorem mulFast_toIntervalRat (I J : IntervalDyadic) :
+    (mulFast I J).toIntervalRat = IntervalRat.mulFast I.toIntervalRat J.toIntervalRat := by
+  unfold mulFast IntervalRat.mulFast
+  simp only [toIntervalRat, Dyadic.le_iff_toRat_le, Dyadic.toRat_zero, GE.ge]
+  split_ifs <;>
+    simp only [Dyadic.toRat_mul, IntervalRat.mul, mul, min4_toRat, max4_toRat] <;>
+    simp_all
+
+private theorem mulFast_toIntervalRat_eq_mul (I J : IntervalDyadic) :
+    (mulFast I J).toIntervalRat = (mul I J).toIntervalRat :=
+  (mulFast_toIntervalRat I J).trans
+    ((IntervalRat.mulFast_eq_mul I.toIntervalRat J.toIntervalRat).trans
+      (mul_toIntervalRat I J).symm)
+
 /-- mulFast endpoints match mul endpoints: lo -/
 private theorem mulFast_lo (I J : IntervalDyadic) : (mulFast I J).lo.toRat = (mul I J).lo.toRat :=
-  by
-  have hrhs : (mul I J).lo.toRat = IntervalRat.min4
-      (I.lo.toRat * J.lo.toRat) (I.lo.toRat * J.hi.toRat)
-      (I.hi.toRat * J.lo.toRat) (I.hi.toRat * J.hi.toRat) := by
-    simp only [mul, Dyadic.toRat_mul, min4_toRat]
-  rw [hrhs]; unfold mulFast
-  split
-  · rename_i hI
-    have hIlo := toRat_nonneg_of_le hI
-    split
-    · rename_i hJ
-      have hJlo := toRat_nonneg_of_le hJ
-      simp only [Dyadic.toRat_mul]
-      exact IntervalRat.eq_min4_of_le (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-        (by nlinarith [I.le, J.le])
-    · split
-      · rename_i _ hJ2
-        have hJhi := toRat_nonpos_of_le hJ2
-        simp only [Dyadic.toRat_mul]
-        exact IntervalRat.eq_min4_of_le3 (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-          (by nlinarith [I.le, J.le])
-      · rename_i hJ hJ2
-        have hJlo := le_of_lt (toRat_neg_of_not_le hJ)
-        have hJhi := le_of_lt (toRat_pos_of_not_le hJ2)
-        simp only [Dyadic.toRat_mul]
-        exact IntervalRat.eq_min4_of_le3 (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-          (by nlinarith [I.le, J.le])
-  · split
-    · rename_i _ hI2
-      have hIhi := toRat_nonpos_of_le hI2
-      split
-      · rename_i hJ
-        have hJlo := toRat_nonneg_of_le hJ
-        simp only [Dyadic.toRat_mul]
-        exact IntervalRat.eq_min4_of_le2 (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-          (by nlinarith [I.le, J.le])
-      · split
-        · rename_i _ hJ2
-          have hJhi := toRat_nonpos_of_le hJ2
-          simp only [Dyadic.toRat_mul]
-          exact IntervalRat.eq_min4_of_le4 (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-            (by nlinarith [I.le, J.le])
-        · rename_i hJ hJ2
-          have hJlo := le_of_lt (toRat_neg_of_not_le hJ)
-          have hJhi := le_of_lt (toRat_pos_of_not_le hJ2)
-          simp only [Dyadic.toRat_mul]
-          exact IntervalRat.eq_min4_of_le2 (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-            (by nlinarith [I.le, J.le])
-    · rename_i hI hI2
-      have hIlo := le_of_lt (toRat_neg_of_not_le hI)
-      have hIhi := le_of_lt (toRat_pos_of_not_le hI2)
-      split
-      · rename_i hJ
-        have hJlo := toRat_nonneg_of_le hJ
-        simp only [Dyadic.toRat_mul]
-        exact IntervalRat.eq_min4_of_le2 (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-          (by nlinarith [I.le, J.le])
-      · split
-        · rename_i _ hJ2
-          have hJhi := toRat_nonpos_of_le hJ2
-          simp only [Dyadic.toRat_mul]
-          exact IntervalRat.eq_min4_of_le3 (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-            (by nlinarith [I.le, J.le])
-        · exact hrhs
+  congrArg IntervalRat.lo (mulFast_toIntervalRat_eq_mul I J)
 
 /-- mulFast endpoints match mul endpoints: hi -/
 private theorem mulFast_hi (I J : IntervalDyadic) : (mulFast I J).hi.toRat = (mul I J).hi.toRat :=
-  by
-  have hrhs : (mul I J).hi.toRat = IntervalRat.max4
-      (I.lo.toRat * J.lo.toRat) (I.lo.toRat * J.hi.toRat)
-      (I.hi.toRat * J.lo.toRat) (I.hi.toRat * J.hi.toRat) := by
-    simp only [mul, Dyadic.toRat_mul, max4_toRat]
-  rw [hrhs]; unfold mulFast
-  split
-  · rename_i hI
-    have hIlo := toRat_nonneg_of_le hI
-    split
-    · rename_i hJ
-      have hJlo := toRat_nonneg_of_le hJ
-      simp only [Dyadic.toRat_mul]
-      exact IntervalRat.eq_max4_of_ge4 (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-        (by nlinarith [I.le, J.le])
-    · split
-      · rename_i _ hJ2
-        have hJhi := toRat_nonpos_of_le hJ2
-        simp only [Dyadic.toRat_mul]
-        exact IntervalRat.eq_max4_of_ge2 (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-          (by nlinarith [I.le, J.le])
-      · rename_i hJ hJ2
-        have hJlo := le_of_lt (toRat_neg_of_not_le hJ)
-        have hJhi := le_of_lt (toRat_pos_of_not_le hJ2)
-        simp only [Dyadic.toRat_mul]
-        exact IntervalRat.eq_max4_of_ge4 (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-          (by nlinarith [I.le, J.le])
-  · split
-    · rename_i _ hI2
-      have hIhi := toRat_nonpos_of_le hI2
-      split
-      · rename_i hJ
-        have hJlo := toRat_nonneg_of_le hJ
-        simp only [Dyadic.toRat_mul]
-        exact IntervalRat.eq_max4_of_ge3 (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-          (by nlinarith [I.le, J.le])
-      · split
-        · rename_i _ hJ2
-          have hJhi := toRat_nonpos_of_le hJ2
-          simp only [Dyadic.toRat_mul]
-          exact IntervalRat.eq_max4_of_ge (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-            (by nlinarith [I.le, J.le])
-        · rename_i hJ hJ2
-          have hJlo := le_of_lt (toRat_neg_of_not_le hJ)
-          have hJhi := le_of_lt (toRat_pos_of_not_le hJ2)
-          simp only [Dyadic.toRat_mul]
-          exact IntervalRat.eq_max4_of_ge (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-            (by nlinarith [I.le, J.le])
-    · rename_i hI hI2
-      have hIlo := le_of_lt (toRat_neg_of_not_le hI)
-      have hIhi := le_of_lt (toRat_pos_of_not_le hI2)
-      split
-      · rename_i hJ
-        have hJlo := toRat_nonneg_of_le hJ
-        simp only [Dyadic.toRat_mul]
-        exact IntervalRat.eq_max4_of_ge4 (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-          (by nlinarith [I.le, J.le])
-      · split
-        · rename_i _ hJ2
-          have hJhi := toRat_nonpos_of_le hJ2
-          simp only [Dyadic.toRat_mul]
-          exact IntervalRat.eq_max4_of_ge (by nlinarith [I.le, J.le]) (by nlinarith [I.le, J.le])
-            (by nlinarith [I.le, J.le])
-        · exact hrhs
+  congrArg IntervalRat.hi (mulFast_toIntervalRat_eq_mul I J)
 
 /-- `mulFast` preserves the containment property of `mul`.
     This is retained as documentation and a future audited optimization hook;

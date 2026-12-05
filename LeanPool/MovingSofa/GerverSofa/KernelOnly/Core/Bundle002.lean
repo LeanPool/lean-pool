@@ -32,6 +32,8 @@ public import Mathlib.Tactic.NormNum
 public import Mathlib.Topology.Algebra.ContinuousAffineMap.Topology
 public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 public import Mathlib.Topology.Instances.Real.Lemmas
+import LeanPool.MovingSofa.KernelCertificate -- shake: keep
+
 /-!
 # Gerver sofa: related certificate and semantic modules
 
@@ -683,20 +685,20 @@ end GerverSofa
 
 namespace GerverSofa.Romik
 
+private theorem box_switching_bounds {p : Params} (hp : p ∈ box) :
+    qR 1958868239504182093160893749 50000000000000000000000000000 ≤ p.phi ∧
+    p.phi ≤ qR 78354729580167283726435751 2000000000000000000000000000 ∧
+    qR 34065075469136244723692787727 50000000000000000000000000000 ≤ p.theta ∧
+    p.theta ≤ qR 34065075469136244723692787983 50000000000000000000000000000 := by
+  dsimp only [box] at hp
+  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
+    -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, bounds⟩ := hp
+  exact bounds
+
 /-- Every point in the certified direct-system box has a positive first
 switching angle. -/
-theorem phi_pos_of_mem_box {p : Params} (hp : p ∈ box) : 0 < p.phi := by
-  dsimp [box, qR] at hp
-  have hlo :
-      ((1958868239504182093160893749 : ℝ) /
-        50000000000000000000000000000) ≤ p.phi := by
-    aesop
-  have hpositive :
-      (0 : ℝ) <
-        ((1958868239504182093160893749 : ℝ) /
-          50000000000000000000000000000) := by
-    norm_num
-  exact lt_of_lt_of_le hpositive hlo
+theorem phi_pos_of_mem_box {p : Params} (hp : p ∈ box) : 0 < p.phi :=
+  lt_of_lt_of_le (by norm_num [qR]) (box_switching_bounds hp).1
 
 /-- Equations (32)--(34), together with the certified box, force the exact
 initial path normalisation `x(0)=(0,0)`. -/
@@ -715,33 +717,13 @@ theorem path_zero_of_mem_box_and_equations
 
 /-- The exact direct-system box orders the four physical switching times. -/
 theorem switchOrder_of_mem_box {p : Params} (hp : p ∈ box) : SwitchOrder p := by
-  dsimp [box, qR] at hp
-  have hphiLo :
-      ((1958868239504182093160893749 : ℝ) /
-        50000000000000000000000000000) ≤ p.phi := by
-    aesop
-  have hphiHi :
-      p.phi ≤ ((78354729580167283726435751 : ℝ) /
-        2000000000000000000000000000) := by
-    aesop
-  have hthetaLo :
-      ((34065075469136244723692787727 : ℝ) /
-        50000000000000000000000000000) ≤ p.theta := by
-    aesop
-  have hthetaHi :
-      p.theta ≤ ((34065075469136244723692787983 : ℝ) /
-        50000000000000000000000000000) := by
-    aesop
-  have hphiTheta : p.phi ≤ p.theta := by
-    norm_num at hphiHi hthetaLo
-    linarith
-  have hthetaEta : p.theta ≤ Real.pi / 2 - p.theta := by
-    norm_num at hthetaHi
-    nlinarith [Real.pi_gt_three]
-  exact
-    { phi_le_theta := hphiTheta
-      theta_le_eta := hthetaEta
-      eta_le_tau := by linarith }
+  obtain ⟨-, phiUpper, thetaLower, thetaUpper⟩ := box_switching_bounds hp
+  have orderedBounds :
+      qR 78354729580167283726435751 2000000000000000000000000000 ≤
+        qR 34065075469136244723692787727 50000000000000000000000000000 := by norm_num [qR]
+  have phiTheta : p.phi ≤ p.theta := phiUpper.trans (orderedBounds.trans thetaLower)
+  have thetaQuarter : p.theta ≤ (3 / 4 : ℝ) := thetaUpper.trans (by norm_num [qR])
+  exact ⟨phiTheta, by linarith only [thetaQuarter, Real.pi_gt_three], sub_le_sub_left phiTheta _⟩
 
 /-- The certified box and the positional equations discharge the path
 continuity field needed by the moving-sofa assembly. -/
@@ -755,8 +737,9 @@ area proposition. -/
 theorem a1_lower_bound_of_mem_box {p : Params} (hp : p ∈ box) :
     ((2420644844145377502832171437 : ℝ) /
       2000000000000000000000000000) ≤ p.a1 := by
-  dsimp [box, qR] at hp
-  aesop
+  dsimp only [box] at hp
+  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, lower, -⟩ := hp
+  exact lower
 
 end GerverSofa.Romik
 
@@ -2116,13 +2099,13 @@ and the frozen manifest.  This is a small bounded kernel computation (two
 arctangent sums), deliberately separated from the old monolithic replay. -/
 private theorem machinPi_lo_eq_manifest :
     machinPi.lo = CertificateManifest.machinPi.lo := by
-    decide +kernel
+    gerver_kernel_decide
 
 /-- Exact upper endpoint agreement between the executable Machin evaluation
 and the frozen manifest. -/
 private theorem machinPi_hi_eq_manifest :
     machinPi.hi = CertificateManifest.machinPi.hi := by
-    decide +kernel
+    gerver_kernel_decide
 
 theorem machinPi_eq_manifest :
     machinPi = CertificateManifest.machinPi :=
@@ -2131,8 +2114,8 @@ theorem machinPi_eq_manifest :
 /-- The executable declared interval agrees with the frozen manifest. -/
 theorem piI_eq_manifest : piI = CertificateManifest.declaredPi := by
   apply ratInterval_eq_of_endpoints
-  · decide +kernel
-  · decide +kernel
+  · gerver_kernel_decide
+  · gerver_kernel_decide
 
 /-- The exact interval used by every transcendental call encloses `Real.pi`. -/
 theorem piI_contains_pi : Contains piI Real.pi := by

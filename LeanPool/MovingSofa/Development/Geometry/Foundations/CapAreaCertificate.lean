@@ -8,6 +8,7 @@ module
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.AreaCertificateInputs
 import LeanPool.MovingSofa.Development.Geometry.Foundations.AreaCertificateReplay
 import Mathlib.Tactic.NormNum
+import LeanPool.MovingSofa.KernelCertificate -- shake: keep
 
 /-!
 # Gerver cap area certificate
@@ -94,34 +95,34 @@ private theorem replayLower_eq : replayLower = capLower := by
 attribute [local instance 1100] decideMagnitudeBlock
 
 private theorem capBlock0 : blockSum capLower 0 64 = -333692128541 := by
-  decide +kernel
+  gerver_kernel_decide
 
 private theorem capBlock1 : blockSum capLower 64 64 = 2345195516565672560433008557893 := by
-  decide +kernel
+  gerver_kernel_decide
 
 private theorem capBlock2 : blockSum capLower 128 64 = 457513910196354824145321987955 := by
-  decide +kernel
+  gerver_kernel_decide
 
 private theorem capBlock3 : blockSum capLower 192 64 = 844609069416278788588291316528 := by
-  decide +kernel
+  gerver_kernel_decide
 
 private theorem capBlock4 : blockSum capLower 256 64 = 20514898991741712193211264935 := by
-  decide +kernel
+  gerver_kernel_decide
 
 private theorem capBlock5 : blockSum capLower 320 64 = 1633039680555141233969789230422 := by
-  decide +kernel
+  gerver_kernel_decide
 
 private theorem capBlock6 : blockSum capLower 384 64 = 303430692394246802210481664679 := by
-  decide +kernel
+  gerver_kernel_decide
 
 private theorem capBlock7 : blockSum capLower 448 64 = 57095350875586586163522922520 := by
-  decide +kernel
+  gerver_kernel_decide
 
 private theorem capBlock8 : blockSum capLower 512 64 = 60504290736227028939875516284 := by
-  decide +kernel
+  gerver_kernel_decide
 
 private theorem capBlock9 : blockSum capLower 576 63 = -126 := by
-  decide +kernel
+  gerver_kernel_decide
 
 /-- The lower interval endpoint certifies the cap threshold. -/
 theorem cap_bound_checked : 2 * 28609 * M ≤ 10000 * capDoubledZ.lo := by

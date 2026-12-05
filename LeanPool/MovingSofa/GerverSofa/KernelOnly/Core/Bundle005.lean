@@ -16,6 +16,7 @@ public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.Ring
 import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.NewtonImageCertificates
 import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.CachedTrigonometry
+import LeanPool.MovingSofa.KernelCertificate -- shake: keep
 /-!
 # Gerver sofa: related certificate and semantic modules
 
@@ -76,7 +77,7 @@ def jacobianEntry000 : IntervalRat :=
       1),
     (q
       0
-      1), by decide +kernel⟩
+      1), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 1, shared by equal entries. -/
 def jacobianEntry001 : IntervalRat :=
@@ -85,7 +86,7 @@ def jacobianEntry001 : IntervalRat :=
       10000000000000000000000),
     (q
       (-(1 : ℤ))
-      10000000000000000000000), by decide +kernel⟩
+      10000000000000000000000), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 2, shared by equal entries. -/
 def jacobianEntry002 : IntervalRat :=
@@ -94,7 +95,7 @@ def jacobianEntry002 : IntervalRat :=
       10000000000000000000000),
     (q
       1
-      10000000000000000000000), by decide +kernel⟩
+      10000000000000000000000), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 3, shared by equal entries. -/
 def jacobianEntry003 : IntervalRat :=
@@ -107,7 +108,7 @@ def jacobianEntry003 : IntervalRat :=
       (-(7853981633974483 : ℤ))
       (naturalFromChunks [
       500,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 4, shared by equal entries. -/
 def jacobianEntry004 : IntervalRat :=
@@ -186,7 +187,7 @@ def jacobianEntry004 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 5, shared by equal entries. -/
 def jacobianEntry005 : IntervalRat :=
@@ -269,7 +270,7 @@ def jacobianEntry005 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 6, shared by equal entries. -/
 def jacobianEntry006 : IntervalRat :=
@@ -320,7 +321,7 @@ def jacobianEntry006 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 7, shared by equal entries. -/
 def jacobianEntry007 : IntervalRat :=
@@ -367,7 +368,7 @@ def jacobianEntry007 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 8, shared by equal entries. -/
 def jacobianEntry008 : IntervalRat :=
@@ -452,7 +453,7 @@ def jacobianEntry008 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 9, shared by equal entries. -/
 def jacobianEntry009 : IntervalRat :=
@@ -531,7 +532,7 @@ def jacobianEntry009 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 10, shared by equal entries. -/
 def jacobianEntry010 : IntervalRat :=
@@ -582,7 +583,7 @@ def jacobianEntry010 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 11, shared by equal entries. -/
 def jacobianEntry011 : IntervalRat :=
@@ -629,7 +630,7 @@ def jacobianEntry011 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 12, shared by equal entries. -/
 def jacobianEntry012 : IntervalRat :=
@@ -714,7 +715,7 @@ def jacobianEntry012 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 13, shared by equal entries. -/
 def jacobianEntry013 : IntervalRat :=
@@ -797,7 +798,7 @@ def jacobianEntry013 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 14, shared by equal entries. -/
 def jacobianEntry014 : IntervalRat :=
@@ -876,7 +877,7 @@ def jacobianEntry014 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 15, shared by equal entries. -/
 def jacobianEntry015 : IntervalRat :=
@@ -927,7 +928,7 @@ def jacobianEntry015 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 16, shared by equal entries. -/
 def jacobianEntry016 : IntervalRat :=
@@ -974,7 +975,7 @@ def jacobianEntry016 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 17, shared by equal entries. -/
 def jacobianEntry017 : IntervalRat :=
@@ -1061,7 +1062,7 @@ def jacobianEntry017 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 18, shared by equal entries. -/
 def jacobianEntry018 : IntervalRat :=
@@ -1144,7 +1145,7 @@ def jacobianEntry018 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 19, shared by equal entries. -/
 def jacobianEntry019 : IntervalRat :=
@@ -1195,7 +1196,7 @@ def jacobianEntry019 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 20, shared by equal entries. -/
 def jacobianEntry020 : IntervalRat :=
@@ -1282,7 +1283,7 @@ def jacobianEntry020 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 21, shared by equal entries. -/
 def jacobianEntry021 : IntervalRat :=
@@ -1335,7 +1336,7 @@ def jacobianEntry021 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 22, shared by equal entries. -/
 def jacobianEntry022 : IntervalRat :=
@@ -1384,7 +1385,7 @@ def jacobianEntry022 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 23, shared by equal entries. -/
 def jacobianEntry023 : IntervalRat :=
@@ -1433,7 +1434,7 @@ def jacobianEntry023 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 24, shared by equal entries. -/
 def jacobianEntry024 : IntervalRat :=
@@ -1482,7 +1483,7 @@ def jacobianEntry024 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 25, shared by equal entries. -/
 def jacobianEntry025 : IntervalRat :=
@@ -1537,7 +1538,7 @@ def jacobianEntry025 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 26, shared by equal entries. -/
 def jacobianEntry026 : IntervalRat :=
@@ -1590,7 +1591,7 @@ def jacobianEntry026 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 27, shared by equal entries. -/
 def jacobianEntry027 : IntervalRat :=
@@ -1639,7 +1640,7 @@ def jacobianEntry027 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 28, shared by equal entries. -/
 def jacobianEntry028 : IntervalRat :=
@@ -1694,7 +1695,7 @@ def jacobianEntry028 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 29, shared by equal entries. -/
 def jacobianEntry029 : IntervalRat :=
@@ -1747,7 +1748,7 @@ def jacobianEntry029 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 30, shared by equal entries. -/
 def jacobianEntry030 : IntervalRat :=
@@ -1802,7 +1803,7 @@ def jacobianEntry030 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 31, shared by equal entries. -/
 def jacobianEntry031 : IntervalRat :=
@@ -1855,7 +1856,7 @@ def jacobianEntry031 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 32, shared by equal entries. -/
 def jacobianEntry032 : IntervalRat :=
@@ -1910,7 +1911,7 @@ def jacobianEntry032 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 33, shared by equal entries. -/
 def jacobianEntry033 : IntervalRat :=
@@ -1959,7 +1960,7 @@ def jacobianEntry033 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 34, shared by equal entries. -/
 def jacobianEntry034 : IntervalRat :=
@@ -2008,7 +2009,7 @@ def jacobianEntry034 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 35, shared by equal entries. -/
 def jacobianEntry035 : IntervalRat :=
@@ -2060,7 +2061,7 @@ def jacobianEntry035 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 36, shared by equal entries. -/
 def jacobianEntry036 : IntervalRat :=
@@ -2109,7 +2110,7 @@ def jacobianEntry036 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 37, shared by equal entries. -/
 def jacobianEntry037 : IntervalRat :=
@@ -2164,7 +2165,7 @@ def jacobianEntry037 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 38, shared by equal entries. -/
 def jacobianEntry038 : IntervalRat :=
@@ -2217,7 +2218,7 @@ def jacobianEntry038 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 39, shared by equal entries. -/
 def jacobianEntry039 : IntervalRat :=
@@ -2266,7 +2267,7 @@ def jacobianEntry039 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 40, shared by equal entries. -/
 def jacobianEntry040 : IntervalRat :=
@@ -2321,7 +2322,7 @@ def jacobianEntry040 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 41, shared by equal entries. -/
 def jacobianEntry041 : IntervalRat :=
@@ -2372,7 +2373,7 @@ def jacobianEntry041 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 42, shared by equal entries. -/
 def jacobianEntry042 : IntervalRat :=
@@ -2421,7 +2422,7 @@ def jacobianEntry042 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 43, shared by equal entries. -/
 def jacobianEntry043 : IntervalRat :=
@@ -2503,7 +2504,7 @@ def jacobianEntry043 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 44, shared by equal entries. -/
 def jacobianEntry044 : IntervalRat :=
@@ -2590,7 +2591,7 @@ def jacobianEntry044 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 45, shared by equal entries. -/
 def jacobianEntry045 : IntervalRat :=
@@ -2681,7 +2682,7 @@ def jacobianEntry045 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 46, shared by equal entries. -/
 def jacobianEntry046 : IntervalRat :=
@@ -2733,7 +2734,7 @@ def jacobianEntry046 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 47, shared by equal entries. -/
 def jacobianEntry047 : IntervalRat :=
@@ -2782,7 +2783,7 @@ def jacobianEntry047 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 48, shared by equal entries. -/
 def jacobianEntry048 : IntervalRat :=
@@ -2864,7 +2865,7 @@ def jacobianEntry048 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 49, shared by equal entries. -/
 def jacobianEntry049 : IntervalRat :=
@@ -2955,7 +2956,7 @@ def jacobianEntry049 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 50, shared by equal entries. -/
 def jacobianEntry050 : IntervalRat :=
@@ -3002,7 +3003,7 @@ def jacobianEntry050 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 51, shared by equal entries. -/
 def jacobianEntry051 : IntervalRat :=
@@ -3089,7 +3090,7 @@ def jacobianEntry051 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 52, shared by equal entries. -/
 def jacobianEntry052 : IntervalRat :=
@@ -3142,7 +3143,7 @@ def jacobianEntry052 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 53, shared by equal entries. -/
 def jacobianEntry053 : IntervalRat :=
@@ -3191,7 +3192,7 @@ def jacobianEntry053 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 54, shared by equal entries. -/
 def jacobianEntry054 : IntervalRat :=
@@ -3278,7 +3279,7 @@ def jacobianEntry054 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Exact cached Jacobian interval number 55, shared by equal entries. -/
 def jacobianEntry055 : IntervalRat :=
@@ -3331,7 +3332,7 @@ def jacobianEntry055 : IntervalRat :=
       0,
       0,
       0,
-      0])), by decide +kernel⟩
+      0])), by gerver_kernel_decide⟩
 
 /-- Cached interval row 0 of the full Jacobian. -/
 def jacobianRow00 (j : Fin 22) : IntervalRat :=
@@ -3960,91 +3961,91 @@ attribute [local instance 1100] decideCachedJacobianRow
 
 theorem jacobianRow00_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (0 : Fin 22) j =
-      jacobianCache (0 : Fin 22) j := by decide +kernel
+      jacobianCache (0 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow01_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (1 : Fin 22) j =
-      jacobianCache (1 : Fin 22) j := by decide +kernel
+      jacobianCache (1 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow02_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (2 : Fin 22) j =
-      jacobianCache (2 : Fin 22) j := by decide +kernel
+      jacobianCache (2 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow03_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (3 : Fin 22) j =
-      jacobianCache (3 : Fin 22) j := by decide +kernel
+      jacobianCache (3 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow04_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (4 : Fin 22) j =
-      jacobianCache (4 : Fin 22) j := by decide +kernel
+      jacobianCache (4 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow05_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (5 : Fin 22) j =
-      jacobianCache (5 : Fin 22) j := by decide +kernel
+      jacobianCache (5 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow06_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (6 : Fin 22) j =
-      jacobianCache (6 : Fin 22) j := by decide +kernel
+      jacobianCache (6 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow07_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (7 : Fin 22) j =
-      jacobianCache (7 : Fin 22) j := by decide +kernel
+      jacobianCache (7 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow08_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (8 : Fin 22) j =
-      jacobianCache (8 : Fin 22) j := by decide +kernel
+      jacobianCache (8 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow09_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (9 : Fin 22) j =
-      jacobianCache (9 : Fin 22) j := by decide +kernel
+      jacobianCache (9 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow10_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (10 : Fin 22) j =
-      jacobianCache (10 : Fin 22) j := by decide +kernel
+      jacobianCache (10 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow11_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (11 : Fin 22) j =
-      jacobianCache (11 : Fin 22) j := by decide +kernel
+      jacobianCache (11 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow12_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (12 : Fin 22) j =
-      jacobianCache (12 : Fin 22) j := by decide +kernel
+      jacobianCache (12 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow13_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (13 : Fin 22) j =
-      jacobianCache (13 : Fin 22) j := by decide +kernel
+      jacobianCache (13 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow14_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (14 : Fin 22) j =
-      jacobianCache (14 : Fin 22) j := by decide +kernel
+      jacobianCache (14 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow15_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (15 : Fin 22) j =
-      jacobianCache (15 : Fin 22) j := by decide +kernel
+      jacobianCache (15 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow16_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (16 : Fin 22) j =
-      jacobianCache (16 : Fin 22) j := by decide +kernel
+      jacobianCache (16 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow17_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (17 : Fin 22) j =
-      jacobianCache (17 : Fin 22) j := by decide +kernel
+      jacobianCache (17 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow18_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (18 : Fin 22) j =
-      jacobianCache (18 : Fin 22) j := by decide +kernel
+      jacobianCache (18 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow19_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (19 : Fin 22) j =
-      jacobianCache (19 : Fin 22) j := by decide +kernel
+      jacobianCache (19 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow20_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (20 : Fin 22) j =
-      jacobianCache (20 : Fin 22) j := by decide +kernel
+      jacobianCache (20 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianRow21_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (21 : Fin 22) j =
-      jacobianCache (21 : Fin 22) j := by decide +kernel
+      jacobianCache (21 : Fin 22) j := by gerver_kernel_decide
 
 theorem jacobianCache_eq :
     intervalJacobian fullExpr (unitBox (n := 22)) cfg = jacobianCache := by
@@ -4096,16 +4097,16 @@ open LeanCert.Core
 open LeanCert.Engine
 theorem reduced_row_0_lt :
     intervalMatrixRowBound reducedPJ (0 : Fin 4) < qTarget := by
-  decide +kernel
+  gerver_kernel_decide
 theorem reduced_row_1_lt :
     intervalMatrixRowBound reducedPJ (1 : Fin 4) < qTarget := by
-  decide +kernel
+  gerver_kernel_decide
 theorem reduced_row_2_lt :
     intervalMatrixRowBound reducedPJ (2 : Fin 4) < qTarget := by
-  decide +kernel
+  gerver_kernel_decide
 theorem reduced_row_3_lt :
     intervalMatrixRowBound reducedPJ (3 : Fin 4) < qTarget := by
-  decide +kernel
+  gerver_kernel_decide
 
 theorem reduced_bound_lt : intervalMatrixBound reducedPJ < qTarget := by
   apply matrixBound_lt_of_rows reducedPJ qTarget qTarget_pos
@@ -4121,19 +4122,19 @@ theorem reduced_bound_le : intervalMatrixBound reducedPJ ≤ qTarget :=
 theorem reduced_image_0_inside :
     intervalStrictInside (reducedImageQ (0 : Fin 4))
       (unitBox (n := 4) (0 : Fin 4)) = true := by
-  decide +kernel
+  gerver_kernel_decide
 theorem reduced_image_1_inside :
     intervalStrictInside (reducedImageQ (1 : Fin 4))
       (unitBox (n := 4) (1 : Fin 4)) = true := by
-  decide +kernel
+  gerver_kernel_decide
 theorem reduced_image_2_inside :
     intervalStrictInside (reducedImageQ (2 : Fin 4))
       (unitBox (n := 4) (2 : Fin 4)) = true := by
-  decide +kernel
+  gerver_kernel_decide
 theorem reduced_image_3_inside :
     intervalStrictInside (reducedImageQ (3 : Fin 4))
       (unitBox (n := 4) (3 : Fin 4)) = true := by
-  decide +kernel
+  gerver_kernel_decide
 
 theorem reduced_images_inside :
     ∀ i : Fin 4,
@@ -4224,7 +4225,7 @@ theorem full_row_0_lt :
     intervalMatrixRowBound fullPJ (0 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -4335,7 +4336,7 @@ theorem full_row_1_lt :
     intervalMatrixRowBound fullPJ (1 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -4446,7 +4447,7 @@ theorem full_row_2_lt :
     intervalMatrixRowBound fullPJ (2 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -4557,7 +4558,7 @@ theorem full_row_3_lt :
     intervalMatrixRowBound fullPJ (3 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -4668,7 +4669,7 @@ theorem full_row_4_lt :
     intervalMatrixRowBound fullPJ (4 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -4779,7 +4780,7 @@ theorem full_row_5_lt :
     intervalMatrixRowBound fullPJ (5 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -4928,7 +4929,7 @@ theorem full_row_6_lt :
     intervalMatrixRowBound fullPJ (6 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -5039,7 +5040,7 @@ theorem full_row_7_lt :
     intervalMatrixRowBound fullPJ (7 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -5150,7 +5151,7 @@ theorem full_row_8_lt :
     intervalMatrixRowBound fullPJ (8 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -5261,7 +5262,7 @@ theorem full_row_9_lt :
     intervalMatrixRowBound fullPJ (9 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -5372,7 +5373,7 @@ theorem full_row_10_lt :
     intervalMatrixRowBound fullPJ (10 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -5521,7 +5522,7 @@ theorem full_row_11_lt :
     intervalMatrixRowBound fullPJ (11 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -5632,7 +5633,7 @@ theorem full_row_12_lt :
     intervalMatrixRowBound fullPJ (12 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -5743,7 +5744,7 @@ theorem full_row_13_lt :
     intervalMatrixRowBound fullPJ (13 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -5854,7 +5855,7 @@ theorem full_row_14_lt :
     intervalMatrixRowBound fullPJ (14 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -5965,7 +5966,7 @@ theorem full_row_15_lt :
     intervalMatrixRowBound fullPJ (15 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -6114,7 +6115,7 @@ theorem full_row_16_lt :
     intervalMatrixRowBound fullPJ (16 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -6225,7 +6226,7 @@ theorem full_row_17_lt :
     intervalMatrixRowBound fullPJ (17 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -6336,7 +6337,7 @@ theorem full_row_18_lt :
     intervalMatrixRowBound fullPJ (18 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -6447,7 +6448,7 @@ theorem full_row_19_lt :
     intervalMatrixRowBound fullPJ (19 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -6558,7 +6559,7 @@ theorem full_row_20_lt :
     intervalMatrixRowBound fullPJ (20 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -6669,7 +6670,7 @@ theorem full_row_21_lt :
     intervalMatrixRowBound fullPJ (21 : Fin 22) < qTarget := by
   unfold fullPJ
   rw [jacobianCache_eq]
-  decide +kernel
+  gerver_kernel_decide
 
 end PartALeanCert
 end GerverSofa
@@ -8111,7 +8112,7 @@ theorem localAngleCenter_mem :
     norm_num
 theorem localAngle_bound_lt :
     intervalMatrixBound localAnglePJ < localAngleQ := by
-  decide +kernel
+  gerver_kernel_decide
 
 theorem localAngle_bound_le :
     intervalMatrixBound localAnglePJ ≤ localAngleQ :=
@@ -8119,11 +8120,11 @@ theorem localAngle_bound_le :
 theorem localAngle_image_zero_inside :
     intervalStrictInside (localAngleImage (0 : Fin 2))
       (localAngleX (0 : Fin 2)) = true := by
-  decide +kernel
+  gerver_kernel_decide
 theorem localAngle_image_one_inside :
     intervalStrictInside (localAngleImage (1 : Fin 2))
       (localAngleX (1 : Fin 2)) = true := by
-  decide +kernel
+  gerver_kernel_decide
 
 theorem localAngle_images_inside :
     ∀ i : Fin 2,
@@ -9076,203 +9077,203 @@ private abbrev cell3333 : AngleCell :=
   childHH cell333
 
 private theorem checked1130 : adaptiveCoverCheck 9 cell1130 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell1130 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell1130 (by gerver_kernel_decide)
 
 private theorem checked1131 : adaptiveCoverCheck 9 cell1131 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell1131 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell1131 (by gerver_kernel_decide)
 
 private theorem checked1132 : adaptiveCoverCheck 9 cell1132 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell1132 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell1132 (by gerver_kernel_decide)
 
 private theorem checked1133 : adaptiveCoverCheck 9 cell1133 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell1133 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell1133 (by gerver_kernel_decide)
 
 private theorem checked1310 : adaptiveCoverCheck 9 cell1310 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell1310 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell1310 (by gerver_kernel_decide)
 
 private theorem checked1311 : adaptiveCoverCheck 9 cell1311 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell1311 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell1311 (by gerver_kernel_decide)
 
 private theorem checked1312 : adaptiveCoverCheck 9 cell1312 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell1312 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell1312 (by gerver_kernel_decide)
 
 private theorem checked1313 : adaptiveCoverCheck 9 cell1313 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell1313 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell1313 (by gerver_kernel_decide)
 
 private theorem checked1330 : adaptiveCoverCheck 9 cell1330 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell1330 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell1330 (by gerver_kernel_decide)
 
 private theorem checked1331 : adaptiveCoverCheck 9 cell1331 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell1331 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell1331 (by gerver_kernel_decide)
 
 private theorem checked1332 : adaptiveCoverCheck 9 cell1332 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell1332 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell1332 (by gerver_kernel_decide)
 
 private theorem checked1333 : adaptiveCoverCheck 9 cell1333 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell1333 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell1333 (by gerver_kernel_decide)
 
 private theorem checked3110 : adaptiveCoverCheck 9 cell3110 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell3110 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell3110 (by gerver_kernel_decide)
 
 private theorem checked3111 : adaptiveCoverCheck 9 cell3111 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell3111 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell3111 (by gerver_kernel_decide)
 
 private theorem checked3112 : adaptiveCoverCheck 9 cell3112 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell3112 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell3112 (by gerver_kernel_decide)
 
 private theorem checked3113 : adaptiveCoverCheck 9 cell3113 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell3113 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell3113 (by gerver_kernel_decide)
 
 private theorem checked3130 : adaptiveCoverCheck 9 cell3130 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell3130 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell3130 (by gerver_kernel_decide)
 
 private theorem checked3131 : adaptiveCoverCheck 9 cell3131 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell3131 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell3131 (by gerver_kernel_decide)
 
 private theorem checked3132 : adaptiveCoverCheck 9 cell3132 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell3132 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell3132 (by gerver_kernel_decide)
 
 private theorem checked3133 : adaptiveCoverCheck 9 cell3133 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell3133 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell3133 (by gerver_kernel_decide)
 
 private theorem checked3310 : adaptiveCoverCheck 9 cell3310 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell3310 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell3310 (by gerver_kernel_decide)
 
 private theorem checked3311 : adaptiveCoverCheck 9 cell3311 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell3311 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell3311 (by gerver_kernel_decide)
 
 private theorem checked3312 : adaptiveCoverCheck 9 cell3312 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell3312 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell3312 (by gerver_kernel_decide)
 
 private theorem checked3313 : adaptiveCoverCheck 9 cell3313 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell3313 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell3313 (by gerver_kernel_decide)
 
 private theorem checked3330 : adaptiveCoverCheck 9 cell3330 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell3330 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell3330 (by gerver_kernel_decide)
 
 private theorem checked3331 : adaptiveCoverCheck 9 cell3331 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell3331 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell3331 (by gerver_kernel_decide)
 
 private theorem checked3332 : adaptiveCoverCheck 9 cell3332 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell3332 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell3332 (by gerver_kernel_decide)
 
 private theorem checked3333 : adaptiveCoverCheck 9 cell3333 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 9 cell3333 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 9 cell3333 (by gerver_kernel_decide)
 
 private theorem checked100 : adaptiveCoverCheck 10 cell100 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 10 cell100 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 10 cell100 (by gerver_kernel_decide)
 
 private theorem checked101 : adaptiveCoverCheck 10 cell101 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 10 cell101 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 10 cell101 (by gerver_kernel_decide)
 
 private theorem checked102 : adaptiveCoverCheck 10 cell102 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 10 cell102 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 10 cell102 (by gerver_kernel_decide)
 
 private theorem checked103 : adaptiveCoverCheck 10 cell103 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 10 cell103 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 10 cell103 (by gerver_kernel_decide)
 
 private theorem checked110 : adaptiveCoverCheck 10 cell110 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 10 cell110 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 10 cell110 (by gerver_kernel_decide)
 
 private theorem checked111 : adaptiveCoverCheck 10 cell111 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 10 cell111 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 10 cell111 (by gerver_kernel_decide)
 
 private theorem checked112 : adaptiveCoverCheck 10 cell112 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 10 cell112 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 10 cell112 (by gerver_kernel_decide)
 
 private theorem checked113 : adaptiveCoverCheck 10 cell113 = true := by
   exact adaptiveCoverCheck_succ_of_children 9 cell113
     checked1130 checked1131 checked1132 checked1133
 
 private theorem checked120 : adaptiveCoverCheck 10 cell120 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 10 cell120 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 10 cell120 (by gerver_kernel_decide)
 
 private theorem checked121 : adaptiveCoverCheck 10 cell121 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 10 cell121 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 10 cell121 (by gerver_kernel_decide)
 
 private theorem checked122 : adaptiveCoverCheck 10 cell122 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 10 cell122 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 10 cell122 (by gerver_kernel_decide)
 
 private theorem checked123 : adaptiveCoverCheck 10 cell123 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 10 cell123 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 10 cell123 (by gerver_kernel_decide)
 
 private theorem checked130 : adaptiveCoverCheck 10 cell130 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 10 cell130 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 10 cell130 (by gerver_kernel_decide)
 
 private theorem checked131 : adaptiveCoverCheck 10 cell131 = true := by
   exact adaptiveCoverCheck_succ_of_children 9 cell131
     checked1310 checked1311 checked1312 checked1313
 
 private theorem checked132 : adaptiveCoverCheck 10 cell132 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 10 cell132 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 10 cell132 (by gerver_kernel_decide)
 
 private theorem checked133 : adaptiveCoverCheck 10 cell133 = true := by
   exact adaptiveCoverCheck_succ_of_children 9 cell133
     checked1330 checked1331 checked1332 checked1333
 
 private theorem checked300 : adaptiveCoverCheck 10 cell300 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 10 cell300 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 10 cell300 (by gerver_kernel_decide)
 
 private theorem checked301 : adaptiveCoverCheck 10 cell301 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 10 cell301 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 10 cell301 (by gerver_kernel_decide)
 
 private theorem checked302 : adaptiveCoverCheck 10 cell302 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 10 cell302 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 10 cell302 (by gerver_kernel_decide)
 
 private theorem checked303 : adaptiveCoverCheck 10 cell303 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 10 cell303 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 10 cell303 (by gerver_kernel_decide)
 
 private theorem checked310 : adaptiveCoverCheck 10 cell310 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 10 cell310 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 10 cell310 (by gerver_kernel_decide)
 
 private theorem checked311 : adaptiveCoverCheck 10 cell311 = true := by
   exact adaptiveCoverCheck_succ_of_children 9 cell311
     checked3110 checked3111 checked3112 checked3113
 
 private theorem checked312 : adaptiveCoverCheck 10 cell312 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 10 cell312 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 10 cell312 (by gerver_kernel_decide)
 
 private theorem checked313 : adaptiveCoverCheck 10 cell313 = true := by
   exact adaptiveCoverCheck_succ_of_children 9 cell313
     checked3130 checked3131 checked3132 checked3133
 
 private theorem checked320 : adaptiveCoverCheck 10 cell320 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 10 cell320 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 10 cell320 (by gerver_kernel_decide)
 
 private theorem checked321 : adaptiveCoverCheck 10 cell321 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 10 cell321 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 10 cell321 (by gerver_kernel_decide)
 
 private theorem checked322 : adaptiveCoverCheck 10 cell322 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 10 cell322 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 10 cell322 (by gerver_kernel_decide)
 
 private theorem checked323 : adaptiveCoverCheck 10 cell323 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 10 cell323 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 10 cell323 (by gerver_kernel_decide)
 
 private theorem checked330 : adaptiveCoverCheck 10 cell330 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 10 cell330 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 10 cell330 (by gerver_kernel_decide)
 
 private theorem checked331 : adaptiveCoverCheck 10 cell331 = true := by
   exact adaptiveCoverCheck_succ_of_children 9 cell331
     checked3310 checked3311 checked3312 checked3313
 
 private theorem checked332 : adaptiveCoverCheck 10 cell332 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 10 cell332 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 10 cell332 (by gerver_kernel_decide)
 
 private theorem checked333 : adaptiveCoverCheck 10 cell333 = true := by
   exact adaptiveCoverCheck_succ_of_children 9 cell333
     checked3330 checked3331 checked3332 checked3333
 
 private theorem checked00 : adaptiveCoverCheck 11 cell00 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 11 cell00 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 11 cell00 (by gerver_kernel_decide)
 
 private theorem checked01 : adaptiveCoverCheck 11 cell01 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 11 cell01 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 11 cell01 (by gerver_kernel_decide)
 
 private theorem checked02 : adaptiveCoverCheck 11 cell02 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 11 cell02 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 11 cell02 (by gerver_kernel_decide)
 
 private theorem checked03 : adaptiveCoverCheck 11 cell03 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 11 cell03 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 11 cell03 (by gerver_kernel_decide)
 
 private theorem checked10 : adaptiveCoverCheck 11 cell10 = true := by
   exact adaptiveCoverCheck_succ_of_children 10 cell10
@@ -9291,16 +9292,16 @@ private theorem checked13 : adaptiveCoverCheck 11 cell13 = true := by
     checked130 checked131 checked132 checked133
 
 private theorem checked20 : adaptiveCoverCheck 11 cell20 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 11 cell20 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 11 cell20 (by gerver_kernel_decide)
 
 private theorem checked21 : adaptiveCoverCheck 11 cell21 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 11 cell21 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 11 cell21 (by gerver_kernel_decide)
 
 private theorem checked22 : adaptiveCoverCheck 11 cell22 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 11 cell22 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 11 cell22 (by gerver_kernel_decide)
 
 private theorem checked23 : adaptiveCoverCheck 11 cell23 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 11 cell23 (by decide +kernel)
+  exact adaptiveCoverCheck_true_of_rejected 11 cell23 (by gerver_kernel_decide)
 
 private theorem checked30 : adaptiveCoverCheck 11 cell30 = true := by
   exact adaptiveCoverCheck_succ_of_children 10 cell30

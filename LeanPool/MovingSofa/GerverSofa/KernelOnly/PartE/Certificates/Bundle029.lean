@@ -4499,13 +4499,6 @@ Authors: Dawid Trela
 
 noncomputable section
 
-section
-
-/-!
-# Gerver Sofa / Kernel Only / Part E / E24KC5Direct_e24KC2Theta Above
-Leaf0000220020_c0_c0_c2_c1_c1_c2_3_00504
--/
-
 @[expose] public section
 
 noncomputable section
@@ -4513,134 +4506,137 @@ noncomputable section
 namespace GerverSofa
 namespace PartE
 
-namespace CertificateCells508bd70e72
+section
+
+/-!
+# Gerver Sofa / Kernel Only / Part E / E24KC5Direct_e24KC2Theta Above
+Leaf0000220020_c0_c0_c2_c1_c1_c2_3_00504
+-/
 
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCells508bd70e72
 
 open CertificateCells508bd70e72
 namespace CoverCertificate09deb4be62
 
-private theorem checked200 : adaptiveCoverCheck 0 cell200 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
+private theorem checked200 : adaptiveCoverCheck 0 cell200 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
 
-private theorem checked201 : adaptiveCoverCheck 0 cell201 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
+private theorem checked201 : adaptiveCoverCheck 0 cell201 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
 
-private theorem checked202 : adaptiveCoverCheck 0 cell202 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
+private theorem checked202 : adaptiveCoverCheck 0 cell202 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
 
-private theorem checked203 : adaptiveCoverCheck 0 cell203 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
+private theorem checked203 : adaptiveCoverCheck 0 cell203 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
 
-private theorem checked210 : adaptiveCoverCheck 0 cell210 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
+private theorem checked210 : adaptiveCoverCheck 0 cell210 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
 
-private theorem checked211 : adaptiveCoverCheck 0 cell211 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
+private theorem checked211 : adaptiveCoverCheck 0 cell211 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
 
-private theorem checked212 : adaptiveCoverCheck 0 cell212 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
+private theorem checked212 : adaptiveCoverCheck 0 cell212 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
 
-private theorem checked213 : adaptiveCoverCheck 0 cell213 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
+private theorem checked213 : adaptiveCoverCheck 0 cell213 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
 
-private theorem checked220 : adaptiveCoverCheck 0 cell220 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
+private theorem checked220 : adaptiveCoverCheck 0 cell220 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
 
-private theorem checked221 : adaptiveCoverCheck 0 cell221 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
+private theorem checked221 : adaptiveCoverCheck 0 cell221 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
 
-private theorem checked222 : adaptiveCoverCheck 0 cell222 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
+private theorem checked222 : adaptiveCoverCheck 0 cell222 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
 
-private theorem checked223 : adaptiveCoverCheck 0 cell223 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
+private theorem checked223 : adaptiveCoverCheck 0 cell223 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
 
-private theorem checked230 : adaptiveCoverCheck 0 cell230 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
+private theorem checked230 : adaptiveCoverCheck 0 cell230 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
 
-private theorem checked231 : adaptiveCoverCheck 0 cell231 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
+private theorem checked231 : adaptiveCoverCheck 0 cell231 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
 
-private theorem checked232 : adaptiveCoverCheck 0 cell232 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
+private theorem checked232 : adaptiveCoverCheck 0 cell232 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
 
-private theorem checked233 : adaptiveCoverCheck 0 cell233 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
+private theorem checked233 : adaptiveCoverCheck 0 cell233 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
 
-private theorem checked300 : adaptiveCoverCheck 0 cell300 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
+private theorem checked300 : adaptiveCoverCheck 0 cell300 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
 
-private theorem checked301 : adaptiveCoverCheck 0 cell301 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
+private theorem checked301 : adaptiveCoverCheck 0 cell301 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
 
-private theorem checked302 : adaptiveCoverCheck 0 cell302 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
+private theorem checked302 : adaptiveCoverCheck 0 cell302 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
 
-private theorem checked303 : adaptiveCoverCheck 0 cell303 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
+private theorem checked303 : adaptiveCoverCheck 0 cell303 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
 
-private theorem checked310 : adaptiveCoverCheck 0 cell310 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
+private theorem checked310 : adaptiveCoverCheck 0 cell310 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
 
-private theorem checked311 : adaptiveCoverCheck 0 cell311 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
+private theorem checked311 : adaptiveCoverCheck 0 cell311 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
 
-private theorem checked312 : adaptiveCoverCheck 0 cell312 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
+private theorem checked312 : adaptiveCoverCheck 0 cell312 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
 
-private theorem checked313 : adaptiveCoverCheck 0 cell313 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
+private theorem checked313 : adaptiveCoverCheck 0 cell313 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
 
-private theorem checked320 : adaptiveCoverCheck 0 cell320 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
+private theorem checked320 : adaptiveCoverCheck 0 cell320 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
 
-private theorem checked321 : adaptiveCoverCheck 0 cell321 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
+private theorem checked321 : adaptiveCoverCheck 0 cell321 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
 
-private theorem checked322 : adaptiveCoverCheck 0 cell322 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
+private theorem checked322 : adaptiveCoverCheck 0 cell322 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
 
-private theorem checked323 : adaptiveCoverCheck 0 cell323 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
+private theorem checked323 : adaptiveCoverCheck 0 cell323 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
 
-private theorem checked330 : adaptiveCoverCheck 0 cell330 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
+private theorem checked330 : adaptiveCoverCheck 0 cell330 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
 
-private theorem checked331 : adaptiveCoverCheck 0 cell331 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
+private theorem checked331 : adaptiveCoverCheck 0 cell331 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
 
-private theorem checked332 : adaptiveCoverCheck 0 cell332 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
+private theorem checked332 : adaptiveCoverCheck 0 cell332 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
 
-private theorem checked333 : adaptiveCoverCheck 0 cell333 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
+private theorem checked333 : adaptiveCoverCheck 0 cell333 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
 
-private theorem checked00 : adaptiveCoverCheck 1 cell00 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
+private theorem checked00 : adaptiveCoverCheck 1 cell00 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
 
-private theorem checked01 : adaptiveCoverCheck 1 cell01 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
+private theorem checked01 : adaptiveCoverCheck 1 cell01 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
 
-private theorem checked02 : adaptiveCoverCheck 1 cell02 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
+private theorem checked02 : adaptiveCoverCheck 1 cell02 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
 
-private theorem checked03 : adaptiveCoverCheck 1 cell03 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
+private theorem checked03 : adaptiveCoverCheck 1 cell03 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
 
-private theorem checked10 : adaptiveCoverCheck 1 cell10 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
+private theorem checked10 : adaptiveCoverCheck 1 cell10 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
 
-private theorem checked11 : adaptiveCoverCheck 1 cell11 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
+private theorem checked11 : adaptiveCoverCheck 1 cell11 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
 
-private theorem checked12 : adaptiveCoverCheck 1 cell12 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
+private theorem checked12 : adaptiveCoverCheck 1 cell12 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
 
-private theorem checked13 : adaptiveCoverCheck 1 cell13 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
+private theorem checked13 : adaptiveCoverCheck 1 cell13 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
 
 private theorem checked20 : adaptiveCoverCheck 1 cell20 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell20
@@ -4700,13 +4696,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c2_c1_c1_c2 :
     adaptiveCoverCheck 3 thetaAboveCell0000220020002112 = true := by
   exact CoverCertificate09deb4be62.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -4716,141 +4705,130 @@ section
 Leaf0000220020_c0_c0_c2_c1_c1_c3_3_00505
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCells2ebb3ae727
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCells2ebb3ae727
 
 open CertificateCells2ebb3ae727
 namespace CoverCertificate80b49a8860
 
-private theorem checked200 : adaptiveCoverCheck 0 cell200 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
+private theorem checked200 : adaptiveCoverCheck 0 cell200 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
 
-private theorem checked201 : adaptiveCoverCheck 0 cell201 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
+private theorem checked201 : adaptiveCoverCheck 0 cell201 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
 
-private theorem checked202 : adaptiveCoverCheck 0 cell202 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
+private theorem checked202 : adaptiveCoverCheck 0 cell202 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
 
-private theorem checked203 : adaptiveCoverCheck 0 cell203 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
+private theorem checked203 : adaptiveCoverCheck 0 cell203 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
 
-private theorem checked210 : adaptiveCoverCheck 0 cell210 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
+private theorem checked210 : adaptiveCoverCheck 0 cell210 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
 
-private theorem checked211 : adaptiveCoverCheck 0 cell211 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
+private theorem checked211 : adaptiveCoverCheck 0 cell211 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
 
-private theorem checked212 : adaptiveCoverCheck 0 cell212 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
+private theorem checked212 : adaptiveCoverCheck 0 cell212 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
 
-private theorem checked213 : adaptiveCoverCheck 0 cell213 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
+private theorem checked213 : adaptiveCoverCheck 0 cell213 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
 
-private theorem checked220 : adaptiveCoverCheck 0 cell220 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
+private theorem checked220 : adaptiveCoverCheck 0 cell220 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
 
-private theorem checked221 : adaptiveCoverCheck 0 cell221 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
+private theorem checked221 : adaptiveCoverCheck 0 cell221 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
 
-private theorem checked222 : adaptiveCoverCheck 0 cell222 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
+private theorem checked222 : adaptiveCoverCheck 0 cell222 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
 
-private theorem checked223 : adaptiveCoverCheck 0 cell223 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
+private theorem checked223 : adaptiveCoverCheck 0 cell223 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
 
-private theorem checked230 : adaptiveCoverCheck 0 cell230 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
+private theorem checked230 : adaptiveCoverCheck 0 cell230 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
 
-private theorem checked231 : adaptiveCoverCheck 0 cell231 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
+private theorem checked231 : adaptiveCoverCheck 0 cell231 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
 
-private theorem checked232 : adaptiveCoverCheck 0 cell232 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
+private theorem checked232 : adaptiveCoverCheck 0 cell232 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
 
-private theorem checked233 : adaptiveCoverCheck 0 cell233 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
+private theorem checked233 : adaptiveCoverCheck 0 cell233 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
 
-private theorem checked300 : adaptiveCoverCheck 0 cell300 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
+private theorem checked300 : adaptiveCoverCheck 0 cell300 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
 
-private theorem checked301 : adaptiveCoverCheck 0 cell301 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
+private theorem checked301 : adaptiveCoverCheck 0 cell301 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
 
-private theorem checked302 : adaptiveCoverCheck 0 cell302 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
+private theorem checked302 : adaptiveCoverCheck 0 cell302 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
 
-private theorem checked303 : adaptiveCoverCheck 0 cell303 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
+private theorem checked303 : adaptiveCoverCheck 0 cell303 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
 
-private theorem checked310 : adaptiveCoverCheck 0 cell310 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
+private theorem checked310 : adaptiveCoverCheck 0 cell310 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
 
-private theorem checked311 : adaptiveCoverCheck 0 cell311 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
+private theorem checked311 : adaptiveCoverCheck 0 cell311 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
 
-private theorem checked312 : adaptiveCoverCheck 0 cell312 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
+private theorem checked312 : adaptiveCoverCheck 0 cell312 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
 
-private theorem checked313 : adaptiveCoverCheck 0 cell313 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
+private theorem checked313 : adaptiveCoverCheck 0 cell313 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
 
-private theorem checked320 : adaptiveCoverCheck 0 cell320 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
+private theorem checked320 : adaptiveCoverCheck 0 cell320 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
 
-private theorem checked321 : adaptiveCoverCheck 0 cell321 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
+private theorem checked321 : adaptiveCoverCheck 0 cell321 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
 
-private theorem checked322 : adaptiveCoverCheck 0 cell322 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
+private theorem checked322 : adaptiveCoverCheck 0 cell322 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
 
-private theorem checked323 : adaptiveCoverCheck 0 cell323 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
+private theorem checked323 : adaptiveCoverCheck 0 cell323 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
 
-private theorem checked330 : adaptiveCoverCheck 0 cell330 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
+private theorem checked330 : adaptiveCoverCheck 0 cell330 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
 
-private theorem checked331 : adaptiveCoverCheck 0 cell331 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
+private theorem checked331 : adaptiveCoverCheck 0 cell331 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
 
-private theorem checked332 : adaptiveCoverCheck 0 cell332 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
+private theorem checked332 : adaptiveCoverCheck 0 cell332 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
 
-private theorem checked333 : adaptiveCoverCheck 0 cell333 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
+private theorem checked333 : adaptiveCoverCheck 0 cell333 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
 
-private theorem checked00 : adaptiveCoverCheck 1 cell00 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
+private theorem checked00 : adaptiveCoverCheck 1 cell00 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
 
-private theorem checked01 : adaptiveCoverCheck 1 cell01 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
+private theorem checked01 : adaptiveCoverCheck 1 cell01 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
 
-private theorem checked02 : adaptiveCoverCheck 1 cell02 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
+private theorem checked02 : adaptiveCoverCheck 1 cell02 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
 
-private theorem checked03 : adaptiveCoverCheck 1 cell03 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
+private theorem checked03 : adaptiveCoverCheck 1 cell03 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
 
-private theorem checked10 : adaptiveCoverCheck 1 cell10 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
+private theorem checked10 : adaptiveCoverCheck 1 cell10 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
 
-private theorem checked11 : adaptiveCoverCheck 1 cell11 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
+private theorem checked11 : adaptiveCoverCheck 1 cell11 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
 
-private theorem checked12 : adaptiveCoverCheck 1 cell12 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
+private theorem checked12 : adaptiveCoverCheck 1 cell12 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
 
-private theorem checked13 : adaptiveCoverCheck 1 cell13 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
+private theorem checked13 : adaptiveCoverCheck 1 cell13 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
 
 private theorem checked20 : adaptiveCoverCheck 1 cell20 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell20
@@ -4910,13 +4888,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c2_c1_c1_c3 :
     adaptiveCoverCheck 3 thetaAboveCell0000220020002113 = true := by
   exact CoverCertificate80b49a8860.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -4926,117 +4897,106 @@ section
 Leaf0000220020_c0_c0_c2_c1_c2_4_00507
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCells808549b800
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCells808549b800
 
 open CertificateCells808549b800
 namespace CoverCertificate8fa79bb108
 
-private theorem checked0000 : adaptiveCoverCheck 0 cell0000 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0000 (by gerver_kernel_decide)
+private theorem checked0000 : adaptiveCoverCheck 0 cell0000 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0000 (by gerver_kernel_decide)
 
-private theorem checked0001 : adaptiveCoverCheck 0 cell0001 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0001 (by gerver_kernel_decide)
+private theorem checked0001 : adaptiveCoverCheck 0 cell0001 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0001 (by gerver_kernel_decide)
 
-private theorem checked0002 : adaptiveCoverCheck 0 cell0002 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0002 (by gerver_kernel_decide)
+private theorem checked0002 : adaptiveCoverCheck 0 cell0002 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0002 (by gerver_kernel_decide)
 
-private theorem checked0003 : adaptiveCoverCheck 0 cell0003 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0003 (by gerver_kernel_decide)
+private theorem checked0003 : adaptiveCoverCheck 0 cell0003 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0003 (by gerver_kernel_decide)
 
-private theorem checked0010 : adaptiveCoverCheck 0 cell0010 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0010 (by gerver_kernel_decide)
+private theorem checked0010 : adaptiveCoverCheck 0 cell0010 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0010 (by gerver_kernel_decide)
 
-private theorem checked0011 : adaptiveCoverCheck 0 cell0011 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0011 (by gerver_kernel_decide)
+private theorem checked0011 : adaptiveCoverCheck 0 cell0011 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0011 (by gerver_kernel_decide)
 
-private theorem checked0012 : adaptiveCoverCheck 0 cell0012 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0012 (by gerver_kernel_decide)
+private theorem checked0012 : adaptiveCoverCheck 0 cell0012 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0012 (by gerver_kernel_decide)
 
-private theorem checked0013 : adaptiveCoverCheck 0 cell0013 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0013 (by gerver_kernel_decide)
+private theorem checked0013 : adaptiveCoverCheck 0 cell0013 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0013 (by gerver_kernel_decide)
 
-private theorem checked0100 : adaptiveCoverCheck 0 cell0100 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0100 (by gerver_kernel_decide)
+private theorem checked0100 : adaptiveCoverCheck 0 cell0100 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0100 (by gerver_kernel_decide)
 
-private theorem checked0101 : adaptiveCoverCheck 0 cell0101 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0101 (by gerver_kernel_decide)
+private theorem checked0101 : adaptiveCoverCheck 0 cell0101 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0101 (by gerver_kernel_decide)
 
-private theorem checked0102 : adaptiveCoverCheck 0 cell0102 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0102 (by gerver_kernel_decide)
+private theorem checked0102 : adaptiveCoverCheck 0 cell0102 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0102 (by gerver_kernel_decide)
 
-private theorem checked0103 : adaptiveCoverCheck 0 cell0103 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0103 (by gerver_kernel_decide)
+private theorem checked0103 : adaptiveCoverCheck 0 cell0103 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0103 (by gerver_kernel_decide)
 
-private theorem checked0110 : adaptiveCoverCheck 0 cell0110 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0110 (by gerver_kernel_decide)
+private theorem checked0110 : adaptiveCoverCheck 0 cell0110 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0110 (by gerver_kernel_decide)
 
-private theorem checked0111 : adaptiveCoverCheck 0 cell0111 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0111 (by gerver_kernel_decide)
+private theorem checked0111 : adaptiveCoverCheck 0 cell0111 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0111 (by gerver_kernel_decide)
 
-private theorem checked0112 : adaptiveCoverCheck 0 cell0112 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0112 (by gerver_kernel_decide)
+private theorem checked0112 : adaptiveCoverCheck 0 cell0112 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0112 (by gerver_kernel_decide)
 
-private theorem checked0113 : adaptiveCoverCheck 0 cell0113 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0113 (by gerver_kernel_decide)
+private theorem checked0113 : adaptiveCoverCheck 0 cell0113 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0113 (by gerver_kernel_decide)
 
-private theorem checked1000 : adaptiveCoverCheck 0 cell1000 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1000 (by gerver_kernel_decide)
+private theorem checked1000 : adaptiveCoverCheck 0 cell1000 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1000 (by gerver_kernel_decide)
 
-private theorem checked1001 : adaptiveCoverCheck 0 cell1001 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1001 (by gerver_kernel_decide)
+private theorem checked1001 : adaptiveCoverCheck 0 cell1001 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1001 (by gerver_kernel_decide)
 
-private theorem checked1002 : adaptiveCoverCheck 0 cell1002 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1002 (by gerver_kernel_decide)
+private theorem checked1002 : adaptiveCoverCheck 0 cell1002 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1002 (by gerver_kernel_decide)
 
-private theorem checked1003 : adaptiveCoverCheck 0 cell1003 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1003 (by gerver_kernel_decide)
+private theorem checked1003 : adaptiveCoverCheck 0 cell1003 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1003 (by gerver_kernel_decide)
 
-private theorem checked1010 : adaptiveCoverCheck 0 cell1010 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1010 (by gerver_kernel_decide)
+private theorem checked1010 : adaptiveCoverCheck 0 cell1010 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1010 (by gerver_kernel_decide)
 
-private theorem checked1011 : adaptiveCoverCheck 0 cell1011 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1011 (by gerver_kernel_decide)
+private theorem checked1011 : adaptiveCoverCheck 0 cell1011 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1011 (by gerver_kernel_decide)
 
-private theorem checked1012 : adaptiveCoverCheck 0 cell1012 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1012 (by gerver_kernel_decide)
+private theorem checked1012 : adaptiveCoverCheck 0 cell1012 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1012 (by gerver_kernel_decide)
 
-private theorem checked1013 : adaptiveCoverCheck 0 cell1013 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1013 (by gerver_kernel_decide)
+private theorem checked1013 : adaptiveCoverCheck 0 cell1013 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1013 (by gerver_kernel_decide)
 
-private theorem checked1100 : adaptiveCoverCheck 0 cell1100 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1100 (by gerver_kernel_decide)
+private theorem checked1100 : adaptiveCoverCheck 0 cell1100 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1100 (by gerver_kernel_decide)
 
-private theorem checked1101 : adaptiveCoverCheck 0 cell1101 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1101 (by gerver_kernel_decide)
+private theorem checked1101 : adaptiveCoverCheck 0 cell1101 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1101 (by gerver_kernel_decide)
 
-private theorem checked1102 : adaptiveCoverCheck 0 cell1102 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1102 (by gerver_kernel_decide)
+private theorem checked1102 : adaptiveCoverCheck 0 cell1102 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1102 (by gerver_kernel_decide)
 
-private theorem checked1103 : adaptiveCoverCheck 0 cell1103 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1103 (by gerver_kernel_decide)
+private theorem checked1103 : adaptiveCoverCheck 0 cell1103 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1103 (by gerver_kernel_decide)
 
-private theorem checked1110 : adaptiveCoverCheck 0 cell1110 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1110 (by gerver_kernel_decide)
+private theorem checked1110 : adaptiveCoverCheck 0 cell1110 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1110 (by gerver_kernel_decide)
 
-private theorem checked1111 : adaptiveCoverCheck 0 cell1111 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1111 (by gerver_kernel_decide)
+private theorem checked1111 : adaptiveCoverCheck 0 cell1111 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1111 (by gerver_kernel_decide)
 
-private theorem checked1112 : adaptiveCoverCheck 0 cell1112 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1112 (by gerver_kernel_decide)
+private theorem checked1112 : adaptiveCoverCheck 0 cell1112 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1112 (by gerver_kernel_decide)
 
-private theorem checked1113 : adaptiveCoverCheck 0 cell1113 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1113 (by gerver_kernel_decide)
+private theorem checked1113 : adaptiveCoverCheck 0 cell1113 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1113 (by gerver_kernel_decide)
 
 private theorem checked000 : adaptiveCoverCheck 1 cell000 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell000
@@ -5046,11 +5006,11 @@ private theorem checked001 : adaptiveCoverCheck 1 cell001 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell001
     checked0010 checked0011 checked0012 checked0013
 
-private theorem checked002 : adaptiveCoverCheck 1 cell002 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell002 (by gerver_kernel_decide)
+private theorem checked002 : adaptiveCoverCheck 1 cell002 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell002 (by gerver_kernel_decide)
 
-private theorem checked003 : adaptiveCoverCheck 1 cell003 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell003 (by gerver_kernel_decide)
+private theorem checked003 : adaptiveCoverCheck 1 cell003 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell003 (by gerver_kernel_decide)
 
 private theorem checked010 : adaptiveCoverCheck 1 cell010 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell010
@@ -5060,11 +5020,11 @@ private theorem checked011 : adaptiveCoverCheck 1 cell011 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell011
     checked0110 checked0111 checked0112 checked0113
 
-private theorem checked012 : adaptiveCoverCheck 1 cell012 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell012 (by gerver_kernel_decide)
+private theorem checked012 : adaptiveCoverCheck 1 cell012 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell012 (by gerver_kernel_decide)
 
-private theorem checked013 : adaptiveCoverCheck 1 cell013 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell013 (by gerver_kernel_decide)
+private theorem checked013 : adaptiveCoverCheck 1 cell013 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell013 (by gerver_kernel_decide)
 
 private theorem checked100 : adaptiveCoverCheck 1 cell100 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell100
@@ -5074,11 +5034,11 @@ private theorem checked101 : adaptiveCoverCheck 1 cell101 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell101
     checked1010 checked1011 checked1012 checked1013
 
-private theorem checked102 : adaptiveCoverCheck 1 cell102 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell102 (by gerver_kernel_decide)
+private theorem checked102 : adaptiveCoverCheck 1 cell102 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell102 (by gerver_kernel_decide)
 
-private theorem checked103 : adaptiveCoverCheck 1 cell103 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell103 (by gerver_kernel_decide)
+private theorem checked103 : adaptiveCoverCheck 1 cell103 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell103 (by gerver_kernel_decide)
 
 private theorem checked110 : adaptiveCoverCheck 1 cell110 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell110
@@ -5088,11 +5048,11 @@ private theorem checked111 : adaptiveCoverCheck 1 cell111 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell111
     checked1110 checked1111 checked1112 checked1113
 
-private theorem checked112 : adaptiveCoverCheck 1 cell112 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell112 (by gerver_kernel_decide)
+private theorem checked112 : adaptiveCoverCheck 1 cell112 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell112 (by gerver_kernel_decide)
 
-private theorem checked113 : adaptiveCoverCheck 1 cell113 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell113 (by gerver_kernel_decide)
+private theorem checked113 : adaptiveCoverCheck 1 cell113 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell113 (by gerver_kernel_decide)
 
 private theorem checked00 : adaptiveCoverCheck 2 cell00 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 cell00
@@ -5102,11 +5062,11 @@ private theorem checked01 : adaptiveCoverCheck 2 cell01 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 cell01
     checked010 checked011 checked012 checked013
 
-private theorem checked02 : adaptiveCoverCheck 2 cell02 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell02 (by gerver_kernel_decide)
+private theorem checked02 : adaptiveCoverCheck 2 cell02 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell02 (by gerver_kernel_decide)
 
-private theorem checked03 : adaptiveCoverCheck 2 cell03 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell03 (by gerver_kernel_decide)
+private theorem checked03 : adaptiveCoverCheck 2 cell03 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell03 (by gerver_kernel_decide)
 
 private theorem checked10 : adaptiveCoverCheck 2 cell10 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 cell10
@@ -5116,11 +5076,11 @@ private theorem checked11 : adaptiveCoverCheck 2 cell11 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 cell11
     checked110 checked111 checked112 checked113
 
-private theorem checked12 : adaptiveCoverCheck 2 cell12 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell12 (by gerver_kernel_decide)
+private theorem checked12 : adaptiveCoverCheck 2 cell12 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell12 (by gerver_kernel_decide)
 
-private theorem checked13 : adaptiveCoverCheck 2 cell13 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell13 (by gerver_kernel_decide)
+private theorem checked13 : adaptiveCoverCheck 2 cell13 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell13 (by gerver_kernel_decide)
 
 private theorem checked0 : adaptiveCoverCheck 3 cell0 = true := by
   exact adaptiveCoverCheck_succ_of_children 2 cell0
@@ -5130,11 +5090,11 @@ private theorem checked1 : adaptiveCoverCheck 3 cell1 = true := by
   exact adaptiveCoverCheck_succ_of_children 2 cell1
     checked10 checked11 checked12 checked13
 
-private theorem checked2 : adaptiveCoverCheck 3 cell2 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 3 cell2 (by gerver_kernel_decide)
+private theorem checked2 : adaptiveCoverCheck 3 cell2 = true :=
+  adaptiveCoverCheck_true_of_rejected 3 cell2 (by gerver_kernel_decide)
 
-private theorem checked3 : adaptiveCoverCheck 3 cell3 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 3 cell3 (by gerver_kernel_decide)
+private theorem checked3 : adaptiveCoverCheck 3 cell3 = true :=
+  adaptiveCoverCheck_true_of_rejected 3 cell3 (by gerver_kernel_decide)
 
 private theorem checkedRoot : adaptiveCoverCheck 4 cellRoot = true := by
   exact adaptiveCoverCheck_succ_of_children 3 cellRoot
@@ -5146,13 +5106,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c2_c1_c2 :
     adaptiveCoverCheck 4 (childHL (childLH (childHL thetaAboveCell000022002000))) = true := by
   exact CoverCertificate8fa79bb108.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -5162,117 +5115,106 @@ section
 Leaf0000220020_c0_c0_c2_c1_c3_4_00508
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCellsd717193e27
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCellsd717193e27
 
 open CertificateCellsd717193e27
 namespace CoverCertificate9198440329
 
-private theorem checked0000 : adaptiveCoverCheck 0 cell0000 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0000 (by gerver_kernel_decide)
+private theorem checked0000 : adaptiveCoverCheck 0 cell0000 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0000 (by gerver_kernel_decide)
 
-private theorem checked0001 : adaptiveCoverCheck 0 cell0001 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0001 (by gerver_kernel_decide)
+private theorem checked0001 : adaptiveCoverCheck 0 cell0001 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0001 (by gerver_kernel_decide)
 
-private theorem checked0002 : adaptiveCoverCheck 0 cell0002 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0002 (by gerver_kernel_decide)
+private theorem checked0002 : adaptiveCoverCheck 0 cell0002 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0002 (by gerver_kernel_decide)
 
-private theorem checked0003 : adaptiveCoverCheck 0 cell0003 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0003 (by gerver_kernel_decide)
+private theorem checked0003 : adaptiveCoverCheck 0 cell0003 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0003 (by gerver_kernel_decide)
 
-private theorem checked0010 : adaptiveCoverCheck 0 cell0010 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0010 (by gerver_kernel_decide)
+private theorem checked0010 : adaptiveCoverCheck 0 cell0010 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0010 (by gerver_kernel_decide)
 
-private theorem checked0011 : adaptiveCoverCheck 0 cell0011 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0011 (by gerver_kernel_decide)
+private theorem checked0011 : adaptiveCoverCheck 0 cell0011 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0011 (by gerver_kernel_decide)
 
-private theorem checked0012 : adaptiveCoverCheck 0 cell0012 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0012 (by gerver_kernel_decide)
+private theorem checked0012 : adaptiveCoverCheck 0 cell0012 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0012 (by gerver_kernel_decide)
 
-private theorem checked0013 : adaptiveCoverCheck 0 cell0013 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0013 (by gerver_kernel_decide)
+private theorem checked0013 : adaptiveCoverCheck 0 cell0013 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0013 (by gerver_kernel_decide)
 
-private theorem checked0100 : adaptiveCoverCheck 0 cell0100 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0100 (by gerver_kernel_decide)
+private theorem checked0100 : adaptiveCoverCheck 0 cell0100 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0100 (by gerver_kernel_decide)
 
-private theorem checked0101 : adaptiveCoverCheck 0 cell0101 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0101 (by gerver_kernel_decide)
+private theorem checked0101 : adaptiveCoverCheck 0 cell0101 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0101 (by gerver_kernel_decide)
 
-private theorem checked0102 : adaptiveCoverCheck 0 cell0102 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0102 (by gerver_kernel_decide)
+private theorem checked0102 : adaptiveCoverCheck 0 cell0102 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0102 (by gerver_kernel_decide)
 
-private theorem checked0103 : adaptiveCoverCheck 0 cell0103 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0103 (by gerver_kernel_decide)
+private theorem checked0103 : adaptiveCoverCheck 0 cell0103 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0103 (by gerver_kernel_decide)
 
-private theorem checked0110 : adaptiveCoverCheck 0 cell0110 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0110 (by gerver_kernel_decide)
+private theorem checked0110 : adaptiveCoverCheck 0 cell0110 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0110 (by gerver_kernel_decide)
 
-private theorem checked0111 : adaptiveCoverCheck 0 cell0111 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0111 (by gerver_kernel_decide)
+private theorem checked0111 : adaptiveCoverCheck 0 cell0111 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0111 (by gerver_kernel_decide)
 
-private theorem checked0112 : adaptiveCoverCheck 0 cell0112 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0112 (by gerver_kernel_decide)
+private theorem checked0112 : adaptiveCoverCheck 0 cell0112 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0112 (by gerver_kernel_decide)
 
-private theorem checked0113 : adaptiveCoverCheck 0 cell0113 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0113 (by gerver_kernel_decide)
+private theorem checked0113 : adaptiveCoverCheck 0 cell0113 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0113 (by gerver_kernel_decide)
 
-private theorem checked1000 : adaptiveCoverCheck 0 cell1000 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1000 (by gerver_kernel_decide)
+private theorem checked1000 : adaptiveCoverCheck 0 cell1000 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1000 (by gerver_kernel_decide)
 
-private theorem checked1001 : adaptiveCoverCheck 0 cell1001 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1001 (by gerver_kernel_decide)
+private theorem checked1001 : adaptiveCoverCheck 0 cell1001 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1001 (by gerver_kernel_decide)
 
-private theorem checked1002 : adaptiveCoverCheck 0 cell1002 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1002 (by gerver_kernel_decide)
+private theorem checked1002 : adaptiveCoverCheck 0 cell1002 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1002 (by gerver_kernel_decide)
 
-private theorem checked1003 : adaptiveCoverCheck 0 cell1003 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1003 (by gerver_kernel_decide)
+private theorem checked1003 : adaptiveCoverCheck 0 cell1003 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1003 (by gerver_kernel_decide)
 
-private theorem checked1010 : adaptiveCoverCheck 0 cell1010 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1010 (by gerver_kernel_decide)
+private theorem checked1010 : adaptiveCoverCheck 0 cell1010 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1010 (by gerver_kernel_decide)
 
-private theorem checked1011 : adaptiveCoverCheck 0 cell1011 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1011 (by gerver_kernel_decide)
+private theorem checked1011 : adaptiveCoverCheck 0 cell1011 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1011 (by gerver_kernel_decide)
 
-private theorem checked1012 : adaptiveCoverCheck 0 cell1012 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1012 (by gerver_kernel_decide)
+private theorem checked1012 : adaptiveCoverCheck 0 cell1012 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1012 (by gerver_kernel_decide)
 
-private theorem checked1013 : adaptiveCoverCheck 0 cell1013 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1013 (by gerver_kernel_decide)
+private theorem checked1013 : adaptiveCoverCheck 0 cell1013 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1013 (by gerver_kernel_decide)
 
-private theorem checked1100 : adaptiveCoverCheck 0 cell1100 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1100 (by gerver_kernel_decide)
+private theorem checked1100 : adaptiveCoverCheck 0 cell1100 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1100 (by gerver_kernel_decide)
 
-private theorem checked1101 : adaptiveCoverCheck 0 cell1101 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1101 (by gerver_kernel_decide)
+private theorem checked1101 : adaptiveCoverCheck 0 cell1101 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1101 (by gerver_kernel_decide)
 
-private theorem checked1102 : adaptiveCoverCheck 0 cell1102 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1102 (by gerver_kernel_decide)
+private theorem checked1102 : adaptiveCoverCheck 0 cell1102 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1102 (by gerver_kernel_decide)
 
-private theorem checked1103 : adaptiveCoverCheck 0 cell1103 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1103 (by gerver_kernel_decide)
+private theorem checked1103 : adaptiveCoverCheck 0 cell1103 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1103 (by gerver_kernel_decide)
 
-private theorem checked1110 : adaptiveCoverCheck 0 cell1110 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1110 (by gerver_kernel_decide)
+private theorem checked1110 : adaptiveCoverCheck 0 cell1110 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1110 (by gerver_kernel_decide)
 
-private theorem checked1111 : adaptiveCoverCheck 0 cell1111 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1111 (by gerver_kernel_decide)
+private theorem checked1111 : adaptiveCoverCheck 0 cell1111 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1111 (by gerver_kernel_decide)
 
-private theorem checked1112 : adaptiveCoverCheck 0 cell1112 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1112 (by gerver_kernel_decide)
+private theorem checked1112 : adaptiveCoverCheck 0 cell1112 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1112 (by gerver_kernel_decide)
 
-private theorem checked1113 : adaptiveCoverCheck 0 cell1113 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1113 (by gerver_kernel_decide)
+private theorem checked1113 : adaptiveCoverCheck 0 cell1113 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1113 (by gerver_kernel_decide)
 
 private theorem checked000 : adaptiveCoverCheck 1 cell000 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell000
@@ -5282,11 +5224,11 @@ private theorem checked001 : adaptiveCoverCheck 1 cell001 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell001
     checked0010 checked0011 checked0012 checked0013
 
-private theorem checked002 : adaptiveCoverCheck 1 cell002 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell002 (by gerver_kernel_decide)
+private theorem checked002 : adaptiveCoverCheck 1 cell002 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell002 (by gerver_kernel_decide)
 
-private theorem checked003 : adaptiveCoverCheck 1 cell003 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell003 (by gerver_kernel_decide)
+private theorem checked003 : adaptiveCoverCheck 1 cell003 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell003 (by gerver_kernel_decide)
 
 private theorem checked010 : adaptiveCoverCheck 1 cell010 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell010
@@ -5296,11 +5238,11 @@ private theorem checked011 : adaptiveCoverCheck 1 cell011 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell011
     checked0110 checked0111 checked0112 checked0113
 
-private theorem checked012 : adaptiveCoverCheck 1 cell012 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell012 (by gerver_kernel_decide)
+private theorem checked012 : adaptiveCoverCheck 1 cell012 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell012 (by gerver_kernel_decide)
 
-private theorem checked013 : adaptiveCoverCheck 1 cell013 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell013 (by gerver_kernel_decide)
+private theorem checked013 : adaptiveCoverCheck 1 cell013 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell013 (by gerver_kernel_decide)
 
 private theorem checked100 : adaptiveCoverCheck 1 cell100 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell100
@@ -5310,11 +5252,11 @@ private theorem checked101 : adaptiveCoverCheck 1 cell101 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell101
     checked1010 checked1011 checked1012 checked1013
 
-private theorem checked102 : adaptiveCoverCheck 1 cell102 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell102 (by gerver_kernel_decide)
+private theorem checked102 : adaptiveCoverCheck 1 cell102 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell102 (by gerver_kernel_decide)
 
-private theorem checked103 : adaptiveCoverCheck 1 cell103 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell103 (by gerver_kernel_decide)
+private theorem checked103 : adaptiveCoverCheck 1 cell103 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell103 (by gerver_kernel_decide)
 
 private theorem checked110 : adaptiveCoverCheck 1 cell110 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell110
@@ -5324,11 +5266,11 @@ private theorem checked111 : adaptiveCoverCheck 1 cell111 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell111
     checked1110 checked1111 checked1112 checked1113
 
-private theorem checked112 : adaptiveCoverCheck 1 cell112 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell112 (by gerver_kernel_decide)
+private theorem checked112 : adaptiveCoverCheck 1 cell112 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell112 (by gerver_kernel_decide)
 
-private theorem checked113 : adaptiveCoverCheck 1 cell113 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell113 (by gerver_kernel_decide)
+private theorem checked113 : adaptiveCoverCheck 1 cell113 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell113 (by gerver_kernel_decide)
 
 private theorem checked00 : adaptiveCoverCheck 2 cell00 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 cell00
@@ -5338,11 +5280,11 @@ private theorem checked01 : adaptiveCoverCheck 2 cell01 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 cell01
     checked010 checked011 checked012 checked013
 
-private theorem checked02 : adaptiveCoverCheck 2 cell02 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell02 (by gerver_kernel_decide)
+private theorem checked02 : adaptiveCoverCheck 2 cell02 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell02 (by gerver_kernel_decide)
 
-private theorem checked03 : adaptiveCoverCheck 2 cell03 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell03 (by gerver_kernel_decide)
+private theorem checked03 : adaptiveCoverCheck 2 cell03 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell03 (by gerver_kernel_decide)
 
 private theorem checked10 : adaptiveCoverCheck 2 cell10 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 cell10
@@ -5352,11 +5294,11 @@ private theorem checked11 : adaptiveCoverCheck 2 cell11 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 cell11
     checked110 checked111 checked112 checked113
 
-private theorem checked12 : adaptiveCoverCheck 2 cell12 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell12 (by gerver_kernel_decide)
+private theorem checked12 : adaptiveCoverCheck 2 cell12 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell12 (by gerver_kernel_decide)
 
-private theorem checked13 : adaptiveCoverCheck 2 cell13 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell13 (by gerver_kernel_decide)
+private theorem checked13 : adaptiveCoverCheck 2 cell13 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell13 (by gerver_kernel_decide)
 
 private theorem checked0 : adaptiveCoverCheck 3 cell0 = true := by
   exact adaptiveCoverCheck_succ_of_children 2 cell0
@@ -5366,11 +5308,11 @@ private theorem checked1 : adaptiveCoverCheck 3 cell1 = true := by
   exact adaptiveCoverCheck_succ_of_children 2 cell1
     checked10 checked11 checked12 checked13
 
-private theorem checked2 : adaptiveCoverCheck 3 cell2 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 3 cell2 (by gerver_kernel_decide)
+private theorem checked2 : adaptiveCoverCheck 3 cell2 = true :=
+  adaptiveCoverCheck_true_of_rejected 3 cell2 (by gerver_kernel_decide)
 
-private theorem checked3 : adaptiveCoverCheck 3 cell3 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 3 cell3 (by gerver_kernel_decide)
+private theorem checked3 : adaptiveCoverCheck 3 cell3 = true :=
+  adaptiveCoverCheck_true_of_rejected 3 cell3 (by gerver_kernel_decide)
 
 private theorem checkedRoot : adaptiveCoverCheck 4 cellRoot = true := by
   exact adaptiveCoverCheck_succ_of_children 3 cellRoot
@@ -5382,13 +5324,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c2_c1_c3 :
     adaptiveCoverCheck 4 (childHH (childLH (childHL thetaAboveCell000022002000))) = true := by
   exact CoverCertificate9198440329.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -5398,33 +5333,22 @@ section
 Leaf0000220020_c0_c0_c2_c2_5_00510
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCellsc9eea5ae86
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCellsc9eea5ae86
 
 open CertificateCellsc9eea5ae86
 namespace CoverCertificate54d2ea68c4
 
-private theorem checked0 : adaptiveCoverCheck 4 cell0 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell0 (by gerver_kernel_decide)
+private theorem checked0 : adaptiveCoverCheck 4 cell0 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell0 (by gerver_kernel_decide)
 
-private theorem checked1 : adaptiveCoverCheck 4 cell1 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell1 (by gerver_kernel_decide)
+private theorem checked1 : adaptiveCoverCheck 4 cell1 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell1 (by gerver_kernel_decide)
 
-private theorem checked2 : adaptiveCoverCheck 4 cell2 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell2 (by gerver_kernel_decide)
+private theorem checked2 : adaptiveCoverCheck 4 cell2 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell2 (by gerver_kernel_decide)
 
-private theorem checked3 : adaptiveCoverCheck 4 cell3 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell3 (by gerver_kernel_decide)
+private theorem checked3 : adaptiveCoverCheck 4 cell3 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell3 (by gerver_kernel_decide)
 
 private theorem checkedRoot : adaptiveCoverCheck 5 cellRoot = true := by
   exact adaptiveCoverCheck_succ_of_children 4 cellRoot
@@ -5436,13 +5360,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c2_c2 :
     adaptiveCoverCheck 5 (childHL (childHL thetaAboveCell000022002000)) = true := by
   exact CoverCertificate54d2ea68c4.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -5452,33 +5369,22 @@ section
 Leaf0000220020_c0_c0_c2_c3_5_00511
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCells883d9c2359
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCells883d9c2359
 
 open CertificateCells883d9c2359
 namespace CoverCertificate9a90f66090
 
-private theorem checked0 : adaptiveCoverCheck 4 cell0 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell0 (by gerver_kernel_decide)
+private theorem checked0 : adaptiveCoverCheck 4 cell0 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell0 (by gerver_kernel_decide)
 
-private theorem checked1 : adaptiveCoverCheck 4 cell1 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell1 (by gerver_kernel_decide)
+private theorem checked1 : adaptiveCoverCheck 4 cell1 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell1 (by gerver_kernel_decide)
 
-private theorem checked2 : adaptiveCoverCheck 4 cell2 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell2 (by gerver_kernel_decide)
+private theorem checked2 : adaptiveCoverCheck 4 cell2 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell2 (by gerver_kernel_decide)
 
-private theorem checked3 : adaptiveCoverCheck 4 cell3 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell3 (by gerver_kernel_decide)
+private theorem checked3 : adaptiveCoverCheck 4 cell3 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell3 (by gerver_kernel_decide)
 
 private theorem checkedRoot : adaptiveCoverCheck 5 cellRoot = true := by
   exact adaptiveCoverCheck_succ_of_children 4 cellRoot
@@ -5490,13 +5396,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c2_c3 :
     adaptiveCoverCheck 5 (childHH (childHL thetaAboveCell000022002000)) = true := by
   exact CoverCertificate9a90f66090.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -5506,33 +5405,22 @@ section
 Leaf0000220020_c0_c0_c3_c0_c0_c0_3_00516
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCells81adac8f59
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCells81adac8f59
 
 open CertificateCells81adac8f59
 namespace CoverCertificate9a54be935a
 
-private theorem checked0 : adaptiveCoverCheck 2 cell0 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell0 (by gerver_kernel_decide)
+private theorem checked0 : adaptiveCoverCheck 2 cell0 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell0 (by gerver_kernel_decide)
 
-private theorem checked1 : adaptiveCoverCheck 2 cell1 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell1 (by gerver_kernel_decide)
+private theorem checked1 : adaptiveCoverCheck 2 cell1 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell1 (by gerver_kernel_decide)
 
-private theorem checked2 : adaptiveCoverCheck 2 cell2 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell2 (by gerver_kernel_decide)
+private theorem checked2 : adaptiveCoverCheck 2 cell2 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell2 (by gerver_kernel_decide)
 
-private theorem checked3 : adaptiveCoverCheck 2 cell3 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell3 (by gerver_kernel_decide)
+private theorem checked3 : adaptiveCoverCheck 2 cell3 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell3 (by gerver_kernel_decide)
 
 private theorem checkedRoot : adaptiveCoverCheck 3 cellRoot = true := by
   exact adaptiveCoverCheck_succ_of_children 2 cellRoot
@@ -5544,13 +5432,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c3_c0_c0_c0 :
     adaptiveCoverCheck 3 thetaAboveCell0000220020003000 = true := by
   exact CoverCertificate9a54be935a.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -5560,33 +5441,22 @@ section
 Leaf0000220020_c0_c0_c3_c0_c0_c1_3_00517
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCellsd02c0d99aa
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCellsd02c0d99aa
 
 open CertificateCellsd02c0d99aa
 namespace CoverCertificatea35db1f021
 
-private theorem checked0 : adaptiveCoverCheck 2 cell0 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell0 (by gerver_kernel_decide)
+private theorem checked0 : adaptiveCoverCheck 2 cell0 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell0 (by gerver_kernel_decide)
 
-private theorem checked1 : adaptiveCoverCheck 2 cell1 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell1 (by gerver_kernel_decide)
+private theorem checked1 : adaptiveCoverCheck 2 cell1 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell1 (by gerver_kernel_decide)
 
-private theorem checked2 : adaptiveCoverCheck 2 cell2 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell2 (by gerver_kernel_decide)
+private theorem checked2 : adaptiveCoverCheck 2 cell2 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell2 (by gerver_kernel_decide)
 
-private theorem checked3 : adaptiveCoverCheck 2 cell3 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell3 (by gerver_kernel_decide)
+private theorem checked3 : adaptiveCoverCheck 2 cell3 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell3 (by gerver_kernel_decide)
 
 private theorem checkedRoot : adaptiveCoverCheck 3 cellRoot = true := by
   exact adaptiveCoverCheck_succ_of_children 2 cellRoot
@@ -5598,13 +5468,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c3_c0_c0_c1 :
     adaptiveCoverCheck 3 thetaAboveCell0000220020003001 = true := by
   exact CoverCertificatea35db1f021.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -5614,141 +5477,130 @@ section
 Leaf0000220020_c0_c0_c3_c0_c0_c2_3_00518
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCellsb3e2fb602b
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCellsb3e2fb602b
 
 open CertificateCellsb3e2fb602b
 namespace CoverCertificate8333a307a4
 
-private theorem checked200 : adaptiveCoverCheck 0 cell200 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
+private theorem checked200 : adaptiveCoverCheck 0 cell200 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
 
-private theorem checked201 : adaptiveCoverCheck 0 cell201 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
+private theorem checked201 : adaptiveCoverCheck 0 cell201 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
 
-private theorem checked202 : adaptiveCoverCheck 0 cell202 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
+private theorem checked202 : adaptiveCoverCheck 0 cell202 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
 
-private theorem checked203 : adaptiveCoverCheck 0 cell203 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
+private theorem checked203 : adaptiveCoverCheck 0 cell203 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
 
-private theorem checked210 : adaptiveCoverCheck 0 cell210 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
+private theorem checked210 : adaptiveCoverCheck 0 cell210 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
 
-private theorem checked211 : adaptiveCoverCheck 0 cell211 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
+private theorem checked211 : adaptiveCoverCheck 0 cell211 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
 
-private theorem checked212 : adaptiveCoverCheck 0 cell212 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
+private theorem checked212 : adaptiveCoverCheck 0 cell212 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
 
-private theorem checked213 : adaptiveCoverCheck 0 cell213 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
+private theorem checked213 : adaptiveCoverCheck 0 cell213 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
 
-private theorem checked220 : adaptiveCoverCheck 0 cell220 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
+private theorem checked220 : adaptiveCoverCheck 0 cell220 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
 
-private theorem checked221 : adaptiveCoverCheck 0 cell221 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
+private theorem checked221 : adaptiveCoverCheck 0 cell221 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
 
-private theorem checked222 : adaptiveCoverCheck 0 cell222 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
+private theorem checked222 : adaptiveCoverCheck 0 cell222 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
 
-private theorem checked223 : adaptiveCoverCheck 0 cell223 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
+private theorem checked223 : adaptiveCoverCheck 0 cell223 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
 
-private theorem checked230 : adaptiveCoverCheck 0 cell230 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
+private theorem checked230 : adaptiveCoverCheck 0 cell230 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
 
-private theorem checked231 : adaptiveCoverCheck 0 cell231 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
+private theorem checked231 : adaptiveCoverCheck 0 cell231 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
 
-private theorem checked232 : adaptiveCoverCheck 0 cell232 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
+private theorem checked232 : adaptiveCoverCheck 0 cell232 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
 
-private theorem checked233 : adaptiveCoverCheck 0 cell233 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
+private theorem checked233 : adaptiveCoverCheck 0 cell233 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
 
-private theorem checked300 : adaptiveCoverCheck 0 cell300 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
+private theorem checked300 : adaptiveCoverCheck 0 cell300 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
 
-private theorem checked301 : adaptiveCoverCheck 0 cell301 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
+private theorem checked301 : adaptiveCoverCheck 0 cell301 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
 
-private theorem checked302 : adaptiveCoverCheck 0 cell302 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
+private theorem checked302 : adaptiveCoverCheck 0 cell302 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
 
-private theorem checked303 : adaptiveCoverCheck 0 cell303 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
+private theorem checked303 : adaptiveCoverCheck 0 cell303 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
 
-private theorem checked310 : adaptiveCoverCheck 0 cell310 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
+private theorem checked310 : adaptiveCoverCheck 0 cell310 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
 
-private theorem checked311 : adaptiveCoverCheck 0 cell311 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
+private theorem checked311 : adaptiveCoverCheck 0 cell311 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
 
-private theorem checked312 : adaptiveCoverCheck 0 cell312 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
+private theorem checked312 : adaptiveCoverCheck 0 cell312 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
 
-private theorem checked313 : adaptiveCoverCheck 0 cell313 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
+private theorem checked313 : adaptiveCoverCheck 0 cell313 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
 
-private theorem checked320 : adaptiveCoverCheck 0 cell320 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
+private theorem checked320 : adaptiveCoverCheck 0 cell320 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
 
-private theorem checked321 : adaptiveCoverCheck 0 cell321 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
+private theorem checked321 : adaptiveCoverCheck 0 cell321 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
 
-private theorem checked322 : adaptiveCoverCheck 0 cell322 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
+private theorem checked322 : adaptiveCoverCheck 0 cell322 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
 
-private theorem checked323 : adaptiveCoverCheck 0 cell323 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
+private theorem checked323 : adaptiveCoverCheck 0 cell323 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
 
-private theorem checked330 : adaptiveCoverCheck 0 cell330 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
+private theorem checked330 : adaptiveCoverCheck 0 cell330 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
 
-private theorem checked331 : adaptiveCoverCheck 0 cell331 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
+private theorem checked331 : adaptiveCoverCheck 0 cell331 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
 
-private theorem checked332 : adaptiveCoverCheck 0 cell332 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
+private theorem checked332 : adaptiveCoverCheck 0 cell332 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
 
-private theorem checked333 : adaptiveCoverCheck 0 cell333 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
+private theorem checked333 : adaptiveCoverCheck 0 cell333 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
 
-private theorem checked00 : adaptiveCoverCheck 1 cell00 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
+private theorem checked00 : adaptiveCoverCheck 1 cell00 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
 
-private theorem checked01 : adaptiveCoverCheck 1 cell01 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
+private theorem checked01 : adaptiveCoverCheck 1 cell01 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
 
-private theorem checked02 : adaptiveCoverCheck 1 cell02 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
+private theorem checked02 : adaptiveCoverCheck 1 cell02 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
 
-private theorem checked03 : adaptiveCoverCheck 1 cell03 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
+private theorem checked03 : adaptiveCoverCheck 1 cell03 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
 
-private theorem checked10 : adaptiveCoverCheck 1 cell10 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
+private theorem checked10 : adaptiveCoverCheck 1 cell10 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
 
-private theorem checked11 : adaptiveCoverCheck 1 cell11 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
+private theorem checked11 : adaptiveCoverCheck 1 cell11 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
 
-private theorem checked12 : adaptiveCoverCheck 1 cell12 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
+private theorem checked12 : adaptiveCoverCheck 1 cell12 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
 
-private theorem checked13 : adaptiveCoverCheck 1 cell13 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
+private theorem checked13 : adaptiveCoverCheck 1 cell13 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
 
 private theorem checked20 : adaptiveCoverCheck 1 cell20 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell20
@@ -5808,13 +5660,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c3_c0_c0_c2 :
     adaptiveCoverCheck 3 thetaAboveCell0000220020003002 = true := by
   exact CoverCertificate8333a307a4.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -5824,141 +5669,130 @@ section
 Leaf0000220020_c0_c0_c3_c0_c0_c3_3_00519
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCells4e515808c8
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCells4e515808c8
 
 open CertificateCells4e515808c8
 namespace CoverCertificated46e97b4d3
 
-private theorem checked200 : adaptiveCoverCheck 0 cell200 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
+private theorem checked200 : adaptiveCoverCheck 0 cell200 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
 
-private theorem checked201 : adaptiveCoverCheck 0 cell201 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
+private theorem checked201 : adaptiveCoverCheck 0 cell201 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
 
-private theorem checked202 : adaptiveCoverCheck 0 cell202 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
+private theorem checked202 : adaptiveCoverCheck 0 cell202 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
 
-private theorem checked203 : adaptiveCoverCheck 0 cell203 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
+private theorem checked203 : adaptiveCoverCheck 0 cell203 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
 
-private theorem checked210 : adaptiveCoverCheck 0 cell210 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
+private theorem checked210 : adaptiveCoverCheck 0 cell210 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
 
-private theorem checked211 : adaptiveCoverCheck 0 cell211 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
+private theorem checked211 : adaptiveCoverCheck 0 cell211 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
 
-private theorem checked212 : adaptiveCoverCheck 0 cell212 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
+private theorem checked212 : adaptiveCoverCheck 0 cell212 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
 
-private theorem checked213 : adaptiveCoverCheck 0 cell213 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
+private theorem checked213 : adaptiveCoverCheck 0 cell213 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
 
-private theorem checked220 : adaptiveCoverCheck 0 cell220 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
+private theorem checked220 : adaptiveCoverCheck 0 cell220 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
 
-private theorem checked221 : adaptiveCoverCheck 0 cell221 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
+private theorem checked221 : adaptiveCoverCheck 0 cell221 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
 
-private theorem checked222 : adaptiveCoverCheck 0 cell222 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
+private theorem checked222 : adaptiveCoverCheck 0 cell222 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
 
-private theorem checked223 : adaptiveCoverCheck 0 cell223 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
+private theorem checked223 : adaptiveCoverCheck 0 cell223 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
 
-private theorem checked230 : adaptiveCoverCheck 0 cell230 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
+private theorem checked230 : adaptiveCoverCheck 0 cell230 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
 
-private theorem checked231 : adaptiveCoverCheck 0 cell231 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
+private theorem checked231 : adaptiveCoverCheck 0 cell231 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
 
-private theorem checked232 : adaptiveCoverCheck 0 cell232 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
+private theorem checked232 : adaptiveCoverCheck 0 cell232 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
 
-private theorem checked233 : adaptiveCoverCheck 0 cell233 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
+private theorem checked233 : adaptiveCoverCheck 0 cell233 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
 
-private theorem checked300 : adaptiveCoverCheck 0 cell300 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
+private theorem checked300 : adaptiveCoverCheck 0 cell300 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
 
-private theorem checked301 : adaptiveCoverCheck 0 cell301 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
+private theorem checked301 : adaptiveCoverCheck 0 cell301 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
 
-private theorem checked302 : adaptiveCoverCheck 0 cell302 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
+private theorem checked302 : adaptiveCoverCheck 0 cell302 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
 
-private theorem checked303 : adaptiveCoverCheck 0 cell303 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
+private theorem checked303 : adaptiveCoverCheck 0 cell303 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
 
-private theorem checked310 : adaptiveCoverCheck 0 cell310 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
+private theorem checked310 : adaptiveCoverCheck 0 cell310 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
 
-private theorem checked311 : adaptiveCoverCheck 0 cell311 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
+private theorem checked311 : adaptiveCoverCheck 0 cell311 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
 
-private theorem checked312 : adaptiveCoverCheck 0 cell312 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
+private theorem checked312 : adaptiveCoverCheck 0 cell312 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
 
-private theorem checked313 : adaptiveCoverCheck 0 cell313 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
+private theorem checked313 : adaptiveCoverCheck 0 cell313 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
 
-private theorem checked320 : adaptiveCoverCheck 0 cell320 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
+private theorem checked320 : adaptiveCoverCheck 0 cell320 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
 
-private theorem checked321 : adaptiveCoverCheck 0 cell321 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
+private theorem checked321 : adaptiveCoverCheck 0 cell321 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
 
-private theorem checked322 : adaptiveCoverCheck 0 cell322 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
+private theorem checked322 : adaptiveCoverCheck 0 cell322 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
 
-private theorem checked323 : adaptiveCoverCheck 0 cell323 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
+private theorem checked323 : adaptiveCoverCheck 0 cell323 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
 
-private theorem checked330 : adaptiveCoverCheck 0 cell330 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
+private theorem checked330 : adaptiveCoverCheck 0 cell330 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
 
-private theorem checked331 : adaptiveCoverCheck 0 cell331 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
+private theorem checked331 : adaptiveCoverCheck 0 cell331 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
 
-private theorem checked332 : adaptiveCoverCheck 0 cell332 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
+private theorem checked332 : adaptiveCoverCheck 0 cell332 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
 
-private theorem checked333 : adaptiveCoverCheck 0 cell333 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
+private theorem checked333 : adaptiveCoverCheck 0 cell333 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
 
-private theorem checked00 : adaptiveCoverCheck 1 cell00 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
+private theorem checked00 : adaptiveCoverCheck 1 cell00 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
 
-private theorem checked01 : adaptiveCoverCheck 1 cell01 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
+private theorem checked01 : adaptiveCoverCheck 1 cell01 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
 
-private theorem checked02 : adaptiveCoverCheck 1 cell02 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
+private theorem checked02 : adaptiveCoverCheck 1 cell02 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
 
-private theorem checked03 : adaptiveCoverCheck 1 cell03 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
+private theorem checked03 : adaptiveCoverCheck 1 cell03 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
 
-private theorem checked10 : adaptiveCoverCheck 1 cell10 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
+private theorem checked10 : adaptiveCoverCheck 1 cell10 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
 
-private theorem checked11 : adaptiveCoverCheck 1 cell11 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
+private theorem checked11 : adaptiveCoverCheck 1 cell11 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
 
-private theorem checked12 : adaptiveCoverCheck 1 cell12 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
+private theorem checked12 : adaptiveCoverCheck 1 cell12 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
 
-private theorem checked13 : adaptiveCoverCheck 1 cell13 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
+private theorem checked13 : adaptiveCoverCheck 1 cell13 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
 
 private theorem checked20 : adaptiveCoverCheck 1 cell20 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell20
@@ -6018,13 +5852,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c3_c0_c0_c3 :
     adaptiveCoverCheck 3 thetaAboveCell0000220020003003 = true := by
   exact CoverCertificated46e97b4d3.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -6034,33 +5861,22 @@ section
 Leaf0000220020_c0_c0_c3_c0_c1_c0_3_00522
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCellsc37a4f0e7c
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCellsc37a4f0e7c
 
 open CertificateCellsc37a4f0e7c
 namespace CoverCertificate39bdb9b52b
 
-private theorem checked0 : adaptiveCoverCheck 2 cell0 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell0 (by gerver_kernel_decide)
+private theorem checked0 : adaptiveCoverCheck 2 cell0 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell0 (by gerver_kernel_decide)
 
-private theorem checked1 : adaptiveCoverCheck 2 cell1 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell1 (by gerver_kernel_decide)
+private theorem checked1 : adaptiveCoverCheck 2 cell1 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell1 (by gerver_kernel_decide)
 
-private theorem checked2 : adaptiveCoverCheck 2 cell2 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell2 (by gerver_kernel_decide)
+private theorem checked2 : adaptiveCoverCheck 2 cell2 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell2 (by gerver_kernel_decide)
 
-private theorem checked3 : adaptiveCoverCheck 2 cell3 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell3 (by gerver_kernel_decide)
+private theorem checked3 : adaptiveCoverCheck 2 cell3 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell3 (by gerver_kernel_decide)
 
 private theorem checkedRoot : adaptiveCoverCheck 3 cellRoot = true := by
   exact adaptiveCoverCheck_succ_of_children 2 cellRoot
@@ -6072,13 +5888,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c3_c0_c1_c0 :
     adaptiveCoverCheck 3 thetaAboveCell0000220020003010 = true := by
   exact CoverCertificate39bdb9b52b.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -6088,33 +5897,22 @@ section
 Leaf0000220020_c0_c0_c3_c0_c1_c1_3_00523
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCells6662eefeaf
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCells6662eefeaf
 
 open CertificateCells6662eefeaf
 namespace CoverCertificate21662757e3
 
-private theorem checked0 : adaptiveCoverCheck 2 cell0 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell0 (by gerver_kernel_decide)
+private theorem checked0 : adaptiveCoverCheck 2 cell0 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell0 (by gerver_kernel_decide)
 
-private theorem checked1 : adaptiveCoverCheck 2 cell1 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell1 (by gerver_kernel_decide)
+private theorem checked1 : adaptiveCoverCheck 2 cell1 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell1 (by gerver_kernel_decide)
 
-private theorem checked2 : adaptiveCoverCheck 2 cell2 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell2 (by gerver_kernel_decide)
+private theorem checked2 : adaptiveCoverCheck 2 cell2 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell2 (by gerver_kernel_decide)
 
-private theorem checked3 : adaptiveCoverCheck 2 cell3 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell3 (by gerver_kernel_decide)
+private theorem checked3 : adaptiveCoverCheck 2 cell3 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell3 (by gerver_kernel_decide)
 
 private theorem checkedRoot : adaptiveCoverCheck 3 cellRoot = true := by
   exact adaptiveCoverCheck_succ_of_children 2 cellRoot
@@ -6126,13 +5924,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c3_c0_c1_c1 :
     adaptiveCoverCheck 3 thetaAboveCell0000220020003011 = true := by
   exact CoverCertificate21662757e3.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -6142,141 +5933,130 @@ section
 Leaf0000220020_c0_c0_c3_c0_c1_c2_3_00524
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCells9cbe967e81
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCells9cbe967e81
 
 open CertificateCells9cbe967e81
 namespace CoverCertificate7ec8971130
 
-private theorem checked200 : adaptiveCoverCheck 0 cell200 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
+private theorem checked200 : adaptiveCoverCheck 0 cell200 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
 
-private theorem checked201 : adaptiveCoverCheck 0 cell201 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
+private theorem checked201 : adaptiveCoverCheck 0 cell201 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
 
-private theorem checked202 : adaptiveCoverCheck 0 cell202 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
+private theorem checked202 : adaptiveCoverCheck 0 cell202 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
 
-private theorem checked203 : adaptiveCoverCheck 0 cell203 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
+private theorem checked203 : adaptiveCoverCheck 0 cell203 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
 
-private theorem checked210 : adaptiveCoverCheck 0 cell210 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
+private theorem checked210 : adaptiveCoverCheck 0 cell210 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
 
-private theorem checked211 : adaptiveCoverCheck 0 cell211 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
+private theorem checked211 : adaptiveCoverCheck 0 cell211 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
 
-private theorem checked212 : adaptiveCoverCheck 0 cell212 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
+private theorem checked212 : adaptiveCoverCheck 0 cell212 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
 
-private theorem checked213 : adaptiveCoverCheck 0 cell213 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
+private theorem checked213 : adaptiveCoverCheck 0 cell213 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
 
-private theorem checked220 : adaptiveCoverCheck 0 cell220 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
+private theorem checked220 : adaptiveCoverCheck 0 cell220 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
 
-private theorem checked221 : adaptiveCoverCheck 0 cell221 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
+private theorem checked221 : adaptiveCoverCheck 0 cell221 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
 
-private theorem checked222 : adaptiveCoverCheck 0 cell222 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
+private theorem checked222 : adaptiveCoverCheck 0 cell222 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
 
-private theorem checked223 : adaptiveCoverCheck 0 cell223 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
+private theorem checked223 : adaptiveCoverCheck 0 cell223 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
 
-private theorem checked230 : adaptiveCoverCheck 0 cell230 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
+private theorem checked230 : adaptiveCoverCheck 0 cell230 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
 
-private theorem checked231 : adaptiveCoverCheck 0 cell231 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
+private theorem checked231 : adaptiveCoverCheck 0 cell231 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
 
-private theorem checked232 : adaptiveCoverCheck 0 cell232 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
+private theorem checked232 : adaptiveCoverCheck 0 cell232 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
 
-private theorem checked233 : adaptiveCoverCheck 0 cell233 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
+private theorem checked233 : adaptiveCoverCheck 0 cell233 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
 
-private theorem checked300 : adaptiveCoverCheck 0 cell300 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
+private theorem checked300 : adaptiveCoverCheck 0 cell300 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
 
-private theorem checked301 : adaptiveCoverCheck 0 cell301 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
+private theorem checked301 : adaptiveCoverCheck 0 cell301 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
 
-private theorem checked302 : adaptiveCoverCheck 0 cell302 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
+private theorem checked302 : adaptiveCoverCheck 0 cell302 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
 
-private theorem checked303 : adaptiveCoverCheck 0 cell303 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
+private theorem checked303 : adaptiveCoverCheck 0 cell303 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
 
-private theorem checked310 : adaptiveCoverCheck 0 cell310 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
+private theorem checked310 : adaptiveCoverCheck 0 cell310 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
 
-private theorem checked311 : adaptiveCoverCheck 0 cell311 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
+private theorem checked311 : adaptiveCoverCheck 0 cell311 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
 
-private theorem checked312 : adaptiveCoverCheck 0 cell312 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
+private theorem checked312 : adaptiveCoverCheck 0 cell312 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
 
-private theorem checked313 : adaptiveCoverCheck 0 cell313 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
+private theorem checked313 : adaptiveCoverCheck 0 cell313 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
 
-private theorem checked320 : adaptiveCoverCheck 0 cell320 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
+private theorem checked320 : adaptiveCoverCheck 0 cell320 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
 
-private theorem checked321 : adaptiveCoverCheck 0 cell321 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
+private theorem checked321 : adaptiveCoverCheck 0 cell321 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
 
-private theorem checked322 : adaptiveCoverCheck 0 cell322 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
+private theorem checked322 : adaptiveCoverCheck 0 cell322 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
 
-private theorem checked323 : adaptiveCoverCheck 0 cell323 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
+private theorem checked323 : adaptiveCoverCheck 0 cell323 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
 
-private theorem checked330 : adaptiveCoverCheck 0 cell330 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
+private theorem checked330 : adaptiveCoverCheck 0 cell330 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
 
-private theorem checked331 : adaptiveCoverCheck 0 cell331 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
+private theorem checked331 : adaptiveCoverCheck 0 cell331 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
 
-private theorem checked332 : adaptiveCoverCheck 0 cell332 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
+private theorem checked332 : adaptiveCoverCheck 0 cell332 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
 
-private theorem checked333 : adaptiveCoverCheck 0 cell333 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
+private theorem checked333 : adaptiveCoverCheck 0 cell333 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
 
-private theorem checked00 : adaptiveCoverCheck 1 cell00 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
+private theorem checked00 : adaptiveCoverCheck 1 cell00 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
 
-private theorem checked01 : adaptiveCoverCheck 1 cell01 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
+private theorem checked01 : adaptiveCoverCheck 1 cell01 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
 
-private theorem checked02 : adaptiveCoverCheck 1 cell02 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
+private theorem checked02 : adaptiveCoverCheck 1 cell02 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
 
-private theorem checked03 : adaptiveCoverCheck 1 cell03 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
+private theorem checked03 : adaptiveCoverCheck 1 cell03 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
 
-private theorem checked10 : adaptiveCoverCheck 1 cell10 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
+private theorem checked10 : adaptiveCoverCheck 1 cell10 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
 
-private theorem checked11 : adaptiveCoverCheck 1 cell11 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
+private theorem checked11 : adaptiveCoverCheck 1 cell11 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
 
-private theorem checked12 : adaptiveCoverCheck 1 cell12 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
+private theorem checked12 : adaptiveCoverCheck 1 cell12 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
 
-private theorem checked13 : adaptiveCoverCheck 1 cell13 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
+private theorem checked13 : adaptiveCoverCheck 1 cell13 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
 
 private theorem checked20 : adaptiveCoverCheck 1 cell20 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell20
@@ -6336,13 +6116,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c3_c0_c1_c2 :
     adaptiveCoverCheck 3 thetaAboveCell0000220020003012 = true := by
   exact CoverCertificate7ec8971130.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -6352,141 +6125,130 @@ section
 Leaf0000220020_c0_c0_c3_c0_c1_c3_3_00525
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCells868d9f8f69
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCells868d9f8f69
 
 open CertificateCells868d9f8f69
 namespace CoverCertificatec012db59ec
 
-private theorem checked200 : adaptiveCoverCheck 0 cell200 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
+private theorem checked200 : adaptiveCoverCheck 0 cell200 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
 
-private theorem checked201 : adaptiveCoverCheck 0 cell201 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
+private theorem checked201 : adaptiveCoverCheck 0 cell201 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
 
-private theorem checked202 : adaptiveCoverCheck 0 cell202 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
+private theorem checked202 : adaptiveCoverCheck 0 cell202 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
 
-private theorem checked203 : adaptiveCoverCheck 0 cell203 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
+private theorem checked203 : adaptiveCoverCheck 0 cell203 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
 
-private theorem checked210 : adaptiveCoverCheck 0 cell210 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
+private theorem checked210 : adaptiveCoverCheck 0 cell210 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
 
-private theorem checked211 : adaptiveCoverCheck 0 cell211 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
+private theorem checked211 : adaptiveCoverCheck 0 cell211 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
 
-private theorem checked212 : adaptiveCoverCheck 0 cell212 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
+private theorem checked212 : adaptiveCoverCheck 0 cell212 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
 
-private theorem checked213 : adaptiveCoverCheck 0 cell213 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
+private theorem checked213 : adaptiveCoverCheck 0 cell213 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
 
-private theorem checked220 : adaptiveCoverCheck 0 cell220 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
+private theorem checked220 : adaptiveCoverCheck 0 cell220 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
 
-private theorem checked221 : adaptiveCoverCheck 0 cell221 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
+private theorem checked221 : adaptiveCoverCheck 0 cell221 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
 
-private theorem checked222 : adaptiveCoverCheck 0 cell222 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
+private theorem checked222 : adaptiveCoverCheck 0 cell222 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
 
-private theorem checked223 : adaptiveCoverCheck 0 cell223 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
+private theorem checked223 : adaptiveCoverCheck 0 cell223 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
 
-private theorem checked230 : adaptiveCoverCheck 0 cell230 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
+private theorem checked230 : adaptiveCoverCheck 0 cell230 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
 
-private theorem checked231 : adaptiveCoverCheck 0 cell231 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
+private theorem checked231 : adaptiveCoverCheck 0 cell231 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
 
-private theorem checked232 : adaptiveCoverCheck 0 cell232 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
+private theorem checked232 : adaptiveCoverCheck 0 cell232 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
 
-private theorem checked233 : adaptiveCoverCheck 0 cell233 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
+private theorem checked233 : adaptiveCoverCheck 0 cell233 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
 
-private theorem checked300 : adaptiveCoverCheck 0 cell300 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
+private theorem checked300 : adaptiveCoverCheck 0 cell300 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
 
-private theorem checked301 : adaptiveCoverCheck 0 cell301 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
+private theorem checked301 : adaptiveCoverCheck 0 cell301 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
 
-private theorem checked302 : adaptiveCoverCheck 0 cell302 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
+private theorem checked302 : adaptiveCoverCheck 0 cell302 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
 
-private theorem checked303 : adaptiveCoverCheck 0 cell303 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
+private theorem checked303 : adaptiveCoverCheck 0 cell303 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
 
-private theorem checked310 : adaptiveCoverCheck 0 cell310 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
+private theorem checked310 : adaptiveCoverCheck 0 cell310 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
 
-private theorem checked311 : adaptiveCoverCheck 0 cell311 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
+private theorem checked311 : adaptiveCoverCheck 0 cell311 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
 
-private theorem checked312 : adaptiveCoverCheck 0 cell312 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
+private theorem checked312 : adaptiveCoverCheck 0 cell312 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
 
-private theorem checked313 : adaptiveCoverCheck 0 cell313 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
+private theorem checked313 : adaptiveCoverCheck 0 cell313 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
 
-private theorem checked320 : adaptiveCoverCheck 0 cell320 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
+private theorem checked320 : adaptiveCoverCheck 0 cell320 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
 
-private theorem checked321 : adaptiveCoverCheck 0 cell321 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
+private theorem checked321 : adaptiveCoverCheck 0 cell321 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
 
-private theorem checked322 : adaptiveCoverCheck 0 cell322 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
+private theorem checked322 : adaptiveCoverCheck 0 cell322 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
 
-private theorem checked323 : adaptiveCoverCheck 0 cell323 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
+private theorem checked323 : adaptiveCoverCheck 0 cell323 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
 
-private theorem checked330 : adaptiveCoverCheck 0 cell330 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
+private theorem checked330 : adaptiveCoverCheck 0 cell330 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
 
-private theorem checked331 : adaptiveCoverCheck 0 cell331 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
+private theorem checked331 : adaptiveCoverCheck 0 cell331 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
 
-private theorem checked332 : adaptiveCoverCheck 0 cell332 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
+private theorem checked332 : adaptiveCoverCheck 0 cell332 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
 
-private theorem checked333 : adaptiveCoverCheck 0 cell333 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
+private theorem checked333 : adaptiveCoverCheck 0 cell333 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
 
-private theorem checked00 : adaptiveCoverCheck 1 cell00 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
+private theorem checked00 : adaptiveCoverCheck 1 cell00 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
 
-private theorem checked01 : adaptiveCoverCheck 1 cell01 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
+private theorem checked01 : adaptiveCoverCheck 1 cell01 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
 
-private theorem checked02 : adaptiveCoverCheck 1 cell02 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
+private theorem checked02 : adaptiveCoverCheck 1 cell02 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
 
-private theorem checked03 : adaptiveCoverCheck 1 cell03 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
+private theorem checked03 : adaptiveCoverCheck 1 cell03 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
 
-private theorem checked10 : adaptiveCoverCheck 1 cell10 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
+private theorem checked10 : adaptiveCoverCheck 1 cell10 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
 
-private theorem checked11 : adaptiveCoverCheck 1 cell11 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
+private theorem checked11 : adaptiveCoverCheck 1 cell11 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
 
-private theorem checked12 : adaptiveCoverCheck 1 cell12 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
+private theorem checked12 : adaptiveCoverCheck 1 cell12 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
 
-private theorem checked13 : adaptiveCoverCheck 1 cell13 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
+private theorem checked13 : adaptiveCoverCheck 1 cell13 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
 
 private theorem checked20 : adaptiveCoverCheck 1 cell20 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell20
@@ -6546,13 +6308,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c3_c0_c1_c3 :
     adaptiveCoverCheck 3 thetaAboveCell0000220020003013 = true := by
   exact CoverCertificatec012db59ec.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -6562,117 +6317,106 @@ section
 Leaf0000220020_c0_c0_c3_c0_c2_4_00527
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCells3c1ed7e077
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCells3c1ed7e077
 
 open CertificateCells3c1ed7e077
 namespace CoverCertificate418c92a9a1
 
-private theorem checked0000 : adaptiveCoverCheck 0 cell0000 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0000 (by gerver_kernel_decide)
+private theorem checked0000 : adaptiveCoverCheck 0 cell0000 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0000 (by gerver_kernel_decide)
 
-private theorem checked0001 : adaptiveCoverCheck 0 cell0001 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0001 (by gerver_kernel_decide)
+private theorem checked0001 : adaptiveCoverCheck 0 cell0001 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0001 (by gerver_kernel_decide)
 
-private theorem checked0002 : adaptiveCoverCheck 0 cell0002 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0002 (by gerver_kernel_decide)
+private theorem checked0002 : adaptiveCoverCheck 0 cell0002 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0002 (by gerver_kernel_decide)
 
-private theorem checked0003 : adaptiveCoverCheck 0 cell0003 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0003 (by gerver_kernel_decide)
+private theorem checked0003 : adaptiveCoverCheck 0 cell0003 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0003 (by gerver_kernel_decide)
 
-private theorem checked0010 : adaptiveCoverCheck 0 cell0010 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0010 (by gerver_kernel_decide)
+private theorem checked0010 : adaptiveCoverCheck 0 cell0010 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0010 (by gerver_kernel_decide)
 
-private theorem checked0011 : adaptiveCoverCheck 0 cell0011 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0011 (by gerver_kernel_decide)
+private theorem checked0011 : adaptiveCoverCheck 0 cell0011 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0011 (by gerver_kernel_decide)
 
-private theorem checked0012 : adaptiveCoverCheck 0 cell0012 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0012 (by gerver_kernel_decide)
+private theorem checked0012 : adaptiveCoverCheck 0 cell0012 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0012 (by gerver_kernel_decide)
 
-private theorem checked0013 : adaptiveCoverCheck 0 cell0013 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0013 (by gerver_kernel_decide)
+private theorem checked0013 : adaptiveCoverCheck 0 cell0013 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0013 (by gerver_kernel_decide)
 
-private theorem checked0100 : adaptiveCoverCheck 0 cell0100 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0100 (by gerver_kernel_decide)
+private theorem checked0100 : adaptiveCoverCheck 0 cell0100 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0100 (by gerver_kernel_decide)
 
-private theorem checked0101 : adaptiveCoverCheck 0 cell0101 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0101 (by gerver_kernel_decide)
+private theorem checked0101 : adaptiveCoverCheck 0 cell0101 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0101 (by gerver_kernel_decide)
 
-private theorem checked0102 : adaptiveCoverCheck 0 cell0102 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0102 (by gerver_kernel_decide)
+private theorem checked0102 : adaptiveCoverCheck 0 cell0102 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0102 (by gerver_kernel_decide)
 
-private theorem checked0103 : adaptiveCoverCheck 0 cell0103 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0103 (by gerver_kernel_decide)
+private theorem checked0103 : adaptiveCoverCheck 0 cell0103 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0103 (by gerver_kernel_decide)
 
-private theorem checked0110 : adaptiveCoverCheck 0 cell0110 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0110 (by gerver_kernel_decide)
+private theorem checked0110 : adaptiveCoverCheck 0 cell0110 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0110 (by gerver_kernel_decide)
 
-private theorem checked0111 : adaptiveCoverCheck 0 cell0111 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0111 (by gerver_kernel_decide)
+private theorem checked0111 : adaptiveCoverCheck 0 cell0111 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0111 (by gerver_kernel_decide)
 
-private theorem checked0112 : adaptiveCoverCheck 0 cell0112 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0112 (by gerver_kernel_decide)
+private theorem checked0112 : adaptiveCoverCheck 0 cell0112 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0112 (by gerver_kernel_decide)
 
-private theorem checked0113 : adaptiveCoverCheck 0 cell0113 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0113 (by gerver_kernel_decide)
+private theorem checked0113 : adaptiveCoverCheck 0 cell0113 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0113 (by gerver_kernel_decide)
 
-private theorem checked1000 : adaptiveCoverCheck 0 cell1000 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1000 (by gerver_kernel_decide)
+private theorem checked1000 : adaptiveCoverCheck 0 cell1000 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1000 (by gerver_kernel_decide)
 
-private theorem checked1001 : adaptiveCoverCheck 0 cell1001 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1001 (by gerver_kernel_decide)
+private theorem checked1001 : adaptiveCoverCheck 0 cell1001 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1001 (by gerver_kernel_decide)
 
-private theorem checked1002 : adaptiveCoverCheck 0 cell1002 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1002 (by gerver_kernel_decide)
+private theorem checked1002 : adaptiveCoverCheck 0 cell1002 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1002 (by gerver_kernel_decide)
 
-private theorem checked1003 : adaptiveCoverCheck 0 cell1003 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1003 (by gerver_kernel_decide)
+private theorem checked1003 : adaptiveCoverCheck 0 cell1003 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1003 (by gerver_kernel_decide)
 
-private theorem checked1010 : adaptiveCoverCheck 0 cell1010 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1010 (by gerver_kernel_decide)
+private theorem checked1010 : adaptiveCoverCheck 0 cell1010 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1010 (by gerver_kernel_decide)
 
-private theorem checked1011 : adaptiveCoverCheck 0 cell1011 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1011 (by gerver_kernel_decide)
+private theorem checked1011 : adaptiveCoverCheck 0 cell1011 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1011 (by gerver_kernel_decide)
 
-private theorem checked1012 : adaptiveCoverCheck 0 cell1012 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1012 (by gerver_kernel_decide)
+private theorem checked1012 : adaptiveCoverCheck 0 cell1012 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1012 (by gerver_kernel_decide)
 
-private theorem checked1013 : adaptiveCoverCheck 0 cell1013 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1013 (by gerver_kernel_decide)
+private theorem checked1013 : adaptiveCoverCheck 0 cell1013 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1013 (by gerver_kernel_decide)
 
-private theorem checked1100 : adaptiveCoverCheck 0 cell1100 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1100 (by gerver_kernel_decide)
+private theorem checked1100 : adaptiveCoverCheck 0 cell1100 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1100 (by gerver_kernel_decide)
 
-private theorem checked1101 : adaptiveCoverCheck 0 cell1101 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1101 (by gerver_kernel_decide)
+private theorem checked1101 : adaptiveCoverCheck 0 cell1101 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1101 (by gerver_kernel_decide)
 
-private theorem checked1102 : adaptiveCoverCheck 0 cell1102 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1102 (by gerver_kernel_decide)
+private theorem checked1102 : adaptiveCoverCheck 0 cell1102 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1102 (by gerver_kernel_decide)
 
-private theorem checked1103 : adaptiveCoverCheck 0 cell1103 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1103 (by gerver_kernel_decide)
+private theorem checked1103 : adaptiveCoverCheck 0 cell1103 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1103 (by gerver_kernel_decide)
 
-private theorem checked1110 : adaptiveCoverCheck 0 cell1110 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1110 (by gerver_kernel_decide)
+private theorem checked1110 : adaptiveCoverCheck 0 cell1110 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1110 (by gerver_kernel_decide)
 
-private theorem checked1111 : adaptiveCoverCheck 0 cell1111 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1111 (by gerver_kernel_decide)
+private theorem checked1111 : adaptiveCoverCheck 0 cell1111 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1111 (by gerver_kernel_decide)
 
-private theorem checked1112 : adaptiveCoverCheck 0 cell1112 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1112 (by gerver_kernel_decide)
+private theorem checked1112 : adaptiveCoverCheck 0 cell1112 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1112 (by gerver_kernel_decide)
 
-private theorem checked1113 : adaptiveCoverCheck 0 cell1113 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1113 (by gerver_kernel_decide)
+private theorem checked1113 : adaptiveCoverCheck 0 cell1113 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1113 (by gerver_kernel_decide)
 
 private theorem checked000 : adaptiveCoverCheck 1 cell000 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell000
@@ -6682,11 +6426,11 @@ private theorem checked001 : adaptiveCoverCheck 1 cell001 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell001
     checked0010 checked0011 checked0012 checked0013
 
-private theorem checked002 : adaptiveCoverCheck 1 cell002 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell002 (by gerver_kernel_decide)
+private theorem checked002 : adaptiveCoverCheck 1 cell002 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell002 (by gerver_kernel_decide)
 
-private theorem checked003 : adaptiveCoverCheck 1 cell003 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell003 (by gerver_kernel_decide)
+private theorem checked003 : adaptiveCoverCheck 1 cell003 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell003 (by gerver_kernel_decide)
 
 private theorem checked010 : adaptiveCoverCheck 1 cell010 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell010
@@ -6696,11 +6440,11 @@ private theorem checked011 : adaptiveCoverCheck 1 cell011 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell011
     checked0110 checked0111 checked0112 checked0113
 
-private theorem checked012 : adaptiveCoverCheck 1 cell012 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell012 (by gerver_kernel_decide)
+private theorem checked012 : adaptiveCoverCheck 1 cell012 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell012 (by gerver_kernel_decide)
 
-private theorem checked013 : adaptiveCoverCheck 1 cell013 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell013 (by gerver_kernel_decide)
+private theorem checked013 : adaptiveCoverCheck 1 cell013 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell013 (by gerver_kernel_decide)
 
 private theorem checked100 : adaptiveCoverCheck 1 cell100 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell100
@@ -6710,11 +6454,11 @@ private theorem checked101 : adaptiveCoverCheck 1 cell101 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell101
     checked1010 checked1011 checked1012 checked1013
 
-private theorem checked102 : adaptiveCoverCheck 1 cell102 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell102 (by gerver_kernel_decide)
+private theorem checked102 : adaptiveCoverCheck 1 cell102 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell102 (by gerver_kernel_decide)
 
-private theorem checked103 : adaptiveCoverCheck 1 cell103 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell103 (by gerver_kernel_decide)
+private theorem checked103 : adaptiveCoverCheck 1 cell103 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell103 (by gerver_kernel_decide)
 
 private theorem checked110 : adaptiveCoverCheck 1 cell110 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell110
@@ -6724,11 +6468,11 @@ private theorem checked111 : adaptiveCoverCheck 1 cell111 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell111
     checked1110 checked1111 checked1112 checked1113
 
-private theorem checked112 : adaptiveCoverCheck 1 cell112 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell112 (by gerver_kernel_decide)
+private theorem checked112 : adaptiveCoverCheck 1 cell112 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell112 (by gerver_kernel_decide)
 
-private theorem checked113 : adaptiveCoverCheck 1 cell113 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell113 (by gerver_kernel_decide)
+private theorem checked113 : adaptiveCoverCheck 1 cell113 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell113 (by gerver_kernel_decide)
 
 private theorem checked00 : adaptiveCoverCheck 2 cell00 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 cell00
@@ -6738,11 +6482,11 @@ private theorem checked01 : adaptiveCoverCheck 2 cell01 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 cell01
     checked010 checked011 checked012 checked013
 
-private theorem checked02 : adaptiveCoverCheck 2 cell02 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell02 (by gerver_kernel_decide)
+private theorem checked02 : adaptiveCoverCheck 2 cell02 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell02 (by gerver_kernel_decide)
 
-private theorem checked03 : adaptiveCoverCheck 2 cell03 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell03 (by gerver_kernel_decide)
+private theorem checked03 : adaptiveCoverCheck 2 cell03 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell03 (by gerver_kernel_decide)
 
 private theorem checked10 : adaptiveCoverCheck 2 cell10 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 cell10
@@ -6752,11 +6496,11 @@ private theorem checked11 : adaptiveCoverCheck 2 cell11 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 cell11
     checked110 checked111 checked112 checked113
 
-private theorem checked12 : adaptiveCoverCheck 2 cell12 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell12 (by gerver_kernel_decide)
+private theorem checked12 : adaptiveCoverCheck 2 cell12 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell12 (by gerver_kernel_decide)
 
-private theorem checked13 : adaptiveCoverCheck 2 cell13 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell13 (by gerver_kernel_decide)
+private theorem checked13 : adaptiveCoverCheck 2 cell13 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell13 (by gerver_kernel_decide)
 
 private theorem checked0 : adaptiveCoverCheck 3 cell0 = true := by
   exact adaptiveCoverCheck_succ_of_children 2 cell0
@@ -6766,11 +6510,11 @@ private theorem checked1 : adaptiveCoverCheck 3 cell1 = true := by
   exact adaptiveCoverCheck_succ_of_children 2 cell1
     checked10 checked11 checked12 checked13
 
-private theorem checked2 : adaptiveCoverCheck 3 cell2 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 3 cell2 (by gerver_kernel_decide)
+private theorem checked2 : adaptiveCoverCheck 3 cell2 = true :=
+  adaptiveCoverCheck_true_of_rejected 3 cell2 (by gerver_kernel_decide)
 
-private theorem checked3 : adaptiveCoverCheck 3 cell3 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 3 cell3 (by gerver_kernel_decide)
+private theorem checked3 : adaptiveCoverCheck 3 cell3 = true :=
+  adaptiveCoverCheck_true_of_rejected 3 cell3 (by gerver_kernel_decide)
 
 private theorem checkedRoot : adaptiveCoverCheck 4 cellRoot = true := by
   exact adaptiveCoverCheck_succ_of_children 3 cellRoot
@@ -6782,13 +6526,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c3_c0_c2 :
     adaptiveCoverCheck 4 (childHL (childLL (childHH thetaAboveCell000022002000))) = true := by
   exact CoverCertificate418c92a9a1.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -6798,117 +6535,106 @@ section
 Leaf0000220020_c0_c0_c3_c0_c3_4_00528
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCellsda1171cd1c
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCellsda1171cd1c
 
 open CertificateCellsda1171cd1c
 namespace CoverCertificate69c64655e6
 
-private theorem checked0000 : adaptiveCoverCheck 0 cell0000 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0000 (by gerver_kernel_decide)
+private theorem checked0000 : adaptiveCoverCheck 0 cell0000 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0000 (by gerver_kernel_decide)
 
-private theorem checked0001 : adaptiveCoverCheck 0 cell0001 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0001 (by gerver_kernel_decide)
+private theorem checked0001 : adaptiveCoverCheck 0 cell0001 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0001 (by gerver_kernel_decide)
 
-private theorem checked0002 : adaptiveCoverCheck 0 cell0002 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0002 (by gerver_kernel_decide)
+private theorem checked0002 : adaptiveCoverCheck 0 cell0002 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0002 (by gerver_kernel_decide)
 
-private theorem checked0003 : adaptiveCoverCheck 0 cell0003 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0003 (by gerver_kernel_decide)
+private theorem checked0003 : adaptiveCoverCheck 0 cell0003 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0003 (by gerver_kernel_decide)
 
-private theorem checked0010 : adaptiveCoverCheck 0 cell0010 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0010 (by gerver_kernel_decide)
+private theorem checked0010 : adaptiveCoverCheck 0 cell0010 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0010 (by gerver_kernel_decide)
 
-private theorem checked0011 : adaptiveCoverCheck 0 cell0011 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0011 (by gerver_kernel_decide)
+private theorem checked0011 : adaptiveCoverCheck 0 cell0011 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0011 (by gerver_kernel_decide)
 
-private theorem checked0012 : adaptiveCoverCheck 0 cell0012 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0012 (by gerver_kernel_decide)
+private theorem checked0012 : adaptiveCoverCheck 0 cell0012 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0012 (by gerver_kernel_decide)
 
-private theorem checked0013 : adaptiveCoverCheck 0 cell0013 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0013 (by gerver_kernel_decide)
+private theorem checked0013 : adaptiveCoverCheck 0 cell0013 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0013 (by gerver_kernel_decide)
 
-private theorem checked0100 : adaptiveCoverCheck 0 cell0100 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0100 (by gerver_kernel_decide)
+private theorem checked0100 : adaptiveCoverCheck 0 cell0100 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0100 (by gerver_kernel_decide)
 
-private theorem checked0101 : adaptiveCoverCheck 0 cell0101 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0101 (by gerver_kernel_decide)
+private theorem checked0101 : adaptiveCoverCheck 0 cell0101 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0101 (by gerver_kernel_decide)
 
-private theorem checked0102 : adaptiveCoverCheck 0 cell0102 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0102 (by gerver_kernel_decide)
+private theorem checked0102 : adaptiveCoverCheck 0 cell0102 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0102 (by gerver_kernel_decide)
 
-private theorem checked0103 : adaptiveCoverCheck 0 cell0103 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0103 (by gerver_kernel_decide)
+private theorem checked0103 : adaptiveCoverCheck 0 cell0103 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0103 (by gerver_kernel_decide)
 
-private theorem checked0110 : adaptiveCoverCheck 0 cell0110 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0110 (by gerver_kernel_decide)
+private theorem checked0110 : adaptiveCoverCheck 0 cell0110 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0110 (by gerver_kernel_decide)
 
-private theorem checked0111 : adaptiveCoverCheck 0 cell0111 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0111 (by gerver_kernel_decide)
+private theorem checked0111 : adaptiveCoverCheck 0 cell0111 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0111 (by gerver_kernel_decide)
 
-private theorem checked0112 : adaptiveCoverCheck 0 cell0112 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0112 (by gerver_kernel_decide)
+private theorem checked0112 : adaptiveCoverCheck 0 cell0112 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0112 (by gerver_kernel_decide)
 
-private theorem checked0113 : adaptiveCoverCheck 0 cell0113 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0113 (by gerver_kernel_decide)
+private theorem checked0113 : adaptiveCoverCheck 0 cell0113 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0113 (by gerver_kernel_decide)
 
-private theorem checked1000 : adaptiveCoverCheck 0 cell1000 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1000 (by gerver_kernel_decide)
+private theorem checked1000 : adaptiveCoverCheck 0 cell1000 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1000 (by gerver_kernel_decide)
 
-private theorem checked1001 : adaptiveCoverCheck 0 cell1001 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1001 (by gerver_kernel_decide)
+private theorem checked1001 : adaptiveCoverCheck 0 cell1001 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1001 (by gerver_kernel_decide)
 
-private theorem checked1002 : adaptiveCoverCheck 0 cell1002 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1002 (by gerver_kernel_decide)
+private theorem checked1002 : adaptiveCoverCheck 0 cell1002 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1002 (by gerver_kernel_decide)
 
-private theorem checked1003 : adaptiveCoverCheck 0 cell1003 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1003 (by gerver_kernel_decide)
+private theorem checked1003 : adaptiveCoverCheck 0 cell1003 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1003 (by gerver_kernel_decide)
 
-private theorem checked1010 : adaptiveCoverCheck 0 cell1010 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1010 (by gerver_kernel_decide)
+private theorem checked1010 : adaptiveCoverCheck 0 cell1010 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1010 (by gerver_kernel_decide)
 
-private theorem checked1011 : adaptiveCoverCheck 0 cell1011 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1011 (by gerver_kernel_decide)
+private theorem checked1011 : adaptiveCoverCheck 0 cell1011 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1011 (by gerver_kernel_decide)
 
-private theorem checked1012 : adaptiveCoverCheck 0 cell1012 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1012 (by gerver_kernel_decide)
+private theorem checked1012 : adaptiveCoverCheck 0 cell1012 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1012 (by gerver_kernel_decide)
 
-private theorem checked1013 : adaptiveCoverCheck 0 cell1013 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1013 (by gerver_kernel_decide)
+private theorem checked1013 : adaptiveCoverCheck 0 cell1013 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1013 (by gerver_kernel_decide)
 
-private theorem checked1100 : adaptiveCoverCheck 0 cell1100 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1100 (by gerver_kernel_decide)
+private theorem checked1100 : adaptiveCoverCheck 0 cell1100 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1100 (by gerver_kernel_decide)
 
-private theorem checked1101 : adaptiveCoverCheck 0 cell1101 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1101 (by gerver_kernel_decide)
+private theorem checked1101 : adaptiveCoverCheck 0 cell1101 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1101 (by gerver_kernel_decide)
 
-private theorem checked1102 : adaptiveCoverCheck 0 cell1102 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1102 (by gerver_kernel_decide)
+private theorem checked1102 : adaptiveCoverCheck 0 cell1102 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1102 (by gerver_kernel_decide)
 
-private theorem checked1103 : adaptiveCoverCheck 0 cell1103 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1103 (by gerver_kernel_decide)
+private theorem checked1103 : adaptiveCoverCheck 0 cell1103 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1103 (by gerver_kernel_decide)
 
-private theorem checked1110 : adaptiveCoverCheck 0 cell1110 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1110 (by gerver_kernel_decide)
+private theorem checked1110 : adaptiveCoverCheck 0 cell1110 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1110 (by gerver_kernel_decide)
 
-private theorem checked1111 : adaptiveCoverCheck 0 cell1111 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1111 (by gerver_kernel_decide)
+private theorem checked1111 : adaptiveCoverCheck 0 cell1111 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1111 (by gerver_kernel_decide)
 
-private theorem checked1112 : adaptiveCoverCheck 0 cell1112 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1112 (by gerver_kernel_decide)
+private theorem checked1112 : adaptiveCoverCheck 0 cell1112 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1112 (by gerver_kernel_decide)
 
-private theorem checked1113 : adaptiveCoverCheck 0 cell1113 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1113 (by gerver_kernel_decide)
+private theorem checked1113 : adaptiveCoverCheck 0 cell1113 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1113 (by gerver_kernel_decide)
 
 private theorem checked000 : adaptiveCoverCheck 1 cell000 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell000
@@ -6918,11 +6644,11 @@ private theorem checked001 : adaptiveCoverCheck 1 cell001 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell001
     checked0010 checked0011 checked0012 checked0013
 
-private theorem checked002 : adaptiveCoverCheck 1 cell002 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell002 (by gerver_kernel_decide)
+private theorem checked002 : adaptiveCoverCheck 1 cell002 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell002 (by gerver_kernel_decide)
 
-private theorem checked003 : adaptiveCoverCheck 1 cell003 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell003 (by gerver_kernel_decide)
+private theorem checked003 : adaptiveCoverCheck 1 cell003 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell003 (by gerver_kernel_decide)
 
 private theorem checked010 : adaptiveCoverCheck 1 cell010 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell010
@@ -6932,11 +6658,11 @@ private theorem checked011 : adaptiveCoverCheck 1 cell011 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell011
     checked0110 checked0111 checked0112 checked0113
 
-private theorem checked012 : adaptiveCoverCheck 1 cell012 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell012 (by gerver_kernel_decide)
+private theorem checked012 : adaptiveCoverCheck 1 cell012 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell012 (by gerver_kernel_decide)
 
-private theorem checked013 : adaptiveCoverCheck 1 cell013 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell013 (by gerver_kernel_decide)
+private theorem checked013 : adaptiveCoverCheck 1 cell013 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell013 (by gerver_kernel_decide)
 
 private theorem checked100 : adaptiveCoverCheck 1 cell100 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell100
@@ -6946,11 +6672,11 @@ private theorem checked101 : adaptiveCoverCheck 1 cell101 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell101
     checked1010 checked1011 checked1012 checked1013
 
-private theorem checked102 : adaptiveCoverCheck 1 cell102 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell102 (by gerver_kernel_decide)
+private theorem checked102 : adaptiveCoverCheck 1 cell102 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell102 (by gerver_kernel_decide)
 
-private theorem checked103 : adaptiveCoverCheck 1 cell103 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell103 (by gerver_kernel_decide)
+private theorem checked103 : adaptiveCoverCheck 1 cell103 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell103 (by gerver_kernel_decide)
 
 private theorem checked110 : adaptiveCoverCheck 1 cell110 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell110
@@ -6960,11 +6686,11 @@ private theorem checked111 : adaptiveCoverCheck 1 cell111 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell111
     checked1110 checked1111 checked1112 checked1113
 
-private theorem checked112 : adaptiveCoverCheck 1 cell112 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell112 (by gerver_kernel_decide)
+private theorem checked112 : adaptiveCoverCheck 1 cell112 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell112 (by gerver_kernel_decide)
 
-private theorem checked113 : adaptiveCoverCheck 1 cell113 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell113 (by gerver_kernel_decide)
+private theorem checked113 : adaptiveCoverCheck 1 cell113 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell113 (by gerver_kernel_decide)
 
 private theorem checked00 : adaptiveCoverCheck 2 cell00 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 cell00
@@ -6974,11 +6700,11 @@ private theorem checked01 : adaptiveCoverCheck 2 cell01 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 cell01
     checked010 checked011 checked012 checked013
 
-private theorem checked02 : adaptiveCoverCheck 2 cell02 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell02 (by gerver_kernel_decide)
+private theorem checked02 : adaptiveCoverCheck 2 cell02 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell02 (by gerver_kernel_decide)
 
-private theorem checked03 : adaptiveCoverCheck 2 cell03 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell03 (by gerver_kernel_decide)
+private theorem checked03 : adaptiveCoverCheck 2 cell03 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell03 (by gerver_kernel_decide)
 
 private theorem checked10 : adaptiveCoverCheck 2 cell10 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 cell10
@@ -6988,11 +6714,11 @@ private theorem checked11 : adaptiveCoverCheck 2 cell11 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 cell11
     checked110 checked111 checked112 checked113
 
-private theorem checked12 : adaptiveCoverCheck 2 cell12 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell12 (by gerver_kernel_decide)
+private theorem checked12 : adaptiveCoverCheck 2 cell12 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell12 (by gerver_kernel_decide)
 
-private theorem checked13 : adaptiveCoverCheck 2 cell13 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell13 (by gerver_kernel_decide)
+private theorem checked13 : adaptiveCoverCheck 2 cell13 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell13 (by gerver_kernel_decide)
 
 private theorem checked0 : adaptiveCoverCheck 3 cell0 = true := by
   exact adaptiveCoverCheck_succ_of_children 2 cell0
@@ -7002,11 +6728,11 @@ private theorem checked1 : adaptiveCoverCheck 3 cell1 = true := by
   exact adaptiveCoverCheck_succ_of_children 2 cell1
     checked10 checked11 checked12 checked13
 
-private theorem checked2 : adaptiveCoverCheck 3 cell2 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 3 cell2 (by gerver_kernel_decide)
+private theorem checked2 : adaptiveCoverCheck 3 cell2 = true :=
+  adaptiveCoverCheck_true_of_rejected 3 cell2 (by gerver_kernel_decide)
 
-private theorem checked3 : adaptiveCoverCheck 3 cell3 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 3 cell3 (by gerver_kernel_decide)
+private theorem checked3 : adaptiveCoverCheck 3 cell3 = true :=
+  adaptiveCoverCheck_true_of_rejected 3 cell3 (by gerver_kernel_decide)
 
 private theorem checkedRoot : adaptiveCoverCheck 4 cellRoot = true := by
   exact adaptiveCoverCheck_succ_of_children 3 cellRoot
@@ -7018,13 +6744,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c3_c0_c3 :
     adaptiveCoverCheck 4 (childHH (childLL (childHH thetaAboveCell000022002000))) = true := by
   exact CoverCertificate69c64655e6.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -7034,33 +6753,22 @@ section
 Leaf0000220020_c0_c0_c3_c1_c0_c0_3_00532
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCells00487431af
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCells00487431af
 
 open CertificateCells00487431af
 namespace CoverCertificateca69cb479d
 
-private theorem checked0 : adaptiveCoverCheck 2 cell0 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell0 (by gerver_kernel_decide)
+private theorem checked0 : adaptiveCoverCheck 2 cell0 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell0 (by gerver_kernel_decide)
 
-private theorem checked1 : adaptiveCoverCheck 2 cell1 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell1 (by gerver_kernel_decide)
+private theorem checked1 : adaptiveCoverCheck 2 cell1 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell1 (by gerver_kernel_decide)
 
-private theorem checked2 : adaptiveCoverCheck 2 cell2 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell2 (by gerver_kernel_decide)
+private theorem checked2 : adaptiveCoverCheck 2 cell2 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell2 (by gerver_kernel_decide)
 
-private theorem checked3 : adaptiveCoverCheck 2 cell3 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell3 (by gerver_kernel_decide)
+private theorem checked3 : adaptiveCoverCheck 2 cell3 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell3 (by gerver_kernel_decide)
 
 private theorem checkedRoot : adaptiveCoverCheck 3 cellRoot = true := by
   exact adaptiveCoverCheck_succ_of_children 2 cellRoot
@@ -7072,13 +6780,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c3_c1_c0_c0 :
     adaptiveCoverCheck 3 thetaAboveCell0000220020003100 = true := by
   exact CoverCertificateca69cb479d.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -7088,30 +6789,12 @@ section
 Leaf0000220020_c0_c0_c3_c1_c0_c1_3_00533
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCellsebfda2d52e
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCellsebfda2d52e
 
 open CertificateCellsebfda2d52e
 theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c3_c1_c0_c1 :
     adaptiveCoverCheck 3 thetaAboveCell0000220020003101 = true := by
   gerver_kernel_decide
-
-end PartE
-end GerverSofa
-
-end
-
-end
 
 end
 
@@ -7122,141 +6805,130 @@ section
 Leaf0000220020_c0_c0_c3_c1_c0_c2_3_00534
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCells0d7543751e
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCells0d7543751e
 
 open CertificateCells0d7543751e
 namespace CoverCertificate25b8e68ebd
 
-private theorem checked200 : adaptiveCoverCheck 0 cell200 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
+private theorem checked200 : adaptiveCoverCheck 0 cell200 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
 
-private theorem checked201 : adaptiveCoverCheck 0 cell201 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
+private theorem checked201 : adaptiveCoverCheck 0 cell201 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
 
-private theorem checked202 : adaptiveCoverCheck 0 cell202 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
+private theorem checked202 : adaptiveCoverCheck 0 cell202 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
 
-private theorem checked203 : adaptiveCoverCheck 0 cell203 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
+private theorem checked203 : adaptiveCoverCheck 0 cell203 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
 
-private theorem checked210 : adaptiveCoverCheck 0 cell210 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
+private theorem checked210 : adaptiveCoverCheck 0 cell210 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
 
-private theorem checked211 : adaptiveCoverCheck 0 cell211 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
+private theorem checked211 : adaptiveCoverCheck 0 cell211 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
 
-private theorem checked212 : adaptiveCoverCheck 0 cell212 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
+private theorem checked212 : adaptiveCoverCheck 0 cell212 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
 
-private theorem checked213 : adaptiveCoverCheck 0 cell213 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
+private theorem checked213 : adaptiveCoverCheck 0 cell213 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
 
-private theorem checked220 : adaptiveCoverCheck 0 cell220 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
+private theorem checked220 : adaptiveCoverCheck 0 cell220 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
 
-private theorem checked221 : adaptiveCoverCheck 0 cell221 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
+private theorem checked221 : adaptiveCoverCheck 0 cell221 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
 
-private theorem checked222 : adaptiveCoverCheck 0 cell222 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
+private theorem checked222 : adaptiveCoverCheck 0 cell222 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
 
-private theorem checked223 : adaptiveCoverCheck 0 cell223 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
+private theorem checked223 : adaptiveCoverCheck 0 cell223 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
 
-private theorem checked230 : adaptiveCoverCheck 0 cell230 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
+private theorem checked230 : adaptiveCoverCheck 0 cell230 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
 
-private theorem checked231 : adaptiveCoverCheck 0 cell231 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
+private theorem checked231 : adaptiveCoverCheck 0 cell231 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
 
-private theorem checked232 : adaptiveCoverCheck 0 cell232 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
+private theorem checked232 : adaptiveCoverCheck 0 cell232 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
 
-private theorem checked233 : adaptiveCoverCheck 0 cell233 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
+private theorem checked233 : adaptiveCoverCheck 0 cell233 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
 
-private theorem checked300 : adaptiveCoverCheck 0 cell300 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
+private theorem checked300 : adaptiveCoverCheck 0 cell300 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
 
-private theorem checked301 : adaptiveCoverCheck 0 cell301 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
+private theorem checked301 : adaptiveCoverCheck 0 cell301 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
 
-private theorem checked302 : adaptiveCoverCheck 0 cell302 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
+private theorem checked302 : adaptiveCoverCheck 0 cell302 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
 
-private theorem checked303 : adaptiveCoverCheck 0 cell303 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
+private theorem checked303 : adaptiveCoverCheck 0 cell303 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
 
-private theorem checked310 : adaptiveCoverCheck 0 cell310 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
+private theorem checked310 : adaptiveCoverCheck 0 cell310 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
 
-private theorem checked311 : adaptiveCoverCheck 0 cell311 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
+private theorem checked311 : adaptiveCoverCheck 0 cell311 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
 
-private theorem checked312 : adaptiveCoverCheck 0 cell312 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
+private theorem checked312 : adaptiveCoverCheck 0 cell312 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
 
-private theorem checked313 : adaptiveCoverCheck 0 cell313 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
+private theorem checked313 : adaptiveCoverCheck 0 cell313 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
 
-private theorem checked320 : adaptiveCoverCheck 0 cell320 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
+private theorem checked320 : adaptiveCoverCheck 0 cell320 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
 
-private theorem checked321 : adaptiveCoverCheck 0 cell321 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
+private theorem checked321 : adaptiveCoverCheck 0 cell321 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
 
-private theorem checked322 : adaptiveCoverCheck 0 cell322 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
+private theorem checked322 : adaptiveCoverCheck 0 cell322 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
 
-private theorem checked323 : adaptiveCoverCheck 0 cell323 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
+private theorem checked323 : adaptiveCoverCheck 0 cell323 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
 
-private theorem checked330 : adaptiveCoverCheck 0 cell330 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
+private theorem checked330 : adaptiveCoverCheck 0 cell330 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
 
-private theorem checked331 : adaptiveCoverCheck 0 cell331 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
+private theorem checked331 : adaptiveCoverCheck 0 cell331 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
 
-private theorem checked332 : adaptiveCoverCheck 0 cell332 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
+private theorem checked332 : adaptiveCoverCheck 0 cell332 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
 
-private theorem checked333 : adaptiveCoverCheck 0 cell333 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
+private theorem checked333 : adaptiveCoverCheck 0 cell333 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
 
-private theorem checked00 : adaptiveCoverCheck 1 cell00 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
+private theorem checked00 : adaptiveCoverCheck 1 cell00 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
 
-private theorem checked01 : adaptiveCoverCheck 1 cell01 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
+private theorem checked01 : adaptiveCoverCheck 1 cell01 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
 
-private theorem checked02 : adaptiveCoverCheck 1 cell02 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
+private theorem checked02 : adaptiveCoverCheck 1 cell02 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
 
-private theorem checked03 : adaptiveCoverCheck 1 cell03 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
+private theorem checked03 : adaptiveCoverCheck 1 cell03 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
 
-private theorem checked10 : adaptiveCoverCheck 1 cell10 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
+private theorem checked10 : adaptiveCoverCheck 1 cell10 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
 
-private theorem checked11 : adaptiveCoverCheck 1 cell11 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
+private theorem checked11 : adaptiveCoverCheck 1 cell11 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
 
-private theorem checked12 : adaptiveCoverCheck 1 cell12 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
+private theorem checked12 : adaptiveCoverCheck 1 cell12 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
 
-private theorem checked13 : adaptiveCoverCheck 1 cell13 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
+private theorem checked13 : adaptiveCoverCheck 1 cell13 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
 
 private theorem checked20 : adaptiveCoverCheck 1 cell20 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell20
@@ -7316,13 +6988,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c3_c1_c0_c2 :
     adaptiveCoverCheck 3 thetaAboveCell0000220020003102 = true := by
   exact CoverCertificate25b8e68ebd.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -7332,141 +6997,130 @@ section
 Leaf0000220020_c0_c0_c3_c1_c0_c3_3_00535
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCells3d57dcf8b1
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCells3d57dcf8b1
 
 open CertificateCells3d57dcf8b1
 namespace CoverCertificate0b5492bc32
 
-private theorem checked200 : adaptiveCoverCheck 0 cell200 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
+private theorem checked200 : adaptiveCoverCheck 0 cell200 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
 
-private theorem checked201 : adaptiveCoverCheck 0 cell201 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
+private theorem checked201 : adaptiveCoverCheck 0 cell201 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
 
-private theorem checked202 : adaptiveCoverCheck 0 cell202 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
+private theorem checked202 : adaptiveCoverCheck 0 cell202 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
 
-private theorem checked203 : adaptiveCoverCheck 0 cell203 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
+private theorem checked203 : adaptiveCoverCheck 0 cell203 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
 
-private theorem checked210 : adaptiveCoverCheck 0 cell210 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
+private theorem checked210 : adaptiveCoverCheck 0 cell210 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
 
-private theorem checked211 : adaptiveCoverCheck 0 cell211 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
+private theorem checked211 : adaptiveCoverCheck 0 cell211 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
 
-private theorem checked212 : adaptiveCoverCheck 0 cell212 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
+private theorem checked212 : adaptiveCoverCheck 0 cell212 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
 
-private theorem checked213 : adaptiveCoverCheck 0 cell213 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
+private theorem checked213 : adaptiveCoverCheck 0 cell213 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
 
-private theorem checked220 : adaptiveCoverCheck 0 cell220 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
+private theorem checked220 : adaptiveCoverCheck 0 cell220 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
 
-private theorem checked221 : adaptiveCoverCheck 0 cell221 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
+private theorem checked221 : adaptiveCoverCheck 0 cell221 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
 
-private theorem checked222 : adaptiveCoverCheck 0 cell222 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
+private theorem checked222 : adaptiveCoverCheck 0 cell222 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
 
-private theorem checked223 : adaptiveCoverCheck 0 cell223 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
+private theorem checked223 : adaptiveCoverCheck 0 cell223 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
 
-private theorem checked230 : adaptiveCoverCheck 0 cell230 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
+private theorem checked230 : adaptiveCoverCheck 0 cell230 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
 
-private theorem checked231 : adaptiveCoverCheck 0 cell231 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
+private theorem checked231 : adaptiveCoverCheck 0 cell231 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
 
-private theorem checked232 : adaptiveCoverCheck 0 cell232 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
+private theorem checked232 : adaptiveCoverCheck 0 cell232 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
 
-private theorem checked233 : adaptiveCoverCheck 0 cell233 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
+private theorem checked233 : adaptiveCoverCheck 0 cell233 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
 
-private theorem checked300 : adaptiveCoverCheck 0 cell300 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
+private theorem checked300 : adaptiveCoverCheck 0 cell300 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
 
-private theorem checked301 : adaptiveCoverCheck 0 cell301 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
+private theorem checked301 : adaptiveCoverCheck 0 cell301 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
 
-private theorem checked302 : adaptiveCoverCheck 0 cell302 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
+private theorem checked302 : adaptiveCoverCheck 0 cell302 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
 
-private theorem checked303 : adaptiveCoverCheck 0 cell303 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
+private theorem checked303 : adaptiveCoverCheck 0 cell303 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
 
-private theorem checked310 : adaptiveCoverCheck 0 cell310 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
+private theorem checked310 : adaptiveCoverCheck 0 cell310 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
 
-private theorem checked311 : adaptiveCoverCheck 0 cell311 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
+private theorem checked311 : adaptiveCoverCheck 0 cell311 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
 
-private theorem checked312 : adaptiveCoverCheck 0 cell312 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
+private theorem checked312 : adaptiveCoverCheck 0 cell312 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
 
-private theorem checked313 : adaptiveCoverCheck 0 cell313 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
+private theorem checked313 : adaptiveCoverCheck 0 cell313 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
 
-private theorem checked320 : adaptiveCoverCheck 0 cell320 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
+private theorem checked320 : adaptiveCoverCheck 0 cell320 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
 
-private theorem checked321 : adaptiveCoverCheck 0 cell321 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
+private theorem checked321 : adaptiveCoverCheck 0 cell321 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
 
-private theorem checked322 : adaptiveCoverCheck 0 cell322 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
+private theorem checked322 : adaptiveCoverCheck 0 cell322 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
 
-private theorem checked323 : adaptiveCoverCheck 0 cell323 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
+private theorem checked323 : adaptiveCoverCheck 0 cell323 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
 
-private theorem checked330 : adaptiveCoverCheck 0 cell330 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
+private theorem checked330 : adaptiveCoverCheck 0 cell330 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
 
-private theorem checked331 : adaptiveCoverCheck 0 cell331 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
+private theorem checked331 : adaptiveCoverCheck 0 cell331 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
 
-private theorem checked332 : adaptiveCoverCheck 0 cell332 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
+private theorem checked332 : adaptiveCoverCheck 0 cell332 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
 
-private theorem checked333 : adaptiveCoverCheck 0 cell333 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
+private theorem checked333 : adaptiveCoverCheck 0 cell333 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
 
-private theorem checked00 : adaptiveCoverCheck 1 cell00 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
+private theorem checked00 : adaptiveCoverCheck 1 cell00 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
 
-private theorem checked01 : adaptiveCoverCheck 1 cell01 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
+private theorem checked01 : adaptiveCoverCheck 1 cell01 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
 
-private theorem checked02 : adaptiveCoverCheck 1 cell02 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
+private theorem checked02 : adaptiveCoverCheck 1 cell02 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
 
-private theorem checked03 : adaptiveCoverCheck 1 cell03 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
+private theorem checked03 : adaptiveCoverCheck 1 cell03 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
 
-private theorem checked10 : adaptiveCoverCheck 1 cell10 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
+private theorem checked10 : adaptiveCoverCheck 1 cell10 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
 
-private theorem checked11 : adaptiveCoverCheck 1 cell11 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
+private theorem checked11 : adaptiveCoverCheck 1 cell11 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
 
-private theorem checked12 : adaptiveCoverCheck 1 cell12 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
+private theorem checked12 : adaptiveCoverCheck 1 cell12 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
 
-private theorem checked13 : adaptiveCoverCheck 1 cell13 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
+private theorem checked13 : adaptiveCoverCheck 1 cell13 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
 
 private theorem checked20 : adaptiveCoverCheck 1 cell20 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell20
@@ -7526,13 +7180,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c3_c1_c0_c3 :
     adaptiveCoverCheck 3 thetaAboveCell0000220020003103 = true := by
   exact CoverCertificate0b5492bc32.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -7542,30 +7189,12 @@ section
 Leaf0000220020_c0_c0_c3_c1_c1_c0_3_00538
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCells280bbc9838
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCells280bbc9838
 
 open CertificateCells280bbc9838
 theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c3_c1_c1_c0 :
     adaptiveCoverCheck 3 thetaAboveCell0000220020003110 = true := by
   gerver_kernel_decide
-
-end PartE
-end GerverSofa
-
-end
-
-end
 
 end
 
@@ -7576,30 +7205,12 @@ section
 Leaf0000220020_c0_c0_c3_c1_c1_c1_3_00539
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCells86fd793561
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCells86fd793561
 
 open CertificateCells86fd793561
 theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c3_c1_c1_c1 :
     adaptiveCoverCheck 3 thetaAboveCell0000220020003111 = true := by
   gerver_kernel_decide
-
-end PartE
-end GerverSofa
-
-end
-
-end
 
 end
 
@@ -7610,141 +7221,130 @@ section
 Leaf0000220020_c0_c0_c3_c1_c1_c2_3_00540
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCellsc0e73f28b6
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCellsc0e73f28b6
 
 open CertificateCellsc0e73f28b6
 namespace CoverCertificatec2a3e401f5
 
-private theorem checked200 : adaptiveCoverCheck 0 cell200 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
+private theorem checked200 : adaptiveCoverCheck 0 cell200 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
 
-private theorem checked201 : adaptiveCoverCheck 0 cell201 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
+private theorem checked201 : adaptiveCoverCheck 0 cell201 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
 
-private theorem checked202 : adaptiveCoverCheck 0 cell202 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
+private theorem checked202 : adaptiveCoverCheck 0 cell202 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
 
-private theorem checked203 : adaptiveCoverCheck 0 cell203 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
+private theorem checked203 : adaptiveCoverCheck 0 cell203 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
 
-private theorem checked210 : adaptiveCoverCheck 0 cell210 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
+private theorem checked210 : adaptiveCoverCheck 0 cell210 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
 
-private theorem checked211 : adaptiveCoverCheck 0 cell211 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
+private theorem checked211 : adaptiveCoverCheck 0 cell211 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
 
-private theorem checked212 : adaptiveCoverCheck 0 cell212 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
+private theorem checked212 : adaptiveCoverCheck 0 cell212 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
 
-private theorem checked213 : adaptiveCoverCheck 0 cell213 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
+private theorem checked213 : adaptiveCoverCheck 0 cell213 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
 
-private theorem checked220 : adaptiveCoverCheck 0 cell220 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
+private theorem checked220 : adaptiveCoverCheck 0 cell220 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
 
-private theorem checked221 : adaptiveCoverCheck 0 cell221 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
+private theorem checked221 : adaptiveCoverCheck 0 cell221 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
 
-private theorem checked222 : adaptiveCoverCheck 0 cell222 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
+private theorem checked222 : adaptiveCoverCheck 0 cell222 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
 
-private theorem checked223 : adaptiveCoverCheck 0 cell223 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
+private theorem checked223 : adaptiveCoverCheck 0 cell223 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
 
-private theorem checked230 : adaptiveCoverCheck 0 cell230 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
+private theorem checked230 : adaptiveCoverCheck 0 cell230 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
 
-private theorem checked231 : adaptiveCoverCheck 0 cell231 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
+private theorem checked231 : adaptiveCoverCheck 0 cell231 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
 
-private theorem checked232 : adaptiveCoverCheck 0 cell232 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
+private theorem checked232 : adaptiveCoverCheck 0 cell232 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
 
-private theorem checked233 : adaptiveCoverCheck 0 cell233 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
+private theorem checked233 : adaptiveCoverCheck 0 cell233 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
 
-private theorem checked300 : adaptiveCoverCheck 0 cell300 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
+private theorem checked300 : adaptiveCoverCheck 0 cell300 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
 
-private theorem checked301 : adaptiveCoverCheck 0 cell301 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
+private theorem checked301 : adaptiveCoverCheck 0 cell301 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
 
-private theorem checked302 : adaptiveCoverCheck 0 cell302 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
+private theorem checked302 : adaptiveCoverCheck 0 cell302 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
 
-private theorem checked303 : adaptiveCoverCheck 0 cell303 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
+private theorem checked303 : adaptiveCoverCheck 0 cell303 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
 
-private theorem checked310 : adaptiveCoverCheck 0 cell310 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
+private theorem checked310 : adaptiveCoverCheck 0 cell310 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
 
-private theorem checked311 : adaptiveCoverCheck 0 cell311 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
+private theorem checked311 : adaptiveCoverCheck 0 cell311 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
 
-private theorem checked312 : adaptiveCoverCheck 0 cell312 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
+private theorem checked312 : adaptiveCoverCheck 0 cell312 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
 
-private theorem checked313 : adaptiveCoverCheck 0 cell313 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
+private theorem checked313 : adaptiveCoverCheck 0 cell313 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
 
-private theorem checked320 : adaptiveCoverCheck 0 cell320 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
+private theorem checked320 : adaptiveCoverCheck 0 cell320 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
 
-private theorem checked321 : adaptiveCoverCheck 0 cell321 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
+private theorem checked321 : adaptiveCoverCheck 0 cell321 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
 
-private theorem checked322 : adaptiveCoverCheck 0 cell322 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
+private theorem checked322 : adaptiveCoverCheck 0 cell322 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
 
-private theorem checked323 : adaptiveCoverCheck 0 cell323 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
+private theorem checked323 : adaptiveCoverCheck 0 cell323 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
 
-private theorem checked330 : adaptiveCoverCheck 0 cell330 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
+private theorem checked330 : adaptiveCoverCheck 0 cell330 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
 
-private theorem checked331 : adaptiveCoverCheck 0 cell331 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
+private theorem checked331 : adaptiveCoverCheck 0 cell331 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
 
-private theorem checked332 : adaptiveCoverCheck 0 cell332 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
+private theorem checked332 : adaptiveCoverCheck 0 cell332 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
 
-private theorem checked333 : adaptiveCoverCheck 0 cell333 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
+private theorem checked333 : adaptiveCoverCheck 0 cell333 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
 
-private theorem checked00 : adaptiveCoverCheck 1 cell00 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
+private theorem checked00 : adaptiveCoverCheck 1 cell00 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
 
-private theorem checked01 : adaptiveCoverCheck 1 cell01 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
+private theorem checked01 : adaptiveCoverCheck 1 cell01 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
 
-private theorem checked02 : adaptiveCoverCheck 1 cell02 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
+private theorem checked02 : adaptiveCoverCheck 1 cell02 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
 
-private theorem checked03 : adaptiveCoverCheck 1 cell03 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
+private theorem checked03 : adaptiveCoverCheck 1 cell03 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
 
-private theorem checked10 : adaptiveCoverCheck 1 cell10 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
+private theorem checked10 : adaptiveCoverCheck 1 cell10 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
 
-private theorem checked11 : adaptiveCoverCheck 1 cell11 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
+private theorem checked11 : adaptiveCoverCheck 1 cell11 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
 
-private theorem checked12 : adaptiveCoverCheck 1 cell12 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
+private theorem checked12 : adaptiveCoverCheck 1 cell12 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
 
-private theorem checked13 : adaptiveCoverCheck 1 cell13 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
+private theorem checked13 : adaptiveCoverCheck 1 cell13 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
 
 private theorem checked20 : adaptiveCoverCheck 1 cell20 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell20
@@ -7804,13 +7404,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c3_c1_c1_c2 :
     adaptiveCoverCheck 3 thetaAboveCell0000220020003112 = true := by
   exact CoverCertificatec2a3e401f5.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -7820,141 +7413,130 @@ section
 Leaf0000220020_c0_c0_c3_c1_c1_c3_3_00541
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCells97ab098fbd
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCells97ab098fbd
 
 open CertificateCells97ab098fbd
 namespace CoverCertificatee2dbedfd13
 
-private theorem checked200 : adaptiveCoverCheck 0 cell200 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
+private theorem checked200 : adaptiveCoverCheck 0 cell200 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
 
-private theorem checked201 : adaptiveCoverCheck 0 cell201 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
+private theorem checked201 : adaptiveCoverCheck 0 cell201 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
 
-private theorem checked202 : adaptiveCoverCheck 0 cell202 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
+private theorem checked202 : adaptiveCoverCheck 0 cell202 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
 
-private theorem checked203 : adaptiveCoverCheck 0 cell203 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
+private theorem checked203 : adaptiveCoverCheck 0 cell203 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
 
-private theorem checked210 : adaptiveCoverCheck 0 cell210 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
+private theorem checked210 : adaptiveCoverCheck 0 cell210 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
 
-private theorem checked211 : adaptiveCoverCheck 0 cell211 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
+private theorem checked211 : adaptiveCoverCheck 0 cell211 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
 
-private theorem checked212 : adaptiveCoverCheck 0 cell212 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
+private theorem checked212 : adaptiveCoverCheck 0 cell212 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
 
-private theorem checked213 : adaptiveCoverCheck 0 cell213 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
+private theorem checked213 : adaptiveCoverCheck 0 cell213 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
 
-private theorem checked220 : adaptiveCoverCheck 0 cell220 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
+private theorem checked220 : adaptiveCoverCheck 0 cell220 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
 
-private theorem checked221 : adaptiveCoverCheck 0 cell221 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
+private theorem checked221 : adaptiveCoverCheck 0 cell221 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
 
-private theorem checked222 : adaptiveCoverCheck 0 cell222 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
+private theorem checked222 : adaptiveCoverCheck 0 cell222 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
 
-private theorem checked223 : adaptiveCoverCheck 0 cell223 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
+private theorem checked223 : adaptiveCoverCheck 0 cell223 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
 
-private theorem checked230 : adaptiveCoverCheck 0 cell230 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
+private theorem checked230 : adaptiveCoverCheck 0 cell230 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
 
-private theorem checked231 : adaptiveCoverCheck 0 cell231 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
+private theorem checked231 : adaptiveCoverCheck 0 cell231 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
 
-private theorem checked232 : adaptiveCoverCheck 0 cell232 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
+private theorem checked232 : adaptiveCoverCheck 0 cell232 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
 
-private theorem checked233 : adaptiveCoverCheck 0 cell233 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
+private theorem checked233 : adaptiveCoverCheck 0 cell233 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
 
-private theorem checked300 : adaptiveCoverCheck 0 cell300 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
+private theorem checked300 : adaptiveCoverCheck 0 cell300 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
 
-private theorem checked301 : adaptiveCoverCheck 0 cell301 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
+private theorem checked301 : adaptiveCoverCheck 0 cell301 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
 
-private theorem checked302 : adaptiveCoverCheck 0 cell302 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
+private theorem checked302 : adaptiveCoverCheck 0 cell302 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
 
-private theorem checked303 : adaptiveCoverCheck 0 cell303 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
+private theorem checked303 : adaptiveCoverCheck 0 cell303 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
 
-private theorem checked310 : adaptiveCoverCheck 0 cell310 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
+private theorem checked310 : adaptiveCoverCheck 0 cell310 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
 
-private theorem checked311 : adaptiveCoverCheck 0 cell311 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
+private theorem checked311 : adaptiveCoverCheck 0 cell311 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
 
-private theorem checked312 : adaptiveCoverCheck 0 cell312 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
+private theorem checked312 : adaptiveCoverCheck 0 cell312 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
 
-private theorem checked313 : adaptiveCoverCheck 0 cell313 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
+private theorem checked313 : adaptiveCoverCheck 0 cell313 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
 
-private theorem checked320 : adaptiveCoverCheck 0 cell320 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
+private theorem checked320 : adaptiveCoverCheck 0 cell320 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
 
-private theorem checked321 : adaptiveCoverCheck 0 cell321 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
+private theorem checked321 : adaptiveCoverCheck 0 cell321 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
 
-private theorem checked322 : adaptiveCoverCheck 0 cell322 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
+private theorem checked322 : adaptiveCoverCheck 0 cell322 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
 
-private theorem checked323 : adaptiveCoverCheck 0 cell323 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
+private theorem checked323 : adaptiveCoverCheck 0 cell323 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
 
-private theorem checked330 : adaptiveCoverCheck 0 cell330 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
+private theorem checked330 : adaptiveCoverCheck 0 cell330 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
 
-private theorem checked331 : adaptiveCoverCheck 0 cell331 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
+private theorem checked331 : adaptiveCoverCheck 0 cell331 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
 
-private theorem checked332 : adaptiveCoverCheck 0 cell332 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
+private theorem checked332 : adaptiveCoverCheck 0 cell332 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
 
-private theorem checked333 : adaptiveCoverCheck 0 cell333 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
+private theorem checked333 : adaptiveCoverCheck 0 cell333 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
 
-private theorem checked00 : adaptiveCoverCheck 1 cell00 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
+private theorem checked00 : adaptiveCoverCheck 1 cell00 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
 
-private theorem checked01 : adaptiveCoverCheck 1 cell01 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
+private theorem checked01 : adaptiveCoverCheck 1 cell01 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
 
-private theorem checked02 : adaptiveCoverCheck 1 cell02 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
+private theorem checked02 : adaptiveCoverCheck 1 cell02 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
 
-private theorem checked03 : adaptiveCoverCheck 1 cell03 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
+private theorem checked03 : adaptiveCoverCheck 1 cell03 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
 
-private theorem checked10 : adaptiveCoverCheck 1 cell10 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
+private theorem checked10 : adaptiveCoverCheck 1 cell10 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
 
-private theorem checked11 : adaptiveCoverCheck 1 cell11 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
+private theorem checked11 : adaptiveCoverCheck 1 cell11 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
 
-private theorem checked12 : adaptiveCoverCheck 1 cell12 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
+private theorem checked12 : adaptiveCoverCheck 1 cell12 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
 
-private theorem checked13 : adaptiveCoverCheck 1 cell13 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
+private theorem checked13 : adaptiveCoverCheck 1 cell13 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
 
 private theorem checked20 : adaptiveCoverCheck 1 cell20 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell20
@@ -8014,13 +7596,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c3_c1_c1_c3 :
     adaptiveCoverCheck 3 thetaAboveCell0000220020003113 = true := by
   exact CoverCertificatee2dbedfd13.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -8030,117 +7605,106 @@ section
 Leaf0000220020_c0_c0_c3_c1_c2_4_00543
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCells90296eb122
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCells90296eb122
 
 open CertificateCells90296eb122
 namespace CoverCertificate558b871c6c
 
-private theorem checked0000 : adaptiveCoverCheck 0 cell0000 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0000 (by gerver_kernel_decide)
+private theorem checked0000 : adaptiveCoverCheck 0 cell0000 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0000 (by gerver_kernel_decide)
 
-private theorem checked0001 : adaptiveCoverCheck 0 cell0001 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0001 (by gerver_kernel_decide)
+private theorem checked0001 : adaptiveCoverCheck 0 cell0001 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0001 (by gerver_kernel_decide)
 
-private theorem checked0002 : adaptiveCoverCheck 0 cell0002 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0002 (by gerver_kernel_decide)
+private theorem checked0002 : adaptiveCoverCheck 0 cell0002 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0002 (by gerver_kernel_decide)
 
-private theorem checked0003 : adaptiveCoverCheck 0 cell0003 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0003 (by gerver_kernel_decide)
+private theorem checked0003 : adaptiveCoverCheck 0 cell0003 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0003 (by gerver_kernel_decide)
 
-private theorem checked0010 : adaptiveCoverCheck 0 cell0010 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0010 (by gerver_kernel_decide)
+private theorem checked0010 : adaptiveCoverCheck 0 cell0010 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0010 (by gerver_kernel_decide)
 
-private theorem checked0011 : adaptiveCoverCheck 0 cell0011 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0011 (by gerver_kernel_decide)
+private theorem checked0011 : adaptiveCoverCheck 0 cell0011 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0011 (by gerver_kernel_decide)
 
-private theorem checked0012 : adaptiveCoverCheck 0 cell0012 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0012 (by gerver_kernel_decide)
+private theorem checked0012 : adaptiveCoverCheck 0 cell0012 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0012 (by gerver_kernel_decide)
 
-private theorem checked0013 : adaptiveCoverCheck 0 cell0013 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0013 (by gerver_kernel_decide)
+private theorem checked0013 : adaptiveCoverCheck 0 cell0013 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0013 (by gerver_kernel_decide)
 
-private theorem checked0100 : adaptiveCoverCheck 0 cell0100 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0100 (by gerver_kernel_decide)
+private theorem checked0100 : adaptiveCoverCheck 0 cell0100 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0100 (by gerver_kernel_decide)
 
-private theorem checked0101 : adaptiveCoverCheck 0 cell0101 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0101 (by gerver_kernel_decide)
+private theorem checked0101 : adaptiveCoverCheck 0 cell0101 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0101 (by gerver_kernel_decide)
 
-private theorem checked0102 : adaptiveCoverCheck 0 cell0102 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0102 (by gerver_kernel_decide)
+private theorem checked0102 : adaptiveCoverCheck 0 cell0102 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0102 (by gerver_kernel_decide)
 
-private theorem checked0103 : adaptiveCoverCheck 0 cell0103 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0103 (by gerver_kernel_decide)
+private theorem checked0103 : adaptiveCoverCheck 0 cell0103 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0103 (by gerver_kernel_decide)
 
-private theorem checked0110 : adaptiveCoverCheck 0 cell0110 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0110 (by gerver_kernel_decide)
+private theorem checked0110 : adaptiveCoverCheck 0 cell0110 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0110 (by gerver_kernel_decide)
 
-private theorem checked0111 : adaptiveCoverCheck 0 cell0111 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0111 (by gerver_kernel_decide)
+private theorem checked0111 : adaptiveCoverCheck 0 cell0111 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0111 (by gerver_kernel_decide)
 
-private theorem checked0112 : adaptiveCoverCheck 0 cell0112 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0112 (by gerver_kernel_decide)
+private theorem checked0112 : adaptiveCoverCheck 0 cell0112 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0112 (by gerver_kernel_decide)
 
-private theorem checked0113 : adaptiveCoverCheck 0 cell0113 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0113 (by gerver_kernel_decide)
+private theorem checked0113 : adaptiveCoverCheck 0 cell0113 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0113 (by gerver_kernel_decide)
 
-private theorem checked1000 : adaptiveCoverCheck 0 cell1000 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1000 (by gerver_kernel_decide)
+private theorem checked1000 : adaptiveCoverCheck 0 cell1000 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1000 (by gerver_kernel_decide)
 
-private theorem checked1001 : adaptiveCoverCheck 0 cell1001 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1001 (by gerver_kernel_decide)
+private theorem checked1001 : adaptiveCoverCheck 0 cell1001 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1001 (by gerver_kernel_decide)
 
-private theorem checked1002 : adaptiveCoverCheck 0 cell1002 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1002 (by gerver_kernel_decide)
+private theorem checked1002 : adaptiveCoverCheck 0 cell1002 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1002 (by gerver_kernel_decide)
 
-private theorem checked1003 : adaptiveCoverCheck 0 cell1003 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1003 (by gerver_kernel_decide)
+private theorem checked1003 : adaptiveCoverCheck 0 cell1003 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1003 (by gerver_kernel_decide)
 
-private theorem checked1010 : adaptiveCoverCheck 0 cell1010 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1010 (by gerver_kernel_decide)
+private theorem checked1010 : adaptiveCoverCheck 0 cell1010 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1010 (by gerver_kernel_decide)
 
-private theorem checked1011 : adaptiveCoverCheck 0 cell1011 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1011 (by gerver_kernel_decide)
+private theorem checked1011 : adaptiveCoverCheck 0 cell1011 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1011 (by gerver_kernel_decide)
 
-private theorem checked1012 : adaptiveCoverCheck 0 cell1012 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1012 (by gerver_kernel_decide)
+private theorem checked1012 : adaptiveCoverCheck 0 cell1012 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1012 (by gerver_kernel_decide)
 
-private theorem checked1013 : adaptiveCoverCheck 0 cell1013 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1013 (by gerver_kernel_decide)
+private theorem checked1013 : adaptiveCoverCheck 0 cell1013 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1013 (by gerver_kernel_decide)
 
-private theorem checked1100 : adaptiveCoverCheck 0 cell1100 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1100 (by gerver_kernel_decide)
+private theorem checked1100 : adaptiveCoverCheck 0 cell1100 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1100 (by gerver_kernel_decide)
 
-private theorem checked1101 : adaptiveCoverCheck 0 cell1101 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1101 (by gerver_kernel_decide)
+private theorem checked1101 : adaptiveCoverCheck 0 cell1101 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1101 (by gerver_kernel_decide)
 
-private theorem checked1102 : adaptiveCoverCheck 0 cell1102 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1102 (by gerver_kernel_decide)
+private theorem checked1102 : adaptiveCoverCheck 0 cell1102 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1102 (by gerver_kernel_decide)
 
-private theorem checked1103 : adaptiveCoverCheck 0 cell1103 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1103 (by gerver_kernel_decide)
+private theorem checked1103 : adaptiveCoverCheck 0 cell1103 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1103 (by gerver_kernel_decide)
 
-private theorem checked1110 : adaptiveCoverCheck 0 cell1110 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1110 (by gerver_kernel_decide)
+private theorem checked1110 : adaptiveCoverCheck 0 cell1110 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1110 (by gerver_kernel_decide)
 
-private theorem checked1111 : adaptiveCoverCheck 0 cell1111 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1111 (by gerver_kernel_decide)
+private theorem checked1111 : adaptiveCoverCheck 0 cell1111 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1111 (by gerver_kernel_decide)
 
-private theorem checked1112 : adaptiveCoverCheck 0 cell1112 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1112 (by gerver_kernel_decide)
+private theorem checked1112 : adaptiveCoverCheck 0 cell1112 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1112 (by gerver_kernel_decide)
 
-private theorem checked1113 : adaptiveCoverCheck 0 cell1113 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1113 (by gerver_kernel_decide)
+private theorem checked1113 : adaptiveCoverCheck 0 cell1113 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1113 (by gerver_kernel_decide)
 
 private theorem checked000 : adaptiveCoverCheck 1 cell000 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell000
@@ -8150,11 +7714,11 @@ private theorem checked001 : adaptiveCoverCheck 1 cell001 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell001
     checked0010 checked0011 checked0012 checked0013
 
-private theorem checked002 : adaptiveCoverCheck 1 cell002 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell002 (by gerver_kernel_decide)
+private theorem checked002 : adaptiveCoverCheck 1 cell002 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell002 (by gerver_kernel_decide)
 
-private theorem checked003 : adaptiveCoverCheck 1 cell003 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell003 (by gerver_kernel_decide)
+private theorem checked003 : adaptiveCoverCheck 1 cell003 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell003 (by gerver_kernel_decide)
 
 private theorem checked010 : adaptiveCoverCheck 1 cell010 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell010
@@ -8164,11 +7728,11 @@ private theorem checked011 : adaptiveCoverCheck 1 cell011 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell011
     checked0110 checked0111 checked0112 checked0113
 
-private theorem checked012 : adaptiveCoverCheck 1 cell012 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell012 (by gerver_kernel_decide)
+private theorem checked012 : adaptiveCoverCheck 1 cell012 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell012 (by gerver_kernel_decide)
 
-private theorem checked013 : adaptiveCoverCheck 1 cell013 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell013 (by gerver_kernel_decide)
+private theorem checked013 : adaptiveCoverCheck 1 cell013 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell013 (by gerver_kernel_decide)
 
 private theorem checked100 : adaptiveCoverCheck 1 cell100 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell100
@@ -8178,11 +7742,11 @@ private theorem checked101 : adaptiveCoverCheck 1 cell101 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell101
     checked1010 checked1011 checked1012 checked1013
 
-private theorem checked102 : adaptiveCoverCheck 1 cell102 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell102 (by gerver_kernel_decide)
+private theorem checked102 : adaptiveCoverCheck 1 cell102 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell102 (by gerver_kernel_decide)
 
-private theorem checked103 : adaptiveCoverCheck 1 cell103 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell103 (by gerver_kernel_decide)
+private theorem checked103 : adaptiveCoverCheck 1 cell103 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell103 (by gerver_kernel_decide)
 
 private theorem checked110 : adaptiveCoverCheck 1 cell110 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell110
@@ -8192,11 +7756,11 @@ private theorem checked111 : adaptiveCoverCheck 1 cell111 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell111
     checked1110 checked1111 checked1112 checked1113
 
-private theorem checked112 : adaptiveCoverCheck 1 cell112 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell112 (by gerver_kernel_decide)
+private theorem checked112 : adaptiveCoverCheck 1 cell112 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell112 (by gerver_kernel_decide)
 
-private theorem checked113 : adaptiveCoverCheck 1 cell113 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell113 (by gerver_kernel_decide)
+private theorem checked113 : adaptiveCoverCheck 1 cell113 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell113 (by gerver_kernel_decide)
 
 private theorem checked00 : adaptiveCoverCheck 2 cell00 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 cell00
@@ -8206,11 +7770,11 @@ private theorem checked01 : adaptiveCoverCheck 2 cell01 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 cell01
     checked010 checked011 checked012 checked013
 
-private theorem checked02 : adaptiveCoverCheck 2 cell02 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell02 (by gerver_kernel_decide)
+private theorem checked02 : adaptiveCoverCheck 2 cell02 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell02 (by gerver_kernel_decide)
 
-private theorem checked03 : adaptiveCoverCheck 2 cell03 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell03 (by gerver_kernel_decide)
+private theorem checked03 : adaptiveCoverCheck 2 cell03 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell03 (by gerver_kernel_decide)
 
 private theorem checked10 : adaptiveCoverCheck 2 cell10 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 cell10
@@ -8220,11 +7784,11 @@ private theorem checked11 : adaptiveCoverCheck 2 cell11 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 cell11
     checked110 checked111 checked112 checked113
 
-private theorem checked12 : adaptiveCoverCheck 2 cell12 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell12 (by gerver_kernel_decide)
+private theorem checked12 : adaptiveCoverCheck 2 cell12 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell12 (by gerver_kernel_decide)
 
-private theorem checked13 : adaptiveCoverCheck 2 cell13 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell13 (by gerver_kernel_decide)
+private theorem checked13 : adaptiveCoverCheck 2 cell13 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell13 (by gerver_kernel_decide)
 
 private theorem checked0 : adaptiveCoverCheck 3 cell0 = true := by
   exact adaptiveCoverCheck_succ_of_children 2 cell0
@@ -8234,11 +7798,11 @@ private theorem checked1 : adaptiveCoverCheck 3 cell1 = true := by
   exact adaptiveCoverCheck_succ_of_children 2 cell1
     checked10 checked11 checked12 checked13
 
-private theorem checked2 : adaptiveCoverCheck 3 cell2 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 3 cell2 (by gerver_kernel_decide)
+private theorem checked2 : adaptiveCoverCheck 3 cell2 = true :=
+  adaptiveCoverCheck_true_of_rejected 3 cell2 (by gerver_kernel_decide)
 
-private theorem checked3 : adaptiveCoverCheck 3 cell3 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 3 cell3 (by gerver_kernel_decide)
+private theorem checked3 : adaptiveCoverCheck 3 cell3 = true :=
+  adaptiveCoverCheck_true_of_rejected 3 cell3 (by gerver_kernel_decide)
 
 private theorem checkedRoot : adaptiveCoverCheck 4 cellRoot = true := by
   exact adaptiveCoverCheck_succ_of_children 3 cellRoot
@@ -8250,13 +7814,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c3_c1_c2 :
     adaptiveCoverCheck 4 (childHL (childLH (childHH thetaAboveCell000022002000))) = true := by
   exact CoverCertificate558b871c6c.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -8266,117 +7823,106 @@ section
 Leaf0000220020_c0_c0_c3_c1_c3_4_00544
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCells48c4f5a54f
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCells48c4f5a54f
 
 open CertificateCells48c4f5a54f
 namespace CoverCertificatec90af2cbcd
 
-private theorem checked0000 : adaptiveCoverCheck 0 cell0000 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0000 (by gerver_kernel_decide)
+private theorem checked0000 : adaptiveCoverCheck 0 cell0000 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0000 (by gerver_kernel_decide)
 
-private theorem checked0001 : adaptiveCoverCheck 0 cell0001 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0001 (by gerver_kernel_decide)
+private theorem checked0001 : adaptiveCoverCheck 0 cell0001 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0001 (by gerver_kernel_decide)
 
-private theorem checked0002 : adaptiveCoverCheck 0 cell0002 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0002 (by gerver_kernel_decide)
+private theorem checked0002 : adaptiveCoverCheck 0 cell0002 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0002 (by gerver_kernel_decide)
 
-private theorem checked0003 : adaptiveCoverCheck 0 cell0003 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0003 (by gerver_kernel_decide)
+private theorem checked0003 : adaptiveCoverCheck 0 cell0003 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0003 (by gerver_kernel_decide)
 
-private theorem checked0010 : adaptiveCoverCheck 0 cell0010 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0010 (by gerver_kernel_decide)
+private theorem checked0010 : adaptiveCoverCheck 0 cell0010 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0010 (by gerver_kernel_decide)
 
-private theorem checked0011 : adaptiveCoverCheck 0 cell0011 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0011 (by gerver_kernel_decide)
+private theorem checked0011 : adaptiveCoverCheck 0 cell0011 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0011 (by gerver_kernel_decide)
 
-private theorem checked0012 : adaptiveCoverCheck 0 cell0012 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0012 (by gerver_kernel_decide)
+private theorem checked0012 : adaptiveCoverCheck 0 cell0012 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0012 (by gerver_kernel_decide)
 
-private theorem checked0013 : adaptiveCoverCheck 0 cell0013 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0013 (by gerver_kernel_decide)
+private theorem checked0013 : adaptiveCoverCheck 0 cell0013 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0013 (by gerver_kernel_decide)
 
-private theorem checked0100 : adaptiveCoverCheck 0 cell0100 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0100 (by gerver_kernel_decide)
+private theorem checked0100 : adaptiveCoverCheck 0 cell0100 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0100 (by gerver_kernel_decide)
 
-private theorem checked0101 : adaptiveCoverCheck 0 cell0101 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0101 (by gerver_kernel_decide)
+private theorem checked0101 : adaptiveCoverCheck 0 cell0101 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0101 (by gerver_kernel_decide)
 
-private theorem checked0102 : adaptiveCoverCheck 0 cell0102 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0102 (by gerver_kernel_decide)
+private theorem checked0102 : adaptiveCoverCheck 0 cell0102 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0102 (by gerver_kernel_decide)
 
-private theorem checked0103 : adaptiveCoverCheck 0 cell0103 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0103 (by gerver_kernel_decide)
+private theorem checked0103 : adaptiveCoverCheck 0 cell0103 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0103 (by gerver_kernel_decide)
 
-private theorem checked0110 : adaptiveCoverCheck 0 cell0110 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0110 (by gerver_kernel_decide)
+private theorem checked0110 : adaptiveCoverCheck 0 cell0110 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0110 (by gerver_kernel_decide)
 
-private theorem checked0111 : adaptiveCoverCheck 0 cell0111 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0111 (by gerver_kernel_decide)
+private theorem checked0111 : adaptiveCoverCheck 0 cell0111 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0111 (by gerver_kernel_decide)
 
-private theorem checked0112 : adaptiveCoverCheck 0 cell0112 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0112 (by gerver_kernel_decide)
+private theorem checked0112 : adaptiveCoverCheck 0 cell0112 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0112 (by gerver_kernel_decide)
 
-private theorem checked0113 : adaptiveCoverCheck 0 cell0113 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell0113 (by gerver_kernel_decide)
+private theorem checked0113 : adaptiveCoverCheck 0 cell0113 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell0113 (by gerver_kernel_decide)
 
-private theorem checked1000 : adaptiveCoverCheck 0 cell1000 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1000 (by gerver_kernel_decide)
+private theorem checked1000 : adaptiveCoverCheck 0 cell1000 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1000 (by gerver_kernel_decide)
 
-private theorem checked1001 : adaptiveCoverCheck 0 cell1001 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1001 (by gerver_kernel_decide)
+private theorem checked1001 : adaptiveCoverCheck 0 cell1001 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1001 (by gerver_kernel_decide)
 
-private theorem checked1002 : adaptiveCoverCheck 0 cell1002 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1002 (by gerver_kernel_decide)
+private theorem checked1002 : adaptiveCoverCheck 0 cell1002 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1002 (by gerver_kernel_decide)
 
-private theorem checked1003 : adaptiveCoverCheck 0 cell1003 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1003 (by gerver_kernel_decide)
+private theorem checked1003 : adaptiveCoverCheck 0 cell1003 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1003 (by gerver_kernel_decide)
 
-private theorem checked1010 : adaptiveCoverCheck 0 cell1010 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1010 (by gerver_kernel_decide)
+private theorem checked1010 : adaptiveCoverCheck 0 cell1010 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1010 (by gerver_kernel_decide)
 
-private theorem checked1011 : adaptiveCoverCheck 0 cell1011 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1011 (by gerver_kernel_decide)
+private theorem checked1011 : adaptiveCoverCheck 0 cell1011 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1011 (by gerver_kernel_decide)
 
-private theorem checked1012 : adaptiveCoverCheck 0 cell1012 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1012 (by gerver_kernel_decide)
+private theorem checked1012 : adaptiveCoverCheck 0 cell1012 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1012 (by gerver_kernel_decide)
 
-private theorem checked1013 : adaptiveCoverCheck 0 cell1013 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1013 (by gerver_kernel_decide)
+private theorem checked1013 : adaptiveCoverCheck 0 cell1013 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1013 (by gerver_kernel_decide)
 
-private theorem checked1100 : adaptiveCoverCheck 0 cell1100 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1100 (by gerver_kernel_decide)
+private theorem checked1100 : adaptiveCoverCheck 0 cell1100 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1100 (by gerver_kernel_decide)
 
-private theorem checked1101 : adaptiveCoverCheck 0 cell1101 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1101 (by gerver_kernel_decide)
+private theorem checked1101 : adaptiveCoverCheck 0 cell1101 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1101 (by gerver_kernel_decide)
 
-private theorem checked1102 : adaptiveCoverCheck 0 cell1102 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1102 (by gerver_kernel_decide)
+private theorem checked1102 : adaptiveCoverCheck 0 cell1102 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1102 (by gerver_kernel_decide)
 
-private theorem checked1103 : adaptiveCoverCheck 0 cell1103 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1103 (by gerver_kernel_decide)
+private theorem checked1103 : adaptiveCoverCheck 0 cell1103 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1103 (by gerver_kernel_decide)
 
-private theorem checked1110 : adaptiveCoverCheck 0 cell1110 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1110 (by gerver_kernel_decide)
+private theorem checked1110 : adaptiveCoverCheck 0 cell1110 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1110 (by gerver_kernel_decide)
 
-private theorem checked1111 : adaptiveCoverCheck 0 cell1111 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1111 (by gerver_kernel_decide)
+private theorem checked1111 : adaptiveCoverCheck 0 cell1111 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1111 (by gerver_kernel_decide)
 
-private theorem checked1112 : adaptiveCoverCheck 0 cell1112 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1112 (by gerver_kernel_decide)
+private theorem checked1112 : adaptiveCoverCheck 0 cell1112 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1112 (by gerver_kernel_decide)
 
-private theorem checked1113 : adaptiveCoverCheck 0 cell1113 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell1113 (by gerver_kernel_decide)
+private theorem checked1113 : adaptiveCoverCheck 0 cell1113 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell1113 (by gerver_kernel_decide)
 
 private theorem checked000 : adaptiveCoverCheck 1 cell000 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell000
@@ -8386,11 +7932,11 @@ private theorem checked001 : adaptiveCoverCheck 1 cell001 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell001
     checked0010 checked0011 checked0012 checked0013
 
-private theorem checked002 : adaptiveCoverCheck 1 cell002 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell002 (by gerver_kernel_decide)
+private theorem checked002 : adaptiveCoverCheck 1 cell002 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell002 (by gerver_kernel_decide)
 
-private theorem checked003 : adaptiveCoverCheck 1 cell003 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell003 (by gerver_kernel_decide)
+private theorem checked003 : adaptiveCoverCheck 1 cell003 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell003 (by gerver_kernel_decide)
 
 private theorem checked010 : adaptiveCoverCheck 1 cell010 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell010
@@ -8400,11 +7946,11 @@ private theorem checked011 : adaptiveCoverCheck 1 cell011 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell011
     checked0110 checked0111 checked0112 checked0113
 
-private theorem checked012 : adaptiveCoverCheck 1 cell012 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell012 (by gerver_kernel_decide)
+private theorem checked012 : adaptiveCoverCheck 1 cell012 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell012 (by gerver_kernel_decide)
 
-private theorem checked013 : adaptiveCoverCheck 1 cell013 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell013 (by gerver_kernel_decide)
+private theorem checked013 : adaptiveCoverCheck 1 cell013 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell013 (by gerver_kernel_decide)
 
 private theorem checked100 : adaptiveCoverCheck 1 cell100 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell100
@@ -8414,11 +7960,11 @@ private theorem checked101 : adaptiveCoverCheck 1 cell101 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell101
     checked1010 checked1011 checked1012 checked1013
 
-private theorem checked102 : adaptiveCoverCheck 1 cell102 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell102 (by gerver_kernel_decide)
+private theorem checked102 : adaptiveCoverCheck 1 cell102 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell102 (by gerver_kernel_decide)
 
-private theorem checked103 : adaptiveCoverCheck 1 cell103 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell103 (by gerver_kernel_decide)
+private theorem checked103 : adaptiveCoverCheck 1 cell103 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell103 (by gerver_kernel_decide)
 
 private theorem checked110 : adaptiveCoverCheck 1 cell110 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell110
@@ -8428,11 +7974,11 @@ private theorem checked111 : adaptiveCoverCheck 1 cell111 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell111
     checked1110 checked1111 checked1112 checked1113
 
-private theorem checked112 : adaptiveCoverCheck 1 cell112 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell112 (by gerver_kernel_decide)
+private theorem checked112 : adaptiveCoverCheck 1 cell112 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell112 (by gerver_kernel_decide)
 
-private theorem checked113 : adaptiveCoverCheck 1 cell113 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell113 (by gerver_kernel_decide)
+private theorem checked113 : adaptiveCoverCheck 1 cell113 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell113 (by gerver_kernel_decide)
 
 private theorem checked00 : adaptiveCoverCheck 2 cell00 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 cell00
@@ -8442,11 +7988,11 @@ private theorem checked01 : adaptiveCoverCheck 2 cell01 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 cell01
     checked010 checked011 checked012 checked013
 
-private theorem checked02 : adaptiveCoverCheck 2 cell02 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell02 (by gerver_kernel_decide)
+private theorem checked02 : adaptiveCoverCheck 2 cell02 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell02 (by gerver_kernel_decide)
 
-private theorem checked03 : adaptiveCoverCheck 2 cell03 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell03 (by gerver_kernel_decide)
+private theorem checked03 : adaptiveCoverCheck 2 cell03 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell03 (by gerver_kernel_decide)
 
 private theorem checked10 : adaptiveCoverCheck 2 cell10 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 cell10
@@ -8456,11 +8002,11 @@ private theorem checked11 : adaptiveCoverCheck 2 cell11 = true := by
   exact adaptiveCoverCheck_succ_of_children 1 cell11
     checked110 checked111 checked112 checked113
 
-private theorem checked12 : adaptiveCoverCheck 2 cell12 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell12 (by gerver_kernel_decide)
+private theorem checked12 : adaptiveCoverCheck 2 cell12 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell12 (by gerver_kernel_decide)
 
-private theorem checked13 : adaptiveCoverCheck 2 cell13 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 2 cell13 (by gerver_kernel_decide)
+private theorem checked13 : adaptiveCoverCheck 2 cell13 = true :=
+  adaptiveCoverCheck_true_of_rejected 2 cell13 (by gerver_kernel_decide)
 
 private theorem checked0 : adaptiveCoverCheck 3 cell0 = true := by
   exact adaptiveCoverCheck_succ_of_children 2 cell0
@@ -8470,11 +8016,11 @@ private theorem checked1 : adaptiveCoverCheck 3 cell1 = true := by
   exact adaptiveCoverCheck_succ_of_children 2 cell1
     checked10 checked11 checked12 checked13
 
-private theorem checked2 : adaptiveCoverCheck 3 cell2 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 3 cell2 (by gerver_kernel_decide)
+private theorem checked2 : adaptiveCoverCheck 3 cell2 = true :=
+  adaptiveCoverCheck_true_of_rejected 3 cell2 (by gerver_kernel_decide)
 
-private theorem checked3 : adaptiveCoverCheck 3 cell3 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 3 cell3 (by gerver_kernel_decide)
+private theorem checked3 : adaptiveCoverCheck 3 cell3 = true :=
+  adaptiveCoverCheck_true_of_rejected 3 cell3 (by gerver_kernel_decide)
 
 private theorem checkedRoot : adaptiveCoverCheck 4 cellRoot = true := by
   exact adaptiveCoverCheck_succ_of_children 3 cellRoot
@@ -8486,13 +8032,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c3_c1_c3 :
     adaptiveCoverCheck 4 (childHH (childLH (childHH thetaAboveCell000022002000))) = true := by
   exact CoverCertificatec90af2cbcd.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -8502,33 +8041,22 @@ section
 Leaf0000220020_c0_c0_c3_c2_5_00546
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCellsd47d097993
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCellsd47d097993
 
 open CertificateCellsd47d097993
 namespace CoverCertificate850c59f3da
 
-private theorem checked0 : adaptiveCoverCheck 4 cell0 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell0 (by gerver_kernel_decide)
+private theorem checked0 : adaptiveCoverCheck 4 cell0 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell0 (by gerver_kernel_decide)
 
-private theorem checked1 : adaptiveCoverCheck 4 cell1 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell1 (by gerver_kernel_decide)
+private theorem checked1 : adaptiveCoverCheck 4 cell1 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell1 (by gerver_kernel_decide)
 
-private theorem checked2 : adaptiveCoverCheck 4 cell2 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell2 (by gerver_kernel_decide)
+private theorem checked2 : adaptiveCoverCheck 4 cell2 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell2 (by gerver_kernel_decide)
 
-private theorem checked3 : adaptiveCoverCheck 4 cell3 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell3 (by gerver_kernel_decide)
+private theorem checked3 : adaptiveCoverCheck 4 cell3 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell3 (by gerver_kernel_decide)
 
 private theorem checkedRoot : adaptiveCoverCheck 5 cellRoot = true := by
   exact adaptiveCoverCheck_succ_of_children 4 cellRoot
@@ -8540,13 +8068,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c3_c2 :
     adaptiveCoverCheck 5 (childHL (childHH thetaAboveCell000022002000)) = true := by
   exact CoverCertificate850c59f3da.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -8556,33 +8077,22 @@ section
 Leaf0000220020_c0_c0_c3_c3_5_00547
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCells861c7fa81d
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCells861c7fa81d
 
 open CertificateCells861c7fa81d
 namespace CoverCertificate1c095a90b4
 
-private theorem checked0 : adaptiveCoverCheck 4 cell0 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell0 (by gerver_kernel_decide)
+private theorem checked0 : adaptiveCoverCheck 4 cell0 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell0 (by gerver_kernel_decide)
 
-private theorem checked1 : adaptiveCoverCheck 4 cell1 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell1 (by gerver_kernel_decide)
+private theorem checked1 : adaptiveCoverCheck 4 cell1 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell1 (by gerver_kernel_decide)
 
-private theorem checked2 : adaptiveCoverCheck 4 cell2 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell2 (by gerver_kernel_decide)
+private theorem checked2 : adaptiveCoverCheck 4 cell2 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell2 (by gerver_kernel_decide)
 
-private theorem checked3 : adaptiveCoverCheck 4 cell3 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell3 (by gerver_kernel_decide)
+private theorem checked3 : adaptiveCoverCheck 4 cell3 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell3 (by gerver_kernel_decide)
 
 private theorem checkedRoot : adaptiveCoverCheck 5 cellRoot = true := by
   exact adaptiveCoverCheck_succ_of_children 4 cellRoot
@@ -8594,13 +8104,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c0_c3_c3 :
     adaptiveCoverCheck 5 (childHH (childHH thetaAboveCell000022002000)) = true := by
   exact CoverCertificate1c095a90b4.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -8610,51 +8113,40 @@ section
 Leaf0000220020_c0_c1_c0_6_00551
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCells96a538a32c
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCells96a538a32c
 
 open CertificateCells96a538a32c
 namespace CoverCertificate0341d165df
 
-private theorem checked20 : adaptiveCoverCheck 4 cell20 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell20 (by gerver_kernel_decide)
+private theorem checked20 : adaptiveCoverCheck 4 cell20 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell20 (by gerver_kernel_decide)
 
-private theorem checked21 : adaptiveCoverCheck 4 cell21 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell21 (by gerver_kernel_decide)
+private theorem checked21 : adaptiveCoverCheck 4 cell21 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell21 (by gerver_kernel_decide)
 
-private theorem checked22 : adaptiveCoverCheck 4 cell22 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell22 (by gerver_kernel_decide)
+private theorem checked22 : adaptiveCoverCheck 4 cell22 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell22 (by gerver_kernel_decide)
 
-private theorem checked23 : adaptiveCoverCheck 4 cell23 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell23 (by gerver_kernel_decide)
+private theorem checked23 : adaptiveCoverCheck 4 cell23 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell23 (by gerver_kernel_decide)
 
-private theorem checked30 : adaptiveCoverCheck 4 cell30 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell30 (by gerver_kernel_decide)
+private theorem checked30 : adaptiveCoverCheck 4 cell30 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell30 (by gerver_kernel_decide)
 
-private theorem checked31 : adaptiveCoverCheck 4 cell31 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell31 (by gerver_kernel_decide)
+private theorem checked31 : adaptiveCoverCheck 4 cell31 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell31 (by gerver_kernel_decide)
 
-private theorem checked32 : adaptiveCoverCheck 4 cell32 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell32 (by gerver_kernel_decide)
+private theorem checked32 : adaptiveCoverCheck 4 cell32 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell32 (by gerver_kernel_decide)
 
-private theorem checked33 : adaptiveCoverCheck 4 cell33 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell33 (by gerver_kernel_decide)
+private theorem checked33 : adaptiveCoverCheck 4 cell33 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell33 (by gerver_kernel_decide)
 
-private theorem checked0 : adaptiveCoverCheck 5 cell0 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 5 cell0 (by gerver_kernel_decide)
+private theorem checked0 : adaptiveCoverCheck 5 cell0 = true :=
+  adaptiveCoverCheck_true_of_rejected 5 cell0 (by gerver_kernel_decide)
 
-private theorem checked1 : adaptiveCoverCheck 5 cell1 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 5 cell1 (by gerver_kernel_decide)
+private theorem checked1 : adaptiveCoverCheck 5 cell1 = true :=
+  adaptiveCoverCheck_true_of_rejected 5 cell1 (by gerver_kernel_decide)
 
 private theorem checked2 : adaptiveCoverCheck 5 cell2 = true := by
   exact adaptiveCoverCheck_succ_of_children 4 cell2
@@ -8674,13 +8166,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c1_c0 :
     adaptiveCoverCheck 6 (childLL thetaAboveCell000022002001) = true := by
   exact CoverCertificate0341d165df.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -8690,51 +8175,40 @@ section
 Leaf0000220020_c0_c1_c1_6_00552
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCells867b92c925
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCells867b92c925
 
 open CertificateCells867b92c925
 namespace CoverCertificatedfaaa383f3
 
-private theorem checked20 : adaptiveCoverCheck 4 cell20 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell20 (by gerver_kernel_decide)
+private theorem checked20 : adaptiveCoverCheck 4 cell20 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell20 (by gerver_kernel_decide)
 
-private theorem checked21 : adaptiveCoverCheck 4 cell21 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell21 (by gerver_kernel_decide)
+private theorem checked21 : adaptiveCoverCheck 4 cell21 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell21 (by gerver_kernel_decide)
 
-private theorem checked22 : adaptiveCoverCheck 4 cell22 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell22 (by gerver_kernel_decide)
+private theorem checked22 : adaptiveCoverCheck 4 cell22 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell22 (by gerver_kernel_decide)
 
-private theorem checked23 : adaptiveCoverCheck 4 cell23 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell23 (by gerver_kernel_decide)
+private theorem checked23 : adaptiveCoverCheck 4 cell23 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell23 (by gerver_kernel_decide)
 
-private theorem checked30 : adaptiveCoverCheck 4 cell30 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell30 (by gerver_kernel_decide)
+private theorem checked30 : adaptiveCoverCheck 4 cell30 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell30 (by gerver_kernel_decide)
 
-private theorem checked31 : adaptiveCoverCheck 4 cell31 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell31 (by gerver_kernel_decide)
+private theorem checked31 : adaptiveCoverCheck 4 cell31 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell31 (by gerver_kernel_decide)
 
-private theorem checked32 : adaptiveCoverCheck 4 cell32 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell32 (by gerver_kernel_decide)
+private theorem checked32 : adaptiveCoverCheck 4 cell32 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell32 (by gerver_kernel_decide)
 
-private theorem checked33 : adaptiveCoverCheck 4 cell33 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 4 cell33 (by gerver_kernel_decide)
+private theorem checked33 : adaptiveCoverCheck 4 cell33 = true :=
+  adaptiveCoverCheck_true_of_rejected 4 cell33 (by gerver_kernel_decide)
 
-private theorem checked0 : adaptiveCoverCheck 5 cell0 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 5 cell0 (by gerver_kernel_decide)
+private theorem checked0 : adaptiveCoverCheck 5 cell0 = true :=
+  adaptiveCoverCheck_true_of_rejected 5 cell0 (by gerver_kernel_decide)
 
-private theorem checked1 : adaptiveCoverCheck 5 cell1 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 5 cell1 (by gerver_kernel_decide)
+private theorem checked1 : adaptiveCoverCheck 5 cell1 = true :=
+  adaptiveCoverCheck_true_of_rejected 5 cell1 (by gerver_kernel_decide)
 
 private theorem checked2 : adaptiveCoverCheck 5 cell2 = true := by
   exact adaptiveCoverCheck_succ_of_children 4 cell2
@@ -8754,13 +8228,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c1_c1 :
     adaptiveCoverCheck 6 (childLH thetaAboveCell000022002001) = true := by
   exact CoverCertificatedfaaa383f3.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -8770,30 +8237,12 @@ section
 Leaf0000220020_c0_c1_c2_c0_c0_c0_3_00556
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCellse8beb6dc5c
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCellse8beb6dc5c
 
 open CertificateCellse8beb6dc5c
 theorem e24KC2ThetaAboveLeaf0000220020_c0_c1_c2_c0_c0_c0 :
     adaptiveCoverCheck 3 thetaAboveCell0000220020012000 = true := by
   gerver_kernel_decide
-
-end PartE
-end GerverSofa
-
-end
-
-end
 
 end
 
@@ -8804,30 +8253,12 @@ section
 Leaf0000220020_c0_c1_c2_c0_c0_c1_3_00557
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCellsa4fa334623
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCellsa4fa334623
 
 open CertificateCellsa4fa334623
 theorem e24KC2ThetaAboveLeaf0000220020_c0_c1_c2_c0_c0_c1 :
     adaptiveCoverCheck 3 thetaAboveCell0000220020012001 = true := by
   gerver_kernel_decide
-
-end PartE
-end GerverSofa
-
-end
-
-end
 
 end
 
@@ -8838,141 +8269,130 @@ section
 Leaf0000220020_c0_c1_c2_c0_c0_c2_3_00558
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCellsd70a3df0a0
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCellsd70a3df0a0
 
 open CertificateCellsd70a3df0a0
 namespace CoverCertificatea8d5b0d3f5
 
-private theorem checked200 : adaptiveCoverCheck 0 cell200 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
+private theorem checked200 : adaptiveCoverCheck 0 cell200 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
 
-private theorem checked201 : adaptiveCoverCheck 0 cell201 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
+private theorem checked201 : adaptiveCoverCheck 0 cell201 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
 
-private theorem checked202 : adaptiveCoverCheck 0 cell202 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
+private theorem checked202 : adaptiveCoverCheck 0 cell202 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
 
-private theorem checked203 : adaptiveCoverCheck 0 cell203 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
+private theorem checked203 : adaptiveCoverCheck 0 cell203 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
 
-private theorem checked210 : adaptiveCoverCheck 0 cell210 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
+private theorem checked210 : adaptiveCoverCheck 0 cell210 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
 
-private theorem checked211 : adaptiveCoverCheck 0 cell211 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
+private theorem checked211 : adaptiveCoverCheck 0 cell211 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
 
-private theorem checked212 : adaptiveCoverCheck 0 cell212 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
+private theorem checked212 : adaptiveCoverCheck 0 cell212 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
 
-private theorem checked213 : adaptiveCoverCheck 0 cell213 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
+private theorem checked213 : adaptiveCoverCheck 0 cell213 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
 
-private theorem checked220 : adaptiveCoverCheck 0 cell220 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
+private theorem checked220 : adaptiveCoverCheck 0 cell220 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
 
-private theorem checked221 : adaptiveCoverCheck 0 cell221 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
+private theorem checked221 : adaptiveCoverCheck 0 cell221 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
 
-private theorem checked222 : adaptiveCoverCheck 0 cell222 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
+private theorem checked222 : adaptiveCoverCheck 0 cell222 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
 
-private theorem checked223 : adaptiveCoverCheck 0 cell223 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
+private theorem checked223 : adaptiveCoverCheck 0 cell223 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
 
-private theorem checked230 : adaptiveCoverCheck 0 cell230 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
+private theorem checked230 : adaptiveCoverCheck 0 cell230 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
 
-private theorem checked231 : adaptiveCoverCheck 0 cell231 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
+private theorem checked231 : adaptiveCoverCheck 0 cell231 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
 
-private theorem checked232 : adaptiveCoverCheck 0 cell232 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
+private theorem checked232 : adaptiveCoverCheck 0 cell232 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
 
-private theorem checked233 : adaptiveCoverCheck 0 cell233 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
+private theorem checked233 : adaptiveCoverCheck 0 cell233 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
 
-private theorem checked300 : adaptiveCoverCheck 0 cell300 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
+private theorem checked300 : adaptiveCoverCheck 0 cell300 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
 
-private theorem checked301 : adaptiveCoverCheck 0 cell301 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
+private theorem checked301 : adaptiveCoverCheck 0 cell301 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
 
-private theorem checked302 : adaptiveCoverCheck 0 cell302 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
+private theorem checked302 : adaptiveCoverCheck 0 cell302 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
 
-private theorem checked303 : adaptiveCoverCheck 0 cell303 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
+private theorem checked303 : adaptiveCoverCheck 0 cell303 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
 
-private theorem checked310 : adaptiveCoverCheck 0 cell310 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
+private theorem checked310 : adaptiveCoverCheck 0 cell310 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
 
-private theorem checked311 : adaptiveCoverCheck 0 cell311 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
+private theorem checked311 : adaptiveCoverCheck 0 cell311 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
 
-private theorem checked312 : adaptiveCoverCheck 0 cell312 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
+private theorem checked312 : adaptiveCoverCheck 0 cell312 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
 
-private theorem checked313 : adaptiveCoverCheck 0 cell313 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
+private theorem checked313 : adaptiveCoverCheck 0 cell313 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
 
-private theorem checked320 : adaptiveCoverCheck 0 cell320 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
+private theorem checked320 : adaptiveCoverCheck 0 cell320 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
 
-private theorem checked321 : adaptiveCoverCheck 0 cell321 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
+private theorem checked321 : adaptiveCoverCheck 0 cell321 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
 
-private theorem checked322 : adaptiveCoverCheck 0 cell322 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
+private theorem checked322 : adaptiveCoverCheck 0 cell322 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
 
-private theorem checked323 : adaptiveCoverCheck 0 cell323 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
+private theorem checked323 : adaptiveCoverCheck 0 cell323 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
 
-private theorem checked330 : adaptiveCoverCheck 0 cell330 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
+private theorem checked330 : adaptiveCoverCheck 0 cell330 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
 
-private theorem checked331 : adaptiveCoverCheck 0 cell331 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
+private theorem checked331 : adaptiveCoverCheck 0 cell331 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
 
-private theorem checked332 : adaptiveCoverCheck 0 cell332 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
+private theorem checked332 : adaptiveCoverCheck 0 cell332 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
 
-private theorem checked333 : adaptiveCoverCheck 0 cell333 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
+private theorem checked333 : adaptiveCoverCheck 0 cell333 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
 
-private theorem checked00 : adaptiveCoverCheck 1 cell00 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
+private theorem checked00 : adaptiveCoverCheck 1 cell00 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
 
-private theorem checked01 : adaptiveCoverCheck 1 cell01 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
+private theorem checked01 : adaptiveCoverCheck 1 cell01 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
 
-private theorem checked02 : adaptiveCoverCheck 1 cell02 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
+private theorem checked02 : adaptiveCoverCheck 1 cell02 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
 
-private theorem checked03 : adaptiveCoverCheck 1 cell03 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
+private theorem checked03 : adaptiveCoverCheck 1 cell03 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
 
-private theorem checked10 : adaptiveCoverCheck 1 cell10 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
+private theorem checked10 : adaptiveCoverCheck 1 cell10 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
 
-private theorem checked11 : adaptiveCoverCheck 1 cell11 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
+private theorem checked11 : adaptiveCoverCheck 1 cell11 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
 
-private theorem checked12 : adaptiveCoverCheck 1 cell12 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
+private theorem checked12 : adaptiveCoverCheck 1 cell12 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
 
-private theorem checked13 : adaptiveCoverCheck 1 cell13 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
+private theorem checked13 : adaptiveCoverCheck 1 cell13 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
 
 private theorem checked20 : adaptiveCoverCheck 1 cell20 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell20
@@ -9032,13 +8452,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c1_c2_c0_c0_c2 :
     adaptiveCoverCheck 3 thetaAboveCell0000220020012002 = true := by
   exact CoverCertificatea8d5b0d3f5.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -9048,141 +8461,130 @@ section
 Leaf0000220020_c0_c1_c2_c0_c0_c3_3_00559
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCells02a2748806
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCells02a2748806
 
 open CertificateCells02a2748806
 namespace CoverCertificate0573161232
 
-private theorem checked200 : adaptiveCoverCheck 0 cell200 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
+private theorem checked200 : adaptiveCoverCheck 0 cell200 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
 
-private theorem checked201 : adaptiveCoverCheck 0 cell201 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
+private theorem checked201 : adaptiveCoverCheck 0 cell201 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
 
-private theorem checked202 : adaptiveCoverCheck 0 cell202 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
+private theorem checked202 : adaptiveCoverCheck 0 cell202 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
 
-private theorem checked203 : adaptiveCoverCheck 0 cell203 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
+private theorem checked203 : adaptiveCoverCheck 0 cell203 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
 
-private theorem checked210 : adaptiveCoverCheck 0 cell210 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
+private theorem checked210 : adaptiveCoverCheck 0 cell210 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
 
-private theorem checked211 : adaptiveCoverCheck 0 cell211 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
+private theorem checked211 : adaptiveCoverCheck 0 cell211 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
 
-private theorem checked212 : adaptiveCoverCheck 0 cell212 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
+private theorem checked212 : adaptiveCoverCheck 0 cell212 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
 
-private theorem checked213 : adaptiveCoverCheck 0 cell213 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
+private theorem checked213 : adaptiveCoverCheck 0 cell213 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
 
-private theorem checked220 : adaptiveCoverCheck 0 cell220 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
+private theorem checked220 : adaptiveCoverCheck 0 cell220 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
 
-private theorem checked221 : adaptiveCoverCheck 0 cell221 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
+private theorem checked221 : adaptiveCoverCheck 0 cell221 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
 
-private theorem checked222 : adaptiveCoverCheck 0 cell222 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
+private theorem checked222 : adaptiveCoverCheck 0 cell222 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
 
-private theorem checked223 : adaptiveCoverCheck 0 cell223 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
+private theorem checked223 : adaptiveCoverCheck 0 cell223 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
 
-private theorem checked230 : adaptiveCoverCheck 0 cell230 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
+private theorem checked230 : adaptiveCoverCheck 0 cell230 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
 
-private theorem checked231 : adaptiveCoverCheck 0 cell231 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
+private theorem checked231 : adaptiveCoverCheck 0 cell231 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
 
-private theorem checked232 : adaptiveCoverCheck 0 cell232 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
+private theorem checked232 : adaptiveCoverCheck 0 cell232 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
 
-private theorem checked233 : adaptiveCoverCheck 0 cell233 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
+private theorem checked233 : adaptiveCoverCheck 0 cell233 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
 
-private theorem checked300 : adaptiveCoverCheck 0 cell300 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
+private theorem checked300 : adaptiveCoverCheck 0 cell300 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
 
-private theorem checked301 : adaptiveCoverCheck 0 cell301 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
+private theorem checked301 : adaptiveCoverCheck 0 cell301 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
 
-private theorem checked302 : adaptiveCoverCheck 0 cell302 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
+private theorem checked302 : adaptiveCoverCheck 0 cell302 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
 
-private theorem checked303 : adaptiveCoverCheck 0 cell303 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
+private theorem checked303 : adaptiveCoverCheck 0 cell303 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
 
-private theorem checked310 : adaptiveCoverCheck 0 cell310 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
+private theorem checked310 : adaptiveCoverCheck 0 cell310 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
 
-private theorem checked311 : adaptiveCoverCheck 0 cell311 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
+private theorem checked311 : adaptiveCoverCheck 0 cell311 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
 
-private theorem checked312 : adaptiveCoverCheck 0 cell312 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
+private theorem checked312 : adaptiveCoverCheck 0 cell312 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
 
-private theorem checked313 : adaptiveCoverCheck 0 cell313 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
+private theorem checked313 : adaptiveCoverCheck 0 cell313 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
 
-private theorem checked320 : adaptiveCoverCheck 0 cell320 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
+private theorem checked320 : adaptiveCoverCheck 0 cell320 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
 
-private theorem checked321 : adaptiveCoverCheck 0 cell321 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
+private theorem checked321 : adaptiveCoverCheck 0 cell321 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
 
-private theorem checked322 : adaptiveCoverCheck 0 cell322 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
+private theorem checked322 : adaptiveCoverCheck 0 cell322 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
 
-private theorem checked323 : adaptiveCoverCheck 0 cell323 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
+private theorem checked323 : adaptiveCoverCheck 0 cell323 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
 
-private theorem checked330 : adaptiveCoverCheck 0 cell330 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
+private theorem checked330 : adaptiveCoverCheck 0 cell330 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
 
-private theorem checked331 : adaptiveCoverCheck 0 cell331 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
+private theorem checked331 : adaptiveCoverCheck 0 cell331 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
 
-private theorem checked332 : adaptiveCoverCheck 0 cell332 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
+private theorem checked332 : adaptiveCoverCheck 0 cell332 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
 
-private theorem checked333 : adaptiveCoverCheck 0 cell333 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
+private theorem checked333 : adaptiveCoverCheck 0 cell333 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
 
-private theorem checked00 : adaptiveCoverCheck 1 cell00 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
+private theorem checked00 : adaptiveCoverCheck 1 cell00 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
 
-private theorem checked01 : adaptiveCoverCheck 1 cell01 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
+private theorem checked01 : adaptiveCoverCheck 1 cell01 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
 
-private theorem checked02 : adaptiveCoverCheck 1 cell02 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
+private theorem checked02 : adaptiveCoverCheck 1 cell02 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
 
-private theorem checked03 : adaptiveCoverCheck 1 cell03 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
+private theorem checked03 : adaptiveCoverCheck 1 cell03 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
 
-private theorem checked10 : adaptiveCoverCheck 1 cell10 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
+private theorem checked10 : adaptiveCoverCheck 1 cell10 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
 
-private theorem checked11 : adaptiveCoverCheck 1 cell11 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
+private theorem checked11 : adaptiveCoverCheck 1 cell11 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
 
-private theorem checked12 : adaptiveCoverCheck 1 cell12 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
+private theorem checked12 : adaptiveCoverCheck 1 cell12 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
 
-private theorem checked13 : adaptiveCoverCheck 1 cell13 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
+private theorem checked13 : adaptiveCoverCheck 1 cell13 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
 
 private theorem checked20 : adaptiveCoverCheck 1 cell20 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell20
@@ -9242,13 +8644,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c1_c2_c0_c0_c3 :
     adaptiveCoverCheck 3 thetaAboveCell0000220020012003 = true := by
   exact CoverCertificate0573161232.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -9258,30 +8653,12 @@ section
 Leaf0000220020_c0_c1_c2_c0_c1_c0_3_00562
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCells3863a30667
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCells3863a30667
 
 open CertificateCells3863a30667
 theorem e24KC2ThetaAboveLeaf0000220020_c0_c1_c2_c0_c1_c0 :
     adaptiveCoverCheck 3 thetaAboveCell0000220020012010 = true := by
   gerver_kernel_decide
-
-end PartE
-end GerverSofa
-
-end
-
-end
 
 end
 
@@ -9292,30 +8669,12 @@ section
 Leaf0000220020_c0_c1_c2_c0_c1_c1_3_00563
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCellsd6d3f4989a
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCellsd6d3f4989a
 
 open CertificateCellsd6d3f4989a
 theorem e24KC2ThetaAboveLeaf0000220020_c0_c1_c2_c0_c1_c1 :
     adaptiveCoverCheck 3 thetaAboveCell0000220020012011 = true := by
   gerver_kernel_decide
-
-end PartE
-end GerverSofa
-
-end
-
-end
 
 end
 
@@ -9326,141 +8685,130 @@ section
 Leaf0000220020_c0_c1_c2_c0_c1_c2_3_00564
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCellsb420376865
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCellsb420376865
 
 open CertificateCellsb420376865
 namespace CoverCertificate4fc67a95c3
 
-private theorem checked200 : adaptiveCoverCheck 0 cell200 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
+private theorem checked200 : adaptiveCoverCheck 0 cell200 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
 
-private theorem checked201 : adaptiveCoverCheck 0 cell201 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
+private theorem checked201 : adaptiveCoverCheck 0 cell201 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
 
-private theorem checked202 : adaptiveCoverCheck 0 cell202 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
+private theorem checked202 : adaptiveCoverCheck 0 cell202 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
 
-private theorem checked203 : adaptiveCoverCheck 0 cell203 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
+private theorem checked203 : adaptiveCoverCheck 0 cell203 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
 
-private theorem checked210 : adaptiveCoverCheck 0 cell210 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
+private theorem checked210 : adaptiveCoverCheck 0 cell210 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
 
-private theorem checked211 : adaptiveCoverCheck 0 cell211 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
+private theorem checked211 : adaptiveCoverCheck 0 cell211 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
 
-private theorem checked212 : adaptiveCoverCheck 0 cell212 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
+private theorem checked212 : adaptiveCoverCheck 0 cell212 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
 
-private theorem checked213 : adaptiveCoverCheck 0 cell213 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
+private theorem checked213 : adaptiveCoverCheck 0 cell213 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
 
-private theorem checked220 : adaptiveCoverCheck 0 cell220 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
+private theorem checked220 : adaptiveCoverCheck 0 cell220 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
 
-private theorem checked221 : adaptiveCoverCheck 0 cell221 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
+private theorem checked221 : adaptiveCoverCheck 0 cell221 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
 
-private theorem checked222 : adaptiveCoverCheck 0 cell222 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
+private theorem checked222 : adaptiveCoverCheck 0 cell222 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
 
-private theorem checked223 : adaptiveCoverCheck 0 cell223 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
+private theorem checked223 : adaptiveCoverCheck 0 cell223 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
 
-private theorem checked230 : adaptiveCoverCheck 0 cell230 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
+private theorem checked230 : adaptiveCoverCheck 0 cell230 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
 
-private theorem checked231 : adaptiveCoverCheck 0 cell231 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
+private theorem checked231 : adaptiveCoverCheck 0 cell231 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
 
-private theorem checked232 : adaptiveCoverCheck 0 cell232 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
+private theorem checked232 : adaptiveCoverCheck 0 cell232 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
 
-private theorem checked233 : adaptiveCoverCheck 0 cell233 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
+private theorem checked233 : adaptiveCoverCheck 0 cell233 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
 
-private theorem checked300 : adaptiveCoverCheck 0 cell300 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
+private theorem checked300 : adaptiveCoverCheck 0 cell300 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
 
-private theorem checked301 : adaptiveCoverCheck 0 cell301 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
+private theorem checked301 : adaptiveCoverCheck 0 cell301 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
 
-private theorem checked302 : adaptiveCoverCheck 0 cell302 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
+private theorem checked302 : adaptiveCoverCheck 0 cell302 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
 
-private theorem checked303 : adaptiveCoverCheck 0 cell303 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
+private theorem checked303 : adaptiveCoverCheck 0 cell303 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
 
-private theorem checked310 : adaptiveCoverCheck 0 cell310 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
+private theorem checked310 : adaptiveCoverCheck 0 cell310 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
 
-private theorem checked311 : adaptiveCoverCheck 0 cell311 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
+private theorem checked311 : adaptiveCoverCheck 0 cell311 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
 
-private theorem checked312 : adaptiveCoverCheck 0 cell312 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
+private theorem checked312 : adaptiveCoverCheck 0 cell312 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
 
-private theorem checked313 : adaptiveCoverCheck 0 cell313 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
+private theorem checked313 : adaptiveCoverCheck 0 cell313 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
 
-private theorem checked320 : adaptiveCoverCheck 0 cell320 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
+private theorem checked320 : adaptiveCoverCheck 0 cell320 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
 
-private theorem checked321 : adaptiveCoverCheck 0 cell321 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
+private theorem checked321 : adaptiveCoverCheck 0 cell321 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
 
-private theorem checked322 : adaptiveCoverCheck 0 cell322 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
+private theorem checked322 : adaptiveCoverCheck 0 cell322 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
 
-private theorem checked323 : adaptiveCoverCheck 0 cell323 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
+private theorem checked323 : adaptiveCoverCheck 0 cell323 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
 
-private theorem checked330 : adaptiveCoverCheck 0 cell330 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
+private theorem checked330 : adaptiveCoverCheck 0 cell330 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
 
-private theorem checked331 : adaptiveCoverCheck 0 cell331 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
+private theorem checked331 : adaptiveCoverCheck 0 cell331 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
 
-private theorem checked332 : adaptiveCoverCheck 0 cell332 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
+private theorem checked332 : adaptiveCoverCheck 0 cell332 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
 
-private theorem checked333 : adaptiveCoverCheck 0 cell333 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
+private theorem checked333 : adaptiveCoverCheck 0 cell333 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
 
-private theorem checked00 : adaptiveCoverCheck 1 cell00 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
+private theorem checked00 : adaptiveCoverCheck 1 cell00 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
 
-private theorem checked01 : adaptiveCoverCheck 1 cell01 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
+private theorem checked01 : adaptiveCoverCheck 1 cell01 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
 
-private theorem checked02 : adaptiveCoverCheck 1 cell02 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
+private theorem checked02 : adaptiveCoverCheck 1 cell02 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
 
-private theorem checked03 : adaptiveCoverCheck 1 cell03 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
+private theorem checked03 : adaptiveCoverCheck 1 cell03 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
 
-private theorem checked10 : adaptiveCoverCheck 1 cell10 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
+private theorem checked10 : adaptiveCoverCheck 1 cell10 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
 
-private theorem checked11 : adaptiveCoverCheck 1 cell11 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
+private theorem checked11 : adaptiveCoverCheck 1 cell11 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
 
-private theorem checked12 : adaptiveCoverCheck 1 cell12 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
+private theorem checked12 : adaptiveCoverCheck 1 cell12 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
 
-private theorem checked13 : adaptiveCoverCheck 1 cell13 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
+private theorem checked13 : adaptiveCoverCheck 1 cell13 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
 
 private theorem checked20 : adaptiveCoverCheck 1 cell20 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell20
@@ -9520,13 +8868,6 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c1_c2_c0_c1_c2 :
     adaptiveCoverCheck 3 thetaAboveCell0000220020012012 = true := by
   exact CoverCertificate4fc67a95c3.checkedRoot
 
-end PartE
-end GerverSofa
-
-end
-
-end
-
 end
 
 section
@@ -9536,141 +8877,130 @@ section
 Leaf0000220020_c0_c1_c2_c0_c1_c3_3_00565
 -/
 
-@[expose] public section
-
-noncomputable section
-
-namespace GerverSofa
-namespace PartE
-
-namespace CertificateCellsa9306cab0b
-
 -- Base-four digits encode LL, LH, HL, HH subdivisions of the named root.
-
-end CertificateCellsa9306cab0b
 
 open CertificateCellsa9306cab0b
 namespace CoverCertificateba1f6e5865
 
-private theorem checked200 : adaptiveCoverCheck 0 cell200 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
+private theorem checked200 : adaptiveCoverCheck 0 cell200 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell200 (by gerver_kernel_decide)
 
-private theorem checked201 : adaptiveCoverCheck 0 cell201 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
+private theorem checked201 : adaptiveCoverCheck 0 cell201 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell201 (by gerver_kernel_decide)
 
-private theorem checked202 : adaptiveCoverCheck 0 cell202 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
+private theorem checked202 : adaptiveCoverCheck 0 cell202 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell202 (by gerver_kernel_decide)
 
-private theorem checked203 : adaptiveCoverCheck 0 cell203 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
+private theorem checked203 : adaptiveCoverCheck 0 cell203 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell203 (by gerver_kernel_decide)
 
-private theorem checked210 : adaptiveCoverCheck 0 cell210 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
+private theorem checked210 : adaptiveCoverCheck 0 cell210 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell210 (by gerver_kernel_decide)
 
-private theorem checked211 : adaptiveCoverCheck 0 cell211 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
+private theorem checked211 : adaptiveCoverCheck 0 cell211 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell211 (by gerver_kernel_decide)
 
-private theorem checked212 : adaptiveCoverCheck 0 cell212 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
+private theorem checked212 : adaptiveCoverCheck 0 cell212 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell212 (by gerver_kernel_decide)
 
-private theorem checked213 : adaptiveCoverCheck 0 cell213 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
+private theorem checked213 : adaptiveCoverCheck 0 cell213 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell213 (by gerver_kernel_decide)
 
-private theorem checked220 : adaptiveCoverCheck 0 cell220 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
+private theorem checked220 : adaptiveCoverCheck 0 cell220 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell220 (by gerver_kernel_decide)
 
-private theorem checked221 : adaptiveCoverCheck 0 cell221 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
+private theorem checked221 : adaptiveCoverCheck 0 cell221 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell221 (by gerver_kernel_decide)
 
-private theorem checked222 : adaptiveCoverCheck 0 cell222 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
+private theorem checked222 : adaptiveCoverCheck 0 cell222 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell222 (by gerver_kernel_decide)
 
-private theorem checked223 : adaptiveCoverCheck 0 cell223 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
+private theorem checked223 : adaptiveCoverCheck 0 cell223 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell223 (by gerver_kernel_decide)
 
-private theorem checked230 : adaptiveCoverCheck 0 cell230 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
+private theorem checked230 : adaptiveCoverCheck 0 cell230 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell230 (by gerver_kernel_decide)
 
-private theorem checked231 : adaptiveCoverCheck 0 cell231 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
+private theorem checked231 : adaptiveCoverCheck 0 cell231 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell231 (by gerver_kernel_decide)
 
-private theorem checked232 : adaptiveCoverCheck 0 cell232 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
+private theorem checked232 : adaptiveCoverCheck 0 cell232 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell232 (by gerver_kernel_decide)
 
-private theorem checked233 : adaptiveCoverCheck 0 cell233 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
+private theorem checked233 : adaptiveCoverCheck 0 cell233 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell233 (by gerver_kernel_decide)
 
-private theorem checked300 : adaptiveCoverCheck 0 cell300 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
+private theorem checked300 : adaptiveCoverCheck 0 cell300 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell300 (by gerver_kernel_decide)
 
-private theorem checked301 : adaptiveCoverCheck 0 cell301 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
+private theorem checked301 : adaptiveCoverCheck 0 cell301 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell301 (by gerver_kernel_decide)
 
-private theorem checked302 : adaptiveCoverCheck 0 cell302 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
+private theorem checked302 : adaptiveCoverCheck 0 cell302 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell302 (by gerver_kernel_decide)
 
-private theorem checked303 : adaptiveCoverCheck 0 cell303 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
+private theorem checked303 : adaptiveCoverCheck 0 cell303 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell303 (by gerver_kernel_decide)
 
-private theorem checked310 : adaptiveCoverCheck 0 cell310 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
+private theorem checked310 : adaptiveCoverCheck 0 cell310 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell310 (by gerver_kernel_decide)
 
-private theorem checked311 : adaptiveCoverCheck 0 cell311 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
+private theorem checked311 : adaptiveCoverCheck 0 cell311 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell311 (by gerver_kernel_decide)
 
-private theorem checked312 : adaptiveCoverCheck 0 cell312 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
+private theorem checked312 : adaptiveCoverCheck 0 cell312 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell312 (by gerver_kernel_decide)
 
-private theorem checked313 : adaptiveCoverCheck 0 cell313 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
+private theorem checked313 : adaptiveCoverCheck 0 cell313 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell313 (by gerver_kernel_decide)
 
-private theorem checked320 : adaptiveCoverCheck 0 cell320 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
+private theorem checked320 : adaptiveCoverCheck 0 cell320 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell320 (by gerver_kernel_decide)
 
-private theorem checked321 : adaptiveCoverCheck 0 cell321 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
+private theorem checked321 : adaptiveCoverCheck 0 cell321 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell321 (by gerver_kernel_decide)
 
-private theorem checked322 : adaptiveCoverCheck 0 cell322 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
+private theorem checked322 : adaptiveCoverCheck 0 cell322 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell322 (by gerver_kernel_decide)
 
-private theorem checked323 : adaptiveCoverCheck 0 cell323 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
+private theorem checked323 : adaptiveCoverCheck 0 cell323 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell323 (by gerver_kernel_decide)
 
-private theorem checked330 : adaptiveCoverCheck 0 cell330 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
+private theorem checked330 : adaptiveCoverCheck 0 cell330 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell330 (by gerver_kernel_decide)
 
-private theorem checked331 : adaptiveCoverCheck 0 cell331 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
+private theorem checked331 : adaptiveCoverCheck 0 cell331 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell331 (by gerver_kernel_decide)
 
-private theorem checked332 : adaptiveCoverCheck 0 cell332 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
+private theorem checked332 : adaptiveCoverCheck 0 cell332 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell332 (by gerver_kernel_decide)
 
-private theorem checked333 : adaptiveCoverCheck 0 cell333 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
+private theorem checked333 : adaptiveCoverCheck 0 cell333 = true :=
+  adaptiveCoverCheck_true_of_rejected 0 cell333 (by gerver_kernel_decide)
 
-private theorem checked00 : adaptiveCoverCheck 1 cell00 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
+private theorem checked00 : adaptiveCoverCheck 1 cell00 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell00 (by gerver_kernel_decide)
 
-private theorem checked01 : adaptiveCoverCheck 1 cell01 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
+private theorem checked01 : adaptiveCoverCheck 1 cell01 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell01 (by gerver_kernel_decide)
 
-private theorem checked02 : adaptiveCoverCheck 1 cell02 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
+private theorem checked02 : adaptiveCoverCheck 1 cell02 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell02 (by gerver_kernel_decide)
 
-private theorem checked03 : adaptiveCoverCheck 1 cell03 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
+private theorem checked03 : adaptiveCoverCheck 1 cell03 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell03 (by gerver_kernel_decide)
 
-private theorem checked10 : adaptiveCoverCheck 1 cell10 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
+private theorem checked10 : adaptiveCoverCheck 1 cell10 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell10 (by gerver_kernel_decide)
 
-private theorem checked11 : adaptiveCoverCheck 1 cell11 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
+private theorem checked11 : adaptiveCoverCheck 1 cell11 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell11 (by gerver_kernel_decide)
 
-private theorem checked12 : adaptiveCoverCheck 1 cell12 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
+private theorem checked12 : adaptiveCoverCheck 1 cell12 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell12 (by gerver_kernel_decide)
 
-private theorem checked13 : adaptiveCoverCheck 1 cell13 = true := by
-  exact adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
+private theorem checked13 : adaptiveCoverCheck 1 cell13 = true :=
+  adaptiveCoverCheck_true_of_rejected 1 cell13 (by gerver_kernel_decide)
 
 private theorem checked20 : adaptiveCoverCheck 1 cell20 = true := by
   exact adaptiveCoverCheck_succ_of_children 0 cell20
@@ -9730,10 +9060,10 @@ theorem e24KC2ThetaAboveLeaf0000220020_c0_c1_c2_c0_c1_c3 :
     adaptiveCoverCheck 3 thetaAboveCell0000220020012013 = true := by
   exact CoverCertificateba1f6e5865.checkedRoot
 
+end
+
 end PartE
 end GerverSofa
-
-end
 
 end
 

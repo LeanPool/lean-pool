@@ -10,9 +10,14 @@ public import LeanPool.MovingSofa
 public import LeanPool.MovingSofa.Development.Geometry.Applications.Development001
 public import LeanPool.MovingSofa.Development.Geometry.Applications.Development002
 public import LeanPool.MovingSofa.Development.Geometry.Applications.Development003
+public import LeanPool.MovingSofa.Development.Geometry.Applications.GerverCapIdentification
+public import LeanPool.MovingSofa.Development.Geometry.Applications.MiddleArea
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.AreaCertificateInputs
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.AreaCertificateReplay
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.CapAreaCertificate
+public import LeanPool.MovingSofa.Development.Geometry.Foundations.ContactGeometry
+public import LeanPool.MovingSofa.Development.Geometry.Foundations.ConvexArcCut
+public import LeanPool.MovingSofa.Development.Geometry.Foundations.CurveAnalysis
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development001
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development002
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.Development003

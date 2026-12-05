@@ -25,6 +25,11 @@ import LeanPool.MovingSofa.Development.Geometry.Foundations.NicheAreaCertificate
 
 
 
+public import LeanPool.MovingSofa.Development.Geometry.Applications.MiddleArea
+import all LeanPool.MovingSofa.Development.Geometry.Applications.MiddleArea
+public import LeanPool.MovingSofa.Development.Geometry.Applications.GerverCapIdentification
+import all LeanPool.MovingSofa.Development.Geometry.Applications.GerverCapIdentification
+
 /-!
 # Moving sofa: related mathematical developments
 
@@ -41,598 +46,90 @@ import LeanPool.MovingSofa.Development.Geometry.Foundations.NicheAreaCertificate
 
 noncomputable section
 
+-- Preserve the local proof declarations of the original module.
+private theorem _root_.MovingSofa.gerver_cap_contact_faces :
+    type_of% (@_root_.MovingSofa.gerver_cap_contact_faces) :=
+  @_root_.MovingSofa.gerver_cap_contact_faces
 
-section
+private theorem _root_.MovingSofa.gerver_cap_fiber_has_sofa_point :
+    type_of% (@_root_.MovingSofa.gerver_cap_fiber_has_sofa_point) :=
+  @_root_.MovingSofa.gerver_cap_fiber_has_sofa_point
 
-/-
-Copyright (c) 2026 Dean Cureton and contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Dean Cureton, The Moving Sofa contributors
--/
-/-!
-# Moving sofa: related mathematical developments
+private theorem _root_.MovingSofa.gerver_literal_cap_eq :
+    type_of% (@_root_.MovingSofa.gerver_literal_cap_eq) :=
+  @_root_.MovingSofa.gerver_literal_cap_eq
 
-* `Area.Middle`.
--/
+private theorem _root_.MovingSofa.gerver_literal_standard_position :
+    type_of% (@_root_.MovingSofa.gerver_literal_standard_position) :=
+  @_root_.MovingSofa.gerver_literal_standard_position
 
-@[expose] public section
+private theorem _root_.MovingSofa.gerver_literal_standard_position._abel_1_1 :
+    type_of% (@_root_.MovingSofa.gerver_literal_standard_position._abel_1_1) :=
+  @_root_.MovingSofa.gerver_literal_standard_position._abel_1_1
 
-noncomputable section
+private theorem _root_.MovingSofa.gerver_literal_standard_position._abel_1_2 :
+    type_of% (@_root_.MovingSofa.gerver_literal_standard_position._abel_1_2) :=
+  @_root_.MovingSofa.gerver_literal_standard_position._abel_1_2
 
+private theorem _root_.MovingSofa.capInnerCorner_mem_cone :
+    type_of% (@_root_.MovingSofa.capInnerCorner_mem_cone) :=
+  @_root_.MovingSofa.capInnerCorner_mem_cone
 
-section
+private theorem _root_.MovingSofa.distinguishedCapSides_fanPoint_coordinates :
+    type_of% (@_root_.MovingSofa.distinguishedCapSides_fanPoint_coordinates) :=
+  @_root_.MovingSofa.distinguishedCapSides_fanPoint_coordinates
 
-/-
-Copyright (c) 2026 Dean Cureton. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Dean Cureton
--/
-/-! # The middle part of the niche
+private theorem _root_.MovingSofa.distinguishedCapSides_fanPoint_fst_lt :
+    type_of% (@_root_.MovingSofa.distinguishedCapSides_fanPoint_fst_lt) :=
+  @_root_.MovingSofa.distinguishedCapSides_fanPoint_fst_lt
 
-`capMiddle_area_lower_bound` bounds the area of the part of a special cap's niche outside both
-distinguished tail half-planes from below by the three signed areas of the middle fan: the two
-wedge triangles and the inner-corner arc.
+private theorem _root_.MovingSofa.exists_lt_capInnerCorner_snd :
+    type_of% (@_root_.MovingSofa.exists_lt_capInnerCorner_snd) :=
+  @_root_.MovingSofa.exists_lt_capInnerCorner_snd
 
-The geometry is that of the paper's proof.  Writing `φ` for the right distinguished angle,
-`l = π/2 - φ` for the left one and `k = tan φ`, the two distinguished tail support lines are
-`X = w - k y` and `X = z + k y`, where `w` and `z` are the horizontal coordinates of the two fan
-points `W` and `Z`; the inner corner runs from the first line to the second through the open cone
-between them, with strictly decreasing horizontal coordinate.  Adding a base line `y = -h` strictly
-below the arc turns the arc together with the two side segments into a strictly monotone
-three-piece roof over that base line, and the region under the roof exceeds the base trapezoid by
-the asserted three signed areas.  Every point of the open region above the trapezoid lies in the
-niche, because the roof point vertically above it exhibits a time whose open inward quadrant
-contains it.
--/
+private theorem _root_.MovingSofa.region_under_roof_diff_subset :
+    type_of% (@_root_.MovingSofa.region_under_roof_diff_subset) :=
+  @_root_.MovingSofa.region_under_roof_diff_subset
 
-@[expose] public section
+private theorem _root_.MovingSofa.segment_cross_eq :
+    type_of% (@_root_.MovingSofa.segment_cross_eq) :=
+  @_root_.MovingSofa.segment_cross_eq
 
-noncomputable section
+private theorem _root_.MovingSofa.segment_normal_neg :
+    type_of% (@_root_.MovingSofa.segment_normal_neg) :=
+  @_root_.MovingSofa.segment_normal_neg
 
-namespace MovingSofa
+private theorem _root_.MovingSofa.volume_slantedTrapezoid :
+    type_of% (@_root_.MovingSofa.volume_slantedTrapezoid) :=
+  @_root_.MovingSofa.volume_slantedTrapezoid
 
-/-- The middle area bound obtained from cap area, endpoint segments and the corner-path
-integral. -/
-def upperBoundMiddle (K : SpecialCapSpace) : ℝ :=
-  ClassicalResults.area (K.val.val : Set Point) +
-    segmentArea (distinguishedCapSides K.val).2.fanPoint
-      (distinguishedCapSides K.val).2.corner -
-    curveAreaFunctional (capMiddleBV K) +
-    segmentArea (distinguishedCapSides K.val).1.corner
-      (distinguishedCapSides K.val).1.fanPoint
+private theorem _root_.MovingSofa.distinguishedCapSides_fanPoint_fst_lt._simp_1_1.{u_2} :
+    type_of% (@_root_.MovingSofa.distinguishedCapSides_fanPoint_fst_lt._simp_1_1.{u_2}) :=
+  @_root_.MovingSofa.distinguishedCapSides_fanPoint_fst_lt._simp_1_1.{u_2}
 
-/-! ### Arithmetic of a side segment of the middle cone
+private theorem _root_.MovingSofa.distinguishedCapSides_fanPoint_fst_lt._simp_1_2.{u_2} :
+    type_of% (@_root_.MovingSofa.distinguishedCapSides_fanPoint_fst_lt._simp_1_2.{u_2}) :=
+  @_root_.MovingSofa.distinguishedCapSides_fanPoint_fst_lt._simp_1_2.{u_2}
 
-The two side segments of the four-piece loop run along the two tail support lines, so their
-displacements `(Δ₀, Δ₁)` satisfy `Δ₀ cos = Δ₁ sin` for the relevant frame angle.  The two lemmas
-below are the resulting sign computations for a point `δ` below such a segment. -/
+private theorem _root_.MovingSofa.distinguishedCapSides_fanPoint_fst_lt._simp_1_3.{u_2} :
+    type_of% (@_root_.MovingSofa.distinguishedCapSides_fanPoint_fst_lt._simp_1_3.{u_2}) :=
+  @_root_.MovingSofa.distinguishedCapSides_fanPoint_fst_lt._simp_1_3.{u_2}
 
-/-- On a segment parallel to the frame tangent, the frame's normal coordinate of a point below the
-segment is the vertical drop only. -/
-private theorem segment_cross_eq {cs sn Δ0 Δ1 u δ : ℝ} (hΔ : Δ0 * cs = Δ1 * sn) :
-    u * Δ0 * cs + (-(u * Δ1) - δ) * sn = -(δ * sn) := by linear_combination u * hΔ
+private theorem _root_.MovingSofa.distinguishedCapSides_fanPoint_fst_lt._simp_1_4.{u_1} :
+    type_of% (@_root_.MovingSofa.distinguishedCapSides_fanPoint_fst_lt._simp_1_4.{u_1}) :=
+  @_root_.MovingSofa.distinguishedCapSides_fanPoint_fst_lt._simp_1_4.{u_1}
 
-/-- On a segment parallel to the frame tangent, the frame's tangent coordinate of a point below the
-segment is negative. -/
-private theorem segment_normal_neg {cs sn Δ0 Δ1 u δ : ℝ} (hcs : 0 < cs)
-    (hpy : sn ^ 2 + cs ^ 2 = 1) (hΔ : Δ0 * cs = Δ1 * sn) (hΔ1 : 0 < Δ1)
-    (hu0 : 0 ≤ u) (hδ : 0 < δ) :
-    -(u * Δ0) * sn + (-(u * Δ1) - δ) * cs < 0 := by
-  have key : (-(u * Δ0) * sn + (-(u * Δ1) - δ) * cs) * cs = -(u * Δ1) - δ * cs ^ 2 := by
-    linear_combination (-(u * sn)) * hΔ + (-(u * Δ1)) * hpy
-  have hneg : (-(u * Δ0) * sn + (-(u * Δ1) - δ) * cs) * cs < 0 * cs := by
-    rw [key, zero_mul]
-    have h1 : 0 ≤ u * Δ1 := mul_nonneg hu0 hΔ1.le
-    have h2 : 0 < δ * cs ^ 2 := mul_pos hδ (pow_pos hcs 2)
-    linarith
-  exact lt_of_mul_lt_mul_right hneg hcs.le
+private theorem _root_.MovingSofa.distinguishedCapSides_fanPoint_fst_lt._simp_1_5.{u_1} :
+    type_of% (@_root_.MovingSofa.distinguishedCapSides_fanPoint_fst_lt._simp_1_5.{u_1}) :=
+  @_root_.MovingSofa.distinguishedCapSides_fanPoint_fst_lt._simp_1_5.{u_1}
 
-/-! ### The cone between the two distinguished tail support lines -/
+private theorem _root_.MovingSofa.distinguishedCapSides_fanPoint_fst_lt._simp_1_6.{u_3} :
+    type_of% (@_root_.MovingSofa.distinguishedCapSides_fanPoint_fst_lt._simp_1_6.{u_3}) :=
+  @_root_.MovingSofa.distinguishedCapSides_fanPoint_fst_lt._simp_1_6.{u_3}
 
-/-- Both distinguished fan points lie on the horizontal axis, at the horizontal intercepts of the
-two distinguished tail support lines. -/
-private theorem distinguishedCapSides_fanPoint_coordinates (K : SpecialCapSpace) :
-    (distinguishedCapSides K.val).1.fanPoint 0 =
-        (supportValue (K.val.val : Set Point) (paperGerverConstants.2.1 : Real.Angle) - 1) /
-          Real.cos paperGerverConstants.2.1 ∧
-      (distinguishedCapSides K.val).1.fanPoint 1 = 0 ∧
-      (distinguishedCapSides K.val).2.fanPoint 0 =
-        -((supportValue (K.val.val : Set Point)
-              ((paperGerverConstants.2.2 + Real.pi / 2 : ℝ) : Real.Angle) - 1) /
-          Real.cos paperGerverConstants.2.1) ∧
-      (distinguishedCapSides K.val).2.fanPoint 1 = 0 := by
-  obtain ⟨-, -, hsum⟩ := paperGerverConstants_snd_mem_Ioo
-  have hsinl : Real.sin paperGerverConstants.2.2 = Real.cos paperGerverConstants.2.1 := by
-    rw [show paperGerverConstants.2.2 = Real.pi / 2 - paperGerverConstants.2.1 by linarith,
-      Real.sin_pi_div_two_sub]
-  obtain ⟨hW0, hW1⟩ := wedgeEndpoints_fst_coords K.val paperGerverConstants.2.1
-  obtain ⟨hZ0, hZ1⟩ := wedgeEndpoints_snd_coords K.val paperGerverConstants.2.2
-  rw [hsinl] at hZ0
-  rw [distinguishedCapSides_fst_fanPoint, distinguishedCapSides_snd_fanPoint]
-  exact ⟨hW0, hW1, hZ0, hZ1⟩
-
-/-- The left fan point lies strictly to the left of the right one: otherwise the right fan point
-would lie in the cap and in both tail half-planes, which the separation lemma forbids. -/
-private theorem distinguishedCapSides_fanPoint_fst_lt (K : SpecialCapSpace) :
-    (distinguishedCapSides K.val).2.fanPoint 0 < (distinguishedCapSides K.val).1.fanPoint 0 := by
-  obtain ⟨hrIoo, -, hsum⟩ := paperGerverConstants_snd_mem_Ioo
-  obtain ⟨hW0, hW1, hZ0, -⟩ := distinguishedCapSides_fanPoint_coordinates K
-  have hcosr : 0 < Real.cos paperGerverConstants.2.1 :=
-    Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos, hrIoo.1], hrIoo.2⟩
-  have hsinl : Real.sin paperGerverConstants.2.2 = Real.cos paperGerverConstants.2.1 := by
-    rw [show paperGerverConstants.2.2 = Real.pi / 2 - paperGerverConstants.2.1 by linarith,
-      Real.sin_pi_div_two_sub]
-  have hcosladd : Real.cos (paperGerverConstants.2.2 + Real.pi / 2) =
-      -Real.cos paperGerverConstants.2.1 := by
-    rw [Real.cos_add, Real.cos_pi_div_two, Real.sin_pi_div_two, hsinl]
-    ring
-  have hsr1 : supportValue (K.val.val : Set Point)
-      (paperGerverConstants.2.1 : Real.Angle) - 1 =
-      (distinguishedCapSides K.val).1.fanPoint 0 * Real.cos paperGerverConstants.2.1 := by
-    rw [hW0]
-    field_simp
-  have hsl1 : supportValue (K.val.val : Set Point)
-      ((paperGerverConstants.2.2 + Real.pi / 2 : ℝ) : Real.Angle) - 1 =
-      -((distinguishedCapSides K.val).2.fanPoint 0 * Real.cos paperGerverConstants.2.1) := by
-    rw [hZ0]
-    field_simp
-  by_contra hcon
-  rw [not_lt] at hcon
-  have hmul := mul_le_mul_of_nonneg_right hcon hcosr.le
-  have h1 : (distinguishedCapSides K.val).1.fanPoint ∈
-      (distinguishedCapSides K.val).1.upperHalfPlane := by
-    change _ ≤ inner ℝ _ (normalVector (paperGerverConstants.2.1 : Real.Angle))
-    rw [inner_normalVector_real, hW1, hsr1]
-    simp
-  have h2 : (distinguishedCapSides K.val).1.fanPoint ∈
-      (distinguishedCapSides K.val).2.upperHalfPlane := by
-    change _ ≤ inner ℝ _
-      (normalVector ((paperGerverConstants.2.2 + Real.pi / 2 : ℝ) : Real.Angle))
-    rw [inner_normalVector_real, hW1, hcosladd, hsl1]
-    linarith only [hmul]
-  exact Set.eq_empty_iff_forall_notMem.mp (cap_and_niche_tail_separation K).1 _
-    ⟨⟨(specialCap_wedgeEndpoints_in_bottomEdge K).1.1.1, h1⟩, h2⟩
-
-/-- The inner corner traverses the closed cone between the two distinguished tail support lines
-`X = w - k y` and `X = z + k y` on the middle interval, with its two endpoints on the two lines.
-Here `k = tan φ` is encoded by `hk`, and `w`, `z` by the two intercept equations. -/
-private theorem capInnerCorner_mem_cone (K : SpecialCapSpace) {k w z : ℝ}
-    (hk : k * Real.cos paperGerverConstants.2.1 = Real.sin paperGerverConstants.2.1)
-    (hw : supportValue (K.val.val : Set Point) (paperGerverConstants.2.1 : Real.Angle) - 1 =
-      w * Real.cos paperGerverConstants.2.1)
-    (hz : supportValue (K.val.val : Set Point)
-        ((paperGerverConstants.2.2 + Real.pi / 2 : ℝ) : Real.Angle) - 1 =
-      -(z * Real.cos paperGerverConstants.2.1)) :
-    capInnerCorner K.val paperGerverConstants.2.1 0 +
-        k * capInnerCorner K.val paperGerverConstants.2.1 1 = w ∧
-      capInnerCorner K.val paperGerverConstants.2.2 0 -
-        k * capInnerCorner K.val paperGerverConstants.2.2 1 = z ∧
-      (∀ t ∈ Set.Icc paperGerverConstants.2.1 paperGerverConstants.2.2,
-        capInnerCorner K.val t 0 + k * capInnerCorner K.val t 1 ≤ w) ∧
-      (∀ t ∈ Set.Icc paperGerverConstants.2.1 paperGerverConstants.2.2,
-        z ≤ capInnerCorner K.val t 0 - k * capInnerCorner K.val t 1) := by
-  obtain ⟨hrIoo, hlIoo, hsum⟩ := paperGerverConstants_snd_mem_Ioo
-  set r : ℝ := paperGerverConstants.2.1 with hrdef
-  set l : ℝ := paperGerverConstants.2.2 with hldef
-  set xc : ℝ → Point := capInnerCorner K.val with hxcdef
-  have hcosr : 0 < Real.cos r :=
-    Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos, hrIoo.1], hrIoo.2⟩
-  have hsinl : Real.sin l = Real.cos r := by
-    rw [show l = Real.pi / 2 - r by linarith, Real.sin_pi_div_two_sub]
-  have hcosl : Real.cos l = Real.sin r := by
-    rw [show l = Real.pi / 2 - r by linarith, Real.cos_pi_div_two_sub]
-  have hcosladd : Real.cos (l + Real.pi / 2) = -Real.cos r := by
-    rw [Real.cos_add, Real.cos_pi_div_two, Real.sin_pi_div_two, hsinl]
-    ring
-  have hsinladd : Real.sin (l + Real.pi / 2) = Real.sin r := by
-    rw [Real.sin_add, Real.cos_pi_div_two, Real.sin_pi_div_two, hcosl]
-    ring
-  -- the right endpoint is on the right line, the left endpoint on the left line
-  have hXR : xc r 0 + k * xc r 1 = w := by
-    have h := inner_capInnerCorner_normalVector K.val r
-    rw [inner_normalVector_real, hw] at h
-    refine mul_right_cancel₀ (ne_of_gt hcosr) ?_
-    linear_combination h + xc r 1 * hk
-  have hXL : xc l 0 - k * xc l 1 = z := by
-    have h := inner_capInnerCorner_tangentVector K.val l
-    rw [inner_tangentVector_real, hsinl, hcosl, hz] at h
-    refine mul_right_cancel₀ (ne_of_gt hcosr) ?_
-    linear_combination -h - xc l 1 * hk
-  -- strictly inside the cone away from the two endpoints, by the monotonicity intervals
-  obtain ⟨hmonoR, hmonoL, -, -⟩ := cap_tail_monotonicity_intervals K
-  have hnotR : ∀ t ∈ Set.Ioc r (Real.pi / 2), xc t 0 + k * xc t 1 < w := by
-    intro t ht
-    have h : ¬ (supportValue (K.val.val : Set Point) (r : Real.Angle) - 1 ≤
-        inner ℝ (xc t) (normalVector (r : Real.Angle))) :=
-      fun hc ↦ (hmonoR t ht).1 hc
-    rw [not_le, inner_normalVector_real, hw] at h
-    refine lt_of_mul_lt_mul_right ?_ hcosr.le
-    have he : (xc t 0 + k * xc t 1) * Real.cos r =
-        xc t 0 * Real.cos r + xc t 1 * Real.sin r := by
-      linear_combination xc t 1 * hk
-    rw [he]
-    exact h
-  have hnotL : ∀ t ∈ Set.Ico (0 : ℝ) l, z < xc t 0 - k * xc t 1 := by
-    intro t ht
-    have h : ¬ (supportValue (K.val.val : Set Point) ((l + Real.pi / 2 : ℝ) : Real.Angle) - 1 ≤
-        inner ℝ (xc t) (normalVector ((l + Real.pi / 2 : ℝ) : Real.Angle))) :=
-      fun hc ↦ (hmonoL t ht).1 hc
-    rw [not_le, inner_normalVector_real, hcosladd, hsinladd, hz] at h
-    refine lt_of_mul_lt_mul_right ?_ hcosr.le
-    have he2 : (xc t 0 - k * xc t 1) * Real.cos r =
-        xc t 0 * Real.cos r - xc t 1 * Real.sin r := by
-      linear_combination -(xc t 1) * hk
-    rw [he2]
-    linarith only [h]
-  refine ⟨hXR, hXL, fun t ht ↦ ?_, fun t ht ↦ ?_⟩
-  · rcases eq_or_lt_of_le ht.1 with heq | hlt
-    · rw [← heq, hXR]
-    · exact (hnotR t ⟨hlt, le_trans ht.2 hlIoo.2.le⟩).le
-  · rcases eq_or_lt_of_le ht.2 with heq | hlt
-    · rw [heq, hXL]
-    · exact (hnotL t ⟨le_trans hrIoo.1.le ht.1, hlt⟩).le
-
-/-- A horizontal line strictly below the inner corner on a compact subinterval of `[0, π/2]`. -/
-private theorem exists_lt_capInnerCorner_snd (K : SpecialCapSpace) {a b : ℝ} (hab : a ≤ b)
-    (ha : 0 ≤ a) (hb : b ≤ Real.pi / 2) :
-    ∃ h : ℝ, 0 < h ∧ ∀ t ∈ Set.Icc a b, -h < capInnerCorner K.val t 1 := by
-  have hsub : Set.Icc a b ⊆ Set.Icc (0 : ℝ) (Real.pi / 2) := fun t ht ↦
-    ⟨le_trans ha ht.1, le_trans ht.2 hb⟩
-  have hcont : ContinuousOn (fun t ↦ capInnerCorner K.val t 1) (Set.Icc a b) :=
-    (PiLp.continuous_apply 2 _ 1).comp_continuousOn (K.property.1.2.1.continuousOn.mono hsub)
-  obtain ⟨t0, -, hmin⟩ := isCompact_Icc.exists_isMinOn (⟨a, le_rfl, hab⟩ : (Set.Icc a b).Nonempty)
-    hcont
-  refine ⟨|capInnerCorner K.val t0 1| + 1, by positivity, fun t ht ↦ ?_⟩
-  have hle : capInnerCorner K.val t0 1 ≤ capInnerCorner K.val t 1 := hmin ht
-  linarith only [hle, neg_abs_le (capInnerCorner K.val t0 1)]
-
-/-- The area of the trapezoid cut from the strip `-h ≤ y ≤ 0` by two lines of opposite slope
-meeting the horizontal axis at `z` and `w`. -/
-private theorem volume_slantedTrapezoid {z w k h : ℝ} (hk : 0 ≤ k) (hzw : z ≤ w) (hh : 0 ≤ h) :
-    MeasureTheory.volume {p : Point | p 1 ∈ Set.Icc (-h) 0 ∧
-        p 0 ∈ Set.Icc (z + k * p 1) (w - k * p 1)} =
-      ENNReal.ofReal (h * (w - z) + k * h ^ 2) := by
-  have hkh : 0 ≤ k * h := mul_nonneg hk hh
-  rw [show {p : Point | p 1 ∈ Set.Icc (-h) 0 ∧
-        p 0 ∈ Set.Icc (z + k * p 1) (w - k * p 1)} =
-      {p : Point | p 1 ∈ Set.Icc (-h) 0 ∧
-        p 0 ∈ Set.Icc (z + k * p 1) (w + -k * p 1)} from by
-      refine Set.ext fun p ↦ ?_
-      simp only [Set.mem_ofPred_eq, show w + -k * p 1 = w - k * p 1 from by ring],
-    EuclideanSpace.volume_horizontalTrapezoid_band (by linarith) (by linarith) (by linarith)]
-  congr 1
-  ring
-
-/-! ### The niche contains the open region above the base trapezoid -/
-
-/-- Every point strictly below the three-piece roof made of the inner-corner arc and the two side
-segments, and outside the base trapezoid, lies in the niche outside both distinguished tail
-half-planes.  The roof point vertically above such a point exhibits a time of the closed middle
-interval whose open inward quadrant contains it, and the strict cone bounds plus the point's
-positive height put it in the fan and outside the two half-planes. -/
-private theorem region_under_roof_diff_subset (K : SpecialCapSpace) {k w z h : ℝ} (hk0 : 0 < k)
-    (hk : k * Real.cos paperGerverConstants.2.1 = Real.sin paperGerverConstants.2.1)
-    (hw : supportValue (K.val.val : Set Point) (paperGerverConstants.2.1 : Real.Angle) - 1 =
-      w * Real.cos paperGerverConstants.2.1)
-    (hz : supportValue (K.val.val : Set Point)
-        ((paperGerverConstants.2.2 + Real.pi / 2 : ℝ) : Real.Angle) - 1 =
-      -(z * Real.cos paperGerverConstants.2.1))
-    (P Q : Point) (γ : ContinuousBVPaths 0 3) (hP1 : P 1 = -h) (hQ1 : Q 1 = -h)
-    (hγ0 : ∀ s : Set.Icc (0 : ℝ) 3, (s : ℝ) ≤ 1 →
-      γ.val s = P + (s : ℝ) • (capInnerCorner K.val paperGerverConstants.2.2 - P))
-    (hγ1 : ∀ s : Set.Icc (0 : ℝ) 3, 1 ≤ (s : ℝ) → (s : ℝ) ≤ 2 →
-      γ.val s = capInnerCorner K.val (paperGerverConstants.2.2 +
-        ((s : ℝ) - 1) * (paperGerverConstants.2.1 - paperGerverConstants.2.2)))
-    (hγ2 : ∀ s : Set.Icc (0 : ℝ) 3, 2 ≤ (s : ℝ) →
-      γ.val s = capInnerCorner K.val paperGerverConstants.2.1 +
-        ((s : ℝ) - 2) • (Q - capInnerCorner K.val paperGerverConstants.2.1))
-    (hconeR : ∀ s : Set.Icc (0 : ℝ) 3, γ.val s 0 + k * γ.val s 1 ≤ w)
-    (hconeL : ∀ s : Set.Icc (0 : ℝ) 3, z ≤ γ.val s 0 - k * γ.val s 1)
-    (hPpar : (capInnerCorner K.val paperGerverConstants.2.2 0 - P 0) *
-        Real.cos paperGerverConstants.2.1 =
-      (capInnerCorner K.val paperGerverConstants.2.2 1 - P 1) *
-        Real.sin paperGerverConstants.2.1)
-    (hQpar : (Q 0 - capInnerCorner K.val paperGerverConstants.2.1 0) *
-        Real.cos paperGerverConstants.2.1 =
-      (capInnerCorner K.val paperGerverConstants.2.1 1 - Q 1) *
-        Real.sin paperGerverConstants.2.1) :
-    {p : Point | ∃ s : Set.Icc (0 : ℝ) 3, p 0 = γ.val s 0 ∧ -h < p 1 ∧ p 1 < γ.val s 1} \
-        {p : Point | p 1 ∈ Set.Icc (-h) 0 ∧ p 0 ∈ Set.Icc (z + k * p 1) (w - k * p 1)} ⊆
-      (capNiche K.val \ (distinguishedCapSides K.val).1.upperHalfPlane) \
-        (distinguishedCapSides K.val).2.upperHalfPlane := by
-  obtain ⟨hrIoo, hlIoo, hsum⟩ := paperGerverConstants_snd_mem_Ioo
-  set r : ℝ := paperGerverConstants.2.1 with hrdef
-  set l : ℝ := paperGerverConstants.2.2 with hldef
-  set xc : ℝ → Point := capInnerCorner K.val with hxcdef
-  have hrl : r < l := paperGerverConstants_snd_fst_lt_snd_snd
-  have hcosr : 0 < Real.cos r :=
-    Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos, hrIoo.1], hrIoo.2⟩
-  have hsinr : 0 < Real.sin r :=
-    Real.sin_pos_of_pos_of_lt_pi hrIoo.1 (by linarith [Real.pi_pos, hrIoo.2])
-  have hpy : Real.sin r ^ 2 + Real.cos r ^ 2 = 1 := Real.sin_sq_add_cos_sq r
-  have hsinl : Real.sin l = Real.cos r := by
-    rw [show l = Real.pi / 2 - r by linarith only [hsum], Real.sin_pi_div_two_sub]
-  have hcosl : Real.cos l = Real.sin r := by
-    rw [show l = Real.pi / 2 - r by linarith only [hsum], Real.cos_pi_div_two_sub]
-  have hcosladd : Real.cos (l + Real.pi / 2) = -Real.cos r := by
-    rw [Real.cos_add, Real.cos_pi_div_two, Real.sin_pi_div_two, hsinl]
-    ring
-  have hsinladd : Real.sin (l + Real.pi / 2) = Real.sin r := by
-    rw [Real.sin_add, Real.cos_pi_div_two, Real.sin_pi_div_two, hcosl]
-    ring
-  have hcoord : ∀ (p q : Point) (c : ℝ) (i : Fin 2),
-      (p + c • (q - p)) i = p i + c * (q i - p i) := fun _ _ _ _ ↦ by simp
-  rintro p ⟨hpP, hpR⟩
-  obtain ⟨s, hs0, hs1, hs2⟩ := hpP
-  obtain ⟨δ, hδ0, hδeq⟩ : ∃ δ : ℝ, 0 < δ ∧ p 1 = γ.val s 1 - δ :=
-    ⟨γ.val s 1 - p 1, by linarith only [hs2], by ring⟩
-  have hkp : k * p 1 < k * γ.val s 1 := mul_lt_mul_of_pos_left hs2 hk0
-  -- the point is strictly inside the open cone
-  have hstrictR : p 0 + k * p 1 < w := by
-    have h := hconeR s
-    rw [hs0]
-    linarith only [h, hkp]
-  have hstrictL : z < p 0 - k * p 1 := by
-    have h := hconeL s
-    rw [hs0]
-    linarith only [h, hkp]
-  -- being outside the trapezoid, its height is positive
-  have hp1pos : 0 < p 1 := by
-    by_contra hcon
-    rw [not_lt] at hcon
-    exact hpR ⟨⟨hs1.le, hcon⟩, ⟨by linarith only [hstrictL], by linarith only [hstrictR]⟩⟩
-  have hnotHR : p ∉ (distinguishedCapSides K.val).1.upperHalfPlane := by
-    intro hc
-    replace hc : supportValue (K.val.val : Set Point) (r : Real.Angle) - 1 ≤
-      inner ℝ p (normalVector (r : Real.Angle)) := hc
-    rw [inner_normalVector_real, hw] at hc
-    have hm : (p 0 + k * p 1) * Real.cos r < w * Real.cos r :=
-      mul_lt_mul_of_pos_right hstrictR hcosr
-    have he : (p 0 + k * p 1) * Real.cos r = p 0 * Real.cos r + p 1 * Real.sin r := by
-      linear_combination p 1 * hk
-    rw [he] at hm
-    linarith only [hc, hm]
-  have hnotHL : p ∉ (distinguishedCapSides K.val).2.upperHalfPlane := by
-    intro hc
-    replace hc : supportValue (K.val.val : Set Point) ((l + Real.pi / 2 : ℝ) : Real.Angle) - 1 ≤
-      inner ℝ p (normalVector ((l + Real.pi / 2 : ℝ) : Real.Angle)) := hc
-    rw [inner_normalVector_real, hcosladd, hsinladd, hz] at hc
-    have hm : z * Real.cos r < (p 0 - k * p 1) * Real.cos r :=
-      mul_lt_mul_of_pos_right hstrictL hcosr
-    have he : (p 0 - k * p 1) * Real.cos r = p 0 * Real.cos r - p 1 * Real.sin r := by
-      linear_combination -(p 1) * hk
-    rw [he] at hm
-    linarith only [hc, hm]
-  have hfan : p ∈ capFan (Real.pi / 2) := by
-    refine ⟨?_, ?_⟩ <;>
-      · change (0 : ℝ) ≤ inner ℝ p (normalVector ((Real.pi / 2 : ℝ) : Real.Angle))
-        rw [inner_normalVector_pi_div_two]
-        exact hp1pos.le
-  -- the roof point above `p` provides the time whose inward quadrant contains `p`
-  have hquad : ∃ t ∈ Set.Ioo (0 : ℝ) (Real.pi / 2),
-      p ∈ innerQuadrant (K.val.val : Set Point) t := by
-    rcases le_or_gt (s : ℝ) 1 with hc | hc
-    · -- the left side segment, with witness time `l`
-      have hγs1 : γ.val s 1 = P 1 + (s : ℝ) * (xc l 1 - P 1) := by
-        rw [hγ0 s hc, hcoord]
-      have hΔ1 : 0 < xc l 1 - P 1 := by
-        nlinarith only [hγs1, hs1, hs2, hP1, s.property.1]
-      have hΔ : (xc l 0 - P 0) * Real.sin l = (xc l 1 - P 1) * Real.cos l := by
-        rw [hsinl, hcosl]
-        exact hPpar
-      have e0 : p 0 - xc l 0 = -((1 - (s : ℝ)) * (xc l 0 - P 0)) := by
-        rw [hs0, hγ0 s hc, hcoord]
-        ring
-      have e1 : p 1 - xc l 1 = -((1 - (s : ℝ)) * (xc l 1 - P 1)) - δ := by
-        rw [hδeq, hγ0 s hc, hcoord]
-        ring
-      refine ⟨l, ⟨hlIoo.1, hlIoo.2⟩, mem_innerQuadrant_of_frame_coordinates_neg K.val l p ?_ ?_⟩
-      · rw [e0, e1]
-        have hnn := segment_normal_neg (cs := Real.sin l) (sn := Real.cos l)
-          (u := 1 - (s : ℝ)) (δ := δ) (by rw [hsinl]; exact hcosr)
-          (by rw [hsinl, hcosl]; linarith only [hpy]) hΔ hΔ1 (by linarith only [hc]) hδ0
-        linarith only [hnn]
-      · rw [e0, e1]
-        have hcr := segment_cross_eq (cs := Real.sin l) (sn := Real.cos l)
-          (u := 1 - (s : ℝ)) (δ := δ) hΔ
-        have hps : 0 < δ * Real.cos l := by
-          rw [hcosl]
-          exact mul_pos hδ0 hsinr
-        linarith only [hcr, hps]
-    · rcases le_or_gt (s : ℝ) 2 with hc2 | hc2
-      · -- the middle arc, with witness time in `[r, l]`
-        have htI := mem_Icc_roofArcTime hrl hc.le hc2
-        set t : ℝ := l + ((s : ℝ) - 1) * (r - l) with htdef
-        have hgs : γ.val s = xc t := hγ1 s hc.le hc2
-        have e0 : p 0 - xc t 0 = 0 := by rw [hs0, hgs]; ring
-        have e1 : p 1 - xc t 1 = -δ := by rw [hδeq, hgs]; ring
-        have ht0 : 0 < t := lt_of_lt_of_le hrIoo.1 htI.1
-        have htpi : t < Real.pi / 2 := lt_of_le_of_lt htI.2 hlIoo.2
-        have hsint : 0 < Real.sin t :=
-          Real.sin_pos_of_pos_of_lt_pi ht0 (by linarith only [Real.pi_pos, htpi])
-        have hcost : 0 < Real.cos t :=
-          Real.cos_pos_of_mem_Ioo ⟨by linarith only [Real.pi_pos, ht0], htpi⟩
-        refine ⟨t, ⟨ht0, htpi⟩, mem_innerQuadrant_of_frame_coordinates_neg K.val t p ?_ ?_⟩
-        · rw [e0, e1]
-          have hps := mul_pos hδ0 hsint
-          linarith only [hps]
-        · rw [e0, e1]
-          have hps := mul_pos hδ0 hcost
-          linarith only [hps]
-      · -- the right side segment, with witness time `r`
-        have hγs1 : γ.val s 1 = xc r 1 + ((s : ℝ) - 2) * (Q 1 - xc r 1) := by
-          rw [hγ2 s hc2.le, hcoord]
-        have hΔ1 : 0 < xc r 1 - Q 1 := by
-          nlinarith only [hγs1, hs1, hs2, hQ1, hc2, s.property.2]
-        have e0 : p 0 - xc r 0 = ((s : ℝ) - 2) * (Q 0 - xc r 0) := by
-          rw [hs0, hγ2 s hc2.le, hcoord]
-          ring
-        have e1 : p 1 - xc r 1 = -(((s : ℝ) - 2) * (xc r 1 - Q 1)) - δ := by
-          rw [hδeq, hγ2 s hc2.le, hcoord]
-          ring
-        refine ⟨r, ⟨hrIoo.1, hrIoo.2⟩,
-          mem_innerQuadrant_of_frame_coordinates_neg K.val r p ?_ ?_⟩
-        · rw [e0, e1]
-          have hcr := segment_cross_eq (cs := Real.cos r) (sn := Real.sin r)
-            (u := (s : ℝ) - 2) (δ := δ) hQpar
-          have hps := mul_pos hδ0 hsinr
-          linarith only [hcr, hps]
-        · rw [e0, e1]
-          have hnn := segment_normal_neg (cs := Real.cos r) (sn := Real.sin r)
-            (u := (s : ℝ) - 2) (δ := δ) hcosr hpy hQpar hΔ1 (by linarith only [hc2]) hδ0
-          linarith only [hnn]
-  obtain ⟨t, htmem, hq⟩ := hquad
-  exact ⟨⟨⟨hfan, Set.mem_biUnion htmem hq⟩, hnotHR⟩, hnotHL⟩
-
-/-! ### The lower estimate -/
-
-theorem capMiddle_area_lower_bound (K : SpecialCapSpace) :
-    segmentArea (distinguishedCapSides K.val).1.fanPoint
-        (distinguishedCapSides K.val).1.corner +
-      curveAreaFunctional (capMiddleBV K) +
-      segmentArea (distinguishedCapSides K.val).2.corner
-        (distinguishedCapSides K.val).2.fanPoint ≤
-    ClassicalResults.area
-      ((capNiche K.val \ (distinguishedCapSides K.val).1.upperHalfPlane) \
-        (distinguishedCapSides K.val).2.upperHalfPlane) := by
-  obtain ⟨hW0, hW1, hZ0, hZ1⟩ := distinguishedCapSides_fanPoint_coordinates K
-  obtain ⟨hrIoo, hlIoo, hsum⟩ := paperGerverConstants_snd_mem_Ioo
-  set r : ℝ := paperGerverConstants.2.1 with hrdef
-  set l : ℝ := paperGerverConstants.2.2 with hldef
-  have hrl : r < l := paperGerverConstants_snd_fst_lt_snd_snd
-  have hcosr : 0 < Real.cos r :=
-    Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos, hrIoo.1], hrIoo.2⟩
-  have hsinr : 0 < Real.sin r :=
-    Real.sin_pos_of_pos_of_lt_pi hrIoo.1 (by linarith [Real.pi_pos, hrIoo.2])
-  -- the cone's slope `k = tan φ` and the horizontal intercepts `w`, `z` of its two lines
-  set kk : ℝ := Real.sin r / Real.cos r with hkkdef
-  have hkk0 : 0 < kk := div_pos hsinr hcosr
-  have hkcos : kk * Real.cos r = Real.sin r := by
-    rw [hkkdef]
-    field_simp
-  set xc : ℝ → Point := capInnerCorner K.val with hxcdef
-  set W : Point := (distinguishedCapSides K.val).1.fanPoint with hWdef
-  set Z : Point := (distinguishedCapSides K.val).2.fanPoint with hZdef
-  have hsr1 : supportValue (K.val.val : Set Point) (r : Real.Angle) - 1 = W 0 * Real.cos r := by
-    rw [hW0, div_mul_cancel₀ _ (ne_of_gt hcosr)]
-  have hsl1 : supportValue (K.val.val : Set Point) ((l + Real.pi / 2 : ℝ) : Real.Angle) - 1 =
-      -(Z 0 * Real.cos r) := by
-    rw [hZ0, neg_mul, div_mul_cancel₀ _ (ne_of_gt hcosr), neg_neg]
-  have hzw : Z 0 < W 0 := distinguishedCapSides_fanPoint_fst_lt K
-  -- the arc runs through the closed cone from one boundary line to the other
-  obtain ⟨hXR, hXL, harcR, harcL⟩ := capInnerCorner_mem_cone K hkcos hsr1 hsl1
-  -- a base line `y = -hgt` strictly below the arc, and the two base corners on it
-  obtain ⟨hgt, hgt0, hgtlow⟩ := exists_lt_capInnerCorner_snd K hrl.le hrIoo.1.le hlIoo.2.le
-  have hkh : (0 : ℝ) ≤ kk * hgt := mul_nonneg hkk0.le hgt0.le
-  set Bp : Point := !₂[W 0 + kk * hgt, -hgt] with hBpdef
-  set Dp : Point := !₂[Z 0 - kk * hgt, -hgt] with hDpdef
-  have hBp0 : Bp 0 = W 0 + kk * hgt := rfl
-  have hBp1 : Bp 1 = -hgt := rfl
-  have hDp0 : Dp 0 = Z 0 - kk * hgt := rfl
-  have hDp1 : Dp 1 = -hgt := rfl
-  -- the three-piece roof `Dp → x(l) → arc → x(r) → Bp`
-  obtain ⟨γ, hγ0, hγ1, hγ2, hγmono⟩ :=
-    exists_strictMono_roof_of_strictAntiOn hrl (capMiddleBV K) xc Dp Bp (fun _ _ ↦ rfl)
-      (strictAntiOn_capInnerCorner_fst K hrIoo.1.le hlIoo.2.le)
-      (by
-        rw [hDp0]
-        have h : 0 < kk * (xc l 1 + hgt) :=
-          mul_pos hkk0 (by linarith only [hgtlow l ⟨hrl.le, le_rfl⟩])
-        linarith only [hXL, h])
-      (by
-        rw [hBp0]
-        have h : 0 < kk * (xc r 1 + hgt) :=
-          mul_pos hkk0 (by linarith only [hgtlow r ⟨le_rfl, hrl.le⟩])
-        linarith only [hXR, h])
-  -- the roof stays in the closed cone above the base line
-  have hγconeR : ∀ s : Set.Icc (0 : ℝ) 3, γ.val s 0 + kk * γ.val s 1 ≤ W 0 := fun s ↦ by
-    have h := le_of_threePieceRoof (α := 1) (β := kk) (cc := W 0) hrl xc Dp Bp γ hγ0 hγ1 hγ2
-      (by rw [hDp0, hDp1]; linarith only [hzw, hkh])
-      (by rw [hBp0, hBp1]; linarith only []) (fun t ht ↦ by linarith only [harcR t ht]) s
-    linarith only [h]
-  have hγconeL : ∀ s : Set.Icc (0 : ℝ) 3, Z 0 ≤ γ.val s 0 - kk * γ.val s 1 := fun s ↦ by
-    have h := le_of_threePieceRoof (α := -1) (β := kk) (cc := -Z 0) hrl xc Dp Bp γ hγ0 hγ1 hγ2
-      (by rw [hDp0, hDp1]; linarith only [])
-      (by rw [hBp0, hBp1]; linarith only [hzw, hkh])
-      (fun t ht ↦ by linarith only [harcL t ht]) s
-    linarith only [h]
-  have hγlow : ∀ s : Set.Icc (0 : ℝ) 3, -hgt ≤ γ.val s 1 := fun s ↦ by
-    have h := le_of_threePieceRoof (α := 0) (β := -1) (cc := hgt) hrl xc Dp Bp γ hγ0 hγ1 hγ2
-      (by rw [hDp1]; linarith only []) (by rw [hBp1]; linarith only [])
-      (fun t ht ↦ by linarith only [hgtlow t ht]) s
-    linarith only [h]
-  -- the closed region under the roof and the base trapezoid
-  set Pu : Set Point :=
-    {p : Point | ∃ s : Set.Icc (0 : ℝ) 3, p 0 = γ.val s 0 ∧ -hgt ≤ p 1 ∧ p 1 ≤ γ.val s 1}
-    with hPudef
-  set Rg : Set Point :=
-    {p : Point | p 1 ∈ Set.Icc (-hgt) 0 ∧ p 0 ∈ Set.Icc (Z 0 + kk * p 1) (W 0 - kk * p 1)}
-    with hRgdef
-  have hRgarea : MeasureTheory.volume Rg =
-      ENNReal.ofReal (hgt * (W 0 - Z 0) + kk * hgt ^ 2) :=
-    volume_slantedTrapezoid hkk0.le hzw.le hgt0.le
-  have hRgreal : ClassicalResults.area Rg = hgt * (W 0 - Z 0) + kk * hgt ^ 2 := by
-    rw [ClassicalResults.area, hRgarea, ENNReal.toReal_ofReal]
-    positivity
-  -- the four-piece signed area of the loop bounding the region
-  have hPuarea : ClassicalResults.area Pu =
-      segmentArea Bp (xc r) + curveAreaFunctional (capMiddleBV K) +
-        segmentArea (xc l) Dp + segmentArea Dp Bp :=
-    area_region_under_strictMono_roof hrl (capMiddleBV K) xc Dp Bp γ (fun _ _ ↦ rfl) hDp1 hBp1
-      hγ0 hγ1 hγ2 hγmono hγlow
-  -- the strict region above the trapezoid lies in the niche outside both half-planes
-  have hincl := region_under_roof_diff_subset K hkk0 hkcos hsr1 hsl1 Dp Bp γ hDp1 hBp1
-    hγ0 hγ1 hγ2 hγconeR hγconeL
-    (by
-      rw [hDp0, hDp1]
-      linear_combination Real.cos r * hXL + (xc l 1 + hgt) * hkcos)
-    (by
-      rw [hBp0, hBp1]
-      linear_combination (-Real.cos r) * hXR + (xc r 1 + hgt) * hkcos)
-  -- comparing the three areas
-  have hTgtfin : MeasureTheory.volume
-      ((capNiche K.val \ (distinguishedCapSides K.val).1.upperHalfPlane) \
-        (distinguishedCapSides K.val).2.upperHalfPlane) ≠ ⊤ :=
-    ne_top_of_le_ne_top (niche_uniform_bounds.1 _ K.val).2.2.1.ne
-      (MeasureTheory.measure_mono (Set.sdiff_subset.trans Set.sdiff_subset))
-  have hbase : ∀ p : Point, (∃ s : Set.Icc (0 : ℝ) 3, p 0 = γ.val s 0) → p 1 = -hgt → p ∈ Rg := by
-    rintro p ⟨s, hs0⟩ hp1
-    have h1 : γ.val ⟨0, le_rfl, by norm_num⟩ 0 ≤ γ.val s 0 :=
-      hγmono.monotone (show (⟨0, le_rfl, by norm_num⟩ : Set.Icc (0 : ℝ) 3) ≤ s from s.property.1)
-    have h2 : γ.val s 0 ≤ γ.val ⟨3, by norm_num, le_rfl⟩ 0 :=
-      hγmono.monotone (show s ≤ (⟨3, by norm_num, le_rfl⟩ : Set.Icc (0 : ℝ) 3) from s.property.2)
-    rw [show γ.val ⟨0, le_rfl, by norm_num⟩ = Dp from by rw [hγ0 _ (by norm_num)]; simp] at h1
-    rw [show γ.val ⟨3, by norm_num, le_rfl⟩ = Bp from by rw [hγ2 _ (by norm_num)]; norm_num] at h2
-    rw [hDp0] at h1
-    rw [hBp0] at h2
-    refine ⟨⟨le_of_eq hp1.symm, by rw [hp1]; linarith only [hgt0]⟩, ?_⟩
-    rw [hp1, hs0]
-    exact ⟨by linarith only [h1], by linarith only [h2]⟩
-  have hreal := area_region_under_roof_le γ hγmono Rg _
-    (by rw [hRgarea]; exact ENNReal.ofReal_ne_top) hTgtfin hbase hincl
-  -- the signed-area cancellation along the base line
-  have harith : segmentArea W (xc r) + curveAreaFunctional (capMiddleBV K) +
-      segmentArea (xc l) Z = ClassicalResults.area Pu - ClassicalResults.area Rg := by
-    rw [hPuarea, hRgreal]
-    simp only [segmentArea, planeCrossProduct, hBp0, hBp1, hDp0, hDp1, hW1, hZ1]
-    linear_combination (-(hgt / 2)) * hXR + (hgt / 2) * hXL
-  rw [show (distinguishedCapSides K.val).1.corner = xc r from rfl,
-    show (distinguishedCapSides K.val).2.corner = xc l from rfl]
-  linarith only [hreal, harith]
-
-end MovingSofa
-
-end
-
-end
-
-end
-
-end
-
-end
-
-end
+private theorem _root_.MovingSofa.distinguishedCapSides_fanPoint_fst_lt._simp_1_7.{u_1} :
+    type_of% (@_root_.MovingSofa.distinguishedCapSides_fanPoint_fst_lt._simp_1_7.{u_1}) :=
+  @_root_.MovingSofa.distinguishedCapSides_fanPoint_fst_lt._simp_1_7.{u_1}
 
 section
 
@@ -1603,32 +1100,27 @@ private theorem continuous_capBoundaryHeight {Θ : AngleSet} (K : PolygonCapSpac
 private theorem capBoundaryHeight_eq_affineValue {Θ : AngleSet}
     (K : PolygonCapSpace Θ) (x : ℝ) :
     ∃ c ∈ capAffinePieces K, capBoundaryHeight K x = affineValue c x := by
-  obtain hzero | hrest := max_choice 0
-    (max (affineValue (fanAffine Θ.angle) x)
-      (Θ.directions.sup' Θ.nonempty fun t ↦
-        min (affineValue (capBAffine K t) x) (affineValue (capDAffine K t) x)))
-  · refine ⟨(0, 0), by simp [capAffinePieces], ?_⟩
-    simpa [capBoundaryHeight, affineValue] using hzero
-  · obtain hfan | hsup := max_choice (affineValue (fanAffine Θ.angle) x)
-      (Θ.directions.sup' Θ.nonempty fun t ↦
-        min (affineValue (capBAffine K t) x) (affineValue (capDAffine K t) x))
-    · refine ⟨fanAffine Θ.angle, by simp [capAffinePieces], ?_⟩
-      rw [capBoundaryHeight, hrest, hfan]
-    · obtain ⟨t, ht, htEq⟩ := Finset.exists_mem_eq_sup' Θ.nonempty
-        (fun t ↦ min (affineValue (capBAffine K t) x)
-          (affineValue (capDAffine K t) x))
-      obtain hB | hD := min_choice (affineValue (capBAffine K t) x)
+  let height := fun t ↦ min (affineValue (capBAffine K t) x) (affineValue (capDAffine K t) x)
+  let wall := Θ.directions.sup' Θ.nonempty height
+  let fan := affineValue (fanAffine Θ.angle) x
+  rw [capBoundaryHeight]
+  change ∃ c ∈ capAffinePieces K, max 0 (max fan wall) = affineValue c x
+  obtain zeroHeight | otherHeight := max_choice 0 (max fan wall)
+  · refine ⟨(0, 0), ?_, zeroHeight.trans ?_⟩
+    · exact Finset.mem_union_left _ (Finset.mem_insert_self _ _)
+    · simp only [affineValue, zero_mul, add_zero]
+  · obtain fanHeight | wallHeight := max_choice fan wall
+    · exact ⟨fanAffine Θ.angle, Finset.mem_union_left _
+        (Finset.mem_insert_of_mem (Finset.mem_singleton_self _)), otherHeight.trans fanHeight⟩
+    · obtain ⟨t, member, value⟩ := Finset.exists_mem_eq_sup' Θ.nonempty height
+      have heightAtDirection := (otherHeight.trans wallHeight).trans value
+      obtain bHeight | dHeight := min_choice (affineValue (capBAffine K t) x)
         (affineValue (capDAffine K t) x)
-      · refine ⟨capBAffine K t, ?_, ?_⟩
-        · apply Finset.mem_union.mpr
-          right
-          exact Finset.mem_biUnion.mpr ⟨t, ht, by simp⟩
-        · rw [capBoundaryHeight, hrest, hsup, htEq, hB]
-      · refine ⟨capDAffine K t, ?_, ?_⟩
-        · apply Finset.mem_union.mpr
-          right
-          exact Finset.mem_biUnion.mpr ⟨t, ht, by simp⟩
-        · rw [capBoundaryHeight, hrest, hsup, htEq, hD]
+      · exact ⟨capBAffine K t, Finset.mem_union_right _ (Finset.mem_biUnion.mpr
+          ⟨t, member, Finset.mem_insert_self _ _⟩), heightAtDirection.trans bHeight⟩
+      · exact ⟨capDAffine K t, Finset.mem_union_right _ (Finset.mem_biUnion.mpr
+          ⟨t, member, Finset.mem_insert_of_mem (Finset.mem_singleton_self _)⟩),
+          heightAtDirection.trans dHeight⟩
 
 private theorem capAffinePieces_has_normal {Θ : AngleSet} (K : PolygonCapSpace Θ)
     {c : ℝ × ℝ} (hc : c ∈ capAffinePieces K) :
@@ -1894,6 +1386,10 @@ theorem capVertices_angle_fst_eq {Θ : AngleSet} (K : PolygonCapSpace Θ) :
   rw [hCzero]
   simpa using neg_nonpos.mpr hqu
 
+private theorem inner_normalVector_pi (p : Point) :
+    inner ℝ p (normalVector (Real.pi : Real.Angle)) = -p 0 := by
+  simp [normalVector, frame, PiLp.inner_apply]
+
 /-- The terminal cap contacts occur in strictly increasing horizontal order. -/
 theorem polygonCap_left_x_lt_right_x {Θ : AngleSet} (K : PolygonCapSpace Θ) :
     ((capVertices K.val Θ.angle).2.1) 0 < ((capVertices K.val 0).1.2) 0 := by
@@ -1907,10 +1403,10 @@ theorem polygonCap_left_x_lt_right_x {Θ : AngleSet} (K : PolygonCapSpace Θ) :
       supportValue K.val.val (0 : Real.Angle) at hA
     calc
       q 0 = inner ℝ q (normalVector (0 : Real.Angle)) := by
-        simp [normalVector, frame, PiLp.inner_apply]
+        simpa only [Real.Angle.coe_zero] using (inner_normalVector_zero q).symm
       _ ≤ supportValue K.val.val (0 : Real.Angle) := hq'
       _ = inner ℝ A (normalVector (0 : Real.Angle)) := hA.symm
-      _ = A 0 := by simp [normalVector, frame, PiLp.inner_apply]
+      _ = A 0 := by simpa only [Real.Angle.coe_zero] using inner_normalVector_zero A
   by_cases hω : Θ.angle = Real.pi / 2
   · have hC_le_q : ∀ q ∈ (K.val.val : Set Point), C 0 ≤ q 0 := by
       intro q hq
@@ -1925,12 +1421,9 @@ theorem polygonCap_left_x_lt_right_x {Θ : AngleSet} (K : PolygonCapSpace Θ) :
         congr 1
         rw [hω]
         ring
-      rw [hang] at hC
-      have hqcoord : -q 0 ≤ supportValue K.val.val (Real.pi : Real.Angle) := by
-        simpa [normalVector, frame, PiLp.inner_apply] using hq'
-      have hCcoord : -C 0 = supportValue K.val.val (Real.pi : Real.Angle) := by
-        simpa [normalVector, frame, PiLp.inner_apply] using hC
-      linarith
+      rw [hang, inner_normalVector_pi] at hC
+      rw [inner_normalVector_pi] at hq'
+      exact neg_le_neg_iff.mp (hq'.trans_eq hC.symm)
     by_contra hnot
     have hAC : A 0 = C 0 := by
       apply le_antisymm (le_of_not_gt hnot)
@@ -1944,10 +1437,10 @@ theorem polygonCap_left_x_lt_right_x {Θ : AngleSet} (K : PolygonCapSpace Θ) :
       ((3 * Real.pi / 2 : ℝ) : Real.Angle)
     have huy : u 1 = 1 := by
       rw [K.val.property.2.2.2.1] at hu
-      simpa [normalVector, frame, PiLp.inner_apply] using hu
+      simpa only [inner_normalVector_pi_div_two] using hu
     have hly : l 1 = 0 := by
       rw [K.val.property.2.2.2.2.2.1, inner_normalVector_three_pi_div_two] at hl
-      linarith
+      exact neg_eq_zero.mp hl
     let m : Point := (2 : ℝ)⁻¹ • (u + l)
     let N : Set Real.Angle :=
       ((fun t : ℝ ↦ (t : Real.Angle)) '' angleDomain Θ) ∪ capLowerNormals Θ.angle
@@ -2016,7 +1509,7 @@ theorem polygonCap_left_x_lt_right_x {Θ : AngleSet} (K : PolygonCapSpace Θ) :
       have hn : ‖normalVector (0 : Real.Angle)‖ = 1 := by
         simpa only [Real.Angle.coe_zero] using norm_normalVector_real 0
       rw [hn, mul_one]
-      linarith
+      exact half_lt_self hε
     have hqU : q ∈ U := hball hqm
     have hqK : q ∈ (K.val.val : Set Point) := by
       rw [K.property.eq_iInter_supportValue]
@@ -2040,7 +1533,7 @@ theorem polygonCap_left_x_lt_right_x {Θ : AngleSet} (K : PolygonCapSpace Θ) :
         have hpy' := inner_le_supportValue K.val.val hpK
           ((Real.pi / 2 : ℝ) : Real.Angle)
         rw [K.val.property.2.2.2.1] at hpy'
-        simpa [normalVector, frame, PiLp.inner_apply] using hpy'
+        simpa only [inner_normalVector_pi_div_two] using hpy'
       rw [K.val.property.2.2.1] at hp
       have hcos : 0 < Real.cos Θ.angle := Real.cos_pos_of_mem_Ioo
         ⟨by linarith [Θ.angle_pos, Real.pi_pos], hωlt⟩
@@ -2055,7 +1548,7 @@ theorem polygonCap_left_x_lt_right_x {Θ : AngleSet} (K : PolygonCapSpace Θ) :
         nlinarith only [hsin_lt, hp, hmul, hcos]
       exact hpx.trans_le (by
         have := inner_le_supportValue K.val.val hpK (0 : Real.Angle)
-        simpa [normalVector, frame, PiLp.inner_apply] using this)
+        simpa only [← Real.Angle.coe_zero, inner_normalVector_zero] using this)
     have hL0 : 0 ≤ supportValue K.val.val
         ((Θ.angle + Real.pi / 2 : ℝ) : Real.Angle) :=
       supportValue_nonneg_of_mem_capUpperAngles K.val hωlt
@@ -4562,664 +4055,6 @@ Authors: Dean Cureton, The Moving Sofa contributors
 
 noncomputable section
 
-
-section
-
-/-
-Copyright (c) 2026 Dean Cureton. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Dean Cureton
--/
-/-!
-# Gerver / Cap Identification
--/
-
-@[expose] public section
-
-noncomputable section
-
-namespace MovingSofa
-
-private theorem gerver_cap_fiber_has_sofa_point
-    (hKcomp : IsCompact gerverOuterCap) :
-    ∀ q ∈ gerverOuterCap,
-     ∃ p ∈ gerverLiteralSofa, p 0 = q 0 ∧ q 1 ≤ p 1 := by
-  intro q hq
-  have hFcomp : IsCompact (gerverOuterCap ∩ {z : Point |
-      inner ℝ z (normalVector ((0 : ℝ) : Real.Angle)) =
-        inner ℝ q (normalVector ((0 : ℝ) : Real.Angle))}) :=
-    hKcomp.inter_right (isClosed_eq (continuous_id.inner continuous_const) continuous_const)
-  obtain ⟨p, hpF, hpmax⟩ := hFcomp.exists_isMaxOn ⟨q, hq, rfl⟩
-    (f := fun z : Point => inner ℝ z (normalVector ((Real.pi / 2 : ℝ) : Real.Angle)))
-    (continuous_id.inner continuous_const).continuousOn
-  have hpx : p 0 = q 0 := by
-    have h : inner ℝ p (normalVector ((0 : ℝ) : Real.Angle)) =
-      inner ℝ q (normalVector ((0 : ℝ) : Real.Angle)) := hpF.2
-    rwa [inner_normalVector_zero, inner_normalVector_zero] at h
-  have hpy : q 1 ≤ p 1 := by
-    have h : inner ℝ q (normalVector ((Real.pi / 2 : ℝ) : Real.Angle)) ≤
-      inner ℝ p (normalVector ((Real.pi / 2 : ℝ) : Real.Angle)) := hpmax ⟨hq, rfl⟩
-    rwa [inner_normalVector_pi_div_two, inner_normalVector_pi_div_two] at h
-  have hnofill : ∀ (f : ℝ → Point) (I : Set ℝ), (∀ t ∈ I, f t ∈ gerverOuterCap) →
-      p ∉ strictVerticalFill f I := by
-    rintro f I hf ⟨t, ht, h0, -, h2⟩
-    have hmem : f t ∈ gerverOuterCap ∩ {z : Point |
-        inner ℝ z (normalVector ((0 : ℝ) : Real.Angle)) =
-          inner ℝ q (normalVector ((0 : ℝ) : Real.Angle))} := by
-      refine ⟨hf t ht, ?_⟩
-      change inner ℝ (f t) (normalVector ((0 : ℝ) : Real.Angle)) =
-        inner ℝ q (normalVector ((0 : ℝ) : Real.Angle))
-      rw [inner_normalVector_zero, inner_normalVector_zero, ← h0, hpx]
-    have hle : inner ℝ (f t) (normalVector ((Real.pi / 2 : ℝ) : Real.Angle)) ≤
-      inner ℝ p (normalVector ((Real.pi / 2 : ℝ) : Real.Angle)) := hpmax hmem
-    rw [inner_normalVector_pi_div_two, inner_normalVector_pi_div_two] at hle
-    linarith
-  obtain ⟨hroofD, hroofx, hroofB⟩ := gerver_niche_roof_membership
-  refine ⟨p, ⟨hpF.1, ?_⟩, hpx, hpy⟩
-  rw [gerver_niche_vertical_fills]
-  rintro ((h | h) | h)
-  · exact hnofill _ _ hroofD h
-  · exact hnofill _ _ hroofx h
-  · exact hnofill _ _ hroofB h
-
-private theorem gerver_cap_contact_faces (Kb : ConvexBody Point)
-    (hKset : (Kb : Set Point) = gerverOuterCap)
-    (hKcap : IsCap (Real.pi / 2) Kb)
-    (hC1 : ContDiff ℝ 1 (GerverSofa.Romik.path GerverSofa.PartB.params))
-    (hAn : ∀ t : ℝ, inner ℝ (paperGerverContacts t 0) (normalVector (t : Real.Angle)) =
-     inner ℝ (paperGerverPath t) (normalVector (t : Real.Angle)) + 1)
-    (hAt : ∀ t : ℝ, inner ℝ (paperGerverContacts t 0) (tangentVector (t : Real.Angle)) =
-     inner ℝ (paperGerverPath t) (tangentVector (t : Real.Angle)) +
-       (paperGerverVelocityComponents t).1)
-    (hCn : ∀ t : ℝ, inner ℝ (paperGerverContacts t 2) (normalVector (t : Real.Angle)) =
-     inner ℝ (paperGerverPath t) (normalVector (t : Real.Angle)) -
-       (paperGerverVelocityComponents t).2)
-    (hCt : ∀ t : ℝ, inner ℝ (paperGerverContacts t 2) (tangentVector (t : Real.Angle)) =
-     inner ℝ (paperGerverPath t) (tangentVector (t : Real.Angle)) + 1)
-    (hsupK : ∀ t ∈ Set.Icc (0 : ℝ) (Real.pi / 2),
-     supportValue gerverOuterCap (t : Real.Angle) =
-       inner ℝ (paperGerverPath t) (normalVector (t : Real.Angle)) + 1 ∧
-     supportValue gerverOuterCap ((Real.pi / 2 + t : ℝ) : Real.Angle) =
-       inner ℝ (paperGerverPath t) (tangentVector (t : Real.Angle)) + 1)
-    (hTpos : (0 : ℝ) < Real.pi / 2) :
-    ∃ K : CapSpace (Real.pi / 2), (K.val : Set Point) = gerverOuterCap ∧
-     (∀ t ∈ Set.Ioo (0 : ℝ) (Real.pi / 2),
-       exposedEdge K.val (t : Real.Angle) = {paperGerverContacts t 0} ∧
-       exposedEdge K.val ((t + Real.pi / 2 : ℝ) : Real.Angle) = {paperGerverContacts t 2}) ∧
-     paperGerverContacts 0 0 = (edgeVertices K.val (0 : Real.Angle)).1 ∧
-     paperGerverContacts (Real.pi / 2) 0 =
-       (edgeVertices K.val ((Real.pi / 2 : ℝ) : Real.Angle)).2 ∧
-     paperGerverContacts 0 2 = (edgeVertices K.val ((Real.pi / 2 : ℝ) : Real.Angle)).1 ∧
-     paperGerverContacts (Real.pi / 2) 2 = (edgeVertices K.val (Real.pi : Real.Angle)).2 := by
-  -- a plane point is determined by its two frame coordinates
-  have hpteq : ∀ (a : Real.Angle) (p q : Point),
-      inner ℝ p (normalVector a) = inner ℝ q (normalVector a) →
-      inner ℝ p (tangentVector a) = inner ℝ q (tangentVector a) → p = q := by
-    intro a p q h1 h2
-    rw [← inner_normalVector_smul_add_inner_tangentVector_smul p a,
-      ← inner_normalVector_smul_add_inner_tangentVector_smul q a, h1, h2]
-  have hdx : ∀ t : ℝ, HasDerivAt paperGerverPath (deriv paperGerverPath t) t := fun t => by
-    rw [deriv_paperGerverPath hC1 t]
-    exact hasDerivAt_paperGerverPath hC1 t
-  -- exposed faces of the certified body, read in the cap's own description
-  have hexp : ∀ (a : Real.Angle) (z : Point), z ∈ exposedEdge Kb a ↔
-      (z ∈ gerverOuterCap ∧
-        inner ℝ z (normalVector a) = supportValue gerverOuterCap a) := by
-    intro a z
-    constructor
-    · intro h
-      refine ⟨hKset ▸ h.1, ?_⟩
-      have h2 : inner ℝ z (normalVector a) = supportValue (Kb : Set Point) a := h.2
-      rwa [hKset] at h2
-    · intro h
-      refine ⟨hKset ▸ h.1, ?_⟩
-      change inner ℝ z (normalVector a) = supportValue (Kb : Set Point) a
-      rw [hKset]
-      exact h.2
-  have hsingleV : ∀ (a : Real.Angle) (p : Point), exposedEdge Kb a = {p} →
-      (edgeVertices Kb a).1 = p ∧ (edgeVertices Kb a).2 = p := fun a p h =>
-    ⟨Set.mem_singleton_iff.1 (h ▸ edgeVertices_fst_mem Kb a),
-      Set.mem_singleton_iff.1 (h ▸ edgeVertices_snd_mem Kb a)⟩
-  -- interior uniqueness in the normal family
-  have hnormaledge : ∀ t ∈ Set.Ioo (0 : ℝ) (Real.pi / 2), ∀ z ∈ gerverOuterCap,
-      inner ℝ z (normalVector (t : Real.Angle)) =
-        inner ℝ (paperGerverPath t) (normalVector (t : Real.Angle)) + 1 →
-      z = paperGerverContacts t 0 := by
-    intro t ht z hz heq
-    have hgd : HasDerivAt (fun s : ℝ =>
-        (inner ℝ (paperGerverPath s) (normalVector (s : Real.Angle)) + 1) -
-          inner ℝ z (normalVector (s : Real.Angle)))
-        ((inner ℝ (paperGerverPath t) (tangentVector (t : Real.Angle)) +
-          (paperGerverVelocityComponents t).1) -
-          inner ℝ z (tangentVector (t : Real.Angle))) t :=
-      (((hdx t).inner ℝ (hasDerivAt_normalVector t)).add_const 1).sub
-        (hasDerivAt_inner_normalVector z t)
-    have hgmin : IsLocalMin (fun s : ℝ =>
-        (inner ℝ (paperGerverPath s) (normalVector (s : Real.Angle)) + 1) -
-          inner ℝ z (normalVector (s : Real.Angle))) t := by
-      refine IsMinOn.isLocalMin ?_ (Icc_mem_nhds ht.1 ht.2)
-      intro s hs
-      have h := (hz.2 s hs).1
-      change (inner ℝ (paperGerverPath t) (normalVector (t : Real.Angle)) + 1) -
-          inner ℝ z (normalVector (t : Real.Angle)) ≤
-        (inner ℝ (paperGerverPath s) (normalVector (s : Real.Angle)) + 1) -
-          inner ℝ z (normalVector (s : Real.Angle))
-      linarith only [heq, h]
-    have hzero := hgmin.hasDerivAt_eq_zero hgd
-    refine hpteq (t : Real.Angle) z (paperGerverContacts t 0) ?_ ?_
-    · rw [hAn t]; exact heq
-    · rw [hAt t]; linarith
-  -- interior uniqueness in the tangent family
-  have htangentedge : ∀ t ∈ Set.Ioo (0 : ℝ) (Real.pi / 2), ∀ z ∈ gerverOuterCap,
-      inner ℝ z (tangentVector (t : Real.Angle)) =
-        inner ℝ (paperGerverPath t) (tangentVector (t : Real.Angle)) + 1 →
-      z = paperGerverContacts t 2 := by
-    intro t ht z hz heq
-    have hzt : HasDerivAt (fun s : ℝ => inner ℝ z (tangentVector (s : Real.Angle)))
-        (-inner ℝ z (normalVector (t : Real.Angle))) t := by
-      simpa using (hasDerivAt_const t z).inner ℝ (hasDerivAt_tangentVector t)
-    have hgd : HasDerivAt (fun s : ℝ =>
-        (inner ℝ (paperGerverPath s) (tangentVector (s : Real.Angle)) + 1) -
-          inner ℝ z (tangentVector (s : Real.Angle)))
-        ((inner ℝ (paperGerverPath t) (-normalVector (t : Real.Angle)) +
-          (paperGerverVelocityComponents t).2) -
-          -inner ℝ z (normalVector (t : Real.Angle))) t :=
-      (((hdx t).inner ℝ (hasDerivAt_tangentVector t)).add_const 1).sub hzt
-    have hgmin : IsLocalMin (fun s : ℝ =>
-        (inner ℝ (paperGerverPath s) (tangentVector (s : Real.Angle)) + 1) -
-          inner ℝ z (tangentVector (s : Real.Angle))) t := by
-      refine IsMinOn.isLocalMin ?_ (Icc_mem_nhds ht.1 ht.2)
-      intro s hs
-      have h := (hz.2 s hs).2
-      change (inner ℝ (paperGerverPath t) (tangentVector (t : Real.Angle)) + 1) -
-          inner ℝ z (tangentVector (t : Real.Angle)) ≤
-        (inner ℝ (paperGerverPath s) (tangentVector (s : Real.Angle)) + 1) -
-          inner ℝ z (tangentVector (s : Real.Angle))
-      linarith
-    have hzero := hgmin.hasDerivAt_eq_zero hgd
-    rw [inner_neg_right] at hzero
-    refine hpteq (t : Real.Angle) z (paperGerverContacts t 2) ?_ ?_
-    · rw [hCn t]; linarith only [hzero]
-    · rw [hCt t]; exact heq
-  -- the interior exposed faces are the two contact singletons
-  have hedgeA : ∀ t ∈ Set.Ioo (0 : ℝ) (Real.pi / 2),
-      exposedEdge Kb (t : Real.Angle) = {paperGerverContacts t 0} := by
-    intro t ht
-    have htI : t ∈ Set.Icc (0 : ℝ) (Real.pi / 2) := Set.Ioo_subset_Icc_self ht
-    refine Set.eq_singleton_iff_unique_mem.2
-      ⟨(hexp _ _).2 ⟨gerver_outer_contact_A t htI, ?_⟩, fun z hz => ?_⟩
-    · rw [hAn t, (hsupK t htI).1]
-    · rw [hexp] at hz
-      exact hnormaledge t ht z hz.1 (by rw [hz.2, (hsupK t htI).1])
-  have hedgeC : ∀ t ∈ Set.Ioo (0 : ℝ) (Real.pi / 2),
-      exposedEdge Kb ((t + Real.pi / 2 : ℝ) : Real.Angle) = {paperGerverContacts t 2} := by
-    intro t ht
-    have htI : t ∈ Set.Icc (0 : ℝ) (Real.pi / 2) := Set.Ioo_subset_Icc_self ht
-    have hang : ((t + Real.pi / 2 : ℝ) : Real.Angle) =
-        ((Real.pi / 2 + t : ℝ) : Real.Angle) := by rw [add_comm]
-    have hsv : supportValue gerverOuterCap ((t + Real.pi / 2 : ℝ) : Real.Angle) =
-        inner ℝ (paperGerverPath t) (tangentVector (t : Real.Angle)) + 1 := by
-      rw [hang]; exact (hsupK t htI).2
-    refine Set.eq_singleton_iff_unique_mem.2
-      ⟨(hexp _ _).2 ⟨gerver_outer_contact_C t htI, ?_⟩, fun z hz => ?_⟩
-    · rw [normalVector_add_pi_div_two_real, hCt t, hsv]
-    · rw [hexp] at hz
-      refine htangentedge t ht z hz.1 ?_
-      have h := hz.2
-      rwa [normalVector_add_pi_div_two_real, hsv] at h
-  -- the four contact curves are continuous
-  have hcontacts : Continuous paperGerverContacts := paperGerverContactData_properties.2.1
-  have hcontA : Continuous fun s : ℝ => paperGerverContacts s 0 :=
-    (continuous_apply 0).comp hcontacts
-  have hcontC : Continuous fun s : ℝ => paperGerverContacts s 2 :=
-    (continuous_apply 2).comp hcontacts
-  -- vertex limits at the four endpoints
-  have hpi : (0 : ℝ) < Real.pi := Real.pi_pos
-  have heventA : ∀ᶠ s : ℝ in nhdsWithin 0 (Set.Ioi 0),
-      paperGerverContacts s 0 = (edgeVertices Kb (s : Real.Angle)).1 := by
-    filter_upwards [Ioo_mem_nhdsGT hTpos] with s hs
-    exact ((hsingleV _ _ (hedgeA s hs)).1).symm
-  have heventA' : ∀ᶠ s : ℝ in nhdsWithin (Real.pi / 2) (Set.Iio (Real.pi / 2)),
-      paperGerverContacts s 0 = (edgeVertices Kb (s : Real.Angle)).1 := by
-    filter_upwards [Ioo_mem_nhdsLT hTpos] with s hs
-    exact ((hsingleV _ _ (hedgeA s hs)).1).symm
-  have hCshift : ∀ s : ℝ, s ∈ Set.Ioo (Real.pi / 2) Real.pi →
-      paperGerverContacts (s - Real.pi / 2) 2 = (edgeVertices Kb (s : Real.Angle)).1 := by
-    intro s hs
-    have hs' : s - Real.pi / 2 ∈ Set.Ioo (0 : ℝ) (Real.pi / 2) :=
-      ⟨by linarith [hs.1], by linarith [hs.2]⟩
-    have hang : ((s : ℝ) : Real.Angle) =
-        ((s - Real.pi / 2 + Real.pi / 2 : ℝ) : Real.Angle) := by rw [sub_add_cancel]
-    rw [hang]
-    exact ((hsingleV _ _ (hedgeC (s - Real.pi / 2) hs')).1).symm
-  have heventC : ∀ᶠ s : ℝ in nhdsWithin (Real.pi / 2) (Set.Ioi (Real.pi / 2)),
-      paperGerverContacts (s - Real.pi / 2) 2 = (edgeVertices Kb (s : Real.Angle)).1 := by
-    filter_upwards [Ioo_mem_nhdsGT (show Real.pi / 2 < Real.pi by linarith)] with s hs
-    exact hCshift s hs
-  have heventC' : ∀ᶠ s : ℝ in nhdsWithin Real.pi (Set.Iio Real.pi),
-      paperGerverContacts (s - Real.pi / 2) 2 = (edgeVertices Kb (s : Real.Angle)).1 := by
-    filter_upwards [Ioo_mem_nhdsLT (show Real.pi / 2 < Real.pi by linarith)] with s hs
-    exact hCshift s hs
-  have hcontCshift : Continuous fun s : ℝ => paperGerverContacts (s - Real.pi / 2) 2 :=
-    hcontC.comp (continuous_id.sub continuous_const)
-  refine ⟨⟨Kb, hKcap⟩, hKset, fun t ht => ⟨hedgeA t ht, hedgeC t ht⟩, ?_, ?_, ?_, ?_⟩
-  · rw [← Real.Angle.coe_zero]
-    refine tendsto_nhds_unique ?_ (contact_oneSided_limits Kb 0).1
-    exact Filter.Tendsto.congr' heventA ((hcontA.tendsto 0).mono_left nhdsWithin_le_nhds)
-  · refine tendsto_nhds_unique ?_ (contact_oneSided_limits Kb (Real.pi / 2)).2.2.2.1
-    exact Filter.Tendsto.congr' heventA'
-      ((hcontA.tendsto (Real.pi / 2)).mono_left nhdsWithin_le_nhds)
-  · refine tendsto_nhds_unique ?_ (contact_oneSided_limits Kb (Real.pi / 2)).1
-    have h : Filter.Tendsto (fun s : ℝ => paperGerverContacts (s - Real.pi / 2) 2)
-        (nhdsWithin (Real.pi / 2) (Set.Ioi (Real.pi / 2)))
-        (nhds (paperGerverContacts 0 2)) := by
-      have := (hcontCshift.tendsto (Real.pi / 2)).mono_left
-        (nhdsWithin_le_nhds (s := Set.Ioi (Real.pi / 2)))
-      rwa [sub_self] at this
-    exact Filter.Tendsto.congr' heventC h
-  · refine tendsto_nhds_unique ?_ (contact_oneSided_limits Kb Real.pi).2.2.2.1
-    have h : Filter.Tendsto (fun s : ℝ => paperGerverContacts (s - Real.pi / 2) 2)
-        (nhdsWithin Real.pi (Set.Iio Real.pi))
-        (nhds (paperGerverContacts (Real.pi / 2) 2)) := by
-      have := (hcontCshift.tendsto Real.pi).mono_left
-        (nhdsWithin_le_nhds (s := Set.Iio Real.pi))
-      rwa [show Real.pi - Real.pi / 2 = Real.pi / 2 by ring] at this
-    exact Filter.Tendsto.congr' heventC' h
-
-private theorem gerver_literal_standard_position
-    (hTpos : (0 : ℝ) < Real.pi / 2)
-    (hTmem : (Real.pi / 2) ∈ Set.Icc (0 : ℝ) (Real.pi / 2))
-    (hGcomp : IsCompact gerverLiteralSofa)
-    (hmotioncont : Continuous fun r : unitInterval =>
-     rotateTranslate ((-(r.val * (Real.pi / 2)) : ℝ) : Real.Angle)
-       (-paperGerverPath (r.val * (Real.pi / 2))))
-    (hpath0 : paperGerverPath 0 = 0)
-    (hpathTy : paperGerverPath (Real.pi / 2) 1 = 0)
-    (hcapx1 : ∀ q ∈ gerverOuterCap, q 0 ≤ 1)
-    (hcapy1 : ∀ q ∈ gerverOuterCap, q 1 ≤ 1)
-    (hsv1 : supportValue gerverLiteralSofa ((Real.pi / 2 : ℝ) : Real.Angle) = 1) :
-    IsStandardPosition gerverLiteralSofa (Real.pi / 2) := by
-  -- ### Frame readers for the clockwise motion
-  have hinnertan : ∀ (w : Point) (t : ℝ), inner ℝ w (tangentVector (t : Real.Angle)) =
-      -(w 0 * Real.sin t) + w 1 * Real.cos t := by
-    intro w t
-    simp [tangentVector, frame, PiLp.inner_apply, Fin.sum_univ_two]
-    ring
-  have hmapply : ∀ (t : ℝ) (v p : Point),
-      rotateTranslate ((-t : ℝ) : Real.Angle) (-v) p =
-        rotationMap ((-t : ℝ) : Real.Angle) (p - v) := by
-    intro t v p
-    change (EuclideanGeometry.o.rotation ((-t : ℝ) : Real.Angle)) (p + -v) =
-      (EuclideanGeometry.o.rotation ((-t : ℝ) : Real.Angle)) (p - v)
-    rw [← sub_eq_add_neg]
-  have hrotinv : ∀ (t : ℝ) (w : Point),
-      rotationMap ((-t : ℝ) : Real.Angle) (rotationMap ((t : ℝ) : Real.Angle) w) = w := by
-    intro t w
-    change (EuclideanGeometry.o.rotation ((-t : ℝ) : Real.Angle))
-      ((EuclideanGeometry.o.rotation ((t : ℝ) : Real.Angle)) w) = w
-    rw [Real.Angle.coe_neg, ← Orientation.rotation_symm]
-    exact (EuclideanGeometry.o.rotation ((t : ℝ) : Real.Angle)).symm_apply_apply w
-  have hcoord0 : ∀ (t : ℝ) (w : Point), rotationMap ((-t : ℝ) : Real.Angle) w 0 =
-      inner ℝ w (normalVector (t : Real.Angle)) := by
-    intro t w
-    rw [rotationMap_apply_zero, inner_normalVector_real, Real.Angle.cos_coe, Real.Angle.sin_coe,
-      Real.cos_neg, Real.sin_neg]
-    ring
-  have hcoord1 : ∀ (t : ℝ) (w : Point), rotationMap ((-t : ℝ) : Real.Angle) w 1 =
-      inner ℝ w (tangentVector (t : Real.Angle)) := by
-    intro t w
-    rw [rotationMap_apply_one, hinnertan, Real.Angle.cos_coe, Real.Angle.sin_coe,
-      Real.cos_neg, Real.sin_neg]
-    ring
-  refine ⟨hGcomp, ⟨fun r => rotateTranslate ((-(r.val * (Real.pi / 2)) : ℝ) : Real.Angle)
-      (-paperGerverPath (r.val * (Real.pi / 2))),
-    ⟨gerver_literal_connected, hGcomp.isClosed, ?_, ⟨0, ?_⟩, ?_, ?_, ?_, ?_⟩,
-    fun r => -(r.val * (Real.pi / 2)),
-    (continuous_subtype_val.mul continuous_const).neg,
-    by simp, by simp, ?_⟩,
-    hTpos, le_rfl, hsv1, hsv1⟩
-  · exact hmotioncont
-  · -- the motion starts at the identity
-    intro p
-    rw [hmapply]
-    simp only [Set.Icc.coe_zero, zero_mul, neg_zero, Real.Angle.coe_zero, hpath0,
-      sub_zero, add_zero]
-    change (EuclideanGeometry.o.rotation 0) p = p
-    simp
-  · -- each placement is a rotation followed by a translation
-    intro r
-    refine ⟨(((-(r.val * (Real.pi / 2))) : ℝ) : Real.Angle), fun p => ?_⟩
-    rw [hmapply, hmapply]
-    simp only [rotationMap, zero_sub, map_sub, map_neg]
-    abel
-  · -- the initial placement lands in the horizontal arm
-    rintro _ ⟨z, hz, rfl⟩
-    have heq : rotateTranslate
-        ((-((0 : unitInterval).val * (Real.pi / 2)) : ℝ) : Real.Angle)
-        (-paperGerverPath ((0 : unitInterval).val * (Real.pi / 2))) z = z := by
-      rw [hmapply]
-      simp only [Set.Icc.coe_zero, zero_mul, neg_zero, Real.Angle.coe_zero, hpath0,
-        sub_zero]
-      change (EuclideanGeometry.o.rotation 0) z = z
-      simp
-    rw [heq]
-    exact mem_horizontalHallway_of_coordinates z (hcapx1 z hz.1)
-      ⟨hz.1.1, hcapy1 z hz.1⟩
-  · -- every intermediate placement lands in the hallway
-    intro r
-    rintro _ ⟨z, hz, rfl⟩
-    have ht : r.val * (Real.pi / 2) ∈ Set.Icc (0 : ℝ) (Real.pi / 2) :=
-      ⟨mul_nonneg r.2.1 hTpos.le, by
-        nlinarith only [hTpos, r.2.2]⟩
-    have hzP : z ∈ paperGerverSofa := by rw [paperGerverSofa_eq_literal]; exact hz
-    obtain ⟨w, hw, hwz⟩ :=
-      Set.mem_iInter₂.1 hzP.2 (r.val * (Real.pi / 2)) ht
-    rw [hmapply]
-    have hzw : z - paperGerverPath (r.val * (Real.pi / 2)) =
-        rotationMap ((r.val * (Real.pi / 2) : ℝ) : Real.Angle) w := by
-      rw [← hwz]
-      change rotationMap ((r.val * (Real.pi / 2) : ℝ) : Real.Angle) w +
-          paperGerverPath (r.val * (Real.pi / 2)) -
-          paperGerverPath (r.val * (Real.pi / 2)) =
-        rotationMap ((r.val * (Real.pi / 2) : ℝ) : Real.Angle) w
-      abel
-    rw [hzw, hrotinv]
-    exact hw
-  · -- the final placement lands in the vertical arm
-    rintro _ ⟨z, hz, rfl⟩
-    have hTm' : (1 : unitInterval).val * (Real.pi / 2) = Real.pi / 2 := by
-      rw [Set.Icc.coe_one, one_mul]
-    rw [hmapply]
-    refine mem_verticalHallway_of_coordinates _ ⟨?_, ?_⟩ ?_
-    · rw [hcoord0, hTm', inner_sub_left, inner_normalVector_pi_div_two,
-        inner_normalVector_pi_div_two, hpathTy, sub_zero]
-      exact hz.1.1
-    · rw [hcoord0, hTm', inner_sub_left, inner_normalVector_pi_div_two,
-        inner_normalVector_pi_div_two, hpathTy, sub_zero]
-      exact hcapy1 z hz.1
-    · rw [hcoord1, hTm', inner_sub_left]
-      have h := (hz.1.2 (Real.pi / 2) hTmem).2
-      linarith only [h]
-  · -- the motion realizes the lifted clockwise angle
-    intro r p
-    rw [hmapply, hmapply]
-    simp only [rotationMap, zero_sub, map_sub, map_neg]
-    abel
-
-private theorem gerver_literal_cap_eq
-    (hsupG : ∀ t ∈ Set.Icc (0 : ℝ) (Real.pi / 2),
-      supportValue gerverLiteralSofa (t : Real.Angle) =
-        inner ℝ (paperGerverPath t) (normalVector (t : Real.Angle)) + 1 ∧
-      supportValue gerverLiteralSofa ((Real.pi / 2 + t : ℝ) : Real.Angle) =
-        inner ℝ (paperGerverPath t) (tangentVector (t : Real.Angle)) + 1)
-    (hcapy1 : ∀ q ∈ gerverOuterCap, q 1 ≤ 1) :
-    capOfSofa gerverLiteralSofa (Real.pi / 2) = gerverOuterCap := by
-  have hangsum : ∀ t : ℝ, (t : Real.Angle) + ((Real.pi / 2 : ℝ) : Real.Angle) =
-      ((Real.pi / 2 + t : ℝ) : Real.Angle) := fun t => by
-    rw [← Real.Angle.coe_add, add_comm]
-  have houter : ∀ t : ℝ,
-      (rotatingHallwayParts gerverLiteralSofa (t : Real.Angle)).outerQuadrant =
-        normalHalfPlane (t : Real.Angle)
-            (supportValue gerverLiteralSofa (t : Real.Angle)) false false ∩
-          normalHalfPlane ((t : Real.Angle) + ((Real.pi / 2 : ℝ) : Real.Angle))
-            (supportValue gerverLiteralSofa
-              ((t : Real.Angle) + ((Real.pi / 2 : ℝ) : Real.Angle))) false false :=
-    fun t => (rotatingHallwayParts_formulas gerverLiteralSofa
-      (t : Real.Angle)).2.2.2.2.2.2.2.1
-  ext z
-  constructor
-  · rintro ⟨hstrip, hint⟩
-    rw [mem_stripParallelogram_iff] at hstrip
-    refine ⟨hstrip.1.1, fun t ht => ?_⟩
-    have hq : z ∈ (rotatingHallwayParts gerverLiteralSofa (t : Real.Angle)).outerQuadrant :=
-      Set.mem_iInter₂.1 hint t ht
-    rw [houter t] at hq
-    have h1 : inner ℝ z (normalVector (t : Real.Angle)) ≤
-      supportValue gerverLiteralSofa (t : Real.Angle) := hq.1
-    have h2 : inner ℝ z
-        (normalVector ((t : Real.Angle) + ((Real.pi / 2 : ℝ) : Real.Angle))) ≤
-      supportValue gerverLiteralSofa
-        ((t : Real.Angle) + ((Real.pi / 2 : ℝ) : Real.Angle)) := hq.2
-    rw [normalVector_add_pi_div_two, hangsum t, (hsupG t ht).2] at h2
-    rw [(hsupG t ht).1] at h1
-    exact ⟨h1, h2⟩
-  · intro hz
-    refine ⟨?_, Set.mem_iInter₂.2 fun t ht => ?_⟩
-    · rw [mem_stripParallelogram_iff, inner_normalVector_pi_div_two]
-      exact ⟨⟨hz.1, hcapy1 z hz⟩, hz.1, hcapy1 z hz⟩
-    · rw [houter t]
-      refine ⟨?_, ?_⟩
-      · change inner ℝ z (normalVector (t : Real.Angle)) ≤
-          supportValue gerverLiteralSofa (t : Real.Angle)
-        rw [(hsupG t ht).1]
-        exact (hz.2 t ht).1
-      · change inner ℝ z
-            (normalVector ((t : Real.Angle) + ((Real.pi / 2 : ℝ) : Real.Angle))) ≤
-          supportValue gerverLiteralSofa
-            ((t : Real.Angle) + ((Real.pi / 2 : ℝ) : Real.Angle))
-        rw [normalVector_add_pi_div_two, hangsum t, (hsupG t ht).2]
-        exact (hz.2 t ht).2
-
-theorem gerver_capSupport_identification :
-    (∀ q ∈ gerverOuterCap, ∃ p ∈ gerverLiteralSofa, p 0 = q 0 ∧ q 1 ≤ p 1) ∧
-    paperGerverSofa = gerverLiteralSofa ∧
-    IsStandardPosition gerverLiteralSofa (Real.pi / 2) ∧
-    (∀ s ∈ Set.Icc (0 : ℝ) Real.pi,
-      supportValue gerverLiteralSofa (s : Real.Angle) = supportValue gerverOuterCap (s :
-        Real.Angle)) ∧
-    capOfSofa gerverLiteralSofa (Real.pi / 2) = gerverOuterCap ∧
-    (∃ K : CapSpace (Real.pi / 2), (K.val : Set Point) = gerverOuterCap ∧
-      (∀ t ∈ Set.Ioo (0 : ℝ) (Real.pi / 2),
-        exposedEdge K.val (t : Real.Angle) = {paperGerverContacts t 0} ∧
-        exposedEdge K.val ((t + Real.pi / 2 : ℝ) : Real.Angle) = {paperGerverContacts t 2}) ∧
-      paperGerverContacts 0 0 = (edgeVertices K.val (0 : Real.Angle)).1 ∧
-      paperGerverContacts (Real.pi / 2) 0 =
-        (edgeVertices K.val ((Real.pi / 2 : ℝ) : Real.Angle)).2 ∧
-      paperGerverContacts 0 2 = (edgeVertices K.val ((Real.pi / 2 : ℝ) : Real.Angle)).1 ∧
-      paperGerverContacts (Real.pi / 2) 2 = (edgeVertices K.val (Real.pi : Real.Angle)).2) ∧
-    (∀ S ∈ ({gerverOuterCap, gerverLiteralSofa} : Set (Set Point)),
-      ∀ t ∈ Set.Icc (0 : ℝ) (Real.pi / 2),
-        supportValue S (t : Real.Angle) =
-          inner ℝ (paperGerverPath t) (normalVector (t : Real.Angle)) + 1 ∧
-        supportValue S ((Real.pi / 2 + t : ℝ) : Real.Angle) =
-          inner ℝ (paperGerverPath t) (tangentVector (t : Real.Angle)) + 1) := by
-  have hTpos : (0 : ℝ) < Real.pi / 2 := by positivity
-  have h0mem : (0 : ℝ) ∈ Set.Icc (0 : ℝ) (Real.pi / 2) := ⟨le_rfl, hTpos.le⟩
-  have hTmem : (Real.pi / 2) ∈ Set.Icc (0 : ℝ) (Real.pi / 2) := ⟨hTpos.le, le_rfl⟩
-  -- ### Path regularity and endpoints
-  have hreg := gerver_direct_path_regularity GerverSofa.PartB.params
-    GerverSofa.PartB.params_mem GerverSofa.PartB.params_equations
-  have hC1 : ContDiff ℝ 1 (GerverSofa.Romik.path GerverSofa.PartB.params) := hreg.1
-  have hpathcont : Continuous paperGerverPath := continuous_paperGerverPath hC1
-  -- The clockwise motion used for the moving-sofa property, and its continuity.
-  have hmotioncont : Continuous fun r : unitInterval =>
-      rotateTranslate ((-(r.val * (Real.pi / 2)) : ℝ) : Real.Angle)
-        (-paperGerverPath (r.val * (Real.pi / 2))) := by
-    have hpair : Continuous fun r : unitInterval =>
-        ((((-(r.val * (Real.pi / 2))) : ℝ) : Real.Angle),
-          -paperGerverPath (r.val * (Real.pi / 2))) :=
-      (Real.Angle.continuous_coe.comp (continuous_subtype_val.mul continuous_const).neg).prodMk
-        ((hpathcont.comp (continuous_subtype_val.mul continuous_const)).neg)
-    have heq : (fun r : unitInterval =>
-          rotateTranslate ((-(r.val * (Real.pi / 2)) : ℝ) : Real.Angle)
-            (-paperGerverPath (r.val * (Real.pi / 2)))) =
-        (fun q : Real.Angle × Point => (AffineIsometryEquiv.vaddConst ℝ q.2).trans
-          (EuclideanGeometry.o.rotation q.1).toAffineIsometryEquiv) ∘
-        (fun r : unitInterval => ((((-(r.val * (Real.pi / 2))) : ℝ) : Real.Angle),
-          -paperGerverPath (r.val * (Real.pi / 2)))) := rfl
-    rw [heq]
-    exact continuous_vaddConst_trans_rotation.comp hpair
-  have hpath0 : paperGerverPath 0 = 0 := by
-    change GerverSofa.PartF.Coordinates.toPlane
-      (GerverSofa.Romik.path GerverSofa.PartB.params 0) = 0
-    rw [hreg.2.1]
-    ext i
-    fin_cases i <;> rfl
-  have hpathTy : paperGerverPath (Real.pi / 2) 1 = 0 :=
-    GerverSofa.Romik.path_end_y_zero_of_mem_box_and_equations
-      GerverSofa.PartB.params_mem GerverSofa.PartB.params_equations
-  -- ### Coordinate images and compactness
-  have hKimg : gerverOuterCap =
-      GerverSofa.PartF.Coordinates.toPlane '' GerverSofa.Romik.K0 GerverSofa.PartB.params := by
-    rw [GerverSofa.PartF.Coordinates.image_eq_preimage]
-    exact Set.ext mem_gerverOuterCap_iff
-  have hKcomp : IsCompact gerverOuterCap := by
-    rw [hKimg]
-    exact GerverSofa.PartC.Stage4.K_compact_direct.image
-      GerverSofa.PartF.Coordinates.continuous_toPlane
-  have hGimg : gerverLiteralSofa =
-      GerverSofa.PartF.Coordinates.toPlane '' GerverSofa.PartC.G := by
-    rw [GerverSofa.PartF.Coordinates.image_eq_preimage]
-    exact Set.ext fun q =>
-      and_congr (mem_gerverOuterCap_iff q) (not_congr (mem_gerverLiteralNiche_iff q))
-  have hGcomp : IsCompact gerverLiteralSofa := by
-    rw [hGimg]
-    exact GerverSofa.PartC.Stage4.G_compact_direct.image
-      GerverSofa.PartF.Coordinates.continuous_toPlane
-  -- ### Contact coordinates in the moving frame
-  have hvn : ∀ t : ℝ, inner ℝ (tangentVector (t : Real.Angle))
-      (normalVector (t : Real.Angle)) = 0 := fun t => by
-    rw [real_inner_comm, inner_normalVector_tangentVector]
-  have hAn : ∀ t : ℝ, inner ℝ (paperGerverContacts t 0) (normalVector (t : Real.Angle)) =
-      inner ℝ (paperGerverPath t) (normalVector (t : Real.Angle)) + 1 := fun t => by
-    simp only [paperGerverContacts, Matrix.cons_val_zero, inner_add_left, real_inner_smul_left,
-      inner_normalVector_self, hvn t]
-    ring
-  have hAt : ∀ t : ℝ, inner ℝ (paperGerverContacts t 0) (tangentVector (t : Real.Angle)) =
-      inner ℝ (paperGerverPath t) (tangentVector (t : Real.Angle)) +
-        (paperGerverVelocityComponents t).1 := fun t => by
-    simp only [paperGerverContacts, Matrix.cons_val_zero, inner_add_left, real_inner_smul_left,
-      inner_tangentVector_self, inner_normalVector_tangentVector]
-    ring
-  have hCn : ∀ t : ℝ, inner ℝ (paperGerverContacts t 2) (normalVector (t : Real.Angle)) =
-      inner ℝ (paperGerverPath t) (normalVector (t : Real.Angle)) -
-        (paperGerverVelocityComponents t).2 := fun t => by
-    simp only [paperGerverContacts, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons,
-      inner_add_left, inner_sub_left, real_inner_smul_left, inner_normalVector_self, hvn t]
-    ring
-  have hCt : ∀ t : ℝ, inner ℝ (paperGerverContacts t 2) (tangentVector (t : Real.Angle)) =
-      inner ℝ (paperGerverPath t) (tangentVector (t : Real.Angle)) + 1 := fun t => by
-    simp only [paperGerverContacts, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons,
-      inner_add_left, inner_sub_left, real_inner_smul_left, inner_tangentVector_self,
-      inner_normalVector_tangentVector]
-    ring
-  -- ### The cap is the outer path constraint set
-  have hOPCS : outerPathConstraintSet
-      (fun t : Set.Icc (0 : ℝ) (Real.pi / 2) => paperGerverPath t.val) = gerverOuterCap := by
-    ext q
-    constructor
-    · rintro ⟨hy, h⟩
-      exact ⟨hy, fun t ht => h ⟨t, ht⟩⟩
-    · rintro ⟨hy, h⟩
-      exact ⟨hy, fun t => h t.val t.2⟩
-  -- ### The two normalizing contacts
-  have halpha0 : (paperGerverVelocityComponents 0).1 = 0 := by
-    rw [paperGerverVelocityComponents_eq_alphaBetaAt 0 h0mem]
-    have hab : GerverSofa.PartC.alphaBetaAt 0 =
-        GerverSofa.Romik.alphaBeta1 GerverSofa.PartB.params 0 := by
-      rw [GerverSofa.PartC.alphaBetaAt]
-      simp [GerverSofa.PartC.Stage4.phi_pos.le]
-    have ha2 := GerverSofa.Romik.a2_eq_neg_quarter_of_equations GerverSofa.PartB.params_equations
-    rw [hab]
-    simp only [GerverSofa.Romik.alphaBeta1, Real.sin_zero, Real.cos_zero, ha2]
-    ring
-  have hA0y : paperGerverContacts 0 0 1 = 0 := by
-    have h := inner_tangentVector_zero (paperGerverContacts 0 0)
-    rw [hAt 0, hpath0, inner_zero_left, halpha0] at h
-    linarith only [h]
-  have hC0y : paperGerverContacts 0 2 1 = 1 := by
-    have h := inner_tangentVector_zero (paperGerverContacts 0 2)
-    rw [hCt 0, hpath0, inner_zero_left] at h
-    linarith
-  obtain ⟨Kb, hKset, hKcap⟩ := outerPathConstraintSet_isCap
-    (fun t : Set.Icc (0 : ℝ) (Real.pi / 2) => paperGerverPath t.val)
-    (by simpa using hpath0)
-    ⟨paperGerverContacts 0 0, by rw [hOPCS]; exact gerver_outer_contact_A 0 h0mem, hA0y⟩
-    ⟨paperGerverContacts 0 2, by rw [hOPCS]; exact gerver_outer_contact_C 0 h0mem, hC0y⟩
-  rw [hOPCS] at hKset
-  -- ### Conjunct 1: every cap fibre has a sofa point at least as high
-  have hfiber := gerver_cap_fiber_has_sofa_point hKcomp
-  -- ### The support values of the cap
-  have hcapy1 : ∀ q ∈ gerverOuterCap, q 1 ≤ 1 := by
-    rintro q ⟨-, hc⟩
-    have h := (hc 0 h0mem).2
-    rw [hpath0, inner_zero_left, inner_tangentVector_zero] at h
-    linarith
-  have hcapx1 : ∀ q ∈ gerverOuterCap, q 0 ≤ 1 := by
-    rintro q ⟨-, hc⟩
-    have h := (hc 0 h0mem).1
-    rw [hpath0, inner_zero_left, inner_normalVector_zero] at h
-    linarith
-  have hsupK : ∀ t ∈ Set.Icc (0 : ℝ) (Real.pi / 2),
-      supportValue gerverOuterCap (t : Real.Angle) =
-        inner ℝ (paperGerverPath t) (normalVector (t : Real.Angle)) + 1 ∧
-      supportValue gerverOuterCap ((Real.pi / 2 + t : ℝ) : Real.Angle) =
-        inner ℝ (paperGerverPath t) (tangentVector (t : Real.Angle)) + 1 := by
-    intro t ht
-    have hAmem := gerver_outer_contact_A t ht
-    have hCmem := gerver_outer_contact_C t ht
-    have hang : ((Real.pi / 2 + t : ℝ) : Real.Angle) =
-        ((t + Real.pi / 2 : ℝ) : Real.Angle) := by rw [add_comm]
-    refine ⟨?_, ?_⟩
-    · simp only [supportValue]
-      refine IsGreatest.csSup_eq ⟨⟨paperGerverContacts t 0, hAmem, hAn t⟩, ?_⟩
-      rintro _ ⟨z, hz, rfl⟩
-      exact (hz.2 t ht).1
-    · rw [supportValue, hang, normalVector_add_pi_div_two_real]
-      refine IsGreatest.csSup_eq ⟨⟨paperGerverContacts t 2, hCmem, hCt t⟩, ?_⟩
-      rintro _ ⟨z, hz, rfl⟩
-      exact (hz.2 t ht).2
-  -- ### Conjunct 4: the sofa and the cap have the same upper support
-  have hGne : gerverLiteralSofa.Nonempty := gerver_literal_connected.1
-  have hsupeq : ∀ s ∈ Set.Icc (0 : ℝ) Real.pi,
-      supportValue gerverLiteralSofa (s : Real.Angle) =
-        supportValue gerverOuterCap (s : Real.Angle) := by
-    intro s hs
-    have hsin : 0 ≤ Real.sin s := Real.sin_nonneg_of_nonneg_of_le_pi hs.1 hs.2
-    refine (supportValue_eq_of_subset_of_inner_le hGne (fun z hz => hz.1)
-      (s : Real.Angle) ?_).symm
-    intro z hz
-    obtain ⟨w, hw, hwx, hwy⟩ := hfiber z hz
-    have h1 : inner ℝ z (normalVector (s : Real.Angle)) ≤
-        inner ℝ w (normalVector (s : Real.Angle)) := by
-      rw [inner_normalVector_real, inner_normalVector_real, hwx]
-      have := mul_le_mul_of_nonneg_right hwy hsin
-      linarith
-    exact h1.trans (inner_le_supportValue_of_isCompact hGcomp hw _)
-  have hsupG : ∀ t ∈ Set.Icc (0 : ℝ) (Real.pi / 2),
-      supportValue gerverLiteralSofa (t : Real.Angle) =
-        inner ℝ (paperGerverPath t) (normalVector (t : Real.Angle)) + 1 ∧
-      supportValue gerverLiteralSofa ((Real.pi / 2 + t : ℝ) : Real.Angle) =
-        inner ℝ (paperGerverPath t) (tangentVector (t : Real.Angle)) + 1 := by
-    intro t ht
-    refine ⟨?_, ?_⟩
-    · rw [hsupeq t ⟨ht.1, by linarith [ht.2, Real.pi_pos]⟩]
-      exact (hsupK t ht).1
-    · rw [hsupeq (Real.pi / 2 + t) ⟨by linarith [ht.1], by linarith [ht.2]⟩]
-      exact (hsupK t ht).2
-  -- ### Conjunct 3: standard position
-  have hsv1 : supportValue gerverLiteralSofa ((Real.pi / 2 : ℝ) : Real.Angle) = 1 := by
-    have h := (hsupG 0 h0mem).2
-    rw [add_zero, hpath0, inner_zero_left] at h
-    linarith only [h]
-  have hstd := gerver_literal_standard_position hTpos hTmem hGcomp hmotioncont hpath0 hpathTy
-    hcapx1 hcapy1 hsv1
-  -- ### Conjunct 5: the paper cap of the sofa is the certified cap
-  have hcapOf := gerver_literal_cap_eq hsupG hcapy1
-  -- ### Conjunct 6: the cap representative and its contact faces
-  have hfaces := gerver_cap_contact_faces Kb hKset hKcap hC1 hAn hAt hCn hCt hsupK hTpos
-  refine ⟨hfiber, paperGerverSofa_eq_literal, hstd, hsupeq, hcapOf, hfaces, ?_⟩
-  rintro S (rfl | rfl)
-  · exact hsupK
-  · exact hsupG
-
-end MovingSofa
-
-end
-
-end
-
-end
 
 section
 
