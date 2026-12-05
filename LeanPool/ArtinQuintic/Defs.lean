@@ -36,7 +36,9 @@ def HasNontrivialZero (d n : ℕ) : Prop :=
     ∃ x : Fin n → ℤ, x ≠ 0 ∧ MvPolynomial.eval x F = 0
 
 /--
-`nu d` is $\nu(d)$, the least $\nu$ such that `HasNontrivialZero d n` holds for all $n > \nu$.
+`nu d` is the natural-number infimum of thresholds $\nu$ such that
+`HasNontrivialZero d n` holds for every $n > \nu$. It is the least element of the
+threshold set when that set is nonempty, and is zero when the set is empty.
 -/
 noncomputable def nu (d : ℕ) : ℕ :=
   sInf {ν : ℕ | ∀ n : ℕ, ν < n → HasNontrivialZero d n}

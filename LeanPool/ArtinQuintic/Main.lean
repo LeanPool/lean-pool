@@ -14,15 +14,16 @@ public import LeanPool.ArtinQuintic.Defs
 public import LeanPool.ArtinQuintic.Descent
 
 /-!
-# Main Theorems: Disproof of Ben Green's Open Problem #98 and Odd-Degree Artin Conjecture
+# The 2-adic quintic counterexample and the threshold equality in Green's Problem 98
 
 This module proves the four headline results in `namespace Green98`, using the verbatim definitions
 `Green98.HasNontrivialZero` and `Green98.nu` from `FormalConjectures/GreensOpenProblems/98.lean`:
 
 1. `Green98.not_hasNontrivialZero_5_27`: There exists a homogeneous degree-5 form in 27 variables
    over `ℤ` with no nontrivial integer zero.
-2. `Green98.disproof_green_98`: Unconditional disproof of `∀ d : ℕ, Odd d → 3 ≤ d → nu d = d ^ 2`
-   (the exact negation of `Green98.green_98`).
+2. `Green98.disproof_green_98`: Refutation of the equality `nu d = d ^ 2` for all odd
+   `d ≥ 3` discussed in Green's Problem 98. This is the negation of `Green98.green_98`
+   in Formal Conjectures.
 3. `Green98.nu_five_ge_27`: Conditional on Birch's theorem for degree 5, `27 ≤ nu 5`.
 4. `Green98.artin_odd_degree_5_Q2_counterexample`: Explicit odd-degree (`d = 5`) counterexample to
    Artin's conjecture over `ℚ_[2]` in `27 > 5 ^ 2` variables.
@@ -39,8 +40,8 @@ theorem not_hasNontrivialZero_5_27 : ¬ HasNontrivialZero 5 27 := by
   obtain ⟨x, hx, heval⟩ := h ArtinQuintic.formF ArtinQuintic.formF_isHomogeneous
   exact ArtinQuintic.formF_anisotropic_int x hx heval
 
-/-- **Disproof of Ben Green's Open Problem #98** (`Green98.green_98`): it is false that
-`nu d = d ^ 2` for every odd `d ≥ 3`. -/
+/-- The threshold equality discussed in Green's Problem 98 fails: the natural-number
+infimum `nu d` does not equal `d ^ 2` for every odd `d ≥ 3`. -/
 theorem disproof_green_98 : ¬ (∀ d : ℕ, Odd d → 3 ≤ d → nu d = d ^ 2) := by
   intro h
   have h5 : nu 5 = 25 := h 5 ⟨2, rfl⟩ (by decide)

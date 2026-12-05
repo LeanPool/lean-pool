@@ -2,8 +2,8 @@ slug: artin-quintic
 title: A 27-variable anisotropic quintic over the 2-adic field
 summary: An explicit homogeneous integral quintic has no nonzero zero over the
   2-adic field. The development proves modular anisotropy by a finite orbit
-  check, lifts it by 2-adic descent, and disproves the proposed d² threshold
-  in Ben Green's Problem 98.
+  check, lifts it by 2-adic descent, and refutes the threshold equality
+  discussed in Ben Green's Problem 98.
 branch: number theory
 entry_module: LeanPool.ArtinQuintic
 authors:
@@ -38,10 +38,13 @@ main_results:
     integral zero.
   source_ref: Upstream release v1.0.0, README headline theorems.
 - declaration: Green98.disproof_green_98
-  informal: The least variable threshold is unequal to d² for some odd degree
-    d ≥ 3, as posed in Ben Green's Problem 98. The formal proof specializes to d = 5.
-  source_ref: Green, 100 Open Problems, Problem 98 (proposed equality), and
-    upstream release v1.0.0 (disproof using the Formal Conjectures definitions).
+  informal: The natural-number infimum of the threshold set cannot equal d²
+    for every odd d ≥ 3. In degree five, 25 fails as a threshold because
+    there is an anisotropic integral quintic in 27 variables. The infimum is
+    zero if the threshold set is empty.
+  source_ref: Green, 100 Open Problems, Problem 98, p. 46 (threshold equality
+    discussed in the comments). Upstream release v1.0.0 proves the negation
+    of the corresponding Formal Conjectures statement.
 - declaration: Green98.nu_five_ge_27
   informal: If the degree-five threshold set is nonempty, its least element
     is at least 27. The nonemptiness hypothesis is the degree-five case of
