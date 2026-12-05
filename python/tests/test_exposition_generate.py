@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import gc
 import json
-import re
 import weakref
 from pathlib import Path
 from types import SimpleNamespace
@@ -495,16 +494,19 @@ def test_module_order_follows_imports_not_alphabet(tmp_path: Path) -> None:
     assert modules == ["LeanPool.Zeta.Zulu", "LeanPool.Zeta.Apex"]
 
 
-def test_command_line_reports_totals_and_peak_memory(tmp_path: Path) -> None:
+def test_command_line_reports_totals_and_peak_memory(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     """A runner out of memory dies silently, so each run prints how much it used."""
     repo, _, _, dump, commands = _write_inputs(tmp_path)
     arguments = ["--dump", dump, "--commands", commands, "--repo-root", repo]
     arguments += ["--out", tmp_path / "out", "--commit", "deadbeef"]
+    monkeypatch.setattr(command_line, "peak_memory_gibibytes", lambda: 2.44)
     result = CliRunner().invoke(cli, [str(argument) for argument in arguments])
     assert result.exit_code == 0, result.output
     totals, peak = result.output.splitlines()[-2:]
     assert totals.startswith("Wrote 2 projects (")
-    assert re.fullmatch(r"Peak memory: \d+\.\d GiB", peak)
+    assert peak == "Peak memory: 2.4 GiB"
 
 
 def test_dump_is_indexed_by_project_without_keeping_records(tmp_path: Path) -> None:
@@ -552,8 +554,10 @@ def test_peak_memory_reads_each_platform_unit(
 ) -> None:
     """Linux reports the peak in KiB and macOS in bytes."""
     usage = SimpleNamespace(ru_maxrss=reported)
+    # A stand-in for the module, which is absent where these tests may also run.
+    module = SimpleNamespace(RUSAGE_SELF=0, getrusage=lambda _: usage)
     monkeypatch.setattr(command_line.sys, "platform", platform)
-    monkeypatch.setattr(command_line.resource, "getrusage", lambda _: usage)
+    monkeypatch.setattr(command_line, "resource", module)
     assert command_line.peak_memory_gibibytes() == 3.0
 
 
