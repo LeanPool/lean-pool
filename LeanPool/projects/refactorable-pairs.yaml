@@ -1,0 +1,68 @@
+slug: refactorable-pairs
+title: Infinitely many consecutive refactorable numbers
+summary: For every bound there are consecutive positive integers above it
+  whose divisor counts divide the respective integers. The proof combines
+  a Chinese remainder construction, a squarefree sieve for three linear forms,
+  and bounds on the number of distinct prime factors.
+branch: number theory
+entry_module: LeanPool.RefactorablePairs
+authors:
+- Nakamoto Umaru
+source:
+  title: An Elementary Proof of Colton's Conjecture 2
+  url: https://github.com/hhmm-umr/consecutive-refactorable-numbers/tree/7ac11bf9156f2e0a49d935a27113a74bd483872a
+  github_repo: hhmm-umr/consecutive-refactorable-numbers
+  commit: 7ac11bf9156f2e0a49d935a27113a74bd483872a
+  doi: 10.5281/zenodo.24852842
+  announcement_url: https://github.com/hhmm-umr/consecutive-refactorable-numbers/commit/5f290f321e31153ee17e4c425120d82f51898727
+  announcement_date: "2026-12-04"
+  earlier_formalization_url: https://github.com/lefttosolve2/open-math-agents/blob/ea3285feeaaa57fd0f2eeb16729aab4226ad2d62/proofs/RefactorableNumber.infinitely_many_consecutive_refactorable_pairs.lean
+  earlier_formalization_note: >-
+    MrSeizy's November 28, 2026 Left to Solve proof uses the same square-pair,
+    Chinese remainder, square-divisor sieve and prime-factor counting strategy.
+    It uses a different CRT parameterization and prime cutoff. The December 4
+    release packages a theorem for three arbitrary affine forms and separate
+    divisor-count and prime-factor APIs. The public sources do not establish
+    whether the December release was developed independently.
+  shorter_earlier_formalization_url: https://github.com/lefttosolve2/open-math-agents/pull/86792
+  shorter_earlier_formalization_note: Cameron Lyons submitted a shorter version
+    of the Left to Solve development on November 29, 2026.
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The Palomar submission's formalization.yaml credits a Gemini
+  4 Neon agent workflow across the sieve, prime-factor bound and complete Lean
+  development. The submission credits hhmm-umr as author and maintainer and does
+  not quantify the division of proof-writing work.
+main_declarations:
+- RefactorableNumber.infinitely_many_consecutive_refactorable_pairs
+- RefactorableNumber.exists_consecutive_refactorable_gt
+- RefactorablePairs.exists_simultaneous_squarefree
+main_results:
+- declaration: RefactorableNumber.infinitely_many_consecutive_refactorable_pairs
+  informal: Infinitely many positive integers n satisfy that the divisor counts
+    of n and n + 1 divide n and n + 1, respectively.
+  source_ref: Colton, Refactorable Numbers (1999), Conjecture 2 (statement),
+    November 28 Left to Solve proof by MrSeizy, November 29 shorter proof by
+    Cameron Lyons, and the imported December release v1.0.0, README headline
+    theorems.
+- declaration: RefactorableNumber.exists_consecutive_refactorable_gt
+  informal: For every natural-number bound r there is a consecutive refactorable
+    pair whose smaller member exceeds r.
+  source_ref: Upstream release v1.0.0, README headline theorems.
+- declaration: RefactorablePairs.exists_simultaneous_squarefree
+  informal: Three natural affine forms attain squarefree values at the same
+    parameter in [1,T] if all their values there are below Q² and avoid the
+    primes 2 and 3, all three slopes are coprime to primes at least 5, and
+    T ≥ max(1, 24 Q).
+  source_ref: Upstream release v1.0.0, README section on the squarefree sieve
+    and RefactorablePairs/SquarefreeSieve.lean. The earlier Left to Solve proof
+    applies a related square-divisor count to its own CRT progression.
+tags:
+- arithmetic-functions
+- divisibility
+- sieve-methods
+msc:
+- 11A25
+- 11N36
+- 11B83
