@@ -58,6 +58,7 @@ lemma eventually_mem_ambient (e : InwardBoundary t.attachingBoundary U)
  exact m.mono (by
    rintro _ ⟨v, b, rfl⟩ g; exact b.2.mpr ((t.sites.planeInclusion_mem_interior_iff b.1).mp g))
 
+/-- The condition that thickened surface points outside the region lie in the attaching collar. -/
 def FitsIn (t : FramedSurface) (δ : ℝ) (U : Set complexTwoSpace) : Prop :=
   ∀ p : TorusParametrization, CollarAgreement p t.attachingBoundary.chart δ →
     thickenedImage t δ \ U ⊆ attachingImage p
@@ -145,6 +146,7 @@ lemma normalThickness_eq (x : complexTwoSpace) :
    rw [abs_sub_comm]
  exact (Complex.abs_im_le_norm ..).trans_eq (wheel_norm ..)
 
+/-- The local tests for the thickened surface and cap at an outlet. -/
 structure RegularOutlet (t : FramedSurface) (i : t.Outlet) (x : complexTwoSpace) : Prop where
   test {δ : ℝ} (w : RegularChart t δ) (b :‖x.2‖<δ) :
     (t.outgoingBoundary i).chart x ∈ thickenedImage t δ ↔ |1-‖x.1‖| ≤ δ

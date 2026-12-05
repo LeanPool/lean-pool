@@ -43,7 +43,6 @@ lemma exists_simultaneous_torusCharts
    (b :∀ i, (a i).interiorSupport ⊆ regularLocus W) :
     ∃ h : ℝ, 0 < h ∧ Pairwise (Disjoint on fun i => χ i '' puncturedBidisk h) ∧
         ∀ i, TorusChart V W (a i).interiorSupport (χ i) h := by
-
  obtain ⟨K, u, k, m⟩ := l
  obtain ⟨h, v, d, q, s⟩ := (c.admissibleSquare.and (c.intersects.and
     ((c.avoidsCompact K u k).and (self_mem_nhdsWithin (s:=_) : ∀ᶠ t:ℝ in 𝓝[>] 0, 0 < t)))).exists
@@ -55,7 +54,7 @@ lemma exists_simultaneous_torusCharts
       (disjoint_left.mp (q i) <| mem_image_of_mem _ t),
     fun j => e j⟩
 
-variable {J : Type}[Finite I][Finite J]
+variable {J : Type} [Finite I] [Finite J]
 lemma exists_tori_disjoint_of_compact (o : IsOpen V) (y : InessentialIn V V)
    (e : collarUnion a ⊆ W) (l :∃ K ⊆ V, IsCompact K ∧ W ⊆ collarUnion a ∪ K)
    (r : IsOpen (V\W)) (z : LiftsMeridians (V\W) V)
@@ -65,7 +64,6 @@ lemma exists_tori_disjoint_of_compact (o : IsOpen V) (y : InessentialIn V V)
     ∃ D : J → twoTorus → complexTwoSpace, TorusFillings V W D ∧
        ∀ j, torusCenter (D j) ∈ (a (m j)).interiorSupport ∧ Disjoint (torusImage (D j)) L := by
  obtain ⟨h, h0, f, s⟩ := c.exists_simultaneous_torusCharts e l b
-
  choose K a' q t using fun i => transport_on_outer_torus (s i) y z h0
  obtain ⟨u, x, (i : 0 < u), j⟩ :=
      ((c.avoidsCompact _ (union_subset ((iUnion_subset a').trans sdiff_subset) g)
@@ -82,7 +80,6 @@ lemma exists_tori_disjoint_of_compact (o : IsOpen V) (y : InessentialIn V V)
    (torusImage_subset_chartImage (k j))
  refine ⟨D, ⟨o, r, y, fun j => puncturedSquareData (s _) (p j),?_,?_⟩,
       fun j => ⟨torusCenter_mem (s _) (p j), (eD j).mono_right subset_union_right⟩⟩
-
  · intro p' q' w
    by_cases e : m p'= m q'
    · dsimp [onFun, D]

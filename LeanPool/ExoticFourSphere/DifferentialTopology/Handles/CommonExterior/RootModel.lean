@@ -27,6 +27,7 @@ open scoped GeometricTopology.TorusSubdivision GeometricTopology.InvarianceOfDom
 open TowerModel
 open GeometricTopology.TorusEmbedding (SupportedEmbedding)
 
+/-- The identity parametrization of the root torus model. -/
 def identityChart : TorusParametrization :=
     ⟨id, GeometricTopology.SmoothEmbedding.RegularEmbedding.id⟩
 lemma matches_root {A : Set complexTwoSpace}

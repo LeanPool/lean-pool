@@ -28,7 +28,7 @@ def admissibleObstacles (t : CollaredTower V) (W : Set complexTwoSpace)
     Disjoint W Y}
 
 lemma admissibleObstacles.supportConditions
-    (o : IsOpen V) (i : W ⊆ V) (u : IsOpen (V\W)) :
+    (o : IsOpen V) (i : W ⊆ V) (u : IsOpen (V \ W)) :
      SupportConditions V W (admissibleObstacles t W) :=
   ⟨o, i, u, by rintro _ ⟨_, s, rfl,-⟩; exact s.terminals.proper o,
    by rintro _ ⟨_,-,-, w⟩; exact w⟩
@@ -66,7 +66,7 @@ lemma strong_of_empty_tower
     (b1 : PairedBoundaryData a b)
     (u : t.collar = b) (s : t.AdmissibleCaps d)
     (v : Disjoint a.support (t.singletonFamily.cappedSupport d))
-    (h : TrivialBoundaryTransport (V\t.singletonFamily.cappedSupport d) a.boundary.circle) :
+    (h : TrivialBoundaryTransport (V \ t.singletonFamily.cappedSupport d) a.boundary.circle) :
    a.terminalTower.singletonFamily.ExteriorCondition (t.singletonFamily.cappedSupport d) := by
  have r := s.terminals.proper b1.openDomain
  refine ⟨CollaredTower.apart_singletonFamily _, r, a.support_eq_collar.symm ▸ v,
@@ -142,7 +142,7 @@ lemma exists_disjoint_caps
     (b1 : PairedBoundaryData a b)
     (u : t.collar = b) (s : t.AdmissibleCaps d)
     (v : Disjoint a.support (t.singletonFamily.cappedSupport d))
-    (h : TrivialBoundaryTransport (V\t.singletonFamily.cappedSupport d) a.boundary.circle)
+    (h : TrivialBoundaryTransport (V \ t.singletonFamily.cappedSupport d) a.boundary.circle)
     (l : List StageType) :
    ∃ x : CollaredTower V, x.collar = a ∧ x.tower.HasLevels l ∧ HasInessentialNeighborhoods V
      x.support ∧
@@ -159,8 +159,8 @@ variable {z : CollaredTower V}
 lemma exists_paired_inessential_towers {ps : List StageType}
     (b1 : PairedBoundaryData a b) (a1 : PairedBoundaryData b a)
     (p : x.collar = a) (q : y.collar = b)
-    (tx : x.tower.HasLevels ((.uncapped::ps++[.partiallyCapped])++[.partiallyCapped]))
-    (ty : y.tower.HasLevels ((.uncapped::ps++[.partiallyCapped])++[.partiallyCapped]))
+    (tx : x.tower.HasLevels ((.uncapped::ps ++ [.partiallyCapped]) ++ [.partiallyCapped]))
+    (ty : y.tower.HasLevels ((.uncapped::ps ++ [.partiallyCapped]) ++ [.partiallyCapped]))
     (d : Disjoint x.support y.support)
     (l : List StageType) :
     ∃ u v : CollaredTower V, u.collar = a ∧ v.collar = b ∧
@@ -170,7 +170,6 @@ lemma exists_paired_inessential_towers {ps : List StageType}
          v.tower.support := by
   obtain ⟨z, r, u, g, w⟩ := CollaredTower.inessentialNeighborhood_truncate ty
     (l := (.uncapped::ps++[.partiallyCapped])) (k :=[.partiallyCapped]) (by simp) b1.openDomain
-
   obtain ⟨t, e, _, f, n, j⟩ := CollaredTower.exists_admissibleCaps g w b1.openDomain x.proper
      (l := ps) (subset_sdiff.mpr ⟨z.support_subset_ambient, d.symm.mono_left u⟩)
   have dx : Disjoint x.support (t.singletonFamily.cappedSupport f) :=
@@ -180,7 +179,6 @@ lemma exists_paired_inessential_towers {ps : List StageType}
     (p ▸ CollaredTower.trivialBoundaryTransport tx (by simp) (subset_sdiff.mpr
       ⟨x.support_subset_ambient, dx⟩))
     ((.uncapped::l)++[.partiallyCapped])
-
   obtain ⟨u, a, k, d', s', h'⟩ := CollaredTower.exists_admissibleCaps t1 (t2 _ c.image
     c.tower.compact_support) a1.openDomain
     (n'.terminals.proper a1.openDomain) (subset_sdiff.mpr ⟨c.support_subset_ambient, fl⟩)
@@ -193,7 +191,6 @@ lemma exists_paired_inessential_towers {ps : List StageType}
     (et ▸ (n'.terminals.inlet_trivialBoundaryTransport ()).mono (subset_sdiff.mpr
       ⟨n'.terminals.support_subset_ambient, yu⟩))
      (.uncapped::l)
-
   exact ⟨u, v, a.trans m, v1, k, v2,
      w.symm.mono_left ((u.singletonFamily.wall ()).trans subset_union_left),
      s.inessentialNeighborhood.smaller subset_union_left, v3 _ v.image v.tower.compact_support⟩

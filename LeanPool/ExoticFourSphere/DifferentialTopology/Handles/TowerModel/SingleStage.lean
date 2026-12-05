@@ -177,6 +177,7 @@ lemma exists_restricted_child (i : r.Outlet) (h : CoreTower (k.trimmedTowers i.v
    (k.admissible.entry i).framedCircle_image_eq]
  exact sdiff_subset_sdiff_left z
 
+/-- The stage collars together with the supports of the retained child towers. -/
 abbrev retainedSkeleton {d} (h :∀ i, CoreTower (k.trimmedTowers i) d) :=
   surfaceWithCollars r.surface δ ∪ ⋃i, (h i).tower.support
 

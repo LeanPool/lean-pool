@@ -35,12 +35,12 @@ variable {V D W T R : Set complexTwoSpace} {t : CollaredTower V} {q : HeightTran
 lemma disjointCopies_of_disjoint_translates {x : ℝ → complexTwoSpace}
     {L : ℝ → Set complexTwoSpace} {U : Set ℝ}
  (o : U ∈ 𝓝[>] 0) (pos : U ⊆ Ioi 0)
- (l :∀ δ ∈ U, MeridianNeighborhood V W (x δ) (L δ) (fun i => q.shift (signedValue δ i) ∘ P))
+ (l : ∀ δ ∈ U, MeridianNeighborhood V W (x δ) (L δ) (fun i => q.shift (signedValue δ i) ∘ P))
  (a : U.PairwiseDisjoint L)
- (c :∀ δ ∈ U, x δ ∈ R ∧ L δ ⊆ D ∧ Disjoint (L δ) t.collar.support)
- (f :∀ δ ∈ U,∀ i, L δ ∩ q.shift (signedValue δ i) '' T = range (q.shift (signedValue δ i) ∘ P))
- (y :∀ δ ∈ U,∀ i, Disjoint (q.shift (signedValue δ i) '' T) t.collar.support)
- (k :∀ δ ∈ U,∀ r ∈ U, δ ≠ r → ∀ i, Disjoint (L δ) (q.shift (signedValue r i) '' T)) :
+ (c : ∀ δ ∈ U, x δ ∈ R ∧ L δ ⊆ D ∧ Disjoint (L δ) t.collar.support)
+ (f : ∀ δ ∈ U, ∀ i, L δ ∩ q.shift (signedValue δ i) '' T = range (q.shift (signedValue δ i) ∘ P))
+ (y : ∀ δ ∈ U, ∀ i, Disjoint (q.shift (signedValue δ i) '' T) t.collar.support)
+ (k : ∀ δ ∈ U, ∀ r ∈ U, δ ≠ r → ∀ i, Disjoint (L δ) (q.shift (signedValue r i) '' T)) :
  t.DisjointCopies W R T D P q := by
  intro J _ A h
  set M := U ∩ A ∩ {x|-x ∈ A}
@@ -59,8 +59,12 @@ lemma disjointCopies_of_disjoint_translates {x : ℝ → complexTwoSpace}
      fun i j h =>?_, fun i => ⟨?_,?_, y _ (p _) _⟩, fun j => c _ (p _)⟩
  · exact Prod.ext (b trivial trivial (signedValue_pos_eq (n _) (n _) h).1) (signedValue_pos_eq
    (n _) (n _) h).2
- · obtain ⟨i, _|_⟩ := i; exact (w _ trivial).1.2; exact (w _ trivial).1.1.2
- obtain ⟨i, _|_⟩ := i; simp[(n i).ne']; exact (n i).ne'
+ · obtain ⟨i, _ | _⟩ := i
+   · exact (w _ trivial).1.2
+   exact (w _ trivial).1.1.2
+ obtain ⟨i, _ | _⟩ := i
+ · simp [(n i).ne']
+ exact (n i).ne'
 
 end CollaredTower
 
@@ -77,7 +81,7 @@ lemma TrivialBoundaryTransport.rotate_parameter {u : circleMap}
  exact TrivialBoundaryTransport.of_homotopic w h
 
 lemma TransverseSquare.finiteDisjointSupports_center {c : unitCircle → ℝ → complexTwoSpace}
-    (e :∀ z, f z = c (circleParam z.1) z.2)
+    (e : ∀ z, f z = c (circleParam z.1) z.2)
     (l : TrivialBoundaryTransport A (fun v => c v halfInterval.lowerEndpoint))
     (r : TrivialBoundaryTransport A (fun v => c v halfInterval.upperEndpoint)) :
     KillsMeridianAt A f := by
@@ -87,10 +91,10 @@ lemma TransverseSquare.finiteDisjointSupports_center {c : unitCircle → ℝ →
  ring_nf
 
 lemma MeridianNeighborhood.meridianNeighborhood_of_extension {c : unitCircle → ℝ → complexTwoSpace}
-  (o : IsOpen V) (a : IsOpen (V\W)) (s : RegularSheetPoint W x)
+  (o : IsOpen V) (a : IsOpen (V \ W)) (s : RegularSheetPoint W x)
   (d : IsCompact L) (w : HasInessentialNeighborhood V L)
   (h : TransverseSquare W x f)
-  (e :∀ z, f z = c (circleParam z.1) z.2)
+  (e : ∀ z, f z = c (circleParam z.1) z.2)
   (u : MapsTo f centeredSquare L)
   (y : L ∩ W ⊆ f '' centeredSquare)
   (lo : (fun v => c v halfInterval.lowerEndpoint) = p false)
@@ -105,11 +109,11 @@ lemma MeridianNeighborhood.meridianNeighborhood_of_extension {c : unitCircle →
 /-- Cylinder notation. -/
 def cylinderOver (I : Set ℝ) : Set (unitCircle×ℝ) := univ ×ˢ I
 /-- Sends `v` to `c (v, t)`. -/
-def circleAtHeight (c : unitCircle×ℝ → complexTwoSpace) (t : ℝ) : circleMap := fun v => c (v, t)
+def circleAtHeight (c : unitCircle × ℝ → complexTwoSpace) (t : ℝ) : circleMap := fun v => c (v, t)
 lemma compact_band (a b : ℝ) : IsCompact (cylinderOver (Icc a b)) :=
   isCompact_univ.prod isCompact_Icc
 
-lemma mapsTo_band {X : Type}[TopologicalSpace X] {K : Set X} {a b : ℝ}
+lemma mapsTo_band {X : Type} [TopologicalSpace X] {K : Set X} {a b : ℝ}
    {u : X → unitCircle} {f g : X → ℝ}
    (t : ContinuousOn u K)
    (h : ContinuousOn f K) (i : ContinuousOn g K)
@@ -124,7 +128,7 @@ lemma mapsTo_band {X : Type}[TopologicalSpace X] {K : Set X} {a b : ℝ}
    ((h.comp continuous_snd.continuousOn r).add (continuous_fst.continuousOn.mul
     ((i.comp continuous_snd.continuousOn r).sub (h.comp continuous_snd.continuousOn r))))
 
-variable {c : unitCircle×ℝ → complexTwoSpace} {a b t r : ℝ}
+variable {c : unitCircle × ℝ → complexTwoSpace} {a b t r : ℝ}
 lemma follow_cylinderOver
    (u : t ∈ Icc a b) (l : r ∈ Icc a b)
    (h : ContinuousOn c (cylinderOver (Icc a b))) :
@@ -149,7 +153,7 @@ lemma band_inessentialNeighborhood
      rintro _ ⟨z, _, rfl⟩
      exact ⟨z.1, rfl⟩))
 
-lemma cylinderOver_parametrizedDimension (h :∀ x ∈ cylinderOver (Icc a b), SmoothAt c x) :
+lemma cylinderOver_parametrizedDimension (h : ∀ x ∈ cylinderOver (Icc a b), SmoothAt c x) :
     CountablyParametrized 2 (c '' cylinderOver (Icc a b)) := by
  refine countablyParametrized_source _ h ?_
  rintro ⟨x, y⟩ _

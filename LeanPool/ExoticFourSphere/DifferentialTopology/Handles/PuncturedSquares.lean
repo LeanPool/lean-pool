@@ -52,6 +52,7 @@ lemma edge (p : TransverseSquare W x f) : (f '' centeredSquare) ∩ W ⊆ {x} :=
  rw[show z = 0 from not_not.mp fun v => p.avoids ⟨w, v⟩ h, p.center_eq]
  exact rfl
 
+/-- Trivial transport around the meridian square for every path transport on the region. -/
 def KillsMeridianAt (U : Set complexTwoSpace) (f : coordinatePlane → complexTwoSpace) : Prop :=
   ∀ {G : Type}[Group G] {H : (timeParameter → complexTwoSpace) → G},
   IsPathTransport U H → boundaryTransport (fun p => H (f ∘ p)) halfInterval halfInterval = 1
@@ -60,7 +61,7 @@ lemma trivialMeridian
   (p : TransverseSquare W x f)
   (a : A ∈ 𝓝 x) (m : MapsTo f centeredSquare A)
   (s : RegularSheetPoint W x)
-  (t : KillsMeridianAt (A\W) f) :
+  (t : KillsMeridianAt (A \ W) f) :
   HasTrivialMeridian A W x := by
  obtain rfl := p.center_eq
  obtain ⟨u, y, z⟩ := p.transverse
@@ -68,7 +69,6 @@ lemma trivialMeridian
     filter_upwards [a, y.exterior_iff] with w g d
     exact (not_congr (and_iff_right g)).trans d⟩
  obtain ⟨k, _, _, _, j, v⟩ := d.exists_patchInverse (localDim_complexTwoSpace _)
-
  refine ⟨s, m zero_mem_square, fun h => v.locallyTrivialHolonomy h j d.notMem p.smoothAt z
    (Eventually.frequently ?_)⟩
  rename_i G _ H
@@ -87,12 +87,12 @@ lemma trivialMeridian
 lemma meridianSupport {V : Set complexTwoSpace}
    (p : TransverseSquare W x f)
    (s : RegularSheetPoint W x)
-   (o : IsOpen V) (i : IsOpen (V\W))
+   (o : IsOpen V) (i : IsOpen (V \ W))
    (m : MapsTo f centeredSquare K)
    (c : IsCompact K)
    (b : HasInessentialNeighborhood V K)
    (y : K ∩ W ⊆ f '' centeredSquare)
-   (h : KillsMeridianAt (K\W) f) :
+   (h : KillsMeridianAt (K \ W) f) :
     MeridianSupport V W x K := by
  refine ⟨s, p.center_eq ▸ m zero_mem_square, c, b, fun _ t => p.edge ⟨y t, t.2⟩,
     KillsLocalMeridian.of_inter ?_ b.subset_ambient o⟩
@@ -105,7 +105,7 @@ lemma finiteDisjointSupports_trivialTransport
    {K : Set complexTwoSpace}
    (p : TransverseSquare W x f)
    (m : MapsTo f centeredSquare K)
-   (h : TrivialForAllTransports (K\W) (f ∘ rectangleLoop halfInterval halfInterval)) :
+   (h : TrivialForAllTransports (K \ W) (f ∘ rectangleLoop halfInterval halfInterval)) :
    KillsMeridianAt (K\W) f := fun {_} {_} {_} g =>
     (rectangleLoop_val (g.pullback (p.continuousOn.mono sdiff_subset)
        (show MapsTo f (punctureOrigin centeredSquare) _ from fun _ t => ⟨m t.1,
@@ -116,7 +116,7 @@ lemma exists_complement_chart
    {μ : complexTwoSpace → coordinatePlane} (w : SmoothAt f 0)
    (s : SmoothAt μ (f 0))
    (z : μ (f 0) = 0)
-   (p:∀ᶠy in 𝓝 (f 0), y∈W ↔ μ y = 0)
+   (p : ∀ᶠ y in 𝓝 (f 0), y ∈ W ↔ μ y = 0)
    (t : LocalDiffeoAt (μ ∘ f) 0) :
    ∃ μ, DefiningSubmersion Wᶜ μ (f 0) ∧ LocalDiffeoAt (μ ∘ f) 0 := by
  refine ⟨μ, ⟨s,?_, z, p.mono fun _ e => not_not.trans e⟩, t⟩
@@ -125,11 +125,11 @@ lemma exists_complement_chart
  rw [differential_apply_comp w s] at v
  exact ⟨_, v⟩
 
-lemma exists_composition_chart {X : Type}[TopologicalSpace X][SmoothRetract X]
+lemma exists_composition_chart {X : Type} [TopologicalSpace X] [SmoothRetract X]
    {χ : X → complexTwoSpace}
    {μ : X → coordinatePlane} {e : coordinatePlane → X}
    (c : LocalDiffeoAt χ (e 0))
-   (v:∀ᶠy in 𝓝 (e 0),χ y∈W ↔ μ y = 0)
+   (v : ∀ᶠ y in 𝓝 (e 0), χ y ∈ W ↔ μ y = 0)
    (w : SmoothAt e 0)
    (s : SmoothAt μ (e 0))
    (z : μ (e 0) = 0)
@@ -153,14 +153,16 @@ def shiftedCircleParam (s : ℝ) := circleParam (1/2 + s)
   := by norm_num [shiftedCircleParam, halfInterval]
 @[simp] lemma windingAt_path (t) : shiftedCircleParam (halfInterval.parametrize t)
   = parametrizeCircle t := by
-   rw[shiftedCircleParam, show 1/2 + halfInterval.parametrize t = t.val from by unfold
-     halfInterval Interval.parametrize; ring]
-   rfl
+  have shifted : 1 / 2 + halfInterval.parametrize t = t.val := by
+    unfold halfInterval Interval.parametrize
+    ring
+  rw [shiftedCircleParam, shifted]
+  rfl
 
 namespace TransverseSquare
 /-- A cylinder written on the square. -/
 lemma finiteDisjointSupports_cylinder {c : unitCircle → ℝ → complexTwoSpace}
-   (e :∀ z, f z = c (shiftedCircleParam z.1) z.2)
+   (e : ∀ z, f z = c (shiftedCircleParam z.1) z.2)
    (l : TrivialBoundaryTransport A (fun v => c v halfInterval.lowerEndpoint))
    (r : TrivialBoundaryTransport A (fun v => c v halfInterval.upperEndpoint)) :
    KillsMeridianAt A f := by
@@ -171,14 +173,17 @@ lemma finiteDisjointSupports_cylinder {c : unitCircle → ℝ → complexTwoSpac
  simp [boundaryTransport, comp_def, e, horizontalPath, verticalPath, x, y]
 
 lemma period_one {c : twoTorus → complexTwoSpace}
-   (e :∀ z, f z = c (shiftedCircleParam z.1, shiftedCircleParam z.2))
-   {G : Type}[Group G] {H : (timeParameter → complexTwoSpace) → G}
+   (e : ∀ z, f z = c (shiftedCircleParam z.1, shiftedCircleParam z.2))
+   {G : Type} [Group G] {H : (timeParameter → complexTwoSpace) → G}
    (h : Commute (H (circlePath (fun z => c (z, 1)))) (H (circlePath (fun z => c (1, z))))) :
    boundaryTransport (fun p => H (f ∘ p)) halfInterval halfInterval = 1 := by
- have d := h.eq
- simp only [circlePath, comp_def] at d
- simp [boundaryTransport, comp_def, e, horizontalPath, verticalPath]
- rw [d]; group
+  let horizontal := H (circlePath (fun z => c (z, 1)))
+  let vertical := H (circlePath (fun z => c (1, z)))
+  have commute : Commute horizontal vertical := h
+  have closes : horizontal * vertical * horizontal⁻¹ * vertical⁻¹ = 1 := by
+    rw [commute.mul_inv_cancel, mul_inv_cancel]
+  simpa [horizontal, vertical, circlePath, boundaryTransport, comp_def, e, horizontalPath,
+    verticalPath] using closes
 
 end TransverseSquare
 

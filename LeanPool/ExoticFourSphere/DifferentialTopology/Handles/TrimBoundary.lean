@@ -205,9 +205,10 @@ lemma shrink
    (v : SameBoundaryGerm r.surface.attachingBoundary.chart f)
    (d : 0 < s) (l : s ≤ 1)
    (c : r.surface.sites.FitsInside (ScaledDisk.centered d))
-   (e :∀ z ∈ closedUnitAnnulus s, z ∈ r.surface.sites.puncturedDisk ∧
+   (e : ∀ z ∈ closedUnitAnnulus s, z ∈ r.surface.sites.puncturedDisk ∧
      r.surface.sites.planeInclusion z ∉ r.surface.sites.handles)
-   (n:∀x∈zeroSlice (closedUnitAnnulus s),r.surface.attachingBoundary.chart=ᶠ[𝓝 x] f):
+   (n : ∀ x ∈ zeroSlice (closedUnitAnnulus s),
+     r.surface.attachingBoundary.chart =ᶠ[𝓝 x] f) :
    ∃ y : Tower, y.Admissible ∧ (attach r h).BoundaryRestriction y f s ∧
      (attach r h).PreservesLevels y := by
  let A := r.surface.chart '' r.surface.sites.zeroSectionOver (closedDisk s)

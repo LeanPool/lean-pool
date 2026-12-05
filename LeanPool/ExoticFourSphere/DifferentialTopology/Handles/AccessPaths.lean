@@ -21,8 +21,8 @@ namespace DifferentialTopology.Handles
 lemma BoundaryModel.euclideanSphere
   {g : FramedCircle} {N : Set complexTwoSpace} {L : Set ℂ} {t : unitCircle}
   (m : BoundaryModel g N L)
-  (l:∃ᶠr in 𝓝 (1:ℝ), r≠1 ∧ r • t.val ∈ L):
-    ∃ᶠy in 𝓝 (g.circle t),y∈N\g.support:=by
+  (l : ∃ᶠ r in 𝓝 (1 : ℝ), r ≠ 1 ∧ r • t.val ∈ L) :
+    ∃ᶠ y in 𝓝 (g.circle t),y∈N\g.support:=by
  let f (r : ℝ) : complexTwoSpace := (r • t.val, 0)
  have h : f 1 = circleInPlane t := by simp[f, circleInPlane]
  have i : f 1 ∈ attachingCircle := h ▸ circleInPlane_attachingCircle _
@@ -38,9 +38,9 @@ lemma BoundaryModel.euclideanSphere
    Real.norm_of_nonneg r.2.1.le] at j
  exact j
 
-lemma Collar.outer {V}(s:Collar V)(t:unitCircle):∃ᶠy in 𝓝
+lemma Collar.outer {V} (s : Collar V) (t : unitCircle):∃ᶠ y in 𝓝
     (s.boundary.circle t), y∈s.interiorSupport:= by
- have j:∃ᶠr in 𝓝 (1:ℝ), r∈Ioi 1:= frequently_mem_iff_neBot.mpr
+ have j:∃ᶠ r in 𝓝 (1:ℝ), r∈Ioi 1:= frequently_mem_iff_neBot.mpr
      (show (𝓝[>] (1 : ℝ)).NeBot from inferInstance)
  exact s.boundaryModel.euclideanSphere (j.mono fun r p =>
     ⟨(mem_Ioi.mp p).ne', show 1 ≤ ‖r • t.val‖ from by
@@ -50,8 +50,8 @@ lemma Collar.outer {V}(s:Collar V)(t:unitCircle):∃ᶠy in 𝓝
 
 lemma BoundaryModel.inside {N} {g : FramedCircle} (m : BoundaryModel g N closedUnitDisk)
     (t : unitCircle) :
-     ∃ᶠy in 𝓝 (g.circle t), y∈N\g.support:=by
- have j:∃ᶠr in 𝓝 (1:ℝ), r∈Iio 1:= frequently_mem_iff_neBot.mpr
+     ∃ᶠ y in 𝓝 (g.circle t), y∈N\g.support:=by
+ have j:∃ᶠ r in 𝓝 (1:ℝ), r∈Iio 1:= frequently_mem_iff_neBot.mpr
      (show (𝓝[<] (1 : ℝ)).NeBot from inferInstance)
  exact m.euclideanSphere ((j.and_eventually (eventually_gt_nhds one_pos)).mono fun r p =>
     ⟨(mem_Iio.mp p.1).ne, mem_closedUnitDisk_iff.mpr (by
@@ -76,7 +76,7 @@ lemma CapCondition.area (b : CapCondition G N) (i : I) :
     i).collar.boundary.isCompact_image.isClosed.isOpen_compl.mem_nhds m.2] with y u t
   exact u.trans (and_iff_left t).symm
 lemma CapCondition.reach (b : CapCondition G N) (u : PropagatesOnSheets N P)
-   (h :∀ i, (P ∩ (G i).collar.interiorSupport).Nonempty) : P = Handles.regularLocus N :=
+   (h : ∀ i, (P ∩ (G i).collar.interiorSupport).Nonempty) : P = Handles.regularLocus N :=
   u.full (b.propagates u h)
 
 namespace PropagationData
@@ -106,7 +106,7 @@ lemma sheet :
    AgreeNear (collaredPiece G K i\B) (collaredPiece G K i) N := by
   intro x h
   filter_upwards [eventually_all.mpr fun j => eventually_all.mpr fun n : i ≠ j =>
-      (show ∀ᶠy in 𝓝 x, y∈V\collaredPiece G K j from (b.proper _).mem_nhds
+      (show ∀ᶠ y in 𝓝 x, y∈V\collaredPiece G K j from (b.proper _).mem_nhds
         ⟨b.site _ h.1, fun d => h.2 (b.meets' _ n ⟨h.1, d⟩)⟩)] with y q
   refine ⟨?_, fun m => b.part i m⟩
   intro m
@@ -114,13 +114,13 @@ lemma sheet :
   obtain ⟨j, w⟩ := mem_iUnion.mp m
   exact (not_not.mp fun n => (q j n).2 w) ▸ w
 
-lemma edge(x)(a:x∈(G i).collar.support):∀ᶠy in 𝓝 x,y∈N↔y∈(G i).collar.support∪K i:=
+lemma edge (x) (a : x ∈ (G i).collar.support):∀ᶠ y in 𝓝 x,y∈N↔y∈(G i).collar.support∪K i:=
   b.sheet _ _ ⟨Or.inl a, disjoint_left.mp (b.avoids _) a⟩
 
 lemma collarAgreement :
    AgreeNear (G i).collar.interiorSupport (G i).collar.support N := by
  intro x h
- have e:∀ᶠy in 𝓝 x,y∉K i:= (b.pieces i).compact.isClosed.isOpen_compl.mem_nhds
+ have e:∀ᶠ y in 𝓝 x,y∉K i:= (b.pieces i).compact.isClosed.isOpen_compl.mem_nhds
     (fun d => h.2 (b.overlapsCollar i i ⟨h.1, d⟩).2)
  filter_upwards[b.edge i x h.1, e] with y u v
  exact u.trans (or_iff_left v)
@@ -150,7 +150,7 @@ lemma access (m : BoundaryModel (G i).collar.boundary (K i) closedUnitDisk)
     AccessibleFrom (G i).collar.boundary.support (K i\(G i).collar.boundary.support) P := by
  let s := (G i).collar
  have x := b.seam i m 1
- have e:∀ᶠy in 𝓝 (s.boundary.circle 1), y∈N→(s.boundary.circle 1∈P ↔ y∈P):=
+ have e:∀ᶠ y in 𝓝 (s.boundary.circle 1), y∈N→(s.boundary.circle 1∈P ↔ y∈P):=
     (u.locallyConstant _ x).mp (x.eventually_regular.mono fun _ d l h => l (d h))
  obtain ⟨w, y, z⟩ := ((s.outer 1).and_eventually e).exists
  have j := (z (regularLocus_sub <| u.regular <| a y)).mpr (a y)
@@ -165,8 +165,11 @@ lemma propagates : CapCondition G N := by
    ((G i).collar.regularInterior x m).congrNear
      (b.collarAgreement i _ m)) (h i)
  rw[union_sdiff_distrib]
- refine ((G i).collar.boundary.parametrizedDimension.subset (fun x m => not_not.mp fun n =>
-   m.2 (a ⟨m.1, n⟩))).union ?_
+ have boundary_rest : (G i).collar.support \ P ⊆ (G i).collar.boundary.support := by
+   intro x m
+   by_contra n
+   exact m.2 (a ⟨m.1, n⟩)
+ refine ((G i).collar.boundary.parametrizedDimension.subset boundary_rest).union ?_
  rcases (b.pieces i).propagation with t|t
  · rw[t]; exact (G i).collar.boundary.parametrizedDimension.subset sdiff_subset
  exact t.2 _ _ (b.interiorAgreement i) u (b.access i t.1 u a)

@@ -57,7 +57,6 @@ lemma SheetNeighborhood.exists_open_sheetNeighborhood (c : SheetNeighborhood A B
  obtain ⟨O, m, a⟩ := exists_disjoint_neighborhoods (fun i => k.image_of_continuousOn (c.homeoOn
    i).cont) c.disjoint
  choose V o v g using fun i => (c.homeoOn i).exists_open_extension k
-
  have h:∀ᶠx in 𝓝ˢ K,∀i, CompatibleCharts A B D (J i) x ∧ J i x∈O i ∧ x∈V i:= by
    rw[eventually_all]
    intro i
@@ -73,7 +72,7 @@ lemma SheetNeighborhood.exists_open_sheetNeighborhood (c : SheetNeighborhood A B
     c.coversIntersections⟩
 
 /-- The separates sheets condition `⇑k =ᶠ[𝓝ˢ D] id ∧ A∩k '' B⊆D`. -/
-def SeparatesSheets (A B D:Set M)(k:M≃ₜM):Prop:=
+def SeparatesSheets (A B D : Set M) (k : M ≃ₜ M) :Prop:=
    ⇑k =ᶠ[𝓝ˢ D] id ∧ A∩k '' B⊆D
 
 lemma SheetNeighborhood.exists_separation [CompactSpace M]
@@ -87,7 +86,6 @@ lemma SheetNeighborhood.exists_separation [CompactSpace M]
  obtain ⟨h, f, z⟩ := homeoOn_push (h := fun _ => pushMap ε)
    (fun _ => o) g.homeoOn g.disjoint (fun _ => isCompact_pushRegion l) (fun _ => v)
    (fun _ => continuous_pushMap p) (fun _ => pushMap_bij p) (fun _ _ => pushMap_fixed p)
-
  have safe : ∀ᶠx in 𝓝ˢ D,x∉⋃i,J i '' pushRegion ε:=by
    have m : IsClosed (⋃i, J i '' pushRegion ε) := (isCompact_iUnion fun i =>
      (isCompact_pushRegion l).image_of_continuousOn
@@ -105,7 +103,6 @@ lemma SheetNeighborhood.exists_separation [CompactSpace M]
    rw[z i x a] at m
    exact (avoids_opposite_sheet p (((g.agreesNear i).self_of_nhdsSet _ a).2.1.mp r)
        (((g.agreesNear i).self_of_nhdsSet _ (l a)).1.mp m)).elim
-
  rw[f y (fun z => u (iUnion_mono (fun _ => image_mono v) z))] at m ⊢
  exact Or.resolve_right (c.coversIntersections ⟨m, r⟩) fun w => by
    obtain ⟨i, s, rfl⟩ := mem_iUnion.mp w

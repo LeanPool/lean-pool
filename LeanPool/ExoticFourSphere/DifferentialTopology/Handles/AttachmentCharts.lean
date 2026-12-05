@@ -36,6 +36,7 @@ lemma chart_translation (w) (x) : LocalDiffeoAt (translateFirst w) x :=
     · simp [comp, translateFirst]
     simp [comp, translateFirst]).localDiffeoAt
 
+/-- A local chart for a transverse crossing of two terminal disk maps. -/
 structure CrossingChart (G : TowerFamily I V) (d : G.Terminal → ambientSelfMap)
     (x : complexTwoSpace) where
  /-- First param of `CrossingChart`, of type `G.Terminal× ℂ`. -/
@@ -62,16 +63,16 @@ structure CrossingChart (G : TowerFamily I V) (d : G.Terminal → ambientSelfMap
           secondParam.2 + z.2)))
 
 /-- The in first sheet condition `z.2 = 0 ∧ j = (p.1, p.2 + z.1)`. -/
-def InFirstSheet (p j : G.Terminal× ℂ) (z : complexTwoSpace) : Prop :=
+def InFirstSheet (p j : G.Terminal × ℂ) (z : complexTwoSpace) : Prop :=
  z.2 = 0 ∧ j = (p.1, p.2 + z.1)
 /-- Rev defined by `(z.2, z.1)`. -/
 def rev (z : complexTwoSpace) : complexTwoSpace := (z.2, z.1)
 
 lemma transport_side {χ : ambientSelfMap}
    (a : LocalDiffeoAt χ 0)
-   {p : G.Terminal× ℂ} {i : G.Terminal} {x : ℂ}
+   {p : G.Terminal × ℂ} {i : G.Terminal} {x : ℂ}
    (n : (i, x) = p)
-   (k :∀ w, χ (w, 0) = diskMap (d p.1) (p.2 + w)) :
+   (k : ∀ w, χ (w, 0) = diskMap (d p.1) (p.2 + w)) :
    ∀ᶠzx in 𝓝 ((0:complexTwoSpace),x),
       diskMap (d i) zx.2 = χ zx.1 → InFirstSheet p (i, zx.2) zx.1 := by
  subst p
@@ -106,7 +107,6 @@ lemma TerminalDisks.exists_crossingChart [Finite I] (h : G.TerminalDisks d)
  have E : χ 0 = b.val := by
    rw [←e]
    exact (rp 0).trans (by rw[add_zero]; rfl)
-
  have c:∀ᶠz in 𝓝 0,∀(i:G.Terminal)(x:ℂ),x∈ closedUnitDisk→
      diskMap (d i) x = χ z → InFirstSheet p (i, x) z ∨ InFirstSheet q (i, x) (rev z) := by
     refine eventually_all.mpr fun i => isCompact_closedUnitDisk.eventually_uniform_on_compact
@@ -123,17 +123,20 @@ lemma TerminalDisks.exists_crossingChart [Finite I] (h : G.TerminalDisks d)
          (a.smoothAt.continuousAt.comp (x := (0, x)) (f := Prod.fst) continuousAt_fst) |>.mp w]
            using fun _ d x => (d x).elim
  obtain ⟨M, m, b1⟩ := a.toImmersionAt.inj
+ have first_disk : closedUnitDisk ∈ 𝓝 (p.2 + 0) := by
+   rw [add_zero]
+   exact closedUnitDisk_nhds (h.edges _ t (e ▸ j))
+ have second_disk : closedUnitDisk ∈ 𝓝 (q.2 + 0) := by
+   rw [add_zero]
+   exact closedUnitDisk_nhds (h.edges _ u (g ▸ j))
+ have first_near : ∀ᶠ z : complexTwoSpace in 𝓝 0, p.2 + z.1 ∈ closedUnitDisk :=
+   ((continuous_const.add continuous_fst).tendsto (0 : complexTwoSpace)).eventually first_disk
+ have second_near : ∀ᶠ z : complexTwoSpace in 𝓝 0, q.2 + z.2 ∈ closedUnitDisk :=
+   ((continuous_const.add continuous_snd).tendsto (0 : complexTwoSpace)).eventually second_disk
  obtain ⟨A, i, y, w⟩ := _root_.mem_nhds_iff.mp (inter_mem c (inter_mem m
-     (inter_mem a.near
-       (inter_mem (a.smoothAt.continuousAt.eventually ((G.proper o).eventually_mem (E.symm ▸ j)))
-       (inter_mem
-        ((continuous_const.add continuous_fst).tendsto (0 : complexTwoSpace)
-            (show closedUnitDisk ∈ 𝓝 (p.2 + 0) from by rw[add_zero]; exact closedUnitDisk_nhds
-              (h.edges _ t (e ▸ j))))
-        ((continuous_const.add continuous_snd).tendsto (0 : complexTwoSpace)
-            (show closedUnitDisk ∈ 𝓝 (q.2 + 0) from by rw[add_zero]; exact closedUnitDisk_nhds
-              (h.edges _ u (g ▸ j)))))))))
-
+   (inter_mem a.near
+     (inter_mem (a.smoothAt.continuousAt.eventually ((G.proper o).eventually_mem (E.symm ▸ j)))
+       (inter_mem first_near second_near)))))
  refine ⟨⟨p, q, t, u, n, χ, rp, rq, E, A, y, w, ⟨fun z j => (i j).2.2.1, b1.mono (fun _ j =>
    (i j).2.1)⟩,?_⟩⟩
  rintro ⟨u, v⟩ iz
@@ -202,15 +205,18 @@ lemma exists_short_segment {N : Set complexTwoSpace} (n : N ∈ 𝓝 x) (v : V �
  have a:∀ᶠs in 𝓝 (0:ℝ),∀z∈timeInterval,
    transversePoint (z*s) ∈ c.domain ∧ c.chart (transversePoint (z*s)) ∈ N ∩ U := by
   refine isCompact_Icc.eventually_uniform_on_compact fun z _ =>?_
-  have h:∀ᶠw in 𝓝 (0:complexTwoSpace), w∈c.domain∧ c.chart w∈N∩U:=inter_mem
-    (c.isOpen.mem_nhds c.containsOrigin)
-    ((c.diffeoOn.smoothAt _ c.containsOrigin).continuousAt <| by rw[c.imageCenter]; exact
-      inter_mem n y)
-  exact (show Continuous (fun u : ℝ×ℝ => transversePoint (u.2*u.1)) from
-    continuous_transversePoint.comp
-      (continuous_snd.mul continuous_fst)).tendsto (0, z) |>.eventually (by dsimp; rw[mul_zero,
-        transversePoint_zero]; exact h)
-
+  have image_near : N ∩ U ∈ 𝓝 (c.chart 0) := by
+    rw [c.imageCenter]
+    exact inter_mem n y
+  have h : ∀ᶠ w in 𝓝 (0 : complexTwoSpace), w ∈ c.domain ∧ c.chart w ∈ N ∩ U :=
+    inter_mem (c.isOpen.mem_nhds c.containsOrigin)
+      ((c.diffeoOn.smoothAt _ c.containsOrigin).continuousAt.eventually image_near)
+  have continuous_shift : Continuous (fun u : ℝ × ℝ => transversePoint (u.2 * u.1)) :=
+    continuous_transversePoint.comp (continuous_snd.mul continuous_fst)
+  have near_shift : ∀ᶠ w in 𝓝 (transversePoint (z * 0)),
+      w ∈ c.domain ∧ c.chart w ∈ N ∩ U := by
+    simpa only [mul_zero, transversePoint_zero] using h
+  exact (continuous_shift.tendsto (0, z)).eventually near_shift
  obtain ⟨s, f, g⟩ := ((a.filter_mono (nhdsWithin_le_nhds (s := Ioi 0))).and
    self_mem_nhdsWithin).exists
  exact ⟨s, ⟨g, fun z h => (f z h).1, p.mono (image_subset_iff.mpr fun _ t => (f _ t).2.2)

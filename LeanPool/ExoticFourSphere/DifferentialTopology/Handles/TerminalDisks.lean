@@ -20,14 +20,14 @@ noncomputable section
 namespace DifferentialTopology.Handles
 
 lemma framedDisk_edges {J : Type} {d : J → ambientSelfMap} {V : Set complexTwoSpace}
-    (a :∀ i, Disjoint (d i '' attachingCircle) V) : BoundaryOutside d univ V := fun p x h =>
+    (a : ∀ i, Disjoint (d i '' attachingCircle) V) : BoundaryOutside d univ V := fun p x h =>
   lt_of_le_of_ne (mem_closedUnitDisk_iff.mp x.2) fun e => disjoint_right.mp (a p.1) h ⟨_,
     boundary_subset_attachingCircle (mem_unitCircleSet.mpr e), rfl⟩
 
-lemma PreservesBoundaryCollars.fin {J : Type}[Finite J] {d : J → ambientSelfMap}
+lemma PreservesBoundaryCollars.fin {J : Type} [Finite J] {d : J → ambientSelfMap}
     {V : Set complexTwoSpace} {r : ℝ}
     (i : PreservesBoundaryCollars d r V) (v : r < 1)
-    (p :∀ j, FramedDisk (d j) V)
+    (p : ∀ j, FramedDisk (d j) V)
     (a : GenericDiskFamily d univ V) :
    (doublePointLocus d univ ∩ V).Finite := by
  let A :=⋃j, diskMap (d j) '' closedDisk r
@@ -44,7 +44,6 @@ lemma PreservesBoundaryCollars.fin {J : Type}[Finite J] {d : J → ambientSelfMa
  have l :∀ p ∈ diskParameters (univ : Set J), evaluateDiskFamily d p = x →
    p ∈ boundaryParameters J r := by
     intro p j v
-
     refine ⟨trivial, (lt_of_not_ge (show ¬‖p.2‖ ≤ r from ?_)).le, mem_closedUnitDisk_iff.mp j.2⟩
     exact fun z => n (mem_iUnion.mpr ⟨p.1, p.2, closedDisk_mem.mpr z, v⟩)
  obtain ⟨p, t, q, u, w, d, c⟩ := m
@@ -86,9 +85,10 @@ lemma fin [Finite I] : (G.crossingLocus d).Finite := by
     (nhdsWithin_le_nhds (s := Iio 1)) |>.and self_mem_nhdsWithin).exists
  exact y.fin w b.framed b.genericDisks
 
-lemma iff {p : G.Terminal× ℂ} (m : p ∈ diskParameters univ) :
+lemma iff {p : G.Terminal × ℂ} (m : p ∈ diskParameters univ) :
    evaluateDiskFamily d p ∈ V\G.support ↔ ‖p.2‖<1 := ⟨b.edges _ m, (b.framed p.1).image p.2⟩
-lemma rim {j : G.Terminal} {x : ℂ} (h :‖x‖= 1) : diskMap (d j) x ∈ (G.terminalBoundary j).support :=
+lemma rim {j : G.Terminal} {x : ℂ} (h : ‖x‖ = 1) :
+    diskMap (d j) x ∈ (G.terminalBoundary j).support :=
    (((b.boundaryMatches j).eqOn_attachingCircle (boundary_subset_attachingCircle
      (mem_unitCircleSet.mpr h))).symm ▸
     mem_image_of_mem _ (boundary_subset_attachingCircle (mem_unitCircleSet.mpr h)) : d j (x, 0) ∈ _)
@@ -106,13 +106,14 @@ lemma proper [Finite I] (o : IsOpen V) : IsOpen (V\G.cappedSupport d) := by
 
 lemma update
     (t : RelativeDiskPerturbation d h univ U)
-    (u : U ⊆ V\G.support)
+    (u : U ⊆ V \ G.support)
     (q : GenericDiskFamily h univ U) :
    G.TerminalDisks h := by
  have s (j : G.Terminal) : SameBoundaryGerm (h j) (d j) := by
    refine eventually_nhdsSet_iff_forall.mpr ?_
    rintro _ ⟨x, rfl⟩
-   have e : diskParameters univ (j, x.val) := ⟨trivial, circle_mem_closedDisk x⟩
+   have e : (j, x.val) ∈ diskParameters (univ : Set G.Terminal) :=
+     ⟨trivial, circle_mem_closedDisk x⟩
    exact t.fixedOutside _ e
       (mt (fun w => (b.iff e).mp (u w)) (by simp))
  refine ⟨b.disjoint, t.extend_genericity b.genericDisks q, fun j =>
@@ -122,7 +123,8 @@ lemma update
  · rintro ⟨z, _⟩ ⟨m, rfl⟩
    exact q.localDiffeoAt (j, z) ⟨trivial, m⟩
  intro x m
- have e : diskParameters univ (j, x) := ⟨trivial, mem_closedUnitDisk_iff.mpr m.le⟩
+ have e : (j, x) ∈ diskParameters (univ : Set G.Terminal) :=
+   ⟨trivial, mem_closedUnitDisk_iff.mpr m.le⟩
  by_cases l : evaluateDiskFamily h (j, x) ∈ U
  · exact u l
  change evaluateDiskFamily h (j, x) ∈ V\G.support
@@ -149,13 +151,12 @@ variable {d : G.Terminal → ambientSelfMap}
 /-- Caps on all outgoing circles avoiding the tower family in a prescribed open set. -/
 lemma PairwiseDisjoint.complete [Finite I]
     (a : G.PairwiseDisjoint)
-    (u : U ⊆ V\G.support) (o : IsOpen U)
-    (p :∀ i,∃ f, SameBoundaryGerm f (G.terminalBoundary i).chart ∧ FramedDisk f U) :
+    (u : U ⊆ V \ G.support) (o : IsOpen U)
+    (p : ∀ i, ∃ f, SameBoundaryGerm f (G.terminalBoundary i).chart ∧ FramedDisk f U) :
    ∃ d, G.TerminalDisks d ∧ (∀ p ∈ diskParameters univ, ‖p.2‖<1 → evaluateDiskFamily d p ∈ U) := by
  choose g y f using p
  have n := intact_eventually (V := U) y a.face (fun i =>
      disjoint_left.mpr fun _ m t => (u t).2 (G.outlet_subset _ m))
-
  obtain ⟨_, ⟨i, w⟩, e⟩ :=
    (((eventually_gt_nhds (zero_lt_one' ℝ)).and n).filter_mono
         (nhdsWithin_le_nhds (s := Iio 1)) |>.and self_mem_nhdsWithin).exists

@@ -19,7 +19,8 @@ noncomputable section
 namespace DifferentialTopology.Handles
 
 /-- Coordinates on the transverse square at a paired collar. -/
-def crossingParam (r η : ℝ) (z : unitCircle×ℝ) : twoTorus × ℂ := ((1, z.1), crossingArc r η z.2)
+def crossingParam (r η : ℝ) (z : unitCircle × ℝ) : twoTorus × ℂ := ((1, z.1), crossingArc r η z.2)
+/-- The lift of the crossing coordinates to the thickened torus. -/
 def crossingCoordinatesLift (r η : ℝ) (z : coordinatePlane) : twoTorus × ℂ :=
     crossingParam r η (circleParam z.1, z.2)
 
@@ -56,7 +57,7 @@ lemma smoothAt_localCoordinates (e : p.1.2 = 1) : SmoothAt localCoordinates p :=
       ((circleParam_eq_of_close (by norm_num)).mp (h.symm.trans circleParam_zero.symm))
  unfold localCoordinates; fun_prop
 
-lemma localDiffeoAt_localCoordinates (e : 0<η) : LocalDiffeoAt
+lemma localDiffeoAt_localCoordinates (e : 0 < η) : LocalDiffeoAt
     (localCoordinates ∘ crossingCoordinatesLift r η) 0 := by
  let f := localCoordinates ∘ crossingCoordinatesLift r η
  have b : LeftInverseGerm f (fun z => (z.1, z.2/(η*2))) 0 :=
@@ -72,11 +73,11 @@ lemma localDiffeoAt_localCoordinates (e : 0<η) : LocalDiffeoAt
 
 lemma TransverseSquare.transverseSquare_at_offset
  {χ : twoTorus × ℂ → complexTwoSpace} {W : Set complexTwoSpace}
- (a : 0<η)
+ (a : 0 < η)
  (S : LocalDiffeoAt χ (crossingCoordinatesLift r η 0))
  (c : ContinuousOn (χ ∘ crossingCoordinatesLift r η) centeredSquare)
  (e : MapsTo (χ ∘ crossingCoordinatesLift r η) (punctureOrigin centeredSquare) Wᶜ)
- (v:∀ᶠy in 𝓝 (crossingCoordinatesLift r η 0), χ y∈W↔ y.1.2 = 1∧y.2.im = 0):
+ (v : ∀ᶠ y in 𝓝 (crossingCoordinatesLift r η 0), χ y ∈ W ↔ y.1.2 = 1 ∧ y.2.im = 0) :
  TransverseSquare W (χ (crossingCoordinatesLift r η 0)) (χ ∘ crossingCoordinatesLift r η) :=
    ⟨c, rfl, e, (smoothAt_crossingCoordinatesLift ..).thenComp S.smoothAt,
     TransverseSquare.exists_composition_chart S (by simp_rw [localCoordinates_iff]; exact v)
@@ -84,7 +85,7 @@ lemma TransverseSquare.transverseSquare_at_offset
       (smoothAt_localCoordinates (by simp)) (localCoordinates_iff.mpr (by simp))
         (localDiffeoAt_localCoordinates a)⟩
 
-lemma crossingParam_inj (e : 0<η) : Injective (crossingParam r η) := fun _ _ h => Prod.ext
+lemma crossingParam_inj (e : 0 < η) : Injective (crossingParam r η) := fun _ _ h => Prod.ext
   (Prod.mk.inj (Prod.mk.inj h).1).2 (crossingArc_inj e (Prod.mk.inj h).2)
 
 lemma crossingParam_sq : MapsTo (crossingCoordinatesLift r η) centeredSquare

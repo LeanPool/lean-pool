@@ -120,7 +120,6 @@ lemma outerCollar_sheet {x}
  obtain ⟨y, m, rfl⟩ := h
  have z := halfOpenAnnulus_mem.mpr ⟨⟨m.1.1.le, m.1.2⟩, m.2⟩
  refine ⟨_, _, rfl, a.localDiffeoAt _ z.1, m.2,?_⟩
-
  filter_upwards [eventually_mem_collar_iff a z, continuousAt_fst.norm.eventually
     (isOpen_Ioo.eventually_mem (show ‖y.1‖ ∈ Ioo s 1 from m.1))]
       with v h l
@@ -220,7 +219,7 @@ end Tower
 
 lemma ExteriorStrip.recover_tower {b : CollaredTower V} {l : List StageType}
    (p : ExteriorStrip V b.collar f s)
-   (g : b.tower.HasLevels l) (h : l ≠[]) :
+   (g : b.tower.HasLevels l) (h : l ≠ []) :
    ∃ x : Tower, x.Admissible ∧ SameBoundaryGerm x.attachingBoundary.chart f ∧ x.HasLevels l ∧
      x.interiorSupport = b.support := by
  have k : Disjoint b.tower.interiorSupport (boundaryAnnulus f s) := disjoint_left.mpr <|

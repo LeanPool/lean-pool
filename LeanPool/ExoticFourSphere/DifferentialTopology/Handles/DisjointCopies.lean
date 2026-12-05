@@ -36,6 +36,7 @@ structure CompactSupport (t : CollaredTower V) (d : t.TerminalFamily)
   disjoint : Disjoint D (t.cappedSupport d)
   covers : t.collar.support ⊆ T ∪ D
 
+/-- Existence of disjoint nearby copies of the collared tower with the prescribed boundary data. -/
 def DisjointCopies (t : CollaredTower V) (W R T D : Set complexTwoSpace) (P : circleMap)
     (q : HeightTranslation) : Prop :=
  ∀ {J : Type}[Finite J], ∀ {A : Set ℝ}, A ∈ 𝓝 0 →
@@ -47,7 +48,7 @@ def DisjointCopies (t : CollaredTower V) (W R T D : Set complexTwoSpace) (P : ci
 lemma CompactSupport.exists_open_inessential_neighborhood
    (p : t.CompactSupport d T D P q)
    (s : t.AdmissibleCaps d)
-   (e : IsOpen (V\W))
+   (e : IsOpen (V \ W))
    (z : Disjoint W (t.singletonFamily.cappedSupport d)) :
    ∃ N ⊆ V\W, IsOpen N ∧ t.cappedSupport d ∪ T ⊆ N ∧ InessentialIn V N := by
  have h : t.collar.boundary.support ⊆ T := t.collar.boundary.image_eq_range_circle.symm ▸
@@ -94,14 +95,15 @@ lemma CompactSupport.disjoint_translates
  obtain ⟨B, e, J, o, z⟩ := mem_prod_iff.mp l
  refine ⟨_, inter_mem ((f.and m).and j) (inter_mem e o), _, h,?_,?_⟩
  · rintro a ⟨⟨⟨m, n⟩, g⟩, _⟩
-   exact ⟨fun _ => m _, image_subset_iff.mpr n, disjoint_left.mpr (by rintro _ ⟨x, v,
-     rfl⟩; exact g x v)⟩
+   refine ⟨fun _ => m _, image_subset_iff.mpr n, disjoint_left.mpr ?_⟩
+   rintro _ ⟨x, v, rfl⟩
+   exact g x v
  rintro x ⟨-, u,-⟩ y ⟨-,-, v⟩; exact @z (x, y) ⟨u, v⟩
 
 lemma DisjointSupports.congr
-   {J : Type} {f g : J×Bool → ambientSelfMap} {x : J → complexTwoSpace} {L : J →
+   {J : Type} {f g : J × Bool → ambientSelfMap} {x : J → complexTwoSpace} {L : J →
      Set complexTwoSpace}
-   (a : t.DisjointSupports W T P f x L) (e :∀ i, EqOn (g i) (f i) T) (u : t.BoundaryHomotopy T P) :
+   (a : t.DisjointSupports W T P f x L) (e : ∀ i, EqOn (g i) (f i) T) (u : t.BoundaryHomotopy T P) :
    t.DisjointSupports W T P g x L := by
  have c i : g i ∘ P = f i ∘ P := funext fun j => e i (u.maps (mem_univ j))
  exact ⟨fun j =>
@@ -114,9 +116,9 @@ lemma CompactSupport.exists_injective_supports
    (p : t.CompactSupport d T D P q)
    (l : t.DisjointCopies W R T D P q)
    (s : t.AdmissibleCaps d)
-   (e : IsOpen (V\W))
+   (e : IsOpen (V \ W))
    (z : Disjoint W (t.singletonFamily.cappedSupport d))
-   {J : Type}[Finite J] :
+   {J : Type} [Finite J] :
     ∃ x : J → complexTwoSpace, (∀ j, x j ∈ R) ∧ Injective x ∧ HasDisjointSupports V W
       (admissibleObstacles t W) (range x) := by
  obtain ⟨N, v, o, i, h⟩ := p.exists_open_inessential_neighborhood s e z
@@ -162,7 +164,7 @@ lemma CompactSupport.finiteDisjointSupports
    (p : t.CompactSupport d T D P q)
    (l : t.DisjointCopies W R T D P q)
    (s : t.AdmissibleCaps d)
-   (e : IsOpen (V\W))
+   (e : IsOpen (V \ W))
    (z : Disjoint W (t.singletonFamily.cappedSupport d))
    (o : IsOpen V) (v : W ⊆ V)
    (r : RegularSheetGerm W R) (c : IsPreconnected R) :

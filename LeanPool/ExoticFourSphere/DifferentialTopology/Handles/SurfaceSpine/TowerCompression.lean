@@ -112,6 +112,7 @@ def CompressibleRelativeTo (Z A : Set complexTwoSpace) : Prop :=
 /-- Abbreviation for `(t.outgoingBoundary i).support`. -/
 abbrev outgoingCircle (t : FramedSurface) (i : t.Outlet) := (t.outgoingBoundary i).support
 
+/-- Existence of compact compression graphs on framed surfaces with prescribed boundary points. -/
 def SurfaceCompression : Prop :=
   ∀ (t : FramedSurface) (M : Set complexTwoSpace), M ⊆ t.attachingBoundary.support → M.Finite →
      ∃ S : Set complexTwoSpace, IsCompact S ∧ HasGraphNeighborhood S ∧ M ⊆ S ∧
@@ -272,6 +273,7 @@ lemma compressible_relative_support (leaf : SurfaceCompression) (h : x.Admissibl
    · intro i; rw [←(h.entry i).framedCircle_image_eq, h.contact]
    exact fun _ _ => h.sibling_inter_subset
 
+/-- Compressibility of a parametrized attaching collar onto its boundary circle. -/
 def CollarCompression : Prop :=
     ∀ p : TorusParametrization, Compression (attachingImage p) (p '' attachingCircle)
 

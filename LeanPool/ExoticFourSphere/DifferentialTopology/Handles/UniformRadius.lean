@@ -61,7 +61,7 @@ lemma exists_sites [Finite I] (m : G.TerminalDisks d) (j : G.Terminal) :
    nhdsWithin_le_nhds).mono
        fun r a e => a _ (fun _ _ => ⟨rfl, le_rfl⟩)
 
-lemma argumentLift (b:G.Crossing d):∀ᶠr in 𝓝[>] (0:ℝ),
+lemma argumentLift (b : G.Crossing d):∀ᶠr in 𝓝[>] (0:ℝ),
     ∀ z : ℂ, ‖z‖<r → (z, 0) ∈ (g.charts b).domain := by
  obtain ⟨a, p, t⟩ := Metric.mem_nhds_iff.mp ((immersionAt_column _).smoothAt.continuousAt
    ((g.charts b).isOpen.mem_nhds (show ((0 : ℂ), (0 : ℂ)) ∈ _ from (g.charts b).containsOrigin)))
@@ -102,7 +102,6 @@ lemma Mess.compact_puncturedDisk (j) (m : G.TerminalDisks d) : IsCompact
 
 lemma resolvedSupport_sub : resolvedSupport d T ⊆ G.cappedSupport d := by
  apply union_subset subset_union_left (iUnion_subset fun j =>?_ )
-
  rintro _ ⟨⟨x, z⟩, ⟨a, rfl⟩, rfl⟩
  exact Or.inr ⟨(j, x), ⟨trivial, a.1⟩, rfl⟩
 lemma proper [Finite I] (m : G.TerminalDisks d) (o : IsOpen V) : IsOpen (V\resolvedSupport d T)
@@ -118,7 +117,7 @@ lemma attachingRegion (b : G.Crossing d) : g.aperture s.pos b ∈ (T (g.charts
   b).firstParam.1).sites :=
  (s.sites _).symm ▸ mem_image_of_mem _ (show b ∈ _ from rfl)
 
-lemma deleted (b : G.Crossing d) (z : ℂ) (i :‖z‖<r) :
+lemma deleted (b : G.Crossing d) (z : ℂ) (i : ‖z‖ < r) :
    (g.charts b).firstParam.2 + z ∉ (T (g.charts b).firstParam.1).puncturedDisk := by
  set u := r⁻¹ • z
  have w :‖u‖<1 := by
@@ -138,7 +137,7 @@ lemma absent (b : G.Crossing d) : (g.charts b).firstParam.2 ∉
     (T (g.charts b).firstParam.1).puncturedDisk := by
  simpa using s.deleted b 0 (by simpa using s.pos)
 
-lemma outside_puncturedImages (b : G.Crossing d) (z : ℂ) (w : z ≠ 0) (i :‖z‖<r) :
+lemma outside_puncturedImages (b : G.Crossing d) (z : ℂ) (w : z ≠ 0) (i : ‖z‖ < r) :
     (g.charts b).chart (z, 0) ∉ resolvedSupport d T := by
  have a := (g.charts b).incidence _ (s.chartRadius _ _ i)
  rintro (m|m)
@@ -150,9 +149,9 @@ lemma outside_puncturedImages (b : G.Crossing d) (z : ℂ) (w : z ≠ 0) (i :‖
  exact w n
 
 lemma surjectiveDifferential (m : G.TerminalDisks d)
-    {p q : G.Terminal× ℂ}
+    {p q : G.Terminal × ℂ}
     (i : p.2 ∈ (T p.1).puncturedDisk) (j : q.2 ∈ (T q.1).puncturedDisk)
-    (u :‖p.2‖<1)
+    (u : ‖p.2‖ < 1)
     (e : evaluateDiskFamily d p = evaluateDiskFamily d q) : p = q := by
  by_contra w
  have a : p ∈ diskParameters (univ : Set G.Terminal) := ⟨trivial, i.1⟩
@@ -173,8 +172,8 @@ lemma embedded_puncturedDisk (m : G.TerminalDisks d) (j : G.Terminal) : DiffeoOn
  rintro ⟨x, u⟩ ⟨a, rfl⟩ ⟨y, v⟩ ⟨b, rfl⟩ n
  rcases (mem_closedUnitDisk_iff.mp a.1).eq_or_lt with w|w
  · rcases (mem_closedUnitDisk_iff.mp b.1).eq_or_lt with t|t
-   · have c : attachingCircle (x, 0) := boundary_subset_attachingCircle (mem_unitCircleSet.mpr w)
-     have d : attachingCircle (y, 0) := boundary_subset_attachingCircle (mem_unitCircleSet.mpr t)
+   · have c : (x, 0) ∈ attachingCircle := boundary_subset_attachingCircle (mem_unitCircleSet.mpr w)
+     have d : (y, 0) ∈ attachingCircle := boundary_subset_attachingCircle (mem_unitCircleSet.mpr t)
      exact (G.terminalBoundary j).diffeoOn.injOn c d (Eq.trans ((m.boundaryMatches
        j).eqOn_attachingCircle c).symm
         (Eq.trans n ((m.boundaryMatches j).eqOn_attachingCircle d)))
@@ -186,7 +185,7 @@ end CompatibleSurfaces
 /-- The base interiors subset of `complexTwoSpace`. -/
 def baseInteriors (d : G.Terminal → ambientSelfMap) (T : G.Terminal → HandleSites)
     (j : G.Terminal) : Set complexTwoSpace := d j '' zeroSlice ((T j).puncturedDisk\unitCircleSet)
-lemma norm_lt_one {z : ℂ} {j : G.Terminal} (w : z ∈ (T j).puncturedDisk\unitCircleSet) :‖z‖<1 :=
+lemma norm_lt_one {z : ℂ} {j : G.Terminal} (w : z ∈ (T j).puncturedDisk \ unitCircleSet) :‖z‖<1 :=
   lt_of_le_of_ne (mem_closedUnitDisk_iff.mp w.1.1) (mt mem_unitCircleSet.mpr w.2)
 lemma puncturedImage_subset (j : G.Terminal) : d j '' zeroSlice
     (T j).puncturedDisk ⊆ resolvedSupport d T :=

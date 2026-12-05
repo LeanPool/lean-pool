@@ -23,7 +23,7 @@ variable {A W V : Set complexTwoSpace}
 /-- The meridian trivial locus subset of `complexTwoSpace`. -/
 def meridianTrivialLocus (A W : Set complexTwoSpace) : Set complexTwoSpace :=
     {x|HasTrivialMeridian A W x}
-lemma hasTrivialMeridian_up (o : IsOpen A) (u : IsOpen (A\W)) (l : W ⊆ A) :
+lemma hasTrivialMeridian_up (o : IsOpen A) (u : IsOpen (A \ W)) (l : W ⊆ A) :
     PropagatesOnSheets W (meridianTrivialLocus A W) := by
  refine ⟨fun _ x => x.1,?_,?_⟩
  · intro x d
@@ -44,8 +44,8 @@ namespace TowerFamily
 variable {I : Type} {G : TowerFamily I V}
 
 lemma CapCondition.pulls
-    (b : CapCondition G W) (o : IsOpen A) (u : IsOpen (A\W)) (l : W ⊆ A)
-    (g :∀ i, (meridianTrivialLocus A W ∩ (G i).collar.interiorSupport).Nonempty) :
+    (b : CapCondition G W) (o : IsOpen A) (u : IsOpen (A \ W)) (l : W ⊆ A)
+    (g : ∀ i, (meridianTrivialLocus A W ∩ (G i).collar.interiorSupport).Nonempty) :
     LiftsMeridians (A\W) A := by
   have h := b.reach (hasTrivialMeridian_up o u l) g
   refine regularSheetPoint_trivialTransport o u ?_ (fun _ x => h.symm ▸ x.2
@@ -56,7 +56,7 @@ lemma CapCondition.pulls
 
 lemma exists_regular_trivialMeridian_neighborhood {g : FramedCircle}
    (l : BoundaryModel g W {z|1 ≤‖z‖}) (r : g.support ⊆ A)
-   (o : IsOpen A) (u : IsOpen (A\W)) :
+   (o : IsOpen A) (u : IsOpen (A \ W)) :
     ∃t:unitCircle,∀ᶠx in 𝓝 (g.circle t), x∈regularLocus W→HasTrivialMeridian A W x:= by
  let χ := outletCorner ∘ (fun x : complexTwoSpace =>-x)
  have c : LocalDiffeoAt χ 0 := (LocalDiffeoAt.lin (ContinuousLinearEquiv.neg ℝ) (0
@@ -81,8 +81,8 @@ lemma exists_regular_trivialMeridian_neighborhood {g : FramedCircle}
    (q.mono fun _ t n h => (n (t.mp h)).elim)⟩
 
 lemma PairwiseDisjoint.loose [Finite I] (b : G.PairwiseDisjoint) (o : IsOpen A)
-    (u : IsOpen (A\G.support)) (v : G.support ⊆ A)
-    (l :∀ i, (G i).tower.HasLevels []) :
+    (u : IsOpen (A \ G.support)) (v : G.support ⊆ A)
+    (l : ∀ i, (G i).tower.HasLevels []) :
    LiftsMeridians (A\G.support) A := by
  apply b.propagates.pulls o u v
  intro i

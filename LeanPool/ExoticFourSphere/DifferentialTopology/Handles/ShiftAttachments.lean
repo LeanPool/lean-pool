@@ -37,7 +37,7 @@ lemma CrossingPath.crossingPath_of_surface
    {f : complexTwoSpace → complexTwoSpace}
    (n : Continuous f)
    (s : f '' c.image ⊆ S)
-   (v :∀ i : c.Outlet, TrivialBoundaryTransport F (f ∘ (c.outgoingBoundary i).circle)) :
+   (v : ∀ i : c.Outlet, TrivialBoundaryTransport F (f ∘ (c.outgoingBoundary i).circle)) :
    ∃ a, CrossingPath S F (f ∘ c.attachingBoundary.circle) a := by
  set x := fun i : c.Outlet => f ∘ (c.outgoingBoundary i).circle
  set a := (show (range x).Finite from finite_range _).toFinset
@@ -71,14 +71,12 @@ lemma AdmissibleCaps.exists_crossingPath
  have g : (Tower.attach r k).Admissible := u ▸ t.admissible
  have p :∀ i : (Tower.attach r k).Terminal, TrivialBoundaryTransport (t.cappedCircles d)
    ((Tower.attach r k).terminalBoundary i).circle := by
-
    rw[←u]
    exact fun i => (b.terminals.trivialBoundaryTransport ⟨(), i⟩).mono subset_union_right
  rw[←t.sameBoundary.circle_eq, u]
  rw[u] at s
  apply CrossingPath.crossingPath_of_surface h ((image_mono (show r.surface.image ⊆ _ from
    subset_union_left)).trans s)
-
  intro i
  let l : r.Outlet := ⟨i, Or.inl rfl⟩
  rw [show (r.surface.outgoingBoundary i).circle = (k l).attachingBoundary.circle from (g.entry
@@ -89,22 +87,23 @@ lemma AdmissibleCaps.exists_crossingPath
        ((show (Tower.attach r k).attachingCircles ⊆ t.cappedCircles d from u ▸ subset_union_left))))
    (fun j => p ⟨l, j⟩)
 
+/-- The collar boundary circle after the ambient motion. -/
 def movedBoundary (t : CollaredTower V) (f : complexTwoSpace → complexTwoSpace) : circleMap :=
     f ∘ t.collar.boundary.circle
 
-lemma AdmissibleCaps.exists_relative_perturbation {J : Type}[Finite J]
+lemma AdmissibleCaps.exists_relative_perturbation {J : Type} [Finite J]
    (b : t.AdmissibleCaps d)
    {f : J → complexTwoSpace → complexTwoSpace} {R : J → Set complexTwoSpace}
-   (cs :∀ j, Continuous (f j))
+   (cs : ∀ j, Continuous (f j))
    (o : IsOpen O)
-   (y : O ⊆ V\t.support)
-   (c :∀ j, IsCompact (R j))
-   (w :∀ j, CountablyParametrized 2 (R j))
-   (u :∀ j, f j '' t.tower.attachingCircles ⊆ R j)
-   (e :∀ j, f j '' t.cappedCircles d ⊆ O)
+   (y : O ⊆ V \ t.support)
+   (c : ∀ j, IsCompact (R j))
+   (w : ∀ j, CountablyParametrized 2 (R j))
+   (u : ∀ j, f j '' t.tower.attachingCircles ⊆ R j)
+   (e : ∀ j, f j '' t.cappedCircles d ⊆ O)
    (a : Pairwise (Disjoint on R))
    (s : Pairwise (fun j k => Disjoint (f j '' t.cappedCircles d) (R k)))
-   (l :∀ j, Disjoint (R j) (diskImages d univ)) :
+   (l : ∀ j, Disjoint (R j) (diskImages d univ)) :
  ∃ (g : t.TerminalFamily) (K : J → Set complexTwoSpace),
    t.singletonFamily.TerminalDisks g ∧ RelativeDiskPerturbation d g univ O ∧
    Pairwise (Disjoint on K) ∧

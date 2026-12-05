@@ -22,6 +22,7 @@ namespace DifferentialTopology.Handles.WhitneyDisk
 
 variable {N I : Type}
 
+/-- The orthogonal splitting of three-space into the complex plane and real axis. -/
 def sphereSplitting : OrthogonalSplit (euclidean 3) ℂ ℝ :=
   splitOfDim (by simp[Complex.finrank_real_complex])
 
@@ -51,6 +52,7 @@ lemma sphericalArc_sep {t u} {x y} (a : x ∈ realSegment) (b : y ∈ realSegmen
  subst u
  exact ⟨rfl, add_right_cancel h⟩
 
+/-- The point on the sphere assigned to the pole or to the selected intersection endpoint. -/
 def pairedParameter (r : N → ℝ) : intersectionIndex I N → twoSphere
  | .inl _ => sphereSplitting.reflect.pole
  | .inr (n, s) => sphericalArc (r n) (signedEndpoint s)
@@ -125,6 +127,7 @@ lemma DisjointCharts.arc_endpoint (a : DisjointCharts g x F) (l : FramedTwoSpher
     (n s) : embeddedArcs l g F n (signedEndpoint s) = intersectionPoint l g x (.inr (n, s)) := by
   rw [embeddedArcs, comp_apply, a.endpoints]; rfl
 
+/-- The distinguished points on the core spheres at the chosen parameters. -/
 def distinguishedIntersections (l : FramedTwoSpheres I M) (x : I → twoSphere) :=
     range fun i => coreSphere l i (x i)
 

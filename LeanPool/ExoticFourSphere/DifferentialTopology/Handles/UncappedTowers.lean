@@ -98,8 +98,9 @@ lemma extend_adapted_translation {T : Set complexTwoSpace}
    ∃ r : HeightTranslation, r.GlobalTranslation ∧
      r.TranslatesNear (t.tower.attachingCircles ∪ T) (t.cappedSupport d ∪ T) ∧ r.SameGerm q T := by
  obtain ⟨p, m, f⟩ := b.exists_adapted_translation
- have o : t.cappedSupport d ∩ T ⊆ t.collar.boundary.support := by rw[←b.inter_collar_eq]; exact
-   inter_subset_inter Subset.rfl a
+ have o : t.cappedSupport d ∩ T ⊆ t.collar.boundary.support := by
+   rw [←b.inter_collar_eq]
+   exact inter_subset_inter Subset.rfl a
  obtain ⟨v, n, _, k⟩ := m.glue s (t.tower.compact_sheets) (b.compact) c c
     inter_subset_right
     (by rw[inter_comm]; exact o.trans inlet_subset_sheetUnion)

@@ -23,7 +23,7 @@ variable {V U R : Set complexTwoSpace}
 namespace Tower
 variable {x : Tower} {l k : List StageType}
 
-lemma not_leaf_of_depth (h : x.HasLevels l) (v : l ≠[]) :¬x.IsTerminal := by
+lemma not_leaf_of_depth (h : x.HasLevels l) (v : l ≠ []) :¬x.IsTerminal := by
    intro w
    have i := eq_leaf_of_depth_nil w
    have j := congr_arg (fun x => x.HasLevels l) i
@@ -50,7 +50,7 @@ lemma Admissible.exists_framedDisk (h : x.Admissible)
 
 /-- Truncating before a partially capped stage gives an inessential neighborhood. -/
 lemma Admissible.inessentialNeighborhood_truncate
-   (t : x.Admissible) (g : x.HasLevels (l++k))
+   (t : x.Admissible) (g : x.HasLevels (l ++ k))
    (e : StageType.partiallyCapped ∈ k)
    (o : IsOpen V) (v : x.support ⊆ V) :
    ∃ y : Tower, y.Admissible ∧ SameBoundaryGerm y.attachingBoundary.chart
@@ -85,7 +85,7 @@ lemma trivialBoundaryTransport
  exact x.admissible.bounded e g (x.image.trans u)
 
 lemma inessentialNeighborhood_truncate
-   (g : x.tower.HasLevels (l++k))
+   (g : x.tower.HasLevels (l ++ k))
    (e : StageType.partiallyCapped ∈ k)
    (o : IsOpen V) :
    ∃ y : CollaredTower V, y.collar = x.collar ∧ y.support ⊆ x.support ∧ y.tower.HasLevels l ∧
@@ -99,7 +99,7 @@ lemma exists_diskFamily
    {u : Tower} {a : u.Terminal → Tower}
    (g : x.tower = u.extend a)
    (y : u.CompatibleTerminals a)
-   (f :∀ i, (a i).HasLevels k)
+   (f : ∀ i, (a i).HasLevels k)
    (e : StageType.partiallyCapped ∈ k)
    (v : x.tower.support ⊆ U) (o : IsOpen V) (w : IsOpen U)
    (j : U ⊆ V) :
@@ -142,7 +142,7 @@ structure AdmissibleCaps (t : CollaredTower V) (d : t.TerminalFamily) : Prop whe
    inessentialNeighborhood : HasInessentialNeighborhood V (t.tower.support ∪ diskImages d univ)
 
 lemma exists_admissibleCaps
-   (g : x.tower.HasLevels ((.uncapped::l)++[.partiallyCapped]))
+   (g : x.tower.HasLevels ((.uncapped::l) ++ [.partiallyCapped]))
    (w : HasInessentialNeighborhood V x.tower.support)
    (o : IsOpen V) (u : IsOpen U)
    (v : x.support ⊆ U) :

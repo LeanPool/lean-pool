@@ -194,6 +194,7 @@ lemma outer_regularSheetPoint {y} (e : y ∈ (h.boundaryCircle i).chart '' diskE
  filter_upwards [u, continuousAt_fst.norm.eventually (lt_mem_nhds (show 1<‖z.1‖ from t.1))]
      with x v w using v.trans (and_iff_right w.le)
 
+/-- The collar around the chosen boundary circle in the exterior chart. -/
 def boundaryCollar : Collar (exteriorImage A B q) :=
  {boundary := h.boundaryCircle i
   support := (q ∘ J i) '' openCollar r

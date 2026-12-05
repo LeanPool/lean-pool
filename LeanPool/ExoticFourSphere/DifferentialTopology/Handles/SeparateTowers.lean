@@ -19,7 +19,7 @@ noncomputable section
 namespace DifferentialTopology.Handles
 
 lemma trim_pair
-   {P:ℂ× ℂ→Prop}(h:∀x∈unitCircleSet,∀ y∈unitCircleSet, ∀ᶠz in 𝓝 (x,y),P z):
+   {P : ℂ × ℂ → Prop} (h : ∀ x ∈ unitCircleSet, ∀ y ∈ unitCircleSet, ∀ᶠ z in 𝓝 (x, y), P z) :
    ∀ᶠr:ℝ in 𝓝 1,∀u∈closedUnitAnnulus r,∀v∈closedUnitAnnulus r,P (u,v):=by
  obtain ⟨a, e, c⟩ := Metric.eventually_nhds_iff.mp <|
     (isCompact_closedUnitDisk.prod isCompact_closedUnitDisk).eventually_forall_fiber
@@ -67,14 +67,14 @@ lemma SameBoundaryGerm.close {f g : ambientSelfMap} (h : SameBoundaryGerm f g) :
    ∀ᶠr:ℝ in 𝓝 1, EqOn (diskMap f) (diskMap g) (closedUnitAnnulus r):=
      (eventually_zeroSlice_subset h).mono fun _ p _ m=>p ⟨m,mem_singleton 0⟩
 
-variable {J : Type}[Finite J] {z : J → FramedCircle} {d : J → ambientSelfMap} {V
+variable {J : Type} [Finite J] {z : J → FramedCircle} {d : J → ambientSelfMap} {V
   : Set complexTwoSpace}
 
 /-- Caps headed immediately into V from outside have disjoint short collars in V. -/
 lemma intact_eventually
-    (s :∀ j, SameBoundaryGerm (d j) (z j).chart)
+    (s : ∀ j, SameBoundaryGerm (d j) (z j).chart)
     (p : Pairwise (fun i j => OppositeCollars (z i) (z j)))
-    (w :∀ j, Disjoint (z j).support V) :
+    (w : ∀ j, Disjoint (z j).support V) :
    ∀ᶠr:ℝ in 𝓝 1, PreservesBoundaryCollars d r V:=by
  filter_upwards [eventually_all.mpr fun i => (s i).close,
    eventually_all.mpr fun i => (z i).inj_close,
@@ -88,7 +88,6 @@ lemma intact_eventually
  change diskMap (d i) x ∈ V at v
  have b := (f i t.2).symm.trans (h.trans (f j u.2))
  rw[f i t.2] at v
-
  by_cases n : i = j
  · subst j
    exact Prod.ext rfl <| a _ t.2 u.2 b

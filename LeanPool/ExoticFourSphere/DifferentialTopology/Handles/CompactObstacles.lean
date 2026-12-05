@@ -18,7 +18,7 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
-lemma TrivialForAllTransports.compact {X : Type}[TopologicalSpace X] {U : Set X}
+lemma TrivialForAllTransports.compact {X : Type} [TopologicalSpace X] {U : Set X}
     {p : timeParameter → X}
     (m : ContinuousInto p U) (l : p 1 = p 0) (d : TrivialForAllTransports U p) :
     ∃ K, IsCompact K ∧ K ⊆ U ∧ TrivialForAllTransports K p := by
@@ -58,7 +58,7 @@ lemma exists_transverseMarker_of_trivialMeridian (g : HasTrivialMeridian A W x) 
      _ d)) l.loop.symm⟩
 
 lemma KillsLocalMeridian.of_inter {P : Set complexTwoSpace}
-   (a :∀ T, IsOpen T → K ⊆ T → T ⊆ P → ∃ N ∈ 𝓝 x, HasInessentialNeighborhood (T\W) (N\W))
+   (a : ∀ T, IsOpen T → K ⊆ T → T ⊆ P → ∃ N ∈ 𝓝 x, HasInessentialNeighborhood (T \ W) (N \ W))
    (i : K ⊆ P) (o : IsOpen P) :
     KillsLocalMeridian W K x := by
  intro T h l
@@ -66,12 +66,12 @@ lemma KillsLocalMeridian.of_inter {P : Set complexTwoSpace}
  exact ⟨_, j, w.mono Subset.rfl (sdiff_subset_sdiff_left inter_subset_left)⟩
 
 lemma small_proper
-    {X : Type}[TopologicalSpace X] {V U W : Set X}
-    (p : IsOpen (V\W)) (s : IsOpen U) (t : U ⊆ V) : IsOpen (U\W) := by
+    {X : Type} [TopologicalSpace X] {V U W : Set X}
+    (p : IsOpen (V \ W)) (s : IsOpen U) (t : U ⊆ V) : IsOpen (U\W) := by
    convert s.inter p; grind
 
 lemma HasTrivialMeridian.exists_meridianSupport
-    (g : HasTrivialMeridian A W x) (t : A ⊆ V) (o : IsOpen A) (u : IsOpen (A\W))
+    (g : HasTrivialMeridian A W x) (t : A ⊆ V) (o : IsOpen A) (u : IsOpen (A \ W))
     (w : InessentialIn V A) :
     ∃ K ⊆ A, MeridianSupport V W x K := by
  obtain ⟨μ, S, p, d, m, i, a⟩ := exists_transverseMarker_of_trivialMeridian g o (o.mem_nhds g.2.1)
@@ -83,7 +83,6 @@ lemma HasTrivialMeridian.exists_meridianSupport
  · rintro y ⟨(h|h), z⟩
    · exact not_not.mp fun j => (d.puncturedSubset ⟨h, j⟩).2 z
    exact ((l h).2 z).elim
-
  intro Q h v q
  have n := h.mem_nhds (v (Or.inl d.containsCenter))
  have r : DefiningSubmersion (Q\W) μ x := by
@@ -146,10 +145,10 @@ def HasMeridianSupportIn (V W A : Set complexTwoSpace) (x : complexTwoSpace) :
     Prop :=∃ K ⊆ A, MeridianSupport V W x K
 
 lemma HasMeridianSupportIn.propagate_pathConnected {L : Set complexTwoSpace}
-    (o : IsOpen A) (p : IsOpen (V\W))
+    (o : IsOpen A) (p : IsOpen (V \ W))
     (t : HasMeridianSupportIn V W A x)
     (l : L ⊆ A) (g : L ⊆ regularLocus W) (c : IsCompact L) (u : HasInessentialNeighborhood V L)
-    (h:IsPreconnected L)(i:x∈L):
+    (h : IsPreconnected L) (i : x ∈ L) :
     ∀y∈L,HasMeridianSupportIn V W A y:=by
  obtain ⟨K, m, k⟩ := t
  obtain ⟨N, n, a, b, v, e⟩ := (k.union_inessential (g.trans regularLocus_sub) c u).local o

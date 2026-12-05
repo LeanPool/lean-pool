@@ -31,12 +31,13 @@ lemma LiftsMeridians.after (a : LiftsMeridians U T) (b : LiftsMeridians T V) : L
 variable {z : FramedCircle}
 
 lemma FramedCircle.close_fill
-   (a : HasBoundaryModel z (V\U))
+   (a : HasBoundaryModel z (V \ U))
    (o : IsOpen U) (w : IsOpen V) (p : LiftsMeridians U V)
    (f : TrivialBoundaryTransport V z.circle) :
    ∃ d, SameBoundaryGerm d z.chart ∧ FramedDisk d U := by
- have g : z.support ⊆ V := by rw[FramedCircle.image_eq_range_circle]; exact range_subset_iff.mpr
-   f.mapsInto
+ have g : z.support ⊆ V := by
+   rw [FramedCircle.image_eq_range_circle]
+   exact range_subset_iff.mpr f.mapsInto
  obtain ⟨r, ⟨⟨⟨x, b⟩, c⟩, y⟩, i⟩ :=
    ((((eventually_gt_nhds (zero_lt_one' ℝ)).and a.close).and z.diffeoOn_close |>.and
      (z.open_close (w.mem_nhdsSet.mpr g))).filter_mono
@@ -45,7 +46,6 @@ lemma FramedCircle.close_fill
        (fun y m t => scaledCircle_zeroSlice m (x.le.trans m.1) t)
  have u : TrivialBoundaryTransport V (z.chart ∘ scaledCircle r) :=
    TrivialBoundaryTransport.of_homotopic ((l.join c.cont y)) <| by rw [scaledCircle_one]; exact f
-
  have h (a) (e : a ∈ closedUnitAnnulus r) (m :‖a‖<1) : diskMap z.chart a ∈ U :=
    not_not.mp fun t => b _ e m ⟨y (show (a, 0) ∈ zeroSlice _ from ⟨e, rfl⟩), t⟩
  have v : TrivialBoundaryTransport U (z.chart ∘ scaledCircle r) := p.transport _
@@ -80,7 +80,6 @@ lemma ExteriorCondition.exists_diskFamily_disjoint
    change IsOpen ((V\Y)\_)
    rw[show (V\Y)\G.support = (V\Y) ∩ (V\G.support) by grind]
    exact t.openExterior.inter <| G.proper o
-
  obtain ⟨d, m, h⟩ := t.disjoint.complete (U := U)
     (sdiff_subset_sdiff_left sdiff_subset) e (fun i =>
        FramedCircle.close_fill (V := V) (by

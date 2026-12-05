@@ -66,14 +66,16 @@ lemma HasInessentialNeighborhoods.union (p : IsOpen (V \ X)) (v : X ⊆ V)
 lemma HasInessentialNeighborhoods.join
     {I : Type} {Y : I → Set complexTwoSpace}
     {S : Set I} (s : S.Finite)
-    (p : IsOpen (V\X)) (v : X ⊆ V) (w : HasInessentialNeighborhoods V X)
-    (k :∀ i ∈ S, IsCompact (Y i)) (l :∀ i ∈ S, Y i ⊆ V)
-    (a :∀ i ∈ S, HasInessentialNeighborhood V (Y i))
-    (d :∀ i ∈ S,∀ j ∈ S, i ≠ j → Y i ∩ Y j ⊆ X)
-    (t :∀ i ∈ S, IsPreconnected (X ∩ Y i)) :
+    (p : IsOpen (V \ X)) (v : X ⊆ V) (w : HasInessentialNeighborhoods V X)
+    (k : ∀ i ∈ S, IsCompact (Y i)) (l : ∀ i ∈ S, Y i ⊆ V)
+    (a : ∀ i ∈ S, HasInessentialNeighborhood V (Y i))
+    (d : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → Y i ∩ Y j ⊆ X)
+    (t : ∀ i ∈ S, IsPreconnected (X ∩ Y i)) :
    HasInessentialNeighborhoods V (X ∪⋃i ∈ S, Y i) := by
  induction S, s using Finite.induction_on with
- | empty => simp; exact w
+ | empty =>
+   simpa only [mem_empty_iff_false, iUnion_of_empty, iUnion_empty, empty_subset, sup_of_le_left]
+     using w
  | @insert i S n s ih =>
    have m := mem_insert i S
    have r := subset_insert i S

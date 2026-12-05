@@ -28,6 +28,20 @@ structure MeridianNeighborhood (V W : Set complexTwoSpace) (x : complexTwoSpace)
    supportsMeridian :∀ K, L ⊆ K → IsCompact K → HasInessentialNeighborhood V K → Disjoint (K\L) W →
             (∀ u, TrivialBoundaryTransport (K\W) (p u)) → MeridianSupport V W x K
 
+lemma RelativeDiskPerturbation.second_diskImages
+   {I : Type} {d g : I → ambientSelfMap} {A : Set I}
+   (a : RelativeDiskPerturbation d g A U) : diskImages g A ⊆ diskImages d A ∪ U := by
+  rintro _ ⟨p, m, rfl⟩
+  by_cases e : evaluateDiskFamily g p ∈ U
+  · exact Or.inr e
+  exact Or.inl ⟨p, m, (a.movesInside _ m e).eval_eq⟩
+
+lemma RelativeDiskPerturbation.support_subset_union
+   {I : Type} {G : TowerFamily I V} {d g : G.Terminal → ambientSelfMap}
+   (a : RelativeDiskPerturbation d g univ U) : G.cappedSupport g ⊆ G.cappedSupport d ∪ U := by
+  unfold TowerFamily.cappedSupport; rw [union_assoc G.support]
+  exact union_subset_union Subset.rfl a.second_diskImages
+
 namespace CollaredTower
 variable {t : CollaredTower V} {d : t.TerminalFamily} {J : Type}
 
@@ -38,35 +52,36 @@ def translatedSupport (t : CollaredTower V) (T : Set complexTwoSpace) (h : ambie
 
 /-- Disjoint supports for the meridians in a chart of the paired collars. -/
 structure DisjointSupports (t : CollaredTower V) (W T : Set complexTwoSpace) (P : circleMap)
-   (h : J×Bool → ambientSelfMap)
+   (h : J × Bool → ambientSelfMap)
    (x : J → complexTwoSpace) (L : J → Set complexTwoSpace) : Prop where
    neighborhoods : ∀ j, MeridianNeighborhood V W (x j) (L j) (fun u => h (j, u) ∘ P)
    disjoint : Pairwise (Disjoint on L)
    allowedOverlaps : ∀ j u, L j ∩ h (j, u) '' T = range (h (j, u) ∘ P)
    avoidsOthers : ∀ j k, j ≠ k →∀ u, Disjoint (L j) (h (k, u) '' T)
 
+/-- A homotopy in the given region from the new boundary loop to the collar boundary. -/
 def BoundaryHomotopy (t : CollaredTower V) (T : Set complexTwoSpace) (P : circleMap) :=
     HomotopicOn P t.collar.boundary.circle univ T
 
-variable {P : circleMap} {h : J×Bool → ambientSelfMap} {x : J → complexTwoSpace} {L : J →
+variable {P : circleMap} {h : J × Bool → ambientSelfMap} {x : J → complexTwoSpace} {L : J →
   Set complexTwoSpace}
 namespace DisjointSupports
-variable {Y : Set complexTwoSpace} {K : J×Bool → Set complexTwoSpace}
+variable {Y : Set complexTwoSpace} {K : J × Bool → Set complexTwoSpace}
 
 lemma surgeryPresentation (s : t.DisjointSupports W T P h x L)
    {O : Set complexTwoSpace}
    (u : t.BoundaryHomotopy T P)
-   (cs :∀ i, Continuous (h i))
-   (dn :∀ j, Disjoint (L j) O)
-   (dv :∀ j i, Disjoint (L j) (h i '' t.tower.attachingCircles))
-   (b :∀ i, t.translatedSupport T (h i) ⊆ K i)
-   (l :∀ i, K i ⊆ t.translatedSupport T (h i) ∪ O)
-   (y :∀ i, Disjoint W (K i))
+   (cs : ∀ i, Continuous (h i))
+   (dn : ∀ j, Disjoint (L j) O)
+   (dv : ∀ j i, Disjoint (L j) (h i '' t.tower.attachingCircles))
+   (b : ∀ i, t.translatedSupport T (h i) ⊆ K i)
+   (l : ∀ i, K i ⊆ t.translatedSupport T (h i) ∪ O)
+   (y : ∀ i, Disjoint W (K i))
    {S : Set (Set complexTwoSpace)} (m : Y ∈ S)
    (a : Pairwise (Disjoint on K))
-   (f :∀ i, IsCompact (K i)) (w :∀ i, HasInessentialNeighborhood V (K i))
-   (ld :∀ j, Disjoint (L j) Y) (kd :∀ j, Disjoint (K j) Y)
-   (p :∀ i, TrivialBoundaryTransport (K i) (t.movedBoundary (h i))) :
+   (f : ∀ i, IsCompact (K i)) (w : ∀ i, HasInessentialNeighborhood V (K i))
+   (ld : ∀ j, Disjoint (L j) Y) (kd : ∀ j, Disjoint (K j) Y)
+   (p : ∀ i, TrivialBoundaryTransport (K i) (t.movedBoundary (h i))) :
   Injective x ∧ HasDisjointSupports V W S (range x) := by
  have tr (i) : h i '' T ⊆ K i := (image_mono subset_union_right).trans (b i)
  have qu (i) : HomotopicOn (h i ∘ P) (t.movedBoundary (h i)) univ (K i) :=
@@ -80,7 +95,6 @@ lemma surgeryPresentation (s : t.DisjointSupports W T P h x L)
    · exact (disjoint_left.mp (dv j i) m q).elim
    · exact ⟨m, q⟩
    exact (disjoint_left.mp (dn _) m q).elim
-
  set R := fun j => L j ∪⋃u, K (j, u)
  apply TowerFamily.exists_injective_supported (K := R) _ _ m (fun j => disjoint_union_left.mpr
    ⟨ld j, disjoint_iUnion_left.mpr fun i => kd _⟩)
@@ -95,8 +109,9 @@ lemma surgeryPresentation (s : t.DisjointSupports W T P h x L)
      rw[←biUnion_univ]
      refine HasInessentialNeighborhood.iUnion (s.neighborhoods j).compact finite_univ (fun i _
        => f _)
-       (fun i _ => by rw[lk, s.allowedOverlaps]; exact isPreconnected_range
-         (continuousOn_univ.mp (qu _).cont))
+       (fun i _ => by
+         rw [lk, s.allowedOverlaps]
+         exact isPreconnected_range (continuousOn_univ.mp (qu _).cont))
        (fun i _ v _ n z r => False.elim (disjoint_left.mp
           (a (show (j, i) ≠ (j, v) from mt (congrArg Prod.snd) n)) r.1 r.2))
        (s.neighborhoods j).inessentialNeighborhood (fun _ _ => w _)
@@ -111,20 +126,6 @@ lemma surgeryPresentation (s : t.DisjointSupports W T P h x L)
     disjoint_union_right.mpr ⟨(m _ _ n.symm).symm, disjoint_iUnion_left.mpr fun i =>
        disjoint_iUnion_right.mpr fun v => a (show (j, i) ≠ (k, v) from mt (congrArg Prod.fst) n)⟩⟩
 
-lemma _root_.ExoticFourSphere.DifferentialTopology.Handles.RelativeDiskPerturbation.second_diskImages
-   {I : Type} {d g : I → ambientSelfMap} {A : Set I}
-   (a : RelativeDiskPerturbation d g A U) : diskImages g A ⊆ diskImages d A ∪ U := by
-  rintro _ ⟨p, m, rfl⟩
-  by_cases e : evaluateDiskFamily g p ∈ U
-  · exact Or.inr e
-  exact Or.inl ⟨p, m, (a.movesInside _ m e).eval_eq⟩
-
-lemma _root_.ExoticFourSphere.DifferentialTopology.Handles.RelativeDiskPerturbation.support_subset_union
-   {I : Type} {G : TowerFamily I V} {d g : G.Terminal → ambientSelfMap}
-   (a : RelativeDiskPerturbation d g univ U) : G.cappedSupport g ⊆ G.cappedSupport d ∪ U := by
-  unfold TowerFamily.cappedSupport; rw [union_assoc G.support]
-  exact union_subset_union Subset.rfl a.second_diskImages
-
 /-- The finite-stage pairing mechanism. -/
 lemma exists_injective_supports [Finite J] (s : t.DisjointSupports W T P h x L)
    (p : t.BoundaryHomotopy T P) (k : IsCompact T) (r : CountablyParametrized 2 T)
@@ -132,14 +133,14 @@ lemma exists_injective_supports [Finite J] (s : t.DisjointSupports W T P h x L)
    (z : Disjoint W (t.singletonFamily.cappedSupport d))
    {N : Set complexTwoSpace}
    (i : t.cappedSupport d ⊆ N)
-   (u : IsOpen N) (v : N ⊆ V\W) (q : InessentialIn V N)
-   (c :∀ j x, SmoothAt (h j) x)
-   (plate :∀ j, t.translatedSupport T (h j) ⊆ N \ t.singletonFamily.cappedSupport d)
-   (spear :∀ j, h j '' t.cappedCircles d ⊆ N \ t.support)
+   (u : IsOpen N) (v : N ⊆ V \ W) (q : InessentialIn V N)
+   (c : ∀ j x, SmoothAt (h j) x)
+   (plate : ∀ j, t.translatedSupport T (h j) ⊆ N \ t.singletonFamily.cappedSupport d)
+   (spear : ∀ j, h j '' t.cappedCircles d ⊆ N \ t.support)
    (o : Pairwise (fun i j => Disjoint (t.translatedSupport T (h i)) (t.translatedSupport T (h j))))
    (off : Pairwise (fun i j => Disjoint (h i '' t.cappedCircles d) (t.translatedSupport T (h j))))
-   (dv :∀ j i, Disjoint (L j) (h i '' t.cappedCircles d))
-   (ld :∀ j, Disjoint (L j) (t.singletonFamily.cappedSupport d)) :
+   (dv : ∀ j i, Disjoint (L j) (h i '' t.cappedCircles d))
+   (ld : ∀ j, Disjoint (L j) (t.singletonFamily.cappedSupport d)) :
    Injective x ∧ HasDisjointSupports V W (admissibleObstacles t W) (range x) := by
  set O := (N\t.support) \ ⋃j, L j
  have no : IsOpen (N\t.support) := small_proper t.proper u (v.trans sdiff_subset)

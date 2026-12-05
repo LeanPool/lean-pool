@@ -22,10 +22,10 @@ namespace HeightTranslation
 
 variable {X Y : Type}
  [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y]
- {q : HeightTranslation} {z : X× ℂ}
+ {q : HeightTranslation} {z : X × ℂ}
 
 lemma HeightChart.adapted_composition
-  {u : X× ℂ → Y× ℂ} {w : Y× ℂ → complexTwoSpace}
+  {u : X × ℂ → Y × ℂ} {w : Y × ℂ → complexTwoSpace}
   (a : q.HeightChart w (u z)) (c : ContinuousAt u z) (t : PreservesHeight u)
   (b : LocalDiffeoAt (w ∘ u) z) : q.HeightChart (w ∘ u) z := by
  refine ⟨b, ?_,?_⟩
@@ -66,10 +66,9 @@ lemma outerStrip_flat (x) (m : x ∈ outerStrip r δ) : x.2.im = 0 := by
 lemma adaptedCircle {q : HeightTranslation}
    (d : CollarPair a b χ δ)
    (j : r ≤ δ)
-   (h :∀ x ∈ outerStrip r δ, q.HeightChart χ x) :
+   (h : ∀ x ∈ outerStrip r δ, q.HeightChart χ x) :
    q.AdaptedCircle b.boundary := by
  rintro _ ⟨v, rfl⟩
-
  have c := d.secondBoundary.compactOpenNhds (circleInPlane_attachingCircle v)
  refine ((h _ ⟨(v, δ), ⟨trivial, j, le_rfl⟩,
       (TorusFactor.second.chart_rescale_circle d.radius_lt v).symm⟩).adapted_composition (u :=
@@ -113,10 +112,12 @@ lemma small_twoSidedHeights (s : PairedExtensions q χ r δ) (i : 0 < r) :
    δ).eventually_uniform_on_compact fun x m => (s.adapted x m).intertwinesTranslations
  exact inter_mem (Ioc_mem_nhdsGT i) (nhdsWithin_le_nhds (by
     filter_upwards[h, (continuous_neg.tendsto' _ _ neg_zero).eventually h] with η y z i
-    cases i; exact z; exact y))
+    cases i with
+    | false => exact z
+    | true => exact y))
 
 /-- Translated second defined by `((1, z.1), toComplex (-z.2) η)`. -/
-def translatedSecond (η : ℝ) (z : unitCircle×ℝ) : thickenedTorus := ((1, z.1), toComplex (-z.2) η)
+def translatedSecond (η : ℝ) (z : unitCircle × ℝ) : thickenedTorus := ((1, z.1), toComplex (-z.2) η)
 lemma lift_thickenedAxes (i : 0 < r) (h : |η| ≤ δ) :
     MapsTo (translatedSecond η) (cylinderOver (Icc r δ)) (thickenedAxes δ) :=
  fun z m => ⟨Or.inl rfl, by
@@ -152,13 +153,12 @@ lemma disjoint_translated_collar (h : η ∈ twoSidedHeights q χ r δ) (i : Boo
  rw[p.secondCollar]
  apply disjoint_left.mpr
  rintro _ ⟨_, ⟨z, m, rfl⟩, rfl⟩ ⟨w, l, t⟩
-
  rw[translate_secondSection h m i] at t
  have g : translatedSecond (signedValue η i) z = TorusFactor.second.radialCylinder w :=
    p.chart.injOn (lift_thickenedAxes p.positiveRadius (p.offset_le h i) m)
      (TorusFactor.second.radialCylinder_thickenedAxes (halfOpenBand_subset_closed l)) t.symm
  have e := congrArg (fun x : thickenedTorus => x.2.im) g
- cases i <;> simp [translatedSecond] at e <;> exact h.1.1.ne' e
+ exact h.1.1.ne' (by cases i <;> simpa [translatedSecond] using e)
 
 lemma mem_translated_circle (h : η ∈ twoSidedHeights q χ r δ) (w : θ ∈ twoSidedHeights q χ r δ)
    (i : Bool) {x : complexTwoSpace}
@@ -203,8 +203,8 @@ lemma hasFiniteDisjointSupports {t : CollaredTower V} {d : t.TerminalFamily}
    (x : CollarPair a t.collar χ δ)
    (s : t.AdmissibleCaps d)
    (j : a.support ⊆ W)
-   (o : IsOpen (V\W))
-   (w :∃ K ⊆ V, IsCompact K ∧ W ⊆ a.support ∪ K)
+   (o : IsOpen (V \ W))
+   (w : ∃ K ⊆ V, IsCompact K ∧ W ⊆ a.support ∪ K)
    (f : Disjoint W (t.singletonFamily.cappedSupport d))
    (g : a.interiorSupport ⊆ regularLocus W)
    (c : AgreeNear a.interiorSupport a.interiorSupport W) :

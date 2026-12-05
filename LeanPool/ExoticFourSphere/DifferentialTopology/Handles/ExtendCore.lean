@@ -71,7 +71,6 @@ lemma full_zeroSectionOver (d : 0 < s) (e : s ≤ 1) :
            simpa [d.ne'] using mul_le_mul_of_nonneg_left (closedDisk_mem.mp m) d.le)⟩, rfl⟩,
        by rw[scaledBaseChart, comp_apply, radialScaling_linv d.ne']; rfl⟩
    exact Or.inl ⟨Or.inr u, rfl⟩
-
  apply union_subset
  · unfold zeroSectionOver zeroSection surfaceOver surface puncturedDisk
    exact prod_mono (union_subset_union (image_mono
@@ -93,7 +92,6 @@ lemma pattern_ext
      s) w := by
  obtain ⟨r, p⟩ := MatchesGerms.exists_matching_germs (t.sites.scaledBaseChart_diffeoOn d)
    (isCompact_zeroSlice (isCompact_closedAnnulus _)) f
-
  obtain ⟨w, m, a⟩ := glue_germs t.sites.isCompact_zeroSection ((isCompact_zeroSlice
    (isCompact_closedAnnulus _)).image_of_continuousOn
       (t.sites.scaledBaseChart_diffeoOn d).cont)
@@ -107,10 +105,8 @@ lemma pattern_ext
           (Eventually.of_forall <| fun x => congrArg f (radialScaling_rinv d.ne' x))
       exact n.trans (p y v).symm)
  have j := p.of_eventuallyEq (t.sites.scaledBaseChart_diffeoOn d) a
-
  have z :
     DiffeoOn w (t.sites.scaledAnnulus s ∪ ⋃i ∈ (univ : Set Unit), t.sites.zeroSection) := by
-
     refine diffeoOn_clusters (M := fun _ => t.interiorImage) (j.diffeoOn
       (t.sites.scaledBaseChart_diffeoOn d) c)
       (fun _ _ => t.diffeoOn.congrNear (fun _ i => m.filter_mono <| nhds_le_nhdsSet i))
@@ -123,15 +119,15 @@ lemma pattern_ext
     rintro ⟨y, p, h⟩
     have b := t.diffeoOn.injOn (t.sites.thickenedBase_mapsTo_zeroSection p) i h
     apply n
-    exact ⟨radialScaling s y, mem_trimmedDisk d e p, by rw [HandleSites.scaledBaseChart,
-      comp_apply, radialScaling_linv d.ne']; exact b⟩
-
+    refine ⟨radialScaling s y, mem_trimmedDisk d e p, ?_⟩
+    rw [HandleSites.scaledBaseChart, comp_apply, radialScaling_linv d.ne']
+    exact b
  refine ⟨w,?_,?_, u,?_,?_,?_⟩
  · intro p h x n
    rw [ScaledDisk.openDisk, ScaledDisk.mem_image_iff]
    have L := t.sites.norm_lt_one_on_doubleDisk h n
-   simp [ScaledDisk.centered, ScaledDisk.inverse, ScaledDisk.parametrize, abs_of_pos d]
-   exact (mul_lt_mul_of_pos_left L d).trans_le (by simpa using e)
+   simpa [ScaledDisk.centered, ScaledDisk.inverse, ScaledDisk.parametrize, abs_of_pos d] using
+     (mul_lt_mul_of_pos_left L d).trans_le (show s * 1 ≤ 1 by simpa using e)
  · rw [ScaledDisk.closedDisk_centered, t.sites.full_zeroSectionOver d e, union_comm]
    simpa [iUnion_const] using z
  · rw[ScaledDisk.validScales_rescaled]; apply eventually_nhdsSet_iff_forall.mpr

@@ -31,8 +31,10 @@ structure BoundaryCollar (U : Set complexTwoSpace) (δ : ℝ) : Prop where
  avoids_upperSheet :∀ z ∈ closedBall (0 : complexTwoSpace) δ, restoreParabola z ∈ U ∧
    ¬OnUpperSheet (restoreParabola z)
 
+/-- The part of the ambient region in the domain of the straightened rotation chart. -/
 def rotationDomain (U : Set complexTwoSpace) (δ : ℝ) :=
     U ∩ straightenParabola ⁻¹' (rotationChartDomain δ)
+/-- The local framing rotation transported through the parabola-straightening coordinates. -/
 def changeFraming (δ : ℝ) (f : ℝ → unitCircle) : ambientSelfMap :=
     restoreParabola ∘ localizedRotation δ f ∘ straightenParabola
 

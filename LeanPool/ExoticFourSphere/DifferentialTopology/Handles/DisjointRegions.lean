@@ -18,10 +18,10 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
-lemma exists_disjoint_neighborhoods {X : Type}[TopologicalSpace X][T2Space X]
+lemma exists_disjoint_neighborhoods {X : Type} [TopologicalSpace X] [T2Space X]
     {I : Type} [Finite I]
     {K : I → Set X}
-    (c :∀ i, IsCompact (K i))
+    (c : ∀ i, IsCompact (K i))
     (a : Pairwise (Disjoint on K)) :
     ∃ O : I → Set X, (∀ i, IsOpen (O i) ∧ K i ⊆ O i) ∧ Pairwise (Disjoint on O) := by
  have b : univ.PairwiseDisjoint (fun i => 𝓝ˢ (K i)) := fun _ _ _ _ n =>
@@ -49,8 +49,8 @@ structure SupportedFamily (V W : Set complexTwoSpace) (S : Set (Set complexTwoSp
 variable {L : I → Set complexTwoSpace} {x : I → complexTwoSpace}
 lemma HasFiniteDisjointSupports.exists_support_family [Finite I] (h : SupportConditions V W S)
     (p : HasFiniteDisjointSupports V W S (regularLocus W))
-    (f:∀i,x i∈regularLocus W ∧ x i∈L i ∧ IsCompact (L i) ∧ HasInessentialNeighborhood V (L i) ∧
-      L i⊆W)
+    (f : ∀ i, x i ∈ regularLocus W ∧ x i ∈ L i ∧ IsCompact (L i) ∧
+      HasInessentialNeighborhood V (L i) ∧ L i ⊆ W)
     (a : Pairwise (Disjoint on L)) :
     ∃ Y K O, SupportedFamily V W S L x Y K O := by
  obtain ⟨Y, s, K, b⟩ := p _ (finite_range x) (range_subset_iff.mpr fun i => (f i).1)
@@ -114,7 +114,6 @@ lemma TerminalDisks.exists_meridian_family [Finite I] (m : G.TerminalDisks d)
  obtain ⟨U, u, a⟩ := exists_disjoint_neighborhoods (I := G.Crossing d) (K := fun b =>
    {b.val}) (fun _ => isCompact_singleton)
     (fun _ _ j => disjoint_singleton.mpr (mt Subtype.ext j))
-
  choose s z v using fun b => (C b).exists_short_segment ((u b).1.mem_nhds ((u b).2 rfl))
     (h.ambientOpen.mem_nhds b.property.2.1)
  choose y w using fun i => ((G i).collar.outer 1).exists

@@ -20,6 +20,7 @@ namespace DifferentialTopology.Handles
 
 namespace FramedSurface
 variable (t : FramedSurface) (p : t.sites.sites)
+/-- The outlet inclusion of a thickened torus into the product with the normal plane. -/
 def thickenedTorusMap : thickenedTorus → t.sites.ambientSurface× ℂ :=
     Prod.map (t.sites.torusInclusion p) id
 /-- Torus chart defined by `t.chart ∘ t.thickenedTorusMap p`. -/
@@ -59,14 +60,13 @@ lemma local_complement_iff {N : Set complexTwoSpace} (o : IsOpen N) (u : t.outgo
  filter_upwards[e] with δ k
  refine ⟨((t.thickenedTorusMap_diffeoOn p).mono <| prod_mono Subset.rfl (subset_univ _)).join b
     (fun _ j => (k _ j).1), fun x i =>?_⟩
-
  rw[Set.mem_sdiff, and_iff_right (k _ i).2, t.image_eq]
  refine not_iff_not.mpr ⟨fun ⟨_, w, e⟩ =>?_, fun z => ⟨t.thickenedTorusMap p x,
    ⟨(t.thickenedTorusMap_maps p i.1).1, z⟩, rfl⟩⟩
  exact (show t.thickenedTorusMap p x ∈ t.sites.zeroSection from b.injOn (g w) (k _ i).1 e ▸ w).2
 end FramedSurface
 
-lemma outerCollar_eq {δ : ℝ} (l : δ<1) (r : TorusFactor) (χ : thickenedTorus → complexTwoSpace) :
+lemma outerCollar_eq {δ : ℝ} (l : δ < 1) (r : TorusFactor) (χ : thickenedTorus → complexTwoSpace) :
    outerCollar (χ ∘ r.outletCoordinates) (1-δ) = (χ ∘ r.radialCylinder) '' cylinderOver (Ioc 0
      δ) := by
  rw[outerCollar, onto_halfOpenAnnulus (sub_pos.mpr l), sub_sub_cancel, ←image_comp]
@@ -105,6 +105,7 @@ lemma oppositeSupports_inside : oppositeSupports h p ⊆ (attach r h).interiorSu
     iUnion_subset fun i => t.inside (r.uncappedOutlet p i)
 
 variable {N : Set complexTwoSpace}
+/-- An admissible tower with the prescribed boundary germ, interior region, and stage list. -/
 def CompatibleExtension (g : FramedCircle) (y : Tower) (V : Set complexTwoSpace)
     (l : List StageType) : Prop :=
    y.Admissible ∧ SameBoundaryGerm y.attachingBoundary.chart g.chart ∧ y.interiorSupport ⊆ V ∧
@@ -113,14 +114,13 @@ def CompatibleExtension (g : FramedCircle) (y : Tower) (V : Set complexTwoSpace)
 /-- Extend the towers at an uncapped pair while keeping their interiors disjoint. -/
 lemma disjoint_opposite_interiors {ps : List StageType}
     (o : IsOpen N) (u : oppositeSupports h p ⊆ N)
-    (g :∀ i, (h i).HasLevels ((.uncapped::ps++[.partiallyCapped])++[.partiallyCapped]))
+    (g : ∀ i, (h i).HasLevels ((.uncapped::ps ++ [.partiallyCapped]) ++ [.partiallyCapped]))
     (l : List StageType) :
    ∃ d : TorusFactor → Tower, (∀ i, CompatibleExtension (r.surface.outgoingBoundary (p,
      i)) (d i) (N\r.support) (.uncapped::l)) ∧
         Disjoint (d .first).interiorSupport (d .second).interiorSupport := by
  let V := N\r.support
  have eo : IsOpen V := o.sdiff r.compact_support.isClosed
-
  have m i : (h (r.uncappedOutlet p i)).interiorSupport ⊆ V := subset_sdiff.mpr
     ⟨(h _).nostrict.trans ((subset_iUnion (fun j => (h (r.uncappedOutlet p j)).support) i).trans
       u), t.interior_disjoint _⟩
@@ -131,23 +131,24 @@ lemma disjoint_opposite_interiors {ps : List StageType}
     (m i) (d i) eo
  have z := r.surface.local_complement_iff p o ((t.outgoingCircles_subset p).trans u)
  rw[←r.support_of_single_sheet (by simp)] at z
-
  obtain ⟨δ, ⟨a, j, k, e⟩, ⟨c, w, n, f⟩, (s : 0<δ), (h : δ<1), y, q⟩ :=
    ((b TorusFactor.first).and <| (b TorusFactor.second).and <|
        (show ∀ᶠx in 𝓝[>] (0:ℝ), 0 < x from self_mem_nhdsWithin).and
        (Eventually.filter_mono nhdsWithin_le_nhds ((eventually_lt_nhds zero_lt_one).and z))).exists
-
  have mkt : CollarPair a.collar c.collar (r.surface.torusChart p) δ :=
     ⟨eo, s, h, y, q, by rw[j.support_eq, r.outlet_chart_eq, outerCollar_eq h],
       by rw[w.support_eq, r.outlet_chart_eq, outerCollar_eq h],
       by rw[←comp_assoc, ← r.outlet_chart_eq]; exact j.sameBoundary,
       by rw[←comp_assoc, ← r.outlet_chart_eq]; exact w.sameBoundary⟩
-
  obtain ⟨A, B, lA, lB, gA, gB, free,-, _⟩ :=
    mkt.pairedBoundaryData.exists_paired_inessential_towers mkt.flip.pairedBoundaryData rfl rfl
     (k _ (g _)) (n _ (g _))
-    (by rw[e, f]; exact t.apart (by intro h; have k := congrArg (fun v : r.Outlet =>
-      v.val.2) h; cases k)) l
+    (by
+      rw [e, f]
+      apply t.apart
+      intro same
+      have factors := congrArg (fun v : r.Outlet => v.val.2) same
+      cases factors) l
  obtain ⟨x, u, z, v, e₁⟩ := (show ExteriorStrip _ A.collar _ _ from lA.symm ▸ j).recover_tower
    gA (by simp)
  obtain ⟨y, u', z', v', e₂⟩ := (show ExteriorStrip _ B.collar _ _ from lB.symm ▸
@@ -178,15 +179,14 @@ lemma oppositeSupports_closed : IsClosed (oppositeSupports h p) :=
     (isCompact_iUnion fun _ => (h _).compact_support).isClosed
 end Admissible
 
-lemma exists_disjoint_neighborhoods {I X : Type}[Finite I][TopologicalSpace X][NormalSpace X]
+lemma exists_disjoint_neighborhoods {I X : Type} [Finite I] [TopologicalSpace X] [NormalSpace X]
   {K : I → Set X} {U : Set X}
-  (o : IsOpen U) (k :∀ i, IsClosed (K i))
-  (m :∀ i, K i ⊆ U)
+  (o : IsOpen U) (k : ∀ i, IsClosed (K i))
+  (m : ∀ i, K i ⊆ U)
   (d : Pairwise (Disjoint on K)) :
   ∃ N : I → Set X, (∀ i, IsOpen (N i) ∧ K i ⊆ N i ∧ N i ⊆ U) ∧ Pairwise (Disjoint on N) := by
  set B : I → Set X := fun i =>⋃j ∈ {j|i ≠ j}, K j
  have h i : IsClosed (B i) := (finite_univ.subset (subset_univ _)).isClosed_biUnion (fun j _ => k j)
-
  choose Y y n g using fun i => normal_exists_closure_subset (k i) (o.sdiff <| h i)
     (subset_sdiff.mpr ⟨m i, disjoint_iUnion₂_right.mpr fun _ w => d w⟩)
  set T : I → Set X := fun i =>⋃j ∈ {j|i ≠ j}, closure (Y j)
@@ -225,9 +225,12 @@ theorem Admissible.extend_over_pair {ps : List StageType}
      rw[h]
      generalize i.val.2 = u at e ⊢
      generalize j.val.2 = v at e ⊢
-     cases u <;> cases v; exact (e rfl).elim; exact d _; exact (d _).symm; exact (e rfl).elim
+     cases u <;> cases v
+     · exact (e rfl).elim
+     · exact d _
+     · exact (d _).symm
+     · exact (e rfl).elim
    exact (w h).mono ((s _ _).2.2.1.trans sdiff_subset) ((s _ _).2.2.1.trans sdiff_subset)
-
  have b : (attach r B).Admissible := Admissible.make (fun _ => (s _ _).1) (fun _ => (s _ _).2.1)
     (fun _ => (subset_sdiff.mp (s _ _).2.2.1).2) y
  refine ⟨_, b,?_,.refl, depth_attach.mpr ⟨rfl, fun _ => (s _ _).2.2.2⟩⟩

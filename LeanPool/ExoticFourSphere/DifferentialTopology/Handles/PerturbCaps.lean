@@ -48,7 +48,7 @@ general position. -/
 lemma PreservesBoundaryCollars.perturb [Finite I]
    (h : PreservesBoundaryCollars d r V) (a : 0 < r) (v : r < 1)
    (o : IsOpen V)
-   (t :∀ i, FramedDisk (d i) V) :
+   (t : ∀ i, FramedDisk (d i) V) :
  ∃ g, GenericDiskFamily g univ V ∧ (∀ i, SameBoundaryGerm (g i) (d i)) ∧ (∀ i,
    FramedDisk (g i) V) := by
  let : TopologicalSpace I :=⊥

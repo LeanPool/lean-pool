@@ -25,8 +25,8 @@ variable {m : StageType} {r : TowerStage m}
 lemma propagationPiece
     {C : r.Outlet → Set complexTwoSpace}
     (b : Disjoint r.support B)
-    (c :∀ i, PropagationPiece (r.outletCircle i) (C i) B)
-    (j :∀ i, r.support ∩ C i ⊆ (r.outletCircle i).support)
+    (c : ∀ i, PropagationPiece (r.outletCircle i) (C i) B)
+    (j : ∀ i, r.support ∩ C i ⊆ (r.outletCircle i).support)
     (d : Pairwise (fun i k => C i ∩ C k ⊆ r.support ∪ B)) :
    PropagationPiece r.surface.attachingBoundary (r.support ∪ ⋃i, C i) B := by
   classical
@@ -47,7 +47,6 @@ lemma propagationPiece
      refine Subset.antisymm (union_subset (r.body.trans subset_union_left) (iUnion_subset m')) ?_
      rintro x ((j|⟨e, p, u, k⟩)|t)
      · left; exact j
-
      · refine Or.inr (mem_iUnion.mpr ⟨(⟨p, u⟩, TorusFactor.first),?_⟩)
        have n :¬ IsFreeFactor m TorusFactor.first := by rw[e]; simp[IsFreeFactor]
        unfold Y; rw[dite_eq_right n]; exact k.1
@@ -61,7 +60,6 @@ lemma propagationPiece
     obtain ⟨e, rfl⟩ := stage_and_factor_of_not_isFreeFactor h
     exact (FramedSurface.propagationPiece _ (b.mono_left (l p e))).congrNear (r.boundaryMatches
       e p).symm
-
   have s1 (i) : r.surface.image ∩ Y i = (r.surface.outgoingBoundary i).support := by
      refine Subset.antisymm ?_ (subset_inter ((r.surface.outgoingBoundary_subset_interior
        i).trans sdiff_subset) (s0 i).containsBoundary)
@@ -78,7 +76,6 @@ lemma propagationPiece
   have yC (i : r.Outlet) (k : r.surface.Outlet) (n : i.val ≠ k) : C i ∩ Y k ⊆ r.surface.image ∪
     B := by
      intro x q
-
      suffices v : x ∈ r.support ∪ B from Or.imp (fun t => w _ (j i ⟨t, q.1⟩)) id v
      unfold Y at q
      split at q
@@ -135,7 +132,6 @@ omit g in lemma CompatibleSubsets.child_compatible : CompatibleSubsets (h i) (te
      (l.overlap ⟨i, j⟩),?_⟩
   intro j k n p w
   rcases l.pairwiseOverlap (fun e => n (by cases e; rfl)) w with v|b
-
   · exact Or.inl <| (h i).outlet_subset _ <| l.overlap ⟨i, j⟩ ⟨v, w.1⟩
   exact Or.inr b
 

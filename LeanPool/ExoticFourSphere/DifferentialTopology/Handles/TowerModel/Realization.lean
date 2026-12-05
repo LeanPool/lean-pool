@@ -28,6 +28,9 @@ open scoped ContDiff
 open GeometricTopology.TorusCompression (IteratedCut ReplacementStep)
 open DifferentialTopology.Handles.Tower (attach Admissible)
 
+/--
+The inessential-neighborhood criterion for a collared tower with disjoint collar and interior.
+-/
 def CompressionCriterion : Prop :=
   ∀ {U : Set complexTwoSpace} {x : Tower} {p : TorusParametrization}, IsOpen U → x.Admissible →
      AgreesOnCollar p x.attachingBoundary.chart → collaredSupport p x ⊆ U →
@@ -61,6 +64,7 @@ lemma exists_disjoint_outlet_neighborhoods (p : Realizable (attach r a) U) :
 
 variable {N : r.surface.Outlet → Set complexTwoSpace}
 
+/-- The part of an outlet neighborhood beyond the thickened stage. -/
 abbrev availableNeighborhood (r : TowerStage m) (N : r.surface.Outlet → Set complexTwoSpace)
     (δ i) := N i \ thickenedImage r.surface δ
 lemma realizable_complement (i : r.surface.Outlet) (o : IsOpen V)

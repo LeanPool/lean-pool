@@ -39,7 +39,7 @@ structure TranslatesNear (q : HeightTranslation) (K L : Set complexTwoSpace) : P
    heightZero:∀x∈K,∀ᶠy in 𝓝 x,y∈L→q.height y = 0
 
 /-- The agrees condition `q.height=ᶠ[𝓝 x] r.height ∧ q.flow=ᶠ[𝓝 (0,x)] r.flow`. -/
-def agrees (q r:HeightTranslation)(x:complexTwoSpace):Prop:=
+def agrees (q r : HeightTranslation) (x : complexTwoSpace):Prop:=
     q.height=ᶠ[𝓝 x] r.height ∧ q.flow=ᶠ[𝓝 (0,x)] r.flow
 
 variable {K L A B : Set complexTwoSpace} {q r p : HeightTranslation} {x : complexTwoSpace}
@@ -57,12 +57,14 @@ lemma LocalTranslation.congrNear (b : q.LocalTranslation x) (d : r.agrees q x) :
     r.LocalTranslation x := by
  refine ⟨b.smoothAt.congrOfEqOnNhd d.2, (d.2.comp_tendsto (tendsto_const_nhds.prodMk_nhds
    tendsto_id)).trans b.identityAtZero,?_⟩
- filter_upwards[b.heightShift, d.2, (show Tendsto q.flow (𝓝 (0, x)) (𝓝 x) by nth_rewrite 2
-   [←b.zero]; exact b.smoothAt.continuousAt).eventually d.1,
-    tendsto_id.snd_nhds.eventually d.1] with z g h t u
+ have continuous_flow : Tendsto q.flow (𝓝 (0, x)) (𝓝 x) := by
+   nth_rewrite 2 [←b.zero]
+   exact b.smoothAt.continuousAt
+ filter_upwards [b.heightShift, d.2, continuous_flow.eventually d.1,
+   tendsto_id.snd_nhds.eventually d.1] with z g h t u
  simp only[id] at u; rw[h, t, u, g]
 
-lemma TranslatesNear.congrNear (s : q.TranslatesNear K L) (e :∀ x ∈ K, r.agrees q x) :
+lemma TranslatesNear.congrNear (s : q.TranslatesNear K L) (e : ∀ x ∈ K, r.agrees q x) :
     r.TranslatesNear K L :=
  ⟨fun x m => (s.translates x m).congrNear (e x m), fun x m => ((s.heightZero x m).and (e x
    m).1).mono
@@ -72,7 +74,7 @@ lemma TranslatesNear.congrNear (s : q.TranslatesNear K L) (e :∀ x ∈ K, r.agr
 def SameGerm (r q : HeightTranslation) (K : Set complexTwoSpace) : Prop :=∀ x ∈ K, r.agrees q x
 
 lemma glue (k : IsCompact K) (a : IsCompact A)
-    (e :∀ x ∈ K ∩ A, q.agrees r x) :
+    (e : ∀ x ∈ K ∩ A, q.agrees r x) :
     ∃ p : HeightTranslation, p.SameGerm q K ∧ p.SameGerm r A := by
  obtain ⟨b, x, y⟩ := glue_germs k a (fun u h => (e u h).1)
  obtain ⟨g, j, i⟩ := glue_germs (isCompact_singleton (x := (0 : ℝ))|>.prod k)
@@ -101,16 +103,16 @@ lemma TranslatesNear.combine (s : q.TranslatesNear K L) (h : q.TranslatesNear A 
 lemma TranslatesNear.glue (s : q.TranslatesNear K L) (h : r.TranslatesNear A B)
  (k : IsCompact K) (l : IsCompact L) (a : IsCompact A) (b : IsCompact B)
  (m : K ∩ B ⊆ A) (n : A ∩ L ⊆ K)
- (e :∀ x ∈ K ∩ A, q.agrees r x) :
+ (e : ∀ x ∈ K ∩ A, q.agrees r x) :
  ∃ p : HeightTranslation, TranslatesNear p (K ∪ A) (L ∪ B) ∧ p.SameGerm q K ∧ p.SameGerm r A := by
  obtain ⟨p, g, i⟩ := HeightTranslation.glue k a e
  exact ⟨p, (s.congrNear g).combine (h.congrNear i) l.isClosed b.isClosed m n, g, i⟩
 
-lemma bundle {I : Type}[Finite I] {T U : I → Set complexTwoSpace} {g : I → HeightTranslation}
-  (s :∀ i, TranslatesNear (g i) (T i) (U i))
-  (k :∀ i, IsCompact (T i)) (l :∀ i, IsCompact (U i))
-  (m :∀ i j, T i ∩ U j ⊆ T j)
-  (e :∀ i j,∀ x ∈ T i ∩ T j, (g i).agrees (g j) x) :
+lemma bundle {I : Type} [Finite I] {T U : I → Set complexTwoSpace} {g : I → HeightTranslation}
+  (s : ∀ i, TranslatesNear (g i) (T i) (U i))
+  (k : ∀ i, IsCompact (T i)) (l : ∀ i, IsCompact (U i))
+  (m : ∀ i j, T i ∩ U j ⊆ T j)
+  (e : ∀ i j, ∀ x ∈ T i ∩ T j, (g i).agrees (g j) x) :
   ∃ p : HeightTranslation, p.TranslatesNear (⋃i, T i) (⋃i, U i) ∧ ∀ i, p.SameGerm (g i) (T i) := by
  suffices ∀ A : Set I,∃ p : HeightTranslation, p.TranslatesNear (⋃i ∈ A, T i) (⋃i ∈ A, U i) ∧
    ∀ i ∈ A, p.SameGerm (g i) (T i) by
@@ -118,7 +120,6 @@ lemma bundle {I : Type}[Finite I] {T U : I → Set complexTwoSpace} {g : I → H
  intro A
  induction A, A.toFinite using Set.Finite.induction_on with
  | empty =>
-
    refine ⟨⟨0, 0⟩, ⟨?_,?_⟩,?_⟩ <;> simp
  | @insert j A _ _ H =>
    obtain ⟨q, a, i⟩ := H
@@ -126,11 +127,15 @@ lemma bundle {I : Type}[Finite I] {T U : I → Set complexTwoSpace} {g : I → H
    obtain ⟨p, w, d, f⟩ := (s j).glue a (k j) (l j)
      ((toFinite A).isCompact_biUnion (fun i _ => k i))
      ((toFinite A).isCompact_biUnion (fun i _ => l i))
-     (fun y ⟨u, v⟩ => by obtain ⟨t, c, h⟩ := mem_iUnion₂.mp v; exact mem_iUnion₂.mpr ⟨t, c,
-       m j t ⟨u, h⟩⟩)
-     (fun _ ⟨u, v⟩ => by obtain ⟨t, c, h⟩ := mem_iUnion₂.mp u; exact m t j ⟨h, v⟩)
-     (fun y ⟨u, v⟩ => by obtain ⟨t, c, h⟩ := mem_iUnion₂.mp v; exact (e j t y ⟨u,
-       h⟩).trans (i t c y h).symm)
+     (fun _ ⟨u, v⟩ => by
+       obtain ⟨t, c, h⟩ := mem_iUnion₂.mp v
+       exact mem_iUnion₂.mpr ⟨t, c, m j t ⟨u, h⟩⟩)
+     (fun _ ⟨u, v⟩ => by
+       obtain ⟨t, _, h⟩ := mem_iUnion₂.mp u
+       exact m t j ⟨h, v⟩)
+     (fun y ⟨u, v⟩ => by
+       obtain ⟨t, c, h⟩ := mem_iUnion₂.mp v
+       exact (e j t y ⟨u, h⟩).trans (i t c y h).symm)
    exact ⟨p, w, forall_mem_insert.mpr ⟨d, fun r g x h =>
        (f x (mem_iUnion₂.mpr ⟨r, g, h⟩)).trans (i r g x h)⟩⟩
 

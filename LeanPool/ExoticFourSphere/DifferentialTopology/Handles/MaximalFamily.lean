@@ -28,7 +28,7 @@ lemma RegularSheetGerm.union (a : RegularSheetGerm W P) (b : RegularSheetGerm W 
       (fun t => (b.2 _ t).mono fun _ h => ⟨fun w => Or.inr (h.mp w), fun w => e w⟩)⟩
 
 lemma RegularSheetGerm.sUnion {J : Set (Set complexTwoSpace)}
-    (s :∀ i ∈ J, RegularSheetGerm W i) : RegularSheetGerm W (⋃₀J) := by
+    (s : ∀ i ∈ J, RegularSheetGerm W i) : RegularSheetGerm W (⋃₀J) := by
  let t := sUnion_subset fun i m => (s i m).1
  refine ⟨t,?_⟩
  rintro x ⟨j, m, n⟩
@@ -44,7 +44,7 @@ def SupportsFiniteMeridians (V W : Set complexTwoSpace) (S : Set (Set complexTwo
 lemma exists_maximal_meridian_support (a : RegularSheetGerm W P)
     (b : HasFiniteDisjointSupports V W S P) :
    ∃ Q, P ⊆ Q ∧ Maximal (SupportsFiniteMeridians V W S) Q := by
- apply zorn_subset_nonempty _ _ _ (show SupportsFiniteMeridians _ _ _ P from ⟨a, b⟩)
+ refine zorn_subset_nonempty {Q | SupportsFiniteMeridians V W S Q} ?_ P ⟨a, b⟩
  intro c n d h
  refine ⟨_, ⟨RegularSheetGerm.sUnion (fun _ m => (n m).1),?_⟩, fun _ => subset_sUnion_of_mem⟩
  intro F k p

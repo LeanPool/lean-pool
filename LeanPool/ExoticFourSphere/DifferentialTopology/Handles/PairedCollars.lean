@@ -23,7 +23,7 @@ abbrev thickenedTorus := twoTorus × ℂ
 /-- Thickened axes defined by `axes ×ˢ normalSquare δ`. -/
 def thickenedAxes (δ : ℝ) : Set thickenedTorus := axes ×ˢ normalSquare δ
 /-- The radial cylinder is `(r.coordinateCircle z.1, (r.signedDistance z.2 : ℝ))`. -/
-def TorusFactor.radialCylinder (r : TorusFactor) (z : unitCircle×ℝ) : thickenedTorus :=
+def TorusFactor.radialCylinder (r : TorusFactor) (z : unitCircle × ℝ) : thickenedTorus :=
     (r.coordinateCircle z.1, (r.signedDistance z.2 : ℝ))
 
 /-- The collar pair with `openDomain`, `radius_pos`, `radius_lt`, `chart`, `contained`. -/
@@ -60,11 +60,12 @@ lemma radialCylinder_thickenedAxes (r : TorusFactor) : MapsTo r.radialCylinder
     (cylinderOver (Icc 0 δ)) (thickenedAxes δ) := by
  intro z h
  refine ⟨coordinateCircle_axes ..,?_⟩
- have d := h.2.1; have w := h.2.2
- cases r <;> simp [radialCylinder_a, radialCylinder_b, normalSquare] <;> exact ⟨abs_le.mpr ⟨by
-   linarith, w⟩, by linarith⟩
+ have radial_bound : |z.2| ≤ δ := (abs_of_nonneg h.2.1).trans_le h.2.2
+ have zero_bound : |(0 : ℝ)| ≤ δ := by simpa using h.2.1.trans h.2.2
+ cases r <;> simpa [radialCylinder_a, radialCylinder_b, normalSquare] using
+   And.intro radial_bound zero_bound
 
-lemma chart_rescale_circle (r : TorusFactor) (h : δ<1) (v) :
+lemma chart_rescale_circle (r : TorusFactor) (h : δ < 1) (v) :
     r.outletCoordinates (radialScaling (1-δ) (circleInPlane v)) = r.radialCylinder (v, δ) := by
  have w : 0 < 1-δ := by linarith
  simp only[radialScaling_eq, circleInPlane, outletCoordinates, radialDirection_smul w,
@@ -111,7 +112,6 @@ lemma flip (d : CollarPair a b χ δ) : CollarPair b a (χ ∘ swapTorusCollars)
    TorusFactor.first.radialCylinder := by
    ext z : 1
    simp[swapTorusCollars]
-
  have s : DiffeoOn swapTorusCollars (thickenedAxes δ) := ⟨fun _ _ =>
    swapTorusCollars_localDiffeoAt _, (show LeftInverse
     swapTorusCollars swapTorusCollars from swap_involutive).injective.injOn⟩
@@ -171,6 +171,7 @@ lemma hasInessentialNeighborhoods (h : TrivialBoundaryTransport V a.boundary.cir
 /-- The second collar truncated at the given radius. -/
 def outerCylinder (χ : thickenedTorus → complexTwoSpace) (r δ : ℝ) : Set complexTwoSpace :=
  (χ ∘ TorusFactor.second.radialCylinder) '' cylinderOver (Icc r δ)
+/-- The outgoing cuff circle at the given radius in the thickened torus chart. -/
 def outgoingCircle (χ : thickenedTorus → complexTwoSpace) (r : ℝ) : circleMap :=
     circleAtHeight (χ ∘ TorusFactor.second.radialCylinder) r
 /-- Closed cuff region. -/
@@ -224,14 +225,13 @@ lemma cover_thickenedImage : b.support ⊆ outerCylinder χ r δ ∪ thickenedIm
    refine ⟨trivial, m.2.1.le,?_⟩
    linarith))
 omit i
-lemma closed_thickenedImage (m : 2*r ≤ δ) :
+lemma closed_thickenedImage (m : 2 * r ≤ δ) :
     IsClosed (thickenedImage χ r) :=
    ((isCompact_thickenedAxes _).image_of_continuousOn (d.chart.cont.mono (thickenedAxes_mono
      m))).isClosed
 lemma free_thickenedImage {C : Set complexTwoSpace} (k : IsCompact C) (c : C ⊆ V) :
    ∀ᶠ r in 𝓝 (0:ℝ),Disjoint (thickenedImage χ r) C :=by
  have y:∀ᶠr in 𝓝 (0:ℝ),∀x∈thickenedAxes r, χ x∉C:= eventually_on_product isCompact_axes ?_
-
  · filter_upwards[(tendsto_id.const_mul 2).eventually (show ∀ᶠr in 𝓝 (2*(0:ℝ)), _ from
          (mul_zero (2 : ℝ)).symm ▸ y)] with r n
    exact disjoint_left.mpr <| by rintro _ ⟨_, b, rfl⟩; exact n _ b
@@ -255,11 +255,10 @@ structure AdmissibleRadii (a b : Collar V) (χ : thickenedTorus → complexTwoSp
  disjoint : Disjoint (thickenedImage χ r) C
 
 lemma exists_admissibleRadii {W C : Set complexTwoSpace} (k : IsCompact C) (c : C ⊆ V)
-   (u : a.support ⊆ W) (v : W ⊆ a.support ∪ C) (o : IsOpen (V\W)) (h
+   (u : a.support ⊆ W) (v : W ⊆ a.support ∪ C) (o : IsOpen (V \ W)) (h
      : a.interiorSupport ⊆ regularLocus W)
    (y : Disjoint b.support W) :
   ∃ r, AdmissibleRadii a b χ δ r W C := by
-
  obtain ⟨r, i, w, p⟩ := ((frequently_gt_nhds (0 : ℝ)).and_eventually ((d.free_thickenedImage k
    c).and
      (eventually_lt_nhds (half_pos d.radius_pos)))).exists

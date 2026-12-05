@@ -26,6 +26,7 @@ def torusCenter (c : twoTorus → complexTwoSpace) : complexTwoSpace := centered
 /-- The torus image subset of `complexTwoSpace`. -/
 def torusImage (c : twoTorus → complexTwoSpace) : Set complexTwoSpace :=
     centeredTorusChart c '' centeredSquare
+/-- The two coordinate loops of a parametrized torus. -/
 def torusLoops (c : twoTorus → complexTwoSpace) : Finset circleMap := by
  classical
  exact Finset.univ.image (fun i : TorusFactor => c ∘ i.coordinateCircle)
@@ -97,11 +98,11 @@ omit r in lemma coordinateCircle_mem_torusImage (i : TorusFactor) (v)
       by simp [centeredTorusChart, verticalPath]⟩
 
 lemma meridianSupport_of_transport {t : circleMap}
-  (o : IsOpen V) (w : IsOpen (V\W)) (v : InessentialIn V V)
+  (o : IsOpen V) (w : IsOpen (V \ W)) (v : InessentialIn V V)
   (e : circlePath t = centeredTorusChart c ∘ rectangleLoop halfInterval halfInterval)
   {K : Set complexTwoSpace}
-  (m : torusImage c ⊆ K) (k : IsCompact K) (n : K ⊆ torusImage c ∪ (V\W))
-  (h : TrivialBoundaryTransport (K ∩ (V\W)) t) :
+  (m : torusImage c ⊆ K) (k : IsCompact K) (n : K ⊆ torusImage c ∪ (V \ W))
+  (h : TrivialBoundaryTransport (K ∩ (V \ W)) t) :
     MeridianSupport V W (torusCenter c) K := by
  have u : MapsTo (centeredTorusChart c) centeredSquare K := (mapsTo_image ..).mono_right m
  refine r.transverseSquare.meridianSupport r.regularPoint o w u k
@@ -125,13 +126,13 @@ structure TorusFillings (V W : Set complexTwoSpace) (D : J → twoTorus → comp
 
 namespace TorusFillings
 variable {D : J → twoTorus → complexTwoSpace} {I : Type} {d : I → ambientSelfMap}
-variable [Finite J][Finite I]
+variable [Finite J] [Finite I]
 
 lemma exists_meridianSupports_avoiding_disks
    (x : TorusFillings V W D)
-   (b : GenericDiskFamily d univ (V\W))
-   (e : BoundaryOutside d univ (V\W))
-   (w :∀ j, Disjoint (torusImage (D j)) (diskImages d univ)) :
+   (b : GenericDiskFamily d univ (V \ W))
+   (e : BoundaryOutside d univ (V \ W))
+   (w : ∀ j, Disjoint (torusImage (D j)) (diskImages d univ)) :
    ∃ g K, GenericDiskFamily g univ (V\W) ∧ RelativeDiskPerturbation d g univ (V\W) ∧
       Pairwise (Disjoint on K) ∧
         (∀ j, MeridianSupport V W (torusCenter (D j)) (K j) ∧ Disjoint (K j) (diskImages g
@@ -141,7 +142,6 @@ lemma exists_meridianSupports_avoiding_disks
    ⟨x.exteriorOpen, fun j => (x.squareData _).compact_torusImage, fun j =>
      (x.squareData _).parametrized_torusImage, x.disjoint, i,
       ?_,?_, m⟩
-
  · obtain ⟨g, K, y, _, z, l, n⟩ := a.realize_fillings b e w
    refine ⟨_, _, y, z, l, fun j =>?_⟩
    obtain ⟨m, o, f, c, p⟩ := n j

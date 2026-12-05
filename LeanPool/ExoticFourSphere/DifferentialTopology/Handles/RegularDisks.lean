@@ -18,10 +18,10 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
-lemma fin_lift {X Y : Type}[TopologicalSpace X]
+lemma fin_lift {X Y : Type} [TopologicalSpace X]
    {f : X → Y} {K : Set X} {S : Set Y}
    (k : IsCompact K) (s : S.Finite)
-   (v :∀ x ∈ K, ∃ U ∈ 𝓝 x, InjOn f U) :
+   (v : ∀ x ∈ K, ∃ U ∈ 𝓝 x, InjOn f U) :
    (K ∩ f ⁻¹' S).Finite := by
  classical
  choose! U i d using v
@@ -41,7 +41,7 @@ lemma framedDisk_propagationPiece
     (s : SameBoundaryGerm f g.chart)
     (p : FramedDisk f U)
     (d : Disjoint U g.support)
-    (y :∀ x ∈ closedUnitDisk,∀ z ∈ closedUnitDisk, diskMap f x = diskMap f z → x = z ∨
+    (y : ∀ x ∈ closedUnitDisk, ∀ z ∈ closedUnitDisk, diskMap f x = diskMap f z → x = z ∨
       diskMap f x ∈ B)
     (e : Disjoint g.support B)
     (b : B.Finite) :
@@ -184,7 +184,6 @@ lemma propagationPiece [Finite I] (j : G.Terminal) :
    exact congr_arg Prod.fst ((G.terminalBoundary j).diffeoOn.injOn a b
       (((m.boundaryMatches j).eqOn_attachingCircle a).symm.trans <| e.trans ((m.boundaryMatches
         j).eqOn_attachingCircle b)))
-
  by_cases h : x = z
  · exact Or.inl h
  exact Or.inr (m.inner_spots r p q (mt (congr_arg Prod.snd) h) rfl e.symm)

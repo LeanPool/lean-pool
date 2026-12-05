@@ -28,14 +28,13 @@ def cornerCoordinates (x : complexTwoSpace) : complexTwoSpace :=
 
 variable {x : complexTwoSpace}
 lemma upperSheet_iff_snd_zero : OnUpperSheet x ↔ (cornerCoordinates x).2 = 0 := by
-  simp [OnUpperSheet, cornerCoordinates, Complex.ext_iff]
-  intro _; constructor<;>intro <;> linarith
+  simp [OnUpperSheet, cornerCoordinates, Complex.ext_iff, sub_eq_zero, eq_comm]
 lemma lowerSheet_iff_fst_zero : OnLowerSheet x ↔ (cornerCoordinates x).1 = 0 := by
   simp [OnLowerSheet, cornerCoordinates, Complex.ext_iff, sub_eq_zero]
 
 @[simp] lemma cornerCoordinates_cornerPoint (s) : cornerCoordinates (cornerPoint s) = 0 := by
   ext <;> simp[cornerCoordinates, cornerPoint]
-lemma radialDirection_far {z : ℂ} (p : 0<‖z‖) : radialDirection z = 1 ↔ 0 < z.re ∧ z.im = 0 := by
+lemma radialDirection_far {z : ℂ} (p : 0 < ‖z‖) : radialDirection z = 1 ↔ 0 < z.re ∧ z.im = 0 := by
   constructor
   · intro e
     nth_rw 1 2 [←scale_radialDirection z]
@@ -50,6 +49,7 @@ lemma rays_iff_mem_openBigon {r : ℝ} (h : cornerCoordinates x ∈ puncturedBid
  rw [PositiveRays, radialDirection_far h.1.1, radialDirection_far h.2.1]
  simp [mem_inFirstPlane, openBigon, Complex.ext_iff, cornerCoordinates, sub_pos]; tauto
 
+/-- The corner chart with the selected sign of its first real coordinate. -/
 def cornerChart (s : Bool) (z : complexTwoSpace) : complexTwoSpace :=
     (toComplex (endpointSign s * Real.sqrt (1 - z.1.re - z.2.re)) (1 - z.2.re),
       toComplex z.1.im z.2.im)
@@ -73,7 +73,7 @@ lemma cornerCoordinates_localDiffeoAt (s) : LocalDiffeoAt cornerCoordinates (cor
  exact ((LocalDiffeoAt.id _).congrNear (inverse_chart_at_corner
    s).leftInverseNear).of_comp_localDiffeoAt (cornerChart_localDiffeoAt s)
 
-lemma eventually_bidisk_subset{U}(h:U∈𝓝 (0:complexTwoSpace)):∀ᶠr in 𝓝[>] 0,puncturedBidisk r⊆U:= by
+lemma eventually_bidisk_subset {U} (h : U∈𝓝 (0 : complexTwoSpace)):∀ᶠr in 𝓝[>] 0,puncturedBidisk r⊆U:= by
  obtain ⟨u, w, q⟩ := Metric.mem_nhds_iff.mp h
  filter_upwards [Eventually.filter_mono nhdsWithin_le_nhds (eventually_lt_nhds w)]
    with r p
@@ -81,7 +81,7 @@ lemma eventually_bidisk_subset{U}(h:U∈𝓝 (0:complexTwoSpace)):∀ᶠr in �
    rw[Prod.norm_def]
    exact max_lt h.1.2 h.2.2).trans p))
 
-lemma eventually_on_bidisk{P:complexTwoSpace→Prop}(h:∀ᶠx:complexTwoSpace in 𝓝 0,P x):
+lemma eventually_on_bidisk {P : complexTwoSpace → Prop} (h : ∀ᶠx :complexTwoSpace in 𝓝 0, P x) :
      ∀ᶠr in 𝓝[>] 0,∀x∈puncturedBidisk r, P x:= (eventually_bidisk_subset h).mono fun _ e _ h=>e h
 
 /-- The interior of the bigon occupies a quadrant near the corner. -/
@@ -90,7 +90,6 @@ lemma cornerChart_avoids_sheets (s) {r} (p : 0 < r) :
     ¬OnUpperSheet (cornerChart s z) ∧ ¬OnLowerSheet (cornerChart s z) ∧
     (cornerChart s z ∈ openCollar r ↔ PositiveRays z) ∧
     cornerChart s z ∉ scaledDiskChart r '' attachingCircle := by
-
  have j : IsClosed (scaledDiskChart r '' zeroSlice closedUnitDisk) :=
    ((isCompact_zeroSlice isCompact_closedUnitDisk).image_of_continuousOn
      (diffeoOn_scaledDiskChart p _).cont).isClosed
@@ -104,7 +103,6 @@ lemma cornerChart_avoids_sheets (s) {r} (p : 0 < r) :
      with d k
  intro z w
  obtain ⟨l, m⟩ := k z w
-
  have a : cornerCoordinates (cornerChart s z) = z := l
  have t := rays_iff_mem_openBigon (x := cornerChart s z) (r := d) (by rwa [a])
  rw[a] at t

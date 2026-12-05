@@ -34,7 +34,6 @@ lemma RegularSheetPoint.exhibit
     (s : RegularSheetPoint W x)
     (a : A ∈ 𝓝 x) (l : L ∈ 𝓝 x) :
     ∃ M, x ∈ M ∧ IsProductPatch (A\W) M ∧ M ⊆ L := by
-
  obtain ⟨f, ⟨z, _⟩, rfl, t, rfl, e⟩ := s
  let y : coordinatePlane := Complex.equivRealProdCLM z
  let j := Prod.map Complex.equivRealProdCLM.symm Complex.equivRealProdCLM.symm
@@ -64,7 +63,7 @@ def HasTrivialMeridian (A W : Set complexTwoSpace) (x : complexTwoSpace) : Prop 
       LocallyTrivialHolonomy (A\W) H x
 
 lemma HasTrivialMeridian.exists_inessential_neighborhood (g : HasTrivialMeridian A W x)
-    (o : IsOpen A) (u : IsOpen (A\W)) :
+    (o : IsOpen A) (u : IsOpen (A \ W)) :
     ∃ N ∈ 𝓝 x, HasInessentialNeighborhood (A\W) (N\W) := by
  obtain ⟨M, p, l, v⟩ := g.1.exhibit (o.mem_nhds g.2.1) (o.mem_nhds g.2.1)
  refine ⟨M, l.isOpen.mem_nhds p, A\W ∩ M, u.inter l.isOpen,
@@ -72,7 +71,7 @@ lemma HasTrivialMeridian.exists_inessential_neighborhood (g : HasTrivialMeridian
  intro _ _ _ h
  exact l.trivialHolonomy h p (fun n => n.2 g.1.mem_support) (g.2.2 h)
 
-variable {D : Type}[Group D] {H : (timeParameter → complexTwoSpace) → D}
+variable {D : Type} [Group D] {H : (timeParameter → complexTwoSpace) → D}
 
 lemma LocallyTrivialHolonomy.restrict_ambient (t : LocallyTrivialHolonomy U H x) (s : A ⊆ U) :
     LocallyTrivialHolonomy A H x := by
@@ -91,8 +90,8 @@ lemma HasTrivialMeridian.propagate_connected
      fun j => j.2 (regularLocus_sub (v u).2)⟩) h t (g.2.2 h) _ m⟩
 
 lemma thinDifference_of_regularLocus
-    (o : IsOpen A) (v : IsOpen (A\W))
-    (d : CountablyParametrized 1 ((A ∩ W)\regularLocus W)) :
+    (o : IsOpen A) (v : IsOpen (A \ W))
+    (d : CountablyParametrized 1 ((A ∩ W) \ regularLocus W)) :
     ThinDifference (A\W) A (regularLocus W) := by
  refine ⟨v, o, sdiff_subset,?_, 1, d.subset (by grind),?_⟩
  · intro y n a
@@ -101,9 +100,9 @@ lemma thinDifference_of_regularLocus
  intro _ _
  rw[localDim_complexTwoSpace]; decide
 
-lemma regularSheetPoint_trivialTransport (o : IsOpen A) (v : IsOpen (A\W))
-    (d : CountablyParametrized 1 ((A ∩ W)\regularLocus W))
-    (g :∀ x ∈ A ∩ regularLocus W, HasTrivialMeridian A W x) :
+lemma regularSheetPoint_trivialTransport (o : IsOpen A) (v : IsOpen (A \ W))
+    (d : CountablyParametrized 1 ((A ∩ W) \ regularLocus W))
+    (g : ∀ x ∈ A ∩ regularLocus W, HasTrivialMeridian A W x) :
     LiftsMeridians (A\W) A := by
  refine ⟨sdiff_subset, fun f m a => ⟨m, fun _ h => mem_singleton_iff.mp
     (loop_value_generated_by_meridians h (thinDifference_of_regularLocus o v d) singleton_one ?_
@@ -114,9 +113,9 @@ lemma regularSheetPoint_trivialTransport (o : IsOpen A) (v : IsOpen (A\W))
  exact (y.eventually_trivial_meridian w.smoothAt w.isolated).mono fun _ e _ _ => by simp[e]
 
 lemma local_trivialTransport
-    (u : IsOpen (A\W)) {M : Set complexTwoSpace}
+    (u : IsOpen (A \ W)) {M : Set complexTwoSpace}
     (n : IsOpen M) (l : M ⊆ A) (q : InessentialIn M M)
-    (g :∀ x ∈ M ∩ W, HasTrivialMeridian A W x) :
+    (g : ∀ x ∈ M ∩ W, HasTrivialMeridian A W x) :
    InessentialIn (A\W) (M\W) := by
  intro D _ H h
  have v : IsOpen (M\W) := by rw[show M\W = M ∩ (A\W) by grind]; exact n.inter u

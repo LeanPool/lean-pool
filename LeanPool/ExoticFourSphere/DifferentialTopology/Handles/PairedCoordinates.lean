@@ -43,19 +43,19 @@ lemma crossingArc_end (c) : crossingArc r η (signedEndpoint c) = toComplex (-r)
     (signedValue η c) := by
  cases c <;> simp [signedEndpoint, halfInterval, crossingArc, signedValue]
 
-lemma crossingArc_real (h : 0<η) (m : (crossingArc r η s).im = 0) :
+lemma crossingArc_real (h : 0 < η) (m : (crossingArc r η s).im = 0) :
     s = 0 := by simpa [crossingArc, h.ne'] using m
-lemma arc_avoids_cut (e : 0 < r) (h : 0<η) :
+lemma arc_avoids_cut (e : 0 < r) (h : 0 < η) :
     0<(crossingArc r η s).re ∨ (crossingArc r η s).im ≠ 0 := by
   by_cases v : (crossingArc r η s).im = 0
   · left; rw [crossingArc_real h v, crossingArc_mid]; simp; linarith
   exact Or.inr v
-lemma crossingArc_ne (e : 0 < r) (h : 0<η) : crossingArc r η s ≠ 0 := by
+lemma crossingArc_ne (e : 0 < r) (h : 0 < η) : crossingArc r η s ≠ 0 := by
  intro d
  rcases arc_avoids_cut (s := s) e h with v|v <;> simp_all
 
 lemma crossingArc_fit
-  (h : s ∈ Icc halfInterval.lowerEndpoint halfInterval.upperEndpoint) (e : 0<η) (p : η ≤ r) :
+  (h : s ∈ Icc halfInterval.lowerEndpoint halfInterval.upperEndpoint) (e : 0 < η) (p : η ≤ r) :
   (crossingArc r η s).re ∈ Icc (-r) (r+η) ∧ |(crossingArc r η s).im| ≤ η := by
  simp only[halfInterval, mem_Icc] at h
  simp only[crossingArc, toComplex_re, toComplex_im, abs_le, mem_Icc]
@@ -68,7 +68,7 @@ lemma crossingArc_fit
    nlinarith [mul_nonneg (show 0 ≤ 2*r+η by linarith) (sq_nonneg (2*s))]
  constructor <;> nlinarith
 
-lemma exists_endpoint_parameter (e : 0<η) (p : η ≤ r) (m : (crossingArc r η s).re = -r) :
+lemma exists_endpoint_parameter (e : 0 < η) (p : η ≤ r) (m : (crossingArc r η s).re = -r) :
   ∃ i, s = signedEndpoint i := by
  have x : 2*r+η ≠ 0 := by linarith
  have : 1-(2*s)^2 = 0 := (mul_eq_zero.mp (add_eq_left.mp m)).resolve_left x
@@ -80,7 +80,7 @@ lemma exists_endpoint_parameter (e : 0<η) (p : η ≤ r) (m : (crossingArc r η
  linarith
 
 lemma arc_ends_ne
-    (u : 0 < r) (e : 0<η) (p : η<θ)
+    (u : 0 < r) (e : 0 < η) (p : η < θ)
     (w : s ∈ Icc halfInterval.lowerEndpoint halfInterval.upperEndpoint) :
     crossingArc r η s ≠ crossingArc r θ t := by
  intro j
@@ -103,13 +103,13 @@ lemma arc_ends_ne
       (mul_lt_mul_of_pos_right (by linarith : 2*r+η<2*r+θ) o)
  linarith
 
-lemma crossingArc_inj (e : 0<η) : Injective (crossingArc r η) := by
+lemma crossingArc_inj (e : 0 < η) : Injective (crossingArc r η) := by
  intro _ _ j
  have := congr_arg Complex.im j
  simp only[crossingArc, toComplex_im] at this
  exact mul_left_cancel₀ (by norm_num : (2 : ℝ) ≠ 0) <|mul_left_cancel₀ e.ne' this
 lemma offset_unique
-    (u : 0 < r) (e : 0<η) (p : 0<θ)
+    (u : 0 < r) (e : 0 < η) (p : 0 < θ)
     (x : s ∈ Icc halfInterval.lowerEndpoint halfInterval.upperEndpoint) (y
       : t ∈ Icc halfInterval.lowerEndpoint halfInterval.upperEndpoint)
     (j : crossingArc r η s = crossingArc r θ t) :
@@ -120,7 +120,7 @@ lemma offset_unique
  exact arc_ends_ne u p w y j.symm
 
 lemma arc_boundary_parameters
-  (e : 0<η) (h : η ≤ r) (p : 0<θ)
+  (e : 0 < η) (h : η ≤ r) (p : 0 < θ)
   (x : s ∈ Icc halfInterval.lowerEndpoint halfInterval.upperEndpoint)
   (m : t ≥ r)
   (v : Bool)
@@ -142,9 +142,9 @@ lemma isCompact_normalSquare (r) : IsCompact (normalSquare r) := by
  exact fun z h => mem_closedBall_zero_iff.mpr ((Complex.norm_le_abs_re_add_abs_im _).trans
       (add_le_add h.1 h.2))
 
-lemma eventually_on_product {X : Type}[TopologicalSpace X] {K : Set X}
+lemma eventually_on_product {X : Type} [TopologicalSpace X] {K : Set X}
    (k : IsCompact K) {p : X × ℂ → Prop}
-   (v:∀x∈K,∀ᶠy in 𝓝 (x,0),p y):
+   (v : ∀ x ∈ K, ∀ᶠ y in 𝓝 (x, 0), p y) :
    ∀ᶠr in 𝓝 (0:ℝ),∀y∈K ×ˢ normalSquare r,p y:= by
  have h:∀ᶠz in 𝓝 (0:ℂ),∀x∈K,p (x,z):=
     k.eventually_uniform_on_compact fun x w => continuous_swap.continuousAt.eventually (v _ w)

@@ -19,9 +19,9 @@ noncomputable section
 namespace DifferentialTopology.Handles
 
 lemma _root_.ExoticFourSphere.DifferentialTopology.EmbeddingOn.eventually_mem_image_iff
-    {X Y : Type}[TopologicalSpace X][SmoothRetract X][TopologicalSpace Y][SmoothRetract Y]
+    {X Y : Type} [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y]
     {K : Set X} (k : IsCompact K) {x : X} (_m : x ∈ K) {f : X → Y}
-    (c : ContinuousOn f K) (s : ImmersionAt f x) (i :∀ y ∈ K, f y = f x → y = x) :
+    (c : ContinuousOn f K) (s : ImmersionAt f x) (i : ∀ y ∈ K, f y = f x → y = x) :
     ∀ᶠy in 𝓝 x, f y∈ f '' K ↔ y∈K:=by
   obtain ⟨U, o, h, e'⟩ := _root_.mem_nhds_iff.mp s.inj.choose_spec.1
   let g := s.inj.choose_spec.2.mono o
@@ -36,11 +36,10 @@ lemma _root_.ExoticFourSphere.DifferentialTopology.EmbeddingOn.eventually_mem_im
   · rwa[←g j r e]
   exact (t ⟨z, ⟨q, j⟩, e⟩).elim
 
-lemma frequently_outside {X : Type} [TopologicalSpace X][SmoothRetract X] {K : Set X} {t n : ℕ}
+lemma frequently_outside {X : Type} [TopologicalSpace X] [SmoothRetract X] {K : Set X} {t n : ℕ}
    (a : CountablyParametrized t K) (s : HasDimension X n) (d : t < n)
    (x : X) :
     ∃ᶠ y in 𝓝 x,y∉K:=by
-
  obtain ⟨v, b, c⟩ := a
  intro u
  obtain ⟨g, m, h, r⟩ := _root_.mem_nhds_iff.mp u
@@ -57,10 +56,10 @@ variable {W V K : Set complexTwoSpace} {x : complexTwoSpace}
 def regularLocus (W : Set complexTwoSpace) : Set complexTwoSpace := {x|RegularSheetPoint W x}
 lemma regularLocus_sub : regularLocus W ⊆ W := fun _ h => RegularSheetPoint.mem_support h
 lemma RegularSheetPoint.congrNear (a : RegularSheetPoint W x)
-    (t:∀ᶠy in 𝓝 x, y∈K ↔ y∈W):RegularSheetPoint K x:=by
+    (t : ∀ᶠ y in 𝓝 x, y ∈ K ↔ y ∈ W):RegularSheetPoint K x:=by
   obtain ⟨f, z, rfl, m, d, e⟩ := a
   exact ⟨_, _, rfl, m, d, (m.smoothAt.continuousAt.eventually t).mp (e.mono fun _ i j => j.trans i)⟩
-lemma RegularSheetPoint.eventually_regular(a:RegularSheetPoint W x):∀ᶠw in 𝓝 x, w∈W →
+lemma RegularSheetPoint.eventually_regular (a : RegularSheetPoint W x):∀ᶠw in 𝓝 x, w∈W →
   RegularSheetPoint W w:=by
   obtain ⟨f, z, rfl, m, d, e⟩ := a
   filter_upwards [m.image_mem_nhds (m.near.and (eventually_eventually_nhds.mpr e))]; rintro _

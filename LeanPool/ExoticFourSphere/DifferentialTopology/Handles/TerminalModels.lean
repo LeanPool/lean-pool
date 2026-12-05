@@ -75,7 +75,6 @@ lemma outletCorner_localDiffeoAt : LocalDiffeoAt outletCorner 0 := by
    unfold f
    fun_prop (disch := assumption)
  have e : ContinuousAt (fun z : complexTwoSpace => 1/2 + z.1.re) 0 := by fun_prop
-
  have j : ContinuousAt (fun z : complexTwoSpace => 1 - z.2.re) 0 := by fun_prop
  filter_upwards[e.tendsto (Ico_mem_nhds (b := 0) (a := 0 + 1) (by norm_num) (by norm_num)),
    j.tendsto (Ioi_mem_nhds (a := 0) (by norm_num))]
@@ -111,8 +110,9 @@ lemma start : t.outletPatch i 0 = (t.sites.generatingCircle i.1 i.2 halfTurn, 0)
 lemma outletCenter_mem : t.outletPatch i 0 ∈ t.sites.zeroSection :=
     t.start i ▸ ⟨(t.sites.axisCircles_subset_interior (t.sites.generatingCircle_axisCircles
       i.1.prop i.2 halfTurn)).1, rfl⟩
-lemma at_markedPoint : t.junctionChart i 0 = t.markedPoint i := by rw[junctionChart, comp_apply,
-  t.start i, markedPoint, t.circle_outgoingBoundary]; rfl
+lemma at_markedPoint : t.junctionChart i 0 = t.markedPoint i := by
+  rw [junctionChart, comp_apply, t.start i, markedPoint, t.circle_outgoingBoundary]
+  rfl
 
 lemma outletPatch_app : LocalDiffeoAt (t.outletPatch i) 0 := by
  unfold outletPatch
@@ -149,7 +149,6 @@ lemma junctionCoordinates_ev :
     v.continuousAt.eventually_ne (y := 1) (by simpa[halfTurn] using halfTurn_ok),
     w.tendsto (Iio_mem_nhds (a := 1) (by norm_num))]
       with z m n a
-
  refine ⟨m, fun d =>?_⟩
  have y : circleParam z.1.im ≠ 1 := by rwa [←circleParam_zero, ne_eq, circleParam_eq_of_close a]
  cases i.2<;>simpa [axes, junctionCoordinates, and_comm] using And.intro n y
@@ -190,13 +189,11 @@ lemma secondSheet_model
  have e : rotateNormal (t.outletRotation i) R = R := rotateNormal_base ..
  have d0 := d.leftInverse_apply; rw[e] at d0
  have q0 := d.inverseSmoothAt; rw[e] at q0
-
  have m: ∀ᶠu in 𝓝 (circleInPlane halfTurn), t.chart (t.sites.outletChart i.1 i.2 1 u)∈C ↔
    u∈zeroSlice closedUnitDisk:=by
    have l := d.rightInverseNear; rw[e] at l
    filter_upwards [l, q0.continuousAt.eventually (d0.symm ▸ c _ (circleInPlane_attachingCircle _))]
       with u h k
-
    rw[comp_apply, id] at h
    simp only[t.outgoingBoundary_eq, HandleSites.outletChart, comp_apply, h] at k
    rw[HandleSites.outletChart, rotateNormal_one, comp_id, comp_apply, k]
@@ -218,7 +215,7 @@ end FramedSurface
 lemma FramedSurface.hasJunctionModel (t : FramedSurface) (i : t.Outlet)
    {C W : Set complexTwoSpace}
    (c : BoundaryModel (t.outgoingBoundary i) C closedUnitDisk)
-   (a:∀ᶠx in 𝓝 (t.markedPoint i),x∈W ↔ x∈t.image∪C):
+   (a : ∀ᶠ x in 𝓝 (t.markedPoint i), x ∈ W ↔ x ∈ t.image ∪ C) :
    HasJunctionModel W (t.junctionChart i) := by
  refine ⟨t.junctionChart_app i,?_⟩
  rw[←t.at_markedPoint i] at a

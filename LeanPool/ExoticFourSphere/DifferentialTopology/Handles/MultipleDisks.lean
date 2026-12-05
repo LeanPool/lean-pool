@@ -45,7 +45,6 @@ lemma RegularSheetPoint.pathConnected_diff_finite (a : RegularSheetPoint W x) (v
  let D := ball z r
  have sub (u : ℂ) : (u, 0) ∈ ball (z, (0 : ℂ)) r ↔ u ∈ D := by simp [D, Prod.dist_eq]
  have m : MapsTo (diskMap f) D (K ∩ N) := fun u i => (h' ((sub _).mpr i)).2.2.2
-
  let P := diskMap f '' D
  have reg : P ⊆ regularLocus W := by
    rintro _ ⟨y, q, rfl⟩
@@ -74,7 +73,7 @@ lemma RegularSheetPoint.pathConnected_diff_finite (a : RegularSheetPoint W x) (v
       t.1)).1.smoothAt).continuousAt.continuousWithinAt)
 
 lemma HasMeridianSupportIn.propagate_on_sheet
-    (p : IsOpen (V\W))
+    (p : IsOpen (V \ W))
     (o : IsOpen U)
     (d : IsPathConnected P)
     (r : P ⊆ regularLocus W) (c : P ⊆ U) (w : HasInessentialNeighborhood V P)
@@ -97,13 +96,13 @@ lemma RegularSheetGerm.frequently_outside_finite
       fun _ h => ⟨h.2.mp (regularLocus_sub h.1.1), h.1.2⟩
 
 lemma HasMeridianSupportIn.propagate_connected
-    (v : IsOpen V) (p : IsOpen (V\W)) (s : W ⊆ V)
+    (v : IsOpen V) (p : IsOpen (V \ W)) (s : W ⊆ V)
     (o : IsOpen U)
     {F : Set complexTwoSpace} (l : F.Finite)
-    (u : regularLocus W\F ⊆ U)
+    (u : regularLocus W \ F ⊆ U)
     (b : IsPreconnected P)
     (r : P ⊆ regularLocus W)
-    (m : x ∈ P\F)
+    (m : x ∈ P \ F)
     (t : HasMeridianSupportIn V W U x) :
     ∀ y ∈ P\F, HasMeridianSupportIn V W U y := by
  let I x:= ∃ᶠy in 𝓝 x,y∈regularLocus W\F ∧ HasMeridianSupportIn V W U y
@@ -236,7 +235,7 @@ lemma insert_along_sheet
      Y K F) x) (s : F.Finite)
    (v : IsPreconnected P) (d : P ⊆ regularLocus W)
    (m : x ∈ P)
-   (t : z ∈ P\F) :
+   (t : z ∈ P \ F) :
    HasDisjointSupports V W S (insert z F) := by
  have g : x ∉ F := by
     obtain ⟨L, c, p⟩ := u
@@ -263,7 +262,7 @@ lemma HasDisjointSupports.insert_of_connected
    (h : SupportConditions V W S) (s : F.Finite)
    (v : IsPreconnected P) (d : P ⊆ regularLocus W)
    (m : x ∈ P)
-   (t : z ∈ P\F) :
+   (t : z ∈ P \ F) :
    HasDisjointSupports V W S (insert z F) := by
  obtain ⟨Y, y, K, w⟩ := k
  have j := mem_insert x F
@@ -281,7 +280,7 @@ def ExtendsDisjointSupports (V W : Set complexTwoSpace) (S : Set (Set complexTwo
 
 lemma HasFiniteDisjointSupports.union_of_insert
    (p : HasFiniteDisjointSupports V W S P)
-   (d :∀ x ∈ Q\P,∀ F : Set complexTwoSpace, F.Finite → F ⊆ P ∪ Q → x ∉ F →
+   (d : ∀ x ∈ Q \ P, ∀ F : Set complexTwoSpace, F.Finite → F ⊆ P ∪ Q → x ∉ F →
       ExtendsDisjointSupports V W S P F → HasDisjointSupports V W S (insert x F)) :
    HasFiniteDisjointSupports V W S (P ∪ Q) := by
  have h {F : Set complexTwoSpace} (m : F.Finite) (n : F ⊆ Q\P) : ExtendsDisjointSupports V W S P

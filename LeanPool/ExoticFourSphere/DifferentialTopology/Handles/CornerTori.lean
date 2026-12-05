@@ -18,7 +18,7 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
-variable {V : Set complexTwoSpace} {I : Type}[Finite I]
+variable {V : Set complexTwoSpace} {I : Type} [Finite I]
 /-- Collar union defined by `⋃i, (a i).support`. -/
 def collarUnion (a : I → Collar V) : Set complexTwoSpace :=⋃i, (a i).support
 
@@ -55,12 +55,11 @@ variable {d : G.Terminal → ambientSelfMap}
 
 lemma HasCollars.exists_terminalDisks_with_meridian_lifts (u : G.HasCollars a)
     (p : AmbientTowerDomain a) (b : G.TerminalDisks d)
-   (y : LiftsMeridians (V\G.support) V) :
+   (y : LiftsMeridians (V \ G.support) V) :
    ∃ g, G.TerminalDisks g ∧ LiftsMeridians (V\G.cappedSupport g) V := by
  obtain ⟨D, x, w⟩ := p.admitsCornerTori G.support u.collarUnion_subset
    u.covered_by_collar_and_compact (G.proper p.openDomain) y
    (fun i => u i ▸ b.disjoint.propagates.collar_subset_regularLocus i) b.compact_support b.sub id
-
  obtain ⟨g, K, c, t, _, k⟩ := x.exists_meridianSupports_avoiding_disks b.genericDisks b.edges
    (fun i => (w i).2)
  have m := b.update t Subset.rfl c
@@ -81,7 +80,7 @@ lemma TerminalDisks.supportConditions_cappedSupport (p : G.TerminalDisks d) (o :
 
 lemma HasCollars.finiteDisjointSupports (u : G.HasCollars a) (p : AmbientTowerDomain a)
     (b : G.TerminalDisks d)
-   (y : LiftsMeridians (V\G.cappedSupport d) V) :
+   (y : LiftsMeridians (V \ G.cappedSupport d) V) :
    HasFiniteDisjointSupports V (G.cappedSupport d) emptyObstacles (regularLocus (G.cappedSupport
      d)) := by
  apply b.propagates.supports_of_distinct_representatives (b.supportConditions_cappedSupport
@@ -102,7 +101,7 @@ lemma HasCollars.finiteDisjointSupports (u : G.HasCollars a) (p : AmbientTowerDo
 lemma extend_tower_levels
     (k : List StageType) (u : G.HasCollars a) (p : AmbientTowerDomain a)
     (g : ExteriorCondition G ∅)
-    (y :∀ i, (G i).tower.HasLevels k)
+    (y : ∀ i, (G i).tower.HasLevels k)
     (l : List StageType) :
    ∃ R : TowerFamily I V, R.HasCollars a ∧ R.ExteriorCondition ∅ ∧ ∀ i,
      (R i).tower.HasLevels (k++l) := by
@@ -125,7 +124,6 @@ theorem AmbientTowerDomain.exists_tower_family (p : AmbientTowerDomain a) (l : L
     ∃ R : TowerFamily I V, R.HasCollars a ∧ R.PairwiseDisjoint ∧ ∀ i, (R i).tower.HasLevels l := by
  let G : TowerFamily I V := fun i => (a i).terminalTower
  have m i : (G i).tower.HasLevels [] := by simp [G, Collar.terminalTower]
-
  have w i : (G i).support = (a i).support := by rw[CollaredTower.support_eq]; simp [G,
    Collar.terminalTower]
  have b : G.PairwiseDisjoint := fun i j n => by dsimp only; rw[w, w]; exact p.disjoint n

@@ -45,7 +45,14 @@ lemma third_straight : Convex ℝ transverseHalfPlane := by
   exact add_pos_of_pos_of_nonneg (mul_pos v i) (mul_nonneg q h.le)
 
 lemma first_ns : offAxisSheet = upperHalfPlane ∪ lowerHalfPlane := by
- ext z; simp [offAxisSheet, upperHalfPlane, lowerHalfPlane,←and_or_left]; intro; exact ne_comm
+  ext z
+  simp only [offAxisSheet, upperHalfPlane, lowerHalfPlane, mem_ofPred_eq, mem_union, ← and_or_left]
+  constructor
+  · rintro ⟨equal, nonzero⟩
+    exact ⟨equal, (lt_or_gt_of_ne nonzero).symm⟩
+  · rintro ⟨equal, positive | negative⟩
+    · exact ⟨equal, ne_of_gt positive⟩
+    exact ⟨equal, ne_of_lt negative⟩
 
 lemma frequently_mem_upperSheet:∃ᶠz in 𝓝 0,z∈upperHalfPlane :=by
  let L (r : ℝ) : complexTwoSpace := (toComplex 0 r, 0)
@@ -100,7 +107,7 @@ structure SheetJunction (χ : ambientSelfMap) (W L : Set complexTwoSpace)
 lemma HasJunctionModel.exists_link
    (a : HasJunctionModel W χ)
    (g : L ∈ 𝓝 (χ 0))
-   (c:∀ᶠz in 𝓝 0, z∈offAxisSheet→χ z∈P):
+   (c : ∀ᶠ z in 𝓝 0, z ∈ offAxisSheet → χ z ∈ P) :
     ∃ K ⊆ L ∩ W, IsCompact K ∧ ∃ x ∈ P,∃ y ∈ P, x ≠ y ∧ SheetJunction χ W K x y := by
  obtain ⟨N, n, i⟩ := a.chart.toImmersionAt.inj
  obtain ⟨r, p, h⟩ := nhds_basis_closedBall.mem_iff.mp
@@ -144,7 +151,7 @@ variable {x y : complexTwoSpace} {A K H : Set complexTwoSpace}
 lemma SheetJunction.frequently_supported_thirdSheet
    (l : SheetJunction χ W L x y)
    (a : HasJunctionModel W χ)
-   (s : IsOpen (V\W))
+   (s : IsOpen (V \ W))
    (o : IsOpen A)
    (g : MeridianSupport V W x K) (k : K ⊆ A)
    (b : MeridianSupport V W y H) (m : H ⊆ A) (d : Disjoint K H)
@@ -152,8 +159,9 @@ lemma SheetJunction.frequently_supported_thirdSheet
     ∃ᶠz in 𝓝 0, z∈transverseHalfPlane ∧ HasMeridianSupportIn V W A (χ z):=by
  have h : IsPreconnected ((L ∪ K) ∩ H) := by
     rw[union_inter_distrib_right, d.inter_eq, union_empty]
-    exact (subsingleton_singleton.anti (fun _ i => b.intersectionSubset ⟨i.2,
-      v i.1⟩)).isPreconnected
+    have intersection_subset : L ∩ H ⊆ {y} := fun _ i =>
+      b.intersectionSubset ⟨i.2, v i.1⟩
+    exact (subsingleton_singleton.anti intersection_subset).isPreconnected
  have t : HasInessentialNeighborhood V ((L ∪ K) ∪ H) :=
     (g.union_inessential v r w).union (r.union g.compact) b.compact h b.inessentialNeighborhood
  obtain ⟨U, j, i, n, e, q⟩ := t.local o (union_subset (union_subset u k) m)
@@ -171,11 +179,11 @@ variable {S : Set (Set complexTwoSpace)}
 lemma HasFiniteDisjointSupports.extend_support_thirdSheet
     (g : SupportConditions V W S)
     (a : HasJunctionModel W χ)
-    (e:∀ᶠz in 𝓝 0,z∈offAxisSheet→χ z∈P)
+    (e : ∀ᶠ z in 𝓝 0, z ∈ offAxisSheet → χ z ∈ P)
     (p : HasFiniteDisjointSupports V W S P) (b : P ⊆ regularLocus W)
     (t : χ 0 ∉ regularLocus W)
     (u : RegularSheetGerm W D) (v : IsPreconnected D)
-    (d:∀ᶠz in 𝓝 0,z∈transverseHalfPlane→χ z∈D):
+    (d : ∀ᶠ z in 𝓝 0, z ∈ transverseHalfPlane → χ z ∈ D) :
     HasFiniteDisjointSupports V W S (P ∪ D) := by
  apply p.union_of_insert
  intro z r F s i j c
@@ -186,16 +194,13 @@ lemma HasFiniteDisjointSupports.extend_support_thirdSheet
    (s.isClosed.isOpen_compl.mem_nhds h)) e
  have b₁ : x ∉ F := (l L.first_mem).1.2
  have b₂ : y ∉ F := (l L.second_mem).1.2
-
  obtain ⟨Y, b, T, p⟩ := c {x, y} (toFinite _) (insert_subset w (singleton_subset_iff.mpr y'))
  have B := p.sub (show F ⊆ F ∪ {x, y} from subset_union_left)
  let G := supportComplement V Y T F
  have e₁ : x ∈ F ∪ {x, y} := Or.inr (Or.inl rfl)
  have e₂ : y ∈ F ∪ {x, y} := Or.inr (Or.inr rfl)
  have u₁ : K ⊆ W := l.trans inter_subset_right
-
  have u₂ : K ⊆ G := fun _ h => B.segment_disjoint g b ⟨u₁ h, (l h).1.2⟩
-
  obtain ⟨h, ⟨α, β⟩, γ⟩ := ((L.frequently_supported_thirdSheet a g.exteriorOpen
    (B.isOpen_complement g b s)
    (p.supports _ e₁) (p.subset_complement subset_union_left e₁ b₁)
@@ -226,7 +231,7 @@ namespace TowerFamily
 variable {I : Type} {G : TowerFamily I V}
 lemma CapCondition.regularLocus_hasFiniteDisjointSupports (j : CapCondition G W)
    (h : SupportConditions V W S)
-   (p : HasFiniteDisjointSupports V W S (⋃i, (G i).collar.interiorSupport)) :
+   (p : HasFiniteDisjointSupports V W S (⋃ i, (G i).collar.interiorSupport)) :
     HasFiniteDisjointSupports V W S (Handles.regularLocus W) := by
  let Q :=⋃i, (G i).collar.interiorSupport
  have e : RegularSheetGerm W Q := by

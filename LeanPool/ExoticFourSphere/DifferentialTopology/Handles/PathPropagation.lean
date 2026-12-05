@@ -26,7 +26,8 @@ structure PropagatesOnSheets (W P : Set complexTwoSpace) : Prop where
     0,z∈transverseHalfPlane ∧ χ z∈P
 
 /-- Frequent on H near A. -/
-def AccessibleFrom(A H P:Set complexTwoSpace):Prop:=∃x∈A, ∃ᶠy in 𝓝 x, y∈H ∧ y∈P
+def AccessibleFrom (A H P : Set complexTwoSpace) : Prop :=
+  ∃ x ∈ A, ∃ᶠ y in 𝓝 x, y ∈ H ∧ y ∈ P
 
 /-- The agree near condition `∀x∈E, ∀ᶠy in 𝓝 x, y∈W ↔ y∈M`. -/
 def AgreeNear (E M W : Set complexTwoSpace) : Prop :=
@@ -46,8 +47,9 @@ variable {g : FramedCircle} {A B K H M N W P S : Set complexTwoSpace}
 lemma FramedCircle.parametrizedDimension (g : FramedCircle) : CountablyParametrized 1 g.support
   := by
  rw [g.image_eq_range_circle,←image_univ]
- exact countablyParametrized_source g.circle (fun _ _ => g.smoothAt _) (by intro _ _;
-   rw[size_unitCircle])
+ refine countablyParametrized_source g.circle (fun _ _ => g.smoothAt _) ?_
+ intro _ _
+ rw [size_unitCircle]
 
 lemma FramedCircle.propagationPiece (g : FramedCircle) : PropagationPiece g g.support B :=
     ⟨g.isCompact_image, Subset.rfl, Or.inl rfl⟩
@@ -60,7 +62,7 @@ lemma PropagationPiece.congrNear {h : FramedCircle} (s : PropagationPiece g M B)
  · exact Or.inl v
  right; exact ⟨v.1.congrNear t, v.2⟩
 
-lemma PropagatesOnSheets.full (u : PropagatesOnSheets W P) (h : CountablyParametrized 1 (W\P)) :
+lemma PropagatesOnSheets.full (u : PropagatesOnSheets W P) (h : CountablyParametrized 1 (W \ P)) :
     P = regularLocus W := by
  refine Subset.antisymm u.regular ?_
  intro x i
@@ -81,7 +83,7 @@ lemma PropagatesOnSheets.propagate_connected (u : PropagatesOnSheets W P)
  exact ⟨h (d m), (h (d m)).symm⟩
 
 lemma AccessibleFrom.nonempty_inter_of_local_inclusion (a : AccessibleFrom A H P)
-    (b:∀x∈A,∀ᶠy in 𝓝 x, y∈H→y∈K):
+    (b : ∀ x ∈ A, ∀ᶠ y in 𝓝 x, y ∈ H → y ∈ K) :
    (P ∩ K).Nonempty := by
  obtain ⟨x, i, d⟩ := a
  obtain ⟨y, ⟨j, k⟩, u⟩ := (d.and_eventually (b _ i)).exists
@@ -151,7 +153,6 @@ lemma regularImage_attachingRegion:∀x∈t.attachingBoundary.support,∀ᶠw in
    with w d v
  rw[t.regularImage_eq]
  have e : w ∉⋃i, C i := fun y => by obtain ⟨i, q⟩ := mem_iUnion.mp y; exact d i q
-
  exact ⟨⟨v.1.resolve_right e, v.2⟩, fun y => e (iUnion_mono (fun i =>
    (h.propagationPieces i).containsBoundary) y)⟩
 
@@ -169,7 +170,7 @@ lemma regularSheet_subset
    (a : AgreeNear (supportWithOutlets t C \ (t.attachingBoundary.support ∪ B))
      (supportWithOutlets t C) W)
    (r : AccessibleFrom t.attachingBoundary.support (supportWithOutlets t
-     C\t.attachingBoundary.support) P) :
+     C \ t.attachingBoundary.support) P) :
    t.regularImage ⊆ P := by
  refine u.propagate_connected (t.regularImage_pre) (fun x i => ?_)
     (r.nonempty_inter_of_local_inclusion h.regularImage_attachingRegion)
@@ -243,7 +244,6 @@ lemma propagationPiece : PropagationPiece t.attachingBoundary (supportWithOutlet
  refine ⟨t.isCompact_image.union w, t.attachingBoundary_subset_image.trans subset_union_left,
       Or.inr ⟨t.boundaryModel.add w.isClosed ?_,?_⟩⟩
  · exact disjoint_iUnion_right.mpr fun i => (subset_sdiff.mp (h.covers i)).2.symm
-
  intro W P a u r
  have e := h.regularSheet_subset u a r
  rw[supportWithOutlets, union_sdiff_distrib, iUnion_sdiff]

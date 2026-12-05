@@ -99,6 +99,7 @@ section Merge
 variable {I : Type}[Finite I] {a : Cut p I}
 variable {N Y : I → Set complexTwoSpace}
 variable (b :∀ j, StageRealization (a.childEmbeddings j) (N j\a.K) (Y j) n)
+/-- The family of child cuts for extending the current collection of cuts. -/
 abbrev extendedCut := GeometricTopology.TorusCompression.ChildCuts (κ := fun j => (b j).Index) a
 /-- Sends `j` to `(b j).cut`. -/
 abbrev cutFamily : extendedCut b := fun j => (b j).cut

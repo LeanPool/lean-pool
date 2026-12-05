@@ -65,7 +65,6 @@ lemma exists_disjoint_towers [Finite I]
    (small_proper (proper m o) (g.regionsOpen b) (g.inessentialRegions b).subset_ambient)
    (e.outside_puncturedImages b)
  intro j
-
  -- ScaledDisk assignment on this disk
  have p : InjOn (g.aperture e.pos) (g.incidentCrossings j) := fun _ i _ v y =>
    g.inj j i v (congrArg ScaledDisk.center y)
@@ -78,7 +77,6 @@ lemma exists_disjoint_towers [Finite I]
    have x := mem_image_of_mem i (f := g.aperture e.pos)
    obtain ⟨u, v⟩ := Classical.choose_spec x
    unfold q; rw[dite_eq_left x, p u i v]
-
  have y {p : ScaledDisk} (t : p ∈ (T j).sites) : p ∈ g.aperture e.pos '' g.incidentCrossings j
    := e.sites j ▸ t
  have a : TowerStage.FramedAttachments (T j) q (d j) := by
@@ -105,7 +103,6 @@ lemma exists_disjoint_towers [Finite I]
     obtain ⟨b, i, rfl⟩ := y m
     rw[c _ i]
     exact fun _ v => Or.inr (mem_iUnion₂.mpr ⟨_, i, f b v⟩)
-
  have same := x.trans (m.boundaryMatches j)
  refine ⟨_, same, si, w.inessentialNeighborhood o ?_ ?_⟩
  · rw[w.support_eq_union, same.framedCircle_image_eq]
@@ -126,8 +123,8 @@ end CrossingResolution
 end TowerFamily
 lemma MeridianSupport.transfer_of_inter_subset {V W K L : Set complexTwoSpace} {x : complexTwoSpace}
   (t : MeridianSupport V W x K)
-  (a:∀ᶠy in 𝓝 x, y∈L ↔ y∈W)
-  (c : IsOpen (V\W)) (i : IsOpen (V\L))
+  (a : ∀ᶠ y in 𝓝 x, y ∈ L ↔ y ∈ W)
+  (c : IsOpen (V \ W)) (i : IsOpen (V \ L))
   (e : K ∩ L ⊆ W) :
     MeridianSupport V L x K := by
  apply t.transfer
@@ -156,10 +153,10 @@ lemma subset_enlarged_support (i : G.Terminal) :
 
 lemma strong_of_inessential [Finite I]
    (m : G.TerminalDisks d) (k : H.PairwiseDisjoint)
-   (q :∀ i, (H i).collar.interiorSupport = (G i).collar.interiorSupport)
-   (o : IsOpen V) (u : IsOpen (V\Y))
-   (l : H.support ⊆ G.cappedSupport d ∪⋃b, g.regions b)
-   (y : Disjoint (G.cappedSupport d) Y) (d : LiftsMeridians (V\Y) V) (w
+   (q : ∀ i, (H i).collar.interiorSupport = (G i).collar.interiorSupport)
+   (o : IsOpen V) (u : IsOpen (V \ Y))
+   (l : H.support ⊆ G.cappedSupport d ∪ ⋃ b, g.regions b)
+   (y : Disjoint (G.cappedSupport d) Y) (d : LiftsMeridians (V \ Y) V) (w
      : HasInessentialNeighborhoods V H.support) :
    H.ExteriorCondition Y := by
  have v : Disjoint H.support Y := (disjoint_union_left.mpr ⟨y, disjoint_iUnion_left.mpr
@@ -167,7 +164,6 @@ lemma strong_of_inessential [Finite I]
  refine ⟨k, u, v, w, LiftsMeridians.trans (k.propagates.pulls u (small_proper (H.proper o) u
    sdiff_subset)
     (subset_sdiff.mpr ⟨H.support_subset_ambient, v⟩) ?_) d⟩
-
  intro i
  obtain ⟨x, t, K, h, e, f⟩ := g.retained i
  rw[q i]
@@ -177,7 +173,6 @@ lemma strong_of_inessential [Finite I]
  rw[q i] at b
  refine h.transfer_of_inter_subset ?_ (m.proper o) (H.proper o) ?_
  · exact ((b _ t).and (m.propagates.area i _ t)).mono fun _ p => p.1.trans p.2.symm
-
  rintro z ⟨a, j⟩
  exact (l j).resolve_right (disjoint_left.mp (disjoint_iUnion_right.mpr e) a)
 
@@ -188,14 +183,14 @@ namespace TowerFamily
 Resolve intersections of terminal disks by inserting towers. At a self-intersection only one
 preimage needs to be punctured.
 -/
-theorem TerminalDisks.exists_resolved_family {I : Type}[Finite I] {V} {G : TowerFamily I V}
+theorem TerminalDisks.exists_resolved_family {I : Type} [Finite I] {V} {G : TowerFamily I V}
     {d : G.Terminal → ambientSelfMap}
     (m : G.TerminalDisks d)
     (old : HasInessentialNeighborhoods V G.support)
     {S : Set (Set complexTwoSpace)}
     (h : SupportConditions V (G.cappedSupport d) S)
     (p : HasFiniteDisjointSupports V (G.cappedSupport d) S (regularLocus (G.cappedSupport d)))
-    (a :∀ Y ∈ S, LiftsMeridians (V\Y) V)
+    (a : ∀ Y ∈ S, LiftsMeridians (V \ Y) V)
     (l : StageType) :
     ∃ Y ∈ S,∃ z : G.Terminal → Tower,∃ b : G.CompatibleExtensions z, (∀ j, (z j).HasLevels [l])
       ∧ b.extend.ExteriorCondition Y := by
@@ -208,7 +203,6 @@ theorem TerminalDisks.exists_resolved_family {I : Type}[Finite I] {V} {G : Tower
  have b : G.CompatibleExtensions z := ⟨m.disjoint, fun _ => Tower.singleStage_ok _, w,
      fun j => (i _).trans (g.subset_ambient m j),
      fun _ _ n => (e.pairwise_disjoint m n).mono (i _) (i _)⟩
-
  refine ⟨Y, v, z, b, fun _ => Tower.singleStage_hasLevels _,
     g.strong_of_inessential m b.fits (fun _ => rfl) h.ambientOpen (h.complementsOpen _ v) ?_
       (h.disjoint _ v) (a _ v)

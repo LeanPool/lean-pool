@@ -101,6 +101,7 @@ lemma finite_center_preimage (x) :
    (ray x ⁻¹' C.siteCenters).Finite := Set.Finite.preimage (ray_embeddingOn .. |>.injOn)
      C.finite_siteCenters
 
+/-- A radial path in the extended plane chart adjusted to be immersive on the axis circles. -/
 def radialPath (x) :=
  Classical.choose <|
    adjust_immersion_on (A := C.axisCircles) (f := C.extendedPlaneChart ∘ ray x)

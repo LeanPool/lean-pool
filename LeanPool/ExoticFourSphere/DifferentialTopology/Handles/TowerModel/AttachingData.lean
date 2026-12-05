@@ -39,9 +39,13 @@ lemma rescale_fixed_on_circle {x} (u : x ∈ attachingCircle) (r) :
 @[fun_prop] lemma continuous_rescale : Continuous (uncurry scaleNormal)
   := by unfold uncurry scaleNormal; fun_prop
 
+/--
+The prescribed tower pattern with uncapped initial stages and partially capped terminal stages.
+-/
 def paddedPattern (d : List StageType) :=.uncapped::.uncapped::d ++
     [.partiallyCapped,.partiallyCapped]
 
+/-- Agreement of the torus parametrization and the boundary chart after normal rescaling. -/
 def AgreesOnCollar (p:TorusParametrization)(f:ambientSelfMap) :=
     ∃δ>0,(p:ambientSelfMap)=ᶠ[𝓝ˢ attachingCircle](f ∘ scaleNormal δ)
 variable {p : TorusParametrization} {x y : ambientSelfMap}
@@ -58,6 +62,7 @@ lemma AgreesOnCollar.transfer (u : AgreesOnCollar p x) (h : SameBoundaryGerm y x
            rw[rescale_fixed_on_circle d]
            )),⟩
 
+/-- The invariant condition of supporting an admissible tower with the prescribed collar germ. -/
 def SupportsTower : InvariantCondition where
   condition p U := ∃ z : Tower, z.Admissible ∧ z.interiorSupport ⊆ U ∧
     AgreesOnCollar p z.attachingBoundary.chart ∧ ∃ d, z.HasLevels (paddedPattern d)

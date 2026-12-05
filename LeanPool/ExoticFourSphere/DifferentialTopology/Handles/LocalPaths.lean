@@ -64,11 +64,11 @@ lemma closedTransverseHalfPlane_star {K : Set complexTwoSpace} (n : K ∈ 𝓝 0
 
 variable {W A : Set complexTwoSpace}
 lemma margin_pass
-    (u : IsOpen (A\W))
+    (u : IsOpen (A \ W))
     (c : A ∈ 𝓝 (χ 0))
     (a : LocalDiffeoAt χ 0)
-    (e:∀ᶠz in 𝓝 0, z∈closedTransverseHalfPlane→χ z∈W)
-    (h:∀ᶠz in 𝓝 0, z∉closedTransverseHalfPlane→χ z∈W→HasTrivialMeridian A W (χ z)):
+    (e : ∀ᶠ z in 𝓝 0, z ∈ closedTransverseHalfPlane → χ z ∈ W)
+    (h : ∀ᶠ z in 𝓝 0, z ∉ closedTransverseHalfPlane → χ z ∈ W → HasTrivialMeridian A W (χ z)) :
      ∀ᶠz in 𝓝 (χ 0), z∈regularLocus W→ HasTrivialMeridian A W z:= by
   obtain ⟨P, n, i⟩ := a.toImmersionAt.inj
   obtain ⟨r,p,w⟩:=Metric.mem_nhds_iff.mp ((show ∀ᶠz in 𝓝 0,z∈P from n).and
@@ -83,7 +83,6 @@ lemma margin_pass
   have g : IsOpen L := by
     obtain ⟨v, t, d⟩ := (s.mono sdiff_subset).exists_partialHomeomorph o
     unfold L; rw[←d,←t, v.image_source_eq_target]; exact v.open_target
-
   have f : InessentialIn (A\W) (L\W) := local_trivialTransport u g (image_subset_iff.mpr fun _ h =>
     (w h.1).2.2.1) (diffeoOn_star (s.mono sdiff_subset) o m j) (by
       rintro _ ⟨⟨z, q, rfl⟩, d⟩
@@ -139,8 +138,8 @@ lemma junctionModel_no : junctionModel\closedTransverseHalfPlane ⊆ offAxisShee
 lemma HasJunctionModel.pass
     (a : HasJunctionModel W χ)
     (v : A ∈ 𝓝 (χ 0))
-    (u : IsOpen (A\W))
-    (h:∀ᶠz in 𝓝 0, z∈offAxisSheet → HasTrivialMeridian A W (χ z)):
+    (u : IsOpen (A \ W))
+    (h : ∀ᶠ z in 𝓝 0, z ∈ offAxisSheet → HasTrivialMeridian A W (χ z)) :
      ∀ᶠz in 𝓝 0,z∈transverseHalfPlane→ HasTrivialMeridian A W (χ z):=by
  have k := margin_pass u v a.chart
      (a.modelsJunction.mono fun _ r t => r.mpr (closedTransverseHalfPlane_in t))

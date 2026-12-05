@@ -39,6 +39,7 @@ lemma exists_halfDisk_of_not_mem_chart (h : x ∉ C.planeChartSource) :
  simpa using mem_iUnion₂.mp (notMem_compl_iff.mp h)
 
 open Classical in
+/-- The plane chart extended across each handle using the corresponding torus coordinates. -/
 def extendedPlaneChart (x : ℂ) : C.ambientSurface :=
  if h : x ∈ C.planeChartSource then C.planeInclusion x else
  let p := (C.exists_halfDisk_of_not_mem_chart h).choose

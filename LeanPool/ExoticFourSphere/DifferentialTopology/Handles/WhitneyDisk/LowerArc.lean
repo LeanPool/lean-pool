@@ -20,6 +20,7 @@ namespace DifferentialTopology.Handles.WhitneyDisk
 
 /-- Lower pole defined by `⟨-Complex.I, by simp⟩`. -/
 def lowerPole : unitCircle := ⟨-Complex.I, by simp⟩
+/-- The boundary circle of the scaled disk in straightened-parabola coordinates. -/
 def straightenedBoundary (r : ℝ) (x : unitCircle) : complexTwoSpace :=
     straightenParabola (scaledDiskChart r (circleInPlane x))
 /-- Axial coordinate defined by `(straightenedBoundary r x).1.re`. -/

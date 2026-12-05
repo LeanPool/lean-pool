@@ -24,7 +24,7 @@ lemma HasDisjointSupports.image_union
     {I : Type} {x y : I → complexTwoSpace}
     {P : I → Set complexTwoSpace} {F : Set complexTwoSpace} {R : Set I}
     (h : SupportConditions V W S) (l : R.Finite)
-    (d :∀ i ∈ R, P i ⊆ regularLocus W ∧ IsPreconnected (P i) ∧ x i ∈ P i ∧ y i ∈ P i)
+    (d : ∀ i ∈ R, P i ⊆ regularLocus W ∧ IsPreconnected (P i) ∧ x i ∈ P i ∧ y i ∈ P i)
     (a : InjOn x R) (b : InjOn y R)
     (s : Disjoint (x '' R) (y '' R))
     (z : F.Finite) (t : Disjoint (x '' R) F) (u : Disjoint (y '' R) F)
@@ -53,9 +53,9 @@ lemma HasDisjointSupports.image_union
        (disjoint_insert_right.mpr ⟨?_, du.2⟩) j
     rintro ⟨_, q, h⟩; exact n (b (m q) e h ▸ q)
 
-lemma exists_distinct_representatives {I X : Type}[Nonempty X] {P : I → Set X}
+lemma exists_distinct_representatives {I X : Type} [Nonempty X] {P : I → Set X}
     {s : Set I} (f : s.Finite)
-    (r :∀ i ∈ s, (P i).Infinite)
+    (r : ∀ i ∈ s, (P i).Infinite)
     {K : Set X} (k : K.Finite) :
     ∃ d : I → X, InjOn d s ∧∀ i ∈ s, d i ∈ P i\K := by
  classical
@@ -87,7 +87,7 @@ variable {I : Type} {G : TowerFamily I V}
 
 lemma CapCondition.supports_of_distinct_representatives (w : CapCondition G W)
    (h : SupportConditions V W S)
-   (g :∀ {J : Type}[Finite J],∀ i : J → I,∃ z : J → complexTwoSpace,
+   (g : ∀ {J : Type} [Finite J], ∀ i : J → I,∃ z : J → complexTwoSpace,
        Injective z ∧ (∀ j, z j ∈ (G (i j)).collar.interiorSupport) ∧
          HasDisjointSupports V W S (range z)) :
     HasFiniteDisjointSupports V W S (Handles.regularLocus W) := by
@@ -102,10 +102,8 @@ lemma CapCondition.supports_of_distinct_representatives (w : CapCondition G W)
  obtain ⟨q, kq, p⟩ := exists_distinct_representatives (s := univ) finite_univ (fun j _ =>
    (m j).infinite ⟨_, r j⟩)
     (e.union k)
-
  have qd :∀ j, q j ∈ X j := fun j => (p j trivial).1
  have qn :∀ j, q j ∉ range z ∪ F := fun j => (p j trivial).2
-
  have f : HasDisjointSupports V W S (q '' univ ∪ ∅) := by
    refine HasDisjointSupports.image_union (x := z) (P := X) h finite_univ (fun j _ =>
      ⟨(m j).1, (G (i j)).collar.connected, d _, qd _⟩)
@@ -124,10 +122,10 @@ lemma CapCondition.supports_of_distinct_representatives (w : CapCondition G W)
 
 lemma exists_injective_supported
     {J : Type} {x : J → complexTwoSpace} {K : J → Set complexTwoSpace}
-    (d :∀ j, MeridianSupport V W (x j) (K j))
+    (d : ∀ j, MeridianSupport V W (x j) (K j))
     (a : Pairwise (Disjoint on K))
     (t : Y ∈ S)
-    (e :∀ j, Disjoint (K j) Y) :
+    (e : ∀ j, Disjoint (K j) Y) :
     Injective x ∧ HasDisjointSupports V W S (range x) := by
  have n : Injective x := fun i j w => not_not.mp fun b =>
     disjoint_left.mp (a b) (d i).containsPoint (w ▸ (d j).containsPoint)

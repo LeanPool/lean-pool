@@ -27,16 +27,19 @@ def crossingAnnulus (χ : thickenedTorus → complexTwoSpace) (r η : ℝ) :
 def crossingBand (χ : thickenedTorus → complexTwoSpace) (r η : ℝ) : Set complexTwoSpace :=
     crossingAnnulus χ r η '' cylinderOver (Icc halfInterval.lowerEndpoint
       halfInterval.upperEndpoint)
+/-- The base point of the crossing annulus in the ambient chart. -/
 def crossingCenter (χ : thickenedTorus → complexTwoSpace) (r η : ℝ) : complexTwoSpace :=
     crossingAnnulus χ r η (1, 0)
+/-- The boundary circle at the selected end of the crossing annulus. -/
 def endCircle (χ : thickenedTorus → complexTwoSpace) (r η : ℝ) (i : Bool) : circleMap :=
     circleAtHeight (crossingAnnulus χ r η) (signedEndpoint i)
+/-- The local crossing coordinates mapped into the ambient chart. -/
 def crossingChart (χ : thickenedTorus → complexTwoSpace) (r η : ℝ) :=
   χ ∘ crossingCoordinatesLift r η
 
 variable {V W C : Set complexTwoSpace} {a b : Collar V} {χ : thickenedTorus →
   complexTwoSpace} {δ r η θ : ℝ}
-lemma crossingParam_thickenedAxes (e : 0<η) (h : η ≤ r) : MapsTo (crossingParam r η)
+lemma crossingParam_thickenedAxes (e : 0 < η) (h : η ≤ r) : MapsTo (crossingParam r η)
     (cylinderOver (Icc halfInterval.lowerEndpoint halfInterval.upperEndpoint)) (thickenedAxes
       (2*r)) := by
  intro z m
@@ -58,24 +61,26 @@ namespace AdmissibleRadii
 variable (p : AdmissibleRadii a b χ δ r W C)
 include p
 
-lemma offset_mem {η : ℝ} (e : 0<η) (h : η ≤ r) : r+η ∈ Ioo 0 δ :=
+lemma offset_mem {η : ℝ} (e : 0 < η) (h : η ≤ r) : r+η ∈ Ioo 0 δ :=
     ⟨add_pos p.positiveRadius e, (by linarith [p.smallRadius])⟩
 
-lemma mapsTo_panel (e : 0<η) (h : η ≤ r) :
+lemma mapsTo_panel (e : 0 < η) (h : η ≤ r) :
     MapsTo (Handles.crossingParam r η) (cylinderOver (Icc halfInterval.lowerEndpoint
       halfInterval.upperEndpoint)) (thickenedAxes δ) :=
       (crossingParam_thickenedAxes e h).mono_right (thickenedAxes_mono p.smallRadius.le)
-omit p in lemma square_subset (e : 0<η) (h : η ≤ r) : crossingBand χ r η ⊆ thickenedImage χ r := by
+omit p in
+lemma square_subset (e : 0 < η) (h : η ≤ r) : crossingBand χ r η ⊆ thickenedImage χ r := by
  rintro _ ⟨_, m, rfl⟩; exact mem_image_of_mem _ (crossingParam_thickenedAxes e h m)
-lemma mapsTo_panel_of_square (e : 0<η) (h : η ≤ r) : MapsTo
+lemma mapsTo_panel_of_square (e : 0 < η) (h : η ≤ r) : MapsTo
     (crossingCoordinatesLift r η) centeredSquare (thickenedAxes δ) :=
  fun _ m => p.mapsTo_panel e h ⟨trivial, m.2⟩
 
-variable (e : 0<η) (h : η ≤ r)
+variable (e : 0 < η) (h : η ≤ r)
 include e h
 lemma surjectiveDifferential :
-    crossingCenter χ r η ∈ a.interiorSupport := by rw[p.first_openCollar,
-      crossingCenter_eq]; exact ⟨_, ⟨trivial, p.offset_mem e h⟩, rfl⟩
+    crossingCenter χ r η ∈ a.interiorSupport := by
+  rw [p.first_openCollar, crossingCenter_eq]
+  exact ⟨_, ⟨trivial, p.offset_mem e h⟩, rfl⟩
 lemma regularSheetPoint : RegularSheetPoint W (crossingCenter χ r η) :=
     p.regularInterior (p.surjectiveDifferential e h)
 
@@ -95,7 +100,7 @@ lemma injective_crossingAnnulus : InjOn (crossingAnnulus χ r η)
     (cylinderOver (Icc halfInterval.lowerEndpoint halfInterval.upperEndpoint)) :=
  p.chart.injOn.comp (crossingParam_inj e).injOn (p.mapsTo_panel e h)
 
-lemma unique_intersection {z : unitCircle×ℝ}
+lemma unique_intersection {z : unitCircle × ℝ}
     (m : z ∈ cylinderOver (Icc halfInterval.lowerEndpoint halfInterval.upperEndpoint))
    (w : crossingAnnulus χ r η z ∈ W) : z = (1, 0) := by
  have y : crossingAnnulus χ r η z ∈ a.support := Or.resolve_right (p.subset_support_union w)
@@ -132,7 +137,6 @@ lemma local_sheet_eq :
        p.compactObstacle.isClosed.isOpen_compl.mem_nhds
           (disjoint_left.mp p.disjoint (square_subset e h (crossingBand_in j))))] with y z n f
  constructor
-
  · intro m
    have a := Or.resolve_right (p.subset_support_union m) f
    rw[p.firstCollar] at a
@@ -150,10 +154,10 @@ lemma transverseSquare : TransverseSquare W (crossingCenter χ r η) (crossingCh
    (p.mapsTo_panel_of_square e h zero_mem_parameterSquare))
     (p.chart.cont.comp (continuousOn_of_forall_continuousAt fun _ _ =>
       (smoothAt_crossingCoordinatesLift ..).continuousAt) (p.mapsTo_panel_of_square e h))
-    ((p.puncturedSquare_mapsTo e h).mono_right inter_subset_right) (p.local_sheet_eq e h)
+    ((p.puncturedSquare_mapsTo e h).mono_right fun _ point => point.2) (p.local_sheet_eq e h)
 
 /-- Crossing a collar at the attaching circle. -/
-def shiftedEnds (r : ℝ) (z : unitCircle×ℝ) : thickenedTorus := ((1, z.1), toComplex (-r) z.2)
+def shiftedEnds (r : ℝ) (z : unitCircle × ℝ) : thickenedTorus := ((1, z.1), toComplex (-r) z.2)
 omit p e h
 @[fun_prop] lemma smoothAt_shiftedEnds r z : SmoothAt (shiftedEnds r) z
   := by unfold shiftedEnds; fun_prop
@@ -168,21 +172,25 @@ lemma shiftedEnds_thickenedAxes : MapsTo (shiftedEnds r) (cylinderOver (Icc (-r)
     (thickenedAxes (2*r)) := by
  intro z m
  refine ⟨Or.inl rfl,?_⟩
- have := abs_le.mpr (show z.2 ∈ Icc (-r) r from m.2)
- simp [normalSquare, shiftedEnds, abs_of_pos p.positiveRadius]; constructor <;>linarith
-   [p.positiveRadius]
+ have radial_bound : r ≤ 2 * r := by linarith [p.positiveRadius]
+ have height_bound : |z.2| ≤ 2 * r := by
+   have bound := abs_le.mpr (show z.2 ∈ Icc (-r) r from m.2)
+   exact bound.trans radial_bound
+ simpa [normalSquare, shiftedEnds, abs_of_pos p.positiveRadius] using
+   And.intro radial_bound height_bound
 
 lemma mapsTo_complement :
     MapsTo (χ ∘ shiftedEnds r) (cylinderOver (Icc (-r) r)) (V\W) := by
  intro z t
  have i := thickenedAxes_mono p.smallRadius.le (p.shiftedEnds_thickenedAxes t)
- refine ⟨(p.contained _ i).mpr (fun j => p.positiveRadius.ne' <| by simpa[shiftedEnds] using
-   congr_arg Complex.re j),
-      fun j =>?_⟩
+ have nonzero : (shiftedEnds r z).2 ≠ 0 := by
+   intro equal
+   apply p.positiveRadius.ne'
+   simpa [shiftedEnds] using congrArg Complex.re equal
+ refine ⟨(p.contained _ i).mpr nonzero, fun j => ?_⟩
  have y : (χ ∘ shiftedEnds r) z ∉ C := disjoint_left.mp p.disjoint ⟨_,
    p.shiftedEnds_thickenedAxes t, rfl⟩
  have x := Or.resolve_right (p.subset_support_union j) y
-
  rw[p.firstCollar] at x
  obtain ⟨w, m, g⟩ := x
  have h : w.2 = -r := by
@@ -216,7 +224,7 @@ lemma homotopic_to_boundary (i : Bool) : HomotopicOn (endCircle χ r η i) b.bou
        (p.mapsTo_complement.image_subset) Subset.rfl
 
 lemma trivialMeridian_of_trivialBoundaryTransport
-    (u : TrivialBoundaryTransport (V\W) b.boundary.circle) :
+    (u : TrivialBoundaryTransport (V \ W) b.boundary.circle) :
      HasTrivialMeridian V W (crossingCenter χ r η) :=
   (p.transverseSquare e h).trivialMeridian (p.openDomain.mem_nhds (a.subset
     (p.surjectiveDifferential e h).1))
@@ -250,12 +258,12 @@ lemma crossingBand_disjoint_second : Disjoint (crossingBand χ r η) b.support :
    p.chart.injOn (p.mapsTo_panel e h l) (TorusFactor.second.radialCylinder_thickenedAxes
    (halfOpenBand_subset_closed m)) k.symm
  obtain v | v := arc_avoids_cut (s := z.2) p.positiveRadius e
- · have : (crossingArc r η z.2).re = -w.2 := by simpa [TorusFactor.signedDistance] using
-   congr_arg Complex.re (Prod.mk.inj b).2
+ · have radial_value : (crossingArc r η z.2).re = -w.2 := by
+     simpa [TorusFactor.signedDistance] using congrArg Complex.re (Prod.mk.inj b).2
    linarith [m.2.1]
  exact v (by simpa using congr_arg Complex.im (Prod.mk.inj b).2)
 
-lemma crossingBand_each (k : 0<θ) (j : θ ≤ r) (n : η ≠ θ) : Disjoint (crossingBand χ r η)
+lemma crossingBand_each (k : 0 < θ) (j : θ ≤ r) (n : η ≠ θ) : Disjoint (crossingBand χ r η)
     (crossingBand χ r θ) := by
  refine disjoint_left.mpr ?_
  rintro _ ⟨z, m, rfl⟩ ⟨w, l, t⟩
@@ -268,9 +276,8 @@ end AdmissibleRadii
 lemma circleParam {t : CollaredTower V} (p : CollarPair t.collar b χ δ) {d : t.TerminalFamily}
     (s : t.AdmissibleCaps d)
     (j : Disjoint b.support (t.singletonFamily.cappedSupport d))
-    (h : TrivialBoundaryTransport (V\t.singletonFamily.cappedSupport d) b.boundary.circle) :
+    (h : TrivialBoundaryTransport (V \ t.singletonFamily.cappedSupport d) b.boundary.circle) :
     LiftsMeridians (V\t.singletonFamily.cappedSupport d) V := by
-
  have u : t.singletonFamily.cappedSupport d = t.collar.support ∪ t.cappedSupport d
    := by rw[TowerFamily.cappedSupport, t.singletonFamily_w, CollaredTower.support, union_assoc]; rfl
  obtain ⟨r, tg⟩ := p.exists_admissibleRadii s.compact (CollaredTower.cappedSupport_subset.trans
