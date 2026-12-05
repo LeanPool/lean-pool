@@ -271,8 +271,8 @@ Differentiating `s' ↦ ρ(x + s'•v)` twice and evaluating at `0` gives
 
   `ρ(x) · (⟨x, v⟩² / (4τ²) − ‖v‖² / (2τ))`,
 
-which (when `v` ranges over an orthonormal basis and we sum) is exactly `−Δρ`. The
-proof is the product rule applied to phase-1's first-derivative formula. -/
+whose sum over an orthonormal basis is the spatial Laplacian `Δρ`.
+The proof applies the product rule to the first derivative along the line. -/
 theorem iteratedDeriv_two_backwardHeatKernel_along {t : ℝ} (hτ : t < t₀) (x v : E) :
     iteratedDeriv 2 (fun s' : ℝ ↦ backwardHeatKernel n t₀ t (x + s' • v)) 0 =
       backwardHeatKernel n t₀ t x *

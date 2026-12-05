@@ -103,9 +103,9 @@ noncomputable def tangentialDivergence
     (F ξ : E₁ → E) (b : Idx → E₁) (gInv : Idx → Idx → ℝ) (x : E₁) : ℝ :=
   ∑ i, ∑ j, gInv i j * ⟪fderiv ℝ ξ x (b i), frameTangent F b x j⟫_ℝ
 
-/-- The **mean curvature vector**: the inverse-metric trace of the second derivative,
+/-- The inverse-metric trace of the ambient second derivative,
 
-  `Hvec = g^{ij} D²F(b i, b j)`. -/
+  `g^{ij} D²F(b i, b j)`. Its normal projection is the mean curvature vector. -/
 noncomputable def meanCurvatureVectorFrame
     (F : E₁ → E) (b : Idx → E₁) (gInv : Idx → Idx → ℝ) (x : E₁) : E :=
   ∑ i, ∑ j, gInv i j • secondDerivative F x (b i) (b j)
@@ -257,8 +257,9 @@ theorem meanCurvatureNormal_dilate (F : E₁ → E) {c : ℝ} (hc : c ≠ 0) (b 
       c⁻¹ • meanCurvatureNormal F b gInv x := by
   have hH : meanCurvatureVectorFrame (c • F) b (fun i j ↦ (c ^ 2)⁻¹ * gInv i j) x =
       c⁻¹ • meanCurvatureVectorFrame F b gInv x := by
-    simp only [meanCurvatureVectorFrame, secondDerivative, fderiv_const_smul_field,
-      Pi.smul_apply, smul_apply, Finset.smul_sum, smul_smul]
+    simp only [meanCurvatureVectorFrame, secondDerivative, fderiv_const_smul_field (f := F) c,
+      fderiv_const_smul_field (f := fderiv ℝ F) c, Pi.smul_apply, smul_apply, Finset.smul_sum,
+      smul_smul]
     refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
     congr 1
     field_simp
@@ -355,7 +356,8 @@ theorem inner_normalPart_tangentialPart
     inner_normalPart_frameTangent hinv hsymm, mul_zero, Finset.sum_const_zero]
 
 omit [DecidableEq Idx] in
-/-- The squared tangential norm is the squared length of the tangential part. -/
+/-- The pairing with the tangential part equals the quadratic expression
+`tangentialNormSq` for symmetric coefficients. -/
 theorem inner_tangentialPart_self
     {F : E₁ → E} {b : Idx → E₁} {gInv : Idx → Idx → ℝ} {x : E₁}
     (hsymm : ∀ i j, gInv i j = gInv j i) (v : E) :
