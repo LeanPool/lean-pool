@@ -7,7 +7,7 @@ Authors: JD Jones
 /-
 Adapted from JD-Jones-ASES/persistent-sos, commit
 d432ff9a67594cc0fa7a7af1913320b46d2a86db.
-Adapted in Lean Pool for independent Schur update checking.
+Adapted in Lean Pool to check Schur updates in separate groups of rows.
 Original MIT notice (retained under the permission to sublicense):
 
 MIT License
@@ -42,29 +42,55 @@ public import LeanPool.PersistentSOS.PSD
 # Fraction-free Schur updates for stages 0 through 3
 
 These entrywise integer equalities depend only on the compiled matrix data.
-They are checked together in this module so the two groups of large updates
-can compile in parallel.
+Each update is checked in two groups of rows to limit the memory used
+by a single kernel reduction. The public proofs retain their original
+auxiliary declarations.
 -/
 
 public section
 
 namespace PersistentSOS
 
+private theorem momentBlockFull0Stage0_update_by_halves :
+    IsIntegerSchurUpdate momentBlockFull0Stage0 momentBlockFull0Stage1 (1) := by
+  refine Fin.addCases (m := 13) (n := 14) ?_ ?_
+  · decide +kernel
+  · decide +kernel
+
 theorem momentBlockFull0Stage0_update :
     IsIntegerSchurUpdate momentBlockFull0Stage0 momentBlockFull0Stage1 (1) := by
-  decide +kernel
+  as_aux_lemma => exact momentBlockFull0Stage0_update_by_halves
+
+private theorem momentBlockFull0Stage1_update_by_halves :
+    IsIntegerSchurUpdate momentBlockFull0Stage1 momentBlockFull0Stage2 (1000000000) := by
+  refine Fin.addCases (m := 13) (n := 13) ?_ ?_
+  · decide +kernel
+  · decide +kernel
 
 theorem momentBlockFull0Stage1_update :
     IsIntegerSchurUpdate momentBlockFull0Stage1 momentBlockFull0Stage2 (1000000000) := by
-  decide +kernel
+  as_aux_lemma => exact momentBlockFull0Stage1_update_by_halves
+
+private theorem momentBlockFull0Stage2_update_by_halves :
+    IsIntegerSchurUpdate momentBlockFull0Stage2 momentBlockFull0Stage3 (119627585843864631) := by
+  refine Fin.addCases (m := 12) (n := 13) ?_ ?_
+  · decide +kernel
+  · decide +kernel
 
 theorem momentBlockFull0Stage2_update :
     IsIntegerSchurUpdate momentBlockFull0Stage2 momentBlockFull0Stage3 (119627585843864631) := by
-  decide +kernel
+  as_aux_lemma => exact momentBlockFull0Stage2_update_by_halves
+
+private theorem momentBlockFull0Stage3_update_by_halves :
+    IsIntegerSchurUpdate momentBlockFull0Stage3 momentBlockFull0Stage4
+    (2203657213483261276564022) := by
+  refine Fin.addCases (m := 12) (n := 12) ?_ ?_
+  · decide +kernel
+  · decide +kernel
 
 theorem momentBlockFull0Stage3_update :
     IsIntegerSchurUpdate momentBlockFull0Stage3 momentBlockFull0Stage4
     (2203657213483261276564022) := by
-  decide +kernel
+  as_aux_lemma => exact momentBlockFull0Stage3_update_by_halves
 
 end PersistentSOS
