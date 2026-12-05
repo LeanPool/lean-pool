@@ -1,0 +1,38 @@
+/-
+Copyright (c) 2026 Scott Armstrong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Scott Armstrong
+-/
+/- Imports adapted for Lean Pool from WaveTurbulence-dev at 139ea3aa8612. -/
+
+module
+
+public import LeanPool.WaveTurbulence.Frozen.Defs.GNode
+public import LeanPool.WaveTurbulence.Frozen.Defs.GNodeIsDesc
+public import LeanPool.WaveTurbulence.Frozen.Defs.TTree
+
+/-!
+# GNode.Incomparable
+
+Wave B tier B1 (WaveB1-Core.lean), source: (section) T Def `defgarden`, L632–L638. Upstream
+record D7
+(`docs/DECISIONS.md#D7`).
+-/
+
+@[expose] public section
+
+open Finset Set
+
+namespace WaveTurbulence
+
+section Forest
+
+open TTree
+variable {w : ℕ} (tree : Fin w → TTree)
+variable {tree}
+
+/-- Two nodes are incomparable if neither is a descendant of the other. -/
+def GNode.Incomparable (a a' : GNode tree) : Prop := ¬ a.IsDesc a' ∧ ¬ a'.IsDesc a
+
+end Forest
+end WaveTurbulence

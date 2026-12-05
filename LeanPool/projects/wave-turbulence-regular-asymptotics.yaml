@@ -1,0 +1,54 @@
+slug: wave-turbulence-regular-asymptotics
+title: Regular tree and couple asymptotics in wave turbulence
+summary: >-
+  Formalizes the corrected single-layer asymptotics for regular tree and
+  couple kernels in Deng and Hani's long-time wave turbulence argument.
+  The result covers square tori in dimension d ≥ 3 for 0 < γ < 1.
+  It assumes a Schwartz-class wave kinetic solution with pointwise
+  nonnegative initial data and a real C^{40d} input remainder satisfying
+  the prescribed weighted derivative bound. It controls the approximation
+  errors and the norms of the dominant factors. At zero input remainder
+  in the current layer, summing the dominant couple approximations
+  recovers the corresponding wave kinetic Taylor term.
+branch: partial differential equations and mathematical physics
+entry_module: LeanPool.WaveTurbulence
+authors:
+- Scott Armstrong
+- Ahmed Bou-Rabee
+source:
+  title: Long time justification of wave turbulence theory
+  arxiv: '2311.10082v2'
+  url: https://github.com/scottnarmstrong/WaveTurbulence-dev/tree/139ea3aa8612a59f3c271c78966aeea237bdc06b
+  github_repo: scottnarmstrong/WaveTurbulence-dev
+  commit: 139ea3aa8612a59f3c271c78966aeea237bdc06b
+  announcement_date: '2026-11-10'
+  announcement_url: https://x.com/scottnarmstrong/status/2120223095084691961
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- WaveTurbulence.regularAsymptotics
+main_results:
+- declaration: WaveTurbulence.regularAsymptotics
+  source_ref: Proposition 6.6 (arXiv:2311.10082v2), with upstream errata E2a and m7
+  informal: >-
+    On square tori of side length L in dimension d ≥ 3 with 0 < γ < 1,
+    assume a Schwartz-class wave kinetic solution on the chosen interval
+    with pointwise nonnegative initial data. The parameter choices follow
+    WTPrefix. The real input remainder is C^{40d} and its weighted
+    derivative norm S^{40d,40d} is at most L^{-θ_r}. For layers r ≤ p < D
+    and order 2n with n ≤ N_{p+1}^4, well-formed decoded regular couples
+    and trees satisfy the approximation error bounds, and the dominant
+    factors satisfy separate norm bounds. The tree estimate takes t > s
+    and allows its lone leaf in a layer q' ≤ r. For r = p and zero input
+    remainder, the equal-time sum of dominant couple approximations
+    recovers the kinetic Taylor term for t in [p, p+1].
+tags:
+- wave-turbulence
+- kinetic-equations
+- nonlinear-schrodinger-equation
+- asymptotic-estimates
+msc:
+- 35Q55
+- 35Q20
+- 82C40
