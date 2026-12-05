@@ -88,7 +88,7 @@ theorem exists_exp_monomials_small_on_grid {ι : Type*} [Fintype ι] [DecidableE
   /- The exponential monomials and their growth. -/
   set φ : Fin (d₀ * T + 1) × (Fin d₁ → Fin (T + 1)) → (ι → ℂ) → ℂ := fun l z =>
     z k₀ ^ (l.1 : ℕ) * Complex.exp (∑ ν, (∑ i, ((l.2 i : ℕ) : ℂ) * x i ν) * z ν) with hφ_def
-  have hφan : ∀ l, AnalyticOnNhd ℂ (φ l) Set.univ := fun l => 
+  have hφan : ∀ l, AnalyticOnNhd ℂ (φ l) Set.univ := fun l =>
     ExpMonomialsDerivLattice.analytic_expMono k₀ _ _
   have hφbound : ∀ l, ∀ Rb : ℝ, 1 ≤ Rb → ∀ z : ι → ℂ, ‖z‖ ≤ Rb →
       ‖φ l z‖ ≤ Rb ^ T * Real.exp (cx * T * Rb) := by

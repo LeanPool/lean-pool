@@ -67,8 +67,9 @@ lemma linY_surjective {ι : Type*} [Fintype ι] (y : ι → ι → ℂ) (hy : Li
 end GridSchwarzCauchy
 
 open GridSchwarzCauchy Metric in
-/-- **Schwarz's lemma on a lattice grid, then Cauchy's inequality** (DALAG Prop. 4.7, moved to the
-grid `{Σ_j s_j y_j}`). -/
+/-- **Schwarz's lemma on a lattice grid, then Cauchy's inequality** (adapted from DALAG Prop. 4.7).
+On the grid `{Σ_j s_j y_j}`, this version assumes vanishing of every derivative of total order
+below `M`, with `Fintype.card ι * S₀ ≤ M`. -/
 theorem grid_schwarz_cauchy {ι : Type*} [Fintype ι] [DecidableEq ι] (hn : 0 < Fintype.card ι)
     (y : ι → ι → ℂ) (hy : LinearIndependent ℂ y) :
     ∃ c : ℝ, 1 ≤ c ∧ ∀ F : (ι → ℂ) → ℂ, AnalyticOnNhd ℂ F Set.univ →
@@ -192,7 +193,7 @@ theorem grid_schwarz_cauchy {ι : Type*} [Fintype ι] [DecidableEq ι] (hn : 0 <
   have hB0 : 0 ≤ B := (norm_nonneg _).trans (hFbound 0 (by rw [norm_zero]; positivity))
   have hbd0 : 0 ≤ (n : ℝ) * ρ⁻¹ ^ (S₀ * S₁) * B :=
     mul_nonneg (mul_nonneg (Nat.cast_nonneg n) (pow_nonneg (inv_nonneg.mpr hρpos.le) _)) hB0
-  exact hCau'.trans (mul_le_mul_of_nonneg_right 
+  exact hCau'.trans (mul_le_mul_of_nonneg_right
     (PolydiscCauchy.prod_count_factorial_le L') hbd0)
 
 end BakerLinearForms.Transcendence

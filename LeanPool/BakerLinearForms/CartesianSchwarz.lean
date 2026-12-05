@@ -124,8 +124,9 @@ lemma exists_after {n : ℕ} {f : (Fin n → ℂ) → ℂ} (hf : AnalyticOnNhd �
 
 end CartesianSchwarz
 
-/-- **Schwarz's lemma for Cartesian products** (Waldschmidt, DALAG Prop. 4.7, with `2·3ⁿ` for
-`18ⁿ`). -/
+/-- **Schwarz's lemma for Cartesian products** (Waldschmidt, DALAG Prop. 4.7), with `2·3ⁿ` in place
+of `18ⁿ`. This version assumes that every derivative of total order below `n * S₀` vanishes on
+the grid. -/
 theorem cartesian_schwarz {n : ℕ} (hn : 0 < n) (f : (Fin n → ℂ) → ℂ)
     (hf : AnalyticOnNhd ℂ f Set.univ)
     (E : Fin n → Finset ℂ) {S₀ S₁ : ℕ} (hE : ∀ i, (E i).card = S₁)

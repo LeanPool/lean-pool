@@ -1,6 +1,6 @@
 slug: baker-linear-forms
 title: Baker's theorem on linear forms in logarithms
-summary: 'Proves Baker''s theorem on linear forms in logarithms (Baker 1966) in its qualitative
+summary: 'Proves Baker''s theorem on linear forms in logarithms (Baker 1967, Part III) in its qualitative
   form with a constant term: if λ₁, …, λₙ are complex numbers whose exponentials are algebraic,
   linearly independent over ℚ, and β₀, β₁, …, βₙ are algebraic numbers, not all zero, then
   β₀ + β₁λ₁ + ⋯ + βₙλₙ ≠ 0; that is, 1, λ₁, …, λₙ are linearly independent over the field of
@@ -9,12 +9,16 @@ summary: 'Proves Baker''s theorem on linear forms in logarithms (Baker 1966) in 
   Diophantine Approximation on Linear Algebraic Groups (2000), with no zero estimate. The
   criterion of Schneider–Lang for ℂ^{d₀} × (ℂ^×)^{d₁} with d₀ ≤ 1 and a Cartesian set of points
   (Corollary 4.2) is proved directly as in §4.6: Siegel''s lemma gives an auxiliary function with
-  small values (Proposition 4.10), a Schwarz lemma for Cartesian products (Proposition 4.7) makes
-  it vanish on the grid, and Liouville''s inequality at a first non-vanishing derivative gives the
-  contradiction. Applied to the conjugates of a linear form whose coefficients are a basis of a
-  number field, it gives Theorem 4.5, from which the theorem follows as in §4.2.5. Thue–Siegel''s
+  small values (Proposition 4.10). Cauchy''s upper estimate and Liouville''s lower estimate force
+  initial grid vanishing. The Cartesian Schwarz estimate (Proposition 4.7), followed by Cauchy''s
+  inequality, then bounds the first nonvanishing derivative from above, contradicting Liouville''s
+  lower estimate. Applied to the conjugates of a linear form whose coefficients are a basis of a
+  number field, the criterion gives Theorem 4.5, from which Baker''s theorem follows as in §4.2.5.
+  Thue–Siegel''s
   lemma, the linear independence of exponential monomials, Hermite interpolation and the
-  ℚ-space of logarithms of algebraic numbers are taken from Tau Ceti.'
+  ℚ-space of logarithms of algebraic numbers are taken from Tau Ceti. The closest pooled result
+  is LeanPool.StrongSix.M2.waldschmidtTheorem1. This project proves the Cartesian criterion
+  directly by auxiliary-function estimates.'
 branch: transcendental number theory
 entry_module: LeanPool.BakerLinearForms
 authors:
@@ -57,7 +61,8 @@ main_results:
 - declaration: BakerLinearForms.baker_linear_forms_in_logarithms_theorem
   informal: If λ₁, …, λₙ are complex numbers whose exponentials are algebraic, linearly independent
     over ℚ, and β₀, β₁, …, βₙ are algebraic numbers, not all zero, then β₀ + β₁λ₁ + ⋯ + βₙλₙ ≠ 0.
-  source_ref: Baker 1966; Baker 1975, Theorem 2.1; Waldschmidt 2000, Theorem 1.6
+  source_ref: Baker 1967, Part III (doi:10.1112/S0025579300003843); Baker 1975, Theorem 2.1;
+    Waldschmidt 2000, Theorem 1.6
 - declaration: BakerLinearForms.Transcendence.baker_number_field_basis
   informal: If (βₖ) is a basis over ℚ of a number field K ⊂ ℂ and ℓₖ are complex numbers whose
     exponentials are algebraic, with ∑ βₖℓₖ algebraic, then every ℓₖ is zero.

@@ -35,5 +35,6 @@ with the imports each file needs. The port renames the modules, and keeps the na
 
 The proof is not Baker's own: it is the route of Bertrand and Masser (1980), as Waldschmidt writes
 it in Chapter 4 of *Diophantine Approximation on Linear Algebraic Groups* (2000), from the criterion
-of Schneider–Lang in several variables, with no zero estimate.
+of Schneider–Lang in several variables, with no zero estimate. The closest pooled result is
+`LeanPool.StrongSix.M2.waldschmidtTheorem1`. This development gives the direct Cartesian proof.
 -/
