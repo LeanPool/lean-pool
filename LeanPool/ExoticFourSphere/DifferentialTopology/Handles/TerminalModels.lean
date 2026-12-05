@@ -124,6 +124,7 @@ lemma outletPatch_app : LocalDiffeoAt (t.outletPatch i) 0 := by
 lemma junctionChart_app : LocalDiffeoAt (t.junctionChart i) 0 :=
     (t.outletPatch_app _).join (t.diffeoOn.localDiffeoAt _ (t.outletCenter_mem _))
 
+/-- The angular coordinates of the junction in the order selected by the torus factor. -/
 def junctionCoordinates (r : TorusFactor) (z : complexTwoSpace) : twoTorus :=
     r.permute (circleParam (1/2 + z.1.re), circleParam z.1.im)
 

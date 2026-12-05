@@ -100,11 +100,12 @@ lemma boundaryFraming_of_placement (U : DisjointCharts f x F) (V : DisjointChart
  simp [intersectionSign]
 
 /-- Abbreviation for `distinguishedIntersections l (x ∘ Sum.inl)`. -/
-abbrev distinguishedPoints {I M N : Type} [TopologicalSpace M]
+abbrev distinguishedPoints {I M N : Type}
     (l : FramedTwoSpheres I M) (x : intersectionIndex I N → twoSphere) :=
       distinguishedIntersections l (x ∘ Sum.inl)
 
-omit m b [Finite N] [DecidableEq I] [Finite I] [CompactSpace M] [SmoothRetract M] in
+omit m b [Finite N] [DecidableEq I] [Finite I] [CompactSpace M] [SmoothRetract M]
+  [TopologicalSpace M] in
 lemma distinguishedPoints_eq : distinguishedPoints l x = distinguishedPoints p y := by
  unfold distinguishedPoints distinguishedIntersections
  rw [show (fun i => coreSphere l i ((x ∘ Sum.inl) i)) = (fun i =>

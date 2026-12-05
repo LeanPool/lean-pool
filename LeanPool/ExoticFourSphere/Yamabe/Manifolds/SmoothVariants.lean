@@ -23,7 +23,7 @@ open Lean Meta Elab Mathlib.Tactic
 
 namespace Yamabe.Manifolds.SmoothVariants
 
-private inductive Mode | a | on | sm deriving BEq, Inhabited
+private inductive Mode | a | on | sm deriving BEq
 
 private def Mode.all := #[a, «on», sm]
 

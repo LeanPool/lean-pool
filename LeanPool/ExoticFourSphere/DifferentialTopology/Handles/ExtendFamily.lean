@@ -137,6 +137,7 @@ lemma pack : (G i).tower.DisjointExtensions (extensionAt a i) :=
     (b.interior_disjoint _).mono_right ((G i).image.trans (G.wall i)),
     fun j k d => b.pairwiseDisjoint fun e => d (by cases e; rfl)⟩
 
+/-- The collared tower family after grafting its chosen extensions at every terminal. -/
 def extend : TowerFamily I V := fun i =>
   {collar := (G i).collar
    tower := (G i).tower.extend (extensionAt a i)

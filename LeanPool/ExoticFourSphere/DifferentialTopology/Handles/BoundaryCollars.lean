@@ -276,6 +276,7 @@ end TowerStage
 namespace Tower
 
 -- type of front edge
+/-- The boundary chart domain supplied by the terminal circle or the first attached disk. -/
 def boundaryDomain : Tower → Set ℂ
 | .terminal _ => unitCircleSet
 | .attach .. => closedUnitDisk

@@ -51,6 +51,7 @@ lemma exists_compatibleTwists (T : HandleSites)
  exact ⟨y, g, fun _ i _ j => (a _ _ i _ j rfl).1,
    fun _ i _ j => (a _ _ i _ j rfl).2⟩
 
+/-- The framed surface obtained by gluing the compatible base and inserted surface charts. -/
 def assembledSurface (c : FramedAttachments.CompatibleCharts T q f w)
     (b : FramedAttachments T q f) (h : CompatibleTwists T q y g) : FramedSurface where
   sites := assembledSites T q
@@ -105,6 +106,7 @@ lemma disjoint_cap_interior
  · subst u; exact disjoint_left.mp ((q p).disjointFromSurface e l j) d.1
  exact disjoint_left.mp ((b.disjoint v i t).mono_right ((q p).cap_interior_subset e j)) (Or.inl d)
 
+/-- The assembled tower stage with its induced surface framing and cap data. -/
 def assemble
    (c : FramedAttachments.CompatibleCharts T q f w) (b : FramedAttachments T q f) (h
      : CompatibleTwists T q y g) : TowerStage m where

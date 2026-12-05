@@ -25,6 +25,7 @@ inductive Tower
 | attach {m : StageType} (r : TowerStage m) (kid : r.Outlet → Tower)
 namespace Tower
 
+/-- The framed circle at the base of a tower. -/
 def attachingBoundary : Tower → FramedCircle
 | .terminal g => g
 | .attach r _ => r.surface.attachingBoundary
@@ -34,6 +35,7 @@ def Terminal : Tower → Type
 | .terminal _ => Unit
 | .attach r h => Σi : r.Outlet, (h i).Terminal
 
+/-- The framed circle reached at the selected terminal of a tower. -/
 def terminalBoundary (x : Tower) : x.Terminal → FramedCircle :=
  match x with
  | .terminal g => fun _ => g
@@ -44,6 +46,7 @@ instance finite (x : Tower) : Finite x.Terminal := by
  | terminal => exact inferInstanceAs (Finite Unit)
  | attach r h _ => exact inferInstanceAs (Finite (Σi : r.Outlet, (h i).Terminal))
 
+/-- The condition that every branch of the tower follows the given stage list. -/
 def HasLevels:Tower→List StageType→Prop
 | .terminal _ => fun l => l =[]
 | @attach m _ h => fun l =>∃ k, l = m::k ∧ ∀ i, HasLevels (h i) k
@@ -183,6 +186,7 @@ lemma prior (i : (attach r h).Terminal) : ((attach r h).terminalBoundary i).supp
 
 end Admissible
 
+/-- The union of the surface images and terminal circle supports in the tower. -/
 def attachingCircles : Tower → Set complexTwoSpace
 | terminal g => g.support
 | attach r h => r.surface.image ∪⋃i, (h i).attachingCircles

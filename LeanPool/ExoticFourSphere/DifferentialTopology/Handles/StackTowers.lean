@@ -20,11 +20,13 @@ namespace DifferentialTopology.Handles
 
 namespace Tower
 
+/-- Graft the supplied tower onto each terminal of the given tower. -/
 def extend (x : Tower) : (x.Terminal → Tower) → Tower :=
  match x with
  | terminal _ => fun a => a ()
  | attach r h => fun a => attach r fun i => (h i).extend fun j => a ⟨i, j⟩
 
+/-- Agreement of each grafted tower's incoming boundary germ with its terminal boundary. -/
 def CompatibleTerminals (x : Tower) (a : x.Terminal → Tower) : Prop :=
    ∀ i, SameBoundaryGerm (a i).attachingBoundary.chart (x.terminalBoundary i).chart
 

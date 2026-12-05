@@ -113,6 +113,7 @@ variable {m : StageType} {r : TowerStage m} {h : r.Outlet → Tower} {x : Tower}
 /-- Terminal pieces defined by `a ⟨i, j⟩`. -/
 def terminalPieces (a : (attach r h).Terminal → Set complexTwoSpace) (i : r.Outlet)
     (j : (h i).Terminal) := a ⟨i, j⟩
+/-- The support of the extended child tower at the selected outlet. -/
 def childSupport (a : (attach r h).Terminal → Set complexTwoSpace) (i : r.Outlet) :=
     extendedSupport (h i) (terminalPieces a i)
 

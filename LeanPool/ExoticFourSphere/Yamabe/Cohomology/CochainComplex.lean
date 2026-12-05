@@ -69,7 +69,9 @@ Data for cohomology model consisting of `T`, `cl`, `representative`, `closed_rep
 public structure CohomologyModel (X : RationalComplex.{u}) where
   /-- T of `CohomologyModel`, of type `Type u`. -/
   T : Type u
+  /-- The additive group on the chosen cohomology carrier. -/
   [add : AddCommGroup T]
+  /-- The rational module on the chosen cohomology carrier. -/
   [mod : Module ℚ T]
   /-- Cl of `CohomologyModel`, of type `X →ₗ[ℚ] T`. -/
   cl : X →ₗ[ℚ] T

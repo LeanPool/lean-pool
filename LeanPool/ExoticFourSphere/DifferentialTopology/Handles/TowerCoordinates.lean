@@ -33,6 +33,7 @@ def FramedCircle.map (g : FramedCircle) (h : IsDiffeomorphism f) : FramedCircle 
 
 namespace FramedSurface
 
+/-- Transport the framed surface along an ambient diffeomorphism. -/
 def map (t : FramedSurface) (h : IsDiffeomorphism f) : FramedSurface where
   sites := t.sites
   chart := f ∘ t.chart
@@ -55,6 +56,7 @@ end FramedSurface
 namespace TowerStage
 variable (r : TowerStage m) (h : IsDiffeomorphism f)
 
+/-- Transport the surface and cap data of a tower stage along an ambient diffeomorphism. -/
 def map : TowerStage m where
  surface := r.surface.map h
  freeFactorUntwisted := r.freeFactorUntwisted
@@ -79,6 +81,7 @@ lemma map_W : (r.map h).support = f '' r.support := by
 end TowerStage
 
 namespace Tower
+/-- Transport every stage of a tower along an ambient diffeomorphism. -/
 def map (x : Tower) (h : IsDiffeomorphism f) : Tower :=
  match x with
  | .terminal g =>.terminal (g.map h)

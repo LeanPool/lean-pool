@@ -23,6 +23,7 @@ variable {m : StageType}
 /-- The inserted sites is `(q p).surface.sites`. -/
 abbrev insertedSites (q : ScaledDisk → TowerStage m) (p : ScaledDisk) : HandleSites :=
     (q p).surface.sites
+/-- The handle sites of the base with all inserted stage sites assembled. -/
 abbrev assembledSites (T : HandleSites) (q : ScaledDisk → TowerStage m) :=
     T.assemble (insertedSites q)
 /-- The base framing is `(assembledSites T q).ambientSurface × ℂ → complexTwoSpace`. -/
@@ -51,6 +52,7 @@ The matches base condition
 def MatchesBase (f : ambientSelfMap) (w : BaseFraming T q) : Prop :=
     MatchesGerms (assembledSites T q).thickenedBase (zeroSlice T.puncturedDisk) f w
 
+/-- Agreement near the zero section between the inserted surface chart and the assembly chart. -/
 def MatchesInsertion (w : BaseFraming T q) (p : ScaledDisk) : Prop :=
     MatchesGerms (T.thickenedInclusion (insertedSites q) p) (q p).surface.sites.zeroSection (q
       p).surface.chart w

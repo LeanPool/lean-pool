@@ -31,6 +31,7 @@ lemma _root_.ExoticFourSphere.DifferentialTopology.GeneralPosition.only {X Y : T
 variable {I : Type} {d : I → ambientSelfMap} {V : Set complexTwoSpace} {r : ℝ}
 /-- Boundary parameters defined by `univ ×ˢ closedUnitAnnulus r`. -/
 def boundaryParameters (I : Type) (r : ℝ) : Set (I× ℂ) := univ ×ˢ closedUnitAnnulus r
+/-- Injectivity of the disk family on the prescribed boundary collars over the ambient region. -/
 def PreservesBoundaryCollars (d : I → ambientSelfMap) (r : ℝ) (V : Set complexTwoSpace) :
     Prop :=∀ p ∈ boundaryParameters I r,∀ q ∈ boundaryParameters I r,
     evaluateDiskFamily d p ∈ V → evaluateDiskFamily d p = evaluateDiskFamily d q → p = q

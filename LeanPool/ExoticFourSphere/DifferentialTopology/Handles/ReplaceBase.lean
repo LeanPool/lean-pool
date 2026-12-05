@@ -35,6 +35,7 @@ variable {m : StageType} (r : TowerStage m) {k : FramedSurface} {φ : ScaledDisk
 /-- Replace surface defined by `K ∪ r.capInteriors`. -/
 def replaceSurface (K : Set complexTwoSpace) := K ∪ r.capInteriors
 
+/-- The same tower stage with its surface chart replaced by the compatible parametrization. -/
 def reparametrize (j : r.surface.Reparametrization k φ)
   (p : Disjoint k.image r.capInteriors) :
    TowerStage m where
@@ -101,6 +102,7 @@ lemma use_image (o : (attach r h).Admissible) :
   exact union_subset (fun _ v => Or.inr <| mem_iUnion.mpr ⟨_, v⟩)
       ((o.entry_interiorSupport i).trans (r.nostrict.trans subset_union_left))
 
+/-- The union of the cap interiors and the interiors of all higher stages. -/
 def upperStages :=
    r.capInteriors ∪ ⋃i, (h i).interiorSupport
 lemma before (A) : replaceBase r h A = A ∪ upperStages r h := union_assoc ..

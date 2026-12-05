@@ -102,6 +102,7 @@ structure BootstrapConstants (A C : ℝ) where
   detect : Detect η
   works : IntegralTerms.BootstrapEstimate P Q H η
 
+/-- Integral terms augmented by the anti-self-dual and per-node charge contributions. -/
 structure ChargeTerms extends IntegralTerms where
   /-- Asd of `ChargeTerms`, of type `ℝ`. -/
   asd : ℝ

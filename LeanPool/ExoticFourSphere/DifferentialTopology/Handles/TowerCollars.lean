@@ -54,6 +54,7 @@ structure CollaredTower (V : Set complexTwoSpace) where
 variable {V U : Set complexTwoSpace}
 
 namespace Collar
+/-- The collared terminal tower supported at the given collar boundary. -/
 def terminalTower (s : Collar V) : CollaredTower V where
  collar := s
  tower :=.terminal s.boundary

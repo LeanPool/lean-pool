@@ -49,7 +49,7 @@ abbrev SmoothConjectureFor (n : ℕ) : Prop :=
 variable {M : Type} [TopologicalSpace M] [ChartedSpace (ℝ^4) M]
 
 /-- Pull back the charts along `ULift.down`, preserving the coordinate changes. -/
-noncomputable local instance : ChartedSpace (ℝ^4) (ULift.{u} M) where
+noncomputable local instance liftedChartedSpace : ChartedSpace (ℝ^4) (ULift.{u} M) where
   atlas := Homeomorph.ulift.transOpenPartialHomeomorph '' atlas (ℝ^4) M
   chartAt x := Homeomorph.ulift.transOpenPartialHomeomorph (chartAt (ℝ^4) x.down)
   mem_chart_source x := mem_chart_source (ℝ^4) x.down
