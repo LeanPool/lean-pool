@@ -74,9 +74,7 @@ lemma e₀_comp_shadow_map {X Y : CochainComplex (Q₀ k I) ℤ}
     (φ : (HomotopyCategory.quotient _ _).obj X ⟶ (HomotopyCategory.quotient _ _).obj Y) :
     R.shadow.map ((R.e₀.mapHomotopyCategory _).map φ) = (Gfun k I).map φ := by
   obtain ⟨φ, rfl⟩ := (HomotopyCategory.quotient _ _).map_surjective φ
-  -- Check the equality on representatives separately from the quotient elimination.
-  as_aux_lemma =>
-    rfl
+  rfl
 
 lemma isZero_kill_Lobj : IsZero (R.kill.obj R.Lobj) := by
   rw [IsZero.iff_id_eq_zero]
@@ -115,10 +113,9 @@ lemma shadowComponent_naturality {x y : IndJ J D} (f : x ⟶ y) :
       let g : a ⟶ b := f
       change R.shadow.map ((R.e₀.mapHomotopyCategory _).map (resFunctor.map g.hom)) ≫
         (eIso b.obj).hom = (eIso a.obj).hom ≫ (singleFunctor (Rep k I) 0).map g.hom.hom
-      refine Eq.trans ?_ (Gfun_map_resFunctor_comp_eIso g.hom)
-      -- Check agreement of the maps separately from the resolution comparison.
-      as_aux_lemma =>
-        exact congrArg (· ≫ (eIso b.obj).hom) (R.e₀_comp_shadow_map (resFunctor.map g.hom))
+      exact (congrArg (· ≫ (eIso b.obj).hom)
+        (R.e₀_comp_shadow_map (resFunctor.map g.hom))).trans
+        (Gfun_map_resFunctor_comp_eIso g.hom)
 
 /-- `Γ ∘ F₁ ≅ single ∘ ρ` on the indecomposables of `C_J`. -/
 noncomputable def shadowF₁Iso :
