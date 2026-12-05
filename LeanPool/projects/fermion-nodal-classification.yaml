@@ -1,0 +1,36 @@
+slug: fermion-nodal-classification
+entry_module: LeanPool.C187
+title: Exact weak-coupling classification of fermion nodal domains
+authors:
+- Mark Gladden
+source:
+  title: Exact fermion nodal classification and explicit weak-coupling intervals in a harmonic trap (CXS61-09a
+    Pass B, 9 November 2026)
+  url: https://github.com/VanGogh7777/c187-lean/tree/5a2d0020ad2ac6e485f2633600af6b6a7af5dc21
+  github_repo: VanGogh7777/c187-lean
+  commit: 5a2d0020ad2ac6e485f2633600af6b6a7af5dc21
+license: Apache-2.0
+status: verified
+provenance: AI
+tags:
+- spectral-theory
+- mathematical-physics
+- nodal-domains
+msc:
+- 35P15
+- 35Q40
+- 81V70
+summary: For the printed anisotropic two-population harmonic trap and real, even planar Kato interaction,
+  one two-sided weak-coupling interval gives a continuous representative of the simple gapped physical
+  ground state. The node complement has N! M! components at zero and for additive interactions, and two
+  for either nonzero coupling sign when the interaction is nonadditive.
+branch: Mathematical physics
+main_declarations:
+- C187.PassB.theoremOne_additive_or_two_domains
+main_results:
+- declaration: C187.PassB.theoremOne_additive_or_two_domains
+  informal: For two finite populations of at least two particles with the stated anisotropy and a real,
+    even global Kato interaction, the labeled physical ground-state nodal count is N! M! at zero and
+    for additive interactions, and exactly two for nonadditive interactions at every sufficiently small
+    nonzero coupling.
+  source_ref: CXS61-09a Pass B, §2, Theorem 1 and Eqs. (1)–(5), 9 November 2026.
