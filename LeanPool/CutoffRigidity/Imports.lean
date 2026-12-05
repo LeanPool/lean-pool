@@ -70,6 +70,8 @@ public import LeanPool.CutoffRigidity.FirstEigenspaceAffineCoordinates
 public import LeanPool.CutoffRigidity.Friedrichs.ChartCoefficients
 public import LeanPool.CutoffRigidity.Friedrichs.ChartEnergy
 public import LeanPool.CutoffRigidity.Friedrichs.ChartRepresentatives
+public import LeanPool.CutoffRigidity.Friedrichs.ChartTestFunctions
+public import LeanPool.CutoffRigidity.Friedrichs.ChartTestPairing
 public import LeanPool.CutoffRigidity.Friedrichs.ContinuousRepresentatives
 public import LeanPool.CutoffRigidity.Friedrichs.DiffusionConservativity
 public import LeanPool.CutoffRigidity.Friedrichs.DiffusionDynkin
