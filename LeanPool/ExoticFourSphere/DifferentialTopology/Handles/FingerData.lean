@@ -56,7 +56,7 @@ structure FingerRequest (U R B : Set X) where
 variable {U V R B P : Set X} {T : Set (timeParameter → X)}
 def FingerRequest.chord (z : FingerRequest U R B) : MarkedChord X :=
     ⟨z.path, U ∩ z.leftRegion, U ∩ z.rightRegion⟩
-variable {G : Type}[Group G] {H : (timeParameter → X) → G}
+variable {G : Type} [Group G] {H : (timeParameter → X) → G}
 
 /-- Transport along the chord enforces the requested commutation relation. -/
 def FingerRequest.ForcesCommutation (z : FingerRequest U R B) (f : timeParameter → X) :=

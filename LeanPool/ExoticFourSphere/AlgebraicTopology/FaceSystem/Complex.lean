@@ -44,6 +44,7 @@ theorem ext_basis {X : Type*} [AddCommGroup X] [Module k X] {f g : Chains A k n 
   intro x r; rw [show Finsupp.single x r = r • Finsupp.single x (1 : k) by simp, map_smul,
     map_smul, h x]
 
+/-- The boundary given by the alternating sum of face maps. -/
 def δ {n : ℕ} : A.Chains k (n + 1) →ₗ[k] A.Chains k n :=
   Finsupp.linearCombination k fun x => ∑ i : Fin (n + 1), (-1 : k) ^ (i
     : ℕ) • Finsupp.single (A.face i x) 1
@@ -82,6 +83,7 @@ lemma boundary_squared : (A.δ k (n:=n)) ∘ₗ A.δ k = 0 := by
   rintro ⟨i, j⟩; exact Prod.ext (Fin.succAbove_succAbove_predAbove ..)
     (Fin.predAbove_predAbove_succAbove ..)
 
+/-- The augmented chain complex formed from the face system. -/
 @[implicit_reducible] def chain : AugmentedComplex.{w, max u w} k :=
   { M := A.Chains k, d := A.δ k, sq := fun x => DFunLike.congr_fun (A.boundary_squared k) x }
 
@@ -102,6 +104,7 @@ lemma free_on (f : A.C n → X) (x : A.C n) : (linearExtension f : (A.chain k).M
 lemma ext_chainMap {f g : (A.chain k).M n →ₗ[k] X}
     (h : ∀ x : A.C n, f (basisVector x)=g (basisVector x)) : f = g := ext_basis A k h
 
+/-- The chain map associated with maps commuting with all the face operators. -/
 def map {f : ∀ n, A.C n → B.C n}
     (h : ∀ n (i : Fin (n + 1)) (x), B.face i (f (n + 1) x) = f n (A.face i x)) : Hom (A.chain k)
     (B.chain k) := by

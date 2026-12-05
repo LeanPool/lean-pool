@@ -26,6 +26,7 @@ variable {X Y Z W L : Type}
  [TopologicalSpace W] [CompactSpace W] [T2Space W]
  [TopologicalSpace L] [CompactSpace L] [T2Space L]
 
+/-- The trace admits a presentation whose intermediate space has the sphere extension property. -/
 def TraceExtensionProperty (n : ℕ) (u : Trace X Y) : Prop :=
   ∃ (B : CompactHausdorff) (i : X → B) (j : Y → B) (a : ContinuousInjection i) (b
     : ContinuousInjection j),
@@ -53,6 +54,7 @@ lemma TraceExtensionProperty.rev (c : TraceExtensionProperty n u) :
   obtain ⟨R, _, _, a, b, rfl, h⟩ := c
   exact TraceExtensionProperty.mk b a h
 
+/-- The trace admits a presentation with a relative push-off from its source. -/
 def TracePushOff (n : ℕ) (u : Trace X Y) :=
   ∃ (B : CompactHausdorff) (i : X → B) (j : Y → B) (a : ContinuousInjection i) (b
     : ContinuousInjection j),
@@ -99,6 +101,7 @@ lemma cylinderTrace_pushOff (n : ℕ) (X : Type) [TopologicalSpace X] [CompactSp
   TracePushOff.mk _ _ (RelativePushOff.of_leftInverse continuous_fst fun _ => rfl)
 
 -- uniform sigma
+/-- Move the factor independent of the dependent sum inside each fiber. -/
 def interchangeFactors (Z : Type) (L : Type) (I : Type) [TopologicalSpace Z] [TopologicalSpace L] :
     Z × ((_:I) × L) ≃ₜ ((_:I) × (Z × L)) :=
   (Homeomorph.prodComm ..).trans

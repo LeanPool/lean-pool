@@ -313,6 +313,7 @@ private theorem clear_match (hb : b.Regular p) (hu : IsOpen u)
     rwa [HybridGeometry.scalar_eq ((hu.eventually_mem hx).mono (fun x' hx' => hm x' hx'))
       (hf x hx).smoothAt (la_inv (hf x hx)) (hb.g _)]
 
+omit [CompactSpace Y] in
 private theorem hardy_match (ha : a.Regular o) (hb : b.Regular p)
     (hf : ∀ x ∈ u, LocalDiffeomorphismAt ⊤ f x) (hi : InjOn f u)
     (hm : ∀ x ∈ u, a.MatchesAt b f x)
@@ -330,6 +331,7 @@ private theorem hardy_match (ha : a.Regular o) (hb : b.Regular p)
   · intro x hx
     exact (hm x (hcover hx)).axis hx
 
+omit [CompactSpace Y] in
 /-- Transfer flat costs from Y across replacing a dark cap. -/
 theorem transplant (ha : a.Regular o) (hb : b.Regular p) (hu : IsOpen u)
     (inside : ∀ x ∈ u, Inside x)
@@ -540,8 +542,9 @@ theorem mass_left (hu : SpinGaugeGroup.rot ∘ u = s.exteriorGauge p) :
     rw [f.clean y (Or.inr hr)]
     norm_num
   · intro x _
-    refine Energy.regularOrbitDensity_matches (by rw [f.compatible.orientation_filling]; exact
-      f.good p) (f.associatedEquation p).metric
+    refine Energy.regularOrbitDensity_matches (by
+      rw [f.compatible.orientation_filling]
+      exact f.good p) (f.associatedEquation p).metric
       (((f.compatible.filling_equation p).solder _ trivial).2.self_of_nhdsWithin (mem_insert _ _))
       (f.compatible.left p x trivial).isInvertible (f.left p x)
       (u x) ?_ rfl

@@ -49,6 +49,7 @@ lemma cover_interiors [T2Space V] : Set.univ ⊆ interior (Side x 1) ∪ interio
  exact Or.inl (Or.inr p)
 
 variable {x}
+/-- Construct a point in the chosen side of the punctured product. -/
 def mk' {e : ℝ} (a : ℝ) (y : V) (p : e * a > 0 ∨ y ≠ x) : Side x e :=
  ⟨⟨(a, y), fun h => by
    replace h : (a, y) = (0, x) := h
@@ -83,6 +84,7 @@ lemma slide_mem (y : Side x e) (t : I) : 0 < e*slide t y ∨ y.val.val.2 ≠ x :
 
 -- Equivalences
 
+/-- Retract a side of the punctured product onto the second factor up to homotopy. -/
 def homotopyEquivFactor : (Side x e) ≃ₕ V where
  toFun := projection x e
  invFun := constantSection x h
@@ -119,6 +121,7 @@ def overlapHomeomorph : (↥(Side x 1 ∩ Side x (-1))) ≃ₜ ℝ × Punct x wh
 end PuncturedProduct
 -- product with a contractible factor
 variable {W : Type*} [TopologicalSpace W]
+/-- Contract the first factor of the product and retain the second up to homotopy. -/
 def contractibleFactor (V W : Type*) [TopologicalSpace V] [TopologicalSpace W]
     [ContractibleSpace W] : (W × V) ≃ₕ V :=
  ((Classical.choice (ContractibleSpace.hequiv_unit W)).prodCongr (HomotopyEquiv.refl V)).trans

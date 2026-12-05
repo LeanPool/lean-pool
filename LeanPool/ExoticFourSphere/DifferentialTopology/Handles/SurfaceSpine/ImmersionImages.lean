@@ -19,7 +19,7 @@ namespace DifferentialTopology.Handles.SurfaceSpine
 open GeometricTopology.EmbeddedArc GeometricTopology.SmoothEmbedding
 open scoped ContDiff unitInterval
 
-variable {E : Type}[NormedAddCommGroup E][NormedSpace ℝ E][FiniteDimensional ℝ E]
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {f : ℝ → E} {x : ℝ}
 
 lemma smoothAt_and_deriv_ne_zero (a : ImmersionAt f x) : SmoothNear f x ∧ deriv f x ≠ 0 := by
@@ -28,7 +28,6 @@ lemma smoothAt_and_deriv_ne_zero (a : ImmersionAt f x) : SmoothNear f x ∧ deri
  have r : SmoothNear g (f x) := smoothAt_iff.mp j
  have d := (r.contDiffAt.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt x
     (m.contDiffAt.differentiableAt (by simp)).hasDerivAt
-
  refine ⟨m, fun v =>?_⟩
  have e := d.deriv
  rw[u.deriv_eq, v, map_zero, deriv_id] at e
@@ -55,15 +54,14 @@ lemma ExtendsArcs.immersionAt
    exact (segment_eq_image_lineMap ℝ a b).symm
  have u : MapsTo h parameterInterval S := image_subset_iff.mp (k ▸ e)
  have jr : SmoothArc ⇑h := embeddedArc_lineMap ha.ne
-
  have w x m := smoothAt_and_deriv_ne_zero (p.immersionAt _ (u (x := x) m))
  have c : SmoothArc (f ∘ h) := by
     refine ⟨fun x m => (jr.smoothNear _ m).comp (w x m).1,?_, p.injOn.comp jr.injective u⟩
     intro x j
     rw[deriv.scomp, smul_ne_zero_iff]
-    exact ⟨jr.deriv_ne_zero x j, (w x j).2⟩
+    · exact ⟨jr.deriv_ne_zero x j, (w x j).2⟩
     · exact (w x j).1.contDiffAt.differentiableAt (by simp)
-    exact (jr.smoothNear x j).contDiffAt.differentiableAt (by simp)
+    · exact (jr.smoothNear x j).contDiffAt.differentiableAt (by simp)
  exact ⟨_, k ▸ closedBall_mem_nhds t d, show ExtendsArcs U N (f '' (h '' parameterInterval)) by
      rw [←image_comp]; exact extendsArcs_arc q c (n.comp u)⟩
 
@@ -88,7 +86,6 @@ theorem graphNeighborhood_of_immersed (k : IsCompact W) (h : LocallyImmersed f W
     refine ⟨S ∩ Y, inter_mem v y, d.mono ?_⟩
     rintro _ ⟨x, h, rfl⟩
     exact ⟨_, h.2.1, (w ⟨h.2.2, h.1⟩).symm⟩
-
  choose V y z using r
  obtain ⟨B, b⟩ := k.elim_finite_subcover (interior ∘ V)
      (fun _ => isOpen_interior)

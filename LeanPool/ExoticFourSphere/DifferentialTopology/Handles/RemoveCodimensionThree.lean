@@ -65,7 +65,7 @@ lemma parametrizedDimension_transportExtensionDomain (d : HasDimension X m) (w :
 
 theorem extend_transport_across_thin_set
  (d : HasDimension X m) (f : CountablyParametrized n R) (i : 2 + n < m)
- (w : IsOpen U) (s : IsOpen (U\R)) (h : IsPathTransport (U\R) H) :
+ (w : IsOpen U) (s : IsOpen (U \ R)) (h : IsPathTransport (U \ R) H) :
  ∃ J, IsPathTransport U J ∧ ExtendsTransport (U\R) H J := by
    apply (parametrizedDimension_transportExtensionDomain d w f (by omega)).extend h
    constructor

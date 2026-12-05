@@ -157,6 +157,7 @@ open scoped Real
 def half (v : Cyl → AmbientCapPoint) (z : Cyl) : UnitAddCircle :=
   (v z).2.1 - z.2 1
 
+/-- The outer rotation formed by the swivel after the half rotation. -/
 def outerRot (v : Cyl → AmbientCapPoint) : Cyl → SO4 :=
   swivel ∘ half v
 

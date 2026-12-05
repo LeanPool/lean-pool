@@ -168,6 +168,7 @@ def heightFunction (s : ambientCovectors X) (x : X) := s (embed x)
 lemma heightFunction_smoothAt (s : ambientCovectors X) (x : X) : SmoothAt
     (heightFunction s) x := by unfold heightFunction; fun_prop
 
+/-- Height differential defined by `differential (heightFunction t.1 ∘ u) t.2`. -/
 def heightDifferential (u : E → X) (t : ambientCovectors X × E) :=
     differential (heightFunction t.1 ∘ u) t.2
 

@@ -38,7 +38,7 @@ lemma AbelianHolonomy.comp {L : Set Y} {J : (timeParameter → Y) → G} {f : X 
 
 lemma AbelianHolonomy.hasChordRelation {f : timeParameter → X}
    (m : AbelianHolonomy (U ∩ S) H) (h : IsPathTransport U H) (i : IsOpen S)
-   (w :∀ t, f t ∈ S) (b : ExteriorChord U f) : HasChordRelation U H f := by
+   (w : ∀ t, f t ∈ S) (b : ExteriorChord U f) : HasChordRelation U H f := by
  let a : timeParameter := ⟨1/2, by norm_num⟩
  have d : a ∈ interiorTimes := ⟨unitInterval.coe_pos.mp (by simp[a]),
    unitInterval.coe_lt_one.mp (by simp[a]; norm_num)⟩
@@ -99,12 +99,16 @@ lemma coordinateAxesComplement.abelianHolonomy
   let e := Complex.equivRealProdCLM
   let g : complexPlanePair → coordinatePlanePair := Prod.map e e
   let f : coordinatePlanePair → complexPlanePair := Prod.map e.symm e.symm
-  have l := k.pullback (U := complexAxesComplement) (f := g)
-    (show ContinuousOn g complexAxesComplement by exact Continuous.continuousOn (by unfold g;
-      fun_prop))
+  have continuousForward : Continuous g := by
+    unfold g
+    fun_prop
+  have continuousInverse : Continuous f := by
+    unfold f
+    fun_prop
+  have l := k.pullback (U := complexAxesComplement) (f := g) continuousForward.continuousOn
     (fun x i => ⟨(e.map_ne_zero_iff).mpr i.1, e.map_ne_zero_iff.mpr i.2⟩)
-  exact AbelianHolonomy.recover (N := complexAxesComplement) (g := g) (f :=
-    f) (Continuous.continuousOn (by unfold f; fun_prop))
+  exact AbelianHolonomy.recover (N := complexAxesComplement) (g := g) (f := f)
+    continuousInverse.continuousOn
    (fun x i => ⟨e.symm.map_ne_zero_iff.mpr i.1, e.symm.map_ne_zero_iff.mpr i.2⟩)
    (fun x _ => show g (f x) = x by simp [g, f, Prod.map]) (abelianHolonomy_complexAxesComplement l)
 
@@ -128,7 +132,8 @@ lemma rescaling_mapsTo {r : ℝ} (v : 0 < r) :
 variable [SmoothRetract X]
 theorem transverse_abelianHolonomy {x : X} {f : X → coordinatePlanePair}
  (h : IsPathTransport U H)
- (n:LocalDiffeoAt f x)(e:f x = 0)(l:∀ᶠy in 𝓝 x,y∈U ↔f y∈coordinateAxesComplement):
+ (n : LocalDiffeoAt f x) (e : f x = 0)
+ (l : ∀ᶠ y in 𝓝 x, y ∈ U ↔ f y ∈ coordinateAxesComplement) :
    ∃ W, IsOpen W ∧ x ∈ W ∧ AbelianHolonomy (U ∩ W) H := by
   obtain ⟨g, i⟩ := n.inverseGerms
   obtain ⟨t, v, d⟩ := nhds_basis_closedBall.mem_iff.mp (show
@@ -143,12 +148,14 @@ theorem transverse_abelianHolonomy {x : X} {f : X → coordinatePlanePair}
     (show ContinuousOn (g ∘ retractBall t) coordinateAxesComplement from fun y m =>
      ((d (b y)).1.continuousAt.comp (a.continuousAt)).continuousWithinAt)
     fun y m => (d (b y)).2 (r m))
-  have k : {z|SmoothAt f z ∧ (z ∈ U → f z ∈ coordinateAxesComplement) ∧ g (retractBall t (f z))
-    = z} ∈ 𝓝 x := by
-    filter_upwards[n.smoothAt.eventually, l, n.smoothAt.continuousAt.eventually
-     (show closedBall (0 : coordinatePlanePair) t ∈ 𝓝 (f x) by rw [e]; exact closedBall_mem_nhds
-       _ v), i.leftInverseNear] with y k l a b
-    exact ⟨k, l.mp, by rw[c a]; exact b⟩
+  have nearCenter : closedBall (0 : coordinatePlanePair) t ∈ 𝓝 (f x) := by
+    rw [e]
+    exact closedBall_mem_nhds _ v
+  have k : {z | SmoothAt f z ∧ (z ∈ U → f z ∈ coordinateAxesComplement) ∧
+      g (retractBall t (f z)) = z} ∈ 𝓝 x := by
+    filter_upwards [n.smoothAt.eventually, l, n.smoothAt.continuousAt.eventually nearCenter,
+      i.leftInverseNear] with y k l a b
+    exact ⟨k, l.mp, by rw [c a]; exact b⟩
   obtain ⟨T, p, m, u⟩ := mem_nhds_iff.mp k
   refine ⟨T, m, u,
     AbelianHolonomy.recover (f := f) (N := coordinateAxesComplement) (g := g ∘ retractBall t)

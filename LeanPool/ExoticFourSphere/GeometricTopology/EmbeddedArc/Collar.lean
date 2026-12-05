@@ -49,6 +49,7 @@ theorem match_b : p.graph.Matches {1} {b} := fun _ _ k => p.graph.injective_iff 
 include p in
 theorem ne : a ≠ b := fun k => zero_ne_one ((p.graph.injective_iff p.first p.last).mpr k)
 
+/-- The interval between distinct endpoints as an embedded arc. -/
 def unorderedInterval {u v : ℝ} (d : u ≠ v) : EmbeddedArc (uIcc u v) u v := by
   let i := CompactGraph.ofInjection (show IsCompact timeSet from isCompact_Icc)
     (AffineMap.lineMap u v)
@@ -63,12 +64,14 @@ def unorderedInterval {u v : ℝ} (d : u ≠ v) : EmbeddedArc (uIcc u v) u v := 
     CompactGraph.ofInjection_iff.mpr ⟨right_mem_Icc.mpr zero_le_one,
       AffineMap.lineMap_apply_one ..⟩⟩
 
+/-- Reverse the parametrization of the embedded arc. -/
 def rev : EmbeddedArc U b a := by
   let q := unorderedInterval (u := 1) (v := 0) one_ne_zero
   have H : uIcc (1 : ℝ) 0 = timeSet := uIcc_of_ge zero_le_one
   let j := q.graph.cast rfl H
   refine ⟨j.trans p.graph, ⟨_, q.first, p.last⟩, ⟨_, q.last, p.first⟩⟩
 
+/-- The identity parametrization of the unit interval as an embedded arc. -/
 def unitInterval : EmbeddedArc (univ : Set I) 0 1 := by
   let q := CompactGraph.ofInjection (show IsCompact (univ : Set I) from isCompact_univ)
     Subtype.val continuous_subtype_val.continuousOn (show Subtype.val '' (univ : Set I)

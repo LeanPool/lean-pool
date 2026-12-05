@@ -62,6 +62,7 @@ structure StarCover (ι κ X : Type*) [TopologicalSpace X] where
   `∀ i j, Arrow center (Set.inclusion (overlap_subset_left i j) (overlapBasepoint i j))`.
   -/
   leftPath : ∀ i j, Arrow center (Set.inclusion (overlap_subset_left i j) (overlapBasepoint i j))
+  /-- A path in the side piece from its basepoint to the overlap basepoint. -/
   rightPath : ∀ i j, Arrow (sideBasepoint i) (Set.inclusion (overlap_subset_right i j)
     (overlapBasepoint i j))
 
@@ -200,10 +201,12 @@ def AgreesOnOverlaps (S : Transport P.U G) (T : ∀ i, Transport (P.V i) G) : Pr
 
 -- apply TransportCover.descent via Option ι
 
+/-- The central cover piece at none and the indexed side piece at some. -/
 def piece : Option ι → Set X
   | none => P.U
   | some i => P.V i
 
+/-- Choose the transport on the indicated central or side piece. -/
 def localTransport (S : Transport P.U G) (T : ∀ i, Transport (P.V i) G) :
     ∀ i : Option ι, Transport (P.piece i) G
   | none => S

@@ -72,6 +72,7 @@ private theorem μ_cl {x y : cochainComplex X} (hx : (cochainComplex X).d x = 0)
       d_mul, dσ_zero hx, zero_mul, zero_add, σ_σ, hv, hw, sub_mul, mul_sub,
       ← add_sub_assoc, sub_add_cancel]
 
+/-- The cohomology product induced by the tuple-cochain multiplication. -/
 public def product : ProductData (H X) where
   e := (cochainComplex X).cl 1
   mul := μ
@@ -145,6 +146,7 @@ def point : H X →ₐ[ℚ] (X → ℚ) :=
 theorem point_cl {x : cochainComplex X} (hx : (cochainComplex X).d x = 0) :
     point ((cochainComplex X).cl x) = cochainComplex.point x := desc_cl _ _ _ _ hx
 
+/-- The degree sign operator descended to cohomology. -/
 def σ : H X →ₐ[ℚ] H X :=
   desc ((cochainComplex X).cl ∘ₗ cochainComplex.σ.toLinearMap) (by simp)
     (by
@@ -164,6 +166,7 @@ theorem σ_cl {x : cochainComplex X} (hx : (cochainComplex X).d x = 0) :
   obtain ⟨x,hx,rfl⟩ := (cochainComplex X).cl_surjective a
   rw [σ_cl hx, σ_cl (dσ_zero hx), cochainComplex.σ_σ]
 
+/-- The algebra homomorphism on cohomology induced by pullback of cochains. -/
 @[expose] def pull (f : C(X, Y)) : H Y →ₐ[ℚ] H X :=
   AlgHom.ofLinearMap (cochainComplex.pullbackHom f).onCohomology
     (by rw [← cl_one, (pullbackHom f).h_cl d_one, pullHom_apply, map_one, cl_one])

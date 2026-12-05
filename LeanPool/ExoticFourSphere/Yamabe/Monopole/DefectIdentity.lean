@@ -59,6 +59,7 @@ def Jr (B : Spinor → Spinor →L[ℝ] ℝ) : Form X ℝ 3 :=
 def Jc (B : Spinor → Spinor →L[ℝ] ℂ) : Form X ℂ 3 :=
   fun x => spinorWedgeTerm B (f.H x) (f.v x) (f.U x)
 
+/-- The right-hand side assembled in the chosen moving frame. -/
 def rhsY (B : Spinor → Spinor →L[ℝ] V) (x : X) (p q : E) : V :=
   rhs B (f.v x) (f.u x p) (f.u x q) (f.R x p q (f.v x))
 

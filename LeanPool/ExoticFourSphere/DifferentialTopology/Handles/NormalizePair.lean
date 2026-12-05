@@ -60,13 +60,13 @@ lemma normalize_at_poles
       (InverseGerms.identity _).localDiffeoAt.prodMap ((splitLastAxis
         p).inverseGerms_stereographic _).localDiffeoAt
     refine ⟨j.join (by simpa [entryMap] using c i),?_⟩
-    exact Eventually.of_forall fun x => by simp [entryMap]; exact d i x
+    exact Eventually.of_forall fun x => by simpa [entryMap] using d i x
   have r i : ThickeningAt (t i ∘ exitMap) (coreSphere g i) (pole p) := by
     have j : LocalDiffeoAt exitMap (pole p, (0 : euclidean q)) :=
       (((InverseGerms.identity _).localDiffeoAt.prodMap ((splitLastAxis
         q).inverseGerms_stereographic _).localDiffeoAt).join (inverseGerms_fn _).localDiffeoAt)
     refine ⟨j.join (by simpa [exitMap] using c i),?_⟩
-    exact Eventually.of_forall fun x => by simp [exitMap]; exact m i x
+    exact Eventually.of_forall fun x => by simpa [exitMap] using m i x
   obtain ⟨f', _, _, j, aj, ej, rj⟩ := a.adjust_germs (fun _ => pole q) l
   obtain ⟨g', _, _, w, aw, ew, rw'⟩ := b.adjust_germs (fun _ => pole p) r
   refine ⟨f', g', eventually_framedNormalForm (c := t) ?_ ?_ ?_ c rj ?_, _, _, _, _, j, w, aj, aw⟩
@@ -85,8 +85,8 @@ lemma normalize_at_poles
 
 lemma sphereIsometry_injective
     {E F : Type}
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     (e : E ≃ₗᵢ[ℝ] F) :
     Injective (sphereIsometry e) := fun _ _ h => Subtype.ext (e.injective (congr_arg Subtype.val h))
 

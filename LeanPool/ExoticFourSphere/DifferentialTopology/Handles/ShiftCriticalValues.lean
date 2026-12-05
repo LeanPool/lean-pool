@@ -36,8 +36,13 @@ lemma HasMorseChart.liftChart (c : HasMorseChart f x) : HasMorseChart (quadratic
  let a : OrthogonalSplit (euclidean (q + 1)) (euclidean q) ℝ := splitOfDim (by simp)
  let L := ((ContinuousLinearEquiv.refl ℝ (euclidean p)).prodCongr a.equiv).trans
     (ContinuousLinearEquiv.prodAssoc ℝ (euclidean p) (euclidean q) ℝ).symm
- refine ⟨p, q + 1, (Prod.map v id) ∘ L, (LocalDiffeoAt.lin L _).join (by rw [map_zero]; exact
-   h.prodMap (InverseGerms.identity _).localDiffeoAt), by simp; exact Prod.ext e rfl,?_⟩
+ have localProduct : LocalDiffeoAt (Prod.map v (id : ℝ → ℝ)) (L 0) := by
+   rw [map_zero]
+   exact h.prodMap (InverseGerms.identity _).localDiffeoAt
+ refine ⟨p, q + 1, (Prod.map v id) ∘ L, (LocalDiffeoAt.lin L _).join localProduct, ?_, ?_⟩
+ · change (v (L 0).1, (L 0).2) = (x, 0)
+   rw [map_zero]
+   exact Prod.ext e rfl
  have w := t.comp_tendsto (show Tendsto (Prod.fst ∘ L) (𝓝 (0 : euclidean p × euclidean (q + 1)))
    (𝓝 0) by
      simpa using (continuous_fst.comp L.continuous).tendsto 0)
@@ -129,14 +134,13 @@ theorem exists_punctured_sublevel [CompactSpace X] [Nontrivial X] (h : HasDimens
  obtain ⟨j, _, h', r, c, l, t, s⟩ := exists_sublevel_chart_at (h x) g.neg (exists_sublevel_chart
    g.neg.cont)
     (fun u => show (-f) x ≤ (-f) u from neg_le_neg (s _)) (neg_lt_neg q) k
-
  have w (u : X × ℝ) : quadraticLift f (y, 0) ≤ quadraticLift f u := by
     have i : f y ≤ f u.1 := m (mem_univ _)
     unfold quadraticLift
     change f y + (0 : ℝ)^2 ≤ _
     linarith [sq_nonneg u.2]
- have u : quadraticLift f (y, 0) < -j := by unfold quadraticLift; change f y + (0 : ℝ)^2
-   < _; linarith
+ have u : quadraticLift f (y, 0) < -j := by
+   simpa [quadraticLift] using neg_lt_neg h'
  obtain ⟨a, _, r', l', d, h'', _⟩ := exists_sublevel_chart_at
     (show localDim (y, (0 : ℝ)) = 5 by rw [localDim_split, localDim_eq_finrank, h,
       finrank_self]) g.quadraticLift

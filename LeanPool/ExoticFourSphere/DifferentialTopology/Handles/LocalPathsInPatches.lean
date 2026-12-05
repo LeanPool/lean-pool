@@ -28,7 +28,7 @@ omit [SmoothRetract X] in
 The local push off with `continuousOn`, `avoids`, `initialEndpoint`, `fixedCenter`,
 `contractsAtZero`.
 -/
-structure LocalPushOff (U W : Set X) (x : X) (g : X×timeParameter → X) : Prop where
+structure LocalPushOff (U W : Set X) (x : X) (g : X × timeParameter → X) : Prop where
  continuousOn : ContinuousOn g (W ×ˢ univ)
  avoids :∀ x ∈ U ∩ W,∀ t, t ≠ 0 → g (x, t) ∈ U ∩ W
  initialEndpoint :∀ y ∈ W, g (y, 1) = y
@@ -41,36 +41,40 @@ lemma intervalSegment_ne {t : timeParameter} (a : t ≠ 0) (s : timeParameter) :
    have w : 0 < t.val := lt_of_le_of_ne t.prop.1 (Ne.symm (Subtype.coe_injective.ne a))
    exact convex_Ioi (𝕜 := ℝ) (0 : ℝ) zero_lt_one w (sub_nonneg.mpr s.prop.2) s.prop.1 (by ring)
 
-variable {W V : Set X} {x : X} {g : X×timeParameter → X}
+variable {W V : Set X} {x : X} {g : X × timeParameter → X}
 
 omit [SmoothRetract X] in
 lemma LocalPushOff.exists_pushOff_parameter (n : LocalPushOff U W x g) (c : V ∈ 𝓝 x)
     {p : timeParameter → X} (i : ContinuousInto p (U ∩ W)) :
     ∃ t : timeParameter, t ≠ 0 ∧∀ s, g (p s, t) ∈ V := by
     have l := i.continuous
-    have w : Continuous (fun z : timeParameter×timeParameter => g (p z.2, z.1)) :=
+    have w : Continuous (fun z : timeParameter × timeParameter => g (p z.2, z.1)) :=
       n.continuousOn.comp_continuous
         (l.comp continuous_snd |>.prodMk continuous_fst) fun _ => ⟨(i.mapsInto _).2, trivial⟩
-    have k := isCompact_univ (X := timeParameter) |>.eventually_uniform_on_compact (y := (0
-      : timeParameter)) (q := fun t s => g (p s, t) ∈ V)
-      (fun s _ => (w.tendsto (0, s)).eventually (by dsimp; rw [n.contractsAtZero _ (i.mapsInto
-        _).2]; exact c))
-    obtain ⟨t,u,v⟩:=((show ∀ᶠt in 𝓝[≠](0:timeParameter),t≠0 from self_mem_nhdsWithin).and
-       (k.filter_mono nhdsWithin_le_nhds)).exists
+    have nearZero (s : timeParameter) : ∀ᶠ z in 𝓝 ((0 : timeParameter), s),
+        g (p z.2, z.1) ∈ V := by
+      apply (w.tendsto (0, s)).eventually
+      dsimp
+      rw [n.contractsAtZero _ (i.mapsInto _).2]
+      exact c
+    have k := (isCompact_univ (X := timeParameter)).eventually_uniform_on_compact
+      (y := (0 : timeParameter)) (q := fun t s => g (p s, t) ∈ V) (fun s _ => nearZero s)
+    have punctured : ∀ᶠ t in 𝓝[≠] (0 : timeParameter), t ≠ 0 := self_mem_nhdsWithin
+    obtain ⟨t, u, v⟩ := (punctured.and (k.filter_mono nhdsWithin_le_nhds)).exists
     exact ⟨t, u, fun s => v s trivial⟩
 
 omit [SmoothRetract X] in
 lemma LocalPushOff.reduce (n : LocalPushOff U W x g) (c : V ∈ 𝓝 x)
     (h : IsPathTransport U H)
-    {b : X} (w :∀ t, g (b, t) ∈ V) :
+    {b : X} (w : ∀ t, g (b, t) ∈ V) :
     transportValues (U ∩ W) H b b ⊆ transportValues (U ∩ V) H b b := by
    rintro _ ⟨p, i, rfl, e, rfl⟩
    obtain ⟨t, v, d⟩ := n.exists_pushOff_parameter c i
-   let m : timeParameter×timeParameter → X := fun z => g (p z.1, intervalSegment 1 t z.2)
+   let m : timeParameter × timeParameter → X := fun z => g (p z.1, intervalSegment 1 t z.2)
    have z := i.continuous
    have a : ContinuousInto m U :=
        ⟨n.continuousOn.comp_continuous
-         (show Continuous (fun z : timeParameter×timeParameter => (p z.1,
+         (show Continuous (fun z : timeParameter × timeParameter => (p z.1,
            intervalSegment 1 t z.2)) by fun_prop)
          (fun _ => ⟨(i.mapsInto _).2, trivial⟩), fun _ => (n.avoids _ (i.mapsInto _) _
            (intervalSegment_ne v _)).1⟩
@@ -95,7 +99,6 @@ lemma LocalPushOff.transportValues_subset (n : LocalPushOff U W x g) (c : V ∈ 
    ∀ᶠb in 𝓝 x, transportValues (U∩W) H b b ⊆ transportValues (U∩V) H b b :=by
    have w := isCompact_univ (X := timeParameter) |>.eventually_forall_of_prod_nhdsWithin (m :=
      𝓝[W] x) (p := fun b t => g (b, t) ∈ V)
-
    · specialize w (fun t i => by
         rw[←nhdsWithin_prod_eq]
         exact (n.continuousOn _ ⟨r,i⟩).eventually (show ∀ᶠ y in 𝓝 (g (x,t)),
@@ -105,8 +108,8 @@ lemma LocalPushOff.transportValues_subset (n : LocalPushOff U W x g) (c : V ∈ 
      obtain ⟨p, v, h',-⟩ := j
      exact h' ▸ (v.mapsInto _).2
 
-variable {A B : Set coordinatePlane} {q : X → coordinatePlane×coordinatePlane} {f
-  : coordinatePlane×coordinatePlane → X}
+variable {A B : Set coordinatePlane} {q : X → coordinatePlane × coordinatePlane} {f
+  : coordinatePlane × coordinatePlane → X}
 
 lemma PatchInverse.exists_localPushOff (n : PatchInverse f U A B q) (d : x ∈ patchImage f A B)
   (w : x ∉ U) :∃ g, LocalPushOff U (patchImage f A B) x g := by
@@ -180,15 +183,15 @@ variable {p : coordinatePlane → X} {z : coordinatePlane}
 
 lemma LocallyTrivialHolonomy.eventually_trivial_meridian (k : LocallyTrivialHolonomy U H (p z))
     (s : SmoothAt p z)
- (i:∀ᶠy in 𝓝 z,p y∉U→y = z):
-  ∀ᶠr in 𝓝[>]0,H (p∘localSquareLoop z r)=1:=
+    (i : ∀ᶠ y in 𝓝 z, p y ∉ U → y = z) :
+    ∀ᶠ r in 𝓝[>] 0, H (p ∘ localSquareLoop z r) = 1 :=
   let ⟨_, t, k'⟩ := k
   (eventually_mem_complement s t i).mono fun _ w => k' w (by simp [localSquareLoop_closed])
 
 lemma PatchInverse.locallyTrivialHolonomy (m : PatchInverse f U A B q)
    (h : IsPathTransport U H) (i : p z ∈ patchImage f A B) (c : p z ∉ U)
    (s : SmoothAt p z) (a : LocalDiffeoAt ((Prod.snd ∘ q) ∘ p) z)
-   (d:∃ᶠr in 𝓝[>]0,H (p∘localSquareLoop z r)=1):
+   (d : ∃ᶠ r in 𝓝[>] 0, H (p ∘ localSquareLoop z r) = 1) :
    LocallyTrivialHolonomy U H (p z) := by
    obtain w := (m.mapsInto _ i)
    refine ⟨patchImage f A B, m.toProductPatch.productPatch.isOpen.mem_nhds i,

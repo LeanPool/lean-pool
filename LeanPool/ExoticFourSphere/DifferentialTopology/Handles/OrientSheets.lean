@@ -25,7 +25,7 @@ variable {U : Set X} {G : Type} [Group G] {H : (timeParameter → X) → G}
 variable {x : X}
 
 lemma locallyTrivialHolonomy_along {S : Set X}
- (p : IsPreconnected S) (c :∀ x ∈ S, HasProductPatch U x ∧ x ∉ U)
+ (p : IsPreconnected S) (c : ∀ x ∈ S, HasProductPatch U x ∧ x ∉ U)
  (h : IsPathTransport U H) (i : x ∈ S) (t : LocallyTrivialHolonomy U H x) :
  ∀ y ∈ S, LocallyTrivialHolonomy U H y := by
    intro y j
@@ -41,7 +41,7 @@ lemma locallyTrivialHolonomy_along {S : Set X}
 variable {V R : Set X}
 lemma trivialHolonomyOn_of_local_meridians (h : IsPathTransport U H) (s : ThinDifference U V R)
     (q : InessentialIn V V)
-   (t :∀ x ∈ V\U, x ∈ R → LocallyTrivialHolonomy U H x) :
+   (t : ∀ x ∈ V \ U, x ∈ R → LocallyTrivialHolonomy U H x) :
    TrivialHolonomyOn H U := by
  intro p i l
  refine mem_singleton_iff.mp (loop_value_generated_by_meridians h s singleton_one ?_ i rfl l.symm

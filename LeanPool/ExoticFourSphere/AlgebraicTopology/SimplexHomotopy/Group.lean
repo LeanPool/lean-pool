@@ -119,6 +119,7 @@ lemma u_right (x : Y) : sum p o h x p.z = x := by
 section
 -- square of 4 vertices. χ chooses consecutive two with same context on edges to outside; others
 -- stand alone. any missing one follows.
+/-- The face array for the four-vertex configuration, indexed by pairs. -/
 def fourFaceArray (a b c d e f : Y) : ℕ → ℕ → Y
 | 0, 1|1, 0 => a
 | 0, 2|2, 0 => b
@@ -128,6 +129,7 @@ def fourFaceArray (a b c d e f : Y) : ℕ → ℕ → Y
 | 2, 3|3, 2 => f
 | _, _ => p.z
 -- encode four readings in one!
+/-- The relation on a four-face configuration inserted into a block of vertices. -/
 def FourFaceRelation (v : ℕ → Y) (q : ℕ) (a b c d e f : Y) (j : ℕ) : Prop :=
     p.R (insertBlock (if InBlock q 2 j then v else p.zero) o 3 (if j
       = 0 then tripleValues a b c else if j = 1 then tripleValues a d e else if j
@@ -155,6 +157,7 @@ lemma sum_assoc (x y z : Y) : p.sum o h (p.sum o h x y) z = p.sum o h x (p.sum o
  exact ((triple_iff_sum_eq p o h x g v).1 Q).symm
 end
 
+/-- The additive group operations built from the simplex homotopy relation. -/
 abbrev addGroup : AddGroup Y where
  zero := p.z
  add := p.sum o h

@@ -78,7 +78,9 @@ lemma patch_apart (h : i ≠ j) : Disjoint (k.pluggedBand i).perforatedBand.patc
 include k in
 theorem side_connect (s t : BandIndex p) : ((k.pluggedBand s).boundaryGraph).Agrees
     (k.pluggedBand t).boundaryGraph := by
- by_cases h : s = t; subst t; exact fun _ _ _ _ => (k.pluggedBand _).boundaryGraph.injective_iff
+ by_cases h : s = t
+ · subst t
+   exact fun _ _ _ _ => (k.pluggedBand _).boundaryGraph.injective_iff
  intro x y z w v l; apply iff_of_false
  · rintro rfl; exact disjoint_left.mp (k.face_apart _ _ h) ((k.pluggedBand
    _).boundaryGraph.mem_source v) ((k.pluggedBand _).boundaryGraph.mem_source l)
@@ -110,7 +112,8 @@ lemma extends_patch : k.gluedGraph.Enlarges (k.pluggedBand i).boundaryGraph := f
 lemma ambient_connected : IsConnected k.ambientUnion := by
  refine ⟨p.connected.nonempty.mono subset_union_left, ?_⟩; obtain ⟨x, v⟩ := p.connected.nonempty
  refine isPreconnected_of_forall x (fun y s => ?_)
- rcases s with s|s; exact ⟨p.ambientSet, subset_union_left, v, s, p.connected.2⟩
+ rcases s with s | s
+ · exact ⟨p.ambientSet, subset_union_left, v, s, p.connected.2⟩
  obtain ⟨i, u⟩ := mem_iUnion.mp s; have T := (k.pluggedBand i).connected_patch (p.compatible i.1)
  exact ⟨_, union_subset_union_right p.ambientSet (subset_iUnion (fun i =>
    (k.pluggedBand i).perforatedBand.patch) i), Or.inl v, Or.inr u,
@@ -156,8 +159,8 @@ lemma identified_subset_boundary : (k.childCell u).identifiedPart k.model ⊆
   rintro x ⟨t, q|q⟩
   · exact (disjoint_left.mp (k.clears_model u) t q).elim
   obtain ⟨i, v⟩ := mem_iUnion.mp q
-  rcases eq_or_ne i u.1 with rfl|m; exact subset_of_eq ((k.pluggedBand u.1).openPart_eq_wall
-    u.2) ⟨t, v⟩
+  rcases eq_or_ne i u.1 with rfl | m
+  · exact subset_of_eq ((k.pluggedBand u.1).openPart_eq_wall u.2) ⟨t, v⟩
   exact (disjoint_left.mp (i.disjoint u.1 m) ((k.pluggedBand i).face_subset_band v)
     (k.band_subset u t)).elim
 lemma identified_subset_boundary' : Disjoint

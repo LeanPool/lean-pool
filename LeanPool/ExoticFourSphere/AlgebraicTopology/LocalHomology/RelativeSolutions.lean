@@ -21,6 +21,7 @@ open RelativeChains
 noncomputable section
 variable {R X : Type*} [CommRing R] [TopologicalSpace X] {K L U : Set X} {x : X} {n : ℕ}
 
+/-- Classes of local primitives modulo boundaries in the relative chain module. -/
 def PrimitiveClass (z : Chains R X n) (K : Set X) :=
     {l : Chains R X (n + 1) ⧸ boundaries R K (n + 1) // ∃ c, IsPrimitive K z c ∧
       (boundaries R K _).mkQ c = l}
@@ -29,6 +30,7 @@ variable (z : Chains R X n)
 -- view only the fibre as discrete
 instance (K) : TopologicalSpace (PrimitiveClass z K) := ⊥
 instance (K) : DiscreteTopology (PrimitiveClass z K) := ⟨rfl⟩
+/-- Take the class of a chain that is a primitive on the specified set. -/
 def ofPrimitive (K) (y : Chains R X (n + 1)) (h : IsPrimitive K z y) : PrimitiveClass z K :=
     ⟨(boundaries R K _).mkQ y, y, h, rfl⟩
 lemma exists_representative (c : PrimitiveClass z K) :
@@ -37,6 +39,7 @@ lemma equal_iff (x y : Chains R X (n + 1)) (h : IsPrimitive K z x) (t : IsPrimit
     ofPrimitive z K x h = ofPrimitive z K y t ↔ x - y ∈ boundaries R K (n + 1) :=
     Subtype.ext_iff.trans (Submodule.Quotient.eq _)
 
+/-- Restrict a primitive class to a smaller set by descending the identity on chains. -/
 def restrictClass (p : L ⊆ K) (x : PrimitiveClass z K) : PrimitiveClass z L :=
      ⟨Submodule.mapQ _ (boundaries R L _) LinearMap.id (fun _ t =>
        boundaries_antitone p t) x.val, by obtain ⟨x, h, rfl⟩ := exists_representative z x; exact

@@ -22,7 +22,7 @@ variable {X : Type}
  [TopologicalSpace X] [SmoothRetract X]
 variable {U : Set X} {G : Type} [Group G] {H : (timeParameter → X) → G}
 
-variable {W V : Set X} {x y : X} {f : coordinatePlane×coordinatePlane → X} {A B
+variable {W V : Set X} {x y : X} {f : coordinatePlane × coordinatePlane → X} {A B
   : Set coordinatePlane}
 lemma IsProductPatch.joinedIn_inter (m : IsProductPatch U W)
    (a : x ∈ U ∩ W) (b : y ∈ U ∩ W) :
@@ -37,8 +37,9 @@ lemma IsProductPatch.joinedIn_inter (m : IsProductPatch U W)
          : coordinatePlane)).countablyParametrized (n := 0))
          (m := 2) localDim_coordinatePlane (by decide) n.openFiber
          ⟨⟨_, n.containsZero⟩, n.convexFiber.isPreconnected⟩)
-   have z := ((w.joinedIn _ t _ v).map (n.diffeoOn.cont.mono puncturedProduct_sub)).mono
-        (image_subset_iff.mpr n.image)
+   have z : JoinedIn (patchExterior f A B U) (f (q x)) (f (q y)) :=
+     ((w.joinedIn _ t _ v).map (n.diffeoOn.cont.mono puncturedProduct_sub)).mono
+       n.image.image_subset
    rwa[(p.rightInverse x a.2).toLeftInverseGerm.leftInverse_apply,
      (p.rightInverse _ b.2).toLeftInverseGerm.leftInverse_apply] at z
 
@@ -61,7 +62,7 @@ lemma IsProductPatch.infinite_diff (n : IsProductPatch U W) (a : W.Nonempty) :
 variable {z : coordinatePlane}
 
 lemma patchData_of_chart (a : LocalDiffeoAt f (z, 0))
-    (e:∀ᶠq in 𝓝 (z,0),f q∉U ↔ q.2 = 0)
+    (e : ∀ᶠ q in 𝓝 (z, 0), f q ∉ U ↔ q.2 = 0)
     (v : V ∈ 𝓝 (f (z, 0))) :
     ∃ A B, A ∈ 𝓝 z ∧ ProductPatch f U A B ∧ patchImage f A B ⊆ V := by
   obtain ⟨P, r, j⟩ := a.toImmersionAt.inj
@@ -79,7 +80,7 @@ lemma IsProductPatch.shrink (m : IsProductPatch U W) (u : x ∈ W) (h : x ∉ U)
   obtain ⟨⟨z, w⟩, i, rfl⟩ := u
   obtain rfl : w = 0 := (n.zeroSection_iff _ i).1 h
   obtain ⟨C, D, r, s, a⟩ := patchData_of_chart (n.diffeoOn.localDiffeoAt _ i)
-     ((show ∀ᶠq in 𝓝 (z,0),q∈A×ˢB from (n.openBase.prod n.openFiber).mem_nhds i).mono fun w
+     ((show ∀ᶠ q in 𝓝 (z,0),q∈A×ˢB from (n.openBase.prod n.openFiber).mem_nhds i).mono fun w
        j=>n.zeroSection_iff w j)
      v
   exact ⟨_, s.productPatch, ⟨_, ⟨mem_of_mem_nhds r, s.containsZero⟩, rfl⟩, a⟩

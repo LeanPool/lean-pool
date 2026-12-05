@@ -114,8 +114,8 @@ structure HolonomyBounds (K : ℝ) (θ : Solder DiskBundle E4) (d : DiskBundle �
 variable {K : ℝ} {θ : Solder DiskBundle E4} {d : DiskBundle → ℝ}
 
 theorem HolonomyBounds.power (hc : HolonomyBounds K θ d H)
-    (hK : 0 < K) (htap : NearbySliceHolonomy p r H (η/2))
-    (hs : BoundedHomotopies p r θ d (η/2/K)) :
+    (hK : 0 < K) (htap : NearbySliceHolonomy p r H (η / 2))
+    (hs : BoundedHomotopies p r θ d (η / 2 / K)) :
     CorePowerBounds p (corePair H) η := by
   obtain ⟨o, h1, h2⟩ := htap
   have sweep (a b : ℝ) (ha : |a| ≤ 1) (hb : |b| ≤ 1)
@@ -237,7 +237,6 @@ theorem Samples.nearbySliceHolonomy {p : Slope} {r η : ℝ}
     unfold U
     rw [FrameTest.θ_reframe, hr, SO4.gl_apply, map_inv]
     simp [S]
-
   obtain ⟨o, ho⟩ := hs U (hS.reframe hk.smoothOn) rfl rfl hrot
   apply NearbySliceHolonomy.of_periodic o (fun v => U.holonomy B z (yLoop v o)) ho
   obtain ⟨g, hg⟩ := DiskBundle.holonomy_collar hroot (lower_xsm (hS.configuration_univ rfl hB hz)) o
@@ -367,7 +366,6 @@ private lemma capFrame {s : CountTransfer} (hs : s.Compatible) (p : Slope) :
 theorem eventually_endpointHolonomyBounds (L : ℝ) {η : ℝ} (hη : 0 < η) :
     ∃ δ > 0, ∀ᶠ R in atTop, EndpointHolonomyBounds L η δ R := by
   obtain ⟨cost, hcost, e⟩ := bridge L hη
-
   obtain ⟨curvature, hcurvature, cheap⟩ := end_threshold
     (fun p => so_endCover p (tube_identities.so_ann p)) continuousOn_cover hcost
   obtain ⟨δ, hδ, small⟩ := Seam.exists_cap_small L hcurvature

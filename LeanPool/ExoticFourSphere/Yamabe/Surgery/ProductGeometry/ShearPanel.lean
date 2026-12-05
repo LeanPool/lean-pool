@@ -126,18 +126,25 @@ abbrev collarMap (g : Cyl → X) : Pair → Collar X := Prod.map id g
 /-- Abbreviation for `corrected d (scaledShear s)`. -/
 abbrev adjust (d s : ℝ) : Pair → Cyl := corrected d (scaledShear s)
 
+/-- The complex coframe on the cusp in the momentum and angle coordinates. -/
 def cuspE (y : Cyl) : Alternating Plane ℂ 1 :=
   complexPair ((hyperH 0 y.1)⁻¹ • Cyl.dp) (hyperH 0 y.1 • Cyl.dt)
 
+/-- The cusp connection one-form in the angle coordinate. -/
 def cuspA (y : Cyl) : Alternating Plane ℝ 1 :=
   y.1 • Cyl.dt
 
 /-- Cusp data defined by `cusp y.1`. -/
 def cuspData (y : Cyl) : SurfaceCalibration Plane := cusp y.1
 
+/--
+Abbreviation for
+`SignedCalibration.pullField (collarMap g) (patch w a data s (scaledShear s)) z`.
+-/
 abbrev overlap (z : Pair) : SignedCalibration Four :=
   SignedCalibration.pullField (collarMap g) (patch w a data s (scaledShear s)) z
 
+/-- The paired normal and cusp calibrations pulled back to the overlap. -/
 abbrev pairOverlap (z : Pair) : SignedCalibration Four :=
   SurfaceCalibration.pair
     (SurfaceCalibration.pullField (collarMap g) (normal a s (scaledShear s)) z)

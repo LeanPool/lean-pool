@@ -35,6 +35,7 @@ namespace PrimitiveGerms
 variable {U V K : Set X}
 def ofClass (K) (x : X) (h : x ∈ K) (c : PrimitiveClass z K) : PrimitiveGerms z :=
     ⟨x, PrimitiveClass.toLocalHomology z h c⟩
+/-- Local section defined by `ofClass z K x (interior_subset x.prop) c`. -/
 def localSection {K} (c : PrimitiveClass z K) (x : interior K) : PrimitiveGerms z :=
     ofClass z K x (interior_subset x.prop) c
 instance : TopologicalSpace (PrimitiveGerms z) where

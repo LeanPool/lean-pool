@@ -215,6 +215,10 @@ lemma leak {w : E4} {r ε M : ℝ}
 
 end SmallEnergy
 
+/--
+Leakage defined by
+`2 * (2 * Real.exp (-R)) + Real.exp (-R / 2) ^ 4 * volume.real unit * (2 * L^2)`.
+-/
 def leakage (L R : ℝ) :=
   2 * (2 * Real.exp (-R)) + Real.exp (-R / 2) ^ 4 * volume.real unit * (2 * L^2)
 

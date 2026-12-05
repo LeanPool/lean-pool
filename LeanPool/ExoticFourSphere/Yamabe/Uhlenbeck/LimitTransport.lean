@@ -172,6 +172,7 @@ public abbrev lim (d : EquationSolution X W) (ρ : SpinGaugeGroup →G (W ≃L[�
 private abbrev density (d : EquationSolution X W) (x : X) : ℝ := ‖d.q.Fminus d.B d.z.A x‖ ^ 2
 private abbrev g (d : EquationSolution X W) : Riemannian X := d.q.metric
 
+/-- Abbreviation for `energy d.q.toEquation d.B d.z`. -/
 public abbrev en [MeasurableSpace X] (d : EquationSolution X W) : Set X → ℝ :=
   energy d.q.toEquation d.B d.z
 

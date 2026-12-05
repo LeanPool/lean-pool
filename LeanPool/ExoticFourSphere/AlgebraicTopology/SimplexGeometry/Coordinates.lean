@@ -74,6 +74,7 @@ instance : Subsingleton (simplexSet (Fin 1)) where
     have h := x.prop.2.trans y.prop.2.symm
     simpa [Fin.eq_zero i] using h
 
+/-- The unit barycentric coordinate at the selected vertex. -/
 abbrev vertex [DecidableEq I] (i : I) : simplexSet I :=
   ⟨Pi.single i 1, by
     constructor
@@ -83,11 +84,13 @@ abbrev vertex [DecidableEq I] (i : I) : simplexSet I :=
 
 @[simp] lemma vertex_coe [DecidableEq I] (i : I) : ⇑(vertex i) = Pi.single i 1 := rfl
 
+/-- The point with equal barycentric coordinates at every vertex. -/
 def barycenter [Nonempty I] : simplexSet I :=
   ⟨fun _ => (Fintype.card I : ℝ)⁻¹, by simp [simplexSet]⟩
 
 instance [Nonempty I] : Nonempty (simplexSet I) := ⟨barycenter⟩
 
+/-- Push simplex coordinates forward by summing over fibers of a vertex map. -/
 def map (f : I → J) (x : simplexSet I) : simplexSet J :=
   ⟨FunOnFinite.linearMap ℝ ℝ f x, by
     classical

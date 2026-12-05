@@ -77,7 +77,7 @@ def RealizableColumns (D : I → M → twoSphere) (s : Trace M Y) (A : integerCo
   ∃ p, RealizesAttachingSpheres s p ∧ intersectionMatrix D p = A
 
 lemma ClosedUnderSlides.closedUnderColumnOperations
-  [Fintype I] [Fintype J] [DecidableEq I] [Nonempty M]
+  [Finite I] [Fintype J] [DecidableEq I] [Nonempty M]
   (a : RealizesAttachingSpheres t l) (u : RealizesAttachingSpheres s p)
   (f : SphereExtensionProperty M 1)
   (c : TraceExtensionProperty 3 (t.reverse •• s))
@@ -98,7 +98,6 @@ lemma ClosedUnderSlides.closedUnderColumnOperations
    by_cases w : k = j
    · simp only [w, update_self, map_neg]; rfl
    rw [update_of_ne w, update_of_ne w]; rfl
-
  · rintro _ ⟨q, d, rfl⟩ j k v
    obtain ⟨r, h, e⟩ := step d j k v
    refine ⟨_, h,?_⟩

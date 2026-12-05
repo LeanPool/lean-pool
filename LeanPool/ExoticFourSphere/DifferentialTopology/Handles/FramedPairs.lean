@@ -25,6 +25,7 @@ variable {M X Y : Type}
  [TopologicalSpace M] [SmoothRetract M] [CompactSpace M]
  [TopologicalSpace X] [SmoothRetract X] [CompactSpace X]
  [TopologicalSpace Y] [SmoothRetract Y] [CompactSpace Y]
+/-- Abbreviation for `AttachingMaps (constantIndex I p) (constantIndex I q)`. -/
 abbrev UniformAttachingMaps (I : Type) (p q : ℕ) :=
     AttachingMaps (constantIndex I p) (constantIndex I q)
 
@@ -42,7 +43,8 @@ def AlignedAttachingMaps (f : UniformAttachingMaps I (q + 1) p M)
 The condition
 `∀ z, z ∈ closedExterior f → k.symm z ∈ closedExterior g → e (u z) = v (k.symm z)`.
 -/
-def MatchesOnOverlap (f : UniformAttachingMaps I (q+1) p M) (g : UniformAttachingMaps I (p+1) q M)
+def MatchesOnOverlap (f : UniformAttachingMaps I (q + 1) p M)
+    (g : UniformAttachingMaps I (p + 1) q M)
     (u : M → X) (v : M → Y) (k : M ≃ₜ M) (e : X ≃ₜ Y) :=
   ∀ z, z ∈ closedExterior f → k.symm z ∈ closedExterior g → e (u z) = v (k.symm z)
 
@@ -76,7 +78,8 @@ lemma AlignedAttachingMaps.trace
       rintro c _ _ _ ⟨i, rfl⟩ ⟨j, rfl⟩; exact c _ i j⟩
   simpa only [w] using MatchesModel.trace h h₁ h₂ a.isSurgeryTrace c
 
-def FramedNormalForm (f : UniformAttachingMaps I (q+1) p M) (g : UniformAttachingMaps I (p+1) q M)
+def FramedNormalForm (f : UniformAttachingMaps I (q + 1) p M)
+    (g : UniformAttachingMaps I (p + 1) q M)
     (s : ℝ) :=
   ∀ (i j : I) (x : unitEuclideanSphere (p + 1)) (y : unitEuclideanSphere (q + 1)) z w,
     ‖z‖ ≤ s → ‖w‖ ≤ s →

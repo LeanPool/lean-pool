@@ -29,15 +29,16 @@ variable {I : Type}
 /-- Abbreviation for `Σ _ : I, D`. -/
 abbrev indexedCopies (I D : Type) := Σ _ : I, D
 
-open Classical
 
 /-- The select components given by `if x.1 ∈ s then f x.1 x.2 else f x.1 a`. -/
-def selectComponents (f : I → D → X) (a : D) (s : Finset I) (x : indexedCopies I D) :=
- if x.1 ∈ s then f x.1 x.2 else f x.1 a
+def selectComponents (f : I → D → X) (a : D) (s : Finset I) (x : indexedCopies I D) : X := by
+  classical
+  exact if x.1 ∈ s then f x.1 x.2 else f x.1 a
 
 /-- The select component given by `if x.1 = i then x.2 else a`. -/
-def selectComponent (a : D) (i : I) (x : indexedCopies I D) :=
- if x.1 = i then x.2 else a
+def selectComponent (a : D) (i : I) (x : indexedCopies I D) : D := by
+  classical
+  exact if x.1 = i then x.2 else a
 
 lemma isOpen_sigma_index (s : Set I) :
  IsOpen {x : indexedCopies I D | x.1 ∈ s} :=
@@ -48,6 +49,7 @@ variable {f : I → D → X}
 
 lemma selectComponents_cont (c : ∀ i, Continuous (f i)) (a : D) (s) : Continuous
     (selectComponents f a s) := by
+ classical
  rw [continuous_sigma_iff]
  intro i
  by_cases w : i ∈ s
@@ -55,12 +57,14 @@ lemma selectComponents_cont (c : ∀ i, Continuous (f i)) (a : D) (s) : Continuo
  simp [selectComponents, w, continuous_const]
 
 lemma selectComponent_cont (a : D) (i : I) : Continuous (selectComponent a i) := by
+ classical
  rw [continuous_sigma_iff]
  intro k
  by_cases w : k = i <;> simp [selectComponent, w, continuous_id', continuous_const]
 
 lemma selectComponents_empty [Nonempty X] (a : D) (d : SphereExtensionProperty X 1) :
     inducedMapH₂ (selectComponents f a ∅) = 0 := by
+ classical
  obtain ⟨x⟩ := ‹Nonempty X›
  let p i := (d.joined (f i a) x).somePath
  let g (y : timeParameter × indexedCopies I D) := p y.2.1 y.1
@@ -83,6 +87,7 @@ lemma inducedMap_selectComponents [Nonempty X] (a : D) (d : SphereExtensionPrope
     (y : reducedH₂ (indexedCopies I D)) :
  inducedMapH₂ (selectComponents f a s) y = ∑ i ∈ s, inducedMapH₂ (f i) (inducedMapH₂
    (selectComponent a i) y) := by
+ classical
  induction s using Finset.induction with
  | empty => simp [selectComponents_empty a d]
  | @insert i s n e =>
@@ -107,6 +112,7 @@ lemma inducedMap_sigma_eq_sum [Nonempty X] [Fintype I] (d : SphereExtensionPrope
      (y : reducedH₂ (indexedCopies I D)) :
  inducedMapH₂ p y = ∑ i, inducedMapH₂ (fun z => p ⟨i, z⟩) (inducedMapH₂ (selectComponent a i) y)
    := by
+ classical
  convert! inducedMap_selectComponents a d (continuous_sigma_iff.mp c) Finset.univ y using 3
  exact funext fun z => by simp [selectComponents]
 

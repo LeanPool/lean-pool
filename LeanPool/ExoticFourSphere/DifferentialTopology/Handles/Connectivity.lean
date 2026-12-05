@@ -51,7 +51,7 @@ omit [CompactSpace Y] [CompactSpace X] in
 lemma FramedSurgery.keep_paths (a : FramedSurgery f g c)
     (e : HasDimension X n)
     (v : IsConnected (univ : Set X))
-    (small : 1+(k - 1) < n) :
+    (small : 1 + (k - 1) < n) :
     IsPathConnected (openExterior g) := by
   rw [← a.exteriorImage]
   apply IsPathConnected.image' _ a.diffeoOn.cont
@@ -63,7 +63,7 @@ lemma FramedSurgery.connected
     (a : FramedSurgery f g c)
     (e : HasDimension X n)
     (d : HasDimension Y n) (v : IsConnected (univ : Set X))
-    (small : 1+(k - 1) < n) (small' : h - 1 < n) :
+    (small : 1 + (k - 1) < n) (small' : h - 1 < n) :
     IsConnected (univ : Set Y) := by
   have b := a.targetAdmissible.parametrizedDimension.dense d small'
   rw [← b.closure_eq]

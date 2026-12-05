@@ -179,7 +179,7 @@ lemma RelativePushOff.sphereToDisk_pushOff (v : n < m) : RelativePushOff n
 
 omit [CompactSpace Z] [T2Space Z] [CompactSpace W] [T2Space W] in
 lemma RelativePushOff.prod {k : W → Z} (a : RelativePushOff n k)
-    (X : Type) [TopologicalSpace X] [CompactSpace X] [T2Space X] :
+    (X : Type) [TopologicalSpace X] :
     RelativePushOff n (Prod.map k (id : X → _)) := by
   intro Y _ _ _ _ c f q
   obtain ⟨u, d, h⟩ := a c q.fst

@@ -31,9 +31,9 @@ variable {x y : X} {f : X → ℝ} {s : ℝ}
 lemma criticalPoint_of_min (a : ∀ y, f x ≤ f y) : CriticalPoint f x := by
  have : Nonempty X := ⟨x⟩
  apply IsLocalMin.fderiv_eq_zero (f := ambientMap f) (a := embed x)
-
- exact Eventually.of_forall fun u => by rw [ambientMap_embed, ambientMap_eq_comp]; exact a
-   (retract u)
+ exact Eventually.of_forall fun u => by
+   rw [ambientMap_embed, ambientMap_eq_comp]
+   exact a (retract u)
 
 lemma MorsePresentation.bottom (a : MorsePresentation f) (m : ∀ y, f x ≤ f y) (l : f y ≤ f x) :
     y = x :=
@@ -55,8 +55,8 @@ lemma HasMorseChart.neg (h : HasMorseChart f x) : HasMorseChart (-f) x := by
  obtain ⟨p, q, g, b, e, j⟩ := h
  let u := ContinuousLinearEquiv.prodComm ℝ (euclidean q) (euclidean p)
  refine ⟨q, p, g ∘ u, (LocalDiffeoAt.lin u _).join (by simpa), by simpa,?_⟩
- filter_upwards [j.comp_tendsto (show Tendsto u (𝓝 0) (𝓝 0) by simpa using u.continuous.tendsto
-   0)] with z k
+ have ht : Tendsto u (𝓝 0) (𝓝 0) := by simpa using u.continuous.tendsto 0
+ filter_upwards [j.comp_tendsto ht] with z k
  change - f (g (u z)) = - f x + _
  simp [comp_apply, u] at k ⊢; linarith
 
@@ -119,7 +119,6 @@ lemma local_form_at_minimum {n : ℕ} (h : localDim x = n) (a : MorsePresentatio
  have u := b.same
  rw [localDim_split, localDim_eq_finrank, localDim_eq_finrank, finrank_zero_iff.mpr
    (inferInstance : Subsingleton (euclidean p)), euclidean_rank, d, h, zero_add] at u
-
  rw [←u]
  let j : euclidean q → euclidean p × euclidean q := fun z => (0, z)
  have c : InverseGerms j Prod.snd 0 :=

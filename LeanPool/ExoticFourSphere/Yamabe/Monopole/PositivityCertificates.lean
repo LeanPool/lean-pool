@@ -342,6 +342,7 @@ theorem sign_certified (i : Fin 2) : Pure (sgn i) (sign i) := by
 
 end Pure
 
+/-- The explicit coefficient vector of the singular reference spinor with the selected sign. -/
 @[expose] public def singular (c : Fin 2) : CoefficientSpace
   | .inl (a, b, e) =>
       if a = 0 ∧ b = 0 ∧ e = 1 then Real.sqrt (1 - Real.sqrt 2/2)
@@ -351,6 +352,7 @@ end Pure
       if d = c then (if a = 0 ∧ s = 0 then Real.sqrt ((Real.sqrt 2 - 1)/2) else 0)
       else (if a = 1 ∧ s = 1 then Real.sqrt ((Real.sqrt 2 - 1)/2) else 0)
 
+/-- The reference coefficient vector assigned to a regular or singular center. -/
 @[expose] public def Center.v : Center → CoefficientSpace
   | .reg => referenceVector
   | .plus => singular 0
@@ -736,6 +738,10 @@ theorem norm_terms (s : Center) (ξ : CoefficientSpace) (w : W) :
   simp [(jsign_prop w).1]
   ring
 
+/--
+Combine the real pairing and the complex pairing with the stabilizer action in a Euclidean
+norm.
+-/
 @[expose] public def stabNorm (s : Center) (ξ : CoefficientSpace) : ℝ :=
   Real.sqrt ((pairing ξ (diagSpin (stab s) ξ)).re^2 +
     (omega ξ (diagSpin (stab s) ξ)).normSq)

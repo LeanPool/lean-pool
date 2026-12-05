@@ -36,35 +36,51 @@ abbrev chartImage : Set X := range s.f
 /-- Abbreviation for `puncturedSet s.center`. -/
 abbrev puncture : Set X := puncturedSet s.center
 omit [T2Space X] in
-lemma puncture_union_image : s.puncture ∪ s.chartImage = univ :=
-    eq_univ_of_forall fun x => by by_cases v : x = s.f 0; subst x; exact Or.inr (mem_range_self
-      _); exact Or.inl v
+lemma puncture_union_image : s.puncture ∪ s.chartImage = univ := by
+  apply eq_univ_of_forall
+  intro x
+  by_cases v : x = s.f 0
+  · subst x
+    exact Or.inr (mem_range_self _)
+  · exact Or.inl v
+
 omit [T2Space X] in
 lemma image_puncture : s.f '' (puncturedSet (0 : fourSpace)) = s.puncture ∩ s.chartImage := by
- ext x; constructor; rintro ⟨x, v, rfl⟩; exact ⟨fun e => v (s.openEmbedding.injective e),
-   mem_range_self x⟩; rintro ⟨t, x, rfl⟩; exact ⟨x, fun v => t (congrArg _ v), rfl⟩
+  ext x
+  constructor
+  · rintro ⟨x, v, rfl⟩
+    exact ⟨fun e => v (s.openEmbedding.injective e), mem_range_self x⟩
+  · rintro ⟨t, x, rfl⟩
+    exact ⟨x, fun v => t (congrArg _ v), rfl⟩
+
 variable (h : HasEuclideanAtlas X (3 + 1))
 variable [CompactSpace X] [SimplyConnectedSpace X] [LocallyPathConnectedSpace X]
 include h
 omit h [CompactSpace X] in
 lemma simplyConnected_puncture : SimplyConnectedSpace (↥ s.puncture) := by
- let : ContractibleSpace (↥ s.chartImage) :=
-   s.openEmbedding.isEmbedding.toHomeomorph.symm.contractibleSpace; have
-   : SimplyConnectedSpace (↥(s.puncture ∩ s.chartImage)) := by rw [← s.image_puncture]; exact
-   (s.openEmbedding.isEmbedding.homeomorphImage (puncturedSet (0
-   : fourSpace))).toHomotopyEquiv.simplyConnectedSpace_iff.mp puncturedSpace.simplyConnected
- exact simplyConnected_of_union isOpen_compl_singleton s.openEmbedding.isOpen_range
-   s.puncture_union_image
+  let : ContractibleSpace (↥s.chartImage) :=
+    s.openEmbedding.isEmbedding.toHomeomorph.symm.contractibleSpace
+  let : SimplyConnectedSpace (↥(s.puncture ∩ s.chartImage)) := by
+    rw [← s.image_puncture]
+    exact (s.openEmbedding.isEmbedding.homeomorphImage
+      (puncturedSet (0 : fourSpace))).toHomotopyEquiv.simplyConnectedSpace_iff.mp
+        puncturedSpace.simplyConnected
+  exact simplyConnected_of_union isOpen_compl_singleton s.openEmbedding.isOpen_range
+    s.puncture_union_image
+
 -- use H3 criterion to get acyclic of puncture.For positive n≠4 all local refine.
 variable (t : ∀ i, i + 1 ≠ 4 → Subsingleton (Homology ℤ X (i + 1)))
 include t
 lemma bijective_local_map (n : ℕ) : Bijective
     ((subcomplexOf ℤ s.puncture).quotientMap.homologyMap (n + 1)) := by
- by_cases h₄ : n = 3; subst n; exact Orientation.bijective_toStalk ℤ h s.center
- have : Subsingleton ((singularComplex ℤ X).H (n + 1)) := t n (by omega); have
-   : Subsingleton ((subcomplexOf ℤ s.puncture).quotientComplex.H (n + 1)) :=
-   HomologyAt.vanishes_elsewhere ℤ h s.center _ (by omega); exact ⟨fun x y _ =>
-   Subsingleton.elim .., fun x => ⟨0, Subsingleton.elim ..⟩⟩
+  by_cases h₄ : n = 3
+  · subst n
+    exact Orientation.bijective_toStalk ℤ h s.center
+  · let : Subsingleton ((singularComplex ℤ X).H (n + 1)) := t n (by omega)
+    let : Subsingleton ((subcomplexOf ℤ s.puncture).quotientComplex.H (n + 1)) :=
+      HomologyAt.vanishes_elsewhere ℤ h s.center _ (by omega)
+    exact ⟨fun _ _ _ => Subsingleton.elim .., fun _ => ⟨0, Subsingleton.elim ..⟩⟩
+
 lemma acyclic_puncture (n : ℕ) : Subsingleton (Homology ℤ (↥ s.puncture) (n + 1)) := by
  let U : Set X := s.puncture; let A := subcomplexOf ℤ U; let v :=
    bijective_local_map s h t n; let p := bijective_local_map s h t (n + 1); have e
@@ -88,9 +104,10 @@ include t in
 /-- any compact inclusion null in the punctured space. -/
 lemma maps_to_puncture_nullHomotopic {Z : Type} [TopologicalSpace Z] [T2Space Z]
     [CompactSpace Z] [SecondCountableTopology Z] (x : s.puncture) (f : C(Z, s.puncture)) : Nonempty
-    (f.Homotopy (.const _ x)) := by have := simplyConnected_puncture s; exact
-      LocallyEuclidean.nullHomotopic_of_acyclic (locallyEuclidean_open h isOpen_compl_singleton)
-      x (acyclic_puncture s h t) f
+    (f.Homotopy (.const _ x)) := by
+  let : SimplyConnectedSpace (↥s.puncture) := simplyConnected_puncture s
+  exact LocallyEuclidean.nullHomotopic_of_acyclic (locallyEuclidean_open h isOpen_compl_singleton)
+    x (acyclic_puncture s h t) f
 omit [T2Space X] [CompactSpace X] [LocallyPathConnectedSpace X] in
 lemma exists_chart : Nonempty (BallChart X) := by
  let x := Classical.arbitrary X; obtain ⟨f, t⟩ := h x; let g :=

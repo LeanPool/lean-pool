@@ -54,6 +54,7 @@ lemma lift_comp (f : Fin n → Fin m) (g : Fin m → Fin l) : (lift g).comp (lif
 /-- Abbreviation for `lift i.succAbove`. -/
 abbrev faceInclusion (i : Fin (n + 1)) := lift i.succAbove
 
+/-- The face system of singular simplices with the usual face maps. -/
 @[implicit_reducible] def singular (X : Type v) [TopologicalSpace X] : FaceSystem.{v} where
   C := Simplex X
   face i x := x.comp (faceInclusion i)
@@ -91,6 +92,7 @@ lemma ext_on_simplices {f g : ChainGroup k X n →ₗ[k] R}
     (h : ∀ x : Simplex X n, f (basis x)=g (basis x)) : f = g := ext_chainMap h
 
 variable (f : C(X, Y))
+/-- Postcompose each singular simplex to obtain a map of augmented chains. -/
 def mapChains : (chain k X).Hom (chain k Y) :=
   FaceSystem.map (fun _ _ (x : Simplex X _) => ContinuousMap.comp_assoc f x _) (f := fun _ x =>
     f.comp x)
@@ -112,6 +114,7 @@ lemma map_comp (g : C(Y, Z)) : (mapChains f (k := k)).compose (mapChains g) = ma
     (mapChains g).f ((mapChains f).f _) = _; rw [map_basis, map_basis, map_basis,
     ContinuousMap.comp_assoc]
 
+/-- The ordinary singular complex built from the augmented face system. -/
 def ordinary (k : Type u) [CommRing k] (X : Type v) [TopologicalSpace X] :
     AugmentedComplex.{u, max u v} k :=
   { M := fun n => ChainGroup k X (n + 1), d := (chain k X).d, sq := (chain k X).sq }

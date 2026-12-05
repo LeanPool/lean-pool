@@ -206,8 +206,10 @@ lemma inter_drilled (i) : p.drilledTorus ∩ (p.charts i).solidImage = (p.charts
   intro d; have h := (p.charts i).solidImage_compact.isClosed.frontier_subset d
   refine ⟨⟨interior_subset (p.inside _ h), fun k =>?_⟩, h⟩
   obtain ⟨j, u⟩ := mem_iUnion.mp k
-  by_cases s : i = j; subst j; exact d.2 u
-  exact disjoint_left.mp (p.disjoint s) h (interior_subset u)
+  by_cases s : i = j
+  · subst j
+    exact d.2 u
+  · exact disjoint_left.mp (p.disjoint s) h (interior_subset u)
 omit [Finite ι] in
 lemma boundary_subset_drilled (i) : (p.charts i).boundaryImage ⊆ p.drilledTorus :=
     (subset_of_eq (p.inter_drilled i).symm).trans inter_subset_left

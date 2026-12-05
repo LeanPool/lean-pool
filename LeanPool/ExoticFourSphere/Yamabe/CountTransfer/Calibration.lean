@@ -103,7 +103,7 @@ private theorem canonical_fits (ho : s.Compatible) (p : Slope) :
   refine ⟨(s.rotationGluing p).push SpinGaugeGroup.split, ⟨(ho.rotation_gluing p).push
     SpinGaugeGroup.split, ?_⟩,
     rfl, rfl, rfl, rfl⟩
-  show (s.rotationGluing p).push (SpinGaugeGroup.rot ∘ SpinGaugeGroup.split) = _
+  change (s.rotationGluing p).push (SpinGaugeGroup.rot ∘ SpinGaugeGroup.split) = _
   rw [show SpinGaugeGroup.rot ∘ SpinGaugeGroup.split = id from funext SpinGaugeGroup.rot_split]
   rfl
 

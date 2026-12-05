@@ -49,11 +49,13 @@ abbrev constrainedRepresentation : SmoothRepresentation (i.Group w) (i.EquationS
 end InteriorProblem
 variable {p' : BoundaryAction}
 
+/-- The product of the boundary data and their group actions. -/
 abbrev BoundaryAction.prod (p p' : BoundaryAction) : BoundaryAction where
   GaugeGroup := p.GaugeGroup × p'.GaugeGroup
   TraceSpace := p.TraceSpace × p'.TraceSpace
   action := p.action.external p'.action
 
+/-- Take the product of two interior problems and their boundary data. -/
 abbrev InteriorProblem.prod (i : InteriorProblem p) (j : InteriorProblem p') : InteriorProblem
     (p.prod p') where
   GaugeGroup := i.GaugeGroup × j.GaugeGroup
@@ -110,6 +112,7 @@ def IncomingSpace.Admissible (m : IncomingSpace p) {D : Type} [NormedAddCommGrou
 namespace InteriorProblem
 variable (i : InteriorProblem p)
 
+/-- The boundary equation with the given row has a Fredholm linearization. -/
 abbrev Fredholm (r : BoundaryTarget w) (row : p.TraceSpace → r.Target) :=
   ∃ n, Yamabe.Degree.FredholmEquation (i.constrainedAction w) (i.constrainedRepresentation r)
     (i.equationWithTrace row) n
@@ -128,6 +131,7 @@ abbrev deg? (r : BoundaryTarget w) (row : p.TraceSpace → r.Target) (K : Set i.
   Yamabe.Degree.absDegree? (i.constrainedAction w) (i.constrainedRepresentation r)
     (i.equationWithTrace row) K
 
+/-- The boundary group element preserves the relevant orientation. -/
 abbrev Positive (r : BoundaryTarget w) (row : p.TraceSpace → r.Target) (g : i.Group w) :=
   Yamabe.Degree.PreservesOrientation (i.constrainedAction w) (i.constrainedRepresentation r)
     (i.equationWithTrace row) g

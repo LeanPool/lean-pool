@@ -42,6 +42,7 @@ namespace CharacterProduct
 
 namespace Line
 
+/-- Multiply two character lines, using the product of their characters. -/
 def times (v w : Line a) : Line a where
   χ := v.χ * w.χ
   r x := v.r x * w.r x
@@ -51,6 +52,7 @@ def times (v w : Line a) : Line a where
     rw [v.act, w.act, Circle.coe_mul]
     ac_rfl
 
+/-- Transfer a character line through an intertwining real linear equivalence. -/
 def map (z m : Line a) (e : ℂ ≃L[ℝ] ℂ)
     (he : ∀ g y, e (↑(m.χ g) * y) = ↑(z.χ g) * e y) : Line a where
   χ := z.χ
@@ -129,6 +131,7 @@ namespace DegreeProblem
 variable (F : DegreeProblem a Y)
 variable {z : Line (a.pull inc)}
 
+/-- Lift the degree problem along the inclusion using the Euler conditions. -/
 def up (hz : EulerConditions inc z) : DegreeProblem (a.pull inc) Y where
   representation := F.representation.pull inc
   equation := F.equation
@@ -234,6 +237,7 @@ def problem (k : Fin (n + 1)) := (F.up h.initial_eulerConditions).close (d k) z
 /-- The `D` construction is `(h.problem k).absoluteDegree?`. -/
 def D (k : Fin (n + 1)) := (h.problem k).absoluteDegree?
 
+/-- The absolute degree of the problem closed at the two consecutive boundary data. -/
 def B (j : Fin n) := ((F.up h.initial_eulerConditions).close (d j.castSucc) (d j.succ
   j)).absoluteDegree?
 

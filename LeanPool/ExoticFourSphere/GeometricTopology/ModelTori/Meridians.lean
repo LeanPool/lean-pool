@@ -200,11 +200,13 @@ Second tube boundary defined by
 -/
 def secondTubeBoundary (U) := secondTube U \ ((leftEdge\leftVertices) ×ⁿ U ×ⁿ (topEdge\topVertices))
 
+/-- The filling region attached at the first meridian. -/
 def firstFilling :=
   ((leftEdge ×ⁿ squareBoundary ×ⁿ squareBoundary \ (leftEdge ×ⁿ squareBoundary ×ⁿ
     (topEdge\topVertices))) \ (leftEdge ×ⁿ (leftEdge\leftVertices) ×ⁿ (bottomEdge\bottomVertices))
   ) ∪ leftEdge ×ⁿ square ×ⁿ topVertices
 
+/-- The filling region attached at the second meridian. -/
 def secondFilling :=
   ((squareBoundary ×ⁿ leftEdge ×ⁿ squareBoundary \ (squareBoundary ×ⁿ leftEdge ×ⁿ
     (bottomEdge\bottomVertices))) \ ((leftEdge\leftVertices) ×ⁿ leftEdge ×ⁿ
@@ -265,6 +267,7 @@ lemma mem_secondFilling (u v t : Plane) :
    mem_union, Set.mem_sdiff]
  tauto
 
+/-- The union of the three open tube interiors in the encoded model. -/
 def Holes : EncodedSet planeTriple :=
     outerTube \ outerTubeBoundary ∪ (firstTube squareBoundary \ firstTubeBoundary
       squareBoundary) ∪ (secondTube squareBoundary \ secondTubeBoundary squareBoundary)
@@ -331,6 +334,7 @@ lemma outside_eq :
 /-- Family of meridian fillings. -/
 def squareCylinder : EncodedSet ProductThreeSpace := square ×ⁿ unitSegment
 
+/-- An embedding of the meridian model subject to the stated boundary identifications. -/
 structure MeridianEmbedding (z : planePair → planeTriple) where
   /-- Map of `MeridianEmbedding`, of type `ProductThreeSpace → planeTriple`. -/
   map : ProductThreeSpace → planeTriple

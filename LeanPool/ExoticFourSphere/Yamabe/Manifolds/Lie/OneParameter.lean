@@ -50,6 +50,7 @@ instance : SmoothGroup (Multiplicative E) where
     change Smooth ⊤ (fun x : E => -x)
     exact smooth_iff.mpr contDiff_id.neg
 
+/-- Regard a continuous linear map as a smooth homomorphism of additive Lie groups. -/
 def SmoothGroupHom.ofCLM (f : E →L[ℝ] F) : Multiplicative E →G Multiplicative F where
   toFun x := ofAdd (f x.toAdd)
   map_one' := congrArg ofAdd (map_zero f)
@@ -95,6 +96,10 @@ namespace Lie
 
 variable (G : Type*) [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
 
+/--
+The smooth one-parameter subgroup obtained by exponentiating multiples of a Lie algebra
+element.
+-/
 def oneParameterGroup (x : Lie G) : Multiplicative ℝ →G G where
   toFun t := exp G (t.toAdd • x)
   map_one' := by simp
@@ -112,6 +117,7 @@ lemma dLie_oneParameterGroup (x : Lie G) :
 
 variable [IsMulCommutative G]
 
+/-- The exponential homomorphism from the additive Lie algebra of a commutative Lie group. -/
 def expHom : Multiplicative (Lie G) →G G where
   toFun x := exp G x.toAdd
   map_one' := exp_zero G

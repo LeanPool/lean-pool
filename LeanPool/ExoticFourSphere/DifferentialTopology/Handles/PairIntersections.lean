@@ -93,7 +93,6 @@ lemma AlgebraicallyDual.pair_opposite_signs (a : AlgebraicallyDual l p D) (i j :
                ↥(positivePreimages (D i ∘ coreSphere p j) K)) := by
  classical
  obtain ⟨K, h⟩ := a.regular_preimages_of_duality i j
-
  refine ⟨_, h, ⟨Fintype.equivOfCardEq ?_⟩⟩
  rw [Fintype.card_sum, Fintype.card_coe, Fintype.card_coe]
  have t := congr_fun (a.basisMatrix j) i
@@ -188,7 +187,6 @@ lemma exists_signed_enumeration
       ⟨Subtype.val_injective.comp E.injective, Subtype.val_injective.comp N.injective,?_⟩
    intro i j m
    exact (r j).2 ((congr_arg _ m.symm).trans (l i).2)
-
  · rw [Q.surjective.range_comp]
    ext z
    constructor
@@ -227,7 +225,6 @@ lemma AlgebraicallyDual.exists_intersectionPairing
        (d.trans (v ⟨i', j, r⟩).symm))
    obtain rfl := m i j ((a.rightAdmissible.core_embeddingOn j).injOn trivial trivial d)
    rfl
-
  let Y := (fun w : allIntersections U => y w.1 w.2.1 w.2.2) ∘ intersectionEquiv U
  let g : intersectionPairs U → I := fun w => w.2.1
  have eq : (fun w => coreSphere p (sphereIndex g w) (Y w)) = z ∘ intersectionEquiv U :=

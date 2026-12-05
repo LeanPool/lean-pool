@@ -111,8 +111,9 @@ structure Covers (g : L → Source P) (S : Finset (IteratedProbe P)) : Prop wher
   closed : ∀ s ∈ S, s.tail ∈ S
 
 omit [Model X (Rn 4)] in
-theorem exists_covers [Fintype L] (g : L → Source P) : ∃ S, Covers g S := by
+theorem exists_covers [Finite L] (g : L → Source P) : ∃ S, Covers g S := by
   classical
+  let : Fintype L := Fintype.ofFinite L
   refine ⟨Finset.univ.biUnion (fun l => (g l).seeds.biUnion IteratedProbe.dependencies), ?_, ?_⟩
   · intro l s hs
     exact Finset.mem_biUnion.mpr ⟨l, Finset.mem_univ _, Finset.mem_biUnion.mpr ⟨s, hs, s.mem_deps⟩⟩
@@ -465,7 +466,6 @@ public theorem compact_aux {I L : Type} [Fintype L] {l : Ultrafilter I}
       B₀.SmoothConfig ⊤ z₀ ∧ perturb g (q t₀) w₀ B₀ z₀ = 0 ∧
       ChargeDrop l o B z B₀ z₀ := by
   obtain ⟨S, hcover⟩ := exists_covers g
-
   -- Pack the augmented family over the cloud.
   let tc : FilterLimit l.toFilter → ℝ := FilterLimit.extend t t₀
   let wc : FilterLimit l.toFilter → L → ℝ := FilterLimit.extend w w₀
@@ -478,7 +478,6 @@ public theorem compact_aux {I L : Type} [Fintype L] {l : Ultrafilter I}
       (smooth_from_param (FilterLimit.continuous_extend.mpr hw))
   have hQor (p : FilterLimit l.toFilter) : (Q.slice p).solderForm.orient = o := hor (tc p)
   have hqt (a : ℝ) : (q a).RegularBackground P := hq.apply a h.regular_bundle
-
   -- Every input solution lifts, and we have the uniform bounds.
   let y (i : I) := values S (q (t i)) (B i) (z i)
   have hsol (i : I) : (Q.slice (.at i)).Solves (B i) (manyRep S) (z i) (y i) univ := by
@@ -489,7 +488,6 @@ public theorem compact_aux {I L : Type} [Fintype L] {l : Ultrafilter I}
   have hbd (i : I) (x : X) : ‖(z i).v x‖ ≤ max C D ∧ ‖y i x‖ ≤ max C D :=
     ⟨le_max_of_le_left (hC _ _ _ _ (hB i) (hrot i) (hz i) (hs i) x),
      le_max_of_le_right (hD _ _ _ (hqt _) (hB i) (hrot i) (hz i) x)⟩
-
   obtain ⟨B₀, z₀, y₀, hca, hr, hk₀, hs₀, hd⟩ :=
     solution_compact h norm_manyRep hQ hQor hrot hk hsol hbd
   have hB₀ : B₀.Regular ⊤ := fun x => hs₀.b x (mem_univ x)

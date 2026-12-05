@@ -63,7 +63,7 @@ lemma remainingPlane_iff {D} :
    not_exists.trans (forall_congr' fun _ => not_exists)
 
 lemma local_remainingPlane {D} (h : D ⊆ closedDisk 2)
-    (i : p ∈ C.sites) (u :‖x‖ ≤ 2) : p.parametrize x ∈ C.remainingPlane D ↔ x ∉ D := by
+    (i : p ∈ C.sites) (u : ‖x‖ ≤ 2) : p.parametrize x ∈ C.remainingPlane D ↔ x ∉ D := by
  rw [remainingPlane_iff]
  refine ⟨fun r => by have := r _ i; rwa [ScaledDisk.op_parametrize] at this, fun n q j a =>?_⟩
  cases C.doubleDisk_eq i j (p.parametrize_mem_doubleDisk u) (ScaledDisk.mem_image_iff.mpr (h a))
@@ -95,7 +95,7 @@ lemma open_planeChartSource : IsOpen C.planeChartSource :=
 lemma open_sphereChartSource : IsOpen C.sphereChartSource :=
     (C.isCompact_compl_planeChartSource.image continuous_stereographic).isClosed.isOpen_compl
 
-lemma mem_planeChartSource_iff (i : p ∈ C.sites) (u :‖x‖ ≤ 2) :
+lemma mem_planeChartSource_iff (i : p ∈ C.sites) (u : ‖x‖ ≤ 2) :
     p.parametrize x ∈ C.planeChartSource ↔ 1/2<‖x‖ := by
  rw [planeChartSource, C.local_remainingPlane _ i u, closedDisk_mem, not_le]
  exact closedBall_subset_closedBall (by norm_num)
@@ -105,7 +105,7 @@ def puncturedPlane := C.remainingPlane (ball 0 1)
 /-- Punctured sphere defined by `C.remainingSphere (ball 0 1)`. -/
 def puncturedSphere := C.remainingSphere (ball 0 1)
 
-lemma mem_puncturedPlane_iff_of_disk (i : p ∈ C.sites) (u :‖x‖ ≤ 2) :
+lemma mem_puncturedPlane_iff_of_disk (i : p ∈ C.sites) (u : ‖x‖ ≤ 2) :
     p.parametrize x ∈ C.puncturedPlane ↔ 1 ≤‖x‖ := by
  rw [puncturedPlane, C.local_remainingPlane _ i u, mem_ball_zero_iff, not_lt]
  exact ball_subset_closedBall.trans (closedBall_subset_closedBall one_le_two)

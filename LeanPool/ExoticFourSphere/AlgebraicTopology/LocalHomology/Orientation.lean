@@ -65,7 +65,6 @@ lemma bijective_toStalk (x : X) : Bijective (toLocalHomology R (n := n) x) := by
      v.1 (by erw [PrimitiveClass.toLocalHomology, PrimitiveClass.restrict_class_of_chain,
      PrimitiveClass.restrict_class_of_chain, PrimitiveClass.equal_iff]; exact w)
    erw [PrimitiveClass.equal_iff, sub_zero] at hw; exact (boundaries_univ R c).1 hw
-
  · apply (ChainMap.sur_H _ _).2; intro c h; obtain ⟨y, rfl⟩ := (complementComplex R
    {x}).shortExact.sur _ c; obtain ⟨c, e⟩ := v.2 (PrimitiveClass.ofPrimitive z _ y
    ((cycle_iff_relative_boundary_zero _ _).1 h)); obtain ⟨t, a, rfl⟩ :=

@@ -40,6 +40,10 @@ theorem dimension_le_four (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [h : DimensionLEFour E] :
     Module.finrank ℝ E ≤ 4 := h.dim
 
+/--
+A regular Sobolev manifold admitting a finite-dimensional local model of dimension at most
+four.
+-/
 class inductive Domain (X : Type) [outParam (TopologicalSpace X)] [outParam (Space X)] : Prop
   | intro (E : Type) [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E]
       [FiniteDimensional ℝ E] [DimensionLEFour E]

@@ -111,7 +111,7 @@ lemma isCompact_doubleDisk : IsCompact p.doubleDisk :=
   := by rw[doubleDisk, doubleDisk, compose_parametrize, image_comp]
 
 lemma center_mem_doubleDisk : p.center ∈ p.doubleDisk := ⟨0, by simp, parametrize_zero p⟩
-lemma parametrize_mem_doubleDisk {z : ℂ} (h :‖z‖ ≤ 2) : p.parametrize z ∈ p.doubleDisk :=
+lemma parametrize_mem_doubleDisk {z : ℂ} (h : ‖z‖ ≤ 2) : p.parametrize z ∈ p.doubleDisk :=
     mem_image_of_mem _ (closedDisk_mem.mpr h)
 
 /-- Open disk defined by `p.parametrize '' ball 0 1`. -/

@@ -78,7 +78,7 @@ lemma map_knot (x) (h : x ∈ g.gluedGraph.graph) : x ∈ p.identification.graph
   h.elim Or.inl (fun b => Or.inr ((g.link_r ..).1 b))
 
 -- eventually choose growth forcing this bound
-lemma refines (ε) (k : ∀ i, δ i ≤ ε) (v : ∀ i, ∀ x ∈ solid, ∀ y ∈ solid, dist x y<δ i →
+lemma refines (ε) (k : ∀ i, δ i ≤ ε) (v : ∀ i, ∀ x ∈ solid, ∀ y ∈ solid, dist x y < δ i →
     dist ((p.cells i).chart.e x) ((p.cells i).chart.e y) < ε) :
     p.Refinement g.childCells (fun (t : g.ChildIndex) => t.1.1) ε := by
   refine {
@@ -96,11 +96,14 @@ lemma refines (ε) (k : ∀ i, δ i ≤ ε) (v : ∀ i, ∀ x ∈ solid, ∀ y �
     height_bound := fun i t => (i : g.ChildIndex).1.length_bound t
     graph_subset := ?_ }
   · cases a
-  · intro x v; obtain v|⟨z, t⟩ := g.map_knot x v; exact Or.inl v
-    let k := g.pluggedBand z; exact Or.inr (mem_iUnion.mpr ⟨z.1,
-      SubdivisionCell.remainder_subset (z.subset_remainder (k.face_subset_band
-      (k.boundaryGraph.mem_source t))), k.perforatedBand.patch_subset
-      (k.boundaryGraph.mem_target t)⟩)
+  · intro x v
+    obtain v | ⟨z, t⟩ := g.map_knot x v
+    · exact Or.inl v
+    · let k := g.pluggedBand z
+      exact Or.inr (mem_iUnion.mpr ⟨z.1,
+        SubdivisionCell.remainder_subset (z.subset_remainder
+          (k.face_subset_band (k.boundaryGraph.mem_source t))),
+        k.perforatedBand.patch_subset (k.boundaryGraph.mem_target t)⟩)
   · rintro x ⟨v, q⟩; obtain ⟨i, t⟩ := mem_iUnion.mp ((show x ∈ p.ambientSet ∨
     _ from v).resolve_left q)
     -- points of mother rim already known. attachment there
@@ -127,7 +130,7 @@ end SimultaneousRefinement
 namespace SubdivisionStage
 variable {f : AttachingRegion → Prop} (H : Refinable f) (p : SubdivisionStage f)
 include H
-theorem exists_refinement (ε) (d : 0<ε) : ∃ (q : SubdivisionStage f)
+theorem exists_refinement (ε) (d : 0 < ε) : ∃ (q : SubdivisionStage f)
     (L : q.Index → p.Index), p.Refinement q L ε := by
   choose δ m v using fun i => Metric.uniformContinuousOn_iff.mp
     (solid_compact.uniformContinuousOn_of_continuous

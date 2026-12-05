@@ -40,7 +40,7 @@ lemma fit_chart
   have l : ∀ᶠ r in 𝓝 (0:ℝ), ∀ y∈K, u x + r • y∈U :=
     k.eventually_uniform_on_compact fun y _ => (continuousAt_const.add
       (continuousAt_fst.smul continuousAt_snd)).eventually
-      (o.mem_nhds (by simp; exact n rfl))
+      (o.mem_nhds (by simpa using n rfl))
   obtain ⟨r, a, y⟩ := exists_scale l
   let f : E → E := fun z => u x + r • z
   let g : E → E := fun z => r⁻¹ • (z - u x)
@@ -58,8 +58,10 @@ lemma fit_proper {n}
   obtain ⟨u, m⟩ := ne
   obtain ⟨W, h⟩ := (splitLastAxis n).exists_pole u
   let p := W.reflect
-  have q {z} (e : z ∈ K) : z ≠ p.reflect.pole := by rw [W.reflect_reflect,
-    h]; intro r; exact m (r ▸ e)
+  have q {z} (e : z ∈ K) : z ≠ p.reflect.pole := by
+    rw [W.reflect_reflect, h]
+    intro r
+    exact m (r ▸ e)
   have c : DiffeoOn p.projection K := ⟨fun _ e => p.localDiffeoAt_projection (q e),
     (show LeftInvOn p.stereographic p.projection K from fun _ e =>
       p.stereographic_projection (q e)).injOn⟩

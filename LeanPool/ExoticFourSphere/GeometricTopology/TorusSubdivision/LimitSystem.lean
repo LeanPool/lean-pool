@@ -65,17 +65,20 @@ lemma geometric_height_bound (q) (m : ∀ i, ((v.cell 1 i).I).length ≤ q) (n)
     exact le_trans ((v.refines (n + 1)).height_bound i (v.refines n).split)
       (mul_le_mul_of_nonneg_left (ih (v.parent _ i)) (by norm_num))
 
-theorem small {b : ℕ→ Prop} (p : ∀ᶠ i in atTop,b (i + 1)) : ∀ᶠ i in atTop,b i := by
+theorem small {b : ℕ → Prop} (p : ∀ᶠ i in atTop, b (i + 1)) : ∀ᶠ i in atTop, b i := by
   obtain ⟨i, h⟩ := eventually_atTop.mp p
   filter_upwards [eventually_ge_atTop (i + 1)] with j x
-  rcases j with _|j; omega; exact h _ (by omega)
-theorem eventually_reciprocal_lt (ε:ℝ) (h : 0<ε) : ∀ᶠ n : ℕ in atTop, 1 / ((n:ℝ)+1)< ε :=
+  rcases j with _ | j
+  · omega
+  · exact h _ (by omega)
+theorem eventually_reciprocal_lt (ε : ℝ) (h : 0 < ε) : ∀ᶠ n : ℕ in atTop, 1 / ((n : ℝ) + 1) < ε :=
   tendsto_one_div_add_atTop_nhds_zero_nat.eventually_lt tendsto_const_nhds h
-lemma finite_mesh (ε) (c:0<ε) : ∀ᶠ n in atTop,∀ i,HasSmallImage ε id (v.cell n i).ball := small (by
+lemma finite_mesh (ε) (c : 0 < ε) :
+    ∀ᶠ n in atTop, ∀ i, HasSmallImage ε id (v.cell n i).ball := small (by
   filter_upwards [eventually_reciprocal_lt ε c] with n p
   exact fun i x z y t => ((v.refines n).mesh i).2 x z y t |>.trans p)
 
-lemma model_mesh (ε : ℝ) (u : 0<ε) : ∀ᶠ n in atTop, ∀ i, HasSmallImage ε id
+lemma model_mesh (ε : ℝ) (u : 0 < ε) : ∀ᶠ n in atTop, ∀ i, HasSmallImage ε id
     (v.cell n i).wholeBand := by
   let A (n) := ⋃ i, (v.stage n).domainBand i
   have c (n) : IsCompact (A n) := isCompact_iUnion (fun i => ((v.cell n
@@ -150,7 +153,8 @@ lemma ambient_extension_subset : v.ambientLimit \ p.ambientSet ⊆ p.regionInter
     | zero => rw [v.initial]; tauto
     | succ n ih =>
       intro h k
-      by_cases d : x ∈ (v.stage n).ambientSet; exact ih d k
+      by_cases d : x ∈ (v.stage n).ambientSet
+      · exact ih d k
       rw [← v.initial]; exact v.interiors_antitone (Nat.zero_le _) ((v.refines n).new_region ⟨h, d⟩)
   intro x u
   rcases subset_of_eq v.compatibleRefinements.reverse.closure_union_eq u.1 with i|a

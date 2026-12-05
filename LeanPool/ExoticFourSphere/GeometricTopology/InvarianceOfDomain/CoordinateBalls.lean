@@ -92,8 +92,10 @@ theorem simplyConnected_diff (t : CoordinateBall 4 A) (p : IsSimplyConnected U) 
     (i : A ⊆ U) :
     IsSimplyConnected (U \ A) := by
   obtain ⟨f, k, e⟩ := t
-  have H : IsClosed A := (show IsCompact A from by rw [e]; exact (isCompact_closedBall ..).image
-    k.continuous).isClosed
+  have hcompact : IsCompact A := by
+    rw [e]
+    exact (isCompact_closedBall _ _).image k.continuous
+  have H : IsClosed A := hcompact.isClosed
   obtain ⟨δ, δp, w⟩ := (isCompact_closedBall (0 : CoordinateSpace 4)
     1).exists_thickening_subset_open
     (o.preimage k.continuous) (image_subset_iff.mp (subset_trans (subset_of_eq e.symm) i))
@@ -123,7 +125,9 @@ theorem simplyConnected_diff (t : CoordinateBall 4 A) (p : IsSimplyConnected U) 
     ((o.sdiff H).preimage continuous_subtype_val)
     ((k.isOpenMap _ isOpen_ball).preimage continuous_subtype_val)
     (eq_univ_of_forall fun y => ?_))
-  by_cases v : y.val ∈ A; exact Or.inr (a v); exact Or.inl ⟨y.prop, v⟩
+  by_cases v : y.val ∈ A
+  · exact Or.inr (a v)
+  · exact Or.inl ⟨y.prop, v⟩
 
 theorem remove_finite (p : IsSimplyConnected U) (o : IsOpen U) {c : ι → Set X}
     (z : ∀ i, CoordinateBall 4 (c i)) (h : Pairwise (Disjoint on c)) (d : ∀ i, c i ⊆ U ∨

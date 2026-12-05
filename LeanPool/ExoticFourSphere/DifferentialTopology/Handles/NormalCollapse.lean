@@ -62,7 +62,6 @@ lemma AdmissibleAttachingMaps.exists_normalCollapse
        filter_upwards [(b x).inverseSmoothAt.eventually, (b x).rightInverseNear] with z u w
        have I : SmoothAt t z := by unfold t; fun_prop
        refine ⟨I.continuousAt,?_,?_⟩
-
        · change p.stereographic (g z).2 = p.pole → _
          rw [←p.zero_stereographic, p.stereographic_inj.eq_iff]
          intro h
@@ -123,7 +122,6 @@ lemma AdmissibleAttachingMaps.dual_sphere_degree
       exact m s (mem_iUnion.mpr ⟨j, y⟩)
     obtain ⟨u, d, rfl⟩ := v
     have s := (mem_ball_zero_iff.mp d).le
-
     rw [k u s] at y
     have h := (a.mem_coreImages_iff (i := i) (z := (north, u)) s).mp (mem_iUnion.mpr ⟨j, y⟩)
     obtain rfl : u = 0 := h

@@ -142,7 +142,6 @@ private theorem approaches_of_arrive {u : I → DiskBundle → SpinGaugeGroup}
     (Cigar.capField φ)) :=
     lim.tendsto_toXC _
   obtain ⟨k,hk⟩ := into_GG hg
-
   filter_upwards [arr.gauge,dir,lim'.eventually (Metric.ball_mem_nhds _ he)] with i hi hd hdist
   obtain ⟨j,hj⟩ := into_GG (g := u i) (by simpa using hi)
   refine ⟨k * j, ?_, ?_⟩
@@ -186,7 +185,6 @@ theorem facts_cap (label : φ ∈ p.labels)
   obtain ⟨u,z₀,arr,dir⟩ := compact.whole
   obtain ⟨hv,hf,r₀,hr,facts⟩ := facts_arrive ready (wide_cap p) side dlim smooth dim
     tendsto_const_nhds hs ht isOpen_univ (subset_univ _) arr dir
-
   have sm : (overlap).SmoothConfig ⊤ z₀ := fun x => arr.smooth _ (mem_univ x)
   have v0 : z₀.v = 0 := funext (fun x => hv x (mem_univ x))
   have f0 : (overlap).adjointGaugeBundle.curvature z₀.A = 0 := funext (fun x => hf x (mem_univ x))
@@ -274,7 +272,7 @@ end
 variable [HasBoundaryCharts X ⊤]
 variable {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup} {q : Equation X}
   (ready : CollarCompatible t B q) (side : t.side = .neg)
-  (wide : 1/8 < t.width) (covers : t.Covers)
+  (wide : 1 / 8 < t.width) (covers : t.Covers)
   {K : Set TorusAngles} (hK : IsCompact K)
   {p : Slope} {tx : Bool} {φ : TorusAngles} (label : φ ∈ p.labels)
   {L ρ : ℝ}
@@ -290,13 +288,11 @@ private theorem better_limit (rigid : RigidityRadius K p tx φ ρ)
   obtain ⟨θ,hθ,θlim⟩ := pick_limit hK (fun i => (T i).angles) (hv.mono fun _ h => h.mem)
   obtain ⟨h₀,h01,hlim⟩ := pick_limit isCompact_Icc (fun i => (T i).h)
     (hv.mono fun _ h => h.edges.parameterRange)
-
   -- Compactness on both fixed domains.
   obtain ⟨compact, compactC⟩ :
       Patch.DirichletCompactOn U q B.bundle (fun i => (T i).x) ∧
       Patch.DirichletCompactOn U (DiskBundle.equation p) overlap (fun i =>
         configuration (T i).y) := by
-
     apply Patch.compact_pair (L := L) (ρ := ρ) (tx := tx) (φ := φ)
       (θ := fun i => (T i).angles)
       ready side wide covers
@@ -307,7 +303,6 @@ private theorem better_limit (rigid : RigidityRadius K p tx φ ρ)
     exact ⟨curvatureControlled_of_smallEnergy de v.smooth v.solves v.smallEnergy,
       curvatureControlled_of_smallEnergy de v.smoothC v.solvesC v.capEnergyBound, v.mem, _, _,
         _, v.edges⟩
-
   -- Consequences at limiting traces.
   obtain ⟨u, hu⟩ := facts_side (r := fun i => (T i).u) (ρ := ρ) (L := L)
     ready wide (by simp [side]) dlim
@@ -324,12 +319,10 @@ private theorem better_limit (rigid : RigidityRadius K p tx φ ρ)
     (hv.mono fun _ h => h.edges.capSize)
     (hv.mono fun _ h => h.edges.capTrace)
     compactC
-
   have test : TraceTest tx φ θ h₀ u v :=
     TraceTest.lim θlim hlim hu.lim hv'.lim (hv.mono fun _ h => h.edges.test)
   have sampled : Sampled 0 u := sampled_lim dlim hu.lim (hv.mono fun _ h => h.sampled)
   obtain ⟨eu,ev⟩ := rigid θ hθ h₀ h01 u v test hu.flat hv'.flat hu.small hv'.small sampled mer
-
   filter_upwards [(hu.clears eu).eventually (gt_mem_nhds he),
       (hv'.clears ev).eventually (gt_mem_nhds he),
       hu.lim.eventually (Metric.ball_mem_nhds _ he),
@@ -365,7 +358,6 @@ theorem better (L : ℝ) :
   intro ε he
   have hd : ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ (p : Slope) tx φ, φ ∈ p.labels → ∀ T,
       Valid t B q K p tx φ L ρ δ T → ImprovedTubeBound t B p tx φ ε T :=
-
     eventually_all.mpr (fun p => eventually_all.mpr (fun tx =>
       p.finite_labels.eventually_all.mpr (fun φ lab =>
         better_fixed ready side wide covers hK lab L (rigid p tx φ lab) he)))

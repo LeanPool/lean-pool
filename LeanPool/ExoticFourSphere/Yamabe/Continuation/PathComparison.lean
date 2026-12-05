@@ -248,7 +248,6 @@ public theorem count_zero
     count (q 0) B univ (fun _ => True) = 0 := by
   have H : ComparisonData r q := ⟨hq, fun t => (ho t).trans hro.symm⟩
   obtain ⟨c⟩ := exists_compactification r q hq H.ori hmax m
-
   -- Transport the isolated solution set and count to the canonical target bundle.
   have : Fact (B.Regular ⊤) := ⟨hB⟩
   obtain ⟨u,hu⟩ := r.gauge_canonical hro hB rot (n := NegativeCharge.top.val) k
@@ -259,7 +258,6 @@ public theorem count_zero
       count (q 0) B univ (fun _ => True) = Degree.absoluteDegree l.a l.b (l.f 0) K :=
     to_raw (rot.trans (r.canonical_rot _).symm) hqb u hu isolatedSolutionLocus integ
       (H.fredholmEquation NegativeCharge.top 0)
-
   -- At this charge all start solutions are in the principal stratum.
   have hU (x : l.X) (hx : l.f 0 x = 0) : x ∈ l.U :=
     ComparisonData.mem_of_free NegativeCharge.top (roots_tri c NegativeCharge.top x hx) (hK.free
@@ -267,7 +265,6 @@ public theorem count_zero
   have hKe : K = l.roots 0 :=
     Set.ext fun x => ⟨fun hx => ⟨hU x hx,hx⟩,fun hx => hx.2⟩
   rw [he,hKe]
-
   -- Apply layer comparison.
   refine split_compare (L r q) (T r q) (observation c) H.regular_equation
     (fun j s => tri c s j) (sound c) H.acyclic

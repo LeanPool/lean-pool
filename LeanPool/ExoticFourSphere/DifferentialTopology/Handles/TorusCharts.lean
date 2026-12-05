@@ -60,17 +60,19 @@ lemma localDiffeoAt_diskInTorus (x) : LocalDiffeoAt diskInTorus x :=
 
 variable {x y : ℂ}
 
-lemma punctureDisk_coordinate_bounds (i :‖x‖ ≤ 2) :
+lemma punctureDisk_coordinate_bounds (i : ‖x‖ ≤ 2) :
     (punctureDisk.parametrize x).re ∈ Icc (7/16 : ℝ) (9/16) ∧ (punctureDisk.parametrize x).im ∈
       Icc (7/16 : ℝ) (9/16) := by
-  simp [ScaledDisk.parametrize]
+  simp only [mem_Icc, ScaledDisk.parametrize, punctureDisk_scale, punctureDisk_center,
+    Complex.add_re, Complex.add_im, Complex.smul_re, Complex.smul_im, squareCenter_re,
+    squareCenter_im, smul_eq_mul]
   have a := abs_le.mp (Complex.abs_re_le_norm x)
   have b := abs_le.mp (Complex.abs_im_le_norm x)
   exact ⟨⟨by linarith, by linarith⟩, by linarith, by linarith⟩
 
 lemma openUnitSquare_subset : openUnitSquare ⊆ square := fun _ u => ⟨⟨u.1.1.le, u.1.2.le⟩,
   ⟨u.2.1.le, u.2.2.le⟩⟩
-lemma punctureDisk_mem_openUnitSquare (i :‖x‖ ≤ 2) : punctureDisk.parametrize x ∈ openUnitSquare
+lemma punctureDisk_mem_openUnitSquare (i : ‖x‖ ≤ 2) : punctureDisk.parametrize x ∈ openUnitSquare
   := by
  obtain ⟨⟨_, _⟩, _, _⟩ := punctureDisk_coordinate_bounds i
  exact ⟨⟨by linarith, by linarith⟩, by linarith, by linarith⟩
@@ -95,7 +97,7 @@ lemma diffeoOn_diskInTorus : DiffeoOn diskInTorus (closedDisk 2) :=
     (torusParam_eq_of_interior (openUnitSquare_subset (punctureDisk_mem_openUnitSquare
       (closedDisk_mem.mp i))) (punctureDisk_mem_openUnitSquare (closedDisk_mem.mp j)) e)⟩
 
-lemma diskInTorus_avoids_axes (h :‖x‖ ≤ 2) : (diskInTorus x).1 ≠ 1 ∧ (diskInTorus x).2 ≠ 1 :=
+lemma diskInTorus_avoids_axes (h : ‖x‖ ≤ 2) : (diskInTorus x).1 ≠ 1 ∧ (diskInTorus x).2 ≠ 1 :=
     torusParam_avoids_axes (punctureDisk_mem_openUnitSquare h)
 
 -- parts of the torus
@@ -114,7 +116,7 @@ lemma isCompact_puncturedTorus : IsCompact puncturedTorus :=
 lemma puncturedTorus_subset_chart : puncturedTorus ⊆ torusChartSource := compl_subset_compl.mpr
  (image_mono (closedBall_subset_ball (by norm_num : (1 : ℝ)/2 < 1)))
 
-lemma puncturedTorus_diskInTorus {x : ℂ} (i :‖x‖ ≤ 2) : diskInTorus x ∈ puncturedTorus ↔ 1 ≤‖x‖
+lemma puncturedTorus_diskInTorus {x : ℂ} (i : ‖x‖ ≤ 2) : diskInTorus x ∈ puncturedTorus ↔ 1 ≤‖x‖
   := by
  refine ⟨fun k => le_of_not_gt fun m => k (mem_image_of_mem _ (mem_ball_zero_iff.mpr m)),?_⟩
  rintro k ⟨z, b, q⟩
@@ -123,7 +125,7 @@ lemma puncturedTorus_diskInTorus {x : ℂ} (i :‖x‖ ≤ 2) : diskInTorus x �
    (closedDisk_mem.mpr i) q
  exact k.not_gt b
 
-lemma open_diskInTorus {x : ℂ} (i :‖x‖ ≤ 2) : diskInTorus x ∈ torusChartSource ↔ 1/2<‖x‖ := by
+lemma open_diskInTorus {x : ℂ} (i : ‖x‖ ≤ 2) : diskInTorus x ∈ torusChartSource ↔ 1/2<‖x‖ := by
  refine ⟨fun k => lt_of_not_ge fun m => k (mem_image_of_mem _ (closedDisk_mem.mpr m)),?_⟩
  rintro k ⟨z, b, q⟩
  rw [closedDisk_mem] at b

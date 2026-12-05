@@ -20,7 +20,7 @@ namespace DifferentialTopology.Handles.SurfaceSpine
 open GeometricTopology.EmbeddedArc GeometricTopology.SmoothEmbedding
 open scoped ContDiff unitInterval
 
-variable {E : Type}[NormedAddCommGroup E][NormedSpace ℝ E]
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {U A S B L R : Set E}
 
 /-- Compression of A toward S supported arbitrarily close to the displaced portion. -/
@@ -43,7 +43,6 @@ lemma Compression.union_of_intermediate (a : Compression A L) (b : Compression B
  refine ⟨a.compactSource.union b.compactSource, s.union b.compactTarget,
    union_subset_union (p.trans a.contained) b.contained,?_⟩
  intro O W o w h j
-
  have u : B\R ⊆ O\S := fun x d =>
     let k : x ∉ S := fun r => d.2 (v ⟨r, d.1⟩)
     ⟨j ⟨Or.inr d.1, fun h => d.2 (h.resolve_left k)⟩, k⟩
@@ -65,9 +64,9 @@ lemma Compression.union_of_overlap (a : Compression A L) (b : Compression B R) (
    a.union_of_intermediate b L a.compactTarget .rfl e subset_union_left
      ((inter_subset_inter_left _ a.contained).trans f)
 
-lemma Compression.iUnion_of_overlaps {ι : Type}[Finite ι] {S T : ι → Set E}
-   (a :∀ i, Compression (S i) (T i))
-   (d :∀ i j, i ≠ j → S i ∩ S j ⊆ T i) :
+lemma Compression.iUnion_of_overlaps {ι : Type} [Finite ι] {S T : ι → Set E}
+   (a : ∀ i, Compression (S i) (T i))
+   (d : ∀ i j, i ≠ j → S i ∩ S j ⊆ T i) :
     Compression (⋃i, S i) (⋃i, T i) := by
  suffices q :∀ F : Set ι, F.Finite → Compression (⋃i ∈ F, S i) (⋃i ∈ F,
    T i) by simpa using q univ finite_univ
@@ -83,7 +82,7 @@ lemma Compression.iUnion_of_overlaps {ι : Type}[Finite ι] {S T : ι → Set E}
    obtain ⟨j, s, v⟩ := mem_iUnion₂.mp k.2
    exact mem_iUnion₂.mpr ⟨j, s, d j i (fun x => u (x ▸ s)) ⟨v, k.1⟩⟩
 
-theorem inessential_of_compression [FiniteDimensional ℝ E][Nontrivial E]
+theorem inessential_of_compression [FiniteDimensional ℝ E] [Nontrivial E]
     (p : Compression A S) (b : HasGraphNeighborhood S)
     (h : HasInessentialNeighborhood U A) (n : IsConnected A) : Displaceable U A := by
    obtain ⟨W, o, t, v, q⟩ := h

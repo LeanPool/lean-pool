@@ -33,7 +33,7 @@ abbrev BandSpace := OpenSolidTorus × ℝ
 /-- Abbreviation for `OnePoint PlaneProduct`. -/
 abbrev CompactifiedSpace := OnePoint PlaneProduct
 
-@[simp] theorem finrank_planeProduct : Module.finrank ℝ PlaneProduct = 4
+theorem finrank_planeProduct : Module.finrank ℝ PlaneProduct = 4
   := by simp [PlaneProduct, Plane]
 
 /-- base radial bands. -/
@@ -131,13 +131,19 @@ theorem minus_open {X : Type*} [TopologicalSpace X] {A B : Set X} (h : IsPreconn
     let W := w \ B
     let V := u ∪ interior B
     have P : A ⊆ V ∪ W := by
-      intro z h; by_cases t : z ∈ interior B; exact Or.inl (Or.inr t)
-      rcases a ⟨h, t⟩ with g|g; exact Or.inl (Or.inl g)
-      by_cases v : z ∈ B; exact Or.inl (Or.inl (e ⟨subset_closure v, t⟩))
-      exact Or.inr ⟨g, v⟩
+      intro z h
+      by_cases t : z ∈ interior B
+      · exact Or.inl (Or.inr t)
+      · rcases a ⟨h, t⟩ with g | g
+        · exact Or.inl (Or.inl g)
+        · by_cases v : z ∈ B
+          · exact Or.inl (Or.inl (e ⟨subset_closure v, t⟩))
+          · exact Or.inr ⟨g, v⟩
     have u' : A ∩ (V ∩ W) = ∅ := eq_empty_iff_forall_notMem.mpr (by
-      rintro z ⟨u, r|r, t, f⟩; exact notMem_empty z (d ▸ (show z ∈ T ∩ _ from ⟨⟨u,
-        notMem_subset interior_subset f⟩, r, t⟩)); exact f (interior_subset r))
+      rintro z ⟨u, r | r, t, f⟩
+      · exact notMem_empty z (d ▸ (show z ∈ T ∩ _ from
+          ⟨⟨u, notMem_subset interior_subset f⟩, r, t⟩))
+      · exact f (interior_subset r))
     rcases isPreconnected_iff_subset_of_disjoint.mp h V W (x.union isOpen_interior) (y.sdiff b)
       P u' with g|g
     · exact fun t z => (g z.1).resolve_right z.2
@@ -189,8 +195,11 @@ lemma connected_drilled {ι : Type*} {c : ι → TorusChart}
     refine minus_open k.isPreconnected ?_ (c i).solidImage_compact.isClosed w.nonempty
       w.isPreconnected
     intro x a; refine ⟨p _ a, fun t => ?_⟩
-    obtain ⟨j, t, f⟩ := mem_iUnion₂.mp t; exact disjoint_left.mp (h (show i ≠ j by rintro rfl;
-      contradiction)) a (interior_subset f)
+    obtain ⟨j, t, f⟩ := mem_iUnion₂.mp t
+    have hj : i ≠ j := by
+      rintro rfl
+      contradiction
+    exact disjoint_left.mp (h hj) a (interior_subset f)
 end TorusChart
 end
 end GeometricTopology.TorusSubdivision

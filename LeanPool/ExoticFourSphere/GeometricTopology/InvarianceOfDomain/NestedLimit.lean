@@ -71,8 +71,10 @@ theorem nested_or_disjoint {n i} (m : ℕ) (j : D (n + 1 + m)) :
     B (n + 1 + m) j ⊆ interior (B n i) ∨ Disjoint (B (n + 1 + m) j) (interior (B n i)) := by
   induction m with
   | zero =>
-    obtain ⟨a, h⟩ := p.nested n j; by_cases k : a = i; exact Or.inl (k ▸ h)
-    exact Or.inr ((p.disjoint n k).mono (h.trans interior_subset) interior_subset)
+    obtain ⟨a, h⟩ := p.nested n j
+    by_cases k : a = i
+    · exact Or.inl (k ▸ h)
+    · exact Or.inr ((p.disjoint n k).mono (h.trans interior_subset) interior_subset)
   | succ m ih =>
     obtain ⟨v, t⟩ := p.nested (n + 1 + m) j
     exact (ih v).imp (fun h => Subset.trans (Subset.trans t interior_subset) h)
@@ -99,10 +101,11 @@ theorem simplyConnected_diff {U : Set X} (u : IsOpen U) (v : IsSimplyConnected U
 theorem simplyConnected_compl [SimplyConnectedSpace X] : SimplyConnectedSpace ↥((limit B)ᶜ) := by
   have h : IsSimplyConnected (univ : Set X) := (Homeomorph.Set.univ
     X).toHomotopyEquiv.simplyConnectedSpace
-  exact (show IsSimplyConnected _ from by simpa only [Set.compl_eq_univ_sdiff] using
-    p.simplyConnected_diff isOpen_univ h 0 fun _ _ => Or.inl (subset_univ _))
+  change IsSimplyConnected ((limit B)ᶜ)
+  rw [Set.compl_eq_univ_sdiff]
+  exact p.simplyConnected_diff isOpen_univ h 0 fun _ _ => Or.inl (subset_univ _)
 
-theorem simplyConnected_neighborhood_basis (x) (k : x ∈ limit B) (ε : ℝ) (e : 0<ε) :
+theorem simplyConnected_neighborhood_basis (x) (k : x ∈ limit B) (ε : ℝ) (e : 0 < ε) :
     ∃ V ∈ 𝓝 x, IsOpen V ∧ V ⊆ ball x ε ∧ IsSimplyConnected (V \ limit B) := by
   obtain ⟨n, v⟩ := (p.shrinks ε e).exists
   obtain ⟨i, b⟩ := mem_iUnion.mp (mem_iInter.mp k (n + 1))
@@ -125,10 +128,12 @@ theorem exists_preconnected_neighborhood (c : limit B ⊆ K) (u : K ⊆ closure 
     let t : Set ↥((limit B)ᶜ) := Subtype.val ⁻¹' V
     refine ⟨t, f,?_, preimage_mono b,?_⟩
     · rw [← IsEmbedding.subtypeVal.isPreconnected_image] -- check
-      rw [show Subtype.val '' t = V \ limit B from ?_]; exact e
+      suffices heq : Subtype.val '' t = V \ limit B by simpa only [heq] using e
       ext x; constructor
-      · rintro ⟨v, t, rfl⟩; exact ⟨t, v.prop⟩
-      rintro ⟨v, t⟩; exact ⟨⟨x, t⟩, v, rfl⟩
+      · rintro ⟨v, t, rfl⟩
+        exact ⟨t, v.prop⟩
+      · rintro ⟨v, t⟩
+        exact ⟨⟨x, t⟩, v, rfl⟩
     obtain ⟨v, v', j, k⟩ := mem_closure_iff_nhds.mp (u h) V v
     exact ⟨⟨v, k⟩, v', j⟩
   by_cases f : x ∈ limit B

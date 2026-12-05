@@ -50,7 +50,7 @@ def HasNullFrameLoop (f : ambientSelfMap) :=
 
 variable {f g : ambientSelfMap}
 lemma HasNullFrameLoop.congrNear
-    (s:HasNullFrameLoop f)(h:f=ᶠ[𝓝ˢ attachingCircle]g):HasNullFrameLoop g:=by
+    (s : HasNullFrameLoop f) (h : f =ᶠ[𝓝ˢ attachingCircle] g) :HasNullFrameLoop g:=by
  rw[HasNullFrameLoop, show differential g ∘ circleInPlane = differential f ∘ circleInPlane from
    funext fun x => differential_congrNear
    (h.symm.filter_mono <| nhds_le_nhdsSet (circleInPlane_attachingCircle x))]
@@ -99,7 +99,7 @@ local notation "D" => ℝ × (ℝ × ℂ)
 The boundary frame obtained by composing
 `differential J (x,0) ∘L (circleFrame x).prodMap (1:R→L[ℝ] R)`.
 -/
-def boundaryFrame (J:T→complexTwoSpace)(x:unitCircle) : D→L[ℝ] complexTwoSpace:=
+def boundaryFrame (J : T → complexTwoSpace) (x : unitCircle) : D→L[ℝ] complexTwoSpace:=
  differential J (x,0) ∘L (circleFrame x).prodMap (1:R→L[ℝ] R)
 lemma boundaryFrame_smoothAt (J : T → complexTwoSpace) {x : unitCircle}
     (p : SmoothAt J (x, 0)) : SmoothAt (boundaryFrame J) x := by
@@ -131,7 +131,7 @@ lemma boundaryFrame_lower (a : ThickeningAt J l x) (b : ThickeningAt K l x) :
  simp; rfl
 
 lemma transition_homotopy_on_collar {f g : ambientSelfMap}
-    (a :∀ x, LocalDiffeoAt f (circleInPlane x)) (b :∀ x, LocalDiffeoAt g (circleInPlane x))
+    (a : ∀ x, LocalDiffeoAt f (circleInPlane x)) (b : ∀ x, LocalDiffeoAt g (circleInPlane x))
     (h : HomotopicOn (differential f ∘ circleInPlane) (differential g ∘ circleInPlane) univ
       (isomorphismLocus _ _))
     (v : f ∘ circleInPlane = g ∘ circleInPlane) :
@@ -162,7 +162,7 @@ lemma transition_homotopy_on_collar {f g : ambientSelfMap}
        (fun x _ => (boundaryFrame_lower (j x) (k x)).2.symm)
 
 lemma HasNullFrameLoop.ambientIsotopy_of_frame_condition
-    (m : DiffeoOn f attachingCircle) (b :∀ x ∈ attachingCircle, LocalDiffeoAt g x)
+    (m : DiffeoOn f attachingCircle) (b : ∀ x ∈ attachingCircle, LocalDiffeoAt g x)
     (p : HasNullFrameLoop f) (q : HasNullFrameLoop g)
     (u : U ∈ 𝓝ˢ (f '' attachingCircle))
     (h : EqOn f g attachingCircle)
@@ -190,13 +190,13 @@ lemma HasNullFrameLoop.ambientIsotopy_of_frame_condition
  rintro _ ⟨_, d, rfl⟩; exact d
 
 lemma null_differential {p : unitCircle → complexTwoSpace} {U : Set complexTwoSpace}
-    (a : NullhomotopicIn U p) (b :∀ x ∈ U, LocalDiffeoAt f x) :
+    (a : NullhomotopicIn U p) (b : ∀ x ∈ U, LocalDiffeoAt f x) :
     NullhomotopicIn (isomorphismLocus _ _) (differential f ∘ p) :=
  a.join (fun x i => (b x i).smoothAt.differential_smooth.continuousAt.continuousWithinAt) fun x
    i => (b x i).iso
 
-lemma hasNullFrameLoop_iff_join (a :∀ x ∈ attachingCircle, LocalDiffeoAt f x)
-   (b :∀ x ∈ U, LocalDiffeoAt g x) (p : NullhomotopicIn U (f ∘ circleInPlane))
+lemma hasNullFrameLoop_iff_join (a : ∀ x ∈ attachingCircle, LocalDiffeoAt f x)
+   (b : ∀ x ∈ U, LocalDiffeoAt g x) (p : NullhomotopicIn U (f ∘ circleInPlane))
      : HasNullFrameLoop (g ∘ f) ↔ HasNullFrameLoop f := by
  have v := null_differential p b
  have e:differential (g∘f) ∘ circleInPlane = fun x=>differential g (f (circleInPlane x)) ∘L

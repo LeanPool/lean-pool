@@ -126,7 +126,8 @@ private theorem frameInside
     refine Eventually.of_forall fun i => ?_
     exact ((hz i).small K hK).trans (half_lt_self threshold_pos).le
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
+    [Unparameterized X] in
 private theorem extendWithFrames
     (hB : B.Regular ⊤) (hq : q.RegularBackground B.rotationBundle)
     (hz : ∀ i, CurvatureControlled q B (z i) L)

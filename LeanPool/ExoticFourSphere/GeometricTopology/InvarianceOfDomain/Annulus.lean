@@ -39,7 +39,7 @@ theorem simple_punct (d : Module.finrank ℝ E = 4) : IsSimplyConnected ({0}ᶜ 
 The prod homotopy equiv used in `InvarianceOfDomain`, with type
 `ContinuousMap.HomotopyEquiv (X × Y) X`.
 -/
-def prod_homotopyEquiv (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
+def prodHomotopyEquiv (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
   [ContractibleSpace Y] :
     ContinuousMap.HomotopyEquiv (X × Y) X :=
   (Homeomorph.prodComm _ _).toHomotopyEquiv.trans
@@ -49,14 +49,15 @@ theorem simplyConnected_prod_interval (d : Module.finrank ℝ E = 4) {a b : ℝ}
     SimplyConnectedSpace (S × Ioo a b) := by
   let : ContractibleSpace ↥(Ioo a b) := (convex_Ioo ..).contractibleSpace (nonempty_Ioo.mpr k)
   let : ContractibleSpace ↥(Ioi (0 : ℝ)) := (convex_Ioi ..).contractibleSpace (nonempty_Ioi)
-  exact (prod_homotopyEquiv _ _).simplyConnectedSpace_iff.mpr (((homeomorphUnitSphereProd
+  exact (prodHomotopyEquiv _ _).simplyConnectedSpace_iff.mpr (((homeomorphUnitSphereProd
     E).toHomotopyEquiv.trans
-    (prod_homotopyEquiv _ _)).simplyConnectedSpace_iff.mp (simple_punct d))
+    (prodHomotopyEquiv _ _)).simplyConnectedSpace_iff.mp (simple_punct d))
 
 -- also API for later geometric torus attachment.
 /-- Abbreviation for `Ioi (0 : ℝ)`. -/
 abbrev positiveRadii := Ioi (0 : ℝ)
 
+/-- Polar homeomorph defined by `x.2.val • x.1.val`. -/
 def polarHomeomorph (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
     (x : ↥(Metric.sphere (0 : E) 1) × positiveRadii) := x.2.val • x.1.val
 omit [FiniteDimensional ℝ E] in

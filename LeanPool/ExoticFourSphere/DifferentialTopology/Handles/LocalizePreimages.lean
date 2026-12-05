@@ -28,8 +28,8 @@ abbrev north : twoSphere := (splitLastAxis 2).pole
 /-- Abbreviation for `(splitLastAxis 2).reflect.pole`. -/
 abbrev south : twoSphere := (splitLastAxis 2).reflect.pole
 
-lemma north_ne_south : north ≠ south := by simpa [north, south] using (splitLastAxis
-  2).stereographic_ne 0
+lemma north_ne_south : north ≠ south := by
+  simpa [north, south] using (splitLastAxis 2).stereographic_ne 0
 
 lemma degree_eq_zero_of_omitted_point {f : twoSphere → twoSphere} (c : Continuous f)
     {y : twoSphere} (a : ∀ x, f x ≠ y) :
@@ -89,7 +89,7 @@ variable {b : X → ℝ} {f : X → twoSphere} {K : Set X}
 
 lemma isolate_preimages [SmoothRetract X]
     (k : IsCompact K)
-    (m : ∀ᶠ z in 𝓝ˢ K, ContinuousAt f z ∧ (f z = north ↔ z∈K)) :
+    (m : ∀ᶠ z in 𝓝ˢ K, ContinuousAt f z ∧ (f z = north ↔ z ∈ K)) :
     ∃ g, Continuous g ∧ g=ᶠ[𝓝ˢ K] f ∧ ∀z,g z = north ↔ z∈K := by
  obtain ⟨b, v, u, e⟩ := exists_smooth_cutoff k (eventually_nhdsSet_iff_forall.mp m)
  let g z := collapseTowardPole (b z) (f z)
@@ -116,7 +116,7 @@ def collapsePatch (b : X → ℝ) (f : X → twoSphere) (x : X) := collapseTowar
 
 variable {x z : X}
 
-lemma unchanged_off_support (e : z∉tsupport b) : collapsePatch b f=ᶠ[𝓝 z] f :=
+lemma unchanged_off_support (e : z ∉ tsupport b) : collapsePatch b f=ᶠ[𝓝 z] f :=
  (notMem_tsupport_iff_eventuallyEq.mp e).mono fun t h => by simp [collapsePatch, h]
 
 omit [TopologicalSpace X] in
@@ -128,7 +128,7 @@ lemma collapse_ne_north_of_one (u : b x = 1) : collapsePatch b f x ≠ north := 
  simpa [collapsePatch, u] using north_ne_south.symm
 
 lemma continuous_collapsePatch
-    (m : Continuous f) (u : ∀ᶠ z in 𝓝 x,b z = 1)
+    (m : Continuous f) (u : ∀ᶠ z in 𝓝 x, b z = 1)
     (v : Continuous b)
     (w : ∀ z ∈ tsupport b, f z = north → z = x) :
     Continuous (collapsePatch b f) := by
@@ -143,7 +143,7 @@ lemma continuous_collapsePatch
 
 lemma remove_regular_preimage {f h : twoSphere → twoSphere} {x : twoSphere} {U : Set twoSphere}
    (cf : Continuous f) (ch : Continuous h)
-   (e : f=ᶠ[𝓝 x] h)
+   (e : f =ᶠ[𝓝 x] h)
    (n : ∀ z, h z = north → z = x)
    (m : U ∈ 𝓝 x) :
   ∃ g, Continuous g ∧
@@ -160,7 +160,6 @@ lemma remove_regular_preimage {f h : twoSphere → twoSphere} {x : twoSphere} {U
  have u {r z} (h : collapsePatch b r z = north) : r z = north ∧ z ≠ x := by
     refine ⟨((collapseTowardPole_north _ _).mp h).2,?_⟩
     rintro rfl; exact collapse_ne_north_of_one v.self_of_nhds h
-
  refine ⟨_, g, fun z p => unchanged_off_support (fun h => p (q (i z h)).2),
     fun _ h => u h,?_⟩
  rw [←sub_eq_iff_eq_add']
@@ -175,7 +174,8 @@ lemma remove_regular_preimage {f h : twoSphere → twoSphere} {x : twoSphere} {U
  have e := congr_arg sphereHomologyEquiv (inducedMap_sub_eq_on_cover y cf g ch j (z _) (z _)
    (fun _ h => (q h).1)
     (by intro z h; unfold collapsePatch; rw [(q h).1]) sphereGenerator)
- rw [map_sub, map_sub,←sphereClass,←sphereClass,←sphereClass,←sphereClass,←degree,←degree,←degree,←degree] at e
+ rw [map_sub, map_sub, ← sphereClass, ← sphereClass, ← sphereClass, ← sphereClass,
+   ← degree, ← degree, ← degree, ← degree] at e
  rw [degree_eq_zero_of_omitted_point j (y := north) (by intro z a; exact (u a).2 (n z (u a).1)),
    sub_zero] at e
  exact e

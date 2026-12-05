@@ -157,6 +157,7 @@ variable {a b : G} (ha : IsSign a) (hb : IsSign b)
 theorem inv_eq (ha : IsSign a) : a⁻¹ = a := (mul_eq_one_iff_inv_eq.mp ha.sq)
 
 include ha in
+/-- The subgroup of elements satisfying the specified quotient condition. -/
 def sub : Subgroup G where
   carrier := {x | x = 1 ∨ x = a}
   one_mem' := .inl rfl
@@ -270,6 +271,7 @@ section Lift
 variable {T : Type*} [Monoid T] (f : CoveringGaugeGroup →* T)
     (h : f k1 = 1) (h' : f k2 = 1)
 
+/-- Descend a homomorphism that is trivial on the quotient kernel. -/
 def lift0 : GaugeGroup →* T := QuotientGroup.lift K f fun x hx => by
   rw [MonoidHom.mem_ker]
   rcases (proj0_eq_one x).mp ((QuotientGroup.eq_one_iff _).mpr hx) with rfl|rfl|rfl|rfl <;>
@@ -356,6 +358,7 @@ section Lift
 variable {T : Type*} [Monoid T] (f : GaugeGroup →* T)
     (h : f GaugeGroup.z = 1)
 
+/-- Descend a homomorphism that is trivial on the quotient kernel. -/
 def lift0 : AdjointGaugeGroup →* T := QuotientGroup.lift K f fun x hx => by
   rw [MonoidHom.mem_ker]
   rcases (proj0_eq_one x).mp ((QuotientGroup.eq_one_iff _).mpr hx) with rfl|rfl <;>
@@ -421,6 +424,7 @@ section Lift
 variable {T : Type*} [Monoid T] (f : (HasNullFrameLoop × GaugeGroup) →* T)
     (h : f (-1, GaugeGroup.z) = 1)
 
+/-- Descend a homomorphism that is trivial on the quotient kernel. -/
 def lift0 : SpinGaugeGroup →* T := QuotientGroup.lift K f fun x hx => by
   rw [MonoidHom.mem_ker]
   rcases (proj0_eq_one x).mp ((QuotientGroup.eq_one_iff _).mpr hx) with rfl|rfl <;>

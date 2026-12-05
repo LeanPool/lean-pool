@@ -66,7 +66,7 @@ private lemma cfgProj [Fact (B.Regular ⊤)] (m : ℕ) [Sobolev.HighOrder m]
     (z : ConfigurationSpace B m) (x : X) :
     (proj (cfgSign B m) z : ConfigurationSpace B m) x = ((z x).1, Spinor.tri (z x).2) := by
   rw [coe_proj (cfgSign_involutive B m)]
-  show (2⁻¹ : ℝ) • (z x + cfgSign B m z x) = _
+  change (2⁻¹ : ℝ) • (z x + cfgSign B m z x) = _
   rw [cfgSign_apply]
   exact average_tri (z x)
 
@@ -75,7 +75,7 @@ private lemma eqProj [Fact (B.Regular ⊤)] (m : ℕ) [Sobolev.HighOrder m]
     (z : OutputSpace B m) (x : X) :
     (proj (eqSign B m) z : OutputSpace B m) x = ((z x).1, Spinor.tri (z x).2) := by
   rw [coe_proj (eqSign_involutive B m)]
-  show (2⁻¹ : ℝ) • (z x + eqSign B m z x) = _
+  change (2⁻¹ : ℝ) • (z x + eqSign B m z x) = _
   rw [eqSign_apply]
   exact average_tri (z x)
 
@@ -118,7 +118,6 @@ private lemma toTri_smooth
     Bundle.mapSobolev_apply hV hW (hp.sob (hV.hom hW)) z x
   have i_apply (z : W.SobolevSections m) (x : X) : i z x = includeTrilinear (z x) :=
     Bundle.mapSobolev_apply hW hV (hi.sob (hW.hom hV)) z x
-
   refine ⟨hp, fun z => ?_, fun z x => ?_⟩
   · refine Sobolev.HilbertSections.ext fun x => ?_
     rw [s_apply, i_apply]
@@ -147,7 +146,6 @@ private lemma fixed_bridge [Fact (B.Regular ⊤)] (hq : q.RegularBackground B.ro
   have he := fullSymbol.ellSym hB hθ
   have he' := fixedSymbol.ellSym hB hθ
   refine Eq.trans ?_ (he'.symbolIndex_eq_index hop' m).symm
-
   -- Smooth splits through ASD + trilinear.
   obtain ⟨hf, hi, ep⟩ := toTri_smooth (ρ := fullSymbol.ρ) (τ := fixedSymbol.ρ)
     (m + 1) hB (fun g x => Prod.ext rfl (trilinearSymbol_ρ_pr g x.2))
@@ -155,7 +153,6 @@ private lemma fixed_bridge [Fact (B.Regular ⊤)] (hq : q.RegularBackground B.ro
   obtain ⟨hg, hj, eq⟩ := toTri_smooth (ρ := fullSymbol.τ) (τ := fixedSymbol.τ)
     m hB (fun g x => Prod.ext rfl (trilinearSymbol_τ_pr g x.2))
       (fun g y => Prod.ext rfl (trilinearSymbol_τ g y.2))
-
   refine fixed_index_transfer _ (principalPair B q.solderForm A m) _ _
     (Row B q.solderForm A m)
     (sobolevDomainIdentification B q.solderForm (m + 1)) (sobolevTargetIdentification B m)

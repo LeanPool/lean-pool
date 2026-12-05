@@ -36,6 +36,7 @@ namespace AmbientIsotopy
 
 variable (p : AmbientIsotopy M)
 
+/-- Reverse the time parameter of an ambient isotopy. -/
 def reverse : AmbientIsotopy M where
   move t := p.move (unitInterval.symm t)
   continuous_forward := p.continuous_forward.comp
@@ -47,16 +48,19 @@ theorem reverse_move_zero : p.reverse.move 0 = p.move 1 := by rw [reverse]; simp
 
 theorem reverse_move_one : p.reverse.move 1 = p.move 0 := by rw [reverse]; simp
 
+/-- Take the inverse homeomorphism at each time of the isotopy. -/
 def inverse : AmbientIsotopy M where
   move t := (p.move t).symm
   continuous_forward := p.continuous_inverse
   continuous_inverse := p.continuous_forward
 
+/-- Concatenate two ambient isotopies. -/
 def trans (q : AmbientIsotopy M) : AmbientIsotopy M where
   move t := (p.move t).trans (q.move t)
   continuous_forward := q.continuous_forward.comp (p.continuous_forward.prodMk continuous_snd)
   continuous_inverse := p.continuous_inverse.comp (q.continuous_inverse.prodMk continuous_snd)
 
+/-- The time-independent family given by a fixed homeomorphism. -/
 def constValue (f : M ≃ₜ M) : AmbientIsotopy M where
   move _ := f
   continuous_forward := f.continuous.comp continuous_fst

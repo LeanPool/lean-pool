@@ -22,13 +22,13 @@ section
 variable {Y : Type}
  [TopologicalSpace Y] [SmoothRetract Y]
 
-variable {X : Type}[TopologicalSpace X][RegularSpace X] {K : Set X} {f : X → Y}
+variable {X : Type} [TopologicalSpace X] [RegularSpace X] {K : Set X} {f : X → Y}
 
 /-- Homotopy of nearby maps. In a neighborhood it even comes from a single smooth formula. -/
 lemma eventually_smooth_interpolation {I : Set ℝ} {U : Set Y}
     (i : IsCompact I) (k : IsCompact K)
     (c : ContinuousOn f K) (o : IsOpen U) (d : MapsTo f K U) :
-    ∀ᶠg in compactOpenNhds K f, ∀t∈I,∀x∈K,
+    ∀ᶠ g in compactOpenNhds K f, ∀t∈I,∀x∈K,
         SmoothAt interpolateTriple ((t, f x), g x) ∧ interpolatePoints t (f x) (g x) ∈ U := by
  have r := (i.prod k).eventually_forall_of_prod_nhdsWithin (m := compactOpenNhds K f)
     (p := fun g z => SmoothAt interpolateTriple ((z.1, f z.2), g z.2) ∧
@@ -41,15 +41,17 @@ lemma eventually_smooth_interpolation {I : Set ℝ} {U : Set Y}
    ((tendsto_fst.comp tendsto_snd |>.mono_right nhdsWithin_le_nhds).prodMk_nhds
      ((c x p.2).tendsto.comp (tendsto_snd.comp tendsto_snd))).prodMk_nhds
       ((tendsto_evaluation k (c x p.2)).comp (tendsto_fst.prodMk (tendsto_snd.comp tendsto_snd)))
+ have staysIn : interpolateTriple ((t, f x), f x) ∈ U := by
+   rw [interpolateTriple, interpolatePoints_same]
+   exact d p.2
  exact T.eventually ((mix_smoothAt _ _).eventually.and
-    ((mix_smoothAt _ _).continuousAt.eventually (o.eventually_mem (by rw[interpolateTriple,
-      interpolatePoints_same]; exact d p.2))))
+   ((mix_smoothAt _ _).continuousAt.eventually (o.eventually_mem staysIn)))
 
 /-- The corresponding continuous homotopy statement. -/
 lemma eventually_admissible_interpolation {I : Set ℝ} {U : Set Y}
     (i : IsCompact I) (k : IsCompact K)
     (c : ContinuousOn f K) (o : IsOpen U) (d : MapsTo f K U) :
-    ∀ᶠg in compactOpenNhds K f, ContinuousOn g K→
+    ∀ᶠ g in compactOpenNhds K f, ContinuousOn g K →
         ContinuousOn (interpolateMaps f g) (I ×ˢ K) ∧ MapsTo (interpolateMaps f g) (I ×ˢ K) U := by
  filter_upwards[eventually_smooth_interpolation i k c o d] with g a b
  refine ⟨?_, fun _ m => (a _ m.1 _ m.2).2⟩
@@ -96,7 +98,7 @@ lemma hasChordRelation_iff
 omit [SmoothRetract X] in
 lemma CommutesAfterTransport.transport_segment_iff {x y s t : X} {d e g l : G}
  (h : IsPathTransport U H) (m : A ⊆ U) (n : B ⊆ U)
- (i : d ∈ transportValues A H x s) (j : e ∈ transportValues B H y t) (v : d*l = g*e) :
+ (i : d ∈ transportValues A H x s) (j : e ∈ transportValues B H y t) (v : d * l = g * e) :
    CommutesAfterTransport A B H x y g ↔ CommutesAfterTransport A B H s t l :=
  ⟨fun a => a.slide h m n i j v, fun a => a.slide h m n ((h.restrict m).inv_mem i)
      ((h.restrict n).inv_mem j)
@@ -108,11 +110,11 @@ omit [SmoothRetract X] in lemma chordRestriction_def : ChordRestriction U A B H 
 
 omit [SmoothRetract X] in
 lemma chordRestriction_homotopy {r : timeParameter → X} (h : IsPathTransport U H)
- {g : timeParameter×timeParameter → X}
+ {g : timeParameter × timeParameter → X}
  (i : ContinuousInto g U)
- (l :∀ t, g (0, t) ∈ A) (u :∀ t, g (1, t) ∈ B)
- (c :∀ t, g (t, 0) = f (intervalSegment a b t))
- (d :∀ t, g (t, 1) = r (intervalSegment a b t)) :
+ (l : ∀ t, g (0, t) ∈ A) (u : ∀ t, g (1, t) ∈ B)
+ (c : ∀ t, g (t, 0) = f (intervalSegment a b t))
+ (d : ∀ t, g (t, 1) = r (intervalSegment a b t)) :
     ChordRestriction U A B H f a b ↔ ChordRestriction U A B H r a b := by
  rw[chordRestriction_def, chordRestriction_def]
  have t₁ := (show ContinuousInto (fun t => g (0, t)) (U ∩ A) from
@@ -131,7 +133,7 @@ def HasProductPatch (U : Set X) (x : X) :=∃ A, x ∈ A ∧ IsProductPatch U A
 
 lemma eventually_hasChordRelation_iff (k : ExteriorChord U f) (o : IsOpen U)
  (x : HasProductPatch U (f 0)) (y : HasProductPatch U (f 1)) :
- ∀ᶠg in compactOpenNhds univ f, ExteriorChord U g→∀{G:Type}[Group G]
+ ∀ᶠ g in compactOpenNhds univ f, ExteriorChord U g→∀{G:Type}[Group G]
    (H:(timeParameter→X)→G),IsPathTransport U H→
     (HasChordRelation U H g ↔ HasChordRelation U H f) := by
  obtain ⟨A, i, n⟩ := x
@@ -151,10 +153,14 @@ lemma eventually_hasChordRelation_iff (k : ExteriorChord U f) (o : IsOpen U)
  have u := p e.continuous.continuousOn
  have v := (q e.continuous.continuousOn).2
  have z := (s e.continuous.continuousOn).2
- have a': EndpointSegment A g 0 a := ⟨l.interior, fun t w => by simpa using v (x := (1,
-   t)) ⟨one_mem_timeInterval, w⟩⟩
- have b': EndpointSegment B g 1 b := ⟨r.interior, fun t w => by simpa using z (x := (1,
-   t)) ⟨one_mem_timeInterval, w⟩⟩
+ have a' : EndpointSegment A g 0 a := by
+   refine ⟨l.interior, ?_⟩
+   intro t ht
+   simpa using v (x := (1, t)) ⟨one_mem_timeInterval, ht⟩
+ have b' : EndpointSegment B g 1 b := by
+   refine ⟨r.interior, ?_⟩
+   intro t ht
+   simpa using z (x := (1, t)) ⟨one_mem_timeInterval, ht⟩
  have W : ContinuousInto (fun x : timeParameter×timeParameter => (x.2.val,
    intervalSegment a b x.1)) (timeInterval ×ˢ uIcc a b) :=
       ⟨by fun_prop, fun x => ⟨x.2.prop, intervalSegment_in a b _⟩⟩
@@ -167,12 +173,12 @@ structure RegularChord (U : Set X) (f : timeParameter → X) : Prop extends Exte
  startPatch : HasProductPatch U (f 0)
  endPatch : HasProductPatch U (f 1)
 
-variable {S : Type}[TopologicalSpace S]
+variable {S : Type} [TopologicalSpace S]
 
 lemma hasChordRelation_iff_of_family {g : S → timeParameter → X} {s : Set S}
  (h : IsPathTransport U H) (o : IsOpen U)
  (k : IsPreconnected s) (c : ContinuousOn (uncurry g) (s ×ˢ univ))
- (l :∀ u ∈ s, RegularChord U (g u)) {a b : S} (i : a ∈ s) (j : b ∈ s) :
+ (l : ∀ u ∈ s, RegularChord U (g u)) {a b : S} (i : a ∈ s) (j : b ∈ s) :
  HasChordRelation U H (g a) ↔ HasChordRelation U H (g b) := by
  refine k.induction₂' (fun a b => HasChordRelation U H (g a) ↔ HasChordRelation U H (g b))
    ?_ (fun _ _ _ _ _ _ => Iff.trans) i j

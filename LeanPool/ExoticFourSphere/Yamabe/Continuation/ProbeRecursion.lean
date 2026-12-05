@@ -58,10 +58,12 @@ namespace IteratedProbe
 
 variable {P : Bundle X SO4}
 
+/-- The scale at the outermost step of the iterated probe. -/
 def scale : IteratedProbe P → ℝ
 | start ε _ => ε
 | more ε _ _ => ε
 
+/-- Remove the outermost step, leaving a starting probe unchanged. -/
 def tail : IteratedProbe P → IteratedProbe P
 | start ε f => start ε f
 | more _ _ s => s
@@ -73,6 +75,7 @@ def rhs : IteratedProbe P → X → InputFiber × AuxiliaryFiber → AuxiliaryFi
 | more _ a _ => fun x y => a.val x • y.2
 
 open Classical in
+/-- The probe and all its tails, down to the starting probe. -/
 def dependencies : IteratedProbe P → Finset (IteratedProbe P)
 | start ε f => {start ε f}
 | more ε a s => insert (more ε a s) s.dependencies

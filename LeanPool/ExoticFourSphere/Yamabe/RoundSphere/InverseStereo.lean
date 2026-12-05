@@ -32,6 +32,7 @@ theorem sa_coordinates (p : S4) {x : S4} (hx : x ≠ -p) : SmoothAt ⊤ (coordin
   rw [← show f ∘ Subtype.val = _ from funext hf]
   exact (SmoothAt.of_contDiffOn hfs hs).comp (smooth_subtype_val x)
 
+/-- The stereographic chart of the round sphere with pole at the antipode of the selected point. -/
 def stereo (p : S4) : StereographicCharts S4 where
   pole := -p
   f := fromCoordinates p
@@ -47,6 +48,7 @@ end InverseChart
 
 variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] [Space X] [Space Y]
 
+/-- Change the Euclidean coordinates of a stereographic chart by a linear equivalence. -/
 def StereographicCharts.pre (s : StereographicCharts Y) (R : E4 ≃L[ℝ] E4) :
     StereographicCharts Y where
   pole := s.pole
@@ -59,6 +61,7 @@ def StereographicCharts.pre (s : StereographicCharts Y) (R : E4 ≃L[ℝ] E4) :
   smooth_inv hx := (SmoothAt.of_contDiff R.symm.contDiff).comp (s.smooth_inv hx)
   isOpen := s.isOpen
 
+/-- Pull a stereographic chart back along a smooth equivalence with smooth inverse. -/
 def StereographicCharts.pull (s : StereographicCharts Y) (e : X ≃ₜ Y)
     (he : Smooth ⊤ e) (he' : Smooth ⊤ e.symm) : StereographicCharts X where
   pole := e.symm s.pole

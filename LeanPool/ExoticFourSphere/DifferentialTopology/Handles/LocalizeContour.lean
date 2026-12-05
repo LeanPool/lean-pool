@@ -53,8 +53,8 @@ lemma rectangle_holonomy_mem
  (h : IsPathTransport U H) (c : ContinuousOn f (rectangle x y)) (p
    : PuncturedRectangle (f ⁻¹' U) K x y)
  (t : DisjointProductRule K D)
- (a:∀z∈K,∀ᶠr in 𝓝[>]0,∀g∈transportValues U H b (f (localSquareLoop z r 0)),
-   (g ◁ₘ H (f∘localSquareLoop z r))∈D {z}) :
+ (a : ∀ z ∈ K, ∀ᶠ r in 𝓝[>] 0, ∀ g ∈ transportValues U H b (f (localSquareLoop z r 0)),
+   (g ◁ₘ H (f ∘ localSquareLoop z r)) ∈ D {z}) :
  ∀ g ∈ transportValues U H b (f (lowerLeft x y)), (g ◁ₘ H (f ∘ rectangleLoop x y)) ∈ D K := by
   intro g i
   let S := rectangle x y \ ↑K
@@ -66,8 +66,10 @@ lemma rectangle_holonomy_mem
     H (f ∘ p)) x y from rectangleLoop_val h' q.admissibleBoundary]
   let B : Finset coordinatePlane → Set G := fun I => {r|g ◁ₘ r ∈ D I}
   have d : DisjointProductRule K B := ⟨show (g ◁ₘ 1) ∈ D ∅ from by simpa using t.one,
-     fun {l m e f} u v d r s => show (g ◁ₘ (e*f)) ∈ D (l ∪ m) by rw [map_mul]; exact t.mul u v d
-       r s⟩
+     fun {l m e f} u v d r s => by
+       change (g ◁ₘ (e * f)) ∈ D (l ∪ m)
+       rw [map_mul]
+       exact t.mul u v d r s⟩
   have w := rectangle_holonomy_small (b := lowerLeft x y) h' d (fun z m =>
           (a z m).mono fun r j n k => show (g ◁ₘ n ◁ₘ H (f ∘ localSquareLoop z r)) ∈ D {z} from
            conj_mul g n _ ▸ j _ (h.chain i (transportValues_place c' v k))) q 1 (h'.one_mem
@@ -90,7 +92,7 @@ variable {R V : Set X}
 lemma rectangle_holonomy_mem_of_transverse
  (h : IsPathTransport U H) (c : ContinuousOn f (rectangle x y))
  (k : MapsTo f (rectangleBoundary x y) U) (o : IsOpen U)
- (v :∀ z ∈ rectangle x y, f z ∉ U → f z ∈ R ∧ TransversePuncture U f z)
+ (v : ∀ z ∈ rectangle x y, f z ∉ U → f z ∈ R ∧ TransversePuncture U f z)
  (d : ConjugationClosedSubmonoid D) (l : AllowedMeridians R U D H b) :
  ∀ g ∈ transportValues U H b (f (lowerLeft x y)), (g ◁ₘ H (f ∘ rectangleLoop x y)) ∈ D := by
  let i := finite_punctures (rectangle_compact x y) o c (fun z a m => (v z a m).2)
@@ -152,7 +154,6 @@ theorem loop_value_generated_by_meridians
     (continuous_projIcc.comp continuous_fst))
   have p0 : clampT 0 = 0 := by simp[clampT]
   have p1 : clampT 1 = 1 := by simp[clampT]
-
   have a1 : f ∘ horizontalPath unitParameterInterval 0 = p := by funext; simp[horizontalPath, f,
     p0, clampUnit_walk, t.left]
   have a2 : f ∘ verticalPath unitParameterInterval 1 = W := by funext; simp[verticalPath, f, p1,

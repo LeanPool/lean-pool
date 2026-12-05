@@ -47,6 +47,7 @@ def diagValue (z : Diagonal) : Weight → ℝ
   | .inl (a, b, c) => bit a * z 0 + bit b * z 1 + bit c * z 2
   | .inr (a, b, d) => bit a * z 0 + symWeight b * z 1 + bit d * z 3
 
+/-- Embed a diagonal parameter in the coordinates of the gauge Lie algebra. -/
 def diagonalLieCoordinates (z : Diagonal) : LieCoordinates
   | .inl (k, h) => if h = 0 then ↑(z k.castSucc) else 0
   | .inr _ => ↑(z 3)
@@ -68,10 +69,12 @@ def axisZero (t : DiagonalSpace) (k : Fin 4) : Prop := ∀ z ∈ t, z k = 0
 local instance decideAxisZero (t : DiagonalSpace) (k : Fin 4) : Decidable (axisZero t k) :=
   Classical.propDecidable _
 
+/-- The weights fixed by the given diagonal torus parameter. -/
 def fixedWeights (t : DiagonalSpace) : Finset Weight := by
   classical
   exact univ.filter (zeroWeight t)
 
+/-- The factor indices selected by the nonresonance condition on the diagonal parameter. -/
 def freeFactors (t : DiagonalSpace) : Finset (Fin 3) := by
   classical
   exact univ.filter (fun k => axisZero t k.castSucc)
@@ -159,6 +162,7 @@ theorem card_charged_le (d : Fin 2) :
   have h₂ := charged_eq t hj hz
   fin_cases i <;> fin_cases j <;> simp [symWeight] at hne h₁ h₂ <;> linarith
 
+/-- The opposite weight obtained by reversing the component indices. -/
 def opposite : Weight → Weight
   | .inl (a,b,c) => .inl (1 - a,1 - b,1 - c)
   | .inr (a,b,d) => .inr (1 - a,2 - b,1 - d)

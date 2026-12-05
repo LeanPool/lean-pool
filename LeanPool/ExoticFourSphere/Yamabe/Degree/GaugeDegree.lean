@@ -46,6 +46,7 @@ variable {G X Y : Type}
 def Equivariant (a : AffineAction G X) (b : SmoothRepresentation G Y) (f : X → Y) : Prop :=
   ∀ g x, f (a.act g x) = b.lin g (f x)
 
+/-- The infinitesimal action and the derivative of the equation as an operator pair. -/
 def linearization (a : AffineAction G X) (f : X → Y) (x : X) : OperatorPair (Lie G) X Y :=
   ⟨a.velocity x, fderiv ℝ f x⟩
 
@@ -53,6 +54,7 @@ def linearization (a : AffineAction G X) (f : X → Y) (x : X) : OperatorPair (L
 abbrev OrientationField (a : AffineAction G X) (f : X → Y) :=
   ∀ x, (linearization a f x).Orientation
 
+/-- The orientation is carried to the orientation at the transformed point by the group action. -/
 def InvariantOrientation (a : AffineAction G X) (b : SmoothRepresentation G Y) (f : X → Y)
     (o : OrientationField a f)
     (x : X) (g : G) : Prop :=
@@ -60,6 +62,7 @@ def InvariantOrientation (a : AffineAction G X) (b : SmoothRepresentation G Y) (
     (b.lin g) (Lie.Ad G g)
     (o x) = o (a.act g x)
 
+/-- The orientation field is locally continuous in the determinant-line topology. -/
 def ContinuousOrientation (a : AffineAction G X) (f : X → Y) (o : OrientationField a f) : Prop :=
   ∀ x, PairOrientationLimit (𝓝 x) (linearization a f) o (linearization a f x) (o x)
 
@@ -151,6 +154,7 @@ structure SmoothPath (a : AffineAction G X) (b : SmoothRepresentation G Y)
   smooth : ∀ t ∈ Icc (0 : ℝ) 1, ∀ x ∈ K t, ∀ᶠ z in 𝓝 (t, x),
     ContDiffAt ℝ ∞ (Function.uncurry f) z
 
+/-- A degree-compatible homotopy joining the two sets of equation data. -/
 def HomotopicData (a : AffineAction G X) (b : SmoothRepresentation G Y) (d e : DegreeData a Y) :
     Prop :=
   ∃ p : ℝ → DegreeData a Y, p 0 = d ∧ p 1 = e ∧

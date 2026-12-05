@@ -38,7 +38,7 @@ scoped instance : ContinuousEval CircleHomeomorphism SquareBoundary SquareBounda
   continuous_eval := (continuous_induced_dom (f := toContinuousMap)|>.comp continuous_fst).eval
     continuous_snd
 
-theorem continuous_of_uncurry {X : Type}[TopologicalSpace X] {f : X → CircleHomeomorphism}
+theorem continuous_of_uncurry {X : Type} [TopologicalSpace X] {f : X → CircleHomeomorphism}
     (h : Continuous fun p : X×SquareBoundary => f p.1 p.2) : Continuous f :=
  continuous_induced_rng.mpr (ContinuousMap.continuous_of_continuous_uncurry _ h)
 
@@ -64,7 +64,7 @@ end CircleHomeomorphism
 open scoped CircleHomeomorphism
 
 /-- Drive the planar coordinate by a change of angle. -/
-def radialExtension (b:CircleHomeomorphism) : Plane ≃ₜ Plane:=
+def radialExtension (b : CircleHomeomorphism) : Plane ≃ₜ Plane:=
  RadialCoordinates.radialHomeomorph ((boundaryEquivSphere.symm.trans b).trans boundaryEquivSphere)
 
 @[simp] lemma radialExtension_symm (b : CircleHomeomorphism) : (radialExtension b).symm

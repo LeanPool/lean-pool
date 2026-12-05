@@ -50,7 +50,7 @@ variable {D : Set G}
 
 lemma CoveredByPatches.of_complement_chart
  (k : ThinDifference U V R) (r : IsOpen R)
- (a :∀ x ∈ V\U, x ∈ R → HasProductPatch U x) : CoveredByPatches U V R := by
+ (a : ∀ x ∈ V \ U, x ∈ R → HasProductPatch U x) : CoveredByPatches U V R := by
   refine ⟨k,?_⟩
   intro x i j
   obtain ⟨_, n, t⟩ := a x i j
@@ -99,7 +99,7 @@ theorem PatchCommutation.commute_of_patch_relations (l : PatchCommutation U R B 
  (h : IsPathTransport U H) (a : CoveredByPatches U V R) (d : CoveredByPatches U Z B)
  {p q : timeParameter → X} (i : ContinuousInto p U) (j : ContinuousInto q U)
  (w : p 0 = p 1) (u : q 0 = q 1) (v : p 0 = q 0)
- (p': TrivialForAllTransports V p) (q': TrivialForAllTransports Z q) : Commute (H p) (H q) := by
+ (p' : TrivialForAllTransports V p) (q' : TrivialForAllTransports Z q) : Commute (H p) (H q) := by
   have m : TransportedPatchValues U B (commutant (H p)) H (p 0) :=
     by
       constructor

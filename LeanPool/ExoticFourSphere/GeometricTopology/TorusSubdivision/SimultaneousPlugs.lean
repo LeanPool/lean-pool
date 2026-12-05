@@ -41,8 +41,12 @@ def middleHalf (p : HeightInterval) : Set ℝ := Ioo (p.a + (1/3)*p.length) (p.a
 lemma infinite_middle (p : HeightInterval) : p.middleHalf.Infinite :=
     Set.Ioo_infinite (by linarith [p.pos])
 lemma middle_subset (p : HeightInterval) : p.middleHalf ⊆ p.openInterval := by
-  have q := p.pos; rintro x (t : _ < x ∧ _); constructor; linarith [t.1]; unfold
-    HeightInterval.length at *; linarith [t.2]
+  have q := p.pos
+  rintro x (t : _ < x ∧ _)
+  constructor
+  · linarith [t.1]
+  · unfold HeightInterval.length at *
+    linarith [t.2]
 end HeightInterval
 
 variable {ι : Type} [Finite ι] {C : DisjointTori ι} (p : HeightInterval)

@@ -24,7 +24,7 @@ lemma detSign_conj : detSign Complex.conjCLE.toContinuousLinearMap = -1 := by
  apply detSign_minus
  change Complex.conjAe.toLinearEquiv.toLinearMap.det < 0
  simp
-lemma exists_plane_isomorphism_of_sign (x:ℤˣ):∃M: ℂ →L[ℝ] ℂ, M.IsInvertible ∧ detSign M = x:=by
+lemma exists_plane_isomorphism_of_sign (x : ℤˣ):∃M: ℂ →L[ℝ] ℂ, M.IsInvertible ∧ detSign M = x:=by
  rcases Int.units_eq_one_or x with e|e
  · exact ⟨_, iso_one _, by rw[detSign_one, e]⟩
  exact ⟨_, ContinuousLinearMap.isInvertible_equiv, e ▸ detSign_conj⟩
@@ -48,7 +48,7 @@ lemma FramedDisk.nullFrameLoop (a : FramedDisk f V) : HasNullFrameLoop f :=
       (by fun_prop) (fun _ w => ⟨w, rfl⟩))) a.localDiffeoAt
 
 lemma exists_thickening_with_sign {f : ℂ → complexTwoSpace}
-    (a :∀ x ∈ closedUnitDisk, ImmersionAt f x) {p : ℂ} (u : p ∈ closedUnitDisk) (s : ℤˣ) :
+    (a : ∀ x ∈ closedUnitDisk, ImmersionAt f x) {p : ℂ} (u : p ∈ closedUnitDisk) (s : ℤˣ) :
  ∃ d : ambientSelfMap, (∀ x ∈ closedUnitDisk, ThickeningAt d f x) ∧ detSign (differential d (p,
    0)) = s := by
  obtain ⟨d, i⟩ := exists_thickening_of_immersion a
@@ -82,11 +82,13 @@ lemma exists_framed_disk_in (o : IsOpen V)
      (compactOpenNhds_open isCompact_closedUnitDisk (.refl _) o a.mapsTo)).exists
  obtain ⟨t, h, z⟩ := exists_thickening_with_sign c.immersionAt (circle_mem_closedDisk 1)
    (detSign (differential f (circleInPlane 1)))
- have l : FramedDisk t V := ⟨fun x w => by rcases x with ⟨u, v⟩; rcases w with ⟨y,
-   rfl⟩; exact (h _ y).localDiffeoAt,
-    fun u e => by rw [diskMap, (h _ (mem_closedUnitDisk_iff.mpr e.le)).apply_zero]; exact r
-      (mem_closedUnitDisk_iff.mpr e.le)⟩
-
+ have l : FramedDisk t V := by
+   refine ⟨?_, ?_⟩
+   · rintro ⟨u, v⟩ ⟨y, rfl⟩
+     exact (h _ y).localDiffeoAt
+   · intro u e
+     rw [diskMap, (h _ (mem_closedUnitDisk_iff.mpr e.le)).apply_zero]
+     exact r (mem_closedUnitDisk_iff.mpr e.le)
  have g :∀ z ∈ zeroSlice closedUnitDisk, t z ∈ V := by
    rintro ⟨x, _⟩ ⟨u, rfl⟩
    exact (h x u).apply_zero ▸ r u
@@ -104,7 +106,7 @@ lemma exists_framed_disk_in (o : IsOpen V)
 
 variable {r : ℝ}
 lemma localDiffeoAt_rescaled (f : ambientSelfMap) (a : 0 < r)
-    (h :∀ x ∈ zeroSlice closedUnitDisk, LocalDiffeoAt f x ∧ f x ∈ V) :
+    (h : ∀ x ∈ zeroSlice closedUnitDisk, LocalDiffeoAt f x ∧ f x ∈ V) :
     ∀ x ∈ zeroSlice (closedDisk r), LocalDiffeoAt (f ∘ radialScaling r⁻¹) x ∧
       (f ∘ radialScaling r⁻¹) x ∈ V := by
  rintro ⟨x, _⟩ ⟨i, rfl⟩
@@ -118,12 +120,11 @@ lemma localDiffeoAt_rescaled (f : ambientSelfMap) (a : 0 < r)
 lemma framedDisk_fill
    (o : IsOpen V) (a : 0 < r) (p : r ≤ 1)
    (m : DiffeoOn f (zeroSlice (closedUnitAnnulus r))) (q : HasNullFrameLoop f)
-   (w :∀ x ∈ closedUnitAnnulus r,‖x‖<1 → diskMap f x ∈ V)
+   (w : ∀ x ∈ closedUnitAnnulus r, ‖x‖ < 1 → diskMap f x ∈ V)
    (t : TrivialBoundaryTransport V (f ∘ scaledCircle r)) :
    ∃g,FramedDisk g V ∧ f=ᶠ[𝓝ˢ (zeroSlice (closedUnitAnnulus r))] g:=by
  have h : MapsTo (radialScaling r) attachingCircle (zeroSlice (closedUnitAnnulus r)) := by
     rintro _ ⟨x, rfl⟩; exact scaledCircle_zeroSlice ⟨le_rfl, p⟩ a.le _
-
  have b : DiffeoOn (radialScaling r) attachingCircle := ⟨fun _ _ =>
    radialScaling_localDiffeoAt a.ne' _, (radialScaling_iso a.ne').injective.injOn⟩
  obtain ⟨d, i, s⟩ := exists_framed_disk_in o (b.join m h) (q.nullFrameLoop_after_scaling a p
@@ -143,7 +144,6 @@ lemma framedDisk_fill
  have z :∀ v ∈ zeroSlice closedUnitDisk, LocalDiffeoAt g v ∧ (‖v.1‖<1 → g v ∈ V) := by
    rintro ⟨z, _⟩ ⟨u, rfl⟩
    rcases le_total r ‖z‖ with e|e
-
    · have r1 : z ∈ closedUnitAnnulus r := ⟨e, mem_closedUnitDisk_iff.mp u⟩
      have r2 : (z, 0) ∈ zeroSlice (closedUnitAnnulus r) := ⟨r1, rfl⟩
      have g1 := x.filter_mono <|nhds_le_nhdsSet r2

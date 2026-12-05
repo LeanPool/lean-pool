@@ -24,6 +24,9 @@ open Set Function Topology TopologicalSpace Filter Metric
 noncomputable section
 variable {X : Type*} [MetricSpace X] [CompactSpace X]
 
+/--
+Homeomorphisms represented by mutually inverse maps fixing the complement of the support set.
+-/
 abbrev SupportedHomeomorphisms (S : Set X) :=
   {p : C(X, X) × C(X, X) | (∀ x, p.1 (p.2 x) = x ∧ p.2 (p.1 x) = x) ∧
     (∀ x ∉ S, p.1 x = x ∧ p.2 x = x)}
@@ -48,9 +51,11 @@ def act {S : Set X} (p : SupportedHomeomorphisms S) : X ≃ₜ X := {
   continuous_invFun := p.val.2.continuous
   left_inv := fun x => (p.prop.1 x).2
   right_inv := fun x => (p.prop.1 x).1 }
+/-- Package a homeomorphism and its inverse with the given support condition. -/
 def ofAct {S : Set X} (p : X ≃ₜ X) (h : ∀ x, x ∉ S → p x = x) : ↥(SupportedHomeomorphisms S) :=
   ⟨(p, p.symm), fun x => ⟨p.apply_symm_apply x, p.symm_apply_apply x⟩,
     fun x k => ⟨h x k, p.symm_apply_eq.mpr (h x k).symm⟩⟩
+/-- Swap the forward and inverse maps of a supported homeomorphism. -/
 def rev {S : Set X} (p : SupportedHomeomorphisms S) : ↥(SupportedHomeomorphisms S) :=
   ⟨p.val.swap, fun x => (p.prop.1 x).symm, fun x h => (p.prop.2 x h).symm⟩
 

@@ -106,7 +106,6 @@ lemma TrivialBoundaryTransport.exists_spanningDisk
  obtain ⟨g, c, w⟩ := s.hasDiskExtension
     ((h.toContinuousInto.comp v (mapsTo_univ ..)).continuous.comp
         (continuous_iff_continuousAt.mpr fun _ => (smoothAt_sphereIsometry _ _).continuousAt))
-
  let r : ℂ → unitEuclideanDisk 2 := fun z => if p : z ∈ closedUnitDisk then
     ⟨circleIsometry z, mem_closedBall_zero_iff.mpr (le_of_eq_of_le (circleIsometry.norm_map z)
       (mem_closedUnitDisk_iff.mp p))⟩ else 0
@@ -118,8 +117,11 @@ lemma TrivialBoundaryTransport.exists_spanningDisk
  funext z; have e := congr_fun w (sphereIsometry circleIsometry z)
  simp only [comp_apply, t, sphereIsometry_symm] at e
  change (g (r z.val)).val = _
- rw[show r z.val = sphereToDisk (sphereIsometry circleIsometry z) by unfold r; rw[dite_eq_left
-   (circle_mem_closedDisk z)]; rfl, e]
+ have hr : r z.val = sphereToDisk (sphereIsometry circleIsometry z) := by
+   unfold r
+   rw [dite_eq_left (circle_mem_closedDisk z)]
+   rfl
+ rw [hr, e]
  simp [f, h.mapsInto z]
 
 lemma SpanningDisk.trivialBoundaryTransport {g} (x : SpanningDisk V a g) :
@@ -134,7 +136,7 @@ lemma TrivialBoundaryTransport.exists_compact_support (d : TrivialBoundaryTransp
      x.boundary_eq ▸ TrivialBoundaryTransport.of_disk_restriction (V :=
        f '' closedUnitDisk) (fun _ i => mem_image_of_mem _ i) x.continuousOn⟩
 
-lemma TrivialBoundaryTransport.map {Y : Type}[TopologicalSpace Y] {f : X → Y} {L : Set Y}
+lemma TrivialBoundaryTransport.map {Y : Type} [TopologicalSpace Y] {f : X → Y} {L : Set Y}
     (d : TrivialBoundaryTransport V a)
   (c : ContinuousOn f V) (m : MapsTo f V L) : TrivialBoundaryTransport L (f ∘ a) :=
   ⟨d.toContinuousInto.comp c m, fun _ g => d.trivialTransport _ (g.pullback c m)⟩

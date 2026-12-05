@@ -125,6 +125,9 @@ lemma MatchesOnOverlap.glue_diffeomorphisms [Nonempty M] [Nonempty T]
     exact r j
   exact w (vt n)
 
+/--
+The condition `∃ e : L ≃ₜ T, IsDiffeomorphism ⇑e ∧ a •• b = (homeomorphTrace e).withCylinder`.
+-/
 def CompositeIsDiffeomorphism (a : Trace L N) (b : Trace N T) :=
   ∃ e : L ≃ₜ T, IsDiffeomorphism ⇑e ∧ a •• b = (homeomorphTrace e).withCylinder
 

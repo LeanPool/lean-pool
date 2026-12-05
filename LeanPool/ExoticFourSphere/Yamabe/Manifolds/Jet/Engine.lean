@@ -384,6 +384,7 @@ structure Candidate where
   /-- Priority of `Candidate`, of type `Nat`. -/
   priority : Nat
 
+/-- Order candidates by decreasing priority, preferring local proofs at equal priority. -/
 def Candidate.le (a b : Candidate) : Bool :=
   if a.priority == b.priority then
     match a.proof, b.proof with
@@ -540,6 +541,7 @@ abbrev ContextKey := Array (FVarId × Expr × Option Expr × LocalDeclKind)
 /-- Abbreviation for `ContextKey × Expr`. -/
 abbrev CacheKey := ContextKey × Expr
 
+/-- Record local declaration identifiers, types, values, and kinds as the cache key. -/
 def contextKey : MetaM ContextKey := do
   return (← getLCtx).foldl (fun a d => a.push (d.fvarId, d.type, d.value?, d.kind)) #[]
 
@@ -555,6 +557,7 @@ structure State where
 /-- Abbreviation for `StateRefT State MetaM`. -/
 abbrev M := StateRefT State MetaM
 
+/-- Fetch or build the index of local jet rules for the current context. -/
 def index (d : Data) (k : ContextKey) : M Index := do
   if let some i := (← get).indices[k]? then return i
   let i ← localRules d

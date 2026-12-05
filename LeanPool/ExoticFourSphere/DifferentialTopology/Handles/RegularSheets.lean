@@ -51,6 +51,7 @@ lemma exists_joined_neighborhood [LocallyPathConnectedSpace X]
           |>.mono fun _ t => ⟨t, JoinedIn.symm t⟩)
        (by intros; exact JoinedIn.trans ‹_› ‹_›) v i, fun _ n _ t => (JoinedIn.symm n).trans t⟩
 
+/-- The condition `∃ A, IsOpen A ∧ K ⊆ A ∧ A ⊆ V ∧ InessentialIn V A`. -/
 def HasInessentialNeighborhood (V K : Set X) :=
  ∃ A, IsOpen A ∧ K ⊆ A ∧ A ⊆ V ∧ InessentialIn V A
 
@@ -78,8 +79,10 @@ lemma exists_homotopy_near_compact [SmoothRetract X] {f : X → X}
     apply isCompact_Icc.eventually_uniform_on_compact
     intro t e
     have s : Continuous (fun p : X × ℝ => ((p.2, p.1), f p.1)) := by fun_prop
-    exact (s.tendsto (x, t)).eventually (SmoothAt.eventually (by dsimp; rw [d x m]; exact
-      mix_smoothAt ..))
+    exact (s.tendsto (x, t)).eventually (SmoothAt.eventually (by
+      dsimp
+      rw [d x m]
+      exact mix_smoothAt ..))
  refine ⟨_, isOpen_interior, fun _ m => i m, interpolateMaps id f, ⟨?_, mapsTo_univ _ _,?_,?_,
    by simp⟩⟩
  · intro z v

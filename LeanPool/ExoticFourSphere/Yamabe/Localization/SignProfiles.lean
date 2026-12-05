@@ -46,6 +46,7 @@ def SpeedBound (b : V → ℝ) (z : V) (x k C e : ℝ) : Prop :=
 /-- Continuous error densities. -/
 def errL (x d k : ℝ) : ℝ := x * d ^ 2 + x * k + τ x
 
+/-- The error term from a squared radius and the coefficient loss. -/
 def errA (x r k : ℝ) : ℝ := x * r ^ 2 + x * k
 
 /-- Here `r` and `d` denote distances to R and R ∪ P ∪ N.

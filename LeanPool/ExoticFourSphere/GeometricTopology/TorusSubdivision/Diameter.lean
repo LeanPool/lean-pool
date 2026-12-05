@@ -44,13 +44,14 @@ lemma first (A) (d : A ∈ v.collapseFamily) (k : ℕ) (u : A ∉ (v.stage k).co
   generalize m : Nat.find d = n
   have v' : A ∈ (v.stage n).collapseSets := m ▸ Nat.find_spec d
   have t : k < n := lt_of_not_ge (fun t => u (v.collapseSets_monotone t v'))
-  rcases n with _|n; omega
+  rcases n with _ | n
+  · omega
   exact ⟨n, Nat.le_of_lt_succ t, (v.refines n).new_collapseSet A ⟨v', Nat.find_min d (by omega)⟩⟩
 lemma subset_remainingBands (n) (g) (h : g ∈ v.collapseFamily \ (v.stage n).collapseSets) : g ⊆
     (v.stage n).remainingBands := by
   obtain ⟨m, e, i, t⟩ := v.first g h.1 _ h.2; exact t.trans ((subset_iUnion (fun i =>
     (v.cell m i).remainder) i).trans (v.remainders_antitone e))
-lemma subset_initial_remainder {g} (h : g ∈ v.collapseFamily\ p.collapseSets) :
+lemma subset_initial_remainder {g} (h : g ∈ v.collapseFamily \ p.collapseSets) :
     g ⊆ p.remainingBands := by
   rw [← v.initial]; exact v.subset_remainingBands _ _ ⟨h.1, by rw [v.initial]; exact h.2⟩
 lemma from_body (i : v.collapseFamily) (j) (h : j ∈ v.collapseSet i) :
@@ -87,7 +88,9 @@ theorem peek_wire (i : v.collapseFamily) : ∃ n, ∃ x ∈ v.collapseSet i, x �
   have o : closure (⋃ i, v.collapseSet i) ⊆ i.val ∪ A := by
     refine closure_minimal ?_ ((v.nullDecomposition.closed i).union c)
     intro z m; obtain ⟨j, t⟩ := mem_iUnion.mp m
-    by_cases k : i = j; subst j; exact Or.inl t
+    by_cases k : i = j
+    · subst j
+      exact Or.inl t
     by_cases f : j.val ∈ (v.stage n).collapseSets
     · exact Or.inr (.inr ⟨_, ⟨f, mt Subtype.ext (Ne.symm k)⟩, t⟩)
     exact Or.inr (.inl ((v.subset_remainingBands n _ ⟨j.prop, f⟩) t))
@@ -114,7 +117,8 @@ theorem approximationData :
   · rw [sUnion_eq_biUnion]; exact p.finite_collapseSets.isClosed_biUnion fun i d =>
     (p.compact_collapseSets _ d).isClosed
   · obtain ⟨g, d, u⟩ := h; exact v.from_body ⟨_, v.mem_collapseFamily _ d⟩ x u
-  by_cases e : x ∈ p.modelSet; exact Or.inl e
+  by_cases e : x ∈ p.modelSet
+  · exact Or.inl e
   exact Or.inr ((p.exact_cover e).resolve_left h)
 
 theorem have_tableau (p : SubdivisionStage f) (h : Refinable f) : Nonempty (RefinementSystem p)

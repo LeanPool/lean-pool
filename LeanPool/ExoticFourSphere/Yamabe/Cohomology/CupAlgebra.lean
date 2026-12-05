@@ -35,6 +35,7 @@ structure ProductData (V : Type*) [AddCommGroup V] [Module ℚ V] where
   mul_smul (x y : V) (r : ℚ) : mul x (r • y) = r • mul x y
   smul_mul (x y : V) (r : ℚ) : mul (r • x) y = r • mul x y
 
+/-- Extract the product data from a rational algebra. -/
 def ProductData.ofAlgebra (V : Type*) [Ring V] [Algebra ℚ V] : ProductData V where
   e := 1
   mul := (· * ·)
@@ -48,6 +49,7 @@ def ProductData.ofAlgebra (V : Type*) [Ring V] [Algebra ℚ V] : ProductData V w
 
 variable {V : Type*} [AddCommGroup V] [Module ℚ V] (D : ProductData V)
 
+/-- Recover the ring structure from the given product data. -/
 abbrev ProductData.toRing (D : ProductData V) : Ring V where
   toAddCommGroup := inferInstance
   mul := D.mul
@@ -60,6 +62,7 @@ abbrev ProductData.toRing (D : ProductData V) : Ring V where
   left_distrib := D.mul_add
   right_distrib := D.add_mul
 
+/-- Recover the rational algebra structure from the given product data. -/
 abbrev ProductData.toMonopole : letI := D.toRing; Algebra ℚ V :=
   letI := D.toRing
   Algebra.ofModule (fun r x y => D.smul_mul x y r) (fun r x y => D.mul_smul x y r)

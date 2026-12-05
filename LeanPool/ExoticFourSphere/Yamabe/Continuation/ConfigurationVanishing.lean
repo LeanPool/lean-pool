@@ -33,7 +33,7 @@ open scoped Yamabe.NormedInstances
 
 sobModel X (Rn 4)
 
-public theorem even_config_aux [CompactSpace X] [Boundaryless X]
+public theorem even_config_aux [CompactSpace X]
     (h : RoundSphere.DiffeomorphicSphere X)
     (P : Bundle X SpinGaugeGroup) [Fact (P.Regular ⊤)]
     (m : ℕ) [HighOrder m] (a : AffineAction (SobolevGaugeGroup P (m + 1)) (ConfigurationSpace P m))

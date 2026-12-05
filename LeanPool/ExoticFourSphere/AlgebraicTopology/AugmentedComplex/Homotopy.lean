@@ -33,12 +33,14 @@ structure ChainHomotopy (f g : Hom A B) where
   homotopy_succ : ∀ {n} (x : A.M (n + 1)), f.f x - g.f x = B.d (l x)+l (A.d x)
 namespace ChainHomotopy
 variable (O : ChainHomotopy f g) (P : C.Hom A)
+/-- Compose chain homotopies by adding their homotopy operators. -/
 def trans (K : ChainHomotopy g h) : ChainHomotopy f h :=
   ⟨O.l + K.l, fun x => by rw [← sub_add_sub_cancel (f.f x) (g.f x), O.homotopy_zero,
     K.homotopy_zero, LinearMap.add_apply, map_add], fun x => by
    rw [← sub_add_sub_cancel (f.f x) (g.f x), O.homotopy_succ, K.homotopy_succ,
      LinearMap.add_apply, LinearMap.add_apply, map_add]
    abel⟩
+/-- Precompose a chain homotopy with a chain map. -/
 def pre : ChainHomotopy (P.compose f) (P.compose g) :=
   ⟨O.l ∘ₗ P.f, fun x => O.homotopy_zero (P.f x), fun x => (O.homotopy_succ (P.f x)).trans
     (congrArg₂ (·+·) rfl (congrArg (fun y => O.l y) (P.comm x)))⟩
@@ -54,10 +56,12 @@ theorem homologous : f.homologyMap n = g.homologyMap n := by
 abbrev PreservesSubcomplex (T : A.Subcomplex) (U : B.Subcomplex) := ∀ n, @T.S n ≤ U.S.comap O.l
 -- δ descends whenever supports kept
 variable {T : A.Subcomplex} {U : B.Subcomplex}
+/-- Restrict a chain homotopy that preserves the given subcomplexes. -/
 def restrictHomotopy (F : T.MapsInto U f) (G : T.MapsInto U g) (H : O.PreservesSubcomplex T U) :
     ChainHomotopy (subcomplexMap F) (subcomplexMap G) :=
   ⟨(O.l ∘ₗ T.S.subtype).codRestrict _ fun x => H _ x.2,
     fun x => Subtype.ext (O.homotopy_zero x.1), fun x => Subtype.ext (O.homotopy_succ x.1)⟩
+/-- Descend a subcomplex-preserving homotopy to the quotient complexes. -/
 def quotientHomotopy (F : T.MapsInto U f) (G : T.MapsInto U g) (H : O.PreservesSubcomplex T U) :
     ChainHomotopy (relativeMap F) (relativeMap G) := by
   let l (n) : T.quotientComplex.M n →ₗ[k] U.quotientComplex.M (n + 1) := T.S.mapQ U.S O.l (H n)

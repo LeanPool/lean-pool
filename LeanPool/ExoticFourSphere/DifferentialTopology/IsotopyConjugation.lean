@@ -25,16 +25,18 @@ variable {X Y : Type}
 
 lemma _root_.ExoticFourSphere.DifferentialTopology.mapsTo_of_eq_id_outside {X : Type} {f : X →
   X} {U : Set X}
-    (a : Injective f) (h :∀ x ∉ U, f x = x) : MapsTo f U U :=
+    (a : Injective f) (h : ∀ x ∉ U, f x = x) : MapsTo f U U :=
  fun _ m => by_contra fun v => v ((a (h _ v).symm) ▸ m)
 
-lemma DiffeoOn.upper {f : X → Y} {U : Set X} (a : DiffeoOn f U) (o : IsOpen U) : IsOpen (f '' U) :=
- isOpen_iff_mem_nhds.2 <|by rintro _ ⟨x, m, rfl⟩; exact (a.localDiffeoAt _ m).image_mem_nhds
-   (o.mem_nhds m)
+lemma DiffeoOn.upper {f : X → Y} {U : Set X} (a : DiffeoOn f U) (o : IsOpen U) :
+    IsOpen (f '' U) := by
+  apply isOpen_iff_mem_nhds.2
+  rintro _ ⟨x, m, rfl⟩
+  exact (a.localDiffeoAt _ m).image_mem_nhds (o.mem_nhds m)
 
 lemma DiffeoOn.transfer {f : X → Y} {U : Set X}
-    (a:DiffeoOn f U)(o:IsOpen U){e:X≃ₜX}(b:IsAmbientIsotopyEnd e U):
-    ∃d:Y≃ₜY,IsAmbientIsotopyEnd d (f '' U) ∧ ∀x∈U,d (f x)=f (e x):=by
+    (a : DiffeoOn f U) (o : IsOpen U) {e : X ≃ₜ X} (b : IsAmbientIsotopyEnd e U) :
+    ∃ d : Y ≃ₜ Y, IsAmbientIsotopyEnd d (f '' U) ∧ ∀ x ∈ U, d (f x) = f (e x) := by
  obtain ⟨p, c, l, m, K, k, i, j⟩ := b
  let F (z : ℝ×X) := f (p z)
  have H (t : ℝ) : MapsTo (fun x => p (t, x)) K K := mapsTo_of_eq_id_outside (c.of_track
@@ -99,7 +101,6 @@ lemma SupportedIsotopy.ambientIsotopy
    _).embeddingOn, fun x _ => w.jointlySmooth t z x⟩
  have f t (z : t ∈ timeInterval) : FixedGermCondition p t K Kᶜ := by
    refine fixedGermCondition_open (fun x _ => ((w.diffeo t z).localDiffeoAt x).same) ?_
-
    exact fun _ _ => Eventually.of_forall fun u v =>
       let n : u.2 ∉ K := fun h => v (w.maps _ z h)
       (w.supported _ _ n).trans (w.supported _ _ n).symm
@@ -133,7 +134,6 @@ lemma SupportedIsotopy.transfer
  choose f h using v
  let u (z : ℝ×Y) := f z.1 z.2
  have fixed (s : ℝ) (d : s ∈ timeInterval) {y : Y} (r : y ∉ g '' K) : u (s, y) = y := by
-
     by_cases z : y ∈ g '' U
     · obtain ⟨x, m, rfl⟩ := z
       exact ((h s d).2 x m).trans (congr_arg _ (w.supported _ _ fun t => r ⟨x, t, rfl⟩))
@@ -153,7 +153,6 @@ lemma SupportedIsotopy.transfer
        ).comp (f := fun z : ℝ×Y => (z.1, v z.2))
           (continuousAt_fst.prodMk (j.inverseSmoothAt.continuousAt.comp (f :=
             Prod.snd) continuousAt_snd))
-
    refine e.continuousWithinAt.congr_of_eventuallyEq ?_
       (((h s d).2 _ (i m)).trans (by rw [j.leftInverse_apply]))
    have t : ∀ᶠ z in 𝓝 (g x), v z∈U := j.inverseSmoothAt.continuousAt.eventually (o.mem_nhds (by
@@ -171,19 +170,21 @@ lemma SupportedIsotopy.transfer
 variable {A : Set ℝ} {W : Set X} {b : X → ℝ}
 
 lemma IsAmbientIsotopyEnd.interpolate_diffeomorphisms {e : ℝ ≃ₜ ℝ} (m : IsAmbientIsotopyEnd e A)
-    {t : ℝ} (d : t∈timeInterval) :
+    {t : ℝ} (d : t ∈ timeInterval) :
     IsDiffeomorphism (fun r => r + t*(e r - r)) := by
  have h (r) : IncreasingAt (fun z => z + t*(e z - z)) r := by
     have q := m.smoothAt r
     refine ⟨by fun_prop,?_⟩
-    simp [differentialProc, tangentProjection_eq_id]
+    have hd : differential (fun z => z + t * (e z - z)) r 1 =
+        1 + t * (differential e r 1 - 1) := by
+      simp [differentialProc, tangentProjection_eq_id]
+    rw [hd]
     have u := (m.increasingAt r).positiveDerivative
     rcases (show 0 ≤ t ∧ t ≤ 1 from d) with ⟨l, h⟩
     rcases eq_or_lt_of_le l with p|p
     · simp [←p]
     nlinarith
  refine ⟨fun r => (h r).localDiffeoAt, (IncreasingAt.increasing h).injective, fun r => ?_⟩
-
  let a := min r (e.symm r)
  let z := max r (e.symm r)
  have u := IncreasingAt.increasing m.increasingAt
@@ -215,7 +216,6 @@ lemma exists_supported_vertical_isotopy
  let p (a : ℝ × (ℝ × X)) := (a.2.1 + a.1 * b a.2.2 * (e a.2.1 - a.2.1), a.2.2)
  refine ⟨p, _, k.prod y.compactSupport, prod_mono i l,?_, fun _ _ => by simp [p, u],
    fun _ _ _ => rfl⟩
-
  have q := y.smoothAt
  have a := m.smoothAt
  refine ⟨by unfold p; fun_prop, fun s d => ?_, by simp [p],?_⟩

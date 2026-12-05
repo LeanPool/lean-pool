@@ -54,11 +54,11 @@ lemma planeCircleParam_once {p : timeParameter → X} (e : p 0 = p 1) {x y}
  have h : i ≤ 1 := by
    exact_mod_cast (show (i : ℝ) ≤ 1 from by linarith [x.prop.2, y.prop.1])
  interval_cases i <;> norm_num at j
- · rwa [show x = 0 from Subtype.ext (by show x.val = 0; linarith [x.prop.1, y.prop.2]),
-    show y = 1 from Subtype.ext (by show y.val = 1; linarith [x.prop.1, y.prop.2])]
+ · rwa [show x = 0 from Subtype.ext (by change x.val = 0; linarith [x.prop.1, y.prop.2]),
+    show y = 1 from Subtype.ext (by change y.val = 1; linarith [x.prop.1, y.prop.2])]
  · exact congr_arg p (Subtype.ext (by linarith))
- rw [show y = 0 from Subtype.ext (by show y.val = 0; linarith [x.prop.2, y.prop.1]),
-    show x = 1 from Subtype.ext (by show x.val = 1; linarith [x.prop.2, y.prop.1]), e]
+ rw [show y = 0 from Subtype.ext (by change y.val = 0; linarith [x.prop.2, y.prop.1]),
+    show x = 1 from Subtype.ext (by change x.val = 1; linarith [x.prop.2, y.prop.1]), e]
 
 lemma planeCircleParam_ends : planeCircleParam 1 = planeCircleParam 0 := by simp [planeCircleParam]
 
@@ -83,13 +83,13 @@ lemma TrivialForAllTransports.hasDiskExtension {f : unitEuclideanSphere 2 → X}
  have j : Continuous P := by
    let F := Prod.map (id (α := timeParameter)) planeCircleParam
    have t : Continuous F := continuous_id.prodMap planeCircleParam_cont
-   apply (t.isClosedMap.isQuotientMap t ?_).continuous_iff.mpr
+   have hf : Function.Surjective F := Function.surjective_id.prodMap planeCircleParam_surj
+   apply (t.isClosedMap.isQuotientMap t hf).continuous_iff.mpr
    convert! v.continuous
    ext ⟨r, t⟩
    refine planeCircleParam_once (p := fun t => u (r, t))
       ((v.startFixed r).trans ((congr_arg f planeCircleParam_ends).symm.trans (v.endFixed
         r).symm)) (w _)
-   exact Function.surjective_id.prodMap planeCircleParam_surj
  exact HasDiskExtension.edges (homotopicOn_of_unitInterval j (fun x =>
    (v.left _).trans (congr_arg f (w x)))
     (fun x => v.right _)) (HasDiskExtension.const (p 0))

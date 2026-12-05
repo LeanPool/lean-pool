@@ -53,11 +53,11 @@ lemma maps_frontier {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f :
   apply p.continuous.frontier_preimage_subset _
   rwa [preimage_image_eq S p.injective]
 
-lemma changeHeight_apply (b : ℝ ≃ₜ ℝ) (x: OpenSolidTorus) (s:ℝ) :
-    ((Homeomorph.refl OpenSolidTorus).prodCongr b : BandSpace≃ₜ _) (x,s)=(x,b s) := rfl
+lemma changeHeight_apply (b : ℝ ≃ₜ ℝ) (x : OpenSolidTorus) (s : ℝ) :
+    ((Homeomorph.refl OpenSolidTorus).prodCongr b : BandSpace ≃ₜ _) (x,s)=(x,b s) := rfl
 
 /-- Change height defined by `(Homeomorph.refl _).prodCongr e`. -/
-def changeHeight (e : ℝ≃ₜℝ) : BandSpace≃ₜ BandSpace := (Homeomorph.refl _).prodCongr e
+def changeHeight (e : ℝ ≃ₜ ℝ) : BandSpace ≃ₜ BandSpace := (Homeomorph.refl _).prodCongr e
 
 lemma transport_img (v : ℝ ≃ₜ ℝ) (B : Set OpenSolidTorus) (z : Set ℝ) :
     B ×ˢ (v '' z) = changeHeight v '' (B ×ˢ z) := by
@@ -102,9 +102,10 @@ omit [Finite ι] in
 lemma exists_boundary_point : ∃ x ∈ v.half, x ∈
     (C.charts i).boundaryImage ×ˢ v.t.q.openInterval ∧ x ∈ frontier v.plugImage := by
   obtain ⟨x, ⟨t, v'⟩, a⟩ := f.boundary_control
-  have V : v.η x.2 ∈ v.t.q.openInterval := by rw [← HeightInterval.interior_interval,
-    v.image_interval, ← Homeomorph.image_interior, HeightInterval.interior_interval]; exact
-    mem_image_of_mem _ v'
+  have V : v.η x.2 ∈ v.t.q.openInterval := by
+    rw [← HeightInterval.interior_interval, v.image_interval, ← Homeomorph.image_interior,
+      HeightInterval.interior_interval]
+    exact mem_image_of_mem _ v'
   exact ⟨changeHeight v.η x, ⟨(C.charts i).boundary_subset t, Ioo_subset_Icc_self V⟩, ⟨t, V⟩,
     maps_frontier a (changeHeight _).isEmbedding⟩
 

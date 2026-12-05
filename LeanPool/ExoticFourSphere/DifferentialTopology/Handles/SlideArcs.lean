@@ -49,8 +49,9 @@ lemma localDiffeoAt_initialSlideChart : LocalDiffeoAt initialSlideChart (0, 0) :
 
 /-- Outer pole defined by `(2 : ℝ) • north.val`. -/
 def outerPole : euclidean 3 := (2 : ℝ) • north.val
-@[simp] lemma framedDisk_norm : ‖outerPole‖= 2 := by rw [outerPole, norm_smul,
-  unitSphere.unit]; norm_num
+@[simp] lemma framedDisk_norm : ‖outerPole‖ = 2 := by
+  rw [outerPole, norm_smul, unitSphere.unit]
+  norm_num
 
 def terminalSlideChart (z : slideSpace) : attachingChartDomain 2 3 :=
     ((splitLastAxis 1).stereographic z.2.2, fromPolar ((splitLastAxis 2).stereographic z.2.1,
@@ -77,7 +78,8 @@ lemma initialSlideChart_axis (u : euclidean 2) :
    initialSlideChart (0, u, 0) = ((splitLastAxis 2).stereographic u, 0)
      := by simp [initialSlideChart,←Prod.mk_zero_zero]
 @[simp] lemma initialSlideChart_zero : initialSlideChart (0, 0) = (north, 0) := by
- show initialSlideChart (0, 0, 0) = _; rw [initialSlideChart_axis,
+ change initialSlideChart (0, 0, 0) = _
+ rw [initialSlideChart_axis,
    (splitLastAxis 2).zero_stereographic]
 
 lemma initialSlideChart_mem_core (z : slideSpace) (e : (initialSlideChart z).2 = 0) :
@@ -91,14 +93,14 @@ def circlePole := (splitLastAxis 1).pole
 @[simp] lemma terminalSlideChart_endpoint : terminalSlideChart (1, 0) = (circlePole, 0) := by
  simp [terminalSlideChart, fromPolar, outerPole, circlePole, north]; norm_num
 
-lemma terminalSlideChart_mem_core : ∀ᶠz in 𝓝 ((1,0) : slideSpace),
+lemma terminalSlideChart_mem_core : ∀ᶠ z in 𝓝 ((1,0) : slideSpace),
    (terminalSlideChart z).2 = 0 → z.1 = 1 ∧ z.2.1 = 0 := by
  filter_upwards [(continuous_fst).tendsto ((1, 0) : slideSpace)
                   (Ioi_mem_nhds (show 0<(1 : ℝ) by norm_num))] with z (w : 0 < z.1) e
  have p := sub_eq_zero.mp e
  have l := Prod.mk.inj ((diffeoOn_fromPolar (euclidean 3)).injOn
-     (by show 0 < z.1 + 1; positivity)
-     (show (north, (2 : ℝ)) ∈ _ from by show 0<(2 : ℝ); positivity)
+     (by change 0 < z.1 + 1; positivity)
+     (show (north, (2 : ℝ)) ∈ _ from by change 0 < (2 : ℝ); positivity)
      p)
  exact ⟨by linarith [l.2],
    ((splitLastAxis 2).diffeoOn_stereographic.injOn trivial trivial (l.1.trans (splitLastAxis
@@ -134,7 +136,7 @@ structure SlideEndpointConditions (p : FramedTwoSpheres J Y) (l : UniformAttachi
    initialIncidence : ∀ k x, g z = coreSphere p k x → k = j ∧ z.1 = 0 ∧ z.2.2 = 0 ∧ x
      = (splitLastAxis 2).stereographic z.2.1
    terminalIncidence : g z ∈ coreImages l → z.1 = 1 ∧ z.2.1 = 0
-omit [TopologicalSpace Y][SmoothRetract Y][Finite I][Finite J] in
+omit [TopologicalSpace Y] [SmoothRetract Y] [Finite I] [Finite J] in
 lemma SlideEndpointConditions.initial_time_of_mem_core (v : SlideEndpointConditions p l j g z)
     (e : g z ∈ coreImages p) : z.1 = 0 := by
  obtain ⟨k, x, w⟩ := mem_iUnion.1 e
@@ -157,10 +159,11 @@ omit [Finite I] in lemma AdmissibleAttachingMaps.targetSlide_localDiffeoAt (b
 omit [Finite J] in
 lemma initial_slideEndpointConditions (a : AdmissibleAttachingMaps p)
     (b : AdmissibleAttachingMaps l) (d : Disjoint (coreImages p) (coreImages l)) (j : J) :
-    ∀ᶠz in 𝓝 (0,0), SlideEndpointConditions p l j (sourceSlide p j) z:=by
- have r : sourceSlide p j (0, 0) ∈ openExterior l :=
-   (disjoint_left.1 d) (by rw[sourceSlide, comp_apply, initialSlideChart_zero]; exact
-     mem_coreImages ..)
+    ∀ᶠ z in 𝓝 (0,0), SlideEndpointConditions p l j (sourceSlide p j) z:=by
+ have atSource : sourceSlide p j (0, 0) ∈ coreImages p := by
+   rw [sourceSlide, comp_apply, initialSlideChart_zero]
+   exact mem_coreImages ..
+ have r : sourceSlide p j (0, 0) ∈ openExterior l := disjoint_left.mp d atSource
  filter_upwards [(a.sourceSlide_localDiffeoAt j).smoothAt.continuousAt.eventually
    (b.isOpen_openExterior.eventually_mem r),
     ((localDiffeoAt_initialSlideChart.smoothAt.continuousAt |>.snd).norm).eventually
@@ -177,10 +180,11 @@ lemma initial_slideEndpointConditions (a : AdmissibleAttachingMaps p)
 omit [Finite I] in
 lemma terminal_slideEndpointConditions (a : AdmissibleAttachingMaps p)
     (b : AdmissibleAttachingMaps l) (d : Disjoint (coreImages p) (coreImages l)) (j : J) (i : I) :
-   ∀ᶠz in 𝓝 (1,0), SlideEndpointConditions p l j (targetSlide l i) z:=by
- have r : targetSlide l i (1, 0) ∈ openExterior p :=
-    (disjoint_right.1 d) (by rw[targetSlide, comp_apply, terminalSlideChart_endpoint]; exact
-      mem_coreImages ..)
+   ∀ᶠ z in 𝓝 (1,0), SlideEndpointConditions p l j (targetSlide l i) z:=by
+ have atTarget : targetSlide l i (1, 0) ∈ coreImages l := by
+   rw [targetSlide, comp_apply, terminalSlideChart_endpoint]
+   exact mem_coreImages ..
+ have r : targetSlide l i (1, 0) ∈ openExterior p := disjoint_right.mp d atTarget
  filter_upwards [(b.targetSlide_localDiffeoAt i).smoothAt.continuousAt.eventually
    (a.isOpen_openExterior.eventually_mem r),
      localDiffeoAt_terminalSlideChart.smoothAt.continuousAt.snd.norm.eventually
@@ -273,7 +277,7 @@ structure SlidePath (p : FramedTwoSpheres J Y) (l : UniformAttachingMaps I 2 3 Y
    diffeoOn : DiffeoOn g (A ×ˢ W)
    endpointConditions : ∀ z ∈ A ×ˢ W, SlideEndpointConditions p l j g z
    sourceChart : g=ᶠ[𝓝 (0,0)] sourceSlide p j
-   targetChart : ∀ᶠz in 𝓝 (1,0), z.2.2 = 0 → g z = targetSlide l i z
+   targetChart : ∀ᶠ z in 𝓝 (1,0), z.2.2 = 0 → g z = targetSlide l i z
 
 omit [CompactSpace Y] in
 lemma exists_slidePath_with_charts (a : AdmissibleAttachingMaps p)
@@ -325,8 +329,10 @@ lemma exists_slidePath_with_charts (a : AdmissibleAttachingMaps p)
  refine ⟨g, A, W, t, u', v, c, o, l', fun _ j => r j, e1,?_⟩
  filter_upwards [e2] with z e h
  rw[e, changeNormalFrame]
- exact congrArg _ (Prod.ext rfl (show N z.2 = z.2 by rw[←Prod.mk.eta (p := z.2),
-   h]; apply (u _ y).2))
+ have fixedFrame : N z.2 = z.2 := by
+   rw [← Prod.mk.eta (p := z.2), h]
+   apply (u _ y).2
+ exact congrArg _ (Prod.ext rfl fixedFrame)
 
 end DifferentialTopology.Handles
 

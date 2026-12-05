@@ -38,6 +38,9 @@ def select {I J : Type}
     (w : J → I) (f : UniformAttachingMaps I p q X) : UniformAttachingMaps J p q X :=
   fun j => f (w j)
 
+/--
+Split at partition defined by `sumAttachingMaps (select (u ∘ .inl) f) (select (u ∘ .inr) f)`.
+-/
 def splitAtPartition (u : J ⊕ D ≃ I) (f : UniformAttachingMaps I p q X) :=
   sumAttachingMaps (select (u ∘ .inl) f) (select (u ∘ .inr) f)
 
@@ -46,7 +49,7 @@ lemma splitAtPartition_eq (u : J ⊕ D ≃ I) (f : UniformAttachingMaps I p q X)
     splitAtPartition u f = reframe u (constantIndexEquiv J D p) (constantIndexEquiv J D q) f :=
   funext (Sum.rec (fun _ => rfl) (fun _ => rfl))
 
-omit [CompactSpace X] [CompactSpace Y] in
+omit [CompactSpace X] [CompactSpace Y] [Finite I] in
 lemma FramedSurgery.cut (u : J ⊕ D ≃ I) (b : FramedSurgery f g c) :
     FramedSurgery (splitAtPartition u f) (splitAtPartition u g) c := by
   rw [splitAtPartition_eq, splitAtPartition_eq]; apply b.reframe

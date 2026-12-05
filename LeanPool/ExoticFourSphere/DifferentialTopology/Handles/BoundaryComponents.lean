@@ -58,8 +58,9 @@ lemma attachment_class_formula (a : AdmissibleAttachingMaps l)
        (unitDisk.le _)⟩⟩
  have j := homotopicOn_of_unitInterval (f := fun x => attachingMap l ⟨i, x⟩)
    (g := coreSphere l i ∘ Prod.fst)
-   (a.continuousInjection.continuous.comp (show Continuous p by unfold p; exact
-     continuous_sigmaMk.comp (by fun_prop)))
+   (a.continuousInjection.continuous.comp (show Continuous p by
+     unfold p
+     exact continuous_sigmaMk.comp (by fun_prop)))
    (fun x => congr_arg _ (show p (0, x) = ⟨i, x⟩ by simp [p]))
    (by intro x; change l i (_, _) = l i (_, _); simp [p])
  rw [inducedMapH₂_homotopicOn j,←inducedMapH₂_comp continuous_fst (continuous_iff_continuousAt.mpr
@@ -76,12 +77,14 @@ lemma AdmissibleAttachingMaps.attachment_class_formula [Nonempty M]
  simp_rw [Handles.attachment_class_formula a] at c
  exact ⟨_, c⟩
 
-lemma before_attachingRegion {U : CompactHausdorff} {W : CompactHausdorff}
+omit [Fintype I] in
+lemma before_attachingRegion [Finite I] {U : CompactHausdorff} {W : CompactHausdorff}
     {c : attachingRegions (constantIndex I 3) (constantIndex I 2) → U}
     {m : U → W} {t}
     (p : CompactPushout c (attachingFaces (constantIndex I 3) (constantIndex I 2)) m t)
     {x} (e : inducedMapH₂ m x = 0) :
  ∃ y, inducedMapH₂ c y = x := by
+ let : Fintype I := Fintype.ofFinite I
  let D := handleBlock (euclidean 3) (euclidean 2)
  have := unitEuclideanSphere_ne (n := 3) (by decide)
  let r (z : indexedCopies I D) : indexedCopies I attachingRegion32 := ⟨z.fst,

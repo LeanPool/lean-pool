@@ -65,6 +65,7 @@ lemma pull_congr (r s : C(Y, X)) (h : ∀ x, r x = s x) :
 lemma ext_eval (h : ∀ (x y : X) (a : PathClass x y), T.eval a = A.eval a) : T = A :=
   Transport.ext (funext fun c => h _ _ (pathClass c))
 
+/-- Postcompose path transport with a group homomorphism. -/
 def mapGroup (f : G →* H) : Transport X H where
   read c := f (T.read c)
   const x := by rw [T.const, map_one]
@@ -100,6 +101,7 @@ def Gauge (v : X → G) (A T : Transport X G) : Prop := ∀ c : Curve X,
   A.read c = v (c 0) * T.read c * (v (c 1))⁻¹
 
 variable (T)
+/-- Change path transport by the gauge values at the two endpoints. -/
 def gaugeTransform (v : X → G) : Transport X G where
   read c := v (c 0) * T.read c * (v (c 1))⁻¹
   const := by intro; simp [T.const]
@@ -140,6 +142,7 @@ end Gauge
 
 -- gauge from homotopy
 variable {r s : C(Y, X)}
+/-- Take the path traced by a point during the homotopy. -/
 def homotopyPath (H : r.Homotopy s) (x : Y) : Curve X :=
     ⟨fun t => H (t, x), H.continuous.comp (by fun_prop)⟩
 lemma homotopyPath_zero (H : r.Homotopy s) (x : Y) : homotopyPath H x 0 = r x := H.map_zero_left x

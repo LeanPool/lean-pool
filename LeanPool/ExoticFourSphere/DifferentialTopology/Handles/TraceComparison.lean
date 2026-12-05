@@ -67,6 +67,7 @@ variable [Finite I]
  {i : M → X → Prop} {j : M → Y → Prop}
  {r : Trace M X} {s : Trace M Y}
 
+/-- The condition `∀ z x y, i z x → j z y → d x = y`. -/
 def IdentifiesRelations (i : M → X → Prop) (j : M → Y → Prop) (d : X ≃ₜ Y) :=
   ∀ z x y, i z x → j z y → d x = y
 
@@ -100,15 +101,17 @@ lemma MatchesModel.trace (h : MatchesModel f g u v)
     have z := ax.toGluedEmbeddings.panel ay.toGluedEmbeddings k h.overlap_condition
       (k := p₁ ∘ f₁) (e := p₂ ∘ f₂)
       (by
-        simp only [f₁, prodMapRight, e₁, lowerCollarMap, feet.face, comp_apply, Prod.forall,
-          Subtype.forall, Metric.mem_closedBall, dist_zero_right]
-        intros
-        rfl)
+        rintro ⟨i, x, y⟩
+        rw [comp_apply, e₁]
+        change (⟨i, sphereToDisk (v y), x⟩ : uniformBlocks I (q + 1) p) =
+          ⟨i, ev (y, 1), x⟩
+        rw [feet.face])
       (by
-        simp only [f₂, prodMapRight, e₂, upperCollarMap, fit.face, comp_apply, Prod.forall,
-          Subtype.forall, Metric.mem_closedBall, dist_zero_right]
-        intros
-        rfl)
+        rintro ⟨i, x, y⟩
+        rw [comp_apply, e₂]
+        change (⟨i, sphereToDisk (u x), y⟩ : uniformBlocks I (p + 1) q) =
+          ⟨i, eu (x, 0), y⟩
+        rw [fit.face])
     rw [← e₁,← e₂]
     exact z.iso p₁ p₂ (Equiv.refl _) (a' := f₁) (b' := f₂)
       (fun _ => rfl) (fun _ => rfl)

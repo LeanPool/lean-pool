@@ -76,6 +76,7 @@ lemma smooth_spinL : Smooth ⊤ (spinL (E:=E)) :=
 lemma spinL_mul (g h : Sp1) (x : DualityComponents E) :
     spinL (g * h) x = spinL g (spinL h x) := by rw [map_mul]; rfl
 
+/-- The representation of unit quaternions on duality components by quaternionic conjugation. -/
 def spin : Sp1 →G (GL) where
   toFun g := .equivOfInverse (spinL g) (spinL g⁻¹)
     (by intro; rw [← spinL_mul, inv_mul_cancel, map_one]; rfl)
@@ -119,6 +120,7 @@ lemma spin_coord_dot (g : Sp1) (x : DualityComponents E) (i : Fin 3) :
 
 local notation "SupportedHomeomorphisms" => E ≃L[ℝ] E
 
+/-- The representation induced on the coefficients by supported homeomorphisms. -/
 def mapG : (SupportedHomeomorphisms) →G (GL) where
   toFun g := .equivOfInverse (mapL g) (mapL g.symm)
     (by intro; ext; simp)
@@ -137,6 +139,7 @@ lemma mapG_apply (g : SupportedHomeomorphisms) (x : DualityComponents E) :
 @[simp] lemma mapG_coord (g : SupportedHomeomorphisms) (x : DualityComponents E) (i : Fin 3) :
     mapG g x i = g (x i) := rfl
 
+/-- Combine two commuting actions into a representation of the product group. -/
 def withMap {G : Type*} [Group G] [TopologicalSpace G] [Space G]
     (ρ : G →G (GL))
     (h : ∀ (g : G) (T : E →L[ℝ] E) (x : DualityComponents E), mapL T (ρ g x) = ρ g (mapL T x)) :

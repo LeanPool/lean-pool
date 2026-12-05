@@ -130,6 +130,7 @@ is standard positive. Here the toric recipe equals a plain (sheared) model,
 and this is also what the edge recipe gives.
 -/
 
+/-- Cylinder defined by `Prod.map id (Pants.cuff i)`. -/
 def cylinder (i : Fin 3) : CornerCoord → CollarProduct :=
   Prod.map id (Pants.cuff i)
 

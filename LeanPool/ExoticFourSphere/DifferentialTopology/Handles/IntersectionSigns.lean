@@ -57,9 +57,10 @@ lemma NormalCollapse.differential_normalCollapse
     (m : NormalCollapse l i d) (a : AdmissibleAttachingMaps l) (x : twoSphere) :
     normalCoordinate (l i) x = differential ((splitLastAxis 2).projection ∘ d) (l i (x, 0)) := by
  obtain ⟨p, v⟩ := (a.thickening i x).localDiffeoAt.inverseGerms
- have e := (m.normalForm x).comp_tendsto
-    (show Tendsto p (𝓝 (l i (x, 0))) (𝓝 (x, 0)) from by have h :=
-      v.inverseSmoothAt.continuousAt.tendsto; rwa [v.leftInverse_apply] at h)
+ have hp : Tendsto p (𝓝 (l i (x, 0))) (𝓝 (x, 0)) := by
+   have h := v.inverseSmoothAt.continuousAt.tendsto
+   rwa [v.leftInverse_apply] at h
+ have e := (m.normalForm x).comp_tendsto hp
  have h : ((splitLastAxis 2).projection ∘ d) =ᶠ[𝓝 (l i (x,0))] Prod.snd ∘ p :=
    v.rightInverseNear.symm.fun_comp ((splitLastAxis 2).projection ∘ d) |>.trans <| (e.fun_comp
      (splitLastAxis 2).projection).trans
@@ -74,7 +75,7 @@ lemma NormalCollapse.relativeSign_eq_one
     {j : twoSphere × euclidean 2 → M}
     (m : NormalCollapse l i d) (a : AdmissibleAttachingMaps l)
     (r : ThickeningAt j (DifferentialTopology.Handles.coreSphere l i) x)
-    (t : (fun z => d (j (x,z)))=ᶠ[𝓝 (0:euclidean 2)] (splitLastAxis 2).stereographic) :
+    (t : (fun z => d (j (x, z))) =ᶠ[𝓝 (0 : euclidean 2)] (splitLastAxis 2).stereographic) :
     frameTransition j (l i) x = 1 := by
  have p : SmoothAt ((splitLastAxis 2).projection ∘ d) (l i (x, 0)) :=
     (m.submersion_at_core a x).1.thenComp (by rw [m.core_maps_to_north]; exact smoothAt_proj_north)
@@ -105,8 +106,10 @@ lemma exists_oriented_inverse {k : twoSphere → twoSphere} {y : twoSphere}
  have m : k ∘ s=ᶠ[𝓝 0] p.stereographic :=
     w.rightInverseNear.comp_tendsto (g := p.stereographic) (by rw [show k y
       = p.stereographic 0 from v.trans p.zero_stereographic.symm]; exact b.smoothAt.continuousAt)
- have n := b.join (show LocalDiffeoAt r (p.stereographic 0) from by rw [p.zero_stereographic];
-   exact (show LocalDiffeoAt r north from v ▸ w.flip.localDiffeoAt))
+ have hn : LocalDiffeoAt r (p.stereographic 0) := by
+   rw [p.zero_stereographic]
+   exact (show LocalDiffeoAt r north from v ▸ w.flip.localDiffeoAt)
+ have n := b.join hn
  refine ⟨_, n, t,?_, m⟩
  have z := orientationSign_join (.std _) sphereOrientation sphereOrientation n (t.symm ▸ a)
  change orientationSign _ _ (k ∘ s) _ = orientationSign _ _ s 0 * orientationSign _ _ k (s 0) at z
@@ -135,7 +138,6 @@ lemma NormalCollapse.intersectionSign_eq_product
  have z := orientationSign_frameTransition attachmentOrientation b c (a.thickening i x)
  rw [orientationSign_join attachmentOrientation productOrientation b n (r.symm ▸ k), r, m,
    detSign_one, mul_one, a.attachmentSign_core] at z
-
  unfold attachmentOrientation productOrientation q at z
  rw [orientationSign_prod _ _ _ _ (LocalDiffeoAt.id _) t, orientationSign_id, w, one_mul,
    mul_comm] at z

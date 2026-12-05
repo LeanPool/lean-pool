@@ -30,46 +30,79 @@ include s z H in
 omit [T2Space Z] in
 lemma collapse' : ∃ p : C(X, Z), (∀ x : s.interiorImage, p x.val = (H x).val) ∧
     (∀ x ∈ s.exterior, p x = z) := by
- classical
- let f (x : X) := if p : x ∈ s.interiorImage then (H (⟨x, p⟩ : s.interiorImage)).val else z;
-   have h (x : s.interiorImage) : f x.val = (H x).val := dite_eq_left x.prop; have k (x : X) (v
-   : x ∈ s.exterior) : f x = z := dite_eq_right v; refine ⟨⟨f,?_⟩, h,
-   k⟩; apply continuous_def.mpr; intro S u; let p (x : s.interiorImage) := f x.val; have w
-   : Continuous p := Eq.mpr (congrArg Continuous (funext h)) (continuous_subtype_val.comp
-   H.continuous); let a := s.isOpen_interior; by_cases v : z ∈ S; swap
- · let L := p ⁻¹' S; rw [show f ⁻¹' S = (incl s.interiorImage) '' L from by
-        ext x; constructor; intro t; by_cases b : x ∈ s.interiorImage; exact ⟨⟨x, b⟩, t,
-          rfl⟩; exact (v (k x b ▸ (show f x ∈ S from t))).elim; rintro ⟨x, h,
-          rfl⟩; exact h]; exact a.isOpenMap_subtype_val L (u.preimage w)
- -- if z∈S use compactness of complement
- let L:Set (puncturedSet z):= subtypePreimage Sᶜ (puncturedSet z); let g:L→ X:= fun x=>
-   (H.symm x.val).val; have t : IsCompact (Sᶜ:Set Z):= u.isClosed_compl.isCompact; let
-   angularLength : L≃ₜ (Sᶜ:Set Z):= nestedSubtypeHomeomorph (fun x t=> fun b=>
-   t ((show x = z from b) ▸ v)); let : CompactSpace (↥(Sᶜ:Set Z)) :=
-   isCompact_iff_compactSpace.mp t; let : CompactSpace L:= angularLength.symm.compactSpace; have
-   D : range g = f ⁻¹' Sᶜ:= by
-   ext x; constructor; rintro ⟨y, rfl⟩; change f (H.symm (y.val)).val ∈ Sᶜ; rw [h,
-     Homeomorph.apply_symm_apply]; exact y.prop
-   intro t; by_cases u : x ∈ s.interiorImage; let F : s.interiorImage := ⟨x,
-     u⟩; refine ⟨(⟨H F,?_⟩ : L),?_⟩; exact (show (H F).val ∈ Sᶜ from (h F) ▸ (show f F.val ∈ Sᶜ
-     from t)); unfold g; exact congrArg Subtype.val (H.symm_apply_apply _)
-   exact (t (k x u ▸ v)).elim
- rw [← isClosed_compl_iff,← preimage_compl,← D]; exact (isCompact_range (f :=
-   g) (by unfold g; fun_prop)).isClosed
+  classical
+  let f (x : X) := if p : x ∈ s.interiorImage then (H (⟨x, p⟩ : s.interiorImage)).val else z
+  have h (x : s.interiorImage) : f x.val = (H x).val := dite_eq_left x.prop
+  have k (x : X) (v : x ∈ s.exterior) : f x = z := dite_eq_right v
+  refine ⟨⟨f, ?_⟩, h, k⟩
+  apply continuous_def.mpr
+  intro S u
+  let p (x : s.interiorImage) := f x.val
+  have w : Continuous p :=
+    Eq.mpr (congrArg Continuous (funext h)) (continuous_subtype_val.comp H.continuous)
+  by_cases v : z ∈ S
+  · let L : Set (puncturedSet z) := subtypePreimage Sᶜ (puncturedSet z)
+    let g (x : L) : X := (H.symm x.val).val
+    have t : IsCompact (Sᶜ : Set Z) := u.isClosed_compl.isCompact
+    let e : L ≃ₜ (Sᶜ : Set Z) := nestedSubtypeHomeomorph
+      (fun x t b => t ((show x = z from b) ▸ v))
+    let : CompactSpace (↥(Sᶜ : Set Z)) := isCompact_iff_compactSpace.mp t
+    let : CompactSpace L := e.symm.compactSpace
+    have D : range g = f ⁻¹' Sᶜ := by
+      ext x
+      constructor
+      · rintro ⟨y, rfl⟩
+        change f (H.symm y.val).val ∈ Sᶜ
+        rw [h, Homeomorph.apply_symm_apply]
+        exact y.prop
+      · intro t
+        by_cases hx : x ∈ s.interiorImage
+        · let F : s.interiorImage := ⟨x, hx⟩
+          have hf : (H F).val ∈ Sᶜ := (h F) ▸ (show f F.val ∈ Sᶜ from t)
+          exact ⟨⟨H F, hf⟩, congrArg Subtype.val (H.symm_apply_apply F)⟩
+        · exact (t (k x hx ▸ v)).elim
+    rw [← isClosed_compl_iff, ← preimage_compl, ← D]
+    exact (isCompact_range (f := g) (by unfold g; fun_prop)).isClosed
+  · let L := p ⁻¹' S
+    have hpre : f ⁻¹' S = (incl s.interiorImage) '' L := by
+      ext x
+      constructor
+      · intro t
+        by_cases b : x ∈ s.interiorImage
+        · exact ⟨⟨x, b⟩, t, rfl⟩
+        · exact (v (k x b ▸ (show f x ∈ S from t))).elim
+      · rintro ⟨x, hx, rfl⟩
+        exact hx
+    rw [hpre]
+    exact s.isOpen_interior.isOpenMap_subtype_val L (u.preimage w)
+
 include H
 omit [T2Space Z] in
 lemma collapse : ∃ p : C(X, Z), Surjective p ∧ ∀ x y, p x = p y ↔ x = y ∨ x ∈ s.exterior ∧
   y ∈ s.exterior := by
- obtain ⟨p, v, t⟩ := collapse' s z H; refine ⟨p, ?_,?_⟩; intro x; by_cases e : x
-   = z; obtain ⟨x', h⟩ := s.exterior_nonempty; exact ⟨x', (t x' h).trans e.symm⟩; exact ⟨(H.symm
-   (⟨x, e⟩ : puncturedSet z)).val, (v _).trans (congrArg Subtype.val (H.apply_symm_apply _))⟩
- intro x y; constructor; intro b; by_cases X : x ∈ s.interiorImage; swap; by_cases Y
-   : y ∈ s.interiorImage; exact False.elim ((H ⟨y, Y⟩).prop ((v (⟨y, Y⟩
-   : s.interiorImage)).symm.trans (b.symm.trans (t x X)))); exact Or.inr ⟨X, Y⟩
- by_cases Y : y ∈ s.interiorImage; exact Or.inl (congrArg Subtype.val (H.injective (Subtype.ext
-   ((v ⟨x, X⟩).symm.trans (b.trans (v ⟨y, Y⟩)))))); exact False.elim ((H ⟨x, X⟩).prop ((v ⟨x,
-   X⟩).symm.trans (b.trans (t y Y))))
- intro t'; exact t'.elim (fun v => congrArg p v) (fun v => (t x v.1).trans (t y v.2).symm)
+  obtain ⟨p, v, t⟩ := collapse' s z H
+  refine ⟨p, ?_, ?_⟩
+  · intro x
+    by_cases e : x = z
+    · obtain ⟨x', h⟩ := s.exterior_nonempty
+      exact ⟨x', (t x' h).trans e.symm⟩
+    · exact ⟨(H.symm (⟨x, e⟩ : puncturedSet z)).val,
+        (v _).trans (congrArg Subtype.val (H.apply_symm_apply _))⟩
+  · intro x y
+    constructor
+    · intro b
+      by_cases hx : x ∈ s.interiorImage
+      · by_cases hy : y ∈ s.interiorImage
+        · exact Or.inl (congrArg Subtype.val (H.injective (Subtype.ext
+            ((v ⟨x, hx⟩).symm.trans (b.trans (v ⟨y, hy⟩))))))
+        · exact False.elim ((H ⟨x, hx⟩).prop
+            ((v ⟨x, hx⟩).symm.trans (b.trans (t y hy))))
+      · by_cases hy : y ∈ s.interiorImage
+        · exact False.elim ((H ⟨y, hy⟩).prop
+            ((v ⟨y, hy⟩).symm.trans (b.symm.trans (t x hx))))
+        · exact Or.inr ⟨hx, hy⟩
+    · intro e
+      exact e.elim (congrArg p) (fun h => (t x h.1).trans (t y h.2).symm)
 
 variable [CompactSpace X]
 lemma homotopyEquiv_of_collapse (x : s.exterior) (p : ContractionTo x) : Nonempty
@@ -83,20 +116,32 @@ lemma homotopyEquiv_of_collapse (x : s.exterior) (p : ContractionTo x) : Nonempt
    Prod.ext rfl u⟩) f.continuous
  have k (a : s.exterior) : m (1, a.val) = x.val := (P 1 a).trans (congrArg Subtype.val
    (p.map_one_left a)); let L := m.comp (ContinuousMap.prodMk (.const _ 1) (.id _))
- have u : FactorsThrough L F := by intro x y a; rcases (t _ _).1 a with h|h; exact congrArg _ h;
-   exact (k (⟨x, h.1⟩ : s.exterior)).trans (k (⟨y, h.2⟩ : s.exterior)).symm
+ have u : FactorsThrough L F := by
+   intro x y a
+   rcases (t _ _).1 a with h | h
+   · exact congrArg _ h
+   · exact (k (⟨x, h.1⟩ : s.exterior)).trans (k (⟨y, h.2⟩ : s.exterior)).symm
  -- cast
  have U (i : I) (x:X) (h : x∈s.exterior): m (i,x)∈ s.exterior:= P i ⟨x,h⟩ ▸ (p (i,⟨x,h⟩)).prop
  have D : FactorsThrough (F.comp m) f := by
-   rintro ⟨i, x⟩ ⟨j, y⟩ b; obtain rfl : i = j := congrArg Prod.fst b; rcases (t x y).1 (congrArg
-     Prod.snd b) with t|h; subst y; rfl; exact (t _ _).2 (Or.inr ⟨U i _ h.1, U i _ h.2⟩)
+   rintro ⟨i, x⟩ ⟨j, y⟩ b
+   obtain rfl : i = j := congrArg Prod.fst b
+   rcases (t x y).1 (congrArg Prod.snd b) with h | h
+   · subst y
+     rfl
+   · exact (t _ _).2 (Or.inr ⟨U i _ h.1, U i _ h.2⟩)
  let Y := W.lift L u; let M := c.lift (F.comp m) D; have v (x : X) : Y (F x) = m (1, x) :=
    DFunLike.congr_fun (W.lift_comp L u) x; have a (i : I) (x : X) : M (i, F x) = F (m (i, x)) :=
    DFunLike.congr_fun (c.lift_comp (F.comp m) D) (i, x)
- have k : Nonempty ((ContinuousMap.id X).Homotopy (Y.comp F)) := ⟨m, p0, fun x =>
-   (v x).symm⟩; refine ⟨⟨F, Y, ContinuousMap.Homotopic.symm k, ContinuousMap.Homotopic.symm
-   ?_⟩⟩; refine ⟨M, ?_,?_⟩; intro z; obtain ⟨x, rfl⟩ := g z; exact (a 0 x).trans (congrArg F (p0
-   x)); intro z; obtain ⟨x, rfl⟩ := g z; exact (a 1 x).trans (congrArg F (v x).symm)
+ have k : Nonempty ((ContinuousMap.id X).Homotopy (Y.comp F)) := ⟨m, p0, fun x => (v x).symm⟩
+ refine ⟨⟨F, Y, ContinuousMap.Homotopic.symm k, ContinuousMap.Homotopic.symm ?_⟩⟩
+ refine ⟨M, ?_, ?_⟩
+ · intro z
+   obtain ⟨x, rfl⟩ := g z
+   exact (a 0 x).trans (congrArg F (p0 x))
+ · intro z
+   obtain ⟨x, rfl⟩ := g z
+   exact (a 1 x).trans (congrArg F (v x).symm)
 
 /-- Abbreviation for `↥(Metric.sphere (0 : EuclideanSpace ℝ (Fin 5)) 1)`. -/
 abbrev Sphere : Type := ↥(Metric.sphere (0 : EuclideanSpace ℝ (Fin 5)) 1)

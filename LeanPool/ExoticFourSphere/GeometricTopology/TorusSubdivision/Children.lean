@@ -30,8 +30,9 @@ lemma plug_subset_band (u : k.ChildIndex) : k.plugImage u ⊆ u.1.band :=
     (k.pluggedBand u.1).plug_subset u.2
 lemma disjoint_plugs : Pairwise (Disjoint on k.plugImage) := by
   rintro ⟨i, u⟩ ⟨j, v⟩ h
-  by_cases m : i = j; subst j; exact (k.pluggedBand i).plugs_disjoint (fun t => h (by rw [show u
-    = v from t]))
+  by_cases m : i = j
+  · subst j
+    exact (k.pluggedBand i).plugs_disjoint (fun t => h (by rw [show u = v from t]))
   exact Disjoint.mono (k.plug_subset_band _) (k.plug_subset_band _) (i.disjoint j m)
 
 /-- Abbreviation for `p.collapseSets ∪ range k.plugImage`. -/
@@ -52,8 +53,10 @@ lemma fresh_thin (u : k.ChildIndex) :
   by_cases w : u.1 = i.1
   · obtain ⟨a, u⟩ := u; obtain ⟨b, i⟩ := i; obtain rfl : a = b :=
     w; exact (k.pluggedBand a).finite_intersection_heights u i
-  change (v.previousHeights (k.plugImage i)).Finite; rw [v.prev_empty]; exact finite_empty
-  exact (u.1.disjoint i.1 w).mono (k.band_subset u) (k.plug_subset_band i)
+  change (v.previousHeights (k.plugImage i)).Finite
+  rw [v.prev_empty]
+  · exact finite_empty
+  · exact (u.1.disjoint i.1 w).mono (k.band_subset u) (k.plug_subset_band i)
 
 lemma disjoint_newCollapseSets : k.newCollapseSets.Pairwise Disjoint := by
   rintro i (i|⟨u, rfl⟩) j (j|⟨v, rfl⟩) h;
@@ -65,7 +68,8 @@ lemma disjoint_newCollapseSets : k.newCollapseSets.Pairwise Disjoint := by
 lemma covered_by_children (x : CompactifiedSpace) (d : x ∉ k.model) : x ∈
     (⋃₀ k.newCollapseSets) ∨ x ∈ ⋃ i, (k.childCell i).wholeBand := by
   rw [k.union_newCollapseSets]; have s : x ∉ p.modelSet := mt Or.inl d
-  rcases p.exact_cover s with a|a; exact Or.inl (.inl a)
+  rcases p.exact_cover s with a | a
+  · exact Or.inl (.inl a)
   obtain ⟨i, a⟩ := mem_iUnion.mp a
   let g := p.cells i
   by_cases h : x ∈ g.remainder
@@ -118,12 +122,18 @@ def childCells : SubdivisionStage f := {
   disjoint_balls {_ _} h := k.balls_away _ _ h
   disjoint_collapseSets := k.disjoint_newCollapseSets
   finite_collapseSets := p.finite_collapseSets.union (finite_range _)
-  compact_collapseSets := by rintro g (u|⟨z, rfl⟩); exact p.compact_collapseSets _ u; exact
-    (k.pluggedBand _).isCompact_plug z.2
-  shrinkable := by rintro g (u|⟨z, rfl⟩); exact p.shrinkable _ u; exact (k.pluggedBand
-    _).shrinkable_plug z.2
-  nontrivial := by rintro g (u|⟨z, rfl⟩); exact p.nontrivial _ u; exact (k.pluggedBand
-    _).nontrivial_plug z.2
+  compact_collapseSets := by
+    rintro g (u | ⟨z, rfl⟩)
+    · exact p.compact_collapseSets _ u
+    · exact (k.pluggedBand _).isCompact_plug z.2
+  shrinkable := by
+    rintro g (u | ⟨z, rfl⟩)
+    · exact p.shrinkable _ u
+    · exact (k.pluggedBand _).shrinkable_plug z.2
+  nontrivial := by
+    rintro g (u | ⟨z, rfl⟩)
+    · exact p.nontrivial _ u
+    · exact (k.pluggedBand _).nontrivial_plug z.2
   witness := k.exists_markers }
 end
 end GeometricTopology.TorusSubdivision.SimultaneousRefinement

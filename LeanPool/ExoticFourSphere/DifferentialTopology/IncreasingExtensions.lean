@@ -23,7 +23,7 @@ namespace DifferentialTopology
 
 variable {f g : ℝ → ℝ} {x : ℝ}
 
-lemma det_real (p : ℝ→L[ℝ] ℝ) :p.det = p 1:=by
+lemma det_real (p : ℝ →L[ℝ] ℝ) :p.det = p 1:=by
  have :p 1 • (1:ℝ→L[ℝ]ℝ)=p:= ContinuousLinearMap.ext fun t=>by
     change (p 1)*t = p t
     rw[mul_comm]
@@ -54,7 +54,7 @@ lemma join (a : IncreasingAt f x) (b : IncreasingAt g (f x)) : IncreasingAt (g �
  of_orientationSign (a.localDiffeoAt.join b.localDiffeoAt) (by rw[orientationSign_join _ (.std
    ℝ) _ a.localDiffeoAt b.localDiffeoAt, a.orientationSign, b.orientationSign, one_mul])
 
-lemma congrNear (a : IncreasingAt f x) (e : g =ᶠ[𝓝 x] f):
+lemma congrNear (a : IncreasingAt f x) (e : g =ᶠ[𝓝 x] f) :
     IncreasingAt g x:=⟨a.smoothAt.congrOfEqOnNhd e,by rw[differential_congrNear e];exact
       a.positiveDerivative⟩
 lemma near (a : IncreasingAt f x) : ∀ᶠy in 𝓝 x,IncreasingAt f y:=
@@ -88,7 +88,7 @@ variable {D U : Set ℝ}
 lemma increasingAt_extend (k : IsCompact D) (c : Convex ℝ D) (o : IsOpen U) (u : Convex ℝ U)
     (d : D ⊆ U)
     (a : ∀ x ∈ D, IncreasingAt f x) (v : MapsTo f D U) :
-    ∃e:ℝ≃ₜℝ,IsAmbientIsotopyEnd e U ∧ (⇑e) =ᶠ[𝓝ˢ D] f:= by
+    ∃e:ℝ ≃ₜ ℝ,IsAmbientIsotopyEnd e U ∧ (⇑e) =ᶠ[𝓝ˢ D] f := by
  rcases D.eq_empty_or_nonempty with q | ⟨x, h⟩
  · exact ⟨.refl _, IsAmbientIsotopyEnd.refl _, by simp [q, EventuallyEq]⟩
  have s := (a x h).localDiffeoAt
@@ -98,21 +98,22 @@ lemma increasingAt_extend (k : IsCompact D) (c : Convex ℝ D) (o : IsOpen U) (u
             orientationSign_id, (a x h).orientationSign])
  exact ⟨_, t, m⟩
 
-lemma IsAmbientIsotopyEnd.increasingAt {e : ℝ≃ₜℝ} (m : IsAmbientIsotopyEnd e U) (x : ℝ):IncreasingAt e x :=
+lemma IsAmbientIsotopyEnd.increasingAt {e : ℝ ≃ₜ ℝ} (m : IsAmbientIsotopyEnd e U)
+    (x : ℝ) : IncreasingAt e x :=
  IncreasingAt.of_orientationSign (m.diffeo.localDiffeoAt _) (m.orientationSign_eq_one _ x)
-lemma IsAmbientIsotopyEnd.increasing {e : ℝ≃ₜℝ} (m : IsAmbientIsotopyEnd e U) : StrictMono e :=
+lemma IsAmbientIsotopyEnd.increasing {e : ℝ ≃ₜ ℝ} (m : IsAmbientIsotopyEnd e U) : StrictMono e :=
     IncreasingAt.increasing (m.increasingAt ·)
 
 lemma increasingAt_point (o : IsOpen U) (u : Convex ℝ U) (a : IncreasingAt f x) (d : x ∈ U)
     (v : f x ∈ U) :
-    ∃e:ℝ≃ₜℝ,IsAmbientIsotopyEnd e U ∧ (⇑e) =ᶠ[𝓝 x] f:= by
+    ∃e:ℝ ≃ₜ ℝ,IsAmbientIsotopyEnd e U ∧ (⇑e) =ᶠ[𝓝 x] f := by
  simpa using increasingAt_extend (D := {x}) isCompact_singleton (convex_singleton x) o u
      (singleton_subset_iff.mpr d) (fun _ p => (mem_singleton_iff.mp p).symm ▸ a)
      (fun _ p => (mem_singleton_iff.mp p).symm ▸ v)
 
 lemma increasingAt_pair {y : ℝ} (a : IncreasingAt f x) (b : IncreasingAt g y) (r : x < y)
     (p : f x < g y) :
-    ∃e:ℝ≃ₜℝ,IsAmbientIsotopyEnd e univ ∧ (⇑e)=ᶠ[𝓝 x]f ∧ (⇑e)=ᶠ[𝓝 y]g:=by
+    ∃e:ℝ ≃ₜ ℝ,IsAmbientIsotopyEnd e univ ∧ (⇑e)=ᶠ[𝓝 x]f ∧ (⇑e)=ᶠ[𝓝 y]g:=by
  obtain ⟨e, s, v⟩ := increasingAt_point isOpen_univ convex_univ a (mem_univ _) (mem_univ _)
  have q := s.increasing r
  obtain ⟨h, t, w⟩ := increasingAt_point isOpen_Ioi (convex_Ioi (e x))

@@ -64,13 +64,15 @@ lemma exists_smooth_retract_on_level {K : Set X} {p : X → X}
      retract_embed := fun _ => by simp [u]
      smoothProjection := fun x => by
        have : Nonempty X := ⟨x.val⟩
-       have s := ((SmoothAt.smooth_retract x.val).thenComp (by rw [SmoothRetract.retract_embed];
-         exact a _ x.prop)).thenComp (SmoothAt.smooth_embed _)
+       have smoothNearPoint : SmoothAt p (retract (embed x.val)) := by
+         rw [SmoothRetract.retract_embed]
+         exact a _ x.prop
+       have s := ((SmoothAt.smooth_retract x.val).thenComp smoothNearPoint).thenComp
+         (SmoothAt.smooth_embed _)
        refine smoothAt_iff.mp (s.congrOfEqOnNhd ?_)
        filter_upwards [(DifferentialTopology.tendsto_retract x.val).eventually (m _ x.prop)]
          with z e
        simp [w, e] }
-
  use g
  intro x
  let := g

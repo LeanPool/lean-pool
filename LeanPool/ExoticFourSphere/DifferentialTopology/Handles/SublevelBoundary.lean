@@ -70,7 +70,6 @@ lemma SublevelChart.extends_in_complement [T2Space X] (h : SublevelChart f s c) 
    (d : n < m)
    (l : SphereExtensionProperty K n) : SphereExtensionProperty U n := by
  subst U
-
  let U := {x | s ≤ f x ∧ x ∈ K}
  have o : IsOpen {x | f x < s} := h.sublevelImage.symm ▸ h.openEmbedding.isOpenMap _ isOpen_ball
  have : CompactSpace K := isCompact_iff_compactSpace.mp k
@@ -167,7 +166,7 @@ abbrev sublevelSet (f : X → ℝ) (t : ℝ) := {x | f x ≤ t}
 
 omit [TopologicalSpace X] [SmoothRetract X] in
 lemma graph_mem_level {f : X → ℝ} {s r : ℝ}
-    (e : r^2 = 1) (x : sublevelSet f s) :
+    (e : r ^ 2 = 1) (x : sublevelSet f s) :
     quadraticLift f (x.val, r * Real.sqrt (s - f x.val)) = s := by
  unfold quadraticLift
  rw [mul_pow, e, one_mul, Real.sq_sqrt (sub_nonneg.mpr x.prop)]
@@ -199,12 +198,11 @@ lemma level_is_double (c : Continuous f) (b : ℝ) : CompactPushout (boundaryInc
      subst y
      have : Real.sqrt (b - f x.val) = -Real.sqrt (b - f x.val) :=
           congr_arg Prod.snd (Subtype.ext_iff.mp e)
-     exact ⟨⟨x.val, by show f x.val = b; nlinarith [Real.sq_sqrt (sub_nonneg.mpr x.prop)]⟩,
+     exact ⟨⟨x.val, by change f x.val = b; nlinarith [Real.sq_sqrt (sub_nonneg.mpr x.prop)]⟩,
        rfl, rfl⟩
    · rintro ⟨⟨x, t⟩, rfl, rfl⟩
      have : f x = b := t
      simp [upperGraph, lowerGraph, boundaryInclusion, this]
-
  · intro z
    have eq : b - f z.val.1 = z.val.2 ^ 2 := sub_eq_of_eq_add' z.prop.symm
    let x : sublevelSet f b := ⟨z.val.1, sub_nonneg.mp (eq.symm ▸ sq_nonneg z.val.2)⟩

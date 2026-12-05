@@ -53,10 +53,12 @@ def ofFrame (e f : Alternating E ℂ 1) (q : ℝ) (l : Alternating E ℝ 1) (n :
 /-- The condition `∃ e f q l n, w = ofFrame e f q l n`. -/
 def Representable (w : SignedCalibration E) : Prop := ∃ e f q l n, w = ofFrame e f q l n
 
+/-- Pull calibration data back along a continuous linear map. -/
 def pull (L : E →L[ℝ] F) (w : SignedCalibration F) : SignedCalibration E :=
   ⟨w.metric.pull L, w.weight, w.logDerivative.pull L, w.area.pull L,
     (fun p => (Alternating.pull L p.1, Alternating.pull L p.2)) '' w.phaseClass⟩
 
+/-- Reverse the sign of a calibration’s area form. -/
 def flip (w : SignedCalibration E) : SignedCalibration E :=
   ⟨w.metric, w.weight, w.logDerivative, -w.area,
     (fun p => (conjPart p.1, conjPart p.2)) '' w.phaseClass⟩
@@ -111,6 +113,7 @@ def weight : CalibrationClass E → ℝ := lift SignedCalibration.weight (fun _ 
 def logDerivative : CalibrationClass E → Alternating E ℝ 1 :=
     lift SignedCalibration.logDerivative (fun _ => rfl)
 
+/-- The pair consisting of the area form and its negative. -/
 def axis : CalibrationClass E → Set (Alternating E ℝ 2) :=
   lift (fun w => {w.area, -w.area}) fun w => by
     change {-w.area, - -w.area} = _
@@ -119,6 +122,7 @@ def axis : CalibrationClass E → Set (Alternating E ℝ 2) :=
 /-- Volume defined by `SignedCalibration.volume (Quot.out w)`. -/
 def volume (w : CalibrationClass E) : Alternating E ℝ 4 := SignedCalibration.volume (Quot.out w)
 
+/-- Pull calibration data back along a continuous linear map. -/
 def pull (L : E →L[ℝ] F) : CalibrationClass F → CalibrationClass E :=
   lift (fun w => (SignedCalibration.pull L w).forgetSign) (by simp [SignedCalibration.pull_flip])
 

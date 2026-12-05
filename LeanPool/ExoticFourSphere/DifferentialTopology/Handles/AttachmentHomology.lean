@@ -29,7 +29,7 @@ variable {a : L → X} {b : L → Y} {i : X → W} {j : Y → W} [CompactSpace L
 
 omit [T2Space X] [CompactSpace W] in
 theorem CompactPushout.kernel_supported_on_attachment (p : CompactPushout a b i j)
-   {r : Y → L} (d : LeftInverse r b) (t : ∀ z, ∀ᶠy in 𝓝 (b z), ContinuousAt r y)
+   {r : Y → L} (d : LeftInverse r b) (t : ∀ z, ∀ᶠ y in 𝓝 (b z), ContinuousAt r y)
    {x : reducedH₂ X} (e : inducedMapH₂ i x = 0) :
  ∃ l : reducedH₂ L, inducedMapH₂ a l = x := by
  obtain ⟨V, v, w, h⟩ := (isCompact_range p.rightInterface.continuous).exists_compact_nhdsSet_forall
@@ -78,7 +78,6 @@ theorem CompactPushout.kernel_supported_on_attachment (p : CompactPushout a b i 
       (by simpa [Subtype.range_val (s := K)] using u)
       (x := inducedMapH₂ m x) ((inducedMapH₂_comp g.leftInjection.continuous
         continuous_subtype_val x).trans e)
-
  let B : Set K := Subtype.val ⁻¹' range j
  have q (z : B) : z.val ∈ range n := by
     obtain ⟨x, y⟩|w := g.cover z.val

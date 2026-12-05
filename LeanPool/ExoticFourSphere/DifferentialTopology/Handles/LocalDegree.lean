@@ -96,7 +96,6 @@ lemma LocalDiffeoAlong.degree_eq_sum_signedDegrees {K : Finset twoSphere}
           intro a
           rw [(v z (by simpa using a)).eq_of_nhds]
           exact (u.northPreimage z).mpr (Finset.mem_insert_of_mem a)⟩
-
     rw [d,←c, add_comm, ih e, Finset.sum_insert p]
     exact congr_arg _ (Finset.sum_congr rfl fun z a => congr_arg _ (orientationSign_congrNear _
       _ (v z (by simpa using a))))

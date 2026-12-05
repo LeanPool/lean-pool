@@ -49,8 +49,10 @@ lemma frameSign_self {C : E →L[ℝ] Ambient X}
 
 namespace Orientation
 
+/-- The product coframe built from the chosen coframes at both coordinates. -/
 def productCoframe (b : Orientation X E) (c : Orientation Y F) (z : X × Y) :=
  ((b.exists_frame z.1).choose_spec.choose.prodMap (c.exists_frame z.2).choose_spec.choose)
+/-- Multiply the signs of the chosen frames at the two coordinates. -/
 def productSign (b : Orientation X E) (c : Orientation Y F) (z : X × Y) : ℤˣ :=
  b.frameSign z.1 ((b.exists_frame z.1).choose) * c.frameSign z.2 ((c.exists_frame z.2).choose)
 
@@ -66,6 +68,7 @@ lemma product_frame_sign {y : Y} {A : E →L[ℝ] Ambient X} {B : F →L[ℝ] Am
     ←detSign_prod (u.link a) (v.link d)]
  rfl
 
+/-- The product orientation determined by the oriented factors. -/
 def prod : Orientation (X×Y) (E × F) where
  frameSign := DifferentialTopology.frameSign (productCoframe b c) (productSign b c)
  transformationRule {x A L} d {p} h := frameSign_comp (x := x) (L := productCoframe b c)

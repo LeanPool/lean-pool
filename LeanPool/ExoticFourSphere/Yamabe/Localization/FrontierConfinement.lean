@@ -28,7 +28,6 @@ theorem eventually_clearFrontier (K : Set TorusAngles) (hK : IsCompact K) (L : �
   obtain ⟨δ,hδ,b⟩ := h ε he
   refine ⟨δ,hδ,?_⟩
   intro X t B q ready side width p tx φ θ h u v x y label mem sx sol dx sy solC dy edges sample
-
   obtain ⟨w,sw,solW,dw,cut⟩ := Layer.restrict ready side width sx sol dx
   have size_eq : tubeSize (Layer.tube .neg) 1 θ w = tubeSize t B θ x := by
     unfold tubeSize
@@ -41,7 +40,6 @@ theorem eventually_clearFrontier (K : Set TorusAngles) (hK : IsCompact K) (L : �
     funext y
     simp only [configurationPointwiseTrace, configurationLocal, Function.comp_apply,
       cut ((Layer.tube .neg).centralSlice_domain y)]
-
   rw [← size_eq]
   exact b p tx φ label ⟨θ,h,u,v,w,y⟩
     ⟨mem,sw,solW,dw,sy,solC,dy,edgesW,sample⟩

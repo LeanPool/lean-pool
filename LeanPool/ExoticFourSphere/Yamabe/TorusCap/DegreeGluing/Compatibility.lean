@@ -173,7 +173,6 @@ lemma completed (ht : t ∈ p.labels) :
   have hg := hf.glueReady hs
   have hl := hf.leftEq hs
   have hr := hf.rightEq hs
-
   refine ⟨?_, ?_, ?_⟩
   · have h := hg.left
     rw [hl, hs.left_collar] at h
@@ -181,7 +180,6 @@ lemma completed (ht : t ∈ p.labels) :
   · have h := hg.right
     rw [hr, hs.right_collar] at h
     exact h
-
   have hp := Slope.root_labels ht
   have : Fact ((s.bundleGluing p t e B v u fr).left.bundle.Regular ⊤) :=
     show Fact (e.bundle.Regular ⊤) from inferInstance
@@ -305,7 +303,6 @@ lemma works {ρ ε : ℝ} (hρ : 0 < ρ) (hε : Small ε)
   have ready := exterior hs he extR.clamp (extR.exterior e he)
   refine ⟨ready, ?_⟩
   intro p t ht
-
   obtain ⟨pipe, cap, good, reg, _, ell⟩ := completed hs he ht
   have iso := hε p t ht reg
   have tx := extR.transmission e he p t ht

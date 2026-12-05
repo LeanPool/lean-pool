@@ -28,7 +28,7 @@ omit [SmoothRetract X] in lemma rectangle_holonomy_eq_prod
   {x y : Interval} {K : Finset coordinatePlane} {n : coordinatePlane → G} {f : coordinatePlane → X}
   (h : IsPathTransport U H) (c : ContinuousOn f (rectangle x y))
   (p : PuncturedRectangle (f ⁻¹' U) K x y)
-  (a:∀z∈K,∀ᶠr in 𝓝[>]0,H (f∘localSquareLoop z r)=n z):
+  (a : ∀ z ∈ K, ∀ᶠ r in 𝓝[>] 0, H (f ∘ localSquareLoop z r) = n z) :
   H (f ∘ rectangleLoop x y) =∏z ∈ K, n z := by
    have t : DisjointProductRule K (fun L => {∏z ∈ L, n z}) :=
       ⟨by simp, fun _ _ j l r => by simp[Finset.prod_union j, mem_singleton_iff.mp l,
@@ -41,15 +41,15 @@ omit [SmoothRetract X] in lemma rectangle_holonomy_eq_prod
 
 lemma inessentialIn_near {x : X} (o : U ∈ 𝓝 x) :
  ∃ W ∈ 𝓝 x, InessentialIn U W := by
- let g : ℝ×X → X := fun p => interpolatePoints p.1 x p.2
+ let g : ℝ × X → X := fun p => interpolatePoints p.1 x p.2
  have l (t : ℝ) : SmoothAt g (t, x) := by
    exact (SmoothAt.fst (t, x) |>.mk (SmoothAt.const _ x) |>.mk (SmoothAt.snd _)).thenComp
      (mix_smoothAt _ _)
- have v:∀ᶠy in 𝓝 x,∀t∈timeInterval,SmoothAt g (t,y)∧g (t,y)∈U:=
-    isCompact_Icc.eventually_uniform_on_compact (fun t _ => ((continuous_swap.tendsto (x,
-      t)).eventually)
-       ((l t).eventually.and ((l t).continuousAt.eventually (by rw [show g (t,x)=x by simp
-         [g]];exact (show ∀ᶠp in 𝓝 x,p∈U from o)))))
+ have nearCenter (t : ℝ) : U ∈ 𝓝 (g (t, x)) := by simpa [g] using o
+ have v : ∀ᶠ y in 𝓝 x, ∀ t ∈ timeInterval, SmoothAt g (t, y) ∧ g (t, y) ∈ U :=
+   isCompact_Icc.eventually_uniform_on_compact (fun t _ =>
+     (continuous_swap.tendsto (x, t)).eventually
+       ((l t).eventually.and ((l t).continuousAt.eventually (nearCenter t))))
  obtain ⟨W, d, s⟩ := v.exists_mem
  have z : HomotopicOn (fun _ => x) id W U :=
     ⟨g, ⟨fun a i => (s _ i.2 _ i.1).1.continuousAt.continuousWithinAt,
@@ -61,9 +61,9 @@ lemma inessentialIn_near {x : X} (o : U ∈ 𝓝 x) :
 lemma prod_meridian_eq_one
   {K : Finset coordinatePlane} {n : coordinatePlane → G} {f : coordinatePlane → X} {x : X}
   (h : IsPathTransport U H) (c : Continuous f)
-  (p :∀ x, x ∈ K ↔ f x ∉ U)
+  (p : ∀ x, x ∈ K ↔ f x ∉ U)
   (t : Tendsto f (cocompact coordinatePlane) (𝓝 x)) (i : U ∈ 𝓝 x)
-  (a:∀z∈K,∀ᶠr in 𝓝[>]0,H (f∘localSquareLoop z r)=n z):
+  (a : ∀ z ∈ K, ∀ᶠ r in 𝓝[>] 0, H (f ∘ localSquareLoop z r) = n z) :
   (∏z ∈ K, n z) = 1 := by
   obtain ⟨W, w, q⟩ := inessentialIn_near i
   obtain ⟨T, l, b⟩ := mem_cocompact.mp (t w)
@@ -77,7 +77,6 @@ lemma prod_meridian_eq_one
     rw[mem_ball, Prod.dist_eq, max_lt_iff] at L
     simpa only [openRectangle, z, round_interior] using (show x ∈ ball (0 : ℝ) r ×ˢ ball (0
       : ℝ) r from L)
-
   have g : PuncturedRectangle (f ⁻¹' U) K z z :=
     ⟨fun _ n => m (.inr n), fun _ n => not_not.mp (mt (p _).2 n.2)⟩
   rw [←rectangle_holonomy_eq_prod h c.continuousOn g a]

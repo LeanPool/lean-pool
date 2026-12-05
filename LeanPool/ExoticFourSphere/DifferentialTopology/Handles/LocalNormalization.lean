@@ -37,6 +37,10 @@ abbrev lowerCoordinates {n m} (z : (euclidean m × euclidean n) × centerPair m 
 abbrev upperCoordinates {n m} (z : (euclidean m × euclidean n) × centerPair m n) :
     attachingChartDomain (m + 1) n := (z.2.2, z.1.2)
 
+/--
+Abbreviation for
+`Prod.map id (splitLastAxis p).stereographic (α₁ := unitEuclideanSphere (q + 1))`.
+-/
 abbrev entryMap {p q} := Prod.map id (splitLastAxis p).stereographic (α₁ :=
   unitEuclideanSphere (q + 1))
 /-- Exit map defined by `((splitLastAxis q).stereographic z.2, z.1)`. -/
@@ -51,8 +55,8 @@ lemma local_normal_form
     (core : ∀ i j y x, coreSphere f i y = coreSphere g j x →
       i = j ∧ y = pole q ∧ x = pole p)
     (t : ∀ i, LocalDiffeoAt (c i) (pole q, pole p))
-    (b : ∀ i, f i =ᶠ[𝓝 (pole q,0)] c i ∘ entryMap)
-    (d : ∀ i, g i =ᶠ[𝓝 (pole p,0)] c i ∘ exitMap)
+    (b : ∀ i, f i =ᶠ[𝓝 (pole q, 0)] c i ∘ entryMap)
+    (d : ∀ i, g i =ᶠ[𝓝 (pole p, 0)] c i ∘ exitMap)
     (i j : I) (z : centerPair p q) :
     ∀ᶠ u in 𝓝 ((0 : euclidean p × euclidean q),z),
       f i (lowerCoordinates u) = g j (upperCoordinates u) ↔ i = j ∧
@@ -104,9 +108,8 @@ lemma eventually_framedNormalForm
     (core : ∀ i j y x, coreSphere f i y = coreSphere g j x →
       i = j ∧ y = pole q ∧ x = pole p)
     (t : ∀ i, LocalDiffeoAt (c i) (pole q, pole p))
-    (b : ∀ i, f i =ᶠ[𝓝 (pole q,0)] c i ∘ entryMap)
-    (d : ∀ i, g i =ᶠ[𝓝 (pole p,0)] c i ∘ exitMap)
-
+    (b : ∀ i, f i =ᶠ[𝓝 (pole q, 0)] c i ∘ entryMap)
+    (d : ∀ i, g i =ᶠ[𝓝 (pole p, 0)] c i ∘ exitMap)
     : ∀ᶠ s in 𝓝 0, FramedNormalForm f g s := by
   have v : ∀ᶠ u : euclidean p × euclidean q in 𝓝 0, ∀ i j, ∀ z ∈ @univ (centerPair p q),
       f i (lowerCoordinates (u, z)) = g j (upperCoordinates (u, z)) ↔ i = j ∧

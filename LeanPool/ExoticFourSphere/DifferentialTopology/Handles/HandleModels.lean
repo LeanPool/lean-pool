@@ -65,6 +65,7 @@ lemma lowerAttachment_openExterior : openExterior (lowerAttachment I p q) = {z |
   rw [lowerAttachment_coreSphere] at j
   exact n (congr_arg Prod.snd j.symm)
 
+/-- The entry coordinates using stereographic projection from the opposite pole. -/
 def oppositeEntry : attachingChartDomain (q + 1) p → centerPair p q :=
     Prod.map id (splitLastAxis p).reflect.stereographic
 

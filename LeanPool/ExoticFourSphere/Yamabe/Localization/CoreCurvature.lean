@@ -105,7 +105,7 @@ theorem ScaleInvariantEstimate.budget {q : ℝ → CurvatureProfiles} (h : Scale
 
 theorem SweepBounds.cost {q : ℝ → CurvatureProfiles} {c C L η R : ℝ}
     (hb : SweepBounds q c C L η R)
-    {X : Type} [TopologicalSpace X] [CompactSpace X] [T2Space X]
+    {X : Type} [TopologicalSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]
     {μ : Measure X} [IsFiniteMeasure μ] {sd asd χ : X → ℝ}
     (hd : DensityBounds μ sd asd χ L R)
@@ -325,6 +325,7 @@ open TorusCap
 def micro (coreModel : CoreModel) (A T : ℝ) (i : ℝ) :=
   (coreModel.model i).equation 1 coreFrame A T
 
+/-- The candidate curvature class of the micro-chart, using a nonnegative bound. -/
 def microClass (coreModel : CoreModel) (A T L : ℝ) (i : ℝ) :=
   cand (max L 0) (micro coreModel A T i)
 

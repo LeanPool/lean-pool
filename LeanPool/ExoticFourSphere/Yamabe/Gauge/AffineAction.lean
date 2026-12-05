@@ -85,6 +85,7 @@ theorem inv_act_act (g : G) (x : E) : a.act g⁻¹ (a.act g x) = x := by
 theorem act_inv_act (g : G) (x : E) : a.act g (a.act g⁻¹ x) = x := by
   simp [← mul_act]
 
+/-- The equivalence relation of belonging to the same affine-action orbit. -/
 def setoid : Setoid E where
   r x y := ∃ g, a.act g x = y
   iseqv := by
@@ -125,11 +126,16 @@ theorem isOpenMap_q : IsOpenMap a.orbitProjection := by
   exact ⟨a.act g ⁻¹' s, fun z hz => ⟨a.act g z, hz, a.q_act g z⟩,
     hs.preimage (a.continuous_act_const g), hy⟩
 
+/--
+A convergent sequence of points with convergent images has a subsequence of converging acting
+elements.
+-/
 def SequentiallyProper : Prop :=
   ∀ {g : ℕ → G} {x : ℕ → E} {y z : E}, Tendsto x atTop (𝓝 y) →
     Tendsto (fun n => a.act (g n) (x n)) atTop (𝓝 z) →
     ∃ (φ : ℕ → ℕ) (h : G), StrictMono φ ∧ Tendsto (g ∘ φ) atTop (𝓝 h)
 
+/-- Linear parts of acting elements are uniformly bounded on bounded pairs of inputs and images. -/
 def BoundedSlope : Prop :=
   ∀ R : ℝ, ∃ C : ℝ, ∀ g x, ‖x‖ ≤ R → ‖a.act g x‖ ≤ R → ‖(a.lin g : E →L[ℝ] E)‖ ≤ C
 

@@ -48,9 +48,9 @@ The intersection matrix given by `fun j i => degreeHom (D i) (sphereClass (coreS
 def intersectionMatrix (D : I → M → twoSphere) (p : FramedTwoSpheres J M) : integerColumns I J :=
    fun j i => degreeHom (D i) (sphereClass (coreSphere p j))
 
-omit [CompactSpace Y] in
+omit [CompactSpace Y] [Fintype I] in
 lemma NormalCollapse.spansBasis_intersectionMatrix
- [Nonempty M]
+ [Finite I] [Nonempty M]
  {f : UniformAttachingMaps I 2 3 X} {g : UniformAttachingMaps J 2 3 Y}
  {u : M → X} {v : M → Y}
  (d : SphereExtensionProperty M 1)
@@ -60,6 +60,7 @@ lemma NormalCollapse.spansBasis_intersectionMatrix
  (e : SphereExtensionProperty ↥(openExterior l) 2)
  (m : ∀ i, NormalCollapse l i (D i)) :
  SpansBasis (intersectionMatrix D p) := by
+ let := Fintype.ofFinite I
  intro i
  obtain ⟨q, h, j⟩ := a.sourceAdmissible.dual_sphere_degree e i
  obtain ⟨t, s, y⟩ := span_of_attaching_classes d a b w h
@@ -170,7 +171,6 @@ lemma ClosedUnderColumnOperations.insert_basisVector {A : integerColumns I J}
    obtain ⟨_, _, c, a, q, b⟩ := w
    obtain ⟨B, d, v, u, e, l⟩ := o.reduce_coefficient_norm p g h _ q a b c
    exact o.insert_basisVector d v h (l.trans y)
-
  intro k
  have m (r) := congr_fun y r
  have f := m i
@@ -187,7 +187,6 @@ lemma ClosedUnderColumnOperations.insert_basisVector {A : integerColumns I J}
     rcases Int.mul_eq_one_iff_eq_one_or_neg_one.mp f with w|w <;> omega
  have u (r) := (Finset.sum_eq_single (s := Finset.univ) (f := fun j => t j*A j r)
      j (fun z _ q => by simp [e z q]) (by simp)).symm.trans (m r)
-
  rcases Int.mul_eq_one_iff_eq_one_or_neg_one.mp f with w|w
  · have l : A j = basisVector i := funext fun r => by simpa [w.1] using u r
    exact ⟨_, p, fun _ mem => (Finset.mem_insert.mp mem).elim (by rintro rfl; exact ⟨_, l⟩) (g _)⟩
@@ -203,8 +202,11 @@ lemma basisVector_inj : Injective (basisVector (I := I)) := by
  by_contra w
  simpa [basisVector, w] using congr_fun e i
 
-lemma ClosedUnderColumnOperations.exists_injection_of_basis (o : ClosedUnderColumnOperations P) :
+omit [Fintype I] in
+lemma ClosedUnderColumnOperations.exists_injection_of_basis [Finite I]
+    (o : ClosedUnderColumnOperations P) :
    ∃ A, P A ∧ ∃ f : I → J, Injective f ∧ ∀ i, A (f i) = basisVector i := by
+ let := Fintype.ofFinite I
  suffices k : ∀ s,∃ A, P A ∧ ContainsBasisVectors A s by
     obtain ⟨A, d, v⟩ := k Finset.univ
     choose f e using (fun i => v i (Finset.mem_univ _))

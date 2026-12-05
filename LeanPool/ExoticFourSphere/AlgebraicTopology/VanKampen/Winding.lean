@@ -45,6 +45,7 @@ section
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {a : E} (ha : a ≠ 0)
 
+/-- Identify the integer multiples of a nonzero generator with the integers. -/
 def multipleIso : MultiplicativeInt ≃* Multiplicative (AddSubgroup.zmultiples a) :=
   AddEquiv.toMultiplicative (AddEquiv.ofBijective (AddMonoidHom.rangeRestrict
     (zmultiplesHom E a)) (by
@@ -137,6 +138,7 @@ theorem punct_positive : punctIso (toLoop (Path.Homotopic.Quotient.mk punctGen))
 /-! Products of based loops. -/
 variable (x : X) (y : Y)
 
+/-- Project a loop in a product to the pair of its component loops. -/
 def pairMap : Loops (X × Y) (x, y) →* (Loops X x × Loops Y y) :=
    (mapLoops (X := X × Y) ContinuousMap.fst (x, y)).prod (mapLoops ContinuousMap.snd (x, y))
 
@@ -165,6 +167,7 @@ def prodLoop (p : Loops X x) (q : Loops Y y) : Loops (X×Y) (x, y) :=
   rw [prodLoop, toPathClass_toLoop, toPathClass_fst, toPathClass_snd]; exact
     Path.Homotopic.prod_projLeft_projRight _
 
+/-- The loop group of a product is the product of the two loop groups. -/
 def pairIso : Loops (X × Y) (x, y) ≃* Loops X x × Loops Y y :=
   { pairMap x y with
     invFun p := prodLoop x y p.1 p.2

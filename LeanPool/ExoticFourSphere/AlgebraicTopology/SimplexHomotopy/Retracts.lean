@@ -49,6 +49,7 @@ lemma paste_closed (p : IsClosed U) (q : IsClosed V) (h : U ∪ V = univ) (f : C
 
 /-- The subset of `x` satisfying `1 ≤ x.2 ∧ x.2*f x.1 ≤ 1`. -/
 abbrev expansionDomain (f : X → ℝ) : Set (X×ℝ) := {x|1 ≤ x.2 ∧ x.2*f x.1 ≤ 1}
+/-- Regard a point in the unit sublevel set as a point of scale one. -/
 def unitScale {f : X → ℝ} (x : X) (p : f x ≤ 1) : expansionDomain f :=
     ⟨(x, 1), le_rfl, by change 1*f x ≤ 1; rwa [one_mul]⟩
 /-- Precise HEP tool. No issue with corners. -/
@@ -122,8 +123,10 @@ lemma scaled_gauge_le_one (x : I × X) : scaleFactor p x*p.gauge x.2 ≤ 1 := by
  have L := mul_le_mul_of_nonneg_left (le_max_right (2 - x.1.val) (2*p.gauge x.2))
    (zero_le_one.trans (one_le_factor p x)); change scaleFactor p x*(2*_ )
    ≤ scaleFactor p x*scale p x at L; rw [factor_mul_scale] at L; linarith
+/-- Pair the spatial component with its selected expansion scale. -/
 def scaledPoint (x : I × X) : expansionDomain p.gauge :=
     ⟨(x.2, scaleFactor p x), one_le_factor .., scaled_gauge_le_one ..⟩
+/-- The reparameterized time for the contraction on the expansion domain. -/
 def timeChange (x : I × X) : I := by
   refine ⟨2 - scaleFactor p x * (2 - (x.1 : ℝ)), ?_, ?_⟩
   · have h := (mul_le_mul_of_nonneg_left (le_max_left (2 - x.1.val) (2 * p.gauge x.2))

@@ -55,7 +55,7 @@ lemma displacedCoordinates_localDiffeoAt {c : normalThreeSpace → ℝ} (a : Smo
      .of_forall fun _ => by simp[comp_apply, displacedCoordinates, q]⟩
 
 /-- Choice of the local arrangement of two sheets. -/
-structure EndpointCoordinates (d : fingerCoordinates → coordinatePlane×coordinatePlane)
+structure EndpointCoordinates (d : fingerCoordinates → coordinatePlane × coordinatePlane)
     (Z : Set fingerCoordinates) (e : ℝ) : Prop where
  localDiffeoAt : LocalDiffeoAt d (e, 0)
  plane_iff :∀ p, (d p).2 = 0 ↔ p ∈ Z
@@ -79,7 +79,7 @@ structure EndpointChart (U A : Set X) (g : fingerCoordinates → X) (e : ℝ)
  localModel:∀ᶠp in 𝓝 (e,0), g p∉U ↔ p∈Z
  endpoint_iff :∀ t : ℝ, (t, 0) ∈ Z ↔ t = e
 
-variable {d : fingerCoordinates → coordinatePlane×coordinatePlane} {Z
+variable {d : fingerCoordinates → coordinatePlane × coordinatePlane} {Z
   : Set fingerCoordinates} {e : ℝ} {U A : Set X} {x : X}
 
 lemma IsProductPatch.exists_endpointChart (m : IsProductPatch U A)
@@ -94,7 +94,6 @@ lemma IsProductPatch.exists_endpointChart (m : IsProductPatch U A)
  let M := s ∘ d
  let g := f ∘ M
  have y : M x₀ = (z, 0) := Prod.ext (sub_add_cancel ..) ((p.plane_iff _).2 (u.2 rfl))
-
  have a : LocalDiffeoAt M x₀ := p.localDiffeoAt.join
     (InverseGerms.localDiffeoAt (g := fun y : coordinatePlane×coordinatePlane =>
       (-(z-(d x₀).1)+y.1, y.2))
@@ -120,7 +119,7 @@ lemma EndpointChart.eventually_outside_iff_endpoint (a : EndpointChart U A g e Z
    a.localModel).mono
    fun _ i => i.trans (a.endpoint_iff _)
 
-lemma EndpointChart.of_eventuallyEq (a:EndpointChart U A g e Z)(y:h=ᶠ[𝓝 (e,0)]g):
+lemma EndpointChart.of_eventuallyEq (a : EndpointChart U A g e Z) (y : h=ᶠ[𝓝 (e, 0)] g) :
     EndpointChart U A h e Z :=
  ⟨a.localDiffeoAt.congrNear y, y.self_of_nhds.symm ▸ a.center_mem, (a.localModel.and y).mono
    fun _ ⟨i, c⟩ => c.symm ▸ i, a.endpoint_iff⟩
@@ -128,11 +127,13 @@ lemma EndpointChart.of_eventuallyEq (a:EndpointChart U A g e Z)(y:h=ᶠ[𝓝 (e,
 /-- Negate operator defined by `(-1:ℝ)•1`. -/
 def negateOperator : normalThreeSpace→L[ℝ] normalThreeSpace:=(-1:ℝ)•1
 lemma negateOperator_neg : negateOperator.det < 0 := by
- change (LinearMap.det ((-1:ℝ) • 1:normalThreeSpace →ₗ[ℝ] normalThreeSpace))<0
- norm_num [LinearMap.det_smul, normalThreeSpace, coordinatePlane]
+ change LinearMap.det ((-1 : ℝ) •
+   (LinearMap.id : normalThreeSpace →ₗ[ℝ] normalThreeSpace)) < 0
+ rw [LinearMap.det_smul, LinearMap.det_id]
+ norm_num [normalThreeSpace, coordinatePlane, Module.finrank_prod]
 
 lemma EndpointChart.tilt_terminal_chart
-    {M:normalThreeSpace→L[ℝ] normalThreeSpace}(a:EndpointChart U A g 1 movingPanel)
+    {M : normalThreeSpace →L[ℝ] normalThreeSpace}(a : EndpointChart U A g 1 movingPanel)
  (i : M ∈ ({1, negateOperator} : Set _)) :
  EndpointChart U A (changeNormalFrame g (fun _ => M)) 1 movingPanel := by
   rcases i with rfl|i

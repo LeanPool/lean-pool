@@ -191,8 +191,10 @@ variable (E F : Type)
 /-- Cle defined by `WithLp.prodContinuousLinearEquiv ..`. -/
 @[expose] def cle : Pair E F ≃L[ℝ] E × F := WithLp.prodContinuousLinearEquiv ..
 
+/-- The continuous linear projection onto the first factor of the L² product. -/
 @[expose] def fstL : Pair E F →L[ℝ] E := WithLp.fstL ..
 
+/-- The continuous linear projection onto the second factor of the L² product. -/
 @[expose] def sndL : Pair E F →L[ℝ] F := WithLp.sndL ..
 
 /-- The inl is `(cle E F).symm.toContinuousLinearMap.comp (ContinuousLinearMap.inl ..)`. -/
@@ -287,6 +289,7 @@ namespace HasInnerProduct
 
 variable (E : Type) [NormedAddCommGroup E]
 
+/-- Extract the real inner product data from a Mathlib inner product space. -/
 @[expose, implicit_reducible] def ofIPS [InnerProductSpace ℝ E] : HasInnerProduct E where
   ip := inner ℝ
   norm_sq_eq x := (real_inner_self_eq_norm_sq x).symm
@@ -294,6 +297,7 @@ variable (E : Type) [NormedAddCommGroup E]
   add := inner_add_left
   smul := fun _ _ _ => real_inner_smul_left ..
 
+/-- Construct a Mathlib inner product space from the given real inner product data. -/
 @[expose, implicit_reducible] def ips [NormedSpace ℝ E] [HasInnerProduct E]
   : InnerProductSpace ℝ E where
   inner := ip

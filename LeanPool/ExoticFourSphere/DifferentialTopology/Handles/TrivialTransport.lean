@@ -24,12 +24,12 @@ variable {U : Set coordinatePlane} {G : Type} [Group G] {H : (timeParameter → 
 lemma singleton_one : ConjugationClosedSubmonoid ({1} : Set G) :=
     ⟨rfl, fun p q => by simp[mem_singleton_iff.mp p, mem_singleton_iff.mp q]⟩
 
-lemma InessentialIn.trivialTransport {X : Type}[TopologicalSpace X] {V W : Set X}
+lemma InessentialIn.trivialTransport {X : Type} [TopologicalSpace X] {V W : Set X}
     {p : timeParameter → X}
    (q : InessentialIn V W) (i : ContinuousInto p W) (e : p 1 = p 0) : TrivialForAllTransports V p :=
    fun _ h => q _ h i e.symm
 
-variable {E : Type}[NormedAddCommGroup E][NormedSpace ℝ E]
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 lemma convex_inessentialIn {V : Set E} (a : Convex ℝ V) : InessentialIn V V := by
   intro G _ J h p i e
   have := i.continuous
@@ -39,8 +39,8 @@ lemma convex_inessentialIn {V : Set E} (a : Convex ℝ V) : InessentialIn V V :=
   obtain ⟨l,-, d⟩ := h.conjugate_of_homotopy u (fun t => by simp [f, e])
   simpa[f, h.const _ (i.mapsInto 0)] using d
 
-lemma diff_singleton_mem_nhdsWithin {X : Type}[TopologicalSpace X] {x : X} {A : Set X}
-   (u:A∈𝓝 x):A\{x}∈𝓝[≠]x:=eventually_punctured_iff.mpr ((show ∀ᶠy in 𝓝 x,y∈A from u).mono fun _
+lemma diff_singleton_mem_nhdsWithin {X : Type} [TopologicalSpace X] {x : X} {A : Set X}
+   (u : A ∈ 𝓝 x):A\{x}∈𝓝[≠]x:=eventually_punctured_iff.mpr ((show ∀ᶠ y in 𝓝 x,y∈A from u).mono fun _
      i j=>⟨i,j⟩)
 
 lemma concentric_loops_conjugate (h : IsPathTransport U H) (k : U ∈ 𝓝[≠] (0 : coordinatePlane)) :
@@ -62,8 +62,9 @@ lemma concentric_loops_conjugate (h : IsPathTransport U H) (k : U ∈ 𝓝[≠] 
     simp only [localSquareLoop]
     rw [rectangleLoop_rescaleSquare _ d, rectangleLoop_zero, rectangleLoop_val h
       w.admissibleBoundary]
-    exact contour_transportValue h w s e (by rw [rectangle_round]; exact
-      closedBall_subset_closedBall b)
+    exact contour_transportValue h w s e (by
+      rw [rectangle_round]
+      exact closedBall_subset_closedBall b)
 
 /-- Puncture origin defined by `U\{0}`. -/
 def punctureOrigin (U : Set coordinatePlane) := U\{0}
@@ -85,7 +86,7 @@ lemma pinP_thinDifference (o : IsOpen U) (w : (0 : coordinatePlane) ∈ U) : Thi
 
 lemma Pin.trivialHolonomy (o : IsOpen U) (w : (0 : coordinatePlane) ∈ U) (v : Convex ℝ U)
  (h : IsPathTransport (punctureOrigin U) H)
- (a:∃ᶠr in 𝓝[>]0, H (localSquareLoop 0 r)=1):TrivialHolonomyOn H (punctureOrigin U):=by
+ (a : ∃ᶠ r in 𝓝[>] 0, H (localSquareLoop 0 r) = 1):TrivialHolonomyOn H (punctureOrigin U):=by
   intro p i e
   have n := o.mem_nhds w
   let u := diff_singleton_mem_nhdsWithin n

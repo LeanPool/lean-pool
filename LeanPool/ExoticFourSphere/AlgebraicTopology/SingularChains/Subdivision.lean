@@ -33,8 +33,10 @@ def simplexFaces : UniversalFaces.{0} :=
    face_comp_face := fun _ _ t => facet_facet t }
 /-- Barycentric contraction defined by `⟨barycenter, contractToBarycenter⟩`. -/
 def barycentricContraction : simplexFaces.ContractionData := ⟨barycenter, contractToBarycenter⟩
+/-- Evaluate model simplices by the original singular simplex. -/
 def identityEvaluation : simplexFaces.Evaluation X X := ⟨fun {_} t=>t, fun _ _=> rfl⟩ -- binder
 
+/-- The model chains for the identity map of the singular chain complex. -/
 def identityChains : simplexFaces.Chain R where
  x n := generator (ContinuousMap.id (DomainSimplex n))
  boundary_eq_alternatingPushforward n := by
@@ -80,6 +82,7 @@ lemma base_old : (identityEvaluation (X := X)).chainMap (identityChains R) = Cha
 lemma augmentation_eq : Chains.augmentation R ((identityChains R).x 0)=Chains.augmentation R
   ((subdivisionChains R).x 0) := rfl
 
+/-- A chain homotopy from identity to the subdivision chain map. -/
 def subdivisionHomotopy :=
     (identityEvaluation (X := X)).chainHomotopy (identityChains R) (subdivisionChains R)
       barycentricContraction (augmentation_eq R)
@@ -136,6 +139,7 @@ lemma subdivision_mem_smallSimplices (f : SingularSimplex (DomainSimplex m) n) (
      affine_comp _ _ (affine_face i) u; exact of_generator ⟨affine_cone _ H,diameterLE_cone a
      ((facet i).comp t) f h z H w⟩
 
+/-- Chains spanned by affine simplices with the prescribed diameter bound. -/
 def smallAffineChains (n m : ℕ) (a : ℝ) :=
     carrier R {f : SingularSimplex (DomainSimplex n) m | IsAffine f ∧ DiameterLE f a}
 lemma subdivide_diameter (a : ℝ) : smallAffineChains R n m a ≤

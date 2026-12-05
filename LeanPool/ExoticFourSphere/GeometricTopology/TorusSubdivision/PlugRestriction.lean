@@ -59,9 +59,11 @@ def boundaryGraph : CompactGraph h.boundaryPiece h.perforatedBand.patch :=
     h.liftedPlacement.symm.trans h.perforatedBand.identification
 
 lemma graph_contains (x y) (t : h.perforatedBand.identification.rel x y) : h.boundaryGraph.rel
-    (g.chart.map x) y :=
-  ⟨x, (show h.liftedPlacement.rel x _ from by rw [liftedPlacement,
-    CompactGraph.ofInjection_iff]; exact ⟨h.perforatedBand.identification.mem_source t, rfl⟩), t⟩
+    (g.chart.map x) y := by
+  have placement : h.liftedPlacement.rel x (g.chart.map x) := by
+    rw [liftedPlacement, CompactGraph.ofInjection_iff]
+    exact ⟨h.perforatedBand.identification.mem_source t, rfl⟩
+  exact ⟨x, placement, t⟩
 lemma identifies_parent_boundary (x y) (s) (t : s ∈ I.closedInterval) : h.boundaryGraph.rel
     (g.chart.map ((circlePoint x, y), s))
     (g.region.attachingMap (x, g.profile.disk y (g.subdivision.intervals_subset (i t)))) :=

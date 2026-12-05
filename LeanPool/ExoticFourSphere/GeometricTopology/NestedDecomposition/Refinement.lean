@@ -98,11 +98,12 @@ lemma graph_container (n) : closure (⋃ i, (p i).graph) ⊆ (p n).graph ∪ ⋃
       i)).trans (subset_iUnion (fun i => c n i ×ˢ d n i) (L n i)))) subset_union_right))
   refine closure_minimal (iUnion_subset (fun i =>?_)) ((p n).compact.isClosed.union
     (isClosed_iUnion_of_finite fun i => (t.model.closed n i).prod (t.ambient.closed n i)))
-  rcases le_total i n with a|a; exact (M a).trans subset_union_left; exact
-    subset_union_left.trans (h a)
+  rcases le_total i n with a | a
+  · exact (M a).trans subset_union_left
+  · exact subset_union_left.trans (h a)
 
 omit [CompactSpace X] [CompactSpace Y] in
-lemma mem_limits {x : X×Y} (h : x ∈ closure (⋃ i, (p i).graph)) (e : ∀ i, x ∉ (p i).graph) :
+lemma mem_limits {x : X × Y} (h : x ∈ closure (⋃ i, (p i).graph)) (e : ∀ i, x ∉ (p i).graph) :
     x.1 ∈ NestedBalls.limit c ∧ x.2 ∈ NestedBalls.limit d := by
   have i (n) := mem_iUnion.mp ((t.graph_container n h).resolve_left (e n))
   exact ⟨mem_iInter.mpr (fun n => mem_iUnion.mpr ((i n).imp (fun _ h => h.1))), mem_iInter.mpr
@@ -129,7 +130,7 @@ lemma reverse : CompatibleRefinements v d s c L (fun i => (p i).symm) :=
      obtain ⟨i, d⟩ := mem_iUnion.mp u; exact mem_iUnion.mpr ⟨i, d.2, d.1⟩) }
 
 omit t [CompactSpace X] [CompactSpace Y] in
-lemma mem_swapped_graph {x : X×Y} : x.swap ∈ closure (⋃ i, (p i).symm.graph) ↔ x ∈ closure
+lemma mem_swapped_graph {x : X × Y} : x.swap ∈ closure (⋃ i, (p i).symm.graph) ↔ x ∈ closure
     (⋃ i, (p i).graph) := by
   change (x ∈ (Homeomorph.prodComm X Y) ⁻¹' closure (⋃ i, (p i).symm.graph)) ↔ _
   rw [Homeomorph.preimage_closure, preimage_iUnion]; rfl
@@ -177,10 +178,12 @@ lemma matches_limits : t.limitGraph.Matches (NestedBalls.limit c) (NestedBalls.l
 
 lemma closure_union_eq : closure (⋃ i, s i) = (⋃ i, s i) ∪ NestedBalls.limit c := by
   refine Subset.antisymm ?_ (union_subset subset_closure t.model.limit_subset_closure)
-  intro x h; by_cases k : x ∈⋃ i, s i; exact Or.inl k
-  obtain ⟨y, q⟩ := (exists_right (p := p) _).1 h
-  exact Or.inr (t.mem_limits q (fun n p' => k (mem_iUnion.mpr ⟨n,
-    (p n).mem_source (show (p n).rel x y from p')⟩))).1
+  intro x h
+  by_cases k : x ∈ ⋃ i, s i
+  · exact Or.inl k
+  · obtain ⟨y, q⟩ := (exists_right (p := p) _).1 h
+    exact Or.inr (t.mem_limits q (fun n p' => k (mem_iUnion.mpr ⟨n,
+      (p n).mem_source (show (p n).rel x y from p')⟩))).1
 
 end CompatibleRefinements
 end

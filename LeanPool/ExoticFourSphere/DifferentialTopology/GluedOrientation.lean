@@ -27,6 +27,7 @@ variable {X Y E : Type}
 abbrev FrameSign (X E : Type) [TopologicalSpace X] [SmoothRetract X] [NormedAddCommGroup E]
     [NormedSpace ℝ E] := X → (E →L[ℝ] Ambient X) → ℤˣ
 
+/-- The signs obey frame-change equivariance and are locally constant in compatible frames. -/
 def LocallyStable (P : FrameSign X E) (x : X) : Prop :=
  (∀(A:E→L[ℝ] Ambient X) (L:Ambient X→L[ℝ] E), TangentFrame x A L→∀p:E→L[ℝ] E, p.IsInvertible→
     P x (A ∘L p)=P x A * detSign p) ∧
@@ -34,6 +35,7 @@ def LocallyStable (P : FrameSign X E) (x : X) : Prop :=
        ContinuousAt A x ∧ ContinuousAt L x ∧
        ∀ᶠu in 𝓝 x, TangentFrame u (A u) (L u) ∧ P u (A u)=P x (A x))
 
+/-- Build an orientation from locally stable signs assigned to frames. -/
 def Orientation.ofRead (P : FrameSign X E) (h : ∀ x, LocallyStable P x) : Orientation X E where
  frameSign := P
  transformationRule {x _ _} v := fun {_} => (h x).1 _ _ v _
@@ -63,6 +65,7 @@ lemma locallyStable_of_differential {f : X → Y} (a : LocalDiffeoAt f x)
  rw [i _ _ j.coordinate, h.self_of_nhds _ _ u.localDiffeoAt.coordinate]
  exact ⟨j.coordinate, k⟩
 
+/-- Pull an orientation back along a map that is a local diffeomorphism at every point. -/
 def Orientation.pull (b : Orientation Y E) (f : X → Y) (a : ∀ x, LocalDiffeoAt f x) :
     Orientation X E :=
  ofRead (fun u A=>b.frameSign (f u) (differential f u ∘L A))

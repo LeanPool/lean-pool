@@ -87,6 +87,7 @@ theorem rotAdd_def (j : Fin 3) (p : ℝ) :
   p * e.rotAdd j p - e.rotFinal j * rotK p
 
 open Classical in
+/-- Rotate each cuff by an angle depending on its collar coordinate, fixing the complement. -/
 @[expose] def rotateBy (f : Fin 3 → ℝ → ℝ) (z : Pants) : Pants :=
   if h : ∃ j, z ∈ band j then
     let j := Classical.choose h
@@ -122,10 +123,12 @@ namespace Alpha
   if b then ∑ j, windowFn (toSeam j x).1 * (edgeJump e j : ℝ)
   else 0
 
+/-- The affine angle lift on a cuff with the panel-dependent edge jump. -/
 @[expose] def affineCuff (b : Bool) (i : Fin 3) (t : ℝ) : ℝ :=
   e.twist i * cAngle b i t + e.shift i +
     if b then (edgeJump e (i + 1) : ℝ) else 0
 
+/-- Blend the panel baseline with the affine cuff lifts using the cutoff windows. -/
 @[expose] def liftPanel (b : Bool) (x : B) : ℝ :=
   baseline e b x +
     ∑ i, windowFn (toCuff i x).1 * (affineCuff e b i (toCuff i x).2 - baseline e b x)

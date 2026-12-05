@@ -199,7 +199,7 @@ lemma via_triv [MeasurableSpace Y] [BorelSpace Y]
     rw [hz, hφψ, inv_smul_smul₀ hc.ne']
   exact ((regularity_triv hD' hi hv hd).pull hinv).congr hev
 
-public theorem regularity_local [MeasurableSpace X] {x : X} (hx : Inside x)
+public theorem regularity_local {x : X} (hx : Inside x)
     (hinj : ∀ ξ, ξ ≠ 0 → Injective (σ x ξ))
     {m : ℕ} [HighOrder m] {u : X → V} :
     P.MixedSection ⊤ (m + 1) (fun (_ : ℝ) => u) 0 x →

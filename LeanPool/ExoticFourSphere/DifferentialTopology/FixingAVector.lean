@@ -55,17 +55,18 @@ variable {X : Type}
  [TopologicalSpace X]
 
 omit [FiniteDimensional ℝ F] in
-lemma fixes_first_axis {A : ℝ×F →L[ℝ] ℝ × F} (h : A (1, 0) = (1, 0)) (r : ℝ):A (r,0)=((1:ℝ→L[ℝ] ℝ) r,0):=by
+lemma fixes_first_axis {A : ℝ × F →L[ℝ] ℝ × F} (h : A (1, 0) = (1, 0)) (r : ℝ) :
+    A (r, 0) = ((1 : ℝ →L[ℝ] ℝ) r, 0) := by
    rw [show (r, (0 : F)) = r • ((1 : ℝ), 0) by simp, map_smul, h]
    simp
 
 lemma homotopicOn_lower
-   {A : X→ℝ×F →L[ℝ] ℝ × F}
+   {A : X → ℝ × F →L[ℝ] ℝ × F}
    (h : finrank ℝ F = 3)
    (q : HomotopicOn (fun _ => 1) A univ (isomorphismLocus _ _))
    (f : ∀ x, A x (1, 0) = (1, 0)) :
    HomotopicOn (fun _ => 1) (secondBlock ∘ A) univ (isomorphismLocus _ _) := by
- obtain ⟨r, c, m, e⟩ := stabilizer_retract (E := ℝ×F) (by simp[finrank_prod, h])
+ obtain ⟨r, c, m, e⟩ := stabilizer_retract (E := ℝ × F) (by simp[finrank_prod, h])
     (v := (1, 0)) (by simp [Prod.ext_iff])
  exact (((q.join c m).congrNear (g' := A) (f' := fun _ => 1) (fun _ _ => (e 1 rfl).symm)
          (fun x _ => (e _ (f x)).symm)).join continuous_secondBlock.continuousOn fun _ a =>

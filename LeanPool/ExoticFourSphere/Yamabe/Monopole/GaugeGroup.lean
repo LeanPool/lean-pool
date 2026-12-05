@@ -45,6 +45,7 @@ section
 variable {T : Type*} [Group T] [TopologicalSpace T] [Space T] (f : CoveringGaugeGroup →G T)
   (h : f k1 = 1) (h' : f k2 = 1)
 
+/-- Descend a compatible smooth homomorphism along the covering projection. -/
 def lift : GaugeGroup →G T :=
   ⟨lift0 f.toMonoidHom h h', proj0_smoothCover.descend <| by simpa using f.smooth⟩
 
@@ -139,6 +140,7 @@ theorem node_neg_one (i : Fin 3) :
   rw [← proj_incl]
   fin_cases i <;> simp [c,b,a,triFlip]
 
+/-- The character obtained by squaring the circle component on the covering group. -/
 def dSq : GaugeGroup →G Circle :=
   let f : CoveringGaugeGroup →G Circle := ⟨(powMonoidHom 2).comp CoveringGaugeGroup.last,
     CoveringGaugeGroup.lastG.smooth.gpow 2⟩
@@ -183,6 +185,7 @@ section
 variable {T : Type*} [Group T] [TopologicalSpace T] [Space T] (f : GaugeGroup →G T)
   (h : f GaugeGroup.z = 1)
 
+/-- Descend a compatible smooth homomorphism along the covering projection. -/
 def lift : AdjointGaugeGroup →G T :=
   ⟨lift0 f.toMonoidHom h, proj0_smoothCover.descend <| by simpa using f.smooth⟩
 
@@ -219,6 +222,7 @@ def dSq : AdjointGaugeGroup →G Circle := lift GaugeGroup.dSq GaugeGroup.dSq_z
 @[simp] theorem dSq_node (i : Fin 3) (x : Sp1) : dSq (node i x) = 1 := by
   rw [← proj_node, dSq_proj, GaugeGroup.dSq_node]
 
+/-- Conjugation of the gauge group, descended to the adjoint gauge group. -/
 def conj : AdjointGaugeGroup →* MulAut GaugeGroup :=
   lift0 MulAut.conj (by
     ext x

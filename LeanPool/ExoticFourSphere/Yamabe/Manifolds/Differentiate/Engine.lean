@@ -469,6 +469,7 @@ structure State where
 /-- Abbreviation for `StateRefT State MetaM`. -/
 abbrev M := StateRefT State MetaM
 
+/-- Use the final local declaration to identify the current cache scope. -/
 def scopeId : M (Option FVarId) := do
   -- Cache per local context. We only extend the initial context.
   let lctx ← getLCtx
@@ -504,6 +505,10 @@ def sideGoal (type : Expr) : M Expr := do
 /-- Abbreviation for `Expr → M (Option Rewrite)`. -/
 abbrev Visit := Expr → M (Option Rewrite)
 
+/--
+Apply a differentiation step, generating its side goals and recording it against the step
+limit.
+-/
 def useStep (ctx : Context) (visit : Visit) (e : Expr) (step : Step) : M Rewrite := do
   if (← get).steps >= ctx.config.maxSteps then
     throwError "dy exceeded maxSteps ({ctx.config.maxSteps})"

@@ -296,7 +296,7 @@ private theorem solder (h : CollarCompatible s B q) :
 
 omit [MeasurableSpace U] [BorelSpace U] in
 /-- Both operator and traces of variations convert via the packing isomorphisms. -/
-private theorem packs [HasBoundaryCharts U ⊤] (h : CollarCompatible s B q)
+private theorem packs (h : CollarCompatible s B q)
     (ha : B.bundle.adjointGaugeBundle.SmoothConnection ⊤ A) :
     IntertwinesOperatorAndTrace (sobolevAugmentedOperator B.bundle q.solderForm A gaugeOrder)
       (TangentialTrace.coeTrace.symm.toContinuousLinearMap ∘L variationTrace s B (gaugeOrder + 1))
@@ -424,7 +424,7 @@ private theorem nonres (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z) 
 
 /-! ## Assemble the two conclusions -/
 
-omit [ConnectedSpace L.carrier] [ConnectedSpace X.carrier] in
+omit [ConnectedSpace L.carrier] [ConnectedSpace X.carrier] [HasBoundaryCharts L.carrier ⊤] in
 public theorem sector_bvp
     (hg : GluingCompatible g b q) (hl : leftEq g b.rotationBundle q = qL)
     (hr : rightEq g b.rotationBundle q = DiskBundle.equation p)

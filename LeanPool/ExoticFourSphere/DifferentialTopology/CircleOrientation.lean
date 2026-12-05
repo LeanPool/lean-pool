@@ -23,16 +23,16 @@ variable {X E : Type}
  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 omit [FiniteDimensional ℝ E] in
-lemma TangentFrame.unique {x:X}{A:E→L[ℝ] Ambient X}
-   {L M:Ambient X→L[ℝ] E}(v:TangentFrame x A L)(w:TangentFrame x A M) : L = M:=
+lemma TangentFrame.unique {x : X} {A : E →L[ℝ] Ambient X}
+   {L M : Ambient X →L[ℝ] E} (v : TangentFrame x A L) (w : TangentFrame x A M) : L = M :=
  ContinuousLinearMap.ext fun u => by
     rw [←v.before, ←w.tangentProjection_eq, v.leftInverse]
 
 /-- Circle frame defined by `differential circleParam`. -/
-def circleFrame (x:unitCircle): ℝ →L[ℝ] Ambient unitCircle:=differential circleParam
+def circleFrame (x : unitCircle) : ℝ →L[ℝ] Ambient unitCircle:=differential circleParam
     (argumentLift 0 x)
 /-- Circle coframe defined by `inverseDifferential circleParam`. -/
-def circleCoframe (x:unitCircle): Ambient unitCircle→L[ℝ] ℝ:=inverseDifferential circleParam
+def circleCoframe (x : unitCircle) : Ambient unitCircle→L[ℝ] ℝ:=inverseDifferential circleParam
     (argumentLift 0 x)
 lemma tangentFrame_circle (x : unitCircle) : TangentFrame x (circleFrame x) (circleCoframe x) :=
  by have p := (localDiffeoAt_circleParam (argumentLift 0 x)).emb; rw[circleParam_argumentLift]
@@ -45,13 +45,14 @@ lemma tangentFrame_circle (x : unitCircle) : TangentFrame x (circleFrame x) (cir
   = inverseDifferential circleParam t := TangentFrame.unique
     (circleFrame_circleParam t ▸ tangentFrame_circle (circleParam t)) (localDiffeoAt_circleParam
       t).emb
-lemma smoothAt_of_circleParam {f : unitCircle → X} (h :∀ t, SmoothAt (f ∘ circleParam) t)
+lemma smoothAt_of_circleParam {f : unitCircle → X} (h : ∀ t, SmoothAt (f ∘ circleParam) t)
     (x : unitCircle) : SmoothAt f x := by
  obtain ⟨t, rfl⟩ := circleParam_surj x
  obtain ⟨g, w⟩ := (localDiffeoAt_circleParam t).inverseGerms
- exact (w.inverseSmoothAt.thenComp (g := f ∘ circleParam) (by rw [w.leftInverse_apply]; exact h
-   _)).congrOfEqOnNhd <|
-    w.rightInverseNear.mono fun _ v => congrArg f v.symm
+ have hf := w.inverseSmoothAt.thenComp (g := f ∘ circleParam) (by
+   rw [w.leftInverse_apply]
+   exact h t)
+ exact hf.congrOfEqOnNhd (w.rightInverseNear.mono fun _ v => congrArg f v.symm)
 
 @[fun_prop] lemma smoothAt_circleFrame : ∀ x, SmoothAt circleFrame x :=
  smoothAt_of_circleParam <| by

@@ -29,7 +29,6 @@ lemma DefiningSubmersion.exists_product_chart (a : DefiningSubmersion U μ x) (d
  obtain ⟨l, n⟩ := a.surjectiveDifferential.slice a.smoothAt
  have w := n.same
  rw[localDim_split, localDim_coordinatePlane _, localDim_eq_finrank, d] at w
-
  let e := ContinuousLinearEquiv.ofFinrankEq (F := coordinatePlane)
      (show _ = finrank ℝ coordinatePlane from (add_left_cancel (a :=
        2) (by rw[←w]; simp[coordinatePlane])))
@@ -55,7 +54,6 @@ lemma DefiningSubmersion.exists_patchInverse (a : DefiningSubmersion U μ x) (d 
    rw [←e]
    exact r.mono fun y j => j.1.trans (iff_of_eq
      (congr_arg (·= 0) (show μ (f y) = y.2 from congr_arg Prod.snd j.2)))
-
  obtain ⟨u, b, h⟩ := Metric.mem_nhds_iff.mp (w.and s.near)
  let A := ball (k x) u
  let B := ball (0 : coordinatePlane) u
@@ -111,7 +109,6 @@ lemma DefiningSubmersion.localMeridianValue_local (a : DefiningSubmersion U μ x
  obtain ⟨v, e⟩ := r.exists
  have y:∀ᶠu in 𝓝 x,u∈patchImage p A B:=m.toProductPatch.productPatch.isOpen.mem_nhds
       ⟨z, u, w⟩
-
  refine ⟨H (b ∘ localSquareLoop 0 v),?_⟩
  filter_upwards [y] with x j n f s l c r'
  subst x
@@ -127,7 +124,7 @@ lemma DefiningSubmersion.notMem (a : DefiningSubmersion U μ x) : x ∉ U :=
 
 lemma exists_common_value {S : Set X}
  (p : IsPreconnected S)
- (a :∀ x ∈ S, DefiningSubmersion U μ x)
+ (a : ∀ x ∈ S, DefiningSubmersion U μ x)
  (d : HasDimension X 4)
  (h : IsPathTransport U H) : ∃ g,∀ x ∈ S, LocalMeridianValue μ H x g := by
    by_cases y : S.Nonempty
@@ -139,7 +136,6 @@ lemma exists_common_value {S : Set X}
    refine p.induction₂' (fun x y=>LocalMeridianValue μ H x b→LocalMeridianValue μ H y b)
      ?_ (fun _ _ _ _ _ _ X Y t => Y (X t)) i j
      (r.self_of_nhds (a x i).notMem)
-
    intro y j
    obtain ⟨q, v⟩ := (a y j).localMeridianValue_local h (d _)
    filter_upwards[v.filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin] with z t u

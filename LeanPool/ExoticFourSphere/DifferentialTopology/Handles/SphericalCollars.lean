@@ -114,6 +114,7 @@ variable
  [TopologicalSpace M] [CompactSpace M] [T2Space M]
  [TopologicalSpace X] [CompactSpace X] [T2Space X]
 
+/-- Abbreviation for `attachingRegions (constantIndex I m) (constantIndex I p)`. -/
 abbrev uniformAttachingRegions (I : Type) (m p : ℕ) :=
     attachingRegions (constantIndex I m) (constantIndex I p)
 

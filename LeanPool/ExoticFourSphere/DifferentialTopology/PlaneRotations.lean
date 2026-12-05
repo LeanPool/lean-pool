@@ -63,7 +63,7 @@ lemma localize_circleMap {p : unitCircle → unitCircle} (c : Continuous p) {U :
    (fun _ w => w.2.elim))⟩
 
 /-- The determinant in one dimension is the image of the unit vector. -/
-lemma det_line {A : ℝ→L[ℝ] ℝ}:A.det = A 1:=by
+lemma det_line {A : ℝ →L[ℝ] ℝ}:A.det = A 1:=by
  have h:A.toLinearMap = A 1 • LinearMap.id:=LinearMap.ext fun v=>by
    nth_rw 1 [show v = v • (1 : ℝ) by simp]
    rw[map_smul]
@@ -71,7 +71,7 @@ lemma det_line {A : ℝ→L[ℝ] ℝ}:A.det = A 1:=by
  change LinearMap.det _ = _
  rw[h, LinearMap.det_smul]; simp
 
-lemma homotopic_identity_of_pos {B : X→(ℝ →L[ℝ] ℝ)}
+lemma homotopic_identity_of_pos {B : X → (ℝ →L[ℝ] ℝ)}
    (c : Continuous B) (i : ∀ x, 0 < B x 1) : HomotopicOn B (fun _ => 1) univ (isomorphismLocus _ _)
      := by
  apply HomotopicOn.linspace c.continuousOn continuousOn_const; intro x _ t u
@@ -84,7 +84,7 @@ lemma homotopic_identity_of_pos {B : X→(ℝ →L[ℝ] ℝ)}
                       (i x)])
 
 /-- Sends `x` to `(ContinuousLinearMap.mul ℝ ℂ) x.1`. -/
-def planeRotation : unitCircle → ℂ→L[ℝ] ℂ:=fun x=>(ContinuousLinearMap.mul ℝ ℂ) x.1
+def planeRotation : unitCircle → ℂ →L[ℝ] ℂ:=fun x=>(ContinuousLinearMap.mul ℝ ℂ) x.1
 lemma planeRotation_apply (x : unitCircle) (v : ℂ) : planeRotation x v = x.val * v := rfl
 @[simp] lemma planeRotation_one : planeRotation 1 = 1 := ContinuousLinearMap.ext fun _ => one_mul _
 @[fun_prop] lemma planeRotation_smoothAt (x : unitCircle) : SmoothAt planeRotation x
@@ -106,9 +106,9 @@ variable {E F : Type}
 The conjugate operator obtained by composing
 `M.toContinuousLinearMap ∘L (A ∘L M.symm.toContinuousLinearMap)`.
 -/
-def conjugateOperator (M : E≃L[ℝ] F) (A : E→L[ℝ] E) : F→L[ℝ] F:=
+def conjugateOperator (M : E ≃L[ℝ] F) (A : E →L[ℝ] E) : F →L[ℝ] F :=
  M.toContinuousLinearMap ∘L (A ∘L M.symm.toContinuousLinearMap)
-variable {M : E≃L[ℝ] F} {A : E→L[ℝ] E}
+variable {M : E ≃L[ℝ] F} {A : E →L[ℝ] E}
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 
 lemma conjugateOperator_apply (u : F) : conjugateOperator M A u = M (A (M.symm u)) := rfl
@@ -124,16 +124,16 @@ lemma detSign_conjugateOperator : detSign (conjugateOperator M A) = detSign A :=
  rw[conjugateOperator, detSign_comm ContinuousLinearMap.isInvertible_equiv]
  congr 1; exact ContinuousLinearMap.ext fun _ => by simp
 
-lemma HomotopicOn.mirror {p q : X→E→L[ℝ] E} {K : Set X}
-    (h : HomotopicOn p q K (isomorphismLocus E E))(m : E≃L[ℝ] F) :
+lemma HomotopicOn.mirror {p q : X → E →L[ℝ] E} {K : Set X}
+    (h : HomotopicOn p q K (isomorphismLocus E E)) (m : E ≃L[ℝ] F) :
    HomotopicOn (DifferentialTopology.conjugateOperator m ∘ p)
      (DifferentialTopology.conjugateOperator m ∘ q) K (isomorphismLocus F F) :=
  h.join cont_conjugateOperator.continuousOn fun _ w => conjugateOperator_invertible w
 end
 
-lemma primary_planeRotation {A:X→ℂ→L[ℝ] ℂ} {r:X→ℝ}
-   (c : Continuous A) (a :∀ x, (A x).IsInvertible) (u :∀ x, detSign (A x) = 1)
-   (d : Continuous r) (w :∀ x, 0 < r x) (j :∀ x, A x 1 = r x • 1) :
+lemma primary_planeRotation {A : X → ℂ →L[ℝ] ℂ} {r : X → ℝ}
+   (c : Continuous A) (a : ∀ x, (A x).IsInvertible) (u : ∀ x, detSign (A x) = 1)
+   (d : Continuous r) (w : ∀ x, 0 < r x) (j : ∀ x, A x 1 = r x • 1) :
    HomotopicOn A (fun _ => 1) univ (isomorphismLocus ℂ ℂ) := by
  let M := Complex.equivRealProdCLM
  let G := fun x => conjugateOperator M (A x)
@@ -151,7 +151,6 @@ lemma primary_planeRotation {A:X→ℂ→L[ℝ] ℂ} {r:X→ℝ}
  have g : Continuous G := by unfold G; fun_prop
  have e := homotopicOn_blockDiagonal g (B := B) (by unfold B; fun_prop) (fun x =>
    conjugateOperator_invertible (a x)) bi h
-
  have pos (x : X) : 0 < secondBlock (G x) 1 := by
    have l := secondBlock_invertible (conjugateOperator_invertible (M := M) (a x)) (h x)
    have m := e.detSign_eq (mem_univ x)
@@ -165,9 +164,9 @@ lemma primary_planeRotation {A:X→ℂ→L[ℝ] ℂ} {r:X→ℝ}
  exact (f.mirror M.symm).congrNear
     (fun _ _ => conjugateOperator_symm.symm) (fun _ _ => conjugateOperator_one.symm)
 
-variable {A : X→ ℂ →L[ℝ] ℂ}
-lemma homotopic_rotation_family (c : Continuous A) (a :∀ x, (A x).IsInvertible)
-    (u :∀ x, detSign (A x) = 1) :
+variable {A : X → ℂ →L[ℝ] ℂ}
+lemma homotopic_rotation_family (c : Continuous A) (a : ∀ x, (A x).IsInvertible)
+    (u : ∀ x, detSign (A x) = 1) :
    ∃ p : X → unitCircle, Continuous p ∧ HomotopicOn A (planeRotation ∘ p) univ (isomorphismLocus
      _ _) := by
  let p := fun x => radialDirection (A x 1)

@@ -46,6 +46,7 @@ open scoped unitInterval
 
 variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
 
+/-- A contraction of the first set that stays in the second set for all nonzero times. -/
 def Radial (a b : Set X) : Prop :=
   ∃ (f : I × X → X) (o : X), ContinuousOn f (univ ×ˢ a) ∧
     (∀ x ∈ a, f (0, x) = x) ∧ (∀ x ∈ a, f (1, x) = o) ∧
@@ -567,6 +568,7 @@ variable {A : (Pair) → (Pair) → G}
 
 namespace HorizontalSection
 
+/-- Left-multiply the horizontal section by a constant group element. -/
 def scale (C : HorizontalSection B A) (g : G) : HorizontalSection B A where
   sandwich := C.sandwich
   sectionMap := fun a b x => g * C.sectionMap a b x
@@ -600,6 +602,7 @@ def swap : HorizontalSection (Prod.swap ⁻¹' B) (pull A Prod.swap) where
 
 /-! ### Jumps -/
 
+/-- The transition ratio of the two panel sections at the indicated seam chart. -/
 def r (i : Fin 3) : G :=
   C.sectionMap false false (dotSeamChart i, dotSeamChart 2) / C.sectionMap true false
     (dotSeamChart i, dotSeamChart 2)
@@ -797,6 +800,7 @@ theorem trivialHolonomies_of_period (hr : ∀ i, period C.r i = 1) (hs : ∀ j, 
     C.HasTrivialHolonomies :=
   ⟨period_trivial hr C.r_two, period_trivial hs C.s_two⟩
 
+/-- Evaluate the section on panels selected by the two fold heights. -/
 def sewn (z : Pair) : G :=
   C.sectionMap (Classical.choose z.1.foldHeight_mem) (Classical.choose z.2.foldHeight_mem) z
 

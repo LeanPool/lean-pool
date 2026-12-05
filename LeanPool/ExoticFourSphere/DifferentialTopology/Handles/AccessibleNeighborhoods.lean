@@ -26,7 +26,7 @@ variable {I : Type} {A : Set I} {d : I → ambientSelfMap} {U V : Set complexTwo
 def doublePointLocus (d : I → ambientSelfMap) (A : Set I) : Set complexTwoSpace :=
  {x|∃ p ∈ diskParameters A,∃ q ∈ diskParameters A, p ≠ q ∧ evaluateDiskFamily d p = x ∧
    evaluateDiskFamily d q = x}
-lemma unique_preimage {p q : I× ℂ} {x : complexTwoSpace}
+lemma unique_preimage {p q : I × ℂ} {x : complexTwoSpace}
   (u : x ∉ doublePointLocus d A) (i : p ∈ diskParameters A) (j : q ∈ diskParameters A)
   (e : evaluateDiskFamily d p = x) (f : evaluateDiskFamily d q = x) : p = q :=
  not_not.mp fun h => u ⟨_, i, _, j, h, e, f⟩
@@ -38,7 +38,6 @@ lemma GenericDiskFamily.finite_coincidence_pairs {i j} (b : GenericDiskFamily d 
   {z ∈ closedUnitDisk ×ˢ closedUnitDisk |
     (i, z.1) ≠ (j, z.2) ∧ diskMap (d i) z.1 ∈ S ∧ diskMap (d i) z.1 = diskMap (d j) z.2}.Finite
       := by
-
  refine (isCompact_closedUnitDisk.prod isCompact_closedUnitDisk).finite_of_locally_unique ?_
  intro z m
  have t := b.immersionAt a m.1
@@ -85,9 +84,10 @@ lemma GenericDiskFamily.locallyFinite_doublePoints (b : GenericDiskFamily d A V)
 lemma GenericDiskFamily.isOpen_compl_doublePoints (b : GenericDiskFamily d A V) (v : IsOpen V) :
  IsOpen (V \ doublePointLocus d A) := isOpen_iff_mem_nhds.mpr fun x i => by
  obtain ⟨T, j, u⟩ := b.locallyFinite_doublePoints (v.mem_nhds i.1)
- exact inter_mem (v.mem_nhds i.1)
-   (mem_of_superset (inter_mem j
-      (u.isClosed.isOpen_compl.mem_nhds (mt And.left i.2))) fun _ p m => p.2 ⟨m, p.1⟩)
+ have outside : (doublePointLocus d A)ᶜ ∈ 𝓝 x :=
+   mem_of_superset (inter_mem j (u.isClosed.isOpen_compl.mem_nhds (mt And.left i.2)))
+     (fun _ p m => p.2 ⟨m, p.1⟩)
+ exact inter_mem (v.mem_nhds i.1) outside
 
 lemma GenericDiskFamily.parametrized_doublePoints (b : GenericDiskFamily d A V) (v : IsOpen V) :
     CountablyParametrized 0 (V ∩ doublePointLocus d A) := by
@@ -97,7 +97,7 @@ lemma GenericDiskFamily.parametrized_doublePoints (b : GenericDiskFamily d A V) 
  refine ⟨_, mem_nhdsWithin_iff_exists_mem_nhds_inter.mpr ⟨_, j, le_rfl⟩,?_⟩
  exact l.countable.countablyParametrized.subset (fun _ m => ⟨m.2.2, m.1⟩)
 
-lemma GenericDiskFamily.locally_represented_by_sheet {p : I× ℂ} (b : GenericDiskFamily d A V)
+lemma GenericDiskFamily.locally_represented_by_sheet {p : I × ℂ} (b : GenericDiskFamily d A V)
     (i : p ∈ diskParameters A)
   (l : evaluateDiskFamily d p ∉ doublePointLocus d A)
   {T} (m : T ∈ 𝓝 p.2) :
@@ -142,7 +142,7 @@ lemma normalCoordinates_surjectiveDifferential (w) : SurjectiveDifferential norm
 
 lemma definingSubmersion_of_inverseGerms {c g : complexTwoSpace → complexTwoSpace} {z}
   (e : InverseGerms c g (z, 0))
-  (p:∀ᶠw in 𝓝 (c (z,0)), w∉U ↔ (g w).2 = 0):
+  (p : ∀ᶠ w in 𝓝 (c (z, 0)), w ∉ U ↔ (g w).2 = 0) :
   DefiningSubmersion U (normalCoordinates ∘ g) (c (z, 0)) := by
  have h := e.flip.localDiffeoAt
  have a : SmoothAt normalCoordinates (g (c (z, 0))) := by unfold normalCoordinates; fun_prop
@@ -175,7 +175,6 @@ lemma GenericDiskFamily.exists_definingSubmersion (b : GenericDiskFamily d A V)
     b.locally_represented_by_sheet t n ((immersionAt_column _).smoothAt.continuousAt.eventually
       h.leftInverseNear)] with y u a k f
  rw[diskExterior_iff u]
-
  constructor
  · intro w
    obtain ⟨z, b, j⟩ := f w

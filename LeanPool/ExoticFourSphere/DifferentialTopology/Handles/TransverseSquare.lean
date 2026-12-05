@@ -19,7 +19,7 @@ open GeometricTopology.SmoothEmbedding
 noncomputable section
 namespace DifferentialTopology.Handles
 
-variable {X : Type}[TopologicalSpace X][SmoothRetract X]
+variable {X : Type} [TopologicalSpace X] [SmoothRetract X]
 /-- A transverse square with a distinguished meridian loop. -/
 structure TransverseMarker (U : Set X) (μ : X → coordinatePlane) (x : X) (S : Set X)
     (p : timeParameter → X) : Prop where
@@ -45,28 +45,25 @@ lemma DefiningSubmersion.exists_transverse_square (a : DefiningSubmersion U μ x
  obtain ⟨r, h, t⟩ := nhds_basis_closedBall.mem_iff.mp
    (b.smoothAt.eventually.and ((b.smoothAt.continuousAt.eventually (a.exterior_iff.and i)).and
      b.leftInverseNear))
-
  let A := closedBall (0 : coordinatePlane) r
  let S := f '' A
  let L := A \ {0}
-
  have s z (u : z ∈ A) : f z ∉ U ↔ z = 0 := (t u).2.1.1.trans (iff_of_eq
        (congr_arg (·= 0) (show μ (f z) = z from (t u).2.2)))
  have c : ContinuousOn f A := fun _ n => (t n).1.continuousAt.continuousWithinAt
  have v : MapsTo f L (U ∩ S) := fun z m =>
      ⟨not_not.mp fun u => m.2 ((s z m.1).mp u),
        ⟨_, m.1, rfl⟩⟩
-
  have j : PuncturedRectangle L {0} (centeredInterval (0 : coordinatePlane).1 r h)
    (centeredInterval (0 : coordinatePlane).2 r h) := by
     constructor
     · simp[openRectangle, round_interior, h]
     rw[rectangle_round]
     exact fun _ p => ⟨p.1, by simpa using p.2⟩
-
  have e := rectangleLoop_rescaleSquare 0 h
- have a₁ : ContinuousInto (localSquareLoop 0 r) L := by rw [localSquareLoop,
-   e]; exact j.admissibleBoundary.compactOpenNhds
+ have a₁ : ContinuousInto (localSquareLoop 0 r) L := by
+   rw [localSquareLoop, e]
+   exact j.admissibleBoundary.compactOpenNhds
  refine ⟨S, f ∘ localSquareLoop 0 r,
     ⟨⟨0, mem_closedBall_self h.le, rfl⟩,
       ?_,
@@ -76,7 +73,6 @@ lemma DefiningSubmersion.exists_transverse_square (a : DefiningSubmersion U μ x
       a₁.comp (c.mono sdiff_subset) v,
       congr_arg f (localSquareLoop_closed _),?_⟩,
       image_subset_iff.mpr fun _ u => (t u).2.1.2⟩
-
  · rintro _ ⟨⟨z, m, rfl⟩, u⟩
    exact (v ⟨m, fun w => u (congr_arg f (mem_singleton_iff.mp w))⟩).1
  intro V v₂ w G _ H k l

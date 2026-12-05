@@ -44,7 +44,7 @@ omit [SmoothRetract Y] in lemma glue_over_intervals {a b c d : ℝ}
     o, fun x i => (n ⟨ab.trans i.1, i.2⟩).trans (t i)⟩
 
 variable {f g : ℝ → Y}
-lemma interval_nhds {x : ℝ} {p : ℝ→Prop} (a : ∀ᶠy in 𝓝 x, p y):
+lemma interval_nhds {x : ℝ} {p : ℝ → Prop} (a : ∀ᶠ y in 𝓝 x, p y) :
     ∃ u v : ℝ, u < x ∧ x < v ∧ ∀ y ∈ Icc u v, p y := by
   obtain ⟨r, b, h⟩ := Metric.mem_nhds_iff.1 a
   refine ⟨x - r/2, x + r/2, by linarith, by linarith, fun y k => h ?_⟩
@@ -53,7 +53,7 @@ lemma interval_nhds {x : ℝ} {p : ℝ→Prop} (a : ∀ᶠy in 𝓝 x, p y):
 
 lemma smoothAt_bridge (a : SmoothAt f 0) (b : SmoothAt g 1)
     (c : ∀ x y : Y, Joined x y) :
-    ∃ h:ℝ→Y,ContinuousOn h timeInterval ∧ h=ᶠ[𝓝 0]f ∧ h=ᶠ[𝓝 1]g:=by
+    ∃ h:ℝ→Y,ContinuousOn h timeInterval ∧ h =ᶠ[𝓝 0] f ∧ h =ᶠ[𝓝 1] g := by
  obtain ⟨l, m, t, u, p⟩ := interval_nhds (a.eventually.and (Iio_mem_nhds (show (0
    : ℝ)<1/2 by norm_num)))
  obtain ⟨n, r, v, w, q⟩ := interval_nhds (b.eventually.and (Ioi_mem_nhds (show 1/2<(1
@@ -80,7 +80,7 @@ lemma arc_position (c : ContinuousOn f timeInterval)
     (a : ImmersionAt f 0) (b : ImmersionAt f 1) (e : f 0 ≠ f 1)
     (d : HasDimension Y m) (s : 2 < m)
     (j : CountablyParametrized n R) (w : n + 1 < m)
-    (l:∀ᶠx in 𝓝 0,MeetsOnlyAtEnds f R x) (r:∀ᶠx in 𝓝 1,MeetsOnlyAtEnds f R x):
+    (l : ∀ᶠ x in 𝓝 0, MeetsOnlyAtEnds f R x) (r : ∀ᶠ x in 𝓝 1, MeetsOnlyAtEnds f R x) :
     ∃ᶠg in compactOpenNhds timeInterval f, EmbeddingOn g timeInterval ∧ g=ᶠ[𝓝 0] f ∧ g=ᶠ[𝓝 1] f ∧
          ∀ x ∈ timeInterval, MeetsOnlyAtEnds g R x := by
  let K : Set ℝ := {0, 1}
@@ -112,7 +112,7 @@ lemma arc_position (c : ContinuousOn f timeInterval)
  · exact (jl _ i).2 (by rwa[←q.eqOn i])
  exact (j _ m i z).elim
 
-variable {j h : ℝ×E→Y} {M : E→L[ℝ] E}
+variable {j h : ℝ × E → Y} {M : E →L[ℝ] E}
 
 lemma EmbeddingOn.exists_framed_arc (p : EmbeddingOn f timeInterval)
     (d : HasDimension Y (1 + finrank ℝ E))

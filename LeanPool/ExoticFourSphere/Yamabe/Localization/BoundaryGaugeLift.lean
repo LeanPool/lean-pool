@@ -56,7 +56,7 @@ private theorem lift_gauge (ht : T.Regular) (hB : B.Compatible T)
     (comb_gaugeTrace ht hB g y).symm⟩
 
 omit [MeasurableSpace X] [BorelSpace X] in
-theorem lift_gaugedTrace (ht : T.Regular) (hside : T.side = .both) (hw : T.width = 1/4)
+theorem lift_gaugedTrace (ht : T.Regular) (hside : T.side = .both) (hw : T.width = 1 / 4)
     (hB : B.Compatible T) (x : ConfigurationSpace B.bundle (gaugeOrder + 1))
     (h : HasGaugedTrace cuffCore ρ t (cutConfig T B (configuration x))) :
     ∃ g : SobolevGaugeGroup B.bundle (gaugeOrder + 2), g ∈ connectedComponent 1 ∧
@@ -64,8 +64,9 @@ theorem lift_gaugedTrace (ht : T.Regular) (hside : T.side = .both) (hw : T.width
         (gaugeOrder + 1)).act g x))) := by
   obtain ⟨k,hk,hfine⟩ := h
   obtain ⟨g,hg,he⟩ := lift_gauge ht hB hk
-  have hsm : B.bundle.Gauge B.bundle 7 g.val := ⟨g.hSm (k := 7) (by rw [gaugeOrder,
-    baseOrder_eq]; decide), g.rot⟩
+  have hsm : B.bundle.Gauge B.bundle 7 g.val := ⟨g.hSm (k := 7) (by
+    rw [gaugeOrder, baseOrder_eq]
+    decide), g.rot⟩
   have hdom : cuffCore ⊆ T.domain := by
     rw [Tube.domain, Tube.span, hside, hw]
     exact Set.prod_mono (Side.mono .both (by norm_num : (1:ℝ)/5 ≤ 1/4)) Set.Subset.rfl
@@ -100,7 +101,7 @@ variable [Fact (b.left.bundle.Regular ⊤)] [Fact (b.right.bundle.Regular ⊤)] 
 
 omit [MeasurableSpace X] [BorelSpace X] [MeasurableSpace A] [BorelSpace A] [MeasurableSpace D]
     [BorelSpace D] in
-theorem split_size (hm : m.Regular) (hb : b.Compatible m) (hw : 1/8 < m.tube.width)
+theorem split_size (hm : m.Regular) (hb : b.Compatible m) (hw : 1 / 8 < m.tube.width)
     {x : ConfigurationSpace b.whole.bundle (gaugeOrder + 1)}
     (h : SmallCoulombTrace ρ t (cutConfig m.tube b.whole (configuration x))) :
     tubeSize m.leftTube b.left t (configuration (configurationSplitting m b (gaugeOrder + 1) x).1)

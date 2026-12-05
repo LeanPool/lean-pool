@@ -98,7 +98,6 @@ lemma puncturedSet_kernel
    (k : closedBall p r ⊆ K) :
    inducedMapH₂ (meridianSphere w k) (inducedMapH₂ (radialFrom p ∘ Subtype.val) x) = x := by
  let B : Set (puncturedSet K p) := Subtype.val ⁻¹' ball p r
-
  let q : B → euclideanThree := Subtype.val ∘ Subtype.val
  have d (x : B) : ‖q x - p‖ ∈ Ioc (0 : ℝ) r :=
     ⟨norm_pos_iff.mpr (sub_ne_zero.mpr x.val.prop.2),
@@ -142,8 +141,10 @@ lemma outer_projection_homotopic_id (e : ‖p‖ < r) :
       (SmoothAt.radialDirection_smoothAt (w z)).continuousAt.comp (f :=
         f) (by unfold f sphereOfRadius; fun_prop)
  · intro x; simp [f, radialFrom]
- intro x; simp [f]
- exact radialDirection_fromPolar (q := (x, r)) ((norm_nonneg p).trans_lt e)
+ intro x
+ have h : radialDirection (sphereOfRadius r x) = x :=
+   radialDirection_fromPolar (q := (x, r)) ((norm_nonneg p).trans_lt e)
+ simpa [f] using h
 
 lemma inner_projection_nullHomotopic (e : r < ‖p‖) (l : 0 < r) :
    ∃ x, HomotopicOn (radialFrom p ∘ sphereOfRadius r) (fun _ => x) univ univ := by

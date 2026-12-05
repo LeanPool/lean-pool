@@ -26,6 +26,7 @@ variable {U : Set X} {G : Type} [Group G] {H : (timeParameter → X) → G}
 
 variable {p q : timeParameter → X}
 
+/-- The condition `∀ {p}, ContinuousInto p U → g (p 0) * H p = g (p 1)`. -/
 def TransportPotential (U : Set X) (H : (timeParameter → X) → G) (g : X → G) :=
    ∀ {p}, ContinuousInto p U → g (p 0) * H p = g (p 1)
 

@@ -37,6 +37,7 @@ structure RadiusChange (p : TorusParametrization) (U : Set ComplexPlanePair) whe
 
 namespace RadiusChange
 variable {p : TorusParametrization} {U : Set ComplexPlanePair} (a b : RadiusChange p U)
+/-- The identity radius change. -/
 def root : RadiusChange p U :=
     ⟨SmoothHomeomorph.identity, fun _ => Iff.rfl, .refl _, rfl, rfl, fun _ _ _ _ => rfl⟩
 lemma preserves_closedInterval (r : ℝ) : a.θ r ∈ Icc 0 1 ↔ r ∈ Icc 0 1 := by
@@ -44,6 +45,7 @@ lemma preserves_closedInterval (r : ℝ) : a.θ r ∈ Icc 0 1 ↔ r ∈ Icc 0 1 
  all_goals intro h
  · exact ⟨a.θ.le_iff_le.mp (a.fixes_zero.symm ▸ h.1), a.θ.le_iff_le.mp (a.fixes_one.symm ▸ h.2)⟩
  exact ⟨a.fixes_zero ▸ a.θ.monotone h.1, a.fixes_one ▸ a.θ.monotone h.2⟩
+/-- Compose two compatible changes of radius. -/
 def compose : RadiusChange p U where
  motion := a.motion.compose b.motion
  preserves_set x := (b.preserves_set _).trans (a.preserves_set _)
@@ -52,6 +54,7 @@ def compose : RadiusChange p U where
  fixes_one := by rw [OrderIso.trans_apply, a.fixes_one, b.fixes_one]
  maps_radius x y r v := by change b.motion (a.motion _) = _; rw [a.maps_radius x y r v,
    b.maps_radius x y _ ((a.preserves_closedInterval _).2 v)]; rfl
+/-- Invert the given change of radius. -/
 def inv : RadiusChange p U where
  motion := a.motion.inverse
  preserves_set x := by have H := a.preserves_set (a.motion.inverse x); rw [show a.motion

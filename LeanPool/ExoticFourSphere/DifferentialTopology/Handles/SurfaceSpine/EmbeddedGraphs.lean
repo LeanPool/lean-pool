@@ -19,7 +19,7 @@ namespace DifferentialTopology.Handles.SurfaceSpine
 open GeometricTopology.EmbeddedArc GeometricTopology.SmoothEmbedding
 open scoped ContDiff unitInterval
 
-variable {E : Type}[NormedAddCommGroup E][NormedSpace ℝ E][FiniteDimensional ℝ E][Nontrivial E]
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [Nontrivial E]
 variable {U K N S T : Set E} {x y a : E} {f : ℝ → E}
 
 /-- The embedded arc union with `shape`, `contained`, `preconnected`. -/
@@ -50,7 +50,6 @@ lemma EmbeddedArcUnion.append_arc
     (fun _ o e => extend_graph w.inessential w.subset c.cont s w.openSet o (subset_inter
       r.contained e)
        r.shape.compact r.preconnected t)
-
  exact ⟨u, union_subset r.contained (mapsTo_iff_image_subset.mp s),
     r.preconnected.union _ t (mem_image_of_mem _ start_tick)
      (isPreconnected_Icc.image _ c.cont)⟩
@@ -84,16 +83,16 @@ lemma extends_along_segment (h : MapsTo (AffineMap.lineMap (k := ℝ) x y) param
      ⟨_, show 1 ∈ parameterInterval by norm_num[parameterInterval], AffineMap.lineMap_apply_one ..⟩⟩
 
 omit [Nontrivial E] in
-lemma EmbeddedArcUnion.extend_to_point (r:EmbeddedArcUnion U N a K)(e:y∈N):
-    ∃L,EmbeddedArcUnion U N a L ∧ K⊆L ∧ y∈L:=by
- have v (x) (c:x∈N): ∀ᶠy in 𝓝[N] x, ExtendsThrough U N a x y ∧ ExtendsThrough U N a y x:=by
+lemma EmbeddedArcUnion.extend_to_point (r : EmbeddedArcUnion U N a K) (e : y ∈ N) :
+    ∃ L, EmbeddedArcUnion U N a L ∧ K ⊆ L ∧ y ∈ L := by
+ have v (x) (c : x ∈ N) :
+    ∀ᶠ y in 𝓝[N] x, ExtendsThrough U N a x y ∧ ExtendsThrough U N a y x := by
     obtain ⟨δ, p, b⟩ := Metric.isOpen_iff.mp w.openSet x c
     filter_upwards [mem_nhdsWithin_of_mem_nhds (ball_mem_nhds x p)]
        with y t using ⟨extends_along_segment w (((convex_ball x δ).mapsTo_lineMap (mem_ball_self
          p) t).mono_right b),
            extends_along_segment w (((convex_ball x δ).mapsTo_lineMap t (mem_ball_self
              p)).mono_right b)⟩
-
  exact w.preconnected.induction₂' (ExtendsThrough U N a) v
     (fun x y z _ _ _ u t K r m =>
       let ⟨L, f, c, k⟩ := u K r m
@@ -134,7 +133,8 @@ lemma ExtendsArcs.union (t : ExtendsArcs U N S) (q : ExtendsArcs U N T) : Extend
 
 omit [FiniteDimensional ℝ E] [Nontrivial E] in
 lemma ExtendsArcs.biUnion {ι : Type} {L : Set ι} {S : ι → Set E}
-    (f:L.Finite)(v:∀i∈L,ExtendsArcs U N (S i)):ExtendsArcs U N (⋃ i∈L, S i):=by
+    (f : L.Finite) (v : ∀ i ∈ L, ExtendsArcs U N (S i)) :
+    ExtendsArcs U N (⋃ i ∈ L, S i) := by
  induction L, f using Finite.induction_on with
  | empty =>
     intro a k y; exact ⟨k, y, by simp⟩
@@ -150,8 +150,8 @@ lemma HasGraphNeighborhood.union (h : HasGraphNeighborhood S) (d : HasGraphNeigh
     HasGraphNeighborhood (S ∪ T) :=
   fun z k => ExtendsArcs.union (h z (subset_union_left.trans k)) (d z (subset_union_right.trans k))
 omit [FiniteDimensional ℝ E] [Nontrivial E] in
-lemma HasGraphNeighborhood.iUnion {ι : Type}[Finite ι] {S : ι → Set E}
-   (v :∀ i, HasGraphNeighborhood (S i)) : HasGraphNeighborhood (⋃i, S i) := fun k r =>
+lemma HasGraphNeighborhood.iUnion {ι : Type} [Finite ι] {S : ι → Set E}
+   (v : ∀ i, HasGraphNeighborhood (S i)) : HasGraphNeighborhood (⋃i, S i) := fun k r =>
      by rw [←biUnion_univ]; exact ExtendsArcs.biUnion finite_univ (fun i _ =>
        v i k ((subset_iUnion _ _).trans r))
 

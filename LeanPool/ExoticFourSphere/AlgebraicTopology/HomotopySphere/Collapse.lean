@@ -54,15 +54,20 @@ lemma mem_exterior_iff {x} : s.f x ∈ s.exterior ↔ 1 ≤ ‖x‖ :=
     (not_congr (mem_interior_iff s)).trans not_lt
 omit [T2Space X] in
 lemma exterior_subset_puncture :
-    s.exterior ⊆ s.puncture := by intro x k v; obtain rfl : x = s.f 0 :=
-      v; exact k (mem_image_of_mem _ (mem_ball_self zero_lt_one))
+    s.exterior ⊆ s.puncture := by
+  intro x k v
+  obtain rfl : x = s.f 0 := v
+  exact k (mem_image_of_mem _ (mem_ball_self zero_lt_one))
 omit [T2Space X] in
 lemma interior_subset_closedBall : s.interiorImage ⊆ s.closedBallImage :=
     image_mono ball_subset_closedBall
 omit [T2Space X] in
-lemma closedBall_union_exterior : s.closedBallImage ∪ s.exterior = univ :=
-    eq_univ_of_forall (fun x => by by_cases t : x ∈ s.interiorImage; exact Or.inl
-      (s.interior_subset_closedBall t); exact Or.inr t)
+lemma closedBall_union_exterior : s.closedBallImage ∪ s.exterior = univ := by
+  apply eq_univ_of_forall
+  intro x
+  by_cases t : x ∈ s.interiorImage
+  · exact Or.inl (s.interior_subset_closedBall t)
+  · exact Or.inr t
 lemma isClosed_image : IsClosed s.closedBallImage :=
     (isCompact_closedBall (x := 0) (r := 1) |>.image s.openEmbedding.continuous).isClosed
 omit [T2Space X] in
@@ -110,8 +115,10 @@ lemma mem_sphere_iff (x : ↥closedUnitBall) : x ∈ S ↔ ‖x.val‖= 1 := mem
 /-- Radius defined by `⟨fun x => ‖x.val‖, by fun_prop⟩`. -/
 def radius : C(closedUnitBall, ℝ) := ⟨fun x => ‖x.val‖, by fun_prop⟩
 def sphereExpansion : RadialExpansion S := by
- have h (x : expansionDomain radius) :‖x.val.2 • x.val.1.val‖= x.val.2*radius x.val.1
-   := by rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg]; rfl; exact zero_le_one.trans x.prop.1
+ have h (x : expansionDomain radius) :
+     ‖x.val.2 • x.val.1.val‖ = x.val.2 * radius x.val.1 := by
+   rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (zero_le_one.trans x.prop.1)]
+   rfl
  -- implicit incomplete type norm infer?
  refine ⟨radius,fun x=> mem_closedBall_zero_iff.mp x.prop, fun x=> norm_nonneg x.val,
    Set.ext mem_sphere_iff, ⟨fun x=> ⟨_, mem_closedBall_zero_iff.mpr ((h x).trans_le x.prop.2)⟩,
@@ -129,7 +136,7 @@ def chartExpansion : RadialExpansion (subtypePreimage s.exterior s.closedBallIma
 end Round
 -- HEP used only for shell in ball. outside already fixed. No big classification assumption.
 variable {Z : Type*} [TopologicalSpace Z]
-lemma homotopy_extension (T : C(X, Z)) (F : C(I×s.exterior, Z))
+lemma homotopy_extension (T : C(X, Z)) (F : C(I × s.exterior, Z))
     (p : ∀ x : s.exterior, F (0, x) = T x.val) : ∃ H : C(I × X, Z),
     (∀ x : X, H (0, x) = T x) ∧ ∀ i : I,∀ x : s.exterior, H (i, x.val) = F (i, x) := by
  let A := subtypePreimage s.exterior s.closedBallImage; let f (x : I× A) := F (x.1,
@@ -144,9 +151,12 @@ lemma homotopy_extension (T : C(X, Z)) (F : C(I×s.exterior, Z))
  obtain ⟨H, c, v⟩ := paste_closed (s.isClosed_image.preimage continuous_snd)
    (s.isClosed_exterior.preimage continuous_snd) j ⟨a, by unfold a; fun_prop⟩ ⟨u,
    by unfold u; fun_prop⟩ (fun x y h => k (show I × A from (x.1, ⟨⟨x.2, y⟩, h⟩))); refine ⟨H,?_,
-   fun i x => v (⟨(i, x.val), x.prop⟩ : V)⟩; intro x; rcases (show x ∈ s.closedBallImage ∪
-   s.exterior from s.closedBall_union_exterior ▸ mem_univ _) with l|l; exact (c (⟨(0, x), l⟩
-   : U)).trans (b _); exact (v (⟨(0, x), l⟩ : V)).trans (p _)
+   fun i x => v (⟨(i, x.val), x.prop⟩ : V)⟩
+ intro x
+ rcases (show x ∈ s.closedBallImage ∪ s.exterior from
+   s.closedBall_union_exterior ▸ mem_univ _) with l | l
+ · exact (c (⟨(0, x), l⟩ : U)).trans (b _)
+ · exact (v (⟨(0, x), l⟩ : V)).trans (p _)
 -- actual contraction exterior; sufficient for factoring close.SmoothSectionAt.
 variable (h : LocalHomology.HasEuclideanAtlas X (3 + 1))
 variable [CompactSpace X] [SecondCountableTopology X] [SimplyConnectedSpace X]

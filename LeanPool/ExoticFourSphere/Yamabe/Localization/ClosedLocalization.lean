@@ -294,8 +294,7 @@ public theorem effective_aux : HasClosedEstimates := by
       rw [Energy.regularOrbitIntegral_act _ _ _ hg.rotationBundle]
       exact hw
     · refine InitialSolution.exists_canonical_solution ho hP (S 0).base heff.A_one heff.A_le
-      (hbnd 0) hx.σ hx.vol (hsy 0)
-        hj hr (hfr 0) hbirth ?_
+        (hbnd 0) hx.σ hx.vol (hsy 0) hj hr (hfr 0) hbirth ?_
       intro B hB hrot hcharge z hz ez
       exact (S 0).guard_iff_exact hx hB hrot hcharge ⟨hz, ez⟩
     · intro B hB hrot hcharge v hv s _ z hz hw

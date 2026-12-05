@@ -103,6 +103,7 @@ lemma fixedFirstJet_perturbedMap
    _ m),
         fun x m => (p x m).differential_of_cutoff_zero (v _ m)⟩
 
+/-- The filter of generic perturbation parameters in neighborhoods of zero. -/
 def genericNearZero (S : Type) [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S] :=
      𝓝 (0 : S) ⊓ genericParameters S
 instance : (genericNearZero S).NeBot := genericParameters_compactOpenNhds _

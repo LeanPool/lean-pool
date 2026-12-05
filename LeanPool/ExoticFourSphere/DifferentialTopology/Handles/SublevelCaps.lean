@@ -60,7 +60,6 @@ lemma OpenSublevelChart.exists_small_sublevel (a : MorsePresentation f)
        rintro y _ e
        rw [a.bottom m e.le]
        exact Eventually.filter_mono nhdsWithin_le_nhds k)
-
  obtain ⟨p, d, w⟩ := Metric.nhds_basis_closedBall.mem_iff.mp
     (inter_mem i (Iio_mem_nhds (show f x < f x + 1 by linarith)))
  refine ⟨f x + p, lt_add_of_pos_right _ d, fun y e => ?_⟩
@@ -83,10 +82,11 @@ lemma extend_across_level (h : localDim x = n) (a : MorsePresentation f)
  have o : V ∈ 𝓝 0 := inter_mem j
    (inter_mem (C.open_source.mem_nhds (y rfl))
      (i.smoothAt.continuousAt.preimage_mem_nhds (d.symm ▸ k)))
- obtain ⟨b, p, w⟩ := l.exists_small_sublevel a m (show g '' V ∈ 𝓝 x by rw [←d]; exact
-   i.image_mem_nhds o)
+ have hg : g '' V ∈ 𝓝 x := by
+   rw [← d]
+   exact i.image_mem_nhds o
+ obtain ⟨b, p, w⟩ := l.exists_small_sublevel a m hg
  let level (r : ℝ) := f x + r^2/2
-
  have cl : Tendsto level (𝓝[>] 0) (𝓝 (f x)) := by
     have c : Continuous level := by unfold level; fun_prop
     simpa [level] using (c.tendsto 0).mono_left nhdsWithin_le_nhds
@@ -105,7 +105,6 @@ lemma extend_across_level (h : localDim x = n) (a : MorsePresentation f)
     (T ▸ L.map_source (by simp [L])))
  have J (v : euclidean n) : f (c v) = f x + r^2 * ‖v‖^2 / (1 + ‖v‖^2) :=
      (I v).1.trans (congrArg _ (normSq_radialCompression pr v))
-
  have F (v : euclidean n) :
       (f (c v) < level r ↔ ‖v‖ < 1) ∧ (f (c v) = level r ↔ ‖v‖ = 1) := by
    rw [J]
@@ -125,7 +124,6 @@ lemma extend_across_level (h : localDim x = n) (a : MorsePresentation f)
       dsimp [level] at m
       nlinarith
    exact ⟨_, congrArg g (L.right_inv v₁)⟩
-
  refine ⟨c, ⟨?_,?_,?_⟩, by simp [c, L, d], by rintro _ ⟨v, rfl⟩; exact (I v).2.2,?_⟩
  · convert! (L.trans C).isOpenEmbedding (eq_univ_of_forall fun v =>
           ⟨by simp [L], (I v).2.1⟩)
@@ -153,9 +151,12 @@ lemma extend_across_level (h : localDim x = n) (a : MorsePresentation f)
      change _ = r • ((Real.sqrt (1 + ‖z‖^2))⁻¹ • z) + (0 : euclidean n)
      simp [homothety, q, mem_sphere_zero_iff_norm.mp m, smul_smul]
      norm_num
-   refine ⟨g ∘ homothety 0 q, ((diffeo_homothety _ (by unfold q; have : 0 < r :=
-     pr; positivity)).diffeoOn _).join
-      (hy ▸ y') (fun z m => (j z m).symm ▸ (I z).2.1),?_⟩
+   have hq : q ≠ 0 := by
+     have hr : 0 < r := pr
+     unfold q
+     positivity
+   refine ⟨g ∘ homothety 0 q, ((diffeo_homothety _ hq).diffeoOn _).join
+      (hy ▸ y') (fun z m => (j z m).symm ▸ (I z).2.1), ?_⟩
    exact fun z m => congrArg g (j z m)
 
 lemma exists_sublevel_chart_at (h : localDim x = n) (a : MorsePresentation f)

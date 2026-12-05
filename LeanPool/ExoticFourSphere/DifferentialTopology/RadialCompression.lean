@@ -33,7 +33,7 @@ def radialMap (f : ℝ → ℝ) (x : E) := (f ‖x‖/‖x‖) • x
 
 variable {f : ℝ → ℝ} {x : E}
 lemma radialMap_same {s : ℝ}
-    (e : f ‖x‖= s*‖x‖) : radialMap f x = s • x := by
+    (e : f ‖x‖ = s * ‖x‖) : radialMap f x = s • x := by
  by_cases h : x = 0
  · simp[h, radialMap]
  rw [radialMap, e]; field_simp
@@ -94,8 +94,9 @@ lemma localDiffeoAt (x : E) :
  · have i := iso_smul (iso_one E) a.positiveSlope.ne'
    apply (LocalDiffeoAt.of_iso (SmoothAt.lin (s • (1:E→L[ℝ] E)) x) (by
      rw[differential_lin];exact i)).congrNear
-   rw[n]; have q : Tendsto (norm : E → ℝ) (𝓝 (0 : E)) (𝓝 0) := by simpa [ContinuousAt] using
-     continuous_norm.continuousAt (x := (0 : E))
+   rw [n]
+   have q : Tendsto (norm : E → ℝ) (𝓝 (0 : E)) (𝓝 0) := by
+     simpa [ContinuousAt] using continuous_norm.continuousAt (x := (0 : E))
    filter_upwards [q.eventually a.linearNearZero] with v p
    exact radialMap_same p
  have : Nonempty (unitSphere E) := ⟨normalize n⟩
@@ -112,7 +113,7 @@ lemma localDiffeoAt (x : E) :
 lemma diffeoOn : DiffeoOn (radialMap f : E → E) univ :=
     ⟨fun _ _ => a.localDiffeoAt _, (radialMap_inj a.mono a.zero).injOn⟩
 
-lemma diffeo (h :∀ r ≥ 0, ∃ t ≥ 0, f t ≥ r) : IsDiffeomorphism (radialMap f : E → E) := by
+lemma diffeo (h : ∀ r ≥ 0, ∃ t ≥ 0, f t ≥ r) : IsDiffeomorphism (radialMap f : E → E) := by
  refine ⟨a.localDiffeoAt, radialMap_inj a.mono a.zero,?_⟩
  intro x
  by_cases n : x = 0
@@ -122,10 +123,11 @@ lemma diffeo (h :∀ r ≥ 0, ∃ t ≥ 0, f t ≥ r) : IsDiffeomorphism (radial
       (fun _ j => (a.increasingAt _ j.1).smoothAt.continuousAt.continuousWithinAt)
       ⟨by rw [a.zero]; exact norm_nonneg _, e⟩
  have : Nonempty (unitSphere E) := ⟨normalize n⟩
- exact ⟨fromPolar (radialDirection x, r), (radialMap_fromPolar a.zero l.1).trans (by rw[m];
-   exact scale_radialDirection x)⟩
+ refine ⟨fromPolar (radialDirection x, r), (radialMap_fromPolar a.zero l.1).trans ?_⟩
+ rw [m]
+ exact scale_radialDirection x
 
-lemma diffeo_of_eventually_eq_id {r : ℝ} (v :∀ u>r, f u = u) :
+lemma diffeo_of_eventually_eq_id {r : ℝ} (v : ∀ u > r, f u = u) :
     IsDiffeomorphism (radialMap f : E → E) :=
  a.diffeo <| by
     intro q h
@@ -162,7 +164,7 @@ lemma radialProfile_interpolateProfile {t : ℝ} (q : t ∈ timeInterval) :
     simpa [differentialProc, tangentProjection_eq_id] using lerp_pos (a.increasingAt _
       p).positiveDerivative q
 
-lemma smoothAt_interpolateProfile (p : ℝ×E) :
+lemma smoothAt_interpolateProfile (p : ℝ × E) :
     SmoothAt (fun z : ℝ×E => radialMap (interpolateProfile f z.1) z.2) p := by
  -- The radial map respects interpolation.
  have i :∀ (x : E) (t : ℝ), radialMap (interpolateProfile f t) x = (1-t) • x+t • radialMap f x := by
@@ -175,7 +177,7 @@ lemma smoothAt_interpolateProfile (p : ℝ×E) :
  have := (a.localDiffeoAt p.2).smoothAt
  fun_prop
 
-lemma ambientIsotopy {R : ℝ} (v :∀ r>R, f r = r) :
+lemma ambientIsotopy {R : ℝ} (v : ∀ r > R, f r = r) :
     IsAmbientIsotopyEnd (IsDiffeomorphism.toHomeomorph (a.diffeo_of_eventually_eq_id (E :=
       E) v)) (closedBall (0 : E) R) := by
  let h (z : ℝ×E) := radialMap (interpolateProfile f (Real.smoothTransition z.1)) z.2
@@ -200,7 +202,7 @@ lemma ambientIsotopy {R : ℝ} (v :∀ r>R, f r = r) :
 end RadialProfile
 
 /-- Uniform radial shrinking. -/
-lemma shrink_family {d R s : ℝ} (p : 0 ≤ d) (b : d < R) (u : 0 < s) (v : s*d < R) :
+lemma shrink_family {d R s : ℝ} (p : 0 ≤ d) (b : d < R) (u : 0 < s) (v : s * d < R) :
     ∃f, RadialProfile f s ∧ EqOn f id (Ioi R) ∧ f=ᶠ[𝓝ˢ (Icc 0 d)](fun r=>s*r) :=by
  have c : (fun r => s*r) '' Icc 0 d ⊆ Iio R := by
     rintro _ ⟨x, h, rfl⟩

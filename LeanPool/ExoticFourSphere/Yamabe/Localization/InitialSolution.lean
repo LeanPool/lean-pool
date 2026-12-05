@@ -170,7 +170,7 @@ open scoped Yamabe.NormedInstances
 
 venue X E4
 
-theorem exists_canonical_solution [CompactSpace X] [Boundaryless X] [ConnectedSpace X]
+theorem exists_canonical_solution [CompactSpace X] [Boundaryless X]
     {o : Orientation X} (_ho : o.Regular) {P : Bundle X SO4} (hP : P.Regular ⊤)
     {b : HybridGeometry X} (hb : b.Regular o)
     {A C : ℝ} (hA : 1 ≤ A) (_hC : A ≤ C)
@@ -192,7 +192,6 @@ theorem exists_canonical_solution [CompactSpace X] [Boundaryless X] [ConnectedSp
     OpeningSeed o P j r q W := by
   have hp (x : X) : 0 < b.σ x := (hs x).symm ▸ zero_lt_one
   have hp' (x : X) : 0.4 < b.σ x := by rw [hs]; norm_num
-
   -- Global hypotheses for the canonical solution.
   have h : AlmostKahlerEndpoint P q b.kahlerData :=
     { bundle := hP
@@ -201,12 +200,10 @@ theorem exists_canonical_solution [CompactSpace X] [Boundaryless X] [ConnectedSp
       alpha := funext fun x => (hq.α_eq_almostKahler hb (hp' x)).eq_of_nhds
       prescription := fun x => ⟨_, _, _, Calibration.coefficients_good,
         hq.prescription_eq_almostKahler (hp' x)⟩ }
-
   rw [← hq.metric] at hvol
   have hc := h.charge hvol
   have hc' : charge o (B P).adjointGaugeBundle = target := by rw [← hq.orient]; exact hc
   have hreg := dReg_configuration q b.kahlerData
-
   -- Stronger hypotheses for uniqueness and infinitesimal exactness.
   have he : Exact.Calibrated b.kahlerData Calibration.coefficients t
     (HybridGeometry.weightFactor A) (HybridGeometry.maxWeight A) q (B P) :=
@@ -222,10 +219,8 @@ theorem exists_canonical_solution [CompactSpace X] [Boundaryless X] [ConnectedSp
       torsion_bound := fun x => by rw [hq.metric]; exact (hbound x).torsion hA (hp x)
       volume := by simpa using hvol
       target := hc }
-
   -- Core identities.
   obtain ⟨_, hcore⟩ := h.coreLaw hj hr (hθ.symm ▸ hbth)
-
   refine ⟨B P, mark r, configuration q b.kahlerData, gauge q b.kahlerData, {
     good := h.good
     rot := rot_B _
@@ -267,7 +262,7 @@ open scoped Yamabe.NormedInstances
 
 venue X E4
 
-theorem exists_canonical_solution [CompactSpace X] [Boundaryless X] [ConnectedSpace X]
+theorem exists_canonical_solution [CompactSpace X] [Boundaryless X]
     {o : Orientation X} (ho : o.Regular) {P : Bundle X SO4} (hP : P.Regular ⊤)
     {b : HybridGeometry X} (hb : b.Regular o)
     {A C : ℝ} (hA : 1 ≤ A) (hC : A ≤ C)

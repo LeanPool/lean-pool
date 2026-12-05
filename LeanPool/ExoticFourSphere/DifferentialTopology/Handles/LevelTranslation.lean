@@ -53,7 +53,7 @@ lemma exists_local_level_shift (s : ∀ x, SmoothAt f x) (k : IsCompact K)
  let P (x : X) := {v | differential f x v = 1}
  obtain ⟨p, c, e⟩ := exists_smooth_selection k (P := P)
       (by intro x _ v hv w hw m n _ _ h
-          show differential f x (m • v + n • w) = 1
+          change differential f x (m • v + n • w) = 1
           erw [map_add, map_smul, map_smul,
              show differential f x v = _ from hv, show differential f x w = _ from hw]
           simpa [smul_eq_mul])
@@ -67,7 +67,6 @@ lemma exists_local_level_shift (s : ∀ x, SmoothAt f x) (k : IsCompact K)
          filter_upwards [(h.continuousAt.eventually_ne n).filter_mono nhdsWithin_le_nhds] with y d
          change differential f y (_ • _) = 1
          erw [map_smul, smul_eq_mul]; exact inv_mul_cancel₀ d)
-
  let q := fun z : ℝ × X => embed z.2 + z.1 • p z.2
  refine ⟨retract ∘ q, fun x hx => ?_⟩
  have w := c x
@@ -145,7 +144,6 @@ lemma LocalLevelShift.localDiffeoAt_levelChange (a : LocalLevelShift f u x) (s :
     have h := a.2.2
     rw [differential_apply_comp i (s _)] at h
     unfold levelChange; simp [differentialProc, h]
-
  refine ImmersionAt.localDiffeoAt_of_dim_eq ⟨c,?_⟩ (by rw [w])
  rintro ⟨t, v⟩ h n
  have e : tangentProjection x v = v := tangentSpace_eq.mp (tangentSpace_split.mp h).2
@@ -192,7 +190,6 @@ theorem exists_relative_transverse_flow (s : ∀ x, SmoothAt f x) (k : IsCompact
       rw [(h x p).initial_levelChange.eq_of_nhds, (h y b).initial_levelChange.eq_of_nhds]
       exact id
  obtain ⟨P, b⟩ := p.embeddingOn.exists_leftInverseGerms (isCompact_singleton.prod k)
-
  refine ⟨u ∘ P, fun x m => (h x m).reparametrize_to_transverseFlow ((b (0, x) ⟨rfl,
    m⟩).inverseGerms_of_dim_eq ((h _ m).localDiffeoAt_levelChange s).same),
     fun x m => ?_⟩

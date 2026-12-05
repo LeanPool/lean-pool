@@ -82,6 +82,7 @@ inductive Entry where
   | split (r : SplitRule)
   deriving Inhabited
 
+/-- The registered declaration name of a jet tactic entry. -/
 def Entry.name : Entry → Name
   | .goal n _ => n
   | .wrapper n => n
@@ -156,6 +157,7 @@ def etaBody (fn : Expr) (arity : Nat) : Expr :=
   headNorm <| mkAppN (fn.liftLooseBVars 0 arity)
     (Array.ofFn (fun i : Fin arity => .bvar (arity - 1 - i.val)))
 
+/-- Recognize a registered goal and extract its function argument. -/
 def goal? (d : Data) (ty : Expr) : Option (Name × GoalSpec × Expr) := do
   let c ← ty.getAppFn.constName?
   let spec ← d.goals.get? c
@@ -163,6 +165,7 @@ def goal? (d : Data) (ty : Expr) : Option (Name × GoalSpec × Expr) := do
     return (c, spec, ty.getArg! spec.fnIdx)
   else none
 
+/-- Index a jet rule by its predicate, optional head constant, and argument count. -/
 def key (pred : Name) (body : Expr) : Key :=
   match body.getAppFn with
   | .const name _ => ⟨pred, some name, body.getAppNumArgs⟩

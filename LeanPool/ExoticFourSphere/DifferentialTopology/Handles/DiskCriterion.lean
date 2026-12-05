@@ -22,9 +22,11 @@ namespace DifferentialTopology.Handles
 
 variable {n : ℕ} {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
 
+/-- The condition `∃ g : unitEuclideanDisk n → X, Continuous g ∧ g ∘ sphereToDisk = f`. -/
 def HasDiskExtension (f : unitEuclideanSphere n → X) :=
   ∃ g : unitEuclideanDisk n → X, Continuous g ∧ g ∘ sphereToDisk = f
 
+/-- The condition `∀ f : unitEuclideanSphere n → X, Continuous f → HasDiskExtension f`. -/
 def SphereExtensionProperty (X : Type) [TopologicalSpace X] (n : ℕ) :=
   ∀ f : unitEuclideanSphere n → X, Continuous f → HasDiskExtension f
 
@@ -61,8 +63,8 @@ lemma homotopicOn_of_unitInterval {f g : X → Y} {a : timeParameter × X → Y}
     HomotopicOn f g univ univ :=
   let v z := a (Set.projIcc 0 1 zero_le_one z.1, z.2)
   ⟨v, (show Continuous v from c.comp (by fun_prop)).continuousOn,
-    mapsTo_univ _ _, fun x _ => by simp [v]; exact t x,
-    fun x _ => by simp [v]; exact u x, by simp⟩
+    mapsTo_univ _ _, fun x _ => by simpa [v] using t x,
+    fun x _ => by simpa [v] using u x, by simp⟩
 
 lemma HasDiskExtension.trivialTransport (w : HasDiskExtension f) :
     ∃ x, HomotopicOn f (fun _ => x) univ univ := by

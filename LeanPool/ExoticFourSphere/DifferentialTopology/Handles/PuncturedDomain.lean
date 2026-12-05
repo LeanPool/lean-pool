@@ -59,7 +59,6 @@ lemma HasDiskExtension.extend_in_complement {r d : ℕ}
     (compactOpenNhds_rel isCompact_univ m b.isOpen_compl (by rw [y]; exact fun x _ => (f x).prop))
  obtain ⟨l, u, q⟩ := ((frequently_smooth_avoiding (isCompact_closedBall ..) v k
     (height_euclidean n) h t).and_eventually rel).exists
-
  have z : ContinuousOn l S := fun x i => (u.1 x i).continuousAt.continuousWithinAt
  have eq := q (z.comp continuous_subtype_val.continuousOn j) ∅ (fun _ x => x.2.elim)
  rw [y] at eq

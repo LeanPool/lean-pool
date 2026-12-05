@@ -79,6 +79,7 @@ public structure CohomologyModel (X : RationalComplex.{u}) where
   class_rep (a : T) : cl (representative a) = a
   ker (x : X) (hx : X.d x = 0) : cl x = 0 ↔ ∃ z, X.d z = x
 
+/-- Choose a rational cohomology model for the complex. -/
 @[irreducible] public noncomputable def representation (X : RationalComplex.{u})
   : CohomologyModel X := by
   let W := LinearMap.ker X.d
@@ -284,6 +285,7 @@ def id (X : RationalComplex) : X.Hom X where
 
 @[simp] theorem id_h (a : X.H) : (id X).onCohomology a = a := X.clr _
 
+/-- Compose maps of rational complexes using composition in each degree. -/
 def comp (g : Y.Hom T) (f : X.Hom Y) : X.Hom T where
   f := g.f ∘ₗ f.f
   d x := by simp [g.d,f.d]
