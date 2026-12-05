@@ -31,6 +31,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/AbstractLinearControl     https://github.com/frederic-marbach/alcs
   LeanPool/AharoniKorman             https://github.com/b-mehta/AharoniKorman
   LeanPool/AiyagariEquilibrium       https://github.com/LeanEconomics/LeanEconomics
+  LeanPool/AldousLyons               https://github.com/vidick/MIPRE-formalization
   LeanPool/AlmostInvariantSubspaces  https://github.com/jackryan225/almost-invariant-subspaces
   LeanPool/AndersonConjecture        https://github.com/frenzymath/Anderson-Conjecture
   LeanPool/AnomalousDiffusion        https://github.com/scottnarmstrong/AVAnomalousDiffusion
