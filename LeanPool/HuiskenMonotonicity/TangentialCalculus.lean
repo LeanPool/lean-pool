@@ -110,12 +110,12 @@ noncomputable def meanCurvatureVectorFrame
     (F : E₁ → E) (b : Idx → E₁) (gInv : Idx → Idx → ℝ) (x : E₁) : E :=
   ∑ i, ∑ j, gInv i j • secondDerivative F x (b i) (b j)
 
-/-- The **squared tangential norm** of an ambient vector `v`:
+/-- The quadratic expression in the tangent pairings of an ambient vector `v`:
 
   `‖v^T‖² = ∑ i, ∑ j, g^{ij} ⟪v, ∂_i F⟫ ⟪v, ∂_j F⟫`.
 
-The squared length of the orthogonal projection of `v` onto the tangent space, written
-without constructing the projection. -/
+When the coefficients form the inverse Gram matrix, this is the squared length
+of the orthogonal projection onto the span of the tangent vectors. -/
 noncomputable def tangentialNormSq
     (F : E₁ → E) (b : Idx → E₁) (gInv : Idx → Idx → ℝ) (x : E₁) (v : E) : ℝ :=
   ∑ i, ∑ j, gInv i j *

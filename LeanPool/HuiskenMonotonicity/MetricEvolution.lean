@@ -127,13 +127,9 @@ theorem hasDerivAt_fderiv_partial_time
     {Φ : ℝ × E₁ → E} {t : ℝ} {x : E₁} (hΦ : ContDiffAt ℝ 2 Φ (t, x)) (v : E₁) :
     HasDerivAt (fun s : ℝ ↦ fderiv ℝ Φ (s, x) ((0 : ℝ), v))
       (fderiv ℝ (fderiv ℝ Φ) (t, x) ((1 : ℝ), (0 : E₁)) ((0 : ℝ), v)) t := by
-  have hΦ2 : ContDiffAt ℝ 1 (fderiv ℝ Φ) (t, x) := hΦ.fderiv_right (by norm_num)
-  have hd2 : HasFDerivAt (fderiv ℝ Φ) (fderiv ℝ (fderiv ℝ Φ) (t, x)) (t, x) :=
-    (hΦ2.differentiableAt (by norm_num)).hasFDerivAt
-  set D := fderiv ℝ (fderiv ℝ Φ) (t, x) with hD
+  let D := fderiv ℝ (fderiv ℝ Φ) (t, x)
   have hinner : HasFDerivAt (fun p : ℝ × E₁ ↦ fderiv ℝ Φ p ((0 : ℝ), v))
-      (D.flip ((0 : ℝ), v)) (t, x) := by
-    simpa using hd2.clm_apply (hasFDerivAt_const ((0 : ℝ), v) (t, x))
+      (D.flip ((0 : ℝ), v)) (t, x) := hasFDerivAt_fderiv_apply hΦ (0, v)
   have hcomp : HasFDerivAt
       ((fun p : ℝ × E₁ ↦ fderiv ℝ Φ p ((0 : ℝ), v)) ∘ fun s : ℝ ↦ (s, x))
       ((D.flip ((0 : ℝ), v)).comp (ContinuousLinearMap.inl ℝ ℝ E₁)) t :=
@@ -149,8 +145,7 @@ Only `ContDiffAt` at the point is required. This matters for manifold data: a ch
 representation `fun y ↦ f ((extChartAt I x).symm y)` is smooth on the chart target and
 nowhere else, so a global hypothesis would be unusable.
 
-Both sides are the mixed second derivative of `Φ` in the two orders, so the proof is
-`second_derivative_symmetric_of_eventually`. -/
+Both sides are the mixed second derivative of `Φ` in the two orders. -/
 theorem hasDerivAt_fderiv_spatialSlice_of_contDiffAt
     {Φ : ℝ × E₁ → E} {t : ℝ} {x : E₁} (hΦ : ContDiffAt ℝ 2 Φ (t, x)) (v : E₁) :
     HasDerivAt (fun s ↦ fderiv ℝ (spatialSlice Φ s) x v)
@@ -159,10 +154,7 @@ theorem hasDerivAt_fderiv_spatialSlice_of_contDiffAt
   have hev : ∀ᶠ q in nhds ((t, x) : ℝ × E₁), HasFDerivAt Φ (fderiv ℝ Φ q) q := by
     filter_upwards [hΦ.eventually (by norm_num)] with q hq
     exact (hq.differentiableAt (by norm_num)).hasFDerivAt
-  have hΦ2 : ContDiffAt ℝ 1 (fderiv ℝ Φ) (t, x) := hΦ.fderiv_right (by norm_num)
-  have hd2 : HasFDerivAt (fderiv ℝ Φ) (fderiv ℝ (fderiv ℝ Φ) (t, x)) (t, x) :=
-    (hΦ2.differentiableAt (by norm_num)).hasFDerivAt
-  set D := fderiv ℝ (fderiv ℝ Φ) (t, x) with hD
+  let D := fderiv ℝ (fderiv ℝ Φ) (t, x)
   -- Near `t` the slice derivative agrees with that partial derivative.
   have hmap : Filter.Tendsto (fun s : ℝ ↦ ((s, x) : ℝ × E₁)) (nhds t)
       (nhds ((t, x) : ℝ × E₁)) :=
@@ -177,8 +169,7 @@ theorem hasDerivAt_fderiv_spatialSlice_of_contDiffAt
     rfl
   -- Right side: differentiate `y ↦ dΦ_{(t,y)}(1, 0)` in `y`.
   have hRinner : HasFDerivAt (fun p : ℝ × E₁ ↦ fderiv ℝ Φ p (1, 0))
-      (D.flip ((1 : ℝ), (0 : E₁))) (t, x) := by
-    simpa using hd2.clm_apply (hasFDerivAt_const ((1 : ℝ), (0 : E₁)) (t, x))
+      (D.flip ((1 : ℝ), (0 : E₁))) (t, x) := hasFDerivAt_fderiv_apply hΦ (1, 0)
   have hRcomp : HasFDerivAt
       ((fun p : ℝ × E₁ ↦ fderiv ℝ Φ p (1, 0)) ∘ fun y : E₁ ↦ (t, y))
       ((D.flip ((1 : ℝ), (0 : E₁))).comp (ContinuousLinearMap.inr ℝ ℝ E₁)) x :=
@@ -189,9 +180,28 @@ theorem hasDerivAt_fderiv_spatialSlice_of_contDiffAt
     rw [hR.fderiv]
     rfl
   have hsymm : D ((1 : ℝ), (0 : E₁)) ((0 : ℝ), v) = D ((0 : ℝ), v) ((1 : ℝ), (0 : E₁)) :=
-    second_derivative_symmetric_of_eventually hev hd2 _ _
+    hΦ.isSymmSndFDerivAt (by norm_num) _ _
   rw [hRv, ← hsymm]
   exact (hasDerivAt_fderiv_partial_time hΦ v).congr_of_eventuallyEq hfun
+
+omit [DecidableEq Idx] in
+/-- At a locally jointly twice-differentiable space-time map, contract the time derivative
+of the Gram matrix against fixed symmetric coefficients. The result is twice the tangential
+divergence of the time velocity. -/
+theorem hasDerivAt_contracted_frameGram
+    {Φ : ℝ × E₁ → E} {t : ℝ} {x : E₁} (hΦ : ContDiffAt ℝ 2 Φ (t, x)) (b : Idx → E₁)
+    (weight : Idx → Idx → ℝ) (hsymm : ∀ i j, weight i j = weight j i) :
+    HasDerivAt (fun s ↦ ∑ i, ∑ j, weight i j * frameGram (spatialSlice Φ s) b x i j)
+      (2 * tangentialDivergence (spatialSlice Φ t) (timeVelocity Φ t) b weight x) t := by
+  have hentry (i j : Idx) := hasDerivAt_frameGram (F := spatialSlice Φ) (V := timeVelocity Φ)
+    b i j (fun k ↦ hasDerivAt_fderiv_spatialSlice_of_contDiffAt hΦ (b k))
+  have hsum := HasDerivAt.fun_sum (u := Finset.univ)
+    (fun i _ ↦ HasDerivAt.fun_sum (u := Finset.univ)
+      (fun j _ ↦ (hentry i j).const_mul (weight i j)))
+  convert hsum using 1
+  rw [← trace_frameGram_deriv_eq_two_mul_tangentialDivergence b weight hsymm]
+  refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
+  simp only [frameTangent_apply, add_comm]
 
 end Commutation
 

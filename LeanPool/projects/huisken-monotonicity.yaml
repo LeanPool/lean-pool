@@ -12,9 +12,12 @@ source:
   announcement_date: '2026-11-15T08:46:12Z'
   announcement_url: https://leanprover.zulipchat.com/#narrow/channel/583339-AI-authored-projects/topic/Formalization.20of.20Huisken.27s.20monotonicity.20formula/near/640438209
   notes: >-
-    This import covers the Mathlib-only heat kernel and local immersion calculus
-    used in the proof of Theorem 3.1. The full upstream proof was completed at
-    revision 47c28affbeaebb8af7650dc5267d397f20354b66 on October 8, 2026.
+    This import covers the surface-normalized Gaussian and local immersion
+    calculus used in the proof of Theorem 3.1. The full upstream proof was
+    completed at revision 47c28affbeaebb8af7650dc5267d397f20354b66 on October 8,
+    2026. The port derives the dimension-defect identity using the pinned Tau
+    Ceti heat-kernel Laplacian and the upstream time derivative. The matching
+    dimension recovers the auxiliary backward heat equation.
 license: Apache-2.0
 provenance: mix
 provenance_evidence: >-
@@ -23,40 +26,52 @@ provenance_evidence: >-
 status: verified
 branch: Differential geometry
 summary: >-
-  Develops the backward Gaussian heat kernel used in Huisken's proof, including
-  its joint smoothness before the terminal time, backward heat equation when the
-  exponent uses the ambient dimension, and unit mass on that Euclidean space.
-  Develops smooth families of immersions, the orientation-free Weingarten identity,
-  tangential and normal projections in a frame, and the local induced metric
-  trace identity for arbitrary velocity.
+  Develops the surface-normalized backward Gaussian used in Huisken's proof.
+  Its time derivative plus its ambient Laplacian equals the Gaussian times
+  the difference of the surface and ambient dimensions divided by twice the
+  time remaining. The local immersion calculus includes the orientation-free
+  normal divergence identity, Beltrami's formula for the squared distance,
+  and the time derivative of the Gram matrix contracted with fixed symmetric
+  coefficients for a locally jointly twice-differentiable family.
 main_declarations:
-  - HuiskenMonotonicity.backwardHeatEquation_laplacian
-  - HuiskenMonotonicity.integral_backwardHeatKernel
+  - HuiskenMonotonicity.backwardHeatEquation_dimension_defect
   - HuiskenMonotonicity.tangentialDivergence_of_isNormalAlong
-  - HuiskenMonotonicity.trace_frameGram_deriv_eq_two_mul_tangentialDivergence
+  - HuiskenMonotonicity.tangentialDivergence_tangentialPart_position
+  - HuiskenMonotonicity.hasDerivAt_contracted_frameGram
 main_results:
-  - declaration: HuiskenMonotonicity.backwardHeatEquation_laplacian
+  - declaration: HuiskenMonotonicity.backwardHeatEquation_dimension_defect
     informal: >-
-      With dimension equal to the dimension of the ambient inner product space,
-      the time derivative of the backward Gaussian is the negative Laplacian
-      before the terminal time.
-    source_ref: HuiskenMonotonicity/HeatKernel.lean in the pinned upstream revision.
-  - declaration: HuiskenMonotonicity.integral_backwardHeatKernel
-    informal: >-
-      In an n-dimensional Euclidean space the backward Gaussian with exponent
-      minus n over two has unit integral before the terminal time.
-    source_ref: HuiskenMonotonicity/HeatKernel.lean in the pinned upstream revision.
+      Before the terminal time in a finite-dimensional real inner product space,
+      the time derivative plus the spatial Laplacian of the Gaussian normalized
+      with dimension n equals the Gaussian times n minus the ambient dimension,
+      divided by twice the time remaining.
+    source_ref: >-
+      Uses hasDerivAt_backwardHeatKernel_time in the pinned upstream
+      HuiskenMonotonicity/HeatKernel.lean and TauCeti.laplacian_heatKernel after
+      multiplication by the ratio of the Gaussian prefactors.
   - declaration: HuiskenMonotonicity.tangentialDivergence_of_isNormalAlong
     informal: >-
       The tangential divergence of a differentiable field normal along a local
       parametrization is minus its inner product with the inverse-metric trace
       of the second derivative.
     source_ref: HuiskenMonotonicity/TangentialCalculus.lean in the pinned upstream revision.
-  - declaration: HuiskenMonotonicity.trace_frameGram_deriv_eq_two_mul_tangentialDivergence
+  - declaration: HuiskenMonotonicity.tangentialDivergence_tangentialPart_position
     informal: >-
-      Contraction of the differentiated Gram matrix with symmetric inverse metric
-      components equals twice the tangential divergence of the velocity.
-    source_ref: HuiskenMonotonicity/MetricEvolution.lean in the pinned upstream revision.
+      The tangential divergence of the tangential projection of the position
+      vector equals the frame dimension plus the inner product of the position
+      and normal mean curvature vectors. The frame spans the model space,
+      the map is C² at the point, and the differentiable symmetric coefficients
+      invert the Gram matrix near it.
+    source_ref: HuiskenMonotonicity/TangentialCalculus.lean in the pinned upstream revision.
+  - declaration: HuiskenMonotonicity.hasDerivAt_contracted_frameGram
+    informal: >-
+      For a locally jointly C² space-time map, the time derivative of the Gram
+      matrix contracted against fixed symmetric coefficients is twice the
+      tangential divergence of the time velocity at that instant.
+    source_ref: >-
+      Combines hasDerivAt_frameGram, the local mixed-derivative identity, and
+      trace_frameGram_deriv_eq_two_mul_tangentialDivergence from
+      HuiskenMonotonicity/MetricEvolution.lean in the pinned upstream revision.
 tags:
   - mean-curvature-flow
   - gaussian-heat-kernel

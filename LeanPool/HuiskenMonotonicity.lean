@@ -16,10 +16,10 @@ public import LeanPool.HuiskenMonotonicity.SmoothImmersionFamily
 Source: doi:10.4310/jdg/1214444099, url:https://github.com/kashif/huisken-monotonicity/tree/3d4cea4e3c1d665e0d39683325bdcf3d434a734c
 Authors: Kashif Rasul
 Status: verified
-Main declarations: `HuiskenMonotonicity.backwardHeatEquation_laplacian`,
-  `HuiskenMonotonicity.integral_backwardHeatKernel`,
+Main declarations: `HuiskenMonotonicity.backwardHeatEquation_dimension_defect`,
   `HuiskenMonotonicity.tangentialDivergence_of_isNormalAlong`,
-  `HuiskenMonotonicity.trace_frameGram_deriv_eq_two_mul_tangentialDivergence`
+  `HuiskenMonotonicity.tangentialDivergence_tangentialPart_position`,
+  `HuiskenMonotonicity.hasDerivAt_contracted_frameGram`
 Tags: mean-curvature-flow, gaussian-heat-kernel, immersion
 MSC: 53E10, 53A07, 35K08
 -/
