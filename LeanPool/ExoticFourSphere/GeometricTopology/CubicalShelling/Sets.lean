@@ -125,6 +125,7 @@ lemma sub (p q : EncodedSet X) (h : p.bits &&& q.bits = p.bits) : p.s ⊆ q.s :=
 
 end EncodedSet
 
+/-- Form the product of two encoded sets, adding their dimensions. -/
 scoped infixl:76 " ×ⁿ " => EncodedSet.prod
 -- + set dot projection EncodedSet.s
 

@@ -101,6 +101,7 @@ structure Data where
   splits : NameMap (List SplitRule) := {}
   deriving Inhabited
 
+/-- The scoped registry of jet goals, wrapper names, inference rules, and splits. -/
 initialize ext : SimpleScopedEnvExtension Entry Data ← registerSimpleScopedEnvExtension {
   initial := {}
   addEntry d e := match e with

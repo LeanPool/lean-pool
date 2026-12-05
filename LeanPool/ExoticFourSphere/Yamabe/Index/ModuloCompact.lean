@@ -44,6 +44,7 @@ variable {X Y Z W : Type*}
 /-- Compact difference defined by `IsCompactOperator (a - b : X →L[ℝ] Y)`. -/
 @[expose] def CompactDifference (a b : X →L[ℝ] Y) : Prop := IsCompactOperator (a - b : X →L[ℝ] Y)
 
+/-- Two operators differ by a compact operator. -/
 scoped infix:50 " ≈ₖ " => CompactDifference
 
 namespace CompactDifference

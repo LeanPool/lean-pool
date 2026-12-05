@@ -34,6 +34,7 @@ def BoundaryTransportRelation (U : Set complexTwoSpace) (t : circleMap) (a : Fin
      (∀ x ∈ a,∀ y ∈ a, x 1 = y 1 → Commute (H (circlePath x)) (H (circlePath y))) →
        H (circlePath t) = 1
 
+/-- Remove the compact supports indexed by all the other filling requests. -/
 def availableOpenSet (O : Set complexTwoSpace) (K : J → Set complexTwoSpace) (j : J) :=
     O \ ⋃k ∈ {m|j ≠ m}, K k
 
@@ -55,35 +56,36 @@ structure RelativeFillingData (O : Set complexTwoSpace) (R : J → Set complexTw
 variable {O : Set complexTwoSpace} {R K : J → Set complexTwoSpace}
  {t : J → circleMap} {a : J → Finset circleMap} {j k : J}
 
-lemma availableOpenSet_open [Finite J] (w : IsOpen O) (m :∀ k, IsCompact (K k)) : IsOpen
+lemma availableOpenSet_open [Finite J] (w : IsOpen O) (m : ∀ k, IsCompact (K k)) : IsOpen
     (availableOpenSet O K j) :=
  w.sdiff ((toFinite _).isCompact_biUnion fun _ _ => m _).isClosed
 
 lemma availableOpenSet_self (dis : Pairwise (Disjoint on K)) : O ∩ K j ⊆ availableOpenSet O K j :=
-  fun x a => ⟨a.1, fun h => by obtain ⟨_, n, t⟩ := mem_iUnion₂.mp h; exact disjoint_left.mp (dis
-    n) a.2 t⟩
+  fun x a => ⟨a.1, by
+    intro hx
+    obtain ⟨_, n, t⟩ := mem_iUnion₂.mp hx
+    exact disjoint_left.mp (dis n) a.2 t⟩
 lemma availableOpenSet_ne (n : j ≠ k) : Disjoint (availableOpenSet O K j) (K k) :=
  disjoint_left.mpr fun _ i r => i.2 (mem_iUnion₂.mpr ⟨k, n, r⟩)
 
 /-- Construct a disk filling for the chosen index while avoiding the other prescribed compact
 sets. -/
 theorem RelativeFillingData.exists_disjoint_fillings
-  {I : Type}[Finite I][Finite J] {d : I → ambientSelfMap} {A : Set I}
+  {I : Type} [Finite I] [Finite J] {d : I → ambientSelfMap} {A : Set I}
   (h : RelativeFillingData O R t a)
-  (m :∀ k, IsCompact (K k))
+  (m : ∀ k, IsCompact (K k))
   (inc : R j ⊆ K j)
   (dis : Pairwise (Disjoint on K))
   (b : GenericDiskFamily d A O)
   (p : Disjoint (K j) (diskImages d A))
   (e : BoundaryOutside d A (availableOpenSet O K j))
-  (c :∀ x ∈ a j, TrivialBoundaryTransport (availableOpenSet O K j) x) :
+  (c : ∀ x ∈ a j, TrivialBoundaryTransport (availableOpenSet O K j) x) :
  ∃ g W, GenericDiskFamily g A O ∧ RelativeDiskPerturbation d g A (availableOpenSet O K j) ∧
     IsCompact W ∧ R j ⊆ W ∧ W ⊆ R j ∪ O ∧
     (∀ k : J, j ≠ k → Disjoint W (K k)) ∧ Disjoint W (diskImages g A) ∧
       TrivialBoundaryTransport (W ∩ O) (t j) := by
  let V := availableOpenSet O K j
  let S := O ∩ R j
-
  have s : S ⊆ V ∩ R j := fun _ x => ⟨availableOpenSet_self dis ⟨x.1, inc x.2⟩, x.2⟩
  have dR : Disjoint (R j) (diskImages d A) := p.mono_left inc
  have l : S ⊆ diskExterior d A V := fun _ x => ⟨(s x).1, disjoint_left.mp dR x.2⟩
@@ -92,7 +94,6 @@ theorem RelativeFillingData.exists_disjoint_fillings
     e (availableOpenSet_open h.openDomain m) (h.compactObstacles _).isClosed dR
       (h.dimensionBound j) (finite_singleton _)
     (by rintro _ rfl; exact (h.paths j).continuousInto_circlePath.mono s)
-
     (fun H t b w q =>
       mem_singleton_iff.mp q ▸ h.transportCondition j H (t.restrict l) (fun _ px _ py z => b
         ((h.auxiliaryPaths _ _ px).mono l).continuousInto_circlePath
@@ -136,7 +137,7 @@ structure DisjointBoundaryData (O : Set complexTwoSpace) (R K : J → Set comple
  disjoint : Pairwise (Disjoint on K)
  obstacles_subset :∀ j, R j ⊆ K j
  unchanged :∀ j ∉ L, K j ⊆ R j ∪ O ∧ TrivialBoundaryTransport (K j ∩ O) (t j)
- avoids :∀ j, Disjoint (K j) (diskImages d (activeIndices I a (L\{j})))
+ avoids :∀ j, Disjoint (K j) (diskImages d (activeIndices I a (L \ {j})))
  genericDisks : GenericDiskFamily d (activeIndices I a L) O
  boundaryOutside : BoundaryOutside d (range Sum.inl) O
  fillings:∀j∈L,∀x:↥(a j),MapsTo (diskMap (d (.inr ⟨j,x⟩))) closedUnitDisk O ∧
@@ -150,7 +151,8 @@ lemma activeIndices_mono {E : Set J} (h : E ⊆ L) : activeIndices I a E ⊆ act
 lemma activeIndices_base : range
     (@Sum.inl I (auxiliaryIndices a)) ⊆ activeIndices I a L := by rintro _ ⟨u, rfl⟩; exact trivial
 
-lemma DisjointBoundaryData.trivialBoundaryTransport (q:DisjointBoundaryData O R K t a d L)(h:j∈L):
+lemma DisjointBoundaryData.trivialBoundaryTransport
+    (q : DisjointBoundaryData O R K t a d L) (h : j ∈ L) :
  ∀ x ∈ a j, TrivialBoundaryTransport (availableOpenSet O K j) x := by
  intro x v
  let i : allDiskIndices I a :=.inr ⟨j, ⟨x, v⟩⟩
@@ -167,7 +169,7 @@ lemma DisjointBoundaryData.trivialBoundaryTransport (q:DisjointBoundaryData O R 
 
 lemma DisjointBoundaryData.boundaryOutside_remaining (q : DisjointBoundaryData O R K t a d L)
     (j : J) :
- BoundaryOutside d (activeIndices I a (L\{j})) (availableOpenSet O K j) := by
+ BoundaryOutside d (activeIndices I a (L \ {j})) (availableOpenSet O K j) := by
  rintro ⟨i, z⟩ ⟨v, r⟩ t
  cases i with
  | inl i => exact q.boundaryOutside _ ⟨mem_range_self _, r⟩ t.1
@@ -179,13 +181,13 @@ lemma DisjointBoundaryData.boundaryOutside_remaining (q : DisjointBoundaryData O
    exact disjoint_left.mp (availableOpenSet_ne (k := u.1) (n := Ne.symm v.2)) t
      (((q.fillings u.1 v.1 u.2).2.swap.maps (mem_univ p)).2)
 
-lemma DisjointBoundaryData.remove_one_boundary [Finite I][Finite J]
+lemma DisjointBoundaryData.remove_one_boundary [Finite I] [Finite J]
   (h : RelativeFillingData O R t a)
-  (q:DisjointBoundaryData O R K t a d L)(i:j∈L):
- ∃ K' g, DisjointBoundaryData O R K' t a g (L\{j}) ∧ RelativeDiskPerturbation d g (range
+  (q : DisjointBoundaryData O R K t a d L) (i : j ∈ L) :
+ ∃ K' g, DisjointBoundaryData O R K' t a g (L \ {j}) ∧ RelativeDiskPerturbation d g (range
    Sum.inl) O := by
  classical
- let A := activeIndices I a (L\{j})
+ let A := activeIndices I a (L \ {j})
  obtain ⟨g, W, b, y, c, v, w, m, n, s⟩ := h.exists_disjoint_fillings q.compact
    (q.obstacles_subset j) q.disjoint
     (q.genericDisks.mono (activeIndices_mono sdiff_subset) le_rfl)
@@ -211,13 +213,12 @@ lemma DisjointBoundaryData.remove_one_boundary [Finite I][Finite J]
    · subst k; exact ⟨w, s⟩
    rename_i e
    exact q.unchanged _ (fun t'' => t' ⟨t'', e⟩)
-
  · intro k; split
    · exact n.mono_right (diskImages_mono _ (activeIndices_mono sdiff_subset))
    rename_i e
    exact (y.mono (activeIndices_mono sdiff_subset) le_rfl).preserves_disjoint
      (availableOpenSet_ne (Ne.symm e)).symm
-     ((q.avoids k).mono_right (diskImages_mono _ (activeIndices_mono (E:=(L\{j})\{k}) (L:=L\{k})
+     ((q.avoids k).mono_right (diskImages_mono _ (activeIndices_mono (E:=(L \ {j})\{k}) (L:=L\{k})
        fun _ t=>⟨t.1.1,t.2⟩)))
  · exact fun _ u d => q.boundaryOutside _ u ((r.mem_iff u).mp d)
  intro k u x
@@ -230,7 +231,7 @@ lemma DisjointBoundaryData.remove_one_boundary [Finite I][Finite J]
    fun p _ => y.eq_off_support u (unitSphere.unit p)
       (disjoint_right.mp (availableOpenSet_ne (Ne.symm e)) (j'.swap.maps (mem_univ p)).2)⟩
 
-lemma DisjointBoundaryData.remove_all_boundaries [Finite I][Finite J]
+lemma DisjointBoundaryData.remove_all_boundaries [Finite I] [Finite J]
   (h : RelativeFillingData O R t a) (q : DisjointBoundaryData O R K t a d L) :
  ∃ K' g, DisjointBoundaryData O R K' t a g ∅ ∧ RelativeDiskPerturbation d g (range Sum.inl) O := by
  have f := toFinite L

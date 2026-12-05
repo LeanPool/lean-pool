@@ -25,27 +25,30 @@ open scoped CircleHomeomorphism
 
 variable {C : HandleSites} (o : C.sites → CircleHomeomorphism)
 -- seam mark x : CircleHomeomorphism; ring²
+/-- The base map that undoes the outlet opening and places the disk in the parent chart. -/
 def baseRescaling (p : C.sites) (x : Plane) : Plane :=
    squareHomeomorph (p.val.parametrize (squareHomeomorph.symm (radialExtension (o p).symm x)))
 
+/-- The solid-torus rescaling that applies the base map and fixes the fiber coordinate. -/
 def fiberRescaling (p : C.sites) : OpenSolidTorus → OpenSolidTorus :=
   Prod.map (baseRescaling o p) id
 
-@[simp] lemma cylinder_on (x) : x ∈ interior solid ↔‖x.1‖<1 := by
+lemma cylinder_on (x) : x ∈ interior solid ↔‖x.1‖<1 := by
  unfold solid; rw[interior_prod_eq, interior_closedBall _ (by norm_num)]
  simp
 
 -- for solid teeth, decode in pod
 /-- Complex coordinates defined by `squareHomeomorph.symm.prodCongr`. -/
-def complexCoordinates: OpenSolidTorus ≃ₜ ℂ×SquareBoundary:=squareHomeomorph.symm.prodCongr
+def complexCoordinates : OpenSolidTorus ≃ₜ ℂ×SquareBoundary:=squareHomeomorph.symm.prodCongr
     (Homeomorph.refl _)
 lemma baseRescaling_small (p : C.sites) {x : OpenSolidTorus} (u : x ∈ solid) :
     (complexCoordinates (fiberRescaling o p x)).1 ∈ p.val.doubleDisk := by
  change squareHomeomorph.symm (squareHomeomorph _) ∈ _
  rw [squareHomeomorph.symm_apply_apply]
- exact ScaledDisk.parametrize_mem_doubleDisk _ (by simp; exact ((mem_solid x).mp u).trans
-   one_le_two)
+ apply ScaledDisk.parametrize_mem_doubleDisk
+ simpa using ((mem_solid x).mp u).trans one_le_two
 
+/-- The torus replacement induced by the rescaled charts of the parent outlets. -/
 def parentReplacement : TorusReplacement C.sites where
     e := fiberRescaling o
     mapsTo_interior p x u := (cylinder_on _).mpr <| by
@@ -79,11 +82,15 @@ lemma skim_punc (p : C.sites) :
    refine ⟨?_, trivial⟩
    change squareHomeomorph.symm (squareHomeomorph _) ∈ _
    rw [squareHomeomorph.symm_apply_apply]
-   exact ⟨_, mem_ball_zero_iff.mpr (by simp; exact (cylinder_on x).mp u), rfl⟩
+   exact ⟨_, mem_ball_zero_iff.mpr (by simpa using (cylinder_on x).mp u), rfl⟩
  rintro ⟨_, z⟩ ⟨⟨x, v, rfl⟩, _⟩
- refine ⟨_, ⟨(radialExtension (o p) (squareHomeomorph x), z),
-   (cylinder_on _).mpr (by dsimp only; rw[norm_radialExtension, TorusEmbedding.norm_meter];
-     exact mem_ball_zero_iff.mp v), rfl⟩, Prod.ext ?_ rfl⟩
+ have ahead :
+     (radialExtension (o p) (squareHomeomorph x), z) ∈ interior solid := by
+   apply (cylinder_on _).mpr
+   change ‖radialExtension (o p) (squareHomeomorph x)‖ < 1
+   rw [norm_radialExtension, TorusEmbedding.norm_meter]
+   exact mem_ball_zero_iff.mp v
+ refine ⟨_, ⟨(radialExtension (o p) (squareHomeomorph x), z), ahead, rfl⟩, Prod.ext ?_ rfl⟩
  change squareHomeomorph.symm (baseRescaling _ _ _) = _
  unfold baseRescaling
  rw[squareHomeomorph.symm_apply_apply, ← radialExtension_symm, (radialExtension (o
@@ -99,6 +106,7 @@ lemma skim_floor : complexCoordinates ''
  ext x
  simp
 
+/-- The compact graph identifying the drilled parent torus with its outer attaching boundary. -/
 def parentGraph : CompactGraph (parentReplacement o).drilledTorus (outerBoundary C) :=
   have b : MapsTo complexCoordinates (parentReplacement o).drilledTorus (C.puncturedDisk ×ˢ
     univ) := mapsTo_iff_image_subset.mpr

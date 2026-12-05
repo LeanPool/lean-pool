@@ -30,15 +30,16 @@ open scoped CircleHomeomorphism
 
 /-- Valid scales defined by `0<δ ∧ 0<ρ ∧ ρ<δ ∧ 8*ρ<1`. -/
 def ValidScales (δ ρ : ℝ) := 0<δ ∧ 0<ρ ∧ ρ<δ ∧ 8*ρ<1
-lemma eventually_admissible {δ}(t:0<δ):∀ᶠρ in 𝓝[>] 0, ValidScales δ ρ:=by
+lemma eventually_admissible {δ} (t : 0 < δ) : ∀ᶠ ρ in 𝓝[>] 0, ValidScales δ ρ:=by
  filter_upwards [self_mem_nhdsWithin, (nhdsWithin_le_nhds (s := Ioi 0)
    (gt_mem_nhds t)), (nhdsWithin_le_nhds (s := Ioi 0)
     (gt_mem_nhds (by norm_num : (0 : ℝ)<1/8)))] with ρ (b : 0<ρ) (c : ρ<δ) (d : ρ<1/8)
  exact ⟨t, b, c, by linarith⟩
 
 /-- Scale equiv defined by `.smulLeft (Units.mk0 v n)`. -/
-def scaleEquiv (v:ℝ)(n:v≠0):ℝ≃L[ℝ]ℝ:=.smulLeft (Units.mk0 v n)
+def scaleEquiv (v : ℝ) (n : v ≠ 0):ℝ≃L[ℝ]ℝ:=.smulLeft (Units.mk0 v n)
 
+/-- The standard disk contraction for the parent attachment. -/
 def parentScale : LinearContraction where
    L := Complex.equivRealProdCLM.trans (ContinuousLinearEquiv.prodCongr
      (scaleEquiv (1/8) (by norm_num)) (scaleEquiv (1/8) (by norm_num)))
@@ -51,6 +52,7 @@ def parentScale : LinearContraction where
 
 variable {δ ρ : ℝ}
 
+/-- The disk contraction at the selected child outlet and prescribed scale. -/
 def childScale (s : ValidScales δ ρ) (r : TorusFactor) : LinearContraction where
    L := (Complex.equivRealProdCLM.trans (ContinuousLinearEquiv.prodComm _ _ _)).trans
         (ContinuousLinearEquiv.prodCongr
@@ -71,6 +73,7 @@ def childScale (s : ValidScales δ ρ) (r : TorusFactor) : LinearContraction whe
            lt_of_le_of_lt (mul_le_of_le_one_right (by have := s.2.1; positivity) (a.trans d))
              s.2.2.2⟩
 
+/-- The family of parent and child contractions for a choice of valid scales. -/
 def scales (s : ValidScales δ ρ) : InsertionScales where
    contractions
     | .none => parentScale
@@ -81,8 +84,13 @@ lemma leaves_in (s : ValidScales δ ρ) (z : ℂ) (y : SquareBoundary) :
    change (angleCoordinates ((1/8 : ℝ)*z.re, (1/8 : ℝ)*z.im), y) = _
    unfold angleCoordinates DifferentialTopology.Handles.diskInTorus
      DifferentialTopology.Handles.torusParam DifferentialTopology.Handles.ScaledDisk.parametrize
-   simp
-   constructor<;>(congr 1; ring)
+   simp only [one_div, circleParam_add, Handles.punctureDisk_center, Handles.punctureDisk_scale,
+     Complex.real_smul, Complex.ofReal_inv, Complex.ofReal_ofNat, comp_apply, Complex.add_re,
+     Handles.squareCenter_re, Complex.mul_re, Complex.inv_re, Complex.re_ofNat,
+     Complex.normSq_ofNat, div_self_mul_self', Complex.inv_im, Complex.im_ofNat, neg_zero,
+     zero_div, zero_mul, sub_zero, Complex.add_im, Handles.squareCenter_im, Complex.mul_im,
+     add_zero, Prod.mk.injEq, mul_right_inj, and_true]
+   constructor <;> (congr 1; ring)
 
 lemma knob_shape (s : ValidScales δ ρ) :
     (scales s).Hole none = (puncturedTorus ×ˢ univ)ᶜ := by
@@ -95,11 +103,10 @@ lemma knob_shape (s : ValidScales δ ρ) :
   obtain ⟨z, h, c⟩ : a.1 ∈ diskInTorus '' ball 0 1 := notMem_compl_iff.mp (fun t => d ⟨t, trivial⟩)
   exact ⟨_, mem_ball_zero_iff.mp h, _, (leaves_in ..).trans (Prod.ext c rfl)⟩
 
-lemma slot_est {s : ValidScales δ ρ} {r : TorusFactor} {x z} (t :‖z‖ ≤ 1) :
+lemma slot_est {s : ValidScales δ ρ} {r : TorusFactor} {x z} (t : ‖z‖ ≤ 1) :
     let g := (scales s).localParametrization (some r) z x
     g.1 ∈ puncturedTorus ∧ ∀ v : ℂ, ‖v‖ ≤ 1 → g.1 ≠ diskInTorus v := by
  intro g
-
  have c (v) (h :‖v‖ ≤ 1) (e : g.1 = diskInTorus v) : False := by
    have u := leaves_in s v g.2
    exact nomatch ((scales s).port_injective t h (show g = _ from (show g = (diskInTorus v,
@@ -109,7 +116,8 @@ lemma slot_est {s : ValidScales δ ρ} {r : TorusFactor} {x z} (t :‖z‖ ≤ 1
 /-- Rotated coordinate defined by `toComplex (-(circlePoint y).2) (circlePoint y).1`. -/
 def rotatedCoordinate (y : SquareBoundary) : ℂ := toComplex (-(circlePoint y).2) (circlePoint y).1
 
-lemma leaves_out (s : ValidScales δ ρ) (r : TorusFactor) (x : SquareBoundary) {z : ℂ} (k :‖z‖ ≤ 1) :
+lemma leaves_out (s : ValidScales δ ρ) (r : TorusFactor) (x : SquareBoundary)
+    {z : ℂ} (k : ‖z‖ ≤ 1) :
     let g := (scales s).localParametrization (some r) z x
     g.1 = r.permute (circleEquiv x, circleParam (ρ*z.re)) ∧
      δ • rotatedCoordinate g.2 = toComplex (r.signedDistance δ) (ρ*z.im) := by
@@ -120,7 +128,6 @@ lemma leaves_out (s : ValidScales δ ρ) (r : TorusFactor) (x : SquareBoundary) 
       (abs_mul ..|>.le.trans_eq (by rw[abs_of_pos (div_pos s.2.1 s.1)]))
       (lt_of_le_of_lt (mul_le_of_le_one_right (div_pos s.2.1 s.1).le
        ((Complex.abs_im_le_norm z).trans k)) ((div_lt_one s.1).mpr s.2.2.1))).le
-
  have t : circlePoint g.2 = (ρ/δ*z.im, -r.signedDistance 1) := by
    change squarePoint (circleParam (offset r+(r.signedDistance (ρ/δ)*z.im)/8)) = _
    rcases r
@@ -142,6 +149,7 @@ Twisted child chart defined by
 def twistedChildChart (q : TorusFactor → DifferentialTopology.unitCircle →
   DifferentialTopology.unitCircle) (r : TorusFactor) (x : SquareBoundary) (z : ℂ) : modelSpace :=
    (scales s).localParametrization (some r) (planeRotation (q r (circleEquiv x)) z) x
+/-- The standard attaching maps with the prescribed circle twist at each child outlet. -/
 def twistedAttachments (q : TorusFactor → DifferentialTopology.unitCircle →
   DifferentialTopology.unitCircle) : AttachingMaps TorusFactor modelSpace where
    boundarySet := (scales s).modelAttachments.boundarySet
@@ -151,12 +159,12 @@ def twistedAttachments (q : TorusFactor → DifferentialTopology.unitCircle →
 lemma wheel_norm (w : DifferentialTopology.unitCircle) (z : ℂ) :
     ‖planeRotation w z‖=‖z‖ := by rw [planeRotation_apply, norm_mul,
       RadialCoordinates.norm_direction, one_mul]
-lemma twistedChart_est (q r x) {z} (u :‖z‖ ≤ 1) :
+lemma twistedChart_est (q r x) {z} (u : ‖z‖ ≤ 1) :
   (twistedChildChart s q r x z).1 ∈ puncturedTorus ∧ ∀ v : ℂ, ‖v‖ ≤ 1 →
     (twistedChildChart s q r x z).1 ≠ diskInTorus v :=
    slot_est ((wheel_norm ..).trans_le u)
 
-lemma twistedChart_unique {q r x z r' y w} (u :‖z‖ ≤ 1) (v :‖w‖ ≤ 1)
+lemma twistedChart_unique {q r x z r' y w} (u : ‖z‖ ≤ 1) (v : ‖w‖ ≤ 1)
     (k : twistedChildChart s q r x z = twistedChildChart s q r' y w) : r = r' ∧ x = y ∧ z = w := by
  obtain ⟨e, t, rfl⟩ := (scales s).port_injective ((wheel_norm ..).trans_le u)
     ((wheel_norm ..).trans_le v) k
@@ -197,7 +205,7 @@ def angularRotation (w : DifferentialTopology.unitCircle) : CircleHomeomorphism 
     (angleEquiv.trans (Homeomorph.mulLeft w)).trans angleEquiv.symm
 @[fun_prop] lemma continuous_rotation : Continuous angularRotation :=
   CircleHomeomorphism.continuous_of_uncurry (by
-   show Continuous fun p : DifferentialTopology.unitCircle×SquareBoundary =>
+   change Continuous fun p : DifferentialTopology.unitCircle × SquareBoundary =>
      angleEquiv.symm (p.1*angleEquiv p.2)
    fun_prop)
 
@@ -227,13 +235,22 @@ theorem exists_marked_replacement (q) (u : q TorusFactor.second = 1)
  by_cases a : q TorusFactor.first = 1
  · refine ⟨C, (scales s).marks,?_, rfl, fun _ => ⟨t, o⟩⟩
    obtain ⟨b, z, r⟩ := d.exists_marked_correspondence
-   exact ⟨b, z, by intro i; rw[child_eq_of_trivialRotation _ (by cases i; exact a; exact u)];
-     exact r _⟩
+   refine ⟨b, z, ?_⟩
+   intro i
+   have trivialRotation : q i = 1 := by
+     cases i
+     · exact a
+     · exact u
+   rw [child_eq_of_trivialRotation _ trivialRotation]
+   exact r _
  obtain ⟨E, m, j, _, b⟩ := d.change_boundary_marking .first (o _).some _
    (continuous_rotation.comp (w.comp angleEquiv.continuous))
      (L' := twistedAttachments s q) (show (twistedAttachments s q).boundarySet
        = (scales s).modelAttachments.boundarySet from rfl)
-     rfl (fun i n => child_eq_of_trivialRotation _ (by cases i; exact (n rfl).elim; exact u))
+     rfl (fun i n => child_eq_of_trivialRotation _ (by
+       cases i
+       · exact (n rfl).elim
+       · exact u))
        (rotated_child_eq _ _ _)
  exact ⟨E, m, j, b, fun l => (a l).elim⟩
 

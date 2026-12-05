@@ -71,6 +71,7 @@ lemma exists_relative_segment_homotopy (h : a < b)
 variable {r : ℝ} {P T : Set ℝ}
 /-- Abbreviation for `Icc (0 : ℝ) r`. -/
 abbrev initialInterval (r : ℝ) := Icc (0 : ℝ) r
+/-- A path deformation on the specified parameter rectangle respecting the prescribed regions. -/
 def RelativePathHomotopy (U V : Set X) (f : ℝ → X) (r : ℝ) (P T : Set ℝ) : Prop :=
    ∃ g : ℝ×ℝ → X, ContinuousOn g (parameterInterval ×ˢ initialInterval r) ∧
      MapsTo g (parameterInterval ×ˢ initialInterval r) U ∧

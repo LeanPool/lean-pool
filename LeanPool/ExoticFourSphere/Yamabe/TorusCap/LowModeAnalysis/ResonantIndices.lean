@@ -31,16 +31,19 @@ inductive ModeTest
 
 namespace ModeTest
 
+/-- The torus character associated with the selected mode test. -/
 def char : ModeTest → (DiagonalTorus →* Circle)
 | .axial a => a.char
 | .transverse a => a.char
 | .spin j => j.char
 
+/-- The linear angle weight associated with the selected mode test. -/
 def weight : ModeTest → (TorusAngles →L[ℝ] ℝ)
 | .axial a => a.eval
 | .transverse a => a.eval
 | .spin j => j.eval
 
+/-- The angular frequency shift, which vanishes on axial tests. -/
 def shift : ModeTest → (TorusAngles →L[ℝ] ℝ)
 | .axial _ => 0
 | .transverse a => a.eval

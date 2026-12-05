@@ -41,6 +41,7 @@ def quarterTurn:Plane≃ₜPlane where
 lemma nullFrameLoop_smul (r : ℝ) (z) : quarterTurn (r • z) = r • quarterTurn z :=
  Prod.ext (by change -(r • z.2) = r • (-z.2); rw [smul_neg]) rfl
 
+/-- The circle reparametrization that matches the square boundary marking after a quarter turn. -/
 def angularReparametrization : CircleHomeomorphism :=
     (boundaryEquivSphere.trans (quarterTurn.symm.subtype fun t =>
   (mem_sphere_zero_iff_norm).trans (by simp))).trans boundaryEquivSphere.symm
@@ -109,7 +110,6 @@ lemma interpolateSquare_inj {r} (h : r ∈ Icc 0 1) : Injective (interpolateSqua
     have e : u • x = t • y := by
       apply quarterTurn.injective; apply toComplex.injective
       rw [nullFrameLoop_smul, nullFrameLoop_smul, map_smul, map_smul,← k,← j, v]
-
     have w : interpolateSquare r x ≠ 0 := by
       rw[k]
       exact smul_ne_zero d.ne' ((EmbeddingLike.map_ne_zero_iff (f := toComplex)).mpr
@@ -154,8 +154,9 @@ variable (t : FramedSurface)
 Scaled normal map defined by
 `(u.1, δ • interpolateSquare (interpolationCoefficient C u.1) u.2)`.
 -/
-def scaledNormalMap (C : HandleSites) (δ : ℝ) (u : C.ambientSurface×Plane) :
+def scaledNormalMap (C : HandleSites) (δ : ℝ) (u : C.ambientSurface × Plane) :
     C.ambientSurface × ℂ := (u.1, δ • interpolateSquare (interpolationCoefficient C u.1) u.2)
+/-- The normal-coordinate chart of the framed surface at scale `δ`. -/
 def normalChart (δ : ℝ) : t.sites.ambientSurface×Plane → complexTwoSpace :=
     t.chart ∘ scaledNormalMap t.sites δ
 
@@ -239,7 +240,6 @@ lemma injOn_normalChart : InjOn (normalChart t δ) (unitNeighborhood t.sites) :=
    rintro ⟨x, y⟩ u ⟨z, o⟩ v h
    obtain ⟨rfl, e⟩ : x = z ∧ _ := Prod.ext_iff.mp ((chartOn_domain t).injOn (w.mapsTo u)
      (w.mapsTo v) h)
-
    exact Prod.ext rfl (interpolateSquare_inj (coefficient_mem_interval _ x)
      (smul_right_injective _ w.pos.ne' e))
 lemma continuousOn_boundaryChart : ContinuousOn (boundaryChart t δ) (normalDomain t.sites) :=
@@ -258,7 +258,7 @@ def CollarAgreement (p : TorusParametrization) (g : complexTwoSpace → complexT
  (p:complexTwoSpace→complexTwoSpace)=ᶠ[𝓝ˢ (GeometricTopology.TorusEmbedding.solidTorus 1)] fun
    x=>g (x.1,δ•x.2)
 lemma fits {p : TorusParametrization} {g δ} (h : CollarAgreement p g δ) {x v}
-    (t : x ∈ unitCircleSet) (u :‖v‖ ≤ 1) :
+    (t : x ∈ unitCircleSet) (u : ‖v‖ ≤ 1) :
   p (x, v) = g (x, δ • v) :=
  eventually_nhdsSet_iff_forall.mp h (x, v)
   ⟨t, mem_closedBall_zero_iff.mpr u⟩ |>.self_of_nhds
@@ -267,7 +267,7 @@ section
 variable {t} {p : TorusParametrization} {δ : ℝ} (h : CollarAgreement p t.attachingBoundary.chart δ)
 include h
 
-lemma chart_eq_on_inlet {x} (r : x ∈ unitCircleSet) {z : Plane} (u :‖z‖ ≤ 1) :
+lemma chart_eq_on_inlet {x} (r : x ∈ unitCircleSet) {z : Plane} (u : ‖z‖ ≤ 1) :
   normalChart t δ (t.sites.planeInclusion x, z) = p (x, parameterSquare.symm (quarterTurn z)) := by
  rw[fits h r (by simpa using u), normalChart, FramedSurface.attachingBoundary_eq]
  unfold scaledNormalMap

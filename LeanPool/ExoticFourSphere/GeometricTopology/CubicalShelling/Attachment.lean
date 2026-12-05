@@ -102,8 +102,11 @@ def negativeFace : EncodedFace ℝ 0 :=
 def positiveFace : EncodedFace ℝ 0 := negativeFace.inv
 
 -- for density
+/-- Form the product of two encoded balls. -/
 scoped infixl:68 " ⊠ᵒ " => EncodedBall.prod
+/-- Take the product of an encoded ball and a face of the second ball. -/
 scoped infixl:68 " ◁ᵒ " => EncodedBall.prodFace
+/-- Take the product of a face of the first ball and an encoded ball. -/
 scoped infixl:68 " ▷ᵒ " => EncodedFace.prod
 -- points toward spur? arrow expression ◁ F where F on right.
 

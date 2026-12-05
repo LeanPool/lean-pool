@@ -23,6 +23,7 @@ variable {p q : ℕ} {R δ : ℝ}
 
 /-- The subset of `z : morseCoordinates p q` satisfying `radiusSq z ≤ R ∧ |morseForm z| ≤ δ`. -/
 def criticalBlock (p q) (R δ : ℝ) := {z : morseCoordinates p q | radiusSq z ≤ R ∧ |morseForm z| ≤ δ}
+/-- The radial rim and the endpoint levels of the critical block. -/
 def blockBoundary (p q : ℕ) (R δ) :=
    {z : criticalBlock p q R δ | radiusSq z.val = R ∨ |morseForm z.val| = δ}
 
@@ -210,6 +211,7 @@ theorem realize_surgery (a : MorseBlock f g c R) (d : δ ∈ Ioo 0 R)
    simpa using tr.self_of_nhds le_rfl _ i x.1
  · rw [a.rim_eq d.1.le]; exact radialBody_blockBoundary _ _ d
 
+/-- The zero-level corner in the chosen critical chart. -/
 abbrev middleCorner (g : morseCoordinates p q → X) (R : ℝ) (x : cornerSphereProduct p q) :=
     g (cornerParametrization R 0 x)
 

@@ -100,6 +100,7 @@ end FullTrace
 
 namespace TangentialTrace
 
+/-- The trace operator agrees with the covariant boundary gradient of the gauge parameter. -/
 @[expose] def IsGrad (t : TorusAngles) (L : Trace (gaugeOrder + 2) GaugeAlgebra →L[ℝ]
   TangentialTrace) : Prop :=
   ∀ ξ y, (∀ i, (L ξ y).connection i =

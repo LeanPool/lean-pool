@@ -55,17 +55,20 @@ theorem domain (X : Type) [TopologicalSpace X] [Space X] [h : Domain X] : Domain
 
 open Lean
 
+/-- Introduce a Sobolev domain and its abstract finite-dimensional model. -/
 macro "sobModels " X:ident ppSpace E:ident : command =>
   `(variable {$X $E : Type} [TopologicalSpace $X] [Space $X] [Model $X $E]
       [NormedAddCommGroup $E] [NormedSpace ℝ $E] [FiniteDimensional ℝ $E] [DimensionLEFour $E]
       [T2Space $X] [SecondCountableTopology $X] [LocallyCompactSpace $X]
       [Unparameterized $X] [RegularModel $X ⊤])
 
+/-- Introduce a Sobolev domain with the specified model space. -/
 macro "sobModel " X:ident ppSpace E:term:max : command =>
   `(variable {$X : Type} [TopologicalSpace $X] [Space $X] [Model $X $E]
       [T2Space $X] [SecondCountableTopology $X] [LocallyCompactSpace $X]
       [Unparameterized $X] [RegularModel $X ⊤])
 
+/-- Introduce a space with the Sobolev domain typeclass. -/
 macro "sobDomain " X:ident : command =>
   `(variable {$X : Type} [TopologicalSpace $X] [Space $X] [Domain $X])
 

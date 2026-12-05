@@ -24,6 +24,7 @@ namespace Rel
 variable (U : Set X) (V : Set Y) (f : C(X, Y))
 /-- Abbreviation for `(subcomplexOf R U).quotientComplex`. -/
 abbrev relativeComplex := (subcomplexOf R U).quotientComplex
+/-- Descend the induced chain map to the relative chain complexes. -/
 def inducedRelativeMap (h : MapsTo f U V) : ChainMap (relativeComplex R U)
     (relativeComplex R V) := Subcomplex.quotientChainMap (A := subcomplexOf R U) (F :=
       subcomplexOf R V) (f := inducedMap R f) (pushforward_support R f h)

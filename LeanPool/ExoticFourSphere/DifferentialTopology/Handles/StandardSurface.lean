@@ -27,7 +27,9 @@ Data for glued surface consisting of `carrier`, `orientation`, `sphereInclusion`
 structure GluedSurface (C : HandleSites) where
  /-- Carrier of `GluedSurface`, of type `Type`. -/
  carrier : Type
+ /-- The topology of the glued surface carrier. -/
  [topology : TopologicalSpace carrier]
+ /-- The smooth retract structure on the glued surface carrier. -/
  [smoothRetract : SmoothRetract carrier]
  [compact : CompactSpace carrier]
  /-- Orientation of `GluedSurface`, of type `Orientation carrier ℂ`. -/

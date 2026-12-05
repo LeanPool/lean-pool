@@ -33,6 +33,7 @@ structure PrimitiveGerms where
   value : PrimitiveClass z {basepoint}
 namespace PrimitiveGerms
 variable {U V K : Set X}
+/-- Take the germ of a local primitive class at a point of its domain. -/
 def ofClass (K) (x : X) (h : x ∈ K) (c : PrimitiveClass z K) : PrimitiveGerms z :=
     ⟨x, PrimitiveClass.toLocalHomology z h c⟩
 /-- Local section defined by `ofClass z K x (interior_subset x.prop) c`. -/

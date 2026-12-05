@@ -22,8 +22,8 @@ namespace DifferentialTopology.Handles
 variable {d : ℂ → complexTwoSpace} {g : ambientSelfMap}
 
 lemma exists_twisted_disk_thickening
-    (e :∀ x ∈ unitCircleSet, ThickeningAt g d x)
-    (u :∀ x ∈ closedUnitDisk, ImmersionAt d x) :
+    (e : ∀ x ∈ unitCircleSet, ThickeningAt g d x)
+    (u : ∀ x ∈ closedUnitDisk, ImmersionAt d x) :
     ∃ (a : unitCircle → unitCircle) (h : ambientSelfMap), (∀ x, SmoothAt a x) ∧
       (∀ x ∈ closedUnitDisk, ThickeningAt h d x) ∧ SameBoundaryGerm h (g ∘ rotateNormal a) := by
  obtain ⟨w, p⟩ := exists_thickening_of_immersion u
@@ -42,7 +42,6 @@ lemma exists_twisted_disk_thickening
     intro x i
     have n : x ≠ 0 := norm_ne_zero_iff.mp (ne_of_eq_of_ne (mem_unitCircleSet.mp i) one_ne_zero)
     exact (e _ i).tilt (M := A) (by unfold A; fun_prop) (planeRotation_invertible _)
-
  have k : HomotopicOn (frameTransition v w) (fun _ => M) (unitCircleSet ∩ closedUnitDisk)
    (isomorphismLocus ℂ ℂ) := by
    let arg : ContinuousOn (radialDirection : ℂ → unitCircle) (unitCircleSet ∩ closedUnitDisk) :=
@@ -58,13 +57,12 @@ lemma exists_twisted_disk_thickening
      show radialDirection (‖x‖ • _) = radialDirection x by rw[scale_radialDirection],
          mem_unitCircleSet.mp i.1, one_smul]
    rw[n]; rfl
-
  obtain ⟨h, m, s, _⟩ := thickeningAt_handle isCompact_closedUnitDisk p isCompact_unitCircleSet q
    (mem_isomorphismLocus.mp l) k.swap
  exact ⟨_, h, y, m, mem_nhdsSet_iff_forall.mpr (by rintro _ ⟨x, rfl⟩; exact s _ x.prop)⟩
 
 variable {C : HandleSites}
-lemma surface_of_no_sites (e : C.sites =∅) :
+lemma surface_of_no_sites (e : C.sites = ∅) :
     C.planeChartSource = univ ∧ C.puncturedDisk = closedUnitDisk ∧ C.surface
       = C.planeInclusion '' closedUnitDisk := by simp [HandleSites.planeChartSource,
       HandleSites.remainingPlane, HandleSites.puncturedDisk, HandleSites.puncturedPlane,
@@ -91,7 +89,6 @@ lemma empty_framedSurface
       exact LocalDiffeoAt.of_comp_localDiffeoAt (f := C.thickenedBase) ((e ▸ q).localDiffeoAt x
         m) (d.localDiffeoAt x trivial)
     rintro _ ⟨x, m, rfl⟩ _ ⟨y, n, rfl⟩ h; exact congr_arg _ ((e ▸ q).injOn m n h)
-
  let y : FramedDisk g univ := ⟨q.localDiffeoAt, by simp⟩
  let t : FramedSurface := ⟨C, f, r, e.symm ▸ y.nullFrameLoop, fun _ _ _ => 1, by simp [C],
    by simp [C]⟩
@@ -100,7 +97,7 @@ lemma empty_framedSurface
 
 /-- A cap for the first outgoing circle. -/
 lemma exists_framed_disk (u : EmbeddingOn d closedUnitDisk)
-    (e :∀ x ∈ unitCircleSet, ThickeningAt g d x) :
+    (e : ∀ x ∈ unitCircleSet, ThickeningAt g d x) :
     ∃ a : unitCircle → unitCircle, (∀ v, SmoothAt a v) ∧ HasNullFrameLoop (g ∘ rotateNormal a) ∧
       ∃ t : FramedSurface, t.sites.sites =∅ ∧ SameBoundaryGerm t.attachingBoundary.chart (g ∘
         rotateNormal a) ∧ t.image = d '' closedUnitDisk := by

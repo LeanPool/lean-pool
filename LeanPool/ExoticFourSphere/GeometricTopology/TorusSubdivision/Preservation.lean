@@ -44,6 +44,7 @@ local instance {f : AttachingRegion → Prop} {s : SubdivisionStage f} (d : Refi
   : LocallyPathConnectedSpace ↥(d.ballLimitᶜ) :=
   d.nestedBalls.isClosed_limit.isOpen_compl.locallyPathConnectedSpace
 
+/-- The initial exterior as a member of the limit collapse family. -/
 abbrev exteriorElement : d.collapseFamily :=
     ⟨exteriorSet, d.initial_subset (p.landing.exterior_mem c)⟩
 

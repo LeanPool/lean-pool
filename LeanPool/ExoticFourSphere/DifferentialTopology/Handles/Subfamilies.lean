@@ -65,6 +65,7 @@ lemma FramedSurgery.trace_eq_of_partition (u : J ⊕ D ≃ I) (b : FramedSurgery
 
 /-- Abbreviation for `({x} : Set I)ᶜ`. -/
 abbrev remainingIndices (x : I) := ({x} : Set I)ᶜ
+/-- Separate the specified index as a singleton summand. -/
 def singleIndexFirst (x : I) : Unit ⊕ remainingIndices x ≃ I := by
   classical
   exact (Equiv.sumCongr (Equiv.Set.singleton x).symm (.refl ↥(remainingIndices x))).trans

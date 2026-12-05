@@ -55,6 +55,7 @@ def MetricCoefficients.nPiece (d : MetricCoefficients) (a b : Vec)
 def slopeVec (f : Vec → MetricCoefficients) : Vec → Vec :=
   grad2 (fun p => (f p).logWeight)
 
+/-- The signed calibration determined by the corner frame, weight, and defect terms. -/
 def signedCalibration (f : Vec → MetricCoefficients) (p : Vec) : SignedCalibration CornerTangent :=
   let d := f p
   SignedCalibration.ofFrame d.firstForm d.secondForm d.weight (pform (slopeVec f p))

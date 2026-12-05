@@ -141,6 +141,7 @@ protected def pull (H : X ≃ₜ Y) (p : RadialExpansion V) (h : U = H ⁻¹' V)
 -- clock I RadialExpansion at both endpoints; will allow HEP with edges fully fixed.
 /-- Abbreviation for `{0, 1}`. -/
 abbrev endpoints : Set (↥I) := {0, 1}
+/-- Transport the simplex expansion to the endpoints of the unit interval. -/
 def interval : RadialExpansion endpoints :=
     RadialExpansion.pull SingularChains.Paths.intervalHomeomorph.symm (Simplex.radialExpansion
       1) (by

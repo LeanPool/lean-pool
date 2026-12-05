@@ -18,12 +18,12 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
-theorem ambientIsotopy_finite {X : Type}[TopologicalSpace X][SmoothRetract X]
+theorem ambientIsotopy_finite {X : Type} [TopologicalSpace X] [SmoothRetract X]
   {n : ℕ} (k : HasDimension X n) (d : 2 ≤ n)
   {U : Set X} (o : IsOpen U) (p : IsPreconnected U)
   {I : Type} {s : Set I} (l : s.Finite) {f g : I → X}
   (a : MapsTo f s U) (b : MapsTo g s U)
-  (c:InjOn f s)(m:InjOn g s):∃e:X≃ₜX,IsAmbientIsotopyEnd e U ∧ ∀i∈s,e (f i)=g i:=by
+  (c : InjOn f s) (m : InjOn g s):∃e:X≃ₜX,IsAmbientIsotopyEnd e U ∧ ∀i∈s,e (f i)=g i:=by
  induction s, l using Set.Finite.induction_on with
  | empty => exact ⟨_, IsAmbientIsotopyEnd.refl _, by simp⟩
  | @insert i r j h ih =>
@@ -38,7 +38,6 @@ theorem ambientIsotopy_finite {X : Type}[TopologicalSpace X][SmoothRetract X]
      (L.countable.countablyParametrized.isPathConnected_complement (t := 0) k (by omega) o
        ⟨⟨_, a t⟩, p⟩).isConnected.isPreconnected
        ((o.sdiff L.isClosed).mem_nhdsSet.mpr Subset.rfl) hxp hyp
-
    refine ⟨_, w.trans (r1.weaken sdiff_subset),?_⟩
    rintro _ (rfl|s)
    · exact h
@@ -51,7 +50,7 @@ lemma ScaledDisk.exists_radius_doubleDisk_subset {z : ℂ} {U} (h : U ∈ 𝓝 z
  filter_upwards [eventually_lt_nhds (half_pos i)] with r m
  rintro q rfl s _ ⟨x, g, rfl⟩
  refine t (mem_ball.mpr ?_)
- simp[parametrize, dist_eq_norm]
+ simp only [parametrize, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs]
  rw[abs_of_pos q.radius_pos]
  nlinarith [q.radius_pos, closedDisk_mem.mp g]
 
@@ -72,7 +71,6 @@ lemma exists_pairwiseDisjoint_point_neighborhoods {X : Type}
         (by simpa using dist_pos.mpr h : id (z j) |> fun x => dist x (z j)<dist x (z l))).mono
         fun _ b _ => b
    filter_upwards; tauto
-
  refine disjoint_left.mpr fun _ a b => lt_asymm (a _ ?_ (Ne.symm n)) (b _ ?_ n)
  all_goals assumption
 
@@ -112,7 +110,6 @@ lemma exists_handleSites_indexed_by {s : Set I} (k : s.Finite) [Nonempty I] :
  have n : InjOn z s := fun _ u _ v e => by
     rw[m _ u, m _ v] at e
     exact congrArg Subtype.val (inj (y.injective (Subtype.ext e)))
-
  obtain ⟨r,a,t⟩:=((show ∀ᶠr in 𝓝[>] (0:ℝ),0 < r from self_mem_nhdsWithin).and
     (nhdsWithin_le_nhds (exists_handleSites_with_small_radii k n (fun _ u =>
       m _ u ▸ (y _).property)))).exists

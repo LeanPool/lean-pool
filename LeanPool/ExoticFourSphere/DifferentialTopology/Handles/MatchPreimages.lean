@@ -57,7 +57,7 @@ lemma injective_choosePair {u v : X} (n : u ≠ v) : Injective (choosePair u v) 
  rintro (i|i) (j|j) <;> simp[choosePair, n, Ne.symm n]
 
 /-- Slit endpoints defined by `choosePair (l.positiveChart x.1 0) (l.negativeChart x.1 0) x.2`. -/
-def SlitCompactification.slitEndpoints (l : SlitCompactification) (x : ScaledDisk× Bool) :
+def SlitCompactification.slitEndpoints (l : SlitCompactification) (x : ScaledDisk × Bool) :
     modelSphere :=
   choosePair (l.positiveChart x.1 0) (l.negativeChart x.1 0) x.2
 
@@ -110,7 +110,6 @@ lemma ImmersionWithDoublePoints.exists_matchedSites (h : ImmersionWithDoublePoin
     ∃ C k e, MatchedSites f l C k e := by
  obtain ⟨C, k, d⟩ := exists_handleSites_indexed_by h.finite_doublePoints
  choose! u m n g using fun w =>@ImmersionWithDoublePoints.enumerate_doublePoint_fiber f w h
-
  let r : ScaledDisk× Bool → modelSphere := fun w => u (k w.1) w.2
  have y : InjOn r (C.sites ×ˢ univ) := by
     rintro ⟨p, b⟩ ⟨i,-⟩ ⟨q, t⟩ ⟨j,-⟩ s
@@ -153,7 +152,6 @@ lemma cylinder_resolution_coordinates (h : ImmersionWithDoublePoints f) (p : Sca
  · rw [diagonalCoordinates_zero]; exact g.join r
  · rw[comp_apply, comp_apply, diagonalCoordinates_zero]
    exact (v _).trans (a.endpointMatching p i true)
-
  filter_upwards [l.gluedMap_cylinder_formula C i] with s z u m
  simp only [comp_apply]
  rcases lt_or_gt_of_ne m with t|t
@@ -181,7 +179,7 @@ lemma embeddingOn_compl_slits (h : ImmersionWithDoublePoints f) : EmbeddingOn
  exact a.avoids_doublePoints_off_slits i j z.symm
 
 lemma exists_slitEmbedding (h : ImmersionWithDoublePoints f)
-    (b :∀ y ∈ doublePoints f, U ∈ 𝓝 y) : ∃ χ, SlitEmbedding (f ∘ e ∘ l.gluedMap C) χ U := by
+    (b : ∀ y ∈ doublePoints f, U ∈ 𝓝 y) : ∃ χ, SlitEmbedding (f ∘ e ∘ l.gluedMap C) χ U := by
  choose! g s r t using a.cylinder_resolution_coordinates h
  exact ⟨g, a.embeddingOn_compl_slits h, s,
    fun _ i _ j e => a.bijOn.injOn i j ((r _ i).symm.trans (e.trans (r _ j))),
@@ -212,7 +210,6 @@ structure EmbeddedCaps (f : modelSphere → complexTwoSpace) (U : Set complexTwo
 lemma HandleSites.hemisphere_compl_subset_source (C : HandleSites) :
     openHemisphereᶜ ⊆ C.sphereChartSource := by
    rintro w h
-
    rintro ⟨x, i, rfl⟩
    have y : x ∈ (ball 0 1)ᶜ := fun e => h (mem_image_of_mem _ e)
    exact i (C.puncturedPlane_subset_chart ((mem_of_mem_nhds (nhds_le_nhdsSet y
@@ -247,7 +244,7 @@ lemma EmbeddedResolution.embeddedCaps_of_resolution
       C.open_sphereChartSource.eventually_mem m,
       (C.diffeoOn_sphereInclusion.smoothAt x m).continuousAt.eventually (s.agreesOutside _
         (C.sphereInclusion_avoids_interior h))] with y a b c
-   exact c.trans (by simp [l.from_sphereInclusion b]; exact congrArg f a)
+   exact c.trans (by simpa [l.from_sphereInclusion b] using congrArg f a)
  intro x h
  rcases s.containment x h with a|⟨w, m⟩
  · exact a

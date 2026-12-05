@@ -19,7 +19,7 @@ namespace GeometricTopology
 
 open TorusSubdivision TorusCompression
 open scoped CircleHomeomorphism
-variable {ι X : Type}[Finite ι][TopologicalSpace X]
+variable {ι X : Type} [Finite ι] [TopologicalSpace X]
 namespace CoreTwist
 
 variable {α ε : ℝ}
@@ -40,7 +40,7 @@ theorem exists_uniform_radius (C : TorusReplacement ι) :
   (z (show C.e i x ∈ S from Or.inr (mem_iUnion.mpr ⟨i, x, t, rfl⟩))) (by dsimp; linarith)⟩
 
 theorem compress_disk
-    (u : 0<α) (v : α<1) (w : 0<ε) :
+    (u : 0 < α) (v : α < 1) (w : 0 < ε) :
     ∃f : Plane ≃ₜ Plane,
       (∀ x, ‖x‖= 1 → f x = x) ∧
       (∀ x, ‖f x‖ ≤ 1 ↔ ‖x‖ ≤ 1) ∧
@@ -58,7 +58,6 @@ theorem compress_disk
    · simp
    nth_rw 1 [RadialCoordinates.show_dir n, RadialCoordinates.shift_mag p q _ _ (norm_nonneg _)]
  refine ⟨RadialCoordinates.shift p q,?_,?_,?_⟩
-
  · intro x h
    have n : x ≠ 0 := by intro y; rw[y, norm_zero] at h; exact zero_ne_one h
    rw[RadialCoordinates.show_dir n, RadialCoordinates.shift_axis _ _ _ _ (norm_nonneg _), h,
@@ -72,7 +71,7 @@ theorem compress_disk
  exact ((RadialCoordinates.strictMono_adjustment u v b c).monotone y).trans
    ((RadialCoordinates.radiusAdjustment_apply a u v).le.trans (min_le_left ..))
 
-lemma interpolate_across_annulus {p q : CircleHomeomorphism} (j : Joined p q) (v : α<1) :
+lemma interpolate_across_annulus {p q : CircleHomeomorphism} (j : Joined p q) (v : α < 1) :
    ∃ f : Plane → CircleHomeomorphism, Continuous f ∧
        (∀ x : Plane, ‖x‖ ≤ α → f x = p) ∧ ∀ x : Plane, ‖x‖= 1 → f x = q := by
  let t (x : Plane) : ℝ := (‖x‖-α)/(1-α)
@@ -94,7 +93,6 @@ theorem admitsTilt {C : TorusReplacement ι} {L : AttachingMaps ι X}
  choose B B' B₀ B₁ using (fun i => interpolate_across_annulus (p := (child i).symm) (q :=
    m.innerLongitude i)
       (CircleHomeomorphism.joined_symm (link i)) (α := 1/2) (by norm_num))
-
  let F : FiberedHomeomorphism := ⟨(radialExtension m.outerMeridian.symm).trans s, A, A'⟩
  let G (i : ι) : FiberedHomeomorphism := ⟨radialExtension (m.innerMeridian i), B i, B' i⟩
  let V : TorusReplacement.CoordinateChanges ι :=
@@ -104,7 +102,6 @@ theorem admitsTilt {C : TorusReplacement ι} {L : AttachingMaps ι X}
         := x)])),
      fun i => (G i).image_prod (by simp [G]), fun i => (G i).image_prod (by simp [G])⟩
  refine ⟨C.changeCoordinates V, d.exact_of_matching_markings ?_,?_⟩
-
  · constructor
    · intro x y
      change (s (radialExtension m.outerMeridian.symm _), A _ _) = _
@@ -129,13 +126,13 @@ theorem admitsTilt {C : TorusReplacement ι} {L : AttachingMaps ι X}
        (mem_image_of_mem (V.innerChange i) (TorusReplacement.inner_sub
          ((TorusReplacement.mem_inner _).mpr ht)))
     let D := C.e i E
-
     change dist (s (radialExtension m.outerMeridian.symm D.1), A D.1 D.2) ((0 : Plane), _) ≤ _
     rw [Prod.dist_eq, max_le_iff, A₀ D.1 (y _ _ he)]
     refine ⟨?_, (w D.2 E.2 z (p E he) q ?_).le⟩
     · simp only [dist_zero_right]
-      exact squeeze (radialExtension m.outerMeridian.symm D.1) (by rw[norm_radialExtension];
-        exact y _ _ he)
+      apply squeeze
+      rw [norm_radialExtension]
+      exact y _ _ he
     change child i (B i t.1 x.2) = _
     rw[B₀ i _ ht, (child i).apply_symm_apply, m']
  exact (p i).imp (fun l => o _ _ _ l (j i)) (fun l => o _ _ _ l (r i))

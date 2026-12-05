@@ -87,6 +87,7 @@ structure IsFlat (A : Connection DiskBundle GaugeGroup) : Prop where
   connection_smooth : (1 : Bundle DiskBundle GaugeGroup).SmoothConnection ⊤ A
   curvature : (1 : Bundle DiskBundle GaugeGroup).curvature A = 0
 
+/-- A flat connection admits a developing gauge on the cover normalized at the given basepoint. -/
 @[expose] def Develop : Prop :=
   ∀ {A : Connection DiskBundle GaugeGroup} (_ : IsFlat A) (u : Disk),
     ∃ g, IsIso (Connection.pull coverProjection A) 0 g ∧ g (base u) = 1

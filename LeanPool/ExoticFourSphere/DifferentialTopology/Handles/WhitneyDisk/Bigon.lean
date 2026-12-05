@@ -32,6 +32,7 @@ def OnUpperSheet (z : complexTwoSpace) : Prop := z.1.im = 1 ∧ z.2.im = 0
 /-- On lower sheet defined by `z.1.im = z.1.re^2 ∧ z.2.re = 0`. -/
 def OnLowerSheet (z : complexTwoSpace) : Prop := z.1.im = z.1.re^2 ∧ z.2.re = 0
 
+/-- The sign associated with the chosen endpoint of the bigon. -/
 def endpointSign : Bool → ℝ
  | false => -1
  | true => 1
@@ -69,8 +70,9 @@ lemma pushRegion_closed : IsClosed {p : ℝ×complexTwoSpace|p.2 ∈ pushRegion 
 
 lemma pushRegion_zero : pushRegion 0 = inFirstPlane closedBigon := by
  ext
- simp [mem_inFirstPlane, closedBigon, pushRegion]
- intros; rw [abs_le]; constructor <;> nlinarith
+ simp only [mem_inFirstPlane, closedBigon, pushRegion, mem_ofPred_eq, add_zero, sub_zero,
+   mul_zero, mem_Icc, norm_le_zero_iff]
+ exact ⟨And.right, fun h => ⟨h.1.1.trans h.1.2, h⟩⟩
 
 lemma pushRegion_bound {ε} (h : ε ≤ 1) : pushRegion ε ⊆ closedBall (0 : complexTwoSpace) 6 := by
  rintro z ⟨a, ⟨l, r⟩, v⟩
@@ -90,7 +92,7 @@ lemma isCompact_planarBoundary : IsCompact (inFirstPlane bigonBoundary) := by
  rwa[show inFirstPlane bigonBoundary = inFirstPlane closedBigon ∩ (Prod.fst ⁻¹' openBigon)ᶜ by
    ext x; simp[mem_inFirstPlane, bigonBoundary]; tauto]
 
-lemma pushRegion_small {U}(h:U∈𝓝ˢ (inFirstPlane closedBigon)):∀ᶠr in 𝓝 (0:ℝ),pushRegion r⊆U:=by
+lemma pushRegion_small {U} (h : U ∈ 𝓝ˢ (inFirstPlane closedBigon)):∀ᶠr in 𝓝 (0:ℝ),pushRegion r⊆U:=by
  have k:∀ᶠr:ℝ in 𝓝 0,∀x∈closedBall (0:complexTwoSpace) 6,x∈pushRegion r→x∈U:=
    (isCompact_closedBall ..).eventually_uniform_on_compact fun x _ => by
     by_cases w : x ∈ pushRegion 0
@@ -113,7 +115,7 @@ def newHeight (ε t : ℝ) (z : ℂ) (s : ℝ) := max s <|min
    (s + localizedDisplacement ε t z - (localizedDisplacement ε t z/(ε+verticalDisplacement ε
      t))*(s - t^2))
 variable {ε : ℝ}
-lemma lt_localizedDisplacement (t z) (p : 0<ε) :
+lemma lt_localizedDisplacement (t z) (p : 0 < ε) :
     0 ≤ localizedDisplacement ε t z ∧ localizedDisplacement ε t z<ε+verticalDisplacement ε t := by
  have w : 0 ≤ verticalDisplacement ε t := le_max_left ..
  have v : max 0 (1-‖z‖/ε) ≤ 1 := max_le zero_le_one <|sub_le_self _ (by positivity)
@@ -121,7 +123,7 @@ lemma lt_localizedDisplacement (t z) (p : 0<ε) :
    ((mul_le_mul_of_nonneg_left v w).trans_eq <| mul_one _)
    (lt_add_of_pos_left _ p)⟩
 
-lemma strictMono_newHeight (p : 0<ε) (t z) : StrictMono (newHeight ε t z) := by
+lemma strictMono_newHeight (p : 0 < ε) (t z) : StrictMono (newHeight ε t z) := by
  obtain ⟨a, b⟩ := lt_localizedDisplacement t z p
  have u := div_nonneg a p.le
  have w : localizedDisplacement ε t z/(ε+verticalDisplacement ε t)<1 :=
@@ -132,14 +134,13 @@ lemma strictMono_newHeight (p : 0<ε) (t z) : StrictMono (newHeight ε t z) := b
 /-- The push map is `(toComplex x.1.re (newHeight ε x.1.re x.2 x.1.im), x.2)`. -/
 def pushMap (ε : ℝ) (x : complexTwoSpace) : complexTwoSpace :=
     (toComplex x.1.re (newHeight ε x.1.re x.2 x.1.im), x.2)
-lemma continuous_pushMap (p : 0<ε) : Continuous (pushMap ε) := by
+lemma continuous_pushMap (p : 0 < ε) : Continuous (pushMap ε) := by
  have i (x) : ε+max 0 (1+ε-x^2) ≠ 0 := ne_of_gt <| add_pos_of_pos_of_nonneg p (le_max_left ..)
  unfold pushMap newHeight localizedDisplacement verticalDisplacement toComplex
  fun_prop (disch := simp[i])
 
-lemma pushMap_fixed {z} (p : 0<ε) (h : z ∉ pushRegion ε) :
+lemma pushMap_fixed {z} (p : 0 < ε) (h : z ∉ pushRegion ε) :
    pushMap ε z = z := by
-
  suffices newHeight ε z.1.re z.2 z.1.im = z.1.im by simp [pushMap, this]
  by_cases k : localizedDisplacement ε z.1.re z.2 = 0
  · simp [newHeight, k]
@@ -152,20 +153,19 @@ lemma pushMap_fixed {z} (p : 0<ε) (h : z ∉ pushRegion ε) :
     exact sub_nonpos.mpr ((one_le_div₀ p).mpr k.le)
  refine max_eq_left ?_
  obtain ⟨d, e⟩ := lt_localizedDisplacement z.1.re z.2 p
-
  by_cases u : z.1.im < z.1.re^2-ε
  · exact min_le_of_left_le <| by
        nlinarith [div_mul_cancel₀ (localizedDisplacement ε z.1.re z.2) p.ne',
                   mul_le_mul_of_nonneg_left u.le (div_nonneg d p.le)]
  have v : 1 + 2*ε<z.1.im := lt_of_not_ge fun w => h ⟨a.le, ⟨not_lt.mp u, w⟩, b⟩
+ have displacementBound : ε + verticalDisplacement ε z.1.re ≤ z.1.im - z.1.re ^ 2 := by
+   rw [verticalDisplacement, max_eq_right (by linarith)]
+   linarith
  apply min_le_of_right_le
  nlinarith [div_mul_cancel₀ (localizedDisplacement ε z.1.re z.2) (d.trans_lt e).ne',
-    mul_le_mul_of_nonneg_left
-      (show ε+verticalDisplacement ε z.1.re ≤ z.1.im - z.1.re^2 by rw[verticalDisplacement,
-        max_eq_right (by linarith)]; linarith)
-      (div_nonneg d (d.trans e.le))]
+    mul_le_mul_of_nonneg_left displacementBound (div_nonneg d (d.trans e.le))]
 
-lemma pushMap_bij (p : 0<ε) : Bijective (pushMap ε) := by
+lemma pushMap_bij (p : 0 < ε) : Bijective (pushMap ε) := by
  constructor
  · intro x y e
    have b := congr_arg Prod.snd e
@@ -176,7 +176,6 @@ lemma pushMap_bij (p : 0<ε) : Bijective (pushMap ε) := by
     ((show newHeight ε x.1.re x.2 x.1.im = newHeight ε y.1.re y.2 y.1.im from
           congr_arg (Complex.im ∘ Prod.fst) e).trans (by rw [b, c]))) b
  intro z
-
  let g (s : ℝ) : complexTwoSpace := (toComplex z.1.re s, z.2)
  let a := min z.1.im (-(ε+1))
  let b := max z.1.im (2 + 2*ε)
@@ -195,7 +194,7 @@ lemma pushMap_bij (p : 0<ε) : Bijective (pushMap ε) := by
      le_max_left ..⟩)
  exact ⟨g r, Prod.ext (Complex.ext (z := (pushMap ε (g r)).1) (w := z.1) rfl e) rfl⟩
 
-lemma avoids_opposite_sheet {z} (p : 0<ε) (b : OnLowerSheet z) :¬ OnUpperSheet (pushMap ε z) := by
+lemma avoids_opposite_sheet {z} (p : 0 < ε) (b : OnLowerSheet z) :¬ OnUpperSheet (pushMap ε z) := by
  rintro ⟨a, w⟩
  have v : z.2 = 0 := Complex.ext b.2 w
  have h : 1 < newHeight ε z.1.re z.2 z.1.im := by

@@ -61,6 +61,10 @@ structure DisjointFingerCharts (U V R B P : Set X) (z : I → FingerChart X) : P
  admissible :∀ i, (z i).Admissible U V R B P
  disjoint : Pairwise fun i j => Disjoint (z i).image (z j).image
 
+/--
+Commutation in the chart neighborhoods forces the path transports on the selected family to be
+trivial.
+-/
 def ImpliesCommutation (U : Set X) (z : I → FingerChart X) (T : Set (timeParameter → X)) :=
   ∀ {G : Type} [Group G] (H : (timeParameter → X) → G), IsPathTransport U H →
     (∀ i, HasChordRelation U H (z i).axis) →∀ p ∈ T, H p = 1

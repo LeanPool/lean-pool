@@ -45,6 +45,7 @@ def ang (i : Fin 3) : Vec := (0, Pi.single i 1)
 def annBasis : (Fin 4 → ℝ) ≃L[ℝ] Vec :=
   (Fin.consEquivL ℝ (fun _ : Fin 4 => ℝ)).symm
 
+/-- The signed determinant of the holonomy response in the annular coordinates. -/
 def signedJac (S : Response) : ℝ :=
   (E4.equiv.toContinuousLinearMap ∘L S ∘L annBasis.toContinuousLinearMap).toLinearMap.det
 

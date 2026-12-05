@@ -75,7 +75,6 @@ lemma profile : PluggedTorus.Profile plugRegion (5/8) := by
          (isClosed_le continuous_snd.norm continuous_const)
    exact ((c.union i).preimage continuous_subtype_val).isCompact
  intro x y b t a d u v
-
  have s :‖y.val.1‖ ≤‖x.val.1‖ := by
    rw[u, norm_smul_of_nonneg t.prop.1]
    exact mul_le_of_le_one_left (norm_nonneg _) t.prop.2
@@ -149,7 +148,6 @@ lemma image_outerShell : h.extendedChart '' outerShell =
  rintro ⟨_, t⟩ ⟨⟨⟨⟨a, s⟩, y⟩, i, rfl⟩, v⟩
  have l : |a| ≤ 1/2 ∧ |s| ≤ 1/2 := max_le_iff.mp ((TorusReplacement.mem_inner _).mp i)
  let r := (a + 3)/4
-
  have p : r ∈ Icc (5/8 : ℝ) (7/8) := by
    unfold r; constructor<;>linarith[(abs_le.mp l.1).1, (abs_le.mp l.1).2]
  refine ⟨(r • circlePoint y, s, t), ⟨?_, max_le l.2 (abs_le.mpr v)⟩,?_⟩
@@ -160,7 +158,7 @@ lemma image_outerShell : h.extendedChart '' outerShell =
  unfold rescaleRectangle
  rw [show 4*r - 3 = a by unfold r; ring]
 
-variable {ι : Type}[Finite ι]
+variable {ι : Type} [Finite ι]
 
 include h
 omit [Finite ι] in
@@ -184,7 +182,6 @@ theorem exists_plugTemplate {C : DisjointTori ι} {i : ι}
    · exact ⟨by change -(1/2 : ℝ)<_; norm_num, by change _<(1/2 : ℝ); norm_num⟩
    · rw[eq]; exact Or.inr ⟨(C.charts i).solidImage_compact.isClosed.frontier_subset q,
         ⟨by change -(1/2 : ℝ) ≤ _; norm_num, by change _ ≤ (1/2 : ℝ); norm_num⟩⟩
-
    intro u
    rw [eq, mem_interior_iff_mem_nhds] at u
    apply q.2; rw[mem_interior_iff_mem_nhds]

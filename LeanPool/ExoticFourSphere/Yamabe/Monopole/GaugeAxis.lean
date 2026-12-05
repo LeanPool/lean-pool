@@ -19,6 +19,7 @@ abbrev Node := Option (Fin 3)
 /-- Orthonormal real basis labels. Each simple factor has axes Z,X,Y. -/
 abbrev Axis := (Fin 3 × Fin 3) ⊕ Unit
 
+/-- The node of a node-tagged axis, when the axis carries one. -/
 def Axis.node : Axis → Node
   | .inl p => some p.1
   | .inr _ => none

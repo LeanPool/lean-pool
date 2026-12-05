@@ -42,6 +42,7 @@ theorem isClosed_boundarySphere [T2Space X] : IsClosed a.boundarySphere :=
 def closedBallImage := a.f '' closedBall 0 1
 lemma isClosed_closedBallImage [T2Space X] : IsClosed a.closedBallImage :=
     ((isCompact_closedBall (0 : E4) 1).image a.openEmbedding.continuous).isClosed
+/-- Map a point of the chart exterior into the space with its center removed. -/
 def toPuncture : a.exterior → a.punctured := fun x => ⟨x.val, fun h => x.prop ⟨0,
   mem_ball_self zero_lt_one, (show x.val = a.f 0 from h).symm⟩⟩
 /-- The subset of `v` satisfying `1 ≤‖v‖`. -/

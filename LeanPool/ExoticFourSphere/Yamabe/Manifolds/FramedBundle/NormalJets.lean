@@ -47,6 +47,7 @@ theorem normalJet_spec_of (m i : ℕ) (h : ∃ L, P.NormalJetSpec t m i L) :
 /-- Value on the seam in the tube frame. -/
 abbrev boundaryTrace (m : ℕ) : P.bundle.SobolevSections m →L[ℝ] Trace m E := P.normalJet t m 0
 
+/-- The insertion property for a tube mode, with the specified cutoff and zero outside the tube. -/
 @[expose]
 def InsertionSpec (m : ℕ) (κ : ℝ → ℝ)
     (L : Modes (Fin 4) E m →L[ℝ] P.bundle.SobolevSections m) : Prop :=

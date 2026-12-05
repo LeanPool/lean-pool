@@ -86,7 +86,6 @@ lemma CompatibleTerminals.W_extend (t : x.CompatibleTerminals a) :
    have ih (i : r.Outlet) : (extendedChild a i).support = (h i).support ∪⋃j, (a ⟨i,
      j⟩).interiorSupport := ig _ (t.child_compatible i)
    rw[extend_extend, support, support]
-
    simp_rw [ih, iUnion_union_distrib, union_assoc]
    rw[iUnion_sigma' (s := fun i j => (a ⟨i, j⟩).interiorSupport)]
    rfl
@@ -177,14 +176,13 @@ lemma CompatibleTerminals.pack (t : x.CompatibleTerminals a) (u : (extend x a).A
      by_cases d : i = j
      · subst j; exact (b i).avoidsRoot v
      exact (u.sibling_interior_disjoint d).mono ((b i).next v) (t.child_compatible j).subset_graft
-
    rintro ⟨i, v⟩ ⟨j, w⟩ n
    by_cases d : i = j
    · subst j; exact (b i).disjoint (mt (congrArg (fun z => (⟨i, z⟩ : (attach r h).Terminal))) n)
    exact (u.apart d).mono ((b i).next v) ((b j).next w)
 
 lemma depth_graft {l k : List StageType}
-   (p : x.HasLevels l) (j :∀ i, (a i).HasLevels k) :
+   (p : x.HasLevels l) (j : ∀ i, (a i).HasLevels k) :
    (extend x a).HasLevels (l++k) := by
  induction x generalizing l with
  | terminal g => rw [depth_leaf_iff] at p; simp only [p, List.nil_append, graft_leaf]; exact j ()
@@ -193,7 +191,7 @@ lemma depth_graft {l k : List StageType}
    exact depth_attach.mpr ⟨rfl, fun i => t i (o i) (fun v => j ⟨_, v⟩)⟩
 
 lemma split_hasLevels {l k : List StageType}
-    (p : x.HasLevels (l++k)) :
+    (p : x.HasLevels (l ++ k)) :
     ∃ b a, b.HasLevels l ∧ b.CompatibleTerminals a ∧ (∀ i, (a i).HasLevels k) ∧
       x = extend b a := by
  induction l generalizing x with

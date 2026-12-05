@@ -25,6 +25,7 @@ variable {X : Type}
  [TopologicalSpace X]
 variable {U : Set X} {G : Type} [Group G] {H : (timeParameter → X) → G}
 
+/-- The subgroup of values of based loops under the given path transport. -/
 def IsPathTransport.holonomySubgroup (h : IsPathTransport U H) {x : X} (o : x ∈ U)
   : Subgroup G where
  carrier := transportValues U H x x
@@ -42,6 +43,7 @@ lemma exists_transport_values {x : X} (w : IsPathConnected U) (o : x ∈ U) :
   choose p n using q
   exact ⟨p, n⟩
 
+/-- Modify path transport by the group values at the two endpoints. -/
 def conjugateTransport (H : (timeParameter → X) → G) (p : X → G) (f : timeParameter → X) :=
     p (f 0)*H f* (p (f 1))⁻¹
 variable {p : X → G}
@@ -55,14 +57,13 @@ lemma IsPathTransport.gauge_transform (h : IsPathTransport U H) : IsPathTranspor
  intro f j
  unfold conjugateTransport
  dsimp
-
  simp only[mul_assoc, inv_mul_cancel_left]
  rw [←mul_assoc (H _), h.squareLaw j, mul_assoc]
 
 variable {S : Subgroup G}
 
 lemma IsPathTransport.exists_subgroup_transport (h : IsPathTransport U H)
-  (m :∀ {f}, ContinuousInto f U → H f ∈ S) :
+  (m : ∀ {f}, ContinuousInto f U → H f ∈ S) :
   ∃ J : (timeParameter → X) → S, IsPathTransport U J ∧ ∀ {f}, ContinuousInto f U → (J f : G)
     = H f := by
   classical
@@ -74,7 +75,6 @@ lemma IsPathTransport.exists_subgroup_transport (h : IsPathTransport U H)
   refine Subtype.ext ?_
   rw [Subgroup.coe_mul, Subgroup.coe_mul]
   convert h.squareLaw q using 1
-
   all_goals
     congr 1 <;> apply n
     <;> exact ⟨q.continuous.comp (by fun_prop), fun _ => q.mapsInto _⟩
@@ -131,7 +131,8 @@ lemma ParallelSphere.meridian_degree_relation
     (f : AlgebraicallyDual l p D) (s : ParallelSphere l p j q)
     (h : IsPathTransport (CommonExterior l p) H)
     {g : I → G}
-    (a :∀ i x, x ∈ puncturedCore l p i → LocalMeridianValue (stereographicCoords ∘ D i) H x (g i)) :
+    (a : ∀ i x, x ∈ puncturedCore l p i →
+      LocalMeridianValue (stereographicCoords ∘ D i) H x (g i)) :
     ∏ i, g i ^ degree (D i ∘ q) = 1 := by
  classical
  let u := CommonExterior l p
@@ -146,7 +147,6 @@ lemma ParallelSphere.meridian_degree_relation
         (puncturedCore_union l p))).trans mem_iUnion))
     simp only [eq, A, Finset.mem_biUnion, Finset.mem_univ, true_and]
     exact exists_congr fun i => ((r i).mapsToExterior z).symm
-
  have e (i t) (u : t ∈ Z i) :
      ∀ᶠr in 𝓝[>] (0:ℝ), H (k ∘ localSquareLoop t r)= g i ^ (detSign (differential
        ((stereographicCoords ∘ D i) ∘ k) t):ℤ):=
@@ -156,7 +156,6 @@ lemma ParallelSphere.meridian_degree_relation
  choose! n b using show ∀t∈A,∃l,∀ᶠr in 𝓝[>] (0:ℝ), H (k ∘ localSquareLoop t r)=l from fun t w=>
     let ⟨_, _, m⟩ := Finset.mem_biUnion.mp w
     ⟨_, e _ _ m⟩
-
  have d : Set.univ.PairwiseDisjoint Z := by
     intro i _ j _ h
     exact Finset.disjoint_left.mpr fun t u v =>
@@ -174,11 +173,12 @@ lemma ParallelSphere.meridian_degree_relation
      ((e i t u).and (b _ (Finset.mem_biUnion.mpr ⟨i, Finset.mem_univ _, u⟩))).exists.elim
        fun _ z => z.1.symm.trans z.2
 
-omit [CompactSpace M] in
-lemma AlgebraicallyDual.exists_point_of_trivial_holonomy (f : AlgebraicallyDual l p D)
+omit [CompactSpace M] [Fintype I] in
+lemma AlgebraicallyDual.exists_point_of_trivial_holonomy [Finite I] (f : AlgebraicallyDual l p D)
    (h : IsPathTransport (CommonExterior l p) H)
    (j : I) :
    ∃ x ∈ puncturedCore l p j, LocallyTrivialHolonomy (CommonExterior l p) H x := by
+ let := Fintype.ofFinite I
  choose g r using fun i => exists_common_value
    (f.dualExteriors_of_algebraicallyDual.isConnected_puncturedCore i).isPreconnected
     (fun _ x => f.dualExteriors_of_algebraicallyDual.normalCollapse_definingSubmersion
@@ -247,13 +247,13 @@ namespace DifferentialTopology.Handles
 variable {M : Type}
  [TopologicalSpace M] [SmoothRetract M] [CompactSpace M]
 
-variable {I : Type}[Finite I][DecidableEq I] {l p : FramedTwoSpheres I M} {D : I → M →
+variable {I : Type} [Finite I] [DecidableEq I] {l p : FramedTwoSpheres I M} {D : I → M →
   twoSphere} {P : Set M} {T : Set (timeParameter → M)}
 
 omit [CompactSpace M] in
 lemma AlgebraicallyDual.exists_simply_connected_exterior
-   (a : AlgebraicallyDual l p D) (m : FingerDomain (CommonExterior l p) univ (openExterior p\P)
-     (openExterior l\P) P T) :
+   (a : AlgebraicallyDual l p D) (m : FingerDomain (CommonExterior l p) univ (openExterior p \ P)
+     (openExterior l \ P) P T) :
    ∃e:M≃ₜM,IsAmbientIsotopyEnd e Pᶜ ∧
       AlgebraicallyDual l (mapAttachingFamily e p) D ∧ AllTransportsTrivialOn (CommonExterior l
         (mapAttachingFamily e p)) T := by
@@ -284,7 +284,6 @@ theorem finger_move_principle : FingerMovePrinciple := by
  choose S t q b using fun i =>
     (w.normalCollapse_definingSubmersion (a.normalCollapse i) (y i)).exists_transverse_square
       (a.dimension _) (a.rightAdmissible.isOpen_openExterior.mem_nhds (y i).2)
-
  let P :=⋃i, S i
  have bp : P ⊆ openExterior p := iUnion_subset b
  have c : IsClosed P := isClosed_iUnion_of_finite fun i => (q i).compact.isClosed
@@ -294,7 +293,6 @@ theorem finger_move_principle : FingerMovePrinciple := by
    exact ⟨i, (show z = x i from of_not_not
      fun u => ((q i).puncturedSubset ⟨s, u⟩).1 m.1).symm⟩)
  have K : (coreImages p ∩ P).Finite := finite_empty.subset fun z n => ((bp n.2) n.1).elim
-
  have g : FingerDomain (CommonExterior l p) univ (openExterior p\P) (openExterior l\P) P (range
    t) := by
     refine ⟨w.dimension, w.isOpen_commonExterior, isOpen_univ, subset_univ _, c,
@@ -305,14 +303,12 @@ theorem finger_move_principle : FingerMovePrinciple := by
       countablyParametrized_iUnion fun i => (q i).dimensionBound,
       ?_, finite_range _,
       ?_⟩
-
     · rintro _ _ H h J _ ⟨i, rfl⟩
       exact a.trivial_holonomy_commonExterior e r d c L K h J ((q i).continuousInto.mono
         inter_subset_left)
          (q i).loop.symm
     rintro _ ⟨i, rfl⟩
     exact (q i).continuousInto.mono (inter_subset_inter_right _ (subset_iUnion _ _))
-
  obtain ⟨h, j, u, v⟩ := a.exists_simply_connected_exterior g
  let p₁ := mapAttachingFamily h p
  have d₁ : SphereExtensionProperty ↥(openExterior p₁) 2 := by

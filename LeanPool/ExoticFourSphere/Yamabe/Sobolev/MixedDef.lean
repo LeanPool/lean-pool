@@ -56,6 +56,7 @@ structure MixedRegularityWithin (n : ℕ∞) (m : ℕ) (f : P → X → Y) (s : 
     Prop where
   test : ∀ᶠ z in 𝓝[insert p s ×ˢ univ] (p, x), ∀ k : ℕ, k ≤ n → MixedGerm k m f (insert p s) z.1 z.2
 
+/-- Mixed regularity with the parameter ranging over the whole parameter space. -/
 abbrev MixedRegularity n m (f : P → X → Y) (p : P) (x : X) := MixedRegularityWithin n m f univ p x
 
 attribute [jet_goal f 2] MixedRegularityWithin

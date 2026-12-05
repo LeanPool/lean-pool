@@ -54,11 +54,17 @@ lemma glue_extensions {A : Type} {p : A → X} {q : A → Y} {S : Set X} {T : Se
  · exact False.elim ((disjoint_left.mp w (t.mapsTo l)) (e ▸ z.mapsTo m))
  · exact z.injOn m l e
 
+/--
+The disjoint family of products of the common attaching boundaries with the open radius
+interval.
+-/
 abbrev openBoundaryCollars (k h : I → ℕ) :=
     Σ i, (commonBoundary (euclidean (k i)) (euclidean (h i)) × ↥(Ioo (0 : ℝ) 1))
+/-- Evaluate an attaching map at the radial collar coordinates. -/
 abbrev radialCollarMap (f : AttachingMaps k h X) (z : openBoundaryCollars k h) : X :=
  f z.1 (radialCoordinates z.2.1.1 z.2.1.2 z.2.2.val)
 
+/-- Exchange the two shell directions in each boundary collar. -/
 def swapCollars (k h : I → ℕ) : openBoundaryCollars k h ≃ openBoundaryCollars h k where
  toFun z := ⟨z.1, z.2.1.swap, z.2.2⟩
  invFun z := ⟨z.1, z.2.1.swap, z.2.2⟩

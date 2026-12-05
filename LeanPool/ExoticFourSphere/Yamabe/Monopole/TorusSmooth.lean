@@ -34,6 +34,7 @@ def gauG : DiagonalTorus →G GaugeGroup := GaugeGroup.proj.comp liftG
 
 @[simp] theorem gauG_apply (d : DiagonalTorus) : gauG d = gauge d := rfl
 
+/-- Evaluate the integer weight character as a smooth homomorphism from the diagonal torus. -/
 def pairingG (w : Fin 4 → ℤ) : DiagonalTorus →G Circle :=
   ⟨pairing w, by
     change Smooth ⊤ (fun d => pairing w d)

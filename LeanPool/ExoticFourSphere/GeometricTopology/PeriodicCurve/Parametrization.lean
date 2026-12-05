@@ -28,12 +28,12 @@ def SameAngle (s t : ℝ) : Prop :=
   s = t ∨ s = 0 ∧ t = 1 ∨ s = 1 ∧ t = 0
 
 /-- The periodic curve with `cont`. -/
-structure PeriodicCurve {X : Type}[TopologicalSpace X] (f : ℝ → X) : Prop where
+structure PeriodicCurve {X : Type} [TopologicalSpace X] (f : ℝ → X) : Prop where
  cont : ContinuousOn f J
  eq_iff {s t} : s ∈ J → t ∈ J → (f s = f t ↔ SameAngle s t)
  surj (x : X) : ∃ s ∈ J, f s = x
 
-variable {X Y : Type}[TopologicalSpace X][TopologicalSpace Y] [T2Space X][T2Space Y]
+variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] [T2Space X] [T2Space Y]
  {f : ℝ → X} {g : ℝ → Y}
 namespace PeriodicCurve
 variable (a : PeriodicCurve f) (b : PeriodicCurve g)
@@ -69,8 +69,8 @@ lemma push_cont (m : ℝ → Y) (e : m 0 = m 1) (c : ContinuousOn m J) : Continu
  a.continuous_of_comp (c.congr (fun _ i => a.push_apply _ e i))
 
 omit [T2Space Y] in
-lemma push_family {Q : Type}[TopologicalSpace Q][CompactSpace Q][T2Space Q] {m : Q → ℝ → Y}
-   (e :∀ q, m q 0 = m q 1)
+lemma push_family {Q : Type} [TopologicalSpace Q] [CompactSpace Q] [T2Space Q] {m : Q → ℝ → Y}
+   (e : ∀ q, m q 0 = m q 1)
    (c : ContinuousOn (uncurry m) (univ ×ˢ J)) :
    Continuous fun p : Q×X => a.push (m p.1) p.2 := by
  let k := univ (α := Q) ×ˢ J
@@ -159,8 +159,7 @@ theorem periodicCurve_squareBoundary : PeriodicCurve (fun r => TorusCompression.
   := by
  refine ⟨TorusCompression.continuous_circleAt.comp_continuousOn a.cont, fun {s t} h u =>?_,
    fun x =>?_⟩
- ·
-   erw [circleAt_eq_fourierCharacter, circleAt_eq_fourierCharacter,
+ · erw [circleAt_eq_fourierCharacter, circleAt_eq_fourierCharacter,
      circleEquiv.symm.injective.eq_iff]
    exact a.periodicCurve_complexCircle.eq_iff h u
  obtain ⟨t, h, y⟩ := a.periodicCurve_complexCircle.surj (circleEquiv x)

@@ -29,13 +29,14 @@ def MatchesGerms {X Y Z : Type} [TopologicalSpace X]
    ∀x∈K,w∘j=ᶠ[𝓝 x] f
 namespace MatchesGerms
 variable {j : X → Y} {K : Set X} {f : X → Z} {w r : Y → Z}
-omit [TopologicalSpace Z][SmoothRetract Z] in
+omit [TopologicalSpace Z] [SmoothRetract Z] in
 lemma exists_matching_germs [Nonempty X] (s : DiffeoOn j K) (k : IsCompact K)
    (f : X → Z) :∃ w, MatchesGerms j K f w := by
  obtain ⟨q, p⟩ := s.embeddingOn.exists_leftInverseGerms k
  exact ⟨f ∘ q, fun _ i => (p _ i).leftInverseNear.mono fun _ e => congrArg _ e⟩
 
-omit [SmoothRetract X][TopologicalSpace Y][SmoothRetract Y][TopologicalSpace Z][SmoothRetract Z] in
+omit [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y]
+  [TopologicalSpace Z] [SmoothRetract Z] in
 lemma image_eq (h : MatchesGerms j K f w) : w '' (j '' K) = f '' K := by
  rw[←image_comp]
  exact EqOn.image_eq fun _ i => (h _ i).eq_of_nhds
@@ -50,7 +51,7 @@ lemma diffeoOn (h : MatchesGerms j K f w) (s : DiffeoOn j K) (u : DiffeoOn f K) 
 
 omit [TopologicalSpace Z] [SmoothRetract Z] in
 lemma of_eventuallyEq (h : MatchesGerms j K f w) (s : DiffeoOn j K)
-   (a:r =ᶠ[𝓝ˢ (j '' K)] w):MatchesGerms j K f r:=by
+   (a : r =ᶠ[𝓝ˢ (j '' K)] w):MatchesGerms j K f r:=by
  intro x i
  apply EventuallyEq.trans _ (h _ i)
  exact a.comp_tendsto ((s.localDiffeoAt _ i).smoothAt.continuousAt.tendsto.mono_right
@@ -58,9 +59,9 @@ lemma of_eventuallyEq (h : MatchesGerms j K f w) (s : DiffeoOn j K)
 
 end MatchesGerms
 
-omit [TopologicalSpace Z][SmoothRetract Z] in
+omit [TopologicalSpace Z] [SmoothRetract Z] in
 lemma _root_.ExoticFourSphere.DifferentialTopology.LocalDiffeoAt.eventuallyEq_of_comp_localDiffeoAt
-   {w r:Y→Z}{j:X→Y}{x:X}(a:LocalDiffeoAt j x)(h:w∘j =ᶠ[𝓝 x] r∘j):
+   {w r : Y → Z} {j : X → Y} {x : X} (a : LocalDiffeoAt j x) (h : w ∘ j =ᶠ[𝓝 x] r ∘ j) :
    w=ᶠ[𝓝 (j x)]r:=by
  filter_upwards[a.image_mem_nhds h]
  rintro _ ⟨x, e, rfl⟩; exact e
@@ -70,27 +71,24 @@ lemma diffeoOn_clusters {I : Type} {J : Set I} {A : Set X} {B : I → Set X}
    {w : X → Y}
    (k : DiffeoOn w A)
    (b : ∀ i ∈ J, DiffeoOn w (B i))
-   (h :∀ i ∈ J, MapsTo w (B i \ A) (M i))
+   (h : ∀ i ∈ J, MapsTo w (B i \ A) (M i))
    (p : J.PairwiseDisjoint M)
-   (d :∀ i ∈ J, Disjoint (w '' A) (M i)) :
+   (d : ∀ i ∈ J, Disjoint (w '' A) (M i)) :
    DiffeoOn w (A ∪⋃i ∈ J, B i) := by
  constructor
  · rintro x (a|s)
    · exact k.localDiffeoAt x a
    obtain ⟨i, u, m⟩ := mem_iUnion₂.mp s; exact (b _ u).localDiffeoAt _ m
  intro x u y v e
-
  have n {x} (u : x ∈ A ∪⋃i ∈ J, B i) (z : x ∉ A) :∃ i ∈ J, x ∈ B i :=
    let ⟨i, r, t⟩ := mem_iUnion₂.mp ((mem_union ..).mp u |>.resolve_left z)
    ⟨i, r, t⟩
-
  by_cases a : x ∈ A
  · by_cases c : y ∈ A
    · exact k.injOn a c e
    obtain ⟨i, j, t⟩ := n v c
    exact (disjoint_left.mp (d _ j) ⟨_, a, e⟩ (h i j ⟨t, c⟩)).elim
  obtain ⟨i, j, t⟩ := n u a
-
  by_cases c : y ∈ A
  · exact (disjoint_left.mp (d _ j) ⟨_, c, e.symm⟩ (h i j ⟨t, a⟩)).elim
  obtain ⟨l, r, g⟩ := n v c
@@ -175,7 +173,7 @@ lemma assemble_zeroSection :
  grind
 
 lemma inclusion_outletChart {D : HandleSites} {z : ScaledDisk} (g : T.CompatibleSites D z)
-   (i : q ∈ T.sites) (r : TorusFactor) {b : unitCircle → unitCircle} (m :∀ x, SmoothAt b x) :
+   (i : q ∈ T.sites) (r : TorusFactor) {b : unitCircle → unitCircle} (m : ∀ x, SmoothAt b x) :
    Prod.map (T.inclusion D z) id ∘ T.outletChart q r b =ᶠ[𝓝ˢ attachingCircle]
        D.outletChart (z.compose q) r b := by
  apply eventually_nhdsSet_iff_forall.mpr

@@ -64,7 +64,6 @@ lemma scaledDiskChart_fst_mem (x) : (scaledDiskChart r x).1 ∈ openBigon := pla
   := bigonToPlane_planeToBigon _
 lemma inverseDiskChart_scaledDiskChart (p : 0 < r) (x) : inverseDiskChart r
     (scaledDiskChart r x) = x := by
-
  refine Prod.ext ?_ rfl
  change r⁻¹ • bigonToPlane (scaledDiskChart r x).1 = _
  rw[bigonToPlane_scaledDiskChart, inv_smul_smul₀ p.ne']
@@ -80,11 +79,12 @@ lemma diffeoOn_scaledDiskChart (p : 0 < r) (K) : DiffeoOn (scaledDiskChart r) K 
    ((diffeoOn_planeToBigon univ).prodMap (DiffeoOn.id univ)) (fun _ _ => ⟨trivial, trivial⟩)
 lemma inverseGerms_scaledDiskChart (p : 0 < r) (x) : InverseGerms (scaledDiskChart r)
     (inverseDiskChart r) x := by
- exact ⟨⟨(diffeoOn_scaledDiskChart p univ).smoothAt _ trivial, by
-     have := scaledDiskChart_fst_mem (r := r) x
-     exact (show SmoothAt (Prod.map bigonToPlane id) _ by change SmoothAt (fun x
-       : complexTwoSpace => (bigonToPlane x.1, x.2)) _; fun_prop (disch :=
-       assumption)).thenComp (SmoothAt.lin _ _),
+ have smoothProduct : SmoothAt (Prod.map bigonToPlane id) (scaledDiskChart r x) := by
+   have := scaledDiskChart_fst_mem (r := r) x
+   change SmoothAt (fun z : complexTwoSpace => (bigonToPlane z.1, z.2)) (scaledDiskChart r x)
+   fun_prop (disch := assumption)
+ exact ⟨⟨(diffeoOn_scaledDiskChart p univ).smoothAt _ trivial,
+   smoothProduct.thenComp (SmoothAt.lin _ _),
    Eventually.of_forall <| inverseDiskChart_scaledDiskChart p⟩,
    Eventually.mono ((isOpen_openBigon.preimage continuous_fst).eventually_mem
      (x := scaledDiskChart r x) (scaledDiskChart_fst_mem _)) (fun _ =>
@@ -122,7 +122,6 @@ def openCollar (r : ℝ) := truncatedBigon r\inFirstPlane bigonBoundary
 
 lemma openCollar_eq (p : 0 < r) :
      openCollar r = scaledDiskChart r '' inFirstPlane {x|1 ≤‖x‖} := by
-
   apply Subset.antisymm
   · intro x h
     have w := scaledDiskChart_inverseDiskChart p (by_contra fun q =>

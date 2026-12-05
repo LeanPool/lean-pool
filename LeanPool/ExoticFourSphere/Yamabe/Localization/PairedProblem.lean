@@ -36,6 +36,7 @@ structure PairedProblem where
   p : Slope
   /-- The `φ` component of `PairedProblem`, with type `TorusAngles`. -/
   φ : TorusAngles
+  /-- The positive size parameter of the paired problem. -/
   ρ : ℝ
   pos : 0 < ρ
   compatible : s.Compatible
@@ -92,6 +93,7 @@ def exteriorSize (θ : TorusAngles) (x : P.ExteriorSpace) : ℝ :=
 /-- Cap size defined by `tubeSize P.tubeC P.cap P.φ (configuration y)`. -/
 def capSize (y : CapConfigurations) : ℝ := tubeSize P.tubeC P.cap P.φ (configuration y)
 
+/-- The tangential configuration trace induced on the seam by an exterior configuration. -/
 def exteriorTrace (x : P.ExteriorSpace) : TangentialTrace :=
     TangentialTrace.coeTrace.symm (configurationTrace P.tubeE P.e (gaugeOrder + 1) x)
 /-- The boundary trace of a cap configuration as a tangential trace. -/

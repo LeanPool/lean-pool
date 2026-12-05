@@ -37,9 +37,15 @@ def includeBoundary : OpenSolidTorus → planePair := Prod.map id circlePoint
 lemma includeBoundary_inj : Injective includeBoundary := injective_id.prodMap injective_circlePoint
 lemma includeBoundary_image : includeBoundary '' solid = solidTorus.s := by
  unfold includeBoundary; rw[solid, prodMap_image_prod, image_id, solidTorus, Tiny.prod_s, Pq_ball]
- simp_rw [show circlePoint '' univ = squareBoundary.s from Set.ext fun _ => ⟨by rintro ⟨x, _,
-   rfl⟩; exact circlePoint_mem_squareBoundary x,
-    fun a => by obtain ⟨y, rfl⟩ := rings_surj a; exact ⟨y, trivial, rfl⟩⟩]
+ have circleImage : circlePoint '' univ = squareBoundary.s := by
+   ext x
+   constructor
+   · rintro ⟨y, _, rfl⟩
+     exact circlePoint_mem_squareBoundary y
+   · intro hx
+     obtain ⟨y, rfl⟩ := rings_surj hx
+     exact ⟨y, trivial, rfl⟩
+ rw [circleImage]
 
 lemma includeBoundary_maps : MapsTo includeBoundary solid solidTorus.s :=
     mapsTo_iff_image_subset.mpr includeBoundary_image.le
@@ -57,23 +63,25 @@ lemma includeBoundary_inside : includeBoundary '' interior solid = solidTorus.s\
  exact b ⟨norm_sq.mpr ((mem_boundaryTorus x).mp (boundaryTorus_ring ▸ ⟨h, n⟩)),
    circlePoint_mem_squareBoundary _⟩
 
+/-- The selected one of the two child solid torus embeddings. -/
 abbrev childEmbedding : TorusFactor → planePair → planeTriple
   | .first => firstEmbedding
   | .second => secondEmbedding
 
+/-- The outer and inner attaching maps of the relative torus model. -/
 def modelAttachments : AttachingMaps TorusFactor planeTriple where
    boundarySet := Outside.s
    outerMap x y := outerEmbedding (circlePoint x, circlePoint y)
    innerMaps i x y := childEmbedding i (circlePoint x, circlePoint y)
 lemma maps_child_into_model (r) : MapsTo (childEmbedding r) solidTorus.s filledComplement.s :=
     mapsTo_iff_image_subset.mpr
-  (by cases r; exact firstTube_subset; exact secondTube_subset)
+  (by cases r <;> first | exact firstTube_subset | exact secondTube_subset)
 lemma injective_childEmbedding (r) : Injective
-    (childEmbedding r) := by cases r; exact injective_firstEmbedding; exact
-      injective_secondEmbedding
+    (childEmbedding r) := by
+  cases r <;> first | exact injective_firstEmbedding | exact injective_secondEmbedding
 lemma continuous_childEmbedding (r) : Continuous
-    (childEmbedding r) := by cases r; exact continuous_firstEmbedding; exact
-      continuous_secondEmbedding
+    (childEmbedding r) := by
+  cases r <;> first | exact continuous_firstEmbedding | exact continuous_secondEmbedding
 
 variable (h : RelativeIdentification)
 
@@ -99,10 +107,11 @@ lemma mem_interior_solid {K} (u : Disjoint K (outerEmbedding '' torusBoundary.s)
  exact disjoint_left.mp u a ⟨_, e, h.graph.unique_left (h.boundary_fixed _ e)
    (((relativeGraph_eq h).mp v).2)⟩
 
+/-- The two child embeddings transferred to the standard solid torus. -/
 def modelReplacement : TorusReplacement TorusFactor where
    e r := (relativeGraph h).extension ∘ childEmbedding r ∘ includeBoundary
    mapsTo_interior r x u := mem_interior_solid h (K := childEmbedding r '' solidTorus.s) (by
-     cases r; exact disjoint_outer_first.symm; exact disjoint_outer_second.symm)
+     cases r <;> first | exact disjoint_outer_first.symm | exact disjoint_outer_second.symm)
       ⟨_, includeBoundary_maps u, rfl⟩ ((relativeGraph h).graph_extension (maps_child_into_model
         r (includeBoundary_maps u)))
    cont r := (relativeGraph h).run_cont.comp ((continuous_childEmbedding r).comp
@@ -147,16 +156,21 @@ lemma matches_exterior : (relativeGraph h).Matches Outside.s (modelReplacement h
  have a : (⋃i, interiorImage ((modelReplacement h).e i)) = interiorImage ((modelReplacement h).e
    .first) ∪ interiorImage ((modelReplacement h).e .second) := by
      ext; rw[mem_iUnion]
-     exact ⟨by rintro ⟨r, x⟩; cases r; exact Or.inl x; exact Or.inr x,
-           fun d => d.elim (fun b => ⟨_, b⟩) (fun b => ⟨_, b⟩)⟩
+     refine ⟨?_, fun d => d.elim (fun b => ⟨_, b⟩) (fun b => ⟨_, b⟩)⟩
+     rintro ⟨r, hx⟩
+     cases r
+     · exact Or.inl hx
+     · exact Or.inr hx
  rw [a, sdiff_eq, sdiff_eq]
  exact (relativeGraph h).matchesInter (relativeGraph h).matches_all
   ((relativeGraph h).matchesComplement ((relativeGraph h).matchesUnion (matches_child_interior h
     .first) (matches_child_interior h .second)))
 
 lemma exact_modelAttachments : ExactReplacement modelAttachments (modelReplacement h) := by
- refine ⟨(relativeGraph h).symm.restrict sdiff_subset (by change Outside.s ⊆ _; rw[outside_eq];
-   exact sdiff_subset)
+ have outsideSubset : Outside.s ⊆ filledComplement.s := by
+   rw [outside_eq]
+   exact sdiff_subset
+ refine ⟨(relativeGraph h).symm.restrict sdiff_subset outsideSubset
    ((relativeGraph h).matchesSymm (matches_exterior h)) (modelReplacement
      h).drilledTorus_compact.isClosed, ?_,?_⟩
  · intro x y
@@ -168,7 +182,6 @@ lemma exact_modelAttachments : ExactReplacement modelAttachments (modelReplaceme
 
 lemma replacement_compatible : (modelReplacement h).HasEdgeAngles := by
  intro i; cases i
-
  · left; intro x b
    have t := h.preserves_angle (((relativeGraph_eq h).mp (e_send h .first b)).2)
    exact ⟨t.1, fun a => congr_arg Prod.snd (t.2 a)⟩
@@ -194,7 +207,6 @@ lemma exists_child_extension (r) (p : MeridianEmbedding (childEmbedding r)) : No
    refine mem_interior_solid h p.avoids ?_ ((relativeGraph h).graph_extension (rw a))
    exact ⟨_, barrel_eq ▸ a, rfl⟩
  · intro s y u; rw[comp_apply, p.mark _ s (abs_le.mp u) (circlePoint_mem_squareBoundary _)]; rfl
-
  intro x w b u a
  have t : p.map x = childEmbedding r (includeBoundary w) := (relativeGraph h).run_inj (rw b)
    (maps_child_into_model r (includeBoundary_maps u)) a
@@ -210,7 +222,8 @@ theorem exists_model_replacement :
  refine ⟨modelReplacement h, exact_modelAttachments h, replacement_compatible h,?_⟩
  intro i
  obtain ⟨p⟩ : Nonempty (MeridianEmbedding (childEmbedding i))
-   := by cases i; exact exists_meridian_firstEmbedding; exact exists_meridian_secondEmbedding
+   := by
+    cases i <;> first | exact exists_meridian_firstEmbedding | exact exists_meridian_secondEmbedding
  exact (exists_child_extension h i p).some.exists_coreParametrization ((modelReplacement h).cont
    _) ((modelReplacement h).inj _) ((modelReplacement h).mapsTo_interior _)
 

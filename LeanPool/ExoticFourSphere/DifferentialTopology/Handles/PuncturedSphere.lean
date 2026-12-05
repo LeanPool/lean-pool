@@ -53,7 +53,6 @@ lemma sphere_torus_eq_iff (l : SlitCompactification) (i : w ∈ C.sphereChartSou
    obtain ⟨z, u, rfl, rfl⟩ := C.exists_seam_parametrization j i q.1 n
    rw[l.center _ (inversion_mem_openSeamAnnulus u), inversion_inversion]
  rintro rfl
-
  have t : l.chart h ∈ openSeamAnnulus :=
   ⟨(C.mem_planeChartSource_iff j (l.mapsTo _ q).1.le).mp (C.sphereChartSource_stereographic.mp
     i), (l.mapsTo _ q).1⟩
@@ -113,7 +112,6 @@ lemma slits_range : C.slits =⋃p ∈ C.sites, range
 
 lemma torusInclusion_slits (i : p ∈ C.sites) (h : u ∈ torusChartSource) :
     C.torusInclusion p u ∈ C.slits ↔ u ∈ torusSlit := by
-
  refine ⟨fun e =>?_, fun d => mem_iUnion₂.mpr ⟨_, i, _, d, rfl⟩⟩
  obtain ⟨q, g, b, w, e⟩ := mem_iUnion₂.mp e
  exact (C.torusInclusion_eq g i (torusSlit_puncturedTorus w) h e).2 ▸ w
@@ -148,7 +146,6 @@ lemma diffeoOn : DiffeoOn (l.gluedMap C) C.slitsᶜ := by
      apply LocalDiffeoAt.of_comp_localDiffeoAt _ (C.diffeoOn_sphereInclusion.localDiffeoAt _ m)
      exact (LocalDiffeoAt.id _).congrNear ((C.open_sphereChartSource.eventually_mem m).mono fun
        _ p => l.from_sphereInclusion p)
-
    | @whisk p _ g k =>
      apply LocalDiffeoAt.of_comp_localDiffeoAt _ ((C.diffeoOn_torusInclusion g).localDiffeoAt _ k.1)
      exact ((l.embedding.localDiffeoAt _ k).join ((p.diffeo.localDiffeoAt _).join
@@ -159,8 +156,10 @@ lemma diffeoOn : DiffeoOn (l.gluedMap C) C.slitsᶜ := by
  obtain ⟨_, b⟩ := C.exists_image_off_slits l u
  exact (a.eq_iff_of_gluingRelation b).mpr (a.gluedMap_eq.symm.trans (h.trans b.gluedMap_eq))
 
+/-- The sphere chart of the positive side of the slit, placed in the specified disk. -/
 def positiveChart (l : SlitCompactification) (p : ScaledDisk) : ℂ → modelSphere :=
     splitSphere.stereographic ∘ p.parametrize ∘ l.positiveSide
+/-- The sphere chart of the negative side of the slit, placed in the specified disk. -/
 def negativeChart (l : SlitCompactification) (p : ScaledDisk) : ℂ → modelSphere :=
     splitSphere.stereographic ∘ p.parametrize ∘ l.negativeSide
 
@@ -186,7 +185,7 @@ lemma gluedMap_mem_unit_chart {z : C.ambientSurface} (u : z ∉ C.slits) (m : z 
  exact ⟨_, mem_ball_zero_iff.mpr (C.norm_lt_one_on_doubleDisk g (q.parametrize_mem_doubleDisk
    (l.mapsTo _ r).1.le)), (l.from_torusInclusion g r).symm⟩
 
-lemma gluedMap_avoids_site_point {y : ℂ} (m :‖y‖<1/2) (n :∀ x ∈ slitDomain, l.chart x ≠ y)
+lemma gluedMap_avoids_site_point {y : ℂ} (m : ‖y‖ < 1 / 2) (n : ∀ x ∈ slitDomain, l.chart x ≠ y)
     {p : ScaledDisk} (i : p ∈ C.sites) {z : C.ambientSurface} (u : z ∉ C.slits)
       : l.gluedMap C z ≠ splitSphere.stereographic (p.parametrize y) := by
  have v :‖y‖ ≤ 2 := m.le.trans (by norm_num)
@@ -216,15 +215,20 @@ lemma cylinderParam_localDiffeoAt (s) : LocalDiffeoAt cylinderParam s :=
     LocalDiffeoAt.prodMap (f := id) (l := circleParam) (LocalDiffeoAt.id _)
       (localDiffeoAt_circleParam _)
 
-lemma cylinderParam_mem_chart: ∀ᶠt in 𝓝 (0:ℝ),∀u:unitCircle,
+lemma cylinderParam_mem_chart : ∀ᶠ t in 𝓝 (0:ℝ),∀ u : unitCircle,
      cylinderParam (u, t) ∈ torusChartSource ∧ (t ≠ 0 → cylinderParam (u, t) ∈ slitDomain) := by
- filter_upwards [isCompact_univ.eventually_uniform_on_compact (q := fun t u => cylinderParam (u,
-   t) ∈ torusChartSource)
-    (fun u _=> show ∀ᶠz:ℝ×unitCircle in 𝓝 (0,u), cylinderParam z.swap∈torusChartSource from
-      continuous_swap.continuousAt.eventually (p := fun z => cylinderParam z ∈ torusChartSource)
-        ((cylinderParam_localDiffeoAt (u, 0)).smoothAt.continuousAt.eventually
-       (open_torusChartSource.eventually_mem (by rw[cylinderParam_coordinateCircle]; exact
-         torusSlit_puncturedTorus rfl)))),
+ have atCircle (u : unitCircle) : cylinderParam (u, 0) ∈ torusChartSource := by
+   rw [cylinderParam_coordinateCircle]
+   exact torusSlit_puncturedTorus rfl
+ have nearCircle (u : unitCircle) :
+     ∀ᶠ z : ℝ × unitCircle in 𝓝 (0, u), cylinderParam z.swap ∈ torusChartSource := by
+   have mapped : ∀ᶠ z : unitCircle × ℝ in 𝓝 (u, 0), cylinderParam z ∈ torusChartSource :=
+     (cylinderParam_localDiffeoAt (u, 0)).smoothAt.continuousAt.eventually
+       (open_torusChartSource.eventually_mem (atCircle u))
+   exact (continuous_swap.continuousAt (x := ((0 : ℝ), u))).eventually
+     (p := fun z => cylinderParam z ∈ torusChartSource) mapped
+ filter_upwards [isCompact_univ.eventually_uniform_on_compact
+     (q := fun t u => cylinderParam (u, t) ∈ torusChartSource) (fun u _ => nearCircle u),
     (show ContinuousAt abs (0 : ℝ) from by fun_prop).eventually (gt_mem_nhds (by simp : |(0
       : ℝ)|<1))] with t a b u
  refine ⟨a _ trivial, fun n => ⟨a _ trivial,?_⟩⟩
@@ -241,23 +245,28 @@ def cylinderMap : openCylinder → C.ambientSurface := C.torusInclusion p ∘ cy
 @[simp] lemma cylinderMap_zero (u) : C.cylinderMap p (u, 0) = C.generatingCircle p .first u
   := by simp [cylinderMap, generatingCircle]
 lemma localDiffeoAt_cylinderMap (i : p ∈ C.sites) (u) : LocalDiffeoAt (C.cylinderMap p)
-    (u, 0) := (cylinderParam_localDiffeoAt _).join
-  ((C.diffeoOn_torusInclusion i).localDiffeoAt _ (by rw [cylinderParam_coordinateCircle]; exact
-    torusSlit_puncturedTorus rfl))
+    (u, 0) := by
+  have atCircle : cylinderParam (u, 0) ∈ torusChartSource := by
+    rw [cylinderParam_coordinateCircle]
+    exact torusSlit_puncturedTorus rfl
+  exact (cylinderParam_localDiffeoAt _).join
+    ((C.diffeoOn_torusInclusion i).localDiffeoAt _ atCircle)
 end HandleSites
 
 lemma SlitCompactification.gluedMap_cylinder_formula
-    (l:SlitCompactification)(C:HandleSites){p:ScaledDisk}(i:p∈C.sites): ∀ᶠt in 𝓝
-      (0:ℝ),∀u:unitCircle,
+    (l : SlitCompactification) (C : HandleSites) {p : ScaledDisk} (i : p ∈ C.sites) :
+    ∀ᶠ t in 𝓝 (0 : ℝ), ∀ u : unitCircle,
     (t ≠ 0 → C.cylinderMap p (u, t) ∉ C.slits)
      ∧ (0 < t → l.gluedMap C (C.cylinderMap p (u, t)) = l.positiveChart p (t • u.val))
      ∧ (t < 0 → l.gluedMap C (C.cylinderMap p (u, t)) = l.negativeChart p (-t • u.val)) := by
  filter_upwards [cylinderParam_mem_chart, l.positive_eq, l.negative_eq] with t w a b u
- exact ⟨fun n h => (w u|>.2 n).2 ((C.torusInclusion_slits i (w u).1).mp h),
-   fun h => by rw[HandleSites.cylinderMap, comp_apply, l.from_torusInclusion i ((w u).2 h.ne'),
-     a u h]; rfl,
-   fun h => by rw[HandleSites.cylinderMap, comp_apply, l.from_torusInclusion i ((w u).2 h.ne),
-     b u h]; rfl⟩
+ refine ⟨fun n h => (w u |>.2 n).2 ((C.torusInclusion_slits i (w u).1).mp h), ?_, ?_⟩
+ · intro ht
+   rw [HandleSites.cylinderMap, comp_apply, l.from_torusInclusion i ((w u).2 ht.ne'), a u ht]
+   rfl
+ · intro ht
+   rw [HandleSites.cylinderMap, comp_apply, l.from_torusInclusion i ((w u).2 ht.ne), b u ht]
+   rfl
 
 end DifferentialTopology.Handles
 

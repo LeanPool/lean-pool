@@ -32,6 +32,7 @@ open Yamabe Monopole Manifolds
 open Complex (I)
 open scoped Real RealInnerProductSpace
 
+/-- Extract the complex coordinate of the specified axial, transverse, or spin mode. -/
 public def coord : ModeTest → TangentialFiber →L[ℝ] ℂ
 | .axial a => GaugeAlgebra.root a ∘L TangentialFiber.connectionComponent 0
 | .transverse a => (ComplexAdjoint.root a).restrictScalars ℝ ∘L

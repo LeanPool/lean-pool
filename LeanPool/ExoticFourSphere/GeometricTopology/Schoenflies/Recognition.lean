@@ -54,6 +54,7 @@ def puncturedMap : (puncture e) → (puncture t) := fun x => ⟨c.f x.val,
 def punctureHomeomorph : (puncture e) ≃ₜ (c.f ⁻¹' puncture t) :=
     Homeomorph.setCongr (c.preimage_puncture n e v).symm
 -- puncture a nonsingular value in proper quotient to get cell
+/-- The proper quotient comparison restricted to the two punctured spaces. -/
 def restrictPuncture : ProperQuotient (puncture e) (puncture t)
     {⟨b, first_mem_puncture n⟩, ⟨a, second_mem_puncture n⟩} where
  f := c.puncturedMap n e v

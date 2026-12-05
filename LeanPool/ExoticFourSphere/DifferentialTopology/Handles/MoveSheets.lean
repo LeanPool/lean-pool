@@ -65,6 +65,7 @@ lemma DiskFingerCharts.eventually_outside_movingRegions (h : DiskFingerCharts o)
  exact lt_asymm (show q.1 < 1/2 from s) ((h.mem_movingRegions_iff _ _ v).mp k)
 
 variable {P : Set complexTwoSpace} {T : Set (timeParameter → complexTwoSpace)}
+/-- The family of finger moves satisfying the exterior and incidence conditions. -/
 abbrev ExteriorFingerMoves (d : I → ambientSelfMap) (A : Set I) (V P : Set complexTwoSpace)
     (T : Set (timeParameter → complexTwoSpace))
     (o : J → FingerChart complexTwoSpace) (p : J → FingerMove complexTwoSpace) :=
@@ -77,7 +78,6 @@ lemma ExteriorFingerMoves.diskFingerCharts (h : ExteriorFingerMoves d A V P T o 
 lemma ExteriorFingerMoves.movingPanel_description (h : ExteriorFingerMoves d A V P T o p) (j : J) :
   StandardSheets (diskImages d A \ movingRegions o) (diskImages d A ∩ movingRegions o) (o j)
     movingPanel := by
-
  have a (q : fingerCoordinates) (i : q ∈ (o j).domain) :
    ((o j).chart q ∈ diskImages d A \ movingRegions o ↔ q ∈ fixedPanel) ∧
    ((o j).chart q ∈ diskImages d A ∩ movingRegions o ↔ q ∈ movingPanel) := by
@@ -98,9 +98,10 @@ lemma ExteriorFingerMoves.mem_regularExterior (h : ExteriorFingerMoves d A V P T
  have f := (h.admissible j).incidence _ i
  exact Or.elim (f.panel_iff.mp (fun z => z.2 r)) f.fixedSheet f.movingSheet
 
-variable {C D:Set complexTwoSpace}{e:complexTwoSpace ≃ₜ complexTwoSpace}
-def moveWithin (C:Set
-  complexTwoSpace)(e:complexTwoSpace≃ₜcomplexTwoSpace):complexTwoSpace→complexTwoSpace:= by
+variable {C D : Set complexTwoSpace} {e : complexTwoSpace ≃ₜ complexTwoSpace}
+/-- Use the given homeomorphism within the set and the identity on its complement. -/
+def moveWithin (C : Set complexTwoSpace) (e : complexTwoSpace ≃ₜ complexTwoSpace) :
+    complexTwoSpace → complexTwoSpace := by
  classical exact fun x => if x ∈ C then e x else x
 
 lemma moveWithin_of_mem {x} (t : x ∈ C) : moveWithin C e x = e x := ite_eq_left t
@@ -119,8 +120,8 @@ lemma image_moveWithin :
  exact ⟨x, k, moveWithin_of_mem l⟩
 
 /-- The move within family given by `fun i=>moveWithin C e ∘ d i`. -/
-def moveWithinFamily (d:I→ambientSelfMap)(C:Set
-  complexTwoSpace)(e:complexTwoSpace≃ₜcomplexTwoSpace):I→ambientSelfMap:=
+def moveWithinFamily (d : I → ambientSelfMap) (C : Set complexTwoSpace)
+    (e : complexTwoSpace ≃ₜ complexTwoSpace) : I → ambientSelfMap :=
   fun i=>moveWithin C e ∘ d i
 lemma diskImages_moveWithinFamily :
  diskImages (moveWithinFamily d C e) A = (diskImages d A\C) ∪ e '' (diskImages d A ∩ C) :=
@@ -145,9 +146,9 @@ lemma moveWithinFamily_relativeDiskPerturbation (b : GenericDiskFamily d A V)
  rwa[moveWithin_of_not_mem h]
 
 /-- Abbreviation for `moveWithinFamily d (movingRegions o) e`. -/
-abbrev pushSheets (d:I→ambientSelfMap)(o:J→FingerChart
-  complexTwoSpace)(e:complexTwoSpace≃ₜcomplexTwoSpace):I→ambientSelfMap:=moveWithinFamily d
-  (movingRegions o) e
+abbrev pushSheets (d : I → ambientSelfMap) (o : J → FingerChart complexTwoSpace)
+    (e : complexTwoSpace ≃ₜ complexTwoSpace) : I → ambientSelfMap :=
+  moveWithinFamily d (movingRegions o) e
 
 /--
 The perturbed disks with `fingerMoves`, `genericDisks`, `boundaryOutside`, `ambientIsotopy`,
@@ -155,13 +156,13 @@ The perturbed disks with `fingerMoves`, `genericDisks`, `boundaryOutside`, `ambi
 -/
 structure PerturbedDisks (d : I → ambientSelfMap) (A : Set I) (V P : Set complexTwoSpace)
     (T : Set (timeParameter → complexTwoSpace))
-  (o:J→FingerChart complexTwoSpace)(p:J→FingerMove
-    complexTwoSpace)(e:complexTwoSpace≃ₜcomplexTwoSpace):Prop where
+  (o : J → FingerChart complexTwoSpace) (p : J → FingerMove complexTwoSpace)
+  (e : complexTwoSpace ≃ₜ complexTwoSpace) : Prop where
    fingerMoves : ExteriorFingerMoves d A V P T o p
    genericDisks : GenericDiskFamily d A V
    boundaryOutside : BoundaryOutside d A V
    ambientIsotopy : IsAmbientIsotopyEnd e (fingerNeighborhoods o)
-   panelIncidences :∀ j, StandardSheets (diskImages d A \ movingRegions o) (e '' (diskImages d A
+   panelIncidences : ∀ j, StandardSheets (diskImages d A \ movingRegions o) (e '' (diskImages d A
      ∩ movingRegions o)) (o j) (displacedPanel (p j).height)
 
 lemma PerturbedDisks.pushSheets_relative (s : PerturbedDisks d A V P T o p e) :
@@ -172,7 +173,7 @@ lemma PerturbedDisks.pushSheets_boundaryOutside (s : PerturbedDisks d A V P T o 
  fun _ i y => s.boundaryOutside _ i (((s.pushSheets_relative.mono le_rfl
    (s.fingerMoves.neighborhoods_subset.trans sdiff_subset)).mem_iff i).mp y)
 
-variable {u w : I× ℂ}
+variable {u w : I × ℂ}
 
 lemma PerturbedDisks.mem_movingRegions_unchanged (s : PerturbedDisks d A V P T o p e)
     (i : u ∈ diskParameters A) (m : evaluateDiskFamily (pushSheets d o e) u ∈
@@ -224,7 +225,6 @@ lemma PerturbedDisks.pushed_point_mem_fixedPanel (s : PerturbedDisks d A V P T o
       j) (displacedPanel (p j).height)) ∧
     (evaluateDiskFamily d u ∉ movingRegions o → diskMap (pushSheets d o e u.1) z ∈ sheetImage (o
       j) fixedPanel) := by
-
  have b : evaluateDiskFamily (pushSheets d o e) u ∈ fingerNeighborhoods o := mem_iUnion.mpr ⟨j, h⟩
  filter_upwards [closedUnitDisk_nhds (s.pushSheets_boundaryOutside _ i
    (s.fingerMoves.neighborhoods_subset b).1),

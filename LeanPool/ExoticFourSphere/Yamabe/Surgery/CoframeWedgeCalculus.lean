@@ -280,6 +280,7 @@ def Atom.i (a : Atom) := lit a.d
 /-- The value of `lit p.d`. -/
 def NormalForm.i (p : NormalForm) := lit p.d
 
+/-- The zero normal form of the requested exterior degree. -/
 def Context.z (c : Context) (d : Nat) : NormalForm :=
   .zero (c.app ``z #[lit d]) d
 
@@ -393,6 +394,7 @@ structure State where
 /-- Abbreviation for `StateRefT State MetaM`. -/
 abbrev M := StateRefT State MetaM
 
+/-- Normalization of an atomic term in the coframe wedge tactic. -/
 def atomic (c : Context) (d : Nat) (e : Expr) : M Res := do
   if d == 0 then
     return (c.s (c.app ``coef #[e]), c.app ``atSc #[e])

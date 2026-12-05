@@ -18,6 +18,7 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
+/-- The stage of the tower construction, recording which attachments are capped. -/
 inductive StageType
 /-- A stage with untwisted outgoing circles. -/
 | uncapped
@@ -28,6 +29,7 @@ deriving DecidableEq
 /-- Is free factor defined by `m =.uncapped ∨ r =.second`. -/
 def IsFreeFactor (m : StageType) (r : TorusFactor) : Prop := m =.uncapped ∨ r =.second
 
+/-- A framed surface with its stage-dependent outlet framings and caps. -/
 structure TowerStage (m : StageType) where
   /-- Surface of `TowerStage`, of type `FramedSurface`. -/
   surface : FramedSurface
@@ -72,9 +74,9 @@ lemma inessential_attachingRegion :¬ IsFreeFactor .partiallyCapped .first := by
 namespace EmbeddedCaps
 
 lemma exists_framed_outlets (b : EmbeddedCaps f U g d)
-    {y : C.ambientSurface× ℂ → complexTwoSpace}
+    {y : C.ambientSurface × ℂ → complexTwoSpace}
     (s : C.FramedParametrization w y {i |IsFreeFactor m i.2})
-    (l :∀ p ∈ C.sites, HasFramedRim C p w (d p))
+    (l : ∀ p ∈ C.sites, HasFramedRim C p w (d p))
     (p : ScaledDisk) (r : TorusFactor) :
     ∃ a : unitCircle → unitCircle, (∀ x, SmoothAt a x) ∧ (IsFreeFactor m r → a = 1) ∧
        ∃ t : FramedSurface, p ∈ C.sites → HasNullFrameLoop (y ∘ C.outletChart p r a) ∧
@@ -85,7 +87,6 @@ lemma exists_framed_outlets (b : EmbeddedCaps f U g d)
    · exact ⟨1, fun _ => SmoothAt.const .., fun _ => rfl, Classical.ofNonempty, fun _ =>
       ⟨s.twists (⟨p, e⟩, r) h, fun n => (n h).elim⟩⟩
    obtain ⟨j, rfl⟩ := stage_and_factor_of_not_isFreeFactor h
-
    obtain ⟨a, k, u, t, h1, r⟩ := exists_framed_disk (b.capEmbeddings _ e) ((l p e).congrNear e
      (s.fixedElsewhere (⟨p, e⟩,.first) h))
    have g : y ∘ C.outletChart p .first 1 ∘ rotateNormal a = y ∘ C.outletChart p .first a
@@ -94,8 +95,8 @@ lemma exists_framed_outlets (b : EmbeddedCaps f U g d)
  exact ⟨1, fun _ => SmoothAt.const .., fun _ => rfl, Classical.ofNonempty, fun x => (e x).elim⟩
 
 lemma exists_towerStage (b : EmbeddedCaps f U g d) (m : StageType)
-    {j : modelSphere× ℂ → complexTwoSpace}
-    (h :∀ x ∈ complementaryDisk, ThickeningAt j f x)
+    {j : modelSphere × ℂ → complexTwoSpace}
+    (h : ∀ x ∈ complementaryDisk, ThickeningAt j f x)
     (k : HasNullFrameLoop (j ∘ Prod.map splitSphere.stereographic id)) :
    ∃ z : TowerStage m, SameBoundaryGerm z.surface.attachingBoundary.chart (j ∘ Prod.map
      splitSphere.stereographic id) ∧ z.interiorSupport ⊆ U := by
@@ -107,7 +108,6 @@ lemma exists_towerStage (b : EmbeddedCaps f U g d) (m : StageType)
  choose yarn sky one ca art using b.exists_framed_outlets s o
  let t : FramedSurface := ⟨C, y, s.chart, k.congrNear (q.trans s.boundary), yarn, fun p _ => sky p,
     fun p i r => (art p r i).1⟩
-
  have base (x) (u : x ∈ t.sites.surface) : t.parametrization x = g x :=
    (s.agreesOn (show (x, 0) ∈ C.zeroSection from ⟨u, rfl⟩)).symm.trans (l x).apply_zero
  have pp (e : m =.partiallyCapped) {p} (u : p ∈ C.sites) := (art p TorusFactor.first u).2 (e ▸
@@ -126,7 +126,6 @@ lemma exists_towerStage (b : EmbeddedCaps f U g d) (m : StageType)
    rintro z ⟨x, a, rfl⟩ u
    obtain ⟨d1, d2, c⟩ := kk e i u
    obtain ⟨v, rfl, rfl⟩ := b.intersections _ i _ _ d2 ((base x a).symm.trans c.symm)
-
    apply u.2
    rw [SameBoundaryGerm.framedCircle_image_eq (fxi e ⟨_, i⟩),
      FramedCircle.image_eq_range_circle, t.circle_outgoingBoundary]
@@ -144,8 +143,8 @@ end EmbeddedCaps
 theorem ImmersionWithDoublePoints.stage (a : ImmersionWithDoublePoints f)
     (b : MapsTo f openHemisphere U) (o : IsOpen U)
     (m : StageType)
-    {j : modelSphere× ℂ → complexTwoSpace}
-    (h :∀ x ∈ complementaryDisk, ThickeningAt j f x)
+    {j : modelSphere × ℂ → complexTwoSpace}
+    (h : ∀ x ∈ complementaryDisk, ThickeningAt j f x)
     (k : HasNullFrameLoop (j ∘ Prod.map splitSphere.stereographic id)) :
    ∃ z : TowerStage m, SameBoundaryGerm z.surface.attachingBoundary.chart (j ∘ Prod.map
      splitSphere.stereographic id) ∧ z.interiorSupport ⊆ U := by

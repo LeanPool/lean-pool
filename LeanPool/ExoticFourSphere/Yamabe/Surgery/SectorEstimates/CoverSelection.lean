@@ -38,6 +38,7 @@ private structure SectorRectangle (C S R D : ℝ) (g : Riemannian BlockPoint) wh
 @[expose] public def boxImage (q : BlockPoint → X) (i : Index) (w y : ℝ) :=
   (q ∘ plot i) '' box w y
 
+/-- Measurability, volume control, and the local Sobolev bound for a chart box image. -/
 @[expose] public def BoxImageBounds (K : ℝ) (g : Riemannian X) (q : BlockPoint → X)
     (i : Index) (w y : ℝ) : Prop :=
   MeasurableSet (boxImage q i w y) ∧

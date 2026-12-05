@@ -28,6 +28,7 @@ variable {n : ℕ} (i : Fin (n + 2))
 /-- Horn defined by `faceUnion {i}ᶜ`. -/
 def horn := faceUnion {i}ᶜ
 -- min other, nonempty
+/-- The minimum barycentric coordinate among the vertices other than the selected one. -/
 def minOtherCoordinate (x : DomainSimplex (n + 1)) :=
     Finset.univ.inf' Finset.univ_nonempty (fun j : Fin (n + 1) => x (i.succAbove j))
 lemma minOther_le (x : DomainSimplex (n + 1)) (j) : minOtherCoordinate i x ≤ x (i.succAbove j) :=

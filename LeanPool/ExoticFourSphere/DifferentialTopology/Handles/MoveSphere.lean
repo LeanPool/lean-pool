@@ -194,7 +194,7 @@ structure AmbientSlide (l : UniformAttachingMaps I 2 3 Y) (i : I) (p : FramedTwo
  motionRule:∀ᶠz in 𝓝 outerPole, H z = l i (circlePole,z - outerPole)
 
 end
-lemma exists_ambientSlide [CompactSpace Y]
+lemma exists_ambientSlide
  (a : AdmissibleAttachingMaps p) (h : AdmissibleAttachingMaps l) (i : I) (j : J)
  (d : Disjoint (coreImages p) (coreImages l)) (w : SphereExtensionProperty Y 1) (s
    : HasDimension Y 4) :

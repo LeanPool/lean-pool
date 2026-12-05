@@ -31,11 +31,13 @@ namespace InitialBand
 def innerSet := Rect.closed 1 innerRadius
 /-- Exterior set defined by `(Rect.openBoxes 3 outerRadius)ᶜ`. -/
 def exteriorSet := (Rect.openBoxes 3 outerRadius)ᶜ
+/-- The annular strip in the initial band, with the specified disk radius in the second factor. -/
 def strip (a b c : ℝ) := point '' ((closedBall (0 : Plane) b \ ball 0 a) ×ˢ closedBall (0
   : Plane) c)
 /-- Outer annulus defined by `strip 1 3 outerRadius`. -/
 def outerAnnulus := strip 1 3 outerRadius
 
+/-- The standard attachment of square-boundary and disk coordinates in compactified space. -/
 abbrev standardAttachment (v : SquareBoundary × Disk) : CompactifiedSpace :=
     point (circlePoint v.1, v.2.val)
 
@@ -81,10 +83,12 @@ lemma disjoint_inner_exterior : Disjoint innerSet exteriorSet := by
     (by norm_num))
     (closedBall_subset_ball (by norm_num [innerRadius, outerRadius])))
 
+/-- The interval between the logarithms of the inner and outer radii. -/
 def initialInterval : HeightInterval :=
     ⟨Real.log innerRadius, Real.log outerRadius, (Real.log_lt_log_iff (by norm_num
       [innerRadius]) (by norm_num [outerRadius])).mpr
   (by norm_num [innerRadius, outerRadius])⟩
+/-- The exponential radius profile on the initial height interval. -/
 def initialProfile : RadiusProfile initialInterval where
  r := Real.exp
  continuousOn := Real.continuous_exp.continuousOn
@@ -136,6 +140,7 @@ structure InitialAttachment (H : AttachingRegion) : Prop where
 
 namespace InitialAttachment
 variable {H : AttachingRegion} (h : InitialAttachment H)
+/-- The initial subdivision cell using the identity torus chart. -/
 def initialCell : SubdivisionCell := {
  chart := TorusChart.id
  I := initialInterval

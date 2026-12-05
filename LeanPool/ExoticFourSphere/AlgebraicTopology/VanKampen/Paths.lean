@@ -45,6 +45,7 @@ abbrev toLoop (p : Arrow x x) : Loops X x := op (FundamentalGroup.fromPath p)
 /-- Abbreviation for `FundamentalGroup.toPath (unop p)`. -/
 abbrev toPathClass (p : Loops X x) : Arrow x x := FundamentalGroup.toPath (unop p)
 
+/-- Compose the two successive arrows in the fundamental groupoid. -/
 scoped infixr:64 " ▷ " => Path.Homotopic.Quotient.trans
 
 /-- Cancellation through the middle of a string. -/

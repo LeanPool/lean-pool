@@ -45,13 +45,14 @@ inductive IteratedCut : (n : ℕ) → {ι : Type} → [Finite ι] → {s : Torus
 namespace IteratedCut
 variable {ι : Type} [Finite ι] {p : TorusParametrization} {a : Cut p ι}
    {M : Type*} [MetricSpace M]
-lemma apply_step (a : Cut p ι) {κ : ι → Type} [∀ i, Finite (κ i)] (b : ChildCuts (κ := κ) a)
+lemma apply_step (a : Cut p ι) {κ : ι → Type} (b : ChildCuts (κ := κ) a)
     (w : CompatibleCuts a b)
     (f : OpenSolidTorus → M) (u : ContinuousOn f solid) (C : DisjointTori ι) (c
       : a.Realizable C) {ε δ : ℝ} {n : ℕ}
-    (H : ∀ i, OscillationBound (f ∘ (C.charts i).e) ε n) (v : ε<δ)
-    (r : ∀ i,∀ f : OpenSolidTorus → M,∀ ε δ, OscillationBound f ε n → ContinuousOn f solid → ε<δ
-      → ∃ D, (b i).Realizable D ∧ HasPlugs D ∧ ∀ i, HasSmallImage δ f (D.charts i).solidImage) :
+    (H : ∀ i, OscillationBound (f ∘ (C.charts i).e) ε n) (v : ε < δ)
+    (r : ∀ i, ∀ f : OpenSolidTorus → M, ∀ ε δ,
+      OscillationBound f ε n → ContinuousOn f solid → ε < δ →
+        ∃ D, (b i).Realizable D ∧ HasPlugs D ∧ ∀ i, HasSmallImage δ f (D.charts i).solidImage) :
     ∃ D, (w.composeCuts a b).Realizable D ∧ HasPlugs D ∧ ∀ i, HasSmallImage δ f (D.charts
       i).solidImage := by
  choose D p q K using fun i => r i (f ∘ (C.charts i).e) ε δ (H i) (u.comp (C.charts
@@ -63,7 +64,7 @@ lemma apply_step (a : Cut p ι) {κ : ι → Type} [∀ i, Finite (κ i)] (b : C
    k; exact K i j x t z w
 
 lemma exists_small_child_tori {n : ℕ} (t : IteratedCut n a) (f : OpenSolidTorus → M) (ε δ)
-    (p' : OscillationBound f ε n) (c : ContinuousOn f solid) (w : ε<δ) :
+    (p' : OscillationBound f ε n) (c : ContinuousOn f solid) (w : ε < δ) :
     ∃ D, a.Realizable D ∧ HasPlugs D ∧ ∀ i, HasSmallImage δ f (D.charts i).solidImage := by
  -- finite instance issue induction
  induction t generalizing f ε δ with
@@ -78,7 +79,7 @@ lemma exists_small_child_tori {n : ℕ} (t : IteratedCut n a) (f : OpenSolidToru
 end IteratedCut
 
 lemma eventually_oscillationBound {M} [MetricSpace M] {h : OpenSolidTorus → M}
-    (c : Continuous h) {δ : ℝ} (d : 0<δ) :
+    (c : Continuous h) {δ : ℝ} (d : 0 < δ) :
     ∀ᶠ n : ℕ in atTop, OscillationBound h δ n := by
  obtain ⟨ε, s, p⟩ := Metric.uniformContinuousOn_iff.mp
    (isCompact_Icc.uniformContinuousOn_of_continuous (s := EmbeddedArc.parameterInterval) (c.comp

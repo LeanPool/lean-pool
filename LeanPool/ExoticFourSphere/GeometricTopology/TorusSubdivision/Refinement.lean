@@ -134,6 +134,7 @@ variable (f : AttachingRegion → Prop)
 /-- The band refinement with `patches_disjoint`, `balls_disjoint`. -/
 structure BandRefinement (f : AttachingRegion → Prop) (H : AttachingRegion) (p : HeightInterval)
     (r : RadiusProfile p) (k : IntervalSubdivision p) (δ : ℝ) where
+  /-- The perforated band over the selected interval of the subdivision. -/
   band (i : k.intervals) : PerforatedBand H r f i.val (Subset.trans (by
     exact subset_iUnion₂ (s := fun (p : HeightInterval) (_ : p ∈ k.intervals) =>
       p.closedInterval) i.val i.prop) k.intervals_subset)

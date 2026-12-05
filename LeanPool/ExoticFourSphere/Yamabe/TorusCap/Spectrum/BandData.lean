@@ -24,6 +24,7 @@ variable {T F : Type*}
   [NormedAddCommGroup T] [InnerProductSpace ℝ T]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
+/-- The projection onto the indicated spectral component of the block operator. -/
 @[expose] def band [FiniteDimensional ℝ T] [FiniteDimensional ℝ F]
     (b : T →L[ℝ] T) (a : F →L[ℝ] F) (j : T →L[ℝ] F) (h : F →L[ℝ] T) :
     TangentialTrace.SpectralComponent → T →L[ℝ] T
@@ -36,6 +37,7 @@ end Spectrum
 
 open Monopole Sobolev
 
+/-- The trace spectral projection for the selected angles and Fourier mode. -/
 @[expose] def TangentialTrace.projectionBand (t : TorusAngles) (s
   : TangentialTrace.SpectralComponent) (k) :=
   Spectrum.band (hessianBlock t k) (BoundaryFiber.hessianBlock t k)

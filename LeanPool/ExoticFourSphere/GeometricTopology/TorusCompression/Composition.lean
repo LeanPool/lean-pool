@@ -36,6 +36,7 @@ lemma solidImage_comp (i : ι) (j : κ i) :
     (TorusChart.compose (p.charts i) ((q i).charts j)).solidImage = (p.charts i).e ''
     ((q i).charts j).solidImage := image_comp (p.charts i).e ((q i).charts j).e solid
 
+/-- Insert the child tori into the charts of the parent family. -/
 protected def composeTori : DisjointTori (Σ i, κ i) where
  charts i := (p.charts i.1).compose ((q i.1).charts i.2)
  inside i := (subset_of_eq (solidImage_comp p q i.1 i.2)).trans ((image_mono ((q i.1).inside i.2

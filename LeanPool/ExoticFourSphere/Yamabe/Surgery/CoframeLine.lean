@@ -55,6 +55,7 @@ def flat (g : Gram E) (area : Alternating E ℝ 2) (q : ℝ) (l : Alternating E 
     SurfaceCalibration E :=
   ⟨g,q,l,area,{p | complexGram p.1 = g ∧ complexArea p.1 = area ∧ p.2 = 0}⟩
 
+/-- Pull a surface calibration back along a continuous linear map. -/
 def pull (f : E →L[ℝ] F) (w : SurfaceCalibration F) : SurfaceCalibration E :=
   ⟨w.metric.pull f,w.weight,w.logDerivative.pull f,w.area.pull f,
     (fun p => (Alternating.pull f p.1,Alternating.pull f p.2)) '' w.phaseClass⟩

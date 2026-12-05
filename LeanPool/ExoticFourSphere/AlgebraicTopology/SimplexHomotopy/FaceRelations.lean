@@ -111,6 +111,7 @@ lemma into_b (i j : ℕ) (t : i ≤ m) : deleteDiagonal Y₀ (o + i) j = inserte
     split_ifs <;> (try rfl) <;> (unfold InBlock at *; omega)
 /-- Updated index defined by `if i<o then o+h-1 else o+h`. -/
 def updatedIndex (i : ℕ) := if i < o then o + h - 1 else o + h
+/-- Insert the pair of equal entries at the adjusted index of the face relation. -/
 def adjacentRow (i : ℕ) := insertBlock p.zero (updatedIndex h o i) 2 (fun _=>v (if i < o then i
   else i - 1))
 lemma off_b (i j : ℕ) (w : h < m) (t : ¬ InBlock o (m + 1) i) :

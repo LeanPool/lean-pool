@@ -127,6 +127,7 @@ theorem tensor_adjoint (A B C : M₂) (S : M₃) (D : M₂) :
 @[expose] def doubleMat (r : Fin 3) (x : GaugeAlgebra) : M₂ :=
   !![cart r x, upper r x; -conj (upper r x), -(cart r x)]
 
+/-- The infinitesimal triplet-action matrix of a gauge algebra element. -/
 @[expose] def tripMat (x : GaugeAlgebra) : M₃ :=
   let g := Real.sqrt 2 * upper 1 x
   !![2 * cart 1 x, g, 0;
@@ -140,6 +141,7 @@ theorem tensor_adjoint (A B C : M₂) (S : M₃) (D : M₂) :
 /-- Charge mat defined by `Matrix.diagonal (charge x)`. -/
 @[expose] def chargeMat (x : GaugeAlgebra) : M₂ := Matrix.diagonal (charge x)
 
+/-- The infinitesimal action on the full spinor tensor product. -/
 @[expose] def infMat (x : GaugeAlgebra) : Mat :=
   tensor (doubleMat 0 x) 1 1 1 1 +
   tensor 1 (doubleMat 1 x) 1 (tripMat x) 1 +

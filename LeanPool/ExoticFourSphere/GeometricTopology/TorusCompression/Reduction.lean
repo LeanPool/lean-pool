@@ -37,8 +37,9 @@ theorem strictAnti_descendingParameter : StrictAnti (descendingParameter a b) :=
   sub_lt_sub_left (strictMono_ascendingParameter h k) 1
 omit h in
 theorem first : ascendingParameter a b a = 0 := by simp [ascendingParameter]
-theorem last : ascendingParameter a b b = 2⁻¹ := by unfold ascendingParameter; field_simp; rw
-  [div_self (by linarith)]
+theorem last : ascendingParameter a b b = 2⁻¹ := by
+  unfold ascendingParameter
+  field_simp
 lemma increasing_branch {c d : ℝ} (p : a ≤ c) (q : d ≤ b) : ∀ x ∈ Icc (ascendingParameter a b c)
     (ascendingParameter a b d),
     x ∈ EmbeddedArc.parameterInterval ∧ oscillatingProfile a b x ∈ Icc c d := by
@@ -65,8 +66,11 @@ lemma upper_arc {x} (_q : x ≤ b) : ∀ z ∈ Icc (ascendingParameter a b x) (d
    ⟨H ▸ z', e.2⟩)
 theorem mem_radius_interval {x} (t : x ∈ EmbeddedArc.parameterInterval) :
     oscillatingProfile a b x ∈ Icc a b := by
- obtain ⟨j, k⟩ := t; refine (upper_arc h (x := a) h.le _ (by rw [descendingParameter, first (a
-   := a) (b := b)]; simp [j, k])).elim
+ obtain ⟨j, k⟩ := t
+ have parameter : x ∈ Icc (ascendingParameter a b a) (descendingParameter a b a) := by
+   rw [descendingParameter, first]
+   simpa using And.intro j k
+ refine (upper_arc h h.le x parameter).elim
    (fun v => (increasing_branch h le_rfl le_rfl _ v).2) (fun v =>
      (decreasing_branch h le_rfl le_rfl _ v).2)
 omit h in
@@ -82,7 +86,7 @@ lemma lower_arc {x} (_q : x ≤ b) : ∀ z ∈ Icc (descendingParameter a b x) (
 /-- Split into two paths at marked points. One applies this to **each** half,
 an operation reducing the total number of marks so some finite depth works. -/
 theorem SmallPartition.mirror_fold {n} (u : SmallPartition f ε (n + 2) a b) (v : Periodic g 1)
-    (w : ∀ l r, SmallOscillation f ε l r → ∀ x ∈ EmbeddedArc.parameterInterval,∀ y ∈
+    (w : ∀ l r, SmallOscillation f ε l r → ∀ x ∈ EmbeddedArc.parameterInterval, ∀ y ∈
       EmbeddedArc.parameterInterval, oscillatingProfile a b x ∈ Icc l r →
       oscillatingProfile a b y ∈ Icc l r → dist (g x) (g y) ≤ δ) :
     ∃ c, SmallPartition g δ ((n + 1)+(n + 1)) c (c + 1) := by

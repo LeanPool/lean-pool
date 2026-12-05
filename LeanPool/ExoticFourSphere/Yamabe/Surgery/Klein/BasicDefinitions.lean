@@ -87,6 +87,7 @@ def toCuff (i : Fin 3) (x : B) : B :=
 /-- To seam defined by `toCuff i (-x)`. -/
 def toSeam (i : Fin 3) (x : B) := toCuff i (-x)
 
+/-- The point of the Klein model reconstructed from edge coordinates. -/
 def fromEdgeCoords (i : Fin 3) (a b : ℝ) : B :=
   let r j := if j = i then a else if j = i + 1 then (-a + b)/2 else (-a - b)/2
   (r 0, r 1)
@@ -96,6 +97,7 @@ def fromLorentz (i : Fin 3) (s h y : ℝ) : B :=
   let t := √2 * h - s
   fromEdgeCoords i (1 - s / t) (√6 * y / t)
 
+/-- Convert cuff coordinates to Klein coordinates using the Lorentz frame. -/
 def fromCuff (i : Fin 3) (w : B) : B :=
   let s := w.1 / C
   let a := √(1 + s ^ 2)

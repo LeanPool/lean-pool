@@ -114,6 +114,7 @@ local notation "S" => (SingularChains.Chains.incl closedUnitBall) ⁻¹' sphere 
 lemma mem_sphere_iff (x : ↥closedUnitBall) : x ∈ S ↔ ‖x.val‖= 1 := mem_sphere_zero_iff_norm
 /-- Radius defined by `⟨fun x => ‖x.val‖, by fun_prop⟩`. -/
 def radius : C(closedUnitBall, ℝ) := ⟨fun x => ‖x.val‖, by fun_prop⟩
+/-- The radial expansion away from the unit sphere. -/
 def sphereExpansion : RadialExpansion S := by
  have h (x : expansionDomain radius) :
      ‖x.val.2 • x.val.1.val‖ = x.val.2 * radius x.val.1 := by

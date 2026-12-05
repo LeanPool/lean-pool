@@ -42,6 +42,7 @@ variable {X : Type} [TopologicalSpace X] [Space X]
 def spinGrad (q : Equation X) (z : Configuration X) : Form X Spinor 1 :=
   fun x => Alternating.of1 (q.nabla 1 z.A z.v x)
 
+/-- The pointwise defect frame associated with the flat monopole data. -/
 def flat (H : ℝ) (a : X → TwistedAlmostKahler E) (q : Equation X) (z : Configuration X)
     (α : Form X ℝ 1) : Frame X where
   e := q.solderForm

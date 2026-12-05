@@ -38,6 +38,7 @@ abbrev childCore (i : q.ChildIndex) := (q.replacement i.1).supports i.2
 abbrev childMap (i : q.ChildIndex) := (q.replacement i.1).child i.2
 /-- Abbreviation for `(q.replacement i).K`. -/
 abbrev patch (i : k.intervals) := (q.replacement i).K
+/-- Smooth ambient homeomorphisms supported in the region of the disjoint replacements. -/
 def SupportedMotions (_q : DisjointReplacements k p U H δ a) :=
     {r : SmoothHomeomorph ComplexPlanePair // r.SupportedIn U}
 
@@ -58,6 +59,7 @@ structure SupportedMotions.DisjointBallSupports (d : SupportedMotions q) where
  upper i j : i.1 ≠ j → Disjoint (regions i) (d.val '' q.patch j)
  /-- Center of `DisjointBallSupports`, of type `q.ChildIndex → ComplexPlanePair`. -/
  center : q.ChildIndex → ComplexPlanePair
+ /-- The radius of the support ball for the selected child index. -/
  radius (i : q.ChildIndex) : ℝ
  pos i : 0 < radius i
  bin i : closedBall (center i) (radius i) ⊆ U

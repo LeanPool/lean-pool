@@ -25,9 +25,9 @@ variable {p : ScaledDisk} {a b : C.ambientSurface × ℂ → complexTwoSpace} {f
 variable {R : Set C.ambientSurface}
 
 lemma prescribe_normal_germs
-    (h :∀ v, ThickeningAt a f v)
+    (h : ∀ v, ThickeningAt a f v)
     (i : p ∈ C.sites) (r : TorusFactor)
-    (c :∀ v, ThickeningAt b f (C.generatingCircle p r v))
+    (c : ∀ v, ThickeningAt b f (C.generatingCircle p r v))
     (s : detSign (frameTransition b a (C.generatingCircle p r 1)) = 1)
     (k : IsCompact R) (n : R ⊆ C.sphereInclusion '' C.sphereChartSource ∪ C.axisCircles)
     (l : Disjoint R (C.torusInclusion p '' torusChartSource)) :
@@ -47,12 +47,10 @@ lemma prescribe_normal_germs
    refine Eq.trans (congr_arg planeRotation (show u x = 1 from ?_)) planeRotation_one
    rcases n y with ⟨_, i', rfl⟩|d
    · exact (v _ i').eq_of_nhds
-
    obtain ⟨q, m, j, w, rfl⟩ := C.axisCircles_iff.mp d
    have t': p ≠ q := fun e => disjoint_left.mp l y (e ▸ ⟨_, puncturedTorus_subset_chart
      (axes_subset_puncturedTorus (coordinateCircle_axes j w)), rfl⟩)
    exact (o q m j (Or.inl t') w).eq_of_nhds
-
  have x : IsCompact (range g) := isCompact_range (continuousOn_univ.mp
    (C.generatingCircle_embeddingOn i r).cont)
  have y : Disjoint R (range g) := l.mono_right (by rintro _ ⟨h, rfl⟩; exact
@@ -63,7 +61,6 @@ lemma prescribe_normal_germs
  let A := fun z (v : z ∈ R) => F.filter_mono (nhds_le_nhdsSet (show (z, 0) ∈ _ from ⟨v, rfl⟩))
  let B := fun v => G.filter_mono (nhds_le_nhdsSet (show (g v, 0) ∈ _
        from ⟨mem_range_self _, rfl⟩))
-
  have q : HomotopicOn U (frameTransition D a) (R ∪ range g) (isomorphismLocus _ _) := by
    apply HomotopicOn.disj k x y
    · exact ((HomotopicOn.refl (f := fun _ => 1) continuousOn_const (fun _ _ =>
@@ -77,12 +74,10 @@ lemma prescribe_normal_germs
    refine (e.swap.front inv m).congrNear (fun x i => congr_arg U (l i))
        (fun x i => (congr_arg (frameTransition D a) (l i)).trans (frameTransition_congr_left (B
          _) a))
-
  have o :∀ u ∈ R ∪ range g, ThickeningAt D f u := by
    rintro _ (w|⟨j, rfl⟩)
    · exact (h _).congrNear (A _ w)
    exact (c j).congrNear (B j)
-
  obtain ⟨_, T, Q⟩ := HomotopicOn.extend isCompact_univ (k.union x)
      (show ContinuousOn U univ from fun _ _ => ((d _).thenComp (planeRotation_smoothAt
        _)).continuousAt.continuousWithinAt) isomorphismLocus_open (v := fun _ _ =>
@@ -94,13 +89,13 @@ lemma prescribe_normal_germs
    fun y => (Y _ (Or.inr (mem_range_self _))).trans (B y)⟩
 
 lemma prescribe_up_to_frame_change
-    (h :∀ v, ThickeningAt a f v)
+    (h : ∀ v, ThickeningAt a f v)
     (i : p ∈ C.sites) (r : TorusFactor)
-    (c :∀ v, ThickeningAt b f (C.generatingCircle p r v))
+    (c : ∀ v, ThickeningAt b f (C.generatingCircle p r v))
     (k : IsCompact R) (n : R ⊆ C.sphereInclusion '' C.sphereChartSource ∪ C.axisCircles)
     (l : Disjoint R (C.torusInclusion p '' torusChartSource)) :
-    ∃M∈({1,Complex.conjCLE.toContinuousLinearMap}:Set (ℂ→L[ℝ] ℂ)),∃w:C.ambientSurface ×
-      ℂ→complexTwoSpace,
+    ∃ M ∈ ({1, Complex.conjCLE.toContinuousLinearMap} : Set (ℂ →L[ℝ] ℂ)),
+      ∃ w : C.ambientSurface × ℂ → complexTwoSpace,
       (∀ v, ThickeningAt w f v) ∧
       (∀v∈R, w=ᶠ[𝓝 (v,0)]a)∧
       ∀v,w=ᶠ[𝓝 (C.generatingCircle p r v,0)] changeNormalFrame b (fun _=>M):=by

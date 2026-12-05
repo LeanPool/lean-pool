@@ -37,6 +37,7 @@ lemma norm_cyl {z : Cyl} (hz : 0 < z.1) : ‖(cyl z).1‖ = z.1 :=
 structure TaperedCorner (X : Type) [TopologicalSpace X] [Space X] [Model X E4] where
   /-- P of `TaperedCorner`, of type `CornerProfile`. -/
   P : CornerProfile
+  /-- The tolerance parameter in the tapered corner estimates. -/
   δ : ℝ
   /-- R of `TaperedCorner`, of type `ℝ`. -/
   R : ℝ

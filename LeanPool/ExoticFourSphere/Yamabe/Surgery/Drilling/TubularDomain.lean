@@ -354,6 +354,7 @@ structure Patchable : Prop where
 def frame (t : ℝ) : Solder X E4 :=
   Solder.pull k.back (θ t)
 
+/-- The Riemannian metric obtained by inserting the time-dependent tube patch. -/
 def patch (t : ℝ) : Riemannian X := by
   classical
   exact (k.zone 10).piecewise (k.frame θ t).metric (g t)

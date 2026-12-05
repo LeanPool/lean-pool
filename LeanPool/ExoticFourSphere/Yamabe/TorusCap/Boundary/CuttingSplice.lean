@@ -47,6 +47,7 @@ open Collar
 /-- Abbreviation for `BoundaryFiber →L[ℝ] BoundaryFiber →L[ℝ] TangentialFiber`. -/
 abbrev Bil := BoundaryFiber →L[ℝ] BoundaryFiber →L[ℝ] TangentialFiber
 
+/-- The trace-action frame associated with the chosen cutting splice map. -/
 def frame (R : Bil) : Frame traceAction where
   J i := BoundaryFiber.tanL.comp (BoundaryFiber.sym i)
   e := Hexagonal.e

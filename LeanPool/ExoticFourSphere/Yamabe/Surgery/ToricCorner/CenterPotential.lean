@@ -57,6 +57,7 @@ def shift (r : Seam) (x : ℝ) : ℝ := r.amt * shearShift (width r) x
 /-- Rise defined by `p 1 + shift r (p 0)`. -/
 def rise (r : Seam) (p : Vec) : ℝ := p 1 + shift r (p 0)
 
+/-- The seam center potential evaluated along the rim profile. -/
 def rim (r : Seam) (p : Vec) : ℝ :=
   ExceptionalProfile.F (width r) (p 0) - 1 - Real.log (rise r p) +
     ExceptionalProfile.a * (p 1 + r.bend.d / 2 * p 0)

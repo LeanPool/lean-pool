@@ -75,7 +75,7 @@ lemma isOpen_rotationChartDomain (δ) : IsOpen (rotationChartDomain δ) := by
      fun_prop))
 
 variable {δ : ℝ}
-lemma straightened_lowerArc_mem {z : complexTwoSpace} (a : 0<δ)
+lemma straightened_lowerArc_mem {z : complexTwoSpace} (a : 0 < δ)
     (b : z ∈ inFirstPlane bigonBoundary) (f :¬OnUpperSheet z) :
     straightenParabola z ∈ rotationChartDomain δ := by
   have : ‖straightenParabola z‖=|z.1.re| := by
@@ -83,7 +83,6 @@ lemma straightened_lowerArc_mem {z : complexTwoSpace} (a : 0<δ)
        norm_zero]
      have : z.2 = 0 := b.2
      simp[straightenParabola, this]
-
   by_cases u : ‖straightenParabola z‖<δ
   · exact .inl (.inl (mem_ball_zero_iff.mpr u))
   exact Or.inr (show δ/2< |z.1.re| by linarith)
@@ -93,10 +92,13 @@ lemma exists_neighborhood_avoiding_upperArc {U : Set complexTwoSpace} (h : IsOpe
   ∃ δ, 0<δ ∧ δ<1/2 ∧
   ∀ z ∈ closedBall (0 : complexTwoSpace) δ, restoreParabola z ∈ U ∧
     ¬OnUpperSheet (restoreParabola z) := by
-  have j:∀ᶠz in 𝓝 (0:complexTwoSpace),restoreParabola z∈U ∧ ¬OnUpperSheet (restoreParabola z):=by
+  have j : ∀ᶠ z in 𝓝 (0 : complexTwoSpace),
+      restoreParabola z ∈ U ∧ ¬OnUpperSheet (restoreParabola z) := by
     apply Eventually.and
-    · exact cont_restoreParabola.continuousAt.eventually (h.eventually_mem (by rw
-      [restoreParabola_zero]; exact v bigonBoundary_0))
+    · have origin : restoreParabola 0 ∈ U := by
+        rw [restoreParabola_zero]
+        exact v bigonBoundary_0
+      exact cont_restoreParabola.continuousAt.eventually (h.eventually_mem origin)
     exact ((Complex.continuous_im.comp (cont_restoreParabola.fst)).tendsto 0 |>.eventually
       (eventually_lt_nhds (b := 1) (by simp))).mono fun _ a t => a.ne t.1
   obtain ⟨r, p, s⟩ := Metric.nhds_basis_closedBall.mem_iff.mp j
@@ -107,7 +109,7 @@ lemma exists_neighborhood_avoiding_upperArc {U : Set complexTwoSpace} (h : IsOpe
 def rotateNormal (f : ℝ → unitCircle) (z : complexTwoSpace) : complexTwoSpace :=
  (z.1, planeRotation (f z.1.re) z.2)
 
-lemma rotateNormal_localDiffeoAt {f} (h :∀ z, SmoothAt f z) (x) : LocalDiffeoAt
+lemma rotateNormal_localDiffeoAt {f} (h : ∀ z, SmoothAt f z) (x) : LocalDiffeoAt
     (rotateNormal f) x := by
    let r (z) := (planeRotation (f z)).inverse
    have v (z) : SmoothAt r z := ((h z).thenComp (planeRotation_smoothAt _)).thenComp <|
@@ -137,7 +139,6 @@ lemma rotation_eq_id_near_exterior (h : SupportedRotation δ f) {z : complexTwoS
     localizedRotation δ f=ᶠ[𝓝 z] id:=by
  rcases g with ((u|u)|u)
  · exact (m u).elim
-
  · filter_upwards [isClosed_closedBall.isOpen_compl.eventually_mem u] with z y
    exact ite_eq_right fun j => y (ball_subset_closedBall j)
  have t : IsOpen {z : complexTwoSpace|δ/2< |z.1.re|} := isOpen_lt continuous_const

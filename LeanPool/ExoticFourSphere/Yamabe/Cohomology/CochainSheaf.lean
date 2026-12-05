@@ -103,6 +103,7 @@ theorem patch_is [MetrizableSpace X] {ι : Type*} (U : ι → Set X) (ho : ∀ i
 @[expose] def incl {U V : Opens X} (e : V ≤ U) : C(V,U) :=
   ⟨_,continuous_inclusion e⟩
 
+/-- The presheaf of Alexander–Spanier p-cochains on open subsets of the ambient space. -/
 @[expose] def presheaf (X : Type*) [TopologicalSpace X] : Presheaf X where
   sections U := cochainComplex U
   res e := pullbackHom (incl e)

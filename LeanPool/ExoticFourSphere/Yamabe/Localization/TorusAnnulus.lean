@@ -61,6 +61,7 @@ def angular (i : Fin 3) : ℝ × (Fin 3 → ℝ) := (0,Pi.single i 1)
 def basis : (Fin 4 → ℝ) ≃L[ℝ] (ℝ × (Fin 3 → ℝ)) :=
   (Fin.consEquivL ℝ (fun _ : Fin 4 => ℝ)).symm
 
+/-- The determinant of an annular map in the specified domain and ambient bases. -/
 def det (L : (ℝ × (Fin 3 → ℝ)) →L[ℝ] E4) : ℝ :=
   (E4.equiv.toContinuousLinearMap ∘L L ∘L basis.toContinuousLinearMap).toLinearMap.det
 

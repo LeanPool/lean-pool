@@ -63,7 +63,6 @@ lemma DualExteriors.isConnected_puncturedCore (w : DualExteriors l p) (i : I) : 
      exact ⟨y, ⟨trivial, fun m => v m.2⟩, rfl⟩
    rintro ⟨y, u, rfl⟩
    exact ⟨mem_range_self _, fun h => u.2 ⟨mem_coreImages l i y, h⟩⟩
-
  rw[e]
  have a : CountablyParametrized 0 A := (w.finiteIntersection.preimage
    ((w.leftAdmissible.core_embeddingOn i).injOn.mono (subset_univ
@@ -102,8 +101,9 @@ lemma DualExteriors.normalCollapse_definingSubmersion (w : DualExteriors l p)
  obtain ⟨⟨y, rfl⟩, j⟩ := v
  obtain ⟨m, n⟩ := h.submersion_at_core w.leftAdmissible y
  have b : d (l i (y, 0)) = north := h.core_maps_to_north y
- have a : LocalDiffeoAt stereographicCoords (d (l i (y, 0))) := by rw[b]; exact
-   localDiffeoAt_stereographicCoords north_ne_south
+ have a : LocalDiffeoAt stereographicCoords (d (l i (y, 0))) := by
+   rw [b]
+   exact localDiffeoAt_stereographicCoords north_ne_south
  refine ⟨m.thenComp a.smoothAt, SurjectiveDifferential.join m a.smoothAt n a.surjectiveDifferential,
     Eq.trans (congr_arg stereographicCoords b) stereographicCoords_north,?_⟩
  filter_upwards[w.rightAdmissible.isOpen_openExterior.mem_nhds j,
@@ -137,12 +137,14 @@ lemma DualExteriors.hasProductPatch (w : DualExteriors l p)
 
 omit [CompactSpace M] in
 lemma DualExteriors.thinDifference (w : DualExteriors l p) (q : (coreImages l ∩ P).Finite) :
- ThinDifference (CommonExterior l p) (openExterior p) (openExterior p \ P) :=
- ⟨w.isOpen_commonExterior, w.rightAdmissible.isOpen_openExterior, inter_subset_right,
-   fun _ i _ => w.exists_definingSubmersion i, 0,
-   show CountablyParametrized 0 _ from q.countable.countablyParametrized.subset (by simp only
-     [CommonExterior, openExterior]; grind),
-   fun x _ => by rw[w.dimension]; decide⟩
+ ThinDifference (CommonExterior l p) (openExterior p) (openExterior p \ P) := by
+ refine ⟨w.isOpen_commonExterior, w.rightAdmissible.isOpen_openExterior, inter_subset_right,
+   fun _ i _ => w.exists_definingSubmersion i, 0, ?_, fun x _ => ?_⟩
+ · apply q.countable.countablyParametrized.subset
+   simp only [CommonExterior, openExterior]
+   grind
+ · rw [w.dimension]
+   decide
 
 omit [CompactSpace M] in
 lemma DualExteriors.coveredByPatches (w : DualExteriors l p) (q : (coreImages l ∩ P).Finite)
@@ -151,7 +153,7 @@ lemma DualExteriors.coveredByPatches (w : DualExteriors l p) (q : (coreImages l 
  .of_complement_chart (w.thinDifference q) (w.rightAdmissible.isOpen_openExterior.sdiff p_) fun
    _ i _ => w.hasProductPatch i
 
-variable {X : Type}[TopologicalSpace X] {V : Set X}
+variable {X : Type} [TopologicalSpace X] {V : Set X}
 lemma inessential_iff_fill : InessentialIn V V ↔ SphereExtensionProperty ↥V 2 := by
  constructor
  · classical
@@ -168,7 +170,7 @@ lemma inessential_iff_fill : InessentialIn V V ↔ SphereExtensionProperty ↥V 
  exact h.trivialForAllTransports (m.continuous.subtype_mk m.mapsInto) (Subtype.ext l) _
    (j.pullback continuous_subtype_val.continuousOn (fun z _ => z.prop))
 
-variable {G : Type}[Group G] {H : (timeParameter → M) → G}
+variable {G : Type} [Group G] {H : (timeParameter → M) → G}
 omit [CompactSpace M] in
 lemma DualExteriors.inessential (w : DualExteriors l p)
     (g : SphereExtensionProperty ↥(openExterior p) 2)
@@ -180,7 +182,6 @@ lemma DualExteriors.inessential (w : DualExteriors l p)
  rw[puncturedCore_union] at t
  obtain ⟨i, r⟩ := mem_iUnion.mp t
  obtain ⟨y, a, d⟩ := z i
-
  exact locallyTrivialHolonomy_along (w.isConnected_puncturedCore i).isPreconnected
     (fun _ m => ⟨w.hasProductPatch (mem_exterior_diff m), (mem_exterior_diff m).2⟩) h a d _ r
 

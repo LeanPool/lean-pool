@@ -42,7 +42,6 @@ lemma exists_radiusProfile (h : 0 < t) :∃ ρ, RadiusProfile t ρ := by
      exact (SmoothAt.const _ t).congrOfEqOnNhd (b0.mono fun _ j => by simp [j])
    have g := f.smoothAt
    fun_prop (disch := assumption)
-
  · rcases (f.values x).1.eq_or_lt with e|v
    · have g : x ≠ 0 := by intro r; rw [r, b0.self_of_nhds] at e; norm_num at e
      rw [←e]; simpa using norm_pos_iff.mpr g
@@ -63,7 +62,8 @@ lemma smoothedAbs_radiusProfile {t} (h : 0 < t) : RadiusProfile t (smoothedAbs t
 /-- The resolution cylinder is `(smoothedAbs t x.2 • x.1.val, x.2 • x.1.val)`. -/
 def resolutionCylinder (t : ℝ) (x : openCylinder) : complexTwoSpace :=
     (smoothedAbs t x.2 • x.1.val, x.2 • x.1.val)
-def thickenedResolution (t : ℝ) (y : openCylinder× ℂ) : complexTwoSpace :=
+/-- The thickened crossing resolution in rotating cylinder coordinates. -/
+def thickenedResolution (t : ℝ) (y : openCylinder × ℂ) : complexTwoSpace :=
    ((smoothedAbs t y.1.2 * (1 - y.2.re)) • y.1.1.val,
      toComplex y.1.2 y.2.im * y.1.1.val)
 
@@ -73,6 +73,7 @@ def capParam (t : ℝ) (z : ℂ) : complexTwoSpace :=
 
 /-- Rotating coordinate defined by `z.2 * ((radialDirection z.1).val)⁻¹`. -/
 def rotatingCoordinate (z : complexTwoSpace) : ℂ := z.2 * ((radialDirection z.1).val)⁻¹
+/-- The normal and cylinder coordinates for the thickened crossing resolution. -/
 def resolutionCoordinates (t : ℝ) (z : complexTwoSpace) : openCylinder × ℂ :=
  ((radialDirection z.1, (rotatingCoordinate z).re),
    toComplex (1-‖z.1‖ * (smoothedAbs t (rotatingCoordinate z).re)⁻¹) (rotatingCoordinate z).im)
@@ -87,7 +88,7 @@ def resolutionCoordinates (t : ℝ) (z : complexTwoSpace) : openCylinder × ℂ 
      (smoothedAbs_radiusProfile h).valueAtZero]
   simp
 
-lemma resolutionCoordinates_left (h : 0 < t) {y : openCylinder× ℂ} (u : y.2.re < 1) :
+lemma resolutionCoordinates_left (h : 0 < t) {y : openCylinder × ℂ} (u : y.2.re < 1) :
     resolutionCoordinates t (thickenedResolution t y) = y := by
  rcases y with ⟨⟨x, d⟩, z⟩
  let m := smoothedAbs t d*(1 - z.re)
@@ -154,9 +155,9 @@ lemma on_circle_of_resolutionCylinder_eq_capParam (h : 0 < t) {x z}
  rcases x with ⟨u, d⟩
  rw[←thickenedResolution_on_zeroSection] at e
  have m := congrArg Prod.snd e
- have n : d = 0 := by exact (smul_eq_zero.mp
-     (show d • u.val = 0 by simpa [capParam, thickenedResolution] using m)).resolve_right
-       (unitSphere.ne u)
+ have zeroVector : d • u.val = 0 := by
+   simpa [capParam, thickenedResolution] using m
+ have n : d = 0 := (smul_eq_zero.mp zeroVector).resolve_right (unitSphere.ne u)
  subst d
  exact ⟨rfl, by simpa [thickenedResolution, (smoothedAbs_radiusProfile h).valueAtZero, capParam,
    h.ne'] using
@@ -187,7 +188,7 @@ lemma smoothedAbs_zero : smoothedAbs 0 = abs := by rw [smoothedAbs,
   dite_eq_right (not_lt.mpr le_rfl)]
 @[simp] lemma resolutionCylinder_zero (u) : resolutionCylinder 0 (u, 0) = 0
   := by simp[resolutionCylinder, smoothedAbs_zero]
-lemma resolutionCylinder_of_cone {z : openCylinder} (h : 0 < t) (v : t ≤|z.2|) :
+lemma resolutionCylinder_of_cone {z : openCylinder} (h : 0 < t) (v : t ≤ |z.2|) :
     resolutionCylinder t z = resolutionCylinder 0 z := by
   simp [resolutionCylinder, (smoothedAbs_radiusProfile h).agreesOutside _ v, smoothedAbs_zero]
 

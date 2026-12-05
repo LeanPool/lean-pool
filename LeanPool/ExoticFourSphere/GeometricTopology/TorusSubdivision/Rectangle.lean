@@ -32,10 +32,10 @@ abbrev radii (s t : ℝ) := ball (0 : Plane) s ×ˢ ball (0 : Plane) t
 /-- Abbreviation for `point '' radii s t`. -/
 abbrev openBoxes (s t : ℝ) : Set CompactifiedSpace := point '' radii s t
 
-@[simp] lemma mem_closed {x : PlaneProduct} {s t} : point x ∈ closed s t ↔ ‖x.1‖ ≤ s ∧ ‖x.2‖ ≤ t
+lemma mem_closed {x : PlaneProduct} {s t} : point x ∈ closed s t ↔ ‖x.1‖ ≤ s ∧ ‖x.2‖ ≤ t
   := by
   simp [closed, closedBox]
-@[simp] lemma mem_openBox {x : PlaneProduct} {s t} : point x ∈ openBoxes s t ↔ ‖x.1‖<s ∧ ‖x.2‖<t
+lemma mem_openBox {x : PlaneProduct} {s t} : point x ∈ openBoxes s t ↔ ‖x.1‖<s ∧ ‖x.2‖<t
   := by
   simp [openBoxes, radii]
 lemma compact (s t : ℝ) : IsCompact (closed s t) :=

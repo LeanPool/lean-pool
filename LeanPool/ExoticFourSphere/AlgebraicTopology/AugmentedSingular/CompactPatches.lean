@@ -92,6 +92,10 @@ lemma glue_primitives (P : IsClosed K) (Q : IsClosed L) (h : IsPrimitive K x a)
 /-- The condition `∀ x : X, RankOneAt (relativeComplex k {x}) (m + 1)`. -/
 abbrev HasLocalOrientationModule (k : Type u) [CommRing k] (X : Type v) [TopologicalSpace X]
     (m : ℕ) := ∀ x : X, RankOneAt (relativeComplex k {x}) (m + 1)
+/--
+Pointwise relative boundary witnesses over the compact set imply a relative boundary on the
+whole set.
+-/
 def LocallyDetectsBoundaries (k : Type u) [CommRing k] (m : ℕ) (K : Set X) : Prop :=
     ∀ {n} (z : ChainGroup k X n), m < n → (∀ x ∈ K, (awayFrom k {x}).RelativeBoundary z) →
       (awayFrom k K).RelativeBoundary z

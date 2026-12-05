@@ -95,7 +95,6 @@ lemma SlitEmbedding.exists_crossingCharts (m : SlitEmbedding f χ U) :
          have k := closedBall_subset_closedBall (x := (0 : complexTwoSpace)) (show r + r
            ≤ e by linarith)
          exact ⟨g.mono (fun _ u => (c (k u)).1), fun _ u => (c (k u)).2⟩
-
     filter_upwards [b, eventually_lt_nhds y, eventually_lt_nhds
         (by norm_num : (0 : ℝ)<1/4)] with r t e c
     refine ⟨c, fun _ i => (t _ i).1,?_, fun _ i => (t _ i).2⟩
@@ -109,7 +108,7 @@ lemma SlitEmbedding.exists_crossingCharts (m : SlitEmbedding f χ U) :
 namespace CrossingCharts
 variable (s : CrossingCharts f χ U r)
 include s
-lemma chart_mem_closest_region (i : p ∈ C.sites) {z : complexTwoSpace} (h :‖z‖ ≤ r + r) :
+lemma chart_mem_closest_region (i : p ∈ C.sites) {z : complexTwoSpace} (h : ‖z‖ ≤ r + r) :
     χ p z ∈ closestChartRegion C χ p ∩ U :=
   s.mapsTo _ i (mem_closedBall_zero_iff.mpr h)
 

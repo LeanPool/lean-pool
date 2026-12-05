@@ -46,7 +46,6 @@ lemma realize_pattern
  obtain ⟨C, h⟩ := t.sites.exists_rescaled_handleSites _ y.fits
  have d : BijOn z.compose C.sites t.sites.sites := by rw [←h]; exact
    z.injective_compose.injOn.bijOn_image
-
  have g := HandleSites.CompatibleSites.compatible_of_image_eq h
  let link := Prod.map (C.inclusion t.sites z) (id (α := ℂ))
  let v := w ∘ link
@@ -56,12 +55,10 @@ lemma realize_pattern
      HandleSites.zeroSectionOver,←HandleSites.image_surface_eq_surfaceOver h, show link
      = Prod.map (C.inclusion t.sites z) id from rfl,
     prodMap_image_prod, image_id]
-
  have E : SameBoundaryGerm (v ∘ C.thickenedBase) f := by
    apply SameBoundaryGerm.trans _ y.boundaryMatches
    apply eventually_nhdsSet_iff_forall.mpr
    rintro _ ⟨x, rfl⟩
-
    have m := g.inclusion_agrees_near_base (C.unitCircle_subset_puncturedDisk x.prop)
    filter_upwards[(continuousAt_fst (p := circleInPlane x)).eventually m] with a u
    exact congrArg w (Prod.ext u rfl)
@@ -133,14 +130,14 @@ structure Tower.BoundaryRestriction (x y : Tower) (f : ambientSelfMap) (s : ℝ)
 variable {s : ℝ}
 /-- Centered defined by `⟨0, s, d⟩`. -/
 def ScaledDisk.centered (d : 0 < s) : ScaledDisk := ⟨0, s, d⟩
-lemma ScaledDisk.validScales_rescaled (d : 0<s) : (centered d).extendNormal = radialScaling s := by
+lemma ScaledDisk.validScales_rescaled (d : 0 < s) :
+    (centered d).extendNormal = radialScaling s := by
   ext x <;> simp [extendNormal, parametrize, centered, radialScaling_eq]
 lemma ScaledDisk.closedDisk_centered (d : 0 < s) : (centered d).closedDisk = Handles.closedDisk s
   := by
   ext x
   rw[closedDisk, mem_image_iff, mem_closedUnitDisk_iff, closedDisk_mem]
-  simp [inverse, parametrize, centered, abs_of_pos d]
-  rw[inv_mul_le_iff₀ d, mul_one]
+  simp [inverse, parametrize, centered, abs_of_pos d, inv_mul_le_iff₀ d]
 
 lemma mem_trimmedDisk (d : 0 < s) (u : s ≤ 1) :
    MapsTo (radialScaling s) attachingCircle (zeroSlice (closedUnitAnnulus s)) := by
@@ -148,7 +145,7 @@ lemma mem_trimmedDisk (d : 0 < s) (u : s ≤ 1) :
    exact scaledCircle_zeroSlice ⟨le_rfl, u⟩ d.le _
 
 lemma small_line (d : 0 < s) {x : complexTwoSpace} (m : x ∈ zeroSlice (closedUnitAnnulus s))
-    (n :‖x.1‖ ≤ s) : x ∈ radialScaling s '' attachingCircle := by
+    (n : ‖x.1‖ ≤ s) : x ∈ radialScaling s '' attachingCircle := by
  refine ⟨radialScaling s⁻¹ x, attachingCircle_iff.mpr ⟨?_, m.2⟩, radialScaling_rinv d.ne' _⟩
  rw[radialScaling_eq]
  rw[norm_smul, Real.norm_of_nonneg (inv_pos.mpr d).le,
@@ -168,7 +165,6 @@ lemma trimmed_margin :
      intro t
      obtain ⟨p, u, d, v, e⟩ := mem_iUnion₂.mp t
      exact C.torusInclusion_boundary u (puncturedTorus_subset_chart v) ⟨_, i, e.symm⟩
-
    have e := nhds_le_nhdsSet
       (show x ∈ (ball 0 1)ᶜ from fun q => (mem_ball_zero_iff.mp q).ne (mem_unitCircleSet.mp i))
       C.puncturedPlane_mem_nhds_exterior
@@ -179,12 +175,13 @@ lemma trimmed_margin :
            b e using ⟨⟨a, b⟩, e⟩
 
 lemma trimmed_interior
-   (m :∀ z ∈ closedUnitAnnulus s, z ∈ C.puncturedDisk ∧ C.planeInclusion z ∉ C.handles)
+   (m : ∀ z ∈ closedUnitAnnulus s, z ∈ C.puncturedDisk ∧ C.planeInclusion z ∉ C.handles)
    {z : ℂ} (a : z ∈ closedUnitAnnulus s) (v : C.planeInclusion z ∈ C.surfaceOver (closedDisk s))
      :‖z‖ ≤ s := by
    rcases v with ⟨y, ⟨i, h⟩, w⟩|e
-   · exact C.diffeoOn_planeInclusion.injOn (C.puncturedPlane_subset_chart h)
-     (C.puncturedDisk_subset_chart (m z a).1) w ▸ closedDisk_mem.mp i
+   · have e := C.diffeoOn_planeInclusion.injOn (C.puncturedPlane_subset_chart h)
+       (C.puncturedDisk_subset_chart (m z a).1) w
+     exact e ▸ closedDisk_mem.mp i
    exact ((m z a).2 e).elim
 
 lemma trimmed_cover {y : C.ambientSurface × ℂ} (v : y ∈ C.zeroSection) :
@@ -195,7 +192,6 @@ lemma trimmed_cover {y : C.ambientSurface × ℂ} (v : y ∈ C.zeroSection) :
  · rcases le_total ‖z‖ s with e|e
    · exact Or.inl ⟨Or.inl ⟨_, ⟨closedDisk_mem.mpr e, h.2⟩, b⟩, r⟩
    exact Or.inr ⟨(z, 0), ⟨⟨e, mem_closedUnitDisk_iff.mp h.1⟩, rfl⟩, Prod.ext b r.symm⟩
-
  exact Or.inl ⟨Or.inr t, r⟩
 
 end HandleSites
@@ -224,7 +220,6 @@ lemma shrink
       (r.surface.sites.thickenedBase_maps.mono_left i))).congrNear (fun z h => (n z h).symm)
  have p : r.surface.LocalSheetModel (ScaledDisk.centered d) (f ∘ radialScaling s) A
    r.surface.chart := by
-
     refine ⟨c, ScaledDisk.closedDisk_centered d ▸ r.surface.diffeoOn.mono
       (r.surface.sites.zeroSectionOver_sub l),
       ((v.symm).left_nullFrameLoop.nullFrameLoop_after_scaling d l stamp.localDiffeoAt), ?_,
@@ -233,7 +228,6 @@ lemma shrink
     rw[ScaledDisk.validScales_rescaled]; apply eventually_nhdsSet_iff_forall.mpr
     exact fun x h => (n _ (mem_trimmedDisk d l h)).comp_tendsto (radialScaling
       s).continuous.continuousAt
-
  obtain ⟨y, b, w, o, r'⟩ := replace_stage_pattern r h u p ((dis_upperStages r h u).mono_left a)
  rw[before] at o
  have maps : MapsTo f K r.surface.image := by
@@ -250,14 +244,12 @@ lemma shrink
      exact Or.inr ⟨_, m, (n _ m).eq_of_nhds.symm⟩
    exact union_subset (union_subset_union a Subset.rfl)
       (by rintro _ ⟨_, w, rfl⟩; exact Or.inl (maps w))
-
  apply disjoint_left.mpr
  rintro _ ⟨k, z⟩ ⟨x, m, rfl⟩
  rw[o] at k
  rcases k with ⟨v, p, h⟩|a
  · have t := r.surface.diffeoOn.injOn (r.surface.sites.zeroSectionOver_sub l p)
-   (r.surface.sites.thickenedBase_maps (i m))
-       (h.trans (n _ m).eq_of_nhds.symm)
+       (r.surface.sites.thickenedBase_maps (i m)) (h.trans (n _ m).eq_of_nhds.symm)
    subst v
    have d' := r.surface.sites.trimmed_interior e m.1 p.1
    obtain ⟨u, h₂, rfl⟩ := small_line d m d'
@@ -277,7 +269,8 @@ lemma Admissible.trim {x : Tower} (a : x.Admissible) (b :¬x.IsTerminal)
       ∀ᶠs in 𝓝 (1:ℝ),∀x∈zeroSlice (closedUnitAnnulus s),r.surface.attachingBoundary.chart=ᶠ[𝓝
         x]f:=by
         apply eventually_zeroSlice_subset
-        erw[mem_nhdsSet_iff_forall]
+          (U := {x | r.surface.attachingBoundary.chart =ᶠ[𝓝 x] f})
+        rw [mem_nhdsSet_iff_forall]
         intro x i
         exact eventually_eventually_nhds.mpr (h.compactOpenNhds i)
     filter_upwards [r.surface.sites.fitsInside_near.filter_mono nhdsWithin_le_nhds,

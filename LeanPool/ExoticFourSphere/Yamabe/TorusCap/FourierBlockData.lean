@@ -34,6 +34,7 @@ def TangentialTrace.block (k : Fin 3 → ℤ) : TangentialTrace →L[ℝ] Coeffi
 section
 variable (t : TorusAngles) (k : Fin 3 → ℤ)
 
+/-- The covariant derivative on the coefficient pair for a fixed mode and direction. -/
 def nablaBlock (i : Fin 3) : CoefficientPair TangentialFiber →L[ℝ] CoefficientPair
   TangentialFiber :=
   freq k (Hexagonal.e i) • CoefficientPair.J + CoefficientPair.map (TangentialFiber.adjoint

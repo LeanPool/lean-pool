@@ -25,6 +25,7 @@ variable {K U V : Set ComplexPlanePair} {p : TorusParametrization} {H : Invarian
 namespace SupportedEmbedding
 variable (u : SupportedEmbedding H p K)
 
+/-- The attaching region of an assembled replacement. -/
 def attachingRegion : AttachingRegion where
  carrier := compactify '' K
  attachingMap := p.attachingMap
@@ -60,6 +61,7 @@ lemma f_anchor (x y : SquareBoundary) (s) (w : s ∈ I.closedInterval) :
    (solidTorus_needle (radius_mem a s w))))
 lemma isOpenEmbedding_motion : IsOpenEmbedding (φ q r) :=
     isOpenEmbedding_compactify.comp r.val.homeomorph.isOpenEmbedding
+/-- Transport a replacement patch correspondence by the ambient placement map. -/
 abbrev patchGraph (i) : CompactGraph
     ((q.replacement i).tori.drilledTorus ×ˢ i.val.closedInterval) (φ q r '' q.patch i) :=
  let v := (q.replacement i).patch.identification
@@ -78,6 +80,7 @@ theorem moves_patch_into_region i : φ q r '' q.patch i ⊆ u.attachingRegion.ca
  · exact interior_subset H
  obtain ⟨z, y, s, v, rfl⟩ := attachingBand u q r i ⟨t, H⟩; exact u.attachingRegion.maps_into _
 
+/-- The compactified image of the closed ball supporting the selected child embedding. -/
 abbrev coverBall i := compactify '' closedBall (b.center i) (b.radius i)
 lemma coverBall_subset i : coverBall q r b i ⊆ interior u.attachingRegion.carrier :=
     u.interior_region.symm ▸ image_mono (b.bin i)
@@ -85,6 +88,7 @@ theorem subset_coverBall i : (b.bank i).attachingRegion.carrier ⊆ interior (co
  rw [coverBall, inside_map _ isOpenEmbedding_compactify, interior_closedBall _ (b.pos i).ne'];
    exact image_mono (b.service i)
 
+/-- The perforated band provided by the replacement for the selected subinterval. -/
 def perforatedBand (i : k.intervals) :
     PerforatedBand u.attachingRegion a H.AdmitsEmbedding i.val (subinterval_subset i) where
  Index := (q.replacement i).Index
@@ -114,6 +118,7 @@ def perforatedBand (i : k.intervals) :
      (disjoint_image_of_injective isOpenEmbedding_compactify.injective (b.low ⟨i, v⟩))
  plugs := (q.replacement i).has_plug
 
+/-- Assemble the replacements into the refinement of the original band. -/
 def bandRefinement : BandRefinement H.AdmitsEmbedding u.attachingRegion I a k δ where
  band := perforatedBand u q r b
  patches_disjoint i j d := disjoint_image_of_injective (isOpenEmbedding_motion q r).injective

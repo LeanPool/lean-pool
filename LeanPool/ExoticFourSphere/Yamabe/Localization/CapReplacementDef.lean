@@ -40,6 +40,7 @@ def drumBase (p : Slope) : HybridGeometry DiskBundle :=
 def hexBase : HybridGeometry (ℝ × Tor3) :=
   HybridGeometry.ordinary (Solder.metric Hexagonal.frame)
 
+/-- A regular family of old-filling geometries matched at the tube and right boundary. -/
 structure InitialCapMatching (s : PairedFillings) where
   /-- B of `InitialCapMatching`, of type `ℝ → HybridGeometry (s.filling .old)`. -/
   b₂ : ℝ → HybridGeometry (s.filling .old)

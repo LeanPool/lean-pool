@@ -42,9 +42,11 @@ def dt₀ : Alternating CornerTangent ℝ 1 := Alternating.pull (ContinuousLinea
 /-- The value of `Alternating.pull (ContinuousLinearMap.snd ℝ _ _) Cyl.dt`. -/
 def dt₁ : Alternating CornerTangent ℝ 1 := Alternating.pull (ContinuousLinearMap.snd ℝ _ _) Cyl.dt
 
+/-- The first complex coframe form determined by the scale and shear coefficients. -/
 def MetricCoefficients.firstForm (d : MetricCoefficients) : Alternating CornerTangent ℂ 1 :=
   complexPair (d.firstScale • dp₀) (d.firstScale⁻¹ • (dt₀ - d.shearCoefficient • dt₁))
 
+/-- The second complex coframe built from the scale and shear coefficients. -/
 def MetricCoefficients.secondForm (d : MetricCoefficients) : Alternating CornerTangent ℂ 1 :=
   complexPair (d.secondScale • (dp₁ + d.shearCoefficient • dp₀)) (d.secondScale⁻¹ • dt₁)
 

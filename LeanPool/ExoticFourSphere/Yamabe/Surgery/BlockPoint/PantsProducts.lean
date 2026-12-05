@@ -54,6 +54,7 @@ deriving Inhabited
 
 namespace BlockPoint
 
+/-- Read the side label and two pants coordinates of a block point. -/
 @[expose] def tagged : BlockPoint ≃ Bool × Pants × Pants where
   toFun z := (z.block, z.coordinates)
   invFun x := mk x.1 x.2
@@ -131,6 +132,7 @@ def secondGet (e : Seam) (z : BlockPoint) : CollarProduct :=
 def sectorMap (s : Sector) (x : CornerCoord) : BlockPoint :=
   mk s.edge.block (Pants.cuff s.edge.cuff x.1, Pants.cuff s.cuff x.2)
 
+/-- The two collar coordinates of a block point in the specified sector. -/
 def sectorGet (s : Sector) (z : BlockPoint) : CornerCoord :=
   (Pants.inverseCollar s.edge.cuff z.coordinates.1, Pants.inverseCollar s.cuff z.coordinates.2)
 

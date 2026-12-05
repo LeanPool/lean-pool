@@ -22,6 +22,7 @@ open GeometricTopology.SmoothEmbedding
 noncomputable section
 namespace DifferentialTopology.Handles
 
+/-- The handle-slide result required to replace a framed attaching sphere by a column sum. -/
 def HandleSlidePrinciple :=
   ∀ {M Y : Type} [TopologicalSpace M] [SmoothRetract M] [CompactSpace M] [Nonempty M]
     [TopologicalSpace Y] [SmoothRetract Y] [CompactSpace Y] [Nonempty Y]
@@ -39,9 +40,11 @@ variable {I : Type} [Finite I] [DecidableEq I]
 
 /-- Abbreviation for `openExterior l ∩ openExterior p`. -/
 abbrev CommonExterior (l p : FramedTwoSpheres I M) := openExterior l ∩ openExterior p
+/-- The common exterior satisfies the degree-two sphere extension property. -/
 abbrev FillsExteriorLoops (l p : FramedTwoSpheres I M) :=
     SphereExtensionProperty ↥(CommonExterior l p) 2
 
+/-- The finger-move criterion used to obtain the common exterior filling property. -/
 def FingerMovePrinciple :=
   ∀ {M : Type} [TopologicalSpace M] [SmoothRetract M] [CompactSpace M] [Nonempty M]
    {I : Type} [Finite I] [DecidableEq I] [Nonempty I]
@@ -51,6 +54,10 @@ def FingerMovePrinciple :=
    ∃ e : M ≃ₜ M, IsAmbientIsotopyEnd e univ ∧
       AlgebraicallyDual l (mapAttachingFamily e p) D ∧ FillsExteriorLoops l (mapAttachingFamily e p)
 
+/--
+The Whitney-move criterion used to put algebraically dual attaching families into geometric
+position.
+-/
 def WhitneyMovePrinciple :=
   ∀ {M : Type} [TopologicalSpace M] [SmoothRetract M] [CompactSpace M] [Nonempty M]
    {I : Type} [Finite I] [DecidableEq I] [Nonempty I]
@@ -62,6 +69,7 @@ def WhitneyMovePrinciple :=
 
 variable {u : Trace X Y}
 
+/-- A trace presentation by two framed attaching families from a common middle level. -/
 def MiddlePairPresentation (u : Trace X Y) (spring : Prop) :=
   ∃ M : CompactLevel, SphereExtensionProperty M 1 ∧ SphereExtensionProperty M 2 ∧
   ∃ (I : Type) (_ : Finite I) (_ : DecidableEq I) (l p : FramedTwoSpheres I M) (D : I → M →
@@ -78,7 +86,7 @@ abbrev AlgebraicallyDualPresentation (u : Trace X Y) := MiddlePairPresentation u
 abbrev PresentationWithExteriorFillings (u : Trace X Y) := MiddlePairPresentation u True
 
 omit [DecidableEq I] in
-lemma SphereTrace.sphereExtension_lower_exterior [Nonempty Y] (a : SphereTrace u)
+lemma SphereTrace.sphereExtension_lower_exterior (a : SphereTrace u)
     {s : Trace M X} (t : RealizesAttachingSpheres s l) [Nonempty M] :
    SphereExtensionProperty ↥(openExterior l) 2 :=
  let ⟨_, _, b, _⟩ := t
@@ -87,7 +95,7 @@ lemma SphereTrace.sphereExtension_lower_exterior [Nonempty Y] (a : SphereTrace u
    h.toHomeomorph)
 
 omit [DecidableEq I] in
-lemma SphereTrace.sphereExtension_upper_exterior [Nonempty Y] (a : SphereTrace u)
+lemma SphereTrace.sphereExtension_upper_exterior (a : SphereTrace u)
     {s : Trace M Y} (t : RealizesAttachingSpheres s p) [Nonempty M] :
     SphereExtensionProperty ↥(openExterior p) 2 :=
  let ⟨_, _, b, _⟩ := t
@@ -108,7 +116,7 @@ lemma exists_algebraically_dual_presentation [Nonempty Y] (m : HandleSlidePrinci
  exact ⟨M, k, r, I, _, _, l, _, _, _, _, f, a.sphereExtension_lower_exterior t,
    a.sphereExtension_upper_exterior y, t, y, v, nofun⟩
 
-lemma exists_presentation_with_exterior_fillings [Nonempty Y] (d : FingerMovePrinciple)
+lemma exists_presentation_with_exterior_fillings (d : FingerMovePrinciple)
     (a : SphereTrace u) (p : AlgebraicallyDualPresentation u) :
     PresentationWithExteriorFillings u := by
  obtain ⟨M, e, j, I, _, _, l, r, D, s, t, h, w, v, q, y, k, _⟩ := p
@@ -123,15 +131,15 @@ lemma exists_presentation_with_exterior_fillings [Nonempty Y] (d : FingerMovePri
  have : CommonExterior l r = openExterior l := by simp [CommonExterior, openExterior, coreImages]
  rwa [this]
 
-lemma PresentationWithExteriorFillings.homeomorphic_sphere [Nonempty Y] (w : WhitneyMovePrinciple)
+lemma PresentationWithExteriorFillings.homeomorphic_sphere (w : WhitneyMovePrinciple)
    (a : SphereTrace u) (p : PresentationWithExteriorFillings u) :
    Nonempty (Y ≃ₜ unitEuclideanSphere 5) := by
  obtain ⟨M, e, _, I, _, _, l, r, D, s, t, h, _, _, ⟨_, _, b, _⟩, ⟨_, _, d, _⟩, _, f⟩ := p
  obtain ⟨_, n⟩ := a.parametrizesSource
  suffices v : Nonempty (X ≃ₜ Y) from v.map fun j => (n.toHomeomorph.trans j).symm
  by_cases k : Nonempty I
- · obtain ⟨_, _, _, z⟩ := w h e (f trivial) (b.exists_productOrientation h.dimension n)
-   (b.exists_exterior_chart n)
+ · obtain ⟨_, _, _, z⟩ :=
+     w h e (f trivial) (b.exists_productOrientation h.dimension n) (b.exists_exterior_chart n)
    exact ⟨(z.cancels_top b d).choose⟩
  have := not_nonempty_iff.mp k
  obtain ⟨v, _⟩ := b.homeomorph_of_empty_index

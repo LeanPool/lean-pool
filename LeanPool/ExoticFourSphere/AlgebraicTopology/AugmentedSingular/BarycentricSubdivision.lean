@@ -33,6 +33,7 @@ abbrev center : Δ (n + 1) := simplexSet.barycenter
 /-- Abbreviation for `A.κ a center`. -/
 abbrev barycenterImage (a : Fin (n + 1) → X) := A.κ a center
 
+/-- Subdivide a tuple chain recursively by coning its subdivided boundary to the barycenter. -/
 def subdivideTuples : ∀ n, (complex k X).M n →ₗ[k] (complex k X).M n
  | 0 => LinearMap.id
  | n + 1 => linearExtend fun a => cone (barycenterImage A a) (subdivideTuples n ((complex k X).d
@@ -56,6 +57,7 @@ lemma commutes_boundary (x : (complex k X).M (n + 1)) : (complex k X).d
      (complex k X).sq, map_zero]
 /-- Tuple subdivision defined by `⟨subdivideTuples A _, commutes_boundary A⟩`. -/
 def tupleSubdivision : Hom (complex k X) (complex k X) := ⟨subdivideTuples A _, commutes_boundary A⟩
+/-- The tuple chain homotopy from the identity to barycentric subdivision. -/
 def tupleHomotopy : ChainHomotopy (Hom.id _) (tupleSubdivision A (k := k)) :=
     Fill.chainHomotopy (Hom.id _) (tupleSubdivision A) (fun _ =>
       barycenterImage A) (by simp [tupleSubdivision, subdivideTuples, AugmentedComplex.Hom.id])

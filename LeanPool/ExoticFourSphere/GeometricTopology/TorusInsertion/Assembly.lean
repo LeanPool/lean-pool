@@ -58,11 +58,13 @@ The local drilled torus is
 -/
 def localDrilledTorus (p : C.sites) :=
     (parentReplacement A.o).e p '' (A.localReplacements p).drilledTorus
+/-- The local attaching boundary placed in the ambient chart of the insertion. -/
 def localAttachment (s : ValidScales δ ρ) (f : angleMaps C) (p : C.sites) :=
     insertionChart p '' localBoundary s f p
 
 -- transform base
 
+/-- The compact graph identifying a drilled local torus with its attaching boundary. -/
 def sub (p : C.sites) : CompactGraph (A.localDrilledTorus p) (localAttachment s f p) :=
   (CompactGraph.ofInjection (A.identifications p).dom_compact ((parentReplacement A.o).e p)
    (((parentReplacement A.o).cont p).mono sdiff_subset) rfl
@@ -88,7 +90,6 @@ lemma parentGraph_agrees (p) :
   (parentGraph A.o).Agrees (A.sub p) := by
  intro x g y l a d
  constructor <;> rintro rfl
-
  · have t := (A.sub p).mem_source d
    obtain ⟨v, w, rfl⟩ := has_gate (p := p) A.o ((parentGraph A.o).mem_source a)
      (image_mono sdiff_subset t)
@@ -114,6 +115,7 @@ lemma localGraphs_agree (p q : C.sites) : (A.sub p).Agrees (A.sub q) := by
 
 /-- Composite replacement defined by `(parentReplacement A.o).compose A.localReplacements`. -/
 def compositeReplacement := (parentReplacement A.o).compose A.localReplacements
+/-- The boundary markings of a family of local replacements with the chosen circle rotation. -/
 def boundaryMarkings (R : CircleHomeomorphism) : BoundaryMarkings C.Outlet where
     outerMeridian := Homeomorph.refl _
     outerLongitude := R
@@ -123,8 +125,10 @@ def boundaryMarkings (R : CircleHomeomorphism) : BoundaryMarkings C.Outlet where
 lemma compatible_markings (R : CircleHomeomorphism) : MarkedReplacement
     (attachingMaps s f R) A.compositeReplacement (A.boundaryMarkings R) := by
  let d := CompactGraph.glueFamily finite_univ A.sub (fun _ _ _ _ => A.localGraphs_agree ..)
- let z := (parentGraph A.o).glueUnion d (by intro _ _ _ _ a b; obtain ⟨p, _, v⟩ :=
-   b; exact A.parentGraph_agrees p a v)
+ let z := (parentGraph A.o).glueUnion d (by
+   intro _ _ _ _ a b
+   obtain ⟨p, _, v⟩ := b
+   exact A.parentGraph_agrees p a v)
  refine ⟨z.cast ?_ ?_, ?_,?_⟩
  · rw [biUnion_univ]; exact ((parentReplacement A.o).drilledTorus_compose A.localReplacements).symm
  · rw [biUnion_univ]; exact (boundary_decomposition s f R).symm
@@ -136,8 +140,8 @@ lemma compatible_markings (R : CircleHomeomorphism) : MarkedReplacement
 end LocalReplacements
 
 theorem exists_filling (s : ValidScales δ ρ) (f : angleMaps C)
-   (v :∀ p, f p TorusFactor.second = 1) (t :∀ p, Continuous (f p TorusFactor.first))
-   (u : Prop) (a : u →∀ p, f p TorusFactor.first = 1) (R : CircleHomeomorphism) :
+   (v : ∀ p, f p TorusFactor.second = 1) (t : ∀ p, Continuous (f p TorusFactor.first))
+   (u : Prop) (a : u → ∀ p, f p TorusFactor.first = 1) (R : CircleHomeomorphism) :
     TiltData (attachingMaps s f R) u := by
  choose W m d y h using fun p => exists_marked_replacement s _ (v p) (t p)
  choose b g k using fun p => (d p).exists_marked_correspondence

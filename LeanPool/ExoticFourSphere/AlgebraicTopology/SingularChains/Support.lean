@@ -40,6 +40,7 @@ variable (A B : Set X)
 /-- The subset of `f` satisfying `∀ t, f t ∈ A`. -/
 def simplicesIn (n) : Set (SingularSimplex X n) := { f | ∀ t, f t ∈ A }
 variable (R)
+/-- The singular subcomplex spanned by simplices contained in the subset. -/
 def subcomplexOf : Subcomplex (singularComplex R X) where
  scope n := carrier R (simplicesIn A n)
  domain n _ := by

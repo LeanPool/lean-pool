@@ -29,6 +29,7 @@ inductive Bend
 | neg | zero | pos
 deriving DecidableEq
 
+/-- The integer displacement sign associated with the bend. -/
 def Bend.int : Bend → ℤ
 | neg => -1
 | zero => 0

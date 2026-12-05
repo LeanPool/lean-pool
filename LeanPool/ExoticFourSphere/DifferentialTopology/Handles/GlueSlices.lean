@@ -68,6 +68,7 @@ def movingBoundary (u : ℝ × X → X) (a b : ℝ) (f : X → ℝ)
 variable {V : Type} [TopologicalSpace V] [CompactSpace V] [T2Space V]
  {d : V → X}
 
+/-- The chart points that map into either endpoint level or the exterior region. -/
 def endpointOrExterior (f : X → ℝ) (a b : ℝ) (E : Set X) (d : V → X) :=
  {v | f (d v) = a ∨ f (d v) = b ∨ d v ∈ E}
 

@@ -176,6 +176,7 @@ open ChartDomain
 /-- The subset of `z : attachingChartDomain n m` satisfying `‖z.2‖ < δ`. -/
 abbrev openAttachingDomain (δ : ℝ) (n m : ℕ) := {z : attachingChartDomain n m | ‖z.2‖ < δ}
 
+/-- The chart domain for the open exterior or the selected attaching component. -/
 abbrev germ (f : AttachingMaps k h X) (g : AttachingMaps h k Y) (c : X → Y)
     (δ : ℝ) : Option I → ChartDomain Y
   | none => chartDomain c (openExterior f) (closedExterior f)

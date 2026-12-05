@@ -46,6 +46,7 @@ structure Config where
   maxSteps : Nat := 500
   deriving Inhabited
 
+/-- Elaborate the user configuration of the differentiation tactic. -/
 declare_config_elab elabConfig Config
 
 initialize registerTraceClass `dy
@@ -193,6 +194,7 @@ structure Rule where
   params? : Option (Nat × Nat) := none
   deriving Inhabited
 
+/-- The configuration and indexed rule collection used during differentiation. -/
 structure Context extends Ops where
   /-- Config of `Context`, of type `Config`. -/
   config : Config
@@ -312,6 +314,7 @@ structure Step where
   proof : Expr
   /-- Args of `Step`, of type `Array Arg`. -/
   args : Array Arg
+  /-- The replacement expression of the indexed rule. -/
   rhs : Expr
   deriving Inhabited
 
@@ -432,6 +435,7 @@ def step? (ctx : Context) (p : Focus) : MetaM (Option Step) := do
 
 /-- The rewrite with `rhs`. -/
 structure Rewrite where
+  /-- The resulting expression after a rewrite. -/
   rhs : Expr
   /-- Proof of `old = rhs`. -/
   proof : Expr

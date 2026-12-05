@@ -6,6 +6,7 @@ Authors: OpenAI
 module
 
 public import LeanPool.ExoticFourSphere.GeometricTopology.PeriodicCurve.Parametrization
+import Mathlib.Order.Interval.Set.IsoIoo
 
 /-!
 Local Euclidean charts on the square boundary, the open solid torus and their products.
@@ -45,7 +46,6 @@ lemma euclideanAt_complexCircle (x : DifferentialTopology.unitCircle) :
    exact (circleParam_eq_of_close (show |g u - g v|<1 by
      unfold g; rw[abs_lt]; constructor<;>linarith[(k u).prop.1, (k u).prop.2, (k v).prop.1,
        (k v).prop.2])).mp j
-
  have h := EuclideanAt.of_model (n := 1) (by simp) a (k.symm ⟨0, by norm_num⟩)
  simpa [g] using h
 
@@ -53,7 +53,7 @@ lemma euclideanAt_squareBoundary (x : SquareBoundary) : EuclideanAt 1 x :=
  circleEquiv.symm_apply_apply x ▸ (euclideanAt_complexCircle (circleEquiv x)).transport _
    circleEquiv.symm.isOpenEmbedding
 
-variable {X Y : Type} [TopologicalSpace X][TopologicalSpace Y] {m n : ℕ}
+variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] {m n : ℕ}
 
 /-- Combine two local Euclidean claims. -/
 lemma euclideanAt_prod {x : X} {y : Y} (u : EuclideanAt m x) (v : EuclideanAt n y) : EuclideanAt
@@ -63,7 +63,7 @@ lemma euclideanAt_prod {x : X} {y : Y} (u : EuclideanAt m x) (v : EuclideanAt n 
  exact EuclideanAt.of_model (by simp [CoordinateSpace]) (a.prodMap b) (t, s)
 
 lemma euclideanAt_normedSpace {E : Type}
-    [NormedAddCommGroup E][NormedSpace ℝ E][FiniteDimensional ℝ E]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (dim : Module.finrank ℝ E = n) (x : E) : EuclideanAt n x := EuclideanAt.of_model dim .id _
 
 lemma euclideanAt_openSolidTorus (x : OpenSolidTorus) : EuclideanAt 3 x :=
@@ -72,14 +72,14 @@ lemma euclideanAt_bandSpace (x : BandSpace) : EuclideanAt 4 x :=
     euclideanAt_prod (n := 1) (euclideanAt_openSolidTorus _) (euclideanAt_normedSpace (by simp) _)
 
 /-- Open set from a larger closed map -/
-lemma isOpen_image_of_injOn (u :∀ x : X, EuclideanAt n x) (v :∀ y : Y, EuclideanAt n y)
+lemma isOpen_image_of_injOn (u : ∀ x : X, EuclideanAt n x) (v :∀ y : Y, EuclideanAt n y)
    {K A : Set X} {f : X → Y} (h : ContinuousOn f K) (j : InjOn f K)
     (l : A ⊆ K) (o : IsOpen A) : IsOpen (f '' A) := isOpen_iff_mem_nhds.mpr <| by
  rintro _ ⟨x, i, rfl⟩
  exact image_mem_nhds (u _) (v _) (h.mono l) (j.mono l) (o.mem_nhds i)
 
-lemma interior_image_of_injOn [T2Space X][T2Space Y]
-    (u :∀ x : X, EuclideanAt n x) (v :∀ y : Y, EuclideanAt n y)
+lemma interior_image_of_injOn [T2Space X] [T2Space Y]
+    (u : ∀ x : X, EuclideanAt n x) (v :∀ y : Y, EuclideanAt n y)
     {K : Set X} {f : X → Y} (c : IsCompact K) (h : ContinuousOn f K) (j : InjOn f K) :
     interior (f '' K) = f '' interior K := by
  let p := CompactGraph.ofInjection c f h rfl j

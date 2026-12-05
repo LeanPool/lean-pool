@@ -42,6 +42,7 @@ syntax (name := dyChain) &"dy_chain" ppSpace ident ppSpace ident (ppSpace prio)?
 The identifiers are the names of `f` and `i`. -/
 syntax (name := dyEval) &"dy_eval" ppSpace ident ppSpace ident (ppSpace prio)? : attr
 
+/-- The three registration forms for a differentiation rule. -/
 inductive Kind where
   | direct
   | chain (inner outer : Name)
@@ -63,6 +64,7 @@ structure Entry where
   spec : Spec
   deriving Inhabited
 
+/-- The scoped registry of differentiation rules and their registration forms. -/
 initialize ext : SimpleScopedEnvExtension Entry (List Entry) ← registerSimpleScopedEnvExtension {
   initial := []
   addEntry es e := e :: es

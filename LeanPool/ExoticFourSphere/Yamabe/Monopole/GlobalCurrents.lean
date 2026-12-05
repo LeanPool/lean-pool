@@ -48,6 +48,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 abbrev chosen (a : TwistedAlmostKahler E) (θ : E →L[ℝ] E4) : SpinGaugeGroup :=
   SpinGaugeGroup.split (a.adapt θ)
 
+/-- The pair of defect current three-forms expressed in the chosen spin frame. -/
 def raw (φ : Spinor → ℂ) (b : Spinor → Spinor →L[ℝ] ℝ)
     (a : TwistedAlmostKahler E) (h : ℝ) (θ : E →L[ℝ] E4)
     (v : Spinor) (n : E →L[ℝ] Spinor) : Alternating E ℝ 3 × Alternating E ℝ 3 :=

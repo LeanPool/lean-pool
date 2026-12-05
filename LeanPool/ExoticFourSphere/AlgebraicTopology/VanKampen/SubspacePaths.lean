@@ -24,6 +24,7 @@ variable {X Y W Z : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [TopologicalSpace Z] [TopologicalSpace W]
 variable {x y z w : X} {a b c d : Y}
 
+/-- Take the homotopy class of a path. -/
 scoped notation "α⦃" p "⦄" => Path.Homotopic.Quotient.mk p
 
 /-- A path class with a representative in the indicated subspace. -/

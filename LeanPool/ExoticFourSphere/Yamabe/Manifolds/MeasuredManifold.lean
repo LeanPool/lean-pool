@@ -40,6 +40,7 @@ universe u v
 
 -- Don't reuse `venue` both as a sub-command and command, to keep
 -- parser simple. Generate `variable` directly in both macros.
+/-- Declare a measured manifold variable with the specified model and regularity. -/
 syntax "venue" (noWs ".{" level "}")? ppSpace ident ppSpace term:max
     (ppSpace "(" &"n" " := " term ")")? : command
 
@@ -57,6 +58,7 @@ macro_rules
       [MeasurableSpace $X] [T2Space $X] [SecondCountableTopology $X]
       [LocallyCompactSpace $X] [BorelSpace $X] [Unparameterized $X] [RegularModel $X $n])
 
+/-- Declare a measured manifold and its model space with separate universe parameters. -/
 syntax "venues" (noWs ".{" level ", " level "}")? ppSpace ident ppSpace ident
     (ppSpace "(" &"n" " := " term ")")? : command
 

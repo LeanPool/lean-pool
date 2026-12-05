@@ -19,7 +19,7 @@ noncomputable section
 namespace DifferentialTopology.Handles
 
 lemma _root_.ExoticFourSphere.DifferentialTopology.EmbeddingOn.frame {X Y : Type}
-    [TopologicalSpace X][SmoothRetract X][TopologicalSpace Y][SmoothRetract Y]
+    [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y]
      {f : X → Y} {K : Set X}
      (h : EmbeddingOn f K) (k : IsCompact K)
     {x : X} (m : x ∈ K) :
@@ -29,7 +29,7 @@ lemma _root_.ExoticFourSphere.DifferentialTopology.EmbeddingOn.frame {X Y : Type
  refine ⟨?_, mem_image_of_mem _⟩
  rintro ⟨z, w, e⟩; rwa[←b.injOn (a w) i e]
 
-variable {g h h' g': FramedCircle} {W U V L : Set complexTwoSpace} {B : Set ℂ}
+variable {g h h' g' : FramedCircle} {W U V L : Set complexTwoSpace} {B : Set ℂ}
 
 /-- Local description of a sheet near its framed boundary circle. -/
 def BoundaryModel (g : FramedCircle) (W : Set complexTwoSpace) (B : Set ℂ) : Prop :=
@@ -41,7 +41,7 @@ lemma BoundaryModel.congrNear (d : BoundaryModel g W B) (a : SameBoundaryGerm h.
     BoundaryModel h W B := by
  intro x i; filter_upwards [a.compactOpenNhds i, d x i] with u e b; rwa [e]
 lemma BoundaryModel.coincide (d : BoundaryModel g W B)
-     (a:∀ z∈g.support,∀ᶠw in 𝓝 z, w∈V ↔ w∈W) : BoundaryModel g V B:=fun _ i=>
+     (a : ∀ z ∈ g.support, ∀ᶠ w in 𝓝 z, w ∈ V ↔ w ∈ W) : BoundaryModel g V B:=fun _ i=>
   (d _ i).mp ((g.diffeoOn.smoothAt _ i).continuousAt.eventually (a _ (mem_image_of_mem _
     i))|>.mono fun _ h k => h.trans k)
 
@@ -101,8 +101,8 @@ lemma union (a : HasBoundaryModel g W) (b : HasBoundaryModel g U) : HasBoundaryM
  intro x i
  filter_upwards[a x i, b x i] with _ l r h e
  exact e.elim (l h) (r h)
-lemma iUnion {I : Type}[Finite I] {W : I → Set complexTwoSpace}
-    (a :∀ i, HasBoundaryModel g (W i)) : HasBoundaryModel g (⋃i, W i) := by
+lemma iUnion {I : Type} [Finite I] {W : I → Set complexTwoSpace}
+    (a : ∀ i, HasBoundaryModel g (W i)) : HasBoundaryModel g (⋃i, W i) := by
  intro x i
  filter_upwards[eventually_all.mpr fun j => a j x i] with _ l r w
  obtain ⟨j, e⟩ := mem_iUnion.mp w
@@ -111,7 +111,7 @@ lemma iUnion {I : Type}[Finite I] {W : I → Set complexTwoSpace}
 lemma mono (a : HasBoundaryModel g W) (b : V ⊆ W) : HasBoundaryModel g V := fun _ i =>
    (a _ i).mono fun _ h y z => h y (b z)
 
-lemma of_avoiding_neighborhoods (b :∀ x ∈ g.support, Wᶜ ∈ 𝓝 x) : HasBoundaryModel g W := fun _ i =>
+lemma of_avoiding_neighborhoods (b : ∀ x ∈ g.support, Wᶜ ∈ 𝓝 x) : HasBoundaryModel g W := fun _ i =>
   ((g.tend i).eventually (b _ (g.base_rim i))).mono fun _ h _ => h
 lemma disj (c : IsClosed W) (d : Disjoint g.support W) : HasBoundaryModel g W :=
  of_avoiding_neighborhoods fun _ i => c.isOpen_compl.mem_nhds (disjoint_left.mp d i)
@@ -201,7 +201,6 @@ lemma FramedSurface.face (t : FramedSurface) {i j : t.Outlet} (n : i ≠ j) : Op
     ((t.sites.outletChart_diffeoOn j.2 j.1.prop (t.smoothTwists _ j.1.prop j.2)).smoothAt _
       (boundary_subset_attachingCircle d)).continuousAt.eventually
       (o.mem_nhds (p (t.sites.outletChart_maps j.2 j.1.prop (boundary_subset_attachingCircle d))))
-
  filter_upwards[(continuousAt_fst (p := (x, y))).eventually u, continuousAt_snd.eventually v]
    with z h k l s q
  have w := r.injOn h k q
@@ -318,11 +317,9 @@ lemma face (h : x.Admissible) : Pairwise
  | @attach m r a H =>
    intro ⟨i, l⟩ ⟨j, k⟩ n
    change OppositeCollars ((a i).terminalBoundary l) ((a j).terminalBoundary k)
-
    by_cases d : i = j
    · subst j
      exact H i (h.sub i) (mt (congrArg _) n)
-
    rcases (h.sub i).collapse l with l'|l'
    swap;· exact .disj ((h.sibling_interior_disjoint d).mono l' ((a j).outlet_subset k))
    rcases (h.sub j).collapse k with k'|k'
@@ -347,12 +344,10 @@ lemma hasBoundaryModel (h : x.Admissible) (i : x.Terminal) : HasBoundaryModel
    intro j
    by_cases n : i = j
    · subst j; exact H i (h.sub i) k
-
    rcases (h.sub i).collapse k with t|t
    swap
    · exact .disj (a j).compact_support.isClosed ((h.sibling_interior_disjoint n).mono_left t)
    rw[t.2]
-
    refine (h.there n).transfer_boundaryModel (b.mono ((h.entry_interiorSupport j).trans r.nostrict))
       (h.sub j).boundaryModel (boundaryDomain_sub _) (a j).compact_support.isClosed ?_
    rw[←h.contact j]

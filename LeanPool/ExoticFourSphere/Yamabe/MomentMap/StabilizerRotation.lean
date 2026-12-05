@@ -252,6 +252,7 @@ structure SpecialUnitaryRotation where
   b : ℂ
   unitary : a ^ 2 + b.normSq = 1
 
+/-- Inversion of the unitary rotation by negating its off-diagonal parameter. -/
 def SpecialUnitaryRotation.inv (g : SpecialUnitaryRotation) : SpecialUnitaryRotation :=
     ⟨g.a, -g.b, by simpa using g.unitary⟩
 
@@ -267,6 +268,10 @@ theorem SpecialUnitaryRotation.det_eq_one (g : SpecialUnitaryRotation) :
 def spin2 (g : SpecialUnitaryRotation) (u : Fin 2 → ℂ) : Fin 2 → ℂ :=
   ![g.a * u 0 + g.b * u 1, -conj g.b * u 0 + g.a * u 1]
 
+/--
+The three-dimensional action of the unitary rotation given by the quadratic spin
+representation.
+-/
 def spin3 (g : SpecialUnitaryRotation) (u : Fin 3 → ℂ) : Fin 3 → ℂ :=
   let a : ℂ := g.a
   let b := g.b

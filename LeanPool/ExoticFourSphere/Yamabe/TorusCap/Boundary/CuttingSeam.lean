@@ -87,6 +87,7 @@ def q : (i.prod i').Configurations →ᴬ[ℝ] p.TraceSpace :=
 def t (k : Fin M) : (i.prod i').Configurations →ᴬ[ℝ] TangentialTraceSpace k.succ :=
   a.τ b k.succ
 
+/-- The difference of the two cutting output jets, transported to the seam trace space. -/
 def d (k : Fin M) : (i.prod i').EquationSpace →L[ℝ] TangentialTraceSpace k.succ :=
   (shift (by simp)).comp
     ((a.outputJets k).comp (ContinuousLinearMap.fst ℝ _ _) -

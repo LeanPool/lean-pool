@@ -96,9 +96,11 @@ lemma shiftedParam_ne_basepoint {t} (i : t ∈ K) : complexCircleEquiv
  rw[complexCircleEquiv_shiftedParam, circleParam_add]
  have a : t ≠ 0 := i.1.ne'
  intro h
- have r : (k + t) = k := (circleParam_eq_of_close (abs_lt.mpr (by rw[mem_Ioo] at i;
-   constructor<;>linarith))).mp
-     (circleParam_add k t|>.trans h)
+ have close : |k + t - k| < 1 := by
+   rw [abs_lt]
+   exact ⟨by linarith [i.1], by linarith [i.2]⟩
+ have r : (k + t) = k := (circleParam_eq_of_close close).mp
+   ((circleParam_add k t).trans h)
  grind
 
 lemma exists_angleLift {f : CircleHomeomorphism} (b : f (shiftedParam k 0) = shiftedParam k 0) :
@@ -117,10 +119,11 @@ lemma exists_angleLift {f : CircleHomeomorphism} (b : f (shiftedParam k 0) = shi
    exact complexCircleEquiv.injective (by rw[complexCircleEquiv_shiftedParam]; simp only [v,
      add_sub_cancel, circleParam_argumentLift])
  intro t i
-
+ have interiorPoint : t ∈ interior (Icc (0 : ℝ) 1) := by
+   rw [interior_Icc]
+   exact i
  have a : ContinuousAt (shiftedParam k) t :=
-   (periodicCurve_shiftedParam k).cont.continuousAt (mem_interior_iff_mem_nhds.mp (by rw
-     [interior_Icc]; exact i))
+   (periodicCurve_shiftedParam k).cont.continuousAt (mem_interior_iff_mem_nhds.mp interiorPoint)
  have c := (smoothAt_argumentLift (n i)).continuousAt.comp_of_eq
    (complexCircleEquiv.continuous.continuousAt.comp_of_eq (f.continuous.continuousAt.comp a) (y
      := f (shiftedParam k t)) rfl)
@@ -171,7 +174,6 @@ theorem extend_increasing_lift (p : AngleLift k f v) (a : StrictMonoOn v K) :
       exact ⟨⟨y, Ioo_subset_Icc_self r⟩, Subtype.ext ((e r).trans d)⟩
     · exact ⟨⟨0, t⟩, Subtype.ext z⟩
     exact ⟨⟨1, t⟩, Subtype.ext u⟩
-
  refine ⟨l, ⟨continuousOn_iff_continuous_domRestrict.mpr ?_, i, by rw[u, z, zero_add]⟩, z,?_⟩
  · exact continuous_subtype_val.comp
     (StrictMono.orderIsoOfSurjective a (fun x y o => i x.prop y.prop o) surj).continuous
@@ -191,11 +193,12 @@ def interpolate (ℓ : unitInterval) (s t : ℝ) := (1-ℓ.val)*s+ℓ.val*t
 @[fun_prop] lemma continuous_interpolate : Continuous fun p : (↥unitInterval×ℝ)×ℝ =>
   interpolate p.1.1 p.1.2 p.2 := by unfold interpolate; fun_prop
 
-lemma interpolate_soft {ℓ : unitInterval} (p : 0<ℓ.val) {x x' y y': ℝ} (a : x ≤ x') (b : y < y') :
+lemma interpolate_soft {ℓ : unitInterval} (p : 0 < ℓ.val) {x x' y y' : ℝ}
+    (a : x ≤ x') (b : y < y') :
     interpolate ℓ x y < interpolate ℓ x' y' :=
  add_lt_add_of_le_of_lt (mul_le_mul_of_nonneg_left a (sub_nonneg.mpr ℓ.prop.2))
    (mul_lt_mul_of_pos_left b p)
-lemma interpolate_strong (ℓ : unitInterval) {x x' y y': ℝ} (a : x < x') (b : y < y') :
+lemma interpolate_strong (ℓ : unitInterval) {x x' y y' : ℝ} (a : x < x') (b : y < y') :
     interpolate ℓ x y < interpolate ℓ x' y' := by
  rcases ℓ.prop.1.eq_or_lt with h|h
  · obtain rfl : ℓ = 0 := Subtype.ext h.symm
@@ -208,7 +211,6 @@ lemma joined_refl_of_increasing_lift (p : AngleLift k f v) (a : StrictMonoOn v K
  have i : l 1 = 1 := r.add_one.trans (by rw[t, zero_add])
  have x (d : unitInterval) : IncreasingLift fun s => k + interpolate d (l s) s :=
    ⟨by have q := r.cont; unfold interpolate; fun_prop, fun _ h _ g m => by
-
      exact add_lt_add_right (interpolate_strong d (r.mono h g m) m) k, by rw[t, i]; simp⟩
  let g (d : unitInterval) : CircleHomeomorphism := (periodicCurve_shiftedParam
    k).homeomorphOfParametrizations (x d).periodicCurve_squareBoundary
@@ -248,8 +250,12 @@ lemma not_strictMonoOn (p : Reflection f) (g : AngleLift k f v) :
  obtain ⟨x, h⟩ := p.flips
  obtain ⟨t, i, rfl⟩ := (periodicCurve_shiftedParam k).surj x
  have j : t ∈ K := by
-   refine ⟨i.1.lt_of_ne (by rintro rfl; exact h g.base), i.2.lt_of_ne (by rintro rfl; rw [←
-     (periodicCurve_shiftedParam k).endpoints_eq] at h; exact h g.base)⟩
+   refine ⟨i.1.lt_of_ne ?_, i.2.lt_of_ne ?_⟩
+   · rintro rfl
+     exact h g.base
+   · rintro rfl
+     rw [← (periodicCurve_shiftedParam k).endpoints_eq] at h
+     exact h g.base
  have a : v (v t) = t := injOn_shiftedParam k (g.maps (g.maps j)) j
    (by rw[←g.rule _ (g.maps j),←g.rule _ j, p.invol])
  rcases lt_trichotomy (v t) t with b|b|b

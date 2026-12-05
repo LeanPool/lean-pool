@@ -20,7 +20,7 @@ noncomputable section
 namespace DifferentialTopology.Handles
 
 variable {X Y K L V U : Set complexTwoSpace}
-lemma HasInessentialNeighborhood.smaller {X : Type}[TopologicalSpace X] {U V K : Set X}
+lemma HasInessentialNeighborhood.smaller {X : Type} [TopologicalSpace X] {U V K : Set X}
     (w : HasInessentialNeighborhood U K) (v : V ⊆ K) : HasInessentialNeighborhood U V := by
  obtain ⟨w, o, i, r⟩ := w; exact ⟨_, o, v.trans i, r⟩
 
@@ -34,12 +34,12 @@ lemma HasInessentialNeighborhood.hasInessentialNeighborhoods (w : HasInessential
   X) : HasInessentialNeighborhoods V X := fun _ v _ => w.smaller v
 
 lemma proper_inter
-   (p : IsOpen (V\X)) (k : IsCompact K) (u : K ⊆ V) :
+   (p : IsOpen (V \ X)) (k : IsCompact K) (u : K ⊆ V) :
     IsCompact (K ∩ X) := by
  convert k.diff p using 1; grind
 
 lemma HasInessentialNeighborhoods.adjoin
-    (p : IsOpen (V\X)) (v : X ⊆ V)
+    (p : IsOpen (V \ X)) (v : X ⊆ V)
     (w : HasInessentialNeighborhoods V X) (k : IsCompact K) (a : HasInessentialNeighborhood V K)
     (i : IsPreconnected (X ∩ K)) :
    HasInessentialNeighborhoods V (X ∪ K) := by
@@ -52,9 +52,9 @@ lemma HasInessentialNeighborhoods.adjoin
  exact (HasInessentialNeighborhood.union h k (e.symm ▸ i) (w _ inter_subset_right h) a).smaller
    (by grind)
 
-lemma HasInessentialNeighborhoods.union (p : IsOpen (V\X)) (v : X ⊆ V)
+lemma HasInessentialNeighborhoods.union (p : IsOpen (V \ X)) (v : X ⊆ V)
     (w : HasInessentialNeighborhoods V X)
-   (q : IsOpen (V\Y)) (u : Y ⊆ V) (h : HasInessentialNeighborhoods V Y)
+   (q : IsOpen (V \ Y)) (u : Y ⊆ V) (h : HasInessentialNeighborhoods V Y)
    (k : IsCompact (X ∩ Y)) (i : IsPreconnected (X ∩ Y)) :
    HasInessentialNeighborhoods V (X ∪ Y) := by
  intro A m k'
@@ -74,7 +74,6 @@ lemma HasInessentialNeighborhoods.join
    HasInessentialNeighborhoods V (X ∪⋃i ∈ S, Y i) := by
  induction S, s using Finite.induction_on with
  | empty => simp; exact w
-
  | @insert i S n s ih =>
    have m := mem_insert i S
    have r := subset_insert i S
@@ -184,7 +183,6 @@ lemma all : b.extend.support = G.support ∪⋃j : G.Terminal, (a j).support := 
  rw[b.wall_eq]
  apply Subset.antisymm (union_subset_union Subset.rfl (iUnion_mono fun _ => Tower.nostrict _))
  refine union_subset subset_union_left (iUnion_subset fun j =>?_)
-
  rw[(a j).support_eq_union]
  exact union_subset
    (fun _ m => Or.inr (mem_iUnion.mpr ⟨j, m⟩))
@@ -192,7 +190,7 @@ lemma all : b.extend.support = G.support ∪⋃j : G.Terminal, (a j).support := 
 
 lemma hasInessentialNeighborhoods [Finite I]
    (o : IsOpen V) (w : HasInessentialNeighborhoods V G.support)
-   (h :∀ j, HasInessentialNeighborhood V (a j).support) :
+   (h : ∀ j, HasInessentialNeighborhood V (a j).support) :
    HasInessentialNeighborhoods V b.extend.support := by
  rw[b.all, ←biUnion_univ]
  exact w.join finite_univ (G.proper o) G.support_subset_ambient (fun _ _ => Tower.compact_support _)
@@ -201,7 +199,7 @@ lemma hasInessentialNeighborhoods [Finite I]
 
 lemma grade {l k : List StageType}
    (g : (G i).tower.HasLevels l)
-   (h :∀ j : G.Terminal, (a j).HasLevels k) :
+   (h : ∀ j : G.Terminal, (a j).HasLevels k) :
    (b.extend i).tower.HasLevels (l++k) := Tower.depth_graft (a := extensionAt a i) g (fun j =>
      h ⟨_, j⟩)
 

@@ -86,7 +86,6 @@ lemma eventuallyEq_on_inserted_region
   {y} (h : y ∈ T.baseRegion (insertedSites q)) (d : y ∈ T.handleRegion (insertedSites q) p) :
    w =ᶠ[𝓝 y]g:=by
  obtain ⟨x, k, rfl⟩ := T.exists_attachingCircle_preimage _ i h d
-
  exact (((p.diffeoOn_extendNormal attachingCircle).localDiffeoAt x k).join
    ((T.diffeoOn_assembledBase (insertedSites q)).localDiffeoAt _
     (ScaledDisk.mapsTo_puncturedDisk_slice i k))).eventuallyEq_of_comp_localDiffeoAt
@@ -117,7 +116,6 @@ lemma exists_matching_frame_on
      obtain ⟨m, z, c⟩ := mem_iUnion₂.mp e
      exact (disjoint_left.mp (T.handleRegion_permute a r (l z) (fun e => x (e.symm ▸ z))) j c).elim
    obtain ⟨s, e₁, e₂⟩ := glue_germs K (T.isCompact_handleRegion a r) (fun _ y => h y.1 y.2)
-
    refine ⟨s, MatchesGerms.of_eventuallyEq u (T.diffeoOn_assembledBase a)
       (e₁.filter_mono (nhdsSet_mono subset_union_left)), ?_⟩
    intro y i
@@ -135,6 +133,11 @@ structure CompatibleCharts (T : HandleSites) (q : ScaledDisk → TowerStage m)
 
 lemma exists_compatibleCharts (b : FramedAttachments T q f) : ∃ w, CompatibleCharts T q f w :=
    let ⟨w, a, h⟩ := b.exists_matching_frame_on T.finite Subset.rfl; ⟨w, a, h⟩
+
+lemma attachingBoundary_subset_base (b : FramedAttachments T q f) (i : p ∈ T.sites) :
+   (q p).surface.attachingBoundary.support ⊆ f '' zeroSlice T.puncturedDisk := by
+ rw[FramedCircle.support, ←(b.boundaryMatches _ i).image_attachingCircle_eq, image_comp]
+ exact image_mono (image_subset_iff.mpr (ScaledDisk.mapsTo_puncturedDisk_slice i))
 
 namespace CompatibleCharts
 lemma diffeoOn
@@ -183,11 +186,6 @@ lemma outgoing_germ_eq (c : CompatibleCharts T q f w) (i : p ∈ T.sites) (h : (
  have k := C.inclusion_outletChart (T.compatible_assembledSites (insertedSites q) i) h.1.prop
    h.2 ((q p).surface.smoothTwists _ h.1.prop h.2)
  exact e.symm.trans ((k.fun_comp w).filter_mono (nhds_le_nhdsSet d))
-
-lemma _root_.ExoticFourSphere.DifferentialTopology.Handles.TowerStage.FramedAttachments.attachingBoundary_subset_base (b : FramedAttachments T q f) (i : p ∈ T.sites) :
-   (q p).surface.attachingBoundary.support ⊆ f '' zeroSlice T.puncturedDisk := by
- rw[FramedCircle.support, ←(b.boundaryMatches _ i).image_attachingCircle_eq, image_comp]
- exact image_mono (image_subset_iff.mpr (ScaledDisk.mapsTo_puncturedDisk_slice i))
 
 lemma image (c : CompatibleCharts T q f w) (b : FramedAttachments T q f) :
   w '' (assembledSites T q).zeroSection = f '' zeroSlice T.puncturedDisk ∪ ⋃p ∈ T.sites,

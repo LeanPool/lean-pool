@@ -22,13 +22,13 @@ namespace DifferentialTopology.Handles
 Connected intersection of the core with each attached piece. Distinct pieces may meet only on
 the core.
 -/
-lemma HasInessentialNeighborhood.iUnion {X I : Type}[TopologicalSpace X]
-   [LocallyPathConnectedSpace X][T2Space X]
+lemma HasInessentialNeighborhood.iUnion {X I : Type} [TopologicalSpace X]
+   [LocallyPathConnectedSpace X] [T2Space X]
    {V K : Set X} {a : I → Set X} {S : Set I}
-   (k : IsCompact K) (h : S.Finite) (c :∀ i ∈ S, IsCompact (a i))
-   (p :∀ i ∈ S, IsPreconnected (K ∩ a i))
-   (g :∀ i ∈ S,∀ j ∈ S, i ≠ j → a i ∩ a j ⊆ K)
-   (w : HasInessentialNeighborhood V K) (t :∀ i ∈ S, HasInessentialNeighborhood V (a i)) :
+   (k : IsCompact K) (h : S.Finite) (c : ∀ i ∈ S, IsCompact (a i))
+   (p : ∀ i ∈ S, IsPreconnected (K ∩ a i))
+   (g : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → a i ∩ a j ⊆ K)
+   (w : HasInessentialNeighborhood V K) (t : ∀ i ∈ S, HasInessentialNeighborhood V (a i)) :
    HasInessentialNeighborhood V (K ∪ ⋃i ∈ S, a i) := by
  induction S, h using Finite.induction_on with
  | empty => simpa using w
@@ -51,23 +51,23 @@ namespace FramedSurface
 variable {t : FramedSurface} {U : Set complexTwoSpace}
 lemma span_by (r : TorusFactor)
    (u : t.image ⊆ U)
-   (g :∀ p : t.sites.sites, TrivialBoundaryTransport U (t.outgoingBoundary (p, r)).circle) :
+   (g : ∀ p : t.sites.sites, TrivialBoundaryTransport U (t.outgoingBoundary (p, r)).circle) :
    TrivialBoundaryTransport U t.attachingBoundary.circle :=
    t.circle_attachingBoundary.symm ▸ t.sites.trivial_boundary_transport
      t.continuousOn_parametrization (t.mapsTo_image.mono_right u) (fun _ h => ⟨r,
      t.circle_outgoingBoundary (⟨_, h⟩, r) ▸ g ⟨_, h⟩⟩)
 
 lemma inessentialNeighborhood (o : IsOpen U) (u : t.image ⊆ U)
-   (g :∀ i : t.Outlet, TrivialBoundaryTransport U (t.outgoingBoundary i).circle) :
+   (g : ∀ i : t.Outlet, TrivialBoundaryTransport U (t.outgoingBoundary i).circle) :
    HasInessentialNeighborhood U t.image := by
  apply t.sites.inessentialNeighborhood t.continuousOn_parametrization
    t.embeddingOn_parametrization.injOn (t.mapsTo_image.mono_right u) o
  intro p i r
  rw[← t.circle_outgoingBoundary (⟨p, i⟩, r)]; exact g _
 
-lemma no_ports (e : t.sites.sites =∅) : IsEmpty t.Outlet :=
+lemma no_ports (e : t.sites.sites = ∅) : IsEmpty t.Outlet :=
  ⟨fun i => Set.notMem_empty _ (Set.mem_of_subset_of_mem (le_of_eq e) i.1.prop)⟩
-lemma empty_span (e : t.sites.sites =∅) (u : t.image ⊆ U) :
+lemma empty_span (e : t.sites.sites = ∅) (u : t.image ⊆ U) :
     TrivialBoundaryTransport U t.attachingBoundary.circle :=
  t.span_by .second u fun p => ((t.no_ports e).false (p,.second)).elim
 end FramedSurface
@@ -102,19 +102,19 @@ lemma direct (i : r.surface.Outlet) :
     (r.surface.outgoingBoundary_subset_interior _).trans r.surface_interior_subset
 lemma tips (i : r.Outlet) : (r.outletCircle i).support ⊆ r.interiorSupport := r.direct i.1
 
-lemma caps_attach (e : m =.partiallyCapped) (i : p ∈ r.surface.sites.sites) :
+lemma caps_attach (e : m = .partiallyCapped) (i : p ∈ r.surface.sites.sites) :
    (r.cap p).attachingBoundary.support ⊆ r.surface.interiorImage := by
  rw[(show SameBoundaryGerm (r.cap p).attachingBoundary.chart _ from r.boundaryMatches e ⟨_,
    i⟩).framedCircle_image_eq]
  exact r.surface.outgoingBoundary_subset_interior _
 
-lemma caps (e : m =.partiallyCapped) (i : p ∈ r.surface.sites.sites) :
+lemma caps (e : m = .partiallyCapped) (i : p ∈ r.surface.sites.sites) :
     (r.cap p).image ⊆ r.interiorSupport := by
   rw[(r.cap p).image_eq_interior_union_boundary]
   exact union_subset (r.cap_interior_subset e i)
     ((r.caps_attach e i).trans r.surface_interior_subset)
 
-lemma contact (e : m =.partiallyCapped) (i : p ∈ r.surface.sites.sites) :
+lemma contact (e : m = .partiallyCapped) (i : p ∈ r.surface.sites.sites) :
   r.surface.image ∩ (r.cap p).image = (r.cap p).attachingBoundary.support := by
   apply Subset.antisymm _ (subset_inter ((r.caps_attach e i).trans sdiff_subset) (r.cap
     p).attachingBoundary_subset_image)
@@ -122,7 +122,7 @@ lemma contact (e : m =.partiallyCapped) (i : p ∈ r.surface.sites.sites) :
   by_contra d
   exact disjoint_left.mp (r.disjointFromSurface e p i) y ⟨z, d⟩
 
-lemma border (e : m =.partiallyCapped) (i : p ∈ r.surface.sites.sites)
+lemma border (e : m = .partiallyCapped) (i : p ∈ r.surface.sites.sites)
     (j : q ∈ r.surface.sites.sites) (d : p ≠ q) :
   (r.cap p).image ∩ (r.cap q).image ⊆ r.surface.image := by
   rintro x ⟨y, z⟩
@@ -130,14 +130,14 @@ lemma border (e : m =.partiallyCapped) (i : p ∈ r.surface.sites.sites)
   exact disjoint_left.mp (r.disjointCaps e i j d)
     ⟨y, fun x => n (r.caps_attach e i x).1⟩ ⟨z, fun x => n (r.caps_attach e j x).1⟩
 
-lemma support_eq_caps_union (e : m =.partiallyCapped) :
+lemma support_eq_caps_union (e : m = .partiallyCapped) :
     r.support = r.surface.image ∪ ⋃p ∈ r.surface.sites.sites, (r.cap p).image := by
  apply Subset.antisymm _ (union_subset r.body (iUnion₂_subset
       fun _ i => (r.caps e i).trans r.nostrict))
  rintro x (i|⟨_, p, j, w⟩)
  · exact Or.inl i
  exact Or.inr (mem_iUnion₂.mpr ⟨_, j, w.1⟩)
-lemma support_of_single_sheet (n : m ≠.partiallyCapped) :
+lemma support_of_single_sheet (n : m ≠ .partiallyCapped) :
     r.support = r.surface.image := by simp [support, capInteriors, n]
 
 lemma compact_support : IsCompact r.support := by
@@ -147,25 +147,25 @@ lemma compact_support : IsCompact r.support := by
       (r.cap p).isCompact_image)
   rw[r.support_of_single_sheet e]; exact r.surface.isCompact_image
 
-lemma cap_trivialBoundaryTransport (e : m =.partiallyCapped) (p : r.surface.sites.sites)
+lemma cap_trivialBoundaryTransport (e : m = .partiallyCapped) (p : r.surface.sites.sites)
   (v : r.support ⊆ V) :
   TrivialBoundaryTransport V (r.surface.outgoingBoundary (p,.first)).circle :=
  (r.boundaryMatches e p).circle_eq ▸ FramedSurface.empty_span (r.capsHaveNoSites e p p.prop)
      (((r.caps e p.prop).trans r.nostrict).trans v)
 
-lemma trivialBoundaryTransport_of_closed (e : m =.partiallyCapped) (v : r.support ⊆ V) :
+lemma trivialBoundaryTransport_of_closed (e : m = .partiallyCapped) (v : r.support ⊆ V) :
   TrivialBoundaryTransport V r.surface.attachingBoundary.circle :=
  r.surface.span_by .first (r.body.trans v) fun p => r.cap_trivialBoundaryTransport e p v
 
 lemma trivialBoundaryTransport
-    (v : r.surface.image ⊆ V) (c :∀ i : r.Outlet, TrivialBoundaryTransport V (r.outletCircle
+    (v : r.surface.image ⊆ V) (c : ∀ i : r.Outlet, TrivialBoundaryTransport V (r.outletCircle
       i).circle) :
     TrivialBoundaryTransport V r.surface.attachingBoundary.circle :=
   r.surface.span_by .second v fun p => c ⟨(p,.second), Or.inr rfl⟩
 
 lemma inessentialNeighborhood (o : IsOpen V)
     (v : r.support ⊆ V)
-    (g :∀ i : r.Outlet, TrivialBoundaryTransport V (r.outletCircle i).circle) :
+    (g : ∀ i : r.Outlet, TrivialBoundaryTransport V (r.outletCircle i).circle) :
    HasInessentialNeighborhood V r.support := by
  have h : HasInessentialNeighborhood V r.surface.image := by
    apply FramedSurface.inessentialNeighborhood o (r.body.trans v)
@@ -175,7 +175,6 @@ lemma inessentialNeighborhood (o : IsOpen V)
    obtain ⟨p, u⟩ := i
    obtain ⟨e, rfl⟩ := stage_and_factor_of_not_isFreeFactor d
    exact r.cap_trivialBoundaryTransport e p v
-
  by_cases e : m =.partiallyCapped
  · rw[r.support_eq_caps_union e]
    exact HasInessentialNeighborhood.iUnion r.surface.isCompact_image r.surface.sites.finite (fun

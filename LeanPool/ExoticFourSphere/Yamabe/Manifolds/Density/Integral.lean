@@ -103,6 +103,7 @@ end
 irreducible_def volume (ρ : Density X n ℝ) : Measure X :=
   (referenceMeasure X n).withDensity fun x => ENNReal.ofReal (ρ.ratio (referenceDensity X n) x)
 
+/-- Integrability of the coefficient of a density against the associated reference measure. -/
 def Integrable (ρ : Density X n V) (s : Set X) : Prop :=
   MeasureTheory.IntegrableOn (ρ.ratio (referenceDensity X n)) s (referenceMeasure X n)
 

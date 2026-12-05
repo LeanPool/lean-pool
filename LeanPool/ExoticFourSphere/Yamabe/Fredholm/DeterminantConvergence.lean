@@ -50,6 +50,10 @@ def defaultColumn (L : E →L[ℝ] F) : Σ n : ℕ, (Fin n → ℝ) →L[ℝ] F 
 def defaultRow (L : E →L[ℝ] F) : E →L[ℝ] L.ker :=
   Classical.epsilon fun r => ∀ x : L.ker, r x = x
 
+/--
+The comparison of determinant orientations using the default column and row of the reference
+map.
+-/
 def frameIdentification (L L' : E →L[ℝ] F) : DetOrientation L' →ₛ DetOrientation L :=
   let c := (defaultColumn L).2
   let r := defaultRow (L.coprod c)

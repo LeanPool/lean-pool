@@ -87,6 +87,7 @@ def radius (w : ℂ × CoreTorus) : ℝ := ‖w.1‖
 lemma radius_markedPolar (p : Slope) (v : ℝ × Tor3) : radius (markedPolar p v) = |v.1| := by
   simp [radius, markedPolar, polar]
 
+/-- Use marked polar coordinates with the radius clamped to the unit interval. -/
 def ann (p : Slope) (v : ℝ × Tor3) : DiskBundle :=
   (⟨(markedPolar p ((v.1 ⊓ 1) ⊔ 0, v.2)).1, by
     rw [← radius, radius_markedPolar, abs_of_nonneg le_sup_right]

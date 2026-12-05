@@ -253,6 +253,7 @@ private def variantProof (m : Mode) (pr : Expr) : MetaM Expr := do
 
 /-- A smoothness variant name with an optional explicit generated name. -/
 syntax aosMode := ident (" := " ident)?
+/-- The attribute generating pointwise or global variants of smoothness declarations. -/
 syntax (name := aos) &"aos" (ppSpace aosMode)* : attr
 
 initialize

@@ -30,6 +30,7 @@ open scoped Quaternion
 /-- Abbreviation for `(ℤ → Sp1) × Sp1`. -/
 abbrev U := (ℤ → Sp1) × Sp1
 
+/-- Evaluation of a clutching character at the specified integer. -/
 def ev (z : ℤ) : U →* Sp1 where
   toFun g := if z = 0 then 1 else g.1 z
   map_one' := by simp

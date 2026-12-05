@@ -66,6 +66,7 @@ def base (u : Disk) : UniversalCover := (u, 0, 0)
 
 private def ramp (t : ℝ) := (1 - Real.cos (Real.pi * t)) / 2
 
+/-- Interpolate two points in the unit disk with the ramp parameter. -/
 @[no_expose] def slide (u v : Disk) (t : ℝ) : Disk :=
   ⟨(1 - ramp t) • u.1 + ramp t • v.1, by
     have hcv : Convex ℝ {z : ℂ | ‖z‖ ≤ 1} := by

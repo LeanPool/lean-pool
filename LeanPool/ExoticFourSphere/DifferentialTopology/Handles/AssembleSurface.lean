@@ -72,7 +72,7 @@ def assembledSurface (c : FramedAttachments.CompatibleCharts T q f w)
 lemma cap_matches_outgoingBoundary
    (c : FramedAttachments.CompatibleCharts T q f w) (b : FramedAttachments T q f) (h
      : CompatibleTwists T q y g)
-   (e : m =.partiallyCapped) (x : (assembledSurface c b h).sites.sites) :
+   (e : m = .partiallyCapped) (x : (assembledSurface c b h).sites.sites) :
    SameBoundaryGerm (g x).attachingBoundary.chart ((assembledSurface c b h).outgoingBoundary
      (x,.first)).chart := by
  rcases x with ⟨v, z⟩
@@ -83,7 +83,7 @@ lemma cap_matches_outgoingBoundary
    = (q p).cap l from h.matchesCaps _ i _ j]
  exact ((q p).boundaryMatches e ⟨l, j⟩).trans (c.outgoing_germ_eq i (⟨_, j⟩, TorusFactor.first))
 
-lemma cap_interior_subset (d : TowerStage m) (e : m =.partiallyCapped)
+lemma cap_interior_subset (d : TowerStage m) (e : m = .partiallyCapped)
     (i : p ∈ d.surface.sites.sites) :
     (d.cap p).interiorImage ⊆ d.interiorSupport := fun _ h => Or.inr ⟨e, _, i, h⟩
 lemma surface_interior_subset (d : TowerStage m) :
@@ -92,7 +92,7 @@ lemma surface_interior_subset (d : TowerStage m) :
 lemma disjoint_cap_interior
    (c : FramedAttachments.CompatibleCharts T q f w) (b : FramedAttachments T q f) (h
      : CompatibleTwists T q y g)
-   (e : m =.partiallyCapped) {x} (a : x ∈ (assembledSurface c b h).sites.sites) :
+   (e : m = .partiallyCapped) {x} (a : x ∈ (assembledSurface c b h).sites.sites) :
    Disjoint (assembledSurface c b h).image (g x).interiorImage := by
  obtain ⟨p, i, l, j, rfl⟩ := (T.mem_assembled_sites (insertedSites q)).mp a
  rw[h.matchesCaps _ i _ j, FramedSurface.image_eq]
@@ -143,7 +143,6 @@ lemma assembled_interior_eq_union
      (show SameBoundaryGerm (assemble c b h).surface.attachingBoundary.chart f from
        c.attaching_germ_eq).image_attachingCircle_eq]
    exact c.interior_eq_union b
-
  rw [interiorSupport, n, union_assoc]
  simp only [interiorSupport, iUnion_union_distrib,←union_assoc]
  congr 1

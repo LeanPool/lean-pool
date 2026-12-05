@@ -56,9 +56,9 @@ lemma HandleSites.contracts_complementary_disk (C : HandleSites) :
 variable {C : HandleSites} {f : modelSphere → complexTwoSpace} {g : C.ambientSurface →
   complexTwoSpace} {j : modelSphere × ℂ → complexTwoSpace}
 
-lemma HandleSites.exterior_thickening (a:EmbeddingOn g univ)
-    (h:g ∘ C.sphereInclusion =ᶠ[𝓝ˢ complementaryDisk]f)
-    (t :∀ x ∈ complementaryDisk, ThickeningAt j f x) :
+lemma HandleSites.exterior_thickening (a : EmbeddingOn g univ)
+    (h : g ∘ C.sphereInclusion =ᶠ[𝓝ˢ complementaryDisk] f)
+    (t : ∀ x ∈ complementaryDisk, ThickeningAt j f x) :
    ∃ w : C.ambientSurface× ℂ → complexTwoSpace, (∀ x, ThickeningAt w g x) ∧
        ∀x∈complementaryDisk, w ∘ Prod.map C.sphereInclusion id =ᶠ[𝓝 (x,0)]j:=by
  obtain ⟨v, z⟩ := exists_thickening C.orientation a
@@ -73,7 +73,6 @@ lemma HandleSites.exterior_thickening (a:EmbeddingOn g univ)
    have q : Prod.map b id (C.sphereInclusion x, (0 : ℂ)) = (x, 0) := by simp [n]
    refine ⟨(LocalDiffeoAt.prodMap (d x m).flip.localDiffeoAt (LocalDiffeoAt.id _)).join (by
      rw[q]; exact (t x m).localDiffeoAt),?_⟩
-
    have e := (t x m).agreesOnZero.trans (h.symm.filter_mono (nhds_le_nhdsSet m))
    filter_upwards [((show Tendsto b (𝓝 (C.sphereInclusion x)) (𝓝 x) by simpa only [n] using
       (d x m).inverseSmoothAt.continuousAt.tendsto).eventually e),
@@ -91,12 +90,13 @@ lemma HandleSites.exterior_thickening (a:EmbeddingOn g univ)
  exact a.trans (congrArg j (Prod.ext b3 rfl))
 
 /-- The condition `∀ x ∈ unitCircleSet, ThickeningAt (w ∘ C.outletChart p .first 1) h x`. -/
-def HasFramedRim (C : HandleSites) (p : ScaledDisk) (w : C.ambientSurface× ℂ → complexTwoSpace)
+def HasFramedRim (C : HandleSites) (p : ScaledDisk) (w : C.ambientSurface × ℂ → complexTwoSpace)
     (h : ℂ → complexTwoSpace) : Prop :=
    ∀ x ∈ unitCircleSet, ThickeningAt (w ∘ C.outletChart p .first 1) h x
 
-lemma HasFramedRim.congrNear {p : ScaledDisk} {w z : C.ambientSurface× ℂ → complexTwoSpace} {h}
-    (a:HasFramedRim C p w h) (i:p∈C.sites)(s:∀v,w=ᶠ[𝓝 (C.generatingCircle p .first v,0)]z):
+lemma HasFramedRim.congrNear {p : ScaledDisk} {w z : C.ambientSurface × ℂ → complexTwoSpace} {h}
+    (a : HasFramedRim C p w h) (i : p ∈ C.sites)
+    (s : ∀ v, w =ᶠ[𝓝 (C.generatingCircle p .first v, 0)] z) :
     HasFramedRim C p z h :=
   have u := C.relative_outlet_framing (⟨p, i⟩,.first) (a := (1 : unitCircle →
     unitCircle)) (by intro r; exact SmoothAt.const _ _) s
@@ -109,14 +109,13 @@ namespace EmbeddedCaps
 variable (b : EmbeddedCaps f U g d)
 include b
 
-lemma prescribe_rims_on_subset (k : C.ambientSurface× ℂ → complexTwoSpace)
-    (h :∀ x, ThickeningAt k g x)
+lemma prescribe_rims_on_subset (k : C.ambientSurface × ℂ → complexTwoSpace)
+    (h : ∀ x, ThickeningAt k g x)
     {A : Set ScaledDisk} (i : A ⊆ C.sites) (m : A.Finite) :
     ∃ w, (∀ x, ThickeningAt w g x) ∧ SameBoundaryGerm (k ∘ C.thickenedBase) (w ∘ C.thickenedBase) ∧
        ∀ p ∈ A, HasFramedRim C p w (d p) := by
  induction A, m using Set.Finite.induction_on with
  | empty => exact ⟨_, h, SameBoundaryGerm.refl, by simp⟩
-
  | @insert p A n m rec =>
    have v : A ⊆ C.sites := (subset_insert _ _).trans i
    obtain ⟨l, h, g1, t⟩ := rec v
@@ -144,7 +143,6 @@ lemma prescribe_rims_on_subset (k : C.ambientSurface× ℂ → complexTwoSpace)
         cases (C.torusInclusion_eq (v hq) j (torusSlit_puncturedTorus (show
           TorusFactor.first.coordinateCircle h ∈ torusSlit from rfl)) nz e).1
         exact n hq)
-
    refine ⟨_, a, g1.trans ?_,?_⟩
    · apply eventually_nhdsSet_iff_forall.mpr
      rintro _ ⟨v, rfl⟩
@@ -152,7 +150,6 @@ lemma prescribe_rims_on_subset (k : C.ambientSurface× ℂ → complexTwoSpace)
        ⟨C.unitCircle_subset_puncturedDisk v.property, rfl⟩)
      have z := c _ (show C.planeInclusion v.val ∈ R from Or.inl (mem_image_of_mem _ v.property))
      exact z.symm.comp_tendsto n.continuousAt
-
    rintro q (rfl|m1)
    · intro x o
      let E := C.outletChart q .first 1
@@ -175,7 +172,7 @@ lemma prescribe_rims_on_subset (k : C.ambientSurface× ℂ → complexTwoSpace)
    exact (t q m1).congrNear (v m1) (fun v =>
      (c _ (Or.inr (mem_iUnion₂.mpr ⟨_, m1, v, rfl⟩))).symm)
 
-lemma prescribe_all_rims (h :∀ x ∈ complementaryDisk, ThickeningAt j f x) :
+lemma prescribe_all_rims (h : ∀ x ∈ complementaryDisk, ThickeningAt j f x) :
    ∃ w, (∀ v, ThickeningAt w g v) ∧
      SameBoundaryGerm (j ∘ Prod.map splitSphere.stereographic id) (w ∘ C.thickenedBase) ∧
        ∀ p ∈ C.sites, HasFramedRim C p w (d p) := by

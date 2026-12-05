@@ -23,6 +23,7 @@ variable {ι κ : Type} [Finite ι] [Finite κ]
 namespace TorusReplacement
 variable (L : TorusReplacement ι) (W : ι → TorusReplacement κ)
 
+/-- Compose a torus replacement with a replacement in each of its child coordinates. -/
 def compose : TorusReplacement (ι×κ) where
   e i:=L.e i.1 ∘ (W i.1).e i.2
   mapsTo_interior i := (L.mapsTo_interior i.1).comp (((W i.1).mapsTo_interior i.2).mono_right
@@ -69,12 +70,15 @@ lemma drilledTorus_compose :
    · obtain ⟨i, x, p, rfl⟩ := mem_iUnion.mp k
      exact Or.inr (mem_iUnion.mpr ⟨_, _, (L.drilledTorus_local W i (interior_subset p)).mp a, rfl⟩)
    exact Or.inl ⟨a.1, k⟩
- exact union_subset (L.drilledTorus_compose_in W) (iUnion_subset fun i => by rintro _ ⟨x, u,
-   rfl⟩; exact (L.drilledTorus_local W i u.1).mpr u)
+ apply union_subset (L.drilledTorus_compose_in W)
+ apply iUnion_subset
+ intro i
+ rintro _ ⟨x, u, rfl⟩
+ exact (L.drilledTorus_local W i u.1).mpr u
 
 omit [Finite ι] [Finite κ] in
-lemma edgeAngles_and_charts_compose (u :∀ i x, (L.e i x).2 = x.2)
-    (w :∀ i, (W i).HasEdgeAngles ∧ ∀ r, Nonempty (CoreParametrization ((W i).e r))) :
+lemma edgeAngles_and_charts_compose (u : ∀ i x, (L.e i x).2 = x.2)
+    (w : ∀ i, (W i).HasEdgeAngles ∧ ∀ r, Nonempty (CoreParametrization ((W i).e r))) :
     (L.compose W).HasEdgeAngles ∧ ∀ j, Nonempty (CoreParametrization ((L.compose W).e j)) := by
  constructor
  · intro j

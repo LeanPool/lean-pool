@@ -185,6 +185,7 @@ def order {α : Type*} : Bool → α × α → α × α
 def pairCuffs (zt : Params × ℝ) : CuffCoords × CuffCoords :=
   ((zt.2, zt.1.1), zt.1.2)
 
+/-- The parameter change across a boundary in the two Hardy chart cases. -/
 def across : Bool → Params → Params
   | false, (a, u) => (-a, u)
   | true, (a, s, θ) => (a + (↑((1:ℝ)/2) : UnitAddCircle), s, -θ)

@@ -45,6 +45,7 @@ as a multiplier with explicit finite spectral projections in Hartley blocks. -/
 @[expose] def parallelProjection (t : TorusAngles) : TangentialTrace →L[ℝ] TangentialTrace :=
   closedSpanProjection {u : TangentialTrace | Parallel t u}
 
+/-- Project a tangential trace coefficient onto the given spectral component. -/
 def projection (t : TorusAngles) : SpectralComponent → TangentialTrace →L[ℝ] TangentialTrace
   | .positive => spectral t (Set.Ioi 0)
   | .negative => spectral t (Set.Iio 0)

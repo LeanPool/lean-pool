@@ -45,6 +45,7 @@ lemma heightInterpolation_smoothAt (d : SmoothCutoff b) (t : ℝ) (v : normalThr
  have := d.smoothAt v
  fun_prop
 
+/-- Evaluate the height interpolation along the longitudinal axis of the chart. -/
 def axialHeight (b : normalThreeSpace → ℝ) (z : ℝ × ℝ) :=
     heightInterpolation b z.1 (longitudinalAxis z.2)
 lemma smoothAt_axialHeight (d : SmoothCutoff b) (p : ℝ × ℝ) : SmoothAt (axialHeight b) p := by

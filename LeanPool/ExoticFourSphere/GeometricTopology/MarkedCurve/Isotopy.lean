@@ -21,7 +21,7 @@ open scoped CircleHomeomorphism
 
 /-- Extend a nullhomotoped CircleHomeomorphism to the plane. -/
 theorem extend_nullhomotopic_family {k : SquareBoundary → unitInterval → CircleHomeomorphism}
-   (c : Continuous (uncurry k)) {z : CircleHomeomorphism} (u :∀ x, k x 0 = z) :
+   (c : Continuous (uncurry k)) {z : CircleHomeomorphism} (u : ∀ x, k x 0 = z) :
    ∃ f : Plane → CircleHomeomorphism, Continuous f ∧ ∀ x : SquareBoundary, f (circlePoint x)
      = k x 1 := by
  classical
@@ -32,7 +32,6 @@ theorem extend_nullhomotopic_family {k : SquareBoundary → unitInterval → Cir
    · have e : f 0 = z := dite_eq_left rfl
      rw [ContinuousAt, e]
      intro T m
-
      let g (p : Plane) : unitInterval := ⟨clamp ‖p‖, clamp_mem _⟩
      have w : g 0 = 0 := Subtype.ext (by simp[g])
      change ∀ᶠ x in 𝓝 0, f x∈T
@@ -77,7 +76,7 @@ theorem exists_extendible_twist (ψ : SquareBoundary → CircleHomeomorphism) (b
     (z := χ) (by intro x; ext1; simp[k, ξ])
  exact ⟨j, c, fun x => by rw[e]; unfold k; rw[reparametrize_one]⟩
 
-variable {ι : Type}[Finite ι]
+variable {ι : Type} [Finite ι]
 namespace MarkedCurve
 /-- Exterior invariants. -/
 structure PreservesTorus {C : TorusReplacement ι} {i : ι}
@@ -90,7 +89,7 @@ omit [Finite ι] in
 theorem matches_solidImage {C : TorusReplacement ι} {i : ι}
     (p : CompactGraph (C.singleComplement i) (C.singleComplement i))
     (ξ : SquareBoundary → CircleHomeomorphism)
-   (k :∀ u v : SquareBoundary, p.rel (C.e i (circlePoint u, v)) (C.e i (circlePoint u, ξ u v))) :
+   (k : ∀ u v : SquareBoundary, p.rel (C.e i (circlePoint u, v)) (C.e i (circlePoint u, ξ u v))) :
    p.Matches (solidImage (C.e i)) (solidImage (C.e i)) := by
  intro a b n
  constructor
@@ -107,13 +106,13 @@ theorem matches_solidImage {C : TorusReplacement ι} {i : ι}
  rw [(ξ _).apply_symm_apply] at v
  exact p.unique_left v n
 
-open scoped Classical
 variable {C : TorusReplacement ι} {i : ι}
-variable (p:CompactGraph (C.singleComplement i) (C.singleComplement i))(a: OpenSolidTorus ≃ₜ
+variable (p : CompactGraph (C.singleComplement i) (C.singleComplement i)) (a : OpenSolidTorus ≃ₜ
   OpenSolidTorus)
 /-- Pushforward given by `if j = i then C.e i ∘ a else p.extension ∘ C.e j`. -/
-def push (j : ι) : OpenSolidTorus → OpenSolidTorus :=
-  if j = i then C.e i ∘ a else p.extension ∘ C.e j
+def push (j : ι) : OpenSolidTorus → OpenSolidTorus := by
+  classical
+  exact if j = i then C.e i ∘ a else p.extension ∘ C.e j
 variable (b : a '' solid = solid) (r : PreservesTorus p)
 
 include b r in
@@ -136,7 +135,6 @@ lemma exists_pushed_replacement : ∃ D : TorusReplacement ι, D.e = push p a :=
    have f : p.extension (C.e j x) ∈ boundaryTorus := boundaryTorus_ring ▸ ⟨(p.mem_target z).1, n⟩
    apply n; rw[comp_apply,←p.unique_left z (r.foot _ f)]
    exact C.mapsTo_interior j u
-
  · intro j; rw[push]; split_ifs with e
    · exact (C.inj i).comp a.injective.injOn w
    exact p.run_inj.comp (C.inj _) (C.mapsTo_singleComplement _ e)
@@ -166,8 +164,9 @@ lemma matches_drilledTorus {p : CompactGraph (C.singleComplement i) (C.singleCom
     rfl
  have rest (j) (k : j ≠ i) : p.Matches (interiorImage (C.e j)) (interiorImage (D.e j)) := by
    rw[w, push, ite_eq_right k, interiorImage, interiorImage, image_comp]
-   exact p.run_matches (by rintro _ ⟨x, u, rfl⟩; exact C.mapsTo_singleComplement i k
-     (interior_subset u))
+   apply p.run_matches
+   rintro _ ⟨x, u, rfl⟩
+   exact C.mapsTo_singleComplement i k (interior_subset u)
  refine ⟨sdiff_subset_sdiff_right (row ▸ subset_iUnion (fun j => interiorImage (D.e j)) i),?_⟩
  intro x y u
  constructor
@@ -185,8 +184,8 @@ lemma matches_drilledTorus {p : CompactGraph (C.singleComplement i) (C.singleCom
 
 end MarkedCurve
 
-variable {X : Type}[TopologicalSpace X] {C : TorusReplacement ι} {m
-  : BoundaryMarkings ι} {L L': AttachingMaps ι X}
+variable {X : Type} [TopologicalSpace X] {C : TorusReplacement ι} {m
+  : BoundaryMarkings ι} {L L' : AttachingMaps ι X}
 
 omit [Finite ι] in
 theorem MarkedReplacement.change_boundary_marking
@@ -194,9 +193,9 @@ theorem MarkedReplacement.change_boundary_marking
  (i : ι)
  (h : CoreParametrization (C.e i))
  (v : SquareBoundary → CircleHomeomorphism) (c : Continuous v)
- (lip:L'.boundarySet = L.boundarySet) (root:L'.outerMap = L.outerMap)
- (next:∀j, j≠i→L'.innerMaps j = L.innerMaps j)
- (one:∀x y,L'.innerMaps i x y = L.innerMaps i x (v x y)) :
+ (lip : L'.boundarySet = L.boundarySet) (root : L'.outerMap = L.outerMap)
+ (next : ∀ j, j ≠ i → L'.innerMaps j = L.innerMaps j)
+ (one : ∀ x y, L'.innerMaps i x y = L.innerMaps i x (v x y)) :
  ∃ C' m', MarkedReplacement L' C' m' ∧ m'.outerMeridian = m.outerMeridian ∧ m'.outerLongitude
    = m.outerLongitude := by
  classical
@@ -210,10 +209,9 @@ theorem MarkedReplacement.change_boundary_marking
  obtain ⟨k, z⟩ := MarkedCurve.matches_drilledTorus t.totalHomeomorph w e
  let f := p.restrict (C.drilledTorus_outer i) k z C.drilledTorus_compact.isClosed
  obtain ⟨b0, u, l⟩ := d.exists_marked_correspondence
- refine ⟨D, {m with innerLongitude := fun n => if n = i then Homeomorph.refl _ else
-   m.innerLongitude n},
-    ⟨(f.symm.trans b0).cast rfl lip.symm,?_,?_⟩, rfl, rfl⟩
-
+ let updated := {m with innerLongitude := fun n =>
+   if n = i then Homeomorph.refl _ else m.innerLongitude n}
+ refine ⟨D, updated, ⟨(f.symm.trans b0).cast rfl lip.symm, ?_, ?_⟩, rfl, rfl⟩
  · intro s t
    have h1 := u s t
    rw [← root] at h1
@@ -224,15 +222,15 @@ theorem MarkedReplacement.change_boundary_marking
    have h1 := l i x (v x Y)
    rw [←one] at h1
    refine ⟨_, ⟨?_, b0.mem_source h1⟩, h1⟩
-   dsimp
-   rw[ite_eq_left rfl, e, MarkedCurve.push, ite_eq_left rfl]
+   dsimp only [updated]
+   rw [ite_eq_left rfl, e, MarkedCurve.push, ite_eq_left rfl]
    change p.rel _ (C.e i (circlePoint ((m.innerMeridian i) x), j _ Y))
    rw[b]; unfold ψ; rw[(m.innerMeridian i).symm_apply_apply]
    exact o _ _
  have h1 := l n x Y
  rw [← next n g] at h1
  refine ⟨_, ⟨?_, b0.mem_source h1⟩, h1⟩
- dsimp
+ dsimp only [updated]
  rw [ite_eq_right g, e, MarkedCurve.push, ite_eq_right g]
  exact p.graph_extension (C.drilledTorus_outer i (b0.mem_source h1))
 

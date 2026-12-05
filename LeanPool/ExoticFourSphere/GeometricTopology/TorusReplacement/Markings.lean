@@ -48,6 +48,7 @@ structure BoundaryMarkings (ι : Type) where
    /-- Inner longitude of `BoundaryMarkings`, of type `ι → CircleHomeomorphism`. -/
    innerLongitude : ι → CircleHomeomorphism
 
+/-- The boundary markings given by identity maps on each meridian and longitude. -/
 def identityMarkings (ι) : BoundaryMarkings ι :=
     ⟨Homeomorph.refl _, Homeomorph.refl _, fun _ => Homeomorph.refl _, fun _ => Homeomorph.refl _⟩
 
@@ -65,6 +66,9 @@ structure MarkedReplacement (L : AttachingMaps ι X) (C : TorusReplacement ι)
 /-- The exact replacement condition `MarkedReplacement L C (identityMarkings _)`. -/
 abbrev ExactReplacement (L : AttachingMaps ι X) (C : TorusReplacement ι) : Prop :=
     MarkedReplacement L C (identityMarkings _)
+/--
+Existence of exact replacements with arbitrarily small angular error in either chosen sector.
+-/
 def AdmitsTilt (L : AttachingMaps ι X) : Prop :=∀ a b : ℝ, a < b → b < a + 1 → ∀ ε>0, ∃ C :
     TorusReplacement ι,
    ExactReplacement L C ∧ ∀ i, AngularControl a b ε (C.restrictedTori.charts i) ∨
@@ -98,6 +102,7 @@ structure CoordinateChanges (ι : Type) where
 
 variable (C : TorusReplacement ι) (v : CoordinateChanges ι)
 
+/-- Change the fibered coordinates of each torus embedding. -/
 def changeCoordinates : TorusReplacement ι where
   e i := v.outer ∘ C.e i ∘ v.innerChange i
   mapsTo_interior i := mapsTo_iff_image_subset.mpr (by
@@ -131,7 +136,7 @@ lemma changeCoordinates_drilledTorus : v.outer '' C.drilledTorus =
  simp_rw [changeCoordinates_punc]
 
 omit [Finite ι] in
-lemma changeCoordinates_stop (h :∀ i, Nonempty (CoreParametrization (C.e i))) : HasPlugs
+lemma changeCoordinates_stop (h : ∀ i, Nonempty (CoreParametrization (C.e i))) : HasPlugs
     (C.changeCoordinates v).restrictedTori := by
  intro i
  have p : MapsTo v.outer (interior solid) (interior solid) := mapsTo_iff_image_subset.mpr
@@ -177,21 +182,21 @@ end MarkedReplacement
 /-- Change in plane and fiber. -/
 structure FiberedHomeomorphism where
    /-- Base of `FiberedHomeomorphism`, of type `Plane≃ₜPlane`. -/
-   base: Plane≃ₜPlane
+   base : Plane≃ₜPlane
    /-- Fiber of `FiberedHomeomorphism`, of type `Plane → CircleHomeomorphism`. -/
    fiber : Plane → CircleHomeomorphism
    cont : Continuous fiber
 
 namespace FiberedHomeomorphism
 /-- The total homeomorphism between the spaces in `OpenSolidTorus≃ₜ OpenSolidTorus`. -/
-def totalHomeomorph (r:FiberedHomeomorphism):OpenSolidTorus≃ₜ OpenSolidTorus where
+def totalHomeomorph (r : FiberedHomeomorphism):OpenSolidTorus≃ₜ OpenSolidTorus where
   toFun x := (r.base x.1, r.fiber x.1 x.2)
   invFun x := (r.base.symm x.1, (r.fiber (r.base.symm x.1)).symm x.2)
   left_inv x := by simp
   right_inv x := by simp
   continuous_toFun := by have := r.cont; fun_prop
   continuous_invFun := by have := r.cont; fun_prop
-lemma image_prod (r : FiberedHomeomorphism) {A : Set Plane} (h :∀ x, r.base x ∈ A ↔ x ∈ A) :
+lemma image_prod (r : FiberedHomeomorphism) {A : Set Plane} (h : ∀ x, r.base x ∈ A ↔ x ∈ A) :
   r.totalHomeomorph '' (A ×ˢ univ) = A ×ˢ univ := by
  apply r.totalHomeomorph.surjective.preimage_injective
  rw [preimage_image_eq _ r.totalHomeomorph.injective]
@@ -199,12 +204,14 @@ lemma image_prod (r : FiberedHomeomorphism) {A : Set Plane} (h :∀ x, r.base x 
  exact (and_congr (h _) (iff_of_true (mem_univ _) (mem_univ _))).symm
 end FiberedHomeomorphism
 
+/-- Extend the meridian homeomorphism radially and apply the fixed longitude homeomorphism. -/
 def productTwist (x y : CircleHomeomorphism) : FiberedHomeomorphism :=
     ⟨radialExtension x, fun _ => y, continuous_const⟩
 lemma productTwist_image_cylinder (x y : CircleHomeomorphism) (d : ℝ) :
    (productTwist x y).totalHomeomorph '' (closedBall 0 d ×ˢ univ) = closedBall 0 d ×ˢ univ :=
  FiberedHomeomorphism.image_prod _ (by simp [productTwist])
 
+/-- The fibered coordinate changes determined by the boundary markings. -/
 def BoundaryMarkings.coordinateChanges (m : BoundaryMarkings ι) :
     TorusReplacement.CoordinateChanges ι where
   outer := (productTwist m.outerMeridian.symm m.outerLongitude.symm).totalHomeomorph

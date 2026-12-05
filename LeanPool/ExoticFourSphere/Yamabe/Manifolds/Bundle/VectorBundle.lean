@@ -39,6 +39,7 @@ def hom (P : VectorBundle X E) (Q : VectorBundle X F) : VectorBundle X (E →L[�
 /-- Abbreviation for `P.hom 1`. -/
 abbrev dual (P : VectorBundle X E) : VectorBundle X (E →L[ℝ] ℝ) := P.hom 1
 
+/-- The direct sum of the two vector bundles, with product frames. -/
 def sum (P : VectorBundle X E) (Q : VectorBundle X F) : VectorBundle X (E × F) :=
   ⟨fun x y => (P.frame x y).prodCongr (Q.frame x y)⟩
 

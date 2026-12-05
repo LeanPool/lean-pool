@@ -21,22 +21,25 @@ open TorusSubdivision
 open TorusEmbedding (circleEquiv squareHomeomorph)
 open DifferentialTopology
 open DifferentialTopology.Handles (HandleSites ScaledDisk TorusFactor puncturedTorus
-  puncturedTorus_subset_chart diskInTorus)
+  puncturedTorus_subset_chart diskInTorus twoTorus torusChartSource)
 open scoped CircleHomeomorphism
 
 variable (C : HandleSites)
 /-- Abbreviation for `C.ambientSurface × SquareBoundary`. -/
 abbrev boundaryProduct := C.ambientSurface × SquareBoundary
+/-- The circle reparametrizations indexed by insertion sites and torus factors. -/
 abbrev angleMaps := ↥C.sites → TorusFactor → DifferentialTopology.unitCircle →
   DifferentialTopology.unitCircle
 
 variable {C} {δ ρ : ℝ}
 
+/-- The base chart into the boundary product, extending the plane inclusion. -/
 def baseChart (C : HandleSites) : ℂ × SquareBoundary → boundaryProduct C :=
     Prod.map C.planeInclusion id
 /-- The outer boundary is `(C.planeInclusion '' C.puncturedDisk) ×ˢ univ`. -/
 def outerBoundary (C : HandleSites) : Set (boundaryProduct C) :=
     (C.planeInclusion '' C.puncturedDisk) ×ˢ univ
+/-- The chart that inserts the local torus model into the boundary product. -/
 def insertionChart (p : C.sites) : modelSpace → boundaryProduct C :=
     Prod.map (C.torusInclusion p.val) id
 
@@ -50,14 +53,17 @@ lemma hike_thin {p t : C.sites} {x y : modelSpace} (u : x ∈ commonRegion) (v :
     (puncturedTorus_subset_chart v.1) (congr_arg Prod.fst e)
   ⟨Subtype.ext b.1, Prod.ext b.2 (congr_arg (Prod.snd (α := C.ambientSurface)) e)⟩
 
-lemma hike_cont (p : C.sites) : ContinuousOn (insertionChart p) commonRegion :=
- ((C.diffeoOn_torusInclusion p.prop).cont.comp continuous_fst.continuousOn (fun _ i =>
-   puncturedTorus_subset_chart i.1)).prodMk
-     continuous_snd.continuousOn
-lemma city_cont (C : HandleSites) : ContinuousOn (baseChart C) (C.puncturedDisk ×ˢ univ) :=
-  (C.diffeoOn_planeInclusion.cont.comp continuous_fst.continuousOn (fun _ i =>
-    C.puncturedDisk_subset_chart i.1)).prodMk
-     continuous_snd.continuousOn
+lemma hike_cont (p : C.sites) : ContinuousOn (insertionChart p) commonRegion := by
+  have firstInChart : MapsTo (Prod.fst : modelSpace → twoTorus) commonRegion torusChartSource :=
+    fun _ i => puncturedTorus_subset_chart i.1
+  exact ((C.diffeoOn_torusInclusion p.prop).cont.comp continuous_fst.continuousOn
+    firstInChart).prodMk continuous_snd.continuousOn
+lemma city_cont (C : HandleSites) : ContinuousOn (baseChart C) (C.puncturedDisk ×ˢ univ) := by
+  have firstInChart : MapsTo (Prod.fst : ℂ × SquareBoundary → ℂ)
+      (C.puncturedDisk ×ˢ univ) C.planeChartSource :=
+    fun _ i => C.puncturedDisk_subset_chart i.1
+  exact (C.diffeoOn_planeInclusion.cont.comp continuous_fst.continuousOn
+    firstInChart).prodMk continuous_snd.continuousOn
 lemma city_inj (C : HandleSites) : InjOn (baseChart C) (C.puncturedDisk ×ˢ univ) :=
  fun _ a _ b e => Prod.ext (C.diffeoOn_planeInclusion.injOn (C.puncturedDisk_subset_chart a.1)
    (C.puncturedDisk_subset_chart b.1) (congr_arg Prod.fst e)) (congr_arg (Prod.snd (α :=
@@ -65,6 +71,7 @@ lemma city_inj (C : HandleSites) : InjOn (baseChart C) (C.puncturedDisk ×ˢ uni
 
 variable (s : ValidScales δ ρ) (f : angleMaps C)
 
+/-- The child outlet chart after applying its twist and inserting it into the parent. -/
 def childChart (i : C.Outlet) (x : SquareBoundary) (z : ℂ) : boundaryProduct C :=
     insertionChart i.1 (twistedChildChart s (f i.1) i.2 x z)
 
@@ -72,13 +79,14 @@ def childChart (i : C.Outlet) (x : SquareBoundary) (z : ℂ) : boundaryProduct C
 def childInterior (i : C.Outlet) : Set (boundaryProduct C) :=
     {a|∃ x : SquareBoundary,∃ z, ‖z‖<1 ∧ childChart s f i x z = a}
 
+/-- The attaching maps on all parent and child outlets with the prescribed rotation. -/
 def attachingMaps (rotation : CircleHomeomorphism) : AttachingMaps C.Outlet (boundaryProduct C)
   where
    boundarySet := C.surface ×ˢ univ \ ⋃i, childInterior s f i
    outerMap x y := (C.planeInclusion (circleEquiv x).val, rotation y)
    innerMaps i x y := childChart s f i x (circleEquiv y).val
 
-lemma candle_thin {i j : C.Outlet} {x y z w} (u :‖z‖ ≤ 1) (v :‖w‖ ≤ 1)
+lemma candle_thin {i j : C.Outlet} {x y z w} (u : ‖z‖ ≤ 1) (v : ‖w‖ ≤ 1)
     (a : childChart s f i x z = childChart s f j y w) :
    i = j ∧ x = y ∧ z = w := by
    obtain ⟨e, q⟩ := hike_thin (x := twistedChildChart s (f i.1) i.2 x z)
@@ -87,11 +95,11 @@ lemma candle_thin {i j : C.Outlet} {x y z w} (u :‖z‖ ≤ 1) (v :‖w‖ ≤ 
    obtain ⟨t, l⟩ := twistedChart_unique s u v q
    exact ⟨Prod.ext e t, l⟩
 
-lemma candle_in {z} (u :‖z‖ ≤ 1) (i : C.Outlet) (x) :
+lemma candle_in {z} (u : ‖z‖ ≤ 1) (i : C.Outlet) (x) :
    (childChart s f i x z).1 ∈ C.handles := mem_iUnion₂.mpr
    ⟨_, i.1.prop, _, (twistedChart_est s _ _ _ u).1, rfl⟩
 
-lemma child_notMem_boundary {i x z} (u :‖z‖ ≤ 1) : childChart s f i x z ∉ outerBoundary C := by
+lemma child_notMem_boundary {i x z} (u : ‖z‖ ≤ 1) : childChart s f i x z ∉ outerBoundary C := by
  rintro ⟨⟨y, d, t⟩,-⟩
  obtain ⟨v, h, e, k⟩ := C.exists_circle_coordinates i.1.prop d.2 (twistedChart_est s _ _ _ u).1 t
  exact (twistedChart_est s _ _ _ u).2 v (DifferentialTopology.Handles.mem_unitCircleSet.mp h).le k
@@ -122,7 +130,6 @@ lemma boundary_decomposition (R) :
  · intro x e
    rcases C.mem_surface_iff.mp e.1.1 with b| ⟨p, q, t, k, w⟩
    · exact Or.inl ⟨b, trivial⟩
-
    refine Or.inr (mem_iUnion.mpr ⟨⟨_, q⟩, (t, x.2),?_, Prod.ext w rfl⟩)
    rw[localBoundary, lip_ink]
    refine ⟨⟨k, trivial⟩, fun y =>?_⟩

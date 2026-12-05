@@ -57,6 +57,7 @@ def logCoord (R r : ℝ) : ℝ := R * (3.5 - r)
 def torusScale (R t r : ℝ) : ℝ :=
   exp (-R + expansionTime t * smoothClip R (logCoord R r))
 
+/-- The linear map whose rows have the given four coefficients. -/
 def entryMatrix (a b c d : ℝ) : Mat :=
   let x := ContinuousLinearMap.fst ℝ ℝ ℝ
   let y := ContinuousLinearMap.snd ℝ ℝ ℝ

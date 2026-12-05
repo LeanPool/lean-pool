@@ -24,6 +24,7 @@ open Manifolds Monopole
 def parallelGauge (t : TorusAngles) (k : GaugeGroup) (y : Tor3) : GaugeGroup :=
   axialSymmetry t k (y 0)
 
+/-- Include the centralizer in the boundary gauges parallel for the specified angles. -/
 @[expose]
 def parallelInclusion (t : TorusAngles) : CentralizerGroup t.roots →G BoundaryGauges := by
   letI : Nonempty (CentralizerGroup t.roots →G BoundaryGauges) := ⟨1⟩

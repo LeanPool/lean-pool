@@ -34,7 +34,7 @@ def coreAt (x : ℝ) : OpenSolidTorus := (0, circleAt x)
 @[fun_prop] theorem continuous_circleAt : Continuous circleAt :=
   circleEquiv.symm.continuous.comp (angleEquiv.continuous.comp (AddCircle.continuous_mk' _))
 @[fun_prop] theorem aim_up : Continuous coreAt := continuous_const.prodMk continuous_circleAt
-@[simp] lemma sky_solid (x : ℝ) : coreAt x ∈ solid := by simp [coreAt]
+lemma sky_solid (x : ℝ) : coreAt x ∈ solid := by simp [coreAt]
 lemma periodic_coreAt : Periodic coreAt 1 := fun x => Prod.ext rfl (congrArg (circleEquiv.symm ∘
   angleEquiv) (show ((↑(x + 1)) : AngleCircle) = x from by rw [AddCircle.coe_add,
   AddCircle.coe_period, add_zero]))

@@ -76,6 +76,7 @@ lemma embed (x : X) : Respect B (A.prod B) (fun y => (x, y)) :=
 section Convex
 variable {E : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E] {U : Set E}
 open LinearMap
+/-- Send the coefficient vector to the corresponding linear combination of the given points. -/
 nonrec def linearCombination (a : Fin n → U) : (Fin n→ℝ) →ₗ[ℝ] E := ∑ i : Fin n,
   (LinearMap.proj i).smulRight (a i).val
 lemma linearCombination_apply (a : Fin n → U) (x : Fin n → ℝ) :

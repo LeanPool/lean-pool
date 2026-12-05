@@ -51,10 +51,15 @@ lemma ContinuousInto.const {x} (w : x ∈ U) : ContinuousInto (fun _ : A => x) U
 def toPath (a : ContinuousInto p U) : Path (p 0) (p 1) :=
    ⟨⟨p, a.continuous⟩, rfl, rfl⟩
 
+/--
+Traverse the first path in the first half of the interval and the second path in the second
+half.
+-/
 def concatPath (p q : timeParameter → X) (t : timeParameter) :=
  if e : t.val ≤ 1/2 then p ⟨2*t.val, by obtain ⟨m, n⟩ := t.prop; constructor <;> simp at
    * <;> linarith⟩
  else q ⟨2*t.val - 1, by obtain ⟨m, n⟩ := t.prop; constructor <;> simp at * <;> linarith⟩
+/-- Concatenate two parametrized paths. -/
 infixr:80 " |>+ " => concatPath
 
 omit [TopologicalSpace X] in

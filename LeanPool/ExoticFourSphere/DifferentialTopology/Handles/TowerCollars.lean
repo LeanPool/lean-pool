@@ -73,8 +73,9 @@ lemma collarAgreement : t.collar.support ⊆ t.support := subset_union_left
 lemma image : t.tower.support ⊆ t.support := subset_union_right
 lemma site : t.tower.attachingBoundary.support ⊆ t.collar.support :=
     t.sameBoundary.framedCircle_image_eq.symm ▸ t.collar.containsBoundary
-lemma support_eq : t.support = t.collar.support ∪ t.tower.interiorSupport := by rw[support,
-  t.tower.support_eq_union]; grind [site]
+lemma support_eq : t.support = t.collar.support ∪ t.tower.interiorSupport := by
+  rw [support, t.tower.support_eq_union]
+  grind [site]
 lemma clear : Disjoint t.tower.interiorSupport t.collar.support :=
     subset_sdiff.mp t.occupiesExterior |>.2
 lemma union_at : t.collar.support ∩ t.tower.support = t.collar.boundary.support := by
@@ -85,8 +86,9 @@ lemma collarEnd_disjoint : Disjoint t.collar.interiorSupport t.tower.support := 
  refine disjoint_left.mpr fun _ m q => m.2 ?_
  rw[←t.union_at]; exact ⟨m.1, q⟩
 lemma support_subset_ambient :
-    t.support ⊆ V := by rw[t.support_eq]; exact union_subset t.collar.subset
-      (t.occupiesExterior.trans sdiff_subset)
+    t.support ⊆ V := by
+  rw [t.support_eq]
+  exact union_subset t.collar.subset (t.occupiesExterior.trans sdiff_subset)
 lemma proper : IsOpen (V\t.support) := by
  rw[support,←sdiff_sdiff]
  exact t.collar.openComplement.sdiff t.tower.compact_support.isClosed
@@ -112,7 +114,7 @@ end CollaredTower
 abbrev TowerFamily (I : Type) (V : Set complexTwoSpace) := I → CollaredTower V
 
 namespace TowerFamily
-variable {I : Type}[Finite I] (G : TowerFamily I V)
+variable {I : Type} [Finite I] (G : TowerFamily I V)
 
 /-- Terminal defined by `Σi : I, (G i).tower.Terminal`. -/
 def Terminal := Σi : I, (G i).tower.Terminal

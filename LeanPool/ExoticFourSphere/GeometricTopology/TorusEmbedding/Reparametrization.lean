@@ -64,6 +64,7 @@ lemma extend (h : radiusInterval a = radiusInterval b) : ∃ r : IntervalMap I T
  rintro x v; let y := q.map.symm ⟨x, v⟩
  exact ⟨y, y.prop, (w y y.prop).trans (congrArg Subtype.val (q.map.apply_symm_apply ⟨x, v⟩))⟩
 
+/-- Pull the radius profile back along the interval map. -/
 def pull (a : RadiusProfile T) : RadiusProfile I where
  r := a.r ∘ r.τ
  continuousOn := a.continuousOn.comp r.continuousOn (fun _ v => r.mapsTo_interval v)
@@ -72,6 +73,7 @@ def pull (a : RadiusProfile T) : RadiusProfile I where
    (r.mapsTo_interval I.high)).2
 end IntervalMap
 
+/-- Transport the gluing data along an interval map compatible with the radius profiles. -/
 def BoundaryIdentification.reparametrize {ι : Type} [Finite ι] {C : DisjointTori ι} {d u}
     (e : BoundaryIdentification p C b K U d u)
     (r : IntervalMap I T) (l : EqOn (b.r ∘ r.τ) a.r I.closedInterval)
@@ -95,6 +97,7 @@ def BoundaryIdentification.reparametrize {ι : Type} [Finite ι] {C : DisjointTo
 variable {δ : ℝ}
 namespace BandReplacement
 variable (e : BandReplacement p U H b δ)
+/-- Transport the gluing data along an interval map compatible with the radius profiles. -/
 def reparametrize (r : IntervalMap I T) (l : EqOn (b.r ∘ r.τ) a.r I.closedInterval) :
     BandReplacement p U H a δ where
  Index := e.Index; tori := e.tori; K := e.K; supports := e.supports; child :=
@@ -103,23 +106,27 @@ def reparametrize (r : IntervalMap I T) (l : EqOn (b.r ∘ r.τ) a.r I.closedInt
    e.supported; disjoint_supports := e.disjoint_supports
 end BandReplacement
 
+/-- Compose the radius profile with the ambient change of radius. -/
 def transformProfile (b : RadiusProfile I) (g : RadiusChange p U) : RadiusProfile I where
  r := g.θ ∘ b.r; continuousOn := g.θ.continuous.comp_continuousOn b.continuousOn; strictMonoOn
    := g.θ.strictMono.comp_strictMonoOn b.strictMonoOn
  pos := (g.preserves_openInterval _ |>.2 (radius_mem b _ I.low)).1; bound :=
    (g.preserves_openInterval _ |>.2 (radius_mem b _ I.high)).2
 
+/-- Transfer a band replacement along an ambient radius change. -/
 def BandReplacement.changeRadius (e : BandReplacement p U H b δ) (g : RadiusChange p U) :
     BandReplacement p U H (transformProfile b g) δ := e.move g.motion
  -- syntax
  (fun x v=> (g.preserves_set x).2 v) (fun _x _y _r v=>g.maps_radius _ _ _ (Ioo_subset_Icc_self
    (radius_mem b _ v)))
 
+/-- Multiply the radius profile by the given positive scale. -/
 def rescaleProfile (b : RadiusProfile I) (r : ℝ) (h : 0 < r) (t : r ≤ 1) : RadiusProfile I where
  r s := r*b.r s; continuousOn := continuousOn_const.mul b.continuousOn; strictMonoOn _ _ _ _ i
    := mul_lt_mul_of_pos_left (b.strictMonoOn (by assumption) (by assumption) i) h
  pos := mul_pos h b.pos; bound := lt_of_lt_of_le (mul_lt_mul_of_pos_left b.bound h) (by simpa)
 
+/-- Transfer a replacement for a scaled parametrization to the larger region. -/
 def BandReplacement.extend {u a' b'} (g : BandReplacement (p.scale u a' b') U H b δ)
     (w : U ⊆ V) : BandReplacement p V H (rescaleProfile b u a' b') δ where
  Index := g.Index; tori := g.tori; K := g.K; supports := g.supports; child := g.child; profiles

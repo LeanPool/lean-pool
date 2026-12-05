@@ -24,6 +24,7 @@ variable {I J X : Type} {k h : I → ℕ} {s t : J → ℕ}
 
 /-- Abbreviation for `Sum.elim k s`. -/
 abbrev sumIndex (k : I → ℕ) (s : J → ℕ) := Sum.elim k s
+/-- Combine indexed dimension functions on the disjoint sum of their index types. -/
 infixr:64 " ⊕ᵢ " => sumIndex
 
 /--

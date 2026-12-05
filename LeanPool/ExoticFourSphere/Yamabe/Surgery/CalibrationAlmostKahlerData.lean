@@ -31,6 +31,9 @@ def SignedCalibration.trio (w : SignedCalibration E) : Set
     (Alternating E ℝ 2 × Alternating E ℂ 2 × Alternating E ℂ 3 × Alternating E ℂ 3) :=
   (fun p => (w.area, p.1, p.2 - w.logDerivative ⋏ᵣ p.1, p.2)) '' w.phaseClass
 
+/--
+The almost Kähler data of a calibration class obtained from all of its signed representatives.
+-/
 def CalibrationClass.almostKahler (w : CalibrationClass E) : TwistedAlmostKahler E :=
   ⟨w.weight, ⋃ u : SignedCalibration E, ⋃ (_ : u.forgetSign = w), u.trio⟩
 

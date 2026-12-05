@@ -61,6 +61,7 @@ structure TwoSheetExterior (A C U R B : Set X) : Prop where
  firstClosed : IsClosed A
  secondClosed : IsClosed C
 
+/-- The two subsets agree on the chart with the fixed panel and the specified second panel. -/
 def StandardSheets (A C : Set X) (o : FingerChart X) (Z : Set fingerCoordinates) :=
  A ∩ o.image = sheetImage o fixedPanel ∧ C ∩ o.image = sheetImage o Z
 
@@ -92,12 +93,12 @@ lemma FingerChart.Admissible.panelIncidence_before_move {o : FingerChart X}
             fun r => (t.mpr (.inr r)).resolve_left (D r)⟩⟩
  exact ⟨localSheet_eq (fun _ i => (l _ i).1), localSheet_eq (fun _ i => (l _ i).2)⟩
 
-lemma ambientIsotopy_preserves {e : X ≃ₜX}
+lemma ambientIsotopy_preserves {e : X ≃ₜ X}
  (a : IsAmbientIsotopyEnd e U) : e '' U = U :=
  Subset.antisymm (image_subset_iff.2 a.mapsTo_support)
      (fun _ i => ⟨_, a.symm.mapsTo_support i, e.apply_symm_apply _⟩)
 
-lemma CreatesCrossing.panelIncidence_after_move {o : FingerChart X} {p : FingerMove X} {e : X ≃ₜX}
+lemma CreatesCrossing.panelIncidence_after_move {o : FingerChart X} {p : FingerMove X} {e : X ≃ₜ X}
  (n : StandardSheets A C o movingPanel) (t : CreatesCrossing o p)
  (m : RegularFingerChart o) (u : EqOn ⇑e ⇑p.homeomorph o.image) :
  StandardSheets A (e '' C) o (displacedPanel p.height) := by

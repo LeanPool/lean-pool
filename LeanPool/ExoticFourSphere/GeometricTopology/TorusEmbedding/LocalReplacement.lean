@@ -57,6 +57,7 @@ lemma image_radius (a : RadiusProfile bars) : a.r '' bars.closedInterval = radiu
  Subset.antisymm (image_subset_iff.mpr (fun s h => show a.r s ∈ radiusInterval a from
   ⟨a.strictMonoOn.monotoneOn bars.low h h.1, a.strictMonoOn.monotoneOn h bars.high h.2⟩))
     (intermediate_value_Icc bars.lt_end.le a.continuousOn)
+/-- Restrict a radius profile to a contained height interval. -/
 def restrictProfile (a : RadiusProfile bars) (h : Z.closedInterval ⊆ bars.closedInterval) :
     RadiusProfile Z := {
  r := a.r
@@ -65,6 +66,7 @@ def restrictProfile (a : RadiusProfile bars) (h : Z.closedInterval ⊆ bars.clos
  pos := (radius_mem a Z.a (h Z.low)).1
  bound := (radius_mem a Z.z (h Z.high)).2 }
 
+/-- Evaluate the torus parametrization at the two indicated angles and radius. -/
 abbrev radialPoint (p : TorusParametrization) (x y : SquareBoundary) (r : ℝ) :=
     p (polarPoint (circleEquiv x) (circleEquiv y) r)
 lemma solidTorus_needle {x y : SquareBoundary} {t : ℝ} (h : t ∈ Ioo 0 1) : polarPoint
@@ -142,6 +144,10 @@ structure IteratedReplacement (p : TorusParametrization) (U : Set ComplexPlanePa
    profile interval.a interval.low).2).le)) innerSupport
 
 namespace InvariantCondition
+/--
+Every admissible parametrization satisfying the condition admits a replacement at each positive
+scale.
+-/
 def AdmitsIteratedReplacement (H : InvariantCondition) : Prop :=
     ∀ p U, p.AdmissibleRegion U → H.condition p U → ∀ δ>0, Nonempty (IteratedReplacement p U H δ)
 end InvariantCondition
@@ -172,6 +178,10 @@ namespace BoundaryIdentification
 variable {ι : Type} [Finite ι] {C : DisjointTori ι} {s : HeightInterval} {a a'
   : RadiusProfile s} {p' : TorusParametrization} {w : ι → TorusParametrization}
   {b : ι → RadiusProfile s} (r : BoundaryIdentification p C a K U w b)
+/--
+Transport replacement data through a smooth homeomorphism compatible with the boundary
+parametrizations.
+-/
 def move (g : SmoothHomeomorph ComplexPlanePair) (h : MapsTo g U V)
   (m : ∀ x y : SquareBoundary, ∀ r ∈ s.closedInterval, g (radialPoint p x y (a.r r))
     = radialPoint p' x y (a'.r r)) :
@@ -189,6 +199,10 @@ end BoundaryIdentification
 
 namespace BandReplacement
 variable {a a' : RadiusProfile bars} {p'} {δ : ℝ} (r : BandReplacement p U H a δ)
+/--
+Transport replacement data through a smooth homeomorphism compatible with the boundary
+parametrizations.
+-/
 def move (g : SmoothHomeomorph ComplexPlanePair) (h : MapsTo g U V)
     (m : ∀ x y : SquareBoundary, ∀ r ∈ bars.closedInterval, g (radialPoint p x y (a.r r))
       = radialPoint p' x y (a'.r r)) :

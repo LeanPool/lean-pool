@@ -23,14 +23,20 @@ open scoped InvarianceOfDomain.Point TorusSubdivision
 noncomputable section
 variable {ι : Type} [Finite ι] {p : TorusParametrization} {ε δ : ℝ}
 
+/--
+The chart remains within the prescribed distance of the reference core profile along the
+angular coordinate.
+-/
 abbrev AngularControl (l r δ : ℝ) (q : TorusChart) :=
     ∀ x ∈ solid,∀ s ∈ EmbeddedArc.parameterInterval, x.2 = circleAt s →
       dist (q.e x) (coreAt (oscillatingProfile l r s)) ≤ δ
 
+/-- The cut admits realizations with arbitrarily tight control of the child angular coordinates. -/
 def AdmitsAngularControl (u : Cut p ι) := ∀ a b : ℝ, a<b → b<a+1 → ∀ ε>0, ∃ C : DisjointTori ι,
      u.Realizable C ∧ (∀ i, AngularControl a b ε (C.charts i) ∨ AngularControl b (a + 1) ε
        (C.charts i))
 
+/-- The cut admits realizations whose tori lie uniformly close to the core at the same angle. -/
 def AdmitsSmallTori (u : Cut p ι) := ∀ ε>0, ∃ C : DisjointTori ι,
      u.Realizable C ∧ (∀ i, ∀ x ∈ solid, dist ((C.charts i).e x) (0, x.2) ≤ ε)
 
@@ -46,6 +52,7 @@ def OscillationBound (f : OpenSolidTorus → M) (ε : ℝ) : ℕ → Prop
 
 namespace OscillationBound
 variable {n : ℕ} {q : Cut p ι} (h : ContinuousOn f solid) (e : ε < δ)
+/-- Perturbations by the given distance preserve the relaxed oscillation bound. -/
 def OscillationMargin (f : OpenSolidTorus → M) (ε δ t : ℝ) :=
     ∀ x ∈ solid,∀ y ∈ solid,∀ v ∈ solid,∀ w ∈ solid,
   dist x v ≤ t → dist y w ≤ t → dist (f x) (f y) ≤ ε → dist (f v) (f w) ≤ δ
@@ -95,10 +102,11 @@ theorem child_bound {c : TorusChart} {v l r : ℝ} (p : l < r)
      exists_parameter y.2
    exact H m.smallOscillation_of_one _ _ x' y' _ _ v u w.symm w'.symm (mem_radius_interval p v)
      (mem_radius_interval p u)
- | succ n => exact SmallPartition.mirror_fold p m (fun x => congrArg (f ∘ c.e) (periodic_coreAt
-   x)) (fun l r v x p y a u m => H v _ _ (sky_solid _) (sky_solid _)
-    _ _ p a rfl rfl u m)
-omit [Finite ι] in
+ | succ n =>
+   have corePeriodic : Periodic (fun x => f (c.e (coreAt x))) 1 :=
+     fun x => congrArg (f ∘ c.e) (periodic_coreAt x)
+   exact SmallPartition.mirror_fold p m corePeriodic
+     (fun l r v x p y a u m => H v _ _ (sky_solid _) (sky_solid _) _ _ p a rfl rfl u m)
 
 omit [Finite ι] in
 lemma realize_with_bound (q' : AdmitsAngularControl q) (p : OscillationBound f ε (n + 1)) :

@@ -22,13 +22,15 @@ namespace DifferentialTopology.Handles
 lemma exists_radial_blowup_profile :
     ∃ r : ℝ → ℝ, (∀ x ∈ Ioo (0 : ℝ) 1, IncreasingAt r x ∧ 0 < r x) ∧
        r =ᶠ[𝓝 0] id ∧ r =ᶠ[𝓝 1] fun x=>(1 - x)⁻¹ :=by
- obtain ⟨b, s, i, j⟩ := increasingAt_pair (f := fun x => (1 + x)⁻¹ * x) (x := 0) (g := fun y =>
-   (2 - y)⁻¹) (y := 1)
-      (show IncreasingAt _ _ from ⟨by fun_prop (disch := norm_num), by have : (1 : ℝ)+0 ≠ 0 :=
-        (by norm_num); simp [differentialProc, tangentProjection_eq_id]⟩)
-      (show IncreasingAt _ _ from ⟨by fun_prop (disch := norm_num), by have : (2 : ℝ)-1 ≠ 0 :=
-        (by norm_num); simp [differentialProc, tangentProjection_eq_id]⟩)
-      zero_lt_one (by norm_num)
+ have leftIncreasing : IncreasingAt (fun x : ℝ => (1 + x)⁻¹ * x) 0 := by
+   refine ⟨by fun_prop (disch := norm_num), ?_⟩
+   have : (1 : ℝ) + 0 ≠ 0 := by norm_num
+   simp [differentialProc, tangentProjection_eq_id]
+ have rightIncreasing : IncreasingAt (fun x : ℝ => (2 - x)⁻¹) 1 := by
+   refine ⟨by fun_prop (disch := norm_num), ?_⟩
+   have : (2 : ℝ) - 1 ≠ 0 := by norm_num
+   simp [differentialProc, tangentProjection_eq_id]
+ obtain ⟨b, s, i, j⟩ := increasingAt_pair leftIncreasing rightIncreasing zero_lt_one (by norm_num)
  refine ⟨(fun y => (1 - y)⁻¹*y) ∘ ⇑b,?_,?_,?_⟩
  · have b0 : b 0 = 0 := by simpa using i.eq_of_nhds
    have b1 : b 1 = 1 := by norm_num [j.eq_of_nhds]
@@ -38,9 +40,9 @@ lemma exists_radial_blowup_profile :
    refine ⟨(s.increasingAt _).join ⟨by fun_prop (disch := positivity),?_⟩,
      mul_pos (inv_pos.mpr u) t.1⟩
    have : 1 - b x ≠ 0 := u.ne'
-   simp [differentialProc, tangentProjection_eq_id]
-   exact add_pos (inv_pos.mpr u) (mul_pos t.1 (by positivity))
-
+   have positiveDerivative : 0 < (1 - b x)⁻¹ + b x * ((1 - b x) ^ 2)⁻¹ :=
+     add_pos (inv_pos.mpr u) (mul_pos t.1 (by positivity))
+   simpa [differentialProc, tangentProjection_eq_id] using positiveDerivative
  · filter_upwards [i, eventually_gt_nhds (by norm_num : (-1 : ℝ)<0)] with x e p
    simp only [comp_apply, e, id]
    have q : 1 + x ≠ 0 := by linarith
@@ -56,12 +58,13 @@ lemma exists_radial_blowup_profile :
 /-- The subset of `x` satisfying `x.2 = 1`. -/
 def torusSlit : Set twoTorus := {x|x.2 = 1}
 /-- Cylinder param defined by `(u.1, circleParam u.2)`. -/
-def cylinderParam (u : unitCircle ×ℝ) : twoTorus := (u.1, circleParam u.2)
+def cylinderParam (u : unitCircle × ℝ) : twoTorus := (u.1, circleParam u.2)
 @[simp] lemma cylinderParam_coordinateCircle (v) : cylinderParam (v, 0)
   = TorusFactor.first.coordinateCircle v := by simp [cylinderParam]
 /-- Slit domain defined by `torusChartSource \ torusSlit`. -/
 def slitDomain : Set twoTorus := torusChartSource \ torusSlit
 
+/-- The sphere parametrization of the torus obtained by applying the given radial profile. -/
 def radialSphereChart (r : ℝ → ℝ) : twoTorus → modelSphere :=
   splitSphere.stereographic ∘ fromPolar ∘ Prod.map id (r ∘ argumentLift 0)
 
@@ -80,7 +83,6 @@ lemma exists_slitChart : ∃ j, SlitChart j := by
  let q := fun u : unitCircle => u ≠ 1
  let w {v : unitCircle} (n : q v) : v ≠ circleParam 0 := by simpa using n
  have a {v} (n : q v) : argumentLift 0 v ∈ Ioo (0 : ℝ) 1 := by simpa using argumentLift_gt (w n)
-
  have b : DiffeoOn (Prod.map (id : unitCircle → unitCircle) (r ∘ argumentLift 0)) torusSlitᶜ := by
     refine ⟨fun x n => LocalDiffeoAt.prodMap (LocalDiffeoAt.id _) ((localDiffeoAt_argumentLift
       (w n)).join (m _ (a n)).1.localDiffeoAt),?_⟩
@@ -102,10 +104,9 @@ lemma exists_slitChart : ∃ j, SlitChart j := by
  · filter_upwards [i, eventually_lt_nhds (zero_lt_one : (0 : ℝ)<1)] with t e p u h
    simp [radialSphereChart, cylinderParam, fromPolar, argumentLift_circleParam (show t ∈ Ico (0
      : ℝ) (0 + 1) by simpa using And.intro h.le p), e]
- have s : Tendsto (fun t => 1 + t) (𝓝 (0 : ℝ)) (𝓝 1) := by simpa using (tendsto_id (x := 𝓝 (0
-   : ℝ))).const_add 1
+ have s : Tendsto (fun t => 1 + t) (𝓝 (0 : ℝ)) (𝓝 1) := by
+   simpa using ((tendsto_id (x := 𝓝 (0 : ℝ))).const_add (1 : ℝ))
  filter_upwards [s.eventually k, eventually_gt_nhds (by norm_num : (-1 : ℝ)<0)] with t e p u h
-
  have e': argumentLift 0 (circleParam t) = 1 + t := by rw [←one_mul (circleParam
    t),←circleParam_one,←circleParam_add, argumentLift_circleParam ⟨by linarith, by linarith⟩]
  have g : -t • u.val ≠ 0 := smul_ne_zero (neg_ne_zero.mpr h.ne) (unitSphere.ne _)
@@ -162,6 +163,7 @@ lemma SlitChart.straighten_disk_chart {j} (q : SlitChart j) :
         (s.localDiffeoAt _), e,←mul_assoc, Int.units_mul_self, one_mul])
  exact ⟨_, s.join t.diffeo, fun _ p => (g.filter_mono (nhds_le_nhdsSet p)).eq_of_nhds⟩
 
+/-- A torus chart that separates the two local sides of the slit. -/
 structure SlitCompactification where
     /-- Chart of `SlitCompactification`, of type `twoTorus → ℂ`. -/
     chart : twoTorus → ℂ
@@ -204,7 +206,6 @@ instance : Nonempty SlitCompactification := by
     have u := closedDisk_mem.mp m
     have g := s.bijective.1 ((e (closedDisk_mem.mpr (u.trans (by norm_num)))).trans t)
     exact p.1 ⟨_, m, h.chart.injOn ((diskInTorus_avoids_axes (u.trans (by norm_num))).2) p.2 g⟩
-
  have atPole (w : modelSphere) (g :∀ x ∈ torusSlitᶜ, j x ≠ w) :
     d w ≠ splitSphere.reflect.pole ∧ ‖splitSphere.projection (d w)‖<1/2 := by
    apply projection_bound_off_reflected_disk (r := 2) (by norm_num) (by norm_num)
@@ -213,7 +214,6 @@ instance : Nonempty SlitCompactification := by
  have a := atPole _ (fun x i => (h.avoids x i).1)
  have b := atPole (splitSphere.reflect.stereographic 0) (fun x i t =>
    (h.avoids x i).2 (t.trans splitSphere.reflect.zero_stereographic))
-
  let f := splitSphere.projection ∘ d
  have l {x y} (u : d x ≠ splitSphere.reflect.pole) (v : d y ≠ splitSphere.reflect.pole) (g : f x
    = f y) : x = y :=
@@ -235,14 +235,13 @@ instance : Nonempty SlitCompactification := by
        fun g => (h.avoids _ p.2).2 ((l (r p).1 b.1 g).trans
          splitSphere.reflect.zero_stereographic)⟩,
     ?_,
-
     h.positiveEnd.mono fun _ i u t => congrArg f (i u t),
     h.negativeEnd.mono fun _ i u t => congrArg f (i u t)⟩⟩
  intro x p
  have n := closedSeamAnnulus_ne (openSeamAnnulus_closedSeamAnnulus p)
- exact (congrArg splitSphere.projection (e (closedDisk_mem.mpr p.2.le))).trans (by rw[←
-   splitSphere.reflect.reflect_stereographic n, splitSphere.reflect_reflect]; exact
-   splitSphere.projection_stereographic _)
+ refine (congrArg splitSphere.projection (e (closedDisk_mem.mpr p.2.le))).trans ?_
+ rw [← splitSphere.reflect.reflect_stereographic n, splitSphere.reflect_reflect]
+ exact splitSphere.projection_stereographic _
 
 end DifferentialTopology.Handles
 

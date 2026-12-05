@@ -27,6 +27,7 @@ def attachingImage (p : TorusParametrization) := p '' TorusEmbedding.solidTorus 
 lemma root_rim {x : SquareBoundary} {y : SquareBoundary} {r} (w : r ∈ Ioo 0 1) :
     radialPoint q x y r ∈ attachingImage q := mem_image_of_mem _ (cap_in (solidTorus_needle w))
 
+/-- The original parametrization, child embeddings, and boundary data of a torus cut. -/
 structure Cut (q : TorusParametrization) (ι : Type) where
  /-- K of `Cut`, of type `Set ComplexPlanePair`. -/
  K : Set ComplexPlanePair
@@ -63,6 +64,7 @@ end CompatibleCuts
 
 variable (a : Cut q ι) (b : ChildCuts (κ := κ) a) (r : CompatibleCuts a b)
 
+/-- Substitute the child cuts into the original cut. -/
 def CompatibleCuts.composeCuts : Cut q (Σ i, κ i) where
  K := a.K ∪⋃ i, (b i).K
  childEmbeddings i := (b i.1).childEmbeddings i.2
@@ -108,6 +110,10 @@ structure Realization (C : DisjointTori ι) {T} (d : RadiusProfile T) (a : Cut q
  footUpper i : patch ∩ attachingImage (a.childEmbeddings i) ⊆ boundaryParametrization
    (a.childEmbeddings i) d
 
+/--
+The cut admits patch realizations inside every neighborhood of its boundary for radii
+sufficiently close to one.
+-/
 def Realizable (A : Cut q ι) (C : DisjointTori ι) : Prop :=
  ∀ V, IsOpen V → A.boundary⊆ V → ∀ᶠ ε in 𝓝[<] (1:ℝ), ∀ T : HeightInterval, ∀ d
    : RadiusProfile T, ε < d.r T.a → ∃ x : Realization C d A,x.patch⊆ V

@@ -52,6 +52,7 @@ Used to normalize bounds in a singular aspect ratio limit. -/
 @[expose] def accel (A s : ℝ) (p : Vec) : ℝ :=
   A * deriv (deriv wave) (p 0 / s) / s
 
+/-- The corner metric coefficients constructed from the displaced profile and shear parameters. -/
 @[expose] def recipe (A s corr k : ℝ) (p : Vec) : MetricCoefficients :=
   let q := disp A s p
   let m := slope A s p

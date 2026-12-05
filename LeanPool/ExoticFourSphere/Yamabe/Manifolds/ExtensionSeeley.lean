@@ -497,6 +497,7 @@ variable (D : Face E)
 def term (f : E → F) (i : Index) (x : E) :=
   weight i • cut f (D.lift (node i) x)
 
+/-- The weighted contribution of one Seeley extension term to the formal jet. -/
 def termJet (f : P → E → F) (s : Set E) (i : Index)
     (p : P) (x : E) : FormalMultilinearSeries ℝ E F :=
   fun k => weight i •

@@ -60,8 +60,8 @@ structure ReplacementStep (H : InvariantCondition) (p : TorusParametrization)
 attribute [instance] ReplacementStep.fin
 variable {n : ℕ} {U : Set ComplexPlanePair} (x : ReplacementStep H p U n)
 include x
-theorem exists_replacement (δ : ℝ) (w : 0<δ)
-    (h : OscillationBound (id : OpenSolidTorus → OpenSolidTorus) (δ/2) n) : Nonempty
+theorem exists_replacement (δ : ℝ) (w : 0 < δ)
+    (h : OscillationBound (id : OpenSolidTorus → OpenSolidTorus) (δ / 2) n) : Nonempty
     (IteratedReplacement p U H δ) := by
  let q := x.cut
  have R := x.pos.trans x.inner
@@ -81,8 +81,10 @@ theorem exists_replacement (δ : ℝ) (w : 0<δ)
                       bound := b }
  obtain ⟨p', g⟩ := v I a h
  have Q z y t : radialPoint (p.scale x.hi R x.top) z y (a.r t) = radialPoint p z y
-   ((rescaleProfile a x.hi R x.top).r t) := by dsimp only [radialPoint, polarPoint, torusPoint,
-   rescaleProfile]; rw [mul_smul]; rfl
+   ((rescaleProfile a x.hi R x.top).r t) := by
+   dsimp only [radialPoint, polarPoint, torusPoint, rescaleProfile]
+   rw [mul_smul]
+   rfl
  let G : BandReplacement p U H (rescaleProfile a x.hi R x.top) δ := {
   Index := x.Index
   tori := C
@@ -98,8 +100,10 @@ theorem exists_replacement (δ : ℝ) (w : 0<δ)
   diameter_bound := e
   has_plug := k
   supports := x.child
-  supported i := { (x.ready i) with exists_embedding S o T := by obtain ⟨A, h, v, t⟩ :=
-    (x.ready i).exists_embedding S o T; exact ⟨A, h, v, t.mono_right p'.patch_subset⟩ }
+  supported i := { (x.ready i) with
+    exists_embedding S o T := by
+      obtain ⟨A, h, v, t⟩ := (x.ready i).exists_embedding S o T
+      exact ⟨A, h, v, t.mono_right p'.patch_subset⟩ }
   disjoint_supports := x.disjoint_children }
  refine ⟨⟨_, _, G, x.lo, x.pos, ?_, _, x.region_subset, x.admissible,?_, x.admissible_inner⟩⟩
  · change x.lo < x.hi*t; exact (div_lt_iff₀ R).mp (m.trans h) |>.trans_le (mul_comm ..).le
@@ -112,7 +116,6 @@ def AdmitsArbitraryDepth (H : InvariantCondition) :=
     ∀ p U, p.AdmissibleRegion U → H.condition p U → ∃ᶠ n in atTop,
       Nonempty (ReplacementStep H p U n)
 omit x in
-
 theorem attachingRegion_condition (h : AdmitsArbitraryDepth H) : H.AdmitsIteratedReplacement := by
  intro p U s t δ w; obtain ⟨n, H, k⟩ := ((h p U s t).and_eventually (eventually_oscillationBound
    (h := id (α := OpenSolidTorus)) continuous_id (δ := δ/2) (half_pos w))).exists

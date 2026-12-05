@@ -22,6 +22,7 @@ namespace DifferentialTopology.Handles
 
 /-- Abbreviation for `outward (splitLastAxis 2).equiv`. -/
 abbrev sphereOrientation := outward (splitLastAxis 2).equiv
+/-- The local orientation sign of a sphere map. -/
 abbrev localSign (f : twoSphere → twoSphere) (x : twoSphere) : ℤˣ :=
     orientationSign sphereOrientation sphereOrientation f x
 

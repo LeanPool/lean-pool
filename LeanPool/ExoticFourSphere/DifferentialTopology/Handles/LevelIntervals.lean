@@ -75,6 +75,7 @@ lemma levelTrace_stacks (f : X → ℝ) [MorseData f] (r : a ≤ b) (s : b ≤ c
  rw [compose_via_pushout (levelBand_pushout f r s) (ContinuousInjection.sub _)
    (ContinuousInjection.sub _) (ContinuousInjection.sub _) (ContinuousInjection.sub _)]
 
+/-- Regular nonempty endpoints bound a level trace with the surgeries in sorted order. -/
 def SortedLevelTrace (f : X → ℝ) [MorseData f] (a b : ℝ) :=
  ∀ (_ : RegularLevel f a) (_ : RegularLevel f b), Nonempty (levelSet f a) →
    Nonempty (levelSet f b) → ∀ r : a < b, SortedTrace (levelTrace f r.le)

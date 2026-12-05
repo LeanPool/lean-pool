@@ -71,7 +71,6 @@ lemma radialExtension_spec : ∀ x : Plane,
  · simp [radialExtension, chartRadius]
  let s := direction n
  rw[show x =‖x‖ • s.val from show_dir n]
-
  unfold radialExtension
  rw[norm_smul_direction s _ (norm_nonneg _), shift_mag _ _ _ _ (norm_nonneg x),
    shift_axis _ _ _ _ (norm_nonneg x)]
@@ -103,7 +102,7 @@ lemma boundary_rescaling (x : SquareBoundary) : p.radialExtension
     (p.L (circleEquiv x).val) = circlePoint (p.boundaryMap x) := rfl
 
 /-- Fiber map defined by `p.radialExtension.prodCongr (Homeomorph.refl _)`. -/
-def fiberMap: OpenSolidTorus≃ₜ OpenSolidTorus:=p.radialExtension.prodCongr (Homeomorph.refl _)
+def fiberMap : OpenSolidTorus≃ₜ OpenSolidTorus:=p.radialExtension.prodCongr (Homeomorph.refl _)
 lemma mem_neighborhood_iff (x) : p.fiberMap x ∈ chartClosure ↔ x ∈ chartClosure :=
     (mem_closedSlot _ _).trans ((p.radialExtension_spec _).2.1 |>.trans (mem_closedSlot _ _).symm)
 lemma fixes_exterior {x : OpenSolidTorus} (g : x ∉ chartInterior) : p.fiberMap x = x :=
@@ -115,6 +114,7 @@ lemma image_neighborhood : p.fiberMap '' chartClosure = chartClosure := by
   exact Set.ext (fun _ => (p.mem_neighborhood_iff _).symm)
 end LinearContraction
 
+/-- The linear contractions assigned to the parent and child attachment slots. -/
 structure InsertionScales where
   /-- Contractions of `InsertionScales`, of type `attachmentIndex→LinearContraction`. -/
   contractions:attachmentIndex→LinearContraction
@@ -122,7 +122,8 @@ structure InsertionScales where
 namespace InsertionScales
 variable (p : InsertionScales)
 
-def do_slot (i : attachmentIndex) : CompactGraph (attachingChart i '' chartClosure)
+/-- The compact graph applying the contraction in one attaching slot. -/
+def slotGraph (i : attachmentIndex) : CompactGraph (attachingChart i '' chartClosure)
     (attachingChart i '' chartClosure) :=
   CompactGraph.ofImages (isCompact_closedSlot _) (attachingChart i) (attachingChart i ∘
     (p.contractions i).fiberMap) (cont_attachingChart i).continuousOn
@@ -135,15 +136,16 @@ def do_slot (i : attachmentIndex) : CompactGraph (attachingChart i '' chartClosu
 
 /-- Cut defined by `⋃i ∈ (univ : Set attachmentIndex), attachingChart i '' chartClosure`. -/
 def cut := ⋃i ∈ (univ : Set attachmentIndex), attachingChart i '' chartClosure
-def localGraph : CompactGraph cut cut := CompactGraph.glueFamily finite_univ p.do_slot (by
+/-- The combined graph of the contractions across all attaching slots. -/
+def localGraph : CompactGraph cut cut := CompactGraph.glueFamily finite_univ p.slotGraph (by
  intros i _ j _
  rcases eq_or_ne i j with rfl|k
- · intro _ _ _ _ x y; exact (p.do_slot i).injective_iff x y
+ · intro _ _ _ _ x y; exact (p.slotGraph i).injective_iff x y
  intro x y u v l r
- exact iff_of_false (fun d => disjoint_left.mp (disjoint_portImages k) ((p.do_slot i).mem_source
-   l) (d.symm ▸ (p.do_slot j).mem_source r))
-   (fun d => disjoint_left.mp (disjoint_portImages k) ((p.do_slot i).mem_target l) (d.symm ▸
-     (p.do_slot j).mem_target r)))
+ exact iff_of_false (fun d => disjoint_left.mp (disjoint_portImages k) ((p.slotGraph i).mem_source
+   l) (d.symm ▸ (p.slotGraph j).mem_source r))
+   (fun d => disjoint_left.mp (disjoint_portImages k) ((p.slotGraph i).mem_target l) (d.symm ▸
+     (p.slotGraph j).mem_target r)))
 
 /-- Untouched region defined by `(⋃i, attachingChart i '' chartInterior)ᶜ`. -/
 def untouchedRegion : Set modelSpace := (⋃i, attachingChart i '' chartInterior)ᶜ
@@ -164,6 +166,7 @@ lemma identity_on_overlap (x : modelSpace) (u : x ∈ untouchedRegion) (q : x �
  have e : z ∉ chartInterior := fun l => u (mem_iUnion.mpr ⟨_, z, l, rfl⟩)
  exact ⟨i, trivial, z, k, rfl, congr_arg _ ((p.contractions _).fixes_exterior e)⟩
 
+/-- The global rescaling graph, extending the local slot maps by the identity. -/
 def globalGraph : CompactGraph (univ : Set modelSpace) (univ : Set modelSpace) :=
    (p.localGraph.glueUnion (CompactGraph.refl compact_untouchedRegion)
     (by
@@ -174,6 +177,7 @@ def globalGraph : CompactGraph (univ : Set modelSpace) (univ : Set modelSpace) :
      exact p.localGraph.unique_left u (p.identity_on_overlap y l (p.localGraph.mem_target
        u)))).cast union_eq_univ union_eq_univ
 
+/-- The parametrization of the contracted disk in the selected attachment chart. -/
 def localParametrization (i : attachmentIndex) (x : ℂ) (y : SquareBoundary) : modelSpace :=
     attachingChart i ((p.contractions i).L x, y)
 lemma image_mem_neighborhood (i : attachmentIndex) (y : SquareBoundary) {x : ℂ} (d : ‖x‖ ≤ 1) :
@@ -181,7 +185,7 @@ lemma image_mem_neighborhood (i : attachmentIndex) (y : SquareBoundary) {x : ℂ
      ((p.contractions i).image_unitBall_subset d).le)
 
 lemma port_injective {i k x x' y y'}
- (d :‖x‖ ≤ 1) (a :‖x'‖ ≤ 1) (e : p.localParametrization i x y = p.localParametrization k x' y')
+ (d : ‖x‖ ≤ 1) (a : ‖x'‖ ≤ 1) (e : p.localParametrization i x y = p.localParametrization k x' y')
    : i = k ∧ x = x' ∧ y = y' := by
  obtain rfl : i = k := Classical.byContradiction <| fun t =>
     disjoint_left.mp (disjoint_portImages t) (mem_image_of_mem _ (p.image_mem_neighborhood _ y
@@ -189,7 +193,7 @@ lemma port_injective {i k x x' y y'}
  have l := attachingChart_inj i (p.image_mem_neighborhood i y d) (p.image_mem_neighborhood i y' a) e
  exact ⟨rfl, (p.contractions _).L.injective (congrArg Prod.fst l), congrArg Prod.snd l⟩
 
-lemma graph_on_port (i : attachmentIndex) (x : ℂ) (y : SquareBoundary) (d :‖x‖ ≤ 1) :
+lemma graph_on_port (i : attachmentIndex) (x : ℂ) (y : SquareBoundary) (d : ‖x‖ ≤ 1) :
    p.globalGraph.rel (p.localParametrization i x y) (attachingChart i ((p.contractions
      i).rescaledMap x, y)) :=
    Or.inl ⟨i, trivial, _, p.image_mem_neighborhood i y d, rfl, rfl⟩
@@ -222,6 +226,7 @@ lemma matches_boundaries :
  exact fun _ _ e => not_congr (mem_iUnion.trans ((exists_congr fun i =>
    p.matches_holes i e).trans mem_iUnion.symm))
 
+/-- The boundary markings induced by the parent and child slot contractions. -/
 def marks : BoundaryMarkings TorusFactor :=
     ⟨(p.contractions none).boundaryMap, Homeomorph.refl _, fun _ => angleChange, fun i =>
       (p.contractions (some i)).boundaryMap⟩
@@ -236,7 +241,6 @@ theorem exists_decoration :
  refine ⟨C,
    ⟨b.trans z, ?_, ?_⟩,
    t, o⟩
-
  · intro x y
    let g := h ((p.contractions none).boundaryMap x) y
    exact ⟨_, g,

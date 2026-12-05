@@ -42,14 +42,12 @@ lemma PuncturedSublevel.upperLevel_extends_disks (h : PuncturedSublevel f a b g)
  let i (z : Z) : T := ⟨z.val.1, show f z.val.1 ≤ b from
     le_trans (le_add_of_nonneg_right (sq_nonneg z.val.2)) z.prop.le⟩
  have j : Continuous i := by unfold i; fun_prop
-
  have e : HasInessentialNeighborhood univ (range (upperGraph f b)) :=
    HasInessentialNeighborhood.range_hasInessentialNeighborhood v.leftInjection.continuous j (fun
    _ => rfl)
     (h.extend_in_sublevel (by decide) d)
  have u := HasInessentialNeighborhood.range_hasInessentialNeighborhood
    v.rightInjection.continuous j (fun _ => rfl) (h.extend_in_sublevel (by decide) d)
-
  have w : range (upperGraph f b) ∩ range (Handles.lowerGraph f b) =
       range (upperGraph f b ∘ boundaryInclusion f b) := by
    ext z
@@ -60,7 +58,6 @@ lemma PuncturedSublevel.upperLevel_extends_disks (h : PuncturedSublevel f a b g)
    rintro ⟨x, rfl⟩
    exact ⟨mem_range_self _, ⟨_, ((v.intersection _ (boundaryInclusion f b x)).mpr ⟨x, rfl,
      rfl⟩).symm⟩⟩
-
  obtain ⟨k⟩ := h.boundaryModel
  have : Nonempty (levelSet f b) := (unitEuclideanSphere_ne (by decide)).map k.symm
  have : PreconnectedSpace ↥(levelSet f b) := preconnectedSpace_iff_univ.mpr
@@ -126,6 +123,7 @@ theorem PuncturedSublevel.sphereTrace
       decide)).of_homeomorph t.toHomeomorph)
        (h.upperLevel_extends_paths w.1) p).exists_middle_pair levelSet_height p⟩
 
+/-- A sphere-end trace presented by regular levels of a quadratically lifted Morse function. -/
 def LiftedSphereTrace (f : X → ℝ) (a b : ℝ) (g : euclidean 4 → X) :=
  ∃ (_ : MorseData (quadraticLift f)) (_ : RegularLevel (quadraticLift f) a) (_
    : RegularLevel (quadraticLift f) b)

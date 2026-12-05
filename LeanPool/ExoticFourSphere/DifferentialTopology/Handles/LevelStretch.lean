@@ -28,6 +28,7 @@ variable {p q : ℕ} {t R c : ℝ} {z : morseCoordinates p q}
 /-- Scale to radius defined by `(t / ‖z‖) • z`. -/
 def scaleToRadius (t : ℝ) (z : euclidean p) := (t / ‖z‖) • z
 
+/-- Change the Morse level by shifting the radii of the two quadratic factors. -/
 def shiftLevel (w : ℝ × morseCoordinates p q) : morseCoordinates p q :=
    (scaleToRadius (levelRadius (radiusSq w.2) (-(w.1 + morseForm w.2))) w.2.1,
     scaleToRadius (levelRadius (radiusSq w.2) (w.1 + morseForm w.2)) w.2.2)
@@ -105,6 +106,7 @@ lemma mem_chartExterior_eventually (a : MorseBlock f g c R) {x} (h
    have i := Q.injOn (d (show w ∈ _ from (show radiusSq w < R from b).le)) m p
    subst y; exact e.not_gt b⟩
 
+/-- The chart image of the zero-level points on the radial boundary. -/
 abbrev centralBoundary (g : morseCoordinates p q → X) (R : ℝ) :=
     g '' {z | radiusSq z = R ∧ morseForm z = 0}
 
@@ -134,6 +136,7 @@ lemma interior_of_chartExterior (a : MorseBlock f g c R) {x : X}
  rintro ⟨z, r, rfl⟩
  exact n ⟨_, (show radiusSq z < R from r).le, rfl⟩
 
+/-- Move a point by shifting its Morse coordinates and applying the chart. -/
 def shiftInChart (g : morseCoordinates p q → X) (r : X → morseCoordinates p q) (z : ℝ × X) :=
   g (shiftLevel (z.1, r z.2))
 
@@ -152,7 +155,6 @@ lemma on_centralBoundary (a : MorseBlock f g c R) {r : X → morseCoordinates p 
  have u : Tendsto (fun z => shiftLevel (m z)) (𝓝 (0, g y)) (𝓝 y) :=
     (show Tendsto shiftLevel (𝓝 (0, y)) (𝓝 y) by simpa [flow_zero] using (shiftLevel_smoothAt
       d).continuousAt.tendsto).comp t
-
  refine ⟨⟨(n.thenComp (g := shiftLevel) (by rw [m0]; exact shiftLevel_smoothAt d)).thenComp
           (g := g) (by rw [comp_apply, m0, flow_zero]; exact j.smoothAt),?_,?_⟩,?_⟩
  · simpa [shiftInChart, flow_zero, Function.comp_def] using j.rightInverseNear

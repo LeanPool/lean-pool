@@ -34,6 +34,7 @@ variable (c : Chamber) (t : TorusAngles)
 /-- Abbreviation for `WeakBoundaryTarget t × LowSpinor c t × LowTransverse t`. -/
 abbrev FlagD := WeakBoundaryTarget t × LowSpinor c t × LowTransverse t
 
+/-- The boundary target defined by the row-flag conditions for the torus action. -/
 abbrev flagBoundaryTarget : BoundaryTarget torusSubgroup where
   Target := FlagD c t
   representation := ((weakBoundaryTarget t).representation.pull (CentralizerGroup.incl

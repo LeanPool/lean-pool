@@ -19,7 +19,7 @@ noncomputable section
 namespace DifferentialTopology.Handles
 
 lemma _root_.ExoticFourSphere.DifferentialTopology.GeneralPosition.only {X Y : Type}
-    [TopologicalSpace X][SmoothRetract X][TopologicalSpace Y][SmoothRetract Y]
+    [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y]
     {f : X → Y} {K L M : Set X} {T : Set (ParametrizedMap Y)}
     (h : GeneralPosition f K L T) (d : K ∩ L ⊆ M) : GeneralPosition f K M T :=
  ⟨h.smoothAt, fun _ i n => h.immersive _ i (fun l => n (d ⟨i, l⟩)),
@@ -35,9 +35,9 @@ def PreservesBoundaryCollars (d : I → ambientSelfMap) (r : ℝ) (V : Set compl
     Prop :=∀ p ∈ boundaryParameters I r,∀ q ∈ boundaryParameters I r,
     evaluateDiskFamily d p ∈ V → evaluateDiskFamily d p = evaluateDiskFamily d q → p = q
 
-lemma framedDisk_samples (t :∀ i, FramedDisk (d i) V)
-    [TopologicalSpace I][SmoothRetract I][DiscreteTopology I]
-    {p : I× ℂ}
+lemma framedDisk_samples (t : ∀ i, FramedDisk (d i) V)
+    [TopologicalSpace I] [SmoothRetract I] [DiscreteTopology I]
+    {p : I × ℂ}
     (m : p ∈ diskParameters univ) :
    ImmersionAt (evaluateDiskFamily d) p := by
  rcases p with ⟨i, x⟩
@@ -54,7 +54,6 @@ lemma PreservesBoundaryCollars.perturb [Finite I]
  let : TopologicalSpace I :=⊥
  let : DiscreteTopology I := ⟨rfl⟩
  let := discreteRetract I
-
  have u := diskParameters_compact (A := (univ : Set I))
  have w : boundaryParameters I r ⊆ diskParameters univ := prod_mono Subset.rfl
    (closedAnnulus_subset_disk _)
@@ -69,7 +68,6 @@ lemma PreservesBoundaryCollars.perturb [Finite I]
  let f := perturbation (evaluateDiskFamily d) n b
  have s (p) (z : p ∈ diskParameters (univ : Set I)) : SmoothAt f (0, p) :=
    (regularPerturbation_zero (sky _ z) (c.smoothAt p) (j p)).smoothAt
-
  let G (i : I) (q : S×complexTwoSpace) := d i q.2 + (f (q.1, i, q.2.1) - diskMap (d i) q.2.1)
  have e (i x) : G i (0, x) = d i x := by simp[G, f, evaluateDiskFamily]
  have M(i:I) : ∀ᶠu in 𝓝 (0:S), ∀x∈zeroSlice closedUnitDisk, LocalDiffeoAt (fun v=>G i (u,v)) x:=by
@@ -95,7 +93,6 @@ lemma PreservesBoundaryCollars.perturb [Finite I]
    (t p.1).image p.2 ((closedDisk_mem.mp e.2).trans_lt v)
  have z : univ ×ˢ closedDisk r ⊆ diskParameters (univ : Set I) := fun _ e => ⟨trivial,
    mem_closedUnitDisk_iff.mpr <| (closedDisk_mem.mp e.2).trans v.le⟩
-
  obtain ⟨u, ⟨mu, ax⟩, G0⟩ :=
    (((eventually_all.mpr M).and (y0.eventually (compactOpenNhds_open p0 z o q))).filter_mono
      inf_le_left |>.and g).exists
@@ -112,16 +109,13 @@ lemma PreservesBoundaryCollars.perturb [Finite I]
        by rw[ambientPerturbation_of_cutoff_zero _ _ _ (l0 m.2.1)]; exact SmoothAt.smooth_retract _,
        by rw[ambientPerturbation_of_cutoff_zero _ _ _ (l0 m.2.1)]; exact
          surjectiveDifferential_retract _⟩
-
     exact ⟨fun p m => (a' p m).smooth_perturbedMap, fun _ m => perturbedMap_of_cutoff_zero _ _ _
       (l0 m.2.1), fun p m => (a' p m).differential_of_cutoff_zero (l0 m.2.1)⟩
-
  have sb : diskParameters (univ : Set I) ∩ L ⊆ boundaryParameters I r := fun _ m => ⟨trivial,
    m.2, mem_closedUnitDisk_iff.mp m.1.2⟩
  have k := GenericImmersion.of_general_position cl (G0.only sb) y dimension_indexed_planes
  rw [←E] at k cl ax
  refine ⟨H, k.of_generic_immersion (fun _ e => mu _ _ ⟨e.2, rfl⟩),?_,?_⟩
-
  · intro i
    refine eventually_nhdsSet_iff_forall.mpr ?_
    intro x m

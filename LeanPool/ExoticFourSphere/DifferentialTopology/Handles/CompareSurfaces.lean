@@ -70,6 +70,7 @@ lemma InclusionRelation.unique_image {v : C.ambientSurface} {w u : D.ambientSurf
 
 variable (C D z)
 open Classical in
+/-- Map the source surface into the target using the inclusion relation on its components. -/
 def inclusion (v : C.ambientSurface) : D.ambientSurface :=
     if h :∃ w, InclusionRelation C D z v w then h.choose else D.sphereInclusion splitSphere.pole
 

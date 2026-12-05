@@ -27,7 +27,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {m n : ℕ}
 def complexWedge (a : Alternating E ℂ m) (b : Alternating E ℂ n) : Alternating E ℂ (m + n) :=
   Alternating.wedge (ContinuousLinearMap.mul ℝ ℂ) a b
 
+/-- Alternating wedge product of forms with real coefficients. -/
 scoped infixl:70 " ⋏ᵣ " => Alternating.scalarWedge
+/-- Alternating wedge product of forms with complex coefficients. -/
 scoped infixl:70 " ⋏ᵢ " => complexWedge
 
 /-- Re part defined by `Alternating.map Complex.reCLM e`. -/

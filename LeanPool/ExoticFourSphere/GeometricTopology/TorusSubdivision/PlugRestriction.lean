@@ -108,6 +108,7 @@ omit r
 /-- Abbreviation for `h.placements.placement j`. -/
 abbrev placement (j : h.perforatedBand.Index) := h.placements.placement j
 
+/-- The subdivision cell parametrized by the chart of a selected plug. -/
 def child (j : h.perforatedBand.Index) : SubdivisionCell := {
   chart := g.chart.compose (h.perforatedBand.tori.charts j)
   I := I

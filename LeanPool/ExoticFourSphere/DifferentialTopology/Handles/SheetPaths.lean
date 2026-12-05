@@ -40,27 +40,22 @@ lemma eventually_exists_embeddedThickening
     (show ∀ᶠx in 𝓝 (0:complexTwoSpace),e x from inter_mem o (ca.smoothAt.continuousAt h))
  have n := homothety_small isCompact_closedUnitDisk k.near
  simp only [homothety, smul_zero, zero_add] at i n
-
  filter_upwards [i.filter_mono nhdsWithin_le_nhds, n.filter_mono nhdsWithin_le_nhds,
    self_mem_nhdsWithin]
    with r i n (d : 0 < r)
  have m (x) : e (r • p x) := i.self_of_nhdsSet _ (mem_image_of_mem _ trivial)
  let f := χ ∘ homothety (0 : complexTwoSpace) r ∘ p
-
  have a (x) : homothety (0 : complexTwoSpace) r (p x) = r • p x := by simp [homothety]
  have b : MapsTo (homothety (0 : complexTwoSpace) r ∘ p) univ A := by
    intro x _; rw[comp_apply, a]; exact (m x).1
-
  have l:f∘splitSphere.stereographic=ᶠ[𝓝ˢ closedUnitDisk] (fun z=>χ (r • z,0)):=by
    filter_upwards[j] with z w
    change χ (homothety (0 : complexTwoSpace) r ((p ∘ splitSphere.stereographic) z)) = _
    rw[w]
    simp [homothety]
-
  refine ⟨f, (v.join ((diffeo_homothety _ d.ne').diffeoOn univ).embeddingOn (mapsTo_univ ..)).join
     s.embeddingOn b,?_, l.self_of_nhdsSet,?_,?_⟩
  · intro x _; unfold f; rw[comp_apply, comp_apply, a]; exact (m x).2
-
  · rintro y t v ⟨x, u1⟩
    have g := s.injOn (b (mem_univ x)) t u1
    rw[comp_apply, a] at g; rw[←g] at v
@@ -71,7 +66,7 @@ lemma eventually_exists_embeddedThickening
  apply EventuallyEq.trans _ ((l.symm).filter_mono (nhds_le_nhdsSet kz))
  exact p.agreesOnZero.comp_tendsto (continuousAt_const.smul continuousAt_id)
 
-lemma HasInessentialNeighborhood.trivial_boundary_transport {X : Type}[TopologicalSpace X]
+lemma HasInessentialNeighborhood.trivial_boundary_transport {X : Type} [TopologicalSpace X]
     {K V : Set X} {f : unitCircle → X}
     (s : HasInessentialNeighborhood V K) (i : ContinuousInto f K) : TrivialBoundaryTransport V f
       := by
@@ -92,8 +87,8 @@ variable {d r : ℝ} {F : modelSphere → complexTwoSpace} {M O U K V J N W : Se
 /-- Construct a stage by translating the surface away from a compact obstruction. -/
 lemma exists_towerStage_of_translation (m : StageType)
     (p : EmbeddingOn F univ)
-    {j : modelSphere× ℂ → complexTwoSpace}
-    (s :∀ x, ThickeningAt j F x)
+    {j : modelSphere × ℂ → complexTwoSpace}
+    (s : ∀ x, ThickeningAt j F x)
     (k : SameBoundaryGerm (j ∘ Prod.map splitSphere.stereographic id) (t ∘ radialScaling r))
     (o : IsOpen U)
     (u : MapsTo F complementaryDisk Uᶜ)
@@ -105,7 +100,6 @@ lemma exists_towerStage_of_translation (m : StageType)
     (hit : HasInessentialNeighborhood U (range (χ ∘ radialTranslation r d 1))) :
    ∃ z : TowerStage m, SameBoundaryGerm z.surface.attachingBoundary.chart (t ∘ radialScaling r)
      ∧ z.interiorSupport ⊆ U := by
-
  have g : Continuous (fun q : ℝ×unitCircle => radialTranslation r d q.1 q.2)
    := by unfold radialTranslation; fun_prop
  let v := χ ∘ radialTranslation r d 1
@@ -117,7 +111,6 @@ lemma exists_towerStage_of_translation (m : StageType)
      fun q y => rail _ y.1 q.2, fun _ _ => (start _).symm, fun _ _ => rfl, by simp⟩⟩
  have b := TrivialBoundaryTransport.of_homotopic h (hit.trivial_boundary_transport
    ⟨continuousOn_univ.mp h.swap.cont, mem_range_self⟩)
-
  have P : FramedDisk (j ∘ Prod.map splitSphere.stereographic id) univ := by
     refine ⟨?_, by simp⟩
     rintro ⟨x, _⟩ ⟨_, rfl⟩
@@ -130,14 +123,16 @@ lemma exists_towerStage_of_translation (m : StageType)
 
 namespace EmbeddedThickening
 lemma half_circle_mem_disk (x : unitCircle) :
-   (1/2 : ℝ) • x.val ∈ closedUnitDisk := mem_closedUnitDisk_iff.mpr (by rw[norm_smul,
-     unitSphere.unit]; norm_num)
+   (1 / 2 : ℝ) • x.val ∈ closedUnitDisk := by
+  apply mem_closedUnitDisk_iff.mpr
+  rw [norm_smul, unitSphere.unit]
+  norm_num
 
 lemma exists_towerStage_avoiding (m : StageType)
     (l : EmbeddedThickening F χ t r A L)
     (hd : 0 < d) (yr : 0 < r)
-    (v : L ⊆ O) (u : IsOpen (O\M))
-    (fa :∀ z : ℂ, z ≠ 0 →‖z‖<r → χ (z, 0) ∉ M)
+    (v : L ⊆ O) (u : IsOpen (O \ M))
+    (fa : ∀ z : ℂ, z ≠ 0 →‖z‖<r → χ (z, 0) ∉ M)
     (g : J ⊆ O\M) (free : Disjoint J L)
     (pay : HasInessentialNeighborhood J (range (χ ∘ radialTranslation r d 1)))
     (c : DiffeoOn χ A)
@@ -153,7 +148,6 @@ lemma exists_towerStage_avoiding (m : StageType)
  have w : HasInessentialNeighborhood V (range (χ ∘ radialTranslation r d 1)) :=
    pay.mono Subset.rfl (fun _ h => ⟨g h,
     by rintro ⟨_, _, rfl⟩; exact disjoint_left.mp free h (l.mapsTo (mem_univ _))⟩)
-
  have a (z : ℂ) (i : 1/2 ≤‖z‖) (b :‖z‖<1) : F (splitSphere.stereographic z) ∈ V := by
     refine ⟨⟨v (l.mapsTo trivial), ?_⟩,?_⟩
     · rw[l.agreesOnDisk _ (mem_closedUnitDisk_iff.mpr b.le)]
@@ -166,7 +160,6 @@ lemma exists_towerStage_avoiding (m : StageType)
  have n (x : unitCircle) : F (splitSphere.stereographic ((1/2 : ℝ) • x.val))
    = χ (radialTranslation r d 0 x) :=
     (l.agreesOnDisk _ (half_circle_mem_disk x)).trans (by simp [radialTranslation])
-
  have rail :∀ y ∈ timeInterval,∀ x, χ (radialTranslation r d y x) ∈ V := by
    intro y t x
    rcases t.1.eq_or_lt with q|q
@@ -178,7 +171,6 @@ lemma exists_towerStage_avoiding (m : StageType)
    exact ⟨⟨e, wall _ b (smul_ne_zero yr.ne'
      (smul_ne_zero (show (1/2 : ℝ) ≠ 0 by norm_num) (unitSphere.ne _))) p⟩,
       fun h => l.avoids _ b p (image_subset_range _ _ h)⟩
-
  obtain ⟨j, s, t⟩ := stereographic_frame l.embeddingOn l.framed
  obtain ⟨z, h, k⟩ := exists_towerStage_of_translation m l.embeddingOn s t o
    (fun _ w t => t.2 (mem_image_of_mem _ w)) a
@@ -213,7 +205,6 @@ theorem kills_local_meridian
     ((e.sdiff v.isClosed).mem_nhds ⟨o.2, h⟩)
  obtain ⟨N, n, w⟩ := pay (O\L) (e.sdiff y)
     (fun x t => ⟨u t, fun a => (g a).2 t⟩)
-
  have safe:∀ᶠr:ℝ in 𝓝 0,∀z∈(timeInterval ×ˢ (univ:Set unitCircle)),
    radialTranslation r d z.1 z.2 ∈ A ∧ χ (radialTranslation r d z.1 z.2) ∈ O := by
    apply (isCompact_Icc.prod isCompact_univ).eventually_uniform_on_compact
@@ -236,7 +227,6 @@ theorem kills_local_meridian
      (f := fun z : ℝ×unitCircle => radialTranslation z.1 d 1 z.2)
      (by unfold radialTranslation; fun_prop)).tendsto (show N ∈ 𝓝 (χ (radialTranslation 0 d 1
        x)) from i.symm ▸ n)
-
  filter_upwards [self_mem_nhdsWithin, safe.filter_mono nhdsWithin_le_nhds,
      nw.filter_mono nhdsWithin_le_nhds, eventually_exists_embeddedThickening c (a.mem_nhds o.1) k b]
      with r (i : 0 < r) z nw f
@@ -247,7 +237,6 @@ theorem kills_local_meridian
     (disjoint_left.mpr fun _ t => t.1.2)
     (w.mono (range_subset_iff.mpr ?_) Subset.rfl)
      c (fun y i x => z (y, x) ⟨i, trivial⟩) (fun _ i k e j => wall _ i k e (u j))
-
  intro y
  exact ⟨nw (mem_univ y), wall _ (z (1, y) ⟨one_mem_timeInterval, trivial⟩).1
     (smul_ne_zero i.ne' (smul_ne_zero (show (1/2 : ℝ) ≠ 0 by norm_num)

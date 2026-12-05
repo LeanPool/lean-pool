@@ -112,6 +112,7 @@ def source : Seam → Seam :=
 /-- Sign defined by `six (-1) 1 1 1 (-1) (-1)`. -/
 def sign : Seam → ℤ := six (-1) 1 1 1 (-1) (-1)
 
+/-- The integer twist vector assigned to each surgery seam. -/
 def twist : Seam → Fin 3 → ℤ :=
   six (triple 0 0 0) (triple 0 (-1) 1) (triple 0 0 0)
       (triple 1 0 (-1)) (triple 0 1 (-1)) (triple 1 (-1) 0)
@@ -145,6 +146,7 @@ namespace Sector
 /-- Second defined by `⟨s.edge.block,s.cuff⟩`. -/
 def second (s : Sector) : Seam := ⟨s.edge.block,s.cuff⟩
 
+/-- The sector reached across the seam after transporting its cuff labels. -/
 def next (s : Sector) : Sector :=
   ⟨⟨s.edge.dst.block, s.edge.perm s.cuff⟩, s.edge.dst.cuff⟩
 

@@ -52,6 +52,7 @@ end BandIndex
 
 /-- Packed simultaneous fermentation of plugs. -/
 structure SimultaneousRefinement (p : SubdivisionStage f) (δ : p.Index → ℝ) where
+  /-- The band refinement in the cell with the selected index. -/
   refinement (i : p.Index) : BandRefinement f (p.cells i).region (p.cells i).I (p.cells
     i).profile (p.cells i).subdivision (δ i)
 
@@ -92,6 +93,7 @@ theorem side_connect (s t : BandIndex p) : ((k.pluggedBand s).boundaryGraph).Agr
 abbrev modelPatches := ⋃ t : BandIndex p, (k.pluggedBand t).boundaryPiece
 /-- Abbreviation for `⋃ t : BandIndex p, (k.pluggedBand t).perforatedBand.patch`. -/
 abbrev ambientPatches := ⋃ t : BandIndex p, (k.pluggedBand t).perforatedBand.patch
+/-- The compact graph obtained by gluing the boundary graphs of all local refinement patches. -/
 def patchGraph : CompactGraph k.modelPatches k.ambientPatches :=
   (CompactGraph.glueFamily (I := Set.univ) finite_univ (fun i =>
     (k.pluggedBand i).boundaryGraph) (fun i _ j _ => k.side_connect i j)).cast
@@ -103,6 +105,7 @@ abbrev model := p.modelSet ∪ k.modelPatches
 /-- Abbreviation for `p.ambientSet ∪ k.ambientPatches`. -/
 abbrev ambientUnion := p.ambientSet ∪ k.ambientPatches
 
+/-- The global refinement graph obtained by attaching the local patches to the existing graph. -/
 def gluedGraph : CompactGraph k.model k.ambientUnion := p.identification.glueUnion k.patchGraph (by
   intro x y z w h b; obtain ⟨i, m⟩ := (k.link_r z w).1 b
   exact ((k.pluggedBand i).agrees (p.compatible i.1)).symm h m)

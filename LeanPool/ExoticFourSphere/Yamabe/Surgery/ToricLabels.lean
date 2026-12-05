@@ -22,6 +22,7 @@ def Seam.deep (e : Seam) : Bool := decide (e.cuff = 0)
 
 namespace Sector
 
+/-- Express the sector boundary ray in the toric frame. -/
 def ray (s : Sector) : ToricCorner.Ray where
   seam := {
     bend := if s.edge.twist s.cuff = -1 then .pos

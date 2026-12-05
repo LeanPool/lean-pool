@@ -32,14 +32,20 @@ def verticalCoord (y : SquareBoundary) : ℝ := (circlePoint y).2
   continuous_circlePoint.fst
 @[fun_prop] lemma continuous_verticalCoord : Continuous verticalCoord := continuous_circlePoint.snd
 
+/-- Match horizontal coordinates and select the lower edge away from its corners. -/
 def LowerEdgeAngle (y t : SquareBoundary) : Prop :=
     horizontalCoord t = horizontalCoord y ∧ (|horizontalCoord y| ≠ 1 → verticalCoord t = -1)
+/-- Reverse horizontal coordinates and select the upper edge away from its corners. -/
 def UpperEdgeAngle (y t : SquareBoundary) : Prop :=
     horizontalCoord t = -horizontalCoord y ∧ (|horizontalCoord y| ≠ 1 → verticalCoord t = 1)
 
 namespace AngleCompression
 variable {s a b : ℝ}
 -- tilt warp
+/--
+Reparametrize the boundary angle by traversing the prescribed arc on one side and its
+complement on the opposite side.
+-/
 def compressAngle (a b s : ℝ) :=
   a + (b - a)*edgeParameter 0 s + (a + 1 - b)*edgeParameter 2 s
 @[fun_prop] lemma continuous_compressAngle (a b) : Continuous (compressAngle a b)
@@ -49,6 +55,7 @@ def compressAngle (a b s : ℝ) :=
 @[simp] lemma compressAngle_one (a b) : compressAngle a b 1 = a + 1 := by
  rw[compressAngle, edgeParameter_of_ge (by norm_num), edgeParameter_of_ge (by norm_num)]; ring
 
+/-- Interpolate from the compressed angular parametrization to the linear one. -/
 def compressionFamily (a b : ℝ) (p : unitInterval) : SquareBoundary → SquareBoundary :=
  periodicCurve_squarePath.push (fun s => circleAt (interpolate p (compressAngle a b s) (a + s)))
 
@@ -87,7 +94,7 @@ lemma compressAngle_half (r) : compressAngle 0 (1/2) r = (edgeParameter 0 r + ed
   := by
  rw [compressAngle]; ring
 lemma horizontalCoord_of_angle (y : SquareBoundary) (l : s ∈ J)
-    (e : compressionFamily 0 (1/2) 0 y = circleAt s) : horizontalCoord y = 4*min s (1 - s)-1 := by
+    (e : compressionFamily 0 (1 / 2) 0 y = circleAt s) : horizontalCoord y = 4*min s (1 - s)-1 := by
  obtain ⟨r, i, rfl⟩ := periodicCurve_squarePath.surj y
  rw [compression_zero_apply _ _ i] at e
  have l0 := clamp_mem (4*r - 0)
@@ -100,7 +107,6 @@ lemma horizontalCoord_of_angle (y : SquareBoundary) (l : s ∈ J)
  replace e := x.mp e
  change (circlePoint _).1 = _
  rw[squarePath_apply i, squareCoordinates, edgeDifference]
-
  have d : edgeParameter 0 r = 1 ∨ edgeParameter 2 r = 0 :=
      (le_total 1 (4*r)).imp (fun h => edgeParameter_of_ge (by linarith))
          (fun h => edgeParameter_of_le (by linarith))
@@ -140,7 +146,7 @@ lemma lowerParameter_of_upperEdge {r : ℝ} (i : r ∈ J) (d : UpperEdgeAngle y 
  have := v (by rw [← neg_neg (circlePoint y).1,← p]; dsimp; grind)
  simp at this; norm_num at this
 
-lemma compressed_lowerEdge (a b) (l : s ∈ J) (e : compressionFamily 0 (1/2) 0 y = circleAt s)
+lemma compressed_lowerEdge (a b) (l : s ∈ J) (e : compressionFamily 0 (1 / 2) 0 y = circleAt s)
     (d : LowerEdgeAngle y q) :
  compressionFamily a b 0 q = circleAt (oscillatingProfile a b s) := by
  obtain ⟨r, i, rfl⟩ := periodicCurve_squarePath.surj q
@@ -155,7 +161,7 @@ lemma compressed_lowerEdge (a b) (l : s ∈ J) (e : compressionFamily 0 (1/2) 0 
  · rw [h]; rw [← circleAt_add_one (a + _)]; congr 1; ring
  rw [h]; congr 1; ring
 
-lemma compressed_upperEdge (a b) (l : s ∈ J) (e : compressionFamily 0 (1/2) 0 y = circleAt s)
+lemma compressed_upperEdge (a b) (l : s ∈ J) (e : compressionFamily 0 (1 / 2) 0 y = circleAt s)
     (d : UpperEdgeAngle y q) :
   compressionFamily a b 0 q = circleAt (oscillatingProfile b (a + 1) s) := by
  obtain ⟨r, i, rfl⟩ := periodicCurve_squarePath.surj q
@@ -190,25 +196,22 @@ lemma isClosed_upperEdgeAngle : IsClosed
    ((isClosed_eq (by fun_prop) continuous_const).union
      (isClosed_eq (by fun_prop) continuous_const))
 
-theorem uniform_approximation {R:SquareBoundary×SquareBoundary→Prop}{x b':ℝ} -- ramp x b'
+theorem uniform_approximation {R : SquareBoundary × SquareBoundary → Prop} {x b' : ℝ} -- ramp x b'
    (cl : IsClosed {z|R z})
-   (g : ∀ y t (s : unitInterval), compressionFamily 0 (1/2) 0 y = circleAt s.val → R (y, t) →
+   (g : ∀ y t (s : unitInterval), compressionFamily 0 (1 / 2) 0 y = circleAt s.val → R (y, t) →
      compressionFamily a b 0 t = circleAt (oscillatingProfile x b' s.val))
-   {ε : ℝ} (e : 0<ε) :
+   {ε : ℝ} (e : 0 < ε) :
    ∀ᶠ p:unitInterval in 𝓝 0, ∀ z:(SquareBoundary×SquareBoundary)×unitInterval, R z.1 →
       compressionFamily 0 (1/2) p z.1.1 = circleAt z.2.val →
          dist (compressionFamily a b p z.1.2) (circleAt (oscillatingProfile x b' z.2.val))< ε := by
-
  let A : Set (unitInterval×((SquareBoundary×SquareBoundary)×unitInterval)) := {z|R z.2.1 ∧
    compressionFamily 0 (1/2) z.1 z.2.1.1 = circleAt z.2.2.val}
-
  have c : IsClosed A := by
    dsimp only [A]
    apply IsClosed.and
    · exact cl.preimage continuous_snd.fst
    exact isClosed_eq (by fun_prop)
      (by fun_prop)
-
  let B : Set (unitInterval×((SquareBoundary×SquareBoundary)×unitInterval)) :=
    {z|dist (compressionFamily a b z.1 z.2.1.2) (circleAt (oscillatingProfile x b' z.2.2.val)) < ε}
  have d : IsOpen B := isOpen_lt (by unfold oscillatingProfile; fun_prop) continuous_const
@@ -221,11 +224,15 @@ theorem uniform_approximation {R:SquareBoundary×SquareBoundary→Prop}{x b':ℝ
    exact Or.inl j
  exact w.mono (fun p i z r y => (i z trivial).resolve_left (by intro h; exact h ⟨r, y⟩))
 
+/--
+The parent and child reparametrizations satisfy the stated angular control on corresponding
+points.
+-/
 def AngleControl (a b ε : ℝ) (Q : SquareBoundary → SquareBoundary → Prop)
     (clock child : CircleHomeomorphism) : Prop :=
     ∀ (t y : SquareBoundary) (r : ℝ), Q y t → r ∈ J → child y = circleAt r →
        dist (clock t) (circleAt (oscillatingProfile a b r)) < ε
-lemma exists_angleControl (u : a < b) (w : b < a + 1) {ε : ℝ} (e : 0<ε) :
+lemma exists_angleControl (u : a < b) (w : b < a + 1) {ε : ℝ} (e : 0 < ε) :
    ∃ clock child, AngleControl a b ε LowerEdgeAngle clock child ∧
      AngleControl b (a + 1) ε UpperEdgeAngle clock child := by
  have v := (uniform_approximation (R := fun z => LowerEdgeAngle z.1 z.2) isClosed_lowerEdgeAngle
@@ -238,23 +245,26 @@ lemma exists_angleControl (u : a < b) (w : b < a + 1) {ε : ℝ} (e : 0<ε) :
  obtain ⟨c, l⟩ := exists_homeomorph_of_pos u w p i
  obtain ⟨d, m⟩ := exists_homeomorph_of_pos (a := 0) (b := 1/2) (by norm_num) (by norm_num) p i
  refine ⟨c, d,?_,?_⟩
-
  · intro t y r u w h
    rw[l]; rw[m] at h; exact j ((y, t), ⟨r, w⟩) u h
  intro t y r u w h
  rw [l]; rw[m] at h; exact k ((y, t), ⟨r, w⟩) u h
 
-def mkPoint (x v : ℝ) (p :‖(x, v)‖= 1) : SquareBoundary :=
+/-- Package two coordinates on the unit square boundary as a boundary point. -/
+def mkPoint (x v : ℝ) (p : ‖(x, v)‖ = 1) : SquareBoundary :=
     boundaryEquivSphere.symm ⟨(x, v), mem_sphere_zero_iff_norm.mpr p⟩
 
+/-- Reflect a boundary point by negating its horizontal coordinate. -/
 def negateHorizontal (w : SquareBoundary) : SquareBoundary :=
     mkPoint (-horizontalCoord w) (verticalCoord w) (by
  rw [Prod.norm_def, norm_neg]
  exact norm_ring w)
+/-- Reflect a boundary point by negating its vertical coordinate. -/
 def negateVertical (w : SquareBoundary) : SquareBoundary :=
     mkPoint (horizontalCoord w) (-verticalCoord w) (by
  rw [Prod.norm_def, norm_neg]; exact norm_ring w)
 
+/-- The boundary homeomorphism reflecting the horizontal coordinate. -/
 def horizontalReflection : CircleHomeomorphism :=
  let k : Continuous negateHorizontal := by
     unfold negateHorizontal mkPoint; fun_prop
@@ -262,6 +272,7 @@ def horizontalReflection : CircleHomeomorphism :=
    injective_circlePoint (show (- -horizontalCoord z, verticalCoord z)
    = _ from Prod.ext (neg_neg _) rfl)
  ⟨⟨negateHorizontal, negateHorizontal, u, u⟩, k, k⟩
+/-- The boundary homeomorphism reflecting the vertical coordinate. -/
 def verticalReflection : CircleHomeomorphism :=
  let k : Continuous negateVertical := by unfold negateVertical mkPoint; fun_prop
  let u : LeftInverse negateVertical negateVertical := fun z => injective_circlePoint (show
@@ -299,7 +310,7 @@ lemma lowerEdge_verticalReflection (d : LowerEdgeAngle y q) : LowerEdgeAngle
 lemma upperEdge_verticalReflection (d : UpperEdgeAngle y q) : UpperEdgeAngle
     (verticalReflection y) q := d
 
-theorem exists_angleControl_joined (u : a < b) (w : b < a + 1) {ε : ℝ} (e : 0<ε) (M
+theorem exists_angleControl_joined (u : a < b) (w : b < a + 1) {ε : ℝ} (e : 0 < ε) (M
   : CircleHomeomorphism) :
   ∃ clock, Joined clock M ∧ ∀ p : CircleHomeomorphism, ∃ child, Joined child p ∧
       AngleControl a b ε LowerEdgeAngle clock child ∧ AngleControl b (a + 1) ε UpperEdgeAngle

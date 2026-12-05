@@ -74,6 +74,7 @@ lemma AmbientSlide.sphereClass_slide (s : AmbientSlide l i p j e R H) (a : Frame
 
 variable {P : FramedTwoSpheres J X}
 
+/-- The two traces arise from a common surgery between the marked attaching families. -/
 def TwoAttachmentTrace (s : Trace X Y) (f : FramedTwoSpheres I X) (z : FramedTwoSpheres J X) :=
    ∃ (g : UniformAttachingMaps I 2 3 Y) (l : UniformAttachingMaps J 2 3 Y),∃ (c : X → Y),
      ∃ a : FramedSurgery (sumAttachingMaps f z) (sumAttachingMaps g l) c, s = a.trace.withCylinder

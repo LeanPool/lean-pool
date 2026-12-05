@@ -101,7 +101,7 @@ lemma halveRadius_solid (x) : ‖halveRadius x‖<1 := by
  rw [← div_eq_inv_mul]
  exact (div_lt_one (by positivity)).mpr (lt_max_of_lt_right (by linarith))
 
-lemma halveRadius_apply {x} (h :‖x‖ ≤ 1) : halveRadius x = (1/2 : ℝ) • x := by
+lemma halveRadius_apply {x} (h : ‖x‖ ≤ 1) : halveRadius x = (1/2 : ℝ) • x := by
  rw [halveRadius, max_eq_left (by linarith), one_div]
 
 lemma halveRadius_inj : Injective halveRadius := by
@@ -131,6 +131,7 @@ lemma radialContraction_solid (x) : radialContraction x ∈ solid :=
     (mem_solid _).mpr (halveRadius_solid _).le
 
 variable (p : TorusReplacement ι)
+/-- The chart obtained by rescaling the disk of the original torus embedding. -/
 def restrictedChart (i : ι) : TorusChart where
   e := p.e i ∘ radialContraction
   embeds := by
@@ -143,6 +144,7 @@ def restrictedChart (i : ι) : TorusChart where
        (fun A => isOpen_image_of_injOn euclideanAt_openSolidTorus euclideanAt_openSolidTorus
          c.continuousOn j.injOn (subset_univ A))
 
+/-- The disjoint tori with the given embeddings restricted to the smaller disks. -/
 def restrictedTori : DisjointTori ι where
   charts := p.restrictedChart
   inside _ := by rintro _ ⟨x, b, rfl⟩; exact p.mapsTo_interior _ (radialContraction_solid x)
@@ -182,14 +184,23 @@ lemma solidImage_restricted (i : ι) : (p.restrictedTori.charts i).solidImage = 
  apply Subset.antisymm
  · rintro _ ⟨x, h, rfl⟩
    rw[p.restrictedChart_apply _ _ h]
-   exact ⟨_, (mem_inner _).mpr (by dsimp; rw[norm_smul_of_nonneg (by norm_num)]; linarith
-     [(mem_solid _).mp h]), rfl⟩
+   refine ⟨_, (mem_inner _).mpr ?_, rfl⟩
+   change ‖(1 / 2 : ℝ) • x.1‖ ≤ 1 / 2
+   rw [norm_smul_of_nonneg (by norm_num)]
+   linarith [(mem_solid _).mp h]
  rintro _ ⟨x, h, rfl⟩
  let y : OpenSolidTorus := ((2 : ℝ) • x.1, x.2)
- have u : y ∈ solid := (mem_solid y).mpr (by dsimp only[y]; rw[norm_smul_of_nonneg (by
-   norm_num)]; linarith [(mem_inner x).mp h])
- exact ⟨y, u, (p.restrictedChart_apply _ _ u).trans (congrArg (p.e i) (Prod.ext (by dsimp only
-   [y]; match_scalars; norm_num) rfl))⟩
+ have u : y ∈ solid := by
+   apply (mem_solid y).mpr
+   change ‖(2 : ℝ) • x.1‖ ≤ 1
+   rw [norm_smul_of_nonneg (by norm_num)]
+   linarith [(mem_inner x).mp h]
+ have scaleInverse : (1 / 2 : ℝ) • y.1 = x.1 := by
+   change (1 / 2 : ℝ) • ((2 : ℝ) • x.1) = x.1
+   rw [smul_smul]
+   norm_num
+ exact ⟨y, u, (p.restrictedChart_apply _ _ u).trans
+   (congrArg (p.e i) (Prod.ext scaleInverse rfl))⟩
 
 omit [Finite ι] in
 lemma interior_restricted (i : ι) : interior
@@ -200,14 +211,17 @@ lemma interior_restricted (i : ι) : interior
 
 omit [Finite ι] in
 lemma drilledTorus_keeps : p.drilledTorus ⊆ p.restrictedTori.drilledTorus :=
- sdiff_subset_sdiff_right (iUnion_mono fun i => by rw[p.interior_restricted]; exact image_mono
-   (interior_mono inner_sub))
+ by
+   apply sdiff_subset_sdiff_right
+   apply iUnion_mono
+   intro i
+   rw [p.interior_restricted]
+   exact image_mono (interior_mono inner_sub)
 
 omit [Finite ι] in
 lemma mem_restricted_complement_iff {x : OpenSolidTorus} (i : ι) (h : x ∈ solid) :
   p.e i x ∈ p.restrictedTori.drilledTorus ↔ x ∈ annularCollar := by
   rw [mem_annularCollar, and_iff_left ((mem_solid x).mp h)]
-
   unfold DisjointTori.drilledTorus
   simp_rw [interior_restricted]
   constructor
@@ -228,9 +242,11 @@ theorem narrow_drilledTorus :
      exact Or.inr (mem_iUnion.mpr ⟨i, y, (p.mem_restricted_complement_iff _ (interior_subset
        u)).mp h, rfl⟩)
    exact Or.inl ⟨h.1, k⟩
- exact union_subset p.drilledTorus_keeps
-    (iUnion_subset fun i => by rintro _ ⟨x, d, rfl⟩; exact (p.mem_restricted_complement_iff _
-      (collar_sub d)).mpr d)
+ apply union_subset p.drilledTorus_keeps
+ apply iUnion_subset
+ intro i
+ rintro _ ⟨x, d, rfl⟩
+ exact (p.mem_restricted_complement_iff _ (collar_sub d)).mpr d
 
 end TorusReplacement
 

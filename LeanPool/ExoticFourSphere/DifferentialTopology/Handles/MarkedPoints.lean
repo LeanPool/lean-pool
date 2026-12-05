@@ -29,6 +29,7 @@ lemma puncturedPlane_avoids_centers (d : x ∈ C.puncturedPlane) : x ∉ C.siteC
  rintro ⟨p, i, rfl⟩
  exact (p.not_mem_openDisk_iff.mpr (C.mem_puncturedPlane_iff.mp d p i)) p.center_mem_openDisk
 
+/-- Push points away from the interiors of the site disks and into the outer closed disk. -/
 def avoidSites (x : ℂ) : ℂ := by
    classical
    exact if e : ∃ p ∈ C.sites, x ∈ p.doubleDisk then e.choose.projectOut x
@@ -108,8 +109,9 @@ lemma thin_difference_compl_finite (A : Set ℂ) (F : A.Finite) : ThinDifference
    x) (by simp)] with y i
  rw[notMem_compl_iff, comp_apply, map_eq_zero_iff _ L.injective,
     show a y = y - x from rfl, sub_eq_zero]
- exact ⟨fun h => Classical.byContradiction fun n => i ⟨h, n⟩, by rintro rfl; exact
-   notMem_compl_iff.mp e.2⟩
+ refine ⟨fun h => Classical.byContradiction fun n => i ⟨h, n⟩, ?_⟩
+ rintro rfl
+ exact notMem_compl_iff.mp e.2
 
 namespace HandleSites
 variable (C : HandleSites) {G : Type} [Group G]
@@ -136,6 +138,7 @@ lemma puncturedDisk_trivialHolonomy {H : (timeParameter → ℂ) → G}
  simpa only [comp_def, C.avoidSites_puncturedDisk (u.mapsInto _)] using v
 
 variable {H : (timeParameter → C.ambientSurface) → G}
+/-- The path transports along the two generators commute at each handle site. -/
 def CommutingGenerators (H : (timeParameter → C.ambientSurface) → G) :=
  ∀ p ∈ C.sites, Commute (H (circlePath (C.generatingCircle p .first))) (H (circlePath
    (C.generatingCircle p .second)))

@@ -111,7 +111,6 @@ lemma Admissible.admissible_image (o : x.Admissible) (h : IsDiffeomorphism f) :
      exact EventuallyEq.fun_comp (o.entry i) f
    · intro i
      rw[r.map_W]
-
      rw [map_interiorSupport]
      exact disjoint_image_of_injective h.bijective.1 (o.interior_disjoint i)
    intro i j k

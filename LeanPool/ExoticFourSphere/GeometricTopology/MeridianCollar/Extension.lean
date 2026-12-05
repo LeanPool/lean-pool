@@ -36,15 +36,16 @@ lemma mapsTo_doublePlaneCoord : MapsTo doublePlaneCoord (unitCube ∩ innerCylin
       [show ‖_‖ ≤ (1 : ℝ)/2 from u.2])
     (max_le_iff.mp (mem_closedBall_zero_iff.mp u.1)).2)
 
-open scoped Classical
-def squareDirection (x : Plane) : SquareBoundary :=
-    if h : x = 0 then Classical.choice inferInstance else
-   boundaryEquivSphere.symm (RadialCoordinates.direction h)
+/-- The normalized square direction, using a chosen value at the origin. -/
+def squareDirection (x : Plane) : SquareBoundary := by
+  classical
+  exact if h : x = 0 then Classical.choice inferInstance
+    else boundaryEquivSphere.symm (RadialCoordinates.direction h)
 /-- The meridian point is `(rescaleRectangle ‖x.1‖ x.2, squareDirection x.1)`. -/
 def meridianPoint (x : ProductThreeSpace) : OpenSolidTorus :=
     (rescaleRectangle ‖x.1‖ x.2, squareDirection x.1)
 
-lemma norm_smul_circlePoint {x : Plane} (n : 1/2 ≤ ‖x‖) :‖x‖ • circlePoint
+lemma norm_smul_circlePoint {x : Plane} (n : 1 / 2 ≤ ‖x‖) :‖x‖ • circlePoint
     (squareDirection x) = x := by
  have t := norm_pos_iff.mp ((by norm_num : 0<(1 : ℝ)/2).trans_le n)
  rw[squareDirection, dite_eq_right t]; exact (RadialCoordinates.show_dir t).symm
@@ -92,7 +93,8 @@ structure MeridianCollar (e : OpenSolidTorus → OpenSolidTorus) where
 
 namespace MeridianCollar
 variable (p : MeridianCollar e)
-lemma agrees_on_overlap {x : ProductThreeSpace} (u : x ∈ unitCube ∩ outerCylinder) (l :‖x.1‖= 1/2) :
+lemma agrees_on_overlap {x : ProductThreeSpace}
+    (u : x ∈ unitCube ∩ outerCylinder) (l : ‖x.1‖ = 1 / 2) :
    p.collarMap (doublePlaneCoord x) = e (meridianPoint x) := by
  let a := squareDirection x.1
  have m : (2 : ℝ) • x.1 = circlePoint a := calc
@@ -123,7 +125,7 @@ lemma closure_compl_outer_subset : closure outerCylinderᶜ ⊆ innerCylinder :=
 include p in
 theorem exists_coreParametrization (c : ContinuousOn e solid) (i : InjOn e solid)
     (k : MapsTo e solid (interior solid)) : Nonempty (CoreParametrization e) := by
-
+ classical
  have z : IsClosed outerCylinder := isClosed_le continuous_const continuous_fst.norm
  have aux {x} : x ∉ outerCylinder → x ∈ innerCylinder := fun a =>
    closure_compl_outer_subset (subset_closure a)
@@ -146,7 +148,6 @@ theorem exists_coreParametrization (c : ContinuousOn e solid) (i : InjOn e solid
  · intro x a; unfold Set.piecewise; split_ifs with u
    · exact k (mapsTo_meridianPoint ⟨a, u⟩)
    exact p.mapsTo_interior (mapsTo_doublePlaneCoord ⟨a, aux u⟩)
-
  intro r s a u y
  have rp : 0 < r := by linarith [a.1]
  have l :‖r • circlePoint y‖= r := by rw[norm_smul_of_nonneg rp.le, norm_ring, mul_one]

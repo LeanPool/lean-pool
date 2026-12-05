@@ -19,7 +19,7 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
-variable {X : Type}[TopologicalSpace X][SmoothRetract X]
+variable {X : Type} [TopologicalSpace X] [SmoothRetract X]
 
 namespace HandleSites
 variable (C : HandleSites)
@@ -57,7 +57,7 @@ lemma thickenedBase_mapsTo_zeroSection : MapsTo C.thickenedBase attachingCircle 
 lemma diffeoOn_thickenedBase_attachingCircle : DiffeoOn C.thickenedBase attachingCircle :=
     C.thickenedBase_diffeoOn.mono (zeroSlice_unitCircleSet ▸ zeroSlice_mono
       C.unitCircle_subset_puncturedDisk)
-lemma outletChart_diffeoOn (i : p ∈ C.sites) (s :∀ x, SmoothAt a x) :
+lemma outletChart_diffeoOn (i : p ∈ C.sites) (s : ∀ x, SmoothAt a x) :
    DiffeoOn (C.outletChart p r a) attachingCircle := by
  constructor
  · rintro _ ⟨v, rfl⟩

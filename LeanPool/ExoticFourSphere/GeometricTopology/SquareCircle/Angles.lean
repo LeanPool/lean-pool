@@ -51,30 +51,36 @@ lemma clamp_right (h : 1 ≤ t) : clamp t = 1 := by rw[clamp, min_eq_left (le_ma
 lemma clamp_of_mem (h : t ∈ J) : clamp t = t := by rw[clamp, max_eq_right h.1, min_eq_right h.2]
 lemma clamp_mem (t : ℝ) : clamp t ∈ J := ⟨le_min zero_le_one (le_max_left _ _), min_le_left _ _⟩
 
-lemma edgeParameter_of_mem {k : ℝ} (h : k ≤ 4*t) (m : 4*t ≤ k + 1) : edgeParameter k t = 4*t - k :=
+lemma edgeParameter_of_mem {k : ℝ} (h : k ≤ 4 * t) (m : 4 * t ≤ k + 1) :
+    edgeParameter k t = 4 * t - k :=
     clamp_of_mem ⟨by linarith, by linarith⟩
-lemma edgeParameter_of_le {k : ℝ} (h : 4*t ≤ k) : edgeParameter k t = 0 := clamp_left (by linarith)
-lemma edgeParameter_of_ge {k : ℝ} (h : k + 1 ≤ 4*t) : edgeParameter k t = 1 :=
+lemma edgeParameter_of_le {k : ℝ} (h : 4 * t ≤ k) : edgeParameter k t = 0 :=
+  clamp_left (by linarith)
+lemma edgeParameter_of_ge {k : ℝ} (h : k + 1 ≤ 4 * t) : edgeParameter k t = 1 :=
   clamp_right (by linarith)
-lemma squareCoordinates_bottom (l : 0 ≤ 4*t) (h : 4*t ≤ 1) : squareCoordinates t = (8*t-1,-1) := by
+lemma squareCoordinates_bottom (l : 0 ≤ 4 * t) (h : 4 * t ≤ 1) :
+    squareCoordinates t = (8 * t - 1, -1) := by
  unfold squareCoordinates edgeDifference
  rw[edgeParameter_of_mem l (by linarith), edgeParameter_of_le (by linarith),
    edgeParameter_of_le (by linarith), edgeParameter_of_le (by linarith)]
  congr 1 <;> ring
 
-lemma squareCoordinates_right (l : 1 ≤ 4*t) (h : 4*t ≤ 2) : squareCoordinates t = (1, 8*t - 3) := by
+lemma squareCoordinates_right (l : 1 ≤ 4 * t) (h : 4 * t ≤ 2) :
+    squareCoordinates t = (1, 8 * t - 3) := by
  unfold squareCoordinates edgeDifference
  rw[edgeParameter_of_ge (by linarith), edgeParameter_of_le (by linarith),
    edgeParameter_of_mem (by linarith) (by linarith), edgeParameter_of_le (by linarith)]
  congr 1 <;> ring
 
-lemma squareCoordinates_top (l : 2 ≤ 4*t) (h : 4*t ≤ 3) : squareCoordinates t = (5 - 8*t, 1) := by
+lemma squareCoordinates_top (l : 2 ≤ 4 * t) (h : 4 * t ≤ 3) :
+    squareCoordinates t = (5 - 8 * t, 1) := by
  unfold squareCoordinates edgeDifference
  rw[edgeParameter_of_ge (by linarith), edgeParameter_of_mem (by linarith) (by linarith),
    edgeParameter_of_ge (by linarith), edgeParameter_of_le (by linarith)]
  congr 1 <;> ring
 
-lemma squareCoordinates_left (l : 3 ≤ 4*t) (h : 4*t ≤ 4) : squareCoordinates t = (-1, 7 - 8*t) := by
+lemma squareCoordinates_left (l : 3 ≤ 4 * t) (h : 4 * t ≤ 4) :
+    squareCoordinates t = (-1, 7 - 8 * t) := by
  unfold squareCoordinates edgeDifference
  rw[edgeParameter_of_ge (by linarith), edgeParameter_of_ge (by linarith),
    edgeParameter_of_ge (by linarith), edgeParameter_of_mem (by linarith) (by linarith)]
@@ -103,6 +109,7 @@ lemma norm_squareCoordinates (h : t ∈ J) :‖squareCoordinates t‖= 1 := by
  rcases squareCoordinates_cases t h with ⟨a, b, c⟩ | ⟨a, b, c⟩ | ⟨a, b, c⟩ | ⟨a, b, c⟩
  all_goals rw [c, norm_eq_one_iff, mem_Icc, mem_Icc]; grind
 
+/-- Traverse the four edges of the square boundary over the unit time interval. -/
 def squarePath (t : ℝ) : SquareBoundary := boundaryEquivSphere.symm ⟨squareCoordinates (clamp t),
       mem_sphere_zero_iff_norm.mpr (norm_squareCoordinates (clamp_mem t))⟩
 lemma squarePath_apply (h : t ∈ J) : circlePoint (squarePath t) = squareCoordinates t :=
@@ -179,7 +186,7 @@ lemma angleEquiv_step (h : t ∈ J) : boundaryEquivCircle (squarePath t) = circl
  periodicCurve_squarePath.homeomorph_apply _ h
 
 lemma boundaryEquivCircle_bottom {z : SquareBoundary} {x : ℝ} (h : x ∈ Icc (-1) 1)
-    (e : circlePoint z = (x,-1)) : boundaryEquivCircle z = circleParam (1/4 + x/8) := by
+    (e : circlePoint z = (x, -1)) : boundaryEquivCircle z = circleParam (1/4 + x/8) := by
  rw [← injective_circlePoint ((squarePath_bottom h).2.trans e.symm),
    angleEquiv_step (squarePath_bottom h).1]
  unfold bottomParameter
@@ -207,6 +214,7 @@ lemma boundaryEquivCircle_left {z : SquareBoundary} {x : ℝ} (h : x ∈ Icc (-1
  refine DifferentialTopology.circleParam_eq.mpr ⟨1,?_⟩; rw[Int.cast_one]; ring
 
 -- Grip the left edge
+/-- Interpolate between the original traversal time and the parameter of the last edge. -/
 def angleLift (p : unitInterval) (t : ℝ) :=
   squarePath (p.val*t+(1 - p.val)*edgeParameter 3 t)
 lemma angleLift_endpoints (p) : angleLift p 0 = angleLift p 1 := by
@@ -215,11 +223,13 @@ lemma angleLift_endpoints (p) : angleLift p 0 = angleLift p 1 := by
      add_sub_cancel]
  exact periodicCurve_squarePath.endpoints_eq
 
+/-- Descend the angular deformation to the square boundary. -/
 def reparametrize (p : unitInterval) : SquareBoundary → SquareBoundary :=
     periodicCurve_squarePath.push (angleLift p)
 @[fun_prop] lemma reparametrize_ct : Continuous (uncurry reparametrize) :=
- periodicCurve_squarePath.push_family angleLift_endpoints (by unfold uncurry angleLift
-   edgeParameter; fun_prop)
+ periodicCurve_squarePath.push_family angleLift_endpoints (by
+   unfold uncurry angleLift edgeParameter
+   fun_prop)
 lemma reparametrize_step (p) (i : t ∈ J) : reparametrize p (squarePath t) = squarePath
     (p.val*t+(1 - p.val)*edgeParameter 3 t) :=
  periodicCurve_squarePath.push_apply _ (angleLift_endpoints p) i
@@ -231,10 +241,11 @@ lemma reparametrize_left {x : SquareBoundary} (h : reparametrize 0 x ≠ squareP
     (circlePoint x).1 = -1 ∧ |(circlePoint x).2|<1 := by
  obtain ⟨t, i, rfl⟩ := periodicCurve_squarePath.surj x
  rw [reparametrize_step 0 i] at h
- simp at h
+ simp only [Set.Icc.coe_zero, zero_mul, sub_zero, one_mul, zero_add] at h
  have l : 3 < 4*t := lt_of_not_ge fun u => h (by rw [edgeParameter_of_le u])
- have k : 4*t < 4 := lt_of_not_ge fun u => h (by rw [edgeParameter_of_ge (show 3 + 1
-   ≤ 4*t by linarith)]; exact periodicCurve_squarePath.endpoints_eq.symm)
+ have k : 4 * t < 4 := lt_of_not_ge fun u => h (by
+   rw [edgeParameter_of_ge (show 3 + 1 ≤ 4 * t by linarith)]
+   exact periodicCurve_squarePath.endpoints_eq.symm)
  rw [squarePath_apply i, squareCoordinates_left l.le k.le]
  exact ⟨rfl, abs_lt.mpr (by dsimp; constructor<;>linarith)⟩
 

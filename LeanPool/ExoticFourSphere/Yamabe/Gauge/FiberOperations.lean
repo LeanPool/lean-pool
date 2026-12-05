@@ -39,6 +39,7 @@ abbrev matrix (g : SpinGaugeGroup) : MatrixSpace := SpinGaugeGroup.pos g
 abbrev matrixAction : SpinGaugeGroup →G (MatrixSpace ≃L[ℝ] MatrixSpace) :=
   SpinGaugeGroup.pos.arrowGL SpinGaugeGroup.pos
 
+/-- A stable open matrix neighborhood carrying a smooth projection to the spin gauge group. -/
 structure ProjectionNeighborhood where
   /-- W of `ProjectionNeighborhood`, of type `Set MatrixSpace`. -/
   W : Set MatrixSpace

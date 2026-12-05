@@ -175,6 +175,7 @@ lemma graph_mem_level {f : X → ℝ} {s r : ℝ}
 /-- Boundary inclusion defined by `⟨x.val, x.prop.le⟩`. -/
 def boundaryInclusion (f : X → ℝ) (s : ℝ) (x : levelSet f s) : sublevelSet f s := ⟨x.val, x.prop.le⟩
 
+/-- Embed the sublevel set in the positive square-root graph of the lifted level. -/
 def upperGraph (f : X → ℝ) (s : ℝ) (x : sublevelSet f s) : levelSet (quadraticLift f) s :=
  ⟨(x.val, Real.sqrt (s - f x.val)), by simpa using graph_mem_level (r := 1) (by simp) x⟩
 

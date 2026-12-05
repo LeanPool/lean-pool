@@ -64,6 +64,7 @@ end
 variable {X : Type}
  [TopologicalSpace X] [SmoothRetract X]
 
+/-- A thickening whose orientation sign agrees with the product orientation. -/
 def PositiveThickening (b : Orientation X ℂ) (f : X → complexTwoSpace)
     (j : X × ℂ → complexTwoSpace) (x : X) :=
  ThickeningAt j f x ∧ orientationSign (b.prod (.std _)) (.std _) j (x, 0) = 1
@@ -92,6 +93,7 @@ lemma PositiveThickening.transition_sign_eq_one (h : PositiveThickening bX f j x
 
 /-- Abbreviation for `complexTwoSpace→L[ℝ] ℂ`. -/
 abbrev normalCovectors := complexTwoSpace→L[ℝ] ℂ
+/-- Normal covectors dual to the specified vector and compatible with the positive thickenings. -/
 def positiveCoframes (u : Orientation X ℂ) (f : X → complexTwoSpace) (x : X)
     (v : complexTwoSpace) : Set normalCovectors :=
   {d| d v = 1 ∧ (∀ z, d (differential f x z) = 0) ∧

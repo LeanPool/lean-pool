@@ -36,6 +36,9 @@ lemma _root_.ExoticFourSphere.DifferentialTopology.Handles.ScaledDisk.openDisk_s
  rw[ScaledDisk.closedDisk_shell]
  exact subset_union_left
 
+/--
+Assemble the surface sites obtained by inserting each configured family into its outer chart.
+-/
 def assemble : HandleSites where
    sites := T.nestedSites a
    finite := T.finite.biUnion <| fun p _ => (a p).finite.image _

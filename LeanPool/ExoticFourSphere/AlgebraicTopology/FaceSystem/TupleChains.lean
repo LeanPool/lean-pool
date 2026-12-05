@@ -27,6 +27,7 @@ variable {X : Type v} {Y : Type w} {Z : Type w'} {n : ℕ}
 variable {W : Type*} [AddCommGroup W] [Module k W]
 /-- Delete coord defined by `x ∘ i.succAbove`. -/
 def deleteCoord {n : ℕ} (i : Fin (n + 1)) (x : Fin (n + 1) → X) := x ∘ i.succAbove
+/-- The face system of ordered tuples, with faces given by deletion. -/
 @[implicit_reducible] def Tuple (X : Type v) : FaceSystem where
   C n := Fin n → X
   face := deleteCoord

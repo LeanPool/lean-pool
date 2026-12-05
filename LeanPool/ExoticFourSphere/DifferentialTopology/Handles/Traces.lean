@@ -118,6 +118,7 @@ def compose (s : Trace X Y) (t : Trace Y Z) := (exists_composite s t).choose
 
 end Trace
 
+/-- Compose traces by gluing along their shared end. -/
 scoped infixr:72 " •• " => Trace.compose
 
 variable {k : Y → V} {l : Z → V} {a : ContinuousInjection i} {b : ContinuousInjection j} {c

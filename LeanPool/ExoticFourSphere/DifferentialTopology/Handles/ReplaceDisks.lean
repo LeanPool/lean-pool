@@ -27,10 +27,12 @@ variable (a : LocalResolution f χ U r t)
 def resolvedRegion (C : HandleSites) (t : ℝ) : Set C.ambientSurface :=
     ⋃p ∈ C.sites, C.cylinderMap p '' closedStrip t
 open Classical in
+/-- The map after replacing each selected strip by its smoothed local resolution. -/
 def resolutionMap (_a : LocalResolution f χ U r t) (x : C.ambientSurface) : complexTwoSpace :=
  if h :∃ y : ScaledDisk× openCylinder, y.1 ∈ C.sites ∧ y.2 ∈ closedStrip t ∧
    C.cylinderMap y.1 y.2 = x then χ h.choose.1 (resolutionCylinder t h.choose.2) else f x
 
+/-- The cap parametrization transported to the ambient chart of the selected disk. -/
 def capChart (_a : LocalResolution f χ U r t) (p : ScaledDisk) : ℂ → complexTwoSpace :=
     χ p ∘ capParam t
 
@@ -51,7 +53,7 @@ lemma stripExterior_avoids_resolution : C.stripExterior r ⊆ (resolvedRegion C 
 
 variable {x : C.ambientSurface} {b : openCylinder} {z : ℂ}
 
-lemma eventuallyEq_off_resolvedRegion (u:x∉resolvedRegion C t):a.resolutionMap=ᶠ[𝓝 x]f:=
+lemma eventuallyEq_off_resolvedRegion (u : x ∉ resolvedRegion C t):a.resolutionMap=ᶠ[𝓝 x]f:=
  (a.isCompact_resolvedRegion.isClosed.isOpen_compl.eventually_mem u).mono fun _ y => dite_eq_right
    (fun ⟨_, i, j, e⟩ => y (mem_iUnion₂.mpr ⟨_, i, _, j, e⟩))
 
@@ -104,7 +106,7 @@ lemma immersionAt (x : C.ambientSurface) : ImmersionAt a.resolutionMap x := by
    (a.eventuallyEq_off_resolvedRegion u)
 
 /-- Isolate contacts with χ applied to the moving neighborhood. -/
-lemma exists_cylinder_preimage (i : p ∈ C.sites) {w} (m :‖w‖ ≤ t + t) (e : a.resolutionMap x
+lemma exists_cylinder_preimage (i : p ∈ C.sites) {w} (m : ‖w‖ ≤ t + t) (e : a.resolutionMap x
   = χ p w) :
     ∃ b, x = C.cylinderMap p b ∧ resolutionCylinder t b = w := by
  have v : x ∉ C.stripExterior r := fun h => a.avoids _ i _ h _ m
@@ -181,7 +183,6 @@ lemma thickening (i : p ∈ C.sites) :
         by simpa only [(e v).leftInverse_apply] using (e v).flip.smoothAt.continuousAt.tendsto
    filter_upwards [s.eventually x.agreesOnZero, (e v).rightInverseNear] with y h d
    exact h.trans (congrArg a.resolutionMap d)
-
  intro z
  simp only [comp_apply, Prod.map_apply, id_eq,←C.cylinderMap_zero,
    (e (radialDirection z)).leftInverse_apply, Complex.ofReal_sub, Complex.ofReal_one,

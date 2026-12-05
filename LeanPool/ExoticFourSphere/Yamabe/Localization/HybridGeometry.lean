@@ -75,6 +75,7 @@ def equationCutoff (b : HybridGeometry X) (x : X) : ℝ :=
 def energyCutoff (b : HybridGeometry X) (x : X) : ℝ :=
   smoothStep (b.σ x - 0.6)
 
+/-- The hybrid geometry obtained by pulling its fields back along the given map. -/
 def pull (f : X → Y) (b : HybridGeometry Y) : HybridGeometry X where
   g := b.g.pull f
   kahlerData := fun x => (b.kahlerData (f x)).pull (diff f x)

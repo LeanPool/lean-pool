@@ -287,6 +287,7 @@ end Scale
 def straight (u v : E4) (p : ℝ × ℝ) : E4 :=
   (1 - p.1) • u + p.2 • v
 
+/-- The existence of bounded lifted rectangles joining short and target loops in the cap. -/
 def Sweeps (p : Slope) (r : ℝ) (cover : E4 → DiskBundle) (K : Set E4) (D : ℝ) : Prop :=
   ∀ (o : Tor3) {a b : ℝ}, |a| ≤ 1 → |b| ≤ 1 →
     (a : UnitAddCircle) = 0 → (b : UnitAddCircle) = 0 →

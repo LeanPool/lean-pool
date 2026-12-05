@@ -27,7 +27,7 @@ structure FramedCircle where
   nullFrameLoop : HasNullFrameLoop chart
 
 /-- Same boundary germ defined by `p=ᶠ[𝓝ˢ attachingCircle]q`. -/
-def SameBoundaryGerm (p q:ambientSelfMap): Prop:=p=ᶠ[𝓝ˢ attachingCircle]q
+def SameBoundaryGerm (p q : ambientSelfMap) : Prop:=p=ᶠ[𝓝ˢ attachingCircle]q
 variable {f g h : ambientSelfMap}
 
 @[refl] lemma SameBoundaryGerm.refl : SameBoundaryGerm f f := EventuallyEq.rfl
@@ -35,8 +35,8 @@ variable {f g h : ambientSelfMap}
   EventuallyEq.symm a
 @[trans] lemma SameBoundaryGerm.trans (a : SameBoundaryGerm f g) (b : SameBoundaryGerm g h)
   : SameBoundaryGerm f h := EventuallyEq.trans a b
-lemma SameBoundaryGerm.compactOpenNhds (a:SameBoundaryGerm f g) {x}
-    (w:x∈attachingCircle):f =ᶠ[𝓝 x] g:=
+lemma SameBoundaryGerm.compactOpenNhds (a : SameBoundaryGerm f g) {x}
+    (w : x ∈ attachingCircle) : f =ᶠ[𝓝 x] g :=
  EventuallyEq.filter_mono a (nhds_le_nhdsSet w)
 
 lemma SameBoundaryGerm.eqOn_attachingCircle (a : SameBoundaryGerm f g) : EqOn f g attachingCircle :=
@@ -87,7 +87,7 @@ lemma SameBoundaryGerm.left_nullFrameLoop (a : SameBoundaryGerm f u.chart) :
 /-- Rotation of normal disk coordinates along an attaching circle. -/
 def rotateNormal (a : unitCircle → unitCircle) (z : complexTwoSpace) : complexTwoSpace :=
     (z.1, planeRotation (a (radialDirection z.1)) z.2)
-lemma localDiffeoAt_rotateNormal {a : unitCircle → unitCircle} (h :∀ x, SmoothAt a x)
+lemma localDiffeoAt_rotateNormal {a : unitCircle → unitCircle} (h : ∀ x, SmoothAt a x)
     {z : complexTwoSpace} (m : z.1 ≠ 0) :
    LocalDiffeoAt (rotateNormal a) z := by
  let b (x) := (planeRotation (a x)).inverse
@@ -111,13 +111,14 @@ def toComplex (a b : ℝ) : ℂ := Complex.equivRealProdCLM.symm (a, b)
 @[simp] lemma toComplex_pair (v : ℂ) : toComplex v.re v.im = v := by apply Complex.ext<;>rfl
 @[simp] lemma toComplex_zero (a) : toComplex a 0 = a := by apply Complex.ext<;>simp
 
-@[fun_prop] lemma smoothAt_toComplex {X : Type}[TopologicalSpace X][SmoothRetract X]
+@[fun_prop] lemma smoothAt_toComplex {X : Type} [TopologicalSpace X] [SmoothRetract X]
     {a b : X → ℝ} {x}
     (c : SmoothAt a x) (d : SmoothAt b x) : SmoothAt (fun t => toComplex (a t) (b t)) x
       := by unfold toComplex; fun_prop
 
 namespace TorusFactor
 
+/-- Read the normal distance with the sign attached to the torus factor. -/
 def signedDistance : TorusFactor → ℝ → ℝ
  | first => id
  | second => Neg.neg
@@ -131,8 +132,9 @@ lemma injective_signedDistance : Injective r.signedDistance :=
 @[simp] lemma signedDistance_zero : r.signedDistance 0 = 0 := by cases r<;>simp[signedDistance]
 lemma signedDistance_eq {q : TorusFactor} {u v : ℝ} (n : r ≠ q) :
     r.signedDistance u = q.signedDistance v ↔ u = -v := by
- cases r<;>cases q<;>simp_all [signedDistance]; exact neg_eq_iff_eq_neg
+ cases r <;> cases q <;> simp_all [signedDistance, neg_eq_iff_eq_neg]
 
+/-- The torus angles and complex normal coordinate of the outlet chart. -/
 def outletCoordinates (z : complexTwoSpace) : twoTorus × ℂ :=
   (r.permute (radialDirection z.1, circleParam z.2.re), toComplex (r.signedDistance (1-‖z.1‖))
     z.2.im)
@@ -141,10 +143,12 @@ lemma outletCoordinates_coordinateCircle (x) : r.outletCoordinates (circleInPlan
     (r.coordinateCircle x, 0) := by
  simp [circleInPlane, outletCoordinates, coordinateCircle, radialDirection_at]
 
+/-- Recover ambient coordinates using the outlet radius and a branch of the angle lift. -/
 def inverseOutletCoordinates (p : twoTorus × ℂ) : complexTwoSpace :=
     ((1 - r.signedDistance p.2.re) • (r.permute p.1).1.val, toComplex (argumentLift (-1/2)
       (r.permute p.1).2) p.2.im)
-lemma inverseOutletCoordinates_left {x : complexTwoSpace} (h : x.2.re ∈ Ico (-1/2 : ℝ) (-1/2 + 1)) :
+lemma inverseOutletCoordinates_left {x : complexTwoSpace}
+    (h : x.2.re ∈ Ico (-1 / 2 : ℝ) (-1 / 2 + 1)) :
     r.inverseOutletCoordinates (r.outletCoordinates x) = x := by
  simp only [inverseOutletCoordinates, outletCoordinates, permute_permute, toComplex_re,
    toComplex_im, signedDistance_involutive, sub_sub_cancel, scale_radialDirection,
@@ -159,7 +163,6 @@ lemma localDiffeoAt_outletCoordinates (x) : LocalDiffeoAt r.outletCoordinates (c
  · have : (circleInPlane x).1 ≠ 0 := unitSphere.ne _
    unfold outletCoordinates
    fun_prop (disch := assumption)
-
  · rw [outletCoordinates_coordinateCircle]
    have w : (r.permute (r.coordinateCircle x)).2 ≠ circleParam (-1/2) := by
       rw[coordinateCircle, permute_permute]

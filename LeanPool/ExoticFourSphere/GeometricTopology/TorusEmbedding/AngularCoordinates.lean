@@ -87,6 +87,7 @@ abbrev compactify (x : ComplexPlanePair) : CompactifiedSpace := point (squareCoo
 lemma isOpenEmbedding_compactify : IsOpenEmbedding compactify :=
     OnePoint.isOpenEmbedding_coe.comp squareCoordinates.isOpenEmbedding
 
+/-- Convert a square boundary point into its direction on the complex unit circle. -/
 abbrev unitDirection (x : SquareBoundary) : UnitCircle :=
     ⟨squareHomeomorph.symm (circlePoint x), mem_sphere_zero_iff_norm.mpr (by simp)⟩
 /-- The circle equiv homeomorphism between the spaces in `SquareBoundary≃ₜ UnitCircle`. -/
@@ -102,6 +103,7 @@ def circleEquiv : SquareBoundary≃ₜ UnitCircle where
    ((squareHomeomorph.continuous.comp continuous_subtype_val).subtype_mk _)
 namespace TorusParametrization
 variable (p : TorusParametrization)
+/-- The attaching map in square-boundary angle and disk coordinates. -/
 abbrev attachingMap (x : SquareBoundary × Disk) :=
     compactify (p (torusPoint (circleEquiv x.1) (squareHomeomorph.symm x.2.val)))
 lemma isEmbedding_attachingMap : IsEmbedding p.attachingMap := by

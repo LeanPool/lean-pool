@@ -38,6 +38,7 @@ variable (R X Y Z : Type*) [CommRing R] [TopologicalSpace X] [TopologicalSpace Y
   [TopologicalSpace Z]
 /-- Abbreviation for `↥(simplexSet (Fin (n + 1)))`. -/
 abbrev DomainSimplex (n : ℕ) := ↥(simplexSet (Fin (n + 1)))
+/-- A continuous map from the topological simplex with the given number of vertices. -/
 abbrev SingularSimplex n := C(DomainSimplex n, X)
 /-- Abbreviation for `(SingularSimplex X n) →₀ R`. -/
 abbrev Chains (n) := (SingularSimplex X n) →₀ R
@@ -150,6 +151,7 @@ abbrev singularComplex := Chains.singular (X := X) R
 /-- Abbreviation for `(singularComplex R X).H n`. -/
 abbrev Homology (n) := (singularComplex R X).H n
 variable {X Y Z}
+/-- Postcompose singular simplices to obtain a chain map. -/
 def inducedMap (f : C(X, Y)) : ChainMap (singularComplex R X) (singularComplex R Y) :=
     ⟨pushforward R f, commutes_boundary R f⟩
 lemma inducedMap_comp (f : C(X, Y)) (g : C(Y, Z)) : inducedMap R (g.comp f) =

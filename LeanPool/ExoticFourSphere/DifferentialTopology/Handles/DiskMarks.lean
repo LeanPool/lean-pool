@@ -124,6 +124,7 @@ lemma clampRadius_bound (d : 0 < r) (x : E) :‖clampRadius r x‖ ≤ r := by
 
 /-- Punctured square defined by `square \ punctureDisk.openDisk`. -/
 def puncturedSquare : Set ℂ := square \ punctureDisk.openDisk
+/-- Clamp centered coordinates and project away from the removed disk interior. -/
 def retractToPuncturedSquare : coordinatePlane → ℂ :=
     punctureDisk.projectOut ∘ fromCenteredCoords ∘ clampRadius (1/2)
 variable {s : coordinatePlane} {z : ℂ}

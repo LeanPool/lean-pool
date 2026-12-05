@@ -60,6 +60,10 @@ The gradient is `(base.push r.ρ).covariantDerivative (Connection.push r.ρ (con
 abbrev grad (u : DiskBundle → S) :=
   (base.push r.ρ).covariantDerivative (Connection.push r.ρ (connection p A)) u
 
+/--
+Integrate the pairing of the section with its radial covariant derivative along the central
+slice.
+-/
 abbrev flux (u : DiskBundle → S) :=
   let t := tube p
   ∫ y, r.g (u (t.centralSlice y)) (grad p A r u (t.centralSlice y) (diffWithin t t.domain (0,y)

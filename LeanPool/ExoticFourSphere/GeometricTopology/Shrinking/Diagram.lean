@@ -109,6 +109,7 @@ def corresponds (x : X) (y : Y) :=
 /-- The subset of `z : X × Y` satisfying `p.corresponds z.1 z.2`. -/
 abbrev graph := {z : X × Y | p.corresponds z.1 z.2}
 
+/-- The quotient diagram with its first two comparison maps exchanged. -/
 def reverse : QuotientComparison bY bX bZ where
   left := p.right
   right := p.left

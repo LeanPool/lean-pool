@@ -33,6 +33,7 @@ abbrev incoming : IncomingSpace traceAction where
   Space := WeakBoundaryTarget t
   traceMap := weakIncl t
 
+/-- The weak-condition target of the boundary row for the parallel subgroup. -/
 abbrev weakBoundaryTarget : BoundaryTarget (parallelSubgroup t) where
   Target := WeakBoundaryTarget t
   representation := (TangentialTrace.negRep t).prod ((TangentialTrace.longitudinalRep t).prod

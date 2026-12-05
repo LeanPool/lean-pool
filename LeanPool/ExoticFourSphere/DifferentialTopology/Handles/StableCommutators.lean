@@ -80,6 +80,7 @@ structure StableChordRelation (U L D : Set X) (f : timeParameter → X) (y : Mar
    : (timeParameter → X) → G),
     IsPathTransport Z H → (HasChordRelation Z H f ↔ y.tests H)
 
+/-- The chord along the specified interval segment with the two exterior endpoint regions. -/
 def restrictedChord (U A B : Set X) (f : timeParameter → X) (a b : timeParameter) : MarkedChord X :=
    ⟨f ∘ intervalSegment a b, U ∩ A, U ∩ B⟩
 

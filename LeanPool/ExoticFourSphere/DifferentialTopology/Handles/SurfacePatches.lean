@@ -37,6 +37,7 @@ def IsProductPatch (U W : Set X) : Prop :=∃ A B f, ProductPatch f U A B ∧ f 
 
 /-- Punctured product defined by `A ×ˢ punctureOrigin B`. -/
 def puncturedProduct (A B : Set coordinatePlane) := A ×ˢ punctureOrigin B
+/-- The image of a product of base and fiber patches. -/
 def patchImage (f : coordinatePlane × coordinatePlane → X) (A B : Set coordinatePlane) :=
   f '' (A ×ˢ B)
 /-- Patch exterior defined by `U ∩ patchImage f A B`. -/

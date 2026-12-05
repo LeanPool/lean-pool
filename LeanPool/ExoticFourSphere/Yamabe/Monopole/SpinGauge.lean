@@ -92,6 +92,7 @@ theorem gauge_injective : Injective gauge := by
 
 /-- Rot defined by `lift (Spin4.rot.comp (SmoothGroupHom.fst _ _)) (by simp)`. -/
 def rot : SpinGaugeGroup →G SO4 := lift (Spin4.rot.comp (SmoothGroupHom.fst _ _)) (by simp)
+/-- The homomorphism forgetting the central spin-gauge data in the adjoint action. -/
 def adj : SpinGaugeGroup →G AdjointGaugeGroup :=
     lift (AdjointGaugeGroup.proj.comp (SmoothGroupHom.snd _ _)) (by simp)
 

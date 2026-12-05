@@ -82,6 +82,7 @@ variable {p q : TorusParametrization} {U : Set ComplexPlanePair} (P
 def composeMotion (p : TorusParametrization) : TorusParametrization :=
     ⟨P ∘ p, p.smooth_embedding.compose (P.regularEmbedding univ) (fun _ _ => mem_univ _)⟩
 
+/-- The torus parametrization obtained by contracting its disk coordinate. -/
 def scale (p : TorusParametrization) (r : ℝ) (h : 0 < r) (l : r ≤ 1) : TorusParametrization where
  f x := p (x.1, r • x.2)
  smooth_embedding := by

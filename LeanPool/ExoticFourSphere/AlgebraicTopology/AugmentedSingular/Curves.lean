@@ -32,6 +32,7 @@ variable {x y z : X}
 abbrev pointChain (x : X) : ChainGroup k X 1 := basis (ContinuousMap.const _ x)
 /-- Abbreviation for `basis (ContinuousMap.const _ x)`. -/
 abbrev constantPathChain (x : X) : ChainGroup k X 2 := basis (ContinuousMap.const _ x)
+/-- The chain generator obtained by reading a curve as a two-vertex singular simplex. -/
 def pathChain (γ : Curve X) : ChainGroup k X 2 :=
     basis (γ.comp (show C(Δ 2, I) from
       ExoticFourSphere.AlgebraicTopology.SimplexGeometry.simplexSetHomeomorphUnitInterval))

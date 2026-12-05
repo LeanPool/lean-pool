@@ -79,7 +79,7 @@ lemma isCompact_tubeComplement : IsCompact h.tubeComplement :=
 /-- Tube radius defined by `(s + 3)/4`. -/
 def tubeRadius (s : ℝ) := (s + 3)/4
 omit [Finite ι] in
-lemma exists_tube_coordinates (t : Plane) (y : SquareBoundary) (u :‖t‖ ≤ 1) :
+lemma exists_tube_coordinates (t : Plane) (y : SquareBoundary) (u : ‖t‖ ≤ 1) :
     let z : ProductThreeSpace := (tubeRadius t.1 • circlePoint y, t.2)
     tubeRadius t.1 ∈ Icc ((1 : ℝ)/2) 1 ∧ ‖z.1‖= tubeRadius t.1 ∧
       z ∈ closedUnitBall ProductThreeSpace ∧
@@ -95,7 +95,7 @@ lemma exists_tube_coordinates (t : Plane) (y : SquareBoundary) (u :‖t‖ ≤ 1
     (Prod.ext (by dsimp only [rescaleRectangle, tubeRadius]; ring) rfl) rfl))
 
 omit [Finite ι] in
-lemma on_leftEdge_of_mem_innerTube {t : Plane} {y : SquareBoundary} (d :‖t‖ ≤ 1)
+lemma on_leftEdge_of_mem_innerTube {t : Plane} {y : SquareBoundary} (d : ‖t‖ ≤ 1)
     (m : C.e i (t, y) ∈ h.innerTube) : t.1 = -1 := by
  obtain ⟨_, p, q⟩ := m
  obtain ⟨w, v, b, g⟩ := h.exists_tube_coordinates t y d
@@ -108,7 +108,6 @@ lemma innerTube_subset : h.innerTube ⊆ C.singleComplement i := by
  rintro a ⟨x, u, e⟩
  refine ⟨e ▸ interior_subset (h.mapsTo_interior (innerCylinder_subset u)),?_⟩
  rintro ⟨⟨t, y⟩, b, rfl⟩
-
  let d := (mem_solid _).mp (interior_subset b)
  have g := h.on_leftEdge_of_mem_innerTube d ⟨x, u, e⟩
  have l : (t, y) ∈ boundaryTorus := (mem_boundaryTorus _).mpr (d.antisymm (le_max_of_le_left (by
@@ -128,8 +127,11 @@ lemma innerTube_union_complement : h.innerTube ∪ h.tubeComplement = C.singleCo
  let a : SquareBoundary := boundaryEquivSphere.symm (RadialCoordinates.direction (show y ≠ 0
    from norm_pos_iff.mp ((by norm_num : 0<(1 : ℝ)/2).trans k)))
  let t := rescaleRectangle ‖y‖ s
- have l :‖t‖<1 := max_lt (abs_lt.mpr (by dsimp only [t, rescaleRectangle];
-   constructor<;>linarith [e.1])) e.2
+ have scaledBound : |t.1| < 1 := by
+   apply abs_lt.mpr
+   dsimp only [t, rescaleRectangle]
+   constructor <;> linarith [e.1]
+ have l : ‖t‖ < 1 := max_lt scaledBound e.2
  have m : C.e i (t, a) = h.tube (y, s) := by
    calc
     _ = h.tube (‖y‖ • circlePoint a, s) := (h.agrees_on_annulus ⟨k.le, e.1.le⟩ e.2.le a).symm
@@ -142,19 +144,22 @@ lemma innerTube_union_complement : h.innerTube ∪ h.tubeComplement = C.singleCo
 def SupportedOnLeftEdge (ξ : SquareBoundary → CircleHomeomorphism) : Prop :=
    ∀ u, ((circlePoint u).1 = -1 ∧ |(circlePoint u).2|<1 → False) → ξ u = Homeomorph.refl _
 
+/-- The family of circle homeomorphisms traced along the left edge of the square. -/
 def leftEdgeFamily (ξ : SquareBoundary → CircleHomeomorphism) (s : ℝ) : CircleHomeomorphism :=
     ξ (squarePath (leftParameter s))
 variable (ξ : SquareBoundary → CircleHomeomorphism)
 /--
 The fiber rotation homeomorphism between the spaces in `ProductThreeSpace≃ₜ ProductThreeSpace`.
 -/
-def fiberRotation (c:Continuous ξ):ProductThreeSpace≃ₜ ProductThreeSpace where
+def fiberRotation (c : Continuous ξ):ProductThreeSpace≃ₜ ProductThreeSpace where
     toFun t := (radialExtension (leftEdgeFamily ξ t.2) t.1, t.2)
     invFun t := ((radialExtension (leftEdgeFamily ξ t.2)).symm t.1, t.2)
     left_inv z := Prod.ext ((radialExtension _).symm_apply_apply z.1) rfl
     right_inv z := Prod.ext ((radialExtension _).apply_symm_apply z.1) rfl
     continuous_toFun := by unfold leftEdgeFamily leftParameter; fun_prop
-    continuous_invFun := by simp_rw [radialExtension_symm]; unfold leftEdgeFamily leftParameter;
+    continuous_invFun := by
+      simp_rw [radialExtension_symm]
+      unfold leftEdgeFamily leftParameter
       fun_prop
 variable (c : Continuous ξ)
 
@@ -172,6 +177,7 @@ lemma image_fiberRotation : (fiberRotation ξ c) '' innerCylinder = innerCylinde
  rw[preimage_image_eq _ (fiberRotation ξ c).injective]
  exact Set.ext fun _ => (fiberRotation_mem_iff ξ c).symm
 
+/-- The compact graph of the fiber rotation in the inner tube. -/
 def rotationGraph : CompactGraph h.innerTube h.innerTube :=
     CompactGraph.ofImages isCompact_innerCylinder h.tube
     (h.tube ∘ fiberRotation ξ c)
@@ -225,15 +231,16 @@ theorem exists_boundary_twist (ℓ : SupportedOnLeftEdge ξ) :
  · refine Or.inl ?_
    let r := (circlePoint u).2
    have a : |r| ≤ 1 := le_trans (le_max_right _ _) (norm_ring u).le
-   have eq : rescaleRectangle (1/2) r = circlePoint u := Prod.ext (e ▸ (by unfold
-     rescaleRectangle; norm_num)) rfl
+   have eq : rescaleRectangle (1 / 2) r = circlePoint u := by
+     apply Prod.ext
+     · rw [e]
+       norm_num [rescaleRectangle]
+     · rfl
    have k (y) : h.tube ((1/2 : ℝ) • circlePoint y, r) = C.e i (circlePoint u, y) :=
        (h.agrees_on_annulus (by norm_num) a y).trans (congrArg _ (Prod.ext eq rfl))
-
    refine ⟨_, (mem_innerCylinder _).mpr ⟨(show ‖(1/2 : ℝ) • circlePoint v‖
      ≤ _ by simp [norm_smul]), a⟩,
        k v,?_⟩
-
    change h.tube (radialExtension (leftEdgeFamily ξ r) _, r) = _
    rw [radialExtension_smul _ _ _ (by norm_num)]
    rw [leftEdgeFamily, injective_circlePoint ((squarePath_left (abs_le.mp a)).2.trans (show (-1,

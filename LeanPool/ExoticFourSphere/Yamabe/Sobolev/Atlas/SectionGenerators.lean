@@ -78,6 +78,7 @@ structure CompatiblePartition (A : CoordinateCover X E ι κ) (V : VectorBundle 
     (u : κ → Modes ι E (m : ℝ)) (x : X) : E :=
   ∑ i, A.cutoff i x • A.frame i x ((u i).eval (A.chart i x))
 
+/-- Pull a coordinate cover back along the specified map. -/
 @[expose] def pull (A : CoordinateCover X E ι κ) {Y : Type} (f : Y → X) :
     CoordinateCover Y E ι κ where
   chart i := A.chart i ∘ f

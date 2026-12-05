@@ -31,6 +31,7 @@ abbrev constantIndex (I : Type) (n : ℕ) : I → ℕ := fun _ => n
 /-- Sends `n : ℕ` to `5 - n`. -/
 abbrev complementaryIndex := fun n : ℕ => 5 - n
 
+/-- A surgery presentation with these handle indices and the complementary normal dimension. -/
 abbrev IndexedSurgeryBatch (I) [Finite I] (n : ℕ) (u : Trace X Y) :=
   HasSurgeryPresentation (constantIndex I n) (constantIndex I (complementaryIndex n)) u
 

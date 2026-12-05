@@ -43,7 +43,6 @@ lemma immersionWithDoublePoints_of_generalPosition {g : modelSphere → complexT
  · by_cases u:x∈L
    · exact h.immersionAt u (k.immersionAt x trivial)
    exact w.immersive _ trivial u (by rw[localDim_modelSphere, localDim_complexTwoSpace])
-
  · by_contra b
    have i : x ∈ complementaryDisk := b
    have u : y ∈ openHemisphere := by
@@ -81,7 +80,6 @@ theorem exists_stage_from_complementary_disk {r : ℝ} (d : 0 < r) (u : r < 1)
  have v : K ⊆ openHemisphere := image_mono (closedBall_subset_ball u)
  have y : complementaryDisk ⊆ Kᶜ := compl_subset_compl.mpr v
  have x : Kᶜ ⊆ L := compl_subset_compl.mpr (image_mono ball_subset_closedBall)
-
  let p (z) := r⁻¹ • splitSphere.projection z
  have mag (z : ℂ) :‖p (splitSphere.stereographic z)‖=‖z‖ /r := by
     dsimp only [p]; rw [splitSphere.projection_stereographic, norm_smul, Real.norm_eq_abs,
@@ -107,7 +105,6 @@ theorem exists_stage_from_complementary_disk {r : ℝ} (d : 0 < r) (u : r < 1)
            [splitSphere.projection_stereographic, smul_inv_smul₀ d.ne']
          conv => lhs; rw [←e']
          exact q.symm)
-
  have hv : univ ⊆ L ∪ K := fun z _ => or_iff_not_imp_right.mpr (fun h => x h)
  obtain ⟨e, ⟨k1, t1⟩, m1⟩ := (generalPosition_position isCompact_univ cL Set.countable_empty
         (w.mono hv) (fun z _ => a.smoothAt z trivial)
@@ -152,8 +149,12 @@ lemma exists_orientation_reversing_diffeomorphism (x : complexLineTimesReal) :
  unfold ContinuousLinearMap.det
  erw[show ((differential (homothety 0 (-1)) x) : complexLineTimesReal→ₗ[ℝ]complexLineTimesReal)=
    (-1:ℝ) • LinearMap.id from
-    LinearMap.ext fun _ => by unfold homothety; simp [differentialProc]; erw
-      [tangentProjection_eq_id]; rfl]
+    LinearMap.ext fun _ => by
+      unfold homothety
+      simp only [differentialProc, sub_neg_eq_add, smul_zero, neg_smul, one_smul, zero_add,
+        ContinuousLinearMap.coe_coe, LinearMap.neg_apply, LinearMap.id_coe, id_eq]
+      erw [tangentProjection_eq_id]
+      rfl]
  rw [LinearMap.det_smul]
  norm_num
 
@@ -161,7 +162,7 @@ lemma straighten_by_diffeomorphism {E : Type} [NormedAddCommGroup E] [NormedSpac
  [FiniteDimensional ℝ E] {x : E} {f : E → E} {K : Set E}
  (c : Convex ℝ K) (k : IsCompact K) (m : x ∈ K)
  (s : DiffeoOn f K)
- (j :∃ (n : E → E), IsDiffeomorphism n ∧ orientationSign (.std _) (.std _) n (f x) = -1) :
+ (j : ∃ (n : E → E), IsDiffeomorphism n ∧ orientationSign (.std _) (.std _) n (f x) = -1) :
  ∃r:E→E, IsDiffeomorphism r ∧ r ∘ f =ᶠ[𝓝ˢ K]id :=by
  have e :∃ n : E → E, IsDiffeomorphism n ∧ orientationSign (.std _) (.std _) (n ∘ f) x = 1 := by
    rcases detSign_split (s.localDiffeoAt _ m).iso with e|e
@@ -171,7 +172,6 @@ lemma straighten_by_diffeomorphism {E : Type} [NormedAddCommGroup E] [NormedSpac
    exact ⟨_, h, by
      rw[orientationSign_join (.std _) (.std _) (.std _) (s.localDiffeoAt _ m) (h.localDiffeoAt _),
        orientationSign_flat (s.localDiffeoAt _ m), e.1, p]; decide⟩
-
  obtain ⟨n, h, p⟩ := e
  have b := s.join (h.diffeoOn univ) (mapsTo_univ ..)
  obtain ⟨u, r, _, q⟩ := move_starConvex k (c.starConvex m) m b (.id _)
@@ -191,11 +191,9 @@ lemma exists_flat_sphere :
     (show EmbeddingOn (⇑splitSphere.equiv) univ from ⟨fun _ _ =>
       (LocalDiffeoAt.lin ..).toImmersionAt, splitSphere.equiv.injective.injOn⟩)
     (mapsTo_univ ..)
-
  let f : complexLineTimesReal → complexLineTimesReal := splitSphere.equiv ∘ fromPolar ∘ Prod.map
    splitSphere.stereographic (· + 1)
  let A := closedUnitDisk ×ˢ ({0} : Set ℝ)
-
  have h (x : ℂ) : f (x, 0) = u (splitSphere.stereographic x) := by simp [f, u, fromPolar]
  have v : DiffeoOn f A := by
    constructor
@@ -208,7 +206,6 @@ lemma exists_flat_sphere :
    rintro ⟨x, _⟩ ⟨_, rfl⟩ ⟨y, _⟩ ⟨_, rfl⟩ e
    rw[h, h] at e
    exact Prod.ext (splitSphere.stereographic_inj (k.injOn trivial trivial e)) rfl
-
  obtain ⟨r, s, d⟩ := straighten_by_diffeomorphism
    (K := A) ((convex_closedBall _ _).prod (convex_singleton 0))
    (isCompact_closedUnitDisk.prod isCompact_singleton)
@@ -258,13 +255,12 @@ lemma contractible_stereographic_disk :∃ x ∈ splitSphere.stereographic '' cl
     (by rintro _ ⟨_, _, rfl⟩; simp)
 
 lemma stereographic_frame {f : modelSphere → complexTwoSpace} {t : ambientSelfMap}
-  (a : EmbeddingOn f univ) (k :∀ z ∈ closedUnitDisk, ThickeningAt t (f ∘
+  (a : EmbeddingOn f univ) (k : ∀ z ∈ closedUnitDisk, ThickeningAt t (f ∘
     splitSphere.stereographic) z) :
   ∃ j : modelSphere × ℂ → complexTwoSpace, (∀ x, ThickeningAt j f x) ∧
     SameBoundaryGerm (j ∘ Prod.map splitSphere.stereographic id) t := by
  obtain ⟨v, s⟩ := exists_thickening modelOrientation a
  let h := t ∘ Prod.map splitSphere.projection id
-
  have q (y) (i : y ∈ splitSphere.stereographic '' closedUnitDisk) : ThickeningAt h f y := by
    obtain ⟨x, d, rfl⟩ := i
    have c := (splitSphere.inverseGerms_stereographic x).flip
@@ -278,8 +274,9 @@ lemma stereographic_frame {f : modelSphere → complexTwoSpace} {t : ambientSelf
  obtain ⟨m, b, r, _⟩ := thickeningAt_handle isCompact_univ (fun x _ => s x)
     (isCompact_closedUnitDisk.image_of_continuousOn
       (splitSphere.diffeoOn_stereographic.cont.mono (subset_univ _))) q
-    ((q x n).invert (s x)) (by rw[inter_univ]; exact homotopicOn_frameTransition (fun x _ =>
-      s x) q n l ((q x n).invert (s x)) rfl)
+    ((q x n).invert (s x)) (by
+      rw [inter_univ]
+      exact homotopicOn_frameTransition (fun x _ => s x) q n l ((q x n).invert (s x)) rfl)
  refine ⟨m, fun z => b z trivial, eventually_nhdsSet_iff_forall.mpr ?_⟩
  rintro _ ⟨x, rfl⟩
  exact ((r _ (mem_image_of_mem _ (mem_closedUnitDisk_iff.mpr (mem_unitCircleSet.mp

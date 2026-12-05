@@ -23,6 +23,7 @@ variable {X : Type}
 
 variable {U R B A : Set X} {d : FingerRequest U R B} {f : timeParameter → X} {x y : X}
 
+/-- The path enforces the specified transport commutation for every path transport. -/
 def RealizesRequests (d : FingerRequest U R B) (g : timeParameter → X) :=
   ∀ {G : Type}[Group G] (H : (timeParameter → X) → G), IsPathTransport U H →
     CommutesAfterTransport (U ∩ d.leftRegion) (U ∩ d.rightRegion) H (g 0) (g 1) (H g) →

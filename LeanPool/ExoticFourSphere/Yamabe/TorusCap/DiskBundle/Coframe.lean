@@ -127,6 +127,7 @@ def det (r : ℝ) : ℝ := d.d0 r * d.d1 r * d.frame.det / 2
 
 end Radial
 
+/-- The meridional length for each of the two slopes. -/
 def meridianLength : Slope → ℝ
   | .old => 1
   | .new => Real.sqrt 3
@@ -139,6 +140,7 @@ def firstLongitudeLength : Slope → ℝ
 /-- Second longitude length defined by `2 / Real.sqrt 3`. -/
 def secondLongitudeLength : ℝ := 2 / Real.sqrt 3
 
+/-- The angular displacement of the old or new disk-bundle slope. -/
 def delta : Slope → ℝ
   | .old => 0
   | .new => -1/12

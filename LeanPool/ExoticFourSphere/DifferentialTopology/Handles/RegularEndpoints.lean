@@ -33,9 +33,9 @@ lemma continuousOn_image_of_comp [T2Space Y] (k : IsCompact K)
  rw [←continuousOn_iff_isClosed] at c
  refine ⟨_, ((k.inter_left w).image_of_continuousOn (c.mono inter_subset_right)).isClosed,?_⟩
  rw[←g, preimage_comp, image_preimage_inter]
- simp [inter_assoc]
+ simp
 
-lemma invFunOn_spec [Nonempty X][T2Space Y] (k : IsCompact K) (c : ContinuousOn f K)
+lemma invFunOn_spec [Nonempty X] [T2Space Y] (k : IsCompact K) (c : ContinuousOn f K)
    (i : InjOn f K) :
    ContinuousOn (invFunOn f K) (f '' K) ∧
    MapsTo (invFunOn f K) (f '' K) K ∧
@@ -101,8 +101,8 @@ lemma HasInessentialNeighborhood.of_retraction_and_trivial_holonomy
     {r : Y → X}
     (o : IsOpen V)
     (m : MapsTo f K V) (c : ContinuousOn f K)
-    (a:∀y∈f '' K,f (r y)=y ∧ ∀ᶠz in 𝓝 y,ContinuousAt r z∧r z∈K)
-    (q :∀ {G : Type}[Group G] (H : (timeParameter → Y) → G), IsPathTransport V H →
+    (a : ∀ y ∈ f '' K, f (r y) = y ∧ ∀ᶠ z in 𝓝 y, ContinuousAt r z ∧ r z ∈ K)
+    (q : ∀ {G : Type} [Group G] (H : (timeParameter → Y) → G), IsPathTransport V H →
       TrivialHolonomyOn (fun l => H (f ∘ l)) K) :
     HasInessentialNeighborhood V (f '' K) := by
  let A := interior {y|ContinuousAt r y ∧ r y ∈ K}
@@ -121,7 +121,6 @@ lemma HasInessentialNeighborhood.of_retraction_and_trivial_holonomy
        )
     (fun _ i => (interior_subset i.2.1.2 _ i.1).2)
     (fun _ _ => interpolatePoints_zero ..) (fun _ _ => interpolatePoints_one ..)
-
  refine ⟨U, (isOpen_interior.inter isOpen_interior).inter o,?_, inter_subset_right,?_⟩
  · intro y i
    have v : image _ _ ⊆ _ := image_subset_iff.mpr m
@@ -138,7 +137,6 @@ lemma HasInessentialNeighborhood.of_retraction_and_trivial_holonomy
    exact (mix_smoothAt y t).eventually.and <| (mix_smoothAt y t).continuousAt.eventually
      (o.eventually_mem
       (show interpolateTriple ((t, y), y) ∈ V by change interpolatePoints t y y ∈ V; simp[v i]))
-
  intro G _ H h p i e
  refine h.homotopicOn (f := id) (p := p) w i e (q _ h (p := r ∘ p) ?_ (congr_arg r e))
  exact i.comp (fun _ j => (interior_subset j.1.1).1.continuousWithinAt)
@@ -147,7 +145,7 @@ lemma HasInessentialNeighborhood.of_retraction_and_trivial_holonomy
 variable (C : HandleSites) {f : C.ambientSurface → Y}
 lemma HandleSites.inessentialNeighborhood_baseImage
     (c : ContinuousOn f C.surface) (m : MapsTo f C.surface V) (o : IsOpen V) (i : InjOn f C.surface)
-    (a :∀ p ∈ C.sites,∀ r, TrivialBoundaryTransport V (f ∘ C.generatingCircle p r)) :
+    (a : ∀ p ∈ C.sites, ∀ r, TrivialBoundaryTransport V (f ∘ C.generatingCircle p r)) :
     HasInessentialNeighborhood V (f '' (C.planeInclusion '' C.puncturedDisk)) := by
  rw[←image_comp]
  let g := f ∘ C.planeInclusion

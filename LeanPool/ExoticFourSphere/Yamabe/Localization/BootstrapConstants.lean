@@ -110,6 +110,7 @@ structure ChargeTerms extends IntegralTerms where
 
 namespace ChargeTerms
 
+/-- Add the integral terms and the curvature contributions componentwise. -/
 instance : Add ChargeTerms where
   add a b := ⟨a.toIntegralTerms + b.toIntegralTerms, a.asd + b.asd, a.cw + b.cw⟩
 

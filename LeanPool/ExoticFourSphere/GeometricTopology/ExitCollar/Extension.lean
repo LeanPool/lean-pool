@@ -22,6 +22,7 @@ open TorusSubdivision TorusEmbedding TorusCompression
   _root_.ExoticFourSphere.GeometricTopology.Shrinking
 variable {ι : Type} [Finite ι] {p : TorusParametrization}
 
+/-- The outer and child attaching maps of the cut. -/
 abbrev cutAttachingMaps (a : Cut p ι) : AttachingMaps ι ComplexPlanePair where
   boundarySet := a.boundary
   outerMap x y := radialPoint p x y 1
@@ -30,6 +31,7 @@ abbrev cutAttachingMaps (a : Cut p ι) : AttachingMaps ι ComplexPlanePair where
 /-- Abbreviation for `Icc ((1 : ℝ)/2) 1`. -/
 abbrev upperHalfInterval := Icc ((1 : ℝ)/2) 1
 
+/-- A collar for the cut with the prescribed attachment and ledge properties. -/
 structure ExitCollar (a : Cut p ι) where
   /-- Collar base of `ExitCollar`, of type `Set ComplexPlanePair`. -/
   collarBase : Set ComplexPlanePair
@@ -144,12 +146,13 @@ lemma annularMap_pack : annularChart '' coordinateDomain = TorusReplacement.annu
  let w := norm_pos_iff.mp (noon_us v).1
  let x := boundaryEquivSphere.symm (RadialCoordinates.direction w)
  have pa : m =‖m‖ • circlePoint x := RadialCoordinates.show_dir w
- let t := 2*(1-‖m‖)
+ let t := 2 * (1 - ‖m‖)
+ have radiusEq : annularRadius t = ‖m‖ := by
+   dsimp [annularRadius, t]
+   ring
  exact ⟨(x, y, t), ⟨mem_univ _, mem_univ _,
-    ⟨by dsimp[t]; linarith[v.2], by dsimp[t]; linarith[v.1]⟩⟩,
-   Prod.ext
-    (Eq.trans (congrArg (· • circlePoint x) (show annularRadius t = ‖m‖ by dsimp [annularRadius,
-      t]; ring)) pa.symm) rfl⟩
+    ⟨by dsimp [t]; linarith [v.2], by dsimp [t]; linarith [v.1]⟩⟩,
+   Prod.ext ((congrArg (· • circlePoint x) radiusEq).trans pa.symm) rfl⟩
 
 @[fun_prop] lemma continuous_annularChart : Continuous annularChart
   := by unfold annularChart annularMap annularRadius; fun_prop
@@ -159,7 +162,8 @@ lemma annularMap_pack : annularChart '' coordinateDomain = TorusReplacement.annu
 abbrev collarPoint (i : ι) (x y : SquareBoundary) (b r : ℝ) : ComplexPlanePair×ℝ :=
      (radialPoint (a.childEmbeddings i) x y (left r b), right r b)
 -- issue a explicit
-abbrev ambientChart (a : Cut p ι) (i : ι) (z : CollarCoordinates×ℝ) : ComplexPlanePair×ℝ :=
+/-- The ambient collar parametrization for the selected child index. -/
+abbrev ambientChart (a : Cut p ι) (i : ι) (z : CollarCoordinates × ℝ) : ComplexPlanePair×ℝ :=
    collarPoint (a := a) i z.1.1 z.1.2.1 z.1.2.2 z.2
 
 omit [Finite ι] in
@@ -184,7 +188,7 @@ lemma mapsTo_collar : MapsTo (ambientChart a i) (coordinateDomain ×ˢ upperHalf
    ⟨k.ledge _ (collarPoint_mem _ _ _ u.1.2.2 u.2), mem_heightInterval' u.2 u.1.2.2⟩
 
 omit [Finite ι] in
-lemma ambientChart_inj {B : Set ℝ} (d : B ⊆ Ico (1/2) 1) :
+lemma ambientChart_inj {B : Set ℝ} (d : B ⊆ Ico (1 / 2) 1) :
   InjOn (ambientChart a i) (coordinateDomain ×ˢ B) := by
  rintro ⟨⟨x, y, b⟩, r⟩ ⟨⟨-, -, l⟩, m⟩ ⟨⟨z, w, t⟩, s⟩ ⟨⟨-, -, u⟩, n⟩ eq
  obtain ⟨j, g⟩ := Prod.ext_iff.mp eq
@@ -199,8 +203,8 @@ lemma ambientChart_inj {B : Set ℝ} (d : B ⊆ Ico (1/2) 1) :
 variable (C : TorusReplacement ι)
 
 section stitching
-variable {B : Set ℝ} (d : B ⊆ Ico (1/2) 1) (u : IsCompact B)
-lemma subset_heightInterval (d : B ⊆ Ico (1/2) 1) : B ⊆ upperHalfInterval :=
+variable {B : Set ℝ} (d : B ⊆ Ico (1 / 2) 1) (u : IsCompact B)
+lemma subset_heightInterval (d : B ⊆ Ico (1 / 2) 1) : B ⊆ upperHalfInterval :=
     d.trans Ico_subset_Icc_self
 
 /-- Abbreviation for `coordinateDomain ×ˢ B`. -/
@@ -219,6 +223,7 @@ abbrev source (i : ι) : CollarCoordinates×ℝ → OpenSolidTorus×ℝ := Prod.
 lemma annularChart_solid : MapsTo annularChart coordinateDomain solid :=
  mapsTo_iff_image_subset.mpr (by rw [annularMap_pack]; exact TorusReplacement.collar_sub)
 
+/-- The compact correspondence between a child annular collar and its parametrized image. -/
 def localGraph : CompactGraph ((C.e i '' TorusReplacement.annularCollar) ×ˢ B)
     (ambientChart a i '' (coordinateDomain ×ˢ B)) := CompactGraph.ofImages
  (wide_compact.prod u)
@@ -234,7 +239,7 @@ def localGraph : CompactGraph ((C.e i '' TorusReplacement.annularCollar) ×ˢ B)
 
 variable (a)
 omit [Finite ι] in
-lemma mem_child_attachment (z : CollarCoordinates×ℝ)
+lemma mem_child_attachment (z : CollarCoordinates × ℝ)
     (h : z ∈ coordinateDomain ×ˢ upperHalfInterval) : (ambientChart a i z).1 ∈ attachingImage
     (a.childEmbeddings i) :=
  collarPoint_mem _ _ _ h.1.2.2 h.2
@@ -244,7 +249,6 @@ lemma tabs_ok (j : ι) :
     CompactGraph.Agrees (localGraph (a := a) i C d u) (localGraph (a := a) j C d u) := by
  by_cases n : i = j
  · subst j; intro; intros; exact (localGraph i C d u).injective_iff (by assumption) (by assumption)
-
  rintro _ _ _ _ ⟨m, b, rfl, rfl⟩ ⟨v, e, rfl, rfl⟩
  constructor
  · intro t; exact (n (C.jointly_injective i (annularChart_solid b.1) (annularChart_solid e.1)
@@ -257,6 +261,7 @@ lemma tabs_ok (j : ι) :
 /-- Abbreviation for `⋃i, ambientChart a i '' (coordinateDomain ×ˢ B)`. -/
 abbrev collarImages (a : Cut p ι) (B : Set ℝ) :=⋃i, ambientChart a i '' (coordinateDomain ×ˢ B)
 
+/-- The union of the disjoint child collar correspondences. -/
 def collarGraphs : CompactGraph ((⋃i, C.e i '' TorusReplacement.annularCollar) ×ˢ B)
     (collarImages a B) :=
  (CompactGraph.glueFamily finite_univ (fun i => localGraph (a := a) i C d u) (fun i _ j _ =>
@@ -264,18 +269,19 @@ def collarGraphs : CompactGraph ((⋃i, C.e i '' TorusReplacement.annularCollar)
    (by simp [iUnion_prod_const]) (by simp [collarImages])
 
 variable {a C}
+/-- Extend the boundary identification by the identity in the interval factor. -/
 abbrev initialIdentification (P : CompactGraph C.drilledTorus a.boundary) :=
       P.prod (CompactGraph.refl u)
 
 variable (P : CompactGraph C.drilledTorus a.boundary)
-  (q :∀ (i : ι) (x y : SquareBoundary), P.rel (C.e i (circlePoint x,
+  (q : ∀ (i : ι) (x y : SquareBoundary), P.rel (C.e i (circlePoint x,
     y)) (radialPoint (a.childEmbeddings i) x y 1))
 
 @[simp] lemma annularMap_zero (x y) : annularMap x y 0 = (circlePoint x, y)
   := by simp [annularMap, annularRadius]
-lemma annularMap_one (x y) : annularMap x y 1 = ((1/2 : ℝ) • circlePoint x, y) :=
-  Prod.ext (congrArg (· • circlePoint x) (show annularRadius 1 = 1/2 by dsimp[annularRadius];
-    norm_num)) rfl
+lemma annularMap_one (x y) : annularMap x y 1 = ((1 / 2 : ℝ) • circlePoint x, y) := by
+  have radiusEq : annularRadius 1 = 1 / 2 := by norm_num [annularRadius]
+  exact Prod.ext (congrArg (· • circlePoint x) radiusEq) rfl
 omit [Finite ι] in
 @[simp] lemma fold_zero (x y r) :
     collarPoint (a := a) i x y 0 r = (radialPoint (a.childEmbeddings i) x y 1, r)
@@ -294,7 +300,6 @@ lemma compatible_identifications :
    r) (collarPoint (a := a) j x y b r) := by
    rw[h, annularMap_zero, fold_zero]
    exact ⟨q .., CompactGraph.refl_iff.mpr ⟨t, rfl⟩⟩
-
  by_cases h : b = 0
  · exact (initialIdentification u P).injective_iff e (g h)
  constructor
@@ -304,7 +309,6 @@ lemma compatible_identifications :
    apply False.elim ∘ h
    have t := (annularMap_len x y v).symm.trans ((TorusSubdivision.mem_boundaryTorus _).mp m)
    unfold annularRadius at t; linarith
-
  rintro rfl
  have w : left r b < 1 := sub_lt_self _ (mul_pos (lt_of_le_of_ne v.1 (Ne.symm h)) (by linarith[(d
    t).2]))
@@ -323,7 +327,8 @@ lemma collaredBoundary_subset : collaredBoundary a B ⊆ k.collarBase ×ˢ upper
  rintro i _ ⟨_, b, rfl⟩
  exact k.mapsTo_collar _ ⟨b.1, subset_heightInterval d b.2⟩
 
-def extendedGraph (q :∀ (i : ι) (x y : SquareBoundary), P.rel (C.e i (circlePoint x,
+/-- Glue the initial identification to the child collar correspondences. -/
+def extendedGraph (q : ∀ (i : ι) (x y : SquareBoundary), P.rel (C.e i (circlePoint x,
   y)) (radialPoint (a.childEmbeddings i) x y 1)) :
     CompactGraph (C.restrictedTori.drilledTorus ×ˢ B) (collaredBoundary a B) :=
   ((initialIdentification u P).glueUnion _ (compatible_identifications k d u P q)).cast (by
@@ -357,21 +362,19 @@ lemma exists_radialPoint' (i : ι) {x : ComplexPlanePair}
  rcases w with m|m
  · exact (lt_irrefl _ (d m.2).2).elim
  obtain ⟨j, ⟨⟨x, y, b⟩, s⟩, ⟨f, g⟩, r⟩ := mem_iUnion.mp m
-
  obtain rfl : i = j := Classical.byContradiction fun n => disjoint_left.mp (a.disjoint_roots n) h
      (congrArg Prod.fst r ▸ mem_child_attachment a j _ ⟨f, subset_heightInterval d g⟩)
  obtain rfl : b = 1 := by
    have l : right s b = 1 := congrArg Prod.snd r
    unfold right at l
    nlinarith [(d g).2, f.2.2.2]
-
  exact ⟨s, g, x, y, congrArg Prod.fst (r.symm.trans (fold_one _ _ _ _))⟩
 
 end stitching
 
 section Score
 variable {C} {T : HeightInterval} (d : RadiusProfile T)
-variable (q : ExactReplacement (cutAttachingMaps a) C) (v : 1/2 ≤ d.r T.a)
+variable (q : ExactReplacement (cutAttachingMaps a) C) (v : 1 / 2 ≤ d.r T.a)
 include q k v in
 lemma exists_realization :∃ x :
     Cut.Realization C.restrictedTori d a, x.patch = k.collarMap '' collaredBoundary a
@@ -384,7 +387,6 @@ lemma exists_realization :∃ x :
    rintro _ ⟨s, r, rfl⟩
    exact ⟨v.trans (d.strictMonoOn.monotoneOn T.low r r.1), (d.strictMonoOn.monotoneOn r T.high
      r.2).trans_lt d.bound⟩
-
  let climb : CompactGraph (C.restrictedTori.drilledTorus ×ˢ T.closedInterval)
    (C.restrictedTori.drilledTorus ×ˢ B) :=
      (CompactGraph.refl C.restrictedTori.floor_compact).prod
@@ -393,7 +395,6 @@ lemma exists_realization :∃ x :
  let down : CompactGraph (collaredBoundary a B) (k.collarMap '' collaredBoundary a B) :=
     CompactGraph.ofInjection s.ran_compact k.collarMap (k.continuousOn.mono
       (k.collaredBoundary_subset t)) rfl (k.injOn.mono (k.collaredBoundary_subset t))
-
  refine ⟨⟨_, mapsTo_iff_image_subset.mp (k.mapsInto.mono_left (k.collaredBoundary_subset t)),
        climb.trans (s.trans down),?_,?_,?_,?_⟩, rfl⟩
  · intro x y r b
@@ -417,7 +418,6 @@ lemma exists_realization :∃ x :
      CompactGraph.ofInjection_iff.mpr ⟨b, rfl⟩⟩, _,
          g, CompactGraph.ofInjection_iff.mpr ⟨s.mem_target g, k.identity_at_one _
            ((k.collaredBoundary_subset t (s.mem_target g)).1)⟩⟩
-
  · intro y h
    obtain ⟨_, ⟨r, m, rfl⟩, z, b, e'⟩ := k.exists_radialPoint t h.1 h.2
    exact ⟨_, _, _, m, e'⟩
@@ -427,10 +427,10 @@ lemma exists_realization :∃ x :
 end Score
 
 -- tending uniformly at r=1
-lemma eventually_mapsTo {X : Type}[TopologicalSpace X]
-  {W : Set X} {g : X×ℝ → ComplexPlanePair} {V : Set ComplexPlanePair}
+lemma eventually_mapsTo {X : Type} [TopologicalSpace X]
+  {W : Set X} {g : X × ℝ → ComplexPlanePair} {V : Set ComplexPlanePair}
   (u : IsCompact W) (h : ContinuousOn g (W ×ˢ upperHalfInterval)) (o : IsOpen V)
-  (d :∀ x ∈ W, g (x, 1) ∈ V) :
+  (d : ∀ x ∈ W, g (x, 1) ∈ V) :
   ∀ᶠ t in 𝓝[<] 1, MapsTo g (W×ˢIco t 1) V:=by
  obtain ⟨n, m, l⟩ := _root_.continuousOn_iff'.mp h _ o
  have b : W ×ˢ ({1} : Set ℝ) ⊆ n := by
@@ -460,13 +460,11 @@ theorem realizable (q : ExactReplacement (cutAttachingMaps a) C) : a.Realizable 
     rw[comp_apply]
     simpa only [ambientChart, collarPoint, right, left, sub_self, mul_zero, sub_zero,
       k.identity_at_one _ (k.ledge i (radialPoint_mem_attachment _ x y noon_one))] using w
-
  filter_upwards [J, eventually_all.mpr G, Ico_mem_nhdsLT (by norm_num : (1 : ℝ)/2 < 1)]
      with ε r w t
  intro T h l
  obtain ⟨x, e⟩ := k.exists_realization h q (t.1.trans l.le)
  refine ⟨x, e ▸ ?_⟩
-
  have Z : h.r '' T.closedInterval ⊆ Ico ε 1 := by
    rintro _ ⟨s, f, rfl⟩
    exact ⟨l.le.trans (h.strictMonoOn.monotoneOn T.low f f.1), (h.strictMonoOn.monotoneOn f
@@ -493,8 +491,8 @@ omit [Finite ι] in
 theorem TiltData.transfer {X : Type} [TopologicalSpace X] [T2Space X]
     {L : AttachingMaps ι X} {A : AttachingMaps ι ComplexPlanePair} (b
       : CompactGraph L.boundarySet A.boundarySet)
-    (f :∀ x y, b.rel (L.outerMap x y) (A.outerMap x y))
-    (g :∀ i x y, b.rel (L.innerMaps i x y) (A.innerMaps i x y))
+    (f : ∀ x y, b.rel (L.outerMap x y) (A.outerMap x y))
+    (g : ∀ i x y, b.rel (L.innerMaps i x y) (A.innerMaps i x y))
     {u : Prop} (j : TiltData L u) : TiltData A u := by
  have t {C : TorusReplacement ι} (q : ExactReplacement L C) : ExactReplacement A C := by
    obtain ⟨p, w, e⟩ := q.exists_marked_correspondence

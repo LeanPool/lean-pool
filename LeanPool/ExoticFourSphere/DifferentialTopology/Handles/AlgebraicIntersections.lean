@@ -22,7 +22,7 @@ namespace DifferentialTopology.Handles
 variable {M : Type}
  [TopologicalSpace M] [SmoothRetract M] [CompactSpace M]
 
-variable {I : Type}[Finite I] {l p : FramedTwoSpheres I M} {i j : I} {d : M → twoSphere}
+variable {I : Type} [Finite I] {l p : FramedTwoSpheres I M} {i j : I} {d : M → twoSphere}
 
 omit [CompactSpace M] in
 lemma DualExteriors.exists_parallel_map (w : DualExteriors l p) (j : I) :
@@ -48,7 +48,6 @@ lemma DualExteriors.exists_parallel_map (w : DualExteriors l p) (j : I) :
    fun _ _ => (w.rightAdmissible.mem_openExterior_iff (z := (_, b)) (mem_closedBall_zero_iff.mp
      h₂)).mpr u,
    by beta_reduce; rw[a]; exact h₁⟩
-
  let f : ℝ×twoSphere → attachingChartDomain 3 2 := fun z => (e z.2, z.1 • b)
  refine ⟨p j ∘ f, (w.rightAdmissible.closedAttachingDomain_diffeoOn j).cont.comp ?_ ?_,
    mapsTo_univ _ _, by intro; simp [f, coreSphere], by intro; simp [f], by simp⟩
@@ -113,7 +112,6 @@ lemma ParallelSphere.exists_meridian_test {q : twoSphere → M} (s : ParallelSph
  refine ⟨K.image stereographicCoords, fun z =>?_, fun z t =>?_,?_⟩
  · exact ((and_iff_left (s.inExterior _)).trans
       (((m.polePreimage _).symm.trans (h.northPreimage _)))).trans (n _).symm
-
  · have u : sphereParam z ∈ K := (n _).mp t
    exact ((inverseGerms_sphereParam z).localDiffeoAt.join (h.localDiffeoAt _ u)).join
       (localDiffeoAt_stereographicCoords (ne_of_eq_of_ne ((h.northPreimage _).mpr u)

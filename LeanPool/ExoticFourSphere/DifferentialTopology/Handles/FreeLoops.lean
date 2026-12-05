@@ -123,6 +123,7 @@ lemma SphereExtensionProperty.trivialForAllTransports (v : SphereExtensionProper
 def TrivialHolonomyOn (H : (timeParameter → X) → Y) [One Y] (K : Set X) :=
     ∀ {p}, ContinuousInto p K → p 0 = p 1 → H p = 1
 
+/-- Every path transport in the larger set has trivial holonomy on loops in the smaller set. -/
 def InessentialIn (V K : Set X) :=
     ∀ {G : Type} [Group G], ∀ H : (timeParameter → X) → G, IsPathTransport V H →
       TrivialHolonomyOn H K

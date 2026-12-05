@@ -100,6 +100,7 @@ lemma mem_axes_iff {x : twoTorus} : x ∈ axes ↔ ∃ r : TorusFactor, x ∈ ra
 namespace HandleSites
 variable (C : HandleSites) {x : ambientSurface C} {p : ScaledDisk} {z : ℂ} {t : twoTorus}
 
+/-- The torus generator in the indicated coordinate factor of the specified site. -/
 def generatingCircle (p : ScaledDisk) (r : TorusFactor) : unitCircle → C.ambientSurface :=
     C.torusInclusion p ∘ r.coordinateCircle
 /-- Axis circles defined by `⋃p ∈ C.sites, C.torusInclusion p '' axes`. -/

@@ -31,6 +31,7 @@ def slit (s : Sector) : Bool :=
 def ordinary (s : Sector) : Bool :=
   decide (s.edge.cuff ≠ 2 ∨ s.cuff ≠ 2)
 
+/-- The two ordered seam weights used to compute path transport. -/
 structure Weights (G : Type) [Group G] where
   /-- First of `Weights`, of type `Seam → G`. -/
   first : Seam → G

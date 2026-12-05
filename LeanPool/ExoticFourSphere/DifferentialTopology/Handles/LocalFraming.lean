@@ -22,8 +22,9 @@ namespace DifferentialTopology.Handles
 def quarterTurnArc := circleParam '' Ioo (1/8 : ℝ) (3/8)
 lemma isOpen_quarterTurnArc : IsOpen quarterTurnArc := by
  unfold quarterTurnArc
- exact isOpen_iff_mem_nhds.mpr (by rintro _ ⟨x, m, rfl⟩; exact (localDiffeoAt_circleParam
-   x).image_mem_nhds (isOpen_Ioo.mem_nhds m))
+ apply isOpen_iff_mem_nhds.mpr
+ rintro _ ⟨x, m, rfl⟩
+ exact (localDiffeoAt_circleParam x).image_mem_nhds (isOpen_Ioo.mem_nhds m)
 lemma quarterTurnArc_nonempty : quarterTurnArc.Nonempty :=
     (nonempty_Ioo.mpr (by norm_num : (1 : ℝ)/8 < 3/8)).image _
 lemma one_not_mem_quarterTurnArc : 1 ∉ quarterTurnArc := by
@@ -39,7 +40,7 @@ def project : twoTorus → unitCircle := Prod.fst ∘ r.permute
 lemma project_alt {s : TorusFactor} (d : r ≠ s) (x) : r.project
     (s.coordinateCircle x) = 1 := by cases r<;>cases s<;>simp_all[project]
 
-lemma disk_projection_avoids_arc {x : ℂ} (h :‖x‖ ≤ 2) : r.project
+lemma disk_projection_avoids_arc {x : ℂ} (h : ‖x‖ ≤ 2) : r.project
     (diskInTorus x) ∉ quarterTurnArc := by
  rintro ⟨x', i, h'⟩
  have aux {z} (u : z ∈ Icc ((7 : ℝ)/16) (9/16)) (v : circleParam x'= circleParam z) : False := by
@@ -53,8 +54,8 @@ lemma disk_projection_avoids_arc {x : ℂ} (h :‖x‖ ≤ 2) : r.project
 @[fun_prop] lemma smoothAt_project (x) : SmoothAt r.project x := by unfold project; fun_prop
 end TorusFactor
 
-variable {X Y Z : Type}[TopologicalSpace X][SmoothRetract X][TopologicalSpace Y][SmoothRetract Y]
- [TopologicalSpace Z][SmoothRetract Z]
+variable {X Y Z : Type} [TopologicalSpace X] [SmoothRetract X]
+    [TopologicalSpace Y] [SmoothRetract Y] [TopologicalSpace Z] [SmoothRetract Z]
 lemma _root_.ExoticFourSphere.DifferentialTopology.SmoothAt.smoothAt_of_comp_localDiffeoAt {f
   : X → Y}
     {g : Y → Z} {x}
@@ -69,7 +70,8 @@ variable (C : HandleSites) {p : ScaledDisk}
 
 open Classical in
 lemma extend_circle_map_from_generator (i : p ∈ C.sites) (r : TorusFactor)
-  {f:unitCircle→unitCircle}(a:∀u,SmoothAt f u)(s:f=ᶠ[𝓝ˢ quarterTurnArcᶜ] (fun _=>1)):
+  {f : unitCircle → unitCircle} (a : ∀ u, SmoothAt f u)
+  (s : f =ᶠ[𝓝ˢ quarterTurnArcᶜ] (fun _ => 1)) :
  ∃ h : C.ambientSurface → unitCircle, (∀ v, SmoothAt h v)
       ∧ h ∘ C.generatingCircle p r = f
      ∧ (∀v,v∈C.sphereChartSource→ h =ᶠ[𝓝 (C.sphereInclusion v)] (fun _=>1))
@@ -79,7 +81,6 @@ lemma extend_circle_map_from_generator (i : p ∈ C.sites) (r : TorusFactor)
  have whisk {t} (u : t ∈ torusChartSource) : h (C.torusInclusion p t) = f (r.project t) := by
     simp only [h, Set.piecewise_eq_of_mem _ _ _
        (mem_image_of_mem _ u), comp_apply, (C.diffeoOn_torusInclusion i).injOn.leftInvOn_invFunOn u]
-
  have start (v : modelSphere) (d : v ∈ C.sphereChartSource) : h (C.sphereInclusion v) = 1 := by
     by_cases e : C.sphereInclusion v ∈ C.torusInclusion p '' torusChartSource
     · obtain ⟨t, b, l⟩ := e
@@ -100,7 +101,6 @@ lemma extend_circle_map_from_generator (i : p ∈ C.sites) (r : TorusFactor)
       (mem_image_of_mem _ u))
       (by rintro _ ⟨_, m, rfl⟩; exact beside j n m)
  refine ⟨h,?_,?_, F,?_⟩
-
  · intro x
    rcases C.charts_cover x with ⟨_, d, rfl⟩|⟨q, j, u, b, rfl⟩
    · exact (SmoothAt.const _ (1 : unitCircle)).congrOfEqOnNhd (F _ d)
@@ -148,6 +148,7 @@ lemma localDiffeoAt_annulusChart (v : unitCircle) : LocalDiffeoAt r.annulusChart
    _).localDiffeoAt
 end TorusFactor
 
+/-- The annulus about a generator in its handle outlet. -/
 def HandleSites.handleAnnulus (C : HandleSites) (i : C.Outlet) : ℂ → C.ambientSurface :=
     C.torusInclusion i.1 ∘ i.2.annulusChart
 
@@ -160,7 +161,7 @@ lemma HandleSites.localDiffeoAt_handleAnnulus (C : HandleSites) (i : C.Outlet)
 
 lemma differential_twisted_outlet {f : X × ℂ → complexTwoSpace} {w : ℂ → X}
     {a : complexTwoSpace → X × ℂ}
-    {M:X→ ℂ→L[ℝ] ℂ}{x:unitCircle}
+    {M : X → ℂ →L[ℝ] ℂ} {x : unitCircle}
     (v : LocalDiffeoAt w x.val)
     (k : SmoothAt f (w x.val, 0))
     (m : SmoothAt a (circleInPlane x))
@@ -174,22 +175,25 @@ lemma differential_twisted_outlet {f : X × ℂ → complexTwoSpace} {w : ℂ �
  let g := Prod.map w (id : ℂ → ℂ)
  have u : LocalDiffeoAt g (circleInPlane x) := v.prodMap (LocalDiffeoAt.id _)
  let S := fun z : complexTwoSpace => (z.1, M (w z.1) z.2)
- have s : SmoothAt S (circleInPlane x) := by unfold S; unfold circleInPlane; have :=
-   v.smoothAt; fun_prop
+ have s : SmoothAt S (circleInPlane x) := by
+   unfold S circleInPlane
+   have := v.smoothAt
+   fun_prop
  have t : SmoothAt (changeNormalFrame f M) (g (circleInPlane x)) := by
    change SmoothAt (changeNormalFrame f M) (w x.val, 0)
    have y : SmoothAt f (w x.val, M (w x.val) 0) := by simpa
    unfold changeNormalFrame; fun_prop
  have z : S (circleInPlane x) = circleInPlane x := Prod.ext rfl (map_zero _)
-
  have y:differential S (circleInPlane x)=(1:ℂ→L[ℝ] ℂ).prodMap (M (w x.val)):=by
     apply ContinuousLinearMap.ext
     intro o
     have n := v.smoothAt
     unfold S circleInPlane
     simp [differentialProc, tangentProjection_eq_id]; rfl
- have l := differential_comp s (show SmoothAt (f ∘ g) (S (circleInPlane x)) by rw[z]; exact
-   u.smoothAt.thenComp k)
+ have composedSmooth : SmoothAt (f ∘ g) (S (circleInPlane x)) := by
+   rw [z]
+   exact u.smoothAt.thenComp k
+ have l := differential_comp s composedSmooth
  rw[z, y, show (f ∘ g) ∘ S = changeNormalFrame f M ∘ g from rfl,
    differential_comp u.smoothAt t] at l
  change a (circleInPlane x) = g (circleInPlane x) at e
@@ -221,10 +225,8 @@ lemma HandleSites.adjust_framing_at_generator (C : HandleSites)
  have u (x) : LocalDiffeoAt a (circleInPlane x) := (C.outletChart_diffeoOn _ i.1.prop
      (show ∀ v : unitCircle, SmoothAt (1 : unitCircle → unitCircle) v from fun _ =>.const
        ..)).localDiffeoAt _ (circleInPlane_attachingCircle x)
-
  have n (x) : LocalDiffeoAt j (g (circleInPlane x)) := k.localDiffeoAt _ ((d x) ▸
     C.outletChart_maps i.2 i.1.prop (a := 1) (circleInPlane_attachingCircle x))
-
  let B (x) := differential (j ∘ g) (circleInPlane x)
  let D(x):=inverseDifferential g (circleInPlane x) ∘L differential a (circleInPlane x)
  obtain ⟨f, o, w, m⟩ := nullhomotopic_conjugated_rotation (B := B) (C :=
@@ -243,7 +245,6 @@ lemma HandleSites.adjust_framing_at_generator (C : HandleSites)
     fun k r => e (Prod.ext (Subtype.ext <| not_not.mp k).symm r.symm))⟩
  unfold HasNullFrameLoop
  convert m using 1
-
  funext x
  rw [comp_apply, differential_twisted_outlet (M := planeRotation ∘ h)
    (C.localDiffeoAt_handleAnnulus i x) (n x).smoothAt (u x).smoothAt (d x)

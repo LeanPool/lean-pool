@@ -108,8 +108,10 @@ lemma AlgebraicallyDual.pair_opposite_signs (a : AlgebraicallyDual l p D) (i j :
 
 /-- Abbreviation for `I ⊕ (N × Bool)`. -/
 abbrev intersectionIndex (I N : Type) := I ⊕ (N × Bool)
+/-- Read the sphere index of a distinguished point or a signed intersection pair. -/
 def sphereIndex {I N : Type} (f : N → I) : intersectionIndex I N → I :=
    Sum.elim id (fun z => f z.1)
+/-- Read the intersection sign, with the distinguished points positive. -/
 def intersectionSign {I N : Type} : intersectionIndex I N → ℤˣ
  | .inl _ => 1
  | .inr (_, false) => -1
@@ -141,6 +143,7 @@ abbrev intersectionPairs := (i : I) × (j : I) × U i j
 /-- Abbreviation for `(i : I) × (j : I) × signedPairIndex i j U`. -/
 abbrev allIntersections := (i : I) × (j : I) × signedPairIndex i j U
 
+/-- Convert a global intersection index into its labeled pair of attaching spheres and sign. -/
 def pairOfIndex : intersectionIndex I (intersectionPairs U) → allIntersections U
  | .inl i => ⟨i, i,.inl ⟨(), rfl⟩⟩
  | .inr (⟨i, j, x⟩, b) => ⟨i, j,.inr (x, b)⟩

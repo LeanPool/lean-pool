@@ -101,7 +101,9 @@ public structure CohomologyModel (X : RationalComplex.{u}) where
 /-- Total cohomology. -/
 @[implicit_reducible] def H := X.representation.T
 
+/-- The additive group structure transported from the chosen cohomology representation. -/
 instance : AddCommGroup X.H := X.representation.add
+/-- The rational module structure transported from the chosen cohomology representation. -/
 instance : Module ℚ X.H := X.representation.mod
 
 /-- The cohomology class used in `RationalComplex`, with type `X →ₗ[ℚ] X.H`. -/

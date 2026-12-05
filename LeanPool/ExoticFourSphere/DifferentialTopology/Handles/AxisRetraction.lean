@@ -21,6 +21,7 @@ namespace DifferentialTopology.Handles
 /-- Radial deformation toward the edges of the square. -/
 def retractRadially (t : ℝ) (z : coordinatePlane) : coordinatePlane := ((1 - t)+t*(1/2/‖z‖)) • z
 
+/-- Perform the radial deformation in the punctured square coordinates. -/
 def retractSquare (t : ℝ) (x : ℂ) : ℂ :=
     retractToPuncturedSquare (retractRadially t (centeredCoords x))
 variable {x y : ℂ} {w : twoTorus} {s : coordinatePlane} {t : ℝ}
@@ -35,7 +36,7 @@ lemma retractRadially_ne_zero (h : s ≠ 0) (j : t ∈ timeInterval) : retractRa
 lemma norm_retractRadially_one (h : s ≠ 0) :‖retractRadially 1 s‖= 1/2 := by
  rw[retractRadially, sub_self, zero_add, one_mul, norm_smul, Real.norm_of_nonneg (by positivity),
    div_mul_cancel₀ _ (norm_ne_zero_iff.mpr h)]
-lemma retractRadially_on_boundary (h :‖s‖= 1/2) (t : ℝ) :
+lemma retractRadially_on_boundary (h : ‖s‖ = 1 / 2) (t : ℝ) :
     retractRadially t s = s := by simp [retractRadially, h]
 lemma retractSquare_mem_puncturedSquare (h : x ∈ puncturedSquare) (j : t ∈ timeInterval) :
     retractSquare t x ∈ puncturedSquare :=
@@ -44,7 +45,6 @@ lemma retractSquare_mem_puncturedSquare (h : x ∈ puncturedSquare) (j : t ∈ t
 
 lemma retractSquare_criticalPoint (h : x ∈ puncturedSquare) (j : x ∉ openUnitSquare) (t : ℝ) :
     retractSquare t x = x := by
-
  unfold retractSquare
  rw [←fromCenteredCoords_centeredCoords x, centeredCoords_fromCenteredCoords,
    retractRadially_on_boundary ((mem_square_iff_norm_le.mp ((fromCenteredCoords_centeredCoords
@@ -80,6 +80,7 @@ lemma retractSquare_cont : ContinuousOn (uncurry retractSquare)
       (puncturedSquare_center i.2)) i.1⟩)
  exact w
 
+/-- Transfer the punctured-square deformation to the torus. -/
 def retractTorus (t : ℝ) (u : twoTorus) : twoTorus :=
     torusParam (retractSquare t (invFunOn torusParam puncturedSquare u))
 lemma retractTorus_eq (h : x ∈ puncturedSquare) (t) : retractTorus t (torusParam x) = torusParam
@@ -117,7 +118,6 @@ lemma retractTorus_pack :
      punctureDisk.openDisk_open)) (by unfold m; fun_prop)
      ((continuous_torusParam.comp_continuousOn retractSquare_cont).congr (fun _ h =>
        retractTorus_eq h.2 _))
-
  · rintro ⟨_, _⟩ ⟨t, x, h, rfl⟩
    rw [uncurry_apply_pair, retractTorus_eq h]
    exact mem_image_of_mem _ (retractSquare_mem_puncturedSquare h t)
@@ -125,7 +125,6 @@ lemma retractTorus_pack :
    dsimp only
    rw [uncurry_apply_pair, retractTorus_eq h, retractSquare, retractRadially]
    simp only [zero_mul, add_zero, sub_zero, one_smul, retractToPuncturedSquare_eq h, id_eq]
-
  rintro _ ⟨x, h, rfl⟩
  rw[retractTorus_eq h]
  by_contra a
@@ -135,23 +134,30 @@ lemma retractTorus_pack :
    w.symm] at y
  exact retractSquare_one_not_mem_interior h y
 
-variable {X : Type} [TopologicalSpace X][SmoothRetract X] {V : Set X}
+variable {X : Type} [TopologicalSpace X] [SmoothRetract X] {V : Set X}
 
 lemma puncturedTorus_inessentialNeighborhood {f : twoTorus → X}
     (o : IsOpen V) (c : ContinuousOn f puncturedTorus) (m : MapsTo f puncturedTorus V)
     (i : InjOn f puncturedTorus)
-    (t :∀ r : TorusFactor, TrivialBoundaryTransport V (f ∘ r.coordinateCircle))
+    (t : ∀ r : TorusFactor, TrivialBoundaryTransport V (f ∘ r.coordinateCircle))
       : HasInessentialNeighborhood V (f '' puncturedTorus) := by
+  have imageSubset : (f ∘ retractTorus 1) '' puncturedTorus ⊆ f '' axes := by
+    rw [image_comp]
+    exact image_mono retractTorus_pack.2.image_subset
   refine HasInessentialNeighborhood.of_homotopic_image isCompact_puncturedTorus o i
-    (retractTorus_pack.1.join c m)
-     (HasInessentialNeighborhood.mono (L := f '' axes) ?_ (by rw[image_comp]; exact image_mono
-       (image_subset_iff.mpr retractTorus_pack.2))
-        Subset.rfl)
-  rw [show axes = range TorusFactor.first.coordinateCircle ∪ range
-    TorusFactor.second.coordinateCircle by
-        ext; rw[mem_axes_iff, mem_union]; constructor
-        · rintro ⟨_|_, k⟩; exact .inl k; exact .inr k
-        rintro (k|k); exact ⟨.first, k⟩; exact ⟨.second, k⟩, image_union]
+    (retractTorus_pack.1.join c m) (HasInessentialNeighborhood.mono ?_ imageSubset Subset.rfl)
+  have axisUnion : axes =
+      range TorusFactor.first.coordinateCircle ∪ range TorusFactor.second.coordinateCircle := by
+    ext
+    rw [mem_axes_iff, mem_union]
+    constructor
+    · rintro ⟨_|_, k⟩
+      · exact .inl k
+      · exact .inr k
+    · rintro (k | k)
+      · exact ⟨.first, k⟩
+      · exact ⟨.second, k⟩
+  rw [axisUnion, image_union]
   rw [←range_comp,←range_comp]
   apply HasInessentialNeighborhood.union (isCompact_range (t _).continuous) (isCompact_range (t
     _).continuous)
@@ -177,14 +183,15 @@ variable (C : HandleSites) {f : C.ambientSurface → X}
 lemma inessentialNeighborhood
     (c : ContinuousOn f C.surface) (i : InjOn f C.surface)
     (m : MapsTo f C.surface V) (o : IsOpen V)
-    (a :∀ p ∈ C.sites,∀ r, TrivialBoundaryTransport V (f ∘ C.generatingCircle p r))
+    (a : ∀ p ∈ C.sites, ∀ r, TrivialBoundaryTransport V (f ∘ C.generatingCircle p r))
       : HasInessentialNeighborhood V (f '' C.surface) := by
  suffices ∀ S : Set ScaledDisk, S.Finite → S ⊆ C.sites →
     HasInessentialNeighborhood V (f '' (C.planeInclusion '' C.puncturedDisk ∪ ⋃p ∈ S,
       C.torusInclusion p '' puncturedTorus)) from this _ C.finite Subset.rfl
  intro S g
  induction S, g using Set.Finite.induction_on with
- | empty => simp; exact C.inessentialNeighborhood_baseImage c m o i a
+ | empty =>
+   simpa using C.inessentialNeighborhood_baseImage c m o i a
  | @insert p S e g y =>
     intro h
     obtain ⟨j, k⟩ := insert_subset_iff.mp h
@@ -194,7 +201,6 @@ lemma inessentialNeighborhood
       (biUnion_mono k (fun _ _ => Subset.rfl))
     let h : MapsTo (C.torusInclusion p) puncturedTorus C.surface := C.torus_mem_surface j
     let w := (C.diffeoOn_torusInclusion j).cont.mono puncturedTorus_subset_chart
-
     have z : IsCompact K := (C.isCompact_puncturedDisk.image_of_continuousOn
       C.puncturedDisk_cont).union
       (g.isCompact_biUnion (fun q t => isCompact_puncturedTorus.image_of_continuousOn
@@ -221,7 +227,6 @@ lemma inessentialNeighborhood
       rintro ⟨_, ⟨x, u, rfl⟩, rfl⟩
       exact ⟨Or.inl ⟨_, C.circle_mem_puncturedDisk j u, C.circle_identification j u⟩, _,
         diskInTorus_mem_of_circle u, rfl⟩
-
     rw [r]
     exact (preconnected_unitCircle.image diskInTorus continuous_diskInTorus.continuousOn).image
       _ (w.mono <|

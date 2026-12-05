@@ -30,9 +30,11 @@ abbrev modelSpace := twoTorus×SquareBoundary
 abbrev attachmentIndex := Option TorusFactor
 /-- Angle coordinates defined by `(circleParam (1/2+z.1/8), circleParam (1/2+z.2/8))`. -/
 def angleCoordinates (z : Plane) : twoTorus := (circleParam (1/2+z.1/8), circleParam (1/2+z.2/8))
+/-- The angular position of the selected torus factor in the attaching model. -/
 def offset : TorusFactor → ℝ
  | .first => 1/4
  | .second => 3/4
+/-- The solid-torus chart for the parent attachment or the selected child attachment. -/
 def attachingChart : attachmentIndex → OpenSolidTorus → modelSpace
  | .none, x => (angleCoordinates x.1, x.2)
  | .some r, x => (r.permute (circleEquiv x.2, circleParam (-x.1.2/8)),
@@ -40,6 +42,7 @@ def attachingChart : attachmentIndex → OpenSolidTorus → modelSpace
 
 /-- Angle change defined by `circleEquiv.trans boundaryEquivCircle.symm`. -/
 def angleChange : CircleHomeomorphism := circleEquiv.trans boundaryEquivCircle.symm
+/-- The point of the square boundary associated with a point on the unit circle. -/
 def squarePoint (x : DifferentialTopology.unitCircle) : Plane :=
     circlePoint (boundaryEquivCircle.symm x)
 /-- The to cube coordinates is `((squarePoint x.1.1, squarePoint x.1.2), circlePoint x.2)`. -/
@@ -65,7 +68,7 @@ lemma coord_bounds_of_norm {r x y : ℝ} (h : ‖(x, y)‖ ≤ r) :
    (-r ≤ x ∧ x ≤ r) ∧ (-r ≤ y ∧ y ≤ r) :=
   ⟨abs_le.mp (max_le_iff.mp h).1, abs_le.mp (max_le_iff.mp h).2⟩
 
-lemma chart_d {z : Plane} (x : SquareBoundary) (h :‖z‖ ≤ 1) :
+lemma chart_d {z : Plane} (x : SquareBoundary) (h : ‖z‖ ≤ 1) :
    toCubeCoordinates (attachingChart none (z, x)) = outerEmbedding (z, circlePoint x) := by
  rw [attachingChart, toCubeCoordinates, angleCoordinates]
  have u := coord_bounds_of_norm h
@@ -73,7 +76,7 @@ lemma chart_d {z : Plane} (x : SquareBoundary) (h :‖z‖ ≤ 1) :
  rw [parametrize_right u.1, parametrize_right u.2]
  rfl
 
-lemma chart_r {z : Plane} (x : SquareBoundary) (r : TorusFactor) (h :‖z‖ ≤ 1) :
+lemma chart_r {z : Plane} (x : SquareBoundary) (r : TorusFactor) (h : ‖z‖ ≤ 1) :
    toCubeCoordinates (attachingChart (some r) (z, x)) = childEmbedding r (circlePoint
      (angleChange x), z) := by
  have u := coord_bounds_of_norm h
@@ -179,10 +182,16 @@ theorem disjoint_portImages : Pairwise
     (Disjoint on fun i : attachmentIndex => attachingChart i '' chartClosure) := by
  intro i j n
  rw[onFun]
- cases i <;> cases j <;> first | exact apart_none _| exact (apart_none _).symm|exact (n
-   rfl).elim|skip
- case some.some r t =>
-   cases r <;> cases t <;> first | exact apart_arms|exact apart_arms.symm|exact (n rfl).elim
+ cases i with
+ | none =>
+   cases j with
+   | none => exact (n rfl).elim
+   | some r => exact apart_none r
+ | some r =>
+   cases j with
+   | none => exact (apart_none r).symm
+   | some t =>
+     cases r <;> cases t <;> first | exact apart_arms | exact apart_arms.symm | exact (n rfl).elim
 
 lemma isOpen_portImage (s : attachmentIndex) {r : ℝ} (a : r ≤ chartRadius) : IsOpen
     (attachingChart s '' openCylinder r) :=
@@ -193,6 +202,7 @@ lemma isOpen_portImage (s : attachmentIndex) {r : ℝ} (a : r ≤ chartRadius) :
   (prod_mono_left (ball_subset_closedBall.trans (closedBall_subset_closedBall a)))
   (isOpen_ball.prod isOpen_univ)
 
+/-- The parent and child attaching maps in the standard torus model. -/
 def standardAttachments : AttachingMaps TorusFactor modelSpace where
    boundarySet := (⋃i, attachingChart i '' openCylinder 1)ᶜ
    outerMap x y := attachingChart none (circlePoint x, y)
@@ -234,7 +244,6 @@ lemma lip_eq : toCubeCoordinates '' standardAttachments.boundarySet
  rw[←show childEmbedding .first = firstEmbedding from rfl,←show childEmbedding .second
    = secondEmbedding from rfl, ←innerPort_image,←innerPort_image]
  ext; rw[mem_iUnion]
-
  constructor
  · rintro ⟨i, h⟩; cases i
    · exact Or.inl (Or.inl h)
@@ -245,6 +254,7 @@ lemma lip_eq : toCubeCoordinates '' standardAttachments.boundarySet
  rintro ((h|h)|h) <;>
    first | exact ⟨none, h⟩|exact ⟨some .first, h⟩|exact ⟨some .second, h⟩
 
+/-- The standard boundary markings with the inner meridians reparametrized by `angleChange`. -/
 def boundaryMarkings : BoundaryMarkings TorusFactor :=
   { identityMarkings TorusFactor with innerMeridian := fun _ => angleChange }
 

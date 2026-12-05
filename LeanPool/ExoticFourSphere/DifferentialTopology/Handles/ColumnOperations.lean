@@ -79,7 +79,6 @@ lemma closedUnderSlides (h : HasDimension M 4) (w : SphereExtensionProperty M 1)
  have v': combineSphereFamilies L P = (fun t => p (e t)) := by ext (_|_) <;>rfl
  have x : TwoAttachmentTrace s L P := TwoAttachmentTrace.iff_realizesAttachingSpheres.mpr (by
    rw[v']; exact v.reindex e)
-
  let k : X := ⟨j, n⟩
  obtain ⟨L', P', z, w1, w2⟩ := x.realizes_column_addition h w ⟨i, rfl⟩ k
  let q := combineSphereFamilies L' P'

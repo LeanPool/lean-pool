@@ -122,9 +122,9 @@ namespace Admissible
 variable (t : (attach r h).Admissible)
 
 lemma make
-   (b :∀ i, (h i).Admissible)
-   (j :∀ i, SameBoundaryGerm (h i).attachingBoundary.chart (r.outletCircle i).chart)
-   (a :∀ i, Disjoint (h i).interiorSupport r.support)
+   (b : ∀ i, (h i).Admissible)
+   (j : ∀ i, SameBoundaryGerm (h i).attachingBoundary.chart (r.outletCircle i).chart)
+   (a : ∀ i, Disjoint (h i).interiorSupport r.support)
    (d : Pairwise (fun i j => Disjoint (h i).interiorSupport (h j).interiorSupport)) :
    (attach r h).Admissible := ⟨b, j, a, d⟩
 
@@ -199,7 +199,8 @@ lemma compact_sheets (x : Tower) : IsCompact x.attachingCircles := by
 
 variable {V : Set complexTwoSpace}
 lemma Admissible.trivialBoundaryTransport (t : x.Admissible)
-   (v : x.attachingCircles ⊆ V) (a :∀ i, TrivialBoundaryTransport V (x.terminalBoundary i).circle) :
+   (v : x.attachingCircles ⊆ V)
+   (a : ∀ i, TrivialBoundaryTransport V (x.terminalBoundary i).circle) :
    TrivialBoundaryTransport V x.attachingBoundary.circle := by
  induction x with
  | terminal => exact a ()
@@ -213,7 +214,7 @@ lemma Admissible.trivialBoundaryTransport (t : x.Admissible)
 
 lemma Admissible.inessentialNeighborhood
    (t : x.Admissible) (o : IsOpen V)
-   (v : x.support ⊆ V) (a :∀ i, TrivialBoundaryTransport V (x.terminalBoundary i).circle) :
+   (v : x.support ⊆ V) (a : ∀ i, TrivialBoundaryTransport V (x.terminalBoundary i).circle) :
    HasInessentialNeighborhood V x.support := by
  induction x with
  | terminal g =>
@@ -235,7 +236,7 @@ lemma Admissible.inessentialNeighborhood
 lemma Admissible.bounded
    (t : x.Admissible)
    {l : List StageType}
-   (e :.partiallyCapped ∈ l) (g : x.HasLevels l) (v : x.support ⊆ V) :
+   (e : .partiallyCapped ∈ l) (g : x.HasLevels l) (v : x.support ⊆ V) :
    TrivialBoundaryTransport V x.attachingBoundary.circle := by
  induction x generalizing l with
  | terminal g => simp_all

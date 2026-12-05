@@ -33,8 +33,8 @@ abbrev scaledOutlet (δ : ℝ) (i : t.Outlet) : complexTwoSpace → complexTwoSp
   (t.outgoingBoundary i).chart ((1-δ) • z.1, z.2)
 variable (s : ValidScales δ ρ)
 
-lemma scaledOutlet_attachingRegion (d : δ<1) (i : t.Outlet) (x : SquareBoundary) (z : ℂ)
-    (u :‖z‖ ≤ 1) :
+lemma scaledOutlet_attachingRegion (d : δ < 1) (i : t.Outlet) (x : SquareBoundary) (z : ℂ)
+    (u : ‖z‖ ≤ 1) :
   boundaryChart t δ (childChart s (outletFraming t) i x z) =
      scaledOutlet t δ i ((circleEquiv x).val, ρ • z) := by
  let g := childChart s (outletFraming t) i x z
@@ -47,11 +47,9 @@ lemma scaledOutlet_attachingRegion (d : δ<1) (i : t.Outlet) (x : SquareBoundary
    = Handles.toComplex (i.2.signedDistance δ) (ρ*V.im) := by
    rw[coefficient_eq_one _ (candle_in s (outletFraming t) u i x), interpolateSquare_one_boundary]
    exact f
-
  apply congrArg t.chart
  change (_, _) = _
  have m : 0 < 1-δ := sub_pos.mpr d
-
  change (g.1, δ • interpolateSquare (interpolationCoefficient t.sites g.1) (circlePoint g.2))
    = t.sites.outletChart _ _ (t.outletRotation i) ((1-δ) • ((circleEquiv x : unitCircle) : ℂ),
    ρ • z)
@@ -71,18 +69,19 @@ structure StageChart (t : FramedSurface) (p : TorusParametrization) (s : ValidSc
   second i : CollarAgreement (f i) (scaledOutlet t δ i) ρ
 
 variable {t} {p : TorusParametrization} {s} {f : t.Outlet → TorusParametrization}
+/-- The attaching maps determined by the stage scales and outlet framings. -/
 abbrev stageModel (t : FramedSurface) (s : ValidScales δ ρ) :=
     attachingMaps s (outletFraming t) angularReparametrization
 
 namespace StageChart
 variable (c : StageChart t p s f)
 
-lemma outlet_mem_normalDomain (x i z) (d :‖z‖ ≤ 1) :
+lemma outlet_mem_normalDomain (x i z) (d : ‖z‖ ≤ 1) :
     childChart s (outletFraming t) i x z ∈ normalDomain t.sites :=
       ⟨Or.inr (candle_in _ _ d _ _), trivial⟩
 
 include c in
-lemma retract (i x z) (d :‖z‖ ≤ 1) :
+lemma retract (i x z) (d : ‖z‖ ≤ 1) :
    f i (circleCoord (circleEquiv x), z) = boundaryChart t δ (childChart s (outletFraming t) i x
      z) := by
   rw[fits (c.second i) (circleEquiv x).prop d, scaledOutlet_attachingRegion _ s
@@ -131,13 +130,13 @@ lemma outlet_mem_boundary (x y i) :
    have j : ‖circleCoord (circleEquiv y)‖= 1 := GeometricTopology.TorusEmbedding.circleCoord_norm _
    refine ⟨outlet_mem_normalDomain _ _ _ j.le, fun g =>?_⟩
    obtain ⟨k, w, z, d, e⟩ := mem_iUnion.mp g
-
    exact d.ne ((candle_thin s _ d.le j.le e).2.2 ▸ j)
 
 lemma stageModel_sub : (stageModel t s).boundarySet ⊆ normalDomain t.sites := sdiff_subset
 
 end StageChart
 
+/-- The image of the model stage boundary under the ambient boundary chart. -/
 abbrev boundaryImage (t : FramedSurface) (s : ValidScales δ ρ) :=
     boundaryChart t δ '' (stageModel t s).boundarySet
 
@@ -155,6 +154,7 @@ theorem model_has_extensions {u : Prop} (d : UntwistedOutlets t u) :
        (t.smoothTwists _ p.prop TorusFactor.first x).continuousAt)
      u (fun w p => d (p, TorusFactor.first) (Or.inr w)) _
 
+/-- The cut of the parent model realized by the stage chart and untwisted outlets. -/
 def realizedCut {u : Prop} (c : StageChart t p s f) (d : UntwistedOutlets t u)
   : Cut p t.Outlet where
    K := thickenedImage t δ
@@ -172,7 +172,7 @@ def realizedCut {u : Prop} (c : StageChart t p s f) (d : UntwistedOutlets t u)
    disjoint_roots := c.pairwise_disjoint_outlets
 
 /-- Radial extension of the boundary coordinates. -/
-def radialExpansion (C : HandleSites) (v : boundaryProduct C×ℝ) : C.ambientSurface×Plane :=
+def radialExpansion (C : HandleSites) (v : boundaryProduct C × ℝ) : C.ambientSurface×Plane :=
     (v.1.1, v.2 • circlePoint v.1.2)
 
 lemma radialExpansion_cont (C : HandleSites) : Continuous
@@ -202,6 +202,7 @@ lemma radialExpansion_inj (C : HandleSites) : InjOn (radialExpansion C)
 namespace RegularChart
 variable (w : RegularChart t δ)
 
+/-- The compact graph of the inverse lateral boundary parametrization. -/
 def surfaceParametrization : CompactGraph (lateralSurface t δ) (normalDomain t.sites) :=
   (CompactGraph.ofInjection (isCompact_normalDomain _) (boundaryChart t δ)
     w.continuousOn_boundaryChart rfl w.injOn_boundaryChart).symm
@@ -214,6 +215,7 @@ lemma inverse_boundaryChart {x} (h : x ∈ normalDomain t.sites) :
     w.surfaceParametrization.extension (boundaryChart t δ x) = x :=
  w.surfaceParametrization.extension_eq ⟨_, h, rfl, rfl⟩
 
+/-- The cylinder on the lateral surface of a regular stage chart. -/
 abbrev surfaceCylinder (_ : RegularChart t δ) :=
     lateralSurface t δ ×ˢ GeometricTopology.upperHalfInterval
 /-- Collar map defined by `normalChart t δ ∘ radialExpansion t.sites ∘ Prod.map`. -/
@@ -271,7 +273,6 @@ lemma sweep_mem_inlet (h : CollarAgreement p t.attachingBoundary.chart δ) (v)
     (prod_mono_left t.sites.boundary_subset_surface t') (w.expansion_mapsTo g) e
  obtain ⟨a, r, u⟩ := (congrArg Prod.fst l ▸ t'.1 :
       (w.surfaceParametrization.extension v.1).1 ∈ t.sites.boundary)
-
  refine ⟨circleEquiv.symm ⟨a, r⟩, angularReparametrization.symm
    (w.surfaceParametrization.extension v.1).2, ?_⟩
  rw[← boundaryChart_inlet h, circleEquiv.apply_symm_apply,
@@ -336,7 +337,7 @@ lemma attachingCircle_subset_roots (i) : attachingCircle t δ i ⊆ attachingIma
    (c.retract_middle i).trans (image_mono GeometricTopology.TorusEmbedding.cap_in)
 
 lemma attachingCircle_of_root_intersection {i j} {x} (b : x ∈ attachingImage (f i))
-    (t': x ∈ attachingCircle t δ j) : x ∈ attachingCircle t δ i := by
+    (t' : x ∈ attachingCircle t δ j) : x ∈ attachingCircle t δ i := by
  obtain rfl : i = j := Classical.byContradiction fun n => disjoint_left.mp
    (c.pairwise_disjoint_outlets n) b (c.attachingCircle_subset_roots _ t')
  exact t'

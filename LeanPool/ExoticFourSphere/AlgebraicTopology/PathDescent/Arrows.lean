@@ -22,6 +22,7 @@ variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalS
 variable {x y z w : X}
 
 -- optionally use our scoped notation for arrow calculations
+/-- Compose homotopy classes of successive paths, in traversal order. -/
 scoped[PathOrder] infixl:70 " ◇> " => Path.Homotopic.Quotient.trans
 open scoped PathOrder
 

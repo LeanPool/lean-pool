@@ -21,9 +21,9 @@ namespace DifferentialTopology.Handles
 variable {J : Type} [Finite J]
 
 lemma exists_disjoint_compact_neighborhoods
-  {X : Type*} [TopologicalSpace X][T2Space X][LocallyCompactSpace X][NormalSpace X]
-  (R : J → Set X) (c :∀ j, IsCompact (R j)) (p : Pairwise (Disjoint on R))
-  {M : J → Set X} (u :∀ j, M j ∈ 𝓝ˢ (R j)) :
+  {X : Type*} [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X] [NormalSpace X]
+  (R : J → Set X) (c : ∀ j, IsCompact (R j)) (p : Pairwise (Disjoint on R))
+  {M : J → Set X} (u : ∀ j, M j ∈ 𝓝ˢ (R j)) :
  ∃ K : J → Set X, Pairwise (Disjoint on K) ∧∀ j, K j ∈ 𝓝ˢ (R j) ∧ IsCompact (K j) ∧ K j ⊆ M j := by
  have e : (univ : Set J).PairwiseDisjoint fun j => 𝓝ˢ (R j) :=
     fun i _ j _ n => disjoint_nhdsSet_nhdsSet
@@ -49,7 +49,7 @@ lemma RelativeFillingData.exists_common_transport_support (h : RelativeFillingDa
      (q ⟨x, m⟩).mono (subset_iUnion ..)⟩
 
 lemma RelativeFillingData.thicken_transport_supports {W} (h : RelativeFillingData O R t a)
-  (c : IsClosed W) (u :∀ j, Disjoint (R j) W) :
+  (c : IsClosed W) (u : ∀ j, Disjoint (R j) W) :
  ∃ K : J → Set complexTwoSpace, Pairwise (Disjoint on K) ∧
    (∀ j, K j ∈ 𝓝ˢ (R j) ∧ IsCompact (K j) ∧ Disjoint (K j) W) ∧
     ∀ j,∀ x ∈ a j, TrivialBoundaryTransport (availableOpenSet O K j) x := by
@@ -61,7 +61,6 @@ lemma RelativeFillingData.thicken_transport_supports {W} (h : RelativeFillingDat
     intro a
     obtain ⟨_, n, b⟩ := mem_iUnion₂.mp a
     exact disjoint_left.mp (availableOpenSet_ne (Ne.symm n)) (z _ b) i
-
  obtain ⟨K, g, w⟩ := exists_disjoint_compact_neighborhoods R h.compactObstacles h.disjoint r
  refine ⟨_, g, fun j => ⟨(w j).1, (w j).2.1,
      disjoint_left.mpr (fun _ x => ((w j).2.2 x).1)⟩,?_⟩
@@ -76,9 +75,9 @@ lemma SpanningDisk.exists_disk_with_homotopic_boundary {x : unitCircle → compl
     {V U : Set complexTwoSpace} {r : ℂ → complexTwoSpace}
  (w : SpanningDisk V x r)
  (v : IsOpen V) (m : IsOpen U) (b : range x ⊆ U) :
- ∀ᶠg in compactOpenNhds closedUnitDisk r,ContinuousOn g closedUnitDisk→
+ ∀ᶠ g in compactOpenNhds closedUnitDisk r,ContinuousOn g closedUnitDisk→
    MapsTo g closedUnitDisk V ∧ HomotopicOn x (restrictedFamily g) univ U:=by
- have i:∀ᶠg in compactOpenNhds closedUnitDisk r,MapsTo g closedUnitDisk V:=
+ have i:∀ᶠ g in compactOpenNhds closedUnitDisk r,MapsTo g closedUnitDisk V:=
       compactOpenNhds_open isCompact_closedUnitDisk le_rfl v w.mapsTo
  have a := (compactOpenNhds_pull (K := closedUnitDisk) (L := (univ : Set unitCircle)) Subtype.val
       continuous_subtype_val.continuousOn (fun t _ => circle_mem_closedDisk t)).eventually
@@ -86,16 +85,17 @@ lemma SpanningDisk.exists_disk_with_homotopic_boundary {x : unitCircle → compl
       (f := r ∘ (Subtype.val : unitCircle → ℂ))
       (continuousInto_disk_boundary w.continuousOn w.mapsTo).continuous.continuousOn
       m (fun _ _ => b ⟨_, (congr_fun w.boundary_eq _).symm⟩))
- exact (i.and a).mono fun g h c =>
-    ⟨h.1, (h.2
-          (c.comp continuous_subtype_val.continuousOn fun _ _ =>
-            circle_mem_closedDisk _) _ (fun _ t => t.2.elim)
-        ).congrNear (fun _ _ => (congr_fun w.boundary_eq _).symm) (fun _ _ => rfl)⟩
+ exact (i.and a).mono fun g h c => by
+   refine ⟨h.1, ?_⟩
+   have continuousBoundary : ContinuousOn (restrictedFamily g) (univ : Set unitCircle) :=
+     c.comp continuous_subtype_val.continuousOn fun z _ => circle_mem_closedDisk z
+   have homotopy := h.2 continuousBoundary (∅ : Set unitCircle) (fun _ t => t.2.elim)
+   exact homotopy.congrNear (fun _ _ => (congr_fun w.boundary_eq _).symm) (fun _ _ => rfl)
 
-variable {I : Type}[Finite I] {d : I → ambientSelfMap}
+variable {I : Type} [Finite I] {d : I → ambientSelfMap}
 lemma RelativeFillingData.exists_disjointBoundaryData (h : RelativeFillingData O R t a)
   (b : GenericDiskFamily d univ O) (e : BoundaryOutside d univ O)
-  (dR :∀ j, Disjoint (R j) (diskImages d univ)) :
+  (dR : ∀ j, Disjoint (R j) (diskImages d univ)) :
  ∃ K g, g ∘ Sum.inl = d ∧ DisjointBoundaryData O R K t a g univ := by
  obtain ⟨K, z, m, v⟩ := h.thicken_transport_supports b.isCompact_diskImages.isClosed dR
  have c := fun j => (m j).2.1
@@ -112,7 +112,6 @@ lemma RelativeFillingData.exists_disjointBoundaryData (h : RelativeFillingData O
    obtain ⟨i, j⟩ := (h.auxiliaryPaths _ _ x.2.prop).mapsInto p
    exact ⟨i, mem_interior_iff_mem_nhds.mpr
       (mem_nhdsSet_iff_forall.mp (m _).1 _ j)⟩
-
  obtain ⟨g, t', b', a'⟩ := b.extend_with_vanishing_disks (fun _ => (w _).continuousOn) a1
  have j (x) := a' x (b'.continuousOn_diskMap (mem_univ _))
  refine ⟨_, _, t', c, z, fun k => subset_of_mem_nhdsSet (m k).1, by simp,?_,
@@ -132,7 +131,7 @@ lemma RelativeFillingData.exists_disjointBoundaryData (h : RelativeFillingData O
 /-- Each filling has a separate compact support containing its prescribed initial data. -/
 theorem RelativeFillingData.realize_fillings (h : RelativeFillingData O R t a)
   (b : GenericDiskFamily d univ O) (e : BoundaryOutside d univ O)
-  (dR :∀ j, Disjoint (R j) (diskImages d univ)) :
+  (dR : ∀ j, Disjoint (R j) (diskImages d univ)) :
  ∃ g K, GenericDiskFamily g univ O ∧ BoundaryOutside g univ O ∧ RelativeDiskPerturbation d g
    univ O ∧
    Pairwise (Disjoint on K) ∧

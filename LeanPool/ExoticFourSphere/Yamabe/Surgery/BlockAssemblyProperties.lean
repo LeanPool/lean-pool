@@ -40,11 +40,14 @@ Used to package the construction. The block quotient is defined in
 structure BlockQuotient where
   /-- Manifold of `BlockQuotient`, of type `Type`. -/
   manifold : Type
+  /-- The quotient topology of the assembled block manifold. -/
   [topo : TopologicalSpace manifold]
   [t2 : T2Space manifold]
   [second : SecondCountableTopology manifold]
   [compact : CompactSpace manifold]
+  /-- The smooth space structure on the assembled block manifold. -/
   [space : Space manifold]
+  /-- The local four-dimensional Euclidean model of the smooth quotient. -/
   [model : Model manifold (Rn 4)]
   [plain : Unparameterized manifold]
   [reg : RegularModel manifold ⊤]

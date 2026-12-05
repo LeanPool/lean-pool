@@ -35,12 +35,14 @@ lemma sigmoid_logit {x : ℝ} (h : x ∈ Ioo 0 1) : sigmoid (logit x) = x := by
 lemma sigmoid_mem_unitInterval (x) : sigmoid x ∈ Ioo 0 1 :=
  ⟨by unfold sigmoid; positivity, (div_lt_one (by positivity)).mpr <|lt_add_of_pos_left _ one_pos⟩
 @[simp] lemma sigmoid_zero : sigmoid 0 = 1/2 := by unfold sigmoid; norm_num
-lemma sigmoid_half {x} (v : 1/2 < sigmoid x) : 0 < x := by
+lemma sigmoid_half {x} (v : 1 / 2 < sigmoid x) : 0 < x := by
  unfold sigmoid at v
  rw [←Real.one_lt_exp_iff]
  linarith [(lt_div_iff₀ (show 0 < 1 + Real.exp x from by positivity)).mp v]
-@[fun_prop] lemma smoothAt_sigmoid (x) : SmoothAt sigmoid x := SmoothAt.of_contDiff (by unfold
-  sigmoid; fun_prop (disch := intros; positivity))
+@[fun_prop] lemma smoothAt_sigmoid (x) : SmoothAt sigmoid x := by
+  apply SmoothAt.of_contDiff
+  unfold sigmoid
+  fun_prop (disch := intros; positivity)
 @[fun_prop] lemma smoothAt_logit {x} (h : x ∈ Ioo 0 1) : SmoothAt logit x := smoothAt_iff.mpr
    ((isOpen_Ioo.eventually_mem h).mono fun z ht => by
       have p := sub_pos.mpr ht.2
@@ -55,13 +57,14 @@ def inverseSignedSigmoid (t : ℝ) := logit ((1 + t)/2)
 lemma signedSigmoid_sq_lt_one (x) : signedSigmoid x ^2 < 1 := by
  have i := sigmoid_mem_unitInterval x
  unfold signedSigmoid; nlinarith [i.1, i.2]
-lemma signedSigmoid_inverse {t} (h : t^2 < 1) : signedSigmoid (inverseSignedSigmoid t) = t := by
+lemma signedSigmoid_inverse {t} (h : t ^ 2 < 1) : signedSigmoid (inverseSignedSigmoid t) = t := by
  unfold signedSigmoid inverseSignedSigmoid; rw[sigmoid_logit ⟨by nlinarith, by nlinarith⟩]; ring
 @[simp] lemma inverse_signedSigmoid (x) : inverseSignedSigmoid (signedSigmoid x) = x
   := by simp [inverseSignedSigmoid, signedSigmoid]
 
 /-- Relative height defined by `(z.im - z.re^2)/(1 - z.re^2)`. -/
 def relativeHeight (z : ℂ) := (z.im - z.re^2)/(1 - z.re^2)
+/-- Send the real and imaginary plane coordinates into the open bigon using the sigmoid maps. -/
 def planeToBigon (x : ℂ) :=
     toComplex (signedSigmoid x.re) ((signedSigmoid x.re)^2+(1-(signedSigmoid x.re)^2)*sigmoid x.im)
 /--
@@ -80,7 +83,6 @@ lemma planeToBigon_in (x) : planeToBigon x ∈ openBigon := by
  have := mul_lt_mul_of_pos_left h.2 (sub_pos.mpr (signedSigmoid_sq_lt_one x.re)); linarith
 
 @[simp] lemma relativeHeight_planeToBigon (x) : relativeHeight (planeToBigon x) = sigmoid x.im := by
-
  simp [relativeHeight, planeToBigon, mul_div_cancel_left₀ _ (sub_pos.mpr
    (signedSigmoid_sq_lt_one x.re)).ne']
 @[simp] lemma bigonToPlane_planeToBigon (x) : bigonToPlane (planeToBigon x) = x := by
@@ -90,7 +92,8 @@ lemma planeToBigon_bigonToPlane {z} (h : z ∈ openBigon) : planeToBigon (bigonT
  have l := h.1.trans h.2
  apply Complex.ext
  · simp [planeToBigon, bigonToPlane, signedSigmoid_inverse l]
- simp [planeToBigon, bigonToPlane, signedSigmoid_inverse l, sigmoid_logit (relativeHeight_in h)]
+ simp only [planeToBigon, bigonToPlane, toComplex_im, toComplex_re,
+   signedSigmoid_inverse l, sigmoid_logit (relativeHeight_in h)]
  unfold relativeHeight
  have := sub_pos.mpr l
  field_simp
@@ -99,7 +102,7 @@ lemma planeToBigon_bigonToPlane {z} (h : z ∈ openBigon) : planeToBigon (bigonT
   := by unfold signedSigmoid; fun_prop
 @[fun_prop] lemma smoothAt_planeToBigon (x) : SmoothAt planeToBigon x
   := by unfold planeToBigon; fun_prop
-lemma smoothAt_inverseSignedSigmoid {t} (h : t^2 < 1) : SmoothAt inverseSignedSigmoid t :=
+lemma smoothAt_inverseSignedSigmoid {t} (h : t ^ 2 < 1) : SmoothAt inverseSignedSigmoid t :=
    (SmoothAt.thenComp (f := fun t => (1 + t)/2) (by fun_prop (disch := norm_num)) <|
          smoothAt_logit (show (1 + t)/2 ∈ Ioo 0 1 from ⟨by nlinarith, by nlinarith⟩))
 @[fun_prop] lemma smoothAt_bigonToPlane {z} (h : z ∈ openBigon) : SmoothAt bigonToPlane z := by
@@ -113,7 +116,6 @@ lemma smoothAt_inverseSignedSigmoid {t} (h : t^2 < 1) : SmoothAt inverseSignedSi
 lemma diffeoOn_planeToBigon (K) : DiffeoOn planeToBigon K :=
  ⟨fun x _ => LeftInverseGerm.immersionAt (g := bigonToPlane) (f := planeToBigon) (x :=
    x) ⟨smoothAt_planeToBigon _, smoothAt_bigonToPlane (planeToBigon_in _),
-
    Eventually.of_forall bigonToPlane_planeToBigon⟩|>.localDiffeoAt_of_dim_eq (by simp),
   (show LeftInverse bigonToPlane planeToBigon from bigonToPlane_planeToBigon).injective.injOn⟩
 
