@@ -670,7 +670,9 @@ def generate_site(
     # pool-wide files need only each shard's summary and declaration rows.
     summaries: dict[str, dict] = {}
     project_rows: dict[str, list[list]] = {}
-    for slug, offsets in record_offsets.items():
+
+    def write_project(slug: str, offsets: list[int]) -> None:
+        """Build and write one shard, which is released on return."""
         shard = build_project_shard(
             slug,
             read_records(dump_path, offsets),
@@ -682,6 +684,9 @@ def generate_site(
         _write_json(out_directory / "data" / "projects" / f"{slug}.json", shard)
         project_rows[slug] = declaration_rows(shard["decls"])
         summaries[slug] = {key: shard[key] for key in SHARD_SUMMARY_KEYS}
+
+    for slug, offsets in record_offsets.items():
+        write_project(slug, offsets)
     index = build_index(summaries, commit)
     _write_json(out_directory / "data" / "index.json", index)
     _write_json(

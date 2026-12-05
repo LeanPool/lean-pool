@@ -5,12 +5,28 @@ Run with ``uv run python -m lean_pool.exposition --dump <jsonl>
 """
 
 import logging
-import resource
+import sys
 from pathlib import Path
 
 import click
 
 from lean_pool.exposition.generate import generate_site
+
+try:
+    import resource
+except ImportError:  # Windows has no `resource`; the site is generated all the same.
+    resource = None
+
+
+def peak_memory_gibibytes() -> float | None:
+    """Return this process's peak resident memory, where the platform reports it.
+
+    Linux counts kibibytes and macOS bytes.
+    """
+    if resource is None:
+        return None
+    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return peak / (1024**3 if sys.platform == "darwin" else 1024**2)
 
 
 @click.command()
@@ -70,8 +86,9 @@ def cli(
     )
     # The generator holds the whole pool, and a runner that runs out of memory
     # dies without a message: the trend has to be readable before that.
-    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024**2
-    click.echo(f"Peak memory: {peak:.1f} GiB")
+    peak = peak_memory_gibibytes()
+    if peak is not None:
+        click.echo(f"Peak memory: {peak:.1f} GiB")
 
 
 if __name__ == "__main__":

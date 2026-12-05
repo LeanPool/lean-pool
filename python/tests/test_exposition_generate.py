@@ -2,17 +2,24 @@
 
 from __future__ import annotations
 
+import gc
 import json
 import re
+import weakref
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from click.testing import CliRunner
 
+from lean_pool.exposition import __main__ as command_line
+from lean_pool.exposition import generate
 from lean_pool.exposition.__main__ import cli
 from lean_pool.exposition.generate import (
     CommandTables,
     SiteSummary,
+    build_index,
+    build_project_shard,
     generate_site,
     index_dump,
     read_records,
@@ -535,3 +542,68 @@ def test_command_tables_are_parsed_on_demand(tmp_path: Path) -> None:
     assert loaded.get("LeanPool.Beta", []) == [{"t": "é"}]
     assert loaded.get("LeanPool.Gamma", []) == []
     assert CommandTables(None).get("LeanPool.Alpha", []) == []
+
+
+@pytest.mark.parametrize(
+    ("platform", "reported"), [("linux", 3 * 1024**2), ("darwin", 3 * 1024**3)]
+)
+def test_peak_memory_reads_each_platform_unit(
+    monkeypatch: pytest.MonkeyPatch, platform: str, reported: int
+) -> None:
+    """Linux reports the peak in KiB and macOS in bytes."""
+    usage = SimpleNamespace(ru_maxrss=reported)
+    monkeypatch.setattr(command_line.sys, "platform", platform)
+    monkeypatch.setattr(command_line.resource, "getrusage", lambda _: usage)
+    assert command_line.peak_memory_gibibytes() == 3.0
+
+
+def test_generation_runs_where_peak_memory_is_not_reported(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Windows has no ``resource`` module; the totals are still the last line."""
+    monkeypatch.setattr(command_line, "resource", None)
+    assert command_line.peak_memory_gibibytes() is None
+    repo, _, _, dump, commands = _write_inputs(tmp_path)
+    arguments = ["--dump", dump, "--commands", commands, "--repo-root", repo]
+    arguments += ["--out", tmp_path / "out"]
+    result = CliRunner().invoke(cli, [str(argument) for argument in arguments])
+    assert result.exit_code == 0, result.output
+    assert result.output.splitlines()[-1].startswith("Wrote 2 projects (")
+
+
+def test_each_shard_is_released_before_the_next_is_built(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The pool-wide files are built from summaries, with no full shard alive."""
+
+    class Shard(dict):
+        """A shard that can be weakly referenced."""
+
+    built: list[weakref.ref] = []
+
+    def alive() -> list[str]:
+        gc.collect()
+        return [shard["project"] for shard in (ref() for ref in built) if shard]
+
+    def tracked_shard(*arguments: object, **options: object) -> Shard:
+        assert alive() == []
+        shard = Shard(build_project_shard(*arguments, **options))
+        built.append(weakref.ref(shard))
+        return shard
+
+    def tracked_index(*arguments: object, **options: object) -> dict:
+        assert alive() == []
+        return build_index(*arguments, **options)
+
+    monkeypatch.setattr(generate, "build_project_shard", tracked_shard)
+    monkeypatch.setattr(generate, "build_index", tracked_index)
+    repo, static, templates, dump, commands = _write_inputs(tmp_path)
+    summary = generate_site(
+        dump,
+        repo,
+        tmp_path / "out",
+        commands_path=commands,
+        static_dir=static,
+        templates_dir=templates,
+    )
+    assert summary.projects == len(built) == 2
