@@ -4,12 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
--- Upstream source is used under the MIT option in G. D. Partin’s dual license.
-
 module
 
 public import LeanPool.LatticeDiracDerivation.UniformVacuumTangent
-public import LeanPool.LatticeDiracDerivation.UniformVacuumPhase
+public import LeanPool.LatticeDiracDerivation.C19Fourier
 
 /-!
 # Euler--Lagrange tangent at the native uniform vacuum
@@ -22,28 +20,27 @@ operator occurs in this file.
 
 @[expose] public section
 
-namespace LeanDirac.V2
+namespace LeanDirac
 
 variable {Site : Type} {Edge : Type*}
 
 open Complex Filter Topology
 noncomputable section
 
-/-- The real part of the complex Hermitian pairing of two scalar amplitudes. -/
+abbrev UniformCell2 := Fin 2 → ℂ
+abbrev UniformTwoChannelPhase := UniformCell2 × UniformCell2
+
 def uniformScalarRealPair (source target : ℂ) : ℝ :=
   (star source * target).re
 
-/-- The configuration with vanishing first field and an arbitrary second field. -/
 def zeroPsiState (chiField : Site → C3) : State Site where
   psi := fun _ _ => 0
   chi := chiField
 
-/-- A variation of the first native field with the second field fixed. -/
 def purePsiDirection (psiField : Site → C3) : State Site where
   psi := psiField
   chi := fun _ _ => 0
 
-/-- A variation of the second native field with the first field fixed. -/
 def pureChiDirection (chiField : Site → C3) : State Site where
   psi := fun _ _ => 0
   chi := chiField
@@ -146,32 +143,29 @@ theorem uniform_transverse_chi_source_is_quadratic
   rw [← Finset.mul_sum, ← Finset.mul_sum]
   ring
 
-/-- The real pairing on two transverse complex components. -/
+def uniformCell2Density (z : UniformCell2) : ℝ :=
+  ∑ component, Complex.normSq (z component)
+
 def uniformCell2RealPair (z w : UniformCell2) : ℝ :=
   ∑ component, uniformScalarRealPair (z component) (w component)
 
-/-- The exact squared mode frequency from the mass term and C19 transport symbol. -/
 def uniformVacuumModalSquare (r : ℝ) (momentum : LatticeMomentum) : ℝ :=
   r ^ 2 + c19TransportSymbol momentum
 
-/-- The quadratic kinetic energy of the transverse velocity. -/
 def uniformVacuumModalKinetic (velocity : UniformCell2) : ℝ :=
   uniformCell2Density velocity / 2
 
-/-- The quadratic potential of a transverse mode at the uniform vacuum. -/
 def uniformVacuumModalPotential
     (r : ℝ) (momentum : LatticeMomentum)
     (position : UniformCell2) : ℝ :=
   uniformVacuumModalSquare r momentum * uniformCell2Density position / 2
 
-/-- The quadratic transverse Lagrangian, formed from kinetic and potential terms. -/
 def uniformVacuumModalLagrangian
     (r : ℝ) (momentum : LatticeMomentum)
     (position velocity : UniformCell2) : ℝ :=
   uniformVacuumModalKinetic velocity -
     uniformVacuumModalPotential r momentum position
 
-/-- The per-site action density of the transverse character ansatz. -/
 def uniformCharacterActionDensity
     (r eps : ℝ) (position velocity : UniformCell2)
     (momentum : LatticeMomentum) (site : InfiniteCubicSite) : ℝ :=
@@ -298,7 +292,6 @@ theorem uniform_character_tangent_quotient_tends_to_hessian
     fun_prop
   simpa [ContinuousAt] using hcontinuous
 
-/-- The affine variation of a two-component transverse amplitude. -/
 def uniformCell2Line
     (position direction : UniformCell2) (eps : ℝ) : UniformCell2 :=
   fun component => position component + (eps : ℂ) * direction component
@@ -314,7 +307,6 @@ theorem uniform_cell2_density_line
     Fin.sum_univ_succ]
   ring
 
-/-- The directional derivative of the quadratic transverse potential. -/
 def uniformVacuumModalPotentialVariation
     (r : ℝ) (momentum : LatticeMomentum)
     (position direction : UniformCell2) : ℝ :=
@@ -339,7 +331,6 @@ theorem uniform_modal_potential_line
   rw [uniform_cell2_density_line]
   ring
 
-/-- The linearized acceleration multiplying each mode by minus its exact squared frequency. -/
 def uniformVacuumModalAcceleration
     (r : ℝ) (momentum : LatticeMomentum)
     (position : UniformCell2) : UniformCell2 :=
@@ -361,20 +352,17 @@ theorem uniform_modal_euler_lagrange
     Complex.mul_re, Complex.mul_im, Fin.sum_univ_succ]
   ring
 
-/-- The first-order form of the exact native transverse mode equation. -/
 def uniformVacuumNativeGenerator
     (r : ℝ) (momentum : LatticeMomentum)
     (phase : UniformTwoChannelPhase) : UniformTwoChannelPhase :=
   (phase.2, uniformVacuumModalAcceleration r momentum phase.1)
 
-/-- The modal acceleration using the quadratic spatial symbol. -/
 def uniformVacuumContinuumAcceleration
     (r : ℝ) (momentum : LatticeMomentum)
     (position : UniformCell2) : UniformCell2 :=
   fun component =>
     -((r ^ 2 + c19QuadraticSymbol momentum : ℝ) : ℂ) * position component
 
-/-- The first-order form of the continuum mode equation in native phase coordinates. -/
 def uniformVacuumContinuumGenerator
     (r : ℝ) (momentum : LatticeMomentum)
     (phase : UniformTwoChannelPhase) : UniformTwoChannelPhase :=
@@ -409,4 +397,4 @@ theorem uniform_native_generator_splits
   · exact uniform_native_acceleration_splits r momentum phase.1
 
 end
-end LeanDirac.V2
+end LeanDirac

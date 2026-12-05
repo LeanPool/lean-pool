@@ -4,24 +4,411 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
--- Upstream source is used under the MIT option in G. D. Partin’s dual license.
-
 module
 
-public import LeanPool.LatticeDiracDerivation.FinitePeriodicTangent
 public import LeanPool.LatticeDiracDerivation.NativeC19CliffordRoot
-public import LeanPool.LatticeDiracDerivation.NativePhaseReadout
 
-/-! # The native action and free Dirac certificate -/
+/-!
+# One connected native-action to free-Dirac diagram
+
+The source operator in this file is the quadratic Euler--Lagrange generator
+extracted in `UniformVacuumEulerLagrange`.  The target Clifford algebra is
+constructed independently from abstract cube incidence in
+`CubicalClifford`.  The exact C19-to-continuum mismatch remains visible.
+-/
 
 @[expose] public section
 
-namespace LeanDirac.V2
+namespace LeanDirac
+
+variable {Site : Type} {Edge : Type*}
+variable {Mode : Type}
 
 open Complex Filter Topology
 noncomputable section
 
-/-- The action variation, vacuum tangent, and four-component equation in one statement. -/
+/-- The first-order phase-space form of the two action-derived transverse
+Klein--Gordon channels.  This definition contains no Clifford data. -/
+def uniformTwoChannelKleinGordonVector
+    (mass px py pz : ℂ)
+    (phase : UniformTwoChannelPhase) : UniformTwoChannelPhase :=
+  (phase.2, fun component =>
+    -(mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2) * phase.1 component)
+
+def uniformContinuumPx (momentum : LatticeMomentum) : ℂ :=
+  (c19ContinuumSpeed * momentum 0 : ℝ)
+
+def uniformContinuumPy (momentum : LatticeMomentum) : ℂ :=
+  (c19ContinuumSpeed * momentum 1 : ℝ)
+
+def uniformContinuumPz (momentum : LatticeMomentum) : ℂ :=
+  (c19ContinuumSpeed * momentum 2 : ℝ)
+
+theorem uniform_continuum_generator_is_kg
+    (r : ℝ) (momentum : LatticeMomentum)
+    (phase : UniformTwoChannelPhase) :
+    uniformVacuumContinuumGenerator r momentum phase =
+      uniformTwoChannelKleinGordonVector (r : ℂ)
+        (uniformContinuumPx momentum)
+        (uniformContinuumPy momentum)
+        (uniformContinuumPz momentum) phase := by
+  have hcoefficient :
+      (((r ^ 2 + c19QuadraticSymbol momentum : ℝ) : ℂ)) =
+        (r : ℂ) ^ 2 + (uniformContinuumPx momentum) ^ 2 +
+          (uniformContinuumPy momentum) ^ 2 +
+          (uniformContinuumPz momentum) ^ 2 := by
+    have hreal :
+        r ^ 2 + c19QuadraticSymbol momentum =
+          r ^ 2 + (c19ContinuumSpeed * momentum 0) ^ 2 +
+            (c19ContinuumSpeed * momentum 1) ^ 2 +
+            (c19ContinuumSpeed * momentum 2) ^ 2 := by
+      unfold c19QuadraticSymbol
+      rw [mul_pow, mul_pow, mul_pow, c19_continuum_speed_square]
+      ring
+    simp only [uniformContinuumPx, uniformContinuumPy,
+      uniformContinuumPz]
+    exact_mod_cast hreal
+  apply Prod.ext
+  · rfl
+  · funext component
+    simp only [uniformVacuumContinuumGenerator,
+      uniformVacuumContinuumAcceleration,
+      uniformTwoChannelKleinGordonVector]
+    rw [hcoefficient]
+
+/-- Embed the two native transverse positions into the positive beta half of
+the four-coordinate cubical representation. -/
+def cubicalUpperEmbedding (position : UniformCell2) : CubicalCell4
+  | 0 => position 0
+  | 1 => position 1
+  | _ => 0
+
+/-- Off-diagonal spatial response derived from the pure cubical incidence
+Hamiltonian, restricted from the positive beta half to the negative half. -/
+def cubicalSpatialLower
+    (px py pz : ℂ) (position : UniformCell2) : UniformCell2
+  | 0 => orientedCubicalSpatialCoordinates px py pz
+      (cubicalUpperEmbedding position) 2
+  | _ => orientedCubicalSpatialCoordinates px py pz
+      (cubicalUpperEmbedding position) 3
+
+def cubicalPhaseLower
+    (mass px py pz : ℂ) (phase : UniformTwoChannelPhase) : UniformCell2 :=
+  fun component =>
+    (I * phase.2 component +
+      cubicalSpatialLower px py pz phase.1 component) / mass
+
+/-- For nonzero mass, the lower two coordinates are uniquely forced by the
+incidence balance.  They are solved from the native phase variables rather
+than fitted as an independent spinor rule. -/
+theorem cubical_phase_lower_unique
+    (mass px py pz : ℂ) (hmass : mass ≠ 0)
+    (phase : UniformTwoChannelPhase) (lower : UniformCell2)
+    (hbalance : ∀ component,
+      mass * lower component =
+        I * phase.2 component +
+          cubicalSpatialLower px py pz phase.1 component) :
+    lower = cubicalPhaseLower mass px py pz phase := by
+  funext component
+  unfold cubicalPhaseLower
+  field_simp [hmass]
+  simpa [mul_comm] using hbalance component
+
+/-- Four-component readout written only with the action-derived phase space
+and the pure cubical incidence response.  No Pauli operator occurs in this
+definition. -/
+def cubicalPhaseReadout
+    (mass px py pz : ℂ) (phase : UniformTwoChannelPhase) : CubicalCell4
+  | 0 => phase.1 0 + cubicalPhaseLower mass px py pz phase 0
+  | 1 => phase.1 1 + cubicalPhaseLower mass px py pz phase 1
+  | 2 => -phase.1 0 + cubicalPhaseLower mass px py pz phase 0
+  | _ => -phase.1 1 + cubicalPhaseLower mass px py pz phase 1
+
+def uniformActionToStandardDirac
+    (r : ℝ) (momentum : LatticeMomentum)
+    (phase : UniformTwoChannelPhase) : CubicalCell4 :=
+  cubicalPhaseReadout (r : ℂ)
+    (uniformContinuumPx momentum)
+    (uniformContinuumPy momentum)
+    (uniformContinuumPz momentum) phase
+
+/-- Native positive-rest-frequency data.  The sign convention is
+`q(t) = exp (-i r t) q(0)`. -/
+def uniformRestPositivePhase
+    (r : ℝ) (position : UniformCell2) : UniformTwoChannelPhase :=
+  (position, fun component => -I * (r : ℂ) * position component)
+
+/-- Native negative-rest-frequency data. -/
+def uniformRestNegativePhase
+    (r : ℝ) (position : UniformCell2) : UniformTwoChannelPhase :=
+  (position, fun component => I * (r : ℂ) * position component)
+
+/-- The cube-parity beta grading is forced by the native positive rest
+frequency after the lossless phase-space reconstruction. -/
+theorem uniform_rest_positive_readout_has_positive_beta
+    (r : ℝ) (hr : r ≠ 0) (position : UniformCell2) :
+    cubicalStandardBeta
+        (uniformActionToStandardDirac r (fun _ => 0)
+          (uniformRestPositivePhase r position)) =
+      uniformActionToStandardDirac r (fun _ => 0)
+        (uniformRestPositivePhase r position) := by
+  funext component
+  fin_cases component <;>
+    simp [uniformActionToStandardDirac, uniformRestPositivePhase,
+      uniformContinuumPx, uniformContinuumPy, uniformContinuumPz,
+      cubicalPhaseReadout, cubicalPhaseLower, cubicalSpatialLower,
+      cubicalUpperEmbedding, cubicalStandardSpatial,
+      cubicalStandardBeta, cubicalStandardAlphaX,
+      cubicalStandardAlphaY, cubicalStandardAlphaZ] <;>
+    field_simp [hr] <;> ring_nf <;> rw [Complex.I_sq] <;> ring
+
+/-- The opposite native rest frequency lands in the negative beta sector. -/
+theorem uniform_rest_negative_readout_has_negative_beta
+    (r : ℝ) (hr : r ≠ 0) (position : UniformCell2) :
+    cubicalStandardBeta
+        (uniformActionToStandardDirac r (fun _ => 0)
+          (uniformRestNegativePhase r position)) =
+      fun component =>
+        -uniformActionToStandardDirac r (fun _ => 0)
+          (uniformRestNegativePhase r position) component := by
+  funext component
+  fin_cases component <;>
+    simp [uniformActionToStandardDirac, uniformRestNegativePhase,
+      uniformContinuumPx, uniformContinuumPy, uniformContinuumPz,
+      cubicalPhaseReadout, cubicalPhaseLower, cubicalSpatialLower,
+      cubicalUpperEmbedding, cubicalStandardSpatial,
+      cubicalStandardBeta, cubicalStandardAlphaX,
+      cubicalStandardAlphaY, cubicalStandardAlphaZ] <;>
+    field_simp [hr] <;> ring_nf <;> rw [Complex.I_sq] <;> ring
+
+theorem cubical_phase_readout_intertwines
+    (mass px py pz : ℂ) (hmass : mass ≠ 0)
+    (phase : UniformTwoChannelPhase) :
+    cubicalPhaseReadout mass px py pz
+        (uniformTwoChannelKleinGordonVector mass px py pz phase) =
+      fun component =>
+        -I * cubicalStandardHamiltonian mass px py pz
+          (cubicalPhaseReadout mass px py pz phase) component := by
+  have hI3 : I ^ 3 = -I := by
+    rw [pow_succ, Complex.I_sq]
+    ring
+  funext component
+  fin_cases component <;>
+    simp [cubicalPhaseReadout, cubicalPhaseLower, cubicalSpatialLower,
+      cubicalUpperEmbedding, uniformTwoChannelKleinGordonVector,
+      cubicalStandardHamiltonian, cubicalStandardSpatial,
+      cubicalStandardBeta, cubicalStandardAlphaX,
+      cubicalStandardAlphaY, cubicalStandardAlphaZ] <;>
+    field_simp [hmass] <;>
+    ring_nf <;> simp only [Complex.I_sq, hI3] <;> ring
+
+theorem cubical_phase_readout_injective
+    (mass px py pz : ℂ) (hmass : mass ≠ 0) :
+    Function.Injective (cubicalPhaseReadout mass px py pz) := by
+  intro first second h
+  have h0 := congrFun h 0
+  have h1 := congrFun h 1
+  have h2 := congrFun h 2
+  have h3 := congrFun h 3
+  have hpos0 : first.1 0 = second.1 0 := by
+    simp [cubicalPhaseReadout] at h0 h2
+    linear_combination (h0 - h2) / 2
+  have hpos1 : first.1 1 = second.1 1 := by
+    simp [cubicalPhaseReadout] at h1 h3
+    linear_combination (h1 - h3) / 2
+  have hposition : first.1 = second.1 := by
+    funext component
+    fin_cases component
+    · exact hpos0
+    · exact hpos1
+  have hlower0 :
+      cubicalPhaseLower mass px py pz first 0 =
+        cubicalPhaseLower mass px py pz second 0 := by
+    simp only [cubicalPhaseReadout] at h0
+    rw [hpos0] at h0
+    exact add_left_cancel h0
+  have hlower1 :
+      cubicalPhaseLower mass px py pz first 1 =
+        cubicalPhaseLower mass px py pz second 1 := by
+    simp only [cubicalPhaseReadout] at h1
+    rw [hpos1] at h1
+    exact add_left_cancel h1
+  apply Prod.ext
+  · exact hposition
+  · funext component
+    have hlower :
+        cubicalPhaseLower mass px py pz first component =
+          cubicalPhaseLower mass px py pz second component := by
+      fin_cases component
+      · exact hlower0
+      · exact hlower1
+    simp only [cubicalPhaseLower] at hlower
+    have hnTimesMass := (div_eq_div_iff hmass hmass).mp hlower
+    have hn := mul_right_cancel₀ hmass hnTimesMass
+    rw [hposition] at hn
+    have hi : I * first.2 component = I * second.2 component :=
+      add_right_cancel hn
+    exact mul_left_cancel₀ I_ne_zero hi
+
+def cubicalStandardPosition (z : CubicalCell4) : UniformCell2
+  | 0 => (z 0 - z 2) / 2
+  | _ => (z 1 - z 3) / 2
+
+def cubicalStandardLower (z : CubicalCell4) : UniformCell2
+  | 0 => (z 0 + z 2) / 2
+  | _ => (z 1 + z 3) / 2
+
+def cubicalPhaseReadoutInverse
+    (mass px py pz : ℂ) (z : CubicalCell4) : UniformTwoChannelPhase :=
+  let position := cubicalStandardPosition z
+  (position, fun component =>
+    -I * (mass * cubicalStandardLower z component -
+      cubicalSpatialLower px py pz position component))
+
+theorem cubical_phase_readout_left_inverse
+    (mass px py pz : ℂ) (hmass : mass ≠ 0)
+    (phase : UniformTwoChannelPhase) :
+    cubicalPhaseReadoutInverse mass px py pz
+        (cubicalPhaseReadout mass px py pz phase) = phase := by
+  have hposition :
+      cubicalStandardPosition (cubicalPhaseReadout mass px py pz phase) =
+        phase.1 := by
+    funext component
+    fin_cases component <;>
+      simp [cubicalStandardPosition, cubicalPhaseReadout]
+  apply Prod.ext
+  · exact hposition
+  · funext component
+    rw [show (cubicalPhaseReadoutInverse mass px py pz
+        (cubicalPhaseReadout mass px py pz phase)).2 component =
+      -I * (mass * cubicalStandardLower
+          (cubicalPhaseReadout mass px py pz phase) component -
+        cubicalSpatialLower px py pz
+          (cubicalStandardPosition
+            (cubicalPhaseReadout mass px py pz phase)) component) by rfl,
+      hposition]
+    fin_cases component <;>
+      simp [cubicalStandardLower, cubicalPhaseReadout,
+        cubicalPhaseLower] <;>
+      field_simp [hmass] <;>
+      ring_nf <;> rw [Complex.I_sq] <;> ring
+
+theorem cubical_phase_readout_right_inverse
+    (mass px py pz : ℂ) (hmass : mass ≠ 0)
+    (z : CubicalCell4) :
+    cubicalPhaseReadout mass px py pz
+        (cubicalPhaseReadoutInverse mass px py pz z) = z := by
+  funext component
+  fin_cases component <;>
+    simp [cubicalPhaseReadoutInverse, cubicalStandardPosition,
+      cubicalStandardLower, cubicalPhaseReadout, cubicalPhaseLower] <;>
+    field_simp [hmass] <;>
+    ring_nf <;> rw [Complex.I_sq] <;> ring
+
+theorem cubical_phase_readout_bijective
+    (mass px py pz : ℂ) (hmass : mass ≠ 0) :
+    Function.Bijective (cubicalPhaseReadout mass px py pz) := by
+  constructor
+  · exact cubical_phase_readout_injective mass px py pz hmass
+  · intro z
+    exact ⟨cubicalPhaseReadoutInverse mass px py pz z,
+      cubical_phase_readout_right_inverse mass px py pz hmass z⟩
+
+theorem uniform_action_to_standard_injective
+    (r : ℝ) (hr : r ≠ 0) (momentum : LatticeMomentum) :
+    Function.Injective (uniformActionToStandardDirac r momentum) := by
+  exact cubical_phase_readout_injective (r : ℂ)
+    (uniformContinuumPx momentum)
+    (uniformContinuumPy momentum)
+    (uniformContinuumPz momentum) (by exact_mod_cast hr)
+
+theorem uniform_action_to_standard_bijective
+    (r : ℝ) (hr : r ≠ 0) (momentum : LatticeMomentum) :
+    Function.Bijective (uniformActionToStandardDirac r momentum) := by
+  exact cubical_phase_readout_bijective (r : ℂ)
+    (uniformContinuumPx momentum)
+    (uniformContinuumPy momentum)
+    (uniformContinuumPz momentum) (by exact_mod_cast hr)
+
+/-- The same action-derived flow in conventional four-component coordinates,
+where alpha and beta are downstream coordinates on pure cube incidence. -/
+theorem uniform_action_tangent_intertwines_cubical_dirac
+    (r : ℝ) (hr : r ≠ 0) (momentum : LatticeMomentum)
+    (phase : UniformTwoChannelPhase) :
+    uniformActionToStandardDirac r momentum
+        (uniformVacuumContinuumGenerator r momentum phase) =
+      fun component =>
+        -I * cubicalStandardHamiltonian (r : ℂ)
+          (uniformContinuumPx momentum)
+          (uniformContinuumPy momentum)
+          (uniformContinuumPz momentum)
+          (uniformActionToStandardDirac r momentum phase) component := by
+  unfold uniformActionToStandardDirac
+  rw [uniform_continuum_generator_is_kg]
+  exact cubical_phase_readout_intertwines
+    (r : ℂ) (uniformContinuumPx momentum)
+    (uniformContinuumPy momentum) (uniformContinuumPz momentum)
+    (by exact_mod_cast hr) phase
+
+/-- Both native cubical flavor copies carry that same derived four-component
+operator.  Nothing selects or discards either copy. -/
+theorem uniform_action_dirac_has_both_cubical_copies
+    (r : ℝ) (momentum : LatticeMomentum)
+    (phase : UniformTwoChannelPhase) :
+    (cubicalNativeHamiltonian (r : ℂ)
+        (uniformContinuumPx momentum)
+        (uniformContinuumPy momentum)
+        (uniformContinuumPz momentum)
+        (cubicalDiracEmbedMinus
+          (uniformActionToStandardDirac r momentum phase)) =
+      cubicalDiracEmbedMinus
+        (cubicalStandardHamiltonian (r : ℂ)
+          (uniformContinuumPx momentum)
+          (uniformContinuumPy momentum)
+          (uniformContinuumPz momentum)
+          (uniformActionToStandardDirac r momentum phase))) ∧
+    (cubicalNativeHamiltonian (r : ℂ)
+        (uniformContinuumPx momentum)
+        (uniformContinuumPy momentum)
+        (uniformContinuumPz momentum)
+        (cubicalDiracEmbedPlus
+          (uniformActionToStandardDirac r momentum phase)) =
+      cubicalDiracEmbedPlus
+        (cubicalStandardHamiltonian (r : ℂ)
+          (uniformContinuumPx momentum)
+          (uniformContinuumPy momentum)
+          (uniformContinuumPz momentum)
+          (uniformActionToStandardDirac r momentum phase))) := by
+  exact ⟨cubical_hamiltonian_intertwines_minus _ _ _ _ _,
+    cubical_hamiltonian_intertwines_plus _ _ _ _ _⟩
+
+def uniformNativeSpatialDefectPhase
+    (momentum : LatticeMomentum)
+    (phase : UniformTwoChannelPhase) : UniformTwoChannelPhase :=
+  (fun _ => 0,
+    fun component =>
+      -(c19SpatialRemainder momentum : ℂ) * phase.1 component)
+
+/-- Exact finite-spacing statement: the native C19 generator equals the
+continuum generator plus one explicit action-derived spatial defect. -/
+theorem uniform_native_generator_exact_defect
+    (r : ℝ) (momentum : LatticeMomentum)
+    (phase : UniformTwoChannelPhase) :
+    uniformVacuumNativeGenerator r momentum phase =
+      (fun component =>
+        (uniformVacuumContinuumGenerator r momentum phase).1 component +
+          (uniformNativeSpatialDefectPhase momentum phase).1 component,
+       fun component =>
+        (uniformVacuumContinuumGenerator r momentum phase).2 component +
+          (uniformNativeSpatialDefectPhase momentum phase).2 component) := by
+  rw [uniform_native_generator_splits]
+  apply Prod.ext
+  · funext component
+    simp [uniformNativeSpatialDefectPhase]
+  · funext component
+    simp [uniformNativeSpatialDefectPhase]
+    ring
+
 structure FirstPrinciplesFreeDiracCertificate : Prop where
   actionTangentExtracted : ∀ (r eps : ℝ), r ≠ 0 →
     ∀ position velocity momentum site,
@@ -225,4 +612,4 @@ theorem first_principles_free_dirac :
   exactC19Defect := uniform_native_generator_exact_defect
 
 end
-end LeanDirac.V2
+end LeanDirac

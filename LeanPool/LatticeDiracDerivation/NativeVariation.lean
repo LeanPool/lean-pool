@@ -4,47 +4,41 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
--- Upstream source is used under the MIT option in G. D. Partin’s dual license.
-
 module
 
 public import LeanPool.LatticeDiracDerivation.NativeAction
-public import Mathlib.Analysis.Calculus.Deriv.Add
-public import Mathlib.Analysis.Calculus.Deriv.Mul
-public import Mathlib.Analysis.Calculus.Deriv.Pow
 
 /-!
 # Generic first variation of the native two-field action
 
 This module derives the directional derivative of the full native potential.
-It uses the native action and the ordinary derivative rules for its polynomial terms.
+It imports only the native action and therefore carries no prepared rays,
+background, spinor, or downstream Dirac dependency.
 -/
 
 @[expose] public section
 
-namespace LeanDirac.V2
+namespace LeanDirac
 
 variable {Site : Type} {Edge : Type*}
 
 noncomputable section
 open BigOperators
 
-/-- The ordinary real derivative used for first and second variations of the action. -/
 abbrev AnalyticHasDerivAt (f : ℝ → ℝ) (f' x : ℝ) : Prop :=
-  HasDerivAt f f' x
+  @HasDerivAt ℝ inferInstance ℝ
+    Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule
+    inferInstance inferInstance f f' x
 
-/-- The real bilinear pairing underlying the Hermitian product on the native fields. -/
 def c3RealPair (u v : C3) : ℝ :=
   ∑ component, (u component * star (v component)).re
 
-/-- Componentwise addition of native complex three-vectors. -/
 def c3Add (u v : C3) : C3 := fun component => u component + v component
 
-/-- Multiply a complex three-vector by a real variation parameter. -/
 def c3ScaleReal (a : ℝ) (u : C3) : C3 :=
   fun component => (a : ℂ) * u component
 
-/-- A second-order test curve with specified constant, linear, and quadratic coefficients. -/
 def c3QuadraticLine (u v q : C3) (eps : ℝ) : C3 :=
   c3Add (c3Add u (c3ScaleReal eps v)) (c3ScaleReal (eps ^ 2) q)
 
@@ -84,7 +78,6 @@ theorem density_quadratic_line_hasDerivAt (u v q : C3) :
     simp only [Pi.add_apply, id_eq]
   · norm_num
 
-/-- The zero complex three-vector used outside the chosen native field direction. -/
 def c3Zero : C3 := fun _ => 0
 
 @[simp] theorem c3_scale_zero (a : ℝ) : c3ScaleReal a c3Zero = c3Zero := by
@@ -99,22 +92,18 @@ def c3Zero : C3 := fun _ => 0
   funext component
   simp [c3Add, c3Zero]
 
-/-- The affine line through a native three-vector in a given direction. -/
 def c3Line (u v : C3) (eps : ℝ) : C3 :=
   c3Add u (c3ScaleReal eps v)
 
-/-- The componentwise affine perturbation of both native configuration fields. -/
 def stateLine (state direction : State Site) (eps : ℝ) : State Site where
   psi site := c3Line (state.psi site) (direction.psi site) eps
   chi site := c3Line (state.chi site) (direction.chi site) eps
 
-/-- The coefficient linear in the perturbation in the exterior product of two fields. -/
 def wedgeFirstVariation (state direction : State Site) (site : Site) : C3 :=
   c3Add
     (wedge (direction.chi site) (state.psi site))
     (wedge (state.chi site) (direction.psi site))
 
-/-- The quadratic coefficient in the exterior product along a linear perturbation. -/
 def wedgeSecondVariation (direction : State Site) (site : Site) : C3 :=
   wedge (direction.chi site) (direction.psi site)
 
@@ -132,20 +121,17 @@ theorem wedge_state_line_exact (state direction : State Site)
       wedgeFirstVariation, wedgeSecondVariation, wedge] <;>
     ring
 
-/-- The change of the exterior-area quantities between the two ends of a bond. -/
 def bondAreaDifference (state : State Site) (edge : Bond Site) : C3 :=
   difference
     (wedge (state.chi edge.source) (state.psi edge.source))
     (wedge (state.chi edge.target) (state.psi edge.target))
 
-/-- The first variation of the exterior-area difference of a bond. -/
 def bondAreaFirstVariation (state direction : State Site)
     (edge : Bond Site) : C3 :=
   difference
     (wedgeFirstVariation state direction edge.source)
     (wedgeFirstVariation state direction edge.target)
 
-/-- The quadratic coefficient of the exterior-area difference along an affine state line. -/
 def bondAreaSecondVariation (direction : State Site)
     (edge : Bond Site) : C3 :=
   difference
@@ -165,7 +151,6 @@ theorem bond_area_state_line_exact (state direction : State Site)
     bondAreaFirstVariation, bondAreaSecondVariation]
   ring_nf
 
-/-- The real first variation of the weighted exterior-area bond energy. -/
 def exteriorAreaBondFirstVariation (chi0 : ℝ)
     (state direction : State Site) (edge : Bond Site) : ℝ :=
   edge.weight / chi0 ^ 2 *
@@ -191,7 +176,6 @@ theorem exterior_area_bond_hasDerivAt (chi0 : ℝ)
   · unfold exteriorAreaBondFirstVariation
     ring
 
-/-- The directional derivative of the on-site part of the reciprocal potential. -/
 def sitePotentialFirstVariation (chi0 : ℝ)
     (state direction : State Site) (site : Site) : ℝ :=
   let rhoPsi := density (state.psi site)
@@ -234,7 +218,6 @@ theorem site_potential_hasDerivAt (chi0 : ℝ)
     simp [stateLine, c3Line]
     ring
 
-/-- The sum of the on-site and bond variations of the native potential. -/
 def potentialFirstVariation [Fintype Site] [Fintype Edge]
     (chi0 : ℝ) (state direction : State Site)
     (bond : Edge → Bond Site) : ℝ :=
@@ -261,4 +244,4 @@ theorem potential_hasDerivAt [Fintype Site] [Fintype Edge]
   · rfl
 
 end
-end LeanDirac.V2
+end LeanDirac

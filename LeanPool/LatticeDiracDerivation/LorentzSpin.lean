@@ -4,35 +4,29 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
--- Upstream source is used under the MIT option in G. D. Partin's dual license.
-
 module
 
 public import LeanPool.LatticeDiracDerivation.CompleteFreeDirac
 
 /-!
-# Lorentz covariance and spin one-half from the V2 cubical root
+# Lorentz covariance and spin one-half from the cubical root
 
 This module is downstream of the complete free-Dirac theorem.  It changes no
 native field, action term, stencil, update, vacuum, or readout.  The rotation
 generators are constructed from the same signed cube-incidence operators that
-produce the V2 Clifford root.  The boost generators are then constructed from
+produce the action-to-Dirac Clifford root. The boost generators are then constructed from
 the already-derived transport operators.
 -/
 
 @[expose] public section
 
-namespace LeanDirac.V2
+namespace LeanDirac
 
 open Complex BigOperators
 noncomputable section
 
-attribute [local simp] cubicalIncidenceSignInteger
-
 /-! ## Native oriented planes and the derived half scale -/
 
-/-- Oriented plane bivector formed by composing the two cubical transport
-operators perpendicular to `axis`. -/
 def cubicalPlaneBivector
     (axis : Fin 3) (amplitude : CubicalCell8) : CubicalCell8 :=
   match axis with
@@ -40,8 +34,6 @@ def cubicalPlaneBivector
   | 1 => cubicalGamma 2 (cubicalGamma 0 amplitude)
   | _ => cubicalGamma 0 (cubicalGamma 1 amplitude)
 
-/-- Hermitian-oriented plane operator obtained from the native cubical
-bivector. -/
 def cubicalSigma
     (axis : Fin 3) (amplitude : CubicalCell8) : CubicalCell8 :=
   fun corner => -I * cubicalPlaneBivector axis amplitude corner
@@ -120,13 +112,10 @@ theorem cubical_sigma_02_product (amplitude : CubicalCell8) :
       cubicalIncidenceSign, cubicalFlip, cubicalFlip0, cubicalFlip1,
       cubicalFlip2, cubicalBit0, cubicalBit1]
 
-/-- Cubical spin candidate with an arbitrary real normalization scale. -/
 def scaledCubicalSpin
     (scale : ℝ) (axis : Fin 3) (amplitude : CubicalCell8) : CubicalCell8 :=
   fun corner => (scale : ℂ) * cubicalSigma axis amplitude corner
 
-/-- States that the three scaled cubical spin candidates close with the
-standard cyclic commutator normalization. -/
 def cubicalSpinClosureAtScale (scale : ℝ) : Prop :=
   ∀ amplitude : CubicalCell8,
     (fun corner =>
@@ -134,8 +123,6 @@ def cubicalSpinClosureAtScale (scale : ℝ) : Prop :=
         scaledCubicalSpin scale 1 (scaledCubicalSpin scale 0 amplitude) corner) =
       fun corner => I * scaledCubicalSpin scale 2 amplitude corner
 
-/-- Constant amplitude used as a nonzero witness when identifying the native
-spin normalization. -/
 def cubicalUniformAmplitude : CubicalCell8 := fun _ => 1
 
 /-- Operational rotation criterion inside the local oriented-plane bivector
@@ -234,7 +221,7 @@ theorem cubical_spin_closure_iff_scale_equation (scale : ℝ) :
         cubicalFlip, cubicalFlip0, cubicalFlip1, cubicalFlip2,
         cubicalBit0, cubicalBit1] using hcomponent
     apply_fun Complex.re at hreduced
-    norm_num [Complex.mul_re] at hreduced
+    norm_num at hreduced
     nlinarith [hreduced]
   · intro hscale amplitude
     rw [cubical_scaled_spin_commutator_01]
@@ -243,7 +230,6 @@ theorem cubical_spin_closure_iff_scale_equation (scale : ℝ) :
     simp [scaledCubicalSpin]
     ring
 
-/-- A nonzero spin scale whose generators satisfy cubical spin closure. -/
 def admissibleCubicalSpinScale (scale : ℝ) : Prop :=
   scale ≠ 0 ∧ cubicalSpinClosureAtScale scale
 
@@ -272,7 +258,6 @@ theorem exists_unique_admissible_cubical_spin_scale :
 
 /- The normalization used below is selected from the proved unique native
 closure condition.  It is not a separately supplied half-angle constant. -/
-/-- The unique admissible normalization selected by cubical spin closure. -/
 def nativeCubicalSpinScale : ℝ :=
   Classical.choose exists_unique_admissible_cubical_spin_scale
 
@@ -290,7 +275,6 @@ theorem native_cubical_spin_is_operational_rotation :
   rw [native_cubical_spin_scale_eq_half]
   exact cubical_operational_rotation_scale_half
 
-/-- Native cubical spin generator using the closure-selected scale. -/
 def cubicalSpin
     (axis : Fin 3) (amplitude : CubicalCell8) : CubicalCell8 :=
   scaledCubicalSpin nativeCubicalSpinScale axis amplitude
@@ -350,10 +334,8 @@ theorem cubical_spin_casimir (amplitude : CubicalCell8) :
     congrFun (cubical_spin_component_square 2 amplitude) corner]
   ring
 
-/-! ## The same rotation representation in the V2 standard coordinates -/
+/-! ## The same rotation representation in standard Dirac coordinates -/
 
-/-- Cubical transport generator expressed in the standard four-component
-coordinates of the free Dirac sector. -/
 def standardCubicalGamma
     (axis : Fin 3) (z : CubicalCell4) : CubicalCell4 :=
   match axis with
@@ -361,7 +343,6 @@ def standardCubicalGamma
   | 1 => fun component => -cubicalStandardAlphaY z component
   | _ => fun component => -cubicalStandardAlphaX z component
 
-/-- Oriented plane bivector in standard four-component coordinates. -/
 def standardCubicalPlaneBivector
     (axis : Fin 3) (z : CubicalCell4) : CubicalCell4 :=
   match axis with
@@ -369,7 +350,6 @@ def standardCubicalPlaneBivector
   | 1 => standardCubicalGamma 2 (standardCubicalGamma 0 z)
   | _ => standardCubicalGamma 0 (standardCubicalGamma 1 z)
 
-/-- Native cubical spin generator in standard four-component coordinates. -/
 def standardCubicalSpin
     (axis : Fin 3) (z : CubicalCell4) : CubicalCell4 :=
   fun component =>
@@ -408,7 +388,6 @@ theorem cubical_spin_intertwines_plus
       cubicalBit0, cubicalBit1] <;>
     ring_nf <;> simp <;> ring
 
-/-- Coordinate basis vector of the standard four-component cell space. -/
 def standardCell4Basis (basis : Fin 4) : CubicalCell4 :=
   fun component => if component = basis then 1 else 0
 
@@ -474,7 +453,6 @@ theorem cubical_spin_preserves_plus_copy
 
 /-! ## Continuous rotations and the double-valued return -/
 
-/-- Finite cubical rotation generated directly by a native oriented plane. -/
 def cubicalContinuousTurn
     (angle : ℝ) (axis : Fin 3) (amplitude : CubicalCell8) : CubicalCell8 :=
   fun corner =>
@@ -482,7 +460,6 @@ def cubicalContinuousTurn
       (Real.sin (nativeCubicalSpinScale * angle) : ℂ) *
         cubicalPlaneBivector axis amplitude corner
 
-/-- Four-component rotor with explicitly supplied half-angle coefficients. -/
 def standardCubicalRotorCoefficients
     (cosHalf sinHalf : ℝ) (axis : Fin 3)
     (z : CubicalCell4) : CubicalCell4 :=
@@ -506,7 +483,6 @@ theorem standard_cubical_rotor_coefficients_preserves_density
       Complex.mul_re, Complex.mul_im, Fin.sum_univ_four] <;>
     nlinarith
 
-/-- Finite cubical rotation in standard four-component coordinates. -/
 def standardCubicalContinuousTurn
     (angle : ℝ) (axis : Fin 3) (z : CubicalCell4) : CubicalCell4 :=
   standardCubicalRotorCoefficients
@@ -514,7 +490,7 @@ def standardCubicalContinuousTurn
     (Real.sin (nativeCubicalSpinScale * angle)) axis z
 
 /-- The finite rotor preserves the same positive four-component density used
-by the V2 current bridge.  Thus the rotation is unitary for the already-derived
+by the action-to-Dirac current bridge. Thus the rotation is unitary for the already-derived
 Dirac readout, rather than merely having the right return period. -/
 theorem standard_cubical_continuous_turn_preserves_density
     (angle : ℝ) (axis : Fin 3) (z : CubicalCell4) :
@@ -683,12 +659,10 @@ theorem cubical_continuous_turn_intertwines_plus
 
 /-! ## Lorentz boosts from the already-derived transport operators -/
 
-/-- Boost generator on the native eight-corner cubical amplitude. -/
 def cubicalBoost
     (axis : Fin 3) (amplitude : CubicalCell8) : CubicalCell8 :=
   fun corner => (I / 2) * cubicalGamma axis amplitude corner
 
-/-- Boost generator in standard four-component coordinates. -/
 def standardCubicalBoost
     (axis : Fin 3) (z : CubicalCell4) : CubicalCell4 :=
   fun component => (I / 2) * standardCubicalGamma axis z component
@@ -849,11 +823,9 @@ theorem standard_spin_rotates_transport_20 (z : CubicalCell4) :
 `CovariantFreeDirac`; keeping the oriented basis here makes the native cube
 incidence signs explicit. -/
 
-/-- Time-directed gamma action in the oriented cubical basis. -/
 def orientedCubicalGammaTime (z : CubicalCell4) : CubicalCell4 :=
   cubicalStandardBeta z
 
-/-- Spatial gamma action in the oriented cubical basis. -/
 def orientedCubicalGammaSpace
     (axis : Fin 3) (z : CubicalCell4) : CubicalCell4 :=
   orientedCubicalGammaTime (standardCubicalGamma axis z)
@@ -952,7 +924,6 @@ theorem oriented_dirac_symbol_rotation_covariant
 def cubicalMomentumBoostEnergy
     (axis : Fin 3) (momentum : Fin 3 → ℂ) : ℂ := momentum axis
 
-/-- Infinitesimal spatial-momentum change produced by a boost along `axis`. -/
 def cubicalMomentumBoostSpace
     (axis : Fin 3) (energy : ℂ) : Fin 3 → ℂ :=
   fun other => if other = axis then energy else 0
@@ -981,7 +952,6 @@ theorem oriented_dirac_symbol_boost_covariant
 
 /-! ## Pauli--Lubanski vector from momentum and Lorentz generators -/
 
-/-- Time component of the cubical Pauli--Lubanski operator. -/
 def cubicalPauliLubanskiTime
     (momentum : Fin 3 → ℂ) (z : CubicalCell4) : CubicalCell4 :=
   fun component =>
@@ -989,7 +959,6 @@ def cubicalPauliLubanskiTime
       momentum 1 * standardCubicalSpin 1 z component +
       momentum 2 * standardCubicalSpin 2 z component
 
-/-- Spatial momentum crossed with the cubical boost generators. -/
 def cubicalMomentumCrossBoost
     (momentum : Fin 3 → ℂ) (axis : Fin 3)
     (z : CubicalCell4) : CubicalCell4 :=
@@ -1004,7 +973,6 @@ def cubicalMomentumCrossBoost
       momentum 0 * standardCubicalBoost 1 z component -
         momentum 1 * standardCubicalBoost 0 z component
 
-/-- Spatial component of the cubical Pauli--Lubanski operator. -/
 def cubicalPauliLubanskiSpace
     (energy : ℂ) (momentum : Fin 3 → ℂ) (axis : Fin 3)
     (z : CubicalCell4) : CubicalCell4 :=
@@ -1139,7 +1107,6 @@ theorem cubical_pauli_lubanski_orthogonal
     simp [cubicalPauliLubanskiTime, cubicalPauliLubanskiSpace,
       cubicalMomentumCrossBoost] <;> ring
 
-/-- Minkowski square of the cubical Pauli--Lubanski operator. -/
 def cubicalPauliLubanskiSquare
     (energy : ℂ) (momentum : Fin 3 → ℂ)
     (z : CubicalCell4) : CubicalCell4 :=
@@ -1177,10 +1144,8 @@ theorem rest_pauli_lubanski_spin_half
       cubicalStandardAlphaY, cubicalStandardAlphaZ] <;>
     ring_nf <;> norm_num [pow_succ, Complex.I_sq] <;> ring
 
-/-! ## Cumulative theorem -/
+/-! ## Complete Lorentz and spin certificate -/
 
-/-- Cumulative certificate connecting the prior free-Dirac result to the
-derived cubical Lorentz and spin-one-half representation. -/
 structure LorentzSpinHalfCertificate : Prop where
   priorFreeDirac : CompleteFreeDiracCertificate
   nativePlaneSquare : ∀ axis amplitude,
@@ -1466,4 +1431,4 @@ theorem lorentz_spin_half_from_native_action :
   restPauliLubanskiCasimir := rest_pauli_lubanski_spin_half
 
 end
-end LeanDirac.V2
+end LeanDirac
