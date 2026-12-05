@@ -36,6 +36,9 @@ summary: >-
   The inverse metric in preferred coordinates is smooth and represents the manifold
   gradient pairing. With the weighted volume density it gives a uniformly elliptic
   coefficient on compact subsets of the chart.
+  Compactly supported smooth chart tests extend by zero to manifold tests.
+  Pairing these tests with the weighted diffusion core energy or with L² data
+  gives the corresponding weighted integrals in chart coordinates.
 branch: probability theory
 entry_module: LeanPool.CutoffRigidity
 authors:
@@ -89,6 +92,9 @@ main_declarations:
 - CutoffRigidity.Riemann.Diff.contDiffOn_chartCoeff
 - CutoffRigidity.Riemann.Diff.carre_chart_formula
 - CutoffRigidity.Riemann.Diff.weightedChartCoeff_uniform_ellipticity
+- CutoffRigidity.Riemann.Diff.chartExtend_mem
+- CutoffRigidity.Riemann.Diff.inner_lp_chartTestFn
+- CutoffRigidity.Riemann.Diff.coreEnergy_chartTestFn
 main_results:
 - declaration: CutoffRigidity.normalized_convexInteraction_theorem
   informal: >-
@@ -263,6 +269,25 @@ main_results:
     CutoffRigidity/Riemann/DiffReg1.lean uses the pointwise weighted lower bound.
     The Lean Pool port adds the uniform estimate by minimizing a positive continuous
     lower bound on each compact subset.
+- declaration: CutoffRigidity.Riemann.Diff.chartExtend_mem
+  informal: >-
+    A smooth function supported in a compact subset of a chart target pulls back
+    to a smooth compactly supported manifold test by zero extension. Its support
+    stays in the chart source.
+  source_ref: CutoffRigidity/Riemann/DiffChart5.lean in the pinned upstream revision.
+- declaration: CutoffRigidity.Riemann.Diff.inner_lp_chartTestFn
+  informal: >-
+    The weighted L² pairing of data with a chart test is the integral of the
+    product of the coordinate data, test, and weighted chart density.
+  source_ref: CutoffRigidity/Riemann/DiffChart5.lean in the pinned upstream revision.
+- declaration: CutoffRigidity.Riemann.Diff.coreEnergy_chartTestFn
+  informal: >-
+    The diffusion operator core energy against a chart test is the divergence-form
+    pairing of coordinate gradients under the density-weighted inverse metric.
+  source_ref: >-
+    The integrated gradient identity is integral_carre_chart in
+    CutoffRigidity/Riemann/DiffChart.lean. The chart test is constructed in
+    CutoffRigidity/Riemann/DiffChart5.lean in the pinned upstream revision.
 tags:
 - curvature
 - spectral-gap
