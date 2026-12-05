@@ -33,7 +33,8 @@ namespace BakerLinearForms
 open Module
 
 open Transcendence Transcendence.BakerNumberFieldBasis in
-/-- **Baker's theorem** (Baker 1967, Part III), qualitative, with a constant term. If `λ₁, …, λₙ` are
+/-- **Baker's theorem** (Baker 1967, Part III), qualitative, with a constant term.
+If `λ₁, …, λₙ` are
 logarithms of algebraic numbers, linearly independent over `ℚ`, and `β₀, …, βₙ` are algebraic
 numbers, not all zero, then `β₀ + β₁ λ₁ + ⋯ + βₙ λₙ ≠ 0`. -/
 theorem baker_linear_forms_in_logarithms_theorem (n : ℕ) (l : Fin n → ℂ)
