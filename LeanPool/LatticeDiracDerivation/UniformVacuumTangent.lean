@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.NativeVariation
@@ -79,6 +85,7 @@ def uniformTransverseState (r eps : ℝ) (f g : Site → ℂ) : State Site where
     else 0
   chi := fun _ component => if component = 2 then (r : ℂ) else 0
 
+/-- The native velocity with only the two transverse components varying. -/
 def uniformTransverseVelocity (eps : ℝ) (fDot gDot : Site → ℂ) :
     Velocity Site where
   psiDot := fun site component =>
@@ -242,6 +249,7 @@ theorem uniform_transverse_bond_energy
   field_simp [hr2]
   ring
 
+/-- The energy from a scalar transverse increment on a weighted bond. -/
 def uniformScalarBondEnergy (weight : ℝ) (source target : ℂ) : ℝ :=
   weight / 2 * Complex.normSq (source - target)
 
@@ -291,6 +299,7 @@ theorem uniform_transverse_potential_expansion
   simp_rw [Finset.sum_add_distrib]
   ring_nf
 
+/-- The transport part of the transverse energy for a character mode. -/
 def uniformTransverseCharacterTransportEnergy
     (r eps : ℝ) (first second : ℂ) (momentum : LatticeMomentum)
     (site : InfiniteCubicSite) : ℝ :=

@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.CovariantSpinors
@@ -24,20 +30,24 @@ namespace LeanDirac
 
 noncomputable section
 
+/-- The two-channel helicity operator for an arbitrary nonzero momentum direction. -/
 def covariantSpinorTwoChannelHelicity
     (radius px py pz : ℝ) (q : UniformCell2) : UniformCell2 :=
   fun component =>
     (-1 / (2 * radius) : ℂ) *
       positivePauliSpatial px py pz q component
 
+/-- The upper two channels of a four-component cubical spinor. -/
 def covariantSpinorUpperChannels (z : CubicalCell4) : UniformCell2
   | 0 => z 0
   | _ => z 1
 
+/-- The lower two channels of a four-component cubical spinor. -/
 def covariantSpinorLowerChannels (z : CubicalCell4) : UniformCell2
   | 0 => z 2
   | _ => z 3
 
+/-- The four-component helicity operator induced by the two-channel action. -/
 def covariantSpinorMomentumHelicity
     (radius px py pz : ℝ) (z : CubicalCell4) : CubicalCell4
   | 0 => covariantSpinorTwoChannelHelicity radius px py pz (covariantSpinorUpperChannels z) 0
@@ -45,6 +55,7 @@ def covariantSpinorMomentumHelicity
   | 2 => covariantSpinorTwoChannelHelicity radius px py pz (covariantSpinorLowerChannels z) 0
   | _ => covariantSpinorTwoChannelHelicity radius px py pz (covariantSpinorLowerChannels z) 1
 
+/-- The projector onto a signed helicity branch. -/
 def covariantSpinorHelicityProjector
     (sign radius px py pz : ℝ) (z : CubicalCell4) : CubicalCell4 :=
   fun component =>
@@ -179,6 +190,7 @@ theorem covariant_spinor_helicity_projector_is_eigenbranch
   rw [hsignC]
   ring
 
+/-- Certificate for arbitrary-momentum helicity projectors and eigenbranches. -/
 structure MomentumHelicityCertificate : Prop where
   square : ∀ radius px py pz,
     radius ^ 2 = px ^ 2 + py ^ 2 + pz ^ 2 → 0 < radius → ∀ z,

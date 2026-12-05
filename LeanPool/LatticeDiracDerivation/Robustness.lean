@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.ScaleIdentifiability
@@ -41,6 +47,7 @@ theorem free_fermion_free_transverse_tangent_uniform_in_B
   periodic_c19_lagrangian_tangent_tends_to_modal
     r B hr mode position velocity
 
+/-- Certificate that both internal cubical copies carry the same rest-sector free dynamics. -/
 structure FreeFermionTwoCopyRestSectorCertificate : Prop where
   spinUpPairMass :
     freeFermionCopyPairHamiltonian (chi0 : ℂ) 0 0 0
@@ -83,6 +90,7 @@ theorem free_fermion_two_copy_rest_sector : FreeFermionTwoCopyRestSectorCertific
   nativeMass := free_fermion_native_rest_mass_is_nineteen
   branchGap := free_fermion_rest_gap_is_thirty_eight
 
+/-- Certificate collecting copy, basis, and perturbative robustness checks for the free sector. -/
 structure RobustnessCertificate : Prop where
   fullFreeChain : CompleteFreeDiracCertificate
   readoutScope : CubicalReadoutCharacterizationCertificate

@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.FirstPrinciplesFreeDirac
@@ -125,6 +131,7 @@ theorem native_continuum_generator_intertwines_cubical_plus
   rw [cubical_dirac_embed_plus_scale]
   rw [cubical_hamiltonian_intertwines_plus]
 
+/-- Add the position and velocity components of two native phases separately. -/
 def uniformPhaseAdd
     (first second : UniformTwoChannelPhase) : UniformTwoChannelPhase :=
   (fun component => first.1 component + second.1 component,
@@ -176,12 +183,14 @@ theorem uniform_native_generator_is_phase_add
   rw [uniform_native_generator_exact_defect]
   rfl
 
+/-- The lattice spatial correction expressed in the negative cube sector. -/
 def nativeCubicalSpatialDefectMinus
     (r : ℝ) (momentum : LatticeMomentum)
     (phase : UniformTwoChannelPhase) : CubicalCell8 :=
   nativeCubicalPhaseEmbedMinus r momentum
     (uniformNativeSpatialDefectPhase momentum phase)
 
+/-- The lattice spatial correction expressed in the positive cube sector. -/
 def nativeCubicalSpatialDefectPlus
     (r : ℝ) (momentum : LatticeMomentum)
     (phase : UniformTwoChannelPhase) : CubicalCell8 :=

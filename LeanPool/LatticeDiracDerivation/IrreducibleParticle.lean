@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.CopyClassification
@@ -24,29 +30,39 @@ namespace LeanDirac
 
 noncomputable section
 
+/-- Two-component positive-energy spin state at rest. -/
 abbrev FreeFermionRestSpinor2 := Fin 2 → ℂ
 
+/--
+Embeds a two-component rest-spin state into the positive-energy half of a
+four-component amplitude.
+-/
 def freeFermionRestPositiveEmbed (z : FreeFermionRestSpinor2) : CubicalCell4
   | 0 => z 0
   | 1 => z 1
   | _ => 0
 
+/-- Reads the positive-energy two-component rest-spin block from a four-component amplitude. -/
 def freeFermionRestPositiveRead (z : CubicalCell4) : FreeFermionRestSpinor2
   | 0 => z 0
   | _ => z 1
 
+/-- Restriction of the derived cubical spin generator to the positive-energy rest sector. -/
 def freeFermionRestSpin (axis : Fin 3) (z : FreeFermionRestSpinor2) : FreeFermionRestSpinor2 :=
   freeFermionRestPositiveRead (standardCubicalSpin axis (freeFermionRestPositiveEmbed z))
 
+/-- Action of a two-by-two complex matrix on the positive-energy rest-spin sector. -/
 def freeFermionSpin2MatrixAction
     (a b c d : ℂ) (z : FreeFermionRestSpinor2) : FreeFermionRestSpinor2
   | 0 => a * z 0 + b * z 1
   | _ => c * z 0 + d * z 1
 
+/-- First standard basis state of the two-component rest-spin sector. -/
 def freeFermionSpin2Basis0 : FreeFermionRestSpinor2
   | 0 => 1
   | _ => 0
 
+/-- Second standard basis state of the two-component rest-spin sector. -/
 def freeFermionSpin2Basis1 : FreeFermionRestSpinor2
   | 0 => 0
   | _ => 1
@@ -95,6 +111,7 @@ theorem free_fermion_rest_spin_commutant_is_scalar
     field_simp at hz1
     simpa using hz1
 
+/-- Certificate for the massive two-state rest-spin representation and its scalar commutant. -/
 structure IrreducibleParticleCertificate : Prop where
   projectors : FreeFermionSpectralProjectorCertificate
   copies : CopyClassificationCertificate

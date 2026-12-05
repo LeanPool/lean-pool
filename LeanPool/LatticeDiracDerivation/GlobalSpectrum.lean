@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.FreeFermionFramework
@@ -11,7 +17,7 @@ public import Mathlib.Analysis.Real.Pi.Bounds
 
 /-! # free-fermion result global spectrum and the finite-C19 first-order obstruction
 
-The unchanged action has an exact scalar finite-C19 normal-mode spectrum.
+The action-derived tangent has an exact scalar finite-C19 normal-mode spectrum.
 The oriented cubical first-order operator derived in the cubical Lorentz/spin
 result instead squares to the quadratic (continuum) C19 symbol.  This file
 proves both statements and
@@ -28,12 +34,15 @@ variable {Mode : Type}
 noncomputable section
 open Complex
 
+/-- Exact squared normal-mode energy of the finite C19 tangent system. -/
 def freeFermionExactC19EnergySq (mass : ℝ) (momentum : LatticeMomentum) : ℝ :=
   uniformVacuumModalSquare mass momentum
 
+/-- Nonnegative square-root branch of the exact finite-C19 normal-mode energy. -/
 def freeFermionExactC19PositiveEnergy (mass : ℝ) (momentum : LatticeMomentum) : ℝ :=
   Real.sqrt (freeFermionExactC19EnergySq mass momentum)
 
+/-- Nonpositive branch of the exact finite-C19 normal-mode energy. -/
 def freeFermionExactC19NegativeEnergy (mass : ℝ) (momentum : LatticeMomentum) : ℝ :=
   -freeFermionExactC19PositiveEnergy mass momentum
 
@@ -132,6 +141,7 @@ theorem free_fermion_oriented_root_exact_at_rest (mass : ℝ) :
   exact (free_fermion_oriented_root_exact_iff_remainder_zero mass (fun _ => 0)).2
     c19_spatial_remainder_zero_at_origin
 
+/-- Brillouin-boundary momentum with first component pi and the other components zero. -/
 def freeFermionPiAxisMomentum : LatticeMomentum := fun axis =>
   if axis = 0 then Real.pi else 0
 
@@ -153,12 +163,14 @@ theorem free_fermion_pi_axis_transport_exact :
     free_fermion_pi_axis_remainder_exact]
   simp [c19QuadraticSymbol, freeFermionPiAxisMomentum]
 
+/-- Predicate that transport coefficients are odd under momentum reversal. -/
 def FreeFermionOddTransportCoefficients {n : Nat}
     (coefficient : LatticeMomentum → Fin n → ℝ) : Prop :=
   ∀ momentum component,
     coefficient (fun axis => -momentum axis) component =
       -coefficient momentum component
 
+/-- Predicate that transport coefficients are two-pi periodic in each momentum axis. -/
 def FreeFermionAxisPeriodicTransportCoefficients {n : Nat}
     (coefficient : LatticeMomentum → Fin n → ℝ) : Prop :=
   ∀ momentum component axis,
@@ -211,6 +223,7 @@ theorem free_fermion_no_odd_periodic_sum_of_squares_factorization
     norm_num
   linarith
 
+/-- Weighted Fourier difference carried by one directed C19 bond. -/
 def freeFermionC19BondDifference
     (momentum : LatticeMomentum) (direction : C19Neighbor) : ℂ :=
   (Real.sqrt (c19Weight direction) : ℂ) *
@@ -251,9 +264,11 @@ theorem free_fermion_no_global_exact_local_oriented_root :
     1 freeFermionPiAxisMomentum).1 (hglobal 1 freeFermionPiAxisMomentum)
   exact free_fermion_pi_axis_remainder_nonzero hzero
 
+/-- Continuum squared energy formed from mass and three momentum components. -/
 def freeFermionContinuumEnergySq (mass px py pz : ℝ) : ℝ :=
   mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2
 
+/-- Standard four-component continuum Hamiltonian inherited from the cubical Clifford operators. -/
 def freeFermionContinuumHamiltonian
     (mass px py pz : ℝ) (z : CubicalCell4) : CubicalCell4 :=
   cubicalStandardHamiltonian (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ) z
@@ -299,6 +314,7 @@ theorem free_fermion_rest_hamiltonian_square (mass : ℝ) (z : CubicalCell4) :
   simpa [freeFermionContinuumEnergySq] using
     free_fermion_continuum_hamiltonian_square mass 0 0 0 z
 
+/-- Certificate comparing the exact finite-C19 spectrum with the scoped continuum Clifford root. -/
 structure GlobalSpectrumCertificate : Prop where
   framework : FreeFermionFrameworkCertificate
   exactFiniteEnergyNonnegative : ∀ mass momentum,

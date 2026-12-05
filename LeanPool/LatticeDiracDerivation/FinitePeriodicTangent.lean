@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.UniformVacuumEulerLagrange
@@ -34,6 +40,7 @@ The neighbor law is precisely the definition of compatibility between the
 real momentum chart and the finite torus. -/
 structure PeriodicC19FourierMode (L : ℕ) [NeZero L]
     (momentum : LatticeMomentum) where
+  /-- The complex value of the mode at each site of the finite periodic lattice. -/
   character : PeriodicCubicSite L → ℂ
   normSq_one : ∀ site, Complex.normSq (character site) = 1
   neighbor_character : ∀ site direction,
@@ -61,7 +68,7 @@ abbrev PeriodicCubicMomentum (L : ℕ) := Fin 3 → ZMod L
 /-- Real momentum chart for a finite-torus label.  The use of `ZMod.val`
 chooses the usual representatives `0,...,L-1`; different representatives
 give the same character. -/
-def periodicQuantizedMomentum (L : ℕ) [NeZero L]
+def periodicQuantizedMomentum (L : ℕ)
     (mode : PeriodicCubicMomentum L) : LatticeMomentum :=
   fun axis => 2 * Real.pi * (mode axis).val / L
 
@@ -130,12 +137,14 @@ def periodicC19QuantizedMode (L : ℕ) [NeZero L]
   normSq_one := periodic_quantized_character_normSq_one L mode
   neighbor_character := periodic_quantized_character_neighbor L mode
 
+/-- Multiply a periodic Fourier character by its scalar amplitude. -/
 def periodicModeField {L : ℕ} [NeZero L]
     {momentum : LatticeMomentum}
     (mode : PeriodicC19FourierMode L momentum) (amplitude : ℂ) :
     PeriodicCubicSite L → ℂ :=
   fun site => mode.character site * amplitude
 
+/-- The native state with two transverse Fourier amplitudes about the axial vacuum. -/
 def periodicModeState {L : ℕ} [NeZero L]
     {momentum : LatticeMomentum}
     (r eps : ℝ) (mode : PeriodicC19FourierMode L momentum)
@@ -144,6 +153,7 @@ def periodicModeState {L : ℕ} [NeZero L]
     (periodicModeField mode (position 0))
     (periodicModeField mode (position 1))
 
+/-- The native velocity with two transverse Fourier amplitudes and a stationary second field. -/
 def periodicModeVelocity {L : ℕ} [NeZero L]
     {momentum : LatticeMomentum}
     (eps : ℝ) (mode : PeriodicC19FourierMode L momentum)
@@ -152,6 +162,7 @@ def periodicModeVelocity {L : ℕ} [NeZero L]
     (periodicModeField mode (velocity 0))
     (periodicModeField mode (velocity 1))
 
+/-- The number of lattice sites used to normalize periodic averages. -/
 def periodicSiteCount (L : ℕ) [NeZero L] : ℝ :=
   Fintype.card (PeriodicCubicSite L)
 
@@ -196,6 +207,7 @@ theorem normSq_one_sub_unit
     nlinarith
   · simp [Complex.normSq, Complex.mul_im]
 
+/-- The involutive permutation that reverses the eighteen C19 offsets. -/
 def c19ReverseEquiv : C19Neighbor ≃ C19Neighbor where
   toFun := c19Reverse
   invFun := c19Reverse
@@ -446,8 +458,9 @@ theorem periodic_c19_lagrangian_tangent_tends_to_modal
     fun_prop
   simpa [ContinuousAt] using hcontinuous
 
+/-- The massive linearized force for a scalar profile on the periodic C19 lattice. -/
 def periodicC19LinearizedAcceleration
-    {L : ℕ} [NeZero L]
+    {L : ℕ}
     (r : ℝ) (field : PeriodicCubicSite L → ℂ)
     (site : PeriodicCubicSite L) : ℂ :=
   -(r ^ 2 : ℂ) * field site -
@@ -555,22 +568,25 @@ theorem periodic_c19_transverse_potential_first_variation
   rw [Finset.mul_sum, Finset.mul_sum]
   ring_nf
 
+/-- The scalar field increment along one oriented periodic lattice edge. -/
 def periodicC19ScalarDifference
-    {L : ℕ} [NeZero L]
+    {L : ℕ}
     (field : PeriodicCubicSite L → ℂ)
     (edge : C19Edge (PeriodicCubicSite L)) : ℂ :=
   field (periodicC19Neighbor L edge.1 edge.2) - field edge.1
 
+/-- The C19 graph Laplacian on a periodic scalar field. -/
 def periodicC19ScalarLaplacian
-    {L : ℕ} [NeZero L]
+    {L : ℕ}
     (field : PeriodicCubicSite L → ℂ)
     (site : PeriodicCubicSite L) : ℂ :=
   ∑ direction : C19Neighbor,
     (c19Weight direction : ℂ) *
       (field site - field (periodicC19Neighbor L site direction))
 
+/-- Reverse a periodic edge by exchanging its endpoints and reversing its offset. -/
 def periodicReverseC19EdgeEquiv
-    (L : ℕ) [NeZero L] :
+    (L : ℕ) :
     C19Edge (PeriodicCubicSite L) ≃ C19Edge (PeriodicCubicSite L) where
   toFun := reverseC19Edge (periodicC19Geometry L)
   invFun := reverseC19Edge (periodicC19Geometry L)
@@ -782,8 +798,9 @@ theorem periodic_c19_transverse_potential_hessian_is_force
     exact (periodic_c19_transverse_quadratic_variation_is_force_pair
       r field direction).symm
 
+/-- A scalar test profile supported at one periodic site. -/
 def periodicSingleSiteScalarDirection
-    {L : ℕ} [NeZero L]
+    {L : ℕ}
     (site : PeriodicCubicSite L) (amplitude : ℂ) :
     PeriodicCubicSite L → ℂ :=
   fun testSite => if testSite = site then amplitude else 0
@@ -811,6 +828,7 @@ theorem periodic_c19_transverse_potential_hessian_localized
     simp [periodicSingleSiteScalarDirection, hne, uniformScalarRealPair]
   · simp
 
+/-- Place a scalar test profile in the second transverse channel. -/
 def periodicSecondTransverseDirection
     {L : ℕ} (field : PeriodicCubicSite L → ℂ) :
     State (PeriodicCubicSite L) where
@@ -953,14 +971,17 @@ theorem periodic_c19_second_transverse_potential_hessian_localized
     simp [periodicSingleSiteScalarDirection, hne, uniformScalarRealPair]
   · simp
 
+/-- The two transverse axes available at the fixed axial vacuum. -/
 abbrev PeriodicTransverseChannel := Fin 2
 
+/-- Place a scalar perturbation in the selected transverse channel of the vacuum. -/
 def periodicTransverseComponentState
     {L : ℕ} (r eps : ℝ) (component : PeriodicTransverseChannel)
     (field : PeriodicCubicSite L → ℂ) : State (PeriodicCubicSite L) :=
   if component = 0 then uniformTransverseState r eps field 0
   else uniformTransverseState r eps 0 field
 
+/-- Place a scalar test direction in the selected transverse channel. -/
 def periodicTransverseComponentDirection
     {L : ℕ} (component : PeriodicTransverseChannel)
     (field : PeriodicCubicSite L → ℂ) : State (PeriodicCubicSite L) :=
@@ -994,6 +1015,170 @@ theorem periodic_c19_transverse_component_hessian_localized
       periodic_c19_second_transverse_potential_hessian_localized
         r hr field site amplitude
 
+private theorem periodic_transverse_site_variation
+    {L : ℕ} (r eps : ℝ)
+    (channel : PeriodicTransverseChannel)
+    (fields : PeriodicTransverseChannel → PeriodicCubicSite L → ℂ)
+    (direction : PeriodicCubicSite L → ℂ)
+    (site : PeriodicCubicSite L) :
+    sitePotentialFirstVariation r
+        (uniformTransverseState r eps (fields 0) (fields 1))
+        (periodicTransverseComponentDirection channel direction) site =
+      eps * r ^ 2 * uniformScalarRealPair (fields channel site) (direction site) +
+        eps ^ 3 *
+          (Complex.normSq (fields 0 site) + Complex.normSq (fields 1 site)) *
+          uniformScalarRealPair (fields channel site) (direction site) := by
+  fin_cases channel <;>
+    simp only [periodicTransverseComponentDirection] <;> norm_num <;>
+    unfold sitePotentialFirstVariation <;>
+    rw [uniform_transverse_psi_density, uniform_transverse_chi_density] <;>
+    simp [uniformTransverseState, periodicFirstTransverseDirection,
+      periodicSecondTransverseDirection, c3RealPair, uniformScalarRealPair,
+      Fin.sum_univ_succ] <;>
+    ring
+
+private theorem periodic_transverse_wedge_variation
+    {L : ℕ} (r eps : ℝ)
+    (channel : PeriodicTransverseChannel)
+    (fields : PeriodicTransverseChannel → PeriodicCubicSite L → ℂ)
+    (direction : PeriodicCubicSite L → ℂ)
+    (site : PeriodicCubicSite L) :
+    wedgeFirstVariation
+        (uniformTransverseState r eps (fields 0) (fields 1))
+        (periodicTransverseComponentDirection channel direction) site =
+      fun component =>
+        if component = channel.succ then -(r : ℂ) * direction site else 0 := by
+  funext component
+  fin_cases channel <;> fin_cases component <;>
+    simp [wedgeFirstVariation, periodicTransverseComponentDirection,
+      uniformTransverseState, periodicFirstTransverseDirection,
+      periodicSecondTransverseDirection, c3Add, wedge, Fin.succ]
+
+private theorem periodic_transverse_bond_variation
+    {L : ℕ} (r eps : ℝ) (hr : r ≠ 0)
+    (channel : PeriodicTransverseChannel)
+    (fields : PeriodicTransverseChannel → PeriodicCubicSite L → ℂ)
+    (direction : PeriodicCubicSite L → ℂ)
+    (edge : Bond (PeriodicCubicSite L)) :
+    exteriorAreaBondFirstVariation r
+        (uniformTransverseState r eps (fields 0) (fields 1))
+        (periodicTransverseComponentDirection channel direction) edge =
+      eps * edge.weight *
+        uniformScalarRealPair
+          (fields channel edge.target - fields channel edge.source)
+          (direction edge.target - direction edge.source) := by
+  unfold exteriorAreaBondFirstVariation bondAreaDifference
+    bondAreaFirstVariation
+  rw [periodic_transverse_wedge_variation,
+    periodic_transverse_wedge_variation]
+  fin_cases channel <;>
+    rw [uniform_transverse_wedge, uniform_transverse_wedge] <;>
+    simp [difference, c3RealPair, uniformScalarRealPair,
+      Fin.sum_univ_succ, Fin.succ] <;>
+    field_simp [hr] <;> ring
+
+/-- Exact first variation with both transverse profiles present, tested in a
+selected channel.  Its linear term proves that the other channel contributes
+no Hessian cross-force; the displayed cubic term records the first nonlinear
+coupling. -/
+theorem periodic_c19_transverse_potential_first_variation_all_channels
+    {L : ℕ} [NeZero L]
+    (r eps : ℝ) (hr : r ≠ 0)
+    (channel : PeriodicTransverseChannel)
+    (fields : PeriodicTransverseChannel → PeriodicCubicSite L → ℂ)
+    (direction : PeriodicCubicSite L → ℂ) :
+    potentialFirstVariation r
+        (uniformTransverseState r eps (fields 0) (fields 1))
+        (periodicTransverseComponentDirection channel direction)
+        (c19Bond (periodicC19Geometry L)) =
+      eps * periodicC19TransverseQuadraticVariation r
+          (fields channel) direction +
+        eps ^ 3 * ∑ site,
+          (Complex.normSq (fields 0 site) +
+            Complex.normSq (fields 1 site)) *
+            uniformScalarRealPair (fields channel site) (direction site) := by
+  unfold potentialFirstVariation periodicC19TransverseQuadraticVariation
+  simp_rw [periodic_transverse_site_variation,
+    periodic_transverse_bond_variation r eps hr]
+  rw [Finset.sum_add_distrib]
+  simp only [Finset.mul_sum]
+  rw [mul_add]
+  rw [Finset.mul_sum, Finset.mul_sum]
+  ring_nf
+
+/-- With both transverse profiles present, the Hessian in either selected
+channel is represented by that channel's sitewise C19 acceleration. -/
+theorem periodic_c19_transverse_potential_hessian_is_force_all_channels
+    {L : ℕ} [NeZero L]
+    (r : ℝ) (hr : r ≠ 0)
+    (channel : PeriodicTransverseChannel)
+    (fields : PeriodicTransverseChannel → PeriodicCubicSite L → ℂ)
+    (direction : PeriodicCubicSite L → ℂ) :
+    AnalyticHasDerivAt
+      (fun eps : ℝ =>
+        potentialFirstVariation r
+          (uniformTransverseState r eps (fields 0) (fields 1))
+          (periodicTransverseComponentDirection channel direction)
+          (c19Bond (periodicC19Geometry L)))
+      (-∑ site,
+        uniformScalarRealPair
+          (periodicC19LinearizedAcceleration r (fields channel) site)
+          (direction site)) 0 := by
+  let q := periodicC19TransverseQuadraticVariation r
+    (fields channel) direction
+  let cubic := ∑ site,
+    (Complex.normSq (fields 0 site) + Complex.normSq (fields 1 site)) *
+      uniformScalarRealPair (fields channel site) (direction site)
+  have hlinear := (hasDerivAt_id (0 : ℝ)).mul_const q
+  have hcubic := (hasDerivAt_pow 3 (0 : ℝ)).mul_const cubic
+  have hsum := hlinear.add hcubic
+  have hfun :
+      (fun eps : ℝ =>
+        potentialFirstVariation r
+          (uniformTransverseState r eps (fields 0) (fields 1))
+          (periodicTransverseComponentDirection channel direction)
+          (c19Bond (periodicC19Geometry L))) =
+      (fun eps : ℝ => eps * q + eps ^ 3 * cubic) := by
+    funext eps
+    exact periodic_c19_transverse_potential_first_variation_all_channels
+      r eps hr channel fields direction
+  rw [hfun]
+  convert hsum using 1
+  · funext eps
+    rfl
+  · dsimp [q]
+    norm_num
+    exact (periodic_c19_transverse_quadratic_variation_is_force_pair
+      r (fields channel) direction).symm
+
+/-- Localized two-profile Hessian theorem.  This is the action-level force
+used by the finite periodic invariant-sector certificate. -/
+theorem periodic_c19_transverse_hessian_localized_all_channels
+    {L : ℕ} [NeZero L]
+    (r : ℝ) (hr : r ≠ 0)
+    (channel : PeriodicTransverseChannel)
+    (fields : PeriodicTransverseChannel → PeriodicCubicSite L → ℂ)
+    (site : PeriodicCubicSite L) (amplitude : ℂ) :
+    AnalyticHasDerivAt
+      (fun eps : ℝ =>
+        potentialFirstVariation r
+          (uniformTransverseState r eps (fields 0) (fields 1))
+          (periodicTransverseComponentDirection channel
+            (periodicSingleSiteScalarDirection site amplitude))
+          (c19Bond (periodicC19Geometry L)))
+      (-uniformScalarRealPair
+        (periodicC19LinearizedAcceleration r (fields channel) site)
+        amplitude) 0 := by
+  have h := periodic_c19_transverse_potential_hessian_is_force_all_channels
+    r hr channel fields (periodicSingleSiteScalarDirection site amplitude)
+  convert h using 1
+  rw [Finset.sum_eq_single site]
+  · simp [periodicSingleSiteScalarDirection]
+  · intro testSite _ hne
+    simp [periodicSingleSiteScalarDirection, hne, uniformScalarRealPair]
+  · simp
+
+/-- The test direction parallel to the vacuum axis of the first field. -/
 def periodicLongitudinalPsiDirection
     {L : ℕ} (field : PeriodicCubicSite L → ℂ) :
     State (PeriodicCubicSite L) where
@@ -1136,8 +1321,9 @@ theorem periodic_c19_action_hessian_mode_force
     AnalyticHasDerivAt
       (fun eps : ℝ =>
         potentialFirstVariation r
-          (periodicTransverseComponentState r eps component
-            (periodicModeField mode (position component)))
+          (uniformTransverseState r eps
+            (periodicModeField mode (position 0))
+            (periodicModeField mode (position 1)))
           (periodicTransverseComponentDirection component
             (periodicSingleSiteScalarDirection site testAmplitude))
           (c19Bond (periodicC19Geometry L)))
@@ -1145,8 +1331,8 @@ theorem periodic_c19_action_hessian_mode_force
         (periodicModeField mode
           ((uniformVacuumModalAcceleration r momentum position) component)
           site) testAmplitude) 0 := by
-  have h := periodic_c19_transverse_component_hessian_localized
-    r hr component (periodicModeField mode (position component))
+  have h := periodic_c19_transverse_hessian_localized_all_channels
+    r hr component (fun channel => periodicModeField mode (position channel))
       site testAmplitude
   rw [periodic_c19_linearized_force_is_modal_acceleration] at h
   exact h

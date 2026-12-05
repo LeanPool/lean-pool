@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.PositiveFrequencyCurrentBridge
@@ -24,16 +30,19 @@ namespace LeanDirac
 open Complex BigOperators
 noncomputable section
 
+/-- Extract the positive-frequency amplitude from native position and velocity. -/
 def nativePositiveAmplitude
     (energy : ℝ) (phase : UniformTwoChannelPhase) : UniformCell2 :=
   fun component =>
     (phase.1 component + I * phase.2 component / (energy : ℂ)) / 2
 
+/-- Extract the negative-frequency amplitude from native position and velocity. -/
 def nativeNegativeAmplitude
     (energy : ℝ) (phase : UniformTwoChannelPhase) : UniformCell2 :=
   fun component =>
     (phase.1 component - I * phase.2 component / (energy : ℂ)) / 2
 
+/-- Reassemble native position and velocity from both frequency branches. -/
 def nativePhaseOfFrequencyAmplitudes
     (energy : ℝ) (positive negative : UniformCell2) :
     UniformTwoChannelPhase :=
@@ -164,6 +173,7 @@ theorem normalized_negative_frequency_is_energy_eigenstate
     ring_nf
     linear_combination (q 1) * hbottomC
 
+/-- Combine both frequency branches by applying the complex-linear readout. -/
 def canonicalSpectralReadout
     (mass energy px py pz : ℝ)
     (phase : UniformTwoChannelPhase) : CubicalCell4 :=
@@ -322,14 +332,17 @@ theorem canonical_spectral_readout_intertwines
   funext component
   ring
 
+/-- Restrict a four-component spinor to its upper two components. -/
 def cubicalCell4Upper (z : CubicalCell4) : UniformCell2
   | 0 => z 0
   | _ => z 1
 
+/-- Restrict a four-component spinor to its lower two components. -/
 def cubicalCell4LowerHalf (z : CubicalCell4) : UniformCell2
   | 0 => z 2
   | _ => z 3
 
+/-- Recover the positive-frequency coefficient from the spinor spectral coordinates. -/
 def spectralPositiveCoordinate
     (mass energy px py pz : ℝ) (z : CubicalCell4) : UniformCell2 :=
   fun component =>
@@ -338,6 +351,7 @@ def spectralPositiveCoordinate
         positivePauliSpatial px py pz (cubicalCell4LowerHalf z) component) /
       (energy : ℂ)
 
+/-- Recover the negative-frequency coefficient from the spinor spectral coordinates. -/
 def spectralNegativeCoordinate
     (mass energy px py pz : ℝ) (z : CubicalCell4) : UniformCell2 :=
   fun component =>
@@ -347,6 +361,7 @@ def spectralNegativeCoordinate
         cubicalCell4LowerHalf z component) /
       (energy : ℂ)
 
+/-- Recover native phase coordinates by extracting and reassembling both branches. -/
 def canonicalSpectralReadoutInverse
     (mass energy px py pz : ℝ) (z : CubicalCell4) :
     UniformTwoChannelPhase :=

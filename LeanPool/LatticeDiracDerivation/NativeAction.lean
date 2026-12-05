@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.ExteriorArea
@@ -20,35 +26,44 @@ variable {Site : Type} {Edge : Type*}
 noncomputable section
 open BigOperators
 
+/-- The on-site potential `(ρχ - chi0 ^ 2) ^ 2 / 4 + ρχ * ρψ / 2 + ρψ ^ 2 / 4`, where `ρψ` and
+`ρχ` are the squared norms of the `psi` and `chi` fields at `site`. -/
 def sitePotential (chi0 : ℝ) (state : State Site) (site : Site) : ℝ :=
   let rhoPsi := density (state.psi site)
   let rhoChi := density (state.chi site)
   (rhoChi - chi0 ^ 2) ^ 2 / 4 + rhoChi * rhoPsi / 2 + rhoPsi ^ 2 / 4
 
+/-- The total potential energy: the sum of `sitePotential` over all sites plus the sum of
+`exteriorAreaBond` over all edges, each edge mapped to a bond by `bond`. -/
 def potential [Fintype Site] [Fintype Edge]
     (chi0 : ℝ) (state : State Site) (bond : Edge → Bond Site) : ℝ :=
   (∑ site, sitePotential chi0 state site) +
     ∑ edge, exteriorAreaBond chi0 state (bond edge)
 
+/-- The Lagrangian, kinetic energy minus potential energy. -/
 def lagrangian [Fintype Site] [Fintype Edge]
     (chi0 B : ℝ) (state : State Site) (velocity : Velocity Site)
     (bond : Edge → Bond Site) : ℝ :=
   kinetic B velocity - potential chi0 state bond
 
+/-- The Hamiltonian, kinetic energy plus potential energy. -/
 def hamiltonian [Fintype Site] [Fintype Edge]
     (chi0 B : ℝ) (state : State Site) (velocity : Velocity Site)
     (bond : Edge → Bond Site) : ℝ :=
   kinetic B velocity + potential chi0 state bond
 
+/-- The potential energy `potential` with edges the directed C19 edges of `geometry`. -/
 def c19Potential [Fintype Site]
     (chi0 : ℝ) (state : State Site) (geometry : C19Lattice Site) : ℝ :=
   potential (Edge := C19Edge Site) chi0 state (c19Bond geometry)
 
+/-- The Lagrangian `lagrangian` with edges the directed C19 edges of `geometry`. -/
 def c19Lagrangian [Fintype Site]
     (chi0 B : ℝ) (state : State Site) (velocity : Velocity Site)
     (geometry : C19Lattice Site) : ℝ :=
   lagrangian (Edge := C19Edge Site) chi0 B state velocity (c19Bond geometry)
 
+/-- The Hamiltonian `hamiltonian` with edges the directed C19 edges of `geometry`. -/
 def c19Hamiltonian [Fintype Site]
     (chi0 B : ℝ) (state : State Site) (velocity : Velocity Site)
     (geometry : C19Lattice Site) : ℝ :=
@@ -62,6 +77,10 @@ def equalMetricReferenceC19Lagrangian [Fintype Site]
     (geometry : C19Lattice Site) : ℝ :=
   c19Lagrangian chi0 chiKineticNormalization state velocity geometry
 
+/--
+Hamiltonian companion of the quartic reference C19 action with the derived
+equal-grade kinetic weight.
+-/
 def equalMetricReferenceC19Hamiltonian [Fintype Site]
     (state : State Site) (velocity : Velocity Site)
     (geometry : C19Lattice Site) : ℝ :=
@@ -120,7 +139,7 @@ theorem c19_hamiltonian_nonnegative [Fintype Site]
 theorem total_capacity_coefficients_unique
     (a mu chi0 : ℝ) (hunit : 4 * a = 1)
     (hvacuum : 2 * mu = chi0 ^ 2) :
-    a = 1 / 4 ∧ mu = chi0 ^ 2 / 2 := by
+    a = 1/4 ∧ mu = chi0 ^ 2/2 := by
   constructor <;> linarith
 
 theorem total_capacity_expansion (rhoChi rhoPsi chi0 : ℝ) :

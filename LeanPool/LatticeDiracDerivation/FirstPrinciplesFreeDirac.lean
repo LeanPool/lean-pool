@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.NativeC19CliffordRoot
@@ -35,12 +41,15 @@ def uniformTwoChannelKleinGordonVector
   (phase.2, fun component =>
     -(mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2) * phase.1 component)
 
+/-- The first physical momentum coordinate, scaled by the C19 propagation speed. -/
 def uniformContinuumPx (momentum : LatticeMomentum) : ℂ :=
   (c19ContinuumSpeed * momentum 0 : ℝ)
 
+/-- The second physical momentum coordinate, scaled by the C19 propagation speed. -/
 def uniformContinuumPy (momentum : LatticeMomentum) : ℂ :=
   (c19ContinuumSpeed * momentum 1 : ℝ)
 
+/-- The third physical momentum coordinate, scaled by the C19 propagation speed. -/
 def uniformContinuumPz (momentum : LatticeMomentum) : ℂ :=
   (c19ContinuumSpeed * momentum 2 : ℝ)
 
@@ -92,6 +101,7 @@ def cubicalSpatialLower
   | _ => orientedCubicalSpatialCoordinates px py pz
       (cubicalUpperEmbedding position) 3
 
+/-- The velocity-dependent two-component coordinate in the native-to-spinor map. -/
 def cubicalPhaseLower
     (mass px py pz : ℂ) (phase : UniformTwoChannelPhase) : UniformCell2 :=
   fun component =>
@@ -124,6 +134,7 @@ def cubicalPhaseReadout
   | 2 => -phase.1 0 + cubicalPhaseLower mass px py pz phase 0
   | _ => -phase.1 1 + cubicalPhaseLower mass px py pz phase 1
 
+/-- The four-component readout with the continuum momentum determined by the action. -/
 def uniformActionToStandardDirac
     (r : ℝ) (momentum : LatticeMomentum)
     (phase : UniformTwoChannelPhase) : CubicalCell4 :=
@@ -250,14 +261,17 @@ theorem cubical_phase_readout_injective
       add_right_cancel hn
     exact mul_left_cancel₀ I_ne_zero hi
 
+/-- Recover the two position coordinates by combining upper and lower spinor components. -/
 def cubicalStandardPosition (z : CubicalCell4) : UniformCell2
   | 0 => (z 0 - z 2) / 2
   | _ => (z 1 - z 3) / 2
 
+/-- Recover the two auxiliary coordinates from sums of spinor components. -/
 def cubicalStandardLower (z : CubicalCell4) : UniformCell2
   | 0 => (z 0 + z 2) / 2
   | _ => (z 1 + z 3) / 2
 
+/-- Recover native position and velocity from the four-component readout. -/
 def cubicalPhaseReadoutInverse
     (mass px py pz : ℂ) (z : CubicalCell4) : UniformTwoChannelPhase :=
   let position := cubicalStandardPosition z
@@ -382,6 +396,7 @@ theorem uniform_action_dirac_has_both_cubical_copies
   exact ⟨cubical_hamiltonian_intertwines_minus _ _ _ _ _,
     cubical_hamiltonian_intertwines_plus _ _ _ _ _⟩
 
+/-- The phase correction whose acceleration component is the C19 spatial remainder. -/
 def uniformNativeSpatialDefectPhase
     (momentum : LatticeMomentum)
     (phase : UniformTwoChannelPhase) : UniformTwoChannelPhase :=
@@ -409,6 +424,7 @@ theorem uniform_native_generator_exact_defect
     simp [uniformNativeSpatialDefectPhase]
     ring
 
+/-- The action variation, vacuum tangent, and four-component equation in one statement. -/
 structure FirstPrinciplesFreeDiracCertificate : Prop where
   actionTangentExtracted : ∀ (r eps : ℝ), r ≠ 0 →
     ∀ position velocity momentum site,
@@ -454,17 +470,18 @@ structure FirstPrinciplesFreeDiracCertificate : Prop where
   finitePeriodicPotentialHessianForce : ∀ (L : ℕ) [NeZero L]
       (r : ℝ), r ≠ 0 →
       ∀ (component : PeriodicTransverseChannel)
-        (field : PeriodicCubicSite L → ℂ)
+        (fields : PeriodicTransverseChannel → PeriodicCubicSite L → ℂ)
         (site : PeriodicCubicSite L) (amplitude : ℂ),
       AnalyticHasDerivAt
         (fun eps : ℝ =>
           potentialFirstVariation r
-            (periodicTransverseComponentState r eps component field)
+            (uniformTransverseState r eps (fields 0) (fields 1))
             (periodicTransverseComponentDirection component
               (periodicSingleSiteScalarDirection site amplitude))
             (c19Bond (periodicC19Geometry L)))
         (-uniformScalarRealPair
-          (periodicC19LinearizedAcceleration r field site) amplitude) 0
+          (periodicC19LinearizedAcceleration r (fields component) site)
+          amplitude) 0
   finitePeriodicModeHessianForce : ∀ (L : ℕ) [NeZero L]
       (momentum : LatticeMomentum) (r : ℝ), r ≠ 0 →
       ∀ (mode : PeriodicC19FourierMode L momentum)
@@ -473,8 +490,9 @@ structure FirstPrinciplesFreeDiracCertificate : Prop where
       AnalyticHasDerivAt
         (fun eps : ℝ =>
           potentialFirstVariation r
-            (periodicTransverseComponentState r eps component
-              (periodicModeField mode (position component)))
+            (uniformTransverseState r eps
+              (periodicModeField mode (position 0))
+              (periodicModeField mode (position 1)))
             (periodicTransverseComponentDirection component
               (periodicSingleSiteScalarDirection site testAmplitude))
             (c19Bond (periodicC19Geometry L)))
@@ -583,9 +601,9 @@ theorem first_principles_free_dirac :
       periodic_c19_linearized_force_diagonalizes
         r mode amplitude site
   finitePeriodicPotentialHessianForce :=
-    fun _ _ r hr component field site amplitude =>
-      periodic_c19_transverse_component_hessian_localized
-        r hr component field site amplitude
+    fun _ _ r hr component fields site amplitude =>
+      periodic_c19_transverse_hessian_localized_all_channels
+        r hr component fields site amplitude
   finitePeriodicModeHessianForce :=
     fun _ _ _ r hr mode position component site testAmplitude =>
       periodic_c19_action_hessian_mode_force

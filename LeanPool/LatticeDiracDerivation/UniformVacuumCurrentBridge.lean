@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.FirstPrinciplesFreeDirac
@@ -31,9 +37,11 @@ variable {Site : Type} {Edge : Type*}
 open Complex BigOperators
 noncomputable section
 
+/-- The real part of the Hermitian pairing on standard spinors. -/
 def cubicalCell4RealPair (z w : CubicalCell4) : ℝ :=
   ∑ component, (star (z component) * w component).re
 
+/-- The sum of squared component moduli of a spinor. -/
 def cubicalCell4Density (z : CubicalCell4) : ℝ :=
   ∑ component, Complex.normSq (z component)
 
@@ -42,6 +50,7 @@ theorem cubical_cell4_real_pair_self (z : CubicalCell4) :
   simp [cubicalCell4RealPair, cubicalCell4Density,
     Complex.normSq, Complex.mul_re, Fin.sum_univ_succ]
 
+/-- The Dirac transport matrix associated with the chosen axis. -/
 def cubicalVelocityOperator
     (axis : Fin 3) (z : CubicalCell4) : CubicalCell4 :=
   match axis with
@@ -52,6 +61,7 @@ def cubicalVelocityOperator
   | _ => fun component =>
       (c19ContinuumSpeed : ℂ) * cubicalStandardAlphaZ z component
 
+/-- Shift just the specified component of the physical momentum. -/
 def cubicalShiftMomentum
     (axis : Fin 3) (delta : ℂ) (px py pz : ℂ) : Fin 3 → ℂ
   | 0 => px + if axis = 0 then delta else 0
@@ -82,13 +92,16 @@ theorem cubical_velocity_is_hamiltonian_momentum_response
       cubicalStandardAlphaY, cubicalStandardAlphaZ] <;>
     field_simp [hc] <;> ring
 
+/-- The spinor expectation of the velocity operator for a chosen axis. -/
 def cubicalDiracCurrent (axis : Fin 3) (z : CubicalCell4) : ℝ :=
   cubicalCell4RealPair z (cubicalVelocityOperator axis z)
 
+/-- The differential of the spinor density in a given time direction. -/
 def cubicalCell4DensityDerivative
     (z zdot : CubicalCell4) : ℝ :=
   2 * cubicalCell4RealPair z zdot
 
+/-- The sum of directional derivatives of the three current components. -/
 def cubicalCurrentDivergence
     (z : CubicalCell4)
     (spatialDerivative : Fin 3 → CubicalCell4) : ℝ :=
@@ -96,6 +109,7 @@ def cubicalCurrentDivergence
     cubicalCell4RealPair z
       (cubicalVelocityOperator axis (spatialDerivative axis))
 
+/-- The mode time evolution given by minus the imaginary unit times the Hamiltonian. -/
 def cubicalDiracTimeDerivative
     (mass : ℝ) (z : CubicalCell4)
     (spatialDerivative : Fin 3 → CubicalCell4) : CubicalCell4 :=
@@ -121,6 +135,7 @@ theorem cubical_dirac_local_continuity
     Fin.sum_univ_succ]
   ring
 
+/-- The spatial derivative of a plane wave at the specified physical momentum. -/
 def uniformPlaneWaveSpatialDerivative
     (momentum : LatticeMomentum) (z : CubicalCell4) :
     Fin 3 → CubicalCell4 :=
@@ -146,12 +161,14 @@ theorem uniform_readout_tangent_is_position_dirac
       cubicalStandardAlphaZ, Fin.sum_univ_succ] <;>
     ring_nf
 
+/-- The spinor density after reading out the native phase. -/
 def uniformPhaseSpaceDensity
     (r : ℝ) (momentum : LatticeMomentum)
     (phase : UniformTwoChannelPhase) : ℝ :=
   cubicalCell4Density
     (uniformActionToStandardDirac r momentum phase)
 
+/-- The spinor current after reading out the native phase. -/
 def uniformPhaseSpaceCurrent
     (axis : Fin 3) (r : ℝ) (momentum : LatticeMomentum)
     (phase : UniformTwoChannelPhase) : ℝ :=
@@ -177,18 +194,22 @@ theorem uniform_action_readout_local_continuity
 
 /-! ## The native U(1) current, kept distinct from positive Dirac density -/
 
+/-- Antisymmetric real phase pairing of a complex source and target amplitude. -/
 def uniformScalarPhasePair (source target : ℂ) : ℝ :=
   (star source * target).im
 
+/-- The native phase charge formed from position and velocity at a site. -/
 def uniformNativePhaseDensity (position velocity : UniformCell2) : ℝ :=
   ∑ component, uniformScalarPhasePair
     (position component) (velocity component)
 
+/-- The flux of native phase charge along an oriented weighted bond. -/
 def uniformNativeOutwardBondCurrent
     (weight : ℝ) (source target : ℂ) : ℝ :=
   -2 * weight * uniformScalarPhasePair source target
 
-def uniformScalarTangentAcceleration [Fintype Site]
+/-- The scalar massive tangent force for a general C19 neighbor map. -/
+def uniformScalarTangentAcceleration
     (massSq : ℝ) (geometry : C19Lattice Site)
     (position : Site → ℂ) (site : Site) : ℂ :=
   -(massSq : ℂ) * position site -
@@ -196,13 +217,15 @@ def uniformScalarTangentAcceleration [Fintype Site]
       (c19Weight direction : ℂ) *
         (position site - position (geometry.neighbor site direction))
 
-def uniformNativeOutwardCurrentDivergence [Fintype Site]
+/-- Sum the outward currents over all directed bonds from a site. -/
+def uniformNativeOutwardCurrentDivergence
     (geometry : C19Lattice Site)
     (position : Site → ℂ) (site : Site) : ℝ :=
   ∑ direction : C19Neighbor,
     uniformNativeOutwardBondCurrent (c19Weight direction)
       (position site) (position (geometry.neighbor site direction))
 
+/-- The derivative of native charge given velocity and acceleration. -/
 def uniformNativePhaseDensityDerivative
     (position velocity acceleration : ℂ) : ℝ :=
   uniformScalarPhasePair velocity velocity +
@@ -210,7 +233,7 @@ def uniformNativePhaseDensityDerivative
 
 /-- Exact action-tangent U(1) continuity for one native transverse channel.
 The second channel obeys the same identity and the two laws add. -/
-theorem uniform_native_tangent_local_continuity [Fintype Site]
+theorem uniform_native_tangent_local_continuity
     (massSq : ℝ) (geometry : C19Lattice Site)
     (position velocity : Site → ℂ) (site : Site) :
     uniformNativePhaseDensityDerivative
@@ -230,6 +253,7 @@ theorem uniform_native_tangent_local_continuity [Fintype Site]
   intro direction _
   ring
 
+/-- The pure-frequency native phase with the given signed energy. -/
 def uniformPositiveFrequencyPhase
     (energy : ℝ) (position : UniformCell2) : UniformTwoChannelPhase :=
   (position, fun component => -I * (energy : ℂ) * position component)
@@ -300,6 +324,7 @@ theorem uniform_native_bond_current_zero_at_rest
   rw [uniformNativeOutwardBondCurrent, hpair]
   ring
 
+/-- The nonzero position with zero velocity witnessing the arbitrary-phase charge mismatch. -/
 def uniformNoetherMismatchPhase : UniformTwoChannelPhase :=
   (fun component => if component = 0 then 1 else 0, fun _ => 0)
 
@@ -322,6 +347,7 @@ theorem uniform_native_noether_is_not_arbitrary_dirac_density :
       cubicalStandardAlphaZ, Complex.normSq, Fin.sum_univ_succ]
     norm_num
 
+/-- The native lattice continuity law, its spinor form, and their frequency-dependent comparison. -/
 structure UniformVacuumCurrentCertificate : Prop where
   momentumResponse : ∀ mass px py pz delta axis z,
     cubicalStandardHamiltonian mass

@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.SpinorBasis
@@ -22,10 +28,15 @@ namespace LeanDirac
 
 noncomputable section
 
+/--
+Positive-energy spinor obtained by applying the positive spectral projector to a
+rest-spin seed.
+-/
 def freeSpinorPositiveSpinor
     (mass px py pz energy : ℝ) (seed : Fin 4) : CubicalCell4 :=
   freeFermionPositiveProjector mass px py pz energy (standardCell4Basis seed)
 
+/-- A negative-energy spinor obtained by applying the spectral projector to a basis seed. -/
 def freeSpinorNegativeSpinor
     (mass px py pz energy : ℝ) (seed : Fin 4) : CubicalCell4 :=
   freeFermionNegativeProjector mass px py pz energy (standardCell4Basis seed)
@@ -61,6 +72,7 @@ theorem free_spinor_seed_splits_into_energy_branches
   exact free_fermion_projectors_complete mass px py pz energy
     (standardCell4Basis seed)
 
+/-- Certificate for the projected free-spinor energy eigenstates. -/
 structure FreeSpinorProjectedSpinorCertificate : Prop where
   positiveEigenstate : ∀ mass px py pz energy,
     energy ^ 2 = freeFermionContinuumEnergySq mass px py pz → energy ≠ 0 → ∀ seed,

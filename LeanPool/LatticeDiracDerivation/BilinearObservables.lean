@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.SpinSums
@@ -20,6 +26,7 @@ namespace LeanDirac
 
 noncomputable section
 
+/-- The scalar Dirac-adjoint bilinear of two free four-component spinors. -/
 def freeSpinorScalarBilinear (z : CubicalCell4) : ℝ :=
   Complex.normSq (z 0) + Complex.normSq (z 1) -
     Complex.normSq (z 2) - Complex.normSq (z 3)
@@ -64,6 +71,7 @@ theorem free_spinor_normalized_scalar_bilinear
           (px ^ 2 + py ^ 2 + pz ^ 2)) * uniformCell2Density q := by ring
     _ = mass * uniformCell2Density q := by rw [hcoefficient]
 
+/-- Certificate for the normalized free-spinor bilinear observables. -/
 structure FreeSpinorBilinearObservableCertificate : Prop where
   density : ∀ mass energy px py pz : ℝ,
     0 < energy + mass →

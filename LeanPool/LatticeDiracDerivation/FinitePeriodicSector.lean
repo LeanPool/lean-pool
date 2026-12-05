@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.UniformVacuumDiscreteTime
@@ -37,8 +43,11 @@ private theorem nativeVelocityExt
   cases second
   simp_all
 
+/-- The positions and velocities of the two transverse fields on the periodic lattice. -/
 structure PeriodicTransversePhase (L : ℕ) [NeZero L] where
+  /-- The two transverse positions at each lattice site. -/
   position : Fin 2 → PeriodicCubicSite L → ℂ
+  /-- The two transverse velocities at each lattice site. -/
   velocity : Fin 2 → PeriodicCubicSite L → ℂ
 
 @[ext] theorem PeriodicTransversePhase.ext
@@ -50,6 +59,7 @@ structure PeriodicTransversePhase (L : ℕ) [NeZero L] where
   cases second
   simp_all
 
+/-- The generator on the position and velocity of the two transverse components. -/
 def periodicTransverseGenerator
     {L : ℕ} [NeZero L] (r : ℝ)
     (phase : PeriodicTransversePhase L) : PeriodicTransversePhase L where
@@ -57,6 +67,7 @@ def periodicTransverseGenerator
   velocity := fun component site =>
     periodicC19LinearizedAcceleration r (phase.position component) site
 
+/-- Embed a two-channel Fourier phase in the corresponding periodic scalar fields. -/
 def periodicModePhaseEmbed
     {L : ℕ} [NeZero L] {momentum : LatticeMomentum}
     (mode : PeriodicC19FourierMode L momentum)
@@ -109,7 +120,7 @@ forces obtained from the native action Hessian; the complementary channels
 are zero on this tangent sector.  In particular, this definition contains
 no modal eigenvalue and no Dirac operator. -/
 def periodicNativeTransverseTangentGenerator
-    {L : ℕ} [NeZero L] (r : ℝ)
+    {L : ℕ} (r : ℝ)
     (native : State (PeriodicCubicSite L) ×
       Velocity (PeriodicCubicSite L)) :
     State (PeriodicCubicSite L) × Velocity (PeriodicCubicSite L) :=
@@ -257,6 +268,37 @@ theorem periodic_mode_sector_is_invariant
     push_cast
     ring
 
+/-- The localized native action Hessian evaluated with both transverse
+profiles of one finite Fourier mode present simultaneously. -/
+def PeriodicModalActionHessian
+    {L : ℕ} [NeZero L] {momentum : LatticeMomentum}
+    (r : ℝ) (mode : PeriodicC19FourierMode L momentum)
+    (position : UniformCell2) : Prop :=
+  ∀ component site testAmplitude,
+    AnalyticHasDerivAt
+      (fun eps : ℝ =>
+        potentialFirstVariation r
+          (uniformTransverseState r eps
+            (periodicModeField mode (position 0))
+            (periodicModeField mode (position 1)))
+          (periodicTransverseComponentDirection component
+            (periodicSingleSiteScalarDirection site testAmplitude))
+          (c19Bond (periodicC19Geometry L)))
+      (-uniformScalarRealPair
+        (periodicModeField mode
+          ((uniformVacuumModalAcceleration r momentum position) component)
+          site) testAmplitude) 0
+
+theorem periodic_modal_action_hessian
+    {L : ℕ} [NeZero L] {momentum : LatticeMomentum}
+    (r : ℝ) (hr : r ≠ 0)
+    (mode : PeriodicC19FourierMode L momentum)
+    (position : UniformCell2) :
+    PeriodicModalActionHessian r mode position := by
+  intro component site testAmplitude
+  exact periodic_c19_action_hessian_mode_force
+    r hr mode position component site testAmplitude
+
 /-- Full native weak Euler--Lagrange closure of the periodic four-complex-
 dimensional tangent sector.  The first clause makes the embedding into
 `(delta Psi, delta chi, delta PsiDot, delta chiDot)` lossless.  The second
@@ -270,20 +312,7 @@ theorem periodic_full_native_tangent_sector_is_action_invariant
     (mode : PeriodicC19FourierMode L momentum)
     (phase : UniformTwoChannelPhase) :
     Function.Injective (periodicFullNativeTangentEmbed mode) ∧
-      (∀ component site testAmplitude,
-        AnalyticHasDerivAt
-          (fun eps : ℝ =>
-            potentialFirstVariation r
-              (periodicTransverseComponentState r eps component
-                (periodicModeField mode (phase.1 component)))
-              (periodicTransverseComponentDirection component
-                (periodicSingleSiteScalarDirection site testAmplitude))
-              (c19Bond (periodicC19Geometry L)))
-          (-uniformScalarRealPair
-            (periodicModeField mode
-              ((uniformVacuumModalAcceleration r momentum phase.1)
-                component) site)
-            testAmplitude) 0) ∧
+      PeriodicModalActionHessian r mode phase.1 ∧
       (∀ eps longitudinal,
         potentialFirstVariation r
           (uniformTransverseState r eps
@@ -304,9 +333,7 @@ theorem periodic_full_native_tangent_sector_is_action_invariant
         periodicModePhaseEmbed mode
           (uniformVacuumNativeGenerator r momentum phase) := by
   exact ⟨periodic_full_native_tangent_embed_injective mode,
-    fun component site testAmplitude =>
-      periodic_c19_action_hessian_mode_force
-        r hr mode phase.1 component site testAmplitude,
+    periodic_modal_action_hessian r hr mode phase.1,
     fun eps longitudinal =>
       periodic_c19_transverse_longitudinal_cross_variation_zero
         r eps longitudinal
@@ -333,20 +360,7 @@ theorem periodic_full_native_action_generator_intertwines
         (periodicFullNativeTangentEmbed mode phase) =
       periodicFullNativeTangentEmbed mode
         (uniformVacuumNativeGenerator r momentum phase) ∧
-      (∀ component site testAmplitude,
-        AnalyticHasDerivAt
-          (fun eps : ℝ =>
-            potentialFirstVariation r
-              (periodicTransverseComponentState r eps component
-                (periodicModeField mode (phase.1 component)))
-              (periodicTransverseComponentDirection component
-                (periodicSingleSiteScalarDirection site testAmplitude))
-              (c19Bond (periodicC19Geometry L)))
-          (-uniformScalarRealPair
-            (periodicModeField mode
-              ((uniformVacuumModalAcceleration r momentum phase.1)
-                component) site)
-            testAmplitude) 0) ∧
+      PeriodicModalActionHessian r mode phase.1 ∧
       (∀ eps longitudinal,
         potentialFirstVariation r
           (uniformTransverseState r eps

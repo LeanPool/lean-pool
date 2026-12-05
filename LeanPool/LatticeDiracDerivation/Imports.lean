@@ -60,6 +60,7 @@ public import LeanPool.LatticeDiracDerivation.NativeCubicalCompression
 public import LeanPool.LatticeDiracDerivation.NativeVariation
 public import LeanPool.LatticeDiracDerivation.NonforwardGordon
 public import LeanPool.LatticeDiracDerivation.NonrelativisticLimit
+public import LeanPool.LatticeDiracDerivation.NormalizationClassification
 public import LeanPool.LatticeDiracDerivation.PacketBenchmarks
 public import LeanPool.LatticeDiracDerivation.PositionSpaceFreeDirac
 public import LeanPool.LatticeDiracDerivation.PositiveFrequencyCurrentBridge

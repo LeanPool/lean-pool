@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.BilinearObservables
@@ -24,13 +30,16 @@ namespace LeanDirac
 
 noncomputable section
 
+/-- The helicity action for momentum along the first lattice axis. -/
 def freeSpinorAxis0Helicity (z : CubicalCell4) : CubicalCell4 :=
   standardCubicalSpin 0 z
 
+/-- The down basis state in the native two-channel sector. -/
 def freeSpinorTwoChannelDown : UniformCell2
   | 0 => 1
   | _ => 0
 
+/-- The up basis state in the native two-channel sector. -/
 def freeSpinorTwoChannelUp : UniformCell2
   | 0 => 0
   | _ => 1
@@ -84,6 +93,7 @@ theorem free_spinor_axis_aligned_moving_helicity_up
       cubicalStandardAlphaY] <;>
     ring_nf <;> norm_num [Complex.I_sq]
 
+/-- Certificate for the axis helicity eigenstates of both energy branches. -/
 structure HelicityCertificate : Prop where
   down : freeSpinorAxis0Helicity (standardCell4Basis 0) =
     fun component => (-1 / 2 : ℂ) * standardCell4Basis 0 component

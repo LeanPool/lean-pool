@@ -2,11 +2,14 @@ slug: lattice-dirac-derivation
 title: Free linearized Dirac sector from a reciprocal C19 lattice action
 summary: >-
   Machine-checks a single proof chain from a declared reciprocal two-field
-  action on directed C19 cubic geometry to a free linearized Dirac sector.
-  The chain derives the action's first variation, identifies an exact
-  uniform-vacuum transverse tangent, constructs a lossless four-component
-  readout and cubical Clifford factorization, and proves the covariant free
-  Dirac residual with explicit finite-lattice and centered-time remainders.
+  action on directed C19 cubic geometry to a free linearized Dirac sector. The
+  current sixth-power-plus-chi-spring action is a nonlinear extension of the
+  retained quartic reference action; their proved equality is restricted to
+  the selected uniform-vacuum transverse family. The chain derives the
+  action's first variation, proves the simultaneous two-profile Hessian,
+  constructs a lossless four-component readout and cubical Clifford
+  factorization, and proves the covariant free Dirac residual with explicit
+  finite-lattice and centered-time remainders.
   Downstream results cover scoped Lorentz, spin-one-half, spectral,
   free-spinor, bilinear, helicity, Gordon, and propagator identities. The
   endpoint is not a nonlinear localized or interacting electron.
@@ -18,9 +21,9 @@ source:
   title: Lean LFM-to-Dirac Derivation
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanDiracDerivation/tree/b4522cd1d78dd52075ac7b245f3cbd9ae7126c82
+  url: https://github.com/gpartin/LeanDiracDerivation/tree/4235b8fa94d3e362d08a57a2dd18d89496fd3a2f
   github_repo: gpartin/LeanDiracDerivation
-  commit: b4522cd1d78dd52075ac7b245f3cbd9ae7126c82
+  commit: 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f
 license: MIT
 status: verified
 provenance: mix
@@ -34,7 +37,11 @@ main_declarations:
 - LeanDirac.substrate_action
 - LeanDirac.substrate_action_variation
 - LeanDirac.substrate_transverse_action_compatibility
+- LeanDirac.periodic_modal_action_hessian
 - LeanDirac.cubical_vector_bivector_isometry
+- LeanDirac.kinetic_metric_classification
+- LeanDirac.equal_inherited_metric_forces_B_one
+- LeanDirac.reference_radial_response
 - LeanDirac.cubical_flavor_classification
 - LeanDirac.lorentz_spin_half_from_native_action
 - LeanDirac.complete_covariant_observables
@@ -56,7 +63,8 @@ main_results:
 - declaration: LeanDirac.substrate_action
   informal: >-
     Certifies chi0 = 19, kappa = 19, equal relative kinetic weight B = 1, the
-    normalized C19 action, and nonnegativity of its Hamiltonian.
+    normalized sixth-power-plus-chi-spring C19 action, and nonnegativity of
+    its Hamiltonian.
 - declaration: LeanDirac.substrate_action_variation
   informal: >-
     Derives directional first variations for every local, area, and chi-spring
@@ -65,12 +73,30 @@ main_results:
   informal: >-
     Proves that the substrate action and first variation restrict exactly to
     the audited equal-metric tangent on the selected uniform-vacuum transverse
-    family and finite-periodic tangent quotient.
+    family and finite-periodic tangent quotient; it does not equate the full
+    nonlinear radial dynamics of the current and reference actions.
+- declaration: LeanDirac.periodic_modal_action_hessian
+  informal: >-
+    Proves the finite-periodic action Hessian with both transverse Fourier
+    profiles present simultaneously and derives the selected channel's force.
 - declaration: LeanDirac.cubical_vector_bivector_isometry
   informal: >-
     Proves that the cubical vector-to-bivector map is invertible and
     norm-preserving and records the native antisymmetric product in those
     coordinates.
+- declaration: LeanDirac.kinetic_metric_classification
+  informal: >-
+    Classifies the common inherited and C19-weighted kinetic metrics and proves
+    that a common cubical turn alone preserves every relative weight.
+- declaration: LeanDirac.equal_inherited_metric_forces_B_one
+  informal: >-
+    Proves that a common inherited Euclidean metric for the cubical vector and
+    bivector sectors uniquely forces the relative kinetic weight B = 1.
+- declaration: LeanDirac.reference_radial_response
+  informal: >-
+    Preserves the three ordered candidate squared responses 38/63, 38, and 722
+    for the retained quartic reference action, without attributing them to the
+    current sixth-power radial law.
 - declaration: LeanDirac.cubical_flavor_classification
   informal: >-
     Classifies the two exhaustive rank-four cubical copies and proves their

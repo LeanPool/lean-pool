@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.CubicalVectorBivectorIsometry
@@ -116,8 +122,9 @@ def EqualMetricReferenceModeToFreeDirac : Prop :=
       AnalyticHasDerivAt
         (fun eps : ℝ =>
           potentialFirstVariation chi0
-            (periodicTransverseComponentState chi0 eps component
-              (periodicModeField mode (phase.1 component)))
+            (uniformTransverseState chi0 eps
+              (periodicModeField mode (phase.1 0))
+              (periodicModeField mode (phase.1 1)))
             (periodicTransverseComponentDirection component
               (periodicSingleSiteScalarDirection site testAmplitude))
             (c19Bond (periodicC19Geometry L)))

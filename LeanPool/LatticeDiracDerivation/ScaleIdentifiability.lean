@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.NonrelativisticLimit
@@ -18,17 +24,24 @@ namespace LeanDirac
 
 noncomputable section
 
+/--
+Rest-energy readout obtained by multiplying the native mass by a declared positive
+conversion scale.
+-/
 def freeFermionPhysicalRestEnergy (nativeEnergyUnit : ℝ) : ℝ :=
   chi0 * nativeEnergyUnit
 
+/-- Positive-energy rest state with the first two-component spin basis vector. -/
 def freeFermionRestSpinUp : CubicalCell4
   | 0 => 1
   | _ => 0
 
+/-- Positive-energy rest state with the second two-component spin basis vector. -/
 def freeFermionRestSpinDown : CubicalCell4
   | 1 => 1
   | _ => 0
 
+/-- Dimensionless inverse-mass length associated with the native free branch. -/
 def freeFermionNativeComptonLength : ℝ := c19ContinuumSpeed / chi0
 
 theorem free_fermion_native_rest_mass_is_nineteen : chi0 = 19 := by
@@ -84,6 +97,10 @@ theorem free_fermion_native_compton_clock_ratio :
   norm_num [freeFermionNativeComptonLength, chi0]
   ring
 
+/--
+Certificate for the native rest gap, two-state degeneracy, and absence of an
+internally fixed SI scale.
+-/
 structure NativeRestMassCertificate : Prop where
   canonicalMass :
     (0 : ℝ) ≤ chi0 ∧ chi0 ^ 2 = chi0 ^ 2 ∧

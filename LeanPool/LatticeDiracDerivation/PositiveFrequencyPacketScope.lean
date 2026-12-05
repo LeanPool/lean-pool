@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.CanonicalSpectralReadout
@@ -27,10 +33,12 @@ variable {Mode : Type}
 open Complex BigOperators
 noncomputable section
 
+/-- A fixed two-component polarization used in the pointwise charge counterexample. -/
 def packetScopeAmplitude : UniformCell2
   | 0 => 1
   | _ => 0
 
+/-- The Dirac modes obtained by reading out the common native input. -/
 def packetScopeDiracAtOrigin : CubicalCell4 :=
   fun component =>
     normalizedPositiveFrequencyEmbedding 3 5 0 0 4
@@ -38,9 +46,11 @@ def packetScopeDiracAtOrigin : CubicalCell4 :=
       normalizedPositiveFrequencyEmbedding 3 5 0 0 (-4)
         packetScopeAmplitude component
 
+/-- The positive-frequency native phase used in the two-mode counterexample. -/
 def packetScopePositivePhase : UniformTwoChannelPhase :=
   nativePhaseOfFrequencyAmplitudes 5 packetScopeAmplitude (fun _ => 0)
 
+/-- The sum of the native phases over the same modes at the origin. -/
 def packetScopeNativeAtOrigin : UniformTwoChannelPhase :=
   nativePhaseOfFrequencyAmplitudes 5
     (fun component => 2 * packetScopeAmplitude component)

@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.NativeAction
@@ -14,7 +20,10 @@ public import LeanPool.LatticeDiracDerivation.NativeAction
 This module states the action before importing any Dirac, Clifford, or spinor
 completion theorem. It preserves the two-field ontology, equal-grade kinetic
 metric, and directed C19 wedge-area energy. It uses the sixth-power radial
-well and the directed C19 chi spring.
+well and the directed C19 chi spring.  This is an extension of the retained
+quartic reference action in `NativeAction`, not a globally identical rewrite;
+their exact agreement is separately proved only on the selected transverse
+family.
 -/
 
 @[expose] public section
@@ -27,9 +36,14 @@ variable {Site : Type} {Edge : Type*}
 noncomputable section
 open BigOperators
 
+/-- Sixth-power radial well of the current substrate action. -/
 def substrateRadialWell (chi0Value rhoChi : Real) : Real :=
   (rhoChi - chi0Value ^ 2) ^ 6 / (4 * chi0Value ^ 8)
 
+/--
+On-site substrate potential combining the sixth-power chi radial well and local
+psi-chi density terms.
+-/
 def substrateSitePotential (chi0Value : Real) (state : State Site)
     (site : Site) : Real :=
   let rhoPsi := density (state.psi site)
@@ -37,10 +51,12 @@ def substrateSitePotential (chi0Value : Real) (state : State Site)
   substrateRadialWell chi0Value rhoChi +
     rhoChi * rhoPsi / 2 + rhoPsi ^ 2 / 4
 
+/-- Weighted nearest-bond spring energy for differences of the chi field. -/
 def substrateChiSpringBond (state : State Site) (edge : Bond Site) : Real :=
   edge.weight / 2 * density
     (difference (state.chi edge.source) (state.chi edge.target))
 
+/-- Total substrate potential: on-site energy, directed wedge-area energy, and chi spring energy. -/
 def substratePotential [Fintype Site] [Fintype Edge]
     (chi0Value : Real) (state : State Site) (bond : Edge -> Bond Site) : Real :=
   (Finset.univ.sum fun site => substrateSitePotential chi0Value state site) +
@@ -48,38 +64,54 @@ def substratePotential [Fintype Site] [Fintype Edge]
       exteriorAreaBond chi0Value state (bond edge)) +
     Finset.univ.sum fun edge => substrateChiSpringBond state (bond edge)
 
+/--
+Substrate Lagrangian given by the weighted kinetic energy minus the complete
+substrate potential.
+-/
 def substrateLagrangian [Fintype Site] [Fintype Edge]
     (chi0Value B : Real) (state : State Site) (velocity : Velocity Site)
     (bond : Edge -> Bond Site) : Real :=
   kinetic B velocity - substratePotential chi0Value state bond
 
+/--
+Substrate Hamiltonian given by the weighted kinetic energy plus the complete
+substrate potential.
+-/
 def substrateHamiltonian [Fintype Site] [Fintype Edge]
     (chi0Value B : Real) (state : State Site) (velocity : Velocity Site)
     (bond : Edge -> Bond Site) : Real :=
   kinetic B velocity + substratePotential chi0Value state bond
 
+/-- Complete substrate potential specialized to the directed C19 bond geometry. -/
 def substrateC19Potential [Fintype Site]
     (chi0Value : Real) (state : State Site)
     (geometry : C19Lattice Site) : Real :=
   substratePotential (Edge := C19Edge Site) chi0Value state (c19Bond geometry)
 
+/-- Complete substrate Lagrangian specialized to the directed C19 bond geometry. -/
 def substrateC19Lagrangian [Fintype Site]
     (chi0Value B : Real) (state : State Site) (velocity : Velocity Site)
     (geometry : C19Lattice Site) : Real :=
   substrateLagrangian (Edge := C19Edge Site)
     chi0Value B state velocity (c19Bond geometry)
 
+/-- Complete substrate Hamiltonian specialized to the directed C19 bond geometry. -/
 def substrateC19Hamiltonian [Fintype Site]
     (chi0Value B : Real) (state : State Site) (velocity : Velocity Site)
     (geometry : C19Lattice Site) : Real :=
   substrateHamiltonian (Edge := C19Edge Site)
     chi0Value B state velocity (c19Bond geometry)
 
+/-- C19 substrate Lagrangian specialized to chi0 = 19 and the derived equal-grade kinetic weight. -/
 def normalizedSubstrateC19Lagrangian [Fintype Site]
     (state : State Site) (velocity : Velocity Site)
     (geometry : C19Lattice Site) : Real :=
   substrateC19Lagrangian chi0 chiKineticNormalization state velocity geometry
 
+/--
+C19 substrate Hamiltonian specialized to chi0 = 19 and the derived equal-grade
+kinetic weight.
+-/
 def normalizedSubstrateC19Hamiltonian [Fintype Site]
     (state : State Site) (velocity : Velocity Site)
     (geometry : C19Lattice Site) : Real :=
@@ -149,6 +181,7 @@ theorem substrate_c19_hamiltonian_nonnegative [Fintype Site]
     (substrate_potential_nonnegative chi0Value state (c19Bond geometry) hchi
       (fun edge => le_of_lt (c19_bond_weight_positive geometry edge)))
 
+/-- Certificate for the normalized substrate constants, action, and nonnegative Hamiltonian. -/
 structure SubstrateActionCertificate (Site : Type) : Prop where
   chi0Value : chi0 = 19
   kappaValue : kappa = 19

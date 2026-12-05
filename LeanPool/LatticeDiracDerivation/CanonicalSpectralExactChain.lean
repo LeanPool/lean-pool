@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.CanonicalSpectralReadout
@@ -30,6 +36,7 @@ variable {Mode : Type}
 open Complex BigOperators Filter Topology
 noncomputable section
 
+/-- Spectral spinor coordinates with the momentum scaled by the C19 continuum speed. -/
 def canonicalSpectralMomentumReadout
     (mass energy : ℝ) (momentum : LatticeMomentum)
     (phase : UniformTwoChannelPhase) : CubicalCell4 :=
@@ -279,59 +286,58 @@ theorem cubical_standard_hamiltonian_is_position_dirac
       cubicalStandardAlphaZ, Fin.sum_univ_succ] <;>
     ring_nf
 
+/-- Finite Fourier synthesis of the canonical spectral spinor coefficients. -/
 def finiteSpectralDiracField [Fintype Mode]
     (mass : ℝ) (energy : Mode → ℝ)
     (momentum : Mode → LatticeMomentum)
     (phase : Mode → UniformTwoChannelPhase)
     (site : InfiniteCubicSite) : CubicalCell4 :=
-  fun component => ∑ mode,
-    cubicLatticeCharacter (momentum mode) site *
-      canonicalSpectralMomentumReadout mass (energy mode)
-        (momentum mode) (phase mode) component
+  finiteFourierSynthesis momentum
+    (fun mode => canonicalSpectralMomentumReadout mass (energy mode)
+      (momentum mode) (phase mode)) site
 
+/-- Finite synthesis after applying the continuum generator mode by mode. -/
 def finiteSpectralDiracTimeDerivative [Fintype Mode]
     (mass : ℝ) (energy : Mode → ℝ)
     (momentum : Mode → LatticeMomentum)
     (phase : Mode → UniformTwoChannelPhase)
     (site : InfiniteCubicSite) : CubicalCell4 :=
-  fun component => ∑ mode,
-    cubicLatticeCharacter (momentum mode) site *
-      canonicalSpectralMomentumReadout mass (energy mode) (momentum mode)
-        (uniformVacuumContinuumGenerator mass
-          (momentum mode) (phase mode)) component
+  finiteFourierSynthesis momentum
+    (fun mode => canonicalSpectralMomentumReadout mass (energy mode)
+      (momentum mode) (uniformVacuumContinuumGenerator mass
+        (momentum mode) (phase mode))) site
 
+/-- Finite synthesis after applying the exact native C19 generator. -/
 def finiteSpectralNativeTimeDerivative [Fintype Mode]
     (mass : ℝ) (energy : Mode → ℝ)
     (momentum : Mode → LatticeMomentum)
     (phase : Mode → UniformTwoChannelPhase)
     (site : InfiniteCubicSite) : CubicalCell4 :=
-  fun component => ∑ mode,
-    cubicLatticeCharacter (momentum mode) site *
-      canonicalSpectralMomentumReadout mass (energy mode) (momentum mode)
-        (uniformVacuumNativeGenerator mass
-          (momentum mode) (phase mode)) component
+  finiteFourierSynthesis momentum
+    (fun mode => canonicalSpectralMomentumReadout mass (energy mode)
+      (momentum mode) (uniformVacuumNativeGenerator mass
+        (momentum mode) (phase mode))) site
 
+/-- Finite synthesis of the mapped C19 spatial remainder. -/
 def finiteSpectralMappedC19Remainder [Fintype Mode]
     (mass : ℝ) (energy : Mode → ℝ)
     (momentum : Mode → LatticeMomentum)
     (phase : Mode → UniformTwoChannelPhase)
     (site : InfiniteCubicSite) : CubicalCell4 :=
-  fun component => ∑ mode,
-    cubicLatticeCharacter (momentum mode) site *
-      canonicalSpectralMomentumReadout mass (energy mode) (momentum mode)
-        (uniformNativeSpatialDefectPhase
-          (momentum mode) (phase mode)) component
+  finiteFourierSynthesis momentum
+    (fun mode => canonicalSpectralMomentumReadout mass (energy mode)
+      (momentum mode) (uniformNativeSpatialDefectPhase
+        (momentum mode) (phase mode))) site
 
+/-- Coordinate derivative of the synthesized canonical spectral field. -/
 def finiteSpectralDiracSpatialDerivative [Fintype Mode]
     (axis : Fin 3) (mass : ℝ) (energy : Mode → ℝ)
     (momentum : Mode → LatticeMomentum)
     (phase : Mode → UniformTwoChannelPhase)
     (site : InfiniteCubicSite) : CubicalCell4 :=
-  fun component => ∑ mode,
-    I * ((momentum mode axis : ℝ) : ℂ) *
-      cubicLatticeCharacter (momentum mode) site *
-        canonicalSpectralMomentumReadout mass (energy mode)
-          (momentum mode) (phase mode) component
+  finiteFourierSpatialDerivative axis momentum
+    (fun mode => canonicalSpectralMomentumReadout mass (energy mode)
+      (momentum mode) (phase mode)) site
 
 theorem finite_spectral_tangent_obeys_position_space_dirac [Fintype Mode]
     (mass : ℝ) (energy : Mode → ℝ)
@@ -350,79 +356,18 @@ theorem finite_spectral_tangent_obeys_position_space_dirac [Fintype Mode]
         (fun axis =>
           finiteSpectralDiracSpatialDerivative axis mass energy
             momentum phase site) := by
-  rw [show finiteSpectralDiracTimeDerivative
-      mass energy momentum phase site =
-      fun component => ∑ mode,
-        cubicLatticeCharacter (momentum mode) site *
-          cubicalDiracTimeDerivative mass
-            (canonicalSpectralMomentumReadout mass (energy mode)
-              (momentum mode) (phase mode))
-            (uniformPlaneWaveSpatialDerivative (momentum mode)
-              (canonicalSpectralMomentumReadout mass (energy mode)
-                (momentum mode) (phase mode))) component by
-    funext component
-    unfold finiteSpectralDiracTimeDerivative
-    apply Finset.sum_congr rfl
-    intro mode _
-    have hgenerator := canonical_spectral_continuum_generator_exact
-      mass (energy mode) (momentum mode)
-      (henergy mode) (hdenom mode) (hshell mode) (phase mode)
-    have hposition := cubical_standard_hamiltonian_is_position_dirac
-      mass (momentum mode)
-        (canonicalSpectralMomentumReadout mass (energy mode)
-          (momentum mode) (phase mode))
-    calc
-      cubicLatticeCharacter (momentum mode) site *
-          canonicalSpectralMomentumReadout mass (energy mode)
-            (momentum mode)
-            (uniformVacuumContinuumGenerator mass
-              (momentum mode) (phase mode)) component =
-        cubicLatticeCharacter (momentum mode) site *
-          (-I * cubicalStandardHamiltonian (mass : ℂ)
-            (uniformContinuumPx (momentum mode))
-            (uniformContinuumPy (momentum mode))
-            (uniformContinuumPz (momentum mode))
-            (canonicalSpectralMomentumReadout mass (energy mode)
-              (momentum mode) (phase mode)) component) := by rw [hgenerator]
-      _ = cubicLatticeCharacter (momentum mode) site *
-          cubicalDiracTimeDerivative mass
-            (canonicalSpectralMomentumReadout mass (energy mode)
-              (momentum mode) (phase mode))
-            (uniformPlaneWaveSpatialDerivative (momentum mode)
-              (canonicalSpectralMomentumReadout mass (energy mode)
-                (momentum mode) (phase mode))) component := by
-                  exact congrArg
-                    (fun value =>
-                      cubicLatticeCharacter (momentum mode) site * value)
-                    (congrFun hposition component)]
-  rw [show finiteSpectralDiracField mass energy momentum phase site =
-      fun component => ∑ mode,
-        (fun component =>
-          cubicLatticeCharacter (momentum mode) site *
-            canonicalSpectralMomentumReadout mass (energy mode)
-              (momentum mode) (phase mode) component) component by rfl]
-  rw [show (fun axis => finiteSpectralDiracSpatialDerivative axis mass
-      energy momentum phase site) =
-      fun axis component => ∑ mode,
-        cubicLatticeCharacter (momentum mode) site *
-          uniformPlaneWaveSpatialDerivative (momentum mode)
-            (canonicalSpectralMomentumReadout mass (energy mode)
-              (momentum mode) (phase mode)) axis component by
-    funext axis component
-    unfold finiteSpectralDiracSpatialDerivative
-      uniformPlaneWaveSpatialDerivative
-    apply Finset.sum_congr rfl
-    intro mode _
-    ring]
-  rw [cubical_dirac_time_derivative_sum]
-  funext component
-  apply Finset.sum_congr rfl
-  intro mode _
-  fin_cases component <;>
-    simp [cubicalDiracTimeDerivative, cubicalVelocityOperator,
-      cubicalStandardBeta, cubicalStandardAlphaX,
-      cubicalStandardAlphaY, cubicalStandardAlphaZ,
-      Fin.sum_univ_succ] <;> ring
+  refine finite_fourier_sum_obeys_position_space_dirac mass momentum
+    (fun mode => canonicalSpectralMomentumReadout mass (energy mode)
+      (momentum mode) (phase mode))
+    (fun mode => canonicalSpectralMomentumReadout mass (energy mode)
+      (momentum mode) (uniformVacuumContinuumGenerator mass
+        (momentum mode) (phase mode))) ?_ site
+  intro mode
+  exact (canonical_spectral_continuum_generator_exact
+    mass (energy mode) (momentum mode)
+    (henergy mode) (hdenom mode) (hshell mode) (phase mode)).trans
+      (cubical_standard_hamiltonian_is_position_dirac
+        mass (momentum mode) _)
 
 theorem finite_spectral_native_time_derivative_splits [Fintype Mode]
     (mass : ℝ) (energy : Mode → ℝ)
@@ -434,16 +379,12 @@ theorem finite_spectral_native_time_derivative_splits [Fintype Mode]
         finiteSpectralDiracTimeDerivative mass energy momentum phase site
             component +
           finiteSpectralMappedC19Remainder mass energy momentum phase site
-            component := by
-  funext component
-  unfold finiteSpectralNativeTimeDerivative
-    finiteSpectralDiracTimeDerivative finiteSpectralMappedC19Remainder
-  rw [← Finset.sum_add_distrib]
-  apply Finset.sum_congr rfl
-  intro mode _
-  rw [uniform_native_generator_exact_defect]
-  rw [canonical_spectral_momentum_readout_additive]
-  ring
+            component :=
+  finite_fourier_native_time_derivative_splits mass momentum phase
+    (fun mode => canonicalSpectralMomentumReadout mass (energy mode)
+      (momentum mode))
+    (fun mode => canonical_spectral_momentum_readout_additive
+      mass (energy mode) (momentum mode)) site
 
 theorem finite_spectral_native_c19_obeys_position_dirac_with_remainder
     [Fintype Mode]

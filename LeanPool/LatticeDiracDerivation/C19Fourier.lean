@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.NativeAction
@@ -25,31 +31,39 @@ variable {Site : Type} {Edge : Type*}
 noncomputable section
 open BigOperators Complex
 
+/-- The three real Fourier coordinates of a mode of the cubic lattice. -/
 abbrev LatticeMomentum := Fin 3 → ℝ
+/-- A site in the infinite simple cubic lattice, indexed by three integers. -/
 abbrev InfiniteCubicSite := Fin 3 → ℤ
 
+/-- Translate a lattice site by the given face or edge offset. -/
 def infiniteC19Neighbor (site : InfiniteCubicSite)
     (direction : C19Neighbor) : InfiniteCubicSite :=
   fun axis => site axis + c19Coord axis direction
 
+/-- The oriented weighted bond associated with a C19 offset at a site. -/
 def infiniteC19Bond (site : InfiniteCubicSite)
     (direction : C19Neighbor) : Bond InfiniteCubicSite where
   source := site
   target := infiniteC19Neighbor site direction
   weight := c19Weight direction
 
+/-- The momentum paired with an integer lattice site before taking the complex exponential. -/
 def latticePhase (momentum : LatticeMomentum)
     (site : InfiniteCubicSite) : ℝ :=
   ∑ axis, momentum axis * (site axis : ℝ)
 
+/-- The phase increment between the source and target of an oriented C19 bond. -/
 def c19PhaseAngle (momentum : LatticeMomentum)
     (direction : C19Neighbor) : ℝ :=
   ∑ axis, momentum axis * (c19Coord axis direction : ℝ)
 
+/-- The unit complex multiplier for translation by one C19 offset. -/
 def c19Character (momentum : LatticeMomentum)
     (direction : C19Neighbor) : ℂ :=
   Complex.exp (I * (c19PhaseAngle momentum direction : ℂ))
 
+/-- The plane wave with the given real lattice momentum. -/
 def cubicLatticeCharacter (momentum : LatticeMomentum)
     (site : InfiniteCubicSite) : ℂ :=
   Complex.exp (I * (latticePhase momentum site : ℂ))
@@ -80,6 +94,7 @@ theorem cubic_character_normSq_one (momentum : LatticeMomentum)
   rw [Complex.normSq_eq_norm_sq]
   simp [cubicLatticeCharacter, Complex.norm_exp_I_mul_ofReal]
 
+/-- The C19 face and edge weights expressed as integers for exact moment sums. -/
 def c19IntegerWeight (direction : C19Neighbor) : ℤ :=
   if direction.val < 6 then 2 else 1
 
@@ -88,9 +103,12 @@ theorem c19_weight_is_integer_weight (direction : C19Neighbor) :
   unfold c19Weight c19IntegerWeight
   split <;> norm_num
 
+/-- The weighted first stencil moment measures its response to the coordinate-linear
+part of an affine lattice field. -/
 def c19FirstMoment (axis : Fin 3) : ℤ :=
   ∑ direction, c19IntegerWeight direction * c19Coord axis direction
 
+/-- The weighted cross moment of two coordinate directions of the stencil. -/
 def c19SecondMoment (axis other : Fin 3) : ℤ :=
   ∑ direction, c19IntegerWeight direction *
     c19Coord axis direction * c19Coord other direction
@@ -103,6 +121,7 @@ theorem c19_second_moment_isotropic (axis other : Fin 3) :
     c19SecondMoment axis other = if axis = other then 12 else 0 := by
   fin_cases axis <;> fin_cases other <;> decide
 
+/-- The exact Fourier symbol of the weighted C19 difference operator. -/
 def c19TransportSymbol (momentum : LatticeMomentum) : ℝ :=
   ∑ direction,
     c19Weight direction *
@@ -123,6 +142,7 @@ theorem c19_transport_symbol_zero :
     c19TransportSymbol (fun _ => 0) = 0 := by
   simp [c19TransportSymbol, c19_character_zero]
 
+/-- The propagation scale obtained from the isotropic second moment of the stencil. -/
 def c19ContinuumSpeed : ℝ := Real.sqrt 12
 
 theorem c19_continuum_speed_square : c19ContinuumSpeed ^ 2 = 12 := by
@@ -137,6 +157,7 @@ theorem normSq_one_sub_exp_I (angle : ℝ) :
   simp [Complex.cos_ofReal_re, Complex.sin_ofReal_re]
   nlinarith [Real.sin_sq_add_cos_sq angle]
 
+/-- The quadratic approximation of the C19 transport symbol at zero momentum. -/
 def c19QuadraticSymbol (momentum : LatticeMomentum) : ℝ :=
   12 * (momentum 0 ^ 2 + momentum 1 ^ 2 + momentum 2 ^ 2)
 
@@ -150,6 +171,7 @@ theorem c19_quadratic_symbol_is_phase_square_sum
   simp [c19Weight, c19Coord]
   ring
 
+/-- The exact difference between the lattice symbol and its quadratic approximation. -/
 def c19SpatialRemainder (momentum : LatticeMomentum) : ℝ :=
   c19TransportSymbol momentum - c19QuadraticSymbol momentum
 

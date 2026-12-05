@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.GlobalSpectrum
@@ -24,6 +30,7 @@ namespace LeanDirac
 
 noncomputable section
 
+/-- The signed spectral projector built from the continuum Hamiltonian and on-shell energy. -/
 def freeFermionSpectralProjector
     (sign : ℝ) (mass px py pz energy : ℝ) (z : CubicalCell4) : CubicalCell4 :=
   fun component =>
@@ -31,7 +38,9 @@ def freeFermionSpectralProjector
       (z component + (sign / energy : ℝ) *
         freeFermionContinuumHamiltonian mass px py pz z component)
 
+/-- The positive-energy spectral projector. -/
 def freeFermionPositiveProjector := freeFermionSpectralProjector 1
+/-- The negative-energy spectral projector. -/
 def freeFermionNegativeProjector := freeFermionSpectralProjector (-1)
 
 theorem free_fermion_projectors_complete
@@ -214,6 +223,7 @@ theorem free_fermion_negative_projector_is_negative_branch
     free_fermion_spectral_projector_is_eigenbranch
       (-1) mass px py pz energy (by norm_num) henergy hne z
 
+/-- The unit complex phase associated with a real angle. -/
 def freeFermionUnitPhase (angle : ℝ) : ℂ :=
   (Real.cos angle : ℂ) - Complex.I * (Real.sin angle : ℂ)
 
@@ -223,6 +233,7 @@ theorem free_fermion_unit_phase_norm_sq (angle : ℝ) :
     Complex.cos_ofReal_re, Complex.sin_ofReal_re]
   simpa [pow_two] using Real.cos_sq_add_sin_sq angle
 
+/-- Time evolution restricted to a chosen signed energy branch. -/
 def freeFermionBranchEvolution
     (sign mass px py pz energy time : ℝ) (z : CubicalCell4) : CubicalCell4 :=
   fun component =>
@@ -245,6 +256,7 @@ theorem free_fermion_projected_density_nonnegative
   unfold cubicalCell4Density
   exact Finset.sum_nonneg (fun component _ => Complex.normSq_nonneg _)
 
+/-- Certificate collecting the spectral-projector and branch-evolution laws. -/
 structure FreeFermionSpectralProjectorCertificate : Prop where
   complete : ∀ mass px py pz energy z,
     (fun component =>

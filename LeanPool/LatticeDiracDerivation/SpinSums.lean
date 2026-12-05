@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.ProjectedSpinors
@@ -23,6 +29,7 @@ namespace LeanDirac
 
 noncomputable section
 
+/-- The basis outer-product sum acting on a four-component cubical spinor. -/
 def freeSpinorBasisOuterSum (z : CubicalCell4) : CubicalCell4 :=
   fun component =>
     ∑ seed : Fin 4,
@@ -35,6 +42,7 @@ theorem free_spinor_basis_outer_sum_is_identity (z : CubicalCell4) :
   fin_cases component <;>
     simp [freeSpinorBasisOuterSum, cubicalCell4Inner, standardCell4Basis]
 
+/-- The sum of the positive- and negative-energy spectral projectors. -/
 def freeSpinorFreeSpectralSum
     (mass px py pz energy : ℝ) (z : CubicalCell4) : CubicalCell4 :=
   fun component =>
@@ -54,6 +62,7 @@ theorem free_spinor_opposite_energy_branches_are_disjoint
         (freeFermionNegativeProjector mass px py pz energy z) = 0 := by
   exact free_fermion_projectors_orthogonal mass px py pz energy hshell hne z
 
+/-- Certificate for basis completeness and free spectral spin sums. -/
 structure FreeSpinorSpinSumCertificate : Prop where
   basisOuterResolution : ∀ z, freeSpinorBasisOuterSum z = z
   resolution : ∀ mass px py pz energy z,

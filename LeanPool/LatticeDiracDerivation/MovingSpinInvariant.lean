@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.BilinearCliffordClosure
@@ -24,6 +30,7 @@ namespace LeanDirac
 
 noncomputable section
 
+/-- Package Cartesian momentum components as inherited complex momentum data. -/
 def covariantObservableMomentum3 (px py pz : ℝ) : Fin 3 → ℂ
   | 0 => px
   | 1 => py
@@ -86,6 +93,8 @@ theorem covariant_observable_helicity_is_normalized_pauli_lubanski_time
   all_goals norm_num [Complex.I_sq]
   all_goals ring
 
+/-- Certificate for the arbitrary-momentum Pauli--Lubanski square, its on-shell
+value, and the helicity bridge. -/
 structure MovingSpinInvariantCertificate : Prop where
   arbitraryMomentum : ∀ (energy px py pz : ℝ) (z : CubicalCell4),
     cubicalPauliLubanskiSquare (energy : ℂ) (covariantObservableMomentum3 px py pz) z =

@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.FirstPrinciplesFreeDirac
@@ -23,10 +29,12 @@ namespace LeanDirac
 open Complex Filter Topology
 noncomputable section
 
+/-- Reconstruct the previous position from the centered phase data. -/
 def uniformCenteredPrevious (dt : ℝ)
     (phase : UniformTwoChannelPhase) : UniformCell2 :=
   fun component => phase.1 component - (dt : ℂ) * phase.2 component
 
+/-- Advance the two-layer centered recurrence by one position. -/
 def uniformCenteredNext
     (r dt : ℝ) (momentum : LatticeMomentum)
     (phase : UniformTwoChannelPhase) : UniformCell2 :=
@@ -34,6 +42,7 @@ def uniformCenteredNext
     2 * phase.1 component - uniformCenteredPrevious dt phase component -
       (dt ^ 2 * uniformVacuumModalSquare r momentum : ℝ) * phase.1 component
 
+/-- The centered lattice step written in native phase coordinates. -/
 def uniformCenteredPhaseStep
     (r dt : ℝ) (momentum : LatticeMomentum)
     (phase : UniformTwoChannelPhase) : UniformTwoChannelPhase :=
@@ -50,6 +59,7 @@ theorem uniform_centered_next_is_native_recurrence
         (dt ^ 2 * uniformVacuumModalSquare r momentum : ℝ) *
           phase.1 component := rfl
 
+/-- Divide the phase increment of the centered step by the time step. -/
 def uniformCenteredDifferenceQuotient
     (r dt : ℝ) (momentum : LatticeMomentum)
     (phase : UniformTwoChannelPhase) : UniformTwoChannelPhase :=
@@ -60,6 +70,7 @@ def uniformCenteredDifferenceQuotient
       ((uniformCenteredPhaseStep r dt momentum phase).2 component -
         phase.2 component) / (dt : ℂ))
 
+/-- The explicit defect between the centered difference quotient and the free Dirac evolution. -/
 def uniformCenteredDiracDefect
     (r dt : ℝ) (momentum : LatticeMomentum)
     (phase : UniformTwoChannelPhase) : UniformTwoChannelPhase :=

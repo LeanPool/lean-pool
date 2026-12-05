@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.UniformVacuumVerletStability
@@ -27,6 +33,7 @@ namespace LeanDirac
 open Complex Filter Topology
 noncomputable section
 
+/-- The nonnegative square root of the exact native squared mode frequency. -/
 def uniformVacuumModalFrequency
     (r : ℝ) (momentum : LatticeMomentum) : ℝ :=
   Real.sqrt (uniformVacuumModalSquare r momentum)
@@ -127,6 +134,8 @@ theorem uniform_verlet_exact_dispersion
   rw [Real.sin_arcsin hxLower hxUpper] at htrig
   nlinarith [hxSq]
 
+/-- The complex multiplier on the negative-angle characteristic branch of the centered
+recurrence. -/
 def uniformVerletCharacteristicRoot
     (r dt : ℝ) (momentum : LatticeMomentum) : ℂ :=
   Complex.exp

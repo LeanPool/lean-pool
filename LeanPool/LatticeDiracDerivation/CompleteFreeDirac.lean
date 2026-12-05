@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.UniformVacuumDiscreteTime
@@ -136,8 +142,9 @@ theorem lfm_periodic_action_mode_to_free_dirac
       AnalyticHasDerivAt
         (fun eps : ℝ =>
           potentialFirstVariation chi0
-            (periodicTransverseComponentState chi0 eps component
-              (periodicModeField mode (phase.1 component)))
+            (uniformTransverseState chi0 eps
+              (periodicModeField mode (phase.1 0))
+              (periodicModeField mode (phase.1 1)))
             (periodicTransverseComponentDirection component
               (periodicSingleSiteScalarDirection site testAmplitude))
             (c19Bond (periodicC19Geometry L)))
@@ -261,7 +268,7 @@ theorem canonical_centered_temporal_defect_tends_to_zero
     chi0 momentum phase component
 
 /-- Using the acceleration-corrected velocity reconstructed from the same two
-committed layers, the unchanged centered recurrence has a cubic one-step
+committed layers, the centered recurrence has a cubic one-step
 defect.  Hence its phase-space evolution is second-order in time. -/
 theorem canonical_verlet_local_defect_is_little_o_dt_sq
     (momentum : LatticeMomentum) (phase : UniformTwoChannelPhase)
@@ -444,6 +451,8 @@ theorem lfm_canonical_spectral_positive_c19_flux_is_dirac_current
   exact native_plane_wave_flux_is_dirac_current_plus_remainder
     mass energy momentum hpositive hshell axis q
 
+/-- The statements connecting the reciprocal action to free Dirac dynamics and its explicit
+defects. -/
 structure CompleteFreeDiracCertificate : Prop where
   everyQuantizedPeriodicModeExists : ∀ (L : ℕ) [NeZero L]
       (label : PeriodicCubicMomentum L),
@@ -520,8 +529,9 @@ structure CompleteFreeDiracCertificate : Prop where
       AnalyticHasDerivAt
         (fun eps : ℝ =>
           potentialFirstVariation r
-            (periodicTransverseComponentState r eps component
-              (periodicModeField mode (position component)))
+            (uniformTransverseState r eps
+              (periodicModeField mode (position 0))
+              (periodicModeField mode (position 1)))
             (periodicTransverseComponentDirection component
               (periodicSingleSiteScalarDirection site testAmplitude))
             (c19Bond (periodicC19Geometry L)))

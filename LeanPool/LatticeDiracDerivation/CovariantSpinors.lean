@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.CompleteFreeSpinor
@@ -27,8 +33,10 @@ namespace LeanDirac
 noncomputable section
 open Complex BigOperators
 
+/-- A real four-momentum indexed by time and three spatial components. -/
 abbrev CovariantSpinorFourMomentum := Fin 4 → ℝ
 
+/-- The contravariant four-momentum with positive time component. -/
 def covariantSpinorContravariantMomentum
     (energy px py pz : ℝ) : CovariantSpinorFourMomentum
   | 0 => energy
@@ -36,6 +44,7 @@ def covariantSpinorContravariantMomentum
   | 2 => py
   | _ => pz
 
+/-- The covariant four-momentum in the mostly-minus convention. -/
 def covariantSpinorCovariantMomentum
     (energy px py pz : ℝ) : CovariantSpinorFourMomentum
   | 0 => energy
@@ -43,6 +52,7 @@ def covariantSpinorCovariantMomentum
   | 2 => -py
   | _ => -pz
 
+/-- The gamma-matrix action inherited from the cubical Dirac representation. -/
 def covariantSpinorGamma (mu : Fin 4) (z : CubicalCell4) : CubicalCell4 :=
   match mu with
   | 0 => cubicalGammaTime z
@@ -50,6 +60,7 @@ def covariantSpinorGamma (mu : Fin 4) (z : CubicalCell4) : CubicalCell4 :=
   | 2 => cubicalGammaSpace 1 z
   | _ => cubicalGammaSpace 2 z
 
+/-- Contraction of covariant momentum with the cubical gamma action. -/
 def covariantSpinorMomentumSlash
     (energy px py pz : ℝ) (z : CubicalCell4) : CubicalCell4 :=
   fun component =>
@@ -57,21 +68,25 @@ def covariantSpinorMomentumSlash
       (covariantSpinorCovariantMomentum energy px py pz mu : ℂ) *
         covariantSpinorGamma mu z component
 
+/-- The positive-energy covariant Dirac residual. -/
 def covariantSpinorDiracResidual
     (mass energy px py pz : ℝ) (z : CubicalCell4) : CubicalCell4 :=
   fun component =>
     covariantSpinorMomentumSlash energy px py pz z component -
       (mass : ℂ) * z component
 
+/-- The antiparticle covariant Dirac residual. -/
 def covariantSpinorAntiparticleResidual
     (mass energy px py pz : ℝ) (z : CubicalCell4) : CubicalCell4 :=
   fun component =>
     covariantSpinorMomentumSlash energy px py pz z component +
       (mass : ℂ) * z component
 
+/-- A component of the Dirac adjoint in the cubical representation. -/
 def covariantSpinorDiracAdjointComponent (z : CubicalCell4) (component : Fin 4) : ℂ :=
   star (cubicalStandardBeta z component)
 
+/-- The bilinear formed from a Dirac adjoint and a four-component spinor. -/
 def covariantSpinorDiracBilinear
     (left : CubicalCell4)
     (operator : CubicalCell4 → CubicalCell4)
@@ -79,9 +94,11 @@ def covariantSpinorDiracBilinear
   ∑ component : Fin 4,
     covariantSpinorDiracAdjointComponent left component * operator right component
 
+/-- A standard basis state of the native two-channel amplitude. -/
 def covariantSpinorTwoChannelBasis (spin : Fin 2) : UniformCell2 :=
   fun component => if component = spin then 1 else 0
 
+/-- The positive-energy covariant spinor built from a two-channel rest-spin input. -/
 def covariantSpinorPositiveSpinor
     (mass energy px py pz : ℝ) (spin : Fin 2) : CubicalCell4 :=
   normalizedPositiveFrequencyEmbedding mass energy px py pz
@@ -166,6 +183,7 @@ theorem covariant_spinor_antiparticle_spinor_covariant_equation
   fin_cases component <;>
     simpa [cubicalStandardBeta, z] using hcomponent
 
+/-- Certificate for the covariant free-particle and antiparticle spinors. -/
 structure CovariantSpinorCertificate : Prop where
   positiveEquation : ∀ mass energy px py pz,
     energy + mass ≠ 0 →

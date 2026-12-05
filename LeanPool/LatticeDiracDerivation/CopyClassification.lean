@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.SpectralProjectors
@@ -26,13 +32,16 @@ namespace LeanDirac
 
 noncomputable section
 
+/-- A pair of four-component amplitudes representing the two exhaustive cubical internal sectors. -/
 abbrev FreeFermionCopyPair := CubicalCell4 × CubicalCell4
 
+/-- Applies the same free Dirac Hamiltonian independently to both cubical internal sectors. -/
 def freeFermionCopyPairHamiltonian
     (mass px py pz : ℂ) (pair : FreeFermionCopyPair) : FreeFermionCopyPair :=
   (cubicalStandardHamiltonian mass px py pz pair.1,
     cubicalStandardHamiltonian mass px py pz pair.2)
 
+/-- Exchanges the two cubical internal sectors. -/
 def freeFermionCopyExchange (pair : FreeFermionCopyPair) : FreeFermionCopyPair :=
   (pair.2, pair.1)
 
@@ -46,6 +55,7 @@ theorem free_fermion_copy_exchange_commutes_hamiltonian
       freeFermionCopyPairHamiltonian mass px py pz (freeFermionCopyExchange pair) := by
   rfl
 
+/-- Applies an arbitrary two-by-two complex mixing matrix to the internal-sector pair. -/
 def freeFermionCopyMatrixAction
     (a b c d : ℂ) (pair : FreeFermionCopyPair) : FreeFermionCopyPair :=
   (fun component => a * pair.1 component + b * pair.2 component,
@@ -81,6 +91,7 @@ theorem free_fermion_copy_exchange_is_off_diagonal_matrix (pair : FreeFermionCop
   apply Prod.ext <;> funext component <;>
     simp [freeFermionCopyMatrixAction, freeFermionCopyExchange]
 
+/-- Embeds a pair of four-component sectors into the complete eight-corner cubical amplitude. -/
 def freeFermionCopyPairEmbed (pair : FreeFermionCopyPair) : CubicalCell8 :=
   fun corner =>
     cubicalDiracEmbedMinus pair.1 corner +
@@ -103,6 +114,7 @@ theorem free_fermion_copy_pair_embed_intertwines
       cubicalFlip1, cubicalFlip2, cubicalBit0, cubicalBit1,
       cubicalBit2] at hminus hplus ⊢ <;> linear_combination hminus + hplus
 
+/-- Certificate separating the two internal cubical sectors from momentum-space doubling. -/
 structure CopyClassificationCertificate : Prop where
   noMomentumDoublers : FreeFermionBrillouinZoneCertificate
   exhaustiveInternalCopies : CubicalFlavorClassificationCertificate

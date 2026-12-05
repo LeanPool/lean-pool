@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.UniformVacuumVerletTime
@@ -14,9 +20,13 @@ public import LeanPool.LatticeDiracDerivation.UniformVacuumVerletTime
 The preceding module proves an exact cubic one-step consistency defect.  This
 module adds the separate stability statement needed before that fact may be
 used in a convergence argument.  For every fixed native C19 mode, the
-velocity-Verlet form of the unchanged two-layer recurrence preserves an exact
+velocity-Verlet form of the centered two-layer recurrence preserves an exact
 modified quadratic energy.  Inside `0 <= dt ^ 2 Omega ^ 2 <= 4` that energy is
-nonnegative and controls the iterates.
+nonnegative and controls every iterate's velocity.  Position control requires
+the strict upper bound `dt ^ 2 Omega ^ 2 < 4` (and nonzero modal frequency): at
+the endpoint the position weight vanishes, so the conserved expression is a
+quadratic form rather than a norm and does not rule out linearly growing
+positions.
 
 No global-in-time error theorem is claimed here: preservation and local
 consistency are the two proved ingredients, not a replacement for an
@@ -32,20 +42,24 @@ variable {Mode : Type}
 open Complex
 noncomputable section
 
+/-- The dimensionless squared time step times the squared native frequency. -/
 def uniformVerletStabilityParameter
     (r dt : ℝ) (momentum : LatticeMomentum) : ℝ :=
   dt ^ 2 * uniformVacuumModalSquare r momentum
 
+/-- The closed parameter interval on which the modified Verlet energy is nonnegative. -/
 def uniformVerletStable
     (r dt : ℝ) (momentum : LatticeMomentum) : Prop :=
   0 ≤ uniformVerletStabilityParameter r dt momentum ∧
     uniformVerletStabilityParameter r dt momentum ≤ 4
 
+/-- The position coefficient in the modified discrete energy. -/
 def uniformVerletPositionWeight
     (r dt : ℝ) (momentum : LatticeMomentum) : ℝ :=
   uniformVacuumModalSquare r momentum *
     (1 - uniformVerletStabilityParameter r dt momentum / 4)
 
+/-- The quadratic energy conserved by the native Verlet phase step. -/
 def uniformVerletModifiedEnergy
     (r dt : ℝ) (momentum : LatticeMomentum)
     (phase : UniformTwoChannelPhase) : ℝ :=
@@ -99,6 +113,7 @@ theorem uniform_verlet_modified_energy_invariant
   simp only [← Complex.ofReal_pow, Complex.ofReal_re, Complex.ofReal_im]
   ring
 
+/-- Iterate the native Verlet update a specified number of times. -/
 def uniformVerletIterate
     (r dt : ℝ) (momentum : LatticeMomentum) :
     ℕ → UniformTwoChannelPhase → UniformTwoChannelPhase
@@ -107,7 +122,9 @@ def uniformVerletIterate
       uniformVerletPhaseStep r dt momentum
         (uniformVerletIterate r dt momentum n phase)
 
-/-- Exact bounded-power statement in the modified energy norm. -/
+/-- Exact conservation of the modified quadratic form at every iterate.  At
+the closed stability endpoint this form is not a norm because its position
+weight is zero. -/
 theorem uniform_verlet_modified_energy_iterate
     (r dt : ℝ) (momentum : LatticeMomentum)
     (n : ℕ) (phase : UniformTwoChannelPhase) :

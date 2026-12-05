@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.GeneratedLorentzTransformations
@@ -37,6 +43,7 @@ def covariantObservableFiniteBoostEnergy
   | 1 => cosine * energy - sine * py
   | _ => cosine * energy - sine * px
 
+/-- Spatial momentum after the inherited finite boost along a cubical axis. -/
 def covariantObservableFiniteBoostMomentum
     (axis : Fin 3) (rapidity energy px py pz : ℝ) : Fin 3 → ℝ :=
   let c := Real.cosh (rapidity / 2)
@@ -48,6 +55,7 @@ def covariantObservableFiniteBoostMomentum
   | 1 => ![px, cosine * py - sine * energy, pz]
   | _ => ![cosine * px - sine * energy, py, pz]
 
+/-- Spatial momentum after the inherited finite rotation about a cubical axis. -/
 def covariantObservableFiniteRotationMomentum
     (axis : Fin 3) (angle px py pz : ℝ) : Fin 3 → ℝ :=
   let c := Real.cos (nativeCubicalSpinScale * angle)
@@ -221,10 +229,14 @@ theorem covariant_observable_finite_boost_preserves_solutions
     cubicalStandardAlphaX, cubicalStandardAlphaY,
     cubicalStandardAlphaZ]
 
+/-- Energy and three-momentum data transformed alongside a free spinor. -/
 structure CovariantObservableMomentumState where
+  /-- Energy component. -/
   energy : ℝ
+  /-- Spatial momentum components. -/
   momentum : Fin 3 → ℝ
 
+/-- Apply one rotation or boost to energy-momentum data. -/
 def covariantObservableApplyKinematicStep
     (step : CovariantObservableLorentzStep)
     (state : CovariantObservableMomentumState) :
@@ -240,6 +252,7 @@ def covariantObservableApplyKinematicStep
         momentum := covariantObservableFiniteBoostMomentum axis rapidity state.energy
           (state.momentum 0) (state.momentum 1) (state.momentum 2) }
 
+/-- Apply a finite generated word to energy-momentum data. -/
 def covariantObservableApplyKinematicWord :
     CovariantObservableLorentzWord → CovariantObservableMomentumState →
       CovariantObservableMomentumState
@@ -248,6 +261,7 @@ def covariantObservableApplyKinematicWord :
       covariantObservableApplyKinematicWord rest
         (covariantObservableApplyKinematicStep step state)
 
+/-- Evaluate the inherited free Dirac residual at an energy-momentum state. -/
 def covariantObservableResidualAt
     (mass : ℝ) (state : CovariantObservableMomentumState) (z : CubicalCell4) : CubicalCell4 :=
   covariantSpinorDiracResidual mass state.energy
@@ -316,6 +330,8 @@ theorem covariant_observable_lorentz_word_preserves_solutions
   rw [covariant_observable_lorentz_word_covariant, hsolution,
     covariant_observable_lorentz_word_zero]
 
+/-- Certificate for finite generated covariance and preservation of
+zero-residual free solutions. -/
 structure CovariantSolutionTransportCertificate : Prop where
   massShell : ∀ axis rapidity energy px py pz,
     covariantObservableFiniteBoostEnergy axis rapidity energy px py pz ^ 2 -

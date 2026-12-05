@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.UniformVacuumCurrentBridge
@@ -160,6 +166,7 @@ theorem cubical_hamiltonian_iff_covariant_dirac
       (mul_eq_zero.mp hcomponent0).resolve_left Complex.I_ne_zero
     exact sub_eq_zero.mp hdifference
 
+/-- The Clifford relations and the covariant form of the cube-derived free Dirac equation. -/
 structure CovariantFreeDiracCertificate : Prop where
   timeSquare : ∀ z,
     cubicalGammaTime (cubicalGammaTime z) = z

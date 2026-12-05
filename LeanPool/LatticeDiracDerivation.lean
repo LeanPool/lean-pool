@@ -4,6 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit
+4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.CompleteDiracDerivation
@@ -11,13 +18,15 @@ public import LeanPool.LatticeDiracDerivation.CompleteDiracDerivation
 /-!
 # Free linearized Dirac sector from a reciprocal C19 lattice action
 
-Source: url:https://github.com/gpartin/LeanDiracDerivation/tree/b4522cd1d78dd52075ac7b245f3cbd9ae7126c82
+Source: url:https://github.com/gpartin/LeanDiracDerivation/tree/4235b8fa94d3e362d08a57a2dd18d89496fd3a2f
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanDirac.complete_dirac_derivation`,
   `LeanDirac.substrate_action_mode_to_free_dirac`, `LeanDirac.substrate_action`,
   `LeanDirac.substrate_action_variation`, `LeanDirac.substrate_transverse_action_compatibility`,
-  `LeanDirac.cubical_vector_bivector_isometry`, `LeanDirac.cubical_flavor_classification`,
+  `LeanDirac.periodic_modal_action_hessian`, `LeanDirac.cubical_vector_bivector_isometry`,
+  `LeanDirac.kinetic_metric_classification`, `LeanDirac.equal_inherited_metric_forces_B_one`,
+  `LeanDirac.reference_radial_response`, `LeanDirac.cubical_flavor_classification`,
   `LeanDirac.lorentz_spin_half_from_native_action`, `LeanDirac.complete_covariant_observables`,
   `LeanDirac.covariant_observable_fierz_completeness`,
   `LeanDirac.covariant_observable_on_shell_pauli_lubanski_spin_half`,

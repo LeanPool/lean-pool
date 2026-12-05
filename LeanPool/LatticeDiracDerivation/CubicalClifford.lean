@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import Mathlib.Basic.Complex.Basic
@@ -27,36 +33,46 @@ namespace LeanDirac
 noncomputable section
 open Complex
 
+/-- The eight corners, ordered so that the three coordinate bits index the cube. -/
 abbrev CubicalCorner := Fin 8
+/-- A complex amplitude on each corner of the cube. -/
 abbrev CubicalCell8 := CubicalCorner → ℂ
+/-- The four complex coordinates of a standard free Dirac spinor. -/
 abbrev CubicalCell4 := Fin 4 → ℂ
 
 /-! ## Oriented cube incidence -/
 
+/-- Flip the first cube coordinate, across the faces normal to axis zero. -/
 def cubicalFlip0 : CubicalCorner → CubicalCorner
   | 0 => 4 | 1 => 5 | 2 => 6 | 3 => 7
   | 4 => 0 | 5 => 1 | 6 => 2 | _ => 3
 
+/-- Flip the second cube coordinate, across the faces normal to axis one. -/
 def cubicalFlip1 : CubicalCorner → CubicalCorner
   | 0 => 2 | 1 => 3 | 2 => 0 | 3 => 1
   | 4 => 6 | 5 => 7 | 6 => 4 | _ => 5
 
+/-- Flip the third cube coordinate, across the faces normal to axis two. -/
 def cubicalFlip2 : CubicalCorner → CubicalCorner
   | 0 => 1 | 1 => 0 | 2 => 3 | 3 => 2
   | 4 => 5 | 5 => 4 | 6 => 7 | _ => 6
 
+/-- The first cube coordinate in the corner ordering. -/
 def cubicalBit0 : CubicalCorner → Nat
   | 0 | 1 | 2 | 3 => 0
   | _ => 1
 
+/-- The second cube coordinate in the corner ordering. -/
 def cubicalBit1 : CubicalCorner → Nat
   | 0 | 1 | 4 | 5 => 0
   | _ => 1
 
+/-- The third cube coordinate in the corner ordering. -/
 def cubicalBit2 : CubicalCorner → Nat
   | 0 | 2 | 4 | 6 => 0
   | _ => 1
 
+/-- Flip the coordinate specified by an axis of the cube. -/
 def cubicalFlip (axis : Fin 3) : CubicalCorner → CubicalCorner :=
   match axis with
   | 0 => cubicalFlip0
@@ -70,10 +86,12 @@ def cubicalIncidenceSign (axis : Fin 3) (corner : CubicalCorner) : ℂ :=
   | 1 => if cubicalBit0 corner = 0 then 1 else -1
   | _ => if (cubicalBit0 corner + cubicalBit1 corner) % 2 = 0 then 1 else -1
 
+/-- The signed coordinate flip representing one oriented incidence generator. -/
 def cubicalGamma (axis : Fin 3) (amplitude : CubicalCell8) : CubicalCell8 :=
   fun corner => cubicalIncidenceSign axis corner *
     amplitude (cubicalFlip axis corner)
 
+/-- The cube parity grading, acting by the parity of the sum of the coordinate bits. -/
 def cubicalBeta (amplitude : CubicalCell8) : CubicalCell8 := fun corner =>
   if (cubicalBit0 corner + cubicalBit1 corner + cubicalBit2 corner) % 2 = 0 then
     amplitude corner
@@ -116,6 +134,7 @@ theorem cubical_beta_anticommutes
         cubicalFlip0, cubicalFlip1, cubicalFlip2,
         cubicalBit0, cubicalBit1, cubicalBit2]
 
+/-- A linear combination of the three oriented incidence generators. -/
 def cubicalIncidenceLinear
     (k0 k1 k2 : ℂ) (amplitude : CubicalCell8) : CubicalCell8 := fun corner =>
   k0 * cubicalGamma 0 amplitude corner +
@@ -135,9 +154,11 @@ theorem cubical_incidence_linear_square
 
 /-! ## The two geometry-derived rank-four flavor sectors -/
 
+/-- The orientation sign in the composition of the two flavor flips. -/
 def cubicalFlavorSign (corner : CubicalCorner) : ℝ :=
   if cubicalBit2 corner % 2 = 0 then 1 else -1
 
+/-- The involution whose eigenspaces give the two four-component sectors. -/
 def cubicalFlavor (amplitude : CubicalCell8) : CubicalCell8 := fun corner =>
   I * (cubicalFlavorSign corner : ℂ) *
     amplitude (cubicalFlip1 (cubicalFlip2 corner))
@@ -167,10 +188,12 @@ theorem cubical_flavor_commutes_beta (amplitude : CubicalCell8) :
     simp [cubicalFlavor, cubicalFlavorSign, cubicalBeta,
       cubicalFlip1, cubicalFlip2, cubicalBit0, cubicalBit1, cubicalBit2]
 
+/-- Extend four coordinates to an amplitude in the negative flavor eigenspace. -/
 def cubicalEmbedMinus (z : CubicalCell4) : CubicalCell8
   | 0 => z 0 | 1 => z 1 | 2 => -I * z 1 | 3 => I * z 0
   | 4 => z 2 | 5 => z 3 | 6 => -I * z 3 | _ => I * z 2
 
+/-- Extend four coordinates to an amplitude in the positive flavor eigenspace. -/
 def cubicalEmbedPlus (z : CubicalCell4) : CubicalCell8
   | 0 => z 0 | 1 => z 1 | 2 => I * z 1 | 3 => -I * z 0
   | 4 => z 2 | 5 => z 3 | 6 => I * z 3 | _ => -I * z 2
@@ -212,38 +235,48 @@ theorem cubical_embed_plus_has_positive_flavor (z : CubicalCell4) :
 
 /-! ## Downstream standard four-component coordinates -/
 
+/-- The mass matrix in standard four-component coordinates. -/
 def cubicalStandardBeta (z : CubicalCell4) : CubicalCell4
   | 0 => z 0 | 1 => z 1 | 2 => -z 2 | _ => -z 3
 
+/-- The transport matrix for the first physical momentum component. -/
 def cubicalStandardAlphaX (z : CubicalCell4) : CubicalCell4
   | 0 => z 3 | 1 => z 2 | 2 => z 1 | _ => z 0
 
+/-- The transport matrix for the second physical momentum component. -/
 def cubicalStandardAlphaY (z : CubicalCell4) : CubicalCell4
   | 0 => -I * z 3 | 1 => I * z 2 | 2 => -I * z 1 | _ => I * z 0
 
+/-- The transport matrix for the third physical momentum component. -/
 def cubicalStandardAlphaZ (z : CubicalCell4) : CubicalCell4
   | 0 => z 2 | 1 => -z 3 | 2 => z 0 | _ => -z 1
 
+/-- The momentum-weighted spatial Dirac matrix in standard coordinates. -/
 def cubicalStandardSpatial
     (px py pz : ℂ) (z : CubicalCell4) : CubicalCell4 := fun component =>
   px * cubicalStandardAlphaX z component +
     py * cubicalStandardAlphaY z component +
     pz * cubicalStandardAlphaZ z component
 
+/-- The free Dirac Hamiltonian with mass and all three momentum components. -/
 def cubicalStandardHamiltonian
     (mass px py pz : ℂ) (z : CubicalCell4) : CubicalCell4 := fun component =>
   mass * cubicalStandardBeta z component +
     cubicalStandardSpatial px py pz z component
 
+/-- Change from standard coordinates to the four independent negative-sector coordinates. -/
 def standardToCubicalMinus (z : CubicalCell4) : CubicalCell4
   | 0 => z 0 | 1 => -z 3 | 2 => z 2 | _ => z 1
 
+/-- Change from standard coordinates to the four independent positive-sector coordinates. -/
 def standardToCubicalPlus (z : CubicalCell4) : CubicalCell4
   | 0 => -z 1 | 1 => z 2 | 2 => z 3 | _ => z 0
 
+/-- Embed a standard spinor in the negative flavor sector of the cube. -/
 def cubicalDiracEmbedMinus (z : CubicalCell4) : CubicalCell8 :=
   cubicalEmbedMinus (standardToCubicalMinus z)
 
+/-- Embed a standard spinor in the positive flavor sector of the cube. -/
 def cubicalDiracEmbedPlus (z : CubicalCell4) : CubicalCell8 :=
   cubicalEmbedPlus (standardToCubicalPlus z)
 
@@ -271,10 +304,12 @@ theorem cubical_dirac_embed_plus_injective :
   · exact congrFun hcube 1
   · exact congrFun hcube 2
 
+/-- The native spatial generator, with the physical momentum sign and axis convention. -/
 def cubicalNativeSpatial
     (px py pz : ℂ) (amplitude : CubicalCell8) : CubicalCell8 :=
   cubicalIncidenceLinear pz (-py) (-px) amplitude
 
+/-- The massive native cube Hamiltonian before restriction to a flavor sector. -/
 def cubicalNativeHamiltonian
     (mass px py pz : ℂ) (amplitude : CubicalCell8) : CubicalCell8 :=
   fun corner => mass * cubicalBeta amplitude corner +

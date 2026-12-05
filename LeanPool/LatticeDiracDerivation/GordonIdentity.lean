@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.Helicity
@@ -56,6 +62,7 @@ theorem free_spinor_forward_gordon_space
     hpositive hshell q]
   ring
 
+/-- Certificate for the forward free-spinor Gordon identity. -/
 structure FreeSpinorForwardGordonCertificate : Prop where
   time : ∀ mass energy px py pz,
     0 < energy + mass →

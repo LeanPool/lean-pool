@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
+
 module
 
 public import LeanPool.LatticeDiracDerivation.ContinuumOperatorConvergence
@@ -18,6 +24,7 @@ namespace LeanDirac
 
 noncomputable section
 
+/-- Difference between the exact C19 transport symbol and its quadratic continuum approximation. -/
 def freeFermionSpatialArtifact (momentum : LatticeMomentum) : ℝ :=
   c19TransportSymbol momentum - c19QuadraticSymbol momentum
 
@@ -72,10 +79,12 @@ def freeFermionC19SixthPhaseMoment (momentum : LatticeMomentum) : ℝ :=
   ∑ direction,
     c19Weight direction * c19PhaseAngle momentum direction ^ 6
 
+/-- Momentum of fixed magnitude directed along one lattice axis. -/
 def freeFermionAxisMomentum (r : ℝ) : LatticeMomentum
   | 0 => r
   | _ => 0
 
+/-- Momentum of fixed magnitude directed along a face diagonal. -/
 def freeFermionFaceDiagonalMomentum (r : ℝ) : LatticeMomentum
   | 0 => r
   | 1 => r
@@ -111,6 +120,7 @@ theorem free_fermion_c19_sixth_order_anisotropy_witness :
   rw [hsqrt]
   norm_num
 
+/-- Certificate quantifying the finite-spacing C19 dispersion artifact and anisotropy controls. -/
 structure FreeFermionLatticeArtifactCertificate : Prop where
   exactArtifact : ∀ momentum,
     freeFermionSpatialArtifact momentum = c19SpatialRemainder momentum
