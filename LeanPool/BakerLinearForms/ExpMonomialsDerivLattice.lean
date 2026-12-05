@@ -66,14 +66,6 @@ lemma house_intCast_mul_le (c : ℤ) (α : K) : house ((c : K) * α) ≤ |(c : �
 lemma house_natCast_mul_le (c : ℕ) (α : K) : house ((c : K) * α) ≤ c * house α :=
   (house_nat_mul α c).le
 
-/-- `house (α ^ i) ≤ house α ^ i` (kept local, as `prod_le_prod_nn`). -/
-lemma exp_monomials_deriv_lattice_house_pow_le' (α : K) (i : ℕ) : house (α ^ i) ≤ house α ^ i := by
-  induction i with
-  | zero => simpa using house_one_le
-  | succ i ih =>
-    rw [pow_succ, pow_succ]
-    exact (house_mul_le _ _).trans (mul_le_mul_of_nonneg_right ih (house_nonneg _))
-
 omit [NumberField K] in
 lemma exp_monomials_deriv_lattice_isIntegral_pow_mul_of_le {δ : ℤ} {γ : K} {a b : ℕ} (hab : a ≤ b)
     (h : IsIntegral ℤ ((δ : K) ^ a * γ)) : IsIntegral ℤ ((δ : K) ^ b * γ) := by
@@ -165,7 +157,7 @@ lemma house_exp_factor_le {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fi
     _ ≤ ∏ i, ∏ j, H ^ (t i * s j) :=
         prod_le_prod_nn _ (fun i _ => Finset.prod_nonneg fun j _ => house_nonneg _)
           fun i _ => prod_le_prod_nn _ (fun j _ => house_nonneg _) fun j _ =>
-            (exp_monomials_deriv_lattice_house_pow_le' _ _).trans
+            (NumberField.house_pow _ _).le.trans
               (pow_le_pow_left₀ (house_nonneg _) (haH i j) _)
     _ = H ^ (∑ i, ∑ j, t i * s j) := by
         rw [← Finset.prod_pow_eq_pow_sum]

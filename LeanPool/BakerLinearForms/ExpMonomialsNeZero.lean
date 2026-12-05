@@ -5,7 +5,7 @@ Authors: Carlo Perassi
 -/
 module
 
-public import Mathlib.Analysis.Complex.TaylorSeries
+public import LeanPool.BakerLinearForms.TaylorTailLe
 public import TauCeti.Analysis.Complex.ExpPolynomial.LinearIndependence
 
 /-!
@@ -49,18 +49,6 @@ theorem freq_injective {ι : Type*} {d₁ T₁ : ℕ} (x : Fin d₁ → ι → �
   apply Fin.ext
   exact_mod_cast sub_eq_zero.mp (h1 i)
 
-/-- The `n`-th derivative at `0` of `a ↦ F (a • u)` is `iteratedFDeriv ℂ n F 0 (u, …, u)`. -/
-theorem exp_monomials_ne_zero_iteratedDeriv_line {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℂ E]
-    {F : E → ℂ} (u : E) (n : ℕ) (hF : ContDiff ℂ n F) :
-    iteratedDeriv n (fun a : ℂ => F (a • u)) 0 = iteratedFDeriv ℂ n F 0 (fun _ => u) := by
-  have hcomp : (fun a : ℂ => F (a • u)) = F ∘ ContinuousLinearMap.toSpanSingleton ℂ u := by
-    funext a
-    simp [ContinuousLinearMap.toSpanSingleton_apply]
-  rw [hcomp, iteratedDeriv_eq_iteratedFDeriv,
-    ContinuousLinearMap.iteratedFDeriv_comp_right _ hF _ le_rfl]
-  simp
-
 /-- An entire function on `E` whose derivatives at `0` all vanish is zero. -/
 theorem eq_zero_of_forall_iteratedFDeriv_eq_zero {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {F : E → ℂ} (hFc : ∀ n : ℕ, ContDiff ℂ n F) (hFd : Differentiable ℂ F)
@@ -68,7 +56,7 @@ theorem eq_zero_of_forall_iteratedFDeriv_eq_zero {E : Type*} [NormedAddCommGroup
   have hg : Differentiable ℂ (fun a : ℂ => F (a • z)) :=
     hFd.comp (differentiable_id.smul_const z)
   have hd : ∀ n, iteratedDeriv n (fun a : ℂ => F (a • z)) 0 = 0 := fun n => by
-    rw [exp_monomials_ne_zero_iteratedDeriv_line z n (hFc n), h0 n]
+    rw [TaylorTailLe.iteratedDeriv_line z n (hFc n), h0 n]
     rfl
   have h := Complex.taylorSeries_eq_of_entire' (c := 0) (z := 1) hg
   simp only [one_smul] at h

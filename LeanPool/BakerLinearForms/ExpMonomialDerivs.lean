@@ -50,13 +50,6 @@ lemma house_zero' : house (0 : K) = 0 := by
 lemma house_one' : house (1 : K) = 1 := by
   simpa using house_intCast (K := K) 1
 
-lemma house_pow_le' (x : K) : ∀ n : ℕ, house (x ^ n) ≤ house x ^ n
-  | 0 => by simp [house_one']
-  | n + 1 => by
-    rw [pow_succ, pow_succ]
-    exact (house_mul_le _ _).trans
-      (mul_le_mul_of_nonneg_right (house_pow_le' x n) (house_nonneg _))
-
 omit [NumberField K] in
 lemma isIntegral_intCast' (d : ℤ) : IsIntegral ℤ (d : K) := by
   simpa using (isIntegral_algebraMap (R := ℤ) (A := K) (x := d))
@@ -292,7 +285,7 @@ theorem exp_monomial_derivs {K : Type*} [Field K] [NumberField K] (φ : K →+* 
       _ ≤ ∑ m ∈ Finset.range (τ + 1), A ^ k * (τ.choose m : ℝ) * (k : ℝ) ^ (τ - m) * B ^ m := by
           refine Finset.sum_le_sum fun m _ => ?_
           refine (house_mul_le _ _).trans (mul_le_mul (hh m) ?_ (house_nonneg _) ?_)
-          · exact (house_pow_le' v m).trans (pow_le_pow_left₀ (house_nonneg v) hB m)
+          · exact (NumberField.house_pow v m).le.trans (pow_le_pow_left₀ (house_nonneg v) hB m)
           · exact mul_nonneg (mul_nonneg (pow_nonneg hA0 k) (by positivity)) (by positivity)
       _ = A ^ k * (B + k) ^ τ := by
           rw [add_pow, Finset.mul_sum]

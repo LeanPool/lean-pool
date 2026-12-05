@@ -36,13 +36,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 noncomputable def tc (G : E → ℂ) (k : ℕ) (z : E) : ℂ :=
   (k ! : ℂ)⁻¹ * iteratedFDeriv ℂ k G 0 (fun _ => z)
 
-lemma iteratedDeriv_line {G : E → ℂ} (hG : AnalyticOnNhd ℂ G Set.univ) (z : E) (k : ℕ) :
+/-- The `k`-th derivative at `0` of `w ↦ G (w • z)` is `iteratedFDeriv ℂ k G 0 (z, …, z)`. -/
+lemma iteratedDeriv_line {G : E → ℂ} (z : E) (k : ℕ) (hG : ContDiff ℂ k G) :
     iteratedDeriv k (fun w : ℂ => G (w • z)) 0 = iteratedFDeriv ℂ k G 0 (fun _ => z) := by
   let g : ℂ →L[ℂ] E := (ContinuousLinearMap.id ℂ ℂ).smulRight z
   have hg : (fun w : ℂ => G (w • z)) = G ∘ g := by
     ext w; simp [g]
-  have hGc : ContDiff ℂ k G := hG.contDiff
-  rw [iteratedDeriv_eq_iteratedFDeriv, hg, g.iteratedFDeriv_comp_right hGc 0 le_rfl]
+  rw [iteratedDeriv_eq_iteratedFDeriv, hg, g.iteratedFDeriv_comp_right hG 0 le_rfl]
   simp [g]
 
 lemma differentiable_line {G : E → ℂ} (hG : AnalyticOnNhd ℂ G Set.univ) (z : E) :
@@ -56,7 +56,7 @@ lemma hasSum_tc {G : E → ℂ} (hG : AnalyticOnNhd ℂ G Set.univ) (z : E) :
   simp only [sub_zero, one_pow, one_smul, smul_eq_mul, one_mul] at h
   have e : (fun k => tc G k z) =
       fun n => (n ! : ℂ)⁻¹ * iteratedDeriv n (fun w : ℂ => G (w • z)) 0 := by
-    funext k; rw [iteratedDeriv_line hG]; rfl
+    funext k; rw [iteratedDeriv_line z k hG.contDiff]; rfl
   rw [e]; exact h
 
 lemma norm_tc_le {G : E → ℂ} (hG : AnalyticOnNhd ℂ G Set.univ) {R M s : ℝ} (hR : 0 < R)
@@ -73,7 +73,7 @@ lemma norm_tc_le {G : E → ℂ} (hG : AnalyticOnNhd ℂ G Set.univ) {R M s : �
       _ = R := div_mul_cancel₀ R hs.ne'
   have h := Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le k hρ
     (differentiable_line hG z).diffContOnCl hC
-  rw [iteratedDeriv_line hG] at h
+  rw [iteratedDeriv_line z k hG.contDiff] at h
   rw [tc, norm_mul, norm_inv, Complex.norm_natCast]
   have hk : (0 : ℝ) < k ! := by exact_mod_cast Nat.factorial_pos k
   calc (k ! : ℝ)⁻¹ * ‖iteratedFDeriv ℂ k G 0 (fun _ => z)‖
