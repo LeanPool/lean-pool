@@ -98,11 +98,11 @@ theorem hasDerivAt_backwardHeatKernel_time {t : ℝ} (hτ : t < t₀) (x : E) :
   have hπ_pos : (0 : ℝ) < π := Real.pi_pos
   have hu_pos : (0 : ℝ) < 4 * π * (t₀ - t) := by positivity
   have hu_ne : 4 * π * (t₀ - t) ≠ 0 := ne_of_gt hu_pos
+  have hElapsed : HasDerivAt (fun t' : ℝ ↦ t₀ - t') (-1 : ℝ) t :=
+    (hasDerivAt_id t).const_sub t₀
   -- u(t') = 4π(t₀-t'),  u'(t) = -4π.
   have hu : HasDerivAt (fun t' : ℝ ↦ 4 * π * (t₀ - t')) (-(4 * π)) t := by
-    have h1 : HasDerivAt (fun t' : ℝ ↦ t₀ - t') (-1 : ℝ) t :=
-      (hasDerivAt_id t).const_sub t₀
-    simpa using h1.const_mul (4 * π)
+    simpa using hElapsed.const_mul (4 * π)
   -- A(t') = u(t')^c with c = -n/2; chain rule via `Real.hasDerivAt_rpow_const`.
   set c : ℝ := -(n : ℝ) / 2 with hc_def
   have hA :
@@ -116,9 +116,7 @@ theorem hasDerivAt_backwardHeatKernel_time {t : ℝ} (hτ : t < t₀) (x : E) :
   -- v(t') = -‖x‖² / (4(t₀-t')),  v'(t) = -‖x‖² / (4(t₀-t)²).
   have hw_ne : (4 : ℝ) * (t₀ - t) ≠ 0 := by positivity
   have hw : HasDerivAt (fun t' : ℝ ↦ 4 * (t₀ - t')) (-(4 : ℝ)) t := by
-    have h1 : HasDerivAt (fun t' : ℝ ↦ t₀ - t') (-1 : ℝ) t :=
-      (hasDerivAt_id t).const_sub t₀
-    simpa using h1.const_mul (4 : ℝ)
+    simpa using hElapsed.const_mul (4 : ℝ)
   have hv :
       HasDerivAt (fun t' : ℝ ↦ -‖x‖ ^ 2 / (4 * (t₀ - t')))
         (-‖x‖ ^ 2 / (4 * (t₀ - t) ^ 2)) t := by
@@ -413,9 +411,11 @@ theorem contDiffOn_backwardHeatKernel_prod
       {p : ℝ × V | p.1 < t₀} := by
   intro p hp
   have hτpos : (0 : ℝ) < t₀ - p.1 := sub_pos.mpr hp
+  have hElapsed : ContDiffAt ℝ ⊤ (fun q : ℝ × V ↦ t₀ - q.1) p :=
+    contDiffAt_const.sub contDiff_fst.contDiffAt
   -- the prefactor
   have hbase : ContDiffAt ℝ ⊤ (fun q : ℝ × V ↦ 4 * π * (t₀ - q.1)) p := by
-    exact contDiffAt_const.mul ((contDiffAt_const).sub (contDiff_fst.contDiffAt))
+    exact contDiffAt_const.mul hElapsed
   have hbase_ne : (fun q : ℝ × V ↦ 4 * π * (t₀ - q.1)) p ≠ 0 := by
     have : (0 : ℝ) < 4 * π * (t₀ - p.1) := by positivity
     exact ne_of_gt this
@@ -424,7 +424,7 @@ theorem contDiffOn_backwardHeatKernel_prod
     hbase.rpow_const_of_ne hbase_ne
   -- the exponent
   have hden : ContDiffAt ℝ ⊤ (fun q : ℝ × V ↦ 4 * (t₀ - q.1)) p :=
-    contDiffAt_const.mul ((contDiffAt_const).sub (contDiff_fst.contDiffAt))
+    contDiffAt_const.mul hElapsed
   have hden_ne : (fun q : ℝ × V ↦ 4 * (t₀ - q.1)) p ≠ 0 := by
     have : (0 : ℝ) < 4 * (t₀ - p.1) := by positivity
     exact ne_of_gt this

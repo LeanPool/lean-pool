@@ -50,18 +50,18 @@ variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 /-! ## The evolution equation -/
 
 omit [Fintype Idx] [DecidableEq Idx] in
-/-- Time derivative of the induced Gram matrix for a family with velocity `V`.
+/-- Time derivative of a Gram matrix entry for a family with velocity `V`.
 
-`hcomm` is the exchange of the spatial and time derivatives; see
-`hasDerivAt_fderiv_spatialSlice_of_contDiffAt`, which supplies it for any frame. -/
+The two tangent derivatives come from
+`hasDerivAt_fderiv_spatialSlice_of_contDiffAt` for a jointly twice-differentiable map. -/
 theorem hasDerivAt_frameGram
     {F V : ℝ → E₁ → E} (b : Idx → E₁) {t : ℝ} {x : E₁} (i j : Idx)
-    (hcomm : ∀ k : Idx,
-      HasDerivAt (fun s ↦ frameTangent (F s) b x k) (frameTangent (V t) b x k) t) :
+    (hi : HasDerivAt (fun s ↦ frameTangent (F s) b x i) (frameTangent (V t) b x i) t)
+    (hj : HasDerivAt (fun s ↦ frameTangent (F s) b x j) (frameTangent (V t) b x j) t) :
     HasDerivAt (fun s ↦ frameGram (F s) b x i j)
       (⟪frameTangent (F t) b x i, frameTangent (V t) b x j⟫_ℝ +
         ⟪frameTangent (V t) b x i, frameTangent (F t) b x j⟫_ℝ) t :=
-  HasDerivAt.inner ℝ (hcomm i) (hcomm j)
+  HasDerivAt.inner ℝ hi hj
 
 /-! ## The trace: the first variation of area
 
@@ -130,12 +130,10 @@ theorem hasDerivAt_fderiv_partial_time
   let D := fderiv ℝ (fderiv ℝ Φ) (t, x)
   have hinner : HasFDerivAt (fun p : ℝ × E₁ ↦ fderiv ℝ Φ p ((0 : ℝ), v))
       (D.flip ((0 : ℝ), v)) (t, x) := hasFDerivAt_fderiv_apply hΦ (0, v)
-  have hcomp : HasFDerivAt
-      ((fun p : ℝ × E₁ ↦ fderiv ℝ Φ p ((0 : ℝ), v)) ∘ fun s : ℝ ↦ (s, x))
-      ((D.flip ((0 : ℝ), v)).comp (ContinuousLinearMap.inl ℝ ℝ E₁)) t :=
-    hinner.comp t (hasFDerivAt_prodMk_left (𝕜 := ℝ) t x)
   have hL : HasFDerivAt (fun s : ℝ ↦ fderiv ℝ Φ (s, x) ((0 : ℝ), v))
-      ((D.flip ((0 : ℝ), v)).comp (ContinuousLinearMap.inl ℝ ℝ E₁)) t := hcomp
+      ((D.flip ((0 : ℝ), v)).comp (ContinuousLinearMap.inl ℝ ℝ E₁)) t := by
+    change HasFDerivAt ((fun p : ℝ × E₁ ↦ fderiv ℝ Φ p ((0 : ℝ), v)) ∘ fun s ↦ (s, x)) _ _
+    exact hinner.comp t (hasFDerivAt_prodMk_left (𝕜 := ℝ) t x)
   convert hL.hasDerivAt using 1
   rfl
 
@@ -170,12 +168,9 @@ theorem hasDerivAt_fderiv_spatialSlice_of_contDiffAt
   -- Right side: differentiate `y ↦ dΦ_{(t,y)}(1, 0)` in `y`.
   have hRinner : HasFDerivAt (fun p : ℝ × E₁ ↦ fderiv ℝ Φ p (1, 0))
       (D.flip ((1 : ℝ), (0 : E₁))) (t, x) := hasFDerivAt_fderiv_apply hΦ (1, 0)
-  have hRcomp : HasFDerivAt
-      ((fun p : ℝ × E₁ ↦ fderiv ℝ Φ p (1, 0)) ∘ fun y : E₁ ↦ (t, y))
+  have hR : HasFDerivAt (timeVelocity Φ t)
       ((D.flip ((1 : ℝ), (0 : E₁))).comp (ContinuousLinearMap.inr ℝ ℝ E₁)) x :=
     hRinner.comp x (hasFDerivAt_prodMk_right (𝕜 := ℝ) t x)
-  have hR : HasFDerivAt (timeVelocity Φ t)
-      ((D.flip ((1 : ℝ), (0 : E₁))).comp (ContinuousLinearMap.inr ℝ ℝ E₁)) x := hRcomp
   have hRv : fderiv ℝ (timeVelocity Φ t) x v = D ((0 : ℝ), v) ((1 : ℝ), (0 : E₁)) := by
     rw [hR.fderiv]
     rfl
@@ -186,15 +181,17 @@ theorem hasDerivAt_fderiv_spatialSlice_of_contDiffAt
 
 omit [DecidableEq Idx] in
 /-- At a locally jointly twice-differentiable space-time map, contract the time derivative
-of the Gram matrix against fixed symmetric coefficients. The result is twice the tangential
-divergence of the time velocity. -/
+of the Gram matrix against fixed symmetric coefficients. The result is twice the velocity
+contraction with the same coefficients. It is twice the geometric tangential divergence
+when the coefficients give the inverse Gram matrix in a tangent frame at that time. -/
 theorem hasDerivAt_contracted_frameGram
     {Φ : ℝ × E₁ → E} {t : ℝ} {x : E₁} (hΦ : ContDiffAt ℝ 2 Φ (t, x)) (b : Idx → E₁)
     (weight : Idx → Idx → ℝ) (hsymm : ∀ i j, weight i j = weight j i) :
     HasDerivAt (fun s ↦ ∑ i, ∑ j, weight i j * frameGram (spatialSlice Φ s) b x i j)
       (2 * tangentialDivergence (spatialSlice Φ t) (timeVelocity Φ t) b weight x) t := by
   have hentry (i j : Idx) := hasDerivAt_frameGram (F := spatialSlice Φ) (V := timeVelocity Φ)
-    b i j (fun k ↦ hasDerivAt_fderiv_spatialSlice_of_contDiffAt hΦ (b k))
+    b i j (hasDerivAt_fderiv_spatialSlice_of_contDiffAt hΦ (b i))
+    (hasDerivAt_fderiv_spatialSlice_of_contDiffAt hΦ (b j))
   have hsum := HasDerivAt.fun_sum (u := Finset.univ)
     (fun i _ ↦ HasDerivAt.fun_sum (u := Finset.univ)
       (fun j _ ↦ (hentry i j).const_mul (weight i j)))

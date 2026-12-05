@@ -32,7 +32,8 @@ summary: >-
   time remaining. The local immersion calculus includes the orientation-free
   normal divergence identity, Beltrami's formula for the squared distance,
   and the time derivative of the Gram matrix contracted with fixed symmetric
-  coefficients for a locally jointly twice-differentiable family.
+  coefficients for a locally jointly twice-differentiable family. The derivative
+  is twice the contraction of the velocity-derivative pairings with the same weights.
 main_declarations:
   - HuiskenMonotonicity.backwardHeatEquation_dimension_defect
   - HuiskenMonotonicity.tangentialDivergence_of_isNormalAlong
@@ -43,17 +44,20 @@ main_results:
     informal: >-
       Before the terminal time in a finite-dimensional real inner product space,
       the time derivative plus the spatial Laplacian of the Gaussian normalized
-      with dimension n equals the Gaussian times n minus the ambient dimension,
-      divided by twice the time remaining.
+      with dimension n equals the Gaussian multiplied by the difference between
+      n and the ambient dimension and divided by twice the time remaining.
     source_ref: >-
       Uses hasDerivAt_backwardHeatKernel_time in the pinned upstream
       HuiskenMonotonicity/HeatKernel.lean and TauCeti.laplacian_heatKernel after
       multiplication by the ratio of the Gaussian prefactors.
   - declaration: HuiskenMonotonicity.tangentialDivergence_of_isNormalAlong
     informal: >-
-      The tangential divergence of a differentiable field normal along a local
-      parametrization is minus its inner product with the inverse-metric trace
-      of the second derivative.
+      For a parametrization C² at the point and a field differentiable there
+      and normal along the parametrization in a neighborhood, the sum of pairings
+      of the differentiated field with tangent vectors, weighted by arbitrary
+      frame coefficients, is minus the pairing of the field with the second
+      derivative contracted against the same coefficients. Inverse Gram weights
+      give the geometric divergence in a tangent frame.
     source_ref: HuiskenMonotonicity/TangentialCalculus.lean in the pinned upstream revision.
   - declaration: HuiskenMonotonicity.tangentialDivergence_tangentialPart_position
     informal: >-
@@ -66,8 +70,10 @@ main_results:
   - declaration: HuiskenMonotonicity.hasDerivAt_contracted_frameGram
     informal: >-
       For a locally jointly C² space-time map, the time derivative of the Gram
-      matrix contracted against fixed symmetric coefficients is twice the
-      tangential divergence of the time velocity at that instant.
+      matrix contracted against fixed symmetric coefficients is twice the contraction
+      of the spatial derivatives of the time velocity paired with the tangent
+      vectors, using the same coefficients. With inverse Gram coefficients in a
+      tangent frame at that instant, this is twice the geometric tangential divergence.
     source_ref: >-
       Combines hasDerivAt_frameGram, the local mixed-derivative identity, and
       trace_frameGram_deriv_eq_two_mul_tangentialDivergence from

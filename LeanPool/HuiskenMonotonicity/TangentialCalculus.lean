@@ -357,15 +357,14 @@ theorem inner_normalPart_tangentialPart
 
 omit [DecidableEq Idx] in
 /-- The pairing with the tangential part equals the quadratic expression
-`tangentialNormSq` for symmetric coefficients. -/
+`tangentialNormSq` using the same coefficients. -/
 theorem inner_tangentialPart_self
     {F : E₁ → E} {b : Idx → E₁} {gInv : Idx → Idx → ℝ} {x : E₁}
-    (hsymm : ∀ i j, gInv i j = gInv j i) (v : E) :
+    (v : E) :
     ⟪tangentialPart F b gInv x v, v⟫_ℝ = tangentialNormSq F b gInv x v := by
   simp only [tangentialPart, tangentialNormSq, sum_inner, real_inner_smul_left]
-  rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
-  rw [hsymm j i, real_inner_comm (frameTangent F b x j) v]
+  rw [real_inner_comm (frameTangent F b x i) v]
   ring
 
 /-- Pairing with the mean curvature vector sees only the normal part of the other vector, and
