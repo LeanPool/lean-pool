@@ -1175,7 +1175,4 @@ https://github.com/zblore/kac-lean
 https://github.com/zblore/fc-banach-mazur
 https://github.com/zblore/fc-anning-erdos
 https://github.com/zblore/fc-ame-7
-https://github.com/zblore/fc-ame-12-5
-https://github.com/zblore/fc-dixmier-jacobian
-https://github.com/zblore/fc-jacobian-poisson
 https://github.com/zblore/fc-poisson-2
