@@ -1,0 +1,46 @@
+slug: wave-turbulence-regular-asymptotics
+title: Regular tree and couple asymptotics in wave turbulence
+summary: >-
+  Formalizes the corrected single-layer asymptotics for regular tree and
+  couple kernels in Deng and Hani's long-time wave turbulence argument.
+  For the paper's parameter regime and an admissible input remainder, it
+  bounds the error of the leading approximation and the norms of the
+  dominant factors. At zero input remainder in the current layer, summing
+  the dominant couple approximations recovers the corresponding wave
+  kinetic Taylor term.
+branch: partial differential equations and mathematical physics
+entry_module: LeanPool.WaveTurbulence
+authors:
+- Scott Armstrong
+- Ahmed Bou-Rabee
+source:
+  title: Long time justification of wave turbulence theory
+  arxiv: '2311.10082v2'
+  url: https://github.com/scottnarmstrong/WaveTurbulence-dev/tree/139ea3aa8612a59f3c271c78966aeea237bdc06b
+  github_repo: scottnarmstrong/WaveTurbulence-dev
+  commit: 139ea3aa8612a59f3c271c78966aeea237bdc06b
+  announcement_date: '2026-11-10'
+  announcement_url: https://x.com/scottnarmstrong/status/2120223095084691961
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- WaveTurbulence.regularAsymptotics
+main_results:
+- declaration: WaveTurbulence.regularAsymptotics
+  source_ref: Proposition 6.6 (arXiv:2311.10082v2), with upstream errata E2a and m7
+  informal: >-
+    For the wave turbulence parameters of the construction, regular couple
+    and tree kernels obey uniform remainder estimates up to the prescribed
+    order cutoff. The dominant factors obey separate norm bounds, and in
+    the zero-remainder case the sum of dominant couple approximants equals
+    the wave kinetic expansion term.
+tags:
+- wave-turbulence
+- kinetic-equations
+- nonlinear-schrodinger-equation
+- asymptotic-estimates
+msc:
+- 35Q55
+- 35Q20
+- 82C40
