@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Raúl E. Pariente-Martín, Pedro Tradacete
 -/
 
+-- Modified for Lean Pool to reduce proof elaboration time.
+
 module
 
 public import LeanPool.FBLOrderContinuity.Model
@@ -513,7 +515,7 @@ theorem sigma_order_continuity (p : Exponent)
     IsOrderContinuousOp S ↔ SigmaOrderContinuous S := csp_operator (csp p) S hS
 
 private theorem positive_fvl_approximation (p : Exponent) (f : Free p F) (hf : 0 ≤ f)
-    {ε : ℝ} (hε : 0 < ε) : ∃ g : FVL F, 0 ≤ g ∧ ‖ofFVL p g - f‖ < ε := by
+    {ε : ℝ} (hε : 0 < ε) : ∃ g : FVL F, 0 ≤ g ∧ ‖ofFVL p (E := F) g - f‖ < ε := by
   obtain ⟨g, hg⟩ := (denseRange_ofFVL p).exists_dist_lt f hε
   refine ⟨g ⊔ 0, le_sup_right, ?_⟩
   rw [SupHomClass.map_sup, map_zero, ← sup_eq_left.mpr hf]
@@ -522,22 +524,22 @@ private theorem positive_fvl_approximation (p : Exponent) (f : Free p F) (hf : 0
 
 private theorem fvl_minima_decreases (p : Exponent) (h : ℕ → Free p F)
     (hh : DecreasesToZero h) (g : ℕ → FVL F) (hgpos : ∀ n, 0 ≤ g n)
-    (herr : Tendsto (fun n => ofFVL p (g n) - h n) atTop (𝓝 0)) :
-    DecreasesToZero (fun n => ofFVL p ((Finset.range (n + 1)).inf'
+    (herr : Tendsto (fun n => ofFVL p (E := F) (g n) - h n) atTop (𝓝 0)) :
+    DecreasesToZero (fun n => ofFVL p (E := F) ((Finset.range (n + 1)).inf'
       (Finset.nonempty_range_iff.mpr (Nat.succ_ne_zero n)) g)) := by
   let f (n : ℕ) : FVL F := (Finset.range (n + 1)).inf'
     (Finset.nonempty_range_iff.mpr (Nat.succ_ne_zero n)) g
   have hfpos (n : ℕ) : 0 ≤ f n := Finset.le_inf' _ _ (fun i _ => hgpos i)
-  have hfbound (n : ℕ) : ofFVL p (f n) ≤ ofFVL p (g n) :=
-    (ofFVL p).monotone (Finset.inf'_le g (Finset.mem_range.mpr (Nat.lt_succ_self n)))
-  change DecreasesToZero (fun n => ofFVL p (f n))
+  have hfbound (n : ℕ) : ofFVL p (E := F) (f n) ≤ ofFVL p (E := F) (g n) :=
+    (ofFVL p (E := F)).monotone (Finset.inf'_le g (Finset.mem_range.mpr (Nat.lt_succ_self n)))
+  change DecreasesToZero (fun n => ofFVL p (E := F) (f n))
   refine ⟨?_, ⟨?_, ?_⟩⟩
   · intro m n hmn
-    apply (ofFVL p).monotone
+    apply (ofFVL p (E := F)).monotone
     exact Finset.le_inf' _ _ (fun i hi => Finset.inf'_le g
       (Finset.range_mono (Nat.add_le_add_right hmn 1) hi))
   · rintro _ ⟨n, rfl⟩
-    exact (ofFVL p).map_nonneg (hfpos n)
+    exact (ofFVL p (E := F)).map_nonneg (hfpos n)
   · intro b hb
     apply hh.2.2
     rintro _ ⟨m, rfl⟩
@@ -548,8 +550,8 @@ private theorem fvl_minima_decreases (p : Exponent) (h : ℕ → Free p F)
 
 private theorem sigma_test_of_fvl (p : Exponent) (S : LatticeOperator (Free p F) (Free p E))
     (htest : ∀ f : ℕ → FVL F, (∀ n, 0 ≤ f n) →
-      DecreasesToZero (fun n => ofFVL p (f n)) →
-      DecreasesToZero (fun n => S (ofFVL p (f n)))) : SigmaOrderContinuous S := by
+      DecreasesToZero (fun n => ofFVL p (E := F) (f n)) →
+      DecreasesToZero (fun n => S (ofFVL p (E := F) (f n)))) : SigmaOrderContinuous S := by
   intro h hh
   refine ⟨S.toVecLatHom.monotone.comp_antitone hh.1, ⟨?_, ?_⟩⟩
   · rintro _ ⟨n, rfl⟩
@@ -570,13 +572,13 @@ private theorem sigma_test_of_fvl (p : Exponent) (S : LatticeOperator (Free p F)
     choose g hgpos hgerr using (fun n => positive_fvl_approximation p (h n)
       (hh.2.1 ⟨n, rfl⟩) (hc n))
     have hcsum : Summable c := summable_geometric_two.mul_left _
-    have herr : Tendsto (fun n => ofFVL p (g n) - h n) atTop (𝓝 0) :=
+    have herr : Tendsto (fun n => ofFVL p (E := F) (g n) - h n) atTop (𝓝 0) :=
       squeeze_zero_norm (fun n => (hgerr n).le) hcsum.tendsto_atTop_zero
     let f (n : ℕ) : FVL F := (Finset.range (n + 1)).inf'
       (Finset.nonempty_range_iff.mpr (Nat.succ_ne_zero n)) g
     have hfpos (n : ℕ) : 0 ≤ f n := Finset.le_inf' _ _ (fun i _ => hgpos i)
     have hf := fvl_minima_decreases p h hh g hgpos herr
-    let z (n : ℕ) : Free p E := |S (ofFVL p (g n) - h n)|
+    let z (n : ℕ) : Free p E := |S (ofFVL p (E := F) (g n) - h n)|
     have hzc (n : ℕ) : ‖z n‖ ≤ C * c n := by
       rw [norm_abs_eq_norm]
       exact (S.toContinuousLinearMap.le_opNorm _).trans
@@ -595,12 +597,12 @@ private theorem sigma_test_of_fvl (p : Exponent) (S : LatticeOperator (Free p F)
     have henorm : ‖e‖ < ‖v‖ := (tsum_of_norm_bounded hsum hzc).trans_lt (by
       rw [← mul_div_assoc, div_lt_iff₀ (by positivity)]
       nlinarith)
-    have hvg (n : ℕ) : v - e ≤ S (ofFVL p (g n)) := by
-      have hz : S (h n) - S (ofFVL p (g n)) ≤ z n := by
-        simpa only [z, map_sub, neg_sub] using neg_le_abs (S (ofFVL p (g n) - h n))
+    have hvg (n : ℕ) : v - e ≤ S (ofFVL p (E := F) (g n)) := by
+      have hz : S (h n) - S (ofFVL p (E := F) (g n)) ≤ z n := by
+        simpa only [z, map_sub, neg_sub] using neg_le_abs (S (ofFVL p (E := F) (g n) - h n))
       exact (sub_le_sub (hvbound n) (hze n)).trans (sub_le_comm.mp hz)
-    have hvf (n : ℕ) : v - e ≤ S (ofFVL p (f n)) := by
-      change v - e ≤ S.toVecLatHom (ofFVL p ((Finset.range (n + 1)).inf' _ g))
+    have hvf (n : ℕ) : v - e ≤ S (ofFVL p (E := F) (f n)) := by
+      change v - e ≤ S.toVecLatHom (ofFVL p (E := F) ((Finset.range (n + 1)).inf' _ g))
       rw [map_finset_inf', map_finset_inf']
       exact Finset.le_inf' _ _ (fun i _ => hvg i)
     have hvle : v ≤ e := sub_nonpos.mp ((htest f hfpos hf).2.2
@@ -615,8 +617,8 @@ to this common algebraic core. -/
 theorem fvl_sequential_test (p : Exponent) (T : F →L[ℝ] E) :
     IsOrderContinuousOp (induced p T).toContinuousLinearMap.toLinearMap ↔
       ∀ f : ℕ → FVL F, (∀ n, 0 ≤ f n) →
-        DecreasesToZero (fun n => ofFVL p (f n)) →
-        DecreasesToZero (fun n => induced p T (ofFVL p (f n))) := by
+        DecreasesToZero (fun n => ofFVL p (E := F) (f n)) →
+        DecreasesToZero (fun n => induced p T (ofFVL p (E := F) (f n))) := by
   constructor
   · intro h f _ hf
     exact orderContinuous_sigmaOrderContinuous _
@@ -1045,7 +1047,7 @@ theorem ideal_induced_isometry (p : Exponent)
 /-- Each lattice expression depends on finitely many generators. -/
 theorem fvl_finite_generators (p : Exponent) (f : FVL E) :
     ∃ A : Set E, A.Finite ∧ ∀ M : Submodule ℝ E, A ⊆ M →
-      ofFVL p f ∈ Set.range (induced p M.subtypeL) := by
+      ofFVL p (E := E) f ∈ Set.range (induced p M.subtypeL) := by
   obtain ⟨n, x, e, he⟩ := FVLv.exists_eval_of_eq f
   refine ⟨Set.range x, Set.finite_range _, fun M hM => ?_⟩
   refine ⟨LLexpr.eval (fun i => delta p (⟨x i, hM (Set.mem_range_self i)⟩ : M)) e, ?_⟩
@@ -1062,7 +1064,7 @@ private theorem free_countable_generators (p : Exponent) (f : Free p E) :
       f ∈ Set.range (induced p M.subtypeL) := by
   obtain ⟨w, hw, hlim⟩ := mem_closure_iff_seq_limit.mp (denseRange_ofFVL p f)
   choose v hv using hw
-  have hvlim : Tendsto (fun n => ofFVL p (v n)) atTop (𝓝 f) := by
+  have hvlim : Tendsto (fun n => ofFVL p (E := E) (v n)) atTop (𝓝 f) := by
     simpa only [hv] using hlim
   choose A hA hgen using fun n => fvl_finite_generators p (v n)
   refine ⟨⋃ n, A n, Set.countable_iUnion (fun n => (hA n).countable), fun M hM hAM => ?_⟩
@@ -1229,9 +1231,9 @@ private theorem nonpos_of_nonpos_off_kernel {D : Type*} [AddCommGroup D] [Module
   · exact hg φ hφ
 
 private theorem collisionSequence_apply (p : Exponent) (x y : E) (n : ℕ) (φ : Dual E) :
-    ofFVL p (collisionSequence x y n) φ =
+    ofFVL p (E := E) (collisionSequence x y n) φ =
       max (|φ x + φ y| - (n + 1 : ℝ) * |φ x - φ y|) 0 := by
-  have h : ofFVL p (collisionSequence x y n) =
+  have h : ofFVL p (E := E) (collisionSequence x y n) =
       (|delta p x + delta p y| - (n + 1 : ℝ) • |delta p x - delta p y|) ⊔ 0 := by
     simp only [collisionSequence, SupHomClass.map_sup, map_sub, map_smul, VecLatHom.map_abs,
       map_add, ofFVL_of, map_zero]
@@ -1243,8 +1245,8 @@ nonzero-image hypothesis makes this a failure witness in Proposition 3.1; the di
 identity and decrease themselves hold without using that hypothesis. -/
 theorem collision_sequence_properties (p : Exponent) (T : F →L[ℝ] E) (x y : F) (hne : x ≠ y)
     (heq : T x = T y) (_hzero : T x ≠ 0) :
-    DecreasesToZero (fun n => ofFVL p (collisionSequence x y n)) ∧
-      ∀ n, induced p T (ofFVL p (collisionSequence x y n)) = 2 • |delta p (T x)| := by
+    DecreasesToZero (fun n => ofFVL p (E := F) (collisionSequence x y n)) ∧
+      ∀ n, induced p T (ofFVL p (E := F) (collisionSequence x y n)) = 2 • |delta p (T x)| := by
   constructor
   · refine ⟨?_, ⟨?_, ?_⟩⟩
     · intro m n hmn
@@ -1255,7 +1257,7 @@ theorem collision_sequence_properties (p : Exponent) (T : F →L[ℝ] E) (x y : 
     · rintro _ ⟨n, rfl⟩
       apply (free_le_iff p _ _).2
       intro φ
-      change 0 ≤ ofFVL p (collisionSequence x y n) φ
+      change 0 ≤ ofFVL p (E := F) (collisionSequence x y n) φ
       rw [collisionSequence_apply]
       exact le_max_right _ _
     · intro g hg

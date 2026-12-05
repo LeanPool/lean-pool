@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Raúl E. Pariente-Martín, Pedro Tradacete
 -/
 
+-- Modified for Lean Pool to reduce proof elaboration time.
+
 module
 
 public import LeanPool.FBLOrderContinuity.Support
@@ -319,17 +321,17 @@ private theorem finiteSupport_nonneg (A : Finset E) : 0 ≤ finiteSupport A := b
 
 private theorem finiteSupport_generator_bound (p : Exponent) (M : Submodule ℝ E)
     (A : Finset M) (a : M) (ha : a ∈ A) :
-    ‖a‖ ≤ ‖induced p M.subtypeL (ofFVL p (finiteSupport A))‖ := by
+    ‖a‖ ≤ ‖induced p M.subtypeL (ofFVL p (E := M) (finiteSupport A))‖ := by
   classical
   have hA : A.Nonempty := ⟨a, ha⟩
   have hle : |FVLv.of a| ≤ finiteSupport A := by
     simpa only [finiteSupport, dite_eq_left hA] using Finset.le_sup' (fun x : M => |FVLv.of x|) ha
-  have hfree : |delta p a| ≤ ofFVL p (finiteSupport A) := by
-    simpa only [VecLatHom.map_abs, ofFVL_of] using (ofFVL p).monotone hle
+  have hfree : |delta p a| ≤ ofFVL p (E := M) (finiteSupport A) := by
+    simpa only [VecLatHom.map_abs, ofFVL_of] using (ofFVL p (E := M)).monotone hle
   have himage : |induced p M.subtypeL (delta p a)| ≤
-      induced p M.subtypeL (ofFVL p (finiteSupport A)) := by
+      induced p M.subtypeL (ofFVL p (E := M) (finiteSupport A)) := by
     change |(induced p M.subtypeL).toVecLatHom (delta p a)| ≤
-      (induced p M.subtypeL).toVecLatHom (ofFVL p (finiteSupport A))
+      (induced p M.subtypeL).toVecLatHom (ofFVL p (E := M) (finiteSupport A))
     rw [← VecLatHom.map_abs]
     exact (induced p M.subtypeL).toVecLatHom.monotone hfree
   have hn := norm_le_norm_of_abs_le_abs (himage.trans (le_abs_self _))
@@ -340,14 +342,14 @@ private theorem finiteSupport_compact_disk [CompleteSpace E] (p : Exponent)
     (M : Submodule ℝ E) (hM : IsClosed (M : Set E)) (A : Finset M) (hA : A.Nonempty) :
     ∃ K : Set M, K.Nonempty ∧ AbsConvex ℝ K ∧ IsCompact K ∧
       (∀ ψ, support K ψ = fvlFunction (finiteSupport A) ψ) ∧
-      ∀ x ∈ K, ‖x‖ ≤ ‖induced p M.subtypeL (ofFVL p (finiteSupport A))‖ := by
+      ∀ x ∈ K, ‖x‖ ≤ ‖induced p M.subtypeL (ofFVL p (E := M) (finiteSupport A))‖ := by
   let : CompleteSpace M := hM.isComplete.completeSpace_coe
   have hhull := compact_support_closedAbsConvexHull (A : Set M) hA.to_set A.finite_toSet.isCompact
   obtain ⟨hne, hac, hc⟩ := (isPCompactDisk_infinity_iff _).mp hhull.1
   refine ⟨closedAbsConvexHull ℝ (A : Set M), hne, hac, hc,
     fun ψ => (hhull.2 ψ).trans (finiteSupport_support A hA ψ).symm, ?_⟩
   have hsub : (A : Set M) ⊆ Metric.closedBall 0
-      ‖induced p M.subtypeL (ofFVL p (finiteSupport A))‖ := by
+      ‖induced p M.subtypeL (ofFVL p (E := M) (finiteSupport A))‖ := by
     intro x hx
     simpa only [Metric.mem_closedBall, dist_zero_right] using
       finiteSupport_generator_bound p M A x hx
@@ -357,18 +359,18 @@ private theorem finiteSupport_compact_disk [CompleteSpace E] (p : Exponent)
 
 private theorem fvl_norm_separation (p : Exponent) (T : F →L[ℝ] E)
     (hb : ¬ BoundedBelow (induced p T)) (a b : ℝ) (ha : 0 < a) (hbpos : 0 < b) :
-    ∃ v : FVL F, ‖ofFVL p v‖ = a ∧ ‖induced p T (ofFVL p v)‖ < b := by
-  exact exists_core_norm_eq_and_image_norm_lt (ofFVL p).toLinearMap
+    ∃ v : FVL F, ‖ofFVL p (E := F) v‖ = a ∧ ‖induced p T (ofFVL p (E := F) v)‖ < b := by
+  exact exists_core_norm_eq_and_image_norm_lt (ofFVL p (E := F)).toLinearMap
     (denseRange_ofFVL p) (induced p T).toContinuousLinearMap hb ha hbpos
 
 private theorem finiteSupport_norm_separation [CompleteSpace E] (p : Exponent)
     (hp : p.IsFinite) (M : Submodule ℝ E) (hM : IsClosed (M : Set E))
     (hb : ¬ BoundedBelow (induced p M.subtypeL)) (a b : ℝ) (ha : 0 < a) (hbpos : 0 < b) :
-    ∃ A : Finset M, A.Nonempty ∧ a ≤ ‖ofFVL p (finiteSupport A)‖ ∧
-      ‖induced p M.subtypeL (ofFVL p (finiteSupport A))‖ < b := by
+    ∃ A : Finset M, A.Nonempty ∧ a ≤ ‖ofFVL p (E := M) (finiteSupport A)‖ ∧
+      ‖induced p M.subtypeL (ofFVL p (E := M) (finiteSupport A))‖ < b := by
   obtain ⟨v, hv, hsmall⟩ := fvl_norm_separation p M.subtypeL hb a (b / 2) ha (half_pos hbpos)
   obtain ⟨A, hA, hnorm⟩ := finite_support_majorant p hp M hM v (b / 2) (half_pos hbpos)
-  have hmajor : ‖ofFVL p v‖ ≤ ‖ofFVL p (finiteSupport A)‖ :=
+  have hmajor : ‖ofFVL p (E := M) v‖ ≤ ‖ofFVL p (E := M) (finiteSupport A)‖ :=
     norm_le_norm_of_abs_le_abs ((free_le_iff p _ _).mpr fun ψ => (hA ψ).trans (le_abs_self _))
   refine ⟨A, ?_, hv ▸ hmajor, by linarith⟩
   by_contra hne
@@ -377,13 +379,13 @@ private theorem finiteSupport_norm_separation [CompleteSpace E] (p : Exponent)
   exact ha.not_ge hmajor
 
 private theorem ofFVL_positive_difference (p : Exponent) (e : E) (q : FVL E) :
-    ofFVL p ((|FVLv.of e| - q) ⊔ 0) = (|delta p e| - ofFVL p q) ⊔ 0 := by
+    ofFVL p (E := E) ((|FVLv.of e| - q) ⊔ 0) = (|delta p e| - ofFVL p (E := E) q) ⊔ 0 := by
   simp only [SupHomClass.map_sup, map_sub, VecLatHom.map_abs, ofFVL_of, map_zero]
 
 private theorem induced_positive_difference (p : Exponent) (M : Submodule ℝ E)
     (e : M) (q : FVL M) :
-    induced p M.subtypeL (ofFVL p ((|FVLv.of e| - q) ⊔ 0)) =
-      (|delta p (e : E)| - induced p M.subtypeL (ofFVL p q)) ⊔ 0 := by
+    induced p M.subtypeL (ofFVL p (E := M) ((|FVLv.of e| - q) ⊔ 0)) =
+      (|delta p (e : E)| - induced p M.subtypeL (ofFVL p (E := M) q)) ⊔ 0 := by
   rw [ofFVL_positive_difference]
   change (induced p M.subtypeL).toVecLatHom _ = _
   simp only [SupHomClass.map_sup, map_sub, VecLatHom.map_abs, map_zero]
@@ -403,31 +405,33 @@ private theorem positive_difference_pos {X : Type*} [NormedAddCommGroup X]
 private theorem compact_support_algebraic_order_null [CompleteSpace E] (p : Exponent)
     (hp : p.IsFinite) (K : Set E) (hne : K.Nonempty) (hac : AbsConvex ℝ K)
     (hc : IsCompact K) (hinf : freeNormExt p (support K) = ⊤) (q : ℕ → FVL E)
-    (hq : ∀ n, 0 ≤ q n) (hmono : Monotone (fun n => ofFVL p (q n)))
+    (hq : ∀ n, 0 ≤ q n) (hmono : Monotone (fun n => ofFVL p (E := E) (q n)))
     (hpoint : ∀ ψ, IsLUB (Set.range fun n => fvlFunction (q n) ψ) (support K ψ))
-    (e : E) : DecreasesToZero (fun n => ofFVL p ((|FVLv.of e| - q n) ⊔ 0)) := by
-  have hpos (n : ℕ) : (0 : Free p E) ≤ ofFVL p (q n) := (ofFVL p).map_nonneg (hq n)
+    (e : E) : DecreasesToZero (fun n => ofFVL p (E := E) ((|FVLv.of e| - q n) ⊔ 0)) := by
+  have hpos (n : ℕ) : (0 : Free p E) ≤ ofFVL p (E := E) (q n) :=
+    (ofFVL p (E := E)).map_nonneg (hq n)
   have hpoint' (ψ : Dual E) :
-      IsLUB (Set.range fun n => ofFVL p (q n) ψ) (support K ψ) := by
+      IsLUB (Set.range fun n => ofFVL p (E := E) (q n) ψ) (support K ψ) := by
     simpa only [ofFVL_apply] using hpoint ψ
   have hnull := compact_support_order_null p hp K hne hac hc hinf
-    (fun n => ofFVL p (q n)) hpos hmono hpoint' e
+    (fun n => ofFVL p (E := E) (q n)) hpos hmono hpoint' e
   simpa only [ofFVL_positive_difference] using hnull
 
 private theorem failure_witness_of_compact_support [CompleteSpace E] (p : Exponent)
     (hp : p.IsFinite) (M : Submodule ℝ E) (hM : IsClosed (M : Set E))
     (K : Set M) (hne : K.Nonempty) (hac : AbsConvex ℝ K) (hc : IsCompact K)
     (hinf : freeNormExt p (support K) = ⊤) (q : ℕ → FVL M)
-    (hq : ∀ n, 0 ≤ q n) (hmono : Monotone (fun n => ofFVL p (q n)))
+    (hq : ∀ n, 0 ≤ q n) (hmono : Monotone (fun n => ofFVL p (E := M) (q n)))
     (hpoint : ∀ ψ, IsLUB (Set.range fun n => fvlFunction (q n) ψ) (support K ψ))
-    (Q : Free p E) (hlim : Tendsto (fun n => induced p M.subtypeL (ofFVL p (q n))) atTop (𝓝 Q))
-    (hupper : ∀ n, induced p M.subtypeL (ofFVL p (q n)) ≤ Q)
+    (Q : Free p E)
+    (hlim : Tendsto (fun n => induced p M.subtypeL (ofFVL p (E := M) (q n))) atTop (𝓝 Q))
+    (hupper : ∀ n, induced p M.subtypeL (ofFVL p (E := M) (q n)) ≤ Q)
     (e : M) (he : ‖Q‖ < ‖e‖) : FVLFailureWitness p p (induced p M.subtypeL) := by
   let : CompleteSpace M := hM.isComplete.completeSpace_coe
   let f (n : ℕ) : FVL M := (|FVLv.of e| - q n) ⊔ 0
   let G : Free p E := (|delta p (e : E)| - Q) ⊔ 0
-  have himage (n : ℕ) : induced p M.subtypeL (ofFVL p (f n)) =
-      (|delta p (e : E)| - induced p M.subtypeL (ofFVL p (q n))) ⊔ 0 :=
+  have himage (n : ℕ) : induced p M.subtypeL (ofFVL p (E := M) (f n)) =
+      (|delta p (e : E)| - induced p M.subtypeL (ofFVL p (E := M) (q n))) ⊔ 0 :=
     induced_positive_difference p M e (q n)
   refine ⟨f, fun _ => le_sup_right, ?_, G, ?_, ?_, ?_⟩
   · exact compact_support_algebraic_order_null p hp K hne hac hc hinf q hq hmono hpoint e
@@ -472,7 +476,7 @@ theorem poe_necessity [CompleteSpace E] (p : Exponent) (hp : p.IsFinite)
   have hinf : freeNormExt p (support (seriesDisk K)) = ⊤ := by
     by_contra hfin
     obtain ⟨n, hn⟩ := exists_nat_gt (freeNormExt p (support (seriesDisk K))).toReal
-    have hnorm : freeNormExt p (ofFVL p (finiteSupport (A n))) ≤
+    have hnorm : freeNormExt p (ofFVL p (E := M) (finiteSupport (A n))) ≤
         freeNormExt p (support (seriesDisk K)) := by
       apply freeNormExt_mono_abs
       intro ψ
@@ -487,8 +491,8 @@ theorem poe_necessity [CompleteSpace E] (p : Exponent) (hp : p.IsFinite)
   let q (n : ℕ) : FVL M := ∑ k ∈ Finset.range n, finiteSupport (A k)
   have hq (n : ℕ) : 0 ≤ q n :=
     Finset.sum_nonneg (fun k _ => finiteSupport_nonneg (A k))
-  have hqmono : Monotone (fun n => ofFVL p (q n)) := by
-    apply (ofFVL p).monotone.comp
+  have hqmono : Monotone (fun n => ofFVL p (E := M) (q n)) := by
+    apply (ofFVL p (E := M)).monotone.comp
     apply monotone_nat_of_le_succ
     intro n
     simpa only [q, Finset.sum_range_succ, le_add_iff_nonneg_right] using
@@ -505,19 +509,20 @@ theorem poe_necessity [CompleteSpace E] (p : Exponent) (hp : p.IsFinite)
     apply isLUB_of_tendsto_atTop _ (hsum ψ).hasSum.tendsto_sum_nat
     exact monotone_nat_of_le_succ fun n => by
       simpa only [Finset.sum_range_succ, le_add_iff_nonneg_right] using hspos ψ n
-  let r (n : ℕ) := induced p M.subtypeL (ofFVL p (finiteSupport (A n)))
+  let r (n : ℕ) := induced p M.subtypeL (ofFVL p (E := M) (finiteSupport (A n)))
   have hrsum : Summable r :=
     Summable.of_norm (Summable.of_nonneg_of_le (fun n => norm_nonneg _)
       (fun n => (hsmall n).le) summable_geometric_two)
   have hrpos (n : ℕ) : 0 ≤ r n :=
     (induced p M.subtypeL).toVecLatHom.map_nonneg
-      ((ofFVL p).map_nonneg (finiteSupport_nonneg (A n)))
+      ((ofFVL p (E := M)).map_nonneg (finiteSupport_nonneg (A n)))
   have hqimage (n : ℕ) :
-      induced p M.subtypeL (ofFVL p (q n)) = ∑ k ∈ Finset.range n, r k := by
+      induced p M.subtypeL (ofFVL p (E := M) (q n)) = ∑ k ∈ Finset.range n, r k := by
     simp only [q, r, map_sum]
-  have hlim : Tendsto (fun n => induced p M.subtypeL (ofFVL p (q n))) atTop (𝓝 (∑' n, r n)) := by
+  have hlim :
+      Tendsto (fun n => induced p M.subtypeL (ofFVL p (E := M) (q n))) atTop (𝓝 (∑' n, r n)) := by
     simpa only [hqimage] using hrsum.hasSum.tendsto_sum_nat
-  have hupper (n : ℕ) : induced p M.subtypeL (ofFVL p (q n)) ≤ ∑' k, r k := by
+  have hupper (n : ℕ) : induced p M.subtypeL (ofFVL p (E := M) (q n)) ≤ ∑' k, r k := by
     rw [hqimage]
     exact hrsum.sum_le_tsum _ (fun k _ => hrpos k)
   have : Nontrivial M := by
