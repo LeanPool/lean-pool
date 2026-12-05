@@ -6,6 +6,7 @@ Authors: OpenAI
 module
 
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.PathDescent.Transport
+public import TauCeti.Topology.Homotopy.Path
 
 /-! # Fundamental group in path order, rebasing lemmas -/
 
@@ -33,9 +34,10 @@ noncomputable section
   induction a using Path.Homotopic.Quotient.ind with | mk a =>
   induction b using Path.Homotopic.Quotient.ind with | mk b => simp [←Path.trans_symm, ←mk_symm,
     ←mk_trans]
-@[simp] theorem pathClass_symm_symm (a : PathClass x y) : a.symm.symm = a := by
-  induction a using Path.Homotopic.Quotient.ind with | mk a => simp [←mk_symm]
-@[simp] theorem pathClass_symm_refl (x : X) : (refl x).symm = refl x := rfl
+theorem pathClass_symm_symm (a : PathClass x y) : a.symm.symm = a :=
+  Path.Homotopic.Quotient.symm_symm a
+theorem pathClass_symm_refl (x : X) : (refl x).symm = refl x :=
+  Path.Homotopic.Quotient.symm_refl x
 @[simp] theorem pathClass_map_trans (a : PathClass x y) (b : PathClass y z) (f : C(X, Y)) :
     (a ◇> b).map f = a.map f ◇> b.map f := by
   induction a using Path.Homotopic.Quotient.ind with | mk a =>

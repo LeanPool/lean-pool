@@ -7,6 +7,7 @@ module
 
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 public import Mathlib.Tactic.Group
+public import TauCeti.Topology.Homotopy.Path
 
 /-!
 # Path order conventions
@@ -64,8 +65,8 @@ theorem rev_trans (p : Arrow x y) (q : Arrow y z) : (p ▷ q).symm = q.symm ▷ 
 theorem rev_rev (p : Arrow x y) : p.symm.symm = p := by
   induction p using Path.Homotopic.Quotient.ind; simp [← Path.Homotopic.Quotient.mk_symm]
 
-@[simp] theorem rev_refl (x : X) : (Path.Homotopic.Quotient.refl x).symm = .refl x := by
-  rw [← Path.Homotopic.Quotient.mk_refl, ← Path.Homotopic.Quotient.mk_symm]; simp
+theorem rev_refl (x : X) : (Path.Homotopic.Quotient.refl x).symm = .refl x :=
+  Path.Homotopic.Quotient.symm_refl x
 
 @[simp] lemma map_refl (f : C(X, Y)) (x : X) : (Path.Homotopic.Quotient.refl x).map f =
     .refl (f x) := rfl
