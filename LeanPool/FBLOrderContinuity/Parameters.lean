@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Raúl E. Pariente-Martín, Pedro Tradacete
 -/
 
+-- Modified for Lean Pool to reduce proof elaboration time.
+
 module
 
 public import LeanPool.FBLOrderContinuity.ConvexityBound
@@ -83,7 +85,8 @@ def parameterConditions (p q : Exponent) (hpq : p ≤ q) (E : Type u)
 
 /-- Section 5: the canonical chain of free-norm inequalities. -/
 theorem parameter_norm_inequalities {p q : Exponent} (hpq : p ≤ q) (v : FVL E) :
-    ‖ofFVL Exponent.infinity v‖ ≤ ‖ofFVL q v‖ ∧ ‖ofFVL q v‖ ≤ ‖ofFVL p v‖ :=
+    ‖ofFVL Exponent.infinity (E := E) v‖ ≤ ‖ofFVL q (E := E) v‖ ∧
+      ‖ofFVL q (E := E) v‖ ≤ ‖ofFVL p (E := E) v‖ :=
   ⟨norm_ofFVL_infinity_le q v, norm_ofFVL_mono hpq v⟩
 
 /-- Proposition 5.2 (`prop:cross-parameter-witness`): nonsurjectivity for p < q
@@ -182,7 +185,7 @@ theorem cross_parameter_inclusion [CompleteSpace E] (p q : Exponent)
     intro h
     by_contra honto
     obtain ⟨f, _, hf, G, hG, _, hGlower⟩ := (cross_parameter_witness p q hpq honto).2
-    exact hG.not_ge ((h (fun n => ofFVL p (f n)) hf).2.2
+    exact hG.not_ge ((h (fun n => ofFVL p (E := E) (f n)) hf).2.2
       (by rintro _ ⟨n, rfl⟩; exact hGlower n))
   tfae_have 3 → 2 := by
     intro honto f hf
@@ -200,7 +203,7 @@ theorem cross_parameter_inclusion [CompleteSpace E] (p q : Exponent)
     intro honto
     obtain ⟨c, hc, hb⟩ := (inclusion_surjective_iff_boundedBelow hpq.le).mp honto
     exact ⟨c, 1, hc, zero_lt_one, fun v => ⟨by
-      simpa only [inclusion_ofFVL] using hb (ofFVL p v),
+      simpa only [inclusion_ofFVL] using hb (ofFVL p (E := E) v),
       by simpa only [one_mul] using norm_ofFVL_mono hpq.le v⟩⟩
   tfae_have 4 → 3 := by
     rintro ⟨c, C, hc, _, hnorm⟩
@@ -296,7 +299,7 @@ private theorem one_norm_le_of_norming_family {n : ℕ} (x : Fin n → E)
     (C : ℝ) (hC : 0 < C) (hx : ∀ i, ‖x i‖ ≤ 1)
     (hnorm : ∀ φ : Dual E, ‖φ‖ ≤ C * scalarPSum Exponent.infinity (fun i => φ (x i)))
     (v : FVL E) :
-    ‖ofFVL Exponent.one v‖ ≤ C * n * ‖ofFVL Exponent.infinity v‖ := by
+    ‖ofFVL Exponent.one (E := E) v‖ ≤ C * n * ‖ofFVL Exponent.infinity (E := E) v‖ := by
   have hsum_one {m : ℕ} (a : Fin m → ℝ) : scalarPSum Exponent.one a = ∑ i, |a i| := by
     simp [scalarPSum, Exponent.one]
   have hfamily {m : ℕ} (φ : Fin m → Dual E) (hφ : NormAdmissible Exponent.one φ) :
@@ -321,18 +324,17 @@ private theorem one_norm_le_of_norming_family {n : ℕ} (x : Fin n → E)
   apply (ENNReal.ofReal_le_ofReal_iff (by positivity)).mp
   rw [← freeNormExt_eq_norm]
   change (⨆ m, ⨆ φ : Fin m → Dual E, ⨆ (_ : NormAdmissible Exponent.one φ),
-    ENNReal.ofReal (scalarPSum Exponent.one (fun j => ofFVL Exponent.one v (φ j)))) ≤ _
+    ENNReal.ofReal (scalarPSum Exponent.one (fun j => ofFVL Exponent.one (E := E) v (φ j)))) ≤ _
   refine iSup_le fun m => iSup_le fun φ => iSup_le fun hφ => ENNReal.ofReal_le_ofReal ?_
   rw [hsum_one]
   calc
-    _ ≤ ∑ j, ‖φ j‖ * ‖ofFVL Exponent.infinity v‖ := by
+    _ ≤ ∑ j, ‖φ j‖ * ‖ofFVL Exponent.infinity (E := E) v‖ := by
       apply Finset.sum_le_sum
       intro j _
-      have hh := hp_apply_abs_le Exponent.infinity (ofFVL Exponent.infinity v).1 (φ j)
-      change |ofFVL Exponent.infinity v (φ j)| ≤ ‖φ j‖ * ‖ofFVL Exponent.infinity v‖ at hh
-      simpa only [ofFVL_apply] using hh
-    _ = (∑ j, ‖φ j‖) * ‖ofFVL Exponent.infinity v‖ := (Finset.sum_mul _ _ _).symm
-    _ ≤ C * n * ‖ofFVL Exponent.infinity v‖ :=
+      simpa only [ofFVL_apply] using
+        free_apply_abs_le Exponent.infinity (ofFVL Exponent.infinity (E := E) v) (φ j)
+    _ = (∑ j, ‖φ j‖) * ‖ofFVL Exponent.infinity (E := E) v‖ := (Finset.sum_mul _ _ _).symm
+    _ ≤ C * n * ‖ofFVL Exponent.infinity (E := E) v‖ :=
       mul_le_mul_of_nonneg_right (hfamily φ hφ) (norm_nonneg _)
 
 /-- Equation (5.1): a finite-dimensional space has a finite family in its
@@ -342,8 +344,8 @@ Indexing by `Fin (m + 1)` records that the norming family is nonempty. -/
 theorem finite_dimensional_norming_family [FiniteDimensional ℝ E] :
     ∃ (m : ℕ) (x : Fin (m + 1) → E) (C : ℝ), 0 < C ∧ (∀ i, ‖x i‖ ≤ 1) ∧
       (∀ φ : Dual E, ‖φ‖ ≤ C * scalarPSum Exponent.infinity (fun i => φ (x i))) ∧
-      ∀ v : FVL E, ‖ofFVL Exponent.one v‖ ≤
-        C * (m + 1 : ℝ) * ‖ofFVL Exponent.infinity v‖ := by
+      ∀ v : FVL E, ‖ofFVL Exponent.one (E := E) v‖ ≤
+        C * (m + 1 : ℝ) * ‖ofFVL Exponent.infinity (E := E) v‖ := by
   classical
   let K := Metric.closedBall (0 : E) 1
   have hKne : K.Nonempty := ⟨0, by simp [K]⟩
@@ -390,12 +392,12 @@ The zero-dimensional case is included. Together with monotonicity, this makes
 all free norms equivalent in finite dimension. -/
 theorem finite_dimensional_norm_comparison [FiniteDimensional ℝ E] :
     ∃ C : ℝ, 0 < C ∧ ∀ v : FVL E,
-      ‖ofFVL Exponent.one v‖ ≤ C * ‖ofFVL Exponent.infinity v‖ := by
+      ‖ofFVL Exponent.one (E := E) v‖ ≤ C * ‖ofFVL Exponent.infinity (E := E) v‖ := by
   cases subsingleton_or_nontrivial E with
   | inl h =>
     let := h
     refine ⟨1, zero_lt_one, fun v => ?_⟩
-    have hz : ofFVL Exponent.one v = 0 := by
+    have hz : ofFVL Exponent.one (E := E) v = 0 := by
       apply Subtype.ext
       apply Subtype.ext
       funext φ
@@ -403,8 +405,8 @@ theorem finite_dimensional_norm_comparison [FiniteDimensional ℝ E] :
         ext x
         simp [Subsingleton.elim x 0]
       subst φ
-      change ofFVL Exponent.one v (0 : Dual E) = 0
-      have hh := (ofFVL Exponent.one v).1.2.1 0 (le_refl 0) (0 : Dual E)
+      change ofFVL Exponent.one (E := E) v (0 : Dual E) = 0
+      have hh := (ofFVL Exponent.one (E := E) v).1.2.1 0 (le_refl 0) (0 : Dual E)
       simpa using hh
     rw [hz, norm_zero, one_mul]
     exact norm_nonneg _
@@ -413,17 +415,19 @@ theorem finite_dimensional_norm_comparison [FiniteDimensional ℝ E] :
     obtain ⟨m, x, C, hC, _, _, hnorm⟩ := finite_dimensional_norming_family (E := E)
     exact ⟨C * (m + 1), mul_pos hC (by positivity), hnorm⟩
 
+-- A bound between endpoint norms bounds every intermediate pair by monotonicity.
+private theorem norm_ofFVL_le_of_endpoint_bound (p : Exponent) {q r : Exponent}
+    (hqr : q ≤ r) {C : ℝ} (hC : 0 ≤ C) (v : FVL E)
+    (hbound : ‖ofFVL Exponent.one (E := E) v‖ ≤ C * ‖ofFVL r (E := E) v‖) :
+    ‖ofFVL p (E := E) v‖ ≤ C * ‖ofFVL q (E := E) v‖ :=
+  (norm_ofFVL_mono (show Exponent.one ≤ p from p.2) v).trans
+    (hbound.trans (mul_le_mul_of_nonneg_left (norm_ofFVL_mono hqr v) hC))
+
 private theorem finite_dimensional_normsEquivalent [FiniteDimensional ℝ E]
     {p q : Exponent} (hpq : p ≤ q) : NormsEquivalentOnFVL p q E := by
   obtain ⟨C, hC, hnorm⟩ := finite_dimensional_norm_comparison (E := E)
   refine ⟨C⁻¹, 1, inv_pos.mpr hC, zero_lt_one, fun v => ⟨?_, ?_⟩⟩
-  · have hv : ‖ofFVL p v‖ ≤ C * ‖ofFVL q v‖ := by
-      calc
-        _ ≤ ‖ofFVL Exponent.one v‖ :=
-          norm_ofFVL_mono (show Exponent.one ≤ p from p.2) v
-        _ ≤ C * ‖ofFVL Exponent.infinity v‖ := hnorm v
-        _ ≤ C * ‖ofFVL q v‖ :=
-          mul_le_mul_of_nonneg_left (norm_ofFVL_infinity_le q v) hC.le
+  · have hv := norm_ofFVL_le_of_endpoint_bound p (Exponent.le_infinity q) hC.le v (hnorm v)
     have hh := mul_le_mul_of_nonneg_left hv (inv_nonneg.mpr hC.le)
     simpa only [← mul_assoc, inv_mul_cancel₀ hC.ne', one_mul] using hh
   · simpa only [one_mul] using norm_ofFVL_mono hpq v
@@ -501,15 +505,12 @@ theorem cross_parameter_hilbert (p q : Exponent) (hpq : p < q) (hq : q ≤ Expon
     IsOrderContinuousOp
       (inclusion (E := HilbertSequence) hpq.le).toContinuousLinearMap.toLinearMap := by
   suffices hcomparison : ∃ C : ℝ, 0 < C ∧ ∀ v : FVL HilbertSequence,
-      ‖ofFVL Exponent.one v‖ ≤ C * ‖ofFVL Exponent.two v‖ by
+      ‖ofFVL Exponent.one (E := HilbertSequence) v‖ ≤
+        C * ‖ofFVL Exponent.two (E := HilbertSequence) v‖ by
     obtain ⟨C, hC, hcomparison⟩ := hcomparison
     have hnorms : NormsEquivalentOnFVL p q HilbertSequence := by
       refine ⟨C⁻¹, 1, inv_pos.mpr hC, zero_lt_one, fun v => ⟨?_, ?_⟩⟩
-      · have hv : ‖ofFVL p v‖ ≤ C * ‖ofFVL q v‖ := by
-          calc
-            _ ≤ ‖ofFVL Exponent.one v‖ := norm_ofFVL_mono (show Exponent.one ≤ p from p.2) v
-            _ ≤ C * ‖ofFVL Exponent.two v‖ := hcomparison v
-            _ ≤ C * ‖ofFVL q v‖ := mul_le_mul_of_nonneg_left (norm_ofFVL_mono hq v) hC.le
+      · have hv := norm_ofFVL_le_of_endpoint_bound p hq hC.le v (hcomparison v)
         have hh := mul_le_mul_of_nonneg_left hv (inv_nonneg.mpr hC.le)
         simpa only [← mul_assoc, inv_mul_cancel₀ hC.ne', one_mul] using hh
       · simpa only [one_mul] using norm_ofFVL_mono hpq.le v

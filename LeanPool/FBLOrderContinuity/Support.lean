@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Raúl E. Pariente-Martín, Pedro Tradacete
 -/
 
+-- Modified for Lean Pool to reduce proof elaboration time.
+
 module
 
 public import LeanPool.FBLOrderContinuity.Order
@@ -801,19 +803,19 @@ private theorem fvl_finite_calculus (p : Exponent) (v : FVL E) :
   obtain ⟨n, x, e, he⟩ := FVLv.exists_eval_of_eq v
   refine ⟨n, x, LLexpr.eval PosHomFunction.coordinate e, ?_⟩
   intro φ
-  change freeEvaluation p φ (ofFVL p v) =
+  change freeEvaluation p φ (ofFVL p (E := E) v) =
     posHomEvaluation (fun i => φ (x i)) (LLexpr.eval PosHomFunction.coordinate e)
   rw [← he, LLexpr.map_eval, LLexpr.map_eval, LLexpr.map_eval]
   congr 1
   funext i
-  change ofFVL p (FVLv.of (x i)) φ = φ (x i)
+  change ofFVL p (E := E) (FVLv.of (x i)) φ = φ (x i)
   rw [ofFVL_of]
   rfl
 
 private theorem majorant_norm_proof (p : Exponent) (hp : p.IsFinite) (v : FVL E) :
-    ‖ofFVL p v‖ = majorantCost p (fvlFunction v) := by
+    ‖ofFVL p (E := E) v‖ = majorantCost p (fvlFunction v) := by
   have h := (finite_calculus_membership_proof p hp (fvlFunction v) (fvl_finite_calculus p v)).2
-  change freeNormExt p (ofFVL p v) = _ at h
+  change freeNormExt p (ofFVL p (E := E) v) = _ at h
   rw [freeNormExt_eq_norm] at h
   have hc : 0 ≤ majorantCost p (fvlFunction v) := by
     apply Real.sInf_nonneg
@@ -834,7 +836,7 @@ of the costs of finite p-sum majorants. A majorant is a finite family of vectors
 evaluation p-sum dominates the element on the whole dual; its cost is the p-sum of
 the vector norms. The exponent p is finite. -/
 theorem majorant_norm (p : Exponent) (hp : p.IsFinite) (v : FVL E) :
-    ‖ofFVL p v‖ = sInf {r : ℝ | ∃ (m : ℕ) (x : Fin m → E),
+    ‖ofFVL p (E := E) v‖ = sInf {r : ℝ | ∃ (m : ℕ) (x : Fin m → E),
       r = scalarPSum p (fun i => ‖x i‖) ∧
       ∀ φ : Dual E, |fvlFunction v φ| ≤ scalarPSum p (fun i => φ (x i))} :=
   majorant_norm_proof p hp v
@@ -1667,21 +1669,21 @@ private theorem norm_sub_lt_quarter_step {X : Type*} [SeminormedAddCommGroup X]
   nlinarith only [hnorm, h₁, h₂, pow_pos (by norm_num : (0 : ℝ) < 1 / 4) n]
 
 private theorem rapid_fvl_approximation (p : Exponent) (g : Free p E) :
-    ∃ V : ℕ → FVL E, Tendsto (fun n => ofFVL p (V n)) atTop (𝓝 g) ∧
-      ∀ n, ‖ofFVL p (V (n + 1) - V n)‖ < (1 / 4 : ℝ) ^ (n + 1) := by
-  have hv (n : ℕ) : ∃ v : FVL E, ‖ofFVL p v - g‖ < (1 / 16 : ℝ) * (1 / 4 : ℝ) ^ n := by
+    ∃ V : ℕ → FVL E, Tendsto (fun n => ofFVL p (E := E) (V n)) atTop (𝓝 g) ∧
+      ∀ n, ‖ofFVL p (E := E) (V (n + 1) - V n)‖ < (1 / 4 : ℝ) ^ (n + 1) := by
+  have hv (n : ℕ) : ∃ v : FVL E, ‖ofFVL p (E := E) v - g‖ < (1 / 16 : ℝ) * (1 / 4 : ℝ) ^ n := by
     obtain ⟨_, ⟨v, rfl⟩, hv⟩ := Metric.mem_closure_iff.mp (denseRange_ofFVL p g)
       ((1 / 16 : ℝ) * (1 / 4 : ℝ) ^ n) (by positivity)
     exact ⟨v, by simpa only [dist_eq_norm, norm_sub_rev] using hv⟩
   choose V hV using hv
-  have hVlim : Tendsto (fun n => ofFVL p (V n)) atTop (𝓝 g) := by
+  have hVlim : Tendsto (fun n => ofFVL p (E := E) (V n)) atTop (𝓝 g) := by
     apply tendsto_iff_norm_sub_tendsto_zero.mpr
     apply squeeze_zero (fun _ => norm_nonneg _) (fun n => (hV n).le)
     simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 1 / 4)
       (by norm_num : (1 / 4 : ℝ) < 1)).const_mul (1 / 16 : ℝ)
-  have hd (n : ℕ) : ‖ofFVL p (V (n + 1) - V n)‖ < (1 / 4 : ℝ) ^ (n + 1) := by
+  have hd (n : ℕ) : ‖ofFVL p (E := E) (V (n + 1) - V n)‖ < (1 / 4 : ℝ) ^ (n + 1) := by
     rw [map_sub]
-    exact norm_sub_lt_quarter_step (fun n => ofFVL p (V n)) g hV n
+    exact norm_sub_lt_quarter_step (fun n => ofFVL p (E := E) (V n)) g hV n
   exact ⟨V, hVlim, hd⟩
 
 private theorem geometric_approximation [CompleteSpace E] (p : Exponent)
@@ -1724,7 +1726,7 @@ private theorem geometric_approximation [CompleteSpace E] (p : Exponent)
       abs_of_pos (pow_pos (by norm_num : (0 : ℝ) < 2) _)] at hbound
     have hvalue : fvlFunction (V (k + 1) - V k) φ =
         fvlFunction (V (k + 1)) φ - fvlFunction (V k) φ := by
-      change ofFVL p (V (k + 1) - V k) φ = _
+      change ofFVL p (E := E) (V (k + 1) - V k) φ = _
       rw [map_sub]
       rfl
     have hh := (mul_le_mul_of_nonneg_left (hdom k φ)
@@ -1925,7 +1927,7 @@ theorem summable_approximation [CompleteSpace E] (p : Exponent) (hp : p.IsFinite
       summable_geometric_two.tendsto_atTop_zero, fun n φ => by rw [← hf φ]; exact hbound n φ⟩
   · rintro ⟨V, K, ε, hK, hε, hlim, hbound⟩
     obtain ⟨h, hh⟩ := pCompact_support_inFree p K hK
-    let W : Free p E := ε 0 • h + |ofFVL p (V 0)|
+    let W : Free p E := ε 0 • h + |ofFVL p (E := E) (V 0)|
     have hfinite : freeNormExt p g < ⊤ := by
       have hmono : freeNormExt p g ≤ freeNormExt p W := by
         apply freeNormExt_mono_abs
@@ -1940,8 +1942,8 @@ theorem summable_approximation [CompleteSpace E] (p : Exponent) (hp : p.IsFinite
         exact le_abs_self _
       exact hmono.trans_lt (by rw [freeNormExt_eq_norm]; exact ENNReal.ofReal_lt_top)
     let G : HP p E := ⟨g, hg, hfinite⟩
-    have hnorm (n : ℕ) : ‖G - (ofFVL p (V n)).1‖ ≤ ε n * ‖h‖ := by
-      have hsolid : |G - (ofFVL p (V n)).1| ≤ |ε n • h.1| := by
+    have hnorm (n : ℕ) : ‖G - (ofFVL p (E := E) (V n)).1‖ ≤ ε n * ‖h‖ := by
+      have hsolid : |G - (ofFVL p (E := E) (V n)).1| ≤ |ε n • h.1| := by
         intro φ
         change |g φ - fvlFunction (V n) φ| ≤ |ε n * h φ|
         rw [hh]
@@ -1949,14 +1951,14 @@ theorem summable_approximation [CompleteSpace E] (p : Exponent) (hp : p.IsFinite
       have hb := HasSolidNorm.solid hsolid
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos (hε n)] at hb
       exact hb
-    have hGlim : Tendsto (fun n => (ofFVL p (V n)).1) atTop (𝓝 G) := by
+    have hGlim : Tendsto (fun n => (ofFVL p (E := E) (V n)).1) atTop (𝓝 G) := by
       apply tendsto_iff_norm_sub_tendsto_zero.mpr
       apply squeeze_zero (fun n => norm_nonneg _)
         (fun n => by simpa only [norm_sub_rev] using hnorm n)
       simpa only [zero_mul] using hlim.mul_const ‖h‖
     have hG : G ∈ freeSublattice p E :=
       (VectorSublattice.isClosed_topologicalClosure _).mem_of_tendsto hGlim
-        (Filter.Eventually.of_forall (fun n => (ofFVL p (V n)).2))
+        (Filter.Eventually.of_forall (fun n => (ofFVL p (E := E) (V n)).2))
     exact ⟨⟨G, hG⟩, fun φ => rfl⟩
 
 /-- The final clause of Corollary 4.4: geometric errors may be prescribed. -/
@@ -2166,11 +2168,11 @@ def finiteSupport (A : Finset E) : FVL E :=
 private theorem finiteSupport_apply (A : Finset E) (hA : A.Nonempty) (φ : Dual E) :
     fvlFunction (finiteSupport A) φ = A.sup' hA (fun a => |φ a|) := by
   classical
-  change (freeEvaluation Exponent.one φ) (ofFVL Exponent.one (finiteSupport A)) = _
+  change (freeEvaluation Exponent.one φ) (ofFVL Exponent.one (E := E) (finiteSupport A)) = _
   rw [finiteSupport, dite_eq_left hA, map_finset_sup', map_finset_sup']
   congr 1
   funext a
-  change (freeEvaluation Exponent.one φ) (ofFVL Exponent.one |FVLv.of a|) = |φ a|
+  change (freeEvaluation Exponent.one φ) (ofFVL Exponent.one (E := E) |FVLv.of a|) = |φ a|
   rw [VecLatHom.map_abs, ofFVL_of, VecLatHom.map_abs]
   rfl
 
@@ -2185,9 +2187,9 @@ theorem finiteSupport_support (A : Finset E) (hA : A.Nonempty) (φ : Dual E) :
     exact Finset.le_sup' (fun a => |φ a|) ha
 
 private theorem ofFVL_map (p : Exponent) (T : F →L[ℝ] E) (v : FVL F) :
-    ofFVL p (FVLv.map T.toLinearMap v) = induced p T (ofFVL p v) := by
-  have heq : (ofFVL p).comp (FVLv.map T.toLinearMap) =
-      (induced p T).toVecLatHom.comp (ofFVL p) := by
+    ofFVL p (E := E) (FVLv.map T.toLinearMap v) = induced p T (ofFVL p (E := F) v) := by
+  have heq : (ofFVL p (E := E)).comp (FVLv.map T.toLinearMap) =
+      (induced p T).toVecLatHom.comp (ofFVL p (E := F)) := by
     apply FVLv.hom_ext
     intro x
     simp only [VecLatHom.comp_apply, FVLv.map_of, ofFVL_of]
@@ -2397,8 +2399,8 @@ theorem subsets_summable_disk [CompleteSpace E] (p : Exponent) (hp : p.IsFinite)
       h ∈ (VectorSublattice.generated (delta p '' A)).topologicalClosure ∧
       ∃ B : ℕ → Finset E, Monotone B ∧
         (∀ n, (B n).Nonempty ∧ (↑(B n) : Set E) ⊆ A) ∧
-        IsLUB (Set.range fun n => ofFVL p (finiteSupport (B n))) h ∧
-        Tendsto (fun n => ofFVL p (finiteSupport (B n))) atTop (𝓝 h) := by
+        IsLUB (Set.range fun n => ofFVL p (E := E) (finiteSupport (B n))) h ∧
+        Tendsto (fun n => ofFVL p (E := E) (finiteSupport (B n))) atTop (𝓝 h) := by
   classical
   have hcK := summable_disk_compact p K hK
   have hbA := hcK.2.2.isBounded.subset hAK
@@ -2434,7 +2436,7 @@ theorem subsets_summable_disk [CompleteSpace E] (p : Exponent) (hp : p.IsFinite)
     intro a ha
     obtain ⟨i, _, hi⟩ := Finset.mem_biUnion.mp ha
     exact hCA i hi
-  let V (n : ℕ) : Free p E := ofFVL p (finiteSupport (B n))
+  let V (n : ℕ) : Free p E := ofFVL p (E := E) (finiteSupport (B n))
   have hVle (n : ℕ) (φ : Dual E) : V n φ ≤ support A φ := by
     change fvlFunction (finiteSupport (B n)) φ ≤ _
     rw [finiteSupport_apply _ (hBn n)]
@@ -2473,7 +2475,7 @@ theorem subsets_summable_disk [CompleteSpace E] (p : Exponent) (hp : p.IsFinite)
     rw [finiteSupport, dite_eq_left (hBn n), map_finset_sup']
     apply Finset.sup'_mem (L : Set (Free p E)) (fun _ ha _ hb => L.sup_mem ha hb)
     intro a ha
-    change ofFVL p |FVLv.of a| ∈ L
+    change ofFVL p (E := E) |FVLv.of a| ∈ L
     rw [VecLatHom.map_abs, ofFVL_of]
     apply L.abs_mem
     exact VectorSublattice.subset_generated _ (Set.mem_image_of_mem _ (hBA n ha))
@@ -2741,10 +2743,10 @@ private theorem finite_support_image_norm_le (p : Exponent) (hp : p.IsFinite)
     (L : Set M) (hLK : ∀ {a : M}, a ∈ L → (a : E) ∈ K)
     (A : Finset M) (hA : A.Nonempty) (t : ℝ) (ht : 0 < t)
     (hAL : absConvexHull ℝ (A : Set M) ⊆ t • L) :
-    ‖induced p M.subtypeL (ofFVL p (finiteSupport A))‖ ≤
+    ‖induced p M.subtypeL (ofFVL p (E := M) (finiteSupport A))‖ ≤
       t * scalarPSum p (fun i => ‖x i‖) := by
   let z : FVL E := FVLv.map M.subtype (finiteSupport A)
-  have hz : ofFVL p z = induced p M.subtypeL (ofFVL p (finiteSupport A)) :=
+  have hz : ofFVL p (E := E) z = induced p M.subtypeL (ofFVL p (E := M) (finiteSupport A)) :=
     ofFVL_map p M.subtypeL (finiteSupport A)
   have hzbound (φ : Dual E) : |fvlFunction z φ| ≤
       scalarPSum p (fun i => φ (t • x i)) := by
@@ -2764,7 +2766,7 @@ private theorem finite_support_image_norm_le (p : Exponent) (hp : p.IsFinite)
     change |t * φ (b : E)| ≤ _
     rw [abs_mul, abs_of_pos ht, ← hsupport φ]
     exact mul_le_mul_of_nonneg_left (le_support K hKc.isBounded φ (hLK hb)) ht.le
-  have hnorm : ‖ofFVL p z‖ ≤ t * scalarPSum p (fun i => ‖x i‖) := by
+  have hnorm : ‖ofFVL p (E := E) z‖ ≤ t * scalarPSum p (fun i => ‖x i‖) := by
     rw [majorant_norm p hp]
     apply csInf_le
     · refine ⟨0, ?_⟩
@@ -2783,14 +2785,15 @@ theorem finite_support_majorant [CompleteSpace E] (p : Exponent) (hp : p.IsFinit
     (M : Submodule ℝ E) (hM : IsClosed (M : Set E)) (v : FVL M)
     (η : ℝ) (hη : 0 < η) :
     ∃ A : Finset M, (∀ ψ, |fvlFunction v ψ| ≤ fvlFunction (finiteSupport A) ψ) ∧
-      ‖induced p M.subtypeL (ofFVL p (finiteSupport A))‖ <
-        ‖induced p M.subtypeL (ofFVL p v)‖ + η := by
+      ‖induced p M.subtypeL (ofFVL p (E := M) (finiteSupport A))‖ <
+        ‖induced p M.subtypeL (ofFVL p (E := M) v)‖ + η := by
   classical
   let w : FVL E := FVLv.map M.subtype v
-  have hw : ofFVL p w = induced p M.subtypeL (ofFVL p v) := ofFVL_map p M.subtypeL v
+  have hw : ofFVL p (E := E) w = induced p M.subtypeL (ofFVL p (E := M) v) :=
+    ofFVL_map p M.subtypeL v
   obtain ⟨r, ⟨n, x, rfl, hmajor⟩, hcost⟩ := exists_lt_of_csInf_lt
     (fvl_majorant_nonempty p hp w)
-    (by rw [← majorant_norm p hp]; exact lt_add_of_pos_right ‖ofFVL p w‖ (half_pos hη))
+    (by rw [← majorant_norm p hp]; exact lt_add_of_pos_right ‖ofFVL p (E := E) w‖ (half_pos hη))
   obtain ⟨K, hK, hKN, hsupport⟩ := finite_family_disk_in_span p hp x
   obtain ⟨hKne, hKa, hKc⟩ := summable_disk_compact p K hK
   let L : Set M := {m | (m : E) ∈ K}
@@ -2836,11 +2839,11 @@ theorem finite_support_majorant [CompleteSpace E] (p : Exponent) (hp : p.IsFinit
       _ = η / 2 := by
         dsimp only [θ]
         rw [← div_div, div_mul_cancel₀ _ hC1]
-  have hscaled : (1 + θ) * C < ‖ofFVL p w‖ + η := by
+  have hscaled : (1 + θ) * C < ‖ofFVL p (E := E) w‖ + η := by
     calc
       (1 + θ) * C = C + θ * C := by rw [add_mul, one_mul]
-      _ < (‖ofFVL p w‖ + η / 2) + η / 2 := add_lt_add hcost hθC
-      _ = ‖ofFVL p w‖ + η := by rw [add_assoc, add_halves]
+      _ < (‖ofFVL p (E := E) w‖ + η / 2) + η / 2 := add_lt_add hcost hθC
+      _ = ‖ofFVL p (E := E) w‖ + η := by rw [add_assoc, add_halves]
   obtain ⟨A, hLA, hAL⟩ := outer_polytope_approximation L hLne hLa hLc hLfd θ hθ
   have hA : A.Nonempty := by
     by_contra hn

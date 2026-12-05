@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Raúl E. Pariente-Martín, Pedro Tradacete
 -/
 
+-- Modified for Lean Pool to reduce proof elaboration time.
+
 module
 
 public import LeanPool.FBLOrderContinuity.Model
@@ -390,16 +392,16 @@ one-families in `hilbert_family_bound` proves the estimate. It gives the norm eq
 used in Remark 5.4; neither completeness nor finite dimensionality is assumed. -/
 theorem hilbert_free_norm_comparison {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] (v : FVL H) :
-    ‖ofFVL Exponent.one v‖ ≤ 3 * ‖ofFVL Exponent.two v‖ := by
+    ‖ofFVL Exponent.one (E := H) v‖ ≤ 3 * ‖ofFVL Exponent.two (E := H) v‖ := by
   apply (ENNReal.ofReal_le_ofReal_iff (by positivity)).mp
   rw [← freeNormExt_eq_norm]
   change (⨆ n, ⨆ φ : Fin n → Dual H, ⨆ (_ : NormAdmissible Exponent.one φ),
-    ENNReal.ofReal (scalarPSum Exponent.one (fun i => ofFVL Exponent.one v (φ i)))) ≤ _
+    ENNReal.ofReal (scalarPSum Exponent.one (fun i => ofFVL Exponent.one (E := H) v (φ i)))) ≤ _
   refine iSup_le fun n => iSup_le fun φ => iSup_le fun hφ => ENNReal.ofReal_le_ofReal ?_
   have hsum (a : Fin n → ℝ) : scalarPSum Exponent.one a = ∑ i, |a i| := by
     simp [scalarPSum, Exponent.one]
   simpa only [hsum, ofFVL_apply] using
-      hilbert_family_bound φ hφ (ofFVL Exponent.two v)
+      hilbert_family_bound φ hφ (ofFVL Exponent.two (E := H) v)
 
 end HilbertComparison
 end FBLOrderContinuousLH

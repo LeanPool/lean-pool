@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Raúl E. Pariente-Martín, Pedro Tradacete
 -/
 
+-- Modified for Lean Pool to reduce proof elaboration time.
+
 module
 
 public import LeanPool.FBLOrderContinuity.Extension
@@ -37,7 +39,7 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- The parameter inclusion agrees with the common algebraic free-lattice model. -/
 theorem inclusion_ofFVL {p q : Exponent} (hpq : p ≤ q) (v : FVL E) :
-    inclusion hpq (ofFVL p v) = ofFVL q v := by
+    inclusion hpq (ofFVL p (E := E) v) = ofFVL q (E := E) v := by
   apply Subtype.ext
   apply Subtype.ext
   funext φ
@@ -50,7 +52,7 @@ have closed range, forcing surjectivity. -/
 theorem parameter_norm_separation {p q : Exponent} (hpq : p ≤ q)
     (honto : ¬ Function.Surjective (inclusion (E := E) hpq))
     (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
-    ∃ v : FVL E, ‖ofFVL p v‖ = a ∧ ‖ofFVL q v‖ < b := by
+    ∃ v : FVL E, ‖ofFVL p (E := E) v‖ = a ∧ ‖ofFVL q (E := E) v‖ < b := by
   have hnot : ¬ BoundedBelow (inclusion (E := E) hpq) := by
     intro h
     have hc := ((embedding_iff (inclusion (E := E) hpq).toContinuousLinearMap).mp h).2
@@ -58,7 +60,8 @@ theorem parameter_norm_separation {p q : Exponent} (hpq : p ≤ q)
     rw [← Set.range_eq_univ, ← hc.closure_eq]
     exact (inclusion_properties (E := E) hpq).2.2.1.closure_range
   obtain ⟨v, hv, hvsmall⟩ := exists_core_norm_eq_and_image_norm_lt
-    (ofFVL p).toLinearMap (denseRange_ofFVL p) (inclusion hpq).toContinuousLinearMap hnot ha hb
+    (ofFVL p (E := E)).toLinearMap (denseRange_ofFVL p)
+    (inclusion hpq).toContinuousLinearMap hnot ha hb
   exact ⟨v, hv, (inclusion_ofFVL hpq v) ▸ hvsmall⟩
 
 /-- The support of the unit ball in a finite-dimensional space is the dual norm. -/
@@ -87,7 +90,7 @@ private theorem finite_parameter_compact_majorant [CompleteSpace E]
     (q : Exponent) (hq : q.IsFinite) (v : FVL E) (ε : ℝ) (hε : 0 < ε) :
     ∃ (K : Set E) (h : Free q E), K.Nonempty ∧ AbsConvex ℝ K ∧ IsCompact K ∧
       (∀ φ, h φ = support K φ) ∧
-      (∀ φ, |fvlFunction v φ| ≤ h φ) ∧ ‖h‖ < ‖ofFVL q v‖ + ε := by
+      (∀ φ, |fvlFunction v φ| ≤ h φ) ∧ ‖h‖ < ‖ofFVL q (E := E) v‖ + ε := by
   obtain ⟨r, ⟨n, x, rfl, hmajor⟩, hcost⟩ := exists_lt_of_csInf_lt
     (fvl_majorant_nonempty q hq v)
     (by rw [← majorant_norm q hq]; exact lt_add_of_pos_right _ hε)
@@ -109,17 +112,17 @@ private theorem infinity_compact_majorant [CompleteSpace E] (v : FVL E) :
     ∃ (K : Set E) (h : Free Exponent.infinity E),
       K.Nonempty ∧ AbsConvex ℝ K ∧ IsCompact K ∧
       (∀ φ, h φ = support K φ) ∧
-      (∀ φ, |fvlFunction v φ| ≤ h φ) ∧ ‖h‖ ≤ ‖ofFVL Exponent.infinity v‖ := by
+      (∀ φ, |fvlFunction v φ| ≤ h φ) ∧ ‖h‖ ≤ ‖ofFVL Exponent.infinity (E := E) v‖ := by
   obtain ⟨A, hA, hgen⟩ := fvl_finite_generators Exponent.infinity v
   let M := Submodule.span ℝ A
   let : FiniteDimensional ℝ M := FiniteDimensional.span_of_finite (K := ℝ) hA
   obtain ⟨w, hw⟩ := hgen M Submodule.subset_span
   have hi := (poe_one_iff_isometry Exponent.infinity M M.isClosed_of_finiteDimensional).mp
     (poe_infinity_one M M.isClosed_of_finiteDimensional)
-  have hwNorm : ‖w‖ = ‖ofFVL Exponent.infinity v‖ :=
+  have hwNorm : ‖w‖ = ‖ofFVL Exponent.infinity (E := E) v‖ :=
     (hi.norm_map_of_map_zero (map_zero (induced Exponent.infinity M.subtypeL).toContinuousLinearMap)
       w).symm.trans (congrArg norm hw)
-  let c := ‖ofFVL Exponent.infinity v‖
+  let c := ‖ofFVL Exponent.infinity (E := E) v‖
   let L : M →L[ℝ] E := c • M.subtypeL
   let K : Set E := L '' Metric.closedBall 0 1
   have hball : IsPCompactDisk Exponent.infinity (Metric.closedBall (0 : M) 1) :=
@@ -164,7 +167,7 @@ theorem parameter_compact_majorant [CompleteSpace E]
     (q : Exponent) (v : FVL E) (ε : ℝ) (hε : 0 < ε) :
     ∃ (K : Set E) (h : Free q E), K.Nonempty ∧ AbsConvex ℝ K ∧ IsCompact K ∧
       (∀ φ, h φ = support K φ) ∧
-      (∀ φ, |fvlFunction v φ| ≤ h φ) ∧ ‖h‖ < ‖ofFVL q v‖ + ε := by
+      (∀ φ, |fvlFunction v φ| ≤ h φ) ∧ ‖h‖ < ‖ofFVL q (E := E) v‖ + ε := by
   rcases lt_or_eq_of_le (le_top : q.1 ≤ ⊤) with hq | hq
   · exact finite_parameter_compact_majorant q hq v ε hε
   · have heq : q = Exponent.infinity := Subtype.ext hq
@@ -234,7 +237,8 @@ theorem parameter_support_separation [CompleteSpace E] {p q : Exponent} (hpq : p
       _ = 1 := by rw [tsum_div_const, tsum_geometric_two]; norm_num
   · by_contra hfin
     obtain ⟨n, hn⟩ := exists_nat_gt (freeNormExt p (support (seriesDisk K))).toReal
-    have hnorm : freeNormExt p (ofFVL p (v n)) ≤ freeNormExt p (support (seriesDisk K)) := by
+    have hnorm : freeNormExt p (ofFVL p (E := E) (v n)) ≤
+        freeNormExt p (support (seriesDisk K)) := by
       apply freeNormExt_mono_abs
       intro φ
       rw [ofFVL_apply, ← hrep]
@@ -304,7 +308,7 @@ private theorem finite_net_support_norm (K : Set E) (hne : K.Nonempty) (hc : IsC
     (r : Free Exponent.infinity E) (hr : ∀ φ, r φ = support K φ)
     (A : Finset E) (hA : A.Nonempty) (hAK : (A : Set E) ⊆ K)
     (ε : ℝ) (hε : 0 < ε) (hnet : ∀ x ∈ K, ∃ y ∈ A, dist x y < ε) :
-    ‖r - ofFVL Exponent.infinity (finiteSupport A)‖ ≤ ε := by
+    ‖r - ofFVL Exponent.infinity (E := E) (finiteSupport A)‖ ≤ ε := by
   apply (ENNReal.ofReal_le_ofReal_iff hε.le).mp
   rw [← freeNormExt_eq_norm]
   change (⨆ φ, ⨆ (_ : ‖φ‖ ≤ 1),
@@ -337,7 +341,7 @@ theorem compact_support_finite_approximation [CompleteSpace E]
     (r : Free q E) (hr : ∀ φ, r φ = support K φ) :
     ∃ B : ℕ → Finset E, Monotone B ∧
       (∀ n, (B n).Nonempty ∧ (B n : Set E) ⊆ K) ∧
-      Tendsto (fun n => ofFVL q (finiteSupport (B n))) atTop (𝓝 r) := by
+      Tendsto (fun n => ofFVL q (E := E) (finiteSupport (B n))) atTop (𝓝 r) := by
   classical
   rcases lt_or_eq_of_le (le_top : q.1 ≤ ⊤) with hq | hq
   · obtain ⟨L, hL, hdom⟩ := summable_global_domination q r
@@ -402,11 +406,11 @@ theorem parameter_failure_witness [CompleteSpace E] {p q : Exponent} (hpq : p < 
   have hsm : Monotone s := fun _ _ hnm => finiteSupport_mono (hBm hnm)
   have hpoint (φ : Dual E) : IsLUB (Set.range fun n => fvlFunction (s n) φ) (support K φ) := by
     apply isLUB_of_tendsto_atTop
-      (fun n m hnm => ((ofFVL q).monotone (hsm hnm)) φ)
+      (fun n m hnm => ((ofFVL q (E := E)).monotone (hsm hnm)) φ)
     have hh := ((freeEvalCLM q φ).continuous.tendsto r).comp hlim
-    change Tendsto (fun n => ofFVL q (s n) φ) atTop (𝓝 (r φ)) at hh
+    change Tendsto (fun n => ofFVL q (E := E) (s n) φ) atTop (𝓝 (r φ)) at hh
     simpa only [hr] using hh
-  have hupper (n : ℕ) : ofFVL q (s n) ≤ r := by
+  have hupper (n : ℕ) : ofFVL q (E := E) (s n) ≤ r := by
     intro φ
     change fvlFunction (finiteSupport (B n)) φ ≤ r φ
     rw [finiteSupport_support _ (hB n).1, hr]
@@ -430,12 +434,12 @@ theorem parameter_failure_witness [CompleteSpace E] {p q : Exponent} (hpq : p < 
   let f (n : ℕ) : FVL E := (|FVLv.of e| - s n) ⊔ 0
   let G : Free q E := (|delta q e| - r) ⊔ 0
   have hform (t : Exponent) (n : ℕ) :
-      ofFVL t (f n) = (|delta t e| - ofFVL t (s n)) ⊔ 0 := by
+      ofFVL t (E := E) (f n) = (|delta t e| - ofFVL t (E := E) (s n)) ⊔ 0 := by
     simp only [f, SupHomClass.map_sup, map_sub, VecLatHom.map_abs, ofFVL_of, map_zero]
   refine ⟨f, fun _ => le_sup_right, ?_, G, ?_, ?_, ?_⟩
   · have hh := compact_support_order_null p hp K hne hac hc hinf
-      (fun n => ofFVL p (s n)) (fun n => (ofFVL p).map_nonneg (hs n))
-      ((ofFVL p).monotone.comp hsm) hpoint e
+      (fun n => ofFVL p (E := E) (s n)) (fun n => (ofFVL p (E := E)).map_nonneg (hs n))
+      ((ofFVL p (E := E)).monotone.comp hsm) hpoint e
     simpa only [hform] using hh
   · apply lt_iff_le_not_ge.mpr
     refine ⟨le_sup_right, fun hG => ?_⟩
