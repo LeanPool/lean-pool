@@ -1,0 +1,39 @@
+slug: weighted-clock-identifiability
+entry_module: LeanPool.WeightedClockIdentifiability
+title: Fixed-table identification of hidden cycle affinities
+authors:
+- Mark Gladden
+source:
+  title: 'Hidden cycle affinities from one stationary sensor: finite interventions,
+    realizability, and kinetic limits'
+  url: https://github.com/VanGogh7777/c109-lean/tree/7bded6acd3a588b144c9ffa919545f0a32b74b77
+  github_repo: VanGogh7777/c109-lean
+  commit: 7bded6acd3a588b144c9ffa919545f0a32b74b77
+  paper: https://github.com/VanGogh7777/c109-lean/blob/7bded6acd3a588b144c9ffa919545f0a32b74b77/headline/paper/c109_manuscript_v0_4_finaldraft.pdf
+license: Apache-2.0
+status: verified
+provenance: AI
+tags:
+- inverse-problems
+- matrix-analysis
+- algebraic-identifiability
+msc:
+- 60J27
+- 93B30
+summary: Generic identification of the full stationary response and native affinity
+  at arbitrary cycle length, with the finite K4 and PRIME31 results.
+branch: Algebra
+main_declarations:
+- C109Palomar.generic_fixed_table_identification
+- C109VenueK4.ordinary_generic_identification
+- C109VenueK4.weighted_generic_identification
+- C109VenuePrime31.compatible_PRIME31_unique23
+main_results:
+- declaration: C109Palomar.generic_fixed_table_identification
+  informal: C109 v0.4, Theorem 1, §§2–3, and Appendix B
+- declaration: C109VenueK4.ordinary_generic_identification
+  informal: C109 v0.4, §7 and Appendix G, Table 2, p. 17
+- declaration: C109VenueK4.weighted_generic_identification
+  informal: C109 v0.4, §7 and Appendix G, Table 2, p. 17
+- declaration: C109VenuePrime31.compatible_PRIME31_unique23
+  informal: C109 v0.4, §7 and Appendix G, Table 2, p. 17, with Appendix D.3, pp. 14–15
