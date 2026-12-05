@@ -14,7 +14,12 @@ status: verified
 provenance: AI
 tags: [statistical-mechanics, ising-model, probability]
 msc: [60F05, 82B20]
-summary: Conditional Gaussian and unconditional Gaussian and Skellam limits for the strict Gibbs odds in the compensated Ising model.
+summary: >-
+  In the compensated Ising model, the strict Gibbs log odds have a conditional
+  Gaussian limit after centering by the conditional vertical-current mean
+  times the side quantum. Under unconditioned disorder, the strict log odds
+  have a Gaussian limit at the varying-bias critical scale, and the log odds
+  divided by the domino coefficient have a Skellam limit in the rare-mark regime.
 branch: Mathematical physics
 main_declarations:
 - C183OddsResidualReview.actual_conditioned_strict_odds_gaussian
@@ -22,8 +27,22 @@ main_declarations:
 - C183RareStrictReview.native_strict_rare_gibbs_skellam
 main_results:
 - declaration: C183OddsResidualReview.actual_conditioned_strict_odds_gaussian
-  informal: "C183 Pass B2, Theorem 1, Eq. (14)."
+  informal: >-
+    Conditioned on all field magnitudes, the centered strict log-odds residual
+    has a Gaussian limit, tested against each fixed bounded continuous function
+    in mean over disorder.
+  source_ref: C183 Pass B2, Theorem 1, Eq. (14).
 - declaration: C183BiasTriangularReview.native_varying_bias_strict_gibbs_gaussian
-  informal: "C183 Pass B2, Theorem 2, Eqs. (27)–(28)."
+  informal: >-
+    With varying disorder bias and the native critical scaling, the
+    unconditioned strict log odds converge to a centered Gaussian. The
+    eventual volume conditions include a torus side greater than twice
+    the ceiling of beta squared.
+  source_ref: C183 Pass B2, Theorem 2, Eqs. (27)–(28).
 - declaration: C183RareStrictReview.native_strict_rare_gibbs_skellam
-  informal: "C183 Pass B2, Theorem 2, Eqs. (29)–(30)."
+  informal: >-
+    In the rare-mark regime, the unconditioned strict log odds divided by the
+    native domino coefficient converge to a symmetric Skellam law. The
+    eventual volume conditions include a torus side greater than twice
+    the ceiling of beta squared.
+  source_ref: C183 Pass B2, Theorem 2, Eqs. (29)–(30).
