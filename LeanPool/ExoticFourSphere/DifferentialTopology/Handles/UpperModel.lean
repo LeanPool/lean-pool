@@ -24,6 +24,7 @@ namespace DifferentialTopology.Handles
 
 variable {p q : ℕ} {I : Type} [Unique I] {m : ℕ}
 
+/-- The product of the two stereographic maps using the reflected orthogonal splittings. -/
 def oppositeStereographicProduct (p q) : euclidean q × euclidean p → centerPair p q :=
   Prod.map (splitLastAxis q).reflect.stereographic (splitLastAxis p).reflect.stereographic
 

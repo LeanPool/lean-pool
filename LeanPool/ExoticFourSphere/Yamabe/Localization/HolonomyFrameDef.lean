@@ -72,6 +72,7 @@ def configuration (T : FrameTest X Y) (B : Bundle X SpinGaugeGroup) (z : Configu
     Configuration Y :=
   (B.pull T.f).actWithin 1 T.k (Configuration.pullW T.f z T.dom) T.dom
 
+/-- Pull the solder form back through the frame test and rotate by the test gauge. -/
 def θ (T : FrameTest X Y) (σ : Solder X E4) : Solder Y E4 :=
   fun y => (SO4.gl (SpinGaugeGroup.rot (T.k y))).toContinuousLinearMap ∘L
     Solder.pullWithin T.f T.dom σ y

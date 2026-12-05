@@ -112,6 +112,7 @@ public theorem smooth_covIter_wave {z : Configuration Cyl} (hz : SmoothOn 5 z (s
 
 /-! ## Amplitude -/
 
+/-- The supremum of the specified covariant derivatives of the temporal-gauge wave on a slab. -/
 @[expose] public def amplitude (side : Side) (θ : TorusAngles) (z : Configuration Cyl) : ℝ :=
   ⨆ p : (Fin 3 × Fin 5) × slab side,
     ‖covIter θ p.1.1 (p.1.2 : ℕ) (wave θ z p.2.val.1) p.2.val.2‖

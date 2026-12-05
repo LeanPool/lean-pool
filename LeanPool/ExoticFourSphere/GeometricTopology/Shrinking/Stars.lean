@@ -25,6 +25,7 @@ noncomputable section
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {A : Set (Ball E)}
 
+/-- Move the chosen point along the star contraction parameter. -/
 def movePoint (x : Ball E) (t : I) : Ball E := by
   refine ⟨t.val • x.val, mem_closedBall_zero_iff.mpr ?_⟩
   rw [norm_smul_of_nonneg t.prop.1]; simpa using mul_le_mul t.prop.2 (ball_bound x) (norm_nonneg

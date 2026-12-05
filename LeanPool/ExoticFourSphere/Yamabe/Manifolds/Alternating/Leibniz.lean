@@ -37,6 +37,7 @@ variable {E F G U V W : Type*}
 
 namespace GradedForm
 
+/-- Alternately insert each argument into the evaluated graded form. -/
 @[expose] def alternatingUncurry (f : E → GradedForm E V) : (n : ℕ) → (Fin n → E) → V
   | 0, _ => 0
   | n + 1, v => ∑ i : Fin (n + 1), (-1 : ℝ)^i.val • f (v i) n (i.removeNth v)

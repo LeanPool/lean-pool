@@ -33,6 +33,7 @@ open Real (exp)
 open scoped Yamabe.NormedInstances
 
 open TopologicalSpace in
+/-- The volume estimates required for the holonomy transfer argument. -/
 @[expose] public def VolumeFacts : Prop :=
   ∀ {X : Type} [TopologicalSpace X] [Space X] [Model X E4]
     [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]

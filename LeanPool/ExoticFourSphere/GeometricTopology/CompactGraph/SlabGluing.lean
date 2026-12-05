@@ -66,6 +66,7 @@ end CubicalShelling
 
 namespace ModelTori
 open CubicalShelling
+/-- Identify the seam with the square boundary by the outer-face map. -/
 def identifySeam : Correspondence seam squareBoundary :=
     (CompactGraph.ofInjection squarePair.edge_compact outerFaceMap (Continuous.continuousOn
       (by unfold outerFaceMap rightParam; fun_prop)) outer_boundary_image

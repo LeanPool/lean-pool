@@ -69,7 +69,7 @@ All odd rational Alexander–Spanier cohomology vanishes on the quotient
 of the configurations (with both spinor components nonvanishing as
 sections) in the spherical, free-action case.
 -/
-public theorem even_config [CompactSpace X] [Boundaryless X]
+public theorem even_config [CompactSpace X]
     (h : RoundSphere.DiffeomorphicSphere X)
     (P : Bundle X SpinGaugeGroup) [Fact (P.Regular ⊤)]
     (m : ℕ) [HighOrder m] (a : AffineAction (SobolevGaugeGroup P (m + 1)) (ConfigurationSpace P m))

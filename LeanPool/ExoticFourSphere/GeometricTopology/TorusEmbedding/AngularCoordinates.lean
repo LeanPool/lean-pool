@@ -27,9 +27,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
   [NormedSpace ℝ F]
 /-- Norm preserving map defined by `(‖x‖/‖f x‖) • f x`. -/
 def normPreservingMap (f : E ≃L[ℝ] F) (x : E) := (‖x‖/‖f x‖) • f x
-variable (f : E≃L[ℝ] F) (x : E)
+variable (f : E ≃L[ℝ] F) (x : E)
 theorem norm_cast' : ‖normPreservingMap f x‖=‖x‖ := by
- by_cases e : x = 0; subst x; simp [normPreservingMap]
+ by_cases e : x = 0
+ · subst x
+   simp [normPreservingMap]
  rw [normPreservingMap, norm_smul_of_nonneg (by positivity : 0 ≤ ‖x‖/‖f x‖),
    div_mul_cancel₀ _ (norm_ne_zero_iff.mpr ((EmbeddingLike.map_ne_zero_iff (f := f)).mpr e))]
 theorem at_zero : normPreservingMap f 0 = 0 := by simp [normPreservingMap]
@@ -42,7 +44,9 @@ theorem continuous_cast : Continuous (normPreservingMap f) :=
    (f.continuous.continuousAt.norm)
    (norm_ne_zero_iff.mpr ((EmbeddingLike.map_ne_zero_iff (f := f)).mpr e)))
 theorem invert' : normPreservingMap f.symm (normPreservingMap f x) = x := by
- by_cases e : x = 0; subst x; rw [at_zero, at_zero]
+ by_cases e : x = 0
+ · subst x
+   rw [at_zero, at_zero]
  have i := norm_pos_iff.mpr e; have v := norm_pos_iff.mpr ((EmbeddingLike.map_ne_zero_iff (f :=
    f)).mpr e)
  have b : f.symm (normPreservingMap f x) = (‖x‖/‖f x‖) • x := by rw [normPreservingMap,
@@ -64,7 +68,9 @@ def squareHomeomorph : ℂ≃ₜ Plane := radialHomeomorph Complex.equivRealProd
 lemma square_smul (x : ℂ) (r : ℝ) : squareHomeomorph (r • x) = r • squareHomeomorph x := by
  change normPreservingMap _ _ = _ • normPreservingMap _ _; unfold normPreservingMap; rw
    [map_smul, norm_smul, norm_smul]
- by_cases h : r = 0; subst r; simp
+ by_cases h : r = 0
+ · subst r
+   simp
  rw [mul_div_mul_left _ _ (norm_ne_zero_iff.mpr h), smul_comm]
 lemma squareHomeomorph_symm_smul (x : Plane) (r : ℝ) : squareHomeomorph.symm
     (r • x) = r • squareHomeomorph.symm x := by

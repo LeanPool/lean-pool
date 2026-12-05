@@ -59,6 +59,7 @@ public structure Comparison (R t r t' z d : ℝ) (g : ℝ → ℝ) : Prop where
     blend t x = blend t' (g x) ∧
     (x = g x ∨ (blend t x = 1 ∧ 3/5 ≤ x ∧ 3/5 ≤ g x))
 
+/-- The two taper profiles admit a comparison with the stated exponential weight bound. -/
 @[expose] public def CanCompare (C R t r : ℝ) : Prop :=
   ∃ (t' z d : ℝ) (g : ℝ → ℝ), Comparison R t r t' z d g ∧
     ((t' = 1 ∧ g r ≤ 1) ∨ weight R t r ≤ C * exp (-2*R) * z^4)

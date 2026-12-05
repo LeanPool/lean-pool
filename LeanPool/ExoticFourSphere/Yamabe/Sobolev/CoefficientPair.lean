@@ -73,6 +73,7 @@ theorem J_swap (v : CoefficientPair E) : J (swap v) = -swap (J v) := by
   simp [WithLp.prod_norm_sq_eq_of_L2, add_comm]
 
 open ContinuousLinearMap in
+/-- Postcompose both coefficient maps with the same continuous linear map. -/
 def map : (E →L[ℝ] F) →L[ℝ] CoefficientPair E →L[ℝ] CoefficientPair F :=
   let pre := (compL ℝ (CoefficientPair E) E F).flip
   compL ℝ (CoefficientPair E) _ (CoefficientPair F) (WithLp.prodContinuousLinearEquiv 2 ℝ F

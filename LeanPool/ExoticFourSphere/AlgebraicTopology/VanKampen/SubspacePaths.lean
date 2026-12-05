@@ -161,6 +161,7 @@ theorem prodPathClass_split_left (p : Arrow x y) (q : Arrow a b) :
       := by rw [prodPathClass_join]; simp
 
 -- Move a whole loop group on base choices.
+/-- Conjugate loops along a groupoid arrow to change basepoint. -/
 noncomputable def changeBasepoint (p : Arrow x y) : Loops X y ≃* Loops X x where
   toFun u := toLoop (p ▷ toPathClass u ▷ p.symm)
   invFun u := toLoop (p.symm ▷ toPathClass u ▷ p)

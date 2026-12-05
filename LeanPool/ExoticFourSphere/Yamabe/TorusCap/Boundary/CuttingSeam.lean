@@ -29,6 +29,7 @@ open Yamabe.Manifolds Yamabe.Monopole Yamabe.Sobolev Yamabe.Boundary Jet Yamabe.
 
 variable {p : BoundaryAction}
 
+/-- Subtract two continuous affine maps with the same domain and codomain. -/
 def diffAff {X Y Z : Type}
     [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -37,6 +38,7 @@ def diffAff {X Y Z : Type}
   a.comp (ContinuousLinearMap.fst ℝ X Y).toContinuousAffineMap -
     b.comp (ContinuousLinearMap.snd ℝ X Y).toContinuousAffineMap
 
+/-- Assemble a family of continuous affine maps into a map to their product. -/
 def piAff {X : Type} {I : Type} {Z : I → Type}
     [NormedAddCommGroup X] [NormedSpace ℝ X]
     [∀ i, NormedAddCommGroup (Z i)] [∀ i, NormedSpace ℝ (Z i)]

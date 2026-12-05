@@ -32,6 +32,7 @@ section
 venues X E
 venues Y F
 
+/-- Some point of the spinor has trivial stabilizer under the kernel of the rotation map. -/
 def FreePoint (z : Configuration X) : Prop :=
   ∃ x, ∀ g : SpinGaugeGroup, SpinGaugeGroup.rot g = 1 → SpinGaugeGroup.pos g (z.v x) = z.v x → g = 1
 
@@ -47,6 +48,7 @@ structure AuxiliaryHypotheses (o : Orientation X) (q : Equation X) (B : Bundle X
   op : q.operator B z = 0
   edge (x) : ¬ Inside x → ‖z.v x‖ ≤ 1
 
+/-- The sum of the two Chern–Weil integrals and the target contribution for the node. -/
 def surplus (o : Orientation X) (B : Bundle X SpinGaugeGroup) (z : Configuration X)
     (o' : Orientation Y) (B' : Bundle Y SpinGaugeGroup) (z' : Configuration Y) (i : Node) : ℝ :=
   o.integralForm univ (chernWeil B.adjointGaugeBundle z.A i) + o'.integralForm univ (chernWeil

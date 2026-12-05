@@ -6,7 +6,7 @@ Authors: OpenAI
 module
 
 public import LeanPool.ExoticFourSphere.GeometricTopology.TorusSubdivision.AnnularCharts
-public import Mathlib.Topology.Separation.Lemmas
+public import Mathlib.Topology.Separation.CompletelyRegular
 
 /-!
 # Torus Subdivision: Preservation
@@ -78,7 +78,7 @@ lemma identified_with_infinity {x} (h : x ∈ exteriorSet) (s : x ∈ outerAnnul
   exact (d.approximationData.index_pair (i := exteriorElement c p d) (x :=∞) far_free).2 h
 
 /-- Position control using projection. Reachable from the inside slab. -/
-theorem mem_protectedRegion {x y} (m : x ∈ Rect.closed (3/2) (1/2))
+theorem mem_protectedRegion {x y} (m : x ∈ Rect.closed (3 / 2) (1 / 2))
     (b : d.approximationData.Corresponds x y) :
     y ∈ O := by
   have e : y ∉ d.approximationData.ambientQuotient ⁻¹' {d.approximationData.modelQuotient ∞} := by

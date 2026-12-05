@@ -44,6 +44,7 @@ section
 variable {T : Type*} [Group T] [TopologicalSpace T] [Space T] (f : Spin4 × GaugeGroup →G T)
   (h : f (-1, GaugeGroup.z) = 1)
 
+/-- Descend a smooth homomorphism that is trivial on the spin gauge quotient kernel. -/
 def lift : SpinGaugeGroup →G T :=
   ⟨lift0 f.toMonoidHom h, proj0_smoothCover.descend <| by simpa using f.smooth⟩
 
@@ -149,6 +150,7 @@ theorem diagonal_apply (u : CoveringGaugeGroup) (s : Spin4) :
   change u * GaugeGroup.zLift * u⁻¹ = _
   rw [← GaugeGroup.sign_zLift.commute, mul_inv_cancel_right]
 
+/-- The section of spin gauge rotation supplied by the indicated covering gauge parameter. -/
 def splitWith (u : CoveringGaugeGroup) : SO4 →G SpinGaugeGroup :=
   Spin4.lift (proj.comp ((SmoothGroupHom.id _).prod (GaugeGroup.proj.comp (diagonal u)))) (by simp)
 

@@ -33,9 +33,11 @@ def sphereClasses (p : FramedTwoSpheres J M) : J → reducedH₂ M := fun j =>
   sphereClass (coreSphere p j)
 
 -- Geometric realization of the initial slide.
+/-- The trace is presented by a framed surgery with the specified attaching spheres. -/
 def RealizesAttachingSpheres (s : Trace M Y) (p : FramedTwoSpheres J M) :=
    ∃ g : UniformAttachingMaps J 2 3 Y,∃ u, ∃ a : FramedSurgery p g u, s = a.trace.withCylinder
 
+/-- Realizable framed sphere families admit the column addition given by a handle slide. -/
 def ClosedUnderSlides (s : Trace M Y) :=
   ∀ {p : FramedTwoSpheres J M}, RealizesAttachingSpheres s p → ∀ j k : J, j ≠ k →
      ∃ q, RealizesAttachingSpheres s q ∧
@@ -73,6 +75,7 @@ lemma RealizesAttachingSpheres.negate_sphereClass (a : RealizesAttachingSpheres 
      (diffeo_sphereIsometry z).cont, z, degree_flip, sphereClasses]
  simp [v, h]; rfl
 
+/-- The matrix is the intersection matrix of a framed family realizing the specified trace. -/
 def RealizableColumns (D : I → M → twoSphere) (s : Trace M Y) (A : integerColumns I J) :=
   ∃ p, RealizesAttachingSpheres s p ∧ intersectionMatrix D p = A
 

@@ -65,6 +65,7 @@ lemma ExtendsArcs.immersionAt
  exact ⟨_, k ▸ closedBall_mem_nhds t d, show ExtendsArcs U N (f '' (h '' parameterInterval)) by
      rw [←image_comp]; exact extendsArcs_arc q c (n.comp u)⟩
 
+/-- The map agrees locally within its domain with an immersion at each point. -/
 def LocallyImmersed (f : ℝ → E) (W : Set ℝ) :=
   ∀x∈W,∃g, ImmersionAt g x∧ f=ᶠ[𝓝[W]x]g
 

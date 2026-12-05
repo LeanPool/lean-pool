@@ -145,6 +145,7 @@ theorem path_congr {p : Path x y} {q : Path z w} (h : ∀ t, p t = q t) : T.path
 theorem ext_path (h : ∀ x y (p : Path x y), T.path p = S.path p) : T = S := by
   apply ext; intro _ _ p; induction p using Path.Homotopic.Quotient.ind; apply h
 
+/-- Pull path transport back along a continuous map. -/
 def pull (f : C(Y, X)) : Transport Y G where
   val p := T.val (p.map f)
   val_id _ := by simp
@@ -203,6 +204,7 @@ def normalizedPathClass (x y : X) : Arrow x y := by
 @[simp] lemma normalizedPathClass_self (x : X) : normalizedPathClass x x = .refl x
   := by simp [normalizedPathClass]
 
+/-- Extend loop transport to paths using a homomorphism from the fundamental group. -/
 def ofLoops (u : Loops X x →* G) : Transport X G where
   val {y z} p := u (toLoop (normalizedPathClass x y ▷ p ▷ (normalizedPathClass x z).symm))
   val_id _ := by simp

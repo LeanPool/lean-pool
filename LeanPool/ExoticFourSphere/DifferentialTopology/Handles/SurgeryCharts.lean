@@ -114,6 +114,7 @@ lemma exists_surgery_from_chart [Nonempty M] [Nonempty S] [Nonempty X]
   · exact .inl ⟨u x, ⟨w (.inl ⟨_, ⟨m, d⟩, rfl⟩), a.maps d⟩, p d⟩
   · exact .inr (not_not.mp d)
 
+/-- Two surgery traces across a compact intermediate level forming the specified canceling pair. -/
 abbrev HasCancelingPair (X : Type) [TopologicalSpace X] [SmoothRetract X] [CompactSpace X]
     (I : Type) [Finite I] (p q : ℕ) :=
   ∃ Z : CompactLevel, ∃ A : Trace X Z, ∃ B : Trace Z X,

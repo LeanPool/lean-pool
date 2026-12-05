@@ -22,6 +22,7 @@ noncomputable section
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
  [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 variable (p : OpenPartialHomeomorph E F) (m : SmoothHomeomorph E)
+/-- Conjugate the map on the target of the embedding and use the identity outside. -/
 def conjugate (x : F) : F := by classical exact if x ∈ p.target then p (m (p.symm x)) else x
 variable {p m}
 omit [CompleteSpace E] [NormedSpace ℝ F] [CompleteSpace F] in

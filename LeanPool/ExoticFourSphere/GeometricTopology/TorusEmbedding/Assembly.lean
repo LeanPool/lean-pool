@@ -73,7 +73,9 @@ theorem attachingBand i : (φ q r '' q.patch i) \ interior u.attachingRegion.car
    f (u.interior_region ▸ mem_image_of_mem compactify ((r.prop.mem_iff _).2 l)))⟩
  exact ⟨z, y', t, v', (congrArg (φ q r) w).trans (f_anchor u q r _ _ _ (subinterval_subset i v'))⟩
 theorem moves_patch_into_region i : φ q r '' q.patch i ⊆ u.attachingRegion.carrier := by
- intro x t; by_cases H : x ∈ interior u.attachingRegion.carrier; exact interior_subset H
+ intro x t
+ by_cases H : x ∈ interior u.attachingRegion.carrier
+ · exact interior_subset H
  obtain ⟨z, y, s, v, rfl⟩ := attachingBand u q r i ⟨t, H⟩; exact u.attachingRegion.maps_into _
 
 abbrev coverBall i := compactify '' closedBall (b.center i) (b.radius i)

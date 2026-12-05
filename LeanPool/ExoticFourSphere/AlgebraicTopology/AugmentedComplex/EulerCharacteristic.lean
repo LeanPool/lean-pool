@@ -36,6 +36,7 @@ structure FiniteHomology (A : AugmentedComplex k) : Prop where
  finite : ∀ n, FiniteDimensional k (A.H n)
  eventually_vanishes : ∀ᶠ n in atTop,A.Vanishes n
 
+/-- The alternating sum of homology dimensions through the specified degree. -/
 def partialEulerSum (A : AugmentedComplex k) : ℕ → ℤ
  | 0 => Module.finrank k (A.H 0)
  | n + 1 => partialEulerSum A n+(-1)^(n + 1)*(Module.finrank k (A.H (n + 1)))

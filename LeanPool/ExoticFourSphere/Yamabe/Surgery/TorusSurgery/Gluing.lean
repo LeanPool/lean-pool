@@ -40,6 +40,7 @@ namespace TwoChartAtlas
 
 variable {X Y : Type} [TopologicalSpace X] [Space X] (g : TwoChartAtlas X Y)
 
+/-- The topology on the glued space induced by the two surgery pieces. -/
 @[implicit_reducible] def top : TopologicalSpace Y where
   IsOpen s := ∀ i, ∀ x ∈ g.domain i, g.chartEquiv i x ∈ s → (g.chartEquiv i) ⁻¹' s ∈ 𝓝 x
   isOpen_univ := fun _ _ _ _ => univ_mem

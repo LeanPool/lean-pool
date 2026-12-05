@@ -76,6 +76,7 @@ end BallPair
 
 namespace CompactGraph
 
+/-- Identify the compact set with its product with a singleton. -/
 def prodSingleton (q : IsCompact U) (y : Y) : CompactGraph U (U ×ˢ {y}) :=
   CompactGraph.ofInjection q (fun x => (x, y)) (Continuous.prodMk_left _).continuousOn
     (by ext ⟨x, z⟩; simp [eq_comm]) (isEmbedding_prodMkLeft y).injective.injOn

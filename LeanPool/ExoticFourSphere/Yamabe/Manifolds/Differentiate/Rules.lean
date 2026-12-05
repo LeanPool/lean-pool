@@ -68,6 +68,7 @@ def closeUniv (gs : List MVarId) : MetaM (List MVarId) :=
         let gs ← g.apply (← mkConstWithFreshMVarLevels name)
         unless gs.isEmpty do throwError "unexpected subgoals").isNone
 
+/-- Try universal closure and jet rules on the remaining differentiation goals. -/
 def discharge : TacticM Unit := do
   let gs ← closeUniv (← getUnsolvedGoals)
   setGoals (← closeUniv (← Jet.solve gs))

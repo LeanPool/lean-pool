@@ -20,6 +20,10 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
+/--
+Split the first complex coordinate into real and imaginary parts and retain the second complex
+coordinate.
+-/
 def realCoordinates : complexTwoSpace≃L[ℝ] ℝ×ℝ× ℂ := (Complex.equivRealProdCLM.prodCongr
     (ContinuousLinearEquiv.refl ℝ ℂ)).trans (ContinuousLinearEquiv.prodAssoc ..)
 

@@ -82,7 +82,7 @@ lemma Compression.iUnion_of_overlaps {ι : Type} [Finite ι] {S T : ι → Set E
    obtain ⟨j, s, v⟩ := mem_iUnion₂.mp k.2
    exact mem_iUnion₂.mpr ⟨j, s, d j i (fun x => u (x ▸ s)) ⟨v, k.1⟩⟩
 
-theorem inessential_of_compression [FiniteDimensional ℝ E] [Nontrivial E]
+theorem inessential_of_compression [FiniteDimensional ℝ E]
     (p : Compression A S) (b : HasGraphNeighborhood S)
     (h : HasInessentialNeighborhood U A) (n : IsConnected A) : Displaceable U A := by
    obtain ⟨W, o, t, v, q⟩ := h

@@ -23,6 +23,7 @@ noncomputable section
 namespace Yamabe.TorusCap.Chambers
 open Yamabe.Monopole
 
+/-- A grid point and axis defining a chamber wall. -/
 structure Wall where
   /-- T of `Wall`, of type `TorusAngles`. -/
   t : TorusAngles

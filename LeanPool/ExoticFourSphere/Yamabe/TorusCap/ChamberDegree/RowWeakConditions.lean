@@ -68,6 +68,7 @@ end ChamberDegree
 
 namespace Boundary.DegreeComparison
 
+/-- The weak boundary target for the parallel subgroup. -/
 abbrev bBoundaryTarget : BoundaryTarget (parallelSubgroup t) where
   Target := TangentialTrace.longitudinal t
   representation := TangentialTrace.longitudinalRep t

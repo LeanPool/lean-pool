@@ -20,6 +20,7 @@ noncomputable section
 namespace Yamabe.Clutching
 open Monopole
 
+/-- Assign the three input values to the numbered nodes and zero to the remaining node. -/
 def ofTriple (n : Fin 3 → ℤ) : Node → ℝ
   | some i => n i
   | none => 0
@@ -61,6 +62,7 @@ theorem chargeLattice_iff {k} : chargeLattice k ↔ ∃ n, k = ofTriple n := by
   · rintro ⟨n, rfl⟩
     exact chargeLattice_ofTriple n
 
+/-- Assign minus one to each of the three numbered nodes and zero to the remaining node. -/
 def targetIntegers : Node → ℤ
   | some _ => -1
   | none => 0

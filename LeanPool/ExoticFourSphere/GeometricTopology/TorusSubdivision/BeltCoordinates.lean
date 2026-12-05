@@ -60,6 +60,7 @@ scoped instance : PathConnectedSpace SquareBoundary := by
     (0 : Plane) zero_le_one)
   exact boundaryEquivSphere.symm.surjective.pathConnectedSpace boundaryEquivSphere.symm.continuous
 
+/-- The square boundary point corresponding to the distinguished unit direction. -/
 def markedAngle : SquareBoundary :=
     boundaryEquivSphere.symm ⟨(1, 0), mem_sphere_zero_iff_norm.mpr (by simp)⟩
 

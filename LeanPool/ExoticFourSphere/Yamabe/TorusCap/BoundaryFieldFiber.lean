@@ -30,6 +30,7 @@ def diag (A : GaugeAlgebra →L[ℝ] GaugeAlgebra) (V : Spinor →L[ℝ] Spinor)
 @[simp] theorem v_diag (A V w) : (diag A V w).spinor = V w.spinor := by
   simp [diag]
 
+/-- Apply one operator to the gauge-algebra component and the other to the spinor component. -/
 def diagL : ((GaugeAlgebra →L[ℝ] GaugeAlgebra) × (Spinor →L[ℝ] Spinor)) →L[ℝ] TangentialFiber
   →L[ℝ] TangentialFiber :=
   LinearMap.toContinuousLinearMap {

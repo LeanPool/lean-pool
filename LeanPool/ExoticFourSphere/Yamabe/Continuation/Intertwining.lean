@@ -127,6 +127,7 @@ theorem IntertwinesWithin.trans (H : l.IntertwinesWithin a b g e p)
 
 variable (l)
 
+/-- Use approximate intertwining as the matching rule for transport values. -/
 def rule : MatchingRule (TransportValues X G V) (X × X) (X → G) where
   fit := l.IntertwinesWithin
   refl _ _ := intertwinesWithin_one (dist_self _).le (fun _ _ _ => (dist_self _).le)

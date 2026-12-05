@@ -120,6 +120,7 @@ lemma factorsThrough_cone : FactorsThrough (coneOnCylinder H t) (coneMap n) := b
    have l := DFunLike.congr_fun u i.succ; rw [coneMap_succ_coord,
      coneMap_succ_coord] at l; apply mul_left_cancel₀ _ l; intro e; apply v; exact Subtype.ext
      (sub_eq_zero.mp e).symm); rw [h]
+/-- Descend the cylinder map through the simplex cone quotient. -/
 def coneSimplex : SingularSimplex X (n + 1) :=
     (SimplexCone.isQuotientMap_coneMap n).lift (coneOnCylinder H t) (factorsThrough_cone H t)
 lemma coneSimplex_apply (u x) : coneSimplex H t (coneMap n (u, x)) = H (u, t x) :=
@@ -165,6 +166,7 @@ lemma boundary_cone_succ (x : Chains R X (n + 1)) : boundary R _ (cone R H _ x) 
  simp [pow_succ, coneSimplex_face_zero, coneSimplex_face_succ, map_sum, sub_eq_add_neg]
 -- convex contraction to be used on simplices for subdivision.
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {s : Set V}
+/-- Contract a convex set to its chosen point by linear interpolation. -/
 def linearContraction (h : Convex ℝ s) (z : s) : ContractionTo z where
  toFun p := ⟨(1-(p.1 : ℝ)) • p.2.val + (p.1 : ℝ) • z.val, h p.2.prop z.prop
    (unitInterval.one_sub_nonneg _) (unitInterval.nonneg _) (by simp)⟩

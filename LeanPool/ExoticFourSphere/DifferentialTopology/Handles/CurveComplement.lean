@@ -33,7 +33,6 @@ lemma preconnected_inter_of_union {X : Type*} [TopologicalSpace X] {K A B : Set 
      (let ⟨z, ⟨g, _⟩, h⟩ := e; ⟨z, g, Or.inl h⟩)
      (let ⟨z, ⟨g, h⟩, f⟩ := d; ⟨z, g, f, h⟩)
    exact ⟨z, ⟨g, a⟩, h.resolve_right (fun r => n ⟨z, ⟨⟨g, a⟩, r⟩, v⟩), v⟩
-
  intro u v x y c e d
  by_cases h : (K ∩ A ∩ B ∩ v).Nonempty
  · by_cases i : (K ∩ A ∩ B ∩ u).Nonempty
@@ -70,7 +69,7 @@ lemma ScaledDisk.preconnected_remove_disk {A : Set ℂ} (p : ScaledDisk)
 
 lemma HandleSites.preconnected_inter_puncturedPlane (C : HandleSites) {A : Set ℂ}
      (m : IsPreconnected A)
-     (w :∀ p ∈ C.sites, p.parametrize '' unitCircleSet ⊆ A) : IsPreconnected (A ∩
+     (w : ∀ p ∈ C.sites, p.parametrize '' unitCircleSet ⊆ A) : IsPreconnected (A ∩
        C.puncturedPlane) := by
  let E (p : ScaledDisk) : Set ℂ := p.openDisk
  have r :∀ p ∈ C.sites, p.parametrize '' unitCircleSet ⊆ C.puncturedPlane := fun _ j =>
@@ -79,7 +78,9 @@ lemma HandleSites.preconnected_inter_puncturedPlane (C : HandleSites) {A : Set �
            IsPreconnected (A \ (⋃p ∈ F, E p)) from h C.sites C.finite (Subset.refl _)
  intro F f
  induction F, f using Set.Finite.induction_on with
- | empty => intro; simp; exact m
+ | empty =>
+   intro
+   simpa using m
  | @insert p F _ _ n =>
     intro k
     obtain ⟨i, j⟩ := insert_subset_iff.mp k
@@ -110,10 +111,14 @@ lemma exists_square_coordinates (t : twoTorus) :∃ x ∈ square, torusParam x =
  rw [zero_add] at a b
  refine ⟨z, ⟨⟨a.1, a.2.le⟩, ⟨b.1, b.2.le⟩⟩, Prod.ext (circleParam_argumentLift ..)
    (circleParam_argumentLift ..), fun h =>?_⟩
- have m := argumentLift_gt (show t.1 ≠ circleParam 0 by rw [circleParam_zero]; exact fun e =>
-   h (.inl e))
- have n := argumentLift_gt (show t.2 ≠ circleParam 0 by rw [circleParam_zero]; exact fun e =>
-   h (.inr e))
+ have firstNonzero : t.1 ≠ circleParam 0 := by
+   rw [circleParam_zero]
+   exact fun e => h (.inl e)
+ have secondNonzero : t.2 ≠ circleParam 0 := by
+   rw [circleParam_zero]
+   exact fun e => h (.inr e)
+ have m := argumentLift_gt firstNonzero
+ have n := argumentLift_gt secondNonzero
  rw [zero_add] at m n
  exact ⟨m, n⟩
 
@@ -175,7 +180,7 @@ lemma preconnected_puncturedDisk : IsPreconnected C.puncturedDisk :=
 lemma preconnected_glued_union {A : Set ℂ} {K : Set twoTorus}
     (r : IsPreconnected (A ∩ C.puncturedPlane)) (t : IsPreconnected K)
     (b : K ⊆ torusChartSource)
-    (o :∀ p ∈ C.sites, p.parametrize 1 ∈ A)
+    (o : ∀ p ∈ C.sites, p.parametrize 1 ∈ A)
     (n : diskInTorus 1 ∈ K) :
     IsPreconnected (C.planeInclusion '' (A ∩ C.puncturedPlane) ∪ ⋃p ∈ C.sites,
       C.torusInclusion p '' K) := by
@@ -189,7 +194,6 @@ lemma preconnected_glued_union {A : Set ℂ} {K : Set twoTorus}
  | empty => intro; simpa using m
  | @insert p S _ _ f =>
     intro k; obtain ⟨i, j⟩ := insert_subset_iff.mp k
-
     rw [biUnion_insert, union_comm (C.torusInclusion p '' _),←union_assoc]
     exact (f j).union (C.torusInclusion p (diskInTorus 1)) (Or.inl <| ⟨_, ⟨o p i,
           (C.circle_mem_puncturedDisk i (by simp : 1 ∈ unitCircleSet)).2⟩,
@@ -215,10 +219,9 @@ lemma preconnected_regularInterior : IsPreconnected C.regularInterior := by
      (C.puncturedDisk_subset_chart w)).mp h), w.2⟩, rfl⟩
    exact Or.inr (mem_iUnion₂.mpr ⟨_, i, _, ⟨k, (C.torusInclusion_regularInterior i
      (puncturedTorus_subset_chart k)).mp h⟩, rfl⟩)
-
  rintro (⟨_, w, rfl⟩|m)
  · exact (C.planeInclusion_regularInterior (C.puncturedPlane_subset_chart w.2)).mpr
-   (mem_ball_zero_iff.mp w.1)
+       (mem_ball_zero_iff.mp w.1)
  obtain ⟨p, i, t, k, rfl⟩ := mem_iUnion₂.mp m
  exact (C.torusInclusion_regularInterior i (puncturedTorus_subset_chart k.1)).mpr k.2
 

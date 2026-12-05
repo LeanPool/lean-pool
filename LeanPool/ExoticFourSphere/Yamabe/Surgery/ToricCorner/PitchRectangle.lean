@@ -25,6 +25,7 @@ namespace ExoticFourSphere
 open Filter
 namespace Yamabe.Surgery.ToricCorner
 
+/-- The uniform bound for converting pitch to speed on the seam rectangle. -/
 @[expose] public def RectConversion (K S R : ℝ) : Prop :=
   ∀ {r : Ray} {D x y}, r.Valid → 0 ≤ x →
     x ≤ K * seamPitch S R r D (y + r.seam.amt * x) →

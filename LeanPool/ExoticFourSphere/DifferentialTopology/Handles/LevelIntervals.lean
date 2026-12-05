@@ -64,7 +64,6 @@ lemma levelBand_pushout (f : X → ℝ) (r : a ≤ b) (s : b ≤ c) :
      have u : x.val = y.val := congr_arg Subtype.val i
      exact ⟨⟨x.val, le_antisymm x.prop.2 (u.symm ▸ y.prop.1)⟩, rfl, Subtype.ext u⟩
    · rintro ⟨_, rfl, rfl⟩; rfl
-
  intro z
  rcases le_total (f z.val) b with h|h
  · exact Or.inl ⟨⟨_, z.prop.1, h⟩, rfl⟩
@@ -86,8 +85,8 @@ lemma sorted_of_local_presentations
     (l : a < b)
     (v : ∀ s ∈ Icc a b, Nonempty (levelSet f s))
     (near : ∀ e ∈ Icc a b, RegularValue f e →
-         ∀ᶠ z in 𝓝 (e,e), SortedLevelTrace f z.1 z.2)
-    (about : ∀ e ∈ Icc a b, ∀ᶠ t in 𝓝 (0:ℝ), SortedLevelTrace f (e - t) (e + t)) :
+         ∀ᶠ z in 𝓝 (e, e), SortedLevelTrace f z.1 z.2)
+    (about : ∀ e ∈ Icc a b, ∀ᶠ t in 𝓝 (0 : ℝ), SortedLevelTrace f (e - t) (e + t)) :
  SortedTrace (levelTrace f l.le) := by
  have : Nonempty (levelSet f a) := v a (left_mem_Icc.mpr l.le)
  let S := {s ∈ Icc a b | ∃ _ : RegularLevel f s, a = s ∨ ∃ r : a ≤ s, SortedTrace (levelTrace f r)}
@@ -123,7 +122,6 @@ lemma sorted_of_local_presentations
        (near e ie (eB.symm ▸ RegularLevel.regular)))).exists
    have h := advance s i b le_rfl inferInstance (by rw [←eB]; exact p) (u i)
    exact (h.2.choose_spec.resolve_left l.ne).choose_spec
-
  exfalso
  have void {t} (r : e < t) : t ∉ S := fun m => r.not_ge (le_csSup w m)
  have i : ∀ᶠ t in 𝓝 e, e < t → t ≤ b ∧ RegularLevel f t :=

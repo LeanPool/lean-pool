@@ -34,6 +34,7 @@ variable {p q : ℕ} {I : Type} [Finite I]
 variable {fx : UniformAttachingMaps I p (q + 1) X} {gy : UniformAttachingMaps I q (p + 1) Y}
  {u : M → X} {v : M → Y}
 
+/-- The attaching maps match the specified stereographic-cap models. -/
 def AlignedAttachingMaps (f : UniformAttachingMaps I (q + 1) p M)
     (g : UniformAttachingMaps I (p + 1) q M) (s : ℝ) :=
   MatchesModel (attachingMap f) (attachingMap g) (stereographicCap (splitLastAxis p) s)
@@ -78,6 +79,7 @@ lemma AlignedAttachingMaps.trace
       rintro c _ _ _ ⟨i, rfl⟩ ⟨j, rfl⟩; exact c _ i j⟩
   simpa only [w] using MatchesModel.trace h h₁ h₂ a.isSurgeryTrace c
 
+/-- The two families of framed attaching maps have the given local intersection normal form. -/
 def FramedNormalForm (f : UniformAttachingMaps I (q + 1) p M)
     (g : UniformAttachingMaps I (p + 1) q M)
     (s : ℝ) :=

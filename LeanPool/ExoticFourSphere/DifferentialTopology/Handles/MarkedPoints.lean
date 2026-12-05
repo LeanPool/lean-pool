@@ -21,7 +21,6 @@ namespace DifferentialTopology.Handles
 
 namespace HandleSites
 variable (C : HandleSites) {p q : ScaledDisk} {x : ℂ}
-open scoped Classical
 
 /-- Site centers defined by `ScaledDisk.center '' C.sites`. -/
 def siteCenters := ScaledDisk.center '' C.sites
@@ -30,9 +29,10 @@ lemma puncturedPlane_avoids_centers (d : x ∈ C.puncturedPlane) : x ∉ C.siteC
  rintro ⟨p, i, rfl⟩
  exact (p.not_mem_openDisk_iff.mpr (C.mem_puncturedPlane_iff.mp d p i)) p.center_mem_openDisk
 
-def avoidSites (x : ℂ) : ℂ :=
-   if e :∃ p ∈ C.sites, x ∈ p.doubleDisk then e.choose.projectOut x
-   else clampRadius 1 x
+def avoidSites (x : ℂ) : ℂ := by
+   classical
+   exact if e : ∃ p ∈ C.sites, x ∈ p.doubleDisk then e.choose.projectOut x
+     else clampRadius 1 x
 
 lemma avoidSites_eq_projectOut (i : p ∈ C.sites) (a : x ∈ p.doubleDisk) :
     C.avoidSites x = p.projectOut x := by
@@ -62,7 +62,6 @@ lemma avoidSites_mem_puncturedDisk (i : x ∉ C.siteCenters) : C.avoidSites x �
    rw [C.avoidSites_planeChartSource _ a]
    exact C.unitCircle_subset_puncturedDisk (mem_unitCircleSet.mpr (norm_clampRadius_of_ge
      one_pos k))
-
  obtain ⟨p, w, g⟩ := mem_iUnion₂.mp (notMem_compl_iff.mp a)
  have b := p.openDisk_subset_closedDisk g
  rw [C.avoidSites_eq_projectOut w (p.closedDisk_doubleDisk b)]
@@ -81,7 +80,6 @@ lemma avoidSites_cont : ContinuousOn C.avoidSites C.siteCentersᶜ := by
        ((mem_closedUnitDisk_iff.mp z).trans_lt one_lt_two)))
    exact ((p.cont_projectOut (fun q => i ⟨_, w, q.symm⟩)).congr
       (mem_of_superset h (fun _ j => (C.avoidSites_eq_projectOut w (s j)).symm))).continuousWithinAt
-
  have h := (C.finite.isCompact_biUnion (fun p _ => show IsCompact p.closedDisk from
       isCompact_closedUnitDisk.image p.continuous_parametrize)).isClosed.isOpen_compl.mem_nhds
         (show x ∈ _ from fun g => a (by obtain ⟨p, i, f⟩ := mem_iUnion₂.mp g; exact ⟨p, i, f⟩))
@@ -103,8 +101,9 @@ lemma thin_difference_compl_finite (A : Set ℂ) (F : A.Finite) : ThinDifference
        Eventually.of_forall fun _ => add_sub_cancel_right ..⟩
    exact h.localDiffeoAt
  let t := b.join (LocalDiffeoAt.lin L _)
- refine ⟨_, t.smoothAt, t.surjectiveDifferential, by rw[comp_apply]; show L (x - x)
-   = 0; rw[sub_self, map_zero], ?_⟩
+ refine ⟨_, t.smoothAt, t.surjectiveDifferential, ?_, ?_⟩
+ · change L (x - x) = 0
+   rw [sub_self, map_zero]
  filter_upwards[(show (A \ {x}).Finite from F.sdiff).isClosed.isOpen_compl.mem_nhds (x :=
    x) (by simp)] with y i
  rw[notMem_compl_iff, comp_apply, map_eq_zero_iff _ L.injective,
@@ -117,7 +116,7 @@ variable (C : HandleSites) {G : Type} [Group G]
 
 lemma puncturedDisk_trivialHolonomy {H : (timeParameter → ℂ) → G}
  (h : IsPathTransport C.puncturedDisk H)
- (s :∀ p ∈ C.sites, TrivialHolonomyOn H p.attachingEdge) :
+ (s : ∀ p ∈ C.sites, TrivialHolonomyOn H p.attachingEdge) :
  TrivialHolonomyOn H C.puncturedDisk := by
  have q := h.pullback C.avoidSites_cont (fun _ i => C.avoidSites_mem_puncturedDisk i)
  have w : TrivialHolonomyOn _ _ := trivialHolonomyOn_of_local_meridians q
@@ -191,7 +190,7 @@ lemma continuousInto_comp_boundaryCircle (c : ContinuousOn f C.surface)
  ContinuousInto.comp ⟨C.continuous_boundaryCircle, C.boundaryCircle_mem_surface⟩ c m
 
 lemma trivial_boundary_transport (c : ContinuousOn f C.surface) (m : MapsTo f C.surface U)
-    (i :∀ p ∈ C.sites,∃ r, TrivialBoundaryTransport U (f ∘ C.generatingCircle p r))
+    (i : ∀ p ∈ C.sites, ∃ r, TrivialBoundaryTransport U (f ∘ C.generatingCircle p r))
       : TrivialBoundaryTransport U (f ∘ C.boundaryCircle) := by
  refine ⟨C.continuousInto_comp_boundaryCircle c m, fun H h => C.boundary_holonomy_eq_one
    (h.pullback c m) ?_⟩

@@ -32,6 +32,7 @@ def SphereExtensionProperty (X : Type) [TopologicalSpace X] (n : ℕ) :=
 
 variable {f g : unitEuclideanSphere n → X}
 
+/-- The sphere extension properties in dimensions one through three. -/
 def TwoConnected (X : Type) [TopologicalSpace X] :=
   SphereExtensionProperty X 1 ∧ SphereExtensionProperty X 2 ∧ SphereExtensionProperty X 3
 

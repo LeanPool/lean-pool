@@ -72,6 +72,7 @@ structure QuotientWithNullFibers (bX : Set X) (bZ : Set Z) where
   null_fibers : HasNullFibers q
   nowhereDense : IsNowhereDense (nonsingletonFibers q)
 
+/-- Two quotients out of a common source with the stated fiber compatibility. -/
 structure QuotientComparison (bX : Set X) (bY : Set Y) (bZ : Set Z) where
   /-- Left of `QuotientComparison`, of type `QuotientWithNullFibers bX bZ`. -/
   left : QuotientWithNullFibers bX bZ

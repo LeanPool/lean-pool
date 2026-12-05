@@ -44,6 +44,7 @@ lemma pathClass_homeo_inv (f : X ≃ₜ Y) (p : PathClass x y) :
   rw [← Path.Homotopic.Quotient.map_comp,
       pathClass_map_eq (g := ContinuousMap.id X) (h := f.symm_apply_apply)]; simp
 
+/-- Transport path classes along a homeomorphism. -/
 def pathClassEquiv (f : X ≃ₜ Y) (x y : X) : PathClass x y ≃ PathClass (f x) (f y) where
   toFun p := p.map (homeoMap f)
   invFun p := (p.map (homeoMap f.symm)).cast (f.symm_apply_apply _).symm (f.symm_apply_apply _).symm

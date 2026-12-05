@@ -39,6 +39,7 @@ end Pi
 
 namespace SmoothChart
 variable {A : Set (SmoothChart X)}
+/-- An open chart domain with local coordinates compatible with the retract. -/
 structure LocalChartData (u : SmoothChart X) where
  /-- Coordinates of `LocalChartData`, of type `X → ℝ×Ambient u.targetSpace`. -/
  coordinates : X → ℝ×Ambient u.targetSpace

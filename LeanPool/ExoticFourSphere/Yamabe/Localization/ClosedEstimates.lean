@@ -57,6 +57,7 @@ structure ClosedEstimates (A C η t₀ : ℝ) (coreModel : Holonomy.CoreModel) (
     b.VanishingTransitionMarker (HybridGeometry.torsionTolerance A) C ε e →
     EndpointConditions o P q
 
+/-- The closed-region estimates hold eventually for expanding regular core models. -/
 def HasClosedEstimates : Prop :=
   ∀ {A C L η : ℝ},
     Energy.EstimateConstants A C L η →

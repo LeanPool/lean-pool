@@ -34,6 +34,7 @@ deriving DecidableEq, Inhabited
 
 instance : Fintype Slope := ⟨{.old, .new}, by intro p; cases p <;> simp⟩
 
+/-- The integer winding parameter distinguishing the old and new slopes. -/
 def Slope.nat : Slope → ℕ
   | .old => 2
   | .new => 3

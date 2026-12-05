@@ -46,6 +46,7 @@ lemma augmentation_natural (f : C(X, Y)) (x) : augmentation R
 lemma in_pc [PathConnectedSpace X] (f : C(X, Y)) : Injective (inducedLinearMap R f 0) :=
   fun x y t => (degreeZeroEquiv R X).injective ((augmentation_natural R f x).symm.trans
   ((congrArg (augmentation R) t).trans (augmentation_natural R f y)))
+/-- The degree-zero homology class of the point chain at the given point. -/
 def singleton (x : X) : Homology R X 0 :=
     (singularComplex R X).cl (Paths.pointChain R x) ((singularComplex R X).cycle_zero _)
 lemma sur_pc [PathConnectedSpace Y] [Nonempty X] (f : C(X, Y)) : Surjective

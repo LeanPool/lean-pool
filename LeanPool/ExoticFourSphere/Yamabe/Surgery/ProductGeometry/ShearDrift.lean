@@ -332,6 +332,7 @@ open scoped Yamabe.NormedInstances
 variable {X : Type*} [TopologicalSpace X] [Space X] [Model X (ℝ × ℝ)]
 variable {w : X → Alternating (ℝ × ℝ) ℝ 2} {a : X → UnitAddCircle}
 
+/-- The derivative of the local flow satisfies the stated moving metric bound. -/
 @[expose] public def Moving (w : X → Alternating Plane ℝ 2) (a : X → UnitAddCircle)
     (m g : X → Gram Plane) (K : ℝ) (p : ℝ × X) : Prop :=
   ∀ v, g (hflow w a p) (diff (hflow w a) p v) (diff (hflow w a) p v) ≤

@@ -57,6 +57,7 @@ lemma norm_lower_le (h : t ≤ s) (a : Modes ι E s) : ‖lower h a‖ ≤ ‖a�
 lemma lower_injective (h : t ≤ s) : Function.Injective (lower (ι:=ι) (E:=E) h) :=
   fun _ _ he => coef_injective (by simpa only [coef_lower] using congrArg coef he)
 
+/-- Apply a continuous linear map coefficientwise to the Sobolev modes. -/
 def map (f : E →L[ℝ] F) : Modes ι E s →L[ℝ] Modes ι F s :=
   LinearMap.mkContinuous
     ⟨⟨fun a => ⟨_, a.mem.map f⟩, fun _ _ => Modes.ext (funext (fun _ => map_add f _ _))⟩,

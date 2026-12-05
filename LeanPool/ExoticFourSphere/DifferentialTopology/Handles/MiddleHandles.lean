@@ -27,6 +27,7 @@ variable {X A L M N : Type}
  [TopologicalSpace M] [SmoothRetract M] [CompactSpace M]
  [TopologicalSpace N] [SmoothRetract N] [CompactSpace N]
 
+/-- Factor a trace into a batch of two-handles followed by a batch of three-handles. -/
 def MiddleHandleDecomposition (p : Trace X A) :=
   ∃ (M : CompactLevel) (l : Trace X M) (u : Trace M A), SurgeryBatch 2 l ∧ SurgeryBatch 3 u ∧ p
     = l •• u
@@ -35,7 +36,7 @@ variable {r : UniformAttachingMaps Unit 4 1 L} {f : UniformAttachingMaps Unit 1 
     {b : Trace L M} {u : Trace M N}
 variable [Nonempty L] [Nonempty M]
 
-lemma cancel_leading_one_handle [Nonempty A]
+lemma cancel_leading_one_handle
     (x : HasDimension L 4) (m₁ : SphereExtensionProperty M 1) (m₂ : SphereExtensionProperty M 2)
     (c : IsConnected (univ : Set A)) (y : HasDimension A 4)
     (a : FramedSurgery r f d)
@@ -53,8 +54,7 @@ lemma cancel_leading_one_handle [Nonempty A]
 
 -- Short notation for complete middle connectivity.
 /-- The condition `∀ n, n ∈ Icc 1 2 → TraceExtensionProperty n p`. -/
-def LowDegreeExtension {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
-    [CompactSpace X] [T2Space X] [CompactSpace Y] [T2Space Y] (p : Trace X Y) :=
+def LowDegreeExtension {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (p : Trace X Y) :=
   ∀ n, n ∈ Icc 1 2 → TraceExtensionProperty n p
 
 variable [Nonempty X] {a : Trace X L}
@@ -73,6 +73,7 @@ lemma extract_middle_level {t : ℕ} {z : Trace M N}
           ((r.rev (by decide)).pushOff_of_index_lt (show t < 4 from by omega)))
       q
 
+omit [SmoothRetract A] [CompactSpace A] in
 lemma remove_one_handles
     {L M : Type} [TopologicalSpace L] [SmoothRetract L] [CompactSpace L] [TopologicalSpace M]
       [SmoothRetract M] [CompactSpace M] [Nonempty L] [Nonempty M]
@@ -123,6 +124,7 @@ variable {X Y : Type}
 
 variable {p : Trace X Y}
 
+omit [SmoothRetract X] [CompactSpace X] [SmoothRetract Y] [CompactSpace Y] in
 lemma LowDegreeExtension.rev (h : LowDegreeExtension p) : LowDegreeExtension p.reverse :=
   fun _ m => (h _ m).rev
 
@@ -179,7 +181,7 @@ lemma SortedTrace.middle_handle_decomposition
     (by simpa [trace_assoc] using h)
   simpa [trace_assoc] using k
 
-omit [Nonempty Y] in
+omit [Nonempty Y] [CompactSpace Y] in
 /-- A dimension-five handle presentation with just 2- and 3-handles,
 specified out of the middle. -/
 lemma MiddleHandleDecomposition.exists_middle_pair

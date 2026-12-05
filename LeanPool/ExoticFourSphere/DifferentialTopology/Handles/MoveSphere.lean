@@ -29,7 +29,7 @@ variable {I J : Type} [Finite I] [Finite J]
 
 variable {A : Set ℝ} {W : Set normalSlideSpace} {g : slideSpace → Y}
 
-variable {T:ℝ}{b:normalSlideSpace→ℝ}{u:ℝ×Y→Y}{e:Y≃ₜ Y}
+variable {T : ℝ} {b : normalSlideSpace → ℝ} {u : ℝ × Y → Y} {e : Y ≃ₜ Y}
 /-- Abbreviation for `(s, c)`. -/
 abbrev slideCenter (s : ℝ) (c : normalSlideSpace) : slideSpace := (s, c)
 
@@ -41,7 +41,7 @@ The slide profile with `timeBound`, `initialProfile`, `continuousOn`, `ambientIs
 -/
 structure SlideProfile (A : Set ℝ) (W : Set normalSlideSpace) (g : slideSpace → Y) (T : ℝ)
     (b : normalSlideSpace → ℝ)
-   (u:ℝ×Y→Y)(e:Y≃ₜY) : Prop where
+   (u : ℝ × Y → Y) (e : Y ≃ₜ Y) : Prop where
  timeBound : 1 < T
  initialProfile : b=ᶠ[𝓝 0] fun _=>1
  continuousOn : ContinuousOn u (Icc 0 T ×ˢ univ)
@@ -58,14 +58,16 @@ lemma SlidePath.exists_slideProfile (a : SlidePath p l j i g A W) :
    one_mem_timeInterval))
  have X : T ∈ A := d _ ⟨by linarith, le_rfl⟩
  have t : 0 < T := by linarith
+ have nearOrigin : ∀ x ∈ ({0} : Set normalSlideSpace), ∀ᶠ y in 𝓝 x, y ∈ W := by
+   intro x hx
+   obtain rfl := mem_singleton_iff.mp hx
+   exact a.openDomain.eventually_mem a.containsZero
  obtain ⟨b, m, r, h⟩ := exists_smooth_cutoff (p := fun x => x ∈ W) isCompact_singleton
-      (by rintro _ (rfl : _ = (0 : normalSlideSpace)); exact a.openDomain.eventually_mem
-        a.containsZero)
+   nearOrigin
  obtain ⟨v, K, k, o, q, V, _⟩ := exists_supported_vertical_isotopy a.openTimes a.connectedTimes
    (a.containsUnitInterval zero_mem_timeInterval) X m h
  obtain ⟨f, f1, f2, f3, f4⟩ := q.transfer a.diffeoOn (a.openTimes.prod a.openDomain) k o
  obtain ⟨e, d, z⟩ := f2 1 one_mem_timeInterval
-
  let F : ℝ×Y → ℝ×Y := fun p => (p.1/T, p.2)
  have c : Continuous F := by fun_prop
  have r'(s : ℝ) (n : s ∈ Icc 0 T) : s/T ∈ timeInterval := ⟨by have := n.1; positivity,
@@ -94,10 +96,10 @@ lemma SlidePath.exists_slideProfile (a : SlidePath p l j i g A W) :
 lemma SlideProfile.fixes_other_cores
  (q : SlidePath p l j i g A W)
  (m : SlideProfile A W g T b u e)
- {j': J} (ne : j' ≠ j) :
+ {j' : J} (ne : j' ≠ j) :
  ⇑e ∘ coreSphere p j'= coreSphere p j' := by
  ext x
- show e _ = _
+ change e _ = _
  rw [←m.final]
  exact m.fixedOutside _ ⟨by linarith [m.timeBound], le_rfl⟩ _
    (by rintro ⟨y, v, w⟩
@@ -170,8 +172,9 @@ lemma SlideProfile.agrees_near_outerPole (q : SlidePath p l j i g A W)
      (m.transported _ xr _ xw).2,
       y, mul_one, o rfl, targetSlide, comp_apply, terminalSlideChart]
    simp only[F, G, circlePole, OrthogonalSplit.zero_stereographic, sub_add_cancel]
- have O : outerPole = polarChart (0, 2) := by rw[polarChart, (splitLastAxis
-   2).zero_stereographic]; rfl
+ have O : outerPole = polarChart (0, 2) := by
+   rw [polarChart, (splitLastAxis 2).zero_stereographic]
+   rfl
  exact mem_of_superset (O.symm ▸ h.image_mem_nhds r) (by rintro _ ⟨z, i, rfl⟩; exact i)
 
 /--
@@ -179,7 +182,7 @@ The ambient slide with `radiusBound`, `ambientIsotopy`, `disjointIntersection`, 
 `continuousOn`.
 -/
 structure AmbientSlide (l : UniformAttachingMaps I 2 3 Y) (i : I) (p : FramedTwoSpheres J Y) (j : J)
-     (e:Y≃ₜY)(R:ℝ)(H:euclideanThree→Y):Prop where
+     (e : Y ≃ₜ Y) (R : ℝ) (H : euclideanThree → Y) : Prop where
  radiusBound : 2 < R
  ambientIsotopy : IsAmbientIsotopyEnd e univ
  disjointIntersection : Disjoint (e '' coreImages p) (coreImages l)
@@ -199,7 +202,6 @@ lemma exists_ambientSlide [CompactSpace Y]
  obtain ⟨g, A, W, q⟩ := exists_slidePath_with_charts a h i j d w s
  obtain ⟨T, b, u, e, m⟩ := q.exists_slideProfile
  let Z := sphericalShell 1 (T + 1)
-
  let H : euclideanThree → Y := fun z => u (‖z‖-1, coreSphere p j (radialDirection z))
  have t : 2 < T + 1 := by linarith [m.timeBound]
  have D {x : euclideanThree} (c : x ∈ Z) :‖x‖-1 ∈ Icc 0 T :=

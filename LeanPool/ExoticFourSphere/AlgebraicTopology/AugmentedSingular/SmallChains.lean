@@ -31,6 +31,7 @@ variable {A B C : Set X}
 -- iterate models. tiltbound relative to coefficient diameter.
 namespace SmallChains
 
+/-- The formal tuple chain obtained by iterating subdivision of the model simplex. -/
 def iterateTuples (n : ℕ) : ℕ → (complex k (Δ n)).M n
  | 0 => Tuple.generator vertex
  | t + 1 => subdivideTuples (standard n) n (iterateTuples n t)

@@ -50,8 +50,10 @@ lemma cylinderTrace_homeomorphTrace (e : X ≃ₜ Y) :
   rw [cylinderTrace, cylinderTrace, homeomorphTrace_left, homeomorphTrace_right]
   refine trace_iff.mpr ⟨e.prodCongr (.refl _),?_,?_⟩ <;> simp [cylinderSlice]
 
+/-- Rescale the time interval to its first half. -/
 def firstHalf (t : timeParameter) : timeParameter :=
   ⟨t.val/2, by have h := t.prop; constructor <;> rcases h with ⟨u, v⟩ <;> linarith⟩
+/-- Rescale the time interval to its second half. -/
 def secondHalf (t : timeParameter) : timeParameter :=
   ⟨(1 + t.val)/2, by have h := t.prop; constructor <;> rcases h with ⟨u, v⟩ <;> linarith⟩
 lemma lo_continuousInjection : ContinuousInjection firstHalf := by

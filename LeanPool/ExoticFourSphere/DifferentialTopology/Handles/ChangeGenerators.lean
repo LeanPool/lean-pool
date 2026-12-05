@@ -46,12 +46,11 @@ lemma AdmissibleAttachingMaps.sphereClass_parallel_core (a : AdmissibleAttaching
        fun x _ => by simp [s, radialCoordinates], by simp⟩
  exact congr_arg (· sphereGenerator) (inducedMapH₂_homotopicOn q.swap)
 
-variable {d:Y→X}{e:Y ≃ₜ Y}{R:ℝ}{H:euclideanThree→Y}
+variable {d : Y → X} {e : Y ≃ₜ Y} {R : ℝ} {H : euclideanThree → Y}
 omit [Finite I] [Finite J] [CompactSpace X] [CompactSpace Y] in
 lemma AmbientSlide.sphereClass_slide (s : AmbientSlide l i p j e R H) (a : FramedSurgery l L d) :
     sphereClass (d ∘ ⇑e ∘ coreSphere p j) =
     sphereClass (d ∘ coreSphere p j) + sphereClass (coreSphere L i) := by
-
  have h : InteriorPuncture 1 R outerPole := ⟨one_pos, by simp, by simpa using s.radiusBound⟩
  have u : sphericalShell 1 R ∈ 𝓝 outerPole := continuous_norm.continuousAt.preimage_mem_nhds
       (Icc_mem_nhds h.inner_lt_norm h.norm_lt_outer)
@@ -83,7 +82,7 @@ def TwoAttachmentTrace (s : Trace X Y) (f : FramedTwoSpheres I X) (z : FramedTwo
 Sum index isometry defined by
 `match z with | .inl _ => LinearIsometryEquiv.refl _ _ | .inr _ => LinearIsometryEquiv.refl _ _`.
 -/
-def sumIndexIsometry (n:ℕ) (z:I⊕J) : euclidean
+def sumIndexIsometry (n : ℕ) (z : I ⊕ J) : euclidean
     ((constantIndex I n ⊕ᵢ constantIndex J n) z) ≃ₗᵢ[ℝ] euclidean n :=
    match z with
    | .inl _ => LinearIsometryEquiv.refl _ _
@@ -127,7 +126,7 @@ lemma TwoAttachmentTrace.iff_realizesAttachingSpheres {s : Trace X Y} :
 variable {Z : Type}
  [TopologicalSpace Z] [SmoothRetract Z] [CompactSpace Z]
 
-variable [Nonempty X][Nonempty Y] {c : X → Y} {s : Trace Y Z}
+variable [Nonempty X] [Nonempty Y] {c : X → Y} {s : Trace Y Z}
 /-- Transport the two families of attaching spheres across the intermediate manifold. -/
 lemma TwoAttachmentTrace.exists_transported_attachments (a : FramedSurgery L l c)
     (t : RealizesAttachingSpheres s p)

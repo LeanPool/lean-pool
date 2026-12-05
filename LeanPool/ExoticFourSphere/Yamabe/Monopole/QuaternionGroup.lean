@@ -30,6 +30,7 @@ theorem norm_exp_quat (q : ℍ) :
     ‖NormedSpace.exp q‖ = Real.exp q.re := by
   rw [Quaternion.norm_exp, ← Real.exp_eq_exp_ℝ, Real.norm_of_nonneg (Real.exp_pos _).le]
 
+/-- Exponentiate an imaginary quaternion to a unit quaternion. -/
 def exp (v : ImaginaryQuaternion) : Sp1 :=
   mk (NormedSpace.exp (ImaginaryQuaternion.quat v)) (by rw [norm_exp_quat]; simp)
 

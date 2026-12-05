@@ -453,6 +453,7 @@ structure Symmetry where
     u (D.action.act g (D.basepoint i)) = D.action.act h (D.basepoint j) ∧
     D.ad h (D.grade j) = s • v (D.ad g (D.grade i))
 
+/-- The symmetry of the normal tube model induced by a group element. -/
 def gauge (k : G) : D.Symmetry where
   u := D.action.act k
   v := D.ad k
@@ -530,6 +531,7 @@ structure Regular (u : E → F) : Prop where
   smooth : ContDiff ℝ ∞ u
   compact : HasCompactSupport u
 
+/-- The predicate holds near the given basepoint on its affine normal slice. -/
 def OnNormal (i : ι) (p : E → Prop) : Prop :=
   ∀ᶠ y in 𝓝 (D.basepoint i), y - D.basepoint i ∈ (D.action.tangent (D.basepoint i))ᗮ → p y
 

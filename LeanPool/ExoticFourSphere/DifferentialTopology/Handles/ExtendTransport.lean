@@ -31,6 +31,7 @@ structure TransportExtensionDomain (U V : Set X) : Prop where
 
 variable {V : Set X} {p : timeParameter → X}
 
+/-- Choose paths into the smaller set that are constant on that set. -/
 def EndpointPaths (U V : Set X) (d : X → timeParameter → X) : Prop :=
    ∀ x ∈ V, ContinuousInto (d x) V ∧ d x 0 = x ∧ d x 1 ∈ U ∧ (x ∈ U → d x = fun _ => x)
 

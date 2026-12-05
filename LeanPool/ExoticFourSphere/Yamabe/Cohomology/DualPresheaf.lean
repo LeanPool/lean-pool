@@ -23,6 +23,7 @@ namespace Yamabe.Cohomology.AlexanderSpanier.SupportCosheaf.Graded
 variable {X : Type*} [TopologicalSpace X] {E : RationalComplex}
     {s : SupportCosheaf X E} (hs : s.Graded) (D : ℤ)
 
+/-- The presheaf of algebraic duals of the associated local vector spaces. -/
 @[expose] public def dualPresheaf : Presheaf X where
   sections U := (hs.sub U).dual D
   res e := {

@@ -441,6 +441,10 @@ private lemma small_of_both {T : ℝ} (hρ : 0 < ρ)
   exact ⟨hh ((le_add_of_nonneg_right (sq_nonneg b)).trans h),
     hh ((le_add_of_nonneg_left (sq_nonneg a)).trans h)⟩
 
+/--
+A uniform estimate concentrates the weighted mass of regular slices in terms of their
+integrated energy.
+-/
 def HasPoincare (μ : Measure P) (slice : (P → ℝ) → (P → ℝ) → Prop) : Prop :=
   ∃ K : ℝ, 0 ≤ K ∧ ∀ f e, Regular f e → slice f e →
     Concentrated μ f (K * ∫ x, e x ∂μ)

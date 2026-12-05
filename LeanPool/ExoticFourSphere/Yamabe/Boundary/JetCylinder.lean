@@ -29,6 +29,7 @@ def periodize (z : TorusCylinder) : UnitAddTorus (Fin 4) :=
 
 open Manifolds Set Filter Topology
 
+/-- The time domain on the negative side, positive side, or both sides of the cylinder. -/
 def times : Side → Set ℝ
   | .neg => Iic 0
   | .pos => Ici 0

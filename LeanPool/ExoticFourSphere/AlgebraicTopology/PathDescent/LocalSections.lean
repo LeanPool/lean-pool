@@ -59,6 +59,7 @@ lemma agree_along_path (γ : Curve X) {i j a b} (hi : ∀ t, γ t ∈ O i) (hj :
      hj t⟩ d from ht).symm.trans (show _ ∈ U b from hx))))
  exact (show v ∈ U b from (IsClopen.eq_univ ⟨C, o b⟩ ⟨u, p⟩).symm ▸ mem_univ v)
 
+/-- The local transports obtained from the permutations between fibers of the given cover. -/
 def transportData : LocalTransports X ι (Equiv.Perm U) where
  chart := O
  opens := D.isOpen

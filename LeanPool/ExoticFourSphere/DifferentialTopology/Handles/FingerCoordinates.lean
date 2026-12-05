@@ -119,7 +119,7 @@ lemma EndpointChart.eventually_outside_iff_endpoint (a : EndpointChart U A g e Z
    a.localModel).mono
    fun _ i => i.trans (a.endpoint_iff _)
 
-lemma EndpointChart.of_eventuallyEq (a : EndpointChart U A g e Z) (y : h=ᶠ[𝓝 (e, 0)] g) :
+lemma EndpointChart.of_eventuallyEq (a : EndpointChart U A g e Z) (y : h =ᶠ[𝓝 (e, 0)] g) :
     EndpointChart U A h e Z :=
  ⟨a.localDiffeoAt.congrNear y, y.self_of_nhds.symm ▸ a.center_mem, (a.localModel.and y).mono
    fun _ ⟨i, c⟩ => c.symm ▸ i, a.endpoint_iff⟩
@@ -133,7 +133,8 @@ lemma negateOperator_neg : negateOperator.det < 0 := by
  norm_num [normalThreeSpace, coordinatePlane, Module.finrank_prod]
 
 lemma EndpointChart.tilt_terminal_chart
-    {M : normalThreeSpace →L[ℝ] normalThreeSpace}(a : EndpointChart U A g 1 movingPanel)
+    {M : normalThreeSpace →L[ℝ] normalThreeSpace}
+    (a : EndpointChart U A g 1 movingPanel)
  (i : M ∈ ({1, negateOperator} : Set _)) :
  EndpointChart U A (changeNormalFrame g (fun _ => M)) 1 movingPanel := by
   rcases i with rfl|i

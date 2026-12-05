@@ -33,6 +33,7 @@ def tangentCoords (T : LieCoordinates) : LieCoordinates
       else if k = 0 then T (.inl (k, h)) else T (.inl (k, h)) + T (.inl (1, h))
   | .inr _ => circle T
 
+/-- The diagonal weights of the tangent quadratic form on each spinor axis. -/
 def tangentWeight : Axis → ℝ
   | .inl (k, h) =>
       ![![1, 1/2, 1/2], ![1, 1/2, 3/2], ![1/4, 1/8, 1/8]] k h

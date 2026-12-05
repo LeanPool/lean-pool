@@ -106,7 +106,6 @@ lemma LevelTrivialization.sorted_trace (h : LevelTrivialization f univ u a I) (i
       exact Subtype.ext (by rw [show d _ = _ from congrFun t _, comp_apply, cylinderSlice, e,
         affineTime_right]
                             exact c.symm)
-
  rw [← g]
  exact (SurgeryBatch.of_diffeomorphism (show IsDiffeomorphism ⇑w from s) 1).sorted (by decide)
    levelSet_height

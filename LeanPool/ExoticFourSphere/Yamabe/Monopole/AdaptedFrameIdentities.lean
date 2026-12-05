@@ -68,6 +68,7 @@ structure Scalar (k : Calibration.Coefficients) (t K C h : ℝ) (b : Calibration
     ‖DualityComponents.partH F‖^2 ≤
       2 + dj₂ k.auxiliaryForm v w F + C * (energy w + (Spinor.distRegularOrbit v)^2)
 
+/-- The scalar estimate on the adapted frame under the stated bounds. -/
 def UniformScalar (k : Calibration.Coefficients) (L M C : ℝ) : Prop :=
   ∀ (t : ℝ) {h : ℝ} {b : Calibration.WedgeCoefficients} {v : Spinor}
     (w : Fin 4 → Spinor) (F : DualityComponents GaugeAlgebra),

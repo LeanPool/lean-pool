@@ -31,6 +31,7 @@ lemma concat_preserves_relation {p a : timeParameter → X} {q b : timeParameter
 
 end
 
+/-- Follow the four parametrized sides of the rectangle to form its boundary loop. -/
 def rectangleLoop (x y : Interval) :=
  horizontalPath x y.lowerEndpoint |>+ verticalPath y x.upperEndpoint |>+
      (horizontalPath x y.upperEndpoint ∘ unitInterval.symm) |>+ (verticalPath y x.lowerEndpoint

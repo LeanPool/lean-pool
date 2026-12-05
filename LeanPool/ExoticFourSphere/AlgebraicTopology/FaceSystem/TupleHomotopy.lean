@@ -29,6 +29,7 @@ variable (f g : (complex k X).Hom (complex k Y)) (s : ∀ n, (Fin (n + 1) → X)
 
 namespace Fill
 
+/-- The chain homotopy operator constructed recursively by coning the remaining discrepancy. -/
 def homotopyOperator : ∀ n, (complex k X).M n →ₗ[k] (complex k Y).M (n + 1)
  | 0 => 0
  | n + 1 => linearExtend fun a => cone (s n a) (f.f (generator a) -g.f (generator a)
@@ -61,6 +62,7 @@ lemma homotopy_succ (x : (complex k X).M (n + 1)) : f.f x - g.f x = (complex k Y
    rw [homotopy_generator, boundary_cone_cycle, sub_add_cancel]; apply (Cycle.iff_d_eq_zero _).2
    rw [map_sub, map_sub, f.comm, g.comm, ih, (complex k X).sq, map_zero, add_zero, sub_self]
 
+/-- The homotopy between the two tuple chain maps supplied by compatible coning data. -/
 def chainHomotopy : ChainHomotopy f g :=
     ⟨homotopyOperator f g s _, homotopy_zero f g s P, homotopy_succ f g s P⟩
 

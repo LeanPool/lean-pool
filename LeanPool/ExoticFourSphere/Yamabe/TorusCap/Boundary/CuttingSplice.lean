@@ -64,6 +64,7 @@ variable [CompactSpace X] [DimensionLEFour E] [HasBoundaryCharts X ⊤]
 variable (t : Tube X Tor3) (B : FramedBundle X Tor3 SpinGaugeGroup) [Fact (B.bundle.Regular ⊤)]
   (q : Equation X)
 
+/-- The jet trace maps of the collar equation. -/
 def collarJetTraces : JetTraces (collarProblem t B q) where
   side := t.side
   fieldsOnCollar x := configurationLocal t B (configuration x)

@@ -75,6 +75,7 @@ abbrev PathSystem {X : Type*} [TopologicalSpace X] (x : X) := ∀ y : X, PathCla
 
 variable {x : X}
 
+/-- Close each path at the basepoint using the chosen paths to its endpoints. -/
 def basedTransport (P : PathSystem x) : Transport X (LoopGroup X x) :=
   .ofEval (fun {_ _} p => basedLoop (P _) (P _) p) (fun _ => basedLoop_refl ..) (fun a b =>
     basedLoop_trans _ _ _ a b)

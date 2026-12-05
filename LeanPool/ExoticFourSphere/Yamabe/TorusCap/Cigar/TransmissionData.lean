@@ -60,6 +60,7 @@ The transmission condition is
 abbrev transmissionCondition : BoundaryTarget (transmissionSubgroup t) :=
   (ChamberDegree.weakBoundaryTarget t).diagProd (capBoundaryTarget t)
 
+/-- The weak boundary and incoming data computed from a pair of torus traces. -/
 def transmissionRow (h : ℝ) (q : TangentialTrace × TangentialTrace) :
     ChamberDegree.WeakBoundaryTarget t × IncomingTrace t :=
   let e := q.1 - referenceTrace t
@@ -73,6 +74,7 @@ def transmissionRow (h : ℝ) (q : TangentialTrace × TangentialTrace) :
 
 variable (e c : InteriorProblem traceAction)
 
+/-- The constrained transmission action preserves orientation. -/
 abbrev transmissionPositive (h : ℝ) : (e.prod c).Group (transmissionSubgroup t) → Prop :=
   Degree.PreservesOrientation ((e.prod c).constrainedAction (transmissionSubgroup t)) ((e.prod
     c).constrainedRepresentation (transmissionCondition t))

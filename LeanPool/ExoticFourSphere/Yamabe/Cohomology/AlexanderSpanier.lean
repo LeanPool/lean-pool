@@ -61,6 +61,7 @@ public section
   obtain ⟨b,rfl⟩ := of_surjective a
   exact of b
 
+/-- Pull Alexander–Spanier cochains back by precomposing all tuple entries. -/
 def pull (f : C(X, Y)) : cochainComplex Y →ₐ[ℚ] cochainComplex X :=
   desc (of.comp (TupleCochain.pull f)) fun _ _ h =>
     of_eq.mpr fun x => ((of_eq.mp h) _).pull (f.continuous.tendsto x)

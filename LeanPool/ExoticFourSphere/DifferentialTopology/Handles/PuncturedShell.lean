@@ -74,6 +74,7 @@ lemma radialFrom_smoothAt {p z} (n : z ≠ p) : SmoothAt (radialFrom p) z := by
 
 variable {K : Set euclideanThree} {i : puncturedSet K p → K}
 
+/-- The positive-radius meridian about the deleted point in the given subset. -/
 def meridianSphere {K : Set euclideanThree} {r : ℝ} (w : 0 < r) (k : closedBall p r ⊆ K)
    (z : twoSphere) : puncturedSet K p :=
    ⟨p + sphereOfRadius r z,

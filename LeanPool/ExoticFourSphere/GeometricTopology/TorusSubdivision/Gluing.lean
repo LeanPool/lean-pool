@@ -57,6 +57,7 @@ structure SimultaneousRefinement (p : SubdivisionStage f) (δ : p.Index → ℝ)
 
 namespace SimultaneousRefinement
 variable {δ : p.Index → ℝ} (k : SimultaneousRefinement p δ) (i j : BandIndex p)
+/-- The perforated band with its selected plug templates and placement data. -/
 def pluggedBand : PluggedBand f i.cell (⋃₀ p.collapseSets) i.interval i.subset_heightUnion := {
   perforatedBand := (k.refinement i.1).band i.2
   template j := ((k.refinement i.1).band i.2).plugs j |>.some

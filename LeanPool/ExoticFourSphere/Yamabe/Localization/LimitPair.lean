@@ -109,6 +109,7 @@ open scoped Yamabe.NormedInstances
 local notation "overlap" => (1 : Bundle DiskBundle SpinGaugeGroup)
 local notation "CField" => ConfigurationSpace overlap (gaugeOrder + 1)
 
+/-- The cap field is close on the overlap after a gauge fixed on the central slice. -/
 def Approaches (p : Slope) (φ : TorusAngles) (ε : ℝ) (w : CField) : Prop :=
   ∃ g : SobolevGaugeGroup overlap (gaugeOrder + 2),
     (∀ y, g ((DiskBundle.tube p).centralSlice y) = 1) ∧
@@ -262,6 +263,7 @@ structure Valid (δ : ℝ) (T : SeamData X) : Prop where
     (DiskBundle.framedSpinBundle p φ) (configuration T.y)
   sampled : Sampled δ T.u
 
+/-- The exterior and cap fields satisfy the smaller tube bounds on the seam. -/
 def ImprovedTubeBound (ε : ℝ) (T : SeamData X) : Prop :=
   tubeSize t B T.angles T.x < ε ∧
   tubeSize (DiskBundle.tube p) (DiskBundle.framedSpinBundle p φ) φ (configuration T.y) < ε ∧

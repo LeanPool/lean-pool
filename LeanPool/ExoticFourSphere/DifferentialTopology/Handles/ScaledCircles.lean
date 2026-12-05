@@ -72,6 +72,9 @@ lemma diffeoOn (K) : DiffeoOn p.parametrize K :=
     from ContinuousLinearMap.ext (smoothAt_parametrize.differentialRule p x),
       detSign_scale p.radius_pos]
 
+/--
+Compose the affine parametrizations by translating their centers and multiplying their radii.
+-/
 def compose : ScaledDisk :=
    ⟨p.parametrize q.center, p.radius*q.radius, mul_pos p.radius_pos q.radius_pos⟩
 @[simp] lemma compose_parametrize : (p.compose q).parametrize = p.parametrize ∘ q.parametrize := by

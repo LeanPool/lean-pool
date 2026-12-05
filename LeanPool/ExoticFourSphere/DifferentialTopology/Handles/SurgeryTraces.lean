@@ -26,6 +26,7 @@ variable {L R X Y Z K A : Type}
  [TopologicalSpace K] [CompactSpace K] [T2Space K]
  [TopologicalSpace A] [CompactSpace A] [T2Space A]
 
+/-- Represent the trace by gluing the two ends to a compact surgery region. -/
 def IsSurgeryTrace (l : L → X) (r : R → Y) (f : L → Z) (g : R → Z)
     (pairs : X → Y → Prop) (s : Trace X Y) : Prop :=
   ∃ (W : CompactHausdorff) (p : X → W) (q : Y → W) (i : Z → W)

@@ -43,7 +43,6 @@ def assemble : HandleSites where
       intro u i v j n
       obtain ⟨p, w, q, m, rfl⟩ := mem_iUnion₂.mp i
       obtain ⟨r, t, s, d, rfl⟩ := mem_iUnion₂.mp j
-
       change Disjoint _ _
       by_cases k : p = r
       · subst r
@@ -91,8 +90,11 @@ lemma mem_assembled_puncturedPlane_iff (i : p ∈ T.sites) {x : ℂ} (h : x ∈ 
        (closedBall_subset_closedBall one_le_two) z)
  obtain rfl := T.doubleDisk_eq i m (p.closedDisk_doubleDisk (mem_image_of_mem _ h))
         (t.closedDisk_doubleDisk (t.openDisk_subset_closedDisk y))
- rw [show (p.compose q).inverse.parametrize (p.parametrize x) = q.inverse.parametrize x by apply
-   (p.compose q).injective_parametrize; simp] at z
+ have inverseParametrize :
+     (p.compose q).inverse.parametrize (p.parametrize x) = q.inverse.parametrize x := by
+   apply (p.compose q).injective_parametrize
+   simp
+ rw [inverseParametrize] at z
  exact w _ d z
 
 lemma compatible_assembledSites (i : p ∈ T.sites) : (a p).CompatibleSites (T.assemble a) p where
@@ -123,7 +125,6 @@ lemma assembled_surface_eq_union :
      obtain ⟨p, j, y, n, rfl⟩ := mem_iUnion₂.mp (notMem_compl_iff.mp h)
      have u := mem_closedUnitDisk_iff.mpr (mem_ball_zero_iff.mp n).le
      have b : y ∈ (a p).puncturedDisk := ⟨u, (T.mem_assembled_puncturedPlane_iff a j u).mp w.2⟩
-
      exact Or.inr (mem_iUnion₂.mpr ⟨p, j, _, (a p).plane_mem_surface b,
        ((T.compatible_assembledSites a j).inclusion_agrees_near_base b).eq_of_nhds⟩)
    obtain ⟨p, j, q, d, rfl⟩ := (T.mem_assembled_sites a).mp k
@@ -159,7 +160,6 @@ lemma overlap_has_boundary_coordinates (i : p ∈ T.sites)
    ∃ u ∈ unitCircleSet, x = p.parametrize u ∧ (a p).planeInclusion u = y := by
  obtain ⟨z, h, rfl, u⟩ := T.overlap_has_disk_coordinates a i (T.puncturedPlane_subset_assembled
    a k.2) w e
-
  have r := mem_closedUnitDisk_iff.mp h.1
  exact ⟨_, mem_unitCircleSet.mpr (r.antisymm ((T.mem_puncturedPlane_iff_of_disk i (r.trans
    one_le_two)).mp k.2)), rfl, u⟩
@@ -188,7 +188,6 @@ lemma insertedImage_permute : T.sites.PairwiseDisjoint (T.insertedImage a) := by
  · exact T.inserted_sites_eq a i j m w e.symm
  rcases (a q).mem_surface_iff.mp w with ⟨z, m, rfl⟩|⟨s, h, u, g, rfl⟩
  · exact (T.inserted_sites_eq a j i m v e).symm
-
  dsimp only [insertSurface] at e
  rw[(T.compatible_assembledSites a i).inclusion_torusInclusion k (puncturedTorus_subset_chart
    o), (T.compatible_assembledSites a j).inclusion_torusInclusion h (puncturedTorus_subset_chart

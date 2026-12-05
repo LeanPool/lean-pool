@@ -80,7 +80,7 @@ lemma DisjointFingerCharts.outside_fingerArcs (z : DisjointFingerCharts U V R B 
 variable {x : I → ℝ}
 lemma ModifiedExterior.agrees_outside_support (a : ModifiedExterior o p U Z)
     (m : DisjointFingerCharts U V R B P o)
-    (t :∀ i, SupportedHeight (o i) (p i) D (x i)) :
+    (t : ∀ i, SupportedHeight (o i) (p i) D (x i)) :
     AgreeOutside U Z D := by
  refine agreeOutside_of ?_
  intro y i
@@ -115,7 +115,7 @@ lemma DisjointFingerCharts.parametrizedDimension (m : DisjointFingerCharts U V R
 
 lemma DisjointFingerCharts.stableChordRelations (m : DisjointFingerCharts U V R B P o) (w
   : IsOpen U)
-    (r :∀ i, InPositiveRadius (o i) (x i)) (n :∀ i, x i ≠ 0) :
+    (r : ∀ i, InPositiveRadius (o i) (x i)) (n : ∀ i, x i ≠ 0) :
     ∃ D : I → Set X, ∃ y : I → MarkedChord X, ∀ i, D i ∈ 𝓝ˢ (fingerArcs o) ∧
        StableChordRelation U (fingerArcs o) (D i) (originalChord (o i) (x i)) (y i) := by
  choose D t y s using fun i => exists_stable_chord_relation
@@ -126,9 +126,9 @@ lemma DisjointFingerCharts.stableChordRelations (m : DisjointFingerCharts U V R 
 lemma DisjointFingerCharts.chordImplication_on_complement (m : DisjointFingerCharts U V R B P o)
     (v : FingerDomain U V R B P T)
     (l : ImpliesCommutation U o T)
-    (r :∀ i, InPositiveRadius (o i) (x i))
+    (r : ∀ i, InPositiveRadius (o i) (x i))
     (E : I → Set X) (y : I → MarkedChord X)
-    (b :∀ i, StableChordRelation U (fingerArcs o) (E i) (originalChord (o i) (x i)) (y i)) :
+    (b : ∀ i, StableChordRelation U (fingerArcs o) (E i) (originalChord (o i) (x i)) (y i)) :
     ChordImplication (U\fingerArcs o) y T univ := by
  intro G _ H h k q i
  obtain ⟨J, n, j⟩ := extend_transport_across_thin_set v.dimension m.parametrizedDimension (by
@@ -162,7 +162,7 @@ lemma DisjointFingerCharts.eventually_preserves_transport_relations
     (m : DisjointFingerCharts U V R B P o)
     (v : FingerDomain U V R B P T)
     (l : ImpliesCommutation U o T)
-    (r :∀ i, InPositiveRadius (o i) (x i)) (n :∀ i, x i ≠ 0) :
+    (r : ∀ i, InPositiveRadius (o i) (x i)) (n : ∀ i, x i ≠ 0) :
     ∀ᶠd:SetNeighborhood (fingerArcs o) in atBot,∀Z∈attainableExteriors o x U
       d,AllTransportsTrivialOn Z T:=by
   obtain ⟨D, y, b⟩ := m.stableChordRelations v.openInner r n
@@ -174,7 +174,6 @@ lemma DisjointFingerCharts.eventually_preserves_transport_relations
     filter_upwards[eventually_le_atBot (⟨_, a⟩ : SetNeighborhood (fingerArcs o))] with d e Z i w z
     obtain ⟨p, t, s⟩ := i
     exact ((s.agrees_outside_support m t).mem_iff (fun i => e i z)).1 (j z).1
-
   intro i
   filter_upwards[eventually_le_atBot (⟨_, (b i).1⟩ : SetNeighborhood (fingerArcs o))] with d e Z j
   obtain ⟨p, t, s⟩ := j

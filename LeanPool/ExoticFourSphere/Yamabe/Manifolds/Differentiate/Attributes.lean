@@ -48,6 +48,7 @@ inductive Kind where
   | eval (fn arg : Name)
   deriving Inhabited
 
+/-- Attribute entries for a differentiation rule, operation, or wrapper. -/
 inductive Spec where
   | rule (priority : Nat) (kind : Kind)
   | op (fn : Name) (arity : Nat)

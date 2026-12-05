@@ -53,6 +53,7 @@ def thick (ρ : ℝ) : Set Pants :=
 namespace CollarPush
 
 open Classical in
+/-- Push a point to the selected depth when it lies in a shallower cuff collar. -/
 def push (ρ : ℝ) (x : Pants) : Pants :=
   if h : ∃ i, depth i x < ρ then
     cuff h.choose (ρ, (inverseCollar h.choose x).2)
@@ -720,6 +721,7 @@ namespace BlockSections
 
 variable (L : BlockSections R A) (htree : L.seam ⟨false, 1⟩ = 1)
 
+/-- The seam weights obtained from the section with the indicated tree normalization. -/
 def weights (htree : L.seam ⟨false, 1⟩ = 1) : Weights G where
   first i := period (L.sections i.block).r i.cuff
   second j := period (L.sections j.block).s j.cuff

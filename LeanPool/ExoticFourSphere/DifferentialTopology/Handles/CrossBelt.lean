@@ -40,6 +40,7 @@ lemma AdmissibleAttachingMaps.normalSlice (a : AdmissibleAttachingMaps f)
 
 variable {e : UniformAttachingMaps Unit 4 1 X}
 
+/-- The attaching sphere and the belt sphere meet transversely in exactly one pair of points. -/
 def CrossesBeltOnce (e : UniformAttachingMaps Unit 4 1 X) (r : unitEuclideanSphere 2 → X) :=
   ∃ x y, TransverseAt (coreSphere e ()) r x y ∧
     ∀ p q, coreSphere e () p = r q → p = x ∧ q = y

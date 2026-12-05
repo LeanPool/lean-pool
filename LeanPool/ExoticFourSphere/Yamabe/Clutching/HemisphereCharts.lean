@@ -29,6 +29,7 @@ theorem liftSmooth (n : Fin 3 → ℤ) : Smooth ⊤ (clutchLift n) :=
 venue X E4
 variable {P : Bundle X SO4} (r : RoundGeometry P)
 
+/-- The radial chart associated to the hemisphere model. -/
 def radialChart : RadialChart X where
   e := r.positiveChart.f
   inv := r.positiveChart.inv

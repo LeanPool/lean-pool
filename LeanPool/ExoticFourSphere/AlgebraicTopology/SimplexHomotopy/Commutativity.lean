@@ -164,6 +164,7 @@ lemma commutes (x y : Y) : x ◇₁ y = y ◇₁ x := by
  have e := (Q (i := 4) (x := x) rfl (y := y + x) rfl (z := y) rfl (w := 0) rfl).1 t; rw [neg_zero,
    add_zero] at e; exact e.symm
 end
+/-- The commutative group structure from the shell operation in degree at least four. -/
 abbrev addCommGroup (v : 4 ≤ k) : AddCommGroup Y where
  __ := addGroup p 0 (by omega)
  add_comm x y := commutes p _ v x y

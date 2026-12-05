@@ -32,23 +32,24 @@ variable {c : normalThreeSpace → ℝ} {x : ℝ}
 lemma crossingCoordinates_localDiffeoAt (t : ℝ)
  (k : SmoothAt c (longitudinalAxis x)) (a : LocalDiffeoAt (c ∘ longitudinalAxis) x) :
    LocalDiffeoAt (crossingCoordinates c) (t, longitudinalAxis x) := by
-
  have : SmoothAt c (t, longitudinalAxis x).2 := k
- apply ImmersionAt.localDiffeoAt_of_dim_eq _ (by simp only[crossingCoordinates,
-   localDim_eq_finrank]; simp)
- refine ⟨by unfold crossingCoordinates; fun_prop,?_⟩
+ have equalDimension :
+     localDim (t, longitudinalAxis x) =
+       localDim (crossingCoordinates c (t, longitudinalAxis x)) := by
+   simp [crossingCoordinates, localDim_eq_finrank]
+ apply ImmersionAt.localDiffeoAt_of_dim_eq _ equalDimension
+ refine ⟨?_, ?_⟩
+ · unfold crossingCoordinates
+   fun_prop
  rintro ⟨d, ⟨u, b⟩, e⟩ _ h
  unfold crossingCoordinates at h
  simp only[differentialProc] at h
  simp only [longitudinalAxis, tangentProjection_eq_id] at h
-
  change ((d, b), (d - differential c (longitudinalAxis x) ((u, b), e), e)) = ((0, 0), (0, 0)) at h
-
  simp only [Prod.mk.injEq] at h
  obtain ⟨⟨rfl, rfl⟩, h, rfl⟩ := h
  have p : u = 0 := a.injectiveDifferential _ (by simp[mem_tangentSpace_vector]) (by
     rw[differential_apply_comp (smoothAt_longitudinalAxis x) k]
-
     have w : differential longitudinalAxis x u = ((u, 0), 0) := by
       change differential (fun x : ℝ => ((x, (0 : ℝ)), (0 : ℝ))) x u = _
       simp[differentialProc, tangentProjection_eq_id]
@@ -89,10 +90,10 @@ lemma ExteriorModel.transverse (n : ExteriorModel o c U)
         simpa only[mem_union, not_or, not_not] using not_congr e
 
 lemma productPatch_of_sheet_chart {g : fingerCoordinates → X}
-    {d : fingerCoordinates → coordinatePlane×coordinatePlane}
+    {d : fingerCoordinates → coordinatePlane × coordinatePlane}
  (i : LocalDiffeoAt g p) (j : LocalDiffeoAt d p)
  (l : (d p).2 = 0)
- (e:∀ᶠq in 𝓝 p,g q∉U ↔ (d q).2 = 0):
+ (e : ∀ᶠ q in 𝓝 p, g q ∉ U ↔ (d q).2 = 0) :
  HasProductPatch U (g p) := by
  obtain ⟨r, a⟩ := j.inverseGerms
  have y : d p = ((d p).1, 0) := Prod.ext rfl l

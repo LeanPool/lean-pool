@@ -60,6 +60,7 @@ structure Orientation (d : ℤ) : Prop where
   basis : ∀ (x : X) (U : Opens X), x ∈ U →
     ∃ V : Opens X, x ∈ V ∧ V ≤ U ∧ s.Fundamental Tok V
 
+/-- A functional normalized on the chosen local generators and vanishing on local coboundaries. -/
 structure TraceOn (U : Opens X) (τ : E →ₗ[ℚ] ℚ) : Prop where
   normalized {x : X} {a : E} : x ∈ U → Tok x a → τ a = 1
   d {b : E} : b ∈ s.subspace U → τ (E.d b) = 0

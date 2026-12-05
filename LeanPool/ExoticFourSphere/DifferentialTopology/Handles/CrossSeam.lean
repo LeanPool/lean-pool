@@ -24,8 +24,8 @@ lemma diskInTorus_mem_of_circle {x} (i : x ∈ unitCircleSet) : diskInTorus x �
    (show ‖x‖ ≤ 2 from (mem_unitCircleSet.mp i).le.trans one_le_two)).mpr (mem_unitCircleSet.mp i).ge
 lemma openSeamAnnulus_diskInTorus {x} (i : x ∈ openSeamAnnulus) :
     diskInTorus x ∈ torusChartSource := (open_diskInTorus i.2.le).mpr i.1
-lemma mem_circle_of_transition_norms {x} (i : x ∈ closedSeamAnnulus) (h : 1 ≤‖x‖)
-    (j : 1 ≤‖sphereInversion x‖) : x ∈ unitCircleSet := by
+lemma mem_circle_of_transition_norms {x} (i : x ∈ closedSeamAnnulus) (h : 1 ≤ ‖x‖)
+    (j : 1 ≤ ‖sphereInversion x‖) : x ∈ unitCircleSet := by
  rw [norm_inversion, one_le_inv₀ (norm_pos_iff.mpr (closedSeamAnnulus_ne i))] at j
  exact mem_unitCircleSet.mpr (le_antisymm j h)
 
@@ -38,7 +38,7 @@ lemma diffeoOn_planeInclusion : DiffeoOn C.planeInclusion C.planeChartSource :=
     (splitSphere.diffeoOn_stereographic.mono (subset_univ _)).join C.diffeoOn_sphereInclusion
       (fun _ i => C.sphereChartSource_stereographic.mpr i)
 
-variable {p q : ScaledDisk} {x z : ℂ} {t t': twoTorus}
+variable {p q : ScaledDisk} {x z : ℂ} {t t' : twoTorus}
 
 lemma seam_mem_planeChartSource (i : p ∈ C.sites) (w : x ∈ openSeamAnnulus) :
     p.parametrize x ∈ C.planeChartSource :=
@@ -149,8 +149,9 @@ lemma isCompact_boundary : IsCompact C.boundary :=
     isCompact_unitCircleSet.image_of_continuousOn (C.diffeoOn_planeInclusion.cont.mono
       (C.unitCircle_subset_puncturedDisk.trans C.puncturedDisk_subset_chart))
 lemma boundary_subset_surface :
-    C.boundary ⊆ C.surface := by rintro _ ⟨x, i, rfl⟩; exact C.plane_mem_surface
-      (C.unitCircle_subset_puncturedDisk i)
+    C.boundary ⊆ C.surface := by
+  rintro _ ⟨x, i, rfl⟩
+  exact C.plane_mem_surface (C.unitCircle_subset_puncturedDisk i)
 
 lemma planeInclusion_boundary (a : z ∈ C.planeChartSource) :
      C.planeInclusion z ∈ C.boundary ↔ z ∈ unitCircleSet :=
@@ -171,8 +172,8 @@ def interior : Set C.ambientSurface := C.surface \ C.boundary
 
 lemma planeInclusion_mem_interior_iff (a : z ∈ C.planeChartSource) :
      C.planeInclusion z ∈ C.interior ↔ ‖z‖<1 := by
- simp [interior, C.planeInclusion_mem_surface_iff a, C.planeInclusion_boundary a]
- exact lt_iff_le_and_ne.symm
+ simpa [interior, C.planeInclusion_mem_surface_iff a, C.planeInclusion_boundary a] using
+   (lt_iff_le_and_ne (a := ‖z‖) (b := (1 : ℝ))).symm
 
 lemma torusInclusion_mem_interior (a : p ∈ C.sites) (h : t ∈ torusChartSource) :
     C.torusInclusion p t ∈ C.interior := ⟨C.torusInclusion_mem_surface a h,

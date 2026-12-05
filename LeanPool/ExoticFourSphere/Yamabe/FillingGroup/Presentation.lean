@@ -130,6 +130,7 @@ theorem map_word {K : Type*} [Group K] (ψ : G →* K) (φ : Generator → G) (r
     ψ (word φ r) = word (ψ ∘ φ) r := by
   cases r <;> simp only [word, map_mul, map_inv, map_pow, Function.comp_apply]
 
+/-- The canonical presentation of the quotient of the free group by the relators. -/
 def canonical : Presentation Presented where
   gen := PresentedGroup.of
   kills r := by

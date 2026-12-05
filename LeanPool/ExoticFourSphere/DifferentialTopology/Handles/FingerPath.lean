@@ -37,7 +37,6 @@ lemma FingerRequest.exists_path_for_request (d : FingerRequest U R B) (a : x ∈
  ∃ f, ContinuousInto f U ∧ f 0 = x ∧ f 1 = y ∧ RealizesRequests d f := by
  obtain ⟨p, l, c, e⟩ := exists_path_in_set (d.leftPatch.productPatch.joinedIn_inter a
    ⟨d.liesIn.mapsInto _, d.start_mem⟩)
-
  obtain ⟨q, r, g, s⟩ := exists_path_in_set (d.rightPatch.productPatch.joinedIn_inter
    ⟨d.liesIn.mapsInto _, d.end_mem⟩ b)
  let u := (l.mono inter_subset_left).link d.liesIn e
@@ -83,7 +82,7 @@ structure EndSegment (U A : Set X) (g : ℝ → X) (e : ℝ) (K : Set ℝ) : Pro
 variable {y : fingerCoordinates → X} {e : ℝ} {Z : Set fingerCoordinates}
 
 lemma EndpointChart.exists_short_endSegment {N : ℝ → Prop}
-  (x:EndpointChart U A y e Z)(o:IsOpen A)(n:∀ᶠt in 𝓝 e,N t):
+  (x : EndpointChart U A y e Z) (o : IsOpen A) (n : ∀ᶠ t in 𝓝 e, N t) :
   ∃ l m : ℝ, l < e ∧ e < m ∧ N l ∧ N m ∧ EndSegment U A (arcParam y) e (Icc l m) := by
  obtain ⟨l, m, t, u, h⟩ := interval_nhds
     ((((x.thickening.immersionAt.smoothAt.eventually).and
@@ -117,7 +116,6 @@ lemma exists_path_with_endpoint_germs (u : l < 0) (m : a ∈ interiorTimes) (n :
  have T : p b.val = h b.val := by simpa[restrictToInterval, e] using congr_fun F 1
  obtain ⟨q, D, L, M, G⟩ := glue_over_intervals y.1 (show a.val < b.val from s) z.2
      i.continuousOn j.continuousOn P.continuousOn S T
-
  have C : ContinuousOn q timeInterval := D.mono (Icc_subset_Icc u.le k.le)
  have X : EndpointSegment d.leftRegion (restrictToInterval q) 0 a :=
     ⟨m, fun x h => by
@@ -137,7 +135,6 @@ lemma exists_path_with_endpoint_germs (u : l < 0) (m : a ∈ interiorTimes) (n :
  have E1 : q 1 ∉ U := by
     rw[M ⟨w.le, k.le⟩]
     exact (j.isolatedEndpoint _ ⟨w.le, k.le⟩).2 rfl
-
  have W : ExteriorChord U (restrictToInterval q) := by
     refine ⟨C.domRestrict, E0, E1,?_⟩
     intro x r'
@@ -156,7 +153,6 @@ lemma exists_path_with_endpoint_germs (u : l < 0) (m : a ∈ interiorTimes) (n :
    exact Eq.trans (funext fun t => G
         (show (intervalSegment a b t).val ∈ Icc a.val b.val from
            ((uIcc_of_le s.le) ▸ (intervalSegment_in a b t) : intervalSegment a b t ∈ Icc a b))) F
-
  refine ⟨q, ⟨C, ⟨W, ⟨_, X.start, d.leftPatch.productPatch⟩, ⟨_, Y.start,
    d.rightPatch.productPatch⟩⟩,?_⟩,
     mem_of_superset (Icc_mem_nhds u v) (fun {_} i => L i),

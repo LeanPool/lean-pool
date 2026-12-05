@@ -98,6 +98,7 @@ structure NullDecomposition {X : Type*} [MetricSpace X] (A : ι → Set X) : Pro
 namespace NullDecomposition
 variable {A : ι → Set X} (p : NullDecomposition A)
 
+/-- Identify points precisely when they belong to the same collapsing set or coincide. -/
 def collapseRelation : Setoid X where
   r x y := x = y ∨ ∃ i, x ∈ A i ∧ y ∈ A i
   iseqv := {

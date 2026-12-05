@@ -29,11 +29,13 @@ namespace Yamabe.Surgery.ProductGeometry.CollarSystem
 
 open Manifolds Filter Topology
 
+/-- The longitudinal coframe of the sheared exceptional collar. -/
 def shearFrameE (d s : ℝ) (z : Pair) : Alternating (TangentFiber Pair) ℂ 1 :=
   let m := d * deriv ToricCorner.wave (z.1.1 / s)
   let l := Real.sqrt (ToricCorner.ExceptionalProfile.U s z.1.1)
   complexPair (l • ToricCorner.dp₀) (l⁻¹ • (ToricCorner.dt₀ - m • ToricCorner.dt₁))
 
+/-- The transverse coframe of the sheared exceptional collar. -/
 def shearFrameF (d s : ℝ) (z : Pair) : Alternating (TangentFiber Pair) ℂ 1 :=
   let m := d * deriv ToricCorner.wave (z.1.1 / s)
   let q := z.2.1 + d * ToricCorner.shearShift s z.1.1

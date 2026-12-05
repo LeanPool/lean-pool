@@ -26,6 +26,7 @@ venue X E4
 
 namespace TaperedCorner
 
+/-- The torus annulus at the selected radius in the tapered corner. -/
 def annulus (s : TaperedCorner X) (r : ℝ) : Holonomy.TorusAnnulus X where
   innerRadius := r
   outerRadius := reach s.R

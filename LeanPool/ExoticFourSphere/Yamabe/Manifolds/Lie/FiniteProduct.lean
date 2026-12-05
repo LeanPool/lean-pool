@@ -29,6 +29,7 @@ instance instSmoothGroupPi [∀ i, SmoothGroup (G i)] : SmoothGroup (∀ i, G i)
 
 namespace SmoothGroupHom
 
+/-- Evaluate a product of Lie group elements at one index as a smooth homomorphism. -/
 def eval (i) : (∀ i, G i) →G G i :=
   ⟨Pi.evalMonoidHom G i, smooth_apply i⟩
 
@@ -36,6 +37,7 @@ def eval (i) : (∀ i, G i) →G G i :=
 
 variable {G}
 
+/-- Assemble a family of smooth homomorphisms into a homomorphism to the product. -/
 def pi (f : ∀ i, H →G G i) : H →G (∀ i, G i) where
   toFun x i := f i x
   map_one' := funext fun _ => map_one _

@@ -59,6 +59,7 @@ lemma RadialBody.disk (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E
     rw [Subtype.range_coe_subtype]; exact mem_closedBall_zero_iff
   · simp +contextual [norm_smul ]
 
+/-- Scale a point of the unit disk by one half. -/
 def halveRadius (x : unitDisk E) : unitDisk E := ⟨(2 : ℝ)⁻¹ • x.val, mem_closedBall_zero_iff.mpr (by
   rw [norm_smul, Real.norm_of_nonneg (by positivity)]; linarith [x.le])⟩
 

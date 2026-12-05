@@ -131,6 +131,7 @@ def meridianLength : Slope → ℝ
   | .old => 1
   | .new => Real.sqrt 3
 
+/-- The length of the first longitudinal direction for the chosen slope. -/
 def firstLongitudeLength : Slope → ℝ
   | .old => Real.sqrt 3
   | .new => 1

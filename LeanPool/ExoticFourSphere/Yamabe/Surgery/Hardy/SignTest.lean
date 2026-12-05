@@ -206,6 +206,7 @@ theorem fiber_regular (b i : Bool) (y x : Pants) :
     rw [diff_right (hm (y,x)), BlockPoint.diff_mk]
     rfl
 
+/-- The weighted derivative bound on the interior of the pants core. -/
 def slice (C : ℝ) (f e : Pants → ℝ) : Prop :=
   ∀ x ∈ interior Pants.core, SmoothAt 1 f x ∧ ∀ v,
     (x.boundary * diff f x v) ^ 2 ≤ C * e x * Pants.metric x v v

@@ -69,6 +69,10 @@ lemma DefiningSubmersion.exists_patchInverse (a : DefiningSubmersion U μ x) (d 
        fun _ i => (h (y i)).2,
        (by rintro _ ⟨_, i, rfl⟩; exact (h (y i)).2.flip)⟩
 
+/--
+The value of path transport around all sufficiently small meridians in the given transverse
+coordinates.
+-/
 def LocalMeridianValue (μ : X → coordinatePlane) (H : (timeParameter → X) → G) (x : X) (g : G) :=
  ∀{f:coordinatePlane→X}{z},f z = x→ SmoothAt f z→LocalDiffeoAt (μ∘f) z→
    ∀ᶠr in 𝓝[>]0,H (f∘localSquareLoop z r)=g ^ (detSign (differential (μ∘f) z):ℤ)

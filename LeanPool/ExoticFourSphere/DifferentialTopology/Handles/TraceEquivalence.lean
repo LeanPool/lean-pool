@@ -30,6 +30,7 @@ variable {L R X Y Z K A V V' : Type}
  [TopologicalSpace V] [CompactSpace V] [T2Space V]
  [TopologicalSpace V'] [CompactSpace V'] [T2Space V']
 
+/-- A trace presented by an intermediate space with the given thickening of the shared region. -/
 def ThickenedTrace (l : L → X) (r : R → Y) (i : A → X) (j : A → Y)
     (ka : K → A)
     (m : L → V) (n : R → V) (h : K × timeParameter → V)

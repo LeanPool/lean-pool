@@ -94,6 +94,7 @@ def capSize (y : CapConfigurations) : ℝ := tubeSize P.tubeC P.cap P.φ (config
 
 def exteriorTrace (x : P.ExteriorSpace) : TangentialTrace :=
     TangentialTrace.coeTrace.symm (configurationTrace P.tubeE P.e (gaugeOrder + 1) x)
+/-- The boundary trace of a cap configuration as a tangential trace. -/
 def capTrace (y : CapConfigurations) : TangentialTrace :=
     TangentialTrace.coeTrace.symm (configurationTrace P.tubeC P.cap (gaugeOrder + 1) y)
 

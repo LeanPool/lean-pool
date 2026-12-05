@@ -90,6 +90,7 @@ def connectingOnCycles : C.Z (n + 1) →ₗ[k] A.H n where
     · rw [map_smul, b, map_smul]
     exact (class_smul a e).trans (congrArg (a •·) (S.connectingClass_eq ey b hz e).symm)
 
+/-- The connecting map on homology of a short exact sequence of augmented complexes. -/
 def δ (n : ℕ) : C.H (n + 1) →ₗ[k] A.H n :=
   (C.boundary _).liftQ S.connectingOnCycles (by
     rintro ⟨z, hz⟩ (e : C.IsBoundary z); change S.connectingClass z hz = 0

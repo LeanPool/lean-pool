@@ -82,6 +82,7 @@ structure ConjugationClosedSubmonoid (D : Set G) : Prop where
  one_mem : 1 ∈ D
  mul_mem : ∀ {g h}, g ∈ D → h ∈ D → g*h ∈ D
 
+/-- Small transverse meridians have transported holonomy in the specified subset of the group. -/
 def AllowedMeridians (R U : Set X) (D : Set G) (H : (timeParameter → X) → G) (b : X) : Prop :=
  ∀ {f : coordinatePlane → X} {z}, f z ∈ R → TransversePuncture U f z →
       ∀ᶠr in 𝓝[>]0, ∀g∈transportValues U H b (f (localSquareLoop z r 0)),(g ◁ₘ H

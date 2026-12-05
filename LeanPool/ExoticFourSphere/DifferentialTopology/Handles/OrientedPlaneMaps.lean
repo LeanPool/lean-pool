@@ -18,8 +18,8 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
-lemma determinant_real_plane (A : ℂ →L[ℝ] ℂ):
-    A.det=(A 1).re*(A Complex.I).im-(A Complex.I).re*(A 1).im:=by
+lemma determinant_real_plane (A : ℂ →L[ℝ] ℂ) :
+    A.det = (A 1).re * (A Complex.I).im - (A Complex.I).re * (A 1).im := by
  change LinearMap.det A.toLinearMap = _
  rw[←LinearMap.det_toMatrix Complex.basisOneI, Matrix.det_fin_two]
  simp [LinearMap.toMatrix_apply]

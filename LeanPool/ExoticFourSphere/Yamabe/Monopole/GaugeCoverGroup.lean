@@ -154,6 +154,7 @@ example : Lie UniversalGaugeCover = GaugeAlgebra := by with_reducible rfl
 @[simp] theorem last_log (g : UniversalGaugeCover) :
     GaugeAlgebra.last (Lie.log UniversalGaugeCover g) = 2 * π * last g := by rfl
 
+/-- The smooth projection to the additive real covering factor. -/
 def lastG : UniversalGaugeCover →G Multiplicative ℝ where
   toFun g := .ofAdd (last g)
   map_one' := rfl
@@ -171,6 +172,7 @@ theorem dLie_lastG : lastG.dLie = (2 * π)⁻¹ • GaugeAlgebra.last :=
     rw [lastG_apply, last_exp, Lie.exp_multiplicative, div_eq_inv_mul]
     rfl
 
+/-- The smooth lift from the universal gauge cover to the covering gauge group. -/
 def toLift : UniversalGaugeCover →G CoveringGaugeGroup := ⟨toLift0, by
   have lin : Smooth ⊤ (fun x => 2 * π * x) := .of_contDiff (by fun_prop)
   exact CoveringGaugeGroup.smooth_iff.mpr ⟨fun i => smooth_pr i,

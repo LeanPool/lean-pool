@@ -78,6 +78,7 @@ public theorem eventually_log_unitary [StarRing A] [ContinuousStar A] :
   congr 1
   exact left_inv_eq_right_inv h.1 (by simpa only [hx] using mul_inv_exp (log x))
 
+/-- The exponential as a unit, with the exponential of the negative element for its inverse. -/
 @[expose] public def expUnit (x : A) : Aˣ :=
   ⟨exp x, exp (-x), mul_inv_exp x, by simpa using mul_inv_exp (-x)⟩
 

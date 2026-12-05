@@ -42,6 +42,7 @@ theorem characterRepresentation_lin (χ : G →G Circle) (g : G) (z : ℂ) :
 
 variable {ι : Type} [Fintype ι]
 
+/-- The pointwise product of complex coordinate actions by the given circle characters. -/
 def diagonalRepresentation (χ : ι → G →G Circle) : SmoothRepresentation G (ι → ℂ) where
   lin := {
     toFun g := ContinuousLinearEquiv.piCongrRight (fun i => (characterRepresentation (χ i)).lin g)

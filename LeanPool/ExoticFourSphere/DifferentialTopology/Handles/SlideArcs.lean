@@ -53,6 +53,7 @@ def outerPole : euclidean 3 := (2 : ℝ) • north.val
   rw [outerPole, norm_smul, unitSphere.unit]
   norm_num
 
+/-- The terminal attaching chart formed from stereographic and polar coordinates. -/
 def terminalSlideChart (z : slideSpace) : attachingChartDomain 2 3 :=
     ((splitLastAxis 1).stereographic z.2.2, fromPolar ((splitLastAxis 2).stereographic z.2.1,
       z.1 + 1) - outerPole)

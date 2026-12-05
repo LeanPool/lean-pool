@@ -42,6 +42,7 @@ section
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   (I : ModelWithCorners ℝ E H) {X : Type*} [TopologicalSpace X] [ChartedSpace H X]
 
+/-- The patch of the extended Mathlib chart at the given point. -/
 def mathPatch (x : X) : Patch X E :=
   ⟨(extChartAt I x).source, extChartAt I x, (extChartAt I x).symm⟩
 

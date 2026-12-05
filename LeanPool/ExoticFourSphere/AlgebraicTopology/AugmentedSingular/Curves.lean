@@ -46,6 +46,7 @@ lemma mapChains_pathChain (x : Curve X) (F : C(X, Y)) : (mapChains F (k := k)).f
 lemma constant_zeroSimplex (w : Simplex X 1) : w = ContinuousMap.const _ (w (vertex 0)) :=
     ContinuousMap.ext fun y => congrArg w (Subsingleton.elim y _)
 
+/-- Regard a curve as a singular simplex with two vertices. -/
 abbrev pathSimplex (γ : Curve X) : Simplex X 2 :=
     γ.comp (show C(Δ 2, I) from
       ExoticFourSphere.AlgebraicTopology.SimplexGeometry.simplexSetHomeomorphUnitInterval)

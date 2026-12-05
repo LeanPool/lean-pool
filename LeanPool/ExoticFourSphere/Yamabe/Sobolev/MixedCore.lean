@@ -55,6 +55,7 @@ variable {ι : Type} [Fintype ι]
 
 /-! ### Formulation with torus profiles -/
 
+/-- A family has the specified differentiable Sobolev mode profile in local torus coordinates. -/
 @[expose] public def Profile (k m : ℕ) (c : X → UnitAddTorus ι)
     (f : P → X → E) (s : Set P) (p : P) (x : X) : Prop :=
   ∃ g : P → Modes ι E m, Fits k g s p ∧

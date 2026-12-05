@@ -195,6 +195,7 @@ lemma pull_curr₂ (p : E4 →L[ℝ] E) (W : Alternating E ℝ 2)
   simp only [curr₂, rpiece, Alternating.pull_smul, Alternating.pull_map,
     Alternating.pull_scalarWedge]
 
+/-- The bound on the defect current for the given forms and constants. -/
 def CurrentBound (φ : Spinor → ℂ) (θ : Spinor → Spinor →L[ℝ] ℝ)
     (W₀ : Alternating E4 ℝ 2) (H₀ : Alternating E4 ℂ 2) (M l L C : ℝ) : Prop :=
   ∀ {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]

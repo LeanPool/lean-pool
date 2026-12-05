@@ -23,6 +23,10 @@ variable {X Y : Type}
  [TopologicalSpace X]
  [TopologicalSpace Y]
 
+/--
+The real linear isometry identifying the complex plane with the two-dimensional Euclidean
+model.
+-/
 def circleIsometry : ℂ ≃ₗᵢ[ℝ] euclidean 2 :=
   (splitOfDim (by simp) : OrthogonalSplit ℂ (euclidean 1) ℝ).transition (splitLastAxis 1)
 

@@ -29,7 +29,7 @@ def BandReplacement.patchRegion (q : BandReplacement p U H a δ) := q.K ∪ ⋃ 
 
 namespace BandReplacement
 variable (q : BandReplacement p U H a δ) (h : p.AdmissibleRegion U)
-lemma exists_radius {x : ComplexPlanePair} (m : x ∈ q.patchRegion\U) : ∃ (w y : SquareBoundary)
+lemma exists_radius {x : ComplexPlanePair} (m : x ∈ q.patchRegion \ U) : ∃ (w y : SquareBoundary)
     (r : ℝ), r ∈ I.closedInterval ∧ x = radialPoint p w y (a.r r) := by
  rcases m with ⟨t, h⟩; rcases t with t|t; · exact q.patch.outside_subset ⟨t, h⟩
  obtain ⟨i, t⟩ := mem_iUnion.mp t; exact False.elim (h ((q.supported i).movable.inside t))
@@ -42,7 +42,7 @@ end BandReplacement
 
 namespace InvariantCondition
 variable (p0 : H.AdmitsIteratedReplacement) (h : p.AdmissibleRegion U) (s : H.condition p U) (v
-  : 0<δ) (a : RadiusProfile I) (b : RadiusProfile T)
+  : 0 < δ) (a : RadiusProfile I) (b : RadiusProfile T)
 include p0 h s v
 
 lemma exists_replacement (a : RadiusProfile T) : Nonempty (BandReplacement p U H a δ) := by
@@ -50,8 +50,9 @@ lemma exists_replacement (a : RadiusProfile T) : Nonempty (BandReplacement p U H
  obtain ⟨g, u, w⟩ := RadiusChange.exists_two_radii h x y (a.r T.a) (a.r T.z) p.profile.pos
    (p.profile.strictMonoOn p.interval.low p.interval.high p.interval.lt_end)
      p.profile.bound a.pos (a.strictMonoOn T.low T.high T.lt_end) a.bound
- obtain ⟨r, c⟩ := IntervalMap.extend (a := a) (b := transformProfile p.profile g) (by change _
-   = Icc (g.θ x) (g.θ y); rw [u, w])
+ obtain ⟨r, c⟩ := IntervalMap.extend (a := a) (b := transformProfile p.profile g) (by
+   change _ = Icc (g.θ x) (g.θ y)
+   rw [u, w])
  exact ⟨(p.replacement.changeRadius g).reparametrize r c⟩
 
 theorem exists_disjoint_replacements (x : a.r I.z < b.r T.a) : ∃ (e : BandReplacement p U H a δ)
@@ -71,8 +72,11 @@ theorem exists_disjoint_replacements (x : a.r I.z < b.r T.a) : ∃ (e : BandRepl
    obtain ⟨w, y, s, v', d'⟩ := e.replacement.exists_radius (show r ∈ e.replacement.patchRegion \
      g.innerSupport from ⟨u, t⟩)
    have l : S.r s ∈ Ioo 0 1 := radius_mem S s v'
-   replace d' : r = radialPoint p w y (S.r s) := d'.trans (by dsimp only [radialPoint,
-     polarPoint, torusPoint, S, rescaleProfile]; rw [mul_smul]; rfl)
+   have d' : r = radialPoint p w y (S.r s) := by
+     rw [d']
+     dsimp only [radialPoint, polarPoint, torusPoint, S, rescaleProfile]
+     rw [mul_smul]
+     rfl
    obtain ⟨c, f, t, w', B⟩ := g.replacement.exists_radius (show r ∈ g.replacement.patchRegion\U
      from ⟨v, d'.symm ▸ h.outside_region _ (solidTorus_needle l)⟩)
    have L := radius_mem g.profile t w'
@@ -86,10 +90,12 @@ theorem exists_disjoint_replacements (x : a.r I.z < b.r T.a) : ∃ (e : BandRepl
    e.interval.low e.interval.high e.interval.lt_end) z (g.profile.strictMonoOn g.interval.low
    g.interval.high g.interval.lt_end) g.profile.bound a.pos
    (a.strictMonoOn I.low I.high I.lt_end) x (b.strictMonoOn T.low T.high T.lt_end) b.bound
- obtain ⟨u, U'⟩ := IntervalMap.extend (a := a) (b := transformProfile S t) (by change _
-   = Icc (t.θ (S.r _)) (t.θ (S.r _)); rw [z, a'])
- obtain ⟨w, W'⟩ := IntervalMap.extend (a := b) (b := transformProfile g.profile t) (by change _
-   = Icc (t.θ (g.profile.r _)) (t.θ (g.profile.r _)); rw [b', c])
+ obtain ⟨u, U'⟩ := IntervalMap.extend (a := a) (b := transformProfile S t) (by
+   change _ = Icc (t.θ (S.r _)) (t.θ (S.r _))
+   rw [z, a'])
+ obtain ⟨w, W'⟩ := IntervalMap.extend (a := b) (b := transformProfile g.profile t) (by
+   change _ = Icc (t.θ (g.profile.r _)) (t.θ (g.profile.r _))
+   rw [b', c])
  refine ⟨(E.changeRadius t).reparametrize u U', (g.replacement.changeRadius t).reparametrize w
    W',?_⟩; change Disjoint (E.changeRadius t).patchRegion (g.replacement.changeRadius t).patchRegion
  rw [BandReplacement.after_shift, BandReplacement.after_shift]; exact
@@ -114,7 +120,7 @@ structure DisjointReplacements (k : TorusSubdivision.IntervalSubdivision I)
 
 namespace DisjointReplacements
 variable (f : H.AdmitsIteratedReplacement) (h : p.AdmissibleRegion U) (j : H.condition p U) (u
-  : 0<δ)
+  : 0 < δ)
 include f h j u
 
 lemma exists_localReplacements : Nonempty (DisjointReplacements k p U H δ a) := by
@@ -133,8 +139,11 @@ lemma exists_localReplacements : Nonempty (DisjointReplacements k p U H δ a) :=
      (a.strictMonoOn
       (subinterval_subset A v.leftInterval.high) (subinterval_subset B v.rightInterval.low)
         v.q.lt_end)
-   have e : A ≠ B := fun m => by have x : v.leftInterval.a = v.rightInterval.a :=
-     congrArg (fun x : W => x.val.a) m; exact ((v.lo.trans v.q.lt_end).ne) x
+   have e : A ≠ B := by
+     intro m
+     have x : v.leftInterval.a = v.rightInterval.a :=
+       congrArg (fun x : W => x.val.a) m
+     exact ((v.lo.trans v.q.lt_end).ne) x
    have c x : x = A ∨ x = B := by
      have L : x.val = v.leftInterval ∨ x.val ∈ {v.rightInterval} := x.prop
      exact L.imp Subtype.ext fun h => Subtype.ext (mem_singleton_iff.mp h)

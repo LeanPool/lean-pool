@@ -130,6 +130,7 @@ lemma exterior_iff_boundary (x : s.closedBallImage) :
  obtain ⟨x, rfl⟩ := s.closedBallHomeomorph.surjective x; rw [Homeomorph.symm_apply_apply,
    s.closedBallHomeomorph_apply, s.mem_exterior_iff, mem_sphere_iff]; exact ⟨fun t =>
    le_antisymm (mem_closedBall_zero_iff.mp x.prop) t, fun t => t.ge⟩
+/-- Transport the sphere boundary expansion into the closed-ball chart. -/
 def chartExpansion : RadialExpansion (subtypePreimage s.exterior s.closedBallImage) :=
     RadialExpansion.pull s.closedBallHomeomorph.symm sphereExpansion (Set.ext fun x =>
       exterior_iff_boundary s x)

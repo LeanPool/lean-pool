@@ -75,7 +75,7 @@ lemma SphereExtensionProperty.extend_in_complement {r d : ℕ}
     SphereExtensionProperty ↥Uᶜ n := fun _ u => (q _ (continuous_subtype_val.comp
       u)).extend_in_complement k b h t
 
-lemma FramedSurgery.sphereExtension_exterior [CompactSpace Y] [Nonempty X]
+lemma FramedSurgery.sphereExtension_exterior [Nonempty X]
     {I : Type} [Finite I] {p : UniformAttachingMaps I 3 2 X} {f : UniformAttachingMaps I 2 3 Y}
       {u : X → Y}
     (a : FramedSurgery p f u) (h : HasDimension Y 4)

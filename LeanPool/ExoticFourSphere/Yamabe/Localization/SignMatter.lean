@@ -30,6 +30,7 @@ open Complex (I)
 open scoped ContDiff
 open CalibratedOrbit (regularOrbit plus minus)
 
+/-- Profile conditions for the regular orbit and both signed singular orbits. -/
 public abbrev OrbitProfiles (p : Profiles Spinor) :=
   ProfileConditions p regularOrbit.orbit plus.orbit minus.orbit CalibratedOrbit.all
 

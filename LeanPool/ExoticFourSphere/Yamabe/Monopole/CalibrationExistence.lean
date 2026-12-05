@@ -184,6 +184,7 @@ private theorem bound_remainder (hL : 0 < L) (hδ : 0 < δ) :
 
 /-! ## Conclusion -/
 
+/-- Assemble the calibration coefficient functions with the selected high profile. -/
 @[expose] public def toCoefficients (high : ℝ → ℝ) : Coefficients where
   prescription := s.prescription
   potentialCorrection := s.phi
@@ -199,6 +200,7 @@ private theorem source_eq (h : ℝ) (N : WedgeCoefficients) (v : Spinor) (w : Fi
   rw [bias, sub_neg_eq_add]
   rfl
 
+/-- The calibration defect bound for the specified coefficient range. -/
 @[expose] public def Defect (L K : ℝ) : Prop :=
   ∀ h, s.low ≤ h → h ≤ L →
     ∀ t N v (w : Fin 4 → Spinor) (F : DualityComponents GaugeAlgebra) {err},

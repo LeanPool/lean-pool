@@ -78,6 +78,7 @@ lemma linear_leftInverse {u : X →ᴬ[ℝ] Y} {v : Y →ᴬ[ℝ] X}
   rw [show x = x -ᵥ (0 : X) by simp]
   rw [u.contLinear_apply_vsub, v.contLinear_apply_vsub, h, h]
 
+/-- Package mutually inverse affine maps as an affine equivalence. -/
 def affineOfInverse (u : X →ᴬ[ℝ] Y) (v : Y →ᴬ[ℝ] X)
     (hl : LeftInverse v u) (hr : RightInverse v u) : X ≃ᴬ[ℝ] Y where
   toEquiv := ⟨u, v, hl, hr⟩

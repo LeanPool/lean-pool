@@ -339,11 +339,13 @@ structure Geometry : Prop where
     Tendsto τ (𝓝 (x,x)) (𝓝 0) ∧
     ∀ᶠ z in 𝓝 (x,x), a.orbitProjection z.1 = a.orbitProjection z.2 → z.1 = orbit a (τ z) z.2
 
+/-- The derivative of the map carries infinitesimal gauge velocities to gauge velocities. -/
 def GaugeRule : Prop :=
   ∀ (φ : X → X'), (∀ u z, φ (a.act u z) = a'.act (ρ u) (φ z)) →
     ∀ x, DifferentiableAt ℝ φ x →
       ∀ ξ, ∃ η, a'.velocity (φ x) η = fderiv ℝ φ x (a.velocity x ξ)
 
+/-- A regular oriented zero set has a finite image in the gauge quotient. -/
 def FiniteRule : Prop :=
   ∀ {φ : X → Y} {u : OrientationField a φ} {k}, OrientedEquation a b φ k u → RegularZero φ k →
     (a.orbitProjection '' k).Finite

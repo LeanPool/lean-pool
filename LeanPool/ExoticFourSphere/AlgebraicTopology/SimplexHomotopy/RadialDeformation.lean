@@ -126,6 +126,7 @@ def radialExpansion : RadialExpansion (Faces.boundary n) := by
 end Simplex
 
 -- push a RadialExpansion via homeomorphism
+/-- Pull an expansion back along a homeomorphism. -/
 protected def pull (H : X ≃ₜ Y) (p : RadialExpansion V) (h : U = H ⁻¹' V) : RadialExpansion U := by
  let f : C(X, ℝ) := p.gauge.comp ⟨H, H.continuous⟩; let k : C(expansionDomain f,
    expansionDomain p.gauge) := ⟨fun x => ⟨(H x.val.1, x.val.2), x.prop⟩, by fun_prop⟩

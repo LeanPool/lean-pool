@@ -208,6 +208,7 @@ lemma isCompact_coreImages [Finite I] : IsCompact (coreImages f) := by
 lemma isOpen_openExterior [Finite I] : IsOpen (openExterior f) :=
     p.isCompact_coreImages.isClosed.isOpen_compl
 
+/-- The common attaching edge as a point in the closed exterior. -/
 def edgeInExterior : commonBoundaries k h → closedExterior f :=
   fun x => ⟨attachingMap f (attachingEdges k h x), (p.attachingMap_mem_iff _).mpr ⟨x, rfl⟩⟩
 

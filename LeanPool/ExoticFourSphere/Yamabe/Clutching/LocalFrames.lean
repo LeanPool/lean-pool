@@ -26,6 +26,9 @@ open Set Filter Topology
 variable {X G : Type} [TopologicalSpace X] [Space X]
 variable [Group G] [TopologicalSpace G] [Space G]
 
+/--
+Two smooth local frames on the indicated opens have the prescribed transition on their overlap.
+-/
 def HasTransition (P : Bundle X G) (s t : Set X) (u : X → G) : Prop :=
   ∃ a b, P.SmoothFrameOn ⊤ a s ∧ P.SmoothFrameOn ⊤ b t ∧ ∀ x ∈ s ∩ t, a x = b x * u x
 

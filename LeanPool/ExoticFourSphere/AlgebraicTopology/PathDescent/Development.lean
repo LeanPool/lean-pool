@@ -50,6 +50,7 @@ abbrev incl (i : ι) : C(D.chart i, X) := ⟨Subtype.val, continuous_subtype_val
 lemma inChart_of_eq {i : ι} (c : Curve (D.chart i)) (hc : γ = (D.incl i).comp c) : D.InChart i γ :=
   hc ▸ fun u => (c u).property
 
+/-- Read the curve using the selected chart's local transport. -/
 def locallyRead (i : ι) (γ : Curve X) : G := by
   classical
   exact if h : D.InChart i γ then

@@ -122,6 +122,7 @@ def boundary (n) : Chains R X (n + 1) →ₗ[R] Chains R X n :=
     linearExtend fun f=>∑ i, (-1 : R) ^ i.val • (generator (f.comp (facet i)))
 @[simp] lemma boundary_generator (f : SingularSimplex X (n + 1)) : boundary R n (generator f) =∑
   i, (-1 : R) ^ i.val • generator (f.comp (facet i)) := by simp [boundary]
+/-- The chain complex of singular simplices. -/
 def singular : ChainComplex R where
  M := Chains R X
  d := boundary R

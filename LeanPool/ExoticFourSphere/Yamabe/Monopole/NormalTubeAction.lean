@@ -43,6 +43,7 @@ theorem iso_action (g : CoveringGaugeGroup) : Isometry (action g) := by
   change dist (Spinor.gaugeLift g x) (Spinor.gaugeLift g y) = _
   rw [dist_eq_norm, ← map_sub, Spinor.norm_gaugeLift, dist_eq_norm]
 
+/-- The action and adjoint representation of the cover on spinors and gauge algebra. -/
 @[expose] def rep : Representation CoveringGaugeGroup GaugeAlgebra Spinor where
   act := action
   exp := Lie.exp CoveringGaugeGroup

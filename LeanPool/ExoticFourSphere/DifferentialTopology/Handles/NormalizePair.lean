@@ -40,6 +40,7 @@ structure GeometricCancellation (f : UniformAttachingMaps I (q + 1) p M)
 
 variable {k : M ≃ₜ M}
 
+/-- A presentation of the two traces with the attaching maps in compatible cancellation form. -/
 def NormalizedCancellation (p q : ℕ) (I : Type) [Finite I] (k : M ≃ₜ M)
     (a : Trace M X) (b : Trace M Y) :=
   ∃ (f : UniformAttachingMaps I (q + 1) p M) (g : UniformAttachingMaps I (p + 1) q M),

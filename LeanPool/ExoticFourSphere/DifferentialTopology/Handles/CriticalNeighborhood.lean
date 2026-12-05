@@ -82,7 +82,6 @@ lemma lower_side_chart (d : δ ∈ Ioo 0 R) (P : DiffeoOn g (closedCoordinateBal
       x.prop))
     have w := (levelParametrization_weak d _).mp w
     exact ⟨y, rfl, w, Subtype.ext ((eq _ w).eq_of_nhds.trans e)⟩
-
  refine ⟨L, T,?_,?_,?_⟩
  · ext x
    exact not_congr <| show (_ ↔ _) from by

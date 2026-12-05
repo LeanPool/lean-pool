@@ -162,6 +162,7 @@ private theorem sh_balanced {d : MetricCoefficients} {A X Y C : ℝ}
     rw [mul_left_comm]
     exact mul_le_mul_of_nonneg_left hs hc.le
 
+/-- The metric comparison on the core under the given pitch condition. -/
 @[expose] public def CoreLaw (C : ℝ) : Prop :=
   ∀ (a : Seam) (w : ℝ → ℝ) (r : ℝ) (p : Vec),
     ValidPitch w → 0 ≤ p 0 → 0 < p 1 →

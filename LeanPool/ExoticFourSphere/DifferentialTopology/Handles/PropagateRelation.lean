@@ -42,7 +42,7 @@ def InPositiveRadius (o : FingerChart X) (x : ℝ) := 0 ≤ x ∧ x < o.radius
 
 variable {o : FingerChart X} {c : normalThreeSpace → ℝ} {U V R B P : Set X}
  {x : ℝ}
- {G : Type}[Group G] {H : (timeParameter → X) → G}
+ {G : Type} [Group G] {H : (timeParameter → X) → G}
 
 omit [TopologicalSpace X] [SmoothRetract X] in lemma InPositiveRadius.axis_mem_ball (r
   : InPositiveRadius o x) : longitudinalAxis x ∈ ball (0 : normalThreeSpace) o.radius := by
@@ -60,8 +60,7 @@ lemma ExteriorModel.mem_fingerDomain (n : ExteriorModel o c U)
    refine ⟨?_, r.axis_mem_ball⟩
    by_cases i : 0 ≤ c (longitudinalAxis x)
    · exact n.connectedInterval.ordConnected.out (n.containsUnitInterval zero_mem_timeInterval)
-     (n.memInterval _)
-        ⟨mul_nonneg t.prop.1 i, mul_le_of_le_one_left i t.prop.2⟩
+       (n.memInterval _) ⟨mul_nonneg t.prop.1 i, mul_le_of_le_one_left i t.prop.2⟩
    exact n.connectedInterval.ordConnected.out (n.memInterval _) (n.containsUnitInterval
      zero_mem_timeInterval)
      ⟨le_trans (one_mul (c _)).symm.le
@@ -93,7 +92,6 @@ lemma ExteriorModel.regularChord (n : ExteriorModel o c U) (r : InPositiveRadius
      (fun _ => ⟨⟨r.1, le_rfl⟩, trivial⟩),
      by rw[y]; exact (n.incidence _ v).mpr (.inl a),
      by rw[z]; exact (n.incidence _ w).mpr (.inr b),?_⟩,
-
      y.symm ▸ n.fixedCoordinates_wall v a (fun i => e i.1.symm),
      z.symm ▸ n.displacedCoordinates_wall w b (fun i => e i.1)⟩
  intro t j
@@ -104,7 +102,7 @@ lemma ExteriorModel.regularChord (n : ExteriorModel o c U) (r : InPositiveRadius
 
 omit [SmoothRetract X] [TopologicalSpace X] in lemma AdmissibleHeight.exists_last_zero (m
   : AdmissibleHeight o c)
-   (a : 0 ≤ x) (b : c (longitudinalAxis 0)<0) (d : 0 < c (longitudinalAxis x)) :
+   (a : 0 ≤ x) (b : c (longitudinalAxis 0) < 0) (d : 0 < c (longitudinalAxis x)) :
  ∃ r ∈ Icc 0 x, r < x ∧ c (longitudinalAxis r) = 0 ∧∀ y ∈ Ioc r x, c (longitudinalAxis y) ≠ 0 := by
   let f := c ∘ longitudinalAxis
   have s : Continuous c := continuous_iff_continuousAt.mpr fun x => (m.smoothAt x).continuousAt
@@ -131,11 +129,12 @@ lemma CreatesCrossing.chordRelation_of_crossing {p : FingerMove X} (t : CreatesC
   have m : z ∈ o.domain := ⟨n.containsUnitInterval zero_mem_timeInterval, (i.mono r₀).axis_mem_ball⟩
   obtain ⟨W, O, Z, w⟩ := n.transverse m ⟨rfl, rfl⟩ ⟨a.symm, rfl⟩ h
       (crossingCoordinates_localDiffeoAt _ (t.smoothAt _) (t.crossing _ a))
-  have R : Tendsto (movingChord o p.height) (𝓝[Icc 0 x] r) (compactOpenNhds univ (movingChord o
-    p.height r)) :=
-    reach_compactOpenNhds (fun _ j => by rw[←nhdsWithin_prod_eq]; exact
-      n.continuousOn_movingChord i _ ⟨r₀, j⟩)
-
+  have R : Tendsto (movingChord o p.height) (𝓝[Icc 0 x] r)
+      (compactOpenNhds univ (movingChord o p.height r)) := by
+    apply reach_compactOpenNhds
+    intro y hy
+    rw [← nhdsWithin_prod_eq]
+    exact n.continuousOn_movingChord i _ ⟨r₀, hy⟩
   have : NeBot (𝓝[Ioc r x] r) := mem_closure_iff_nhdsWithin_neBot.mp (by
       rw[closure_Ioc k.ne]
       exact ⟨le_rfl, k.le⟩)

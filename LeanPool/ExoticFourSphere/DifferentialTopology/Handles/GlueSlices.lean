@@ -88,7 +88,6 @@ theorem glue_critical_slices (l : a < b)
  have r1 := n.singleton_pushout
  obtain ⟨e, W, w, e0⟩ := t.exists_level_trivialization (ContinuousInjection.subtype A)
       (Subtype.range_val.trans lot0) l ia ib
-
  have Z0 (z) : ↑(e ((singleEdgeInExterior n.sourceAdmissible z.1), z.2))
    = movingBoundary u a b f L z := e0 _ _
  obtain ⟨i, m, h⟩ := P.lift_through_embedding (l1.leftInjection.join
@@ -102,7 +101,6 @@ theorem glue_critical_slices (l : a < b)
  obtain ⟨k, b0, q⟩ := P.lift_through_embedding ((JJ.join W).join (ContinuousInjection.subtype _))
    fun x => (stitch.subset (show (e (J x)).val ∈ _ from
       (Z0 x).symm ▸ mem_range_self x)).2
-
  have B : range i ∪ range j ∪ range k = endpointOrExterior f a b E d := by
    ext v
    constructor
@@ -117,7 +115,6 @@ theorem glue_critical_slices (l : a < b)
        exact Or.inl (Or.inr ⟨z, P.injective ((y z).trans (congr_arg Subtype.val p))⟩)
      obtain ⟨z, p⟩ := stitch.symm.subset (show d v ∈ _ from ⟨g, mem_range_self _⟩)
      exact Or.inr ⟨z, P.injective ((q z).trans ((Z0 z).trans p))⟩
-
  have u (z : A) : z.val.val ∈ restrictedLevel E f a := ⟨show z.val ∈ levelRestriction E f a
      from lot0.subset z.prop, z.val.prop⟩
  have low (z : A) : (e (z, 0)).val = z.val.val := by
@@ -127,11 +124,9 @@ theorem glue_critical_slices (l : a < b)
  have eq (z : A) (x) : f (e (z, x)).val = affineTime a b x := by
     rw [e0]
     exact ((t.bijOn (t.connectedTimes.out ia ib (affineTime_mem l.le _))).mapsTo (u z)).2
-
  have h0 (z) : f (d (i z)) = a := by rw [h]; exact (singleAttachingMap L z).prop
  have h1 (z) : f (d (j z)) = b := by rw [y]; exact (singleAttachingMap R z).prop
  have h2 (z) : f (d (k z)) = affineTime a b z.2 := by rw [q]; exact eq _ _
-
  have coat : BoundaryGluing attachingEdge beltEdge i j k :=
    ⟨glue_over_cylinder m b0
        (fun x => P.injective (by rw [h, q]; exact (low (singleEdgeInExterior n.sourceAdmissible
@@ -150,7 +145,6 @@ theorem glue_critical_slices (l : a < b)
     ContinuousInjection.sub (descent f l.le), ContinuousInjection.sub (ascent f l.le),
     ?_, fun x => Subtype.ext (h x).symm, fun x => Subtype.ext (y x).symm,
     fun x => Subtype.ext (low x).symm, fun x => Subtype.ext (high x).symm, rfl⟩
-
  have key : ∀ x, e (J x) = z (k x) := fun x => Subtype.ext (q x).symm
  refine ⟨⟨W, P.codRestrict goes,?_⟩, JJ, b0,?_⟩
  · intro x v

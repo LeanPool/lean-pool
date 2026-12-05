@@ -24,6 +24,7 @@ open scoped Yamabe.NormedInstances
 sobModels X E
 variable [CompactSpace X]
 
+/-- The interior equation and trace action associated with the framed collar. -/
 abbrev collarProblem (t : Tube X Tor3) (B : FramedBundle X Tor3 SpinGaugeGroup)
     [Fact (B.bundle.Regular ⊤)] (q : Equation X) : InteriorProblem traceAction where
   GaugeGroup := SobolevGaugeGroup B.bundle (gaugeOrder + 2)

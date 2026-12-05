@@ -37,6 +37,7 @@ public theorem localSection_spec :
   exact ⟨by simpa using inv.1, by simpa using inv.2.2, inv.2.1,
     by simpa using inv.2.1.self_of_nhds⟩
 
+/-- The Lie data on the quotient group with exponential descended from the covering group. -/
 @[reducible, expose]
 public def lieData : LieData Q :=
   { toSmoothGroup := inferInstance

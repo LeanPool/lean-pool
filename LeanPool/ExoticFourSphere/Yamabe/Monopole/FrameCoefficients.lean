@@ -27,6 +27,7 @@ variable {X : Type} [TopologicalSpace X] [Space X]
 variable {q : Equation X} {z : Configuration X} {B : Bundle X SpinGaugeGroup} {g : X →
   SpinGaugeGroup}
 
+/-- The equation frame induced by the rotation of the given spin gauge. -/
 abbrev fq (B : Bundle X SpinGaugeGroup) (g : X → SpinGaugeGroup) (q : Equation X) :=
   q.frame B.rotationBundle (1 : Bundle X SpinGaugeGroup).rotationBundle (SpinGaugeGroup.rot ∘ g⁻¹)
 

@@ -70,6 +70,7 @@ theorem rel_symm {x y} (h : G.Rel x y) : G.Rel y x := by
     rcases h with ⟨l, hl, rfl⟩
     exact ih.head (G.reverse hl)
 
+/-- The equivalence relation identifying the prescribed block faces. -/
 def setoid : Setoid G.K where
   r x y := G.Rel x y
   iseqv := ⟨fun _ => .refl, fun h => G.rel_symm h, fun h h' => h.trans h'⟩

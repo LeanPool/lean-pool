@@ -95,6 +95,7 @@ structure EndpointSegment (A : Set X) (f : timeParameter → X) (e a : timeParam
  interior : a ∈ interiorTimes
  mapsTo : MapsTo f (uIcc e a) A
 
+/-- A chord has endpoint neighborhoods and intervals satisfying the transport relation. -/
 def HasChordRelation (U : Set X) (H : (timeParameter → X) → G) (f : timeParameter → X) : Prop :=
  ∃ A ∈ 𝓝 (f 0), ∃ B ∈ 𝓝 (f 1), ∃ a b : timeParameter, EndpointSegment A f 0 a ∧
    EndpointSegment B f 1 b ∧ ChordRestriction U A B H f a b

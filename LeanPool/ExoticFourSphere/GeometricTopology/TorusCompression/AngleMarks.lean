@@ -40,9 +40,12 @@ lemma periodic_coreAt : Periodic coreAt 1 := fun x => Prod.ext rfl (congrArg (ci
   AddCircle.coe_period, add_zero]))
 lemma exists_parameter (x : SquareBoundary) : ∃ r ∈ Icc 0 1, circleAt r = x := by
  let y := angleEquiv.symm (circleEquiv x)
- obtain ⟨r, v, u⟩ := (show y ∈ ((fun x : ℝ => (↑x : AngleCircle)) '' Icc 0 1) from by rw [show
-   Icc (0 : ℝ) 1 = Icc 0 (0 + 1) from by simp]; exact (AddCircle.coe_image_Icc_eq (1
-   : ℝ) 0).symm ▸ (mem_univ y))
+ have inImage : y ∈ (fun x : ℝ => (↑x : AngleCircle)) '' Icc 0 1 := by
+   have imageEq := AddCircle.coe_image_Icc_eq (1 : ℝ) 0
+   rw [zero_add] at imageEq
+   rw [imageEq]
+   exact mem_univ y
+ obtain ⟨r, v, u⟩ := inImage
  refine ⟨r, v,?_⟩; unfold circleAt; dsimp only at u; rw [u]; simp [y]
 
 variable {M : Type*} [PseudoMetricSpace M] {h k : ℝ → M}
@@ -72,8 +75,12 @@ lemma split (p : SmallPartition h ε (m + n) a b) :
     ∃ c, SmallPartition h ε m a c ∧ SmallPartition h ε n c b := by
  induction m generalizing a
  · exact ⟨a, nil _, by simpa using p⟩
- rename_i k IH; rw [Nat.succ_add] at p; cases p with | put t s r => obtain ⟨q, d, u⟩ :=
-   IH r; exact ⟨q, put t s d, u⟩
+ rename_i k IH
+ rw [Nat.succ_add] at p
+ cases p with
+ | put t s r =>
+   obtain ⟨q, d, u⟩ := IH r
+   exact ⟨q, put t s d, u⟩
 
 lemma monotone_reparam {μ : ℝ → ℝ} (u : StrictMono μ) (p : SmallPartition h ε n a b)
   (t : ∀ x y, a ≤ x → x < y → y ≤ b → SmallOscillation h ε x y → SmallOscillation k δ (μ x) (μ y))

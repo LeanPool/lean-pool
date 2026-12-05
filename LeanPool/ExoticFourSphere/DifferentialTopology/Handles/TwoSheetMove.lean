@@ -24,11 +24,11 @@ variable {X : Type}
 
 variable {I : Type}
 
-lemma combine_isotopies_finite_set {w:I→Set X}{d:I→X≃ₜX}
+lemma combine_isotopies_finite_set {w : I → Set X} {d : I → X ≃ₜ X}
  (h : Pairwise fun i j => Disjoint (w i) (w j))
- (k :∀ i, IsAmbientIsotopyEnd (d i) (w i))
+ (k : ∀ i, IsAmbientIsotopyEnd (d i) (w i))
  (S : Set I) (s : S.Finite) :
- ∃e:X≃ₜX, IsAmbientIsotopyEnd e (⋃i∈S,w i) ∧ ∀i∈S, EqOn ⇑e ⇑(d i) (w i):=by
+ ∃ e : X ≃ₜ X, IsAmbientIsotopyEnd e (⋃ i ∈ S, w i) ∧ ∀ i ∈ S, EqOn ⇑e ⇑(d i) (w i) := by
  induction S, s using Set.Finite.induction_on with
  | empty => exact ⟨_, IsAmbientIsotopyEnd.refl _, by simp⟩
  | @insert a S i _ ih =>
@@ -44,10 +44,10 @@ lemma combine_isotopies_finite_set {w:I→Set X}{d:I→X≃ₜX}
       ((k a).fixed_outside _ (fun y => disjoint_left.mp v y (mem_biUnion m q))).symm ▸ (c t m q)
 
 lemma combine_isotopies_of_disjoint [Finite I]
- {w:I→Set X}{d:I→X≃ₜX}
+ {w : I → Set X} {d : I → X ≃ₜ X}
  (h : Pairwise fun i j => Disjoint (w i) (w j))
- (k :∀ i, IsAmbientIsotopyEnd (d i) (w i)) :
- ∃e:X≃ₜX, IsAmbientIsotopyEnd e (⋃i,w i) ∧ ∀i, EqOn ⇑e ⇑(d i) (w i):=by
+ (k : ∀ i, IsAmbientIsotopyEnd (d i) (w i)) :
+ ∃ e : X ≃ₜ X, IsAmbientIsotopyEnd e (⋃ i, w i) ∧ ∀ i, EqOn ⇑e ⇑(d i) (w i) := by
  simpa using combine_isotopies_finite_set h k univ finite_univ
 
 variable {U A C R B V P : Set X} {o : I → FingerChart X} {p : I → FingerMove X} {T
@@ -66,7 +66,7 @@ def StandardSheets (A C : Set X) (o : FingerChart X) (Z : Set fingerCoordinates)
 
 omit [SmoothRetract X] [TopologicalSpace X] in lemma localSheet_eq {o : FingerChart X} {Z
   : Set fingerCoordinates}
- (i :∀ q ∈ o.domain, o.chart q ∈ A ↔ q ∈ Z) :
+ (i : ∀ q ∈ o.domain, o.chart q ∈ A ↔ q ∈ Z) :
  A ∩ o.image = sheetImage o Z := by
  unfold sheetImage FingerChart.image
  rw [←image_preimage_inter]
@@ -92,12 +92,12 @@ lemma FingerChart.Admissible.panelIncidence_before_move {o : FingerChart X}
             fun r => (t.mpr (.inr r)).resolve_left (D r)⟩⟩
  exact ⟨localSheet_eq (fun _ i => (l _ i).1), localSheet_eq (fun _ i => (l _ i).2)⟩
 
-lemma ambientIsotopy_preserves {e:X≃ₜX}
+lemma ambientIsotopy_preserves {e : X ≃ₜX}
  (a : IsAmbientIsotopyEnd e U) : e '' U = U :=
  Subset.antisymm (image_subset_iff.2 a.mapsTo_support)
      (fun _ i => ⟨_, a.symm.mapsTo_support i, e.apply_symm_apply _⟩)
 
-lemma CreatesCrossing.panelIncidence_after_move {o:FingerChart X}{p:FingerMove X}{e:X≃ₜX}
+lemma CreatesCrossing.panelIncidence_after_move {o : FingerChart X} {p : FingerMove X} {e : X ≃ₜX}
  (n : StandardSheets A C o movingPanel) (t : CreatesCrossing o p)
  (m : RegularFingerChart o) (u : EqOn ⇑e ⇑p.homeomorph o.image) :
  StandardSheets A (e '' C) o (displacedPanel p.height) := by
@@ -118,7 +118,7 @@ lemma StandardSheets.complement_iff_panel_union {o : FingerChart X} {p : FingerM
 lemma SimultaneousFingers.exists_simultaneous_displacement [Finite I]
  (h : SimultaneousFingers o p U V R B P T)
  (a : TwoSheetExterior A C U R B) :
- ∃e:X≃ₜX, IsAmbientIsotopyEnd e (fingerNeighborhoods o) ∧
+ ∃e:X ≃ₜ X, IsAmbientIsotopyEnd e (fingerNeighborhoods o) ∧
      (∀ i, StandardSheets A (e '' C) (o i) (displacedPanel (p i).height)) ∧
        ModifiedExterior o p U (A ∪ e '' C)ᶜ := by
  obtain ⟨e, s, t⟩ := combine_isotopies_of_disjoint h.disjoint (fun i =>
@@ -135,11 +135,11 @@ lemma SimultaneousFingers.exists_simultaneous_displacement [Finite I]
       s.symm.fixed_outside _ i]
 
 lemma SimultaneousFingers.transverse_after_displacement {Y Z : Type}
-  [TopologicalSpace Y][SmoothRetract Y][TopologicalSpace Z][SmoothRetract Z]
-  {e:X≃ₜX}{f:Y→X}{g:Z→X}{u:Y}{v:Z}
+  [TopologicalSpace Y] [SmoothRetract Y] [TopologicalSpace Z] [SmoothRetract Z]
+  {e : X ≃ₜ X} {f : Y → X} {g : Z → X} {u : Y} {v : Z}
   (h : SimultaneousFingers o p U V R B P T)
   (a : IsAmbientIsotopyEnd e (fingerNeighborhoods o))
-  (k :∀ i, StandardSheets A (e '' C) (o i) (displacedPanel (p i).height))
+  (k : ∀ i, StandardSheets A (e '' C) (o i) (displacedPanel (p i).height))
   (r : range f ⊆ A) (w : range g ⊆ C)
   (s : ImmersionAt f u) (t : ImmersionAt g v)
   (d : localDim u = 2) (n : localDim v = 2)
@@ -155,7 +155,6 @@ lemma SimultaneousFingers.transverse_after_displacement {Y Z : Type}
      ((((e.continuous.tendsto _).comp t.smoothAt.continuousAt).eventually
         (z.isOpen_chartImage.eventually_mem (l ▸ j))).mono fun _ b =>
           (k i).2 ▸ ⟨mem_image_of_mem e (w (mem_range_self _)), b⟩)
-
  have z : g v ∉ fingerNeighborhoods o := fun i => y (l.symm ▸ a.mapsTo_support i)
  exact (q (l.trans (a.fixed_outside _ z))).congrNear (.refl ..)
       (t.smoothAt.continuousAt.eventually (a.germ.filter_mono (nhds_le_nhdsSet (show g v ∈

@@ -22,6 +22,7 @@ namespace Yamabe.Monopole
 
 namespace GaugeAlgebra
 
+/-- Project the gauge Lie algebra onto the indicated imaginary quaternion factor. -/
 def pr (i : Fin 3) : GaugeAlgebra →L[ℝ] ImaginaryQuaternion :=
   LinearMap.toContinuousLinearMap {
     toFun := fun x => ImaginaryQuaternion.ofFun fun a => x (.inl (i, a))

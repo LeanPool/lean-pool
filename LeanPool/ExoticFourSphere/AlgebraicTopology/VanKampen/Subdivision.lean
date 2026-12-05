@@ -40,6 +40,7 @@ def into (U : Set X) : C(U, X) := ⟨Subtype.val, continuous_subtype_val⟩
 
 -- paths staying in U
 
+/-- Regard a path with image in a subset as a path in the subtype. -/
 def restrictPath (p : Path x y) (U : Set X) (h : ∀ t, p t ∈ U) : Path
     (⟨x, by simpa using h 0⟩ : U) ⟨y, by simpa using h 1⟩ where
   toFun t := ⟨p t, h t⟩

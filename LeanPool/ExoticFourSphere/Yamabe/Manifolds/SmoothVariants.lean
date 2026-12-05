@@ -251,6 +251,7 @@ private def variantProof (m : Mode) (pr : Expr) : MetaM Expr := do
   check p
   return p
 
+/-- A smoothness variant name with an optional explicit generated name. -/
 syntax aosMode := ident (" := " ident)?
 syntax (name := aos) &"aos" (ppSpace aosMode)* : attr
 

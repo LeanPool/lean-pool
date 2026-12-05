@@ -23,6 +23,7 @@ open scoped Yamabe.NormedInstances
 
 namespace HybridGeometry
 
+/-- The constant controls the stated uniform estimates under the two lower bounds. -/
 def IsControl (B C K : ℝ) : Prop :=
   1 ≤ K ∧ ∀ (_ : 1 ≤ B) (_ : 1 ≤ C)
     (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

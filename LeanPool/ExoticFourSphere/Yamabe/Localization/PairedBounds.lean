@@ -29,6 +29,7 @@ namespace PairedProblem
 
 variable {P : PairedProblem} {L ε : ℝ} {tx : Bool}
 
+/-- The exterior and cap configurations satisfy the paired curvature bound. -/
 @[expose]
 public def CurvatureControlled (P : PairedProblem) (L : ℝ) (x : P.ExteriorSpace)
     (y : CapConfigurations) : Prop :=

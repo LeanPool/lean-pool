@@ -22,11 +22,13 @@ local notation "B" => GaugeAlgebra.basis (Sum.inl (1,0))
 local notation "C" => GaugeAlgebra.basis (Sum.inl (2,0))
 local notation "D" => GaugeAlgebra.basis (Sum.inr ())
 
+/-- The Lie algebra grading assigned to each calibrated orbit. -/
 def grade : CalibratedOrbit → GaugeAlgebra
   | regularOrbit => A + B + C
   | plus => B - D
   | minus => B + D
 
+/-- The selected stabilizer Lie algebra vector at each calibrated orbit. -/
 def stab : CalibratedOrbit → GaugeAlgebra
   | regularOrbit => 0
   | plus => A + C - D

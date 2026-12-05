@@ -21,6 +21,7 @@ namespace Yamabe.Localization.Energy
 open Manifolds Monopole MeasureTheory
 open scoped Yamabe.NormedInstances
 
+/-- The quantitative estimates on configurations near the reference orbits. -/
 def OrbitBounds (A C H ρ L : ℝ) : Prop :=
   ∀ {X E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace X] [Space X] [Model X E] [MeasurableSpace X] [T2Space X]

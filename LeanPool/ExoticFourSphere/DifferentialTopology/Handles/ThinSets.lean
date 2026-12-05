@@ -32,6 +32,10 @@ structure DefiningSubmersion (U : Set X) (μ : X → coordinatePlane) (x : X) : 
 lemma localDim_coordinatePlane (x : coordinatePlane) :
     localDim x = 2 := by rw[localDim_split, localDim_eq_finrank, localDim_eq_finrank, finrank_self]
 
+/--
+A regular codimension-two parametrized sheet about the chosen point, locally outside the open
+set.
+-/
 def ParametrizedCodimTwo (U : Set X) (p : ParametrizedMap X) (x : X) : Prop :=
  ∃ a:p.source,p.map a = x∧2 + localDim a = localDim x ∧ SmoothAt p.map a ∧ ∀ᶠv in 𝓝 a, p.map v∉U
 

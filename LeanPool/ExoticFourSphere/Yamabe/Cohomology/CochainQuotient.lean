@@ -234,6 +234,7 @@ private theorem op_p_mk (n : ℤ) (a : TupleCochain X) : op (TupleCochain.p n) (
     (TupleCochain.p n a) :=
   mk_eq.mpr fun x => (mk_eq.mp (split_eq (mk a)) x).p n
 
+/-- The rational Alexander–Spanier complex given by tuple cochains modulo locally zero cochains. -/
 public def cochainComplex (X : Type*) [TopologicalSpace X] : RationalComplex where
   carrier := Cochains X
   d := op TupleCochain.d

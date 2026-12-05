@@ -105,6 +105,7 @@ structure AdmissibleBoundary (U : Set coordinatePlane) (x y : Interval) : Prop w
 variable {x y p q : Interval}
 variable {U : Set coordinatePlane} {G : Type} [Group G] {H : (timeParameter → coordinatePlane) → G}
 
+/-- Multiply the path transports around the four sides of the rectangle in order. -/
 def boundaryTransport (H : (timeParameter → coordinatePlane) → G) (x y : Interval) :=
    H (horizontalPath x y.lowerEndpoint) * H (verticalPath y x.upperEndpoint)
      * (H (horizontalPath x y.upperEndpoint))⁻¹ * (H (verticalPath y x.lowerEndpoint))⁻¹

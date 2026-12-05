@@ -359,6 +359,7 @@ lemma V_dilate (ha : 0 < a) (hp : |p| ≤ w) (hap : |a * p| ≤ w) (hn : 0 < s �
     rw [Real.log_mul ha.ne' (ht.resolve_left h)]
     ring
 
+/-- A common bound on the coefficient ratios needed in the surface estimate. -/
 def profileBound (s p : ℝ) : ℝ :=
   max (U s p)⁻¹ <|
   max (p^2 * U s p) <|

@@ -91,12 +91,13 @@ lemma rim_eq (a : MorseBlock f g c R) (s : 0 ≤ δ) :
     endpointOrExterior f (c-δ) (c+δ) (chartExterior g R) (blockEmbedding g R δ)
       = blockBoundary p q R δ := by
  ext y
- rw [blockBoundary, endpointOrExterior, mem_ofPred, mem_ofPred, blockEmbedding, a.mem y.prop.1,
-     show f (g y.val) = _ from (a.localForm y.val y.prop.1).eq_of_nhds,
+ change (f (g y.val) = c - δ ∨ f (g y.val) = c + δ ∨ g y.val ∈ chartExterior g R) ↔
+   (radiusSq y.val = R ∨ |morseForm y.val| = δ)
+ rw [a.mem y.prop.1, show f (g y.val) = _ from (a.localForm y.val y.prop.1).eq_of_nhds,
      add_right_inj, abs_eq s, sub_eq_add_neg, add_right_inj]
  tauto
 
-lemma mem_blockImage_iff (a : MorseBlock f g c R) (x : X) (m : x ∈ levelBand f (c-δ) (c+δ)) :
+lemma mem_blockImage_iff (a : MorseBlock f g c R) (x : X) (m : x ∈ levelBand f (c - δ) (c + δ)) :
     x ∈ range (blockEmbedding g R δ) ↔ x ∈ g '' closedCoordinateBall p q R := by
  constructor
  · rintro ⟨y, rfl⟩; exact ⟨_, y.prop.1, rfl⟩
@@ -160,8 +161,8 @@ lemma side_eq_intersection (a : MorseBlock f g c R)
       exact ⟨(z, t), congr_arg g (by rw [v, add_sub_cancel_left, e])⟩
 
 theorem realize_surgery (a : MorseBlock f g c R) (d : δ ∈ Ioo 0 R)
-   (lo : c-δ ∈ I) (hi : c+δ ∈ I)
-   (t : LevelTrivialization f (chartExterior g R) u (c-δ) I)
+   (lo : c - δ ∈ I) (hi : c + δ ∈ I)
+   (t : LevelTrivialization f (chartExterior g R) u (c - δ) I)
    (tr : ∀ᶠ S in 𝓝 R, R ≤ S → ∀ w, |w| ≤ δ → ∀ z,
      u (c + w, g (cornerParametrization S (-δ) z)) = g (cornerParametrization S w z)) :
     SortedLevelTrace f (c-δ) (c+δ) := by
@@ -176,7 +177,6 @@ theorem realize_surgery (a : MorseBlock f g c R) (d : δ ∈ Ioo 0 R)
       a.dimension
  have : CompactSpace (criticalBlock p q R δ) := isCompact_iff_compactSpace.mp
    (criticalBlock_compact p q R δ)
-
  apply critical_trace_is_surgery (d := blockEmbedding g R δ) a.dimension l t lo hi h j k u'
  · have F : Tendsto (radiusSqAt R δ) (𝓝 1) (𝓝 R) :=
        by simpa using (show ContinuousAt (radiusSqAt R δ) 1 by unfold radiusSqAt; fun_prop).tendsto
@@ -217,7 +217,7 @@ theorem trivialize_exterior_band
     (a : MorseBlock f g c R)
     (h : ∀ x ∈ restrictedLevel (chartExterior g R) f c, TransverseFlow f u x)
     (j : ∀ x ∈ restrictedLevel (chartExterior g R) f c,
-            ∀ᶠ z in 𝓝 (0,x), z.2 ∈ chartExterior g R ↔ u z ∈ chartExterior g R)
+            ∀ᶠ z in 𝓝 (0, x), z.2 ∈ chartExterior g R ↔ u z ∈ chartExterior g R)
     (r : ∀ z : cornerSphereProduct p q, ∀ᶠ w : (ℝ × ℝ) × cornerSphereProduct p q in 𝓝 ((R,0),z),
         u (w.1.2, middleCorner g w.1.1 w.2) = g (cornerParametrization w.1.1 w.1.2 w.2) ∧
           (R ≤ w.1.1 → middleCorner g w.1.1 w.2 ∈ restrictedLevel (chartExterior g R) f c)) :

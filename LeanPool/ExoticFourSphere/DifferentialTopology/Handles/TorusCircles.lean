@@ -82,7 +82,7 @@ lemma isCompact_axes : IsCompact axes :=
 
 lemma coordinateCircle_axes (r : TorusFactor) (x) :
     r.coordinateCircle x ∈ axes := by cases r<;>simp[axes]
-lemma diskInTorus_not_mem_axes {x} (m :‖x‖ ≤ 2) : diskInTorus x ∉ axes :=
+lemma diskInTorus_not_mem_axes {x} (m : ‖x‖ ≤ 2) : diskInTorus x ∉ axes :=
   not_or.mpr (diskInTorus_avoids_axes m)
 
 lemma axes_subset_puncturedTorus : axes ⊆ puncturedTorus := by

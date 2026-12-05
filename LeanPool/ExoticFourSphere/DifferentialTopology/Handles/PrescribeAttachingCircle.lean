@@ -32,6 +32,7 @@ variable {I : Type} [Finite I] {k h : I → ℕ}
 variable {J : Type} [Finite J] {s t : J → ℕ}
   {z : AttachingMaps s t X} {w : AttachingMaps t s Y}
 
+/-- Identify the fibers after commuting the components of the index sum. -/
 def reindexEuclidean (k : I → ℕ) (s : J → ℕ) :
     ∀ i,euclidean ((s ⊕ᵢ k) i) ≃ₗᵢ[ℝ] euclidean ((k ⊕ᵢ s) (Equiv.sumComm J I i))
   | .inl _ => .refl ..

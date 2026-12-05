@@ -44,7 +44,6 @@ lemma FingerDomain.exists_pairwise_disjoint_arcs (m : FingerDomain U V R B P T)
    · rintro j (rfl|b)
      · rw [update_self]; exact ⟨n, e⟩
      · rw[update_of_ne (ne_of_mem_of_not_mem b i)]; exact u _ b
-
    rw[pairwiseDisjoint_insert]
    constructor
    · intro j h l m b
@@ -78,7 +77,6 @@ lemma FingerDomain.exists_finger_chart_family (m : FingerDomain U V R B P T) :
  choose z b h l using fun i :↥d =>
      (v i.val i.prop).1.exists_chart_in_neighborhood (a i.val)
  refine ⟨↥d, inferInstance, z, ⟨h,?_⟩,?_⟩
-
  · exact fun i j n => Disjoint.mono (l _) (l _) (c i.prop j.prop (Subtype.coe_injective.ne n))
  · exact fun H k u => s H k (fun r i =>
        (v r i).2 H k (by simpa only[FingerChart.axis, b] using u ⟨r, i⟩))

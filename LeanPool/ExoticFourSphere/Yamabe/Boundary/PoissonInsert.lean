@@ -38,6 +38,7 @@ open scoped ContDiff Topology
 local notation "T" => UnitAddTorus (Fin 3)
 variable {X E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
+/-- An extension distance strictly between zero and the tube width. -/
 structure ExtensionProfile (t : Tube X T) (r : ℝ) where
   /-- Differential of `ExtensionProfile`, of type `ℝ`. -/
   d : ℝ

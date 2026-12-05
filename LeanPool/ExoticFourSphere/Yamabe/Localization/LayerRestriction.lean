@@ -51,6 +51,7 @@ abbrev Layer (s : Side) := ↥(layer s)
 namespace Layer
 
 open Classical in
+/-- The torus tube parametrization of the selected layer. -/
 def tube (s : Side) : Tube (Layer s) Tor3 where
   side := s
   width := 1/4

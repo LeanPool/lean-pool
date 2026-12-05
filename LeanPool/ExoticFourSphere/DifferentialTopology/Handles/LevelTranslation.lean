@@ -33,6 +33,10 @@ structure TransverseFlow (f : X → ℝ) (u : ℝ × X → X) (x : X) : Prop whe
  initial : (fun x => u (0,x)) =ᶠ[𝓝 x] id
  shiftsLevel : f ∘ u =ᶠ[𝓝 (0,x)] fun z => z.1 + f z.2
 
+/--
+A smooth motion initially equal to the identity whose time derivative increases the level at
+unit speed.
+-/
 def LocalLevelShift (f : X → ℝ) (u : ℝ × X → X) (x : X) :=
  SmoothAt u (0,x) ∧ (fun x => u (0,x)) =ᶠ[𝓝 x] id ∧
     differential (f ∘ u) (0, x) (1, 0) = 1

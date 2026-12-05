@@ -25,6 +25,7 @@ abbrev sphereOrientation := outward (splitLastAxis 2).equiv
 abbrev localSign (f : twoSphere → twoSphere) (x : twoSphere) : ℤˣ :=
     orientationSign sphereOrientation sphereOrientation f x
 
+/-- The isometry of the two-sphere induced by reflecting the last axis. -/
 abbrev reverseSphere : twoSphere → twoSphere :=
     sphereIsometry ((splitLastAxis 2).reflect.transition (splitLastAxis 2))
 

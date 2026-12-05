@@ -99,9 +99,11 @@ structure JetTraces (i : InteriorProblem p) where
 namespace JetTraces
 variable {i : InteriorProblem p} (a : JetTraces i)
 
+/-- Project the configuration jet to its tangential trace. -/
 def tangentialJet (k : ℕ) : i.Configurations →ᴬ[ℝ] Trace (M + 1 - k) TangentialFiber :=
   (Modes.map BoundaryFiber.tanL).toContinuousAffineMap.comp (a.configurationJets k)
 
+/-- Project the configuration jet to its normal gauge-algebra trace. -/
 def normalJet (k : ℕ) : i.Configurations →ᴬ[ℝ] Trace (M + 1 - k) GaugeAlgebra :=
   (Modes.map BoundaryFiber.normalL).toContinuousAffineMap.comp (a.configurationJets k)
 

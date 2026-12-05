@@ -63,12 +63,17 @@ lemma annulus_big : IsConnected outerAnnulus := by
       obtain ⟨u, rfl⟩ := subset_of_eq cone_range.symm d
       refine mem_image_of_mem _ (show u ∈ _ from ⟨mem_univ _,?_⟩); rw [mem_closedBall_zero_iff,
         norm_cone] at k; rw [mem_ball_zero_iff, norm_cone] at b
-      exact ⟨Real.exp_le_exp.mp (by rw [Real.exp_zero]; exact le_of_not_gt b),
-       Real.exp_le_exp.mp (by rw [Real.exp_log (by norm_num)]; exact k)⟩
-    rintro ⟨u, k, rfl⟩; refine ⟨?_,?_⟩
-    · rw [mem_closedBall_zero_iff, norm_cone]; exact le_trans (Real.exp_le_exp.mpr k.2.2)
-      (Real.exp_log (by norm_num : (0 : ℝ)<3)).le
-    rw [mem_ball_zero_iff, norm_cone]; exact not_lt.mpr (Real.exp_zero ▸ Real.exp_le_exp.mpr k.2.1)
+      refine ⟨Real.exp_le_exp.mp ?_, Real.exp_le_exp.mp ?_⟩
+      · rw [Real.exp_zero]
+        exact le_of_not_gt b
+      · rw [Real.exp_log (by norm_num)]
+        exact k
+    rintro ⟨u, k, rfl⟩
+    refine ⟨?_, ?_⟩
+    · rw [mem_closedBall_zero_iff, norm_cone]
+      exact (Real.exp_le_exp.mpr k.2.2).trans (Real.exp_log (by norm_num)).le
+    · rw [mem_ball_zero_iff, norm_cone]
+      exact not_lt.mpr (Real.exp_zero ▸ Real.exp_le_exp.mpr k.2.1)
   rw [h]; refine (isConnected_univ.prod (isConnected_Icc (Real.log_nonneg ?_))).image _
     cone_open.continuous.continuousOn; norm_num
 lemma disjoint_inner_exterior : Disjoint innerSet exteriorSet := by
@@ -99,16 +104,20 @@ lemma mem_initialBand (x : PlaneProduct) :
   constructor
   · rintro ⟨z, ⟨v, m⟩, q⟩; rw [← show (z.1.1, expPolar (z.1.2, z.2))
     = x from OnePoint.coe_injective q]
-    change ‖z.1.1‖ ≤ _ ∧ _; exact ⟨(mem_solid _).1 v, by simp only [norm_cone]; exact (exp_range
-      _).1 m⟩
+    change ‖z.1.1‖ ≤ _ ∧ _
+    refine ⟨(mem_solid _).1 v, ?_⟩
+    simp only [norm_cone]
+    exact (exp_range _).1 m
   rintro ⟨b, h⟩
   obtain ⟨⟨u, t⟩, m⟩ := (subset_of_eq cone_range.symm) (show x.2 ∈ ({0}ᶜ
     : Set _) from norm_pos_iff.mp
     (lt_of_lt_of_le (by norm_num [innerRadius] : 0< innerRadius) h.1))
   refine ⟨((x.1, u), t), ⟨(mem_solid _).mpr b, (exp_range t).mpr ?_⟩,
     congrArg point (Prod.ext rfl m)⟩
-  rw [← (show Real.exp t = ‖x.2‖ from (norm_cone (u, t)).symm.trans (congrArg Norm.norm m))] at
-    h; exact h
+  have normEqual : Real.exp t = ‖x.2‖ :=
+    (norm_cone (u, t)).symm.trans (congrArg Norm.norm m)
+  rw [normEqual]
+  exact h
 lemma exists_preimage (x : PlaneProduct) (p : point x ∈ Rect.closed 1 1)
     (k : point x ∈ outerAnnulus) :
     ∃ v, point x = standardAttachment v := by
@@ -155,11 +164,16 @@ theorem join_pro : h.initialCell.Compatible initialGraph (⋃₀ initialCollapse
   rw [union_collapseSets]; constructor
   · intro x y k t; apply CompactGraph.refl_iff.mpr
     change bandEmbedding ((circlePoint x, y), k) ∈ outerAnnulus ∧ _
-    exact ⟨(mem_strip _ 1 3 outerRadius).2 ⟨⟨by change ‖circlePoint x‖
-      ≤ _; rw [norm_ring]; norm_num,
-      by change 1 ≤‖circlePoint x‖; exact (norm_ring x).ge⟩, (norm_cone ..) ▸ ((exp_range k).1
-        t).2⟩,
-      by change _ = H.attachingMap _; rw [h.chart]; rfl⟩
+    refine ⟨(mem_strip _ 1 3 outerRadius).2 ⟨⟨?_, ?_⟩,
+      (norm_cone ..) ▸ ((exp_range k).1 t).2⟩, ?_⟩
+    · change ‖circlePoint x‖ ≤ 3
+      rw [norm_ring]
+      norm_num
+    · change 1 ≤ ‖circlePoint x‖
+      exact (norm_ring x).ge
+    · change _ = H.attachingMap _
+      rw [h.chart]
+      rfl
   · rintro _ ⟨⟨z, ⟨c, v⟩, rfl⟩, a⟩; apply mem_image_of_mem _
       (show z ∈ boundaryTorus ×ˢ _ from ⟨(mem_boundaryTorus _).2 (le_antisymm ((mem_solid _).1
         c) ((mem_strip _ 1 3 outerRadius).1 a).1.2), v⟩)
@@ -204,7 +218,8 @@ theorem heart_m : radialPoint 1 ∈ frontier innerSet := by
   rw [frontier, show interior innerSet = _ from Rect.interior_box zero_lt_one (by norm_num
     [innerRadius] : 0< innerRadius), (show IsCompact innerSet from Rect.compact 1 innerRadius)
     |>.isClosed.closure_eq]
-  constructor; exact (inner_mark zero_le_one).2 le_rfl
+  constructor
+  · exact (inner_mark zero_le_one).2 le_rfl
   unfold radialPoint; rw [Rect.mem_openBox]; simp
 theorem exterior_m : radialPoint 3 ∈ frontier exteriorSet := by
   unfold exteriorSet; rw [frontier_compl, frontier]; constructor
@@ -233,13 +248,15 @@ def initialStage (u : f H) : SubdivisionStage f where
  disjoint_balls := fun _ _ t => (t (Subsingleton.elim ..)).elim
  exact_cover x t := by
    rw [union_collapseSets, iUnion_const]
-   by_cases e : x ∈ exteriorSet; exact Or.inl (.inr e)
+   by_cases e : x ∈ exteriorSet
+   · exact Or.inl (.inr e)
    have v : x ∈ Rect.openBoxes 3 outerRadius := not_not.mp e
    obtain ⟨x, w, rfl⟩ := v
    have v : ‖x.1‖<3 ∧ ‖x.2‖<outerRadius := ⟨mem_ball_zero_iff.mp w.1, mem_ball_zero_iff.mp w.2⟩
    have V : ‖x.1‖ ≤ 1 := le_of_not_ge fun i => t ((mem_strip x 1 3 outerRadius).2 ⟨⟨v.1.le, i⟩,
      v.2.le⟩)
-   by_cases q : innerRadius ≤‖x.2‖; exact Or.inr ((mem_initialBand _).2 ⟨V, q, v.2.le⟩)
+   by_cases q : innerRadius ≤ ‖x.2‖
+   · exact Or.inr ((mem_initialBand _).2 ⟨V, q, v.2.le⟩)
    exact Or.inl (.inl (Rect.mem_closed.2 ⟨V, le_of_not_ge q⟩))
  disjoint_collapseSets := by
    intro i t j u v; rcases t with t|t <;> rcases u with u|u <;> simp_all only

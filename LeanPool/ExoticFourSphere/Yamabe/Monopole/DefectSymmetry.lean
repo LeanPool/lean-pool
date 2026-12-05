@@ -90,6 +90,7 @@ def delta (B : Spinor → Spinor →L[ℝ] ℝ)
     (v : Spinor) (w : Fin 4 → Spinor) (F : DualityComponents GaugeAlgebra) : ℝ :=
   (skew B v (w 0) (w 1) + skew B v (w 2) (w 3)) + B v (both (F 0) 2 v)
 
+/-- The complex skew combination of the two pairs of frame directions. -/
 def gamma (B : Spinor → Spinor →L[ℝ] ℂ)
     (v : Spinor) (w : Fin 4 → Spinor) (F : DualityComponents GaugeAlgebra) : ℂ :=
   ((skew B v (w 0) (w 2) - skew B v (w 1) (w 3)) +
@@ -267,6 +268,7 @@ lemma eta_natural : NaturalReal eta where
   anti v w := by
     rw [eta_eq, eta_eq, inner_j_j, ← inner_conj_symm, Complex.conj_im]
 
+/-- The complex alternating pairing viewed as a real bilinear map. -/
 def om : Spinor →L[ℝ] Spinor →L[ℝ] ℂ :=
   (ContinuousLinearMap.restrictScalarsL ℂ Spinor ℂ ℝ ℝ).comp (omega.restrictScalars ℝ)
 

@@ -28,6 +28,7 @@ variable {I J D : Type} [Finite I] [Finite J] [Finite D]
 variable {p q : ℕ} {f : UniformAttachingMaps I p q X} {g : UniformAttachingMaps I q p Y}
     {c : X → Y}
 
+/-- Identify each Euclidean fiber of the sum of two constant families with its common model. -/
 def constantIndexEquiv (J D : Type) (p) :
     ∀ i, euclidean ((constantIndex J p ⊕ᵢ constantIndex D p) i) ≃ₗᵢ[ℝ] euclidean p
   | .inl _ => .refl ..

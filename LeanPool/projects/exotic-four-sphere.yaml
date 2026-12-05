@@ -27,15 +27,16 @@ main_results:
     There exists a smooth four-manifold homeomorphic to the standard four-sphere
     and admitting no diffeomorphism to it.
   source_ref: >-
-    OpenAI, Exotic four-spheres and the smooth Poincaré conjecture, Scope, paragraph 2.
-    The witness is OAI.Yamabe.exotic_four_sphere_exists in lean/OAI/Yamabe/ExoticSphere.lean.
+    OpenAI, Exotic four-spheres and the smooth Poincaré conjecture, Scope, line 16.
+    The witness is OAI.Yamabe.exotic_four_sphere_exists in lean/OAI/Yamabe/ExoticSphere.lean, line 40.
 - declaration: ExoticFourSphere.Geometry.SmoothPoincare.smooth_dimension_four_false
   informal: >-
     The statement that every Hausdorff smooth four-manifold homotopy equivalent
     to the standard four-sphere is diffeomorphic to it is false.
   source_ref: >-
-    OpenAI, Exotic four-spheres and the smooth Poincaré conjecture, Comparator links.
-    The target is in lean/ComparatorChallenges/SmoothPoincare.lean, lines 35–42.
+    OpenAI, Exotic four-spheres and the smooth Poincaré conjecture, Scope, line 14.
+    The proof is OAI.Geometry.SmoothPoincare.smooth_dimension_four_false in
+    lean/OAI/Geometry/SmoothPoincare.lean, line 71.
 tags:
 - differential-topology
 - four-manifolds

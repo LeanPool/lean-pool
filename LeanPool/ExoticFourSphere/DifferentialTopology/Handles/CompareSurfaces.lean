@@ -60,7 +60,6 @@ lemma transverse_eq (a : x ∈ C.planeChartSource) (i : p ∈ C.sites) (j : z.co
 lemma InclusionRelation.unique_image {v : C.ambientSurface} {w u : D.ambientSurface}
     (a : InclusionRelation C D z v w) (b : InclusionRelation C D z v u) : w = u := by
  suffices ∀ {s}, InclusionRelation C D z s u → v = s → w = u from this b rfl
-
  clear b; intro s b
  rcases a with ⟨m, n⟩|⟨i, j, h⟩ <;>rcases b with ⟨a, k⟩|⟨c, d, g⟩ <;>intro q
  · cases C.diffeoOn_planeInclusion.injOn m a q; rfl
@@ -135,7 +134,7 @@ lemma diffeoOn_surface : DiffeoOn (C.inclusion D z) C.surface :=
      (D.puncturedPlane_subset_chart (a.contained d))⟩
    exact ⟨_, InclusionRelation.whisk u (a.sitesMapTo _ u) (puncturedTorus_subset_chart d)⟩
 
-lemma inclusion_agrees_near_base (m:x∈C.puncturedDisk):
+lemma inclusion_agrees_near_base (m : x ∈ C.puncturedDisk) :
     C.inclusion D z∘C.planeInclusion=ᶠ[𝓝 x] D.planeInclusion∘z.parametrize :=
    ((C.open_planeChartSource.eventually_mem <| C.puncturedDisk_subset_chart m).and <|
       z.continuous_parametrize.continuousAt.eventually (D.open_planeChartSource.eventually_mem
@@ -151,7 +150,6 @@ lemma image_surface_eq :
       D.planeInclusion '' (z.parametrize '' C.puncturedDisk) ∪ ⋃p ∈ C.sites,
         D.torusInclusion (z.compose p) '' puncturedTorus := by
  rw[surface, handles, image_union, image_iUnion₂,←image_comp,←image_comp]
-
  congr 1
  · exact EqOn.image_eq (fun _ i => (a.inclusion_agrees_near_base i).eq_of_nhds)
  refine iUnion₂_congr fun _ h =>?_

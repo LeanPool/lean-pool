@@ -64,6 +64,7 @@ instance : SmoothGroup SO4 where
     simp only [he]
     exact (Smooth.of_contDiff adj.toContinuousLinearEquiv.contDiff).comp smooth_mat
 
+/-- The rotation action on four-space viewed as a smooth homomorphism to linear equivalences. -/
 def gl : SO4 →G (E4 ≃L[ℝ] E4) where
   toFun R := (val R).toContinuousLinearEquiv
   map_one' := rfl

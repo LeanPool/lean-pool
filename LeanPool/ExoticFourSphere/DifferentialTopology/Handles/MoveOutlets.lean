@@ -92,7 +92,6 @@ lemma image_surface_eq_surfaceOver {T : HandleSites} (b : z.compose '' T.sites =
     T.inclusion C z '' T.surface = C.surfaceOver z.closedDisk := by
  rw[(CompatibleSites.compatible_of_image_eq b).image_surface_eq, surfaceOver, handles, ←b,
    biUnion_image]
-
  have h : z.parametrize '' T.puncturedDisk = z.closedDisk ∩ C.puncturedPlane := by
    ext; rw[ScaledDisk.mem_image_iff, mem_inter_iff, ScaledDisk.closedDisk,
      ScaledDisk.mem_image_iff, puncturedDisk,

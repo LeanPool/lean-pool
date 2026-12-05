@@ -26,7 +26,7 @@ variable {X : Type}
 def AgreeOutside (U Z D : Set X) : Prop := U ∩ Dᶜ = Z ∩ Dᶜ
 
 variable {U V W D Z : Set X}
- {G : Type}[Group G] {H J : (timeParameter → X) → G} {f : timeParameter → X}
+ {G : Type} [Group G] {H J : (timeParameter → X) → G} {f : timeParameter → X}
 omit [TopologicalSpace X] [SmoothRetract X] in
 lemma AgreeOutside.mem_iff (e : AgreeOutside U Z D) {x : X}
  (i : x ∉ D) : x ∈ U ↔ x ∈ Z :=
@@ -44,7 +44,7 @@ omit [SmoothRetract X] [TopologicalSpace X] in lemma AgreeOutside.mono_support (
  AgreeOutside U Z V := e.inter_eq (disjoint_compl_left.mono_right d)
 
 omit [TopologicalSpace X] [SmoothRetract X] in lemma agreeOutside_of
-   (i :∀ x, x ∉ D → (x ∈ U ↔ x ∈ Z)) : AgreeOutside U Z D :=
+   (i : ∀ x, x ∉ D → (x ∈ U ↔ x ∈ Z)) : AgreeOutside U Z D :=
  Set.ext fun _ => ⟨fun a => ⟨(i _ a.2).1 a.1, a.2⟩, fun a => ⟨(i _ a.2).2 a.1, a.2⟩⟩
 
 lemma IsProductPatch.productPatch_of_agreeOutside (m : IsProductPatch U W)
@@ -85,7 +85,7 @@ def restrictedChord (U A B : Set X) (f : timeParameter → X) (a b : timeParamet
 
 variable {L A B : Set X}
 
-lemma stableRelation_of_restriction (c : ExteriorChord U f) (v :∀ t, f t ∉ L)
+lemma stableRelation_of_restriction (c : ExteriorChord U f) (v : ∀ t, f t ∉ L)
  (l : IsProductPatch U A) (r : IsProductPatch U B)
  (n : L ⊆ D)
  (d : Disjoint A D) (e : Disjoint B D)
@@ -104,7 +104,7 @@ lemma stableRelation_of_restriction (c : ExteriorChord U f) (v :∀ t, f t ∉ L
 
 lemma exists_stable_chord_relation (c : RegularChord U f)
  (l : IsClosed L)
- (v :∀ t, f t ∉ L) :
+ (v : ∀ t, f t ∉ L) :
  ∃ D ∈ 𝓝ˢ L,∃ y, StableChordRelation U L D f y := by
  obtain ⟨E, h, D, i, m⟩ := Filter.disjoint_iff.mp (disjoint_nhdsSet_nhdsSet
      (isCompact_range c.continuous).isClosed l

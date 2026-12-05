@@ -47,6 +47,7 @@ omit [TopologicalSpace X] [TopologicalSpace Y] v in
 lemma second_mem_puncture : a ∈ puncture t := fun k => n ((show a
   = t from k) ▸ mem_insert_of_mem _ (mem_singleton _))
 
+/-- Restrict the chart map to the source and target punctures. -/
 def puncturedMap : (puncture e) → (puncture t) := fun x => ⟨c.f x.val,
   mem_preimage.mp ((c.preimage_puncture n e v).symm ▸ x.prop)⟩
 /-- The puncture homeomorphism between the spaces in `(puncture e) ≃ₜ (c.f ⁻¹' puncture t)`. -/

@@ -127,6 +127,7 @@ theorem ray (x : E) (t : ℝ) (h : x ∈ unitSphereSet E) (b : 0 ≤ t) : ‖t �
 
 -- Work polar with graphs (cone construction). Add center point manually, so works
 -- even for dimension zero.
+/-- Extend the boundary correspondence along rays of equal radius, pairing the two origins. -/
 def radial (p : CompactGraph (unitSphereSet E) (unitSphereSet E)) (x y : E) := x = 0 ∧ y = 0 ∨
     ∃ a b : E, p.rel a b ∧ ∃ t ∈ Icc (0 : ℝ) 1, x = t • a ∧ y = t • b
 

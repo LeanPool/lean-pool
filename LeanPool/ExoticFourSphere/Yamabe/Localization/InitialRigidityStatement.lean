@@ -33,6 +33,7 @@ open scoped NormedInstances
 venues X E
 variable (X)
 
+/-- The rigidity statement for the specified regular solutions and almost Kähler data. -/
 abbrev Rigidity : Prop :=
   ∀ (a : X → TwistedAlmostKahler E) {q : Equation X} {B C : Bundle X SpinGaugeGroup} {z z'
     : Configuration X},

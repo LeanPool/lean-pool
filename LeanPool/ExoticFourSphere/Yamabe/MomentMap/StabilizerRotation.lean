@@ -274,6 +274,7 @@ def spin3 (g : SpecialUnitaryRotation) (u : Fin 3 → ℂ) : Fin 3 → ℂ :=
     -Real.sqrt 2 * a * conj b * u 0 + (a ^ 2 - b * conj b) * u 1 + Real.sqrt 2 * a * b * u 2,
     conj b ^ 2 * u 0 - Real.sqrt 2 * a * conj b * u 1 + a ^ 2 * u 2]
 
+/-- Apply the selected factor rotation to the corresponding spinor coefficient index. -/
 def turn (k : Fin 3) (g : SpecialUnitaryRotation) (v : CoefficientSpace) : CoefficientSpace
   | .inl (a, b, c) =>
       if k = 0 then spin2 g (fun i => v (.inl (i, b, c))) a

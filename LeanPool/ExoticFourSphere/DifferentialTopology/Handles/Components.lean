@@ -27,6 +27,7 @@ variable {X Y Z : Type}
  [TopologicalSpace Y] [SmoothRetract Y] [CompactSpace Y]
  [TopologicalSpace Z] [SmoothRetract Z] [CompactSpace Z]
 
+/-- The two colorings extend to a continuous coloring of a compact Hausdorff trace presentation. -/
 def ExtendsColoring (a : X → Bool) (b : Y → Bool) (t : Trace X Y) :=
   ∃ W : CompactHausdorff, ∃ i : X → W, ∃ j : Y → W, ∃ h u v,
     ContinuousInjection.trace (i := i) (j := j) u v = t ∧

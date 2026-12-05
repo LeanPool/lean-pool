@@ -33,6 +33,7 @@ public noncomputable section
 
 local notation "M" => Spinor →L[ℝ] Spinor
 
+/-- The covering gauge group action on the model of the spinor doublet. -/
 @[expose] def ρ : CoveringGaugeGroup →* M where
   toFun g := (Spinor.gaugeLift0 g).toContinuousLinearMap
   map_one' := by rw [map_one]; rfl

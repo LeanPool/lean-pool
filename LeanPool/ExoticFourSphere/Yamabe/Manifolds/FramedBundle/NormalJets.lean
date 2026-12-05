@@ -31,6 +31,7 @@ namespace FramedBundle
 
 variable (P : FramedVectorBundle X T E) (t : Tube X T)
 
+/-- The jet operator agrees with the chosen normal coefficient in the tube frame. -/
 @[expose]
 def NormalJetSpec (m i : ℕ) (L : P.bundle.SobolevSections m →L[ℝ] Trace (m - i) E) : Prop :=
   ∀ u : P.bundle.SobolevSections m, (L u).coef = coeff t.side (P.inTubeFrame t u) i
@@ -67,6 +68,7 @@ namespace BundleGluing
 
 variable (P : VectorBundleGluing A B X T E) (g : Glue A B X T)
 
+/-- The two components of the splitting operator agree with the restrictions of the section. -/
 @[expose]
 def splitSpec (m : ℕ)
     (L : P.whole.bundle.SobolevSections m →L[ℝ] P.left.bundle.SobolevSections m ×

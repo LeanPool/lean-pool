@@ -30,6 +30,7 @@ variable {I : Type}
 
 /-! ## Compactness of a family of layers -/
 
+/-- Package the compact pieces over the parameter stage as a countably indexed family. -/
 def compactLayerFamily (S : LayerFamily I) (s : ParameterStage I) :
     CompactFamily ℕ s.parameters S.W where
   X k := (S.layer k).Configuration

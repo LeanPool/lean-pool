@@ -107,6 +107,7 @@ private lemma proj_ad {g : CoveringGaugeGroup} {a : A} (h : IsAdjointAction g a)
   rw [proj_def, proj_def, h.last, h.pr, Sp1.quat_ad, mul_add, add_mul,
     ← Quaternion.coe_commutes, mul_assoc (GaugeAlgebra.last v : ℍ), Sp1.mul_star, mul_one]
 
+/-- Act by left quaternion multiplication on the selected component and fix its complement. -/
 @[expose] def left (i : Fin 3) (g : CoveringGaugeGroup) : A :=
   1 + embed i ∘L (ContinuousLinearMap.mul ℝ ℍ (CoveringGaugeGroup.pr i g) - 1) ∘L proj i
 

@@ -42,6 +42,7 @@ def basedClosure {b x y} (a : PathClass (X := X) b x) (c : PathClass b y)
  a.trans (d.trans c.symm)
 
 open Classical in
+/-- Close a path at the selected basepoint using paths chosen in its connected component. -/
 def pathToLoopClass (b : X) {x y : X} (p : Path x y) :=
  if w : Joined b x then
    basedClosure (mk w.somePath) (mk (w.trans ⟨p⟩).somePath) (mk p)
@@ -79,6 +80,7 @@ lemma pathToLoopClass_detect (b : X) {x y : X} (w : Joined b x)
  exact fun e => by rw [e]
 
 open Classical in
+/-- Read a continuous path as the class of its based closure. -/
 def loopTransport (b : X) (p : timeParameter → X) : BasedLoopClass b :=
    if c : Continuous p then pathToLoopClass b (toPath (U := univ) ⟨c, by simp⟩)
    else 1

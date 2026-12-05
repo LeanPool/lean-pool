@@ -30,6 +30,7 @@ def ray (s : Sector) : ToricCorner.Ray where
   pace := if s.edge.deep then .deep
     else if s.edge.block = false ∧ s.cuff = 0 then .special else .ordinary
 
+/-- Express the sector in toric coordinates using its adjacent rays and frame. -/
 def toricLabel (s : Sector) : ToricCorner.Sector :=
   let F := s.frame.adj
   ⟨s.ray, s.prev.ray.rev, !![F.a, F.b; F.c, F.d], decide (s.fan = 4)⟩

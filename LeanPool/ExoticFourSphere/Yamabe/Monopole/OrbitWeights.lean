@@ -17,6 +17,7 @@ namespace Yamabe.Monopole.Orbit
 
 open CalibratedOrbit
 
+/-- The integer-valued angle weights of the regular and two singular orbit labels. -/
 @[expose] def orbitWeightAngles : CalibratedOrbit → TorusAngles
   | .regularOrbit => ![1,1,1,0]
   | .plus => ![0,1,0,-1]

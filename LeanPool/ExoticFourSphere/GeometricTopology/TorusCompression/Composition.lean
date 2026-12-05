@@ -74,7 +74,9 @@ omit [Finite ι] [∀ (i : ι), Finite (κ i)] in
 lemma drilledTorus_comp : (TorusCompression.composeTori p q).drilledTorus
   = p.drilledTorus ∪ ⋃ i, childRegion p q i := by
  ext x; constructor
- · intro h; by_cases H : x ∈ p.drilledTorus; exact Or.inl H
+ · intro h
+   by_cases H : x ∈ p.drilledTorus
+   · exact Or.inl H
    have i := (TorusCompression.composeTori p q).floor_sub h
    obtain ⟨t, t'⟩ := mem_iUnion.mp (show x ∈ ⋃ i, interior (p.charts i).solidImage from
      Classical.byContradiction (fun t => H ⟨i, t⟩))

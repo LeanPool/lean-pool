@@ -163,6 +163,7 @@ theorem overlap {x y : UnitSphere E × Ray} (e : outward r x = inward r y) :
  exact ⟨_, Prod.ext k (Subtype.ext (eq_zero_of_rate_eq_one p _ j.symm)),
    Prod.ext rfl (Subtype.ext (eq_zero_of_rate_eq_one p _ s.symm))⟩
 
+/-- Normalize a vector of positive norm to the unit sphere. -/
 def direction {x : E} (h : 0 < ‖x‖) : UnitSphere E :=
  ⟨‖x‖⁻¹ • x, mem_sphere_zero_iff_norm.mpr (by rw [norm_smul, Real.norm_eq_abs,
    abs_of_nonneg (by positivity), inv_mul_cancel₀ h.ne'])⟩

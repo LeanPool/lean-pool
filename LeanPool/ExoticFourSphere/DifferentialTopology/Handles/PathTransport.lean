@@ -79,6 +79,7 @@ lemma ContinuousInto.link (a : ContinuousInto p U) (b : ContinuousInto q U) (e :
     · exact a.mapsInto _
     · exact b.mapsInto _
 
+/-- The linear path in the time interval joining its two given endpoints. -/
 def intervalSegment (a b t : timeParameter) : timeParameter :=
  ⟨(1 - t.val)*a.val + t.val*b.val,
    (convex_Icc _ _ (𝕜 := ℝ) a.prop b.prop

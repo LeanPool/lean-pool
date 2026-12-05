@@ -198,6 +198,7 @@ private theorem excess_near (L : ℝ) :
   rw [s.excess_gauge, he hn, ← mul_pow, mul_assoc (1000*L^2)]
   gcongr
 
+/-- The secondary inequality for the horizontal part of the calibration prescription. -/
 @[expose] public def Secondary (L K : ℝ) : Prop :=
   ∀ h, s.low ≤ h → h ≤ L → ∀ t v,
     ‖partH (s.prescription t h v)‖^2 ≤

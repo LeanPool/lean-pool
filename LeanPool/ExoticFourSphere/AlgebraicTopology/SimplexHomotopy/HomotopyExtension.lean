@@ -75,6 +75,7 @@ lemma extend_at_endpoint (f : C(I × X, Y)) (g : C(X, Y)) (u : C(I × X, Y))
 end RadialExpansion
 namespace SkeletalHomotopy
 variable {X : Type} [TopologicalSpace X] (x : X) (n : ℕ)
+/-- Every based simplex contracts to the constant simplex relative to its boundary. -/
 def NullHomotopicRelBoundary :=
     ∀ (f : BasedSimplex x n), f.act.HomotopicRel (BasedSimplex.constValue x n).act (boundary n)
 variable {x n} {p : ℕ → Prop}

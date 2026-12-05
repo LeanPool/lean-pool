@@ -32,6 +32,7 @@ open Filter Topology
 
 variable {X : Type} [TopologicalSpace X] [Space X] {B : Bundle X SpinGaugeGroup}
 
+/-- Every sign character of the symbol automorphism induced by the gauge evaluates to one. -/
 @[expose] def Positive (B : Bundle X SpinGaugeGroup) (u : X → SpinGaugeGroup) : Prop :=
   ∃ hu : B.Gauge B ⊤ u, ∀ χ : SymbolAutomorphisms B →* ℤˣ, χ (gaugeAutomorphism hu) = 1
 

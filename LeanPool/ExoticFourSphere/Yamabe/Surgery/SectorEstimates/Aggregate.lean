@@ -99,6 +99,7 @@ variable {X E : Type} [TopologicalSpace X] [Space X] [Model X E]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [MeasurableSpace X]
 
+/-- The Sobolev estimate on the given box for functions controlled by the specified energy. -/
 @[expose] public def BoxSobolev (g : Riemannian X) (A : Set X) (k : ℝ) : Prop :=
   ∀ f e : X → ℝ, Smooth 1 f → Continuous e →
     (∀ x, f x ^ 2 ≤ e x ∧ ∀ v, (diff f x v)^2 ≤ g x v v * e x) →

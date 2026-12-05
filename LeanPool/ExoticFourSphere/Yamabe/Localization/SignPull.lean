@@ -35,6 +35,7 @@ open Set Filter Topology
 
 variable {X Y Z : Type} [Zero Z]
 
+/-- Push a field forward using a preimage in the given set, with value zero outside its image. -/
 def push (q : X → Y) (U : Set X) (f : X → Z) (y : Y) : Z := by
   classical exact if h : y ∈ q '' U then f h.choose else 0
 

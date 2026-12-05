@@ -30,6 +30,10 @@ variable {P X Y : Type*} [TopologicalSpace P]
   [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
+/--
+The family is smooth in the evaluated variable with continuous evaluation and derivative at the
+given point.
+-/
 def SmoothFamilyAt (f : P → X → Y) (p : P) (x : X) : Prop :=
   ContDiffAt ℝ ∞ (f p) x ∧
     ContinuousAt (fun w : P × X => f w.1 w.2) (p,x) ∧

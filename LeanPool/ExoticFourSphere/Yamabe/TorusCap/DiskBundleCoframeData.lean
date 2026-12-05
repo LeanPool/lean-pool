@@ -25,6 +25,7 @@ namespace Yamabe.TorusCap
 open Fredholm Manifolds Monopole DiskBundle
 open scoped Yamabe.NormedInstances
 
+/-- Smoothness identities for the rotating disk-bundle coframe and shift. -/
 structure CoframeIdentities : Prop where
   sm_rot01SO {n} : Smooth n rot01SO
   sm_rot12SO {n} : Smooth n rot12SO

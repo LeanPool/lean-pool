@@ -31,7 +31,7 @@ lemma restrictToInterval_cast {p : ℝ → X} {s : ℝ} (i : s ∈ Ioo (0 : ℝ)
 
 lemma EndpointChart.eventually_avoids_obstacles {A : Set X} {Z : Set fingerCoordinates} {e : ℝ}
     (a : EndpointChart U A g e Z) (n : IsClosed L)
-    (i : ThickeningAt g p e) (u : g (e, 0) ∉ L) (e': e = 0 ∨ e = 1) :
+    (i : ThickeningAt g p e) (u : g (e, 0) ∉ L) (e' : e = 0 ∨ e = 1) :
     ∀ᶠt in 𝓝 e, MeetsOnlyAtEnds p ((V \ U)∪L) t:=by
  filter_upwards [i.agreesOnZero, a.eventually_outside_iff_endpoint,
    i.immersionAt.smoothAt.continuousAt.eventually
@@ -51,7 +51,7 @@ lemma FingerPath.path_mapsTo_domain (k : FingerPath d p) (m : FingerDomain U V R
  exact m.subset (restrictToInterval_cast ⟨e, w⟩ k.chord.interiorMapsTo)
 
 omit [SmoothRetract X] [TopologicalSpace X] in lemma interior_avoids_obstacles {M
-  : Set X} (i :∀ t ∈ timeInterval, MeetsOnlyAtEnds p M t) (y : timeParameter) (j
+  : Set X} (i : ∀ t ∈ timeInterval, MeetsOnlyAtEnds p M t) (y : timeParameter) (j
   : y ∈ interiorTimes) : p y.val ∉ M :=
  fun z => (i _ y.prop z).elim (show y.val ≠ 0 from (show 0 < y.val from j.1).ne')
     (show y.val ≠ 1 from (show y.val < 1 from j.2).ne)
@@ -71,7 +71,6 @@ lemma FingerRequest.exists_embedded_path (m : FingerDomain U V R B P T)
    (by rwa[←v.apply_zero, ←w.apply_zero]) m.dimension (by decide)
    (m.dimensionBound.union f) (by decide)
    (l.eventually_avoids_obstacles c v i (.inl rfl)) (r.eventually_avoids_obstacles c w j (.inr rfl))
-
  have t := compactOpenNhds_open isCompact_Icc Subset.rfl m.openOuter
           (u.path_mapsTo_domain m (v.apply_zero ▸ l.center_mem) (w.apply_zero ▸ r.center_mem))
  have s : Tendsto restrictToInterval (compactOpenNhds timeInterval q) (compactOpenNhds univ
@@ -96,8 +95,8 @@ lemma FingerRequest.exists_embedded_path (m : FingerDomain U V R B P T)
  · exact j (D.apply_zero.symm ▸ y)
 
 lemma FingerPath.panel_incidence_near_axis (m : FingerDomain U V R B P T)
- (k : FingerPath d p) (l :∀ t ∈ timeInterval, p t ∉ P)
- (e :∀ t ∈ timeInterval, ThickeningAt g p t)
+ (k : FingerPath d p) (l : ∀ t ∈ timeInterval, p t ∉ P)
+ (e : ∀ t ∈ timeInterval, ThickeningAt g p t)
  (i : EndpointChart U d.leftRegion g 0 fixedPanel) (j : EndpointChart U d.rightRegion g 1
    movingPanel) :
    ∀x∈fingerAxisSegment,∀ᶠz in 𝓝 x,HasPanelIncidence U V R B P g z:=by
@@ -114,7 +113,6 @@ lemma FingerPath.panel_incidence_near_axis (m : FingerDomain U V R B P T)
             fun _ m n => (m n).elim
     exact ((k 0).and (k 1)).mono fun _ m => ⟨fun j => m.1 j.1, fun j => m.2 j.1⟩
  rcases u.1.eq_or_lt with y|y
-
  · subst t
    filter_upwards [a, i.localModel, h.eventually (d.leftPatch.productPatch.isOpen.eventually_mem
      i.center_mem)]
@@ -140,7 +138,7 @@ lemma FingerPath.panel_incidence_near_axis (m : FingerDomain U V R B P T)
 
 lemma FingerRequest.exists_disjoint_framed_arc (d : FingerRequest U R B)
  (m : FingerDomain U V R B P T)
- (c : IsClosed L) (l : CountablyParametrized 1 L) (s : (L\U).Finite) :
+ (c : IsClosed L) (l : CountablyParametrized 1 L) (s : (L \ U).Finite) :
  ∃ g, FramedFingerArc U V R B P g ∧ d.ForcesCommutation (axisPath g) ∧ Disjoint (arcImage g) L := by
  classical
  have a := d.leftPatch.productPatch
@@ -158,7 +156,6 @@ lemma FingerRequest.exists_disjoint_framed_arc (d : FingerRequest U R B)
  have e : HasDimension X (1 + finrank ℝ normalThreeSpace) := by simpa[normalThreeSpace,
    coordinatePlane] using m.dimension
  obtain ⟨N, d', g, h', f, u⟩ := h.exists_framed_arc e v k negateOperator_neg
-
  have E : axisPath g = restrictToInterval p := funext fun t => (h' _ t.prop).apply_zero
  refine ⟨g, ⟨thickeningAt_diffeoOn h' h.injOn,
      w.panel_incidence_near_axis m (fun x z r => q z (.inl r)) h' (n.of_eventuallyEq f)

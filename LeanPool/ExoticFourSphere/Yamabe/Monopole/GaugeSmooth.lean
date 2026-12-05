@@ -100,6 +100,7 @@ def circleG : Circle →G CoveringGaugeGroup := ⟨circle, smooth_circle⟩
 @[simp] theorem inclG_apply (i : Fin 3) (a : Sp1) : inclG i a = incl i a := rfl
 @[simp] theorem circleG_apply (c : Circle) : circleG c = circle c := rfl
 
+/-- Exponentiate each quaternionic component and the circle component. -/
 @[no_expose] def ex (x : GaugeAlgebra) : CoveringGaugeGroup :=
   mk (fun i => Lie.exp Sp1 (GaugeAlgebra.pr i x)) (Lie.exp Circle (GaugeAlgebra.last x))
 

@@ -65,7 +65,7 @@ structure SupportedMotions.DisjointBallSupports (d : SupportedMotions q) where
  service i : regions i ⊆ ball (center i) (radius i)
  disjoint : Pairwise (Disjoint on fun i => closedBall (center i) (radius i))
 
-lemma exists_disjointEnclosures (v : 0<δ) (h : IsOpen U) : ∃ d : SupportedMotions q, Nonempty
+lemma exists_disjointEnclosures (v : 0 < δ) (h : IsOpen U) : ∃ d : SupportedMotions q, Nonempty
     (SupportedMotions.DisjointBallSupports q d) := by
  classical
  let f (i : q.ChildIndex) := ((q.replacement _).supported i.2)
@@ -84,7 +84,6 @@ lemma exists_disjointEnclosures (v : 0<δ) (h : IsOpen U) : ∃ d : SupportedMot
        (compactify (w i)) (half_pos v))))
    have k : closedBall (w i) (r/2) ⊆ ball (w i) r := closedBall_subset_ball (half_lt_self u)
    refine ⟨r/2, half_pos u, k.trans (m.trans inter_subset_left), fun x y w' h' =>?_⟩
-
    exact lt_of_le_of_lt (dist_triangle_right _ _ (compactify (w i))) (show dist (compactify x)
      _+ _ < δ from by
      have a : dist (compactify x) (compactify (w i))< δ/2 := (m (k y)).2
@@ -94,7 +93,6 @@ lemma exists_disjointEnclosures (v : 0<δ) (h : IsOpen U) : ∃ d : SupportedMot
  let d : SupportedMotions q := ⟨d0, h0⟩
  let D (i : q.ChildIndex) := ball (w i) (r i) \ ⋃ j ∈ ({i.1}ᶜ : Set ↥k.intervals),
    d.val '' q.patch j
-
  have v i : d.val '' q.childCore i ⊆ D i := by
    intro x v; refine ⟨image_subset_iff.mpr (L0 i) v, fun m =>?_⟩
    obtain ⟨j, g, m⟩ := mem_iUnion₂.mp m
@@ -107,7 +105,6 @@ lemma exists_disjointEnclosures (v : 0<δ) (h : IsOpen U) : ∃ d : SupportedMot
     _ (isOpen_ball.sdiff ((toFinite _).isClosed_biUnion (fun j _ =>
       (((q.replacement j).patch.identification.ran_compact).image
       d.val.homeomorph.continuous).isClosed))) (v i)
-
  refine ⟨d, ⟨⟨A, p, fun i => (w i).symm, fun i j a => disjoint_left.mpr ?_, _, r, u, fun i =>
    (Y i).trans inter_subset_right, g,
      fun i => (z i).trans sdiff_subset, fun i j h => Disjoint.mono ((Y i).trans

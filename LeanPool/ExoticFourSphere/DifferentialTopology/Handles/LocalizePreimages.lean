@@ -52,6 +52,7 @@ lemma degree_eq_zero_of_omitted_point {f : twoSphere → twoSphere} (c : Continu
    map_zero]
 
 open Classical in
+/-- Scale stereographic coordinates about the reflected pole, using the identity at scale one. -/
 def collapseTowardPole (b : ℝ) (x : twoSphere) : twoSphere :=
    if b = 1 then x else (splitLastAxis 2).reflect.stereographic (b • (splitLastAxis
      2).reflect.projection x)

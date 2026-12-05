@@ -25,6 +25,7 @@ variable {E F : Type}
  [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 open Metric
 
+/-- Restrict the linear isometry to the unit disk. -/
 def diskRotation (a : E ≃ₗᵢ[ℝ] F) (x : unitDisk E) : unitDisk F :=
   ⟨a x, mem_closedBall_zero_iff.mpr ((a.norm_map _).le.trans x.le)⟩
 

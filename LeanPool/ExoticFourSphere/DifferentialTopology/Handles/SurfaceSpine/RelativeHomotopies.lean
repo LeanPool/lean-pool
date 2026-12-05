@@ -24,9 +24,9 @@ variable {X : Type} [TopologicalSpace X]
 variable {U V S N : Set X}
 /-- Abbreviation for `projIcc (0 : ℝ) 1 zero_le_one r`. -/
 abbrev clampToInterval (r : ℝ) : timeParameter := projIcc (0 : ℝ) 1 zero_le_one r
-@[simp] lemma clamp_coe (x : timeParameter) : clampToInterval x.val = x := projIcc_of_mem _ x.prop
-@[simp] lemma clamp_zero : clampToInterval 0 = 0 := clamp_coe 0
-@[simp] lemma clamp_one : clampToInterval 1 = 1 := clamp_coe 1
+lemma clamp_coe (x : timeParameter) : clampToInterval x.val = x := projIcc_of_mem _ x.prop
+lemma clamp_zero : clampToInterval 0 = 0 := clamp_coe 0
+lemma clamp_one : clampToInterval 1 = 1 := clamp_coe 1
 
 lemma exists_boundaryFraming {f g : timeParameter → X} (a : InessentialIn U N) (s : N ⊆ U)
    (u : ContinuousInto f N) (v : ContinuousInto g N) (e : f 0 = g 0) (w : f 1 = g 1) :

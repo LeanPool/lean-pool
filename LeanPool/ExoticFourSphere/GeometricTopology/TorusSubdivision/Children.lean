@@ -100,6 +100,7 @@ lemma exists_markers : ∀ g ∈ k.newCollapseSets, ∃ x, IsMarker g k.model
   exact disjoint_left.mp (k.children_disjoint u v v') w (SubdivisionCell.remainder_subset i)
 
 -- After split
+/-- The new subdivision stage formed by gluing the plugs into the previous stage. -/
 def childCells : SubdivisionStage f := {
   modelSet := k.model
   ambientSet := k.ambientUnion

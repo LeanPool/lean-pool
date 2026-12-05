@@ -34,6 +34,7 @@ def Bend.int : Bend → ℤ
 | zero => 0
 | pos => 1
 
+/-- The real displacement sign associated with the bend. -/
 def Bend.d : Bend → ℝ
 | neg => -1
 | zero => 0

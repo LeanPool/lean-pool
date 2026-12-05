@@ -86,6 +86,7 @@ theorem pr_surjective (i : Fin 3) : Function.Surjective (pr i) := fun a =>
 theorem last_surjective : Function.Surjective last := fun c =>
   ⟨mk (fun _ => 1) c, rfl⟩
 
+/-- Include a unit quaternion in the indicated factor of the covering gauge group. -/
 def incl (i : Fin 3) : Sp1 →* CoveringGaugeGroup where
   toFun a := mk (fun j => if j = i then a else 1) 1
   map_one' := by simp [mk_one]
@@ -95,6 +96,7 @@ def incl (i : Fin 3) : Sp1 →* CoveringGaugeGroup where
       by_cases h : j = i <;> simp [h]
     · simp
 
+/-- Include the circle factor in the covering gauge group. -/
 def circle : Circle →* CoveringGaugeGroup where
   toFun c := mk (fun _ => 1) c
   map_one' := rfl

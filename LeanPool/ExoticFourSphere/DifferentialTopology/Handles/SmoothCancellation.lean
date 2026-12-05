@@ -48,9 +48,11 @@ lemma agrees_on_model_overlap
       ⟨closedExterior_subset_openExterior _ w.1, closedExterior_subset_openExterior _ w.2⟩)
   exact ⟨e, v, fun z c d => g z ⟨c, d⟩⟩
 
+/-- The lower-handle orthogonal splitting with first factor of dimension q plus one. -/
 abbrev lowerSplit (p q) : OrthogonalSplit (euclidean (p+q+1)) (euclidean (q+1)) (euclidean p) :=
   splitOfDim (by simp; omega)
 
+/-- The upper-handle orthogonal splitting with first factor of dimension p plus one. -/
 abbrev upperSplit (p q) : OrthogonalSplit (euclidean (p+q+1)) (euclidean (p+1)) (euclidean q) :=
   splitOfDim (by simp; omega)
 

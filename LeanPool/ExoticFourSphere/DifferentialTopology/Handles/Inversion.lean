@@ -48,8 +48,8 @@ lemma inversion_mem_openSeamAnnulus {x} (i : x ∈ openSeamAnnulus) :
  exact ⟨by rw[norm_inversion, lt_inv_comm₀ (by norm_num) h]; linarith [i.2],
     by rw[norm_inversion, inv_lt_comm₀ h (by norm_num)]; linarith [i.1]⟩
 
-lemma overlap_openSeamAnnulus {x : ℂ} (w : x ∈ closedSeamAnnulus) (i : 1/2<‖x‖)
-    (j : 1/2<‖sphereInversion x‖) : x ∈ openSeamAnnulus := by
+lemma overlap_openSeamAnnulus {x : ℂ} (w : x ∈ closedSeamAnnulus) (i : 1 / 2 < ‖x‖)
+    (j : 1 / 2 < ‖sphereInversion x‖) : x ∈ openSeamAnnulus := by
  rw [norm_inversion, lt_inv_comm₀ (by norm_num) (norm_pos_iff.mpr (closedSeamAnnulus_ne w))] at j
  exact ⟨i, by linarith⟩
 
@@ -81,10 +81,12 @@ lemma seamRelation_graph (p) : IsCompact {t : modelSphere × twoTorus | SeamRela
       closedSeamAnnulus := by
    ext z; simp only [SeamRelation, mem_ofPred_eq, mem_image, Prod.ext_iff]
  rw[i]
- exact isCompact_closedSeamAnnulus.image_of_continuousOn (fun _ j =>
-   (show SmoothAt (fun x => (splitSphere.stereographic (p.parametrize x),
-     diskInTorus (sphereInversion x))) _ by fun_prop (disch := exact closedSeamAnnulus_ne
-     j)).continuousAt.continuousWithinAt)
+ apply isCompact_closedSeamAnnulus.image_of_continuousOn
+ intro x hx
+ have smoothAtPoint : SmoothAt (fun y => (splitSphere.stereographic (p.parametrize y),
+     diskInTorus (sphereInversion y))) x := by
+   fun_prop (disch := exact closedSeamAnnulus_ne hx)
+ exact smoothAtPoint.continuousAt.continuousWithinAt
 
 lemma exists_local_seam_transition (p : ScaledDisk) {x : ℂ} (w : x ∈ openSeamAnnulus) :
    ∃ f : modelSphere → twoTorus, LocalDiffeoAt f (splitSphere.stereographic (p.parametrize x)) ∧
@@ -96,7 +98,6 @@ lemma exists_local_seam_transition (p : ScaledDisk) {x : ℂ} (w : x ∈ openSea
  let v := splitSphere.stereographic (p.parametrize x)
  have e : g v = x := by simp [g, v]
  have j := (p.inverseGerms x).join (splitSphere.inverseGerms_stereographic (p.parametrize x))
-
  have a : LocalDiffeoAt g v := j.flip.localDiffeoAt
  have b := (inverseGerms_inversion (closedSeamAnnulus_ne (openSeamAnnulus_closedSeamAnnulus
    w))).localDiffeoAt.join (localDiffeoAt_diskInTorus _)

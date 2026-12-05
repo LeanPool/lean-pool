@@ -112,6 +112,7 @@ open Filter Set Topology
 open Manifolds Monopole
 open scoped Yamabe.NormedInstances
 
+/-- Use the standard solder form and scale the prescription by the square of the radius. -/
 def reset (q : Equation E4) (r : ℝ) : Equation E4 where
   solderForm _ := .id ℝ E4
   rotationConnection := q.rotationConnection

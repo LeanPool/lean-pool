@@ -31,6 +31,7 @@ omit [FiniteDimensional ℝ E] in
 lemma norm_smul_direction (s : Directions E) (r : ℝ) (h : 0 ≤ r) : ‖r • s.val‖= r := by
  rw [norm_smul_of_nonneg h, norm_direction, mul_one]
 
+/-- Normalize a nonzero vector to a unit direction. -/
 def direction {x : E} (h : x ≠ 0) : Directions E :=
  ⟨‖x‖⁻¹ • x, mem_sphere_zero_iff_norm.mpr (by simp[norm_smul, norm_ne_zero_iff.mpr h])⟩
 
@@ -117,6 +118,7 @@ lemma continuous_mapDirections (g : Directions E ≃ₜ Directions F) : Continuo
     (radialExtension (mapDirections g)):=
     continuous_radialExtension (by unfold uncurry mapDirections; fun_prop) (fun _ => zero_smul ..)
 
+/-- Extend a homeomorphism of directions radially to the ambient spaces. -/
 def radialHomeomorph (g : Directions E ≃ₜ Directions F) : E≃ₜF:=
  ⟨⟨_, _, leftInverse_radialExtension g, leftInverse_radialExtension g.symm⟩,
    continuous_mapDirections _, continuous_mapDirections _⟩

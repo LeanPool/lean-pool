@@ -224,6 +224,7 @@ instance : SmoothGroup (GaugeTrace m) where
 
 /-! ## Evaluation -/
 
+/-- Evaluate a sufficiently regular boundary gauge at the specified torus point. -/
 def groupEvaluation (m : ℕ) [HighOrder m] (y : T) : GaugeTrace m →G GaugeGroup where
   toFun g := g y
   map_one' := rfl

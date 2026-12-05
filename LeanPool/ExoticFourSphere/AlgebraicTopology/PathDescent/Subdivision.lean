@@ -84,6 +84,7 @@ def col (H : ParamSquare X) (u : I) : Curve X := ⟨fun t => H (t, u), by fun_pr
 @[simp] lemma row_apply (H : ParamSquare X) (t s : I) : row H t s = H (t, s) := rfl
 @[simp] lemma col_apply (H : ParamSquare X) (s t : I) : col H s t = H (t, s) := rfl
 
+/-- Restrict and reparametrize a square to the rectangle with the given endpoint pairs. -/
 def rect (H : ParamSquare X) (a b c d : I) : ParamSquare X :=
   ⟨fun p => H (Icc.convexComb a b p.1, Icc.convexComb c d p.2), by fun_prop⟩
 

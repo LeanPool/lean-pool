@@ -127,7 +127,6 @@ theorem assemble_framed_surgery
       (by rw [(swapCollars k h).surjective.range_comp]; exact radialCollarMap_disjoint_exterior g)
  rw [(swapCollars k h).surjective.range_comp, p.inset_openExterior, q.inset_openExterior] at b
  obtain ⟨R, hR, P⟩ := p.exists_extension
-
  have eq : ∀ᶠ r in 𝓝 (1:ℝ), ∀ i x y, d (f i (radialCoordinates x y r))
    = g i (radialCoordinates y x r) := by
     filter_upwards [m, Ioo_mem_nhds zero_lt_one hR] with r h t
@@ -141,7 +140,6 @@ theorem assemble_framed_surgery
     rcases n.eq_or_lt with rfl|n
     · exact eq.mono fun _ a _ => a
     filter_upwards [gt_mem_nhds n] with r h s i x y using w ⟨i, (x, y), r, s, h⟩
-
  refine ⟨d, ⟨p, q, ⟨?_, b.injOn⟩, b.image_eq,
     fun i x y t n => (near t n.2).self_of_nhds n.1 i x y⟩, e⟩
  intro u r
@@ -150,9 +148,12 @@ theorem assemble_framed_surgery
    let t := attachingCoordinates z
    have N : t.2 ≠ 0 := (p.mem_openExterior_iff (attachingCoordinates_closedAttachingDomain _)).mp r
    have : Nonempty (unitEuclideanSphere (h i)) := ⟨normalize N⟩
+   have pivotInDomain : swapRadialCoordinates t ∈ closedAttachingDomain (h i) (k i) := by
+     change ‖(swapRadialCoordinates t).2‖ ≤ 1
+     rw [norm_swapRadialCoordinates]
+     exact attachingCoordinates_closedAttachingDomain z
    refine LocalDiffeoAt.descend_localDiffeoAt (p := f i) (x := t)
-      (((pivot_localDiffeoAt N).join (q.localDiffeoAt i _ (by rw [norm_swapRadialCoordinates];
-        exact attachingCoordinates_closedAttachingDomain z))).congrNear ?_)
+      (((pivot_localDiffeoAt N).join (q.localDiffeoAt i _ pivotInDomain)).congrNear ?_)
       (p.localDiffeoAt _ _ (attachingCoordinates_closedAttachingDomain z))
    filter_upwards [continuousAt_snd.norm.eventually (near ‖t.2‖
      (attachingCoordinates_closedAttachingDomain _)),
@@ -161,7 +162,6 @@ theorem assemble_framed_surgery
    obtain ⟨y, k⟩ := FramedSurgery.exists_radialCoordinates nz
    simp only [comp_apply]
    rw [k, h g, pivot_radialCoordinates _ _ g]
-
  have j : ∀ᶠ z in 𝓝 u, z ∈ closedExterior f :=
     (p.continuousInjection.isClosedEmbedding.isClosed_range.isOpen_compl.eventually_mem a).mono
       fun _ h d => by
@@ -216,7 +216,6 @@ theorem critical_trace_is_surgery (N : p + q = 5) (l : a < b)
     filter_upwards [m] with r eq s i x y
     exact (congr_arg (toSubtypeOrDefault (levelSet f b)) (eq s x y)).trans
       (toSubtypeOrDefault_at _))
-
  have tr (x) (m : x ∈ closedExterior (singletonAttachment L)) :=
      (congr_arg Subtype.val (e m)).trans (t.end_eq ib (lot0.subset m))
  rw [glue_critical_slices l t ia ib n lot0 tr P goes cover left right stitch brick]

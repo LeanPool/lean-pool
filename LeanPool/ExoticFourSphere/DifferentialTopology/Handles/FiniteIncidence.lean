@@ -77,6 +77,7 @@ lemma PuncturedRectangle.split_horizontal (s : PuncturedRectangle U K x y) {r}
           (s.puncturesInterior i).2.2⟩⟩)
         (fun _ _ v => not_lt.2 v.2.1)⟩
 
+/-- An interior level that avoids the finite points and puts points on both sides. -/
 def HasSeparatingCut (x : Interval) (K : Finset coordinatePlane) (f : coordinatePlane → ℝ) :=
  ∃ r ∈ x.interior, (∀ z ∈ K, f z ≠ r) ∧
     (K.filter fun z => f z < r) ⊂ K ∧

@@ -119,6 +119,10 @@ def density (A : Potential) (i : Node) (x : E4) : ℝ :=
 
 local notation "T" => trivB E4
 
+/--
+The clutching map is smooth off the origin and its rescalings are realized by connections of
+the specified charge.
+-/
 def Realized (g : Clutch) (q : Weight) : Prop :=
   (∀ x : E4, x ≠ 0 → SmoothWithin ⊤ g univ x) ∧
     ∀ R : ℝ, 0 < R →

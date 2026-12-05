@@ -53,6 +53,10 @@ namespace TransportData
 
 variable (r : TransportData X G H V)
 
+/--
+The isometric action on the observation space with structure group the kernel of the rotation
+homomorphism.
+-/
 def actionData : IsometricActionData X G V where
   charts := r.cover.charts
   structureGroup := r.rot.toMonoidHom.ker

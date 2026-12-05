@@ -33,6 +33,7 @@ def conjugateBlock (k : Fin 3) (g : SpecialUnitaryRotation) (T : LieCoordinates)
   else if h = 1 then a ^ 2 * raise T k - 2 * a * b * diagonalCoefficient T k - b ^ 2 * lower T k
   else a ^ 2 * lower T k - 2 * a * conj b * diagonalCoefficient T k - conj b ^ 2 * raise T k
 
+/-- Conjugate the selected Lie algebra factor by the special unitary rotation. -/
 def conjugate (k : Fin 3) (g : SpecialUnitaryRotation) (T : LieCoordinates) : LieCoordinates
   | .inl (l, h) => if l = k then conjugateBlock k g T h else T (.inl (l, h))
   | .inr _ => circle T

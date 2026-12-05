@@ -63,6 +63,7 @@ structure Compatible (g : SubdivisionCell) {S V : Set CompactifiedSpace} (b : Co
   removed_subset : g.wholeBand \ g.remainder ⊆ G
   finite_heights : (Prod.snd '' ((solid ×ˢ g.subdivision.heightUnion) ∩ (g.chart.map ⁻¹' G))).Finite
 
+/-- The heights at which the cell chart meets the given set in its solid-torus region. -/
 def previousHeights (L : Set CompactifiedSpace) :=
     Prod.snd '' ((solid ×ˢ g.subdivision.heightUnion) ∩ (g.chart.map ⁻¹' L))
 

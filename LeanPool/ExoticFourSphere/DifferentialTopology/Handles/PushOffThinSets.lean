@@ -27,6 +27,9 @@ variable {X Y Z L W : Type}
  [TopologicalSpace L] [CompactSpace L] [T2Space L]
  [TopologicalSpace W] [CompactSpace W] [T2Space W]
 
+/--
+Extend the partial inverse along each continuous probe parametrized in the specified dimension.
+-/
 def RelativePushOff (n : ℕ) (k : X → Y) :=
   ∀ {A : Type} [TopologicalSpace A] [CompactSpace A] [T2Space A]
     {j : A → euclidean n}, ContinuousInjection j → ∀ {f : A → Y}, Continuous f →

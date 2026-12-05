@@ -84,6 +84,7 @@ lemma smooth_untwist (hf : B.SmoothFrameOn ⊤ f {z}ᶜ) (hu : B.Gauge B ⊤ u) 
 
 end Gauge
 
+/-- Conjugate an action on the symbol by the indicated spin gauge element. -/
 def conjugateAction (k : SpinGaugeGroup) : SymbolAction →* SymbolAction where
   toFun p := fiberAction k * p * fiberAction k⁻¹
   map_one' := by rw [mul_one, ← map_mul, mul_inv_cancel, map_one]

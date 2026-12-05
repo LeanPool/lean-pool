@@ -14,6 +14,7 @@ namespace ExoticFourSphere
 
 namespace Yamabe.TorusCap.Divisor
 
+/-- All degrees are absent or one of three present degrees is the sum of the other two. -/
 def DegreeTriangle (x y z : Option Nat) : Prop :=
   (x = none ∧ y = none ∧ z = none) ∨
   ∃ a b c : Nat, x = some a ∧ y = some b ∧ z = some c ∧

@@ -57,6 +57,7 @@ theorem chart_center (p : Sphere4) : chartAt Coord4 p p = 0 := by
   change e (stereographic (norm_eq_of_mem_sphere (-p)) p) = 0
   rw [stereographic_neg_apply, map_zero]
 
+/-- Identify four-dimensional coordinates isometrically with the equatorial hyperplane. -/
 def equator (p : Sphere4) : Coord4 →ₗᵢ[ℝ] Ambient :=
   (ℝ ∙ (↑(-p) : Ambient))ᗮ.subtypeₗᵢ.comp
     (OrthonormalBasis.fromOrthogonalSpanSingleton 4

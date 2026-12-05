@@ -105,12 +105,12 @@ lemma torus_source_covered (y : C.sites × twoTorus) (m : y ∈ univ ×ˢ torusC
  rw[norm_inversion]
  exact (one_le_inv₀ (norm_pos_iff.mpr (closedSeamAnnulus_ne w))).mpr v.le
 
-variable [TopologicalSpace C.sites][DiscreteTopology C.sites][SmoothRetract C.sites]
+variable [TopologicalSpace C.sites] [DiscreteTopology C.sites] [SmoothRetract C.sites]
 
 lemma exists_oriented_gluing_rule : ∃ b : Orientation
-    (C.sites×twoTorus) ℂ, OrientedGluing.LocalRule modelOrientation b
+    (C.sites × twoTorus) ℂ, OrientedGluing.LocalRule modelOrientation b
     C.sphereChartSource (univ ×ˢ torusChartSource) C.seamGluing := by
- let a :∀ u : C.sites×twoTorus, LocalDiffeoAt Prod.snd u := fun _ =>
+ let a :∀ u : C.sites × twoTorus, LocalDiffeoAt Prod.snd u := fun _ =>
    (inverseGerms_prod_discrete _ _).flip.localDiffeoAt
  let b := torusOrientation.pull Prod.snd a
  refine ⟨b,?_,?_⟩
@@ -167,14 +167,12 @@ lemma exists_gluedSurface_nonempty [Nonempty C.sites] : Nonempty (GluedSurface C
      (d.localDiffeoAt _ ⟨trivial, j⟩),
           fun x j y k e => congrArg Prod.snd <| d.injOn (x₁ := (⟨p, i⟩, x)) (x₂ := (⟨p, i⟩,
             y)) ⟨trivial, j⟩ ⟨trivial, k⟩ e⟩
-
  · intro p i r j n
    rw [Function.onFun, disjoint_left]
    rintro _ ⟨x, u, rfl⟩ ⟨y, v, e⟩
    unfold q at e
-
    rw [dite_eq_left i, dite_eq_left j] at e
-   exact n (congrArg (fun z : C.sites×twoTorus => z.1.val) <| d.injOn ⟨trivial, u⟩ ⟨trivial,
+   exact n (congrArg (fun z : C.sites × twoTorus => z.1.val) <| d.injOn ⟨trivial, u⟩ ⟨trivial,
      v⟩ e.symm)
  · intro p x y i u v
    simp only [q, dite_eq_left i]

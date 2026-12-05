@@ -40,6 +40,7 @@ lemma preimage_cycle (n x) (y : B.M (n + 1)) (hx : f.f n x = B.d n y) : x ∈ A.
 lemma image_cycle (n x) (y : B.M (n + 1)) (hx : f.f n x = B.d n y) : g.f _ y ∈ C.Z (n + 1) := by
  rw [C.cycle_succ_iff,← g.comm,← hx, s.zero]
 
+/-- Relate homology classes by a connecting pair of cycles in a short exact sequence. -/
 def ConnectingRelation (n) (z : C.H (n + 1)) (a : A.H n) := ∃ x y, ∃ (h : f.f n x = B.d n y),
      z = C.cl _ (s.image_cycle n x y h) ∧ a = A.cl x (s.preimage_cycle n x y h)
 lemma exists_connecting_class (n) (z : C.H (n + 1)) : ∃ a, s.ConnectingRelation n z a := by

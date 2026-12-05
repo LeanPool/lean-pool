@@ -71,6 +71,7 @@ lemma smul (hp : IsSymbolSymmetry B p) (r : ℝ) : IsSymbolSymmetry B (r • p) 
 
 end IsSymbolSymmetry
 
+/-- The submonoid of pointwise symbol actions compatible with the bundle transitions. -/
 @[expose] def symbolEndomorphisms (B : Bundle X SpinGaugeGroup) : Submonoid (X → SymbolAction) where
   carrier := {p | IsSymbolSymmetry B p}
   one_mem' := IsSymbolSymmetry.one

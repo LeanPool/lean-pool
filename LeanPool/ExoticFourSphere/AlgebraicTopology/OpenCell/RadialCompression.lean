@@ -66,6 +66,7 @@ theorem tent_surj : Surjective (tent a b c d) := by
     filter_upwards [eventually_ge_atTop d] with x hx using (tent_hi hbc hcd hx).symm
   · apply tendsto_id.congr'
     filter_upwards [eventually_le_atBot a] with x hx using (tent_lo hab hbc hx).symm
+/-- The real order isomorphism given by the strictly increasing tent map. -/
 noncomputable def tentIso :=
     StrictMono.orderIsoOfSurjective (tent a b c d) (tent_mono hab hbc hcd) (tent_surj hab hbc hcd)
 lemma tent_apply (x : ℝ) : (tentIso hab hbc hcd) x = tent a b c d x := rfl

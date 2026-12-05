@@ -63,6 +63,7 @@ def torsion : Alternating Four ℂ 2 :=
     dA a z)
     + (f p - p * deriv f p) • (dA a z ⋏ᵣ e))
 
+/-- The normal calibration with frame and weights from the pinched collar. -/
 def normal : SurfaceCalibration Four :=
   SurfaceCalibration.ofFrame (frame a s f z) (pinchedCollar s z.1.1).weight
     ((pinchedCollar s z.1.1).logDerivative.pull (proj a f z)) (torsion a s f z)

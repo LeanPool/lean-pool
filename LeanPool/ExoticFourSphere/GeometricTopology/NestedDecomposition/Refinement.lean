@@ -157,6 +157,7 @@ theorem unique_right {x : X} {y y' : Y} (h : (x, y) ∈ closure (⋃ i, (p i).gr
     e) z.1 k.1)
   exact lt_irrefl _ (show dist y y' < _ from i u _ z.2 _ k.2)
 
+/-- The compact graph between the closures of the increasing unions. -/
 def limitGraph : CompactGraph (closure (⋃ i, s i)) (closure (⋃ i, v i)) where
   rel x y := (x, y) ∈ closure (⋃ i, (p i).graph)
   compact := isClosed_closure.isCompact

@@ -60,6 +60,7 @@ structure ModelsLinearization (b : LinearizedModel i) : Prop where
   cmp_deriv (x : i.Configurations) : IsCompactOperator ⇑(fderiv ℝ i.equation x - b.d)
   dir : Bijective ((b.v ∘L b.l).prod i.gaugeTrace.dLie)
 
+/-- The product linearized model built from the two boundary problems. -/
 abbrev prod (b : LinearizedModel i) (c : LinearizedModel j) : LinearizedModel (i.prod j) where
   Z := b.Z × c.Z
   d := b.d.prodMap c.d

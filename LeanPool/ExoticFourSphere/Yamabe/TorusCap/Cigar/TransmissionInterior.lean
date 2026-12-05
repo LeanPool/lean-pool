@@ -25,6 +25,7 @@ open Yamabe.Manifolds Yamabe.Gauge Yamabe.Monopole
 
 namespace Yamabe.TorusCap.Cigar
 
+/-- The interior problem on the framed disk-bundle cap. -/
 abbrev capInteriorProblem (p : Slope) (t : TorusAngles) : InteriorProblem traceAction :=
   collarProblem (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) (DiskBundle.equation p)
 

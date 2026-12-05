@@ -73,6 +73,7 @@ structure SplicedBounds (L δ b χ act loss grd ramp s h d0 c0 c1 c2 : ℝ) : Pr
   primary : (act + loss) / L + s ≤ χ + d0 + L * (b + δ * grd + ramp) + (c1 - c0)
   secondary : h ≤ 2 * χ + L * (act + grd + b) + c2
 
+/-- Local bounds on the splicing data imply the stated pointwise energy estimate. -/
 @[expose] def PointwiseEstimate (a A w W J ρ L : ℝ) : Prop :=
   ∀ {δ b r χ k v l g s h d0 d1 d2 c0 c1 c2 : ℝ},
     LocalBounds a A w W J δ b r χ k v l g s h d0 d1 d2 c0 c1 c2 →

@@ -97,6 +97,7 @@ structure GluingData (d : I → ChartDomain Y) : Prop where
 
 variable {d : I → ChartDomain Y}
 
+/-- The topology from the gluing data on the target of the gluing. -/
 abbrev GluingData.topology (p : GluingData d) : TopologicalSpace Y where
   IsOpen s := ∀ i, IsOpen ((d i).domain ∩ (d i).parametrize ⁻¹' s)
   isOpen_univ := by simpa using fun i => (p.valid i).domainOpen

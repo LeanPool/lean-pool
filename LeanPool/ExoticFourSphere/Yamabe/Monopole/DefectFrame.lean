@@ -118,6 +118,7 @@ def torsionTerm (B : Spinor → Spinor →L[ℝ] ℂ)
     (b : Calibration.WedgeCoefficients) (v : Spinor) (w : Fin 4 → Spinor) : ℂ :=
   ∑ i, b i * B v (w i)
 
+/-- The first defect current expression in adapted-frame coordinates. -/
 def dj₁ (φ : Spinor → ℂ) (h : ℝ) (b : Calibration.WedgeCoefficients)
     (v : Spinor) (w : Fin 4 → Spinor) (F : DualityComponents GaugeAlgebra) : ℝ :=
   2 * (delta eta v w F +

@@ -89,6 +89,7 @@ lemma exterior_openEmbedding : IsOpenEmbedding a.exteriorMap := by
          exact ⟨⟨y, a.mem_exterior_iff.mp (h ▸ x.prop)⟩, Subtype.ext h⟩]
  exact a.openEmbedding.isOpen_range.preimage continuous_subtype_val
 
+/-- The collar produced by the open embedding of the exterior chart. -/
 def collar : Collar a.exterior E4 :=
     ⟨_, a.exterior_openEmbedding.comp radialHomeomorph.isOpenEmbedding⟩
 theorem collar_boundary : a.collar.boundary = Subtype.val ⁻¹' a.boundarySphere := by

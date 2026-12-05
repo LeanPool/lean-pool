@@ -30,6 +30,7 @@ def inducedSign (b : Orientation Y E) (f : X → Y) (x : X) (A : E →L[ℝ] Amb
 
 variable {b : Orientation Y E} {f : X → Y} {K : Set X}
 
+/-- A germ of continuous tangent frames with prescribed orientation away from the given set. -/
 def OrientationGerm (b : Orientation Y E) (f : X → Y) (K : Set X)
   (A : X → E →L[ℝ] Ambient X) (L : X → Ambient X →L[ℝ] E) (s : ℤˣ) (x : X) :=
     ∀ᶠ u in 𝓝 x, TangentFrame u (A u) (L u) ∧

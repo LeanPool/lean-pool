@@ -39,6 +39,7 @@ def parametrizeMap (f : X → Y) : ParametrizedMap Y where
  source := X
  map := f
 
+/-- Every point of the set has a smooth parametrization from dimension at most the given bound. -/
 def HasParametrizedCover (n : ℕ) (K : Set Y) (A : Set (ParametrizedMap Y)) : Prop :=
  ∀ y ∈ K, ∃ a ∈ A,∃ u : a.source, SmoothAt a.map u ∧ localDim u ≤ n ∧ a.map u = y
 

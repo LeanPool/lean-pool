@@ -74,6 +74,10 @@ def Shrinkable (A : Set X) : Prop := ∀ (C : Set (Set X)), DisjointNullFamily A
   ∀ U, U ∈ 𝓝ˢ A → ∀ ε > 0, ∃ p : X ≃ₜ X,
     EqOn p id Uᶜ ∧ HasSmallImage ε p A ∧ ∀ u ∈ C, SmallOrFixed ε p u
 
+/--
+Null families in the set can be collapsed by maps approximable near the set with the given
+displacement bound.
+-/
 def Collapsible (A : Set X) : Prop := ∀ (C : Set (Set X)), DisjointNullFamily A C → ∀ U, U ∈ 𝓝ˢ A →
   ∀ ε > 0, ∃ f : X → X,
     CollapsesExactly A f ∧ ApproximableRel U f ∧ EqOn f id Uᶜ ∧ ∀ u ∈ C, SmallOrFixed ε f u

@@ -166,6 +166,7 @@ variable {X Y Z : Type*} [MetricSpace X] [MetricSpace Y] [MetricSpace Z]
 
 namespace NestedCompression
 
+/-- Transfer a nested compression along a homeomorphism identifying the specified regions. -/
 def transport {u : X} {K : Set X} {S D : Set Y} (p : NestedCompression bX A K u) (f : X ≃ₜ Y)
     (h : bX = f ⁻¹' bY) (e : f '' A = S) (k : f '' K ⊆ D) : NestedCompression bY S D (f u) := by
   let g := ⇑f ∘ p.τ ∘ ⇑f.symm

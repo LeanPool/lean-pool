@@ -45,9 +45,9 @@ lemma heightInterpolation_smoothAt (d : SmoothCutoff b) (t : ℝ) (v : normalThr
  have := d.smoothAt v
  fun_prop
 
-def axialHeight (b : normalThreeSpace → ℝ) (z : ℝ×ℝ) :=
+def axialHeight (b : normalThreeSpace → ℝ) (z : ℝ × ℝ) :=
     heightInterpolation b z.1 (longitudinalAxis z.2)
-lemma smoothAt_axialHeight (d : SmoothCutoff b) (p : ℝ×ℝ) : SmoothAt (axialHeight b) p := by
+lemma smoothAt_axialHeight (d : SmoothCutoff b) (p : ℝ × ℝ) : SmoothAt (axialHeight b) p := by
  unfold axialHeight heightInterpolation
  have := d.smoothAt (longitudinalAxis p.2)
  fun_prop
@@ -56,12 +56,12 @@ lemma heightInterpolation_surjectiveDifferential (d : SmoothCutoff b) {x : ℝ}
     (e : axialHeight b (s, x) = 0) :
  SurjectiveDifferential (axialHeight b) (s, x) := by
  have i : b (longitudinalAxis x) ≠ 0 := fun r => by simp[axialHeight, heightInterpolation, r] at e
-
  rw [SurjectiveDifferential.iff_surjective_of_vectorTarget]
  intro w
  refine ⟨(w/b (longitudinalAxis x), 0),?_⟩
  rw[←differential_apply_left (smoothAt_axialHeight d (s, x))]
- simp [axialHeight, heightInterpolation, differentialProc]
+ simp only [
+   axialHeight, heightInterpolation, differentialProc, sub_zero, mul_zero, add_zero, zero_add]
  rw [tangentProjection_eq_id]
  change b _ * (w / b _) = w
  exact mul_div_cancel₀ _ i
@@ -91,7 +91,7 @@ structure AdmissibleHeight (o : FingerChart X) (c : normalThreeSpace → ℝ) : 
  le_one :∀ w, c w ≤ 1
 
 /-- Data for finger move consisting of `height`. -/
-structure FingerMove (X : Type)[TopologicalSpace X] where
+structure FingerMove (X : Type) [TopologicalSpace X] where
  /-- Height of `FingerMove`, of type `normalThreeSpace → ℝ`. -/
  height : normalThreeSpace → ℝ
  /-- Homeomorph of `FingerMove`, of type `X≃ₜX`. -/
@@ -137,7 +137,6 @@ lemma RegularFingerChart.exists_supported_height (i : RegularFingerChart o)
   obtain ⟨T, g, k, p⟩ := heightInterpolation_neg h (a.mem_nhds (l zero_mem_timeInterval))
   obtain ⟨f, K, s, t, j, m, _⟩ := exists_supported_vertical_isotopy a r (l one_mem_timeInterval) g h
         (fun _ i => (d _ i).1)
-
   have a' (x : normalThreeSpace) : heightInterpolation c T x ∈ A :=
      r.ordConnected.out g (l one_mem_timeInterval) (heightInterpolation_icc h k x)
   obtain ⟨u', _, y', z', _⟩ := j.transfer i.diffeoOn i.isOpen_domain s

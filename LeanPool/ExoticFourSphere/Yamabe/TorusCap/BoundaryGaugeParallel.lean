@@ -30,6 +30,7 @@ def parallelInclusion (t : TorusAngles) : CentralizerGroup t.roots →G Boundary
   exact Classical.epsilon fun f : CentralizerGroup t.roots →G BoundaryGauges =>
     ∀ k y, f k y = parallelGauge t k.val y
 
+/-- Include the toral centralizer as constant boundary gauges. -/
 @[expose]
 def torusInclusion : CentralizerGroup ∅ →G BoundaryGauges := by
   letI : Nonempty (CentralizerGroup ∅ →G BoundaryGauges) := ⟨1⟩

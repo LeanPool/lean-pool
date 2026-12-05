@@ -227,6 +227,7 @@ theorem four_z : four (-1) (-1) (-1) 1 = -1 := by
 
 open CoveringGaugeGroup (pr last)
 
+/-- The covering gauge representation as a matrix on the spinor tensor coordinates. -/
 def gaugeMatrix : CoveringGaugeGroup →* Mat where
   toFun g := four (pr 0 g) (pr 1 g) (pr 2 g) (last g)
   map_one' := by simp [four]

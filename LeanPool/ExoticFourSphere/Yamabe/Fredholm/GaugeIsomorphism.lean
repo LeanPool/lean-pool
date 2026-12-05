@@ -35,6 +35,7 @@ venues X E
 variable [DimensionLEFour E] [Boundaryless X] [CompactSpace X]
   {q : Equation X} {B B' : Bundle X SpinGaugeGroup}
 
+/-- An equation isomorphism between the full Sobolev configuration and output representations. -/
 public abbrev FullIso (q : Equation X)
     (B B' : Bundle X SpinGaugeGroup) [Fact (B.Regular ⊤)] [Fact (B'.Regular ⊤)] :=
   Degree.EquationIso (configurationAction B (gaugeOrder + 1)) (outputRepresentation B gaugeOrder)

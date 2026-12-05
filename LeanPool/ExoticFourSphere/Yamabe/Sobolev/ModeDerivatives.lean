@@ -23,6 +23,7 @@ variable {s t : ℝ}
 
 namespace Modes
 
+/-- Reflect a mode family through frequency zero, preserving its weighted norm. -/
 def reflFreq : Modes ι E s ≃ₗᵢ[ℝ] Modes ι E s :=
   let op (a : Modes ι E s) : Modes ι E s := ⟨(fun n => a.coef (-n)), by
       have h : Summable _ := a.mem

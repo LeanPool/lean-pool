@@ -25,6 +25,7 @@ variable {X Y Z S : Type}
    Z] [SmoothRetract Z]
  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
 
+/-- The perturbation avoids the specified intersections under the stated dimension bound. -/
 def InGeneralPosition (e : Y → Y) (R : Set Y) (A B : Set (ParametrizedMap Y)) : Prop :=
  ∀ f ∈ A,∀ g ∈ B,∀ x : f.source,∀ z : g.source, SmoothAt f.map x → SmoothAt g.map z →
    f.map x ∈ R → localDim x + localDim z ≤ localDim (g.map z) →

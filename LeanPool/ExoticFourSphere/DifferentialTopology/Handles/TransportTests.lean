@@ -112,6 +112,7 @@ theorem PatchCommutation.commute_of_patch_relations (l : PatchCommutation U R B 
       (m.allowedMeridians d) j v.symm (u.symm.trans v.symm) q')
 
 variable {T : Set (timeParameter → X)}
+/-- Patch commutation forces trivial transport on every loop in the specified family. -/
 def VanishesUnderCommutation (U R B : Set X) (T : Set (timeParameter → X)) : Prop :=
    ∀ {G : Type}[Group G] (H : (timeParameter → X) → G), IsPathTransport U H →
      PatchCommutation U R B H →∀ p ∈ T, H p = 1

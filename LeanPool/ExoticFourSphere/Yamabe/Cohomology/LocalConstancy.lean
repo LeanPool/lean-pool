@@ -111,11 +111,13 @@ theorem spreads_of_top (h : ∀ U : B.Index, ∀ m, (F.res (le_top (a := U.val))
 namespace Map
 variable (f : F.Map G)
 
+/-- Apply the induced cohomology map to each component of a compatible family. -/
 def sections (s : F.CompatibleClasses B n) : G.CompatibleClasses B n where
   val U := (f U.val).onCohomology (s.val U)
   homogeneous U := (f _).maps_classHasDegree (s.homogeneous U)
   comm U V e := by rw [f.comm_h,s.comm U V e]
 
+/-- Send a compatible family into the next degree of the cone. -/
 def sendSections (m : ℤ) (s : G.CompatibleClasses B (m - 1)) : f.cone.CompatibleClasses B m where
   val U := (f U.val).send (s.val U)
   homogeneous U := (f _).classHasDegree_send' (s.homogeneous U)

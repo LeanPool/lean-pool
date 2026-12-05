@@ -133,6 +133,7 @@ omit [CompactSpace Y] in
 theorem quotients_agree {x y} (h : b.rel x y) : p.modelQuotient x = p.ambientQuotient y :=
   ((p.accessibleFibers.use_proj y (b.mem_target h)).trans (p.quotient_eq_of_graph h)).symm
 
+/-- A point lies in the image of the selected source set or is approached through its component. -/
 def IsAccessible (y : Y) (i : ι) : Prop := (∃ x ∈ A i, b.rel x y) ∨
   (∃ e : y ∉ K, ∃ z : U, ∃ x ∈ A i,
     z ∈ closure (connectedComponentIn ((Subtype.val : U → Y) ⁻¹' K)ᶜ ⟨y, p.compl_subset e⟩) ∧

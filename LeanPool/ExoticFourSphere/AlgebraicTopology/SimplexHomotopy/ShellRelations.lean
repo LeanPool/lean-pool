@@ -87,6 +87,7 @@ lemma fill_missing_row (f : ℕ → ℕ → Y) (H : ∀ i j, i ≤ n + 2 → j �
  apply (u L).2; apply missing_face_extends F M L v p; intro a t i; rw [q a t]; exact b a t i
 end Block
 variable (x)
+/-- The shell relation on the specified number of vertices. -/
 def shellRelation : ShellRelation Y (n + 2) where
  z := toClass (constValue x n)
  R f := FillableClasses x (f ∘ Fin.val)

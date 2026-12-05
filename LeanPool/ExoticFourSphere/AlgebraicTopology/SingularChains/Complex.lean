@@ -110,6 +110,7 @@ def homologyMap (n) : A.H n →ₗ[R] B.H n :=
      B.Z n) (fun _ => f.cycles)) (fun _ => f.boundaries)
 @[simp] lemma on_cl {n x} (hx : x ∈ A.Z n) : f.homologyMap n (A.cl x hx) = B.cl _ (f.cycles hx)
   := rfl
+/-- Compose chain maps in each degree. -/
 protected def comp : ChainMap A C :=
     ⟨fun n => (g.f n).comp (f.f n), fun n x => by simp only [LinearMap.comp_apply, f.comm, g.comm]⟩
 @[simp] lemma homologyMap_comp (n) : (g.comp f).homologyMap n = (g.homologyMap n).comp

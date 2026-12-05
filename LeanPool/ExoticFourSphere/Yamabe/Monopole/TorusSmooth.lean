@@ -19,6 +19,7 @@ open Manifolds
 
 namespace DiagonalTorus
 
+/-- Lift the diagonal torus smoothly to the covering gauge group. -/
 def liftG : DiagonalTorus →G CoveringGaugeGroup :=
   ⟨lift, by
     change Smooth ⊤ (fun d : DiagonalTorus => CoveringGaugeGroup.mk (fun i =>

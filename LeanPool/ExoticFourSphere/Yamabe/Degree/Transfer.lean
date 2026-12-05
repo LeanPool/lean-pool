@@ -54,6 +54,10 @@ structure Transfer : Prop where
   maps : MapsTo F K K'
   covers : Covers a K a' K' F d
 
+/--
+The derivative intertwines the two linearized operator pairs and transports their orientations
+on the given set.
+-/
 def Matches (o : OrientationField a f) (o' : OrientationField a' f') : Prop :=
   ∀ x ∈ K,
     OperatorPair.quasiTransport (linearization a f x) (linearization a' f' (F x)) (fderiv ℝ F x)

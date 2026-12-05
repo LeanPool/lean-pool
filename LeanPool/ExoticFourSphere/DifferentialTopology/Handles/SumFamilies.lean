@@ -67,6 +67,7 @@ abbrev splitBlocks (k h : I → ℕ) (s t : J → ℕ) :
     handleBlocks (k ⊕ᵢ s) (h ⊕ᵢ t) ≃ₜ handleBlocks k h ⊕ handleBlocks s t := splitSigma (fun z =>
       handleBlock (euclidean ((k ⊕ᵢ s) z)) (euclidean ((h ⊕ᵢ t) z)))
 
+/-- Form the disjoint sum of the two attaching-map families. -/
 def sumAttachingMaps (f : AttachingMaps k h X) (z : AttachingMaps s t X) : AttachingMaps (k ⊕ᵢ s)
     (h ⊕ᵢ t) X
   | .inl i => f i

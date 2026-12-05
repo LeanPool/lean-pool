@@ -55,6 +55,7 @@ def liftedPlacement := CompactGraph.ofInjection h.perforatedBand.identification.
   g.chart.map g.chart.isOpenEmbedding_map.continuous.continuousOn (show g.chart.map '' _
   = h.boundaryPiece from rfl) g.chart.isOpenEmbedding_map.injective.injOn
 
+/-- Carry the perforated band identification to the placed boundary piece. -/
 def boundaryGraph : CompactGraph h.boundaryPiece h.perforatedBand.patch :=
     h.liftedPlacement.symm.trans h.perforatedBand.identification
 

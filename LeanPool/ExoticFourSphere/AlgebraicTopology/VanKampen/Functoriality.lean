@@ -70,6 +70,7 @@ abbrev continuousMapOfHomeomorph {X Y : Type*} [TopologicalSpace X] [Topological
     (f : X ≃ₜ Y) : C(X,Y) :=
   ⟨f, f.continuous⟩
 
+/-- Transport fundamental groupoid arrows along a homeomorphism. -/
 def arrowIso (f : X ≃ₜ Y) (x x' : X) : Arrow x x' ≃ Arrow (f x) (f x') where
   toFun p := p.map (continuousMapOfHomeomorph f)
   invFun p := (p.map (continuousMapOfHomeomorph f.symm)).cast (f.left_inv x).symm (f.left_inv
@@ -81,6 +82,7 @@ def arrowIso (f : X ≃ₜ Y) (x x' : X) : Arrow x x' ≃ Arrow (f x) (f x') whe
     exact (map_comp_eq_id (continuousMapOfHomeomorph f.symm) (continuousMapOfHomeomorph f)
       f.right_inv p).symm
 
+/-- Identify the fundamental groups at corresponding points of homeomorphic spaces. -/
 def groupIso (f : X ≃ₜ Y) (x : X) : Loops X x ≃* Loops Y (f x) :=
   .ofBijective (mapLoops (continuousMapOfHomeomorph f) x) (by
     constructor

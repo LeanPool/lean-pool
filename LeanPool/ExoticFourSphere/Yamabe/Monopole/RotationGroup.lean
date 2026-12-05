@@ -21,6 +21,7 @@ local notation "O" => E4 ≃ₗᵢ[ℝ] E4
 
 namespace SO4
 
+/-- The determinant homomorphism of the orthogonal group. -/
 def determinant : (O) →* ℝ where
   toFun f := f.toLinearMap.det
   map_one' := LinearMap.det_id

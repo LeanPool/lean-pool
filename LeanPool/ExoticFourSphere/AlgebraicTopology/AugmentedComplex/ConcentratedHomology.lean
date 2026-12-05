@@ -62,6 +62,7 @@ lemma rankOneAt_iff_of_homotopyEquiv (v : X ≃ₕ Y) : RankOneAt (chain k X) n 
     (chain k Y) n := Hom.rank_one_iff (quasiIso_homotopyEquiv v)
 
 namespace Suspension
+/-- The simplex interpolation on the one-point space. -/
 def unitInterpolation : SimplexInterpolation Unit where
   κ _ := ContinuousMap.const _ ()
   map_vertex _ _ := Subsingleton.elim ..

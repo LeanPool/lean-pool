@@ -42,6 +42,7 @@ structure AlgebraicallyDual (l p : FramedTwoSpheres I M) (D : I → M → twoSph
  transverse : ∀ i j x y, coreSphere l i x = coreSphere p j y → TransverseAt (coreSphere l i)
    (coreSphere p j) x y
 
+/-- A continuous sphere map locally diffeomorphic at each inverse image of the north pole. -/
 def RegularAtNorth (f : twoSphere → twoSphere) :=
   Continuous f ∧ ∀ x, f x = north→LocalDiffeoAt f x
 
@@ -66,8 +67,10 @@ lemma AlgebraicallyDual.regular_preimages_of_duality (a : AlgebraicallyDual l p 
    fun _ w => let ⟨_, r⟩ := ((a.normalCollapse i).polePreimage _).mp w
               (a.normalCollapse i).localDiffeoAt a.leftAdmissible (a.transverse _ _ _ _ r).swap⟩
 
+/-- Select the finite inverse-image points with positive local sign. -/
 def positivePreimages (f : twoSphere → twoSphere) (K : Finset twoSphere) : Finset twoSphere :=
     K.filter (fun x => localSign f x = 1)
+/-- Select the finite inverse-image points whose local sign differs from one. -/
 def negativePreimages (f : twoSphere → twoSphere) (K : Finset twoSphere) : Finset twoSphere :=
     K.filter (fun x => localSign f x ≠ 1)
 
@@ -122,9 +125,11 @@ structure IntersectionPairing {N : Type} (l p : FramedTwoSpheres I M) (D : I →
  injective : Injective fun z => coreSphere p (sphereIndex rgt z) (y z)
  exhaustive : coreImages l ∩ coreImages p ⊆ range (fun z => coreSphere p (sphereIndex rgt z) (y z))
 
+/-- Index the diagonal point and the positive and negative members of each intersection pair. -/
 abbrev signedPairIndex (i j : I) (U : I → I → Type) :=
     diagonalIndex i j ⊕ (U i j × Bool)
 
+/-- Read the local sign encoded by a signed intersection index. -/
 def pairSign {U : I → I → Type} : signedPairIndex i j U → ℤˣ
  | .inl _ => 1
  | .inr (_, false) => -1
@@ -140,10 +145,12 @@ def pairOfIndex : intersectionIndex I (intersectionPairs U) → allIntersections
  | .inl i => ⟨i, i,.inl ⟨(), rfl⟩⟩
  | .inr (⟨i, j, x⟩, b) => ⟨i, j,.inr (x, b)⟩
 
+/-- Convert a dependent pair of intersection labels into the global intersection index. -/
 def indexOfPair : allIntersections U → intersectionIndex I (intersectionPairs U)
  | ⟨i, _,.inl _⟩ => .inl i
  | ⟨i, j,.inr (x, b)⟩ => .inr (⟨i, j, x⟩, b)
 
+/-- The equivalence between the global index and the dependent family of signed intersections. -/
 def intersectionEquiv : intersectionIndex I (intersectionPairs U) ≃ allIntersections U :=
   ⟨pairOfIndex _, indexOfPair _, by rintro (i|⟨⟨_, _, _⟩, _⟩) <;> rfl, by
     rintro ⟨i, j, (⟨_, h⟩|⟨x, b⟩)⟩

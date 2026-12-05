@@ -105,16 +105,16 @@ lemma mem_openSquare_iff_norm_lt {s} : fromCenteredCoords s ∈ openUnitSquare �
  constructor <;> rintro ⟨⟨_, _⟩, _, _⟩ <;> exact ⟨⟨by linarith, by linarith⟩, by linarith,
    by linarith⟩
 
-variable {E : Type}[NormedAddCommGroup E][NormedSpace ℝ E]
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-- Clamp radius defined by `(r/max r ‖x‖) • x`. -/
 def clampRadius (r : ℝ) (x : E) : E := (r/max r ‖x‖) • x
 variable {r : ℝ} {x : E}
 @[fun_prop] lemma continuous_clampRadius (d : 0 < r) : Continuous (clampRadius (E := E) r) := by
   have : ∀ x : E, max r ‖x‖ ≠ 0 := fun _ => ne_of_gt (d.trans_le <| le_max_left ..)
   unfold clampRadius; fun_prop (disch := apply this)
-lemma clampRadius_of_norm_le (d : 0 < r) (i :‖x‖ ≤ r) : clampRadius r x = x := by
+lemma clampRadius_of_norm_le (d : 0 < r) (i : ‖x‖ ≤ r) : clampRadius r x = x := by
  rw[clampRadius, max_eq_left i, div_self d.ne', one_smul]
-lemma norm_clampRadius_of_ge (d : 0 < r) (i : r ≤‖x‖) :‖clampRadius r x‖= r := by
+lemma norm_clampRadius_of_ge (d : 0 < r) (i : r ≤ ‖x‖) :‖clampRadius r x‖= r := by
  rw[clampRadius, max_eq_right i, norm_smul, Real.norm_of_nonneg (by positivity),
      div_mul_cancel₀ _ (ne_of_gt (d.trans_le i))]
 lemma clampRadius_bound (d : 0 < r) (x : E) :‖clampRadius r x‖ ≤ r := by
@@ -190,7 +190,6 @@ lemma halfInterval_comm (h : Commute (H (circlePath (f ∘ TorusFactor.first.coo
    by unfold halfInterval Interval.parametrize; ring
  have d : 1/2 + halfInterval.lowerEndpoint = 0 ∧ 1/2 + halfInterval.upperEndpoint = 1
    := by norm_num [halfInterval]
-
  have h := h.eq
  simp only [circlePath, comp_def, parametrizeCircle, TorusFactor.coordinateCircle_a,
    TorusFactor.coordinateCircle_b] at h

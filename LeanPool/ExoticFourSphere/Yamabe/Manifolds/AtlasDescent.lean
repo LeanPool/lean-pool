@@ -47,6 +47,7 @@ namespace ChartDescent
 variable {n : ℕ∞} {q : Z → X} {s : Set Z}
   {a b : OpenPartialHomeomorph Z X}
 
+/-- Regard an open partial homeomorphism into the space as a patch with its chart inverse. -/
 def patch (a : OpenPartialHomeomorph Z X) : Patch X Z :=
   ⟨a.target, a.symm, a⟩
 

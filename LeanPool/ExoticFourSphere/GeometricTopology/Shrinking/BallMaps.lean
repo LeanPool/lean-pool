@@ -36,6 +36,7 @@ variable [CompactSpace X] [CompactSpace Y] {bX : Set X} {bY : Set Y} {n : ℕ}
 omit [MetricSpace Y] [CompactSpace Y] in
 theorem singularFibers_id : nonsingletonFibers (id : Y → Y) = ∅
   := by ext x; simp [nonsingletonFibers]
+/-- The identity quotient, whose fibers are singletons. -/
 def identityQuotient : QuotientWithNullFibers bY bY where
   q := id
   surj := surjective_id

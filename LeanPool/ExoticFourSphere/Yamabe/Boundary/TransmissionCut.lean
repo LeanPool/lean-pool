@@ -54,6 +54,7 @@ structure CompatibleOperators
   left : Flat σ g.leftTube V.left W.left DL
   right : Flat σ g.rightTube V.right W.right DR
 
+/-- Cut a Sobolev section of the glued bundle into sections on its two pieces. -/
 @[expose] def cut (g : Glue L R X Y) (V : VectorBundleGluing L R X Y E) (m : ℕ) :
     Cut m E (V.whole.bundle.SobolevSections m) (V.left.bundle.SobolevSections m ×
       V.right.bundle.SobolevSections m) where

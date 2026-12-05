@@ -113,6 +113,7 @@ theorem fiber {x y} (hx : x ∈ box radius) (hy : y ∈ box radius) :
 
 end ExceptionalCoordinates
 
+/-- The chart and frame data at the exceptional corner of the block manifold. -/
 @[expose] def exceptionalChart : ExceptionalChart blockManifold where
   width := ExceptionalCoordinates.radius
   pos := ExceptionalCoordinates.radius_spec.1

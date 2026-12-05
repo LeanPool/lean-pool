@@ -35,6 +35,7 @@ def endpoint (f : SingularSimplex X n) : SingularSimplex X n :=
 section
 variable (h : n + 1 ≤ m) (v : p n)
 include h v
+/-- The homotopy endpoint viewed as a based simplex, since its faces are constant. -/
 def basedEndpoint (f : SingularSimplex X (n + 1)) : BasedSimplex x (n + 1) where
  act := endpoint t f
  front y w := by obtain ⟨i, v'⟩ := w; obtain ⟨y, rfl⟩ := (mem_range_facet y i).2 v'; exact

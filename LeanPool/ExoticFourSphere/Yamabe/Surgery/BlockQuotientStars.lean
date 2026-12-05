@@ -36,6 +36,7 @@ open Set Filter Topology TopologicalSpace
 namespace Yamabe.Surgery.BlockGluing
 open StarGlue Manifolds BlockPoint
 
+/-- The star gluing data for the block quotient point. -/
 def glue : StarGlue BlockPoint where
   K := core
   closedK := isCompact_core.isClosed
@@ -259,6 +260,7 @@ theorem developedSector_rel (hx : x.OnCore) :
   · exact glue.rel_symm (.single ⟨plus _, developedSector_face (hy p') h hp'.2, hs'⟩)
   · exact developedSector_rel_center h hf
 
+/-- The star associated to the chosen corner at a core point. -/
 def corner (k : Fin 5) (hx : x.OnCore) : glue.Star where
   U := CornerCoord
   t := x

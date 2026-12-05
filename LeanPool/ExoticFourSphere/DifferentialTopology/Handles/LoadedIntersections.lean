@@ -28,24 +28,24 @@ lemma immersionAt_cancel {f : A → B} {g : B → X} {y : A} (b : SmoothAt f y) 
 
 variable {a : A} {b : B} {f : A → X} {g : B → X}
 
-lemma immersionAt_snd_of_fst_zero {f : A → coordinatePlane×coordinatePlane}
-  (s:ImmersionAt f a)(e:∀ᶠv in 𝓝 a,(f v).1 = 0):
+lemma immersionAt_snd_of_fst_zero {f : A → coordinatePlane × coordinatePlane}
+  (s : ImmersionAt f a) (e : ∀ᶠ v in 𝓝 a, (f v).1 = 0) :
   ImmersionAt (Prod.snd ∘ f) a :=
  immersionAt_cancel (s.smoothAt.thenComp (SmoothAt.snd _)) (g := fun t : coordinatePlane => (0, t))
     (by fun_prop) (s.congrNear (e.mono fun _ t => Prod.ext t.symm rfl))
 
-lemma immersionAt_fst_of_snd_zero {f : A → coordinatePlane×coordinatePlane}
-  (s:ImmersionAt f a)(e:∀ᶠv in 𝓝 a,(f v).2 = 0):
+lemma immersionAt_fst_of_snd_zero {f : A → coordinatePlane × coordinatePlane}
+  (s : ImmersionAt f a) (e : ∀ᶠ v in 𝓝 a, (f v).2 = 0) :
   ImmersionAt (Prod.fst ∘ f) a :=
  immersionAt_cancel (s.smoothAt.thenComp (SmoothAt.fst _)) (g := fun t : coordinatePlane => (t, 0))
     (by fun_prop) (s.congrNear (e.mono fun _ t => Prod.ext rfl t.symm))
 
-lemma transverse_of_coordinate_planes {h : X → coordinatePlane×coordinatePlane}
+lemma transverse_of_coordinate_planes {h : X → coordinatePlane × coordinatePlane}
  (s : ImmersionAt f a) (t : ImmersionAt g b) (e : f a = g b) (d : localDim a = 2) (p
    : localDim b = 2)
  (k : LocalDiffeoAt h (f a))
- (l:∀ᶠu in 𝓝 a,(h (f u)).1 = 0)
- (r:∀ᶠv in 𝓝 b,(h (g v)).2 = 0):
+ (l : ∀ᶠ u in 𝓝 a, (h (f u)).1 = 0)
+ (r : ∀ᶠ v in 𝓝 b, (h (g v)).2 = 0) :
   TransverseAt f g a b := by
  obtain ⟨w, y⟩ := k.inverseGerms
  let j := h ∘ f
@@ -60,7 +60,6 @@ lemma transverse_of_coordinate_planes {h : X → coordinatePlane×coordinatePlan
  have m : c (b, a) = h (f a) := Prod.ext (by change (h (g b)).1 = _; rw[e]) rfl
  have q := ((v.prodMap u).join (m.symm ▸ y.flip.localDiffeoAt)).axes.swap
  refine q.congrNear ?_ ?_
-
  · filter_upwards [l, s.smoothAt.continuousAt.eventually y.leftInverseNear] with x h₀ g₀
    exact g₀.symm.trans (congr_arg w
       (Prod.ext (by change (h _).1 = (h (g b)).1; rw[h₀,←e, l.self_of_nhds]) rfl))
@@ -94,8 +93,8 @@ lemma CreatesCrossing.displacedPanel_eq_image (t : CreatesCrossing o p)
 theorem CreatesCrossing.transverse_crossing (k : CreatesCrossing o p) (m : RegularFingerChart o)
     (s : ImmersionAt f a) (t : ImmersionAt g b) (e : f a = g b) (d : localDim a = 2) (n
       : localDim b = 2)
-    (red:∀ᶠu in 𝓝 a,f u∈sheetImage o fixedPanel)
-    (blue:∀ᶠv in 𝓝 b,g v∈sheetImage o (displacedPanel p.height)):
+    (red : ∀ᶠ u in 𝓝 a, f u ∈ sheetImage o fixedPanel)
+    (blue : ∀ᶠ v in 𝓝 b, g v ∈ sheetImage o (displacedPanel p.height)) :
     TransverseAt f g a b := by
  obtain ⟨⟨r, ⟨x, y⟩, z⟩, ⟨i, j⟩, l⟩ := red.self_of_nhds
  have h := (m.mem_sheetImage_iff i).mp (show _ ∈ sheetImage o (displacedPanel p.height) from
@@ -108,8 +107,7 @@ theorem CreatesCrossing.transverse_crossing (k : CreatesCrossing o p) (m : Regul
     l ▸ w.flip.localDiffeoAt.join (w.leftInverse_apply.symm ▸ crossingCoordinates_localDiffeoAt
       0 (k.smoothAt (longitudinalAxis x))
        (k.crossing x h.1.symm))
-
- have y:∀ᶠu in 𝓝 (f a),∀ {Z},u∈sheetImage o Z→q u∈Z:=by
+ have y:∀ᶠ u in 𝓝 (f a),∀ {Z},u∈sheetImage o Z→q u∈Z:=by
    rw[←l]
    filter_upwards [w.inverseSmoothAt.continuousAt.eventually (w.leftInverse_apply.symm ▸
      m.isOpen_domain.eventually_mem i),

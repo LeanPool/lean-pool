@@ -32,6 +32,7 @@ variable {M : Type}
 
 variable {I : Type} [Finite I] {l : FramedTwoSpheres I M} {i : I} {d : M → twoSphere}
 
+/-- The orientation sign of an attaching map at its distinguished core point. -/
 def attachmentSign (b : Orientation M planePair) (l : FramedTwoSpheres I M) (i : I) :=
    orientationSign attachmentOrientation b (l i) (north, 0)
 

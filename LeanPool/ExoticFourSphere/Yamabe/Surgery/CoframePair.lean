@@ -33,6 +33,7 @@ def pair (a b : SurfaceCalibration E) : SignedCalibration E :=
     {p | ∃ u ∈ a.phaseClass, ∃ v ∈ b.phaseClass,
       p ∈ phaseOrbit (u.1 ⋏ᵢ v.1) (fuse u.1 v.1 u.2 v.2)}⟩
 
+/-- Form the paired calibration on the product by pulling back along its projections. -/
 def prod (a : SurfaceCalibration E) (b : SurfaceCalibration F) : SignedCalibration (E × F) :=
   pair (a.pull (ContinuousLinearMap.fst ℝ E F))
        (b.pull (ContinuousLinearMap.snd ℝ E F))

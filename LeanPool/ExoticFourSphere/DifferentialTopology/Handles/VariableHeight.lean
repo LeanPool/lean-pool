@@ -109,6 +109,10 @@ lemma exists_variableCylinder
     · simp [l]
     · exact fun _ => rfl
 
+/--
+The endpoint maps admit a compatible homeomorphism and every such alignment admits a variable
+cylinder.
+-/
 def HasCompatibleHomeomorphism (l r : P → U) :=
   (∃ e : P ≃ₜ P, ∀ z v, l z = r v → e z = v) ∧
   ∀ e : P ≃ₜ P, (∀ z v, l z = r v → e z = v) →

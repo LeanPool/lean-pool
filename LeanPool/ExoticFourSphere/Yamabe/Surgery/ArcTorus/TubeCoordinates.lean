@@ -137,6 +137,7 @@ theorem toTubeCoordinates_diff {r : ℝ} (hr : r < 1 / 4) {x y : ChartDomain}
 open Klein (bd C width)
 open Pants (seamChart cuff dev seamDomain)
 
+/-- The cuff index assigned to the two sides of the arc. -/
 def lip : Bool → Fin 3
   | false => 1
   | true => 2

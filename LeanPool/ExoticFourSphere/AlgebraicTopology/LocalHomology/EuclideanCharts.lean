@@ -151,6 +151,7 @@ theorem transfer_quasiIso (f : EuclideanChart X n) (k : IsClosed A) (l : IsClose
    (quasiIso_chartMap R f k v j).2 y; exact congrArg _ (H.1 q)
  intro x; obtain ⟨y, rfl⟩ := H.2 x; exact ⟨(chartMap f A).homologyMap j y, rfl⟩
 -- for `{x}` transfer with explicit x. critical lower local vanish used.
+/-- Use a Euclidean chart to identify local homology at its chosen point. -/
 def chartEquiv (f : EuclideanChart X (n + 1)) (x) (j) : HomologyAt R X
     {f.val x} j≃ₗ[R] relativeHomology R (puncturedSet (0:coordinateSpace (n + 1))) j := by
  let U : Set X := {f.val x}; have w : U ⊆ range f.val := singleton_subset_iff.mpr (mem_range_self x)

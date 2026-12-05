@@ -27,6 +27,10 @@ variable {X E : Type*} [TopologicalSpace X] [Space X] [Model X E]
 
 namespace Shear
 
+/--
+The point is reached by a local integral curve of the vector field over the given time
+interval.
+-/
 @[expose] public def reaches (V : X → E) (tx : ℝ × X) (y : X) : Prop :=
   ∃ γ : ℝ → X, γ 0 = tx.2 ∧ γ tx.1 = y ∧
     ∀ t ∈ uIcc 0 tx.1, ∀ᶠ s in 𝓝 t, SmoothAt 1 γ s ∧ diff γ s 1 = V (γ s)

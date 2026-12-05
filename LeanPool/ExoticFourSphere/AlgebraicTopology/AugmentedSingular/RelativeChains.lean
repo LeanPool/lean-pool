@@ -30,6 +30,7 @@ def Within (A : Set X) (x : Simplex X n) := ∀ v, x v ∈ A
 lemma within_comp {x : Simplex X n} (p : Within A x) (y : Simplex (Δ n) m) : Within A (x.comp y)
   := fun v => p (y v)
 
+/-- The subcomplex spanned by singular simplices with image in the given subset. -/
 def supportedComplex (k : Type u) [CommRing k] (A : Set X) : Subcomplex (chain k X) :=
   FaceSystem.SupportedOn (fun _ => {x | Within A x}) (fun _ _ _ h => within_comp h _)
 /-- Abbreviation for `x ∈ (supportedComplex k A).S`. -/
@@ -128,6 +129,7 @@ lemma subspaceInclusion_range (A : Set X) : LinearMap.range
     = A from Subtype.range_val]
 
 variable (A)
+/-- Map singular chains of a subspace into the subcomplex of chains supported on it. -/
 def subspaceInclusion : Hom (chain k A) (supportedComplex k A).complex :=
   ⟨((mapChains (subtypeMap A)).f).codRestrict _ (fun x => by
     rw [← subspaceInclusion_range]

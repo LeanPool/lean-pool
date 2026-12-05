@@ -25,6 +25,7 @@ open Set Filter Topology
 
 variable {X : Type} [TopologicalSpace X] [Space X]
 
+/-- A subset admits a smooth contraction through maps taking values in the subset. -/
 def SmoothlyContractible (s : Set X) : Prop :=
   ∃ y₀ ∈ s, ∃ h : ℝ × X → X,
     SmoothOn ⊤ h (Icc 0 1 ×ˢ s) ∧ MapsTo h (Icc 0 1 ×ˢ s) s ∧

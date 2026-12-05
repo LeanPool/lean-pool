@@ -68,6 +68,7 @@ structure SectorConditions (C S R ε δ : ℝ) (f : Sector → ℝ → Vec → M
       (match_seam : s.Fits t) (x : p 0 = 0) (y : 0 ≤ p 1) :
     ∀ᶠ z in 𝓝 p, ∀ D, f s D z = pullCoord s.x.seam.bend.cross (f t D) z
 
+/-- Uniform existence of the sector construction for sufficiently large radius. -/
 def ToricConstruction : Prop :=
   ∃ C : ℝ, 1 ≤ C ∧
     ∀ (S ε δ : ℝ), 100 ≤ S → 0 < ε → 0 < δ →

@@ -92,14 +92,18 @@ theorem shrinkable_image (e : PlaneProduct → CompactifiedSpace) (h : IsOpenEmb
   · have t : e '' closedBall 0 1 = f '' T := by
       ext x; constructor
       · rintro ⟨x, h, rfl⟩
-        have k : ‖(1/2 : ℝ) • x‖ ≤ 1/2 := by rw [norm_smul_of_nonneg (by norm_num)]; nlinarith
-          [mem_closedBall_zero_iff.mp h]
+        have k : ‖(1 / 2 : ℝ) • x‖ ≤ 1 / 2 := by
+          rw [norm_smul_of_nonneg (by norm_num)]
+          linarith [mem_closedBall_zero_iff.mp h]
         refine ⟨⟨(1/2 : ℝ) • x, mem_closedBall_zero_iff.mpr (by linarith)⟩,
           mem_closedBall_zero_iff.mpr k,?_⟩
         change e ((2 : ℝ) • (1/2 : ℝ) • x) = _; rw [smul_smul]; norm_num
-      rintro ⟨x, b, rfl⟩; refine ⟨(2 : ℝ) • x.val, mem_closedBall_zero_iff.mpr ?_, rfl⟩
-      rw [norm_smul_of_nonneg (by norm_num)]; nlinarith [mem_closedBall_zero_iff.mp (show x.val
-        ∈ _ from b)]
+      rintro ⟨x, b, rfl⟩
+      refine ⟨(2 : ℝ) • x.val, mem_closedBall_zero_iff.mpr ?_, rfl⟩
+      rw [norm_smul_of_nonneg (by norm_num)]
+      have bound : ‖x.val‖ ≤ 1 / 2 := mem_closedBall_zero_iff.mp
+        (show x.val ∈ closedBall 0 (1 / 2) from b)
+      linarith
     have d : IsEmbedding f := h.toIsEmbedding.comp (z.isEmbedding.comp IsEmbedding.subtypeVal)
     have v : IsOpen (f '' rimᶜ) := by
       have p : (Subtype.val : Ball PlaneProduct → PlaneProduct) '' (rimᶜ

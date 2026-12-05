@@ -267,6 +267,7 @@ def topHomeo : (piece p ⊤) ≃ₜ E where
   continuous_toFun := continuous_subtype_val
   continuous_invFun := continuous_id.subtype_mk _
 
+/-- The relative cochain blocks over the discrete copy of the base. -/
 @[implicit_reducible] def blocks : Presheaf (DiscreteCopy X) where
   sections U := cochainComplex (piece p U)
   res e := cochainComplex.pullbackHom (incl p e)
@@ -313,6 +314,7 @@ theorem period_natural (e : V ≤ U) (z : relativeComplex (restrict p U)) (hz dz
         (cochainComplex.pull (incl (.id X) e) a)
     rw [map_mul,natural]
 
+/-- The map from the two-degree shift obtained by multiplying by the given relative cocycle. -/
 def periodic (z : relBlocks p ⊤) (hz : (relBlocks p ⊤).HasDegree 2 z)
     (dz : (relBlocks p ⊤).d z = 0) :
     ((base X).shift 2).Map (relBlocks p) where

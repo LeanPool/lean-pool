@@ -30,6 +30,10 @@ open TopologicalSpace Yamabe.Cohomology.AlexanderSpanier
 
 variable {F : Type} [TopologicalSpace F]
 
+/--
+A degree-two cohomology class induces injective and surjective multiplication in the specified
+degrees.
+-/
 @[expose] public def Periodic (F : Type) [TopologicalSpace F] : Prop :=
   ∃ x : H F, (cochainComplex F).ClassHasDegree 2 x ∧ ∀ k : ℤ,
     (∀ y : H F, (cochainComplex F).ClassHasDegree k y → x*y = 0 → y = 0) ∧

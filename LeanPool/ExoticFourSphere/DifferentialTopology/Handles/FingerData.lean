@@ -40,6 +40,7 @@ structure FingerDomain (U V R B P : Set X) (T : Set (timeParameter → X)) : Pro
   finiteConditions : T.Finite
   vanishing : ∀ p ∈ T, ContinuousInto p (U ∩ P)
 
+/-- An attaching path with endpoint regions specifying the desired finger move. -/
 structure FingerRequest (U R B : Set X) where
   /-- Left region of `FingerRequest`, of type `Set X`. -/
   leftRegion : Set X
@@ -54,6 +55,7 @@ structure FingerRequest (U R B : Set X) where
   end_mem : path 1 ∈ rightRegion
 
 variable {U V R B P : Set X} {T : Set (timeParameter → X)}
+/-- The marked chord with endpoint regions restricted to the exterior. -/
 def FingerRequest.chord (z : FingerRequest U R B) : MarkedChord X :=
     ⟨z.path, U ∩ z.leftRegion, U ∩ z.rightRegion⟩
 variable {G : Type} [Group G] {H : (timeParameter → X) → G}

@@ -59,6 +59,7 @@ def pull (f : E →L[ℝ] F) (w : SurfaceCalibration F) : SurfaceCalibration E :
   ⟨w.metric.pull f,w.weight,w.logDerivative.pull f,w.area.pull f,
     (fun p => (Alternating.pull f p.1,Alternating.pull f p.2)) '' w.phaseClass⟩
 
+/-- Reverse the calibration area form and conjugate the phase class. -/
 def flip (w : SurfaceCalibration E) : SurfaceCalibration E :=
   ⟨w.metric,w.weight,w.logDerivative,-w.area,(fun p => (conjPart p.1,conjPart p.2)) '' w.phaseClass⟩
 

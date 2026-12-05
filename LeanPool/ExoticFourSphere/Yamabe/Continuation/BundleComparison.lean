@@ -23,6 +23,7 @@ variable {G X B T : Type} [TopologicalSpace G] [Group G] [TopologicalSpace X]
   [TopologicalSpace B] [TopologicalSpace T] [Group T]
   (P : Principal G X B) (i : G →ₜ* T)
 
+/-- The equivalence relation used in the associated bundle construction. -/
 @[expose] def assocSetoid : Setoid (X × T) where
   r a b := ∃ g, P.act g a.1 = b.1 ∧ b.2 * i g = a.2
   iseqv := {

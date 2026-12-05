@@ -107,7 +107,7 @@ def interchangeFactors (Z : Type) (L : Type) (I : Type) [TopologicalSpace Z] [To
   (Homeomorph.prodComm ..).trans
     (Homeomorph.sigmaProdDistrib.trans (sigmaHomeomorph fun _ => .prodComm ..))
 
-lemma RelativePushOff.attachingFaces_pushOff {k d : ℕ} {I : Type} [Finite I]
+lemma RelativePushOff.attachingFaces_pushOff {k d : ℕ} {I : Type}
     (p : n < k) :
     RelativePushOff n (attachingFaces (constantIndex I k) (constantIndex I d)) :=
   RelativePushOff.comp (RelativePushOff.of_homeomorph n (interchangeFactors (unitEuclideanSphere

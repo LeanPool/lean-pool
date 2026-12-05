@@ -147,6 +147,7 @@ def area (i j : Fin 4) : Alternating E4 ℝ 2 where
 lemma area_apply (i j : Fin 4) (v : Fin 2 → E4) :
     area i j v = v 0 i * v 1 j - v 1 i * v 0 j := rfl
 
+/-- Pack three real two-forms into the three duality components. -/
 def packThree (a b c : Alternating E4 ℝ 2) : Alternating E4 (DualityComponents ℝ) 2 :=
   Alternating.map (single 0) a + Alternating.map (single 1) b + Alternating.map (single 2) c
 

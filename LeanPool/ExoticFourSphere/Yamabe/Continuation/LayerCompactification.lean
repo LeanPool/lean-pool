@@ -81,6 +81,7 @@ def Regular (s : ParameterStage I) (p : s.parameters) (q : l.Configuration) : Pr
   ∃ x ∈ l.U, l.a.orbitProjection x = q.val ∧
     Function.Surjective (fderiv ℝ (Function.uncurry (l.eval s)) (p, x))
 
+/-- A parameter and configuration solving the equation and satisfying its regularity condition. -/
 abbrev RegularSolution (s : ParameterStage I) : Type :=
   {v : s.parameters × l.Configuration // l.Solution s v.1 v.2 ∧ l.Regular s v.1 v.2}
 
@@ -198,6 +199,7 @@ theorem SolutionSpace.solution_config (z : S.SolutionSpace s) {k : ℕ} (h : z.k
 theorem SolutionSpace.reg_config (z : S.SolutionSpace s) {k : ℕ} (h : z.k = k) :
     (S.layer k).Regular s z.p (z.cfg h) ↔ z.reg := by subst k; rfl
 
+/-- Read a point of the solution space as an orbit in its labeled equation layer. -/
 def SolutionSpace.sol (z : S.SolutionSpace s) {k : ℕ} (h : z.k = k) : (S.layer k).SolutionOrbit s :=
   ⟨(z.p, z.cfg h), z.solution_config h⟩
 

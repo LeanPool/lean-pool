@@ -32,6 +32,7 @@ lemma pathConnectedSpace : PathConnectedSpace Spin4 := by
     exact isPathConnected_iff_pathConnectedSpace.mp (isPathConnected_sphere hr 0 zero_le_one)
   infer_instance
 
+/-- The action of a spin element on four-space as a real linear isometry. -/
 def act (s : Spin4) : E4 ≃ₗᵢ[ℝ] E4 := by
   let f : E4 →ₗᵢ[ℝ] E4 := {
     toFun x := E4.quat.symm (s.2 * E4.quat x * star (s.1 : ℍ))

@@ -34,6 +34,7 @@ lemma coreFlip_involutive : Function.Involutive coreFlip := by
   intro x
   simp [coreFlip_apply]
 
+/-- The real linear isometry implementing the flip of the core coordinates. -/
 def coreFlipIsom : E4 ≃ₗᵢ[ℝ] E4 where
   toLinearMap := coreFlip
   invFun := coreFlip
@@ -52,6 +53,7 @@ lemma coreFlip_det : coreFlip.toLinearMap.det = 1 := by
   simp [LinearMap.toMatrix_apply, coreFlip_apply]
   simp [Matrix.det_fin_three, LinearMap.toMatrix_apply, coreFlip_apply]
 
+/-- The core flip as a special orthogonal transformation. -/
 def coreFlipSO : SO4 :=
   SO4.mk coreFlipIsom (show 0 < coreFlip.toLinearMap.det by rw [coreFlip_det]; exact one_pos)
 

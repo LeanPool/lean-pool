@@ -28,10 +28,12 @@ open scoped Yamabe.NormedInstances
 
 namespace Yamabe.Surgery.Pants
 
+/-- Both panels pull the pants metric back to the Klein metric. -/
 @[expose] def PanelMetric (g : Riemannian Pants) : Prop :=
   ∀ (b : Bool) x, x ∈ W → ∀ u v,
     g (panel b x) (diff (panel b) x u) (diff (panel b) x v) = Klein.g x u v
 
+/-- Both panels pull the area form back to the prescribed oriented panel form. -/
 @[expose] def PanelArea (ω : Pants → Alternating (ℝ × ℝ) ℝ 2) : Prop :=
   ∀ (b : Bool) x, x ∈ W → ∀ u v,
     ω (panel b x) ![diff (panel b) x u, diff (panel b) x v] =

@@ -37,6 +37,7 @@ omit [Space G] [IsTopologicalGroup Q] in
 lemma unit_inverse : h.localInverseAt 1 1 = (1:G) := by
   simpa using (h.localInverseAt_apply_self (x := 1))
 
+/-- The smooth space structure from the quotient charts. -/
 @[implicit_reducible]
 public def space : Space Q where
   ambient := ambient G

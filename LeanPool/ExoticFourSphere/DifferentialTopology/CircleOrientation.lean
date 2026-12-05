@@ -63,6 +63,7 @@ lemma smoothAt_of_circleParam {f : unitCircle → X} (h : ∀ t, SmoothAt (f ∘
    rw [comp_def]; simp_rw[circleCoframe_circleParam]; exact fun t =>
      (localDiffeoAt_circleParam t).smoothAt_inverseDifferential
 
+/-- The real orientation of the unit circle given by the circle tangent frame. -/
 def circleOrientation : Orientation unitCircle ℝ where
  frameSign := frameSign circleCoframe (fun _ => 1)
  transformationRule := fun a _ v => frameSign_comp (tangentFrame_circle _) _ a v

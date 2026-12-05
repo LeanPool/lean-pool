@@ -58,6 +58,7 @@ lemma respect {f : C(X, Y)} (p : Respect A B f) (x : (complex k X).M n) : (mapCh
 
 -- cases and morphisms
 variable (A B)
+/-- Interpolate simplices in the product by interpolating in each coordinate. -/
 def prod : SimplexInterpolation (X × Y) where
   κ a := (A.κ (Prod.fst ∘ a)).prodMk (B.κ (Prod.snd ∘ a))
   map_vertex a i := Prod.ext (A.map_vertex _ i) (B.map_vertex _ i)
@@ -96,6 +97,7 @@ lemma linearCombination_precomp (a : Fin n → U) (f : Fin m → Fin n) : linear
   apply ext_vertices; intro i; rw [linearCombination_vertex]; change (a (f i)).val
     = linearCombination a (lift f (vertex i)).val; rw [lift_vertex, linearCombination_vertex]
 
+/-- Interpolate a simplex by the weighted affine combination of its vertices in the convex set. -/
 def ofConvex (h : Convex ℝ U) : SimplexInterpolation (↥U) where
   κ a := {
     toFun := fun w => ⟨linearCombination a w.val, (linearCombination_apply a _).symm ▸ h.sum_mem

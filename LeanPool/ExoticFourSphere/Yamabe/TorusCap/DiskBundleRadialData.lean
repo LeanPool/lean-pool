@@ -20,6 +20,7 @@ namespace Yamabe.TorusCap
 open Fredholm Manifolds DiskBundle Filter Set
 open scoped Real Topology
 
+/-- The smoothness needed for the radial rotations and coordinate maps. -/
 structure RadialIdentities : Prop where
   sm_rotCos {n} : Smooth n rotCos
   sm_rotSin {n} : Smooth n rotSin

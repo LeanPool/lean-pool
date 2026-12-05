@@ -79,6 +79,7 @@ theorem backward_forward (y : (targetBall (E := E) (d := d) : Set E)) : compress
       ring_nf
       field_simp [ne_of_gt (show -(d*a)+d^2>0 by nlinarith) ]; exact div_self (mul_ne_zero
         (ha.trans had).ne' (by linarith)), one_smul]
+/-- Identify the model space with the target open ball by radial compression. -/
 def ballHomeomorph : E≃ₜ (targetBall (E:=E) (d:=d):Set E) where
  toFun x := ⟨compress a d x, compress_mem ha had x⟩
  invFun := expand (a := a) (d := d)

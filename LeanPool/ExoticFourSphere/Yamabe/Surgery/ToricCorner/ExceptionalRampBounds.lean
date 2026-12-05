@@ -26,6 +26,7 @@ namespace Yamabe.Surgery.ToricCorner.ExceptionalProfile
 
 open scoped Matrix ContDiff
 
+/-- The metric coefficients at a point of the exceptional ramp. -/
 @[expose] def rampAt (s d : ℝ) (p : Vec) : MetricCoefficients :=
   MetricCoefficients.pack !![U s (p 0),0;0,stretchFactor s d (p 0)/(p 1)^2]
     (V s (p 0) + Real.log (p 1))

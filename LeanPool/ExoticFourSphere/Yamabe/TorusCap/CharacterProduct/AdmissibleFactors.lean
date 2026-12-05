@@ -119,6 +119,7 @@ section
 variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [CompleteSpace V] [FiniteDimensional ℝ V]
 
+/-- Augment the degree problem with a smooth equivariant row. -/
 def row (c : SmoothRepresentation G V) (r : X → V) (he : Equivariant a c r) (hs : ContDiff ℝ ∞ r) :
     DegreeProblem a (Y × V) where
   representation := F.representation.prod c

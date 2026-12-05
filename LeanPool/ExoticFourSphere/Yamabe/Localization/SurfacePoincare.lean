@@ -32,6 +32,7 @@ local notation "B" => ℝ × ℝ
 
 /-! ## Rectangles -/
 
+/-- The squared weighted directional derivative is bounded along both coordinate axes. -/
 def Axial (F : B → ℝ) (z : B) (weight rhs : ℝ) : Prop :=
   DifferentiableAt ℝ F z ∧ ∀ v : B, v = (1,0) ∨ v = (0,1) →
     (weight * fderiv ℝ F z v)^2 ≤ rhs

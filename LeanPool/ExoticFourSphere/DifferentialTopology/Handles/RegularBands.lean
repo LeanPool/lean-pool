@@ -51,7 +51,7 @@ abbrev shift (a : ℝ) (u : ℝ × X → X) := fun z : ℝ × X => u (z.1 - a, z
 
 theorem exists_level_trivialization (p : IsClosed E)
    (s : ∀ x ∈ restrictedLevel E f c, TransverseFlow f v x)
-   (j : ∀ x ∈ restrictedLevel E f c, ∀ᶠ z in 𝓝 (0,x), z.2 ∈ E ↔ v z ∈ E) :
+   (j : ∀ x ∈ restrictedLevel E f c, ∀ᶠ z in 𝓝 (0, x), z.2 ∈ E ↔ v z ∈ E) :
  ∃ I ∈ 𝓝 c, LevelTrivialization f E (shift c v) c I := by
  let H := restrictedLevel E f c
  let u := shift c v
@@ -75,14 +75,17 @@ theorem exists_level_trivialization (p : IsClosed E)
         change (z.1, v z) = (f y - c, y) at r
         obtain ⟨t, u⟩ := Prod.mk.inj r
         change f (v z) = _ at e
-        exact ⟨z.2, ⟨i.mpr (u.symm ▸ b.1), show f z.2 = c from by
-              rw [t, u] at e; linarith⟩, by rw [show evaluateFlow _ _ _ = v (f y - c,
-                z.2) from rfl,←t]; exact u⟩)
+        have sourceLevel : f z.2 = c := by
+          rw [t, u] at e
+          linarith
+        refine ⟨z.2, ⟨i.mpr (u.symm ▸ b.1), sourceLevel⟩, ?_⟩
+        change v (f y - c, z.2) = y
+        rw [← t]
+        exact u)
     filter_upwards [h, Iio_mem_nhds (show c < c + 1 by simp)] with t a g
     rintro y ⟨m, e⟩
     have q : f y = t := e
     exact q ▸ a _ ⟨m, q.le.trans (le_of_lt g)⟩ e
-
  obtain ⟨U, o, h, w⟩ := (transverseFlow_diffeoOn s).extends_to_open (isCompact_singleton.prod k)
  have d := k.eventually_uniform_on_compact (y := (0 : ℝ)) (q := fun t y => (t, y) ∈ U ∧
     f ∘ v =ᶠ[𝓝 (t,y)] (fun z => z.1 + f z.2) ∧ (y ∈ E ↔ v (t,y) ∈ E))

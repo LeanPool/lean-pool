@@ -157,6 +157,7 @@ structure HasTargetCharacter (χ : U → ℝ) : Prop where
 
 variable [FiniteDimensional ℝ F]
 
+/-- Restrict the linear action to the lifted character group through the combined action. -/
 def rep : Representation ℝ U F where
   toFun g := (r.τ (together k g)).toLinearMap
   map_one' := by rw [together_one, map_one]; rfl

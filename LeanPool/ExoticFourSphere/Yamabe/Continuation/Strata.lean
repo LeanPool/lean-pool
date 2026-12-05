@@ -49,6 +49,10 @@ venue X (Rn 4)
 variable [Boundaryless X] [CompactSpace X] [ConnectedSpace X]
 variable {P : Bundle X SO4} (r : RoundGeometry P) (q : ℝ → Equation X)
 
+/--
+The equation layer with Sobolev gauge action and expected dimension at the selected negative
+charge.
+-/
 @[expose]
 def L (k : NegativeCharge) : EquationLayer (Source P) where
   G := SobolevGaugeGroup (r.canonical k.val) (gaugeOrder + 2)

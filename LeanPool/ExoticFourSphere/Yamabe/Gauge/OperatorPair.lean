@@ -75,6 +75,7 @@ structure AgreeModuloCompact (Q : OperatorPair G X Y) : Prop where
   gauge : IsCompactOperator (P.L - Q.L)
   eqn : IsCompactOperator (P.D - Q.D)
 
+/-- Interpolate the two components of the operator pair linearly. -/
 def segment (Q : OperatorPair G X Y) (t : ℝ) : OperatorPair G X Y :=
   ⟨(1 - t) • P.L + t • Q.L, (1 - t) • P.D + t • Q.D⟩
 

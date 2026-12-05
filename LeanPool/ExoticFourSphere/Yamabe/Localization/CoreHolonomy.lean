@@ -75,6 +75,10 @@ theorem CorePowerBounds.mono {p : Slope} {x : GaugeGroup × GaugeGroup} {δ η :
     CorePowerBounds p x η :=
   ⟨h.1.trans hle, h.2.trans hle⟩
 
+/--
+Some slice has holonomies along the selected torus loops within the prescribed distance of the
+central value.
+-/
 def NearbySliceHolonomy (p : Slope) (r : ℝ) (H : CapHolonomy) (η : ℝ) : Prop :=
   ∃ o : Tor3,
     dist (H (slice p r ∘ yLoop (Pi.single 1 1) o)) GaugeGroup.z ≤ η ∧
@@ -260,6 +264,7 @@ open Manifolds TorusCap
 open scoped Yamabe.NormedInstances
 open Monopole TorusCap.Marking
 
+/-- The controlled core geometry and energy bounds give the specified nearby slice holonomy. -/
 def CoreHolonomyTransfer (L η δ R : ℝ) : Prop :=
   ∀ {X : MeasuredManifold.{0} E4} [CompactSpace X] [ConnectedSpace X] [Boundaryless X]
     {o : Orientation X} {b : HybridGeometry X} {q : Equation X} {B : Bundle X SpinGaugeGroup} {z

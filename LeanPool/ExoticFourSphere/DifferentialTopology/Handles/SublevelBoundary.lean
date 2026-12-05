@@ -178,6 +178,7 @@ def boundaryInclusion (f : X → ℝ) (s : ℝ) (x : levelSet f s) : sublevelSet
 def upperGraph (f : X → ℝ) (s : ℝ) (x : sublevelSet f s) : levelSet (quadraticLift f) s :=
  ⟨(x.val, Real.sqrt (s - f x.val)), by simpa using graph_mem_level (r := 1) (by simp) x⟩
 
+/-- Embed a sublevel set in the negative square-root graph of the lifted level. -/
 def lowerGraph (f : X → ℝ) (s : ℝ) (x : sublevelSet f s) : levelSet (quadraticLift f) s :=
  ⟨(x.val,-Real.sqrt (s - f x.val)), by simpa using graph_mem_level (r := -1) (by simp) x⟩
 

@@ -69,6 +69,7 @@ namespace FramedCover
 variable {Q : Bundle X SO4} (s : FramedCover Q)
 variable {B C : Bundle X SpinGaugeGroup} {u v : Configuration X}
 
+/-- Spin gauge charts and the isometric positive spin representation used for transport. -/
 def transportData : TransportData X SpinGaugeGroup SO4 Spinor where
   cover := s.cover
   rot := SpinGaugeGroup.rot

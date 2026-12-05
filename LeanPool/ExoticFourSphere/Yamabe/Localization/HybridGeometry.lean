@@ -50,9 +50,11 @@ end
 
 namespace HybridGeometry
 
+/-- The hybrid geometry with the ordinary metric and zero interpolation weight. -/
 def ordinary (g : Riemannian X) : HybridGeometry X :=
   ⟨g, default, fun _ => 0⟩
 
+/-- The hybrid geometry that uses the given almost Kähler data at weight one. -/
 def pure (g : Riemannian X) (ak : X → TwistedAlmostKahler E) : HybridGeometry X :=
   ⟨g, ak, fun _ => 1⟩
 

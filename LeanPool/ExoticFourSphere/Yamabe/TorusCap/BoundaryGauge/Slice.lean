@@ -68,6 +68,10 @@ private theorem radius_ok (t : TorusAngles) : IsSliceRadius t (sliceRadius t) :=
 public theorem sliceRadius_pos (t : TorusAngles) : 0 < sliceRadius t :=
   (radius_ok t).1
 
+/--
+A trace lies in the prescribed neighborhood of the reference trace and satisfies the slice
+condition.
+-/
 @[expose] public def smallTrace (t : TorusAngles) (u : TangentialTrace) : Prop :=
   (∀ y, ‖u y - referenceTrace t y‖ < sliceRadius t) ∧ TangentialTrace.longitudinalProjection t
     (u - referenceTrace t) = 0

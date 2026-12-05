@@ -25,6 +25,7 @@ inductive DensityComponent
 
 namespace DensityComponent
 
+/-- The exponent used to form the density from the spinor or curvature component. -/
 def power : DensityComponent → ℕ
   | spin => 4
   | sd | asd => 2
@@ -32,6 +33,7 @@ def power : DensityComponent → ℕ
 section
 variable (a : DensityComponent) (q : Equation X) (B : Bundle X SpinGaugeGroup) (z : Configuration X)
 
+/-- The norm of the chosen spinor, self-dual curvature, or anti-self-dual curvature component. -/
 def mag (x : X) : ℝ :=
   match a with
   | spin => ‖z.v x‖

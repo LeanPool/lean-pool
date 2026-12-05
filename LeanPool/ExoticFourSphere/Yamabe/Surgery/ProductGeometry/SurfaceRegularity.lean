@@ -36,6 +36,7 @@ theorem area_all (v : Fin 2 → B) :
 theorem area_apply (v w : B) : Cyl.area ![v,w] = v.1 * w.2 - v.2 * w.1 :=
   area_all _
 
+/-- The cylinder calibration from scaled axial and angular coframes and a prescribed weight. -/
 @[expose] def std (a d q b : ℝ) : SurfaceCalibration (B) :=
   SurfaceCalibration.ofFrame (complexPair (a • Cyl.dp) (d • Cyl.dt)) q (b • Cyl.dp) 0
 
