@@ -1,0 +1,84 @@
+slug: baker-linear-forms
+title: Baker's theorem on linear forms in logarithms
+summary: 'Proves Baker''s theorem on linear forms in logarithms (Baker 1967, Part III) in its qualitative
+  form with a constant term: if λ₁, …, λₙ are complex numbers whose exponentials are algebraic,
+  linearly independent over ℚ, and β₀, β₁, …, βₙ are algebraic numbers, not all zero, then
+  β₀ + β₁λ₁ + ⋯ + βₙλₙ ≠ 0; that is, 1, λ₁, …, λₙ are linearly independent over the field of
+  algebraic numbers. No lower bound for the linear form is stated. The proof is not Baker''s: it
+  follows the route of Bertrand and Masser (1980) as Waldschmidt writes it in Chapter 4 of
+  Diophantine Approximation on Linear Algebraic Groups (2000), with no zero estimate. The
+  criterion of Schneider–Lang for ℂ^{d₀} × (ℂ^×)^{d₁} with d₀ ≤ 1 and a Cartesian set of points
+  (Corollary 4.2) is proved directly as in §4.6: Siegel''s lemma gives an auxiliary function with
+  small values (Proposition 4.10). Cauchy''s upper estimate and Liouville''s lower estimate force
+  initial grid vanishing. The Cartesian Schwarz estimate (Proposition 4.7), followed by Cauchy''s
+  inequality, then bounds the first nonvanishing derivative from above, contradicting Liouville''s
+  lower estimate. Applied to the conjugates of a linear form whose coefficients are a basis of a
+  number field, the criterion gives Theorem 4.5, from which Baker''s theorem follows as in §4.2.5.
+  Thue–Siegel''s
+  lemma, the linear independence of exponential monomials, Hermite interpolation and the
+  ℚ-space of logarithms of algebraic numbers are taken from Tau Ceti. The closest pooled result
+  is LeanPool.StrongSix.M2.waldschmidtTheorem1. This project proves the Cartesian criterion
+  directly by auxiliary-function estimates.'
+branch: transcendental number theory
+entry_module: LeanPool.BakerLinearForms
+authors:
+- Carlo Perassi
+source:
+  title: Linear forms in the logarithms of algebraic numbers I–IV
+  authors:
+  - Alan Baker
+  url: https://github.com/carlok/baker-linear-forms-lean
+  github_repo: carlok/baker-linear-forms-lean
+  commit: 8b890437adc97506b57bc3a221251dd6a25a57bc
+  announcement: https://palomar-registry.org/entry?id=PALOMAR-2026-12-04-000041&version=1
+  announcement_date: '2026-12-04'
+  citation: 'A. Baker, Linear forms in the logarithms of algebraic numbers I–IV, Mathematika 13
+    (1966), 204–216; 14 (1967), 102–107 and 220–228; 15 (1968), 204–216; A. Baker, Transcendental
+    Number Theory, Cambridge University Press, 1975, Theorem 2.1; M. Waldschmidt, Diophantine
+    Approximation on Linear Algebraic Groups, Grundlehren 326, Springer, 2000, Theorem 1.6 and
+    Chapter 4; D. Bertrand and D. W. Masser, Linear forms in elliptic integrals, Invent. Math. 58
+    (1980), 283–288.'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: 'The upstream formalization.yaml states that Claude agents (Claude Code)
+  wrote the Lean proofs under the author''s direction, one statement at a time, checked on the
+  Prove2Me platform and then mirrored into carlok/diaz-modulus-lean, from which
+  carlok/baker-linear-forms-lean is an extract. The headline theorem is registered with Palomar as
+  PALOMAR-2026-12-04-000041 (version 1) from carlok/baker-linear-forms-lean at
+  8b890437adc97506b57bc3a221251dd6a25a57bc. The upstream README lists independent formal proofs of
+  the same theorem, none of them used here: HOL Light''s Baker directory (jrh13/hol-light, commit
+  078839e), the Lean port of HOL Light''s Baker core in mccorvie/riemann-masullo, M. Karatarakis''s
+  branch baker of mkaratarakis/mathlib4 (the same route), and jcobosmeta/lean-matveev-theorem
+  (Baker''s method). Two Tau Ceti modules used by the port, TauCeti.NumberTheory.ThueSiegel and
+  TauCeti.Analysis.Complex.ExpPolynomial.LinearIndependence, cite the corresponding files of
+  Karatarakis''s branch in their references.'
+main_declarations:
+- BakerLinearForms.baker_linear_forms_in_logarithms_theorem
+- BakerLinearForms.Transcendence.baker_number_field_basis
+- BakerLinearForms.Transcendence.schneider_lang_cartesian
+main_results:
+- declaration: BakerLinearForms.baker_linear_forms_in_logarithms_theorem
+  informal: If λ₁, …, λₙ are complex numbers whose exponentials are algebraic, linearly independent
+    over ℚ, and β₀, β₁, …, βₙ are algebraic numbers, not all zero, then β₀ + β₁λ₁ + ⋯ + βₙλₙ ≠ 0.
+  source_ref: Baker 1967, Part III (doi:10.1112/S0025579300003843); Baker 1975, Theorem 2.1;
+    Waldschmidt 2000, Theorem 1.6
+- declaration: BakerLinearForms.Transcendence.baker_number_field_basis
+  informal: If (βₖ) is a basis over ℚ of a number field K ⊂ ℂ and ℓₖ are complex numbers whose
+    exponentials are algebraic, with ∑ βₖℓₖ algebraic, then every ℓₖ is zero.
+  source_ref: Waldschmidt 2000, Theorem 4.5
+- declaration: BakerLinearForms.Transcendence.schneider_lang_cartesian
+  informal: 'Let x₁, …, x_{d₁} ∈ ℂⁿ have algebraic coordinates and be linearly independent over ℚ,
+    let y₁, …, yₙ be a basis of ℂⁿ, and let d₀ ≤ 1, with the k₀-th coordinate of every yⱼ algebraic
+    when d₀ = 1. If every exp⟨xᵢ, yⱼ⟩ is algebraic, then n ≥ d₀ + d₁ (the criterion of
+    Schneider–Lang for a Cartesian set of points, stated as a contradiction with n < d₀ + d₁).'
+  source_ref: Waldschmidt 2000, Corollary 4.2 and §4.6
+tags:
+- transcendence
+- linear-forms-in-logarithms
+- schneider-lang
+- siegel-lemma
+msc:
+- 11J86
+- 11J81
+- 68V20
