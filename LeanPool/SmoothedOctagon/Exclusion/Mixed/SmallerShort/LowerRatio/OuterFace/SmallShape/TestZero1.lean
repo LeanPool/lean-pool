@@ -61,6 +61,25 @@ theorem lro_Gu_diff {x a u u' : ℝ} (_hx : 0 < x) (_ha : 0 < a) :
   simp only [lroGu, lroE]
   ring
 
+/-- Clear the denominators before substituting either endpoint of the beta interval. -/
+private theorem lro_F0u_add_sixth {x a b u : ℝ} (hx : 1 + x ≠ 0) (ha : a ≠ 0) :
+    let S := 1 + x
+    let K := lroK a
+    let D := ssDg x b a
+    lroGu x a u - 7 / 96 * lroR2u x a b + 1 / 6 =
+      ((4 * (K ^ 2 - S * K + S ^ 2) -
+          2 * ((S ^ 2 * (u - 1) + 1) * K ^ 2 + (2 * S - 1) * S * K)) / 576 -
+        (2 * D ^ 2 - 2 * D * K * S + 49 * a ^ 3 * (a + b) -
+          14 * a ^ 2 * D + 7 * a ^ 2 * K * S) / 672 + a ^ 4 / 6) / a ^ 4 := by
+  dsimp only
+  have hK : lroK a ≠ 0 := by unfold lroK; positivity
+  unfold lroGu lrov lroE lroR2u lrowu lrod lroL
+  generalize lroK a = K at hK ⊢
+  generalize 1 + x = S at hx ⊢
+  generalize ssDg x b a = D
+  field_simp
+  ring
+
 /-- `(F₀)_u ≥ -1/6` on the capped strip: `(F₀)_u` is concave in `β` and at least `-1/6` at
 `β = x` and `β = αx` (at `u = 19/25`, where it is smallest). -/
 theorem lro_B_F0u_ge {x a b u : ℝ} (hx : 3 / 2 ≤ x) (hx2 : x ≤ 2) (ha1 : 1 ≤ a) (ha2 : a ≤ 6 / 5)
@@ -71,7 +90,6 @@ theorem lro_B_F0u_ge {x a b u : ℝ} (hx : 3 / 2 ≤ x) (hx2 : x ≤ 2) (ha1 : 1
   have hG := lro_Gu_diff (u := u) (u' := 19 / 25) hx0 ha0
   have hG0 : 0 ≤ (19 / 25 - u) * (2 * (1 + x) ^ 2 * lroK a ^ 2 / (576 * a ^ 4)) :=
     mul_nonneg (by linarith) (by positivity)
-  have hK : 6 * a ^ 2 + 1 ≠ 0 := by positivity
   have ha0' : a ≠ 0 := ha0.ne'
   have hid : ∀ s, (a * x - x) * (lroGu x a (19 / 25) - 7 / 96 * lroR2u x a s) -
       (a * x - s) * (lroGu x a (19 / 25) - 7 / 96 * lroR2u x a x) -
@@ -86,7 +104,6 @@ theorem lro_B_F0u_ge {x a b u : ℝ} (hx : 3 / 2 ≤ x) (hx2 : x ≤ 2) (ha1 : 1
   have hm := lr_conc3 (f := fun s => lroGu x a (19 / 25) - 7 / 96 * lroR2u x a s) hxb hbx
     (by positivity) hid
   have hS : 1 + x ≠ 0 := by linarith
-  have hx1 : x + 1 ≠ 0 := by linarith
   have hend1 : -(1 / 6) ≤ lroGu x a (19 / 25) - 7 / 96 * lroR2u x a x := by
     rcases le_total x (7 / 4) with h74 | h74
     · have hP0 : 0 ≤ lrPhX1 (x - 3 / 2) (a - 1) / a ^ 4 :=
@@ -94,8 +111,9 @@ theorem lro_B_F0u_ge {x a b u : ℝ} (hx : 3 / 2 ≤ x) (hx2 : x ≤ 2) (ha1 : 1
           (sub_nonneg.mpr ha1) (by linarith only [ha2])) (pow_nonneg ha0.le _)
       have hid2 : lroGu x a (19 / 25) - 7 / 96 * lroR2u x a (x) + 1 / 6 =
           lrPhX1 (x - 3 / 2) (a - 1) / a ^ 4 := by
-        simp only [lroGu, lroR2u, lrowu, lrod, lroL, lrov, lroE, lroK, ssDg, lrPhX1]
-        field_simp
+        rw [lro_F0u_add_sixth hS ha0']
+        congr 1
+        simp only [lroK, ssDg, lrPhX1]
         ring
       rwa [← sub_nonneg, sub_neg_eq_add, hid2]
     · have h47 : 4 * x / 7 ≤ a := by
@@ -106,8 +124,9 @@ theorem lro_B_F0u_ge {x a b u : ℝ} (hx : 3 / 2 ≤ x) (hx2 : x ≤ 2) (ha1 : 1
           (sub_nonneg.mpr h47) (by linarith only [ha2, h74])) (pow_nonneg ha0.le _)
       have hid2 : lroGu x a (19 / 25) - 7 / 96 * lroR2u x a (x) + 1 / 6 =
           lrPhX2 (x - 7 / 4) (a - 4 * x / 7) / a ^ 4 := by
-        simp only [lroGu, lroR2u, lrowu, lrod, lroL, lrov, lroE, lroK, ssDg, lrPhX2]
-        field_simp
+        rw [lro_F0u_add_sixth hS ha0']
+        congr 1
+        simp only [lroK, ssDg, lrPhX2]
         ring
       rwa [← sub_nonneg, sub_neg_eq_add, hid2]
   have hend2 : -(1 / 6) ≤ lroGu x a (19 / 25) - 7 / 96 * lroR2u x a (a * x) := by
@@ -117,8 +136,9 @@ theorem lro_B_F0u_ge {x a b u : ℝ} (hx : 3 / 2 ≤ x) (hx2 : x ≤ 2) (ha1 : 1
           (sub_nonneg.mpr ha1) (by linarith only [ha2])) (pow_nonneg ha0.le _)
       have hid2 : lroGu x a (19 / 25) - 7 / 96 * lroR2u x a (a * x) + 1 / 6 =
           lrPhAX1 (x - 3 / 2) (a - 1) / a ^ 4 := by
-        simp only [lroGu, lroR2u, lrowu, lrod, lroL, lrov, lroE, lroK, ssDg, lrPhAX1]
-        field_simp
+        rw [lro_F0u_add_sixth hS ha0']
+        congr 1
+        simp only [lroK, ssDg, lrPhAX1]
         ring
       rwa [← sub_nonneg, sub_neg_eq_add, hid2]
     · have h47 : 4 * x / 7 ≤ a := by
@@ -129,8 +149,9 @@ theorem lro_B_F0u_ge {x a b u : ℝ} (hx : 3 / 2 ≤ x) (hx2 : x ≤ 2) (ha1 : 1
           (sub_nonneg.mpr h47) (by linarith only [ha2, h74])) (pow_nonneg ha0.le _)
       have hid2 : lroGu x a (19 / 25) - 7 / 96 * lroR2u x a (a * x) + 1 / 6 =
           lrPhAX2 (x - 7 / 4) (a - 4 * x / 7) / a ^ 4 := by
-        simp only [lroGu, lroR2u, lrowu, lrod, lroL, lrov, lroE, lroK, ssDg, lrPhAX2]
-        field_simp
+        rw [lro_F0u_add_sixth hS ha0']
+        congr 1
+        simp only [lroK, ssDg, lrPhAX2]
         ring
       rwa [← sub_nonneg, sub_neg_eq_add, hid2]
   have hGu : lroGu x a (19 / 25) ≤ lroGu x a u := sub_nonneg.mp (hG ▸ hG0)

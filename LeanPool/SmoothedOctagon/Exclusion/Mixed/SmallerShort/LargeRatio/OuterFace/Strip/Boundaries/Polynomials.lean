@@ -11,6 +11,9 @@ module
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LargeRatio.OuterFace.Strip.Boundaries.Circuit
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LargeRatio.OuterFace.Strip.Coordinates
 
+import LeanPool.SmoothedOctagon.Exclusion.Mixed.PolynomialGrid
+import Mathlib.Tactic.ComputeDegree -- shake: keep
+
 /-!
 # Outer-strip boundary polynomials
 
@@ -202,6 +205,72 @@ theorem valueLower8_eq (X e : ℝ) :
 /-- The quantity `55 ^ 6 * 5 ^ 18` in the outer-strip boundary polynomials. -/
 noncomputable def normalizationUpper : ℝ := 55 ^ 6 * 5 ^ 18
 
+/-- The factored upper-boundary numerator has degree at most 18 in the horizontal variable
+and at most six in the displacement. Compare it with the coefficient table on this grid. -/
+private theorem valueUpper_eq_of_grid (e1 e2 e3 e4 c1 c2 c3 : ℝ)
+    (coefficient : ℕ → ℝ → ℝ) (polynomial : ℕ → Polynomial ℝ)
+    (degreeCoefficient : ∀ i, (polynomial i).natDegree ≤ 6)
+    (evalCoefficient : ∀ i z, (polynomial i).eval z = coefficient i z)
+    (samples : ∀ (i : Fin 19) (j : Fin 7),
+      let x := 12 / 5 + (i.val : ℝ)
+      let a := (22 * x + 20 + 13 * (j.val : ℝ)) / 55
+      normalizationUpper * cleared e1 e2 e3 e4 c1 c2 c3 x a
+        (S0Central.gapDenominator x) (S0Central.betaNumerator x a) =
+          ∑ n ∈ Finset.range 19, coefficient n (j.val : ℝ) * (i.val : ℝ) ^ n)
+    (X e : ℝ) :
+    let x := 12 / 5 + X
+    let a := (22 * x + 20 + 13 * e) / 55
+    normalizationUpper * cleared e1 e2 e3 e4 c1 c2 c3 x a
+      (S0Central.gapDenominator x) (S0Central.betaNumerator x a) =
+        ∑ n ∈ Finset.range 19, coefficient n e * X ^ n := by
+  dsimp only
+  apply PolynomialGrid.eq_of_nat_grid (first := 19) (second := 7) _ _ _ _ samples X e
+  · intro e
+    let x : Polynomial ℝ := Polynomial.C (12 / 5) + Polynomial.X
+    let a : Polynomial ℝ := (22 * x + 20 + Polynomial.C (13 * e)) * Polynomial.C (1 / 55)
+    refine ⟨Polynomial.C normalizationUpper * cleared (Polynomial.C e1) (Polynomial.C e2)
+      (Polynomial.C e3) (Polynomial.C e4) (Polynomial.C c1) (Polynomial.C c2) (Polynomial.C c3)
+      x a (S0Central.gapDenominator x) (S0Central.betaNumerator x a), ?_, ?_⟩
+    · dsimp only [x, a, cleared, S0Central.gapDenominator, S0Central.betaNumerator]
+      compute_degree!
+    · intro z
+      dsimp only [x, a, cleared, S0Central.gapDenominator, S0Central.betaNumerator]
+      simp only [Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow,
+        Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_one, Polynomial.eval_ofNat,
+        mul_one_div]
+  · intro e
+    refine ⟨∑ i ∈ Finset.range 19, Polynomial.C (coefficient i e) * Polynomial.X ^ i, ?_, ?_⟩
+    · apply Nat.lt_succ_of_le
+      refine Polynomial.natDegree_sum_le_of_forall_le _ _ ?_
+      intro i hi
+      exact (Polynomial.natDegree_C_mul_X_pow_le _ _).trans
+        (Nat.le_of_lt_succ (Finset.mem_range.mp hi))
+    · intro z
+      simp only [Polynomial.eval_finsetSum, Polynomial.eval_mul, Polynomial.eval_C,
+        Polynomial.eval_pow, Polynomial.eval_X]
+  · intro X
+    let x : Polynomial ℝ := Polynomial.C (12 / 5 + X)
+    let a : Polynomial ℝ := (22 * x + 20 + 13 * Polynomial.X) * Polynomial.C (1 / 55)
+    refine ⟨Polynomial.C normalizationUpper * cleared (Polynomial.C e1) (Polynomial.C e2)
+      (Polynomial.C e3) (Polynomial.C e4) (Polynomial.C c1) (Polynomial.C c2) (Polynomial.C c3)
+      x a (S0Central.gapDenominator x) (S0Central.betaNumerator x a), ?_, ?_⟩
+    · dsimp only [x, a, cleared, S0Central.gapDenominator, S0Central.betaNumerator]
+      compute_degree!
+    · intro z
+      dsimp only [x, a, cleared, S0Central.gapDenominator, S0Central.betaNumerator]
+      simp only [Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow,
+        Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_one, Polynomial.eval_ofNat,
+        mul_one_div]
+  · intro X
+    refine ⟨∑ i ∈ Finset.range 19, polynomial i * Polynomial.C (X ^ i), ?_, ?_⟩
+    · apply Nat.lt_succ_of_le
+      refine Polynomial.natDegree_sum_le_of_forall_le _ _ ?_
+      intro i _
+      exact (Polynomial.natDegree_mul_le_of_le (degreeCoefficient i)
+        (Polynomial.natDegree_C _).le).trans (by norm_num : 6 + 0 ≤ 6)
+    · intro z
+      simp only [Polynomial.eval_finsetSum, Polynomial.eval_mul, Polynomial.eval_C, evalCoefficient]
+
 /-- The quantity `numerator2 x a (S0Central.gapDenominator x) (S0Central.betaNumerator x a)` in the
 outer-strip boundary polynomials. -/
 def clearedUpper2 {R : Type*} [CommRing R] (x a : R) : R :=
@@ -287,17 +356,43 @@ polynomials. -/
 def valueUpper2 {R : Type*} [CommRing R] (X e : R) : R :=
   ∑ i ∈ Finset.range 19, coefficientUpper2 i e * X ^ i
 
+private theorem map_coefficientUpper2 {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (n : ℕ) (e : R) :
+    f (coefficientUpper2 n e) = coefficientUpper2 n (f e) := by
+  cases n with
+  | zero => simp only [coefficientUpper2, map_add, map_mul, map_pow, map_neg, map_ofNat]
+  | succ n =>
+    unfold coefficientUpper2
+    split <;> simp only [map_add, map_sub, map_mul, map_pow, map_neg, map_ofNat, map_zero]
+
+private theorem valueUpper2_rational_samples : ∀ (i : Fin 19) (j : Fin 7),
+    let x := 12 / 5 + (i.val : ℚ)
+    let a := (22 * x + 20 + 13 * (j.val : ℚ)) / 55
+    (55 ^ 6 * 5 ^ 18 : ℚ) * clearedUpper2 x a = valueUpper2 (i.val : ℚ) (j.val : ℚ) := by
+  decide +kernel
+
 theorem valueUpper2_eq (X e : ℝ) :
     normalizationUpper * clearedUpper2 (12 / 5 + X)
       ((22 * (12 / 5 + X) + 20 + 13 * e) / 55) = valueUpper2 X e := by
   simp only [valueUpper2]
-  change _ = ((List.range _).map (fun i ↦ coefficientUpper2 i e * X ^ i)).sum
-  dsimp only [List.range, List.range.loop, List.map]
-  simp only [List.sum_cons, List.sum_nil, add_zero, coefficientUpper2]
-  unfold normalizationUpper clearedUpper2 numerator2 cleared
-  unfold S0Central.betaNumerator S0Central.gapDenominator
-  dsimp only
-  ring
+  unfold clearedUpper2 numerator2
+  refine valueUpper_eq_of_grid 504 180 0 3528 2268 7903 (-3528) coefficientUpper2
+    (fun i ↦ coefficientUpper2 i Polynomial.X) ?_ ?_ ?_ X e
+  · intro i
+    unfold coefficientUpper2
+    split <;> compute_degree!
+  · intro i z
+    have h := map_coefficientUpper2 (Polynomial.evalRingHom z) i Polynomial.X
+    change (coefficientUpper2 i Polynomial.X).eval z =
+      coefficientUpper2 i (Polynomial.X.eval z) at h
+    simpa only [Polynomial.eval_X] using h
+  · intro i j
+    unfold normalizationUpper
+    have h := congrArg (Rat.castHom ℝ) (valueUpper2_rational_samples i j)
+    dsimp only [clearedUpper2, numerator2, cleared, S0Central.gapDenominator,
+      S0Central.betaNumerator, valueUpper2] at h ⊢
+    simpa only [map_sum, map_mul, map_add, map_sub, map_pow, map_neg, map_natCast, map_ofNat,
+      map_one, map_zero, map_div₀, map_coefficientUpper2] using h
 
 /-- The quantity `numeratorT x a (S0Central.gapDenominator x) (S0Central.betaNumerator x a)` in the
 outer-strip boundary polynomials. -/
@@ -378,17 +473,43 @@ polynomials. -/
 def valueUpperT {R : Type*} [CommRing R] (X e : R) : R :=
   ∑ i ∈ Finset.range 19, coefficientUpperT i e * X ^ i
 
+private theorem map_coefficientUpperT {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (n : ℕ) (e : R) :
+    f (coefficientUpperT n e) = coefficientUpperT n (f e) := by
+  cases n with
+  | zero => simp only [coefficientUpperT, map_add, map_sub, map_mul, map_pow, map_neg, map_ofNat]
+  | succ n =>
+    unfold coefficientUpperT
+    split <;> simp only [map_add, map_sub, map_mul, map_pow, map_neg, map_ofNat, map_zero]
+
+private theorem valueUpperT_rational_samples : ∀ (i : Fin 19) (j : Fin 7),
+    let x := 12 / 5 + (i.val : ℚ)
+    let a := (22 * x + 20 + 13 * (j.val : ℚ)) / 55
+    (55 ^ 6 * 5 ^ 18 : ℚ) * clearedUpperT x a = valueUpperT (i.val : ℚ) (j.val : ℚ) := by
+  decide +kernel
+
 theorem valueUpperT_eq (X e : ℝ) :
     normalizationUpper * clearedUpperT (12 / 5 + X)
       ((22 * (12 / 5 + X) + 20 + 13 * e) / 55) = valueUpperT X e := by
   simp only [valueUpperT]
-  change _ = ((List.range _).map (fun i ↦ coefficientUpperT i e * X ^ i)).sum
-  dsimp only [List.range, List.range.loop, List.map]
-  simp only [List.sum_cons, List.sum_nil, add_zero, coefficientUpperT]
-  unfold normalizationUpper clearedUpperT numeratorT cleared
-  unfold S0Central.betaNumerator S0Central.gapDenominator
-  dsimp only
-  ring
+  unfold clearedUpperT numeratorT
+  refine valueUpper_eq_of_grid 56 4 56 392 336 (-189) 2352 coefficientUpperT
+    (fun i ↦ coefficientUpperT i Polynomial.X) ?_ ?_ ?_ X e
+  · intro i
+    unfold coefficientUpperT
+    split <;> compute_degree!
+  · intro i z
+    have h := map_coefficientUpperT (Polynomial.evalRingHom z) i Polynomial.X
+    change (coefficientUpperT i Polynomial.X).eval z =
+      coefficientUpperT i (Polynomial.X.eval z) at h
+    simpa only [Polynomial.eval_X] using h
+  · intro i j
+    unfold normalizationUpper
+    have h := congrArg (Rat.castHom ℝ) (valueUpperT_rational_samples i j)
+    dsimp only [clearedUpperT, numeratorT, cleared, S0Central.gapDenominator,
+      S0Central.betaNumerator, valueUpperT] at h ⊢
+    simpa only [map_sum, map_mul, map_add, map_sub, map_pow, map_neg, map_natCast, map_ofNat,
+      map_one, map_zero, map_div₀, map_coefficientUpperT] using h
 
 /-- The quantity `numerator8 x a (S0Central.gapDenominator x) (S0Central.betaNumerator x a)` in the
 outer-strip boundary polynomials. -/
@@ -476,16 +597,42 @@ polynomials. -/
 def valueUpper8 {R : Type*} [CommRing R] (X e : R) : R :=
   ∑ i ∈ Finset.range 19, coefficientUpper8 i e * X ^ i
 
+private theorem map_coefficientUpper8 {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (n : ℕ) (e : R) :
+    f (coefficientUpper8 n e) = coefficientUpper8 n (f e) := by
+  cases n with
+  | zero => simp only [coefficientUpper8, map_add, map_sub, map_mul, map_pow, map_neg, map_ofNat]
+  | succ n =>
+    unfold coefficientUpper8
+    split <;> simp only [map_add, map_sub, map_mul, map_pow, map_neg, map_ofNat, map_zero]
+
+private theorem valueUpper8_rational_samples : ∀ (i : Fin 19) (j : Fin 7),
+    let x := 12 / 5 + (i.val : ℚ)
+    let a := (22 * x + 20 + 13 * (j.val : ℚ)) / 55
+    (55 ^ 6 * 5 ^ 18 : ℚ) * clearedUpper8 x a = valueUpper8 (i.val : ℚ) (j.val : ℚ) := by
+  decide +kernel
+
 theorem valueUpper8_eq (X e : ℝ) :
     normalizationUpper * clearedUpper8 (12 / 5 + X)
       ((22 * (12 / 5 + X) + 20 + 13 * e) / 55) = valueUpper8 X e := by
   simp only [valueUpper8]
-  change _ = ((List.range _).map (fun i ↦ coefficientUpper8 i e * X ^ i)).sum
-  dsimp only [List.range, List.range.loop, List.map]
-  simp only [List.sum_cons, List.sum_nil, add_zero, coefficientUpper8]
-  unfold normalizationUpper clearedUpper8 numerator8 cleared
-  unfold S0Central.betaNumerator S0Central.gapDenominator
-  dsimp only
-  ring
+  unfold clearedUpper8 numerator8
+  refine valueUpper_eq_of_grid 1008 72 896 7056 5922 (-2618) 36848 coefficientUpper8
+    (fun i ↦ coefficientUpper8 i Polynomial.X) ?_ ?_ ?_ X e
+  · intro i
+    unfold coefficientUpper8
+    split <;> compute_degree!
+  · intro i z
+    have h := map_coefficientUpper8 (Polynomial.evalRingHom z) i Polynomial.X
+    change (coefficientUpper8 i Polynomial.X).eval z =
+      coefficientUpper8 i (Polynomial.X.eval z) at h
+    simpa only [Polynomial.eval_X] using h
+  · intro i j
+    unfold normalizationUpper
+    have h := congrArg (Rat.castHom ℝ) (valueUpper8_rational_samples i j)
+    dsimp only [clearedUpper8, numerator8, cleared, S0Central.gapDenominator,
+      S0Central.betaNumerator, valueUpper8] at h ⊢
+    simpa only [map_sum, map_mul, map_add, map_sub, map_pow, map_neg, map_natCast, map_ofNat,
+      map_one, map_zero, map_div₀, map_coefficientUpper8] using h
 
 end SmoothedOctagon.S0Outer.Boundaries
