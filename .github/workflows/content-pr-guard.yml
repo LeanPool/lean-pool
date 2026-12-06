@@ -70,6 +70,12 @@ jobs:
           non_content="$(printf '%s\n' "$files" | { grep -vE "$content_re" || true; })"
 
           if [ -n "$content" ] && [ -n "$non_content" ]; then
+            if printf '%s\n' "$files" | PYTHONPATH=python python3 -m lean_pool.queue_guard \
+              --base "$base" --check-challenge-migration; then
+              echo "✓ One-time Challenge/Submission migration."
+              exit 0
+            fi
+
             bump_metadata_re='^(lean-toolchain|lakefile\.toml|lake-manifest\.json|docbuild/(lean-toolchain|lakefile\.toml|lake-manifest\.json)|\.github/workflows/content-pr-guard\.yml)$'
             non_bump_metadata="$(printf '%s\n' "$non_content" | { grep -vE "$bump_metadata_re" || true; })"
             bump_metadata="$(printf '%s\n' "$non_content" | { grep -E "$bump_metadata_re" || true; })"

@@ -39,6 +39,7 @@ on:
       - 'LeanPool/projects.yml'
       - 'python/lean_pool/build_time_limits.py'
       - 'python/lean_pool/quality.py'
+      - 'python/lean_pool/challenges.py'
       - 'python/lean_pool/registry.py'
       - 'python/lean_pool/indexes.py'
       - 'python/lean_pool/queue_build.py'
@@ -490,6 +491,7 @@ jobs:
         run: |
           cd python
           uv run python -m lean_pool.validation_cache quality --repo ..
+          uv run python -m lean_pool.challenges --repo ..
 
       - name: Retain successful validation independently of build caches
         continue-on-error: true
@@ -993,6 +995,7 @@ jobs:
         run: |
           cd python
           uv run python -m lean_pool.validation_cache quality --repo ..
+          uv run python -m lean_pool.challenges --repo ..
 
       - name: Retain successful validation independently of build caches
         continue-on-error: true
@@ -1192,6 +1195,9 @@ jobs:
       - name: Validate combined repository metadata
         if: steps.project-build.outcome == 'success'
         run: cd python && uv run python -m lean_pool.quality --repo .. --static-only
+
+      - name: Validate combined challenge and submission pairs
+        run: cd python && uv run python -m lean_pool.challenges --repo ..
 
       - name: Restore validation cache for the combined checkout
         uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae

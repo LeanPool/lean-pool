@@ -10,7 +10,7 @@ import LeanPool.JacobianDiffgeo.GenusSphereHeadline.Basic
 public import LeanPool.JacobianDiffgeo.CechCount.Final
 public import LeanPool.JacobianDiffgeo.JacFunctorial.PullbackMaps
 public import LeanPool.JacobianDiffgeo.ProperDegree.ChallengeDegree
-import LeanPool.JacobianDiffgeo.JacFunctorial.Challenge
+import LeanPool.JacobianDiffgeo.JacFunctorial.PushforwardExports
 import LeanPool.JacobianDiffgeo.JacFunctorial.ChallengeLaws
 import Mathlib.CategoryTheory.Category.Init
 import Mathlib.Combinatorics.Matroid.Init

@@ -9,7 +9,7 @@ public import LeanPool.JacobianDiffgeo.JacFunctorial.Pullback
 public import LeanPool.JacobianDiffgeo.JacFunctorial.PullbackIntegral
 public import LeanPool.JacobianDiffgeo.JacFunctorial.Density
 public import LeanPool.JacobianDiffgeo.JacFunctorial.PeriodMaps
-public import LeanPool.JacobianDiffgeo.JacFunctorial.Challenge
+public import LeanPool.JacobianDiffgeo.JacFunctorial.PushforwardExports
 public import LeanPool.JacobianDiffgeo.JacFunctorial.TraceCoeff
 public import LeanPool.JacobianDiffgeo.JacFunctorial.Trace
 public import LeanPool.JacobianDiffgeo.JacFunctorial.TraceLaws

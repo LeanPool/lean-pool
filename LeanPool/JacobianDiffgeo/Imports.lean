@@ -26,6 +26,7 @@ public import LeanPool.JacobianDiffgeo.AbelWeak.PlanarLogBranch
 public import LeanPool.JacobianDiffgeo.AbelWeak.Rechart
 public import LeanPool.JacobianDiffgeo.AbelWeak.SingleChart
 public import LeanPool.JacobianDiffgeo.AbelWeak.WeakSolution
+public import LeanPool.JacobianDiffgeo.AssembledJacobianAPI
 public import LeanPool.JacobianDiffgeo.CanonicalForms
 public import LeanPool.JacobianDiffgeo.CanonicalForms.Differential
 public import LeanPool.JacobianDiffgeo.CanonicalForms.Existence
@@ -50,7 +51,6 @@ public import LeanPool.JacobianDiffgeo.CechCount.Count
 public import LeanPool.JacobianDiffgeo.CechCount.Final
 public import LeanPool.JacobianDiffgeo.CechCount.Mul
 public import LeanPool.JacobianDiffgeo.CechCount.Surjective
-public import LeanPool.JacobianDiffgeo.Challenge
 public import LeanPool.JacobianDiffgeo.Dbar
 public import LeanPool.JacobianDiffgeo.Dbar.CauchyKernel
 public import LeanPool.JacobianDiffgeo.Dbar.DiskAcyclic
@@ -92,13 +92,13 @@ public import LeanPool.JacobianDiffgeo.H1Genus
 public import LeanPool.JacobianDiffgeo.H1Genus.Basic
 public import LeanPool.JacobianDiffgeo.Init
 public import LeanPool.JacobianDiffgeo.JacFunctorial
-public import LeanPool.JacobianDiffgeo.JacFunctorial.Challenge
 public import LeanPool.JacobianDiffgeo.JacFunctorial.ChallengeLaws
 public import LeanPool.JacobianDiffgeo.JacFunctorial.Density
 public import LeanPool.JacobianDiffgeo.JacFunctorial.PeriodMaps
 public import LeanPool.JacobianDiffgeo.JacFunctorial.Pullback
 public import LeanPool.JacobianDiffgeo.JacFunctorial.PullbackIntegral
 public import LeanPool.JacobianDiffgeo.JacFunctorial.PullbackMaps
+public import LeanPool.JacobianDiffgeo.JacFunctorial.PushforwardExports
 public import LeanPool.JacobianDiffgeo.JacFunctorial.Trace
 public import LeanPool.JacobianDiffgeo.JacFunctorial.TraceCoeff
 public import LeanPool.JacobianDiffgeo.JacFunctorial.TraceIntegral
