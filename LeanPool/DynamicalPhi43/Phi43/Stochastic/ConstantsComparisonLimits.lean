@@ -25,8 +25,8 @@ open scoped Topology
 namespace RegularityStructures.Phi43
 
 /-- The finite change of mass convention, independent of `ρ`. -/
-def constantsComparison_countertermLimit (N : ℕ) : ℝ :=
-  3 * constantsComparison_wickLimit N - 9 * constantsComparison_sunsetLimit N
+def constantsComparisonCountertermLimit (N : ℕ) : ℝ :=
+  3 * constantsComparisonWickLimit N - 9 * constantsComparisonSunsetLimit N
 
 /-- The difference of the two mass counterterms converges to the same constant for every
 mollifier. The two coefficients are those in Hairer (9.21). -/
@@ -35,7 +35,7 @@ theorem constantsComparison_countertermLimit_tendsto
     Tendsto
       (fun ε : ℝ => 3 * wickConstant ρ ε - 9 * sunsetConstant ρ ε -
         (3 * hairerWickConstant N ρ ε - 9 * hairerSunsetConstant N ρ ε))
-      (𝓝[>] 0) (𝓝 (constantsComparison_countertermLimit N)) :=
+      (𝓝[>] 0) (𝓝 (constantsComparisonCountertermLimit N)) :=
   constantsComparison_counterterm_tendsto
     (constantsComparison_wickLimit_tendsto N ρ hρ) (constantsComparison_sunsetLimit_tendsto N ρ hρ)
 
@@ -51,8 +51,8 @@ theorem constantsComparison_limits (N : ℕ) :
         (fun ε : ℝ => 3 * wickConstant ρ ε - 9 * sunsetConstant ρ ε -
           (3 * hairerWickConstant N ρ ε - 9 * hairerSunsetConstant N ρ ε))
         (𝓝[>] 0) (𝓝 κ) := by
-  refine ⟨constantsComparison_wickLimit N, constantsComparison_sunsetLimit N,
-    constantsComparison_countertermLimit N, ?_⟩
+  refine ⟨constantsComparisonWickLimit N, constantsComparisonSunsetLimit N,
+    constantsComparisonCountertermLimit N, ?_⟩
   intro ρ hρ
   exact ⟨constantsComparison_wickLimit_tendsto N ρ hρ, constantsComparison_sunsetLimit_tendsto N ρ
     hρ,

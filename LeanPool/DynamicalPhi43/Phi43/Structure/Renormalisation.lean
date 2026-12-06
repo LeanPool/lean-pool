@@ -27,10 +27,13 @@ it is the finite algebraic form of Proposition 9.10 and (9.21).
 
 namespace RegularityStructures.Phi43
 
+/-- Pair of Wick and sunset renormalisation constants. -/
 abbrev RenormalisationConstants := ℝ × ℝ
 
+/-- Wick renormalisation constant. -/
 def C₁ (C : RenormalisationConstants) : ℝ := C.1
 
+/-- Sunset renormalisation constant. -/
 def C₂ (C : RenormalisationConstants) : ℝ := C.2
 
 /-- Hairer's first contraction operator, before multiplying by `C₁`. -/
@@ -54,6 +57,7 @@ def L2BasisAction : Symbol → T
 /-- The two contraction operators extended linearly from the finite basis. -/
 def L1 : T →ₗ[ℝ] T := Finsupp.linearCombination ℝ L1BasisAction
 
+/-- Linear extension of the contraction on the sunset symbols. -/
 def L2 : T →ₗ[ℝ] T := Finsupp.linearCombination ℝ L2BasisAction
 
 @[simp]
@@ -64,6 +68,7 @@ theorem L1_basis (τ : Symbol) : L1 (basis τ) = L1BasisAction τ := by
 theorem L2_basis (τ : Symbol) : L2 (basis τ) = L2BasisAction τ := by
   simp [L2, basis]
 
+/-- Contraction map obtained from the two renormalisation constants. -/
 def contraction (C : RenormalisationConstants) : T →ₗ[ℝ] T :=
   -(C₁ C) • L1 - (C₂ C) • L2
 
@@ -95,6 +100,7 @@ def integrationBasisAction : Symbol → T
   | .psiCube => basis .iPsiCube
   | _ => 0
 
+/-- Linear extension of integration on the retained model symbols. -/
 def integration : T →ₗ[ℝ] T :=
   Finsupp.linearCombination ℝ integrationBasisAction
 

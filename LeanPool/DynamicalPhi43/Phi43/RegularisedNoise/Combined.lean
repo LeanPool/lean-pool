@@ -26,7 +26,7 @@ open MeasureTheory
 namespace RegularityStructures.Phi43
 
 theorem regularisedNoise_exists_unique_of_smoothVersion
-    {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+    {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (W : (SpaceTime → ℝ) → Ω → ℝ) (_hW : IsWhiteNoise P W)
     (rho : ℝ × (Fin 3 → ℝ) → ℝ) (eps : ℝ)
     (hPhi : IsSmoothOnSpaceTime (periodise rho eps))

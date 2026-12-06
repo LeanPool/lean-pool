@@ -27,7 +27,7 @@ open RegularityStructures
 
 theorem constantsRate_sunset (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (hρ : IsMollifier ρ) :
     ∃ C θ' : ℝ, 0 < θ' ∧ ∀ ε ∈ Set.Ioc (0 : ℝ) 1,
-      |sunsetConstant ρ ε - hairerSunsetConstant N ρ ε - constantsComparison_sunsetLimit N| ≤
+      |sunsetConstant ρ ε - hairerSunsetConstant N ρ ε - constantsComparisonSunsetLimit N| ≤
         C * ε ^ θ' := by
   obtain ⟨cR, hcR, hR⟩ := constantsRate_remainder_rate N ρ hρ
   obtain ⟨cG, hcG, hG⟩ := constantsRate_massive_rate ρ hρ
@@ -80,7 +80,7 @@ theorem constantsRate_sunset (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (h�
     ⟨ENNReal.ofReal_ne_top, ENNReal.ofReal_ne_top, ENNReal.ofReal_ne_top, huGt, huKt, huRt,
       hnRt, hnGt, hnKt⟩
   have hbound : ‖sunsetConstant ρ ε - hairerSunsetConstant N ρ ε -
-      constantsComparison_sunsetLimit N‖ₑ ≤ ENNReal.ofReal t * Cenn := by
+      constantsComparisonSunsetLimit N‖ₑ ≤ ENNReal.ofReal t * Cenn := by
     refine hest.trans (le_of_eq ?_)
     simp only [Cenn, Est]
     rw [ENNReal.ofReal_mul hcR, ENNReal.ofReal_mul hcG, ENNReal.ofReal_mul hcK]

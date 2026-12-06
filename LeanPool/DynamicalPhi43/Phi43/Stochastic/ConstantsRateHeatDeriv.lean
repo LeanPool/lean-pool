@@ -95,14 +95,14 @@ theorem heatLift_space_hasDerivAt_small :
     have := congrFun hn i
     simp only [Pi.add_apply] at this
     linarith
-  refine ⟨gaussKernelSpaceLine_first_deriv_tsum τ i c, ?_, ?_⟩
+  refine ⟨gaussKernelSpaceLineFirstDerivativeTsum τ i c, ?_, ?_⟩
   · have hfun : (fun s => heatKernelLift τ (Function.update y i s)) =
         fun s => heatKernelLift τ (Function.update c i (s - n i)) := by
       funext s
       exact heatKernelLift_update_eq τ y i n hn s
     rw [hfun]
     have hd2 : HasDerivAt (fun s => heatKernelLift τ (Function.update c i s))
-        (gaussKernelSpaceLine_first_deriv_tsum τ i c) (y i - n i) := by
+        (gaussKernelSpaceLineFirstDerivativeTsum τ i c) (y i - n i) := by
       rw [hyi]
       exact hder
     exact hd2.comp_sub_const (y i) (n i)
@@ -119,7 +119,7 @@ theorem heatLift_space_hasDerivAt_small :
       (A := firstSpatialDerivativeCoefficient τ * exp (-firstSpatialDerivativeScale τ * sqNorm3 c))
       (C := C₀) (by simpa using hpow)
     calc
-      |gaussKernelSpaceLine_first_deriv_tsum τ i c| ≤
+      |gaussKernelSpaceLineFirstDerivativeTsum τ i c| ≤
           firstSpatialDerivativeCoefficient τ *
             exp (-firstSpatialDerivativeScale τ * sqNorm3 c) * gaussianProductMajorantSum := hb
       _ ≤ C₀ * (√τ + heatLiftNu y) ^ (-((4 : ℕ) : ℝ)) * gaussianProductMajorantSum :=

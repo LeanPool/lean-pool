@@ -24,7 +24,7 @@ open scoped ENNReal NNReal Topology
 namespace RegularityStructures
 
 theorem holderOnWith_of_dyadicNormalisedSup_lt_top
-    {Ω E : Type*} [MeasurableSpace Ω] [PseudoEMetricSpace E]
+    {Ω E : Type*} [PseudoEMetricSpace E]
     {X : UnitInterval → Ω → E} {r : ℝ≥0} (hr : 0 < r)
     {ω : Ω} (hS : dyadicNormalisedSup X r ω < ∞) :
     HolderOnWith

@@ -129,14 +129,14 @@ private theorem constantsComparison_c1_wick_integrability
   exact hsq.congr (Eventually.of_forall fun z => by simp [pow_two])
 
 /-- The finite first-constant comparison limit, defined without a mollifier. -/
-def constantsComparison_wickLimit (N : ℕ) : ℝ :=
+def constantsComparisonWickLimit (N : ℕ) : ℝ :=
   ∫ z, constantsComparisonR N z * (massiveHeatKernel z + hairerKernelTorus N z)
 
 /-- The first-constant difference converges to its explicit mollifier-independent limit. -/
 theorem constantsComparison_wickLimit_tendsto
     (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (hρ : IsMollifier ρ) :
     Tendsto (fun ε : ℝ => wickConstant ρ ε - hairerWickConstant N ρ ε)
-      (𝓝[>] 0) (𝓝 (constantsComparison_wickLimit N)) := by
+      (𝓝[>] 0) (𝓝 (constantsComparisonWickLimit N)) := by
   let R : SpaceTime → ℝ := constantsComparisonR N
   let P : SpaceTime → ℝ := fun z => massiveHeatKernel z + hairerKernelTorus N z
   have hRm : Measurable R := measurable_massiveHeatKernel.sub
@@ -147,7 +147,7 @@ theorem constantsComparison_wickLimit_tendsto
     (constantsComparisonR_memLp_four N)
     (constantsComparison_massivePlusHairer_memLp_fourThirds N) 0
   simp only [zero_add] at h
-  change Tendsto _ (𝓝[>] 0) (𝓝 (constantsComparison_wickLimit N)) at h
+  change Tendsto _ (𝓝[>] 0) (𝓝 (constantsComparisonWickLimit N)) at h
   apply h.congr'
   have hle : ∀ᶠ ε : ℝ in 𝓝[>] 0, ε ≤ 1 :=
     Filter.Eventually.filter_mono nhdsWithin_le_nhds

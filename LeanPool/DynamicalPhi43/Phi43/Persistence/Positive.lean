@@ -114,18 +114,12 @@ theorem persist_positive (κ : Kappa) (η : NegExponent) (hη₁ : -2 / 3 < (η 
     hgs hBg0 hBgB hG
   have hyp := hc hB''0 hZ hs0 hsize'' hT0 hT1 _ hC ⟨hreal, hgr'⟩ hJ
   let S : Phi43RestartSolution N η hyp.real.poly hyp.hT1 noise s :=
-    { ws := ws
-      B := persistBg B
-      hB := hBg0
-      Gc := persistGc N κ
-      hGc := persistGc_nonneg N κ
-      hGζ := hG
+    { datum := ⟨ws, persistBg B, hBg0, persistGc N κ, persistGc_nonneg N κ, hG⟩
+      integration := ⟨𝒦, h𝒦⟩
       U := U
-      𝒦 := 𝒦
-      h𝒦 := h𝒦
       hfix := hfix hT1 }
   have hws'' : ∀ x : Fin 3 → ℝ,
-      S.ws (torusProj x) = u s (torusProj x) - phi43PsiAt N κ noise C (s, x) := hws'
+      S.datum.ws (torusProj x) = u s (torusProj x) - phi43PsiAt N κ noise C (s, x) := hws'
   have ident := phi43_reconstruction_eq_classical hyp hN hη₁ hκη noise Cg q hg C hs.1 hC hf hnz
     hsol S hws''
   have hslice := persist_slice_bound hyp noise C S ident (L' := L') (C8 := C8) (K := Kf L' B'')

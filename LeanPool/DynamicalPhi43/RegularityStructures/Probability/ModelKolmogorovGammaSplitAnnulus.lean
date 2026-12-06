@@ -28,6 +28,7 @@ variable {ι Ω : Type*} [Fintype ι] [DecidableEq ι]
   {𝒯 : RegularityStructure ι}
 
 open Classical in
+/-- Annular step supremum for the bad left part of the reexpansion estimate. -/
 def gammaSplitLeftBadStepSupAnnulus
     (S : Set ParabolicSpace)
     (M : Ω → Model 𝒯 parabolicSemigroup) (D : Set (ι × ι))
@@ -44,6 +45,7 @@ def gammaSplitLeftBadStepSupAnnulus
     else 0
 
 open Classical in
+/-- Annular step supremum for the bad right part of the reexpansion estimate. -/
 def gammaSplitRightBadStepSupAnnulus
     (S : Set ParabolicSpace)
     (M : Ω → Model 𝒯 parabolicSemigroup) (D : Set (ι × ι))

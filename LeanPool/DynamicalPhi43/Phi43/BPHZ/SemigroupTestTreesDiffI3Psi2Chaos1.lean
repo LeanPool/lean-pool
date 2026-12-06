@@ -73,23 +73,26 @@ theorem chaos1Diff_numerics {δ θ μ C1 Cu Cc Cq D : ℝ} (hδ : 0 < δ) (hδ1 
       torusParabolicSize z ^ (-(1 + (θ + δ) + 0 + (δ / 2 + θ))) +
       (torusParabolicSize z' ^ (-(1 + δ + θ + (δ / 2 + θ))) +
         torusParabolicSize z ^ (-(1 + δ + θ + (δ / 2 + θ)))) ≤ 4 * Θ := by
-    have a1 := sz' (1 + (θ + δ) + 0 + (δ / 2 + θ)) (by linarith) (by linarith)
-    have a2 := sz (1 + (θ + δ) + 0 + (δ / 2 + θ)) (by linarith) (by linarith)
-    have a3 := sz' (1 + δ + θ + (δ / 2 + θ)) (by linarith) (by linarith)
-    have a4 := sz (1 + δ + θ + (δ / 2 + θ)) (by linarith) (by linarith)
-    linarith
+    have firstExponent : 0 ≤ 1 + (θ + δ) + 0 + (δ / 2 + θ) := by positivity
+    have firstUpper : 1 + (θ + δ) + 0 + (δ / 2 + θ) ≤ 5 / 2 :=
+      by linarith only [hθ1, hδ1]
+    have secondExponent : 0 ≤ 1 + δ + θ + (δ / 2 + θ) := by positivity
+    have secondUpper : 1 + δ + θ + (δ / 2 + θ) ≤ 5 / 2 := by linarith only [hθ1, hδ1]
+    have a1 := sz' _ firstExponent firstUpper
+    have a2 := sz _ firstExponent firstUpper
+    have a3 := sz' _ secondExponent secondUpper
+    have a4 := sz _ secondExponent secondUpper
+    linarith only [a1, a2, a3, a4]
   have X2 : torusParabolicSize z ^ (-(1 + (θ + δ) + 0 + (δ / 2 + θ))) +
       torusParabolicSize z' ^ (-(1 + (θ + δ) + 0 + (δ / 2 + θ))) +
       (torusParabolicSize z ^ (-(1 + δ + θ + (δ / 2 + θ))) +
         torusParabolicSize z' ^ (-(1 + δ + θ + (δ / 2 + θ)))) ≤ 4 * Θ := by
-    linarith
-  have Xn : ∀ x : ℝ, x = torusParabolicSize z' ^ (-(1 + (θ + δ) + 0 + (δ / 2 + θ))) +
-      torusParabolicSize z ^ (-(1 + (θ + δ) + 0 + (δ / 2 + θ))) +
-      (torusParabolicSize z' ^ (-(1 + δ + θ + (δ / 2 + θ))) +
-        torusParabolicSize z ^ (-(1 + δ + θ + (δ / 2 + θ)))) → 0 ≤ x := fun x hx => by
-    rw [hx]
-    exact add_nonneg (add_nonneg (nn _ _) (nn _ _)) (add_nonneg (nn _ _) (nn _ _))
-  have X1n := Xn _ rfl
+    linarith only [X1]
+  have X1n := add_nonneg
+    (add_nonneg (nn z' (-(1 + (θ + δ) + 0 + (δ / 2 + θ))))
+      (nn z (-(1 + (θ + δ) + 0 + (δ / 2 + θ)))))
+    (add_nonneg (nn z' (-(1 + δ + θ + (δ / 2 + θ))))
+      (nn z (-(1 + δ + θ + (δ / 2 + θ)))))
   have X2n : 0 ≤ torusParabolicSize z ^ (-(1 + (θ + δ) + 0 + (δ / 2 + θ))) +
       torusParabolicSize z' ^ (-(1 + (θ + δ) + 0 + (δ / 2 + θ))) +
       (torusParabolicSize z ^ (-(1 + δ + θ + (δ / 2 + θ))) +
@@ -99,15 +102,38 @@ theorem chaos1Diff_numerics {δ θ μ C1 Cu Cc Cq D : ℝ} (hδ : 0 < δ) (hδ1 
   have pr : ∀ a b : ℝ, 0 ≤ a → a ≤ 5 / 4 → 0 ≤ b → b ≤ 5 / 4 →
       torusParabolicSize z ^ (-a) * torusParabolicSize z' ^ (-b) ≤ 2 * Θ := fun a b h0 h1 h2 h3 =>
     rpow_z_mul_z'_le_treeTheta hz hz' h0 h1 h2 h3
-  have P11 := pr (1 + (θ + δ) + 0 + 0) (θ + δ) (by linarith) (by linarith) (by linarith)
-    (by linarith)
-  have P12 := pr (1 + (θ + δ) + 0 + θ) δ (by linarith) (by linarith) (by linarith) (by linarith)
-  have P21 := pr (1 + δ + θ + 0) (θ + δ) (by linarith) (by linarith) (by linarith) (by linarith)
-  have P22 := pr (1 + δ + θ + θ) δ (by linarith) (by linarith) (by linarith) (by linarith)
-  have Q11 := sz' (1 + (θ + δ) + 0 + 0 + (θ + δ)) (by linarith) (by linarith)
-  have Q12 := sz' (1 + (θ + δ) + 0 + θ + δ) (by linarith) (by linarith)
-  have Q21 := sz' (1 + δ + θ + 0 + (θ + δ)) (by linarith) (by linarith)
-  have Q22 := sz' (1 + δ + θ + θ + δ) (by linarith) (by linarith)
+  have P11 := pr (1 + (θ + δ) + 0 + 0) (θ + δ)
+    (by linarith only [hδ1, hθ1, hδ, hθ])
+    (by linarith only [hδ1, hθ1, hδ, hθ])
+    (by linarith only [hδ1, hθ1, hδ, hθ])
+    (by linarith only [hδ1, hθ1, hδ, hθ])
+  have P12 := pr (1 + (θ + δ) + 0 + θ) δ
+    (by linarith only [hδ1, hθ1, hδ, hθ])
+    (by linarith only [hδ1, hθ1, hδ, hθ])
+    (by linarith only [hδ1, hθ1, hδ, hθ])
+    (by linarith only [hδ1, hθ1, hδ, hθ])
+  have P21 := pr (1 + δ + θ + 0) (θ + δ)
+    (by linarith only [hδ1, hθ1, hδ, hθ])
+    (by linarith only [hδ1, hθ1, hδ, hθ])
+    (by linarith only [hδ1, hθ1, hδ, hθ])
+    (by linarith only [hδ1, hθ1, hδ, hθ])
+  have P22 := pr (1 + δ + θ + θ) δ
+    (by linarith only [hδ1, hθ1, hδ, hθ])
+    (by linarith only [hδ1, hθ1, hδ, hθ])
+    (by linarith only [hδ1, hθ1, hδ, hθ])
+    (by linarith only [hδ1, hθ1, hδ, hθ])
+  have Q11 := sz' (1 + (θ + δ) + 0 + 0 + (θ + δ))
+    (by linarith only [hδ1, hθ1, hδ, hθ])
+    (by linarith only [hδ1, hθ1, hδ, hθ])
+  have Q12 := sz' (1 + (θ + δ) + 0 + θ + δ)
+    (by linarith only [hδ1, hθ1, hδ, hθ])
+    (by linarith only [hδ1, hθ1, hδ, hθ])
+  have Q21 := sz' (1 + δ + θ + 0 + (θ + δ))
+    (by linarith only [hδ1, hθ1, hδ, hθ])
+    (by linarith only [hδ1, hθ1, hδ, hθ])
+  have Q22 := sz' (1 + δ + θ + θ + δ)
+    (by linarith only [hδ1, hθ1, hδ, hθ])
+    (by linarith only [hδ1, hθ1, hδ, hθ])
   have PP : (torusParabolicSize z ^ (-(1 + (θ + δ) + 0 + 0)) * torusParabolicSize z' ^ (-(θ + δ)) +
                 torusParabolicSize z' ^ (-(1 + (θ + δ) + 0 + 0 + (θ + δ)))) +
               (torusParabolicSize z ^ (-(1 + (θ + δ) + 0 + θ)) * torusParabolicSize z' ^ (-δ) +
@@ -115,7 +141,8 @@ theorem chaos1Diff_numerics {δ θ μ C1 Cu Cc Cq D : ℝ} (hδ : 0 < δ) (hδ1 
               (torusParabolicSize z ^ (-(1 + δ + θ + 0)) * torusParabolicSize z' ^ (-(θ + δ)) +
                 torusParabolicSize z' ^ (-(1 + δ + θ + 0 + (θ + δ)))) +
               (torusParabolicSize z ^ (-(1 + δ + θ + θ)) * torusParabolicSize z' ^ (-δ) +
-                torusParabolicSize z' ^ (-(1 + δ + θ + θ + δ))) ≤ 12 * Θ := by linarith
+                torusParabolicSize z' ^ (-(1 + δ + θ + θ + δ))) ≤ 12 * Θ := by
+    linarith only [P11, P12, P21, P22, Q11, Q12, Q21, Q22]
   have PPn : 0 ≤ (torusParabolicSize z ^ (-(1 + (θ + δ) + 0 + 0)) * torusParabolicSize z' ^ (-(θ +
     δ)) +
                 torusParabolicSize z' ^ (-(1 + (θ + δ) + 0 + 0 + (θ + δ)))) +

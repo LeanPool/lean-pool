@@ -26,6 +26,7 @@ open scoped ComplexConjugate
 
 namespace RegularityStructures.Phi43
 
+/-- Weighted integrand used to obtain a window Fourier coefficient. -/
 def windowWeightedIntegrand (g : SpaceTime → ℂ) (a b : ℝ) (k : WindowFrequency)
     (z : SpaceTime) : ℂ :=
   g z * conj (windowFourierModeShift a b k z)

@@ -23,7 +23,7 @@ open scoped BigOperators
 namespace RegularityStructures.Phi43
 
 theorem whiteNoise_smul_ae {Ω : Type*} [MeasurableSpace Ω]
-    {P : Measure Ω} [IsProbabilityMeasure P]
+    {P : Measure Ω}
     {W : (SpaceTime → ℝ) → Ω → ℝ} (hW : IsWhiteNoise P W)
     {h : SpaceTime → ℝ} (hh : MemLp h 2 (volume : Measure SpaceTime)) (a : ℝ) :
     (fun w => W (a • h) w) =ᵐ[P] fun w => a * W h w := by
@@ -94,7 +94,7 @@ theorem whiteNoise_smul_ae {Ω : Type*} [MeasurableSpace Ω]
   exact sub_eq_zero.mp hw'
 
 theorem whiteNoise_finset_sum_ae {Ω ι : Type*} [MeasurableSpace Ω]
-    {P : Measure Ω} [IsProbabilityMeasure P]
+    {P : Measure Ω}
     {W : (SpaceTime → ℝ) → Ω → ℝ} (hW : IsWhiteNoise P W)
     (s : Finset ι) (a : ι → ℝ) (h : ι → SpaceTime → ℝ)
     (hh : ∀ i ∈ s, MemLp (h i) 2 (volume : Measure SpaceTime)) :

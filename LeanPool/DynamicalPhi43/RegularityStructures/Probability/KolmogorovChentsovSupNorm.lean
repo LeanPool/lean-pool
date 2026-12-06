@@ -26,7 +26,7 @@ namespace RegularityStructures
 
 theorem exists_kolmogorov_chentsov_sup_norm_moment
     {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E]
-    [CompleteSpace E] [T3Space E] {P : Measure Ω}
+    [CompleteSpace E] {P : Measure Ω}
     {Z : UnitInterval → Ω → E} {p : ℕ} {q : ℝ} {M B : ℝ≥0∞}
     {r : ℝ≥0} (hp : 1 ≤ p) (hq : 0 ≤ q) (hr : 0 < r)
     (hpr : (p : ℝ) * (r : ℝ) < q - 1) (hM : M ≠ ∞)

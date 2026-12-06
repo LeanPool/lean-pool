@@ -24,9 +24,11 @@ namespace RegularityStructures
 
 namespace Phi43
 
+/-- Cube of the shifted parabolic weight. -/
 def shiftedParabolicCube (e : ℝ) (z : SpaceTime) : ℝ :=
   (torusParabolicSize z + e) ^ (-(3 : ℝ))
 
+/-- Sixth power of the shifted parabolic weight. -/
 def shiftedParabolicSix (e : ℝ) (z : SpaceTime) : ℝ :=
   (torusParabolicSize z + e) ^ (-(6 : ℝ))
 

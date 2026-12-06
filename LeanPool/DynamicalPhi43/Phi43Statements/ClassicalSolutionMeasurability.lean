@@ -35,7 +35,7 @@ open scoped ENNReal
 noise are measurable in `ω`. -/
 theorem classicalSolution_measurable :
     ∀ (η : NegExponent) {Ω : Type*} [MeasurableSpace Ω]
-    (P : Measure Ω) [IsProbabilityMeasure P] (W : (SpaceTime → ℝ) → Ω → ℝ)
+    (P : Measure Ω) (W : (SpaceTime → ℝ) → Ω → ℝ)
     (_hW : IsWhiteNoise P W) (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (_hρ : IsMollifier ρ) {ε : ℝ}
     (_hε : ε ∈ Ioc (0 : ℝ) 1) (ξ : Ω → SpaceTime → ℝ) (_hξ : IsRegularisedNoise P W ρ ε ξ)
     (c : ℝ) (u₀ : C(Torus3, ℝ)) (_hu₀ : IsSmoothOnTorus u₀) (u : Ω → ℝ → C(Torus3, ℝ))

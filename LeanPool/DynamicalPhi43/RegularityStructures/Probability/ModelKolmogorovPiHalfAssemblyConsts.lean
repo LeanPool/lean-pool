@@ -94,12 +94,19 @@ def PiHalfRandMomentDiffProp (𝒯 : RegularityStructure ι) (γ κbar θ : ℝ)
 /-- The constants of the concrete `Π` half. -/
 structure PiHalfConsts (𝒯 : RegularityStructure ι) (γ κbar θ : ℝ) (Dπ : Set ι)
     (DΓ : Set (ι × ι)) (q qPi : ℕ) where
+  /-- Grid level for the envelope used in the half-model estimate. -/
   nEnv : ℕ
+  /-- Component constants for the deterministic term. -/
   Kdet : ι → ℝ
+  /-- Component constants for the difference of the deterministic terms. -/
   KdetD : ι → ℝ
+  /-- Component constants for the random term. -/
   KR : ι → ℝ
+  /-- Component constants for the difference of the random terms. -/
   KRd : ι → ℝ
+  /-- Scale constant for the half-model estimate. -/
   c₀ : ℝ
+  /-- Scale constant for the half-model difference estimate. -/
   c₀d : ℝ
   hKdet : ∀ k, 0 ≤ Kdet k
   hKdetD : ∀ k, 0 ≤ KdetD k

@@ -46,6 +46,7 @@ inductive PlusSymbol where
 /-- The finite positive Taylor algebra. -/
 abbrev HPlus := PlusSymbol →₀ ℝ
 
+/-- Basis vector in the positive-symbol algebra. -/
 def plusBasis (p : PlusSymbol) : HPlus := Finsupp.single p 1
 
 /-- Hairer’s character on the positive Taylor algebra. -/
@@ -56,6 +57,7 @@ def plusPolynomialCharacter (g : G) : Sym2 (Fin 3) → ℝ :=
       g.shift j.succ * g.shift i.succ
     rw [mul_comm]⟩
 
+/-- Character evaluation on a positive basis symbol. -/
 def plusCharacterBasis (g : G) : PlusSymbol → ℝ
   | .one => 1
   | .x0 => g.shift 0
@@ -71,6 +73,7 @@ def plusCharacterBasis (g : G) : PlusSymbol → ℝ
   | .jPsiCubeSq => g.cPsiCube ^ 2
   | .xJPsiGrad i => g.shift i.succ * g.cPsiGrad i
 
+/-- Linear extension of the character to the positive-symbol algebra. -/
 def plusCharacter (g : G) : HPlus →ₗ[ℝ] ℝ :=
   Finsupp.linearCombination ℝ (plusCharacterBasis g)
 
@@ -87,11 +90,14 @@ specialisation of Hairer (8.38) to the retained `J` symbols; the only nontrivial
 
 /-! ### The finite coaction -/
 
+/-- Finite coordinate representation of the tensor sector. -/
 abbrev Tensor := Symbol →₀ HPlus
 
+/-- Tensor basis vector indexed by the two factors. -/
 def tensorBasis (τ : Symbol) (p : PlusSymbol) : Tensor :=
   Finsupp.single τ (plusBasis p)
 
+/-- Tensor of two coefficient vectors in the finite coordinate representation. -/
 def tensorOf (v : T) (p : HPlus) : Tensor :=
   Finsupp.bilinearCombination ℝ ℝ (fun τ => Finsupp.single τ p) v
 
@@ -106,9 +112,11 @@ def deltaCharacterCoefficient (g : G) (τ : Symbol) : HPlus →ₗ[ℝ] T where
     rw [(plusCharacter g).map_smul]
     module
 
+/-- Contract the positive factor of a tensor against a character. -/
 def deltaCharacterLinear (g : G) : Tensor →ₗ[ℝ] T :=
   Finsupp.lsum ℝ (deltaCharacterCoefficient g)
 
+/-- Evaluate the character-induced map on the coproduct. -/
 def deltaCharacter (g : G) (q : Tensor) : T := deltaCharacterLinear g q
 
 @[simp]
@@ -120,6 +128,7 @@ theorem deltaCharacter_tensorBasis (g : G) (τ : Symbol) (p : PlusSymbol) :
   rw [Finsupp.lsum_single]
   rfl
 
+/-- Renormalised coproduct on each basis symbol. -/
 def deltaMBasis (C : RenormalisationConstants) : Symbol → Tensor
   | .iPsiPsiSq =>
       tensorOf (M C (basis .iPsiPsiSq)) (plusBasis .one)
@@ -136,6 +145,7 @@ def deltaMBasis (C : RenormalisationConstants) : Symbol → Tensor
         (3 * C₁ C) • ∑ i, tensorBasis (.x i) (.jPsiGrad i)
   | τ => tensorOf (M C (basis τ)) (plusBasis .one)
 
+/-- Linear extension of the renormalised coproduct to the model space. -/
 def deltaM (C : RenormalisationConstants) : T →ₗ[ℝ] Tensor :=
   Finsupp.linearCombination ℝ (deltaMBasis C)
 
@@ -160,6 +170,7 @@ specialisation of Hairer (8.38) to the retained `J` symbols; the only nontrivial
 /- The explicit retained `J(Ψ³)` row of (8.38), including the antipode
 correction `-XᵢJᵢ(Ψ) ⊗ 1`. -/
 
+/-- Membership in Hairer’s finite symbol family below the fixed-point cutoff. -/
 def IsHairerF0 : Symbol → Prop
   | .one | .noise | .x0 | .x _ | .psi | .psiSq | .psiCube | .psiSqX _ |
       .iPsiSq | .iPsiPsi | .iPsiPsiSq | .iPsiSqPsi | .iPsiSqPsiSq |

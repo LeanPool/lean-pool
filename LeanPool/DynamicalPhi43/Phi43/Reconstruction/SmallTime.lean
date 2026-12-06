@@ -141,7 +141,8 @@ theorem phi43_small_time (hyp : Phi43NearHyp κ N M CPi CGam CΓ CGam₁ CΓ₁ 
     (hC : Restart.EnlargedCompat κ ((canonicalRenormalisedModel N κ noise Cg q hg C).translate
       (LiftBounds.restartPoint s)) M)
     (S : Phi43RestartSolution N η hyp.real.poly hyp.hT1 noise s) (us : C(Torus3, ℝ))
-    (hws : ∀ x : Fin 3 → ℝ, S.ws (torusProj x) = us (torusProj x) - phi43PsiAt N κ noise C (s, x)) :
+    (hws : ∀ x : Fin 3 → ℝ,
+      S.datum.ws (torusProj x) = us (torusProj x) - phi43PsiAt N κ noise C (s, x)) :
     ∃ E : ℝ → ℝ, Tendsto E (𝓝[>] 0) (𝓝 0) ∧ ∀ t ∈ Ioc 0 T, ∀ x : Fin 3 → ℝ,
       |S.U.val (t, x) (.old .one) + phi43PsiAt N κ noise C (t + s, x) - us (torusProj x)| ≤ E t :=
         by
@@ -151,13 +152,13 @@ theorem phi43_small_time (hyp : Phi43NearHyp κ N M CPi CGam CΓ CGam₁ CΓ₁ 
   -- the forcing
   obtain ⟨Mζ, hMζ⟩ := (isCompact_Icc (a := (0 : ℝ)) (b := T)).exists_bound_of_continuousOn
     (continuous_forcePath (Potential.perSmooth_zeta_restart noise N s)).continuousOn
-  set E : ℝ → ℝ := fun t => ‖heatOp t S.ws - S.ws‖ + max Mζ 0 * t +
+  set E : ℝ → ℝ := fun t => ‖heatOp t S.datum.ws - S.datum.ws‖ + max Mζ 0 * t +
     ‖psiPath N κ noise C (t + s) - psiPath N κ noise C s‖ +
       D * (t ^ (3 * (η : ℝ) / 2 + 1) / (3 * (η : ℝ) / 2 + 1)) with hE
   refine ⟨E, ?_, fun t ht x => ?_⟩
   · -- the limit
-    have h1 : Tendsto (fun t => ‖heatOp t S.ws - S.ws‖) (𝓝[>] 0) (𝓝 0) := by
-      have := (continuous_heatOp_left S.ws).tendsto 0
+    have h1 : Tendsto (fun t => ‖heatOp t S.datum.ws - S.datum.ws‖) (𝓝[>] 0) (𝓝 0) := by
+      have := (continuous_heatOp_left S.datum.ws).tendsto 0
       rw [heatOp_zero_left] at this
       have h := (tendsto_iff_norm_sub_tendsto_zero.1 this).mono_left (nhdsWithin_le_nhds (a := (0 :
         ℝ)) (s := Ioi 0))
@@ -192,8 +193,9 @@ theorem phi43_small_time (hyp : Phi43NearHyp κ N M CPi CGam CΓ CGam₁ CΓ₁ 
             S.U.val y (.old .one))) y with hI
     have hus := hws x
     have hts : 0 < ((t, x) : ParabolicSpace).1 := ht.1
-    have b1 : |heatOp t S.ws (torusProj x) - S.ws (torusProj x)| ≤ ‖heatOp t S.ws - S.ws‖ := by
-      have := (heatOp t S.ws - S.ws).norm_coe_le_norm (torusProj x)
+    have b1 : |heatOp t S.datum.ws (torusProj x) - S.datum.ws (torusProj x)| ≤
+        ‖heatOp t S.datum.ws - S.datum.ws‖ := by
+      have := (heatOp t S.datum.ws - S.datum.ws).norm_coe_le_norm (torusProj x)
       simpa using this
     have b2 : |duhamelField (Potential.perSmooth_zeta_restart noise N s) (t, x)| ≤ max Mζ 0 * t :=
       by
@@ -236,16 +238,16 @@ theorem phi43_small_time (hyp : Phi43NearHyp κ N M CPi CGam CΓ CGam₁ CΓ₁ 
       rw [e1, intervalIntegral.integral_const_mul, integral_rpow (Or.inl hη3),
         Real.zero_rpow hpos.ne', sub_zero]
     have hexpr : S.U.val (t, x) (.old .one) + phi43PsiAt N κ noise C (t + s, x) - us (torusProj x) =
-        (heatOp t S.ws (torusProj x) - S.ws (torusProj x)) +
+        (heatOp t S.datum.ws (torusProj x) - S.datum.ws (torusProj x)) +
           duhamelField (Potential.perSmooth_zeta_restart noise N s) (t, x) +
           (phi43PsiAt N κ noise C (t + s, x) - phi43PsiAt N κ noise C (s, x)) - I := by
       rw [hid]
-      have : us (torusProj x) = S.ws (torusProj x) + phi43PsiAt N κ noise C (s, x) := by
+      have : us (torusProj x) = S.datum.ws (torusProj x) + phi43PsiAt N κ noise C (s, x) := by
         rw [hus]; ring
       rw [this]
       ring
     rw [hexpr]
-    calc _ ≤ |heatOp t S.ws (torusProj x) - S.ws (torusProj x)| +
+    calc _ ≤ |heatOp t S.datum.ws (torusProj x) - S.datum.ws (torusProj x)| +
           |duhamelField (Potential.perSmooth_zeta_restart noise N s) (t, x)| +
           |phi43PsiAt N κ noise C (t + s, x) - phi43PsiAt N κ noise C (s, x)| + |I| := by
             refine (abs_sub _ _).trans ?_

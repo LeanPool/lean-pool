@@ -27,6 +27,7 @@ namespace RegularityStructures
 variable {Ω E : Type*} [MeasurableSpace Ω] [PseudoEMetricSpace E]
   {P : Measure Ω}
 
+/-- Supremum of the increments between neighbouring dyadic grid points. -/
 noncomputable def dyadicCloseSup (X : UnitInterval → Ω → E) (n : ℕ) (ω : Ω) :
     ℝ≥0∞ :=
   ⨆ i : Fin (2 ^ n + 1), ⨆ d : Fin 5,

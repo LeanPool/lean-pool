@@ -37,7 +37,7 @@ variable {𝒯 : RegularityStructure ι}
 
 /-- Structural block invariance gives the per-model hypothesis `hA` of the block-projected fixed
 point. -/
-theorem Model.gammaMap_blockProj_of_isBlockInvariant {E : Type*} [NormedAddCommGroup E]
+theorem Model.gammaMap_blockProj_of_isBlockInvariant {E : Type*}
     [MeasurableSpace E] {μ : MeasureTheory.Measure E} {K : RegularisingSemigroup E μ}
     {A : Finset ι} (hA : 𝒯.IsBlockInvariant A) (M : Model 𝒯 K) (x y : E) (τ : ι → ℝ) :
     M.gammaMap x y (blockProj A τ) = blockProj A (M.gammaMap x y τ) :=

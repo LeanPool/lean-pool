@@ -43,15 +43,19 @@ variable {κ : Kappa} (D : CanonicalData κ)
 
 /-! ### Hairer's character `f_z` -/
 
+/-- Polynomial translation coefficients at a base point. -/
 def canonicalShift (z : E) : Fin 4 → ℝ := fun i => -parabolicCoords z i
 
+/-- Spatial gradient coefficients for the integrated noise at a base point. -/
 def canonicalCPsiGrad (z : E) (i : Fin 3) : ℝ :=
   -D.kernel.taylorSpatial (localPsi D) i z
 
+/-- Value coefficient of the integrated noise at a base point. -/
 def canonicalCPsi (z : E) : ℝ :=
   -D.kernel.taylorConstant (localPsi D) z +
     ∑ i : Fin 3, canonicalShift z i.succ * canonicalCPsiGrad D z i
 
+/-- Character associated with the canonical data at a base point. -/
 def canonicalCharacter (z : E) : G where
   shift := canonicalShift z
   cPsi := canonicalCPsi D z
@@ -89,9 +93,11 @@ theorem localPsiCube_eq_globalPsiCube : localPsiCube D = globalPsiCube D := by
 
 /-! ### The parameter and group map `Γ_{zz'}` -/
 
+/-- Group parameters obtained from the canonical characters at two points. -/
 def canonicalGammaParameter (z z' : E) : G :=
   structureGroupInv (D.canonicalCharacter z) * D.canonicalCharacter z'
 
+/-- Reexpansion map of the canonical model between two points. -/
 def canonicalGamma (z z' : E) : T →ₗ[ℝ] T :=
   structureGroupMap (D.canonicalGammaParameter z z')
 
@@ -166,6 +172,7 @@ theorem structureGroupMul_right_inv (g : G) :
 
 /-! ### Recursive lift and the character bridge -/
 
+/-- Distribution assigned by the canonical model to a basis symbol at a base point. -/
 def canonicalPi (z : E) : T →ₗ[ℝ] (E → ℝ) := D.localPi z
 
 @[simp]
@@ -510,6 +517,7 @@ theorem canonicalPi_gamma (z z' : E) (v : T) :
 /-! ### The renormalised canonical lift -/
 
 /- The tensor expression `(Π_z ⊗ f_z) Δᴹ` from Hairer (8.34). -/
+/-- Bilinear evaluation of the canonical model on the retained tensor sector. -/
 def canonicalPiTensor (z : E) : Tensor →ₗ[ℝ] (E → ℝ) :=
   (D.canonicalPi z).comp (deltaCharacterLinear (D.canonicalCharacter z))
 

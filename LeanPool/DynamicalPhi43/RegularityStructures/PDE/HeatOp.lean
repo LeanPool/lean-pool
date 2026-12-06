@@ -178,7 +178,7 @@ end
 public section
 
 @[simp]
-theorem heatOpCLM_apply [CompleteSpace E] (t : ℝ) (g : C(Torus3, E)) :
+theorem heatOpCLM_apply (t : ℝ) (g : C(Torus3, E)) :
     heatOpCLM t g = heatOp t g := rfl
 
 theorem norm_heatOp_sub_le (t : ℝ) (g h : C(Torus3, E)) :

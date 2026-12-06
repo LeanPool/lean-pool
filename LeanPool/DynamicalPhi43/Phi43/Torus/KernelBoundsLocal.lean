@@ -25,6 +25,7 @@ namespace RegularityStructures
 
 namespace Phi43
 
+/-- Local parabolic weight around the given time and spatial scale. -/
 def localParabolicWeight (e a : ℝ) (z : SpaceTime) : ℝ :=
   if e < torusParabolicSize z ∧ torusParabolicSize z ≤ a then
     torusParabolicSize z ^ (-(3 : ℝ))

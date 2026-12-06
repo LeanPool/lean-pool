@@ -47,6 +47,24 @@ private theorem sqrt_abs_shift_le (h : SpaceTime) : √|h.1| ≤ torusParabolicS
   unfold torusParabolicSize
   linarith [torusSpatialNorm_nonneg h.2]
 
+private theorem rpow_neg_nat_eq_inv (n : ℕ) (x : ℝ) (hx : 0 ≤ x) :
+    x ^ (-(n : ℝ)) = (x ^ n)⁻¹ := by
+  rw [Real.rpow_neg hx, Real.rpow_natCast]
+
+private theorem rpow_neg_four_eq (x : ℝ) (hx : 0 ≤ x) : x ^ (-(4 : ℝ)) = (x ^ 4)⁻¹ := by
+  simpa only [Nat.cast_ofNat] using rpow_neg_nat_eq_inv 4 x hx
+
+private theorem rescale_neg_four {σ : ℝ} (hσ : 0 ≤ σ) :
+    ((63 / 64) * σ) ^ (-(4 : ℝ)) = (64 / 63) ^ 4 * σ ^ (-(4 : ℝ)) := by
+  rw [Real.mul_rpow (by norm_num) hσ, rpow_neg_four_eq _ (by norm_num)]
+  norm_num
+
+private theorem exp_le_of_mul_le {σ C τ : ℝ} (hσ : 0 < σ) (h : exp (-τ) * σ ^ 4 ≤ C) :
+    exp (-τ) ≤ C * σ ^ (-(4 : ℝ)) := by
+  have hσ4pos : 0 < σ ^ 4 := by positivity
+  rw [rpow_neg_four_eq σ hσ.le, ← div_eq_mul_inv, le_div_iff₀ hσ4pos]
+  exact h
+
 theorem constantsRate_massive_space_part :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ z h : SpaceTime, 0 < torusParabolicSize z →
       64 * torusParabolicSize h ≤ torusParabolicSize z → torusParabolicSize h ≤ 1 / 16 →
@@ -90,11 +108,6 @@ theorem constantsRate_massive_space_part :
     have hq0 : 0 < (63 / 64) * σ := by positivity
     have hpow : (√t' + torusSpatialNorm z.2) ^ (-(4 : ℝ)) ≤ ((63 / 64) * σ) ^ (-(4 : ℝ)) :=
       Real.rpow_le_rpow_of_nonpos hq0 hq (by norm_num)
-    have hmul : ((63 / 64) * σ) ^ (-(4 : ℝ)) = (64 / 63) ^ 4 * σ ^ (-(4 : ℝ)) := by
-      rw [Real.mul_rpow (by norm_num) hσ.le, Real.rpow_neg (by norm_num),
-        show ((63 / 64 : ℝ) ^ (4 : ℝ)) = (63 / 64 : ℝ) ^ (4 : ℕ) by
-          exact_mod_cast Real.rpow_natCast (63 / 64 : ℝ) 4]
-      norm_num
     have hsum0 : 0 ≤ ∑ j, |torusCenteredRep h.2 j| := Finset.sum_nonneg fun j _ => abs_nonneg _
     calc
       _ ≤ C₁ * (∑ j, |torusCenteredRep h.2 j|) *
@@ -105,7 +118,7 @@ theorem constantsRate_massive_space_part :
         · exact hpow
         · exact Real.rpow_nonneg (add_nonneg (Real.sqrt_nonneg _) (torusSpatialNorm_nonneg _)) _
         · positivity
-      _ = 2 * C₁ * (64 / 63) ^ 4 * r * σ ^ (-(4 : ℝ)) := by rw [hmul]; ring
+      _ = 2 * C₁ * (64 / 63) ^ 4 * r * σ ^ (-(4 : ℝ)) := by rw [rescale_neg_four hσ.le]; ring
       _ ≤ _ := by
         have : 0 ≤ 2 * C₂ * C₆ * r * σ ^ (-(4 : ℝ)) := by positivity
         linarith
@@ -115,17 +128,9 @@ theorem constantsRate_massive_space_part :
     have hz1 : |z.1 - t'| ≤ 1 := by
       have : z.1 - t' = h.1 := by rw [ht'def]; ring
       rw [this]
-      have : |h.1| ≤ 1 := by nlinarith [hs2, hr1, hr0]
-      exact this
+      exact hs2.trans ((pow_le_pow_left₀ hr0 hr1 2).trans (by norm_num))
     have h6 := hexp z t' (by linarith) hz1
-    have hexp' : exp (-t') ≤ C₆ * σ ^ (-(4 : ℝ)) := by
-      have hσ4pos : 0 < σ ^ 4 := by positivity
-      have hnr : σ ^ (-(4 : ℝ)) = (σ ^ 4)⁻¹ := by
-        rw [Real.rpow_neg hσ.le]
-        congr 1
-        exact_mod_cast Real.rpow_natCast σ 4
-      rw [hnr, ← div_eq_mul_inv, le_div_iff₀ hσ4pos]
-      linarith
+    have hexp' := exp_le_of_mul_le hσ h6
     have hsum0 : 0 ≤ ∑ j, |torusCenteredRep h.2 j| := Finset.sum_nonneg fun j _ => abs_nonneg _
     calc
       _ ≤ C₂ * exp (-t') * ∑ j, |torusCenteredRep h.2 j| := h1
@@ -144,26 +149,18 @@ private theorem massive_eq_zero_of_nonpos (τ : ℝ) (x : Torus3) (h : τ ≤ 0)
     massiveHeatKernel (τ, x) = 0 := by
   simp [massiveHeatKernel, not_lt.mpr h]
 
-private theorem rpow_neg_four_eq (x : ℝ) (hx : 0 ≤ x) : x ^ (-(4 : ℝ)) = (x ^ 4)⁻¹ := by
-  rw [Real.rpow_neg hx]
-  congr 1
-  exact_mod_cast Real.rpow_natCast x 4
-
-private theorem rpow_neg_five_eq (x : ℝ) (hx : 0 ≤ x) : x ^ (-(5 : ℝ)) = (x ^ 5)⁻¹ := by
-  rw [Real.rpow_neg hx]
-  congr 1
-  exact_mod_cast Real.rpow_natCast x 5
-
 private theorem term_quarter_bound {r σ : ℝ} (hσ : 0 < σ) (hr0 : 0 ≤ r) (hrσ : r ≤ σ) :
     r ^ 2 * (σ / 4) ^ (-(5 : ℝ)) ≤ 4 ^ 5 * r * σ ^ (-(4 : ℝ)) := by
-  rw [rpow_neg_five_eq _ (by positivity), rpow_neg_four_eq _ hσ.le, div_pow, inv_div]
+  have quarterPower : (σ / 4) ^ (-(5 : ℝ)) = ((σ / 4) ^ (5 : ℕ))⁻¹ := by
+    simpa only [Nat.cast_ofNat] using rpow_neg_nat_eq_inv 5 (σ / 4) (by positivity)
+  rw [quarterPower, rpow_neg_four_eq σ hσ.le, div_pow, inv_div]
   have h5 : 0 < σ ^ 5 := by positivity
   have h4 : 0 < σ ^ 4 := by positivity
   rw [show r ^ 2 * (4 ^ 5 / σ ^ 5) = (4 ^ 5 * r) * (r / σ ^ 5) by ring,
     show 4 ^ 5 * r * (σ ^ 4)⁻¹ = (4 ^ 5 * r) * (1 / σ ^ 4) by ring]
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   rw [div_le_div_iff₀ h5 h4]
-  nlinarith [pow_pos hσ 4]
+  simpa [pow_succ, mul_comm] using mul_le_mul_of_nonneg_right hrσ h4.le
 
 private theorem sqrt_le_add_sqrt {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (h : c ≤ a + b) :
     √c ≤ √a + √b := by
@@ -171,23 +168,13 @@ private theorem sqrt_le_add_sqrt {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (h 
   rw [abs_of_nonneg ha, abs_of_nonneg hb, abs_of_nonneg (add_nonneg ha hb)] at h1
   exact (Real.sqrt_le_sqrt h).trans h1
 
-private theorem exp_le_of_mul_le {σ C τ : ℝ} (hσ : 0 < σ) (h : exp (-τ) * σ ^ 4 ≤ C) :
-    exp (-τ) ≤ C * σ ^ (-(4 : ℝ)) := by
-  have hσ4pos : 0 < σ ^ 4 := by positivity
-  have hnr : σ ^ (-(4 : ℝ)) = (σ ^ 4)⁻¹ := by
-    rw [Real.rpow_neg hσ.le]
-    congr 1
-    exact_mod_cast Real.rpow_natCast σ 4
-  rw [hnr, ← div_eq_mul_inv, le_div_iff₀ hσ4pos]
-  exact h
-
 private theorem early_case {C₅ : ℝ} (hC₅ : 0 ≤ C₅)
     (hearly : ∀ (τ : ℝ) (x : Torus3), 0 < τ → τ ≤ 1 → 0 < torusSpatialNorm x →
       massiveHeatKernel (τ, x) ≤ C₅ * √τ * torusSpatialNorm x ^ (-(4 : ℝ)))
     {τ r σ : ℝ} {x : Torus3} (hτ : 0 < τ) (hτr : τ ≤ r ^ 2) (hr0 : 0 ≤ r) (hr1 : r ≤ 1 / 16)
     (hσ : 0 < σ) (hν : (63 / 64) * σ ≤ torusSpatialNorm x) :
     massiveHeatKernel (τ, x) ≤ C₅ * (64 / 63) ^ 4 * r * σ ^ (-(4 : ℝ)) := by
-  have hτ1 : τ ≤ 1 := by nlinarith
+  have hτ1 : τ ≤ 1 := hτr.trans ((pow_le_pow_left₀ hr0 hr1 2).trans (by norm_num))
   have hq0 : 0 < (63 / 64) * σ := by positivity
   have hν0 : 0 < torusSpatialNorm x := lt_of_lt_of_le hq0 hν
   have h1 := hearly τ x hτ hτ1 hν0
@@ -197,11 +184,6 @@ private theorem early_case {C₅ : ℝ} (hC₅ : 0 ≤ C₅)
       _ = r := Real.sqrt_sq hr0
   have hpow : torusSpatialNorm x ^ (-(4 : ℝ)) ≤ ((63 / 64) * σ) ^ (-(4 : ℝ)) :=
     Real.rpow_le_rpow_of_nonpos hq0 hν (by norm_num)
-  have hmul : ((63 / 64) * σ) ^ (-(4 : ℝ)) = (64 / 63) ^ 4 * σ ^ (-(4 : ℝ)) := by
-    rw [Real.mul_rpow (by norm_num) hσ.le, Real.rpow_neg (by norm_num),
-      show ((63 / 64 : ℝ) ^ (4 : ℝ)) = (63 / 64 : ℝ) ^ (4 : ℕ) by
-        exact_mod_cast Real.rpow_natCast (63 / 64 : ℝ) 4]
-    norm_num
   calc
     massiveHeatKernel (τ, x) ≤ C₅ * √τ * torusSpatialNorm x ^ (-(4 : ℝ)) := h1
     _ ≤ C₅ * r * ((63 / 64) * σ) ^ (-(4 : ℝ)) := by
@@ -210,7 +192,7 @@ private theorem early_case {C₅ : ℝ} (hC₅ : 0 ≤ C₅)
       · exact hpow
       · exact Real.rpow_nonneg hν0.le _
       · positivity
-    _ = C₅ * (64 / 63) ^ 4 * r * σ ^ (-(4 : ℝ)) := by rw [hmul]; ring
+    _ = C₅ * (64 / 63) ^ 4 * r * σ ^ (-(4 : ℝ)) := by rw [rescale_neg_four hσ.le]; ring
 
 theorem constantsRate_massive_time_part :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ z h : SpaceTime, 0 < torusParabolicSize z →
@@ -232,8 +214,11 @@ theorem constantsRate_massive_time_part :
   have hσ4 : 0 ≤ σ ^ (-(4 : ℝ)) := Real.rpow_nonneg hσ.le _
   have hs2 := abs_shift_sq_le h
   have hsr : √|h.1| ≤ r := sqrt_abs_shift_le h
-  have hs1 : |h.1| ≤ 1 / 256 := by nlinarith
-  have hsrr : |h.1| ≤ r := by nlinarith
+  have hs1 : |h.1| ≤ 1 / 256 :=
+    hs2.trans ((pow_le_pow_left₀ hr0 hr1 2).trans_eq (by norm_num))
+  have hr_le_one : r ≤ 1 := hr1.trans (by norm_num)
+  have hsrr : |h.1| ≤ r :=
+    hs2.trans (by simpa [pow_two] using mul_le_mul_of_nonneg_left hr_le_one hr0)
   have hGz : massiveHeatKernel z ≤ C₄ * σ ^ (-(4 : ℝ)) := hinv z hσ
   have hGz0 : 0 ≤ massiveHeatKernel z := massiveHeatKernel_nonneg z
   have hσeq : σ = √|t| + torusSpatialNorm z.2 := rfl

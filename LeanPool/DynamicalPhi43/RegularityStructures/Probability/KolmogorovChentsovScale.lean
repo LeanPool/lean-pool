@@ -23,6 +23,7 @@ open scoped ENNReal NNReal Topology
 
 namespace RegularityStructures
 
+/-- Mesh size expressed in the extended nonnegative reals. -/
 noncomputable def dyadicBase (n : ℕ) : ℝ≥0∞ :=
   ((2 : ℝ≥0∞)⁻¹) ^ n
 

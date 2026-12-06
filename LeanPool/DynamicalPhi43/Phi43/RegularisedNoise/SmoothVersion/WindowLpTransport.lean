@@ -86,6 +86,7 @@ private theorem smoothVersion_windowKernel_zero_outside
     rw [hb] at hright
     linarith
 
+/-- Window Fourier mode evaluated in physical space-time coordinates. -/
 def smoothVersionWindowPhysicalMode (a b : ℝ)
     (i : Sum WindowFrequency WindowFrequency) : SpaceTime → ℝ :=
   match i with

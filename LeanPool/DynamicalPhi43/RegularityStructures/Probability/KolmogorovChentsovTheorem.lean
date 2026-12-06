@@ -28,7 +28,7 @@ namespace RegularityStructures
 
 theorem exists_kolmogorov_chentsov_modification
     {Ω E : Type*} [MeasurableSpace Ω] [EMetricSpace E] [CompleteSpace E]
-    [T3Space E] {P : Measure Ω} {X : UnitInterval → Ω → E}
+    {P : Measure Ω} {X : UnitInterval → Ω → E}
     {p : ℕ} {q : ℝ} {M : ℝ≥0∞} {r : ℝ≥0}
     (hp : 1 ≤ p) (hq : 0 ≤ q) (hr : 0 < r)
     (hpr : (p : ℝ) * (r : ℝ) < q - 1) (hM : M ≠ ∞)

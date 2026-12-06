@@ -98,7 +98,7 @@ theorem assembly_explosion_of_persistence_eventual
   have hsT : s ≤ T := by
     exact (le_of_lt hshi).trans hτT
   let y : C(Icc (0 : ℝ) s, HolderBesov η) :=
-    assembly_path_limit (fun n => x n ω) (fun n => hcont n ω)
+    assemblyPathLimit (fun n => x n ω) (fun n => hcont n ω)
       (hwindow ω s hs hsτ)
   have hlim : Tendsto (fun n =>
       ContinuousMap.mk (fun t : Icc (0 : ℝ) s => x n ω t.1)

@@ -24,8 +24,10 @@ open scoped ENNReal NNReal Topology
 
 namespace RegularityStructures
 
+/-- Closed real unit interval. -/
 abbrev UnitInterval := Set.Icc (0 : ℝ) 1
 
+/-- Grid point obtained by rescaling an index to the dyadic mesh of the unit interval. -/
 noncomputable def dyadicGridPoint (n k : ℕ) : UnitInterval :=
   ⟨(min k (2 ^ n) : ℝ) / (2 : ℝ) ^ n, by
     constructor
@@ -37,9 +39,11 @@ noncomputable def dyadicGridPoint (n k : ℕ) : UnitInterval :=
         h
   ⟩
 
+/-- Dyadic approximation to a point of the unit interval. -/
 noncomputable def dyadicApprox (n : ℕ) (x : UnitInterval) : UnitInterval :=
   dyadicGridPoint n (Nat.floor ((x : ℝ) * (2 : ℝ) ^ n))
 
+/-- Set of all dyadic points of the unit interval. -/
 noncomputable def dyadicUnitSet : Set UnitInterval :=
   ⋃ n : ℕ, Set.range (fun k : Fin (2 ^ n + 1) => dyadicGridPoint n k)
 

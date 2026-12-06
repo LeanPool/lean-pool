@@ -26,6 +26,7 @@ namespace RegularityStructures
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
+/-- Internal constant in the cellwise reexpansion bound. -/
 def gammaSplitCellConstant
     (𝒯 : RegularityStructure ι) (i j : ι) (κ C : ℝ) (r : ℕ) : ℝ≥0∞ :=
   (512 : ℝ≥0∞) ^ 2 * (ENNReal.ofReal C) ^ r *
@@ -34,6 +35,7 @@ def gammaSplitCellConstant
       dyadicBase 0 ^ ((r : ℝ) * κ - 10) *
       (1 - ((2 : ℝ≥0∞)⁻¹) ^ ((r : ℝ) * κ - 10))⁻¹
 
+/-- Constant controlling the left half of the split reexpansion. -/
 def gammaSplitLeftConstant
     (𝒯 : RegularityStructure ι) (D : Set (ι × ι))
     (i j : ι) (κ C Cbar : ℝ) (r : ℕ) : ℝ≥0∞ := by
@@ -49,6 +51,7 @@ def gammaSplitLeftConstant
             4 ^ (𝒯.deg k - 𝒯.deg j +
               (if (k, j) ∈ D then 0 else κ))) ^ r)
 
+/-- Constant controlling the right half of the split reexpansion. -/
 def gammaSplitRightConstant
     (𝒯 : RegularityStructure ι) (D : Set (ι × ι)) (i j : ι)
     (κ C Cbar : ℝ) (r : ℕ) : ℝ≥0∞ := by
@@ -64,6 +67,7 @@ def gammaSplitRightConstant
             24 ^ (𝒯.deg k - 𝒯.deg j +
               (if (k, j) ∈ D then 0 else κ))) ^ r)
 
+/-- Constant for the bad contributions in the split estimate. -/
 def gammaSplitBadConstant
     (𝒯 : RegularityStructure ι) (D : Set (ι × ι))
     (i j : ι) (C : ℝ) (_r : ℕ) : ℝ≥0∞ :=
@@ -74,6 +78,7 @@ def gammaSplitBadConstant
       ENNReal.ofReal (C ^ 2 * 24 ^ (𝒯.deg k - 𝒯.deg j) *
         4 ^ (𝒯.deg i - 𝒯.deg k)))
 
+/-- Constant for the global reexpansion bound assembled from the split estimates. -/
 def gammaSplitGlobalConstant
     (𝒯 : RegularityStructure ι) (D : Set (ι × ι))
     (i j : ι) (κ C Cbar δ : ℝ) (r : ℕ) : ℝ≥0∞ :=
@@ -85,6 +90,7 @@ def gammaSplitGlobalConstant
     (1 - ((2 : ℝ≥0∞)⁻¹) ^
       (min ((r : ℝ) * κ - 10) ((r : ℝ) * δ - 10)))⁻¹
 
+/-- Constant for the reexpansion bound on unit windows. -/
 def gammaSplitUnitConstant
     (𝒯 : RegularityStructure ι) (D : Set (ι × ι))
     (i j : ι) (κ C Cbar δ : ℝ) (r : ℕ) : ℝ≥0∞ :=
@@ -96,6 +102,7 @@ def gammaSplitUnitConstant
         (1 - ((2 : ℝ≥0∞)⁻¹) ^ δ)⁻¹ ^ r *
           gammaSplitBadConstant 𝒯 D i j C r ^ r)
 
+/-- Scale profile of the reexpansion bound on a unit window. -/
 def gammaSplitUnitProfile
     (𝒯 : RegularityStructure ι) (D : Set (ι × ι))
     (i j : ι) (κ Dbar δ : ℝ) (r : ℕ) : ℝ≥0∞ :=

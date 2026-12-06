@@ -22,7 +22,7 @@ open scoped BigOperators
 namespace RegularityStructures.Phi43
 
 theorem whiteNoise_add_ae {Ω : Type*} [MeasurableSpace Ω]
-    {P : Measure Ω} [IsProbabilityMeasure P]
+    {P : Measure Ω}
     {W : (SpaceTime → ℝ) → Ω → ℝ} (hW : IsWhiteNoise P W)
     {h g : SpaceTime → ℝ} (hh : MemLp h 2 (volume : Measure SpaceTime))
     (hg : MemLp g 2 (volume : Measure SpaceTime)) :

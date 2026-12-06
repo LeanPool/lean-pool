@@ -24,7 +24,7 @@ open scoped ContDiff
 
 namespace RegularityStructures.Phi43
 
-theorem isSmoothOnSpaceTime_tsum_of_derivative_bounds {ι : Type*} [Countable ι]
+theorem isSmoothOnSpaceTime_tsum_of_derivative_bounds {ι : Type*}
     {f : ι → SpaceTime → ℝ} {v : ℕ → ι → ℝ}
     (hf : ∀ i, IsSmoothOnSpaceTime (f i))
     (hv : ∀ k, Summable (v k))

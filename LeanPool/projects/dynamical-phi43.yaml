@@ -37,6 +37,8 @@ main_declarations:
 - RegularityStructures.Phi43.Statements.closureNorm_equiv_littlewoodPaley
 main_results:
 - declaration: RegularityStructures.Phi43.theoremA
+  source_ref: >-
+    Hairer, Theorem 1.15, smooth-initial-data form with the massive kernel in Armstrong’s Theorem A.
   informal: >-
     Given smooth initial data on the unit three-torus, space-time white noise,
     and the classical solutions driven by its mollifications, the explicitly
@@ -46,26 +48,44 @@ main_results:
     noise, any limit for another mollifier has the same lifetime and agrees
     with this limit before that lifetime, almost surely.
 - declaration: RegularityStructures.Phi43.Statements.proposition31
+  source_ref: >-
+    Armstrong, docs/statement.pdf, Proposition 3.1.
   informal: >-
     Any two limits of a fixed family of regularised solutions have almost
     surely equal lifetimes and coincide before their lifetime.
 - declaration: RegularityStructures.Phi43.Statements.exists_whiteNoise
+  source_ref: >-
+    Armstrong, docs/statement.pdf, Lemma 4.1 (W1).
   informal: Some probability space carries space-time white noise on the cylinder.
 - declaration: RegularityStructures.Phi43.Statements.regularisedNoise_exists_unique
+  source_ref: >-
+    Armstrong, docs/statement.pdf, Lemma 4.1 (W2) and Definition 2.4.
   informal: >-
-    The regularisation of space-time white noise by a given mollifier exists
-    and is unique up to indistinguishability.
+    For an admissible mollifier and a scale in (0, 1], the regularisation of
+    space-time white noise exists, is jointly measurable, and is unique up to
+    indistinguishability.
 - declaration: RegularityStructures.Phi43.Statements.constants_finite
-  informal: The two integrands defining the renormalisation constants are integrable.
+  source_ref: >-
+    Armstrong, docs/statement.pdf, Lemma 4.1 (W3) and Definition 2.5.
+  informal: >-
+    For an admissible mollifier and a scale in (0, 1], the two integrands
+    defining the renormalisation constants are integrable.
 - declaration: RegularityStructures.Phi43.Statements.classicalSolution_exists_unique
+  source_ref: >-
+    Armstrong, docs/statement.pdf, Lemma 4.1 (W4) and Definition 2.6.
   informal: >-
     The deterministic regularised reaction–diffusion equation with smooth
-    forcing and smooth initial data has a unique global classical solution.
+    forcing and smooth initial data has a classical solution for all nonnegative
+    times, and any two such solutions agree on those times.
 - declaration: RegularityStructures.Phi43.Statements.constantsComparison
+  source_ref: >-
+    The upstream kernel comparison for Hairer’s (10.33) and (10.41) and Armstrong’s Definition 2.5.
   informal: >-
     The differences between the massive-kernel and truncated-kernel
     renormalisation constants converge to mollifier-independent limits.
 - declaration: RegularityStructures.Phi43.Statements.closureNorm_equiv_littlewoodPaley
+  source_ref: >-
+    Armstrong, docs/statement.pdf, Definition 2.1 and the remark following it.
   informal: >-
     For negative regularity the heat-semigroup and Littlewood–Paley norms
     are equivalent on continuous functions on the unit three-torus.

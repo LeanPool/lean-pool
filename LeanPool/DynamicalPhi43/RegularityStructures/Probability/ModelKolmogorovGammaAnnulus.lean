@@ -46,6 +46,7 @@ def gammaProductLeftStepSupAnnulus
 /- The parent representative is written through the existing representative
   map below; this local abbreviation keeps the two endpoint definitions
   visibly aligned. -/
+/-- Representative of the parent of a parabolic grid cell. -/
 def hsParabolicCellParentRepresentative (S : Set ParabolicSpace) (k : ℕ)
     (b : gammaCell S (k + 1)) : S :=
   hsParabolicCellRepresentative S k (hsParabolicCellParent S k b)

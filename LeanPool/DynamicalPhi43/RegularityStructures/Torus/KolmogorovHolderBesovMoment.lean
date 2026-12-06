@@ -24,6 +24,7 @@ open scoped ENNReal
 
 namespace RegularityStructures
 
+/-- Dyadic term in the Hölder–Besov estimate for a continuous function on the torus. -/
 def dyadicHolderBesovTerm (η : ℝ) (n : ℕ) (f : C(Torus3, ℝ)) : ℝ≥0∞ :=
   ENNReal.ofReal ((dyadicScale n) ^ (-η / 2)) *
     ⨆ x : Torus3, ‖heatSemigroup (dyadicScale (n + 1)) f x‖ₑ

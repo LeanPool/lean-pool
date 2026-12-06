@@ -23,6 +23,7 @@ open MeasureTheory Real Set
 
 namespace RegularityStructures.Phi43
 
+/-- Weight restricting the stochastic heat convolution to times preceding `T`. -/
 def stochasticHeatPastWeight (T : ℝ) (z : SpaceTime) : ℝ :=
   (Iic T).indicator exp z.1
 

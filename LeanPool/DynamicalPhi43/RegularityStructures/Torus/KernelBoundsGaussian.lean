@@ -45,6 +45,7 @@ theorem gaussianOneDimMajorant_mono {t : ℝ} (ht : 0 < t) (ht1 : t ≤ 1) (n : 
   · simp only [hn, ↓reduceIte, zero_add]
     exact hexp
 
+/-- Constant in the summable majorant for the periodised heat kernel. -/
 noncomputable def heatKernelMajorant : ℝ :=
   ∑' k : Fin 3 → ℤ, ∏ i, gaussianOneDimMajorant (1 / 4) (k i)
 

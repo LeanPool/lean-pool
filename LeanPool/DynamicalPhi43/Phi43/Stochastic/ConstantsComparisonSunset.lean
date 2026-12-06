@@ -27,19 +27,19 @@ open scoped Topology
 namespace RegularityStructures.Phi43
 
 /-- Covariance of the unregularised massive kernel, away from its singular base point. -/
-def constantsComparison_covarianceLimit (z : SpaceTime) : ℝ :=
+def constantsComparisonCovarianceLimit (z : SpaceTime) : ℝ :=
   ∫ w, massiveHeatKernel (z + w) * massiveHeatKernel w
 
 /-- Covariance of the unregularised causal Hairer kernel. -/
-def constantsComparison_hairerCovarianceLimit (N : ℕ) (z : SpaceTime) : ℝ :=
+def constantsComparisonHairerCovarianceLimit (N : ℕ) (z : SpaceTime) : ℝ :=
   ∫ w, hairerKernelTorus N (z + w) * hairerKernelTorus N w
 
 /-- The finite, mollifier-independent difference of the constants in (10.41). -/
-def constantsComparison_sunsetLimit (N : ℕ) : ℝ :=
-  2 * (∫ z, constantsComparisonR N z * constantsComparison_covarianceLimit z ^ 2) +
+def constantsComparisonSunsetLimit (N : ℕ) : ℝ :=
+  2 * (∫ z, constantsComparisonR N z * constantsComparisonCovarianceLimit z ^ 2) +
     2 * (∫ z, hairerKernelTorus N z *
-      (constantsComparison_covarianceLimit z - constantsComparison_hairerCovarianceLimit N z) *
-      (constantsComparison_covarianceLimit z + constantsComparison_hairerCovarianceLimit N z))
+      (constantsComparisonCovarianceLimit z - constantsComparisonHairerCovarianceLimit N z) *
+      (constantsComparisonCovarianceLimit z + constantsComparisonHairerCovarianceLimit N z))
 
 private theorem comparisonC2_ae_time_ne_zero :
     ∀ᵐ z : SpaceTime ∂volume, z.1 ≠ 0 := by
@@ -49,7 +49,7 @@ private theorem comparisonC2_ae_time_ne_zero :
 theorem constantsComparison_covariance_tendsto_ae
     (ρ : ParabolicSpace → ℝ) (hρ : IsMollifier ρ) :
     ∀ᵐ z ∂volume, Tendsto (fun ε : ℝ => covariance ρ ε z)
-      (𝓝[>] 0) (𝓝 (constantsComparison_covarianceLimit z)) := by
+      (𝓝[>] 0) (𝓝 (constantsComparisonCovarianceLimit z)) := by
   obtain ⟨C, hC, hG⟩ := massiveHeatKernel_global_singular_bound
   have hcausal : ∀ w : SpaceTime, w.1 ≤ 0 → massiveHeatKernel w = 0 := by
     intro w hw
@@ -70,7 +70,7 @@ theorem constantsComparison_covariance_tendsto_ae
 theorem constantsComparison_hairerCovariance_tendsto_ae
     (N : ℕ) (ρ : ParabolicSpace → ℝ) (hρ : IsMollifier ρ) :
     ∀ᵐ z ∂volume, Tendsto (fun ε : ℝ => hairerCovariance N ρ ε z)
-      (𝓝[>] 0) (𝓝 (constantsComparison_hairerCovarianceLimit N z)) := by
+      (𝓝[>] 0) (𝓝 (constantsComparisonHairerCovarianceLimit N z)) := by
   have hcausal : ∀ w : SpaceTime, w.1 ≤ 0 → hairerKernelTorus N w = 0 := by
     intro w hw
     simp [hairerKernelTorus, hairerKernel, annShellC_eq_zero_of_nonpos, hw]
@@ -90,8 +90,8 @@ theorem constantsComparison_hairerCovariance_tendsto_ae
 private def comparisonC2_data
     (N : ℕ) (ρ : ParabolicSpace → ℝ) (hρ : IsMollifier ρ) :
     ConstantsComparisonC2Data N ρ where
-  covariance_limit := constantsComparison_covarianceLimit
-  hairer_covariance_limit := constantsComparison_hairerCovarianceLimit N
+  covarianceLimit := constantsComparisonCovarianceLimit
+  hairerCovarianceLimit := constantsComparisonHairerCovarianceLimit N
   covariance_tendsto := constantsComparison_covariance_tendsto_ae ρ hρ
   hairer_covariance_tendsto := constantsComparison_hairerCovariance_tendsto_ae N ρ hρ
   massive_integrable := fun hε hε1 =>
@@ -113,7 +113,7 @@ private def comparisonC2_data
 theorem constantsComparison_sunsetLimit_tendsto
     (N : ℕ) (ρ : ParabolicSpace → ℝ) (hρ : IsMollifier ρ) :
     Tendsto (fun ε : ℝ => sunsetConstant ρ ε - hairerSunsetConstant N ρ ε)
-      (𝓝[>] 0) (𝓝 (constantsComparison_sunsetLimit N)) :=
+      (𝓝[>] 0) (𝓝 (constantsComparisonSunsetLimit N)) :=
   constantsComparison_sunset_tendsto N ρ (comparisonC2_data N ρ hρ)
 
 end RegularityStructures.Phi43

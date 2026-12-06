@@ -43,18 +43,20 @@ theorem phi43_reconstruction_eq_classical_of_potential_identity
     {u₀ : C(Torus3, ℝ)} {u : ℝ → C(Torus3, ℝ)}
     (hu : IsClassicalSolution (3 * C₁ C - 9 * C₂ C) f u₀ u)
     (S : Phi43RestartSolution N η hyp.real.poly hyp.hT1 noise s)
-    (hws : ∀ x : Fin 3 → ℝ, S.ws (torusProj x) = u s (torusProj x) - phi43PsiAt N κ noise C (s, x))
+    (hws : ∀ x : Fin 3 → ℝ,
+      S.datum.ws (torusProj x) = u s (torusProj x) - phi43PsiAt N κ noise C (s, x))
     (hpot : ∀ t ∈ Ioc 0 T, ∀ x : Fin 3 → ℝ,
       phi43PsiAt N κ noise C ((t, x) + LiftBounds.restartPoint s) +
         duhamelField (Potential.perSmooth_zeta_restart noise N s) (t, x) =
-      heatOp t (u s - S.ws) (torusProj x) + duhamel (fun r => nemytskii (cubicHeatNonlinearity
+      heatOp t (u s - S.datum.ws) (torusProj x) + duhamel (fun r => nemytskii (cubicHeatNonlinearity
         (3 * C₁ C - 9 * C₂ C) (isSmoothOnSpaceTime_shiftForcing hf s)) r 0) t (torusProj x)) :
     ∀ t ∈ Ioc 0 T, ∀ x : Fin 3 → ℝ, S.U.val (t, x) (.old .one) +
       phi43PsiAt N κ noise C ((t, x) + LiftBounds.restartPoint s) = u (s + t) (torusProj x) := by
   obtain ⟨W, hWc, hW0, hWdef⟩ := exists_phi43_path hyp hN hη₁ hκη noise Cg q hg C hC S (u s) hws
     (phi43_unit_periodic hyp hN hη₁ hκη noise Cg q hg C hC S)
   exact phi43_reconstruction_eq_classical_of_potential hN η hη₁ hκη hyp noise Cg q hg C hs hC hf hu
-    S.ws S.hB S.hGc S.hGζ S.U S.𝒦 S.h𝒦 S.hfix W hWc hW0 hWdef hpot
+    S.datum.ws S.datum.hB S.datum.hGc S.datum.hGζ S.U S.integration.𝒦 S.integration.h𝒦
+    S.hfix W hWc hW0 hWdef hpot
 
 end RegularityStructures.Phi43
 

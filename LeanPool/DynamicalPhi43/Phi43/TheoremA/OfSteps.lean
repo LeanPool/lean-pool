@@ -63,7 +63,7 @@ namespace RegularityStructures.Phi43
 universe u
 
 private theorem assembly_boundedTauClosureEvent_of_gModels
-    {Ω : Type u} [MeasurableSpace Ω] {η : NegExponent}
+    {Ω : Type u} {η : NegExponent}
     {κ : Kappa} {N : ℕ}
     (x : ℕ → Ω → ℝ → HolderBesov η)
     (hcont : ∀ n ω, ContinuousOn (x n ω) (Ici (0 : ℝ)))
@@ -221,7 +221,7 @@ private theorem assembly_boundedTauClosureEvent_of_gModels
   exact ⟨hq.1, hnorm, hpath'⟩
 
 private theorem assembly_boundedTauClosurePath_window
-    {Ω : Type u} [MeasurableSpace Ω] {η : NegExponent}
+    {Ω : Type u} {η : NegExponent}
     (x : ℕ → Ω → ℝ → HolderBesov η)
     (hcont : ∀ n ω, ContinuousOn (x n ω) (Ici (0 : ℝ)))
     (x₀ : HolderBesov η) (ω : Ω) {T : ℝ} (hT : 0 ≤ T)
@@ -298,7 +298,7 @@ private theorem assembly_boundedTauClosurePath_window
     simp [xb, assemblyBoundedTauClosurePath, hE]
 
 private theorem assembly_boundedTau_congr_at
-    {Ω : Type u} {η : NegExponent} [MeasurableSpace Ω]
+    {Ω : Type u} {η : NegExponent}
     (x y : ℕ → Ω → ℝ → HolderBesov η)
     (hx : ∀ n ω, ContinuousOn (x n ω) (Ici (0 : ℝ)))
     (hy : ∀ n ω, ContinuousOn (y n ω) (Ici (0 : ℝ)))
@@ -344,7 +344,7 @@ private theorem assembly_boundedTau_congr_at
 
 open Classical in
 private theorem assembly_boundedTau_window_on_event
-    {Ω : Type*} [MeasurableSpace Ω] {η : NegExponent}
+    {Ω : Type*} {η : NegExponent}
     (xcl : ℕ → Ω → ℝ → HolderBesov η) (x₀ : HolderBesov η) (E : Set Ω)
     (hclcont : ∀ n ω, ContinuousOn (xcl n ω) (Ici (0 : ℝ)))
     (hrawWindow : ∀ ω T, 0 ≤ T → ENNReal.ofReal T < assemblyBoundedTau xcl hclcont ω →
@@ -419,7 +419,7 @@ private theorem assembly_torus_holder_dist_le {η : NegExponent} {f g : C(Torus3
   exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top h).trans_eq (ENNReal.toReal_ofReal hR)
 
 private theorem assembly_boundedTau_eq_top_of_constant
-    {Ω : Type*} [MeasurableSpace Ω] {η : NegExponent}
+    {Ω : Type*} {η : NegExponent}
     {xbar : ℕ → Ω → ℝ → HolderBesov η} {x₀ : HolderBesov η} {ω : Ω}
     (hbarcont : ∀ n ω, ContinuousOn (xbar n ω) (Ici (0 : ℝ)))
     (hconst : ∀ n t, xbar n ω t = x₀) :
@@ -460,7 +460,7 @@ private theorem assembly_boundedTau_eq_top_of_constant
     _ ≤ assemblyBoundedTau xbar hbarcont ω := hleq
 
 private theorem assembly_stopped_bad_event_subset
-    {Ω : Type u} [MeasurableSpace Ω] {κ : Kappa} {η : NegExponent}
+    {Ω : Type u} {κ : Kappa} {η : NegExponent}
     {u₀ : C(Torus3, ℝ)} {ξ : ℝ → Ω → SpaceTime → ℝ}
     {C : ℝ → RenormalisationConstants} {u : ℝ → Ω → ℝ → C(Torus3, ℝ)}
     {Z : ℝ → Ω → Model (phi43RegularityStructure κ) parabolicSemigroup}
@@ -863,7 +863,7 @@ private theorem assembly_stopped_limit_convergence
         ((ENNReal.ofReal_mono h4qα.le).trans_lt hαb)
 
 private theorem assembly_explosion_from_integer_bounds
-    {Ω : Type*} [MeasurableSpace Ω] {η : NegExponent} {κ : Kappa} {N : ℕ}
+    {Ω : Type*} {η : NegExponent} {κ : Kappa} {N : ℕ}
     (x : ℕ → Ω → ℝ → HolderBesov η)
     (u : ℕ → Ω → ℝ → C(Torus3, ℝ))
     (hident : ∀ n ω t, x n ω t = toHolderBesov η (u n ω t))

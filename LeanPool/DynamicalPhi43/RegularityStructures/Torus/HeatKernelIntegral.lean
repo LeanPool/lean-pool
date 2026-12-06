@@ -23,6 +23,8 @@ open MeasureTheory Real Set Submodule
 
 namespace RegularityStructures
 
+/-- Additive equivalence between the four-dimensional integer lattice and its time-space
+splitting. -/
 noncomputable def integerLatticeAddEquiv :
     (Fin 3 → ℤ) ≃ (span ℤ (Set.range (Pi.basisFun ℝ (Fin 3)))).toAddSubgroup := by
   let e : (Fin 3 → ℤ) →

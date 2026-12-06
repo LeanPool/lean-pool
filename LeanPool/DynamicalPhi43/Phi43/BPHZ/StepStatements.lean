@@ -46,6 +46,7 @@ open scoped Topology
 
 namespace RegularityStructures.Phi43
 
+/-- Existence and uniqueness of a renormalised canonical model for the given smooth noise. -/
 def RenormalisedCanonicalModelStatement : Prop :=
   ∀ (N : ℕ) (κ : RegularityStructures.Phi43.Kappa)
     (noise : RegularityStructures.Phi43.CanonicalNoise) (Cg : ℝ) (q : ℕ)
@@ -61,6 +62,7 @@ def RenormalisedCanonicalModelStatement : Prop :=
       RegularityStructures.Phi43.Statements.IsModerateRenormalisedCanonicalModel N κ noise C Z' →
         Z.diffNormOn Z' (RegularityStructures.Phi43.gamma κ) Set.univ = 0
 
+/-- The Cauchy estimates for the mollified white-noise models. -/
 def NoiseCauchyStatement : Prop :=
   ∀ (η : RegularityStructures.NegExponent) (_hη : (η : ℝ) < -(1 / 2 : ℝ)),
     (∀ f : RegularityStructures.SpaceTime → ℝ, RegularityStructures.IsSmoothOnSpaceTime f →
@@ -106,6 +108,7 @@ def NoiseCauchyStatement : Prop :=
                 ∂P ≤
                 ENNReal.ofReal (C * max ε ε' ^ (β₀ * p))
 
+/-- Convergence of the differences between the massive-kernel and truncated-kernel constants. -/
 def ConstantsComparisonStatement : Prop :=
 ∀ N : ℕ, ∃ L₁ L₂ κ : ℝ, ∀ (ρ : RegularityStructures.ParabolicSpace → ℝ),
       RegularityStructures.Phi43.IsMollifier ρ →

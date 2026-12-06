@@ -57,7 +57,8 @@ theorem exists_phi43_path (hyp : Phi43NearHyp κ N M CPi CGam CΓ CGam₁ CΓ₁
     (hC : Restart.EnlargedCompat κ ((canonicalRenormalisedModel N κ noise Cg q hg C).translate
       (LiftBounds.restartPoint s)) M)
     (S : Phi43RestartSolution N η hyp.real.poly hyp.hT1 noise s) (us : C(Torus3, ℝ))
-    (hws : ∀ x : Fin 3 → ℝ, S.ws (torusProj x) = us (torusProj x) - phi43PsiAt N κ noise C (s, x))
+    (hws : ∀ x : Fin 3 → ℝ,
+      S.datum.ws (torusProj x) = us (torusProj x) - phi43PsiAt N κ noise C (s, x))
     (hper : ∀ t ∈ Ioc 0 T, ∀ (x c : Fin 3 → ℝ), torusProj c = 0 →
       S.U.val (t, x + c) (.old .one) = S.U.val (t, x) (.old .one)) :
     ∃ W : ℝ → C(Torus3, ℝ), Continuous W ∧ W 0 = us ∧ ∀ t ∈ Ioc 0 T, ∀ x : Fin 3 → ℝ,

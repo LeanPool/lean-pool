@@ -24,6 +24,7 @@ open scoped ComplexConjugate
 
 namespace RegularityStructures.Phi43
 
+/-- Map normalized time and torus coordinates to a point in the physical window. -/
 def windowPoint (a b : ℝ) (y : UnitAddTorus (Fin 4)) : SpaceTime :=
   (a + (b - a) * (AddCircle.equivIoc (1 : ℝ) 0 (y 0) : ℝ),
     fun i : Fin 3 => y i.succ)

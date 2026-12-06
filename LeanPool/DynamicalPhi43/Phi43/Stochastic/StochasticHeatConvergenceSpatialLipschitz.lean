@@ -44,11 +44,11 @@ theorem heatKernelLift_coordinate_lipschitz_time_bound :
   intro t ht i y hy u v hu hv
   let f : ℝ → ℝ := fun r => heatKernelLift t (Function.update y i r)
   have hderiv (r : ℝ) (hr : r ∈ Icc (-1 / 2 : ℝ) (1 / 2)) :
-      HasDerivAt f (gaussKernelSpaceLine_first_deriv_tsum t i (Function.update y i r)) r := by
+      HasDerivAt f (gaussKernelSpaceLineFirstDerivativeTsum t i (Function.update y i r)) r := by
     have hd := hasDerivAt_heatKernelLift_spaceLine ht i (Function.update y i r)
       (centered_cube_update hy i hr)
     simpa only [Function.update_self, Function.update_idem,
-      gaussKernelSpaceLine_first_deriv_tsum] using hd
+      gaussKernelSpaceLineFirstDerivativeTsum] using hd
   have hdiff : ∀ r ∈ Icc (-1 / 2 : ℝ) (1 / 2), DifferentiableAt ℝ f r :=
     fun r hr => (hderiv r hr).differentiableAt
   have hgrad : ∀ r ∈ Icc (-1 / 2 : ℝ) (1 / 2),

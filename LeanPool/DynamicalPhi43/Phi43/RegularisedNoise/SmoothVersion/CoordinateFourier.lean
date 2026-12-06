@@ -24,6 +24,7 @@ open scoped BigOperators
 
 namespace RegularityStructures.Phi43
 
+/-- Insert a circle coordinate at the specified index of a torus point. -/
 def coordinateInsert {n : ℕ} (i : Fin (n + 1)) (t : UnitAddCircle)
     (x : Fin n → UnitAddCircle) : Fin (n + 1) → UnitAddCircle :=
   Fin.insertNth i t x

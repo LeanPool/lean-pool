@@ -27,7 +27,7 @@ open scoped BigOperators Topology
 namespace RegularityStructures.Phi43
 
 theorem whiteNoise_ae_eq_tsum_of_tendsto_Lp
-    {Ω ι : Type*} [MeasurableSpace Ω] [Countable ι]
+    {Ω ι : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P]
     {W : (SpaceTime → ℝ) → Ω → ℝ} (hW : IsWhiteNoise P W)
     (s : ℕ → Finset ι) (a : ι → ℝ) (e : ι → SpaceTime → ℝ)

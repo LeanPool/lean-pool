@@ -23,6 +23,7 @@ open scoped ContDiff Topology
 
 namespace RegularityStructures.Phi43
 
+/-- Extend the time coordinate of a space-time function periodically with period `L`. -/
 def timePeriodise (Phi : SpaceTime → ℝ) (L : ℝ) (z : ℝ × (Fin 3 → ℝ)) : ℝ :=
   ∑' n : ℤ, Phi (z.1 + L * n, torusProj z.2)
 

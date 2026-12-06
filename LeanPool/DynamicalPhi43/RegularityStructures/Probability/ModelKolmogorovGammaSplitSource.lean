@@ -32,6 +32,7 @@ variable {ι Ω : Type*} [Fintype ι] [DecidableEq ι]
   {𝒯 : RegularityStructure ι}
 
 open Classical in
+/-- Annular step supremum for the good left part of the reexpansion estimate. -/
 def gammaSplitLeftGoodStepSupAnnulus
     (S : Set ParabolicSpace)
     (M : Ω → Model 𝒯 parabolicSemigroup) (D : Set (ι × ι))
@@ -48,6 +49,7 @@ def gammaSplitLeftGoodStepSupAnnulus
     else 0
 
 open Classical in
+/-- Annular step supremum for the good right part of the reexpansion estimate. -/
 def gammaSplitRightGoodStepSupAnnulus
     (S : Set ParabolicSpace)
     (M : Ω → Model 𝒯 parabolicSemigroup) (D : Set (ι × ι))
@@ -65,6 +67,7 @@ def gammaSplitRightGoodStepSupAnnulus
     else 0
 
 open Classical in
+/-- Good left bound near the base point. -/
 def gammaSplitNearLeftGoodBound
     (𝒯 : RegularityStructure ι) (D : Set (ι × ι))
     (κ C Cbar : ℝ) (p : ℕ) (i j : ι)
@@ -83,6 +86,7 @@ def gammaSplitNearLeftGoodBound
                 (if (k, j) ∈ D then 0 else κ))) ^ p)
 
 open Classical in
+/-- Good right bound near the base point. -/
 def gammaSplitNearRightGoodBound
     (𝒯 : RegularityStructure ι) (D : Set (ι × ι))
     (κ C Cbar : ℝ) (p : ℕ) (i j : ι)

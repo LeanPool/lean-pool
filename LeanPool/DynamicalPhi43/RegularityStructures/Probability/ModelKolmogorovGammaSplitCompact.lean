@@ -456,6 +456,7 @@ private theorem gammaSplitCompact_coordinate_envelope
       _ ≤ (1 + gammaSplitUnitProfile 𝒯 D i j κ
           (max 1 Cbar₀) δ r) * (ENNReal.ofReal C₀) ^ r := hKBbound
 
+omit [IsProbabilityMeasure P] in
 private theorem gammaSplitCompact_gammaNormOn_moment_le_of_ae_coordinate_envelopes
     (M : Ω → Model 𝒯 parabolicSemigroup) (γ : ℝ) (S : Set ParabolicSpace)
     (p : ℕ) (hp : 1 ≤ p) (A : Ω → ι → ι → ℝ≥0)

@@ -23,6 +23,7 @@ open scoped ContDiff ComplexConjugate
 
 namespace RegularityStructures.Phi43
 
+/-- Fourier coefficient of the lifted kernel on a finite time window. -/
 def smoothVersionWindowCoefficientFormula (Phi : SpaceTime → ℝ) (a b : ℝ)
     (k : WindowFrequency) (z : SpaceTime) : ℂ :=
   (b - a)⁻¹ •
@@ -30,6 +31,7 @@ def smoothVersionWindowCoefficientFormula (Phi : SpaceTime → ℝ) (a b : ℝ)
       (conj (globalWindowFourierMode (b - a) k z) *
         ∫ u, (Phi u : ℂ) * globalWindowFourierMode (b - a) k u))
 
+/-- Amplitude of the coefficient before multiplication by its translated Fourier mode. -/
 def smoothVersionWindowCoefficientAmplitude (Phi : SpaceTime → ℝ) (a b : ℝ)
     (k : WindowFrequency) : ℂ :=
   (b - a)⁻¹ •

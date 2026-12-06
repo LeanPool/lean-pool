@@ -45,6 +45,7 @@ section GaussianL2
 
 variable {ι : Type*}
 
+/-- Coordinate random variable as an element of Gaussian `L²`. -/
 noncomputable def gaussianCoordinateLp (i : ι) :
     Lp ℝ 2 (gaussianSequenceMeasure ι) :=
   (memLp_gaussianCoordinate i).toLp (gaussianCoordinate i)
@@ -65,22 +66,26 @@ theorem orthonormal_gaussianCoordinateLp :
   intro i j
   exact inner_gaussianCoordinateLp i j
 
-noncomputable def gaussianL2Isometry [DecidableEq ι] :
+/-- Linear isometry representing square-summable coefficients by Gaussian `L²` variables. -/
+noncomputable def gaussianL2Isometry :
     ℓ²(ι, ℝ) →ₗᵢ[ℝ] Lp ℝ 2 (gaussianSequenceMeasure ι) :=
   (orthonormal_gaussianCoordinateLp (ι := ι)).orthogonalFamily.linearIsometry
 
-noncomputable def gaussianIndexTruncation (ι : Type*) [Encodable ι] [DecidableEq ι]
+/-- Finite truncation obtained from the encoding of a countable index type. -/
+noncomputable def gaussianIndexTruncation (ι : Type*) [Encodable ι]
     (n : ℕ) : Finset ι :=
   (Finset.range n).preimage (Encodable.encode : ι → ℕ) (by
     intro i _ j _ hij
     exact Encodable.encode_injective hij)
 
-theorem tendsto_gaussianIndexTruncation (ι : Type*) [Encodable ι] [DecidableEq ι] :
+theorem tendsto_gaussianIndexTruncation (ι : Type*) [Encodable ι] :
     Tendsto (gaussianIndexTruncation ι) atTop (atTop : Filter (Finset ι)) := by
+  classical
   exact (Filter.tendsto_finset_preimage_atTop_atTop
     (f := (Encodable.encode : ι → ℕ)) Encodable.encode_injective).comp
       Filter.tendsto_finset_range
 
+/-- Gaussian `L²` partial sum over a specified finite set of coefficients. -/
 noncomputable def gaussianL2CoefficientPartialSum [DecidableEq ι] (s : Finset ι)
     (c : ℓ²(ι, ℝ)) : ℓ²(ι, ℝ) :=
   ∑ i ∈ s, lp.single (E := fun _ : ι => ℝ) 2 i (c i)
@@ -112,11 +117,12 @@ theorem tendsto_gaussianL2CoefficientPartialSum_truncation [Encodable ι] [Decid
   (tendsto_gaussianL2CoefficientPartialSum c).comp (tendsto_gaussianIndexTruncation ι)
 
 theorem tendsto_gaussianLinearCombinationVariance_indexTruncation [Encodable ι]
-    [DecidableEq ι] (c : ℓ²(ι, ℝ)) :
+    (c : ℓ²(ι, ℝ)) :
     Tendsto
       (fun n : ℕ =>
         (gaussianLinearCombinationVariance (gaussianIndexTruncation ι n) fun i => c i : ℝ))
       atTop (𝓝 (‖c‖ ^ (2 : Nat))) := by
+  classical
   have hnorm := ((continuous_norm.tendsto _).comp
     (tendsto_gaussianL2CoefficientPartialSum_truncation c)).pow 2
   convert hnorm using 1
@@ -125,11 +131,12 @@ theorem tendsto_gaussianLinearCombinationVariance_indexTruncation [Encodable ι]
   simp only [Function.comp_apply]
   rw [norm_gaussianL2CoefficientPartialSum_sq]
 
-noncomputable def gaussianPartialSumLp [DecidableEq ι] (s : Finset ι)
+/-- Gaussian `L²` partial sum over the encoded truncation of the index type. -/
+noncomputable def gaussianPartialSumLp (s : Finset ι)
     (c : ℓ²(ι, ℝ)) : Lp ℝ 2 (gaussianSequenceMeasure ι) :=
   ∑ i ∈ s, c i • gaussianCoordinateLp i
 
-theorem gaussianPartialSumLp_coeFn [DecidableEq ι] (s : Finset ι)
+theorem gaussianPartialSumLp_coeFn (s : Finset ι)
     (c : ℓ²(ι, ℝ)) :
     ⇑(gaussianPartialSumLp s c) =ᵐ[gaussianSequenceMeasure ι]
       gaussianLinearCombination s (fun i => c i) := by
@@ -161,24 +168,27 @@ theorem gaussianPartialSumLp_coeFn [DecidableEq ι] (s : Finset ι)
       rw [hcoord]
       simp [gaussianLinearCombination, Finset.sum_insert, hi]
 
-theorem hasSum_gaussianPartialSumLp [DecidableEq ι] (c : ℓ²(ι, ℝ)) :
+theorem hasSum_gaussianPartialSumLp (c : ℓ²(ι, ℝ)) :
     HasSum (fun i : ι => c i • gaussianCoordinateLp i)
       (gaussianL2Isometry (ι := ι) c) := by
+  classical
   rw [gaussianL2Isometry]
   simpa using
     (orthonormal_gaussianCoordinateLp (ι := ι)).orthogonalFamily.hasSum_linearIsometry c
 
-theorem tendsto_gaussianPartialSumLp [DecidableEq ι] (c : ℓ²(ι, ℝ)) :
+theorem tendsto_gaussianPartialSumLp (c : ℓ²(ι, ℝ)) :
     Tendsto (fun s : Finset ι => gaussianPartialSumLp s c) atTop
       (𝓝 (gaussianL2Isometry (ι := ι) c)) := by
+  classical
   simpa [HasSum, gaussianPartialSumLp] using
     (hasSum_gaussianPartialSumLp c)
 
-theorem map_gaussianPartialSumLp_eq_gaussianReal [DecidableEq ι] (s : Finset ι)
+theorem map_gaussianPartialSumLp_eq_gaussianReal (s : Finset ι)
     (c : ℓ²(ι, ℝ)) :
     Measure.map (gaussianPartialSumLp s c) (gaussianSequenceMeasure ι) =
       ProbabilityTheory.gaussianReal 0
         (gaussianLinearCombinationVariance s fun i => c i) := by
+  classical
   calc
     Measure.map (gaussianPartialSumLp s c) (gaussianSequenceMeasure ι) =
         Measure.map (gaussianLinearCombination s fun i => c i)
@@ -188,10 +198,11 @@ theorem map_gaussianPartialSumLp_eq_gaussianReal [DecidableEq ι] (s : Finset ι
         (gaussianLinearCombinationVariance s fun i => c i) :=
           map_gaussianLinearCombination_eq_gaussianReal s fun i => c i
 
-theorem charFun_map_gaussianL2Isometry [Encodable ι] [DecidableEq ι]
+theorem charFun_map_gaussianL2Isometry [Encodable ι]
     (c : ℓ²(ι, ℝ)) (t : ℝ) :
     charFun (Measure.map (gaussianL2Isometry (ι := ι) c) (gaussianSequenceMeasure ι)) t =
       charFun (ProbabilityTheory.gaussianReal 0 (Real.toNNReal (‖c‖ ^ (2 : Nat)))) t := by
+  classical
   let μ : Measure (GaussianSequenceSpace ι) := gaussianSequenceMeasure ι
   let X : Lp ℝ 2 μ := gaussianL2Isometry (ι := ι) c
   let Xn : ℕ → Lp ℝ 2 μ := fun n =>
@@ -254,10 +265,11 @@ theorem charFun_map_gaussianL2Isometry [Encodable ι] [DecidableEq ι]
     simpa [Xn, μ, map_gaussianPartialSumLp_eq_gaussianReal] using hGaussianLimit
   exact tendsto_nhds_unique hCharLimit hFiniteChar
 
-theorem map_gaussianL2Isometry_eq_gaussianReal [Encodable ι] [DecidableEq ι]
+theorem map_gaussianL2Isometry_eq_gaussianReal [Encodable ι]
     (c : ℓ²(ι, ℝ)) :
     Measure.map (gaussianL2Isometry (ι := ι) c) (gaussianSequenceMeasure ι) =
       ProbabilityTheory.gaussianReal 0 (Real.toNNReal (‖c‖ ^ (2 : Nat))) := by
+  classical
   refine Measure.ext_of_charFun ?_
   ext t
   exact charFun_map_gaussianL2Isometry c t

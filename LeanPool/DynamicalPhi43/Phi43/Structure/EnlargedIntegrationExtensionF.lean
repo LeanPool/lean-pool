@@ -268,6 +268,7 @@ public section
 
 namespace RegularityStructures.Phi43
 
+/-- Integration extension on the enlarged finite symbol sector. -/
 def phi43IntegrationExtensionF (κ : Kappa) :
     IntegrationExtension
       (phi43RegularityStructure κ)

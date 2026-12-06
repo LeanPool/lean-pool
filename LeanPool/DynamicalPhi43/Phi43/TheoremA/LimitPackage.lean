@@ -27,7 +27,7 @@ namespace RegularityStructures.Phi43
 
 theorem assembly_isPhi43Limit_of_stoppedData
     {Ω : Type*} [MeasurableSpace Ω] {η : NegExponent}
-    (P : Measure Ω) [IsProbabilityMeasure P]
+    (P : Measure Ω)
     (u₀ : C(Torus3, ℝ))
     (x : ℕ → Ω → ℝ → HolderBesov η)
     (u : ℝ → Ω → ℝ → C(Torus3, ℝ))

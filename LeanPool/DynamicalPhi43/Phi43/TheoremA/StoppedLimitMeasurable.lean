@@ -26,6 +26,7 @@ open scoped ENNReal
 
 namespace RegularityStructures.Phi43
 
+/-- Local limit path assembled from the compatible stopped windows. -/
 def assemblyStoppedLimit
     {Ω : Type*} {η : NegExponent}
     (x : ℕ → Ω → ℝ → HolderBesov η)

@@ -37,8 +37,8 @@ theorem constantDifferencePowerRate_holds : ConstantDifferencePowerRate := by
   intro N ρ hρ
   obtain ⟨C₁, θ₁, hθ₁, h₁⟩ := RegularityStructures.Phi43.constantsRate_wick N ρ hρ
   obtain ⟨C₂, θ₂, hθ₂, h₂⟩ := RegularityStructures.Phi43.constantsRate_sunset N ρ hρ
-  refine ⟨RegularityStructures.Phi43.constantsComparison_wickLimit N,
-    RegularityStructures.Phi43.constantsComparison_sunsetLimit N, max (max C₁ C₂) 0,
+  refine ⟨RegularityStructures.Phi43.constantsComparisonWickLimit N,
+    RegularityStructures.Phi43.constantsComparisonSunsetLimit N, max (max C₁ C₂) 0,
     min θ₁ θ₂, lt_min hθ₁ hθ₂, fun ε hε => ?_⟩
   have hε0 : 0 < ε := hε.1
   have hC : 0 ≤ max (max C₁ C₂) 0 := le_max_right _ _

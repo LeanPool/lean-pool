@@ -24,6 +24,7 @@ namespace RegularityStructures
 
 namespace Phi43
 
+/-- Parabolic weight truncated at a positive radius. -/
 def truncatedParabolicWeight (r : ℝ) (z : SpaceTime) : ℝ :=
   if r < torusParabolicSize z then torusParabolicSize z ^ (-(6 : ℝ)) else 0
 

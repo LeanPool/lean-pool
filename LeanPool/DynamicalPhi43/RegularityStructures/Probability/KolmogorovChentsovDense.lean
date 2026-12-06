@@ -23,6 +23,7 @@ open scoped ENNReal NNReal Topology
 
 namespace RegularityStructures
 
+/-- Geometric series coefficient for the dyadic tail estimate. -/
 noncomputable def dyadicTailCoeff (r : ℝ≥0) : ℝ≥0∞ :=
   ((2 : ℝ≥0∞)⁻¹) ^ (r : ℝ) *
     (1 - ((2 : ℝ≥0∞)⁻¹) ^ (r : ℝ))⁻¹

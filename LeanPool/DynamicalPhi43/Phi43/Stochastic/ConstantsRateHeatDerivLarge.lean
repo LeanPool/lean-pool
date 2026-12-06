@@ -236,14 +236,14 @@ theorem heatLift_space_hasDerivAt_large :
     have := congrFun hn i
     simp only [Pi.add_apply] at this
     linarith
-  refine ⟨gaussKernelSpaceLine_first_deriv_tsum τ i c, ?_, ?_⟩
+  refine ⟨gaussKernelSpaceLineFirstDerivativeTsum τ i c, ?_, ?_⟩
   · have hfun : (fun s => heatKernelLift τ (Function.update y i s)) =
         fun s => heatKernelLift τ (Function.update c i (s - n i)) := by
       funext s
       exact heatKernelLift_update_eq τ y i n hn s
     rw [hfun]
     have hd2 : HasDerivAt (fun s => heatKernelLift τ (Function.update c i s))
-        (gaussKernelSpaceLine_first_deriv_tsum τ i c) (y i - n i) := by
+        (gaussKernelSpaceLineFirstDerivativeTsum τ i c) (y i - n i) := by
       rw [hyi]
       exact hder
     exact hd2.comp_sub_const (y i) (n i)
@@ -268,7 +268,7 @@ theorem heatLift_space_hasDerivAt_large :
         ‖iteratedDeriv 1 (gaussKernelSpaceLine τ i c k) (c i)‖) :=
       Summable.of_nonneg_of_le (fun k => norm_nonneg _) hdom hsum2
     have hbound := tsum_of_norm_bounded hsum2.hasSum hdom
-    unfold gaussKernelSpaceLine_first_deriv_tsum
+    unfold gaussKernelSpaceLineFirstDerivativeTsum
     rw [← Real.norm_eq_abs]
     refine hbound.trans ?_
     rw [tsum_mul_left]

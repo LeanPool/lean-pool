@@ -72,7 +72,7 @@ theorem classical_eq_heat_add_duhamel_sub_cube
           (3 * (η : ℝ)) U)).val (t, x) (.old .one) := by
   intro t ht x
   let S : Phi43RestartSolution N η hyp.real.poly hyp.hT1 noise s :=
-    ⟨ws, B, hB, Gc, hGc, hGζ, U, 𝒦, h𝒦, hfix⟩
+    ⟨⟨ws, B, hB, Gc, hGc, hGζ⟩, ⟨𝒦, h𝒦⟩, U, hfix⟩
   have hrec := phi43_reconstruction_eq_classical hyp hN hη₁ hκη noise Cg q hg C hs hC hf hnz hu S
     hws t ht x
   have hxT : ((t, x) : ParabolicSpace) ∈ timeSlab T := ht

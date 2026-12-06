@@ -22,7 +22,8 @@ open Set Filter Topology
 
 namespace RegularityStructures.Phi43
 
-noncomputable def assembly_path_limit
+/-- Continuous path selected as the limit of a Cauchy sequence on the closed time window. -/
+noncomputable def assemblyPathLimit
     {η : NegExponent} {T : ℝ}
     (x : ℕ → ℝ → HolderBesov η)
     (hcont : ∀ n, ContinuousOn (x n) (Ici (0 : ℝ)))
@@ -45,7 +46,7 @@ theorem assembly_path_limit_spec
       ContinuousMap.mk (fun t : Icc (0 : ℝ) T => x n t.1)
         (continuousOn_iff_continuous_domRestrict.mp
           ((hcont n).mono Icc_subset_Ici_self))) atTop
-      (𝓝 (assembly_path_limit x hcont hCauchy)) :=
+      (𝓝 (assemblyPathLimit x hcont hCauchy)) :=
   Classical.choose_spec (cauchySeq_tendsto_of_complete hCauchy)
 
 theorem assembly_path_limit_pointwise
@@ -58,7 +59,7 @@ theorem assembly_path_limit_pointwise
           ((hcont n).mono Icc_subset_Ici_self))))
     (t : Icc (0 : ℝ) T) :
     Tendsto (fun n => x n t.1) atTop
-      (𝓝 (assembly_path_limit x hcont hCauchy t)) := by
+      (𝓝 (assemblyPathLimit x hcont hCauchy t)) := by
   exact (continuous_eval_const t).continuousAt.tendsto.comp
     (assembly_path_limit_spec x hcont hCauchy)
 

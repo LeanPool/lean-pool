@@ -25,6 +25,7 @@ open scoped ContDiff Topology
 
 namespace RegularityStructures.Phi43
 
+/-- Evaluate the kernel in the time coordinates of the window before taking its periodic lift. -/
 def windowKernelRaw (Phi : SpaceTime → ℝ) (z : SpaceTime) (a b : ℝ)
     (p : ℝ × (Fin 3 → ℝ)) : ℝ :=
   Phi (z - (a + (b - a) * p.1, torusProj p.2))

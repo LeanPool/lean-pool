@@ -22,6 +22,7 @@ open scoped BigOperators
 
 namespace RegularityStructures.Phi43
 
+/-- Squared Euclidean length of a time-space Fourier frequency. -/
 def smoothVersionFrequencyNormSq (k : Fin 4 → ℤ) : ℝ :=
   1 + ∑ i, ((k i : ℝ)) ^ 2
 

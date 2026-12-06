@@ -77,7 +77,7 @@ private theorem eLpNorm_add_le_aux {f g : SpaceTime → ℝ} {p : ℝ} (hp : 1 �
 
 theorem constantsRate_wick (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (hρ : IsMollifier ρ) :
     ∃ C θ' : ℝ, 0 < θ' ∧ ∀ ε ∈ Set.Ioc (0 : ℝ) 1,
-      |wickConstant ρ ε - hairerWickConstant N ρ ε - constantsComparison_wickLimit N| ≤
+      |wickConstant ρ ε - hairerWickConstant N ρ ε - constantsComparisonWickLimit N| ≤
         C * ε ^ θ' := by
   obtain ⟨cR, hcR, hR⟩ := constantsRate_remainder_rate N ρ hρ
   obtain ⟨cG, hcG, hG⟩ := constantsRate_massive_rate ρ hρ
@@ -144,10 +144,10 @@ theorem constantsRate_wick (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (hρ 
     hRdiff.integrable_mul hPεmem
   have hint4 : Integrable (fun z => constantsComparisonR N z * (Pε z - P z)) :=
     hRmem.integrable_mul hPdiff
-  have hsplit : wickConstant ρ ε - hairerWickConstant N ρ ε - constantsComparison_wickLimit N =
+  have hsplit : wickConstant ρ ε - hairerWickConstant N ρ ε - constantsComparisonWickLimit N =
       (∫ z, (wickComparisonR N ρ ε z - constantsComparisonR N z) * Pε z) +
         ∫ z, constantsComparisonR N z * (Pε z - P z) := by
-    rw [hdiff1, constantsComparison_wickLimit]
+    rw [hdiff1, constantsComparisonWickLimit]
     change (∫ z, wickComparisonR N ρ ε z * Pε z) - ∫ z, constantsComparisonR N z * P z = _
     rw [← integral_sub hint1 hint2, ← integral_add hint3 hint4]
     apply integral_congr_ae
@@ -197,7 +197,7 @@ theorem constantsRate_wick (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (hρ 
         rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
         congr 1
         ring
-  have hbound : ‖wickConstant ρ ε - hairerWickConstant N ρ ε - constantsComparison_wickLimit N‖ₑ ≤
+  have hbound : ‖wickConstant ρ ε - hairerWickConstant N ρ ε - constantsComparisonWickLimit N‖ₑ ≤
       ENNReal.ofReal t * Cenn := by
     rw [hsplit]
     refine (eNorm_add_le _ _).trans ?_

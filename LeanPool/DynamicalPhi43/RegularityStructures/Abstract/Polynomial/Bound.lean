@@ -6,7 +6,6 @@ Authors: Scott Armstrong
 module
 
 public import LeanPool.DynamicalPhi43.RegularityStructures.Abstract.Polynomial.Structure
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import LeanPool.DynamicalPhi43.RegularityStructures.Abstract.RegularityStructureDegrees
 
 /-!

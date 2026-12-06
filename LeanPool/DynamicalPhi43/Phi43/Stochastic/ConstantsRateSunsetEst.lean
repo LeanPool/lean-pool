@@ -49,17 +49,17 @@ theorem constantsRate_sunset_bounds (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) → �
     (hnR : eLpNorm (constantsComparisonR N) (ENNReal.ofReal 3) volume ≤ nR)
     (hnG : eLpNorm massiveHeatKernel (ENNReal.ofReal (3 / 2)) volume ≤ nG)
     (hnK : eLpNorm (hairerKernelTorus N) (ENNReal.ofReal (3 / 2)) volume ≤ nK) :
-    MemLp constantsComparison_covarianceLimit (ENNReal.ofReal 3) ∧
-    MemLp (constantsComparison_hairerCovarianceLimit N) (ENNReal.ofReal 3) ∧
+    MemLp constantsComparisonCovarianceLimit (ENNReal.ofReal 3) ∧
+    MemLp (constantsComparisonHairerCovarianceLimit N) (ENNReal.ofReal 3) ∧
     MemLp (covariance ρ ε) (ENNReal.ofReal 3) ∧
     MemLp (hairerCovariance N ρ ε) (ENNReal.ofReal 3) ∧
-    eLpNorm constantsComparison_covarianceLimit (ENNReal.ofReal 3) volume ≤ nG * nG ∧
-    eLpNorm (constantsComparison_hairerCovarianceLimit N) (ENNReal.ofReal 3) volume ≤ nK * nK ∧
+    eLpNorm constantsComparisonCovarianceLimit (ENNReal.ofReal 3) volume ≤ nG * nG ∧
+    eLpNorm (constantsComparisonHairerCovarianceLimit N) (ENNReal.ofReal 3) volume ≤ nK * nK ∧
     eLpNorm (covariance ρ ε) (ENNReal.ofReal 3) volume ≤ uG * uG ∧
     eLpNorm (hairerCovariance N ρ ε) (ENNReal.ofReal 3) volume ≤ uK * uK ∧
-    eLpNorm (fun z => covariance ρ ε z - constantsComparison_covarianceLimit z)
+    eLpNorm (fun z => covariance ρ ε z - constantsComparisonCovarianceLimit z)
       (ENNReal.ofReal 3) volume ≤ aG * uG + nG * aG ∧
-    eLpNorm (fun z => hairerCovariance N ρ ε z - constantsComparison_hairerCovarianceLimit N z)
+    eLpNorm (fun z => hairerCovariance N ρ ε z - constantsComparisonHairerCovarianceLimit N z)
       (ENNReal.ofReal 3) volume ≤ aK * uK + nK * aK ∧
     (∀ z, ‖(constantsRateCorr (wickComparisonR N ρ ε) (mollifiedKernel ρ ε) z +
         constantsRateCorr (hairerMollifiedKernel N ρ ε) (wickComparisonR N ρ ε) z) -
@@ -95,7 +95,7 @@ theorem constantsRate_sunset_bounds (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) → �
     have y1 := constantsRate_corr_young hdG mGe (hGe32.sub hG) hGe32
     have y2 := constantsRate_corr_young mG hdG hG (hGe32.sub hG)
     calc
-      eLpNorm (fun z => covariance ρ ε z - constantsComparison_covarianceLimit z)
+      eLpNorm (fun z => covariance ρ ε z - constantsComparisonCovarianceLimit z)
           (ENNReal.ofReal 3) volume =
           eLpNorm (fun z => constantsRateCorr (fun x => mollifiedKernel ρ ε x - massiveHeatKernel x)
             (mollifiedKernel ρ ε) z + constantsRateCorr massiveHeatKernel
@@ -108,7 +108,7 @@ theorem constantsRate_sunset_bounds (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) → �
     have y1 := constantsRate_corr_young hdK mKe (hKe32.sub hK) hKe32
     have y2 := constantsRate_corr_young mK hdK hK (hKe32.sub hK)
     calc
-      eLpNorm (fun z => hairerCovariance N ρ ε z - constantsComparison_hairerCovarianceLimit N z)
+      eLpNorm (fun z => hairerCovariance N ρ ε z - constantsComparisonHairerCovarianceLimit N z)
           (ENNReal.ofReal 3) volume =
           eLpNorm (fun z => constantsRateCorr
             (fun x => hairerMollifiedKernel N ρ ε x - hairerKernelTorus N x)
@@ -168,7 +168,7 @@ theorem constantsRate_sunset_estimate (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) →
     (hnK : eLpNorm (hairerKernelTorus N) (ENNReal.ofReal (3 / 2)) volume ≤ nK)
     (hfin : aR ≠ ⊤ ∧ aG ≠ ⊤ ∧ aK ≠ ⊤ ∧ uG ≠ ⊤ ∧ uK ≠ ⊤ ∧ uR ≠ ⊤ ∧ nR ≠ ⊤ ∧ nG ≠ ⊤ ∧
       nK ≠ ⊤) :
-    ‖sunsetConstant ρ ε - hairerSunsetConstant N ρ ε - constantsComparison_sunsetLimit N‖ₑ ≤
+    ‖sunsetConstant ρ ε - hairerSunsetConstant N ρ ε - constantsComparisonSunsetLimit N‖ₑ ≤
       2 * (nR * ((aG * uG + nG * aG) * (uG * uG + nG * nG))) +
       2 * ((aR * uG + nR * aG + (aK * uR + nK * aR)) * (nK * (uG * uG + uK * uK)) +
         (nR * nG + nK * nR) * (nK * ((aG * uG + nG * aG) + (aK * uK + nK * aK)))) := by
@@ -197,17 +197,17 @@ theorem constantsRate_sunset_estimate (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) →
   have hI2 := constantsRate_covLimit_sub_eq N
   -- limit integrability
   have hRQ : Integrable (fun z => constantsComparisonR N z *
-      constantsComparison_covarianceLimit z ^ 2) := by
+      constantsComparisonCovarianceLimit z ^ 2) := by
     have := hR3.integrable_mul (hQm.mul (r := ENNReal.ofReal (3 / 2)) hQm)
     refine this.congr (Filter.Eventually.of_forall fun z => ?_)
     simp [pow_two]
   have hKQ : Integrable (fun z => hairerKernelTorus N z *
-      (constantsComparison_covarianceLimit z - constantsComparison_hairerCovarianceLimit N z) *
-      (constantsComparison_covarianceLimit z + constantsComparison_hairerCovarianceLimit N z)) := by
+      (constantsComparisonCovarianceLimit z - constantsComparisonHairerCovarianceLimit N z) *
+      (constantsComparisonCovarianceLimit z + constantsComparisonHairerCovarianceLimit N z)) := by
     have h1 := hK32.integrable_mul (hQm.add hPm)
     have hbd : ∀ᵐ z : SpaceTime ∂volume,
-        ‖constantsComparison_covarianceLimit z -
-          constantsComparison_hairerCovarianceLimit N z‖ ≤ Dsup.toReal := by
+        ‖constantsComparisonCovarianceLimit z -
+          constantsComparisonHairerCovarianceLimit N z‖ ≤ Dsup.toReal := by
       filter_upwards [hI2] with z hz
       rw [hz]
       exact constantsRate_norm_le_of_enorm_le hDsupt (hDb z)
@@ -216,66 +216,66 @@ theorem constantsRate_sunset_estimate (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) →
     simp only [Pi.mul_apply, Pi.add_apply, Pi.sub_apply]
     ring
   have hsplit : sunsetConstant ρ ε - hairerSunsetConstant N ρ ε -
-      constantsComparison_sunsetLimit N =
+      constantsComparisonSunsetLimit N =
       2 * ((∫ z, constantsComparisonR N z * covariance ρ ε z ^ 2) -
-        ∫ z, constantsComparisonR N z * constantsComparison_covarianceLimit z ^ 2) +
+        ∫ z, constantsComparisonR N z * constantsComparisonCovarianceLimit z ^ 2) +
       2 * ((∫ z, hairerKernelTorus N z * (covariance ρ ε z - hairerCovariance N ρ ε z) *
           (covariance ρ ε z + hairerCovariance N ρ ε z)) -
-        ∫ z, hairerKernelTorus N z * (constantsComparison_covarianceLimit z -
-          constantsComparison_hairerCovarianceLimit N z) *
-          (constantsComparison_covarianceLimit z +
-            constantsComparison_hairerCovarianceLimit N z)) := by
-    rw [hid, constantsComparison_sunsetLimit]
+        ∫ z, hairerKernelTorus N z * (constantsComparisonCovarianceLimit z -
+          constantsComparisonHairerCovarianceLimit N z) *
+          (constantsComparisonCovarianceLimit z +
+            constantsComparisonHairerCovarianceLimit N z)) := by
+    rw [hid, constantsComparisonSunsetLimit]
     ring
   have hA : ‖(∫ z, constantsComparisonR N z * covariance ρ ε z ^ 2) -
-      ∫ z, constantsComparisonR N z * constantsComparison_covarianceLimit z ^ 2‖ₑ ≤
+      ∫ z, constantsComparisonR N z * constantsComparisonCovarianceLimit z ^ 2‖ₑ ≤
       nR * ((aG * uG + nG * aG) * (uG * uG + nG * nG)) := by
     rw [← integral_sub hR' hRQ]
     have e : (fun z => constantsComparisonR N z * covariance ρ ε z ^ 2 -
-        constantsComparisonR N z * constantsComparison_covarianceLimit z ^ 2) =
+        constantsComparisonR N z * constantsComparisonCovarianceLimit z ^ 2) =
         fun z => constantsComparisonR N z *
-          ((covariance ρ ε z - constantsComparison_covarianceLimit z) *
-            (covariance ρ ε z + constantsComparison_covarianceLimit z)) := by
+          ((covariance ρ ε z - constantsComparisonCovarianceLimit z) *
+            (covariance ρ ε z + constantsComparisonCovarianceLimit z)) := by
       funext z
       ring
     rw [e]
     refine (constantsRate_enorm_integral_mul_three_le hR3 (hQem.sub hQm) (hQem.add hQm)).trans ?_
-    have hsum : eLpNorm (fun z => covariance ρ ε z + constantsComparison_covarianceLimit z)
+    have hsum : eLpNorm (fun z => covariance ρ ε z + constantsComparisonCovarianceLimit z)
         (ENNReal.ofReal 3) volume ≤ uG * uG + nG * nG :=
       (constantsRate_eLpNorm_add_le (by norm_num)).trans (add_le_add eQe eQ)
     exact mul_le_mul' hnR (mul_le_mul' eQd hsum)
   have hB : ‖(∫ z, hairerKernelTorus N z * (covariance ρ ε z - hairerCovariance N ρ ε z) *
           (covariance ρ ε z + hairerCovariance N ρ ε z)) -
-        ∫ z, hairerKernelTorus N z * (constantsComparison_covarianceLimit z -
-          constantsComparison_hairerCovarianceLimit N z) *
-          (constantsComparison_covarianceLimit z +
-            constantsComparison_hairerCovarianceLimit N z)‖ₑ ≤
+        ∫ z, hairerKernelTorus N z * (constantsComparisonCovarianceLimit z -
+          constantsComparisonHairerCovarianceLimit N z) *
+          (constantsComparisonCovarianceLimit z +
+            constantsComparisonHairerCovarianceLimit N z)‖ₑ ≤
       Δ * (nK * (uG * uG + uK * uK)) +
         Dsup * (nK * ((aG * uG + nG * aG) + (aK * uK + nK * aK))) := by
     rw [← integral_sub hD' hKQ]
     refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
     let w1 : SpaceTime → ℝ := fun z => (covariance ρ ε z - hairerCovariance N ρ ε z) -
-      (constantsComparison_covarianceLimit z - constantsComparison_hairerCovarianceLimit N z)
-    let w2 : SpaceTime → ℝ := fun z => constantsComparison_covarianceLimit z -
-      constantsComparison_hairerCovarianceLimit N z
+      (constantsComparisonCovarianceLimit z - constantsComparisonHairerCovarianceLimit N z)
+    let w2 : SpaceTime → ℝ := fun z => constantsComparisonCovarianceLimit z -
+      constantsComparisonHairerCovarianceLimit N z
     let Se : SpaceTime → ℝ := fun z => covariance ρ ε z + hairerCovariance N ρ ε z
-    let S : SpaceTime → ℝ := fun z => constantsComparison_covarianceLimit z +
-      constantsComparison_hairerCovarianceLimit N z
+    let S : SpaceTime → ℝ := fun z => constantsComparisonCovarianceLimit z +
+      constantsComparisonHairerCovarianceLimit N z
     have hpt : ∀ z, ‖hairerKernelTorus N z * (covariance ρ ε z - hairerCovariance N ρ ε z) *
           (covariance ρ ε z + hairerCovariance N ρ ε z) -
-        hairerKernelTorus N z * (constantsComparison_covarianceLimit z -
-          constantsComparison_hairerCovarianceLimit N z) *
-          (constantsComparison_covarianceLimit z +
-            constantsComparison_hairerCovarianceLimit N z)‖ₑ ≤
+        hairerKernelTorus N z * (constantsComparisonCovarianceLimit z -
+          constantsComparisonHairerCovarianceLimit N z) *
+          (constantsComparisonCovarianceLimit z +
+            constantsComparisonHairerCovarianceLimit N z)‖ₑ ≤
         ‖w1 z * (hairerKernelTorus N z * Se z)‖ₑ +
           ‖w2 z * (hairerKernelTorus N z * (Se z - S z))‖ₑ := by
       intro z
       have : hairerKernelTorus N z * (covariance ρ ε z - hairerCovariance N ρ ε z) *
           (covariance ρ ε z + hairerCovariance N ρ ε z) -
-        hairerKernelTorus N z * (constantsComparison_covarianceLimit z -
-          constantsComparison_hairerCovarianceLimit N z) *
-          (constantsComparison_covarianceLimit z +
-            constantsComparison_hairerCovarianceLimit N z) =
+        hairerKernelTorus N z * (constantsComparisonCovarianceLimit z -
+          constantsComparisonHairerCovarianceLimit N z) *
+          (constantsComparisonCovarianceLimit z +
+            constantsComparisonHairerCovarianceLimit N z) =
           w1 z * (hairerKernelTorus N z * Se z) +
             w2 z * (hairerKernelTorus N z * (Se z - S z)) := by
         simp only [w1, w2, Se, S]
@@ -310,8 +310,8 @@ theorem constantsRate_sunset_estimate (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) →
     have hSd : eLpNorm (fun z => Se z - S z) (ENNReal.ofReal 3) volume ≤
         (aG * uG + nG * aG) + (aK * uK + nK * aK) := by
       have : (fun z => Se z - S z) = fun z =>
-          (covariance ρ ε z - constantsComparison_covarianceLimit z) +
-            (hairerCovariance N ρ ε z - constantsComparison_hairerCovarianceLimit N z) := by
+          (covariance ρ ε z - constantsComparisonCovarianceLimit z) +
+            (hairerCovariance N ρ ε z - constantsComparisonHairerCovarianceLimit N z) := by
         funext z
         simp only [Se, S]
         ring
@@ -320,10 +320,10 @@ theorem constantsRate_sunset_estimate (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) →
     calc
       ∫⁻ z, ‖hairerKernelTorus N z * (covariance ρ ε z - hairerCovariance N ρ ε z) *
           (covariance ρ ε z + hairerCovariance N ρ ε z) -
-        hairerKernelTorus N z * (constantsComparison_covarianceLimit z -
-          constantsComparison_hairerCovarianceLimit N z) *
-          (constantsComparison_covarianceLimit z +
-            constantsComparison_hairerCovarianceLimit N z)‖ₑ ≤
+        hairerKernelTorus N z * (constantsComparisonCovarianceLimit z -
+          constantsComparisonHairerCovarianceLimit N z) *
+          (constantsComparisonCovarianceLimit z +
+            constantsComparisonHairerCovarianceLimit N z)‖ₑ ≤
           ∫⁻ z, (‖w1 z * (hairerKernelTorus N z * Se z)‖ₑ +
             ‖w2 z * (hairerKernelTorus N z * (Se z - S z))‖ₑ) := lintegral_mono hpt
       _ = (∫⁻ z, ‖w1 z * (hairerKernelTorus N z * Se z)‖ₑ) +

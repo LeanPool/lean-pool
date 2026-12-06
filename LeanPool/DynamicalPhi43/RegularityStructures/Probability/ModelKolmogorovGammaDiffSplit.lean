@@ -31,6 +31,7 @@ namespace RegularityStructures
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
   {𝒯 : RegularityStructure ι}
 
+/-- Bad left contribution to the split estimate for the difference of two models. -/
 def gammaSplitLeftBadTermDiff
     (M₁ M₂ : Model 𝒯 parabolicSemigroup) (D : Set (ι × ι))
     (i j : ι) (x y z : ParabolicSpace) : ℝ :=
@@ -42,6 +43,7 @@ def gammaSplitLeftBadTermDiff
         (M₁.gammaMap z y (Pi.single k 1) j -
           M₂.gammaMap z y (Pi.single k 1) j))
 
+/-- Bad right contribution to the split estimate for the difference of two models. -/
 def gammaSplitRightBadTermDiff
     (M₁ M₂ : Model 𝒯 parabolicSemigroup) (D : Set (ι × ι))
     (i j : ι) (x y z : ParabolicSpace) : ℝ :=

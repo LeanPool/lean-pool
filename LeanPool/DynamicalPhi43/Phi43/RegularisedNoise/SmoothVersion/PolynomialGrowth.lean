@@ -26,7 +26,7 @@ open scoped ENNReal
 namespace RegularityStructures.Phi43
 
 theorem ae_exists_mul_bound_of_ae_eventually_le
-    {Ω ι : Type*} [MeasurableSpace Ω] [Countable ι] {P : Measure Ω}
+    {Ω ι : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X : ι → Ω → ℝ} {b : ι → ℝ}
     (hb : ∀ i, 0 < b i)
     (hX : ∀ᵐ ω ∂P, ∀ᶠ i in (cofinite : Filter ι), |X i ω| ≤ b i) :

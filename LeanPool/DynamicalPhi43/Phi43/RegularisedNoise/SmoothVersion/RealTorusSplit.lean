@@ -23,6 +23,7 @@ namespace RegularityStructures.Phi43
 
 variable {d : Type*} [Fintype d]
 
+/-- One term of the real Fourier expansion after separating a coordinate. -/
 def realTorusFourierSplitTerm (f : C(UnitAddTorus d, ℝ))
     (k : Sum (d → ℤ) (d → ℤ)) (x : UnitAddTorus d) : ℝ :=
   match k with

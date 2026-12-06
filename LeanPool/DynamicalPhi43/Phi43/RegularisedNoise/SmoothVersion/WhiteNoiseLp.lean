@@ -26,7 +26,7 @@ open scoped ENNReal Topology
 namespace RegularityStructures.Phi43
 
 theorem whiteNoise_edist_toLp_eq {Ω : Type*} [MeasurableSpace Ω]
-    {P : Measure Ω} [IsProbabilityMeasure P]
+    {P : Measure Ω}
     {W : (SpaceTime → ℝ) → Ω → ℝ} (hW : IsWhiteNoise P W)
     {h g : SpaceTime → ℝ} (hh : MemLp h 2 (volume : Measure SpaceTime))
     (hg : MemLp g 2 (volume : Measure SpaceTime)) :
@@ -69,7 +69,7 @@ theorem whiteNoise_edist_toLp_eq {Ω : Type*} [MeasurableSpace Ω]
   rw [hnorm_noise', hnorm_kernel', whiteNoise_integral_sub_sq_eq hW hh hg]
 
 theorem whiteNoise_dist_toLp_eq {Ω : Type*} [MeasurableSpace Ω]
-    {P : Measure Ω} [IsProbabilityMeasure P]
+    {P : Measure Ω}
     {W : (SpaceTime → ℝ) → Ω → ℝ} (hW : IsWhiteNoise P W)
     {h g : SpaceTime → ℝ} (hh : MemLp h 2 (volume : Measure SpaceTime))
     (hg : MemLp g 2 (volume : Measure SpaceTime)) :
@@ -90,7 +90,7 @@ theorem whiteNoise_dist_toLp_eq {Ω : Type*} [MeasurableSpace Ω]
     ENNReal.toReal_ofReal hdk] using hreal
 
 theorem tendsto_whiteNoise_toLp_of_tendsto_kernel_toLp
-    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {W : (SpaceTime → ℝ) → Ω → ℝ} (hW : IsWhiteNoise P W)
     {h : SpaceTime → ℝ} (hh : MemLp h 2 (volume : Measure SpaceTime))
     {K : ℕ → SpaceTime → ℝ} (hK : ∀ n, MemLp (K n) 2 (volume : Measure SpaceTime))

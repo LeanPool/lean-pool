@@ -25,6 +25,7 @@ open MeasureTheory Set
 
 namespace RegularityStructures.Phi43
 
+/-- Event on which bounded stopped paths are Cauchy on the given window. -/
 @[expose] def assemblyBoundedTauClosureEvent
     {Ω : Type*} {η : NegExponent}
     (x : ℕ → Ω → ℝ → HolderBesov η)
@@ -76,6 +77,7 @@ theorem assemblyBoundedTauClosureEvent_measurableSet
     rfl]
   exact hbounded.inter hclosed
 
+/-- Path obtained by taking a limit on the bounded-time closure event. -/
 @[expose] noncomputable def assemblyBoundedTauClosurePath
     {Ω : Type*} {η : NegExponent}
     (x : ℕ → Ω → ℝ → HolderBesov η)

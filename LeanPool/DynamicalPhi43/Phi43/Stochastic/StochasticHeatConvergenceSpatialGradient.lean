@@ -24,7 +24,7 @@ namespace RegularityStructures.Phi43
 theorem heatKernelLift_first_deriv_uniform_time_bound :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {t : ℝ}, 0 < t → ∀ i : Fin 3, ∀ y : Fin 3 → ℝ,
       (∀ j, y j ∈ Icc (-1 / 2 : ℝ) (1 / 2)) →
-      |gaussKernelSpaceLine_first_deriv_tsum t i y| ≤
+      |gaussKernelSpaceLineFirstDerivativeTsum t i y| ≤
         C * (t ^ (-(2 : ℝ)) + 1) := by
   obtain ⟨D, hD, hdilate⟩ := heatKernelLift_first_deriv_le_time_factor
   obtain ⟨L, hlarge⟩ := heatKernel_le_large_time

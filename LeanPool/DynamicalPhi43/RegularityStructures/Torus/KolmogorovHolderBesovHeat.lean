@@ -27,6 +27,7 @@ open scoped ENNReal
 
 namespace RegularityStructures
 
+/-- One-dimensional Gaussian lattice majorant at scale one quarter. -/
 def gaussianMajorantQuarter (n : ℤ) : ℝ :=
   gaussianOneDimMajorant (1 / 4 : ℝ) n
 
@@ -52,6 +53,7 @@ private theorem summable_gaussian_vector_majorant_quarter :
     (summable_gaussianOneDimMajorant (show (0 : ℝ) < 1 / 4 by norm_num))
     gaussianOneDimMajorant_nonneg
 
+/-- Sum constant for the product Gaussian lattice majorant. -/
 noncomputable def gaussianVectorMajorantConstant : ℝ :=
   ∑' k : Fin 3 → ℤ, ∏ i, gaussianMajorantQuarter (k i)
 

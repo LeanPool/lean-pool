@@ -111,7 +111,7 @@ theorem gaussKernelSpaceLine_first_deriv_dilation
 theorem heatKernelLift_first_deriv_dilation
     {t : ℝ} (ht : 0 < t) (i : Fin 3) (y : Fin 3 → ℝ)
     (hy : ∀ j, y j ∈ Icc (-1 / 2 : ℝ) (1 / 2)) :
-    |gaussKernelSpaceLine_first_deriv_tsum t i y| ≤
+    |gaussKernelSpaceLineFirstDerivativeTsum t i y| ≤
       (firstSpatialDerivativeCoefficient t *
         ((4 * π * (2 * t)) ^ (-(3 : ℝ) / 2))⁻¹) * heatKernelLift (2 * t) y := by
   have hsum := summable_heatKernelLift_spaceLine_iterated ht i 1 y hy
@@ -131,7 +131,7 @@ theorem heatKernelLift_first_deriv_dilation
 theorem heatKernelLift_first_deriv_le_time_factor :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {t : ℝ}, 0 < t → ∀ i : Fin 3, ∀ y : Fin 3 → ℝ,
       (∀ j, y j ∈ Icc (-1 / 2 : ℝ) (1 / 2)) →
-      |gaussKernelSpaceLine_first_deriv_tsum t i y| ≤
+      |gaussKernelSpaceLineFirstDerivativeTsum t i y| ≤
         C * t ^ (-(1 / 2 : ℝ)) * heatKernelLift (2 * t) y := by
   let C : ℝ := firstSpatialDerivativeCoefficient 1 * (8 * π) ^ (3 / 2 : ℝ)
   have hC : 0 ≤ C := mul_nonneg (derivative_coefficient_nonneg (by norm_num))

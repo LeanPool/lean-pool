@@ -45,12 +45,13 @@ theorem phi43_reconstruction_eq_classical
     {u₀ : C(Torus3, ℝ)} {u : ℝ → C(Torus3, ℝ)}
     (hu : IsClassicalSolution (3 * C₁ C - 9 * C₂ C) f u₀ u)
     (S : Phi43RestartSolution N η hyp.real.poly hyp.hT1 noise s)
-    (hws : ∀ x : Fin 3 → ℝ, S.ws (torusProj x) = u s (torusProj x) - phi43PsiAt N κ noise C (s, x))
+    (hws : ∀ x : Fin 3 → ℝ,
+      S.datum.ws (torusProj x) = u s (torusProj x) - phi43PsiAt N κ noise C (s, x))
       :
     ∀ t ∈ Ioc 0 T, ∀ x : Fin 3 → ℝ, S.U.val (t, x) (.old .one) +
       phi43PsiAt N κ noise C ((t, x) + LiftBounds.restartPoint s) = u (s + t) (torusProj x) :=
   phi43_reconstruction_eq_classical_of_potential_identity hyp hN hη₁ hκη noise Cg q hg C hs hC hf hu
-    S hws fun _ ht x => phi43_potential_identity N κ noise C hf hnz s _ (u s) S.ws hws ht.1 x
+    S hws fun _ ht x => phi43_potential_identity N κ noise C hf hnz s _ (u s) S.datum.ws hws ht.1 x
 
 end RegularityStructures.Phi43
 

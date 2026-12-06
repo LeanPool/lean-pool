@@ -24,6 +24,7 @@ open MeasureTheory ProbabilityTheory Real
 
 namespace RegularityStructures
 
+/-- Sum of squared coordinate derivatives at a point. -/
 def coordinateEnergy {n : ℕ} (f : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) : ℝ :=
   ∑ i, coordinateDerivative f i x ^ 2
 

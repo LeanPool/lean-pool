@@ -27,6 +27,7 @@ namespace RegularityStructures
 variable {Ω E : Type*} [MeasurableSpace Ω] [PseudoEMetricSpace E]
   {P : Measure Ω}
 
+/-- Dyadic increment normalized by the mesh size to the Hölder exponent. -/
 noncomputable def dyadicNormalised (X : UnitInterval → Ω → E) (r : ℝ≥0)
     (n : ℕ) (ω : Ω) : ℝ≥0∞ :=
   dyadicCloseSup X n ω * (dyadicBase n) ^ (-(r : ℝ))

@@ -24,6 +24,7 @@ open MeasureTheory ProbabilityTheory Real
 
 namespace RegularityStructures
 
+/-- Adjoin the first coordinate to a finite real vector. -/
 def finCons {n : ℕ} (x : ℝ) (y : Fin n → ℝ) : Fin (n + 1) → ℝ :=
   @Fin.cons n (fun _ : Fin (n + 1) => ℝ) x y
 

@@ -99,7 +99,7 @@ theorem i2Psi2LintBound.of_prod_symm [SFinite μ] [SFinite ν] {F : α × β →
   filter_upwards [h1] with b hb using hb
 
 /-- A product of functions of the two variables. -/
-theorem i2Psi2LintBound.prod_mul [SFinite μ] [SFinite ν] {f : α → ℝ} {g : β → ℝ} {M N : ℝ}
+theorem i2Psi2LintBound.prod_mul [SFinite ν] {f : α → ℝ} {g : β → ℝ} {M N : ℝ}
     (hf : AEMeasurable f μ) (hg : AEMeasurable g ν) (hf0 : ∀ a, 0 ≤ f a) (hM : 0 ≤ M)
     (hfM : i2Psi2LintBound μ f M) (hgN : i2Psi2LintBound ν g N) :
     i2Psi2LintBound (μ.prod ν) (fun q => f q.1 * g q.2) (M * N) := by

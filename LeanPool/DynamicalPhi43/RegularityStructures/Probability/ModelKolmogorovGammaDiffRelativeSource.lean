@@ -28,6 +28,7 @@ variable {ι Ω : Type*} [Fintype ι] [DecidableEq ι]
   {𝒯 : RegularityStructure ι}
 
 open Classical in
+/-- Left good difference bound maximized over one annular grid step. -/
 def gammaDiffGoodLeftAnnulusStepSup
     (S : Set ParabolicSpace)
     (M₁ M₂ : Ω → Model 𝒯 parabolicSemigroup)
@@ -43,6 +44,7 @@ def gammaDiffGoodLeftAnnulusStepSup
     else 0
 
 open Classical in
+/-- Left bad difference bound maximized over one annular grid step. -/
 def gammaDiffBadLeftAnnulusStepSup
     (S : Set ParabolicSpace)
     (M₁ M₂ : Ω → Model 𝒯 parabolicSemigroup)
@@ -58,6 +60,7 @@ def gammaDiffBadLeftAnnulusStepSup
     else 0
 
 open Classical in
+/-- Right good difference bound maximized over one annular grid step. -/
 def gammaDiffGoodRightAnnulusStepSup
     (S : Set ParabolicSpace)
     (M₁ M₂ : Ω → Model 𝒯 parabolicSemigroup)
@@ -73,6 +76,7 @@ def gammaDiffGoodRightAnnulusStepSup
     else 0
 
 open Classical in
+/-- Right bad difference bound maximized over one annular grid step. -/
 def gammaDiffBadRightAnnulusStepSup
     (S : Set ParabolicSpace)
     (M₁ M₂ : Ω → Model 𝒯 parabolicSemigroup)

@@ -27,6 +27,7 @@ namespace RegularityStructures
 variable {Ω E : Type*} [MeasurableSpace Ω] [PseudoEMetricSpace E]
   {P : Measure Ω}
 
+/-- Supremum over scales of the normalized dyadic increments. -/
 noncomputable def dyadicNormalisedSup (X : UnitInterval → Ω → E) (r : ℝ≥0)
     (ω : Ω) : ℝ≥0∞ :=
   ⨆ n, dyadicNormalised X r n ω

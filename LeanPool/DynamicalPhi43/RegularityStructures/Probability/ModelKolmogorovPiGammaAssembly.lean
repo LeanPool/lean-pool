@@ -26,7 +26,7 @@ namespace RegularityStructures
 
 theorem randomModel_normOn_moment_le_of_component_moments
     {ι Ω : Type*} [Fintype ι] [DecidableEq ι]
-    [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    [MeasurableSpace Ω] {P : Measure Ω}
     (𝒯 : RegularityStructure ι)
     (Z₁ Z₂ : Ω → Model 𝒯 parabolicSemigroup)
     (S : Set ParabolicSpace) (γ : ℝ) (p : ℕ)

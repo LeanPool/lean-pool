@@ -24,6 +24,7 @@ open MeasureTheory
 
 namespace RegularityStructures.Phi43
 
+/-- Majorant for the window kernel derivatives in the stochastic heat estimate. -/
 def stochasticHeatWindowDerivativeMajorant (Phi : SpaceTime → ℝ) (a b : ℝ)
     (q : ℕ) (i : Sum WindowFrequency WindowFrequency) : ℝ :=
   (q.factorial : ℝ) * 2 * (8 * Real.pi) ^ q *

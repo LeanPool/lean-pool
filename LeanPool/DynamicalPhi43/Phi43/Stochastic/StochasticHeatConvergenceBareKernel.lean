@@ -21,6 +21,7 @@ open MeasureTheory Real Set
 
 namespace RegularityStructures.Phi43
 
+/-- Heat kernel at the smoothing scale used to regularise the noise. -/
 def bareHeatRegularisedKernel (s : ℝ) (z : SpaceTime) : ℝ :=
   if 0 < z.1 then exp (-z.1) * heatKernel (s + z.1) z.2 else 0
 

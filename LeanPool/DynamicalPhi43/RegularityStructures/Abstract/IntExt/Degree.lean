@@ -45,7 +45,7 @@ theorem jMapP_mem_lowerSubspace_of_le (M : Model 𝒯 parabolicSemigroup) (h : P
   · exact Submodule.smul_mem _ _
       (lowerSubspace_mono (by linarith [ha i hi]) (jVecP_mem_lowerSubspace M h P x i))
 
-theorem Model.gammaMap_single_ne_zero_deg_le {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E]
+theorem Model.gammaMap_single_ne_zero_deg_le {E : Type*} [MeasurableSpace E]
     {μ : MeasureTheory.Measure E} {K : RegularisingSemigroup E μ} (M : Model 𝒯 K) (x y : E)
     (i j : ι) (hj : M.gammaMap x y (Pi.single i 1) j ≠ 0) : 𝒯.deg j ≤ 𝒯.deg i := by
   by_contra hlt

@@ -34,7 +34,7 @@ open RegularityStructures
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
 /-- Pair integrability: `E|Y(u) Y(v)| ≤ M₀` when `E Y(u)² ≤ M₀`. -/
-theorem gammaMoment_integral_abs_mul_le [IsProbabilityMeasure P] {Y : Ω → SpaceTime → ℝ}
+theorem gammaMoment_integral_abs_mul_le {Y : Ω → SpaceTime → ℝ}
     (hL2 : ∀ u, MemLp (fun ω => Y ω u) 2 P) {M₀ : ℝ}
     (hM₀ : ∀ u, ∫ ω, Y ω u * Y ω u ∂P ≤ M₀) (q : SpaceTime × SpaceTime) :
     ∫ ω, |Y ω q.1 * Y ω q.2| ∂P ≤ M₀ := by

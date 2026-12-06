@@ -25,10 +25,10 @@ open MeasureTheory Set Filter Topology
 
 namespace RegularityStructures.Phi43
 
+/-- The portion of the path sequence used for uniform convergence on a stopped window. -/
 @[expose] def assemblyConvergencePathTail
-    {Ω K X : Type*} [MeasurableSpace Ω] [TopologicalSpace K] [CompactSpace K]
-    [SecondCountableTopology K] [LocallyCompactSpace K]
-    [NormedAddCommGroup X] [SecondCountableTopology X]
+    {Ω K X : Type*} [TopologicalSpace K] [CompactSpace K]
+    [NormedAddCommGroup X]
     (p : ℕ → Ω → C(K, X)) (n : ℕ) (r L : ℝ) : Set Ω :=
   {ω | (∀ m, n ≤ m → ∀ k, n ≤ k → dist (p m ω) (p k ω) ≤ r) ∧
     ∀ m, n ≤ m → ‖p m ω‖ ≤ L}
@@ -74,9 +74,8 @@ theorem assemblyConvergencePathTail_measurableSet
   exact (hpair.inter hnorm')
 
 theorem assemblyConvergencePathTail_mono_index
-    {Ω K X : Type*} [MeasurableSpace Ω] [TopologicalSpace K] [CompactSpace K]
-    [SecondCountableTopology K] [LocallyCompactSpace K]
-    [NormedAddCommGroup X] [SecondCountableTopology X]
+    {Ω K X : Type*} [TopologicalSpace K] [CompactSpace K]
+    [NormedAddCommGroup X]
     (p : ℕ → Ω → C(K, X)) {n m : ℕ} (hnm : n ≤ m) (r L : ℝ) :
     assemblyConvergencePathTail p n r L ⊆
       assemblyConvergencePathTail p m r L := by
@@ -92,9 +91,8 @@ theorem assemblyConvergencePathTail_mono_index
     exact hω.2 k (hnm.trans hk)
 
 theorem assemblyConvergencePathTail_mono_bound
-    {Ω K X : Type*} [MeasurableSpace Ω] [TopologicalSpace K] [CompactSpace K]
-    [SecondCountableTopology K] [LocallyCompactSpace K]
-    [NormedAddCommGroup X] [SecondCountableTopology X]
+    {Ω K X : Type*} [TopologicalSpace K] [CompactSpace K]
+    [NormedAddCommGroup X]
     (p : ℕ → Ω → C(K, X)) (n : ℕ) {L L' r : ℝ} (hLL' : L ≤ L') :
     assemblyConvergencePathTail p n r L ⊆
       assemblyConvergencePathTail p n r L' := by
@@ -102,9 +100,8 @@ theorem assemblyConvergencePathTail_mono_bound
   exact ⟨hω.1, fun m hm => (hω.2 m hm).trans hLL'⟩
 
 theorem assemblyConvergencePathTail_cover_of_cauchy
-    {Ω K X : Type*} [MeasurableSpace Ω] [TopologicalSpace K] [CompactSpace K]
-    [SecondCountableTopology K] [LocallyCompactSpace K]
-    [NormedAddCommGroup X] [SecondCountableTopology X]
+    {Ω K X : Type*} [TopologicalSpace K] [CompactSpace K]
+    [NormedAddCommGroup X]
     {A : Set Ω} {p : ℕ → Ω → C(K, X)} (hpCauchy : ∀ ω ∈ A, CauchySeq (fun n => p n ω))
     {r : ℝ} (hr : 0 < r) (M : ℕ) :
     A ⊆ ⋃ L : ℕ, ⋃ k : ℕ, assemblyConvergencePathTail p (M + k) r (L : ℝ) := by

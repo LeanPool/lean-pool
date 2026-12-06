@@ -62,7 +62,7 @@ theorem measure_union_seven_le {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω
   exact (measure_union_le (μ := P) (A ∪ B ∪ C ∪ D ∪ E ∪ F) G).trans (add_le_add_left h₅ _)
 
 private theorem bounded_paths_bad_cover
-    {Ω : Type u} [MeasurableSpace Ω] {η : NegExponent} {κ : Kappa} {N : ℕ}
+    {Ω : Type u} {η : NegExponent} {κ : Kappa} {N : ℕ}
     {u₀ : C(Torus3, ℝ)}
     {u u' : ℝ → Ω → ℝ → C(Torus3, ℝ)}
     {τ τ' : Ω → ℝ≥0∞} {v v' : Ω → ℝ → HolderBesov η}
@@ -252,7 +252,7 @@ private theorem bounded_paths_bad_cover
 
 private theorem bounded_paths_disagreement_bound
     {Ω : Type u} [MeasurableSpace Ω] {η : NegExponent} {κ : Kappa} {N : ℕ}
-    {P : Measure Ω} [IsProbabilityMeasure P]
+    {P : Measure Ω}
     {u₀ : C(Torus3, ℝ)}
     {u u' : ℝ → Ω → ℝ → C(Torus3, ℝ)}
     {τ τ' : Ω → ℝ≥0∞} {v v' : Ω → ℝ → HolderBesov η}
@@ -460,7 +460,7 @@ private theorem bounded_paths_disagreement_bound
 
 theorem assembly_cross_limit_unique
     {Ω : Type u} [MeasurableSpace Ω] {η : NegExponent} {κ : Kappa} {N : ℕ}
-    {P : Measure Ω} [IsProbabilityMeasure P]
+    {P : Measure Ω}
     {u₀ : C(Torus3, ℝ)}
     {u u' : ℝ → Ω → ℝ → C(Torus3, ℝ)}
     {τ τ' : Ω → ℝ≥0∞} {v v' : Ω → ℝ → HolderBesov η}

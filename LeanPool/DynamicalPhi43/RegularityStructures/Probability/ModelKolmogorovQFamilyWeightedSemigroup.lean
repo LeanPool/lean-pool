@@ -25,6 +25,7 @@ open MeasureTheory Set
 
 namespace RegularityStructures
 
+/-- Polynomial weight based on the parabolic norm, used in global estimates. -/
 def parabolicPolynomialWeight (q : ℝ) (z : ParabolicSpace) : ℝ :=
   (1 + parabolicNorm z) ^ q
 

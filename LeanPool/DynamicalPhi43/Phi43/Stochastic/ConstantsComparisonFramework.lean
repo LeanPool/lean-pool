@@ -39,13 +39,15 @@ def constantsComparisonLpNorm (f : SpaceTime → ℝ) (p : ℝ) : ℝ :=
 /-- The dominated-convergence inputs for the two terms in the second-constant comparison. -/
 structure ConstantsComparisonC2Data (N : ℕ)
     (ρ : ℝ × (Fin 3 → ℝ) → ℝ) where
-  covariance_limit : SpaceTime → ℝ
-  hairer_covariance_limit : SpaceTime → ℝ
+  /-- Pointwise limit of the covariance for the massive kernel. -/
+  covarianceLimit : SpaceTime → ℝ
+  /-- Pointwise limit of the covariance for the truncated kernel. -/
+  hairerCovarianceLimit : SpaceTime → ℝ
   covariance_tendsto : ∀ᵐ z ∂volume, Tendsto (fun ε : ℝ => covariance ρ ε z)
-    (𝓝[>] 0) (𝓝 (covariance_limit z))
+    (𝓝[>] 0) (𝓝 (covarianceLimit z))
   hairer_covariance_tendsto : ∀ᵐ z ∂volume,
     Tendsto (fun ε : ℝ => hairerCovariance N ρ ε z)
-      (𝓝[>] 0) (𝓝 (hairer_covariance_limit z))
+      (𝓝[>] 0) (𝓝 (hairerCovarianceLimit z))
   massive_integrable : ∀ {ε : ℝ}, 0 < ε → ε ≤ 1 →
     Integrable (fun z : SpaceTime => massiveHeatKernel z * covariance ρ ε z ^ 2)
   hairer_integrable : ∀ {ε : ℝ}, 0 < ε → ε ≤ 1 →
@@ -77,10 +79,10 @@ theorem constantsComparison_sunset_tendsto (N : ℕ)
     Tendsto
       (fun ε : ℝ => sunsetConstant ρ ε - hairerSunsetConstant N ρ ε)
       (𝓝[>] 0)
-      (𝓝 (2 * (∫ z, constantsComparisonR N z * h.covariance_limit z ^ 2) +
+      (𝓝 (2 * (∫ z, constantsComparisonR N z * h.covarianceLimit z ^ 2) +
         2 * (∫ z, hairerKernelTorus N z *
-          (h.covariance_limit z - h.hairer_covariance_limit z) *
-          (h.covariance_limit z + h.hairer_covariance_limit z)))) := by
+          (h.covarianceLimit z - h.hairerCovarianceLimit z) *
+          (h.covarianceLimit z + h.hairerCovarianceLimit z)))) := by
   obtain ⟨d₁, hd₁, hdom₁⟩ := h.first_bound
   obtain ⟨d₂, hd₂, hdom₂⟩ := h.second_bound
   let l : Filter ℝ := 𝓝[>] 0
@@ -90,7 +92,7 @@ theorem constantsComparison_sunset_tendsto (N : ℕ)
       (eventually_le_nhds (show (0 : ℝ) < 1 by norm_num))
   have hfirst : Tendsto
       (fun ε : ℝ => 2 * ∫ z, constantsComparisonR N z * covariance ρ ε z ^ 2)
-      l (𝓝 (2 * ∫ z, constantsComparisonR N z * h.covariance_limit z ^ 2)) := by
+      l (𝓝 (2 * ∫ z, constantsComparisonR N z * h.covarianceLimit z ^ 2)) := by
     apply Tendsto.const_mul
     refine tendsto_integral_filter_of_dominated_convergence d₁ ?_ ?_ hd₁ ?_
     · filter_upwards [hpos, hle] with ε hε hε1
@@ -106,8 +108,8 @@ theorem constantsComparison_sunset_tendsto (N : ℕ)
         (covariance ρ ε z - hairerCovariance N ρ ε z) *
         (covariance ρ ε z + hairerCovariance N ρ ε z)) l
       (𝓝 (2 * ∫ z, hairerKernelTorus N z *
-        (h.covariance_limit z - h.hairer_covariance_limit z) *
-        (h.covariance_limit z + h.hairer_covariance_limit z))) := by
+        (h.covarianceLimit z - h.hairerCovarianceLimit z) *
+        (h.covarianceLimit z + h.hairerCovarianceLimit z))) := by
     apply Tendsto.const_mul
     refine tendsto_integral_filter_of_dominated_convergence d₂ ?_ ?_ hd₂ ?_
     · filter_upwards [hpos, hle] with ε hε hε1

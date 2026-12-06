@@ -108,6 +108,7 @@ theorem dyadicHeatPower_eq_geometric {p : ℕ} {α η : ℝ} (n : ℕ) :
 
 /- The geometric constant is written with the actual heat-kernel constant, so its dependence on
 the exponent and the regularity gap is visible in the final moment theorem. -/
+/-- Constant in the Kolmogorov Hölder–Besov estimate. -/
 noncomputable def kolmogorovHolderBesovConstant (p : ℕ) (α η : ℝ) : ℝ :=
   heatKernelScaleConstant * (dyadicScale 2) ^ ((α * p - 3) / 2) *
     (1 - (2 : ℝ) ^ (-(p * (α - η) - 3) / 2))⁻¹

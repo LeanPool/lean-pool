@@ -28,6 +28,7 @@ namespace RegularityStructures.Phi43
 
 variable {Ω : Type*} [MeasurableSpace Ω] {η : NegExponent}
 
+/-- Classical decidability for the events used in selecting a path limit. -/
 local instance assemblyPropDecidable (p : Prop) : Decidable p := Classical.propDecidable p
 
 /-- A selected family is uniformly controlled through the rational time `q` at level `L`. -/

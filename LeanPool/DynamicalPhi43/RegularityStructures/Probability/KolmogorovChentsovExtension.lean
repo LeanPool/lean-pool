@@ -28,7 +28,7 @@ namespace RegularityStructures
 
 variable {T E : Type*} [PseudoEMetricSpace T] [PseudoEMetricSpace E]
 
-theorem dense_holder_extension_tendsto [CompleteSpace E] [T3Space E]
+theorem dense_holder_extension_tendsto [CompleteSpace E]
     {s : Set T} (hs : Dense s) {f : s → E} {C r : ℝ≥0}
     (hf : HolderWith C r f) (hr : 0 < r) (x : T) :
     Tendsto f (comap (↑) (𝓝 x)) (𝓝 (hs.extend f x)) := by

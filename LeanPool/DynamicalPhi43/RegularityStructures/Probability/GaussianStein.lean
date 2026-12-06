@@ -23,9 +23,11 @@ open MeasureTheory ProbabilityTheory Real
 
 namespace RegularityStructures
 
+/-- Primitive used in the integrating-factor solution of the Gaussian Stein equation. -/
 def gaussianSteinPrimitive (q : ℝ → ℝ) (x : ℝ) : ℝ :=
   ∫ t in Set.Iic x, q t
 
+/-- Solution of the scalar Gaussian Stein equation with mean parameter `m`. -/
 def gaussianSteinSolution (f : ℝ → ℝ) (m x : ℝ) : ℝ :=
   √(2 * π) * rexp (x ^ 2 / 2) *
     gaussianSteinPrimitive (fun t => (f t - m) * gaussianPDFReal 0 1 t) x

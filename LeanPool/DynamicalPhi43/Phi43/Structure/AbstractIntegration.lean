@@ -71,91 +71,21 @@ theorem phi43AbstractIntegration_apply_coord (a : Symbol → ℝ) (i : Symbol) :
       | _ => 0 := by
   conv_lhs => rw [eq_sum_single a]
   simp only [map_sum, Finset.sum_apply, map_smul]
-  cases i with
-  | one =>
-      apply Finset.sum_eq_zero
-      intro τ _
-      cases τ <;> simp [phi43AbstractIntegration_single_coord]
-  | noise =>
-      apply Finset.sum_eq_zero
-      intro τ _
-      cases τ <;> simp [phi43AbstractIntegration_single_coord]
-  | x0 =>
-      apply Finset.sum_eq_zero
-      intro τ _
-      cases τ <;> simp [phi43AbstractIntegration_single_coord]
-  | x i =>
-      apply Finset.sum_eq_zero
-      intro τ _
-      cases τ <;> simp [phi43AbstractIntegration_single_coord]
-  | xMul p =>
-      apply Finset.sum_eq_zero
-      intro τ _
-      cases τ <;> simp [phi43AbstractIntegration_single_coord]
-  | psi =>
-      rw [Finset.sum_eq_single_of_mem Symbol.noise (Finset.mem_univ Symbol.noise)]
-      · simp [phi43AbstractIntegration_single_coord]
-      · intro τ _ hτ
-        cases τ <;> simp_all [phi43AbstractIntegration_single_coord]
-  | psiSq =>
-      apply Finset.sum_eq_zero
-      intro τ _
-      cases τ <;> simp [phi43AbstractIntegration_single_coord]
-  | psiCube =>
-      apply Finset.sum_eq_zero
-      intro τ _
-      cases τ <;> simp [phi43AbstractIntegration_single_coord]
-  | psiX i =>
-      apply Finset.sum_eq_zero
-      intro τ _
-      cases τ <;> simp [phi43AbstractIntegration_single_coord]
-  | psiSqX i =>
-      apply Finset.sum_eq_zero
-      intro τ _
-      cases τ <;> simp [phi43AbstractIntegration_single_coord]
-  | iPsiSq =>
-      rw [Finset.sum_eq_single_of_mem Symbol.psiSq (Finset.mem_univ Symbol.psiSq)]
-      · simp [phi43AbstractIntegration_single_coord]
-      · intro τ _ hτ
-        cases τ <;> simp_all [phi43AbstractIntegration_single_coord]
-  | iPsiCube =>
-      rw [Finset.sum_eq_single_of_mem Symbol.psiCube (Finset.mem_univ Symbol.psiCube)]
-      · simp [phi43AbstractIntegration_single_coord]
-      · intro τ _ hτ
-        cases τ <;> simp_all [phi43AbstractIntegration_single_coord]
-  | iPsiPsi =>
-      apply Finset.sum_eq_zero
-      intro τ _
-      cases τ <;> simp [phi43AbstractIntegration_single_coord]
-  | iPsiPsiSq =>
-      apply Finset.sum_eq_zero
-      intro τ _
-      cases τ <;> simp [phi43AbstractIntegration_single_coord]
-  | iPsiSqPsi =>
-      apply Finset.sum_eq_zero
-      intro τ _
-      cases τ <;> simp [phi43AbstractIntegration_single_coord]
-  | iPsiSqPsiSq =>
-      apply Finset.sum_eq_zero
-      intro τ _
-      cases τ <;> simp [phi43AbstractIntegration_single_coord]
-  | iPsi =>
-      rw [Finset.sum_eq_single_of_mem Symbol.psi (Finset.mem_univ Symbol.psi)]
-      · simp [phi43AbstractIntegration_single_coord]
-      · intro τ _ hτ
-        cases τ <;> simp_all [phi43AbstractIntegration_single_coord]
-  | iPsiCubePsi =>
-      apply Finset.sum_eq_zero
-      intro τ _
-      cases τ <;> simp [phi43AbstractIntegration_single_coord]
-  | iPsiCubePsiSq =>
-      apply Finset.sum_eq_zero
-      intro τ _
-      cases τ <;> simp [phi43AbstractIntegration_single_coord]
-  | iPsiCubeSq =>
-      apply Finset.sum_eq_zero
-      intro τ _
-      cases τ <;> simp [phi43AbstractIntegration_single_coord]
+  let support : Finset Symbol := {.noise, .psi, .psiSq, .psiCube}
+  have off_support (τ : Symbol) (hτ : τ ∉ support) :
+      (a τ • phi43AbstractIntegration (Pi.single τ 1)) i = 0 := by
+    suffices phi43AbstractIntegration (Pi.single τ 1) = 0 by
+      rw [this, smul_zero, Pi.zero_apply]
+    rw [phi43AbstractIntegration_single]
+    cases τ <;> first | rfl | exact (hτ (by simp [support])).elim
+  rw [← Finset.sum_subset (Finset.subset_univ support) (fun τ _ hτ => off_support τ hτ)]
+  have hn : Symbol.noise ∉ ({.psi, .psiSq, .psiCube} : Finset Symbol) := by simp
+  have hp : Symbol.psi ∉ ({.psiSq, .psiCube} : Finset Symbol) := by simp
+  have hsq : Symbol.psiSq ∉ ({.psiCube} : Finset Symbol) := by simp
+  dsimp only [support]
+  rw [Finset.sum_insert hn, Finset.sum_insert hp, Finset.sum_insert hsq, Finset.sum_singleton]
+  simp only [Pi.smul_apply, smul_eq_mul, phi43AbstractIntegration_single_coord]
+  cases i <;> simp
 
 /-- The sector on which the finite integration map is supported. -/
 def phi43IntegrationSector : Submodule ℝ (Symbol → ℝ) where

@@ -42,7 +42,7 @@ theorem assemblyStoppedLimit_windowLimit_bound
     (hv : ∀ t ∈ Icc (0 : ℝ) s,
       ‖assemblyStoppedLimit x τ hCauchy ω t‖ ≤ L) :
     ∀ t : Icc (0 : ℝ) s,
-      ‖assembly_path_limit (fun n => x n ω)
+      ‖assemblyPathLimit (fun n => x n ω)
         (fun n => hcont n ω)
         (hwindow ω s hs hτ) t‖ ≤ L := by
   intro t
@@ -64,7 +64,7 @@ theorem assemblyStoppedLimit_windowLimit_bound
   have hpath := assembly_path_limit_pointwise
     (fun n => x n ω) (fun n => hcont n ω) (hwindow ω s hs hτ) t
   have heq : assemblyStoppedLimit x τ hCauchy ω t.1 =
-      assembly_path_limit (fun n => x n ω)
+      assemblyPathLimit (fun n => x n ω)
         (fun n => hcont n ω) (hwindow ω s hs hτ) t :=
     tendsto_nhds_unique hstop hpath
   rw [← heq]

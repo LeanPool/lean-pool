@@ -23,6 +23,7 @@ open scoped ENNReal NNReal Topology
 
 namespace RegularityStructures
 
+/-- A bounded-offset neighbour of a point on the dyadic grid. -/
 noncomputable def dyadicNeighbor (n : ℕ) (i : Fin (2 ^ n + 1)) (d : Fin 5) :
     Fin (2 ^ n + 1) :=
   ⟨min ((i : ℕ) + (d : ℕ)) (2 ^ n), by
@@ -35,6 +36,7 @@ theorem dyadicGridPoint_fin_coe (n : ℕ) (i : Fin (2 ^ n + 1)) :
   have hi : (i : ℕ) ≤ 2 ^ n := Nat.le_of_lt_succ i.isLt
   rw [min_eq_left (by exact_mod_cast hi)]
 
+/-- Finset of points on a fixed dyadic mesh. -/
 noncomputable def dyadicGridFinset (n : ℕ) : Finset UnitInterval :=
   Finset.univ.image (fun i : Fin (2 ^ n + 1) => dyadicGridPoint n i)
 

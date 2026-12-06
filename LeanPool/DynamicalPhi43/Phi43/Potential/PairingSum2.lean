@@ -28,9 +28,13 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {𝒯 : RegularityStructure 
 
 /-- Data of a family of scaled test functions with its summability. -/
 structure TestFamily (J : Type*) where
+  /-- Centre of each test. -/
   zj : J → ParabolicSpace
+  /-- Test functions indexed by the family. -/
   g : J → ParabolicSpace → ℝ
+  /-- Radius of the support bound for each test. -/
   R : J → ℝ
+  /-- Amplitude bound for each test. -/
   A : J → ℝ
   base : ∀ j, 0 ≤ (zj j).1 ∧ (zj j).1 ≤ 1
   test : ∀ j, IsScaledTest (g j) (zj j) (R j) (A j)

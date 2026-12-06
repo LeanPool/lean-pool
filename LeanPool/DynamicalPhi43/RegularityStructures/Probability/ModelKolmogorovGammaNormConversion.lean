@@ -26,7 +26,6 @@ namespace RegularityStructures
 theorem randomModel_gammaNormOn_moment_le_of_gammaBound
     {ι Ω : Type*} [Fintype ι] [DecidableEq ι]
     [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
-    [MeasureTheory.IsProbabilityMeasure P]
     {𝒯 : RegularityStructures.RegularityStructure ι}
     (M : Ω → RegularityStructures.Model 𝒯
       RegularityStructures.parabolicSemigroup)
@@ -46,7 +45,6 @@ theorem randomModel_gammaNormOn_moment_le_of_gammaBound
 theorem randomModel_gammaDiffNormOn_moment_le_of_gammaDiffBound
     {ι Ω : Type*} [Fintype ι] [DecidableEq ι]
     [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
-    [MeasureTheory.IsProbabilityMeasure P]
     {𝒯 : RegularityStructures.RegularityStructure ι}
     (M₁ M₂ : Ω → RegularityStructures.Model 𝒯
       RegularityStructures.parabolicSemigroup)

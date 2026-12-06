@@ -75,7 +75,7 @@ theorem integral_hairerPsiField_mul_crossTwo (N : ℕ) {ρ ρ' : ℝ × (Fin 3 �
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at h1 h2
   exact ⟨h1, h2⟩
 
-private theorem integral_four_terms_two {T₁ T₂ T₃ T₄ : Ω → ℝ} [IsProbabilityMeasure P]
+private theorem integral_four_terms_two {T₁ T₂ T₃ T₄ : Ω → ℝ}
     (h₁ : Integrable T₁ P) (h₂ : Integrable T₂ P) (h₃ : Integrable T₃ P) (h₄ : Integrable T₄ P)
     (ka kb : ℝ) :
     Integrable (fun ω => T₁ ω - kb * T₂ ω - ka * T₃ ω + ka * kb * T₄ ω) P ∧

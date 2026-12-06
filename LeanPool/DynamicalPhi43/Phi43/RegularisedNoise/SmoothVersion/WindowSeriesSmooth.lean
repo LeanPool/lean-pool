@@ -24,6 +24,7 @@ open scoped BigOperators ContDiff
 
 namespace RegularityStructures.Phi43
 
+/-- Term of the window Fourier series in physical coordinates. -/
 def smoothVersionWindowSeriesTerm (Phi : SpaceTime → ℝ) (a b : ℝ)
     (i : Sum WindowFrequency WindowFrequency) (z : SpaceTime) : ℝ :=
   match i with

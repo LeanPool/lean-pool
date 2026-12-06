@@ -29,8 +29,10 @@ open scoped BigOperators ENNReal NNReal ProbabilityTheory
 
 namespace RegularityStructures
 
+/-- Sample space for a sequence of real Gaussian variables. -/
 abbrev GaussianSequenceSpace (ι : Type*) := ι → ℝ
 
+/-- The real standard normal measure. -/
 noncomputable def standardGaussianReal : Measure ℝ :=
   ProbabilityTheory.gaussianReal 0 (1 : ℝ≥0)
 
@@ -39,6 +41,7 @@ instance instIsProbabilityMeasure_standardGaussianReal :
   rw [standardGaussianReal]
   infer_instance
 
+/-- Product measure of the standard normal laws. -/
 noncomputable def gaussianSequenceMeasure (ι : Type*) :
     Measure (GaussianSequenceSpace ι) :=
   Measure.infinitePi fun _ : ι => standardGaussianReal
@@ -48,6 +51,7 @@ instance instIsProbabilityMeasure_gaussianSequenceMeasure (ι : Type*) :
   rw [gaussianSequenceMeasure]
   infer_instance
 
+/-- Coordinate random variable on the Gaussian sequence space. -/
 def gaussianCoordinate {ι : Type*} (i : ι) : GaussianSequenceSpace ι → ℝ :=
   fun ω => ω i
 
@@ -151,6 +155,7 @@ theorem covariance_gaussianCoordinate {ι : Type*} [DecidableEq ι] (i j : ι) :
     simp [covariance_gaussianCoordinate_self]
   · simp [hij, covariance_gaussianCoordinate_eq_zero hij]
 
+/-- Weighted sum of the indicated Gaussian coordinates. -/
 noncomputable def gaussianLinearCombination {ι : Type*} (s : Finset ι) (a : ι → ℝ) :
     GaussianSequenceSpace ι → ℝ :=
   fun ω => ∑ i ∈ s, a i * gaussianCoordinate i ω
@@ -196,6 +201,7 @@ theorem indepFun_gaussianCoordinate_gaussianLinearCombination {ι : Type*}
     rw [← Finset.sum_attach s (fun x => a x * ω x)]
     simp
 
+/-- Variance of the finite Gaussian linear combination. -/
 noncomputable def gaussianLinearCombinationVariance {ι : Type*} (s : Finset ι) (a : ι → ℝ) :
     ℝ≥0 :=
   ∑ i ∈ s, Real.toNNReal ((a i) ^ (2 : Nat))

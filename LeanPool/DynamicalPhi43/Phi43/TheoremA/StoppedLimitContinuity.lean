@@ -52,7 +52,7 @@ theorem assemblyStoppedLimit_continuousOn
   have hT0 : (0 : ℝ) ≤ T := ht.1.trans htT.le
   have hwindowT := hwindow ω T hT0 hTτ
   let y : C(Icc (0 : ℝ) T, HolderBesov η) :=
-    assembly_path_limit (fun n => x n ω) (fun n => hcont n ω) hwindowT
+    assemblyPathLimit (fun n => x n ω) (fun n => hcont n ω) hwindowT
   let z : ℝ → HolderBesov η := fun s => y (Set.projIcc 0 T hT0 s)
   have hz : Continuous z := y.continuous.comp (continuous_projIcc)
   have hEq : ∀ s ∈ Icc (0 : ℝ) T,

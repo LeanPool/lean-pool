@@ -16,8 +16,7 @@ public import Mathlib.Data.Sym.Sym2
 public import Mathlib.Data.Finset.Sym
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Interval.Set.Basic
-import Mathlib.Tactic.DeriveFintype
-import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.DeriveFintype
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

@@ -24,6 +24,7 @@ universe u v
 
 namespace RegularityStructures.Phi43
 
+/-- Kolmogorov moment estimates for the homogeneous components of the difference of two models. -/
 def KolmogorovModelNormStatement : Prop :=
   ∀ {ι : Type v} [Fintype ι] [DecidableEq ι]
     (𝒯 : RegularityStructures.RegularityStructure ι) (γ κbar θ : ℝ) (_hκbar : 0 < κbar)

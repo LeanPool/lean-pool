@@ -31,6 +31,7 @@ variable {ι Ω : Type*} [Fintype ι] [DecidableEq ι]
   {𝒯 : RegularityStructure ι}
 
 open Classical in
+/-- Left near-field bound for the good part of the difference of two reexpansions. -/
 def gammaDiffNearLeftGoodBound
     (𝒯 : RegularityStructure ι) (D : Set (ι × ι))
     (κ C Cbar δ : ℝ) (p : ℕ) (i j : ι)
@@ -476,6 +477,7 @@ private theorem gammaDiffGoodTerm_moment_core
   exact heq ▸ hbase.trans hbound
 
 open Classical in
+/-- Right near-field bound for the good part of the difference of two reexpansions. -/
 def gammaDiffNearRightGoodBound
     (𝒯 : RegularityStructure ι) (D : Set (ι × ι))
     (κ C Cbar δ : ℝ) (p : ℕ) (i j : ι)

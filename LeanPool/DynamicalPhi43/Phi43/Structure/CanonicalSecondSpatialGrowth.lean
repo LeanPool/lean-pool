@@ -27,8 +27,10 @@ open scoped Topology Pointwise
 
 namespace RegularityStructures.Phi43
 
+/-- Vector indicating the spatial direction embedded in space-time. -/
 def phi43SpatialVector (i : Fin 3) : ParabolicSpace := (0, Pi.single i 1)
 
+/-- Directional derivative in a spatial coordinate of space-time. -/
 def phi43SpatialDerivative (f : ParabolicSpace → ℝ) (i : Fin 3) :
     ParabolicSpace → ℝ := fun z => fderiv ℝ f z (phi43SpatialVector i)
 

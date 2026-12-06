@@ -199,7 +199,6 @@ theorem gammaDiffBoundOn_of_gammaDiffCompactPullback
 /-! The Gamma-difference moment bound on a general compact set. -/
 theorem randomModel_gammaDiffNormOn_moment_le_of_compactPullbackEnvelope
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
-    [IsProbabilityMeasure P]
     {S T : Set ParabolicSpace} (L : ℝ) (hL : 1 ≤ L)
     (f : S ≃ₜ T)
     (hf : ∀ z : T, ((f.symm z : S) : ParabolicSpace) =

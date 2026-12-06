@@ -51,6 +51,7 @@ def basisProduct (a b : Symbol) : T :=
 def basisProductLinear (a : Symbol) : T →ₗ[ℝ] T :=
   Finsupp.linearCombination ℝ (fun b => basisProduct a b)
 
+/-- Bilinear multiplication induced by the finite table of retained symbol products. -/
 def multiply (v w : T) : T :=
   Finsupp.linearCombination ℝ (fun a => basisProductLinear a w) v
 
@@ -195,12 +196,18 @@ occur in the finite sector.  The `cPsi` character is the constant Taylor
 coefficient of `J(Ψ)`, while `cPsiGrad` stores the independent spatial
 coefficients of `J_i(Ψ)`; the positive symbol `I(Ψ)` is retained. -/
 structure StructureParameters where
+  /-- Translation coefficients in the polynomial sector. -/
   shift : Fin 4 → ℝ
+  /-- Constant coefficient for the integrated noise. -/
   cPsi : ℝ
+  /-- Spatial derivative coefficients for the integrated noise. -/
   cPsiGrad : Fin 3 → ℝ
+  /-- Constant coefficient for the integrated square. -/
   cPsiSq : ℝ
+  /-- Constant coefficient for the integrated cube. -/
   cPsiCube : ℝ
 
+/-- Parameter type for the finite structure-group action. -/
 abbrev G := StructureParameters
 
 instance : Zero StructureParameters :=
@@ -258,6 +265,7 @@ def structureGroupInv (g : G) : G :=
     cPsiSq := -g.cPsiSq
     cPsiCube := -g.cPsiCube }
 
+/-- Action of the structure group on the primitive basis symbols. -/
 def primitiveAction (g : G) : Symbol → T
   | .one => basis .one
   | .noise => basis .noise
@@ -433,6 +441,7 @@ theorem structureGroupMap_inverse (g : G) :
   rw [structureGroupMap_comp]
   rw [structureGroupInv_mul, structureGroupMap_zero]
 
+/-- The support of the vector lies strictly below the homogeneity of the given symbol. -/
 def strictlyLower (κ : Kappa) (τ : Symbol) (v : T) : Prop :=
   ∀ σ, v σ ≠ 0 → homogeneity κ σ < homogeneity κ τ
 

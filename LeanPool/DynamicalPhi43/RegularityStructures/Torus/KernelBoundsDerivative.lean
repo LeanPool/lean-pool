@@ -24,8 +24,10 @@ open scoped ContDiff
 
 namespace RegularityStructures
 
+/-- Euclidean time and three spatial coordinates. -/
 abbrev EuclideanSpaceTime : Type := ℝ × (Fin 3 → ℝ)
 
+/-- Euclidean heat kernel evaluated at a space-time pair. -/
 def gaussKernelSpaceTime (z : EuclideanSpaceTime) : ℝ := gaussKernel z.1 z.2
 
 theorem contDiffOn_gaussKernelSpaceTime :

@@ -28,6 +28,7 @@ namespace RegularityStructures.Phi43
 
 variable {d : Type*} [Fintype d]
 
+/-- Regard a continuous real-valued torus function as complex-valued. -/
 def complexifyTorusContinuousMap (f : C(UnitAddTorus d, ℝ)) : C(UnitAddTorus d, ℂ) :=
   { toFun := fun x => f x
     continuous_toFun := Complex.continuous_ofReal.comp f.continuous }
@@ -38,6 +39,7 @@ theorem complexifyTorusContinuousMap_apply (f : C(UnitAddTorus d, ℝ))
     (x : UnitAddTorus d) : complexifyTorusContinuousMap f x = f x :=
   rfl
 
+/-- Complex contribution of one frequency to the Fourier series of a real function. -/
 def realTorusFourierTerm (f : C(UnitAddTorus d, ℝ)) (k : d → ℤ)
     (x : UnitAddTorus d) : ℝ :=
   (UnitAddTorus.mFourierCoeff (complexifyTorusContinuousMap f) k).re *

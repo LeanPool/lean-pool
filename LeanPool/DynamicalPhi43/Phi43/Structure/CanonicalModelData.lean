@@ -93,7 +93,9 @@ end CanonicalKernel
 
 /-- The fixed-`κ` data used by the finite canonical lift. -/
 structure CanonicalData (κ : Kappa) where
+  /-- Smooth noise of the canonical model. -/
   noise : CanonicalNoise
+  /-- Convolution kernel of the canonical model. -/
   kernel : CanonicalKernel
 
 namespace CanonicalData
@@ -106,9 +108,11 @@ local notation "E" => ParabolicSpace
 def integrate (r : ℝ) (f : E → ℝ) (z y : E) : ℝ :=
   CanonicalKernel.convolution D.kernel f y - D.kernel.taylorPolynomial r f z y
 
+/-- Local polynomial coordinate relative to the base point. -/
 def relCoord (z y : E) (i : Fin 4) : ℝ :=
   parabolicCoords y i - parabolicCoords z i
 
+/-- Quadratic spatial polynomial in coordinates centred at a base point. -/
 def localPolynomialQuadratic (z y : E) (p : Sym2 (Fin 3)) : ℝ :=
   Sym2.lift ⟨fun i j => relCoord z y i.succ * relCoord z y j.succ, by
     intro i j
@@ -116,6 +120,7 @@ def localPolynomialQuadratic (z y : E) (p : Sym2 (Fin 3)) : ℝ :=
       relCoord z y j.succ * relCoord z y i.succ
     rw [mul_comm]⟩ p
 
+/-- Quadratic spatial polynomial in absolute coordinates. -/
 def globalPolynomialQuadratic (y : E) (p : Sym2 (Fin 3)) : ℝ :=
   Sym2.lift ⟨fun i j => parabolicCoords y i.succ * parabolicCoords y j.succ, by
     intro i j
@@ -123,48 +128,63 @@ def globalPolynomialQuadratic (y : E) (p : Sym2 (Fin 3)) : ℝ :=
       parabolicCoords y j.succ * parabolicCoords y i.succ
     rw [mul_comm]⟩ p
 
+/-- Local realization of the integrated noise. -/
 def localPsi : CanonicalData κ → E → ℝ := fun D =>
   fun y => D.integrate (homogeneity κ .psi) D.noise.zeta 0 y
 
+/-- Local realization of the further integration of the noise symbol. -/
 def localIPsi : CanonicalData κ → E → E → ℝ := fun D z y =>
   D.integrate (homogeneity κ .iPsi) (localPsi D) z y
 
+/-- Local realization of the square of the integrated noise. -/
 def localPsiSq : CanonicalData κ → E → ℝ := fun D y =>
   localPsi D y * localPsi D y
 
+/-- Local realization of the cube of the integrated noise. -/
 def localPsiCube : CanonicalData κ → E → ℝ := fun D y =>
   localPsiSq D y * localPsi D y
 
+/-- Local product of the integrated noise with a spatial coordinate. -/
 def localPsiX (D : CanonicalData κ) (z : E) (i : Fin 3) : E → ℝ :=
   fun y => localPsi D y * relCoord z y i.succ
 
+/-- Local product of the squared integrated noise with a spatial coordinate. -/
 def localPsiSqX (D : CanonicalData κ) (z : E) (i : Fin 3) : E → ℝ :=
   fun y => localPsiSq D y * relCoord z y i.succ
 
+/-- Local integration of the squared noise symbol. -/
 def localIPsiSq : CanonicalData κ → E → E → ℝ := fun D z y =>
   D.integrate (homogeneity κ .iPsiSq) (localPsiSq D) z y
 
+/-- Local integration of the cubed noise symbol. -/
 def localIPsiCube : CanonicalData κ → E → E → ℝ := fun D z y =>
   D.integrate (homogeneity κ .iPsiCube) (localPsiCube D) z y
 
+/-- Local product of the further integrated noise and the integrated noise. -/
 def localIPsiPsi (D : CanonicalData κ) (z : E) : E → ℝ :=
   fun y => localIPsi D z y * localPsi D y
 
+/-- Local product of the further integrated noise and the squared noise symbol. -/
 def localIPsiPsiSq (D : CanonicalData κ) (z : E) : E → ℝ :=
   fun y => localIPsi D z y * localPsiSq D y
 
+/-- Local product of the integrated square and the integrated noise. -/
 def localIPsiSqPsi (D : CanonicalData κ) (z : E) : E → ℝ :=
   fun y => localIPsiSq D z y * localPsi D y
 
+/-- Local product of the integrated square and the squared noise symbol. -/
 def localIPsiSqPsiSq (D : CanonicalData κ) (z : E) : E → ℝ :=
   fun y => localIPsiSq D z y * localPsiSq D y
 
+/-- Local product of the integrated cube and the integrated noise. -/
 def localIPsiCubePsi (D : CanonicalData κ) (z : E) : E → ℝ :=
   fun y => localIPsiCube D z y * localPsi D y
 
+/-- Local product of the integrated cube and the squared noise symbol. -/
 def localIPsiCubePsiSq (D : CanonicalData κ) (z : E) : E → ℝ :=
   fun y => localIPsiCube D z y * localPsiSq D y
 
+/-- Local square of the integrated cube. -/
 def localIPsiCubeSq (D : CanonicalData κ) (z : E) : E → ℝ :=
   fun y => localIPsiCube D z y * localIPsiCube D z y
 
@@ -194,48 +214,63 @@ def localPiBasis (z : E) : Symbol → E → ℝ
   | .iPsiCubePsiSq => localIPsiCubePsiSq D z
   | .iPsiCubeSq => localIPsiCubeSq D z
 
+/-- Global realization of the integrated noise. -/
 def globalPsi : CanonicalData κ → E → ℝ := fun D =>
   CanonicalKernel.convolution D.kernel D.noise.zeta
 
+/-- Global realization of the further integration of the noise symbol. -/
 def globalIPsi : CanonicalData κ → E → ℝ := fun D =>
   CanonicalKernel.convolution D.kernel (globalPsi D)
 
+/-- Global realization of the squared noise symbol. -/
 def globalPsiSq : CanonicalData κ → E → ℝ := fun D y =>
   globalPsi D y * globalPsi D y
 
+/-- Global realization of the cubed noise symbol. -/
 def globalPsiCube : CanonicalData κ → E → ℝ := fun D y =>
   globalPsiSq D y * globalPsi D y
 
+/-- Global product of the integrated noise with a spatial coordinate. -/
 def globalPsiX (D : CanonicalData κ) (i : Fin 3) : E → ℝ :=
   fun y => globalPsi D y * parabolicCoords y i.succ
 
+/-- Global product of the squared noise symbol with a spatial coordinate. -/
 def globalPsiSqX (D : CanonicalData κ) (i : Fin 3) : E → ℝ :=
   fun y => globalPsiSq D y * parabolicCoords y i.succ
 
+/-- Global integration of the squared noise symbol. -/
 def globalIPsiSq : CanonicalData κ → E → ℝ := fun D =>
   CanonicalKernel.convolution D.kernel (globalPsiSq D)
 
+/-- Global integration of the cubed noise symbol. -/
 def globalIPsiCube : CanonicalData κ → E → ℝ := fun D =>
   CanonicalKernel.convolution D.kernel (globalPsiCube D)
 
+/-- Global product of the further integrated noise and the integrated noise. -/
 def globalIPsiPsi : CanonicalData κ → E → ℝ := fun D y =>
   globalIPsi D y * globalPsi D y
 
+/-- Global product of the further integrated noise and the squared noise symbol. -/
 def globalIPsiPsiSq : CanonicalData κ → E → ℝ := fun D y =>
   globalIPsi D y * globalPsiSq D y
 
+/-- Global product of the integrated square and the integrated noise. -/
 def globalIPsiSqPsi : CanonicalData κ → E → ℝ := fun D y =>
   globalIPsiSq D y * globalPsi D y
 
+/-- Global product of the integrated square and the squared noise symbol. -/
 def globalIPsiSqPsiSq : CanonicalData κ → E → ℝ := fun D y =>
   globalIPsiSq D y * globalPsiSq D y
 
+/-- Global product of the integrated cube and the integrated noise. -/
 def globalIPsiCubePsi : CanonicalData κ → E → ℝ := fun D y =>
   globalIPsiCube D y * globalPsi D y
 
+/-- Global product of the integrated cube and the squared noise symbol. -/
 def globalIPsiCubePsiSq : CanonicalData κ → E → ℝ := fun D y =>
   globalIPsiCube D y * globalPsiSq D y
 
+/-- Global square of the integrated cube. -/
 def globalIPsiCubeSq : CanonicalData κ → E → ℝ := fun D y =>
   globalIPsiCube D y * globalIPsiCube D y
 

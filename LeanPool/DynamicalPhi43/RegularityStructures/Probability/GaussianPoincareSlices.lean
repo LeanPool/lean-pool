@@ -20,6 +20,7 @@ open MeasureTheory ProbabilityTheory
 
 namespace RegularityStructures
 
+/-- Linear map dropping the first coordinate of a finite real vector. -/
 def finConsRestLinearMap (n : ℕ) :
     (Fin n → ℝ) →L[ℝ] (Fin (n + 1) → ℝ) :=
   ContinuousLinearMap.pi (fun i : Fin (n + 1) =>

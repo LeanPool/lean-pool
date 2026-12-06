@@ -22,6 +22,7 @@ open scoped ComplexConjugate
 
 namespace RegularityStructures.Phi43
 
+/-- Fourier mode on the space-time cylinder with time period `L`. -/
 def globalWindowFourierMode (L : ℝ) (k : Fin 4 → ℤ) (z : SpaceTime) : ℂ :=
   fourier (k 0) ((L⁻¹ * z.1 : ℝ) : UnitAddCircle) *
     ∏ i : Fin 3, fourier (k i.succ) (z.2 i)

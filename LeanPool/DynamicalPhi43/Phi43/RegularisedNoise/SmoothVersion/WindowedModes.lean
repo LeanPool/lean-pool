@@ -26,23 +26,30 @@ open scoped ContDiff Convolution
 
 namespace RegularityStructures.Phi43
 
+/-- Integer frequencies for time and the three spatial torus coordinates. -/
 abbrev WindowFrequency := Fin 4 → ℤ
 
+/-- Shift a complex window Fourier mode to physical coordinates. -/
 def windowFourierModeShift (a b : ℝ) (k : WindowFrequency) (z : SpaceTime) : ℂ :=
   fourier (k 0) (((b - a)⁻¹ * (z.1 - a) : ℝ) : UnitAddCircle) *
     ∏ i : Fin 3, fourier (k i.succ) (z.2 i)
 
+/-- Real part of the shifted complex window Fourier mode. -/
 def windowFourierRealModeShift (a b : ℝ) (k : WindowFrequency) (z : SpaceTime) : ℝ :=
   (windowFourierModeShift a b k z).re
 
+/-- Imaginary part of the shifted complex window Fourier mode. -/
 def windowFourierImagModeShift (a b : ℝ) (k : WindowFrequency) (z : SpaceTime) : ℝ :=
   (windowFourierModeShift a b k z).im
 
+/-- Space-time cylinder with time in the half-open interval `(a, b]`. -/
 def windowInterval (a b : ℝ) : Set SpaceTime := Ioc a b ×ˢ Set.univ
 
+/-- Real shifted Fourier mode restricted to the time window. -/
 def windowFourierRealTestMode (a b : ℝ) (k : WindowFrequency) : SpaceTime → ℝ :=
   (windowInterval a b).indicator (windowFourierRealModeShift a b k)
 
+/-- Imaginary shifted Fourier mode restricted to the time window. -/
 def windowFourierImagTestMode (a b : ℝ) (k : WindowFrequency) : SpaceTime → ℝ :=
   (windowInterval a b).indicator (windowFourierImagModeShift a b k)
 

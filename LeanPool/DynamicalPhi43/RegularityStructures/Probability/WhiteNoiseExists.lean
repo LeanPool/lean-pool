@@ -28,11 +28,13 @@ namespace RegularityStructures
 section IsonormalProcess
 
 variable {H ι : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-  (b : HilbertBasis ι ℝ H) [Encodable ι] [DecidableEq ι]
+  (b : HilbertBasis ι ℝ H) [Encodable ι]
 
+/-- Isonormal Gaussian map from the real Hilbert space to Gaussian `L²`. -/
 noncomputable def isonormalL2 : H →ₗᵢ[ℝ] Lp ℝ 2 (gaussianSequenceMeasure ι) :=
   (gaussianL2Isometry (ι := ι)).comp b.repr.toLinearIsometry
 
+/-- A function representative of the Gaussian variable associated with a Hilbert-space vector. -/
 noncomputable def isonormalValue (h : H) : GaussianSequenceSpace ι → ℝ :=
   fun ω => isonormalL2 b h ω
 
@@ -159,12 +161,13 @@ end IsonormalProcess
 
 section WhiteNoise
 
+/-- Real `L²` Hilbert space of the space-time cylinder. -/
 abbrev spaceTimeHilbert : Type :=
   Lp ℝ 2 (volume : Measure SpaceTime)
 
 theorem isCentredGaussianVector_isonormal {H ι : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    (b : HilbertBasis ι ℝ H) [Encodable ι] [DecidableEq ι] {n : ℕ}
+    (b : HilbertBasis ι ℝ H) [Encodable ι] {n : ℕ}
     (f : Fin n → H) :
     IsCentredGaussianVector (gaussianSequenceMeasure ι)
       (fun ω i => isonormalValue b (f i) ω)
@@ -181,6 +184,7 @@ theorem isCentredGaussianVector_isonormal {H ι : Type*}
   · intro i j
     exact integral_mul_isonormalValue b (f i) (f j)
 
+/-- An indexed orthonormal basis together with its indexing data. -/
 noncomputable def spaceTimeBasisData :
     Σ w : Set (spaceTimeHilbert), HilbertBasis w ℝ (spaceTimeHilbert) := by
   classical
@@ -192,6 +196,7 @@ noncomputable def spaceTimeBasisData :
     Classical.choose (Classical.choose_spec h)
   exact ⟨w, b⟩
 
+/-- Orthonormal basis of the real space-time Hilbert space. -/
 noncomputable def spaceTimeBasis :
     HilbertBasis spaceTimeBasisData.1 ℝ (spaceTimeHilbert) :=
   spaceTimeBasisData.2
@@ -199,11 +204,8 @@ noncomputable def spaceTimeBasis :
 noncomputable instance spaceTimeBasisData_countable : Countable spaceTimeBasisData.1 :=
   countable_of_orthonormal_of_separable spaceTimeBasis.orthonormal
 
-noncomputable instance spaceTimeBasisData_encodable : Encodable spaceTimeBasisData.1 :=
+noncomputable instance spaceTimeBasisDataEncodable : Encodable spaceTimeBasisData.1 :=
   Encodable.ofCountable _
-
-noncomputable instance spaceTimeBasisData_decidableEq : DecidableEq spaceTimeBasisData.1 :=
-  Classical.decEq _
 
 theorem isCentredGaussianVector_spaceTime {n : ℕ} (h : Fin n → SpaceTime → ℝ)
     (hh : ∀ i, MemLp (h i) 2 (volume : Measure SpaceTime)) :
@@ -229,6 +231,7 @@ namespace RegularityStructures
 
 open MeasureTheory
 
+/-- Space-time white noise defined using the isonormal map. -/
 noncomputable def spaceTimeWhiteNoise (h : SpaceTime → ℝ) :
     GaussianSequenceSpace spaceTimeBasisData.1 → ℝ := by
   classical

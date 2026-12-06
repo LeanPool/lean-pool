@@ -44,6 +44,7 @@ theorem summable_pi_fin3_prod {u : ℤ → ℝ} (hu : Summable u)
   simp [e3, e2, Fin.prod_univ_succ, piFinTwoEquiv]
   ring
 
+/-- Summable one-dimensional majorant for a Gaussian lattice sum. -/
 def gaussianOneDimMajorant (a : ℝ) (n : ℤ) : ℝ :=
   (if n ∈ ({-3, -2, -1, 0, 1, 2} : Finset ℤ) then 1 else 0) +
     exp (-(a / 4) * (n : ℝ) ^ 2)
@@ -125,6 +126,7 @@ theorem gaussKernel_le_uniform_majorant {t : ℝ} (ht : 0 < t)
   · intro i hi
     apply gaussian_exp_shift_le_majorant (by positivity) (hy i)
 
+/-- Lift of the periodic heat kernel to Euclidean spatial coordinates. -/
 def heatKernelLift (t : ℝ) (y : Fin 3 → ℝ) : ℝ :=
   ∑' k : Fin 3 → ℤ, gaussKernel t (fun i => y i + (k i : ℝ))
 

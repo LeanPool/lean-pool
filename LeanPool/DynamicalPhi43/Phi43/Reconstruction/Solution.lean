@@ -26,18 +26,10 @@ namespace RegularityStructures.Phi43
 
 open Inhomogeneity
 
-/-- The data of the fixed point at a restart. -/
-structure Phi43RestartSolution {κ : Kappa} (N : ℕ) (η : NegExponent)
-    {M : Model (phi43RegularityStructureF κ) parabolicSemigroup} {T : ℝ}
-    (hM : M.IsPolyCompatible (phi43PolynomialSectorF κ)) (hT : T ≤ 1) (noise : CanonicalNoise)
-    (s : ℝ) where
-  ws : C(Torus3, ℝ)
-  B : ℝ
-  hB : 0 ≤ B
-  Gc : ℕ → ℝ
-  hGc : ∀ L, 0 ≤ Gc L
-  hGζ : ∀ L, DerivHyp (Potential.potZeta noise.zeta N s) (Gc L * B) L
-  U : M.SlabSpace timeZeroDist phi43SectorV (gamma κ) η (timeSlab T)
+/-- The restricted Schauder operator and its pointwise formula at a restart. -/
+structure Phi43RestartIntegration {κ : Kappa} (N : ℕ) (η : NegExponent)
+    (M : Model (phi43RegularityStructureF κ) parabolicSemigroup) (T : ℝ) where
+  /-- Integration map on the cubic forcing sector of the restarted model. -/
   𝒦 : M.SlabSpace timeZeroDist ⊤ (gamma κ + phi43Alpha κ + phi43Alpha κ) (3 * (η : ℝ))
     (timeSlab T) →ₗ[ℝ] M.SlabSpace timeZeroDist phi43SectorV (gamma κ) η (timeSlab T)
   h𝒦 : ∀ g : M.SlabSpace timeZeroDist ⊤ (gamma κ + phi43Alpha κ + phi43Alpha κ) (3 * (η : ℝ))
@@ -46,10 +38,42 @@ structure Phi43RestartSolution {κ : Kappa} (N : ℕ) (η : NegExponent)
       (M.kGammaRemG (annKernel0C N) (annRemainderC N) (phi43PolynomialSectorF κ) phi43IntegrationF
         (gamma κ + phi43Alpha κ + phi43Alpha κ)
         (Model.SlabSpace.blockProj phi43XiFreeF (phi43_hAG κ M) g).val x)
-  hfix : U = -𝒦 (Model.SlabSpace.cube (phi43ProductF κ)
-    (gamma κ + phi43Alpha κ + phi43Alpha κ) (3 * (η : ℝ)) U) +
-      phi43InhomTheta κ η M hM hT (toHolderBesov η ws)
-        (Potential.perSmooth_zeta_restart noise N s) hB hGc hGζ
+
+/-- Initial condition and forcing estimates for a restarted equation. -/
+structure Phi43RestartDatum (N : ℕ) (noise : CanonicalNoise) (s : ℝ) where
+  /-- Initial value of the field at the restart time. -/
+  ws : C(Torus3, ℝ)
+  /-- Common nonnegative bound used for the shifted potential. -/
+  B : ℝ
+  hB : 0 ≤ B
+  /-- Constants controlling derivatives of the shifted potential, indexed by their order. -/
+  Gc : ℕ → ℝ
+  hGc : ∀ L, 0 ≤ Gc L
+  hGζ : ∀ L, DerivHyp (Potential.potZeta noise.zeta N s) (Gc L * B) L
+
+/-- Data, integration operator, and solution of a fixed-point equation after a restart. -/
+structure RestartFixedPoint (Datum Integration State : Type*)
+    (equation : Datum → Integration → State → Prop) where
+  /-- Initial condition and forcing data. -/
+  datum : Datum
+  /-- Integration operator used in the fixed-point equation. -/
+  integration : Integration
+  /-- State solving the fixed-point equation. -/
+  U : State
+  hfix : equation datum integration U
+
+/-- The fixed point on a restarted time slab for the inhomogeneity determined by the datum. -/
+abbrev Phi43RestartSolution {κ : Kappa} (N : ℕ) (η : NegExponent)
+    {M : Model (phi43RegularityStructureF κ) parabolicSemigroup} {T : ℝ}
+    (hM : M.IsPolyCompatible (phi43PolynomialSectorF κ)) (hT : T ≤ 1) (noise : CanonicalNoise)
+    (s : ℝ) :=
+  RestartFixedPoint (Phi43RestartDatum N noise s) (Phi43RestartIntegration N η M T)
+    (M.SlabSpace timeZeroDist phi43SectorV (gamma κ) η (timeSlab T))
+    (fun datum operator U =>
+      U = -operator.𝒦 (Model.SlabSpace.cube (phi43ProductF κ)
+        (gamma κ + phi43Alpha κ + phi43Alpha κ) (3 * (η : ℝ)) U) +
+        phi43InhomTheta κ η M hM hT (toHolderBesov η datum.ws)
+          (Potential.perSmooth_zeta_restart noise N s) datum.hB datum.hGc datum.hGζ)
 
 end RegularityStructures.Phi43
 

@@ -31,7 +31,6 @@ open RegularityStructures
 
 theorem assembly_dyadic_holder_paths_of_steps
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
-    [IsProbabilityMeasure P]
     (W : (SpaceTime → ℝ) → Ω → ℝ) (hW : IsWhiteNoise P W)
     (ρ : ParabolicSpace → ℝ) (hρ : IsMollifier ρ)
     {η : NegExponent} {ξ : ℝ → Ω → SpaceTime → ℝ}

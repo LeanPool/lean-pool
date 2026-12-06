@@ -31,6 +31,7 @@ namespace RegularityStructures
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
+/-- Cells of the parabolically scaled partition at a fixed grid level. -/
 abbrev gammaCell (S : Set ParabolicSpace) (n : ℕ) :=
   HSParabolicOccupiedCell S n
 

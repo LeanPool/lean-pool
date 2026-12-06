@@ -35,12 +35,14 @@ theorem liftIoc_eq_periodic_lift_of_eq_on_Ioc
   rw [← hty, AddCircle.liftIoc_coe_apply (by simpa using ht), hper.lift_coe]
   exact hfg t ht
 
+/-- Rescale the kernel in time for the unit torus representation of the window. -/
 def windowKernelTimeMap (Phi : SpaceTime → ℝ) (hPhi : IsSmoothOnSpaceTime Phi)
     (z : SpaceTime) (a b : ℝ) (s : ℝ) : C(Torus3, ℝ) :=
   { toFun := fun x => Phi (z - (a + (b - a) * s, x))
     continuous_toFun := by
       exact (continuous_of_isSmoothOnSpaceTime hPhi).comp (by fun_prop) }
 
+/-- Continuous lift of the window kernel to the four-dimensional torus. -/
 def windowKernelLift (Phi : SpaceTime → ℝ) (hPhi : IsSmoothOnSpaceTime Phi)
     (z : SpaceTime) (a b : ℝ)
     (_hends : windowKernelTimeMap Phi hPhi z a b 0 = windowKernelTimeMap Phi hPhi z a b 1) :

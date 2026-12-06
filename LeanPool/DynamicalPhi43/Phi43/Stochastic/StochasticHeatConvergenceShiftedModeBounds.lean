@@ -29,10 +29,12 @@ open scoped ENNReal
 
 namespace RegularityStructures.Phi43
 
+/-- Time-shifted Fourier mode on the integration window. -/
 def stochasticHeatShiftedWindowMode (a b : ℝ) (n : ℤ)
     (i : Sum WindowFrequency WindowFrequency) (w : SpaceTime) : ℝ :=
   smoothVersionWindowPhysicalMode a b i (w - ((n : ℝ), 0))
 
+/-- Frequency weight for the shifted modes in the stochastic heat estimate. -/
 def stochasticHeatShiftedModeWeight (n : ℤ)
     (i : Sum WindowFrequency WindowFrequency) : ℝ :=
   (1 + (n : ℝ) ^ 2) * smoothVersionFrequencyNormSq (i.elim id id) ^ 3

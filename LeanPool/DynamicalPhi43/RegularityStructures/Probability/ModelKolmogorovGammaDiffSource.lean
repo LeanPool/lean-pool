@@ -29,6 +29,7 @@ variable {ι Ω : Type*} [Fintype ι] [DecidableEq ι]
   [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {𝒯 : RegularityStructure ι}
 
+/-- Good left contribution to the split estimate for the difference of two models. -/
 def gammaDiffSplitLeftGoodTerm
     (M₁ M₂ : Ω → Model 𝒯 parabolicSemigroup) (D : Set (ι × ι))
     (i j : ι) (x y z : ParabolicSpace) (ω : Ω) : ℝ :=
@@ -42,6 +43,7 @@ def gammaDiffSplitLeftGoodTerm
           ((M₁ ω).gammaMap z y (Pi.single k 1) j -
             (M₂ ω).gammaMap z y (Pi.single k 1) j))
 
+/-- Good right contribution to the split estimate for the difference of two models. -/
 def gammaDiffSplitRightGoodTerm
     (M₁ M₂ : Ω → Model 𝒯 parabolicSemigroup) (D : Set (ι × ι))
     (i j : ι) (x y z : ParabolicSpace) (ω : Ω) : ℝ :=

@@ -28,16 +28,16 @@ open scoped Topology
 namespace RegularityStructures.Phi43
 
 /-- The kernel with the initial time strip removed. -/
-def constantsComparison_timeFar (f : SpaceTime → ℝ) (a : ℝ) : SpaceTime → ℝ :=
+def constantsComparisonTimeFar (f : SpaceTime → ℝ) (a : ℝ) : SpaceTime → ℝ :=
   {z : SpaceTime | a ≤ z.1}.indicator f
 
 /-- The initial time-strip part of a causal kernel. -/
-def constantsComparison_timeNear (f : SpaceTime → ℝ) (a : ℝ) : SpaceTime → ℝ :=
-  f - constantsComparison_timeFar f a
+def constantsComparisonTimeNear (f : SpaceTime → ℝ) (a : ℝ) : SpaceTime → ℝ :=
+  f - constantsComparisonTimeFar f a
 
 private theorem comparisonCausal_far_measurable
     {f : SpaceTime → ℝ} (hf : Measurable f) (a : ℝ) :
-    Measurable (constantsComparison_timeFar f a) :=
+    Measurable (constantsComparisonTimeFar f a) :=
   hf.indicator (measurableSet_le measurable_const measurable_fst)
 
 private theorem comparisonCausal_far_memLp_four
@@ -45,8 +45,8 @@ private theorem comparisonCausal_far_memLp_four
     {a C : ℝ} (ha : 0 < a) (hC : 0 ≤ C)
     (hbound : ∀ z, 0 < torusParabolicSize z →
       |f z| ≤ C * torusParabolicSize z ^ (-(3 : ℝ))) :
-    MemLp (constantsComparison_timeFar f a) (ENNReal.ofReal 4) := by
-  let F := constantsComparison_timeFar f a
+    MemLp (constantsComparisonTimeFar f a) (ENNReal.ofReal 4) := by
+  let F := constantsComparisonTimeFar f a
   let B : ℝ := C * (√a) ^ (-(3 : ℝ))
   have hB : 0 ≤ B := mul_nonneg hC (Real.rpow_nonneg (Real.sqrt_nonneg a) _)
   have hFm : Measurable F := comparisonCausal_far_measurable hfm a
@@ -65,8 +65,8 @@ private theorem comparisonCausal_far_memLp_four
       have hsize0 := hroot.trans_le hsize
       have hh := (hbound z hsize0).trans (mul_le_mul_of_nonneg_left
         (Real.rpow_le_rpow_of_nonpos hroot hsize (by norm_num)) hC)
-      simpa [F, constantsComparison_timeFar, ht, Real.norm_eq_abs, B] using hh
-    · simp [F, constantsComparison_timeFar, ht, hB]
+      simpa [F, constantsComparisonTimeFar, ht, Real.norm_eq_abs, B] using hh
+    · simp [F, constantsComparisonTimeFar, ht, hB]
   have hpow : Integrable (fun z => ‖F z‖ ^ (ENNReal.ofReal 4).toReal) := by
     apply (hFi.norm.const_mul (B ^ 3)).mono'
       ((hFm.norm.pow_const _).aestronglyMeasurable)
@@ -83,14 +83,14 @@ private theorem comparisonCausal_far_memLp_four
 
 private theorem comparisonCausal_near_support
     {f : SpaceTime → ℝ} (hf : ∀ z, z.1 ≤ 0 → f z = 0)
-    {a : ℝ} {z : SpaceTime} (hz : constantsComparison_timeNear f a z ≠ 0) :
+    {a : ℝ} {z : SpaceTime} (hz : constantsComparisonTimeNear f a z ≠ 0) :
     0 < z.1 ∧ z.1 < a := by
   have ht : ¬ a ≤ z.1 := by
     intro ht
-    exact hz (by simp [constantsComparison_timeNear, constantsComparison_timeFar, ht])
+    exact hz (by simp [constantsComparisonTimeNear, constantsComparisonTimeFar, ht])
   refine ⟨?_, lt_of_not_ge ht⟩
   by_contra h
-  exact hz (by simp [constantsComparison_timeNear, constantsComparison_timeFar, ht,
+  exact hz (by simp [constantsComparisonTimeNear, constantsComparisonTimeFar, ht,
     hf z (le_of_not_gt h)])
 
 private theorem comparisonCausal_mollified_near_support
@@ -98,10 +98,10 @@ private theorem comparisonCausal_mollified_near_support
     {a : ℝ} {P : SpaceTime → ℝ}
     (hP : Function.support P ⊆ {w : SpaceTime | |w.1| < a})
     {z : SpaceTime}
-    (hz : spaceTimeConvolution P (constantsComparison_timeNear f a) z ≠ 0) :
+    (hz : spaceTimeConvolution P (constantsComparisonTimeNear f a) z ≠ 0) :
     -a < z.1 ∧ z.1 < 2 * a := by
   have hs : z ∈ Function.support
-      (MeasureTheory.convolution P (constantsComparison_timeNear f a)
+      (MeasureTheory.convolution P (constantsComparisonTimeNear f a)
         (ContinuousLinearMap.lsmul ℝ ℝ) volume) := hz
   have hadd := support_convolution_subset_swap
     (L := ContinuousLinearMap.lsmul ℝ ℝ) hs
@@ -178,8 +178,8 @@ theorem constantsComparison_causal_covariance_tendsto
   let a : ℝ := |z.1| / 4
   have ha : 0 < a := div_pos (abs_pos.mpr hz) (by norm_num)
   have hz3 : 3 * a ≤ |z.1| := by dsimp [a]; linarith [abs_pos.mpr hz]
-  let r : SpaceTime → ℝ := constantsComparison_timeFar f a
-  let n : SpaceTime → ℝ := constantsComparison_timeNear f a
+  let r : SpaceTime → ℝ := constantsComparisonTimeFar f a
+  let n : SpaceTime → ℝ := constantsComparisonTimeNear f a
   have hrm : Measurable r := comparisonCausal_far_measurable hfm a
   have hrq : MemLp r (ENNReal.ofReal (4 / 3 : ℝ)) :=
     hfq.indicator ((measurableSet_le measurable_const measurable_fst).nullMeasurableSet)

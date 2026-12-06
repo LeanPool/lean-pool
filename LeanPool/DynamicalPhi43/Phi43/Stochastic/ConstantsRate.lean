@@ -15,7 +15,7 @@ Import this module for the two power-rate theorems
 `constantsRate_wick` and `constantsRate_sunset`:
 for every mollifier `ρ` and every `N`, the differences `C₁^ε - CTilde₁^ε` and `C₂^ε - CTilde₂^ε`
 converge
-to the finite limits `constantsComparison_wickLimit N` and `constantsComparison_sunsetLimit N`
+to the finite limits `constantsComparisonWickLimit N` and `constantsComparisonSunsetLimit N`
 at the rate `ε^{1/6}` on `(0, 1]`.
 
 The proof proceeds through translation moduli: `‖G(· - h) - G‖_{3/2}`, `‖K(· - h) - K‖_{3/2}` and

@@ -8,7 +8,7 @@ module
 public import LeanPool.DynamicalPhi43.Phi43.Structure.ModelSpace
 public import LeanPool.DynamicalPhi43.RegularityStructures.Abstract.RegularityStructure
 import Mathlib.Tactic.Abel
-import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 
 /-!
 # The Φ⁴₃ sector as an abstract graded regularity structure

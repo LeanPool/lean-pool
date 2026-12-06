@@ -61,6 +61,7 @@ theorem gaussian_exp_center_shift_le_majorant {a : ℝ} (ha : 0 < a)
     apply Real.exp_le_exp.mpr
     nlinarith [hsq, sq_nonneg (n : ℝ)]
 
+/-- Constant for the first derivative of the Gaussian exponential used in the lattice estimate. -/
 noncomputable def gaussianExpDerivativeBaseBound : ℝ :=
   max (Classical.choose (exists_bound_abs_pow_mul_expPowFun
     (c := (1 : ℝ)) (by norm_num) (j := 1) (by norm_num) 1)) 0
@@ -142,6 +143,8 @@ theorem gaussian_expPowFun_one_deriv_center_bound {a : ℝ} (ha : 0 < a) :
   rw [hfactor, hexp]
   gcongr
 
+/-- Constant for the second derivative of the Gaussian exponential used in the lattice estimate.
+-/
 noncomputable def gaussianExpSecondDerivativeBaseBound : ℝ :=
   max (Classical.choose (exists_bound_abs_pow_mul_expPowFun
     (c := (1 : ℝ)) (by norm_num) (j := 1) (by norm_num) 2)) 0
@@ -465,6 +468,7 @@ theorem gaussKernelSpaceLine_second_deriv_center_bound {t : ℝ} (ht : 0 < t)
       simp only [Fin.prod_univ_three]
       rfl
 
+/-- Sum of the product majorant over the lattice. -/
 noncomputable def gaussianProductMajorantSum : ℝ :=
   ∑' k : Fin 3 → ℤ, ∏ i, gaussianOneDimMajorant (1 / 8) (k i)
 
@@ -504,12 +508,15 @@ theorem gaussianProductMajorant_tsum_le {t : ℝ} (ht : 0 < t) (ht1 : t ≤ 1) :
       exact gaussianOneDimMajorant_mono_of_le hb (k i)
   · exact hright
 
-noncomputable def gaussKernelSpaceLine_first_deriv_tsum (t : ℝ) (i : Fin 3)
+/-- Sum of the first spatial derivatives along a coordinate line of the lifted kernel. -/
+noncomputable def gaussKernelSpaceLineFirstDerivativeTsum (t : ℝ) (i : Fin 3)
     (y : Fin 3 → ℝ) : ℝ :=
   ∑' k : Fin 3 → ℤ, iteratedDeriv 1 (gaussKernelSpaceLine t i y k) (y i)
 
+/-- Exponential scale for the first spatial derivative estimate. -/
 noncomputable def firstSpatialDerivativeScale (t : ℝ) : ℝ := ((4 * t)⁻¹) / 2
 
+/-- Prefactor in the first spatial derivative estimate. -/
 noncomputable def firstSpatialDerivativeCoefficient (t : ℝ) : ℝ :=
   (4 * π * t) ^ (-(3 : ℝ) / 2) *
     (2 * √(2 * ((4 * t)⁻¹)) * gaussianExpDerivativeBaseBound)
@@ -778,6 +785,7 @@ theorem exists_parabolic_gaussian_power_five_bound :
       exact mul_le_mul_of_nonneg_left (hC r hr) (by positivity)
     _ = C₀ * t ^ 2 * √t := by rw [hq5]; dsimp [q]; ring
 
+/-- Prefactor in the second spatial derivative estimate. -/
 noncomputable def secondSpatialDerivativeCoefficient (t : ℝ) : ℝ :=
   (4 * π * t) ^ (-(3 : ℝ) / 2) *
     (2 * ((4 * t)⁻¹) * (4 * gaussianExpSecondDerivativeBaseBound + 1))
@@ -925,14 +933,14 @@ theorem heatKernelLift_first_spatial_deriv_majorant_summable {t : ℝ} (ht : 0 <
 theorem heatKernelLift_first_spatial_deriv_tsum_bound {t : ℝ} (ht : 0 < t)
     (ht1 : t ≤ 1) (i : Fin 3) (y : Fin 3 → ℝ)
     (hy : ∀ j, y j ∈ Icc (-1 / 2 : ℝ) (1 / 2)) :
-    |gaussKernelSpaceLine_first_deriv_tsum t i y| ≤
+    |gaussKernelSpaceLineFirstDerivativeTsum t i y| ≤
       firstSpatialDerivativeCoefficient t *
         exp (-firstSpatialDerivativeScale t * sqNorm3 y) *
           gaussianProductMajorantSum := by
   have hmaj := heatKernelLift_first_spatial_deriv_majorant_summable ht y
   have hbound := tsum_of_norm_bounded hmaj.hasSum
     (fun k => heatKernelLift_first_spatial_deriv_term_le ht i y hy k)
-  unfold gaussKernelSpaceLine_first_deriv_tsum
+  unfold gaussKernelSpaceLineFirstDerivativeTsum
   calc
     |∑' k : Fin 3 → ℤ,
         iteratedDeriv 1 (gaussKernelSpaceLine t i y k) (y i)| ≤
@@ -973,6 +981,7 @@ theorem heatKernelLift_second_spatial_deriv_term_le {t : ℝ} (ht : 0 < t)
   have h := gaussKernelSpaceLine_second_deriv_center_bound ht i y hy k
   simpa [norm_eq_abs, mul_assoc] using h
 
+/-- Sum of the time derivatives of the Gaussian lattice terms. -/
 noncomputable def gaussKernelTimeDerivativeTsum (t : ℝ) (y : Fin 3 → ℝ) : ℝ :=
   ∑' k : Fin 3 → ℤ, ∑ i : Fin 3,
     iteratedDeriv 2 (gaussKernelSpaceLine t i y k) (y i)

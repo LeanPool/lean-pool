@@ -419,6 +419,7 @@ private theorem gammaSplit_exponent_nonneg {κ a : ℝ} (hκ : 0 ≤ κ) (ha : 0
   exact add_nonneg ha (by split <;> positivity)
 
 noncomputable section gammaSplitLeftGoodBound
+/-- Classical decidability for the left split event. -/
 local instance propDecidable (p : Prop) : Decidable p := Classical.propDecidable p
 
 omit [MeasurableSpace Ω] in
@@ -638,6 +639,7 @@ theorem gammaSplit_leftGoodBound_scale_le
 end gammaSplitLeftGoodBound
 
 noncomputable section gammaSplitRightGoodBound
+/-- Classical decidability for the right split event. -/
 local instance propDecidableRight (p : Prop) : Decidable p := Classical.propDecidable p
 
 omit [MeasurableSpace Ω] in

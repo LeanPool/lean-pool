@@ -29,7 +29,7 @@ private theorem abs_product_le_half_sq (a b : ℝ) : |a * b| ≤ (a ^ 2 + b ^ 2)
 
 theorem integrable_weighted_covariance_product_of_second_moment_bound
     {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
-    {μ : Measure α} {ν : Measure β} [SFinite μ] [SFinite ν]
+    {μ : Measure α} {ν : Measure β} [SFinite ν]
     {f : α → β → ℝ} {φ : α → ℝ} {C : ℝ}
     (hfm : Measurable (fun q : α × β => f q.1 q.2))
     (hf : ∀ x, MemLp (f x) 2 ν) (hC : ∀ x, (∫ b, f x b ^ 2 ∂ν) ≤ C)

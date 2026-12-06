@@ -6,7 +6,7 @@ Authors: Scott Armstrong
 module
 
 public import LeanPool.DynamicalPhi43.RegularityStructures.BPHZ.GaussianWickDiagramIdentity
-public import Mathlib.Data.Prod.Lex
+public import Mathlib.Order.Prod.Lex.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.BigOperators
 

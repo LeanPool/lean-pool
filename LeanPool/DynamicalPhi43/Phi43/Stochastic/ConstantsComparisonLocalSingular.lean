@@ -22,6 +22,7 @@ open MeasureTheory Set
 
 namespace RegularityStructures.Phi43
 
+/-- Singular weight localized to a parabolic ball of radius `r`. -/
 def constantsComparisonLocalSingularWeight (r : ℝ) (z : SpaceTime) : ℝ :=
   if 0 < torusParabolicSize z ∧ torusParabolicSize z ≤ r then
     torusParabolicSize z ^ (-(3 : ℝ))

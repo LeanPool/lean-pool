@@ -9,7 +9,7 @@ public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Data.Fintype.Pi
-import Mathlib.Algebra.MvPolynomial.Equiv
+import Mathlib.Data.Nat.Choose.Sum
 
 /-!
 # Coefficients of translated monomials

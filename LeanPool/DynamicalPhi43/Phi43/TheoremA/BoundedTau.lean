@@ -27,9 +27,11 @@ open scoped ENNReal
 
 namespace RegularityStructures.Phi43
 
+/-- Classical decidability for the path events in the stopped-time construction. -/
 local instance assemblyBoundedTauPropDecidable (p : Prop) : Decidable p :=
   Classical.propDecidable p
 
+/-- Event that every rational time in the window has the prescribed path bound. -/
 def assemblyRationalBoundedPathEvent (q : ℚ) (L : ℕ)
     {Ω : Type*} {η : NegExponent} (x : ℕ → Ω → ℝ → HolderBesov η)
     (hcont : ∀ n ω, ContinuousOn (x n ω) (Ici (0 : ℝ))) (ω : Ω) : Prop :=
@@ -37,6 +39,7 @@ def assemblyRationalBoundedPathEvent (q : ℚ) (L : ℕ)
   0 < (q : ℝ) ∧ ∀ n : ℕ, ∀ r : ℚ, r ∈ Icc (0 : ℚ) q →
     ‖x n ω (r : ℝ)‖ ≤ (L : ℝ)
 
+/-- Time obtained from the rational tests of boundedness of the approximating paths. -/
 def assemblyBoundedTau {Ω : Type*} {η : NegExponent} (x : ℕ → Ω → ℝ → HolderBesov η)
     (hcont : ∀ n ω, ContinuousOn (x n ω) (Ici (0 : ℝ))) (ω : Ω) : ℝ≥0∞ :=
   if ∃ q : ℚ, ∃ L : ℕ, assemblyRationalBoundedPathEvent q L x hcont ω then
@@ -120,7 +123,7 @@ theorem assemblyBoundedTau_measurable
   exact Measurable.ite hexists hraw measurable_const
 
 theorem assemblyBoundedTau_pos
-    {Ω : Type*} [MeasurableSpace Ω] {η : NegExponent}
+    {Ω : Type*} {η : NegExponent}
     (x : ℕ → Ω → ℝ → HolderBesov η)
     (hcont : ∀ n ω, ContinuousOn (x n ω) (Ici (0 : ℝ))) (ω : Ω) :
     0 < assemblyBoundedTau x hcont ω := by

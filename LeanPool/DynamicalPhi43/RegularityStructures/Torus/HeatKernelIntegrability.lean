@@ -38,6 +38,7 @@ theorem lintegral_heatKernel_fixed {t : ℝ} (ht : 0 < t) :
         (Filter.Eventually.of_forall (heatKernel_nonneg ht))).symm
     _ = 1 := by rw [integral_heatKernel ht, ENNReal.ofReal_one]
 
+/-- One-sided time factor of the massive heat kernel. -/
 def massiveTimeKernel (t : ℝ) : ℝ := if 0 < t then exp (-t) else 0
 
 theorem integrable_massiveTimeKernel : Integrable massiveTimeKernel := by

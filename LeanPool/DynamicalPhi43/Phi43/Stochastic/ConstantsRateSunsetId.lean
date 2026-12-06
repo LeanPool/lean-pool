@@ -138,7 +138,7 @@ theorem constantsRate_cov_sub_eq (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) → ℝ)
 /-- Almost-everywhere identity `Q - P = R ⋆ G + K ⋆ R` for the unmollified covariances. -/
 theorem constantsRate_covLimit_sub_eq (N : ℕ) :
     ∀ᵐ z : SpaceTime ∂volume,
-      constantsComparison_covarianceLimit z - constantsComparison_hairerCovarianceLimit N z =
+      constantsComparisonCovarianceLimit z - constantsComparisonHairerCovarianceLimit N z =
         constantsRateCorr (constantsComparisonR N) massiveHeatKernel z +
           constantsRateCorr (hairerKernelTorus N) (constantsComparisonR N) z := by
   have hG := constantsRate_massive_memLp
@@ -157,7 +157,7 @@ theorem constantsRate_covLimit_sub_eq (N : ℕ) :
 theorem constantsRate_cov_sub_limit_ae (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (hρ : IsMollifier ρ)
     {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
     ∀ᵐ z : SpaceTime ∂volume,
-      covariance ρ ε z - constantsComparison_covarianceLimit z =
+      covariance ρ ε z - constantsComparisonCovarianceLimit z =
         constantsRateCorr (fun x => mollifiedKernel ρ ε x - massiveHeatKernel x)
           (mollifiedKernel ρ ε) z +
           constantsRateCorr massiveHeatKernel
@@ -181,7 +181,7 @@ theorem constantsRate_cov_sub_limit_ae (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (h�
 theorem constantsRate_hcov_sub_limit_ae (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) → ℝ)
     (hρ : IsMollifier ρ) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
     ∀ᵐ z : SpaceTime ∂volume,
-      hairerCovariance N ρ ε z - constantsComparison_hairerCovarianceLimit N z =
+      hairerCovariance N ρ ε z - constantsComparisonHairerCovarianceLimit N z =
         constantsRateCorr (fun x => hairerMollifiedKernel N ρ ε x - hairerKernelTorus N x)
           (hairerMollifiedKernel N ρ ε) z +
           constantsRateCorr (hairerKernelTorus N)

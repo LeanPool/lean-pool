@@ -47,6 +47,7 @@ theorem summable_pi_fin3_prod_of {u : Fin 3 → ℤ → ℝ} (hu : ∀ i, Summab
   simp [e3, e2, Fin.prod_univ_succ, piFinTwoEquiv]
   ring
 
+/-- Majorant for a Gaussian derivative summand on the lattice. -/
 def gaussianDerivativeMajorant (B₀ B₁ : ℝ) (M : ℕ) (k : ℤ) : ℝ :=
   B₀ * (if k = 0 then 1 else 0) + B₁ * |(k : ℝ)| ^ (-(M : ℝ))
 
@@ -65,9 +66,11 @@ theorem gaussianDerivativeMajorant_nonneg {B₀ B₁ : ℝ} (hB₀ : 0 ≤ B₀)
   unfold gaussianDerivativeMajorant
   positivity
 
+/-- Restrict one Gaussian lattice summand to a line in the indicated spatial direction. -/
 def gaussKernelSpaceLine (t : ℝ) (i : Fin 3) (y : Fin 3 → ℝ) (k : Fin 3 → ℤ) (s : ℝ) : ℝ :=
   gaussKernel t (Function.update y i s + fun j => (k j : ℝ))
 
+/-- Derivative coefficient of a Gaussian summand along a spatial coordinate line. -/
 def gaussKernelSpaceLineCoeff (t : ℝ) (i : Fin 3) (y : Fin 3 → ℝ) (k : Fin 3 → ℤ) : ℝ :=
   (4 * π * t) ^ (-(3 : ℝ) / 2) *
     ∏ j, if j = i then 1 else exp (-(4 * t)⁻¹ * (y j + (k j : ℝ)) ^ 2)
@@ -423,10 +426,12 @@ theorem exists_gaussian_derivative_lattice_majorant {c : ℝ} (hc : 0 < c) (n : 
           exact hrewrite
         _ = v k := by simp [v, gaussianDerivativeMajorant, hk]
 
+/-- One-dimensional factor of the majorant for a spatial derivative. -/
 def gaussianSpaceDerivativeFactor (t : ℝ) (i : Fin 3) (v : ℤ → ℝ)
     (j : Fin 3) (n : ℤ) : ℝ :=
   if j = i then v n else gaussianOneDimMajorant ((4 * t)⁻¹) n
 
+/-- Product majorant for the spatial derivative of a Gaussian lattice term. -/
 def gaussianSpaceDerivativeMajorant (t : ℝ) (i : Fin 3) (v : ℤ → ℝ)
     (k : Fin 3 → ℤ) : ℝ :=
   (4 * π * t) ^ (-(3 : ℝ) / 2) *
@@ -691,10 +696,12 @@ theorem exists_gaussian_sq_exp_lattice_majorant {a : ℝ} (ha : 0 < a) :
     _ ≤ B * gaussianOneDimMajorant (a / 2) k := by
       gcongr
 
+/-- One-dimensional factor of the majorant for a time derivative. -/
 def gaussianTimeDerivativeFactor (τ B : ℝ) (i j : Fin 3) (n : ℤ) : ℝ :=
   if j = i then B * gaussianOneDimMajorant ((6 * τ)⁻¹ / 2) n
   else gaussianOneDimMajorant (6 * τ)⁻¹ n
 
+/-- Product majorant for the time derivative of a Gaussian lattice term. -/
 def gaussianTimeDerivativeMajorant (τ B : ℝ) (i : Fin 3) (k : Fin 3 → ℤ) : ℝ :=
   (2 * π * τ) ^ (-(3 : ℝ) / 2) *
     (4 * (2 * τ)⁻¹ ^ 2 * ∏ j, gaussianTimeDerivativeFactor τ B i j (k j) +
