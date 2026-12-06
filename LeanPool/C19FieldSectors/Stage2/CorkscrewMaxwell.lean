@@ -18,9 +18,9 @@ namespace LeanEinstein.Stage2.CorkscrewMaxwell
 noncomputable section
 open Stage1Native Stage1Native.SharedAction Corkscrew Filter Topology
 
-private abbrev h := ApprovedLight.step
-private abbrev F := ℕ → CubicSite → C3
-private def shift (i : CubicSite) (axis : Fin 3) (s : ℤ) : CubicSite :=
+abbrev h := ApprovedLight.step
+abbrev F := ℕ → CubicSite → C3
+def shift (i : CubicSite) (axis : Fin 3) (s : ℤ) : CubicSite :=
   fun j => i j + if j=axis then s else 0
 
 /-- E is minus the temporal difference of the native face amplitudes.
@@ -63,12 +63,35 @@ theorem vacuum_maxwell (p : ApprovedLight.Probe) : LatticeMaxwell p := by
   dsimp only at x y
   refine ⟨by simp [divg,diff,E,shift,ez],by simp [divg,diff,B,shift],?_,?_⟩
   · intro j
-    fin_cases j <;> simp [curl,diff,E,B,shift,ez] <;> first | linear_combination -y.1 |
+    fin_cases j
+    · simp only [B, Fin.isValue, Fin.zero_eta, Matrix.cons_val_zero, sub_neg_eq_add, curl, diff,
+        ↓reduceIte, E, shift, Fin.reduceEq, add_zero, ez, neg_zero, sub_self, zero_sub,
+        neg_add_rev, neg_neg, sub_zero, neg_mul]
+      linear_combination -y.1
+    · simp only [B, Fin.isValue, Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_zero, curl,
+        diff, ↓reduceIte, E, shift, Fin.reduceEq, add_zero, ez, neg_zero, sub_self,
+        sub_neg_eq_add, zero_sub, neg_add_rev, neg_neg, sub_zero, neg_mul]
       linear_combination x.1
+    · simp only [B, Fin.isValue, Fin.reduceFinMk, Matrix.cons_val, sub_self, curl, diff,
+        ↓reduceIte, E, shift, Fin.reduceEq, add_zero, ez, neg_zero, sub_neg_eq_add, zero_sub,
+        neg_add_rev, neg_neg, sub_zero, mul_zero]
   · intro j
     simp only [sub_eq_add_neg] at x y
-    fin_cases j <;> simp [curl,diff,E,B,shift,ez,sub_eq_add_neg] <;> first |
-      linear_combination -x.2 | linear_combination -y.2
+    fin_cases j
+    · simp only [E, Fin.zero_eta, Fin.isValue, sub_eq_add_neg, neg_neg, curl, diff,
+        Bool.false_eq_true, ↓reduceIte, B, Matrix.cons_val, shift, Fin.reduceEq, add_zero,
+        Matrix.cons_val_one, Matrix.cons_val_zero, Int.reduceNeg, neg_add_rev, zero_add,
+        neg_zero]
+      linear_combination -x.2
+    · simp only [E, Fin.mk_one, Fin.isValue, sub_eq_add_neg, neg_neg, curl, diff,
+        Bool.false_eq_true, ↓reduceIte, B, Matrix.cons_val, shift, Fin.reduceEq, add_zero,
+        Matrix.cons_val_one, Matrix.cons_val_zero, Int.reduceNeg, neg_add_rev, zero_add,
+        neg_zero]
+      linear_combination -y.2
+    · simp only [E, Fin.reduceFinMk, Fin.isValue, ez, neg_zero, sub_self, curl, diff,
+        Bool.false_eq_true, ↓reduceIte, B, Matrix.cons_val, shift, Fin.reduceEq, add_zero,
+        Matrix.cons_val_one, Matrix.cons_val_zero, Int.reduceNeg, sub_eq_add_neg, neg_add_rev,
+        neg_neg, zero_add, mul_zero]
 
 /-- Positive-frequency continuation for positive wavenumber near zero. -/
 def phaseAdvance (k : ℝ) := 2*Real.arcsin (Real.sqrt 12*h*Real.sin (k/2))
@@ -113,13 +136,14 @@ theorem continuum_speed :
 theorem approved_pitch : phaseAdvance ApprovedLight.pitch₀=ApprovedLight.angle₀ := by
   let k := ApprovedLight.pitch₀
   have pos : 0≤Real.sin (k/2) := Real.sin_nonneg_of_nonneg_of_le_pi
-    (by dsimp [k,ApprovedLight.pitch₀]; positivity) (by dsimp [k,ApprovedLight.pitch₀]; linarith
-      [Real.pi_pos])
+    (by dsimp [k,ApprovedLight.pitch₀]; positivity)
+    (by dsimp [k,ApprovedLight.pitch₀]; linarith [Real.pi_pos])
   have lo : 0≤phaseAdvance k := by
     unfold phaseAdvance; apply mul_nonneg (by norm_num) (Real.arcsin_nonneg.mpr _)
     exact mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) (by norm_num [h,ApprovedLight.step])) pos
-  have hi : phaseAdvance k≤Real.pi := by unfold phaseAdvance; linarith
-    [Real.arcsin_le_pi_div_two (Real.sqrt 12*h*Real.sin (k/2))]
+  have hi : phaseAdvance k≤Real.pi := by
+    unfold phaseAdvance
+    linarith [Real.arcsin_le_pi_div_two (Real.sqrt 12*h*Real.sin (k/2))]
   have co := native_dispersion k
   change phaseAdvance k=Real.arccos (1-12*h^2*(1-Real.cos k))
   rw [show 1-12*h^2*(1-Real.cos k)=Real.cos (phaseAdvance k) by linarith,Real.arccos_cos lo hi]
@@ -155,8 +179,8 @@ theorem continuum_face_limits (p : ApprovedLight.Probe) (j : Fin 3) (θ k : ℝ)
   have df := (dk'.comp 0 dk).const_sub θ
   have dg := dk.const_add θ
   have zero : phaseAdvance 0=0 := by simp [phaseAdvance]
-  have pa : HasDerivAt (profile p j) (tangent p j θ) (θ-phaseAdvance (k*0)) := by simpa [zero]
-    using profile_deriv p j θ
+  have pa : HasDerivAt (profile p j) (tangent p j θ) (θ-phaseAdvance (k*0)) := by
+    simpa [zero] using profile_deriv p j θ
   have pb : HasDerivAt (profile p j) (tangent p j θ) (θ+k*0) := by simpa using profile_deriv p j θ
   have u := pa.comp 0 (h:=fun ε : ℝ => θ-phaseAdvance (k*ε)) df
   have v := pb.comp 0 (h:=fun ε : ℝ => θ+k*ε) dg

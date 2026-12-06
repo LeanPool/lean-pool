@@ -35,7 +35,7 @@ def SolidBallClock (R : ℝ) (mesh : ℕ → ℝ) (t : ℕ) : Prop :=
     Tendsto (fun n => ‖y n‖ * ∫ x, (12*D/χref)/(4*Real.pi*(12*D)*‖y n-x‖) ∂μ) atTop
       (𝓝 (M/(4*Real.pi*(12*D))))
 
-theorem massive_ball_clock (R : ℝ) (hR : 0<R) (a : ℕ → ℝ) (ha : ∀ n,0<a n)
+theorem massive_ball_clock (R : ℝ) (hR : 0 < R) (a : ℕ → ℝ) (ha : ∀ n, 0 < a n)
     (mesh : Tendsto a atTop (𝓝 0)) (t : ℕ) : SolidBallClock R a t := by
   let μ := ballSource R
   let _ : IsFiniteMeasure μ := isFiniteMeasure_restrict.mpr
@@ -56,7 +56,7 @@ theorem massive_ball_clock (R : ℝ) (hR : 0<R) (a : ℕ → ℝ) (ha : ∀ n,0<
 
 /-- The three sectors have different explicitly named initial states. The
 speed comparison uses one set of lattice units for light and matter. -/
-theorem three_sectors (R : ℝ) (hR : 0<R) (a : ℕ → ℝ) (ha : ∀ n,0<a n)
+theorem three_sectors (R : ℝ) (hR : 0 < R) (a : ℕ → ℝ) (ha : ∀ n, 0 < a n)
     (mesh : Tendsto a atTop (𝓝 0)) (t : ℕ) :
     SolidBallClock R a t ∧
     (∀ p,CorkscrewMaxwell.LatticeMaxwell p) ∧
@@ -85,7 +85,7 @@ theorem three_sectors (R : ℝ) (hR : 0<R) (a : ℕ → ℝ) (ha : ∀ n,0<a n)
 
 /-- A direct substitution of the vacuum launch for the populated body history
 is impossible. This does not rule out a wave perturbation of the body. -/
-theorem ball_distinct_from_vacuum_launch (R : ℝ) (hR : 0<R) (a : ℕ → ℝ) (ha : ∀ n,0<a n)
+theorem ball_distinct_from_vacuum_launch (R : ℝ) (hR : 0 < R) (a : ℕ → ℝ) (ha : ∀ n, 0 < a n)
     (mesh : Tendsto a atTop (𝓝 0)) (n : ℕ) :
     let u := bodyProfile (ballSource R) (ballPosition R) R (a n)
     ∀ᶠ s : ℝ in 𝓝 0, ∀ m p,bodyHistory u (s/a n) m≠ApprovedLight.launch p m := by

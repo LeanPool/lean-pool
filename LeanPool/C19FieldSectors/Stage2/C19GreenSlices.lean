@@ -29,12 +29,29 @@ def c19SliceDiagonal (x y : ℝ) : ℝ :=
 def c19SliceAdjacent (x y : ℝ) : ℝ :=
   (2/3)*(1+Real.cos x+Real.cos y)
 
+private theorem sum_c19_offsets (f : ℤ → ℤ → ℤ → ℝ) :
+    (∑ n : C19Neighbor, normalizedWeight n * f (c19Coord 0 n) (c19Coord 1 n) (c19Coord 2 n)) =
+      1/3 * (f 1 0 0 + f (-1) 0 0 + f 0 1 0 + f 0 (-1) 0 + f 0 0 1 + f 0 0 (-1)) +
+      1/6 * (f (-1) (-1) 0 + f (-1) 1 0 + f 1 (-1) 0 + f 1 1 0 +
+        f (-1) 0 (-1) + f (-1) 0 1 + f 1 0 (-1) + f 1 0 1 +
+        f 0 (-1) (-1) + f 0 (-1) 1 + f 0 1 (-1) + f 0 1 1) := by
+  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, add_zero, ← add_assoc]
+  change 2/6 * f 1 0 0 + 2/6 * f (-1) 0 0 + 2/6 * f 0 1 0 +
+    2/6 * f 0 (-1) 0 + 2/6 * f 0 0 1 + 2/6 * f 0 0 (-1) +
+    1/6 * f (-1) (-1) 0 + 1/6 * f (-1) 1 0 + 1/6 * f 1 (-1) 0 +
+    1/6 * f 1 1 0 + 1/6 * f (-1) 0 (-1) + 1/6 * f (-1) 0 1 +
+    1/6 * f 1 0 (-1) + 1/6 * f 1 0 1 + 1/6 * f 0 (-1) (-1) +
+    1/6 * f 0 (-1) 1 + 1/6 * f 0 1 (-1) + 1/6 * f 0 1 1 = _
+  ring
+
 theorem c19_radial_symbol_slice (k : V2.LatticeMomentum) :
     c19RadialSymbol k = c19SliceDiagonal (k 0) (k 1) -
       c19SliceAdjacent (k 0) (k 1)*Real.cos (k 2) := by
-  unfold c19RadialSymbol c19SliceDiagonal c19SliceAdjacent
-  norm_num [normalizedWeight, c19Weight, V2.c19PhaseAngle, c19Coord, Fin.sum_univ_succ,
-    Real.cos_add, Real.cos_neg, Real.sin_neg]
+  unfold c19RadialSymbol c19SliceDiagonal c19SliceAdjacent V2.c19PhaseAngle
+  simp only [Fin.sum_univ_three]
+  rw [sum_c19_offsets (fun a b c => 1 - Real.cos (k 0 * a + k 1 * b + k 2 * c))]
+  simp only [Int.cast_neg, Int.cast_zero, Int.cast_one, mul_zero, mul_one, mul_neg,
+    zero_add, add_zero, Real.cos_add, Real.cos_neg, Real.sin_neg]
   ring
 
 theorem c19_slice_gap (x y : ℝ) (hx : |x| ≤ Real.pi) (hy : |y| ≤ Real.pi)
@@ -308,9 +325,13 @@ private theorem c19_shifted_slice_wave_radial (shift : ℝ) (p : ℝ × ℝ) (i 
       ((c19SliceDiagonal p.1 p.2+shift)*c19ShiftedFrequencySlice shift p (i 2) -
         c19SliceAdjacent p.1 p.2/2 *
           (c19ShiftedFrequencySlice shift p (i 2+1)+c19ShiftedFrequencySlice shift p (i 2-1))) := by
-  unfold radialLaplacian c19ShiftedSliceWave c19SliceDiagonal c19SliceAdjacent
-  norm_num [normalizedWeight,c19Weight,infiniteGeometry,c19Coord,Fin.sum_univ_succ,
-    Int.cast_add,add_mul,Real.cos_add,Real.cos_neg,Real.sin_neg,sub_eq_add_neg]
+  unfold radialLaplacian
+  erw [sum_c19_offsets (fun a b c => c19ShiftedSliceWave shift p i -
+    Real.cos (((i 0 + a : ℤ) : ℝ) * p.1) * Real.cos (((i 1 + b : ℤ) : ℝ) * p.2) *
+      c19ShiftedFrequencySlice shift p (i 2 + c))]
+  unfold c19ShiftedSliceWave c19SliceDiagonal c19SliceAdjacent
+  simp only [Int.cast_add, Int.cast_neg, Int.cast_one, add_zero, add_mul,
+    one_mul, neg_mul, Real.cos_add, Real.cos_neg, Real.sin_neg, sub_eq_add_neg]
   ring
 
 /-- Partial Fourier inversion of the exact radial operator. -/
@@ -402,7 +423,7 @@ theorem c19_shifted_slice_kernel_fundamental (shift : ℝ) (hShift : 0 ≤ shift
       ((c19_slice_gap p.1 p.2 (abs_le.mpr hp.1) (abs_le.mpr hp.2) hz).trans_le
         (le_add_of_nonneg_right hShift)) _
   rw [integral_congr_ae hEq,integral_mul_const]
-  show c * ((∫ p in c19FrequencySquare, Real.cos ((i 0 : ℝ)*p.1)*Real.cos ((i 1 : ℝ)*p.2)) *
+  change c * ((∫ p in c19FrequencySquare, Real.cos ((i 0 : ℝ)*p.1)*Real.cos ((i 1 : ℝ)*p.2)) *
     (if i 2 = 0 then 1 else 0)) = _
   rw [c19FrequencySquare,Measure.volume_eq_prod,
     setIntegral_prod_mul (fun x => Real.cos ((i 0 : ℝ)*x))

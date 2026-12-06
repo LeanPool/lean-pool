@@ -51,7 +51,7 @@ private theorem ball_meas (R : ℝ) : Measurable (ballPosition R) := by
   classical
   exact Measurable.ite Metric.isClosed_closedBall.measurableSet measurable_id measurable_const
 
-private theorem ball_bound {R : ℝ} (hR : 0<R) (x : PhysicalSpace) : ‖ballPosition R x‖ ≤ R := by
+private theorem ball_bound {R : ℝ} (hR : 0 < R) (x : PhysicalSpace) : ‖ballPosition R x‖ ≤ R := by
   unfold ballPosition
   split_ifs with h
   · simpa using h
@@ -59,7 +59,7 @@ private theorem ball_bound {R : ℝ} (hR : 0<R) (x : PhysicalSpace) : ‖ballPos
 
 /-- Every detector, even the centre of an occupied ball, has the same
 continuum clock law. Integrability at an interior detector is proved here. -/
-theorem solid_ball (R : ℝ) (hR : 0<R) (a : ℕ → ℝ) (ap : ∀ n, 0<a n)
+theorem solid_ball (R : ℝ) (hR : 0 < R) (a : ℕ → ℝ) (ap : ∀ n, 0 < a n)
     (mesh : Tendsto a atTop (𝓝 0)) (t : ℕ) :
     let μ := ballSource R
     let u n := bodyProfile μ (ballPosition R) R (a n)
@@ -93,7 +93,7 @@ theorem solid_ball (R : ℝ) (hR : 0<R) (a : ℕ → ℝ) (ap : ∀ n, 0<a n)
 /-- The uniform ball's continuum energy measure is native energy per unit volume
 times volume restricted to the ball. Its exterior normalization uses exactly its
 integrated native mass, for any sequence of directions going to infinity. -/
-theorem solid_ball_energy_and_tail (R : ℝ) (hR : 0<R) (a : ℕ → ℝ) (ap : ∀ n, 0<a n)
+theorem solid_ball_energy_and_tail (R : ℝ) (hR : 0 < R) (a : ℕ → ℝ) (ap : ∀ n, 0 < a n)
     (mesh : Tendsto a atTop (𝓝 0)) (t : ℕ) :
     let μ := ballSource R
     let u n := bodyProfile μ (ballPosition R) R (a n)

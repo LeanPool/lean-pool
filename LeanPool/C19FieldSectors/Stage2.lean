@@ -63,8 +63,8 @@ theorem population_iff (s : ℝ) (u p : FlatClock.Site → ℝ) (i : FlatClock.S
 theorem free_family (u : FlatClock.Site → ℝ) (s : ℝ)
     (hr : ∀ i, 0 < radius s (u i))
     (hp : ∀ i, 0 < population s (u i) (FlatClock.L u i))
-    (hb : ∀ i, 0 ≤ V2.centeredPhaseRateSq (1/19)
-      ((radius s (u i))^2+population s (u i) (FlatClock.L u i))) :
+    (hb : ∀ i, 0 ≤ V2.centeredPhaseRateSq (1 / 19)
+      ((radius s (u i)) ^ 2 + population s (u i) (FlatClock.L u i))) :
     Stage1.FreelyEvolves (1/19) (rotatingLayers (1/19) K
       (fun i => radius s (u i)) (fun i => population s (u i) (FlatClock.L u i))) := by
   intro n
@@ -111,9 +111,9 @@ private theorem scaled_ray_norm (z : ℂ) (x : ℝ) :
   rw [he,density_aligned_complex_scale _ _ ray_norm,Complex.normSq_mul,Complex.normSq_ofReal]
   ring
 
-theorem orbit_readout_at_rate (rate : ℝ) (ok : 0 ≤ V2.centeredPhaseRateSq (1/19) rate)
+theorem orbit_readout_at_rate (rate : ℝ) (ok : 0 ≤ V2.centeredPhaseRateSq (1 / 19) rate)
     (r p : FlatClock.Site → ℝ) (pos : ∀ i, 0 < r i) (occ : ∀ i, 0 ≤ p i)
-    (band : ∀ i, 0 ≤ V2.centeredPhaseRateSq (1/19) (r i^2+p i)) (n : ℕ) (i : FlatClock.Site) :
+    (band : ∀ i, 0 ≤ V2.centeredPhaseRateSq (1 / 19) (r i ^ 2 + p i)) (n : ℕ) (i : FlatClock.Site) :
     let q := rotatingLayers (1/19) rate r p
     V37CycleClockLoad.clock (q n) i = r i / 19 ∧
     nativeEnergy (q n) (q (n+1)) i = (bulk (r i^2) (p i)+(rate-K)*r i^2/2) +
@@ -160,7 +160,7 @@ theorem orbit_readout_at_rate (rate : ℝ) (ok : 0 ≤ V2.centeredPhaseRateSq (1
       simp [difference,c3Zero,density]
 
 theorem orbit_readout (r p : FlatClock.Site → ℝ) (pos : ∀ i, 0 < r i) (occ : ∀ i, 0 ≤ p i)
-    (band : ∀ i, 0 ≤ V2.centeredPhaseRateSq (1/19) (r i^2+p i)) (n : ℕ) (i : FlatClock.Site) :
+    (band : ∀ i, 0 ≤ V2.centeredPhaseRateSq (1 / 19) (r i ^ 2 + p i)) (n : ℕ) (i : FlatClock.Site) :
     let q := rotatingLayers (1/19) K r p
     V37CycleClockLoad.clock (q n) i = r i / 19 ∧
     nativeEnergy (q n) (q (n+1)) i = bulk (r i^2) (p i) +

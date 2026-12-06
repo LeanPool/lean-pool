@@ -20,7 +20,7 @@ open BigOperators Filter Topology Stage1Native Stage1Native.SharedAction V37Weak
 def potential (cut : Finset Site) (p : Site → ℝ) (i : Site) :=
   ∑ j ∈ cut, c19SliceKernel (i-j)*p j
 
-theorem potential_facts (cut : Finset Site) (p : Site → ℝ) (out : ∀ i ∉ cut, p i=0) :
+theorem potential_facts (cut : Finset Site) (p : Site → ℝ) (out : ∀ i ∉ cut, p i = 0) :
     (∀ i, FlatClock.L (potential cut p) i=p i) ∧ BoundedProfile (potential cut p) ∧
     Tendsto (potential cut p) cofinite (𝓝 0) := by
   classical
@@ -55,8 +55,8 @@ theorem potential_facts (cut : Finset Site) (p : Site → ℝ) (out : ∀ i ∉ 
       Finset.abs_sum_le_sum_abs _ _
          _ ≤ ∑ j ∈ cut, M*|p j| := Finset.sum_le_sum fun j _ => by
                rw [abs_mul]
-               exact mul_le_mul_of_nonneg_right ((b _).trans (div_le_self hm (by linarith
-                 [lattice_radius_nonnegative (i-j)]))) (abs_nonneg _)
+               apply mul_le_mul_of_nonneg_right _ (abs_nonneg _)
+               exact (b _).trans (div_le_self hm (by linarith [lattice_radius_nonnegative (i-j)]))
          _ ≤ _ := by rw [← Finset.mul_sum]; dsimp [Q]; linarith
   · intro i
     rw [row]
@@ -76,8 +76,8 @@ def cellEnergy (u : Site → ℝ) (a : ℝ) (t : ℕ) (i : Site) :=
 def cellDent (u : Site → ℝ) (a : ℝ) (t : ℕ) (i : Site) :=
   deriv (fun s => bodyDent u (s/a) t i) 0
 
-theorem measured_cells (cut : Finset Site) (p : Site → ℝ) (out : ∀ i ∉ cut, p i=0)
-    (a : ℝ) (ha : 0<a) (t : ℕ) :
+theorem measured_cells (cut : Finset Site) (p : Site → ℝ) (out : ∀ i ∉ cut, p i = 0)
+    (a : ℝ) (ha : 0 < a) (t : ℕ) :
     let u := potential cut p
     (∀ᶠ s : ℝ in 𝓝 0, Stage1.FreelyEvolves (1/19) (bodyHistory u (s/a)) ∧
       ∀ n, (∀ j, 0 < density ((bodyHistory u (s/a) n).psi j)) ∧

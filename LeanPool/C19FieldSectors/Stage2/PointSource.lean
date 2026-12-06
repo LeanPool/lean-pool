@@ -72,7 +72,7 @@ in lattice units), then refine at fixed nonzero physical separation d. -/
 theorem continuum_point (n : ℕ) (spacing : ℕ → ℝ) (offset : ℕ → Site)
     (steps : ∀ j, 0 < spacing j) (mesh : Tendsto spacing atTop (𝓝 0))
     {d : ℝ} (hd : 0 < d)
-    (sep : Tendsto (fun j => spacing j*latticeRadius (offset j)) atTop (𝓝 d)) :
+    (sep : Tendsto (fun j => spacing j * latticeRadius (offset j)) atTop (𝓝 d)) :
     Tendsto (fun j => deriv (fun s => relativeDent (s/spacing j) n (offset j)) 0)
       atTop (𝓝 (((12*D/χref)/(4*Real.pi*(12*D)))/d)) := by
   have pr j : HasDerivAt (fun s => relativeDent (s/spacing j) n (offset j))

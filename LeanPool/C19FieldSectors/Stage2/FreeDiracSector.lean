@@ -67,7 +67,7 @@ def ModeCertificate {L : ℕ} [NeZero L] (k : LatticeMomentum)
 
 theorem action_to_dirac {L : ℕ} [NeZero L] (k : LatticeMomentum)
     (mode : PeriodicC19FourierMode L k) (s : UniformTwoChannelPhase)
-    (radius : ℝ) (hr : 0≤radius) (hk : ∀ j,|k j|≤radius) (small : 2*radius≤1) :
+    (radius : ℝ) (hr : 0 ≤ radius) (hk : ∀ j, |k j| ≤ radius) (small : 2 * radius ≤ 1) :
     ModeCertificate k mode s radius := by
   obtain ⟨inj,gen,_,_,_,_,⟨_,lim,_⟩,_,bound,res⟩ :=
     substrate_action_mode_to_free_dirac k mode s s.1 radius hr hk small

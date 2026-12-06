@@ -5,7 +5,7 @@ summary: >-
   on a rotating populated family, including refinement at fixed physical points
   inside a solid ball and a separate far-field limit. On vacuum it identifies
   transverse face differences of an exact circular wave satisfying the
-  source-free Maxwell equations. Full-action equality connects the same model
+  source-free Maxwell equations at fixed macroscopic phase. Full-action equality connects the model
   to the existing free linearized Dirac derivation. The three results use
   different preparations.
 branch: mathematical physics
@@ -40,7 +40,7 @@ main_results:
 - declaration: LeanEinstein.Stage2.CorkscrewMaxwell.vacuum_maxwell
   informal: Both handednesses of the axial vacuum launch satisfy the native update and the two divergence and staggered curl laws with a nonzero magnetic component.
 - declaration: LeanEinstein.Stage2.CorkscrewMaxwell.measured_fields
-  informal: Refining the native face differences along the dispersion branch gives the electric and magnetic fields used in the continuum Maxwell solution.
+  informal: Refining the native face differences along the dispersion branch at fixed macroscopic phase kz − √12 kt gives the electric and magnetic fields used in the continuum Maxwell solution.
 - declaration: LeanEinstein.Stage2.FreeDiracSector.action_agrees
   informal: For every finite reciprocal lattice, native state and velocity, the full action equals the normalized substrate action of the existing Dirac import.
 - declaration: LeanEinstein.Stage2.three_sectors

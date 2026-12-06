@@ -8,6 +8,7 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19FieldSectors.Stage1
+public import LeanPool.LatticeDiracDerivation.C19Fourier
 public import Mathlib.Analysis.Normed.Group.Tannery
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
@@ -38,43 +39,14 @@ theorem normSq_one_sub_exp_I (angle : ℝ) :
   rw [Complex.normSq_apply]
   simp [Complex.cos_ofReal_re, Complex.sin_ofReal_re]
   nlinarith [Real.sin_sq_add_cos_sq angle]
-private def c19ClosedPhase
-    (momentum : LatticeMomentum) (direction : C19Neighbor) : ℝ :=
-  match direction.val with
-  | 0 => momentum 0
-  | 1 => -momentum 0
-  | 2 => momentum 1
-  | 3 => -momentum 1
-  | 4 => momentum 2
-  | 5 => -momentum 2
-  | 6 => -momentum 0 + -momentum 1
-  | 7 => -momentum 0 + momentum 1
-  | 8 => momentum 0 + -momentum 1
-  | 9 => momentum 0 + momentum 1
-  | 10 => -momentum 0 + -momentum 2
-  | 11 => -momentum 0 + momentum 2
-  | 12 => momentum 0 + -momentum 2
-  | 13 => momentum 0 + momentum 2
-  | 14 => -momentum 1 + -momentum 2
-  | 15 => -momentum 1 + momentum 2
-  | 16 => momentum 1 + -momentum 2
-  | _ => momentum 1 + momentum 2
-private theorem c19_phase_angle_closed
-    (momentum : LatticeMomentum) (direction : C19Neighbor) :
-    c19PhaseAngle momentum direction = c19ClosedPhase momentum direction := by
-  fin_cases direction <;>
-    simp [c19PhaseAngle, c19ClosedPhase, c19Coord, Fin.sum_univ_succ]
 def c19QuadraticSymbol (momentum : LatticeMomentum) : ℝ :=
   12 * (momentum 0 ^ 2 + momentum 1 ^ 2 + momentum 2 ^ 2)
 theorem c19_quadratic_symbol_is_phase_square_sum
     (momentum : LatticeMomentum) :
     c19QuadraticSymbol momentum =
       ∑ direction,
-        c19Weight direction * c19PhaseAngle momentum direction ^ 2 := by
-  unfold c19QuadraticSymbol c19PhaseAngle
-  simp only [Fin.sum_univ_succ]
-  simp [c19Weight, c19Coord]
-  ring
+        c19Weight direction * c19PhaseAngle momentum direction ^ 2 :=
+  LeanDirac.c19_quadratic_symbol_is_phase_square_sum momentum
 def c19SpatialRemainder (momentum : LatticeMomentum) : ℝ :=
   c19TransportSymbol momentum - c19QuadraticSymbol momentum
 theorem c19_spatial_remainder_is_bond_error_sum
@@ -90,50 +62,12 @@ theorem c19_spatial_remainder_is_bond_error_sum
   apply Finset.sum_congr rfl
   intro direction _
   ring
-private theorem abs_le_two_mul_of_abs_le
-    (value radius : ℝ) (hradius : 0 ≤ radius)
-    (hvalue : |value| ≤ radius) :
-    |value| ≤ 2 * radius := by
-  linarith
-private theorem abs_add_le_two_mul
-    (first second radius : ℝ)
-    (hfirst : |first| ≤ radius) (hsecond : |second| ≤ radius) :
-    |first + second| ≤ 2 * radius := by
-  calc
-    |first + second| ≤ |first| + |second| := abs_add_le first second
-    _ ≤ radius + radius := add_le_add hfirst hsecond
-    _ = 2 * radius := by ring
 theorem c19_phase_angle_abs_le_two_mul
     (momentum : LatticeMomentum) (radius : ℝ) (hradius : 0 ≤ radius)
     (hmomentum : ∀ axis, |momentum axis| ≤ radius)
     (direction : C19Neighbor) :
-    |c19PhaseAngle momentum direction| ≤ 2 * radius := by
-  have h0 := hmomentum (0 : Fin 3)
-  have h1 := hmomentum (1 : Fin 3)
-  have h2 := hmomentum (2 : Fin 3)
-  have hn0 : |-momentum 0| ≤ radius := by simpa using h0
-  have hn1 : |-momentum 1| ≤ radius := by simpa using h1
-  have hn2 : |-momentum 2| ≤ radius := by simpa using h2
-  rw [c19_phase_angle_closed]
-  fin_cases direction
-  · exact abs_le_two_mul_of_abs_le _ _ hradius h0
-  · exact abs_le_two_mul_of_abs_le _ _ hradius hn0
-  · exact abs_le_two_mul_of_abs_le _ _ hradius h1
-  · exact abs_le_two_mul_of_abs_le _ _ hradius hn1
-  · exact abs_le_two_mul_of_abs_le _ _ hradius h2
-  · exact abs_le_two_mul_of_abs_le _ _ hradius hn2
-  · exact abs_add_le_two_mul _ _ _ hn0 hn1
-  · exact abs_add_le_two_mul _ _ _ hn0 h1
-  · exact abs_add_le_two_mul _ _ _ h0 hn1
-  · exact abs_add_le_two_mul _ _ _ h0 h1
-  · exact abs_add_le_two_mul _ _ _ hn0 hn2
-  · exact abs_add_le_two_mul _ _ _ hn0 h2
-  · exact abs_add_le_two_mul _ _ _ h0 hn2
-  · exact abs_add_le_two_mul _ _ _ h0 h2
-  · exact abs_add_le_two_mul _ _ _ hn1 hn2
-  · exact abs_add_le_two_mul _ _ _ hn1 h2
-  · exact abs_add_le_two_mul _ _ _ h1 hn2
-  · exact abs_add_le_two_mul _ _ _ h1 h2
+    |c19PhaseAngle momentum direction| ≤ 2 * radius :=
+  LeanDirac.c19_phase_angle_abs_le_two_mul momentum radius hradius hmomentum direction
 theorem cosine_phase_error_bound
     (angle radius : ℝ) (_hradius : 0 ≤ radius)
     (hangle : |angle| ≤ 2 * radius) (hsmall : 2 * radius ≤ 1) :
@@ -187,6 +121,7 @@ end Stage1Native.V2
 namespace Stage1Native.SharedAction
 noncomputable section
 open BigOperators
+variable {Site : Type}
 /-- The mixed-density trial uses the native C19 weights normalized to unit sum. -/
 def c19Average (g : C19Lattice Site) (q : Site → ℝ) (i : Site) : ℝ :=
   ∑ d, (normalizedWeight d / 4) * q (g.neighbor i d)
@@ -205,6 +140,7 @@ end Stage1Native.SharedAction
 namespace LeanEinstein
 noncomputable section
 open Stage1Native Stage1Native.SharedAction BigOperators Filter Topology
+variable {Site : Type}
 /-- The normalized C19 Laplacian is four times identity minus the averaging
     operator of the symmetric walk with face and edge probabilities 2/24 and 1/24. -/
 theorem c19_radial_laplacian_of_average (g : C19Lattice Site) (q : Site → ℝ) (i : Site) :
@@ -255,7 +191,7 @@ theorem c19_radial_symbol_pos (k : V2.LatticeMomentum)
   rw [hFace]
   exact mul_pos (div_pos (c19_weight_positive d) (by norm_num)) (sub_pos.mpr hCos)
 theorem c19_radial_symbol_expansion (k : V2.LatticeMomentum) (η : ℝ)
-    (hη : 0 ≤ η) (hk : ∀ a, |k a| ≤ η) (hsmall : 2*η ≤ 1) :
+    (hη : 0 ≤ η) (hk : ∀ a, |k a| ≤ η) (hsmall : 2 * η ≤ 1) :
     |c19RadialSymbol k - ∑ a, (k a)^2| ≤ (10/3 : ℝ)*η^4 := by
   rw [c19_radial_symbol_from_native]
   have h := V2.c19_spatial_remainder_bound k η hη hk hsmall

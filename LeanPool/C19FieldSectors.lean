@@ -28,6 +28,12 @@ Tags: mathematical-physics, discrete-green-function, discrete-laplacian, wave-eq
 MSC: 39A12, 35J08, 78A25
 -/
 
+/-!
+## Continuum Maxwell measurement
+
+The Maxwell face-difference limits hold at fixed macroscopic phase `kz − √12 kt`.
+-/
+
 /-
 Upstream license for the imported material
 

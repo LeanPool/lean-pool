@@ -19,7 +19,7 @@ namespace LeanEinstein
 noncomputable section
 open Stage1Native Stage1Native.SharedAction BigOperators Filter Topology MeasureTheory Set
 
-private def c19AxisSwap (a : Fin 2) : Equiv.Perm (Fin 3) := Equiv.swap a.castSucc 2
+def c19AxisSwap (a : Fin 2) : Equiv.Perm (Fin 3) := Equiv.swap a.castSucc 2
 
 def c19SwapSite (a : Fin 2) (i : CubicSite) : CubicSite := fun j => i (c19AxisSwap a j)
 
@@ -91,7 +91,7 @@ private theorem c19_shifted_kernel_bounded (shift : ℝ) (hShift : 0 ≤ shift) 
     The native action is unchanged. -/
 private theorem c19_shifted_harmonic_zero (shift : ℝ) (hShift : 0 < shift) (u : CubicSite → ℝ)
     (hb : ∃ B : ℝ, ∀ i, |u i| ≤ B)
-    (he : ∀ i, radialLaplacian infiniteGeometry u i+shift*u i = 0) (i : CubicSite) :
+    (he : ∀ i, radialLaplacian infiniteGeometry u i + shift * u i = 0) (i : CubicSite) :
     u i = 0 := by
   let S : Set ℝ := range (fun i => |u i|)
   let M : ℝ := sSup S
@@ -116,8 +116,9 @@ private theorem c19_shifted_harmonic_zero (shift : ℝ) (hShift : 0 < shift) (u 
       _ ≤ ∑ d : C19Neighbor, (normalizedWeight d/4)*M := by
         apply Finset.sum_le_sum
         intro d _
-        exact mul_le_mul_of_nonneg_left (hLe _) (by unfold normalizedWeight; positivity
-          [c19_weight_positive d])
+        exact mul_le_mul_of_nonneg_left (hLe _) (by
+          unfold normalizedWeight
+          positivity [c19_weight_positive d])
       _ = M := by rw [← Finset.sum_mul,hW,one_mul]
   have hDom (j : CubicSite) : |u j| ≤ 4*M/(4+shift) := by
     have e := he j

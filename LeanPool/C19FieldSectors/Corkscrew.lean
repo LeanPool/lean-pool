@@ -28,7 +28,7 @@ def field (a s b θ : ℝ) : C3 :=
 def history (a s b k ω : ℝ) (n : ℕ) : State Site :=
   ⟨fun _ => c3Zero, fun i => field a s b (k*(i 2:ℝ)-n*ω)⟩
 
-theorem fixed_density (a s b θ : ℝ) (hand : s^2=1) (radius : a^2+b^2=361) :
+theorem fixed_density (a s b θ : ℝ) (hand : s ^ 2 = 1) (radius : a ^ 2 + b ^ 2 = 361) :
     density (field a s b θ)=361 := by
   simp [field,density,Fin.sum_univ_three,Complex.normSq_ofReal,-Complex.ofReal_cos,
     -Complex.ofReal_sin]
@@ -48,7 +48,7 @@ private theorem even_difference (a s b θ δ : ℝ) (j : Fin 3) :
     <;> ring
 
 /-- Derive the time recurrence for every component from the spatial C19 symbol. -/
-theorem native_balance (a s b k ω h : ℝ) (disp : 1-Real.cos ω=12*h^2*(1-Real.cos k))
+theorem native_balance (a s b k ω h : ℝ) (disp : 1 - Real.cos ω = 12 * h ^ 2 * (1 - Real.cos k))
     (n : ℕ) (i : Site) (j : Fin 3) :
     let q := history a s b k ω
     (q (n+2)).chi i j-2*(q (n+1)).chi i j+(q n).chi i j =
@@ -71,8 +71,8 @@ theorem native_balance (a s b k ω h : ℝ) (disp : 1-Real.cos ω=12*h^2*(1-Real
     (12*(h:ℂ)^2)*(even_difference a s b θ k j) + field a s 0 θ j*c
 
 /-- Full Euler test against independent complex Ψ and χ variations at every site and layer. -/
-theorem free_wave (a s b k ω h : ℝ) (hand : s^2=1) (radius : a^2+b^2=361)
-    (disp : 1-Real.cos ω=12*h^2*(1-Real.cos k)) (n : ℕ) :
+theorem free_wave (a s b k ω h : ℝ) (hand : s ^ 2 = 1) (radius : a ^ 2 + b ^ 2 = 361)
+    (disp : 1 - Real.cos ω = 12 * h ^ 2 * (1 - Real.cos k)) (n : ℕ) :
     let q := history a s b k ω
     EulerStepForSitePotential (Stage1.incidentPotential infiniteGeometry) 1 h (q n) (q (n+1)) (q
       (n+2)) := by
@@ -129,8 +129,8 @@ def circulation (A : ℕ → ℤ → ℂ) (n : ℕ) (z : ℤ) := A n (z+1)-A n z
 /-- Signed differences for an axial transverse Fourier mode. Up to the common
 choice of electric sign and face orientation, these are the two staggered
 curl updates. Both differences are computed from the freely evolving state. -/
-theorem face_pair_update (a s b k ω h : ℝ) (hh : h≠0)
-    (disp : 1-Real.cos ω=12*h^2*(1-Real.cos k)) (j : Fin 3) (n : ℕ) (z : ℤ) :
+theorem face_pair_update (a s b k ω h : ℝ) (hh : h ≠ 0)
+    (disp : 1 - Real.cos ω = 12 * h ^ 2 * (1 - Real.cos k)) (j : Fin 3) (n : ℕ) (z : ℤ) :
     let A := face a s b k ω j
     circulation A (n+1) z-circulation A n z =
       (h:ℂ)*(electric A h n (z+1)-electric A h n z) ∧

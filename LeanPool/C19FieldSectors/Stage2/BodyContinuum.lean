@@ -29,7 +29,7 @@ def cellOf (a : ℝ) (x : PhysicalSpace) : Site := fun j => ⌊x j/a⌋
 
 def vectorOf (i : Site) : PhysicalSpace := WithLp.toLp 2 (fun j => (i j : ℝ))
 
-private theorem floor_error {a : ℝ} (ha : 0<a) (x : PhysicalSpace) :
+private theorem floor_error {a : ℝ} (ha : 0 < a) (x : PhysicalSpace) :
     ‖a • vectorOf (cellOf a x)-x‖ ≤ 2*a := by
   let w := a • vectorOf (cellOf a x)-x
   have sq (j : Fin 3) : (w j)^2≤a^2 := by
@@ -44,7 +44,7 @@ private theorem floor_error {a : ℝ} (ha : 0<a) (x : PhysicalSpace) :
 
 /-- Rounding both the body and the detector to their containing cells
 gives the distance-error bound used in the continuum theorem. -/
-theorem cubic_rounding {a : ℝ} (ha : 0<a) (x y : PhysicalSpace) :
+theorem cubic_rounding {a : ℝ} (ha : 0 < a) (x y : PhysicalSpace) :
     |a*latticeRadius (cellOf a x-cellOf a y)-‖x-y‖| ≤ 4*a := by
   let u := a • vectorOf (cellOf a x)
   let v := a • vectorOf (cellOf a y)
@@ -65,7 +65,7 @@ its containing cell. No clock data enter this allocation. -/
 def cellMass (cell : Ω → Site) (i : Site) := μ.real (cell ⁻¹' {i})
 
 theorem cell_quadrature (cell : Ω → Site) (meas : Measurable cell) (cut : Finset Site)
-    (inside : ∀ x,cell x∈cut) (f : Site → ℝ) :
+    (inside : ∀ x, cell x ∈ cut) (f : Site → ℝ) :
     ∑ i ∈ cut, f i*cellMass μ cell i = ∫ x,f (cell x) ∂μ := by
   classical
   let term := fun (i : Site) => (cell ⁻¹' {i}).indicator (fun _ : Ω => f i)
@@ -87,8 +87,8 @@ theorem cell_quadrature (cell : Ω → Site) (meas : Measurable cell) (cut : Fin
 
 /-- The C19 Green kernel in fixed physical distance units. -/
 theorem scaled_green (spacing : ℕ → ℝ) (offset : ℕ → Site) (steps : ∀ n,0<spacing n)
-    (refineMesh : Tendsto spacing atTop (𝓝 0)) {d : ℝ} (hp : 0<d)
-    (separation : Tendsto (fun n => spacing n*latticeRadius (offset n)) atTop (𝓝 d)) :
+    (refineMesh : Tendsto spacing atTop (𝓝 0)) {d : ℝ} (hp : 0 < d)
+    (separation : Tendsto (fun n => spacing n * latticeRadius (offset n)) atTop (𝓝 d)) :
     Tendsto (fun n => c19SliceKernel (offset n)/spacing n) atTop (𝓝 ((1/(4*Real.pi))/d)) := by
   let radius := fun n => latticeRadius (offset n)
   have inv := tendsto_inv_nhdsGT_zero.comp
@@ -111,14 +111,14 @@ theorem scaled_green (spacing : ℕ → ℝ) (offset : ℕ → Site) (steps : �
 /-- The inverse of the positive Laplacian, integrated against compact source mass.
 This estimate also covers an interior detector where inverse distance is integrable. -/
 theorem kernel_limit (cell : ℕ → Ω → Site) (meas : ∀ n, Measurable (cell n))
-    (cut : ℕ → Finset Site) (inside : ∀ n x, cell n x∈cut n)
-    (detector : ℕ → Site) (a : ℕ → ℝ) (ap : ∀ n,0<a n)
+    (cut : ℕ → Finset Site) (inside : ∀ n x, cell n x ∈ cut n)
+    (detector : ℕ → Site) (a : ℕ → ℝ) (ap : ∀ n, 0 < a n)
     (mesh : Tendsto a atTop (𝓝 0))
-    (distance : Ω → ℝ) (positive : ∀ᵐ x ∂μ, 0<distance x)
+    (distance : Ω → ℝ) (positive : ∀ᵐ x ∂μ, 0 < distance x)
     (integrableInv : Integrable (fun x => (distance x)⁻¹) μ)
-    (C : ℝ) (hc : 1≤C)
-    (rounding : ∀ n,∀ᵐ x ∂μ,
-      |a n*latticeRadius (detector n-cell n x)-distance x| ≤ C*a n) :
+    (C : ℝ) (hc : 1 ≤ C)
+    (rounding : ∀ n, ∀ᵐ x ∂μ,
+      |a n * latticeRadius (detector n - cell n x) - distance x| ≤ C * a n) :
     Tendsto (fun n => potential (cut n) (cellMass μ (cell n)) (detector n)/a n/χref) atTop
       (𝓝 (∫ x,(12*D/χref)/(4*Real.pi*(12*D)*distance x) ∂μ)) := by
   classical
@@ -170,7 +170,7 @@ theorem kernel_limit (cell : ℕ → Ω → Site) (meas : ∀ n, Measurable (cel
 def cover (R a : ℝ) : Finset Site :=
   Finset.Icc (fun _ => ⌊-R/a⌋) (fun _ => ⌊R/a⌋)
 
-theorem in_cover {R a : ℝ} (ha : 0<a) (x : PhysicalSpace) (hx : ‖x‖≤R) :
+theorem in_cover {R a : ℝ} (ha : 0 < a) (x : PhysicalSpace) (hx : ‖x‖ ≤ R) :
     cellOf a x ∈ cover R a := by
   unfold cover
   apply Finset.mem_Icc.mpr
@@ -193,7 +193,7 @@ private theorem cell_meas (X : Ω → PhysicalSpace) (hX : Measurable X) (a : �
 The measure μ specifies how the source material is distributed in space.
 The actual first-order energy carried by each cell is measured from its native layers. -/
 theorem extended_body (X : Ω → PhysicalSpace) (hX : Measurable X) (R : ℝ)
-    (bounded : ∀ x, ‖X x‖ ≤ R) (a : ℕ → ℝ) (ap : ∀ n, 0<a n)
+    (bounded : ∀ x, ‖X x‖ ≤ R) (a : ℕ → ℝ) (ap : ∀ n, 0 < a n)
     (mesh : Tendsto a atTop (𝓝 0)) (t : ℕ) :
     let u n := bodyProfile μ X R (a n)
     (∀ n, ∀ᶠ s : ℝ in 𝓝 0, Stage1.FreelyEvolves (1/19) (bodyHistory (u n) (s/a n)) ∧
@@ -226,9 +226,9 @@ theorem extended_body (X : Ω → PhysicalSpace) (hX : Measurable X) (R : ℝ)
 /-- Continuous bounded test functions read the same source measure in the mesh limit.
 A physical cell mass is its measured energy derivative times the mesh spacing. -/
 theorem continuum_energy (X : Ω → PhysicalSpace) (hX : Measurable X) (R : ℝ)
-    (bounded : ∀ x, ‖X x‖ ≤ R) (a : ℕ → ℝ) (ap : ∀ n, 0<a n)
+    (bounded : ∀ x, ‖X x‖ ≤ R) (a : ℕ → ℝ) (ap : ∀ n, 0 < a n)
     (mesh : Tendsto a atTop (𝓝 0)) (t : ℕ) (f : PhysicalSpace → ℝ)
-    (hf : Continuous f) (B : ℝ) (bound : ∀ z, |f z|≤B) :
+    (hf : Continuous f) (B : ℝ) (bound : ∀ z, |f z| ≤ B) :
     Tendsto (fun n => ∑ j ∈ cover R (a n), f (a n • vectorOf j) *
       cellEnergy (bodyProfile μ X R (a n)) (a n) t j) atTop
       (𝓝 ((12*D/χref)*(∫ x, f (X x) ∂μ))) := by
@@ -257,9 +257,9 @@ theorem continuum_energy (X : Ω → PhysicalSpace) (hX : Measurable X) (R : ℝ
 the C19 clock curvature integrated over physical cells. Source cells and
 their boundary all use the same stencil and the same coefficient. -/
 theorem weak_clock_equation (X : Ω → PhysicalSpace) (hX : Measurable X) (R : ℝ)
-    (bounded : ∀ x, ‖X x‖ ≤ R) (a : ℕ → ℝ) (ap : ∀ n, 0<a n)
+    (bounded : ∀ x, ‖X x‖ ≤ R) (a : ℕ → ℝ) (ap : ∀ n, 0 < a n)
     (mesh : Tendsto a atTop (𝓝 0)) (t : ℕ) (f : PhysicalSpace → ℝ)
-    (hf : Continuous f) (B : ℝ) (bf : ∀ z, |f z|≤B) :
+    (hf : Continuous f) (B : ℝ) (bf : ∀ z, |f z| ≤ B) :
     let u n := bodyProfile μ X R (a n)
     Tendsto (fun n => ∑ i ∈ cover R (a n), f (a n • vectorOf i) *
       ((FlatClock.L (cellDent (u n) (a n) t) i/(a n)^2)*(a n)^3)) atTop
