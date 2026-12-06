@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Finite reference design and inverse from supplied projected Bloch data
+  description: An explicit common reference bank for dimension at least three recovers
+    complex coefficients and positive gains from supplied reference-line Haar powers
+    and complete centered third jets on the designated proper spans.
+  authors:
+  - Mark Gladden
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 35R30
+  - 42B05
+sources:
+- title: Finite reference designs for inverse Bloch spectroscopy
+  id: https://github.com/VanGogh7777/c180-lean/tree/bc419e2f4ab56ac21fe40be59642ff757dd0bf08
+  relationship: formalizes
+related_formalizations:
+- name: VanGogh7777/c180-lean
+  id: https://github.com/VanGogh7777/c180-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: bc419e2f4ab56ac21fe40be59642ff757dd0bf08.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C180.Generic.actual_projected_jet_bank_inverse
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

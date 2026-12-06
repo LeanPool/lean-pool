@@ -133,13 +133,6 @@ There are two paths:
 
 Either way the result must pass CI (build, linters, and quality checks — see [Linting and testing](#linting-and-testing)) and an [LLM review](.github/REVIEW_RULES.md) of fit and significance. Accepted projects must be `sorry`-free, introduce no axioms beyond `Classical.choice`/`propext`/`Quot.sound`, and avoid `unsafe`/`partial`. Each project card must also declare its **provenance** — who wrote the Lean proofs — as `human` (written by people), `AI` (mostly produced by an AI system), or `mix` (both contributed substantially). (Every PR gets an automatic proof-profile comment, refreshed after pushes and available on demand via `/profile`. It is informational, not a gate: added files get an absolute profile, while modified files get a base→head compile-cost comparison — useful for checking that a refactor doesn't regress compile time.)
 
-Put a `formalization.yaml` at the top level of the project's directory using the
-[formalization.yaml v0.4 schema](https://github.com/mathlib-initiative/formalization.yaml/tree/99c678e569c7c4c0772db297c5ddd5e4c9b6322e)
-used by Palomar. From the repository root, run
-`PYTHONPATH=python uv run --project python --locked python -m lean_pool.formalization --initialize`
-to fill missing files from their project cards. Review the sources, contributor credits,
-automation, and review status before committing. CI requires and validates each project's file.
-
 ## Dev setup
 
 Requires Lean (via [`elan`](https://leanprover-community.github.io/install/), with the toolchain pinned in [`lean-toolchain`](lean-toolchain)) and Python 3.13+ with [`uv`](https://docs.astral.sh/uv/).
@@ -186,3 +179,12 @@ Every new file also has a memory budget. CI compiles four files at once on a 16 
 - **Logging.** Use loggers in library code; CLI entry points may print user-facing output.
 - **Python.** Absolute imports at the top of the file; modern type hints (`|`, built-in `list`/`dict`); module-level and Google-style function docstrings.
 - **Lean.** See [`.github/CODE_QUALITY.md`](.github/CODE_QUALITY.md).
+
+## Formalization metadata
+
+Put a `formalization.yaml` at the top level of the project's directory using the
+[formalization.yaml v0.4 schema](https://github.com/mathlib-initiative/formalization.yaml/tree/99c678e569c7c4c0772db297c5ddd5e4c9b6322e)
+used by Palomar. From the repository root, run
+`PYTHONPATH=python uv run --project python --locked python -m lean_pool.formalization --initialize`
+to fill missing files from their project cards. Review the sources, contributor credits,
+automation, and review status before committing. CI requires and validates each project's file.
