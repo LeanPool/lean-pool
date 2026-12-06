@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Circular-arc graphs are chromatic-choosable
+  description: Proves Tao's theorem that every finite circular-arc graph has list
+    chromatic number equal to its chromatic number, which settles the Prowse–Woodall
+    conjecture and MathOverflow question 456166. A k-colourable circular-arc graph
+    is k-choosable. The proof follows Tao's argument via a coefficient formula for
+    multivariate polynomials (an equal-size case of Schauz's formula), a graph polynomial
+    built from extended arcs, and Mathlib's combinatorial Nullstellensatz. Extended
+    arcs are encoded as strict minimisers of the forward distance within a colour
+    class. The headline statement is also restated with arcs of AddCircle 1, Mathlib's
+    chromatic number and a list chromatic number defined from scratch.
+  authors:
+  - Ming-Chih Kao
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C15
+sources:
+- title: List colouring of circular-arc graphs
+  id: https://arxiv.org/abs/2611.20947
+  relationship: formalizes
+  authors:
+  - R. Tao
+related_formalizations:
+- name: koolkao/tao-circular-arc-lean
+  id: https://github.com/koolkao/tao-circular-arc-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 9caa3a4b6f3a6573e2c131ed03342c025069d401.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: CircularArcChoosability.isKChoosable_of_colorable
+  - declaration: CircularArcChoosability.tao_theorem_1_1
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

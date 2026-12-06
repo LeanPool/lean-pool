@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Quartic-over-logarithmic lower bound for rational permanent formulas
+  description: Proves that every valid rational arithmetic formula over the complex
+    numbers computing the n-by-n permanent, for n at least 32, has at least n^4 /
+    (192 log_2 n) variable leaves. The development derives the bound through coefficient-field
+    transcendence degree, Jacobian minors, matching-polynomial identities, and a cyclic
+    block decomposition.
+  authors:
+  - Dean Cureton
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 68Q17
+  - 68Q25
+  - 15A15
+sources:
+- title: Ten Advances in Mathematics and Theoretical Computer Science
+  id: https://github.com/openai/ten-proofs
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: openai/ten-proofs
+  id: https://github.com/openai/ten-proofs
+  relationship: adapts
+  note: 'Source revision recorded on import: 94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: PermanentFormulaLowerBound.permanent_rational_formula_logarithmic_lower_bound
+  - declaration: PermanentFormulaLowerBound.permanent_rational_formula_lower_bound
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records substantial human and AI contributions to the proofs.
+    Upstream automation credits: OpenAI.'
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Free linearized Dirac sector from a reciprocal C19 lattice action
+  description: Machine-checks a single proof chain from a declared reciprocal two-field
+    action on directed C19 cubic geometry to a free linearized Dirac sector. The current
+    sixth-power-plus-chi-spring action is a nonlinear extension of the retained quartic
+    reference action; their proved equality is restricted to the selected uniform-vacuum
+    transverse family. The chain derives the action's first variation, proves the
+    simultaneous two-profile Hessian, constructs a lossless four-component readout
+    and cubical Clifford factorization, and proves the covariant free Dirac residual
+    with explicit finite-lattice and centered-time remainders. Downstream results
+    cover scoped Lorentz, spin-one-half, spectral, free-spinor, bilinear, helicity,
+    Gordon, and propagator identities. The endpoint is not a nonlinear localized or
+    interacting electron.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 81Q05
+  - 15A66
+  - 65M06
+  - 81R20
+sources:
+- title: Lean LFM-to-Dirac Derivation
+  id: https://github.com/gpartin/LeanDiracDerivation/tree/4235b8fa94d3e362d08a57a2dd18d89496fd3a2f
+  relationship: formalizes
+  authors:
+  - G. D. Partin
+related_formalizations:
+- name: gpartin/LeanDiracDerivation
+  id: https://github.com/gpartin/LeanDiracDerivation
+  relationship: adapts
+  note: 'Source revision recorded on import: 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanDirac.complete_dirac_derivation
+  - declaration: LeanDirac.substrate_action_mode_to_free_dirac
+  - declaration: LeanDirac.substrate_action
+  - declaration: LeanDirac.substrate_action_variation
+  - declaration: LeanDirac.substrate_transverse_action_compatibility
+  - declaration: LeanDirac.periodic_modal_action_hessian
+  - declaration: LeanDirac.cubical_vector_bivector_isometry
+  - declaration: LeanDirac.kinetic_metric_classification
+  - declaration: LeanDirac.equal_inherited_metric_forces_B_one
+  - declaration: LeanDirac.reference_radial_response
+  - declaration: LeanDirac.cubical_flavor_classification
+  - declaration: LeanDirac.lorentz_spin_half_from_native_action
+  - declaration: LeanDirac.complete_covariant_observables
+  - declaration: LeanDirac.covariant_observable_fierz_completeness
+  - declaration: LeanDirac.covariant_observable_on_shell_pauli_lubanski_spin_half
+  - declaration: LeanDirac.free_fermion_no_global_exact_local_oriented_root
+  - declaration: LeanDirac.free_fermion_absolute_energy_scale_not_selected
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

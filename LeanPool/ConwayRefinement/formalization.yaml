@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Conway refinement for omnific integers
+  description: 'Proves multiplicative refinement for omnific integers: every equality
+    ab = cd admits a two-by-two factor refinement. Develops factorization and refinement
+    of generalized power-series integer parts and connects these to surreal-number
+    and standalone Mathlib formulations.'
+  authors:
+  - Dan Abramov
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 06A05
+  - 13F25
+sources:
+- title: Conway refinement for omnific integers
+  id: https://github.com/gaearon/conway-refinement
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: gaearon/conway-refinement
+  id: https://github.com/gaearon/conway-refinement
+  relationship: adapts
+  note: 'Source revision recorded on import: 264445c93b78554c408e99e4e7f663693b4e91ab.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ConwayRefinement.Palomar.conwayRefinement
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

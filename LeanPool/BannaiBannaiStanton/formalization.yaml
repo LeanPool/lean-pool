@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Bannai-Bannai-Stanton Bound on Distance Sets
+  description: 'Formalizes the Bannai-Bannai-Stanton theorem: a distance set `S` in
+    `ℝ^d` realizing `s` distinct distances has size at most `Nat.choose (d + s) s`.
+    Follows the short polynomial-method proof of Petrov and Pohoata via a generalized
+    Croot-Lev-Pach rank lemma, with auxiliary results on the diagonal linear-independence
+    argument for polynomials, monomial counting of bounded degree, and a rank bound
+    for sums of matrices.'
+  authors:
+  - Antoine du Fresne von Hohenesche
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 52C10
+  - 05B30
+sources:
+- title: The Bannai-Bannai-Stanton Bound on Distance Sets
+  id: https://github.com/AntoineduFresne/Bannai-Bannai-Stanton_Theorem
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: AntoineduFresne/Bannai-Bannai-Stanton_Theorem
+  id: https://github.com/AntoineduFresne/Bannai-Bannai-Stanton_Theorem
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: BannaiBannaiStanton.bannai_bannai_stanton_bound
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

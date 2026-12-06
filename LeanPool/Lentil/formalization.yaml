@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: 'Lentil: Temporal Logic of Actions in Lean 4'
+  description: A shallow embedding of Leslie Lamport's Temporal Logic of Actions (TLA)
+    in Lean 4, with the temporal modalities, standard propositional and temporal proof
+    rules, weak-fairness and leads-to reasoning, and an interactive proof mode for
+    TLA judgments.
+  authors:
+  - Qiyuan Zhao
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 03B44
+  - 68Q60
+sources:
+- title: 'Lentil: Temporal Logic of Actions in Lean 4'
+  id: https://github.com/verse-lab/Lentil
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: verse-lab/Lentil
+  id: https://github.com/verse-lab/Lentil
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: TLA.always
+  - declaration: TLA.eventually
+  - declaration: TLA.always_induction
+  - declaration: TLA.wf1
+  - declaration: TLA.wf_as_leads_to
+  - declaration: TLA.leads_to_trans
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

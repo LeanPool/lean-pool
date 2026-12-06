@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Same-support feasibility for finite-ring fermions
+  description: For faithful translation-invariant number-conserving Gaussian states
+    on a finite CAR ring and 1 ≤ r ≤ N, four-way equivalence between nonzero stationary
+    noise from supported jumps, whole-circle balance, normalized Gram feasibility,
+    and a same-support linear bath with strictly positive noise.
+  authors:
+  - Mark Gladden
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 81S22
+  - 47N50
+sources:
+- title: 'Strict support constraints on quantum equilibrium: fermionic interpolation
+    and spin-chain witnesses'
+  id: https://github.com/VanGogh7777/c174-lean/tree/a8657acc5f2738ffde8c8118110458baa762892c
+  relationship: formalizes
+related_formalizations:
+- name: VanGogh7777/c174-lean
+  id: https://github.com/VanGogh7777/c174-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: a8657acc5f2738ffde8c8118110458baa762892c.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C174Headline.same_support_feasibility
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

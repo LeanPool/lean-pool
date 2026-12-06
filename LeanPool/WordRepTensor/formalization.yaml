@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Non-word-representability of tensor products of Mycielski graphs
+  description: 'Answers three questions of Alshammari about word-representability
+    of tensor products of graphs built from odd cycles. Induced embeddings settle
+    the products with odd wheels, and a seven-vertex orientation certificate rules
+    out word representations of the mixed and extended Mycielski products.
+
+    '
+  authors:
+  - Horace Dong
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C76
+  - 05C62
+sources:
+- title: Tensor products of Mycielskians of odd cycles with odd wheels and with extended
+    Mycielskians of odd cycles are not word-representable
+  id: https://github.com/Horace-Maxwell/ai4math-results/blob/65dd8899dfe1abf289282f141222057d5593ca02/papers/wordrep-tensor/note.pdf
+  relationship: formalizes
+related_formalizations:
+- name: Horace-Maxwell/ai4math-results
+  id: https://github.com/Horace-Maxwell/ai4math-results
+  relationship: adapts
+  note: 'Source revision recorded on import: 65dd8899dfe1abf289282f141222057d5593ca02.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: WordRepTensor.not_wordRepresentable_mycielskian_tensor_wheel
+  - declaration: WordRepTensor.not_wordRepresentable_extended_tensor_wheel
+  - declaration: WordRepTensor.not_wordRepresentable_mycielskian_tensor_extended
+  - declaration: WordRepTensor.not_wordRepresentable_extended_tensor_extended
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

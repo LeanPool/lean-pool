@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Partial Combinatory Algebras
+  description: Formalises partial combinatory algebras with the K/S combinators, programming
+    combinators, the free combinatory algebra, and the graph model.
+  authors:
+  - Andrej Bauer
+  license: MIT
+classification:
+  msc2020:
+  - 03B40
+  - 03D75
+sources:
+- title: 'Realizability: An Introduction to its Categorical Side'
+  id: https://doi.org/10.1016/S0049-237X(08)80003-1
+  relationship: formalizes
+  authors:
+  - Jaap van Oosten
+related_formalizations:
+- name: andrejbauer/partial-combinatory-algebras
+  id: https://github.com/andrejbauer/partial-combinatory-algebras
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.PartialCombinatoryAlgebras.PCA
+  - declaration: LeanPool.PartialCombinatoryAlgebras.CA
+  - declaration: LeanPool.PartialCombinatoryAlgebras.FreeCA
+  - declaration: LeanPool.PartialCombinatoryAlgebras.GraphModel.isCA
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

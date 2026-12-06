@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Escauriaza–Seregin–Šverák and Ladyzhenskaya–Prodi–Serrin regularity
+  description: 'Endpoint and Serrin regularity criteria for three-dimensional incompressible
+    Navier–Stokes Leray–Hopf solutions: bounded L-infinity-in-time L3 velocity implies
+    L5 integrability, uniqueness, and a smooth representative on positive times including
+    the final time. Includes local endpoint regularity, both Carleman inequalities,
+    spatial unique continuation, and half-space backward uniqueness. Retains the complete
+    ESS production formalization.'
+  authors:
+  - Scott Armstrong
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 35Q30
+  - 35B65
+  - 35B60
+sources:
+- title: Escauriaza–Seregin–Šverák and Ladyzhenskaya–Prodi–Serrin regularity
+  id: https://github.com/scottnarmstrong/EscauriazaSereginSverak/tree/ae1a0e46086b9b16179dea76b41da10b01845151
+  relationship: formalizes
+related_formalizations:
+- name: scottnarmstrong/EscauriazaSereginSverak
+  id: https://github.com/scottnarmstrong/EscauriazaSereginSverak
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ESS.essSmooth
+  - declaration: ESS.ladyzhenskayaProdiSerrin
+  - declaration: ESS.serrinCriterion
+  - declaration: ESS.essLocal
+  - declaration: ESS.essGlobal
+  - declaration: ESS.essL5Unique
+  - declaration: ESS.uniqueContinuation
+  - declaration: ESS.backwardUniqueness
+  - declaration: ESS.carlemanGaussian
+  - declaration: ESS.carlemanHalfSpace
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

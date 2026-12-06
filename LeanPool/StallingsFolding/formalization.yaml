@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Verified Stallings folding for finitely generated subgroups of F2
+  description: Constructs a finite inverse automaton recognizing the subgroup generated
+    by any finite list of signed words in the rank-two free group. Proves exact subgroup
+    preservation and correctness of canonical reduced-word membership testing. Reusable
+    infrastructure includes inverse-automaton walks, reduction-compatible traversal,
+    finite fold congruences, coset potentials, flower graphs, and basis roses. Folding
+    uses exhaustive finite search over Boolean relations; no complexity bound, core
+    pruning, subgroup basis, intersection, or index algorithm is claimed.
+  authors:
+  - Arthur Freitas Ramos
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 20E05
+  - 68Q45
+  - 03B35
+sources:
+- title: Verified finite automata for finitely generated subgroups of F2
+  id: https://github.com/Arthur742Ramos/stallings-folding/tree/117dde0a8415d3da1787e15ad22a6223a744432d
+  relationship: formalizes
+related_formalizations:
+- name: Arthur742Ramos/stallings-folding
+  id: https://github.com/Arthur742Ramos/stallings-folding
+  relationship: adapts
+  note: 'Source revision recorded on import: 117dde0a8415d3da1787e15ad22a6223a744432d.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Stallings.folded_recognizer_exists
+  - declaration: Stallings.foldWords_loopSubgroup_eq_generatorSubgroup
+  - declaration: Stallings.foldedMembershipTest_eq_true_iff
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

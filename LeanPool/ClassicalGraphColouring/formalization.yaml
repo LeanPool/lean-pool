@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Classical graph colouring through lists, orientations and spectra
+  description: Proves Kőnig's edge-colouring theorem for finite bipartite simple graphs
+    by reusing Lean Pool's Vizing partial-colouring and Kempe-chain infrastructure.
+    A stable-matching theorem for strict preferences and incomplete acceptability
+    lists supplies kernels for Galvin's orientation of the line graph. This gives
+    list edge colouring from lists of size at least the maximum degree and the Dinitz
+    array theorem. Gallai–Hasse–Roy–Vitaver relates graph colourings to directed paths
+    (with a bridge to Lean Pool's digraph simple-path API), while Wilf's and Hoffman's
+    eigenvalue bounds control the chromatic and independence numbers. Two interface
+    corollaries turn the spectral colouring bounds into directed-path bounds. Existing
+    Vizing, matching-cover, poset and equitable-colouring results are reused or left
+    in their established Lean Pool projects rather than copied.
+  authors:
+  - Juan Pablo Traverso Gianini
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C15
+  - 05C70
+  - 91B68
+  - 05C50
+sources:
+- title: The List Chromatic Index of a Bipartite Multigraph
+  id: https://doi.org/10.1006/jctb.1995.1011
+  relationship: formalizes
+  authors:
+  - Fred Galvin
+related_formalizations:
+- name: jtraverso/galvin-dinitz
+  id: https://github.com/jtraverso/galvin-dinitz
+  relationship: adapts
+  note: 'Source revision recorded on import: 0aa98fc17e1e96ec408f7bad3198ce37a08d26fc.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Galvin.galvin
+  - declaration: SpectralBounds.hoffman_chromatic
+  - declaration: Konig.lineGraph_colorable_of_colorable_two
+  - declaration: Konig.lineGraph_chromaticNumber_of_colorable_two
+  - declaration: Galvin.gale_shapley
+  - declaration: Galvin.dinitz
+  - declaration: GallaiRoy.colorable_of_orientation
+  - declaration: GallaiRoy.exists_orientation_of_colorable
+  - declaration: SpectralBounds.average_degree_le
+  - declaration: SpectralBounds.le_maxDegree
+  - declaration: SpectralBounds.wilf
+  - declaration: SpectralBounds.hoffman_ratio
+  - declaration: ClassicalGraphColouring.hoffman_le_directed_path_bound
+  - declaration: ClassicalGraphColouring.exists_orientation_of_wilf_bound
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

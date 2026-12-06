@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Counterexample to Goemans' unsplittable-flow cost conjecture
+  description: Refutes Goemans' cost conjecture for single-source unsplittable flow,
+    Conjecture 1.3 of Traub, Vargas Koch, and Zenklusen's paper. A simple, loopless,
+    acyclic graph with seven vertices and nine arcs admits a splittable flow of cost
+    58, but every unsplittable routing within the additive maximum-demand capacity
+    bound costs at least 60, attained by an explicit routing. The development proves
+    completeness of the walk enumeration and transfers the refutation from integers
+    to any linearly ordered commutative ring, including the rationals and reals. Jason
+    Hickey directed Claude's formal verification of the counterexample discovered
+    by Dmitry Rybin with GPT-5.6 Pro; upstream also acknowledges Katherine Schlitz.
+    Planarity is not part of the formalized claim.
+  authors:
+  - Jason Hickey
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 90C35
+  - 05C21
+sources:
+- title: A verified counterexample to Goemans' cost conjecture
+  id: https://arxiv.org/abs/2308.02651
+  relationship: formalizes
+  authors:
+  - Jason Hickey
+related_formalizations:
+- name: jyh/dinitz-verify
+  id: https://github.com/jyh/dinitz-verify
+  relationship: adapts
+  note: 'Source revision recorded on import: ffba3523f0edd14be3460d039f22a6b98c02fd9e.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: GoemansFlow.goemans_cost_conjecture_false
+  - declaration: GoemansFlow.not_GoemansCostConjectureFull
+  - declaration: GoemansFlow.optimum_is_sixty
+  - declaration: GoemansFlow.fractional_cost
+  - declaration: GoemansFlow.path_complete
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

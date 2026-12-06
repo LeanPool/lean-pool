@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Decidability of the Sigma-one theory of non-structural subtyping
+  description: Computable decision procedures for Boolean combinations of existential
+    and universal non-structural subtype sentences, with one constructor of arbitrary
+    finite arity and variance, over finite, regular, and arbitrary trees. Includes
+    disjunctive entailment, finite-countermodel transfer under finite satisfiability,
+    automata, word compression, and an elementary total-length bound for holes of
+    finite-state structural readers over finite alphabets.
+  authors:
+  - Yaoyu Zhao
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 03B25
+  - 68N18
+  - 68Q45
+sources:
+- title: Decidability of the Sigma-one theory of non-structural subtyping
+  id: https://github.com/noti0na1/deci-sigma1/tree/4d1702fd657be4d7bb3203e2e7302856353124c7
+  relationship: formalizes
+related_formalizations:
+- name: noti0na1/deci-sigma1
+  id: https://github.com/noti0na1/deci-sigma1
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: DeciSigma1.decideBooleanSentence
+  - declaration: DeciSigma1.booleanSentence_regular_iff
+  - declaration: DeciSigma1.decideBooleanSentenceTopFree
+  - declaration: DeciSigma1.exists_small_hole
+  - declaration: DeciSigma1.smallHoleBound_le
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

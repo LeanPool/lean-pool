@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: New Foundations refutes the Weak Partition Principle
+  description: Constructs a formal first-order derivation of the negation of the Weak
+    Partition Principle from New Foundations, with extensionality and the full integer-stratified
+    comprehension schema. Proves full deductive equivalence with Metamath's Hailperin-derived
+    finite presentation, including its added singleton axiom. Replays the source proof
+    through nominal syntax, explicit freshness certificates, and a de Bruijn calculus.
+    Includes reusable first-order soundness and completeness, stratification, lowering,
+    and proof-translation infrastructure. This is a derivability theorem; it does
+    not assert the consistency of New Foundations.
+  authors:
+  - Elliot Glazer
+  - NFNotWPP contributors
+  - Jesse Michael Han
+  - Floris van Doorn
+  - Ian Klatzco
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 03E70
+  - 03B35
+sources:
+- title: NF proves not-WPP, source-complete Lean formalization
+  id: https://github.com/elliotglazer/nf-not-wpp/tree/fa58a7a895a73422042e167391c78e9149979913
+  relationship: formalizes
+related_formalizations:
+- name: elliotglazer/nf-not-wpp
+  id: https://github.com/elliotglazer/nf-not-wpp
+  relationship: adapts
+  note: 'Source revision recorded on import: fa58a7a895a73422042e167391c78e9149979913.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: NFChoice.Foundation.NFStandard.NF_proves_not_WPP
+  - declaration: NFChoice.Foundation.NFStandard.nf_hailperin_deductivelyEquivalent
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

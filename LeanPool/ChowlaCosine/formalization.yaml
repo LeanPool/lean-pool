@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A counterexample to Chowla's cosine conjecture
+  description: Constructs arbitrarily large finite sets of positive integers whose
+    cosine sums stay above any prescribed negative multiple of the square root of
+    their cardinality at every real angle. The proof develops a Mellin transform calculation
+    for a Bessel integral, prime-square Gauss sums, and a discrepancy-based rounding
+    argument with a discrete interpolation bound.
+  authors:
+  - Shengtong Zhang
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 42A05
+  - 11L03
+  - 11K38
+sources:
+- title: A prime-square counterexample to Chowla's cosine conjecture
+  id: https://github.com/shengtongz/chowla-cosine-counterexample/blob/23b05e1a1668ee82b595de99a9e870db95adb927/manuscript/chowla_prime_square.pdf
+  relationship: formalizes
+related_formalizations:
+- name: shengtongz/chowla-cosine-counterexample
+  id: https://github.com/shengtongz/chowla-cosine-counterexample
+  relationship: adapts
+  note: 'Source revision recorded on import: 23b05e1a1668ee82b595de99a9e870db95adb927.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ChowlaOpus.main_theorem
+  - declaration: Erdos510.erdos_510
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

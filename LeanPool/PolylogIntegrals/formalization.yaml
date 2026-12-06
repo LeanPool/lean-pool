@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Polylogarithms and sixteen log-trigonometric integral identities
+  description: Formalizes the sixteen A-series identities from rainrzk's PolyLog Integrals
+    tutorial, together with reusable real and complex polylogarithm series, absolute
+    convergence on the closed unit disk, differentiation, duplication, Euler reflection
+    and Landen identities, logarithmic moments, Fubini kernels and radial integration
+    machinery. The formulas involve Catalan's constant, zeta(3), Li_4(1/2) and Im
+    Li_3((1+i)/2). These are classical identities, not new informal results. A004
+    uses the corrected factor pi^2/24; A014 uses a proved expression entirely inside
+    the unit disk, replacing the tutorial's invalid series expansion. A015 uses radial
+    differentiation instead of a half-disc contour integral. The formalization was
+    materially completed on 2026-10-01 at 00:01:57 UTC. The 2022 informal tutorial
+    is older; the eligibility date is that of the completed Lean proofs.
+  authors:
+  - rainrzk
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 33B30
+  - 26A36
+  - 30B10
+sources:
+- title: LeanPolyLog, completed formalization of PolyLog Integrals
+  id: https://github.com/rainrzk/LeanPolyLog/tree/056b7b42fd1a26f241e2945c67ae821ec5bdc49b
+  relationship: formalizes
+related_formalizations:
+- name: rainrzk/LeanPolyLog
+  id: https://github.com/rainrzk/LeanPolyLog
+  relationship: adapts
+  note: 'Source revision recorded on import: 056b7b42fd1a26f241e2945c67ae821ec5bdc49b.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPolyLog.Proofs.A016
+  - declaration: LeanPolyLog.Proofs.A001
+  - declaration: LeanPolyLog.Proofs.A002
+  - declaration: LeanPolyLog.Proofs.A003
+  - declaration: LeanPolyLog.Proofs.A004
+  - declaration: LeanPolyLog.Proofs.A005
+  - declaration: LeanPolyLog.Proofs.A006_cos
+  - declaration: LeanPolyLog.Proofs.A006_sin
+  - declaration: LeanPolyLog.Proofs.A007
+  - declaration: LeanPolyLog.Proofs.A008
+  - declaration: LeanPolyLog.Proofs.A009
+  - declaration: LeanPolyLog.Proofs.A010
+  - declaration: LeanPolyLog.Proofs.A011
+  - declaration: LeanPolyLog.Proofs.A012
+  - declaration: LeanPolyLog.Proofs.A013
+  - declaration: LeanPolyLog.Proofs.A014
+  - declaration: LeanPolyLog.Proofs.A015
+  - declaration: LeanPolyLog.Dilog.hasDerivAt_Li_succ
+  - declaration: LeanPolyLog.Dilog.Li_two_add_Li_two_div_sub_one
+  - declaration: LeanPolyLog.Arcsin.integral_Lir_div_mul_sqrt
+  - declaration: LeanPolyLog.Radial.integral_im_logCube
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

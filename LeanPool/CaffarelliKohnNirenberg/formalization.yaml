@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Caffarelli–Kohn–Nirenberg partial regularity
+  description: 'Partial regularity for three-dimensional incompressible Navier–Stokes
+    suitable weak solutions with locally L^q forcing, q > 5/2: quantitative epsilon
+    regularity and vanishing parabolic one-dimensional Hausdorff measure of the singular
+    set. Includes the supporting Sobolev, singular integral, pressure, heat-potential
+    and parabolic Morrey infrastructure, equivalence of suitable-solution formulations,
+    and a nonzero shear-flow example. Includes the completed Leray, pressure, and
+    linear regularity support needed by further Navier–Stokes regularity projects.'
+  authors:
+  - Scott Armstrong
+  - Vlad Vicol
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 35Q30
+  - 35B65
+  - 42B20
+  - 28A78
+sources:
+- title: Caffarelli–Kohn–Nirenberg partial regularity
+  id: https://github.com/scottnarmstrong/CaffarelliKohnNirenberg/tree/381d658ead0f03a18361965cc0427ce3fa5844ab
+  relationship: formalizes
+related_formalizations:
+- name: scottnarmstrong/CaffarelliKohnNirenberg
+  id: https://github.com/scottnarmstrong/CaffarelliKohnNirenberg
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: CKN.caffarelliKohnNirenberg
+  - declaration: CKN.epsilonRegularityL3
+  - declaration: CKN.epsilonRegularityGradient
+  - declaration: CKN.isSuitableWeakSolution_iff_integrable
+  - declaration: CKN.isSuitableWeakSolutionIntegrable_shearFlow
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

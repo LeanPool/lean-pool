@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Kloosterman–Weil bounds via Carlitz and Stepanov
+  description: Proves the classical prime Kloosterman–Weil bound by extension-field
+    recurrences and auxiliary-polynomial point counts. Develops exact CRT factorization,
+    squarefree bounds with a unit first coefficient, and centered incomplete reciprocal-phase
+    bounds at the reduced modulus.
+  authors:
+  - Charlie Dorsey
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11L05
+  - 11T23
+sources:
+- title: Weil Bounds Toolkit
+  id: https://github.com/charliedorsey/weil-bounds-toolkit/tree/7adcd23667b063ae54cc0e8707c89ce259e8fd31
+  relationship: formalizes
+related_formalizations:
+- name: charliedorsey/weil-bounds-toolkit
+  id: https://github.com/charliedorsey/weil-bounds-toolkit
+  relationship: adapts
+  note: 'Source revision recorded on import: 7adcd23667b063ae54cc0e8707c89ce259e8fd31.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: KloostermanWeil.weil1948_bound
+  - declaration: KloostermanWeil.kloostermanUnitSum_crt
+  - declaration: KloostermanWeil.centeredReducedIntervalSum_bound
+  - declaration: KloostermanWeil.squarefreeUnitNumerator_bound
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

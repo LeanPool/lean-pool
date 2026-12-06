@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Rupert passages for convex solids with at most six vertices
+  description: 'Proves that every noncoplanar finite point set with at most six elements
+    has a convex hull with Rupert''s property. The proof constructs passages from
+    suitable planar silhouettes and classifies the six-point configurations by their
+    affine dependencies. It also classifies Rupert''s property for coplanar and collinear
+    point sets.
+
+    '
+  authors:
+  - Tom Murphy VII
+  - Jason Reed
+  - David Renshaw
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 52B10
+  - 52B11
+sources:
+- title: 'Minimality: Every nopert has at least 7 vertices'
+  id: https://github.com/tom7/noperts/blob/dd77d2a7c2d8170300d4afdb887ebffad2550952/minimality.md
+  relationship: formalizes
+related_formalizations:
+- name: tom7/noperts
+  id: https://github.com/tom7/noperts
+  relationship: adapts
+  note: 'Source revision recorded on import: dd77d2a7c2d8170300d4afdb887ebffad2550952.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: RupertMinimality.isRupert_of_card_le_six
+  - declaration: RupertMinimality.seven_le_card_of_isNopert
+  - declaration: RupertMinimality.isRupert_iff_of_card_le_six
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

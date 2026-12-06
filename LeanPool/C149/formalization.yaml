@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Unequal-noise information profiles with a prescribed quantum helper spectrum
+  description: Formalizes the prescribed-spectrum profile limit for a fixed finite
+    faithful trace-one helper and noisy binary preparations in canonical qubit coordinates.
+    The selected results cover qubit branches, a condition-number envelope, repeated-spectrum
+    allocation and rounding, and a simultaneous optimizer. In fixed finite dimension,
+    the leading optimum graph on the physical domain is rational semialgebraic. Its
+    values are algebraic when the helper entries and scalar controls, including the
+    input rate, are algebraic.
+  authors:
+  - Mark Gladden
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 81P47
+  - 81P17
+sources:
+- title: Unequal-noise information profiles with a prescribed quantum helper spectrum
+  id: https://github.com/VanGogh7777/c149-lean/tree/795421d288250accb0e9cb981c9688e731d7b2f6
+  relationship: formalizes
+related_formalizations:
+- name: VanGogh7777/c149-lean
+  id: https://github.com/VanGogh7777/c149-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 795421d288250accb0e9cb981c9688e731d7b2f6.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C149.GeneralPhysicalProfileLimit.four_physical_profiles_tendsto_palomar
+  - declaration: C149Pilot.Qubit.profile_eq_sixBranchValue
+  - declaration: C149Pilot.Envelope.contact_unique
+  - declaration: C149Pilot.Allocation.repeated_profile_eq_allocationValue
+  - declaration: C149Pilot.Optimizer.exists_simultaneous_optimizer_and_dual
+  - declaration: C149Pilot.Algebraic.graph_isRationalSemialgebraic
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

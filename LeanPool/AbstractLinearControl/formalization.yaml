@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Continuity and zero-class properties of abstract linear control systems
+  description: Proves that every abstract linear control system with bounded L-infinity
+    inputs between real or complex Banach spaces is zero-class, and hence has continuous
+    input-response trajectories. No integral representation or reflexivity assumption
+    is required. Includes finite-p continuity, a finite-p system with constant response
+    norm, and a scalar zero-class system without integral representation or Orlicz-heart
+    admissibility. Reusable infrastructure includes Phillips' lemma, strongly continuous
+    semigroup bounds, half-line Lp concatenation and shifts, invariant Hahn-Banach
+    extensions, and periodic invariant means.
+  authors:
+  - Frédéric Marbach
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 47D06
+  - 93C25
+  - 46E30
+sources:
+- title: Continuity of solutions to abstract linear control systems
+  id: https://github.com/frederic-marbach/alcs/tree/bda56576f8b2730b73a55f273511c80fabbe56f4
+  relationship: formalizes
+related_formalizations:
+- name: frederic-marbach/alcs
+  id: https://github.com/frederic-marbach/alcs
+  relationship: adapts
+  note: 'Source revision recorded on import: bda56576f8b2730b73a55f273511c80fabbe56f4.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: AbstractLinearControl.ALCS.zero_class
+  - declaration: AbstractLinearControl.ALCS.continuousOn_Phi
+  - declaration: AbstractLinearControl.ALCS.continuousOn_Phi_of_ne_top
+  - declaration: AbstractLinearControl.exists_system_norm_Phi_eq_one
+  - declaration: AbstractLinearControl.ExoticMean.Counterexample.no_representation
+  - declaration: AbstractLinearControl.Phillips.full
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records the proofs as predominantly AI-generated. Upstream automation
+    credits: GPT-6 Pro, Claude Opus 5.5.'
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

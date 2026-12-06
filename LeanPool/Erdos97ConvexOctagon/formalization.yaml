@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Convex-Octagon Case of Erdős Problem 97
+  description: Proves that among eight labelled points in the Euclidean plane in convex
+    position, at least one point has no four other points at a common distance. The
+    development reduces a geometric counterexample to a finite incidence model, classifies
+    normalized row patterns up to symmetry, proves geometric and algebraic obstructions,
+    and excludes seven canonical first-row masks with a kernel-audited exhaustive
+    search over the remaining legal row masks and checked geometric obstruction witnesses.
+    This is the modern four-equidistant formulation; Erdős's 1946 paper posed the
+    stronger three-equidistant version. This is the convex-octagon case only; the
+    general Erdős Problem 97 remains open.
+  authors:
+  - Egor Lyfar
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 51K05
+  - 52A10
+sources:
+- title: On Sets of Distances of n Points
+  id: https://doi.org/10.1080/00029890.1946.11991674
+  relationship: formalizes
+  authors:
+  - Paul Erdős
+related_formalizations:
+- name: lyfar/erdos-97-octagon-lean
+  id: https://github.com/lyfar/erdos-97-octagon-lean
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Erdos97Octagon.erdos97_convex_octagon
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Finite max-flow / min-cut
+  description: Develops finite networks with real nonnegative capacities, proves cut-flow
+    weak duality and maximum-flow attainment, and derives max-flow/min-cut equality
+    by an augmenting-path argument.
+  authors:
+  - Juan Pablo Traverso Gianini
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C21
+  - 90C35
+sources:
+- title: Reusable max-flow/min-cut component accompanying Linear-Error Clique Partitions
+    of Split Graphs via Structured Triangle Packing
+  id: https://github.com/jtraverso/erdos-81-chordal-clique-partitions/blob/b3423f3e8c8db7c2d1b279673293ef3079faf903/preprints/PAPER_III/05_formalization/lean_v1.4_freeze/Contrib/MaxFlowMinCut.lean
+  relationship: formalizes
+  authors:
+  - Juan Pablo Traverso Gianini
+related_formalizations:
+- name: jtraverso/erdos-81-chordal-clique-partitions
+  id: https://github.com/jtraverso/erdos-81-chordal-clique-partitions
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Contrib.MaxFlowMinCut.maxflow_eq_mincut
+  - declaration: Contrib.MaxFlowMinCut.value_le_capacity
+  - declaration: Contrib.MaxFlowMinCut.max_flow_exists
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records the proofs as predominantly AI-generated. Upstream automation
+    credits: Aristotle.'
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

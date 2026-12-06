@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Near-perfect triangle packings from sum-zero triples
+  description: 'Records a reusable formalization byproduct accompanying Paper III:
+    pairwise edge-disjoint triangles in any finite complete graph such that every
+    vertex is incident to at most three uncovered edges, using a cyclic-group sum-zero
+    triple system, with a bridge to Mathlib''s SimpleGraph API.'
+  authors:
+  - Juan Pablo Traverso Gianini
+  - Vasily Ilin
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05B07
+  - 05C70
+sources:
+- title: SumZeroTriangles.lean, a reusable formalization byproduct accompanying Linear-Error
+    Clique Partitions of Split Graphs via Structured Triangle Packing
+  id: https://github.com/jtraverso/erdos-81-chordal-clique-partitions/blob/main/preprints/PAPER_III/05_formalization/lean_v1.4_freeze/Contrib/SumZeroTriangles.lean
+  relationship: formalizes
+  authors:
+  - Aristotle
+related_formalizations:
+- name: jtraverso/erdos-81-chordal-clique-partitions
+  id: https://github.com/jtraverso/erdos-81-chordal-clique-partitions
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SumZeroTriangles.exists_simpleGraph_triangle_packing
+  - declaration: SumZeroTriangles.exists_triangle_packing_clique
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records the proofs as predominantly AI-generated. Upstream automation
+    credits: Aristotle.'
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

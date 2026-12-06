@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The symmetric triangular Hilbert form
+  description: Proves the symmetric L³ estimate and principal-value existence for
+    the triangular Hilbert form on complex Schwartz inputs, and its unique bounded
+    trilinear extension to L³. The proof develops matrix trace estimates, Gaussian
+    scale kernels, heat-flow identities and the passage from finite lattice sums to
+    the Euclidean estimate. As an application it reduces continuous periodic Fourier
+    convergence to the triangular estimate through localized modulated kernel estimates.
+    Lean Pool's CarlesonLT project proves the convergence theorem for periodic functions
+    that are square-integrable on a period.
+  authors:
+  - Joris Roos
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 42B20
+  - 42A20
+sources:
+- title: The symmetric triangular Hilbert form
+  id: https://github.com/roos-j/lean-triangular/tree/9edcdf82f32466c0275ba6d67f5b37876c23ed0c
+  relationship: formalizes
+related_formalizations:
+- name: roos-j/lean-triangular
+  id: https://github.com/roos-j/lean-triangular
+  relationship: adapts
+  note: 'Source revision recorded on import: 9edcdf82f32466c0275ba6d67f5b37876c23ed0c.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Triangular.triangular_ht_bound
+  - declaration: Triangular.Auto.tendsto_truncatedForm
+  - declaration: Triangular.Auto.triangularHilbert_unique_extension
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

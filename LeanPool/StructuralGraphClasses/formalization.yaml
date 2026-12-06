@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Split, cograph and threshold graph structures
+  description: Connects split partitions, cotrees and threshold creation sequences
+    on Mathlib SimpleGraph. Proves the finite forbidden-induced-subgraph characterizations,
+    split iff chordal and co-chordal, and completeness of cotrees and creation sequences.
+    Supplies certificate-preserving operations, twins and nonempty union/join decompositions
+    for cographs, maximum-clique split partitions, and induced/isomorphic transport
+    of existing chordal elimination orders and clique trees. Classical graph theory
+    is formalized; no new mathematical theorem, canonical certificate or recognition-time
+    bound is claimed.
+  authors:
+  - Juan Pablo Traverso Gianini
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C75
+  - 05C05
+sources:
+- title: Structural graph classes, original Lean development checkpoint
+  id: https://github.com/jtraverso/lean-pool/tree/c431fcecd3c963bcca643c379d807260585711b8/LeanPool/StructuralGraphClasses
+  relationship: formalizes
+related_formalizations:
+- name: jtraverso/lean-pool
+  id: https://github.com/jtraverso/lean-pool
+  relationship: adapts
+  note: 'Source revision recorded on import: c431fcecd3c963bcca643c379d807260585711b8.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SimpleGraph.isThreshold_iff_nonempty_creationRepresentation
+  - declaration: SimpleGraph.isSplit_iff_forbidden_induced_subgraphs
+  - declaration: SimpleGraph.isSplit_iff_isChordal_and_compl
+  - declaration: SimpleGraph.isCograph_iff_nonempty_cotreeRepresentation
+  - declaration: SimpleGraph.isThreshold_iff_isSplit_and_isCograph
+  - declaration: SimpleGraph.isThreshold_iff_forbidden_induced_subgraphs
+  - declaration: SimpleGraph.IsCograph.exists_twins
+  - declaration: SimpleGraph.IsCograph.exists_union_root
+  - declaration: SimpleGraph.IsCograph.exists_join_root
+  - declaration: SimpleGraph.IsSplit.exists_partition_with_maximum_clique
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

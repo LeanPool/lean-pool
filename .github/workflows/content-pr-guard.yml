@@ -67,7 +67,9 @@ jobs:
             exit 1
           fi
           content="$(printf '%s\n' "$files" | { grep -E "$content_re" || true; })"
-          non_content="$(printf '%s\n' "$files" | { grep -vE "$content_re" || true; })"
+          # Project formalization records can accompany content or metadata tooling.
+          formalization_re='^LeanPool/[^/]+/formalization\.yaml$'
+          non_content="$(printf '%s\n' "$files" | { grep -vE "$content_re|$formalization_re" || true; })"
 
           if [ -n "$content" ] && [ -n "$non_content" ]; then
             bump_metadata_re='^(lean-toolchain|lakefile\.toml|lake-manifest\.json|docbuild/(lean-toolchain|lakefile\.toml|lake-manifest\.json)|\.github/workflows/content-pr-guard\.yml)$'

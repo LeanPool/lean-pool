@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Apportionmentlib
+  description: 'Formalizes apportionment rules and proves the Balinski-Young impossibility
+    theorem: no anonymous quota rule can be population-monotone.'
+  authors:
+  - Michał Dobranowski
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 91B12
+  - 91B14
+sources:
+- title: Apportionmentlib
+  id: https://archive.org/details/fairrepresentati00bali
+  relationship: formalizes
+related_formalizations:
+- name: mdbrnowski/apportionmentlib
+  id: https://github.com/mdbrnowski/apportionmentlib
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Apportionment.balinski_young
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

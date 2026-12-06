@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: 'Erdős Problem 346: Ratio Limit Forces the Golden Ratio'
+  description: 'Formalizes the limit-exists interpretation of Erdős Problem 346: for
+    a strictly increasing positive integer sequence with a uniform ratio gap whose
+    finite deletions are complete but whose infinite deletions are not, if the consecutive
+    quotient sequence converges to some real limit greater than one, then that limit
+    must equal the golden ratio and the quotient sequence tends to it.'
+  authors:
+  - KitaKen1
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11B05
+  - 11J70
+sources:
+- title: 'Erdős Problem #346'
+  id: https://www.erdosproblems.com/346
+  relationship: formalizes
+  authors:
+  - KitaKen1
+related_formalizations:
+- name: KitaKen1/erdos346-ratio-limit-lean
+  id: https://github.com/KitaKen1/erdos346-ratio-limit-lean
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Erdos346.intended_problem_if_limit_exists
+  - declaration: Erdos346.ratio_limit_eq_goldenRatio
+  - declaration: Erdos346.ratio_tendsto_goldenRatio_of_limit_exists
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

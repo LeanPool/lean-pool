@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A Detailed Proof of the Chudnovsky Formula
+  description: 'Formalizes the Chudnovsky brothers'' rapidly convergent series for
+    1/π, proving Mathlib''s `chudnovskySum = π⁻¹`. Follows Milla''s elementary complex-analytic
+    proof: Weierstrass and Eisenstein theory, Liouville and parallelogram-residue
+    calculus, the Kummer hypergeometric bridge and the main modular identity relating
+    the j-invariant to the lattice periods, Baker''s division-value machinery, and
+    the singular-moduli inputs at the CM point τ = (1 + √-163)/2 — integrality of
+    j(τ) via modular polynomials and Kronecker''s congruence, and rationality of the
+    Weierstrass s₂ invariant via Masser''s Appendix A.1.'
+  authors:
+  - Xuanji Li
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11Y60
+  - 11F03
+  - 33C05
+sources:
+- title: A Detailed Proof of the Chudnovsky Formula
+  id: https://arxiv.org/abs/1809.00533
+  relationship: formalizes
+  authors:
+  - Lorenz Milla
+related_formalizations:
+- name: ldct/lean-eval-chudnovsky
+  id: https://github.com/ldct/lean-eval-chudnovsky
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Chudnovsky.chudnovskySum_eq_pi_inv
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

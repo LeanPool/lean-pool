@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Vacuum Bell correlation at large spacelike separation
+  description: For the massive real free scalar field in 3+1 dimensions, the vacuum
+    Bell correlation of two fixed bounded regions equals the classical bound once
+    one region is translated sufficiently far along a fixed spacelike vector. For
+    equal-radius double cones separated along the first spatial axis at the same time,
+    one separation-to-radius threshold works for every positive mass. The development
+    includes Weyl systems, local von Neumann algebras, a construction of the free-field
+    vacuum, and a proof that the algebra of a nonempty open region is noncommutative.
+  authors:
+  - David Turturean
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 81T05
+  - 81P40
+  - 46L60
+sources:
+- title: The vacuum Bell correlation of the massive free scalar field attains the
+    classical bound for bounded regions beyond a finite separation
+  id: https://github.com/physical-superintelligence/oqp-batch-2026/tree/7049357c42a8fe85262da08fdc10d57b4d9e67a0/oqp12-vacuum-bell-correlations
+  relationship: formalizes
+related_formalizations:
+- name: physical-superintelligence/oqp-batch-2026
+  id: https://github.com/physical-superintelligence/oqp-batch-2026
+  relationship: adapts
+  note: 'Source revision recorded on import: 7049357c42a8fe85262da08fdc10d57b4d9e67a0.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: VacuumBellSeparation.OQP12.theorem_1_1
+  - declaration: VacuumBellSeparation.OQP12.corollary_1_2
+  - declaration: VacuumBellSeparation.OQP12.no_chsh_violation_far_apart
+  - declaration: VacuumBellSeparation.OQP12.no_chsh_violation_far_apart_uniform
+  - declaration: VacuumBellSeparation.OQP12.freeFieldVacuum_exists
+  - declaration: VacuumBellSeparation.OQP12.localAlgebra_open_nonabelian
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

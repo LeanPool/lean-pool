@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Adversary bounds and the polynomial method for quantum queries
+  description: Develops finite quantum query algorithms, real adversary primal and
+    dual programs, strong duality, exact Boolean block composition, explicit constant-factor
+    bounded-error query characterizations, and degree bounds for output-probability
+    polynomials. Query models include idle and blank sectors; bounds count queries,
+    not gate complexity or running time. Uniform algorithm extraction assumes a supplied
+    dual certificate.
+  authors:
+  - Troy Lee
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 68Q12
+  - 81P68
+sources:
+- title: Adversary bounds and the polynomial method for quantum queries
+  id: https://arxiv.org/abs/1011.3020v2
+  relationship: formalizes
+related_formalizations:
+- name: troyjlee/quantum-query-complexity
+  id: https://github.com/troyjlee/quantum-query-complexity
+  relationship: adapts
+  note: 'Source revision recorded on import: 517ba85eb211232771429804d8583e3f52b9d541.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: QuantumQueryComplexity.boundedErrorQQuery_characterized_by_advPM
+  - declaration: QuantumQueryComplexity.advDual_eq_advPM
+  - declaration: QuantumQueryComplexity.advPM_composeFun_eq
+  - declaration: QuantumQueryComplexity.xorQQuery_characterized_by_advPM
+  - declaration: QuantumQueryComplexity.qQueryOn_third_le_of_hasDualOn_uniform
+  - declaration: QuantumQueryComplexity.QAlg.exists_probability_polynomial
+  - declaration: QuantumQueryComplexity.exists_xor_probability_polynomial
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

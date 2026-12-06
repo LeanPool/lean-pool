@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Exact single-port graph identification from two response derivatives
+  description: Identifies a weighted graph Laplacian and signed port up to simultaneous
+    vertex relabeling from the first and mixed second terminal response derivatives
+    in all smooth temporal directions at one positive horizon. The general result
+    assumes a common known positive decay, connected symmetric nonnegative weighted
+    graphs, cyclic ports, and a separation, spectral-band and contraction criterion
+    on the source. The project also identifies one explicit six-vertex source under
+    a separate set of assumptions. Additional results cover sources of size at most
+    five, the joint-signature criterion, the ideal positive-transfer grid and qualified
+    tensor stability. The rooted-source result also covers every admissible signed
+    coordinate port through six vertices.
+  authors:
+  - Mark Gladden
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 93B30
+  - 05C50
+  - 15A69
+  - 15A29
+sources:
+- title: Exact single-port graph identification from two response derivatives
+  id: https://github.com/VanGogh7777/c145-lean/blob/75d25568c084c8aab4faee30bd94905a6d20c3ad/paper/C145_v0.6.pdf
+  relationship: formalizes
+related_formalizations:
+- name: VanGogh7777/c145-lean
+  id: https://github.com/VanGogh7777/c145-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 75d25568c084c8aab4faee30bd94905a6d20c3ad.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C145.PaperActualResponse.selected_response_theoremA_graph
+  - declaration: C145N6Frame.literal_N6_original_graph_identification
+  - declaration: C145.GraphSpectralRealization.ordinary_C2_jets_determine_small_graph
+  - declaration: C145DRE8.ordinary_C2_jets_determine_theoremC_graph
+  - declaration: C145DRE8.physical_slice_rigidity
+  - declaration: C145DRE8.ker_physicalGridMap
+  - declaration: C145DRE8.paper_fixed_calibration_stability
+  - declaration: C145.RootedSix.rootedSourceIdentification
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

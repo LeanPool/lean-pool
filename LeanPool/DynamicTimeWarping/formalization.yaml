@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Dynamic time warping
+  description: Formalizes warping paths, the dynamic programming recurrence over ordered
+    additive commutative monoids, arbitrary region constraints, and lower bounds used
+    in time-series search. A row-by-row executable algorithm is proved equal to the
+    specification.
+  authors:
+  - Srihari Maruthachalam
+  license: MIT
+classification:
+  msc2020:
+  - 68Q25
+  - 62M10
+sources:
+- title: A Machine-Checked Theory of Dynamic Time Warping in Lean 4
+  id: https://arxiv.org/abs/2611.41065v1
+  relationship: formalizes
+related_formalizations:
+- name: harimaruthachalam/dtw-lean
+  id: https://github.com/harimaruthachalam/dtw-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: a2b27a4d28965858c655494963467ed94922ec1a.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: DTW.isLeast_table
+  - declaration: DTW.lbKeoghRegion_le_dtwRegion
+  - declaration: DTW.lbKim_le_dtw
+  - declaration: DTW.dtwFast_eq_table
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

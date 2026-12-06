@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Period Lengths of Rational Cut-and-Project Gap Sequences
+  description: 'Formalizes the closed-form minimal periods of one-dimensional rational
+    cut-and-project gap sequences at the level of the paper''s residue model, plus
+    a fully geometric aperiodicity theorem for irrational slopes. For coprime α, β
+    ∈ ℕ and window parameter ω ≥ 0, write N = ⌊ωα⌋ + ⌊ωβ⌋ + 1 and D = α² + β². The
+    strip-to-residue reduction of the paper — sorting the hits of the length-N progression
+    twisted by the geometric multiplier −αβ⁻¹ (mod D) — is taken as the definition
+    of the gap sequence rather than derived from the lattice; for it, the multiset
+    convention has minimal period N/D when D ∣ N and N otherwise, and the set convention
+    (multiplicities flattened to {0,1}) has minimal period 1 when N ≥ D and N otherwise.
+    The irrational case is geometric from first principles: for positive irrational
+    slope and ω > 0, the accepted points of ℤ² sorted by the physical projection have
+    a gap sequence with no finite period, via injectivity of the projection and Kronecker
+    density of the internal image.'
+  authors:
+  - Dirk Kunert
+  license: MIT
+classification:
+  msc2020:
+  - 52C23
+  - 11K06
+sources:
+- title: Period lengths of one-dimensional rational cut-and-project sequences
+  id: https://github.com/dkunert/cut-and-project/blob/main/LaTeX/rational_cut_and_project_gap_periods.tex
+  relationship: formalizes
+  authors:
+  - Dirk Kunert
+related_formalizations:
+- name: dkunert/cut-and-project
+  id: https://github.com/dkunert/cut-and-project
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: CutAndProject.main_theorem_geometric_concrete
+  - declaration: CutAndProject.set_main_theorem_geometric_concrete
+  - declaration: CutAndProject.Irrational.prop_irrational
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Sharp list-scheduling and longest-processing-time bounds
+  description: Formalizes identical-machine scheduling for arbitrary finite job sets
+    with real processing times. Proves Graham's sharp list-scheduling and LPT approximation
+    bounds, constructs their tight instances, characterizes all positive instances
+    attaining the LPT bound, and establishes the supremum for every sufficiently large
+    fixed job count.
+  authors:
+  - JD Jones
+  license: MIT
+classification:
+  msc2020:
+  - 68M20
+  - 90B35
+  - 68W25
+sources:
+- title: Graham's bounds for list scheduling and LPT on identical machines
+  id: https://github.com/JD-Jones-ASES/graham-lpt-lean/tree/c8ed035b407cc554faf4b68df0cf3edc70058977
+  relationship: formalizes
+  authors:
+  - JD Jones
+related_formalizations:
+- name: JD-Jones-ASES/graham-lpt-lean
+  id: https://github.com/JD-Jones-ASES/graham-lpt-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: c8ed035b407cc554faf4b68df0cf3edc70058977.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: GrahamLPT.lpt_le_optMakespan
+  - declaration: GrahamLPT.lpt_eq_bound_iff_graham
+  - declaration: GrahamLPT.listSchedule_le_optMakespan
+  - declaration: GrahamLPT.isLeast_lpt_ratio
+  - declaration: GrahamLPT.isLUB_lpt_ratio_of_card
+  - declaration: GrahamLPT.exists_isLPTSchedule
+  - declaration: GrahamLPT.exists_listSchedule_le
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

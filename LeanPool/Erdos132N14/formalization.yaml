@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A Conditional Fourteen-Point Case of Erdős Problem 132
+  description: 'Formalizes the planar Hopf--Pannwitz diameter bound and proves the
+    fourteen-point low-multiplicity conclusion conditional on exactly two remaining
+    published interfaces: the known maximum-cardinality bound for planar sets with
+    at most six distances and the Szöllősi--Östergård classification of thirteen-point
+    planar six-distance sets. Internally derives the exact failure profile and endpoint
+    deletion, constructs the three classified templates, eliminates the nonregular
+    cases by multiplicity, and excludes the regular tridecagon extension by explicit
+    second and fourth moments. The general Erdős problem remains open.'
+  authors:
+  - Egor Lyfar
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 52C10
+  - 05D99
+sources:
+- title: Constructions of maximum few-distance sets in Euclidean spaces
+  id: https://doi.org/10.37236/8565
+  relationship: formalizes
+  authors:
+  - Ferenc Szöllősi
+  - Patric R. J. Östergård
+related_formalizations:
+- name: lyfar/erdos-132-moment-obstruction-lean
+  id: https://github.com/lyfar/erdos-132-moment-obstruction-lean
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.Erdos132N14.erdos132_for_fourteen_of_published_inputs
+  - declaration: LeanPool.Erdos132N14.hopfPannwitzLowMultiplicityDistance14
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

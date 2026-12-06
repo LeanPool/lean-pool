@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Matrix multiplication exponent at most 9/4 over every field
+  description: The arithmetic exponent of square matrix multiplication is at most
+    9/4 over every field. The proof preserves a general tensor-rank and arithmetic-program
+    library, extends Fourier separation to positive characteristic, and descends finite
+    tensor decompositions through algebraic extensions. For every positive epsilon
+    it constructs correct division-free programs of cost at most C n^(9/4 + epsilon),
+    with C uniform in the matrix size.
+  authors:
+  - Jeroen Zuiddam
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 68Q17
+  - 15A69
+  - 68Q25
+sources:
+- title: Matrix multiplication exponent at most 9/4 over every field
+  id: https://github.com/jzuiddam/omega-nine-quarters-all-fields/tree/615b591cddd8792173c17b58558ef3b9f11a702c
+  relationship: formalizes
+related_formalizations:
+- name: jzuiddam/omega-nine-quarters-all-fields
+  id: https://github.com/jzuiddam/omega-nine-quarters-all-fields
+  relationship: adapts
+  note: 'Source revision recorded on import: 615b591cddd8792173c17b58558ef3b9f11a702c.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: MatrixMultiplicationAllFields.omega_le_nine_quarters_all_fields
+  - declaration: MatrixMultiplicationAllFields.MatrixMultiplication.admissibleExponent_nine_quarters_all_fields
+  - declaration: MatrixMultiplicationAllFields.MatrixMultiplication.matrix_multiplication_cost_le_all_fields
+  - declaration: MatrixMultiplicationAllFields.MatrixMultiplication.AllFields.rankAtMost_of_map
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records the proofs as predominantly AI-generated. Upstream automation
+    credits: OpenAI.'
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

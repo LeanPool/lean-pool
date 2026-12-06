@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Clock Green function and free waves of a reciprocal cubic lattice action
+  description: Establishes a first-order inverse-distance law for a declared magnitude
+    clock on a rotating populated family, including refinement at fixed physical points
+    inside a solid ball and a separate far-field limit. On vacuum it identifies transverse
+    face differences of an exact circular wave satisfying the source-free Maxwell
+    equations at fixed macroscopic phase. Full-action equality connects the model
+    to the existing free linearized Dirac derivation. The three results use different
+    preparations.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 39A12
+  - 35J08
+  - 78A25
+sources:
+- title: Lean Einstein Derivation, Stage 2
+  id: https://github.com/gpartin/LeanEinsteinDerivation/tree/e30a7ca6ec72e5f1f3bb55879993af4def112fe8
+  relationship: formalizes
+  authors:
+  - G. D. Partin
+related_formalizations:
+- name: gpartin/LeanEinsteinDerivation
+  id: https://github.com/gpartin/LeanEinsteinDerivation
+  relationship: adapts
+  note: 'Source revision recorded on import: e30a7ca6ec72e5f1f3bb55879993af4def112fe8.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanEinstein.Stage2.clock_from_measured_energy
+  - declaration: LeanEinstein.Stage2.massive_ball_clock
+  - declaration: LeanEinstein.Stage2.CorkscrewMaxwell.vacuum_maxwell
+  - declaration: LeanEinstein.Stage2.CorkscrewMaxwell.measured_fields
+  - declaration: LeanEinstein.Stage2.three_sectors
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

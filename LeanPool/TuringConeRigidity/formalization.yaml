@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Pairwise rigidity of principal upper cones of the Turing degrees
+  description: Proves that principal upper cones of ordinary Turing degrees are order-isomorphic
+    exactly when their base degrees agree, and that every such isomorphism fixes every
+    underlying degree. Includes the required computability, degree coding, countable-model,
+    forcing, persistence, and Baire-category infrastructure inherited from OpenAI's
+    degree-rigidity development, together with the cone-specific extensions. No determinacy
+    or regularity premise is imposed. The separate historical truth-table-degree project
+    is outside this import.
+  authors:
+  - Bjørn Kjos-Hanssen
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 03D28
+  - 03B35
+sources:
+- title: Pairwise rigidity of principal Turing cones
+  id: https://github.com/bjoernkjoshanssen/tt-auto/tree/99621af8867a5d272b16eb1454a15f59fb43e9ea
+  relationship: formalizes
+  authors:
+  - Bjørn Kjos-Hanssen
+related_formalizations:
+- name: bjoernkjoshanssen/tt-auto
+  id: https://github.com/bjoernkjoshanssen/tt-auto
+  relationship: adapts
+  note: 'Source revision recorded on import: 99621af8867a5d272b16eb1454a15f59fb43e9ea.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: OAI.TuringRigidity.TwoConeMain.cones_orderIso_iff
+  - declaration: OAI.TuringRigidity.TwoConeMain.cone_iso_apply_val
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records the proofs as predominantly AI-generated. Upstream automation
+    credits: OpenAI.'
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

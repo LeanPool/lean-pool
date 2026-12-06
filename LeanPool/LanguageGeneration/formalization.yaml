@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Finite witnesses and the width hierarchy for language generation
+  description: Characterizes generation in the limit for arbitrary families of infinite
+    languages over any countably infinite universe by finite positive witnesses. Ordered-history
+    generators admit a single set-driven normalization, chosen before the target language.
+    The separation-width invariant takes every value 0, 1, 2, ..., omega, omega+1;
+    generation is equivalent to width at most omega. Reusable infrastructure includes
+    locking witnesses, positive separation, bounded diagonal capture over arbitrary
+    universes, transport under equivalences, and finite-query normalization on natural
+    numbers. The formalized scope is the semantic characterization and hierarchy,
+    not the paper's additional density-one or Turing-computability results in Appendices
+    D and E.
+  authors:
+  - Xiaoyu Li
+  - Andi Han
+  - Jiaojiao Jiang
+  - Junbin Gao
+  - Shuangping Li
+  - Peng Zhang
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 68Q32
+  - 68Q45
+sources:
+- title: 'Characterizing Language Generation in the Limit: Finite Witnesses and a
+    Separation-Width Hierarchy'
+  id: https://arxiv.org/abs/2609.10525
+  relationship: formalizes
+  authors:
+  - Xiaoyu Li
+  - Andi Han
+  - Jiaojiao Jiang
+  - Junbin Gao
+related_formalizations:
+- name: xiaoyulics/language-generation-characterization
+  id: https://github.com/xiaoyulics/language-generation-characterization
+  relationship: adapts
+  note: 'Source revision recorded on import: 4f7d3f2148017ae15135ba39ddc4d655bb175ab6.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: GenLimit.FiniteWitness.Simplified.ordinary_iff_finiteWitnesses
+  - declaration: GenLimit.FiniteWitness.Simplified.universal_normalization
+  - declaration: GenLimit.FiniteWitness.ordinary_iff_width
+  - declaration: GenLimit.FiniteWitness.full_range
+  - declaration: GenLimit.FiniteWitness.bounded_capture
+  - declaration: GenLimit.FiniteWitness.executable_universal_normalization
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

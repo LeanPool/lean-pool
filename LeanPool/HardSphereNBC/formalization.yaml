@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Hard-sphere Mayer NBC identity and fork-packing volume bound
+  description: A kernel-checked Lean formalization of the exact no-broken-circuit
+    volume identity for hard-sphere Mayer cluster integrals and the stronger dimension-three
+    fork-packing upper bound for each tree-owned NBC region. The development proves
+    finite broken-circuit cancellation, the measurable finite-region decomposition,
+    the anchored Euclidean product-measure theorem, and its explicit flat-coordinate
+    transport.  Its geometric result is the attachment-aware estimate Vol(NBC_T) <=
+    (17/32)^hardSphereNu T * hardSphereKappa^(k-1), where hardSphereNu T is the maximum
+    cardinality of a packing of pairwise vertex-disjoint, order-compatible forks in
+    T.  A formal fork is an ordered triple (a,b,c) with a < b < c, center a, leaves
+    b,c, and tree edges {a,b} and {a,c}.  The central contribution is the complete
+    pointwise-to-integral bridge together with the orientation-aware measure-preserving
+    factorization that realizes the per-fork volume suppression.
+  authors:
+  - ukiyois
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C15
+  - 82B05
+sources:
+- title: Hard-sphere Mayer NBC identity and fork-packing volume bound
+  id: https://github.com/ukiyois/hs-virial-nbc-identity
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: ukiyois/hs-virial-nbc-identity
+  id: https://github.com/ukiyois/hs-virial-nbc-identity
+  relationship: adapts
+  note: 'Source revision recorded on import: fd0a1e73c336574fa9655f9ab3c0cd9ce5c4fcce.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: PalomarHS.main_result
+  - declaration: PalomarHS.nbc_region_real_volume_le_fork_factor
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records the proofs as predominantly AI-generated. Upstream automation
+    credits: OpenCode agent sessions.'
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

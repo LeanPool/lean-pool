@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Conditional Gaussian and unconditional Ising odds limits
+  description: In the compensated Ising model, the strict Gibbs log odds have a conditional
+    Gaussian limit after centering by the conditional vertical-current mean times
+    the side quantum. Under unconditioned disorder, the strict log odds have a Gaussian
+    limit at the varying-bias critical scale, and the log odds divided by the domino
+    coefficient have a Skellam limit in the rare-mark regime. The results assume a
+    positive field strength below the exchange coupling.
+  authors:
+  - Mark Gladden
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60F05
+  - 82B20
+sources:
+- title: Conditional thermal phase odds in a compensated Ising model
+  id: https://github.com/VanGogh7777/c183-lean/tree/e47149835e5889e89fb59ac812dbdcf1567619f6
+  relationship: formalizes
+related_formalizations:
+- name: VanGogh7777/c183-lean
+  id: https://github.com/VanGogh7777/c183-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: e47149835e5889e89fb59ac812dbdcf1567619f6.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C183OddsResidualReview.actual_conditioned_strict_odds_gaussian
+  - declaration: C183BiasTriangularReview.native_varying_bias_strict_gibbs_gaussian
+  - declaration: C183RareStrictReview.native_strict_rare_gibbs_skellam
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

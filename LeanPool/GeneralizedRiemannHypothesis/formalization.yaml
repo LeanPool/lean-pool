@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Riemann hypothesis and GRH for Dirichlet L-functions
+  description: 'The compact edition of the Alpöge–Claude proof gives an unconditional
+    proof of the Riemann hypothesis in Mathlib''s formulation and establishes that
+    every zero of every Dirichlet L-function in the open critical strip lies on the
+    critical line. The argument proves nonvanishing to the right of the critical line
+    and applies the functional equation. The nonvanishing theorem covers all positive
+    moduli and both primitive and imprimitive characters, with the pole of the principal
+    character at one excepted.
+
+    '
+  authors:
+  - Levent Alpöge
+  - Luke Sernau
+  - Anthropic contributors
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11M26
+  - 11M20
+  - 11F27
+sources:
+- title: The Riemann hypothesis and GRH for Dirichlet L-functions
+  id: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact
+  relationship: formalizes
+related_formalizations:
+- name: lsernau/grh-lean
+  id: https://github.com/lsernau/grh-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 72fead102f663d5c7a407964a13dc0cf9d977207.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: GRH.riemannHypothesis
+  - declaration: GRH.riemannZeta_eq_zero_re
+  - declaration: GRH.LFunction_ne_zero_of_half_lt_re
+  - declaration: GRH.LFunction_eq_zero_re
+  - declaration: GRH.LFunction_eq_zero_re_of_isPrimitive
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

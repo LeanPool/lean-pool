@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Nemytskii operators on Lebesgue spaces
+  description: 'Develops superposition operators induced by Caratheodory functions:
+    measurability, Lp-to-Lq growth bounds and sequential continuity, Lipschitz estimates,
+    monotonicity and coercivity, and Frechet remainder estimates. For Lebesgue measure
+    on the real line and finite-dimensional real fibers, characterizes when every
+    Lp input has an Lq output by the standard integrable-envelope growth condition,
+    for 1 <= p,q < infinity. First-order remainder estimates on arbitrary measure
+    spaces assume a Caratheodory derivative with the stated Holder-compatible growth.
+    The integral-functional result bounds the integrated remainder and proves integrability
+    of the linearized integrand; it does not assert integrability of the original
+    integrand without its separate growth hypotheses. Caratheodory here requires strongly
+    measurable sections and almost-everywhere continuity in the fiber variable.'
+  authors:
+  - Petr Girg
+  - Petr Nečesal
+  - Martin Dvořák
+  - Jakub Psutka
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 47H30
+  - 46E30
+  - 47J05
+sources:
+- title: Nemytskii operators on Lebesgue spaces
+  id: https://github.com/madvorak/nemytskii-lebesgue/tree/d276c27a1e3ebbd9eb09f25243b5e9808ca168d7
+  relationship: formalizes
+related_formalizations:
+- name: madvorak/nemytskii-lebesgue
+  id: https://github.com/madvorak/nemytskii-lebesgue
+  relationship: adapts
+  note: 'Source revision recorded on import: d276c27a1e3ebbd9eb09f25243b5e9808ca168d7.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: NemytskiiLebesgue.IsCaratheodory.memLp_nemytskii_volume_iff_growth
+  - declaration: NemytskiiLebesgue.IsCaratheodory.nemytskii_seqContinuous_of_memLp_of_growth_real
+  - declaration: NemytskiiLebesgue.IsCaratheodory.eLpNorm_frechet_remainder_le_ofReal_mul_eLpNorm
+  - declaration: NemytskiiLebesgue.IsCaratheodory.integralFunctional_frechet_deriv
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Infinitary logic and countable model theory
+  description: 'Formalizes the syntax and semantics of infinitary logic and a broad
+    collection of its classical theorems: Scott sentences and ranks, Karp''s theorem,
+    model existence, the sharp Morley--Hanf bound, Craig, Lyndon, and Malitz interpolation,
+    López--Escobar definability, undefinability of well-ordering, the Silver--Burgess
+    and Morley counting dichotomies, and an honest coded-fragment interface whose
+    HF compactness theorem is derived from first-order compactness.'
+  authors:
+  - Cameron Freer
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 03C75
+  - 03E15
+  - 03C30
+sources:
+- title: Infinitary Logic in Lean 4
+  id: https://github.com/cameronfreer/infinitary-logic
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: cameronfreer/infinitary-logic
+  id: https://github.com/cameronfreer/infinitary-logic
+  relationship: adapts
+  note: 'Source revision recorded on import: 4d0c43c5288952267e7d5478d79302cae17945a9.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: FirstOrder.Language.scottSentence_characterizes
+  - declaration: FirstOrder.Language.scottSentence
+  - declaration: FirstOrder.Language.scottRank
+  - declaration: FirstOrder.Language.scottRank_lt_omega1
+  - declaration: FirstOrder.Language.karp_theorem_w
+  - declaration: FirstOrder.Language.model_existence
+  - declaration: FirstOrder.Language.morley_hanf
+  - declaration: FirstOrder.Language.Lomega1omegaHanfNumber_eq_beth_omega1
+  - declaration: FirstOrder.Language.exists_small_model_of_hasArbLargeModels
+  - declaration: FirstOrder.Language.exists_complete_sentence_of_lomega1omegaSmall
+  - declaration: FirstOrder.Language.exists_complete_kCategorical_of_hasArbLargeModels
+  - declaration: FirstOrder.Language.craig_interpolation
+  - declaration: FirstOrder.Language.craig_pcSeparation
+  - declaration: FirstOrder.Language.lyndon_interpolation
+  - declaration: FirstOrder.Language.malitz_interpolation
+  - declaration: FirstOrder.Language.exists_model_relPreserving
+  - declaration: FirstOrder.Language.wellOrder_type_boundedness
+  - declaration: FirstOrder.Language.wellOrdering_undefinable
+  - declaration: FirstOrder.Language.lopezEscobar_iff
+  - declaration: FirstOrder.Language.lopezEscobar_action_iff
+  - declaration: FirstOrder.Language.wellOrderClass_not_measurableSet
+  - declaration: gandy_harrington_for_relation
+  - declaration: FirstOrder.Language.silverBurgessDichotomy
+  - declaration: FirstOrder.Language.morley_counting
+  - declaration: FirstOrder.Language.iso_borel_of_bounded_scottHeight
+  - declaration: FirstOrder.Language.FamilyPresentation
+  - declaration: FirstOrder.Language.CodedFamily
+  - declaration: FirstOrder.Language.AdmissibleFragment
+  - declaration: FirstOrder.Language.hfFragment
+  - declaration: FirstOrder.Language.hfAdmissibleFragment
+  - declaration: FirstOrder.Language.finitaryFragment_compact
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

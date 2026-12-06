@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Anomalous diffusion by fractal homogenization
+  description: For each positive Hölder exponent below one third, constructs a divergence-free
+    periodic drift on the two-dimensional torus exhibiting anomalous dissipation for
+    every mean-zero periodic H1 initial datum. The same drift admits uniform Hölder
+    time estimates along a sequence of diffusivity intervals and two distinct vanishing-diffusivity
+    limits for an explicit nonempty class of smooth data. Includes weak existence
+    and uniqueness, Sobolev and Fourier/Galerkin infrastructure, flow derivatives,
+    quantitative homogenization, and the multiscale construction. The no-selection
+    result is the corrected version documented upstream, not the printed generality
+    of the original paper's Proposition 5.5.
+  authors:
+  - Scott Armstrong
+  - Vlad Vicol
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 35B27
+  - 35Q35
+  - 76F30
+sources:
+- title: Anomalous diffusion by fractal homogenization, Lean formalization
+  id: https://arxiv.org/abs/2305.05048
+  relationship: formalizes
+related_formalizations:
+- name: scottnarmstrong/AVAnomalousDiffusion
+  id: https://github.com/scottnarmstrong/AVAnomalousDiffusion
+  relationship: adapts
+  note: 'Source revision recorded on import: fad71d10bff031522cc598a37770238248186964.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: AVenhance.anomalous_dissipation_full
+  - declaration: AVenhance.anomalous_dissipation
+  - declaration: AVenhance.weak_wellposed
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

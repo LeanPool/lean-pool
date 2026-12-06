@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Accelerated Nesterov convergence under local Polyak-Lojasiewicz conditions
+  description: Formalizes accelerated Nesterov convergence near a smooth minimizer
+    manifold under a local Polyak-Lojasiewicz condition, including embedded-manifold
+    and C3 public theorem statements with explicit exponential rate and prefactor.
+  authors:
+  - Max Obreiter
+  - Tobias Steinbrecher
+  - Robert Foerster
+  license: MIT
+classification:
+  msc2020:
+  - 49M37
+  - 65K05
+  - 58C15
+sources:
+- title: Optimal local linear convergence of Nesterov's accelerated gradient method
+    for C2 functions under the Polyak-Lojasiewicz inequality
+  id: https://arxiv.org/abs/2603.21516
+  relationship: formalizes
+  authors:
+  - Zixu Feng
+  - Hao Yuan
+related_formalizations:
+- name: M1ngXU/PL-Accelerated-Nesterov-Lean
+  id: https://github.com/M1ngXU/PL-Accelerated-Nesterov-Lean
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: PLAcceleratedNesterovLean.nesterov_pl_accelerated_rate
+  - declaration: PLAcceleratedNesterovLean.nesterov_pl_accelerated_rate_c3
+  - declaration: PLAcceleratedNesterovLean.nesterov_convergence_at_base_point_position_theta
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

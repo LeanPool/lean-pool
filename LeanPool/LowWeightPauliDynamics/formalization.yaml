@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Low-weight Pauli dynamics and truncation error
+  description: Derives a normalized Pauli 2-norm truncation-error bound for concrete
+    circuits of disjoint-support Hermitian Pauli rotations, with explicit locality,
+    angle, step-count, and cutoff hypotheses. Develops a faithful matrix representation,
+    Pauli coefficient reconstruction, finite Schur bounds, and reusable scalar multi-jump
+    ladder estimates. Also proves a combinatorial light-cone bound and exact counterexamples
+    showing why repeated product-formula layers must count toward the layer exponent.
+    This is the norm-level analysis, not a formalization of expectation-value accuracy,
+    Hamiltonian approximation, or the paper's full algorithm.
+  authors:
+  - Jue Xu
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 81P68
+  - 65L70
+  - 47A30
+sources:
+- title: Classical Simulation of Noiseless Quantum Dynamics without Randomness
+  id: https://arxiv.org/abs/2601.15770
+  relationship: formalizes
+related_formalizations:
+- name: Jue-Xu/Lean4LPD
+  id: https://github.com/Jue-Xu/Lean4LPD
+  relationship: adapts
+  note: 'Source revision recorded on import: ad0561661c46ca4c331d21104468e5dc65b2a028.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Lean4LPD.PauliString.pauliNorm_layerStep_error_le_model_of_source_regime
+  - declaration: Lean4LPD.l2_opNorm_le_schur
+  - declaration: Lean4LPD.PauliString.reachable_weight_le
+  - declaration: Lean4LPD.LayerCounterexample.actual_discard_exceeds_gamma_bound
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

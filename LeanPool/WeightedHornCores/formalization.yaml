@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Small unsatisfiable cores in weighted Horn formulas
+  description: For finite weighted Horn formulas, bounds the number of distinct clauses
+    needed for an unsatisfiable subset in terms of the minimum assignment loss and
+    the weight of rules with two premises. The subset uses only positive weights.
+    A unary chain shows the linear inverse-gap factor is necessary.
+  authors:
+  - Weighted Horn Cores contributors
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 03B05
+  - 68Q25
+sources:
+- title: Weighted Horn core bounds, direct Lean development
+  id: https://github.com/lockwo/lean-pool/tree/6b48b5f93366c7528bd1bc679341d9c953d1f412/LeanPool/WeightedHornCores
+  relationship: formalizes
+related_formalizations:
+- name: lockwo/lean-pool
+  id: https://github.com/lockwo/lean-pool
+  relationship: adapts
+  note: 'Source revision recorded on import: 6b48b5f93366c7528bd1bc679341d9c953d1f412.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: WeightedHornCores.exists_positive_core
+  - declaration: WeightedHornCores.eq_unaryChain_of_unsatisfiable
+  - declaration: WeightedHornCores.card_unaryChain
+  - declaration: WeightedHornCores.branchingWeight_unaryChain
+  - declaration: WeightedHornCores.unaryChain_isLeast_violationWeight
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

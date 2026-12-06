@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Exact weak-coupling classification of fermion nodal domains
+  description: For the printed anisotropic two-population harmonic trap and real,
+    even planar Kato interaction, one two-sided weak-coupling interval gives a continuous
+    representative of the simple gapped physical ground state. The node complement
+    has N! M! components at zero and for additive interactions, and two for either
+    nonzero coupling sign when the interaction is nonadditive.
+  authors:
+  - Mark Gladden
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 35P15
+  - 35Q40
+  - 81V70
+sources:
+- title: Exact fermion nodal classification and explicit weak-coupling intervals in
+    a harmonic trap (CXS61-09a Pass B, 9 November 2026)
+  id: https://github.com/VanGogh7777/c187-lean/tree/5a2d0020ad2ac6e485f2633600af6b6a7af5dc21
+  relationship: formalizes
+related_formalizations:
+- name: VanGogh7777/c187-lean
+  id: https://github.com/VanGogh7777/c187-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 5a2d0020ad2ac6e485f2633600af6b6a7af5dc21.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C187.PassB.theoremOne_additive_or_two_domains
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Boolean Isoperimetry and Conway--Guy Coherent Gaps
+  description: 'Formalizes Harper''s vertex-isoperimetric theorem for the Boolean
+    cube: among all families of a fixed cardinality, the simplicial initial segment
+    has the smallest closed radius-one Hamming neighborhood. Develops the supporting
+    binomial-cascade identities, Kruskal--Katona shadow bounds, coordinate compressions,
+    and the final dimension induction. Applies the coherent-gap certificate method
+    to prove normalized consecutive-gap rigidity for the Conway--Guy sequence from
+    its exact recurrence.'
+  authors:
+  - Alexey Milovanov
+  - Egor Lyfar
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05D05
+  - 05C35
+sources:
+- title: Optimal numberings and isoperimetric problems on graphs; A sum packing problem
+    of Erdős and the Conway--Guy sequence
+  id: https://doi.org/10.1016/S0021-9800(66)80059-5
+  relationship: formalizes
+  authors:
+  - L. H. Harper
+  - Tom Bohman
+related_formalizations:
+- name: AlexeyMilovanov/BooleanIsoperimetry
+  id: https://github.com/AlexeyMilovanov/BooleanIsoperimetry
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: BooleanIsoperimetry.harper_theorem
+  - declaration: BooleanIsoperimetry.conwayGuyGapRigidity
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

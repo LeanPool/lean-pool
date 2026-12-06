@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Whole-square Poisson experiments
+  description: Exact fixed-pair whole-square Poisson comparison with a shared reverse
+    kernel and exact collar-count pushforward.
+  authors:
+  - Mark Gladden
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60F05
+  - 62B15
+  - 60K35
+sources:
+- title: Poisson experiments for complete turn surveys on random squares
+  id: https://github.com/VanGogh7777/c185-lean/tree/30ab4427f9ea7f0d2e9d6b26392889158d3de9e2
+  relationship: formalizes
+related_formalizations:
+- name: VanGogh7777/c185-lean
+  id: https://github.com/VanGogh7777/c185-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 30ab4427f9ea7f0d2e9d6b26392889158d3de9e2.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C185HeadlineReview.fixed_pair_whole_square
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

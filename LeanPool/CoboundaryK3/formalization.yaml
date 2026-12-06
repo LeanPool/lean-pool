@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Sym(3) permutation coboundary constant of the complete complex
+  description: Defines the Sym(3) permutation coboundary constant h1 k of the complete
+    complex K_k as the infimum of the moved-point ratio N/D over Sym(3)-valued non-coboundaries,
+    where N counts points moved by triangle holonomies and D is the minimum moved-point
+    cost over Sym(3) gauges. Proves h1 k = k/3 for every k ≥ 3. The lower bound is
+    the star-gauge double count (Chapman–Lubotzky, Proposition 3.2), proved here only
+    for Sym(3) in this same-degree counting convention. The upper bound comes from
+    balanced replication of a k = 4 witness and of Kozlov's staircase seeds. Explicit
+    witnesses for k = 4, ..., 8 are checked by kernel-evaluated gauge exhaustions.
+    Not formalized, and only cited, are the general symmetric-group form of the Chapman–Lubotzky
+    bound, the paper's cross-degree convention and its comparison (Proposition 10),
+    the coefficient-subgroup minima (Proposition 5), and Section 5 beyond the displacement
+    Gram formula.
+  authors:
+  - Jeromie Beasley
+  license: MIT
+classification:
+  msc2020:
+  - 05E45
+  - 20B30
+  - 55U10
+sources:
+- title: The Permutation Coboundary Constant of the Complete Complex Is k/3 for Every
+    k ≥ 4
+  id: https://doi.org/10.5281/zenodo.23245792
+  relationship: formalizes
+  authors:
+  - Jeromie Beasley
+related_formalizations:
+- name: dicipler-pixel/coboundary-k3-lean
+  id: https://github.com/dicipler-pixel/coboundary-k3-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 70a2b3de40f88f3bbe25b63e581e1fc84e88d841.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: CoboundaryK3.h1_eq_all
+  - declaration: CoboundaryK3.k_div_three_le_h1
+  - declaration: CoboundaryK3.stair_gaugeDist
+  - declaration: CoboundaryK3.h1_eq_four_mul
+  - declaration: CoboundaryK3.witness_k8
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

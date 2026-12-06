@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Strict Beck–Fiala rounding for incidence matrices
+  description: Proves the rational integer-making form of Beck–Fiala rounding for
+    finite zero-one incidence matrices with column degree bounded by a positive t.
+    Every row has discrepancy strictly less than t, and initially integral coordinates
+    are preserved. Includes the necessity of the positive-bound hypothesis. This is
+    distinct from the Komlós discrepancy bound and from the non-strict hyperedge-selection
+    rounding used in triangle packing.
+  authors:
+  - Juan Pablo Traverso Gianini
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05D40
+sources:
+- title: '"Integer-making" theorems'
+  id: https://doi.org/10.1016/0166-218X(81)90022-6
+  relationship: formalizes
+  authors:
+  - József Beck
+  - Tibor Fiala
+related_formalizations:
+- name: jtraverso/lean-pool
+  id: https://github.com/jtraverso/lean-pool
+  relationship: adapts
+  note: 'Source revision recorded on import: 523a4ae71168258f9142d70bccf650a140355650.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: BeckFialaMatrix.exists_rounding
+  - declaration: BeckFialaMatrix.exists_rounding_preserving_integral
+  - declaration: BeckFialaMatrix.zero_bound_counterexample
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

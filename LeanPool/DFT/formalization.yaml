@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Density-functional theory for lattice fermions
+  description: Develops density-functional theory for spinless fermions on finite
+    graphs. It proves generic uniqueness of the potential up to a constant, bounds
+    the Hausdorff dimension of exceptional densities, and develops lattice Kohn–Sham
+    representability. It proves full regularized energy convergence and potential
+    convergence along convergent quasi-density subsequences.
+  authors:
+  - Miguel A. L. Marques
+  - Stefano Pittalis
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 81V55
+  - 81Q10
+  - 90C25
+sources:
+- title: Lattice density-functional theory in Lean
+  id: https://github.com/hyllios/lean_dft/tree/144b0dca3e597f2ae021f1c1b263ceab857f8f26
+  relationship: formalizes
+related_formalizations:
+- name: hyllios/lean_dft
+  id: https://github.com/hyllios/lean_dft
+  relationship: adapts
+  note: 'Source revision recorded on import: 144b0dca3e597f2ae021f1c1b263ceab857f8f26.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: DFT.generic_hk_lattice_fermions_w
+  - declaration: DFT.dimH_nonUVDens_lattice_fermions_w
+  - declaration: DFT.ks_potential_exists_interior
+  - declaration: DFT.lattice_myksoda
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

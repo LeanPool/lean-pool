@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Independence of Playfair's axiom via Euclidean and Klein models
+  description: Constructs Euclidean and Klein models of a synthetic Hilbert plane,
+    proving that Playfair's axiom is independent of incidence, Pasch order, and congruence
+    axioms, even with Archimedes and Dedekind continuity. Develops reusable coordinate
+    geometry over ordered fields, projective motions, Klein angles and metric, smooth-path
+    length and distance, congruence constructions, and a coordinate curvature calculation.
+    Dedekind continuity replaces Hilbert's maximal completeness axiom; their equivalence
+    is not formalized. Curvature uses Brioschi's formula, and distance uses C1 paths;
+    no identification with Mathlib's Riemannian distance or connection curvature is
+    asserted.
+  authors:
+  - Richard Sutton
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 51F15
+  - 51M10
+  - 53A35
+sources:
+- title: ParallelPostulate formalization by Richard Sutton
+  id: https://github.com/Richiesutie/ParallelPostulate/tree/8ee502804263194ae40babeca9773127f1e0a085
+  relationship: formalizes
+related_formalizations:
+- name: Richiesutie/ParallelPostulate
+  id: https://github.com/Richiesutie/ParallelPostulate
+  relationship: adapts
+  note: 'Source revision recorded on import: 8ee502804263194ae40babeca9773127f1e0a085.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ParallelPostulate.Hilbert.playfair_independent_continuous
+  - declaration: ParallelPostulate.HyperbolicPlane.hyperbolic_parallels
+  - declaration: ParallelPostulate.HyperbolicPlane.kleinDist_eq_arsinh
+  - declaration: ParallelPostulate.HyperbolicPlane.kleinMetric_curvature
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

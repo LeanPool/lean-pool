@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The ten minimum universal collections of MacMahon cubes
+  description: Classifies all minimum universal inventories of six-coloured MacMahon
+    cubes. A universal inventory can build a two-by-two-by-two model of every cube
+    variety, with matching exterior faces and eight distinct physical copies. The
+    minimum inventory size is twelve, exactly ten labelled inventories attain it,
+    and they are precisely the two-triangle collections in Conway's tableau. Natural-number
+    multiplicities are allowed; every minimum inventory has no repeated variety. The
+    tableau has zero diagonal; its thirty off-diagonal entries are the varieties.
+    The development also verifies all proper signed-axis rotations, the thirty varieties,
+    all six-colour face assignments, and the equivalence of corner matching with physical
+    face matching. This resolves Johnson and Roldán's Conjectures 4 and 8 (arXiv:2407.13208v1),
+    with a stronger multiset conclusion.
+  authors:
+  - Jason Davies
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05A15
+  - 05C70
+  - 68V15
+  - 00A08
+sources:
+- title: The ten minimum universal collections of MacMahon cubes
+  id: https://github.com/jasondavies/macmahon-min-universal-sets/tree/d8856c97e43e6fa66383c81b8ac4f5bd1c285bc8
+  relationship: formalizes
+related_formalizations:
+- name: jasondavies/macmahon-min-universal-sets
+  id: https://github.com/jasondavies/macmahon-min-universal-sets
+  relationship: adapts
+  note: 'Source revision recorded on import: d8856c97e43e6fa66383c81b8ac4f5bd1c285bc8.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: MacMahon.minimum_size
+  - declaration: MacMahon.physical_exactly_ten
+  - declaration: MacMahon.physical_minimum
+  - declaration: MacMahon.physical_iff_two_triangles
+  - declaration: MacMahon.physical_minimum_has_no_repeats
+  - declaration: MacMahon.proper_rotation_iff
+  - declaration: MacMahon.exposed_face_rule
+  - declaration: MacMahon.face_colours_valid
+  - declaration: MacMahon.face_assignment_coverage
+  - declaration: MacMahon.face_assignment_unique
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

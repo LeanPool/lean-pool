@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Minimum modulus for the unique multiset-sum problem
+  description: 'Formalizes the exact minimum modulus `N_min(n) = 2^n - 2^{floor(log_2
+    n)}` for the unique multiset-sum problem on the super-increasing residue set `{2^i
+    - 1 : 0 <= i < n}`, and proves the sharp elementary-abelian-2-group lower bound
+    `k >= n - 1` for unique multiset sums in `(Z/2Z)^k`.'
+  authors:
+  - José A. R. Fonollosa
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11B75
+  - 05D99
+sources:
+- title: Minimum modulus for the unique multiset-sum problem, with an application
+    to computing the permanent
+  id: https://arxiv.org/abs/2607.08366
+  relationship: formalizes
+  authors:
+  - José A. R. Fonollosa
+related_formalizations:
+- name: jarfo/min-modulus
+  id: https://github.com/jarfo/min-modulus
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: MinModulus.nmin_eq
+  - declaration: MinModulus.elementaryAbelianTwoGroups_optimal
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

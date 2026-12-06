@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Eilenberg–Zilber theorem for bisimplicial objects
+  description: For a bisimplicial object X in an abelian category, constructs a chain
+    homotopy equivalence between the total complex of the alternating face map double
+    complex of X and the alternating face map complex of its diagonal. The equivalence
+    is built from the shuffle map and the Alexander–Whitney map. On normalized complexes,
+    shuffle followed by Alexander–Whitney is the identity, and the other composite
+    is homotopic to the identity via the Eilenberg–Mac Lane recursive homotopy. The
+    result is then transported to the unnormalized complexes along the Moore normalization
+    comparisons. The development includes the combinatorics of (p, q)-shuffles, their
+    signs, and the cancellation of diagonal boundary terms.
+  authors:
+  - Jeffrey Li
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 55U10
+  - 18G30
+  - 18G35
+sources:
+- title: Eilenberg–Zilber theorem for bisimplicial objects
+  id: https://github.com/jeffrey-dot-li/lean-homology/tree/40c5aae235b0f499ebfc1e68ce574a62b531203c/HomologyLean/SingularHomology/EilenbergZilberTheorem
+  relationship: formalizes
+related_formalizations:
+- name: jeffrey-dot-li/lean-homology
+  id: https://github.com/jeffrey-dot-li/lean-homology
+  relationship: adapts
+  note: 'Source revision recorded on import: 40c5aae235b0f499ebfc1e68ce574a62b531203c.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.EilenbergZilber.BisimplicialObject.eilenbergZilber
+  - declaration: LeanPool.EilenbergZilber.BisimplicialObject.eilenbergZilberNormalized
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records substantial human and AI contributions to the proofs.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

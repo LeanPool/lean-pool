@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Continuum capacity and bounded-band spectrum for fermionic backflow
+  description: Finite positive trace, infinitely many positive modes, fixed-particle
+    filling, and finite capacity with finite-mean nonattainment for the physical continuum
+    backflow operators. Every positive bounded band has an injective nuclear compression
+    with infinitely many modes of both signs. Includes the physical form domain, one-particle
+    feasibility and conditional affine-envelope gap.
+  authors:
+  - Mark Gladden
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 46E35
+  - 46N50
+  - 81S07
+  - 26D07
+  - 81V74
+sources:
+- title: Lean formalization and claim map for C112 v0.6
+  id: https://github.com/VanGogh7777/c112-lean/tree/81c21310b23b52b3f4a05489ff29a821690d97ef
+  relationship: formalizes
+related_formalizations:
+- name: VanGogh7777/c112-lean
+  id: https://github.com/VanGogh7777/c112-lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 81c21310b23b52b3f4a05489ff29a821690d97ef.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C112.continuumTheoremOne_verified
+  - declaration: C112.ordinaryBandCompression_injective
+  - declaration: C112.ordinaryBandCompression_nuclear
+  - declaration: C112.ordinaryBandCompression_modes
+  - declaration: C112PhysicalDomain.physical_form_domain
+  - declaration: C112Pilot.Feasibility.normalized_orbital_uncertainty
+  - declaration: C112Pilot.Feasibility.normalized_orbital_attains
+  - declaration: C112Pilot.Feasibility.positive_density_budget_iff
+  - declaration: C112DRE11.uniform_exact_lower_sub_upper
+  - declaration: C112DRE11.endpoint_30_exact_gap
+  - declaration: C112DRE11.uniform_lower_sub_upper
+  - declaration: C112DRE11.exact_capacity_gap_from_native_bounds
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

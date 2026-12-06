@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A 4AP-free permutation of the positive integers
+  description: Formalizes Boon Suan Ho's construction of a permutation of the positive
+    integers with no four-term arithmetic progression as a subsequence, proving the
+    binary-order lemmas, extension lemma, and computable limit.
+  authors:
+  - Boon Suan Ho
+  license: MIT
+classification:
+  msc2020:
+  - 11B25
+  - 05D10
+sources:
+- title: A 4AP-free permutation of the positive integers
+  id: https://arxiv.org/abs/2609.12780
+  relationship: formalizes
+  authors:
+  - Boon Suan Ho
+related_formalizations:
+- name: boonsuan/4ap
+  id: https://github.com/boonsuan/4ap
+  relationship: adapts
+  note: 'Source revision recorded on import: 4630aefbbcb7f6537aceaeb1afac8dd3af455871.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: FourAP.exists_fourAPFree_positive_permutation
+  - declaration: FourAP.explicitPositivePermutation_apFree
+automation:
+  methods:
+  - method: manual
+  notes: Lean Pool records the proofs as human-written.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

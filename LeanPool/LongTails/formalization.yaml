@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Gradient-only acceleration for generalized-smooth convex optimization
+  description: A damped accelerated method minimizes convex functions on real Hilbert
+    spaces whose differentiable gradients satisfy the Hessian-growth bound norm(D
+    gradient f x) <= L0 + L1 * norm(gradient f x). The development proves an explicit
+    gradient-query budget for any positive accuracy, initial distance bound and initial
+    objective-gap bound, with an attained minimum. It retains the oracle execution
+    model, ordinary gradient descent, energy dissipation, charging arguments and two
+    complementary convergence bounds. No objective value or line-search oracle is
+    assumed.
+  authors:
+  - Alexander Tyurin
+  - QuocViet Pham
+  - Valentin Khrulkov
+  - Ivan Oseledets
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 90C25
+  - 90C30
+  - 68Q25
+sources:
+- title: Gradient-only acceleration for generalized-smooth convex optimization
+  id: https://github.com/k3nfalt/longtails/tree/269cbc764dd36851fd0b64f2f950f329ee127de4
+  relationship: formalizes
+related_formalizations:
+- name: k3nfalt/longtails
+  id: https://github.com/k3nfalt/longtails
+  relationship: adapts
+  note: 'Source revision recorded on import: 269cbc764dd36851fd0b64f2f950f329ee127de4.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LongTails.OracleTemplate.GeneralizedAccelerated.SelfNormalized.result
+  - declaration: LongTails.OracleTemplate.GeneralizedAccelerated.run_accuracy_self_normalized
+  - declaration: LongTails.OracleTemplate.GeneralizedAccelerated.execute_gradient_oracle
+  - declaration: LongTails.OracleTemplate.Gradient.gd_accuracy
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
