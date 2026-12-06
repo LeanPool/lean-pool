@@ -1,0 +1,36 @@
+slug: c180-projected-bloch-inverse
+title: Finite reference design and inverse from supplied projected Bloch data
+entry_module: LeanPool.C180ProjectedJet
+authors:
+- Mark Gladden
+source:
+  title: Finite reference designs for inverse Bloch spectroscopy
+  url: https://github.com/VanGogh7777/c180-lean/tree/bc419e2f4ab56ac21fe40be59642ff757dd0bf08
+  github_repo: VanGogh7777/c180-lean
+  commit: bc419e2f4ab56ac21fe40be59642ff757dd0bf08
+  paper: https://github.com/VanGogh7777/c180-lean/blob/bc419e2f4ab56ac21fe40be59642ff757dd0bf08/paper/c180_manuscript.pdf
+status: verified
+provenance: AI
+branch: inverse problems and spectral theory
+main_declarations:
+- C180.Generic.actual_projected_jet_bank_inverse
+tags:
+- inverse-problems
+- Fourier-analysis
+- Bloch-theory
+summary: An explicit common reference bank for dimension at least three recovers complex coefficients and positive
+  gains from supplied reference-line Haar powers and complete centered third jets on the designated proper
+  spans.
+main_results:
+- declaration: C180.Generic.actual_projected_jet_bank_inverse
+  informal: For a finite signed support with no zero label or opposite pairs and a common real metric array
+    in dimension at least three, the design has exactly twice the support size plus twice the maximum occupied-line
+    multiplicity, with two distinct anchors per target and proper observed spans. If two coefficient and positive-gain
+    arrays using the same design give the same reference-line Haar powers and the same complete centered third
+    jets on the prescribed planes and component lines, both arrays agree.
+  source_ref: '[C180 Pass B2, Theorem 1, projected-data reference count and injectivity, pp. 2–3](https://github.com/VanGogh7777/c180-lean/blob/bc419e2f4ab56ac21fe40be59642ff757dd0bf08/paper/c180_manuscript.pdf)
+    · [Pinned Lean scope](https://github.com/VanGogh7777/c180-lean/blob/bc419e2f4ab56ac21fe40be59642ff757dd0bf08/src/Solution.lean)'
+msc:
+- 35R30
+- 42B05
+license: Apache-2.0
