@@ -1,0 +1,38 @@
+slug: c173
+entry_module: LeanPool.C173
+title: Complete-law identification of a quartic thermal network
+authors:
+- Mark Gladden
+source:
+  title: Exact identification and weak-nonlinearity limits of a thermal network coordinate
+  url: https://github.com/VanGogh7777/c173-lean/tree/bea8a3daae28c0f1068848636218dcfa651613de
+  github_repo: VanGogh7777/c173-lean
+  commit: bea8a3daae28c0f1068848636218dcfa651613de
+  paper: https://github.com/VanGogh7777/c173-lean/blob/bea8a3daae28c0f1068848636218dcfa651613de/paper/c173_manuscript.pdf
+license: Apache-2.0
+status: verified
+provenance: AI
+tags:
+- inverse-problems
+- stochastic-differential-equations
+- diffusion
+msc:
+- 60H10
+- 62M05
+summary: >-
+  Identification in the finite stationary Gibbs-started quartic diffusion model with independent
+  initial noise, positive quartic strengths and temperatures, and symmetric quadratic matrices.
+  Equality of the calibrated unweighted scalar laws on a nonnegative interval of positive length
+  is equivalent to equality of dimension and temperature and one common relabeling of strengths,
+  matrix and field.
+branch: probability
+main_declarations:
+- C173.complete_law_identification
+main_results:
+- declaration: C173.complete_law_identification
+  informal: >-
+    For the two stated Gibbs-started stationary realizations with independent initial states and
+    driving noise, positive strengths and temperatures and symmetric matrices, the unweighted
+    readouts have equal finite-dimensional laws on [a,b] with 0 ≤ a < b exactly when dimension
+    and temperature agree and one common permutation identifies all model coefficients.
+  source_ref: C173 post-critic final, Section 3, Theorem 1, model Eqs. (1)–(3).
