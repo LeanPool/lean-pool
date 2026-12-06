@@ -15,10 +15,34 @@ public import LeanPool.MacMahon.WitnessData
 
 @[expose] public section
 namespace MacMahon
+/-- Check each inventory's eight assigned varieties as a list of distinct entries,
+then test each entry for inventory membership and the required corner. -/
+private theorem witness_check :
+    (List.finRange 10).all (fun b => (List.finRange 6).all fun i =>
+      (List.finRange 6).all fun j =>
+        (i == j) || (decide (List.ofFn (witness b i j)).Nodup &&
+          (List.finRange 8).all fun k =>
+            let variety := witness b i j k
+            (winner b variety == 1) && (cornerList variety.1 variety.2).contains (cornerAt i j k)))
+      = true := by
+  decide +kernel
+
 theorem witness_facts : ∀ b : Fin 10, ∀ i j : Label, i ≠ j →
     Function.Injective (witness b i j) ∧ ∀ k : Slot,
       winner b (witness b i j k) = 1 ∧
-      HasCorner (witness b i j k) (cornerAt i j k) := by decide +kernel
+      HasCorner (witness b i j k) (cornerAt i j k) := by
+  as_aux_lemma =>
+    intro b i j hij
+    have for_inventory := List.all_eq_true.mp witness_check b (List.mem_finRange b)
+    have for_row := List.all_eq_true.mp for_inventory i (List.mem_finRange i)
+    have for_target := List.all_eq_true.mp for_row j (List.mem_finRange j)
+    have off_diagonal : (i == j) ≠ true := fun h => hij (beq_iff_eq.mp h)
+    have checked := (Bool.or_eq_true_iff.mp for_target).resolve_left off_diagonal
+    obtain ⟨distinct, fits⟩ := Bool.and_eq_true_iff.mp checked
+    refine ⟨List.nodup_ofFn.mp (of_decide_eq_true distinct), fun k => ?_⟩
+    have entry := List.all_eq_true.mp fits k (List.mem_finRange k)
+    obtain ⟨member, corner⟩ := Bool.and_eq_true_iff.mp entry
+    exact ⟨beq_iff_eq.mp member, List.contains_iff_mem.mp corner⟩
 
 /-- Every known set has an explicit eight-cube construction for every target. -/
 theorem winner_universal (b : Fin 10) : Universal (winner b) := by

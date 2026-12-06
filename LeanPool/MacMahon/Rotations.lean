@@ -64,19 +64,94 @@ theorem face_colours_valid : ∀ i j : Label, i ≠ j →
     Function.Injective (faceColours i j) ∧ ∀ f : Fin 6, faceColours i j f ≠ 0 := by
   decide +kernel
 
+/-- Read a successful Boolean check at any index of a finite range. -/
+private theorem fin_range_all {n : ℕ} {check : Fin n → Bool}
+    (i : Fin n) (h : (List.finRange n).all check = true) : check i = true :=
+  List.all_eq_true.mp h i (List.mem_finRange i)
+
+private theorem first_face_colour : ∀ i j : Label, i ≠ j → faceColours i j 0 = 1 := by
+  decide +kernel
+
+private theorem fixes_first_face : ∀ r : Fin 24, rotations r 0 = 0 → r.val < 4 := by
+  decide +kernel
+
+private def same_colours (i j u v : Label) (r : Fin 4) : Bool :=
+  (List.finRange 6).all fun f =>
+    faceColours i j (rotations (r.castLE (by decide)) f) == faceColours u v f
+
+private theorem distinct_varieties_check :
+    (List.finRange 6).all (fun i => (List.finRange 6).all fun j =>
+      (List.finRange 6).all fun u => (List.finRange 6).all fun v =>
+      (List.finRange 4).all fun r =>
+        decide (i ≠ j ∧ u ≠ v ∧ same_colours i j u v r → i = u ∧ j = v)) = true := by
+  decide +kernel
+
 /-- Different Conway labels represent different rotation classes. -/
 theorem varieties_distinct : ∀ i j : Label, i ≠ j → ∀ u v : Label, u ≠ v →
     ∀ r : Fin 24, (∀ f : Fin 6, faceColours i j (rotations r f) = faceColours u v f) →
-    i = u ∧ j = v := by decide +kernel
+    i = u ∧ j = v := by
+  as_aux_lemma =>
+    intro i j hij u v huv r h
+    -- Both representatives place colour 1 at face 0, so the matching rotation fixes that face.
+    have first_fixed : rotations r 0 = 0 :=
+      (face_colours_valid i j hij).1 ((h 0).trans
+        ((first_face_colour u v huv).trans (first_face_colour i j hij).symm))
+    let index : Fin 4 := ⟨r.val, fixes_first_face r first_fixed⟩
+    have checked := distinct_varieties_check |> fin_range_all i |> fin_range_all j |>
+      fin_range_all u |> fin_range_all v |> fin_range_all index
+    have same : same_colours i j u v index = true :=
+      List.all_eq_true.mpr fun f _ => beq_iff_eq.mpr (h f)
+    exact of_decide_eq_true checked ⟨hij, huv, same⟩
+
+/-- The table groups rows by the first signed axis. In each group, the second signed axis
+runs in order through the four directions outside the first coordinate axis. -/
+private def rotation_index (first second : Fin 6) : Fin 24 :=
+  let offset := if second.val / 2 < first.val / 2 then second.val else second.val - 2
+  Fin.ofNat 24 (4 * first.val + offset)
+
+private def preimage_face (r : Fin 24) (f : Fin 6) : Fin 6 :=
+  ((List.finRange 6).find? fun g => rotations r g == f).getD 0
+
+private def inverse_index (r : Fin 24) : Fin 24 :=
+  rotation_index (preimage_face r 0) (preimage_face r 2)
+
+private theorem inverse_check :
+    (List.finRange 24).all (fun r => (List.finRange 6).all fun f =>
+      rotations r (rotations (inverse_index r) f) == f) = true := by
+  decide +kernel
 
 theorem rotation_inverse : ∀ r : Fin 24, ∃ s : Fin 24,
-    ∀ f : Fin 6, rotations r (rotations s f) = f := by decide +kernel
+    ∀ f : Fin 6, rotations r (rotations s f) = f := by
+  as_aux_lemma =>
+    intro r
+    refine ⟨inverse_index r, fun f => ?_⟩
+    have checked := inverse_check |> fin_range_all r |> fin_range_all f
+    exact beq_iff_eq.mp checked
+
+private def composition_index (r s : Fin 24) : Fin 24 :=
+  rotation_index (rotations r (rotations s 0)) (rotations r (rotations s 2))
+
+private theorem composition_check :
+    (List.finRange 24).all (fun r => (List.finRange 24).all fun s =>
+      (List.finRange 6).all fun f =>
+        rotations (composition_index r s) f == rotations r (rotations s f)) = true := by
+  decide +kernel
 
 theorem rotation_composition : ∀ r s : Fin 24, ∃ t : Fin 24,
-    ∀ f : Fin 6, rotations t f = rotations r (rotations s f) := by decide +kernel
+    ∀ f : Fin 6, rotations t f = rotations r (rotations s f) := by
+  as_aux_lemma =>
+    exact fun r s => ⟨composition_index r s, fun f =>
+      beq_iff_eq.mp (composition_check |> fin_range_all r |> fin_range_all s |> fin_range_all f)⟩
+
+private theorem exposed_faces_check :
+    (List.finRange 8).all (fun k => (List.finRange 3).all fun d =>
+      (exposedFaces k d).val == 2 * d.val + (k.val / 2^(2-d.val)) % 2) = true := by
+  decide +kernel
 
 /-- The three outward faces at each of the eight binary cube positions. -/
 theorem exposed_face_rule : ∀ k : Slot, ∀ d : Fin 3,
-    (exposedFaces k d).val = 2 * d.val + (k.val / 2^(2-d.val)) % 2 := by decide +kernel
+    (exposedFaces k d).val = 2 * d.val + (k.val / 2^(2-d.val)) % 2 := by
+  as_aux_lemma =>
+    exact fun k d => beq_iff_eq.mp (exposed_faces_check |> fin_range_all k |> fin_range_all d)
 
 end MacMahon
