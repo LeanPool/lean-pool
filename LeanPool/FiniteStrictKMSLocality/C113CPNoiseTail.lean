@@ -21,14 +21,6 @@ open scoped ComplexOrder MatrixOrder BigOperators Matrix.Norms.L2Operator
 namespace C113.SchattenOne
 variable {n k l : Type*} [Fintype n] [DecidableEq n] [Fintype k] [Fintype l]
 
-omit [Fintype n] [DecidableEq n] in
-lemma matrixAmplification_smul {m : Type*}
-    (z : ℂ) (T : Matrix n n ℂ →ₗ[ℂ] Matrix n n ℂ)
-    (X : Matrix (n × m) (n × m) ℂ) :
-    matrixAmplification (z • T) X = z • matrixAmplification T X := by
-  ext a b
-  rfl
-
 /-- Scalar homogeneity for the proved CP-map norm, with a genuine supremum.
 Complex scalars are permitted; positivity of the physical tail uses a≥0 below. -/
 theorem scaled_noise_diamondNorm_eq (z : ℂ) (L : k → Matrix n n ℂ) :

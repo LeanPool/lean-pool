@@ -7,7 +7,6 @@ Authors: Mark Gladden
 module
 
 public import LeanPool.FiniteStrictKMSLocality.C113TraceIdeal
-public import LeanPool.FiniteStrictKMSLocality.C113PhysicalNoiseTail
 
 /-! Finite-ancilla trace-norm bounds for actual forward GKSL generators. -/
 

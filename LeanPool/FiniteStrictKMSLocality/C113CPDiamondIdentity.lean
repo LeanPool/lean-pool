@@ -21,6 +21,14 @@ open scoped ComplexOrder MatrixOrder BigOperators Matrix.Norms.L2Operator
 namespace C113.SchattenOne
 variable {n k : Type*} [Fintype n] [DecidableEq n] [Fintype k]
 
+omit [Fintype n] [DecidableEq n] in
+lemma matrixAmplification_smul {m : Type*}
+    (z : ℂ) (T : Matrix n n ℂ →ₗ[ℂ] Matrix n n ℂ)
+    (X : Matrix (n × m) (n × m) ℂ) :
+    matrixAmplification (z • T) X = z • matrixAmplification T X := by
+  ext a b
+  rfl
+
 /-- Genuine all-input finite-ancilla diamond values, with system indices first.
 Fin 0 is harmless and Fin 1 contains the unamplified attaining state. -/
 def diamondValues (T : Matrix n n ℂ →ₗ[ℂ] Matrix n n ℂ) : Set ℝ :=
