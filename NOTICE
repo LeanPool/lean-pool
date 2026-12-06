@@ -41,10 +41,12 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/ArithmeticTriangleRemovalInVectorSpaces
                                      https://github.com/gdahia/ArithmeticTriangleRemovalInVectorSpaces
   LeanPool/ArnoldKAM                 https://github.com/ybq1415926-droid/arnold1963-kam
+  LeanPool/ArtinQuintic              https://github.com/hhmm-umr/artin-quintic-counterexample
   LeanPool/AsymptoticTrianglePacking https://github.com/jtraverso/erdos-81-chordal-clique-partitions
   LeanPool/AtiyahSinger              https://github.com/alpha-squared-labs/Lean-Atiyah-Singer
   LeanPool/AutoconvolutionSharpness  https://github.com/VjekoKovac/lean-autoconvolutions
   LeanPool/BKARForestFormula         https://github.com/scottnarmstrong/bkarforestformula
+  LeanPool/BakerLinearForms          https://github.com/carlok/baker-linear-forms-lean
   LeanPool/BalancedEdgeColourings    https://github.com/jtraverso/balanced-edge-colourings
   LeanPool/BannaiBannaiStanton       https://github.com/AntoineduFresne/Bannai-Bannai-Stanton_Theorem
   LeanPool/BeckFialaMatrix           https://github.com/jtraverso/lean-pool
@@ -65,6 +67,8 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/BurnsideX                 https://github.com/eliasjudin/BurnsideX
   LeanPool/C145                      https://github.com/VanGogh7777/c145-lean
   LeanPool/C149                      https://github.com/VanGogh7777/c149-lean
+  LeanPool/C183ConditionedIsing      https://github.com/VanGogh7777/c183-lean
+  LeanPool/C187                      https://github.com/VanGogh7777/c187-lean
   LeanPool/CCDN                      https://github.com/jasondavies/ccdn-dimension-growth
   LeanPool/CGMS                      https://github.com/Egly443/CGMS
   LeanPool/CIVAxisymmetric           https://github.com/scottnarmstrong/CIVAxisymmetric
@@ -160,6 +164,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/EvensVenkov               https://github.com/yooeonwoo/evens-venkov-lean
   LeanPool/EventStructures           https://github.com/vikraman/event-structures
   LeanPool/ExactMatrixExponents      https://github.com/openai/math
+  LeanPool/ExoticFourSphere          https://github.com/openai/math
   LeanPool/ExpAlpha                  https://github.com/gvconly/efunctions-lean
   LeanPool/ExpChaotic                https://github.com/LR-UK/exp-chaotic
   LeanPool/ExtriangulatedRealization https://github.com/haruhisa-enomoto/extriangulated-triangulated-embedding
@@ -222,6 +227,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
                                      https://github.com/mycaule/lean-pool
   LeanPool/HopfProblem               https://github.com/plby/HopfProblem
   LeanPool/HubbardMoments            https://github.com/zhineos/hubbard-spectral-moments
+  LeanPool/HuiskenMonotonicity       https://github.com/kashif/huisken-monotonicity
   LeanPool/HyperellipticCurves       https://github.com/MichaelStollBayreuth/HyperellipticCurves
   LeanPool/Incompleteness            https://github.com/FormalizedFormalLogic/Incompleteness
   LeanPool/IndependentDominationCKKO https://github.com/yooeonwoo/independent-domination-ckko-lean
@@ -372,6 +378,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Ratpoints                 https://github.com/MichaelStollBayreuth/RatpointsLean
   LeanPool/ReadL1                    https://github.com/zblore/fc-read-l1
   LeanPool/RearrangementNumber       https://github.com/vo-rodrigues/rr-equals-nonmeager-paper
+  LeanPool/RefactorablePairs         https://github.com/hhmm-umr/consecutive-refactorable-numbers
   LeanPool/RegtsSevenster            https://github.com/willwhistler/regts-sevenster
   LeanPool/RellichKondrachov         https://github.com/abenenson/rellich-kondrachov
   LeanPool/RemovalExtremalStability  https://github.com/jtraverso/turan-stability
@@ -444,6 +451,9 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Vizing                    https://github.com/jtraverso/erdos-81-chordal-clique-partitions
   LeanPool/Vlasov                    https://github.com/Hydrodynamical/Vlasov_Meanfield_Formalization
   LeanPool/Wallace                   https://github.com/vo-rodrigues/wallace-problem-zfc-paper
+  LeanPool/WaveTurbulence            https://github.com/scottnarmstrong/WaveTurbulence-dev
+  LeanPool/WeightedClockIdentifiability
+                                     https://github.com/VanGogh7777/c109-lean
   LeanPool/WeightedHornCores         https://github.com/lockwo/lean-pool
   LeanPool/WhiteheadTheorem          https://github.com/jzxia/WhiteheadTheorem
   LeanPool/WordRepTensor             https://github.com/Horace-Maxwell/ai4math-results
