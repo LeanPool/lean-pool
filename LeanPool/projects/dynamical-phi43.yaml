@@ -1,0 +1,80 @@
+slug: dynamical-phi43
+title: Local convergence of the renormalised dynamical Φ⁴₃ model
+summary: >-
+  Formalizes the smooth-initial-data case of Hairer's Theorem 1.15 on the
+  three-dimensional unit torus, using the semigroup formulation of regularity
+  structures. With explicit renormalisation constants built from the
+  massive heat kernel, the solutions converge in probability in negative-order
+  Hölder–Besov spaces up to the maximal existence time of the limit. The limit
+  is independent of the mollifier. The development includes semigroup
+  reconstruction, Gaussian and Malliavin estimates, model convergence,
+  existence and uniqueness for the regularised equation, and a comparison with
+  the truncated-kernel constants of the source.
+branch: stochastic partial differential equations
+entry_module: LeanPool.DynamicalPhi43
+authors:
+- Scott Armstrong
+source:
+  title: A theory of regularity structures
+  arxiv: '1303.5113v4'
+  doi: 10.1007/s00222-014-0505-4
+  url: https://github.com/scottnarmstrong/RegularityStructures/tree/280380b2cd1323a557c76c2b7483bd234ff4b651
+  github_repo: scottnarmstrong/RegularityStructures
+  commit: 280380b2cd1323a557c76c2b7483bd234ff4b651
+  announcement_date: '2026-10-25T20:21:41Z'
+  announcement_url: https://x.com/scottnarmstrong/status/2114452358444818798
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- RegularityStructures.Phi43.theoremA
+- RegularityStructures.Phi43.Statements.proposition31
+- RegularityStructures.Phi43.Statements.exists_whiteNoise
+- RegularityStructures.Phi43.Statements.regularisedNoise_exists_unique
+- RegularityStructures.Phi43.Statements.constants_finite
+- RegularityStructures.Phi43.Statements.classicalSolution_exists_unique
+- RegularityStructures.Phi43.Statements.constantsComparison
+- RegularityStructures.Phi43.Statements.closureNorm_equiv_littlewoodPaley
+main_results:
+- declaration: RegularityStructures.Phi43.theoremA
+  informal: >-
+    Given smooth initial data on the unit three-torus, space-time white noise,
+    and the classical solutions driven by its mollifications, the explicitly
+    renormalised solutions converge in probability on each compact time window
+    on the event that the limit exists throughout that window. The convergence
+    is in Hölder–Besov regularity η for -2/3 < η < -1/2. For the same underlying
+    noise, any limit for another mollifier has the same lifetime and agrees
+    with this limit before that lifetime, almost surely.
+- declaration: RegularityStructures.Phi43.Statements.proposition31
+  informal: >-
+    Any two limits of a fixed family of regularised solutions have almost
+    surely equal lifetimes and coincide before their lifetime.
+- declaration: RegularityStructures.Phi43.Statements.exists_whiteNoise
+  informal: Some probability space carries space-time white noise on the cylinder.
+- declaration: RegularityStructures.Phi43.Statements.regularisedNoise_exists_unique
+  informal: >-
+    The regularisation of space-time white noise by a given mollifier exists
+    and is unique up to indistinguishability.
+- declaration: RegularityStructures.Phi43.Statements.constants_finite
+  informal: The two integrands defining the renormalisation constants are integrable.
+- declaration: RegularityStructures.Phi43.Statements.classicalSolution_exists_unique
+  informal: >-
+    The deterministic regularised reaction–diffusion equation with smooth
+    forcing and smooth initial data has a unique global classical solution.
+- declaration: RegularityStructures.Phi43.Statements.constantsComparison
+  informal: >-
+    The differences between the massive-kernel and truncated-kernel
+    renormalisation constants converge to mollifier-independent limits.
+- declaration: RegularityStructures.Phi43.Statements.closureNorm_equiv_littlewoodPaley
+  informal: >-
+    For negative regularity the heat-semigroup and Littlewood–Paley norms
+    are equivalent on continuous functions on the unit three-torus.
+tags:
+- stochastic-pdes
+- regularity-structures
+- renormalisation
+- gaussian-analysis
+msc:
+- 60H17
+- 60H15
+- 81T08
