@@ -37,9 +37,11 @@ theorem equations_of_motion [Fintype S] (g : C19Lattice S) (h : ℝ) (hh : h ≠
       HasDerivAt (fun t => twoStepAction g h p (stateLine q (pureChiDirection e) t) r) 0 0) ↔
     ∀ e : S → C3,
       psiMomentumPair (centeredSecondDifference h p q r) e =
-        psiEulerLagrangeForce chi0 q (c19Bond g) e - FlatClock.variationDelta g q (purePsiDirection e) ∧
+        psiEulerLagrangeForce chi0 q (c19Bond g) e - FlatClock.variationDelta g q
+          (purePsiDirection e) ∧
       chiMomentumPair 1 (centeredSecondDifference h p q r) e =
-        chiEulerLagrangeForce chi0 q (c19Bond g) e - FlatClock.variationDelta g q (pureChiDirection e) :=
+        chiEulerLagrangeForce chi0 q (c19Bond g) e - FlatClock.variationDelta g q
+          (pureChiDirection e) :=
   by simpa only [twoStep_eq] using
        FlatClock.centered_equations_iff g h hh p q r
 

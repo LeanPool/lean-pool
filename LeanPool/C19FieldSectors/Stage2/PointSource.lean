@@ -23,14 +23,16 @@ private theorem point_bound : BoundedProfile c19SliceKernel := by
   obtain ⟨M,hm,bound⟩ := c19_slice_kernel_inverse_distance_bound
   refine ⟨M+1,by linarith,?_,?_⟩
   · intro i
-    exact ((bound i).trans (div_le_self hm (by linarith [lattice_radius_nonnegative i]))).trans (by linarith)
+    exact ((bound i).trans (div_le_self hm (by linarith [lattice_radius_nonnegative i]))).trans
+      (by linarith)
   · intro i
     rw [show FlatClock.L c19SliceKernel i = _ from c19_slice_kernel_fundamental i]
     split <;> simp <;> linarith
 
 theorem kernel_decay : Tendsto c19SliceKernel cofinite (𝓝 0) := by
   have h := c19_slice_kernel_asymptotic.mul (tendsto_inv_atTop_zero.comp lattice_radius_tendsto)
-  apply (show Tendsto (fun i : Site => (latticeRadius i*c19SliceKernel i)*(latticeRadius i)⁻¹) cofinite (𝓝 0) by simpa using h).congr'
+  apply (show Tendsto (fun i : Site => (latticeRadius i*c19SliceKernel i)*(latticeRadius i)⁻¹)
+    cofinite (𝓝 0) by simpa using h).congr'
   filter_upwards [lattice_radius_tendsto.eventually_gt_atTop 0] with i hi
   field_simp
 
@@ -77,7 +79,8 @@ theorem continuum_point (n : ℕ) (spacing : ℕ → ℝ) (offset : ℕ → Site
       ((c19SliceKernel (offset j)/χref)*(1/spacing j)) 0 := by
     have hc := (measured_point_response n).2.1 (offset j)
     have e : (0:ℝ)/spacing j=0 := zero_div _
-    have hc' : HasDerivAt (fun t : ℝ => relativeDent t n (offset j)) (c19SliceKernel (offset j)/χref) ((0:ℝ)/spacing j) := by rwa [e]
+    have hc' : HasDerivAt (fun t : ℝ => relativeDent t n (offset j)) (c19SliceKernel (offset
+      j)/χref) ((0:ℝ)/spacing j) := by rwa [e]
     have comp := hc'.comp (0:ℝ) ((hasDerivAt_id' (0:ℝ)).div_const (spacing j))
     exact comp
   let rad := fun j => latticeRadius (offset j)
@@ -94,7 +97,8 @@ theorem continuum_point (n : ℕ) (spacing : ℕ → ℝ) (offset : ℕ → Site
     intro h
     simp [rad,h] at hj
   have raw := ((c19_slice_kernel_asymptotic.comp away).div sep hd.ne').div_const χref
-  have point := raw.congr' (f₂ := fun j => deriv (fun s => relativeDent (s/spacing j) n (offset j)) 0) (by
+  have point := raw.congr' (f₂ := fun j => deriv (fun s => relativeDent (s/spacing j) n (offset
+    j)) 0) (by
     filter_upwards [grow.eventually_gt_atTop 0] with j hj
     rw [(pr j).deriv]
     change (rad j*c19SliceKernel (offset j)/(spacing j*rad j))/χref=_

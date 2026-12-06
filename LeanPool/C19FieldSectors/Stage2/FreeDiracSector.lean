@@ -45,7 +45,8 @@ def modeAction {L : ℕ} [NeZero L] {k : LatticeMomentum}
 private theorem mode_action_agrees {L : ℕ} [NeZero L] {k : LatticeMomentum}
     (mode : PeriodicC19FourierMode L k) (s : UniformTwoChannelPhase) (t : ℝ) :
     modeAction mode s t=normalizedSubstrateC19Lagrangian
-      (periodicModeState chi0 t mode s.1) (periodicModeVelocity t mode s.2) (periodicC19Geometry L) := by
+      (periodicModeState chi0 t mode s.1) (periodicModeVelocity t mode s.2) (periodicC19Geometry
+        L) := by
   unfold modeAction
   rw [←periodic_geometry,action_agrees]
 
@@ -74,7 +75,8 @@ theorem action_to_dirac {L : ℕ} [NeZero L] (k : LatticeMomentum)
   apply (lim.mono_left nhdsWithin_le_nhds).congr'
   filter_upwards [self_mem_nhdsWithin (s:=({0}:Set ℝ)ᶜ) (a:=0)] with a ha
   have ne : a≠0 := ha
-  simp only [periodicNormalizedSubstrateLagrangianTangentQuotient,ite_eq_right ne,mode_action_agrees]
+  simp only [periodicNormalizedSubstrateLagrangianTangentQuotient,ite_eq_right ne,
+    mode_action_agrees]
 
 /-- Positive-frequency rest mode of the very same tangent readout. Its native
 amplitude is normalized here by taking the first position component to be one. -/
@@ -84,13 +86,16 @@ theorem rest_mode :
     uniformPhaseSpaceDensity chi0 (fun _ => 0) rest=4 ∧
     (∀ axis,uniformPhaseSpaceCurrent axis chi0 (fun _ => 0) rest=0) ∧
     cubicalCovariantDiracResidual chi0 (uniformActionToStandardDirac chi0 (fun _ => 0) rest)
-      (uniformActionToStandardDirac chi0 (fun _ => 0) (uniformVacuumContinuumGenerator chi0 (fun _ => 0) rest))
-      (uniformPlaneWaveSpatialDerivative (fun _ => 0) (uniformActionToStandardDirac chi0 (fun _ => 0) rest))=fun _ => 0 := by
+      (uniformActionToStandardDirac chi0 (fun _ => 0) (uniformVacuumContinuumGenerator chi0 (fun
+        _ => 0) rest))
+      (uniformPlaneWaveSpatialDerivative (fun _ => 0) (uniformActionToStandardDirac chi0 (fun
+        _ => 0) rest))=fun _ => 0 := by
   have mass : chi0≠0 := by norm_num [chi0]
   refine ⟨?_,fun axis => uniform_positive_rest_dirac_current_zero axis chi0 mass _,?_⟩
   · have eqn := uniform_positive_rest_density_noether_bridge chi0 mass (![1,0] : UniformCell2)
     change chi0*uniformPhaseSpaceDensity chi0 _ rest= _ at eqn
-    norm_num [uniformRestPositivePhase,uniformNativePhaseDensity,uniformScalarPhasePair,Fin.sum_univ_two,chi0] at eqn
+    norm_num [uniformRestPositivePhase,uniformNativePhaseDensity,uniformScalarPhasePair,
+      Fin.sum_univ_two,chi0] at eqn
     change uniformPhaseSpaceDensity 19 (fun _ => 0) rest=4
     linarith only [eqn]
   · exact (action_to_dirac _ (periodicC19ZeroMode 2) rest 0 le_rfl (by simp) (by norm_num)).2.2.2.2

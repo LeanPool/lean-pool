@@ -51,10 +51,12 @@ theorem potential_facts (cut : Finset Site) (p : Site → ℝ) (out : ∀ i ∉ 
     simpa using (kernel_decay.comp sh).mul_const (p j)
   refine ⟨row,⟨M*Q+Q+1,by positivity,?_,?_⟩,?_⟩
   · intro i
-    calc |potential cut p i| ≤ ∑ j ∈ cut, |c19SliceKernel (i-j)*p j| := Finset.abs_sum_le_sum_abs _ _
+    calc |potential cut p i| ≤ ∑ j ∈ cut, |c19SliceKernel (i-j)*p j| :=
+      Finset.abs_sum_le_sum_abs _ _
          _ ≤ ∑ j ∈ cut, M*|p j| := Finset.sum_le_sum fun j _ => by
                rw [abs_mul]
-               exact mul_le_mul_of_nonneg_right ((b _).trans (div_le_self hm (by linarith [lattice_radius_nonnegative (i-j)]))) (abs_nonneg _)
+               exact mul_le_mul_of_nonneg_right ((b _).trans (div_le_self hm (by linarith
+                 [lattice_radius_nonnegative (i-j)]))) (abs_nonneg _)
          _ ≤ _ := by rw [← Finset.mul_sum]; dsimp [Q]; linarith
   · intro i
     rw [row]
@@ -79,7 +81,8 @@ theorem measured_cells (cut : Finset Site) (p : Site → ℝ) (out : ∀ i ∉ c
     let u := potential cut p
     (∀ᶠ s : ℝ in 𝓝 0, Stage1.FreelyEvolves (1/19) (bodyHistory u (s/a)) ∧
       ∀ n, (∀ j, 0 < density ((bodyHistory u (s/a) n).psi j)) ∧
-        Tendsto (fun j => V37CycleClockLoad.clock (bodyHistory u (s/a) n) j) cofinite (𝓝 (χref/19))) ∧
+        Tendsto (fun j => V37CycleClockLoad.clock (bodyHistory u (s/a) n) j) cofinite (𝓝
+          (χref/19))) ∧
     (∀ i, cellEnergy u a t i = (12*D/χref)*p i) ∧
     (∀ i, cellDent u a t i = u i/a/χref) ∧
     ∀ i, FlatClock.L (cellDent u a t) i / a^2 =

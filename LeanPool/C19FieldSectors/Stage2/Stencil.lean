@@ -138,7 +138,8 @@ private theorem ray_derivatives (f : SpatialPoint → E) (hf : ContDiff ℝ 2 f)
   · rw [show deriv (fun a : ℝ => f (x+a • v)) = _ from funext hDeriv]
     have hf' := (hf.fderiv_right (m := 1) (by norm_num)).differentiable (by norm_num) x
     have h := (hf'.hasFDerivAt.comp_hasDerivAt_of_eq (0:ℝ) (hLine 0) (by simp))
-    simpa [Function.comp_def] using (((ContinuousLinearMap.apply ℝ E v).hasFDerivAt).comp_hasDerivAt 0 h).deriv
+    simpa [Function.comp_def] using (((ContinuousLinearMap.apply ℝ E
+      v).hasFDerivAt).comp_hasDerivAt 0 h).deriv
 
 /-- The spatial Laplacian at a smooth profile's observation point, defined
 by the trace of its Hessian in the native cubic coordinates. -/
@@ -215,7 +216,8 @@ theorem native_test_laplacian (f : SpatialPoint → ℝ) (hf : ContDiff ℝ 2 f)
   intro j _
   have hn : (fun k => ((infiniteGeometry.neighbor 0 j k : ℤ) : ℝ)) = continuumOffset j := by
     funext k; simp [infiniteGeometry,continuumOffset]
-  simp [hn, normalizedWeight, smul_eq_mul, show (fun _ : Fin 3 => (0:ℝ)) = (0 : SpatialPoint) from rfl]
+  simp [hn, normalizedWeight, smul_eq_mul, show (fun _ : Fin 3 => (0:ℝ)) = (0 : SpatialPoint)
+    from rfl]
   ring
 
 end

@@ -58,7 +58,8 @@ theorem occupied_control : ∃ q : Run RunningBody.bath,
     intro j
     norm_num [V2.centeredPhaseRateSq,RunningBody.bath,HandoffTests.populationSq]
   have bg : Background RunningBody.bath layer :=
-    ⟨pos, fun n i => (uniform n i).symm ▸ pos, fun n => by simp_rw [uniform]; exact tendsto_const_nhds⟩
+    ⟨pos, fun n i => (uniform n i).symm ▸ pos, fun n => by simp_rw [uniform]; exact
+      tendsto_const_nhds⟩
   refine ⟨⟨1/19, by norm_num, layer, free, bg⟩, rfl, uniform, ?_⟩
   intro n i
   change V37CycleClockLoad.clock (HandoffTests.popHistory (10/19) n) i = _

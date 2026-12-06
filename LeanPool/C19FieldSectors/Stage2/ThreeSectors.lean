@@ -69,7 +69,8 @@ theorem three_sectors (R : ℝ) (hR : 0<R) (a : ℕ → ℝ) (ha : ∀ n,0<a n)
       LeanDirac.c19ContinuumSpeed 0 ∧
     (∀ {S : Type} [Fintype S] (q : LeanDirac.State S) (v : LeanDirac.Velocity S)
       (g : LeanDirac.C19Lattice S), V37Substrate.action (FreeDiracSector.lattice g)
-      (FreeDiracSector.state q) (FreeDiracSector.velocity v)=LeanDirac.normalizedSubstrateC19Lagrangian q v g) ∧
+      (FreeDiracSector.state q) (FreeDiracSector.velocity
+        v)=LeanDirac.normalizedSubstrateC19Lagrangian q v g) ∧
     (∀ {L : ℕ} [NeZero L] (k : LeanDirac.LatticeMomentum)
       (m : LeanDirac.PeriodicC19FourierMode L k) (s : LeanDirac.UniformTwoChannelPhase) (r : ℝ),
       0≤r → (∀ j, |k j|≤r) → 2*r≤1 → FreeDiracSector.ModeCertificate k m s r) ∧
@@ -77,7 +78,8 @@ theorem three_sectors (R : ℝ) (hR : 0<R) (a : ℕ → ℝ) (ha : ∀ n,0<a n)
     ∀ j,LeanDirac.uniformPhaseSpaceCurrent j LeanDirac.chi0 (fun _ => 0) FreeDiracSector.rest=0 :=
   ⟨massive_ball_clock R hR a ha mesh t,CorkscrewMaxwell.vacuum_maxwell,
     CorkscrewMaxwell.propagating_family,CorkscrewMaxwell.continuum_maxwell,
-    CorkscrewMaxwell.measured_fields,CorkscrewMaxwell.approved_pitch,CorkscrewMaxwell.continuum_speed,
+    CorkscrewMaxwell.measured_fields,CorkscrewMaxwell.approved_pitch,
+      CorkscrewMaxwell.continuum_speed,
     fun {_} _ => FreeDiracSector.action_agrees,fun {_} _ => FreeDiracSector.action_to_dirac,
     FreeDiracSector.rest_mode.1,FreeDiracSector.rest_mode.2.1⟩
 

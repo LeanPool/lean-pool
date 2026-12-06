@@ -27,7 +27,8 @@ def ballPosition (R : ℝ) (x : PhysicalSpace) := by
 
 private theorem ball_positions_ae (R : ℝ) :
     ∀ᵐ x ∂(ballSource R), ballPosition R x=x := by
-  filter_upwards [ae_restrict_mem (μ:=volume) (s:=Metric.closedBall (0:PhysicalSpace) R) Metric.isClosed_closedBall.measurableSet] with x hx
+  filter_upwards [ae_restrict_mem (μ:=volume) (s:=Metric.closedBall (0:PhysicalSpace) R)
+    Metric.isClosed_closedBall.measurableSet] with x hx
   simp [ballPosition,hx]
 
 private theorem reciprocal_integrable (y : PhysicalSpace) (R : ℝ) :
@@ -40,7 +41,8 @@ private theorem reciprocal_integrable (y : PhysicalSpace) (R : ℝ) :
       simp [Real.rpow_neg_one]
     · fun_prop
   let e := Homeomorph.subLeft y
-  have mp : MeasurePreserving e (volume : Measure PhysicalSpace) volume := volume.measurePreserving_sub_left y
+  have mp : MeasurePreserving e (volume : Measure PhysicalSpace) volume :=
+    volume.measurePreserving_sub_left y
   have translated := (locallyIntegrable_map_homeomorph e (μ:=volume)
     (f:=fun z : PhysicalSpace => ‖z‖⁻¹)).1 (mp.map_eq.symm ▸ localInv)
   exact translated.integrableOn_isCompact (isCompact_closedBall 0 R)
@@ -63,7 +65,8 @@ theorem solid_ball (R : ℝ) (hR : 0<R) (a : ℕ → ℝ) (ap : ∀ n, 0<a n)
     let u n := bodyProfile μ (ballPosition R) R (a n)
     (∀ n, ∀ᶠ s : ℝ in 𝓝 0, Stage1.FreelyEvolves (1/19) (bodyHistory (u n) (s/a n)) ∧
       ∀ k, (∀ j, 0 < V37Substrate.density ((bodyHistory (u n) (s/a n) k).psi j)) ∧
-        Tendsto (fun j => V37CycleClockLoad.clock (bodyHistory (u n) (s/a n) k) j) cofinite (𝓝 (χref/19))) ∧
+        Tendsto (fun j => V37CycleClockLoad.clock (bodyHistory (u n) (s/a n) k) j) cofinite (𝓝
+          (χref/19))) ∧
     (∀ n i, cellEnergy (u n) (a n) t i = (12*D/χref)*loadAt μ (ballPosition R) (a n) i) ∧
     (∀ n i, FlatClock.L (cellDent (u n) (a n) t) i/(a n)^2 =
        (cellEnergy (u n) (a n) t i/(a n)^3)/(12*D)) ∧
@@ -71,12 +74,14 @@ theorem solid_ball (R : ℝ) (hR : 0<R) (a : ℕ → ℝ) (ap : ∀ n, 0<a n)
       (𝓝 (∫ x, (12*D/χref)/(4*Real.pi*(12*D)*‖y-x‖) ∂μ)) := by
   classical
   intro μ u
-  let : IsFiniteMeasure μ := isFiniteMeasure_restrict.mpr (isCompact_closedBall (0:PhysicalSpace) R).measure_lt_top.ne
+  let : IsFiniteMeasure μ := isFiniteMeasure_restrict.mpr (isCompact_closedBall
+    (0:PhysicalSpace) R).measure_lt_top.ne
   have h := extended_body μ _ (ball_meas R) R (ball_bound hR) a ap mesh t
   refine ⟨h.1,h.2.1,h.2.2.1,?_⟩
   intro y
   have pos : ∀ᵐ x ∂μ, 0 < ‖y-ballPosition R x‖ := by
-    filter_upwards [ball_positions_ae R, ae_restrict_of_ae (s:=Metric.closedBall 0 R) (volume.ae_ne y)] with x hx hn
+    filter_upwards [ball_positions_ae R, ae_restrict_of_ae (s:=Metric.closedBall 0 R)
+      (volume.ae_ne y)] with x hx hn
     simp [hx,sub_ne_zero.mpr hn.symm]
   have eqn : (fun x => ‖y-x‖⁻¹) =ᵐ[μ] (fun x => ‖y-ballPosition R x‖⁻¹) := by
     filter_upwards [ball_positions_ae R] with x hx; rw [hx]
@@ -99,13 +104,15 @@ theorem solid_ball_energy_and_tail (R : ℝ) (hR : 0<R) (a : ℕ → ℝ) (ap : 
       Tendsto (fun n => ‖y n‖ * ∫ x, (12*D/χref)/(4*Real.pi*(12*D)*‖y n-x‖) ∂μ) atTop
         (𝓝 (((12*D/χref)*μ.real univ)/(4*Real.pi*(12*D)))) := by
   intro μ u
-  let : IsFiniteMeasure μ := isFiniteMeasure_restrict.mpr (isCompact_closedBall (0:PhysicalSpace) R).measure_lt_top.ne
+  let : IsFiniteMeasure μ := isFiniteMeasure_restrict.mpr (isCompact_closedBall
+    (0:PhysicalSpace) R).measure_lt_top.ne
   constructor
   · intro f hf B bf
     have eqn : (∫ x, f (ballPosition R x) ∂μ) = ∫ x, f x ∂μ := by
       apply integral_congr_ae
       filter_upwards [ball_positions_ae R] with x hx; rw [hx]
-    have h := continuum_energy μ (ballPosition R) (ball_meas R) R (ball_bound hR) a ap mesh t f hf B bf
+    have h := continuum_energy μ (ballPosition R) (ball_meas R) R (ball_bound hR) a ap mesh t f
+      hf B bf
     simpa only [eqn] using h
   · intro y escape
     apply (total_mass_tail μ (ballPosition R) (ball_meas R) R (ball_bound hR) y escape).congr'

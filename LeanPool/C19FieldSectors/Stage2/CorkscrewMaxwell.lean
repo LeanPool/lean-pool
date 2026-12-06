@@ -55,23 +55,27 @@ def LatticeMaxwell (p : ApprovedLight.Probe) : Prop :=
     (∀ j,E p (n+1) i j-E p n i j=12*(h:ℂ)*curl false (B p (n+1)) i j)
 
 theorem vacuum_maxwell (p : ApprovedLight.Probe) : LatticeMaxwell p := by
-  refine ⟨ApprovedLight.launch_native p,(quarter_turn_face 1 p.hand (Real.sqrt 360) ApprovedLight.angle₀).1,?_⟩
+  refine ⟨ApprovedLight.launch_native p,(quarter_turn_face 1 p.hand (Real.sqrt 360)
+    ApprovedLight.angle₀).1,?_⟩
   intro n i
   have x := ApprovedLight.face_curl p 0 n (i 2)
   have y := ApprovedLight.face_curl p 1 n (i 2)
   dsimp only at x y
   refine ⟨by simp [divg,diff,E,shift,ez],by simp [divg,diff,B,shift],?_,?_⟩
   · intro j
-    fin_cases j <;> simp [curl,diff,E,B,shift,ez] <;> first | linear_combination -y.1 | linear_combination x.1
+    fin_cases j <;> simp [curl,diff,E,B,shift,ez] <;> first | linear_combination -y.1 |
+      linear_combination x.1
   · intro j
     simp only [sub_eq_add_neg] at x y
-    fin_cases j <;> simp [curl,diff,E,B,shift,ez,sub_eq_add_neg] <;> first | linear_combination -x.2 | linear_combination -y.2
+    fin_cases j <;> simp [curl,diff,E,B,shift,ez,sub_eq_add_neg] <;> first |
+      linear_combination -x.2 | linear_combination -y.2
 
 /-- Positive-frequency continuation for positive wavenumber near zero. -/
 def phaseAdvance (k : ℝ) := 2*Real.arcsin (Real.sqrt 12*h*Real.sin (k/2))
 
 private theorem band (k : ℝ) : |Real.sqrt 12*h*Real.sin (k/2)| ≤ 1 := by
-  have pos : 0≤Real.sqrt 12*h := mul_nonneg (Real.sqrt_nonneg _) (by norm_num [h,ApprovedLight.step])
+  have pos : 0≤Real.sqrt 12*h := mul_nonneg (Real.sqrt_nonneg _) (by norm_num [h,
+    ApprovedLight.step])
   rw [abs_mul,abs_of_nonneg pos]
   have le := mul_le_mul_of_nonneg_left (Real.abs_sin_le_one (k/2)) pos
   have root : Real.sqrt 12≤4 := (Real.sqrt_le_iff).2 ⟨by norm_num,by norm_num⟩
@@ -109,11 +113,13 @@ theorem continuum_speed :
 theorem approved_pitch : phaseAdvance ApprovedLight.pitch₀=ApprovedLight.angle₀ := by
   let k := ApprovedLight.pitch₀
   have pos : 0≤Real.sin (k/2) := Real.sin_nonneg_of_nonneg_of_le_pi
-    (by dsimp [k,ApprovedLight.pitch₀]; positivity) (by dsimp [k,ApprovedLight.pitch₀]; linarith [Real.pi_pos])
+    (by dsimp [k,ApprovedLight.pitch₀]; positivity) (by dsimp [k,ApprovedLight.pitch₀]; linarith
+      [Real.pi_pos])
   have lo : 0≤phaseAdvance k := by
     unfold phaseAdvance; apply mul_nonneg (by norm_num) (Real.arcsin_nonneg.mpr _)
     exact mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) (by norm_num [h,ApprovedLight.step])) pos
-  have hi : phaseAdvance k≤Real.pi := by unfold phaseAdvance; linarith [Real.arcsin_le_pi_div_two (Real.sqrt 12*h*Real.sin (k/2))]
+  have hi : phaseAdvance k≤Real.pi := by unfold phaseAdvance; linarith
+    [Real.arcsin_le_pi_div_two (Real.sqrt 12*h*Real.sin (k/2))]
   have co := native_dispersion k
   change phaseAdvance k=Real.arccos (1-12*h^2*(1-Real.cos k))
   rw [show 1-12*h^2*(1-Real.cos k)=Real.cos (phaseAdvance k) by linarith,Real.arccos_cos lo hi]
@@ -132,7 +138,8 @@ private theorem profile_deriv (p : ApprovedLight.Probe) (j : Fin 3) (θ : ℝ) :
   unfold profile
   fin_cases j
   · simpa [tangent,Corkscrew.field,-Complex.ofReal_cos] using Real.hasDerivAt_cos θ
-  · simpa [tangent,Corkscrew.field,-Complex.ofReal_sin] using (Real.hasDerivAt_sin θ).const_mul p.hand
+  · simpa [tangent,Corkscrew.field,-Complex.ofReal_sin] using (Real.hasDerivAt_sin θ).const_mul
+      p.hand
   · simpa [tangent,Corkscrew.field] using hasDerivAt_const θ (Real.sqrt 360)
 
 theorem continuum_face_limits (p : ApprovedLight.Probe) (j : Fin 3) (θ k : ℝ) :
@@ -148,7 +155,8 @@ theorem continuum_face_limits (p : ApprovedLight.Probe) (j : Fin 3) (θ k : ℝ)
   have df := (dk'.comp 0 dk).const_sub θ
   have dg := dk.const_add θ
   have zero : phaseAdvance 0=0 := by simp [phaseAdvance]
-  have pa : HasDerivAt (profile p j) (tangent p j θ) (θ-phaseAdvance (k*0)) := by simpa [zero] using profile_deriv p j θ
+  have pa : HasDerivAt (profile p j) (tangent p j θ) (θ-phaseAdvance (k*0)) := by simpa [zero]
+    using profile_deriv p j θ
   have pb : HasDerivAt (profile p j) (tangent p j θ) (θ+k*0) := by simpa using profile_deriv p j θ
   have u := pa.comp 0 (h:=fun ε : ℝ => θ-phaseAdvance (k*ε)) df
   have v := pb.comp 0 (h:=fun ε : ℝ => θ+k*ε) dg
@@ -214,11 +222,13 @@ theorem continuum_maxwell (p : ApprovedLight.Probe) (k t z : ℝ) : ContinuumMax
   have T (a : ℝ) (j : Fin 3) : deriv (fun s => a*tangent p j (k*z-Real.sqrt 12*k*s)) t=
       a*(second p j θ*(-(Real.sqrt 12*k))) := by
     have u := (((hasDerivAt_id' t).const_mul (Real.sqrt 12*k)).const_sub (k*z))
-    simpa only [Function.comp_def,mul_one] using (((tangent_deriv p j θ).comp t u).const_mul a).deriv
+    simpa only [Function.comp_def,mul_one] using (((tangent_deriv p j θ).comp t u).const_mul
+      a).deriv
   have Z (a : ℝ) (j : Fin 3) : deriv (fun s => a*tangent p j (k*s-Real.sqrt 12*k*t)) z=
       a*(second p j θ*k) := by
     have u := (((hasDerivAt_id' z).const_mul k).sub_const (Real.sqrt 12*k*t))
-    simpa only [Function.comp_def,mul_one] using (((tangent_deriv p j θ).comp z u).const_mul a).deriv
+    simpa only [Function.comp_def,mul_one] using (((tangent_deriv p j θ).comp z u).const_mul
+      a).deriv
   refine ⟨by simp [electricField,tangent],by simp [magneticField],?_,?_⟩
   · intro j; fin_cases j <;> simp [magneticField,electricField,axialCurl,T,Z] <;> ring
   · intro j; fin_cases j <;> simp [magneticField,electricField,axialCurl,T,Z,second] <;>

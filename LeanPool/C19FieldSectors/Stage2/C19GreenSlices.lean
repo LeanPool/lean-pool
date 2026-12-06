@@ -244,7 +244,8 @@ theorem c19_frequency_pole_integrable :
     (E := ℝ × ℝ) (C := Real.pi) (α := 1) (by omega) (by norm_num [hDim])
     (f := fun p => Real.pi/‖p‖) ?_ hf.aestronglyMeasurable).integrableOn_isCompact hCom
   exact Eventually.of_forall fun p => by
-    rw [Real.norm_eq_abs,abs_of_nonneg (by positivity [Real.pi_pos]),Real.rpow_neg_one,div_eq_mul_inv]
+    rw [Real.norm_eq_abs,abs_of_nonneg (by positivity [Real.pi_pos]),Real.rpow_neg_one,
+      div_eq_mul_inv]
 
 theorem c19_shifted_slice_wave_bound (shift : ℝ) (hShift : 0 ≤ shift) (p : ℝ × ℝ)
     (hp : p ∈ c19FrequencySquare) (hp₀ : p ≠ 0) (i : CubicSite) :
@@ -294,13 +295,15 @@ theorem c19_shifted_wave_measurable (shift : ℝ) (i : CubicSite) :
 theorem c19_shifted_slice_wave_integrable (shift : ℝ) (hShift : 0 ≤ shift) (i : CubicSite) :
     IntegrableOn (fun p => c19ShiftedSliceWave shift p i) c19FrequencySquare := by
   have hSet : MeasurableSet c19FrequencySquare := measurableSet_Icc.prod measurableSet_Icc
-  apply c19_frequency_pole_integrable.mono' (c19_shifted_wave_measurable shift i).aestronglyMeasurable
+  apply c19_frequency_pole_integrable.mono' (c19_shifted_wave_measurable shift
+    i).aestronglyMeasurable
   filter_upwards [ae_restrict_mem hSet,ae_restrict_of_ae (Measure.ae_ne volume (0 : ℝ × ℝ))]
     with p hp h0
   exact c19_shifted_slice_wave_bound shift hShift p hp h0 i
 
 private theorem c19_shifted_slice_wave_radial (shift : ℝ) (p : ℝ × ℝ) (i : CubicSite) :
-    radialLaplacian infiniteGeometry (c19ShiftedSliceWave shift p) i + shift*c19ShiftedSliceWave shift p i =
+    radialLaplacian infiniteGeometry (c19ShiftedSliceWave shift p) i + shift*c19ShiftedSliceWave
+      shift p i =
       Real.cos ((i 0 : ℝ)*p.1)*Real.cos ((i 1 : ℝ)*p.2) *
       ((c19SliceDiagonal p.1 p.2+shift)*c19ShiftedFrequencySlice shift p (i 2) -
         c19SliceAdjacent p.1 p.2/2 *
@@ -342,7 +345,8 @@ private theorem c19_frequency_integral_cos (n : ℤ) :
     simp
 
 theorem c19_shifted_slice_kernel_fundamental (shift : ℝ) (hShift : 0 ≤ shift) (i : CubicSite) :
-    radialLaplacian infiniteGeometry (c19ShiftedSliceKernel shift) i + shift*c19ShiftedSliceKernel shift i =
+    radialLaplacian infiniteGeometry (c19ShiftedSliceKernel shift) i +
+      shift*c19ShiftedSliceKernel shift i =
       if i = 0 then 1 else 0 := by
   classical
   let μ := volume.restrict c19FrequencySquare
@@ -367,7 +371,8 @@ theorem c19_shifted_slice_kernel_fundamental (shift : ℝ) (hShift : 0 ≤ shift
       dsimp [c,μ]
       ring
   rw [hMove]
-  have hAdd : c*(∫ p, radialLaplacian infiniteGeometry (u p) i ∂μ) + shift*c19ShiftedSliceKernel shift i =
+  have hAdd : c*(∫ p, radialLaplacian infiniteGeometry (u p) i ∂μ) + shift*c19ShiftedSliceKernel
+    shift i =
       c*∫ p, radialLaplacian infiniteGeometry (u p) i + shift*u p i ∂μ := by
     have hIntK : Integrable (fun p => radialLaplacian infiniteGeometry (u p) i) μ := by
       have hB (d : C19Neighbor) : Integrable (fun p => normalizedWeight d*

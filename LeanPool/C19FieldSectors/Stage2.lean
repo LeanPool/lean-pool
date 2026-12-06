@@ -69,7 +69,8 @@ theorem free_family (u : FlatClock.Site → ℝ) (s : ℝ)
       (fun i => radius s (u i)) (fun i => population s (u i) (FlatClock.L u i))) := by
   intro n
   have same : FlatClock.incident 19 = Stage1.incidentPotential infiniteGeometry :=
-    funext fun q => funext fun i => funext fun p => funext fun c => Stage1.incident_is_native q i p c
+    funext fun q => funext fun i => funext fun p => funext fun c => Stage1.incident_is_native q
+      i p c
   rw [← same]
   apply (FlatClock.flat_rotating_step_iff _ _ _ (by norm_num) _ _ (fun i => (hp i).le)
     background_interior.2.2.1.le hb n).2
@@ -105,7 +106,8 @@ private theorem ray_norm : density haloDirection = 1 := by simp [density,haloDir
 private theorem scaled_ray_norm (z : ℂ) (x : ℝ) :
     density (c3ScaleComplex z (c3ScaleReal x haloDirection)) = Complex.normSq z * x^2 := by
   have he : c3ScaleComplex z (c3ScaleReal x haloDirection) =
-      c3ScaleComplex (z*(x:ℂ)) haloDirection := by funext j; simp [c3ScaleComplex,c3ScaleReal,mul_assoc]
+      c3ScaleComplex (z*(x:ℂ)) haloDirection := by funext j; simp [c3ScaleComplex,c3ScaleReal,
+        mul_assoc]
   rw [he,density_aligned_complex_scale _ _ ray_norm,Complex.normSq_mul,Complex.normSq_ofReal]
   ring
 
@@ -119,15 +121,20 @@ theorem orbit_readout_at_rate (rate : ℝ) (ok : 0 ≤ V2.centeredPhaseRateSq (1
   intro q
   let z := fun m => V2.clockAmplitude 1 (1/19) rate m
   have zn m : Complex.normSq (z m)=1 := infinite_clock_density _ _ _ _ (by norm_num) ok
-  have cd j : density ((q n).chi j) = r j^2 := (scaled_ray_norm (z n) (r j)).trans (by rw [zn,one_mul])
+  have cd j : density ((q n).chi j) = r j^2 := (scaled_ray_norm (z n) (r j)).trans (by rw [zn,
+    one_mul])
   have pd j : density ((q n).psi j) = p j :=
-    (density_aligned_complex_scale _ _ ray_norm).trans (infinite_clock_density _ _ _ _ (occ j) (band j))
+    (density_aligned_complex_scale _ _ ray_norm).trans (infinite_clock_density _ _ _ _ (occ j)
+      (band j))
   have area j : wedge ((q n).chi j) ((q n).psi j)=c3Zero := by
-    funext k; fin_cases k <;> simp [q,rotatingLayers,c3ScaleComplex,c3ScaleReal,haloDirection,basis,wedge,c3Zero]
+    funext k; fin_cases k <;> simp [q,rotatingLayers,c3ScaleComplex,c3ScaleReal,haloDirection,
+      basis,wedge,c3Zero]
   have zd : Complex.normSq (z (n+1)-z n) = (1/19:ℝ)^2*rate := by
     have t := clock_endpoint_density 1 (1/19) rate n (by norm_num) ok haloDirection ray_norm
-    have he : difference (c3ScaleComplex (z n) haloDirection) (c3ScaleComplex (z (n+1)) haloDirection) =
-        c3ScaleComplex (z (n+1)-z n) haloDirection := by funext j; simp [difference,c3ScaleComplex,sub_mul]
+    have he : difference (c3ScaleComplex (z n) haloDirection) (c3ScaleComplex (z (n+1))
+      haloDirection) =
+        c3ScaleComplex (z (n+1)-z n) haloDirection := by funext j; simp [difference,
+          c3ScaleComplex,sub_mul]
     change density (difference (c3ScaleComplex (z n) _) (c3ScaleComplex (z (n+1)) _)) = _ at t
     simpa [he,density_aligned_complex_scale _ _ ray_norm] using t
   have kt : difference ((q n).chi i) ((q (n+1)).chi i) =
@@ -139,7 +146,8 @@ theorem orbit_readout_at_rate (rate : ℝ) (ok : 0 ≤ V2.centeredPhaseRateSq (1
   constructor
   · change Real.sqrt (density ((q n).chi i))/19 = _
     rw [cd,Real.sqrt_sq (pos i).le]
-  · have kp := clock_endpoint_density (p i) (1/19) (r i^2+p i) n (occ i) (band i) haloDirection ray_norm
+  · have kp := clock_endpoint_density (p i) (1/19) (r i^2+p i) n (occ i) (band i) haloDirection
+      ray_norm
     change density (difference ((q n).psi i) ((q (n+1)).psi i)) = _ at kp
     unfold nativeEnergy Stage1.onsite
     rw [kp,kt,scaled_ray_norm,zd,cd,pd]
@@ -180,17 +188,20 @@ theorem admissible {u : FlatClock.Site → ℝ} {M : ℝ} (hm : 0 < M)
     (hu : ∀ i, |u i| ≤ M) (hl : ∀ i, |FlatClock.L u i| ≤ M) :
     ∀ᶠ s : ℝ in 𝓝 0, ∀ i,
       0 < radius s (u i) ∧ 0 < population s (u i) (FlatClock.L u i) ∧
-      0 < V2.centeredPhaseRateSq (1/19) (radius s (u i)^2+population s (u i) (FlatClock.L u i)) := by
+      0 < V2.centeredPhaseRateSq (1/19) (radius s (u i)^2+population s (u i) (FlatClock.L u
+        i)) := by
   let f (p : ℝ × ℝ) := K-w ((χref-p.1)^2)+12*p.2/(χref-p.1)
   have cf : ContinuousAt f (0,0) := by unfold f w; fun_prop (disch := norm_num)
-  have cb : ContinuousAt (fun p : ℝ × ℝ => V2.centeredPhaseRateSq (1/19) ((χref-p.1)^2+f p)) (0,0) := by
+  have cb : ContinuousAt (fun p : ℝ × ℝ => V2.centeredPhaseRateSq (1/19) ((χref-p.1)^2+f p))
+    (0,0) := by
     unfold V2.centeredPhaseRateSq; fun_prop
   have init : f (0,0)=bath := by simp [f,K]
   have a : ∀ᶠ p : ℝ × ℝ in 𝓝 (0,0), 0 < χref - p.1 :=
     (show ContinuousAt (fun p : ℝ × ℝ => χref - p.1) (0,0) by fun_prop).eventually
       (lt_mem_nhds (by norm_num : 0 < (χref:ℝ)-0))
   have b := cf.eventually (lt_mem_nhds (show 0 < f (0,0) by rw [init]; exact background_interior.1))
-  have c := cb.eventually (lt_mem_nhds (show 0 < V2.centeredPhaseRateSq (1/19) ((χref-(0:ℝ))^2+f (0,0)) by
+  have c := cb.eventually (lt_mem_nhds (show 0 < V2.centeredPhaseRateSq (1/19) ((χref-(0:ℝ))^2+f
+    (0,0)) by
     simpa [init] using background_interior.2.2.2))
   obtain ⟨δ,hd,ball⟩ := Metric.mem_nhds_iff.mp (a.and (b.and c))
   filter_upwards [Metric.ball_mem_nhds (0:ℝ) (div_pos hd hm)] with s hs i
@@ -198,7 +209,8 @@ theorem admissible {u : FlatClock.Site → ℝ} {M : ℝ} (hm : 0 < M)
   have bound (x : ℝ) (hx : |x| ≤ M) : |s*x| < δ :=
     (by rw [abs_mul]; exact (mul_le_mul_of_nonneg_left hx (abs_nonneg s)).trans_lt sm)
   have mem : (s*u i,s*FlatClock.L u i) ∈ Metric.ball ((0,0):ℝ × ℝ) δ := by
-    simpa [Metric.mem_ball,Prod.dist_eq,Real.dist_eq] using And.intro (bound _ (hu i)) (bound _ (hl i))
+    simpa [Metric.mem_ball,Prod.dist_eq,Real.dist_eq] using And.intro (bound _ (hu i)) (bound _
+      (hl i))
   simpa [f,radius,population,mul_assoc] using ball mem
 
 end

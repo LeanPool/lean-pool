@@ -74,7 +74,8 @@ theorem cell_quadrature (cell : Ω → Site) (meas : Measurable cell) (cut : Fin
   calc _ = ∑ i ∈ cut, ∫ x,term i x ∂μ := by
           apply Finset.sum_congr rfl
           intro i _
-          simpa only [term,cellMass,smul_eq_mul,mul_comm] using (integral_indicator_const (μ:=μ) (f i) (ms i)).symm
+          simpa only [term,cellMass,smul_eq_mul,mul_comm] using (integral_indicator_const (μ:=μ)
+            (f i) (ms i)).symm
        _ = _ := by
           rw [← integral_finsetSum cut (fun i _ => intg i)]
           apply integral_congr_ae
@@ -125,7 +126,8 @@ theorem kernel_limit (cell : ℕ → Ω → Site) (meas : ∀ n, Measurable (cel
   let off := fun n x => detector n-cell n x
   let F := fun n x => c19SliceKernel (off n x)/a n/χref
   have fm (n) : AEStronglyMeasurable (F n) μ :=
-    ((measurable_of_countable (fun i : Site => c19SliceKernel (detector n-i)/a n/χref)).comp (meas n)).aestronglyMeasurable
+    ((measurable_of_countable (fun i : Site => c19SliceKernel (detector n-i)/a n/χref)).comp
+      (meas n)).aestronglyMeasurable
   have dom (n) : ∀ᵐ x ∂μ, ‖F n x‖ ≤ (M*C)*(distance x)⁻¹ := by
     filter_upwards [positive,rounding n] with x dx err
     let z := latticeRadius (off n x)
@@ -144,7 +146,8 @@ theorem kernel_limit (cell : ℕ → Ω → Site) (meas : ∀ n, Measurable (cel
     have h := mul_le_mul_of_nonneg_left den (abs_nonneg (c19SliceKernel (off n x)))
     nlinarith only [h,mul_le_mul_of_nonneg_right b (mul_nonneg (by linarith : 0≤C) (ap n).le),
       mul_nonneg (mul_nonneg hM (by linarith : 0≤C)) (ap n).le]
-  have limits : ∀ᵐ x ∂μ, Tendsto (fun n => F n x) atTop (𝓝 ((12*D/χref)/(4*Real.pi*(12*D)*distance x))) := by
+  have limits : ∀ᵐ x ∂μ, Tendsto (fun n => F n x) atTop (𝓝
+    ((12*D/χref)/(4*Real.pi*(12*D)*distance x))) := by
     filter_upwards [positive,ae_all_iff.mpr rounding] with x dx err
     have dist : Tendsto (fun n => a n*latticeRadius (off n x)) atTop (𝓝 (distance x)) := by
       rw [Metric.tendsto_nhds]
@@ -155,7 +158,8 @@ theorem kernel_limit (cell : ℕ → Ω → Site) (meas : ∀ n, Measurable (cel
     have v := (scaled_green a (fun n => off n x) ap mesh dx dist).div_const χref
     convert v using 2
     field_simp [background_interior.2.1.ne',Real.pi_ne_zero,dx.ne']
-  have lim := tendsto_integral_of_dominated_convergence _ fm (integrableInv.const_mul (M*C)) dom limits
+  have lim := tendsto_integral_of_dominated_convergence _ fm (integrableInv.const_mul (M*C)) dom
+    limits
   apply lim.congr' (Eventually.of_forall fun n => ?_)
   rw [← cell_quadrature μ (cell n) (meas n) (cut n) (inside n)
     (fun i => c19SliceKernel (detector n-i)/a n/χref)]
@@ -194,7 +198,8 @@ theorem extended_body (X : Ω → PhysicalSpace) (hX : Measurable X) (R : ℝ)
     let u n := bodyProfile μ X R (a n)
     (∀ n, ∀ᶠ s : ℝ in 𝓝 0, Stage1.FreelyEvolves (1/19) (bodyHistory (u n) (s/a n)) ∧
       ∀ k, (∀ j, 0 < density ((bodyHistory (u n) (s/a n) k).psi j)) ∧
-        Tendsto (fun j => V37CycleClockLoad.clock (bodyHistory (u n) (s/a n) k) j) cofinite (𝓝 (χref/19))) ∧
+        Tendsto (fun j => V37CycleClockLoad.clock (bodyHistory (u n) (s/a n) k) j) cofinite (𝓝
+          (χref/19))) ∧
     (∀ n i, cellEnergy (u n) (a n) t i = (12*D/χref)*loadAt μ X (a n) i) ∧
     (∀ n i, FlatClock.L (cellDent (u n) (a n) t) i/(a n)^2 =
       (cellEnergy (u n) (a n) t i/(a n)^3)/(12*D)) ∧
@@ -229,7 +234,8 @@ theorem continuum_energy (X : Ω → PhysicalSpace) (hX : Measurable X) (R : ℝ
       (𝓝 ((12*D/χref)*(∫ x, f (X x) ∂μ))) := by
   let F := fun n x => f (a n • vectorOf (cellOf (a n) (X x)))
   have fm n : AEStronglyMeasurable (F n) μ :=
-    ((measurable_of_countable (fun j : Site => f (a n • vectorOf j))).comp (cell_meas X hX (a n))).aestronglyMeasurable
+    ((measurable_of_countable (fun j : Site => f (a n • vectorOf j))).comp (cell_meas X hX (a
+      n))).aestronglyMeasurable
   have lim x : Tendsto (fun n => F n x) atTop (𝓝 (f (X x))) := by
     apply hf.continuousAt.tendsto.comp
     rw [tendsto_iff_norm_sub_tendsto_zero]
@@ -238,7 +244,8 @@ theorem continuum_energy (X : Ω → PhysicalSpace) (hX : Measurable X) (R : ℝ
   have h := tendsto_integral_of_dominated_convergence (fun _ : Ω => B) fm (integrable_const _)
     (fun n => Eventually.of_forall fun x => bound _) (Eventually.of_forall lim)
   apply (h.const_mul (12*D/χref)).congr' (Eventually.of_forall fun n => ?_)
-  rw [← cell_quadrature μ _ (cell_meas X hX _) (cover R (a n)) (fun x => in_cover (ap n) _ (bounded x))
+  rw [← cell_quadrature μ _ (cell_meas X hX _) (cover R (a n)) (fun x => in_cover (ap n) _
+    (bounded x))
     (fun j => f (a n • vectorOf j)), Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j _
@@ -288,10 +295,12 @@ theorem total_mass_tail (X : Ω → PhysicalSpace) (hX : Measurable X)
     linarith [lower n x, le_abs_self R]
   have lim (x : Ω) : Tendsto (fun n => F n x) atTop (𝓝 1) := by
     have grow : Tendsto (fun n => ‖y n-X x‖) atTop atTop :=
-      tendsto_atTop.2 fun b => (escape.eventually_ge_atTop (b+R)).mono fun n hn => by linarith [lower n x]
+      tendsto_atTop.2 fun b => (escape.eventually_ge_atTop (b+R)).mono fun n hn => by linarith
+        [lower n x]
     rw [Metric.tendsto_nhds]
     intro ε pos
-    have small := ((tendsto_inv_atTop_zero.comp grow).const_mul R).eventually (gt_mem_nhds (by simpa using pos : R*0<ε))
+    have small := ((tendsto_inv_atTop_zero.comp grow).const_mul R).eventually (gt_mem_nhds (by
+      simpa using pos : R*0<ε))
     filter_upwards [small,grow.eventually_gt_atTop 0] with n hn hd
     rw [Real.dist_eq]
     change |‖y n‖/‖y n-X x‖-1|<ε
@@ -299,7 +308,8 @@ theorem total_mass_tail (X : Ω → PhysicalSpace) (hX : Measurable X)
       abs_div,abs_of_pos hd,div_eq_mul_inv]
     exact (mul_le_mul_of_nonneg_right (diff n x) (inv_nonneg.mpr hd.le)).trans_lt hn
   have h := tendsto_integral_filter_of_dominated_convergence (μ:=μ) (F:=F) (f:=fun _ => (1:ℝ))
-    (fun _ => (2:ℝ)) (Eventually.of_forall fun n => (measurable_const.div (measurable_const.sub hX).norm).aestronglyMeasurable)
+    (fun _ => (2:ℝ)) (Eventually.of_forall fun n => (measurable_const.div (measurable_const.sub
+      hX).norm).aestronglyMeasurable)
     bound (integrable_const _) (Eventually.of_forall lim)
   let c := (12*D/χref)/(4*Real.pi*(12*D))
   have fact n : ‖y n‖ * (∫ x, (12*D/χref)/(4*Real.pi*(12*D)*‖y n-X x‖) ∂μ) = c*∫ x, F n x ∂μ := by

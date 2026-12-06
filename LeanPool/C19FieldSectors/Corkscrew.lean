@@ -30,7 +30,8 @@ def history (a s b k ω : ℝ) (n : ℕ) : State Site :=
 
 theorem fixed_density (a s b θ : ℝ) (hand : s^2=1) (radius : a^2+b^2=361) :
     density (field a s b θ)=361 := by
-  simp [field,density,Fin.sum_univ_three,Complex.normSq_ofReal,-Complex.ofReal_cos,-Complex.ofReal_sin]
+  simp [field,density,Fin.sum_univ_three,Complex.normSq_ofReal,-Complex.ofReal_cos,
+    -Complex.ofReal_sin]
   linear_combination a^2*(Real.sin_sq_add_cos_sq θ) + a^2*(Real.sin θ)^2*hand + radius
 
 /-- Exact sum over the eighteen directed C19 neighbors, for arbitrary layer data. -/
@@ -73,9 +74,11 @@ theorem native_balance (a s b k ω h : ℝ) (disp : 1-Real.cos ω=12*h^2*(1-Real
 theorem free_wave (a s b k ω h : ℝ) (hand : s^2=1) (radius : a^2+b^2=361)
     (disp : 1-Real.cos ω=12*h^2*(1-Real.cos k)) (n : ℕ) :
     let q := history a s b k ω
-    EulerStepForSitePotential (Stage1.incidentPotential infiniteGeometry) 1 h (q n) (q (n+1)) (q (n+2)) := by
+    EulerStepForSitePotential (Stage1.incidentPotential infiniteGeometry) 1 h (q n) (q (n+1)) (q
+      (n+2)) := by
   intro q
-  rw [← show incident 19 = Stage1.incidentPotential infiniteGeometry from funext fun s => funext fun i => funext fun p => funext fun c => Stage1.incident_is_native s i p c]
+  rw [← show incident 19 = Stage1.incidentPotential infiniteGeometry from funext fun s => funext
+    fun i => funext fun p => funext fun c => Stage1.incident_is_native s i p c]
   intro i u v
   let mid := q (n+1)
   have den : density (mid.chi i)=361 := fixed_density _ _ _ _ hand radius
@@ -93,11 +96,13 @@ theorem free_wave (a s b k ω h : ℝ) (hand : s^2=1) (radius : a^2+b^2=361)
   rw [line,den] at well
   norm_num at well
   refine ⟨chiSpatialIncidentVariation infiniteGeometry mid.chi i v,?_,?_⟩
-  · change HasDerivAt (fun t => incident 19 mid i (c3Line (mid.psi i) u t) (c3Line (mid.chi i) v t)) _ 0
+  · change HasDerivAt (fun t => incident 19 mid i (c3Line (mid.psi i) u t) (c3Line (mid.chi i) v
+      t)) _ 0
     rw [empty]
     convert hd.fun_add well using 1 <;> norm_num [incident,FlatClock.well]
   · have sec : (fun j => (q (n+2)).chi i j-2*(q (n+1)).chi i j+(q n).chi i j) =
-        c3ScaleReal (-(2*h^2)) (fun j => scalarC19Laplacian infiniteGeometry (fun l => mid.chi l j) i) :=
+        c3ScaleReal (-(2*h^2)) (fun j => scalarC19Laplacian infiniteGeometry (fun l => mid.chi l
+          j) i) :=
       funext (native_balance a s b k ω h disp n i)
     rw [sec,c3_real_pair_scale_left,spring_empty_force_pair]
     have zp : (fun j => (q (n+2)).psi i j-2*(q (n+1)).psi i j+(q n).psi i j)=c3Zero := by
@@ -157,7 +162,8 @@ theorem four_face_free (right : Bool) (n : ℕ) :
     let h : ℝ := 1/19
     let q := history 1 (if right then 1 else -1) (Real.sqrt 360) k
       (Real.arccos (1-12*h^2*(1-Real.cos k)))
-    EulerStepForSitePotential (Stage1.incidentPotential infiniteGeometry) 1 h (q n) (q (n+1)) (q (n+2)) := by
+    EulerStepForSitePotential (Stage1.incidentPotential infiniteGeometry) 1 h (q n) (q (n+1)) (q
+      (n+2)) := by
   apply free_wave
   · cases right <;> norm_num
   · rw [Real.sq_sqrt (by norm_num : (0:ℝ)≤360)]; norm_num

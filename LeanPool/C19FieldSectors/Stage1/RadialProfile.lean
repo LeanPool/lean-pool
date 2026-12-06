@@ -64,18 +64,18 @@ private theorem local_stiffness : ∃ δ ∈ Ioc (0:ℝ) 1,
   rw [der]; linarith [ball inside]
 
 /-- A spatial envelope for a comparison inequality, never a prepared χ profile. -/
-private def W (i : Site) := (16/(16+latticeRadius i))^2
+def W (i : Site) := (16/(16+latticeRadius i))^2
 private theorem wb (i : Site) : 0 < W i ∧ W i ≤ 1 := by
   have h := lattice_radius_nonnegative i
   have l : 16/(16+latticeRadius i) ≤ 1 := (div_le_one (by positivity)).2 (by linarith)
   exact ⟨by unfold W; positivity, pow_le_one₀ (by positivity) l⟩
-private theorem short (i : Site) (h : ∀ a, |(i a:ℝ)|≤1) : latticeRadius i ≤ 2 := by
+private theorem short (i : Site) (h : ∀ a, |(i a : ℝ)| ≤ 1) : latticeRadius i ≤ 2 := by
   have k : (latticeRadius i)^2=(i 0:ℝ)^2+(i 1:ℝ)^2+(i 2:ℝ)^2 := by
     simp [latticeRadius,PiLp.norm_sq_eq_of_L2,Fin.sum_univ_three,Real.norm_eq_abs,sq_abs,add_assoc]
   have f (j) := pow_le_pow_left₀ (abs_nonneg _) (h j) 2
   simp only [sq_abs,one_pow] at f
   nlinarith [f 0,f 1,f 2]
-private theorem bounds (N : ℝ) (hn : 0≤N) (i : Site) :
+private theorem bounds (N : ℝ) (hn : 0 ≤ N) (i : Site) :
     (∀ e, W (infiniteGeometry.neighbor i e) ≤ 2*W i) ∧
     0≤matter N i ∧ matter N i ≤ 2*N*W i ∧ matter N i ≤ N := by
   have ri := lattice_radius_nonnegative i
@@ -94,7 +94,8 @@ private theorem bounds (N : ℝ) (hn : 0≤N) (i : Site) :
     change (16/(16+latticeRadius j))^2 ≤ 2*(16/(16+latticeRadius i))^2
     nlinarith [sq_nonneg (16/(16+latticeRadius i))]
   · unfold matter; split_ifs with hi
-    · have r := short i fun j => by rcases (mem_exterior_unit_core _).mp hi j with hj|hj <;> simp [hj]
+    · have r := short i fun j => by rcases (mem_exterior_unit_core _).mp hi j with hj|hj <;>
+        simp [hj]
       have f : (8/9:ℝ) ≤ 16/(16+latticeRadius i) := (le_div_iff₀ (by positivity)).2 (by linarith)
       have w : 1 ≤ 2*W i := by unfold W; nlinarith [pow_le_pow_left₀ (by norm_num) f 2]
       exact ⟨hn,by nlinarith [mul_le_mul_of_nonneg_left w hn],le_rfl⟩
@@ -123,7 +124,8 @@ theorem profile : ∃ δ ∈ Ioc (0:ℝ) 1, ∀ N, 0 < N → N ≤ δ →
     have m := mono ⟨ha.1,ha.2.trans (capδ i)⟩ ⟨hb.1,hb.2.trans (capδ i)⟩ hab.le
     dsimp [F]
     nlinarith only [m,hab,mul_le_mul_of_nonneg_left hab.le (bounds N hn.le i).2.1]
-  let rhs := fun (v : Box) i => (∑ e : C19Neighbor, 2*c19Weight e*(v (infiniteGeometry.neighbor i e):ℝ)) + 10*matter N i
+  let rhs := fun (v : Box) i => (∑ e : C19Neighbor, 2*c19Weight e*(v (infiniteGeometry.neighbor
+    i e):ℝ)) + 10*matter N i
   have inv (v : Box) (i : Site) : ∃ z : Icc (0:ℝ) (cap i), F i z = rhs v i := by
     have ⟨near,nonneg,bound,_⟩ := bounds N hn.le i
     have low : 0≤rhs v i := add_nonneg (Finset.sum_nonneg fun e _ =>
@@ -163,8 +165,10 @@ theorem profile : ∃ δ ∈ Ioc (0:ℝ) 1, ∀ N, 0 < N → N ≤ δ →
   have eq := (inv T.lfp i).choose_spec
   have fixed : (inv T.lfp i).choose = T.lfp i := congrFun T.map_lfp i
   rw [fixed] at eq
-  change (48+matter N i)*u i + restore (u i) = (∑ e, 2*c19Weight e*u (infiniteGeometry.neighbor i e))+10*matter N i at eq
-  have lap : 12*L (fun j => 10-u j) i = (∑ e, 2*c19Weight e*u (infiniteGeometry.neighbor i e))-48*u i := by
+  change (48+matter N i)*u i + restore (u i) = (∑ e, 2*c19Weight e*u (infiniteGeometry.neighbor
+    i e))+10*matter N i at eq
+  have lap : 12*L (fun j => 10-u j) i = (∑ e, 2*c19Weight e*u (infiniteGeometry.neighbor i
+    e))-48*u i := by
     unfold L radialLaplacian normalizedWeight
     rw [Finset.mul_sum,←sum_weights,Finset.sum_mul,←Finset.sum_sub_distrib]
     apply Finset.sum_congr rfl; intro e _; ring
@@ -174,7 +178,7 @@ theorem profile : ∃ δ ∈ Ioc (0:ℝ) 1, ∀ N, 0 < N → N ≤ δ →
 /-- A smooth local readout of a screened profile has no inverse-radius
 coefficient, including at sites where the displacement vanishes exactly. -/
 private theorem smooth_tail {u : Site → ℝ} {N : ℝ}
-    (box : ∀ i, 0≤u i ∧ u i≤N*W i) {f : ℝ → ℝ} (hf : DifferentiableAt ℝ f 10) :
+    (box : ∀ i, 0 ≤ u i ∧ u i ≤ N * W i) {f : ℝ → ℝ} (hf : DifferentiableAt ℝ f 10) :
     Tendsto (fun i => latticeRadius i*(f (10-u i)-f 10)) cofinite (𝓝 0) := by
   have inv : Tendsto (fun i => (16+latticeRadius i)⁻¹) cofinite (𝓝 0) :=
     tendsto_inv_atTop_zero.comp (tendsto_atTop_add_const_left cofinite 16 lattice_radius_tendsto)
@@ -187,7 +191,9 @@ private theorem smooth_tail {u : Site → ℝ} {N : ℝ}
     · intro i
       calc _ ≤ (16+latticeRadius i)*(N*W i) := mul_le_mul (by linarith) (box i).2
                   (box i).1 (by positivity [lattice_radius_nonnegative i])
-           _ = _ := by unfold W; field_simp [show 16+latticeRadius i≠0 by positivity [lattice_radius_nonnegative i]]
+           _ = _ := by
+             unfold W
+             field_simp [show 16+latticeRadius i≠0 by positivity [lattice_radius_nonnegative i]]
     · simpa using inv.const_mul (N*16^2)
   have cf : Tendsto (fun i => 10-u i) cofinite (𝓝 10) := by simpa using u0.const_sub 10
   have quot := hf.hasDerivAt.continuousAt_div.tendsto.comp cf
@@ -195,7 +201,8 @@ private theorem smooth_tail {u : Site → ℝ} {N : ℝ}
   simp only [neg_zero,zero_mul] at prod
   apply prod.congr
   intro i
-  change -(latticeRadius i*u i)*Function.update (fun x : ℝ => (f x-f 10)/(x-10)) 10 (deriv f 10) (10-u i) = _
+  change -(latticeRadius i*u i)*Function.update (fun x : ℝ => (f x-f 10)/(x-10)) 10 (deriv f 10)
+    (10-u i) = _
   by_cases hz : u i=0
   · simp [hz]
   · rw [Function.update_of_ne (by intro eq; apply hz; linarith : 10-u i ≠ 10)]
@@ -233,7 +240,8 @@ theorem fixed_bath_body :
     dsimp [ρ]; linarith [bath_range.2,hδ.2]
   refine ⟨r,?_,?_,?_,?_,?_⟩
   · intro n
-    apply (flat_rotating_step_iff 19 _ 0 (by norm_num) r ρ occ (by norm_num [V2.centeredPhaseRateSq]) band n).2
+    apply (flat_rotating_step_iff 19 _ 0 (by norm_num) r ρ occ (by norm_num
+      [V2.centeredPhaseRateSq]) band n).2
     intro i
     simpa only [load,L,ρ,r,sub_zero,add_comm (bath+matter N i)] using row i
   · intro n i
@@ -255,7 +263,8 @@ theorem fixed_bath_body :
     simp [ρ,matter,hi,bath,HandoffTests.populationSq] at eq
     norm_num at eq
     linarith
-  · have inv := tendsto_inv_atTop_zero.comp (tendsto_atTop_add_const_left cofinite 16 lattice_radius_tendsto)
+  · have inv := tendsto_inv_atTop_zero.comp (tendsto_atTop_add_const_left cofinite 16
+      lattice_radius_tendsto)
     have w0 : Tendsto (fun i => N*W i) cofinite (𝓝 0) := by
       simpa [W,div_eq_mul_inv,mul_pow,←mul_assoc] using ((inv.pow 2).const_mul (N*16^2))
     have lim : Tendsto u cofinite (𝓝 0) := squeeze_zero (fun i => (box i).1) (fun i => (box i).2) w0

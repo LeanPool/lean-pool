@@ -70,7 +70,7 @@ private theorem c19_angular_rational (a b : ℝ) :
       (((hasDerivAt_id t).const_mul k).add_const (a*b)).div_const s
   have hvInj : Function.Injective v := by
     intro x y h
-    have hh := (div_left_inj' hs.ne').1 h
+    have hh := (div_left_inj₀ hs.ne').1 h
     change k*x+a*b = k*y+a*b at hh
     exact mul_left_cancel₀ hk.ne' (add_right_cancel hh)
   have hvSurj : Function.Surjective v := by
@@ -228,7 +228,8 @@ theorem c19_poisson_cosine_transform (a b : ℝ) :
       Integrable (fun p : ℝ × ℝ => poissonSlice p*Real.cos (a*p.1+c*p.2)) := by
     refine hBase.mono' ?_ (Eventually.of_forall fun p => ?_)
     · exact (hBase.aestronglyMeasurable.mul
-        (show Continuous (fun p : ℝ × ℝ => Real.cos (a*p.1+c*p.2)) by fun_prop).aestronglyMeasurable)
+        (show Continuous (fun p : ℝ × ℝ => Real.cos (a*p.1+c*p.2)) by
+          fun_prop).aestronglyMeasurable)
     · have hp : 0 ≤ poissonSlice p := by unfold poissonSlice transverseRadius; positivity
       rw [Real.norm_eq_abs,abs_mul,abs_of_nonneg hp]
       exact mul_le_of_le_one_right hp (Real.abs_cos_le_one _)

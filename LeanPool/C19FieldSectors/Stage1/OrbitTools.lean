@@ -13,6 +13,9 @@ public import LeanPool.C19FieldSectors.Stage1.VariationalTools
 
 @[expose] public section
 
+section
+variable {Site : Type}
+
 /- Source: LeanDirac.CornerRayAlgebra -/
 namespace Stage1Native
 
@@ -464,8 +467,10 @@ theorem v37_site_slope (R : ℝ) (s : State CubicSite) (i : CubicSite) (u v : C3
   intro c p W D
   have hb := HasDerivAt.fun_sum (u := Finset.univ) fun (n : C19Neighbor) _ =>
     trial_bond_direction c p v u (W (infiniteGeometry.neighbor i n)) (c19Weight n/R^2)
-  have h := (((((density_line_hasDerivAt c v).fun_mul (density_line_hasDerivAt p u)).div_const 2).fun_add hb).fun_add
-    (chi_spatial_incident_hasDerivAt infiniteGeometry s.chi i v)).fun_add (((density_line_hasDerivAt p u).pow 2).div_const 4)
+  have h := (((((density_line_hasDerivAt c v).fun_mul (density_line_hasDerivAt p
+    u)).div_const 2).fun_add hb).fun_add
+    (chi_spatial_incident_hasDerivAt infiniteGeometry s.chi i v)).fun_add
+      (((density_line_hasDerivAt p u).pow 2).div_const 4)
   apply h.congr_deriv
   have hl (a b : C3) : c3Line a b 0 = a := by funext k; simp [c3Line,c3Add,c3ScaleReal]
   simp only [hl,Nat.cast_ofNat,Nat.reduceSub,pow_one]
@@ -476,16 +481,20 @@ theorem v37_site_slope (R : ℝ) (s : State CubicSite) (i : CubicSite) (u v : C3
     unfold chiSpatialIncidentVariation at e
     rw [show (∑ n, c19Weight n/R^2*(2*c3RealPair
         (difference (W (infiniteGeometry.neighbor i n)) (W i)) D)) =
-        (∑ n, c19Weight n*c3RealPair (difference (W (infiniteGeometry.neighbor i n)) (W i)) D)*2/R^2 by
+        (∑ n, c19Weight n*c3RealPair (difference (W (infiniteGeometry.neighbor i n)) (W i))
+          D)*2/R^2 by
           simp only [div_eq_mul_inv,Finset.sum_mul]; apply Finset.sum_congr rfl; intro n _; ring]
     rw [mul_comm _ 2,e]
     ring
-  change _ + (∑ n, c19Weight n/R^2*(2*c3RealPair (difference (W (infiniteGeometry.neighbor i n)) (W i)) D)) + _ + _ = _
+  change _ + (∑ n, c19Weight n/R^2*(2*c3RealPair (difference (W (infiniteGeometry.neighbor i n))
+    (W i)) D)) + _ + _ = _
   rw [hb']
   ring
 
 end
 end LeanEinstein
+
+end
 
 /- Source: LeanEinstein.V37WeakSourceBalance -/
 namespace LeanEinstein.V37WeakSourceBalance
@@ -494,7 +503,7 @@ open BigOperators Filter Topology Stage1Native Stage1Native.SharedAction
 
 /-- Common χ rotation with arbitrary localized Ψ phase advances. -/
 def rotatingLayers (h K : ℝ) (f ρ : CubicSite → ℝ) (n : ℕ) : State CubicSite :=
-  ⟨fun i => c3ScaleComplex (V2.clockAmplitude (ρ i) h (f i^2+ρ i) n) haloDirection,
+  ⟨fun i => c3ScaleComplex (V2.clockAmplitude (ρ i) h (f i ^ 2 + ρ i) n) haloDirection,
    fun i => c3ScaleComplex (V2.clockAmplitude 1 h K n) (c3ScaleReal (f i) haloDirection)⟩
 
 end
@@ -556,7 +565,7 @@ def FlatRow (R h : ℝ) (a b c : State CubicSite) (i : CubicSite) :=
 /-- Both full field variations at one site, including every incident bond. -/
 theorem flat_rotating_site_iff (R h K : ℝ) (hh : h ≠ 0) (f ρ : CubicSite → ℝ)
     (occ : ∀ i, 0 ≤ ρ i) (hk : 0 ≤ V2.centeredPhaseRateSq h K)
-    (hp : ∀ i, 0 ≤ V2.centeredPhaseRateSq h (f i^2+ρ i)) (m : ℕ) :
+    (hp : ∀ i, 0 ≤ V2.centeredPhaseRateSq h (f i ^ 2 + ρ i)) (m : ℕ) :
     let q := rotatingLayers h K f ρ
     ∀ i, FlatRow R h (q m) (q (m+1)) (q (m+2)) i ↔
       12*radialLaplacian infiniteGeometry f i + (3*(f i^2-R^2)^5/R^8+ρ i-K)*f i = 0 := by
@@ -574,13 +583,15 @@ theorem flat_rotating_site_iff (R h K : ℝ) (hh : h ≠ 0) (f ρ : CubicSite �
     rw [eqc]; change density (c3ScaleComplex (f i:ℂ) ray)=_
     rw [density_aligned_complex_scale _ _ ur, Complex.normSq_ofReal,sq]
   have wedgeZero (i) : wedge (s.chi i) (s.psi i)=c3Zero := by
-    funext k; fin_cases k <;> simp [s,q,rotatingLayers,c3ScaleComplex,c3ScaleReal,haloDirection,basis,wedge,c3Zero]
+    funext k; fin_cases k <;> simp [s,q,rotatingLayers,c3ScaleComplex,c3ScaleReal,haloDirection,
+      basis,wedge,c3Zero]
   have residual (i : CubicSite) (p c : C3) :
       ∃ a, HasDerivAt (fun t => incident R s i (c3Line (s.psi i) p t)
         (c3Line (s.chi i) c t)) a 0 ∧
       c3RealPair (fun j => (q (m+2)).psi i j-2*s.psi i j+(q m).psi i j) p +
         1*c3RealPair (fun j => (q (m+2)).chi i j-2*s.chi i j+(q m).chi i j) c + h^2*a =
-        h^2*c3RealPair ray c*(12*radialLaplacian infiniteGeometry f i+(3*(f i^2-R^2)^5/R^8+ρ i-K)*f i) := by
+        h^2*c3RealPair ray c*(12*radialLaplacian infiniteGeometry f i+(3*(f i^2-R^2)^5/R^8+ρ
+          i-K)*f i) := by
     have spring : chiSpatialIncidentVariation infiniteGeometry s.chi i c =
         (12*radialLaplacian infiniteGeometry f i)*c3RealPair ray c := by
       unfold chiSpatialIncidentVariation radialLaplacian normalizedWeight
@@ -594,16 +605,17 @@ theorem flat_rotating_site_iff (R h K : ℝ) (hh : h ≠ 0) (f ρ : CubicSite �
     have hd := v37_site_slope R s i p c
     dsimp only at hd
     simp only [wedgeZero,scalarC19Laplacian,sub_self,mul_zero,Finset.sum_const_zero] at hd
-    have z : c3RealPair (fun _ : Fin 3 => (0:ℂ)) (c3Add (wedge c (s.psi i)) (wedge (s.chi i) p))=0 :=
+    have z : c3RealPair (fun _ : Fin 3 => (0:ℂ)) (c3Add (wedge c (s.psi i)) (wedge (s.chi i)
+      p))=0 :=
       c3_real_pair_zero_left _
     rw [z,ps,cs,spring] at hd
     have well := (((density_line_hasDerivAt (s.chi i) c).sub_const (R^2)).pow 6).div_const (4*R^8)
     have line : c3Line (s.chi i) c 0 = s.chi i := by funext k; simp [c3Line,c3Add,c3ScaleReal]
     refine ⟨_,hd.fun_add well,?_⟩
-    have ap := clock_acceleration_scaled (ρ i) h (f i^2+ρ i) haloDirection (hp i) m
+    have ap := clock_acceleration_scaled (ρ i) h (f i ^ 2 + ρ i) haloDirection (hp i) m
     have ac := clock_acceleration_scaled 1 h K (c3ScaleReal (f i) haloDirection) hk m
     change (fun j => (q (m+2)).psi i j-2*s.psi i j+(q m).psi i j)=
-      c3ScaleReal (-(h^2*(f i^2+ρ i))) (s.psi i) at ap
+      c3ScaleReal (-(h^2*(f i ^ 2 + ρ i))) (s.psi i) at ap
     change (fun j => (q (m+2)).chi i j-2*s.chi i j+(q m).chi i j)=
       c3ScaleReal (-(h^2*K)) (s.chi i) at ac
     rw [ap,ac,line,cs,eqc]
@@ -623,7 +635,7 @@ theorem flat_rotating_site_iff (R h K : ℝ) (hh : h ≠ 0) (f ρ : CubicSite �
 The test directions in the Euler equation range over both complete triplets. -/
 theorem flat_rotating_step_iff (R h K : ℝ) (hh : h ≠ 0) (f ρ : CubicSite → ℝ)
     (occ : ∀ i, 0 ≤ ρ i) (hk : 0 ≤ V2.centeredPhaseRateSq h K)
-    (hp : ∀ i, 0 ≤ V2.centeredPhaseRateSq h (f i^2+ρ i)) (m : ℕ) :
+    (hp : ∀ i, 0 ≤ V2.centeredPhaseRateSq h (f i ^ 2 + ρ i)) (m : ℕ) :
     let q := rotatingLayers h K f ρ
     EulerStepForSitePotential (incident R) 1 h (q m) (q (m+1)) (q (m+2)) ↔
       ∀ i, 12*radialLaplacian infiniteGeometry f i + (3*(f i^2-R^2)^5/R^8+ρ i-K)*f i = 0 :=
@@ -631,22 +643,24 @@ theorem flat_rotating_step_iff (R h K : ℝ) (hh : h ≠ 0) (f ρ : CubicSite �
 
 /-- Direct native kinetic and potential readouts used in the aligned energy.
 The full complex fields remain live in the Euler test above. -/
-theorem orbit_readings {h : ℝ} (hh : h≠0) (r ρ : Site → ℝ) (occ : ∀ i, 0≤ρ i)
-    (hp : ∀ i, 0≤V2.centeredPhaseRateSq h (r i^2+ρ i)) (n : ℕ) (i : Site) :
+theorem orbit_readings {h : ℝ} (hh : h ≠ 0) (r ρ : Site → ℝ) (occ : ∀ i, 0 ≤ ρ i)
+    (hp : ∀ i, 0 ≤ V2.centeredPhaseRateSq h (r i ^ 2 + ρ i)) (n : ℕ) (i : Site) :
     let q := rotatingLayers h 0 r ρ
     density ((q n).psi i)=ρ i ∧ (q n).chi i=c3ScaleReal (r i) haloDirection ∧
     wedge ((q n).chi i) ((q n).psi i)=c3Zero ∧
     (density (difference ((q n).psi i) ((q (n+1)).psi i))+
-      density (difference ((q n).chi i) ((q (n+1)).chi i)))/(2*h^2)=ρ i*(r i^2+ρ i)/2 := by
+      density (difference ((q n).chi i) ((q (n+1)).chi i)))/(2*h^2)=ρ i*(r i ^ 2 + ρ i)/2 := by
   intro q
   have unit : density haloDirection=1 := by simp [density,haloDirection,basis]
   have phase : V2.harmonicPhaseStep h 0=1 := by
     apply Complex.ext <;> simp [V2.harmonicPhaseStep,V2.centeredPhaseRateSq]
   have fixed (m : ℕ) : (q m).chi i=c3ScaleReal (r i) haloDirection := by
     funext j; simp [q,rotatingLayers,V2.clockAmplitude,phase,c3ScaleComplex]
-  refine ⟨(density_aligned_complex_scale _ _ unit).trans (infinite_clock_density _ _ _ _ (occ i) (hp i)),fixed n,?_,?_⟩
-  · funext k; fin_cases k <;> simp [q,rotatingLayers,c3ScaleComplex,c3ScaleReal,haloDirection,basis,wedge,c3Zero]
-  · have kp := clock_endpoint_density (ρ i) h (r i^2+ρ i) n (occ i) (hp i) haloDirection unit
+  refine ⟨(density_aligned_complex_scale _ _ unit).trans (infinite_clock_density _ _ _ _ (occ i)
+    (hp i)),fixed n,?_,?_⟩
+  · funext k; fin_cases k <;> simp [q,rotatingLayers,c3ScaleComplex,c3ScaleReal,haloDirection,
+      basis,wedge,c3Zero]
+  · have kp := clock_endpoint_density (ρ i) h (r i ^ 2 + ρ i) n (occ i) (hp i) haloDirection unit
     change density (difference ((q n).psi i) ((q (n+1)).psi i))=_ at kp
     rw [kp,fixed,fixed]; simp [difference,density]; field_simp [hh]
 end

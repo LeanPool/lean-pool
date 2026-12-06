@@ -34,7 +34,8 @@ private theorem body_admissible (u : Site → ℝ) (bound : BoundedProfile u) :
   obtain ⟨M,hm,hu,hl⟩ := bound
   exact admissible hm hu hl
 
-theorem body_histories (u : Site → ℝ) (bound : BoundedProfile u) (decay : Tendsto u cofinite (𝓝 0)) : ∀ᶠ s : ℝ in 𝓝 0, Stage1.FreelyEvolves (1/19) (bodyHistory u s) ∧
+theorem body_histories (u : Site → ℝ) (bound : BoundedProfile u) (decay : Tendsto u cofinite
+  (𝓝 0)) : ∀ᶠ s : ℝ in 𝓝 0, Stage1.FreelyEvolves (1/19) (bodyHistory u s) ∧
     ∀ n, (∀ i, 0 < density ((bodyHistory u s n).psi i)) ∧
       (∀ i, V37CycleClockLoad.clock (bodyHistory u s n) i = radius s (u i)/19) ∧
       Tendsto (fun i => V37CycleClockLoad.clock (bodyHistory u s n) i) cofinite (𝓝 (χref/19)) := by
@@ -74,7 +75,8 @@ theorem measured_body (u : Site → ℝ) (bound : BoundedProfile u)
     ring
   refine ⟨?_,clock⟩
   · intro i
-    have e := (energy i).congr_of_eventuallyEq (f₁ := fun s => nativeEnergy (bodyHistory u s n) (bodyHistory u s (n+1)) i) (by
+    have e := (energy i).congr_of_eventuallyEq (f₁ := fun s => nativeEnergy (bodyHistory u s n)
+      (bodyHistory u s (n+1)) i) (by
       filter_upwards [body_admissible u bound] with s hs
       exact (orbit_readout _ _ (fun j => (hs j).1) (fun j => (hs j).2.1.le)
         (fun j => (hs j).2.2.le) n i).2)

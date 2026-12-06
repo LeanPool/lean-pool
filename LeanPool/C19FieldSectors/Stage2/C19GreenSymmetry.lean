@@ -116,7 +116,8 @@ private theorem c19_shifted_harmonic_zero (shift : ℝ) (hShift : 0 < shift) (u 
       _ ≤ ∑ d : C19Neighbor, (normalizedWeight d/4)*M := by
         apply Finset.sum_le_sum
         intro d _
-        exact mul_le_mul_of_nonneg_left (hLe _) (by unfold normalizedWeight; positivity [c19_weight_positive d])
+        exact mul_le_mul_of_nonneg_left (hLe _) (by unfold normalizedWeight; positivity
+          [c19_weight_positive d])
       _ = M := by rw [← Finset.sum_mul,hW,one_mul]
   have hDom (j : CubicSite) : |u j| ≤ 4*M/(4+shift) := by
     have e := he j

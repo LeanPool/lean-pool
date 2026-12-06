@@ -98,7 +98,8 @@ private theorem c19_exterior_maximum (u : CubicSite → ℝ) (boundary : Set Cub
     have he₀ := congrFun he 0
     rw [hp₀, hp₀] at he₀
     omega
-  have hEventually := (tendsto_order.1 (hVac.comp hInject.tendsto_cofinite)).2 (u i) (hL.trans_lt hi)
+  have hEventually := (tendsto_order.1 (hVac.comp hInject.tendsto_cofinite)).2 (u i)
+    (hL.trans_lt hi)
   obtain ⟨n, hn⟩ := hEventually.exists
   exact (not_lt_of_ge (hm i hiS)) (hp n ▸ hn)
 
@@ -128,7 +129,8 @@ uniquely. The hypotheses supply neither a Green profile nor a clock profile
 as a function of the source. -/
 theorem clock_from_measured_energy (u : Site → ℝ) (bounded : BoundedProfile u)
     (decay : Tendsto u cofinite (𝓝 0)) (n : ℕ) (cut : Finset Site)
-    (out : ∀ i ∉ cut, deriv (fun s => nativeEnergy (bodyHistory u s n) (bodyHistory u s (n+1)) i) 0 = 0)
+    (out : ∀ i ∉ cut, deriv (fun s => nativeEnergy (bodyHistory u s n) (bodyHistory u s (n+1))
+      i) 0 = 0)
     (i : Site) :
     deriv (fun s => bodyDent u s n i) 0 =
       (∑ j ∈ cut, c19SliceKernel (i-j) *
@@ -143,7 +145,8 @@ theorem clock_from_measured_energy (u : Site → ℝ) (bounded : BoundedProfile 
   let v := potential cut (FlatClock.L u)
   obtain ⟨row,_,vd⟩ := potential_facts cut (FlatClock.L u) support
   have uniq := c19_harmonic_decay_zero (fun j => u j-v j) (by simpa using decay.sub vd)
-    (fun j => by rw [c19_radial_sub]; change FlatClock.L u j - FlatClock.L v j = 0; exact sub_eq_zero.mpr (row j).symm) i
+    (fun j => by rw [c19_radial_sub]; change FlatClock.L u j - FlatClock.L v j = 0; exact
+      sub_eq_zero.mpr (row j).symm) i
   rw [(measured.2 i).deriv]
   have src (j : Site) : c19SliceKernel (i-j) * deriv (fun s => nativeEnergy
       (bodyHistory u s n) (bodyHistory u s (n+1)) j) 0 =

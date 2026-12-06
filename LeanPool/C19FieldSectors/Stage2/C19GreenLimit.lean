@@ -149,7 +149,8 @@ theorem c19_scaled_slice_pointwise (p : ℝ × ℝ) (hp : p ≠ 0) :
   have hRoot : Tendsto (fun n : ℕ => (n : ℝ)*(r n-1)) atTop (𝓝 (-ρ)) := by
     have h := (hLinear.neg.sub hDisc).div (hA.add hD) (by norm_num : (2:ℝ)+0 ≠ 0)
     have he : -(0:ℝ)-2*ρ = 2*(-ρ) := by ring
-    simp only [he,add_zero,mul_comm (2:ℝ) (-ρ),mul_div_cancel_right₀ _ (by norm_num : (2:ℝ) ≠ 0)] at h
+    simp only [he,add_zero,mul_comm (2:ℝ) (-ρ),mul_div_cancel_right₀ _ (by norm_num :
+      (2:ℝ) ≠ 0)] at h
     refine h.congr' ?_
     filter_upwards [(tendsto_order.1 (hA.add hD)).1 1 (by norm_num)] with n hn
     have hh : a n+d n ≠ 0 := by exact (zero_lt_one.trans hn).ne'
@@ -178,7 +179,8 @@ private theorem c19_rescaled_measurable (n : ℕ) : Measurable (c19RescaledSlice
     fun_prop
   unfold c19RescaledSlice
   apply Measurable.indicator _ (hc.measurable (measurableSet_Icc.prod measurableSet_Icc))
-  unfold c19FrequencySlice c19ShiftedFrequencySlice latticeSliceGreen latticeSliceRoot latticeSliceDiscriminant
+  unfold c19FrequencySlice c19ShiftedFrequencySlice latticeSliceGreen latticeSliceRoot
+    latticeSliceDiscriminant
     c19SliceDiagonal c19SliceAdjacent scaledSliceFrequency
   fun_prop
 
