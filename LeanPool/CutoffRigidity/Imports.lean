@@ -69,6 +69,9 @@ public import LeanPool.CutoffRigidity.EuclideanWeakHessianEstimates
 public import LeanPool.CutoffRigidity.FirstEigenspaceAffineCoordinates
 public import LeanPool.CutoffRigidity.Friedrichs.ChartCoefficients
 public import LeanPool.CutoffRigidity.Friedrichs.ChartEnergy
+public import LeanPool.CutoffRigidity.Friedrichs.ChartEnergyMeasure
+public import LeanPool.CutoffRigidity.Friedrichs.ChartGradientEstimate
+public import LeanPool.CutoffRigidity.Friedrichs.ChartGradientLimit
 public import LeanPool.CutoffRigidity.Friedrichs.ChartRepresentatives
 public import LeanPool.CutoffRigidity.Friedrichs.ChartTestFunctions
 public import LeanPool.CutoffRigidity.Friedrichs.ChartTestPairing
