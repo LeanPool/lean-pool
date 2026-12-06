@@ -192,11 +192,12 @@ def test_workflows_install_lean_through_the_retrying_action() -> None:
                 settings = checkout.get("with") or {}
                 assert "ref" not in settings, (workflow, job)
                 assert "path" not in settings, (workflow, job)
-    assert len(users) == 8
+    assert len(users) == 9
     assert {workflow for workflow, _ in users} == {
         "docs-build.yml",
         "docs-publish.yml",
         "docs.yml",
         "exposition-verify.yml",
+        "lake-cache.yml",
         "lean_action_ci.yml",
     }
