@@ -12,11 +12,12 @@ public import LeanPool.DynamicalPhi43.RegularityStructures.Probability.AnnealedN
 /-!
 # Unconditional comparison of the second renormalisation constants
 
-The comparison of the second constants in Section 7 of the statement, for the causal kernel of
-[Hai14, Lemma 5.5].
+The torus version of the comparison of the second constants in Armstrong's Section 7 (V1),
+using the spatial periodisation of the causal shell sum.
 The limiting covariances are defined from the unregularised kernels. Causal time cuts give their
 almost-everywhere limits, and the order-three and order-four majorants give dominated convergence
-for the difference of Hairer's (10.41). The resulting finite limit depends on `N` and not on `ρ`.
+for the difference of the second constants, with the torus analogue of Hairer's (10.41).
+The resulting finite limit is independent of `ρ` for each polynomial moment cutoff `N`.
 -/
 
 @[expose] public noncomputable section

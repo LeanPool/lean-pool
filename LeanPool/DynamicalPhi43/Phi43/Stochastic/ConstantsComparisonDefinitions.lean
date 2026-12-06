@@ -13,12 +13,13 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 # The truncated-kernel versions of `C₁` and `C₂`
 
 These definitions give the torus version of the comparison in Armstrong's Section 7 (V1).
-For each shell cutoff index `N`, the causal shell kernel `hairerKernel N` from the abstract
-fixed-point layer is periodised in space. The formulas of Hairer (10.33) and (10.41) are
-then applied using the torus integrals and the same periodised mollifier as for the massive
-kernel. Armstrong's identification with the Euclidean counterterms uses a kernel supported
-in a parabolic ball of radius less than `1/4`. Here the shell kernel has a support bound
-of radius `1`, and the comparison concerns the periodised counterterms.
+The kernel `hairerKernel N` from the abstract fixed-point layer is the full causal dyadic
+shell sum. The index `N` specifies cancellation of moments of parabolic degree less than `N`.
+The kernel is periodised in space before applying Hairer's formulas (10.33) and (10.41) with
+torus integrals and the same periodised mollifier as for the massive kernel. Armstrong's
+identification with the Euclidean counterterms uses a kernel supported in a parabolic ball
+of radius less than `1/4`. Here the shell kernel has a support bound of radius `1`, and the
+comparison concerns the periodised counterterms.
 -/
 
 @[expose] public noncomputable section
@@ -27,7 +28,7 @@ open MeasureTheory
 
 namespace RegularityStructures.Phi43
 
-/-- Spatial periodisation of the causal shell kernel `hairerKernel N`. -/
+/-- Spatial periodisation of the full causal dyadic shell sum `hairerKernel N`. -/
 def hairerKernelTorus (N : ℕ) (z : SpaceTime) : ℝ :=
   ∑' k : Fin 3 → ℤ,
     hairerKernel N (z.1, torusRep z.2 + fun i => (k i : ℝ))

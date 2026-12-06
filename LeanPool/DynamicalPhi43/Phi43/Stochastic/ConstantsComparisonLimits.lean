@@ -11,10 +11,11 @@ public import LeanPool.DynamicalPhi43.Phi43.Stochastic.ConstantsComparisonSunset
 /-!
 # Comparison of the renormalisation constants for the causal Hairer kernel
 
-The first two comparisons relate the massive-torus constants to the causal truncated-kernel
-versions of [Hai14, (10.33), (10.41)]. Both limits are defined without a mollifier. The third is
-their linear combination, with the coefficients of [Hai14, (9.21)]. All three results assume only
-`IsMollifier ρ` and the shell moment parameter `N`; every analytic estimate is proved.
+The first two comparisons relate the massive-kernel constants to the torus analogues of
+[Hai14, (10.33), (10.41)] for the spatially periodised full causal dyadic shell sum. Both
+limits are independent of the mollifier. The third is their linear combination, with the
+coefficients of [Hai14, (9.21)]. The polynomial moment cutoff `N` specifies the cancelled
+moments by parabolic degree.
 -/
 
 @[expose] public noncomputable section

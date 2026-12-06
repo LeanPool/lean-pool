@@ -9,7 +9,8 @@ summary: >-
   Hölder–Besov norm. The development includes semigroup reconstruction,
   Gaussian and Malliavin estimates, model convergence, existence and
   uniqueness for the regularised equation, and a comparison of counterterms for
-  the massive kernel and a spatially periodised truncated kernel.
+  the massive kernel and the spatial periodisation of a full causal dyadic
+  shell sum.
 branch: stochastic partial differential equations
 entry_module: LeanPool.DynamicalPhi43
 authors:
@@ -82,10 +83,11 @@ main_results:
     Torus version of Armstrong, docs/statement.pdf, Section 7 (V1), using
     the counterterm formulas in Hairer’s (10.33) and (10.41).
   informal: >-
-    For each shell cutoff index, the differences between the massive-kernel
-    renormalisation constants and those formed from the spatially periodised
-    truncated kernel converge to mollifier-independent limits. The difference
-    of the associated counterterms has the same independence.
+    For each cutoff on the parabolic degrees of the cancelled polynomial
+    moments, the differences between the massive-kernel renormalisation
+    constants and those formed from the spatial periodisation of the full
+    causal dyadic shell sum converge to mollifier-independent limits.
+    The difference of the associated counterterms has the same independence.
 - declaration: RegularityStructures.Phi43.Statements.closureNorm_equiv_littlewoodPaley
   source_ref: >-
     Armstrong, docs/statement.pdf, Definition 2.1 and the remark following it.

@@ -14,9 +14,10 @@ public import LeanPool.DynamicalPhi43.RegularityStructures.Analysis.Parabolic.Sm
 /-!
 # Dominating functions for the second-constant comparison
 
-The two terms of the difference of Hairer's (10.41) are bounded by integrable weights of
-orders three and four, respectively, in parabolic dimension five. The tail of the first
-term is bounded by the integrable massive kernel. All constants are uniform for `0 < ε ≤ 1`.
+The difference of the second constants uses the torus analogue of Hairer's (10.41). Its two
+terms are bounded by integrable weights of orders three and four in parabolic dimension five.
+The tail of the first term is bounded by the integrable massive kernel. All constants are
+uniform for `0 < ε ≤ 1`.
 -/
 
 @[expose] public noncomputable section

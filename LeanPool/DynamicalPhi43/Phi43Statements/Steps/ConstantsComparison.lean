@@ -10,9 +10,10 @@ public import LeanPool.DynamicalPhi43.Phi43.Stochastic.ConstantsComparisonLimits
 /-!
 # Comparison of the renormalisation constants
 
-The constants in Armstrong's Definition 2.5 use the massive heat kernel. For each shell
-cutoff index `N`, the comparison constants use the spatial periodisation of the causal
-shell kernel `hairerKernel N` and the torus analogues of Hairer's formulas (10.33) and (10.41).
+The constants in Armstrong's Definition 2.5 use the massive heat kernel. For each polynomial
+moment cutoff `N`, the comparison constants use the spatial periodisation of the full
+causal dyadic shell sum `hairerKernel N` and the torus analogues of Hairer's formulas
+(10.33) and (10.41). The cancelled moments have parabolic degree less than `N`.
 The differences between the corresponding constants converge as `ε ↓ 0` to limits that
 are independent of the mollifier. The same holds for the difference of the two counterterms.
 
@@ -25,9 +26,10 @@ namespace RegularityStructures.Phi43
 
 open scoped Topology
 
-/-- For each shell cutoff index, the differences between the massive-kernel constants and the
-spatially periodised truncated-kernel constants converge to mollifier-independent limits.
-The difference of the associated counterterms converges to such a limit as well. -/
+/-- For each polynomial moment cutoff, the differences between the massive-kernel constants
+and the constants of the spatially periodised full causal dyadic shell sum converge to
+mollifier-independent limits. The difference of the associated counterterms converges to such
+a limit as well. -/
 theorem Statements.constantsComparison :
     ∀ N : ℕ, ∃ L₁ L₂ κ : ℝ, ∀ (ρ : RegularityStructures.ParabolicSpace → ℝ),
       RegularityStructures.Phi43.IsMollifier ρ →

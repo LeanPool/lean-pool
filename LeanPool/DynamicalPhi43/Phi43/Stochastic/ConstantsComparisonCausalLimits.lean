@@ -17,7 +17,7 @@ A causal kernel splits into a part supported in `0 < t < a` and a part supported
 The latter is in `L⁴` when the kernel is integrable and satisfies the order-three bound.
 At nonzero time separation, sufficiently small mollifications of the two near parts have
 disjoint support. The remaining correlations are conjugate-exponent pairings, as required
-for the unregularised limit of Hairer's (10.41).
+for the unregularised limit of the covariance used in the torus analogue of Hairer's (10.41).
 -/
 
 @[expose] public noncomputable section
