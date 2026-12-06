@@ -39,6 +39,10 @@ summary: >-
   Compactly supported smooth chart tests extend by zero to manifold tests.
   Pairing these tests with the weighted diffusion core energy or with L² data
   gives the corresponding weighted integrals in chart coordinates.
+  A chart measure obtained by dividing the weighted volume density by one plus
+  the norm of the coordinate metric controls coordinate L² norms and gradients.
+  Every element of the Friedrichs form domain admits smooth core
+  approximations whose coordinate gradients converge in this chart L² space.
 branch: probability theory
 entry_module: LeanPool.CutoffRigidity
 authors:
@@ -95,6 +99,8 @@ main_declarations:
 - CutoffRigidity.Riemann.Diff.chartExtend_mem
 - CutoffRigidity.Riemann.Diff.inner_lp_chartTestFn
 - CutoffRigidity.Riemann.Diff.coreEnergy_chartTestFn
+- CutoffRigidity.Riemann.Diff.chartGrad_lintegral_le
+- CutoffRigidity.Riemann.Diff.exists_gradient_limit
 main_results:
 - declaration: CutoffRigidity.normalized_convexInteraction_theorem
   informal: >-
@@ -288,6 +294,20 @@ main_results:
     The integrated gradient identity is integral_carre_chart in
     CutoffRigidity/Riemann/DiffChart.lean. The chart test is constructed in
     CutoffRigidity/Riemann/DiffChart5.lean in the pinned upstream revision.
+- declaration: CutoffRigidity.Riemann.Diff.chartGrad_lintegral_le
+  informal: >-
+    The squared weighted L² norm of the coordinate gradient of a smooth
+    compactly supported test function is bounded by its manifold energy.
+  source_ref: chartGrad_lintegral_le in CutoffRigidity/Riemann/DiffChart2.lean at the pinned revision.
+- declaration: CutoffRigidity.Riemann.Diff.exists_gradient_limit
+  informal: >-
+    Every element of the Friedrichs form domain has a sequence of smooth compactly
+    supported test functions converging to it in the form norm. The coordinate
+    gradients converge in the weighted chart L² space, and the coordinate
+    functions converge to the chart pullback of the original element.
+  source_ref: >-
+    exists_gradient_limit in CutoffRigidity/Riemann/DiffChart3.lean at the pinned
+    revision, using Lean Pool's completion model of the Friedrichs form.
 tags:
 - curvature
 - spectral-gap
