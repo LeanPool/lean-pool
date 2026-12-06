@@ -27,8 +27,11 @@ main_declarations:
 - C185HeadlineReview.fixed_pair_whole_square
 main_results:
 - declaration: C185HeadlineReview.fixed_pair_whole_square
-  informal: C185 Pass B2, Theorem 1, §3 Eqs. (12)–(15). The indexed survey and Poisson
-    experiment share an asymptotic reverse kernel under the submatch hypothesis for the
-    fixed pair, positive scale tending to zero and Ns² tending to B, with exact
-    collar-count pushforward and the limiting total-variation distance.
+  informal: >-
+    C185 Pass B2, Theorem 1, §3 Eqs. (12)–(15). The fixed pair consists of atomless
+    probability laws concentrated on (0, 1], each with an exactly linear lower tail
+    of positive slope near zero. Their oriented-word coefficients match through cost
+    three. At positive scales s tending to zero with Ns² tending to B, the indexed
+    survey and Poisson experiment share an asymptotic reverse kernel, with exact
+    collar-count pushforward and convergence of the full-field total-variation distance.
   source_ref: C185 Pass B2, Theorem 1, §3 Eqs. (12)–(15).
