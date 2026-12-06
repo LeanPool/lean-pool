@@ -39,15 +39,16 @@ main_results:
   source_ref: Question 4.13(2) in arXiv:1808.10616v1 and the conclusion of the pinned Lean proof.
 - declaration: HuangJafari.existsUnique_rectangleFactorization
   informal: >-
-    Flatness and rectangularity determine the canonical factorization of each
-    generator at the first exponent beyond its side of the rectangle.
+    For a flat extension and a rectangle indexed by generators in the larger
+    semigroup, each generator has a unique canonical factorization at the first
+    exponent beyond its side of the rectangle.
   source_ref: HuangJafari/FlatRectangle.lean at the pinned revision.
 - declaration: HuangJafari.cyclic_hajos_step
   informal: >-
-    In a bijective digit factorization of a finite cyclic group, if a proper
-    subset of the digit positions represents a subgroup, some unused position
-    enlarges that subgroup by one digit position, with its carry in the
-    original subgroup.
+    In a bijective digit factorization of a finite cyclic group with each digit
+    range of size at least two, suppose a proper subset of the digit positions
+    represents a subgroup. Adding some unused position gives a larger subgroup,
+    and the carry at that position is in the original subgroup.
   source_ref: The cyclic_hajos_step lemma in HuangJafari/FlatRectangle.lean at the pinned revision.
 tags:
 - numerical semigroups

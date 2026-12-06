@@ -80,7 +80,7 @@ def IsRectangleFactorization {M : Type*} [AddCommMonoid M] {n : ℕ}
     t i ∈ S ∧ InBox β (B i) ∧ B i i = 0 ∧
       β i • s i = t i + ∑ j : Fin n, B i j • s j
 
-/-- The integer matrix in Equation (1), with diagonal `β_i` and off-diagonal `-B_{ij}`. -/
+/-- The integer matrix in Equation (4), with diagonal `β_i` and off-diagonal `-B_{ij}`. -/
 def logYZMatrix {n : ℕ} (β : Fin n → ℕ) (B : Fin n → Fin n → ℕ) :
     Matrix (Fin n) (Fin n) ℤ :=
   Matrix.of fun i j ↦ if i = j then (β i : ℤ) else -(B i j : ℤ)

@@ -21,19 +21,6 @@ open scoped BigOperators NNRat
 
 namespace HuangJafari
 
-theorem map_closure_eq {M N : Type*} [AddCommMonoid M] [AddCommMonoid N]
-    (f : M →+ N) (A : Set M) :
-    (AddSubmonoid.closure A).map f = AddSubmonoid.closure (f '' A) := by
-  apply le_antisymm
-  · rintro _ ⟨x, hx, rfl⟩
-    have hle : AddSubmonoid.closure A ≤ (AddSubmonoid.closure (f '' A)).comap f :=
-      AddSubmonoid.closure_le.mpr fun a ha ↦ AddSubmonoid.subset_closure ⟨a, ha, rfl⟩
-    exact hle hx
-  · apply AddSubmonoid.closure_le.mpr
-    intro y hy
-    rcases hy with ⟨a, ha, rfl⟩
-    exact ⟨a, AddSubmonoid.subset_closure ha, rfl⟩
-
 theorem isApery_map_iff {M N : Type*} [AddCommMonoid M] [AddCommMonoid N]
     {f : M →+ N} (hf : Function.Injective f) (S S' : AddSubmonoid M) (w : M) :
     IsApery (S.map f) (S'.map f) (f w) ↔ IsApery S S' w := by
@@ -175,6 +162,36 @@ theorem isRectangleFactorization_map_iff {M N : Type*} [AddCommMonoid M] [AddCom
     refine ⟨⟨t i, hti, rfl⟩, hbox, hdiag, ?_⟩
     simpa [map_add, map_sum, map_nsmul] using congrArg f heq
 
+/-- A finite positive generating set lifts along an additive map when its generators have
+specified natural-number preimages. -/
+theorem exists_nat_semigroup_preimage {M : Type*} [AddCommMonoid M] [Preorder M]
+    (f : ℕ →+ M) (scale : M → ℕ) (G : Finset M)
+    (hne : G.Nonempty) (hpos : ∀ x ∈ G, 0 < x) (hscale : ∀ x ∈ G, f (scale x) = x) :
+    ∃ S : AddSubmonoid ℕ, IsNumericalSemigroup S ∧ S.map f = AddSubmonoid.closure (G : Set M) := by
+  classical
+  refine ⟨AddSubmonoid.closure (↑(G.image scale) : Set ℕ),
+    ⟨G.image scale, hne.image scale, ?_, rfl⟩, ?_⟩
+  · intro n hn
+    obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hn
+    refine Nat.pos_of_ne_zero fun hzero ↦ (hpos x hx).ne' ?_
+    simpa only [hzero, map_zero] using (hscale x hx).symm
+  · rw [AddMonoidHom.map_mclosure, Finset.coe_image, ← Set.image_comp,
+      Set.EqOn.image_eq_self (f := f ∘ scale) (fun x hx ↦ hscale x hx)]
+
+/-- An additive map that takes positive elements to positive elements transports numerical
+semigroup generators to a numerical semigroup in the target. -/
+private theorem map_of_pos {M N : Type*} [AddCommMonoid M] [Preorder M]
+    [AddCommMonoid N] [Preorder N] (f : M →+ N)
+    (hf : ∀ x > 0, 0 < f x) {S : AddSubmonoid M} (hS : IsNumericalSemigroup S) :
+    IsNumericalSemigroup (S.map f) := by
+  classical
+  obtain ⟨G, hne, hpos, rfl⟩ := hS
+  refine ⟨G.image f, hne.image f, ?_, ?_⟩
+  · intro n hn
+    obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hn
+    exact hf x (hpos x hx)
+  · rw [Finset.coe_image, AddMonoidHom.map_mclosure]
+
 /-- Exact equivalence between Huang–Jafari Question 2 over `(ℚ≥0, +)` (`FlatRectangleNonSingular`)
 and over `(ℕ, +)` (`FlatRectangleNonSingularNat`) by clearing denominators. -/
 theorem flatRectangleNonSingular_iff_nat :
@@ -183,21 +200,8 @@ theorem flatRectangleNonSingular_iff_nat :
   · intro hQ S S' hS hS' hflat n s β hs hrect t B hfact
     let f : ℕ →+ ℚ≥0 := Nat.castAddMonoidHom ℚ≥0
     have hf : Function.Injective f := Nat.cast_injective
-    have hSQ : IsNumericalSemigroup (S.map f) := by
-      rcases hS with ⟨G, hGne, hGpos, rfl⟩
-      refine ⟨G.image f, hGne.image f, ?_, ?_⟩
-      · intro x hx
-        rcases Finset.mem_image.mp hx with ⟨g, hg, rfl⟩
-        exact Nat.cast_pos.mpr (hGpos g hg)
-      · rw [Finset.coe_image, map_closure_eq]
-    have hS'Q : IsNumericalSemigroup (S'.map f) := by
-      rcases hS' with ⟨G', hG'ne, hG'pos, rfl⟩
-      refine ⟨G'.image f, hG'ne.image f, ?_, ?_⟩
-      · intro x hx
-        rcases Finset.mem_image.mp hx with ⟨g, hg, rfl⟩
-        exact Nat.cast_pos.mpr (hG'pos g hg)
-      · rw [Finset.coe_image, map_closure_eq]
-    exact hQ (S.map f) (S'.map f) hSQ hS'Q
+    have hpos (x : ℕ) (hx : 0 < x) : 0 < f x := Nat.cast_pos.mpr hx
+    exact hQ (S.map f) (S'.map f) (map_of_pos f hpos hS) (map_of_pos f hpos hS')
       ((isFlatAlg_map_iff hf S S').mpr hflat)
       n (f ∘ s) β
       ((isMinimalEnumeration_map_iff hf S S' s).mpr hs)
@@ -233,49 +237,12 @@ theorem flatRectangleNonSingular_iff_nat :
       push_cast
       rw [mul_div_mul_right (q.num : ℚ≥0) (q.den : ℚ≥0) hk_ne]
       exact NNRat.num_div_den q
-    have hscale_pos : ∀ q ∈ G ∪ G', 0 < q → 0 < scale q := by
-      intro q hq hqpos
-      have hfq : fD (scale q) = q := hscale_eq q hq
-      by_contra h0
-      have h0' : scale q = 0 := Nat.eq_zero_of_not_pos h0
-      rw [h0', map_zero] at hfq
-      exact (ne_of_gt hqpos) hfq.symm
-    let GN : Finset ℕ := G.image scale
-    let G'N : Finset ℕ := G'.image scale
-    let SN : AddSubmonoid ℕ := AddSubmonoid.closure (GN : Set ℕ)
-    let S'N : AddSubmonoid ℕ := AddSubmonoid.closure (G'N : Set ℕ)
-    have hSN_num : IsNumericalSemigroup SN := by
-      refine ⟨GN, hGne.image scale, ?_, rfl⟩
-      intro x hx
-      rcases Finset.mem_image.mp hx with ⟨q, hq, rfl⟩
-      exact hscale_pos q (Finset.mem_union_left G' hq) (hGpos q hq)
-    have hS'N_num : IsNumericalSemigroup S'N := by
-      refine ⟨G'N, hG'ne.image scale, ?_, rfl⟩
-      intro x hx
-      rcases Finset.mem_image.mp hx with ⟨q, hq, rfl⟩
-      exact hscale_pos q (Finset.mem_union_right G hq) (hG'pos q hq)
-    have hSN_map : SN.map fD = S := by
-      dsimp [SN, GN]
-      rw [Finset.coe_image, map_closure_eq, ← Set.image_comp]
-      have himg : (fD ∘ scale) '' (G : Set ℚ≥0) = (G : Set ℚ≥0) := by
-        ext x
-        constructor
-        · rintro ⟨q, hq, rfl⟩
-          simpa [Function.comp] using (hscale_eq q (Finset.mem_union_left G' hq)).symm ▸ hq
-        · intro hx
-          exact ⟨x, hx, hscale_eq x (Finset.mem_union_left G' hx)⟩
-      rw [himg, hGcl]
-    have hS'N_map : S'N.map fD = S' := by
-      dsimp [S'N, G'N]
-      rw [Finset.coe_image, map_closure_eq, ← Set.image_comp]
-      have himg : (fD ∘ scale) '' (G' : Set ℚ≥0) = (G' : Set ℚ≥0) := by
-        ext x
-        constructor
-        · rintro ⟨q, hq, rfl⟩
-          simpa [Function.comp] using (hscale_eq q (Finset.mem_union_right G hq)).symm ▸ hq
-        · intro hx
-          exact ⟨x, hx, hscale_eq x (Finset.mem_union_right G hx)⟩
-      rw [himg, hG'cl]
+    obtain ⟨SN, hSN_num, hSN_map⟩ := exists_nat_semigroup_preimage fD scale G hGne hGpos
+      (fun q hq ↦ hscale_eq q (Finset.mem_union_left G' hq))
+    obtain ⟨S'N, hS'N_num, hS'N_map⟩ := exists_nat_semigroup_preimage fD scale G' hG'ne hG'pos
+      (fun q hq ↦ hscale_eq q (Finset.mem_union_right G hq))
+    rw [hGcl] at hSN_map
+    rw [hG'cl] at hS'N_map
     subst hSN_map hS'N_map
     have hs_mem : ∀ i : Fin n, ∃ k ∈ S'N, fD k = s i := fun i ↦ by
       have hi : IsMinimalApery (SN.map fD) (S'N.map fD) (s i) := by

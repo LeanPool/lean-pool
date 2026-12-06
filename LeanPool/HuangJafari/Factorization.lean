@@ -93,22 +93,16 @@ theorem two_le_beta_of_isRectangle {M : Type*} [AddCommMonoid M] [IsCancelAdd M]
 vanishing of the diagonal `B i i = 0`) for any flat rectangular numerical semigroup algebra. -/
 theorem existsUnique_rectangleFactorization {M : Type*} [AddCommMonoid M] [IsCancelAdd M] {n : ℕ}
     {S S' : AddSubmonoid M} {s : Fin n → M} {β : Fin n → ℕ}
-    (hflat : IsFlatAlg S S') (hs : IsMinimalEnumeration S S' s) (hrect : IsRectangle S S' s β) :
+    (hflat : IsFlatAlg S S') (hs : ∀ j, s j ∈ S') (hrect : IsRectangle S S' s β) :
     ∃! p : (Fin n → M) × (Fin n → Fin n → ℕ),
       IsRectangleFactorization S s β p.1 p.2 := by
-  have hs_in_S' : ∀ j : Fin n, s j ∈ S' := fun j ↦ by
-    have hj : IsMinimalApery S S' (s j) := by
-      change s j ∈ minimalAperySet S S'
-      rw [← hs.2]
-      exact Set.mem_range_self j
-    exact hj.1.1
-  have hβ2 : ∀ j : Fin n, 2 ≤ β j := two_le_beta_of_isRectangle hs hrect
   have hrow : ∀ i : Fin n, ∃! q : M × (Fin n → ℕ),
       q.1 ∈ S ∧ InBox β q.2 ∧ q.2 i = 0 ∧ β i • s i = q.1 + ∑ j : Fin n, q.2 j • s j := by
     intro i
-    have hβs : β i • s i ∈ S' := S'.nsmul_mem (hs_in_S' i) (β i)
+    have hβs : β i • s i ∈ S' := S'.nsmul_mem (hs i) (β i)
     rcases hflat.2 (β i • s i) hβs with ⟨⟨ti, wi⟩, ⟨hti, hwi, htiwi⟩, huniq_flat⟩
     rcases hrect.1 wi hwi with ⟨bi, ⟨hbibox, hbisum⟩, huniq_rect⟩
+    have hβpos (j : Fin n) : 0 < β j := Nat.zero_le (bi j) |>.trans_lt (hbibox j)
     have hbii : bi i = 0 := by
       by_contra hne
       have hbi_lt : bi i < β i := hbibox i
@@ -116,7 +110,7 @@ theorem existsUnique_rectangleFactorization {M : Type*} [AddCommMonoid M] [IsCan
       have hℓ₁box : InBox β ℓ₁ := fun j ↦ by
         by_cases hj : j = i
         · subst hj; simp [ℓ₁]; omega
-        · have := hβ2 j; simp [ℓ₁, hj]; omega
+        · simpa [ℓ₁, hj] using hβpos j
       have hℓ₁sum : (∑ j : Fin n, ℓ₁ j • s j) = (β i - bi i) • s i := by
         simp [ℓ₁]
       have hap₁ : IsApery S S' ((β i - bi i) • s i) := by
@@ -125,10 +119,10 @@ theorem existsUnique_rectangleFactorization {M : Type*} [AddCommMonoid M] [IsCan
       let ℓ₂ : Fin n → ℕ := fun j ↦ if j = i then 0 else bi j
       have hℓ₂box : InBox β ℓ₂ := fun j ↦ by
         by_cases hj : j = i
-        · subst hj; have := hβ2 j; simp [ℓ₂]; omega
+        · subst hj; simpa [ℓ₂] using hβpos j
         · simp [ℓ₂, hj, hbibox j]
       have hℓ₂_in_S' : (∑ j : Fin n, ℓ₂ j • s j) ∈ S' :=
-        S'.sum_mem fun j _ ↦ S'.nsmul_mem (hs_in_S' j) (ℓ₂ j)
+        S'.sum_mem fun j _ ↦ S'.nsmul_mem (hs j) (ℓ₂ j)
       have hsum_split : bi i • s i + (∑ j : Fin n, ℓ₂ j • s j) = wi := by
         have h1 : (∑ j : Fin n, ℓ₂ j • s j) = ∑ j ∈ Finset.univ.erase i, bi j • s j := by
           rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i)]

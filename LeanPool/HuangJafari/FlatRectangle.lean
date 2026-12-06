@@ -12,7 +12,9 @@ public import LeanPool.HuangJafari.Factorization
 public import LeanPool.HuangJafari.Scaling
 import LeanPool.HuangJafari.CyclicFactorization
 import Mathlib.Data.Nat.GCD.BigOperators
-import Mathlib.Data.Int.GCD
+import Mathlib.Algebra.EuclideanDomain.Int
+import Mathlib.Algebra.GCDMonoid.Nat
+import Mathlib.RingTheory.PrincipalIdealDomain
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Ring
@@ -54,53 +56,37 @@ private lemma inDiff_zmul (c : ℤ) {S : AddSubmonoid ℕ} {x : ℤ} (hx : InDif
         = ((p : ℤ) - (q : ℤ)) * ((a : ℤ) - (b : ℤ)) := by push_cast; ring
     _ = c * x := by rw [hc, h]
 
-private lemma exists_list_gcd_diff (S : AddSubmonoid ℕ) :
-    ∀ l : List ℕ, l ≠ [] → (∀ g ∈ l, 0 < g) → (∀ g ∈ l, g ∈ S) →
-      ∃ d : ℕ, 0 < d ∧ (∀ g ∈ l, d ∣ g) ∧ InDiff S d
-  | [], hne, _, _ => False.elim (hne rfl)
-  | [g], _, hpos, hS =>
-    ⟨g, hpos g (by simp), fun x hx ↦ by rw [List.mem_singleton.mp hx],
-      inDiff_natCast (hS g (by simp))⟩
-  | g :: b :: rest, _, hpos, hS => by
-    have hpos' : ∀ x ∈ b :: rest, 0 < x := fun x hx ↦ hpos x (List.mem_cons_of_mem g hx)
-    have hS' : ∀ x ∈ b :: rest, x ∈ S := fun x hx ↦ hS x (List.mem_cons_of_mem g hx)
-    rcases exists_list_gcd_diff S (b :: rest) (List.cons_ne_nil b rest) hpos' hS' with
-      ⟨m, hm_pos, hm_dvd, hm_diff⟩
-    let d : ℕ := Nat.gcd g m
-    refine ⟨d, Nat.gcd_pos_of_pos_right g hm_pos, ?_, ?_⟩
-    · intro x hx
-      rcases List.mem_cons.mp hx with rfl | hx'
-      · exact Nat.gcd_dvd_left x m
-      · exact dvd_trans (Nat.gcd_dvd_right g m) (hm_dvd x hx')
-    · have hg_diff : InDiff S g := inDiff_natCast (hS g (by simp))
-      have hbez : (d : ℤ) = Nat.gcdA g m * (g : ℤ) + Nat.gcdB g m * (m : ℤ) := by
-        have h1 := Nat.gcd_eq_gcd_ab g m
-        dsimp [d]
-        linarith
-      rw [hbez]
-      exact inDiff_add (inDiff_zmul _ hg_diff) (inDiff_zmul _ hm_diff)
-
 private lemma exists_gcd_diff {S : AddSubmonoid ℕ} (hS : IsNumericalSemigroup S) :
     ∃ d : ℕ, 0 < d ∧ (∀ s ∈ S, d ∣ s) ∧ InDiff S d := by
-  rcases hS with ⟨G, hGne, hGpos, hGcl⟩
-  have hne : G.toList ≠ [] := by
-    intro h
-    rcases hGne with ⟨x, hx⟩
-    have hxL : x ∈ G.toList := Finset.mem_toList.mpr hx
-    rw [h] at hxL
-    simp at hxL
-  have hLpos : ∀ g ∈ G.toList, 0 < g := fun g hg ↦ hGpos g (Finset.mem_toList.mp hg)
-  have hLS : ∀ g ∈ G.toList, g ∈ S :=
-    fun g hg ↦ hGcl ▸ AddSubmonoid.subset_closure (Finset.mem_toList.mp hg)
-  rcases exists_list_gcd_diff S G.toList hne hLpos hLS with ⟨d, hd_pos, hd_L, hd_diff⟩
+  rcases hS with ⟨G, ⟨g, hg⟩, hGpos, hGcl⟩
+  let f (n : ℕ) : ℤ := n
+  let gcd := G.gcd f
+  have hgcd_nonneg : 0 ≤ gcd := Int.nonneg_of_normalize_eq_self Finset.normalize_gcd
+  have hgcd_ne : gcd ≠ 0 := fun h ↦
+    (Int.natCast_pos.mpr (hGpos g hg)).ne' (Finset.gcd_eq_zero_iff.mp h g hg)
+  have hcast : (gcd.natAbs : ℤ) = gcd := Int.natAbs_of_nonneg hgcd_nonneg
   let D : AddSubmonoid ℕ :=
-    { carrier := { x : ℕ | d ∣ x }
-      zero_mem' := dvd_zero d
+    { carrier := {x | gcd.natAbs ∣ x}
+      zero_mem' := dvd_zero _
       add_mem' := fun ha hb ↦ dvd_add ha hb }
   have hle : S ≤ D := by
     rw [← hGcl]
-    exact AddSubmonoid.closure_le.mpr fun g hg ↦ hd_L g (Finset.mem_toList.mpr hg)
-  exact ⟨d, hd_pos, fun s hs ↦ hle hs, hd_diff⟩
+    refine AddSubmonoid.closure_le.mpr fun n hn ↦ ?_
+    change gcd.natAbs ∣ n
+    have hdvd : (gcd.natAbs : ℤ) ∣ (n : ℤ) := by
+      rw [hcast]
+      exact Finset.gcd_dvd (f := f) hn
+    exact Int.natCast_dvd_natCast.mp hdvd
+  obtain ⟨coeff, hbez⟩ := G.gcd_eq_sum_mul f
+  refine ⟨gcd.natAbs, Int.natAbs_pos.mpr hgcd_ne, fun n hn ↦ hle hn, ?_⟩
+  rw [hcast]
+  change InDiff S (G.gcd f)
+  rw [hbez]
+  refine Finset.sum_induction _ (InDiff S) (fun _ _ ↦ inDiff_add)
+    (inDiff_natCast S.zero_mem) ?_
+  intro n hn
+  rw [mul_comm]
+  exact inDiff_zmul (coeff n) (inDiff_natCast (hGcl ▸ AddSubmonoid.subset_closure hn))
 
 private lemma apery_mod_inj {S S' : AddSubmonoid ℕ} {d : ℕ}
     (hflat : IsFlatAlg S S') (hd_diff : InDiff S d)
@@ -120,9 +106,10 @@ private lemma apery_mod_inj {S S' : AddSubmonoid ℕ} {d : ℕ}
   exact Prod.mk.inj (hp1.trans hp2.symm) |>.2
 
 private lemma apery_mod_surj {S S' : AddSubmonoid ℕ} {d : ℕ} [NeZero d]
-    (hd_pos : 0 < d) (hd_dvd : ∀ s ∈ S, d ∣ s) (h1_diff : InDiff S' 1)
+    (hd_dvd : ∀ s ∈ S, d ∣ s) (h1_diff : InDiff S' 1)
     (z : ZMod d) : ∃ w : ℕ, IsApery S S' w ∧ (w : ZMod d) = z := by
   classical
+  have hd_pos := NeZero.pos d
   have hz_diff : InDiff S' (z.val : ℤ) := by
     simpa using inDiff_zmul (z.val : ℤ) h1_diff
   rcases hz_diff with ⟨a, ha, b, hb, hab⟩
@@ -158,7 +145,7 @@ private lemma apery_mod_surj {S S' : AddSubmonoid ℕ} {d : ℕ} [NeZero d]
   exact Nat.find_min hex hs₂_lt ⟨hs₂, hs₂_mod⟩
 
 private lemma box_mod_bijective {S S' : AddSubmonoid ℕ} {d n : ℕ} [NeZero d]
-    (hd_pos : 0 < d) (hd_dvd : ∀ x ∈ S, d ∣ x) (hd_diff : InDiff S d) (h1_diff : InDiff S' 1)
+    (hd_dvd : ∀ x ∈ S, d ∣ x) (hd_diff : InDiff S d) (h1_diff : InDiff S' 1)
     (hflat : IsFlatAlg S S') {s : Fin n → ℕ} {β : Fin n → ℕ} (hrect : IsRectangle S S' s β) :
     Function.Bijective
       (fun c : (∀ i : Fin n, Fin (β i)) ↦ ∑ i : Fin n, (c i : ℕ) • (s i : ZMod d)) := by
@@ -189,7 +176,7 @@ private lemma box_mod_bijective {S S' : AddSubmonoid ℕ} {d n : ℕ} [NeZero d]
     funext i
     exact Fin.ext (congr_fun hℓ_eq i)
   · intro z
-    rcases apery_mod_surj hd_pos hd_dvd h1_diff z with ⟨w, hw_ap, hw_mod⟩
+    rcases apery_mod_surj hd_dvd h1_diff z with ⟨w, hw_ap, hw_mod⟩
     rcases hrect.1 w hw_ap with ⟨ℓ, ⟨hℓbox, hℓsum⟩, _⟩
     refine ⟨fun i ↦ ⟨ℓ i, hℓbox i⟩, ?_⟩
     dsimp [φ]
@@ -208,47 +195,12 @@ private lemma flatRectangleNonSingularNat_holds : FlatRectangleNonSingularNat :=
   have hf : Function.Injective f := fun x y hxy ↦ Nat.eq_of_mul_eq_mul_left hd'pos hxy
   let divd : ℕ → ℕ := fun x ↦ x / d'
   have hdiv_S' : ∀ x ∈ S', f (divd x) = x := fun x hx ↦ Nat.mul_div_cancel' (hd'_dvd x hx)
-  let G₁ : Finset ℕ := G.image divd
-  let G'₁ : Finset ℕ := G'.image divd
-  let S₁ : AddSubmonoid ℕ := AddSubmonoid.closure (G₁ : Set ℕ)
-  let S'₁ : AddSubmonoid ℕ := AddSubmonoid.closure (G'₁ : Set ℕ)
-  have hS₁_num : IsNumericalSemigroup S₁ := by
-    refine ⟨G₁, hGne.image divd, ?_, rfl⟩
-    intro x hx
-    rcases Finset.mem_image.mp hx with ⟨g, hg, rfl⟩
-    have hgS' : g ∈ S' := hflat.1 (hGcl ▸ AddSubmonoid.subset_closure hg)
-    have hmul : d' * divd g = g := hdiv_S' g hgS'
-    have hg0 : 0 < g := hGpos g hg
-    by_contra h0
-    have h0' : divd g = 0 := by omega
-    rw [h0', mul_zero] at hmul
-    omega
-  have hS₁_map : S₁.map f = S := by
-    dsimp [S₁, G₁]
-    rw [Finset.coe_image, map_closure_eq, ← Set.image_comp]
-    have himg : (f ∘ divd) '' (G : Set ℕ) = (G : Set ℕ) := by
-      ext x
-      constructor
-      · rintro ⟨g, hg, rfl⟩
-        have hgS' : g ∈ S' := hflat.1 (hGcl ▸ AddSubmonoid.subset_closure hg)
-        simpa [Function.comp] using (hdiv_S' g hgS').symm ▸ hg
-      · intro hx
-        have hxS' : x ∈ S' := hflat.1 (hGcl ▸ AddSubmonoid.subset_closure hx)
-        exact ⟨x, hx, hdiv_S' x hxS'⟩
-    rw [himg, hGcl]
-  have hS'₁_map : S'₁.map f = S' := by
-    dsimp [S'₁, G'₁]
-    rw [Finset.coe_image, map_closure_eq, ← Set.image_comp]
-    have himg : (f ∘ divd) '' (G' : Set ℕ) = (G' : Set ℕ) := by
-      ext x
-      constructor
-      · rintro ⟨g, hg, rfl⟩
-        have hgS' : g ∈ S' := hG'cl ▸ AddSubmonoid.subset_closure hg
-        simpa [Function.comp] using (hdiv_S' g hgS').symm ▸ hg
-      · intro hx
-        have hxS' : x ∈ S' := hG'cl ▸ AddSubmonoid.subset_closure hx
-        exact ⟨x, hx, hdiv_S' x hxS'⟩
-    rw [himg, hG'cl]
+  obtain ⟨S₁, hS₁_num, hS₁_map⟩ := exists_nat_semigroup_preimage f divd G hGne hGpos
+    (fun g hg ↦ hdiv_S' g (hflat.1 (hGcl ▸ AddSubmonoid.subset_closure hg)))
+  obtain ⟨S'₁, _, hS'₁_map⟩ := exists_nat_semigroup_preimage f divd G' hG'ne hG'pos
+    (fun g hg ↦ hdiv_S' g (hG'cl ▸ AddSubmonoid.subset_closure hg))
+  rw [hGcl] at hS₁_map
+  rw [hG'cl] at hS'₁_map
   subst hS₁_map hS'₁_map
   rcases ha'S' with ⟨u, hu, rfl⟩
   rcases hb'S' with ⟨v, hv, rfl⟩
@@ -284,7 +236,7 @@ private lemma flatRectangleNonSingularNat_holds : FlatRectangleNonSingularNat :=
   let g : Fin n → ZMod d := fun i ↦ (s₁ i : ZMod d)
   let φ : (∀ i : Fin n, Fin (β i)) → ZMod d := fun c ↦ ∑ i : Fin n, (c i : ℕ) • g i
   have hφ_bij : Function.Bijective φ :=
-    box_mod_bijective hd_pos hd_dvd hd_diff h1_diff hflat₁ hrect₁
+    box_mod_bijective hd_dvd hd_diff h1_diff hflat₁ hrect₁
   intro hdet0
   rcases Matrix.exists_mulVec_eq_zero_iff.mpr hdet0 with ⟨v, hv_ne, hMv⟩
   have hchain : ∀ m : ℕ, m ≤ n →
@@ -311,7 +263,7 @@ private lemma flatRectangleNonSingularNat_holds : FlatRectangleNonSingularNat :=
       intro hm1
       rcases ih (by omega) with ⟨J, H, hJ_card, hHJ, hvJ⟩
       have hJ_lt : J.card < n := by omega
-      rcases cyclic_hajos_step hd_pos hβ2 hφ_bij J hJ_lt H hHJ with
+      rcases cyclic_hajos_step hβ2 hφ_bij J hJ_lt H hHJ with
         ⟨j, H', hj_not_J, hβjg_H, hH'J⟩
       have hBj_out : ∀ m' : Fin n, m' ∉ J → B j m' = 0 := by
         intro m' hm'

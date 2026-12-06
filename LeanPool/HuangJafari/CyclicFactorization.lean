@@ -13,6 +13,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.Abel
+import TauCeti.GroupTheory.Subgroup.CyclicExtension
 
 /-! # A relative Hajós step for factorizations of cyclic groups -/
 
@@ -22,7 +23,7 @@ open scoped BigOperators NNRat
 
 namespace HuangJafari
 
-private theorem exists_carry_into_subgroup {d n : ℕ} [NeZero d] (hd_pos : 0 < d)
+private theorem exists_carry_into_subgroup {d n : ℕ} [NeZero d]
     {β : Fin n → ℕ} (hβ2 : ∀ i : Fin n, 2 ≤ β i)
     {g : Fin n → ZMod d}
     (hφ_bij : Function.Bijective (fun c : (∀ i : Fin n, Fin (β i)) ↦ ∑ i : Fin n, (c i : ℕ) • g i))
@@ -60,49 +61,18 @@ private theorem exists_carry_into_subgroup {d n : ℕ} [NeZero d] (hd_pos : 0 < 
     have hall : ∀ x : ZMod d, x ∈ H := fun x ↦ by
       simpa [ZMod.natCast_zmod_val] using H.nsmul_mem h1 x.val
     exact hall (φ e₀)
-  have hex_k : ∃ m : ℕ, 0 < m ∧ (m : ZMod d) ∈ H :=
-    ⟨d, hd_pos, by simp⟩
-  let k : ℕ := Nat.find hex_k
-  have hk_pos : 0 < k := (Nat.find_spec hex_k).1
-  have hk_mem : (k : ZMod d) ∈ H := (Nat.find_spec hex_k).2
-  have hk_iff : ∀ m : ℕ, (m : ZMod d) ∈ H ↔ k ∣ m := by
-    intro m
-    constructor
-    · intro hm
-      let r : ℕ := m % k
-      have hr_lt : r < k := Nat.mod_lt m hk_pos
-      have hdiv : (m / k) • (k : ZMod d) + (r : ZMod d) = (m : ZMod d) := by
-        have h1 : k * (m / k) + r = m := Nat.div_add_mod m k
-        calc
-          (m / k) • (k : ZMod d) + (r : ZMod d)
-              = (((m / k) * k + r : ℕ) : ZMod d) := by push_cast; simp [nsmul_eq_mul]
-          _ = ((k * (m / k) + r : ℕ) : ZMod d) := by rw [mul_comm]
-          _ = (m : ZMod d) := by rw [h1]
-      have hr_mem : (r : ZMod d) ∈ H := by
-        have hsub : (m : ZMod d) - (m / k) • (k : ZMod d) ∈ H :=
-          H.sub_mem hm (H.nsmul_mem hk_mem (m / k))
-        have heq : (r : ZMod d) = (m : ZMod d) - (m / k) • (k : ZMod d) := by
-          rw [← hdiv, add_sub_cancel_left]
-        exact heq ▸ hsub
-      have hr0 : r = 0 := by
-        by_contra hr_ne
-        have hr_pos : 0 < r := by omega
-        exact Nat.find_min hex_k hr_lt ⟨hr_pos, hr_mem⟩
-      exact Nat.dvd_of_mod_eq_zero hr0
-    · rintro ⟨q, rfl⟩
-      have hq : ((k * q : ℕ) : ZMod d) = q • (k : ZMod d) := by
-        push_cast
-        rw [nsmul_eq_mul, mul_comm]
-      rw [hq]
-      exact H.nsmul_mem hk_mem q
-  have hk_dvd_d : k ∣ d := (hk_iff d).mp (by simp)
-  let : NeZero k := ⟨hk_pos.ne'⟩
-  let quotient := ZMod.castHom hk_dvd_d (ZMod k)
-  let χ := ZMod.stdAddChar.compAddMonoidHom quotient.toAddMonoidHom
+  let proj := QuotientAddGroup.mk' H
+  have hcyclic : IsAddCyclic (ZMod d ⧸ H) :=
+    isAddCyclic_of_surjective proj (QuotientAddGroup.mk'_surjective H)
+  let k := Nat.card (ZMod d ⧸ H)
+  let : NeZero k := ⟨Nat.card_pos.ne'⟩
+  let coordinates := (zmodAddCyclicAddEquiv hcyclic).symm
+  let χ := ZMod.stdAddChar.compAddMonoidHom (coordinates.toAddMonoidHom.comp proj)
   have hχ_eq_one (x : ZMod d) : χ x = 1 ↔ x ∈ H := by
-    change ZMod.stdAddChar (quotient x) = 1 ↔ x ∈ H
-    rw [← (ZMod.stdAddChar (N := k)).map_zero_eq_one, ZMod.injective_stdAddChar.eq_iff]
-    rw [← ZMod.natCast_zmod_val x, map_natCast, ZMod.natCast_eq_zero_iff, hk_iff]
+    change ZMod.stdAddChar (coordinates (proj x)) = 1 ↔ x ∈ H
+    rw [← (ZMod.stdAddChar (N := k)).map_zero_eq_one, ZMod.injective_stdAddChar.eq_iff,
+      ← coordinates.map_zero, coordinates.injective.eq_iff]
+    exact QuotientAddGroup.eq_zero_iff x
   have hχ_sum (s : Finset (Fin n)) (f : Fin n → ZMod d) :
       χ (∑ a ∈ s, f a) = ∏ a ∈ s, χ (f a) := by
     induction s using Finset.induction_on with
@@ -155,7 +125,7 @@ private theorem exists_carry_into_subgroup {d n : ℕ} [NeZero d] (hd_pos : 0 < 
 
 /-- A digit factorization of a cyclic group can extend a proper subgroup supported on a subset
 of the digit positions by one more position whose carry lies in that subgroup. -/
-theorem cyclic_hajos_step {d n : ℕ} [NeZero d] (hd_pos : 0 < d)
+theorem cyclic_hajos_step {d n : ℕ} [NeZero d]
     {β : Fin n → ℕ} (hβ2 : ∀ i : Fin n, 2 ≤ β i)
     {g : Fin n → ZMod d}
     (hφ_bij : Function.Bijective (fun c : (∀ i : Fin n, Fin (β i)) ↦ ∑ i : Fin n, (c i : ℕ) • g i))
@@ -171,51 +141,25 @@ theorem cyclic_hajos_step {d n : ℕ} [NeZero d] (hd_pos : 0 < d)
           (∑ i : Fin n, (c i : ℕ) • g i) = x) := by
   classical
   have hβ0 : ∀ i : Fin n, 0 < β i := fun i ↦ by have := hβ2 i; omega
-  obtain ⟨j, hj_not_J, hβjg_H⟩ := exists_carry_into_subgroup hd_pos hβ2 hφ_bij J hJ_lt H hHJ
-  let H' : AddSubgroup (ZMod d) :=
-    { carrier := { x : ZMod d | ∃ h ∈ H, ∃ r : ℕ, x = h + r • g j }
-      zero_mem' := ⟨0, H.zero_mem, 0, by simp⟩
-      add_mem' := by
-        rintro _ _ ⟨h₁, hh₁, r₁, rfl⟩ ⟨h₂, hh₂, r₂, rfl⟩
-        refine ⟨h₁ + h₂, H.add_mem hh₁ hh₂, r₁ + r₂, ?_⟩
-        rw [add_nsmul]
-        abel
-      neg_mem' := by
-        rintro _ ⟨h, hh, r, rfl⟩
-        let M : ℕ := d * (r + 1)
-        have hr_le : r ≤ M := calc
-          r ≤ r + 1 := by omega
-          _ = 1 * (r + 1) := by ring
-          _ ≤ d * (r + 1) := Nat.mul_le_mul_right (r + 1) hd_pos
-        have hMg : M • g j = 0 := by
-          have hd0 : d • g j = 0 := by simp [nsmul_eq_mul]
-          change (d * (r + 1)) • g j = 0
-          rw [mul_nsmul, hd0, smul_zero]
-        refine ⟨-h, H.neg_mem hh, M - r, ?_⟩
-        symm
-        apply eq_neg_of_add_eq_zero_left
-        have hMr : M - r + r = M := by omega
-        calc
-          ((-h + (M - r) • g j) + (h + r • g j))
-              = (-h + h) + ((M - r) • g j + r • g j) := by abel
-          _ = 0 + (M - r + r) • g j := by rw [neg_add_cancel, ← add_nsmul]
-          _ = M • g j := by rw [zero_add, hMr]
-          _ = 0 := hMg }
+  obtain ⟨j, hj_not_J, hβjg_H⟩ := exists_carry_into_subgroup hβ2 hφ_bij J hJ_lt H hHJ
+  let base : Subgroup (Multiplicative (ZMod d)) := AddSubgroup.toSubgroup H
+  let generator := Multiplicative.ofAdd (g j)
+  let H' := AddSubgroup.toSubgroup.symm (base ⊔ Subgroup.zpowers generator)
+  have hnormal : generator ∈ Subgroup.normalizer (base : Set (Multiplicative (ZMod d))) := by
+    rw [Subgroup.normalizer_eq_top]
+    exact Subgroup.mem_top _
+  have hbounded (x : ZMod d) : x ∈ H' ↔
+      ∃ h : base, ∃ r : Fin (β j), (h : Multiplicative (ZMod d)).toAdd + (r : ℕ) • g j = x :=
+    base.mem_sup_zpowers_iff_exists_mul_pow (hβ0 j) hnormal hβjg_H
   refine ⟨j, H', hj_not_J, hβjg_H, ?_⟩
   intro x
+  rw [hbounded x]
   constructor
-  · rintro ⟨h, hh, r, rfl⟩
-    let q : ℕ := r / β j
-    let rem : ℕ := r % β j
-    have hrem_lt : rem < β j := Nat.mod_lt r (hβ0 j)
-    have hr_split : r • g j = q • (β j • g j) + rem • g j := by
-      conv_lhs => rw [← Nat.div_add_mod r (β j)]
-      rw [add_nsmul, mul_nsmul]
-    let h₁ : ZMod d := h + q • (β j • g j)
-    have hh₁ : h₁ ∈ H := H.add_mem hh (H.nsmul_mem hβjg_H q)
-    rcases (hHJ h₁).mp hh₁ with ⟨c₀, hc₀_supp, hc₀_sum⟩
+  · rintro ⟨h, r, rfl⟩
+    rcases (hHJ (h : Multiplicative (ZMod d)).toAdd).mp h.property with
+      ⟨c₀, hc₀_supp, hc₀_sum⟩
     have hc₀_j : (c₀ j : ℕ) = 0 := hc₀_supp j hj_not_J
-    let c : ∀ i : Fin n, Fin (β i) := Function.update c₀ j ⟨rem, hrem_lt⟩
+    let c : ∀ i : Fin n, Fin (β i) := Function.update c₀ j r
     refine ⟨c, ?_, ?_⟩
     · intro i hi
       have hij : i ≠ j := fun heq ↦ hi (heq ▸ Finset.mem_insert_self j J)
@@ -226,13 +170,11 @@ theorem cyclic_hajos_step {d n : ℕ} [NeZero d] (hd_pos : 0 < d)
           ∑ i ∈ Finset.univ.erase j, (c₀ i : ℕ) • g i := by
         refine Finset.sum_congr rfl fun i hi ↦ ?_
         simp [c, Finset.ne_of_mem_erase hi]
-      have hc₀_erase : ∑ i ∈ Finset.univ.erase j, (c₀ i : ℕ) • g i = h₁ := by
+      have hc₀_erase : ∑ i ∈ Finset.univ.erase j, (c₀ i : ℕ) • g i =
+          (h : Multiplicative (ZMod d)).toAdd := by
         rw [← hc₀_sum, ← Finset.add_sum_erase _ _ (Finset.mem_univ j), hc₀_j, zero_nsmul, zero_add]
       rw [hrest, hc₀_erase]
-      simp only [c, Function.update_self]
-      rw [hr_split]
-      dsimp [h₁, rem]
-      abel
+      simp only [c, Function.update_self, add_comm]
   · rintro ⟨c, hc_supp, rfl⟩
     let c₀ : ∀ i : Fin n, Fin (β i) := fun i ↦ if i = j then ⟨0, hβ0 i⟩ else c i
     have hc₀_supp : ∀ i ∉ J, (c₀ i : ℕ) = 0 := by
@@ -243,7 +185,8 @@ theorem cyclic_hajos_step {d n : ℕ} [NeZero d] (hd_pos : 0 < d)
         simpa [c₀, hij] using hc_supp i hi_ins
     have hc₀_H : (∑ i : Fin n, (c₀ i : ℕ) • g i) ∈ H :=
       (hHJ _).mpr ⟨c₀, hc₀_supp, rfl⟩
-    refine ⟨∑ i : Fin n, (c₀ i : ℕ) • g i, hc₀_H, (c j : ℕ), ?_⟩
+    refine ⟨⟨Multiplicative.ofAdd (∑ i : Fin n, (c₀ i : ℕ) • g i), hc₀_H⟩, c j, ?_⟩
+    change (∑ i : Fin n, (c₀ i : ℕ) • g i) + (c j : ℕ) • g j = _
     rw [← Finset.add_sum_erase _ (fun i ↦ (c i : ℕ) • g i) (Finset.mem_univ j)]
     rw [← Finset.add_sum_erase _ (fun i ↦ (c₀ i : ℕ) • g i) (Finset.mem_univ j)]
     have hrest : ∑ i ∈ Finset.univ.erase j, (c i : ℕ) • g i =
