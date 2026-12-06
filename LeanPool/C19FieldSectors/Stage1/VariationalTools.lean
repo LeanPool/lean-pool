@@ -416,7 +416,10 @@ def scaleC3Field (a : ℝ) (eta : Site → C3) : Site → C3 :=
 
 theorem c3_real_pair_scale_right (a : ℝ) (u v : C3) :
     c3RealPair u (c3ScaleReal a v) = a * c3RealPair u v := by
-  simp [c3RealPair, c3ScaleReal, Finset.mul_sum]
+  simp only [c3RealPair, c3ScaleReal, star_mul', RCLike.star_def, Complex.conj_ofReal,
+    Complex.mul_re, Complex.ofReal_re, Complex.conj_re, Complex.ofReal_im, Complex.conj_im,
+    mul_neg, zero_mul, neg_zero, sub_zero, Complex.mul_im, add_zero, sub_neg_eq_add,
+    Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro component _
   ring
@@ -543,7 +546,8 @@ theorem discrete_action_hasDerivAt [Fintype Site] [Fintype Edge]
       Pi.add_apply, Pi.sub_apply]
     rw [difference_velocity_vary_right, difference_velocity_vary_left]
     ring
-  · simp [discreteActionFirstVariation, lagrangianStateFirstVariation]
+  · simp only [discreteActionFirstVariation, lagrangianStateFirstVariation, sub_zero,
+      mul_eq_mul_left_iff]
     left
     trivial
 
@@ -560,7 +564,8 @@ def scaleVelocity (a : ℝ) (velocity : Velocity Site) : Velocity Site where
 
 theorem c3_real_pair_scale_left (a : ℝ) (u v : C3) :
     c3RealPair (c3ScaleReal a u) v = a * c3RealPair u v := by
-  simp [c3RealPair, c3ScaleReal, Finset.mul_sum]
+  simp only [c3RealPair, c3ScaleReal, RCLike.star_def, mul_re, ofReal_re, ofReal_im, zero_mul,
+    sub_zero, conj_re, mul_im, add_zero, conj_im, mul_neg, sub_neg_eq_add, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro component _
   ring
@@ -646,7 +651,8 @@ theorem discrete_psi_variation_eq_residual
         psiMomentumPair (centeredSecondDifference dt previous current next) eta) := by
   unfold discreteActionFirstVariation kineticVelocityFirstVariation
   rw [state_direction_velocity_pure_psi, state_direction_velocity_pure_psi]
-  simp [purePsiVelocity, chiMomentumPair, c3RealPair, c3Zero]
+  simp only [purePsiVelocity, one_div, chiMomentumPair, c3RealPair, c3Zero, star_zero, mul_zero,
+    zero_re, Finset.sum_const_zero, add_zero, inv_neg, mul_eq_mul_left_iff]
   rw [psi_momentum_scale, psi_momentum_scale]
   rw [centered_difference_as_velocity_difference dt previous current next hdt]
   rw [psi_momentum_velocity_scale, psi_momentum_velocity_add,
@@ -665,7 +671,8 @@ theorem discrete_chi_variation_eq_residual
           (centeredSecondDifference dt previous current next) eta) := by
   unfold discreteActionFirstVariation kineticVelocityFirstVariation
   rw [state_direction_velocity_pure_chi, state_direction_velocity_pure_chi]
-  simp [pureChiVelocity, psiMomentumPair, c3RealPair, c3Zero]
+  simp only [psiMomentumPair, c3RealPair, pureChiVelocity, one_div, c3Zero, star_zero, mul_zero,
+    zero_re, Finset.sum_const_zero, zero_add, inv_neg, mul_eq_mul_left_iff]
   rw [chi_momentum_scale, chi_momentum_scale]
   rw [centered_difference_as_velocity_difference dt previous current next hdt]
   rw [chi_momentum_velocity_scale, chi_momentum_velocity_add,
@@ -725,7 +732,8 @@ def chiSpring [Fintype Site] (g : C19Lattice Site) (c : Site → C3) : ℝ :=
   ∑ e : C19Edge Site, c19Weight e.2/2 * density (difference (c e.1) (c (g.neighbor e.1 e.2)))
 
 def positionEnergy [Fintype Site] (g : C19Lattice Site) (R : ℝ) (q : State Site) :=
-  (∑ i, (radialWell R (density (q.chi i))+density (q.chi i)*density (q.psi i)/2+density (q.psi i)^2/4)) +
+  (∑ i, (radialWell R (density (q.chi i))+density (q.chi i)*density (q.psi i)/2
+      +density (q.psi i)^2/4)) +
   (∑ e : C19Edge Site, exteriorAreaBond R q (c19Bond g e)) + chiSpring g q.chi
 
 def action [Fintype Site] (g : C19Lattice Site) (q : State Site) (v : Velocity Site) :=
@@ -746,11 +754,13 @@ noncomputable section
 open BigOperators Stage1Native
 
 def variationDelta [Fintype S] (g : C19Lattice S) (q d : State S) :=
-  chiSpatialKineticVariation g q.chi d.chi - ∑ i, ((density (q.chi i)-chi0^2)-3*(density (q.chi i)-chi0^2)^5/chi0^8)*c3RealPair (q.chi i) (d.chi i)
+  chiSpatialKineticVariation g q.chi d.chi -
+    ∑ i, ((density (q.chi i)-chi0^2)-3*(density (q.chi i)-chi0^2)^5/chi0^8)*
+      c3RealPair (q.chi i) (d.chi i)
 
 /-- The exact variation of the promoted finite action. Both fields are
 independent and the derivative includes every directed bond endpoint. -/
-theorem positionVariation [Fintype S] (g : C19Lattice S) (q d : State S)  :
+theorem positionVariation [Fintype S] (g : C19Lattice S) (q d : State S) :
     HasDerivAt (fun t => FlatV37.positionEnergy g chi0 (stateLine q d t))
       (potentialFirstVariation chi0 q d (c19Bond g)+chiSpatialKineticVariation g q.chi d.chi -
         ∑ i, ((density (q.chi i)-chi0^2)-3*(density (q.chi i)-chi0^2)^5/chi0^8)*
