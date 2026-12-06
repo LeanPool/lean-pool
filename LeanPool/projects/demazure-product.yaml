@@ -3,8 +3,8 @@ title: Extended Demazure Product on ASP Permutations
 summary: Formalizes the extended Demazure product on almost-sign-preserving integer
   permutations, including slipface models, residuals, greedy and stingy characterizations,
   reduction theorems, adjacent-transposition formulas, and 321-avoiding factorization
-  results. A skew-shape model realizes the shift-zero permutations and describes
-  two-term and Hecke factorizations by subshapes.
+  results. A skew-shape model realizes the shift-zero 321-avoiding ASP permutations
+  and describes two-term and Hecke factorizations by subshapes.
 branch: algebraic combinatorics
 entry_module: LeanPool.DemazureProduct
 authors:
@@ -52,13 +52,16 @@ main_results:
   informal: Relates fixed-shift set-valued tableaux to Hecke factorizations of 321-avoiding
     ASP permutations.
 - declaration: LeanPool.DemazureProduct.SkewShapes.LatticePath.shape_σ
+  source_ref: https://github.com/npflueger/demazure/blob/21522a502e3c07c09d5efd62c8dff19f95039662/Demazure/SkewShapes/ShapeConstruction.lean
   informal: A lattice path compatible with a shift-zero permutation constructs a skew
     shape whose associated permutation is the original one.
 - declaration: LeanPool.DemazureProduct.SkewShapes.shapeFactorizationEquiv
+  source_ref: https://github.com/npflueger/demazure/blob/21522a502e3c07c09d5efd62c8dff19f95039662/Demazure/SkewShapes/TwoTermFactorization.lean
   informal: Identifies two-term Demazure factorizations by shift-zero permutations
     with pairs of weak-order subshapes covering the original shape and having
     nonattacking overlap.
 - declaration: LeanPool.DemazureProduct.SkewShapes.shapeChainEquiv
+  source_ref: https://github.com/npflueger/demazure/blob/21522a502e3c07c09d5efd62c8dff19f95039662/Demazure/SkewShapes/HeckeFactorization.lean
   informal: Identifies Hecke factorizations into shift-zero permutations with chains
     of skew shapes.
 tags:

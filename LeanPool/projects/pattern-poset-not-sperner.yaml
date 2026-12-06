@@ -91,9 +91,11 @@ main_results:
     For the 3D integer box [0, 2k + 1] × [0, 2k + 1] × [0, 2k] and 0 ≤ t ≤ k, the slice of
     triples with coordinate sum 3k + 1 + t has cardinality 3k² + 5k + 2 − t².
 - declaration: PatternPoset.mcnamara_steingrimsson_Q9_5_strongly_sperner_false
+  source_ref: https://github.com/mathdiscoveries/pattern-poset-not-sperner/blob/29ae84f2b71c14ef668ddff71fe3ca2e19be9da1/PatternPoset/StronglySperner.lean
   informal: The closed interval [213, 2574613] witnesses that intervals need not be
     Sperner or strongly Sperner.
 - declaration: PatternPoset.downset_tau_classify_iff
+  source_ref: https://github.com/mathdiscoveries/pattern-poset-not-sperner/blob/29ae84f2b71c14ef668ddff71fe3ca2e19be9da1/PatternPoset/Family.lean
   informal: A pattern belongs to the principal downset exactly when it has one of
     the three classified forms with the corresponding parameter bounds.
 tags:
