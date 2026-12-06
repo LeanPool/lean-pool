@@ -9,6 +9,7 @@ Authors: Chris Henson
 module
 
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S0N3.C0.Defs
+import LeanPool.FiniteIntegralRelationAlgebras.Cert.ChunkReplay
 
 /-! The values of the generated certificate are paired with kernel checks. -/
 
@@ -196,6 +197,12 @@ private noncomputable def ev0 : List ℕ :=
   126, 0, 0, 164, 156, 118, 0, 0, 0, 164, 162, 118, 0, 0, 0, 118, 161, 118, 161, 118, 118, 0, 139,
   0, 164, 162, 118, 0, 139, 0, 164, 118, 0, 0, 0, 126, 162, 118, 126, 0, 0, 164, 118, 118, 0, 0, 0,
   164, 162, 118]
+
+-- Replay each large block in smaller checks to bound the kernel's table cache.
+private noncomputable local instance (priority := high) replayCount0 :
+    Decidable (P.sumEvE 18 0 qt ow qmFlat seg0 ev0 0 3390972 = true) :=
+  P.decideSumEvESplit (middle := 2977008) 478 (by decide +kernel)
+    (by decide +kernel)
 
 private def checkedCount0 :
     { total : ℕ // P.sumEvE 18 0 qt ow qmFlat seg0 ev0 0 total = true } :=
@@ -426,6 +433,11 @@ private noncomputable def ev1 : List ℕ :=
   162, 156, 85, 139, 0, 108, 139, 51, 85, 139, 0, 156, 162, 156, 0, 139, 0, 108, 139, 51, 0, 139, 0,
   156, 156, 156, 85, 0, 0, 108, 114, 51, 85, 0, 0, 156, 156, 156, 156]
 
+private noncomputable local instance (priority := high) replayCount1 :
+    Decidable (P.sumEvE 18 0 qt ow qmFlat seg1 ev1 0 2560668 = true) :=
+  P.decideSumEvESplit (middle := 1346556) 265 (by decide +kernel)
+    (by decide +kernel)
+
 private def checkedCount1 :
     { total : ℕ // P.sumEvE 18 0 qt ow qmFlat seg1 ev1 0 total = true } :=
   ⟨2560668, by decide +kernel⟩
@@ -595,6 +607,11 @@ private noncomputable def ev2 : List ℕ :=
   0, 139, 0, 139, 0, 0, 0, 139, 0, 139, 0, 139, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
   0, 0, 0, 0, 139, 0, 139, 0, 139, 0, 0, 0, 139, 0, 139, 0, 139]
 
+private noncomputable local instance (priority := high) replayCount2 :
+    Decidable (P.sumEvE 18 0 qt ow qmFlat seg2 ev2 0 6607392 = true) :=
+  P.decideSumEvESplit (middle := 1958256) 432 (by decide +kernel)
+    (by decide +kernel)
+
 private def checkedCount2 :
     { total : ℕ // P.sumEvE 18 0 qt ow qmFlat seg2 ev2 0 total = true } :=
   ⟨6607392, by decide +kernel⟩
@@ -710,6 +727,11 @@ private noncomputable def ev3 : List ℕ :=
   0, 69, 113, 0, 113, 0, 69, 0, 69, 0, 0, 0, 0, 0, 118, 0, 118, 0, 118, 0, 118, 0, 118, 0, 118, 0,
   0, 118, 0, 118, 0, 118, 0, 118, 0, 118, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
   0, 118, 0, 118, 0, 118, 0, 118, 0, 0, 118, 0, 118, 0, 118]
+
+private noncomputable local instance (priority := high) replayCount3 :
+    Decidable (P.sumEvE 18 0 qt ow qmFlat seg3 ev3 0 8998008 = true) :=
+  P.decideSumEvESplit (middle := 3039384) 334 (by decide +kernel)
+    (by decide +kernel)
 
 private def checkedCount3 :
     { total : ℕ // P.sumEvE 18 0 qt ow qmFlat seg3 ev3 0 total = true } :=
@@ -942,6 +964,11 @@ private noncomputable def ev4 : List ℕ :=
   0, 0, 0, 0, 0, 69, 113, 0, 113, 0, 0, 0, 0, 0, 118, 0, 118, 0, 118, 0, 118, 0, 118, 0, 118, 0, 0,
   118, 0, 0, 118, 0, 118, 0, 118]
 
+private noncomputable local instance (priority := high) replayCount4 :
+    Decidable (P.sumEvE 18 0 qt ow qmFlat seg4 ev4 0 17781312 = true) :=
+  P.decideSumEvESplit (middle := 5622120) 779 (by decide +kernel)
+    (by decide +kernel)
+
 private def checkedCount4 :
     { total : ℕ // P.sumEvE 18 0 qt ow qmFlat seg4 ev4 0 total = true } :=
   ⟨17781312, by decide +kernel⟩
@@ -1093,6 +1120,11 @@ private noncomputable def ev5 : List ℕ :=
   0, 137, 0, 137, 0, 85, 43, 43, 85, 0, 0, 85, 0, 0, 43, 43, 43, 43, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
   0, 0, 0, 137, 0, 0, 137, 0, 0, 137, 0, 137, 0, 137, 0, 85, 0, 0, 85, 0, 0, 85, 0, 0, 85]
 
+private noncomputable local instance (priority := high) replayCount5 :
+    Decidable (P.sumEvE 18 0 qt ow qmFlat seg5 ev5 0 7712794 = true) :=
+  P.decideSumEvESplit (middle := 5756898) 211 (by decide +kernel)
+    (by decide +kernel)
+
 private def checkedCount5 :
     { total : ℕ // P.sumEvE 18 0 qt ow qmFlat seg5 ev5 0 total = true } :=
   ⟨7712794, by decide +kernel⟩
@@ -1210,6 +1242,11 @@ private noncomputable def ev6 : List ℕ :=
   156, 156, 156, 143, 43, 143, 43, 143, 59, 143, 59, 143, 0, 143, 0, 156, 156, 156, 43, 43, 43, 43,
   0, 0, 0, 126, 85, 143, 59, 139, 85, 143, 0, 126, 85, 143, 59, 85, 85, 143, 0, 143, 59, 143, 59,
   143, 0, 143, 0, 143, 59, 143, 59, 143, 0, 143, 0, 85, 85, 59, 59, 85, 85]
+
+private noncomputable local instance (priority := high) replayCount6 :
+    Decidable (P.sumEvE 18 0 qt ow qmFlat seg6 ev6 0 11734148 = true) :=
+  P.decideSumEvESplit (middle := 5207264) 182 (by decide +kernel)
+    (by decide +kernel)
 
 private def checkedCount6 :
     { total : ℕ // P.sumEvE 18 0 qt ow qmFlat seg6 ev6 0 total = true } :=

@@ -10,6 +10,7 @@ module
 
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S2N2.C0.Columns
 import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S2N2.C0.OrbitReplay
+import LeanPool.FiniteIntegralRelationAlgebras.Cert.ChunkReplay
 
 /-! The values of the generated certificate are paired with kernel checks. -/
 
@@ -333,6 +334,12 @@ private noncomputable def ev0 : List ℕ :=
   133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133,
   140, 133, 140, 133, 140]
 
+-- Replay each large block in smaller checks to bound the kernel's table cache.
+private noncomputable local instance (priority := high) replayCount0 :
+    Decidable (P.sumEvE 20 2 qt ow qmFlat seg0 ev0 0 16450720 = true) :=
+  P.decideSumEvESplit (middle := 12592256) 577 (by decide +kernel)
+    (by decide +kernel)
+
 private def checkedCount0 :
     { total : ℕ // P.sumEvE 20 2 qt ow qmFlat seg0 ev0 0 total = true } :=
   ⟨16450720, by decide +kernel⟩
@@ -651,6 +658,11 @@ private noncomputable def ev1 : List ℕ :=
   118, 118, 62, 128, 62, 128, 118, 118, 118, 118, 62, 128, 62, 128, 118, 118, 118, 118, 62, 128, 62,
   128, 118, 118, 118, 118, 62, 128, 62, 128, 118, 118, 118, 118, 62, 128, 62, 128, 118, 118, 118]
 
+private noncomputable local instance (priority := high) replayCount1 :
+    Decidable (P.sumEvE 20 2 qt ow qmFlat seg1 ev1 0 6673248 = true) :=
+  P.decideSumEvESplit (middle := 1831648) 741 (by decide +kernel)
+    (by decide +kernel)
+
 private def checkedCount1 :
     { total : ℕ // P.sumEvE 20 2 qt ow qmFlat seg1 ev1 0 total = true } :=
   ⟨6673248, by decide +kernel⟩
@@ -821,6 +833,11 @@ private noncomputable def ev2 : List ℕ :=
   85, 85, 85, 85, 91, 91, 0, 0, 68, 68, 68, 68, 91, 91, 0, 0, 68, 68, 68, 68, 91, 91, 0, 0, 91, 91,
   0, 0, 91, 91, 0, 0, 91, 91, 0, 0, 91, 91, 0, 0, 84, 84, 84, 84]
 
+private noncomputable local instance (priority := high) replayCount2 :
+    Decidable (P.sumEvE 20 2 qt ow qmFlat seg2 ev2 0 9759360 = true) :=
+  P.decideSumEvESplit (middle := 6653952) 521 (by decide +kernel)
+    (by decide +kernel)
+
 private def checkedCount2 :
     { total : ℕ // P.sumEvE 20 2 qt ow qmFlat seg2 ev2 0 total = true } :=
   ⟨9759360, by decide +kernel⟩
@@ -898,6 +915,11 @@ private noncomputable def ev3 : List ℕ :=
   140, 0, 140, 72, 140, 72, 140, 0, 140, 0, 140, 0, 140, 0, 140, 0, 140, 0, 140, 0, 140, 0, 140, 0,
   140, 0, 130, 130, 130, 130]
 
+private noncomputable local instance (priority := high) replayCount3 :
+    Decidable (P.sumEvE 20 2 qt ow qmFlat seg3 ev3 0 11379552 = true) :=
+  P.decideSumEvESplit (middle := 6235616) 124 (by decide +kernel)
+    (by decide +kernel)
+
 private def checkedCount3 :
     { total : ℕ // P.sumEvE 20 2 qt ow qmFlat seg3 ev3 0 total = true } :=
   ⟨11379552, by decide +kernel⟩
@@ -961,6 +983,11 @@ private noncomputable def ev4 : List ℕ :=
   81, 81, 0, 0, 0, 0, 81, 81, 81, 81, 0, 0, 0, 0, 81, 81, 81, 81, 0, 0, 0, 0, 72, 72, 72, 72, 0, 0,
   0, 0, 72, 72, 72, 72, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 130, 130, 130,
   130]
+
+private noncomputable local instance (priority := high) replayCount4 :
+    Decidable (P.sumEvE 20 2 qt ow qmFlat seg4 ev4 0 27615712 = true) :=
+  P.decideSumEvESplit (middle := 9725792) 124 (by decide +kernel)
+    (by decide +kernel)
 
 private def checkedCount4 :
     { total : ℕ // P.sumEvE 20 2 qt ow qmFlat seg4 ev4 0 total = true } :=
@@ -1275,6 +1302,11 @@ private noncomputable def ev5 : List ℕ :=
   51, 51, 51, 51, 51, 51, 51, 51, 100, 100, 103, 103, 54, 54, 54, 54, 51, 51, 51, 51, 54, 54, 54,
   54, 100, 100, 103, 103, 126, 126, 126, 126, 100, 100, 0, 0, 72, 72, 72, 72, 100, 100, 0, 0, 126,
   126, 126, 126, 51, 131, 51, 131, 51, 131, 51, 131, 97, 97, 97, 97]
+
+private noncomputable local instance (priority := high) replayCount5 :
+    Decidable (P.sumEvE 20 2 qt ow qmFlat seg5 ev5 0 19331280 = true) :=
+  P.decideSumEvESplit (middle := 18478080) 716 (by decide +kernel)
+    (by decide +kernel)
 
 private def checkedCount5 :
     { total : ℕ // P.sumEvE 20 2 qt ow qmFlat seg5 ev5 0 total = true } :=
