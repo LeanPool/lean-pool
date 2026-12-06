@@ -37,22 +37,31 @@ structure Copies (d D : ℕ) where
 def Copies.J (c : Copies d D) (s : Bool) : K d →L[ℂ] K D :=
   if s then coordMap c.plus else coordMap c.minus
 
-theorem coordMap_basis {d D : ℕ} (e : Fin d ↪ Fin D) (i : Fin d) :
-    coordMap e (basisVector i) = basisVector (e i) := by
+private theorem coord_basis {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
+    (e : ι ↪ κ) (i : ι) : coordMap e (basisVector i) = basisVector (e i) := by
   classical
   simp [coordMap, sum_apply, basisVector, EuclideanSpace.proj, PiLp.single_apply]
 
+private theorem coord_pull {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ]
+    (e : ι ↪ κ) (z : Vec κ) (i : ι) : (coordMap e).adjoint z i = z (e i) := by
+  classical
+  have hh := (coordMap e).adjoint_inner_right (basisVector i) z
+  rw [coord_basis] at hh
+  simpa [basisVector, EuclideanSpace.inner_single_left] using hh
+
+private theorem coord_push {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ]
+    (e : ι ↪ κ) (x : Vec ι) (i : κ) : coordMap e x i = ∑ j : ι, if e j = i then x j else 0 := by
+  classical
+  simp [coordMap, basisVector, sum_apply, EuclideanSpace.proj, Pi.single_apply, mul_ite, eq_comm]
+
+theorem coordMap_basis {d D : ℕ} (e : Fin d ↪ Fin D) (i : Fin d) :
+    coordMap e (basisVector i) = basisVector (e i) := coord_basis e i
+
 theorem coordMap_pull {d D : ℕ} (e : Fin d ↪ Fin D) (z : K D) (i : Fin d) :
-    (coordMap e).adjoint z i = z (e i) := by
-  have h := (coordMap e).adjoint_inner_right (basisVector i) z
-  rw [coordMap_basis] at h
-  simpa [basisVector, EuclideanSpace.inner_single_left] using h
+    (coordMap e).adjoint z i = z (e i) := coord_pull e z i
 
 theorem coordMap_push {d D : ℕ} (e : Fin d ↪ Fin D) (x : K d) (i : Fin D) :
-    coordMap e x i = ∑ j : Fin d, if e j = i then x j else 0 := by
-  classical
-  simp [coordMap, basisVector, sum_apply, EuclideanSpace.proj,
-    Pi.single_apply, mul_ite, eq_comm]
+    coordMap e x i = ∑ j : Fin d, if e j = i then x j else 0 := coord_push e x i
 
 theorem copies_cross {d D : ℕ} (c : Copies d D) (s t : Bool) :
     (c.J s).adjoint.comp (c.J t) = if s = t then 1 else 0 := by
@@ -212,31 +221,17 @@ def forwardShift (D : ℕ) : MatrixOp D :=
 def perturbed (t : MatrixOp d) (η κ : ℝ) : MatrixOp (stepDim d) :=
   uncoupled t η + (κ : ℂ) • forwardShift (stepDim d)
 
-private theorem coord_basis' {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
-    (e : ι ↪ κ) (i : ι) : coordMap e (basisVector i) = basisVector (e i) := by
-  classical
-  simp [coordMap, sum_apply, basisVector, EuclideanSpace.proj, PiLp.single_apply]
-private theorem coord_pull' {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ]
-    (e : ι ↪ κ) (z : Vec κ) (i : ι) : (coordMap e).adjoint z i = z (e i) := by
-  classical
-  have hh := (coordMap e).adjoint_inner_right (basisVector i) z
-  rw [coord_basis'] at hh
-  simpa [basisVector, EuclideanSpace.inner_single_left] using hh
-private theorem coord_push' {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ]
-    (e : ι ↪ κ) (x : Vec ι) (i : κ) : coordMap e x i = ∑ j : ι, if e j = i then x j else 0 := by
-  classical
-  simp [coordMap, basisVector, sum_apply, EuclideanSpace.proj, Pi.single_apply, mul_ite, eq_comm]
 private theorem coord_adj_self {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ]
     (e : ι ↪ κ) : (coordMap e).adjoint.comp (coordMap e) = 1 := by
   classical
   ext v i
-  simp [coord_pull', coord_push']
+  simp [coord_pull, coord_push]
 private theorem coord_adj_disjoint {ι κ τ : Type*} [Fintype ι] [Fintype κ] [Fintype τ]
     [DecidableEq κ] (e : ι ↪ κ) (f : τ ↪ κ) (h : ∀ i j, f i ≠ e j) :
     (coordMap e).adjoint.comp (coordMap f) = 0 := by
   classical
   ext v i
-  simp [coord_pull', coord_push', h]
+  simp [coord_pull, coord_push, h]
 private theorem coord_comp {ι κ τ : Type*} [Fintype ι] [Fintype κ] [Fintype τ]
     [DecidableEq κ] [DecidableEq τ] (e : ι ↪ κ) (f : κ ↪ τ) :
     (coordMap f).comp (coordMap e) = coordMap (e.trans f) := by
@@ -245,7 +240,7 @@ private theorem coord_comp {ι κ τ : Type*} [Fintype ι] [Fintype κ] [Fintype
   intro v
   rw [← (EuclideanSpace.basisFun ι ℂ).sum_repr v]
   simp [show ∀ j, EuclideanSpace.basisFun ι ℂ j = basisVector j from EuclideanSpace.basisFun_apply
-    ι ℂ, map_sum, map_smul, coord_basis']
+    ι ℂ, map_sum, map_smul, coord_basis]
 private def blockZero (d : ℕ) : Fin d ↪ Fin (blocks d) × Fin d :=
   ⟨fun i => (⟨0, by unfold blocks; omega⟩, i), fun _ _ h => congrArg Prod.snd h⟩
 private abbrev leftJ (d : ℕ) := coordMap (leftIndices d)
@@ -305,10 +300,10 @@ private def rows {d : ℕ} (a : Fin (blocks d)) (x : BlockSpace d) : K d :=
   WithLp.toLp 2 fun i => x (a,i)
 private theorem first_row (x : BlockSpace d) : (firstJ d).adjoint x = rows (origin d) x := by
   apply PiLp.ext
-  exact fun i => coord_pull' (blockZero d) x i
+  exact fun i => coord_pull (blockZero d) x i
 private theorem first_push (v : K d) (a : Fin (blocks d)) (i : Fin d) :
     firstJ d v (a,i) = if a = origin d then v i else 0 := by
-  rw [firstJ, coord_push']
+  rw [firstJ, coord_push]
   change (∑ j, if (origin d, j) = (a,i) then v j else 0) = _
   by_cases h : a = origin d <;> simp [h, Ne.symm]
 private theorem diag_row (t : MatrixOp d) (a : Fin (blocks d)) (x : BlockSpace d) :
@@ -551,19 +546,19 @@ private theorem corner_support {ι : Type*} [Fintype ι] [DecidableEq ι] (e : �
   · obtain ⟨b, rfl⟩ := hj
     have hap : (coordMap e).adjoint (basisVector (e b)) = basisVector b := by
       ext k
-      simp [coord_pull', basisVector, PiLp.single_apply]
+      simp [coord_pull, basisVector, PiLp.single_apply]
     by_cases hi : ∃ a, e a = i
     · obtain ⟨a, rfl⟩ := hi
       right
-      exact ⟨a,b,rfl,rfl, by simp [entry, corner, hap, coord_push']⟩
+      exact ⟨a,b,rfl,rfl, by simp [entry, corner, hap, coord_push]⟩
     · left
       push Not at hi
-      simp [entry, corner, coord_push', hi]
+      simp [entry, corner, coord_push, hi]
   · left
     push Not at hj
     have hap : (coordMap e).adjoint (basisVector j) = 0 := by
       ext k
-      simp [coord_pull', basisVector, hj]
+      simp [coord_pull, basisVector, hj]
     simp [entry, corner, hap]
 
 private theorem blockIndex_forward (a b : Fin (blocks d) × Fin d) (h : b.2 < a.2) :
@@ -810,8 +805,12 @@ private theorem patch_errors {t : MatrixOp d} (ht : Triangular t) (c : Copies d 
   have hsquare : ‖t^2‖ ≤ 1 := by
     rw [pow_two]
     exact (norm_mul_le ..).trans (by nlinarith [mul_le_mul hn hn (norm_nonneg t) zero_le_one])
-  have ha : ‖a‖ ≤ 1 := by simp [a, dualBlock_norm, hsquare]
-  have hb : ‖b‖ ≤ 1 := by simp [b, dualBlock_norm, hsquare]
+  have ha : ‖a‖ ≤ 1 := by
+    rw [show a = c.dualBlock (t ^ 2) 0 from rfl, dualBlock_norm, norm_zero]
+    exact max_le hsquare zero_le_one
+  have hb : ‖b‖ ≤ 1 := by
+    rw [show b = c.dualBlock 0 (t ^ 2) from rfl, dualBlock_norm, norm_zero]
+    exact max_le zero_le_one hsquare
   have hpoly (Q : idealBall t) := polynomial_estimates ht Q S x hs hx
   have hdiff (Q : idealBall t) : ‖aeval S (pRep Q) - aeval x (pRep Q)‖ ≤ L*(2*η) :=
     ((le_max_left ..).trans (hpoly Q).2.2).trans (mul_le_mul_of_nonneg_left hclose hL)

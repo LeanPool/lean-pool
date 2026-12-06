@@ -7,7 +7,15 @@ module
 
 public import LeanPool.PositiveInvariantSubspace.Limit
 
-/-! Word inclusions, independent polynomials on descendants and the averaging proof in §4. -/
+/-!
+# Word inclusions and cyclicity
+
+The averaging proof in §4 uses the binary fibre and splitting arguments also used by
+Claude (Anthropic) in §5 of the earlier ℓ² counterexample. This proof applies them to the
+positive matrix tower realized by the Lebesgue refinements.
+
+[Earlier ℓ² proof, §5](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.pdf)
+-/
 
 @[expose] public section
 

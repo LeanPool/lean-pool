@@ -587,7 +587,10 @@ theorem closed_ideal_support (M : Submodule ℂ H) :
       intro hxs
       exact norm_le_zero_iff.mp (by simpa [hx hxs] using hle)
 
-/-- §1. Schaefer's cited example with only trivial invariant closed ideals. -/
+/-- The norm-limit construction above also gives a positive quasinilpotent operator
+with only trivial invariant closed ideals. Schaefer's example is a historical precedent
+for this existence result. See [Banach Lattices and Positive Operators, Example 2,
+pp. 262–264](https://link.springer.com/chapter/10.1007/978-3-642-65970-6_4). -/
 theorem schaefer_example : ∃ T : Op ℂ H, LatticePositive T ∧ spectralRadius ℂ T = 0 ∧
     ∀ M : Submodule ℂ H, Solid M → ClosedInvariant T M → M = ⊥ ∨ M = ⊤ := by
   let hs := exists_stages.choose_spec
