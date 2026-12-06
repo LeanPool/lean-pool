@@ -73,7 +73,7 @@ theorem hairerI3PsiField_sub_semigroupPeriodised_integrable_pow_le (p : ℕ) (hp
         (hairerI2Psi2Kernel N x) (Polynomial.X ^ 3 -
           Polynomial.C (3 * hairerWickConstant N ρ₀ ε₀) * Polynomial.X) Polynomial.X 0 ω w :=
     fun ρ₀ ε₀ ξ₀ ω w => by
-      simp [chaosField, hairerI3PsiField, hairerPsiWickCubeField, hairerI2Psi2Kernel]
+      simp [chaosField, hairerI3PsiField, hairerPsiWickCube, hairerI2Psi2Kernel]
   simp only [e]
   exact h
 

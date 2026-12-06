@@ -26,15 +26,11 @@ namespace RegularityStructures.Phi43
 /-- **(W5), measurability.** Solutions driven by a regularised noise are measurable in `ω`. -/
 theorem classicalSolution_measurable (η : NegExponent) {Ω : Type*} [MeasurableSpace Ω]
     (P : Measure Ω) (W : (SpaceTime → ℝ) → Ω → ℝ)
-    (hW : IsWhiteNoise P W) (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (hρ : IsMollifier ρ) {ε : ℝ}
-    (hε : ε ∈ Ioc (0 : ℝ) 1) (ξ : Ω → SpaceTime → ℝ) (hξ : IsRegularisedNoise P W ρ ε ξ)
-    (c : ℝ) (u₀ : C(Torus3, ℝ)) (hu₀ : IsSmoothOnTorus u₀) (u : Ω → ℝ → C(Torus3, ℝ))
+    (ρ : ℝ × (Fin 3 → ℝ) → ℝ) {ε : ℝ}
+    (ξ : Ω → SpaceTime → ℝ) (hξ : IsRegularisedNoise P W ρ ε ξ)
+    (c : ℝ) (u₀ : C(Torus3, ℝ)) (u : Ω → ℝ → C(Torus3, ℝ))
     (hu : ∀ ω, IsClassicalSolution c (ξ ω) u₀ (u ω)) {t : ℝ} (ht : 0 ≤ t) :
     Measurable fun ω => toHolderBesov η (u ω t) := by
-  have _hW := hW
-  have _hρ := hρ
-  have _hε := hε
-  have _hu₀ := hu₀
   let F : Ω → C(Set.Icc (0 : ℝ) t × Torus3, ℝ) := fun ω =>
     ContinuousMap.mk (fun z : Set.Icc (0 : ℝ) t × Torus3 => ξ ω (z.1.1, z.2)) <| by
       exact (Continuous.continuous_of_isSmoothOnSpaceTime (hξ.1 ω)).comp

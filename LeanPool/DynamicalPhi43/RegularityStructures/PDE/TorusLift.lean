@@ -31,6 +31,16 @@ open Set
 
 namespace RegularityStructures.PDE
 
+theorem torusProj_update_add_period (i : Fin 3) (y : Fin 3 → ℝ) :
+    torusProj (Function.update y i (y i + 1)) = torusProj y := by
+  funext j
+  by_cases h : j = i
+  · subst j
+    simp only [torusProj]
+    simp [Function.update]
+  · change ((Function.update y i (y i + 1)) j : UnitAddCircle) = (y j : UnitAddCircle)
+    simp [Function.update, h]
+
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- A continuous function on `ℝ³` that is constant on the fibres of `torusProj`, as a continuous

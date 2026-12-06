@@ -29,45 +29,6 @@ namespace RegularityStructures.Phi43
 private def constantsComparisonWeightThreeMem : SpaceTime → ℝ :=
   constantsComparisonSingularWeight 3
 
-private theorem constantsComparison_torusParabolicSize_pos_of_ne {z : SpaceTime}
-    (hz : z ≠ 0) : 0 < torusParabolicSize z := by
-  by_contra hs
-  have hs0 : torusParabolicSize z = 0 :=
-    le_antisymm (le_of_not_gt hs) (torusParabolicSize_nonneg z)
-  have htime : √|z.1| = 0 := by
-    unfold torusParabolicSize at hs0
-    linarith [Real.sqrt_nonneg |z.1|, torusSpatialNorm_nonneg z.2]
-  have hsp : torusSpatialNorm z.2 = 0 := by
-    unfold torusParabolicSize at hs0
-    linarith [Real.sqrt_nonneg |z.1|, torusSpatialNorm_nonneg z.2]
-  have htime' : z.1 = 0 := by
-    have hsq := Real.sq_sqrt (abs_nonneg z.1)
-    have habs : |z.1| = 0 := by
-      calc
-        |z.1| = √|z.1| ^ 2 := hsq.symm
-        _ = 0 := by rw [htime]; norm_num
-    exact abs_eq_zero.mp habs
-  have hcenter : torusCenteredRep z.2 = 0 := by
-    apply (sqNorm3_eq_zero_iff _).mp
-    rw [← torusSpatialNorm_sq, hsp]
-    norm_num
-  have hrep : torusRep z.2 = 0 := by
-    funext i
-    have hi := congrFun hcenter i
-    unfold torusCenteredRep at hi
-    split_ifs at hi with hhalf
-    · have hrepIco := torusRep_mem_Ico z.2 i
-      simp only [Pi.zero_apply] at hi
-      have hi' : torusRep z.2 i = 1 := by linarith
-      have hrepIco' := hrepIco
-      simp only [mem_Ico] at hrepIco'
-      linarith
-    · exact hi
-  have htorus : z.2 = 0 := by
-    rw [← RegularityStructures.PDE.torusProj_torusRep z.2, hrep,
-      RegularityStructures.PDE.torusProj_zero]
-  exact hz (Prod.ext htime' htorus)
-
 private theorem constantsComparison_weight_three_memLp_fourThirds :
     MemLp constantsComparisonWeightThreeMem (ENNReal.ofReal (4 / 3 : ℝ)) := by
   have hmeas : AEStronglyMeasurable constantsComparisonWeightThreeMem
@@ -119,7 +80,7 @@ private theorem constantsComparison_massive_local_memLp_fourThirds :
     · have hzpos : 0 < torusParabolicSize z := by
         by_contra hz
         exact False.elim (hz
-          (constantsComparison_torusParabolicSize_pos_of_ne (z := z) hne))
+          (torusParabolicSize_pos_of_ne_zero (z := z) hne))
       simp [constantsComparisonMassiveLocal, hsmall,
         constantsComparisonWeightThreeMem, constantsComparisonSingularWeight,
         hzpos]

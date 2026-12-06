@@ -23,8 +23,9 @@ This facade collects the proofs of items (W2)–(W5) of Lemma 4.1 of the stateme
 uniqueness and joint measurability of the regularised noises (W2), finiteness of the
 renormalisation constants (W3), well-posedness of the classical equation (W4), and continuity of
 the classical solution paths in `𝒞^η` together with their measurability in the noise (W5). Item
-(W1), the existence of white noise (`exists_whiteNoise`), is proved in
-`RegularityStructures.Probability.WhiteNoiseExists`.
+The theorem takes Gaussian white noise as input. Armstrong's statement labels existence of
+this input as (W1). An isonormal Gaussian process can supply the noise on the space-time
+`L²` space.
 -/
 
 public section

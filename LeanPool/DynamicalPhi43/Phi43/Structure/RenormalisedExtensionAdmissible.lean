@@ -27,11 +27,6 @@ open MeasureTheory
 
 namespace RegularityStructures.Phi43
 
-private theorem coord_symm_single (τ : Symbol) :
-    phi43CoordinateEquiv.symm (Pi.single τ 1) = basis τ := by
-  apply phi43CoordinateEquiv.injective
-  simp [phi43CoordinateEquiv_basis]
-
 theorem canonicalRenormalisedModel_pairing_basis (N : ℕ) (κ : Kappa)
     (noise : CanonicalNoise) (Cg : ℝ) (q : ℕ)
     (hg : ∀ k : ℕ, k ≤ 4 → ∀ z : ParabolicSpace,
@@ -46,7 +41,7 @@ theorem canonicalRenormalisedModel_pairing_basis (N : ℕ) (κ : Kappa)
     (renormalisedExtensionDistribution N (κ := κ) noise
       (canonicalNoise_polyBounded_of_derivatives noise Cg q hg) C x
       (phi43CoordinateEquiv.symm (Pi.single τ 1))) φ = _
-  rw [coord_symm_single]
+  rw [phi43CoordinateEquiv_symm_single]
   exact canonicalSmoothReg_pairing (renormalisedExtensionPi_smooth N noise C x (basis τ)).continuous
     (renormalisedExtensionPi_growth N noise
       (canonicalNoise_polyBounded_of_derivatives noise Cg q hg) C x (basis τ)) hφ hφc
@@ -69,7 +64,7 @@ private theorem poly_compatible (N : ℕ) (κ : Kappa) (noise : CanonicalNoise) 
   change (if 0 < t then parabolicSemigroup.apply t
     ((hairerCanonicalData (κ := κ) N noise).renormalisedExtensionPi C x
       (phi43CoordinateEquiv.symm (Pi.single (phi43PolyEmb k) 1))) z else 0) = _
-  rw [coord_symm_single, poly_same, canonicalPi_polynomial]
+  rw [phi43CoordinateEquiv_symm_single, poly_same, canonicalPi_polynomial]
   rfl
 
 private theorem realGerm_sources (N : ℕ) (κ : Kappa) (noise : CanonicalNoise) (Cg : ℝ) (q : ℕ)
@@ -107,7 +102,8 @@ theorem canonicalRenormalisedModel_isRealising (N : ℕ) (κ : Kappa)
   rw [canonicalRenormalisedModel_regPi N κ noise Cg q hg C x _ ht]
   have hI : phi43CoordinateEquiv.symm (phi43AbstractIntegration (Pi.single τ 1)) =
       integration (basis τ) := by
-    rw [phi43AbstractIntegration_apply, LinearEquiv.symm_apply_apply, coord_symm_single]
+    rw [phi43AbstractIntegration_apply, LinearEquiv.symm_apply_apply,
+      phi43CoordinateEquiv_symm_single]
   rw [hI, realRegP_of_pos _ _ _ _ ht]
   congr 1
   funext y

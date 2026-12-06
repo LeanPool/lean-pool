@@ -54,7 +54,7 @@ theorem mFourierCoeff_windowKernel_eq_character
     linarith
   have hPhiInt : Integrable Phi (volume : Measure SpaceTime) :=
     (Continuous.continuous_of_isSmoothOnSpaceTime hPhi).integrable_of_hasCompactSupport
-      (hasCompactSupport_of_isSmoothOnSpaceTime_of_timeSupport hPhi hR)
+      (hasCompactSupport_of_timeSupport hR)
   have htrans : Integrable
       (fun w => (Phi (z - w) : ℂ) * conj (windowFourierModeShift a b k w))
       (volume : Measure SpaceTime) := by

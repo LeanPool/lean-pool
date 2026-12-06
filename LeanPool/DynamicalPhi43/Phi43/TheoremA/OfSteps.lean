@@ -1150,7 +1150,7 @@ theorem theoremA_of_steps
   let e : ℕ → ℝ := fun n => ((2 : ℝ) ^ n)⁻¹
   have he : ∀ n : ℕ, e n ∈ Ioc (0 : ℝ) 1 := assembly_dyadic_mem_Ioc
   have hclassd := fun (n : ℕ) (ω : Ω) => hclass (e n) (he n) ω
-  have hpaths := assembly_dyadic_holder_paths_of_steps (η := η) P W hW ρ hρ hξ hu₀
+  have hpaths := assembly_dyadic_holder_paths_of_steps (η := η) P W ρ hξ
     (C := C) (u := fun n ω => u (e n) ω) hclassd
   let x : ℕ → Ω → ℝ → HolderBesov η :=
     fun n ω t => toHolderBesov η (u (e n) ω t)

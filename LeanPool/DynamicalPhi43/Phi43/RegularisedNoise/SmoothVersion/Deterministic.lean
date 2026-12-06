@@ -24,9 +24,8 @@ open MeasureTheory Set
 
 namespace RegularityStructures.Phi43
 
-theorem hasCompactSupport_of_isSmoothOnSpaceTime_of_timeSupport
+theorem hasCompactSupport_of_timeSupport
     {Phi : SpaceTime → ℝ} {R : ℝ}
-    (_hPhi : IsSmoothOnSpaceTime Phi)
     (hR : ∀ z, R < |z.1| → Phi z = 0) :
     HasCompactSupport Phi := by
   by_cases hR0 : 0 ≤ R
@@ -61,7 +60,7 @@ theorem memLp_of_isSmoothOnSpaceTime_of_timeSupport
     (hR : ∀ z, R < |z.1| → Phi z = 0) :
     MemLp Phi 2 (volume : Measure SpaceTime) := by
   exact (Continuous.continuous_of_isSmoothOnSpaceTime hPhi).memLp_of_hasCompactSupport
-    (hasCompactSupport_of_isSmoothOnSpaceTime_of_timeSupport hPhi hR)
+    (hasCompactSupport_of_timeSupport hR)
 
 theorem memLp_translate_of_isSmoothOnSpaceTime_of_timeSupport
     {Phi : SpaceTime → ℝ} {R : ℝ} (hPhi : IsSmoothOnSpaceTime Phi)

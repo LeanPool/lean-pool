@@ -80,17 +80,6 @@ theorem shiftedPi_sub_iPsiCubePsiSq
   refine ShiftMom.congr key ?_
   have mR : ∀ σ, Measurable (R σ) := fun σ => measurable_shiftedPiReg hξ hgr _ x ht.1 σ
   have mR' : ∀ σ, Measurable (R' σ) := fun σ => measurable_shiftedPiReg hξ' hgr' _ x ht.1 σ
-  have mg : ∀ k : Fin 3, Measurable fun ω => shiftedPiGrad N ξ ω x k * shiftedPiMoment t x k :=
-    fun k => (measurable_shiftedPiGrad hξ x k).mul_const _
-  have mg' : ∀ k : Fin 3, Measurable fun ω => shiftedPiGrad N ξ' ω x k * shiftedPiMoment t x k :=
-    fun k => (measurable_shiftedPiGrad hξ' x k).mul_const _
-  have mgd : ∀ k : Fin 3, Measurable fun ω => (shiftedPiGrad N ξ ω x k -
-      shiftedPiGrad N ξ' ω x k) * shiftedPiMoment t x k :=
-    fun k => ((measurable_shiftedPiGrad hξ x k).sub (measurable_shiftedPiGrad hξ' x k)).mul_const _
-  have mgR : ∀ k : Fin 3, Measurable fun ω => shiftedPiGrad N ξ ω x k * R (.psiSqX k) ω :=
-    fun k => (measurable_shiftedPiGrad hξ x k).mul (mR _)
-  have mgR' : ∀ k : Fin 3, Measurable fun ω => shiftedPiGrad N ξ' ω x k * R' (.psiSqX k) ω :=
-    fun k => (measurable_shiftedPiGrad hξ' x k).mul (mR' _)
   have mG : Measurable G := measurable_shiftedPiGsum hξ hgr x ht.1
   have mG' : Measurable G' := measurable_shiftedPiGsum hξ' hgr' x ht.1
   have mH : Measurable H := measurable_shiftedPiHsum hξ hgr x ht.1

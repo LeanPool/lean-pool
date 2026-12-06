@@ -33,6 +33,11 @@ theorem phi43CoordinateEquiv_basis (τ : Symbol) :
     phi43CoordinateEquiv (basis τ) = Pi.single τ 1 := by
   simp [phi43CoordinateEquiv, basis]
 
+theorem phi43CoordinateEquiv_symm_single (τ : Symbol) :
+    phi43CoordinateEquiv.symm (Pi.single τ 1) = basis τ := by
+  apply phi43CoordinateEquiv.injective
+  simp [phi43CoordinateEquiv_basis]
+
 /-- The inverse of a concrete structure-group map, as a linear equivalence. -/
 def structureGroupLinearEquiv (g : G) : T ≃ₗ[ℝ] T where
   toFun := structureGroupMap g

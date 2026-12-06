@@ -17,6 +17,7 @@ With `Q_ε = hairerCovariance N ρ ε` and `c_ε = hairerWickConstant N ρ ε = 
 `:Ψ²:(z) = Ψ(z)² - c_ε` satisfies `E[:Ψ²:(u) :Ψ²:(v)] = 2 Q_ε(u - v)²`.  The proof applies the
 Gaussian vector `(Ψ(u), Ψ(v))` and the formula for the covariance of Wick squares; the Wick square
 is `wickMonomial C [0, 0]` of that vector (`wickMonomial_pair_self`).
+The shared Wick cube and its measurability lemma are also used by the cubic estimates.
 -/
 
 @[expose] public noncomputable section
@@ -29,6 +30,11 @@ namespace RegularityStructures.Phi43
 def hairerPsiWickSquare {Ω : Type*} (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (ε : ℝ)
     (ξ : Ω → SpaceTime → ℝ) (ω : Ω) (z : SpaceTime) : ℝ :=
   hairerPsiField N ξ ω z ^ 2 - hairerWickConstant N ρ ε
+
+/-- The Wick cube `Ψ(z)³ - 3 c_ε Ψ(z)` of the tree `Ψ`. -/
+def hairerPsiWickCube {Ω : Type*} (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (ε : ℝ)
+    (ξ : Ω → SpaceTime → ℝ) (ω : Ω) (z : SpaceTime) : ℝ :=
+  hairerPsiField N ξ ω z ^ 3 - 3 * hairerWickConstant N ρ ε * hairerPsiField N ξ ω z
 
 end RegularityStructures.Phi43
 
@@ -64,6 +70,12 @@ theorem measurable_hairerPsiField_apply (N : ℕ) (hξ : IsRegularisedNoise P W 
 theorem measurable_hairerPsiWickSquare_uncurry (N : ℕ) (hξ : IsRegularisedNoise P W ρ ε ξ) :
     Measurable (fun q : Ω × SpaceTime => hairerPsiWickSquare N ρ ε ξ q.1 q.2) :=
   ((measurable_hairerPsiField_uncurry N hξ).pow_const 2).sub_const _
+
+/-- The Wick cube of `Ψ` is jointly measurable. -/
+theorem measurable_hairerPsiWickCube_uncurry (N : ℕ) (hξ : IsRegularisedNoise P W ρ ε ξ) :
+    Measurable (fun q : Ω × SpaceTime => hairerPsiWickCube N ρ ε ξ q.1 q.2) :=
+  ((measurable_hairerPsiField_uncurry N hξ).pow_const 3).sub
+    (measurable_const.mul (measurable_hairerPsiField_uncurry N hξ))
 
 /-- **Covariance of the Wick square of `Ψ`.** `E[:Ψ²:(u) :Ψ²:(v)] = 2 Q_ε(u - v)²`. -/
 theorem hairerPsiWickSquare_integral_mul (N : ℕ) (hρ : IsMollifier ρ) (hε : 0 < ε)

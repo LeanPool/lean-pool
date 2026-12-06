@@ -48,19 +48,6 @@ private theorem product_bound_of_two_singular {C x y L u v : ℝ}
       mul_le_mul_of_nonneg_left hpow' (sq_nonneg C)
     _ = C ^ 2 * L ^ (3 : ℝ) * y ^ (-(6 : ℝ)) := by ring
 
-private theorem torusParabolicSize_neg_le (w : SpaceTime) :
-    torusParabolicSize (-w) ≤ 2 * torusParabolicSize w := by
-  unfold torusParabolicSize
-  change √|(-w.1)| + torusSpatialNorm (-w.2) ≤
-    2 * (√|w.1| + torusSpatialNorm w.2)
-  rw [abs_neg]
-  calc
-    √|w.1| + torusSpatialNorm (-w.2) ≤
-        √|w.1| + 2 * torusSpatialNorm w.2 :=
-      by linarith [torusSpatialNorm_neg_le w.2]
-    _ ≤ 2 * (√|w.1| + torusSpatialNorm w.2) := by
-      linarith [Real.sqrt_nonneg |w.1|, torusSpatialNorm_nonneg w.2]
-
 private theorem covariance_of_near (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (C₀ : ℝ) (hC₀ : 0 ≤ C₀)
     (hM : ∀ {ε : ℝ}, 0 < ε → ε ≤ 1 → ∀ z : SpaceTime,
       |mollifiedKernel ρ ε z| ≤ C₀ * (torusParabolicSize z + ε) ^ (-(3 : ℝ)))
@@ -90,7 +77,7 @@ private theorem covariance_of_near (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (C₀ :
       have hsw := torusParabolicSize_nonneg w
       have hsz := torusParabolicSize_nonneg z
       have htriW := torusParabolicSize_sub_le w (-z)
-      have hnegZ := torusParabolicSize_neg_le z
+      have hnegZ := torusParabolicSize_neg_le_two_mul z
       simp only [sub_neg_eq_add, add_comm] at htriW
       linarith [hnear, torusParabolicSize_nonneg (z + w)]
     have hp := product_bound_of_two_singular (C := C₀) (x := x) (y := y) (L := 9)
@@ -166,7 +153,7 @@ private theorem covariance_shifted_pointwise (ρ : ℝ × (Fin 3 → ℝ) → �
   by_cases hAw : torusParabolicSize w ≤ a
   · have hAw' : w ∈ {w : SpaceTime | torusParabolicSize w ≤ a} := hAw
     have htri := torusParabolicSize_sub_le z (-w)
-    have hneg := torusParabolicSize_neg_le w
+    have hneg := torusParabolicSize_neg_le_two_mul w
     have hden : r ≤ 16 * (torusParabolicSize (z + w) + ε) := by
       simp only [sub_neg_eq_add] at htri
       dsimp [a, r] at hAw ⊢
@@ -201,7 +188,7 @@ private theorem covariance_shifted_pointwise (ρ : ℝ × (Fin 3 → ℝ) → �
   · by_cases hBw : torusParabolicSize (z + w) ≤ a
     · have hBw' : z + w ∈ {v : SpaceTime | torusParabolicSize v ≤ a} := hBw
       have htri := torusParabolicSize_sub_le z (z + w)
-      have hneg := torusParabolicSize_neg_le w
+      have hneg := torusParabolicSize_neg_le_two_mul w
       have htri' : torusParabolicSize z ≤ 4 *
           (torusParabolicSize (-w) + torusParabolicSize (z + w)) := by
         have heq : z - (z + w) = -w := by abel
@@ -351,7 +338,7 @@ private theorem covariance_truncated_pointwise (ρ : ℝ × (Fin 3 → ℝ) → 
   by_cases hAw : torusParabolicSize w ≤ a
   · have hAw' : w ∈ {w : SpaceTime | torusParabolicSize w ≤ a} := hAw
     have htri := torusParabolicSize_sub_le z (-w)
-    have hneg := torusParabolicSize_neg_le w
+    have hneg := torusParabolicSize_neg_le_two_mul w
     have hden : r ≤ 16 * (torusParabolicSize (z + w) + ε) := by
       simp only [sub_neg_eq_add] at htri
       dsimp [a, r] at hAw ⊢
@@ -387,7 +374,7 @@ private theorem covariance_truncated_pointwise (ρ : ℝ × (Fin 3 → ℝ) → 
   · by_cases hBw : torusParabolicSize (z + w) ≤ a
     · have hBw' : z + w ∈ {v : SpaceTime | torusParabolicSize v ≤ a} := hBw
       have htri := torusParabolicSize_sub_le z (z + w)
-      have hneg := torusParabolicSize_neg_le w
+      have hneg := torusParabolicSize_neg_le_two_mul w
       have htri' : torusParabolicSize z ≤ 4 *
           (torusParabolicSize (-w) + torusParabolicSize (z + w)) := by
         have heq : z - (z + w) = -w := by abel

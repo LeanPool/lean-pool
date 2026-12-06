@@ -76,18 +76,6 @@ theorem phi43PlantSource_abstractIntegration_zero (τ : Phi43PlantSource) :
   rw [phi43AbstractIntegration_apply_coord]
   cases τ <;> cases i <;> simp [Phi43PlantSource.symbol]
 
-private theorem phi43AbstractIntegration_single_formula (d : Symbol) :
-    phi43AbstractIntegration (Pi.single d 1) =
-      match d with
-      | .noise => Pi.single .psi 1
-      | .psi => Pi.single .iPsi 1
-      | .psiSq => Pi.single .iPsiSq 1
-      | .psiCube => Pi.single .iPsiCube 1
-      | _ => 0 := by
-  funext i
-  rw [phi43AbstractIntegration_apply_coord]
-  cases d <;> cases i <;> simp
-
 private theorem phi43IntegrationExtension_old_single (d : Symbol) :
     IntExt.intExt SymbolF.old phi43PlantNew phi43PlantD phi43AbstractIntegration
         (phi43OldEmbF (Pi.single d 1)) =
@@ -107,41 +95,41 @@ private theorem phi43IntegrationExtension_old_single (d : Symbol) :
     · exact (hD ((phi43PlantD_mem_iff).2 ⟨τ, rfl⟩)).elim
   · cases d with
     | one =>
-        simp [phi43AbstractIntegration_single_formula, phi43IntegrationF_single,
+        simp [phi43AbstractIntegration_single, phi43IntegrationF_single,
           phi43IntegrationSymbolF, hd]
     | noise =>
-        simp [phi43AbstractIntegration_single_formula, phi43IntegrationF_single,
+        simp [phi43AbstractIntegration_single, phi43IntegrationF_single,
           phi43IntegrationSymbolF, IntExt.liftOld_single hold, hd]
     | x0 =>
-        simp [phi43AbstractIntegration_single_formula, phi43IntegrationF_single,
+        simp [phi43AbstractIntegration_single, phi43IntegrationF_single,
           phi43IntegrationSymbolF, hd]
     | x i =>
-        simp [phi43AbstractIntegration_single_formula, phi43IntegrationF_single,
+        simp [phi43AbstractIntegration_single, phi43IntegrationF_single,
           phi43IntegrationSymbolF, hd]
     | xMul p =>
-        simp [phi43AbstractIntegration_single_formula, phi43IntegrationF_single,
+        simp [phi43AbstractIntegration_single, phi43IntegrationF_single,
           phi43IntegrationSymbolF, hd]
     | psi =>
-        simp [phi43AbstractIntegration_single_formula, phi43IntegrationF_single,
+        simp [phi43AbstractIntegration_single, phi43IntegrationF_single,
           phi43IntegrationSymbolF, IntExt.liftOld_single hold, hd]
     | iPsi =>
-        simp [phi43AbstractIntegration_single_formula, phi43IntegrationF_single,
+        simp [phi43AbstractIntegration_single, phi43IntegrationF_single,
           phi43IntegrationSymbolF, hd]
     | psiSq =>
-        simp [phi43AbstractIntegration_single_formula, phi43IntegrationF_single,
+        simp [phi43AbstractIntegration_single, phi43IntegrationF_single,
           phi43IntegrationSymbolF, IntExt.liftOld_single hold, hd]
     | psiCube =>
-        simp [phi43AbstractIntegration_single_formula, phi43IntegrationF_single,
+        simp [phi43AbstractIntegration_single, phi43IntegrationF_single,
           phi43IntegrationSymbolF, IntExt.liftOld_single hold, hd]
     | psiX i =>
         exact (hd ((phi43PlantD_mem_iff).2 ⟨.psiX i, rfl⟩)).elim
     | psiSqX i =>
         exact (hd ((phi43PlantD_mem_iff).2 ⟨.psiSqX i, rfl⟩)).elim
     | iPsiSq =>
-        simp [phi43AbstractIntegration_single_formula, phi43IntegrationF_single,
+        simp [phi43AbstractIntegration_single, phi43IntegrationF_single,
           phi43IntegrationSymbolF, hd]
     | iPsiCube =>
-        simp [phi43AbstractIntegration_single_formula, phi43IntegrationF_single,
+        simp [phi43AbstractIntegration_single, phi43IntegrationF_single,
           phi43IntegrationSymbolF, hd]
     | iPsiPsi =>
         exact (hd ((phi43PlantD_mem_iff).2 ⟨.iPsiPsi, rfl⟩)).elim
@@ -156,7 +144,7 @@ private theorem phi43IntegrationExtension_old_single (d : Symbol) :
     | iPsiCubePsiSq =>
         exact (hd ((phi43PlantD_mem_iff).2 ⟨.iPsiCubePsiSq, rfl⟩)).elim
     | iPsiCubeSq =>
-        simp [phi43AbstractIntegration_single_formula, phi43IntegrationF_single,
+        simp [phi43AbstractIntegration_single, phi43IntegrationF_single,
           phi43IntegrationSymbolF, hd]
 
 private theorem phi43OldEmbF_eq_liftOld :

@@ -45,8 +45,6 @@ private theorem polynomial_bound_fderiv_norm {f : ℝ → ℝ}
 
 private theorem gaussian_poincare_of_polynomial_stein_solution {f : ℝ → ℝ}
     (hcont_f : ContDiff ℝ 1 f)
-    (hgrowth_f : ∃ C : ℝ, ∃ N : ℕ, 0 ≤ C ∧
-      ∀ x : ℝ, |f x| + ‖fderiv ℝ f x‖ ≤ C * (1 + ‖x‖) ^ N)
     (hqint : Integrable (fun x => (f x - ∫ y, f y ∂(gaussianReal 0 1)) *
       gaussianPDFReal 0 1 x) (volume : Measure ℝ))
     (hf_bound : ∃ C : ℝ, ∃ N : ℕ, 0 ≤ C ∧ ∀ x : ℝ, |f x| ≤ C * (1 + |x|) ^ N)
@@ -93,13 +91,6 @@ private theorem gaussian_poincare_of_polynomial_stein_solution {f : ℝ → ℝ}
     have h := ((hsub.differentiable one_ne_zero x).hasDerivAt.mul
       (hcont_u.differentiable one_ne_zero x).hasDerivAt).deriv
     simpa [fderiv_apply_one_eq_deriv] using h
-  have hgu_deriv_bound : ∃ D : ℝ, ∃ M : ℕ, 0 ≤ D ∧ ∀ x : ℝ,
-      |fderiv ℝ (fun y => (f y - m) * u y) x 1| ≤ D * (1 + |x|) ^ M := by
-    rcases hgu_deriv_rhs with ⟨D, M, hD, hD_bound⟩
-    refine ⟨D, M, hD, ?_⟩
-    intro x
-    rw [hgu_deriv_eq x]
-    exact hD_bound x
   have husq_bound := polynomial_bound_mul hu_bound hu_bound
   have hup_sq_bound := polynomial_bound_mul hup_bound hup_bound
   have htwo_u_up_bound := polynomial_bound_mul
@@ -111,13 +102,6 @@ private theorem gaussian_poincare_of_polynomial_stein_solution {f : ℝ → ℝ}
     change deriv (u ^ 2) x = _
     have h := ((hcont_u.differentiable one_ne_zero x).hasDerivAt.pow 2).deriv
     simpa [fderiv_apply_one_eq_deriv] using h
-  have husq_deriv_bound : ∃ D : ℝ, ∃ M : ℕ, 0 ≤ D ∧ ∀ x : ℝ,
-      |fderiv ℝ (fun y => u y ^ 2) x 1| ≤ D * (1 + |x|) ^ M := by
-    rcases htwo_u_up_bound with ⟨D, M, hD, hD_bound⟩
-    refine ⟨D, M, hD, ?_⟩
-    intro x
-    rw [husq_deriv_eq x]
-    exact hD_bound x
   have hxu_sq_bound := polynomial_bound_mul polynomial_bound_id husq_bound
   have hxu_up_bound := polynomial_bound_mul hxu_bound hup_bound
   have hxu_sq_deriv_rhs := polynomial_bound_add husq_bound
@@ -132,15 +116,6 @@ private theorem gaussian_poincare_of_polynomial_stein_solution {f : ℝ → ℝ}
     convert h.deriv using 1
     simp [id, pow_two]
     ring
-  have hxu_sq_deriv_bound : ∃ D : ℝ, ∃ M : ℕ, 0 ≤ D ∧ ∀ x : ℝ,
-      |fderiv ℝ (fun y => y * u y ^ 2) x 1| ≤ D * (1 + |x|) ^ M := by
-    rcases hxu_sq_deriv_rhs with ⟨D, M, hD, hD_bound⟩
-    refine ⟨D, M, hD, ?_⟩
-    intro x
-    rw [hxu_sq_deriv_eq x]
-    simpa [pow_two, mul_assoc] using hD_bound x
-  have hcenter_sq_bound := polynomial_bound_pow hfm_bound 2
-  have hderiv_sq_bound := polynomial_bound_pow hfp_bound 2
   have hg_uprime_bound := polynomial_bound_mul hfm_bound hup_bound
   have hx_g_u_bound := polynomial_bound_mul
     (polynomial_bound_mul polynomial_bound_id hfm_bound) hu_bound
@@ -148,20 +123,6 @@ private theorem gaussian_poincare_of_polynomial_stein_solution {f : ℝ → ℝ}
   have hx_sq_u_sq_bound := polynomial_bound_mul
     (polynomial_bound_pow polynomial_bound_id 2) husq_bound
   have hx_u_uprime_bound := polynomial_bound_mul hxu_bound hup_bound
-  have hgrowth_prod :=
-    polynomial_bound_fderiv_norm (f := (fun y => f y - m) * u)
-      (polynomial_bound_sum_norm hgu_bound (by
-        rw [show (fun y => (f y - m) * u y) = (fun y => f y - m) * u by
-          funext y
-          simp only [Pi.mul_apply]] at hgu_deriv_bound
-        exact hgu_deriv_bound))
-  have hgrowth_u_sq :=
-    polynomial_bound_fderiv_norm (f := fun y => u y ^ 2) (by
-      simpa only [pow_two] using polynomial_bound_sum_norm husq_bound husq_deriv_bound)
-  have hgrowth_x_u_sq :=
-    polynomial_bound_fderiv_norm (f := fun y => y * u y ^ 2) (by
-      simpa only [pow_two, mul_assoc] using
-        polynomial_bound_sum_norm hxu_sq_bound hxu_sq_deriv_bound)
   have hIntG : ∀ {v : ℝ → ℝ}, Continuous v →
       (∃ D : ℝ, ∃ M : ℕ, 0 ≤ D ∧ ∀ x : ℝ, |v x| ≤ D * (1 + |x|) ^ M) →
       Integrable v (gaussianReal 0 1) := by
@@ -172,9 +133,6 @@ private theorem gaussian_poincare_of_polynomial_stein_solution {f : ℝ → ℝ}
       Integrable (fun x => v x * gaussianPDFReal 0 1 x) (volume : Measure ℝ) := by
     intro v hv hb
     exact integrable_continuous_polynomial_weight hv hb
-  have hcenter_sq := hIntG (by fun_prop : Continuous (fun x : ℝ => g x ^ 2)) hcenter_sq_bound
-  have hderiv_sq := hIntG (by fun_prop : Continuous (fun x : ℝ => fderiv ℝ f x 1 ^ 2))
-    hderiv_sq_bound
   have hu_sq_bound' : ∃ D : ℝ, ∃ M : ℕ, 0 ≤ D ∧ ∀ x : ℝ,
       |u x ^ 2| ≤ D * (1 + |x|) ^ M := by
     simpa [pow_two] using husq_bound
@@ -210,28 +168,15 @@ private theorem gaussian_poincare_of_polynomial_stein_solution {f : ℝ → ℝ}
       x ^ 2 * u x ^ 2)) hx_sq_u_sq_bound'
   have h_x_u_uprime_gaussian := hIntG (by fun_prop : Continuous (fun x : ℝ =>
       x * u x * fderiv ℝ u x 1)) hx_u_uprime_bound
-  have hu_deriv_sq := hIntW (by fun_prop : Continuous (fun x : ℝ =>
-      fderiv ℝ u x 1 ^ 2)) hup_sq_bound'
   have hu_x_sq := hIntW (by fun_prop : Continuous (fun x : ℝ =>
       x ^ 2 * u x ^ 2)) hx_sq_u_sq_bound'
-  have hu_x_deriv := hIntW (by fun_prop : Continuous (fun x : ℝ =>
-      x * u x * fderiv ℝ u x 1)) hx_u_uprime_bound
-  have hu_sq_volume := hIntW (by fun_prop : Continuous (fun x : ℝ => u x ^ 2)) hu_sq_bound'
-  have hu_sq_deriv_volume := hIntW (by fun_prop : Continuous (fun x : ℝ =>
-      2 * u x * fderiv ℝ u x 1)) htwo_u_up_bound
   have hu_x_sq_volume := hIntW (by fun_prop : Continuous (fun x : ℝ =>
       x * u x ^ 2)) hxu_sq_bound'
   have hu_x_sq_deriv_volume := hIntW (by fun_prop : Continuous (fun x : ℝ =>
       u x ^ 2 + 2 * x * u x * fderiv ℝ u x 1)) hxu_sq_deriv_rhs'
   exact gaussian_poincare_one_dimensional_of_explicit_stein
     (f := f) hcont_f
-    hgrowth_f
     (by simpa [q, m] using hqint)
-    (by simpa [m, u] using hgrowth_prod)
-    (by simpa [m, u] using hgrowth_u_sq)
-    (by simpa [m, u] using hgrowth_x_u_sq)
-    (by simpa [m, u, g, Real.norm_eq_abs] using hcenter_sq)
-    (by simpa [m, u, Real.norm_eq_abs] using hderiv_sq)
     (by simpa [m, u] using hu_sq)
     (by simpa [m, u] using hderiv_memLp)
     (by simpa [m, u] using hu_memLp)
@@ -244,11 +189,7 @@ private theorem gaussian_poincare_of_polynomial_stein_solution {f : ℝ → ℝ}
     (by simpa [m, u] using h_uprime_sq_gaussian)
     (by simpa [m, u] using h_x_sq_u_sq_gaussian)
     (by simpa [m, u] using h_x_u_uprime_gaussian)
-    (by simpa [m, u] using hu_deriv_sq)
     (by simpa [m, u] using hu_x_sq)
-    (by simpa [m, u] using hu_x_deriv)
-    (by simpa [m, u] using hu_sq_volume)
-    (by simpa [m, u] using hu_sq_deriv_volume)
     (by simpa [m, u] using hu_x_sq_volume)
     (by simpa [m, u] using hu_x_sq_deriv_volume)
 
@@ -309,7 +250,7 @@ theorem gaussian_poincare_one_dimensional_of_polynomial_growth {f : ℝ → ℝ}
     intro x
     rw [huderiv_eq x]
     exact hD_bound x
-  exact gaussian_poincare_of_polynomial_stein_solution hcont_f ⟨C, N, hC, hgrowth_f⟩
+  exact gaussian_poincare_of_polynomial_stein_solution hcont_f
     hqint hf_bound hfp_bound hcont_u hu_bound hup_bound
 
 

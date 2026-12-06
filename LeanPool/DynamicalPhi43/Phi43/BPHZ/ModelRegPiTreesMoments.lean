@@ -135,7 +135,7 @@ theorem hairerI3PsiField_semigroupPeriodised_integrable_pow_le (p : ℕ) (hp : 1
         (Polynomial.X : Polynomial ℝ).eval (hairerPsiField N ξ ω y) +
           (0 : Polynomial ℝ).eval (hairerPsiField N ξ ω y)) *
         semigroupPeriodised t z y := fun ω => by
-    simp [hP₁, hairerI3PsiField, hairerPsiWickCubeField, hairerI2Psi2Kernel]
+    simp [hP₁, hairerI3PsiField, hairerPsiWickCube, hairerI2Psi2Kernel]
   simp only [e]
   exact h
 

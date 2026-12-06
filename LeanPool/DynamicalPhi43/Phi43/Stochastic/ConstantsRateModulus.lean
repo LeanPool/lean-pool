@@ -79,15 +79,6 @@ theorem constantsRate_region_bound {f : SpaceTime → ℝ} {q a A R : ℝ} (hq0 
       exact constantsRate_lintegral_size_head_le (d := 5) (c := 16) (by norm_num) haq0 haq hR
         (fun r hr => constantsRate_volume_ball_le_five_rpow hr)
 
-private theorem size_neg_le (h : SpaceTime) :
-    torusParabolicSize (-h) ≤ 2 * torusParabolicSize h := by
-  unfold torusParabolicSize
-  have h1 : (-h).1 = -h.1 := rfl
-  have h2 : (-h).2 = -h.2 := rfl
-  rw [h1, h2, abs_neg]
-  have := torusSpatialNorm_neg_le h.2
-  nlinarith [Real.sqrt_nonneg |h.1|, torusSpatialNorm_nonneg h.2]
-
 private theorem rpow_two_le {q : ℝ} (_hq : 1 ≤ q) :
     (2 : ℝ≥0∞) ^ (q - 1) ≤ ENNReal.ofReal (2 ^ q) := by
   rw [← ENNReal.ofReal_rpow_of_pos (by norm_num)]
@@ -149,7 +140,7 @@ theorem constantsRate_translation_modulus {f : SpaceTime → ℝ} (hmeas : Measu
         have hzM : z - h ∈ M := by
           have h4 := torusParabolicSize_sub_le (z - h) (-h)
           rw [sub_neg_eq_add, sub_add_cancel] at h4
-          have hn := size_neg_le h
+          have hn := torusParabolicSize_neg_le_two_mul h
           have hz' : torusParabolicSize z ≤ κ * r := hz
           change torusParabolicSize (z - h) ≤ (4 * κ + 8) * r
           linarith

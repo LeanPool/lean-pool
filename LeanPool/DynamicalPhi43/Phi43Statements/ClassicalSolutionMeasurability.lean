@@ -41,7 +41,9 @@ theorem classicalSolution_measurable :
     (c : ℝ) (u₀ : C(Torus3, ℝ)) (_hu₀ : IsSmoothOnTorus u₀) (u : Ω → ℝ → C(Torus3, ℝ))
     (_hu : ∀ ω, IsClassicalSolution c (ξ ω) u₀ (u ω)) {t : ℝ} (_ht : 0 ≤ t),
     Measurable fun ω => toHolderBesov η (u ω t) :=
-  by exact RegularityStructures.Phi43.classicalSolution_measurable
+  by
+    intro η Ω _ P W _hW ρ _hρ ε _hε ξ hξ c u₀ _hu₀ u hu t ht
+    exact RegularityStructures.Phi43.classicalSolution_measurable η P W ρ ξ hξ c u₀ u hu ht
 
 end RegularityStructures.Phi43.Statements
 

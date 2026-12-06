@@ -28,58 +28,6 @@ open MeasureTheory Set
 
 namespace RegularityStructures.Phi43
 
-private theorem constantsComparison_torusParabolicSize_neg_le (w : SpaceTime) :
-    torusParabolicSize (-w) ≤ 2 * torusParabolicSize w := by
-  unfold torusParabolicSize
-  change √|(-w.1)| + torusSpatialNorm (-w.2) ≤
-    2 * (√|w.1| + torusSpatialNorm w.2)
-  rw [abs_neg]
-  calc
-    √|w.1| + torusSpatialNorm (-w.2) ≤
-        √|w.1| + 2 * torusSpatialNorm w.2 := by
-      nlinarith [torusSpatialNorm_neg_le w.2]
-    _ ≤ 2 * (√|w.1| + torusSpatialNorm w.2) := by
-      nlinarith [Real.sqrt_nonneg |w.1|, torusSpatialNorm_nonneg w.2]
-
-private theorem constantsComparison_hairer_torusParabolicSize_pos_of_ne {z : SpaceTime}
-    (hz : z ≠ 0) : 0 < torusParabolicSize z := by
-  by_contra hs
-  have hs0 : torusParabolicSize z = 0 :=
-    le_antisymm (le_of_not_gt hs) (torusParabolicSize_nonneg z)
-  have htime : √|z.1| = 0 := by
-    unfold torusParabolicSize at hs0
-    linarith [Real.sqrt_nonneg |z.1|, torusSpatialNorm_nonneg z.2]
-  have hsp : torusSpatialNorm z.2 = 0 := by
-    unfold torusParabolicSize at hs0
-    linarith [Real.sqrt_nonneg |z.1|, torusSpatialNorm_nonneg z.2]
-  have htime' : z.1 = 0 := by
-    have hsq := Real.sq_sqrt (abs_nonneg z.1)
-    have habs : |z.1| = 0 := by
-      calc
-        |z.1| = √|z.1| ^ 2 := hsq.symm
-        _ = 0 := by rw [htime]; norm_num
-    exact abs_eq_zero.mp habs
-  have hcenter : torusCenteredRep z.2 = 0 := by
-    apply (sqNorm3_eq_zero_iff _).mp
-    rw [← torusSpatialNorm_sq, hsp]
-    norm_num
-  have hrep : torusRep z.2 = 0 := by
-    funext i
-    have hi := congrFun hcenter i
-    unfold torusCenteredRep at hi
-    split_ifs at hi with hhalf
-    · have hrepIco := torusRep_mem_Ico z.2 i
-      simp only [Pi.zero_apply] at hi
-      have hi' : torusRep z.2 i = 1 := by linarith
-      have hrepIco' := hrepIco
-      simp only [mem_Ico] at hrepIco'
-      linarith
-    · exact hi
-  have htorus : z.2 = 0 := by
-    rw [← RegularityStructures.PDE.torusProj_torusRep z.2, hrep,
-      RegularityStructures.PDE.torusProj_zero]
-  exact hz (Prod.ext htime' htorus)
-
 private theorem constantsComparison_hairer_local_ball_integral_le (N : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {r : ℝ}, 0 < r → ∀ {z : SpaceTime},
       torusParabolicSize z ≤ r →
@@ -118,7 +66,7 @@ private theorem constantsComparison_hairer_local_ball_integral_le (N : ℕ) :
     by_cases hws : w ∈ S
     · have hzw : torusParabolicSize (z - w) ≤ 12 * r := by
         have htri := torusParabolicSize_sub_le (z - w) (-w)
-        have hneg := constantsComparison_torusParabolicSize_neg_le w
+        have hneg := torusParabolicSize_neg_le_two_mul w
         have htri' : torusParabolicSize (z - w) ≤
             4 * (torusParabolicSize z + 2 * torusParabolicSize w) := by
           calc
@@ -133,7 +81,7 @@ private theorem constantsComparison_hairer_local_ball_integral_le (N : ℕ) :
         dsimp [S] at hws
         nlinarith
       have hzpos : 0 < torusParabolicSize (z - w) := by
-        exact constantsComparison_hairer_torusParabolicSize_pos_of_ne hw
+        exact torusParabolicSize_pos_of_ne_zero hw
       have hbound := hK hzpos
       rw [Set.indicator_of_mem hws]
       simpa [constantsComparisonLocalSingularWeight, hzpos, hzw] using hbound

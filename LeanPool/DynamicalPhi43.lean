@@ -17,7 +17,6 @@ public import LeanPool.DynamicalPhi43.Phi43Statements.Proposition31
 public import LeanPool.DynamicalPhi43.Phi43Statements.RegularisedNoiseExistsUnique
 public import LeanPool.DynamicalPhi43.Phi43Statements.Steps.ClosureNormEquiv
 public import LeanPool.DynamicalPhi43.Phi43Statements.Steps.ConstantsComparison
-public import LeanPool.DynamicalPhi43.Phi43Statements.WhiteNoiseExists
 
 /-!
 # Local convergence of the renormalised dynamical Φ⁴₃ model
@@ -27,7 +26,6 @@ Authors: Scott Armstrong
 Status: verified
 Main declarations: `RegularityStructures.Phi43.theoremA`,
   `RegularityStructures.Phi43.Statements.proposition31`,
-  `RegularityStructures.Phi43.Statements.exists_whiteNoise`,
   `RegularityStructures.Phi43.Statements.regularisedNoise_exists_unique`,
   `RegularityStructures.Phi43.Statements.constants_finite`,
   `RegularityStructures.Phi43.Statements.classicalSolution_exists_unique`,

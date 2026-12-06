@@ -161,32 +161,9 @@ theorem contDiff_gaussianSteinSolution {f : ℝ → ℝ} {m : ℝ}
 
 theorem gaussian_poincare_one_dimensional_of_explicit_stein {f : ℝ → ℝ}
     (hcont_f : ContDiff ℝ 1 f)
-    (hgrowth_f : ∃ C : ℝ, ∃ N : ℕ, 0 ≤ C ∧
-      ∀ x : ℝ, |f x| + ‖fderiv ℝ f x‖ ≤ C * (1 + ‖x‖) ^ N)
     (hq : Integrable
       (fun x => (f x - ∫ y, f y ∂(gaussianReal 0 1)) * gaussianPDFReal 0 1 x)
       (volume : Measure ℝ))
-    (hgrowth_prod : ∃ C : ℝ, ∃ N : ℕ, 0 ≤ C ∧
-      ∀ x : ℝ,
-        |(f x - ∫ y, f y ∂(gaussianReal 0 1)) * gaussianSteinSolution f
-            (∫ y, f y ∂(gaussianReal 0 1)) x| +
-          ‖fderiv ℝ ((fun y => f y - ∫ z, f z ∂(gaussianReal 0 1)) *
-            gaussianSteinSolution f (∫ y, f y ∂(gaussianReal 0 1))) x‖ ≤
-            C * (1 + ‖x‖) ^ N)
-    (hgrowth_u_sq : ∃ C : ℝ, ∃ N : ℕ, 0 ≤ C ∧
-      ∀ x : ℝ, |gaussianSteinSolution f (∫ y, f y ∂(gaussianReal 0 1)) x ^ 2| +
-        ‖fderiv ℝ (fun y => gaussianSteinSolution f
-          (∫ z, f z ∂(gaussianReal 0 1)) y ^ 2) x‖ ≤ C * (1 + ‖x‖) ^ N)
-    (hgrowth_x_u_sq : ∃ C : ℝ, ∃ N : ℕ, 0 ≤ C ∧
-      ∀ x : ℝ, |x * gaussianSteinSolution f
-          (∫ y, f y ∂(gaussianReal 0 1)) x ^ 2| +
-        ‖fderiv ℝ (fun y => y * gaussianSteinSolution f
-          (∫ z, f z ∂(gaussianReal 0 1)) y ^ 2) x‖ ≤ C * (1 + ‖x‖) ^ N)
-    (hcenter_sq : Integrable
-      (fun x => (f x - ∫ y, f y ∂(gaussianReal 0 1)) ^ 2)
-      (gaussianReal 0 1))
-    (hderiv_sq : Integrable (fun x => (fderiv ℝ f x 1) ^ 2)
-      (gaussianReal 0 1))
     (hu_sq : Integrable
       (fun x => gaussianSteinSolution f (∫ y, f y ∂(gaussianReal 0 1)) x ^ 2)
       (gaussianReal 0 1))
@@ -232,29 +209,9 @@ theorem gaussian_poincare_one_dimensional_of_explicit_stein {f : ℝ → ℝ}
         (∫ y, f y ∂(gaussianReal 0 1)) x *
         fderiv ℝ (gaussianSteinSolution f
           (∫ y, f y ∂(gaussianReal 0 1))) x 1) (gaussianReal 0 1))
-    (hu_deriv_sq : Integrable
-      (fun x => (fderiv ℝ (gaussianSteinSolution f
-        (∫ y, f y ∂(gaussianReal 0 1))) x 1) ^ 2 * gaussianPDFReal 0 1 x)
-      (volume : Measure ℝ))
     (hu_x_sq : Integrable
       (fun x => x ^ 2 * gaussianSteinSolution f
         (∫ y, f y ∂(gaussianReal 0 1)) x ^ 2 * gaussianPDFReal 0 1 x)
-      (volume : Measure ℝ))
-    (hu_x_deriv : Integrable
-      (fun x => x * gaussianSteinSolution f
-        (∫ y, f y ∂(gaussianReal 0 1)) x *
-        fderiv ℝ (gaussianSteinSolution f
-          (∫ y, f y ∂(gaussianReal 0 1))) x 1 * gaussianPDFReal 0 1 x)
-      (volume : Measure ℝ))
-    (hu_sq_volume : Integrable
-      (fun x => gaussianSteinSolution f
-        (∫ y, f y ∂(gaussianReal 0 1)) x ^ 2 * gaussianPDFReal 0 1 x)
-      (volume : Measure ℝ))
-    (hu_sq_deriv_volume : Integrable
-      (fun x => 2 * gaussianSteinSolution f
-        (∫ y, f y ∂(gaussianReal 0 1)) x *
-        fderiv ℝ (gaussianSteinSolution f
-          (∫ y, f y ∂(gaussianReal 0 1))) x 1 * gaussianPDFReal 0 1 x)
       (volume : Measure ℝ))
     (hu_x_sq_volume : Integrable
       (fun x => x * gaussianSteinSolution f
@@ -282,19 +239,15 @@ theorem gaussian_poincare_one_dimensional_of_explicit_stein {f : ℝ → ℝ}
     have hd := h.deriv
     dsimp [m] at hd ⊢
     linarith
-  apply gaussian_poincare_one_dimensional_of_stein hcont_f hu_cont hgrowth_f
-    (by simpa [m] using hgrowth_prod) (by simpa [m] using hgrowth_u_sq)
-    (by simpa [m] using hgrowth_x_u_sq) hstein
-    hcenter_sq hderiv_sq hu_sq hderiv_memLp hu_memLp
+  exact gaussian_poincare_one_dimensional_of_stein hcont_f hu_cont hstein
+    hu_sq hderiv_memLp hu_memLp
     (by simpa [m] using hprod) (by simpa [m] using hprod_deriv)
     (by simpa [m] using hprod_x) (by simpa [m] using h_g_uprime)
     (by simpa [m] using h_x_g_u) (by simpa [m] using h_fprime_u)
     (by simpa [m] using h_uprime_sq_gaussian)
     (by simpa [m] using h_x_sq_u_sq_gaussian)
     (by simpa [m] using h_x_u_uprime_gaussian)
-    (by simpa [m] using hu_deriv_sq) (by simpa [m] using hu_x_sq)
-    (by simpa [m] using hu_x_deriv) (by simpa [m] using hu_sq_volume)
-    (by simpa [m] using hu_sq_deriv_volume) (by simpa [m] using hu_x_sq_volume)
+    (by simpa [m] using hu_x_sq) (by simpa [m] using hu_x_sq_volume)
     (by simpa [m] using hu_x_sq_deriv_volume)
 
 end RegularityStructures

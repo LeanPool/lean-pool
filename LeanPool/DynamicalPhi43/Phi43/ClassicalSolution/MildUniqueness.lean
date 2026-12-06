@@ -5,6 +5,7 @@ Authors: Scott Armstrong
 -/
 module
 
+import LeanPool.DynamicalPhi43.RegularityStructures.PDE.TorusLift
 public import LeanPool.DynamicalPhi43.Phi43.ClassicalSolution.MildComparison
 public import LeanPool.DynamicalPhi43.Phi43.ClassicalSolution.MildRegularity
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
@@ -24,16 +25,6 @@ open MeasureTheory Set Function Filter
 open scoped ContDiff Topology
 
 namespace RegularityStructures.Phi43
-
-private theorem torusProj_update_add_period (i : Fin 3) (y : Fin 3 → ℝ) :
-    torusProj (Function.update y i (y i + 1)) = torusProj y := by
-  funext j
-  by_cases h : j = i
-  · subst j
-    simp only [torusProj]
-    simp [Function.update]
-  · change ((Function.update y i (y i + 1)) j : UnitAddCircle) = (y j : UnitAddCircle)
-    simp [Function.update, h]
 
 
 private theorem contDiff_spatial_slice_on_Ioo {W : ℝ × (Fin 3 → ℝ) → ℝ} {s T : ℝ}
@@ -102,7 +93,7 @@ theorem finiteWindow_cubic_classical_sup_stability (c : ℝ) {f f' : SpaceTime �
       W (s, Function.update y i (y i + 1)) = W (s, y) := by
     intro s i y
     simp only [W, U, V]
-    rw [torusProj_update_add_period]
+    rw [RegularityStructures.PDE.torusProj_update_add_period]
   have htorus : Continuous torusProj :=
     continuous_pi fun i => (AddCircle.continuous_mk' (1 : ℝ)).comp (continuous_apply i)
   have hmap : Continuous (fun p : ℝ × (Fin 3 → ℝ) => (p.1, torusProj p.2)) :=

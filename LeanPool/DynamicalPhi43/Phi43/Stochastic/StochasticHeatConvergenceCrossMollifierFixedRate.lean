@@ -76,27 +76,6 @@ private theorem fixedRate_cauchy_parameters
   · push_cast
     linarith only [(div_lt_iff₀ (by norm_num : (0 : ℝ) < 2)).mp hmp]
 
-private theorem fixedRate_window_iSup_eq (T : ℝ) (hT : 1 ≤ T) (F : ℝ → ℝ≥0∞) :
-    (⨆ t ∈ Set.Icc (-1 : ℝ) (T + 1), F t) =
-      ⨆ u : UnitInterval, F ((T + 2) * u - 1) := by
-  have hL : 0 < T + 2 := by linarith only [hT]
-  apply le_antisymm
-  · refine iSup₂_le fun t ht => ?_
-    let u : UnitInterval := ⟨(t + 1) / (T + 2),
-      (div_nonneg (by linarith only [ht.1]) hL.le),
-      (div_le_one hL).mpr (by linarith only [ht.2])⟩
-    have he : (T + 2) * (u : ℝ) - 1 = t := by
-      dsimp [u]
-      rw [mul_div_cancel₀ _ hL.ne']
-      ring
-    exact he ▸ le_iSup (fun v : UnitInterval => F ((T + 2) * v - 1)) u
-  · refine iSup_le fun u => le_iSup₂_of_le ((T + 2) * u - 1) ?_ le_rfl
-    constructor
-    · have h := mul_nonneg hL.le u.property.1
-      linarith only [h]
-    · have h := mul_le_mul_of_nonneg_left u.property.2 hL.le
-      linarith only [h]
-
 theorem stationaryField_version_window_cross_moment_bound_fixed_rate
     (η : NegExponent) (hη : (η : ℝ) < -(1 / 2 : ℝ)) :
     ∃ β : ℝ, 0 < β ∧
@@ -156,7 +135,7 @@ theorem stationaryField_version_window_cross_moment_bound_fixed_rate
     apply hlower.trans_eq
     rw [hbp', ← ENNReal.ofReal_one, ← ENNReal.ofReal_add zero_le_one hC₀,
       ← ENNReal.ofReal_mul (add_nonneg zero_le_one hC₀)]
-  simp_rw [fixedRate_window_iSup_eq T hT]
+  simp_rw [timeWindow_iSup_eq T hT]
   simpa only [ENNReal.rpow_natCast] using hfinal
 
 end RegularityStructures.Phi43

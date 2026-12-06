@@ -17,8 +17,8 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Real
 /-!
 # Regularising kernel decompositions
 
-`kernelDeriv`: partial derivatives of a kernel on `ℝ⁴ × ℝ⁴`; `IsRegularisingDecomposition`: a
-decomposition `(K_n)_{n ≥ 0}` improving regularity by `β`.
+Partial derivatives of kernels on `ℝ⁴ × ℝ⁴`, used in the estimates for regularising
+kernel decompositions.
 
 Source: [Hai14, Assumption 5.1, (5.3)–(5.5)].
 -/
@@ -38,29 +38,6 @@ def kernelDeriv (k l : Fin 4 →₀ ℕ) (F : ParabolicSpace → ParabolicSpace 
   let L : List (ParabolicSpace × ParabolicSpace) :=
     (multiDirs k).map (fun v => (v, 0)) ++ (multiDirs l).map (fun v => (0, v))
   iteratedFDeriv ℝ L.length (Function.uncurry F) (x, y) (fun i => L.get i)
-
-/-- Hairer's Assumption 5.1: `(K_n)_{n ≥ 0}` is a decomposition of a kernel improving regularity
-by `β` [Hai14, (5.3)–(5.5)]. -/
-structure IsRegularisingDecomposition (K : ℕ → ParabolicSpace → ParabolicSpace → ℝ) (β : ℝ) :
-    Prop where
-  smooth : ∀ n, ContDiff ℝ ∞ (Function.uncurry (K n))
-  support : ∀ n x y, (2 : ℝ)⁻¹ ^ n < parabolicNorm (x - y) → K n x y = 0
-  deriv_le : ∀ k l : Fin 4 →₀ ℕ, ∃ C, ∀ n x y,
-    |kernelDeriv k l (K n) x y| ≤ C * (2 : ℝ) ^ ((5 - β + multiDeg l + multiDeg k) * n)
-  moment_fst_le : ∀ k l : Fin 4 →₀ ℕ, ∃ C, ∀ n y,
-    |∫ x, evalParabolic (MvPolynomial.monomial l 1) (x - y) * kernelDeriv 0 k (K n) x y| ≤
-      C * (2 : ℝ) ^ (-β * n)
-  moment_snd_le : ∀ k l : Fin 4 →₀ ℕ, ∃ C, ∀ n x,
-    |∫ y, evalParabolic (MvPolynomial.monomial l 1) (y - x) * kernelDeriv k 0 (K n) x y| ≤
-      C * (2 : ℝ) ^ (-β * n)
-
-end RegularityStructures
-
-end
-
-public section
-
-namespace RegularityStructures
 
 end RegularityStructures
 

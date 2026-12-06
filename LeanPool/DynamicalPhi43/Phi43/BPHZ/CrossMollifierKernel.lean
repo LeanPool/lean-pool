@@ -29,16 +29,6 @@ namespace RegularityStructures.Phi43
 
 open RegularityStructures
 
-private theorem cmk_size_neg_le (w : SpaceTime) :
-    torusParabolicSize (-w) ≤ 2 * torusParabolicSize w := by
-  unfold torusParabolicSize
-  change √|(-w.1)| + torusSpatialNorm (-w.2) ≤ 2 * (√|w.1| + torusSpatialNorm w.2)
-  rw [abs_neg]
-  have := torusSpatialNorm_neg_le w.2
-  have := Real.sqrt_nonneg |w.1|
-  have := torusSpatialNorm_nonneg w.2
-  linarith
-
 /-- `x ≥ y / L` gives `x ^ (-a) ≤ L ^ a * y ^ (-a)`. -/
 private theorem cmk_rpow_neg_le {a x y L : ℝ} (ha : 0 ≤ a) (hy : 0 < y) (hL : 0 < L)
     (h : y ≤ L * x) : x ^ (-a) ≤ L ^ a * y ^ (-a) := by
@@ -111,7 +101,7 @@ private theorem cmk_far_bound (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (h
     by_cases hp : periodise ρ ε w = 0
     · simp [hp]
     · have hw := hsupp hε hε1 w hp
-      have hneg := cmk_size_neg_le w
+      have hneg := torusParabolicSize_neg_le_two_mul w
       have h1 : torusParabolicSize (-w) ≤ torusParabolicSize z / 2 := by
         linarith
       have h2 := hinc (z := z) (h := -w) hz h1

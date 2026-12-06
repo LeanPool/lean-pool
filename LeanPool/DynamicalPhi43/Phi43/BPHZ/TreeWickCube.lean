@@ -19,21 +19,6 @@ the Gaussian vector `(Ψ(u), Ψ(v))` and the diagram formula for two Wick monomi
 vector (`wickMonomial_triple_self`).
 -/
 
-@[expose] public noncomputable section
-
-open MeasureTheory
-
-namespace RegularityStructures.Phi43
-
-/-- The Wick cube `Ψ(z)³ - 3 c_ε Ψ(z)` of the tree `Ψ`. -/
-def hairerPsiWickCube {Ω : Type*} (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (ε : ℝ)
-    (ξ : Ω → SpaceTime → ℝ) (ω : Ω) (z : SpaceTime) : ℝ :=
-  hairerPsiField N ξ ω z ^ 3 - 3 * hairerWickConstant N ρ ε * hairerPsiField N ξ ω z
-
-end RegularityStructures.Phi43
-
-end
-
 public section
 
 open MeasureTheory
@@ -44,12 +29,6 @@ open RegularityStructures
 
 variable {ρ : ℝ × (Fin 3 → ℝ) → ℝ} {ε : ℝ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   {W : (SpaceTime → ℝ) → Ω → ℝ} {ξ : Ω → SpaceTime → ℝ}
-
-/-- The Wick cube of `Ψ` is jointly measurable. -/
-theorem measurable_hairerPsiWickCube_uncurry (N : ℕ) (hξ : IsRegularisedNoise P W ρ ε ξ) :
-    Measurable (fun q : Ω × SpaceTime => hairerPsiWickCube N ρ ε ξ q.1 q.2) :=
-  ((measurable_hairerPsiField_uncurry N hξ).pow_const 3).sub
-    (measurable_const.mul (measurable_hairerPsiField_uncurry N hξ))
 
 /-- **Covariance of the Wick cube of `Ψ`.** `E[:Ψ³:(u) :Ψ³:(v)] = 6 Q_ε(u - v)³`. -/
 theorem hairerPsiWickCube_integral_mul (N : ℕ) (hρ : IsMollifier ρ) (hε : 0 < ε)

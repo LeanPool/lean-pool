@@ -31,11 +31,11 @@ open RegularityStructures
 
 theorem assembly_dyadic_holder_paths_of_steps
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
-    (W : (SpaceTime → ℝ) → Ω → ℝ) (hW : IsWhiteNoise P W)
-    (ρ : ParabolicSpace → ℝ) (hρ : IsMollifier ρ)
+    (W : (SpaceTime → ℝ) → Ω → ℝ)
+    (ρ : ParabolicSpace → ℝ)
     {η : NegExponent} {ξ : ℝ → Ω → SpaceTime → ℝ}
     (hξ : ∀ ε ∈ Ioc (0 : ℝ) 1, IsRegularisedNoise P W ρ ε (ξ ε))
-    {u₀ : C(Torus3, ℝ)} (hu₀ : IsSmoothOnTorus u₀)
+    {u₀ : C(Torus3, ℝ)}
     {C : ℝ → RenormalisationConstants}
     {u : ℕ → Ω → ℝ → C(Torus3, ℝ)}
     (hclass : ∀ n ω, IsClassicalSolution
@@ -52,9 +52,9 @@ theorem assembly_dyadic_holder_paths_of_steps
       constructor
       · positivity
       · exact inv_le_one_of_one_le₀ hpow
-    exact classicalSolution_measurable η P W hW ρ hρ hε (ξ ((2 : ℝ) ^ n)⁻¹)
+    exact classicalSolution_measurable η P W ρ (ξ ((2 : ℝ) ^ n)⁻¹)
       (hξ ((2 : ℝ) ^ n)⁻¹ hε)
-      (3 * (C ((2 : ℝ) ^ n)⁻¹).1 - 9 * (C ((2 : ℝ) ^ n)⁻¹).2) u₀ hu₀
+      (3 * (C ((2 : ℝ) ^ n)⁻¹).1 - 9 * (C ((2 : ℝ) ^ n)⁻¹).2) u₀
       (u n) (hclass n) ht
 
 end RegularityStructures.Phi43

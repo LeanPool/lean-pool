@@ -32,12 +32,6 @@ open scoped ENNReal NNReal
 
 namespace RegularityStructures
 
-private lemma norm_fderiv_real_le_abs_apply_one (L : ℝ →L[ℝ] ℝ) : ‖L‖ ≤ |L 1| := by
-  apply L.opNorm_le_bound (abs_nonneg _)
-  intro x
-  rw [show x = x • (1 : ℝ) by simp, map_smul]
-  simp [Real.norm_eq_abs, mul_comm]
-
 /-- The one-dimensional moment recursion for the standard Gaussian. -/
 theorem integral_pow_succ_gaussianReal_one (a : ℕ) :
     ∫ t, t ^ (a + 1) ∂(gaussianReal 0 1) = a * ∫ t, t ^ (a - 1) ∂(gaussianReal 0 1) := by
@@ -45,23 +39,9 @@ theorem integral_pow_succ_gaussianReal_one (a : ℕ) :
   have hderiv (x : ℝ) : fderiv ℝ (fun t : ℝ => t ^ a) x 1 = a * x ^ (a - 1) := by
     rw [fderiv_apply_one_eq_deriv]
     exact (hasDerivAt_pow a x).deriv
-  have hgrowth : ∃ C : ℝ, ∃ N : ℕ, 0 ≤ C ∧
-      ∀ x : ℝ, |x ^ a| + ‖fderiv ℝ (fun t : ℝ => t ^ a) x‖ ≤ C * (1 + ‖x‖) ^ N := by
-    refine ⟨1 + a, a, by positivity, fun x => ?_⟩
-    have h1 : ‖fderiv ℝ (fun t : ℝ => t ^ a) x‖ ≤ a * |x| ^ (a - 1) := by
-      refine (norm_fderiv_real_le_abs_apply_one _).trans ?_
-      rw [hderiv, abs_mul, abs_pow, Nat.abs_cast]
-    have hx : |x| ≤ 1 + ‖x‖ := by rw [Real.norm_eq_abs]; linarith
-    have hx1 : 1 ≤ 1 + ‖x‖ := by linarith [norm_nonneg x]
-    have h2 : |x| ^ (a - 1) ≤ (1 + ‖x‖) ^ a :=
-      (pow_le_pow_left₀ (abs_nonneg x) hx _).trans (pow_le_pow_right₀ hx1 (Nat.sub_le a 1))
-    have h3 : |x ^ a| ≤ (1 + ‖x‖) ^ a := by
-      rw [abs_pow]; exact pow_le_pow_left₀ (abs_nonneg x) hx _
-    have h4 : (0 : ℝ) ≤ a := Nat.cast_nonneg a
-    nlinarith [mul_le_mul_of_nonneg_left h2 h4]
   have hint : ∀ k : ℕ, Integrable (fun t : ℝ => t ^ k) (gaussianReal 0 1) := fun k =>
     integrable_pow_gaussianReal 1 0 k
-  have hibp := gaussian_integration_by_parts_one_dimensional hcont hgrowth
+  have hibp := gaussian_integration_by_parts_one_dimensional hcont
     (integrable_gaussian_weight_of_integrable (hint a))
     (by
       simp_rw [hderiv]

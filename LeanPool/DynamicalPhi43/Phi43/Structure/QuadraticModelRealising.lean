@@ -56,11 +56,6 @@ theorem renormalisedExtensionPi_polynomial_quadratic (N : ℕ) {κ : Kappa}
       rw [h] <;> rfl
   rw [hs, canonicalPi_polynomial_quadratic]
 
-private theorem coord_symm_single (τ : Symbol) :
-    phi43CoordinateEquiv.symm (Pi.single τ 1) = basis τ := by
-  apply phi43CoordinateEquiv.injective
-  simp [phi43CoordinateEquiv_basis]
-
 /-- Definition 5.9 with the full degree≤2 polynomial sector. -/
 theorem canonicalRenormalisedModel_isRealising_quadratic (N : ℕ) (κ : Kappa)
     (noise : CanonicalNoise) (Cg : ℝ) (q : ℕ)
@@ -75,7 +70,7 @@ theorem canonicalRenormalisedModel_isRealising_quadratic (N : ℕ) (κ : Kappa)
   change (if 0 < t then parabolicSemigroup.apply t
     ((hairerCanonicalData (κ := κ) N noise).renormalisedExtensionPi C x
       (phi43CoordinateEquiv.symm (Pi.single (phi43QuadraticPolyEmb k) 1))) z else 0) = _
-  rw [coord_symm_single, renormalisedExtensionPi_polynomial_quadratic]
+  rw [phi43CoordinateEquiv_symm_single, renormalisedExtensionPi_polynomial_quadratic]
   rfl
 
 end RegularityStructures.Phi43

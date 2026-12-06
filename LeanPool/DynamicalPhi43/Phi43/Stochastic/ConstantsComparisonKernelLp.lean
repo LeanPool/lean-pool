@@ -103,49 +103,6 @@ private theorem constantsComparison_hairerKernelTorus_zero_of_one_lt {N : ℕ}
     exact lt_of_lt_of_le hz (constantsComparison_centered_lift_size_le_parabolic k)]
   exact tsum_zero
 
-private theorem constantsComparison_torusParabolicSize_pos_of_ne {z : SpaceTime}
-    (hz : z ≠ 0) : 0 < torusParabolicSize z := by
-  by_contra hs
-  have hs0 : torusParabolicSize z = 0 :=
-    le_antisymm (le_of_not_gt hs) (torusParabolicSize_nonneg z)
-  have htime : √|z.1| = 0 := by
-    unfold torusParabolicSize at hs0
-    have hnonneg_sp := torusSpatialNorm_nonneg z.2
-    have hnonneg_time := Real.sqrt_nonneg |z.1|
-    linarith
-  have hsp : torusSpatialNorm z.2 = 0 := by
-    unfold torusParabolicSize at hs0
-    have hnonneg := Real.sqrt_nonneg |z.1|
-    linarith
-  have htime' : z.1 = 0 := by
-    have hsq := Real.sq_sqrt (abs_nonneg z.1)
-    have habs : |z.1| = 0 := by
-      calc
-        |z.1| = √|z.1| ^ 2 := hsq.symm
-        _ = 0 := by rw [htime]; norm_num
-    exact abs_eq_zero.mp habs
-  have hcenter : torusCenteredRep z.2 = 0 := by
-    apply (sqNorm3_eq_zero_iff _).mp
-    rw [← torusSpatialNorm_sq]
-    rw [hsp]
-    norm_num
-  have hrep : torusRep z.2 = 0 := by
-    funext i
-    have hi := congrFun hcenter i
-    unfold torusCenteredRep at hi
-    split_ifs at hi with hhalf
-    · have hrepIco := torusRep_mem_Ico z.2 i
-      simp only [Pi.zero_apply] at hi
-      have hi' : torusRep z.2 i = 1 := by linarith
-      have hrepIco' := hrepIco
-      simp only [mem_Ico] at hrepIco'
-      linarith
-    · exact hi
-  have htorus : z.2 = 0 := by
-    rw [← RegularityStructures.PDE.torusProj_torusRep z.2, hrep,
-      RegularityStructures.PDE.torusProj_zero]
-  exact hz (Prod.ext htime' htorus)
-
 private noncomputable def constantsComparisonIntegerBox : Finset (Fin 3 → ℤ) := by
   classical
   exact (Finset.univ.pi (fun _ : Fin 3 => Finset.Icc (-3 : ℤ) 3)).image
@@ -279,7 +236,7 @@ theorem constantsComparison_hairerKernelTorus_abs_le_singularWeight {N : ℕ} :
   refine ⟨C, hC, ?_⟩
   filter_upwards [@Measure.ae_ne SpaceTime _ volume
     (Measure.IsAddHaarMeasure.nullSingletonClass volume) (0 : SpaceTime)] with z hz
-  have hpos := constantsComparison_torusParabolicSize_pos_of_ne hz
+  have hpos := torusParabolicSize_pos_of_ne_zero hz
   by_cases hsmall : torusParabolicSize z ≤ 1
   · simpa [constantsComparisonSingularWeight, hpos, hsmall] using hbound hpos
   · have hlarge : 1 < torusParabolicSize z := lt_of_not_ge hsmall

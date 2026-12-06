@@ -28,18 +28,6 @@ namespace RegularityStructures.Phi43
 def phi43IntegrationSectorF : Submodule ℝ (SymbolF → ℝ) :=
   IntExt.liftedSector SymbolF.old phi43IntegrationSector phi43PlantD
 
-private theorem phi43AbstractIntegration_single_bridge (d : Symbol) :
-    phi43AbstractIntegration (Pi.single d 1) =
-      match d with
-      | .noise => Pi.single .psi 1
-      | .psi => Pi.single .iPsi 1
-      | .psiSq => Pi.single .iPsiSq 1
-      | .psiCube => Pi.single .iPsiCube 1
-      | _ => 0 := by
-  funext i
-  rw [phi43AbstractIntegration_apply_coord]
-  cases d <;> cases i <;> simp
-
 private theorem phi43IntegrationExtensionF_intExt_single (d : Symbol) :
     IntExt.intExt SymbolF.old phi43PlantNew phi43PlantD phi43AbstractIntegration
         (phi43OldEmbF (Pi.single d 1)) =
@@ -61,41 +49,41 @@ private theorem phi43IntegrationExtensionF_intExt_single (d : Symbol) :
     simp [hmem, hnewτ]
   · cases d with
     | one =>
-        simp [phi43AbstractIntegration_single_bridge, phi43IntegrationF_single,
+        simp [phi43AbstractIntegration_single, phi43IntegrationF_single,
           phi43IntegrationSymbolF, hd]
     | noise =>
-        simp [phi43AbstractIntegration_single_bridge, phi43IntegrationF_single,
+        simp [phi43AbstractIntegration_single, phi43IntegrationF_single,
           phi43IntegrationSymbolF, IntExt.liftOld_single hold, hd]
     | x0 =>
-        simp [phi43AbstractIntegration_single_bridge, phi43IntegrationF_single,
+        simp [phi43AbstractIntegration_single, phi43IntegrationF_single,
           phi43IntegrationSymbolF, hd]
     | x i =>
-        simp [phi43AbstractIntegration_single_bridge, phi43IntegrationF_single,
+        simp [phi43AbstractIntegration_single, phi43IntegrationF_single,
           phi43IntegrationSymbolF, hd]
     | xMul p =>
-        simp [phi43AbstractIntegration_single_bridge, phi43IntegrationF_single,
+        simp [phi43AbstractIntegration_single, phi43IntegrationF_single,
           phi43IntegrationSymbolF, hd]
     | psi =>
-        simp [phi43AbstractIntegration_single_bridge, phi43IntegrationF_single,
+        simp [phi43AbstractIntegration_single, phi43IntegrationF_single,
           phi43IntegrationSymbolF, IntExt.liftOld_single hold, hd]
     | iPsi =>
-        simp [phi43AbstractIntegration_single_bridge, phi43IntegrationF_single,
+        simp [phi43AbstractIntegration_single, phi43IntegrationF_single,
           phi43IntegrationSymbolF, hd]
     | psiSq =>
-        simp [phi43AbstractIntegration_single_bridge, phi43IntegrationF_single,
+        simp [phi43AbstractIntegration_single, phi43IntegrationF_single,
           phi43IntegrationSymbolF, IntExt.liftOld_single hold, hd]
     | psiCube =>
-        simp [phi43AbstractIntegration_single_bridge, phi43IntegrationF_single,
+        simp [phi43AbstractIntegration_single, phi43IntegrationF_single,
           phi43IntegrationSymbolF, IntExt.liftOld_single hold, hd]
     | psiX i =>
         exact (hd ((phi43PlantD_mem_iff).2 ⟨.psiX i, rfl⟩)).elim
     | psiSqX i =>
         exact (hd ((phi43PlantD_mem_iff).2 ⟨.psiSqX i, rfl⟩)).elim
     | iPsiSq =>
-        simp [phi43AbstractIntegration_single_bridge, phi43IntegrationF_single,
+        simp [phi43AbstractIntegration_single, phi43IntegrationF_single,
           phi43IntegrationSymbolF, hd]
     | iPsiCube =>
-        simp [phi43AbstractIntegration_single_bridge, phi43IntegrationF_single,
+        simp [phi43AbstractIntegration_single, phi43IntegrationF_single,
           phi43IntegrationSymbolF, hd]
     | iPsiPsi =>
         exact (hd ((phi43PlantD_mem_iff).2 ⟨.iPsiPsi, rfl⟩)).elim
@@ -110,7 +98,7 @@ private theorem phi43IntegrationExtensionF_intExt_single (d : Symbol) :
     | iPsiCubePsiSq =>
         exact (hd ((phi43PlantD_mem_iff).2 ⟨.iPsiCubePsiSq, rfl⟩)).elim
     | iPsiCubeSq =>
-        simp [phi43AbstractIntegration_single_bridge, phi43IntegrationF_single,
+        simp [phi43AbstractIntegration_single, phi43IntegrationF_single,
           phi43IntegrationSymbolF, hd]
 
 theorem phi43IntegrationExtensionF_intExt_old (_κ : Kappa) (a : Symbol → ℝ) :

@@ -27,10 +27,8 @@ namespace RegularityStructures.Phi43
 
 theorem regularisedNoise_exists_unique_of_smoothVersion
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
-    (W : (SpaceTime → ℝ) → Ω → ℝ) (_hW : IsWhiteNoise P W)
+    (W : (SpaceTime → ℝ) → Ω → ℝ)
     (rho : ℝ × (Fin 3 → ℝ) → ℝ) (eps : ℝ)
-    (hPhi : IsSmoothOnSpaceTime (periodise rho eps))
-    (hR : ∃ R : ℝ, ∀ z : SpaceTime, R < |z.1| → periodise rho eps z = 0)
     (hversion : ∃ xi : Ω → SpaceTime → ℝ,
       (∀ w, IsSmoothOnSpaceTime (xi w)) ∧
         ∀ z, Measurable (fun w => xi w z) ∧
@@ -40,7 +38,7 @@ theorem regularisedNoise_exists_unique_of_smoothVersion
         IsRegularisedNoise P W rho eps xi' → ∀ᵐ ω ∂P, xi ω = xi' ω) ∧
       ∀ xi, IsRegularisedNoise P W rho eps xi →
         Measurable (fun p : Ω × SpaceTime => xi p.1 p.2) := by
-  refine ⟨regularisedNoise_exists_of_smoothVersion P W rho eps hPhi hR hversion, ?_, ?_⟩
+  refine ⟨regularisedNoise_exists_of_smoothVersion P W rho eps hversion, ?_, ?_⟩
   · intro xi xi' hxi hxi'
     exact regularisedNoise_indistinguishable P W rho eps xi xi' hxi hxi'
   · intro xi hxi

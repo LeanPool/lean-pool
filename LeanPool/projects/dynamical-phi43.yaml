@@ -1,15 +1,15 @@
 slug: dynamical-phi43
 title: Local convergence of the renormalised dynamical Φ⁴₃ model
 summary: >-
-  Formalizes the smooth-initial-data case of Hairer's Theorem 1.15 on the
-  three-dimensional unit torus, using the semigroup formulation of regularity
-  structures. With explicit renormalisation constants built from the
-  massive heat kernel, the solutions converge in probability in negative-order
-  Hölder–Besov spaces up to the maximal existence time of the limit. The limit
-  is independent of the mollifier. The development includes semigroup
-  reconstruction, Gaussian and Malliavin estimates, model convergence,
-  existence and uniqueness for the regularised equation, and a comparison with
-  the truncated-kernel constants of the source.
+  Formalizes Armstrong’s Theorem A for renormalised dynamical Φ⁴₃ on the
+  three-dimensional unit torus. It adapts Hairer’s Theorem 1.15 to smooth
+  initial data, massive-heat-kernel constants, and convergence directly on
+  fixed compact time windows where the limit survives. The limiting paths
+  lie in the completion of continuous functions for the negative
+  Hölder–Besov norm. The development includes semigroup reconstruction,
+  Gaussian and Malliavin estimates, model convergence, existence and
+  uniqueness for the regularised equation, and comparison with Hairer’s
+  truncated-kernel constants.
 branch: stochastic partial differential equations
 entry_module: LeanPool.DynamicalPhi43
 authors:
@@ -20,6 +20,7 @@ source:
   doi: 10.1007/s00222-014-0505-4
   url: https://github.com/scottnarmstrong/RegularityStructures/tree/280380b2cd1323a557c76c2b7483bd234ff4b651
   github_repo: scottnarmstrong/RegularityStructures
+  statement_url: https://github.com/scottnarmstrong/RegularityStructures/blob/280380b2cd1323a557c76c2b7483bd234ff4b651/docs/statement.pdf
   commit: 280380b2cd1323a557c76c2b7483bd234ff4b651
   announcement_date: '2026-10-25T20:21:41Z'
   announcement_url: https://x.com/scottnarmstrong/status/2114452358444818798
@@ -29,7 +30,6 @@ provenance: AI
 main_declarations:
 - RegularityStructures.Phi43.theoremA
 - RegularityStructures.Phi43.Statements.proposition31
-- RegularityStructures.Phi43.Statements.exists_whiteNoise
 - RegularityStructures.Phi43.Statements.regularisedNoise_exists_unique
 - RegularityStructures.Phi43.Statements.constants_finite
 - RegularityStructures.Phi43.Statements.classicalSolution_exists_unique
@@ -38,31 +38,31 @@ main_declarations:
 main_results:
 - declaration: RegularityStructures.Phi43.theoremA
   source_ref: >-
-    Hairer, Theorem 1.15, smooth-initial-data form with the massive kernel in Armstrong’s Theorem A.
+    Armstrong, docs/statement.pdf, Theorem A. A smooth-data adaptation of
+    Hairer’s Theorem 1.15, whose convergence uses norm-cutoff stopped processes.
   informal: >-
     Given smooth initial data on the unit three-torus, space-time white noise,
     and the classical solutions driven by its mollifications, the explicitly
-    renormalised solutions converge in probability on each compact time window
-    on the event that the limit exists throughout that window. The convergence
-    is in Hölder–Besov regularity η for -2/3 < η < -1/2. For the same underlying
-    noise, any limit for another mollifier has the same lifetime and agrees
-    with this limit before that lifetime, almost surely.
+    renormalised solutions converge in probability on each compact window on the
+    event that the limit survives beyond that window. The convergence is in the
+    Hölder–Besov completion with regularity η for -2/3 < η < -1/2. For the same
+    noise, initial datum and mass, maximal limits from different mollifiers agree
+    almost surely in lifetime and in their paths before that lifetime. At any
+    finite lifetime the Hölder–Besov norm of a maximal limit is unbounded before
+    that time.
 - declaration: RegularityStructures.Phi43.Statements.proposition31
   source_ref: >-
     Armstrong, docs/statement.pdf, Proposition 3.1.
   informal: >-
-    Any two limits of a fixed family of regularised solutions have almost
-    surely equal lifetimes and coincide before their lifetime.
-- declaration: RegularityStructures.Phi43.Statements.exists_whiteNoise
-  source_ref: >-
-    Armstrong, docs/statement.pdf, Lemma 4.1 (W1).
-  informal: Some probability space carries space-time white noise on the cylinder.
+    Two maximal limits for the same family of regularised solutions have almost
+    surely equal lifetimes and coincide before their lifetime. Maximality requires
+    unbounded Hölder–Besov norm before each finite lifetime.
 - declaration: RegularityStructures.Phi43.Statements.regularisedNoise_exists_unique
   source_ref: >-
     Armstrong, docs/statement.pdf, Lemma 4.1 (W2) and Definition 2.4.
   informal: >-
-    For an admissible mollifier and a scale in (0, 1], the regularisation of
-    space-time white noise exists, is jointly measurable, and is unique up to
+    Given space-time white noise, an admissible mollifier, and a scale in (0, 1],
+    the regularised noise exists, is jointly measurable, and is unique up to
     indistinguishability.
 - declaration: RegularityStructures.Phi43.Statements.constants_finite
   source_ref: >-

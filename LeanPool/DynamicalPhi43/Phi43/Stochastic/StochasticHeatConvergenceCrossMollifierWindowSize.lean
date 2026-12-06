@@ -171,7 +171,7 @@ private theorem window_rpow_moment_bound
     _ ≤ 1 + ENNReal.ofReal C₀ := add_le_add_right (hbound hW hε hε1 X hXm hX) _
     _ = ENNReal.ofReal (1 + C₀) := by rw [ENNReal.ofReal_add zero_le_one hC₀, ENNReal.ofReal_one]
 
-private theorem window_iSup_eq (T : ℝ) (hT : 1 ≤ T) (F : ℝ → ℝ≥0∞) :
+theorem timeWindow_iSup_eq (T : ℝ) (hT : 1 ≤ T) (F : ℝ → ℝ≥0∞) :
     (⨆ t ∈ Set.Icc (-1 : ℝ) (T + 1), F t) =
       ⨆ u : UnitInterval, F ((T + 2) * u - 1) := by
   have hL : 0 < T + 2 := by linarith only [hT]
@@ -206,7 +206,7 @@ theorem stationaryField_version_window_size_moment_bound_uniform
   obtain ⟨C, hC, hb⟩ := window_rpow_moment_bound ρ hρ η hη p (Nat.cast_nonneg _) T hT
   refine ⟨C, hC, ?_⟩
   intro Ω _ P W hW ε hε hε1 X hXm hX
-  simp_rw [window_iSup_eq T hT]
+  simp_rw [timeWindow_iSup_eq T hT]
   simpa only [ENNReal.rpow_natCast] using hb hW hε hε1 X hXm hX
 
 end RegularityStructures.Phi43

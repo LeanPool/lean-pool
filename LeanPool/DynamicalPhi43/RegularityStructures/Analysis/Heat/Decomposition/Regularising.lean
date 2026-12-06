@@ -8,10 +8,9 @@ module
 public import LeanPool.DynamicalPhi43.RegularityStructures.Analysis.Heat.Decomposition.Moment
 
 /-!
-# The heat kernel decomposition satisfies Assumption 5.1 with `β = 2`
+# Bounds for the dyadic heat-kernel decomposition
 
-`isRegularisingDecomposition_heatShell : IsRegularisingDecomposition (fun n x y => heatShell n (x -
-y)) 2`.
+The heat shells satisfy the derivative and moment estimates for the order-two kernel.
 
 Source: Hairer, arXiv:1303.5113v4, Lemma 5.5 and Assumption 5.1 ((5.3)–(5.5)).
 -/

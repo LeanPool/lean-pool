@@ -30,27 +30,6 @@ open scoped ENNReal
 
 namespace RegularityStructures.Phi43
 
-private theorem window_iSup_eq (T : ℝ) (hT : 1 ≤ T) (F : ℝ → ℝ≥0∞) :
-    (⨆ t ∈ Set.Icc (-1 : ℝ) (T + 1), F t) =
-      ⨆ u : UnitInterval, F ((T + 2) * u - 1) := by
-  have hL : 0 < T + 2 := by linarith only [hT]
-  apply le_antisymm
-  · refine iSup₂_le fun t ht => ?_
-    let u : UnitInterval := ⟨(t + 1) / (T + 2),
-      (div_nonneg (by linarith only [ht.1]) hL.le),
-      (div_le_one hL).mpr (by linarith only [ht.2])⟩
-    have he : (T + 2) * (u : ℝ) - 1 = t := by
-      dsimp [u]
-      rw [mul_div_cancel₀ _ hL.ne']
-      ring
-    exact he ▸ le_iSup (fun v : UnitInterval => F ((T + 2) * v - 1)) u
-  · refine iSup_le fun u => le_iSup₂_of_le ((T + 2) * u - 1) ?_ le_rfl
-    constructor
-    · have h := mul_nonneg hL.le u.property.1
-      linarith only [h]
-    · have h := mul_le_mul_of_nonneg_left u.property.2 hL.le
-      linarith only [h]
-
 private def windowPath (η : NegExponent) (T : ℝ) (f : C(ℝ, C(Torus3, ℝ))) :
     C(UnitInterval, HolderBesov η) :=
   stochasticHeatBesovPath η (T + 2)
@@ -66,14 +45,14 @@ private theorem window_size_eq_enorm (η : NegExponent) (T : ℝ) (hT : 1 ≤ T)
     (f : C(ℝ, C(Torus3, ℝ))) :
     (⨆ t ∈ Set.Icc (-1 : ℝ) (T + 1), holderBesovENorm η (f t)) =
       ‖windowPath η T f‖ₑ := by
-  rw [window_iSup_eq T hT, windowPath, enorm_stochasticHeatBesovPath]
+  rw [timeWindow_iSup_eq T hT, windowPath, enorm_stochasticHeatBesovPath]
   rfl
 
 private theorem window_dist_eq_enorm (η : NegExponent) (T : ℝ) (hT : 1 ≤ T)
     (f g : C(ℝ, C(Torus3, ℝ))) :
     (⨆ t ∈ Set.Icc (-1 : ℝ) (T + 1), holderBesovENorm η (f t - g t)) =
       ‖windowPath η T f - windowPath η T g‖ₑ := by
-  rw [window_iSup_eq T hT, windowPath, windowPath, enorm_stochasticHeatBesovPath_sub]
+  rw [timeWindow_iSup_eq T hT, windowPath, windowPath, enorm_stochasticHeatBesovPath_sub]
   rfl
 
 private theorem potential_version

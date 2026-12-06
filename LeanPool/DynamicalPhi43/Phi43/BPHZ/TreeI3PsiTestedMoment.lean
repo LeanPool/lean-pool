@@ -61,36 +61,36 @@ theorem hairerI3PsiField_pair_integrable_bound (N : ℕ) (hρ : IsMollifier ρ) 
     (integrable_hairerKernelTorus_sub N z).sub (integrable_hairerKernelTorus_sub N x)
   have hdata := fun q : SpaceTime × SpaceTime =>
     hairerPsiWickCube_pair_data N hρ hε hε hW hξ hξ q.1 y q.2 y'
-  have hY := measurable_hairerPsiWickCubeField_uncurry N hξ
+  have hY := measurable_hairerPsiWickCube_uncurry N hξ
   have ha := measurable_hairerPsiField_apply N hξ y
   have hb := measurable_hairerPsiField_apply N hξ y'
   have hi := fun q : SpaceTime × SpaceTime => (hdata q).1
-  have hM : ∀ q : SpaceTime × SpaceTime, ∫ ω, |hairerPsiWickCubeField N ρ ε ξ ω q.1 *
-      hairerPsiField N ξ ω y * (hairerPsiWickCubeField N ρ ε ξ ω q.2 *
+  have hM : ∀ q : SpaceTime × SpaceTime, ∫ ω, |hairerPsiWickCube N ρ ε ξ ω q.1 *
+      hairerPsiField N ξ ω y * (hairerPsiWickCube N ρ ε ξ ω q.2 *
         hairerPsiField N ξ ω y')| ∂P ≤ 42 * hairerWickConstant N ρ ε ^ 4 := by
     intro q
     have := (hdata q).2.1
     rwa [max_self] at this
   have hF := integrable_testedPair_integrand hY hY ha hb (hg y) (hg y') hi hM
   set G : Ω → SpaceTime × SpaceTime → ℝ := fun ω q => (g y q.1 * g y' q.2) *
-    (hairerPsiWickCubeField N ρ ε ξ ω q.1 * hairerPsiField N ξ ω y *
-      (hairerPsiWickCubeField N ρ ε ξ ω q.2 * hairerPsiField N ξ ω y')) with hGdef
+    (hairerPsiWickCube N ρ ε ξ ω q.1 * hairerPsiField N ξ ω y *
+      (hairerPsiWickCube N ρ ε ξ ω q.2 * hairerPsiField N ξ ω y')) with hGdef
   have hsq : ∀ ω, hairerI3PsiField N ρ ε ξ x ω y * hairerI3PsiField N ρ ε ξ x ω y' =
       ∫ q : SpaceTime × SpaceTime, G ω q := by
     intro ω
     have h := integral_prod_mul (μ := (volume : Measure SpaceTime)) (ν := volume)
-      (fun w => g y w * hairerPsiWickCubeField N ρ ε ξ ω w)
-      (fun w => g y' w * hairerPsiWickCubeField N ρ ε ξ ω w)
+      (fun w => g y w * hairerPsiWickCube N ρ ε ξ ω w)
+      (fun w => g y' w * hairerPsiWickCube N ρ ε ξ ω w)
     have h2 : ∫ q : SpaceTime × SpaceTime, G ω q =
-        (∫ q : SpaceTime × SpaceTime, (g y q.1 * hairerPsiWickCubeField N ρ ε ξ ω q.1) *
-          (g y' q.2 * hairerPsiWickCubeField N ρ ε ξ ω q.2)) *
+        (∫ q : SpaceTime × SpaceTime, (g y q.1 * hairerPsiWickCube N ρ ε ξ ω q.1) *
+          (g y' q.2 * hairerPsiWickCube N ρ ε ξ ω q.2)) *
           (hairerPsiField N ξ ω y * hairerPsiField N ξ ω y') := by
       rw [← integral_mul_const]
       exact integral_congr_ae (Filter.Eventually.of_forall fun q => by simp only [hGdef]; ring)
-    rw [h2, show (∫ q : SpaceTime × SpaceTime, (g y q.1 * hairerPsiWickCubeField N ρ ε ξ ω q.1) *
-      (g y' q.2 * hairerPsiWickCubeField N ρ ε ξ ω q.2)) =
-        (∫ w, g y w * hairerPsiWickCubeField N ρ ε ξ ω w) *
-          ∫ w, g y' w * hairerPsiWickCubeField N ρ ε ξ ω w from h]
+    rw [h2, show (∫ q : SpaceTime × SpaceTime, (g y q.1 * hairerPsiWickCube N ρ ε ξ ω q.1) *
+      (g y' q.2 * hairerPsiWickCube N ρ ε ξ ω q.2)) =
+        (∫ w, g y w * hairerPsiWickCube N ρ ε ξ ω w) *
+          ∫ w, g y' w * hairerPsiWickCube N ρ ε ξ ω w from h]
     simp only [hairerI3PsiField, hgdef]
     ring
   have hFint : Integrable (fun ω => ∫ q : SpaceTime × SpaceTime, G ω q) P :=
@@ -113,8 +113,8 @@ theorem hairerI3PsiField_pair_integrable_bound (N : ℕ) (hρ : IsMollifier ρ) 
           (Filter.Eventually.of_forall fun q => ?_)
         · exact ((hg y).abs.mul_prod (hg y').abs).mul_const _
         · have e : ∫ ω, ‖G ω q‖ ∂P = |g y q.1| * |g y' q.2| * ∫ ω,
-              |hairerPsiWickCubeField N ρ ε ξ ω q.1 * hairerPsiField N ξ ω y *
-                (hairerPsiWickCubeField N ρ ε ξ ω q.2 * hairerPsiField N ξ ω y')| ∂P := by
+              |hairerPsiWickCube N ρ ε ξ ω q.1 * hairerPsiField N ξ ω y *
+                (hairerPsiWickCube N ρ ε ξ ω q.2 * hairerPsiField N ξ ω y')| ∂P := by
             rw [← integral_const_mul]
             refine integral_congr_ae (Filter.Eventually.of_forall fun ω => ?_)
             simp only [hGdef, Real.norm_eq_abs]

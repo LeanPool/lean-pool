@@ -1131,7 +1131,6 @@ public import LeanPool.DynamicalPhi43.Phi43Statements.Proposition31
 public import LeanPool.DynamicalPhi43.Phi43Statements.RegularisedNoiseExistsUnique
 public import LeanPool.DynamicalPhi43.Phi43Statements.Steps.ClosureNormEquiv
 public import LeanPool.DynamicalPhi43.Phi43Statements.Steps.ConstantsComparison
-public import LeanPool.DynamicalPhi43.Phi43Statements.WhiteNoiseExists
 public import LeanPool.DynamicalPhi43.RegularityStructures.Abstract.Datum.Bound
 public import LeanPool.DynamicalPhi43.RegularityStructures.Abstract.Datum.BoundAux
 public import LeanPool.DynamicalPhi43.RegularityStructures.Abstract.Datum.Combinatorics
@@ -1758,14 +1757,12 @@ public import LeanPool.DynamicalPhi43.RegularityStructures.Probability.GaussianP
 public import LeanPool.DynamicalPhi43.RegularityStructures.Probability.GaussianPoincareSlices
 public import LeanPool.DynamicalPhi43.RegularityStructures.Probability.GaussianPolynomial
 public import LeanPool.DynamicalPhi43.RegularityStructures.Probability.GaussianPolynomialAlgebra
-public import LeanPool.DynamicalPhi43.RegularityStructures.Probability.GaussianSequence
 public import LeanPool.DynamicalPhi43.RegularityStructures.Probability.GaussianStein
 public import LeanPool.DynamicalPhi43.RegularityStructures.Probability.GaussianSteinGrowth
 public import LeanPool.DynamicalPhi43.RegularityStructures.Probability.GaussianSteinSolutionGrowth
 public import LeanPool.DynamicalPhi43.RegularityStructures.Probability.GaussianTail
 public import LeanPool.DynamicalPhi43.RegularityStructures.Probability.GaussianTailBound
 public import LeanPool.DynamicalPhi43.RegularityStructures.Probability.GaussianVector
-public import LeanPool.DynamicalPhi43.RegularityStructures.Probability.Isonormal
 public import LeanPool.DynamicalPhi43.RegularityStructures.Probability.Isserlis
 public import LeanPool.DynamicalPhi43.RegularityStructures.Probability.KolmogorovChentsovApproximation
 public import LeanPool.DynamicalPhi43.RegularityStructures.Probability.KolmogorovChentsovBorelCantelli
@@ -1895,7 +1892,6 @@ public import LeanPool.DynamicalPhi43.RegularityStructures.Probability.SpaceTime
 public import LeanPool.DynamicalPhi43.RegularityStructures.Probability.SpectralGap
 public import LeanPool.DynamicalPhi43.RegularityStructures.Probability.Tensorization
 public import LeanPool.DynamicalPhi43.RegularityStructures.Probability.WhiteNoise
-public import LeanPool.DynamicalPhi43.RegularityStructures.Probability.WhiteNoiseExists
 public import LeanPool.DynamicalPhi43.RegularityStructures.Statements.Defs.IsContinuousRandomModelOn
 public import LeanPool.DynamicalPhi43.RegularityStructures.Statements.Defs.IsContinuousRandomModelWithFieldsOn
 public import LeanPool.DynamicalPhi43.RegularityStructures.Statements.Defs.IsMassivePotential

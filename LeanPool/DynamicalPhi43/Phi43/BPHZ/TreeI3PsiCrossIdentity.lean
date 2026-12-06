@@ -49,13 +49,13 @@ for the expectation. -/
 theorem hairerPsiWickCube_pair_data_cross (N : ℕ) (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ')
     (hε : 0 < ε) (hε' : 0 < ε') (hW : IsWhiteNoise P W) (hξ : IsRegularisedNoise P W ρ ε ξ)
     (hξ' : IsRegularisedNoise P W ρ' ε' ξ') (w y w' y' : SpaceTime) :
-    Integrable (fun ω => hairerPsiWickCubeField N ρ ε ξ ω w * hairerPsiField N ξ ω y *
-      (hairerPsiWickCubeField N ρ' ε' ξ' ω w' * hairerPsiField N ξ' ω y')) P ∧
-    ∫ ω, |hairerPsiWickCubeField N ρ ε ξ ω w * hairerPsiField N ξ ω y *
-      (hairerPsiWickCubeField N ρ' ε' ξ' ω w' * hairerPsiField N ξ' ω y')| ∂P ≤
+    Integrable (fun ω => hairerPsiWickCube N ρ ε ξ ω w * hairerPsiField N ξ ω y *
+      (hairerPsiWickCube N ρ' ε' ξ' ω w' * hairerPsiField N ξ' ω y')) P ∧
+    ∫ ω, |hairerPsiWickCube N ρ ε ξ ω w * hairerPsiField N ξ ω y *
+      (hairerPsiWickCube N ρ' ε' ξ' ω w' * hairerPsiField N ξ' ω y')| ∂P ≤
       42 * (max (hairerWickConstant N ρ ε) (hairerWickConstant N ρ' ε')) ^ 4 ∧
-    ∫ ω, hairerPsiWickCubeField N ρ ε ξ ω w * hairerPsiField N ξ ω y *
-      (hairerPsiWickCubeField N ρ' ε' ξ' ω w' * hairerPsiField N ξ' ω y') ∂P =
+    ∫ ω, hairerPsiWickCube N ρ ε ξ ω w * hairerPsiField N ξ ω y *
+      (hairerPsiWickCube N ρ' ε' ξ' ω w' * hairerPsiField N ξ' ω y') ∂P =
       i3PsiBlockKernel (hairerCovariance N ρ ε) (hairerCrossCovarianceTwo N ρ ε ρ' ε')
         (hairerCovariance N ρ' ε') (hairerCrossCovarianceTwo N ρ ε ρ' ε')
         (hairerCrossCovarianceTwo N ρ ε ρ' ε') (hairerCrossCovarianceTwo N ρ ε ρ' ε')
@@ -69,8 +69,8 @@ theorem hairerPsiWickCube_pair_data_cross (N : ℕ) (hρ : IsMollifier ρ) (hρ'
       ← hairerWickConstant_eq_covariance_zero]
   have hmom := h.integrable_and_abs_integral_wick_three_le hD 0 1 2 3
   have hform := integral_wick_three_mul_X_mul_wick_three_mul_X h 0 1 2 3
-  have e : ∀ ω, hairerPsiWickCubeField N ρ ε ξ ω w * hairerPsiField N ξ ω y *
-      (hairerPsiWickCubeField N ρ' ε' ξ' ω w' * hairerPsiField N ξ' ω y') =
+  have e : ∀ ω, hairerPsiWickCube N ρ ε ξ ω w * hairerPsiField N ξ ω y *
+      (hairerPsiWickCube N ρ' ε' ξ' ω w' * hairerPsiField N ξ' ω y') =
       wickMonomial (fun i j => hairerCrossCovarianceTwo N (![ρ, ρ, ρ', ρ'] i) (![ε, ε, ε', ε'] i)
         (![ρ, ρ, ρ', ρ'] j) (![ε, ε, ε', ε'] j) (![w, y, w', y'] i - ![w, y, w', y'] j))
         (List.replicate 3 0) (fun i => hairerPsiField N (![ξ, ξ, ξ', ξ'] i) ω (![w, y, w', y'] i))
@@ -83,7 +83,7 @@ theorem hairerPsiWickCube_pair_data_cross (N : ℕ) (hρ : IsMollifier ρ) (hρ'
     rw [show List.replicate 3 (0 : Fin 4) = [0, 0, 0] from rfl,
       show List.replicate 3 (2 : Fin 4) = [2, 2, 2] from rfl, wickMonomial_triple_self,
       wickMonomial_triple_self]
-    simp [hairerPsiWickCubeField, hairerCrossCovarianceTwo_self, hairerCrossCovariance_self,
+    simp [hairerPsiWickCube, hairerCrossCovarianceTwo_self, hairerCrossCovariance_self,
       ← hairerWickConstant_eq_covariance_zero]
     ring
   simp only [e]
@@ -99,8 +99,8 @@ theorem hairerPsiWickCube_testedPair_integral_cross (N : ℕ) (hρ : IsMollifier
     (hρ' : IsMollifier ρ') (hε : 0 < ε) (hε' : 0 < ε') (hW : IsWhiteNoise P W)
     (hξ : IsRegularisedNoise P W ρ ε ξ) (hξ' : IsRegularisedNoise P W ρ' ε' ξ')
     {g g' : SpaceTime → ℝ} (hg : Integrable g) (hg' : Integrable g') (y y' : SpaceTime) :
-    ∫ ω, ((∫ w, g w * hairerPsiWickCubeField N ρ ε ξ ω w) * hairerPsiField N ξ ω y) *
-        ((∫ w, g' w * hairerPsiWickCubeField N ρ' ε' ξ' ω w) * hairerPsiField N ξ' ω y') ∂P =
+    ∫ ω, ((∫ w, g w * hairerPsiWickCube N ρ ε ξ ω w) * hairerPsiField N ξ ω y) *
+        ((∫ w, g' w * hairerPsiWickCube N ρ' ε' ξ' ω w) * hairerPsiField N ξ' ω y') ∂P =
       ∫ w, ∫ w', g w * g' w' * i3PsiBlockKernel (hairerCovariance N ρ ε)
         (hairerCrossCovarianceTwo N ρ ε ρ' ε') (hairerCovariance N ρ' ε')
         (hairerCrossCovarianceTwo N ρ ε ρ' ε') (hairerCrossCovarianceTwo N ρ ε ρ' ε')
@@ -108,8 +108,8 @@ theorem hairerPsiWickCube_testedPair_integral_cross (N : ℕ) (hρ : IsMollifier
   have := hW.isProbabilityMeasure
   have hdata := fun q : SpaceTime × SpaceTime =>
     hairerPsiWickCube_pair_data_cross N hρ hρ' hε hε' hW hξ hξ' q.1 y q.2 y'
-  have hY := measurable_hairerPsiWickCubeField_uncurry N hξ
-  have hY' := measurable_hairerPsiWickCubeField_uncurry N hξ'
+  have hY := measurable_hairerPsiWickCube_uncurry N hξ
+  have hY' := measurable_hairerPsiWickCube_uncurry N hξ'
   have ha := measurable_hairerPsiField_apply N hξ y
   have hb := measurable_hairerPsiField_apply N hξ' y'
   have hi := fun q : SpaceTime × SpaceTime => (hdata q).1
@@ -117,8 +117,8 @@ theorem hairerPsiWickCube_testedPair_integral_cross (N : ℕ) (hρ : IsMollifier
   have hfub := integral_testedPair_eq hY hY' ha hb hg hg' hi hM
   have hexp := integrable_testedPair_expectation hY hY' ha hb hg hg' hi hM
   have hpt : ∀ q : SpaceTime × SpaceTime, g q.1 * g' q.2 *
-      ∫ ω, hairerPsiWickCubeField N ρ ε ξ ω q.1 * hairerPsiField N ξ ω y *
-        (hairerPsiWickCubeField N ρ' ε' ξ' ω q.2 * hairerPsiField N ξ' ω y') ∂P =
+      ∫ ω, hairerPsiWickCube N ρ ε ξ ω q.1 * hairerPsiField N ξ ω y *
+        (hairerPsiWickCube N ρ' ε' ξ' ω q.2 * hairerPsiField N ξ' ω y') ∂P =
       g q.1 * g' q.2 * i3PsiBlockKernel (hairerCovariance N ρ ε)
         (hairerCrossCovarianceTwo N ρ ε ρ' ε') (hairerCovariance N ρ' ε')
         (hairerCrossCovarianceTwo N ρ ε ρ' ε') (hairerCrossCovarianceTwo N ρ ε ρ' ε')

@@ -24,13 +24,6 @@ open MeasureTheory Set
 
 namespace RegularityStructures
 
-theorem torusParabolicSize_neg_le_two_mul (w : SpaceTime) :
-    torusParabolicSize (-w) ≤ 2 * torusParabolicSize w := by
-  unfold torusParabolicSize
-  change √|(-w.1)| + torusSpatialNorm (-w.2) ≤ 2 * (√|w.1| + torusSpatialNorm w.2)
-  rw [abs_neg]
-  nlinarith [torusSpatialNorm_neg_le w.2, Real.sqrt_nonneg |w.1|, torusSpatialNorm_nonneg w.2]
-
 theorem torusParabolicSize_add_le_four_mul (u h : SpaceTime) :
     torusParabolicSize (u + h) ≤ 4 * (torusParabolicSize u + torusParabolicSize h) := by
   have := torusParabolicSize_sub_le (u + h) u
@@ -45,39 +38,6 @@ theorem torusParabolicSize_sub_le_eight_mul (z w : SpaceTime) :
   have := torusParabolicSize_nonneg z
   have := torusParabolicSize_nonneg w
   nlinarith
-
-theorem eq_zero_of_torusParabolicSize_eq_zero {z : SpaceTime}
-    (h : torusParabolicSize z = 0) : z = 0 := by
-  have h1 : 0 ≤ √|z.1| := Real.sqrt_nonneg _
-  have h2 := torusSpatialNorm_nonneg z.2
-  have ht : √|z.1| = 0 := by
-    unfold torusParabolicSize at h
-    linarith
-  have hs : torusSpatialNorm z.2 = 0 := by
-    unfold torusParabolicSize at h
-    linarith
-  have ht' : z.1 = 0 := by
-    have := (Real.sqrt_eq_zero (abs_nonneg _)).1 ht
-    exact abs_eq_zero.1 this
-  have hsq : sqNorm3 (torusCenteredRep z.2) = 0 := by
-    have := torusSpatialNorm_sq z.2
-    rw [hs] at this
-    linarith
-  have hc : torusCenteredRep z.2 = 0 := by
-    funext i
-    have hnn : ∀ j ∈ Finset.univ, 0 ≤ torusCenteredRep z.2 j ^ 2 := fun j _ => sq_nonneg _
-    have := (Finset.sum_eq_zero_iff_of_nonneg hnn).1 hsq i (Finset.mem_univ i)
-    simpa using this
-  have hx : z.2 = 0 := by
-    rw [← torusProj_torusCenteredRep z.2, hc]
-    funext i
-    rfl
-  exact Prod.ext ht' hx
-
-theorem torusParabolicSize_pos_of_ne_zero {z : SpaceTime} (hz : z ≠ 0) :
-    0 < torusParabolicSize z :=
-  lt_of_le_of_ne (torusParabolicSize_nonneg z)
-    (fun h => hz (eq_zero_of_torusParabolicSize_eq_zero h.symm))
 
 theorem ae_torusParabolicSize_pos_spaceTime :
     ∀ᵐ w : SpaceTime ∂volume, 0 < torusParabolicSize w := by

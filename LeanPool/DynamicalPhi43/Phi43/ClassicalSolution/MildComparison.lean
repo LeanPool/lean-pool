@@ -5,7 +5,16 @@ Authors: Scott Armstrong
 -/
 module
 
-public import LeanPool.DynamicalPhi43.Phi43.ClassicalSolution.MeasurableStability
+import LeanPool.DynamicalPhi43.RegularityStructures.PDE.TorusLift
+public import LeanPool.DynamicalPhi43.Phi43.ClassicalSolution.MeasurableSupport
+public import LeanPool.DynamicalPhi43.Phi43.ClassicalSolution.CubicMonotonicity
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.Topology.Order.Compact
 
 /-!
 # Finite-window comparison for the cubic bootstrap

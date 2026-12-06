@@ -33,12 +33,7 @@ theorem phi43AbstractIntegration_apply (a : Symbol → ℝ) :
     phi43AbstractIntegration a =
       phi43CoordinateEquiv (integration (phi43CoordinateEquiv.symm a)) := rfl
 
-private theorem phi43CoordinateEquiv_symm_single (τ : Symbol) :
-    phi43CoordinateEquiv.symm (Pi.single τ 1) = basis τ := by
-  apply phi43CoordinateEquiv.injective
-  simp [phi43CoordinateEquiv_basis]
-
-private theorem phi43AbstractIntegration_single (τ : Symbol) :
+theorem phi43AbstractIntegration_single (τ : Symbol) :
     phi43AbstractIntegration (Pi.single τ 1) =
       match τ with
       | .noise => Pi.single .psi 1

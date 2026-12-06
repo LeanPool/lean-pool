@@ -25,11 +25,6 @@ open Set
 
 namespace RegularityStructures.Phi43
 
-private theorem coord_symm_single_renormalised_growth (τ : Symbol) :
-    phi43CoordinateEquiv.symm (Pi.single τ 1) = basis τ := by
-  apply phi43CoordinateEquiv.injective
-  simp [phi43CoordinateEquiv_basis]
-
 private theorem positive_bounds_renormalised (N : ℕ) (κ : Kappa)
     (noise : CanonicalNoise) (Cg : ℝ) (q : ℕ)
     (hg : ∀ k : ℕ, k ≤ 4 → ∀ z : ParabolicSpace,
@@ -52,7 +47,7 @@ private theorem positive_bounds_renormalised (N : ℕ) (κ : Kappa)
   refine ⟨∑ τ, K τ, Finset.sum_nonneg (fun τ _ => hK0 τ), r, ?_⟩
   intro τ hτ0 hτγ t ht x
   rw [canonicalRenormalisedModel_regPi N κ noise Cg q hg C x _ ht.1,
-    coord_symm_single_renormalised_growth]
+    phi43CoordinateEquiv_symm_single]
   have hx0 : 0 ≤ (1 + parabolicNorm x) ^ r :=
     pow_nonneg (by linarith [parabolicNorm_nonneg x]) _
   have hbn : homogeneity κ τ ≤ (n : ℝ) := by
@@ -102,7 +97,7 @@ private theorem bounded_growth_renormalised (N : ℕ) (κ : Kappa)
   refine ⟨D * max M 0, mul_nonneg hD0 (le_max_right _ _), a + b, ?_⟩
   intro τ t ht x
   rw [canonicalRenormalisedModel_regPi N κ noise Cg q hg C x _ ht.1,
-    coord_symm_single_renormalised_growth]
+    phi43CoordinateEquiv_symm_single]
   have hb (y : ParabolicSpace) :
       |(hairerCanonicalData (κ := κ) N noise).renormalisedExtensionPi C x
           (basis τ) y| ≤

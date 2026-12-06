@@ -5,6 +5,7 @@ Authors: Scott Armstrong
 -/
 module
 
+import LeanPool.DynamicalPhi43.RegularityStructures.PDE.TorusLift
 public import LeanPool.DynamicalPhi43.Phi43.ClassicalSolution.CubicMonotonicity
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
@@ -38,16 +39,6 @@ open scoped ContDiff
 open scoped Topology
 
 namespace RegularityStructures.Phi43
-
-private theorem torusProj_update_add_period (i : Fin 3) (y : Fin 3 → ℝ) :
-    torusProj (Function.update y i (y i + 1)) = torusProj y := by
-  funext j
-  by_cases h : j = i
-  · subst j
-    simp only [torusProj]
-    simp [Function.update]
-  · change ((Function.update y i (y i + 1)) j : UnitAddCircle) = (y j : UnitAddCircle)
-    simp [Function.update, h]
 
 private theorem contDiff_insertNth {F : (Fin 3 → ℝ) → ℝ} (hF : ContDiff ℝ 2 F)
     (i : Fin 3) (x : Fin 2 → ℝ) :
@@ -705,7 +696,7 @@ theorem classicalSolution_unique (c : ℝ) {f : SpaceTime → ℝ}
   have hperiod : ∀ (t : ℝ) (i : Fin 3) (y : Fin 3 → ℝ),
       W (t, Function.update y i (y i + 1)) = W (t, y) := by
     intro t i y
-    simp only [W, U, V, torusProj_update_add_period]
+    simp only [W, U, V, RegularityStructures.PDE.torusProj_update_add_period]
   have htorus : Continuous torusProj :=
     continuous_pi fun i => (AddCircle.continuous_mk' (1 : ℝ)).comp (continuous_apply i)
   have hmap : Continuous (fun p : ℝ × (Fin 3 → ℝ) => (p.1, torusProj p.2)) :=

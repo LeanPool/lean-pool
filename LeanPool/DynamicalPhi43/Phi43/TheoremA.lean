@@ -17,8 +17,8 @@ public import LeanPool.DynamicalPhi43.RegularityStructures.Probability.ModelKolm
 /-!
 # Proof of Theorem A
 
-The theorem `RegularityStructures.Phi43.theoremA` has exactly the statement
-`Statements.theoremA` of Theorem A in `Phi43Statements.TheoremA`. It is
+The theorem `RegularityStructures.Phi43.theoremA` has the same statement as
+`Statements.theoremA` in the upstream module `Phi43Statements.TheoremA`. It is
 `theoremA_of_kolmogorov_modelNorm` (the deterministic Φ⁴₃ solution map, the convergence of the
 BPHZ models, the identification of the renormalised equation, and the maximality and
 mollifier-independence arguments) applied to the Kolmogorov criterion for model norms,
@@ -32,8 +32,12 @@ namespace RegularityStructures.Phi43
 open MeasureTheory Set
 open scoped ENNReal
 
-/-- **Theorem A**: local well-posedness and convergence of the renormalised `Φ⁴₃` equation on `T³`
-[Hai14, Theorem 1.15]. -/
+/-- **Armstrong's Theorem A**, the smooth-data local limit of the renormalised `Φ⁴₃` equation
+on `T³`. It uses the massive heat kernel and the completion of continuous functions for the
+negative Hölder–Besov norm. On a fixed window the deviation event includes survival beyond
+the window. A finite lifetime requires the norm to be unbounded before that lifetime.
+
+Hairer's Theorem 1.15 uses norm-cutoff stopped processes and permits rough initial data. -/
 theorem theoremA :
     ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (W : (SpaceTime → ℝ) → Ω → ℝ) (_hW : IsWhiteNoise P W)

@@ -57,8 +57,6 @@ private lemma hasDerivAt_gaussianPDFReal_zero_one (x : ℝ) :
 
 theorem gaussian_integration_by_parts_one_dimensional {f : ℝ → ℝ}
     (hcont : ContDiff ℝ 1 f)
-    (_hgrowth : ∃ C : ℝ, ∃ N : ℕ, 0 ≤ C ∧
-      ∀ x : ℝ, |f x| + ‖fderiv ℝ f x‖ ≤ C * (1 + ‖x‖) ^ N)
     (hint_f : Integrable (fun x : ℝ => f x * gaussianPDFReal 0 1 x))
     (hint_deriv : Integrable (fun x : ℝ => fderiv ℝ f x 1 * gaussianPDFReal 0 1 x))
     (hint_x : Integrable (fun x : ℝ => x * f x * gaussianPDFReal 0 1 x)) :

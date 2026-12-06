@@ -16,9 +16,9 @@ import LeanPool.DynamicalPhi43.Phi43.Stochastic.StochasticHeatConvergenceWindowI
 /-!
 # The smooth modification for a periodised mollifier
 
-This module assembles the finite-window Fourier certificates into the exact W2 statement.  The
-countable window patching is the formal counterpart of the local construction in Hairer (2014),
-Theorem 1.15 and Definition 2.4.
+This module assembles the finite-window Fourier certificates into Armstrong's Lemma 4.1 (W2),
+using the regularised-noise predicate from Definition 2.4 of his statement. The proof constructs
+the smooth version by patching the Fourier expansions on a countable family of time windows.
 -/
 
 @[expose] public noncomputable section
@@ -269,8 +269,7 @@ theorem regularisedNoise_exists_unique {Ω : Type*} [MeasurableSpace Ω]
     ⟨xi, hxi_smooth, by
       intro z
       simpa [Y] using hxi_eq z⟩
-  exact regularisedNoise_exists_unique_of_smoothVersion P W hW rho eps hPhi
-    ⟨R, hR⟩ hversion
+  exact regularisedNoise_exists_unique_of_smoothVersion P W rho eps hversion
 
 end RegularityStructures.Phi43
 

@@ -25,23 +25,13 @@ namespace RegularityStructures.Phi43
 
 open RegularityStructures
 
-private theorem pairing_size_neg_le (w : SpaceTime) :
-    torusParabolicSize (-w) ≤ 2 * torusParabolicSize w := by
-  unfold torusParabolicSize
-  change √|(-w.1)| + torusSpatialNorm (-w.2) ≤ 2 * (√|w.1| + torusSpatialNorm w.2)
-  rw [abs_neg]
-  have := torusSpatialNorm_neg_le w.2
-  have := Real.sqrt_nonneg |w.1|
-  have := torusSpatialNorm_nonneg w.2
-  linarith
-
 private theorem pairing_reflect {F : SpaceTime → ℝ} {B a : ℝ} (hB : 0 ≤ B) (ha : 0 ≤ a)
     (hF : ∀ v, 0 < torusParabolicSize v → |F v| ≤ B * torusParabolicSize v ^ (-a)) :
     ∀ w, 0 < torusParabolicSize w →
       |F (-w)| ≤ 2 ^ a * B * torusParabolicSize w ^ (-a) := by
   intro w hw
   have h2 : torusParabolicSize w ≤ 2 * torusParabolicSize (-w) := by
-    simpa using pairing_size_neg_le (-w)
+    simpa using torusParabolicSize_neg_le_two_mul (-w)
   have hw' : 0 < torusParabolicSize (-w) := by linarith
   have h3 : torusParabolicSize (-w) ^ (-a) ≤ 2 ^ a * torusParabolicSize w ^ (-a) := by
     have h4 : torusParabolicSize w / 2 ≤ torusParabolicSize (-w) := by linarith

@@ -23,16 +23,6 @@ open MeasureTheory
 
 namespace RegularityStructures.Phi43
 
-private theorem hairerCov_size_neg_le (w : SpaceTime) :
-    torusParabolicSize (-w) ≤ 2 * torusParabolicSize w := by
-  unfold torusParabolicSize
-  change √|(-w.1)| + torusSpatialNorm (-w.2) ≤ 2 * (√|w.1| + torusSpatialNorm w.2)
-  rw [abs_neg]
-  have := torusSpatialNorm_neg_le w.2
-  have := Real.sqrt_nonneg |w.1|
-  have := torusSpatialNorm_nonneg w.2
-  linarith
-
 private theorem hairerCov_ae_size_pos : ∀ᵐ w : SpaceTime ∂volume, 0 < torusParabolicSize w := by
   rw [ae_iff]
   have h := volume_torusParabolicBall_le_global (le_refl (0 : ℝ))
@@ -190,7 +180,7 @@ theorem hairerCovariance_abs_le (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) → ℝ) 
       |hairerMollifiedKernel N ρ ε (-w)| ≤ 8 * C0 * torusParabolicSize w ^ (-(3 : ℝ)) := by
     intro w hw
     have h2 : torusParabolicSize w ≤ 2 * torusParabolicSize (-w) := by
-      simpa using hairerCov_size_neg_le (-w)
+      simpa using torusParabolicSize_neg_le_two_mul (-w)
     have hw' : 0 < torusParabolicSize (-w) := by linarith
     have hhalf : torusParabolicSize w / 2 ≤ torusParabolicSize (-w) := by linarith
     have h3 : torusParabolicSize (-w) ^ (-(3 : ℝ)) ≤

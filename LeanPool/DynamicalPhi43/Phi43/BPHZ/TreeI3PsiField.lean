@@ -19,8 +19,7 @@ Because `ξ ω` is smooth, `Ψ(ω, ·)` is continuous, and the kernel `K` is int
 for time displacement larger than `1`; hence the inner integral converges for every `ω`.  The
 field `(ω, y) ↦ I₃Ψ` is jointly measurable.
 
-The Wick cube here is named `hairerPsiWickCubeField` (a parallel development may use
-`hairerPsiWickCube`).
+The cubic term uses the shared Wick cube `hairerPsiWickCube`.
 -/
 
 @[expose] public noncomputable section
@@ -29,16 +28,11 @@ open MeasureTheory
 
 namespace RegularityStructures.Phi43
 
-/-- The Wick cube `Ψ(z)³ - 3 C₁ Ψ(z)` of the tree `Ψ`, `C₁ = hairerWickConstant`. -/
-def hairerPsiWickCubeField {Ω : Type*} (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (ε : ℝ)
-    (ξ : Ω → SpaceTime → ℝ) (ω : Ω) (z : SpaceTime) : ℝ :=
-  hairerPsiField N ξ ω z ^ 3 - 3 * hairerWickConstant N ρ ε * hairerPsiField N ξ ω z
-
 /-- The field `I₃Ψ(y) = (∫ (K(y - w) - K(x - w)) :Ψ³:(w) dw) Ψ(y)` with base point `x`. -/
 def hairerI3PsiField {Ω : Type*} (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (ε : ℝ)
     (ξ : Ω → SpaceTime → ℝ) (x : SpaceTime) (ω : Ω) (y : SpaceTime) : ℝ :=
   (∫ w, (hairerKernelTorus N (y - w) - hairerKernelTorus N (x - w)) *
-      hairerPsiWickCubeField N ρ ε ξ ω w) * hairerPsiField N ξ ω y
+      hairerPsiWickCube N ρ ε ξ ω w) * hairerPsiField N ξ ω y
 
 end RegularityStructures.Phi43
 
@@ -77,29 +71,22 @@ theorem integrable_hairerKernelTorus_sub_mul_continuous (N : ℕ) (y : SpaceTime
         constructor <;> linarith [h2.1, h2.2]
       simpa using hC _ hmem
 
-/-- The Wick cube of `Ψ` is jointly measurable. -/
-theorem measurable_hairerPsiWickCubeField_uncurry (N : ℕ) (hξ : IsRegularisedNoise P W ρ ε ξ) :
-    Measurable (fun q : Ω × SpaceTime => hairerPsiWickCubeField N ρ ε ξ q.1 q.2) := by
-  have h := measurable_hairerPsiField_uncurry N hξ
-  unfold hairerPsiWickCubeField
-  exact (h.pow_const 3).sub (h.const_mul _)
-
 /-- The integrand of the inner integral of `I₃Ψ` is jointly measurable. -/
 theorem measurable_hairerI3PsiField_integrand (N : ℕ) (hξ : IsRegularisedNoise P W ρ ε ξ)
     (x : SpaceTime) :
     Measurable (fun r : (Ω × SpaceTime) × SpaceTime =>
       (hairerKernelTorus N (r.1.2 - r.2) - hairerKernelTorus N (x - r.2)) *
-        hairerPsiWickCubeField N ρ ε ξ r.1.1 r.2) := by
+        hairerPsiWickCube N ρ ε ξ r.1.1 r.2) := by
   have hK := measurable_constantsComparison_hairerKernelTorus N
-  have hC := measurable_hairerPsiWickCubeField_uncurry N hξ
+  have hC := measurable_hairerPsiWickCube_uncurry N hξ
   have h1 : Measurable (fun r : (Ω × SpaceTime) × SpaceTime =>
       hairerKernelTorus N (r.1.2 - r.2)) :=
     hK.comp ((measurable_snd.comp measurable_fst).sub measurable_snd)
   have h2 : Measurable (fun r : (Ω × SpaceTime) × SpaceTime => hairerKernelTorus N (x - r.2)) :=
     hK.comp (measurable_const.sub measurable_snd)
   have h3 : Measurable (fun r : (Ω × SpaceTime) × SpaceTime =>
-      hairerPsiWickCubeField N ρ ε ξ r.1.1 r.2) :=
-    Measurable.comp (g := fun q : Ω × SpaceTime => hairerPsiWickCubeField N ρ ε ξ q.1 q.2)
+      hairerPsiWickCube N ρ ε ξ r.1.1 r.2) :=
+    Measurable.comp (g := fun q : Ω × SpaceTime => hairerPsiWickCube N ρ ε ξ q.1 q.2)
       (f := fun r : (Ω × SpaceTime) × SpaceTime => (r.1.1, r.2)) hC
       (measurable_fst.fst.prodMk measurable_snd)
   exact (h1.sub h2).mul h3
@@ -111,7 +98,7 @@ theorem measurable_hairerI3PsiField_uncurry (N : ℕ) (hξ : IsRegularisedNoise 
   have hint := measurable_hairerI3PsiField_integrand N hξ x
   have hI : Measurable (fun q : Ω × SpaceTime => ∫ w,
       (hairerKernelTorus N (q.2 - w) - hairerKernelTorus N (x - w)) *
-        hairerPsiWickCubeField N ρ ε ξ q.1 w) :=
+        hairerPsiWickCube N ρ ε ξ q.1 w) :=
     hint.stronglyMeasurable.integral_prod_right'.measurable
   exact hI.mul (measurable_hairerPsiField_uncurry N hξ)
 
