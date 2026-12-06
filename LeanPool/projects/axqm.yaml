@@ -1,0 +1,64 @@
+slug: axqm
+title: Finite-dimensional quantum information
+summary: Develops finite-dimensional quantum states, composite systems, measurements
+  and circuits. Formal results include Uhlmann's fidelity characterization, the Holevo
+  bound, Schumacher compression away from the entropy threshold, and a product-state
+  capacity equality for arbitrary state maps.
+branch: quantum information
+entry_module: LeanPool.AxQM
+authors:
+- Weichen Winston Yin
+- Frank H. L. Koppens
+source:
+  title: Autonomous formalisation of finite-dimensional quantum mechanics grounded in axiomatic foundations
+  arxiv: "2612.02353"
+  url: https://github.com/Axiomatic-AI/AxQMLib/tree/1bc3602193961227cad4f5fd3ae794fb584c05b6
+  github_repo: Axiomatic-AI/AxQMLib
+  commit: 1bc3602193961227cad4f5fd3ae794fb584c05b6
+  announcement_url: https://arxiv.org/abs/2612.02353v1
+  announcement_date: "2026-12-02"
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The paper's Methods describe a human-written quantum postulate
+  layer and autonomous agents producing the subsequent formalisation.
+main_declarations:
+- AxQM.State.isGreatest_norm_overlap_purification
+- AxQM.holevo_bound
+- AxQM.State.reliablyCompressible_iff_vonNeumannEntropy_lt
+- AxQM.channelHolevoChi_eq_productStateCapacity
+main_results:
+- declaration: AxQM.State.isGreatest_norm_overlap_purification
+  informal: The fidelity of two states is the greatest absolute overlap of two
+    purifications on the system tensored with a copy of itself.
+  source_ref: Nielsen and Chuang, Quantum Computation and Quantum Information,
+    tenth-anniversary edition, Theorem 9.4.
+- declaration: AxQM.holevo_bound
+  informal: For a finite ensemble measured by a finite-outcome measurement, the
+    classical mutual information between the label and the outcome is bounded by
+    the entropy of the mixed state minus the mean entropy of the ensemble states.
+  source_ref: Nielsen and Chuang, Quantum Computation and Quantum Information,
+    tenth-anniversary edition, Theorem 12.1.
+- declaration: AxQM.State.reliablyCompressible_iff_vonNeumannEntropy_lt
+  informal: At a nonnegative rate away from the entropy threshold, an independent
+    and identically distributed quantum source is reliably compressible exactly
+    when the rate, converted from qubits to nats, exceeds the source's von Neumann entropy.
+  source_ref: Nielsen and Chuang, Quantum Computation and Quantum Information,
+    tenth-anniversary edition, Theorem 12.6.
+- declaration: AxQM.channelHolevoChi_eq_productStateCapacity
+  informal: For an arbitrary state map on a finite-dimensional system admitting a
+    state, the supremal Holevo information of the output ensembles equals the
+    capacity for independent uses with product-state inputs and joint decoding.
+  source_ref: Extends Nielsen and Chuang, Quantum Computation and Quantum Information,
+    tenth-anniversary edition, Theorem 12.8, from trace-preserving quantum operations
+    to arbitrary state maps. For quantum channels, holevoChi_comp_eq_of_isChannel
+    gives the per-ensemble equality with equation (12.71).
+tags:
+- quantum-information
+- quantum-channels
+- quantum-entropy
+- coding-theory
+msc:
+- 81P45
+- 81P68
+- 94A17
