@@ -1,0 +1,34 @@
+slug: c185-whole-square
+entry_module: LeanPool.C185WholeSquare
+title: Whole-square Poisson experiments
+authors:
+- Mark Gladden
+source:
+  title: Poisson experiments for complete turn surveys on random squares
+  url: https://github.com/VanGogh7777/c185-lean/tree/30ab4427f9ea7f0d2e9d6b26392889158d3de9e2
+  github_repo: VanGogh7777/c185-lean
+  commit: 30ab4427f9ea7f0d2e9d6b26392889158d3de9e2
+  paper: https://github.com/VanGogh7777/c185-lean/blob/30ab4427f9ea7f0d2e9d6b26392889158d3de9e2/paper/C185_PassB2.pdf
+license: Apache-2.0
+status: verified
+provenance: AI
+tags:
+- probability
+- measure-theory
+- stochastic-processes
+msc:
+- 60F05
+- 62B15
+- 60K35
+summary: Exact fixed-pair whole-square Poisson comparison with a shared reverse kernel
+  and exact collar-count pushforward.
+branch: Analysis
+main_declarations:
+- C185HeadlineReview.fixed_pair_whole_square
+main_results:
+- declaration: C185HeadlineReview.fixed_pair_whole_square
+  informal: C185 Pass B2, Theorem 1, §3 Eqs. (12)–(15). The indexed survey and Poisson
+    experiment share an asymptotic reverse kernel under the submatch hypothesis for the
+    fixed pair, positive scale tending to zero and Ns² tending to B, with exact
+    collar-count pushforward and the limiting total-variation distance.
+  source_ref: C185 Pass B2, Theorem 1, §3 Eqs. (12)–(15).
