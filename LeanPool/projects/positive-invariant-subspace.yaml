@@ -1,0 +1,42 @@
+slug: positive-invariant-subspace
+title: A positive operator without nontrivial closed invariant subspaces
+summary: Constructs a positive quasinilpotent contraction on complex Lebesgue L² of the unit
+  interval with every nonzero vector cyclic, and proves the same for its real restriction.
+branch: operator theory
+entry_module: LeanPool.PositiveInvariantSubspace
+authors:
+- Pedro Tradacete
+source:
+  title: A positive operator without nontrivial closed invariant subspaces
+  url: https://github.com/pedrotradacete/InvariantSubspacePositiveOperators
+  github_repo: pedrotradacete/InvariantSubspacePositiveOperators
+  commit: 21ec47f78f06dbf49dffd71a0822d67b386880db
+  announcement: https://github.com/pedrotradacete/InvariantSubspacePositiveOperators/blob/21ec47f78f06dbf49dffd71a0822d67b386880db/README.md
+  announcement_date: '2026-12-06T09:53:45Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The upstream README credits GPT-6.2 Astra with developing the construction
+  and its Lean formalization.
+main_declarations:
+- PositiveInvariantSubspace.positive_cyclic_contraction
+- PositiveInvariantSubspace.real_restriction_corollary
+- PositiveInvariantSubspace.invariant_subspace_counterexamples
+main_results:
+- declaration: PositiveInvariantSubspace.positive_cyclic_contraction
+  informal: There is a positive contraction on complex Lebesgue L² of the unit interval
+    with spectral radius zero and dense polynomial orbit for each nonzero vector.
+- declaration: PositiveInvariantSubspace.real_restriction_corollary
+  informal: The same operator restricts to a positive quasinilpotent contraction on
+    real Lebesgue L² whose nonzero vectors have dense real polynomial orbits.
+- declaration: PositiveInvariantSubspace.invariant_subspace_counterexamples
+  informal: Both spaces are separable and infinite dimensional, and the respective operators
+    leave only the zero and whole closed subspaces invariant.
+tags:
+- operator-theory
+- invariant-subspaces
+- positive-operators
+- banach-lattices
+msc:
+- 47A15
+- 47B65
