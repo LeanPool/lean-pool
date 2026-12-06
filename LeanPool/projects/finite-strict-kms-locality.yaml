@@ -1,0 +1,69 @@
+slug: finite-strict-kms-locality
+entry_module: LeanPool.FiniteStrictKMSLocality
+title: Sharp jump support for strict-KMS Ising thermalization
+authors:
+- Mark Gladden
+source:
+  title: Exact jump support and mixing in KMS-symmetric spin-chain thermalization
+  url: https://github.com/VanGogh7777/c113-lean/tree/cde9dc18e7e75488195db907f95e9fde6ce7be2a/headline
+  github_repo: VanGogh7777/c113-lean
+  commit: cde9dc18e7e75488195db907f95e9fde6ce7be2a
+  paper: https://github.com/VanGogh7777/c113-lean/blob/cde9dc18e7e75488195db907f95e9fde6ce7be2a/headline/paper/c113_manuscript_v0_5_finaldraft.pdf
+license: Apache-2.0
+status: verified
+provenance: AI
+tags:
+- quantum-channels
+- matrix-analysis
+- mathematical-physics
+msc:
+- 81S22
+- 47D06
+- 81Q10
+summary: >-
+  For an open Ising chain with n ≥ 2, positive fields and bonds and positive inverse temperature,
+  the attained minimum maximal jump width is ⌊n/2⌋ + 1 for positive centered noise and primitive
+  strict-KMS thermalization. Includes a conditional two-sector BR12 result and two finite
+  Appendix F bounds.
+branch: Mathematical physics
+main_declarations:
+- C113.physical_ising_sharp_jump_width_minima
+- C113.physical_forward_tail_injective
+- C113.JW.exists_physical_ising_primitive_boundary
+- C113.JW.exists_physical_ising_primitive_right_boundary
+- C113AppendixF.physical_restriction_bound
+- C113AppendixF.single_jump_common_time_lower_bound
+- C113Pilot.exists_base_bridge_scalar_kernel_and_gap_of_sector_i16
+main_results:
+- declaration: C113.physical_ising_sharp_jump_width_minima
+  informal: For every open Ising chain with n ≥ 2, positive fields and bonds and β
+    > 0, the minimum maximum physical interval-hull jump width is ⌊n/2⌋ + 1 both for
+    positive centered noise and for full-spin Gibbs convergence.
+  source_ref: C113 v0.5, Theorem 1, Eqs. (11)–(14).
+- declaration: C113.physical_forward_tail_injective
+  informal: At or below half-chain width, forward thermal conjugation followed by
+    the forbidden Pauli coordinate map is injective on trace-zero operators supported
+    on any physical interval.
+  source_ref: C113 v0.5, Theorem 1, Eq. (13), and Appendix A.
+- declaration: C113.JW.exists_physical_ising_primitive_boundary
+  informal: Above the half-chain threshold, one normalized left-boundary Majorana
+    jump has a primitive canonical strict-KMS completion.
+  source_ref: C113 v0.5, Theorem 1 and Appendix B, left-boundary construction.
+- declaration: C113.JW.exists_physical_ising_primitive_right_boundary
+  informal: Above the half-chain threshold, one normalized right-boundary Majorana
+    jump has a primitive canonical strict-KMS completion.
+  source_ref: C113 v0.5, Theorem 1 and Appendix B, reflected construction.
+- declaration: C113AppendixF.physical_restriction_bound
+  informal: >-
+    Appendix F Eq. (F.1), a thermal-completion locality bound for a supported operator on a
+    finite chain with bounded bonds, positive inverse temperature and cutoff radius at least one.
+- declaration: C113AppendixF.single_jump_common_time_lower_bound
+  informal: >-
+    Appendix F Eq. (F.4), a common-output time lower bound for a centered single jump supported
+    on a proper prefix, with strict KMS, bounded bonds, positive inverse temperature and
+    tolerance in (0,1).
+- declaration: C113Pilot.exists_base_bridge_scalar_kernel_and_gap_of_sector_i16
+  informal: >-
+    Reproducibility supplement §1. The scalar kernel and positive gap follow in the two-sector
+    model given positive-definite blocks, the two modular relations and sector i16 packages, a
+    nonzero bridge parameter and the stated CAR normalization.
