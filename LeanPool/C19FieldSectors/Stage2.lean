@@ -41,8 +41,7 @@ theorem background_interior : 0 < bath ∧ 0 < D ∧
 def radius (s x : ℝ) := χref-s*x
 /-- Population that balances the radial load for the specified profile and Laplacian. -/
 def population (s x lap : ℝ) := K-w ((radius s x)^2)+12*s*lap/radius s x
-/-- Local energy contribution on the rotating family, expressed through magnitude and population.
-  -/
+/-- Local energy of the rotating family as a function of squared χ magnitude and population. -/
 def bulk (y p : ℝ) := (y-19^2)^6/(4*19^8) + y*p + 3*p^2/4 + K*y/2
 
 private theorem radius_laplacian (s : ℝ) (u : FlatClock.Site → ℝ) (i : FlatClock.Site) :
