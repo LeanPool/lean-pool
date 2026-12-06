@@ -23,7 +23,8 @@ msc:
 summary: >-
   For faithful translation-invariant number-conserving Gaussian states on a finite CAR ring and 1
   ≤ r ≤ N, four-way equivalence between nonzero stationary noise from supported jumps,
-  whole-circle balance, normalized Gram feasibility, and a same-support linear bath.
+  whole-circle balance, normalized Gram feasibility, and a same-support linear bath
+  with strictly positive noise.
 branch: mathematical physics
 main_declarations:
 - C174Headline.same_support_feasibility
@@ -33,5 +34,6 @@ main_results:
     on a finite CAR ring and a cyclic support bound 1 ≤ r ≤ N, arbitrary local jumps
     with nonzero noise and a Hermitian Hamiltonian can preserve the state exactly
     if and only if the circle and normalized Gram criteria hold, equivalently a same-support
-    linear bath with zero Hamiltonian and both detailed-balance symmetries exists.
+    linear bath with strictly positive noise, zero Hamiltonian and both detailed-balance
+    symmetries exists.
   source_ref: C174 v0.3, Section 3, Theorem 1.
