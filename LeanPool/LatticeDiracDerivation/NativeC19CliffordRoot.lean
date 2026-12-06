@@ -4,13 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
--- Upstream source is used under the MIT option in G. D. Partin’s dual license.
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
 
 module
 
-public import LeanPool.LatticeDiracDerivation.UniformVacuumEulerLagrange
+public import LeanPool.LatticeDiracDerivation.FinitePeriodicTangent
 public import LeanPool.LatticeDiracDerivation.CubicalClifford
-import Mathlib.Tactic.Abel
 
 /-!
 # The oriented-cube square root of the native C19 continuum Hessian
@@ -35,7 +38,7 @@ freedoms.
 
 @[expose] public section
 
-namespace LeanDirac.V2
+namespace LeanDirac
 
 open Complex
 noncomputable section
@@ -60,16 +63,14 @@ structure RecursiveKoszulSignLaw
 theorem cubical_incidence_sign_obeys_recursive_koszul
     (axis : Fin 3) :
     RecursiveKoszulSignLaw axis (cubicalIncidenceSign axis) := by
-  have normalized : ∀ axis : Fin 3, cubicalIncidenceSignInteger axis 0 = 1 := by decide
-  have flip : ∀ (axis other : Fin 3) (corner : CubicalCorner),
-      cubicalIncidenceSignInteger axis (cubicalFlip other corner) =
-        (if other.val < axis.val then (-1 : ℤ) else 1) *
-          cubicalIncidenceSignInteger axis corner := by decide
   constructor
-  · simp only [cubicalIncidenceSign, normalized, Int.cast_one]
+  · fin_cases axis <;>
+      simp [cubicalIncidenceSign, cubicalBit0, cubicalBit1]
   · intro other corner
-    simp only [cubicalIncidenceSign, flip, Int.cast_mul, koszulFlipFactor]
-    split <;> simp only [Int.cast_neg, Int.cast_one]
+    fin_cases axis <;> fin_cases other <;> fin_cases corner <;>
+      simp [koszulFlipFactor, cubicalIncidenceSign, cubicalFlip,
+        cubicalFlip0, cubicalFlip1, cubicalFlip2,
+        cubicalBit0, cubicalBit1]
 
 /-- Two sign functions satisfying the same recursive oriented-cube law are
 equal.  This graph argument does not inspect either sign's closed formula. -/
@@ -200,18 +201,20 @@ def cubicalAxisBit (axis : Fin 3) (corner : CubicalCorner) : Nat :=
   | 1 => cubicalBit1 corner
   | _ => cubicalBit2 corner
 
-/-- The signed crossing in one axis restricted by the bit of the target cell. -/
-def cubicalSelectedIncidence (degree : Fin 2) (axis : Fin 3)
-    (amplitude : CubicalCell8) : CubicalCell8 := fun corner =>
-  if cubicalAxisBit axis corner = degree.val then cubicalGamma axis amplitude corner else 0
+/-- Oriented cubical coboundary in one axis.  It adds that axis to the cell
+label; the Koszul factor is exactly the induced cell-orientation sign. -/
+def cubicalCoboundaryAxis
+    (axis : Fin 3) (amplitude : CubicalCell8) : CubicalCell8 := fun corner =>
+  if cubicalAxisBit axis corner = 1 then
+    cubicalIncidenceSign axis corner * amplitude (cubicalFlip axis corner)
+  else 0
 
-/-- The oriented coboundary on one axis adds the axis to the cell label. -/
-def cubicalCoboundaryAxis (axis : Fin 3) (amplitude : CubicalCell8) : CubicalCell8 :=
-  cubicalSelectedIncidence 1 axis amplitude
-
-/-- Reverse cubical incidence contracts one axis. -/
-def cubicalBoundaryAxis (axis : Fin 3) (amplitude : CubicalCell8) : CubicalCell8 :=
-  cubicalSelectedIncidence 0 axis amplitude
+/-- Reverse cubical incidence (contraction) in one axis. -/
+def cubicalBoundaryAxis
+    (axis : Fin 3) (amplitude : CubicalCell8) : CubicalCell8 := fun corner =>
+  if cubicalAxisBit axis corner = 0 then
+    cubicalIncidenceSign axis corner * amplitude (cubicalFlip axis corner)
+  else 0
 
 /-- Sum the incidence maps that raise the cubical degree. -/
 def cubicalExteriorDerivative (amplitude : CubicalCell8) : CubicalCell8 :=
@@ -247,78 +250,36 @@ theorem cubical_boundary_coboundary_axis_eq_gamma
         cubicalBoundaryAxis axis amplitude corner) =
       cubicalGamma axis amplitude := by
   funext corner
-  have bit_range (axis : Fin 3) (corner : CubicalCorner) :
-      cubicalAxisBit axis corner = 0 ∨ cubicalAxisBit axis corner = 1 := by
-    decide +revert
-  rcases bit_range axis corner with zero_bit | one_bit
-  · simp [cubicalCoboundaryAxis, cubicalBoundaryAxis, cubicalSelectedIncidence, zero_bit]
-  · simp [cubicalCoboundaryAxis, cubicalBoundaryAxis, cubicalSelectedIncidence, one_bit]
+  fin_cases axis <;> fin_cases corner <;>
+    simp [cubicalCoboundaryAxis, cubicalBoundaryAxis, cubicalAxisBit,
+      cubicalGamma, cubicalIncidenceSign, cubicalFlip,
+      cubicalFlip0, cubicalFlip1, cubicalFlip2,
+      cubicalBit0, cubicalBit1, cubicalBit2]
 
-private theorem cubical_selected_incidence_square_zero (degree : Fin 2) (amplitude : CubicalCell8) :
-    let operator (field : CubicalCell8) : CubicalCell8 := fun corner =>
-      ∑ axis : Fin 3, cubicalSelectedIncidence degree axis field corner
-    operator (operator amplitude) = fun _ => 0 := by
-  dsimp only
-  funext corner
-  have flip_own (axis : Fin 3) (corner : CubicalCorner) (degree : Fin 2) :
-      ¬(cubicalAxisBit axis corner = degree.val ∧
-        cubicalAxisBit axis (cubicalFlip axis corner) = degree.val) := by
-    decide +revert
-  have flip_other (axis other : Fin 3) (distinct : axis ≠ other) (corner : CubicalCorner) :
-      cubicalAxisBit other (cubicalFlip axis corner) = cubicalAxisBit other corner := by
-    decide +revert
-  have distribute (axis : Fin 3) :
-      cubicalSelectedIncidence degree axis
-          (fun c => ∑ other : Fin 3, cubicalSelectedIncidence degree other amplitude c) corner =
-        ∑ other : Fin 3,
-          cubicalSelectedIncidence degree axis (cubicalSelectedIncidence degree other amplitude)
-            corner := by
-    by_cases selected : cubicalAxisBit axis corner = degree.val
-    · simp only [cubicalSelectedIncidence, selected, ite_true, cubicalGamma, Finset.mul_sum]
-    · simp only [cubicalSelectedIncidence, selected, ite_false, Finset.sum_const_zero]
-  have composition (axis other : Fin 3) :
-      cubicalSelectedIncidence degree axis
-          (cubicalSelectedIncidence degree other amplitude) corner =
-        if cubicalAxisBit axis corner = degree.val ∧
-            cubicalAxisBit other (cubicalFlip axis corner) = degree.val
-        then cubicalGamma axis (cubicalGamma other amplitude) corner else 0 := by
-    by_cases axis_selected : cubicalAxisBit axis corner = degree.val <;>
-      by_cases other_selected : cubicalAxisBit other (cubicalFlip axis corner) = degree.val <;>
-      simp only [cubicalSelectedIncidence, cubicalGamma, axis_selected, other_selected, ite_true,
-        ite_false, true_and, false_and, and_false, mul_zero]
-  have diagonal (axis : Fin 3) :
-      cubicalSelectedIncidence degree axis (cubicalSelectedIncidence degree axis amplitude) corner =
-        0 := by
-    rw [composition, ite_eq_right (flip_own axis corner degree)]
-  have anticommutation (axis other : Fin 3) (distinct : axis ≠ other) :
-      cubicalSelectedIncidence degree axis
-          (cubicalSelectedIncidence degree other amplitude) corner =
-        -cubicalSelectedIncidence degree other (cubicalSelectedIncidence degree axis amplitude)
-          corner := by
-    rw [composition, composition, flip_other axis other distinct,
-      flip_other other axis distinct.symm]
-    by_cases axis_selected : cubicalAxisBit axis corner = degree.val <;>
-      by_cases other_selected : cubicalAxisBit other corner = degree.val <;>
-      simp only [axis_selected, other_selected, true_and, false_and, and_false, ite_true,
-        ite_false, neg_zero]
-    exact congrFun (cubical_gamma_anticommute axis other distinct amplitude) corner
-  simp_rw [distribute]
-  simp only [Fin.sum_univ_three, diagonal]
-  rw [anticommutation 0 1 (by decide), anticommutation 0 2 (by decide),
-    anticommutation 1 2 (by decide)]
-  abel
-
-/-- The cubical coboundary is a differential because oriented two-step faces cancel. -/
+/-- The cubical coboundary is a differential: oriented two-step faces cancel. -/
 theorem cubical_exterior_derivative_square_zero (amplitude : CubicalCell8) :
     cubicalExteriorDerivative (cubicalExteriorDerivative amplitude) =
-      fun _ => 0 :=
-  cubical_selected_incidence_square_zero 1 amplitude
+      fun _ => 0 := by
+  funext corner
+  fin_cases corner <;>
+    simp [cubicalExteriorDerivative, cubicalCoboundaryAxis,
+      cubicalAxisBit, cubicalIncidenceSign, cubicalFlip,
+      cubicalFlip0, cubicalFlip1, cubicalFlip2,
+      cubicalBit0, cubicalBit1, cubicalBit2, Fin.sum_univ_succ];
+    ring
 
-/-- The reverse incidence map is nilpotent by the same face cancellation. -/
-theorem cubical_exterior_coderivative_square_zero (amplitude : CubicalCell8) :
+/-- The reverse incidence map is nilpotent for the same geometric reason. -/
+theorem cubical_exterior_coderivative_square_zero
+    (amplitude : CubicalCell8) :
     cubicalExteriorCoderivative (cubicalExteriorCoderivative amplitude) =
-      fun _ => 0 :=
-  cubical_selected_incidence_square_zero 0 amplitude
+      fun _ => 0 := by
+  funext corner
+  fin_cases corner <;>
+    simp [cubicalExteriorCoderivative, cubicalBoundaryAxis,
+      cubicalAxisBit, cubicalIncidenceSign, cubicalFlip,
+      cubicalFlip0, cubicalFlip1, cubicalFlip2,
+      cubicalBit0, cubicalBit1, cubicalBit2, Fin.sum_univ_succ];
+    ring
 
 /-- Summing the three oriented axis-incidence crossings is precisely the
 Kähler--Dirac operator `d + d†` of the cube. -/
@@ -327,13 +288,14 @@ theorem cubical_kahler_dirac_eq_incidence_linear
     cubicalKahlerDirac amplitude =
       cubicalIncidenceLinear 1 1 1 amplitude := by
   funext corner
-  unfold cubicalKahlerDirac cubicalExteriorDerivative cubicalExteriorCoderivative
-    cubicalIncidenceLinear
-  rw [← Finset.sum_add_distrib]
-  simp only [Fin.sum_univ_three, one_mul]
-  rw [congrFun (cubical_boundary_coboundary_axis_eq_gamma 0 amplitude) corner,
-    congrFun (cubical_boundary_coboundary_axis_eq_gamma 1 amplitude) corner,
-    congrFun (cubical_boundary_coboundary_axis_eq_gamma 2 amplitude) corner]
+  fin_cases corner <;>
+    simp [cubicalKahlerDirac, cubicalExteriorDerivative,
+      cubicalExteriorCoderivative, cubicalCoboundaryAxis,
+      cubicalBoundaryAxis, cubicalAxisBit, cubicalIncidenceLinear,
+      cubicalGamma, cubicalIncidenceSign, cubicalFlip,
+      cubicalFlip0, cubicalFlip1, cubicalFlip2,
+      cubicalBit0, cubicalBit1, cubicalBit2, Fin.sum_univ_succ] <;>
+    ring
 
 /-- Every weighted first-order root used below is therefore a weighted
 oriented-cell incidence operator, not an independently introduced matrix. -/
@@ -400,15 +362,15 @@ theorem c19_incidence_scale_unique
 second moment.  The signed axis permutation is an orientation convention; it
 does not change the square. -/
 def nativeC19Px (momentum : LatticeMomentum) : ℂ :=
-  (c19ScaledMomentum momentum 0 : ℝ)
+  (c19ContinuumSpeed * momentum 0 : ℝ)
 
 /-- The second continuum momentum component in the oriented C19 root. -/
 def nativeC19Py (momentum : LatticeMomentum) : ℂ :=
-  (c19ScaledMomentum momentum 1 : ℝ)
+  (c19ContinuumSpeed * momentum 1 : ℝ)
 
 /-- The third continuum momentum component in the oriented C19 root. -/
 def nativeC19Pz (momentum : LatticeMomentum) : ℂ :=
-  (c19ScaledMomentum momentum 2 : ℝ)
+  (c19ContinuumSpeed * momentum 2 : ℝ)
 
 /-- The momentum-weighted root of the quadratic C19 symbol built from oriented crossings. -/
 def nativeC19OrientedSpatialRoot
@@ -428,9 +390,17 @@ theorem native_c19_oriented_spatial_root_square
       (nativeC19Pz momentum) ^ 2 + (-nativeC19Py momentum) ^ 2 +
           (-nativeC19Px momentum) ^ 2 =
         (c19QuadraticSymbol momentum : ℂ) := by
-    simp only [nativeC19Px, nativeC19Py, nativeC19Pz, even_two, Even.neg_pow,
-      c19_quadratic_symbol_eq_scaled_momentum, Complex.ofReal_add, Complex.ofReal_pow]
-    ring
+    have hreal :
+        (c19ContinuumSpeed * momentum 2) ^ 2 +
+            (c19ContinuumSpeed * momentum 1) ^ 2 +
+            (c19ContinuumSpeed * momentum 0) ^ 2 =
+          c19QuadraticSymbol momentum := by
+      unfold c19QuadraticSymbol
+      rw [mul_pow, mul_pow, mul_pow, c19_continuum_speed_square]
+      ring
+    simp only [nativeC19Px, nativeC19Py, nativeC19Pz, even_two,
+      Even.neg_pow]
+    exact_mod_cast hreal
   unfold nativeC19OrientedSpatialRoot cubicalNativeSpatial
   rw [cubical_incidence_linear_square]
   funext corner
@@ -443,8 +413,9 @@ defined on the eight-dimensional oriented incidence fiber. -/
 def nativeC19OrientedMassiveRoot
     (r : ℝ) (momentum : LatticeMomentum)
     (amplitude : CubicalCell8) : CubicalCell8 :=
-  cubicalNativeHamiltonian (r : ℂ) (nativeC19Px momentum) (nativeC19Py momentum)
-    (nativeC19Pz momentum) amplitude
+  fun corner =>
+    (r : ℂ) * cubicalBeta amplitude corner +
+      nativeC19OrientedSpatialRoot momentum amplitude corner
 
 theorem native_c19_oriented_massive_root_square
     (r : ℝ) (momentum : LatticeMomentum) (amplitude : CubicalCell8) :
@@ -453,10 +424,18 @@ theorem native_c19_oriented_massive_root_square
       fun corner =>
         ((r ^ 2 + c19QuadraticSymbol momentum : ℝ) : ℂ) *
           amplitude corner := by
-  simp only [nativeC19OrientedMassiveRoot, cubical_native_hamiltonian_square, nativeC19Px,
-    nativeC19Py, nativeC19Pz, c19_quadratic_symbol_eq_scaled_momentum, Complex.ofReal_add,
-    Complex.ofReal_pow, add_assoc]
-  rfl
+  funext corner
+  fin_cases corner <;>
+    simp [nativeC19OrientedMassiveRoot, nativeC19OrientedSpatialRoot,
+      cubicalNativeSpatial, cubicalIncidenceLinear, cubicalGamma,
+      cubicalIncidenceSign, cubicalFlip, cubicalFlip0, cubicalFlip1,
+      cubicalFlip2, cubicalBeta, cubicalBit0, cubicalBit1, cubicalBit2,
+      nativeC19Px, nativeC19Py, nativeC19Pz,
+      c19QuadraticSymbol] <;>
+    ring_nf <;>
+    rw [show ((c19ContinuumSpeed : ℂ) ^ 2) = 12 by
+      exact_mod_cast c19_continuum_speed_square] <;>
+    ring
 
 /-- The scalar multiplying the square of the oriented incidence root is the
 same scalar obtained by the action-derived continuum acceleration. -/
@@ -482,7 +461,7 @@ theorem native_c19_root_square_is_exact_hessian_minus_remainder
       r ^ 2 + c19QuadraticSymbol momentum =
         uniformVacuumModalSquare r momentum -
           c19SpatialRemainder momentum := by
-    unfold uniformVacuumModalSquare
+    simp only [uniformVacuumModalSquare]
     rw [c19_symbol_exact_quadratic_plus_remainder]
     ring
   rw [native_c19_oriented_massive_root_square]
@@ -490,6 +469,39 @@ theorem native_c19_root_square_is_exact_hessian_minus_remainder
   rw [hcoefficient]
 
 /-! ## Four-component coordinates are downstream -/
+
+/-- Read the four independent coordinates of the negative flavor fiber.
+This is a coordinate chart, not an additional field. -/
+def negativeFlavorCoordinateRead (amplitude : CubicalCell8) : CubicalCell4
+  | 0 => amplitude 0
+  | 1 => amplitude 5
+  | 2 => amplitude 4
+  | _ => -amplitude 1
+
+theorem negative_flavor_coordinate_read_embed (z : CubicalCell4) :
+    negativeFlavorCoordinateRead (cubicalDiracEmbedMinus z) = z := by
+  funext component
+  fin_cases component <;>
+    simp [negativeFlavorCoordinateRead, cubicalDiracEmbedMinus,
+      cubicalEmbedMinus, standardToCubicalMinus]
+
+/-- The four-coordinate spatial operator is obtained by applying the
+eight-corner incidence root and then reading one derived flavor fiber.  No
+four-by-four matrix occurs in this definition. -/
+def orientedCubicalSpatialCoordinates
+    (px py pz : ℂ) (z : CubicalCell4) : CubicalCell4 :=
+  negativeFlavorCoordinateRead
+    (cubicalNativeSpatial px py pz (cubicalDiracEmbedMinus z))
+
+/-- In the conventional coordinate chart, the incidence-derived operator has
+the familiar standard spatial entries. -/
+@[simp] theorem oriented_cubical_spatial_coordinates_eq_standard
+    (px py pz : ℂ) (z : CubicalCell4) :
+    orientedCubicalSpatialCoordinates px py pz z =
+      cubicalStandardSpatial px py pz z := by
+  unfold orientedCubicalSpatialCoordinates
+  rw [cubical_native_spatial_intertwines_minus]
+  exact negative_flavor_coordinate_read_embed _
 
 /-- The negative flavor fiber is merely a coordinate chart on the derived
 eight-corner root. -/
@@ -600,4 +612,4 @@ theorem native_c19_clifford_root : NativeC19CliffordRootCertificate where
     native_c19_root_square_is_exact_hessian_minus_remainder
 
 end
-end LeanDirac.V2
+end LeanDirac

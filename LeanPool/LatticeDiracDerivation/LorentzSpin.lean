@@ -4,30 +4,32 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
--- Upstream source is used under the MIT option in G. D. Partin's dual license.
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
 
 module
 
 public import LeanPool.LatticeDiracDerivation.CompleteFreeDirac
 
 /-!
-# Lorentz covariance and spin one-half from the V2 cubical root
+# Lorentz covariance and spin one-half from the cubical root
 
 This module is downstream of the complete free-Dirac theorem.  It changes no
 native field, action term, stencil, update, vacuum, or readout.  The rotation
 generators are constructed from the same signed cube-incidence operators that
-produce the V2 Clifford root.  The boost generators are then constructed from
+produce the action-to-Dirac Clifford root. The boost generators are then constructed from
 the already-derived transport operators.
 -/
 
 @[expose] public section
 
-namespace LeanDirac.V2
+namespace LeanDirac
 
 open Complex BigOperators
 noncomputable section
-
-attribute [local simp] cubicalIncidenceSignInteger
 
 /-! ## Native oriented planes and the derived half scale -/
 
@@ -234,7 +236,7 @@ theorem cubical_spin_closure_iff_scale_equation (scale : ℝ) :
         cubicalFlip, cubicalFlip0, cubicalFlip1, cubicalFlip2,
         cubicalBit0, cubicalBit1] using hcomponent
     apply_fun Complex.re at hreduced
-    norm_num [Complex.mul_re] at hreduced
+    norm_num at hreduced
     nlinarith [hreduced]
   · intro hscale amplitude
     rw [cubical_scaled_spin_commutator_01]
@@ -350,7 +352,7 @@ theorem cubical_spin_casimir (amplitude : CubicalCell8) :
     congrFun (cubical_spin_component_square 2 amplitude) corner]
   ring
 
-/-! ## The same rotation representation in the V2 standard coordinates -/
+/-! ## The same rotation representation in standard Dirac coordinates -/
 
 /-- Cubical transport generator expressed in the standard four-component
 coordinates of the free Dirac sector. -/
@@ -514,7 +516,7 @@ def standardCubicalContinuousTurn
     (Real.sin (nativeCubicalSpinScale * angle)) axis z
 
 /-- The finite rotor preserves the same positive four-component density used
-by the V2 current bridge.  Thus the rotation is unitary for the already-derived
+by the action-to-Dirac current bridge. Thus the rotation is unitary for the already-derived
 Dirac readout, rather than merely having the right return period. -/
 theorem standard_cubical_continuous_turn_preserves_density
     (angle : ℝ) (axis : Fin 3) (z : CubicalCell4) :
@@ -1177,7 +1179,7 @@ theorem rest_pauli_lubanski_spin_half
       cubicalStandardAlphaY, cubicalStandardAlphaZ] <;>
     ring_nf <;> norm_num [pow_succ, Complex.I_sq] <;> ring
 
-/-! ## Cumulative theorem -/
+/-! ## Complete Lorentz and spin certificate -/
 
 /-- Cumulative certificate connecting the prior free-Dirac result to the
 derived cubical Lorentz and spin-one-half representation. -/
@@ -1466,4 +1468,4 @@ theorem lorentz_spin_half_from_native_action :
   restPauliLubanskiCasimir := rest_pauli_lubanski_spin_half
 
 end
-end LeanDirac.V2
+end LeanDirac

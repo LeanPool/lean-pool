@@ -4,7 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
--- Upstream source is used under the MIT option in G. D. Partin’s dual license.
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
 
 module
 
@@ -26,7 +30,7 @@ sectors are two independently localized particles.
 
 @[expose] public section
 
-namespace LeanDirac.V2
+namespace LeanDirac
 
 noncomputable section
 open Complex
@@ -47,43 +51,23 @@ theorem cubical_flavor_projection_decomposition (amplitude : CubicalCell8) :
   simp [cubicalFlavorPlusProjection, cubicalFlavorMinusProjection]
   ring
 
-private def cubicalFlavorLinear : CubicalCell8 →ₗ[ℂ] CubicalCell8 where
-  toFun := cubicalFlavor
-  map_add' first second := by
-    funext corner
-    simp [cubicalFlavor, mul_add]
-  map_smul' scalar amplitude := by
-    funext corner
-    simp [cubicalFlavor]
-    ring
-
 theorem cubical_flavor_plus_projection_is_positive (amplitude : CubicalCell8) :
     cubicalFlavor (cubicalFlavorPlusProjection amplitude) =
       cubicalFlavorPlusProjection amplitude := by
-  have hprojection : cubicalFlavorPlusProjection amplitude =
-      (2 : ℂ)⁻¹ • (amplitude + cubicalFlavor amplitude) := by
-    funext corner
-    simp [cubicalFlavorPlusProjection, div_eq_mul_inv, mul_comm]
-  rw [hprojection]
-  change cubicalFlavorLinear ((2 : ℂ)⁻¹ • (amplitude + cubicalFlavorLinear amplitude)) = _
-  have hi : cubicalFlavorLinear (cubicalFlavorLinear amplitude) = amplitude :=
-    cubical_flavor_involution amplitude
-  rw [map_smul, map_add, hi, add_comm]
-  rfl
+  funext corner
+  fin_cases corner <;>
+    simp [cubicalFlavorPlusProjection, cubicalFlavor, cubicalFlavorSign,
+      cubicalFlip1, cubicalFlip2, cubicalBit2] <;>
+    ring_nf <;> rw [Complex.I_sq] <;> ring
 
 theorem cubical_flavor_minus_projection_is_negative (amplitude : CubicalCell8) :
     cubicalFlavor (cubicalFlavorMinusProjection amplitude) =
       fun corner => -cubicalFlavorMinusProjection amplitude corner := by
-  have hprojection : cubicalFlavorMinusProjection amplitude =
-      (2 : ℂ)⁻¹ • (amplitude - cubicalFlavor amplitude) := by
-    funext corner
-    simp [cubicalFlavorMinusProjection, div_eq_mul_inv, mul_comm]
-  rw [hprojection]
-  change cubicalFlavorLinear ((2 : ℂ)⁻¹ • (amplitude - cubicalFlavorLinear amplitude)) =
-    -((2 : ℂ)⁻¹ • (amplitude - cubicalFlavorLinear amplitude))
-  have hi : cubicalFlavorLinear (cubicalFlavorLinear amplitude) = amplitude :=
-    cubical_flavor_involution amplitude
-  rw [map_smul, map_sub, hi, ← smul_neg, neg_sub]
+  funext corner
+  fin_cases corner <;>
+    simp [cubicalFlavorMinusProjection, cubicalFlavor, cubicalFlavorSign,
+      cubicalFlip1, cubicalFlip2, cubicalBit2] <;>
+    ring_nf <;> rw [Complex.I_sq] <;> ring
 
 /-- Four standard coordinates recovered from a positive-flavor amplitude. -/
 def cubicalPositiveFlavorRead (amplitude : CubicalCell8) : CubicalCell4
@@ -92,18 +76,26 @@ def cubicalPositiveFlavorRead (amplitude : CubicalCell8) : CubicalCell4
   | 2 => amplitude 1
   | _ => amplitude 4
 
+/-- Four standard coordinates recovered from a negative-flavor amplitude. -/
+def cubicalNegativeFlavorRead (amplitude : CubicalCell8) : CubicalCell4
+  | 0 => amplitude 0
+  | 1 => amplitude 5
+  | 2 => amplitude 4
+  | _ => -amplitude 1
+
 private theorem cubical_flavor_readout_coordinates (amplitude : CubicalCell8) :
     cubicalFlavor amplitude 2 = I * amplitude 1 ∧
     cubicalFlavor amplitude 3 = -I * amplitude 0 ∧
     cubicalFlavor amplitude 6 = I * amplitude 5 ∧
     cubicalFlavor amplitude 7 = -I * amplitude 4 := by
-  simp [cubicalFlavor, cubicalFlavorFlip, cubicalFlavorSign, cubicalFlavorSignInteger,
-    cubicalFlip1, cubicalFlip2, cubicalBit2]
+  simp [cubicalFlavor, cubicalFlavorSign, cubicalFlip1, cubicalFlip2,
+    cubicalBit2]
 
 theorem positive_flavor_is_exactly_plus_embedding
     (amplitude : CubicalCell8) (hflavor : cubicalFlavor amplitude = amplitude) :
     cubicalDiracEmbedPlus (cubicalPositiveFlavorRead amplitude) = amplitude := by
-  obtain ⟨hTwo, hThree, hSix, hSeven⟩ := cubical_flavor_readout_coordinates amplitude
+  obtain ⟨hTwo, hThree, hSix, hSeven⟩ :=
+    cubical_flavor_readout_coordinates amplitude
   funext corner
   fin_cases corner
   · exact neg_neg _
@@ -127,7 +119,8 @@ theorem negative_flavor_is_exactly_minus_embedding
     (amplitude : CubicalCell8)
     (hflavor : cubicalFlavor amplitude = fun corner => -amplitude corner) :
     cubicalDiracEmbedMinus (cubicalNegativeFlavorRead amplitude) = amplitude := by
-  obtain ⟨hTwo, hThree, hSix, hSeven⟩ := cubical_flavor_readout_coordinates amplitude
+  obtain ⟨hTwo, hThree, hSix, hSeven⟩ :=
+    cubical_flavor_readout_coordinates amplitude
   funext corner
   fin_cases corner
   · rfl
@@ -198,4 +191,4 @@ theorem cubical_flavor_classification :
   copyIntersectionIsZero := cubical_flavor_copies_intersect_only_at_zero
 
 end
-end LeanDirac.V2
+end LeanDirac

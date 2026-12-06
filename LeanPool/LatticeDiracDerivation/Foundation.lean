@@ -5,22 +5,19 @@ Authors: G. D. Partin
 -/
 
 /-
-Adapted from gpartin/LeanDiracDerivation, file `LeanDirac/Foundation.lean`, at commit
-867004142ada3eec464d5bd3088d7313fdad1613.
-Upstream copyright (c) 2026 G. D. Partin, dual-licensed at the recipient's
-option under the MIT License or CC0 1.0 (see the upstream `LICENSE`,
-`LICENSE-CC0` and `LICENSING.md`); used here under the MIT License.
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
 -/
 
 module
 
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
+public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Analysis.Complex.Trigonometric
-public import Mathlib.Tactic.FinCases
-public import Mathlib.Tactic.IntervalCases
-public import Mathlib.Tactic.LinearCombination
-public import Mathlib.Tactic.NormNum.RealSqrt
+public import Mathlib.Tactic
 
 /-! The two native complex-C3 fields and their ordinary positive kinetic law. -/
 
@@ -67,12 +64,13 @@ def density (v : C3) : ℝ :=
   ∑ component, Complex.normSq (v component)
 
 /-!
-The oriented plane order is `(01, 02, 12)`. The Euclidean cubical Hodge map
+The oriented plane order is `(01, 02, 12)`.  The Euclidean cubical Hodge map
 sends vector coordinates `(x, y, z)` to bivector coordinates `(z, -y, x)`.
-The V3.6 research action uses one Euclidean Clifford metric on these two
-grades, so corresponding vector and bivector blades carry equal kinetic
-weight. The two fields remain distinct; this map selects a shared metric and
-does not identify their states.
+The geometrically normalized action uses one Euclidean Clifford metric on these two grades,
+so corresponding unit vector and unit bivector blades carry equal kinetic
+weight. This fixes the relative chi kinetic normalization to one. The two
+native fields remain distinct; the grade map is a representation used for the
+shared metric, not a field identification.
 -/
 
 /-- The cubical Euclidean Hodge map from vector to oriented-bivector coordinates. -/
@@ -121,17 +119,20 @@ def cubicalCliffordKineticDensity
     (fiber : CubicalVectorBivectorFiber) : ℝ :=
   density fiber.vector + density fiber.bivector
 
-/-- A fixed unit vector used to evaluate the relative grade weight. -/
+/-- A fixed unit vector used only to evaluate the relative grade weight of the
+standard Euclidean cubical Clifford metric. -/
 def cubicalReferenceUnitVector : C3
   | 0 => 1
   | _ => 0
 
-/-- The relative `chi` kinetic weight computed from corresponding unit-blade norms. -/
+/-- The relative chi kinetic weight computed as the bivector/vector norm ratio
+for corresponding unit blades in the standard Euclidean cubical Clifford
+metric. -/
 def chiKineticNormalization : ℝ :=
   density (cubicalVectorToBivector cubicalReferenceUnitVector) /
     density cubicalReferenceUnitVector
 
-/-- The reciprocal parameterization `chi0 / chiKineticNormalization`. -/
+/-- `kappa` remains the reciprocal parameterization `chi0 / B`. -/
 def kappa : ℝ := chi0 / chiKineticNormalization
 
 theorem chi_kinetic_normalization_eq_one :
@@ -159,16 +160,16 @@ def kinetic [Fintype Site] (B : ℝ) (velocity : Velocity Site) : ℝ :=
   (∑ site, density (velocity.psiDot site)) / 2 +
     B * (∑ site, density (velocity.chiDot site)) / 2
 
-/-- The V3.6 kinetic energy with the geometrically selected relative weight. -/
-def v36ResearchKinetic [Fintype Site] (velocity : Velocity Site) : ℝ :=
+/-- Kinetic energy specialized to the geometrically derived equal-grade weight. -/
+def equalMetricKinetic [Fintype Site] (velocity : Velocity Site) : ℝ :=
   kinetic chiKineticNormalization velocity
 
-theorem v36_research_kinetic_has_equal_grade_weights [Fintype Site]
+theorem equal_metric_kinetic_has_equal_grade_weights [Fintype Site]
     (velocity : Velocity Site) :
-    v36ResearchKinetic velocity =
+    equalMetricKinetic velocity =
       (∑ site, density (velocity.psiDot site)) / 2 +
         (∑ site, density (velocity.chiDot site)) / 2 := by
-  rw [v36ResearchKinetic, kinetic, chi_kinetic_normalization_eq_one]
+  rw [equalMetricKinetic, kinetic, chi_kinetic_normalization_eq_one]
   ring
 
 theorem density_nonnegative (v : C3) : 0 ≤ density v := by

@@ -4,15 +4,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
--- Upstream source is used under the MIT option in G. D. Partin’s dual license.
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
 
 module
 
-public import LeanPool.LatticeDiracDerivation.C19SpectralReadout
+public import LeanPool.LatticeDiracDerivation.PositiveFrequencyPacketScope
+public import LeanPool.LatticeDiracDerivation.FinitePeriodicFourierBasis
 public import LeanPool.LatticeDiracDerivation.FiniteFramePairing
-public import LeanPool.LatticeDiracDerivation.FinitePeriodicCharacters
-public import Mathlib.Analysis.Fourier.FiniteAbelian.Orthogonality
-public import LeanPool.LatticeDiracDerivation.PositiveFrequencyCurrentBridge
 
 /-!
 # Integrated positive-frequency packet bridge
@@ -26,9 +28,10 @@ readout used by the mode theorem.
 
 @[expose] public section
 
-namespace LeanDirac.V2
+namespace LeanDirac
 
-variable {Site : Type}
+variable {Site : Type} {Edge : Type*}
+variable {Mode : Type}
 
 open Complex BigOperators
 open scoped InnerProductSpace
@@ -37,7 +40,8 @@ noncomputable section
 /-- The finite inverse Fourier sum taking scalar mode amplitudes to lattice values. -/
 def periodicScalarSynthesis (L : ℕ) [NeZero L]
     (amplitude : PeriodicCubicMomentum L → ℂ) : PeriodicCubicSite L → ℂ :=
-  finiteFrameSynthesis (fun mode site => periodicQuantizedAddChar L mode site) amplitude
+  fun site => ∑ mode,
+    periodicQuantizedAddChar L mode site * amplitude mode
 
 private theorem periodic_quantized_character_pairing (L : ℕ) [NeZero L]
     (first second : PeriodicCubicMomentum L) :
@@ -78,26 +82,16 @@ def periodicPositiveNativeVelocity (L : ℕ) [NeZero L]
     (amplitude : PeriodicCubicMomentum L → UniformCell2) :
     PeriodicCubicSite L → UniformCell2 :=
   fun site component => periodicScalarSynthesis L
-    (fun mode => (uniformPositiveFrequencyPhase (energy mode) (amplitude mode)).2 component) site
-
-private theorem expected_scalar_phase_pair
-    {Index : Type*} [Fintype Index] (source target : Index → ℂ) :
-    (𝔼 site, uniformScalarPhasePair (source site) (target site)) =
-      (⟪source, target⟫ₙ_[ℂ]).im := by
-  rw [RCLike.wInner_cWeight_eq_expect]
-  simp only [RCLike.inner_apply', Finset.expect_univ, uniformScalarPhasePair,
-    ← NNRat.cast_smul_eq_nnqsmul ℝ, NNRat.cast_inv, NNRat.cast_natCast]
-  change _ = (((Fintype.card Index : ℝ)⁻¹) • ∑ site, star (source site) * target site).im
-  simp only [show ∀ (a : ℝ) (b : ℂ), (a • b).im = a * b.im from
-    fun a b => RCLike.smul_im a b, Complex.im_sum, smul_eq_mul]
+    (fun mode => -I * (energy mode : ℂ) * amplitude mode component) site
 
 /-- The native phase charge averaged over the periodic lattice. -/
 def periodicAveragedNativePositiveCharge (L : ℕ) [NeZero L]
     (energy : PeriodicCubicMomentum L → ℝ)
     (amplitude : PeriodicCubicMomentum L → UniformCell2) : ℝ :=
-  -(𝔼 site, uniformNativePhaseDensity
-    (periodicPositiveNativePosition L amplitude site)
-    (periodicPositiveNativeVelocity L energy amplitude site))
+  -∑ component : Fin 2,
+    (⟪(fun site => periodicPositiveNativePosition L amplitude site component),
+      (fun site => periodicPositiveNativeVelocity L energy amplitude site component)
+      ⟫ₙ_[ℂ]).im
 
 theorem periodic_positive_native_packet_charge
     (L : ℕ) [NeZero L]
@@ -107,42 +101,15 @@ theorem periodic_positive_native_packet_charge
       ∑ mode, energy mode * uniformCell2Density (amplitude mode) := by
   unfold periodicAveragedNativePositiveCharge
     periodicPositiveNativePosition periodicPositiveNativeVelocity
-  simp_rw [uniformNativePhaseDensity, Finset.expect_sum_comm, expected_scalar_phase_pair,
-    periodic_scalar_synthesis_parseval, Complex.im_sum]
-  rw [Finset.sum_comm, ← Finset.sum_neg_distrib]
+  simp_rw [periodic_scalar_synthesis_parseval]
+  simp_rw [Complex.im_sum]
+  rw [Finset.sum_comm]
+  rw [← Finset.sum_neg_distrib]
   apply Fintype.sum_congr
   intro mode
-  change -uniformNativePhaseDensity
-    (uniformPositiveFrequencyPhase (energy mode) (amplitude mode)).1
-    (uniformPositiveFrequencyPhase (energy mode) (amplitude mode)).2 = _
-  simp only [uniform_native_u1_positive_frequency, neg_mul, neg_neg]
-
-/-- Synthesize a four-component lattice field by applying the scalar Fourier sum componentwise. -/
-def periodicCell4Synthesis (L : ℕ) [NeZero L]
-    (amplitude : PeriodicCubicMomentum L → CubicalCell4) :
-    PeriodicCubicSite L → CubicalCell4 :=
-  finiteFrameComponentSynthesis (fun mode site => periodicQuantizedAddChar L mode site) amplitude
-
-theorem periodic_cell4_synthesis_real_pair
-    (L : ℕ) [NeZero L]
-    (first second : PeriodicCubicMomentum L → CubicalCell4) :
-    (∑ component : Fin 4,
-      ⟪(fun site => periodicCell4Synthesis L first site component),
-        (fun site => periodicCell4Synthesis L second site component)
-        ⟫ₙ_[ℂ]).re =
-      ∑ mode, cubicalCell4RealPair (first mode) (second mode) := by
-  exact finite_frame_component_synthesis_real_pair
-    (fun mode site => periodicQuantizedAddChar L mode site)
-    (periodic_quantized_character_pairing L) first second
-
-/-- The canonical positive-frequency spinor at a single quantized momentum. -/
-def periodicPositiveSpectralMode
-    (L : ℕ) (mass : ℝ)
-    (energy : PeriodicCubicMomentum L → ℝ)
-    (amplitude : PeriodicCubicMomentum L → UniformCell2)
-    (mode : PeriodicCubicMomentum L) : CubicalCell4 :=
-  canonicalSpectralMomentumReadout mass (energy mode) (periodicQuantizedMomentum L mode)
-    (uniformPositiveFrequencyPhase (energy mode) (amplitude mode))
+  simp [uniformCell2Density, Complex.normSq, Complex.mul_re,
+    Complex.mul_im, Fin.sum_univ_succ]
+  ring
 
 /-- The spinor Fourier packet obtained by applying canonical spectral coordinates to each mode. -/
 def periodicPositiveSpectralPacket
@@ -150,7 +117,14 @@ def periodicPositiveSpectralPacket
     (energy : PeriodicCubicMomentum L → ℝ)
     (amplitude : PeriodicCubicMomentum L → UniformCell2) :
     PeriodicCubicSite L → CubicalCell4 :=
-  periodicCell4Synthesis L (periodicPositiveSpectralMode L mass energy amplitude)
+  fun site component => periodicScalarSynthesis L
+    (fun mode =>
+      canonicalSpectralReadout mass (energy mode)
+        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 0)
+        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 1)
+        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 2)
+        (nativePhaseOfFrequencyAmplitudes (energy mode)
+          (amplitude mode) (fun _ => 0)) component) site
 
 /-- The four-component density averaged over all sites of a periodic packet. -/
 def periodicAveragedDiracDensity
@@ -168,19 +142,37 @@ theorem periodic_positive_spectral_packet_density
     (hpositive : ∀ mode, 0 < energy mode + mass)
     (hshell : ∀ mode,
       (energy mode) ^ 2 = mass ^ 2 +
-        c19ScaledMomentum (periodicQuantizedMomentum L mode) 0 ^ 2 +
-        c19ScaledMomentum (periodicQuantizedMomentum L mode) 1 ^ 2 +
-        c19ScaledMomentum (periodicQuantizedMomentum L mode) 2 ^ 2) :
+        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 0) ^ 2 +
+        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 1) ^ 2 +
+        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 2) ^ 2) :
     periodicAveragedDiracDensity
         (periodicPositiveSpectralPacket L mass energy amplitude) =
       ∑ mode, energy mode * uniformCell2Density (amplitude mode) := by
   unfold periodicAveragedDiracDensity periodicPositiveSpectralPacket
-  rw [periodic_cell4_synthesis_real_pair]
-  refine Fintype.sum_congr _ _ fun mode => ?_
-  unfold periodicPositiveSpectralMode
-  rw [cubical_cell4_real_pair_self, ← native_phase_of_frequency_amplitudes_positive,
-    canonical_spectral_momentum_readout_positive_phase _ _ _ (henergy mode)]
-  exact normalized_positive_frequency_density _ _ _ _ _ (hpositive mode) (hshell mode) _
+  simp_rw [periodic_scalar_synthesis_parseval]
+  rw [Finset.sum_comm]
+  rw [Complex.re_sum]
+  apply congrArg (fun f : PeriodicCubicMomentum L → ℝ => ∑ mode, f mode)
+  funext mode
+  let px := c19ContinuumSpeed * periodicQuantizedMomentum L mode 0
+  let py := c19ContinuumSpeed * periodicQuantizedMomentum L mode 1
+  let pz := c19ContinuumSpeed * periodicQuantizedMomentum L mode 2
+  let nativePhase := nativePhaseOfFrequencyAmplitudes
+    (energy mode) (amplitude mode) (fun _ => 0)
+  have hread : canonicalSpectralReadout mass (energy mode) px py pz
+      nativePhase = normalizedPositiveFrequencyEmbedding
+        mass (energy mode) px py pz (amplitude mode) := by
+    exact canonical_spectral_readout_positive_phase
+      mass (energy mode) px py pz (henergy mode) (amplitude mode)
+  have hdensity := normalized_positive_frequency_density
+    mass (energy mode) px py pz (hpositive mode) (by
+      simpa [px, py, pz] using hshell mode) (amplitude mode)
+  rw [Complex.re_sum]
+  change cubicalCell4RealPair
+      (canonicalSpectralReadout mass (energy mode) px py pz nativePhase)
+      (canonicalSpectralReadout mass (energy mode) px py pz nativePhase) =
+    energy mode * uniformCell2Density (amplitude mode)
+  rw [cubical_cell4_real_pair_self, hread, hdensity]
 
 theorem periodic_integrated_positive_packet_charge_bridge
     (L : ℕ) [NeZero L] (mass : ℝ)
@@ -190,9 +182,9 @@ theorem periodic_integrated_positive_packet_charge_bridge
     (hpositive : ∀ mode, 0 < energy mode + mass)
     (hshell : ∀ mode,
       (energy mode) ^ 2 = mass ^ 2 +
-        c19ScaledMomentum (periodicQuantizedMomentum L mode) 0 ^ 2 +
-        c19ScaledMomentum (periodicQuantizedMomentum L mode) 1 ^ 2 +
-        c19ScaledMomentum (periodicQuantizedMomentum L mode) 2 ^ 2) :
+        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 0) ^ 2 +
+        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 1) ^ 2 +
+        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 2) ^ 2) :
     periodicAveragedDiracDensity
         (periodicPositiveSpectralPacket L mass energy amplitude) =
       periodicAveragedNativePositiveCharge L energy amplitude := by
@@ -249,23 +241,21 @@ theorem periodic_scalar_packet_bond_pair
     exact periodic_scalar_synthesis_neighbor L amplitude site direction]
   rw [periodic_scalar_synthesis_parseval, Complex.im_sum]
 
-private theorem averaged_bond_current_eq_weighted_inner
-    {Site : Type*} [Fintype Site] (weight : ℝ) (source target : Site → ℂ) :
-    (𝔼 site, uniformNativeOutwardBondCurrent weight (source site) (target site)) =
-      -2 * weight * ⟪source, target⟫ₙ_[ℂ].im := by
-  simp_rw [uniformNativeOutwardBondCurrent, ← Finset.mul_expect, expected_scalar_phase_pair]
-
-/-- Spatial average of the native outward bond currents along the chosen axis. -/
+/-- Spatially averaged positive native flux of a periodic packet.  The inner
+product is the normalized finite-torus sum of the actual source-to-neighbor
+bond pair, so this is not a separately supplied momentum-space current. -/
 def periodicAveragedNativePositiveAxisFlux
     (L : ℕ) [NeZero L] (axis : Fin 3)
     (amplitude : PeriodicCubicMomentum L → UniformCell2) : ℝ :=
   -1 / 2 * ∑ direction : C19Neighbor,
     (c19Coord axis direction : ℝ) *
       (∑ component : Fin 2,
-        𝔼 site, uniformNativeOutwardBondCurrent (c19Weight direction)
-            (periodicPositiveNativePosition L amplitude site component)
-            (periodicPositiveNativePosition L amplitude
-              (periodicC19Neighbor L site direction) component))
+        -2 * c19Weight direction *
+          (⟪periodicScalarSynthesis L
+              (fun mode => amplitude mode component),
+            (fun site => periodicScalarSynthesis L
+              (fun mode => amplitude mode component)
+              (periodicC19Neighbor L site direction))⟫ₙ_[ℂ]).im)
 
 /-- Character orthogonality removes every mixed-momentum bond-current term
 from the global finite-torus average. -/
@@ -275,10 +265,10 @@ theorem periodic_positive_native_packet_axis_flux
     periodicAveragedNativePositiveAxisFlux L axis amplitude =
       ∑ mode, uniformNativePositiveAxisFlux
         (periodicQuantizedMomentum L mode) axis (amplitude mode) := by
-  unfold periodicAveragedNativePositiveAxisFlux periodicPositiveNativePosition
-  simp_rw [averaged_bond_current_eq_weighted_inner, periodic_scalar_packet_bond_pair]
-  unfold uniformNativePositiveAxisFlux uniformNativeOutwardBondCurrent
+  unfold periodicAveragedNativePositiveAxisFlux
+    uniformNativePositiveAxisFlux uniformNativeOutwardBondCurrent
     uniformScalarPhasePair uniformCell2PlaneWaveNeighbor
+  simp_rw [periodic_scalar_packet_bond_pair]
   let F : C19Neighbor → Fin 2 → PeriodicCubicMomentum L → ℝ :=
     fun direction component mode =>
       (-1 / 2) * (c19Coord axis direction : ℝ) *
@@ -321,6 +311,13 @@ theorem periodic_positive_native_packet_axis_flux
 
 /-! ## Integrated four-component current -/
 
+/-- Synthesize a four-component lattice field by applying the scalar Fourier sum componentwise. -/
+def periodicCell4Synthesis (L : ℕ) [NeZero L]
+    (amplitude : PeriodicCubicMomentum L → CubicalCell4) :
+    PeriodicCubicSite L → CubicalCell4 :=
+  fun site component => periodicScalarSynthesis L
+    (fun mode => amplitude mode component) site
+
 /-- Normalized finite-torus integral of the four-component Dirac current. -/
 def periodicAveragedDiracCurrent
     {L : ℕ} [NeZero L] (axis : Fin 3)
@@ -330,6 +327,20 @@ def periodicAveragedDiracCurrent
       (fun site => cubicalVelocityOperator axis (field site) component)
       ⟫ₙ_[ℂ]).re
 
+theorem periodic_cell4_synthesis_real_pair
+    (L : ℕ) [NeZero L]
+    (first second : PeriodicCubicMomentum L → CubicalCell4) :
+    (∑ component : Fin 4,
+      ⟪(fun site => periodicCell4Synthesis L first site component),
+        (fun site => periodicCell4Synthesis L second site component)
+        ⟫ₙ_[ℂ]).re =
+      ∑ mode, cubicalCell4RealPair (first mode) (second mode) := by
+  unfold periodicCell4Synthesis cubicalCell4RealPair
+  simp_rw [periodic_scalar_synthesis_parseval]
+  rw [Complex.re_sum]
+  simp_rw [Complex.re_sum]
+  rw [Finset.sum_comm]
+
 theorem periodic_cell4_synthesis_velocity
     (L : ℕ) [NeZero L] (axis : Fin 3)
     (amplitude : PeriodicCubicMomentum L → CubicalCell4) :
@@ -337,10 +348,13 @@ theorem periodic_cell4_synthesis_velocity
       (periodicCell4Synthesis L amplitude site)) =
       periodicCell4Synthesis L
         (fun mode => cubicalVelocityOperator axis (amplitude mode)) := by
-  funext site
-  simpa only [periodicCell4Synthesis, cubical_velocity_linear_apply] using
-    finite_frame_component_synthesis_map (fun mode site => periodicQuantizedAddChar L mode site)
-      (cubicalVelocityLinear axis) amplitude site
+  funext site component
+  fin_cases axis <;> fin_cases component <;>
+    simp [periodicCell4Synthesis, periodicScalarSynthesis,
+      cubicalVelocityOperator, cubicalStandardAlphaX,
+      cubicalStandardAlphaY, cubicalStandardAlphaZ,
+      Finset.mul_sum] <;>
+    ring_nf
 
 theorem periodic_cell4_synthesis_velocity_component
     (L : ℕ) [NeZero L] (axis : Fin 3)
@@ -376,13 +390,20 @@ theorem periodic_positive_spectral_packet_current
     periodicAveragedDiracCurrent axis
         (periodicPositiveSpectralPacket L mass energy amplitude) =
       ∑ mode, cubicalDiracCurrent axis
-        (canonicalSpectralMomentumReadout mass (energy mode) (periodicQuantizedMomentum L mode)
+        (canonicalSpectralReadout mass (energy mode)
+          (c19ContinuumSpeed * periodicQuantizedMomentum L mode 0)
+          (c19ContinuumSpeed * periodicQuantizedMomentum L mode 1)
+          (c19ContinuumSpeed * periodicQuantizedMomentum L mode 2)
           (nativePhaseOfFrequencyAmplitudes (energy mode)
             (amplitude mode) (fun _ => 0))) := by
-  unfold periodicPositiveSpectralPacket
-  simpa only [periodicPositiveSpectralMode, native_phase_of_frequency_amplitudes_positive] using
-    periodic_averaged_dirac_current_diagonalizes L axis
-      (periodicPositiveSpectralMode L mass energy amplitude)
+  exact periodic_averaged_dirac_current_diagonalizes L axis
+    (fun mode =>
+      canonicalSpectralReadout mass (energy mode)
+        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 0)
+        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 1)
+        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 2)
+        (nativePhaseOfFrequencyAmplitudes (energy mode)
+          (amplitude mode) (fun _ => 0)))
 
 /-- Global finite-torus packet current bridge.  The exact native bond flux is
 the integrated Dirac current of the same canonical positive-frequency packet
@@ -395,9 +416,9 @@ theorem periodic_integrated_positive_packet_current_bridge
     (hpositive : ∀ mode, 0 < energy mode + mass)
     (hshell : ∀ mode,
       (energy mode) ^ 2 = mass ^ 2 +
-        c19ScaledMomentum (periodicQuantizedMomentum L mode) 0 ^ 2 +
-        c19ScaledMomentum (periodicQuantizedMomentum L mode) 1 ^ 2 +
-        c19ScaledMomentum (periodicQuantizedMomentum L mode) 2 ^ 2)
+        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 0) ^ 2 +
+        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 1) ^ 2 +
+        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 2) ^ 2)
     (axis : Fin 3) :
     periodicAveragedNativePositiveAxisFlux L axis amplitude =
       periodicAveragedDiracCurrent axis
@@ -409,11 +430,14 @@ theorem periodic_integrated_positive_packet_current_bridge
   rw [← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro mode _
-  rw [canonical_spectral_momentum_readout_positive_phase mass (energy mode)
-    (periodicQuantizedMomentum L mode) (henergy mode) (amplitude mode)]
+  rw [canonical_spectral_readout_positive_phase mass (energy mode)
+    (c19ContinuumSpeed * periodicQuantizedMomentum L mode 0)
+    (c19ContinuumSpeed * periodicQuantizedMomentum L mode 1)
+    (c19ContinuumSpeed * periodicQuantizedMomentum L mode 2)
+    (henergy mode) (amplitude mode)]
   exact native_plane_wave_flux_is_dirac_current_plus_remainder
     mass (energy mode) (periodicQuantizedMomentum L mode)
     (hpositive mode) (hshell mode) axis (amplitude mode)
 
 end
-end LeanDirac.V2
+end LeanDirac

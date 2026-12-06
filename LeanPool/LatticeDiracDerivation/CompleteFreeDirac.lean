@@ -4,22 +4,26 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
--- Upstream source is used under the MIT option in G. D. Partin’s dual license.
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
 
 module
 
-public import LeanPool.LatticeDiracDerivation.C19SpectralReadout
-public import LeanPool.LatticeDiracDerivation.UniformVacuumVerletDispersion
 public import LeanPool.LatticeDiracDerivation.UniformVacuumDiscreteTime
+public import LeanPool.LatticeDiracDerivation.UniformVacuumVerletDispersion
+public import LeanPool.LatticeDiracDerivation.PositiveFrequencyCurrentBridge
+public import LeanPool.LatticeDiracDerivation.CanonicalSpectralReadout
 public import LeanPool.LatticeDiracDerivation.CanonicalSpectralExactChain
-public import LeanPool.LatticeDiracDerivation.FinitePeriodicSector
-public import LeanPool.LatticeDiracDerivation.FinitePeriodicFourierBasis
-public import LeanPool.LatticeDiracDerivation.FirstPrinciplesFreeDirac
 public import LeanPool.LatticeDiracDerivation.PositiveFrequencyPacketBridge
-public import LeanPool.LatticeDiracDerivation.PositiveFrequencyPacketScope
 public import LeanPool.LatticeDiracDerivation.ReadoutCharacterization
 public import LeanPool.LatticeDiracDerivation.FlavorClassification
+public import LeanPool.LatticeDiracDerivation.FinitePeriodicFourierBasis
+public import LeanPool.LatticeDiracDerivation.FinitePeriodicSector
 public import LeanPool.LatticeDiracDerivation.NativeCubicalCompression
+public import LeanPool.LatticeDiracDerivation.PositionSpaceFreeDirac
 public import LeanPool.LatticeDiracDerivation.CovariantFreeDirac
 
 /-!
@@ -32,46 +36,13 @@ claim that a particular nonlinear localized packet is an electron.
 
 @[expose] public section
 
-namespace LeanDirac.V2
+namespace LeanDirac
 
-variable {Site : Type} {Mode : Type*}
+variable {Site : Type} {Edge : Type*}
+variable {Mode : Type*}
 
 open Complex Filter Topology
 noncomputable section
-
-/-- The finite periodic action sector and the spectral Dirac diagram use the
-same native phase.  The first equality has the full state/velocity action
-provenance; the second is its four-component image. -/
-theorem periodic_full_native_action_to_canonical_spectral
-    {L : ℕ} [NeZero L] {momentum : LatticeMomentum}
-    (mass energy : ℝ) (hmass : mass ≠ 0)
-    (henergy : energy ≠ 0) (hdenom : energy + mass ≠ 0)
-    (hshell : energy ^ 2 = mass ^ 2 +
-      c19ScaledMomentum momentum 0 ^ 2 +
-      c19ScaledMomentum momentum 1 ^ 2 +
-      c19ScaledMomentum momentum 2 ^ 2)
-    (mode : PeriodicC19FourierMode L momentum)
-    (phase : UniformTwoChannelPhase) :
-    periodicNativeTransverseTangentGenerator mass
-        (periodicFullNativeTangentEmbed mode phase) =
-      periodicFullNativeTangentEmbed mode
-        (uniformVacuumNativeGenerator mass momentum phase) ∧
-    canonicalSpectralMomentumReadout mass energy momentum
-        (uniformVacuumNativeGenerator mass momentum phase) =
-      fun component =>
-        -I * cubicalStandardHamiltonian (mass : ℂ)
-          (uniformContinuumPx momentum)
-          (uniformContinuumPy momentum)
-          (uniformContinuumPz momentum)
-          (canonicalSpectralMomentumReadout mass energy momentum phase)
-          component +
-        canonicalSpectralMomentumReadout mass energy momentum
-          (uniformNativeSpatialDefectPhase momentum phase) component := by
-  have haction := periodic_full_native_action_generator_intertwines
-    mass hmass mode phase
-  exact ⟨haction.1,
-    canonical_spectral_native_generator_exact
-      mass energy momentum henergy hdenom hshell phase⟩
 
 /-- The nonnegative square root of the native vacuum Hessian is fixed by
 the action scale, not fitted to the target equation. -/
@@ -166,7 +137,22 @@ theorem lfm_periodic_action_mode_to_free_dirac
     periodicTransverseGenerator chi0 (periodicModePhaseEmbed mode phase) =
       periodicModePhaseEmbed mode
         (uniformVacuumNativeGenerator chi0 momentum phase) ∧
-    (PeriodicModalActionHessian chi0 mode phase.1 ∧
+    ((∀ (component : Fin 2) (site : PeriodicCubicSite L)
+        (testAmplitude : ℂ),
+      AnalyticHasDerivAt
+        (fun eps : ℝ =>
+          potentialFirstVariation chi0
+            (uniformTransverseState chi0 eps
+              (periodicModeField mode (phase.1 0))
+              (periodicModeField mode (phase.1 1)))
+            (periodicTransverseComponentDirection component
+              (periodicSingleSiteScalarDirection site testAmplitude))
+            (c19Bond (periodicC19Geometry L)))
+        (-uniformScalarRealPair
+          (periodicModeField mode
+            ((uniformVacuumModalAcceleration
+              chi0 momentum phase.1) component) site)
+          testAmplitude) 0) ∧
       Tendsto
           (fun eps : ℝ =>
             periodicC19LagrangianTangentQuotient
@@ -253,10 +239,9 @@ theorem canonical_native_c19_defect_bound
     |c19SpatialRemainder momentum| ≤ 40 * radius ^ 4 :=
   c19_spatial_remainder_bound momentum radius hradius hmomentum hsmall
 
-/-- The modal dispersion relation gives a unit-modulus solution. Its angular
-frequency converges to the frequency selected by the native action Hessian.
-At the upper endpoint the repeated root also allows solutions whose
-positions grow linearly with the step count. -/
+/-- The actual stable two-layer recurrence has an exact all-update modal
+solution, and its accumulated angular frequency converges to the frequency
+selected by the native action Hessian. -/
 theorem lfm_verlet_modal_frequency_converges
     (r : ℝ) (momentum : LatticeMomentum) :
     Tendsto (fun dt : ℝ => uniformVerletAngularFrequency r dt momentum)
@@ -282,10 +267,9 @@ theorem canonical_centered_temporal_defect_tends_to_zero
   uniform_centered_temporal_defect_readout_tends_to_zero
     chi0 momentum phase component
 
-/-- With the acceleration-corrected velocity reconstructed from two committed
-layers, one centered step differs from the native Taylor step by a cubic defect.
-After the Dirac readout, the defect divided by the squared step size tends to
-zero. This is a local consistency result. -/
+/-- Using the acceleration-corrected velocity reconstructed from the same two
+committed layers, the centered recurrence has a cubic one-step
+defect.  Hence its phase-space evolution is second-order in time. -/
 theorem canonical_verlet_local_defect_is_little_o_dt_sq
     (momentum : LatticeMomentum) (phase : UniformTwoChannelPhase)
     (component : Fin 4) :
@@ -299,9 +283,9 @@ theorem canonical_verlet_local_defect_is_little_o_dt_sq
   uniform_verlet_local_defect_is_little_o_dt_sq
     chi0 momentum phase component
 
-/-- The positive density and momentum-response current obey continuity for
-the continuum Dirac flow, expressed in native phase-space coordinates.
-`periodic_c19_native_tangent_local_continuity` gives the exact lattice charge law. -/
+/-- The same phase-space coordinates carry a positive density and the
+momentum-response current, and they obey continuity on the native
+action-derived tangent flow. -/
 theorem canonical_phase_space_density_current_continuity
     (momentum : LatticeMomentum) (phase : UniformTwoChannelPhase) :
     cubicalCell4DensityDerivative
@@ -330,7 +314,7 @@ theorem canonical_finite_fields_obey_position_space_dirac [Fintype Mode]
     chi0 (by norm_num [chi0]) momentum phase site
 
 /-- The same finite Fourier fields satisfy the covariant equation
-`(i gamma^mu partial_mu - chi0) psi = 0`, with every gamma operator derived
+`(i gamma ^ mu partial_mu - chi0) psi = 0`, with every gamma operator derived
 from the cubical incidence root. -/
 theorem canonical_finite_fields_obey_covariant_dirac [Fintype Mode]
     (momentum : Mode → LatticeMomentum)
@@ -407,59 +391,13 @@ theorem lfm_canonical_spectral_positive_mode_has_density_current
     mass energy px py pz henergy q
   refine ⟨hread, ?_, ?_⟩
   · rw [hread]
-    simpa [native_phase_of_frequency_amplitudes_positive, uniformPositiveFrequencyPhase] using
+    simpa [nativePhaseOfFrequencyAmplitudes] using
       (normalized_density_is_positive_native_u1
         mass energy px py pz hpositive hshell q)
   · intro axis
     rw [hread]
     exact normalized_positive_frequency_current
       mass energy px py pz hpositive hshell q axis
-
-/-- Legacy componentwise bridge for moving positive-frequency data.
-
-The existential preimage in the first conjunct uses the older cubical phase
-readout, while the density/current conjuncts use the explicit native phase
-`(q, -i E q)`.  The statements are individually useful, but this theorem is
-not the canonical same-state linkage.  That stronger linkage is supplied by
-`lfm_canonical_spectral_positive_mode_has_density_current`, where one
-bijective spectral readout carries evolution, density, and current together.
--/
-theorem lfm_positive_frequency_mode_has_dirac_density_current
-    (mass energy px py pz : ℝ)
-    (hmass : mass ≠ 0)
-    (hpositive : 0 < energy + mass)
-    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2)
-    (q : UniformCell2) :
-    (∃ nativePhase : UniformTwoChannelPhase,
-      cubicalPhaseReadout (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ)
-          nativePhase =
-        normalizedPositiveFrequencyEmbedding mass energy px py pz q ∧
-      uniformTwoChannelKleinGordonVector
-          (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ) nativePhase =
-        uniformTwoChannelScale (-I * (energy : ℂ)) nativePhase) ∧
-    cubicalStandardHamiltonian (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ)
-        (normalizedPositiveFrequencyEmbedding mass energy px py pz q) =
-      (fun component => (energy : ℂ) *
-        normalizedPositiveFrequencyEmbedding mass energy px py pz q component) ∧
-    cubicalCell4Density
-        (normalizedPositiveFrequencyEmbedding mass energy px py pz q) =
-      -uniformNativePhaseDensity q
-        (fun component => -I * (energy : ℂ) * q component) ∧
-    ∀ axis,
-      cubicalDiracCurrent axis
-          (normalizedPositiveFrequencyEmbedding mass energy px py pz q) =
-        c19ContinuumSpeed *
-          (fun axis : Fin 3 =>
-            if axis = 0 then px else if axis = 1 then py else pz) axis *
-          uniformCell2Density q := by
-  exact ⟨normalized_embedding_has_action_positive_preimage
-      mass energy px py pz hmass (ne_of_gt hpositive) hshell q,
-    normalized_positive_frequency_is_energy_eigenstate
-      mass energy px py pz (ne_of_gt hpositive) hshell q,
-    normalized_density_is_positive_native_u1
-      mass energy px py pz hpositive hshell q,
-    fun axis => normalized_positive_frequency_current
-      mass energy px py pz hpositive hshell q axis⟩
 
 /-- Literal native-current bridge at finite C19 spacing.  The current on the
 left is the oriented sum of the action-derived bond current; the right is the
@@ -469,16 +407,16 @@ theorem lfm_positive_frequency_c19_flux_is_dirac_current
     (mass energy : ℝ) (momentum : LatticeMomentum)
     (hpositive : 0 < energy + mass)
     (hshell : energy ^ 2 = mass ^ 2 +
-      c19ScaledMomentum momentum 0 ^ 2 +
-      c19ScaledMomentum momentum 1 ^ 2 +
-      c19ScaledMomentum momentum 2 ^ 2)
+      (c19ContinuumSpeed * momentum 0) ^ 2 +
+      (c19ContinuumSpeed * momentum 1) ^ 2 +
+      (c19ContinuumSpeed * momentum 2) ^ 2)
     (axis : Fin 3) (q : UniformCell2) :
     uniformNativePositiveAxisFlux momentum axis q =
       cubicalDiracCurrent axis
         (normalizedPositiveFrequencyEmbedding mass energy
-          (c19ScaledMomentum momentum 0)
-          (c19ScaledMomentum momentum 1)
-          (c19ScaledMomentum momentum 2) q) +
+          (c19ContinuumSpeed * momentum 0)
+          (c19ContinuumSpeed * momentum 1)
+          (c19ContinuumSpeed * momentum 2) q) +
         finiteC19CurrentRemainder momentum axis q :=
   native_plane_wave_flux_is_dirac_current_plus_remainder
     mass energy momentum hpositive hshell axis q
@@ -491,21 +429,27 @@ theorem lfm_canonical_spectral_positive_c19_flux_is_dirac_current
     (henergy : energy ≠ 0)
     (hpositive : 0 < energy + mass)
     (hshell : energy ^ 2 = mass ^ 2 +
-      c19ScaledMomentum momentum 0 ^ 2 +
-      c19ScaledMomentum momentum 1 ^ 2 +
-      c19ScaledMomentum momentum 2 ^ 2)
+      (c19ContinuumSpeed * momentum 0) ^ 2 +
+      (c19ContinuumSpeed * momentum 1) ^ 2 +
+      (c19ContinuumSpeed * momentum 2) ^ 2)
     (axis : Fin 3) (q : UniformCell2) :
     let nativePhase :=
       nativePhaseOfFrequencyAmplitudes energy q (fun _ => 0)
     uniformNativePositiveAxisFlux momentum axis q =
       cubicalDiracCurrent axis
         (canonicalSpectralReadout mass energy
-          (c19ScaledMomentum momentum 0)
-          (c19ScaledMomentum momentum 1)
-          (c19ScaledMomentum momentum 2) nativePhase) +
+          (c19ContinuumSpeed * momentum 0)
+          (c19ContinuumSpeed * momentum 1)
+          (c19ContinuumSpeed * momentum 2) nativePhase) +
         finiteC19CurrentRemainder momentum axis q := by
-  exact (canonical_spectral_positive_phase_has_native_density_current
-    mass energy momentum henergy hpositive hshell axis q).2
+  dsimp only
+  rw [canonical_spectral_readout_positive_phase
+    mass energy
+    (c19ContinuumSpeed * momentum 0)
+    (c19ContinuumSpeed * momentum 1)
+    (c19ContinuumSpeed * momentum 2) henergy q]
+  exact native_plane_wave_flux_is_dirac_current_plus_remainder
+    mass energy momentum hpositive hshell axis q
 
 /-- The statements connecting the reciprocal action to free Dirac dynamics and its explicit
 defects. -/
@@ -580,8 +524,22 @@ structure CompleteFreeDiracCertificate : Prop where
         (uniformVacuumNativeGenerator r momentum phase)
   fullNativePeriodicActionForce : ∀ (L : ℕ) [NeZero L]
       (momentum : LatticeMomentum) (r : ℝ), r ≠ 0 →
-      ∀ (mode : PeriodicC19FourierMode L momentum) (position : UniformCell2),
-        PeriodicModalActionHessian r mode position
+      ∀ (mode : PeriodicC19FourierMode L momentum)
+        (position : UniformCell2) component site testAmplitude,
+      AnalyticHasDerivAt
+        (fun eps : ℝ =>
+          potentialFirstVariation r
+            (uniformTransverseState r eps
+              (periodicModeField mode (position 0))
+              (periodicModeField mode (position 1)))
+            (periodicTransverseComponentDirection component
+              (periodicSingleSiteScalarDirection site testAmplitude))
+            (c19Bond (periodicC19Geometry L)))
+        (-uniformScalarRealPair
+          (periodicModeField mode
+            ((uniformVacuumModalAcceleration r momentum position)
+              component) site)
+          testAmplitude) 0
   fullNativeLongitudinalLeakageZero : ∀ (L : ℕ) [NeZero L]
       (r eps : ℝ)
       (longitudinal first second : PeriodicCubicSite L → ℂ),
@@ -658,9 +616,9 @@ structure CompleteFreeDiracCertificate : Prop where
       (momentum : LatticeMomentum) (mass energy : ℝ),
     mass ≠ 0 → energy ≠ 0 → energy + mass ≠ 0 →
     energy ^ 2 = mass ^ 2 +
-      c19ScaledMomentum momentum 0 ^ 2 +
-      c19ScaledMomentum momentum 1 ^ 2 +
-      c19ScaledMomentum momentum 2 ^ 2 →
+      (c19ContinuumSpeed * momentum 0) ^ 2 +
+      (c19ContinuumSpeed * momentum 1) ^ 2 +
+      (c19ContinuumSpeed * momentum 2) ^ 2 →
     ∀ (mode : PeriodicC19FourierMode L momentum) phase,
     periodicNativeTransverseTangentGenerator mass
         (periodicFullNativeTangentEmbed mode phase) =
@@ -680,9 +638,9 @@ structure CompleteFreeDiracCertificate : Prop where
   canonicalSpectralCenteredUpdate : ∀ mass energy dt momentum,
     energy ≠ 0 → energy + mass ≠ 0 → dt ≠ 0 →
     energy ^ 2 = mass ^ 2 +
-      c19ScaledMomentum momentum 0 ^ 2 +
-      c19ScaledMomentum momentum 1 ^ 2 +
-      c19ScaledMomentum momentum 2 ^ 2 →
+      (c19ContinuumSpeed * momentum 0) ^ 2 +
+      (c19ContinuumSpeed * momentum 1) ^ 2 +
+      (c19ContinuumSpeed * momentum 2) ^ 2 →
     ∀ phase,
     canonicalSpectralMomentumReadout mass energy momentum
         (uniformCenteredDifferenceQuotient mass dt momentum phase) =
@@ -772,7 +730,6 @@ structure CompleteFreeDiracCertificate : Prop where
           (uniformVerletCharacteristicRoot r dt momentum ^ (n + 1) *
             amplitude) -
         uniformVerletCharacteristicRoot r dt momentum ^ n * amplitude
-  /-- Continuum Dirac continuity expressed in the native phase coordinates. -/
   sameReadoutNativeContinuity : ∀ momentum phase,
     cubicalCell4DensityDerivative
         (uniformActionToStandardDirac chi0 momentum phase)
@@ -820,9 +777,9 @@ structure CompleteFreeDiracCertificate : Prop where
     (∀ mode, energy mode ≠ 0) →
     (∀ mode, energy mode + mass ≠ 0) →
     (∀ mode, (energy mode) ^ 2 = mass ^ 2 +
-      c19ScaledMomentum (momentum mode) 0 ^ 2 +
-      c19ScaledMomentum (momentum mode) 1 ^ 2 +
-      c19ScaledMomentum (momentum mode) 2 ^ 2) →
+      (c19ContinuumSpeed * momentum mode 0) ^ 2 +
+      (c19ContinuumSpeed * momentum mode 1) ^ 2 +
+      (c19ContinuumSpeed * momentum mode 2) ^ 2) →
     ∀ site,
     finiteSpectralNativeTimeDerivative mass energy momentum phase site =
       fun component =>
@@ -915,33 +872,33 @@ structure CompleteFreeDiracCertificate : Prop where
       (momentum : LatticeMomentum),
     0 < energy + mass →
     energy ^ 2 = mass ^ 2 +
-      c19ScaledMomentum momentum 0 ^ 2 +
-      c19ScaledMomentum momentum 1 ^ 2 +
-      c19ScaledMomentum momentum 2 ^ 2 →
+      (c19ContinuumSpeed * momentum 0) ^ 2 +
+      (c19ContinuumSpeed * momentum 1) ^ 2 +
+      (c19ContinuumSpeed * momentum 2) ^ 2 →
     ∀ axis q,
     uniformNativePositiveAxisFlux momentum axis q =
       cubicalDiracCurrent axis
         (normalizedPositiveFrequencyEmbedding mass energy
-          (c19ScaledMomentum momentum 0)
-          (c19ScaledMomentum momentum 1)
-          (c19ScaledMomentum momentum 2) q) +
+          (c19ContinuumSpeed * momentum 0)
+          (c19ContinuumSpeed * momentum 1)
+          (c19ContinuumSpeed * momentum 2) q) +
         finiteC19CurrentRemainder momentum axis q
   canonicalSpectralC19Flux : ∀ (mass energy : ℝ)
       (momentum : LatticeMomentum),
     energy ≠ 0 → 0 < energy + mass →
     energy ^ 2 = mass ^ 2 +
-      c19ScaledMomentum momentum 0 ^ 2 +
-      c19ScaledMomentum momentum 1 ^ 2 +
-      c19ScaledMomentum momentum 2 ^ 2 →
+      (c19ContinuumSpeed * momentum 0) ^ 2 +
+      (c19ContinuumSpeed * momentum 1) ^ 2 +
+      (c19ContinuumSpeed * momentum 2) ^ 2 →
     ∀ axis q,
     let nativePhase :=
       nativePhaseOfFrequencyAmplitudes energy q (fun _ => 0)
     uniformNativePositiveAxisFlux momentum axis q =
       cubicalDiracCurrent axis
         (canonicalSpectralReadout mass energy
-          (c19ScaledMomentum momentum 0)
-          (c19ScaledMomentum momentum 1)
-          (c19ScaledMomentum momentum 2) nativePhase) +
+          (c19ContinuumSpeed * momentum 0)
+          (c19ContinuumSpeed * momentum 1)
+          (c19ContinuumSpeed * momentum 2) nativePhase) +
         finiteC19CurrentRemainder momentum axis q
   arbitraryNoetherIdentificationRejected :
     uniformNativePhaseDensity uniformNoetherMismatchPhase.1
@@ -949,7 +906,6 @@ structure CompleteFreeDiracCertificate : Prop where
       uniformPhaseSpaceDensity 1 (fun _ => 0)
         uniformNoetherMismatchPhase = 2
   positivePacketPointwiseOverclaimRejected :
-    (∀ mode : Fin 2, packetScopeModePositiveOnShell mode) ∧
     cubicalCell4Density packetScopeDiracAtOrigin ≠
       -uniformNativePhaseDensity packetScopeNativeAtOrigin.1
         packetScopeNativeAtOrigin.2
@@ -960,9 +916,9 @@ structure CompleteFreeDiracCertificate : Prop where
     (∀ mode, energy mode ≠ 0) →
     (∀ mode, 0 < energy mode + mass) →
     (∀ mode, (energy mode) ^ 2 = mass ^ 2 +
-      c19ScaledMomentum (periodicQuantizedMomentum L mode) 0 ^ 2 +
-      c19ScaledMomentum (periodicQuantizedMomentum L mode) 1 ^ 2 +
-      c19ScaledMomentum (periodicQuantizedMomentum L mode) 2 ^ 2) →
+      (c19ContinuumSpeed * periodicQuantizedMomentum L mode 0) ^ 2 +
+      (c19ContinuumSpeed * periodicQuantizedMomentum L mode 1) ^ 2 +
+      (c19ContinuumSpeed * periodicQuantizedMomentum L mode 2) ^ 2) →
     periodicAveragedDiracDensity
         (periodicPositiveSpectralPacket L mass energy amplitude) =
       periodicAveragedNativePositiveCharge L energy amplitude
@@ -973,9 +929,9 @@ structure CompleteFreeDiracCertificate : Prop where
     (∀ mode, energy mode ≠ 0) →
     (∀ mode, 0 < energy mode + mass) →
     (∀ mode, (energy mode) ^ 2 = mass ^ 2 +
-      c19ScaledMomentum (periodicQuantizedMomentum L mode) 0 ^ 2 +
-      c19ScaledMomentum (periodicQuantizedMomentum L mode) 1 ^ 2 +
-      c19ScaledMomentum (periodicQuantizedMomentum L mode) 2 ^ 2) →
+      (c19ContinuumSpeed * periodicQuantizedMomentum L mode 0) ^ 2 +
+      (c19ContinuumSpeed * periodicQuantizedMomentum L mode 1) ^ 2 +
+      (c19ContinuumSpeed * periodicQuantizedMomentum L mode 2) ^ 2) →
     ∀ axis,
     periodicAveragedNativePositiveAxisFlux L axis amplitude =
       periodicAveragedDiracCurrent axis
@@ -1022,7 +978,9 @@ theorem complete_first_principles_free_dirac :
     fun _ _ _ r mode phase =>
       periodic_full_native_tangent_generator_intertwines r mode phase
   fullNativePeriodicActionForce :=
-    fun _ _ _ r hr mode position => periodic_modal_action_hessian r hr mode position
+    fun _ _ _ r hr mode position component site testAmplitude =>
+      periodic_c19_action_hessian_mode_force
+        r hr mode position component site testAmplitude
   fullNativeLongitudinalLeakageZero :=
     fun _ _ r eps longitudinal first second =>
       periodic_c19_transverse_longitudinal_cross_variation_zero
@@ -1128,11 +1086,11 @@ theorem complete_first_principles_free_dirac :
   arbitraryNoetherIdentificationRejected :=
     uniform_native_noether_is_not_arbitrary_dirac_density
   positivePacketPointwiseOverclaimRejected :=
-    ⟨packet_scope_modes_are_positive_on_shell, positive_packet_pointwise_bridge_is_false⟩
+    positive_packet_pointwise_bridge_is_false
   positivePacketIntegratedChargeBridge :=
     periodic_integrated_positive_packet_charge_bridge
   positivePacketIntegratedCurrentBridge :=
     periodic_integrated_positive_packet_current_bridge
 
 end
-end LeanDirac.V2
+end LeanDirac

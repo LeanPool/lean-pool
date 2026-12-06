@@ -5,11 +5,9 @@ Authors: G. D. Partin
 -/
 
 /-
-Adapted from gpartin/LeanDiracDerivation, file `LeanDirac/C19Geometry.lean`, at commit
-867004142ada3eec464d5bd3088d7313fdad1613.
-Upstream copyright (c) 2026 G. D. Partin, dual-licensed at the recipient's
-option under the MIT License or CC0 1.0 (see the upstream `LICENSE`,
-`LICENSE-CC0` and `LICENSING.md`); used here under the MIT License.
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
 -/
 
 module
@@ -156,19 +154,3 @@ def periodicC19Geometry (L : ℕ) : C19Lattice (PeriodicCubicSite L) where
   neighbor_reverse := periodic_c19_neighbor_reverse L
 
 end LeanDirac
-
-namespace LeanDirac.V2
-
-/-- The weighted graph Laplacian on a complex scalar field for a C19 neighbor map. -/
-def c19ScalarLaplacian {Site : Type} (geometry : C19Lattice Site)
-    (field : Site → ℂ) (site : Site) : ℂ :=
-  ∑ direction : C19Neighbor,
-    (c19Weight direction : ℂ) * (field site - field (geometry.neighbor site direction))
-
-/-- The scalar massive tangent force for a general C19 neighbor map. -/
-def uniformScalarTangentAcceleration {Site : Type}
-    (massSq : ℝ) (geometry : C19Lattice Site)
-    (position : Site → ℂ) (site : Site) : ℂ :=
-  -(massSq : ℂ) * position site - 2 * c19ScalarLaplacian geometry position site
-
-end LeanDirac.V2

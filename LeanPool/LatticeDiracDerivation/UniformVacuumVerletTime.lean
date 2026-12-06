@@ -4,11 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
--- Upstream source is used under the MIT option in G. D. Partin’s dual license.
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
 
 module
 
-public import LeanPool.LatticeDiracDerivation.NativePhaseReadout
+public import LeanPool.LatticeDiracDerivation.FirstPrinciplesFreeDirac
 
 /-!
 # Second-order phase coordinates for the native centered recurrence
@@ -23,7 +27,7 @@ tangent generator is exactly cubic in `dt`.
 
 @[expose] public section
 
-namespace LeanDirac.V2
+namespace LeanDirac
 
 open Complex Filter Topology
 noncomputable section
@@ -132,17 +136,6 @@ theorem uniform_verlet_step_is_second_order
       uniformVerletLocalDefect]
     ring
 
-theorem uniform_verlet_local_defect_scale
-    (r dt : ℝ) (momentum : LatticeMomentum) (phase : UniformTwoChannelPhase) :
-    uniformVerletLocalDefect r dt momentum phase =
-      uniformTwoChannelScale ((dt ^ 3 : ℝ) : ℂ) (uniformVerletLocalDefect r 1 momentum phase) := by
-  apply Prod.ext
-  · funext component
-    simp [uniformVerletLocalDefect, uniformTwoChannelScale]
-  · funext component
-    simp [uniformVerletLocalDefect, uniformTwoChannelScale]
-    ring
-
 theorem uniform_verlet_local_defect_readout_scale
     (r dt : ℝ) (momentum : LatticeMomentum)
     (phase : UniformTwoChannelPhase) :
@@ -152,9 +145,14 @@ theorem uniform_verlet_local_defect_readout_scale
         ((dt ^ 3 : ℝ) : ℂ) *
           uniformActionToStandardDirac r momentum
             (uniformVerletLocalDefect r 1 momentum phase) component := by
-  rw [uniform_verlet_local_defect_scale r dt momentum phase]
-  unfold uniformActionToStandardDirac
-  exact cubical_phase_readout_scale _ _ _ _ _ _
+  funext component
+  fin_cases component <;>
+    simp [uniformActionToStandardDirac, uniformVerletLocalDefect,
+      cubicalPhaseReadout, cubicalPhaseLower, cubicalSpatialLower,
+      cubicalUpperEmbedding, cubicalStandardSpatial,
+      cubicalStandardAlphaX, cubicalStandardAlphaY,
+      cubicalStandardAlphaZ] <;>
+    ring
 
 /-- Dividing the one-step error by `dt ^ 2` still tends to zero.  This is the
 local consistency ingredient for a globally second-order convergence proof;
@@ -194,4 +192,4 @@ theorem uniform_verlet_local_defect_is_little_o_dt_sq
     tendsto_const_nhds)
 
 end
-end LeanDirac.V2
+end LeanDirac

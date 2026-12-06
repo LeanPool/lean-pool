@@ -4,7 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
--- Upstream source is used under the MIT option in G. D. Partin’s dual license.
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
 
 module
 
@@ -24,7 +28,7 @@ frequency as the timestep tends to zero.
 
 @[expose] public section
 
-namespace LeanDirac.V2
+namespace LeanDirac
 
 open Complex Filter Topology
 noncomputable section
@@ -209,4 +213,4 @@ theorem uniform_verlet_characteristic_solution
   ring
 
 end
-end LeanDirac.V2
+end LeanDirac

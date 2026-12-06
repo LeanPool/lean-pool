@@ -5,11 +5,9 @@ Authors: G. D. Partin
 -/
 
 /-
-Adapted from gpartin/LeanDiracDerivation, file `LeanDirac/ExteriorArea.lean`, at commit
-867004142ada3eec464d5bd3088d7313fdad1613.
-Upstream copyright (c) 2026 G. D. Partin, dual-licensed at the recipient's
-option under the MIT License or CC0 1.0 (see the upstream `LICENSE`,
-`LICENSE-CC0` and `LICENSING.md`); used here under the MIT License.
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
 -/
 
 module

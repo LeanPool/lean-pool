@@ -4,12 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
--- Upstream source is used under the MIT option in G. D. Partin’s dual license.
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
 
 module
 
 public import LeanPool.LatticeDiracDerivation.UniformVacuumTangent
-public import LeanPool.LatticeDiracDerivation.UniformVacuumPhase
+public import LeanPool.LatticeDiracDerivation.C19Fourier
 
 /-!
 # Euler--Lagrange tangent at the native uniform vacuum
@@ -22,12 +26,17 @@ operator occurs in this file.
 
 @[expose] public section
 
-namespace LeanDirac.V2
+namespace LeanDirac
 
 variable {Site : Type} {Edge : Type*}
 
 open Complex Filter Topology
 noncomputable section
+
+/-- The two complex components transverse to the chosen uniform axial vacuum. -/
+abbrev UniformCell2 := Fin 2 → ℂ
+/-- The position and velocity of the two transverse components of one native mode. -/
+abbrev UniformTwoChannelPhase := UniformCell2 × UniformCell2
 
 /-- The real part of the complex Hermitian pairing of two scalar amplitudes. -/
 def uniformScalarRealPair (source target : ℂ) : ℝ :=
@@ -145,6 +154,10 @@ theorem uniform_transverse_chi_source_is_quadratic
   simp_rw [hsite, hbond]
   rw [← Finset.mul_sum, ← Finset.mul_sum]
   ring
+
+/-- The sum of squared moduli of the two transverse components. -/
+def uniformCell2Density (z : UniformCell2) : ℝ :=
+  ∑ component, Complex.normSq (z component)
 
 /-- The real pairing on two transverse complex components. -/
 def uniformCell2RealPair (z w : UniformCell2) : ℝ :=
@@ -409,4 +422,4 @@ theorem uniform_native_generator_splits
   · exact uniform_native_acceleration_splits r momentum phase.1
 
 end
-end LeanDirac.V2
+end LeanDirac

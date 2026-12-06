@@ -4,30 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
-module
-
-public import LeanPool.LatticeDiracDerivation.V36CompleteGeometricallyNormalizedAction
-
-/-!
-# Geometrically normalized free Dirac sector from a reciprocal C19 lattice action
-
-Source: url:https://github.com/gpartin/LeanDiracDerivation/tree/ba2cc3616cda93a80fe7140b5ede762bf52567e0
-Authors: G. D. Partin
-Status: verified
-Main declarations: `LeanDirac.V2.v36_complete_geometrically_normalized_action`,
-  `LeanDirac.V2.v36_live_research_action_mode_to_free_dirac`,
-  `LeanDirac.V2.v36_cubical_vector_bivector_isometry`,
-  `LeanDirac.V2.v36_equal_inherited_metric_forces_B_one`,
-  `LeanDirac.V2.v36_candidate_radial_frequency_squares_strictly_ordered`,
-  `LeanDirac.V2.v35_complete_covariant_observables`,
-  `LeanDirac.V2.v35_antiparticle_spin_sum_is_negative_pole`,
-  `LeanDirac.V2.v35_lorentz_word_covariant`, `LeanDirac.V2.v35_lorentz_word_preserves_solutions`,
-  `LeanDirac.V2.v35_fierz_completeness`, `LeanDirac.V2.v35_on_shell_pauli_lubanski_spin_half`,
-  `LeanDirac.V2.v35_helicity_is_normalized_pauli_lubanski_time`,
-  `LeanDirac.V2.v32_no_global_exact_local_oriented_root`,
-  `LeanDirac.V2.v32_absolute_energy_scale_not_selected`
-Tags: mathematical-physics, dirac-operator, clifford-algebra, lattice, fourier-analysis
-MSC: 81Q05, 15A66, 65M06, 81R20
+/-
+Adapted from gpartin/LeanDiracDerivation at commit
+4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
 -/
 
 /-
@@ -53,3 +34,30 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -/
+
+module
+
+public import LeanPool.LatticeDiracDerivation.CompleteDiracDerivation
+
+/-!
+# Free linearized Dirac sector from a reciprocal C19 lattice action
+
+Source: url:https://github.com/gpartin/LeanDiracDerivation/tree/4235b8fa94d3e362d08a57a2dd18d89496fd3a2f
+Authors: G. D. Partin
+Status: verified
+Main declarations: `LeanDirac.complete_dirac_derivation`,
+  `LeanDirac.substrate_action_mode_to_free_dirac`, `LeanDirac.substrate_action`,
+  `LeanDirac.substrate_action_variation`, `LeanDirac.substrate_transverse_action_compatibility`,
+  `LeanDirac.periodic_modal_action_hessian`, `LeanDirac.cubical_vector_bivector_isometry`,
+  `LeanDirac.kinetic_metric_classification`, `LeanDirac.equal_inherited_metric_forces_B_one`,
+  `LeanDirac.reference_radial_response`, `LeanDirac.cubical_flavor_classification`,
+  `LeanDirac.lorentz_spin_half_from_native_action`, `LeanDirac.complete_covariant_observables`,
+  `LeanDirac.covariant_observable_fierz_completeness`,
+  `LeanDirac.covariant_observable_on_shell_pauli_lubanski_spin_half`,
+  `LeanDirac.free_fermion_no_global_exact_local_oriented_root`,
+  `LeanDirac.free_fermion_absolute_energy_scale_not_selected`
+Tags: mathematical-physics, dirac-operator, clifford-algebra, lattice, fourier-analysis
+MSC: 81Q05, 15A66, 65M06, 81R20
+-/
+
+@[expose] public section

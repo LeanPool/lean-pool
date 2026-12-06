@@ -4,11 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
--- Upstream source is used under the MIT option in G. D. Partin’s dual license.
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
 
 module
 
-public import LeanPool.LatticeDiracDerivation.NativePhaseReadout
+public import LeanPool.LatticeDiracDerivation.FirstPrinciplesFreeDirac
 
 /-!
 # The actual centered two-layer update through the same Dirac readout
@@ -20,7 +24,7 @@ recurrence, not a separately supplied exponential branch.
 
 @[expose] public section
 
-namespace LeanDirac.V2
+namespace LeanDirac
 
 open Complex Filter Topology
 noncomputable section
@@ -66,6 +70,15 @@ def uniformCenteredDifferenceQuotient
       ((uniformCenteredPhaseStep r dt momentum phase).2 component -
         phase.2 component) / (dt : ℂ))
 
+/-- The explicit defect between the centered difference quotient and the free Dirac evolution. -/
+def uniformCenteredDiracDefect
+    (r dt : ℝ) (momentum : LatticeMomentum)
+    (phase : UniformTwoChannelPhase) : UniformTwoChannelPhase :=
+  (fun component =>
+      -(dt * uniformVacuumModalSquare r momentum : ℝ) * phase.1 component,
+    fun component =>
+      -(c19SpatialRemainder momentum : ℂ) * phase.1 component)
+
 /-- The part of the centered-update defect caused only by representing the
 second-order state with a backward-difference velocity. It is exactly linear
 in `dt`; no spatial approximation is included here. -/
@@ -77,13 +90,12 @@ def uniformCenteredTemporalDefect
     fun _ => 0)
 
 /-- The finite-C19 spatial defect, separated from the timestep defect. -/
-abbrev uniformCenteredSpatialDefect := uniformNativeSpatialDefectPhase
-
-/-- The explicit defect between the centered difference quotient and the free Dirac evolution. -/
-def uniformCenteredDiracDefect
-    (r dt : ℝ) (momentum : LatticeMomentum)
+def uniformCenteredSpatialDefect
+    (momentum : LatticeMomentum)
     (phase : UniformTwoChannelPhase) : UniformTwoChannelPhase :=
-  uniformCenteredTemporalDefect r dt momentum phase + uniformCenteredSpatialDefect momentum phase
+  (fun _ => 0,
+    fun component =>
+      -(c19SpatialRemainder momentum : ℂ) * phase.1 component)
 
 theorem uniform_centered_dirac_defect_splits
     (r dt : ℝ) (momentum : LatticeMomentum)
@@ -94,7 +106,10 @@ theorem uniform_centered_dirac_defect_splits
             (uniformCenteredSpatialDefect momentum phase).1 component,
        fun component =>
           (uniformCenteredTemporalDefect r dt momentum phase).2 component +
-            (uniformCenteredSpatialDefect momentum phase).2 component) := rfl
+            (uniformCenteredSpatialDefect momentum phase).2 component) := by
+  apply Prod.ext <;> funext component <;>
+    simp [uniformCenteredDiracDefect, uniformCenteredTemporalDefect,
+      uniformCenteredSpatialDefect]
 
 /-- Exact joint time-and-space defect of the actual centered update. -/
 theorem uniform_centered_difference_quotient_splits
@@ -107,31 +122,34 @@ theorem uniform_centered_difference_quotient_splits
        fun component =>
         (uniformVacuumContinuumGenerator r momentum phase).2 component +
           (uniformCenteredDiracDefect r dt momentum phase).2 component) := by
-  have temporal :
-      uniformCenteredDifferenceQuotient r dt momentum phase =
-        uniformVacuumNativeGenerator r momentum phase +
-          uniformCenteredTemporalDefect r dt momentum phase := by
-    apply Prod.ext <;> funext component
-    · simp only [uniformCenteredDifferenceQuotient, uniformCenteredPhaseStep,
-        uniformCenteredNext, uniformCenteredPrevious, uniformVacuumNativeGenerator,
-        uniformCenteredTemporalDefect, Prod.fst_add, Pi.add_apply]
-      field_simp [hdt]
-      push_cast
-      ring
-    · simp only [uniformCenteredDifferenceQuotient, uniformCenteredPhaseStep,
-        uniformVacuumNativeGenerator, uniformVacuumModalAcceleration, uniformCenteredTemporalDefect,
-        Prod.snd_add, Pi.add_apply, add_zero, uniformVacuumModalSquare]
-      field_simp [hdt]
-      push_cast
-      ring
-  rw [temporal, uniform_native_generator_exact_defect]
-  change uniformVacuumContinuumGenerator r momentum phase +
-        uniformNativeSpatialDefectPhase momentum phase +
-        uniformCenteredTemporalDefect r dt momentum phase =
-    uniformVacuumContinuumGenerator r momentum phase +
-      (uniformCenteredTemporalDefect r dt momentum phase +
-        uniformNativeSpatialDefectPhase momentum phase)
-  ac_rfl
+  apply Prod.ext <;> funext component
+  · simp [uniformCenteredDifferenceQuotient, uniformCenteredPhaseStep,
+      uniformCenteredNext, uniformCenteredPrevious,
+      uniformCenteredDiracDefect, uniformVacuumContinuumGenerator]
+    field_simp [hdt]
+    ring
+  · simp only [uniformCenteredDifferenceQuotient, uniformCenteredPhaseStep,
+      uniformCenteredDiracDefect, uniformVacuumContinuumGenerator,
+      uniformVacuumContinuumAcceleration, uniformVacuumModalSquare]
+    rw [c19_symbol_exact_quadratic_plus_remainder]
+    field_simp [hdt]
+    push_cast
+    ring
+
+theorem cubical_phase_readout_add
+    (mass px py pz : ℂ) (first second : UniformTwoChannelPhase) :
+    cubicalPhaseReadout mass px py pz
+        (fun component => first.1 component + second.1 component,
+         fun component => first.2 component + second.2 component) =
+      fun component =>
+        cubicalPhaseReadout mass px py pz first component +
+          cubicalPhaseReadout mass px py pz second component := by
+  funext component
+  fin_cases component <;>
+    simp [cubicalPhaseReadout, cubicalPhaseLower, cubicalSpatialLower,
+      cubicalUpperEmbedding, cubicalStandardSpatial,
+      cubicalStandardAlphaX, cubicalStandardAlphaY,
+      cubicalStandardAlphaZ] <;> ring
 
 /-- The actual two-layer native difference quotient, transported through the
 same cubical phase-space readout, equals the Dirac flow plus one displayed
@@ -150,8 +168,20 @@ theorem uniform_centered_update_through_same_dirac_readout
         uniformActionToStandardDirac r momentum
           (uniformCenteredDiracDefect r dt momentum phase) component := by
   rw [uniform_centered_difference_quotient_splits r dt hdt]
-  rw [uniform_action_readout_add r momentum (uniformVacuumContinuumGenerator r momentum phase)
-    (uniformCenteredDiracDefect r dt momentum phase)]
+  rw [show uniformActionToStandardDirac r momentum
+      (fun component =>
+        (uniformVacuumContinuumGenerator r momentum phase).1 component +
+          (uniformCenteredDiracDefect r dt momentum phase).1 component,
+       fun component =>
+        (uniformVacuumContinuumGenerator r momentum phase).2 component +
+          (uniformCenteredDiracDefect r dt momentum phase).2 component) =
+      fun component =>
+        uniformActionToStandardDirac r momentum
+            (uniformVacuumContinuumGenerator r momentum phase) component +
+          uniformActionToStandardDirac r momentum
+            (uniformCenteredDiracDefect r dt momentum phase) component by
+    unfold uniformActionToStandardDirac
+    exact cubical_phase_readout_add _ _ _ _ _ _]
   rw [uniform_action_tangent_intertwines_cubical_dirac r hr]
 
 /-- Through the exact same four-component readout used by the Dirac
@@ -166,17 +196,14 @@ theorem uniform_centered_temporal_defect_readout_scale
         (dt : ℂ) *
           uniformActionToStandardDirac r momentum
             (uniformCenteredTemporalDefect r 1 momentum phase) component := by
-  have hscale : uniformCenteredTemporalDefect r dt momentum phase =
-      uniformTwoChannelScale (dt : ℂ) (uniformCenteredTemporalDefect r 1 momentum phase) := by
-    apply Prod.ext
-    · funext component
-      simp [uniformCenteredTemporalDefect, uniformTwoChannelScale]
-      ring
-    · funext component
-      simp [uniformCenteredTemporalDefect, uniformTwoChannelScale]
-  rw [hscale]
-  unfold uniformActionToStandardDirac
-  exact cubical_phase_readout_scale _ _ _ _ _ _
+  funext component
+  fin_cases component <;>
+    simp [uniformActionToStandardDirac, uniformCenteredTemporalDefect,
+      cubicalPhaseReadout, cubicalPhaseLower, cubicalSpatialLower,
+      cubicalUpperEmbedding, cubicalStandardSpatial,
+      cubicalStandardAlphaX, cubicalStandardAlphaY,
+      cubicalStandardAlphaZ] <;>
+    ring
 
 /-- The actual centered-update temporal defect vanishes at first order in
 the timestep through the same fixed native-to-Dirac readout. The C19 spatial
@@ -214,4 +241,4 @@ theorem uniform_centered_temporal_defect_readout_tends_to_zero
   simpa [value] using htendsto
 
 end
-end LeanDirac.V2
+end LeanDirac

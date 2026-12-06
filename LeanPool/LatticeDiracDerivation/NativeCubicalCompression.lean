@@ -4,11 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
--- Upstream source is used under the MIT option in G. D. Partin’s dual license.
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
 
 module
 
-public import LeanPool.LatticeDiracDerivation.NativePhaseReadout
+public import LeanPool.LatticeDiracDerivation.FirstPrinciplesFreeDirac
 
 /-!
 # Native phase space compressed into the cubical Clifford fibers
@@ -27,7 +31,7 @@ remainder transported through the very same embedding.
 
 @[expose] public section
 
-namespace LeanDirac.V2
+namespace LeanDirac
 
 open Complex
 noncomputable section
@@ -77,14 +81,20 @@ theorem native_cubical_phase_embed_plus_has_positive_flavor
 theorem cubical_dirac_embed_minus_scale
     (scalar : ℂ) (z : CubicalCell4) :
     cubicalDiracEmbedMinus (fun component => scalar * z component) =
-      fun corner => scalar * cubicalDiracEmbedMinus z corner :=
-  map_smul cubicalDiracLinearEmbedMinus scalar z
+      fun corner => scalar * cubicalDiracEmbedMinus z corner := by
+  funext corner
+  fin_cases corner <;>
+    simp [cubicalDiracEmbedMinus, cubicalEmbedMinus,
+      standardToCubicalMinus] <;> ring
 
 theorem cubical_dirac_embed_plus_scale
     (scalar : ℂ) (z : CubicalCell4) :
     cubicalDiracEmbedPlus (fun component => scalar * z component) =
-      fun corner => scalar * cubicalDiracEmbedPlus z corner :=
-  map_smul cubicalDiracLinearEmbedPlus scalar z
+      fun corner => scalar * cubicalDiracEmbedPlus z corner := by
+  funext corner
+  fin_cases corner <;>
+    simp [cubicalDiracEmbedPlus, cubicalEmbedPlus,
+      standardToCubicalPlus] <;> ring
 
 /-- The action-derived continuum tangent, compressed into the negative
 flavor fiber, is exactly the cubical Dirac flow. -/
@@ -135,9 +145,15 @@ theorem native_cubical_phase_embed_minus_add
       fun corner =>
         nativeCubicalPhaseEmbedMinus r momentum first corner +
           nativeCubicalPhaseEmbedMinus r momentum second corner := by
-  unfold nativeCubicalPhaseEmbedMinus uniformPhaseAdd
-  rw [uniform_action_readout_add r momentum first second]
-  exact map_add cubicalDiracLinearEmbedMinus _ _
+  unfold nativeCubicalPhaseEmbedMinus uniformActionToStandardDirac
+    uniformPhaseAdd
+  funext corner
+  fin_cases corner <;>
+    simp [cubicalDiracEmbedMinus, cubicalEmbedMinus,
+      standardToCubicalMinus, cubicalPhaseReadout, cubicalPhaseLower,
+      cubicalSpatialLower, cubicalUpperEmbedding,
+      cubicalStandardSpatial, cubicalStandardAlphaX,
+      cubicalStandardAlphaY, cubicalStandardAlphaZ] <;> ring
 
 theorem native_cubical_phase_embed_plus_add
     (r : ℝ) (momentum : LatticeMomentum)
@@ -147,9 +163,15 @@ theorem native_cubical_phase_embed_plus_add
       fun corner =>
         nativeCubicalPhaseEmbedPlus r momentum first corner +
           nativeCubicalPhaseEmbedPlus r momentum second corner := by
-  unfold nativeCubicalPhaseEmbedPlus uniformPhaseAdd
-  rw [uniform_action_readout_add r momentum first second]
-  exact map_add cubicalDiracLinearEmbedPlus _ _
+  unfold nativeCubicalPhaseEmbedPlus uniformActionToStandardDirac
+    uniformPhaseAdd
+  funext corner
+  fin_cases corner <;>
+    simp [cubicalDiracEmbedPlus, cubicalEmbedPlus,
+      standardToCubicalPlus, cubicalPhaseReadout, cubicalPhaseLower,
+      cubicalSpatialLower, cubicalUpperEmbedding,
+      cubicalStandardSpatial, cubicalStandardAlphaX,
+      cubicalStandardAlphaY, cubicalStandardAlphaZ] <;> ring
 
 theorem uniform_native_generator_is_phase_add
     (r : ℝ) (momentum : LatticeMomentum)
@@ -214,4 +236,4 @@ theorem native_exact_generator_intertwines_cubical_plus
   rfl
 
 end
-end LeanDirac.V2
+end LeanDirac

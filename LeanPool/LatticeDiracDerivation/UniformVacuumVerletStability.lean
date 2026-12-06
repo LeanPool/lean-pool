@@ -4,7 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
--- Upstream source is used under the MIT option in G. D. Partin’s dual license.
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
 
 module
 
@@ -14,16 +18,26 @@ public import LeanPool.LatticeDiracDerivation.UniformVacuumVerletTime
 # Stability of the native centered update on each Fourier mode
 
 The preceding module proves an exact cubic one-step consistency defect.  This
-module proves exact conservation of the modified quadratic energy of the
-velocity-Verlet form of the two-layer recurrence for each native C19 mode.
-On `0 ≤ dt ^ 2 * Omega ^ 2 ≤ 4` this energy is nonnegative and bounds
-the squared velocity norm. The position coefficient vanishes at the upper
-endpoint. The energy bound applies at every iterate of the fixed mode.
+module adds the separate stability statement needed before that fact may be
+used in a convergence argument.  For every fixed native C19 mode, the
+velocity-Verlet form of the centered two-layer recurrence preserves an exact
+modified quadratic energy.  Inside `0 <= dt ^ 2 Omega ^ 2 <= 4` that energy is
+nonnegative and controls every iterate's velocity.  Position control requires
+the strict upper bound `dt ^ 2 Omega ^ 2 < 4` (and nonzero modal frequency): at
+the endpoint the position weight vanishes, so the conserved expression is a
+quadratic form rather than a norm and does not rule out linearly growing
+positions.
+
+No global-in-time error theorem is claimed here: preservation and local
+consistency are the two proved ingredients, not a replacement for an
+accumulated-error estimate.
 -/
 
 @[expose] public section
 
-namespace LeanDirac.V2
+namespace LeanDirac
+
+variable {Mode : Type}
 
 open Complex
 noncomputable section
@@ -108,7 +122,9 @@ def uniformVerletIterate
       uniformVerletPhaseStep r dt momentum
         (uniformVerletIterate r dt momentum n phase)
 
-/-- Conservation of the modified quadratic energy over any number of Verlet steps. -/
+/-- Exact conservation of the modified quadratic form at every iterate.  At
+the closed stability endpoint this form is not a norm because its position
+weight is zero. -/
 theorem uniform_verlet_modified_energy_iterate
     (r dt : ℝ) (momentum : LatticeMomentum)
     (n : ℕ) (phase : UniformTwoChannelPhase) :
@@ -160,4 +176,4 @@ theorem uniform_verlet_velocity_bounded_by_initial_energy
   linarith
 
 end
-end LeanDirac.V2
+end LeanDirac

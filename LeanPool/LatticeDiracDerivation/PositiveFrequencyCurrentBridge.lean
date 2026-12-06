@@ -4,11 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
--- Upstream source is used under the MIT option in G. D. Partin’s dual license.
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
 
 module
 
-public import LeanPool.LatticeDiracDerivation.C19SpectralReadout
 public import LeanPool.LatticeDiracDerivation.UniformVacuumCurrentBridge
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
@@ -24,19 +27,79 @@ It changes neither the action nor the full phase-space readout.
 
 @[expose] public section
 
-namespace LeanDirac.V2
+namespace LeanDirac
+
+variable {Site : Type} {Edge : Type*}
 
 open Complex BigOperators Filter Topology
 noncomputable section
+
+/-- The two-coordinate spatial Pauli response obtained from the lower half of
+the same standard cubical spatial operator. -/
+def positivePauliSpatial (px py pz : ℝ)
+    (q : UniformCell2) : UniformCell2
+  | 0 => (pz : ℂ) * q 0 + ((px : ℂ) - I * (py : ℂ)) * q 1
+  | _ => ((px : ℂ) + I * (py : ℂ)) * q 0 - (pz : ℂ) * q 1
+
+theorem positive_pauli_spatial_is_cubical_lower
+    (px py pz : ℝ) (q : UniformCell2) :
+    positivePauliSpatial px py pz q =
+      cubicalSpatialLower (px : ℂ) (py : ℂ) (pz : ℂ) q := by
+  funext component
+  fin_cases component <;>
+    simp [positivePauliSpatial, cubicalSpatialLower,
+      oriented_cubical_spatial_coordinates_eq_standard,
+      cubicalUpperEmbedding, cubicalStandardSpatial,
+      cubicalStandardAlphaX, cubicalStandardAlphaY,
+      cubicalStandardAlphaZ] <;>
+    ring
+
+theorem positive_pauli_spatial_square
+    (px py pz : ℝ) (q : UniformCell2) :
+    positivePauliSpatial px py pz
+        (positivePauliSpatial px py pz q) =
+      fun component =>
+        ((px ^ 2 + py ^ 2 + pz ^ 2 : ℝ) : ℂ) * q component := by
+  funext component
+  fin_cases component <;>
+    simp [positivePauliSpatial] <;>
+    ring_nf <;> rw [Complex.I_sq] <;> ring
 
 theorem positive_pauli_spatial_density
     (px py pz : ℝ) (q : UniformCell2) :
     uniformCell2Density (positivePauliSpatial px py pz q) =
       (px ^ 2 + py ^ 2 + pz ^ 2) * uniformCell2Density q := by
-  simp [uniformCell2Density, positive_pauli_spatial_apply_zero, positive_pauli_spatial_apply_one,
+  simp [uniformCell2Density, positivePauliSpatial,
     Complex.normSq, Complex.mul_re, Complex.mul_im,
     Fin.sum_univ_succ]
   ring
+
+/-- Positive real square-root normalization inherited from the native
+mass-shell energy. -/
+def positiveFrequencyScale (mass energy : ℝ) : ℝ :=
+  Real.sqrt ((energy + mass) / 2)
+
+theorem positive_frequency_scale_square
+    (mass energy : ℝ) (h : 0 ≤ energy + mass) :
+    positiveFrequencyScale mass energy ^ 2 = (energy + mass) / 2 := by
+  exact Real.sq_sqrt (div_nonneg h (by norm_num))
+
+/-- The coefficient of the momentum-dependent block in the positive-frequency embedding. -/
+def positiveFrequencyRatio (mass energy : ℝ) : ℝ :=
+  positiveFrequencyScale mass energy / (energy + mass)
+
+/-- Canonical positive-frequency embedding of a two-channel amplitude.  Its
+scale is fixed by simultaneous energy-eigenstate and U(1)-normalization
+conditions below.  The explicit relation to the non-isometric full
+phase-space readout is proved separately rather than assumed here. -/
+def normalizedPositiveFrequencyEmbedding
+    (mass energy px py pz : ℝ) (q : UniformCell2) : CubicalCell4
+  | 0 => (positiveFrequencyScale mass energy : ℂ) * q 0
+  | 1 => (positiveFrequencyScale mass energy : ℂ) * q 1
+  | 2 => (positiveFrequencyRatio mass energy : ℂ) *
+      positivePauliSpatial px py pz q 0
+  | _ => (positiveFrequencyRatio mass energy : ℂ) *
+      positivePauliSpatial px py pz q 1
 
 theorem normalized_positive_frequency_density_formula
     (mass energy px py pz : ℝ) (q : UniformCell2) :
@@ -45,7 +108,7 @@ theorem normalized_positive_frequency_density_formula
       positiveFrequencyScale mass energy ^ 2 * uniformCell2Density q +
         positiveFrequencyRatio mass energy ^ 2 *
           uniformCell2Density (positivePauliSpatial px py pz q) := by
-  simp [cubicalCell4Density, normalized_positive_frequency_embedding_apply,
+  simp [cubicalCell4Density, normalizedPositiveFrequencyEmbedding,
     uniformCell2Density, Complex.normSq, Complex.mul_re, Complex.mul_im,
     Fin.sum_univ_succ]
   ring
@@ -58,22 +121,221 @@ theorem normalized_positive_frequency_current_formula
         positiveFrequencyScale mass energy * positiveFrequencyRatio mass energy *
         (fun axis : Fin 3 => if axis = 0 then px else if axis = 1 then py else pz) axis *
         uniformCell2Density q := by
-  change cubicalDiracCurrent axis
-    (cubicalSpinorOfBlocks
-      (fun i => (positiveFrequencyScale mass energy : ℂ) * q i)
-      (fun i => (positiveFrequencyRatio mass energy : ℂ) * positivePauliSpatial px py pz q i)) = _
   fin_cases axis <;>
-    simp only [cubicalDiracCurrent, cubicalVelocityOperator, cubicalAlpha, cubicalCell4RealPair,
-      cubicalStandardAlphaX, cubicalStandardAlphaY, cubicalStandardAlphaZ, Fin.sum_univ_four,
-      cubical_spinor_of_blocks_zero, cubical_spinor_of_blocks_one, cubical_spinor_of_blocks_two,
-      cubical_spinor_of_blocks_three, positive_pauli_spatial_apply_zero,
-      positive_pauli_spatial_apply_one, uniformCell2Density, Fin.sum_univ_two,
-      Complex.star_def, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.sub_im,
-      Complex.add_re, Complex.add_im, Complex.neg_re, Complex.neg_im, Complex.conj_re,
-      Complex.conj_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
-      Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.reduceEq, ↓reduceIte,
-      Complex.normSq_apply, zero_mul, mul_zero, one_mul, zero_add, add_zero,
-      zero_sub, sub_zero] <;> ring
+    simp [cubicalDiracCurrent, cubicalVelocityOperator,
+      cubicalCell4RealPair, normalizedPositiveFrequencyEmbedding,
+      cubicalStandardAlphaX, cubicalStandardAlphaY, cubicalStandardAlphaZ,
+      positivePauliSpatial, uniformCell2Density, Fin.sum_univ_succ,
+      Complex.normSq, Complex.mul_re, Complex.mul_im] <;>
+    ring
+
+theorem normalized_positive_frequency_is_energy_eigenstate
+    (mass energy px py pz : ℝ)
+    (hdenom : energy + mass ≠ 0)
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2)
+    (q : UniformCell2) :
+    cubicalStandardHamiltonian (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ)
+        (normalizedPositiveFrequencyEmbedding mass energy px py pz q) =
+      fun component =>
+        (energy : ℂ) *
+          normalizedPositiveFrequencyEmbedding mass energy px py pz q component := by
+  have hratio : positiveFrequencyRatio mass energy * (energy + mass) =
+      positiveFrequencyScale mass energy := by
+    simp [positiveFrequencyRatio, hdenom]
+  have hmassShell : mass * (energy + mass) +
+        (px ^ 2 + py ^ 2 + pz ^ 2) = energy * (energy + mass) := by
+    nlinarith
+  have htop : mass * positiveFrequencyScale mass energy +
+        (px ^ 2 + py ^ 2 + pz ^ 2) * positiveFrequencyRatio mass energy =
+      energy * positiveFrequencyScale mass energy := by
+    calc
+      mass * positiveFrequencyScale mass energy +
+          (px ^ 2 + py ^ 2 + pz ^ 2) * positiveFrequencyRatio mass energy =
+        positiveFrequencyRatio mass energy *
+          (mass * (energy + mass) + (px ^ 2 + py ^ 2 + pz ^ 2)) := by
+            rw [← hratio]
+            ring
+      _ = positiveFrequencyRatio mass energy *
+          (energy * (energy + mass)) := by rw [hmassShell]
+      _ = energy * positiveFrequencyScale mass energy := by
+        calc
+          positiveFrequencyRatio mass energy * (energy * (energy + mass)) =
+              energy * (positiveFrequencyRatio mass energy *
+                (energy + mass)) := by ring
+          _ = energy * positiveFrequencyScale mass energy := by rw [hratio]
+  have hbottom : positiveFrequencyScale mass energy -
+        mass * positiveFrequencyRatio mass energy =
+      energy * positiveFrequencyRatio mass energy := by
+    nlinarith [hratio]
+  have htopC : (mass : ℂ) * (positiveFrequencyScale mass energy : ℂ) +
+        ((px : ℂ) ^ 2 + (py : ℂ) ^ 2 + (pz : ℂ) ^ 2) *
+          (positiveFrequencyRatio mass energy : ℂ) =
+      (energy : ℂ) * (positiveFrequencyScale mass energy : ℂ) := by
+    exact_mod_cast htop
+  have hbottomC : (positiveFrequencyScale mass energy : ℂ) -
+        (mass : ℂ) * (positiveFrequencyRatio mass energy : ℂ) =
+      (energy : ℂ) * (positiveFrequencyRatio mass energy : ℂ) := by
+    exact_mod_cast hbottom
+  funext component
+  fin_cases component
+  · simp [cubicalStandardHamiltonian, cubicalStandardSpatial,
+      cubicalStandardBeta, cubicalStandardAlphaX,
+      cubicalStandardAlphaY, cubicalStandardAlphaZ,
+      normalizedPositiveFrequencyEmbedding, positivePauliSpatial]
+    ring_nf
+    rw [Complex.I_sq]
+    ring_nf
+    linear_combination (q 0) * htopC
+  · simp [cubicalStandardHamiltonian, cubicalStandardSpatial,
+      cubicalStandardBeta, cubicalStandardAlphaX,
+      cubicalStandardAlphaY, cubicalStandardAlphaZ,
+      normalizedPositiveFrequencyEmbedding, positivePauliSpatial]
+    ring_nf
+    rw [Complex.I_sq]
+    ring_nf
+    linear_combination (q 1) * htopC
+  · simp [cubicalStandardHamiltonian, cubicalStandardSpatial,
+      cubicalStandardBeta, cubicalStandardAlphaX,
+      cubicalStandardAlphaY, cubicalStandardAlphaZ,
+      normalizedPositiveFrequencyEmbedding, positivePauliSpatial]
+    ring_nf
+    linear_combination
+      ((pz : ℂ) * q 0 + ((px : ℂ) - I * (py : ℂ)) * q 1) * hbottomC
+  · simp [cubicalStandardHamiltonian, cubicalStandardSpatial,
+      cubicalStandardBeta, cubicalStandardAlphaX,
+      cubicalStandardAlphaY, cubicalStandardAlphaZ,
+      normalizedPositiveFrequencyEmbedding, positivePauliSpatial]
+    ring_nf
+    linear_combination
+      (((px : ℂ) + I * (py : ℂ)) * q 0 - (pz : ℂ) * q 1) * hbottomC
+
+/-- Restricted native-flow intertwiner.  The source amplitude is the position
+of the positive-frequency native phase `(q,-iE q)`; applying one infinitesimal
+native time step and then reading it out agrees with the cubical Dirac time
+derivative. -/
+theorem normalized_positive_frequency_intertwines_native_phase
+    (mass energy px py pz : ℝ)
+    (hdenom : energy + mass ≠ 0)
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2)
+    (q : UniformCell2) :
+    normalizedPositiveFrequencyEmbedding mass energy px py pz
+        (fun component => -I * (energy : ℂ) * q component) =
+      fun component =>
+        -I * cubicalStandardHamiltonian (mass : ℂ)
+          (px : ℂ) (py : ℂ) (pz : ℂ)
+          (normalizedPositiveFrequencyEmbedding
+            mass energy px py pz q) component := by
+  rw [normalized_positive_frequency_is_energy_eigenstate
+    mass energy px py pz hdenom hshell q]
+  funext component
+  fin_cases component <;>
+    simp [normalizedPositiveFrequencyEmbedding,
+      positivePauliSpatial] <;>
+    ring
+
+/-- Scalar multiplication on the native two-layer phase space. -/
+def uniformTwoChannelScale
+    (scalar : ℂ) (phase : UniformTwoChannelPhase) :
+    UniformTwoChannelPhase :=
+  (fun component => scalar * phase.1 component,
+    fun component => scalar * phase.2 component)
+
+theorem cubical_phase_readout_scale
+    (mass px py pz scalar : ℂ) (phase : UniformTwoChannelPhase) :
+    cubicalPhaseReadout mass px py pz
+        (uniformTwoChannelScale scalar phase) =
+      fun component =>
+        scalar * cubicalPhaseReadout mass px py pz phase component := by
+  funext component
+  fin_cases component <;>
+    simp [uniformTwoChannelScale, cubicalPhaseReadout,
+      cubicalPhaseLower, cubicalSpatialLower,
+      oriented_cubical_spatial_coordinates_eq_standard,
+      cubicalUpperEmbedding, cubicalStandardSpatial,
+      cubicalStandardAlphaX, cubicalStandardAlphaY,
+      cubicalStandardAlphaZ] <;>
+    ring
+
+/-- The concrete native phase whose full lossless action readout is the
+normalized positive-frequency spinor.  This makes the change of native
+amplitude explicit instead of identifying the spinor parameter with the raw
+native position. -/
+def normalizedEmbeddingNativePhase
+    (mass energy px py pz : ℝ) (q : UniformCell2) :
+    UniformTwoChannelPhase :=
+  cubicalPhaseReadoutInverse (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ)
+    (normalizedPositiveFrequencyEmbedding mass energy px py pz q)
+
+theorem normalized_embedding_is_full_action_readout
+    (mass energy px py pz : ℝ) (hmass : mass ≠ 0)
+    (q : UniformCell2) :
+    cubicalPhaseReadout (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ)
+        (normalizedEmbeddingNativePhase mass energy px py pz q) =
+      normalizedPositiveFrequencyEmbedding mass energy px py pz q := by
+  exact cubical_phase_readout_right_inverse
+    (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ)
+    (by exact_mod_cast hmass) _
+
+/-- The inverse-readout phase is not arbitrary: on the mass shell it is an
+actual positive-frequency phase of the native Klein--Gordon generator. -/
+theorem normalized_embedding_native_phase_is_positive_frequency
+    (mass energy px py pz : ℝ)
+    (hmass : mass ≠ 0)
+    (hdenom : energy + mass ≠ 0)
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2)
+    (q : UniformCell2) :
+    uniformTwoChannelKleinGordonVector
+        (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ)
+        (normalizedEmbeddingNativePhase mass energy px py pz q) =
+      uniformTwoChannelScale (-I * (energy : ℂ))
+        (normalizedEmbeddingNativePhase mass energy px py pz q) := by
+  let phase := normalizedEmbeddingNativePhase mass energy px py pz q
+  have hmassC : (mass : ℂ) ≠ 0 := by exact_mod_cast hmass
+  have hread : cubicalPhaseReadout (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ)
+      phase = normalizedPositiveFrequencyEmbedding mass energy px py pz q := by
+    exact normalized_embedding_is_full_action_readout
+      mass energy px py pz hmass q
+  apply (cubical_phase_readout_injective
+    (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ) hmassC)
+  calc
+    cubicalPhaseReadout (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ)
+        (uniformTwoChannelKleinGordonVector
+          (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ) phase) =
+      fun component => -I * cubicalStandardHamiltonian
+        (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ)
+        (cubicalPhaseReadout (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ)
+          phase) component :=
+        cubical_phase_readout_intertwines
+          (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ) hmassC phase
+    _ = fun component => (-I * (energy : ℂ)) *
+        normalizedPositiveFrequencyEmbedding mass energy px py pz q component := by
+      rw [hread, normalized_positive_frequency_is_energy_eigenstate
+        mass energy px py pz hdenom hshell q]
+      funext component
+      ring
+    _ = cubicalPhaseReadout (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ)
+        (uniformTwoChannelScale (-I * (energy : ℂ)) phase) := by
+      rw [cubical_phase_readout_scale, hread]
+
+/-- The normalized positive-frequency image is therefore not an auxiliary
+spinor sector: every such vector has a concrete positive-frequency preimage
+under the full action-derived phase-space readout. -/
+theorem normalized_embedding_has_action_positive_preimage
+    (mass energy px py pz : ℝ)
+    (hmass : mass ≠ 0) (hdenom : energy + mass ≠ 0)
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2)
+    (q : UniformCell2) :
+    ∃ phase : UniformTwoChannelPhase,
+      cubicalPhaseReadout (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ) phase =
+          normalizedPositiveFrequencyEmbedding mass energy px py pz q ∧
+        uniformTwoChannelKleinGordonVector
+            (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ) phase =
+          uniformTwoChannelScale (-I * (energy : ℂ)) phase := by
+  refine ⟨normalizedEmbeddingNativePhase mass energy px py pz q, ?_, ?_⟩
+  · exact normalized_embedding_is_full_action_readout
+      mass energy px py pz hmass q
+  · exact normalized_embedding_native_phase_is_positive_frequency
+      mass energy px py pz hmass hdenom hshell q
 
 theorem normalized_positive_frequency_density
     (mass energy px py pz : ℝ)
@@ -83,9 +345,25 @@ theorem normalized_positive_frequency_density
     cubicalCell4Density
         (normalizedPositiveFrequencyEmbedding mass energy px py pz q) =
       energy * uniformCell2Density q := by
-  rw [normalized_positive_frequency_density_formula, positive_pauli_spatial_density]
-  linear_combination uniformCell2Density q *
-    spectral_normalization_coefficient mass energy px py pz hpositive hshell
+  have hdenom : energy + mass ≠ 0 := ne_of_gt hpositive
+  have hscale := positive_frequency_scale_square mass energy (le_of_lt hpositive)
+  have hcoefficient : positiveFrequencyScale mass energy ^ 2 +
+        positiveFrequencyRatio mass energy ^ 2 *
+          (px ^ 2 + py ^ 2 + pz ^ 2) = energy := by
+    rw [positiveFrequencyRatio]
+    field_simp [hdenom]
+    rw [hscale]
+    nlinarith
+  rw [normalized_positive_frequency_density_formula]
+  rw [positive_pauli_spatial_density]
+  calc
+    positiveFrequencyScale mass energy ^ 2 * uniformCell2Density q +
+        positiveFrequencyRatio mass energy ^ 2 *
+          ((px ^ 2 + py ^ 2 + pz ^ 2) * uniformCell2Density q) =
+      (positiveFrequencyScale mass energy ^ 2 +
+        positiveFrequencyRatio mass energy ^ 2 *
+          (px ^ 2 + py ^ 2 + pz ^ 2)) * uniformCell2Density q := by ring
+    _ = energy * uniformCell2Density q := by rw [hcoefficient]
 
 /-- The normalized density is exactly the negative of the native U(1) phase
 charge on positive-frequency data. -/
@@ -111,24 +389,31 @@ theorem normalized_density_is_positive_native_u1
 theorem normalized_positive_frequency_current
     (mass energy px py pz : ℝ)
     (hpositive : 0 < energy + mass)
-    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2)
+    (_hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2)
     (q : UniformCell2) (axis : Fin 3) :
     cubicalDiracCurrent axis
         (normalizedPositiveFrequencyEmbedding mass energy px py pz q) =
       c19ContinuumSpeed *
         (fun axis : Fin 3 => if axis = 0 then px else if axis = 1 then py else pz) axis *
         uniformCell2Density q := by
-  have henergy : energy ≠ 0 := by
-    intro hzero
-    rw [hzero, zero_add] at hpositive
-    rw [hzero] at hshell
-    nlinarith [sq_pos_of_pos hpositive, sq_nonneg px, sq_nonneg py, sq_nonneg pz]
-  have current := cubical_current_of_real_eigenstate mass energy px py pz axis _
-    (normalized_positive_frequency_is_energy_eigenstate mass energy px py pz
-      (ne_of_gt hpositive) hshell q)
-  rw [normalized_positive_frequency_density mass energy px py pz hpositive hshell q] at current
-  apply mul_left_cancel₀ henergy
-  linear_combination current
+  have hdenom : energy + mass ≠ 0 := ne_of_gt hpositive
+  have hscale := positive_frequency_scale_square mass energy (le_of_lt hpositive)
+  rw [normalized_positive_frequency_current_formula]
+  rw [positiveFrequencyRatio]
+  have hfactor : 2 * positiveFrequencyScale mass energy *
+      (positiveFrequencyScale mass energy / (energy + mass)) = 1 := by
+    field_simp [hdenom]
+    nlinarith
+  rw [show 2 * c19ContinuumSpeed * positiveFrequencyScale mass energy *
+      (positiveFrequencyScale mass energy / (energy + mass)) =
+      c19ContinuumSpeed by
+    calc
+      2 * c19ContinuumSpeed * positiveFrequencyScale mass energy *
+          (positiveFrequencyScale mass energy / (energy + mass)) =
+        c19ContinuumSpeed *
+          (2 * positiveFrequencyScale mass energy *
+            (positiveFrequencyScale mass energy / (energy + mass))) := by ring
+      _ = c19ContinuumSpeed := by rw [hfactor]; ring]
 
 /-! ## Exact finite-C19 native flux and its continuum remainder -/
 
@@ -219,28 +504,49 @@ def finiteC19CurrentRemainder
           c19PhaseAngle momentum direction)) *
     uniformCell2Density q
 
+private def c19NatWeight (direction : C19Neighbor) : Nat :=
+  if direction.val < 6 then 2 else 1
+
+private theorem c19_weight_eq_nat_weight (direction : C19Neighbor) :
+    c19Weight direction = (c19NatWeight direction : ℝ) := by
+  unfold c19Weight c19NatWeight
+  split <;> norm_num
+
+private def c19AxisAbsoluteWeightSumNat (axis : Fin 3) : Nat :=
+  ∑ direction : C19Neighbor,
+    c19NatWeight direction * (c19Coord axis direction).natAbs
+
+private theorem c19_axis_absolute_weight_sum_nat (axis : Fin 3) :
+    c19AxisAbsoluteWeightSumNat axis = 12 := by
+  fin_cases axis <;> decide
+
 /-- The absolute C19 weight carried by bonds crossing any one coordinate
-axis is exactly twelve.  This is a property of the native six face and
+axis is exactly twelve. This is a property of the native six face and
 twelve edge bonds, not an estimated continuum coefficient. -/
 theorem c19_axis_absolute_weight_sum (axis : Fin 3) :
     ∑ direction : C19Neighbor,
       c19Weight direction * |(c19Coord axis direction : ℝ)| = 12 := by
-  have coordinateSquare : ∀ (a : Fin 3) (d : C19Neighbor),
-      |c19Coord a d| = c19Coord a d * c19Coord a d := by
-    -- The finite coordinate table takes values in {−1, 0, 1}.
-    decide
-  have moment : c19SecondMoment axis axis = 12 := by
-    simpa using c19_second_moment_isotropic axis axis
   calc
-    _ = (c19SecondMoment axis axis : ℝ) := by
-      simp only [c19SecondMoment, Int.cast_sum, Int.cast_mul, ← c19_weight_is_integer_weight]
+    (∑ direction : C19Neighbor,
+      c19Weight direction * |(c19Coord axis direction : ℝ)|) =
+        ∑ direction : C19Neighbor,
+          ((c19NatWeight direction *
+            (c19Coord axis direction).natAbs : Nat) : ℝ) := by
       apply Finset.sum_congr rfl
       intro direction _
-      have hs : |(c19Coord axis direction : ℝ)| =
-          (c19Coord axis direction : ℝ) * (c19Coord axis direction : ℝ) := by
-        exact_mod_cast coordinateSquare axis direction
-      rw [hs, mul_assoc]
-    _ = 12 := by exact_mod_cast moment
+      have hcoord : |(c19Coord axis direction : ℝ)| =
+          ((c19Coord axis direction).natAbs : ℝ) := by
+        calc
+          |(c19Coord axis direction : ℝ)| =
+              ((|c19Coord axis direction| : ℤ) : ℝ) := Int.cast_abs.symm
+          _ = ((c19Coord axis direction).natAbs : ℝ) := by
+            rw [Int.abs_eq_natAbs, Int.cast_natCast]
+      rw [c19_weight_eq_nat_weight, hcoord]
+      norm_cast
+    _ = 12 := by
+      have h := c19_axis_absolute_weight_sum_nat axis
+      unfold c19AxisAbsoluteWeightSumNat at h
+      exact_mod_cast h
 
 /-- The sine error on every C19 bond is cubic in the momentum radius. -/
 theorem c19_sine_phase_error_bound
@@ -267,7 +573,7 @@ theorem c19_sine_phase_error_bound
     _ = (4 / 3 : ℝ) * radius ^ 3 := by ring
 
 /-- Explicit finite-spacing bound for the action-derived C19 current.  The
-constant sixteen comes from the exact axis weight twelve and the global
+coefficient sixteen comes from the exact axis weight twelve and the global
 sine remainder bound on face/edge phases. -/
 theorem finite_c19_current_remainder_bound
     (momentum : LatticeMomentum) (axis : Fin 3) (q : UniformCell2)
@@ -364,65 +670,42 @@ theorem native_plane_wave_flux_is_dirac_current_plus_remainder
     (mass energy : ℝ) (momentum : LatticeMomentum)
     (hpositive : 0 < energy + mass)
     (hshell : energy ^ 2 = mass ^ 2 +
-      c19ScaledMomentum momentum 0 ^ 2 +
-      c19ScaledMomentum momentum 1 ^ 2 +
-      c19ScaledMomentum momentum 2 ^ 2)
+      (c19ContinuumSpeed * momentum 0) ^ 2 +
+      (c19ContinuumSpeed * momentum 1) ^ 2 +
+      (c19ContinuumSpeed * momentum 2) ^ 2)
     (axis : Fin 3) (q : UniformCell2) :
     uniformNativePositiveAxisFlux momentum axis q =
       cubicalDiracCurrent axis
         (normalizedPositiveFrequencyEmbedding mass energy
-          (c19ScaledMomentum momentum 0)
-          (c19ScaledMomentum momentum 1)
-          (c19ScaledMomentum momentum 2) q) +
+          (c19ContinuumSpeed * momentum 0)
+          (c19ContinuumSpeed * momentum 1)
+          (c19ContinuumSpeed * momentum 2) q) +
         finiteC19CurrentRemainder momentum axis q := by
   rw [uniform_native_positive_axis_flux_eq_finite_c19,
     finite_c19_flux_is_continuum_plus_remainder,
     normalized_positive_frequency_current mass energy
-      (c19ScaledMomentum momentum 0)
-      (c19ScaledMomentum momentum 1)
-      (c19ScaledMomentum momentum 2) hpositive hshell q axis]
+      (c19ContinuumSpeed * momentum 0)
+      (c19ContinuumSpeed * momentum 1)
+      (c19ContinuumSpeed * momentum 2) hpositive hshell q axis]
   have hspeed := c19_continuum_speed_square
   have hspeedMul : c19ContinuumSpeed * c19ContinuumSpeed = 12 := by
     simpa [pow_two] using hspeed
-  fin_cases axis <;>
-    simp only [c19ScaledMomentum, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue,
-      one_ne_zero, Fin.reduceEq, ↓reduceIte, add_left_inj, mul_eq_mul_right_iff] <;>
-    rw [← hspeedMul] <;> ring_nf <;> simp
-
-/-- Same-state positive-frequency density/current bridge.  The native phase,
-the canonical spectral spinor, the U(1) density, and the directed C19 bond
-flux all use the same native amplitude `q`.  The only current mismatch is the
-explicit finite-spacing sine remainder. -/
-theorem canonical_spectral_positive_phase_has_native_density_current
-    (mass energy : ℝ) (momentum : LatticeMomentum)
-    (henergy : energy ≠ 0) (hpositive : 0 < energy + mass)
-    (hshell : energy ^ 2 = mass ^ 2 +
-      c19ScaledMomentum momentum 0 ^ 2 +
-      c19ScaledMomentum momentum 1 ^ 2 +
-      c19ScaledMomentum momentum 2 ^ 2)
-    (axis : Fin 3) (q : UniformCell2) :
-    cubicalCell4Density
-        (canonicalSpectralMomentumReadout mass energy momentum
-          (nativePhaseOfFrequencyAmplitudes energy q (fun _ => 0))) =
-      -uniformNativePhaseDensity
-        (nativePhaseOfFrequencyAmplitudes energy q (fun _ => 0)).1
-        (nativePhaseOfFrequencyAmplitudes energy q (fun _ => 0)).2 ∧
-    uniformNativePositiveAxisFlux momentum axis q =
-      cubicalDiracCurrent axis
-        (canonicalSpectralMomentumReadout mass energy momentum
-          (nativePhaseOfFrequencyAmplitudes energy q (fun _ => 0))) +
-        finiteC19CurrentRemainder momentum axis q := by
-  have hread := canonical_spectral_momentum_readout_positive_phase mass energy momentum henergy q
-  constructor
-  · rw [hread]
-    simpa [native_phase_of_frequency_amplitudes_positive, uniformPositiveFrequencyPhase] using
-      normalized_density_is_positive_native_u1 mass energy
-        (c19ScaledMomentum momentum 0)
-        (c19ScaledMomentum momentum 1)
-        (c19ScaledMomentum momentum 2) hpositive hshell q
-  · rw [hread]
-    exact native_plane_wave_flux_is_dirac_current_plus_remainder
-      mass energy momentum hpositive hshell axis q
+  fin_cases axis
+  · simp only [Fin.zero_eta, Fin.isValue, ↓reduceIte, add_left_inj,
+      mul_eq_mul_right_iff]
+    rw [← hspeedMul]
+    ring_nf
+    simp
+  · simp only [Fin.mk_one, Fin.isValue, one_ne_zero, ↓reduceIte,
+      add_left_inj, mul_eq_mul_right_iff]
+    rw [← hspeedMul]
+    ring_nf
+    simp
+  · simp only [Fin.reduceFinMk, Fin.isValue, Fin.reduceEq, ↓reduceIte,
+      add_left_inj, mul_eq_mul_right_iff]
+    rw [← hspeedMul]
+    ring_nf
+    simp
 
 end
-end LeanDirac.V2
+end LeanDirac

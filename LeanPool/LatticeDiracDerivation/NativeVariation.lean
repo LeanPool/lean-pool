@@ -4,25 +4,27 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
--- Upstream source is used under the MIT option in G. D. Partin’s dual license.
+/-
+Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
+The upstream source is licensed under the MIT License and is used here under
+the permission granted by that license.
+-/
 
 module
 
 public import LeanPool.LatticeDiracDerivation.NativeAction
-public import Mathlib.Analysis.Calculus.Deriv.Add
-public import Mathlib.Analysis.Calculus.Deriv.Mul
-public import Mathlib.Analysis.Calculus.Deriv.Pow
 
 /-!
 # Generic first variation of the native two-field action
 
 This module derives the directional derivative of the full native potential.
-It uses the native action and the ordinary derivative rules for its polynomial terms.
+It imports only the native action and therefore carries no prepared rays,
+background, spinor, or downstream Dirac dependency.
 -/
 
 @[expose] public section
 
-namespace LeanDirac.V2
+namespace LeanDirac
 
 variable {Site : Type} {Edge : Type*}
 
@@ -31,7 +33,10 @@ open BigOperators
 
 /-- The ordinary real derivative used for first and second variations of the action. -/
 abbrev AnalyticHasDerivAt (f : ℝ → ℝ) (f' x : ℝ) : Prop :=
-  HasDerivAt f f' x
+  @HasDerivAt ℝ inferInstance ℝ
+    Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule
+    inferInstance inferInstance f f' x
 
 /-- The real bilinear pairing underlying the Hermitian product on the native fields. -/
 def c3RealPair (u v : C3) : ℝ :=
@@ -261,4 +266,4 @@ theorem potential_hasDerivAt [Fintype Site] [Fintype Edge]
   · rfl
 
 end
-end LeanDirac.V2
+end LeanDirac
