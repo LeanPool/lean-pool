@@ -25,6 +25,7 @@ the phase advances. The third component keeps the full χ magnitude at 19. -/
 def field (a s b θ : ℝ) : C3 :=
   ![((a*Real.cos θ : ℝ):ℂ), ((s*a*Real.sin θ : ℝ):ℂ), (b:ℂ)]
 
+/-- Native circular-wave history with vanishing Ψ and axial phase varying in space and time. -/
 def history (a s b k ω : ℝ) (n : ℕ) : State Site :=
   ⟨fun _ => c3Zero, fun i => field a s b (k*(i 2:ℝ)-n*ω)⟩
 
@@ -123,7 +124,9 @@ It supplies no force. All faces within a z layer have the same amplitudes. -/
 def face (a s b k ω : ℝ) (j : Fin 3) (n : ℕ) (z : ℤ) :=
   field a s b (k*(z:ℝ)-n*ω) j
 
+/-- Forward time difference of a face amplitude divided by the timestep. -/
 def electric (A : ℕ → ℤ → ℂ) (h : ℝ) (n : ℕ) (z : ℤ) := (A (n+1) z-A n z)/(h:ℂ)
+/-- Forward axial difference of a face amplitude at fixed time. -/
 def circulation (A : ℕ → ℤ → ℂ) (n : ℕ) (z : ℤ) := A n (z+1)-A n z
 
 /-- Signed differences for an axial transverse Fourier mode. Up to the common

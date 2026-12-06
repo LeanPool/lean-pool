@@ -20,13 +20,17 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 namespace Stage1Native.V2
 noncomputable section
 open BigOperators Complex
+/-- Triple of real Fourier coordinates. -/
 abbrev LatticeMomentum := Fin 3 → ℝ
+/-- Phase increment along a C19 bond at the specified momentum. -/
 def c19PhaseAngle (momentum : LatticeMomentum)
     (direction : C19Neighbor) : ℝ :=
   ∑ axis, momentum axis * (c19Coord axis direction : ℝ)
+/-- Complex exponential of the bond phase increment. -/
 def c19Character (momentum : LatticeMomentum)
     (direction : C19Neighbor) : ℂ :=
   Complex.exp (I * (c19PhaseAngle momentum direction : ℂ))
+/-- Weighted sum of squared Fourier differences over the C19 bonds. -/
 def c19TransportSymbol (momentum : LatticeMomentum) : ℝ :=
   ∑ direction,
     c19Weight direction *
@@ -39,6 +43,7 @@ theorem normSq_one_sub_exp_I (angle : ℝ) :
   rw [Complex.normSq_apply]
   simp [Complex.cos_ofReal_re, Complex.sin_ofReal_re]
   nlinarith [Real.sin_sq_add_cos_sq angle]
+/-- Quadratic small-momentum term of the C19 transport symbol. -/
 def c19QuadraticSymbol (momentum : LatticeMomentum) : ℝ :=
   12 * (momentum 0 ^ 2 + momentum 1 ^ 2 + momentum 2 ^ 2)
 theorem c19_quadratic_symbol_is_phase_square_sum
@@ -47,6 +52,7 @@ theorem c19_quadratic_symbol_is_phase_square_sum
       ∑ direction,
         c19Weight direction * c19PhaseAngle momentum direction ^ 2 :=
   LeanDirac.c19_quadratic_symbol_is_phase_square_sum momentum
+/-- Difference between the exact C19 transport symbol and its quadratic term. -/
 def c19SpatialRemainder (momentum : LatticeMomentum) : ℝ :=
   c19TransportSymbol momentum - c19QuadraticSymbol momentum
 theorem c19_spatial_remainder_is_bond_error_sum
@@ -132,6 +138,7 @@ end Stage1Native.SharedAction
 namespace Stage1Native.SharedAction
 noncomputable section
 open BigOperators
+/-- C19 direction index for the positive face of a coordinate axis. -/
 def compactPositiveFace (axis : Fin 3) : C19Neighbor := ⟨2*axis.val, by omega⟩
 end
 end Stage1Native.SharedAction

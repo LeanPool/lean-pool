@@ -23,10 +23,13 @@ open BigOperators Filter Topology Set
 
 variable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsFiniteMeasure μ]
 
+/-- Three-dimensional Euclidean space used for the fixed-point refinement limit. -/
 abbrev PhysicalSpace := EuclideanSpace ℝ (Fin 3)
 
+/-- Cell containing a physical point, obtained by flooring each coordinate in mesh units. -/
 def cellOf (a : ℝ) (x : PhysicalSpace) : Site := fun j => ⌊x j/a⌋
 
+/-- Integer site coordinates embedded as a real Euclidean vector. -/
 def vectorOf (i : Site) : PhysicalSpace := WithLp.toLp 2 (fun j => (i j : ℝ))
 
 private theorem floor_error {a : ℝ} (ha : 0 < a) (x : PhysicalSpace) :
@@ -178,7 +181,9 @@ theorem in_cover {R a : ℝ} (ha : 0 < a) (x : PhysicalSpace) (hx : ‖x‖ ≤ 
   exact ⟨fun j => Int.floor_le_floor (div_le_div_of_nonneg_right (abs_le.mp (coord j)).1 ha.le),
     fun j => Int.floor_le_floor (div_le_div_of_nonneg_right (abs_le.mp (coord j)).2 ha.le)⟩
 
+/-- Source mass assigned to each mesh cell by the physical position map. -/
 def loadAt (X : Ω → PhysicalSpace) (a : ℝ) := cellMass μ (fun x => cellOf a (X x))
+/-- Green potential of the cell masses in the finite cover. -/
 def bodyProfile (X : Ω → PhysicalSpace) (R a : ℝ) := potential (cover R a) (loadAt μ X a)
 
 private theorem cell_meas (X : Ω → PhysicalSpace) (hX : Measurable X) (a : ℝ) :

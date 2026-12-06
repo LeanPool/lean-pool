@@ -20,8 +20,10 @@ namespace LeanEinstein
 noncomputable section
 open MeasureTheory Set Filter Topology
 
+/-- Euclidean norm of a pair of transverse frequencies. -/
 def transverseRadius (p : ℝ × ℝ) : ℝ := Real.sqrt (p.1^2+p.2^2)
 
+/-- Transverse Fourier profile exp(−r)/(2r) used in the continuum inversion. -/
 def poissonSlice (p : ℝ × ℝ) : ℝ :=
   Real.exp (-transverseRadius p)/(2*transverseRadius p)
 

@@ -19,8 +19,11 @@ namespace LeanEinstein.Stage2.FreeDiracSector
 noncomputable section
 open LeanDirac Filter Topology
 
+/-- Copy both triplet fields from the maintained Dirac state into the V3.7 representation. -/
 def state {S : Type} (q : LeanDirac.State S) : V37Substrate.State S := ⟨q.psi,q.chi⟩
+/-- Copy both field velocities into the V3.7 representation. -/
 def velocity {S : Type} (v : LeanDirac.Velocity S) : V37Substrate.Velocity S := ⟨v.psiDot,v.chiDot⟩
+/-- Transport the reciprocal neighbor map into the V3.7 lattice structure. -/
 def lattice {S : Type} (g : LeanDirac.C19Lattice S) : V37Substrate.C19Lattice S :=
   ⟨g.neighbor,g.neighbor_reverse⟩
 
@@ -36,6 +39,7 @@ theorem action_agrees {S : Type} [Fintype S] (q : LeanDirac.State S)
 theorem periodic_geometry (L : ℕ) :
     lattice (periodicC19Geometry L)=V37Substrate.periodicC19Geometry L := rfl
 
+/-- V3.7 action on a periodic Dirac Fourier mode with a specified phase and amplitude. -/
 def modeAction {L : ℕ} [NeZero L] {k : LatticeMomentum}
     (mode : PeriodicC19FourierMode L k) (phase : UniformTwoChannelPhase) (a : ℝ) :=
   V37Substrate.action (V37Substrate.periodicC19Geometry L)

@@ -21,6 +21,7 @@ open BigOperators Filter Topology Set MeasureTheory
 /-- A compact ball filled uniformly in physical volume. Outside the ball the
 position map may be extended by zero because the source measure vanishes there. -/
 def ballSource (R : ℝ) : Measure PhysicalSpace := volume.restrict (Metric.closedBall 0 R)
+/-- Physical position within the closed ball, extended by zero outside it. -/
 def ballPosition (R : ℝ) (x : PhysicalSpace) : PhysicalSpace := by
   classical
   exact if x ∈ Metric.closedBall (0:PhysicalSpace) R then x else 0

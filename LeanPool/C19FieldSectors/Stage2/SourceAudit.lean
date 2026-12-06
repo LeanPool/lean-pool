@@ -17,6 +17,7 @@ namespace LeanEinstein.Stage2
 noncomputable section
 open BigOperators Filter Topology Stage1Native Stage1Native.SharedAction V37WeakSourceBalance
 
+/-- Two-layer energy density at a site of a finite reciprocal C19 lattice. -/
 def siteEnergy (g : C19Lattice S) (h : ℝ) (q next : State S) (i : S) :=
   (density (difference (q.psi i) (next.psi i)) + density (difference (q.chi i) (next.chi i))) /
     (2*h^2) + Stage1.onsite (q.psi i) (q.chi i) +

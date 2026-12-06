@@ -45,9 +45,11 @@ theorem equations_of_motion [Fintype S] (g : C19Lattice S) (h : ℝ) (hh : h ≠
   by simpa only [twoStep_eq] using
        FlatClock.centered_equations_iff g h hh p q r
 
+/-- Single-site potential from the radial well and the two field densities. -/
 def onsite (p c : C3) :=
   radialWell (density c) + density c * density p / 2 + density p ^ 2 / 4
 
+/-- Directed C19 bond energy from the wedge difference and the χ difference. -/
 def bond (n : C19Neighbor) (p c p' c' : C3) :=
   c19Weight n / (2 * chi0 ^ 2) * density (difference (wedge c p) (wedge c' p')) +
     c19Weight n / 2 * density (difference c c')

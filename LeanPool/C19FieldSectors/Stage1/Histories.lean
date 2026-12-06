@@ -27,17 +27,24 @@ structure Background (ambient : ℝ) (q : ℕ → State Site) : Prop where
   everywhere : ∀ n i, 0 < density ((q n).psi i)
   far_density : ∀ n, Tendsto (fun i => density ((q n).psi i)) cofinite (𝓝 ambient)
 
+/-- A freely evolving sequence of layers with a positive timestep and the stated ambient
+  condition. -/
 structure Run (ambient : ℝ) where
+  /-- Time increment of this run. -/
   h : ℝ
   positive : 0 < h
+  /-- Field configuration at each discrete time. -/
   layer : ℕ → State Site
   free : ∀ n, EulerStepForSitePotential (incident 19) 1 h (layer n) (layer (n+1)) (layer (n+2))
   background : Background ambient layer
 
 /-- The same positive ambient population is carried through every refinement. -/
 structure Family (ambient : ℝ) where
+  /-- Member of the refinement family at the given index. -/
   run : ℕ → Run ambient
+  /-- Lattice spacing assigned to each refinement. -/
   spacing : ℕ → ℝ
+  /-- Physical time unit assigned to each refinement. -/
   timeUnit : ℕ → ℝ
   spacing_pos : ∀ n, 0 < spacing n
   timeUnit_pos : ∀ n, 0 < timeUnit n

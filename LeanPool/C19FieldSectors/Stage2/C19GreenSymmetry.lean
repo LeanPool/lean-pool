@@ -19,8 +19,10 @@ namespace LeanEinstein
 noncomputable section
 open Stage1Native Stage1Native.SharedAction BigOperators Filter Topology MeasureTheory Set
 
+/-- Exchange one transverse axis with the third coordinate axis. -/
 def c19AxisSwap (a : Fin 2) : Equiv.Perm (Fin 3) := Equiv.swap a.castSucc 2
 
+/-- Site obtained by exchanging the selected transverse and axial coordinates. -/
 def c19SwapSite (a : Fin 2) (i : CubicSite) : CubicSite := fun j => i (c19AxisSwap a j)
 
 private def c19SwapDirection (a : Fin 2) : C19Neighbor → C19Neighbor :=

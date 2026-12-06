@@ -23,6 +23,7 @@ open V37EightSiteScreening (matter)
 /-- A representative member of the already proved uniform running family.
 10 is an initial χ magnitude in the open populated band, not an action coefficient. -/
 def bath := 19^2 * HandoffTests.populationSq (10/19)
+/-- Onsite restoring response written in terms of displacement from the populated reference. -/
 def restore (u : ℝ) := -(bath + 3*((10-u)^2-361)^5/19^8)*(10-u)
 
 theorem restore_zero : restore 0=0 := by norm_num [restore,bath,HandoffTests.populationSq]

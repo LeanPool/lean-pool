@@ -22,9 +22,11 @@ namespace Stage1Native
 noncomputable section
 open BigOperators Complex
 
+/-- Multiply each component of a complex triplet by a complex scalar. -/
 def c3ScaleComplex (a : ℂ) (u : C3) : C3 :=
   fun component => a * u component
 
+/-- Hermitian inner product, conjugate-linear in its first argument. -/
 def c3Inner (u v : C3) : ℂ :=
   ∑ component, star (u component) * v component
 
@@ -61,12 +63,14 @@ namespace Stage1Native
 noncomputable section
 open BigOperators Complex
 
+/-- Weighted sum of site-minus-neighbor differences of a complex scalar. -/
 def scalarC19Laplacian (geometry : C19Lattice Site)
     (field : Site → ℂ) (site : Site) : ℂ :=
   ∑ direction : C19Neighbor,
     (c19Weight direction : ℂ) *
       (field site - field (geometry.neighbor site direction))
 
+/-- Third coordinate vector in the internal triplet. -/
 def haloDirection : C3 := basis 2
 
 @[simp] theorem c3_real_pair_zero_left (u : C3) :
@@ -142,13 +146,17 @@ namespace Stage1Native.SharedAction
 noncomputable section
 open BigOperators
 
+/-- Native C19 bond weight divided by six. -/
 def normalizedWeight (d : C19Neighbor) : ℝ := c19Weight d / 6
 
+/-- Positive-sign lattice Laplacian using the normalized C19 weights. -/
 def radialLaplacian (g : C19Lattice Site) (q : Site → ℝ) (i : Site) : ℝ :=
   ∑ d, normalizedWeight d * (q i - q (g.neighbor i d))
 
+/-- Triple of integer lattice coordinates. -/
 abbrev CubicSite := Fin 3 → ℤ
 
+/-- Reciprocal C19 neighbor map on the infinite cubic lattice. -/
 def infiniteGeometry : C19Lattice CubicSite where
   neighbor i d a := i a + c19Coord a d
   neighbor_reverse i d := by
@@ -283,6 +291,7 @@ noncomputable section
 open BigOperators Filter Topology Stage1Native Stage1Native.SharedAction Complex
 open Stage1Native.V2 (clockAmplitude centeredPhaseRateSq)
 
+/-- Sitewise variational equation on three layers for a given incident potential. -/
 def EulerStepForSitePotential
     (sitePotential : State CubicSite → CubicSite → C3 → C3 → ℝ)
     (B dt : ℝ) (prev q next : State CubicSite) : Prop :=
@@ -382,6 +391,7 @@ open BigOperators Stage1Native Stage1Native.SharedAction
 def chiSpatialIncidentEnergy (g : C19Lattice Site) (c : Site → C3) (i : Site) (v : C3) : ℝ :=
   ∑ n : C19Neighbor, c19Weight n * density (difference (c (g.neighbor i n)) v)
 
+/-- Contribution of the directed χ bonds to a variation at one site. -/
 def chiSpatialIncidentVariation (g : C19Lattice Site) (c : Site → C3)
     (i : Site) (v : C3) : ℝ :=
   2 * ∑ n : C19Neighbor, c19Weight n * c3RealPair (difference (c (g.neighbor i n)) (c i)) v
@@ -410,6 +420,7 @@ noncomputable section
 open BigOperators Filter Topology Stage1Native Stage1Native.SharedAction
 open Stage1Native.V2 (clockAmplitude centeredPhaseRateSq)
 
+/-- Site potential evaluated with trial field values and fixed neighbor data. -/
 def cubeTraceSitePotential (g : C19Lattice Site) (R : ℝ) (q : State Site) (i : Site)
     (p c : C3) : ℝ :=
   density c*density p/2 + (∑ n : C19Neighbor, c19Weight n/R^2 * density
@@ -515,8 +526,10 @@ noncomputable section
 open BigOperators Filter Topology Stage1Native Stage1Native.SharedAction
 open V37WeakSourceBalance
 
+/-- Squared magnitude of the local χ triplet. -/
 def y (q : State CubicSite) (i : CubicSite) := density (q.chi i)
 
+/-- Local magnitude-clock reading normalized by the reference χ magnitude. -/
 def clock (q : State CubicSite) (i : CubicSite) := Real.sqrt (y q i)/chi0
 
 end
@@ -528,7 +541,9 @@ noncomputable section
 open BigOperators Filter Topology Stage1Native Stage1Native.SharedAction
 open V37CycleClockLoad V37WeakSourceBalance
 
+/-- Site of the infinite cubic lattice. -/
 abbrev Site := CubicSite
+/-- Excess population supported on the eight sites of the unit core. -/
 def matter (N : ℝ) (i : Site) := if i ∈ exteriorUnitCore then N else 0
 
 
@@ -540,9 +555,13 @@ namespace LeanEinstein.FlatClock
 noncomputable section
 open BigOperators Filter Topology Set Stage1Native Stage1Native.SharedAction
 open scoped ENNReal
+/-- Site of the infinite cubic lattice. -/
 abbrev Site := CubicSite
+/-- Normalized radial Laplacian of the infinite cubic lattice. -/
 abbrev L := radialLaplacian infiniteGeometry
+/-- Radial energy as a function of the reference magnitude and the squared field magnitude. -/
 def well (R y : ℝ) := (y-R^2)^6/(4*R^8)
+/-- Radial equation combining the lattice Laplacian, local population and restoring term. -/
 def load (R : ℝ) (rho r : Site → ℝ) (i : Site) :=
   12*L r i+(rho i+3*((r i)^2-R^2)^5/R^8)*r i
 
@@ -553,9 +572,11 @@ end LeanEinstein.FlatClock
 namespace LeanEinstein.FlatClock
 noncomputable section
 open BigOperators Filter Topology Set Stage1Native Stage1Native.SharedAction V37WeakSourceBalance
+/-- Incident site potential including the radial well. -/
 def incident (R : ℝ) (q : State CubicSite) (i : CubicSite) (p c : C3) :=
   springSourceSitePotential infiniteGeometry R q i p c + well R (density c)
 
+/-- Variational condition for all directions at one site on three successive layers. -/
 def FlatRow (R h : ℝ) (a b c : State CubicSite) (i : CubicSite) :=
   ∀ p v : C3, ∃ g : ℝ, HasDerivAt (fun t => incident R b i
     (c3Line (b.psi i) p t) (c3Line (b.chi i) v t)) g 0 ∧
@@ -674,6 +695,7 @@ open Stage1Native Stage1Native.SharedAction V37WeakSourceBalance Filter Topology
 /-- Squared Ψ amplitude in vacuum units on the aligned, stationary-χ
 populated branch; the uniform χ Euler equation fixes it. -/
 def populationSq (x : ℝ) := 3*(1-x^2)^5
+/-- Spatially uniform rotating history parameterized by its χ magnitude ratio. -/
 def popHistory (x : ℝ) := rotatingLayers (1/19) 0 (fun _ => 19*x)
   (fun _ => 19^2*populationSq x)
 

@@ -26,6 +26,7 @@ open Stage1Native Stage1Native.SharedAction BigOperators Filter Topology Measure
 def c19SliceDiagonal (x y : ℝ) : ℝ :=
   (2/3)*(6-Real.cos x-Real.cos y-Real.cos x*Real.cos y)
 
+/-- Coefficient coupling adjacent axial slices at fixed transverse frequencies. -/
 def c19SliceAdjacent (x y : ℝ) : ℝ :=
   (2/3)*(1+Real.cos x+Real.cos y)
 
@@ -79,8 +80,10 @@ theorem c19_slice_gap (x y : ℝ) (hx : |x| ≤ Real.pi) (hy : |y| ≤ Real.pi)
     is signed, so this formula also covers momenta with negative coupling. -/
 def latticeSliceDiscriminant (a b : ℝ) : ℝ := Real.sqrt (a^2-b^2)
 
+/-- Root used for the decaying solution of the axial slice recurrence. -/
 def latticeSliceRoot (a b : ℝ) : ℝ := b/(a+latticeSliceDiscriminant a b)
 
+/-- Axial Green sequence obtained from the slice root and discriminant. -/
 def latticeSliceGreen (a b : ℝ) (n : ℤ) : ℝ :=
   (latticeSliceRoot a b) ^ n.natAbs / latticeSliceDiscriminant a b
 
@@ -238,18 +241,24 @@ theorem c19_slice_root_majorant (x y : ℝ) (hx : |x| ≤ Real.pi) (hy : |y| ≤
   exact hFirst.trans ((by linarith : 1-d/(a+d) ≤ -(max |x| |y|/(12*Real.pi))+1).trans
     (Real.add_one_le_exp _))
 
+/-- Closed frequency interval from −π to π. -/
 def c19FrequencyInterval : Set ℝ := Icc (-Real.pi) Real.pi
 
+/-- Product of the two transverse frequency intervals. -/
 def c19FrequencySquare : Set (ℝ × ℝ) := c19FrequencyInterval ×ˢ c19FrequencyInterval
 
+/-- Axial Green sequence at a given transverse frequency and diagonal shift. -/
 def c19ShiftedFrequencySlice (shift : ℝ) (p : ℝ × ℝ) (n : ℤ) : ℝ :=
   latticeSliceGreen (c19SliceDiagonal p.1 p.2+shift) (c19SliceAdjacent p.1 p.2) n
 
+/-- Axial frequency slice at zero shift. -/
 abbrev c19FrequencySlice := c19ShiftedFrequencySlice 0
 
+/-- Transverse cosine factors multiplied by the shifted axial Green sequence. -/
 def c19ShiftedSliceWave (shift : ℝ) (p : ℝ × ℝ) (i : CubicSite) : ℝ :=
   Real.cos ((i 0 : ℝ)*p.1)*Real.cos ((i 1 : ℝ)*p.2)*c19ShiftedFrequencySlice shift p (i 2)
 
+/-- Slice wave for the unshifted radial operator. -/
 abbrev c19SliceWave := c19ShiftedSliceWave 0
 
 theorem c19_frequency_pole_integrable :
@@ -338,6 +347,7 @@ private theorem c19_shifted_slice_wave_radial (shift : ℝ) (p : ℝ × ℝ) (i 
 def c19ShiftedSliceKernel (shift : ℝ) (i : CubicSite) : ℝ :=
   (∫ p in c19FrequencySquare, c19ShiftedSliceWave shift p i)/(2*Real.pi)^2
 
+/-- Unshifted kernel obtained by transverse Fourier inversion. -/
 abbrev c19SliceKernel := c19ShiftedSliceKernel 0
 
 private theorem c19_frequency_integral_cos (n : ℤ) :

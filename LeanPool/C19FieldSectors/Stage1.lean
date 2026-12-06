@@ -40,6 +40,7 @@ theorem incident_is_native (q : State CubicSite) (i : CubicSite) (p c : C3) :
     chiSpatialIncidentEnergy FlatClock.well onsite radialWell chi0
   ring
 
+/-- The site Euler equation holds on every consecutive triple of layers. -/
 def FreelyEvolves (h : ℝ) (q : ℕ → State CubicSite) :=
   ∀ n, EulerStepForSitePotential (incidentPotential infiniteGeometry) 1 h
     (q n) (q (n+1)) (q (n+2))

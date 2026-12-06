@@ -23,6 +23,7 @@ namespace LeanEinstein
 noncomputable section
 open Stage1Native Stage1Native.SharedAction BigOperators Filter Topology MeasureTheory Set
 
+/-- Transverse Fourier coordinates divided by the refinement index. -/
 def scaledSliceFrequency (p : ℝ × ℝ) (n : ℕ) : ℝ × ℝ :=
   ((p.1/(n : ℝ)),(p.2/(n : ℝ)))
 

@@ -34,11 +34,16 @@ namespace Stage1Native
 noncomputable section
 open BigOperators Complex
 
+/-- A directed pair of sites carrying a real weight. -/
 structure Bond (Site : Type) where
+  /-- Starting site of a directed bond. -/
   source : Site
+  /-- Ending site of a directed bond. -/
   target : Site
+  /-- Coefficient assigned to the directed bond. -/
   weight : ℝ
 
+/-- Sum of the quadratic kinetic energies of the two triplet fields. -/
 def kinetic [Fintype Site] (B : ℝ) (velocity : Velocity Site) : ℝ :=
   (∑ site, density (velocity.psiDot site)) / 2 +
     B * (∑ site, density (velocity.chiDot site)) / 2
@@ -55,6 +60,7 @@ theorem c19_weight_positive (neighbor : C19Neighbor) :
   unfold c19Weight
   split <;> norm_num
 
+/-- Weighted directed bond determined by a C19 site and direction. -/
 def c19Bond (geometry : C19Lattice Site) (edge : C19Edge Site) : Bond Site where
   source := edge.1
   target := geometry.neighbor edge.1 edge.2
@@ -68,6 +74,7 @@ namespace Stage1Native
 noncomputable section
 open Complex
 
+/-- Bond energy from the difference of the endpoint exterior products. -/
 def exteriorAreaBond (chi0 : ℝ) (state : State Site)
     (edge : Bond Site) : ℝ :=
   edge.weight / (2 * chi0^2) * density
@@ -75,6 +82,7 @@ def exteriorAreaBond (chi0 : ℝ) (state : State Site)
       (wedge (state.chi edge.source) (state.psi edge.source))
       (wedge (state.chi edge.target) (state.psi edge.target)))
 
+/-- Coordinate unit triplet for an internal component. -/
 def basis (selected : Fin 3) : C3 :=
   fun component => if component = selected then 1 else 0
 
@@ -88,16 +96,19 @@ namespace Stage1Native
 noncomputable section
 open BigOperators
 
+/-- Single-site contribution to the potential used in the variation. -/
 def sitePotential (chi0 : ℝ) (state : State Site) (site : Site) : ℝ :=
   let rhoPsi := density (state.psi site)
   let rhoChi := density (state.chi site)
   (rhoChi - chi0^2)^2 / 4 + rhoChi * rhoPsi / 2 + rhoPsi^2 / 4
 
+/-- Sum of site potentials and exterior-area bond energies. -/
 def potential [Fintype Site] [Fintype Edge]
     (chi0 : ℝ) (state : State Site) (bond : Edge → Bond Site) : ℝ :=
   (∑ site, sitePotential chi0 state site) +
     ∑ edge, exteriorAreaBond chi0 state (bond edge)
 
+/-- Specialization of the potential to the bonds of a C19 lattice. -/
 def c19Potential [Fintype Site]
     (chi0 : ℝ) (state : State Site) (geometry : C19Lattice Site) : ℝ :=
   potential (Edge := C19Edge Site) chi0 state (c19Bond geometry)
@@ -112,20 +123,25 @@ namespace Stage1Native
 noncomputable section
 open BigOperators
 
+/-- Real derivative predicate used for one-parameter field variations. -/
 abbrev AnalyticHasDerivAt (f : ℝ → ℝ) (f' x : ℝ) : Prop :=
   @HasDerivAt ℝ inferInstance ℝ
     Real.normedAddCommGroup.toAddCommGroup
     RCLike.toInnerProductSpaceReal.toModule
     inferInstance inferInstance f f' x
 
+/-- Real bilinear pairing underlying variations of the complex triplets. -/
 def c3RealPair (u v : C3) : ℝ :=
   ∑ component, (u component * star (v component)).re
 
+/-- Componentwise addition of triplets. -/
 def c3Add (u v : C3) : C3 := fun component => u component + v component
 
+/-- Multiply each complex component by a real scalar. -/
 def c3ScaleReal (a : ℝ) (u : C3) : C3 :=
   fun component => (a : ℂ) * u component
 
+/-- Triplet polynomial with specified constant, linear and quadratic coefficients. -/
 def c3QuadraticLine (u v q : C3) (eps : ℝ) : C3 :=
   c3Add (c3Add u (c3ScaleReal eps v)) (c3ScaleReal (eps^2) q)
 
@@ -165,6 +181,7 @@ theorem density_quadratic_line_hasDerivAt (u v q : C3) :
     simp only [Pi.add_apply, id_eq]
   · norm_num
 
+/-- Triplet with all three complex components zero. -/
 def c3Zero : C3 := fun _ => 0
 
 @[simp] theorem c3_scale_zero (a : ℝ) : c3ScaleReal a c3Zero = c3Zero := by
@@ -179,18 +196,22 @@ def c3Zero : C3 := fun _ => 0
   funext component
   simp [c3Add, c3Zero]
 
+/-- Affine line in triplet space through a base point in a given direction. -/
 def c3Line (u v : C3) (eps : ℝ) : C3 :=
   c3Add u (c3ScaleReal eps v)
 
+/-- Vary both fields along their specified affine lines. -/
 def stateLine (state direction : State Site) (eps : ℝ) : State Site where
   psi site := c3Line (state.psi site) (direction.psi site) eps
   chi site := c3Line (state.chi site) (direction.chi site) eps
 
+/-- Linear coefficient of the onsite exterior product along a state variation. -/
 def wedgeFirstVariation (state direction : State Site) (site : Site) : C3 :=
   c3Add
     (wedge (direction.chi site) (state.psi site))
     (wedge (state.chi site) (direction.psi site))
 
+/-- Quadratic coefficient of the onsite exterior product along a state variation. -/
 def wedgeSecondVariation (direction : State Site) (site : Site) : C3 :=
   wedge (direction.chi site) (direction.psi site)
 
@@ -208,17 +229,20 @@ theorem wedge_state_line_exact (state direction : State Site)
       wedgeFirstVariation, wedgeSecondVariation, wedge] <;>
     ring
 
+/-- Exterior product at the target minus that at the source. -/
 def bondAreaDifference (state : State Site) (edge : Bond Site) : C3 :=
   difference
     (wedge (state.chi edge.source) (state.psi edge.source))
     (wedge (state.chi edge.target) (state.psi edge.target))
 
+/-- Linear coefficient of the bond exterior-product difference. -/
 def bondAreaFirstVariation (state direction : State Site)
     (edge : Bond Site) : C3 :=
   difference
     (wedgeFirstVariation state direction edge.source)
     (wedgeFirstVariation state direction edge.target)
 
+/-- Quadratic coefficient of the bond exterior-product difference. -/
 def bondAreaSecondVariation (direction : State Site)
     (edge : Bond Site) : C3 :=
   difference
@@ -238,6 +262,7 @@ theorem bond_area_state_line_exact (state direction : State Site)
     bondAreaFirstVariation, bondAreaSecondVariation]
   ring_nf
 
+/-- Directional derivative of one exterior-area bond energy. -/
 def exteriorAreaBondFirstVariation (chi0 : ℝ)
     (state direction : State Site) (edge : Bond Site) : ℝ :=
   edge.weight / chi0^2 *
@@ -263,6 +288,7 @@ theorem exterior_area_bond_hasDerivAt (chi0 : ℝ)
   · unfold exteriorAreaBondFirstVariation
     ring
 
+/-- Directional derivative of the onsite potential. -/
 def sitePotentialFirstVariation (chi0 : ℝ)
     (state direction : State Site) (site : Site) : ℝ :=
   let rhoPsi := density (state.psi site)
@@ -305,6 +331,7 @@ theorem site_potential_hasDerivAt (chi0 : ℝ)
     simp [stateLine, c3Line]
     ring
 
+/-- Total first variation of the site and exterior-area energies. -/
 def potentialFirstVariation [Fintype Site] [Fintype Edge]
     (chi0 : ℝ) (state direction : State Site)
     (bond : Edge → Bond Site) : ℝ :=
@@ -330,48 +357,58 @@ theorem potential_hasDerivAt [Fintype Site] [Fintype Edge]
     simp [potential]
   · rfl
 
+/-- State variation of the Lagrangian at fixed velocity. -/
 def lagrangianStateFirstVariation [Fintype Site] [Fintype Edge]
     (chi0 : ℝ) (state direction : State Site)
     (bond : Edge → Bond Site) : ℝ :=
   -potentialFirstVariation chi0 state direction bond
 
+/-- State variation supported in the Ψ field alone. -/
 def purePsiDirection (etaPsi : Site → C3) : State Site where
   psi := etaPsi
   chi := fun _ => c3Zero
 
+/-- State variation supported in the χ field alone. -/
 def pureChiDirection (etaChi : Site → C3) : State Site where
   psi := fun _ => c3Zero
   chi := etaChi
 
+/-- Scalar force pairing for a test variation of Ψ. -/
 def psiEulerLagrangeForce [Fintype Site] [Fintype Edge]
     (chi0 : ℝ) (state : State Site) (bond : Edge → Bond Site)
     (etaPsi : Site → C3) : ℝ :=
   lagrangianStateFirstVariation chi0 state
     (purePsiDirection etaPsi) bond
 
+/-- Scalar force pairing for a test variation of χ. -/
 def chiEulerLagrangeForce [Fintype Site] [Fintype Edge]
     (chi0 : ℝ) (state : State Site) (bond : Edge → Bond Site)
     (etaChi : Site → C3) : ℝ :=
   lagrangianStateFirstVariation chi0 state
     (pureChiDirection etaChi) bond
 
+/-- Pair the Ψ momentum with a Ψ test velocity. -/
 def psiMomentumPair [Fintype Site]
     (velocity : Velocity Site) (etaPsi : Site → C3) : ℝ :=
   ∑ site, c3RealPair (velocity.psiDot site) (etaPsi site)
 
+/-- Pair the χ momentum with a χ test velocity using its kinetic weight. -/
 def chiMomentumPair [Fintype Site]
     (B : ℝ) (velocity : Velocity Site) (etaChi : Site → C3) : ℝ :=
   B * ∑ site, c3RealPair (velocity.chiDot site) (etaChi site)
 
+/-- Affine variation of the two-field velocity. -/
 def velocityLine (velocity direction : Velocity Site) (eps : ℝ) :
     Velocity Site where
   psiDot site := c3Line (velocity.psiDot site) (direction.psiDot site) eps
   chiDot site := c3Line (velocity.chiDot site) (direction.chiDot site) eps
 
+/-- Velocity perturbation with only a Ψ component. -/
 def purePsiVelocity (etaPsi : Site → C3) : Velocity Site where
   psiDot := etaPsi
   chiDot := fun _ => c3Zero
 
+/-- Velocity perturbation with only a χ component. -/
 def pureChiVelocity (etaChi : Site → C3) : Velocity Site where
   psiDot := fun _ => c3Zero
   chiDot := etaChi
@@ -383,6 +420,7 @@ theorem density_line_hasDerivAt (u v : C3) :
   funext eps
   simp [c3Line, c3QuadraticLine]
 
+/-- Directional derivative of the kinetic energy in velocity space. -/
 def kineticVelocityFirstVariation [Fintype Site]
     (B : ℝ) (velocity direction : Velocity Site) : ℝ :=
   psiMomentumPair velocity direction.psiDot +
@@ -411,6 +449,7 @@ theorem kinetic_velocity_hasDerivAt [Fintype Site]
     ring
 
 
+/-- Scale a triplet field by the same real number at every site. -/
 def scaleC3Field (a : ℝ) (eta : Site → C3) : Site → C3 :=
   fun site => c3ScaleReal a (eta site)
 
@@ -451,6 +490,7 @@ namespace Stage1Native
 noncomputable section
 open BigOperators Complex
 
+/-- Centered second time difference of three consecutive states. -/
 def centeredSecondDifference (dt : ℝ)
     (previous current next : State Site) : Velocity Site where
   psiDot := fun site component =>
@@ -470,12 +510,14 @@ namespace Stage1Native
 noncomputable section
 open BigOperators Complex
 
+/-- Two-layer forward difference divided by the timestep. -/
 def stateDifferenceVelocity (dt : ℝ) (left right : State Site) : Velocity Site where
   psiDot := fun site component =>
     (right.psi site component - left.psi site component) / (dt : ℂ)
   chiDot := fun site component =>
     (right.chi site component - left.chi site component) / (dt : ℂ)
 
+/-- State perturbation expressed in velocity units by dividing by the timestep. -/
 def stateDirectionVelocity (dt : ℝ) (direction : State Site) : Velocity Site where
   psiDot := fun site component => direction.psi site component / (dt : ℂ)
   chiDot := fun site component => direction.chi site component / (dt : ℂ)
@@ -498,18 +540,21 @@ theorem difference_velocity_vary_left (dt : ℝ)
     simp [stateDifferenceVelocity, stateDirectionVelocity,
       stateLine, c3Line, c3Add, c3ScaleReal] <;> ring
 
+/-- Single-interval discrete Lagrangian evaluated on its two endpoint states. -/
 def discreteLagrangian [Fintype Site] [Fintype Edge]
     (chi0 B dt : ℝ) (left right : State Site)
     (bond : Edge → Bond Site) : ℝ :=
   dt * (kinetic B (stateDifferenceVelocity dt left right) -
     potential chi0 left bond)
 
+/-- Sum of the discrete contributions on two consecutive intervals. -/
 def discreteTwoStepAction [Fintype Site] [Fintype Edge]
     (chi0 B dt : ℝ) (previous current next : State Site)
     (bond : Edge → Bond Site) : ℝ :=
   discreteLagrangian chi0 B dt previous current bond +
     discreteLagrangian chi0 B dt current next bond
 
+/-- Directional variation of the action with respect to the middle state. -/
 def discreteActionFirstVariation [Fintype Site] [Fintype Edge]
     (chi0 B dt : ℝ) (previous current next direction : State Site)
     (bond : Edge → Bond Site) : ℝ :=
@@ -551,13 +596,16 @@ theorem discrete_action_hasDerivAt [Fintype Site] [Fintype Edge]
     left
     trivial
 
+/-- Pointwise sum of two triplet fields. -/
 def addC3Field (eta zeta : Site → C3) : Site → C3 :=
   fun site component => eta site component + zeta site component
 
+/-- Add the Ψ and χ velocities componentwise. -/
 def addVelocity (velocity other : Velocity Site) : Velocity Site where
   psiDot := addC3Field velocity.psiDot other.psiDot
   chiDot := addC3Field velocity.chiDot other.chiDot
 
+/-- Apply the same real scaling to both velocity fields. -/
 def scaleVelocity (a : ℝ) (velocity : Velocity Site) : Velocity Site where
   psiDot := scaleC3Field a velocity.psiDot
   chiDot := scaleC3Field a velocity.chiDot
@@ -695,6 +743,7 @@ def chiSpatialKineticEnergy [Fintype Site] (g : C19Lattice Site) (c : Site → C
   ∑ e : C19Edge Site, c19Weight e.2/2 *
     density (difference (c e.1) (c (g.neighbor e.1 e.2)))
 
+/-- First variation of the quadratic energy in χ neighbor differences. -/
 def chiSpatialKineticVariation [Fintype Site] (g : C19Lattice Site) (c dc : Site → C3) : ℝ :=
   ∑ e : C19Edge Site, let j := g.neighbor e.1 e.2
     c19Weight e.2 * c3RealPair (difference (c e.1) (c j)) (difference (dc e.1) (dc j))
@@ -726,16 +775,20 @@ namespace Stage1Native.FlatV37
 noncomputable section
 open BigOperators
 
+/-- Sixth power of the displacement in squared χ magnitude, with the V3.7 normalization. -/
 def radialWell (R y : ℝ) := (y-R^2)^6/(4*R^8)
 
+/-- Weighted C19 sum of squared differences of neighboring χ triplets. -/
 def chiSpring [Fintype Site] (g : C19Lattice Site) (c : Site → C3) : ℝ :=
   ∑ e : C19Edge Site, c19Weight e.2/2 * density (difference (c e.1) (c (g.neighbor e.1 e.2)))
 
+/-- V3.7 onsite energy plus exterior-area and χ neighbor-difference energies. -/
 def positionEnergy [Fintype Site] (g : C19Lattice Site) (R : ℝ) (q : State Site) :=
   (∑ i, (radialWell R (density (q.chi i))+density (q.chi i)*density (q.psi i)/2
       +density (q.psi i)^2/4)) +
   (∑ e : C19Edge Site, exteriorAreaBond R q (c19Bond g e)) + chiSpring g q.chi
 
+/-- Kinetic energy minus the V3.7 position energy. -/
 def action [Fintype Site] (g : C19Lattice Site) (q : State Site) (v : Velocity Site) :=
   kinetic 1 v-positionEnergy g chi0 q
 
@@ -753,6 +806,7 @@ namespace LeanEinstein.FlatClock
 noncomputable section
 open BigOperators Stage1Native
 
+/-- Change in the state variation due to the χ spatial energy and radial well. -/
 def variationDelta [Fintype S] (g : C19Lattice S) (q d : State S) :=
   chiSpatialKineticVariation g q.chi d.chi -
     ∑ i, ((density (q.chi i)-chi0^2)-3*(density (q.chi i)-chi0^2)^5/chi0^8)*
@@ -775,6 +829,7 @@ theorem positionVariation [Fintype S] (g : C19Lattice S) (q d : State S) :
   · funext t; rw [FlatV37.exact_delta]; rfl
   · congr 1; apply Finset.sum_congr rfl; intro i _
     simp [c3Line,c3_zero_scale,c3_add_zero_right]; ring
+/-- V3.7 action summed over two adjacent time intervals. -/
 def twoStepAction [Fintype Site] (g : C19Lattice Site)
     (dt : ℝ) (p q r : State Site) : ℝ :=
   dt*FlatV37.action g p (stateDifferenceVelocity dt p q) +

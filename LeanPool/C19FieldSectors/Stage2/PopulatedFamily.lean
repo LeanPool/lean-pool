@@ -17,11 +17,14 @@ namespace LeanEinstein.Stage2
 noncomputable section
 open BigOperators Filter Topology Stage1Native Stage1Native.SharedAction V37WeakSourceBalance
 
+/-- Site of the infinite cubic lattice. -/
 abbrev Site := FlatClock.Site
 
+/-- A common finite positive bound on the profile and its normalized lattice Laplacian. -/
 def BoundedProfile (u : Site → ℝ) := ∃ M : ℝ, 0 < M ∧
   (∀ i, |u i| ≤ M) ∧ (∀ i, |FlatClock.L u i| ≤ M)
 
+/-- Rotating two-field history determined by a spatial profile and its strength. -/
 def bodyHistory (u : Site → ℝ) (s : ℝ) := rotatingLayers (1/19) K
   (fun i => radius s (u i))
   (fun i => population s (u i) (FlatClock.L u i))
@@ -54,6 +57,7 @@ theorem body_histories (u : Site → ℝ) (bound : BoundedProfile u) (decay : Te
       simpa [radius] using ((tendsto_const_nhds (x:=(χref:ℝ))).sub (decay.const_mul s)).div_const 19
     exact target.congr' (Eventually.of_forall fun i => (read i).symm)
 
+/-- Fractional decrease of the magnitude clock relative to the ambient reading. -/
 def bodyDent (u : Site → ℝ) (s : ℝ) (n : ℕ) (i : Site) :=
   1 - V37CycleClockLoad.clock (bodyHistory u s n) i / (χref/19)
 

@@ -19,9 +19,12 @@ namespace LeanEinstein.Stage2.Stencil
 noncomputable section
 open BigOperators Filter Topology Stage1Native Stage1Native.SharedAction
 
+/-- Three real spatial coordinates used to differentiate the continuum test field. -/
 abbrev SpatialPoint := Fin 3 → ℝ
+/-- Unit vector of a continuum coordinate axis. -/
 def continuumAxis (i : Fin 3) : SpatialPoint := Pi.single i 1
 
+/-- Integer coordinate offset of a C19 bond viewed as a real vector. -/
 def continuumOffset (n : C19Neighbor) : SpatialPoint := fun a => (c19Coord a n : ℝ)
 
 private theorem offset_expansion (n : C19Neighbor) :
@@ -34,6 +37,7 @@ private theorem offset_expansion (n : C19Neighbor) :
     rw [Pi.single_eq_of_ne h.symm, mul_zero]
   · simp
 
+/-- Integer bond weight, two on faces and one on edges. -/
 def c19IntegerWeight (direction : C19Neighbor) : ℤ :=
   if direction.val < 6 then 2 else 1
 
@@ -42,9 +46,11 @@ theorem c19_weight_is_integer_weight (direction : C19Neighbor) :
   unfold c19Weight c19IntegerWeight
   split <;> norm_num
 
+/-- Weighted sum of the offsets along one coordinate axis. -/
 def c19FirstMoment (axis : Fin 3) : ℤ :=
   ∑ direction, c19IntegerWeight direction * c19Coord axis direction
 
+/-- Weighted sum of products of two offset coordinates. -/
 def c19SecondMoment (axis other : Fin 3) : ℤ :=
   ∑ direction, c19IntegerWeight direction *
     c19Coord axis direction * c19Coord other direction
@@ -146,6 +152,7 @@ by the trace of its Hessian in the native cubic coordinates. -/
 def continuumLaplacian (f : SpatialPoint → E) (x : SpatialPoint) : E :=
   ∑ i : Fin 3, fderiv ℝ (fderiv ℝ f) x (continuumAxis i) (continuumAxis i)
 
+/-- Weighted differences of a continuum field sampled at scaled C19 offsets. -/
 def continuumC19Difference (f : SpatialPoint → E) (x : SpatialPoint) (a : ℝ) : E :=
   ∑ n : C19Neighbor, c19Weight n • (f (x+a • continuumOffset n)-f x)
 
