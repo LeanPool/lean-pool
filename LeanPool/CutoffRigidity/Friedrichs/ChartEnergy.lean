@@ -106,45 +106,49 @@ theorem carre_chart_formula (center : M) {z : F}
 noncomputable def weightedChartCoeff (V : M → ℝ) (center : M) (z : F) : F →L[ℝ] F :=
   CutCur.weightedChartDensity F V center z • chartCoeff F center z
 
+/-- The chart density divided by one plus the norm of the coordinate metric. -/
+noncomputable def chartKappa (V : M → ℝ) (center : M) (z : F) : ℝ :=
+  CutCur.weightedChartDensity F V center z / (‖diffusionChartMetric F center z‖ + 1)
+
+theorem chartKappa_pos (V : M → ℝ) (center : M) {z : F}
+    (hz : z ∈ (chartAt F center).target) : 0 < chartKappa F V center z :=
+  div_pos (CutCur.weightedChartDensity_pos F V center hz) (by positivity)
+
+theorem continuousOn_chartKappa {V : M → ℝ} (hV : Continuous V) (center : M) :
+    ContinuousOn (chartKappa F V center) (chartAt F center).target := by
+  have htarget : (extChartAt 𝓘(ℝ, F) center).target = (chartAt F center).target := by
+    simp [extChartAt, OpenPartialHomeomorph.extend]
+  let metric := ContMDiffNondegenerateMetric.ofRiemannianBundle 𝓘(ℝ, F) M
+  have hmetric : ContinuousOn (diffusionChartMetric F center) (chartAt F center).target := by
+    rw [← htarget]
+    exact (metric.contDiffOn_chartMetric center).continuousOn
+  let : SeminormedAddCommGroup (F →L[ℝ] F →L[ℝ] ℝ) :=
+    ContinuousLinearMap.toSeminormedAddCommGroup
+  exact (CutCur.continuousOn_weightedChartDensity F hV center).div
+    (hmetric.norm.add continuousOn_const) (fun z _ ↦ by positivity)
+
+/-- The chart weight is a pointwise lower bound for the weighted quadratic form. -/
+theorem chartKappa_mul_sq_le_weightedChartCoeff (V : M → ℝ) (center : M) {z : F}
+    (hz : z ∈ (chartAt F center).target) (v : F) :
+    chartKappa F V center z * ‖v‖ ^ 2 ≤ inner ℝ (weightedChartCoeff F V center z v) v := by
+  have htarget : z ∈ (extChartAt 𝓘(ℝ, F) center).target := by
+    simpa [extChartAt, OpenPartialHomeomorph.extend] using hz
+  have hnorm := norm_sq_le_chartCoeff F center htarget v
+  have hnn := inner_chartCoeff_self_nonneg F center htarget v
+  have hrho := (CutCur.weightedChartDensity_pos F V center hz).le
+  rw [chartKappa, weightedChartCoeff, smul_apply, real_inner_smul_left, div_mul_eq_mul_div,
+    div_le_iff₀ (by positivity), mul_assoc, mul_comm _ (‖diffusionChartMetric F center z‖ + 1)]
+  exact mul_le_mul_of_nonneg_left
+    (hnorm.trans (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hnn)) hrho
+
 /-- The weighted principal coefficient is uniformly elliptic on compact parts of the chart. -/
 theorem weightedChartCoeff_uniform_ellipticity {V : M → ℝ} (hV : Continuous V) (center : M)
     {K : Set F} (hK : IsCompact K) (hsub : K ⊆ (chartAt F center).target) :
     ∃ c > 0, ∀ z ∈ K, ∀ v : F, c * ‖v‖ ^ 2 ≤ inner ℝ (weightedChartCoeff F V center z v) v := by
-  let rho := CutCur.weightedChartDensity F V center
-  let bound := fun z ↦ rho z / (‖diffusionChartMetric F center z‖ + 1)
-  have htarget : (extChartAt 𝓘(ℝ, F) center).target = (chartAt F center).target := by
-    simp [extChartAt, OpenPartialHomeomorph.extend]
-  have hrho : ContinuousOn rho (chartAt F center).target :=
-    CutCur.continuousOn_weightedChartDensity F hV center
-  let g := ContMDiffNondegenerateMetric.ofRiemannianBundle 𝓘(ℝ, F) M
-  have hmetric : ContinuousOn (diffusionChartMetric F center) (chartAt F center).target := by
-    rw [← htarget]
-    exact (g.contDiffOn_chartMetric center).continuousOn
-  have hbound : ContinuousOn bound (chartAt F center).target := by
-    let : SeminormedAddCommGroup (F →L[ℝ] F →L[ℝ] ℝ) :=
-      ContinuousLinearMap.toSeminormedAddCommGroup
-    exact hrho.div (hmetric.norm.add continuousOn_const) (fun z _ ↦ by positivity)
-  have hpos : ∀ z ∈ (chartAt F center).target, 0 < rho z := fun z hz ↦
-    CutCur.weightedChartDensity_pos F V center hz
-  obtain ⟨c, hc, hmin⟩ := hK.exists_forall_le' (hbound.mono hsub)
-    (fun z hz ↦ div_pos (hpos z (hsub hz)) (by positivity))
-  refine ⟨c, hc, fun z hz v ↦ (mul_le_mul_of_nonneg_right (hmin z hz) (sq_nonneg _)).trans ?_⟩
-  have hzt : z ∈ (extChartAt 𝓘(ℝ, F) center).target := htarget ▸ hsub hz
-  have h₁ := norm_sq_le_chartCoeff F center hzt v
-  have h₂ := inner_chartCoeff_self_nonneg F center hzt v
-  change bound z * ‖v‖ ^ 2 ≤ inner ℝ ((rho z • chartCoeff F center z) v) v
-  rw [smul_apply, real_inner_smul_left]
-  change (rho z / (‖diffusionChartMetric F center z‖ + 1)) * ‖v‖ ^ 2 ≤
-    rho z * inner ℝ (chartCoeff F center z v) v
-  rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
-  calc
-    rho z * ‖v‖ ^ 2 ≤ rho z * (‖diffusionChartMetric F center z‖ *
-        inner ℝ (chartCoeff F center z v) v) :=
-      mul_le_mul_of_nonneg_left h₁ (hpos z (hsub hz)).le
-    _ ≤ rho z * ((‖diffusionChartMetric F center z‖ + 1) *
-        inner ℝ (chartCoeff F center z v) v) :=
-      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) h₂)
-        (hpos z (hsub hz)).le
-    _ = _ := by ring
+  obtain ⟨c, hc, hmin⟩ := hK.exists_forall_le'
+    ((continuousOn_chartKappa F hV center).mono hsub)
+    (fun z hz ↦ chartKappa_pos F V center (hsub hz))
+  exact ⟨c, hc, fun z hz v ↦ (mul_le_mul_of_nonneg_right (hmin z hz) (sq_nonneg _)).trans
+    (chartKappa_mul_sq_le_weightedChartCoeff F V center (hsub hz) v)⟩
 
 end CutoffRigidity.Riemann.Diff

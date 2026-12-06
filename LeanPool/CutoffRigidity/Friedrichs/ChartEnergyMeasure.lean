@@ -16,7 +16,7 @@ import Mathlib.MeasureTheory.Measure.WithDensity
 
 @[expose] public section
 
-open Bundle MeasureTheory Filter Set TauCeti.Manifold
+open Bundle MeasureTheory Filter Set
 open scoped Manifold ContDiff ENNReal Topology
 
 
@@ -74,41 +74,19 @@ theorem lintegral_chart (h : M → ℝ≥0∞) (hh : Measurable h) :
         refine setLIntegral_congr_fun hSm fun x hx => ?_
         rw [φ.left_inv hx]
 
-/-- The weight `κ = ρ/(‖G‖+1)` (note `κ ≤ ρ`, `κ ‖v‖² ≤ ρ ⟪a v, v⟫`). -/
-noncomputable def chartKappa (V : M → ℝ) (x₀ : M) (z : F) : ℝ :=
-  weightedChartDensity F V x₀ z / (‖diffusionChartMetric F x₀ z‖ + 1)
-
 /-- The measure `ν = κ dz` on the chart target. -/
 noncomputable def chartNu (V : M → ℝ) (x₀ : M) : Measure F :=
   (volume.restrict (chartAt F x₀).target).withDensity fun z =>
     ENNReal.ofReal (chartKappa F V x₀ z)
 
 omit [MeasurableSpace F] [BorelSpace F] [MeasurableSpace M] [BorelSpace M] in
-theorem chartKappa_pos (V : M → ℝ) (x₀ : M) {z : F} (hz : z ∈ (chartAt F x₀).target) :
-    0 < chartKappa F V x₀ z := by
-  unfold chartKappa
-  exact div_pos (weightedChartDensity_pos F V x₀ hz) (by positivity)
-
-omit [MeasurableSpace F] [BorelSpace F] [MeasurableSpace M] [BorelSpace M] in
 theorem chartKappa_le (V : M → ℝ) (x₀ : M) {z : F} (hz : z ∈ (chartAt F x₀).target) :
     chartKappa F V x₀ z ≤ weightedChartDensity F V x₀ z := by
-  unfold chartKappa
-  exact div_le_self (weightedChartDensity_pos F V x₀ hz).le
-    (le_add_of_nonneg_left (norm_nonneg _))
-
-omit [MeasurableSpace F] [BorelSpace F] [MeasurableSpace M] [BorelSpace M] in
-include hV in
-theorem continuousOn_chartKappa : ContinuousOn (chartKappa F V x₀) (chartAt F x₀).target := by
-  have htarget : (extChartAt 𝓘(ℝ, F) x₀).target = (chartAt F x₀).target := by
-    simp [extChartAt, OpenPartialHomeomorph.extend]
-  let g := ContMDiffNondegenerateMetric.ofRiemannianBundle 𝓘(ℝ, F) M
-  have hmetric : ContinuousOn (diffusionChartMetric F x₀) (chartAt F x₀).target := by
-    rw [← htarget]
-    exact (g.contDiffOn_chartMetric x₀).continuousOn
   let : SeminormedAddCommGroup (F →L[ℝ] F →L[ℝ] ℝ) :=
     ContinuousLinearMap.toSeminormedAddCommGroup
-  exact (continuousOn_weightedChartDensity F hV x₀).div
-    (hmetric.norm.add continuousOn_const) (fun z _ ↦ by positivity)
+  unfold chartKappa
+  exact div_le_self (weightedChartDensity_pos F V x₀ hz).le
+    (le_add_of_nonneg_left (norm_nonneg (diffusionChartMetric F x₀ z)))
 
 omit [MeasurableSpace M] [BorelSpace M] in
 include hV in

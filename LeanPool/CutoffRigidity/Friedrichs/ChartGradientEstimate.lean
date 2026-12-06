@@ -90,14 +90,8 @@ theorem chartKappa_mul_norm_sq_le (V : M → ℝ) (x₀ : M) {a : M → ℝ} (ha
     (ha.mdifferentiableAt (by simp)) (ha.mdifferentiableAt (by simp))
   change carre F a a ((chartAt F x₀).symm z) =
     inner ℝ (chartCoeff F x₀ z (chartGrad F x₀ a z)) (chartGrad F x₀ a z) at hcar
-  have hnorm := norm_sq_le_chartCoeff F x₀ hz' (chartGrad F x₀ a z)
-  have hnn := inner_chartCoeff_self_nonneg F x₀ hz' (chartGrad F x₀ a z)
-  have hrho := weightedChartDensity_pos F V x₀ hz
-  unfold chartKappa
-  rw [hcar, div_mul_eq_mul_div, div_le_iff₀ (by positivity), mul_assoc]
-  apply mul_le_mul_of_nonneg_left _ hrho.le
-  rw [mul_comm _ (‖diffusionChartMetric F x₀ z‖ + 1)]
-  exact hnorm.trans (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hnn)
+  rw [hcar, ← real_inner_smul_left, ← smul_apply]
+  exact chartKappa_mul_sq_le_weightedChartCoeff F V x₀ hz (chartGrad F x₀ a z)
 
 section Estimates
 
