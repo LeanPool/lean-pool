@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 Mark Gladden. All rights reserved.
+Copyright (c) 2026 AbPh contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Mark Gladden
 -/
@@ -83,28 +83,6 @@ private theorem brownianEvenSum_moment {μ : Measure Ω} {W : ι → ℝ≥0 →
   refine ⟨hI, hIbound.trans (mul_le_mul_of_nonneg_left ?_ (Real.rpow_nonneg (by positivity) _))⟩
   simpa only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul] using
     Finset.sum_le_sum (s := Finset.univ) (fun i (_ : i ∈ Finset.univ) => hb i)
-
-private theorem product_integrable_of_uniform_rpow {μ : Measure Ω} [IsFiniteMeasure μ]
-    {ν : Measure ℝ} [IsFiniteMeasure ν] {F : Ω × ℝ → ℝ} {q M : ℝ} (hq : 1 ≤ q)
-    (hf : AEStronglyMeasurable F (μ.prod ν))
-    (hM : ∀ᵐ s ∂ν, Integrable (fun w => ‖F (w, s)‖ ^ q) μ ∧
-      (∫ w, ‖F (w, s)‖ ^ q ∂μ) ≤ M) :
-    Integrable F (μ.prod ν) ∧ Integrable (fun z => ‖F z‖ ^ q) (μ.prod ν) := by
-  let p : Ω × ℝ → ℝ := fun z => ‖F z‖ ^ q
-  have hq0 : 0 ≤ q := zero_le_one.trans hq
-  have hpn (z : Ω × ℝ) : 0 ≤ p z := Real.rpow_nonneg (norm_nonneg _) _
-  have hp : AEStronglyMeasurable p (μ.prod ν) :=
-    ((Real.continuous_rpow_const hq0).comp continuous_norm).comp_aestronglyMeasurable hf
-  have hJ : Integrable (fun s => ∫ w, p (w, s) ∂μ) ν := by
-    refine (integrable_const M).mono' hp.prod_swap.integral_prod_right' ?_
-    filter_upwards [hM] with s hs
-    rw [Real.norm_of_nonneg (integral_nonneg (fun w => hpn (w, s)))]
-    exact hs.2
-  have hpI : Integrable p (μ.prod ν) := by
-    refine (integrable_prod_iff' hp).2 ⟨hM.mono (fun _ hs => hs.1), ?_⟩
-    simpa only [Real.norm_of_nonneg (hpn _)] using hJ
-  refine ⟨(integrable_norm_iff hf).mp ?_, hpI⟩
-  simpa only [Real.rpow_one] using integrable_norm_rpow_of_le hf zero_le_one hq0 hq hpI
 
 /-- Uniform energy moments on a finite horizon for the literal shifted quartic path driven by
 scaled Brownian motions and started at the printed Gibbs law. The joint measurability and a.s.

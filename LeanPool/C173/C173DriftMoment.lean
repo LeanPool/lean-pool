@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 Mark Gladden. All rights reserved.
+Copyright (c) 2026 AbPh contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Mark Gladden
 -/
@@ -46,6 +46,38 @@ theorem norm_integral_rpow_le {ν : Measure A} [IsFiniteMeasure ν] [NeZero ν]
     ← mul_assoc, mul_inv_cancel₀ (Real.rpow_pos_of_pos hm q).ne', one_mul] at hscale
   simpa only [div_eq_mul_inv, mul_assoc] using hscale
 
+/-- Integrating a jointly integrable drift against a finite measure preserves its norm moment. -/
+theorem integrable_norm_integral_rpow {μ : Measure Ω} [SFinite μ]
+    {ν : Measure A} [IsFiniteMeasure ν] [NeZero ν] {f : Ω × A → E}
+    {q : ℝ} (hq : 1 ≤ q) (hf : Integrable f (μ.prod ν))
+    (hqp : Integrable (fun z => ‖f z‖ ^ q) (μ.prod ν)) :
+    Integrable (fun w => ‖∫ a, f (w, a) ∂ν‖ ^ q) μ := by
+  let c := ν.real univ ^ q / ν.real univ
+  have hbound : Integrable (fun w => c * ∫ a, ‖f (w, a)‖ ^ q ∂ν) μ :=
+    hqp.integral_prod_left.const_mul c
+  have hq0 : 0 ≤ q := zero_le_one.trans hq
+  have hmeas := ((Real.continuous_rpow_const hq0).comp continuous_norm).comp_aestronglyMeasurable
+    hf.integral_prod_left.aestronglyMeasurable
+  refine hbound.mono' hmeas ?_
+  filter_upwards [hf.prod_right_ae, hqp.prod_right_ae] with w hw hp
+  rw [Real.norm_of_nonneg (Real.rpow_nonneg (norm_nonneg _) q)]
+  exact norm_integral_rpow_le hq hw hp
+
+/-- Product integrability of a drift and its norm power gives an integrable
+norm power for the random drift integral. -/
+theorem driftNormMoment_integrable {μ : Measure Ω} [SFinite μ] {a b : ℝ}
+    (hab : a < b) {F : Ω × ℝ → E} {q : ℝ} (hq : 1 ≤ q)
+    (hF : Integrable F (μ.prod (volume.restrict (Ioc a b))))
+    (hFq : Integrable (fun z ↦ ‖F z‖ ^ q) (μ.prod (volume.restrict (Ioc a b)))) :
+    Integrable (fun w ↦ ‖∫ s in a..b, F (w, s)‖ ^ q) μ := by
+  let ν := volume.restrict (Ioc a b)
+  have hm : 0 < ν.real univ := by
+    rw [measureReal_restrict_apply_univ, Real.volume_real_Ioc_of_le hab.le]
+    exact sub_pos.mpr hab
+  let : NeZero ν := ⟨fun h => by simp [h] at hm⟩
+  simpa only [intervalIntegral.integral_of_le hab.le] using
+    integrable_norm_integral_rpow hq hF hFq
+
 /-- A uniform moment bound for a product-measurable drift controls its time integral's moment. -/
 theorem integral_norm_integral_rpow_le {μ : Measure Ω} [SFinite μ]
     {ν : Measure A} [IsFiniteMeasure ν] [NeZero ν] {f : Ω × A → E}
@@ -54,7 +86,6 @@ theorem integral_norm_integral_rpow_le {μ : Measure Ω} [SFinite μ]
     (hM : ∀ᵐ a ∂ν, (∫ w, ‖f (w, a)‖ ^ q ∂μ) ≤ M) :
     (∫ w, ‖∫ a, f (w, a) ∂ν‖ ^ q ∂μ) ≤ ν.real univ ^ q * M := by
   have hm := mass_pos ν
-  have hq0 : 0 ≤ q := zero_le_one.trans hq
   let c := ν.real univ ^ q / ν.real univ
   have hc : 0 ≤ c := div_nonneg (Real.rpow_nonneg hm.le _) hm.le
   have hle : (fun w => ‖∫ a, f (w, a) ∂ν‖ ^ q) ≤ᵐ[μ]
@@ -63,12 +94,7 @@ theorem integral_norm_integral_rpow_le {μ : Measure Ω} [SFinite μ]
     exact norm_integral_rpow_le hq hw hp
   have hbound : Integrable (fun w => c * ∫ a, ‖f (w, a)‖ ^ q ∂ν) μ :=
     hqp.integral_prod_left.const_mul c
-  have hleft : Integrable (fun w => ‖∫ a, f (w, a) ∂ν‖ ^ q) μ := by
-    have hmeas := ((Real.continuous_rpow_const hq0).comp continuous_norm).comp_aestronglyMeasurable
-      hf.integral_prod_left.aestronglyMeasurable
-    refine hbound.mono' hmeas ?_
-    filter_upwards [hle] with w hw
-    simpa only [Real.norm_of_nonneg (Real.rpow_nonneg (norm_nonneg _) q)] using hw
+  have hleft := integrable_norm_integral_rpow hq hf hqp
   calc
     _ ≤ (∫ w, c * ∫ a, ‖f (w, a)‖ ^ q ∂ν ∂μ) := integral_mono_ae hleft hbound hle
     _ = c * (∫ a, ∫ w, ‖f (w, a)‖ ^ q ∂μ ∂ν) := by
@@ -96,6 +122,31 @@ theorem integral_norm_intervalIntegral_rpow_le {μ : Measure Ω} [SFinite μ]
   simpa only [intervalIntegral.integral_of_le hab.le, measureReal_restrict_apply_univ,
     Real.volume_real_Ioc_of_le hab.le] using integral_norm_integral_rpow_le hq hf hqp hM
 
+omit [NormedSpace ℝ E] in
+/-- Uniform slice moments and joint measurability give product integrability. -/
+theorem product_integrable_of_uniform_rpow {μ : Measure Ω} [IsFiniteMeasure μ]
+    {ν : Measure A} [IsFiniteMeasure ν] {F : Ω × A → E} {q M : ℝ} (hq : 1 ≤ q)
+    (hF : AEStronglyMeasurable F (μ.prod ν))
+    (hM : ∀ᵐ s ∂ν, Integrable (fun w ↦ ‖F (w, s)‖ ^ q) μ ∧
+      (∫ w, ‖F (w, s)‖ ^ q ∂μ) ≤ M) :
+    Integrable F (μ.prod ν) ∧ Integrable (fun w ↦ ‖F w‖ ^ q) (μ.prod ν) := by
+  let p (w : Ω × A) := ‖F w‖ ^ q
+  have hq0 := zero_le_one.trans hq
+  have hp0 (w : Ω × A) : 0 ≤ p w := Real.rpow_nonneg (norm_nonneg _) _
+  have hp : AEStronglyMeasurable p (μ.prod ν) :=
+    ((Real.continuous_rpow_const hq0).comp continuous_norm).comp_aestronglyMeasurable hF
+  have hInt : Integrable (fun s ↦ ∫ w, p (w, s) ∂μ) ν := by
+    apply (integrable_const M).mono' hp.prod_swap.integral_prod_right'
+    filter_upwards [hM] with s hs
+    change ‖∫ w, p (w, s) ∂μ‖ ≤ M
+    rw [Real.norm_of_nonneg (integral_nonneg fun w ↦ hp0 (w, s))]
+    exact hs.2
+  have hpI : Integrable p (μ.prod ν) := by
+    refine (integrable_prod_iff' hp).2 ⟨hM.mono (fun _ hs ↦ hs.1), ?_⟩
+    simpa only [Real.norm_of_nonneg (hp0 _)] using hInt
+  refine ⟨(integrable_norm_iff hF).mp ?_, hpI⟩
+  simpa only [Real.rpow_one] using integrable_norm_rpow_of_le hF zero_le_one hq0 hq hpI
+
 /-- For jointly measurable paths on a finite measure space, the slice moment hypotheses
 already imply the product integrability needed by the drift estimate. -/
 theorem integral_norm_intervalIntegral_rpow_le_of_uniform_moment
@@ -105,24 +156,7 @@ theorem integral_norm_intervalIntegral_rpow_le_of_uniform_moment
     (hM : ∀ᵐ s ∂(volume.restrict (Ioc a b)),
       Integrable (fun w => ‖f (w, s)‖ ^ q) μ ∧ (∫ w, ‖f (w, s)‖ ^ q ∂μ) ≤ M) :
     (∫ w, ‖∫ s in a..b, f (w, s)‖ ^ q ∂μ) ≤ (b - a) ^ q * M := by
-  let ν := volume.restrict (Ioc a b)
-  let p : Ω × ℝ → ℝ := fun z => ‖f z‖ ^ q
-  have hq0 : 0 ≤ q := zero_le_one.trans hq
-  have hpn (z : Ω × ℝ) : 0 ≤ p z := Real.rpow_nonneg (norm_nonneg _) _
-  have hp : AEStronglyMeasurable p (μ.prod ν) :=
-    ((Real.continuous_rpow_const hq0).comp continuous_norm).comp_aestronglyMeasurable hf
-  have hJ : Integrable (fun s => ∫ w, p (w, s) ∂μ) ν := by
-    refine (integrable_const M).mono' hp.prod_swap.integral_prod_right' ?_
-    filter_upwards [hM] with s hs
-    rw [Real.norm_of_nonneg (integral_nonneg (fun w => hpn (w, s)))]
-    exact hs.2
-  have hpI : Integrable p (μ.prod ν) := by
-    refine (integrable_prod_iff' hp).2 ⟨hM.mono (fun _ hs => hs.1), ?_⟩
-    simpa only [Real.norm_of_nonneg (hpn _)] using hJ
-  have hfI : Integrable f (μ.prod ν) := by
-    apply (integrable_norm_iff hf).mp
-    simpa only [Real.rpow_one] using
-      integrable_norm_rpow_of_le hf zero_le_one hq0 hq hpI
+  obtain ⟨hfI, hpI⟩ := product_integrable_of_uniform_rpow hq hf hM
   exact integral_norm_intervalIntegral_rpow_le hab hq hfI hpI (hM.mono (fun _ hs => hs.2))
 
 end C173

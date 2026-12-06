@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 Mark Gladden. All rights reserved.
+Copyright (c) 2026 AbPh contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Mark Gladden
 -/
@@ -75,21 +75,9 @@ private theorem integrable_intervalIntegral_power {μ : Measure Ω} [SFinite μ]
     (hqF : Integrable (fun z => ‖F z‖ ^ q) (μ.prod (volume.restrict (Ioc a b))))
     (hn : ∀ᵐ w ∂μ, 0 ≤ ∫ s in a..b, F (w, s)) :
     Integrable (fun w => (∫ s in a..b, F (w, s)) ^ q) μ := by
-  let ν := volume.restrict (Ioc a b)
-  have hm : 0 < ν.real univ := by
-    rw [measureReal_restrict_apply_univ, Real.volume_real_Ioc_of_le hab.le]
-    exact sub_pos.mpr hab
-  let : NeZero ν := ⟨fun h => by simp [h] at hm⟩
-  simp_rw [intervalIntegral.integral_of_le hab.le] at hn ⊢
-  have hq0 : 0 ≤ q := zero_le_one.trans hq
-  let c := ν.real univ ^ q / ν.real univ
-  have hi : Integrable (fun w => c * ∫ s, ‖F (w, s)‖ ^ q ∂ν) μ :=
-    hqF.integral_prod_left.const_mul _
-  refine hi.mono' ((Real.continuous_rpow_const hq0).comp_aestronglyMeasurable
-    hF.integral_prod_left.aestronglyMeasurable) ?_
-  filter_upwards [hn, hF.prod_right_ae, hqF.prod_right_ae] with w hnw hw hqw
-  rw [Real.norm_of_nonneg (Real.rpow_nonneg hnw q), ← Real.norm_of_nonneg hnw]
-  exact norm_integral_rpow_le hq hw hqw
+  refine (driftNormMoment_integrable hab hq hF hqF).congr ?_
+  filter_upwards [hn] with w hw
+  rw [Real.norm_of_nonneg hw]
 
 /-- This bound applies to the exact pathwise energy estimate with an integrable
 initial energy, integrated forcing and endpoint forcing energy. -/
