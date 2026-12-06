@@ -758,6 +758,23 @@ theorem downset_tau_classify {k : ℕ} {π : Perm} (h : π ≤ tau k) :
       refine ⟨z + 2, by omega, ?_⟩
       rw [hpi, hx0, hy0, patP_zero_zero]
 
+/-- Complete bi-directional classification of `Downset (tau k)`: a pattern `π` satisfies
+`π ≤ tau k` if and only if it belongs to one of the valley family `P(x, y, z)`,
+one-leader valley-free family `Q(p, q)`, or decreasing family `D(l)` within the stated
+parameter bounds. -/
+theorem downset_tau_classify_iff {k : ℕ} {π : Perm} :
+    π ≤ tau k ↔
+      (∃ x y z : ℕ, x ≤ 2 * k + 1 ∧ y ≤ 2 * k + 1 ∧ z ≤ 2 * k ∧ 1 ≤ x + y ∧ π = patP x y z) ∨
+      (∃ p q : ℕ, 1 ≤ p ∧ ((p ≤ 2 * k + 1 ∧ q ≤ 4 * k + 1) ∨ (p ≤ 4 * k + 2 ∧ q ≤ 2 * k)) ∧
+        π = patQ p q) ∨
+      (∃ l : ℕ, l ≤ 6 * k + 2 ∧ π = patD l) := by
+  constructor
+  · exact downset_tau_classify
+  · rintro (⟨x, y, z, hx, hy, hz, _, rfl⟩ | ⟨p, q, _, hbounds, rfl⟩ | ⟨l, hl, rfl⟩)
+    · exact patP_le_tau hx hy hz
+    · exact patQ_le_tau hbounds
+    · exact patD_le_tau hl
+
 /-! ### Exact Width of `Downset (tau k)`: Antichain + Matching Chain Cover -/
 
 /-- The explicit antichain of size `3k^2 + 9k + 5` inside `Downset (tau k)`:

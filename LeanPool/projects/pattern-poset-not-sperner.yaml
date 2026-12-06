@@ -11,7 +11,9 @@ summary: >-
   6k + 4 has principal downset [∅, τ_k] with largest rank size 3k² + 8k + 5 and width
   3k² + 9k + 5, via a complete classification of Downset (τ_k) and an explicit 3D box symmetric
   chain decomposition, giving exact Sperner deficiency k. Exhaustive minimality among intervals
-  with top element of length ≤ 8 is left outside the formalization.
+  with top element of length ≤ 8 is left outside the formalization. The development also
+  defines the k-Sperner property, proves the interval and family fail the strongly Sperner
+  property, and gives a bidirectional classification of the principal downsets.
 branch: combinatorics
 entry_module: LeanPool.PatternPosetNotSperner
 authors:
@@ -39,6 +41,8 @@ main_declarations:
 - PatternPoset.family_not_sperner
 - PatternPoset.family_largestRank
 - PatternPoset.family_width
+- PatternPoset.mcnamara_steingrimsson_Q9_5_strongly_sperner_false
+- PatternPoset.downset_tau_classify_iff
 main_results:
 - declaration: PatternPoset.mcnamara_steingrimsson_Q9_5_false
   informal: >-
@@ -86,6 +90,12 @@ main_results:
   informal: >-
     For the 3D integer box [0, 2k + 1] × [0, 2k + 1] × [0, 2k] and 0 ≤ t ≤ k, the slice of
     triples with coordinate sum 3k + 1 + t has cardinality 3k² + 5k + 2 − t².
+- declaration: PatternPoset.mcnamara_steingrimsson_Q9_5_strongly_sperner_false
+  informal: The closed interval [213, 2574613] witnesses that intervals need not be
+    Sperner or strongly Sperner.
+- declaration: PatternPoset.downset_tau_classify_iff
+  informal: A pattern belongs to the principal downset exactly when it has one of
+    the three classified forms with the corresponding parameter bounds.
 tags:
 - combinatorics
 - permutation-patterns

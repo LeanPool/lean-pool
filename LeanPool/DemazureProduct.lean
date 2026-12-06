@@ -3,6 +3,7 @@ Copyright (c) 2026 Nathan Pflueger. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Nathan Pflueger
 -/
+
 module
 
 public import LeanPool.DemazureProduct.Utils
@@ -16,6 +17,8 @@ public import LeanPool.DemazureProduct.Transpositions
 public import LeanPool.DemazureProduct.InvSet
 public import LeanPool.DemazureProduct.Avoiding321
 public import LeanPool.DemazureProduct.Tableaux
+public import LeanPool.DemazureProduct.SkewShapes.HeckeFactorization
+public import LeanPool.DemazureProduct.SkewShapes.ShapeConstruction
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.NormNum.Abs
@@ -28,7 +31,10 @@ import Mathlib.Tactic.NormNum.OfScientific
 Source: arxiv:2206.14227
 Authors: Nathan Pflueger
 Status: verified
-Main declarations: `LeanPool.DemazureProduct.AspPerm.star`
+Main declarations: `LeanPool.DemazureProduct.AspPerm.star`,
+  `LeanPool.DemazureProduct.SkewShapes.LatticePath.shape_σ`,
+  `LeanPool.DemazureProduct.SkewShapes.shapeFactorizationEquiv`,
+  `LeanPool.DemazureProduct.SkewShapes.shapeChainEquiv`
 Tags: algebraic-combinatorics, demazure-product, bruhat-order, permutations
 MSC: 05E05, 20F55
 -/

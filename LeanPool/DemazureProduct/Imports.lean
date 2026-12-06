@@ -12,6 +12,10 @@ public import LeanPool.DemazureProduct.Avoiding321
 public import LeanPool.DemazureProduct.InvSet
 public import LeanPool.DemazureProduct.ReducedProducts
 public import LeanPool.DemazureProduct.Reduction
+public import LeanPool.DemazureProduct.SkewShapes.Basic
+public import LeanPool.DemazureProduct.SkewShapes.HeckeFactorization
+public import LeanPool.DemazureProduct.SkewShapes.ShapeConstruction
+public import LeanPool.DemazureProduct.SkewShapes.TwoTermFactorization
 public import LeanPool.DemazureProduct.SlipFace
 public import LeanPool.DemazureProduct.Submodular
 public import LeanPool.DemazureProduct.Tableaux
