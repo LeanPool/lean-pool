@@ -60,8 +60,8 @@ main_results:
 - declaration: C113AppendixF.single_jump_common_time_lower_bound
   informal: >-
     Appendix F Eq. (F.4), a common-output time lower bound for a centered single jump supported
-    on a proper prefix, with strict KMS, bounded bonds, positive inverse temperature and
-    tolerance in (0,1).
+    on a proper prefix, with a nontrivial last site, strict KMS, bounded bonds, positive
+    inverse temperature and tolerance in (0,1).
 - declaration: C113Pilot.exists_base_bridge_scalar_kernel_and_gap_of_sector_i16
   informal: >-
     Reproducibility supplement §1. The scalar kernel and positive gap follow in the two-sector
