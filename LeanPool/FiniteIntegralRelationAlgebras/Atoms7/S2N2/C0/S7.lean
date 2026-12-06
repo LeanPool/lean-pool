@@ -10,6 +10,7 @@ module
 
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S2N2.C0.Columns
 import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S2N2.C0.OrbitReplay
+import LeanPool.FiniteIntegralRelationAlgebras.Cert.ChunkReplay
 
 /-! The values of the generated certificate are paired with kernel checks. -/
 
@@ -630,9 +631,18 @@ private noncomputable def ev1 : List ℕ :=
   101, 62, 62, 62, 62, 101, 101, 101, 101, 62, 62, 62, 62, 101, 101, 101, 101, 62, 62, 62, 62, 101,
   101, 101, 101, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133, 140, 133]
 
+private noncomputable def checkedSubtotals1From1 :
+    Decidable (P.sumEvE 20 2 qt ow qmFlat (seg1.drop 579) (ev1.drop 579) 1191216 6165280 = true) :=
+  P.decideSumEvESplit (middle := 2005152) 123 (by decide +kernel) (by decide +kernel)
+
+private noncomputable def checkedSubtotals1 :
+    Decidable (P.sumEvE 20 2 qt ow qmFlat seg1 ev1 0 6165280 = true) :=
+  P.decideSumEvESplit (middle := 1191216) 579 (by decide +kernel)
+    (by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals1From1 rfl)
+
 private def checkedCount1 :
     { total : ℕ // P.sumEvE 20 2 qt ow qmFlat seg1 ev1 0 total = true } :=
-  ⟨6165280, by decide +kernel⟩
+  ⟨6165280, by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals1 rfl⟩
 
 private theorem sumOK1 :
     P.sumEvE 20 2 qt ow qmFlat seg1 ev1 0 6165280 = true := checkedCount1.property

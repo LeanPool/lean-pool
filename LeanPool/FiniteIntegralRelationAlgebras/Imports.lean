@@ -1352,6 +1352,7 @@ public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.Symm4Nsymm1
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.Symm6Nsymm0
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.Total
 public import LeanPool.FiniteIntegralRelationAlgebras.Cert.Bits
+public import LeanPool.FiniteIntegralRelationAlgebras.Cert.CheckpointGeneration
 public import LeanPool.FiniteIntegralRelationAlgebras.Cert.ChunkReplay
 public import LeanPool.FiniteIntegralRelationAlgebras.Cert.Elim
 public import LeanPool.FiniteIntegralRelationAlgebras.Cert.Enc

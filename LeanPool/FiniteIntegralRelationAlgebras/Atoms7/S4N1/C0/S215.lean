@@ -10,6 +10,7 @@ module
 
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S4N1.C0.Columns
 import LeanPool.FiniteIntegralRelationAlgebras.Cert.SegmentReplay
+import LeanPool.FiniteIntegralRelationAlgebras.Cert.ChunkReplay
 
 /-! The values of the generated certificate are paired with kernel checks. -/
 
@@ -64,9 +65,19 @@ private noncomputable def ev0 : List ℕ :=
   103, 103, 0, 0, 55, 55, 55, 55, 72, 72, 72, 72, 0, 0, 82, 82, 0, 0, 82, 82, 82, 82, 0, 0, 0, 0,
   108, 108, 108, 108, 0, 0, 103, 103]
 
+private noncomputable def checkedSubtotals0From1 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat
+      (seg0.drop 44) (ev0.drop 44) 1414314096 3479360784 = true) :=
+  P.decideSumEvESplit (middle := 2562666264) 44 (by decide +kernel) (by decide +kernel)
+
+private noncomputable def checkedSubtotals0 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat seg0 ev0 0 3479360784 = true) :=
+  P.decideSumEvESplit (middle := 1414314096) 44 (by decide +kernel)
+    (by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals0From1 rfl)
+
 private def checkedCount0 :
     { total : ℕ // P.sumEvE 20 4 qt ow qmFlat seg0 ev0 0 total = true } :=
-  ⟨3479360784, by decide +kernel⟩
+  ⟨3479360784, by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals0 rfl⟩
 
 private theorem sumOK0 :
     P.sumEvE 20 4 qt ow qmFlat seg0 ev0 0 3479360784 = true := checkedCount0.property
@@ -112,9 +123,19 @@ private noncomputable def ev1 : List ℕ :=
   0, 0, 0, 0, 0, 0, 0, 0, 0, 70, 70, 49, 49, 0, 0, 49, 49, 49, 49, 0, 0, 0, 0, 70, 70, 0, 0, 70, 70,
   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 49, 49, 49]
 
+private noncomputable def checkedSubtotals1From1 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat
+      (seg1.drop 73) (ev1.drop 73) 682467192 3023349792 = true) :=
+  P.decideSumEvESplit (middle := 1611048600) 40 (by decide +kernel) (by decide +kernel)
+
+private noncomputable def checkedSubtotals1 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat seg1 ev1 0 3023349792 = true) :=
+  P.decideSumEvESplit (middle := 682467192) 73 (by decide +kernel)
+    (by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals1From1 rfl)
+
 private def checkedCount1 :
     { total : ℕ // P.sumEvE 20 4 qt ow qmFlat seg1 ev1 0 total = true } :=
-  ⟨3023349792, by decide +kernel⟩
+  ⟨3023349792, by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals1 rfl⟩
 
 private theorem sumOK1 :
     P.sumEvE 20 4 qt ow qmFlat seg1 ev1 0 3023349792 = true := checkedCount1.property
@@ -148,9 +169,19 @@ private noncomputable def ev2 : List ℕ :=
   [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 49, 0, 0, 0, 0,
   49, 49, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 49, 0, 0, 49, 49]
 
+private noncomputable def checkedSubtotals2From1 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat
+      (seg2.drop 38) (ev2.drop 38) 1129326192 4093665696 = true) :=
+  P.decideSumEvESplit (middle := 2644385616) 42 (by decide +kernel) (by decide +kernel)
+
+private noncomputable def checkedSubtotals2 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat seg2 ev2 0 4093665696 = true) :=
+  P.decideSumEvESplit (middle := 1129326192) 38 (by decide +kernel)
+    (by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals2From1 rfl)
+
 private def checkedCount2 :
     { total : ℕ // P.sumEvE 20 4 qt ow qmFlat seg2 ev2 0 total = true } :=
-  ⟨4093665696, by decide +kernel⟩
+  ⟨4093665696, by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals2 rfl⟩
 
 private theorem sumOK2 :
     P.sumEvE 20 4 qt ow qmFlat seg2 ev2 0 4093665696 = true := checkedCount2.property
@@ -310,9 +341,19 @@ private noncomputable def ev3 : List ℕ :=
   0, 0, 55, 55, 98, 98, 100, 100, 55, 55, 72, 72, 72, 72, 109, 109, 109, 109, 0, 0, 0, 0, 0, 0, 55,
   55, 72, 72, 72, 72, 55, 55, 72, 72, 72, 72, 109, 109, 109, 109, 109, 109]
 
+private noncomputable def checkedSubtotals3From1 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat
+      (seg3.drop 557) (ev3.drop 557) 491422788 1243913616 = true) :=
+  P.decideSumEvESplit (middle := 1098952344) 52 (by decide +kernel) (by decide +kernel)
+
+private noncomputable def checkedSubtotals3 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat seg3 ev3 0 1243913616 = true) :=
+  P.decideSumEvESplit (middle := 491422788) 557 (by decide +kernel)
+    (by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals3From1 rfl)
+
 private def checkedCount3 :
     { total : ℕ // P.sumEvE 20 4 qt ow qmFlat seg3 ev3 0 total = true } :=
-  ⟨1243913616, by decide +kernel⟩
+  ⟨1243913616, by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals3 rfl⟩
 
 private theorem sumOK3 :
     P.sumEvE 20 4 qt ow qmFlat seg3 ev3 0 1243913616 = true := checkedCount3.property
@@ -363,9 +404,19 @@ private noncomputable def ev4 : List ℕ :=
   49, 49, 98, 98, 100, 100, 49, 49, 100, 100, 100, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 49, 100,
   100, 100, 100, 49, 49, 100, 100, 100, 100]
 
+private noncomputable def checkedSubtotals4From1 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat
+      (seg4.drop 92) (ev4.drop 92) 223800420 1141164780 = true) :=
+  P.decideSumEvESplit (middle := 687108060) 48 (by decide +kernel) (by decide +kernel)
+
+private noncomputable def checkedSubtotals4 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat seg4 ev4 0 1141164780 = true) :=
+  P.decideSumEvESplit (middle := 223800420) 92 (by decide +kernel)
+    (by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals4From1 rfl)
+
 private def checkedCount4 :
     { total : ℕ // P.sumEvE 20 4 qt ow qmFlat seg4 ev4 0 total = true } :=
-  ⟨1141164780, by decide +kernel⟩
+  ⟨1141164780, by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals4 rfl⟩
 
 private theorem sumOK4 :
     P.sumEvE 20 4 qt ow qmFlat seg4 ev4 0 1141164780 = true := checkedCount4.property
@@ -419,9 +470,19 @@ private noncomputable def ev5 : List ℕ :=
   72, 72, 72, 109, 109, 0, 0, 109, 109, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 98, 98, 109, 109, 98, 98, 0,
   0, 109, 109, 109, 109, 0, 0, 0, 0, 98, 98, 0, 0, 98, 98]
 
+private noncomputable def checkedSubtotals5From1 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat
+      (seg5.drop 37) (ev5.drop 37) 495851904 1315909140 = true) :=
+  P.decideSumEvESplit (middle := 920387964) 76 (by decide +kernel) (by decide +kernel)
+
+private noncomputable def checkedSubtotals5 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat seg5 ev5 0 1315909140 = true) :=
+  P.decideSumEvESplit (middle := 495851904) 37 (by decide +kernel)
+    (by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals5From1 rfl)
+
 private def checkedCount5 :
     { total : ℕ // P.sumEvE 20 4 qt ow qmFlat seg5 ev5 0 total = true } :=
-  ⟨1315909140, by decide +kernel⟩
+  ⟨1315909140, by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals5 rfl⟩
 
 private theorem sumOK5 :
     P.sumEvE 20 4 qt ow qmFlat seg5 ev5 0 1315909140 = true := checkedCount5.property
@@ -469,9 +530,19 @@ private noncomputable def ev6 : List ℕ :=
   0, 0, 0, 0, 0, 0, 0, 0, 70, 70, 49, 49, 94, 94, 49, 49, 49, 49, 72, 72, 72, 72, 0, 0, 0, 0, 0, 0,
   49, 49, 49, 49, 72, 72, 72, 72, 49, 49, 49, 49, 72, 72, 72, 72]
 
+private noncomputable def checkedSubtotals6From1 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat
+      (seg6.drop 54) (ev6.drop 54) 685233072 3010054248 = true) :=
+  P.decideSumEvESplit (middle := 1773076272) 72 (by decide +kernel) (by decide +kernel)
+
+private noncomputable def checkedSubtotals6 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat seg6 ev6 0 3010054248 = true) :=
+  P.decideSumEvESplit (middle := 685233072) 54 (by decide +kernel)
+    (by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals6From1 rfl)
+
 private def checkedCount6 :
     { total : ℕ // P.sumEvE 20 4 qt ow qmFlat seg6 ev6 0 total = true } :=
-  ⟨3010054248, by decide +kernel⟩
+  ⟨3010054248, by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals6 rfl⟩
 
 private theorem sumOK6 :
     P.sumEvE 20 4 qt ow qmFlat seg6 ev6 0 3010054248 = true := checkedCount6.property
@@ -510,9 +581,19 @@ private noncomputable def ev7 : List ℕ :=
   100, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 49, 49, 49, 100, 100, 100, 100, 49,
   49, 49, 49, 100, 100, 100, 100]
 
+private noncomputable def checkedSubtotals7From1 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat
+      (seg7.drop 69) (ev7.drop 69) 1281795096 3829505832 = true) :=
+  P.decideSumEvESplit (middle := 2332555896) 36 (by decide +kernel) (by decide +kernel)
+
+private noncomputable def checkedSubtotals7 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat seg7 ev7 0 3829505832 = true) :=
+  P.decideSumEvESplit (middle := 1281795096) 69 (by decide +kernel)
+    (by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals7From1 rfl)
+
 private def checkedCount7 :
     { total : ℕ // P.sumEvE 20 4 qt ow qmFlat seg7 ev7 0 total = true } :=
-  ⟨3829505832, by decide +kernel⟩
+  ⟨3829505832, by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals7 rfl⟩
 
 private theorem sumOK7 :
     P.sumEvE 20 4 qt ow qmFlat seg7 ev7 0 3829505832 = true := checkedCount7.property
@@ -557,9 +638,19 @@ private noncomputable def ev8 : List ℕ :=
   98, 100, 100, 55, 55, 72, 72, 72, 72, 109, 109, 109, 109, 0, 0, 0, 0, 0, 0, 55, 55, 72, 72, 72,
   72, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 109, 109, 109, 109]
 
+private noncomputable def checkedSubtotals8From1 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat
+      (seg8.drop 36) (ev8.drop 36) 2025380064 4213002336 = true) :=
+  P.decideSumEvESplit (middle := 3758248728) 56 (by decide +kernel) (by decide +kernel)
+
+private noncomputable def checkedSubtotals8 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat seg8 ev8 0 4213002336 = true) :=
+  P.decideSumEvESplit (middle := 2025380064) 36 (by decide +kernel)
+    (by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals8From1 rfl)
+
 private def checkedCount8 :
     { total : ℕ // P.sumEvE 20 4 qt ow qmFlat seg8 ev8 0 total = true } :=
-  ⟨4213002336, by decide +kernel⟩
+  ⟨4213002336, by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals8 rfl⟩
 
 private theorem sumOK8 :
     P.sumEvE 20 4 qt ow qmFlat seg8 ev8 0 4213002336 = true := checkedCount8.property
@@ -608,9 +699,19 @@ private noncomputable def ev9 : List ℕ :=
   0, 0, 79, 79, 55, 55, 94, 94, 55, 55, 55, 55, 72, 72, 72, 72, 0, 0, 0, 0, 0, 0, 55, 55, 55, 55,
   72, 72, 72, 72]
 
+private noncomputable def checkedSubtotals9From1 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat
+      (seg9.drop 61) (ev9.drop 61) 633701616 2170714176 = true) :=
+  P.decideSumEvESplit (middle := 1538730192) 54 (by decide +kernel) (by decide +kernel)
+
+private noncomputable def checkedSubtotals9 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat seg9 ev9 0 2170714176 = true) :=
+  P.decideSumEvESplit (middle := 633701616) 61 (by decide +kernel)
+    (by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals9From1 rfl)
+
 private def checkedCount9 :
     { total : ℕ // P.sumEvE 20 4 qt ow qmFlat seg9 ev9 0 total = true } :=
-  ⟨2170714176, by decide +kernel⟩
+  ⟨2170714176, by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals9 rfl⟩
 
 private theorem sumOK9 :
     P.sumEvE 20 4 qt ow qmFlat seg9 ev9 0 2170714176 = true := checkedCount9.property
@@ -659,9 +760,19 @@ private noncomputable def ev10 : List ℕ :=
   70, 70, 49, 49, 94, 94, 49, 49, 49, 49, 72, 72, 72, 72, 0, 0, 0, 0, 0, 0, 49, 49, 49, 49, 72, 72,
   72, 72]
 
+private noncomputable def checkedSubtotals10From1 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat
+      (seg10.drop 64) (ev10.drop 64) 483702864 2628225096 = true) :=
+  P.decideSumEvESplit (middle := 1376184504) 52 (by decide +kernel) (by decide +kernel)
+
+private noncomputable def checkedSubtotals10 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat seg10 ev10 0 2628225096 = true) :=
+  P.decideSumEvESplit (middle := 483702864) 64 (by decide +kernel)
+    (by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals10From1 rfl)
+
 private def checkedCount10 :
     { total : ℕ // P.sumEvE 20 4 qt ow qmFlat seg10 ev10 0 total = true } :=
-  ⟨2628225096, by decide +kernel⟩
+  ⟨2628225096, by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals10 rfl⟩
 
 private theorem sumOK10 :
     P.sumEvE 20 4 qt ow qmFlat seg10 ev10 0 2628225096 = true := checkedCount10.property
@@ -699,9 +810,19 @@ private noncomputable def ev11 : List ℕ :=
   49, 49, 49, 100, 100, 100, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 49, 49, 49,
   100, 100, 100, 100]
 
+private noncomputable def checkedSubtotals11From1 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat
+      (seg11.drop 61) (ev11.drop 61) 1464239928 4873629240 = true) :=
+  P.decideSumEvESplit (middle := 2726758896) 36 (by decide +kernel) (by decide +kernel)
+
+private noncomputable def checkedSubtotals11 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat seg11 ev11 0 4873629240 = true) :=
+  P.decideSumEvESplit (middle := 1464239928) 61 (by decide +kernel)
+    (by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals11From1 rfl)
+
 private def checkedCount11 :
     { total : ℕ // P.sumEvE 20 4 qt ow qmFlat seg11 ev11 0 total = true } :=
-  ⟨4873629240, by decide +kernel⟩
+  ⟨4873629240, by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals11 rfl⟩
 
 private theorem sumOK11 :
     P.sumEvE 20 4 qt ow qmFlat seg11 ev11 0 4873629240 = true := checkedCount11.property
@@ -751,9 +872,19 @@ private noncomputable def ev12 : List ℕ :=
   49, 49, 0, 0, 49, 49, 49, 49, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 49, 49, 49, 0, 0, 0, 0, 0, 0, 0,
   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 49, 0, 0, 0, 0, 49, 49]
 
+private noncomputable def checkedSubtotals12From1 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat
+      (seg12.drop 92) (ev12.drop 92) 557667300 1861981620 = true) :=
+  P.decideSumEvESplit (middle := 1027089576) 50 (by decide +kernel) (by decide +kernel)
+
+private noncomputable def checkedSubtotals12 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat seg12 ev12 0 1861981620 = true) :=
+  P.decideSumEvESplit (middle := 557667300) 92 (by decide +kernel)
+    (by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals12From1 rfl)
+
 private def checkedCount12 :
     { total : ℕ // P.sumEvE 20 4 qt ow qmFlat seg12 ev12 0 total = true } :=
-  ⟨1861981620, by decide +kernel⟩
+  ⟨1861981620, by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals12 rfl⟩
 
 private theorem sumOK12 :
     P.sumEvE 20 4 qt ow qmFlat seg12 ev12 0 1861981620 = true := checkedCount12.property
@@ -802,9 +933,19 @@ private noncomputable def ev13 : List ℕ :=
   72, 72, 72, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 55, 55, 72, 72, 72, 72, 55, 55, 72, 72, 72, 72, 0, 0, 0,
   0, 0, 0, 0, 0, 0, 0, 0, 0, 109, 109, 0, 0, 109, 109]
 
+private noncomputable def checkedSubtotals13From1 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat
+      (seg13.drop 40) (ev13.drop 40) 1084629312 2530066632 = true) :=
+  P.decideSumEvESplit (middle := 1621336104) 66 (by decide +kernel) (by decide +kernel)
+
+private noncomputable def checkedSubtotals13 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat seg13 ev13 0 2530066632 = true) :=
+  P.decideSumEvESplit (middle := 1084629312) 40 (by decide +kernel)
+    (by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals13From1 rfl)
+
 private def checkedCount13 :
     { total : ℕ // P.sumEvE 20 4 qt ow qmFlat seg13 ev13 0 total = true } :=
-  ⟨2530066632, by decide +kernel⟩
+  ⟨2530066632, by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals13 rfl⟩
 
 private theorem sumOK13 :
     P.sumEvE 20 4 qt ow qmFlat seg13 ev13 0 2530066632 = true := checkedCount13.property
@@ -844,9 +985,19 @@ private noncomputable def ev14 : List ℕ :=
   49, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
   0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 49, 0, 0, 0, 0, 49, 49]
 
+private noncomputable def checkedSubtotals14From1 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat
+      (seg14.drop 41) (ev14.drop 41) 1072220208 4495439508 = true) :=
+  P.decideSumEvESplit (middle := 2405815596) 50 (by decide +kernel) (by decide +kernel)
+
+private noncomputable def checkedSubtotals14 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat seg14 ev14 0 4495439508 = true) :=
+  P.decideSumEvESplit (middle := 1072220208) 41 (by decide +kernel)
+    (by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals14From1 rfl)
+
 private def checkedCount14 :
     { total : ℕ // P.sumEvE 20 4 qt ow qmFlat seg14 ev14 0 total = true } :=
-  ⟨4495439508, by decide +kernel⟩
+  ⟨4495439508, by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals14 rfl⟩
 
 private theorem sumOK14 :
     P.sumEvE 20 4 qt ow qmFlat seg14 ev14 0 4495439508 = true := checkedCount14.property
@@ -886,9 +1037,19 @@ private noncomputable def ev15 : List ℕ :=
   0, 0, 0, 79, 79, 55, 55, 94, 94, 55, 55, 55, 55, 72, 72, 72, 72, 0, 0, 0, 0, 0, 0, 55, 55, 55, 55,
   72, 72, 72, 72]
 
+private noncomputable def checkedSubtotals15From1 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat
+      (seg15.drop 40) (ev15.drop 40) 1973013792 4835463264 = true) :=
+  P.decideSumEvESplit (middle := 3972942480) 34 (by decide +kernel) (by decide +kernel)
+
+private noncomputable def checkedSubtotals15 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat seg15 ev15 0 4835463264 = true) :=
+  P.decideSumEvESplit (middle := 1973013792) 40 (by decide +kernel)
+    (by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals15From1 rfl)
+
 private def checkedCount15 :
     { total : ℕ // P.sumEvE 20 4 qt ow qmFlat seg15 ev15 0 total = true } :=
-  ⟨4835463264, by decide +kernel⟩
+  ⟨4835463264, by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals15 rfl⟩
 
 private theorem sumOK15 :
     P.sumEvE 20 4 qt ow qmFlat seg15 ev15 0 4835463264 = true := checkedCount15.property
@@ -929,9 +1090,19 @@ private noncomputable def ev16 : List ℕ :=
   49, 49, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 49, 49, 49, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
   0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 49, 0, 0, 0, 0, 49, 49]
 
+private noncomputable def checkedSubtotals16From1 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat
+      (seg16.drop 55) (ev16.drop 55) 861824862 3551735928 = true) :=
+  P.decideSumEvESplit (middle := 1870465104) 48 (by decide +kernel) (by decide +kernel)
+
+private noncomputable def checkedSubtotals16 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat seg16 ev16 0 3551735928 = true) :=
+  P.decideSumEvESplit (middle := 861824862) 55 (by decide +kernel)
+    (by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals16From1 rfl)
+
 private def checkedCount16 :
     { total : ℕ // P.sumEvE 20 4 qt ow qmFlat seg16 ev16 0 total = true } :=
-  ⟨3551735928, by decide +kernel⟩
+  ⟨3551735928, by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals16 rfl⟩
 
 private theorem sumOK16 :
     P.sumEvE 20 4 qt ow qmFlat seg16 ev16 0 3551735928 = true := checkedCount16.property
@@ -1259,9 +1430,13 @@ private noncomputable def ev17 : List ℕ :=
   106, 86, 106, 86, 106, 86, 107, 90, 107, 90, 107, 90, 107, 90, 106, 86, 106, 86, 106, 86, 106, 86,
   107, 90, 107, 90, 107, 90, 107, 90, 106, 89, 106, 89]
 
+private noncomputable def checkedSubtotals17 :
+    Decidable (P.sumEvE 20 4 qt ow qmFlat seg17 ev17 0 1986818928 = true) :=
+  P.decideSumEvESplit (middle := 1495224624) 30 (by decide +kernel) (by decide +kernel)
+
 private def checkedCount17 :
     { total : ℕ // P.sumEvE 20 4 qt ow qmFlat seg17 ev17 0 total = true } :=
-  ⟨1986818928, by decide +kernel⟩
+  ⟨1986818928, by as_aux_lemma => exact @of_decide_eq_true _ checkedSubtotals17 rfl⟩
 
 private theorem sumOK17 :
     P.sumEvE 20 4 qt ow qmFlat seg17 ev17 0 1986818928 = true := checkedCount17.property
