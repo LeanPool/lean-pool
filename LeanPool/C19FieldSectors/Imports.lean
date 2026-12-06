@@ -1,0 +1,35 @@
+/-
+Copyright (c) 2026 Lean Pool contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Lean Pool contributors
+-/
+module  -- shake: keep-all --deprecated_module: ignore
+
+-- Generated project imports; run `lake exe mk_all`.
+public import LeanPool.C19FieldSectors
+public import LeanPool.C19FieldSectors.ApprovedLight
+public import LeanPool.C19FieldSectors.Corkscrew
+public import LeanPool.C19FieldSectors.Stage1
+public import LeanPool.C19FieldSectors.Stage1.Equations
+public import LeanPool.C19FieldSectors.Stage1.Histories
+public import LeanPool.C19FieldSectors.Stage1.OrbitTools
+public import LeanPool.C19FieldSectors.Stage1.RadialProfile
+public import LeanPool.C19FieldSectors.Stage1.VariationalTools
+public import LeanPool.C19FieldSectors.Stage2
+public import LeanPool.C19FieldSectors.Stage2.BodyContinuum
+public import LeanPool.C19FieldSectors.Stage2.C19Green
+public import LeanPool.C19FieldSectors.Stage2.C19GreenAsymptotic
+public import LeanPool.C19FieldSectors.Stage2.C19GreenLimit
+public import LeanPool.C19FieldSectors.Stage2.C19GreenSlices
+public import LeanPool.C19FieldSectors.Stage2.C19GreenSymmetry
+public import LeanPool.C19FieldSectors.Stage2.C19PoissonIntegral
+public import LeanPool.C19FieldSectors.Stage2.CorkscrewMaxwell
+public import LeanPool.C19FieldSectors.Stage2.Extended
+public import LeanPool.C19FieldSectors.Stage2.FreeDiracSector
+public import LeanPool.C19FieldSectors.Stage2.PointSource
+public import LeanPool.C19FieldSectors.Stage2.PopulatedFamily
+public import LeanPool.C19FieldSectors.Stage2.SolidBody
+public import LeanPool.C19FieldSectors.Stage2.SourceAudit
+public import LeanPool.C19FieldSectors.Stage2.Stencil
+public import LeanPool.C19FieldSectors.Stage2.ThreeSectors
+public import LeanPool.C19FieldSectors.V37Substrate

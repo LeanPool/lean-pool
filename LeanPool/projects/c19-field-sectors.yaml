@@ -1,0 +1,57 @@
+slug: c19-field-sectors
+title: Clock Green function and free waves of a reciprocal cubic lattice action
+summary: >-
+  Establishes a first-order inverse-distance law for a declared magnitude clock
+  on a rotating populated family, including refinement at fixed physical points
+  inside a solid ball and a separate far-field limit. On vacuum it identifies
+  transverse face differences of an exact circular wave satisfying the
+  source-free Maxwell equations. Full-action equality connects the same model
+  to the existing free linearized Dirac derivation. The three results use
+  different preparations.
+branch: mathematical physics
+entry_module: LeanPool.C19FieldSectors
+authors:
+- G. D. Partin
+source:
+  title: Lean Einstein Derivation, Stage 2
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanEinsteinDerivation/tree/e30a7ca6ec72e5f1f3bb55879993af4def112fe8
+  github_repo: gpartin/LeanEinsteinDerivation
+  commit: e30a7ca6ec72e5f1f3bb55879993af4def112fe8
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  G. D. Partin directed the mathematical investigation and reviewed its scope.
+  AI assistants produced the Lean implementation and this port.
+main_declarations:
+- LeanEinstein.Stage2.clock_from_measured_energy
+- LeanEinstein.Stage2.massive_ball_clock
+- LeanEinstein.Stage2.CorkscrewMaxwell.vacuum_maxwell
+- LeanEinstein.Stage2.CorkscrewMaxwell.measured_fields
+- LeanEinstein.Stage2.FreeDiracSector.action_agrees
+- LeanEinstein.Stage2.three_sectors
+main_results:
+- declaration: LeanEinstein.Stage2.clock_from_measured_energy
+  informal: A decaying tangent on the admitted rotating family has its magnitude-clock perturbation uniquely determined by compactly supported measured energy.
+- declaration: LeanEinstein.Stage2.massive_ball_clock
+  informal: The native clock deficit of a positive-radius solid ball converges on refinement and its far-field coefficient is proportional to the measured first-order mass.
+- declaration: LeanEinstein.Stage2.CorkscrewMaxwell.vacuum_maxwell
+  informal: Both handednesses of the axial vacuum launch satisfy the native update and the two divergence and staggered curl laws with a nonzero magnetic component.
+- declaration: LeanEinstein.Stage2.CorkscrewMaxwell.measured_fields
+  informal: Refining the native face differences along the dispersion branch gives the electric and magnetic fields used in the continuum Maxwell solution.
+- declaration: LeanEinstein.Stage2.FreeDiracSector.action_agrees
+  informal: For every finite reciprocal lattice, native state and velocity, the full action equals the normalized substrate action of the existing Dirac import.
+- declaration: LeanEinstein.Stage2.three_sectors
+  informal: Combines the sphere clock tail, Maxwell solution and transverse free Dirac result, including the common continuum speed in native units.
+tags:
+- mathematical-physics
+- discrete-green-function
+- discrete-laplacian
+- wave-equation
+- continuum-limit
+msc:
+- 39A12
+- 35J08
+- 78A25
