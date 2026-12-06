@@ -9,7 +9,7 @@ public import LeanPool.DynamicalPhi43.Phi43.BPHZ.SemigroupTestTreesI3PsiChain
 public import LeanPool.DynamicalPhi43.Phi43.BPHZ.TreeI3PsiDiagramMultiPointwise
 
 /-!
-# Global chain domination for the cross-mollifier difference of `I(Ψ³)Ψ`
+# Global chain domination for the cross-mollifier differences of `I(Ψ³)Ψ` and `I(Ψ³)Ψ²`
 
 Global versions of `abs_dK_dK_chain_le`, `abs_dK_dK_chain_flip_le` and
 `abs_dK_dK_chain_flip_left_le`: the hypotheses `s(z), s(z') ≤ 1` (which are used only to restrict
@@ -25,7 +25,7 @@ open MeasureTheory Set
 namespace RegularityStructures
 
 /-- **Global chain domination.** -/
-theorem abs_dK_dK_chain_le_global_i3Psi {K : SpaceTime → ℝ} {B δ α β₀ γ D : ℝ} (hB : 0 ≤ B)
+theorem abs_dK_dK_chain_le_global {K : SpaceTime → ℝ} {B δ α β₀ γ D : ℝ} (hB : 0 ≤ B)
     (hδ : 0 ≤ δ) (hγ : 0 ≤ γ) (hD0 : 0 ≤ D)
     (hK : ∀ x, 0 < torusParabolicSize x → |K x| ≤ B * torusParabolicSize x ^ (-(3 : ℝ)))
     (hKs : ∀ x : SpaceTime, 1 < |x.1| → K x = 0) {z z' u u' w v : SpaceTime}
@@ -102,7 +102,7 @@ theorem abs_dK_dK_chain_le_global_i3Psi {K : SpaceTime → ℝ} {B δ α β₀ �
     simpa using hrhs'
 
 /-- **Global chain domination, weights `s(w - u)^(-a) s(w - v)^(-b) s(v - u')^(-c)`.** -/
-theorem abs_dK_dK_chain_flip_le_global_i3Psi {K : SpaceTime → ℝ} {B δ α β₀ β γ a b c D : ℝ}
+theorem abs_dK_dK_chain_flip_le_global {K : SpaceTime → ℝ} {B δ α β₀ β γ a b c D : ℝ}
     (hB : 0 ≤ B) (hδ : 0 ≤ δ) (hα : 0 ≤ α) (hα1 : α ≤ 1) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 1)
     (hD0 : 0 ≤ D) (ha : a = 1 + α) (hb : b = 2 + β₀) (hβ : β = β₀ + δ) (hc : c = 1 + γ)
     (hK : ∀ x, 0 < torusParabolicSize x → |K x| ≤ B * torusParabolicSize x ^ (-(3 : ℝ)))
@@ -118,7 +118,7 @@ theorem abs_dK_dK_chain_flip_le_global_i3Psi {K : SpaceTime → ℝ} {B δ α β
           torusParabolicSize (v - u') ^ (-c)) ≤
       16 * B ^ 2 * D ^ δ * i3PsiChainMajorant α β γ z z' u u' w v := by
   subst ha hb hβ hc
-  have key := abs_dK_dK_chain_le_global_i3Psi (α := α) (β₀ := β₀) (γ := γ) (u := u) (u' := u') hB
+  have key := abs_dK_dK_chain_le_global (α := α) (β₀ := β₀) (γ := γ) (u := u) (u' := u') hB
     hδ hγ
     hD0 hK hKs hD h1 h0 h1' h0' hu' hwv
   have f1 := singularPow_flip_le (a := 1 + α) (by linarith) (by linarith) hu
@@ -148,7 +148,7 @@ theorem abs_dK_dK_chain_flip_le_global_i3Psi {K : SpaceTime → ℝ} {B δ α β
     _ = _ := by ring
 
 /-- **Global chain domination, weights `s(w - u)^(-a) s(w - v)^(-b) s(u' - v)^(-c)`.** -/
-theorem abs_dK_dK_chain_flip_left_le_global_i3Psi {K : SpaceTime → ℝ} {B δ α β₀ β γ a b c D : ℝ}
+theorem abs_dK_dK_chain_flip_left_le_global {K : SpaceTime → ℝ} {B δ α β₀ β γ a b c D : ℝ}
     (hB : 0 ≤ B) (hδ : 0 ≤ δ) (hα : 0 ≤ α) (hα1 : α ≤ 1) (hγ : 0 ≤ γ) (hD0 : 0 ≤ D)
     (ha : a = 1 + α) (hb : b = 2 + β₀) (hβ : β = β₀ + δ) (hc : c = 1 + γ)
     (hK : ∀ x, 0 < torusParabolicSize x → |K x| ≤ B * torusParabolicSize x ^ (-(3 : ℝ)))
@@ -164,7 +164,7 @@ theorem abs_dK_dK_chain_flip_left_le_global_i3Psi {K : SpaceTime → ℝ} {B δ 
           torusParabolicSize (u' - v) ^ (-c)) ≤
       4 * B ^ 2 * D ^ δ * i3PsiChainMajorant α β γ z z' u u' w v := by
   subst ha hb hβ hc
-  have key := abs_dK_dK_chain_le_global_i3Psi (α := α) (β₀ := β₀) (γ := γ) (u := u) (u' := u') hB
+  have key := abs_dK_dK_chain_le_global (α := α) (β₀ := β₀) (γ := γ) (u := u) (u' := u') hB
     hδ hγ
     hD0 hK hKs hD h1 h0 h1' h0' hu' hwv
   have f1 := singularPow_flip_le (a := 1 + α) (by linarith) (by linarith) hu

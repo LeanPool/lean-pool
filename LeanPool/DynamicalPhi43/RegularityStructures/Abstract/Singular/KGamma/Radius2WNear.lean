@@ -12,6 +12,7 @@ public import LeanPool.DynamicalPhi43.RegularityStructures.Abstract.ModelNear
 public import LeanPool.DynamicalPhi43.RegularityStructures.Abstract.FixedPointTimeSlab
 public import LeanPool.DynamicalPhi43.RegularityStructures.Abstract.Integration.Growth.Setting
 public import LeanPool.DynamicalPhi43.RegularityStructures.Abstract.Singular.KGamma.WrapShellG
+import LeanPool.DynamicalPhi43.RegularityStructures.Abstract.Singular.LatticeApprox.Pieces
 
 /-!
 # The layer bound for test functions of radius two, near-pair `Γ`-bounds
@@ -35,58 +36,6 @@ open Set Filter
 open scoped Topology ContDiff
 
 namespace RegularityStructures
-
-private theorem norm_dilateCLM_le_sixtyFour {c : ℝ} (h0 : 0 ≤ c) (h8 : c ≤ 8) :
-    ‖parabolicDilateCLM c‖ ≤ 64 := by
-  by_cases h1 : c ≤ 1
-  · exact (norm_parabolicDilateCLM_le_one h0 h1).trans (by norm_num)
-  · have := norm_parabolicDilateCLM_le (not_le.1 h1).le
-    nlinarith
-
-private theorem norm_iteratedFDeriv_comp_dilate_le_eight {h : ParabolicSpace → ℝ}
-    (hh : ContDiff ℝ ∞ h) {A : ℝ} (hA : ∀ k ≤ 4, ∀ u, ‖iteratedFDeriv ℝ k h u‖ ≤ A) {c : ℝ}
-    (h0 : 0 ≤ c) (h8 : c ≤ 8) (a : ParabolicSpace) {k : ℕ} (hk : k ≤ 4) (v : ParabolicSpace) :
-    ‖iteratedFDeriv ℝ k (fun v => h (a + parabolicDilate c v)) v‖ ≤ A * 64 ^ 4 := by
-  have hh' : ContDiff ℝ ∞ (fun u => h (a + u)) := hh.comp (contDiff_const.add contDiff_id)
-  have e : (fun v => h (a + parabolicDilate c v)) =
-      (fun u => h (a + u)) ∘ (parabolicDilateCLM c) := by
-    funext v; simp
-  rw [e]
-  rw [ContinuousLinearMap.iteratedFDeriv_comp_right (n := k) _
-    (hh'.of_le (by exact_mod_cast le_top)) v (by exact_mod_cast le_refl k)]
-  refine (ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _).trans ?_
-  have hn := norm_dilateCLM_le_sixtyFour h0 h8
-  have hp : ∏ _i : Fin k, ‖parabolicDilateCLM c‖ ≤ 64 ^ 4 := by
-    rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
-    exact (pow_le_pow_left₀ (norm_nonneg _) hn k).trans
-      (pow_le_pow_right₀ (by norm_num) hk)
-  have hd : ‖iteratedFDeriv ℝ k (fun u => h (a + u)) (parabolicDilateCLM c v)‖ ≤ A := by
-    rw [iteratedFDeriv_comp_add_left]
-    exact hA k hk _
-  exact mul_le_mul hd hp (Finset.prod_nonneg fun _ _ => norm_nonneg _)
-    ((norm_nonneg _).trans hd)
-
-/-- Scaled derivative bounds of the level-`3` lattice cells in the coordinates `v ↦ z_c + v`. -/
-private theorem exists_bound_latticeCell_three :
-    ∃ B : ℝ, 0 < B ∧ ∀ (c : LatticeIndex), ∀ k ≤ 4, ∀ v : ParabolicSpace,
-      ‖iteratedFDeriv ℝ k (fun v => latticeCell 3 c (latticePoint 3 c + parabolicDilate 1 v)) v‖
-        ≤ B := by
-  obtain ⟨C, hC0, hC⟩ := exists_bound_iteratedFDeriv_latticeBump4 4
-  refine ⟨(C + 1) * 64 ^ 4, by positivity, fun c k hk v => ?_⟩
-  have e : (fun v => latticeCell 3 c (latticePoint 3 c + parabolicDilate 1 v)) =
-      fun v => latticeBump4 ((parabolicDilate ((2 : ℝ) ^ 3) (latticePoint 3 c) - latticeCoe c) +
-        parabolicDilate 8 v) := by
-    funext v
-    rw [latticeCell_add_parabolicDilate, add_comm]
-    norm_num
-  rw [e]
-  exact norm_iteratedFDeriv_comp_dilate_le_eight contDiff_latticeBump4
-    (A := C + 1) (fun k hk u => (hC k hk u).trans (by linarith)) (by norm_num) (by norm_num) _ hk v
-
-/-- Number of level-`3` cells meeting a ball of radius `2`. -/
-private theorem card_latticeBox_three_le (x : ParabolicSpace) :
-    ((latticeBox 3 x (3 ^ 2) 3).card : ℝ) ≤ (2 * 4 ^ 3 * 3 ^ 2 + 2) * (2 * 2 ^ 3 * 3 + 2) ^ 3 :=
-  card_latticeBox_le (by norm_num) (by norm_num)
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 

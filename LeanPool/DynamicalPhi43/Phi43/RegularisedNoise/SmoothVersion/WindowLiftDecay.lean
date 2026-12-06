@@ -123,9 +123,7 @@ theorem smoothVersion_contDiff_windowKernelLift_coordinateSlice
 
 theorem smoothVersion_periodic_windowKernelLift_coordinateSlice
     {Phi : SpaceTime → ℝ} (hPhi : IsSmoothOnSpaceTime Phi)
-    {R N : ℝ} (_hR : ∀ q : SpaceTime, R < |q.1| → Phi q = 0)
-    {z : SpaceTime} (_hz : |z.1| < N) {a b : ℝ}
-    (_hR0 : 0 ≤ R) (_ha : a = -N - R - 1) (_hb : b = N + R + 1)
+    {z : SpaceTime} {a b : ℝ}
     (hends : windowKernelTimeMap Phi hPhi z a b 0 =
       windowKernelTimeMap Phi hPhi z a b 1)
     (i : Fin 4) (x : UnitAddTorus (Fin 3)) :

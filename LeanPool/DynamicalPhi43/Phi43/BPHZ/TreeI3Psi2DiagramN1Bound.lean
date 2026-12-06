@@ -22,7 +22,8 @@ open MeasureTheory
 
 namespace RegularityStructures
 
-private theorem outer_leaves {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1 / 4) :
+/-- Outer-leaf bound for the first diagram with a common exponent loss. -/
+theorem i3Psi2_n1_outer_leaves {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1 / 4) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {z z' : SpaceTime}, 0 < torusParabolicSize (z - z') →
       0 < torusParabolicSize (z - 0) → 0 < torusParabolicSize (z' - 0) →
       SingularIntLe (fun w => singularPow 3 z w * singularPow (2 + δ) z' w) (C * i3Psi2S δ z z') ∧
@@ -97,7 +98,7 @@ theorem i3Psi2N1_bound_uniform {B δ : ℝ} (hB : 0 ≤ B) (hδ : 0 < δ) (hδ1 
   obtain ⟨Ci, hCi, hi⟩ := singularIntLe_mul_three (a := 2) (b := 1) (c := 3) (η := 1)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num)
-  obtain ⟨Co, hCo, ho⟩ := outer_leaves hδ hδ1
+  obtain ⟨Co, hCo, ho⟩ := i3Psi2_n1_outer_leaves hδ hδ1
   have n3 : (0 : ℝ) ≤ 3 ^ δ := Real.rpow_nonneg (by norm_num) _
   have hΛ : 0 ≤ B ^ 7 * 3 ^ δ := mul_nonneg (pow_nonneg hB 7) n3
   refine ⟨B ^ 7 * 3 ^ δ * Ci * Co * (18 * 2 ^ (1 + δ) + 8),

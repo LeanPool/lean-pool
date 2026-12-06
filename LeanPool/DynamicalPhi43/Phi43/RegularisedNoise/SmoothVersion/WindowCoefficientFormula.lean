@@ -120,10 +120,12 @@ theorem smoothVersionWindowCoefficientFormula_eq_mFourierCoeff
       UnitAddTorus.mFourierCoeff
         (fun y : UnitAddTorus (Fin 4) =>
           (Phi (z - windowPoint a b y) : ℂ)) k := by
+  have hN : 0 < N := lt_of_le_of_lt (abs_nonneg z.1) hz
+  have hab : a < b := by rw [ha, hb]; linarith
   symm
   simpa [smoothVersionWindowCoefficientFormula] using
     (mFourierCoeff_windowKernel_eq_character hPhi hR hR0 hz ha hb k
-      (integrable_windowKernel_pullback hPhi hR hR0 hz ha hb k))
+      (integrable_windowKernel_pullback hPhi hab k))
 
 theorem norm_iteratedFDeriv_smoothVersionWindowCoefficientFormula_re_le
     (Phi : SpaceTime → ℝ) (a b : ℝ) (k : WindowFrequency) (q : ℕ)

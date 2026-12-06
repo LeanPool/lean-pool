@@ -150,10 +150,6 @@ private theorem renormalisedExtensionPi_spatialTranslate (N : ℕ) (κ : Kappa) 
     globalIPsi_spatialTranslate N κ noise n y
   have hiX : D.globalIPsi (spatialTranslate n x) = D.globalIPsi x :=
     globalIPsi_spatialTranslate N κ noise n x
-  have his : D.globalIPsiSq (spatialTranslate n y) = D.globalIPsiSq y :=
-    globalIPsiSq_spatialTranslate N κ noise n y
-  have hic : D.globalIPsiCube (spatialTranslate n y) = D.globalIPsiCube y :=
-    globalIPsiCube_spatialTranslate N κ noise n y
   have hli : D.localIPsi (spatialTranslate n x) (spatialTranslate n y) = D.localIPsi x y := by
     simpa only [CanonicalData.localPiBasis] using hl .iPsi
   have hlis : D.localIPsiSq (spatialTranslate n x) (spatialTranslate n y) =

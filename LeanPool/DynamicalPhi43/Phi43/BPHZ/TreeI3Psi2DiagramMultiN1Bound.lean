@@ -23,7 +23,8 @@ open MeasureTheory
 
 namespace RegularityStructures
 
-private theorem outer_leaves_gen {ν η : ℝ} (hν : 0 < ν) (hη : 0 < η) (hνη : ν + η < 2) :
+/-- Outer-leaf bound for the first diagram with independent exponents. -/
+theorem i3Psi2_n1_outer_leaves_general {ν η : ℝ} (hν : 0 < ν) (hη : 0 < η) (hνη : ν + η < 2) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {z z' : SpaceTime}, 0 < torusParabolicSize (z - z') →
       0 < torusParabolicSize (z - 0) → 0 < torusParabolicSize (z' - 0) →
       SingularIntLe (fun w => singularPow 3 z w * singularPow (2 + ν) z' w) (C * i3Psi2S ν z z') ∧
@@ -101,7 +102,8 @@ theorem i3Psi2N1Weighted_twoLevelLe {B δ x₁ x₂ x₃ : ℝ} (hB : 0 ≤ B) (
   obtain ⟨Ci, hCi, hi⟩ := singularIntLe_mul_three (a := 2 + x₃) (b := 1 + x₂) (c := 3)
     (η := 1 + x₂ + x₃) (by linarith) (by linarith) (by linarith) (by norm_num) (by norm_num) hη
     (by ring)
-  obtain ⟨Co, hCo, ho⟩ := outer_leaves_gen (ν := x₁ + δ) (η := 1 + x₂ + x₃) hν hη (by linarith)
+  obtain ⟨Co, hCo, ho⟩ :=
+    i3Psi2_n1_outer_leaves_general (ν := x₁ + δ) (η := 1 + x₂ + x₃) hν hη (by linarith)
   have n3 : (0 : ℝ) ≤ 3 ^ δ := Real.rpow_nonneg (by norm_num) _
   have n2 : (0 : ℝ) ≤ 2 ^ (2 + x₁) := Real.rpow_nonneg (by norm_num) _
   have nP : (0 : ℝ) ≤ 2 ^ (1 + x₂ + x₃) := Real.rpow_nonneg (by norm_num) _

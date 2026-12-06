@@ -301,18 +301,6 @@ private theorem canonicalModels_relevant_parameters_eq (N : ℕ) (κ : Phi43.Kap
     (∀ i : Fin 3, g.shift i.succ = h.shift i.succ) ∧
       g.cPsi = h.cPsi ∧ (∀ i : Fin 3, g.cPsiGrad i = h.cPsiGrad i) ∧
         g.cPsiSq = h.cPsiSq ∧ g.cPsiCube = h.cPsiCube := by
-  have hone (x : ParabolicSpace) :
-      Z.pi x (Pi.single .one 1) = Z'.pi x (Pi.single .one 1) :=
-    model_pi_eq_on_polynomial_subspace N κ Z Z' hZ.1 hZ'.1
-      (x := x) (phi43_poly_one_mem κ)
-  have hx (x : ParabolicSpace) (i : Fin 3) :
-      Z.pi x (Pi.single (.x i) 1) = Z'.pi x (Pi.single (.x i) 1) :=
-    model_pi_eq_on_polynomial_subspace N κ Z Z' hZ.1 hZ'.1
-      (x := x) (phi43_poly_x_mem κ i)
-  have hpsi (x : ParabolicSpace) :
-      Z.pi x (Pi.single .psi 1) = Z'.pi x (Pi.single .psi 1) := by
-    exact Phi43.canonicalModels_pi_fMinus_eq N κ noise C Z Z' hZ hZ' .psi
-      (by simp [Phi43.fMinus, Phi43.isFMinus]) x
   have hiPsi (x : ParabolicSpace) :
       Z.pi x (Pi.single .iPsi 1) = Z'.pi x (Pi.single .iPsi 1) := by
     have h := Phi43.canonicalModels_pi_integrated_source_eq N κ noise C Z Z' hZ hZ'

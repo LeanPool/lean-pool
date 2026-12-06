@@ -37,7 +37,6 @@ theorem holderBesovENorm_le_dyadicHolderBesovTerm_iSup {η : ℝ} (hη : η ≤ 
 theorem holderBesovENorm_natMoment_le_of_dyadic {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : Ω → C(Torus3, ℝ)} {η : ℝ} {p : ℕ} (hη : η ≤ 0)
     (hp : p ≠ 0)
-    (_hholder : AEMeasurable (fun ω => holderBesovENorm η (X ω)) P)
     (hterm : ∀ n : ℕ,
       AEMeasurable (fun ω => dyadicHolderBesovTerm η n (X ω)) P)
     {b : ℕ → ℝ≥0∞}

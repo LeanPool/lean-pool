@@ -47,9 +47,7 @@ theorem lp_root_bound_to_moment {p : ℕ} (hp : 0 < p) {I J C : ℝ}
 theorem lp_spectral_gap_dyadic {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P] {Y Γ : Ω → ℝ}
     (hY_meas : AEStronglyMeasurable Y P)
-    (_hY_integrable : ∀ r : ℕ, Integrable (fun ω => |Y ω| ^ r) P)
     (hY_memLp_two : ∀ r : ℕ, MemLp (fun ω => Y ω ^ r) 2 P)
-    (_hΓ_integrable : ∀ r : ℕ, Integrable (fun ω => Γ ω ^ r) P)
     (hY_zero : ∫ ω, Y ω ∂P = 0)
     (hΓ_nonneg : 0 ≤ᵐ[P] Γ)
     (hvariance : ∀ q : ℕ, 1 ≤ q →

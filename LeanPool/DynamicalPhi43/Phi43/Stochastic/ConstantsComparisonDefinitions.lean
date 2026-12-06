@@ -12,17 +12,13 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 /-!
 # The truncated-kernel versions of `C₁` and `C₂`
 
-This file fixes the convention used for the comparison of the constants in Section 7 of the
-statement.  Hairer's causal kernel is first periodised in the spatial
-variables, and then mollified with the same periodised parabolic mollifier as the massive
-kernel.  We use the causal `annShellC` construction, which is the kernel used by the abstract
-fixed-point layer; the separate noncausal `annShell` construction is not identified
-with it.  Thus the definitions below are literal torus versions of Hairer (10.33) and (10.41).
-
-The support convention of the statement is that the support of `K` has parabolic radius
-less than `1/4`; under that convention its spatial periodisation is the kernel used below.
-The present file records the definitions and algebraic identities.  The uniform estimates needed
-for the comparison are proved in the later `ConstantsComparison*` modules.
+These definitions give the torus version of the comparison in Armstrong's Section 7 (V1).
+For each shell cutoff index `N`, the causal shell kernel `hairerKernel N` from the abstract
+fixed-point layer is periodised in space. The formulas of Hairer (10.33) and (10.41) are
+then applied using the torus integrals and the same periodised mollifier as for the massive
+kernel. Armstrong's identification with the Euclidean counterterms uses a kernel supported
+in a parabolic ball of radius less than `1/4`. Here the shell kernel has a support bound
+of radius `1`, and the comparison concerns the periodised counterterms.
 -/
 
 @[expose] public noncomputable section
@@ -31,7 +27,7 @@ open MeasureTheory
 
 namespace RegularityStructures.Phi43
 
-/-- Spatial periodisation of Hairer's Euclidean singular kernel. -/
+/-- Spatial periodisation of the causal shell kernel `hairerKernel N`. -/
 def hairerKernelTorus (N : ℕ) (z : SpaceTime) : ℝ :=
   ∑' k : Fin 3 → ℤ,
     hairerKernel N (z.1, torusRep z.2 + fun i => (k i : ℝ))
@@ -41,16 +37,16 @@ def hairerMollifiedKernel (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (ε : 
     (z : SpaceTime) : ℝ :=
   ∫ w, hairerKernelTorus N (z - w) * periodise ρ ε w
 
-/-- The covariance formed from the mollified Hairer kernel. -/
+/-- The covariance formed from the mollified periodised shell kernel. -/
 def hairerCovariance (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (ε : ℝ)
     (z : SpaceTime) : ℝ :=
   ∫ w, hairerMollifiedKernel N ρ ε (z + w) * hairerMollifiedKernel N ρ ε w
 
-/-- Hairer's first renormalisation constant, (10.33), with the torus-periodised `K`. -/
+/-- The torus analogue of Hairer's first renormalisation constant, (10.33). -/
 def hairerWickConstant (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (ε : ℝ) : ℝ :=
   ∫ z, hairerMollifiedKernel N ρ ε z ^ 2
 
-/-- Hairer's second renormalisation constant, (10.41), with the torus-periodised `K`. -/
+/-- The torus analogue of Hairer's second renormalisation constant, (10.41). -/
 def hairerSunsetConstant (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (ε : ℝ) : ℝ :=
   2 * ∫ z, hairerKernelTorus N z * hairerCovariance N ρ ε z ^ 2
 

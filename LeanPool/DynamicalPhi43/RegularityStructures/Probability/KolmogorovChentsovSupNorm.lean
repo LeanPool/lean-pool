@@ -53,9 +53,9 @@ theorem exists_kolmogorov_chentsov_sup_norm_moment
       hmeas hpair
   have hp0 : p ≠ 0 := by omega
   have hfinite := dyadicNormalisedSup_lintegral_pow_lt_top
-    hp hq hr.le hpr hM Z (P := P) hmeas hpair
+    hp hq hpr hM Z (P := P) hmeas hpair
   have hSbound := dyadicNormalisedSup_lintegral_pow_le
-    hp hq hr.le hpr Z (P := P) hmeas hpair
+    (r := r) hp hq Z (P := P) hmeas hpair
   have hSmeas := dyadicNormalisedSup_aemeasurable Z r (P := P) hmeas
   have hSae_pow : ∀ᵐ ω ∂P, dyadicNormalisedSup Z r ω ^ p < ∞ :=
     ae_lt_top' (hSmeas.pow_const p) hfinite.ne

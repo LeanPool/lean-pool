@@ -30,29 +30,6 @@ open scoped ENNReal
 
 namespace RegularityStructures.Phi43
 
-private theorem fixedRate_potential_version
-    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
-    {W : (SpaceTime → ℝ) → Ω → ℝ} (hW : IsWhiteNoise P W)
-    (ρ : ParabolicSpace → ℝ) (hρ : IsMollifier ρ) {ε : ℝ} (hε : 0 < ε)
-    (ξ : Ω → SpaceTime → ℝ) (hξ : IsRegularisedNoise P W ρ ε ξ)
-    (ψ : Ω → ℝ → C(Torus3, ℝ))
-    (hψ : ∀ᵐ ω ∂P, ∀ t x, ψ ω t x =
-      ∫ w : SpaceTime, massiveHeatKernel ((t, x) - w) * ξ ω w) :
-    ∃ X : Ω → C(ℝ, C(Torus3, ℝ)), Measurable X ∧
-      (ψ =ᵐ[P] fun ω t => X ω t) ∧
-      ∀ t x, (fun ω => X ω t x) =ᵐ[P] stationaryField W ρ ε (t, x) := by
-  obtain ⟨X, hXm, hraw⟩ :=
-    regularisedNoise_massiveHeatKernel_measurable_time_paths hW ρ hρ hε ξ hξ
-  refine ⟨X, hXm, ?_, ?_⟩
-  · filter_upwards [hψ, hraw] with ω hω hω'
-    funext t
-    ext x
-    exact (hω t x).trans (hω' t x).symm
-  · intro t x
-    filter_upwards [hraw,
-      regularisedNoise_massiveHeatKernel_convolution_ae hW ρ hρ hε ξ hξ (t, x)] with ω hω hω'
-    exact (hω t x).trans hω'
-
 theorem regularisedNoise_massivePotential_window_moments_fixed_rate
     (η : NegExponent) (hη : (η : ℝ) < -(1 / 2 : ℝ)) :
     ∃ β₀ : ℝ, 0 < β₀ ∧
@@ -108,9 +85,9 @@ theorem regularisedNoise_massivePotential_window_moments_fixed_rate
     (ξ ε) (ξ' ε') (hξ ε hε) (hξ' ε' hε') (ψ ε) (ψ' ε')
     hψεeq hψ'ε'eq
   rcases hold' with ⟨hsize_meas, hdist_meas, hsize, _hold_dist⟩
-  obtain ⟨X, hXm, hXae, hX⟩ := fixedRate_potential_version hW ρ hρ hε.1
+  obtain ⟨X, hXm, hXae, hX⟩ := massivePotential_measurable_version hW ρ hρ hε.1
     (ξ ε) (hξ ε hε) (ψ ε) hψεeq
-  obtain ⟨Y, hYm, hYae, hY⟩ := fixedRate_potential_version hW ρ' hρ' hε'.1
+  obtain ⟨Y, hYm, hYae, hY⟩ := massivePotential_measurable_version hW ρ' hρ' hε'.1
     (ξ' ε') (hξ' ε' hε') (ψ' ε') hψ'ε'eq
   have hAd : (fun ω => Statements.phi43NoiseDist η T (ψ ε ω) (ψ' ε' ω)) =ᵐ[P]
       (fun ω => ⨆ t ∈ Set.Icc (-1 : ℝ) (T + 1),

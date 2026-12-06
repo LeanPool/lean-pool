@@ -85,7 +85,7 @@ theorem smoothVersion_windowKernel_mFourierCoeff_decay
           fC (coordinateInsert i (t : UnitAddCircle) x)) 0 := by
     intro x j hj
     have hper := smoothVersion_periodic_windowKernelLift_coordinateSlice
-      hPhi hR hz hR0 (by rfl) (by rfl) hends i x
+      hPhi hends i x
     have hperC : Function.Periodic
         (fun t : ℝ => fC (coordinateInsert i (t : UnitAddCircle) x)) 1 := by
       intro t

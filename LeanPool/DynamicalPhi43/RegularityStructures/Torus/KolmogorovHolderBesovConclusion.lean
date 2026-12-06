@@ -25,7 +25,6 @@ namespace RegularityStructures
 theorem holderBesovENorm_natMoment_le_of_pointwise {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [SFinite P] {X : Ω → C(Torus3, ℝ)} {η α A : ℝ} {p : ℕ}
     (hη : η ≤ 0) (hp : 2 ≤ p) (hdecay : 3 < p * (α - η)) (hA : 0 ≤ A)
-    (hholder : AEMeasurable (fun ω => holderBesovENorm η (X ω)) P)
     (hterm : ∀ n : ℕ,
       AEMeasurable (fun ω => dyadicHolderBesovTerm η n (X ω)) P)
     (hjoint : ∀ {r : ℝ}, 0 < r → r ≤ 1 →
@@ -50,7 +49,7 @@ theorem holderBesovENorm_natMoment_le_of_pointwise {Ω : Type*} [MeasurableSpace
         (A ^ p * (dyadicScale (n + 2)) ^ (α * p / 2))))
   have hdyadic :
       ∫⁻ ω, (holderBesovENorm η (X ω)) ^ p ∂P ≤ ∑' n, b n := by
-    apply holderBesovENorm_natMoment_le_of_dyadic hη hp0 hholder hterm
+    apply holderBesovENorm_natMoment_le_of_dyadic hη hp0 hterm
     intro n
     dsimp [b]
     exact dyadicHolderBesovTerm_lintegral_pow_le hpq hjoint hpoint n

@@ -51,8 +51,7 @@ theorem dyadicCloseSup_aemeasurable (X : UnitInterval → Ω → E)
   exact hmeas _ _
 
 theorem dyadicNormalised_lintegral_pow_le {p : ℕ} {q : ℝ} {M : ℝ≥0∞}
-    {r : ℝ≥0} (hp : 1 ≤ p) (hq : 0 ≤ q) (_hr : 0 ≤ r)
-    (_hpr : (p : ℝ) * (r : ℝ) < q - 1)
+    {r : ℝ≥0} (hp : 1 ≤ p) (hq : 0 ≤ q)
     (X : UnitInterval → Ω → E)
     (hmeas : ∀ s t, AEMeasurable (fun ω => edist (X s ω) (X t ω)) P)
     (hpair : ∀ s t, ∫⁻ ω, edist (X s ω) (X t ω) ^ p ∂P ≤

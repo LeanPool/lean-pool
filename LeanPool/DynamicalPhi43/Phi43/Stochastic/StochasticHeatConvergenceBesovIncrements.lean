@@ -66,7 +66,6 @@ private theorem besov_pair_bound
       ENNReal.ofReal (kolmogorovHolderBesovConstant (2 * m) (-(1 / 2 : ℝ) - θ) η *
         B ^ (2 * m)) := by
     apply holderBesovENorm_natMoment_le_of_pointwise η.2.le hm hgap hB
-    · exact ((continuous_holderBesovENorm_negative η).measurable.comp hFm).aemeasurable
     · intro n
       exact ((continuous_dyadicHolderBesovTerm η n).measurable.comp hFm).aemeasurable
     · intro r hr _

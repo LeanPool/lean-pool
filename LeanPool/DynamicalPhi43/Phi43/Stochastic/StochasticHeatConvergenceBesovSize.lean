@@ -46,7 +46,6 @@ theorem stationaryField_version_holderBesov_even_moment_bound_uniform
   intro Ω _ P W hW ε hε hε1 t X hXm hX
   let : IsProbabilityMeasure P := hW.isProbabilityMeasure
   apply holderBesovENorm_natMoment_le_of_pointwise η.2.le hm hgap hA
-  · exact ((continuous_holderBesovENorm_negative η).measurable.comp hXm).aemeasurable
   · intro n
     exact ((continuous_dyadicHolderBesovTerm η n).measurable.comp hXm).aemeasurable
   · intro r hr _

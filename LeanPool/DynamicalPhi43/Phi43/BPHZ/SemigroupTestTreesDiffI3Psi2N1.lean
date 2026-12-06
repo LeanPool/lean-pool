@@ -24,67 +24,6 @@ open MeasureTheory
 
 namespace RegularityStructures
 
-private theorem outer_leaves_n1c {ν η : ℝ} (hν : 0 < ν) (hη : 0 < η) (hνη : ν + η < 2) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ {z z' : SpaceTime}, 0 < torusParabolicSize (z - z') →
-      0 < torusParabolicSize (z - 0) → 0 < torusParabolicSize (z' - 0) →
-      SingularIntLe (fun w => singularPow 3 z w * singularPow (2 + ν) z' w) (C * i3Psi2S ν z z') ∧
-      SingularIntLe (fun w => singularPow 3 0 w * singularPow (2 + ν) z' w) (C * i3Psi2S ν z z') ∧
-      SingularIntLe (fun w => singularPow 3 z w * singularPow (2 + ν) z' w * singularPow η z' w)
-        (C * i3Psi2S (ν + η) z z') ∧
-      SingularIntLe (fun w => singularPow 3 z w * singularPow (2 + ν) z' w * singularPow η 0 w)
-        (C * i3Psi2S (ν + η) z z') ∧
-      SingularIntLe (fun w => singularPow 3 0 w * singularPow (2 + ν) z' w * singularPow η z' w)
-        (C * i3Psi2S (ν + η) z z') ∧
-      SingularIntLe (fun w => singularPow 3 0 w * singularPow (2 + ν) z' w * singularPow η 0 w)
-        (C * i3Psi2S (ν + η) z z') := by
-  obtain ⟨C1, hC1, h1⟩ := i3Psi2_leaf2 (a := 3) (b := 2 + ν) (η := ν) (by norm_num) (by norm_num)
-    (by linarith) (by linarith) hν (by ring)
-  obtain ⟨C2, hC2, h2⟩ := i3Psi2_leaf2 (a := 3) (b := 2 + ν + η) (η := ν + η) (by norm_num)
-    (by norm_num) (by linarith) (by linarith) (by linarith) (by ring)
-  obtain ⟨C3, hC3, h3⟩ := i3Psi2_leaf3 (a := 2 + ν) (b := η) (c := 3) (η := ν + η)
-    (by linarith) hη (by linarith) (by norm_num) (by norm_num) (by linarith) (by ring)
-  obtain ⟨C4, hC4, h4⟩ := i3Psi2_leaf2 (a := 3 + η) (b := 2 + ν) (η := ν + η) (by linarith)
-    (by linarith) (by linarith) (by linarith) (by linarith) (by ring)
-  refine ⟨C1 + C2 + C3 + C4, by positivity, fun {z z'} hx hu hu' => ?_⟩
-  have pzz' := torusParabolicSize_sub_pos_symm hx
-  have p0z := torusParabolicSize_sub_pos_symm hu
-  have p0z' := torusParabolicSize_sub_pos_symm hu'
-  have S0 := i3Psi2S_nonneg ν z z'
-  have S1 := i3Psi2S_nonneg (ν + η) z z'
-  have m1 : C1 * i3Psi2S ν z z' ≤ (C1 + C2 + C3 + C4) * i3Psi2S ν z z' :=
-    mul_le_mul_of_nonneg_right (by linarith) S0
-  have m2 : C2 * i3Psi2S (ν + η) z z' ≤ (C1 + C2 + C3 + C4) * i3Psi2S (ν + η) z z' :=
-    mul_le_mul_of_nonneg_right (by linarith) S1
-  have m3 : C3 * i3Psi2S (ν + η) z z' ≤ (C1 + C2 + C3 + C4) * i3Psi2S (ν + η) z z' :=
-    mul_le_mul_of_nonneg_right (by linarith) S1
-  have m4 : C4 * i3Psi2S (ν + η) z z' ≤ (C1 + C2 + C3 + C4) * i3Psi2S (ν + η) z z' :=
-    mul_le_mul_of_nonneg_right (by linarith) S1
-  have e3 := ae_singularPow_mul_self (a := 2 + ν) (b := η) (e := 2 + ν + η) (by ring) z'
-  have e4 := ae_singularPow_mul_self (a := 3) (b := η) (e := 3 + η) (by ring) (0 : SpaceTime)
-  have hz : (z = z ∨ z = z' ∨ z = 0) := Or.inl rfl
-  have hz' : (z' = z ∨ z' = z' ∨ z' = 0) := Or.inr (Or.inl rfl)
-  have h0 : ((0 : SpaceTime) = z ∨ (0 : SpaceTime) = z' ∨ (0 : SpaceTime) = 0) :=
-    Or.inr (Or.inr rfl)
-  have l1 := (h1 (z := z) (z' := z') (p := z) (q := z') hx hu hu' hz hz' hx).mono_right m1
-  have l2 := (h1 (z := z) (z' := z') (p := 0) (q := z') hx hu hu' h0 hz' p0z').mono_right m1
-  have l3 := ((h2 (z := z) (z' := z') (p := z) (q := z') hx hu hu' hz hz' hx).mono_right m2
-    ).congr_ae (f := fun w => singularPow 3 z w * singularPow (2 + ν + η) z' w)
-    (g := fun w => singularPow 3 z w * singularPow (2 + ν) z' w * singularPow η z' w)
-    (by filter_upwards [e3] with w hw; rw [mul_assoc, hw])
-  have l4 := ((h3 (z := z) (z' := z') (p := z') (q := 0) (r := z) hx hu hu' hz' h0 hz pzz'
-    p0z).mono_right m3).congr_fun (f := fun w => singularPow (2 + ν) z' w * singularPow η 0 w *
-      singularPow 3 z w) (g := fun w => singularPow 3 z w * singularPow (2 + ν) z' w *
-        singularPow η 0 w) (fun w => by ring)
-  have l5 := ((h2 (z := z) (z' := z') (p := 0) (q := z') hx hu hu' h0 hz' p0z').mono_right m2
-    ).congr_ae (f := fun w => singularPow 3 0 w * singularPow (2 + ν + η) z' w)
-    (g := fun w => singularPow 3 0 w * singularPow (2 + ν) z' w * singularPow η z' w)
-    (by filter_upwards [e3] with w hw; rw [mul_assoc, hw])
-  have l6 := ((h4 (z := z) (z' := z') (p := 0) (q := z') hx hu hu' h0 hz' p0z').mono_right m4
-    ).congr_ae (f := fun w => singularPow (3 + η) 0 w * singularPow (2 + ν) z' w)
-    (g := fun w => singularPow 3 0 w * singularPow (2 + ν) z' w * singularPow η 0 w)
-    (by filter_upwards [e4] with w hw; rw [← hw]; ring)
-  exact ⟨l1, l2, l3, l4, l5, l6⟩
-
 /-- **Two-level bound for the majorant of `N₁`**, independent of `K`. -/
 theorem i3Psi2N1Majorant_twoLevelLe {δ x₁ x₂ x₃ : ℝ} (hδ : 0 < δ) (hx₁ : 0 ≤ x₁)
     (hx₂ : 0 ≤ x₂) (hx₃ : 0 ≤ x₃) (hsum : δ + x₁ + x₂ + x₃ ≤ 1 / 2) :
@@ -97,7 +36,8 @@ theorem i3Psi2N1Majorant_twoLevelLe {δ x₁ x₂ x₃ : ℝ} (hδ : 0 < δ) (hx
   obtain ⟨Ci, hCi, hi⟩ := singularIntLe_mul_three (a := 2 + x₃) (b := 1 + x₂) (c := 3)
     (η := 1 + x₂ + x₃) (by linarith) (by linarith) (by linarith) (by norm_num) (by norm_num) hη
     (by ring)
-  obtain ⟨Co, hCo, ho⟩ := outer_leaves_n1c (ν := x₁ + δ) (η := 1 + x₂ + x₃) hν hη (by linarith)
+  obtain ⟨Co, hCo, ho⟩ :=
+    i3Psi2_n1_outer_leaves_general (ν := x₁ + δ) (η := 1 + x₂ + x₃) hν hη (by linarith)
   have nP : (0 : ℝ) ≤ 2 ^ (1 + x₂ + x₃) := Real.rpow_nonneg (by norm_num) _
   have nQ : (0 : ℝ) ≤ 2 ^ (1 + x₂ + x₃ + (x₁ + δ)) := Real.rpow_nonneg (by norm_num) _
   refine ⟨Ci * Co * (18 * 2 ^ (1 + x₂ + x₃ + (x₁ + δ)) + 4 * 2 ^ (1 + x₂ + x₃)),

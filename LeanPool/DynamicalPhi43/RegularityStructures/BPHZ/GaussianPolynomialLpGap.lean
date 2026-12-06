@@ -107,16 +107,10 @@ theorem integral_abs_sub_mean_pow_le (f : MvPolynomial (Fin n) ℝ) (k : ℕ) :
     (MvPolynomial.continuous_eval p).aestronglyMeasurable
   have hΓnn : ∀ x : Fin n → ℝ, 0 ≤ eval x Gp := fun x => by
     rw [← hΓ]; exact Finset.sum_nonneg fun i _ => by simp [sq_nonneg]
-  have hmemΓ : ∀ r : ℕ, ∀ q : ℝ≥0∞, q ≠ ∞ →
-      MemLp (fun x => eval x Gp ^ r) q (standardGaussianMeasure n) := fun r q hq => by
-    have := memLp_eval_standardGaussianMeasure (Gp ^ r) hq
-    simpa using this
   have hY2 : ∀ r : ℕ, MemLp (fun x => eval x (f - C c) ^ r) 2 (standardGaussianMeasure n) :=
     fun r => by
       have := memLp_eval_standardGaussianMeasure ((f - C c) ^ r) (q := 2) (by simp)
       simpa only [map_pow] using this
-  have hΓint : ∀ r : ℕ, Integrable (fun x => eval x Gp ^ r) (standardGaussianMeasure n) :=
-    fun r => (hmemΓ r 1 (by simp)).integrable le_rfl
   have hholderY : ∀ q : ℕ, 2 ≤ q →
       MemLp (fun x => |eval x (f - C c)| ^ (2 * q - 2))
         (ENNReal.ofReal ((q : ℝ) / (q - 1))) (standardGaussianMeasure n) := fun q _ => by
@@ -136,7 +130,7 @@ theorem integral_abs_sub_mean_pow_le (f : MvPolynomial (Fin n) ℝ) (k : ℕ) :
     exact h
   obtain ⟨C, hC, hCle, hbound⟩ := lp_spectral_gap_dyadic
     (P := standardGaussianMeasure n) (Y := fun x => eval x (f - C c)) (Γ := fun x => eval x Gp)
-    (hmeasP _) (fun r => integrable_abs_pow_eval _ r) hY2 hΓint
+    (hmeasP _) hY2
     (integral_eval_sub_mean f) (Filter.Eventually.of_forall hΓnn)
     (fun q _ => by
       simp_rw [← hΓ]

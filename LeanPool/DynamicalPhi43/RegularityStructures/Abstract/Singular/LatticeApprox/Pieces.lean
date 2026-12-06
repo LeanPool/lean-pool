@@ -221,6 +221,20 @@ theorem eq_sum_latticeCell_mul {ψ : ParabolicSpace → ℝ} {n : ℕ} {s : Fins
   · simp [hu hψ]
   · rw [← Finset.mul_sum, sum_latticeCell_eq_one (fun l hl => hs l w (mul_ne_zero hψ hl)), mul_one]
 
+/-- Scaled derivative bounds for the level-three lattice cells in unit coordinates. -/
+theorem exists_bound_latticeCell_three :
+    ∃ B : ℝ, 0 < B ∧ ∀ (c : LatticeIndex), ∀ k ≤ 4, ∀ v : ParabolicSpace,
+      ‖iteratedFDeriv ℝ k (fun v => latticeCell 3 c (latticePoint 3 c + parabolicDilate 1 v)) v‖
+        ≤ B := by
+  obtain ⟨B, hB, hbound⟩ := exists_bound_latticeCell_scaled
+  exact ⟨B, zero_lt_one.trans_le hB, fun c => hbound 3 c (latticePoint 3 c) 1
+    (by norm_num) (by norm_num)⟩
+
+/-- Number of level-three cells meeting a ball of radius two. -/
+theorem card_latticeBox_three_le (x : ParabolicSpace) :
+    ((latticeBox 3 x (3 ^ 2) 3).card : ℝ) ≤ (2 * 4 ^ 3 * 3 ^ 2 + 2) * (2 * 2 ^ 3 * 3 + 2) ^ 3 :=
+  card_latticeBox_le (by norm_num) (by norm_num)
+
 end RegularityStructures
 
 end

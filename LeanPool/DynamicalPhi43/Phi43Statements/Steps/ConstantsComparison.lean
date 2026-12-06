@@ -10,21 +10,13 @@ public import LeanPool.DynamicalPhi43.Phi43.Stochastic.ConstantsComparisonLimits
 /-!
 # Comparison of the renormalisation constants
 
-The constants `C₁^ε`, `C₂^ε` of the statement (Definition 2.5) are built from the massive heat
-kernel `G`. Hairer's constants `C₁^{ε,K}`, `C₂^{ε,K}` [Hai14, (10.33), (10.41)] are built from
-his truncated kernel `K`. The differences converge as `ε ↓ 0`, to limits that do not depend on the
-mollifier: `C₁^ε - C₁^{ε,K} → L₁` and `C₂^ε - C₂^{ε,K} → L₂`. So the two counterterms
-`3C₁^ε - 9C₂^ε` and `3C₁^{ε,K} - 9C₂^{ε,K}` differ by a mollifier-independent constant plus
-`o(1)`.
+The constants in Armstrong's Definition 2.5 use the massive heat kernel. For each shell
+cutoff index `N`, the comparison constants use the spatial periodisation of the causal
+shell kernel `hairerKernel N` and the torus analogues of Hairer's formulas (10.33) and (10.41).
+The differences between the corresponding constants converge as `ε ↓ 0` to limits that
+are independent of the mollifier. The same holds for the difference of the two counterterms.
 
-In the proof of Theorem A this shows that renormalising with the constants of the statement is,
-up to a convergent shift of the mass `a`, the renormalisation of [Hai14, Theorem 10.22]. The
-mollifier independence of the limiting model then gives condition (A4).
-
-The proof is `RegularityStructures.Phi43.constantsComparison_limits`,
-in the module `Phi43.Stochastic.ConstantsComparisonLimits`.
-
-Source: [Hai14, (10.33), (10.41), Theorem 10.22]; the statement, Definition 2.5.
+This is a torus version of Armstrong's Section 7 (V1).
 -/
 
 public section
@@ -33,9 +25,9 @@ namespace RegularityStructures.Phi43
 
 open scoped Topology
 
-/-- **Comparison of the constants.** The differences between the constants of the statement
-and Hairer's constants converge, to limits that do not depend on the mollifier, and so does the
-difference of the two counterterms. -/
+/-- For each shell cutoff index, the differences between the massive-kernel constants and the
+spatially periodised truncated-kernel constants converge to mollifier-independent limits.
+The difference of the associated counterterms converges to such a limit as well. -/
 theorem Statements.constantsComparison :
     ∀ N : ℕ, ∃ L₁ L₂ κ : ℝ, ∀ (ρ : RegularityStructures.ParabolicSpace → ℝ),
       RegularityStructures.Phi43.IsMollifier ρ →

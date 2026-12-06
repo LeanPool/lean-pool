@@ -86,67 +86,6 @@ theorem abs_i3Psi2N1_le_global {K Q : SpaceTime → ℝ} {B δ D : ℝ} (hB : 0 
     rw [h0, abs_zero]
     exact hrhs
 
-private theorem outer_leaves_N1g {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1 / 4) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ {z z' : SpaceTime}, 0 < torusParabolicSize (z - z') →
-      0 < torusParabolicSize (z - 0) → 0 < torusParabolicSize (z' - 0) →
-      SingularIntLe (fun w => singularPow 3 z w * singularPow (2 + δ) z' w) (C * i3Psi2S δ z z') ∧
-      SingularIntLe (fun w => singularPow 3 0 w * singularPow (2 + δ) z' w) (C * i3Psi2S δ z z') ∧
-      SingularIntLe (fun w => singularPow 3 z w * singularPow (2 + δ) z' w * singularPow 1 z' w)
-        (C * i3Psi2S (1 + δ) z z') ∧
-      SingularIntLe (fun w => singularPow 3 z w * singularPow (2 + δ) z' w * singularPow 1 0 w)
-        (C * i3Psi2S (1 + δ) z z') ∧
-      SingularIntLe (fun w => singularPow 3 0 w * singularPow (2 + δ) z' w * singularPow 1 z' w)
-        (C * i3Psi2S (1 + δ) z z') ∧
-      SingularIntLe (fun w => singularPow 3 0 w * singularPow (2 + δ) z' w * singularPow 1 0 w)
-        (C * i3Psi2S (1 + δ) z z') := by
-  obtain ⟨C1, hC1, h1⟩ := i3Psi2_leaf2 (a := 3) (b := 2 + δ) (η := δ) (by norm_num) (by norm_num)
-    (by linarith) (by linarith) hδ (by ring)
-  obtain ⟨C2, hC2, h2⟩ := i3Psi2_leaf2 (a := 3) (b := 3 + δ) (η := 1 + δ) (by norm_num)
-    (by norm_num) (by linarith) (by linarith) (by linarith) (by ring)
-  obtain ⟨C3, hC3, h3⟩ := i3Psi2_leaf3 (a := 2 + δ) (b := 1) (c := 3) (η := 1 + δ)
-    (by linarith) (by norm_num) (by linarith) (by norm_num) (by norm_num) (by linarith) (by ring)
-  obtain ⟨C4, hC4, h4⟩ := i3Psi2_leaf2 (a := 4) (b := 2 + δ) (η := 1 + δ) (by norm_num)
-    (by norm_num) (by linarith) (by linarith) (by linarith) (by ring)
-  refine ⟨C1 + C2 + C3 + C4, by positivity, fun {z z'} hx hu hu' => ?_⟩
-  have pzz' := torusParabolicSize_sub_pos_symm hx
-  have p0z := torusParabolicSize_sub_pos_symm hu
-  have p0z' := torusParabolicSize_sub_pos_symm hu'
-  have S0 := i3Psi2S_nonneg δ z z'
-  have S1 := i3Psi2S_nonneg (1 + δ) z z'
-  have m1 : C1 * i3Psi2S δ z z' ≤ (C1 + C2 + C3 + C4) * i3Psi2S δ z z' :=
-    mul_le_mul_of_nonneg_right (by linarith) S0
-  have m2 : C2 * i3Psi2S (1 + δ) z z' ≤ (C1 + C2 + C3 + C4) * i3Psi2S (1 + δ) z z' :=
-    mul_le_mul_of_nonneg_right (by linarith) S1
-  have m3 : C3 * i3Psi2S (1 + δ) z z' ≤ (C1 + C2 + C3 + C4) * i3Psi2S (1 + δ) z z' :=
-    mul_le_mul_of_nonneg_right (by linarith) S1
-  have m4 : C4 * i3Psi2S (1 + δ) z z' ≤ (C1 + C2 + C3 + C4) * i3Psi2S (1 + δ) z z' :=
-    mul_le_mul_of_nonneg_right (by linarith) S1
-  have e3 := ae_singularPow_mul_self (a := 2 + δ) (b := 1) (e := 3 + δ) (by ring) z'
-  have e4 := ae_singularPow_mul_self (a := 3) (b := 1) (e := 4) (by norm_num) (0 : SpaceTime)
-  have hz : (z = z ∨ z = z' ∨ z = 0) := Or.inl rfl
-  have hz' : (z' = z ∨ z' = z' ∨ z' = 0) := Or.inr (Or.inl rfl)
-  have h0 : ((0 : SpaceTime) = z ∨ (0 : SpaceTime) = z' ∨ (0 : SpaceTime) = 0) :=
-    Or.inr (Or.inr rfl)
-  have l1 := (h1 (z := z) (z' := z') (p := z) (q := z') hx hu hu' hz hz' hx).mono_right m1
-  have l2 := (h1 (z := z) (z' := z') (p := 0) (q := z') hx hu hu' h0 hz' p0z').mono_right m1
-  have l3 := ((h2 (z := z) (z' := z') (p := z) (q := z') hx hu hu' hz hz' hx).mono_right m2
-    ).congr_ae (f := fun w => singularPow 3 z w * singularPow (3 + δ) z' w)
-    (g := fun w => singularPow 3 z w * singularPow (2 + δ) z' w * singularPow 1 z' w)
-    (by filter_upwards [e3] with w hw; rw [mul_assoc, hw])
-  have l4 := ((h3 (z := z) (z' := z') (p := z') (q := 0) (r := z) hx hu hu' hz' h0 hz pzz'
-    p0z).mono_right m3).congr_fun (f := fun w => singularPow (2 + δ) z' w * singularPow 1 0 w *
-      singularPow 3 z w) (g := fun w => singularPow 3 z w * singularPow (2 + δ) z' w *
-        singularPow 1 0 w) (fun w => by ring)
-  have l5 := ((h2 (z := z) (z' := z') (p := 0) (q := z') hx hu hu' h0 hz' p0z').mono_right m2
-    ).congr_ae (f := fun w => singularPow 3 0 w * singularPow (3 + δ) z' w)
-    (g := fun w => singularPow 3 0 w * singularPow (2 + δ) z' w * singularPow 1 z' w)
-    (by filter_upwards [e3] with w hw; rw [mul_assoc, hw])
-  have l6 := ((h4 (z := z) (z' := z') (p := 0) (q := z') hx hu hu' h0 hz' p0z').mono_right m4
-    ).congr_ae (f := fun w => singularPow 4 0 w * singularPow (2 + δ) z' w)
-    (g := fun w => singularPow 3 0 w * singularPow (2 + δ) z' w * singularPow 1 0 w)
-    (by filter_upwards [e4] with w hw; rw [← hw]; ring)
-  exact ⟨l1, l2, l3, l4, l5, l6⟩
-
 /-- **Bound for the diagram `N₁`**, uniform in `K, Q`. -/
 theorem i3Psi2N1_bound_global {B δ : ℝ} (hB : 0 ≤ B) (hδ : 0 < δ) (hδ1 : δ ≤ 1 / 4) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {K Q : SpaceTime → ℝ}, Measurable K →
@@ -161,7 +100,7 @@ theorem i3Psi2N1_bound_global {B δ : ℝ} (hB : 0 ≤ B) (hδ : 0 < δ) (hδ1 :
   obtain ⟨Ci, hCi, hi⟩ := singularIntLe_mul_three (a := 2) (b := 1) (c := 3) (η := 1)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num)
-  obtain ⟨Co, hCo, ho⟩ := outer_leaves_N1g hδ hδ1
+  obtain ⟨Co, hCo, ho⟩ := i3Psi2_n1_outer_leaves hδ hδ1
   refine ⟨B ^ 7 * Ci * Co * (18 * 2 ^ (1 + δ) + 8),
     mul_nonneg (mul_nonneg (mul_nonneg (pow_nonneg hB 7) hCi) hCo) (by positivity), ?_⟩
   intro K Q hKm hK hKs hQm hQ hQe z z' D hD0 hD hzz hz hz'

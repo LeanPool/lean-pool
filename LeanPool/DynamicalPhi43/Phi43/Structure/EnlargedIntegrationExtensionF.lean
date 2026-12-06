@@ -147,7 +147,8 @@ private theorem phi43IntegrationExtension_old_single (d : Symbol) :
         simp [phi43AbstractIntegration_single, phi43IntegrationF_single,
           phi43IntegrationSymbolF, hd]
 
-private theorem phi43OldEmbF_eq_liftOld :
+/-- The concrete old-symbol inclusion is the abstract coordinate inclusion. -/
+theorem phi43OldEmbF_eq_liftOld :
     phi43OldEmbF = IntExt.liftOld SymbolF.old := by
   apply LinearMap.ext
   intro a
@@ -162,7 +163,8 @@ private theorem phi43OldEmbF_eq_liftOld :
       intro i h
       cases h
 
-private theorem phi43IntegrationExtension_old_bridge (a : Symbol → ℝ) :
+/-- Abstract and concrete integration agree on the old-symbol coordinates. -/
+theorem phi43IntegrationExtension_old_bridge (a : Symbol → ℝ) :
     IntExt.intExt SymbolF.old phi43PlantNew phi43PlantD phi43AbstractIntegration
         (phi43OldEmbF a) = phi43IntegrationF (phi43OldEmbF a) := by
   rw [show phi43OldEmbF a = ∑ d : Symbol, a d • Pi.single (.old d) 1 by

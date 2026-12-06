@@ -55,7 +55,9 @@ private theorem window_dist_eq_enorm (η : NegExponent) (T : ℝ) (hT : 1 ≤ T)
   rw [timeWindow_iSup_eq T hT, windowPath, windowPath, enorm_stochasticHeatBesovPath_sub]
   rfl
 
-private theorem potential_version
+/-- A massive-potential representative agrees with a measurable continuous stationary
+version on one set of full measure. -/
+theorem massivePotential_measurable_version
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {W : (SpaceTime → ℝ) → Ω → ℝ} (hW : IsWhiteNoise P W)
     (ρ : ParabolicSpace → ℝ) (hρ : IsMollifier ρ) {ε : ℝ} (hε : 0 < ε)
@@ -108,8 +110,8 @@ theorem regularisedNoise_massivePotential_window_moments
     stationaryField_version_window_cross_moment_bound_uniform ρ ρ' hρ hρ' η hη T hT p hp
   refine ⟨β, Cs + Cd, hβ, add_nonneg hCs hCd, ?_⟩
   intro Ω _ P W hW ε ε' hε hε1 hε' hε'1 ξ ξ' hξ hξ' ψ ψ' hψ hψ'
-  obtain ⟨X, hXm, hXae, hX⟩ := potential_version hW ρ hρ hε ξ hξ ψ hψ
-  obtain ⟨Y, hYm, hYae, hY⟩ := potential_version hW ρ' hρ' hε' ξ' hξ' ψ' hψ'
+  obtain ⟨X, hXm, hXae, hX⟩ := massivePotential_measurable_version hW ρ hρ hε ξ hξ ψ hψ
+  obtain ⟨Y, hYm, hYae, hY⟩ := massivePotential_measurable_version hW ρ' hρ' hε' ξ' hξ' ψ' hψ'
   have hAs : (fun ω => ⨆ t ∈ Set.Icc (-1 : ℝ) (T + 1),
       holderBesovENorm η (ψ ω t)) =ᵐ[P]
       (fun ω => ⨆ t ∈ Set.Icc (-1 : ℝ) (T + 1), holderBesovENorm η (X ω t)) := by

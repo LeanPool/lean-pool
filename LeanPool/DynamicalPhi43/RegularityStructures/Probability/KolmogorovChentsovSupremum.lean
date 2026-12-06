@@ -72,8 +72,7 @@ theorem dyadicNormalisedSup_aemeasurable (X : UnitInterval → Ω → E)
   exact dyadicNormalised_aemeasurable X r hmeas n
 
 theorem dyadicNormalisedSup_lintegral_pow_le {p : ℕ} {q : ℝ} {M : ℝ≥0∞}
-    {r : ℝ≥0} (hp : 1 ≤ p) (hq : 0 ≤ q) (hr : 0 ≤ r)
-    (hpr : (p : ℝ) * (r : ℝ) < q - 1)
+    {r : ℝ≥0} (hp : 1 ≤ p) (hq : 0 ≤ q)
     (X : UnitInterval → Ω → E)
     (hmeas : ∀ s t, AEMeasurable (fun ω => edist (X s ω) (X t ω)) P)
     (hpair : ∀ s t, ∫⁻ ω, edist (X s ω) (X t ω) ^ p ∂P ≤
@@ -81,12 +80,11 @@ theorem dyadicNormalisedSup_lintegral_pow_le {p : ℕ} {q : ℝ} {M : ℝ≥0∞
     ∫⁻ ω, dyadicNormalisedSup X r ω ^ p ∂P ≤
       (10 : ℝ≥0∞) * M * (4 : ℝ≥0∞) ^ q *
         ∑' n : ℕ, (dyadicBase n) ^ (q - (p : ℝ) * (r : ℝ) - 1) := by
-  have hgamma : 0 < q - (p : ℝ) * (r : ℝ) - 1 := by linarith
   have hterm : ∀ n, ∫⁻ ω, dyadicNormalised X r n ω ^ p ∂P ≤
       (10 : ℝ≥0∞) * M * (4 : ℝ≥0∞) ^ q *
         (dyadicBase n) ^ (q - (p : ℝ) * (r : ℝ) - 1) := by
     intro n
-    exact dyadicNormalised_lintegral_pow_le hp hq hr hpr X hmeas hpair n
+    exact dyadicNormalised_lintegral_pow_le hp hq X hmeas hpair n
   calc
     ∫⁻ ω, dyadicNormalisedSup X r ω ^ p ∂P ≤
         ∑' n : ℕ, ∫⁻ ω, dyadicNormalised X r n ω ^ p ∂P := by
@@ -101,14 +99,14 @@ theorem dyadicNormalisedSup_lintegral_pow_le {p : ℕ} {q : ℝ} {M : ℝ≥0∞
       rw [ENNReal.tsum_mul_left]
 
 theorem dyadicNormalisedSup_lintegral_pow_lt_top {p : ℕ} {q : ℝ} {M : ℝ≥0∞}
-    {r : ℝ≥0} (hp : 1 ≤ p) (hq : 0 ≤ q) (hr : 0 ≤ r)
+    {r : ℝ≥0} (hp : 1 ≤ p) (hq : 0 ≤ q)
     (hpr : (p : ℝ) * (r : ℝ) < q - 1) (hM : M ≠ ∞)
     (X : UnitInterval → Ω → E)
     (hmeas : ∀ s t, AEMeasurable (fun ω => edist (X s ω) (X t ω)) P)
     (hpair : ∀ s t, ∫⁻ ω, edist (X s ω) (X t ω) ^ p ∂P ≤
       M * edist s t ^ q) :
     ∫⁻ ω, dyadicNormalisedSup X r ω ^ p ∂P < ∞ := by
-  have hle := dyadicNormalisedSup_lintegral_pow_le hp hq hr hpr X hmeas hpair
+  have hle := dyadicNormalisedSup_lintegral_pow_le (r := r) hp hq X hmeas hpair
   have hsum : (∑' n : ℕ, (dyadicBase n) ^
       (q - (p : ℝ) * (r : ℝ) - 1)) ≠ ∞ :=
     dyadicBase_rpow_tsum_ne_top (by linarith)

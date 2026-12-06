@@ -92,16 +92,16 @@ theorem i3PsiDiffPiece1Cross_bound_global (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → 
     have nK : 0 ≤ |hairerKernelTorus N (z - w) - hairerKernelTorus N (-w)| *
         |hairerKernelTorus N (z' - v) - hairerKernelTorus N (-v)| :=
       mul_nonneg (abs_nonneg _) (abs_nonneg _)
-    have ca := abs_dK_dK_chain_flip_le_global_i3Psi (K := hairerKernelTorus N) (α := 2 * θ) (β₀ :=
+    have ca := abs_dK_dK_chain_flip_le_global (K := hairerKernelTorus N) (α := 2 * θ) (β₀ :=
       0) (β := δ)
       (γ := 0) (a := 1 + 2 * θ) (b := 2) (c := 1) hB hδ.le (by linarith) (by linarith) le_rfl (by
         norm_num) hD0 rfl (by norm_num) (by ring) (by norm_num) hK hKs hDs a b c a' b' c' d'
-    have cb := abs_dK_dK_chain_flip_le_global_i3Psi (K := hairerKernelTorus N) (α := 0) (β₀ := 2 *
+    have cb := abs_dK_dK_chain_flip_le_global (K := hairerKernelTorus N) (α := 0) (β₀ := 2 *
       θ)
       (β := 2 * θ + δ) (γ := 0) (a := 1) (b := 2 + 2 * θ) (c := 1) hB hδ.le le_rfl (by norm_num)
         le_rfl (by norm_num) hD0 (by norm_num) rfl (by ring) (by norm_num) hK hKs hDs
       a b c a' b' c' d'
-    have cc := abs_dK_dK_chain_flip_le_global_i3Psi (K := hairerKernelTorus N) (α := 0) (β₀ := 0)
+    have cc := abs_dK_dK_chain_flip_le_global (K := hairerKernelTorus N) (α := 0) (β₀ := 0)
       (β := δ)
       (γ := 2 * θ) (a := 1) (b := 2) (c := 1 + 2 * θ) hB hδ.le le_rfl (by norm_num) (by linarith)
         (by linarith) hD0 (by norm_num) (by norm_num) (by ring) rfl hK hKs hDs a b c a' b' c' d'
@@ -191,16 +191,16 @@ theorem i3PsiDiffPiece3Cross_bound_global (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → 
     have nK : 0 ≤ |hairerKernelTorus N (z - w) - hairerKernelTorus N (-w)| *
         |hairerKernelTorus N (z' - v) - hairerKernelTorus N (-v)| :=
       mul_nonneg (abs_nonneg _) (abs_nonneg _)
-    have ca := abs_dK_dK_chain_flip_left_le_global_i3Psi (K := hairerKernelTorus N) (α := 0) (β₀ :=
+    have ca := abs_dK_dK_chain_flip_left_le_global (K := hairerKernelTorus N) (α := 0) (β₀ :=
       2 * θ)
       (β := 2 * θ + δ) (γ := 0) (a := 1) (b := 2 + 2 * θ) (c := 1) hB hδ.le le_rfl (by norm_num)
         le_rfl hD0 (by norm_num) rfl (by ring) (by norm_num) hK hKs hDs
       a b c a' b' c' d'
-    have cb := abs_dK_dK_chain_flip_left_le_global_i3Psi (K := hairerKernelTorus N) (α := 2 * θ)
+    have cb := abs_dK_dK_chain_flip_left_le_global (K := hairerKernelTorus N) (α := 2 * θ)
       (β₀ := 0)
       (β := δ) (γ := 0) (a := 1 + 2 * θ) (b := 2) (c := 1) hB hδ.le (by linarith) (by linarith)
         le_rfl hD0 rfl (by norm_num) (by norm_num) (by norm_num) hK hKs hDs a b c a' b' c' d'
-    have cc := abs_dK_dK_chain_flip_left_le_global_i3Psi (K := hairerKernelTorus N) (α := 0) (β₀ :=
+    have cc := abs_dK_dK_chain_flip_left_le_global (K := hairerKernelTorus N) (α := 0) (β₀ :=
       0) (β := δ)
       (γ := 2 * θ) (a := 1) (b := 2) (c := 1 + 2 * θ) hB hδ.le le_rfl (by norm_num) (by linarith)
         hD0 (by norm_num) (by norm_num) (by ring) rfl hK hKs hDs a b c a' b' c' d'

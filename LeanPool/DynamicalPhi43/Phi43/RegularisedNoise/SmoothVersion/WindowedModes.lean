@@ -54,8 +54,7 @@ def windowFourierImagTestMode (a b : ℝ) (k : WindowFrequency) : SpaceTime → 
   (windowInterval a b).indicator (windowFourierImagModeShift a b k)
 
 private theorem hasCompactSupport_windowInterval_indicator
-    {a b : ℝ} (_hab : a < b) {f : SpaceTime → ℝ}
-    (_hf : ∀ z, |f z| ≤ 1) : HasCompactSupport ((windowInterval a b).indicator f) := by
+    {a b : ℝ} {f : SpaceTime → ℝ} : HasCompactSupport ((windowInterval a b).indicator f) := by
   apply HasCompactSupport.intro' ((isCompact_Icc : IsCompact (Icc a b)).prod isCompact_univ)
     ((isClosed_Icc : IsClosed (Icc a b)).prod isClosed_univ)
   intro z hz
@@ -101,22 +100,20 @@ theorem measurable_windowFourierImagTestMode {a b : ℝ} (k : WindowFrequency) :
     (Complex.continuous_im.measurable.comp (measurable_windowFourierModeShift a b k))
     (measurableSet_Ioc.prod MeasurableSet.univ)
 
-theorem hasCompactSupport_windowFourierRealTestMode {a b : ℝ} (hab : a < b)
+theorem hasCompactSupport_windowFourierRealTestMode {a b : ℝ}
     (k : WindowFrequency) :
-    HasCompactSupport (windowFourierRealTestMode a b k) := by
-  apply hasCompactSupport_windowInterval_indicator hab
-  exact abs_windowFourierRealModeShift_le hab k
+    HasCompactSupport (windowFourierRealTestMode a b k) :=
+  hasCompactSupport_windowInterval_indicator
 
-theorem hasCompactSupport_windowFourierImagTestMode {a b : ℝ} (hab : a < b)
+theorem hasCompactSupport_windowFourierImagTestMode {a b : ℝ}
     (k : WindowFrequency) :
-    HasCompactSupport (windowFourierImagTestMode a b k) := by
-  apply hasCompactSupport_windowInterval_indicator hab
-  exact abs_windowFourierImagModeShift_le hab k
+    HasCompactSupport (windowFourierImagTestMode a b k) :=
+  hasCompactSupport_windowInterval_indicator
 
 theorem memLp_windowFourierRealTestMode {a b : ℝ} (hab : a < b)
     (k : WindowFrequency) :
     MemLp (windowFourierRealTestMode a b k) 2 (volume : Measure SpaceTime) := by
-  apply (hasCompactSupport_windowFourierRealTestMode hab k).memLp_of_bound
+  apply (hasCompactSupport_windowFourierRealTestMode k).memLp_of_bound
     (measurable_windowFourierRealTestMode k).aestronglyMeasurable 1
   filter_upwards [] with z
   by_cases hz : z ∈ windowInterval a b
@@ -128,7 +125,7 @@ theorem memLp_windowFourierRealTestMode {a b : ℝ} (hab : a < b)
 theorem memLp_windowFourierImagTestMode {a b : ℝ} (hab : a < b)
     (k : WindowFrequency) :
     MemLp (windowFourierImagTestMode a b k) 2 (volume : Measure SpaceTime) := by
-  apply (hasCompactSupport_windowFourierImagTestMode hab k).memLp_of_bound
+  apply (hasCompactSupport_windowFourierImagTestMode k).memLp_of_bound
     (measurable_windowFourierImagTestMode k).aestronglyMeasurable 1
   filter_upwards [] with z
   by_cases hz : z ∈ windowInterval a b

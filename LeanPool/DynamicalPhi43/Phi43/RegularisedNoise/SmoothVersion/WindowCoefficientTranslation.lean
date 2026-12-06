@@ -192,9 +192,7 @@ theorem mFourierCoeff_windowKernel_eq_character
 
 theorem integrable_windowKernel_pullback
     {Phi : SpaceTime → ℝ} (hPhi : IsSmoothOnSpaceTime Phi)
-    {R N : ℝ} (_hR : ∀ q : SpaceTime, R < |q.1| → Phi q = 0)
-    (_hR0 : 0 ≤ R) {z : SpaceTime} (hz : |z.1| < N) {a b : ℝ}
-    (ha : a = -N - R - 1) (hb : b = N + R + 1) (k : WindowFrequency) :
+    {z : SpaceTime} {a b : ℝ} (hab : a < b) (k : WindowFrequency) :
     Integrable
       (fun x : ℝ × (Fin 3 → ℝ) =>
         windowWeightedIntegrand (fun w => (Phi (z - w) : ℂ)) a b k
@@ -229,10 +227,6 @@ theorem integrable_windowKernel_pullback
   have hμtop : μ Set.univ < ⊤ := by
     finiteness
   let _ : IsFiniteMeasure μ := ⟨hμtop⟩
-  have hN : 0 < N := lt_of_le_of_lt (abs_nonneg z.1) hz
-  have hab : a < b := by
-    rw [ha, hb]
-    linarith
   obtain ⟨C, hC⟩ :=
     (isCompact_Icc.prod (isCompact_univ (X := Torus3))).exists_bound_of_continuousOn
       (Continuous.continuous_of_isSmoothOnSpaceTime hPhi).continuousOn

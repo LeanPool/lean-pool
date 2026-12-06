@@ -336,7 +336,7 @@ theorem phi43SourceSector_isRealising_of
   have hjV' : (Pi.single j 1 : SymbolF → ℝ) ∈ phi43IntegrationSectorF :=
     hle hjV
   have h := hExt'.realises x j hjγ hjV t ht z
-  have hI := phi43IntegrationExtensionF_intExt_on_sector κ hjV'
+  have hI := phi43IntegrationExtensionF_intExt_on_sector hjV'
   rw [hI] at h
   exact h
 

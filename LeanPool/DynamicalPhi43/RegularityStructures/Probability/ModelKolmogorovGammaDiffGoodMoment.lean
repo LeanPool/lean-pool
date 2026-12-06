@@ -53,20 +53,6 @@ def gammaDiffNearLeftGoodBound
             parabolicSemigroup.scaleDist z y ^
               (𝒯.deg k - 𝒯.deg j + (if (k, j) ∈ D then 0 else κ)))) ^ p))
 
-omit [IsProbabilityMeasure P] in
-private theorem gammaDiffGood_productMoment
-    {f g : Ω → ℝ} (hf : AEMeasurable f P) (hg : AEMeasurable g P)
-    (p : ℕ) :
-    (∫⁻ ω, ‖f ω * g ω‖ₑ ^ p ∂P) ≤
-      (∫⁻ ω, ‖f ω‖ₑ ^ (2 * p) ∂P) ^ (1 / 2 : ℝ) *
-        (∫⁻ ω, ‖g ω‖ₑ ^ (2 * p) ∂P) ^ (1 / 2 : ℝ) := by
-  have h22 : (2 : ℝ).HolderConjugate 2 :=
-    Real.holderConjugate_iff.mpr ⟨by norm_num, by norm_num⟩
-  have h := ENNReal.lintegral_mul_le_Lp_mul_Lq P h22
-    (hf.eNorm.pow_const p) (hg.eNorm.pow_const p)
-  simpa only [Pi.mul_apply, eNorm_mul, mul_pow, ENNReal.rpow_ofNat,
-    ← pow_mul, Nat.mul_comm] using h
-
 private theorem gammaDiffGood_deterministicMoment
     {f : Ω → ℝ} {B : ℝ} (h : ∀ ω, |f ω| ≤ B) (p : ℕ) :
     (∫⁻ ω, ‖f ω‖ₑ ^ p ∂P) ≤ ENNReal.ofReal B ^ p := by
@@ -75,45 +61,6 @@ private theorem gammaDiffGood_deterministicMoment
     exact ENNReal.ofReal_le_ofReal (h ω)
   simpa only [lintegral_const, measure_univ, mul_one] using
     lintegral_mono (μ := P) (fun ω => ENNReal.pow_le_pow_left (he ω) (n := p))
-
-omit [Fintype ι] [DecidableEq ι] [IsProbabilityMeasure P] in
-private theorem gammaDiffGood_sumMoment
-    (s : Finset ι) (f : ι → Ω → ℝ)
-    (hf : ∀ k ∈ s, AEMeasurable (f k) P) {p : ℕ} (hp : 1 ≤ p) :
-    (∫⁻ ω, ‖∑ k ∈ s, f k ω‖ₑ ^ p ∂P) ≤
-      (s.card : ℝ≥0∞) ^ ((p : ℝ) - 1) *
-        ∑ k ∈ s, ∫⁻ ω, ‖f k ω‖ₑ ^ p ∂P := by
-  have hpoint (ω : Ω) : ‖∑ k ∈ s, f k ω‖ₑ ^ p ≤
-      (s.card : ℝ≥0∞) ^ ((p : ℝ) - 1) *
-        ∑ k ∈ s, ‖f k ω‖ₑ ^ p := by
-    refine (ENNReal.pow_le_pow_left (eNorm_sum_le s _)).trans ?_
-    simpa only [ENNReal.rpow_natCast] using
-      ENNReal.rpow_sum_le_const_mul_sum_rpow s (fun k => ‖f k ω‖ₑ)
-        (show (1 : ℝ) ≤ p by exact_mod_cast hp)
-  refine (lintegral_mono hpoint).trans_eq ?_
-  rw [lintegral_const_mul'' _ (Finset.aemeasurable_fun_sum s
-    (fun k hk => (hf k hk).eNorm.pow_const p)),
-    lintegral_finsetSum' s (fun k hk => (hf k hk).eNorm.pow_const p)]
-
-omit [IsProbabilityMeasure P] in
-private theorem gammaDiffGood_addMoment
-    {f g : Ω → ℝ} (hf : AEMeasurable f P) (hg : AEMeasurable g P)
-    {p : ℕ} (hp : 1 ≤ p) :
-    (∫⁻ ω, ‖f ω + g ω‖ₑ ^ p ∂P) ≤
-      (2 : ℝ≥0∞) ^ ((p : ℝ) - 1) *
-        ((∫⁻ ω, ‖f ω‖ₑ ^ p ∂P) + ∫⁻ ω, ‖g ω‖ₑ ^ p ∂P) := by
-  have hpoint (ω : Ω) : ‖f ω + g ω‖ₑ ^ p ≤
-      (2 : ℝ≥0∞) ^ ((p : ℝ) - 1) *
-        (‖f ω‖ₑ ^ p + ‖g ω‖ₑ ^ p) :=
-    (ENNReal.pow_le_pow_left (eNorm_add_le _ _)).trans (by
-      simpa only [ENNReal.rpow_natCast] using
-        ENNReal.rpow_add_le_mul_rpow_add_rpow (‖f ω‖ₑ) (‖g ω‖ₑ)
-          (show (1 : ℝ) ≤ p by exact_mod_cast hp))
-  refine (lintegral_mono hpoint).trans_eq ?_
-  rw [lintegral_const_mul''
-      (f := fun ω => ‖f ω‖ₑ ^ p + ‖g ω‖ₑ ^ p) _
-      ((hf.eNorm.pow_const p).add (hg.eNorm.pow_const p)),
-    lintegral_add_left' (f := fun ω => ‖f ω‖ₑ ^ p) (hf.eNorm.pow_const p)]
 
 open Classical in
 private theorem gammaDiffCoordinateMoment
@@ -197,7 +144,7 @@ private theorem gammaDiffGood_mixedProductBound
       ENNReal.ofReal (C * b) ^ (2 * p)) :
     (∫⁻ ω, ‖f ω * g ω‖ₑ ^ p ∂P) ≤
       ENNReal.ofReal (Cbar * C * a * b) ^ p := by
-  have hp' := gammaDiffGood_productMoment hf hg p
+  have hp' := gammaSplit_productMoment hf hg p
   have hpow1 := ENNReal.rpow_le_rpow hfa (by norm_num : (0 : ℝ) ≤ 1 / 2)
   have hpow2 := ENNReal.rpow_le_rpow hgb (by norm_num : (0 : ℝ) ≤ 1 / 2)
   calc
@@ -222,15 +169,15 @@ private theorem gammaDiffGood_sumPairMoment
           ∑ k ∈ s, B k ^ p +
           (s.card : ℝ≥0∞) ^ ((p : ℝ) - 1) *
           ∑ k ∈ s, B k ^ p) := by
-  have hsumU := gammaDiffGood_sumMoment s U hUm hp
-  have hsumV := gammaDiffGood_sumMoment s V hVm hp
+  have hsumU := gammaSplit_sumMoment s U hUm hp
+  have hsumV := gammaSplit_sumMoment s V hVm hp
   have hsumT :
       (∫⁻ ω, ‖∑ k ∈ s, (U k ω + V k ω)‖ₑ ^ p ∂P) ≤
         (2 : ℝ≥0∞) ^ ((p : ℝ) - 1) *
           ((∫⁻ ω, ‖∑ k ∈ s, U k ω‖ₑ ^ p ∂P) +
             ∫⁻ ω, ‖∑ k ∈ s, V k ω‖ₑ ^ p ∂P) := by
     simpa only [Finset.sum_add_distrib] using
-      (gammaDiffGood_addMoment
+      (gammaSplit_addMoment_le
         (Finset.aemeasurable_fun_sum s (fun k hk => hUm k hk))
         (Finset.aemeasurable_fun_sum s (fun k hk => hVm k hk)) hp)
   exact hsumT.trans <| by
@@ -273,7 +220,7 @@ private theorem gammaDiffSplitLeftGoodTerm_moment_core
       (2 : ℝ≥0∞) ^ ((p : ℝ) - 1) *
         (ENNReal.ofReal (C * δ * parabolicSemigroup.scaleDist z y ^
           (𝒯.deg i - 𝒯.deg j + κ)) ^ p + S) := by
-    refine (gammaDiffGood_addMoment hleadm hTm hp).trans ?_
+    refine (gammaSplit_addMoment_le hleadm hTm hp).trans ?_
     refine mul_le_mul_of_nonneg_left (add_le_add hlead hsum) (by positivity)
   have heq :
       (∫⁻ ω, ‖gammaDiffSplitLeftGoodTerm M₁ M₂ D i j x y z ω‖ₑ ^ p ∂P) =
@@ -467,7 +414,7 @@ private theorem gammaDiffGoodTerm_moment_core
     (∫⁻ ω, ‖F ω‖ₑ ^ p ∂P) ≤ target := by
   have hbase : (∫⁻ ω, ‖A ω + T ω‖ₑ ^ p ∂P) ≤
       (2 : ℝ≥0∞) ^ ((p : ℝ) - 1) * (L + S) := by
-    refine (gammaDiffGood_addMoment hAm hTm hp).trans ?_
+    refine (gammaSplit_addMoment_le hAm hTm hp).trans ?_
     exact mul_le_mul_of_nonneg_left (add_le_add hlead hsum) (by positivity)
   have heq : (∫⁻ ω, ‖F ω‖ₑ ^ p ∂P) =
       (∫⁻ ω, ‖A ω + T ω‖ₑ ^ p ∂P) := by

@@ -48,10 +48,10 @@ theorem exists_kolmogorov_chentsov_modification
               (q - (p : ℝ) * (r : ℝ) - 1))) := by
   have hp0 : p ≠ 0 := by omega
   have hfinite := dyadicNormalisedSup_lintegral_pow_lt_top
-    hp hq hr.le hpr hM X
+    hp hq hpr hM X
       (P := P) hmeas hpair
   have hSbound := dyadicNormalisedSup_lintegral_pow_le
-    hp hq hr.le hpr X (P := P) hmeas hpair
+    (r := r) hp hq X (P := P) hmeas hpair
   have hSmeas := dyadicNormalisedSup_aemeasurable X r (P := P) hmeas
   have hSae_pow : ∀ᵐ ω ∂P, dyadicNormalisedSup X r ω ^ p < ∞ :=
     ae_lt_top' (hSmeas.pow_const p) hfinite.ne

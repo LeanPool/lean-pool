@@ -105,7 +105,8 @@ def gammaSplitNearRightGoodBound
                 (if (k, j) ∈ D then 0 else κ))) ^ p)
 
 omit [IsProbabilityMeasure P] in
-private theorem gammaSplit_productMoment
+/-- Cauchy–Schwarz bounds the moment of the product by moments of twice the order. -/
+theorem gammaSplit_productMoment
     {f g : Ω → ℝ} (hf : AEMeasurable f P) (hg : AEMeasurable g P)
     (p : ℕ) :
     (∫⁻ ω, ‖f ω * g ω‖ₑ ^ p ∂P) ≤
@@ -119,7 +120,8 @@ private theorem gammaSplit_productMoment
     ← pow_mul, Nat.mul_comm] using h
 
 omit [Fintype ι] [DecidableEq ι] [IsProbabilityMeasure P] in
-private theorem gammaSplit_sumMoment
+/-- The moment of a finite sum is bounded by the cardinality factor times the sum of moments. -/
+theorem gammaSplit_sumMoment
     (s : Finset ι) (f : ι → Ω → ℝ)
     (hf : ∀ k ∈ s, AEMeasurable (f k) P) {p : ℕ} (hp : 1 ≤ p) :
     (∫⁻ ω, ‖∑ k ∈ s, f k ω‖ₑ ^ p ∂P) ≤
