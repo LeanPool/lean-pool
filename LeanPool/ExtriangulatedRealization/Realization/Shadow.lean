@@ -109,12 +109,13 @@ lemma shadowComponent_naturality {x y : IndJ J D} (f : x ⟶ y) :
   · exact R.isZero_shadow_Xc.eq_of_src _ _
   · exact R.isZero_shadow_Xc.eq_of_src _ _
   · exact ((singleFunctor (Rep k I) 0).map_isZero (isZero_zero _)).eq_of_tgt _ _
-  · let g : a ⟶ b := f
-    change R.shadow.map ((R.e₀.mapHomotopyCategory _).map (resFunctor.map g.hom)) ≫
-      (eIso b.obj).hom = (eIso a.obj).hom ≫ (singleFunctor (Rep k I) 0).map g.hom.hom
-    exact (congrArg (· ≫ (eIso b.obj).hom)
-      (R.e₀_comp_shadow_map (resFunctor.map g.hom))).trans
-      (Gfun_map_resFunctor_comp_eIso g.hom)
+  · as_aux_lemma =>
+      let g : a ⟶ b := f
+      change R.shadow.map ((R.e₀.mapHomotopyCategory _).map (resFunctor.map g.hom)) ≫
+        (eIso b.obj).hom = (eIso a.obj).hom ≫ (singleFunctor (Rep k I) 0).map g.hom.hom
+      exact (congrArg (· ≫ (eIso b.obj).hom)
+        (R.e₀_comp_shadow_map (resFunctor.map g.hom))).trans
+        (Gfun_map_resFunctor_comp_eIso g.hom)
 
 /-- `Γ ∘ F₁ ≅ single ∘ ρ` on the indecomposables of `C_J`. -/
 noncomputable def shadowF₁Iso :
