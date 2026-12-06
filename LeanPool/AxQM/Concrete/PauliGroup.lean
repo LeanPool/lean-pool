@@ -60,7 +60,7 @@ included), not just the phase-free strings of `Concrete/CheckMatrix.lean`.
 The element `negOne : PauliGroup n := (2, 0)` represents `-I` (`pauliRep_negOne`); the hypothesis
 `-I ∉ S` of Proposition 10.3 is `negOne ∉ S`. Turning the bare kernel into a *trivial* kernel on a
 subgroup `S` with `negOne ∉ S` is the subject of Exercises 10.34 and 10.35
-(`AxQM/NC/Ch10/Exercise10_34.lean`, `AxQM/NC/Ch10/Exercise10_35.lean`).
+([upstream `AxQM/NC/Ch10/Exercise10_34.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch10/Exercise10_34.lean), [upstream `AxQM/NC/Ch10/Exercise10_35.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch10/Exercise10_35.lean)).
 
 ## Design notes
 

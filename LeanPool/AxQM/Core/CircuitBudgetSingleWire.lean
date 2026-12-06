@@ -58,6 +58,8 @@ open scoped InnerProductSpace TensorProduct
 
 namespace AxQM
 
+open QSystem.Iso (IsWireReindexing)
+
 noncomputable section
 
 /-- **The head-wire budget** (N&C Problem 4.1). A single-qubit gate `g` placed on wire `0` (the
@@ -79,7 +81,9 @@ theorem qtowerSingleWire_zero_circuitBudget :
   | 0, g => by
       -- base: `g ⊗ 1 = congr comm (1 ⊗ g)`, where `1 ⊗ g = g.onRight qubit` is the idle-front bare
       have hbudget : CircuitBudget (Evolution.congr (QSystem.Iso.comm qubit qubit)
-          (g.onRight qubit)) 0 1 := CircuitBudget.congr _ (CircuitBudget.bare g).onRight
+          (g.onRight qubit)) 0 1 :=
+        CircuitBudget.congr (IsWireReindexing.comm qubit qubit)
+          (CircuitBudget.bare g).onRight
       have heq : Evolution.congr (QSystem.Iso.comm qubit qubit) (g.onRight qubit)
           = g.onLeft qubit := Evolution.tmul_congr_comm Evolution.id g
       rwa [heq] at hbudget
@@ -88,7 +92,7 @@ theorem qtowerSingleWire_zero_circuitBudget :
       have h : CircuitBudget ((g.onLeft (qtower m qubit)).onRight qubit) 0 1 :=
         (qtowerSingleWire_zero_circuitBudget m g).onRight
       have hbudget := CircuitBudget.congr
-        (QSystem.Iso.leftComm qubit qubit (qtower m qubit)) h
+        (IsWireReindexing.leftComm qubit qubit (qtower m qubit)) h
       rwa [Evolution.congr_leftComm_onLeft_onRight] at hbudget
 
 /-- **A single-qubit gate on any tower wire costs one single-qubit gate** (N&C Problem 4.1, the `n`

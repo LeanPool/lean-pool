@@ -31,7 +31,7 @@ semiclassical reduction can defer it, wire by wire, past the controlled-`Rₖ` c
 `qtowerMeasurement n : Measurement (Fin (n+1) → Fin 2) (qtower n qubit)` is the joint
 computational-basis measurement of all `n+1` wires, built **head-first** to match the tower
 recursion `qtower (n+1) qubit = qubit ⊗ qtower n qubit` and the cascade deferral of
-`AxQM/NC/Ch5/Problem5_2.lean` (which measures the head control wire with `controlMeasurement`):
+[upstream `AxQM/NC/Ch5/Problem5_2.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch5/Problem5_2.lean) (which measures the head control wire with `controlMeasurement`):
 
 * `qtowerMeasurement 0` measures the single wire — the qudit computational measurement
   `quditMeasurement 2` on `qtower 0 qubit = qubit`, its `Fin 2` outcome relabelled to

@@ -49,6 +49,8 @@ open scoped InnerProductSpace TensorProduct
 
 namespace AxQM
 
+open QSystem.Iso (IsWireReindexing)
+
 noncomputable section
 
 /-- **Adding an idle head qubit preserves the elementary-gate budget** (the wire-by-wire assembly
@@ -104,7 +106,8 @@ theorem CircuitBudget.onRight {R : QSystem} {E : Evolution R} {t s : ℕ}
           refine Fin.cases ?_ (fun j => ?_) i <;>
             simp only [Fin.cons_zero, Fin.cons_succ]
       rw [List.length_map] at key
-      have hcongr := CircuitBudget.congr (QSystem.tensorPowSuccHead qubit m) key
+      have hcongr := CircuitBudget.congr
+        (IsWireReindexing.tensorPowSuccHead qubit m) key
       rwa [Evolution.congr_congr_symm] at hcongr
   | @single d g =>
       rw [← unCtrl_succ]; exact CircuitBudget.single g
@@ -118,8 +121,9 @@ theorem CircuitBudget.onRight {R : QSystem} {E : Evolution R} {t s : ℕ}
       rw [← unCtrl_succ]; exact CircuitBudget.ctrlGateAdj g
   | comp _ _ ihE ihF =>
       rw [← Evolution.onRight_comp]; exact CircuitBudget.comp ihE ihF
-  | congr e _ ih =>
-      rw [Evolution.congr_onRight]; exact CircuitBudget.congr _ ih
+  | congr he _ ih =>
+      rw [Evolution.congr_onRight]
+      exact CircuitBudget.congr ((IsWireReindexing.refl qubit).tmul he) ih
   | mono _ ht hs ih =>
       exact ih.mono ht hs
 

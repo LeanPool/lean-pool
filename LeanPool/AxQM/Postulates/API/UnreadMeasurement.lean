@@ -29,7 +29,7 @@ and of trace one because `Σᵢ Mᵢ† Mᵢ = 1` (the measurement completeness 
 This file defines the unread state and proves the operator identity of Exercise 4.32's **first**
 claim; the **second** claim — that measuring one factor of a composite system leaves the other
 factor's reduced state unchanged (`tr₂(ρ) = tr₂(ρ')`) — is the statement
-`Measurement.unreadState_reducedLeft_onRight` in `AxQM/NC/Ch4/Exercise4_32.lean`, proved from the
+`Measurement.unreadState_reducedLeft_onRight` in [upstream `AxQM/NC/Ch4/Exercise4_32.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_32.lean), proved from the
 lemma `LinearMap.partialTraceRight_sum_conj_map_id`.
 
 ## Contents

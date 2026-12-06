@@ -39,7 +39,7 @@ proof (eqs. (12.113)–(12.115)):
 
 Composing these turns the density-operator Fano bound at dimension `d²` into the quantum Fano
 inequality. The whole development is stated for operators and Kraus families; the statement of
-Nielsen & Chuang Theorem 12.9 is in `AxQM/NC/Ch12/Theorem12_9.lean`.
+Nielsen & Chuang Theorem 12.9 is in [upstream `AxQM/NC/Ch12/Theorem12_9.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch12/Theorem12_9.lean).
 
 ## Main results
 

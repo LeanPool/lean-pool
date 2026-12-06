@@ -46,7 +46,7 @@ genuine two-outcome `Measurement (Fin 2) S`, `Observable.signMeasurement` (outco
   `AxQM/Postulates/API/PureState.lean`.)
 
 Combining, the `+1` probability on `|0⟩` is `(1 + v₃)/2` — the answer to Exercise 2.61, stated as
-the statement of Exercise 2.61 in `AxQM/NC/Ch2/Exercise2_61.lean`.
+the statement of Exercise 2.61 in [upstream `AxQM/NC/Ch2/Exercise2_61.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch2/Exercise2_61.lean).
 -/
 
 @[expose] public section

@@ -19,7 +19,7 @@ public import LeanPool.AxQM.Postulates.API.CnotRotationCommutation
 The realisation of the **controlled-`Z` gate** from the two-spin NMR
 Hamiltonian (N&C eq. 7.147, `Hsys = a Z₁ + b Z₂ + c Z₁Z₂`) by one period of `Z₁Z₂`-coupled
 evolution and a few single-qubit `z`-rotations (Nielsen & Chuang Exercise 7.41). The statement of
-Exercise 7.41 is in `AxQM/NC/Ch7/Exercise7_41.lean`.
+Exercise 7.41 is in [upstream `AxQM/NC/Ch7/Exercise7_41.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch7/Exercise7_41.lean).
 
 ## What is here
 
@@ -34,7 +34,7 @@ Exercise 7.41 is in `AxQM/NC/Ch7/Exercise7_41.lean`.
 * `nmrControlledZSequence c t` — the **explicit gate sequence**: one period of evolution under the
   `Z₁Z₂` coupling `(couplingZZHamiltonian c).propagator 1 0 t` followed by a `90°` `z`-rotation
   `R_z(-π/2)` on each spin. When `c·t = π/4` this equals the controlled-`Z` up to the global phase
-  `e^{-iπ/4}` — proved in `AxQM/NC/Ch7/Exercise7_41.lean`.
+  `e^{-iπ/4}` — proved in [upstream `AxQM/NC/Ch7/Exercise7_41.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch7/Exercise7_41.lean).
 -/
 
 @[expose] public section
@@ -159,7 +159,7 @@ theorem couplingZZHamiltonian_op_apply_qubitBasis (c : ℝ) (a b : Fin 2) :
 evolution under the `Z₁Z₂` coupling `(couplingZZHamiltonian c).propagator 1 0 t = exp(-i c Z₁Z₂ t)`,
 followed by a `90°` `z`-rotation `R_z(-π/2)` on each of the two spins. When `c · t = π/4`, this
 equals the controlled-`Z` gate up to the global phase `e^{-iπ/4}` (see
-`AxQM/NC/Ch7/Exercise7_41.lean`). -/
+[upstream `AxQM/NC/Ch7/Exercise7_41.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch7/Exercise7_41.lean)). -/
 def nmrControlledZSequence (c t : ℝ) : Evolution (qubit ⊗ qubit) :=
   ((couplingZZHamiltonian c).propagator 1 0 t).comp
     (((rotZGate (-(Real.pi / 2))).onLeft qubit).comp

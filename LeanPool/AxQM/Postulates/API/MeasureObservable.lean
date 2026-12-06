@@ -52,11 +52,11 @@ controlled-`U`, and two Hadamards.
   statistics and post-measurement states of the sign measurement of `U`.  That last step is the
   physical interpretation of the correlation, not part of what this theorem states (running the
   ancilla measurement explicitly is done in `MeasureObservableAncilla.lean`; see the
-  `AxQM/NC/Ch4/Exercise4_34.lean` scope note).
+  [upstream `AxQM/NC/Ch4/Exercise4_34.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_34.lean) scope note).
 
 The **deterministic eigenstate behaviour** — on a `±1` eigenstate input the ancilla flags the
 eigenvalue and leaves the target unchanged — is stated in
-`AxQM/NC/Ch4/Exercise4_34.lean` and proved from the circuit action here.
+[upstream `AxQM/NC/Ch4/Exercise4_34.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_34.lean) and proved from the circuit action here.
 
 ## Design notes
 

@@ -41,7 +41,7 @@ as pure states of the two-qubit system `qubit ⊗ qubit`, and the proof that the
   orthonormal-basis packaging is `basisOfOrthonormalOfCardEqFinrank` (four orthonormal
   vectors in a space of `finrank = 2·2 = 4`) upgraded to an `OrthonormalBasis` via
   `Module.Basis.toOrthonormalBasis`.
-* The statement of Exercise 2.69 is in `AxQM/NC/Ch2/Exercise2_69.lean`.  The underlying-vector
+* The statement of Exercise 2.69 is in [upstream `AxQM/NC/Ch2/Exercise2_69.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch2/Exercise2_69.lean).  The underlying-vector
   family is named `bellBasisVec` (not `bellVec`) to avoid clashing with the unnormalised `Φ⁺`
   vector `bellVec` of `AxQM/Postulates/API/BellState.lean`.
 -/

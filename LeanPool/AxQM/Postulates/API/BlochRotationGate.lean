@@ -32,7 +32,7 @@ eq. 4.8: the rotation `R_n̂(θ) = exp(−iθ n̂·σ/2)` promoted from its conc
   Exercise 4.6)**: for a unit axis `n̂`, the state conjugation `ρ ↦ R_n̂(θ) ρ R_n̂(θ)†`
   (`Evolution.evolve`) rotates the Bloch vector of `blochState v` by `θ` about `n̂`,
   `(rotAxisGate n̂ θ).evolve (blochState v) = blochState (Concrete.rot3D n̂ θ v)`.
-  The statement of Exercise 4.6 is in `AxQM/NC/Ch4/Exercise4_6.lean`; the identity is also used by
+  The statement of Exercise 4.6 is in [upstream `AxQM/NC/Ch4/Exercise4_6.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_6.lean); the identity is also used by
   the general single-qubit `unitaryGate_evolve_blochState`, the Problem 8.3 Pauli channel and the
   `SU(2) → SO(3)` cover surjectivity.
 -/
@@ -79,7 +79,7 @@ The unit-axis hypothesis `hn` is genuine (N&C's `n̂` is the rotation *axis*); `
 vector `v` are fully general. This is the general-axis
 analogue of `unitaryGate_evolve_blochState`; it is used in the Problem 8.3 Pauli channel and the
 `SU(2) → SO(3)` cover surjectivity, and is the statement of Exercise 4.6
-(`AxQM/NC/Ch4/Exercise4_6.lean`). -/
+([upstream `AxQM/NC/Ch4/Exercise4_6.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_6.lean)). -/
 theorem rotAxisGate_evolve_blochState {n : Fin 3 → ℝ}
     (hn : n 0 ^ 2 + n 1 ^ 2 + n 2 ^ 2 = 1) (θ : ℝ) (v : Fin 3 → ℝ)
     (h : v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2 ≤ 1) :

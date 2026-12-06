@@ -58,7 +58,7 @@ because `H² = I` forces `μ² = 1` — and the two eigenvectors are orthogonal 
 That these are eigenstates with eigenvalues `±1`
 (`Observable.HasEigenstate`), that the eigenvalues are *exactly* `±1`
 (`hadamardObservable_eigenvalue_eq_one_or_neg_one`), and that `⟪H⟫ = ±1` in each, is stated in
-`AxQM/NC/Ch2/Exercise2_53.lean`.
+[upstream `AxQM/NC/Ch2/Exercise2_53.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch2/Exercise2_53.lean).
 
 ## Design notes
 

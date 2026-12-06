@@ -47,7 +47,7 @@ The `n+1` here is exactly the ancilla size: the phase layer of an `(n+1)`-qubit 
 single-qubit gates, faithful to the exercise's positive integer `n`. Its instance at the computable
 phase angle — `D = diagPhase (computablePhaseAngle (n+1))`, via
 `phaseGradientLayer_phaseWireAngle_eq_diagPhase` — is `diagPhase_computablePhaseAngle_circuitBudget`
-in `AxQM/NC/Ch4/Problem4_1.lean`, the `CircuitBudget D 0 n` ingredient of the `2T + n`
+in [upstream `AxQM/NC/Ch4/Problem4_1.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Problem4_1.lean), the `CircuitBudget D 0 n` ingredient of the `2T + n`
 bound.
 -/
 
@@ -56,6 +56,8 @@ bound.
 open scoped InnerProductSpace TensorProduct
 
 namespace AxQM
+
+open QSystem.Iso (IsWireReindexing)
 
 noncomputable section
 
@@ -90,7 +92,7 @@ theorem CircuitBudget.id_qtower (n : ℕ) : CircuitBudget (1 : Evolution (qtower
         rfl)
     simpa using h
   rw [← Evolution.congr_one (qtowerQubitTensorPow n).symm]
-  exact CircuitBudget.congr (qtowerQubitTensorPow n).symm hblk
+  exact CircuitBudget.congr (IsWireReindexing.qtowerQubitTensorPow n).symm hblk
 
 /-- **The identity on the `2ⁿ⁺¹`-level qudit register is a zero-gate circuit.**
 `CircuitBudget (1 : Evolution (qudit (2ⁿ⁺¹))) 0 0` — the register-identity base the product folds
@@ -103,7 +105,7 @@ every wire-by-wire register layer needs on `qudit (2ⁿ⁺¹)` — e.g. the Prob
 theorem CircuitBudget.id_qudit (n : ℕ) :
     CircuitBudget (1 : Evolution (qudit (2 ^ (n + 1)))) 0 0 := by
   rw [← Evolution.congr_one (quditPowTower n).symm]
-  exact CircuitBudget.congr (quditPowTower n).symm (CircuitBudget.id_qtower n)
+  exact CircuitBudget.congr (IsWireReindexing.quditPowTower n).symm (CircuitBudget.id_qtower n)
 
 /-- **Problem 4.1's phase layer is `n+1` single-qubit gates.** For any per-wire angles
 `φ : Fin (n+1) → ℝ`, the phase-gradient layer `phaseGradientLayer (n+1) φ` on the `(n+1)`-qubit
@@ -121,14 +123,14 @@ gates
 `qtowerSingleWire n t.rev (phaseShiftGate (φ t))`, each budgeted `0 1` by
 `qtowerSingleWire_circuitBudget`; fold those with `CircuitBudget.listProd` (base
 `CircuitBudget.id_qtower`) to get budget `0 (n+1)` for the tower product; then carry the budget back
-off the tower with `CircuitBudget.congr (quditPowTower n).symm` and `Evolution.congr_symm_congr`. -/
+off the tower using the inverse wire reindexing and `Evolution.congr_symm_congr`. -/
 theorem phaseGradientLayer_circuitBudget (n : ℕ) (φ : Fin (n + 1) → ℝ) :
     CircuitBudget (phaseGradientLayer (n + 1) φ) 0 (n + 1) := by
   -- Rewrite the goal, via the tower round-trip, to the transported layer — the product of `n+1`
   -- single-wire phase gates — on the tower, then budget that product wire-by-wire.
   rw [← Evolution.congr_symm_congr (quditPowTower n) (phaseGradientLayer (n + 1) φ),
     quditPowTower_congr_phaseGradientLayer]
-  refine CircuitBudget.congr (quditPowTower n).symm ?_
+  refine CircuitBudget.congr (IsWireReindexing.quditPowTower n).symm ?_
   have hbud := CircuitBudget.listProd (CircuitBudget.id_qtower n)
     ((List.finRange (n + 1)).map
       (fun t => Evolution.qtowerSingleWire n t.rev (phaseShiftGate (φ t))))

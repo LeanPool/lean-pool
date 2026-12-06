@@ -27,7 +27,7 @@ The lemma `State.isPure_iff_exists_rankOne` restates `IsPure` in terms of the un
 rank-one operator, the form in which the Mathlib density-operator API
 (`ContinuousLinearMap.IsDensityOp.re_trace_mul_self_eq_one_iff_exists_rankOne`) delivers the pure
 criterion. The consequences (`purity ≤ 1` and `purity = 1 ↔ IsPure`) are the Exercise 2.71
-theorems, in `AxQM/NC/Ch2/Exercise2_71.lean`.
+theorems, in [upstream `AxQM/NC/Ch2/Exercise2_71.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch2/Exercise2_71.lean).
 -/
 
 @[expose] public section

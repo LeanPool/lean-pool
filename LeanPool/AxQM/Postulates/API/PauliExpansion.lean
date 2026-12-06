@@ -56,7 +56,7 @@ for observables.
   *only* that `H` is Hermitian; the `= i ln U` plays no role in part (2). Stating it for every
   `Observable` is the faithful, reusable form, and specialises to `H = i ln U` by combining with
   the generator existence `Evolution.exists_hamiltonian_generator` (part (1),
-  `AxQM/NC/Ch4/Problem4_3.lean`).
+  [upstream `AxQM/NC/Ch4/Problem4_3.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Problem4_3.lean)).
 -/
 
 @[expose] public section

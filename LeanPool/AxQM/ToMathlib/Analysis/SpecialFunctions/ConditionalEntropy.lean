@@ -63,7 +63,7 @@ while the right-hand side is `0`: the inequality fails by a full bit.
 
 This is pure classical information theory: it quantifies over functions `p : Ω → ℝ` and
 `f : Ω → β`, building on the `Real.entropy` development. The statement of Problem 11.4 is in
-`AxQM/NC/Ch11/Problem11_4.lean`.
+[upstream `AxQM/NC/Ch11/Problem11_4.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch11/Problem11_4.lean).
 
 The random-variable (`Ω → β`) formulation is chosen deliberately: it makes the joint entropies of
 the many different variable-subsets appearing in the strong-subadditivity inequality available

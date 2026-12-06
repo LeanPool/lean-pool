@@ -58,7 +58,7 @@ unitaries to unitaries (`singleQubitOnWire_mem_unitaryGroup`); and it is continu
 
 ## Use
 
-This is reused by the `n`-qubit lift of Exercise 4.43 (`AxQM/NC/Ch4/Exercise4_43.lean`).
+This is reused by the `n`-qubit lift of Exercise 4.43 ([upstream `AxQM/NC/Ch4/Exercise4_43.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_43.lean)).
 -/
 
 @[expose] public section

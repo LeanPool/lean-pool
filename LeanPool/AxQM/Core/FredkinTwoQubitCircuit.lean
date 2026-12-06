@@ -22,7 +22,7 @@ doubly-controlled `X` with controls on qubits 1 and 3 and target qubit 2 — a `
 the *middle* wire rather than the last. This file decomposes the middle Toffoli into a genuine
 **five-two-qubit-gate** circuit in the `TwoQubitGate3` cost model of `Core.TwoQubitGateCircuit`, so
 that the six-gate (part 3) and five-gate (part 4) constructions can merge it against the outer
-`CNOT`s (see `AxQM/NC/Ch4/Exercise4_25.lean`).
+`CNOT`s (see [upstream `AxQM/NC/Ch4/Exercise4_25.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_25.lean)).
 
 ## The construction (Figure 4.8 on the middle-wire layout)
 

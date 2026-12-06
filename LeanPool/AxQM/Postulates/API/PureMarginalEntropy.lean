@@ -29,7 +29,8 @@ evaluates both entropies to `H(λ²)`.
 The proof needs the Schmidt decomposition (`PureState.exists_schmidt_decomposition`), the
 partial-trace-of-a-Schmidt-sum identities, and the orthonormal-rank-one entropy engine
 (`State.vonNeumannEntropy_eq_entropy_of_orthonormal_rankOne_sum`). The statement of Theorem 11.8 is
-in `AxQM/NC/Ch11/Theorem11_8.lean`. The equality `S(A) = S(B)` is also used in Exercise 11.14 (the
+in `LeanPool/AxQM/NC/Ch11/Theorem8.lean`. The equality `S(A) = S(B)` is also used in Exercise 11.14
+(the
 negative-conditional-entropy characterisation of entanglement) and Theorem 11.10 (the entropy of a
 mixture, reverse direction).
 

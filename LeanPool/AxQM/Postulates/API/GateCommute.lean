@@ -17,7 +17,7 @@ Two reusable gate-algebra facts about when gates on a composite system **commute
 of the physical principle *gates acting on disjoint sets of wires commute*. They underpin any
 circuit verification where a gate has to be slid past a block of gates that touch other qubits (for
 example, moving a `Hadamard` on the target wire past the phase/`CNOT` block on the control wires in
-Nielsen & Chuang's Figure 4.9, `AxQM/NC/Ch4/Exercise4_24.lean`).
+Nielsen & Chuang's Figure 4.9, [upstream `AxQM/NC/Ch4/Exercise4_24.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_24.lean)).
 
 ## Main results
 

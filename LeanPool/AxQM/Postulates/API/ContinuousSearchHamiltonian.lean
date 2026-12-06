@@ -62,7 +62,7 @@ has rotated `|ψ⟩` exactly onto `|a⟩`, solving the search problem.
   equals the target `|a⟩` up to a global phase,
   `((H.propagator 1 0 (π/(2α))).evolvePure ψ).toState = a.toState`: the search problem is solved.
 
-These definitions are used in `AxQM/NC/Ch6/Exercise6_11.lean`.
+These definitions are used in [upstream `AxQM/NC/Ch6/Exercise6_11.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch6/Exercise6_11.lean).
 -/
 
 @[expose] public section

@@ -20,7 +20,7 @@ The **rotation-commutation** companions of `AxQM/Postulates/API/CnotPauliPropaga
 (which handles how the discrete Pauli gates propagate through `CNOT`): the two
 continuous-rotation identities needed to complete Nielsen & Chuang **Exercise 4.31**,
 eqs. (4.38)–(4.39), in
-`AxQM/NC/Ch4/Exercise4_31.lean`.
+[upstream `AxQM/NC/Ch4/Exercise4_31.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_31.lean).
 
 Where a Pauli *conjugation* rewrites `CNOT · P · CNOT` to a new Pauli, a rotation on the axis that
 `CNOT` leaves invariant simply **commutes** with `CNOT`:
@@ -50,7 +50,7 @@ Where a Pauli *conjugation* rewrites `CNOT · P · CNOT` to a new Pauli, a rotat
 
 * **Statement shape (fidelity).**  Each commutation rule is a genuine equality of the gate
   `Evolution`s (Postulate 5), holding on every input, in the form `CNOT · R = R · CNOT` — the same
-  commutation shape as the Pauli propagation rules, so `AxQM/NC/Ch4/Exercise4_31.lean` reads
+  commutation shape as the Pauli propagation rules, so [upstream `AxQM/NC/Ch4/Exercise4_31.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_31.lean) reads
   the identities off directly (with `.symm`, matching N&C's `R·C = C·R` orientation).
 * **Relation to the Pauli rules.**  These are the continuous rotations commuting through `CNOT`,
   as opposed to the discrete Paulis being conjugated in `CnotPauliPropagation.lean` and

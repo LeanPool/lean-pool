@@ -21,7 +21,7 @@ This file builds, for each `n`, the family of **`n`-fold Pauli tensor products**
 and proves that they form a basis of the `2ⁿ × 2ⁿ` complex matrices, with a **real-coefficient**
 expansion for every Hermitian matrix. This is the mathematical content underlying part (2) of
 Nielsen & Chuang, Problem 4.3 (`H = Σ_g h_g g` with real `h_g`, the sum over all `n`-fold tensor
-products `g` of `{I, X, Y, Z}`) — see `AxQM/NC/Ch4/Problem4_3.lean`.
+products `g` of `{I, X, Y, Z}`) — see [upstream `AxQM/NC/Ch4/Problem4_3.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Problem4_3.lean).
 
 ## The construction
 

@@ -58,7 +58,7 @@ construction is built from — a reversed `CNOT` and the "middle" Toffoli (contr
   `cnotGate`, `evolvePure`, `⊗` and `qubitBasis`. The gates are built directly on the
   controlled-gate API, alongside `cnotGate`, `toffoliGate`, and `Evolution.swap`. Exercise 4.25's
   construction theorems (which are pure `Evolution` equalities) are in
-  `AxQM/NC/Ch4/Exercise4_25.lean`.
+  [upstream `AxQM/NC/Ch4/Exercise4_25.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_25.lean).
 -/
 
 @[expose] public section

@@ -51,7 +51,7 @@ reduce to Theorem 12.2 applied to the eigenvalue distribution `λ`.
 * `AxQM.State.tensorPow_op_apply_tensorPowEigenbasis` — the spectral action:
   `ρ^⊗n |e_κ⟩ = (∏ᵢ λ_{κᵢ}) |e_κ⟩`.
 
-The typical subspace theorem itself is `AxQM/NC/Ch12/Theorem12_5.lean`.
+The typical subspace theorem itself is `LeanPool/AxQM/NC/Ch12/Theorem5.lean`.
 -/
 
 @[expose] public section

@@ -55,7 +55,7 @@ with `|M_y|² = M_y† M_y = E_y`. Every POVM `{E_y}` arises as `m.toPOVM` for s
   `|M_y|† = |M_y|` (self-adjointness of the square root, so `√E_y σ √E_y†` reads `√E_y σ √E_y`) and
   `U_y |0⟩⟨0| U_y† = |y⟩⟨y|` (`periodShift_op_conj_quditBasisZero`).
 
-The statement of Exercise 12.2 is in `AxQM/NC/Ch12/Exercise12_2.lean`.
+The statement of Exercise 12.2 is in [upstream `AxQM/NC/Ch12/Exercise12_2.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch12/Exercise12_2.lean).
 
 ## Design notes
 

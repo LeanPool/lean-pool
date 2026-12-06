@@ -50,7 +50,7 @@ in the Loewner order (from `IsPositive.conj_adjoint`): with `B := Σⱼ Fⱼ† 
 This mirrors the algebraic level of Nielsen–Chuang §8.2 (Theorems 8.1–8.3), whose formal content is
 operator/Hilbert-space linear algebra over `H →L[ℂ] G`; compare `OperatorSum.lean` (Theorem 8.2)
 and `MinimalOperatorSum.lean` (Theorem 8.3). The statement of Exercise 8.6 is in
-`AxQM/NC/Ch8/Exercise8_6.lean`.
+[upstream `AxQM/NC/Ch8/Exercise8_6.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch8/Exercise8_6.lean).
 
 ## References
 

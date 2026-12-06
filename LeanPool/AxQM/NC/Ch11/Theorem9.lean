@@ -38,7 +38,7 @@ conjunction:
 
 Both statements are about `Measurement`, `Measurement.IsProjective`, `Measurement.unreadState`,
 `State` and `State.vonNeumannEntropy`. Compare Klein's inequality, Theorem 11.7
-(`AxQM/NC/Ch11/Theorem11_7.lean`).
+([upstream `AxQM/NC/Ch11/Theorem11_7.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch11/Theorem11_7.lean)).
 
 ## Proof, and fidelity to N&C
 

@@ -32,7 +32,7 @@ to a genuine density operator of the `qubit`, for a Bloch vector `r` in the clos
 * `blochState_zero_op` — **`(blochState 0).op = ½ I`** (Nielsen & Chuang, Exercise 2.72(2)): the
   state with Bloch vector `r_vec = 0` is the maximally mixed state `I/2`. This identifies the
   operator;
-  together with the correspondence/uniqueness theorems in `AxQM/NC/Ch2/Exercise2_72.lean` it answers
+  together with the correspondence/uniqueness theorems in [upstream `AxQM/NC/Ch2/Exercise2_72.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch2/Exercise2_72.lean) it answers
   part (2) ("the Bloch vector representation of `ρ = I/2` is `r_vec = 0`").
 * `blochPureState θ φ` — the **§1.2 pure state** `|ψ(θ,φ)⟩ = cos(θ/2)|0⟩ + e^{iφ} sin(θ/2)|1⟩`
   (Nielsen & Chuang eq. 1.4) as a `PureState qubit`, the concrete unit vector `Concrete.blochKet θ
@@ -40,7 +40,7 @@ to a genuine density operator of the `qubit`, for a Bloch vector `r` in the clos
 * `blochPureState_toState_op` — **`|ψ(θ,φ)⟩⟨ψ(θ,φ)| = Matrix.toEuclideanCLM (Concrete.blochMatrix
   (blochSphereVector θ φ))`** (Nielsen & Chuang, Exercise 2.72(4)): the density
   operator of the §1.2 pure state is the Bloch state of the §1.2 Cartesian vector. This is the
-  content behind the state-level coincidence in `AxQM/NC/Ch2/Exercise2_72.lean`.
+  content behind the state-level coincidence in [upstream `AxQM/NC/Ch2/Exercise2_72.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch2/Exercise2_72.lean).
 
 The construction and its inverse (the density-operator correspondence) rest on
 two general matrix↔operator bridges, in

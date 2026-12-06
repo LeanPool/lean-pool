@@ -76,7 +76,7 @@ generator-bookkeeping reduction is not itself formalised here.
 
 This extends the `±1`-observable measurement family of `PauliMeasurement` /
 `EigenspaceCollapse`. The statement of Theorem 10.7 (the classical-simulability statement) is in
-`AxQM/NC/Ch10/Theorem10_7_GottesmanKnill.lean`.
+[upstream `AxQM/NC/Ch10/Theorem10_7_GottesmanKnill.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch10/Theorem10_7_GottesmanKnill.lean).
 -/
 
 @[expose] public section

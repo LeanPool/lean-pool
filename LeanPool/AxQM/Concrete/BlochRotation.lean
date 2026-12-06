@@ -36,7 +36,7 @@ is elsewhere.
 * `blochMatrix_conj_rotAxis` — the **Bloch-matrix form**: `R_n̂(θ) · ½(I + v·σ) · R_n̂(θ)ᴴ =
   ½(I + (R(θ)v)·σ)`, i.e. `R_n̂(θ) · blochMatrix v · R_n̂(θ)ᴴ = blochMatrix (rot3D n θ v)`. The
   identity part is fixed by unitarity (`R R† = I`) and the traceless part rotates; this is the
-  matrix identity the theorem of Exercise 4.6 (`AxQM/NC/Ch4/Exercise4_6.lean`) transports to states.
+  matrix identity the theorem of Exercise 4.6 ([upstream `AxQM/NC/Ch4/Exercise4_6.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_6.lean)) transports to states.
 * `rot3D_sq_sum` — a rotation **preserves the squared length** of the Bloch vector, proved
   algebraically from the conjugation identity (`(w·σ)² = ‖w‖² I` plus `R R† = R† R = I`), with no
   expansion of the Rodrigues formula. This keeps `rot3D n θ v` in the Bloch ball.
@@ -54,7 +54,7 @@ is elsewhere.
 `AxQM/Concrete/Pauli.lean`.)
 
 The physical statement of Exercise 4.6 — that `R_n̂(θ)` acting on the Bloch
-*state* rotates its Bloch vector — is in `AxQM/NC/Ch4/Exercise4_6.lean`, built on
+*state* rotates its Bloch vector — is in [upstream `AxQM/NC/Ch4/Exercise4_6.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_6.lean), built on
 `blochMatrix_conj_rotAxis` and `rot3D_sq_sum`.
 -/
 

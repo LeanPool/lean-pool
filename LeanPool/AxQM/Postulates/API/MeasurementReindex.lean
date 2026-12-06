@@ -22,7 +22,7 @@ untouched — the Born probability of a relabelled outcome `y` equals that of th
 This is the tool that lets a result proved for a measurement with `Fin r` outcomes be applied to
 a measurement whose outcomes are packaged as some other finite type: relabel the latter along the
 canonical `Fintype.equivFin` (or `finSuccEquiv`, …) and transport the Born probabilities. It is
-used in the HSW converse (`AxQM/NC/Ch12/Theorem12_8.lean`) to feed a product-state code's
+used in the HSW converse (`LeanPool/AxQM/NC/Ch12/Theorem8.lean`) to feed a product-state code's
 `Option (Fin K)`-valued decoder into the single-letterisation bound, which is phrased over
 `Fin (K + 1)` outcomes.
 

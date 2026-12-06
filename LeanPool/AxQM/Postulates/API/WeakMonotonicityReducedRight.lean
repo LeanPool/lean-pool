@@ -57,7 +57,7 @@ The proofs use the `partialTraceLeft` naturality (through the reshaping lemmas a
 `State.reducedRight_reducedLeft_congr_assoc` (`Postulates/API/SubadditivityReformulations`).
 
 Weak monotonicity is assembled from this together with the `reducedLeft` half in
-`AxQM/NC/Ch11/Exercise11_24.lean`.
+`LeanPool/AxQM/NC/Ch11/Exercise24.lean`.
 -/
 
 @[expose] public section

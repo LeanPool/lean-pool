@@ -77,7 +77,7 @@ over `{S T : QSystem}` like their `evolvePure` siblings.
   to the vector level where the sign is a scalar, reusing the raw-tensor-head homogeneity lemma
   `cnotGate_op_smul` (of `Postulates/API/CnotXBasis.lean`) to move the phase through `CNOT`.
 * **Reuse.**  The same Clifford conjugation facts recur throughout the stabiliser formalism of
-  Chapter 10.  Problem 4.6 itself is in `AxQM/NC/Ch4/Problem4_6.lean`.
+  Chapter 10.  Problem 4.6 itself is in [upstream `AxQM/NC/Ch4/Problem4_6.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Problem4_6.lean).
 -/
 
 @[expose] public section

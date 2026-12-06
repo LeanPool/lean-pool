@@ -52,7 +52,7 @@ Once `χ = S(P : S)`, N&C's Problem 12.1 follows from two facts:
 discarding a subsystem cannot increase mutual information
 (`State.vonNeumannMutualInfo_le_of_discard'`, part (1)) and a quantum operation on one factor
 cannot increase it (Theorem 11.15(3), part (2)); those parts, and the apparatus construction of
-part (3), are the subject of `AxQM/NC/Ch12/Problem12_1.lean`.
+part (3), are the subject of `LeanPool/AxQM/NC/Ch12/Problem1.lean`.
 -/
 
 @[expose] public section

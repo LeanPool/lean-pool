@@ -35,7 +35,7 @@ Two established facts are combined:
   `State.exists_weights_bornProb_true` (the eigenbasis-diagonal weighted-mass reduction) fed into
   the classical weighted small-set bound `Real.exists_sum_weighted_prod_le_of_sum_le_exp`, exactly
   as the direct part derives part (1). The same statement is `State.smallSubspace_bornProb_le` in
-  `AxQM/NC/Ch12/Theorem12_5.lean`.
+  `LeanPool/AxQM/NC/Ch12/Theorem5.lean`.
 
 The bridge between them is `Measurement.ofStarProjection` (the general two-outcome projector
 measurement, in `AxQM/Postulates/API/MeasurementModel.lean`): an arbitrary orthogonal (star)
@@ -70,7 +70,7 @@ The general two-outcome projector measurement `Measurement.ofStarProjection` use
 is defined beside its sibling `Measurement.ofOrthonormalBasisFiber` in
 `AxQM/Postulates/API/MeasurementModel.lean`. The direct part is in
 `AxQM/Postulates/API/SchumacherDirect.lean`; the iff of Theorem 12.6 is assembled from the two
-halves in `AxQM/NC/Ch12/Theorem12_6.lean`.
+halves in `LeanPool/AxQM/NC/Ch12/Theorem6.lean`.
 
 ## References
 

@@ -41,7 +41,7 @@ Pull out the phase `α = arg(det U)/2`; then `V := e^{-iα} • U` has `det V = 
 `n̂ = -w/‖w‖` (or `e_z` when `w = 0`, `V = ±I`, keeping `n̂` genuinely unit) matches the closed form
 `rotAxis_eq_of_unit` `cos(θ/2) I - i sin(θ/2) (n̂·σ)`, since `sin(θ/2) (n̂·σ) = -(w·σ)`. Finally
 `U = e^{iα} V`. The grounded physics reading is in
-`AxQM/NC/Ch4/Exercise4_8.lean`.
+[upstream `AxQM/NC/Ch4/Exercise4_8.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_8.lean).
 -/
 
 @[expose] public section

@@ -217,7 +217,7 @@ Composed with the average → maximum error bridge
 (`IsProductStateAvgAchievableRate.isProductStateAchievableRate_of_lt`) this yields the achievability
 direction `χ(E) ≤ C⁽¹⁾(E)` of the HSW theorem; the final `le_antisymm`
 with the converse `productStateCapacity_le_channelHolevoChi` is in
-`AxQM/NC/Ch12/Theorem12_8.lean`.  The channel `E` is an arbitrary state-map. -/
+`LeanPool/AxQM/NC/Ch12/Theorem8.lean`.  The channel `E` is an arbitrary state-map. -/
 theorem isProductStateAvgAchievableRate_of_lt_channelHolevoChi [Nonempty (State S)]
     {E : State S → State S} {R : ℝ} (hR : R < channelHolevoChi E) :
     IsProductStateAvgAchievableRate E R := by

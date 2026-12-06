@@ -79,6 +79,8 @@ noncomputable section
 
 namespace AxQM
 
+open QSystem.Iso (IsWireReindexing)
+
 /-- **The transported Problem 4.3(3) basis-change wire gate is the grounded gate on tower wire
 `t.rev`.** Transporting the register gate `pauliDiagWireEvolution (n+1) t a` (the diagonalising gate
 `pauliDiagGate a` on register wire `t`) onto the `(n+1)`-qubit control tower via the register bridge
@@ -132,7 +134,7 @@ theorem pauliDiagWireEvolution_circuitBudget (n : ℕ) (t : Fin (n + 1)) (a : Fi
     CircuitBudget (pauliDiagWireEvolution (n + 1) t a) 0 1 := by
   rw [← Evolution.congr_symm_congr (quditPowTower n) (pauliDiagWireEvolution (n + 1) t a),
     quditPowTower_congr_pauliDiagWireEvolution]
-  exact CircuitBudget.congr (quditPowTower n).symm
+  exact CircuitBudget.congr (IsWireReindexing.quditPowTower n).symm
     (qtowerSingleWire_circuitBudget n t.rev (pauliDiagGateEvolution a))
 
 /-- **The transported basis-change layer is the ordered product of single-wire gates on the tower.**
@@ -175,12 +177,12 @@ control tower via `quditPowTower_congr_pauliDiagLayer`, where it is the ordered 
 single-wire gates `qtowerSingleWire n t.rev (pauliDiagGateEvolution (g t))`, each budgeted `0 1` by
 `qtowerSingleWire_circuitBudget`; fold those with `CircuitBudget.listProd` (base
 `CircuitBudget.id_qtower`) to get `0 (n+1)`; then carry the budget back off the tower with
-`CircuitBudget.congr (quditPowTower n).symm` and `Evolution.congr_symm_congr`. -/
+`CircuitBudget.congr (IsWireReindexing.quditPowTower n).symm` and `Evolution.congr_symm_congr`. -/
 theorem pauliDiagLayer_circuitBudget (n : ℕ) (g : Fin (n + 1) → Fin 4) :
     CircuitBudget (pauliDiagLayer (n + 1) g) 0 (n + 1) := by
   rw [← Evolution.congr_symm_congr (quditPowTower n) (pauliDiagLayer (n + 1) g),
     quditPowTower_congr_pauliDiagLayer]
-  refine CircuitBudget.congr (quditPowTower n).symm ?_
+  refine CircuitBudget.congr (IsWireReindexing.quditPowTower n).symm ?_
   have hbud := CircuitBudget.listProd (CircuitBudget.id_qtower n)
     ((List.finRange (n + 1)).map
       (fun t => Evolution.qtowerSingleWire n t.rev (pauliDiagGateEvolution (g t))))

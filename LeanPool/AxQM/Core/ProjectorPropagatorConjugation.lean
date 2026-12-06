@@ -45,7 +45,7 @@ choice `ψ = H^{⊗n}|0⟩` (6.24) is the special case `W = H^{⊗n}`, `φ = |0�
   `⟨φ, W† v⟩ = ⟨W φ, v⟩` (`ContinuousLinearMap.adjoint_inner_right`) — no `exp`-conjugation lemma
   needed, since the closed form makes the conjugation a one-line vector computation.
 * **Reuse.** This is general theory about `PureState.projObservable`, independent of the search
-  oracle; it is applied to Figure 6.5 in Exercise 6.7 (`AxQM/NC/Ch6/Exercise6_7.lean`).
+  oracle; it is applied to Figure 6.5 in Exercise 6.7 ([upstream `AxQM/NC/Ch6/Exercise6_7.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch6/Exercise6_7.lean)).
 -/
 
 @[expose] public section

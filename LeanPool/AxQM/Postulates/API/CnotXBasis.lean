@@ -19,7 +19,7 @@ Helpers for Nielsen & Chuang **Exercise 4.20** (CNOT basis transformations):
 the operator-level action of `cnotGate` on tensor products of computational- and `X`-eigenbasis
 vectors, plus the identification of the Hadamard gate's action on the computational basis with
 the `|±⟩` states. The statements of Exercise 4.20 (the `±`-basis truth table and the
-reversed-CNOT circuit identity) are proved from them in `AxQM/NC/Ch4/Exercise4_20.lean`.
+reversed-CNOT circuit identity) are proved from them in [upstream `AxQM/NC/Ch4/Exercise4_20.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_20.lean).
 
 * `cnotGate_op_qubitBasisVec_tmul` — the operator form of the CNOT truth table on the two-qubit
   computational basis: `CNOT (|i⟩ ⊗ |j⟩) = |i⟩ ⊗ |j ⊕ i⟩`, at the vector level (the raw-`⊗ₜ`
@@ -70,7 +70,7 @@ vectors of `|±⟩ ⊗ |±⟩`. Each is proved by expanding both `X`-eigenvector
 basis (`qubitPlus_vec_eq_smul_add`/`qubitMinus_vec_eq_smul_add`), applying the CNOT truth table
 `cnotGate_op_qubitBasisVec_tmul` term by term through the raw-head linearity lemmas
 `cnotGate_op_add`/`cnotGate_op_smul`, and recombining. The theorems of
-`AxQM/NC/Ch4/Exercise4_20.lean` stating (4.24)–(4.27) use them through `PureState.ext`. -/
+[upstream `AxQM/NC/Ch4/Exercise4_20.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_20.lean) stating (4.24)–(4.27) use them through `PureState.ext`. -/
 
 /-- Vector-level form of N&C eq. (4.24): `CNOT(|+⟩ ⊗ |+⟩) = |+⟩ ⊗ |+⟩` at the vector level. -/
 theorem cnotGate_op_qubitPlus_qubitPlus_vec :

@@ -34,7 +34,7 @@ Everything here is `ℕ`/`ℝ` arithmetic and asymptotics (there is no quantum o
 gate-count function), mirroring `AxQM/Concrete/MultiControlledNotAsymptotics.lean` (the `Cⁿ(X)`
 `O(n²)` count). The physics
 consequence — that this many gates, each to precision `Δ = 1/p(n)`, approximates the QFT unitary to
-error `≤ qftControlledRkCount n · Δ` — is `AxQM/NC/Ch5/Exercise5_6.lean`, built on the Box
+error `≤ qftControlledRkCount n · Δ` — is [upstream `AxQM/NC/Ch5/Exercise5_6.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch5/Exercise5_6.lean), built on the Box
 4.1 chaining bound `Evolution.gateError_prod_le`.
 -/
 

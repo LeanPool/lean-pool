@@ -25,7 +25,7 @@ Nielsen & Chuang, *Quantum Computation and Quantum Information*, Exercise 4.46 (
 An n-qubit density matrix is described by 4ⁿ − 1 independent real parameters.
 
 This is a **linear-algebra parameter count**. The statement of Exercise 4.46 is in
-`AxQM/NC/Ch4/Exercise4_46.lean`.
+[upstream `AxQM/NC/Ch4/Exercise4_46.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_46.lean).
 
 ## The argument
 

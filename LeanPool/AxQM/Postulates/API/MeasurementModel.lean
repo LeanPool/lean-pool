@@ -58,7 +58,7 @@ measuring `Pₘ` after `U` gives outcome `m` with probability `tr(Eₘ ρ)` and 
   system's reduced state after a possible outcome `m` is `Eₘ(ρ)/tr(Eₘ(ρ))`.
 
 The statement of Exercise 8.9, for states, measurements and evolutions, is in
-`AxQM/NC/Ch8/Exercise8_9.lean`.
+[upstream `AxQM/NC/Ch8/Exercise8_9.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch8/Exercise8_9.lean).
 
 ## Construction of the unitary
 

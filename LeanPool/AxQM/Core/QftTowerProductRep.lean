@@ -53,7 +53,7 @@ turn the product of per-wire phases `∏_w e^{i2^{n-w}θ b_w}` into the single p
   *performs the quantum Fourier transform*: for a frequency `M/2ⁿ⁺¹` with a finite `(n+1)`-bit
   binary expansion the phase-estimation readout is exact. (For a prime dimension `p`, `ℓ/p` is
   *never* dyadic, so the Problem 5.1 readout is only a finite-precision estimate — its accuracy is
-  analysed in `AxQM/NC/Ch5/Problem5_1.lean`.)
+  analysed in [upstream `AxQM/NC/Ch5/Problem5_1.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch5/Problem5_1.lean).)
 
 The single-wire amplitude `⟨c|+_ψ⟩` is the lemma `qubitPhasePlus_inner_qubitBasis`
 (`AxQM/Postulates/API/PhasedPlus.lean`).

@@ -63,7 +63,7 @@ supremum a genuine maximum and yields the maximization property `le_productState
 achievable rate `≤ C⁽¹⁾(E)`). This is the crude *dimensional* bound `C⁽¹⁾(E) ≤ log d` (the Ex. 12.3
 route); the **tight** converse `C⁽¹⁾(E) ≤ χ(E)` — the Fano/Holevo/subadditivity argument, N&C eqs.
 (12.96)–(12.102) — is `productStateCapacity_le_channelHolevoChi`, stated in
-`AxQM/NC/Ch12/Theorem12_8.lean`.
+`LeanPool/AxQM/NC/Ch12/Theorem8.lean`.
 
 The channel `E` enters only as an arbitrary state-map `State S → State S`. The trivial zero-error
 decoder is `AxQM.certainMeasurement`; the `BddAbove` proof uses the distinguishability bound

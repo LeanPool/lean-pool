@@ -37,7 +37,7 @@ the check-matrix form
   "`U|ψ⟩` is stabilized by `U g U†`".
 
 The statement of Theorem 10.7 (classical simulability) is in
-`AxQM/NC/Ch10/Theorem10_7_GottesmanKnill.lean`.
+[upstream `AxQM/NC/Ch10/Theorem10_7_GottesmanKnill.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch10/Theorem10_7_GottesmanKnill.lean).
 -/
 
 @[expose] public section

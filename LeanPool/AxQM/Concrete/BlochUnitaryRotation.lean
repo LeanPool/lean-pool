@@ -22,7 +22,7 @@ sends the Bloch vector `r` to `R r`, where `R` is a **proper rotation** `R ∈ S
 cancels in the conjugation) double-covers the rotation group of the Bloch ball.
 
 This file develops the pure `2 × 2`/`3 × 3` matrix core; the statement for evolutions and states
-is in `AxQM/NC/Ch8/Exercise8_13.lean`.
+is in [upstream `AxQM/NC/Ch8/Exercise8_13.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch8/Exercise8_13.lean).
 
 ## What is formalized
 
@@ -42,7 +42,7 @@ is in `AxQM/NC/Ch8/Exercise8_13.lean`.
   (R r)` for every Bloch vector `r`.
 
 The physical statement — that unitary *evolution* rotates
-the Bloch *state*'s vector — is in `AxQM/NC/Ch8/Exercise8_13.lean`.
+the Bloch *state*'s vector — is in [upstream `AxQM/NC/Ch8/Exercise8_13.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch8/Exercise8_13.lean).
 
 ## Design notes
 

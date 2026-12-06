@@ -51,7 +51,7 @@ the Bloch affine-map representation of a unital qubit channel; (ii)'s non-member
 convex **extreme-point** / Choi-matrix analysis (the Landau–Streater argument). Neither is
 formalised here. This file proves the easy direction: every random-unitary channel is unital.
 
-The statement of Problem 8.3 is in `AxQM/NC/Ch8/Problem8_3.lean`. The helper
+The statement of Problem 8.3 is in [upstream `AxQM/NC/Ch8/Problem8_3.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch8/Problem8_3.lean). The helper
 `AxQM.isDensityOp_sum_prob_smul` (a probability-weighted sum of density operators is a
 density operator — the `n`-ary companion of the binary
 `ContinuousLinearMap.IsDensityOp.convex_combination`) is stated fully generally (over any complex
@@ -162,7 +162,7 @@ point, not linearity/complete-positivity. That is exactly what the easy directio
 applied only to the *linear* `RandomUnitaryChannel.apply`). A formalisation of the *converse* claim
 of Problem 8.3 must have its hypothesis range over a genuine (linear, completely-positive,
 trace-preserving) **channel** — a bundled object the library does not yet have (see
-`Problem8_3.lean`) — not over an arbitrary `I/d`-fixing state-map, or the ∀-statement would not be
+[upstream `Problem8_3.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch8/Problem8_3.lean)) — not over an arbitrary `I/d`-fixing state-map, or the ∀-statement would not be
 N&C's claim. -/
 def IsUnital [Nontrivial S.space] (f : State S → State S) : Prop :=
   f (maximallyMixedState S) = maximallyMixedState S

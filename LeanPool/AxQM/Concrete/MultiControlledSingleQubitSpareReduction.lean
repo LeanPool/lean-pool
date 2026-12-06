@@ -129,7 +129,7 @@ subset-controlled `NOT`s (each a `Toffoli`/`CNOT`/`NOT` product), and one subset
 the strictly smaller control set `S.erase c` (the induction hypothesis). This is the machine that
 discharges every Barenco recursion factor — the "recurse until every gate is a
 `Toffoli`/`CNOT`/single-qubit gate" step of Exercise 4.43
-(`AxQM/NC/Ch4/Exercise4_43.lean`). -/
+([upstream `AxQM/NC/Ch4/Exercise4_43.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_43.lean)). -/
 theorem exists_isToffoliOrSingleQubit_prod_eq_mcCtrlSingleQubit
     (enc : (Fin m → Fin 2) ≃ Fin d) {S : Finset (Fin m)} {j : Fin m} (hj : j ∉ S)
     (hspare : (insert j S).card < m) {U₀ : Matrix (Fin 2) (Fin 2) ℂ}

@@ -38,7 +38,7 @@ proves the two `2 × 2` matrix identities that pin those values.
 The corresponding operator identities are in
 `AxQM/Postulates/API/AxisAngleGateValues.lean`, and the grounded physics reading — that `H` and `S`,
 as quantum operations, *are* these rotations (the global phase being unobservable) — is in
-`AxQM/NC/Ch4/Exercise4_8.lean`.
+[upstream `AxQM/NC/Ch4/Exercise4_8.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_8.lean).
 -/
 
 @[expose] public section

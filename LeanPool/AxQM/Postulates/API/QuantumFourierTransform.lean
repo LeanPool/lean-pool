@@ -20,7 +20,7 @@ The concrete `d`-dimensional quantum Fourier transform matrix
 `Concrete.qftMatrix d` (Nielsen & Chuang eq. 5.2, `Fₖⱼ = (1/√d)·e^{2πijk/d}`, proved unitary in
 `AxQM/Concrete/QuantumFourierTransform.lean`) is promoted here to a genuine unitary `Evolution`
 of the qudit register `qudit d`, together with its action on computational-basis states, as used
-in Nielsen & Chuang **Problem 5.1** (`AxQM/NC/Ch5/Problem5_1.lean`).
+in Nielsen & Chuang **Problem 5.1** ([upstream `AxQM/NC/Ch5/Problem5_1.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch5/Problem5_1.lean)).
 
 ## What is formalised
 
@@ -54,7 +54,7 @@ in Nielsen & Chuang **Problem 5.1** (`AxQM/NC/Ch5/Problem5_1.lean`).
   phrased over `(quditBasis _).vec` so that the `(qudit d).space` instances stay consistent.
 * **General `d`.** The evolution, its unitarity, and the action all hold for every dimension
   `d ≥ 1`; Problem 5.1's restriction to `p` prime concerns only the *efficient gate-level circuit*,
-  documented (not formalised) in `AxQM/NC/Ch5/Problem5_1.lean`. The statements here are in full
+  documented (not formalised) in [upstream `AxQM/NC/Ch5/Problem5_1.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch5/Problem5_1.lean). The statements here are in full
   generality.
 -/
 

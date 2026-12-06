@@ -49,13 +49,14 @@ argument is **not used** in this library: the relative-entropy data-processing i
 Stinespring-dilated state is never full rank, so they do not compose into a channel DPI without a
 regularization/continuity development the library lacks. The proof instead follows N&C's
 *faithfulness-free* mutual-information / apparatus argument, whose χ-monotonicity engine is
-developed in **Problem 12.1** (`AxQM/NC/Ch12/Problem12_1.lean`): Part (1) χ
+developed in **Problem 12.1** (`LeanPool/AxQM/NC/Ch12/Problem1.lean`): Part (1) χ
 decreases under discarding a subsystem, Part (2) χ decreases under a quantum operation, Part (3)
 the measurement apparatus has `χ_M = H(X : Y)`. Their composition is `holevoBound_of_chi_monotone`
 (`H(X : Y) ≤ χ`).
 
 Theorem 12.1 and Problem 12.1 prove the *same* inequality, so `holevo_bound` uses
-`holevoBound_of_chi_monotone` from `AxQM/NC/Ch12/Problem12_1.lean` rather than re-proving it. The
+`holevoBound_of_chi_monotone` from `LeanPool/AxQM/NC/Ch12/Problem1.lean` rather than re-proving it.
+The
 proof is one step: unfold the explicit right-hand side to `State.holevoChi`
 (`State.holevoChi_def`, definitional), then apply `holevoBound_of_chi_monotone`.
 -/

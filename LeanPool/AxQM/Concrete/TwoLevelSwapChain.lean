@@ -50,7 +50,7 @@ pin down its permutation action on the endpoints:
 
 This reuses the existing `swapConj` / `swapPerm` lemmas. It is the shared first-stage lemma of the
 §4.5.2 two-level → single-qubit + `CNOT` reduction used by Exercise 4.43's `n`-qubit lift; the
-statement of Exercise 4.43 is in `AxQM/NC/Ch4/Exercise4_43.lean`.
+statement of Exercise 4.43 is in [upstream `AxQM/NC/Ch4/Exercise4_43.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_43.lean).
 -/
 
 @[expose] public section

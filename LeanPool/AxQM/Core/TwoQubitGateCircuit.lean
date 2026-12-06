@@ -70,7 +70,7 @@ turning "the Fredkin gate can be built from at most `n` two-qubit gates" into th
 * **Statements.** Every declaration's statement names only gates (`Evolution` and its monoid
   `comp`/`1`, `controlledUnitary`, `Evolution.onLeft`/`onRight`) and plain `List`/`ℕ` data. The
   gates it composes are in `AxQM/Postulates/API/`; Exercise 4.25 itself is in
-  `AxQM/NC/Ch4/Exercise4_25.lean`.
+  [upstream `AxQM/NC/Ch4/Exercise4_25.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_25.lean).
 * **Why these constructors (an honest, non-ad-hoc alphabet).** Reading Figure 4.8 (Exercise 4.21,
   `ccontrolledUnitaryCircuit`) shows its five gates are *already* `pair`s and `ctrl`s:
   `(controlledUnitary V).onRight qubit` is a `pair`, and the `controlledUnitary (_.onLeft/onRight

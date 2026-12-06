@@ -35,7 +35,7 @@ value at `0` (`rotYGate_zero`/`rotZGate_zero`), and the `X`-conjugation
 * `controlledUnitary_rotZGate` — the reduced controlled-`R_z` construction
   `C(R_z(θ)) = (1 ⊗ R_z(θ/2)) · CNOT · (1 ⊗ R_z(-θ/2)) · CNOT`, the `R_z` analogue of
   `controlledUnitary_rotYGate`, obtained from `controlledUnitary_cnot_conj_cnot`. It is the helper
-  behind the controlled-`R_x` construction (N&C Exercise 4.23, `NC/Ch4/Exercise4_23.lean`).
+  behind the controlled-`R_x` construction (N&C Exercise 4.23, [upstream `NC/Ch4/Exercise4_23.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_23.lean)).
 
 The `R_y`/`R_z` algebra is the reason the reduction to two single-qubit gates works for these axes:
 with `A = R_a(θ/2)`, `B = R_a(-θ/2)`, `A · B = R_a(0) = I` and

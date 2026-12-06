@@ -18,7 +18,7 @@ public import LeanPool.AxQM.Concrete.HadamardRotation
 The operator-level content of Nielsen & Chuang, Exercise 4.4: the Hadamard gate `H` equals the
 product `R_x(π/2) R_z(π/2) R_x(π/2)` of `x`- and `z`-rotation gates, up to the global phase
 `e^{iπ/2}`. This is the operator-level statement; the statement that `H` and the rotation
-product induce the *same state evolution* is in `AxQM/NC/Ch4/Exercise4_4.lean`.
+product induce the *same state evolution* is in [upstream `AxQM/NC/Ch4/Exercise4_4.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_4.lean).
 
 ## What is formalised
 

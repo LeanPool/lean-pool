@@ -50,12 +50,12 @@ conjugation.
 
 ## Relation to other files
 
-The statement of Exercise 8.13 is in `AxQM/NC/Ch8/Exercise8_13.lean`; compare Exercises 8.11 and
+The statement of Exercise 8.13 is in [upstream `AxQM/NC/Ch8/Exercise8_13.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch8/Exercise8_13.lean); compare Exercises 8.11 and
 8.12 and Theorem 8.3. The mathematics — the `SU(2) → SO(3)` homomorphism and its norm preservation —
 is entirely in `AxQM/Concrete/BlochUnitaryRotation.lean`; this file only *transports* the concrete
 conjugation identity `Concrete.blochMatrix_conj_unitary` across `Matrix.toEuclideanCLM` to the
 operator channel, matching it to `blochState`'s operator via `State.ext` (the same route as
-`AxQM/NC/Ch4/Exercise4_6.lean`; compare `rotAxisGate` / `BlochRotationGate`).
+[upstream `AxQM/NC/Ch4/Exercise4_6.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_6.lean); compare `rotAxisGate` / `BlochRotationGate`).
 
 ## Design notes
 

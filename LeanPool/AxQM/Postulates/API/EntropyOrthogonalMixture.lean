@@ -44,7 +44,8 @@ This file supplies the shared "if" direction in two forms:
 
 ## Main results
 
-The statement of Theorem 11.8 is in `AxQM/NC/Ch11/Theorem11_8.lean`; the declarations are here.
+The statement of Theorem 11.8 is in `LeanPool/AxQM/NC/Ch11/Theorem8.lean`; the declarations are
+here.
 
 * `AxQM.State.mix_op_eq_sum_sigma_rankOne` — the shared operator bridge: a mixture of
   states with rank-one decompositions is the single `Σ`-indexed rank-one sum with weights `pᵢ wᵢₖ`.

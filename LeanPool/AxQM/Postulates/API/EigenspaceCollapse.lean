@@ -19,7 +19,7 @@ Exercise 4.34 (`measureObservableCircuit U = (H ⊗ 1) · C(U) · (H ⊗ 1)`) co
 `|ψ⟩` into one of the two eigenspaces of `U`, with the single ancilla qubit as the classical
 indicator of which eigenspace. This file supplies the pieces that Exercise 4.34 did not need — the
 `−1`-outcome collapse state, and the fact that *both* collapsed states are genuine `±1` eigenstates
-of `U` — used in the statement of the collapse in `AxQM/NC/Ch5/Exercise5_9.lean`.
+of `U` — used in the statement of the collapse in [upstream `AxQM/NC/Ch5/Exercise5_9.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch5/Exercise5_9.lean).
 
 ## What is formalised
 
@@ -52,7 +52,7 @@ probability `‖Mᵢ|ψ⟩‖²`, and collapses the target onto `postMeasPlus`/`
 eigenstate of `U` — one of the two eigenspaces.
 
 The circuit's deterministic action on a `±1` eigenstate input, with the indicator flagging the
-eigenvalue, is stated in `AxQM/NC/Ch5/Exercise5_9.lean`.
+eigenvalue, is stated in [upstream `AxQM/NC/Ch5/Exercise5_9.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch5/Exercise5_9.lean).
 -/
 
 @[expose] public section

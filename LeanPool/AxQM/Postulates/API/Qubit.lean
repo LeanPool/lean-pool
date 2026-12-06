@@ -324,7 +324,7 @@ The `X`/`Y`/`Z` observables act on the six normalized Pauli eigenvectors of Exer
 (`Concrete.xPlus`/…) as multiplication by `±1`, obtained from the concrete matrix eigenvalue
 equations `Concrete.pauli*_mulVec_*` through the `_apply_toLp` bridges above. The `−1` cases state
 the eigenvalue as `((-1 : ℝ) : ℂ)` so that each feeds `Observable.hasEigenstate_of_smul` directly in
-`AxQM/NC/Ch4/Exercise4_1.lean` (which reads the eigenvalue as a real `μ`). -/
+`LeanPool/AxQM/NC/Ch4/Exercise1.lean` (which reads the eigenvalue as a real `μ`). -/
 
 /-- `X |+⟩ = |+⟩`: `X`'s `+1` operator eigenvalue equation on `Concrete.xPlus`. -/
 theorem pauliXObservable_apply_xPlus :

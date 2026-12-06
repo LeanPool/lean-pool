@@ -24,7 +24,7 @@ product `A X B X C` (of `y`/`z`-rotation gates and the Pauli-`X` gate) up to the
 `α = π/2`,  `A = R_y(π/4)`,  `B = R_y(-π/4) R_z(-π/2)`,  `C = R_z(π/2)`.
 
 This is the operator-level statement; the statement that `H` and the ABC gate product induce the
-*same state evolution* is in `AxQM/NC/Ch4/Exercise4_12.lean`.
+*same state evolution* is in [upstream `AxQM/NC/Ch4/Exercise4_12.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_12.lean).
 
 ## What is formalised
 

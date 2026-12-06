@@ -41,7 +41,7 @@ density operator iff their subnormalized vectors are related by a unitary matrix
   equal-size ensembles have equal density operators iff they are `UnitarilyRelated`.
 
 The statement of Theorem 2.6, `Ensemble.toState_eq_iff_unitarilyRelated`, for ensembles and
-states, is in `AxQM/NC/Ch2/Theorem2_6.lean`.
+states, is in `LeanPool/AxQM/NC/Ch2/Theorem6.lean`.
 
 The mathematical core — the vector-family biconditional
 `InnerProductSpace.sum_rankOne_self_eq_iff_exists_mem_unitaryGroup` — lives in

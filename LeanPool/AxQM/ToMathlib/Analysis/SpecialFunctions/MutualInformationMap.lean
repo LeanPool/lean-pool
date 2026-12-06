@@ -54,7 +54,7 @@ The gap `2 log 2 − log 2 = log 2 > 0` is a full bit: superadditivity fails. (C
 
 This is pure classical information theory — it quantifies over functions `p : Ω → ℝ` and
 `f : Ω → β`, building on the `Real.entropyMap` development. The statement of Exercise 11.9 is in
-`AxQM/NC/Ch11/Exercise11_9.lean`.
+[upstream `AxQM/NC/Ch11/Exercise11_9.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch11/Exercise11_9.lean).
 
 N&C measure entropy in *bits* (base-2 logarithm); the library measures it in *nats* (natural
 logarithm). The failure is a strict inequality whose gap is `log b 2 > 0` in any base `b > 1`, so

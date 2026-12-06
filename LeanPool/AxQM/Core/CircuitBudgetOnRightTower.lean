@@ -39,7 +39,7 @@ Its Problem 4.1 use: with `E = D = diagPhase (computablePhaseAngle (n+1))` and t
 `CircuitBudget (I_A ⊗ D) 0 (n+1)` — the `n` single-qubit phase gates of the `2T + n` count, now on
 the *full* input⊗ancilla register, which is then composed with the oracle's `2T`
 Toffoli gates (`diagPhase_computablePhaseAngle_onRight_circuitBudget` in
-`AxQM/NC/Ch4/Problem4_1.lean`).
+[upstream `AxQM/NC/Ch4/Problem4_1.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Problem4_1.lean)).
 -/
 
 @[expose] public section
@@ -47,6 +47,8 @@ Toffoli gates (`diagPhase_computablePhaseAngle_onRight_circuitBudget` in
 open scoped InnerProductSpace TensorProduct
 
 namespace AxQM
+
+open QSystem.Iso (IsWireReindexing)
 
 noncomputable section
 
@@ -72,7 +74,8 @@ theorem CircuitBudget.onRight_qtower {R : QSystem} {E : Evolution R} {t s : ℕ}
   | succ k ih =>
       change CircuitBudget (E.onRight (qubit ⊗ qtower k qubit)) t s
       rw [← Evolution.congr_assoc_onRight_onRight E qubit (qtower k qubit)]
-      exact CircuitBudget.congr _ ih.onRight
+      exact CircuitBudget.congr (IsWireReindexing.assoc qubit (qtower k qubit) R)
+        ih.onRight
 
 end
 

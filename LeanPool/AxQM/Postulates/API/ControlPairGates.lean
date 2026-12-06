@@ -28,7 +28,7 @@ gate on *any* of the three wire pairs.
 ## Why this file exists (Nielsen & Chuang Exercise 4.25, part 4)
 
 Exercise 4.25 part (3) builds the Fredkin gate from **six** two-qubit gates (formalised in
-`Core.FredkinTwoQubitCircuit` / `NC/Ch4/Exercise4_25.lean`) and part (4) asks for an even simpler
+`Core.FredkinTwoQubitCircuit` / [upstream `NC/Ch4/Exercise4_25.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_25.lean)) and part (4) asks for an even simpler
 construction using only **five** two-qubit gates — the Smolin–DiVincenzo result. The five-gate
 circuit is *not* expressible in the part-1–3 alphabet `TwoQubitGate3`, whose control-pair gates are
 restricted to *controlled single-qubit* gates (`ctrl t g`): with only controlled-unitary gates on

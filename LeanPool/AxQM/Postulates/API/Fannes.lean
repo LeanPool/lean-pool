@@ -17,7 +17,7 @@ public import LeanPool.AxQM.ToMathlib.Analysis.InnerProductSpace.MirskyInequalit
 
 This file isolates the shared analytic core of Nielsen & Chuang's Theorem 11.6 (Fannes'
 inequality), so that both the main bound (eq. (11.44)) and the weaker unconditional bound
-(eq. (11.45)) — assembled in `AxQM/NC/Ch11/Theorem11_6.lean` — apply it rather than each
+(eq. (11.45)) — assembled in `LeanPool/AxQM/NC/Ch11/Theorem6.lean` — apply it rather than each
 re-deriving it.
 
 The core, `State.abs_vonNeumannEntropy_sub_le_sum_abs_eigenvalues_diff`, bounds the entropy
@@ -37,7 +37,8 @@ hypothesis `‖ρ.op − σ.op‖₁ ≤ 1` gives, via Mirsky's inequality (`Δ 
 total-variation bound `|rᵢ − sᵢ| ≤ Δ/2` (both spectra sum to `1`), the per-eigenvalue estimate
 `|rᵢ − sᵢ| ≤ Δ/2 ≤ 1/2` that the continuity kernel `Real.abs_negMulLog_sub_le` requires.
 
-The bounds where `Δ` is controlled by the `traceDistance` are in `AxQM/NC/Ch11/Theorem11_6.lean`.
+The bounds where `Δ` is controlled by the `traceDistance` are in
+`LeanPool/AxQM/NC/Ch11/Theorem6.lean`.
 
 ## Main results
 
@@ -70,7 +71,8 @@ spectra `r, s`, if the trace norm `‖ρ.op − σ.op‖₁ ≤ 1` then, writing
 `|S(ρ) − S(σ)| ≤ Δ · log d + η(Δ)`,
 
 where `d = finrank ℂ S.space` and `η = Real.negMulLog`. This is the step both Fannes bounds share;
-they differ only in how the final `η(Δ)` term is bounded (see `AxQM/NC/Ch11/Theorem11_6.lean`).
+they differ only in how the final `η(Δ)` term is bounded (see
+`LeanPool/AxQM/NC/Ch11/Theorem6.lean`).
 
 The proof: `S(ρ) = ∑ᵢ η(rᵢ)`, `S(σ) = ∑ᵢ η(sᵢ)`
 (`ContinuousLinearMap.vonNeumannEntropy_eq_entropy_eigenvalues_of_finrank_eq`); Mirsky's inequality

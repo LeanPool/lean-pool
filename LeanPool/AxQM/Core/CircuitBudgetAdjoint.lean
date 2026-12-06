@@ -177,9 +177,9 @@ theorem CircuitBudget.adjoint {E : Evolution S} {t s : ℕ} (h : CircuitBudget E
   | comp hE hF ihE ihF =>
       rw [Evolution.adjoint_comp]
       simpa only [Nat.add_comm] using ihF.comp ihE
-  | congr e hE ih =>
+  | congr he hE ih =>
       rw [Evolution.congr_adjoint]
-      exact CircuitBudget.congr e ih
+      exact CircuitBudget.congr he ih
   | mono hE ht hs ih => exact ih.mono ht hs
 
 end AxQM

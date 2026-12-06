@@ -40,10 +40,10 @@ The exercise is assembled from the following results:
 
 * the marginal-of-a-product facts `isPure_reducedLeft_toState_tmul` /
   `isPure_reducedRight_toState_tmul` (`ρᴬ = |a⟩⟨a|`, `ρᴮ = |b⟩⟨b|`) —
-  `AxQM/NC/Ch2/Exercise2_74.lean`;
+  `LeanPool/AxQM/NC/Ch2/Exercise74.lean`;
 * the Schmidt-number/rank bridges `schmidtNumber_eq_rank_reducedLeft` /
   `schmidtNumber_eq_rank_reducedRight` (Problem 2.2(1) and its right mirror) —
-  `AxQM/NC/Ch2/Problem2_2.lean`;
+  `LeanPool/AxQM/NC/Ch2/Problem2.lean`;
 * the general facts `one_le_schmidtNumber` (`Sch(ψ) ≥ 1`) and `State.rank_eq_one_of_isPure`
   (a pure state has rank `1`) — `AxQM/Postulates/API/SchmidtNumber.lean`;
 * the pure linear-algebra lemma `TensorProduct.exists_tmul_of_finrank_range_matricize_le_one`

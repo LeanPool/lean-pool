@@ -57,7 +57,7 @@ antitonicity lever needs the reference operator `pᵢ • ρᵢ` strictly positi
 is the *faithful* form of Nielsen–Chuang Theorem 11.10 under the finite-branch faithfulness
 convention. The general (possibly rank-deficient) case and the equality condition (orthogonal
 supports) are handled in
-`AxQM/NC/Ch11/Theorem11_10.lean`.
+`LeanPool/AxQM/NC/Ch11/Theorem10.lean`.
 -/
 
 @[expose] public section

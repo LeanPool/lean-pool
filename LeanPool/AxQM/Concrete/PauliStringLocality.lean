@@ -33,7 +33,7 @@ The heart of N&C's argument is a *counting* fact: there are only polynomially ma
 which `≤ c` of the `n` particles a term acts on. This file makes that precise and proves the
 polynomial bound; the statement that these `g` index genuine Hamiltonian terms
 `pauliStringHamiltonian g (h g)` (`Observable`s on the register `qudit (2ⁿ)`) is in
-`AxQM/NC/Ch4/Exercise4_48.lean`.
+[upstream `AxQM/NC/Ch4/Exercise4_48.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_48.lean).
 
 Everything here is stated for raw index/combinatorial data (`Fin n → Fin 4`, `Finset`,
 `Concrete.pauliString`).

@@ -69,6 +69,8 @@ noncomputable section
 
 namespace AxQM
 
+open QSystem.Iso (IsWireReindexing)
+
 /-- **A placed `Toffoli`/`CNOT`/`NOT` is one `≤ 2`-control gate.** For a control set `S` with at
 most two wires (`S.card ≤ 2`) and target `t ∉ S`, the placed multiply-controlled `NOT`
 `Evolution.placedMcNot S t ht` on the flat register `qubit ^⊗ₛ m` has budget
@@ -112,7 +114,7 @@ wire-by-wire (`CircuitBudget.listProd_twoControl`) — the tower counterpart, fo
 of the single-qubit wire leaf `qtowerSingleWire_circuitBudget`. -/
 theorem mcNotTowerGate_circuitBudget {n : ℕ} (S : Finset (Fin (n + 1))) (t : Fin (n + 1))
     (ht : t ∉ S) (hcard : S.card ≤ 2) : CircuitBudget (mcNotTowerGate n S t ht) 1 0 :=
-  CircuitBudget.congr (qtowerQubitTensorPow n).symm
+  CircuitBudget.congr (IsWireReindexing.qtowerQubitTensorPow n).symm
     (Evolution.placedMcNot_circuitBudget S t ht hcard)
 
 /-- **A product of `≤ 2`-control gates costs one gate per factor.** If every gate in a list `l` has

@@ -132,7 +132,7 @@ where `σ_M = σ_{M₁} ⊗ ⋯ ⊗ σ_{Mₙ}` is the memoryless product output 
   `channelHolevoChi_le_productStateCapacity`.
 
 The channel `E` enters only as an arbitrary state-map `State S → State S`.  The proofs use the
-Holevo bound `holevoBound_of_chi_monotone` (`AxQM/NC/Ch12/Problem12_1.lean`) and the entropy
+Holevo bound `holevoBound_of_chi_monotone` (`LeanPool/AxQM/NC/Ch12/Problem1.lean`) and the entropy
 subadditivity `State.vonNeumannEntropy_le_reducedLeft_add_reducedRight`
 (`AxQM/NC/Ch11/Subadditivity.lean`).
 -/

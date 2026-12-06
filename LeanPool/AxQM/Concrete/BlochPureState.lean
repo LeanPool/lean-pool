@@ -40,7 +40,7 @@ Bloch vector **coincides** with the mixed-state Bloch vector of part (1): the de
   (blochSphereVector θ φ)`, i.e. `½(I + r_vec·σ_vec)` with `r_vec` the §1.2 vector.
 
 The state-level coincidence `|ψ⟩ = blochState r` for the pure state `PureState qubit` is in
-`AxQM/Postulates/API/BlochState.lean` and `AxQM/NC/Ch2/Exercise2_72.lean`.
+`AxQM/Postulates/API/BlochState.lean` and [upstream `AxQM/NC/Ch2/Exercise2_72.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch2/Exercise2_72.lean).
 
 ## Design notes
 

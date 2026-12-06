@@ -31,7 +31,7 @@ and — the crux — the operator commutation that N&C's Exercise 4.35 turns on.
 
 The two physical readings — the measurement statistics and the post-measurement state agree between
 "apply `C(U)` then measure the control" and "measure the control then apply the classical gate" —
-are the theorems in `AxQM/NC/Ch4/Exercise4_35.lean`, obtained by
+are the theorems in [upstream `AxQM/NC/Ch4/Exercise4_35.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_35.lean), obtained by
 feeding this commutation to the engine.
 
 ## Proof of the commutation

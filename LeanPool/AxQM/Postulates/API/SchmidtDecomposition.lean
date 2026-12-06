@@ -33,7 +33,7 @@ equivalent (drop/append zero terms). N&C proves the equal-dimension case (leavin
 case to Exercise 2.76); we prove it for **arbitrary** dimensions of `S` and `T`, which is more
 general, not a weakening.
 
-The statement of Theorem 2.7 is in `AxQM/NC/Ch2/Theorem2_7.lean`.
+The statement of Theorem 2.7 is in [upstream `AxQM/NC/Ch2/Theorem2_7.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch2/Theorem2_7.lean).
 
 ## Proof
 
@@ -149,7 +149,7 @@ decomposition's index to match the other. So the predicate is a faithful renderi
 Schmidt coefficients", neither stronger nor weaker.
 
 It is the hypothesis of `PureState.exists_evolution_tmul_of_sameSchmidtCoeffs`
-(`AxQM/NC/Ch2/Exercise2_80.lean`). -/
+([upstream `AxQM/NC/Ch2/Exercise2_80.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch2/Exercise2_80.lean)). -/
 def PureState.SameSchmidtCoeffs (ψ φ : PureState (S ⊗ T)) : Prop :=
   ∃ (n : ℕ) (l : Fin n → ℝ) (a a' : Fin n → S.space) (b b' : Fin n → T.space),
     (∀ i, 0 < l i) ∧ Orthonormal ℂ a ∧ Orthonormal ℂ b ∧ Orthonormal ℂ a' ∧ Orthonormal ℂ b' ∧

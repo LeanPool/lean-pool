@@ -36,7 +36,7 @@ axis of `H` and `rotZGate` (`AxQM/Postulates/API/PiEighthGate.lean`) for the `e_
 
 The operator statements keep the explicit phase; the physically observable channel reading — that
 `H` and `S` *are* these rotations, the phase being unobservable — is in
-`AxQM/NC/Ch4/Exercise4_8.lean`.
+[upstream `AxQM/NC/Ch4/Exercise4_8.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_8.lean).
 -/
 
 @[expose] public section

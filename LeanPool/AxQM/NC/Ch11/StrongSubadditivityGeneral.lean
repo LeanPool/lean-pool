@@ -35,7 +35,8 @@ alone cannot reach them.
 The removal of faithfulness is a **perturbation/limiting** argument (below), continuous in the trace
 distance via Fannes' inequality. The continuity corollary
 `State.tendsto_vonNeumannEntropy_of_tendsto_traceDistance` is in
-`AxQM/NC/Ch11/Theorem11_10.lean` (it uses the Fannes bound of `AxQM/NC/Ch11/Theorem11_6.lean`).
+`LeanPool/AxQM/NC/Ch11/Theorem10.lean` (it uses the Fannes bound of
+`LeanPool/AxQM/NC/Ch11/Theorem6.lean`).
 The perturbation proof mirrors that of the sibling `State.vonNeumannEntropy_mix_le'`.
 
 ## Proof

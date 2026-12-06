@@ -21,7 +21,7 @@ decomposition) but using `R_x` instead of `R_z`: every single-qubit unitary `U` 
 `U = e^{iα} R_x(β) R_y(γ) R_x(δ)`
 
 for some real `α, β, γ, δ`. The statement of Exercise 4.10 is `exists_xy_decomposition`, in
-`AxQM/NC/Ch4/Exercise4_10.lean`.
+[upstream `AxQM/NC/Ch4/Exercise4_10.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_10.lean).
 
 ## What is formalised
 

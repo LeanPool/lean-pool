@@ -49,9 +49,9 @@ state `ψ` in direction `e i` as the inner product `⟪(e i).vec, ψ.vec⟫`.
 
 * **Basis as a family of pure states.** Representing the basis as `ι → PureState S` (rather than a
   Mathlib `OrthonormalBasis` of the underlying space `↑S`) lets the statements in
-  `AxQM/NC/Ch2/Exercise2_65.lean` mention only `PureState` and this predicate. It is also the more
+  [upstream `AxQM/NC/Ch2/Exercise2_65.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch2/Exercise2_65.lean) mention only `PureState` and this predicate. It is also the more
   physical reading of "a basis of states". The two theorems of Exercise 2.65, stated with
-  `RelativePhaseEquiv`, are in `AxQM/NC/Ch2/Exercise2_65.lean`.
+  `RelativePhaseEquiv`, are in [upstream `AxQM/NC/Ch2/Exercise2_65.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch2/Exercise2_65.lean).
 -/
 
 @[expose] public section

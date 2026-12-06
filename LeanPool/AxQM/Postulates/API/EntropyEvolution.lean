@@ -29,7 +29,7 @@ interaction `U` on `B ⊗ C` with a pure ancilla, and uses that this *local* uni
 the joint entropy `S(A,B,C)` nor the marginal entropy `S(B,C)`, so the mutual information `S(A:B,C)`
 is preserved. Both of those invariances are instances of the lemma below (applied to the joint state
 and to the `B ⊗ C`-marginal). The full Theorem 11.15(3) is
-`State.vonNeumannMutualInfo_dilatedChannelOnRight_le` in `AxQM/NC/Ch11/Theorem11_15.lean`.
+`State.vonNeumannMutualInfo_dilatedChannelOnRight_le` in `LeanPool/AxQM/NC/Ch11/Theorem15.lean`.
 -/
 
 @[expose] public section

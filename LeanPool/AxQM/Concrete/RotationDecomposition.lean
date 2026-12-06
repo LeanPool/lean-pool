@@ -61,7 +61,7 @@ single-qubit operations (Corollary 4.2 and §4.3).
   two "dependent" entries `U₁₁, U₀₁` from their closed forms rather than from `arg U₁₁`, `arg U₀₁`
   directly — avoiding the mod-`2π` ambiguity of `Complex.arg` on a product.
 
-The statement of Theorem 4.1 is `exists_zy_decomposition`, in `AxQM/NC/Ch4/Theorem4_1.lean`.
+The statement of Theorem 4.1 is `exists_zy_decomposition`, in [upstream `AxQM/NC/Ch4/Theorem4_1.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Theorem4_1.lean).
 -/
 
 @[expose] public section

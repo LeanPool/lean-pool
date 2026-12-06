@@ -24,7 +24,7 @@ Completeness of the composite family is exactly the two given completeness relat
 `Measurement (κ × μ) S` — this is the exercise's construction. The two physical-equivalence
 statements (the joint Born probability factorizes as `p(l,m) = p(l)·p(m∣l)`, and the cascade
 post-measurement state equals the sequential one) are the theorems in
-`AxQM/NC/Ch2/Exercise2_57.lean`, built on the identities here.
+[upstream `AxQM/NC/Ch2/Exercise2_57.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch2/Exercise2_57.lean), built on the identities here.
 -/
 
 @[expose] public section

@@ -28,7 +28,7 @@ For a bipartite pure state `|ψ⟩`, `distillableEntanglement ρ_ψ` (`ρ_ψ` it
 operational amount of entanglement, in nats, extractable from copies of `|ψ⟩` as Bell states by
 LOCC. The **optimality** upper bound `distillableEntanglement ρ ≤ S(ρ)` — the content of N&C
 Exercise 12.23 — needs Fannes' inequality and is the subject of
-`AxQM/NC/Ch12/Exercise12_23.lean`; here we prove only the crude, Fannes-free
+[upstream `AxQM/NC/Ch12/Exercise12_23.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch12/Exercise12_23.lean); here we prove only the crude, Fannes-free
 well-definedness.
 
 ## Well-definedness (Fannes-free)

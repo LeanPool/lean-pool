@@ -56,8 +56,8 @@ Finally it asks for an explicit matrix for `H^{⊗2}`.
   formalisation of **Nielsen & Chuang, Exercise 2.51** (`H` is unitary, `Hᴴ H = I`), a one-line
   consequence of Hermiticity and the involution via `Matrix.IsHermitian.mem_unitaryGroup`.
 
-These are the statements of N&C Exercises 2.33 and 2.51 (`AxQM/NC/Ch2/Exercise2_33.lean` and
-`AxQM/NC/Ch2/Exercise2_51.lean`). The Hadamard gate `hadamardGate : Evolution qubit`, built on
+These are the statements of N&C Exercises 2.33 and 2.51 ([upstream `AxQM/NC/Ch2/Exercise2_33.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch2/Exercise2_33.lean) and
+[upstream `AxQM/NC/Ch2/Exercise2_51.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch2/Exercise2_51.lean)). The Hadamard gate `hadamardGate : Evolution qubit`, built on
 `hadamardC_mem_unitaryGroup`, is in `AxQM/Postulates/API/HadamardGate.lean`.
 
 ## Design notes

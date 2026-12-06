@@ -51,7 +51,7 @@ file proves that the two ways of computing the `S(A)`- and `S(B)`-marginals agre
 Every statement here carries the faithfulness hypothesis `IsStrictlyPositive ρ.op`, the finite,
 real-valued requirement inherited from the strong-subadditivity theorem and Problem 11.4's
 conditional strong subadditivity that they descend from. The statement of Theorem 11.15 is in
-`AxQM/NC/Ch11/Theorem11_15.lean`.
+`LeanPool/AxQM/NC/Ch11/Theorem15.lean`.
 
 Reformulation (1) is stated *inline* over von Neumann entropy differences rather than through the
 conditional entropy `State.condVonNeumannEntropy`; its LHS/RHS are exactly `S(A|B,C)` and `S(A|B)`

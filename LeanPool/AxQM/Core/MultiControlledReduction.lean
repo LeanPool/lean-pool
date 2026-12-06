@@ -26,7 +26,7 @@ Figure 4.8, expresses an `(m+1)`-control gate on `V²` in terms of
 
 Iterating the step (each level introduces a fresh square root `Vⱼ² = Vⱼ₋₁`) unfolds `Cⁿ(U)` all the
 way down to single-qubit controlled gates and multiply-controlled `NOT`s — the no-work-qubit
-construction of Exercise 4.28 (assembled, for `n = 5`, in `NC/Ch4/Exercise4_28.lean`).
+construction of Exercise 4.28 (assembled, for `n = 5`, in [upstream `NC/Ch4/Exercise4_28.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_28.lean)).
 
 ## What is formalised
 

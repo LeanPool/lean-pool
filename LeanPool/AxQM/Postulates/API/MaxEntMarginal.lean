@@ -32,7 +32,7 @@ Exercise 12.23): distilling copies of `|ψ⟩` produces, with fidelity → 1, a 
 `μ` with `μ.IsMaxEntMarginal K` — i.e. close to `K`-dimensional maximal entanglement.
 
 Here `State.rank` is `finrank ℂ` of the range of the density operator. The predicate is used in
-the statement of Exercise 12.23 (`AxQM/NC/Ch12/Exercise12_23.lean`).
+the statement of Exercise 12.23 ([upstream `AxQM/NC/Ch12/Exercise12_23.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch12/Exercise12_23.lean)).
 -/
 
 @[expose] public section

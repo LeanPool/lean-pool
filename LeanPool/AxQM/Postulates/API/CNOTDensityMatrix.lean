@@ -57,7 +57,7 @@ describes.
   (`Evolution.adjoint_comp_self`): `CNOT†|c,t⟩ = CNOT†(CNOT|c,t⊕c⟩) = |c,t⊕c⟩` since `(t⊕c)⊕c = t`.
   This sidesteps computing the adjoint of the underlying operator (equivalently, `CNOT`'s
   self-adjointness).
-* The statement of Exercise 4.19 is in `AxQM/NC/Ch4/Exercise4_19.lean`; compare `Exercise4_16`
+* The statement of Exercise 4.19 is in [upstream `AxQM/NC/Ch4/Exercise4_19.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_19.lean); compare `Exercise4_16`
   (the two-qubit *gate* matrix).
 -/
 

@@ -25,7 +25,7 @@ matrix/vector level it records two families of identities, at the six equator/po
 
 Everything is stated for raw matrix/vector data (`Fin 2 → ℂ`, `Fin 3 → ℝ`, `Concrete.blochKet`,
 `Concrete.blochSphereVector`, the eigenvectors `xPlus`/`…`). Exercise 4.1
-(`AxQM/NC/Ch4/Exercise4_1.lean`) builds on these identities.
+(`LeanPool/AxQM/NC/Ch4/Exercise1.lean`) builds on these identities.
 
 ## Design notes
 

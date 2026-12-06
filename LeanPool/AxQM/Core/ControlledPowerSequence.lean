@@ -21,7 +21,7 @@ controlled power of `U` acting on `S`. On a computational-basis control `|j⟩ =
 These are the direct analogs, over an **arbitrary** inner target system `S`, of the register ket
 `towerKet` (`Core/MultiControlledNotBasis`, inner system a qubit) and its gate-action lemmas: shared
 theory that the phase-estimation cluster (N&C Exercises 5.7, 5.8, 5.9, …) consumes. Exercise 5.7
-(`AxQM/NC/Ch5/Exercise5_7.lean`) applies `seqCtrlPow_evolvePure` (proved here) to state it.
+([upstream `AxQM/NC/Ch5/Exercise5_7.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch5/Exercise5_7.lean)) applies `seqCtrlPow_evolvePure` (proved here) to state it.
 
 ## What is formalised
 
@@ -79,7 +79,7 @@ and `seqCtrlPow U (t+1)` conditions `U^{2^t}` on the outermost (most-significant
 the target `S` through the `t` inner controls by `unCtrl t` — and then runs the `t`-control sequence
 on the remaining wires. On a computational-basis control `|j⟩` the wire of weight `2^w` contributes
 `U^{jₛ·2^w}`, so the whole sequence applies `Uʲ` (`seqCtrlPow_evolvePure`, in
-`AxQM/NC/Ch5/Exercise5_7.lean`). -/
+[upstream `AxQM/NC/Ch5/Exercise5_7.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch5/Exercise5_7.lean)). -/
 def seqCtrlPow (U : Evolution S) : (t : ℕ) → Evolution (qtower t S)
   | 0 => Evolution.id
   | (t + 1) => (controlledUnitary (unCtrl t (U ^ 2 ^ t))).comp ((seqCtrlPow U t).onRight qubit)

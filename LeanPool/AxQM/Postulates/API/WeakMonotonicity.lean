@@ -52,7 +52,7 @@ The complementary `reducedRight`-side identities (`S(B,C)`, `S(B)`, `S(A,C) = S(
 `partialTraceLeft` counterparts of the reassociation lemmas and are proved separately, in
 `AxQM/Postulates/API/WeakMonotonicityReducedRight.lean` and
 `AxQM/Postulates/API/WeakMonotonicitySecondComplement.lean`; weak monotonicity itself is assembled
-in `AxQM/NC/Ch11/Exercise11_24.lean`.
+in `LeanPool/AxQM/NC/Ch11/Exercise24.lean`.
 -/
 
 @[expose] public section

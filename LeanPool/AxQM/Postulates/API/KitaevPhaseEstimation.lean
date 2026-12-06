@@ -39,10 +39,10 @@ eigenstate of `U`, and the Born-rule statistics of the ancilla (control) measure
 * `measureObservableCircuit_controlMeasurement_bornProb_zero_smul` — the **outcome-0 probability**
   `‖½(1+μ)‖²` of measuring the control in the computational basis after the circuit, on an
   eigenstate input. With `μ = e^{2πiφ}` this is `cos²(πφ)` (the pure-phase arithmetic is discharged
-  in `AxQM/NC/Ch5/Problem5_3.lean`).
+  in [upstream `AxQM/NC/Ch5/Problem5_3.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch5/Problem5_3.lean)).
 
 The Born-probability statements `p = cos²(πφ)` and its `Uᵏ` iteration are in
-`AxQM/NC/Ch5/Problem5_3.lean`.
+[upstream `AxQM/NC/Ch5/Problem5_3.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch5/Problem5_3.lean).
 -/
 
 @[expose] public section

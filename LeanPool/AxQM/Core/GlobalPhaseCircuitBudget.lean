@@ -47,7 +47,7 @@ control tower `qtower n qubit` along the register bridge `quditPowTower n` and c
   `globalPhaseGate_onLeft`).
 
 Transport gives a tower budget from `qtowerSingleWire_circuitBudget n 0 (globalPhaseGate α)`, which
-`CircuitBudget.congr (quditPowTower n).symm` carries back onto the register.
+`CircuitBudget.congr (IsWireReindexing.quditPowTower n).symm` carries back onto the register.
 
 The wire-gate budgets this one mirrors are in `CircuitBudgetSingleWire` and
 `CnotFanEvolutionBudget`.
@@ -58,6 +58,8 @@ The wire-gate budgets this one mirrors are in `CircuitBudgetSingleWire` and
 open scoped InnerProductSpace TensorProduct
 
 namespace AxQM
+
+open QSystem.Iso (IsWireReindexing)
 
 noncomputable section
 
@@ -89,13 +91,13 @@ Proof: transport onto the control tower via `quditPowTower n` — the phase is t
 (`Evolution.congr_globalPhaseGate`), so the register phase becomes the tower phase; that tower phase
 is the head-wire placement `qtowerSingleWire n 0 (globalPhaseGate α)`
 (`qtowerSingleWire_zero_globalPhaseGate`), which `qtowerSingleWire_circuitBudget` budgets `0 1`;
-then `CircuitBudget.congr (quditPowTower n).symm` carries the budget back onto the register. The
+then the inverse wire reindexing carries the budget back onto the register. The
 `R_z`-rotation budget `rotZWireEvolution_circuitBudget`'s global-phase analogue. -/
 theorem globalPhaseGate_circuitBudget (n : ℕ) (α : ℝ) :
     CircuitBudget (globalPhaseGate α : Evolution (qudit (2 ^ (n + 1)))) 0 1 := by
   rw [← Evolution.congr_symm_congr (quditPowTower n) (globalPhaseGate α),
     Evolution.congr_globalPhaseGate]
-  refine CircuitBudget.congr (quditPowTower n).symm ?_
+  refine CircuitBudget.congr (IsWireReindexing.quditPowTower n).symm ?_
   rw [← qtowerSingleWire_zero_globalPhaseGate n α]
   exact qtowerSingleWire_circuitBudget n 0 (globalPhaseGate α)
 

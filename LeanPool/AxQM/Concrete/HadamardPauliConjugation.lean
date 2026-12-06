@@ -22,7 +22,7 @@ Hadamard-conjugation identities (eq. 4.18)
 Each is a pure `2 × 2` complex-matrix identity about the Hadamard matrix `hadamardC`
 (`AxQM/Concrete/Hadamard.lean`) and the Pauli matrices `pauliX`/`pauliY`/`pauliZ`
 (`AxQM/Concrete/Pauli.lean`). The statement of Exercise 4.13 is in
-`AxQM/NC/Ch4/Exercise4_13.lean`.
+[upstream `AxQM/NC/Ch4/Exercise4_13.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_13.lean).
 
 ## What is formalised
 

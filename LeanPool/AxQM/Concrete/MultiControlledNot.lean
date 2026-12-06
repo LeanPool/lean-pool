@@ -42,7 +42,7 @@ exercise (the recursion `T(n) = 2T(⌈n/2⌉) + 2T(⌊n/2⌋+1)` is `Θ(n²)`).
 
 This is pure combinatorics. Each `mcNot` gate is realised as a genuine `Evolution` (a
 Toffoli/`CNOT`/single-qubit gate placed on the register), and the whole circuit as
-`mcCtrl n pauliXGate`, in `AxQM/NC/Ch4/Exercise4_29.lean`.
+`mcCtrl n pauliXGate`, in [upstream `AxQM/NC/Ch4/Exercise4_29.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_29.lean).
 -/
 
 @[expose] public section

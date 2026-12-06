@@ -37,7 +37,7 @@ where `towerKet n : (Fin (n+1) → Fin 2) → PureState (qtower n qubit)` is the
 computational basis (wire `0` the outermost control, wire `n` the target). So the *quantum* `Cⁿ(X)`
 **is** the *classical* `Cⁿ(X)` on basis states: the reversible permutation whose `O(n²)`
 no-work-qubit circuit the `Concrete/` development exhibits. The statement of Exercise 4.29
-is in `AxQM/NC/Ch4/Exercise4_29.lean`.
+is in [upstream `AxQM/NC/Ch4/Exercise4_29.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_29.lean).
 
 ## The proof
 

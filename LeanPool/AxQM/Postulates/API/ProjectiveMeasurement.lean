@@ -45,7 +45,7 @@ Two structural facts complete the correspondence with N&C's definition:
   `Mᵢ Mⱼ = 0`. This uses the C*-algebra / Loewner-order structure of `S →L[ℂ] S`.
 
 Exercise 2.62 — `IsSelfPOVM → IsProjective`, stated with these predicates — is in
-`AxQM/NC/Ch2/Exercise2_62.lean`.
+[upstream `AxQM/NC/Ch2/Exercise2_62.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch2/Exercise2_62.lean).
 -/
 
 @[expose] public section

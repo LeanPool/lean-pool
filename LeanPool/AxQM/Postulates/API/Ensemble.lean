@@ -28,7 +28,7 @@ it is positive with trace one. In this development a `State` already bundles
 * **converse** (density operator ⟹ ensemble): `Ensemble.ofState` builds the *eigenensemble*
   (spectral decomposition, eq. (2.157)) and `Ensemble.ofState_toState` shows it reproduces the
   state — hence `Ensemble.toState` is onto `State S` (`Ensemble.toState_surjective`, in
-  `AxQM/NC/Ch2/Theorem2_5.lean`).
+  `LeanPool/AxQM/NC/Ch2/Theorem5.lean`).
 
 ## Main definitions
 

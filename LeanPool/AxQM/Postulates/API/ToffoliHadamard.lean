@@ -25,7 +25,7 @@ This is the operator identity that makes Figure 4.9 work: `X = H Z H`, so the do
 circuit is the drawn gate sequence `P · H₃ · Q · H₃` (with `P`, `Q` the two `Hadamard`-free blocks
 of one- and two-qubit gates); combined with the identity here, verifying Figure 4.9 reduces to the
 `Hadamard`-free (hence superposition-free) monomial identity `P · Q = C²(Z)`. That final step, and
-the Figure 4.9 circuit itself, are in `AxQM/NC/Ch4/Exercise4_24.lean`.
+the Figure 4.9 circuit itself, are in [upstream `AxQM/NC/Ch4/Exercise4_24.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_24.lean).
 
 ## Main results
 

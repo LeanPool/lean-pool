@@ -49,7 +49,7 @@ applied to `p` with `Y` and `Z` swapped so that `Y` is conditioned away) gives
 `H(X | Y, Z) ≤ H(X | Z)`.
 
 This is pure finite-probability real analysis on `p : ι × κ × μ → ℝ`; the statement of Theorem 11.5
-is in `AxQM/NC/Ch11/Theorem11_5.lean`. Entropy is in nats; the
+is in [upstream `AxQM/NC/Ch11/Theorem11_5.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch11/Theorem11_5.lean). Entropy is in nats; the
 inequalities are base-invariant, so this is a faithful reformulation of N&C's base-2 statement.
 -/
 

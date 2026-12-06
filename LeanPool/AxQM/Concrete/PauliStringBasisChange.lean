@@ -18,7 +18,7 @@ public import LeanPool.AxQM.ToMathlib.Analysis.Normed.Algebra.MatrixExponential
 
 This file supplies the matrix core of Nielsen & Chuang, **Exercise 4.51** — "construct a quantum
 circuit to simulate the Hamiltonian `H = X₁ ⊗ Y₂ ⊗ Z₃`, performing `e^{-iΔt H}` for any `Δt`".
-The exercise statement is in `AxQM/NC/Ch4/Exercise4_51.lean`.
+The exercise statement is in [upstream `AxQM/NC/Ch4/Exercise4_51.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_51.lean).
 
 ## The construction (N&C §4.7.3)
 

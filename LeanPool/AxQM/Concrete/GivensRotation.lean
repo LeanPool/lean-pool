@@ -48,7 +48,7 @@ clear; N&C's own `U₁ = I` branch of eq. (4.44)). Two facts make it the require
 
 This is a shared building block for the §4.5.1 development (used by Exercise 4.43's `n`-qubit lift
 and reusable by Exercises 4.37 and 4.38). The statement of Exercise 4.43 is in
-`AxQM/NC/Ch4/Exercise4_43.lean`.
+[upstream `AxQM/NC/Ch4/Exercise4_43.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_43.lean).
 -/
 
 @[expose] public section

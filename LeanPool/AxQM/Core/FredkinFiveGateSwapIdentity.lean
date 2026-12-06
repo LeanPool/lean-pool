@@ -30,7 +30,7 @@ construction: `B = swapDiagonalizingGate`, `W₁ = X`, `W₂ = Z`, `W₃ = S`.
 `B† · S_a · Z_b · B · X_a = SWAP`,
 where `S_a = S ⊗ 1`, `Z_b = 1 ⊗ Z`, `X_a = X ⊗ 1` and `B = (I ⊗ H) · revC(S) · (H ⊗ I) · CNOT` is
 the swap-diagonalizing gate. This identity is the input to the five-two-qubit-gate Fredkin
-construction (N&C Exercise 4.25 part 4), assembled in `AxQM/NC/Ch4/Exercise4_25.lean`.
+construction (N&C Exercise 4.25 part 4), assembled in [upstream `AxQM/NC/Ch4/Exercise4_25.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_25.lean).
 
 ## Proof: peel off the adjoint, then a basis computation
 

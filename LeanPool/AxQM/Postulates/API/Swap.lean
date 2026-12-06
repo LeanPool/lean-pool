@@ -34,7 +34,7 @@ controlled-`Z` gate is symmetric between the control and target qubits). Compare
   and the rank-one projector.
 * `controlledZGate_swap_conj_op` — **the operator identity of Exercise 4.18:** conjugating the
   controlled-`Z` operator by the factor-swap leaves it unchanged, `SWAP · CZ · SWAP = CZ`. It gives
-  the gate equality (via `Evolution.ext`) stated in `AxQM/NC/Ch4/Exercise4_18.lean`.
+  the gate equality (via `Evolution.ext`) stated in [upstream `AxQM/NC/Ch4/Exercise4_18.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_18.lean).
 
 ## Design notes
 

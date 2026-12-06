@@ -56,7 +56,7 @@ trace used by `State.reducedLeft`.
   representation `Eₘ(ρ) = ∑ᵢ Fᵢ ρ Fᵢ†` (the decomposition supplied by positivity of `σ.op`).
 
 The statement of Exercise 8.7 (the induced outcome distribution and the normalized final state)
-is in `AxQM/NC/Ch8/Exercise8_7.lean`.
+is in [upstream `AxQM/NC/Ch8/Exercise8_7.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch8/Exercise8_7.lean).
 
 ## Design notes
 

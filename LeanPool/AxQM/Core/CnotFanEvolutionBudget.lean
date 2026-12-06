@@ -70,6 +70,8 @@ open scoped InnerProductSpace TensorProduct
 
 namespace AxQM
 
+open QSystem.Iso (IsWireReindexing)
+
 noncomputable section
 
 /-- **A register `Toffoli`/`CNOT`/`NOT` is one `≤ 2`-control gate.** For a control set `S` with at
@@ -86,7 +88,7 @@ theorem mcNotWireEvolution_circuitBudget {n : ℕ} (S : Finset (Fin (n + 1))) (t
     (ht : t ∉ S) (hcard : S.card ≤ 2) : CircuitBudget (mcNotWireEvolution (n + 1) S t ht) 1 0 := by
   rw [← Evolution.congr_symm_congr (quditPowTower n) (mcNotWireEvolution (n + 1) S t ht),
     quditPowTower_congr_mcNotWireEvolution]
-  exact CircuitBudget.congr (quditPowTower n).symm
+  exact CircuitBudget.congr (IsWireReindexing.quditPowTower n).symm
     (mcNotTowerGate_circuitBudget _ t.rev _ (by rw [Finset.card_map]; exact hcard))
 
 /-- **The collector `Z`-rotation on a register wire is one single-qubit gate.** For every wire
@@ -102,7 +104,7 @@ theorem rotZWireEvolution_circuitBudget {n : ℕ} (t : Fin (n + 1)) (θ : ℝ) :
     CircuitBudget (rotZWireEvolution (n + 1) t θ) 0 1 := by
   rw [← Evolution.congr_symm_congr (quditPowTower n) (rotZWireEvolution (n + 1) t θ),
     quditPowTower_congr_rotZWireEvolution]
-  exact CircuitBudget.congr (quditPowTower n).symm
+  exact CircuitBudget.congr (IsWireReindexing.quditPowTower n).symm
     (qtowerSingleWire_circuitBudget n t.rev (rotZGate θ))
 
 /-- **A single register `CNOT` (distinct control `a`, target `b`) is one `≤ 2`-control gate.**
@@ -137,7 +139,7 @@ transported list has length `ts.length` (`List.length_map`). -/
 theorem cnotFanIntoEvolution_circuitBudget {n : ℕ} (c : Fin (n + 1)) (ts : List (Fin (n + 1)))
     (hc : c ∉ ts) : CircuitBudget (cnotFanIntoEvolution (n + 1) c ts) ts.length 0 := by
   rw [← Evolution.congr_symm_congr (quditPowTower n) (cnotFanIntoEvolution (n + 1) c ts)]
-  refine CircuitBudget.congr (quditPowTower n).symm ?_
+  refine CircuitBudget.congr (IsWireReindexing.quditPowTower n).symm ?_
   rw [cnotFanIntoEvolution, Evolution.congr_prod, List.map_map]
   have h := CircuitBudget.listProd_twoControl (CircuitBudget.id_qtower n)
     (ts.map fun t => Evolution.congr (quditPowTower n) (cnotWireEvolution (n + 1) t c))
@@ -145,7 +147,7 @@ theorem cnotFanIntoEvolution_circuitBudget {n : ℕ} (c : Fin (n + 1)) (ts : Lis
       intro E hE
       simp only [List.mem_map] at hE
       obtain ⟨t, htmem, rfl⟩ := hE
-      exact CircuitBudget.congr (quditPowTower n)
+      exact CircuitBudget.congr (IsWireReindexing.quditPowTower n)
         (cnotWireEvolution_circuitBudget t c (by rintro rfl; exact hc htmem)))
   rwa [List.length_map] at h
 

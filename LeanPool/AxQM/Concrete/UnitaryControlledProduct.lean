@@ -53,7 +53,7 @@ zero-qubit system (`Fin 1`) there are no gates at all, and the §4.5.1 decomposi
 `d × d` unitary contains single-coordinate `phaseShift` factors (`p = q`) that can only be hosted as
 controlled gates once a partner qubit exists, so this is the faithful hypothesis, not a weakening.
 
-The statement of Exercise 4.43 is in `AxQM/NC/Ch4/Exercise4_43.lean`.
+The statement of Exercise 4.43 is in [upstream `AxQM/NC/Ch4/Exercise4_43.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_43.lean).
 -/
 
 @[expose] public section

@@ -49,7 +49,7 @@ applied
 to the eigenvalue distribution `λ`. Part (1) of Theorem 12.5 (`tr(P ρ^⊗n) ≥ 1 − δ`) is the
 `bornProb` identity fed into `Real.exists_le_sum_typicalSeq`; part (2) (the dimension bounds) is the
 `trace = card` identity fed into `Real.exists_card_typicalSeq_bounds`. Those consequences are in
-`AxQM/NC/Ch12/Theorem12_5.lean`.
+`LeanPool/AxQM/NC/Ch12/Theorem5.lean`.
 -/
 
 @[expose] public section

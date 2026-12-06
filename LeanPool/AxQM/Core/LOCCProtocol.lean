@@ -68,7 +68,7 @@ that `State.LOCCConvertible` (Theorem 12.15) packages on the *reduced* states.
 in which that statement lives; the proof (using the measurement-simulation crux, generalised off
 the swap-symmetric normal form, plus the deferral of Bob's unitaries past Alice's later
 measurements — `Evolution.onLeft_comm_onRight` — and the combination of Alice's measurements,
-Ex. 2.57) is in `AxQM/NC/Ch12/Proposition12_14.lean`.
+Ex. 2.57) is in [upstream `AxQM/NC/Ch12/Proposition12_14.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch12/Proposition12_14.lean).
 -/
 
 @[expose] public section
@@ -191,7 +191,7 @@ per constructor. The first three below cover the *deterministic* steps (`termina
 local unitary by either party. `prepend_aliceMeasure` handles the `aliceMeasure` case by combining
 Alice's rounds into a single measurement (the dependent Ex. 2.57 cascade). The last case
 (`bobMeasure`, simulating Bob's measurement by Alice — N&C's Eq. (12.159) crux) is built in
-`NC/Ch12/Proposition12_14.lean` (`OneWayLOCC.prepend_bobMeasure`). -/
+[upstream `NC/Ch12/Proposition12_14.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch12/Proposition12_14.lean) (`OneWayLOCC.prepend_bobMeasure`). -/
 
 /-- **Reflexivity of one-way LOCC reachability.** Every joint state is one-way reachable to itself:
 Alice performs the trivial single-outcome measurement (which does not disturb the state) and Bob

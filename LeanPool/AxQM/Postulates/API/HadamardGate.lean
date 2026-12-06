@@ -22,7 +22,7 @@ Nielsen & Chuang's Hadamard gate as an evolution of the qubit.
   operator via the C\*-algebra isomorphism `Matrix.toEuclideanCLM`. Its `unitary` field — the
   proof obligation bundled into `Evolution` — is exactly **Nielsen & Chuang, Exercise 2.51**
   (`H` is unitary): constructing `hadamardGate` *is* the verification that `H` is a legitimate
-  closed-system evolution. The statement of Exercise 2.51 is in `AxQM/NC/Ch2/Exercise2_51.lean`.
+  closed-system evolution. The statement of Exercise 2.51 is in [upstream `AxQM/NC/Ch2/Exercise2_51.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch2/Exercise2_51.lean).
 * `hadamardGate_op` — a `simp` bridge exposing the underlying operator
   `hadamardGate.op = Matrix.toEuclideanCLM Concrete.hadamardC`, for operator
   computations (e.g. the Hadamard involution `H² = I` of Exercise 2.52 and the eigenvector

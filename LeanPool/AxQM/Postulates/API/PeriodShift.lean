@@ -51,7 +51,7 @@ are exactly the inverse quantum Fourier images `F⁻¹|ℓ⟩` (`qftInverseFouri
 ## Design notes
 
 * **Statements.** The statements of Exercise 5.21 (`periodShift_hasEigenstate_…`) are in
-  `AxQM/NC/Ch5/Exercise5_21.lean`.
+  [upstream `AxQM/NC/Ch5/Exercise5_21.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch5/Exercise5_21.lean).
 * **Faithful model.** N&C give `U_y` abstractly by its action on the value states `|f(x)⟩`; on the
   period register those states are the whole computational basis, so `U_y` is *uniquely* the
   cyclic-shift permutation `periodShift r y` — the unique unitary with `U_y|x⟩ = |x+y⟩`. Modelling

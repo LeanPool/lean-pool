@@ -39,7 +39,7 @@ Exercise 8.19 asks for — reusing the completely-depolarizing unitary `1`-desig
   preserving.
 
 Together these two are the operator-sum representation. The statement that these form a genuine
-CPTP quantum operation (`IsChannel`) is in `AxQM/NC/Ch8/Exercise8_19.lean`.
+CPTP quantum operation (`IsChannel`) is in [upstream `AxQM/NC/Ch8/Exercise8_19.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch8/Exercise8_19.lean).
 
 ## Design notes
 

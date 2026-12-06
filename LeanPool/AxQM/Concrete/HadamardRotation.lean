@@ -23,7 +23,7 @@ Building on the rotation matrices `rotX`, `rotZ` of `AxQM/Concrete/Rotation.lean
 4.6) and the complex Hadamard matrix `hadamardC` of `AxQM/Concrete/Hadamard.lean` (eq. 2.85), this
 file proves the above `2 × 2` matrix identity. The *physics* reading of Exercise 4.4 — that `H` and
 the rotation product are the **same quantum operation** (the global phase being unobservable) — is
-the statement in `AxQM/NC/Ch4/Exercise4_4.lean`, built on this identity and the gates of
+the statement in [upstream `AxQM/NC/Ch4/Exercise4_4.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_4.lean), built on this identity and the gates of
 `AxQM/Postulates/API/HadamardRotation.lean`.
 
 ## What is formalised

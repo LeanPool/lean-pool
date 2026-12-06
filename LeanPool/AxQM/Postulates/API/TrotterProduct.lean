@@ -66,7 +66,7 @@ approximate.
   `qudit (2ⁿ)` from the matrix-level Pauli expansion (an operator↔matrix transport) is not
   formalised here; it does not change the physics captured here.
 
-The statement of Problem 4.3 is in `AxQM/NC/Ch4/Problem4_3.lean`.
+The statement of Problem 4.3 is in [upstream `AxQM/NC/Ch4/Problem4_3.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Problem4_3.lean).
 -/
 
 @[expose] public section

@@ -40,7 +40,7 @@ part-(4) identity, which converts vanishing products to orthogonal supports inte
 
 ## Main results
 
-The statement of Theorem 11.8 is in `AxQM/NC/Ch11/Theorem11_8.lean`; the declaration is here.
+The statement of Theorem 11.8 is in `LeanPool/AxQM/NC/Ch11/Theorem8.lean`; the declaration is here.
 
 * `AxQM.State.vonNeumannEntropy_jointEntropyTheorem` — Nielsen–Chuang Theorem 11.8
   part (5), the joint entropy theorem `S(∑ᵢ pᵢ |i⟩⟨i| ⊗ ρᵢ) = H(p) + ∑ᵢ pᵢ S(ρᵢ)`.

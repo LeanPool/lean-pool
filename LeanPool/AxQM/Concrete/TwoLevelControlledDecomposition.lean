@@ -47,7 +47,7 @@ decomposition of `U` itself, and shows the swaps are themselves controlled singl
 ## Use
 
 This is used in the §4.5.2 development of Exercise 4.43's `n`-qubit lift; the statement of
-Exercise 4.43 is in `AxQM/NC/Ch4/Exercise4_43.lean`.
+Exercise 4.43 is in [upstream `AxQM/NC/Ch4/Exercise4_43.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_43.lean).
 -/
 
 @[expose] public section

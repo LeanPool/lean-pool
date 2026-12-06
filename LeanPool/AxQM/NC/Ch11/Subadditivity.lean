@@ -67,7 +67,8 @@ then a product `|aⱼ⟩|bⱼ⟩` with `|bⱼ⟩⟨bⱼ| = ρ_B`, whence
 
 The proofs use the faithfulness-free strong subadditivity `State.vonNeumannEntropy_add_le_add'`
 (`AxQM/NC/Ch11/StrongSubadditivityGeneral.lean`) and the product-state characterisation
-`PureState.isProduct_iff_isPure_reducedRight` (`AxQM/NC/Ch2/Exercise2_78.lean`); the `qudit 1`
+`PureState.isProduct_iff_isPure_reducedRight` (`LeanPool/AxQM/NC/Ch2/Exercise78.lean`); the `qudit
+1`
 trivial system used in the subadditivity proof appears only in proof bodies, never in a statement.
 
 ## Main results

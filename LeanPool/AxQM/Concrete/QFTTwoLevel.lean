@@ -69,7 +69,7 @@ overall `½` prefactor of (4.52) (`qftFour_eq_prod`). Each factor is a two-level
   The product proof instead groups the two disjoint-block layers (`H02·G13` and `H01·H23`), each of
   which *does* factor as `(√2)⁻¹ • (Gaussian-integer matrix)`, so the only irrational arithmetic is
   the single scalar identity `(√2)⁻¹ · (√2)⁻¹ = ½`.
-* **Generality.** The statement of Exercise 4.37 is in `AxQM/NC/Ch4/Exercise4_37.lean`.
+* **Generality.** The statement of Exercise 4.37 is in [upstream `AxQM/NC/Ch4/Exercise4_37.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_37.lean).
   `IsTwoLevelUnitary` is stated here in general `d` dimensions so it can be reused for the
   neighbouring two-level items (Ex 4.38, Ex 4.39, §4.5.1).
 -/

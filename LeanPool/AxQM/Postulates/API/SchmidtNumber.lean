@@ -32,7 +32,7 @@ Defining it directly from the singular values (rather than as the rank of the
 reduced density operator) keeps **Problem 2.2(1)** — *the Schmidt number equals
 the rank of `ρᴬ`* — a genuine theorem rather than a definitional tautology.
 
-The statements about them (Problem 2.2) are in `AxQM/NC/Ch2/Problem2_2.lean`.
+The statements about them (Problem 2.2) are in `LeanPool/AxQM/NC/Ch2/Problem2.lean`.
 
 ## Main definitions
 
@@ -156,7 +156,7 @@ at most the number of terms, `Sch(ψ) ≤ s.card`.
 The coefficient operator matricizes to `M = ∑ⱼ matricize(αⱼ ⊗ βⱼ)` (matricization is linear);
 each summand is a rank-`≤ 1` operator (`TensorProduct.finrank_range_matricize_tmul_le_one`), so
 by rank subadditivity (`LinearMap.finrank_range_sum_le`) `Sch(ψ) = finrank (range M) ≤ ∑ⱼ 1 =
-s.card`. The exercise is stated in `AxQM/NC/Ch2/Problem2_2.lean`. -/
+s.card`. The exercise is stated in `LeanPool/AxQM/NC/Ch2/Problem2.lean`. -/
 theorem PureState.schmidtNumber_le_card_of_sum_tmul {ι : Type*} (s : Finset ι)
     (ψ : PureState (S ⊗ T)) (a : ι → S.space) (b : ι → T.space)
     (h : (ψ.vec : S.space ⊗[ℂ] T.space) = ∑ j ∈ s, a j ⊗ₜ[ℂ] b j) :
@@ -190,7 +190,7 @@ operators combine as `M_ψ = α • M_φ + β • M_γ`. The rank triangle inequ
 nonzero scalar (`LinearMap.range_smul`), gives `Sch(φ) ≤ Sch(ψ) + Sch(γ)`; the symmetric argument
 gives `Sch(γ) ≤ Sch(ψ) + Sch(φ)`, and together they yield `|Sch(φ) − Sch(γ)| ≤ Sch(ψ)`. The
 hypothesis relates the state vectors `ψ.vec`/`φ.vec`/`γ.vec`. The exercise is stated in
-`AxQM/NC/Ch2/Problem2_2.lean`. -/
+`LeanPool/AxQM/NC/Ch2/Problem2.lean`. -/
 theorem PureState.natAbs_sub_schmidtNumber_le (α β : ℂ) (φ γ ψ : PureState (S ⊗ T))
     (hα : α ≠ 0) (hβ : β ≠ 0)
     (hψ : (ψ.vec : S.space ⊗[ℂ] T.space)

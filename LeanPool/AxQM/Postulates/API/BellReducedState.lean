@@ -42,7 +42,7 @@ the resolution of identity `sum_rankOne_qubitBasis_eq_one` (`∑ᵢ |i⟩⟨i| =
 
 The statement of Exercise 2.75,
 `(bellState x y).toState.reduced{Left,Right} = maximallyMixedState qubit`, is in
-`AxQM/NC/Ch2/Exercise2_75.lean`, proved by `State.ext` from these `_op` lemmas.
+[upstream `AxQM/NC/Ch2/Exercise2_75.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch2/Exercise2_75.lean), proved by `State.ext` from these `_op` lemmas.
 -/
 
 @[expose] public section

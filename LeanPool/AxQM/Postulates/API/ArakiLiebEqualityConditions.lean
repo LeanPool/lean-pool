@@ -21,7 +21,7 @@ Nielsen & Chuang's Exercise 11.16 characterises when the triangle (Araki–Lieb)
 `ρ^B_i = tr_A(|i⟩⟨i|)` of the eigenprojectors of `ρ^{AB}`. This file supplies the two
 predicates that phrasing needs — "the `ρ^A_i` have a common eigenbasis" and "the `ρ^B_i` have
 orthogonal support" — together with the partial-trace / support facts that
-`AxQM/NC/Ch11/Exercise11_16.lean` uses to discharge them.
+[upstream `AxQM/NC/Ch11/Exercise11_16.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch11/Exercise11_16.lean) uses to discharge them.
 
 ## Main definitions
 

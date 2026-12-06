@@ -33,7 +33,7 @@ point", elementary and needing *only* strict contraction — together with the "
 existence" assembly `strictlyContractive_existsUnique_fixedPoint_of_exists`, which turns an assumed
 fixed point into the unique `∃!`. It proves nothing about *existence* itself; that is the separate
 matter of Exercise 9.9 (`IsChannel.exists_fixedPoint`). The two combine into the full Exercise 9.10
-(`IsChannel.existsUnique_fixedPoint_of_strictlyContractive`) in `AxQM/NC/Ch9/Exercise9_10.lean`.
+(`IsChannel.existsUnique_fixedPoint_of_strictlyContractive`) in [upstream `AxQM/NC/Ch9/Exercise9_10.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch9/Exercise9_10.lean).
 
 ## The predicate and the `ρ ≠ σ` guard
 
@@ -119,7 +119,7 @@ contributes (uniqueness, through `eq_of_isFixedPoint`) from *existence*, which i
 hypothesis `hex`. It holds for *any* strictly contractive map with a fixed point; for a
 trace-preserving quantum operation `hex` is discharged by Exercise 9.9's existence theorem, giving
 the full Exercise 9.10 (`IsChannel.existsUnique_fixedPoint_of_strictlyContractive`, in
-`AxQM/NC/Ch9/Exercise9_10.lean`). The `_of_exists` suffix marks that existence is assumed, not
+[upstream `AxQM/NC/Ch9/Exercise9_10.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch9/Exercise9_10.lean)). The `_of_exists` suffix marks that existence is assumed, not
 proved. -/ theorem strictlyContractive_existsUnique_fixedPoint_of_exists {f : State S → State S}
     (hf : StrictlyContractive f) (hex : ∃ ρ : State S, Function.IsFixedPt f ρ) :
     ∃! ρ : State S, Function.IsFixedPt f ρ := by

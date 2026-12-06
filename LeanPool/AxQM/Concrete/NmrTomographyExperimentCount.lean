@@ -19,7 +19,7 @@ This file supplies the combinatorial core answering **Nielsen & Chuang, Exercise
 direct sequel to Exercise 7.45, whose answer for **two** spins is *nine*. Everything here is stated
 in terms of index/combinatorial data (`Fin n → Fin 3`, `Fin n → Fin 4`, `Finset`,
 `Concrete.pauliString`/`pauliBasis`). The statement of Exercise 7.46 is in
-`AxQM/NC/Ch7/Exercise7_46.lean`; compare the NMR exercises 7.44 (logical labeling) and 4.46 (the `4ⁿ
+[upstream `AxQM/NC/Ch7/Exercise7_46.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch7/Exercise7_46.lean); compare the NMR exercises 7.44 (logical labeling) and 4.46 (the `4ⁿ
 − 1` parameter count this exercise reuses).
 
 ## The physics of NMR state tomography (N&C §7.7.4, eqs. 7.166–7.168)

@@ -37,7 +37,8 @@ Each conditional entropy is written out inline as its defining `S(·,·) − S(�
 difference. The common ingredient is the general (faithfulness-free) strong subadditivity
 `State.vonNeumannEntropy_add_le_add'` (`AxQM/NC/Ch11/StrongSubadditivityGeneral.lean`, N&C
 Theorem 11.14 eq. (11.73)); the second entry additionally needs weak monotonicity
-`State.vonNeumannEntropy_weakMonotonicity` (`AxQM/NC/Ch11/Exercise11_24.lean`, N&C eq. (11.72)).
+`State.vonNeumannEntropy_weakMonotonicity` (`LeanPool/AxQM/NC/Ch11/Exercise24.lean`, N&C eq.
+(11.72)).
 
 ## The reductions to strong subadditivity
 

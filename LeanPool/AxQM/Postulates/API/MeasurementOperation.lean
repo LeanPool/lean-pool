@@ -39,7 +39,7 @@ The exercise is the statement that the Born probability and the post-measurement
   post-measurement state is `Eₘ(ρ)/tr(Eₘ(ρ))` (N&C Eq. (8.5)), and
   `postMeasurement_op_eq_bornProb_smul_opElement` gives its physical reading `Eₘ(ρ)/p(m)`.
 
-The statements of Exercise 8.2 are in `AxQM/NC/Ch8/Exercise8_2.lean`, which refers to these
+The statements of Exercise 8.2 are in [upstream `AxQM/NC/Ch8/Exercise8_2.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch8/Exercise8_2.lean), which refers to these
 declarations.
 
 ## Design notes

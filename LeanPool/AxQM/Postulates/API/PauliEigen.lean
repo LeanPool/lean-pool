@@ -37,10 +37,10 @@ arbitrary self-adjoint involution observable `A` (`A² = 1`):
 Instantiated at `v · σ` (for any `v`): `pauliObservable_proj{Plus,Minus}_ne_zero` (both
 eigenprojectors are nonzero — else `v · σ` would be the scalar `∓1`, contradicting the traceless
 diagonal, via `Concrete.pauliDot_ne_{neg_one,one}`), from which
-`AxQM/NC/Ch2/Exercise2_60.lean` derives that `v · σ` has both `±1` as eigenvalues.
+[upstream `AxQM/NC/Ch2/Exercise2_60.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch2/Exercise2_60.lean) derives that `v · σ` has both `±1` as eigenvalues.
 
 The statement that `v · σ` has eigenvalues *exactly* `±1` is in terms of
-`Observable.HasEigenstate` in `AxQM/NC/Ch2/Exercise2_60.lean`.
+`Observable.HasEigenstate` in [upstream `AxQM/NC/Ch2/Exercise2_60.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch2/Exercise2_60.lean).
 -/
 
 @[expose] public section

@@ -26,7 +26,7 @@ system's state space `S.space`, and the recovery is exhibited as a genuine quant
 theory itself — both directions of the biconditional and the explicit recovery construction — is
 in `ToMathlib/Analysis/InnerProductSpace/QuantumErrorCorrection.lean`
 (`ContinuousLinearMap.satisfiesKLConditions_iff_exists_correction`), as for N&C
-Theorems 8.1/8.2. The statement of Theorem 10.1 is in `AxQM/NC/Ch10/Theorem10_1.lean`.
+Theorems 8.1/8.2. The statement of Theorem 10.1 is in [upstream `AxQM/NC/Ch10/Theorem10_1.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch10/Theorem10_1.lean).
 
 ## Contents
 

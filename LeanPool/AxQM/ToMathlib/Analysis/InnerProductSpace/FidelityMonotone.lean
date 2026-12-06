@@ -19,7 +19,7 @@ The **fidelity** of two positive operators `ρ, σ` is `F(ρ, σ) = ‖√ρ √
 operation never decreases the fidelity: `F(E(ρ), E(σ)) ≥ F(ρ, σ)`. This file proves the
 **operator-level heart** of that statement — the inequality between the two fidelity trace norms —
 for the operator-sum (Kraus) form of the channel. The statement of the theorem for
-`AxQM.IsChannel` / `State.fidelity` is in `AxQM/NC/Ch9/Theorem9_6.lean`.
+`AxQM.IsChannel` / `State.fidelity` is in `LeanPool/AxQM/NC/Ch9/Theorem6.lean`.
 
 ## Main results
 

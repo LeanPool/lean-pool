@@ -60,7 +60,8 @@ fallback is irrelevant.
   `ρ.vonNeumannEntropy < R * log 2 → ReliablyCompressible ρ.op R`.
 
 The iff `ReliablyCompressible ↔ S(ρ) < R` of Theorem 12.6 is assembled from this direct half and
-the converse (`AxQM/Postulates/API/SchumacherConverse.lean`) in `AxQM/NC/Ch12/Theorem12_6.lean`.
+the converse (`AxQM/Postulates/API/SchumacherConverse.lean`) in
+`LeanPool/AxQM/NC/Ch12/Theorem6.lean`.
 
 ## References
 

@@ -23,7 +23,7 @@ Neumann entropy of its input:
 This is the abstract content of the *alternate proof* of Nielsen & Chuang, Theorem 11.9
 (projective measurements never decrease entropy) requested by **Exercise 11.20**: once the pinching
 `ρ ↦ P ρ P + Q ρ Q` is exhibited as a random-unitary channel (see
-`AxQM/NC/Ch11/Exercise11_20.lean`), this lemma delivers the entropy bound with no further
+[upstream `AxQM/NC/Ch11/Exercise11_20.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch11/Exercise11_20.lean)), this lemma delivers the entropy bound with no further
 work. The proof is exactly N&C's concavity argument:
 
 `S(E(ρ)) = S(∑ₖ pₖ Uₖ ρ Uₖ†) ≥ ∑ₖ pₖ S(Uₖ ρ Uₖ†) = ∑ₖ pₖ S(ρ) = S(ρ)`,

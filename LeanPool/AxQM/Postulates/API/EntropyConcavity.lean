@@ -53,7 +53,7 @@ family of states.
 
 ## Main results
 
-The statement of N&C Exercise 11.18 is in `AxQM/NC/Ch11/Exercise11_18.lean`; the
+The statement of N&C Exercise 11.18 is in [upstream `AxQM/NC/Ch11/Exercise11_18.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch11/Exercise11_18.lean); the
 declarations are here.
 
 * `AxQM.State.sum_mul_quantumRelativeEntropy_mix` — the mixing identity (†).

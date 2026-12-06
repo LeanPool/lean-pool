@@ -45,7 +45,7 @@ conditions hold with the **identity** coefficient matrix `α = 1` (a Hermitian m
 * `phaseFlipCode_satisfiesQECConditions` — **Exercise 10.8**: `SatisfiesQECConditions
   phaseFlipCodeProj phaseFlipErrorOp` (the conditions hold with the identity Hermitian matrix).
 
-The statement of Exercise 10.8 is in `AxQM/NC/Ch10/Exercise10_8.lean`. The Knill–Laflamme core
+The statement of Exercise 10.8 is in [upstream `AxQM/NC/Ch10/Exercise10_8.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch10/Exercise10_8.lean). The Knill–Laflamme core
 `ContinuousLinearMap.satisfiesKLConditions_of_inner_error_images` (the codeword-basis verification,
 reusable for Exercises 10.7/10.9/10.10) is in
 `ToMathlib/Analysis/InnerProductSpace/QuantumErrorCorrection.lean`.

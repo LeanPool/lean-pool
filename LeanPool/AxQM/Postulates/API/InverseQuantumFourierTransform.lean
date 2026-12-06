@@ -41,7 +41,7 @@ This file packages `F⁻¹` and computes its action, mirroring the QFT developme
 
 The pure-state action, the two-sided inversion `F⁻¹ ∘ F = F ∘ F⁻¹ = id`, and the operational
 round-trip `F⁻¹(F|ψ⟩) = |ψ⟩` are the statements of Nielsen & Chuang Exercise 5.5 in
-`AxQM/NC/Ch5/Exercise5_5.lean`.
+[upstream `AxQM/NC/Ch5/Exercise5_5.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch5/Exercise5_5.lean).
 
 ## Design notes
 

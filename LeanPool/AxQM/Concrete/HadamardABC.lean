@@ -52,7 +52,7 @@ R_z(-(δ+β)/2)`, `C = R_z((δ-β)/2)` and simplifying `R_z(0) = I` gives
   `R_y(π/2) R_z(π)` also realises (`rotY_mul_rotZ_piHalf_pi`).
 * **Gate-level statement.** The operator identity for gates is in
   `AxQM/Postulates/API/HadamardABC.lean`, and the physics reading — that the Hadamard *gate* and
-  the ABC gate product induce the same state channel — is in `AxQM/NC/Ch4/Exercise4_12.lean`.
+  the ABC gate product induce the same state channel — is in [upstream `AxQM/NC/Ch4/Exercise4_12.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_12.lean).
 -/
 
 @[expose] public section

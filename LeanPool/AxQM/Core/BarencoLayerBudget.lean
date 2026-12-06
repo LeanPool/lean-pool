@@ -68,6 +68,8 @@ noncomputable section
 
 namespace AxQM
 
+open QSystem.Iso (IsWireReindexing)
+
 /-- **N&C Exercise 4.29: the small-block tail budget.** For block index `m ≤ 2` and any
 single-qubit root `g : Evolution qubit`, one Barenco tail layer `barencoTail m (unCtrl d g)` — on
 the control tower `qtower m (qubit ⊗ qtower d qubit)` — has
@@ -91,7 +93,8 @@ theorem barencoTail_small_circuitBudget (m d : ℕ) (hm : m ≤ 2) (g : Evolutio
   unfold barencoTail
   rw [hblock]
   have hB : CircuitBudget (Evolution.congr (barencoBlockFlatten m d).symm U) gs.length 0 :=
-    CircuitBudget.congr _ (CircuitBudget.block gs U hgs hUc)
+    CircuitBudget.congr (IsWireReindexing.barencoBlockFlatten m d).symm
+      (CircuitBudget.block gs U hgs hUc)
   refine (hB.comp ((CircuitBudget.ctrlGateAdj (n := m) (d := d) g).comp
     (hB.comp (CircuitBudget.ctrlGate (n := m) (d := d) g)))).mono ?_ ?_
   · omega

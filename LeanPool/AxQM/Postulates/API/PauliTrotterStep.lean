@@ -22,7 +22,7 @@ already prove that this operator product is `O(Δ²)`-close to `exp(-i H Δ)` an
 **operator** product `∏_g ((pauliStringHamiltonian g (h g)).propagator 1 0 Δ).op`; part (6)
 additionally needs the **circuit** — a single `Evolution` — whose *gate count* can be bounded, and
 whose operator *is* that product. This file supplies that circuit. The statement of Problem 4.3 is
-in `AxQM/NC/Ch4/Problem4_3.lean`.
+in [upstream `AxQM/NC/Ch4/Problem4_3.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Problem4_3.lean).
 
 ## What this file provides
 

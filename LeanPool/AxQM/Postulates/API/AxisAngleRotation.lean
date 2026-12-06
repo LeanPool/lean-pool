@@ -29,7 +29,7 @@ its `simp` bridge `rotAxisGate_op` are **reused** from `AxQM/Postulates/API/Bloc
 
 The operator statement keeps the explicit phase `e^{iα}`; the physically observable channel
 reading — that the phase is unobservable, so `U` *is* the rotation — is in
-`AxQM/NC/Ch4/Exercise4_8.lean`.
+[upstream `AxQM/NC/Ch4/Exercise4_8.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_8.lean).
 -/
 
 @[expose] public section

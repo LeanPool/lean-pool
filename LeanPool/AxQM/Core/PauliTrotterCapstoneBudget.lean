@@ -37,14 +37,14 @@ is the named register-identity budget `CircuitBudget.id_qudit` on `qudit (2ⁿ�
 ## Toward N&C's `O(n·16ⁿ/ε)`
 
 Choosing `k` proportional to `1/ε` (here `k = O(C/ε)` for the first-order Trotter constant `C`,
-chosen in `AxQM/NC/Ch4/Problem4_3.lean` so that the part-(5) error `C/k` drops below `ε`)
+chosen in [upstream `AxQM/NC/Ch4/Problem4_3.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Problem4_3.lean) so that the part-(5) error `C/k` drops below `ε`)
 turns this `O(k·n·4ⁿ)` count into `O(n·4ⁿ·C/ε)`. N&C's `16ⁿ = 4ⁿ · 4ⁿ` is (i) the `4ⁿ⁺¹` gates
 *per step* (explicit here) times (ii) the `O(4ⁿ)` *number of steps* `k`. Factor (ii), i.e.
 `C = O(4ⁿ)`, is a **rigorous** bound: for a first-order Trotter product of unitaries the error
 scales as `O(Λ²)/k`, `Λ = Σ_g |h_g| = O(2ⁿ)` (from `‖H‖ ≤ 2π`), with no exponential prefactor. This
 file's budget is uniform in `k`, so it already supplies factor (i) for *any* `k`; pinning
 `k = O(4ⁿ/ε)` — i.e. `C = O(4ⁿ)` — needs the unitarity-aware Trotter bound + the coefficient
-estimate `Σ_g |h_g| = O(2ⁿ)`, needed for Problem 4.3(6); see `AxQM/NC/Ch4/Problem4_3.lean`.
+estimate `Σ_g |h_g| = O(2ⁿ)`, needed for Problem 4.3(6); see [upstream `AxQM/NC/Ch4/Problem4_3.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Problem4_3.lean).
 -/
 
 @[expose] public section
@@ -66,8 +66,8 @@ The power `E ^ k` is the product of `k` copies of `E` (`List.prod_replicate`); t
 fold `CircuitBudget.listProd_uniform` scales the per-copy Trotter-step budget
 `pauliTrotterStep_circuitBudget` by the list length `k` (`List.length_replicate`), over the
 register-identity base `CircuitBudget.id_qudit`. Choosing `k = O(C/ε)` (see
-`AxQM/NC/Ch4/Problem4_3.lean`) gives an `O(n·4ⁿ·C/ε)` total; N&C's `O(n·16ⁿ/ε)` follows once `C` is
-pinned to `O(4ⁿ)` (rigorous; see `AxQM/NC/Ch4/Problem4_3.lean`). -/
+[upstream `AxQM/NC/Ch4/Problem4_3.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Problem4_3.lean)) gives an `O(n·4ⁿ·C/ε)` total; N&C's `O(n·16ⁿ/ε)` follows once `C` is
+pinned to `O(4ⁿ)` (rigorous; see [upstream `AxQM/NC/Ch4/Problem4_3.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Problem4_3.lean)). -/
 theorem pauliTrotterStep_pow_circuitBudget {n : ℕ} (h : (Fin (n + 1) → Fin 4) → ℝ) (t : ℝ)
     (k : ℕ) :
     CircuitBudget ((pauliTrotterStep (n + 1) h t) ^ k)

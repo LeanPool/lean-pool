@@ -9,6 +9,7 @@ Authors: Winston Yin, Frank Koppens
 module
 
 public import LeanPool.AxQM.Core.BarencoSplitLinearBlockReduction
+public import LeanPool.AxQM.Core.QftRegisterBridge
 
 /-!
 # A compositional elementary-gate budget for `Evolution` circuits (N&C Ex 4.29)
@@ -28,8 +29,8 @@ is no abstraction under which the counts compose.
 
 This file supplies exactly that abstraction.
 
-* `CircuitBudget E t s` — the proposition that the `Evolution` `E` is built, up to register
-  isomorphism, from **at most `t`** `≤ 2`-control gates (`Toffoli`/`CNOT`/`NOT`) and **at most `s`**
+* `CircuitBudget E t s` — the proposition that the `Evolution` `E` is built, up to wire
+  reindexing, from **at most `t`** `≤ 2`-control gates (`Toffoli`/`CNOT`/`NOT`) and **at most `s`**
   single-qubit-controlled gates `C(V)` (`V` a single-qubit gate). It is closed under sequential
   composition (`comp`, budgets add), register transport (`congr`), and weakening (`mono`); its
   leaves are a `≤ 2`-control block realised by a classical gate list (`block`, contributing
@@ -66,8 +67,67 @@ noncomputable section
 
 namespace AxQM
 
+namespace QSystem.Iso
+
+/-- Register isomorphisms that only regroup or relabel wires. Tensor associativity and symmetry
+leave each factor intact. A qudit split uses the fixed product-basis encoding, so it merely exposes
+the two factors of the encoded register. -/
+inductive IsWireReindexing : {S T : QSystem.{0}} → S.Iso T → Prop where
+  | refl (S : QSystem.{0}) : IsWireReindexing (QSystem.Iso.refl S)
+  | symm {S T : QSystem.{0}} {e : S.Iso T} (he : IsWireReindexing e) :
+      IsWireReindexing e.symm
+  | trans {S T U : QSystem.{0}} {e : S.Iso T} {f : T.Iso U}
+      (he : IsWireReindexing e) (hf : IsWireReindexing f) : IsWireReindexing (e.trans f)
+  | tmul {S S' T T' : QSystem.{0}} {e : S.Iso S'} {f : T.Iso T'}
+      (he : IsWireReindexing e) (hf : IsWireReindexing f) : IsWireReindexing (e.tmul f)
+  | assoc (S T U : QSystem.{0}) : IsWireReindexing (QSystem.assoc S T U)
+  | comm (S T : QSystem.{0}) : IsWireReindexing (QSystem.Iso.comm S T)
+  | tensorPowOne (S : QSystem.{0}) : IsWireReindexing S.tensorPowOne
+  | tensorPowSuccHead (S : QSystem.{0}) (n : ℕ) : IsWireReindexing (S.tensorPowSuccHead n)
+  | tensorPowAdd (S : QSystem.{0}) (a b : ℕ) : IsWireReindexing (S.tensorPowAdd a b)
+  | quditDimCongr {d e : ℕ} (h : d = e) : IsWireReindexing (AxQM.quditDimCongr h)
+  | quditProdIso (d e : ℕ) : IsWireReindexing (AxQM.quditProdIso d e)
+
+namespace IsWireReindexing
+
+theorem leftComm (A B C : QSystem.{0}) : IsWireReindexing (QSystem.Iso.leftComm A B C) := by
+  unfold QSystem.Iso.leftComm
+  exact ((assoc A B C).trans ((comm A B).tmul (refl C))).trans (assoc B A C).symm
+
+theorem qtowerComposeRight (S M : QSystem.{0}) (n : ℕ) :
+    IsWireReindexing (AxQM.qtowerComposeRight (S := S) (M := M) n) := by
+  induction n with
+  | zero => exact refl (S ⊗ M)
+  | succ n ih =>
+      exact ((refl qubit).tmul ih).trans (assoc qubit (qtower n S) M)
+
+theorem qtowerQubitTensorPow (n : ℕ) : IsWireReindexing (AxQM.qtowerQubitTensorPow n) := by
+  induction n with
+  | zero => exact tensorPowOne qubit
+  | succ n ih =>
+      exact ((refl qubit).tmul ih).trans (tensorPowSuccHead qubit (n + 1)).symm
+
+theorem barencoBlockFlatten (k d : ℕ) : IsWireReindexing (AxQM.barencoBlockFlatten k d) := by
+  unfold AxQM.barencoBlockFlatten
+  exact ((qtowerComposeRight qubit (qtower d qubit) k).trans
+    ((qtowerQubitTensorPow k).tmul (qtowerQubitTensorPow d))).trans
+      (tensorPowAdd qubit (k + 1) (d + 1)).symm
+
+theorem quditPowTower (n : ℕ) : IsWireReindexing (AxQM.quditPowTower n) := by
+  induction n with
+  | zero => exact refl qubit
+  | succ n ih =>
+      exact (quditDimCongr (pow_succ' 2 (n + 1))).trans
+        ((quditProdIso 2 (2 ^ (n + 1))).trans ((refl qubit).tmul ih))
+
+end IsWireReindexing
+
+end QSystem.Iso
+
+open QSystem.Iso (IsWireReindexing)
+
 /-- **The elementary-gate budget of an `Evolution` circuit (N&C Ex 4.29).** `CircuitBudget E t s`
-holds when `E` is built, up to register isomorphism, from **at most `t`** `≤ 2`-control gates
+holds when `E` is built, up to wire reindexing, from **at most `t`** `≤ 2`-control gates
 (`Toffoli`/`CNOT`/`NOT`) and **at most `s`** single-qubit gates — single-qubit-*controlled* gates
 `C(V)` (`ctrlGate`/`ctrlGateAdj`) or bare uncontrolled ones (`single`), `V` a single-qubit gate.
 The predicate is the compositional accountant the `O(n²)` count of `Cⁿ(X)`
@@ -95,7 +155,7 @@ honest upper bound on the gate count of a realisation of `E`.
   gate on one tower wire (`qtowerSingleWire_circuitBudget`) when the tower is a single qubit. No
   `unCtrl`/`onRight` wrap can shrink a register below one qubit, so it is its own constructor.
 * `comp` — sequential composition: budgets add.
-* `congr` — transport along a system isomorphism `e : S ≃ₛ T`: budget preserved.
+* `congr` — transport along a wire reindexing `e : S ≃ₛ T`: budget preserved.
 * `mono` — weakening: a budget may be freely increased. -/
 inductive CircuitBudget : {S : QSystem} → Evolution S → ℕ → ℕ → Prop where
   | block {m : ℕ} (gs : List (Concrete.McNotGate m)) (U : Evolution (qubit ^⊗ₛ m))
@@ -115,8 +175,8 @@ inductive CircuitBudget : {S : QSystem} → Evolution S → ℕ → ℕ → Prop
   | comp {S : QSystem} {E F : Evolution S} {t₁ s₁ t₂ s₂ : ℕ}
       (hE : CircuitBudget E t₁ s₁) (hF : CircuitBudget F t₂ s₂) :
       CircuitBudget (E.comp F) (t₁ + t₂) (s₁ + s₂)
-  | congr {S T : QSystem} (e : S.Iso T) {E : Evolution S} {t s : ℕ}
-      (h : CircuitBudget E t s) :
+  | congr {S T : QSystem} {e : S.Iso T} {E : Evolution S} {t s : ℕ}
+      (he : IsWireReindexing e) (h : CircuitBudget E t s) :
       CircuitBudget (Evolution.congr e E) t s
   | mono {S : QSystem} {E : Evolution S} {t s t' s' : ℕ}
       (h : CircuitBudget E t s) (ht : t ≤ t') (hs : s ≤ s') :
@@ -175,7 +235,8 @@ theorem barencoTail_unCtrl_circuitBudget (k d : ℕ) (hk : 2 ≤ k) (g : Evoluti
   rw [htail]
   have hB : CircuitBudget
       (Evolution.congr (barencoBlockFlatten (k + 1) d).symm U) gs.length 0 :=
-    CircuitBudget.congr _ (CircuitBudget.block gs U hgs hUc)
+    CircuitBudget.congr (IsWireReindexing.barencoBlockFlatten (k + 1) d).symm
+      (CircuitBudget.block gs U hgs hUc)
   refine (hB.comp
     ((CircuitBudget.ctrlGateAdj (n := k + 1) (d := d) g).comp
       (hB.comp (CircuitBudget.ctrlGate (n := k + 1) (d := d) g)))).mono ?_ ?_

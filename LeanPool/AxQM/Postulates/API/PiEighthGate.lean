@@ -34,7 +34,7 @@ since it does not depend on the π/8 gate): two evolutions whose operators
 differ by a unit-modulus scalar induce the same `evolve`.
 
 The physical statement that `T` and `R_z(π/4)` act identically on all states, in terms of
-`Evolution.evolve`, is in `AxQM/NC/Ch4/Exercise4_3.lean`. `rotZGate` is a general `z`-rotation gate.
+`Evolution.evolve`, is in [upstream `AxQM/NC/Ch4/Exercise4_3.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch4/Exercise4_3.lean). `rotZGate` is a general `z`-rotation gate.
 -/
 
 @[expose] public section

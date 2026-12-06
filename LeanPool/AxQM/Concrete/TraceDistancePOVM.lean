@@ -29,7 +29,7 @@ inequalities that together express the maximum, phrased over operators
 `ρ σ : E →L[𝕜] E` and a `POVM ι 𝕜 E`, with the classical distance measured by
 `AxQM.Concrete.classicalTraceDist` and the quantum distance by
 `½ · traceNorm`. The statement for states and measurements is in
-`AxQM/NC/Ch9/Theorem9_1.lean`.
+`LeanPool/AxQM/NC/Ch9/Theorem1.lean`.
 
 ## Main statements
 

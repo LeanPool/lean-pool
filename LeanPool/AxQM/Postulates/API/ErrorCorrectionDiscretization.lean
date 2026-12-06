@@ -54,7 +54,7 @@ weakening): Theorem 10.1's specific `R` satisfies the hypothesis by construction
 
 ## Operator sums
 
-The statement of Theorem 10.2 is in `AxQM/NC/Ch10/Theorem10_2.lean`; the declarations are here.
+The statement of Theorem 10.2 is in [upstream `AxQM/NC/Ch10/Theorem10_2.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch10/Theorem10_2.lean); the declarations are here.
 
 The operator sum `∑ₖ Rₖ (·) Rₖ†` is the existing `ContinuousLinearMap.krausSumₗ` (N&C Chapter 8),
 so `(R ∘ F)(ρ)` is `krausSumₗ R (krausSumₗ F ρ)`.

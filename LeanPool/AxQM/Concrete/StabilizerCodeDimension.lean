@@ -85,7 +85,7 @@ Combining, `(finrank V_S) · 2^m = 2^n`.
 Everything is stated for raw matrix / index data (`Matrix`, `Concrete.pauliString`, `checkRow`,
 `ZMod 2`, `Fin n → Fin 4`, `Submodule`, `Module.finrank`).
 
-The statement of N&C Proposition 10.5 (p. 458) is in `AxQM/NC/Ch10/Proposition10_5.lean`.
+The statement of N&C Proposition 10.5 (p. 458) is in [upstream `AxQM/NC/Ch10/Proposition10_5.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch10/Proposition10_5.lean).
 -/
 
 @[expose] public section

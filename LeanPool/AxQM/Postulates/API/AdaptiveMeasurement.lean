@@ -42,7 +42,7 @@ records the two physical-equivalence laws — the joint Born probability factori
 `p(j,k) = p(j)·p(k∣j)` (`adaptiveCascade_bornProb`) and the joint collapse equals the sequential one
 (`adaptiveCascade_postMeasurement`). They are stated for `Measurement`, `State`, `bornProb` and
 `postMeasurement`, and are the dependent analogues of `cascade_bornProb` /
-`cascade_postMeasurement` (`AxQM/NC/Ch2/Exercise2_57.lean`).
+`cascade_postMeasurement` ([upstream `AxQM/NC/Ch2/Exercise2_57.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch2/Exercise2_57.lean)).
 -/
 
 @[expose] public section
