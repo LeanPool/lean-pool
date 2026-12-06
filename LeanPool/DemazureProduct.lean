@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Nathan Pflueger
 -/
 
+-- Modified for Lean Pool.
+
 module
 
 public import LeanPool.DemazureProduct.Utils
