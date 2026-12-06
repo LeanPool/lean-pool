@@ -15,7 +15,13 @@ public import Mathlib.Tactic.IntervalCases
 /-! Native V3.7 starting action for the static weak-field derivation.
 The sums use directed C19 incidences, including both ends of each physical bond.
 The native field and cubical definitions retain the conventions of the checked
-research action. This module uses only Lean and Mathlib. -/
+research action. This module uses only Lean and Mathlib.
+
+The offsets, reverse-direction identity, and periodic geometry originate in
+G. D. Partin's earlier [Dirac geometry formalization][dirac-geometry].
+
+[dirac-geometry]: https://github.com/gpartin/LeanDiracDerivation/blob/9eaf90dfb7cb59f69c519f58d79038bc1b1a5da8/LeanDirac/C19Geometry.lean#L21-L125
+-/
 
 @[expose] public section
 

@@ -10,7 +10,13 @@ module
 public import LeanPool.C19FieldSectors.Stage2.Extended
 public import Mathlib.Analysis.Calculus.Taylor
 
-/-! # Stencil -/
+/-! # Stencil
+
+The integer weights and the first and second moment identities originate in
+G. D. Partin's earlier [C19 Fourier formalization][dirac-fourier].
+
+[dirac-fourier]: https://github.com/gpartin/LeanDiracDerivation/blob/e2161e0936f181d4a5a9d49963a666f7cea42502/LeanDirac/C19Fourier.lean#L83-L104
+-/
 
 @[expose] public section
 
