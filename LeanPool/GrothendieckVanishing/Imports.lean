@@ -10,6 +10,7 @@ public import LeanPool.GrothendieckVanishing
 public import LeanPool.GrothendieckVanishing.AbelianSheaves
 public import LeanPool.GrothendieckVanishing.ClosedImmersion
 public import LeanPool.GrothendieckVanishing.ClosedImmersionCohomology
+public import LeanPool.GrothendieckVanishing.ClosedImmersionPushforward
 public import LeanPool.GrothendieckVanishing.CohomologyAPI
 public import LeanPool.GrothendieckVanishing.CohomologyCalculus
 public import LeanPool.GrothendieckVanishing.CohomologyFoundations
