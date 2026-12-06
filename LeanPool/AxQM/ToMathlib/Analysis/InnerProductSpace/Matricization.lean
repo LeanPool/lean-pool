@@ -179,7 +179,6 @@ noncomputable def matricize (b : OrthonormalBasis ι 𝕜 F) :
     (matricizeToCLM_comp_matricizeFromCLM b)
     (matricizeFromCLM_comp_matricizeToCLM b)
 
-@[simp]
 theorem matricize_apply (b : OrthonormalBasis ι 𝕜 F) (Ψ : E ⊗[𝕜] F) (φ : F) :
     matricize b Ψ φ = ∑ k : ι, ⟪b k, φ⟫_𝕜 • LinearMap.restrictRight b k Ψ :=
   matricizeToCLM_apply b Ψ φ

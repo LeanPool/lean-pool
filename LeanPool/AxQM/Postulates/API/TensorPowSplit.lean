@@ -88,9 +88,7 @@ sub-blocks of factors:
   numeral `n + 1` of the head-peel) the block-split isometry hits two `whnf`/`isDefEq` timeouts,
   handled by: keeping the index split a **named** def (`QSystem.blockSplit`) so the `.trans` type
   unification treats it opaquely (an inline `finSumFinEquiv.symm` is eagerly unfolded and loops); an
-  explicit constant-family codomain ascription on the `reindexₗᵢ` step; and a documented, localized
-  `maxHeartbeats` bump on the `QSystem.Iso ⟨⟩` wrap, whose defeq unfolds `piTensor.space` at `a + b`
-  (heavy but finite — a plain defeq, not a loop).
+  explicit constant-family codomain ascription on the `reindexₗᵢ` step.
 -/
 
 @[expose] public section

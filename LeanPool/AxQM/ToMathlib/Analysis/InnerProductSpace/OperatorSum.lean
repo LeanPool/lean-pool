@@ -243,7 +243,7 @@ finite-dimensional complex inner product space, `tr(X Y) = tr(Y X)` — the `Con
 wrapper of `LinearMap.trace_mul_comm`, so trace-cyclicity can be cited directly on `→L[ℂ]`
 operators (the `re`-part follows by `congrArg RCLike.re`). -/
 theorem trace_mul_comm {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
-    [FiniteDimensional ℂ E] (X Y : E →L[ℂ] E) :
+    (X Y : E →L[ℂ] E) :
     LinearMap.trace ℂ E ((X * Y : E →L[ℂ] E) : E →ₗ[ℂ] E)
       = LinearMap.trace ℂ E ((Y * X : E →L[ℂ] E) : E →ₗ[ℂ] E) := by
   rw [ContinuousLinearMap.toLinearMap_mul, LinearMap.trace_mul_comm,
@@ -253,7 +253,7 @@ theorem trace_mul_comm {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ
 `re tr(X Y) = re tr(Y X)` for operators `X, Y` on a finite-dimensional complex inner product
 space. -/
 theorem re_trace_mul_comm {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
-    [FiniteDimensional ℂ E] (X Y : E →L[ℂ] E) :
+    (X Y : E →L[ℂ] E) :
     RCLike.re (LinearMap.trace ℂ E ((X * Y : E →L[ℂ] E) : E →ₗ[ℂ] E))
       = RCLike.re (LinearMap.trace ℂ E ((Y * X : E →L[ℂ] E) : E →ₗ[ℂ] E)) := by
   rw [ContinuousLinearMap.trace_mul_comm]
@@ -262,7 +262,7 @@ theorem re_trace_mul_comm {E : Type*} [NormedAddCommGroup E] [InnerProductSpace 
 fidelity" decomposition: `(1 − X)·A = A − X·A`, and both `LinearMap.trace` and `RCLike.re` are
 additive. -/
 theorem re_trace_one_sub_mul {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
-    [FiniteDimensional ℂ E] (X A : E →L[ℂ] E) :
+    (X A : E →L[ℂ] E) :
     RCLike.re (LinearMap.trace ℂ E (↑((1 - X) * A) : E →ₗ[ℂ] E))
       = RCLike.re (LinearMap.trace ℂ E (↑A : E →ₗ[ℂ] E))
         - RCLike.re (LinearMap.trace ℂ E (↑(X * A) : E →ₗ[ℂ] E)) := by
@@ -273,7 +273,7 @@ theorem re_trace_one_sub_mul {E : Type*} [NormedAddCommGroup E] [InnerProductSpa
 `1 − P` is again a self-adjoint idempotent, hence positive
 (`IsIdempotentElem.isPositive_iff_isSelfAdjoint`), so `0 ≤ 1 − P`, i.e. `P ≤ 1`. -/
 theorem IsIdempotentElem.le_one {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
-    [FiniteDimensional ℂ E] [CompleteSpace E] {P : E →L[ℂ] E} (hP : IsIdempotentElem P)
+    [CompleteSpace E] {P : E →L[ℂ] E} (hP : IsIdempotentElem P)
     (hPsa : IsSelfAdjoint P) : P ≤ 1 := by
   have hsa : IsSelfAdjoint (1 - P) := by
     change star (1 - P) = 1 - P; rw [star_sub, star_one, hPsa.star_eq]
@@ -385,7 +385,7 @@ theorem sum_normSq_apply_of_sum_adjoint_mul_self_eq_one
 The results below are on a **single** space (`G = H`): two equal-size Kraus families give the same
 operator-sum map iff they are unitarily related. -/
 
-omit [CompleteSpace H] in
+omit [FiniteDimensional ℂ H] [CompleteSpace H] in
 /-- **Choi expansion of a vectorized rank-one operator.** For an operator `A` and an orthonormal
 basis `b`, the rank-one projector of the vectorization `vec A = (matricize b).symm A = ∑ₖ (A bₖ) ⊗
 bₖ` expands, by bi-additivity and the tensor rank-one factorization, into a double sum of
@@ -400,6 +400,7 @@ theorem rankOne_matricizeSymm_eq {κ : Type*} [Fintype κ] (b : OrthonormalBasis
   exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ =>
     InnerProductSpace.rankOne_tmul_tmul (A (b k)) (A (b l)) (b k) (b l)
 
+omit [FiniteDimensional ℂ H] in
 /-- **The Choi operator of a Kraus family in terms of its operator-sum map.** Summing the rank-one
 projectors of the vectorized operation elements produces the Choi operator on `H ⊗ H`, which equals
 a fixed linear function of the operator-sum map evaluated on the basis rank-one operators:

@@ -167,8 +167,8 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDim
 family of rate-`R` quantum compression schemes — one for each block length `n`, on the block space
 `H^⊗n` with qubit budget `⌊nR⌋` — whose entanglement fidelity for the source `ρ^⊗n` tends to `1` as
 `n → ∞` (Nielsen & Chuang, §12.2.2). Here `ρ^⊗n = PiTensorProduct.mapCLM (fun _ ↦ ρ)` is the
-`n`-fold tensor power of `ρ`. Schumacher's noiseless channel coding theorem (Theorem 12.6) states
-that this holds exactly when `S(ρ) < R`. -/
+`n`-fold tensor power of `ρ`. Schumacher's noiseless channel coding theorem (Theorem 12.6) gives
+achievability above the entropy rate and a converse below it. -/
 def ReliablyCompressible (ρ : H →L[ℂ] H) (R : ℝ) : Prop :=
   ∃ sch : (n : ℕ) → QuantumCompressionScheme (⨂[ℂ] (_ : Fin n), H) ⌊(n : ℝ) * R⌋₊,
     Filter.Tendsto

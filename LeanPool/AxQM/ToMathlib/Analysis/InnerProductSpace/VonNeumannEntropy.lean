@@ -157,7 +157,6 @@ is the spectral form of `-RCLike.re (tr((cfc log σ) ∘ ρ))` (via `trace_comp_
 (`OrthonormalBasis.sum_sq_norm_inner_right`) applied to the orthonormal eigenbases. -/
 theorem IsDensityOp.vonNeumannEntropy_le_neg_sum_spectral_log
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E]
-    [CompleteSpace E]
     {ρ σ : E →L[ℂ] E} (hρ : ρ.IsDensityOp) (hσ : σ.IsDensityOp)
     (hσ_pos : ∀ j, 0 < hσ.isSymmetric.eigenvalues rfl j) :
     ρ.vonNeumannEntropy ≤
@@ -260,7 +259,7 @@ the form `∑ᵢ (cᵢ : ℂ) • Bᵢ`, pulling the real coefficients `cᵢ` ou
 multiplication. Reusable trace-linearity bridge for trace-of-mixture computations
 (e.g., concavity-of-vNE in NC §11.3.5). -/
 theorem re_trace_comp_clm_finset_sum_smul {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] [CompleteSpace E] (A : E →L[ℂ] E)
+    [InnerProductSpace ℂ E] (A : E →L[ℂ] E)
     {ι : Type*} [Fintype ι] (B : ι → E →L[ℂ] E) (c : ι → ℝ) :
     RCLike.re (LinearMap.trace ℂ E
         (A.toLinearMap ∘ₗ ((∑ i, (c i : ℂ) • B i) : E →L[ℂ] E).toLinearMap)) =

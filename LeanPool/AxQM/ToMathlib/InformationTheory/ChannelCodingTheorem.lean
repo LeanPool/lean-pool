@@ -68,7 +68,7 @@ input `p⋆` (`exists_isMaxOn_channelMutualInfo`), `R · log 2 < channelCapacity
 channelMutualInfo q p⋆`, so fixed-input achievability (`isAchievableRate_of_lt_channelMutualInfo`)
 makes `R` achievable, whence `R ≤ channelOpCapacity q` (`le_channelOpCapacity`). Since this bounds
 every `R` below `channelCapacity q / log 2`, so is their supremum. -/
-theorem channelCapacity_div_le_channelOpCapacity [Nonempty ι] [Nonempty κ] {q : ι → κ → ℝ}
+theorem channelCapacity_div_le_channelOpCapacity [Nonempty ι] {q : ι → κ → ℝ}
     (hN : IsChannel q) : channelCapacity q / Real.log 2 ≤ channelOpCapacity q := by
   obtain ⟨p, hp, _, hpeq⟩ := exists_isMaxOn_channelMutualInfo q
   have hlog2 : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)

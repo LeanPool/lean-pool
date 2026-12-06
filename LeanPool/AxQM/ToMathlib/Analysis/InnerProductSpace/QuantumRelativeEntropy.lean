@@ -147,7 +147,7 @@ partial-trace DPI (twirl) argument, and — in its cross-space form — for tran
 joint convexity to abstract finite-dimensional spaces. Each trace term is preserved by
 `conjStarAlgEquiv_cfc_real_log` + `conjStarAlgEquiv` multiplicativity + `trace_conjStarAlgEquiv`. -/
 theorem quantumRelativeEntropy_conjStarAlgEquiv
-    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
+    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
     [CompleteSpace F] [IsScalarTower ℝ ℂ (F →L[ℂ] F)] (e : E ≃ₗᵢ[ℂ] F) {ρ σ : E →L[ℂ] E}
     (hρ : IsSelfAdjoint ρ) (hρc : ContinuousOn Real.log (spectrum ℝ ρ))
     (hσ : IsSelfAdjoint σ) (hσc : ContinuousOn Real.log (spectrum ℝ σ)) :
@@ -234,8 +234,6 @@ open Filter
 
 variable {ι : Type*} [Fintype ι]
 
--- `synthInstance` budget for the CFC `rpow` `Pow`/`NonnegSpectrumClass` instances on the
--- `EuclideanSpace ℂ ι →L …` operator algebra (see `LiebConcavityTrace`); near-minimal.
 /-- The Lindblad approximant `F_p(A, B) = p⁻¹ (re tr A - re tr (A^{1-p} B^p))` to the quantum
 relative entropy. -/
 noncomputable def quantumRelativeEntropyApprox (p : ℝ)
@@ -245,7 +243,6 @@ noncomputable def quantumRelativeEntropyApprox (p : ℝ)
     RCLike.re (LinearMap.trace ℂ (EuclideanSpace ℂ ι)
       ((X.1 ^ ((1 : ℝ) - p)) ∘L (X.2 ^ p)).toLinearMap))
 
--- `synthInstance` budget for the CFC `rpow` instances on the operator algebra.
 /-- Unfold lemma for the Lindblad approximant. -/
 theorem quantumRelativeEntropyApprox_def (p : ℝ)
     (X : (EuclideanSpace ℂ ι →L[ℂ] EuclideanSpace ℂ ι) ×
@@ -256,8 +253,6 @@ theorem quantumRelativeEntropyApprox_def (p : ℝ)
           ((X.1 ^ ((1 : ℝ) - p)) ∘L (X.2 ^ p)).toLinearMap)) :=
   rfl
 
--- `synthInstance` + `whnf` budget for the CFC `rpow` instances/reductions on the
--- `EuclideanSpace ℂ ι →L …` operator algebra.
 /-- `a^{1-p} a^p = a` for a strictly positive operator (the numerator-factoring identity behind
 the Lindblad limit). -/
 theorem rpow_one_sub_mul_rpow_self {A : EuclideanSpace ℂ ι →L[ℂ] EuclideanSpace ℂ ι}
@@ -297,8 +292,6 @@ theorem re_trace_add_smul (a b : ℝ) (C D : H →L[ℂ] H) :
 
 end RealTrace
 
--- `synthInstance` budget for the CFC `rpow` `Pow`/`NonnegSpectrumClass` instances on the
--- `EuclideanSpace ℂ ι →L …` operator algebra (see `LiebConcavityTrace`); near-minimal.
 theorem convexOn_quantumRelativeEntropyApprox {p : ℝ} (hp : 0 < p) (hp1 : p ≤ 1) :
     ConvexOn ℝ ({a | IsStrictlyPositive a} ×ˢ {a | IsStrictlyPositive a})
       (quantumRelativeEntropyApprox (ι := ι) p) := by
@@ -313,10 +306,6 @@ theorem convexOn_quantumRelativeEntropyApprox {p : ℝ} (hp : 0 < p) (hp1 : p �
     Prod.smul_snd, re_trace_add_smul, smul_eq_mul]
   nlinarith [key, mul_le_mul_of_nonneg_left key (by positivity : (0:ℝ) ≤ p⁻¹)]
 
--- The general `maxHeartbeats` bump covers the CFC `whnf` reductions accumulated across the
--- `rpow`/`log` limit witnesses (`h1`, `h2`, `hG`).
--- The `synthInstance` bump covers the CFC `rpow` `Pow`/`NonnegSpectrumClass` instances on the
--- `EuclideanSpace ℂ ι →L …` operator algebra (see `LiebConcavityTrace`).
 /-- **Lindblad limit form of the quantum relative entropy** (the trace-rate limit). For strictly
 positive `A, B`, the approximants `F_p(A, B)` converge to `D(A ‖ B)` as `p → 0⁺`:
 
@@ -433,7 +422,7 @@ discharged by `IsSelfAdjoint.continuousOn_log_spectrum` (the spectrum is finite)
 invariance engine; also the form used to transport `D` across a Stinespring
 isometry-onto-its-range. -/
 theorem quantumRelativeEntropy_conjStarAlgEquiv_of_isSelfAdjoint
-    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
+    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
     [CompleteSpace F] [IsScalarTower ℝ ℂ (F →L[ℂ] F)] (e : E ≃ₗᵢ[ℂ] F) {ρ σ : E →L[ℂ] E}
     (hρ : IsSelfAdjoint ρ) (hσ : IsSelfAdjoint σ) :
     quantumRelativeEntropy (e.conjStarAlgEquiv ρ) (e.conjStarAlgEquiv σ) =
@@ -445,7 +434,7 @@ theorem quantumRelativeEntropy_conjStarAlgEquiv_of_isSelfAdjoint
 form of `quantumRelativeEntropy_conjStarAlgEquiv_of_isSelfAdjoint` (`IsStrictlyPositive` ⟹
 `IsSelfAdjoint`). -/
 theorem quantumRelativeEntropy_conjStarAlgEquiv_of_isStrictlyPositive
-    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
+    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
     [CompleteSpace F] [IsScalarTower ℝ ℂ (F →L[ℂ] F)] (e : E ≃ₗᵢ[ℂ] F) {ρ σ : E →L[ℂ] E}
     (hρ : IsStrictlyPositive ρ) (hσ : IsStrictlyPositive σ) :
     quantumRelativeEntropy (e.conjStarAlgEquiv ρ) (e.conjStarAlgEquiv σ) =
@@ -625,7 +614,7 @@ theorem trace_mapL {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E
 /-- **`mapL A B` is an involution when `A`, `B` are:** `(A ⊗ B)² = 1` from `A² = 1` and `B² = 1`,
 since `mapL` is multiplicative and `mapL 1 1 = 1`. -/
 theorem mapL_mul_mapL_self {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
-    [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F]
     {A : E →L[ℂ] E} {B : F →L[ℂ] F} (hA : A * A = 1) (hB : B * B = 1) :
     TensorProduct.mapL A B * TensorProduct.mapL A B = 1 := by
   rw [← TensorProduct.mapL_mul, hA, hB, TensorProduct.mapL_one]

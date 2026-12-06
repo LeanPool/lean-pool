@@ -94,7 +94,7 @@ where `λᵢ, eᵢ` are the eigenvalues and eigenvectors of `ρ` (via `IsSymmetr
 `IsSymmetric.eigenvectorBasis`). Setting `F := EuclideanSpace 𝕜 (Fin (Module.finrank 𝕜 E))`
 and `b := EuclideanSpace.basisFun _ 𝕜` recovers the original concrete-ancilla form. -/
 noncomputable def canonicalPurification {F : Type*} [NormedAddCommGroup F]
-    [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
+    [InnerProductSpace 𝕜 F]
     {ρ : E →L[𝕜] E} (hρ : ρ.IsDensityOp)
     (b : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 F) : E ⊗[𝕜] F :=
   ∑ i, (Real.sqrt (hρ.isPositive.isSelfAdjoint.isSymmetric.eigenvalues rfl i) : 𝕜) •

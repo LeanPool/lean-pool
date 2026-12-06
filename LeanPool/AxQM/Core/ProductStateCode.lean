@@ -79,8 +79,7 @@ variable {S : QSystem}
 (Nielsen & Chuang §12.3.2). Alice's `encoder` sends each message to the `n` single-use input states
 whose tensor product is the codeword; Bob's `decoder` is a measurement (POVM) on the `n`-fold output
 system `S ^⊗ₛ n`, with outcome `some M` decoding to message `M` and `none` the inconclusive element
-`E₀`. Codes are defined for an arbitrary state-map `E`; the trace-preserving hypothesis is imposed
-at the capacity theorems. -/
+`E₀`. The code uses `E` only as a state map and applies it independently to each input. -/
 structure ProductStateCode (E : State S → State S) (n K : ℕ) where
   /-- The encoder: message `M ↦ (ρ_{M₁}, …, ρ_{Mₙ})`, the single-use inputs whose product
   `ρ_{M₁} ⊗ ⋯ ⊗ ρ_{Mₙ}` is Alice's codeword for `M`. -/

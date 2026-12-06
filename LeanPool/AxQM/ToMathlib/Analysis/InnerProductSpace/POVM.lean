@@ -104,11 +104,11 @@ theorem sum_apply_eq_self (M : POVM ι 𝕜 E) (ψ : E) :
 /-- **Born rule**: the probability of measurement outcome `i` for state `ρ` under POVM
 `M`, defined as `Re tr(M.elements i ∘L ρ)`. Real-valued (the imaginary parts of the
 trace cancel for self-adjoint operands). -/
-noncomputable def toPMF [FiniteDimensional 𝕜 E]
+noncomputable def toPMF
     (M : POVM ι 𝕜 E) (ρ : E →L[𝕜] E) (i : ι) : ℝ :=
   RCLike.re (LinearMap.trace 𝕜 E ((M.elements i ∘L ρ : E →L[𝕜] E) : E →ₗ[𝕜] E))
 
-theorem toPMF_eq [FiniteDimensional 𝕜 E]
+theorem toPMF_eq
     (M : POVM ι 𝕜 E) (ρ : E →L[𝕜] E) (i : ι) :
     M.toPMF ρ i =
       RCLike.re (LinearMap.trace 𝕜 E ((M.elements i ∘L ρ : E →L[𝕜] E) : E →ₗ[𝕜] E)) :=
@@ -154,6 +154,7 @@ theorem sum_trace_elements_comp (M : POVM ι 𝕜 E) (T : E →L[𝕜] E) :
     ContinuousLinearMap.toLinearMap_comp, ContinuousLinearMap.toLinearMap_one,
     Module.End.one_eq_id, LinearMap.id_comp]
 
+omit [FiniteDimensional 𝕜 E] in
 /-- **Sums-to-one**: for a density operator `ρ`, the outcome probabilities form a
 probability distribution. Proof: linearity of trace + `M.sum_eq_one` + `tr ρ = 1`. -/
 theorem sum_toPMF_eq_one (M : POVM ι 𝕜 E) {ρ : E →L[𝕜] E} (hρ : ρ.IsDensityOp) :

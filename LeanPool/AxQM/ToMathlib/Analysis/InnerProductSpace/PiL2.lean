@@ -122,7 +122,6 @@ noncomputable def extendCrossOrthogonalIsometry
     ((stdOrthonormalBasis 𝕜 (LinearMap.range L.toLinearMap)ᗮ).reindex <|
       finCongr (finrank_orthogonal_range_eq_finrank_orthogonal_of_eq_finrank hdim L)).repr.symm
 
--- See the comment on `extendCross_apply` below for the `set_option` rationale.
 /-- **Underlying linear map of `LinearIsometry.extendCross`**: extends `L` to `V →ₗ[𝕜] W`
 via the canonical decomposition `V = S ⊕ Sᗮ`, mapping `S` by `L` and `Sᗮ` isometrically
 onto `(range L)ᗮ` via `extendCrossOrthogonalIsometry`. -/
@@ -169,10 +168,6 @@ noncomputable def extendCross (hdim : finrank 𝕜 V = finrank 𝕜 W)
   toLinearMap := extendCrossToLinearMap hdim L
   norm_map' := norm_extendCrossToLinearMap_apply hdim L
 
--- The `set_option backward.isDefEq.respectTransparency false in` annotation is needed because
--- `FiniteDimensional.completeSpace 𝕜 S` synthesis triggers an `IsUniformAddGroup ↥S` lookup that
--- defeats the default transparency mode on `Submodule` subtypes. Same workaround as on
--- the surrounding `extendCrossToLinearMap` and `norm_extendCrossToLinearMap_apply`.
 theorem extendCross_apply (hdim : finrank 𝕜 V = finrank 𝕜 W) (L : S →ₗᵢ[𝕜] W) (s : S) :
     L.extendCross hdim s = L s := by
   have : CompleteSpace S := FiniteDimensional.completeSpace 𝕜 S

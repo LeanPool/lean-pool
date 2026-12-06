@@ -84,8 +84,8 @@ end LinearMap
 namespace TensorProduct
 
 variable {𝕜 : Type*} [RCLike 𝕜]
-  {E : Type*} [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
-  {F : Type*} [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
+  {E : Type*} [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  {F : Type*} [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
 
 /-- **The tensor map commutes with a finite linear combination in its second argument**:
 `M ⊗ (∑ᵢ cᵢ • gᵢ) = ∑ᵢ cᵢ • (M ⊗ gᵢ)`. A one-line consequence of distributivity over sums

@@ -101,9 +101,6 @@ theorem inner_mapL_matricize_symm (A : E →L[ℂ] E)
   rw [matricize_inner_eq_hsPairing e!, matricize_mapL, LinearEquiv.apply_symm_apply,
     ContinuousLinearMap.hsPairing_eq]
 
--- `synthInstance` (instance-search) budget, NOT the general `maxHeartbeats`: synthesizing the CFC
--- `rpow` `Pow` instance + `NonnegSpectrumClass` on the `EuclideanSpace ℂ ι →L …` operator algebra
--- (derived PiLp → C⋆-algebra chain) exceeds the 20000 default. Near-minimal: 40000 still times out.
 /-- **`transposeOp` commutes with operator `rpow`** on strictly positive operators:
 `(transposeOp B) ^ r = transposeOp (B ^ r)` — the rpow specialization of `cfc_transposeOp`. -/
 theorem transposeOp_rpow {B : EuclideanSpace ℂ ι →L[ℂ] EuclideanSpace ℂ ι}
@@ -121,8 +118,6 @@ theorem transposeOp_smul_real (t : ℝ) (X : EuclideanSpace ℂ ι →L[ℂ] Euc
     EuclideanSpace.transposeOp (t • X) = t • EuclideanSpace.transposeOp X := by
   rw [← Complex.coe_smul, EuclideanSpace.transposeOp_smul, Complex.coe_smul]
 
--- `synthInstance` budget for the EuclideanSpace operator-algebra CFC.rpow / NonnegSpectrumClass
--- chain (see `transposeOp_rpow`); near-minimal (40000 times out).
 /-- **Lieb's Theorem 1, trace form** (Carlen §6.1): for `K : EuclideanSpace ℂ ι →L E`, strictly
 positive `Aᵢ, Bᵢ`, and `(q, r)` in the Lieb simplex, `(A, B) ↦ re Tr(K† A^q K B^r)` is jointly
 concave. Derived from the v-form `concaveAt_inner_mapL` at `v = matricize.symm K`, reparametrized
@@ -153,9 +148,6 @@ theorem concaveAt_trace (K : EuclideanSpace ℂ ι →L[ℂ] E) {q r : ℝ}
     EuclideanSpace.transposeOp_transposeOp] at key
   exact key
 
--- `synthInstance` budget for the `E →L E` / `EuclideanSpace` operator-algebra CFC.rpow chain
--- (same reason as `concaveAt_trace`; the default 20000 times out synthesizing `A ^ t` /
--- `B ^ (1-t)`).
 /-- **Lieb's Theorem (Nielsen & Chuang, Theorem 11.11), trace form.** For a matrix
 `K : EuclideanSpace ℂ ι →L E` and an exponent `t ∈ [0, 1]`, the function
 `f(A, B) = re Tr(K† Aᵗ K B¹⁻ᵗ)` is jointly concave in the strictly positive operators `A, B`.
@@ -177,9 +169,6 @@ theorem concaveAt_trace_one_sub (K : EuclideanSpace ℂ ι →L[ℂ] E) {t : ℝ
           ((a • B₁ + b • B₂) ^ (1 - t)))) :=
   concaveAt_trace K ht0 (by linarith) (by linarith) hA₁ hA₂ hB₁ hB₂ ha hb hab
 
--- `synthInstance` budget for the `E →L E` / `EuclideanSpace` operator-algebra CFC.rpow chain
--- (same reason as `concaveAt_trace`; the default 20000 times out synthesizing `X.1 ^ t` /
--- `X.2 ^ (1-t)`).
 /-- **Lieb's Theorem (N&C Theorem 11.11), packaged as `ConcaveOn`.** The trace form
 `f(A, B) = re Tr(K† Aᵗ K B¹⁻ᵗ)` (`t ∈ [0, 1]`) is jointly concave on the product of the two cones
 of strictly positive operators. This is `concaveAt_trace_one_sub` bundled as the idiomatic
@@ -244,11 +233,6 @@ theorem tendsto_reTrace_comp {X : Type*} {l : Filter X} (K : EuclideanSpace ℂ 
   -- unifier to `whnf` the trace against the ascription.
   exact ((hFcont.tendsto (P₀, Q₀)).comp (hP.prodMk_nhds hQ)).congr (fun _ => rfl)
 
--- The regularization argument assembles six operator `rpow`s over `+`-sums (`(Aᵢ + ε•1) ^ q`, and
--- the convex-combination bases), each a heavy CFC elaboration on the `E →L[ℂ] E` / `EuclideanSpace`
--- operator algebra; the combined proof exceeds the default `maxHeartbeats`.
--- `synthInstance` budget for the CFC `rpow` `Pow` / `NonnegSpectrumClass` instance chain, as in the
--- strictly-positive `concaveAt_trace` above (the default 20000 times out synthesizing `A ^ q`).
 /-- **Lieb's Theorem 1, trace form, for positive semidefinite operators** — the full-generality form
 of `concaveAt_trace`. For `K : EuclideanSpace ℂ ι →L E`, `(q, r)` in the Lieb simplex, and merely
 **positive** (positive semidefinite, `0 ≤ ·`) operators `Aᵢ, Bᵢ`, the map
@@ -306,8 +290,6 @@ theorem concaveAt_trace_isPositive (K : EuclideanSpace ℂ ι →L[ℂ] E) {q r 
       ((CFC.tendsto_rpow_add_smul_one hBsum hr).congr (fun ε => congrArg (· ^ r) (baseB ε)))
   exact le_of_tendsto_of_tendsto hL hR hstep
 
--- `synthInstance` budget for the CFC `rpow` instance chain synthesizing `A ^ t` / `B ^ (1 - t)`
--- (same reason as `concaveAt_trace_one_sub` above).
 /-- **Lieb's Theorem (Nielsen & Chuang, Theorem 11.11), trace form, for positive matrices.** For a
 matrix `K : EuclideanSpace ℂ ι →L E` and exponent `t ∈ [0, 1]`, the function
 `f(A, B) = re Tr(K† Aᵗ K B¹⁻ᵗ)` is jointly concave in the **positive semidefinite** operators
@@ -328,8 +310,6 @@ theorem concaveAt_trace_one_sub_isPositive (K : EuclideanSpace ℂ ι →L[ℂ] 
           ((a • B₁ + b • B₂) ^ (1 - t)))) :=
   concaveAt_trace_isPositive K ht0 (by linarith) (by linarith) hA₁ hA₂ hB₁ hB₂ ha hb hab
 
--- `synthInstance` budget for the CFC `rpow` instance chain synthesizing `X.1 ^ t` / `X.2 ^ (1 - t)`
--- (same reason as `concaveOn_trace_one_sub` above).
 /-- **Lieb's Theorem (N&C Theorem 11.11), positive matrices, packaged as `ConcaveOn`.** The trace
 form `f(A, B) = re Tr(K† Aᵗ K B¹⁻ᵗ)` (`t ∈ [0, 1]`) is jointly concave on the product of the two
 **positive semidefinite** cones — the positive-matrices sharpening of `concaveOn_trace_one_sub`.

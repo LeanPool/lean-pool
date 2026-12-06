@@ -197,7 +197,7 @@ ampliation `id_{B(R)} ⊗ krausSumₗ E` applied to `A : R ⊗ H →ₗ[ℂ] R �
 `homTensorHomEquiv` and `TensorProduct.induction_on`), where it follows from
 `superopAmpliationₗ_map` and bilinearity of the tensor. -/
 theorem superopAmpliationₗ_krausSumₗ (R : Type*) [NormedAddCommGroup R] [InnerProductSpace ℂ R]
-    [FiniteDimensional ℂ R] [CompleteSpace R] {ι : Type*} [Fintype ι] (E : ι → H →L[ℂ] G)
+    [FiniteDimensional ℂ R] {ι : Type*} [Fintype ι] (E : ι → H →L[ℂ] G)
     (A : R ⊗[ℂ] H →ₗ[ℂ] R ⊗[ℂ] H) :
     superopAmpliationₗ R (toLMSuperop (krausSumₗ E)) A
       = ∑ i, (TensorProduct.map LinearMap.id (↑(E i) : H →ₗ[ℂ] G)) ∘ₗ A ∘ₗ

@@ -61,7 +61,7 @@ Consumed by `LiebTensor.concaveAt_inner_mapL` (specializing `H := E ⊗[ℂ] F`)
 tensor-form Lieb T1 to the v-form. More generally, this is the real part of the vector-state
 functional `M ↦ ⟨v, M v⟩`, fundamental in operator-theoretic concavity arguments. -/
 noncomputable def innerSelfFunctional {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
-    [CompleteSpace H] (v : H) : (H →L[ℂ] H) →ₚ[ℝ] ℝ where
+    (v : H) : (H →L[ℂ] H) →ₚ[ℝ] ℝ where
   toFun M := RCLike.re ⟪v, M v⟫_ℂ
   map_add' M N := by
     rw [_root_.add_apply, inner_add_right, map_add]

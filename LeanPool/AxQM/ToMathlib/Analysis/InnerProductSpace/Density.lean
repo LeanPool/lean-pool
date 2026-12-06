@@ -126,7 +126,7 @@ be transported to / from `EuclideanSpace 𝕜 (Fin (finrank 𝕜 E))` via
 `(stdOrthonormalBasis 𝕜 E).repr`. -/
 @[simp]
 theorem _root_.LinearIsometryEquiv.conjStarAlgEquiv_isDensityOp_iff [CompleteSpace E]
-    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
+    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
     [CompleteSpace F] (e : E ≃ₗᵢ[𝕜] F) :
     (e.conjStarAlgEquiv T).IsDensityOp ↔ T.IsDensityOp := by
   rw [ContinuousLinearMap.isDensityOp_iff, ContinuousLinearMap.isDensityOp_iff,
@@ -299,7 +299,7 @@ above; it synthesizes for the concrete `EuclideanSpace` consumers). Continuity o
 via `continuous_of_finiteDimensional`; self-adjointness preserved by
 `conjStarAlgEquiv_isSelfAdjoint_iff`. -/
 theorem _root_.LinearIsometryEquiv.conjStarAlgEquiv_cfc_real_log [FiniteDimensional ℂ E]
-    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
+    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
     [CompleteSpace F] [IsScalarTower ℝ ℂ (E →L[ℂ] E)] [IsScalarTower ℝ ℂ (F →L[ℂ] F)]
     (e : E ≃ₗᵢ[ℂ] F) {τ : E →L[ℂ] E}
     (h : IsSelfAdjoint τ) (hc : ContinuousOn Real.log (spectrum ℝ τ)) :

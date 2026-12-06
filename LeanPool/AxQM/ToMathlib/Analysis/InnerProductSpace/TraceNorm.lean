@@ -212,8 +212,7 @@ theorem trace_absoluteValue_eq_ofReal_sum_singularValues (T : E →L[𝕜] F) :
     inner_self_eq_norm_sq_to_K, (T.toLinearMap.svdRight).orthonormal.1, RCLike.ofReal_one,
     one_pow, smul_eq_mul, mul_one]
 
-/-- The `(traceNorm T : 𝕜) = trace |T|` form is `simp`-eligible. -/
-@[simp]
+/-- The trace norm equals the trace of the absolute value, coerced to `𝕜`. -/
 theorem ofReal_traceNorm_eq_trace_absoluteValue (T : E →L[𝕜] F) :
     (T.toLinearMap.traceNorm : 𝕜) =
       LinearMap.trace 𝕜 E T.toLinearMap.absoluteValue :=
@@ -523,8 +522,8 @@ theorem traceNorm_comp_le' (S : F →L[𝕜] G) (T : E →L[𝕜] F) :
 the right with a LIE preserves the trace norm. Combines `traceNorm_comp_le'` (forward
 ≤ via op-norm ≤ 1) with the reverse application on `W.symm` (backward ≤ via the same
 bound applied to `T ∘L W.toCLM` and `W.symm`). -/
-theorem traceNorm_compL_linearIsometryEquiv [CompleteSpace E] [CompleteSpace F]
-    [CompleteSpace G] (T : E →L[𝕜] F) (W : G ≃ₗᵢ[𝕜] E) :
+theorem traceNorm_compL_linearIsometryEquiv
+    (T : E →L[𝕜] F) (W : G ≃ₗᵢ[𝕜] E) :
     (T ∘L (W : G →L[𝕜] E)).traceNorm = T.traceNorm := by
   refine le_antisymm ?_ ?_
   · calc (T ∘L (W : G →L[𝕜] E)).traceNorm

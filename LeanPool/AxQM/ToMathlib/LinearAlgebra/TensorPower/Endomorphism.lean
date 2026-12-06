@@ -56,12 +56,12 @@ noncomputable def tensorPow (A : M →ₗ[R] M) (n : ℕ) :
 
 @[inherit_doc] notation:max A " ^⊗ " n:arg => LinearMap.tensorPow A n
 
-@[simp] theorem tensorPow_eq_map (A : M →ₗ[R] M) (n : ℕ) :
+theorem tensorPow_eq_map (A : M →ₗ[R] M) (n : ℕ) :
     A ^⊗ n = PiTensorProduct.map (fun (_ : Fin n) ↦ A) := rfl
 
 @[simp] theorem tensorPow_apply_tprod (A : M →ₗ[R] M) {n : ℕ} (v : Fin n → M) :
     (A ^⊗ n) (PiTensorProduct.tprod R v) = PiTensorProduct.tprod R (fun i ↦ A (v i)) := by
-  simp
+  rw [tensorPow_eq_map, PiTensorProduct.map_tprod]
 
 @[simp] theorem tensorPow_zero (A : M →ₗ[R] M) :
     A ^⊗ 0 = LinearMap.id := by

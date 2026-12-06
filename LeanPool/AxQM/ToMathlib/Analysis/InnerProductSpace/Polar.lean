@@ -76,11 +76,11 @@ noncomputable def polarPart : E →L[𝕜] F :=
   ∑ i : Fin (finrank 𝕜 E),
     rankOne 𝕜 (T.toLinearMap.svdLeft i) (T.toLinearMap.svdRight i)
 
-@[simp] theorem absoluteValue_eq_sum : T.absoluteValue =
+theorem absoluteValue_eq_sum : T.absoluteValue =
     ∑ i : Fin (finrank 𝕜 E), (T.toLinearMap.singularValues i.val : 𝕜) •
       rankOne 𝕜 (T.toLinearMap.svdRight i) (T.toLinearMap.svdRight i) := rfl
 
-@[simp] theorem polarPart_eq_sum : T.polarPart =
+theorem polarPart_eq_sum : T.polarPart =
     ∑ i : Fin (finrank 𝕜 E),
       rankOne 𝕜 (T.toLinearMap.svdLeft i) (T.toLinearMap.svdRight i) := rfl
 

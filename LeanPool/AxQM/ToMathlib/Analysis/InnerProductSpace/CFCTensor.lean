@@ -11,6 +11,7 @@ module
 public import LeanPool.AxQM.ToMathlib.Analysis.InnerProductSpace.CFC
 public import LeanPool.AxQM.ToMathlib.Analysis.InnerProductSpace.TensorPower
 public import LeanPool.AxQM.ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.GeometricMean
+public import LeanPool.AxQM.ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.ConjSqrt
 public import TauCeti.Analysis.InnerProductSpace.CourantFischer
 
 /-!
@@ -167,6 +168,7 @@ variable {E F : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E]
   [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
+omit [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] in
 /-- The tensor product preserves invertibility: `IsUnit (mapL A B)` for invertible `A, B`,
 with explicit inverse `mapL (Ring.inverse A) (Ring.inverse B)`. -/
 theorem isUnit_mapL {A : E →L[ℂ] E} {B : F →L[ℂ] F} (hA : IsUnit A) (hB : IsUnit B) :
@@ -175,6 +177,7 @@ theorem isUnit_mapL {A : E →L[ℂ] E} {B : F →L[ℂ] F} (hA : IsUnit A) (hB 
     by simp [← mapL_mul, Ring.mul_inverse_cancel _ hA, Ring.mul_inverse_cancel _ hB],
     by simp [← mapL_mul, Ring.inverse_mul_cancel _ hA, Ring.inverse_mul_cancel _ hB]⟩, rfl⟩
 
+omit [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] in
 /-- The tensor product distributes over `Ring.inverse`: for invertible `A, B`,
 `Ring.inverse (mapL A B) = mapL (Ring.inverse A) (Ring.inverse B)`. -/
 theorem ringInverse_mapL {A : E →L[ℂ] E} {B : F →L[ℂ] F}

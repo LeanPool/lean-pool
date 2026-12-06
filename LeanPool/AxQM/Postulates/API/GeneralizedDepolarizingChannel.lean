@@ -131,7 +131,7 @@ theorem card_depolarizing_index :
 /-- **The completeness relation** `∑ₖ Eₖ† Eₖ = I` for the generalized-depolarizing operation
 elements (Nielsen & Chuang's trace condition, certifying `E` is trace preserving). Each `Uⱼ` is
 unitary (`Uⱼ† Uⱼ = I`), so the sum is `(1-p) I + 2ᵈd! · (p/2ᵈd!) I = (1-p) I + p I = I`. -/
-theorem genDepolarizingKraus_completeness [NeZero d] (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :
+theorem genDepolarizingKraus_completeness (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :
     ∑ k, (adjoint (genDepolarizingKraus d p k)).comp (genDepolarizingKraus d p k) = 1 := by
   have hn : (0 : ℝ) < 2 ^ d * d.factorial := by positivity
   rw [Fintype.sum_option]

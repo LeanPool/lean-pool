@@ -17,7 +17,7 @@ source:
   github_repo: Axiomatic-AI/AxQMLib
   commit: 1bc3602193961227cad4f5fd3ae794fb584c05b6
   announcement_url: https://arxiv.org/abs/2612.02353v1
-  announcement_date: "2026-12-01"
+  announcement_date: "2026-12-02"
 license: Apache-2.0
 status: verified
 provenance: AI
@@ -49,7 +49,7 @@ main_results:
 - declaration: AxQM.State.reliablyCompressible_iff_vonNeumannEntropy_lt
   informal: At a nonnegative rate away from the entropy threshold, an independent
     and identically distributed quantum source is reliably compressible exactly
-    when the rate in nats exceeds the source's von Neumann entropy.
+    when the rate, converted from qubits to nats, exceeds the source's von Neumann entropy.
   source_ref: Nielsen and Chuang, Quantum Computation and Quantum Information,
     tenth-anniversary edition, Theorem 12.6.
 - declaration: AxQM.channelHolevoChi_eq_productStateCapacity

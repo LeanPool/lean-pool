@@ -9,9 +9,8 @@ Authors: Winston Yin, Frank Koppens
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Trace
-public import LeanPool.AxQM.ToMathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Positive
 public import LeanPool.AxQM.ToMathlib.Analysis.InnerProductSpace.Adjoint
-public import TauCeti.Analysis.InnerProductSpace.Trace.Free
 
 /-!
 # Traces in inner product spaces: additional API
@@ -108,7 +107,6 @@ omit [FiniteDimensional 𝕜 E] in
 `ContinuousLinearMap.traceNorm_conjStarAlgEquiv` (in TraceNorm.lean) at the plain-trace
 level. Combines the `conjStarAlgEquiv_toLinearMap` rfl-bridge (Adjoint.lean) with
 `LinearMap.trace_conj'`. -/
-@[simp]
 theorem trace_conjStarAlgEquiv [CompleteSpace E] {F : Type*}
     [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
     (e : E ≃ₗᵢ[𝕜] F) (T : E →L[𝕜] E) :

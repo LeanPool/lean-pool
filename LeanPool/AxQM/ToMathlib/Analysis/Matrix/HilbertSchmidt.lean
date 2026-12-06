@@ -13,7 +13,7 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.Analysis.InnerProductSpace.Defs
 public import Mathlib.Data.Matrix.Basis
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-public import LeanPool.AxQM.ToMathlib.Data.Real.Sqrt
+public import Mathlib.Tactic.TypeStar
 public import Mathlib.Analysis.Complex.Basic
 
 /-!
@@ -229,52 +229,27 @@ theorem gellMann_apply (p : n × n) (a b : n) :
   split_ifs with h1 h2 <;>
     simp only [Matrix.smul_apply, Matrix.add_apply, Matrix.sub_apply, smul_eq_mul, mul_assoc]
 
-private theorem gellMann_orthonormal_of_lt (x y s t : n) (hxy : x < y) :
-    hsInner (gellMann (x, y)) (gellMann (s, t)) = if (x, y) = (s, t) then 1 else 0 := by
-  rw [hsInner_gellMann_left]
-  simp only [gellMann_apply, single_apply, Prod.ext_iff]
-  rcases lt_trichotomy s t with hst | hst | hst <;>
-    simp only [hxy, hst, lt_irrefl, ite_true, ite_false] <;>
-    split_ifs <;>
-    first
-      | (exfalso; casesm* _ ∧ _; subst_vars; first | order | tauto)
-      | (ring_nf; rw [sqrt2inv_sq]; norm_num)
-      | ring
-
-private theorem gellMann_orthonormal_of_eq (x y s t : n) (hxy : x = y) :
-    hsInner (gellMann (x, y)) (gellMann (s, t)) = if (x, y) = (s, t) then 1 else 0 := by
-  rw [hsInner_gellMann_left]
-  simp only [gellMann_apply, single_apply, Prod.ext_iff]
-  rcases lt_trichotomy s t with hst | hst | hst <;>
-    simp only [hxy, hst, lt_irrefl, ite_true, ite_false] <;>
-    split_ifs <;>
-    first
-      | rfl
-      | (exfalso; casesm* _ ∧ _; subst_vars; first | order | tauto)
-      | ring
-
-private theorem gellMann_orthonormal_of_gt (x y s t : n) (hxy : y < x) :
-    hsInner (gellMann (x, y)) (gellMann (s, t)) = if (x, y) = (s, t) then 1 else 0 := by
-  rw [hsInner_gellMann_left]
-  simp only [gellMann_apply, single_apply, Prod.ext_iff]
-  rcases lt_trichotomy s t with hst | hst | hst <;>
-    simp only [hxy, hst, lt_irrefl, ite_true, ite_false] <;>
-    split_ifs <;>
-    first
-      | (exfalso; casesm* _ ∧ _; subst_vars; first | order | tauto)
-      | (ring_nf; rw [sqrt2inv_sq]; norm_num)
-      | ring
-
 /-- The generalised Gell–Mann family is orthonormal for the Hilbert–Schmidt inner product
 (Nielsen & Chuang, Exercise 2.39). -/
 theorem gellMann_orthonormal (p q : n × n) :
     hsInner (gellMann p) (gellMann q) = if p = q then 1 else 0 := by
   obtain ⟨x, y⟩ := p
   obtain ⟨s, t⟩ := q
-  rcases lt_trichotomy x y with hxy | hxy | hxy
-  · exact gellMann_orthonormal_of_lt x y s t hxy
-  · exact gellMann_orthonormal_of_eq x y s t hxy
-  · exact gellMann_orthonormal_of_gt x y s t hxy
+  classical
+  rw [hsInner_gellMann_left]
+  simp only [gellMann_apply, single_apply, Prod.ext_iff]
+  rcases lt_trichotomy x y with hxy | rfl | hxy <;>
+    rcases lt_trichotomy s t with hst | rfl | hst <;>
+    try have := lt_asymm hxy
+  all_goals
+    try have := lt_asymm hst
+    simp only [*, lt_irrefl, and_self, and_comm, eq_comm, ite_true, ite_false]
+  all_goals
+    split_ifs <;>
+    first
+      | (exfalso; casesm* _ ∧ _; subst_vars; first | order | tauto)
+      | (ring_nf; rw [sqrt2inv_sq]; norm_num)
+      | ring
 
 omit [Fintype n] in
 /-- The generalised Gell–Mann family is linearly independent (being orthonormal under a genuine

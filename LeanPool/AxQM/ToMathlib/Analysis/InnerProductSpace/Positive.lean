@@ -11,7 +11,6 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Algebra.Algebra.StrictPositivity
 public import LeanPool.AxQM.ToMathlib.Analysis.InnerProductSpace.Spectrum
-public import LeanPool.AxQM.ToMathlib.Analysis.InnerProductSpace.Adjoint
 
 /-!
 # Positive operators: additional API

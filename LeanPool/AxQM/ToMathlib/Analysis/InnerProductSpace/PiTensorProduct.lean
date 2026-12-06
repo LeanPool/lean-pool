@@ -8,7 +8,6 @@ Authors: Winston Yin, Frank Koppens
 
 module
 
-public import LeanPool.AxQM.ToMathlib.Analysis.InnerProductSpace.Adjoint
 public import LeanPool.AxQM.ToMathlib.Analysis.InnerProductSpace.TensorProduct
 public import Mathlib.LinearAlgebra.PiTensorProduct.Dual
 public import LeanPool.AxQM.ToMathlib.LinearAlgebra.PiTensorProduct.Finiteness

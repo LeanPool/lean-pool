@@ -67,7 +67,7 @@ theorem map_elements (M : POVM ι 𝕜 E) (g : ι → κ) (k : κ) :
 to the merged outcome `k` on a state `ρ` is the sum of the probabilities `M` assigns to the original
 outcomes lying over `k`: `(M.map g).toPMF ρ k = ∑_{i : g i = k} M.toPMF ρ i`. Immediate from
 linearity of the trace over the fibre-sum defining the grouped effect. -/
-theorem map_toPMF [FiniteDimensional 𝕜 E] (M : POVM ι 𝕜 E) (g : ι → κ) (ρ : E →L[𝕜] E) (k : κ) :
+theorem map_toPMF (M : POVM ι 𝕜 E) (g : ι → κ) (ρ : E →L[𝕜] E) (k : κ) :
     (M.map g).toPMF ρ k = ∑ i ∈ Finset.univ.filter (fun i => g i = k), M.toPMF ρ i := by
   simp only [toPMF_eq, map_elements]
   rw [← RCLike.re_sum, ← map_sum (LinearMap.trace 𝕜 E), ← ContinuousLinearMap.toLinearMap_sum,

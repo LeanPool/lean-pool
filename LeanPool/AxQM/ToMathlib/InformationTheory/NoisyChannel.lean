@@ -320,7 +320,7 @@ an input distribution `p` in the simplex at which the mutual information `H(X : 
 supremum, so `channelCapacity q = channelMutualInfo q p` and `p` maximizes `channelMutualInfo q`
 over the simplex. The maximum exists because the simplex of input distributions is compact and
 `channelMutualInfo q` is continuous. -/
-theorem exists_isMaxOn_channelMutualInfo [Nonempty ι] [Nonempty κ] (q : ι → κ → ℝ) :
+theorem exists_isMaxOn_channelMutualInfo [Nonempty ι] (q : ι → κ → ℝ) :
     ∃ p ∈ probSimplex ι, IsMaxOn (channelMutualInfo q) (probSimplex ι) p ∧
       channelCapacity q = channelMutualInfo q p := by
   obtain ⟨p, hp, hmax⟩ := (isCompact_probSimplex ι).exists_isMaxOn

@@ -100,14 +100,14 @@ decomposition.
 noncomputable def svdRight : OrthonormalBasis (Fin (finrank 𝕜 E)) 𝕜 E :=
   T.isSymmetric_adjoint_comp_self.eigenvectorBasis rfl
 
-@[simp] theorem svdRight_apply (i : Fin (finrank 𝕜 E)) :
+theorem svdRight_apply (i : Fin (finrank 𝕜 E)) :
     T.svdRight i = T.isSymmetric_adjoint_comp_self.eigenvectorBasis rfl i := rfl
 
 /-- The left singular vectors of `T`: `σᵢ⁻¹ • T uᵢ` (junk when `σᵢ = 0`). -/
 noncomputable def svdLeft (i : Fin (finrank 𝕜 E)) : F :=
   ((T.singularValues i.val : 𝕜))⁻¹ • T (T.svdRight i)
 
-@[simp] theorem svdLeft_apply (i : Fin (finrank 𝕜 E)) :
+theorem svdLeft_apply (i : Fin (finrank 𝕜 E)) :
     T.svdLeft i = ((T.singularValues i.val : 𝕜))⁻¹ • T (T.svdRight i) := rfl
 
 /-- A right singular vector with zero singular value is in the kernel of `T`. -/
@@ -285,7 +285,6 @@ theorem svd_apply (x : E) : T x =
 `(T.adjoint ∘L T) (svdRight i) = σᵢ² • svdRight i`. The right singular vectors are eigenvectors
 of `T.adjoint ∘L T` with eigenvalue `σᵢ²`. Routes through
 `LinearMap.IsSymmetric.apply_eigenvectorBasis` (LM-level) via the `adjoint_toLinearMap` bridge. -/
-@[simp]
 theorem adjoint_comp_self_apply_svdRight [CompleteSpace E] [CompleteSpace F] (T : E →L[𝕜] F)
     (i : Fin (finrank 𝕜 E)) :
     (T.adjoint ∘L T) (T.toLinearMap.svdRight i) =

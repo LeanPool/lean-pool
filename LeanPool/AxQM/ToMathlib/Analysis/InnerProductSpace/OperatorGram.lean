@@ -111,7 +111,7 @@ theorem krausGram_isHermitian (b : OrthonormalBasis ιb ℂ H) (E : ι → H →
 (`Matrix.rank_gram_le`, `Module.finrank_tensorProduct`). -/
 theorem krausGram_rank_le (b : OrthonormalBasis ιb ℂ H) (E : ι → H →L[ℂ] G) :
     (krausGram b E).rank ≤ Module.finrank ℂ G * Module.finrank ℂ H := by
-  rw [krausGram, ← Module.finrank_tensorProduct]
+  rw [krausGram, ← Module.finrank_tensorProduct, ← Matrix.eRank_toNat_eq_rank]
   exact Matrix.rank_gram_le _
 
 /-- **The rank of the operation-element Gram matrix on a `d`-dimensional system is at most `d²`**

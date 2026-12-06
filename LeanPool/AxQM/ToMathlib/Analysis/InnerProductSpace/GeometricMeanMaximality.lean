@@ -9,6 +9,7 @@ Authors: Winston Yin, Frank Koppens
 module
 
 public import LeanPool.AxQM.ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.GeometricMean
+public import LeanPool.AxQM.ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.ConjSqrt
 public import LeanPool.AxQM.ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Order
 public import LeanPool.AxQM.ToMathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 public import LeanPool.AxQM.ToMathlib.Analysis.InnerProductSpace.Positive

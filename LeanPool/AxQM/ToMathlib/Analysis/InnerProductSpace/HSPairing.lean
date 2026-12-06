@@ -8,8 +8,7 @@ Authors: Winston Yin, Frank Koppens
 
 module
 
-public import LeanPool.AxQM.ToMathlib.Analysis.InnerProductSpace.Adjoint
-public import LeanPool.AxQM.ToMathlib.Analysis.InnerProductSpace.Trace
+public import TauCeti.Analysis.InnerProductSpace.Trace.Free
 public import LeanPool.AxQM.ToMathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
@@ -317,7 +316,7 @@ section MoveAdjoint
 variable {G : Type*} [NormedAddCommGroup G] [InnerProductSpace 𝕜 G] [FiniteDimensional 𝕜 G]
 
 /-- CLM sibling of `LinearMap.hsPairing_comp_left`. -/
-theorem hsPairing_comp_left [CompleteSpace E] [CompleteSpace F] [CompleteSpace G]
+theorem hsPairing_comp_left [CompleteSpace F] [CompleteSpace G]
     (T : E →L[𝕜] F) (S : F →L[𝕜] G) (W : E →L[𝕜] G) :
     (S ∘L T).hsPairing W = T.hsPairing (S.adjoint ∘L W) := by
   have hS : (S.adjoint : G →L[𝕜] F).toLinearMap = LinearMap.adjoint S.toLinearMap :=
@@ -326,7 +325,7 @@ theorem hsPairing_comp_left [CompleteSpace E] [CompleteSpace F] [CompleteSpace G
     using LinearMap.hsPairing_comp_left T.toLinearMap S.toLinearMap W.toLinearMap
 
 /-- CLM sibling of `LinearMap.hsPairing_comp_right`. -/
-theorem hsPairing_comp_right [CompleteSpace E] [CompleteSpace F] [CompleteSpace G]
+theorem hsPairing_comp_right [CompleteSpace E] [CompleteSpace F]
     (T : E →L[𝕜] F) (S : F →L[𝕜] G) (W : E →L[𝕜] G) :
     (S ∘L T).hsPairing W = S.hsPairing (W ∘L T.adjoint) := by
   have hT : (T.adjoint : F →L[𝕜] E).toLinearMap = LinearMap.adjoint T.toLinearMap :=

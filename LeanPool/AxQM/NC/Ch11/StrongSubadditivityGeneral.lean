@@ -94,8 +94,6 @@ private theorem State.tendsto_vonNeumannEntropy_mixPerturb {W : QSystem} (w : �
         simp only [Matrix.cons_val_zero, Matrix.cons_val_one, State.traceDistance_self, mul_zero,
           zero_add]
 
--- The perturbation-and-limit argument threads a `Fin 2` mixture through the four nested-tensor
--- marginal entropies of `A ⊗ (B ⊗ C)`, whose elaboration exceeds the default `maxHeartbeats`.
 /-- **Strong subadditivity of the von Neumann entropy, general form** (Nielsen & Chuang,
 Theorem 11.14, eq. (11.73)): for an **arbitrary** state `ρ` on the tripartite system `A ⊗ (B ⊗ C)`,
 

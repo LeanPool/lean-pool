@@ -82,7 +82,7 @@ from the column action of `Matrix.toEuclideanCLM` on a standard basis vector
 (`Matrix.toEuclideanCLM_apply_single`) and the entry form `singleQubitOnWire_apply` — the `enc
 f`-column is supported on exactly the two rows `enc (Function.update f t z)` (`z : Fin 2`), with
 value `G z (f t)`. Reused by every Figure 5.1 single-qubit wire gate. -/
-theorem quditGate_singleQubitOnWire_evolvePure_quditBasis {m d : ℕ} [NeZero d]
+theorem quditGate_singleQubitOnWire_evolvePure_quditBasis {m d : ℕ}
     (enc : (Fin m → Fin 2) ≃ Fin d) (t : Fin m) {G : Matrix (Fin 2) (Fin 2) ℂ}
     (hG : G ∈ Matrix.unitaryGroup (Fin 2) ℂ) (f : Fin m → Fin 2) :
     ((quditGate (singleQubitOnWire_mem_unitaryGroup enc t hG)).evolvePure

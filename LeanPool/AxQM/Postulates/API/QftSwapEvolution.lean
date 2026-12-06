@@ -61,7 +61,7 @@ postulate-`Evolution` realisation of the classical reversible gate whose action 
 (`Matrix.toEuclideanCLM_apply_single`, giving the `enc x`-column `∑ⱼ (permGate enc σ)ⱼ,ₑₙ𝒸ₓ |j⟩`)
 and the entry form `permGate_apply` (that column is the indicator of `enc (σ x)`). Reused by every
 Figure 5.1 basis-permutation gate — here the swap layer `qftSwapEvolution`. -/
-theorem quditGate_permGate_evolvePure_quditBasis {m d : ℕ} [NeZero d]
+theorem quditGate_permGate_evolvePure_quditBasis {m d : ℕ}
     (enc : (Fin m → Fin 2) ≃ Fin d) (σ : Equiv.Perm (Fin m → Fin 2)) (x : Fin m → Fin 2) :
     (quditGate (permGate_mem_unitaryGroup enc σ)).evolvePure (quditBasis (enc x))
       = quditBasis (enc (σ x)) := by

@@ -59,9 +59,11 @@ variable [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 Writing `gram 𝕜 v = mᴴ * m` for the coordinate matrix `m` of `v` in an orthonormal basis
 (`gram_eq_conjTranspose_mul`), `rank (mᴴ * m) ≤ rank m` (`rank_mul_le_right`), and `rank m` is at
 most its number of rows, `dim E`. -/
-theorem rank_gram_le [FiniteDimensional 𝕜 E] [Fintype n] (v : n → E) :
-    (gram 𝕜 v).rank ≤ Module.finrank 𝕜 E := by
+theorem rank_gram_le [FiniteDimensional 𝕜 E] [Finite n] (v : n → E) :
+    (gram 𝕜 v).eRank.toNat ≤ Module.finrank 𝕜 E := by
   classical
+  let := Fintype.ofFinite n
+  rw [eRank_toNat_eq_rank]
   let b := stdOrthonormalBasis 𝕜 E
   rw [gram_eq_conjTranspose_mul b v]
   refine (rank_mul_le_right _ _).trans ?_

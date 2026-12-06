@@ -101,7 +101,7 @@ theorem partialTraceRight_apply (b : OrthonormalBasis ι₂ 𝕜 F)
 
 /-- **Headline identity**: the partial trace of `TensorProduct.map A B` over the right factor
 equals `(trace B) • A`. -/
-theorem partialTraceRight_tensorMap [FiniteDimensional 𝕜 F]
+theorem partialTraceRight_tensorMap
     (b : OrthonormalBasis ι₂ 𝕜 F) (A : E →ₗ[𝕜] E) (B : F →ₗ[𝕜] F) :
     partialTraceRight b (TensorProduct.map A B) = (LinearMap.trace 𝕜 _ B) • A := by
   ext x
@@ -623,7 +623,7 @@ theorem partialTraceLeft_rankOne_sum_smul_tmul (b : OrthonormalBasis ι₁ 𝕜 
 
 /-- **Headline identity** (left): the partial trace of `TensorProduct.map A B` over the left
 factor equals `(trace A) • B`. -/
-theorem partialTraceLeft_tensorMap [FiniteDimensional 𝕜 E]
+theorem partialTraceLeft_tensorMap
     (b : OrthonormalBasis ι₁ 𝕜 E) (A : E →ₗ[𝕜] E) (B : F →ₗ[𝕜] F) :
     partialTraceLeft b (TensorProduct.map A B) = (LinearMap.trace 𝕜 _ A) • B := by
   ext y
