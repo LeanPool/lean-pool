@@ -42,24 +42,31 @@ main_results:
     measurable pockets, the exact proper-mask hole probabilities agree for any two unit phases at every
     positive detector scale R.
   source_ref: '[Corollary 2](https://github.com/VanGogh7777/c182-lean/blob/3cde6176af05edb10a068bdacbc27bcc9955c6a5/paper/c182_manuscript_v0_4_pass_b2.pdf)
+    (Lean extension for proper-mask invariance)
+    · [§3 (Fredholm void formula)](https://github.com/VanGogh7777/c182-lean/blob/3cde6176af05edb10a068bdacbc27bcc9955c6a5/paper/c182_manuscript_v0_4_pass_b2.pdf)
+    · [Soshnikov, Theorem 2, Eq. (1.28)](https://arxiv.org/pdf/math/0002099v4#page=10)
     · [Pinned Lean source](https://github.com/VanGogh7777/c182-lean/blob/3cde6176af05edb10a068bdacbc27bcc9955c6a5/Solution.lean)'
 - declaration: C182DirectionalRankRegistry.actual_round_phase_uniform_crossover
   informal: In detector dimension d ≥ 2, for a ball of positive radius and three bounded, pairwise-disjoint
     open pockets met by one affine line, the eventual two-sided crossover bounds hold uniformly over all
     unit phases, including the singular endpoint.
   source_ref: '[Corollary 2](https://github.com/VanGogh7777/c182-lean/blob/3cde6176af05edb10a068bdacbc27bcc9955c6a5/paper/c182_manuscript_v0_4_pass_b2.pdf)
+    (Lean extension of Eq. (4), uniform phase crossover)
     · [Pinned Lean source](https://github.com/VanGogh7777/c182-lean/blob/3cde6176af05edb10a068bdacbc27bcc9955c6a5/Solution.lean)'
 - declaration: C182DirectionalRankRegistry.actual_round_signed_endpoint_contrast
   informal: Under the same dimension, ball, pocket and common-line assumptions, the signed pi-minus-zero
     contrast equals the full-hole log ratio. The ratio and the pi-phase term have matching positive bounds
     of order R^(d+1), and the absolute zero-phase term is at most C R^d, eventually.
   source_ref: '[Corollary 2](https://github.com/VanGogh7777/c182-lean/blob/3cde6176af05edb10a068bdacbc27bcc9955c6a5/paper/c182_manuscript_v0_4_pass_b2.pdf)
+    (Lean extension of Eqs. (3)–(5), signed endpoint contrast)
     · [Pinned Lean source](https://github.com/VanGogh7777/c182-lean/blob/3cde6176af05edb10a068bdacbc27bcc9955c6a5/Solution.lean)'
 - declaration: C182DirectionalRankRegistry.actual_round_no_transversal_phase_ceiling
   informal: In detector dimension d ≥ 2, for a ball of positive radius and three bounded, pairwise-disjoint
     open pockets with no common affine line, the excess is nonnegative and at most C R^d log R uniformly
     over unit phases for all sufficiently large R.
   source_ref: '[Corollary 2](https://github.com/VanGogh7777/c182-lean/blob/3cde6176af05edb10a068bdacbc27bcc9955c6a5/paper/c182_manuscript_v0_4_pass_b2.pdf)
+    (Lean extension of the no-transversal clause)
+    · [§4 (proof)](https://github.com/VanGogh7777/c182-lean/blob/3cde6176af05edb10a068bdacbc27bcc9955c6a5/paper/c182_manuscript_v0_4_pass_b2.pdf)
     · [Pinned Lean source](https://github.com/VanGogh7777/c182-lean/blob/3cde6176af05edb10a068bdacbc27bcc9955c6a5/Solution.lean)'
 msc:
 - 60G55
