@@ -27,23 +27,24 @@ public import LeanPool.AxQM.ToMathlib.InformationTheory.Fano
 
 Nielsen & Chuang's **Holevo–Schumacher–Westmoreland (HSW) theorem** (Theorem 12.8) states that the
 Holevo χ quantity `χ(E)` of a trace-preserving quantum operation `E` equals its product-state
-capacity `C⁽¹⁾(E)`:  `χ(E) = C⁽¹⁾(E)`.  Both objects are already in the library —
-`channelHolevoChi E` (the left-hand side, N&C eq. (12.71), `AxQM/Core/ChannelHolevoChi.lean`) and
-`productStateCapacity E` (the right-hand side, N&C §12.3.2, `AxQM/Core/ProductStateCapacity.lean`).
+capacity `C⁽¹⁾(E)`.
 
 The Lean equality extends Theorem 12.8 to arbitrary state maps `E : State S → State S`.
-It uses the entropy of the mixture of the outputs. For a quantum channel,
-`holevoChi_comp_eq_of_isChannel` identifies this expression with the one in equation (12.71),
-which applies the channel to the input mixture.
+`channelHolevoChi E` is the supremum of the Holevo χ of the output ensembles.
+`productStateCapacity E` is the supremum of rates achievable using independent applications
+of `E`, product-state inputs, and a joint decoder with vanishing maximum error. For a
+quantum channel, `holevoChi_comp_eq_of_isChannel` identifies each output-ensemble value
+with the per-ensemble expression in equation (12.71), which applies the channel to the
+input mixture.
 
 The equality `channelHolevoChi_eq_productStateCapacity` follows by `le_antisymm`. The file
 proves the converse `C⁽¹⁾(E) ≤ χ(E)` and then assembles the
 random-coding **achievability** `χ(E) ≤ C⁽¹⁾(E)` from the development in `AxQM/Core/`
-(`isProductStateAvgAchievableRate_of_lt_channelHolevoChi`) and the equality.
+(`isProductStateAvgAchievableRate_of_lt_channelHolevoChi`).
 In N&C's converse
 (eqs. (12.96)–(12.102)) the accessible information `H(M:Y)` that Bob's decoding measurement extracts
 about Alice's message is controlled via the Holevo bound, the **subadditivity of the von Neumann
-entropy**, and the maximisation property of `χ(E)`:
+entropy**, and the upper-bound property of the ensemble supremum `χ(E)`:
 
 `H(M:Y)  ≤  χ({p_M, σ_M})  ≤  ∑ⱼ χ({p_M, σ_Mⱼ})  ≤  n·χ(E)`   (N&C eqs. (12.99)–(12.101)),
 
@@ -51,11 +52,11 @@ where `σ_M = σ_{M₁} ⊗ ⋯ ⊗ σ_{Mₙ}` is the memoryless product output 
 
 ## What this file provides
 
-* `AxQM.mutualInfo_channelOutput_le_channelHolevoChi` — the **single channel use** core
-  (eq. (12.99), first inequality composed with (12.71)): for any input ensemble `{pₓ, ρₓ}` and any
-  decoding measurement `m`, the classical mutual information between the input label `X` and Bob's
-  outcome `Y` is at most `χ(E)`.  Chains the **Holevo bound** (`holevoBound_of_chi_monotone`, N&C
-  Theorem 12.1) with the **maximisation property** `le_channelHolevoChi`.
+* `AxQM.mutualInfo_channelOutput_le_channelHolevoChi` — the **single-use bound** for a state
+  map `E`. The classical mutual information between the input label and the decoding
+  outcome is at most `χ(E)` by the Holevo bound and `le_channelHolevoChi`. For a quantum
+  channel this gives the bound from N&C eq. (12.99) with the per-ensemble expression of
+  eq. (12.71).
 
 * `AxQM.State.holevoChi_tmul_le` — the **subadditivity of the Holevo χ quantity over
   product ensembles** (the reusable content of eq. (12.99)→(12.100)): for an ensemble `{pₓ, ρₓ⊗σₓ}`
@@ -151,24 +152,12 @@ namespace AxQM
 
 variable {S T : QSystem}
 
-/-- **The Holevo-bound step of the HSW converse** (Nielsen & Chuang, Theorem 12.8, eq. (12.99),
-single channel use).  For a trace-preserving quantum operation `E`, an input ensemble `{pₓ, ρₓ}`
-(indexed by `Fin n`), and any decoding measurement `m` on the channel output, the classical mutual
-information `H(X:Y)` between Alice's input label `X` (distribution `p`) and Bob's measurement
-outcome `Y` is at most the channel Holevo χ quantity:
-
-`H(X:Y)  ≤  χ(E)`.
-
-Chaining Nielsen & Chuang's two inequalities:
-
-* the **Holevo bound** `holevoBound_of_chi_monotone` (Theorem 12.1) bounds `H(X:Y)` by the Holevo χ
-  of the *output* ensemble `{pₓ, E(ρₓ)}`, `H(X:Y) ≤ χ({pₓ, E(ρₓ)})`; and
-* `le_channelHolevoChi` (the maximisation property of `χ(E)`, eq. (12.71)) bounds that
-  output-ensemble χ by `χ(E)`.
-
-No decoding measurement of a single channel use can extract more than `χ(E)` bits of classical
-information about a product-state input — the per-use ceiling underlying the operational converse
-`C⁽¹⁾(E) ≤ χ(E)`. -/
+/-- The mutual information between an input label and the measurement outcome after a
+single use of a state map `E` is at most `channelHolevoChi E`. The Holevo bound controls
+the mutual information by the Holevo χ of the output ensemble, and `le_channelHolevoChi`
+bounds that value by the supremum. For a quantum channel, `holevoChi_comp_eq_of_isChannel`
+gives the expression in Nielsen & Chuang eq. (12.71) for each ensemble, as used in the
+single-use step of the HSW converse (eq. (12.99)). -/
 theorem mutualInfo_channelOutput_le_channelHolevoChi (E : State S → State S) {n r : ℕ} [NeZero r]
     (p : Fin n → ℝ) (hp : ∀ x, 0 ≤ p x) (hsum : ∑ x, p x = 1) (ρ : Fin n → State S)
     (m : Measurement (Fin r) S) :
@@ -519,7 +508,7 @@ rate `R < χ(E)`, and any strictly smaller `R' < R`:
 * the average→maximum error bridge
   (`IsProductStateAvgAchievableRate.isProductStateAchievableRate_of_lt`, expurgation + truncation)
   then makes every strictly smaller `R' < R` **achievable** (`maxError → 0`);
-* hence `R' ≤ C⁽¹⁾(E)` by the maximisation property `le_productStateCapacity`.
+* hence `R' ≤ C⁽¹⁾(E)` by the upper bound `le_productStateCapacity`.
 
 `R'` was an arbitrary rate below `R`, so `R ≤ C⁽¹⁾(E)` (`le_of_forall_lt_imp_le_of_dense`, `ℝ`
 densely ordered); and `R` was an arbitrary rate below `χ(E)`, so `χ(E) ≤ C⁽¹⁾(E)` by the same

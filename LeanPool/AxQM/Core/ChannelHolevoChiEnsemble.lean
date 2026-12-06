@@ -20,7 +20,10 @@ above the target rate `R`.  This is the entry point of the whole argument: Alice
 its letters i.i.d. from this ensemble, and the error estimate of eqs. (12.72)–(12.83) then shows
 that any rate below `χ({pₐ, E(ρₐ)})` (hence below `χ(E)`) is achievable.
 
-This file records that first step as an existence statement.
+This file extends that existence step to arbitrary state maps. It uses the supremum of
+output-ensemble values, each computed using the mixture of the outputs. For a quantum
+channel, `holevoChi_comp_eq_of_isChannel` identifies each of these values with the
+per-ensemble expression in equation (12.71), which applies the channel to the input mixture.
 
 ## Main result
 
@@ -28,12 +31,9 @@ This file records that first step as an existence statement.
   is a *finite input ensemble* `{pₐ, ρₐ}` (indexed by `Fin m`) whose output-ensemble Holevo χ
   strictly exceeds `R`:  `R < χ({pₐ, E(ρₐ)})`.
 
-  Since `χ(E) = sSup (channelHolevoChiSet E)` is the supremum of the achievable output-ensemble χ
-  values (`channelHolevoChi`, N&C eq. (12.71)) and that set is nonempty — it contains the value `0`
-  of the trivial one-state ensemble — `R < χ(E)` puts `R` strictly below the supremum, so some
-  member of the set (an output-ensemble χ) exceeds `R` (`exists_lt_of_lt_csSup`).  The
-  `[Nonempty (State S)]` hypothesis supplies the state the trivial ensemble names, guaranteeing the
-  set is nonempty.
+  The one-state ensemble contributes `0` to `channelHolevoChiSet E`, using the hypothesis
+  `[Nonempty (State S)]`. Since `χ(E)` is the supremum of this nonempty set, some member
+  exceeds `R` (`exists_lt_of_lt_csSup`).
 
 ## References
 
@@ -51,17 +51,10 @@ namespace AxQM
 
 variable {S : QSystem}
 
-/-- **A near-optimal input ensemble for `χ(E)`** (Nielsen & Chuang, Theorem 12.8, achievability, the
-opening step of Box 12.5).  For any rate `R` strictly below the channel Holevo χ quantity `χ(E)`,
-there is a finite input ensemble `{pₐ, ρₐ}` (indexed by `Fin m`) whose *output*-ensemble Holevo χ
-strictly exceeds `R`:
-
-`R < χ({pₐ, E(ρₐ)})`.
-
-This is the ensemble the random-coding codebook draws its letters from.  It exists because `χ(E)` is
-by definition the supremum of the output-ensemble Holevo χ values `channelHolevoChiSet E` (N&C
-eq. (12.71)), a nonempty set (it contains the trivial one-state ensemble's value `0`), so a rate
-below that supremum is exceeded by some member of the set (`exists_lt_of_lt_csSup`). -/
+/-- For a state map `E`, any rate below `channelHolevoChi E` is exceeded by the Holevo χ
+of the output of some finite input ensemble. This extends the opening step of Nielsen &
+Chuang, Box 12.5, using the supremum of output-ensemble values. When `IsChannel E` holds,
+`holevoChi_comp_eq_of_isChannel` gives the per-ensemble expression in equation (12.71). -/
 theorem exists_holevoChi_comp_gt_of_lt_channelHolevoChi [Nonempty (State S)]
     (E : State S → State S) {R : ℝ} (hR : R < channelHolevoChi E) :
     ∃ (m : ℕ) (p : Fin m → ℝ) (hp : ∀ i, 0 ≤ p i) (hsum : ∑ i, p i = 1) (ρ : Fin m → State S),

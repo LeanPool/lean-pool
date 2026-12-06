@@ -14,14 +14,14 @@ public import LeanPool.AxQM.Postulates.API.Distinguishability
 public import LeanPool.AxQM.Postulates.API.TensorPowDim
 
 /-!
-# The product-state capacity `C⁽¹⁾(E)` of a noisy quantum channel (N&C §12.3.2)
+# The product-state capacity `C⁽¹⁾(E)` of a state map
 
-This file defines the **product-state capacity** `C⁽¹⁾(E)` of a trace-preserving quantum operation
-`E` — the quantity on the *right-hand side* of the Holevo–Schumacher–Westmoreland (HSW) theorem
-(Nielsen & Chuang, Theorem 12.8, `χ(E) = C⁽¹⁾(E)`). It is the quantum analogue of Shannon's
-operational channel capacity `C(N)` (N&C p. 552): the supremum of the rates at which Alice can
-reliably send classical information to Bob using **product-state** codewords through the memoryless
-channel `E`.
+This file defines the **product-state capacity** `C⁽¹⁾(E)` for independent uses of a state
+map `E`. It is the supremum of the rates at which Alice can reliably send classical
+information to Bob using product-state codewords and a joint measurement. This extends
+the operational capacity in Nielsen & Chuang §12.3.2 from quantum channels to state maps.
+For quantum channels it is the right-hand side of the Holevo–Schumacher–Westmoreland
+theorem (Theorem 12.8).
 
 Building on the product-state coding model of `AxQM.ProductStateCode` (encoder + POVM
 decoder, with `maxError` the maximum error probability), this file supplies:
@@ -51,19 +51,15 @@ state
 exists and the whole communication setup is vacuous, so N&C's presupposition of a real channel is
 recorded here as `[Nonempty (State S)]`.
 
-**Supremum well-definedness.** `productStateCapacity` is `sSup` of the achievable-rate set. Its
-`nonneg` property is proved unconditionally (rate `0` is achievable via a certain-outcome decoder;
-on the pathological unbounded set `sSup` is `0` by convention, so `0 ≤ C⁽¹⁾(E)` in either case). The
-set is also bounded above (`bddAbove_isProductStateAchievableRate`): every achievable rate is at
-most `log d` nats, `d = dim S`, by the elementary **distinguishability bound** — a code with `K`
-messages
-on the `n`-fold output has `∑_M tr(σ_M E_M) ≤ dⁿ`, forcing `K(1 − max error) ≤ dⁿ`, so a rate
-`R > log d` (whose `K = ⌈eⁿᴿ⌉₊` outgrows `dⁿ`) cannot keep the error small. Boundedness makes the
-supremum a genuine maximum and yields the maximization property `le_productStateCapacity` (every
-achievable rate `≤ C⁽¹⁾(E)`). This is the crude *dimensional* bound `C⁽¹⁾(E) ≤ log d` (the Ex. 12.3
-route); the **tight** converse `C⁽¹⁾(E) ≤ χ(E)` — the Fano/Holevo/subadditivity argument, N&C eqs.
-(12.96)–(12.102) — is `productStateCapacity_le_channelHolevoChi`, stated in
-`LeanPool/AxQM/NC/Ch12/Theorem8.lean`.
+**Bounds on the supremum.** Given a state, the achievable-rate set contains `0` by the
+one-message code. It is bounded above by `log d`, where `d = dim S`
+(`bddAbove_isProductStateAchievableRate`). The distinguishability bound on the `n`-fold
+output gives `∑_M tr(σ_M E_M) ≤ dⁿ` for a code with `K` messages. Thus
+`K(1 − max error) ≤ dⁿ`, and for `R > log d` the message count `K = ⌈eⁿᴿ⌉₊` outgrows `dⁿ`.
+The supremum is therefore an upper bound on each achievable rate (`le_productStateCapacity`).
+The tight converse bound `C⁽¹⁾(E) ≤ χ(E)` is `productStateCapacity_le_channelHolevoChi` in
+`LeanPool/AxQM/NC/Ch12/Theorem8.lean`, following the Fano, Holevo, and subadditivity argument
+of N&C eqs. (12.96)–(12.102).
 
 The channel `E` enters only as an arbitrary state-map `State S → State S`. The trivial zero-error
 decoder is `AxQM.certainMeasurement`; the `BddAbove` proof uses the distinguishability bound
@@ -102,10 +98,9 @@ def IsProductStateAchievableRate (E : State S → State S) (R : ℝ) : Prop :=
   ∃ code : (n : ℕ) → ProductStateCode E n ⌈Real.exp ((n : ℝ) * R)⌉₊,
     Tendsto (fun n => (code n).maxError) atTop (𝓝 0)
 
-/-- The **product-state capacity** `C⁽¹⁾(E)` of the channel `E` (Nielsen & Chuang §12.3.2): the
-supremum of all achievable rates for communication using product-state inputs. It is the right-hand
-side of the HSW theorem `χ(E) = C⁽¹⁾(E)` (Theorem 12.8), whose left-hand side is
-`channelHolevoChi E`. -/
+/-- The **product-state capacity** `C⁽¹⁾(E)` of a state map `E`, defined as the supremum of
+achievable rates for independent uses with product-state inputs and joint decoding.
+For a quantum channel this is the operational capacity in Nielsen & Chuang, Theorem 12.8. -/
 def productStateCapacity (E : State S → State S) : ℝ :=
   sSup {R | IsProductStateAchievableRate E R}
 
@@ -221,9 +216,8 @@ theorem bddAbove_isProductStateAchievableRate [Nonempty (State S)] (E : State S 
   have hcontra : (1 : ℝ) ≤ 0 := le_of_tendsto_of_tendsto' hL hR0 hpern
   linarith
 
-/-- **The maximization property of the product-state capacity**: every achievable rate is at most
-`C⁽¹⁾(E)`. Immediate from `bddAbove_isProductStateAchievableRate`, since `C⁽¹⁾(E)` is the supremum
-of the achievable rates (`le_csSup`). -/
+/-- Every achievable rate is at most the product-state capacity `C⁽¹⁾(E)`, the supremum of
+the achievable-rate set. -/
 theorem le_productStateCapacity [Nonempty (State S)] {E : State S → State S} {R : ℝ}
     (hR : IsProductStateAchievableRate E R) : R ≤ productStateCapacity E :=
   le_csSup (bddAbove_isProductStateAchievableRate E) hR
