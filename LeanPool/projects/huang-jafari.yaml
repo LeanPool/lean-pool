@@ -39,10 +39,14 @@ main_results:
   source_ref: Question 4.13(2) in arXiv:1808.10616v1 and the conclusion of the pinned Lean proof.
 - declaration: HuangJafari.existsUnique_rectangleFactorization
   informal: >-
-    For a flat extension and a rectangle indexed by generators in the larger
-    semigroup, each generator has a unique canonical factorization at the first
-    exponent beyond its side of the rectangle.
-  source_ref: HuangJafari/FlatRectangle.lean at the pinned revision.
+    For a flat extension of cancellative additive commutative monoids and a
+    rectangle whose weights belong to the larger monoid, each weight has a
+    unique canonical factorization at the first exponent beyond its side of
+    the rectangle.
+  source_ref: >-
+    Generalizes existsUnique_rectangleFactorization in HuangJafari/FlatRectangle.lean
+    at the pinned revision. The port replaces the upstream minimal Apéry
+    enumeration hypothesis with membership of each weight in the larger monoid.
 - declaration: HuangJafari.cyclic_hajos_step
   informal: >-
     In a bijective digit factorization of a finite cyclic group with each digit
