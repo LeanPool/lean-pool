@@ -1,0 +1,103 @@
+slug: dynamical-phi43
+title: Local convergence of the renormalised dynamical Φ⁴₃ model
+summary: >-
+  Formalizes Armstrong’s Theorem A for renormalised dynamical Φ⁴₃ on the
+  three-dimensional unit torus. It adapts Hairer’s Theorem 1.15 to smooth
+  initial data, massive-heat-kernel constants, and convergence directly on
+  fixed compact time windows where the limit survives. The limiting paths
+  lie in the completion of continuous functions for the negative
+  Hölder–Besov norm. The development includes semigroup reconstruction,
+  Gaussian and Malliavin estimates, model convergence, existence and
+  uniqueness for the regularised equation, and a comparison of counterterms for
+  the massive kernel and a spatially periodised truncated kernel.
+branch: stochastic partial differential equations
+entry_module: LeanPool.DynamicalPhi43
+authors:
+- Scott Armstrong
+source:
+  title: A theory of regularity structures
+  arxiv: '1303.5113v4'
+  doi: 10.1007/s00222-014-0505-4
+  url: https://github.com/scottnarmstrong/RegularityStructures/tree/280380b2cd1323a557c76c2b7483bd234ff4b651
+  github_repo: scottnarmstrong/RegularityStructures
+  statement_url: https://github.com/scottnarmstrong/RegularityStructures/blob/280380b2cd1323a557c76c2b7483bd234ff4b651/docs/statement.pdf
+  commit: 280380b2cd1323a557c76c2b7483bd234ff4b651
+  announcement_date: '2026-10-25T20:21:41Z'
+  announcement_url: https://x.com/scottnarmstrong/status/2114452358444818798
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- RegularityStructures.Phi43.theoremA
+- RegularityStructures.Phi43.Statements.proposition31
+- RegularityStructures.Phi43.Statements.regularisedNoise_exists_unique
+- RegularityStructures.Phi43.Statements.constants_finite
+- RegularityStructures.Phi43.Statements.classicalSolution_exists_unique
+- RegularityStructures.Phi43.Statements.constantsComparison
+- RegularityStructures.Phi43.Statements.closureNorm_equiv_littlewoodPaley
+main_results:
+- declaration: RegularityStructures.Phi43.theoremA
+  source_ref: >-
+    Armstrong, docs/statement.pdf, Theorem A. A smooth-data adaptation of
+    Hairer’s Theorem 1.15, whose convergence uses norm-cutoff stopped processes.
+  informal: >-
+    Given smooth initial data on the unit three-torus, space-time white noise,
+    and the classical solutions driven by its mollifications, the explicitly
+    renormalised solutions converge in probability on each compact window on the
+    event that the limit survives beyond that window. The convergence is in the
+    Hölder–Besov completion with regularity η for -2/3 < η < -1/2. For the same
+    noise, initial datum and mass, maximal limits from different mollifiers agree
+    almost surely in lifetime and in their paths before that lifetime. At any
+    finite lifetime the Hölder–Besov norm of a maximal limit is unbounded before
+    that time.
+- declaration: RegularityStructures.Phi43.Statements.proposition31
+  source_ref: >-
+    Armstrong, docs/statement.pdf, Proposition 3.1.
+  informal: >-
+    Two maximal limits for the same family of regularised solutions have almost
+    surely equal lifetimes and coincide before their lifetime. Maximality requires
+    unbounded Hölder–Besov norm before each finite lifetime.
+- declaration: RegularityStructures.Phi43.Statements.regularisedNoise_exists_unique
+  source_ref: >-
+    Armstrong, docs/statement.pdf, Lemma 4.1 (W2) and Definition 2.4.
+  informal: >-
+    Given space-time white noise, an admissible mollifier, and a scale in (0, 1],
+    the regularised noise exists, is jointly measurable, and is unique up to
+    indistinguishability.
+- declaration: RegularityStructures.Phi43.Statements.constants_finite
+  source_ref: >-
+    Armstrong, docs/statement.pdf, Lemma 4.1 (W3) and Definition 2.5.
+  informal: >-
+    For an admissible mollifier and a scale in (0, 1], the two integrands
+    defining the renormalisation constants are integrable.
+- declaration: RegularityStructures.Phi43.Statements.classicalSolution_exists_unique
+  source_ref: >-
+    Armstrong, docs/statement.pdf, Lemma 4.1 (W4) and Definition 2.6.
+  informal: >-
+    The deterministic regularised reaction–diffusion equation with smooth
+    forcing and smooth initial data has a classical solution for all nonnegative
+    times, and any two such solutions agree on those times.
+- declaration: RegularityStructures.Phi43.Statements.constantsComparison
+  source_ref: >-
+    Torus version of Armstrong, docs/statement.pdf, Section 7 (V1), using
+    the counterterm formulas in Hairer’s (10.33) and (10.41).
+  informal: >-
+    For each shell cutoff index, the differences between the massive-kernel
+    renormalisation constants and those formed from the spatially periodised
+    truncated kernel converge to mollifier-independent limits. The difference
+    of the associated counterterms has the same independence.
+- declaration: RegularityStructures.Phi43.Statements.closureNorm_equiv_littlewoodPaley
+  source_ref: >-
+    Armstrong, docs/statement.pdf, Definition 2.1 and the remark following it.
+  informal: >-
+    For negative regularity the heat-semigroup and Littlewood–Paley norms
+    are equivalent on continuous functions on the unit three-torus.
+tags:
+- stochastic-pdes
+- regularity-structures
+- renormalisation
+- gaussian-analysis
+msc:
+- 60H17
+- 60H15
+- 81T08
