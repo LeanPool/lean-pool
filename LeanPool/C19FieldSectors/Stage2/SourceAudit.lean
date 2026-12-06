@@ -129,7 +129,7 @@ uniquely. The hypotheses supply neither a Green profile nor a clock profile
 as a function of the source. -/
 theorem clock_from_measured_energy (u : Site → ℝ) (bounded : BoundedProfile u)
     (decay : Tendsto u cofinite (𝓝 0)) (n : ℕ) (cut : Finset Site)
-    (out : ∀ i ∉ cut, deriv (fun s => nativeEnergy (bodyHistory u s n) (bodyHistory u s (n+1))
+    (out : ∀ i ∉ cut, deriv (fun s => nativeEnergy (bodyHistory u s n) (bodyHistory u s (n + 1))
       i) 0 = 0)
     (i : Site) :
     deriv (fun s => bodyDent u s n i) 0 =

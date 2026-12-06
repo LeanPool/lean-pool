@@ -86,7 +86,7 @@ theorem cell_quadrature (cell : Ω → Site) (meas : Measurable cell) (cut : Fin
               (fun j _ h => by simp [Set.indicator,Ne.symm h]))
 
 /-- The C19 Green kernel in fixed physical distance units. -/
-theorem scaled_green (spacing : ℕ → ℝ) (offset : ℕ → Site) (steps : ∀ n,0<spacing n)
+theorem scaled_green (spacing : ℕ → ℝ) (offset : ℕ → Site) (steps : ∀ n, 0 < spacing n)
     (refineMesh : Tendsto spacing atTop (𝓝 0)) {d : ℝ} (hp : 0 < d)
     (separation : Tendsto (fun n => spacing n * latticeRadius (offset n)) atTop (𝓝 d)) :
     Tendsto (fun n => c19SliceKernel (offset n)/spacing n) atTop (𝓝 ((1/(4*Real.pi))/d)) := by
@@ -295,8 +295,8 @@ theorem total_mass_tail (X : Ω → PhysicalSpace) (hX : Measurable X)
     linarith [lower n x, le_abs_self R]
   have lim (x : Ω) : Tendsto (fun n => F n x) atTop (𝓝 1) := by
     have grow : Tendsto (fun n => ‖y n-X x‖) atTop atTop :=
-      tendsto_atTop.2 fun b => (escape.eventually_ge_atTop (b+R)).mono fun n hn => by linarith
-        [lower n x]
+      tendsto_atTop.2 fun b => (escape.eventually_ge_atTop (b+R)).mono fun n hn => by
+        linarith [lower n x]
     rw [Metric.tendsto_nhds]
     intro ε pos
     have small := ((tendsto_inv_atTop_zero.comp grow).const_mul R).eventually (gt_mem_nhds (by

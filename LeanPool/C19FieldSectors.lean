@@ -24,7 +24,7 @@ Main declarations: `LeanEinstein.Stage2.clock_from_measured_energy`,
   `LeanEinstein.Stage2.massive_ball_clock`, `LeanEinstein.Stage2.CorkscrewMaxwell.vacuum_maxwell`,
   `LeanEinstein.Stage2.CorkscrewMaxwell.measured_fields`,
   `LeanEinstein.Stage2.FreeDiracSector.action_agrees`, `LeanEinstein.Stage2.three_sectors`
-Tags: mathematical-physics, discrete-green-function, discrete-laplacian, wave-equation, continuum-limit
+Tags: mathematical-physics, discrete-green-function, discrete-laplacian, waves, continuum-limit
 MSC: 39A12, 35J08, 78A25
 -/
 
