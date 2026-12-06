@@ -45,9 +45,9 @@ theorem reducible_vanishing
         ∀ (a : (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).obj Gsh.obj),
         a = 0) →
       Subsingleton (Sheaf.H Gsh n) by
-    exact this hfin.toFinset (by simp) F (fun x hx ↦ absurd (by
-      simpa [Set.Finite.toFinset] using Set.mem_sUnion.mp
-        (sUnion_irreducibleComponents (X := (↑X : Type u)) ▸ Set.mem_univ x)) hx)
+    exact this hfin.toFinset (fun _ hZ ↦ hfin.mem_toFinset.mp hZ) F (fun x hx ↦ by
+      rw [hfin.coe_toFinset, sUnion_irreducibleComponents] at hx
+      exact (hx (Set.mem_univ x)).elim)
   intro s; induction s using Finset.induction_on with
   | empty =>
     intro _ Gsh hG_stalks
@@ -59,24 +59,18 @@ theorem reducible_vanishing
     have hZ_closed := isClosed_of_mem_irreducibleComponents Z hZ_comp
     let GZ := ((TopCat.Sheaf.pullback AddCommGrpCat.{u} (TopCat.closedIncl hZ_closed)).obj Gsh)
     let S := closedImmersionSES (Z := Z) (hZ := hZ_closed) Gsh
-    have hSE := closedImmersionSES_shortExact (Z := Z) (hZ := hZ_closed) Gsh
     have hker : Subsingleton (Sheaf.H S.X₁ n) :=
-      ih (fun Z' hZ' ↦ hs_irred Z' (Finset.mem_insert_of_mem hZ')) S.X₁ fun x hx a ↦ by
-        by_cases hxZ : x ∈ Z
-        · have hiso : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map S.g.hom) :=
-            TopCat.closedIncl_unit_stalk_isIso (C := AddCommGrpCat.{u})
-              (hs := hZ_closed) Gsh ⟨x, hxZ⟩
-          exact stalk_zero_of_ses_g_iso S hSE x hiso a
-        · have hx' : x ∉ ⋃₀ (↑(insert Z s') : Set (Set X)) := by
+      ih (fun Z' hZ' ↦ hs_irred Z' (Finset.mem_insert_of_mem hZ')) S.X₁ fun x hx a ↦
+        closedImmersionSES_stalk_kernel_eq_zero hZ_closed Gsh x (fun hxZ ↦ by
+          have hx' : x ∉ ⋃₀ (↑(insert Z s') : Set (Set X)) := by
             rw [Finset.coe_insert, Set.sUnion_insert]
             exact fun h ↦ Or.elim h hxZ hx
-          exact stalk_zero_of_shortExact_kernel S hSE x (hG_stalks x hx') a
+          exact hG_stalks x hx') a
     have : IrreducibleSpace (TopCat.of Z) := isIrreducible_iff_irreducibleSpace.mp hZ_comp.1
+    have hdim := topologicalKrullDim_subspace_le (X := (↑X : Type u)) Z
     exact subsingleton_sheafH_of_closedImmersion_middle
       (Z := Z) (hZ := hZ_closed) Gsh n hker
-      (ih_irred (TopCat.of Z) GZ
-        (topologicalKrullDim_subspace_le (X := (↑X : Type u)) Z)
-        (topologicalKrullDim_subspace_lt_of_lt (X := (↑X : Type u)) Z hn))
+      (ih_irred (TopCat.of Z) GZ hdim (hdim.trans_lt hn))
 
 theorem grothendieck_vanishing_of_irreducible
     (X : TopCat.{u}) [TopologicalSpace.NoetherianSpace X]

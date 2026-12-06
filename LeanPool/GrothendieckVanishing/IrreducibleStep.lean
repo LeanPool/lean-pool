@@ -437,17 +437,10 @@ theorem closedComplementVanishing
   let closedIncl := TopCat.closedIncl hYcl
   let CY := ((TopCat.Sheaf.pullback AddCommGrpCat.{u} closedIncl).obj Csh)
   let S := closedImmersionSES (Z := Y) (hZ := hYcl) Csh
-  have hSE := closedImmersionSES_shortExact (Z := Y) (hZ := hYcl) Csh
   have hSX₁_zero : IsZero S.X₁ :=
-    sheaf_isZero_of_zero_stalks X S.X₁.property (fun x a ↦ by
-      by_cases hxY : x ∈ Y
-      · have hiso : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map S.g.hom) :=
-          TopCat.closedIncl_unit_stalk_isIso (C := AddCommGrpCat.{u})
-            (hs := hYcl) Csh ⟨x, hxY⟩
-        exact stalk_zero_of_ses_g_iso S hSE x hiso a
-      · exact stalk_zero_of_shortExact_kernel S hSE x
-          (fun b ↦ hStalksOnV x (by rwa [Set.mem_compl_iff, not_not] at hxY) b)
-          a)
+    sheaf_isZero_of_zero_stalks X S.X₁.property fun x a ↦
+      closedImmersionSES_stalk_kernel_eq_zero hYcl Csh x
+        (fun hxY b ↦ hStalksOnV x (by rwa [Set.mem_compl_iff, not_not] at hxY) b) a
   exact subsingleton_sheafH_of_closedImmersion_middle
     (Z := Y) (hZ := hYcl) Csh n
     (by
