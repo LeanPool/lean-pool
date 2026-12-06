@@ -1,0 +1,37 @@
+slug: finite-ring-fermion-support
+entry_module: LeanPool.FiniteRingFermionSupport
+title: Same-support feasibility for finite-ring fermions
+authors:
+- Mark Gladden
+source:
+  title: 'Strict support constraints on quantum equilibrium: fermionic interpolation
+    and spin-chain witnesses'
+  url: https://github.com/VanGogh7777/c174-lean/tree/a8657acc5f2738ffde8c8118110458baa762892c
+  github_repo: VanGogh7777/c174-lean
+  commit: a8657acc5f2738ffde8c8118110458baa762892c
+  paper: https://github.com/VanGogh7777/c174-lean/blob/a8657acc5f2738ffde8c8118110458baa762892c/paper/c174_manuscript_v0_3_finaldraft.pdf
+license: Apache-2.0
+status: verified
+provenance: AI
+tags:
+- car-algebra
+- detailed-balance
+- trigonometric-polynomials
+msc:
+- 81S22
+- 47N50
+summary: >-
+  For faithful translation-invariant number-conserving Gaussian states on a finite CAR ring and 1
+  ≤ r ≤ N, four-way equivalence between nonzero stationary noise from supported jumps,
+  whole-circle balance, normalized Gram feasibility, and a same-support linear bath.
+branch: mathematical physics
+main_declarations:
+- C174Headline.same_support_feasibility
+main_results:
+- declaration: C174Headline.same_support_feasibility
+  informal: For a faithful translation-invariant number-conserving Gaussian state
+    on a finite CAR ring and a cyclic support bound 1 ≤ r ≤ N, arbitrary local jumps
+    with nonzero noise and a Hermitian Hamiltonian can preserve the state exactly
+    if and only if the circle and normalized Gram criteria hold, equivalently a same-support
+    linear bath with zero Hamiltonian and both detailed-balance symmetries exists.
+  source_ref: C174 v0.3, Section 3, Theorem 1.
