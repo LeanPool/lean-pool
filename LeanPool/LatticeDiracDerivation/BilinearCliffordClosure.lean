@@ -128,419 +128,125 @@ def covariantObservableFierzEntry (a b c d : Fin 4) : Prop :=
             covariantSpinorOperatorEntry (covariantSpinorSigma mu nu) a b *
               covariantSpinorOperatorEntry (covariantObservableSigmaLower mu nu) c d)
 
-/-- Close one concrete component of the covariant Fierz completeness identity. -/
-macro "covariantObservableFierzFinish" : tactic =>
-  `(tactic|
-    simp [covariantObservableFierzEntry, covariantObservableSpinorChannelNormalization,
-      covariantObservableTensorPairNormalization, standardCell4Basis, covariantSpinorOperatorEntry,
-      covariantObservableGammaFive,
-      covariantObservableGammaLower, covariantObservableAxialUpper,
-      covariantObservableAxialLower, covariantObservableSigmaLower,
-      covariantSpinorSigma, covariantSpinorGamma, cubicalGammaTime, cubicalGammaSpace,
-      cubicalAlpha, cubicalStandardBeta, cubicalStandardAlphaX,
-      cubicalStandardAlphaY, cubicalStandardAlphaZ,
-      Fin.sum_univ_four] <;>
-    ring_nf <;> norm_num [Complex.I_sq])
-
-private theorem covariant_observable_fierz_000 (d : Fin 4) :
-    covariantObservableFierzEntry 0 0 0 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_001 (d : Fin 4) :
-    covariantObservableFierzEntry 0 0 1 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_002 (d : Fin 4) :
-    covariantObservableFierzEntry 0 0 2 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_003 (d : Fin 4) :
-    covariantObservableFierzEntry 0 0 3 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_010 (d : Fin 4) :
-    covariantObservableFierzEntry 0 1 0 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_011 (d : Fin 4) :
-    covariantObservableFierzEntry 0 1 1 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_012 (d : Fin 4) :
-    covariantObservableFierzEntry 0 1 2 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_013 (d : Fin 4) :
-    covariantObservableFierzEntry 0 1 3 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_020 (d : Fin 4) :
-    covariantObservableFierzEntry 0 2 0 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_021 (d : Fin 4) :
-    covariantObservableFierzEntry 0 2 1 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_022 (d : Fin 4) :
-    covariantObservableFierzEntry 0 2 2 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_023 (d : Fin 4) :
-    covariantObservableFierzEntry 0 2 3 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_030 (d : Fin 4) :
-    covariantObservableFierzEntry 0 3 0 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_031 (d : Fin 4) :
-    covariantObservableFierzEntry 0 3 1 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_032 (d : Fin 4) :
-    covariantObservableFierzEntry 0 3 2 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_033 (d : Fin 4) :
-    covariantObservableFierzEntry 0 3 3 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_100 (d : Fin 4) :
-    covariantObservableFierzEntry 1 0 0 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_101 (d : Fin 4) :
-    covariantObservableFierzEntry 1 0 1 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_102 (d : Fin 4) :
-    covariantObservableFierzEntry 1 0 2 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_103 (d : Fin 4) :
-    covariantObservableFierzEntry 1 0 3 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_110 (d : Fin 4) :
-    covariantObservableFierzEntry 1 1 0 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_111 (d : Fin 4) :
-    covariantObservableFierzEntry 1 1 1 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_112 (d : Fin 4) :
-    covariantObservableFierzEntry 1 1 2 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_113 (d : Fin 4) :
-    covariantObservableFierzEntry 1 1 3 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_120 (d : Fin 4) :
-    covariantObservableFierzEntry 1 2 0 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_121 (d : Fin 4) :
-    covariantObservableFierzEntry 1 2 1 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_122 (d : Fin 4) :
-    covariantObservableFierzEntry 1 2 2 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_123 (d : Fin 4) :
-    covariantObservableFierzEntry 1 2 3 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_130 (d : Fin 4) :
-    covariantObservableFierzEntry 1 3 0 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_131 (d : Fin 4) :
-    covariantObservableFierzEntry 1 3 1 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_132 (d : Fin 4) :
-    covariantObservableFierzEntry 1 3 2 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_133 (d : Fin 4) :
-    covariantObservableFierzEntry 1 3 3 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_200 (d : Fin 4) :
-    covariantObservableFierzEntry 2 0 0 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_201 (d : Fin 4) :
-    covariantObservableFierzEntry 2 0 1 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_202 (d : Fin 4) :
-    covariantObservableFierzEntry 2 0 2 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_203 (d : Fin 4) :
-    covariantObservableFierzEntry 2 0 3 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_210 (d : Fin 4) :
-    covariantObservableFierzEntry 2 1 0 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_211 (d : Fin 4) :
-    covariantObservableFierzEntry 2 1 1 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_212 (d : Fin 4) :
-    covariantObservableFierzEntry 2 1 2 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_213 (d : Fin 4) :
-    covariantObservableFierzEntry 2 1 3 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_220 (d : Fin 4) :
-    covariantObservableFierzEntry 2 2 0 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_221 (d : Fin 4) :
-    covariantObservableFierzEntry 2 2 1 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_222 (d : Fin 4) :
-    covariantObservableFierzEntry 2 2 2 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_223 (d : Fin 4) :
-    covariantObservableFierzEntry 2 2 3 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_230 (d : Fin 4) :
-    covariantObservableFierzEntry 2 3 0 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_231 (d : Fin 4) :
-    covariantObservableFierzEntry 2 3 1 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_232 (d : Fin 4) :
-    covariantObservableFierzEntry 2 3 2 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_233 (d : Fin 4) :
-    covariantObservableFierzEntry 2 3 3 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_300 (d : Fin 4) :
-    covariantObservableFierzEntry 3 0 0 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_301 (d : Fin 4) :
-    covariantObservableFierzEntry 3 0 1 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_302 (d : Fin 4) :
-    covariantObservableFierzEntry 3 0 2 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_303 (d : Fin 4) :
-    covariantObservableFierzEntry 3 0 3 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_310 (d : Fin 4) :
-    covariantObservableFierzEntry 3 1 0 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_311 (d : Fin 4) :
-    covariantObservableFierzEntry 3 1 1 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_312 (d : Fin 4) :
-    covariantObservableFierzEntry 3 1 2 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_313 (d : Fin 4) :
-    covariantObservableFierzEntry 3 1 3 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_320 (d : Fin 4) :
-    covariantObservableFierzEntry 3 2 0 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_321 (d : Fin 4) :
-    covariantObservableFierzEntry 3 2 1 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_322 (d : Fin 4) :
-    covariantObservableFierzEntry 3 2 2 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_323 (d : Fin 4) :
-    covariantObservableFierzEntry 3 2 3 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_330 (d : Fin 4) :
-    covariantObservableFierzEntry 3 3 0 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_331 (d : Fin 4) :
-    covariantObservableFierzEntry 3 3 1 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_332 (d : Fin 4) :
-    covariantObservableFierzEntry 3 3 2 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_333 (d : Fin 4) :
-    covariantObservableFierzEntry 3 3 3 d := by
-  fin_cases d <;> covariantObservableFierzFinish
-
-private theorem covariant_observable_fierz_00 (c d : Fin 4) :
-    covariantObservableFierzEntry 0 0 c d := by
-  fin_cases c
-  all_goals first
-    | exact covariant_observable_fierz_000 d
-    | exact covariant_observable_fierz_001 d
-    | exact covariant_observable_fierz_002 d
-    | exact covariant_observable_fierz_003 d
-
-private theorem covariant_observable_fierz_01 (c d : Fin 4) :
-    covariantObservableFierzEntry 0 1 c d := by
-  fin_cases c
-  all_goals first
-    | exact covariant_observable_fierz_010 d
-    | exact covariant_observable_fierz_011 d
-    | exact covariant_observable_fierz_012 d
-    | exact covariant_observable_fierz_013 d
-
-private theorem covariant_observable_fierz_02 (c d : Fin 4) :
-    covariantObservableFierzEntry 0 2 c d := by
-  fin_cases c
-  all_goals first
-    | exact covariant_observable_fierz_020 d
-    | exact covariant_observable_fierz_021 d
-    | exact covariant_observable_fierz_022 d
-    | exact covariant_observable_fierz_023 d
-
-private theorem covariant_observable_fierz_03 (c d : Fin 4) :
-    covariantObservableFierzEntry 0 3 c d := by
-  fin_cases c
-  all_goals first
-    | exact covariant_observable_fierz_030 d
-    | exact covariant_observable_fierz_031 d
-    | exact covariant_observable_fierz_032 d
-    | exact covariant_observable_fierz_033 d
-
-private theorem covariant_observable_fierz_10 (c d : Fin 4) :
-    covariantObservableFierzEntry 1 0 c d := by
-  fin_cases c
-  all_goals first
-    | exact covariant_observable_fierz_100 d
-    | exact covariant_observable_fierz_101 d
-    | exact covariant_observable_fierz_102 d
-    | exact covariant_observable_fierz_103 d
-
-private theorem covariant_observable_fierz_11 (c d : Fin 4) :
-    covariantObservableFierzEntry 1 1 c d := by
-  fin_cases c
-  all_goals first
-    | exact covariant_observable_fierz_110 d
-    | exact covariant_observable_fierz_111 d
-    | exact covariant_observable_fierz_112 d
-    | exact covariant_observable_fierz_113 d
-
-private theorem covariant_observable_fierz_12 (c d : Fin 4) :
-    covariantObservableFierzEntry 1 2 c d := by
-  fin_cases c
-  all_goals first
-    | exact covariant_observable_fierz_120 d
-    | exact covariant_observable_fierz_121 d
-    | exact covariant_observable_fierz_122 d
-    | exact covariant_observable_fierz_123 d
-
-private theorem covariant_observable_fierz_13 (c d : Fin 4) :
-    covariantObservableFierzEntry 1 3 c d := by
-  fin_cases c
-  all_goals first
-    | exact covariant_observable_fierz_130 d
-    | exact covariant_observable_fierz_131 d
-    | exact covariant_observable_fierz_132 d
-    | exact covariant_observable_fierz_133 d
-
-private theorem covariant_observable_fierz_20 (c d : Fin 4) :
-    covariantObservableFierzEntry 2 0 c d := by
-  fin_cases c
-  all_goals first
-    | exact covariant_observable_fierz_200 d
-    | exact covariant_observable_fierz_201 d
-    | exact covariant_observable_fierz_202 d
-    | exact covariant_observable_fierz_203 d
-
-private theorem covariant_observable_fierz_21 (c d : Fin 4) :
-    covariantObservableFierzEntry 2 1 c d := by
-  fin_cases c
-  all_goals first
-    | exact covariant_observable_fierz_210 d
-    | exact covariant_observable_fierz_211 d
-    | exact covariant_observable_fierz_212 d
-    | exact covariant_observable_fierz_213 d
-
-private theorem covariant_observable_fierz_22 (c d : Fin 4) :
-    covariantObservableFierzEntry 2 2 c d := by
-  fin_cases c
-  all_goals first
-    | exact covariant_observable_fierz_220 d
-    | exact covariant_observable_fierz_221 d
-    | exact covariant_observable_fierz_222 d
-    | exact covariant_observable_fierz_223 d
-
-private theorem covariant_observable_fierz_23 (c d : Fin 4) :
-    covariantObservableFierzEntry 2 3 c d := by
-  fin_cases c
-  all_goals first
-    | exact covariant_observable_fierz_230 d
-    | exact covariant_observable_fierz_231 d
-    | exact covariant_observable_fierz_232 d
-    | exact covariant_observable_fierz_233 d
-
-private theorem covariant_observable_fierz_30 (c d : Fin 4) :
-    covariantObservableFierzEntry 3 0 c d := by
-  fin_cases c
-  all_goals first
-    | exact covariant_observable_fierz_300 d
-    | exact covariant_observable_fierz_301 d
-    | exact covariant_observable_fierz_302 d
-    | exact covariant_observable_fierz_303 d
-
-private theorem covariant_observable_fierz_31 (c d : Fin 4) :
-    covariantObservableFierzEntry 3 1 c d := by
-  fin_cases c
-  all_goals first
-    | exact covariant_observable_fierz_310 d
-    | exact covariant_observable_fierz_311 d
-    | exact covariant_observable_fierz_312 d
-    | exact covariant_observable_fierz_313 d
-
-private theorem covariant_observable_fierz_32 (c d : Fin 4) :
-    covariantObservableFierzEntry 3 2 c d := by
-  fin_cases c
-  all_goals first
-    | exact covariant_observable_fierz_320 d
-    | exact covariant_observable_fierz_321 d
-    | exact covariant_observable_fierz_322 d
-    | exact covariant_observable_fierz_323 d
-
-private theorem covariant_observable_fierz_33 (c d : Fin 4) :
-    covariantObservableFierzEntry 3 3 c d := by
-  fin_cases c
-  all_goals first
-    | exact covariant_observable_fierz_330 d
-    | exact covariant_observable_fierz_331 d
-    | exact covariant_observable_fierz_332 d
-    | exact covariant_observable_fierz_333 d
+private def gammaColumn (mu : Fin 4) : Fin 4 → Fin 4 :=
+  match mu with
+  | 0 => ![0, 1, 2, 3]
+  | 1 => ![3, 2, 1, 0]
+  | 2 => ![3, 2, 1, 0]
+  | _ => ![2, 3, 0, 1]
+
+private def gammaCoefficient (mu : Fin 4) : Fin 4 → ℂ :=
+  match mu with
+  | 0 => ![1, 1, -1, -1]
+  | 1 => ![1, 1, -1, -1]
+  | 2 => ![-Complex.I, Complex.I, Complex.I, -Complex.I]
+  | _ => ![1, -1, -1, 1]
+
+private def gammaFiveColumn : Fin 4 → Fin 4 := ![2, 3, 0, 1]
+
+private def gammaSignature (mu : Fin 4) : ℂ := if mu = 0 then 1 else -1
+
+-- Evaluate the inherited monomial operators once, with arbitrary spinor
+-- entries. The entry lemmas below reuse these identities for every basis state.
+private theorem gamma_apply (mu row : Fin 4) (z : CubicalCell4) :
+    covariantSpinorGamma mu z row = gammaCoefficient mu row * z (gammaColumn mu row) := by
+  fin_cases mu <;> fin_cases row <;>
+    simp [covariantSpinorGamma, cubicalGammaTime, cubicalGammaSpace, cubicalAlpha,
+      cubicalStandardBeta, cubicalStandardAlphaX, cubicalStandardAlphaY,
+      cubicalStandardAlphaZ, gammaColumn, gammaCoefficient]
+
+private theorem gamma_five_apply (row : Fin 4) (z : CubicalCell4) :
+    covariantObservableGammaFive z row = z (gammaFiveColumn row) := by
+  fin_cases row <;>
+    simp [covariantObservableGammaFive, gamma_apply, gammaColumn, gammaCoefficient,
+      gammaFiveColumn, ← mul_assoc]
+
+private theorem gamma_entry (mu a b : Fin 4) :
+    covariantSpinorOperatorEntry (covariantSpinorGamma mu) a b =
+      gammaCoefficient mu a * standardCell4Basis b (gammaColumn mu a) :=
+  gamma_apply mu a (standardCell4Basis b)
+
+private theorem gamma_five_entry (a b : Fin 4) :
+    covariantSpinorOperatorEntry covariantObservableGammaFive a b =
+      standardCell4Basis b (gammaFiveColumn a) :=
+  gamma_five_apply a (standardCell4Basis b)
+
+private theorem gamma_lower_entry (mu a b : Fin 4) :
+    covariantSpinorOperatorEntry (covariantObservableGammaLower mu) a b =
+      gammaSignature mu * covariantSpinorOperatorEntry (covariantSpinorGamma mu) a b := by
+  by_cases timeIndex : mu = 0 <;>
+    simp [covariantSpinorOperatorEntry, covariantObservableGammaLower, gammaSignature, timeIndex]
+
+private theorem axial_upper_entry (mu a b : Fin 4) :
+    covariantSpinorOperatorEntry (covariantObservableAxialUpper mu) a b =
+      gammaCoefficient mu a * standardCell4Basis b (gammaFiveColumn (gammaColumn mu a)) := by
+  simp only [covariantSpinorOperatorEntry, covariantObservableAxialUpper,
+    gamma_apply, gamma_five_apply]
+
+private theorem axial_lower_entry (mu a b : Fin 4) :
+    covariantSpinorOperatorEntry (covariantObservableAxialLower mu) a b =
+      gammaSignature mu * covariantSpinorOperatorEntry (covariantObservableAxialUpper mu) a b := by
+  by_cases timeIndex : mu = 0 <;>
+    simp [covariantSpinorOperatorEntry, covariantObservableAxialLower,
+      covariantObservableAxialUpper, covariantObservableGammaLower, gammaSignature, timeIndex]
+
+private theorem sigma_entry (mu nu a b : Fin 4) :
+    covariantSpinorOperatorEntry (covariantSpinorSigma mu nu) a b =
+      (Complex.I / 2) *
+        (gammaCoefficient mu a * gammaCoefficient nu (gammaColumn mu a) *
+            standardCell4Basis b (gammaColumn nu (gammaColumn mu a)) -
+          gammaCoefficient nu a * gammaCoefficient mu (gammaColumn nu a) *
+            standardCell4Basis b (gammaColumn mu (gammaColumn nu a))) := by
+  simp only [covariantSpinorOperatorEntry, covariantSpinorSigma, gamma_apply, mul_assoc]
+
+private theorem sigma_lower_entry (mu nu a b : Fin 4) :
+    covariantSpinorOperatorEntry (covariantObservableSigmaLower mu nu) a b =
+      gammaSignature mu * gammaSignature nu *
+        covariantSpinorOperatorEntry (covariantSpinorSigma mu nu) a b := by
+  by_cases muTime : mu = 0 <;> by_cases nuTime : nu = 0 <;>
+    simp [covariantSpinorOperatorEntry, covariantObservableSigmaLower,
+      gammaSignature, muTime, nuTime]
+
+-- The diagonal tensor entries vanish, and reversing both factors preserves
+-- their product. The pair normalization then leaves one term per pair.
+private theorem tensor_sum_of_pairs (f : Fin 4 → Fin 4 → ℂ)
+    (diagonal : ∀ mu, f mu mu = 0) (symmetric : ∀ mu nu, f nu mu = f mu nu) :
+    covariantObservableTensorPairNormalization * (∑ mu, ∑ nu, f mu nu) =
+      f 0 1 + f 0 2 + f 0 3 + f 1 2 + f 1 3 + f 2 3 := by
+  simp only [covariant_observable_tensor_pair_normalization_eq_half, Fin.sum_univ_four, diagonal]
+  rw [symmetric 0 1, symmetric 0 2, symmetric 0 3,
+    symmetric 1 2, symmetric 1 3, symmetric 2 3]
+  ring
+
+-- Each Clifford operator is monomial on the coordinate basis. With the
+-- two output rows fixed, its scalar coefficient and input column are
+-- determined. Grouping the resulting products proves all input columns
+-- at once.
+private theorem fierz_of_rows (a b c d : Fin 4) : covariantObservableFierzEntry a b c d := by
+  have diagonal (mu : Fin 4) :
+      covariantSpinorOperatorEntry (covariantSpinorSigma mu mu) a b *
+        covariantSpinorOperatorEntry (covariantObservableSigmaLower mu mu) c d = 0 := by
+    simp [covariantSpinorOperatorEntry, covariant_observable_sigma_diagonal_zero]
+  have antisymmetric (mu nu row column : Fin 4) :
+      covariantSpinorOperatorEntry (covariantSpinorSigma nu mu) row column =
+        -covariantSpinorOperatorEntry (covariantSpinorSigma mu nu) row column :=
+    congrFun (covariant_observable_sigma_antisymmetric mu nu (standardCell4Basis column)) row
+  have symmetric (mu nu : Fin 4) :
+      covariantSpinorOperatorEntry (covariantSpinorSigma nu mu) a b *
+          covariantSpinorOperatorEntry (covariantObservableSigmaLower nu mu) c d =
+        covariantSpinorOperatorEntry (covariantSpinorSigma mu nu) a b *
+          covariantSpinorOperatorEntry (covariantObservableSigmaLower mu nu) c d := by
+    rw [sigma_lower_entry nu mu, sigma_lower_entry mu nu,
+      antisymmetric mu nu a b, antisymmetric mu nu c d]
+    ring
+  unfold covariantObservableFierzEntry
+  rw [tensor_sum_of_pairs _ diagonal symmetric]
+  fin_cases a <;> fin_cases c <;>
+    simp only [covariant_observable_spinor_channel_normalization_eq_quarter, Fin.sum_univ_four,
+      gamma_lower_entry, axial_lower_entry, sigma_lower_entry, gamma_entry, gamma_five_entry,
+      axial_upper_entry, sigma_entry] <;>
+    norm_num [gammaColumn, gammaCoefficient, gammaFiveColumn, gammaSignature] <;>
+    ring_nf <;> norm_num [Complex.I_sq] <;> ring
 
 /-- The Fierz completeness relation for the sixteen matrices generated by the
 cubical Clifford root.  The tensor sum runs over all ordered pairs and
@@ -560,18 +266,12 @@ theorem covariant_observable_fierz_completeness
               covariantSpinorOperatorEntry (covariantObservableAxialLower mu) c d) +
           covariantObservableTensorPairNormalization * ∑ mu : Fin 4, ∑ nu : Fin 4,
             covariantSpinorOperatorEntry (covariantSpinorSigma mu nu) a b *
-              covariantSpinorOperatorEntry (covariantObservableSigmaLower mu nu) c d) := by
-  change covariantObservableFierzEntry a b c d
-  fin_cases a <;> fin_cases b
-  all_goals first
-    | exact covariant_observable_fierz_00 c d | exact covariant_observable_fierz_01 c d
-    | exact covariant_observable_fierz_02 c d | exact covariant_observable_fierz_03 c d
-    | exact covariant_observable_fierz_10 c d | exact covariant_observable_fierz_11 c d
-    | exact covariant_observable_fierz_12 c d | exact covariant_observable_fierz_13 c d
-    | exact covariant_observable_fierz_20 c d | exact covariant_observable_fierz_21 c d
-    | exact covariant_observable_fierz_22 c d | exact covariant_observable_fierz_23 c d
-    | exact covariant_observable_fierz_30 c d | exact covariant_observable_fierz_31 c d
-    | exact covariant_observable_fierz_32 c d | exact covariant_observable_fierz_33 c d
+              covariantSpinorOperatorEntry (covariantObservableSigmaLower mu nu) c d) :=
+  fierz_of_rows a b c d
+
+/-- Close a Fierz matrix-entry goal using the public completeness theorem. -/
+macro "covariantObservableFierzFinish" : tactic =>
+  `(tactic| exact covariant_observable_fierz_completeness _ _ _ _)
 
 /-- Certificate for channel counting, derived normalizations, sigma
 antisymmetry, and Fierz completeness. -/

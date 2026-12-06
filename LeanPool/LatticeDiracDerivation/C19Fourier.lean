@@ -161,15 +161,69 @@ theorem normSq_one_sub_exp_I (angle : ℝ) :
 def c19QuadraticSymbol (momentum : LatticeMomentum) : ℝ :=
   12 * (momentum 0 ^ 2 + momentum 1 ^ 2 + momentum 2 ^ 2)
 
+/-- Contract the C19 phase with one stencil coordinate using the isotropic moment. -/
+theorem c19_linear_axis_moment
+    (momentum : LatticeMomentum) (axis : Fin 3) :
+    ∑ direction : C19Neighbor,
+        c19Weight direction * (c19Coord axis direction : ℝ) *
+          c19PhaseAngle momentum direction =
+      12 * momentum axis := by
+  have hmoment (first second : Fin 3) :
+      (∑ direction : C19Neighbor,
+        c19Weight direction * (c19Coord first direction : ℝ) *
+          (c19Coord second direction : ℝ)) =
+        (c19SecondMoment first second : ℝ) := by
+    simp_rw [c19_weight_is_integer_weight]
+    exact_mod_cast rfl
+  unfold c19PhaseAngle
+  simp_rw [Finset.mul_sum]
+  rw [Finset.sum_comm]
+  calc
+    (∑ x : Fin 3, ∑ direction : C19Neighbor,
+      c19Weight direction * (c19Coord axis direction : ℝ) *
+        (momentum x * (c19Coord x direction : ℝ))) =
+        ∑ x : Fin 3, momentum x *
+          (∑ direction : C19Neighbor,
+            c19Weight direction * (c19Coord axis direction : ℝ) *
+              (c19Coord x direction : ℝ)) := by
+      apply Finset.sum_congr rfl
+      intro x _
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro direction _
+      ring
+    _ = ∑ x : Fin 3, momentum x * c19SecondMoment axis x := by
+      apply Finset.sum_congr rfl
+      intro x _
+      rw [hmoment]
+    _ = 12 * momentum axis := by
+      simp [c19_second_moment_isotropic]
+      ring
+
 theorem c19_quadratic_symbol_is_phase_square_sum
     (momentum : LatticeMomentum) :
     c19QuadraticSymbol momentum =
       ∑ direction,
         c19Weight direction * c19PhaseAngle momentum direction ^ 2 := by
-  unfold c19QuadraticSymbol c19PhaseAngle
-  simp only [Fin.sum_univ_succ]
-  simp [c19Weight, c19Coord]
-  ring
+  symm
+  simp only [pow_two]
+  calc
+    (∑ d : C19Neighbor, c19Weight d * (c19PhaseAngle momentum d * c19PhaseAngle momentum d)) =
+        ∑ d : C19Neighbor, ∑ axis : Fin 3, momentum axis *
+          (c19Weight d * (c19Coord axis d : ℝ) * c19PhaseAngle momentum d) := by
+      apply Finset.sum_congr rfl
+      intro d _
+      rw [show c19Weight d * (c19PhaseAngle momentum d * c19PhaseAngle momentum d) =
+        c19PhaseAngle momentum d * (c19Weight d * c19PhaseAngle momentum d) by ring]
+      nth_rw 1 [c19PhaseAngle]
+      rw [Finset.sum_mul]
+      exact Finset.sum_congr rfl fun axis _ ↦ by ring
+    _ = ∑ axis : Fin 3, momentum axis * (12 * momentum axis) := by
+      rw [Finset.sum_comm]
+      simp only [← Finset.mul_sum, c19_linear_axis_moment]
+    _ = c19QuadraticSymbol momentum := by
+      simp only [Fin.sum_univ_three, c19QuadraticSymbol]
+      ring
 
 /-- The exact difference between the lattice symbol and its quadratic approximation. -/
 def c19SpatialRemainder (momentum : LatticeMomentum) : ℝ :=
