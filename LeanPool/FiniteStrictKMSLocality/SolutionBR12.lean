@@ -22,64 +22,50 @@ weak bridge and strict-KMS metric for those data. -/
 namespace C113Pilot
 
 open Matrix Module
-open scoped MatrixOrder ComplexOrder Kronecker
+open scoped MatrixOrder ComplexOrder
 
 section Coordinates
 
 variable {n k : Type*} [Fintype n] [DecidableEq n] [Fintype k]
 
 /-- Total jump intensity obtained by summing the jump Gram matrices. -/
-noncomputable def jumpIntensity (L : k → Matrix n n ℂ) : Matrix n n ℂ := ∑ a, (L a)ᴴ * L a
-
+noncomputable def jumpIntensity (L : k → Matrix n n ℂ) : Matrix n n ℂ :=
+  C113.jumpIntensity L
 
 /-- Heisenberg adjoint of the noise map. -/
 noncomputable def noiseAdjoint (L : k → Matrix n n ℂ) (X : Matrix n n ℂ) : Matrix n n ℂ :=
-  ∑ a, (L a)ᴴ * X * L a
+  C113.noiseAdjoint L X
 
 /-- Actual trace-Hilbert-Schmidt adjoint expression, under Hermitian B. -/
 noncomputable def generatorAdjoint (B : Matrix n n ℂ) (L : k → Matrix n n ℂ)
     (X : Matrix n n ℂ) : Matrix n n ℂ :=
-  Complex.I • (B * X - X * B) + noiseAdjoint L X -
-    (1 / 2 : ℂ) • (jumpIntensity L * X + X * jumpIntensity L)
+  C113.generatorAdjoint B L X
 
 /-- The actual Heisenberg GKSL expression as a linear endomorphism. -/
 noncomputable def generatorAdjointLinear (B : Matrix n n ℂ)
     (L : k → Matrix n n ℂ) :
-    Matrix n n ℂ →ₗ[ℂ] Matrix n n ℂ where
-  toFun := generatorAdjoint B L
-  map_add' := by
-    intro X Y
-    simp only [generatorAdjoint, noiseAdjoint, Matrix.mul_add,
-      Matrix.add_mul, Finset.sum_add_distrib, smul_add]
-    module
-  map_smul' := by
-    intro a X
-    change generatorAdjoint B L (a • X) = a • generatorAdjoint B L X
-    simp only [generatorAdjoint, noiseAdjoint, Matrix.mul_smul,
-      Matrix.smul_mul, Finset.smul_sum, smul_add, smul_sub]
-    module
+    Matrix n n ℂ →ₗ[ℂ] Matrix n n ℂ :=
+  C113.generatorAdjointLinear B L
 
 /-- Column-major matrix-unit basis used by `Matrix.vec`. -/
 noncomputable def matrixVecBasis : Basis (n × n) ℂ (Matrix n n ℂ) :=
-  (Matrix.stdBasis ℂ n n).reindex (Equiv.prodComm n n)
+  C113.matrixVecBasis
 
 /-- The actual generator in column-major vectorization. -/
 noncomputable def generatorVecCoordinate (B : Matrix n n ℂ)
     (L : k → Matrix n n ℂ) : Matrix (n × n) (n × n) ℂ :=
-  LinearMap.toMatrix (matrixVecBasis (n := n)) (matrixVecBasis (n := n))
-    (generatorAdjointLinear B L)
+  C113.generatorVecCoordinate B L
 
 /-- Exact positive KMS coordinate metric associated to faithful M. -/
 noncomputable def kmsCoordinateMetric (M : Matrix n n ℂ) :
-    Matrix (n × n) (n × n) ℂ := Mᵀ ⊗ₖ M
+    Matrix (n × n) (n × n) ℂ := C113.kmsCoordinateMetric M
 
 /-- The actual strict-KMS Dirichlet coordinate matrix, obtained by
 hermitizing the full Heisenberg superoperator with the exact positive
 Kronecker metric of faithful M. -/
 noncomputable def kmsDirichletCoordinate (M B : Matrix n n ℂ)
     (L : k → Matrix n n ℂ) : Matrix (n × n) (n × n) ℂ :=
-  -(CFC.sqrt (kmsCoordinateMetric M) * generatorVecCoordinate B L *
-      (CFC.sqrt (kmsCoordinateMetric M))⁻¹)
+  C113.kmsDirichletCoordinate M B L
 
 end Coordinates
 
@@ -90,34 +76,28 @@ local notation "BulkOp" => Matrix b b ℂ
 local notation "SpinOp" => Matrix (b ⊕ b) (b ⊕ b) ℂ
 
 /-- Assemble the matrix acting by the two given operators on the two sectors. -/
-def sectorDiagonal (A D : BulkOp) : SpinOp := Matrix.fromBlocks A 0 0 D
+def sectorDiagonal (A D : BulkOp) : SpinOp := C113.ConditionalSectors.sectorDiagonal A D
 
 /-- Exactly the two conditional physical jumps in DRE20 equation (7), in sector order. -/
-def conditionalJumps (lPlus lMinus : BulkOp) : Bool → SpinOp
-  | true => sectorDiagonal lPlus 0
-  | false => sectorDiagonal 0 lMinus
+def conditionalJumps (lPlus lMinus : BulkOp) : Bool → SpinOp :=
+  C113.ConditionalSectors.conditionalJumps lPlus lMinus
 
 /-- The off-diagonal block in DRE20 (14), before the fixed normalization Λ. -/
 noncomputable def flipBlock (A B : BulkOp) : BulkOp :=
-  (1 / 2 : ℂ) • (1 + A * B⁻¹)
+  C113.WeakBridge.flipBlock A B
 
 /-- The literal weak bridge F(0), in bulk⊕bulk sector coordinates. -/
 noncomputable def rawBridge (A B : BulkOp) : SpinOp :=
-  Matrix.fromBlocks 0 (flipBlock A B) (flipBlock B A) 0
+  C113.WeakBridge.rawBridge A B
 
 /-- A fixed nonzero real normalization; the source sets r=1/Λ. -/
 noncomputable def bridge (A B : BulkOp) (r : ℝ) : SpinOp :=
-  (r : ℂ) • rawBridge A B
+  C113.WeakBridge.bridge A B r
 
 /-- In this sector one Hermitian completion supplies both the Sylvester
 relation and scalarity of the one-jump fixed algebra. -/
 def SectorI16Package (A l : BulkOp) : Prop :=
-  ∃ B : BulkOp, B.IsHermitian ∧
-    (B * A + A * B =
-      (Complex.I / 2) • ((lᴴ * l) * A - A * (lᴴ * l))) ∧
-    ∀ X : BulkOp,
-      generatorAdjoint B (fun _ : Unit ↦ l) X = 0 →
-        ∃ z : ℂ, X = z • (1 : BulkOp)
+  C113.WeakBridge.SectorI16Package A l
 
 variable [Nonempty b]
 
