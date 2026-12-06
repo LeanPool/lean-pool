@@ -208,7 +208,7 @@ lemma str_Λ₁_eq (y0 l1 t : ℝ) (hy0 : 0 < y0) :
   generalize Real.exp (√3 * y0 * t) = W at hW ⊢
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;>
-    ring_nf <;> simp only [str_sqrt3_sq] <;> ring_nf
+    grobner (abstractProof := false) [str_sqrt3_sq]
 
 /-- A function `(A(W) + s B(W))/(D W²)` with `W = exp(κ s)`, `A` a polynomial of degree `4` and
 `B = B₁W + B₃W³`: the shape of the entries of `costateΛR`. -/
@@ -423,14 +423,42 @@ theorem costateΛR_solution (y0 l1 lR lam : ℝ) (hy0 : 0 < y0) (t : ℝ) :
       obtain ⟨diagonal, diagonalDerivative⟩ := str_costate_common_denominators y0 W
       simp only [diagonal, diagonalDerivative]
       field_simp
-      ring_nf
-      simp only [str_sqrt3_sq, str_sqrt3_pow3, str_sqrt3_pow4]
-      ring_nf
+      grobner (abstractProof := false) [str_sqrt3_sq]
     · refine (str_01_hasDerivAt y0 l1 lR lam t hy0).congr_deriv ?_
       simp only [strGenDeriv, costateΛR₀₀, costateΛR₀₁, costateΛR₁₀]
       generalize Real.exp (√3 * y0 * t) = W at hW ⊢
       field_simp
-      grind only [str_sqrt3_sq]
+      grind only =>
+        tactic =>
+          rename_i unequal
+          apply unequal
+          -- The difference of the cleared numerators is a multiple of √3 ^ 2 - 3.
+          linear_combination -648 * (3 * y0 ^ 2 + 1) ^ 2 * (
+            W ^ 5 * (3 * y0 ^ 2 + 1) ^ 2 *
+              (l1 * ((√3) ^ 2 * y0 ^ 2 + 2) + lam * 3 * (√3) ^ 3 * y0 ^ 4) +
+            W ^ 4 * (l1 * (-(27 * (√3) ^ 2 * y0 ^ 8) - 54 * (√3) ^ 2 * y0 ^ 6 -
+                15 * (√3) ^ 2 * y0 ^ 4 - 54 * y0 ^ 4 - 60 * y0 ^ 2 - 22) +
+              lR * 6 * (√3) ^ 3 * y0 ^ 6 * (3 * y0 ^ 2 + 1) -
+              lam * 3 * √3 * y0 ^ 2 * (3 * y0 ^ 2 + 1) *
+                (6 * (√3) ^ 2 * y0 ^ 4 + 8 * (√3) ^ 2 * y0 ^ 2 + 3 * y0 ^ 2 + 3)) +
+            W ^ 3 * (l1 * (9 * √3 * t * y0 ^ 3 * ((√3) ^ 2 * y0 ^ 2 + 1) *
+                (3 * y0 ^ 4 + 6 * y0 ^ 2 - 1) - 27 * (√3) ^ 2 * y0 ^ 6 -
+                54 * (√3) ^ 2 * y0 ^ 4 - 15 * (√3) ^ 2 * y0 ^ 2 +
+                54 * y0 ^ 4 + 108 * y0 ^ 2 + 62) -
+              lR * 6 * √3 * y0 ^ 4 * (3 * y0 ^ 2 + 1) * ((√3) ^ 2 * y0 ^ 2 + 1) +
+              lam * 3 * √3 * y0 ^ 2 * (3 * y0 ^ 2 + 1) *
+                (3 * (√3) ^ 2 * y0 ^ 4 + 3 * (√3) ^ 2 * y0 ^ 2 + 3 * y0 ^ 2 - 7)) +
+            W ^ 2 * (l1 * 2 * (9 * (√3) ^ 2 * y0 ^ 6 + 18 * (√3) ^ 2 * y0 ^ 4 +
+                13 * (√3) ^ 2 * y0 ^ 2 - 9 * y0 ^ 4 - 42 * y0 ^ 2 - 37) -
+              lR * 12 * (√3) ^ 2 * t * y0 ^ 5 * (3 * y0 ^ 2 + 1) +
+              lam * 3 * √3 * y0 ^ 2 * (3 * y0 ^ 2 + 1) *
+                (4 * (√3) ^ 2 * y0 ^ 2 + 6 * √3 * t * y0 ^ 3 + 14 * √3 * t * y0 +
+                  3 * y0 ^ 2 + 13)) +
+            W * (l1 * (36 * (√3) ^ 2 * y0 ^ 4 - 12 * (√3) ^ 2 * y0 ^ 2 -
+                9 * √3 * t * y0 ^ 3 * (3 * y0 ^ 4 + 6 * y0 ^ 2 - 1) + 24 * y0 ^ 2 + 40) +
+              lR * 6 * √3 * y0 ^ 4 * (3 * y0 ^ 2 + 1) -
+              lam * 3 * √3 * y0 ^ 2 * (3 * y0 ^ 2 - 1) * (3 * y0 ^ 2 + 1)) -
+            8 * l1 - lam * 12 * √3 * y0 ^ 2 * (3 * y0 ^ 2 + 1)) * str_sqrt3_sq
     · refine (str_10_hasDerivAt y0 l1 lR lam t hy0).congr_deriv ?_
       simp only [strGenDeriv, costateΛR₀₀, costateΛR₁₀]
       generalize Real.exp (√3 * y0 * t) = W at hW ⊢
