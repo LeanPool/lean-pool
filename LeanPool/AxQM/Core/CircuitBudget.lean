@@ -9,7 +9,7 @@ Authors: Winston Yin, Frank Koppens
 module
 
 public import LeanPool.AxQM.Core.BarencoSplitLinearBlockReduction
-public import LeanPool.AxQM.Core.QftRegisterBridge
+public import LeanPool.AxQM.Core.QuditPowTower
 
 /-!
 # A compositional elementary-gate budget for `Evolution` circuits (N&C Ex 4.29)

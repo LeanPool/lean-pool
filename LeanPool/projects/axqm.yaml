@@ -1,10 +1,9 @@
 slug: axqm
 title: Finite-dimensional quantum information
-summary: Develops finite-dimensional quantum states, composite systems, measurements,
-  channels and circuits. Formal results include trace-distance contractivity,
-  Uhlmann's fidelity characterization, the Holevo bound, Schumacher compression
-  away from the entropy threshold, and the classical capacity of product-state
-  coding in the upstream channel model.
+summary: Develops finite-dimensional quantum states, composite systems, measurements
+  and circuits. Formal results include Uhlmann's fidelity characterization, the Holevo
+  bound, Schumacher compression away from the entropy threshold, and a product-state
+  capacity equality for arbitrary state maps.
 branch: quantum information
 entry_module: LeanPool.AxQM
 authors:
@@ -24,17 +23,11 @@ provenance: AI
 provenance_evidence: The paper's Methods describe a human-written quantum postulate
   layer and autonomous agents producing the subsequent formalisation.
 main_declarations:
-- AxQM.traceDistance_channel_le
 - AxQM.State.isGreatest_norm_overlap_purification
 - AxQM.holevo_bound
 - AxQM.State.reliablyCompressible_iff_vonNeumannEntropy_lt
 - AxQM.channelHolevoChi_eq_productStateCapacity
 main_results:
-- declaration: AxQM.traceDistance_channel_le
-  informal: A completely positive trace-preserving channel from a finite-dimensional
-    system to itself contracts the trace distance between states.
-  source_ref: Nielsen and Chuang, Quantum Computation and Quantum Information,
-    tenth-anniversary edition, Theorem 9.2.
 - declaration: AxQM.State.isGreatest_norm_overlap_purification
   informal: The fidelity of two states is the greatest absolute overlap of two
     purifications on the system tensored with a copy of itself.
@@ -53,11 +46,13 @@ main_results:
   source_ref: Nielsen and Chuang, Quantum Computation and Quantum Information,
     tenth-anniversary edition, Theorem 12.6.
 - declaration: AxQM.channelHolevoChi_eq_productStateCapacity
-  informal: For a state map on a nonempty finite-dimensional quantum system,
-    the supremal single-letter Holevo quantity equals the product-state coding
-    capacity defined by independent applications of the map.
-  source_ref: Nielsen and Chuang, Quantum Computation and Quantum Information,
-    tenth-anniversary edition, Theorem 12.8, using the upstream product-state model.
+  informal: For an arbitrary state map on a finite-dimensional system admitting a
+    state, the supremal Holevo information of the output ensembles equals the
+    capacity for independent uses with product-state inputs and joint decoding.
+  source_ref: Extends Nielsen and Chuang, Quantum Computation and Quantum Information,
+    tenth-anniversary edition, Theorem 12.8, from trace-preserving quantum operations
+    to arbitrary state maps. For quantum channels, holevoChi_comp_eq_of_isChannel
+    gives the per-ensemble equality with equation (12.71).
 tags:
 - quantum-information
 - quantum-channels

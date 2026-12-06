@@ -43,7 +43,6 @@ holders, and nothing granted above extends to them.
 module
 
 public import LeanPool.AxQM.Core.UniversalityReduction
-public import LeanPool.AxQM.NC.Ch9.Theorem2
 public import LeanPool.AxQM.NC.Ch9.Theorem4
 public import LeanPool.AxQM.NC.Ch12.Theorem1
 public import LeanPool.AxQM.NC.Ch12.Theorem6
@@ -56,8 +55,7 @@ public import LeanPool.AxQM.NC.Ch12.Theorem15
 Source: arxiv:2612.02353, url:https://github.com/Axiomatic-AI/AxQMLib/tree/1bc3602193961227cad4f5fd3ae794fb584c05b6
 Authors: Weichen Winston Yin, Frank H. L. Koppens
 Status: verified
-Main declarations: `AxQM.traceDistance_channel_le`,
-  `AxQM.State.isGreatest_norm_overlap_purification`, `AxQM.holevo_bound`,
+Main declarations: `AxQM.State.isGreatest_norm_overlap_purification`, `AxQM.holevo_bound`,
   `AxQM.State.reliablyCompressible_iff_vonNeumannEntropy_lt`,
   `AxQM.channelHolevoChi_eq_productStateCapacity`
 Tags: quantum-information, quantum-channels, quantum-entropy, coding-theory

@@ -12,7 +12,7 @@ public import LeanPool.AxQM.Core.HolevoChiBound
 public import LeanPool.AxQM.Postulates.API.QuantumChannel
 
 /-!
-# The Holevo χ quantity of a quantum channel (N&C eq. (12.71))
+# The output-ensemble Holevo quantity of a state map
 
 The **Holevo χ quantity** of a trace-preserving quantum operation `E` is the left-hand side of the
 Holevo–Schumacher–Westmoreland (HSW) theorem (Nielsen & Chuang, Theorem 12.8, eq. (12.71)):
@@ -26,8 +26,9 @@ properties.
 
 ## Design
 
-`χ(E)` is defined as the Holevo χ (`State.holevoChi`, N&C eq. (12.208)) of the *output* ensemble
-`{pⱼ, E(ρⱼ)}`, maximized over input ensembles. This form:
+For an arbitrary state map `E : State S → State S`, `χ(E)` is the supremum of the Holevo χ
+(`State.holevoChi`, N&C eq. (12.208)) of the output ensemble `{pⱼ, E(ρⱼ)}` over input ensembles.
+This form has two useful properties.
 
 * directly reuses the ensemble Holevo χ, inheriting its bounds
   (`holevoChi_nonneg`, `holevoChi_le_vonNeumannEntropy_mix`); and
@@ -86,10 +87,10 @@ def channelHolevoChiSet (E : State S → State S) : Set ℝ :=
   {x | ∃ (n : ℕ) (p : Fin n → ℝ) (hp : ∀ i, 0 ≤ p i) (hsum : ∑ i, p i = 1) (ρ : Fin n → State S),
       x = State.holevoChi p hp hsum (fun i => E (ρ i))}
 
-/-- **The Holevo χ quantity of a quantum channel** `E` (Nielsen & Chuang, eq. (12.71)): the maximum
-Holevo χ of the output ensemble `{pⱼ, E(ρⱼ)}` over all input ensembles `{pⱼ, ρⱼ}`,
-`χ(E) = max_{{pⱼ,ρⱼ}} [S(E(∑ⱼ pⱼ ρⱼ)) − ∑ⱼ pⱼ S(E(ρⱼ))]`. It is the left-hand side of the HSW
-theorem `χ(E) = C⁽¹⁾(E)`. Realized as the supremum of `channelHolevoChiSet E`. -/
+/-- The supremal Holevo χ of the output ensembles `{pⱼ, E(ρⱼ)}` of a state map `E`. Each
+ensemble contributes `S(∑ⱼ pⱼ E(ρⱼ)) − ∑ⱼ pⱼ S(E(ρⱼ))`. When `IsChannel E` holds,
+`holevoChi_comp_eq_of_isChannel` rewrites the entropy term to `S(E(∑ⱼ pⱼ ρⱼ))` as in
+Nielsen & Chuang's equation (12.71). -/
 def channelHolevoChi (E : State S → State S) : ℝ :=
   sSup (channelHolevoChiSet E)
 

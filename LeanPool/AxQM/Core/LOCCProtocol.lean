@@ -60,15 +60,17 @@ realized by the concrete protocol `LOCCProtocol.oneWay` (`OneWayLOCC.exists_tran
 bona-fide sub-class of general LOCC transformability. This is precisely the density-operator content
 that `State.LOCCConvertible` (Theorem 12.15) packages on the *reduced* states.
 
-**Proposition 12.14** is then the headline reduction
+**Proposition 12.14** concerns transformations between bipartite pure states. The pinned
+upstream proof proves a pure-input reduction with an arbitrary deterministic target state.
 
-> `∀ (P : LOCCProtocol A B) (ρ σ), P.Transforms ρ σ → OneWayLOCC ρ σ`
+```text
+∀ (P : LOCCProtocol A B) (ψ : PureState (A ⊗ B)) (σ : State (A ⊗ B)),
+  P.Transforms ψ.toState σ → OneWayLOCC ψ.toState σ
+```
 
-— every finite-round two-way protocol collapses to the one-way form. This module supplies the type
-in which that statement lives; the proof (using the measurement-simulation crux, generalised off
-the swap-symmetric normal form, plus the deferral of Bob's unitaries past Alice's later
-measurements — `Evolution.onLeft_comm_onRight` — and the combination of Alice's measurements,
-Ex. 2.57) is in [upstream `AxQM/NC/Ch12/Proposition12_14.lean`](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch12/Proposition12_14.lean).
+This module defines the protocols and proves closure steps for the reduction. The pure-input
+reduction theorem is `OneWayLOCC.of_transforms_pureState` in the
+[pinned AxQMLib proof](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch12/Proposition12_14.lean#L453-L455).
 -/
 
 @[expose] public section
@@ -150,8 +152,7 @@ theorem LOCCProtocol.terminal_transforms_self (ρ : State (A.compose B)) :
 
 /-- The canonical **one-way protocol** of N&C Proposition 12.14: Alice performs the single
 measurement `m` on her factor, broadcasts the outcome `j`, and Bob applies the conditional unitary
-`V j` on his factor. This is the protocol the proposition reduces every finite-round two-way LOCC
-protocol to. -/
+`V j` on his factor. This is the form produced by the pure-input reduction of Proposition 12.14. -/
 def LOCCProtocol.oneWay (n : ℕ) (m : Measurement (Fin n) A) (V : Fin n → Evolution B) :
     LOCCProtocol A B :=
   .aliceMeasure n m (fun j => .bobUnitary (V j) .terminal)
@@ -169,14 +170,14 @@ theorem LOCCProtocol.oneWay_transforms (n : ℕ) (m : Measurement (Fin n) A)
 Alice measurement `{Mⱼ}` and a family of Bob unitaries `{Vⱼ}` such that, deterministically on every
 branch, Alice measuring and Bob applying `Vⱼ` carries `ρ` to `σ`. This is the joint-state form of
 the one-way protocol that the reduced-state predicate `State.LOCCConvertible` (Theorem 12.15)
-packages; `Proposition 12.14` asserts that general LOCC transformability collapses to it. -/
+packages. Proposition 12.14 supplies this form for pure-state transformations. -/
 def OneWayLOCC (ρ σ : State (A.compose B)) : Prop :=
   ∃ (n : ℕ) (m : Measurement (Fin n) A) (V : Fin n → Evolution B),
     (LOCCProtocol.oneWay n m V).Transforms ρ σ
 
 /-- The one-way form is a genuine LOCC protocol: if `ρ` is one-way reachable to `σ`, then some
 `LOCCProtocol` transforms `ρ` to `σ`. Hence `OneWayLOCC` is a sub-class of general LOCC
-transformability — the easy inclusion of Proposition 12.14; the proposition proves the converse. -/
+transformability. This gives the forward inclusion for pure-state instances of Proposition 12.14. -/
 theorem OneWayLOCC.exists_transforms {ρ σ : State (A.compose B)} (h : OneWayLOCC ρ σ) :
     ∃ P : LOCCProtocol A B, P.Transforms ρ σ := by
   obtain ⟨n, m, V, hP⟩ := h
@@ -184,9 +185,9 @@ theorem OneWayLOCC.exists_transforms {ρ σ : State (A.compose B)} (h : OneWayLO
 
 /-! ## Closure of one-way LOCC under the deterministic protocol steps
 
-The reduction `LOCCProtocol.Transforms P ρ σ → OneWayLOCC ρ σ` (Proposition 12.14) is an induction
-on the protocol tree `P`. Its five cases are exactly five closure properties of `OneWayLOCC` — one
-per constructor. The first three below cover the *deterministic* steps (`terminal`, `aliceUnitary`,
+The pure-input reduction `P.Transforms ψ.toState σ → OneWayLOCC ψ.toState σ` is proved upstream
+by induction on the protocol tree `P`, using one closure property of `OneWayLOCC` per constructor.
+The first three below cover the *deterministic* steps (`terminal`, `aliceUnitary`,
 `bobUnitary`), which need no measurement simulation: reflexivity, and closure under prepending a
 local unitary by either party. `prepend_aliceMeasure` handles the `aliceMeasure` case by combining
 Alice's rounds into a single measurement (the dependent Ex. 2.57 cascade). The last case

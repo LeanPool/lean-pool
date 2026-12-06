@@ -23,7 +23,7 @@ public import LeanPool.AxQM.Postulates.PartialTraceTensor
 public import LeanPool.AxQM.ToMathlib.InformationTheory.Fano
 
 /-!
-# The HSW theorem `χ(E) = C⁽¹⁾(E)` (N&C Theorem 12.8): converse steps + achievability assembly
+# Extension of the HSW product-state capacity theorem to state maps
 
 Nielsen & Chuang's **Holevo–Schumacher–Westmoreland (HSW) theorem** (Theorem 12.8) states that the
 Holevo χ quantity `χ(E)` of a trace-preserving quantum operation `E` equals its product-state
@@ -31,9 +31,13 @@ capacity `C⁽¹⁾(E)`:  `χ(E) = C⁽¹⁾(E)`.  Both objects are already in t
 `channelHolevoChi E` (the left-hand side, N&C eq. (12.71), `AxQM/Core/ChannelHolevoChi.lean`) and
 `productStateCapacity E` (the right-hand side, N&C §12.3.2, `AxQM/Core/ProductStateCapacity.lean`).
 
-This file assembles the **complete theorem**: the equality
-`channelHolevoChi_eq_productStateCapacity` is `le_antisymm` of its two directions.  It first
-collects the **steps of the converse** `C⁽¹⁾(E) ≤ χ(E)` (below), then assembles the
+The Lean equality extends Theorem 12.8 to arbitrary state maps `E : State S → State S`.
+It uses the entropy of the mixture of the outputs. For a quantum channel,
+`holevoChi_comp_eq_of_isChannel` identifies this expression with the one in equation (12.71),
+which applies the channel to the input mixture.
+
+The equality `channelHolevoChi_eq_productStateCapacity` follows by `le_antisymm`. The file
+proves the converse `C⁽¹⁾(E) ≤ χ(E)` and then assembles the
 random-coding **achievability** `χ(E) ≤ C⁽¹⁾(E)` from the development in `AxQM/Core/`
 (`isProductStateAvgAchievableRate_of_lt_channelHolevoChi`) and the equality.
 In N&C's converse
@@ -126,7 +130,7 @@ where `σ_M = σ_{M₁} ⊗ ⋯ ⊗ σ_{Mₙ}` is the memoryless product output 
   `le_of_forall_lt_imp_le_of_dense` (over `R'` then `R`) bridge the two strict inequalities and pass
   to the supremum.
 
-* `AxQM.channelHolevoChi_eq_productStateCapacity` — the **HSW theorem** itself,
+* `AxQM.channelHolevoChi_eq_productStateCapacity` — the **state-map extension of HSW**,
   `χ(E) = C⁽¹⁾(E)` (the headline top-level claim of §12.3): `le_antisymm` of the converse
   `productStateCapacity_le_channelHolevoChi` with the achievability
   `channelHolevoChi_le_productStateCapacity`.
@@ -529,14 +533,17 @@ theorem channelHolevoChi_le_productStateCapacity [Nonempty (State S)] (E : State
     le_of_forall_lt_imp_le_of_dense fun _ hR' =>
       le_productStateCapacity (hav.isProductStateAchievableRate_of_lt hR')
 
-/-- **The Holevo–Schumacher–Westmoreland (HSW) theorem** (Nielsen & Chuang, Theorem 12.8):  the
-channel Holevo χ quantity of a memoryless quantum channel equals its product-state capacity,
+/-- **Extension of the Holevo–Schumacher–Westmoreland theorem.** The output-ensemble Holevo
+quantity of an arbitrary state map equals its capacity for independent uses and product-state
+inputs. For quantum channels, `holevoChi_comp_eq_of_isChannel` identifies each ensemble summand
+with Nielsen & Chuang's equation (12.71) in Theorem 12.8.
+
+The equality is
 
 `χ(E) = C⁽¹⁾(E)`.
 
-The headline result of §12.3: the maximal rate of classical communication over `E` using
-product-state inputs (and joint decoding measurements) is exactly the Holevo χ quantity `χ(E)`
-(N&C eq. (12.71)).  `le_antisymm` of the two directions just established —
+Capacity is the supremum of achievable rates for product-state inputs and joint decoding.
+The proof combines the following bounds.
 
 * the operational **converse** `C⁽¹⁾(E) ≤ χ(E)` (`productStateCapacity_le_channelHolevoChi`,
   eqs. (12.96)–(12.102): Holevo bound + subadditivity single-letterisation + Fano); and

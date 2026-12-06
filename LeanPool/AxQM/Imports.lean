@@ -221,6 +221,7 @@ public import LeanPool.AxQM.Core.QtowerPhaseGradient
 public import LeanPool.AxQM.Core.QtowerSingleWireGate
 public import LeanPool.AxQM.Core.QtowerTensorPow
 public import LeanPool.AxQM.Core.QtowerWirePermutation
+public import LeanPool.AxQM.Core.QuditPowTower
 public import LeanPool.AxQM.Core.SplitMcNotEvolution
 public import LeanPool.AxQM.Core.SplitMcNotOnBlock
 public import LeanPool.AxQM.Core.StrictContraction
@@ -253,7 +254,6 @@ public import LeanPool.AxQM.NC.Ch2.Theorem5
 public import LeanPool.AxQM.NC.Ch2.Theorem6
 public import LeanPool.AxQM.NC.Ch4.Exercise1
 public import LeanPool.AxQM.NC.Ch9.Theorem1
-public import LeanPool.AxQM.NC.Ch9.Theorem2
 public import LeanPool.AxQM.NC.Ch9.Theorem3
 public import LeanPool.AxQM.NC.Ch9.Theorem4
 public import LeanPool.AxQM.NC.Ch9.Theorem6

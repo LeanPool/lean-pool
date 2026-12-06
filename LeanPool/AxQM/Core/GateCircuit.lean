@@ -19,7 +19,7 @@ single-qubit gates from three to two" (Exercise 4.23), and so on. To state such 
 the count must be a genuine proposition about a circuit, not a manifest term the reader tallies by
 eye. This file provides the shared vehicle: a typed **circuit** on the three-qubit system
 `qubit ⊗ (qubit ⊗ qubit)` (wires `0, 1, 2`) as a `List` of `Gate3`s, each either a one-qubit gate on
-a chosen wire or a CNOT on a chosen control/target pair, together with
+a chosen wire or a CNOT on one of three directed wire pairs, together with
 
 * `Gate3.denote` / `gateCircuit` — the `Evolution` a gate / gate list implements (the monoid product
   of the gate denotations), so a circuit *means* a concrete unitary; and
@@ -31,7 +31,7 @@ turning "`C²(U)` uses at most `m` one-qubit gates and `n` CNOTs" into the hones
 
 ## What is formalised
 
-* `Gate3` — a gate on `qubit ⊗ (qubit ⊗ qubit)`: `oneQubit (wire) (g)` or `cnot (control) (target)`.
+* `Gate3` — a gate on `qubit ⊗ (qubit ⊗ qubit)`: `oneQubit (wire) (g)` or `cnot (wires)`.
 * `Gate3.onWire` / `Gate3.cnotOn` — the `Evolution` embeddings of the two gate kinds; `Gate3.denote`
   packages them. `gateCircuit gs = (gs.map Gate3.denote).prod` composes a whole list.
 * `oneQubitCount` / `cnotCount` — the two `List.countP` occurrence counts.
@@ -50,8 +50,7 @@ turning "`C²(U)` uses at most `m` one-qubit gates and `n` CNOTs" into the hones
   constructions without any SWAP conjugation: `(0,1) = C(X on wire 1) = controlledUnitary X.onLeft`
   and — the *non-adjacent* case — `(0,2) = C(X on wire 2) = controlledUnitary (X.onRight)`, because
   `controlledUnitary` controls on wire `0` and can target either sub-wire directly; `(1,2) =
-  1 ⊗ CNOT = cnotGate.onRight`. Every other (reversed or diagonal) pair — none of which Chapter 4
-  needs — is sent to `1`, keeping `cnotOn` total.
+  1 ⊗ CNOT = cnotGate.onRight`. The CNOT instruction type enumerates these three pairs.
 -/
 
 @[expose] public section
@@ -62,16 +61,29 @@ noncomputable section
 
 namespace AxQM
 
+namespace Gate3
+
+/-- The directed CNOT wire pairs used by the three-qubit constructions. -/
+inductive CnotPair where
+  | /-- Control on the first wire, target on the second. -/
+    firstToSecond
+  | /-- Control on the first wire, target on the third. -/
+    firstToThird
+  | /-- Control on the second wire, target on the third. -/
+    secondToThird
+
+end Gate3
+
 /-- **A gate in a three-qubit circuit** on `qubit ⊗ (qubit ⊗ qubit)` (wires `0, 1, 2`): either a
-one-qubit gate `g` on a chosen `wire`, or a `CNOT` with a chosen `control` and `target` wire. This
+one-qubit gate `g` on a chosen `wire`, or a `CNOT` on one of the supported wire pairs. This
 is the syntactic alphabet whose `Gate3.denote`ation is an `Evolution` and whose one-qubit / CNOT
 occurrences are counted by `oneQubitCount` / `cnotCount`, so "uses at most `m` one-qubit gates and
 `n` CNOTs" becomes a genuine proposition. -/
 inductive Gate3 where
   | /-- A one-qubit gate `g` acting on the wire `wire ∈ {0, 1, 2}`. -/
     oneQubit (wire : Fin 3) (g : Evolution qubit)
-  | /-- A `CNOT` gate with control wire `control` and target wire `target`. -/
-    cnot (control target : Fin 3)
+  | /-- A CNOT on the control and target wires encoded by `wires`. -/
+    cnot (wires : Gate3.CnotPair)
 
 namespace Gate3
 
@@ -83,21 +95,17 @@ def onWire : Fin 3 → Evolution qubit → Evolution (qubit ⊗ (qubit ⊗ qubit
   | 1, g => (g.onLeft qubit).onRight qubit
   | _, g => (g.onRight qubit).onRight qubit
 
-/-- **A CNOT on a chosen control/target pair** of `qubit ⊗ (qubit ⊗ qubit)`. The three pairs that
-occur in Chapter 4 are realised without a SWAP: `(0,1)` and `(0,2)` control on wire `0` and target
-wire `1`/`2` via `controlledUnitary (X.onLeft/onRight)`, and `(1,2) = 1 ⊗ CNOT` via
-`cnotGate.onRight`. Every other pair (reversed or diagonal — unused) is sent to the identity `1`. -/
-def cnotOn : Fin 3 → Fin 3 → Evolution (qubit ⊗ (qubit ⊗ qubit))
-  | 0, 1 => controlledUnitary (pauliXGate.onLeft qubit)
-  | 0, 2 => controlledUnitary (pauliXGate.onRight qubit)
-  | 1, 2 => cnotGate.onRight qubit
-  | _, _ => 1
+/-- Realize a CNOT on the chosen pair in `qubit ⊗ (qubit ⊗ qubit)`. -/
+def cnotOn : CnotPair → Evolution (qubit ⊗ (qubit ⊗ qubit))
+  | .firstToSecond => controlledUnitary (pauliXGate.onLeft qubit)
+  | .firstToThird => controlledUnitary (pauliXGate.onRight qubit)
+  | .secondToThird => cnotGate.onRight qubit
 
 /-- **The `Evolution` denoted by a single gate**: the wire embedding of a one-qubit gate, or the
 control/target embedding of a CNOT. -/
 def denote : Gate3 → Evolution (qubit ⊗ (qubit ⊗ qubit))
   | oneQubit w g => onWire w g
-  | cnot c t => cnotOn c t
+  | cnot wires => cnotOn wires
 
 /-- Whether a gate is a one-qubit gate (used by `oneQubitCount`). -/
 def isOneQubit : Gate3 → Bool
@@ -146,13 +154,13 @@ theorem gateCircuit_append (gs hs : List Gate3) :
   simp [oneQubitCount, List.countP_cons, Gate3.isOneQubit]
 
 /-- A CNOT gate does not change the one-qubit count. -/
-@[simp] theorem oneQubitCount_cons_cnot (c t : Fin 3) (gs : List Gate3) :
-    oneQubitCount (Gate3.cnot c t :: gs) = oneQubitCount gs := by
+@[simp] theorem oneQubitCount_cons_cnot (wires : Gate3.CnotPair) (gs : List Gate3) :
+    oneQubitCount (Gate3.cnot wires :: gs) = oneQubitCount gs := by
   simp [oneQubitCount, Gate3.isOneQubit]
 
 /-- A CNOT gate adds one to the CNOT count. -/
-@[simp] theorem cnotCount_cons_cnot (c t : Fin 3) (gs : List Gate3) :
-    cnotCount (Gate3.cnot c t :: gs) = cnotCount gs + 1 := by
+@[simp] theorem cnotCount_cons_cnot (wires : Gate3.CnotPair) (gs : List Gate3) :
+    cnotCount (Gate3.cnot wires :: gs) = cnotCount gs + 1 := by
   simp [cnotCount, List.countP_cons, Gate3.isCnot]
 
 /-- A one-qubit gate does not change the CNOT count. -/

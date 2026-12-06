@@ -52,8 +52,8 @@ The spectral data of a density operator used here — `State.eigenbasis` and its
 * `AxQM.State.LOCCConvertible ρ σ` — **one-way LOCC convertibility of reduced states** (the
   standard protocol form of N&C Proposition 12.14): there is a measurement `{Mⱼ}` and a probability
   distribution `pⱼ` with `Mⱼ ρ Mⱼ† = pⱼ σ` for every outcome `j`. This is the density-operator
-  content of "`|ψ⟩ → |ϕ⟩` by LOCC" stated for states and measurements; the general
-  LOCC-protocol quantifier is not formalised (see the predicate's docstring).
+  condition on the reduced operators of bipartite pure states. The predicate is stated for
+  density operators and measurements.
 * `AxQM.State.LOCCConvertible.majorize` — the **forward direction of Nielsen's theorem**
   (N&C Theorem 12.15, `⟹`): `ρ.LOCCConvertible σ → ρ ≺ σ`. Polar-decomposing `Aⱼ = Mⱼ √ρ` gives
   `ρ = ∑ⱼ pⱼ Uⱼ† σ Uⱼ`, and `majorize_of_op_eq_sum_unitary_conj` closes it.
@@ -384,10 +384,11 @@ distribution `pⱼ` and **every** outcome `j`, `Mⱼ ρ Mⱼ† = pⱼ σ`.
 Operationally (Nielsen's theorem, N&C Theorem 12.15): Alice measures `{Mⱼ}`, obtains outcome `j`
 with probability `pⱼ`, and her reduced state is `σ` regardless of `j`; Bob then rotates his half to
 the target pure state by a local unitary (Exercises 2.80/2.81). This is the density-operator content
-of "`|ψ⟩` may be transformed to `|φ⟩` by LOCC". The quantifier over *general* LOCC protocols is not
-formalised: Proposition 12.14 (`Proposition12_14`) reduces any finite-round two-way protocol to
-exactly this one-way form, so this predicate captures the operational condition without a
-protocol-tree formalism (which the library does not provide). -/
+of the one-way protocol between bipartite pure states. Proposition 12.14 justifies the one-way
+form for pure-state transformations. The
+[pinned AxQMLib proof](https://github.com/Axiomatic-AI/AxQMLib/blob/1bc3602193961227cad4f5fd3ae794fb584c05b6/AxQM/NC/Ch12/Proposition12_14.lean#L453-L455)
+formalizes the pure-input reduction as `OneWayLOCC.of_transforms_pureState`. The definition below
+expresses the reduced-state measurement condition. -/
 def LOCCConvertible (ρ σ : State S) : Prop :=
   ∃ (ι : Type) (_ : Fintype ι) (m : Measurement ι S) (p : ι → ℝ),
     (∀ j, 0 ≤ p j) ∧ (∑ j, p j = 1) ∧

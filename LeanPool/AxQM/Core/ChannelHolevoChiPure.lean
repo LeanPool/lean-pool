@@ -13,22 +13,21 @@ public import LeanPool.AxQM.Postulates.API.Ensemble
 public import LeanPool.AxQM.Postulates.API.EntropyConcavity
 
 /-!
-# The channel Holevo χ quantity is achieved by pure-state ensembles (N&C Exercise 12.11, Part 1)
+# Reducing the channel Holevo supremum to pure-state ensembles
 
 Nielsen & Chuang, Exercise 12.11 (p. 555), asks to show that the maximum defining the Holevo χ
 quantity of a channel `E` (eq. (12.71), the left-hand side of the HSW theorem),
 
 `χ(E) = max_{{pⱼ, ρⱼ}} [ S(E(∑ⱼ pⱼ ρⱼ)) − ∑ⱼ pⱼ S(E(ρⱼ)) ]`,
 
-may be achieved using an ensemble of **pure** states. This file supplies the
-machinery for that reduction: the χ-value set restricted to pure-state input ensembles
-(`channelHolevoChiPureSet`) and the reduction
+has a maximizing pure-state ensemble. This file proves equality of the unrestricted
+supremum and the supremum over the pure-state value set `channelHolevoChiPureSet`:
 
 `χ(E) = sSup (channelHolevoChiPureSet E)`   for a channel `E`
 
-(`channelHolevoChi_eq_sSup_channelHolevoChiPureSet`). The second part of the exercise — that at most
-`d²` pure states suffice, `d` the input dimension — is a separate Carathéodory-type argument, in
-`AxQM/Core/ChannelHolevoChiPureCard.lean`.
+(`channelHolevoChi_eq_sSup_channelHolevoChiPureSet`). Attainment requires a separate existence
+argument. A Carathéodory reduction to ensembles of at most `d²` pure states is in
+`LeanPool/AxQM/Core/ChannelHolevoChiPureCard.lean`, where `d` is the input dimension.
 
 ## Proof idea
 
@@ -166,9 +165,8 @@ theorem exists_pure_holevoChi_ge_of_isChannel {E : State S → State S} (hE : Is
   rw [holevoChi_comp_eq_of_isChannel hE, holevoChi_comp_eq_of_isChannel hE, hmixeq]
   linarith [hentineq]
 
-/-- **N&C Exercise 12.11, Part 1: the channel Holevo χ maximum is achieved by pure-state
-ensembles.** For a channel `E`, the Holevo χ quantity `χ(E)` (eq. (12.71), the left-hand side of the
-HSW theorem) equals the supremum of the output Holevo χ over **pure-state** input ensembles alone:
+/-- **Pure-state supremum reduction for Nielsen & Chuang, Exercise 12.11.** For a channel
+`E`, the channel Holevo quantity is the same supremum when restricted to pure-state inputs:
 
 `χ(E) = sSup (channelHolevoChiPureSet E)`.
 

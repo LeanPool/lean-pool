@@ -20,7 +20,7 @@ Monotonicity of fidelity: F(E(rho),E(sigma))>=F(rho,sigma) for trace-preserving 
 A physical process can never *increase* the distinguishability of two states measured by the
 fidelity: applying a channel to both arguments can only bring them closer (fidelity closer to `1`).
 This is the fidelity counterpart of the trace-distance contractivity `D(E(ρ), E(σ)) ≤ D(ρ, σ)`
-(`AxQM.traceDistance_channel_le`, Theorem 9.2) — with the inequality reversed, since larger
+(Nielsen & Chuang, Theorem 9.2) — with the inequality reversed, since larger
 fidelity means *less* distinguishable.
 
 ## Statement

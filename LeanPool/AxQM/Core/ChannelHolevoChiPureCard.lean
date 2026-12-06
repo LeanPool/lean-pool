@@ -14,18 +14,19 @@ public import LeanPool.AxQM.ToMathlib.Analysis.Convex.SupportReduction
 public import LeanPool.AxQM.ToMathlib.Analysis.InnerProductSpace.SelfAdjointFinrank
 
 /-!
-# The channel Holevo χ maximum is achieved by `≤ d²` pure states (N&C Exercise 12.11, Part 2)
+# Reducing the channel Holevo supremum to ensembles of at most `d²` pure states
 
 Nielsen & Chuang, Exercise 12.11 (p. 555) asks to show that the maximum defining the Holevo χ
 quantity of a channel `E` (eq. (12.71), the left-hand side of the HSW theorem) is achieved by an
-ensemble of at most `d²` **pure** states, where `d = dim` of the channel input. Part 1
-(`AxQM/Core/ChannelHolevoChiPure.lean`) reduced the maximization to pure-state ensembles; this
-file supplies the second, **cardinality** reduction and the final statement
+ensemble of at most `d²` **pure** states, where `d` is the input dimension.
+`LeanPool/AxQM/Core/ChannelHolevoChiPure.lean` reduces the supremum to pure-state ensembles.
+This file proves the cardinality reduction for that supremum.
 
 `χ(E) = sSup (channelHolevoChiPureLeCardSet E)`   for a channel `E`
 
 (`channelHolevoChi_eq_sSup_channelHolevoChiPureLeCardSet`), where `channelHolevoChiPureLeCardSet E`
 restricts the supremum to pure-state input ensembles of at most `S.dim ^ 2` elements.
+Attainment of this supremum is a separate assertion in the exercise.
 
 ## Proof idea
 
@@ -48,8 +49,8 @@ the weights `pⱼ` by nonnegative weights `w'ⱼ` with
 
 Dropping the (harmless) zero-weight states leaves a pure ensemble of `≤ d²` states with output χ at
 least as large (`exists_pureLeCard_holevoChi_ge_of_isChannel`); composing with Part 1 gives the
-final statement. The `d²` bound is *tight* (self-adjoint operators, not the full
-`2d²`-real-dimensional operator space), matching N&C, and needs no Fenchel–Eggleston `+1`.
+supremum equality. The bound `d²` uses the real dimension of the self-adjoint operator space and
+the affine constraint of unit trace.
 
 ## Main definitions and results
 
@@ -181,10 +182,9 @@ theorem exists_pureLeCard_holevoChi_ge_of_isChannel {E : State S → State S} (h
   rw [holevoChi_comp_eq_of_isChannel hE, holevoChi_comp_eq_of_isChannel hE, hmix]
   linarith [hentr]
 
-/-- **N&C Exercise 12.11, Part 2: the channel Holevo χ maximum is achieved by an ensemble of `≤ d²`
-pure states.** For a channel `E`, the Holevo χ quantity `χ(E)` (eq. (12.71), the left-hand side of
-the HSW theorem) equals the supremum of the output Holevo χ over **pure-state** input ensembles of
-at most `d² = S.dim ^ 2` elements alone, `d` the dimension of the channel input:
+/-- **Cardinality reduction for Nielsen & Chuang, Exercise 12.11.** For a channel `E`,
+the channel Holevo supremum equals the supremum restricted to pure-state input ensembles
+with at most `d² = S.dim ^ 2` elements:
 
 `χ(E) = sSup (channelHolevoChiPureLeCardSet E)`.
 
