@@ -56,14 +56,22 @@ main_results:
 - declaration: C113AppendixF.physical_restriction_bound
   informal: >-
     Appendix F Eq. (F.1), a thermal-completion locality bound for a supported operator on a
-    finite chain with bounded bonds, positive inverse temperature and cutoff radius at least one.
+    finite chain with a positive bond-norm bound, positive inverse temperature and cutoff radius at least one.
 - declaration: C113AppendixF.single_jump_common_time_lower_bound
   informal: >-
-    Appendix F Eq. (F.4), a common-output time lower bound for a centered single jump supported
-    on a proper prefix, with a nontrivial last site, strict KMS, bounded bonds, positive
-    inverse temperature and tolerance in (0,1).
+    Finite-site extension of Appendix F Eq. (F.4). A centered single jump supported
+    on a nonempty proper prefix has the stated common-output time lower bound under strict KMS,
+    a positive bond-norm bound and positive inverse temperature, for tolerance in (0,1).
+    The last site is nontrivial, automatic in the manuscript’s qubit model.
+  source_ref: >-
+    C113 v0.5, Appendix F, Eq. (F.4), and the finite-site companion scope at
+    https://github.com/VanGogh7777/c113-lean/blob/cde9dc18e7e75488195db907f95e9fde6ce7be2a/appendix-f/SCOPE.md
 - declaration: C113Pilot.exists_base_bridge_scalar_kernel_and_gap_of_sector_i16
   informal: >-
     Reproducibility supplement §1. The scalar kernel and positive gap follow in the two-sector
-    model given positive-definite blocks, the two modular relations and sector i16 packages, a
-    nonzero bridge parameter and the stated CAR normalization.
+    model given positive-definite blocks, the two modular relations, a nonzero bridge parameter
+    and the stated CAR normalization. Each sector i16 package supplies a Hermitian solution of
+    its Sylvester equation for which the one-jump Heisenberg generator has only scalar fixed points.
+  source_ref: >-
+    Reproducibility supplement §1,
+    https://github.com/VanGogh7777/c113-lean/blob/cde9dc18e7e75488195db907f95e9fde6ce7be2a/br12/paper/reproducibility.pdf
