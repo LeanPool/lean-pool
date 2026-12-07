@@ -15,7 +15,13 @@ public import LeanPool.ComplexityBarriers.MetaBarriers
 Source: doi:10.1145/382780.382782
 Authors: Chaos EMB
 Status: verified
-Main declarations: `ComplexityBarriers.ProofComplexity.pnp_10d_er_proof_soundness`, `ComplexityBarriers.ProofComplexity.pnp_11b_php_resolution_width_lower_bound`, `ComplexityBarriers.ProofComplexity.pnp_12a_bsw_treelike_size_width`, `ComplexityBarriers.CircuitLowerBounds.pnp_14a_subdegree_boolean_disagreement_half`, `ComplexityBarriers.MetaBarriers.pnp_16a_natural_proofs_prf_barrier`, `ComplexityBarriers.MetaBarriers.pnp_17b_bgs_oracle_separation`, `ComplexityBarriers.MetaBarriers.pnp_18a_algebrization_low_degree_obstruction`
+Main declarations: `ComplexityBarriers.ProofComplexity.pnp_10d_er_proof_soundness`,
+  `ComplexityBarriers.ProofComplexity.pnp_11b_php_resolution_width_lower_bound`,
+  `ComplexityBarriers.ProofComplexity.pnp_12a_bsw_treelike_size_width`,
+  `ComplexityBarriers.CircuitLowerBounds.pnp_14a_subdegree_boolean_disagreement_half`,
+  `ComplexityBarriers.MetaBarriers.pnp_16a_natural_proofs_prf_barrier`,
+  `ComplexityBarriers.MetaBarriers.pnp_17b_bgs_oracle_separation`,
+  `ComplexityBarriers.MetaBarriers.pnp_18a_algebrization_low_degree_obstruction`
 Tags: proof-complexity, complexity-theory, resolution, lower-bounds, barriers
 MSC: 68Q15, 03F20, 68Q06
 -/
