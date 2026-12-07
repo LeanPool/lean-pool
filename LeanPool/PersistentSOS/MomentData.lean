@@ -73,7 +73,11 @@ def blockSize : Fin 8 → ℕ
   | 6 => 16
   | 7 => 11
 
-/-- Pairs of padded variable indices forming each quadratic monomial block. -/
+/-- Pairs of padded variable indices forming each quadratic monomial block.
+
+Store each pair in nondecreasing order. The coverage check in `Moments.lean`
+compares the table with all pairs `(i, j)` satisfying `i ≤ j`.
+-/
 def basisPair : (c : Fin 8) → Fin (blockSize c) → Fin 15 × Fin 15
   | 0 => ![(0, 0), (0, 1), (0, 6), (0, 7), (0, 8), (1, 6), (1, 7), (1, 8), (2, 2), (3, 3), (4, 4),
     (5, 5), (6, 6), (6, 7), (6, 8), (7, 7), (7, 8), (8, 8), (9, 9), (9, 14), (10, 10), (10, 13),
