@@ -6,6 +6,7 @@ Authors: Mark Gladden
 
 module
 
+public import LeanPool.C179Clock.C179Ax.UnmarkedTrain
 public import LeanPool.C179Clock.C179Cover.CalibratedAcquisition
 
 /-! Appendix E: Actual Interval Word Patch. -/
@@ -14,38 +15,32 @@ public import LeanPool.C179Clock.C179Cover.CalibratedAcquisition
 namespace C179Cover
 
 open Matrix UpperHalfPlane Set A62U5.Deck C179Cover.CalibratedAcquisition
+open C179Ax.UnmarkedTrain (marks)
 open scoped MatrixGroups UpperHalfPlane
 
-/-- The set of physical distances from the first lift to the deck orbit of the second lift. -/
-noncomputable def nativeCalibratedArrivals (Γ : Subgroup PGL(2, ℝ)) (u v : ℍ) : Set ℝ :=
-  Set.range (fun g : Γ => dist u (g • v))
+/-- The exact physical windows eligible for the Appendix E word patches. -/
+def GeometryWindow (D : ℝ) (I : Set ℝ) : Prop :=
+  I = Icc 0 (171 * D) ∨ ∃ a : ℝ, 0 ≤ a ∧ I = Icc a (a + 344 * D)
 
 theorem original_intervals_supply_actual_translated_word_patch
     (Γ Λ : Subgroup PGL(2, ℝ)) [ProperlyDiscontinuousSMul Λ ℍ]
     (u v u' v' : ℍ) {D : ℝ} (hD : DiamLe Λ D) (h0 : 0 < D)
-    (hBand :
-      (nativeCalibratedArrivals Λ u' v' ∩ Icc 0 (171 * D) ⊆ nativeCalibratedArrivals Γ u v) ∨
-      ∃ a : ℝ, 0 ≤ a ∧
-        nativeCalibratedArrivals Λ u' v' ∩ Icc a (a + 344 * D) ⊆ nativeCalibratedArrivals Γ u v) :
+    {I : Set ℝ} (hI : GeometryWindow D I) (hSubset : marks Λ u' v' ∩ I ⊆ marks Γ u v) :
     ∃ s t : Λ, ∀ g ∈ wordBall (alphabet Λ (s • v') D) 85,
       ∃ b : Γ, dist u' ((g * t) • (s • v')) = dist u (b • v) := by
   obtain ⟨s, hS⟩ := actual_calibrated_depth85_acquisition Λ hD h0.le u' v'
   obtain ⟨_, _, _, hPrefix, hLate⟩ := hS
-  have hOriginal (g t : Λ) : dist u' ((g * t) • (s • v')) ∈ nativeCalibratedArrivals Λ u' v' := by
+  have hOriginal (g t : Λ) : dist u' ((g * t) • (s • v')) ∈ marks Λ u' v' := by
     exact ⟨g * t * s, by simp only [mul_smul]⟩
-  rcases hBand with hEarly | ⟨a, ha, hLater⟩
+  rcases hI with rfl | ⟨a, ha, rfl⟩
   · refine ⟨s, 1, ?_⟩
     intro g hg
-    have hBound : dist u' ((g * (1 : Λ)) • (s • v')) ∈ Icc 0 (171 * D) := by
-      simpa only [mul_one] using hPrefix g hg
-    obtain ⟨b, hb⟩ := hEarly ⟨hOriginal g 1, hBound⟩
+    obtain ⟨b, hb⟩ := hSubset ⟨hOriginal g 1, by simpa only [mul_one] using hPrefix g hg⟩
     exact ⟨b, hb.symm⟩
   · obtain ⟨t, ht⟩ := hLate a ha
     refine ⟨s, t, ?_⟩
     intro g hg
-    have hBound : dist u' ((g * t) • (s • v')) ∈ Icc a (a + 344 * D) := by
-      simpa only [mul_smul] using ht g hg
-    obtain ⟨b, hb⟩ := hLater ⟨hOriginal g t, hBound⟩
+    obtain ⟨b, hb⟩ := hSubset ⟨hOriginal g t, by simpa only [mul_smul] using ht g hg⟩
     exact ⟨b, hb.symm⟩
 
 end C179Cover

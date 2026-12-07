@@ -47,12 +47,6 @@ scoped instance actualGuestRealModule (Λ : Subgroup PGL(2, ℝ)) :
     Module (actualGuestRealAlgebra Λ) CoverVector :=
   Module.compHom CoverVector (actualGuestRealAction Λ).toRingHom
 
-scoped instance actualGuestRealScalarTower (Λ : Subgroup PGL(2, ℝ)) :
-    IsScalarTower ℝ (actualGuestRealAlgebra Λ) CoverVector where
-  smul_assoc r a v := by
-    change actualGuestRealAction Λ (r • a) v = r • actualGuestRealAction Λ a v
-    rw [map_smul, LinearMap.smul_apply]
-
 theorem actual_guest_real_smul (Λ : Subgroup PGL(2, ℝ)) (a : actualGuestRealAlgebra Λ)
     (v : CoverVector) : a • v = (a : CoverMatrix).mulVec v :=
   Matrix.toLinAlgEquiv'_apply (a : CoverMatrix) v

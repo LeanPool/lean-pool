@@ -18,6 +18,7 @@ namespace C179Cover
 
 open Matrix UpperHalfPlane Set Metric MeasureTheory A62U5.Deck C179Cover.CalibratedAcquisition
 open C179Analytic.MeasuredLiftHyperbolicArea C179Analytic.QuotientPortPairDescent
+open C179Ax.UnmarkedTrain (marks)
 open scoped MatrixGroups UpperHalfPlane MeasureTheory
 attribute [local instance] upperBorel surfaceBorel
 noncomputable section
@@ -32,10 +33,10 @@ def c179NativeProp8Cover
       IsCoveringMap F ∧ Function.Surjective F ∧ (∀ q : HostSurface Γ, Finite (F ⁻¹' {q})) ∧
       (∀ p : HostSurface Λ, ∃ W : Set (HostSurface Λ), p ∈ W ∧ IsOpen W ∧
         ∀ x ∈ W, ∀ y ∈ W, orbitDistance Γ (F x) (F y) = orbitDistance Λ x y) ∧
-      ((F (c179E3NativeOrbitPoint Λ u') = c179E3NativeOrbitPoint Γ u ∧
-        F (c179E3NativeOrbitPoint Λ v') = c179E3NativeOrbitPoint Γ v) ∨
-       (F (c179E3NativeOrbitPoint Λ u') = c179E3NativeOrbitPoint Γ v ∧
-        F (c179E3NativeOrbitPoint Λ v') = c179E3NativeOrbitPoint Γ u))
+      ((F (project Λ u') = project Γ u ∧
+        F (project Λ v') = project Γ v) ∨
+       (F (project Λ u') = project Γ v ∧
+        F (project Λ v') = project Γ u))
 
 private theorem c179_E3_original_quotient_local_distance
     (Γ Λ : Subgroup PGL(2, ℝ)) [ProperlyDiscontinuousSMul Γ ℍ] [IsMulTorsionFree Γ]
@@ -45,11 +46,11 @@ private theorem c179_E3_original_quotient_local_distance
     ∀ p : HostSurface Λ, ∃ W : Set (HostSurface Λ), p ∈ W ∧ IsOpen W ∧
       ∀ x ∈ W, ∀ y ∈ W, orbitDistance Γ (F x) (F y) = orbitDistance Λ x y := by
   let : ContinuousConstSMul Λ ℍ := surfaceCont Λ
-  have hQ : IsOpenQuotientMap (c179E3NativeOrbitPoint Λ) := MulAction.isOpenQuotientMap_quotientMk
+  have hQ : IsOpenQuotientMap (project Λ) := MulAction.isOpenQuotientMap_quotientMk
   intro F p
   obtain ⟨z,rfl⟩ := hQ.surjective p
   obtain ⟨r,hr,hDistance⟩ := c179_E3_native_quotient_map_small_ball_distance Γ Λ A hInc z
-  refine ⟨c179E3NativeOrbitPoint Λ '' ball z r,⟨z,mem_ball_self hr,rfl⟩,
+  refine ⟨project Λ '' ball z r,⟨z,mem_ball_self hr,rfl⟩,
     hQ.isOpenMap _ isOpen_ball,?_⟩
   rintro _ ⟨x,hx,rfl⟩ _ ⟨y,hy,rfl⟩
   have h := hDistance x hx y hy
@@ -61,13 +62,10 @@ theorem c179_E3_original_prop8_both_intervals
     (Γ Λ : Subgroup PGL(2, ℝ)) [ProperlyDiscontinuousSMul Γ ℍ] [IsMulTorsionFree Γ]
     [ProperlyDiscontinuousSMul Λ ℍ] (u v u' v' : ℍ) {D : ℝ} (hD : DiamLe Λ D) (h0 : 0 < D)
     (hInj : Function.Injective (actualHostScalar Γ u v))
-    (hBand :
-      (nativeCalibratedArrivals Λ u' v' ∩ Icc 0 (171 * D) ⊆ nativeCalibratedArrivals Γ u v) ∨
-      ∃ a : ℝ, 0 ≤ a ∧
-        nativeCalibratedArrivals Λ u' v' ∩ Icc a (a + 344 * D) ⊆ nativeCalibratedArrivals Γ u v) :
+    {I : Set ℝ} (hI : GeometryWindow D I) (hSubset : marks Λ u' v' ∩ I ⊆ marks Γ u v) :
     c179NativeProp8Cover Γ Λ u v u' v' := by
   obtain ⟨s,t,hPatch⟩ :=
-    original_intervals_supply_actual_translated_word_patch Γ Λ u v u' v' hD h0 hBand
+    original_intervals_supply_actual_translated_word_patch Γ Λ u v u' v' hD h0 hI hSubset
   let v₀ : ℍ := s • v'
   obtain ⟨_,T,_,hScalar,hMatch⟩ :=
     original_guest_real_linear_comparison Γ Λ u v u' v₀ hD h0.le t hInj hPatch
@@ -77,12 +75,12 @@ theorem c179_E3_original_prop8_both_intervals
   refine ⟨A,hInc,hCover.1,hOpen.surjective,hCover.2,
     c179_E3_original_quotient_local_distance Γ Λ A hInc,?_⟩
   let F := c179E3NativeQuotientMap Γ Λ A hInc
-  have hs : c179E3NativeOrbitPoint Λ v₀ = c179E3NativeOrbitPoint Λ v' :=
+  have hs : project Λ v₀ = project Λ v' :=
     c179_E3_original_orbit_point_smul Λ s v'
-  change ((F (c179E3NativeOrbitPoint Λ u') = c179E3NativeOrbitPoint Γ u ∧
-        F (c179E3NativeOrbitPoint Λ v₀) = c179E3NativeOrbitPoint Γ v) ∨
-       (F (c179E3NativeOrbitPoint Λ u') = c179E3NativeOrbitPoint Γ v ∧
-        F (c179E3NativeOrbitPoint Λ v₀) = c179E3NativeOrbitPoint Γ u)) at hPorts
+  change ((F (project Λ u') = project Γ u ∧
+        F (project Λ v₀) = project Γ v) ∨
+       (F (project Λ u') = project Γ v ∧
+        F (project Λ v₀) = project Γ u)) at hPorts
   rw [hs] at hPorts
   exact hPorts
 
@@ -95,13 +93,11 @@ theorem c179_E3_original_prop8_restricted_product_area
       ∀ u v : ℍ, project Γ u = z.1 → project Γ v = z.2 →
       ∀ (Λ : Subgroup PGL(2, ℝ)) [ProperlyDiscontinuousSMul Λ ℍ]
         (u' v' : ℍ) (D : ℝ), DiamLe Λ D → 0 < D →
-        ((nativeCalibratedArrivals Λ u' v' ∩ Icc 0 (171*D) ⊆ nativeCalibratedArrivals Γ u v) ∨
-         ∃ a : ℝ, 0 ≤ a ∧
-           nativeCalibratedArrivals Λ u' v' ∩ Icc a (a+344*D) ⊆ nativeCalibratedArrivals Γ u v) →
+        ∀ I : Set ℝ, GeometryWindow D I → marks Λ u' v' ∩ I ⊆ marks Γ u v →
         c179NativeProp8Cover Γ Λ u v u' v' := by
   filter_upwards [original_cover_conull_host_scalar_all_lifts Γ U V] with z hz
-  intro u v hu hv Λ hAct u' v' D hD h0 hBand
-  exact c179_E3_original_prop8_both_intervals Γ Λ u v u' v' hD h0 (hz u v hu hv) hBand
+  intro u v hu hv Λ _ u' v' D hD h0 I hI hSubset
+  exact c179_E3_original_prop8_both_intervals Γ Λ u v u' v' hD h0 (hz u v hu hv) hI hSubset
 
 end
 end C179Cover

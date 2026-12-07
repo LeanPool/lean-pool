@@ -15,17 +15,11 @@ public import LeanPool.C179Clock.C179Cover.ActualPrintedProp8IntervalCover
 @[expose] public section
 namespace C179Cover
 
-open Matrix UpperHalfPlane A62U5.Deck MeasureTheory Set
+open Matrix UpperHalfPlane A62U5.Deck C179Ax.UnmarkedTrain MeasureTheory Set
 open C179Analytic.MeasuredLiftHyperbolicArea C179Analytic.QuotientPortPairDescent
 open scoped MatrixGroups UpperHalfPlane MeasureTheory ENNReal NNReal
 attribute [local instance] upperBorel surfaceBorel
 noncomputable section
-
-private theorem c179_E3_area_project_measurable (Γ : Subgroup PGL(2, ℝ)) :
-    Measurable (project Γ) := by
-  let : BorelSpace ℍ := ⟨borel_comap.symm⟩
-  let : BorelSpace (HostSurface Γ) := ⟨rfl⟩
-  exact continuous_quotient_mk'.measurable
 
 /-- Independence is explicitly on the original Borel quotient. Apply the stock
 fundamental-domain theorem upstairs, rather than changing the quotient measure
@@ -38,7 +32,7 @@ theorem c179_E3_original_borel_fundamental_push_independent
   let : BorelSpace ℍ := ⟨borel_comap.symm⟩
   let : Countable Γ := actual_deck_countable Γ
   let : SMulInvariantMeasure Γ ℍ portArea := c179_E3_actual_deck_portArea_invariant Γ
-  have hp : Measurable (project Γ) := c179_E3_area_project_measurable Γ
+  have hp : Measurable (project Γ) := project_measurable Γ
   ext W hW
   simp only [restrictedPortArea,Measure.map_apply hp hW,Measure.restrict_apply (hW.preimage hp)]
   apply hD.measure_set_eq hE (hW.preimage hp)
@@ -96,7 +90,7 @@ theorem c179_E3_original_host_area_injective_chart
   let : BorelSpace (HostSurface Γ) := ⟨rfl⟩
   let p := project Γ
   let W : Set (HostSurface Γ) := p '' U
-  have hp : Measurable p := c179_E3_area_project_measurable Γ
+  have hp : Measurable p := project_measurable Γ
   have hQ : IsOpenQuotientMap p := MulAction.isOpenQuotientMap_quotientMk
   have hW : MeasurableSet W := (hQ.isOpenMap _ hU).measurableSet
   let D := Classical.choose (c179_E3_original_native_borel_fundamental_domain Γ)
@@ -174,7 +168,7 @@ theorem c179_E3_original_host_area_finite (Γ : Subgroup PGL(2, ℝ))
         rw [Measure.restrict_apply MeasurableSet.univ, Set.univ_inter]
       _ = portArea U := by
         rw [c179_E3_original_host_area_injective_chart Γ U Metric.isOpen_ball (hInj n).2,
-          restrictedPortArea, Measure.map_apply (c179_E3_area_project_measurable Γ)
+          restrictedPortArea, Measure.map_apply (project_measurable Γ)
           MeasurableSet.univ, Set.preimage_univ, Measure.restrict_apply MeasurableSet.univ,
           Set.univ_inter]
       _ < ∞ := (measure_mono Metric.ball_subset_closedBall).trans_lt
@@ -189,9 +183,8 @@ theorem c179_E3_original_prop8_canonical_host_area
       ∀ u v : ℍ, project Γ u = z.1 → project Γ v = z.2 →
       ∀ (Λ : Subgroup PGL(2, ℝ)) [ProperlyDiscontinuousSMul Λ ℍ]
         (u' v' : ℍ) (D : ℝ), DiamLe Λ D → 0 < D →
-        ((nativeCalibratedArrivals Λ u' v' ∩ Icc 0 (171*D) ⊆ nativeCalibratedArrivals Γ u v) ∨
-         ∃ a : ℝ, 0 ≤ a ∧
-           nativeCalibratedArrivals Λ u' v' ∩ Icc a (a+344*D) ⊆ nativeCalibratedArrivals Γ u v) →
+        ∀ I : Set ℝ, GeometryWindow D I →
+        marks Λ u' v' ∩ I ⊆ marks Γ u v →
         c179NativeProp8Cover Γ Λ u v u' v' := by
   let F := Classical.choose (c179_E3_original_native_borel_fundamental_domain Γ)
   exact c179_E3_original_prop8_restricted_product_area Γ F F

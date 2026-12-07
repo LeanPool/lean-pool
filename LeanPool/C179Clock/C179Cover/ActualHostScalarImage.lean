@@ -49,10 +49,15 @@ def actualHostScalarImage (Γ : Subgroup PGL(2, ℝ)) (u v : ℍ) :
     Submodule (actualHostField Γ) ℝ :=
   (actualHostScalarLinear Γ u v).range
 
+/-- Use the inherited module structure without unfolding the scalar image during synthesis. -/
+scoped instance (priority := high) actualHostScalarImageModule
+    (Γ : Subgroup PGL(2, ℝ)) (u v : ℍ) :
+    Module (actualHostField Γ) (actualHostScalarImage Γ u v) :=
+  Submodule.module (actualHostScalarImage Γ u v)
+
 theorem actual_host_scalar_image_finite (Γ : Subgroup PGL(2, ℝ)) (u v : ℍ) :
-    FiniteDimensional (actualHostField Γ) (actualHostScalarImage Γ u v) := by
-  unfold actualHostScalarImage
-  infer_instance
+    FiniteDimensional (actualHostField Γ) (actualHostScalarImage Γ u v) :=
+  LinearMap.finiteDimensional_range (actualHostScalarLinear Γ u v)
 
 private theorem actual_host_matrix_finrank (Γ : Subgroup PGL(2, ℝ)) :
     finrank (actualHostField Γ) (HostCoverMatrix Γ) = 9 := by

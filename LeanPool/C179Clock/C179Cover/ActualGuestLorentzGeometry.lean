@@ -6,6 +6,7 @@ Authors: Mark Gladden
 
 module
 
+public import LeanPool.C179Clock.C179Cover.ActualIndividualLorentz
 public import LeanPool.C179Clock.C179Cover.NativeGuestRowOrbit
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
@@ -21,13 +22,6 @@ open Matrix UpperHalfPlane Set A62U5.Deck
 open scoped MatrixGroups UpperHalfPlane
 noncomputable section
 
-private theorem geometry_lorentz_dot (x y : CoverVector) :
-    dotProduct (guestCovector x) y = lorentzPair x y := by
-  rw [guest_covector_literal, Matrix.vec3_dotProduct]
-  change x 0 * y 0 + (-x 1) * y 1 + (-x 2) * y 2 =
-    x 0 * y 0 - x 1 * y 1 - x 2 * y 2
-  ring
-
 private theorem geometry_lorentz_symm (x y : CoverVector) :
     lorentzPair x y = lorentzPair y x := by
   unfold lorentzPair
@@ -42,43 +36,6 @@ private theorem geometry_lorentz_smul_right (r : ℝ) (x y : CoverVector) :
     lorentzPair x (r • y) = r * lorentzPair x y := by
   rw [geometry_lorentz_symm x (r • y), geometry_lorentz_smul_left,
     geometry_lorentz_symm y x]
-
-theorem actual_guest_lorentz_invariant
-    (Λ : Subgroup PGL(2, ℝ)) [ProperlyDiscontinuousSMul Λ ℍ]
-    {D : ℝ} (hD : DiamLe Λ D) (h0 : 0 ≤ D) (v : ℍ) (g : Λ)
-    (x y : CoverVector) :
-    lorentzPair ((actualDeckMatrix (g : PGL(2, ℝ))).mulVec x)
-      ((actualDeckMatrix (g : PGL(2, ℝ))).mulVec y) = lorentzPair x y := by
-  let M := actualDeckMatrix (g : PGL(2, ℝ))
-  let P (w : CoverVector) : CoverVector →ₗ[ℝ] ℝ :=
-    dotProductEquiv ℝ (Fin 3) (guestCovector w)
-  have hP (w z : CoverVector) : P w z = lorentzPair w z := geometry_lorentz_dot w z
-  have hSpan := original_guest_future_orbit_span Λ hD h0 v
-  have extend (w : CoverVector)
-      (hw : ∀ b : Λ, lorentzPair (M.mulVec w) (M.mulVec (futurePort (b • v))) =
-        lorentzPair w (futurePort (b • v))) (z : CoverVector) :
-      lorentzPair (M.mulVec w) (M.mulVec z) = lorentzPair w z := by
-    let K := (P (M.mulVec w)).comp M.mulVecLin
-    have he : K = P w := by
-      apply LinearMap.ext_on hSpan
-      rintro _ ⟨b, rfl⟩
-      change P (M.mulVec w) (M.mulVec (futurePort (b • v))) = P w (futurePort (b • v))
-      simpa only [hP] using hw b
-    have hz := DFunLike.congr_fun he z
-    change P (M.mulVec w) (M.mulVec z) = P w z at hz
-    simpa only [hP] using hz
-  have horbit (a b : Λ) :
-      lorentzPair (M.mulVec (futurePort (a • v))) (M.mulVec (futurePort (b • v))) =
-        lorentzPair (futurePort (a • v)) (futurePort (b • v)) := by
-    change lorentzPair ((actualDeckMatrix (g : PGL(2, ℝ))).mulVec (futurePort (a • v)))
-      ((actualDeckMatrix (g : PGL(2, ℝ))).mulVec (futurePort (b • v))) = _
-    simp only [actual_deck_intertwines]
-    change lorentzPair (futurePort (g • (a • v))) (futurePort (g • (b • v))) = _
-    rw [actual_port_pair_cosh, actual_port_pair_cosh, subgroup_dist Λ g]
-  refine extend x ?_ y
-  intro a
-  rw [geometry_lorentz_symm (M.mulVec x) _, geometry_lorentz_symm x _]
-  exact extend (futurePort (a • v)) (horbit a) x
 
 private theorem lorentz_cleared_continuous (w : CoverVector) :
     Continuous (fun z : ℂ => lorentzPair w (clearedPort z.re z.im)) := by
@@ -139,7 +96,7 @@ theorem actual_guest_invariant_line_is_null
     (|lorentzPair w (futurePort v)|) ?_
   intro g
   obtain ⟨r, hr⟩ := hLine g⁻¹
-  have hww := actual_guest_lorentz_invariant Λ hD h0 v g⁻¹ w w
+  have hww := c179_actual_individual_deck_lorentz ((g⁻¹ : Λ) : PGL(2, ℝ)) w w
   rw [hr] at hww
   have hSquare : r ^ 2 * lorentzPair w w = lorentzPair w w := by
     calc
@@ -157,7 +114,7 @@ theorem actual_guest_invariant_line_is_null
     rw [actual_deck_intertwines]
     change futurePort (g⁻¹ • (g • v)) = futurePort v
     rw [inv_smul_smul]
-  have hEq := actual_guest_lorentz_invariant Λ hD h0 v g⁻¹ w (futurePort (g • v))
+  have hEq := c179_actual_individual_deck_lorentz ((g⁻¹ : Λ) : PGL(2, ℝ)) w (futurePort (g • v))
   rw [hr, hv, geometry_lorentz_smul_left] at hEq
   rw [← hEq, abs_mul, hAbs, one_mul]
 

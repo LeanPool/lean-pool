@@ -53,12 +53,6 @@ theorem c179_E3_original_host_countable_lift_balls
   · simpa only [h,one_smul] using hg.symm
   · exact ((Set.disjoint_left.mp (hSep (z n) g h)) ⟨y,hy,hg⟩ hx).elim
 
-private theorem c179_E3_host_project_measurable (Γ : Subgroup PGL(2, ℝ)) :
-    Measurable (project Γ) := by
-  let : BorelSpace ℍ := ⟨borel_comap.symm⟩
-  let : BorelSpace (HostSurface Γ) := ⟨rfl⟩
-  exact continuous_quotient_mk'.measurable
-
 /-- A Borel fundamental domain built from the actual injective hyperbolic
 ball charts, with quotient map bijective on it. -/
 theorem c179_E3_original_native_borel_fundamental_domain
@@ -71,7 +65,7 @@ theorem c179_E3_original_native_borel_fundamental_domain
   let : BorelSpace (HostSurface Γ) := ⟨rfl⟩
   let p := project Γ
   have hQ : IsOpenQuotientMap p := MulAction.isOpenQuotientMap_quotientMk
-  have hp : Measurable p := c179_E3_host_project_measurable Γ
+  have hp : Measurable p := project_measurable Γ
   obtain ⟨z,r,hU,hCover⟩ := c179_E3_original_host_countable_lift_balls Γ
   let U (n : ℕ) := ball (z n) (r n)
   let W (n : ℕ) : Set (HostSurface Γ) := p '' U n

@@ -17,6 +17,7 @@ public import Mathlib.Topology.Covering.Basic
 namespace C179Cover
 
 open Matrix UpperHalfPlane A62U5.Deck Metric Bundle Topology
+open C179Analytic.QuotientPortPairDescent (project)
 open scoped MatrixGroups UpperHalfPlane
 noncomputable section
 
@@ -29,7 +30,7 @@ theorem c179_E3_actual_native_open_sheet_trivialization
     let I := Γ ⧸ K
     let _ : TopologicalSpace I := ⊥
     let F := c179E3NativeQuotientMap Γ Λ A hInc
-    ∃ t : Trivialization I F, t.baseSet = c179E3NativeOrbitPoint Γ '' U := by
+    ∃ t : Trivialization I F, t.baseSet = project Γ '' U := by
   classical
   let K := (Λ.map (MulAut.conj A).toMonoidHom).subgroupOf Γ
   let I := Γ ⧸ K
@@ -41,8 +42,8 @@ theorem c179_E3_actual_native_open_sheet_trivialization
   let : ContinuousConstSMul (PGL(2, ℝ)) ℍ :=
     ⟨fun p => (c179_E3_original_ambient_action_isometry p).continuous⟩
   let F := c179E3NativeQuotientMap Γ Λ A hInc
-  let pΓ := c179E3NativeOrbitPoint Γ
-  let pΛ := c179E3NativeOrbitPoint Λ
+  let pΓ := project Γ
+  let pΛ := project Λ
   let ψ (g : Γ) := c179E3NativeSheetLift Λ A (g:PGL(2, ℝ))
   let rep (i : I) : Γ := (Quotient.out i)⁻¹
   let V := pΓ '' U
@@ -137,12 +138,12 @@ theorem c179_E3_original_native_cover_and_coset_fibers
   let : TopologicalSpace I := ⊥
   let : DiscreteTopology I := ⟨rfl⟩
   have hEven (q : HostSurface Γ) : IsEvenlyCovered F q I := by
-    obtain ⟨z,rfl⟩ := (show Function.Surjective (c179E3NativeOrbitPoint Γ) from
+    obtain ⟨z,rfl⟩ := (show Function.Surjective (project Γ) from
       Quotient.mk_surjective) q
     obtain ⟨r,hr,hSep,_⟩ := c179_E3_original_host_small_ball Γ z
     obtain ⟨e,he⟩ := c179_E3_actual_native_open_sheet_trivialization Γ Λ A hInc
       (ball z r) isOpen_ball hSep
-    have hz : c179E3NativeOrbitPoint Γ z ∈ e.baseSet := by
+    have hz : project Γ z ∈ e.baseSet := by
       rw [he]
       exact ⟨z,mem_ball_self hr,rfl⟩
     exact IsEvenlyCovered.of_trivialization hz

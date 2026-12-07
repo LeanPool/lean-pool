@@ -48,7 +48,11 @@ theorem calibrated_original_guest_word_rank81
           actualDeckMatrix (g : PGL(2, ℝ)) * actualDeckMatrix (k j : PGL(2, ℝ)) =
           actualDeckMatrix (((h i * g * k j : Λ) : PGL(2, ℝ))) := by
         rw [Subgroup.coe_mul, Subgroup.coe_mul, actual_deck_mul, actual_deck_mul]
-      rw [original_guest_sandwich_coordinates, hMat]
+      have coordinates :=
+        original_guest_sandwich_coordinates Λ u' (t • v₀) (h i) (k j)
+          (actualDeckMatrix (g : PGL(2, ℝ)))
+      rw [hMat] at coordinates
+      rw [coordinates]
       exact translated_guest_word_scalar_in_actual_host_image Γ Λ u v u' v₀ A t hPatch _
         (original_sandwich_word_mem85 A (hh i) hg (hk j))
     exact hW X.property

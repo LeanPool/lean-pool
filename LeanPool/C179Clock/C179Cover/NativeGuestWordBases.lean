@@ -11,7 +11,6 @@ public import LeanPool.C179Clock.C179Cover.WordSpanStabilization
 public import LeanPool.C179Clock.C179Cover.SandwichRank
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.Tactic.Ring
 
 /-! Appendix E: Native Guest Word Bases. -/
 
@@ -177,14 +176,7 @@ theorem original_guest_sandwich_coordinates
           ((actualDeckMatrix (h : PGL(2, ℝ)) * X * actualDeckMatrix (k : PGL(2, ℝ))).mulVec
             (futurePort v))
   rw [← hk, ← Matrix.dotProduct_mulVec, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec]
-  let a := futurePort u
-  let b := (actualDeckMatrix (h : PGL(2, ℝ)) * X * actualDeckMatrix (k : PGL(2, ℝ))).mulVec
-    (futurePort v)
-  change dotProduct (guestCovector a) b = lorentzPair a b
-  rw [guest_covector_literal, Matrix.vec3_dotProduct]
-  change a 0 * b 0 + (-a 1) * b 1 + (-a 2) * b 2 =
-    a 0 * b 0 - a 1 * b 1 - a 2 * b 2
-  ring
+  exact guest_covector_dot _ _
 
 end
 end C179Cover

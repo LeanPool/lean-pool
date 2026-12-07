@@ -20,13 +20,11 @@ public import LeanPool.C179Clock.C179Cover.ReversePatch
 namespace C179Cover
 
 open A62U5.Deck CalibratedAcquisition Set Metric
+open C179Analytic.QuotientPortPairDescent (project)
+open C179Ax.UnmarkedTrain (marks)
 open scoped MatrixGroups UpperHalfPlane
 
 noncomputable section
-
-/-- The exact physical intervals eligible for the Appendix E word patches. -/
-def GeometryWindow (D : ℝ) (I : Set ℝ) : Prop :=
-  I = Icc 0 (171 * D) ∨ ∃ a : ℝ, 0 ≤ a ∧ I = Icc a (a + 344 * D)
 
 /-- A global isometry of the original orbit surfaces preserving the unordered ports. -/
 def NativePointedIsometry (Γ Λ : Subgroup PGL(2, ℝ))
@@ -34,37 +32,24 @@ def NativePointedIsometry (Γ Λ : Subgroup PGL(2, ℝ))
     (u v u' v' : ℍ) : Prop :=
   ∃ F : HostSurface Λ ≃ₜ HostSurface Γ,
     (∀ x y, orbitDistance Γ (F x) (F y) = orbitDistance Λ x y) ∧
-    ((F (c179E3NativeOrbitPoint Λ u') = c179E3NativeOrbitPoint Γ u ∧
-      F (c179E3NativeOrbitPoint Λ v') = c179E3NativeOrbitPoint Γ v) ∨
-     (F (c179E3NativeOrbitPoint Λ u') = c179E3NativeOrbitPoint Γ v ∧
-      F (c179E3NativeOrbitPoint Λ v') = c179E3NativeOrbitPoint Γ u))
-
-/-- An eligible intersection containment has one of the two printed forms. -/
-theorem GeometryWindow.intervals_of_subset (Γ Λ : Subgroup PGL(2, ℝ))
-    (u v u' v' : ℍ) {D : ℝ} {I : Set ℝ} (hI : GeometryWindow D I)
-    (hSubset : nativeCalibratedArrivals Λ u' v' ∩ I ⊆ nativeCalibratedArrivals Γ u v) :
-    (nativeCalibratedArrivals Λ u' v' ∩ Icc 0 (171 * D) ⊆ nativeCalibratedArrivals Γ u v) ∨
-    ∃ a : ℝ, 0 ≤ a ∧
-      nativeCalibratedArrivals Λ u' v' ∩ Icc a (a + 344 * D) ⊆ nativeCalibratedArrivals Γ u v := by
-  rcases hI with h | ⟨a, ha, h⟩
-  · exact Or.inl (h ▸ hSubset)
-  · exact Or.inr ⟨a, ha, h ▸ hSubset⟩
+    ((F (project Λ u') = project Γ u ∧
+      F (project Λ v') = project Γ v) ∨
+     (F (project Λ u') = project Γ v ∧
+      F (project Λ v') = project Γ u))
 
 /-- Complete calibrated equality on one eligible interval forces the original pointed isometry. -/
 theorem actual_two_sided_pointed_isometry (Γ Λ : Subgroup PGL(2, ℝ))
     [ProperlyDiscontinuousSMul Γ ℍ] [ProperlyDiscontinuousSMul Λ ℍ]
     (u v u' v' : ℍ) {D : ℝ} (hΓ : DiamLe Γ D) (hΛ : DiamLe Λ D) (hD : 0 < D)
     (hInjective : Function.Injective (actualHostScalar Γ u v)) {I : Set ℝ} (hI : GeometryWindow D I)
-    (hEqual : nativeCalibratedArrivals Γ u v ∩ I = nativeCalibratedArrivals Λ u' v' ∩ I) :
+    (hEqual : marks Γ u v ∩ I = marks Λ u' v' ∩ I) :
     NativePointedIsometry Γ Λ u v u' v' := by
-  have forward := GeometryWindow.intervals_of_subset Γ Λ u v u' v' hI
-    (hEqual ▸ (inter_subset_left : nativeCalibratedArrivals Γ u v ∩ I ⊆ _))
-  have backward := GeometryWindow.intervals_of_subset Λ Γ u' v' u v hI
-    (hEqual.symm ▸ (inter_subset_left : nativeCalibratedArrivals Λ u' v' ∩ I ⊆ _))
+  have forward : marks Λ u' v' ∩ I ⊆ marks Γ u v := hEqual ▸ inter_subset_left
+  have backward : marks Γ u v ∩ I ⊆ marks Λ u' v' := hEqual.symm ▸ inter_subset_left
   obtain ⟨s, t, hPatch⟩ := original_intervals_supply_actual_translated_word_patch Γ Λ u v u' v'
-    hΛ hD forward
+    hΛ hD hI forward
   obtain ⟨sHost, tHost, hHostPatch⟩ := original_intervals_supply_actual_translated_word_patch
-    Λ Γ u' v' u v hΓ hD backward
+    Λ Γ u' v' u v hΓ hD hI backward
   let v₀ : ℍ := s • v'
   let z : ℍ := t • v₀
   obtain ⟨_, T, _, hScalar, hMatch⟩ :=
@@ -107,20 +92,20 @@ theorem actual_two_sided_pointed_isometry (Γ Λ : Subgroup PGL(2, ℝ))
   let F := c179E3NativeQuotientMap Γ Λ A hEq.le
   obtain ⟨e, heF, hDistance⟩ := quotient_conjugacy_isometry Γ Λ A hEq F
     (c179_E3_native_quotient_map_open Γ Λ A hEq.le) (fun _ => rfl)
-  have he (x : ℍ) : e (c179E3NativeOrbitPoint Λ x) = c179E3NativeOrbitPoint Γ (A • x) :=
+  have he (x : ℍ) : e (project Λ x) = project Γ (A • x) :=
     (heF _).trans (c179_E3_native_quotient_map_mk Γ Λ A hEq.le x)
-  have hPortGuest : c179E3NativeOrbitPoint Λ z = c179E3NativeOrbitPoint Λ v' :=
+  have hPortGuest : project Λ z = project Λ v' :=
     (c179_E3_original_orbit_point_smul Λ t v₀).trans (c179_E3_original_orbit_point_smul Λ s v')
-  have hPortHost : c179E3NativeOrbitPoint Γ ((C : PGL(2, ℝ)) • v) = c179E3NativeOrbitPoint Γ v :=
+  have hPortHost : project Γ ((C : PGL(2, ℝ)) • v) = project Γ v :=
     c179_E3_original_orbit_point_smul Γ C v
   refine ⟨e, hDistance, ?_⟩
   rcases hBranches with h | h
-  · exact Or.inl ⟨(he u').trans (congrArg (c179E3NativeOrbitPoint Γ) h.1),
+  · exact Or.inl ⟨(he u').trans (congrArg (project Γ) h.1),
       ((congrArg e hPortGuest.symm).trans (he z)).trans
-        ((congrArg (c179E3NativeOrbitPoint Γ) h.2.2.1).trans hPortHost)⟩
-  · exact Or.inr ⟨(he u').trans ((congrArg (c179E3NativeOrbitPoint Γ) h.2.2.1).trans hPortHost),
+        ((congrArg (project Γ) h.2.2.1).trans hPortHost)⟩
+  · exact Or.inr ⟨(he u').trans ((congrArg (project Γ) h.2.2.1).trans hPortHost),
       ((congrArg e hPortGuest.symm).trans (he z)).trans
-        (congrArg (c179E3NativeOrbitPoint Γ) h.1)⟩
+        (congrArg (project Γ) h.1)⟩
 
 end
 end C179Cover

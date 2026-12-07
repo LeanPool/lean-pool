@@ -59,10 +59,12 @@ main_results:
     · [Registered Lean wrapper](https://github.com/VanGogh7777/c179-lean/blob/4782a527a7870b789730e6e1db36f4e881aa634d/geometry/src/Solution.lean#L55)
     · [Native proof](https://github.com/VanGogh7777/c179-lean/blob/4782a527a7870b789730e6e1db36f4e881aa634d/geometry/src/LeanPool/C179Clock/C179Cover/ActualE3NativePresentedConverse.lean#L23)'
 - declaration: C179Cover.actual_canonical_area_two_sided_isometry
-  informal: For almost every host port pair under canonical product hyperbolic area and for all lifts, take
-    host and guest compact orbit quotients with properly discontinuous torsion-free deck groups. If both diameters
-    are at most D > 0 and the complete calibrated arrivals agree on the same [0, 171D] prefix or [a, a+344D]
-    band with a ≥ 0, there is a homeomorphism preserving all quotient distances and the unordered ports.
+  informal: For a properly discontinuous torsion-free host deck group, almost every host port pair under
+    canonical product hyperbolic area and every lift satisfy the following. For any properly discontinuous
+    guest deck group, if both quotient diameters are at most D > 0 and the complete calibrated arrivals agree
+    on the same [0, 171D] prefix or [a, a+344D] band with a ≥ 0, there is a homeomorphism preserving all
+    quotient distances and the unordered ports. This extends the cited Lean wrapper by removing compactness
+    of both quotients and guest torsion-freeness.
   source_ref: '[Pass B2, Appendix E, two-sided consequence, p. 17](https://github.com/VanGogh7777/c179-lean/blob/a75456f144592903e5ee441219ce81a6a8262122/paper/c179_clock_rigidity_pass_b2.pdf#page=17)
     · [Registered Lean wrapper](https://github.com/VanGogh7777/c179-lean/blob/4782a527a7870b789730e6e1db36f4e881aa634d/geometry/src/Solution.lean#L63)
     · [Native proof](https://github.com/VanGogh7777/c179-lean/blob/4782a527a7870b789730e6e1db36f4e881aa634d/geometry/src/LeanPool/C179Clock/C179Cover/ClockGeometry.lean#L31)'

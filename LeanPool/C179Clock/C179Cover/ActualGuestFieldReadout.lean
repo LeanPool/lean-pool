@@ -24,6 +24,12 @@ def actualGuestFullSpan (Γ Λ : Subgroup PGL(2, ℝ)) : Submodule (actualHostFi
   Submodule.span (actualHostField Γ)
     (Set.range (fun g : Λ => actualDeckMatrix (g : PGL(2, ℝ))))
 
+/-- Use the inherited module structure without unfolding the full guest span during synthesis. -/
+scoped instance (priority := high) actualGuestFullSpanModule
+    (Γ Λ : Subgroup PGL(2, ℝ)) :
+    Module (actualHostField Γ) (actualGuestFullSpan Γ Λ) :=
+  Submodule.module (actualGuestFullSpan Γ Λ)
+
 /-- An original guest deck matrix viewed as an element of its host-field span. -/
 def actualGuestDeckInSpan (Γ Λ : Subgroup PGL(2, ℝ)) (g : Λ) : actualGuestFullSpan Γ Λ :=
   ⟨actualDeckMatrix (g : PGL(2, ℝ)), Submodule.subset_span ⟨g, rfl⟩⟩
@@ -41,7 +47,13 @@ theorem original_guest_all_readouts_in_host_image
   let _ : FiniteDimensional (actualHostField Γ) (nativeGuestWordSpan Γ Λ v₀ D 81) := hFinite
   have he : nativeGuestWordSpan Γ Λ v₀ D 81 = actualGuestFullSpan Γ Λ :=
     native_guest_depth81_eq_full Γ Λ v₀ hD h0 hRank
-  refine ⟨he ▸ hFinite, he ▸ hRank, ?_⟩
+  let boundedRank (S : Submodule (actualHostField Γ) CoverMatrix) : Prop :=
+    letI : Module (actualHostField Γ) S := Submodule.module S
+    FiniteDimensional (actualHostField Γ) S ∧ finrank (actualHostField Γ) S ≤ 81
+  have hFullRank : boundedRank (actualGuestFullSpan Γ Λ) := by
+    rw [← he]
+    exact ⟨hFinite, hRank⟩
+  refine ⟨hFullRank.1, hFullRank.2, ?_⟩
   let L : CoverMatrix →ₗ[actualHostField Γ] ℝ :=
     (realNativeScalarLinear u' (t • v₀)).restrictScalars (actualHostField Γ)
   let U := actualHostScalarImage Γ u v

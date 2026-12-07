@@ -42,7 +42,8 @@ theorem guest_covector_twice (x : CoverVector) : guestCovector (guestCovector x)
     fin_cases i <;> norm_num [Matrix.cons_val_two, Matrix.vecHead, Matrix.vecTail]
   rw [guest_covector_entry, guest_covector_entry, ← mul_assoc, hi, one_mul]
 
-private theorem guest_covector_dot (x y : CoverVector) :
+/-- A guest pairing covector acts by the Lorentz pairing. -/
+theorem guest_covector_dot (x y : CoverVector) :
     dotProduct (guestCovector x) y = lorentzPair x y := by
   rw [guest_covector_literal, Matrix.vec3_dotProduct]
   change x 0 * y 0 + (-x 1) * y 1 + (-x 2) * y 2 =

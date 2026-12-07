@@ -84,6 +84,11 @@ private local instance (Γ : Subgroup PGL(2, ℝ)) : SecondCountableTopology (Su
 /-- Send an upper-half-plane representative to its quotient orbit. -/
 @[expose] def project (Γ : Subgroup PGL(2, ℝ)) : ℍ → Surface Γ := @Quotient.mk' ℍ
   (MulAction.orbitRel Γ ℍ)
+
+/-- The quotient projection is measurable for the Borel structures on both surfaces. -/
+theorem project_measurable (Γ : Subgroup PGL(2, ℝ)) : Measurable (project Γ) :=
+  (continuous_quotient_mk' (s := MulAction.orbitRel Γ ℍ)).measurable
+
 /-- Push hyperbolic area restricted to the given port region onto the quotient. -/
 @[expose] def restrictedPortArea (Γ : Subgroup PGL(2, ℝ)) (D : Set ℍ) : Measure (Surface Γ) :=
   (portArea.restrict D).map (project Γ)

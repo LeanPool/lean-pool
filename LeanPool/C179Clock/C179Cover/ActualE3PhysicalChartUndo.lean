@@ -23,15 +23,6 @@ open Matrix UpperHalfPlane A62U5.Deck C179Cover.CalibratedAcquisition
 open scoped MatrixGroups UpperHalfPlane
 noncomputable section
 
-private theorem c179_E3_J_square : c179LorentzJ * c179LorentzJ = 1 := by
-  change Matrix.diagonal (![1,-1,-1] : Fin 3 → ℝ) * Matrix.diagonal ![1,-1,-1] = 1
-  rw [Matrix.diagonal_mul_diagonal]
-  have h : (fun i : Fin 3 => (![1,-1,-1] : Fin 3 → ℝ) i * (![1,-1,-1] : Fin 3 → ℝ) i) =
-      fun _ => (1 : ℝ) := by
-    funext i
-    fin_cases i <;> norm_num
-  rw [h, Matrix.diagonal_one]
-
 theorem c179_E3_native_inverse_is_star (g : PGL(2, ℝ)) :
     actualDeckMatrix g⁻¹ = c179LorentzJ * (actualDeckMatrix g)ᵀ * c179LorentzJ := by
   let M := actualDeckMatrix g
@@ -46,14 +37,14 @@ theorem c179_E3_native_inverse_is_star (g : PGL(2, ℝ)) :
     _ = (N*M)*(c179LorentzJ*Mᵀ)*c179LorentzJ := by rw [hNM,one_mul]
     _ = N*(M*c179LorentzJ*Mᵀ)*c179LorentzJ := by simp only [mul_assoc]
     _ = N*c179LorentzJ*c179LorentzJ := by rw [hRow]
-    _ = N := by rw [mul_assoc,c179_E3_J_square,mul_one]
+    _ = N := by rw [mul_assoc,c179_lorentz_J_square,mul_one]
 
 private theorem c179_E3_native_transpose_label (j g : PGL(2, ℝ))
     (hj : actualDeckMatrix j = c179LorentzJ) :
     (actualDeckMatrix g)ᵀ = actualDeckMatrix (j*g⁻¹*j) := by
   calc
     _ = (c179LorentzJ*c179LorentzJ)*(actualDeckMatrix g)ᵀ*(c179LorentzJ*c179LorentzJ) := by
-      rw [c179_E3_J_square,one_mul,mul_one]
+      rw [c179_lorentz_J_square,one_mul,mul_one]
     _ = c179LorentzJ*(c179LorentzJ*(actualDeckMatrix g)ᵀ*c179LorentzJ)*c179LorentzJ := by
       simp only [mul_assoc]
     _ = _ := by rw [← c179_E3_native_inverse_is_star,actual_deck_mul,actual_deck_mul,hj]

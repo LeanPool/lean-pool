@@ -9,6 +9,7 @@ module
 public import LeanPool.C179Clock.C179Cover.ActualLorentzChartLocalUniqueness
 public import LeanPool.C179Clock.C179Cover.ActualIndividualLorentz
 public import LeanPool.C179Clock.C179Cover.ActualNativeDiagonalLaurent
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
@@ -25,7 +26,8 @@ noncomputable section
 /-- The diagonal matrix of the signed Lorentz bilinear form. -/
 def c179LorentzJ : CoverMatrix := Matrix.diagonal ![1, -1, -1]
 
-private theorem c179_lorentz_J_square : c179LorentzJ * c179LorentzJ = 1 := by
+/-- The diagonal Lorentz matrix is an involution. -/
+theorem c179_lorentz_J_square : c179LorentzJ * c179LorentzJ = 1 := by
   change Matrix.diagonal (![1, -1, -1] : Fin 3 → ℝ) *
     Matrix.diagonal (![1, -1, -1] : Fin 3 → ℝ) = 1
   rw [Matrix.diagonal_mul_diagonal]
@@ -47,41 +49,39 @@ private theorem c179_lorentz_column_entry (M : CoverMatrix) (i j : Fin 3) :
     Fin.sum_univ_three, lorentzPair]
   ring
 
-private theorem c179_lorentz_row_entry (M : CoverMatrix) (i j : Fin 3) :
+/-- A row Gram entry is the Lorentz pairing of the corresponding rows. -/
+theorem c179_lorentz_row_entry (M : CoverMatrix) (i j : Fin 3) :
     (M * c179LorentzJ * Mᵀ) i j = lorentzPair (M i) (M j) := by
   rw [Matrix.mul_apply]
   simp [c179LorentzJ, Matrix.mul_diagonal, Matrix.transpose_apply,
     Fin.sum_univ_three, lorentzPair]
   ring
 
-theorem c179_actual_deck_row_lorentz_matrix (p : PGL(2, ℝ)) :
-    actualDeckMatrix p * c179LorentzJ * (actualDeckMatrix p)ᵀ = c179LorentzJ := by
-  let M := actualDeckMatrix p
-  let N := actualDeckMatrix p⁻¹
-  have hMN : M * N = 1 := by
-    change actualDeckMatrix p * actualDeckMatrix p⁻¹ = 1
-    rw [← actual_deck_mul, mul_inv_cancel, actual_deck_one]
+/-- A matrix preserving the Lorentz pairing also preserves its row Gram matrix. -/
+theorem c179_row_lorentz_of_pair (M : CoverMatrix)
+    (h : ∀ u v : CoverVector, lorentzPair (M.mulVec u) (M.mulVec v) = lorentzPair u v) :
+    M * c179LorentzJ * Mᵀ = c179LorentzJ := by
   have hCol : Mᵀ * c179LorentzJ * M = c179LorentzJ := by
     apply Matrix.ext
     intro i j
     rw [c179_lorentz_column_entry]
-    have h := c179_actual_individual_deck_lorentz p (Pi.single i (1 : ℝ))
-      (Pi.single j (1 : ℝ))
-    rw [Matrix.mulVec_single_one, Matrix.mulVec_single_one, c179_lorentz_standard_pair] at h
-    exact h
-  have hN : Mᵀ * c179LorentzJ = c179LorentzJ * N := by
+    have ht := h (Pi.single i (1 : ℝ)) (Pi.single j (1 : ℝ))
+    rw [Matrix.mulVec_single_one, Matrix.mulVec_single_one, c179_lorentz_standard_pair] at ht
+    exact ht
+  have hLeft : (c179LorentzJ * Mᵀ * c179LorentzJ) * M = 1 := by
     calc
-      _ = (Mᵀ * c179LorentzJ * M) * N := by rw [mul_assoc, hMN, mul_one]
-      _ = _ := by rw [hCol]
-  have hTr : Mᵀ = c179LorentzJ * N * c179LorentzJ := by
-    calc
-      _ = (Mᵀ * c179LorentzJ) * c179LorentzJ := by rw [mul_assoc, c179_lorentz_J_square, mul_one]
-      _ = _ := by rw [hN]
-  change M * c179LorentzJ * Mᵀ = c179LorentzJ
+      _ = c179LorentzJ * (Mᵀ * c179LorentzJ * M) := by simp only [mul_assoc]
+      _ = _ := by rw [hCol, c179_lorentz_J_square]
+  have hRight : M * (c179LorentzJ * Mᵀ * c179LorentzJ) = 1 :=
+    (_root_.mul_eq_one_comm).mp hLeft
   calc
-    _ = M * c179LorentzJ * (c179LorentzJ * N * c179LorentzJ) := by rw [hTr]
-    _ = M * (c179LorentzJ * c179LorentzJ) * N * c179LorentzJ := by simp only [← mul_assoc]
-    _ = _ := by rw [c179_lorentz_J_square, mul_one, hMN, one_mul]
+    M * c179LorentzJ * Mᵀ = (M * (c179LorentzJ * Mᵀ * c179LorentzJ)) * c179LorentzJ := by
+      simp only [mul_assoc, c179_lorentz_J_square, mul_one]
+    _ = _ := by rw [hRight, one_mul]
+
+theorem c179_actual_deck_row_lorentz_matrix (p : PGL(2, ℝ)) :
+    actualDeckMatrix p * c179LorentzJ * (actualDeckMatrix p)ᵀ = c179LorentzJ :=
+  c179_row_lorentz_of_pair _ (c179_actual_individual_deck_lorentz p)
 
 theorem c179_actual_deck_rows_for_chart (p : PGL(2, ℝ)) :
     c179LorentzChartRows (actualDeckMatrix p) := by

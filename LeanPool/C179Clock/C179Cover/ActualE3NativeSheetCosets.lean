@@ -15,19 +15,20 @@ import Mathlib.Tactic.Group
 namespace C179Cover
 
 open Matrix UpperHalfPlane A62U5.Deck
+open C179Analytic.QuotientPortPairDescent (project)
 open scoped MatrixGroups UpperHalfPlane
 noncomputable section
 
 /-- The guest-quotient point obtained by transporting a host lift through a chosen sheet. -/
 def c179E3NativeSheetLift (Λ : Subgroup PGL(2, ℝ)) (A g : PGL(2, ℝ)) (x : ℍ) :
     HostSurface Λ :=
-  c179E3NativeOrbitPoint Λ (A⁻¹ • (g • x))
+  project Λ (A⁻¹ • (g • x))
 
 theorem c179_E3_native_sheet_lift_project
     (Γ Λ : Subgroup PGL(2, ℝ)) (A : PGL(2, ℝ))
     (hInc : Λ.map (MulAut.conj A).toMonoidHom ≤ Γ) (g : Γ) (x : ℍ) :
     c179E3NativeQuotientMap Γ Λ A hInc (c179E3NativeSheetLift Λ A (g:PGL(2, ℝ)) x) =
-      c179E3NativeOrbitPoint Γ x := by
+      project Γ x := by
   rw [c179E3NativeSheetLift,c179_E3_native_quotient_map_mk,smul_inv_smul]
   exact c179_E3_original_orbit_point_smul Γ g x
 

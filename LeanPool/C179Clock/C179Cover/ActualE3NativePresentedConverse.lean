@@ -6,8 +6,8 @@ Authors: Mark Gladden
 
 module
 
+public import LeanPool.C179Clock.C179Ax.UnmarkedTrain
 public import LeanPool.C179Clock.C179Cover.ActualE3NativeQuotientPortMap
-public import LeanPool.C179Clock.C179Cover.ActualIntervalWordPatch
 
 /-! Appendix E: Actual E3 Native Presented Converse. -/
 
@@ -15,6 +15,8 @@ public import LeanPool.C179Clock.C179Cover.ActualIntervalWordPatch
 namespace C179Cover
 
 open Matrix UpperHalfPlane A62U5.Deck
+open C179Analytic.QuotientPortPairDescent (project)
+open C179Ax.UnmarkedTrain (marks)
 open scoped MatrixGroups UpperHalfPlane
 noncomputable section
 
@@ -25,11 +27,11 @@ theorem c179_E3_native_presented_cover_arrival_converse
     (hInc : Λ.map (MulAut.conj A).toMonoidHom ≤ Γ)
     (hPorts :
       let F := c179E3NativeQuotientMap Γ Λ A hInc
-      ((F (c179E3NativeOrbitPoint Λ u') = c179E3NativeOrbitPoint Γ u ∧
-        F (c179E3NativeOrbitPoint Λ v') = c179E3NativeOrbitPoint Γ v) ∨
-       (F (c179E3NativeOrbitPoint Λ u') = c179E3NativeOrbitPoint Γ v ∧
-        F (c179E3NativeOrbitPoint Λ v') = c179E3NativeOrbitPoint Γ u))) :
-    nativeCalibratedArrivals Λ u' v' ⊆ nativeCalibratedArrivals Γ u v := by
+      ((F (project Λ u') = project Γ u ∧
+        F (project Λ v') = project Γ v) ∨
+       (F (project Λ u') = project Γ v ∧
+        F (project Λ v') = project Γ u))) :
+    marks Λ u' v' ⊆ marks Γ u v := by
   rintro _ ⟨g,rfl⟩
   have hk : A*(g:PGL(2, ℝ))*A⁻¹ ∈ Γ :=
     hInc (Subgroup.mem_map_of_mem (MulAut.conj A).toMonoidHom g.property)

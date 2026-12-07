@@ -26,6 +26,12 @@ def nativeGuestWordSpan (Γ Λ : Subgroup PGL(2, ℝ)) (v : ℍ) (D : ℝ) (n : 
   wordReachSpan (actualHostField Γ) (alphabet Λ v D)
     (fun g : Λ => actualDeckMatrix (g : PGL(2, ℝ))) n
 
+/-- Use the inherited module structure without unfolding the word span during synthesis. -/
+scoped instance (priority := high) nativeGuestWordSpanModule
+    (Γ Λ : Subgroup PGL(2, ℝ)) (v : ℍ) (D : ℝ) (n : ℕ) :
+    Module (actualHostField Γ) (nativeGuestWordSpan Γ Λ v D n) :=
+  Submodule.module (nativeGuestWordSpan Γ Λ v D n)
+
 theorem native_guest_depth81_eq_full (Γ Λ : Subgroup PGL(2, ℝ))
     [ProperlyDiscontinuousSMul Λ ℍ] (v : ℍ) {D : ℝ}
     (hD : DiamLe Λ D) (h0 : 0 ≤ D)

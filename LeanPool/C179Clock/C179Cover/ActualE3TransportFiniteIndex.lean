@@ -7,6 +7,7 @@ Authors: Mark Gladden
 module
 
 public import LeanPool.C179Clock.C179Cover.ActualE3OriginalSubgroupInclusion
+public import LeanPool.C179Clock.C179Cover.QuotientConjugacy
 public import Mathlib.GroupTheory.Index
 import Mathlib.Tactic.Group
 
@@ -18,10 +19,6 @@ namespace C179Cover
 open Matrix UpperHalfPlane A62U5.Deck Metric
 open scoped MatrixGroups UpperHalfPlane
 noncomputable section
-
-private theorem c179_E3_ambient_hyperbolic_dist (A : PGL(2, ℝ)) (x y : ℍ) :
-    dist (A • x) (A • y) = dist x y :=
-  subgroup_dist (⊤ : Subgroup PGL(2, ℝ)) ⟨A,Subgroup.mem_top A⟩ x y
 
 /-- Finite index of the actual conjugated guest within the actual host.
 No normality and no quantitative host diameter hypothesis. -/
@@ -51,9 +48,9 @@ theorem c179_E3_actual_transport_finite_index
     have hL : A • (l • v₀) = k • z := by
       change A • ((l:PGL(2, ℝ)) • v₀) =
         (A*(l:PGL(2, ℝ))*A⁻¹) • (A • v₀)
-      rw [mul_smul,mul_smul,inv_smul_smul]
+      exact (c179_E3_actual_conj_smul A l v₀).symm
     have hNear : dist (g⁻¹ • z) (k • z) ≤ D := by
-      have hD := c179_E3_ambient_hyperbolic_dist A x (l • v₀)
+      have hD := (c179_E3_original_ambient_action_isometry A).dist_eq x (l • v₀)
       rw [hX,hL] at hD
       exact hD.trans_le hl
     let β : Γ := k⁻¹*g⁻¹

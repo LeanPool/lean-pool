@@ -21,11 +21,12 @@ open scoped MatrixGroups UpperHalfPlane
 
 noncomputable section
 
-private theorem conjugate_action (A g : PGL(2, ℝ)) (x : ℍ) :
+theorem c179_E3_actual_conj_smul (A g : PGL(2, ℝ)) (x : ℍ) :
     (A * g * A⁻¹) • (A • x) = A • (g • x) := by
   rw [mul_smul, mul_smul, inv_smul_smul]
 
-private theorem ambient_isometry (A : PGL(2, ℝ)) : Isometry (fun x : ℍ => A • x) :=
+/-- The ambient real projective action preserves all hyperbolic distances. -/
+theorem c179_E3_original_ambient_action_isometry (A : PGL(2, ℝ)) : Isometry (fun x : ℍ => A • x) :=
   Isometry.of_dist_eq fun x y => subgroup_dist (⊤ : Subgroup PGL(2, ℝ)) ⟨A, Subgroup.mem_top A⟩ x y
 
 /-- The descended map of an exact deck-group conjugacy is a homeomorphism and preserves
@@ -51,11 +52,11 @@ theorem quotient_conjugacy_isometry (Γ Λ : Subgroup PGL(2, ℝ))
     apply MulAction.mem_orbit_iff.mpr
     refine ⟨⟨g, hg⟩, ?_⟩
     have hImage : A • (g • y₀) = A • x₀ := by
-      rw [← conjugate_action A g y₀]
+      rw [← c179_E3_actual_conj_smul A g y₀]
       change A * g * A⁻¹ = (k : PGL(2, ℝ)) at hgk
       rw [hgk]
       exact hk
-    exact (ambient_isometry A).injective hImage
+    exact (c179_E3_original_ambient_action_isometry A).injective hImage
   let e := (Equiv.ofBijective F ⟨injectiveF, hF.surjective⟩).toHomeomorphOfContinuousOpen
     hF.continuous hF.isOpenMap
   refine ⟨e, fun _ => rfl, ?_⟩
@@ -68,8 +69,8 @@ theorem quotient_conjugacy_isometry (Γ Λ : Subgroup PGL(2, ℝ))
   change infDist (A • x₀) (MulAction.orbit Γ (A • y₀)) = infDist x₀ (MulAction.orbit Λ y₀)
   have imageDistance (g : PGL(2, ℝ)) :
       dist (A • x₀) ((A * g * A⁻¹) • (A • y₀)) = dist x₀ (g • y₀) := by
-    rw [conjugate_action A g y₀]
-    exact (ambient_isometry A).dist_eq x₀ (g • y₀)
+    rw [c179_E3_actual_conj_smul A g y₀]
+    exact (c179_E3_original_ambient_action_isometry A).dist_eq x₀ (g • y₀)
   obtain ⟨g, hg⟩ := nearest_orbit Λ x₀ y₀
   obtain ⟨k, hk⟩ := nearest_orbit Γ (A • x₀) (A • y₀)
   apply le_antisymm

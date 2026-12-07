@@ -29,26 +29,20 @@ noncomputable section
 /-- The original geometric product area selects the host ports before the guest in the
 calibrated two-sided result. The reverse direction uses the same generic host pair. -/
 theorem actual_canonical_area_two_sided_isometry (Γ : Subgroup PGL(2, ℝ))
-    [IsMulTorsionFree Γ] [ProperlyDiscontinuousSMul Γ ℍ] [CompactSpace (HostSurface Γ)] :
+    [IsMulTorsionFree Γ] [ProperlyDiscontinuousSMul Γ ℍ] :
     ∀ᵐ q ∂((c179E3OriginalHostArea Γ).prod (c179E3OriginalHostArea Γ)),
       ∀ u v : ℍ, project Γ u = q.1 → project Γ v = q.2 →
-      ∀ (Λ : Subgroup PGL(2, ℝ)) [IsMulTorsionFree Λ] [ProperlyDiscontinuousSMul Λ ℍ]
-        [CompactSpace (HostSurface Λ)] (u' v' : ℍ) (D : ℝ),
+      ∀ (Λ : Subgroup PGL(2, ℝ)) [ProperlyDiscontinuousSMul Λ ℍ]
+        (u' v' : ℍ) (D : ℝ),
         DiamLe Γ D → DiamLe Λ D → 0 < D → ∀ I : Set ℝ, GeometryWindow D I →
-        nativeCalibratedArrivals Γ u v ∩ I = nativeCalibratedArrivals Λ u' v' ∩ I →
+        marks Γ u v ∩ I = marks Λ u' v' ∩ I →
         NativePointedIsometry Γ Λ u v u' v' := by
   let F := Classical.choose (c179_E3_original_native_borel_fundamental_domain Γ)
-  let μ := (c179E3OriginalHostArea Γ).prod (c179E3OriginalHostArea Γ)
-  let : IsFiniteMeasure (c179E3OriginalHostArea Γ) := c179_E3_original_host_area_finite Γ
-  let : IsFiniteMeasure μ := by dsimp only [μ]; infer_instance
-  have hGeneric : ∀ᵐ q ∂μ, ∀ u v : ℍ, project Γ u = q.1 → project Γ v = q.2 →
-      Function.Injective (actualHostScalar Γ u v) :=
-    original_cover_conull_host_scalar_all_lifts Γ F F
-  obtain ⟨s, hsAE, hsMeas, hs⟩ := hGeneric.exists_measurable_mem
-  have hsMass : μ s = μ Set.univ := measure_congr (Filter.eventuallyEqSet_univ.mpr hsAE)
-  filter_upwards [(ae_mem_iff_measure_eq hsMeas.nullMeasurableSet).mpr hsMass] with q hq
-  intro u v hu hv Λ _ _ _ u' v' D hΓ hΛ hD I hI hEqual
-  exact actual_two_sided_pointed_isometry Γ Λ u v u' v' hΓ hΛ hD (hs q hq u v hu hv) hI hEqual
+  change ∀ᵐ q ∂((restrictedPortArea Γ F).prod (restrictedPortArea Γ F)), _
+  filter_upwards [original_cover_conull_host_scalar_all_lifts Γ F F] with q hGeneric
+  intro u v hu hv Λ _ u' v' D hΓ hΛ hD I hI hEqual
+  exact actual_two_sided_pointed_isometry Γ Λ u v u' v' hΓ hΛ hD
+    (hGeneric u v hu hv) hI hEqual
 
 /-- The bounded clock experiment calibrates the separate geometry experiment for one
 common conull set of host ports. One-sided containment gives a pointed cover and complete
@@ -82,8 +76,7 @@ theorem actual_clock_then_pointed_geometry (Γ : Subgroup PGL(2, ℝ))
   · intro I hI hRecorded
     have hCalibrated := calibrated_containment_of_clock_agreement Γ Λ u v u' v' P Q I
       dP hClocks hRecorded
-    exact c179_E3_original_prop8_both_intervals Γ Λ u v u' v' hΛ hD hInj
-      (GeometryWindow.intervals_of_subset Γ Λ u v u' v' hI hCalibrated)
+    exact c179_E3_original_prop8_both_intervals Γ Λ u v u' v' hΛ hD hInj hI hCalibrated
   · intro hΓ I hI hRecorded
     exact actual_two_sided_pointed_isometry Γ Λ u v u' v' hΓ hΛ hD hInj hI
       (calibrated_equality_of_clock_agreement Γ Λ u v u' v' P Q I dP dQ hClocks hRecorded)

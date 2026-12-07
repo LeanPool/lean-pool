@@ -16,6 +16,7 @@ import Mathlib.Tactic.Linarith
 namespace C179Cover
 
 open Matrix UpperHalfPlane A62U5.Deck Metric
+open C179Analytic.QuotientPortPairDescent (project)
 open scoped MatrixGroups UpperHalfPlane
 noncomputable section
 
@@ -69,7 +70,7 @@ theorem c179_E3_original_host_small_ball
 private theorem c179_E3_orbit_distance_eq_identity (Γ : Subgroup PGL(2, ℝ))
     [ProperlyDiscontinuousSMul Γ ℍ] (x y : ℍ)
     (h : ∀ g : Γ, dist x y ≤ dist x (g • y)) :
-    orbitDistance Γ (c179E3NativeOrbitPoint Γ x) (c179E3NativeOrbitPoint Γ y) = dist x y := by
+    orbitDistance Γ (project Γ x) (project Γ y) = dist x y := by
   change infDist x (MulAction.orbit Γ y) = dist x y
   obtain ⟨g,hg⟩ := nearest_orbit Γ x y
   exact le_antisymm (infDist_le_dist_of_mem (MulAction.mem_orbit_self y)) (hg.symm ▸ h g)
@@ -82,8 +83,8 @@ theorem c179_E3_native_quotient_map_small_ball_distance
     (hInc : Λ.map (MulAut.conj A).toMonoidHom ≤ Γ) (z : ℍ) :
     ∃ r : ℝ, 0 < r ∧ ∀ x ∈ ball z r, ∀ y ∈ ball z r,
       let F := c179E3NativeQuotientMap Γ Λ A hInc
-      orbitDistance Γ (F (c179E3NativeOrbitPoint Λ x)) (F (c179E3NativeOrbitPoint Λ y)) = dist x y ∧
-      orbitDistance Λ (c179E3NativeOrbitPoint Λ x) (c179E3NativeOrbitPoint Λ y) = dist x y := by
+      orbitDistance Γ (F (project Λ x)) (F (project Λ y)) = dist x y ∧
+      orbitDistance Λ (project Λ x) (project Λ y) = dist x y := by
   obtain ⟨r,hr,_,hBall⟩ := c179_E3_original_host_small_ball Γ (A • z)
   refine ⟨r,hr,?_⟩
   intro x hx y hy
