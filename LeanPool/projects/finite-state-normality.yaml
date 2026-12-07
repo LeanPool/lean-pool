@@ -1,0 +1,92 @@
+slug: finite-state-normality
+title: Normal sequences and finite-state dimension
+summary: >-
+  Formalizes normality preservation under finite-state selection, the relation
+  between normality and finite-state gambling, and dimension via compression and
+  empirical entropy. It develops Bernoulli selection measures, finite Markov
+  occupation estimates, entropy of empirical block laws, and finite-state
+  transductions for independence of normal sequences.
+branch: theoretical computer science
+entry_module: LeanPool.FiniteStateNormality
+authors:
+- Xiang Huang
+source:
+  title: Normal Numbers and Finite-State Dimension in Lean 4
+  url: https://github.com/xiangyazi24/finite-state-randomness-public/tree/261343916894472c7f0bc11d858feee875395471
+  github_repo: xiangyazi24/finite-state-randomness-public
+  commit: 261343916894472c7f0bc11d858feee875395471
+  announcement_url: https://github.com/xiangyazi24/finite-state-randomness-public/releases/tag/v0.1.0
+  announcement_date: '2026-12-06'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Xiang Huang describes his proof production as AI-driven at
+  https://xianghuang.org/ai-math/. The upstream release and its paper catalogue
+  identify Huang as the formalization author and attribute the original mathematics.
+main_declarations:
+- Agafonov.weighted_agafonov
+- Agafonov.kamae_weiss_uniform
+- Agafonov.Kamae1973.theorem4
+- Agafonov.Kamae1973.theorem4Compact
+- Agafonov.FSD.compressionCharacterization_holds
+- Agafonov.finiteStateDimension_eq_one_iff_normal
+- DoobSelection.measure_selectedPreimage_eq_of_ae_infinite
+- Agafonov.Becher.independentPairs
+main_results:
+- declaration: Agafonov.weighted_agafonov
+  informal: >-
+    A finite-state selector that decides whether to retain each symbol before
+    reading it preserves normality for a full-support Bernoulli letter law
+    whenever it produces an infinite output.
+  source_ref: Weighted version of Agafonov's 1968 theorem, as in Huang, Lutz, Mayordomo and Stull, Corollary 5.2.
+- declaration: Agafonov.kamae_weiss_uniform
+  informal: >-
+    A proper prefix selection rule with finitely many accepting residual
+    classes preserves normality over a finite uniform alphabet of size at least two.
+  source_ref: Finite-alphabet version of Kamae and Weiss (1975), pp. 101–102.
+- declaration: Agafonov.Kamae1973.theorem4
+  informal: >-
+    Under a non-point-mass law on a finite alphabet and the linear growth bound
+    on a strictly increasing selector, complete determinism of the selector's
+    range indicator is equivalent to each of the collective, normality
+    preservation, and exact normal image conditions.
+  source_ref: Kamae (1973), Theorem 4.
+- declaration: Agafonov.Kamae1973.theorem4Compact
+  informal: >-
+    The compact metric alphabet version of Kamae's four-condition
+    characterization uses a non-point-mass Borel probability law and
+    normality defined through continuous finite-window tests.
+  source_ref: Kamae (1973), Theorem 4, with continuous tests for the compact metric alphabet.
+- declaration: Agafonov.FSD.compressionCharacterization_holds
+  informal: >-
+    The finite-state dimension of a binary stream equals its optimal liminf
+    compression ratio over information-lossless finite-state compressors.
+  source_ref: Dai, Lathrop, Lutz and Mayordomo (2004), Theorem 7.2.
+- declaration: Agafonov.finiteStateDimension_eq_one_iff_normal
+  informal: >-
+    For a full-support letter distribution on a finite alphabet of size at least
+    two, a stream has finite-state dimension one relative to that distribution
+    exactly when it is normal for its Bernoulli law.
+  source_ref: Weighted extension of the normality and dimension characterization.
+- declaration: DoobSelection.measure_selectedPreimage_eq_of_ae_infinite
+  informal: >-
+    Non-anticipating selection preserves the product letter law on its
+    infinite-output domain when that domain has full measure.
+  source_ref: Doob (1936), as presented in Huang, Lutz, Mayordomo and Stull, Theorem 3.1.
+- declaration: Agafonov.Becher.independentPairs
+  informal: >-
+    For each finite alphabet of size at least two, the pairs that fail
+    finite-state independence form a null set under the product of two
+    uniform Bernoulli measures.
+  source_ref: Becher, Carton and Heiber, arXiv:1611.03921v2, Theorem 5.1.
+tags:
+- normal numbers
+- finite-state dimension
+- selection rules
+- transducers
+- ergodic theory
+msc:
+- '11K16'
+- '37A25'
+- '68Q45'
