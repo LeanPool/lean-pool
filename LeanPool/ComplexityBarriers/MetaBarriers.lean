@@ -497,7 +497,8 @@ lemma bgsLimitOracle_eq_stage (M : Nat → Nat → OracleTree) (k : Nat) (q : Li
     oracle machines (`∀ k n, (M k n).depth ≤ n ^ k + k`), there exists an oracle
     `B : List Bool → Bool` such that the unary `NP^B` language
     `U_B(n) ↔ ∃ w ∈ allStrings n, B w = true`
-    is NOT decided by any machine `M k` (`∀ k, ∃ n, (M k n).eval B ≠ decide (∃ w ∈ allStrings n, B w = true)`). -/
+    is NOT decided by any machine `M k`
+    (`∀ k, ∃ n, (M k n).eval B ≠ decide (∃ w ∈ allStrings n, B w = true)`). -/
 theorem pnp_17b_bgs_oracle_separation (M : Nat → Nat → OracleTree)
     (hdepth : ∀ k n : Nat, (M k n).depth ≤ n ^ k + k) :
     ∃ B : List Bool → Bool,
@@ -519,9 +520,8 @@ theorem pnp_17b_bgs_oracle_separation (M : Nat → Nat → OracleTree)
       have hprev_f : prevO q = false := bgsStageOracle_false_ge M k q hge
       rw [hprev_f]
       by_cases heq : q.length = n
-      · have hnot_lt : ¬ (q.length < bgsLen M k) := by omega
-        have heq_len : q.length = bgsLen M k := heq
-        simp only [nextO, bgsStageOracle, hnot_lt, heq_len, ↓reduceIte]
+      · have heq_len : q.length = bgsLen M k := heq
+        simp only [nextO, bgsStageOracle, heq_len, lt_irrefl, ↓reduceIte]
         split_ifs <;> simp_all [prevO, t]
       · have hnot_lt : ¬ (q.length < bgsLen M k) := by omega
         have hne_len : q.length ≠ bgsLen M k := by omega
@@ -542,9 +542,8 @@ theorem pnp_17b_bgs_oracle_separation (M : Nat → Nat → OracleTree)
         rw [hw_len]; exact bgsLen_strict_mono M k
       dsimp only [B]
       rw [bgsLimitOracle_eq_stage M (k + 1) w hw_lt]
-      have hnot_lt : ¬ (w.length < bgsLen M k) := by omega
       have heq_len : w.length = bgsLen M k := hw_len
-      simp only [bgsStageOracle, hnot_lt, heq_len, ↓reduceIte]
+      simp only [bgsStageOracle, heq_len, lt_irrefl, ↓reduceIte]
       change (if t.eval prevO = true then false
         else if w ∈ t.queried prevO then false else true) = false
       simp [hres]
@@ -571,9 +570,8 @@ theorem pnp_17b_bgs_oracle_separation (M : Nat → Nat → OracleTree)
     have hBw : B w = true := by
       dsimp only [B]
       rw [bgsLimitOracle_eq_stage M (k + 1) w hw_lt]
-      have hnot_lt : ¬ (w.length < bgsLen M k) := by omega
       have heq_len : w.length = bgsLen M k := hw_len
-      simp only [bgsStageOracle, hnot_lt, heq_len, ↓reduceIte]
+      simp only [bgsStageOracle, heq_len, lt_irrefl, ↓reduceIte]
       change (if t.eval prevO = true then false
         else if w ∈ t.queried prevO then false else true) = true
       simp [hres_f, hw_not_q]
@@ -692,7 +690,8 @@ lemma allTranscripts_length {α : Type*} (alphaList : List α) (q : Nat) :
     rw [hsum alphaList (alphaList.length ^ q), Nat.mul_comm]
 
 lemma mem_allTranscripts {α : Type*} {alphaList : List α} :
-    ∀ {q : Nat} {L : List α}, L.length = q → (∀ x ∈ L, x ∈ alphaList) → L ∈ allTranscripts alphaList q
+    ∀ {q : Nat} {L : List α}, L.length = q →
+      (∀ x ∈ L, x ∈ alphaList) → L ∈ allTranscripts alphaList q
   | 0, [], _, _ => by simp [allTranscripts]
   | 0, _ :: _, h, _ => by simp at h
   | q + 1, [], h, _ => by simp at h

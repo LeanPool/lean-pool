@@ -708,10 +708,12 @@ private lemma exists_clause_in_resProof_mid_pigeons {n : Nat} (hn : 3 ≤ n)
         have hcomb : impliedByPigeons n (S1 ++ S2).dedup (resolveOn v c1 c2) :=
           impliedByPigeons_dedup n (impliedByPigeons_resolve n v hS1 hS2)
         have hcomb_len : (S1 ++ S2).dedup.length ≤ 2 * (n / 3) := by
-          have hd : (S1 ++ S2).dedup.length ≤ (S1 ++ S2).length := List.Sublist.length_le (List.dedup_sublist _)
+          have hd : (S1 ++ S2).dedup.length ≤ (S1 ++ S2).length :=
+            List.Sublist.length_le (List.dedup_sublist _)
           rw [List.length_append] at hd
           omega
-        have hex : ∃ k, k ≤ 2 * (n / 3) ∧ ∃ S : List Nat, S.length = k ∧ impliedByPigeons n S (resolveOn v c1 c2) :=
+        have hex : ∃ k, k ≤ 2 * (n / 3) ∧
+            ∃ S : List Nat, S.length = k ∧ impliedByPigeons n S (resolveOn v c1 c2) :=
           ⟨(S1 ++ S2).dedup.length, hcomb_len, (S1 ++ S2).dedup, rfl, hcomb⟩
         classical
         let kMin := Nat.find hex
@@ -924,8 +926,10 @@ private lemma clause_width_ge_of_hole_cover (n : Nat) (c : Clause) (p : Nat) (Sp
   have huncov_len : n ≤ Sp.length + uncovered.length := by
     have hsum : ∀ (L : List Nat),
         L.length ≤
-          (L.filter (fun h => Sp.any (fun q => if hq : q ∈ Sp then h == h_of q hq else false))).length +
-          (L.filter (fun h => !Sp.any (fun q => if hq : q ∈ Sp then h == h_of q hq else false))).length := by
+          (L.filter (fun h =>
+            Sp.any (fun q => if hq : q ∈ Sp then h == h_of q hq else false))).length +
+          (L.filter (fun h =>
+            !Sp.any (fun q => if hq : q ∈ Sp then h == h_of q hq else false))).length := by
       intro L
       induction L with
       | nil => simp
@@ -936,9 +940,11 @@ private lemma clause_width_ge_of_hole_cover (n : Nat) (c : Clause) (p : Nat) (Sp
             Bool.eq_false_iff.mpr hx
           simp [hxf]; omega
     have hcov_le :
-        ((List.range n).filter (fun h => Sp.any (fun q => if hq : q ∈ Sp then h == h_of q hq else false))).length ≤
+        ((List.range n).filter (fun h =>
+          Sp.any (fun q => if hq : q ∈ Sp then h == h_of q hq else false))).length ≤
         Sp.length := by
-      let cov := (List.range n).filter (fun h => Sp.any (fun q => if hq : q ∈ Sp then h == h_of q hq else false))
+      let cov := (List.range n).filter (fun h =>
+        Sp.any (fun q => if hq : q ∈ Sp then h == h_of q hq else false))
       let img := Sp.attach.map (fun ⟨q, hq⟩ => h_of q hq)
       have hsub : ∀ h ∈ cov, h ∈ img := by
         intro h hh
@@ -983,7 +989,8 @@ private lemma clause_width_ge_of_hole_cover (n : Nat) (c : Clause) (p : Nat) (Sp
         simp only [Literal.var, phpVar]
         rw [Nat.add_comm, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hmem_r]
     let imgs := c.map (fun l => l.var % n)
-    have hlen_le : uncovered.length ≤ imgs.length := nodup_length_le_of_subset uncovered imgs hnodup_u hmap_in
+    have hlen_le : uncovered.length ≤ imgs.length :=
+      nodup_length_le_of_subset uncovered imgs hnodup_u hmap_in
     have himgs_len : imgs.length = c.length := by simp [imgs]
     omega
   omega
@@ -1183,7 +1190,8 @@ private lemma liftRestrictedProof_width {F : CNF} (v : Nat) (val : Bool)
     simp only [liftRestrictedProof, treeWMaxWidth] at hW ⊢
     have hle : ((if val then Literal.neg v else Literal.pos v) :: c').length ≤ W + 1 := by
       simp [List.length_cons]; omega
-    exact max_le hle (liftRestrictedProof_width v val w0 hw0 π W hw0_le (le_trans (le_max_right _ _) hW))
+    exact max_le hle
+      (liftRestrictedProof_width v val w0 hw0 π W hw0_le (le_trans (le_max_right _ _) hW))
   | _, @TreeResWProof.node _ c1 c2 w π1 π2, W, hw0_le, hW => by
     simp only [liftRestrictedProof, treeWMaxWidth] at hW ⊢
     have h1 := liftRestrictedProof_width v val w0 hw0 π1 W hw0_le
@@ -1191,7 +1199,7 @@ private lemma liftRestrictedProof_width {F : CNF} (v : Nat) (val : Bool)
     have h2 := liftRestrictedProof_width v val w0 hw0 π2 W hw0_le
       (le_trans (le_max_right _ _) (le_trans (le_max_right _ _) hW))
     have hres_le : (resolveOn w ((if val then Literal.neg v else Literal.pos v) :: c1)
-                                ((if val then Literal.neg v else Literal.pos v) :: c2)).length ≤ W + 1 := by
+        ((if val then Literal.neg v else Literal.pos v) :: c2)).length ≤ W + 1 := by
       let dropLit := if val then Literal.neg v else Literal.pos v
       unfold resolveOn
       have hsub_len : (((dropLit :: c1).filter (· != Literal.pos w) ++
@@ -1221,15 +1229,18 @@ private lemma liftRestrictedProof_width {F : CNF} (v : Nat) (val : Bool)
         have hlen := nodup_length_le_of_subset A B (List.nodup_dedup _) hsub
         simpa [A, B, List.length_cons, Nat.add_comm] using hlen
       have hbase : (resolveOn w c1 c2).length ≤ W := le_trans (le_max_left _ _) hW
-      change (resolveOn w (dropLit :: c1) (dropLit :: c2)).length ≤ 1 + (resolveOn w c1 c2).length at hsub_len
+      change (resolveOn w (dropLit :: c1) (dropLit :: c2)).length ≤
+        1 + (resolveOn w c1 c2).length at hsub_len
       change (resolveOn w (dropLit :: c1) (dropLit :: c2)).length ≤ W + 1
       omega
-    have hcons_le : ((if val then Literal.neg v else Literal.pos v) :: resolveOn w c1 c2).length ≤ W + 1 := by
+    have hcons_le :
+        ((if val then Literal.neg v else Literal.pos v) :: resolveOn w c1 c2).length ≤ W + 1 := by
       have hbase : (resolveOn w c1 c2).length ≤ W := le_trans (le_max_left _ _) hW
       simp [List.length_cons]; omega
     exact max_le hcons_le (max_le hres_le (max_le h1 h2))
 
-/-- Replace `restrictCNF v val F` leaves in a refutation using a unit derivation `π_unit : TreeResWProof F [hitLit]`. -/
+/-- Replace `restrictCNF v val F` leaves in a refutation using a unit derivation
+    `π_unit : TreeResWProof F [hitLit]`. -/
 private noncomputable def spliceUnitProof {F : CNF} (v : Nat) (val : Bool)
     (π_unit : TreeResWProof F [if val then Literal.pos v else Literal.neg v]) :
     {c : Clause} → TreeResWProof (restrictCNF v val F) c → TreeResWProof F c
@@ -1240,33 +1251,33 @@ private noncomputable def spliceUnitProof {F : CNF} (v : Nat) (val : Bool)
     have hrc := hc0.2
     cases val
     · simp only [restrictClause, Bool.false_eq_true, ↓reduceIte] at hrc
-      by_cases hhit : Literal.neg v ∈ c0
-      · rw [ite_eq_left hhit] at hrc; simp at hrc
-      · rw [ite_eq_right hhit] at hrc
-        simp only [Option.some.injEq] at hrc
-        refine .weaken ?_ (.node v (.leaf hc0.1) π_unit)
-        intro l hl
-        unfold resolveOn at hl
-        rw [List.mem_dedup, List.mem_append] at hl
-        rcases hl with hl1 | hl2
-        · rw [← hrc]; exact hl1
-        · rw [List.mem_filter] at hl2
-          simp only [List.mem_singleton, bne_iff_ne, ne_eq] at hl2
-          exact absurd hl2.1 hl2.2
+      have hnot_hit : Literal.neg v ∉ c0 := by
+        intro hhit; rw [ite_eq_left hhit] at hrc; simp at hrc
+      rw [ite_eq_right hnot_hit] at hrc
+      simp only [Option.some.injEq] at hrc
+      refine .weaken ?_ (.node v (.leaf hc0.1) π_unit)
+      intro l hl
+      unfold resolveOn at hl
+      rw [List.mem_dedup, List.mem_append] at hl
+      rcases hl with hl1 | hl2
+      · rw [← hrc]; exact hl1
+      · rw [List.mem_filter] at hl2
+        simp only [List.mem_singleton, bne_iff_ne, ne_eq] at hl2
+        exact absurd hl2.1 hl2.2
     · simp only [restrictClause, ↓reduceIte] at hrc
-      by_cases hhit : Literal.pos v ∈ c0
-      · rw [ite_eq_left hhit] at hrc; simp at hrc
-      · rw [ite_eq_right hhit] at hrc
-        simp only [Option.some.injEq] at hrc
-        refine .weaken ?_ (.node v π_unit (.leaf hc0.1))
-        intro l hl
-        unfold resolveOn at hl
-        rw [List.mem_dedup, List.mem_append] at hl
-        rcases hl with hl1 | hl2
-        · rw [List.mem_filter] at hl1
-          simp only [List.mem_singleton, bne_iff_ne, ne_eq] at hl1
-          exact absurd hl1.1 hl1.2
-        · rw [← hrc]; exact hl2
+      have hnot_hit : Literal.pos v ∉ c0 := by
+        intro hhit; rw [ite_eq_left hhit] at hrc; simp at hrc
+      rw [ite_eq_right hnot_hit] at hrc
+      simp only [Option.some.injEq] at hrc
+      refine .weaken ?_ (.node v π_unit (.leaf hc0.1))
+      intro l hl
+      unfold resolveOn at hl
+      rw [List.mem_dedup, List.mem_append] at hl
+      rcases hl with hl1 | hl2
+      · rw [List.mem_filter] at hl1
+        simp only [List.mem_singleton, bne_iff_ne, ne_eq] at hl1
+        exact absurd hl1.1 hl1.2
+      · rw [← hrc]; exact hl2
   | _, .weaken hsub π => .weaken hsub (spliceUnitProof v val π_unit π)
   | _, .node w π1 π2 => .node w (spliceUnitProof v val π_unit π1) (spliceUnitProof v val π_unit π2)
 
@@ -1283,64 +1294,52 @@ private lemma spliceUnitProof_width {F : CNF} (v : Nat) (val : Bool)
     have hc0 : c0 ∈ F ∧ restrictClause v val c0 = some c := Classical.choose_spec hmem'
     have hc0_len := hw0 _ hc0.1
     cases val
-    · have hnot_hit : Literal.neg v ∉ c0 := by
-        intro hhit
-        have hrc := hc0.2
-        simp [restrictClause, hhit] at hrc
-      simp only [spliceUnitProof, treeWMaxWidth] at hπ ⊢
-      split_ifs with hhit
-      · exact absurd hhit hnot_hit
-      · dsimp at hunit
-        have hres : (resolveOn v c0 [Literal.neg v]).length ≤ w0 := by
-          unfold resolveOn
-          have hsub :
-              ∀ l ∈ (c0.filter (· != Literal.pos v) ++
-                [Literal.neg v].filter (· != Literal.neg v)).dedup,
-              l ∈ c0.filter (· != Literal.pos v) := by
-            intro l hl
-            rw [List.mem_dedup, List.mem_append] at hl
-            rcases hl with hl1 | hl2
-            · exact hl1
-            · rw [List.mem_filter] at hl2
-              simp only [List.mem_singleton, bne_iff_ne, ne_eq] at hl2
-              exact absurd hl2.1 hl2.2
-          have hlen1 := nodup_length_le_of_subset _ _ (List.nodup_dedup _) hsub
-          have hfilt : (c0.filter (· != Literal.pos v)).length ≤ w0 :=
-            le_trans (List.Sublist.length_le List.filter_sublist) hc0_len
-          omega
-        change max c.length
-          (max (resolveOn v c0 [Literal.neg v]).length
-            (max c0.length (treeWMaxWidth π_unit))) ≤ W
+    · simp only [spliceUnitProof, treeWMaxWidth] at hπ ⊢
+      dsimp at hunit
+      have hres : (resolveOn v c0 [Literal.neg v]).length ≤ w0 := by
+        unfold resolveOn
+        have hsub :
+            ∀ l ∈ (c0.filter (· != Literal.pos v) ++
+              [Literal.neg v].filter (· != Literal.neg v)).dedup,
+            l ∈ c0.filter (· != Literal.pos v) := by
+          intro l hl
+          rw [List.mem_dedup, List.mem_append] at hl
+          rcases hl with hl1 | hl2
+          · exact hl1
+          · rw [List.mem_filter] at hl2
+            simp only [List.mem_singleton, bne_iff_ne, ne_eq] at hl2
+            exact absurd hl2.1 hl2.2
+        have hlen1 := nodup_length_le_of_subset _ _ (List.nodup_dedup _) hsub
+        have hfilt : (c0.filter (· != Literal.pos v)).length ≤ w0 :=
+          le_trans (List.Sublist.length_le List.filter_sublist) hc0_len
         omega
-    · have hnot_hit : Literal.pos v ∉ c0 := by
-        intro hhit
-        have hrc := hc0.2
-        simp [restrictClause, hhit] at hrc
-      simp only [spliceUnitProof, treeWMaxWidth] at hπ ⊢
-      split_ifs with hhit
-      · exact absurd hhit hnot_hit
-      · dsimp at hunit
-        have hres : (resolveOn v [Literal.pos v] c0).length ≤ w0 := by
-          unfold resolveOn
-          have hsub :
-              ∀ l ∈ ([Literal.pos v].filter (· != Literal.pos v) ++
-                c0.filter (· != Literal.neg v)).dedup,
-              l ∈ c0.filter (· != Literal.neg v) := by
-            intro l hl
-            rw [List.mem_dedup, List.mem_append] at hl
-            rcases hl with hl1 | hl2
-            · rw [List.mem_filter] at hl1
-              simp only [List.mem_singleton, bne_iff_ne, ne_eq] at hl1
-              exact absurd hl1.1 hl1.2
-            · exact hl2
-          have hlen1 := nodup_length_le_of_subset _ _ (List.nodup_dedup _) hsub
-          have hfilt : (c0.filter (· != Literal.neg v)).length ≤ w0 :=
-            le_trans (List.Sublist.length_le List.filter_sublist) hc0_len
-          omega
-        change max c.length
-          (max (resolveOn v [Literal.pos v] c0).length
-            (max (treeWMaxWidth π_unit) c0.length)) ≤ W
+      change max c.length
+        (max (resolveOn v c0 [Literal.neg v]).length
+          (max c0.length (treeWMaxWidth π_unit))) ≤ W
+      omega
+    · simp only [spliceUnitProof, treeWMaxWidth] at hπ ⊢
+      dsimp at hunit
+      have hres : (resolveOn v [Literal.pos v] c0).length ≤ w0 := by
+        unfold resolveOn
+        have hsub :
+            ∀ l ∈ ([Literal.pos v].filter (· != Literal.pos v) ++
+              c0.filter (· != Literal.neg v)).dedup,
+            l ∈ c0.filter (· != Literal.neg v) := by
+          intro l hl
+          rw [List.mem_dedup, List.mem_append] at hl
+          rcases hl with hl1 | hl2
+          · rw [List.mem_filter] at hl1
+            simp only [List.mem_singleton, bne_iff_ne, ne_eq] at hl1
+            exact absurd hl1.1 hl1.2
+          · exact hl2
+        have hlen1 := nodup_length_le_of_subset _ _ (List.nodup_dedup _) hsub
+        have hfilt : (c0.filter (· != Literal.neg v)).length ≤ w0 :=
+          le_trans (List.Sublist.length_le List.filter_sublist) hc0_len
         omega
+      change max c.length
+        (max (resolveOn v [Literal.pos v] c0).length
+          (max (treeWMaxWidth π_unit) c0.length)) ≤ W
+      omega
   | weaken hsub π ih =>
     simp only [spliceUnitProof, treeWMaxWidth] at hπ ⊢
     exact max_le (le_trans (le_max_left _ _) hπ) (ih (le_trans (le_max_right _ _) hπ))
@@ -1354,7 +1353,8 @@ private lemma spliceUnitProof_width {F : CNF} (v : Nat) (val : Bool)
 private noncomputable def restrictTreeWProof {F : CNF} (v : Nat) (val : Bool) :
     {c : Clause} → (π : TreeResWProof F c) →
     (if val then Literal.pos v else Literal.neg v) ∉ c →
-    Σ' (π' : TreeResWProof (restrictCNF v val F) (c.filter (· != (if val then Literal.neg v else Literal.pos v)))),
+    Σ' (π' : TreeResWProof (restrictCNF v val F)
+      (c.filter (· != (if val then Literal.neg v else Literal.pos v)))),
       treeWSize π' ≤ treeWSize π
   | c, .leaf hmem, hnot => by
     let hitLit := if val then Literal.pos v else Literal.neg v
@@ -1462,7 +1462,8 @@ private lemma bsw_treelike_aux :
       omega
     | succ d =>
       have stripWeaken : ∀ {c : Clause} (π0 : TreeResWProof F c), c = [] →
-          (∀ {c0 : Clause}, c0 ∈ F → c0 = [] → ∃ σ : TreeResWProof F [], treeWMaxWidth σ ≤ w0 + (d + 1)) →
+          (∀ {c0 : Clause}, c0 ∈ F → c0 = [] →
+            ∃ σ : TreeResWProof F [], treeWMaxWidth σ ≤ w0 + (d + 1)) →
           (∃ (c1 c2 : Clause) (v : Nat) (π1 : TreeResWProof F c1) (π2 : TreeResWProof F c2),
             resolveOn v c1 c2 = [] ∧ treeWSize π1 + treeWSize π2 ≤ treeWSize π0) ∨
           (∃ σ : TreeResWProof F [], treeWMaxWidth σ ≤ w0 + (d + 1)) := by
@@ -1471,13 +1472,15 @@ private lemma bsw_treelike_aux :
         | leaf hmem => exact Or.inr (hleaf hmem hc)
         | weaken hsub π1 ih1 =>
           subst hc
-          have hc1 : _ = [] := List.eq_nil_iff_forall_not_mem.mpr (fun l hl => by simpa using hsub l hl)
+          have hc1 : _ = [] :=
+            List.eq_nil_iff_forall_not_mem.mpr (fun l hl => by simpa using hsub l hl)
           rcases ih1 hc1 with ⟨c1, c2, v, p1, p2, hres, hsz⟩ | hex
           · exact Or.inl ⟨c1, c2, v, p1, p2, hres, by simpa [treeWSize] using hsz⟩
           · exact Or.inr hex
         | node v π1 π2 =>
           exact Or.inl ⟨_, _, v, π1, π2, hc, le_refl _⟩
-      have hleaf : ∀ {c0 : Clause}, c0 ∈ F → c0 = [] → ∃ σ : TreeResWProof F [], treeWMaxWidth σ ≤ w0 + (d + 1) := by
+      have hleaf : ∀ {c0 : Clause}, c0 ∈ F → c0 = [] →
+          ∃ σ : TreeResWProof F [], treeWMaxWidth σ ≤ w0 + (d + 1) := by
         intro c0 hmem hc0
         subst hc0
         refine ⟨.leaf hmem, ?_⟩
@@ -1521,7 +1524,8 @@ private lemma bsw_treelike_aux :
         have hpow : 2 ^ (d + 1) = 2 ^ d + 2 ^ d := by ring
         by_cases h1 : treeWSize π1 < 2 ^ d
         · obtain ⟨π1', hsz1'⟩ := restrictTreeWProof v false π1 hnot1
-          have hπ1'_nil : c1.filter (· != (if false then Literal.neg v else Literal.pos v)) = [] := by
+          have hπ1'_nil :
+              c1.filter (· != (if false then Literal.neg v else Literal.pos v)) = [] := by
             simpa using hc1_nil
           let π1'' : TreeResWProof (restrictCNF v false F) [] :=
             TreeResWProof.weaken (fun l hl => by rw [hπ1'_nil] at hl; exact hl) π1'
@@ -1535,7 +1539,8 @@ private lemma bsw_treelike_aux :
           have hπ_pos_w : treeWMaxWidth π_pos ≤ w0 + d + 1 :=
             liftRestrictedProof_width v false w0 hw0 σ1 (w0 + d) (by omega) hσ1
           obtain ⟨π2', hsz2'⟩ := restrictTreeWProof v true π2 hnot2
-          have hπ2'_nil : c2.filter (· != (if true then Literal.neg v else Literal.pos v)) = [] := by
+          have hπ2'_nil :
+              c2.filter (· != (if true then Literal.neg v else Literal.pos v)) = [] := by
             simpa using hc2_nil
           let π2'' : TreeResWProof (restrictCNF v true F) [] :=
             TreeResWProof.weaken (fun l hl => by rw [hπ2'_nil] at hl; exact hl) π2'
@@ -1550,7 +1555,8 @@ private lemma bsw_treelike_aux :
           exact spliceUnitProof_width v true π_pos w0 (w0 + d + 1) hw0 hw0_le hπ_pos_w σ2 hσ2
         · have h2 : treeWSize π2 < 2 ^ d := by omega
           obtain ⟨π2', hsz2'⟩ := restrictTreeWProof v true π2 hnot2
-          have hπ2'_nil : c2.filter (· != (if true then Literal.neg v else Literal.pos v)) = [] := by
+          have hπ2'_nil :
+              c2.filter (· != (if true then Literal.neg v else Literal.pos v)) = [] := by
             simpa using hc2_nil
           let π2'' : TreeResWProof (restrictCNF v true F) [] :=
             TreeResWProof.weaken (fun l hl => by rw [hπ2'_nil] at hl; exact hl) π2'
@@ -1564,7 +1570,8 @@ private lemma bsw_treelike_aux :
           have hπ_neg_w : treeWMaxWidth π_neg ≤ w0 + d + 1 :=
             liftRestrictedProof_width v true w0 hw0 σ2 (w0 + d) (by omega) hσ2
           obtain ⟨π1', hsz1'⟩ := restrictTreeWProof v false π1 hnot1
-          have hπ1'_nil : c1.filter (· != (if false then Literal.neg v else Literal.pos v)) = [] := by
+          have hπ1'_nil :
+              c1.filter (· != (if false then Literal.neg v else Literal.pos v)) = [] := by
             simpa using hc1_nil
           let π1'' : TreeResWProof (restrictCNF v false F) [] :=
             TreeResWProof.weaken (fun l hl => by rw [hπ1'_nil] at hl; exact hl) π1'

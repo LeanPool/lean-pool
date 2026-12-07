@@ -221,7 +221,9 @@ lemma evalTable_eq_map_of_pairwise (n : Nat) (g : (Nat → Bool) → Bool)
         have := hcomp x (List.mem_cons_of_mem _ hx)
         simpa [evalTable, hne] using this
       rw [List.map_cons, hy_val,
-        ih bs hnodup.2 (fun x hx y' hy' => hdist x (List.mem_cons_of_mem _ hx) y' (List.mem_cons_of_mem _ hy')) hlen hys_val]
+        ih bs hnodup.2
+          (fun x hx y' hy' => hdist x (List.mem_cons_of_mem _ hx) y' (List.mem_cons_of_mem _ hy'))
+          hlen hys_val]
 
 /- ============================================================================
    SECTION 1 (`PNP-13`): SHANNON'S COUNTING LOWER BOUND FOR BOOLEAN CIRCUITS
@@ -558,7 +560,10 @@ lemma sumOverCube_pm_one_eq_agree_sub_disagree (n : Nat) (g : (Nat → Bool) →
   induction n generalizing g with
   | zero =>
     simp only [sumOverCube, agreeCount, disagreeCount, paritySignRealN, mul_one]
-    rcases hpm (fun _ => false) with h | h <;> simp [h]
+    rcases hpm (fun _ => false) with h | h
+    · simp [h]
+    · simp [h]
+      norm_num
   | succ n ih =>
     simp only [sumOverCube, agreeCount, disagreeCount]
     have hpm0 : ∀ x, g (setBit x n false) = 1 ∨ g (setBit x n false) = -1 :=
@@ -617,7 +622,8 @@ theorem pnp_14a_subdegree_boolean_disagreement_half (n : Nat) (hn : 1 ≤ n)
   rw [sumOverCube_pm_one_eq_agree_sub_disagree n _ hpm] at hsum_zero
   have heq_real : (agreeCount n (sumRealPolyTerms terms) : ℝ) =
       (disagreeCount n (sumRealPolyTerms terms) : ℝ) := by linarith
-  have heq_nat : agreeCount n (sumRealPolyTerms terms) = disagreeCount n (sumRealPolyTerms terms) := by
+  have heq_nat :
+      agreeCount n (sumRealPolyTerms terms) = disagreeCount n (sumRealPolyTerms terms) := by
     exact_mod_cast heq_real
   have htot := agree_add_disagree n (sumRealPolyTerms terms)
   have hpow : 2 ^ n = 2 * 2 ^ (n - 1) := by
@@ -678,7 +684,8 @@ lemma evalTerm_eq_true_iff (x : Nat → Bool) (T : Term) :
   simp [evalTerm, List.all_eq_true]
 
 /-- Theorem PNP-15a (DNF Width Lower Bound for `PARITY_n`):
-    Any satisfiable conjunctive term `T` implying `parityBool n` (`∀ x, evalTerm x T = true → parityBool n x = true`)
+    Any satisfiable conjunctive term `T` implying `parityBool n`
+    (`∀ x, evalTerm x T = true → parityBool n x = true`)
     must constrain every variable `k < n`, and therefore has width `n ≤ T.length`. -/
 theorem pnp_15a_parity_dnf_width_ge_n (n : Nat) (T : Term)
     (hsat : ∃ x : Nat → Bool, evalTerm x T = true)
