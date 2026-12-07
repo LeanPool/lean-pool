@@ -47,7 +47,6 @@ public import LeanPool.C179Clock.C179Analytic.QuotientSiteTransversality
 public import LeanPool.C179Clock.C179Analytic.RankPairAnalyticChart
 public import LeanPool.C179Clock.C179Analytic.RankPairLinearPivot
 public import LeanPool.C179Clock.C179Analytic.RankZeroCriticalCountable
-public import LeanPool.C179Clock.C179Analytic.RatFuncEvalCore
 public import LeanPool.C179Clock.C179Analytic.RationalDerivativeResidue
 public import LeanPool.C179Clock.C179Analytic.RationalLinearObstruction
 public import LeanPool.C179Clock.C179Analytic.RationalLogResidue

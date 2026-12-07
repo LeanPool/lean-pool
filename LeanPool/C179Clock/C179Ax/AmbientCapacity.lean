@@ -17,7 +17,7 @@ public section
 noncomputable section
 namespace C179Ax.AmbientCapacity
 open Set IntermediateField Cardinal
-variable {C F I J : Type} [Field C] [Field F] [CharZero C] [CharZero F] [Algebra C F]
+variable {C F I J : Type} [Field C] [Field F] [CharZero C] [Algebra C F]
     [Fintype I] [Fintype J]
 
 /-- Finite algebraic capacity inside an *arbitrary* ambient field F.  The ambient

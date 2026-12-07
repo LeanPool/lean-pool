@@ -6,7 +6,7 @@ Authors: Mark Gladden
 
 module
 
-public import LeanPool.C179Clock.C179Analytic.RatFuncEvalCore
+public import Mathlib.FieldTheory.RatFunc.AsPolynomial
 public import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring

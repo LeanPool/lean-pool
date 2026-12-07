@@ -18,7 +18,7 @@ noncomputable section
 namespace C179Ax.AdaptiveSlots
 open Set IntermediateField
 open scoped IntermediateField.algebraAdjoinAdjoin
-variable {C F : Type} [Field C] [Field F] [CharZero C] [CharZero F] [Algebra C F]
+variable {C F : Type} [Field C] [Field F] [CharZero C] [Algebra C F]
 
 /-- Select actual host indices after allowing adaptive recorder coefficients.
 Maximality is used only inside the finite given set of hosts; the loss b follows

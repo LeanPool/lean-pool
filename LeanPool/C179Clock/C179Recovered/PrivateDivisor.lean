@@ -7,7 +7,7 @@ Authors: Mark Gladden
 module
 
 public import LeanPool.C179Clock.C179Recovered.OrderWitness
-public import LeanPool.C179Clock.C179Analytic.RatFuncEvalCore
+public import Mathlib.FieldTheory.RatFunc.AsPolynomial
 public import Mathlib.Algebra.Polynomial.RingDivision
 
 /-! Concrete private simple zeros in the rational function field. No preassigned

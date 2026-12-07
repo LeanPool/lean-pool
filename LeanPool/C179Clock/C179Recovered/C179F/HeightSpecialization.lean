@@ -12,9 +12,8 @@ public import Mathlib.RingTheory.Adjoin.Polynomial.Transcendental
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 
 /-! The three small transcendental-evaluation declarations below are isolated
-from Mathlib.FieldTheory.RatFunc.AsPolynomial, to avoid also importing its
-duplicate rational evaluation interface. They use the same stock fraction-ring
-isomorphism and computations; only these names are changed.
+from Mathlib.FieldTheory.RatFunc.AsPolynomial and retain the C179 names.
+They use the same fraction-ring isomorphism and computations.
 Copyright (c) 2021 Anne Baanen. Released under the Apache 2.0 license.
 Upstream authors: Anne Baanen, María Inés de Frutos-Fernández, Filippo A. E. Nuccio. -/
 

@@ -20,7 +20,7 @@ public section
 noncomputable section
 namespace C179Ax.FiniteCapacity
 open Set IntermediateField Module Cardinal
-variable {C E I J : Type*} [Field C] [Field E] [CharZero C] [CharZero E]
+variable {C E I J : Type*} [Field C] [Field E] [CharZero C]
     [Algebra C E] [Algebra.EssFiniteType C E] [Fintype I] [Fintype J]
 
 /-- Finite separable generator capacity, proved without a matroid, tower

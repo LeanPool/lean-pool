@@ -17,7 +17,7 @@ Support for the physical clock synchronization theorem. -/
 public section
 namespace C179Ax.UpperCount
 open Set IntermediateField Polynomial Cardinal
-variable {C F : Type} [Field C] [Field F] [Algebra C F] [CharZero C] [CharZero F]
+variable {C F : Type} [Field C] [Field F] [Algebra C F] [CharZero C]
 
 /-- The adaptive selected-coordinate *upper* dimension is strictly below the
 differential Ax lower threshold. This conclusion uses no differential Ax input.
