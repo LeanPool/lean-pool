@@ -73,7 +73,7 @@ main_results:
 - declaration: C153.GeneralAlgebraicity.probability_target_local_algebraicity
   informal: For fixed positive phase count and fixed range, if the target characteristic function is analytic at 1
     and agrees with the integer law on the unit circle, the stated vanishing-error model sequence forces local Laurent
-    algebraicity.
+    algebraicity of the normalized logarithm of the target characteristic function near 1.
   source_ref: '[C153 v0.11 manuscript](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/targets/paper/c153_manuscript_v0_11_finaldraft.pdf),
     §3, Theorem 1 · [Pinned Lean scope](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/targets/LeanPool/FixedTargetFourierLimits/GeneralAlgebraicity.lean)'
 - declaration: C153.GeneralFullFloor.positive_fourier_floor_of_circle_winding
@@ -87,7 +87,7 @@ main_results:
     and nonzero winding assumptions, there is a positive TV floor among the first q positive integer-time endpoint
     laws.
   source_ref: '[C153 v0.11 manuscript](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/targets/paper/c153_manuscript_v0_11_finaldraft.pdf),
-    §3, Corollary 1 · [Pinned Lean scope](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/targets/LeanPool/FixedTargetFourierLimits/C153GeneralTV.lean)'
+    Consequence of §3, Corollary 1 via the Fourier-to-total-variation inequality in §2 (p. 2) · [Pinned Lean scope](https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/targets/LeanPool/FixedTargetFourierLimits/C153GeneralTV.lean)'
 - declaration: C153.PreparedRing.prepared_autonomous_ring_endpoint
   informal: C153 v0.11 §4.2, Theorem 3 Eq. (12). For every positive diffusion rate and odd hidden state count at least
     three, the literal middle-prepared range-one ring satisfies the printed total-variation estimate against the exact
