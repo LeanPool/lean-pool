@@ -1,0 +1,65 @@
+slug: de-bruijn-newman
+title: Riemann's xi function and the de Bruijn–Newman heat deformation
+summary: >-
+  Develops an entire family of cosine transforms with a rapidly decaying Jacobi
+  theta kernel. Riemann's identity identifies the time-zero transform with the
+  completed xi function under the change of variable s = (1 + iz)/2, with
+  normalization 1/8. The Riemann hypothesis is equivalent to real-rootedness
+  at time zero. The set of real times at which the deformation has only
+  real zeros is closed.
+  The development also proves that a locally uniform real-rooted polynomial
+  approximation at time zero suffices for real-rootedness at nonnegative time.
+branch: analytic number theory
+entry_module: LeanPool.DeBruijnNewman
+authors:
+- Sebastião de Abreu Cavalcante
+source:
+  title: The de Bruijn–Newman constant in Lean
+  doi: 10.5281/zenodo.24901189
+  url: https://github.com/sebastiaoabreu/debruijn-newman-lean/tree/e3fef8a14be7eaaf42c9c0068633979184366f7a
+  github_repo: sebastiaoabreu/debruijn-newman-lean
+  commit: e3fef8a14be7eaaf42c9c0068633979184366f7a
+  announcement_url: https://zenodo.org/records/24901189
+  announcement_date: '2026-12-06T18:32:14.980004Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Cavalcante designed and directed the project. Claude wrote and debugged
+  the Lean proofs under his direction, as documented in the upstream README.
+main_declarations:
+- DBN.H_zero_eq_riemannXi
+- DBN.riemannHypothesis_iff_onlyRealZeros_H_zero
+- DBN.isClosed_onlyRealZeros_H
+- DBN.deBruijn_of_isRealRootedLimit
+main_results:
+- declaration: DBN.H_zero_eq_riemannXi
+  informal: >-
+    For every complex z, the time-zero theta-kernel cosine transform H₀(z)
+    equals ξ((1 + iz)/2)/8.
+  source_ref: Equation (1.2) of the accompanying note.
+- declaration: DBN.riemannHypothesis_iff_onlyRealZeros_H_zero
+  informal: >-
+    Mathlib's Riemann hypothesis holds if and only if every zero of H₀ is real.
+  source_ref: Section 3 of the accompanying note, using its equation (1.2).
+- declaration: DBN.isClosed_onlyRealZeros_H
+  informal: >-
+    The set of real times t for which every zero of Hₜ is real is closed.
+  source_ref: >-
+    Extends the convergence argument in Section 3 of the accompanying note
+    from a sequence of times tending to zero to any convergent sequence of real times.
+- declaration: DBN.deBruijn_of_isRealRootedLimit
+  informal: >-
+    If H₀ is a locally uniform limit of real-rooted complex polynomials, Hₜ
+    has only real zeros for each nonnegative real t.
+  source_ref: >-
+    The universal-factor step of Section 3 of the accompanying note,
+    taking the earlier polynomial approximation step as a hypothesis.
+tags:
+- riemann-zeta
+- entire-functions
+- theta-functions
+- de-bruijn-newman
+msc:
+- 11M26
+- 30D15
