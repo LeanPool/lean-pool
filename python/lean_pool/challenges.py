@@ -3,23 +3,16 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import subprocess
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 from lean_pool.registry import load_document
-from lean_pool.validation_cache import (
-    Check,
-    ValidationCache,
-    run_ordered,
-    validation_workers,
-)
+from lean_pool.validation_cache import run_ordered, validation_workers
 
 PAIR_FILES = ("Challenge.lean", "Submission.lean")
 CHECKER = "scripts/ci/CheckChallengePair.lean"
-PAIR_CACHE = Path(".lake/build/challenge-validation/v1")
 
 
 def project_names(cards: list[dict[str, Any]]) -> dict[str, list[str]]:
@@ -63,40 +56,6 @@ def check_pair(root: Path, project: str, declarations: list[str]) -> str:
     return ""
 
 
-def _pair_errors(root: Path, project: str, declarations: list[str]) -> list[str]:
-    if error := check_pair(root, project, declarations):
-        return [error]
-    return []
-
-
-def check_pairs(root: Path, projects: dict[str, list[str]]) -> tuple[list[str], int]:
-    """Recheck pairs whose sources, declarations, or import inputs have changed."""
-    cache = ValidationCache(root, root / PAIR_CACHE)
-    checks = []
-    for project, declarations in sorted(projects.items()):
-        challenge = root / "LeanPool" / project / "Challenge.lean"
-        # The checker can load the project index to resolve a card declaration
-        # that was not imported by Submission. Both import closures matter.
-        modules = [f"LeanPool.{project}.{name}" for name in ("Submission", "Imports")]
-        checks.append(
-            Check(
-                "challenge",
-                modules,
-                lambda project=project, declarations=declarations: _pair_errors(
-                    root, project, declarations
-                ),
-                {
-                    "challenge": hashlib.sha256(challenge.read_bytes()).hexdigest(),
-                    "declarations": declarations,
-                },
-            )
-        )
-    errors = [error for outcome in cache.check_all(checks) for error in outcome]
-    if not errors:
-        cache.save()
-    return errors, cache.hits
-
-
 def main() -> int:
     """Check coverage and validate every pair, or check named pairs locally."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -112,21 +71,16 @@ def main() -> int:
     if errors:
         print("\n".join(errors))
         return 1
-    reused = 0
-    if args.project:
-        chosen = sorted(set(args.project))
-        checks: list[Callable[[], str]] = [
-            lambda project=project: check_pair(root, project, projects[project])
-            for project in chosen
-        ]
-        errors = list(filter(None, run_ordered(checks, validation_workers())))
-    else:
-        chosen = list(projects)
-        errors, reused = check_pairs(root, projects)
+    chosen = sorted(set(args.project) or projects.keys())
+    checks: list[Callable[[], str]] = [
+        lambda project=project: check_pair(root, project, projects[project])
+        for project in chosen
+    ]
+    errors = list(filter(None, run_ordered(checks, validation_workers())))
     if errors:
         print("\n".join(errors))
         return 1
-    print(f"Validated {len(chosen)} challenge/submission pairs ({reused} reused).")
+    print(f"Validated {len(checks)} challenge/submission pairs.")
     return 0
 
 

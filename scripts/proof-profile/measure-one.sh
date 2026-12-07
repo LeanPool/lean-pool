@@ -7,14 +7,11 @@
 # the working tree never has to sit at <ref>.
 ref="$1"
 file="$2"
-outdir="$(cd -- "$3" && pwd -P)" || exit 1
+outdir="$3"
 # The checksum disambiguates paths that collide under `tr` (an
 # underscore in a directory name vs a slash).
 slug="$(printf '%s' "$file" | tr '/' '_')_$(printf '%s' "$file" | cksum | cut -d' ' -f1)"
-source_root="$(mktemp -d "$outdir/src-$slug.XXXXXX")" || exit 1
-trap 'rm -rf -- "$source_root"' EXIT
-src="$source_root/$file"
-mkdir -p -- "$(dirname -- "$src")" || exit 1
+src="$outdir/src-$slug.lean"
 {
   echo "## $file"
   if git show "$ref:$file" > "$src"; then
@@ -24,7 +21,6 @@ mkdir -p -- "$(dirname -- "$src")" || exit 1
     # checking. Enable only command traces; the high threshold suppresses the
     # nested profiler nodes, which would produce enormous logs and double count.
     /usr/bin/time -p "$HOME/.elan/bin/lake" env lean \
-      --root="$source_root" \
       -DElab.async=false \
       -Dtrace.Elab.command=true \
       -Dtrace.profiler=true \
@@ -42,3 +38,4 @@ mkdir -p -- "$(dirname -- "$src")" || exit 1
   fi
   echo
 } > "$outdir/$slug.log" 2>&1
+rm -f "$src"
