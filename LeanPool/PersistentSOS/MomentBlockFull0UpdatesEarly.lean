@@ -38,13 +38,16 @@ module
 public import LeanPool.PersistentSOS.MomentBlockFull0Data
 public import LeanPool.PersistentSOS.PSD
 
+import LeanPool.PersistentSOS.MomentBlockFull0SchurChecks0To1
+import LeanPool.PersistentSOS.MomentBlockFull0SchurChecks2To3
+
 /-!
 # Fraction-free Schur updates for stages 0 through 3
 
 These entrywise integer equalities depend only on the compiled matrix data.
-Each update is checked in two groups of rows to limit the memory used
-by a single kernel reduction. The public proofs retain their original
-auxiliary declarations.
+The separate checks cover two groups of rows each. The proof of the full
+update combines the two intervals with `Fin.addCases`. The `as_aux_lemma`
+calls retain the generated auxiliary declarations.
 -/
 
 public section
@@ -54,8 +57,8 @@ namespace PersistentSOS
 private theorem momentBlockFull0Stage0_update_by_halves :
     IsIntegerSchurUpdate momentBlockFull0Stage0 momentBlockFull0Stage1 (1) := by
   refine Fin.addCases (m := 13) (n := 14) ?_ ?_
-  · decide +kernel
-  · decide +kernel
+  · as_aux_lemma => exact integerSchurRows_of_check _ momentBlockFull0Stage0_checked_firstRows
+  · as_aux_lemma => exact integerSchurRows_of_check _ momentBlockFull0Stage0_checked_lastRows
 
 theorem momentBlockFull0Stage0_update :
     IsIntegerSchurUpdate momentBlockFull0Stage0 momentBlockFull0Stage1 (1) := by
@@ -64,8 +67,8 @@ theorem momentBlockFull0Stage0_update :
 private theorem momentBlockFull0Stage1_update_by_halves :
     IsIntegerSchurUpdate momentBlockFull0Stage1 momentBlockFull0Stage2 (1000000000) := by
   refine Fin.addCases (m := 13) (n := 13) ?_ ?_
-  · decide +kernel
-  · decide +kernel
+  · as_aux_lemma => exact integerSchurRows_of_check _ momentBlockFull0Stage1_checked_firstRows
+  · as_aux_lemma => exact integerSchurRows_of_check _ momentBlockFull0Stage1_checked_lastRows
 
 theorem momentBlockFull0Stage1_update :
     IsIntegerSchurUpdate momentBlockFull0Stage1 momentBlockFull0Stage2 (1000000000) := by
@@ -74,8 +77,8 @@ theorem momentBlockFull0Stage1_update :
 private theorem momentBlockFull0Stage2_update_by_halves :
     IsIntegerSchurUpdate momentBlockFull0Stage2 momentBlockFull0Stage3 (119627585843864631) := by
   refine Fin.addCases (m := 12) (n := 13) ?_ ?_
-  · decide +kernel
-  · decide +kernel
+  · as_aux_lemma => exact integerSchurRows_of_check _ momentBlockFull0Stage2_checked_firstRows
+  · as_aux_lemma => exact integerSchurRows_of_check _ momentBlockFull0Stage2_checked_lastRows
 
 theorem momentBlockFull0Stage2_update :
     IsIntegerSchurUpdate momentBlockFull0Stage2 momentBlockFull0Stage3 (119627585843864631) := by
@@ -85,8 +88,8 @@ private theorem momentBlockFull0Stage3_update_by_halves :
     IsIntegerSchurUpdate momentBlockFull0Stage3 momentBlockFull0Stage4
     (2203657213483261276564022) := by
   refine Fin.addCases (m := 12) (n := 12) ?_ ?_
-  · decide +kernel
-  · decide +kernel
+  · as_aux_lemma => exact integerSchurRows_of_check _ momentBlockFull0Stage3_checked_firstRows
+  · as_aux_lemma => exact integerSchurRows_of_check _ momentBlockFull0Stage3_checked_lastRows
 
 theorem momentBlockFull0Stage3_update :
     IsIntegerSchurUpdate momentBlockFull0Stage3 momentBlockFull0Stage4
