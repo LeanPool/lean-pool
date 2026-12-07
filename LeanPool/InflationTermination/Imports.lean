@@ -9,6 +9,7 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.InflationTermination
 public import LeanPool.InflationTermination.PalomarSolutions.TriangleInflation
 public import LeanPool.InflationTermination.PalomarSolutions.TriangleInflationClassification
+public import LeanPool.InflationTermination.Submission
 public import LeanPool.InflationTermination.TriangleInflation
 public import LeanPool.InflationTermination.TriangleInflation.ConvexOrder
 public import LeanPool.InflationTermination.TriangleInflation.Defect

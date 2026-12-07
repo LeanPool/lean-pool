@@ -10,3 +10,4 @@ public import LeanPool.ConnesKreimer
 public import LeanPool.ConnesKreimer.Coassoc
 public import LeanPool.ConnesKreimer.Core
 public import LeanPool.ConnesKreimer.PowerSeriesLogMul
+public import LeanPool.ConnesKreimer.Submission

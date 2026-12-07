@@ -17,4 +17,5 @@ public import LeanPool.LocallyPresentableCategories.Models
 public import LeanPool.LocallyPresentableCategories.Orthogonality
 public import LeanPool.LocallyPresentableCategories.Reflective
 public import LeanPool.LocallyPresentableCategories.Restrict
+public import LeanPool.LocallyPresentableCategories.Submission
 public import LeanPool.LocallyPresentableCategories.Theory

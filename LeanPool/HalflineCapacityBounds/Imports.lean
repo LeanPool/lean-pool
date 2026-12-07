@@ -108,6 +108,7 @@ public import LeanPool.HalflineCapacityBounds.SolutionFeasibility
 public import LeanPool.HalflineCapacityBounds.SolutionGap
 public import LeanPool.HalflineCapacityBounds.SourceH10Identification
 public import LeanPool.HalflineCapacityBounds.StrongL2Mollification
+public import LeanPool.HalflineCapacityBounds.Submission
 public import LeanPool.HalflineCapacityBounds.WeakDerivativeCutoff
 public import LeanPool.HalflineCapacityBounds.WeakDerivativeGraphConverse
 public import LeanPool.HalflineCapacityBounds.WeakDerivativeMollification

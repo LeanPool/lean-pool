@@ -77,3 +77,4 @@ public import LeanPool.Sendov.Reduction.Polar
 public import LeanPool.Sendov.Reduction.Setup
 public import LeanPool.Sendov.Reduction.Simplified
 public import LeanPool.Sendov.Reduction.Stat
+public import LeanPool.Sendov.Submission

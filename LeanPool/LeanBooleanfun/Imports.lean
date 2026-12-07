@@ -11,5 +11,6 @@ public import LeanPool.LeanBooleanfun.Arrow
 public import LeanPool.LeanBooleanfun.AuxLemmas
 public import LeanPool.LeanBooleanfun.Basic
 public import LeanPool.LeanBooleanfun.BooleanValued
+public import LeanPool.LeanBooleanfun.Submission
 public import LeanPool.LeanBooleanfun.ToMathlib
 public import LeanPool.LeanBooleanfun.ToMathlib.Finset

@@ -14,3 +14,4 @@ public import LeanPool.Erdos132N14.HopfPannwitzGeometry
 public import LeanPool.Erdos132N14.Main
 public import LeanPool.Erdos132N14.PublishedInputs
 public import LeanPool.Erdos132N14.RegularTridecagon
+public import LeanPool.Erdos132N14.Submission

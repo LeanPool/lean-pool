@@ -15,3 +15,4 @@ public import LeanPool.PosetHomotopy.OrderComplex.FixedPoints
 public import LeanPool.PosetHomotopy.OrderComplex.Prism
 public import LeanPool.PosetHomotopy.SubgroupComplex.Basic
 public import LeanPool.PosetHomotopy.SubgroupComplex.Brown
+public import LeanPool.PosetHomotopy.Submission

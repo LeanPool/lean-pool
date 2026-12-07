@@ -132,6 +132,7 @@ public import LeanPool.Schoenflies.StripConstants
 public import LeanPool.Schoenflies.StripLocal
 public import LeanPool.Schoenflies.Subarc
 public import LeanPool.Schoenflies.Subdivide
+public import LeanPool.Schoenflies.Submission
 public import LeanPool.Schoenflies.TargetOverlay
 public import LeanPool.Schoenflies.Topology
 public import LeanPool.Schoenflies.TwoArcs

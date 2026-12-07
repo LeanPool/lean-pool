@@ -24,4 +24,5 @@ public import LeanPool.Cutfast.PDE
 public import LeanPool.Cutfast.Radial
 public import LeanPool.Cutfast.Sphere
 public import LeanPool.Cutfast.Student
+public import LeanPool.Cutfast.Submission
 public import LeanPool.Cutfast.Wasserstein

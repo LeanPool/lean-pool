@@ -27,6 +27,7 @@ public import LeanPool.Nivat.Dynamics.OrbitClosure
 public import LeanPool.Nivat.Dynamics.PeriodicDifference
 public import LeanPool.Nivat.Main
 public import LeanPool.Nivat.Statement
+public import LeanPool.Nivat.Submission
 public import LeanPool.Nivat.TwoFactors.BoundaryCounting
 public import LeanPool.Nivat.TwoFactors.BoundaryPeriod
 public import LeanPool.Nivat.TwoFactors.FiniteState

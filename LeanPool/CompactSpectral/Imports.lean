@@ -16,4 +16,5 @@ public import LeanPool.CompactSpectral.Analysis.InnerProductSpace.CompactSelfAdj
 public import LeanPool.CompactSpectral.Analysis.InnerProductSpace.CompactSelfAdjoint.SpectralFiniteness
 public import LeanPool.CompactSpectral.Analysis.InnerProductSpace.CompactSelfAdjoint.SpectralTheorem
 public import LeanPool.CompactSpectral.Analysis.InnerProductSpace.RayleighCompact
+public import LeanPool.CompactSpectral.Submission
 public import LeanPool.CompactSpectral.Topology.WeakHilbertCompact

@@ -14,7 +14,8 @@ public import LeanPool.InfiniteConnesRigidity.FactorAndRigidity
 Source: url:https://github.com/openai/ten-proofs
 Authors: OpenAI, Dean Cureton
 Status: verified
-Main declarations: `ConnesRigidity.infiniteConnesRigidity`
+Main declarations: `ConnesRigidity.infiniteConnesRigidity`,
+  `ConnesRigidity.exists_infinite_pairwise_nonisomorphic_propertyT_icc_groups_with_isomorphic_factors`
 Tags: operator-algebras, von-neumann-algebras, property-t, group-theory, connes-rigidity
 MSC: 46L10, 20F65, 22D10
 -/

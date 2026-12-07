@@ -16,5 +16,6 @@ public import LeanPool.RiemannMappingTheorem.Hurwitz
 public import LeanPool.RiemannMappingTheorem.Main
 public import LeanPool.RiemannMappingTheorem.Montel
 public import LeanPool.RiemannMappingTheorem.Spaces
+public import LeanPool.RiemannMappingTheorem.Submission
 public import LeanPool.RiemannMappingTheorem.ToMathlib
 public import LeanPool.RiemannMappingTheorem.Uniform

@@ -36,3 +36,4 @@ public import LeanPool.RearrangementNumber.NonMRR.SlalomCoding
 public import LeanPool.RearrangementNumber.NonMRR.Slaloms
 public import LeanPool.RearrangementNumber.NonMRR.Walsh
 public import LeanPool.RearrangementNumber.Solution
+public import LeanPool.RearrangementNumber.Submission

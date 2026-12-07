@@ -14,3 +14,4 @@ public import LeanPool.CryptidsGoldbach.MachineSupport
 public import LeanPool.CryptidsGoldbach.Machines
 public import LeanPool.CryptidsGoldbach.Propositions
 public import LeanPool.CryptidsGoldbach.Semantics
+public import LeanPool.CryptidsGoldbach.Submission

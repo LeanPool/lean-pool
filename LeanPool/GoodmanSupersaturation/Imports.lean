@@ -9,4 +9,5 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.GoodmanSupersaturation
 public import LeanPool.GoodmanSupersaturation.Goodman
 public import LeanPool.GoodmanSupersaturation.RamseyNumber
+public import LeanPool.GoodmanSupersaturation.Submission
 public import LeanPool.GoodmanSupersaturation.Supersaturation

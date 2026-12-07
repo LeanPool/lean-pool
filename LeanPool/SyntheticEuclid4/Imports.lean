@@ -9,5 +9,6 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.SyntheticEuclid4
 public import LeanPool.SyntheticEuclid4.Axioms
 public import LeanPool.SyntheticEuclid4.PermTactics
+public import LeanPool.SyntheticEuclid4.Submission
 public import LeanPool.SyntheticEuclid4.SyntheticEuclid4
 public import LeanPool.SyntheticEuclid4.Tactics

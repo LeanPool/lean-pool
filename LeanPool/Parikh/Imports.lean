@@ -29,6 +29,7 @@ public import LeanPool.Parikh.InsertionSequences
 public import LeanPool.Parikh.ParseTreePaths
 public import LeanPool.Parikh.RegularRealization
 public import LeanPool.Parikh.Statements
+public import LeanPool.Parikh.Submission
 public import LeanPool.Parikh.TreePlugging
 public import LeanPool.Parikh.TreeReplacement
 public import LeanPool.Parikh.WordBlockAutomata

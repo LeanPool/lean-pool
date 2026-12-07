@@ -10,4 +10,5 @@ public import LeanPool.ErdosMoser
 public import LeanPool.ErdosMoser.Basic
 public import LeanPool.ErdosMoser.Bounds
 public import LeanPool.ErdosMoser.DiscreteVariance
+public import LeanPool.ErdosMoser.Submission
 public import LeanPool.ErdosMoser.SubsetSums

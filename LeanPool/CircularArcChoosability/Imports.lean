@@ -13,3 +13,4 @@ public import LeanPool.CircularArcChoosability.Coefficient
 public import LeanPool.CircularArcChoosability.Defs
 public import LeanPool.CircularArcChoosability.GraphPolynomial
 public import LeanPool.CircularArcChoosability.Main
+public import LeanPool.CircularArcChoosability.Submission

@@ -113,6 +113,7 @@ public import LeanPool.TwoColoringOneRound.LowerBound.UpperBound
 public import LeanPool.TwoColoringOneRound.MainResults
 public import LeanPool.TwoColoringOneRound.Reduction
 public import LeanPool.TwoColoringOneRound.SimpleBounds
+public import LeanPool.TwoColoringOneRound.Submission
 public import LeanPool.TwoColoringOneRound.UpperBound
 public import LeanPool.TwoColoringOneRound.UpperBound.Recursive3Param
 public import LeanPool.TwoColoringOneRound.UpperBound.Recursive3Param.Basic

@@ -14,4 +14,5 @@ public import LeanPool.CenteredMaximal.Lattice.Smear
 public import LeanPool.CenteredMaximal.Lattice.Witness
 public import LeanPool.CenteredMaximal.Numerics
 public import LeanPool.CenteredMaximal.Statement
+public import LeanPool.CenteredMaximal.Submission
 public import LeanPool.CenteredMaximal.UpperBound

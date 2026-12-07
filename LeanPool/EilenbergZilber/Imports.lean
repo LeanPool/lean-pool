@@ -12,3 +12,4 @@ public import LeanPool.EilenbergZilber.BisimplicialDerivedOp
 public import LeanPool.EilenbergZilber.BisimplicialNormalizationComparison
 public import LeanPool.EilenbergZilber.BisimplicialNormalized
 public import LeanPool.EilenbergZilber.Shuffle
+public import LeanPool.EilenbergZilber.Submission

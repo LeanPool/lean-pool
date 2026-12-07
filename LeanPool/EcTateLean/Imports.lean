@@ -15,3 +15,4 @@ public import LeanPool.EcTateLean.Algebra.EllipticCurve.Model
 public import LeanPool.EcTateLean.Algebra.Ring.Basic
 public import LeanPool.EcTateLean.FieldTheory.PerfectClosure
 public import LeanPool.EcTateLean.Init.Data.Int.Lemmas
+public import LeanPool.EcTateLean.Submission

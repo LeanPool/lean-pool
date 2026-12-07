@@ -30,3 +30,4 @@ public import LeanPool.SpectralTheory.Spectral.Stone.Intrinsic
 public import LeanPool.SpectralTheory.Spectral.Stone.SelfAdjoint
 public import LeanPool.SpectralTheory.Spectral.Stone.Theorem
 public import LeanPool.SpectralTheory.SpectralStoneSolution
+public import LeanPool.SpectralTheory.Submission

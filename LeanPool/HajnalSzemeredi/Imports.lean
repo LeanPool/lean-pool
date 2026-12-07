@@ -16,3 +16,4 @@ public import LeanPool.HajnalSzemeredi.Main
 public import LeanPool.HajnalSzemeredi.Reach
 public import LeanPool.HajnalSzemeredi.Shift
 public import LeanPool.HajnalSzemeredi.Structure
+public import LeanPool.HajnalSzemeredi.Submission

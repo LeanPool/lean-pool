@@ -13,3 +13,4 @@ public import LeanPool.DemazureOperatorsLean.DemazureAuxRelations
 public import LeanPool.DemazureOperatorsLean.DemazureRelations
 public import LeanPool.DemazureOperatorsLean.Matsumoto
 public import LeanPool.DemazureOperatorsLean.StrongExchange
+public import LeanPool.DemazureOperatorsLean.Submission

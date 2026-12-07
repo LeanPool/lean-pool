@@ -207,6 +207,7 @@ public import LeanPool.JacobianDiffgeo.SphereTopology
 public import LeanPool.JacobianDiffgeo.SphereTopology.GlobalPrimitive
 public import LeanPool.JacobianDiffgeo.SphereTopology.Headline
 public import LeanPool.JacobianDiffgeo.SphereTopology.SimplyConnectedP1
+public import LeanPool.JacobianDiffgeo.Submission
 public import LeanPool.JacobianDiffgeo.Surface
 public import LeanPool.JacobianDiffgeo.Surface.Bridges
 public import LeanPool.JacobianDiffgeo.Surface.ChartedSpaceKit

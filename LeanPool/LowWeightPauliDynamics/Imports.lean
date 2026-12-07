@@ -46,3 +46,4 @@ public import LeanPool.LowWeightPauliDynamics.Rotation
 public import LeanPool.LowWeightPauliDynamics.RotationExp
 public import LeanPool.LowWeightPauliDynamics.Schur
 public import LeanPool.LowWeightPauliDynamics.SchurCore
+public import LeanPool.LowWeightPauliDynamics.Submission

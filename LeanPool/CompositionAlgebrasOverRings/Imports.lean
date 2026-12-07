@@ -112,3 +112,4 @@ public import LeanPool.CompositionAlgebrasOverRings.QuadraticForm.Real
 public import LeanPool.CompositionAlgebrasOverRings.QuadraticForm.Regularity
 public import LeanPool.CompositionAlgebrasOverRings.QuadraticForm.Representation
 public import LeanPool.CompositionAlgebrasOverRings.QuadraticForm.WittCancellation
+public import LeanPool.CompositionAlgebrasOverRings.Submission

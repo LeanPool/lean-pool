@@ -698,6 +698,7 @@ public import LeanPool.NFWeakPartition.SemanticCore.LiteralFoundation
 public import LeanPool.NFWeakPartition.SemanticCore.Lowering
 public import LeanPool.NFWeakPartition.SemanticCore.LoweringTotality
 public import LeanPool.NFWeakPartition.SemanticCore.PartialLowering
+public import LeanPool.NFWeakPartition.Submission
 public import LeanPool.NFWeakPartition.WPPCompactSourceSyntax
 public import LeanPool.NFWeakPartition.WPPCompactSyntaxFVExplicitPart001
 public import LeanPool.NFWeakPartition.WPPCompactSyntaxFVExplicitPart002

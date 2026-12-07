@@ -24,6 +24,7 @@ public import LeanPool.Polylean.ConjInvLength.MemoLength
 public import LeanPool.Polylean.ConjInvLength.ProvedBound
 public import LeanPool.Polylean.ConjInvLength.WordTree
 public import LeanPool.Polylean.Polymath
+public import LeanPool.Polylean.Submission
 public import LeanPool.Polylean.UnitConjecture
 public import LeanPool.Polylean.UnitConjecture.AddFreeGroup
 public import LeanPool.Polylean.UnitConjecture.Cocycle

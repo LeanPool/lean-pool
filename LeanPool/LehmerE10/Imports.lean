@@ -15,5 +15,6 @@ public import LeanPool.LehmerE10.Kronecker
 public import LeanPool.LehmerE10.Mahler
 public import LeanPool.LehmerE10.Main
 public import LeanPool.LehmerE10.SalemSymmetry
+public import LeanPool.LehmerE10.Submission
 public import LeanPool.LehmerE10.TraceQuintic
 public import LeanPool.LehmerE10.UnitCircleFactors

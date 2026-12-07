@@ -15,3 +15,4 @@ public import LeanPool.SpectralPositivity.Operator.Jentzsch
 public import LeanPool.SpectralPositivity.Operator.JentzschProof
 public import LeanPool.SpectralPositivity.Operator.KernelPositivity
 public import LeanPool.SpectralPositivity.Operator.SpectralRadius
+public import LeanPool.SpectralPositivity.Submission

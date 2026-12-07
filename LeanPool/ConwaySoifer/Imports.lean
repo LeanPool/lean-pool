@@ -1062,3 +1062,4 @@ public import LeanPool.ConwaySoifer.Simplified.Geometry.ThreeCentral
 public import LeanPool.ConwaySoifer.Simplified.Geometry.ThreeWitnesses
 public import LeanPool.ConwaySoifer.Simplified.Normalization
 public import LeanPool.ConwaySoifer.Simplified.Theorem
+public import LeanPool.ConwaySoifer.Submission

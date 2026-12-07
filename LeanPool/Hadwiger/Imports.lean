@@ -32,3 +32,4 @@ public import LeanPool.Hadwiger.Illumination
 public import LeanPool.Hadwiger.Minimization
 public import LeanPool.Hadwiger.Rigidity
 public import LeanPool.Hadwiger.Statements
+public import LeanPool.Hadwiger.Submission

@@ -548,6 +548,7 @@ public import LeanPool.SmoothedOctagon.SmoothedPolygons.Ch7.StrongTransversality
 public import LeanPool.SmoothedOctagon.SmoothedPolygons.Ch7.StrongTransversality.Boundary
 public import LeanPool.SmoothedOctagon.SmoothedPolygons.Ch7.StrongTransversality.Costate
 public import LeanPool.SmoothedOctagon.SmoothedPolygons.Defs
+public import LeanPool.SmoothedOctagon.Submission
 public import LeanPool.SmoothedOctagon.Tactic.Deriv
 public import LeanPool.SmoothedOctagon.Terminal.Analysis.FiveEnvelope
 public import LeanPool.SmoothedOctagon.Terminal.Analysis.FourDensity

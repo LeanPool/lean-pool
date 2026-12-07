@@ -11,4 +11,5 @@ public import LeanPool.DistanceGeometry.CayleyMengerVolume
 public import LeanPool.DistanceGeometry.Defs
 public import LeanPool.DistanceGeometry.Schoenberg
 public import LeanPool.DistanceGeometry.SchoenbergHard
+public import LeanPool.DistanceGeometry.Submission
 public import LeanPool.DistanceGeometry.Trilateration

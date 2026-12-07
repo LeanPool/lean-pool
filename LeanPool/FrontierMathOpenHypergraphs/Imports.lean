@@ -9,6 +9,7 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.FrontierMathOpenHypergraphs
 public import LeanPool.FrontierMathOpenHypergraphs.Basic
 public import LeanPool.FrontierMathOpenHypergraphs.Lubell
+public import LeanPool.FrontierMathOpenHypergraphs.Submission
 public import LeanPool.FrontierMathOpenHypergraphs.Substitution
 public import LeanPool.FrontierMathOpenHypergraphs.Uniform
 public import LeanPool.FrontierMathOpenHypergraphs.Uniform.FrameBoosters

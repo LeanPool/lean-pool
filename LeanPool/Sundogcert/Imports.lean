@@ -24,5 +24,6 @@ public import LeanPool.Sundogcert.SATReductionIncidence
 public import LeanPool.Sundogcert.SATReductionMain
 public import LeanPool.Sundogcert.SATReductionReverse
 public import LeanPool.Sundogcert.Scaling
+public import LeanPool.Sundogcert.Submission
 public import LeanPool.Sundogcert.ThreeDMReindex
 public import LeanPool.Sundogcert.VarWheel

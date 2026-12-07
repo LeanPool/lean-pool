@@ -35,5 +35,6 @@ public import LeanPool.DirectedTopologyLean4.SplitPath.SplitDipath
 public import LeanPool.DirectedTopologyLean4.SplitPath.SplitPath
 public import LeanPool.DirectedTopologyLean4.SplitPath.SplitProperties
 public import LeanPool.DirectedTopologyLean4.StretchPath
+public import LeanPool.DirectedTopologyLean4.Submission
 public import LeanPool.DirectedTopologyLean4.TransRefl
 public import LeanPool.DirectedTopologyLean4.UnitIntervalAux

@@ -42,3 +42,4 @@ public import LeanPool.LeanStationaryHarmonicMaps.StationaryHarmonicMap.Stationa
 public import LeanPool.LeanStationaryHarmonicMaps.StationaryHarmonicMap.StationaryMap
 public import LeanPool.LeanStationaryHarmonicMaps.StationaryHarmonicMap.WeakGradientBridge
 public import LeanPool.LeanStationaryHarmonicMaps.StationaryHarmonicMap.WeakStationarity
+public import LeanPool.LeanStationaryHarmonicMaps.Submission

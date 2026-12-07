@@ -20,3 +20,4 @@ public import LeanPool.NeumannCosine.Series.Products
 public import LeanPool.NeumannCosine.Series.TermwiseIntegral
 public import LeanPool.NeumannCosine.Sobolev.H2Neumann
 public import LeanPool.NeumannCosine.Sobolev.WeakDerivative
+public import LeanPool.NeumannCosine.Submission

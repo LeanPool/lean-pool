@@ -23,6 +23,7 @@ status: verified
 provenance: AI
 main_declarations:
 - PuiseuxSeries.isAlgClosure
+- PuiseuxSeries.exists_root_mem_subfield
 main_results:
 - declaration: PuiseuxSeries.isAlgClosure
   informal: For an algebraically closed field K of characteristic zero, the field
@@ -38,6 +39,9 @@ main_results:
   informal: A monic degree-m polynomial over K[[t]] whose reduction has a root of
     multiplicity k, with 0 < k < m, factors into monic polynomials of degrees k and
     m-k.
+- declaration: PuiseuxSeries.exists_root_mem_subfield
+  informal: A nonconstant polynomial over the Laurent series field has a root in a
+    Puiseux series subfield.
 tags:
 - field-theory
 - puiseux-series

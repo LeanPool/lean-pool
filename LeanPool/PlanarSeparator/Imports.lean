@@ -55,6 +55,7 @@ public import LeanPool.PlanarSeparator.PlanarSeparator.Spec
 public import LeanPool.PlanarSeparator.PlanarSeparator.Square
 public import LeanPool.PlanarSeparator.PlanarSeparator.Stellar
 public import LeanPool.PlanarSeparator.PlanarSeparator.Tree
+public import LeanPool.PlanarSeparator.Submission
 public import LeanPool.PlanarSeparator.WordRAM
 public import LeanPool.PlanarSeparator.WordRAM.Algebraic
 public import LeanPool.PlanarSeparator.WordRAM.AlgebraicSpec

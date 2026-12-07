@@ -32,6 +32,7 @@ public import LeanPool.MRiscX.Parser.HoareSyntax
 public import LeanPool.MRiscX.Semantics.MsTheory
 public import LeanPool.MRiscX.Semantics.Run
 public import LeanPool.MRiscX.Semantics.Specification
+public import LeanPool.MRiscX.Submission
 public import LeanPool.MRiscX.Tactics.ApplySpec
 public import LeanPool.MRiscX.Tactics.CodeProofTactics
 public import LeanPool.MRiscX.Tactics.GeneralCustomTactics

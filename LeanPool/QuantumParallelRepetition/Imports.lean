@@ -19,3 +19,4 @@ public import LeanPool.QuantumParallelRepetition.Part09
 public import LeanPool.QuantumParallelRepetition.Part10
 public import LeanPool.QuantumParallelRepetition.Part11
 public import LeanPool.QuantumParallelRepetition.Part12
+public import LeanPool.QuantumParallelRepetition.Submission

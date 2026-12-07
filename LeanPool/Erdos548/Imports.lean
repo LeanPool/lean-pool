@@ -9,4 +9,5 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.Erdos548
 public import LeanPool.Erdos548.Main
 public import LeanPool.Erdos548.RootedTrees
+public import LeanPool.Erdos548.Submission
 public import LeanPool.Erdos548.Words

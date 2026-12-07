@@ -9,3 +9,4 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.GoemansFlow
 public import LeanPool.GoemansFlow.Basic
 public import LeanPool.GoemansFlow.Counterexample
+public import LeanPool.GoemansFlow.Submission

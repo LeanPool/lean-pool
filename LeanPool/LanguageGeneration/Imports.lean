@@ -45,3 +45,4 @@ public import LeanPool.LanguageGeneration.FiniteWitness.Width.Sorting
 public import LeanPool.LanguageGeneration.FiniteWitness.Width.Transport
 public import LeanPool.LanguageGeneration.FiniteWitness.Width.TwoCore
 public import LeanPool.LanguageGeneration.FiniteWitness.Width.Value
+public import LeanPool.LanguageGeneration.Submission

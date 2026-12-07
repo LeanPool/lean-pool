@@ -27,5 +27,6 @@ public import LeanPool.ThreeGap.LinftyThreeTorusNine
 public import LeanPool.ThreeGap.ModTwoGrowth
 public import LeanPool.ThreeGap.SimultaneousApprox
 public import LeanPool.ThreeGap.SimultaneousDirichlet
+public import LeanPool.ThreeGap.Submission
 public import LeanPool.ThreeGap.SupNormGrowth
 public import LeanPool.ThreeGap.TorusReduction

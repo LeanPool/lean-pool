@@ -34,3 +34,4 @@ public import LeanPool.OneManifold.OneMfld.TransitionMono
 public import LeanPool.OneManifold.OneMfld.TwoComponents
 public import LeanPool.OneManifold.OneMfld.UnitInterval
 public import LeanPool.OneManifold.Solution
+public import LeanPool.OneManifold.Submission

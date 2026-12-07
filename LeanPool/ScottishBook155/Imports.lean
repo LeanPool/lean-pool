@@ -52,6 +52,7 @@ public import LeanPool.ScottishBook155.RetractiveEnvelope
 public import LeanPool.ScottishBook155.ScheduledSuccessor
 public import LeanPool.ScottishBook155.Solution
 public import LeanPool.ScottishBook155.StageSystem
+public import LeanPool.ScottishBook155.Submission
 public import LeanPool.ScottishBook155.SuccessorCardinal
 public import LeanPool.ScottishBook155.TransfiniteConstruction
 public import LeanPool.ScottishBook155.TransfinitePrefix

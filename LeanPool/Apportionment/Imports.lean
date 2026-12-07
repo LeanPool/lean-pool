@@ -9,4 +9,5 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.Apportionment
 public import LeanPool.Apportionment.Basic
 public import LeanPool.Apportionment.PlausibleInstances
+public import LeanPool.Apportionment.Submission
 public import LeanPool.Apportionment.Utils

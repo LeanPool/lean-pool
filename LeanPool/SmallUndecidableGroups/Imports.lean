@@ -79,6 +79,7 @@ public import LeanPool.SmallUndecidableGroups.Machine.TM0PostAdapter
 public import LeanPool.SmallUndecidableGroups.Machine.TM1BinaryAdapter
 public import LeanPool.SmallUndecidableGroups.Machine.ThueBridge
 public import LeanPool.SmallUndecidableGroups.Presentation
+public import LeanPool.SmallUndecidableGroups.Submission
 public import LeanPool.SmallUndecidableGroups.Thue
 public import LeanPool.SmallUndecidableGroups.Thue.Core
 public import LeanPool.SmallUndecidableGroups.Thue.FiniteReindex

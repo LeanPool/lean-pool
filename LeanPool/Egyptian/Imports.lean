@@ -37,6 +37,7 @@ public import LeanPool.Egyptian.Payoff
 public import LeanPool.Egyptian.PayoffCompletion
 public import LeanPool.Egyptian.PayoffControl
 public import LeanPool.Egyptian.PayoffTransition
+public import LeanPool.Egyptian.Submission
 public import LeanPool.Egyptian.TailOptimization
 public import LeanPool.Egyptian.TerminalTuples
 public import LeanPool.Egyptian.UnitBest

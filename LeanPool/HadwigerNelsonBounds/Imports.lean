@@ -74,5 +74,6 @@ public import LeanPool.HadwigerNelsonBounds.PartsRootDecisionData1
 public import LeanPool.HadwigerNelsonBounds.PartsRootDecisionData2
 public import LeanPool.HadwigerNelsonBounds.PartsRootDecisionData3
 public import LeanPool.HadwigerNelsonBounds.PartsSpindle
+public import LeanPool.HadwigerNelsonBounds.Submission
 public import LeanPool.HadwigerNelsonBounds.Voronoi
 public import LeanPool.HadwigerNelsonBounds.VoronoiQuadratic

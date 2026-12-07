@@ -12,3 +12,4 @@ public import LeanPool.PentagonalNumberTheorem.Generic
 public import LeanPool.PentagonalNumberTheorem.Old
 public import LeanPool.PentagonalNumberTheorem.Partition
 public import LeanPool.PentagonalNumberTheorem.PowerSeries
+public import LeanPool.PentagonalNumberTheorem.Submission

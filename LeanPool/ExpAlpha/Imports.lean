@@ -43,6 +43,7 @@ public import LeanPool.ExpAlpha.SiegelK
 public import LeanPool.ExpAlpha.SiegelMat
 public import LeanPool.ExpAlpha.SiegelSys
 public import LeanPool.ExpAlpha.SlopeCore
+public import LeanPool.ExpAlpha.Submission
 public import LeanPool.ExpAlpha.TailId
 public import LeanPool.ExpAlpha.TailId2
 public import LeanPool.ExpAlpha.ThmA1

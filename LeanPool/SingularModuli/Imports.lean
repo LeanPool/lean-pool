@@ -19,3 +19,4 @@ public import LeanPool.SingularModuli.QuadraticOrder.Prime.Ramified
 public import LeanPool.SingularModuli.QuadraticOrder.Prime.Split
 public import LeanPool.SingularModuli.QuadraticOrder.RootCounting
 public import LeanPool.SingularModuli.QuadraticOrder.Verification
+public import LeanPool.SingularModuli.Submission

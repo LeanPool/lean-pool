@@ -30,3 +30,4 @@ public import LeanPool.Kurosh.KuroshSolution
 public import LeanPool.Kurosh.KuroshTheorem
 public import LeanPool.Kurosh.KuroshTree
 public import LeanPool.Kurosh.SchreierCover
+public import LeanPool.Kurosh.Submission

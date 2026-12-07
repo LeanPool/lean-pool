@@ -12,4 +12,5 @@ public import LeanPool.FoZfc.Basic
 public import LeanPool.FoZfc.BoundedFormulaOps
 public import LeanPool.FoZfc.FixedSnoc
 public import LeanPool.FoZfc.Replacement
+public import LeanPool.FoZfc.Submission
 public import LeanPool.FoZfc.Tostring

@@ -20,6 +20,7 @@ main_declarations:
 - ComputableℝSeq
 - Computableℝ
 - IsComputable
+- ComputableℝSeq.equiv_iff
 main_results:
 - declaration: ComputableℝSeq
   informal: A sequence of converging rational lower and upper bounds representing
@@ -36,6 +37,9 @@ main_results:
 - declaration: ComputableℝSeq.Sqrt.sqrtq
   informal: Computes converging rational interval bounds for the square root of a
     rational interval.
+- declaration: ComputableℝSeq.equiv_iff
+  informal: Two computable real sequences represent the same real number exactly when
+    they are equivalent.
 tags:
 - interval-arithmetic
 - real-numbers

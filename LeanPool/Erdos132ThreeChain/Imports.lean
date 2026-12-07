@@ -15,5 +15,6 @@ public import LeanPool.Erdos132ThreeChain.HopfPannwitz
 public import LeanPool.Erdos132ThreeChain.Plane
 public import LeanPool.Erdos132ThreeChain.PowerThree
 public import LeanPool.Erdos132ThreeChain.Statement
+public import LeanPool.Erdos132ThreeChain.Submission
 public import LeanPool.Erdos132ThreeChain.Support
 public import LeanPool.Erdos132ThreeChain.Witnesses

@@ -36,3 +36,4 @@ public import LeanPool.DrossFractionalTriangleDecomposition.Internal.SmallCase
 public import LeanPool.DrossFractionalTriangleDecomposition.Internal.TransferBound
 public import LeanPool.DrossFractionalTriangleDecomposition.Internal.TriangleWeight
 public import LeanPool.DrossFractionalTriangleDecomposition.Main
+public import LeanPool.DrossFractionalTriangleDecomposition.Submission

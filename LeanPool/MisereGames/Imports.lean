@@ -55,4 +55,5 @@ public import LeanPool.MisereGames.Ruleset.Hackenbush
 public import LeanPool.MisereGames.Ruleset.Push
 public import LeanPool.MisereGames.Ruleset.Shove
 public import LeanPool.MisereGames.Ruleset.Strip
+public import LeanPool.MisereGames.Submission
 public import LeanPool.MisereGames.Tactic.DocAlias

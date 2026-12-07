@@ -28,6 +28,7 @@ public import LeanPool.StructuralGraphClasses.Split
 public import LeanPool.StructuralGraphClasses.SplitDecomposition
 public import LeanPool.StructuralGraphClasses.SplitExtension
 public import LeanPool.StructuralGraphClasses.SplitObstructions
+public import LeanPool.StructuralGraphClasses.Submission
 public import LeanPool.StructuralGraphClasses.Threshold
 public import LeanPool.StructuralGraphClasses.ThresholdCreation
 public import LeanPool.StructuralGraphClasses.ThresholdSteps

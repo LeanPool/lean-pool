@@ -29,3 +29,4 @@ public import LeanPool.QuadraticIterates.Mathlib.GroupTheory.RegularWreathProduc
 public import LeanPool.QuadraticIterates.Mathlib.NumberTheory.Moebius
 public import LeanPool.QuadraticIterates.Mathlib.RingTheory.MoebiusFactor
 public import LeanPool.QuadraticIterates.Mathlib.RingTheory.UniqueFactorizationDomain
+public import LeanPool.QuadraticIterates.Submission

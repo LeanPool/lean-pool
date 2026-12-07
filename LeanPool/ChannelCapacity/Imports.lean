@@ -17,3 +17,4 @@ public import LeanPool.ChannelCapacity.Finite
 public import LeanPool.ChannelCapacity.KernelCompositionKullbackLeibler
 public import LeanPool.ChannelCapacity.NonDegeneracy
 public import LeanPool.ChannelCapacity.StrictConcavity
+public import LeanPool.ChannelCapacity.Submission

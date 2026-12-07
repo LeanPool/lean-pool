@@ -10,3 +10,4 @@ public import LeanPool.Erdos403
 public import LeanPool.Erdos403.Basic
 public import LeanPool.Erdos403.FactBase
 public import LeanPool.Erdos403.Sharp
+public import LeanPool.Erdos403.Submission

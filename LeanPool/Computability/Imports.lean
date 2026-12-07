@@ -12,4 +12,5 @@ public import LeanPool.Computability.AutGrp
 public import LeanPool.Computability.Encoding
 public import LeanPool.Computability.Jump
 public import LeanPool.Computability.Oracle
+public import LeanPool.Computability.Submission
 public import LeanPool.Computability.TuringDegree

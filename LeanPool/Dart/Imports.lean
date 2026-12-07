@@ -996,3 +996,4 @@ public import LeanPool.Dart.RingTheorems.T52
 public import LeanPool.Dart.RingTheorems.T523
 public import LeanPool.Dart.RingTheorems.T65
 public import LeanPool.Dart.RingTheorems.T8
+public import LeanPool.Dart.Submission

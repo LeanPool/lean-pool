@@ -15,3 +15,4 @@ public import LeanPool.StableMatching.Examples
 public import LeanPool.StableMatching.Impossibility
 public import LeanPool.StableMatching.Lattice
 public import LeanPool.StableMatching.Optimality
+public import LeanPool.StableMatching.Submission

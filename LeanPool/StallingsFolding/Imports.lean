@@ -13,3 +13,4 @@ public import LeanPool.StallingsFolding.Folding
 public import LeanPool.StallingsFolding.InverseAutomaton
 public import LeanPool.StallingsFolding.Recognizer
 public import LeanPool.StallingsFolding.Restriction
+public import LeanPool.StallingsFolding.Submission

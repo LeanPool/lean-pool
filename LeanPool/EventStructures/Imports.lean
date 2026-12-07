@@ -15,4 +15,5 @@ public import LeanPool.EventStructures.Log
 public import LeanPool.EventStructures.Path
 public import LeanPool.EventStructures.Replay
 public import LeanPool.EventStructures.Rollback
+public import LeanPool.EventStructures.Submission
 public import LeanPool.EventStructures.Trace

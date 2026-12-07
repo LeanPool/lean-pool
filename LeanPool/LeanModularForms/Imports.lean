@@ -148,6 +148,7 @@ public import LeanPool.LeanModularForms.Modularforms.Upperhalfplane
 public import LeanPool.LeanModularForms.SpherePacking.CuspDecay
 public import LeanPool.LeanModularForms.SpherePacking.PhiHolomorphic
 public import LeanPool.LeanModularForms.SpherePacking.ViazovskaMagicFunction
+public import LeanPool.LeanModularForms.Submission
 public import LeanPool.LeanModularForms.ValenceFormula.Boundary.Basic
 public import LeanPool.LeanModularForms.ValenceFormula.Boundary.Bounds
 public import LeanPool.LeanModularForms.ValenceFormula.Boundary.Smooth

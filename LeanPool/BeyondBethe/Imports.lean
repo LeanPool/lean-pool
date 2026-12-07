@@ -714,3 +714,4 @@ public import LeanPool.BeyondBethe.Complexitylib.SAT.ThreeSAT
 public import LeanPool.BeyondBethe.Complexitylib.SAT.ThreeSAT.Syntax
 public import LeanPool.BeyondBethe.Complexitylib.SAT.Verifier
 public import LeanPool.BeyondBethe.Solution
+public import LeanPool.BeyondBethe.Submission

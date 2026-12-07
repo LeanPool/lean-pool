@@ -9,3 +9,4 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.RamanujanNagell
 public import LeanPool.RamanujanNagell.Basic
 public import LeanPool.RamanujanNagell.Helpers
+public import LeanPool.RamanujanNagell.Submission

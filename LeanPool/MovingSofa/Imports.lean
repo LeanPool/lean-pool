@@ -75,3 +75,4 @@ public import LeanPool.MovingSofa.GerverSofa.KernelOnly.PartE.FastIntervals
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.PartE.FixedPointResiduals
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.PartE.ReplayData
 public import LeanPool.MovingSofa.KernelCertificate
+public import LeanPool.MovingSofa.Submission

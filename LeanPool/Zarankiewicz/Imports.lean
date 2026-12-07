@@ -14,3 +14,4 @@ public import LeanPool.Zarankiewicz.Fano
 public import LeanPool.Zarankiewicz.Graph
 public import LeanPool.Zarankiewicz.Incidence
 public import LeanPool.Zarankiewicz.ProjectivePlane
+public import LeanPool.Zarankiewicz.Submission

@@ -7,3 +7,4 @@ module  -- shake: keep-all --deprecated_module: ignore
 
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.MaxFlowMinCut
+public import LeanPool.MaxFlowMinCut.Submission

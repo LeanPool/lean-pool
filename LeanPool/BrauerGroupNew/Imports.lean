@@ -80,6 +80,7 @@ public import LeanPool.BrauerGroupNew.Subfield.FiniteDimensional
 public import LeanPool.BrauerGroupNew.Subfield.Separable
 public import LeanPool.BrauerGroupNew.Subfield.Splitting
 public import LeanPool.BrauerGroupNew.Subfield.Subfield
+public import LeanPool.BrauerGroupNew.Submission
 public import LeanPool.BrauerGroupNew.ToSecond
 public import LeanPool.BrauerGroupNew.TwoSidedIdeal
 public import LeanPool.BrauerGroupNew.Wedderburn

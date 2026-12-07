@@ -134,6 +134,7 @@ public import LeanPool.ClassificationOfSurfaces.SphereCarrierGeometry
 public import LeanPool.ClassificationOfSurfaces.SphereHemisphere
 public import LeanPool.ClassificationOfSurfaces.SphereQuotientHomeomorph
 public import LeanPool.ClassificationOfSurfaces.StrongVertexStar
+public import LeanPool.ClassificationOfSurfaces.Submission
 public import LeanPool.ClassificationOfSurfaces.Surface
 public import LeanPool.ClassificationOfSurfaces.Topology.InvarianceOfDomain
 public import LeanPool.ClassificationOfSurfaces.TriangleCell

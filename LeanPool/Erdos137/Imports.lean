@@ -20,4 +20,5 @@ public import LeanPool.Erdos137.SexticCrude
 public import LeanPool.Erdos137.SmoothRefinement
 public import LeanPool.Erdos137.SpliceFiniteness
 public import LeanPool.Erdos137.SquarefreeCapacity
+public import LeanPool.Erdos137.Submission
 public import LeanPool.Erdos137.TaoPoint

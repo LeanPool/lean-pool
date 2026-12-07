@@ -24,4 +24,5 @@ public import LeanPool.Egrs75.MuFinish
 public import LeanPool.Egrs75.Reduction
 public import LeanPool.Egrs75.RoundUp
 public import LeanPool.Egrs75.SeedWindow
+public import LeanPool.Egrs75.Submission
 public import LeanPool.Egrs75.SubtractBranch

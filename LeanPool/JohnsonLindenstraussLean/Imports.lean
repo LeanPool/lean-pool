@@ -18,4 +18,5 @@ public import LeanPool.JohnsonLindenstraussLean.QJL
 public import LeanPool.JohnsonLindenstraussLean.QJLDistortion
 public import LeanPool.JohnsonLindenstraussLean.Rotation
 public import LeanPool.JohnsonLindenstraussLean.SquaredGaussian
+public import LeanPool.JohnsonLindenstraussLean.Submission
 public import LeanPool.JohnsonLindenstraussLean.Verify

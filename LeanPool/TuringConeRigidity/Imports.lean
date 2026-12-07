@@ -878,6 +878,7 @@ public import LeanPool.TuringConeRigidity.SetModels.ValidFirstUncountable
 public import LeanPool.TuringConeRigidity.SetModels.WeakNameAvoidance
 public import LeanPool.TuringConeRigidity.SetModels.WeakNameDifference
 public import LeanPool.TuringConeRigidity.SetModels.WeakRealDescent
+public import LeanPool.TuringConeRigidity.Submission
 public import LeanPool.TuringConeRigidity.Syntax.AtomicCertificate
 public import LeanPool.TuringConeRigidity.Syntax.AtomicDecisionFormula
 public import LeanPool.TuringConeRigidity.Syntax.AtomicDefinability

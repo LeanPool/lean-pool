@@ -33,6 +33,7 @@ public import LeanPool.BollobasNikiforov.Spectral.Gram
 public import LeanPool.BollobasNikiforov.Spectral.Interlace
 public import LeanPool.BollobasNikiforov.Spectral.Perron
 public import LeanPool.BollobasNikiforov.Spectral.Weighted
+public import LeanPool.BollobasNikiforov.Submission
 public import LeanPool.BollobasNikiforov.TN.Basic
 public import LeanPool.BollobasNikiforov.TN.Convex
 public import LeanPool.BollobasNikiforov.TN.Truncated

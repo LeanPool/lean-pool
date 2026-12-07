@@ -1072,6 +1072,7 @@ public import LeanPool.DavisKahan.Palomar
 public import LeanPool.DavisKahan.Palomar.DKSectionTwo
 public import LeanPool.DavisKahan.Palomar.DKSectionTwo.SolutionPrelude
 public import LeanPool.DavisKahan.Solution
+public import LeanPool.DavisKahan.Submission
 public import LeanPool.DavisKahan.TauCeti
 public import LeanPool.DavisKahan.TauCeti.Analysis
 public import LeanPool.DavisKahan.TauCeti.Analysis.Calculus

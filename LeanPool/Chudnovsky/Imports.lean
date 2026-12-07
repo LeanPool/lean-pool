@@ -39,4 +39,5 @@ public import LeanPool.Chudnovsky.SingularModuli.ModularPolynomialZ
 public import LeanPool.Chudnovsky.SingularModuli.QuadraticPoints
 public import LeanPool.Chudnovsky.SingularModuli.Rationality
 public import LeanPool.Chudnovsky.SingularModuli.Valence
+public import LeanPool.Chudnovsky.Submission
 public import LeanPool.Chudnovsky.WeierstrassMore

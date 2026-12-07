@@ -11,3 +11,4 @@ public import LeanPool.Puiseux.AlgClosed
 public import LeanPool.Puiseux.Algebraic
 public import LeanPool.Puiseux.Basic
 public import LeanPool.Puiseux.HenselSplitting
+public import LeanPool.Puiseux.Submission

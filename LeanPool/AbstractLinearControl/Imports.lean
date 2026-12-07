@@ -19,4 +19,5 @@ public import LeanPool.AbstractLinearControl.Examples.ExoticMean
 public import LeanPool.AbstractLinearControl.Examples.FinitePNotZeroClass
 public import LeanPool.AbstractLinearControl.Examples.NoRepresentation
 public import LeanPool.AbstractLinearControl.Examples.Periodization
+public import LeanPool.AbstractLinearControl.Submission
 public import LeanPool.AbstractLinearControl.ZeroClass

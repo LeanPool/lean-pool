@@ -25,6 +25,7 @@ public import LeanPool.RigidDescent.Holim.Basic
 public import LeanPool.RigidDescent.Paper.Sec2
 public import LeanPool.RigidDescent.Paper.Sec3
 public import LeanPool.RigidDescent.Paper.Sec4
+public import LeanPool.RigidDescent.Submission
 public import LeanPool.RigidDescent.TheoremA
 public import LeanPool.RigidDescent.Towers.AddCommGrp
 public import LeanPool.RigidDescent.Towers.Basic

@@ -40,6 +40,7 @@ public import LeanPool.InteractionCombinators.Reduction.StrongConfluence
 public import LeanPool.InteractionCombinators.Reduction.StrongConfluenceE
 public import LeanPool.InteractionCombinators.Reduction.StrongConfluenceNoReduced
 public import LeanPool.InteractionCombinators.Results
+public import LeanPool.InteractionCombinators.Submission
 public import LeanPool.InteractionCombinators.Text.EquivAdd
 public import LeanPool.InteractionCombinators.Text.Instance
 public import LeanPool.InteractionCombinators.Text.NetLemmas

@@ -7,4 +7,5 @@ module  -- shake: keep-all --deprecated_module: ignore
 
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.Turan3
+public import LeanPool.Turan3.Submission
 public import LeanPool.Turan3.Turans3rdProof

@@ -21,4 +21,5 @@ public import LeanPool.MetricCodes.Representation
 public import LeanPool.MetricCodes.Rigidity
 public import LeanPool.MetricCodes.RootComplex
 public import LeanPool.MetricCodes.SpectralDecomposition
+public import LeanPool.MetricCodes.Submission
 public import LeanPool.MetricCodes.Weyl

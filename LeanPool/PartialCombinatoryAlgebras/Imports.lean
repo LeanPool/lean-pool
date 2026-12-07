@@ -13,3 +13,4 @@ public import LeanPool.PartialCombinatoryAlgebras.FreeCombinatoryAlgebra
 public import LeanPool.PartialCombinatoryAlgebras.GraphModel
 public import LeanPool.PartialCombinatoryAlgebras.PartialCombinatoryAlgebra
 public import LeanPool.PartialCombinatoryAlgebras.Programming
+public import LeanPool.PartialCombinatoryAlgebras.Submission

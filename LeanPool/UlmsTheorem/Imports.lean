@@ -17,6 +17,7 @@ public import LeanPool.UlmsTheorem.PGroups.Subgroups
 public import LeanPool.UlmsTheorem.PGroups.UlmInvariants
 public import LeanPool.UlmsTheorem.PGroups.UlmSubgroups
 public import LeanPool.UlmsTheorem.Regression
+public import LeanPool.UlmsTheorem.Submission
 public import LeanPool.UlmsTheorem.Ulm.Classification
 public import LeanPool.UlmsTheorem.Ulm.Extension
 public import LeanPool.UlmsTheorem.Ulm.Invariance

@@ -9,3 +9,4 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.RootSystem
 public import LeanPool.RootSystem.An
 public import LeanPool.RootSystem.BCn
+public import LeanPool.RootSystem.Submission

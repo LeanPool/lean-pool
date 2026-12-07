@@ -26,6 +26,7 @@ public import LeanPool.MacMahon.Partitions
 public import LeanPool.MacMahon.PhysicalClassification
 public import LeanPool.MacMahon.Rotations
 public import LeanPool.MacMahon.Structure
+public import LeanPool.MacMahon.Submission
 public import LeanPool.MacMahon.Theorems
 public import LeanPool.MacMahon.Types
 public import LeanPool.MacMahon.Witness

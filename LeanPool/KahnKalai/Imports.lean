@@ -13,3 +13,4 @@ public import LeanPool.KahnKalai.Covering
 public import LeanPool.KahnKalai.DoubleCount
 public import LeanPool.KahnKalai.Numeric
 public import LeanPool.KahnKalai.ParkPham
+public import LeanPool.KahnKalai.Submission

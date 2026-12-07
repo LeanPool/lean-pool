@@ -17,6 +17,7 @@ status: verified
 provenance: human
 main_declarations:
 - CategoryTheory.FactorizationSystemCharacterization
+- CategoryTheory.factorization_iso_is_unique_slice
 main_results:
 - declaration: CategoryTheory.FactorizationSystem
   informal: Defines factorization systems on a category with specified left and right
@@ -29,6 +30,9 @@ main_results:
     diagonal fillers.
 - declaration: CategoryTheory.right_orthogonal_complement
   informal: Defines the right orthogonal complement of a morphism property.
+- declaration: CategoryTheory.factorization_iso_is_unique_slice
+  informal: The intermediate factorizations of a morphism in the slice have a unique
+    isomorphism commuting with the structure maps.
 tags:
 - category-theory
 - factorization-systems

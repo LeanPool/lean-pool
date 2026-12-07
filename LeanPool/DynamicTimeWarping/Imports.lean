@@ -16,3 +16,4 @@ public import LeanPool.DynamicTimeWarping.Path
 public import LeanPool.DynamicTimeWarping.PathLength
 public import LeanPool.DynamicTimeWarping.Properties
 public import LeanPool.DynamicTimeWarping.Recurrence
+public import LeanPool.DynamicTimeWarping.Submission

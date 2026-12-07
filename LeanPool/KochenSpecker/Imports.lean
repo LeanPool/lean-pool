@@ -11,4 +11,5 @@ public import LeanPool.KochenSpecker.Cabello18
 public import LeanPool.KochenSpecker.Checker
 public import LeanPool.KochenSpecker.Main
 public import LeanPool.KochenSpecker.Peres33
+public import LeanPool.KochenSpecker.Submission
 public import LeanPool.KochenSpecker.Valuation

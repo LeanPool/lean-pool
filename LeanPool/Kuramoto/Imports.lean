@@ -13,5 +13,6 @@ public import LeanPool.Kuramoto.Frontier
 public import LeanPool.Kuramoto.GradientFlow
 public import LeanPool.Kuramoto.Hebbian
 public import LeanPool.Kuramoto.OrderParameter
+public import LeanPool.Kuramoto.Submission
 public import LeanPool.Kuramoto.Weighted
 public import LeanPool.Kuramoto.WitnessGeometry

@@ -15,3 +15,4 @@ public import LeanPool.Superorthogonality.LeanSuperorthogonality.Defs
 public import LeanPool.Superorthogonality.LeanSuperorthogonality.MainTheorem
 public import LeanPool.Superorthogonality.LeanSuperorthogonality.PointwiseEstimate
 public import LeanPool.Superorthogonality.Solution
+public import LeanPool.Superorthogonality.Submission

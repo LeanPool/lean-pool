@@ -21,5 +21,6 @@ public import LeanPool.SteinEquidissection.SideGraph
 public import LeanPool.SteinEquidissection.Sides
 public import LeanPool.SteinEquidissection.Specialization
 public import LeanPool.SteinEquidissection.Square
+public import LeanPool.SteinEquidissection.Submission
 public import LeanPool.SteinEquidissection.Triangle
 public import LeanPool.SteinEquidissection.Valued

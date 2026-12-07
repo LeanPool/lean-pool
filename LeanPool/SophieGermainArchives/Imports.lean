@@ -16,3 +16,4 @@ public import LeanPool.SophieGermainArchives.NumberTheory.Fr9115Arithmetic
 public import LeanPool.SophieGermainArchives.NumberTheory.Naf4073Gersonides
 public import LeanPool.SophieGermainArchives.NumberTheory.Naf4073Note
 public import LeanPool.SophieGermainArchives.NumberTheory.Naf4073Triangular
+public import LeanPool.SophieGermainArchives.Submission

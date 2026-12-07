@@ -34,5 +34,6 @@ public import LeanPool.ReadL1.Poly
 public import LeanPool.ReadL1.PolyNorm
 public import LeanPool.ReadL1.Projection
 public import LeanPool.ReadL1.QPoly
+public import LeanPool.ReadL1.Submission
 public import LeanPool.ReadL1.Theorem7
 public import LeanPool.ReadL1.Theorem7Prep

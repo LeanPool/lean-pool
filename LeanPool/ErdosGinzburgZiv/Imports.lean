@@ -189,4 +189,5 @@ public import LeanPool.ErdosGinzburgZiv.EGZ.ZeroSum.DimensionOne
 public import LeanPool.ErdosGinzburgZiv.EGZ.ZeroSum.Multiplicity
 public import LeanPool.ErdosGinzburgZiv.ErdosGinzburgZivPrime
 public import LeanPool.ErdosGinzburgZiv.Solution
+public import LeanPool.ErdosGinzburgZiv.Submission
 public import LeanPool.ErdosGinzburgZiv.ZakharovTheorem12

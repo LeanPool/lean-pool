@@ -102,6 +102,7 @@ public import LeanPool.NoncommutativeAMGM.SliceQuadraturePositivity
 public import LeanPool.NoncommutativeAMGM.SliceSubstitution
 public import LeanPool.NoncommutativeAMGM.SpectralLower
 public import LeanPool.NoncommutativeAMGM.StrengthenedLowerBound
+public import LeanPool.NoncommutativeAMGM.Submission
 public import LeanPool.NoncommutativeAMGM.SymmetricSums
 public import LeanPool.NoncommutativeAMGM.UnitCircleLift
 public import LeanPool.NoncommutativeAMGM.ZeroSlice

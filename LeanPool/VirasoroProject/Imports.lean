@@ -21,6 +21,7 @@ public import LeanPool.VirasoroProject.LieAlgebraRepresentationOfBasis
 public import LeanPool.VirasoroProject.LieCohomologySmallDegree
 public import LeanPool.VirasoroProject.LieVerma
 public import LeanPool.VirasoroProject.SectionSES
+public import LeanPool.VirasoroProject.Submission
 public import LeanPool.VirasoroProject.Sugawara
 public import LeanPool.VirasoroProject.ToMathlib
 public import LeanPool.VirasoroProject.ToMathlib.Algebra

@@ -66,6 +66,7 @@ public import LeanPool.CutoffRigidity.EuclideanL2Translations
 public import LeanPool.CutoffRigidity.EuclideanMollificationStrongLimit
 public import LeanPool.CutoffRigidity.EuclideanMollifiedCompactness
 public import LeanPool.CutoffRigidity.EuclideanWeakHessianEstimates
+public import LeanPool.CutoffRigidity.FiberNorm
 public import LeanPool.CutoffRigidity.FirstEigenspaceAffineCoordinates
 public import LeanPool.CutoffRigidity.Friedrichs.ChartCoefficients
 public import LeanPool.CutoffRigidity.Friedrichs.ChartEnergy
@@ -210,6 +211,7 @@ public import LeanPool.CutoffRigidity.RiemannianSplitting.RiemannianParallelPair
 public import LeanPool.CutoffRigidity.RiemannianSplitting.RiemannianTangentMetricMap
 public import LeanPool.CutoffRigidity.RiemannianSplitting.Statements
 public import LeanPool.CutoffRigidity.SmoothPoincare
+public import LeanPool.CutoffRigidity.Submission
 public import LeanPool.CutoffRigidity.SymmetricOperatorDenseRange
 public import LeanPool.CutoffRigidity.WeakDerivativeMollification
 public import LeanPool.CutoffRigidity.WeakGradientEnergyTest

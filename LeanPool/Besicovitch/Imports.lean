@@ -105,4 +105,5 @@ public import LeanPool.Besicovitch.SixPoint.SiblingTriangle
 public import LeanPool.Besicovitch.SixPoint.WeightedFailure
 public import LeanPool.Besicovitch.SixPoint.WeightedReduction
 public import LeanPool.Besicovitch.Statement
+public import LeanPool.Besicovitch.Submission
 public import LeanPool.Besicovitch.Topology.ConnectedComponent

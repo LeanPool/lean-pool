@@ -37,3 +37,4 @@ public import LeanPool.WhiteheadTheorem.Shapes.MappingCylinder
 public import LeanPool.WhiteheadTheorem.Shapes.Maps
 public import LeanPool.WhiteheadTheorem.Shapes.Pushout
 public import LeanPool.WhiteheadTheorem.Shapes.UnitInterval
+public import LeanPool.WhiteheadTheorem.Submission

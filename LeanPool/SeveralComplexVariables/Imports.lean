@@ -169,3 +169,4 @@ public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.ZeroSets.
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.ZeroSets.Local
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.ZeroSets.Persistence
 public import LeanPool.SeveralComplexVariables.Solution
+public import LeanPool.SeveralComplexVariables.Submission

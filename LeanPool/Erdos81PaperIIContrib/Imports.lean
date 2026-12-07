@@ -8,3 +8,4 @@ module  -- shake: keep-all --deprecated_module: ignore
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.Erdos81PaperIIContrib
 public import LeanPool.Erdos81PaperIIContrib.Chordal
+public import LeanPool.Erdos81PaperIIContrib.Submission

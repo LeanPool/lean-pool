@@ -29,5 +29,6 @@ public import LeanPool.BakerLinearForms.SchneiderLangVanishingIneq
 public import LeanPool.BakerLinearForms.SiegelSmallValues
 public import LeanPool.BakerLinearForms.SiegelSmallValuesOfCount
 public import LeanPool.BakerLinearForms.SiegelSmallValuesParameters
+public import LeanPool.BakerLinearForms.Submission
 public import LeanPool.BakerLinearForms.TaylorCoeffForms
 public import LeanPool.BakerLinearForms.TaylorTailLe

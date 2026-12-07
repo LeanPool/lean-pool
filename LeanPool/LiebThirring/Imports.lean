@@ -187,6 +187,7 @@ public import LeanPool.LiebThirring.Kinetic.PauliStateConditional
 public import LeanPool.LiebThirring.Kinetic.Permutation
 public import LeanPool.LiebThirring.Kinetic.RuminCoefficient
 public import LeanPool.LiebThirring.Kinetic.RuminIntegration
+public import LeanPool.LiebThirring.Submission
 public import LeanPool.LiebThirring.Theorems.Baxter
 public import LeanPool.LiebThirring.Theorems.KineticEnergySchwartz
 public import LeanPool.LiebThirring.Theorems.KineticLiebThirring

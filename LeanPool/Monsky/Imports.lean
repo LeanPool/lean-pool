@@ -17,4 +17,5 @@ public import LeanPool.Monsky.SegmentCounting
 public import LeanPool.Monsky.SegmentTriangle
 public import LeanPool.Monsky.SimplexBasic
 public import LeanPool.Monsky.Square
+public import LeanPool.Monsky.Submission
 public import LeanPool.Monsky.TriangleCorollary

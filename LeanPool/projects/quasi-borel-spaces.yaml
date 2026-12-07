@@ -18,6 +18,8 @@ main_declarations:
 - QuasiBorelSpace
 - OmegaQuasiBorelSpace
 - QuasiBorelSpace.ProbabilityMeasure
+- QuasiBorelHom.curry_uncurry
+- QuasiBorelHom.uncurry_curry
 main_results:
 - declaration: QuasiBorelSpace
   informal: Defines a quasi-Borel space as a type with a set of random variables closed
@@ -31,6 +33,11 @@ main_results:
 - declaration: QuasiBorelSpace.ProbabilityMeasure
   informal: Defines the probability-measure monad on quasi-Borel spaces by quotienting
     pre-probability measures by integral equivalence.
+- declaration: QuasiBorelHom.curry_uncurry
+  informal: Currying after uncurrying recovers a map into the quasi-Borel exponential.
+- declaration: QuasiBorelHom.uncurry_curry
+  informal: Uncurrying after currying recovers a map from a product of quasi-Borel
+    spaces.
 tags:
 - probability
 - category-theory

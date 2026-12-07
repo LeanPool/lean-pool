@@ -14,3 +14,4 @@ public import LeanPool.Burkholder.Majorants.MajorantPG2
 public import LeanPool.Burkholder.Majorants.MajorantPL2
 public import LeanPool.Burkholder.Majorants.PowerCalculus
 public import LeanPool.Burkholder.MartingaleTransforms
+public import LeanPool.Burkholder.Submission

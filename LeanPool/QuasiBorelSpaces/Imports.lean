@@ -63,6 +63,7 @@ public import LeanPool.QuasiBorelSpaces.RoseTree.Basic
 public import LeanPool.QuasiBorelSpaces.RoseTree.Defs
 public import LeanPool.QuasiBorelSpaces.SeparatesPoints
 public import LeanPool.QuasiBorelSpaces.Sigma
+public import LeanPool.QuasiBorelSpaces.Submission
 public import LeanPool.QuasiBorelSpaces.Subtype
 public import LeanPool.QuasiBorelSpaces.Sum
 public import LeanPool.QuasiBorelSpaces.UnitInterval

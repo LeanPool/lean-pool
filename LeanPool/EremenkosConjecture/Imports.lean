@@ -215,6 +215,7 @@ public import LeanPool.EremenkosConjecture.ScaffoldingRealEstimates
 public import LeanPool.EremenkosConjecture.ScaffoldingReturnMap
 public import LeanPool.EremenkosConjecture.ScaffoldingStability
 public import LeanPool.EremenkosConjecture.SquareChainNeighbourhood
+public import LeanPool.EremenkosConjecture.Submission
 public import LeanPool.EremenkosConjecture.Theorem71Equicont
 public import LeanPool.EremenkosConjecture.UnboundedIterateStability
 public import LeanPool.EremenkosConjecture.UniformAmbientExtension

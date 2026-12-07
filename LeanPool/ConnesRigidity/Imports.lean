@@ -105,3 +105,4 @@ public import LeanPool.ConnesRigidity.Paper.Section6.QuotientModuleTransport
 public import LeanPool.ConnesRigidity.Paper.Section7
 public import LeanPool.ConnesRigidity.Paper.Section7.TheoremACompletion
 public import LeanPool.ConnesRigidity.Porting.CoreTransfer
+public import LeanPool.ConnesRigidity.Submission

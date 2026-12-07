@@ -28,6 +28,7 @@ status: verified
 provenance: mix
 main_declarations:
 - LeanStationaryHarmonicMaps.StationaryHarmonicMap.StationaryW12LocMap
+- LeanStationaryHarmonicMaps.StationaryHarmonicMap.stationarySobolevMonotonicityFormula_euclidean
 main_results:
 - declaration: LeanStationaryHarmonicMaps.StationaryHarmonicMap.StationaryW12LocMap
   informal: 'The public input package: a domain-variation stationary `W^{1,2}_{loc}`
@@ -46,6 +47,9 @@ main_results:
   informal: 'Componentwise convenience wrapper: the same monotonicity inequality stated
     directly from the local `L^2`, measurability, weak-gradient, and first-variation
     hypotheses, without first constructing the witness package.'
+- declaration: LeanStationaryHarmonicMaps.StationaryHarmonicMap.stationarySobolevMonotonicityFormula_euclidean
+  informal: Stationary Sobolev maps satisfy the Euclidean monotonicity formula for
+    the scaled Dirichlet energy.
 tags:
 - analysis
 - pde

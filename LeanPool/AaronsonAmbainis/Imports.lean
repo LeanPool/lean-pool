@@ -80,6 +80,7 @@ public import LeanPool.AaronsonAmbainis.Row.Markov
 public import LeanPool.AaronsonAmbainis.Row.Sensitivity
 public import LeanPool.AaronsonAmbainis.RowDefs
 public import LeanPool.AaronsonAmbainis.Statements
+public import LeanPool.AaronsonAmbainis.Submission
 public import LeanPool.AaronsonAmbainis.TwoSided.AllPairs
 public import LeanPool.AaronsonAmbainis.TwoSided.AllPairsCore
 public import LeanPool.AaronsonAmbainis.TwoSided.Antipodal

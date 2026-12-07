@@ -2712,6 +2712,7 @@ public import LeanPool.Collatz.Residue
 public import LeanPool.Collatz.RozierTerracolParadox
 public import LeanPool.Collatz.StoppingDist
 public import LeanPool.Collatz.StoppingTime
+public import LeanPool.Collatz.Submission
 public import LeanPool.Collatz.TaoSyracuseValuation
 public import LeanPool.Collatz.Terras
 public import LeanPool.Collatz.TerrasD

@@ -12,3 +12,4 @@ public import LeanPool.FactorizationSystems.Characterization
 public import LeanPool.FactorizationSystems.Examples
 public import LeanPool.FactorizationSystems.OrthogonalComplements
 public import LeanPool.FactorizationSystems.Orthogonality
+public import LeanPool.FactorizationSystems.Submission

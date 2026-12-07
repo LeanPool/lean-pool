@@ -155,3 +155,4 @@ public import LeanPool.DomainTheory.Neighborhood.Theorem69
 public import LeanPool.DomainTheory.Neighborhood.Theorem74
 public import LeanPool.DomainTheory.Neighborhood.Theorem75
 public import LeanPool.DomainTheory.Neighborhood.Theorem76
+public import LeanPool.DomainTheory.Submission

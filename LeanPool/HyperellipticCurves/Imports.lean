@@ -196,3 +196,4 @@ public import LeanPool.HyperellipticCurves.Specialization.CpZeros
 public import LeanPool.HyperellipticCurves.Specialization.DiskPointSum
 public import LeanPool.HyperellipticCurves.Specialization.FiberSum
 public import LeanPool.HyperellipticCurves.Specialization.Pointwise
+public import LeanPool.HyperellipticCurves.Submission

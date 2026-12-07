@@ -21,6 +21,7 @@ public import LeanPool.Erdos132ConvexK3.MetricDichotomy
 public import LeanPool.Erdos132ConvexK3.Penultimate
 public import LeanPool.Erdos132ConvexK3.RegressionWitnesses
 public import LeanPool.Erdos132ConvexK3.ResidualBounds
+public import LeanPool.Erdos132ConvexK3.Submission
 public import LeanPool.Erdos132ConvexK3.TailClosure
 public import LeanPool.Erdos132ConvexK3.TerminalCage
 public import LeanPool.Erdos132ConvexK3.TerminalColorClosure

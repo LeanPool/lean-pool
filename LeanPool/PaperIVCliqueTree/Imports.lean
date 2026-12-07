@@ -21,6 +21,7 @@ public import LeanPool.PaperIVCliqueTree.Maximal
 public import LeanPool.PaperIVCliqueTree.MaximalBridge
 public import LeanPool.PaperIVCliqueTree.PEO
 public import LeanPool.PaperIVCliqueTree.Separator
+public import LeanPool.PaperIVCliqueTree.Submission
 public import LeanPool.PaperIVCliqueTree.SubtreeHelly
 public import LeanPool.PaperIVCliqueTree.SubtreeRepresentation
 public import LeanPool.PaperIVCliqueTree.TreeDecomposition

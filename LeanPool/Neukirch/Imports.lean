@@ -9,3 +9,4 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.Neukirch
 public import LeanPool.Neukirch.ExtensionOfDedekindDomains
 public import LeanPool.Neukirch.HilbertRamificationTheory
+public import LeanPool.Neukirch.Submission

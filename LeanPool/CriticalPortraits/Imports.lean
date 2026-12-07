@@ -14,4 +14,5 @@ public import LeanPool.CriticalPortraits.Denominator
 public import LeanPool.CriticalPortraits.Forward
 public import LeanPool.CriticalPortraits.Injectivity
 public import LeanPool.CriticalPortraits.Portraits
+public import LeanPool.CriticalPortraits.Submission
 public import LeanPool.CriticalPortraits.Surjectivity

@@ -24,3 +24,4 @@ public import LeanPool.Lean4GlCoalgebras.Split.Game
 public import LeanPool.Lean4GlCoalgebras.Split.Proof
 public import LeanPool.Lean4GlCoalgebras.Split.ProofTransformations
 public import LeanPool.Lean4GlCoalgebras.Split.Soundness
+public import LeanPool.Lean4GlCoalgebras.Submission

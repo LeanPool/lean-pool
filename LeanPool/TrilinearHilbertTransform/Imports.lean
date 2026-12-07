@@ -127,4 +127,5 @@ public import LeanPool.TrilinearHilbertTransform.Auto.Sec163SummingUpdateLevels.
 public import LeanPool.TrilinearHilbertTransform.Auto.Sec163SummingUpdateLevels.RetainedNumericExp
 public import LeanPool.TrilinearHilbertTransform.Auto.Sec163SummingUpdateLevels.Setup
 public import LeanPool.TrilinearHilbertTransform.Defs
+public import LeanPool.TrilinearHilbertTransform.Submission
 public import LeanPool.TrilinearHilbertTransform.Theorems

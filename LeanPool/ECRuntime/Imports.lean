@@ -72,6 +72,7 @@ public import LeanPool.ECRuntime.StrictMonotoneRLS
 public import LeanPool.ECRuntime.StrictMonotoneRLSEvenSharpCentered
 public import LeanPool.ECRuntime.StrictMonotoneRLSKernelSupport
 public import LeanPool.ECRuntime.StrictMonotoneRLSOddSharpCentered
+public import LeanPool.ECRuntime.Submission
 public import LeanPool.ECRuntime.TrajectoryFirstHittingTime
 public import LeanPool.ECRuntime.TrajectoryHittingTime
 public import LeanPool.ECRuntime.TrajectoryTruncation

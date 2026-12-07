@@ -229,6 +229,7 @@ public import LeanPool.FunctionSpaces.Rd.TriebelLizorkin.TriebelLizorkinAtoms
 public import LeanPool.FunctionSpaces.Rd.TriebelLizorkin.TriebelLizorkinDifferences
 public import LeanPool.FunctionSpaces.Rd.TriebelLizorkin.TriebelLizorkinDistributions
 public import LeanPool.FunctionSpaces.Rd.TriebelLizorkin.TriebelLizorkinLocalMeans
+public import LeanPool.FunctionSpaces.Submission
 public import LeanPool.FunctionSpaces.Torus.BesovInterpolation
 public import LeanPool.FunctionSpaces.Torus.BesovModuli
 public import LeanPool.FunctionSpaces.Torus.Coefficients

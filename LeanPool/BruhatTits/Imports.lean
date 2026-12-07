@@ -27,6 +27,7 @@ public import LeanPool.BruhatTits.Lattice.Construction
 public import LeanPool.BruhatTits.Lattice.Distance
 public import LeanPool.BruhatTits.Lattice.Quotient
 public import LeanPool.BruhatTits.Lattice.Transvect
+public import LeanPool.BruhatTits.Submission
 public import LeanPool.BruhatTits.Utils
 public import LeanPool.BruhatTits.Utils.GLSubmoduleAction
 public import LeanPool.BruhatTits.Utils.GraphAction

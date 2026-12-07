@@ -19,3 +19,4 @@ public import LeanPool.ArtinWedderburn.NiceIdeals
 public import LeanPool.ArtinWedderburn.NonUnitalToUnital
 public import LeanPool.ArtinWedderburn.PrimeRing
 public import LeanPool.ArtinWedderburn.SetProd
+public import LeanPool.ArtinWedderburn.Submission

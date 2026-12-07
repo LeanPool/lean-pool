@@ -17,6 +17,7 @@ public import LeanPool.EvensVenkov.Restriction
 public import LeanPool.EvensVenkov.Shapiro
 public import LeanPool.EvensVenkov.SignedTensor
 public import LeanPool.EvensVenkov.StandardResolution
+public import LeanPool.EvensVenkov.Submission
 public import LeanPool.EvensVenkov.SyzygyTower
 public import LeanPool.EvensVenkov.TensorContraction
 public import LeanPool.EvensVenkov.Transfer

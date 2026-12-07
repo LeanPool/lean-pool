@@ -19,6 +19,7 @@ public import LeanPool.LatinQuarter.Parity
 public import LeanPool.LatinQuarter.Rows
 public import LeanPool.LatinQuarter.Shifted
 public import LeanPool.LatinQuarter.SquareZero
+public import LeanPool.LatinQuarter.Submission
 public import LeanPool.LatinQuarter.Tags
 public import LeanPool.LatinQuarter.Textbook
 public import LeanPool.LatinQuarter.Vanishing
