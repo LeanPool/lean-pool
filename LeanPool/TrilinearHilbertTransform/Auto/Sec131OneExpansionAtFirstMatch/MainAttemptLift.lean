@@ -744,9 +744,11 @@ private theorem mainAttemptLift_stage_1 : MainAttemptLiftStage1Statement := by
     exact @mainAttemptLift_hcellcount κ c₀ D A bf fp l s d cs G j g dB H δc N Ny hNy hmodeK
       hmatched hbnd0 hNk
   expose_names
-  exact @mainAttemptLift_stage_2 κ c₀ D A bf fp l s d cs G j z g dB hdim δ ρ H δc N hδcN Ny hNy
-    coef lam γ dv θv σ β hγ hdv hσh hlam hB0 hw hψm ham hsfm hsf1 hqm hmodeK ham0 hoff hqle hqsum
-    hεMpos hεMinv hεMle hweights hcoefsum hcellcount
+  have estimate := @mainAttemptLift_stage_2 κ c₀ D A bf fp l s d cs G j z g dB hdim δ ρ H δc N
+      hδcN Ny hNy
+      coef lam γ dv θv σ β hγ hdv hσh hlam hB0 hw hψm ham hsfm hsf1 hqm hmodeK ham0 hoff hqle hqsum
+      hεMpos hεMinv hεMle hweights hcoefsum hcellcount
+  exact estimate
 
 
 open Classical in
@@ -945,9 +947,11 @@ theorem mainAttemptLift (κ : LocalKernelClass) (c₀ : ℕ) :
     · simp only [qf]; rw [Set.indicator_of_notMem hy, norm_zero]; exact hδc.le
   -- the primaries matched at `y`
   expose_names
-  exact @mainAttemptLift_stage_1 κ c₀ D A bf fp l s d cs hcs G j z g dB hdim δ hδ hδ' ρ H δc hδc N
-    hN0 hN hδcN Ny hNy coef lam γ dv θv σ β hγ hdv hcount hσh hsum hlam hB0 hw hwinv hψm ham hsfm
-    hsf1 hqm hmodeK ham0 hsred hoff hqle
+  have estimate := @mainAttemptLift_stage_1 κ c₀ D A bf fp l s d cs hcs G j z g dB hdim δ hδ hδ'
+      ρ H δc hδc N
+      hN0 hN hδcN Ny hNy coef lam γ dv θv σ β hγ hdv hcount hσh hsum hlam hB0 hw hwinv hψm ham hsfm
+      hsf1 hqm hmodeK ham0 hsred hoff hqle
+  exact estimate
 
 end ActiveSetup.BasicFamilies.FamParams
 
@@ -1154,25 +1158,24 @@ theorem le_modeStar (D dB : ℕ) {H δc N : ℝ} (k : ℝ) (hHed : 2 ≤ fp.Hed)
       have : (0 : ℝ) ≤ fp.K.potMax A.famVtxBound := Nat.cast_nonneg _
       linarith
     exact one_le_mul_of_one_le_of_one_le h1 h2
-  have! hM1N : N * (B * (4 * max 1 (4 * B / δc) + 1) ^ (4 * dB)) ≤ t2 := by
-    have! hNN : N * (B * (4 * max 1 (4 * B / δc) + 1) ^ (4 * dB)) ≤
-        (N + 1) * (Bm * (4 * max 1 (4 * Bm / δc) + 1) ^ (4 * dB)) :=
-      mul_le_mul (by linarith) hM1 (by positivity) (by linarith)
-    have! hNM : (0 : ℝ) ≤ (N + 1) * (Bm * (4 * max 1 (4 * Bm / δc) + 1) ^ (4 * dB)) := by
-      positivity
-    calc _ ≤ (N + 1) * (Bm * (4 * max 1 (4 * Bm / δc) + 1) ^ (4 * dB)) := hNN
-      _ ≤ (A.famVtxBound : ℝ) * (fp.K.potMax A.famVtxBound + 1) *
-            ((N + 1) * (Bm * (4 * max 1 (4 * Bm / δc) + 1) ^ (4 * dB))) :=
-          le_mul_of_one_le_left hNM hNg1
-      _ = t2 := by ring
-  have! hM11 : B * (4 * max 1 (4 * B / δc) + 1) ^ (4 * dB) ≤ t2 := by
-    have! hNM : (0 : ℝ) ≤ Bm * (4 * max 1 (4 * Bm / δc) + 1) ^ (4 * dB) := by positivity
-    calc _ ≤ Bm * (4 * max 1 (4 * Bm / δc) + 1) ^ (4 * dB) := hM1
-      _ ≤ (A.famVtxBound : ℝ) * (fp.K.potMax A.famVtxBound + 1) * (N + 1) *
-            (Bm * (4 * max 1 (4 * Bm / δc) + 1) ^ (4 * dB)) := by
-          refine le_mul_of_one_le_left hNM ?_
-          have : (1 : ℝ) ≤ N + 1 := by linarith
-          exact one_le_mul_of_one_le_of_one_le hNg1 this
+  let modeCount := B * (4 * max 1 (4 * B / δc) + 1) ^ (4 * dB)
+  let modeCap := Bm * (4 * max 1 (4 * Bm / δc) + 1) ^ (4 * dB)
+  let multiplicity : ℝ := A.famVtxBound * (fp.K.potMax A.famVtxBound + 1)
+  change modeCount ≤ modeCap at hM1
+  change 1 ≤ modeCap at hM1m
+  change 0 ≤ multiplicity at hNg
+  change 1 ≤ multiplicity at hNg1
+  have! hmode0 : 0 ≤ modeCount :=
+    mul_nonneg (zero_le_one.trans hB1) (pow_nonneg (zero_le_one.trans hbase) _)
+  have! hcap0 : 0 ≤ modeCap := zero_le_one.trans hM1m
+  have! hN1 : 1 ≤ N + 1 := by linarith only [hN0]
+  have! hNcap : N * modeCount ≤ (N + 1) * modeCap :=
+    mul_le_mul (le_add_of_nonneg_right zero_le_one) hM1 hmode0 (zero_le_one.trans hN1)
+  have! hM1N : N * modeCount ≤ t2 :=
+    hNcap.trans ((le_mul_of_one_le_left (mul_nonneg (zero_le_one.trans hN1) hcap0) hNg1).trans
+      (le_of_eq (mul_assoc multiplicity (N + 1) modeCap).symm))
+  have! hM11 : modeCount ≤ t2 :=
+    hM1.trans (le_mul_of_one_le_left hcap0 (one_le_mul_of_one_le_of_one_le hNg1 hN1))
   have! hparts :
       t1 ≤ t1 + t2 + t3 + t4 + t5 + t6 ∧
       t2 ≤ t1 + t2 + t3 + t4 + t5 + t6 ∧
@@ -1194,24 +1197,15 @@ theorem le_modeStar (D dB : ℕ) {H δc N : ℝ} (k : ℝ) (hHed : 2 ≤ fp.Hed)
       have : (0 : ℝ) ≤ 4 * (2 * dB + 1) * max 1 (4 * Bm / δc) := by positivity
       nlinarith only [hB1, hBB, this]
     exact this.trans hs3
-  · have : (A.famVtxBound : ℝ) * (fp.K.potMax A.famVtxBound + 1) *
-        (N * (B * (4 * max 1 (4 * B / δc) + 1) ^ (4 * dB))) ≤ t2 := by
-      have! hNN : N * (B * (4 * max 1 (4 * B / δc) + 1) ^ (4 * dB)) ≤
-          (N + 1) * (Bm * (4 * max 1 (4 * Bm / δc) + 1) ^ (4 * dB)) :=
-        mul_le_mul (by linarith) hM1 (by positivity) (by linarith)
-      calc _ ≤ (A.famVtxBound : ℝ) * (fp.K.potMax A.famVtxBound + 1) *
-            ((N + 1) * (Bm * (4 * max 1 (4 * Bm / δc) + 1) ^ (4 * dB))) :=
-            mul_le_mul_of_nonneg_left hNN hNg
-        _ = t2 := by ring
-    exact this.trans hs2
-  · have : (A.famVtxBound : ℝ) * (fp.K.potMax A.famVtxBound + 1) * N ≤ t2 := by
-      have! hNN : N ≤ (N + 1) * (Bm * (4 * max 1 (4 * Bm / δc) + 1) ^ (4 * dB)) := by
-        nlinarith only [hN0, hM1m]
-      calc _ ≤ (A.famVtxBound : ℝ) * (fp.K.potMax A.famVtxBound + 1) *
-            ((N + 1) * (Bm * (4 * max 1 (4 * Bm / δc) + 1) ^ (4 * dB))) :=
-            mul_le_mul_of_nonneg_left hNN hNg
-        _ = t2 := by ring
-    exact this.trans hs2
+  · have bound := mul_le_mul_of_nonneg_left hNcap hNg
+    rw [← mul_assoc multiplicity (N + 1) modeCap] at bound
+    exact bound.trans hs2
+  · have hNle : N ≤ (N + 1) * modeCap :=
+      (le_add_of_nonneg_right zero_le_one).trans
+        (le_mul_of_one_le_right (zero_le_one.trans hN1) hM1m)
+    have bound := mul_le_mul_of_nonneg_left hNle hNg
+    rw [← mul_assoc multiplicity (N + 1) modeCap] at bound
+    exact bound.trans hs2
   · have : B * (1 + 4 * (2 * dB + 1) * max 1 (4 * B / δc)) ≤ t3 :=
       mul_le_mul hBB (by
         have : (0 : ℝ) ≤ 4 * (2 * dB + 1) := by positivity
@@ -1245,32 +1239,31 @@ theorem Xmax_le_pow {c dB : ℕ} {H k : ℝ} (hk : 1 ≤ k) (hL : (fp.Lc : ℝ) 
   set w := 5002 * u with hw
   have! hP1 : (1 : ℝ) ≤ fp.P := by exact_mod_cast fp.hP
   have! hE1 : 1 ≤ E := one_le_pow₀ hk
-  have! hku : k ≤ u := le_mul_of_one_le_right (by linarith) hP1
-  have! hPu : (fp.P : ℝ) ≤ u := le_mul_of_one_le_left (by linarith) hk
+  have! hku : k ≤ u := le_mul_of_one_le_right (zero_le_one.trans hk) hP1
+  have! hPu : (fp.P : ℝ) ≤ u := le_mul_of_one_le_left (zero_le_one.trans hP1) hk
   have! hu1 : 1 ≤ u := hk.trans hku
-  have! huw : u ≤ w := by linarith
-  have! hw5 : 5002 ≤ w := by linarith
-  have! hw1 : 1 ≤ w := by linarith
-  have! hw0 : 0 ≤ w := by linarith
-  have! hEw : E ≤ w ^ c := pow_le_pow_left₀ (by linarith) (hku.trans huw) c
+  have! huw : u ≤ w := by rw [hw]; linarith only [hu1]
+  have! hw5 : 5002 ≤ w := by rw [hw]; linarith only [hu1]
+  have! hw1 : 1 ≤ w := (by norm_num : (1 : ℝ) ≤ 5002).trans hw5
+  have! hw0 : 0 ≤ w := zero_le_one.trans hw1
+  have! hEw : E ≤ w ^ c := pow_le_pow_left₀ (zero_le_one.trans hk) (hku.trans huw) c
   have! hpw : ∀ a b : ℕ, a ≤ b → w ^ a ≤ w ^ b := fun a b h => pow_le_pow_right₀ hw1 h
   have! hw2 : (100000 : ℝ) ≤ w ^ 2 := by nlinarith only [hk, hku]
   have! hstep : ∀ (a b : ℕ) (r : ℝ), a + 1 = b → r ≤ 5002 → r * w ^ a ≤ w ^ b :=
       fun a b r hab hr => by
     rw [← hab, pow_succ]
-    have := mul_le_mul_of_nonneg_left (by linarith : r ≤ w) (pow_nonneg hw0 a)
-    linarith
+    rw [mul_comm r]
+    exact mul_le_mul_of_nonneg_left (hr.trans hw5) (pow_nonneg hw0 a)
   -- `r E ≤ w^(c+1)` for constants `0 ≤ r ≤ 5002`
   have! hcE : ∀ r : ℝ, 0 ≤ r → r ≤ 5002 → r * E ≤ w ^ (c + 1) := fun r hr0 hr => by
-    have := mul_le_mul_of_nonneg_left hEw hr0
-    linarith [hstep c (c + 1) r rfl hr]
+    exact (mul_le_mul_of_nonneg_left hEw hr0).trans (hstep c (c + 1) r rfl hr)
   -- the color degree and the pad bound
   have! hd0 := fp.d0_le hk hcB
   have! hd0w : (fp.K.d0 : ℝ) + 1 ≤ w ^ (c + 1) := by
-    have := hcE 5002 (by norm_num) le_rfl; linarith
-  have! hd0w' : (fp.K.d0 : ℝ) ≤ w ^ (c + 1) := by linarith
+    have h := hcE 5002 (by norm_num) le_rfl; linarith only [h, hd0, hE1]
+  have! hd0w' : (fp.K.d0 : ℝ) ≤ w ^ (c + 1) := by linarith only [hd0w]
   have! hHw : (fp.Hmax : ℝ) + 1 ≤ w ^ c :=
-    hHm.trans (pow_le_pow_left₀ (by linarith) huw c)
+    hHm.trans (pow_le_pow_left₀ (zero_le_one.trans hu1) huw c)
   have! hb1 : (fp.K.b1 : ℝ) ≤ w ^ (12 * c + 11) := by
     change ((A.fcb1 fp.Hmax : ℕ) : ℝ) ≤ _
     unfold ActiveSetup.fcb1 ActiveSetup.cb2
@@ -1291,7 +1284,7 @@ theorem Xmax_le_pow {c dB : ℕ} {H k : ℝ} (hk : 1 ≤ k) (hL : (fp.Lc : ℝ) 
       ring
     rw [this]; push_cast; ring
   have! hn0w : (n0 : ℝ) + 1 ≤ w ^ (13 * c + 13) := by
-    have! hLE : (fp.Lc : ℝ) + 1 ≤ E := by linarith
+    have! hLE : (fp.Lc : ℝ) + 1 ≤ E := by linarith only [hL]
     have! hrest : (fp.bbase 4 : ℝ) + fp.P + 1 ≤ w ^ (c + 1) := by
       rw [hbb]
       have! h1 : (fp.P : ℝ) * (fp.Lc + 1) ≤ fp.P * E :=
@@ -1302,7 +1295,7 @@ theorem Xmax_le_pow {c dB : ℕ} {H k : ℝ} (hk : 1 ≤ k) (hL : (fp.Lc : ℝ) 
         calc 52 * ((fp.P : ℝ) * E) = (52 * fp.P) * E := by ring
           _ ≤ w * w ^ c := mul_le_mul (by linarith) hEw (by linarith) hw0
       rw [pow_succ]
-      linarith
+      linarith only [h1, h2, h3, h4]
     have! hmain : (fp.K.b1 : ℝ) * (fp.K.d0 + 1) ≤ w ^ (13 * c + 12) := by
       calc (fp.K.b1 : ℝ) * (fp.K.d0 + 1) ≤ w ^ (12 * c + 11) * w ^ (c + 1) :=
             mul_le_mul hb1 hd0w (by positivity) (by positivity)
@@ -1312,7 +1305,7 @@ theorem Xmax_le_pow {c dB : ℕ} {H k : ℝ} (hk : 1 ≤ k) (hL : (fp.Lc : ℝ) 
       simp only [hn0]; push_cast; ring
     have! h5 : w ^ (c + 1) ≤ w ^ (13 * c + 12) := hpw _ _ (by omega)
     have! h6 := hstep (13 * c + 12) (13 * c + 13) 2 (by omega) (by norm_num)
-    linarith
+    linarith only [hsplit, hmain, hrest, h5, h6]
   -- the uniform first-match size
   have! hlogbe : Real.log (3 * fp.ballEdgeH dB n0) ≤ 2 + w ^ (113 * c + 115) := by
     have! hbe0 : 0 < fp.ballEdgeH dB n0 := by unfold ballEdgeH; exact Real.exp_pos _
@@ -1366,7 +1359,7 @@ theorem Xmax_le_pow {c dB : ℕ} {H k : ℝ} (hk : 1 ≤ k) (hL : (fp.Lc : ℝ) 
   have! h1 : w ^ (3 * c + 2) ≤ w ^ (113 * c + 115) := hpw _ _ (by omega)
   have! h2 := hstep (113 * c + 115) (113 * c + 116) 5 (by omega) (by norm_num)
   have! h3 : 1 ≤ w ^ (113 * c + 115) := one_le_pow₀ hw1
-  linarith
+  linarith only [hctb, hlogbe, h1, h2, h3]
 
 /-- `log (potMax + 1) ≤ w^(2c+3)`, `w = 5002 k P`, when `colBudget ≤ exp(k^c)`. -/
 theorem log_potMax_le_pow {c : ℕ} {k : ℝ} (hk : 1 ≤ k) (hcB : A.colBudget ≤ Real.exp (k ^ c)) :
@@ -1560,7 +1553,7 @@ theorem gaugeSq_truncate {d : ℕ} (hd : 1 ≤ d) {δ : ℝ} (hδ : 0 < δ) (ρ 
         (7 : ℝ) ^ d * A * Real.sqrt d ^ (d + 1) * T⁻¹ * T := by gcongr
       _ = _ := by field_simp
   have! hsa : Summable fun p : Unit × (Fin d → ℤ) => ‖c p.2‖ := by
-    exact (Equiv.punitProd (Fin d → ℤ)).summable_iff.mpr hsumm
+    exact (Equiv.punitProd (Fin d → ℤ)).summable_iff (f := fun v => ‖c v‖) |>.mpr hsumm
   have! hF : HasSum (fun p : Unit × (Fin d → ℤ) => c p.2 *
       (Real.fourierChar (∑ i, (p.2 i : ℝ) * w i) : ℂ)) (gaugeSq δ ρ w) :=
     (Equiv.punitProd (Fin d → ℤ)).hasSum_iff (f := fun v => c v *
@@ -1678,7 +1671,7 @@ theorem periodic_truncate_full {d : ℕ} (hd : 1 ≤ d) (f : (Fin d → ℝ) →
         (7 : ℝ) ^ d * A * Real.sqrt d ^ (d + 1) * T⁻¹ * T := by gcongr
       _ = _ := by field_simp
   have! hsa : Summable fun p : Unit × (Fin d → ℤ) => ‖c p.2‖ :=
-    (Equiv.punitProd (Fin d → ℤ)).summable_iff.mpr hsumm
+    (Equiv.punitProd (Fin d → ℤ)).summable_iff (f := fun v => ‖c v‖) |>.mpr hsumm
   have! hF : HasSum (fun p : Unit × (Fin d → ℤ) => c p.2 *
       (Real.fourierChar (∑ i, (p.2 i : ℝ) * w i) : ℂ)) (f w) :=
     (Equiv.punitProd (Fin d → ℤ)).hasSum_iff (f := fun v => c v *
@@ -1714,21 +1707,17 @@ theorem gaugeMultA_mono {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) {d d' : ℕ}
       (d' : ℝ) * ((d' : ℝ) * (Cm' * 18 * (4 * Q0'))) :=
     mul_le_mul hdr (mul_le_mul hdr h3 (by positivity) (by linarith)) (by positivity)
       (by linarith)
-  have! hb0 : 0 ≤ 4 * (4 * Q0 * (d * profR δ (d + d + 1))) +
-      2 * Real.pi * (8 * ((d : ℝ) * ((d : ℝ) * (Cm * 18 * (4 * Q0))))) := by positivity
-  have! hbb : 4 * (4 * Q0 * (d * profR δ (d + d + 1))) +
-      2 * Real.pi * (8 * ((d : ℝ) * ((d : ℝ) * (Cm * 18 * (4 * Q0))))) ≤
-      4 * (4 * Q0' * (d' * profR δ (d' + d' + 1))) +
-      2 * Real.pi * (8 * ((d' : ℝ) * ((d' : ℝ) * (Cm' * 18 * (4 * Q0'))))) := by
-    have e1 : 4 * (4 * Q0 * (d * profR δ (d + d + 1))) =
-        16 * (Q0 * (d * profR δ (d + d + 1))) := by ring
-    have e2 : 4 * (4 * Q0' * (d' * profR δ (d' + d' + 1))) =
-        16 * (Q0' * (d' * profR δ (d' + d' + 1))) := by ring
-    rw [e1, e2]
-    have := mul_le_mul_of_nonneg_left h2 (by positivity : (0 : ℝ) ≤ 2 * Real.pi * 8)
-    nlinarith only [h1, this]
-  have! hb1 : 1 ≤ 4 * (4 * Q0' * (d' * profR δ (d' + d' + 1))) +
-      2 * Real.pi * (8 * ((d' : ℝ) * ((d' : ℝ) * (Cm' * 18 * (4 * Q0'))))) := by
+  have! hb0 : 0 ≤ gaugeMultDerivativeBase d Q0 Cm δ := by
+    unfold gaugeMultDerivativeBase
+    positivity
+  have! hbb : gaugeMultDerivativeBase d Q0 Cm δ ≤ gaugeMultDerivativeBase d' Q0' Cm' δ := by
+    unfold gaugeMultDerivativeBase
+    apply add_le_add
+    · rw [mul_assoc 4 Q0, mul_assoc 4 Q0']
+      exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left h1 (by norm_num)) (by norm_num)
+    · exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left h2 (by norm_num)) (by positivity)
+  have! hb1 : 1 ≤ gaugeMultDerivativeBase d' Q0' Cm' δ := by
+    unfold gaugeMultDerivativeBase
     have : 1 ≤ Q0' * (d' * profR δ (d' + d' + 1)) :=
       one_le_mul_of_one_le_of_one_le hQ1 (one_le_mul_of_one_le_of_one_le hd1 hR1)
     have : 0 ≤ 2 * Real.pi * (8 * ((d' : ℝ) * ((d' : ℝ) * (Cm' * 18 * (4 * Q0'))))) := by
@@ -1858,78 +1847,13 @@ theorem gaugeMultNorm_le_exp {dB : ℕ} {Hed δ E : ℝ} (hE : 1 ≤ E) (hdB : (
     gaugeMultNorm dB (Hed ^ (dB * dB)) Hed (δ / 2) ≤
       Real.exp (12 * E + (2 * E + 1) * (E ^ 3 + Real.log bumpConst + 514 * E + 523) +
         2 * E * (2 * E + 1) + 2) := by
-  obtain ⟨he1, he2, he3, he9⟩ := exp_bounds_small
-  have! hdB0 : (0 : ℝ) ≤ dB := Nat.cast_nonneg _
+  have! he2 := exp_bounds_small.2.1
   have! hκ : 0 ≤ Real.log bumpConst := Real.log_nonneg one_le_bumpConst
-  have! hb1 := one_le_bumpConst
   set κ := Real.log bumpConst with hκdef
-  have! hbump : bumpConst = Real.exp κ := (Real.exp_log (by linarith)).symm
-  -- the clearing bound `Q = H_ed^(d_B²) ≤ exp(E³)`
-  have! hlH : 0 ≤ Real.log Hed := Real.log_nonneg (by linarith)
-  have! hQ : Hed ^ (dB * dB) ≤ Real.exp (E ^ 3) := by
-    rw [← Real.exp_log (by positivity : 0 < Hed ^ (dB * dB)), Real.log_pow]
-    refine Real.exp_le_exp.mpr ?_
-    push_cast
-    have! h1 : (dB : ℝ) * dB ≤ E * E := mul_le_mul hdB hdB hdB0 (by linarith)
-    have! h2 : (dB : ℝ) * dB * Real.log Hed ≤ E * E * E :=
-      mul_le_mul h1 hHedE hlH (by positivity)
-    have : E ^ 3 = E * E * E := by ring
-    linarith
-  have! hQ0 : 0 ≤ Hed ^ (dB * dB) := by positivity
-  have! hHedle : Hed ≤ Real.exp E := by
-    rw [← Real.exp_log (by linarith : 0 < Hed)]; exact Real.exp_le_exp.mpr hHedE
-  have! hdBe : (dB : ℝ) ≤ Real.exp E := hdB.trans (le_exp_self E)
-  -- the profile constant
-  have! hR : profR (δ / 2) (dB + dB + 1) ≤ Real.exp (κ + 513 * E + 514) := by
-    unfold profR
-    have! h1 : (8 * (((dB + dB + 1 : ℕ) : ℝ) + 1)) ^ 32 ≤ Real.exp (512 * E + 512) := by
-      have! hx : (8 * (((dB + dB + 1 : ℕ) : ℝ) + 1)) ≤ 16 * E + 16 := by push_cast; linarith
-      calc (8 * (((dB + dB + 1 : ℕ) : ℝ) + 1)) ^ 32 ≤ Real.exp (16 * E + 16) ^ 32 :=
-            pow_le_pow_left₀ (by positivity) (hx.trans (le_exp_self _)) 32
-        _ = Real.exp (512 * E + 512) := by rw [← Real.exp_nat_mul]; ring_nf
-    have! h2 : 2 / (δ / 2) ≤ Real.exp (E + 2) := by
-      rw [show 2 / (δ / 2) = 4 * δ⁻¹ by field_simp; ring, Real.exp_add]
-      have := mul_le_mul_of_nonneg_left hδE (by norm_num : (0 : ℝ) ≤ 4)
-      nlinarith only [Real.exp_pos E, hδE, he2]
-    calc bumpConst * (8 * (((dB + dB + 1 : ℕ) : ℝ) + 1)) ^ 32 * (2 / (δ / 2))
-        ≤ Real.exp κ * Real.exp (512 * E + 512) * Real.exp (E + 2) := by
-          rw [← hbump]; gcongr
-      _ = Real.exp (κ + 513 * E + 514) := by rw [← Real.exp_add, ← Real.exp_add]; ring_nf
-  have! hR0 : 0 ≤ profR (δ / 2) (dB + dB + 1) := profR_nonneg (by linarith) _
-  -- the base of the power
-  set! b := 4 * (4 * Hed ^ (dB * dB) * (dB * profR (δ / 2) (dB + dB + 1))) +
-    2 * Real.pi * (8 * ((dB : ℝ) * ((dB : ℝ) * (Hed * 18 * (4 * Hed ^ (dB * dB))))))
-  have! hb0 : 0 ≤ b := by have := Real.pi_pos; positivity
-  have! hb : b ≤ Real.exp (E ^ 3 + κ + 514 * E + 523) := by
-    set! X := Real.exp (E ^ 3 + κ + 514 * E + 514)
-    have! hX1 : Real.exp (E ^ 3) * Real.exp E * Real.exp (κ + 513 * E + 514) ≤ X := by
-      rw [← Real.exp_add, ← Real.exp_add]; exact Real.exp_le_exp.mpr (by linarith)
-    have! hX2 : Real.exp E * (Real.exp E * (Real.exp E * Real.exp (E ^ 3))) ≤ X := by
-      rw [← Real.exp_add, ← Real.exp_add, ← Real.exp_add]
-      exact Real.exp_le_exp.mpr (by nlinarith only [hE, hκ])
-    have t1 : Hed ^ (dB * dB) * (dB * profR (δ / 2) (dB + dB + 1)) ≤ X :=
-      le_trans (by
-        rw [← mul_assoc]
-        exact mul_le_mul (mul_le_mul hQ hdBe hdB0 (Real.exp_pos _).le) hR hR0 (by positivity))
-        hX1
-    have t2 : (dB : ℝ) * ((dB : ℝ) * (Hed * Hed ^ (dB * dB))) ≤ X :=
-      le_trans (mul_le_mul hdBe (mul_le_mul hdBe (mul_le_mul hHedle hQ hQ0 (Real.exp_pos _).le)
-        (by positivity) (Real.exp_pos _).le) (by positivity) (Real.exp_pos _).le) hX2
-    have! hpi : Real.pi ≤ 4 := Real.pi_le_four
-    have e : b = 16 * (Hed ^ (dB * dB) * (dB * profR (δ / 2) (dB + dB + 1))) +
-        1152 * Real.pi * ((dB : ℝ) * ((dB : ℝ) * (Hed * Hed ^ (dB * dB)))) := by
-      simp only [b]; ring
-    have! hX0 : 0 ≤ X := (Real.exp_pos _).le
-    have! ht2 : 0 ≤ (dB : ℝ) * ((dB : ℝ) * (Hed * Hed ^ (dB * dB))) := by positivity
-    have! h3 : 1152 * Real.pi * ((dB : ℝ) * ((dB : ℝ) * (Hed * Hed ^ (dB * dB)))) ≤ 4608 * X := by
-      have := mul_le_mul (mul_le_mul_of_nonneg_left hpi (by norm_num : (0 : ℝ) ≤ 1152)) t2 ht2
-        (by norm_num)
-      linarith
-    have! h4 : 4624 * X ≤ Real.exp (E ^ 3 + κ + 514 * E + 523) := by
-      rw [show E ^ 3 + κ + 514 * E + 523 = (E ^ 3 + κ + 514 * E + 514) + 9 by ring, Real.exp_add]
-      have := mul_le_mul_of_nonneg_left he9 hX0
-      linarith
-    rw [e]; linarith
+  set! b := gaugeMultDerivativeBase dB (Hed ^ (dB * dB)) Hed (δ / 2)
+  obtain ⟨hb0, hb⟩ := gaugeMultDerivativeBase_bounds hE hdB hHed hHedE hδ hδE
+  change 0 ≤ b at hb0
+  change b ≤ Real.exp (E ^ 3 + κ + 514 * E + 523) at hb
   -- assemble
   have! hpowb : b ^ (dB + dB + 1) ≤ Real.exp ((2 * E + 1) * (E ^ 3 + κ + 514 * E + 523)) := by
     calc b ^ (dB + dB + 1) ≤ Real.exp (E ^ 3 + κ + 514 * E + 523) ^ (dB + dB + 1) :=
@@ -1943,16 +1867,13 @@ theorem gaugeMultNorm_le_exp {dB : ℕ} {Hed δ E : ℝ} (hE : 1 ≤ E) (hdB : (
     calc (3 : ℝ) ^ (4 * dB) ≤ Real.exp 2 ^ (4 * dB) :=
           pow_le_pow_left₀ (by norm_num) (by linarith) _
       _ = Real.exp ((4 * dB : ℕ) * 2) := by rw [← Real.exp_nat_mul]
-      _ ≤ Real.exp (8 * E) := Real.exp_le_exp.mpr (by push_cast; linarith)
+      _ ≤ Real.exp (8 * E) := Real.exp_le_exp.mpr (by push_cast; linarith only [hdB])
   have! h7 : (7 : ℝ) ^ (dB + dB) ≤ Real.exp (4 * E) := by
     calc (7 : ℝ) ^ (dB + dB) ≤ Real.exp 2 ^ (dB + dB) := pow_le_pow_left₀ (by norm_num) he2 _
       _ = Real.exp ((dB + dB : ℕ) * 2) := by rw [← Real.exp_nat_mul]
-      _ ≤ Real.exp (4 * E) := Real.exp_le_exp.mpr (by push_cast; linarith)
-  have! h5 : (5 : ℝ) ^ (dB + dB) ≤ Real.exp (4 * E) := by
-    calc (5 : ℝ) ^ (dB + dB) ≤ Real.exp 2 ^ (dB + dB) :=
-          pow_le_pow_left₀ (by norm_num) (by linarith) _
-      _ = Real.exp ((dB + dB : ℕ) * 2) := by rw [← Real.exp_nat_mul]
-      _ ≤ Real.exp (4 * E) := Real.exp_le_exp.mpr (by push_cast; linarith)
+      _ ≤ Real.exp (4 * E) := Real.exp_le_exp.mpr (by push_cast; linarith only [hdB])
+  have! h5 : (5 : ℝ) ^ (dB + dB) ≤ Real.exp (4 * E) :=
+    (pow_le_pow_left₀ (by norm_num) (by norm_num : (5 : ℝ) ≤ 7) (dB + dB)).trans h7
   have! hs : Real.sqrt (dB + dB : ℕ) ^ (dB + dB + 1) ≤ Real.exp (2 * E * (2 * E + 1)) := by
     have! h1 : Real.sqrt (dB + dB : ℕ) ≤ Real.exp (2 * E) := by
       have : Real.sqrt (dB + dB : ℕ) ≤ (dB + dB : ℕ) + 1 := by
@@ -1998,45 +1919,12 @@ theorem gaugeSqNorm_le_exp {dB : ℕ} {δ E : ℝ} (hE : 1 ≤ E) (hdB : (dB : �
     (hδE : δ⁻¹ ≤ Real.exp E) :
     gaugeSqNorm dB δ ≤
       Real.exp (2 * E + (E + 1) * (Real.log bumpConst + 258 * E + 515) + E * (E + 1) + 2) := by
-  obtain ⟨he1, he2, he3, he9⟩ := exp_bounds_small
-  have! hdB0 : (0 : ℝ) ≤ dB := Nat.cast_nonneg _
+  have! he2 := exp_bounds_small.2.1
   have! hκ : 0 ≤ Real.log bumpConst := Real.log_nonneg one_le_bumpConst
-  have! hb1 := one_le_bumpConst
   set κ := Real.log bumpConst with hκdef
-  have! hbump : bumpConst = Real.exp κ := (Real.exp_log (by linarith)).symm
-  have! hdBe : (dB : ℝ) ≤ Real.exp E := hdB.trans (le_exp_self E)
-  have! hX : (8 * (((dB + 1 : ℕ) : ℝ) + 1)) ^ 32 ≤ Real.exp (256 * E + 512) := by
-    have! hx : (8 * (((dB + 1 : ℕ) : ℝ) + 1)) ≤ 8 * E + 16 := by push_cast; linarith
-    calc (8 * (((dB + 1 : ℕ) : ℝ) + 1)) ^ 32 ≤ Real.exp (8 * E + 16) ^ 32 :=
-          pow_le_pow_left₀ (by positivity) (hx.trans (le_exp_self _)) 32
-      _ = Real.exp (256 * E + 512) := by rw [← Real.exp_nat_mul]; ring_nf
-  have! h2δ : 2 / δ ≤ Real.exp (E + 1) := by
-    rw [div_eq_mul_inv, Real.exp_add]
-    have := mul_le_mul he1 hδE (by positivity) (by positivity)
-    linarith [mul_comm (Real.exp E) (Real.exp 1)]
-  have! hbase : 2 * ((dB : ℝ) * (2 * (bumpConst * (8 * (((dB + 1 : ℕ) : ℝ) + 1)) ^ 32 *
-      (2 / δ)))) ≤ Real.exp (κ + 258 * E + 515) := by
-    have! hprod : (dB : ℝ) * (bumpConst * (8 * (((dB + 1 : ℕ) : ℝ) + 1)) ^ 32 * (2 / δ)) ≤
-        Real.exp E * (Real.exp κ * Real.exp (256 * E + 512) * Real.exp (E + 1)) := by
-      rw [← hbump]
-      gcongr
-    have e : Real.exp E * (Real.exp κ * Real.exp (256 * E + 512) * Real.exp (E + 1)) =
-        Real.exp (κ + 258 * E + 513) := by
-      rw [← Real.exp_add, ← Real.exp_add, ← Real.exp_add]; ring_nf
-    rw [e] at hprod
-    have! h4 : 4 * Real.exp (κ + 258 * E + 513) ≤ Real.exp (κ + 258 * E + 515) := by
-      rw [show κ + 258 * E + 515 = (κ + 258 * E + 513) + 2 by ring,
-        Real.exp_add (κ + 258 * E + 513) 2]
-      linarith [mul_le_mul_of_nonneg_left he2 (Real.exp_pos (κ + 258 * E + 513)).le,
-        Real.exp_pos (κ + 258 * E + 513)]
-    have e2 : 2 * ((dB : ℝ) * (2 * (bumpConst * (8 * (((dB + 1 : ℕ) : ℝ) + 1)) ^ 32 *
-        (2 / δ)))) = 4 * ((dB : ℝ) * (bumpConst * (8 * (((dB + 1 : ℕ) : ℝ) + 1)) ^ 32 *
-        (2 / δ))) := by ring
-    rw [e2]; linarith only [hprod, h4]
-  have! hb0 : 0 ≤ 2 * ((dB : ℝ) * (2 * (bumpConst * (8 * (((dB + 1 : ℕ) : ℝ) + 1)) ^ 32 *
-      (2 / δ)))) := by positivity
-  have! hpow : (2 * ((dB : ℝ) * (2 * (bumpConst * (8 * (((dB + 1 : ℕ) : ℝ) + 1)) ^ 32 *
-      (2 / δ))))) ^ (dB + 1) ≤ Real.exp ((E + 1) * (κ + 258 * E + 515)) := by
+  obtain ⟨hb0, hbase⟩ := gaugeSqDerivativeBase_bounds hdB hδ hδE
+  have! hpow : (2 * ((dB : ℝ) * (2 * profR δ (dB + 1)))) ^ (dB + 1) ≤
+      Real.exp ((E + 1) * (κ + 258 * E + 515)) := by
     calc _ ≤ Real.exp (κ + 258 * E + 515) ^ (dB + 1) := pow_le_pow_left₀ hb0 hbase _
       _ = Real.exp ((dB + 1 : ℕ) * (κ + 258 * E + 515)) := by rw [← Real.exp_nat_mul]
       _ ≤ Real.exp ((E + 1) * (κ + 258 * E + 515)) := by
@@ -2045,11 +1933,9 @@ theorem gaugeSqNorm_le_exp {dB : ℕ} {δ E : ℝ} (hE : 1 ≤ E) (hdB : (dB : �
   have! h7 : (7 : ℝ) ^ dB ≤ Real.exp (2 * E) := by
     calc (7 : ℝ) ^ dB ≤ Real.exp 2 ^ dB := pow_le_pow_left₀ (by norm_num) he2 _
       _ = Real.exp (dB * 2) := by rw [← Real.exp_nat_mul]
-      _ ≤ Real.exp (2 * E) := Real.exp_le_exp.mpr (by linarith)
-  have! h5 : (5 : ℝ) ^ dB ≤ Real.exp (2 * E) := by
-    calc (5 : ℝ) ^ dB ≤ Real.exp 2 ^ dB := pow_le_pow_left₀ (by norm_num) (by linarith) _
-      _ = Real.exp (dB * 2) := by rw [← Real.exp_nat_mul]
-      _ ≤ Real.exp (2 * E) := Real.exp_le_exp.mpr (by linarith)
+      _ ≤ Real.exp (2 * E) := Real.exp_le_exp.mpr (by linarith only [hdB])
+  have! h5 : (5 : ℝ) ^ dB ≤ Real.exp (2 * E) :=
+    (pow_le_pow_left₀ (by norm_num) (by norm_num : (5 : ℝ) ≤ 7) dB).trans h7
   have! hs : Real.sqrt dB ^ (dB + 1) ≤ Real.exp (E * (E + 1)) := by
     have! h1 : Real.sqrt dB ≤ Real.exp E := by
       have : Real.sqrt dB ≤ dB + 1 := by
@@ -2068,8 +1954,8 @@ theorem gaugeSqNorm_le_exp {dB : ℕ} {δ E : ℝ} (hE : 1 ≤ E) (hdB : (dB : �
     linarith
   have! htail : gaugeTail dB δ ≤ Real.exp TS := by
     unfold gaugeTail
-    calc (7 : ℝ) ^ dB * (2 * ((dB : ℝ) * (2 * (bumpConst * (8 * (((dB + 1 : ℕ) : ℝ) + 1)) ^ 32 *
-          (2 / δ))))) ^ (dB + 1) * Real.sqrt dB ^ (dB + 1) ≤
+    calc (7 : ℝ) ^ dB * (2 * ((dB : ℝ) * (2 * profR δ (dB + 1)))) ^ (dB + 1) *
+          Real.sqrt dB ^ (dB + 1) ≤
         Real.exp (2 * E) * Real.exp ((E + 1) * (κ + 258 * E + 515)) * Real.exp (E * (E + 1)) := by
           gcongr
       _ = Real.exp TS := by simp only [TS, ← Real.exp_add]
@@ -2243,53 +2129,56 @@ theorem log_modeStarG_poly (c D : ℕ) :
   -- the height term: at most `19 (modeStar + 1)^10 ≤ exp(10 T_M + 13)`
   have! hhgt : fp.hgtStar D dB H δc ≤ Real.exp (10 * TM + 13) := by
     obtain ⟨hkh, hQh⟩ := fp.keyHgt_le_modeStar D dB k hHed hH hδc0 hN0
-    set M1 := fp.modeStar D dB H δc N k + 1
-    have! hM1 : 1 ≤ M1 := by linarith
+    clear_value TM
+    set! M1 := fp.modeStar D dB H δc N k + 1
+    have! hM1 : 1 ≤ M1 := le_add_of_nonneg_left hMpos.le
+    have! hM10 : 0 ≤ M1 := zero_le_one.trans hM1
     have! hM1e : M1 ≤ Real.exp (TM + 1) := by
       rw [Real.exp_add]
-      have! he1 : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.add_one_le_exp (1 : ℝ)]
-      have := Real.one_le_exp hTM0
-      nlinarith only [hMle, he1, this]
-    have! hk1 := fp.one_le_keyHgt D dB H δc
+      calc M1 ≤ Real.exp TM + Real.exp TM := add_le_add hMle (Real.one_le_exp hTM0)
+        _ = Real.exp TM * 2 := (mul_two _).symm
+        _ ≤ _ := mul_le_mul_of_nonneg_left exp_bounds_small.1 (Real.exp_pos TM).le
+    have! hk0 : 0 ≤ fp.keyHgt D dB H δc := zero_le_one.trans (fp.one_le_keyHgt D dB H δc)
     have! hH0 : 0 ≤ fp.Hed ^ (dB * dB) + 1 := by positivity
-    have! hbase : (fp.Hed ^ (dB * dB) + 1) * (3 * (fp.keyHgt D dB H δc *
-        fp.keyHgt D dB H δc) ^ 2) ≤ M1 * (3 * (M1 * M1) ^ 2) := by
-      gcongr
+    have! hkey : fp.keyHgt D dB H δc * fp.keyHgt D dB H δc ≤ M1 * M1 :=
+      mul_le_mul hkh hkh hk0 hM10
+    have! hkeyPow := pow_le_pow_left₀ (mul_nonneg hk0 hk0) hkey 2
+    have! hbase := mul_le_mul hQh (mul_le_mul_of_nonneg_left hkeyPow (by norm_num : (0 : ℝ) ≤ 3))
+      (mul_nonneg (by norm_num) (sq_nonneg _)) hM10
     have! hstep : fp.hgtStar D dB H δc ≤ 19 * M1 ^ 10 := by
       unfold hgtStar
       have! h0 : 0 ≤ (fp.Hed ^ (dB * dB) + 1) * (3 * (fp.keyHgt D dB H δc *
-          fp.keyHgt D dB H δc) ^ 2) := by positivity
+          fp.keyHgt D dB H δc) ^ 2) := mul_nonneg hH0 (mul_nonneg (by norm_num) (sq_nonneg _))
       have! hsq := pow_le_pow_left₀ h0 hbase 2
-      have! hM10 : (1 : ℝ) ≤ M1 ^ 10 := one_le_pow₀ hM1
+      have! hone : (1 : ℝ) ≤ M1 ^ 10 := one_le_pow₀ hM1
       have e : (M1 * (3 * (M1 * M1) ^ 2)) ^ 2 = 9 * M1 ^ 10 := by ring
       rw [e] at hsq
-      linarith
+      linarith only [hsq, hone]
     have! he : M1 ^ 10 ≤ Real.exp (10 * TM + 10) := by
-      calc M1 ^ 10 ≤ Real.exp (TM + 1) ^ 10 := pow_le_pow_left₀ (by linarith) hM1e 10
+      calc M1 ^ 10 ≤ Real.exp (TM + 1) ^ 10 := pow_le_pow_left₀ hM10 hM1e 10
         _ = Real.exp (10 * TM + 10) := by rw [← Real.exp_nat_mul]; push_cast; ring_nf
-    have! h19 : (19 : ℝ) ≤ Real.exp 3 := by
-      have! h7 := exp_bounds_small.2.1
-      have e3 : Real.exp 3 = Real.exp 2 * Real.exp 1 := by rw [← Real.exp_add]; norm_num
-      have! he1 : (2.718 : ℝ) ≤ Real.exp 1 := by linarith [Real.exp_one_gt_d9]
-      have! hm : (7 : ℝ) * 2.718 ≤ Real.exp 2 * Real.exp 1 :=
-        mul_le_mul h7 he1 (by norm_num) (Real.exp_pos 2).le
-      rw [e3]; linarith
+    have! h19 : (19 : ℝ) ≤ Real.exp 3 := (by norm_num : (19 : ℝ) ≤ 20).trans exp_bounds_small.2.2.1
     calc fp.hgtStar D dB H δc ≤ 19 * M1 ^ 10 := hstep
       _ ≤ Real.exp 3 * Real.exp (10 * TM + 10) :=
-          mul_le_mul h19 he (pow_nonneg (zero_le_one.trans hM1) 10) (Real.exp_pos 3).le
+          mul_le_mul h19 he (pow_nonneg hM10 10) (Real.exp_pos 3).le
       _ = Real.exp (10 * TM + 13) := by rw [← Real.exp_add]; ring_nf
   set! T := 10 * TM + TG + TS + 13
   have! hsum : fp.modeStarG D dB H δc N k δ ≤ Real.exp (T + 2) := by
-    have! h1 : Real.exp TM ≤ Real.exp T := Real.exp_le_exp.mpr (by linarith)
-    have! h2 : Real.exp (TG + 2) ≤ Real.exp T := Real.exp_le_exp.mpr (by linarith)
-    have! h3 : Real.exp (TS + 2) ≤ Real.exp T := Real.exp_le_exp.mpr (by linarith)
-    have! h4 : Real.exp (10 * TM + 13) ≤ Real.exp T := Real.exp_le_exp.mpr (by linarith)
+    clear_value TM TG TS
+    have! h1 : Real.exp TM ≤ Real.exp T := Real.exp_le_exp.mpr (by linarith only [hTM0, hTG0, hTS0])
+    have! h2 : Real.exp (TG + 2) ≤ Real.exp T := Real.exp_le_exp.mpr (by linarith only [hTM0, hTS0])
+    have! h3 : Real.exp (TS + 2) ≤ Real.exp T := Real.exp_le_exp.mpr (by linarith only [hTM0, hTG0])
+    have! h4 : Real.exp (10 * TM + 13) ≤ Real.exp T :=
+      Real.exp_le_exp.mpr (by linarith only [hTG0, hTS0])
     have! he2 : (7 : ℝ) ≤ Real.exp 2 := exp_bounds_small.2.1
     have : fp.modeStarG D dB H δc N k δ = fp.modeStar D dB H δc N k +
         gaugeMultNorm dB (fp.Hed ^ (dB * dB)) fp.Hed (δ / 2) + gaugeSqNorm dB δ +
           fp.hgtStar D dB H δc := rfl
     rw [this, Real.exp_add T 2]
-    linarith [mul_le_mul_of_nonneg_left he2 (Real.exp_pos T).le, Real.exp_pos T]
+    have! hsum := add_le_add (add_le_add (add_le_add (hMle.trans h1) (hGM.trans h2))
+      (hGS.trans h3)) (hhgt.trans h4)
+    have! hexp := mul_le_mul_of_nonneg_left he2 (Real.exp_pos T).le
+    linarith only [hsum, hexp, Real.exp_pos T]
   obtain ⟨hk', -, -, -, -⟩ := fp.le_modeStarG D dB k hδ hHed hH hδc0 hN0
   have! hDpos : 0 < fp.modeStarG D dB H δc N k δ := (Real.exp_pos k).trans_le hk'
   have! hlogD : Real.log (fp.modeStarG D dB H δc N k δ) ≤ T + 2 := by
@@ -2447,10 +2336,14 @@ theorem gBall_cell_rep (l : Fin 4) (s : List (CatCol bf.Vtx)) (mb : bf.MainBudge
     have! hmem : columnL2Restriction cU hmU
         (colRelabel (bf.rv fp.Mc s) (fp.gBall l s mb G j u z)) ∈ M := by
       rw [← colRelabel_restrict]
-      unfold gBall opAvg
-      rw [smul_apply, sum_apply, map_smul, map_sum,
-        map_smul, map_sum]
-      exact M.smul_mem _ (M.sum_mem fun p _ => hproj p)
+      let restrictAndRelabel := (colRelabel (bf.rv fp.Mc s)).comp (columnL2Restriction cU hmU)
+      let project (pad : Fin fp.P) :=
+        ((bf.mainBase fp.Mc s mb).withMask (fp.ballMaskT l s mb G j pad)).proj u
+      change restrictAndRelabel (opAvg project z) ∈ M
+      change ∀ pad, restrictAndRelabel (project pad z) ∈ M at hproj
+      clear_value restrictAndRelabel project
+      simp only [opAvg, smul_apply, sum_apply, map_smul, map_sum]
+      exact M.smul_mem _ (M.sum_mem fun pad _ => hproj pad)
     obtain ⟨cS, hcS⟩ := (Submodule.mem_span_range_iff_exists_fun ℂ).mp hmem
     refine ⟨fun Φ => if h : Φ ∈ S then cS ⟨Φ, h⟩ else 0, ?_⟩
     rw [← hcS, ← Finset.sum_coe_sort S]
@@ -2543,8 +2436,8 @@ theorem frozen_endpoint {Md : Type} [Fintype Md] (l : Fin 4) (s : List (CatCol b
           (fp.frozenZ l s mb G j ls u)‖ / Real.sqrt (dyadicGridLength A.G U.1))) := by
   set! cU := dyadicGridCell A.G U.1 U.2
   have! hmU : MeasurableSet cU := dyadicGridCell_measurable A.G U.1 U.2
-  set Z := fp.frozenZ l s mb G j ls u
-  have! hcb := two_le_colBudget (A := A)
+  set! Z := fp.frozenZ l s mb G j ls u
+  have! hcb : 0 ≤ A.colBudget := zero_le_two.trans (two_le_colBudget (A := A))
   have! hnx : 0 ≤ ‖columnL2Restriction cU hmU Z‖ / Real.sqrt (dyadicGridLength A.G U.1) :=
     div_nonneg (norm_nonneg _) (Real.sqrt_nonneg _)
   -- `Z` agrees with its restriction on `U`
@@ -2561,9 +2454,9 @@ theorem frozen_endpoint {Md : Type} [Fintype Md] (l : Fin 4) (s : List (CatCol b
       rw [h1, h2 hyU, h0, h3, Pi.zero_apply, map_zero]
       exact (Finset.sum_eq_zero fun m _ => zero_smul ℂ _).symm
     · simp only [Pi.zero_apply, norm_zero, Finset.sum_const_zero]
-      exact mul_nonneg hB0 (mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) (by linarith)) hnx)
+      exact mul_nonneg hB0 (mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) hcb) hnx)
   · obtain ⟨haC, hUa, -⟩ := deepAnc_spec ha
-    set S := fp.primaries l s G j d a
+    set! S := fp.primaries l s G j d a
     have! hmemS : ∀ Φ ∈ S, MemLp (cU.indicator (privateColumnValue
         (mainScalar fp.Mc (bf.origCols l) s) (mainWeight fp.Mc (bf.origCols l)) Φ)) 2 volume := by
       intro Φ hΦ
@@ -2609,15 +2502,15 @@ theorem frozen_endpoint {Md : Type} [Fintype Md] (l : Fin 4) (s : List (CatCol b
         exact ha0 (by rw [hind m yU, Set.indicator_of_notMem hy])
       exact fp.firstCell_contains l s G j d haC (hcSS _ hc0) hUa (hFM m) hyUmem hy
     · have! hrec := mainCoeff_sum_le (G := A.G) (Mc := fp.Mc) (O := bf.origCols l) s U S c hmemS
-        (by linarith) (fun v _ => bf.inv_mainWeight_le l v)
+        hcb (fun v _ => bf.inv_mainWeight_le l v)
       have! hcard : (S.card : ℝ) ≤ N :=
         (Nat.cast_le.mpr (Finset.card_le_card (mainLabelsM_subset _ _ _ _ _))).trans (hN a haC)
       have! hsumc : ∑ Φ ∈ S, ‖c Φ‖ ≤ Real.sqrt N * A.colBudget *
           (‖columnL2Restriction cU hmU Z‖ / Real.sqrt (dyadicGridLength A.G U.1)) := by
         refine hrec.trans ?_
         rw [← hc, mul_div_assoc]
-        exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt hcard)
-          (by linarith)) hnx
+        exact mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt hcard) hcb) hnx
       have! hcS1 : ∑ Φ, ‖cS Φ‖ = ∑ Φ ∈ S, ‖c Φ‖ := by
         rw [← Finset.sum_subset (Finset.subset_univ S) (fun Φ _ hΦ => by rw [hcS]; simp [hΦ])]
         exact Finset.sum_congr rfl fun Φ hΦ => by rw [hcS]; simp [hΦ]
@@ -2827,10 +2720,12 @@ theorem exists_mainModeSystem (κ : LocalKernelClass) (c₀ : ℕ) :
   refine ⟨D, hD, ?_⟩
   intro A bf fp l s hT htag d G j ρ₀ z g hG hg hHed dB hdim hC δ hδ hδ' ρ hρ H hHs hdz hCz hHδ
     δc hδc N hN0 hN hδcN X B
+  have! lift := hfin A bf fp l s hT htag d A.cells subset_rfl hG hHed hdim hC hδ hδ' ρ hρ
+    hHs hdz hCz hHδ hδc hN0 hN hδcN
   obtain ⟨Md, hfinMd, L, ψ, hεP, hLδ, hεMpos, hεMle, hεMinv, hq, hs, -, -, -, hsyn, hcoef,
     ⟨cellOf, lamOf, γOf, hcell, hcount, Key, keyOf, dvOf, θvOf, -, -, hok, hkl, hdv, -, -, hkoc,
-      hkd⟩, -⟩ := hfin A bf fp l s hT htag d A.cells subset_rfl hG hHed hdim hC hδ hδ' ρ hρ
-    hHs hdz hCz hHδ hδc hN0 hN hδcN
+      hkd⟩, -⟩ := lift
+  clear hfin hT htag hHed hdim hC hδ' hHs hdz hCz hHδ hN0 hN hδcN
   set! e := Fintype.equivFin (bf.Lab ⊕ Fin fp.Mc)
   set Bk := B * (1 + 4 * (2 * dB + 1) * max 1 (4 * B / δc))
   let Ms : ModeSystem A.G (Fintype.card (bf.Lab ⊕ Fin fp.Mc)) :=

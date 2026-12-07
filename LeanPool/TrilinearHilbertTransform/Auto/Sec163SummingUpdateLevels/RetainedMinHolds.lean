@@ -1924,12 +1924,12 @@ private theorem retainedMin_holds_stage_4 (context : RetainedMinHoldsContext) :
       ..
     } =>
     dsimp (config := { zeta := false, zetaUnused := false }) only [
-      RetainedMinHoldsStage4Statement, RetainedMinHoldsConclusion, retainedBasicExponent,
+      RetainedMinHoldsStage4Statement, retainedBasicExponent,
       retainedMultiplicityExponent, retainedThirdExponent, retainedCombinedExponent,
       retainedCurvatureDegree, retainedAbsorptionExponent, retainedGlobalExponent,
       retainedLeafFraction, retainedSmallFraction, retainedNormConstant, retainedFinalConstant,
       retainedPaddingLog, retainedWindowLog, retainedHeightLog, retainedAccuracy,
-      retainedCutoff, retainedPaddedSetup] at *
+      retainedCutoff, retainedPaddedSetup]
     intro b m c₃ c Dg a₀ cc α cs Cq Cfin L₄ lW cH η₀ δa A d hk1 Y p13 p14 p15 x5 hV hmaxB hHsB Tc
       hTc
       hTcA Mp hMp1 hMpA hmultTc P τ₃ hτ0 hτ1 hPlo hPup hP1 hMpup fp cat Kt n Tmax hfpP hLc hmH hMc
@@ -2036,22 +2036,21 @@ private theorem retainedMin_holds_stage_4 (context : RetainedMinHoldsContext) :
 private theorem retainedMin_holds_stage_3 (context : RetainedMinHoldsContext) :
     RetainedMinHoldsStage3Statement context := by
   classical
-  match context with
-  | matchedContext@contextEquality:{
+  have nextStage := @retainedMin_holds_stage_4 context
+  match (generalizing := true) context with
+  | {
       κ, c', Cb, θ₀, hc', Dst, hst, Ca, hmult, C, k₀, hccdef, Cl, K₀, hCl1, hleaf, q, hq2,
       hq3, hq, hcs, hCq0, Mpad, hMpad, hMpad0, hL₄0, K, k, N, d₀, B, hwin, p, hk3, hK₀k, hanc,
       hS2, hcol, hpairs, hη, hη₀0, hR0, hL0, bf, hsubA, hne,
       ..
     } =>
-    let commonContext := matchedContext
-    subst matchedContext
     dsimp (config := { zeta := false, zetaUnused := false }) only [
-      RetainedMinHoldsStage3Statement, RetainedMinHoldsConclusion, retainedBasicExponent,
+      RetainedMinHoldsStage3Statement, retainedBasicExponent,
       retainedMultiplicityExponent, retainedThirdExponent, retainedCombinedExponent,
       retainedCurvatureDegree, retainedAbsorptionExponent, retainedGlobalExponent,
       retainedLeafFraction, retainedSmallFraction, retainedNormConstant, retainedFinalConstant,
       retainedPaddingLog, retainedWindowLog, retainedHeightLog, retainedAccuracy,
-      retainedCutoff, retainedPaddedSetup] at *
+      retainedCutoff, retainedPaddedSetup]
     intro b m c₃ c Dg a₀ cc hcc1 α cs Cq Cfin L₄ lW cH η₀ δa A d hk1 Y p11 p12 p13 p14 p15 x5 hcbY
       hV
       hLcB hmaxB hHsB hcb2 Tc hTc hTcA Mp hMp1 hMpA hmultTc P τ₃ hτ₃def hτ0 hτ1 hPlo hPup hP1 nA4
@@ -2116,32 +2115,31 @@ private theorem retainedMin_holds_stage_3 (context : RetainedMinHoldsContext) :
         hKh hn0 hgrow hcapH hcats hn4 hnle hkC0 hkm0 hY0 hHs2 hbase hl6 nHedV nHedτ₂
         nHedτ' hHedge
     expose_names
-    exact @retainedMin_holds_stage_4
-      commonContext
-      d hk1 p13 p14 p15 x5 hV hmaxB hHsB hTc hTcA hMp1 hMpA hmultTc hτ0 hτ1 hPlo hPup hP1 hMpup
-      fp cat Kt n Tmax hfpP hLc hmH hMc hHed hcolr hKh hn0 hgrow hcapH hcats hloc hexpd nHedV
-      nHedτ₂ nHedτ' hHedge x3 x4 x6 hδdef hρdef hkcc0 hkDk nδ8 ndδ nδN nρ0 h2F nρ1 nkD nB6 nB7
-      nB8 nB9 nB10 nB11 nB12
+    have estimate := @nextStage
+        d hk1 p13 p14 p15 x5 hV hmaxB hHsB hTc hTcA hMp1 hMpA hmultTc hτ0 hτ1 hPlo hPup hP1 hMpup
+        fp cat Kt n Tmax hfpP hLc hmH hMc hHed hcolr hKh hn0 hgrow hcapH hcats hloc hexpd nHedV
+        nHedτ₂ nHedτ' hHedge x3 x4 x6 hδdef hρdef hkcc0 hkDk nδ8 ndδ nδN nρ0 h2F nρ1 nkD nB6 nB7
+        nB8 nB9 nB10 nB11 nB12
+    exact estimate
 
 private theorem retainedMin_holds_stage_2 (context : RetainedMinHoldsContext) :
     RetainedMinHoldsStage2Statement context := by
   classical
-  match context with
-  | matchedContext@contextEquality:{
+  have nextStage := @retainedMin_holds_stage_3 context
+  match (generalizing := true) context with
+  | {
       κ, c', Cb, θ₀, hc', Dst, hst, Ca, hmult, C, k₀, hccdef, Cl, K₀, hCl1, hleaf, q, hq2,
       hq3, hq, hcs, hCq0, Mpad, hMpad, hMpad0, hL₄0, K, k, N, d₀, B, hwin, p, hk3, hK₀k, hanc,
       hS2, hcol, hpairs, hη, hη₀0, hR0, hL0, bf, hsubA, hne,
       ..
     } =>
-    let commonContext := matchedContext
-    subst matchedContext
     dsimp (config := { zeta := false, zetaUnused := false }) only [
-      RetainedMinHoldsStage2Statement, RetainedMinHoldsConclusion, retainedBasicExponent,
+      RetainedMinHoldsStage2Statement, retainedBasicExponent,
       retainedMultiplicityExponent, retainedThirdExponent, retainedCombinedExponent,
       retainedCurvatureDegree, retainedAbsorptionExponent, retainedGlobalExponent,
       retainedLeafFraction, retainedSmallFraction, retainedNormConstant, retainedFinalConstant,
       retainedPaddingLog, retainedWindowLog, retainedHeightLog, retainedAccuracy,
-      retainedCutoff, retainedPaddedSetup] at *
+      retainedCutoff, retainedPaddedSetup]
     intro hCa b m c₃ c Dg a₀ cc hcc1 α cs Cq Cfin L₄ lW cH hW1 x4 hH1 η₀ δa A d hk1 Y p7 p8 p9 p10
       p11
       p12 p13 p14 p15 x2 x3 x5 hY1 hcbY hV hLcB hfuelB hmaxB hHsB hcb2 Tc hTc hTcA Mp hMp1 hMpA
@@ -2257,32 +2255,50 @@ private theorem retainedMin_holds_stage_2 (context : RetainedMinHoldsContext) :
     have! h2F : (2 : ℝ) ^ A.famFuel ≤ 4 * (6000 ^ 30 * Y ^ 30 + 1) :=
       hfuelB.trans (by linarith only [hLcB])
     expose_names
-    exact @retainedMin_holds_stage_3
-      commonContext
-      hcc1 d hk1 p11 p12 p13 p14 p15 x5 hcbY hV hLcB hmaxB hHsB hcb2 hTc hTcA hMp1 hMpA hmultTc
-      hτ₃def hτ0 hτ1 hPlo hPup hP1 nA4 hMpup fp cat Kt n Tmax hfpP hLc hmH hHmax hMc hHed hcolr
-      hKh hn0 hgrow hcapH hcats hloc hnpos hn4 hnle p10 hkC0 hkm0 hY0 hexpd hHs2 hbase hl6 nHedV
-      nHedτ₂ nHedτ' hHedge x3 x4 x6 hδdef hρdef hkcc1 hkcc0 hkDk nδ8 hdB ndδ nδN nρ0 h2F
+    have estimate := @nextStage
+        hcc1 d hk1 p11 p12 p13 p14 p15 x5 hcbY hV hLcB hmaxB hHsB hcb2 hTc hTcA hMp1 hMpA hmultTc
+        hτ₃def hτ0 hτ1 hPlo hPup hP1 nA4 hMpup fp cat Kt n Tmax hfpP hLc hmH hHmax hMc hHed hcolr
+        hKh hn0 hgrow hcapH hcats hloc hnpos hn4 hnle p10 hkC0 hkm0 hY0 hexpd hHs2 hbase hl6 nHedV
+        nHedτ₂ nHedτ' hHedge x3 x4 x6 hδdef hρdef hkcc1 hkcc0 hkDk nδ8 hdB ndδ nδN nρ0 h2F
+    exact estimate
+
+private theorem closure_count_monotone {counts : ℕ → ℝ} {factor : ℝ}
+    (hfactor : 1 ≤ factor) (hzero : 0 ≤ counts 0)
+    (hstep : ∀ r, factor * counts r ≤ counts (r + 1)) : Monotone counts := by
+  have nonnegative (r : ℕ) : 0 ≤ counts r := by
+    induction r with
+    | zero => exact hzero
+    | succ r ih => exact (mul_nonneg (zero_le_one.trans hfactor) ih).trans (hstep r)
+  exact monotone_nat_of_le_succ fun r =>
+    (le_mul_of_one_le_left (nonnegative r) hfactor).trans (hstep r)
+
+private theorem padded_attempt_height_le {length pads padCap countCap bound : ℝ}
+    (hpads : 0 ≤ pads) (hlength : length ≤ countCap) (hpadCap : pads ≤ padCap)
+    (hcountCap : 0 ≤ countCap) (hbound : padCap * (20 * countCap + 60) + 1 ≤ bound) :
+    20 * pads * (length + 1) + 40 * pads + 1 ≤ bound := by
+  calc 20 * pads * (length + 1) + 40 * pads + 1 = pads * (20 * length + 60) + 1 := by ring
+    _ ≤ pads * (20 * countCap + 60) + 1 := by
+      have hscaled : 20 * length + 60 ≤ 20 * countCap + 60 := by linarith only [hlength]
+      exact add_le_add (mul_le_mul_of_nonneg_left hscaled hpads) le_rfl
+    _ ≤ padCap * (20 * countCap + 60) + 1 := by
+      have hscaled : 0 ≤ 20 * countCap + 60 := by linarith only [hcountCap]
+      exact add_le_add (mul_le_mul_of_nonneg_right hpadCap hscaled) le_rfl
+    _ ≤ bound := hbound
 
 private theorem retainedMin_holds_stage_1 (context : RetainedMinHoldsContext) :
     RetainedMinHoldsStage1Statement context := by
   classical
-  match context with
-  | matchedContext@contextEquality:{
+  have nextStage := @retainedMin_holds_stage_2 context
+  match (generalizing := true) context with
+  | {
       κ, c', Cb, θ₀, hc', Dst, hst, Ca, hmult, C, k₀, hccdef, Cl, K₀, hCl1, hleaf, q, hq2,
       hq3, hq, hcs, hCq0, Mpad, hMpad, hMpad0, hL₄0, K, k, N, d₀, B, hwin, p, hk3, hK₀k, hanc,
       hS2, hcol, hpairs, hη, hη₀0, hR0, hL0, bf, hsubA, hne,
       ..
     } =>
-    let commonContext := matchedContext
-    subst matchedContext
     dsimp (config := { zeta := false, zetaUnused := false }) only [
-      RetainedMinHoldsStage1Statement, RetainedMinHoldsConclusion, retainedBasicExponent,
-      retainedMultiplicityExponent, retainedThirdExponent, retainedCombinedExponent,
-      retainedCurvatureDegree, retainedAbsorptionExponent, retainedGlobalExponent,
-      retainedLeafFraction, retainedSmallFraction, retainedNormConstant, retainedFinalConstant,
-      retainedPaddingLog, retainedWindowLog, retainedHeightLog, retainedAccuracy,
-      retainedCutoff, retainedPaddedSetup] at *
+      RetainedMinHoldsStage1Statement, retainedBasicExponent, retainedThirdExponent,
+      retainedCombinedExponent]
     intro hCa b m c₃ c hatt Dg a₀ cc hcc1 α cs Cq Cfin L₄ hL₄ lW cH hW1 p1 p2 p3 p4 p5 p6 p7 p8 p9
       p10
       p11 p12 p13 p14 p15 x1 x2 x3 x4 x5 hk₀k hH1 hHk hDck hLk η₀ x6 hη₀def δa hmB A hV
@@ -2292,7 +2308,8 @@ private theorem retainedMin_holds_stage_1 (context : RetainedMinHoldsContext) :
     have! hk1 : (1 : ℝ) ≤ k := by exact_mod_cast (show 1 ≤ k by omega)
     have! hkCb : (k : ℝ) ^ Cb ≤ (k : ℝ) ^ b := pow_le_pow_right₀ hk1 (by omega)
     have! hkb1 : (1 : ℝ) ≤ (k : ℝ) ^ b := one_le_pow₀ hk1
-    set Y : ℝ := L₄ + 2 * (k : ℝ) ^ b with hYdef
+    set! Y : ℝ := L₄ + 2 * (k : ℝ) ^ b with hYdef
+    rewrite [← hYdef] at p1 p3
     have! hY1 : 1 ≤ Y := by rw [hYdef]; linarith only [hL₄0, hkb1]
     have! hHY : A.H ≤ Real.exp Y :=
       hHk.trans (Real.exp_le_exp.mpr (by rw [hYdef]; linarith only [hkCb, hL₄0, hkb1]))
@@ -2345,13 +2362,9 @@ private theorem retainedMin_holds_stage_1 (context : RetainedMinHoldsContext) :
     have! nA3 : (A.famHmax P + 1 : ℝ) ≤ Real.exp ((k : ℝ) ^ c) := by
       unfold ActiveSetup.famHmax
       push_cast
-      have! h0 : (20 : ℝ) * (A.famLc + 1) + 40 ≤ 20 * (6000 ^ 30 * Y ^ 30 + 1) + 60 := by
-        linarith only [hLcB]
-      have! hP0' : (0 : ℝ) ≤ P := by linarith only [hP1]
-      calc 20 * (P : ℝ) * (A.famLc + 1) + 40 * P + 1 = P * (20 * (A.famLc + 1) + 40) + 1 := by ring
-        _ ≤ (Real.exp (2 * α * (k : ℝ) ^ θ₀) + 1) * (20 * (6000 ^ 30 * Y ^ 30 + 1) + 60) + 1 := by
-            gcongr
-        _ ≤ _ := x1
+      have countCap_nonneg : (0 : ℝ) ≤ 6000 ^ 30 * Y ^ 30 + 1 :=
+        (Nat.cast_nonneg A.famLc).trans hLcB
+      exact padded_attempt_height_le (Nat.cast_nonneg P) hLcB hPup countCap_nonneg x1
     have! nA4 : ((2 * A.famFuel + 2 : ℕ) : ℝ) ≤ c * (Real.log k + 1) := by
       push_cast; linarith only [hfuelL, p3]
     have! nA5 : Real.log A.Hsrc ≤ (k : ℝ) ^ c := hHsB.trans p4
@@ -2368,28 +2381,18 @@ private theorem retainedMin_holds_stage_1 (context : RetainedMinHoldsContext) :
       hgrow, hn5, hcapH, hlogn, hlogT, hcats, hloc⟩ := hatt bf (k := (k : ℝ)) hk₀k hst p Tc hTcA d P
       hP0 (τ₃ := τ₃) (Mp := Mp) (Fin A.famVtxBound) (fun _ _ _ => Real.exp ((k : ℝ) ^ cc))
       (fun _ _ Tmax => Tc.card * Tmax) nA1 nA2 nA3 nA4 nA5 hτ0 hτ1 nτ hMp1 nMp ncb nBh hmultTc
+    clear hatt hk₀k hHk hDck hLk hmB hPdef hηα hMpdef
     -- the closure counts are increasing, at least `4`, and at most `e^{k^C}` up to `L + 5`
     have! hR0c := closureRatio_nonneg A.famVtxBound Kt fp.mH Tmax
       (Real.exp (Dst * (1 + Real.log A.Hsrc) ^ Dst)) τ₃
     have! hfac : (1 : ℝ) ≤ 1 + (fp.Lc + 6) * Mp * closureRatio A.famVtxBound Kt fp.mH Tmax
-        (Real.exp (Dst * (1 + Real.log A.Hsrc) ^ Dst)) τ₃ := by
-      have! this : (0 : ℝ) ≤ (fp.Lc + 6) * Mp * closureRatio A.famVtxBound Kt fp.mH Tmax
-        (Real.exp (Dst * (1 + Real.log A.Hsrc) ^ Dst)) τ₃ := by positivity
-      linarith only [this]
-    have! hnpos : ∀ r, 0 ≤ n r := by
-      intro r
-      induction r with
-      | zero => linarith only [hn0, hcb2]
-      | succ r ih =>
-        have! h1 := hgrow r
-        have! this : (0 : ℝ) ≤ (1 + (fp.Lc + 6) * Mp * closureRatio A.famVtxBound Kt fp.mH Tmax
-          (Real.exp (Dst * (1 + Real.log A.Hsrc) ^ Dst)) τ₃) * n r :=
-          mul_nonneg (by linarith only [hfac]) ih
-        linarith only [h1, this]
+        (Real.exp (Dst * (1 + Real.log A.Hsrc) ^ Dst)) τ₃ :=
+      le_add_of_nonneg_right (mul_nonneg (by positivity) hR0c)
+    have! hzero : 4 ≤ n 0 := (by linarith only [hcb2] : 4 ≤ 2 * A.colBudget).trans hn0
     have! hn_mono : Monotone n :=
-      monotone_nat_of_le_succ fun r => (le_mul_of_one_le_left (hnpos r) hfac).trans (hgrow r)
-    have! hn4 : ∀ r, 4 ≤ n r := fun r =>
-      le_trans (by linarith only [hn0, hcb2]) (hn0.trans (hn_mono (Nat.zero_le r)))
+      closure_count_monotone hfac ((by norm_num : (0 : ℝ) ≤ 4).trans hzero) hgrow
+    have! hn4 : ∀ r, 4 ≤ n r := fun r => hzero.trans (hn_mono (Nat.zero_le r))
+    have! hnpos : ∀ r, 0 ≤ n r := fun r => (by norm_num : (0 : ℝ) ≤ 4).trans (hn4 r)
     have! hTmax : (Tmax : ℝ) ≤ Real.exp ((k : ℝ) ^ C) := by
       have! hT0 : (0 : ℝ) < Tmax := lt_of_lt_of_le (by linarith only [hn4 (fp.Lc + 5)]) hn5
       rw [← Real.exp_log hT0]; exact Real.exp_le_exp.mpr hlogT
@@ -2399,12 +2402,12 @@ private theorem retainedMin_holds_stage_1 (context : RetainedMinHoldsContext) :
       Real.sqrt_le_iff.mpr ⟨by linarith only [hx], by nlinarith only [hx]⟩
     -- the exponent `T` of the counts
     expose_names
-    exact @retainedMin_holds_stage_2
-      commonContext
-      hCa hcc1 hW1 x4 hH1 d hk1 p7 p8 p9 p10 p11 p12 p13 p14 p15 x2 x3 x5 hY1 hcbY hV hLcB hfuelB
-      hmaxB hHsB hcb2 hTc hTcA hMp1 hMpA hmultTc x6 hτ₃def hτ0 hτ1 hPlo hPup hP1 nA4 hMpup fp cat
-      Kt n Tmax hfpP hLc hmH hHmax hMc hHed hcolr hKh hn0 hgrow hcapH hcats hloc hnpos hn4 hnle
-      hsqle
+    have estimate := @nextStage
+        hCa hcc1 hW1 x4 hH1 d hk1 p7 p8 p9 p10 p11 p12 p13 p14 p15 x2 x3 x5 hY1 hcbY hV hLcB hfuelB
+        hmaxB hHsB hcb2 hTc hTcA hMp1 hMpA hmultTc x6 hτ₃def hτ0 hτ1 hPlo hPup hP1 nA4 hMpup fp cat
+        Kt n Tmax hfpP hLc hmH hHmax hMc hHed hcolr hKh hn0 hgrow hcapH hcats hloc hnpos hn4 hnle
+        hsqle
+    exact estimate
 
 open Classical in
 /-- Blueprint lines 2838-2888 on one root (prop:normalized, `eq:before-absorption` and the choice
@@ -2480,10 +2483,11 @@ theorem retainedMin_holds (κ : LocalKernelClass) : RetainedMin κ := by
   have! hmB := hmult k (by omega) B _ hprops
   obtain ⟨hanc, hH1, hHk, hDck, hLk, hS2, hη, hpairs, -, -, -, hcol, hsub⟩ := hprops
   set! η₀ : ℝ := Real.exp (-2 * (k : ℝ) ^ θ₀) with hη₀def
-  rewrite [← hη₀def] at x6 hη hpairs hsub ⊢
+  rewrite [← hη₀def] at x6 hη hpairs hsub
   have! hη₀0 : 0 < η₀ := Real.exp_pos _
   set! δa : ℝ := Real.exp (-(k : ℝ) ^ (Cb + 2)) with hδa
-  rewrite [← hδa] at hmB ⊢
+  rewrite [← hδa] at hmB
+  change RetainedMinHoldsConclusion κ c' q cs Cfin N B p η₀ δa
   have! hR0 := dyadicGridLength_pos B.G B.R.1
   have! hRHS0 : 0 ≤ Cfin * η₀ ^ cs * (1 + finiteDepthConstant κ q N) *
       dyadicGridLength B.G B.R.1 := by
