@@ -8,6 +8,7 @@ module
 
 public import LeanPool.FixedTargetFourierLimits.TargetMargin
 public import LeanPool.FixedTargetFourierLimits.LocalTargetLog
+public import LeanPool.FixedTargetFourierLimits.RootSequence
 
 /-! Noisy Margin for the selected C153 scope. -/
 
@@ -153,18 +154,7 @@ theorem exp_branch_eq_noisy_shift_at_root (D : ℝ) (n : ℕ) :
 
 theorem root_order (n : ℕ) :
     (Complex.exp (((2 * Real.pi / ((n : ℝ) + 3) : ℝ) : ℂ) * Complex.I)) ^
-      (n + 3) = 1 := by
-  rw [← Complex.exp_nat_mul]
-  have hden : ((n : ℝ) + 3) ≠ 0 := by positivity
-  have hdenC : ((n : ℂ) + 3) ≠ 0 := by exact_mod_cast hden
-  have harg :
-      ((n + 3 : ℕ) : ℂ) *
-          (((2 * Real.pi / ((n : ℝ) + 3) : ℝ) : ℂ) * Complex.I) =
-        2 * (Real.pi : ℂ) * Complex.I := by
-    push_cast
-    field_simp [hdenC]
-  rw [harg]
-  exact Complex.exp_two_pi_mul_I
-
+      (n + 3) = 1 :=
+  C153.CommonPhysicalZeros.rootZ_order n
 
 end C153.NoisyMargin

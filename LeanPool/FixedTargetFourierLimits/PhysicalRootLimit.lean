@@ -41,6 +41,27 @@ private theorem finiteEval_smul {q R : ℕ} (a : Coord q R → ℂ)
   simp only [finiteEval, Pi.smul_apply]
   simp [Finset.mul_sum, mul_left_comm, mul_comm]
 
+/-- Pass genuine characteristic roots through an already selected coefficient
+subsequence. No compactness extraction or root choice occurs here. -/
+theorem _root_.C153.CommonPhysicalZeros.given_subsequence_root_zero {q R : ℕ}
+    (m : ℕ → Model q R) (a : Coord q R → ℂ) (φ : ℕ → ℕ)
+    (hcoeff : Tendsto (fun j => (‖coeffVector (m (φ j))‖⁻¹ : ℝ) •
+      coeffVector (m (φ j))) atTop (𝓝 a))
+    (z : ℂˣ) (lam : ℕ → ℂ) (L : ℂ)
+    (hroot : ∀ j, ((m (φ j)).tilted (z : ℂ)).charpoly.IsRoot (lam j))
+    (hlam : Tendsto lam atTop (𝓝 L)) :
+    Polynomial.eval₂ (LaurentPolynomial.eval₂ (RingHom.id ℂ) z) L
+      (polyOfCoords a) = 0 := by
+  rw [polyOfCoords_eval]
+  apply continuous_joint_limit_zero
+    (fun p : (Coord q R → ℂ) × ℂ => finiteEval p.1 z p.2)
+    (continuous_finiteEval z)
+    (fun j => (‖coeffVector (m (φ j))‖⁻¹ : ℝ) • coeffVector (m (φ j)))
+    lam a L hcoeff hlam
+  intro j
+  rw [finiteEval_smul, physical_eval_root_zero (m (φ j)) z (lam j) (hroot j)]
+  simp
+
 /-- A normalized physical characteristic-polynomial coefficient subsequence
 has a nonzero formal Laurent limit; any convergent sequence of genuine
 physical generator roots along it is a root of the limit polynomial. This
@@ -61,15 +82,7 @@ theorem physical_generator_root_limit {q R : ℕ}
     physical_nonzero_limit_polynomial m
   refine ⟨a, F, ha, hF, hFne, φ, hφ, hlim, ?_⟩
   intro lam L hroot hlam
-  rw [hF, polyOfCoords_eval]
-  apply continuous_joint_limit_zero
-    (fun p : (Coord q R → ℂ) × ℂ => finiteEval p.1 z p.2)
-    (continuous_finiteEval z)
-    (fun n => (‖coeffVector (m (φ n))‖⁻¹ : ℝ) • coeffVector (m (φ n)))
-    lam a L hlim hlam
-  intro n
-  rw [finiteEval_smul]
-  rw [physical_eval_root_zero (m (φ n)) z (lam n) (hroot n)]
-  simp
+  rw [hF]
+  exact C153.CommonPhysicalZeros.given_subsequence_root_zero m a φ hlim z lam L hroot hlam
 
 end C153.PhysicalRootLimit

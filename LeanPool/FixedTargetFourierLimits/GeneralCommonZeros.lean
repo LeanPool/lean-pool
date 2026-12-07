@@ -6,7 +6,8 @@ Authors: Mark Gladden
 
 module
 
-public import LeanPool.FixedTargetFourierLimits.CommonPhysicalZeros
+public import LeanPool.FixedTargetFourierLimits.RootSequence
+public import LeanPool.FixedTargetFourierLimits.PhysicalRootLimit
 public import LeanPool.FixedTargetFourierLimits.PhysicalRootConvergence
 
 /-! General Common Zeros for the selected C153 scope. -/
@@ -50,7 +51,7 @@ theorem common_physical_zeros_of_margin {q R : ℕ} (hq : 0 < q)
   let z := rootZ n
   let : NeZero (n + 3) := ⟨by omega⟩
   have hz : ‖z‖ = 1 := rootZ_norm n
-  have hzn : z ^ (n + 3) = 1 := C153.NoisyMargin.root_order n
+  have hzn : z ^ (n + 3) = 1 := rootZ_order n
   have he0' : Tendsto (e ∘ φ) atTop (𝓝 0) := he0.comp hφ.tendsto_atTop
   have happrox' : ∀ j, ∀ k ∈ Finset.range (q + 1), k ≠ 0 →
       ‖(T z)^k - (m (φ j)).endpoint z k‖ ≤ (e ∘ φ) j := by

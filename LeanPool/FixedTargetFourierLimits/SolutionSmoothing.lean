@@ -7,7 +7,6 @@ Authors: Mark Gladden
 module
 
 public import LeanPool.FixedTargetFourierLimits.SmoothingInterface
-public import LeanPool.FixedTargetFourierLimits.TVSecondDifference
 
 /-! Solution Smoothing for the selected C153 scope. -/
 

@@ -4,6 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Mark Gladden
 -/
 
+module
+
+public import LeanPool.FixedTargetFourierLimits.C153GeneralTV
+public import LeanPool.FixedTargetFourierLimits.C153QuantitativeEndpoints
+public import LeanPool.FixedTargetFourierLimits.SolutionBitreset
+public import LeanPool.FixedTargetFourierLimits.SolutionNoisyshift
+public import LeanPool.FixedTargetFourierLimits.SolutionSmoothing
+public import LeanPool.FixedTargetFourierLimits.SolutionTargets
+
 /-!
 # Fixed-target Fourier limits and exact noisy-shift bounds
 
@@ -24,15 +33,6 @@ Main declarations: `CXS61Lean3.BitReset.twoMass_explicit`,
 Tags: fourier-analysis, probability, matrix-analysis
 MSC: 60E05, 60J27, 60E15, 60E10
 -/
-
-module
-
-public import LeanPool.FixedTargetFourierLimits.C153GeneralTV
-public import LeanPool.FixedTargetFourierLimits.C153QuantitativeEndpoints
-public import LeanPool.FixedTargetFourierLimits.SolutionBitreset
-public import LeanPool.FixedTargetFourierLimits.SolutionNoisyshift
-public import LeanPool.FixedTargetFourierLimits.SolutionSmoothing
-public import LeanPool.FixedTargetFourierLimits.SolutionTargets
 
 /-
 Upstream NOTICE (https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/targets/NOTICE)

@@ -9,7 +9,6 @@ module
 public import LeanPool.FixedTargetFourierLimits.GeneralCommonZeros
 public import LeanPool.FixedTargetFourierLimits.IdentityAccumulation
 public import LeanPool.FixedTargetFourierLimits.AnalyticComposition
-public import LeanPool.FixedTargetFourierLimits.LocalAnalyticIdentity
 
 /-! General Local Identity for the selected C153 scope. -/
 

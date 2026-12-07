@@ -91,6 +91,7 @@ public import LeanPool.FixedTargetFourierLimits.PhysicalTimeK
 public import LeanPool.FixedTargetFourierLimits.PhysicalWitness
 public import LeanPool.FixedTargetFourierLimits.QuantitativeAlias
 public import LeanPool.FixedTargetFourierLimits.QuotientSector
+public import LeanPool.FixedTargetFourierLimits.RootSequence
 public import LeanPool.FixedTargetFourierLimits.ShiftedLaurent
 public import LeanPool.FixedTargetFourierLimits.SmoothingInterface
 public import LeanPool.FixedTargetFourierLimits.SolutionBitreset
