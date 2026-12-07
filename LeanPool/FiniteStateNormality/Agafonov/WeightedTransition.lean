@@ -16,9 +16,9 @@ public import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 # The finite Markov matrix induced by Bernoulli letters
 
 This is the weighted adapter for the matrix preceding Schnorr--Stimm (4.3)
-and Section 3.2 of the Huang--Lutz--Mayordomo--Stull exposition.
-Stochasticity permits zero weights; the reachability equivalence requires
-full support. No aperiodicity is assumed.
+and equation (4.1) of Huang and Mayordomo, *Selection and Agafonov's theorem*
+(December 2026). Stochasticity permits zero weights. The reachability
+equivalence requires full support.
 -/
 
 @[expose] public section

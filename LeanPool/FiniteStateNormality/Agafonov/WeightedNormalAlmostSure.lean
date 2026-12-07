@@ -151,7 +151,8 @@ theorem ae_all_stepBlockFrequency_tendsto (α : LetterDistribution b) :
   filter_upwards [α.ae_isWeightedNormal] with x hx
   exact (isWeightedBorelNormal_iff_all_phases α x).mp hx.isWeightedBorelNormal
 
-/-- The null-set form of the strong law, matching HLMS 7.7 for single letters. -/
+/-- The null-set form of the strong law, matching Huang and Mayordomo, Theorem 8.13
+for single letters. -/
 theorem measure_not_isWeightedNormal (α : LetterDistribution b) :
     α.bernoulli {x | ¬ IsWeightedNormal α x} = 0 :=
   ae_iff.mp α.ae_isWeightedNormal
@@ -175,7 +176,8 @@ theorem ae_normality_all_conventions (α : LetterDistribution b) :
   exact ⟨hx, hx.isWeightedBlockingNormal, hx.isWeightedBorelNormal,
     (isWeightedNormal_iff_all_shifts_blocking α x).mp hx⟩
 
-/-- The simple-normality assertion of HLMS 7.7, simultaneously in all letters. -/
+/-- The simple-normality assertion of Huang and Mayordomo, Theorem 8.13,
+simultaneously in all letters. -/
 theorem ae_simple_frequency (α : LetterDistribution b) :
     ∀ᵐ x ∂α.bernoulli, ∀ a : Fin b,
       Tendsto (fun n : ℕ => (blockCount x [a] n : ℝ) / n) atTop (𝓝 (α.prob a)) := by

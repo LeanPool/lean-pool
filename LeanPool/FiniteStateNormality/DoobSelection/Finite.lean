@@ -16,7 +16,8 @@ public import Mathlib.Algebra.BigOperators.Fin
 /-!
 # Non-anticipating selection: the finite Bernoulli bound
 
-This is the finite-cylinder estimate underlying HLMS (2019), Theorem 2.1.
+This is the finite-cylinder estimate underlying Theorem 3.1 of Huang and Mayordomo,
+*Selection and Agafonov's theorem* (December 2026).
 The selector state type is arbitrary. In particular it may be the whole input
 history, and it is not assumed finite or countable. Letter weights may vanish.
 -/
@@ -134,7 +135,7 @@ theorem selectedPrefixMass_le (p : α → ℝ≥0∞) (hp : ∑ a, p a = 1)
 end FiniteMass
 
 /-- An arbitrary history predicate is a selector. `keep` is tested before the
-current letter is appended, matching the strategy of HLMS §2.1 exactly. -/
+current letter is appended, as in Huang and Mayordomo, Section 3.1. -/
 def historySelector (τ : List α → Bool) : Selector α (List α) where
   step w a := w ++ [a]
   keep := τ

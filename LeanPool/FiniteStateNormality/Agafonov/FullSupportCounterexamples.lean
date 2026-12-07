@@ -15,12 +15,10 @@ public import Mathlib.Data.Nat.Log
 /-!
 # Agafonov's and Postnikova's theorems fail without full support
 
-Source: Xiang Huang, Jack H. Lutz, Elvira Mayordomo and Donald M. Stull, *Selection and
-Agafonov's theorem* (manuscript, 2019; cited as HLMS), Section 2 (Theorem 2.3) and Section 3.2,
-pp. 6–7. The completed paper assumes full support; its Examples 1 and 2 are the counterexamples
-of this module.
+The counterexamples are Examples 3.4 and 5.3 of Huang and Mayordomo,
+*Selection and Agafonov's theorem* (December 2026).
 
-The manuscript starts from an unrestricted letter law. Here the law is the point mass at `0`
+Here the law is the point mass at `0`
 (`SupportBoundaryExample.zeroLaw`). The input `markedStream` has ones exactly at the positions
 `2^k` and `2^k + 1` for `k ≥ 3`, and zeros elsewhere.
 
@@ -32,7 +30,7 @@ The manuscript starts from an unrestricted letter law. Here the law is the point
 * `arbitrary_support_agafonov_false`: the arbitrary-support form of Agafonov's theorem is
   false. The full-support form is `Agafonov.weighted_agafonov`;
 * `postnikova_forward_arbitrary_support_false`: the forward direction of Postnikova's theorem
-  (Theorem 2.3) is false without full support, already for the suffix selector of the word `1`.
+  (Theorem 3.3(b)) is false without full support, already for the suffix selector of the word `1`.
 -/
 
 @[expose] public section
@@ -463,7 +461,7 @@ theorem alternating_not_simply : ¬ IsSimplyWeightedNormal zeroLaw alternating :
   have := tendsto_nhds_unique tendsto_const_nhds h4
   norm_num at this
 
-/-- **HLMS Theorem 2.3, forward direction, without full support.** For the point mass at `0`
+/-- **Huang and Mayordomo, Example 3.4.** For the point mass at `0`
 the marked stream is normal, but it is not a collective relative to the suffix rules: selection
 after the context `1` is infinite and yields `1010…`, which is not simply normal. -/
 theorem postnikova_forward_counterexample :
@@ -474,7 +472,7 @@ theorem postnikova_forward_counterexample :
   ⟨markedStream_normal, suffixSelector_one_infiniteOutput, suffixSelector_one_produces,
     alternating_not_simply⟩
 
-/-- The forward direction of HLMS Theorem 2.3 for an unrestricted letter law is false. -/
+/-- The forward direction of Postnikova's theorem for an unrestricted letter law is false. -/
 theorem postnikova_forward_arbitrary_support_false :
     ¬ ∀ {b : ℕ} (α : LetterDistribution b) (x : ℕ → Fin b), IsWeightedNormal α x →
       ∀ m : ℕ, 0 < m → ∀ u : Fin m → Fin b, (suffixSelector u).InfiniteOutput x →

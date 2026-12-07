@@ -25,14 +25,12 @@ public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 /-!
 # Binomial tail bounds and the strong law of large numbers
 
-Section 7 of Xiang Huang, Jack H. Lutz, Elvira Mayordomo and Donald M. Stull, *Selection and
-Agafonov's theorem* (manuscript, 2019; cited as HLMS): Lemma 7.2 (`one_sub_lt_exp_neg`), the
-binomial point bounds of Lemmas 7.3 and 7.4 (`pmass_upper_lt`, `pmass_lower_lt`), the
-deviation bounds of Lemmas 7.5 and 7.6 (`measure_window_deviation_le`, `measure_deviation_le`,
-`measure_deviation_le_exp`) and the strong law of Theorem 7.7 (`ae_tendsto_count_div`), proved
-through Lemma 7.6 and the Borel–Cantelli lemma. The measure statements hold for every measure
-with the Bernoulli prefix law (`HasPrefixLaw`); `Agafonov.BinomialTailBernoulli` states them for
-the product measure `α.bernoulli`.
+Section 8 of Huang and Mayordomo, *Selection and Agafonov's theorem* (December 2026),
+gives the exponential inequality in Lemma 8.8, the binomial point bounds in
+Lemmas 8.9 and 8.10, the deviation bounds in Lemmas 8.11 and 8.12, and the strong law
+in Theorem 8.13. The measure statements hold for every measure with the Bernoulli
+prefix law (`HasPrefixLaw`). `Agafonov.BinomialTailBernoulli` states them for the
+product measure `α.bernoulli`.
 -/
 
 @[expose] public section
@@ -43,7 +41,7 @@ namespace Agafonov.HLMSBinomialTail
 open Real Filter Topology MeasureTheory
 open scoped BigOperators
 
-/-- HLMS Lemma 7.2: `1 - x < exp (-x)` for every `x ≠ 0`. -/
+/-- Lemma 8.8: `1 - x < exp (-x)` for every `x ≠ 0`. -/
 theorem one_sub_lt_exp_neg {x : ℝ} (hx : x ≠ 0) : 1 - x < exp (-x) := by
   have h := Real.add_one_lt_exp (neg_ne_zero.mpr hx)
   linarith
@@ -120,7 +118,7 @@ theorem le_floor_div (ha0 : 0 < a) (ha1 : a ≤ 1) (n : ℕ) : n ≤ ⌊(n : ℝ
 
 end Window
 
-/-! ### HLMS Lemma 7.3: the upper point bound -/
+/-! ### Lemma 8.9: the upper point bound -/
 
 section Upper
 variable {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) {n : ℕ} (hn : 1 ≤ n)
@@ -194,7 +192,7 @@ theorem pmass_upper_iter (j : ℕ) :
         field_simp
         ring
 
-/-- HLMS Lemma 7.3 (with `r = 1 / a`): `p(⌊n r⌋, n + j) < exp (-j² / (4 n r))` for `j ≥ 2`. -/
+/-- Lemma 8.9 (with `r = 1 / a`): `p(⌊n r⌋, n + j) < exp (-j² / (4 n r))` for `j ≥ 2`. -/
 theorem pmass_upper_lt {j : ℕ} (hj : 2 ≤ j) :
     pmass a ⌊(n : ℝ) / a⌋₊ (n + j) < exp (-((j : ℝ) ^ 2 * a) / (4 * n)) := by
   have hnR : (1 : ℝ) ≤ n := by exact_mod_cast hn
@@ -216,7 +214,7 @@ theorem pmass_upper_lt {j : ℕ} (hj : 2 ≤ j) :
 
 end Upper
 
-/-! ### HLMS Lemma 7.4: the lower point bound -/
+/-! ### Lemma 8.10: the lower point bound -/
 
 section Lower
 variable {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) {n : ℕ} (hn : 1 ≤ n)
@@ -284,7 +282,7 @@ theorem pmass_lower_iter (j : ℕ) (hj : j ≤ n) :
         field_simp
         ring
 
-/-- HLMS Lemma 7.4 (the printed statement lacks its `<`):
+/-- Lemma 8.10:
 `p(⌊n r⌋, n - j) < exp (-j² / (4 n r))` for `2 ≤ j ≤ n`. -/
 theorem pmass_lower_lt {j : ℕ} (hj : 2 ≤ j) (hjn : j ≤ n) :
     pmass a ⌊(n : ℝ) / a⌋₊ (n - j) < exp (-((j : ℝ) ^ 2 * a) / (4 * n)) := by
@@ -401,7 +399,7 @@ theorem sum_wordMass_count_eq (α : LetterDistribution b) (c : Fin b) (m k : ℕ
 
 end BlockLaw
 
-/-! ### HLMS Lemma 7.5: deviations on the window `⌊n / a⌋₊` -/
+/-! ### Lemma 8.11: deviations on the window `⌊n / a⌋₊` -/
 
 /-- A measure on infinite sequences has the Bernoulli prefix law of `α` when every event that
 depends only on the first `n` symbols has the summed product mass of its words.  The genuine
@@ -446,7 +444,7 @@ theorem pmass_far_le {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) {n : ℕ} (hn : 1 ≤
     exact (pmass_lower_lt ha0 ha1 hn hj2 hjn).le.trans
       (exp_tail_le ha0 hnR (by linarith) hjR)
 
-/-- The finite sum behind HLMS Lemma 7.5. -/
+/-- The finite sum behind Lemma 8.11. -/
 theorem sum_far_wordMass_le {b : ℕ} (α : LetterDistribution b) (c : Fin b)
     (hc0 : 0 < α.prob c) (hc1 : α.prob c < 1) {n : ℕ} (hn : 1 ≤ n) {ε : ℝ}
     (h2 : 2 ≤ (n : ℝ) * ε) :
@@ -487,7 +485,7 @@ theorem sum_far_wordMass_le {b : ℕ} (α : LetterDistribution b) (c : Fin b)
   have : T.card ≤ N + 1 := (Finset.card_filter_le _ _).trans (by simp)
   exact_mod_cast this
 
-/-- HLMS Lemma 7.5, corrected: the bound is `(⌊n r⌋ + 1) exp (-n ε² / (4 r))`, i.e.
+/-- Lemma 8.11: the bound is `(⌊n r⌋ + 1) exp (-n ε² / (4 r))`, i.e.
 `(⌊n r⌋ + 1) (1 + c₁)^(-n)` with `1 + c₁ = exp (ε² / (4 r))`. -/
 theorem measure_window_deviation_le {b : ℕ} (α : LetterDistribution b)
     {μ : Measure (ℕ → Fin b)} (hμ : HasPrefixLaw α μ) (c : Fin b)
@@ -509,7 +507,7 @@ theorem measure_window_deviation_le {b : ℕ} (α : LetterDistribution b)
   refine (le_of_eq h).trans ?_
   exact ENNReal.ofReal_le_ofReal (sum_far_wordMass_le α c hc0 hc1 hn1 h2)
 
-/-! ### HLMS Lemma 7.6: deviations on every block length -/
+/-! ### Lemma 8.12: deviations on every block length -/
 
 theorem count_prefix_eq_sum {b : ℕ} (c : Fin b) (x : ℕ → Fin b) (m : ℕ) :
     count c (fun i : Fin m => x i) = ∑ i ∈ Finset.range m, if x i = c then 1 else 0 := by
@@ -569,7 +567,7 @@ theorem deviation_subset {b : ℕ} (c : Fin b) {a : ℝ} (ha0 : 0 < a) (ha1 : a 
   · exact lt_abs.mpr (Or.inl (by linarith))
   · exact lt_abs.mpr (Or.inr (by linarith))
 
-/-- HLMS Lemma 7.6, corrected, in exponential form: the bound is `m exp (-C m)` with a
+/-- Lemma 8.12, in exponential form: the bound is `m exp (-C m)` with a
 constant `C > 0` independent of `m`. -/
 theorem measure_deviation_le_exp {b : ℕ} (α : LetterDistribution b)
     {μ : Measure (ℕ → Fin b)} (hμ : HasPrefixLaw α μ) (c : Fin b)
@@ -633,7 +631,7 @@ theorem measure_deviation_le_exp {b : ℕ} (α : LetterDistribution b)
     _ ≤ m * exp (-(κ * a / 2 * m)) :=
         mul_le_mul_of_nonneg_left hexp2 (Nat.cast_nonneg m)
 
-/-- HLMS Lemma 7.6, corrected, in the printed form `m (1 + C)^(-m)`, with `C > 0`
+/-- Lemma 8.12, in the printed form `m (1 + C)^(-m)`, with `C > 0`
 independent of `m`. -/
 theorem measure_deviation_le {b : ℕ} (α : LetterDistribution b)
     {μ : Measure (ℕ → Fin b)} (hμ : HasPrefixLaw α μ) (c : Fin b)
@@ -649,7 +647,7 @@ theorem measure_deviation_le {b : ℕ} (α : LetterDistribution b)
     ring_nf
   rwa [this]
 
-/-! ### HLMS Theorem 7.7: the strong law of large numbers -/
+/-! ### Theorem 8.13: the strong law of large numbers -/
 
 theorem HasPrefixLaw.measure_univ {b : ℕ} {α : LetterDistribution b}
     {μ : Measure (ℕ → Fin b)} (hμ : HasPrefixLaw α μ) : μ Set.univ = 1 := by
@@ -696,7 +694,7 @@ theorem tsum_measure_deviation_ne_top {b : ℕ} (α : LetterDistribution b)
   rw [← ENNReal.ofReal_tsum_of_nonneg hf0 hsum]
   exact ENNReal.ofReal_ne_top
 
-/-- HLMS Theorem 7.7 (strong law of large numbers): for a letter `c` with
+/-- Theorem 8.13 (strong law of large numbers): for a letter `c` with
 `0 < α c < 1`, almost every sequence has letter frequency `α c`. -/
 theorem ae_tendsto_count_div {b : ℕ} (α : LetterDistribution b)
     {μ : Measure (ℕ → Fin b)} (hμ : HasPrefixLaw α μ) (c : Fin b)

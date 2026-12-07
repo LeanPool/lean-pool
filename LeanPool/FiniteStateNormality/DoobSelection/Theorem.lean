@@ -136,7 +136,7 @@ theorem map_eq_of_ae_infinite (μ : Measure α) [IsProbabilityMeasure μ]
   rw [Measure.map_congr he]
   exact (measurePreserving_totalOutput μ M a h).map_eq
 
-/-- Literal whole-history strategies of HLMS §2.1 are covered, without a
+/-- The whole-history strategies of Huang and Mayordomo, Section 3.1, require no
 finite-state assumption. -/
 theorem historyStrategy_measure_preserving (μ : Measure α) [IsProbabilityMeasure μ]
     (τ : List α → Bool)

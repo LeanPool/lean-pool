@@ -16,10 +16,10 @@ public import LeanPool.FiniteStateNormality.Agafonov.NivenBlocking
 
 For any probability vector on a finite alphabet, including zero probabilities,
 sliding normality, aligned blocking normality, and Borel's all-phase version are
-equivalent.  This proves the statements of HLMS Theorems 1.1, 7.11 and 7.12 with
-explicit boundary, phase, and denominator conventions.  The forward proof repairs
-the source's exceptional-phase gap using a common real lower observable derived
-from finite-product variance.  The reverse proof uses exact product expectations.
+equivalent. This proves Theorems 2.1, 8.5, and 8.6 of Huang and Mayordomo,
+*Selection and Agafonov's theorem* (December 2026). The forward proof uses a
+common lower observable across all phases, derived from finite-product variance.
+The reverse proof uses exact product expectations.
 -/
 
 @[expose] public section
@@ -29,7 +29,8 @@ namespace Agafonov
 open Filter Topology
 open scoped BigOperators
 
-/-- HLMS Theorem 7.11, with phase-uniform concentration and no full-support hypothesis. -/
+/-- Huang and Mayordomo, Theorem 8.5, with phase-uniform concentration
+and no full-support hypothesis. -/
 theorem IsWeightedNormal.isWeightedBorelNormal {b : ℕ} {α : LetterDistribution b}
     {x : ℕ → Fin b} (hx : IsWeightedNormal α x) : IsWeightedBorelNormal α x :=
   hx.isWeightedBorelNormal_of_phaseApproximation (fun w hw => α.phaseApproximation w hw)
@@ -39,7 +40,7 @@ theorem IsWeightedNormal.isWeightedBlockingNormal {b : ℕ} {α : LetterDistribu
     {x : ℕ → Fin b} (hx : IsWeightedNormal α x) : IsWeightedBlockingNormal α x :=
   hx.isWeightedBorelNormal.isWeightedBlockingNormal
 
-/-- HLMS Theorem 1.1: weighted sliding normality and aligned blocking normality. -/
+/-- Huang and Mayordomo, Theorem 2.1, weighted sliding normality and aligned blocking normality. -/
 theorem isWeightedNormal_iff_blocking {b : ℕ} (α : LetterDistribution b) (x : ℕ → Fin b) :
     IsWeightedNormal α x ↔ IsWeightedBlockingNormal α x :=
   ⟨IsWeightedNormal.isWeightedBlockingNormal, IsWeightedBlockingNormal.isWeightedNormal⟩

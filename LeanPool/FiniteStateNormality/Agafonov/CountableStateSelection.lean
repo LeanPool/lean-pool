@@ -13,12 +13,10 @@ public import LeanPool.FiniteStateNormality.Agafonov.KamaeWeissTarget
 public import LeanPool.FiniteStateNormality.Agafonov.ResidualClasses
 
 /-!
-# HLMS Section 5: a countable selector with one accepting state that does not preserve normality
+# A countable selector with one accepting state that does not preserve normality
 
-Section 5 of the 2019 manuscript of Huang, Lutz,
-  Mayordomo and Stull (HLMS) suggests that selection rules whose selected residual classes are
-finite, equivalently automata with countably many states and finitely many accepting states,
-preserve normality as Agafonov's theorem does. For merely infinite output this is false.
+This is Theorem 6.2 of Huang and Mayordomo, *Selection and Agafonov's theorem* (December 2026).
+The example has finitely many selected residual classes and infinite output of zero density.
 
 The selector `sel` has states `q` (the only accepting state), `H m` and `D j`. From `q` it reads
 one symbol (the selected one) and goes to `H 0`; in `H m` a `1` moves to `H (m+1)` and a `0`
@@ -339,7 +337,8 @@ theorem sel_selectedResiduals :
   rw [Selector.run_append, hu, List.nil_append]
   rfl
 
-/-- **HLMS Section 5.** For every binary law with `α(0) ≠ 1` and every `α`-normal `z`, the
+/-- **Huang and Mayordomo, Theorem 6.2.** For every binary law with `α(0) ≠ 1`
+and every `α`-normal `z`, the
 stream `forced z` is `α`-normal, the one-accepting-state countable selector `sel` has infinite
 output on it, and that output is `000…`, which is not simply `α`-normal. -/
 theorem countable_selector_counterexample (α : LetterDistribution 2) (hα : α.prob 0 ≠ 1)

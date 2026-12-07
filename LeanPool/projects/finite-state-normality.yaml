@@ -37,49 +37,76 @@ main_results:
 - declaration: Agafonov.weighted_agafonov
   informal: >-
     A finite-state selector that decides whether to retain each symbol before
-    reading it preserves normality for a full-support Bernoulli letter law
-    whenever it produces an infinite output.
-  source_ref: Weighted version of Agafonov's 1968 theorem, as in Huang, Lutz, Mayordomo and Stull, Corollary 5.2.
+    reading it preserves normality for a full-support Bernoulli law on a finite
+    alphabet whenever it produces an infinite output.
+  source_ref: >-
+    Weighted form of Agafonov's 1968 theorem, as presented in Huang and
+    Mayordomo, Selection and Agafonov's theorem (December 2026), Corollary 5.2,
+    https://xianghuang.org/mypages/notes/files/afgonov.pdf#page=13.
 - declaration: Agafonov.kamae_weiss_uniform
   informal: >-
-    A proper prefix selection rule with finitely many accepting residual
-    classes preserves normality over a finite uniform alphabet of size at least two.
-  source_ref: Finite-alphabet version of Kamae and Weiss (1975), pp. 101–102.
+    A prefix selection rule with finitely many accepting residual classes
+    preserves normality over a finite uniform alphabet of size at least two
+    when the positions it selects from the input have positive lower density.
+  source_ref: >-
+    Kamae and Weiss, Normal numbers and selection rules (1975), pp. 101–102,
+    https://link.springer.com/article/10.1007/BF02760789. See also Huang and
+    Mayordomo, Selection and Agafonov's theorem (December 2026), Theorem 6.3.
 - declaration: Agafonov.Kamae1973.theorem4
   informal: >-
     Under a non-point-mass law on a finite alphabet and the linear growth bound
     on a strictly increasing selector, complete determinism of the selector's
     range indicator is equivalent to each of the collective, normality
     preservation, and exact normal image conditions.
-  source_ref: Kamae (1973), Theorem 4.
+  source_ref: >-
+    Finite-alphabet specialization of Kamae, Subsequences of normal sequences
+    (1973), Theorem 4, https://link.springer.com/article/10.1007/BF02757864.
 - declaration: Agafonov.Kamae1973.theorem4Compact
   informal: >-
-    The compact metric alphabet version of Kamae's four-condition
-    characterization uses a non-point-mass Borel probability law and
-    normality defined through continuous finite-window tests.
-  source_ref: Kamae (1973), Theorem 4, with continuous tests for the compact metric alphabet.
+    Under a non-point-mass Borel probability law on a compact metric alphabet,
+    consider a strictly increasing selector whose index is eventually at most
+    a constant times its position. Complete determinism of its range indicator
+    is equivalent to each of collectivity, normality preservation, and exact
+    normal image. Normality uses continuous tests on finite windows.
+  source_ref: >-
+    Kamae, Subsequences of normal sequences (1973), Theorem 4,
+    https://link.springer.com/article/10.1007/BF02757864.
 - declaration: Agafonov.FSD.compressionCharacterization_holds
   informal: >-
     The finite-state dimension of a binary stream equals its optimal liminf
     compression ratio over information-lossless finite-state compressors.
-  source_ref: Dai, Lathrop, Lutz and Mayordomo (2004), Theorem 7.2.
+  source_ref: >-
+    Dai, Lathrop, Lutz and Mayordomo, Finite-state dimension (2004),
+    Theorem 7.2, https://doi.org/10.1016/S0304-3975(03)00244-5.
 - declaration: Agafonov.finiteStateDimension_eq_one_iff_normal
   informal: >-
     For a full-support letter distribution on a finite alphabet of size at least
     two, a stream has finite-state dimension one relative to that distribution
     exactly when it is normal for its Bernoulli law.
-  source_ref: Weighted extension of the normality and dimension characterization.
+  source_ref: >-
+    Upstream NormalityDimension.lean proves the weighted extension using
+    weighted Schnorr–Stimm and a divergence bound. The binary uniform
+    normal-to-dimension-one implication appears after Theorem 6.1 in
+    Dai, Lathrop, Lutz and Mayordomo, Finite-state dimension (2004),
+    https://doi.org/10.1016/S0304-3975(03)00244-5.
 - declaration: DoobSelection.measure_selectedPreimage_eq_of_ae_infinite
   informal: >-
-    Non-anticipating selection preserves the product letter law on its
-    infinite-output domain when that domain has full measure.
-  source_ref: Doob (1936), as presented in Huang, Lutz, Mayordomo and Stull, Theorem 3.1.
+    For a finite alphabet with measurable singletons, non-anticipating
+    selection preserves the Bernoulli product law on measurable events when
+    its infinite-output domain has full measure.
+  source_ref: >-
+    Doob, Note on Probability (1936), https://doi.org/10.2307/1968449,
+    as presented by Huang and Mayordomo, Selection and Agafonov's theorem
+    (December 2026), finite-alphabet statement of Theorem 3.1(b),
+    https://xianghuang.org/mypages/notes/files/afgonov.pdf#page=5.
 - declaration: Agafonov.Becher.independentPairs
   informal: >-
     For each finite alphabet of size at least two, the pairs that fail
     finite-state independence form a null set under the product of two
     uniform Bernoulli measures.
-  source_ref: Becher, Carton and Heiber, arXiv:1611.03921v2, Theorem 5.1.
+  source_ref: >-
+    Becher, Carton and Heiber, Finite-state independence, Theorem 5.1
+    of the preprint, https://arxiv.org/abs/1611.03921v2.
 tags:
 - normal numbers
 - finite-state dimension
