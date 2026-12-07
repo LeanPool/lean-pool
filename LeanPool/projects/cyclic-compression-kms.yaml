@@ -1,0 +1,63 @@
+slug: cyclic-compression-kms
+entry_module: LeanPool.CyclicCompressionKMS
+title: Compact-group catalysis with exact catalyst return
+authors:
+- Mark Gladden
+source:
+  title: 'Residual symmetry under finite correlated catalysis: a compact Lie group criterion and retained-memory
+    bounds'
+  url: https://github.com/VanGogh7777/c126-lean/tree/9d9bed22a5c1632f279ea778eccb8a291abe9560
+  github_repo: VanGogh7777/c126-lean
+  commit: 9d9bed22a5c1632f279ea778eccb8a291abe9560
+  paper: https://github.com/VanGogh7777/c126-lean/blob/9d9bed22a5c1632f279ea778eccb8a291abe9560/catalysis/paper/c126_manuscript_v0_6_finaldraft.pdf
+license: Apache-2.0
+status: verified
+provenance: AI
+tags:
+- quantum-channels
+- matrix-analysis
+- representation-theory
+msc:
+- 20C30
+- 81P47
+- 22C05
+- 81P17
+summary: The Lean formulation of Theorem 1 uses a compact locally connected topological group with continuous
+  finite-dimensional unitary actions and positive source dimension. Identity-component stabilizer inclusion
+  characterizes approximate reachability with exact whole-catalyst return and exact reachability for positive-definite
+  targets. The theorem also gives separable protocols with arbitrarily small correlations and, for positive-definite
+  exact targets, arbitrarily small mutual information.
+branch: Mathematical physics
+main_declarations:
+- C126Qualitative.approximate_reachable_iff
+- C126Qualitative.positiveDefinite_exact_reachable_iff
+- C126Qualitative.approximate_separable_small_correlation
+- C126Qualitative.positiveDefinite_exact_separable_small_information
+main_results:
+- declaration: C126Qualitative.approximate_reachable_iff
+  informal: For a compact locally connected topological group with continuous finite-dimensional unitary
+    actions, positive source dimension, and source and target densities, approximate reachability at every
+    positive target tolerance with exact whole-catalyst return is equivalent to identity-component stabilizer
+    inclusion.
+  source_ref: '[C126 v0.6 Theorem 1, §2, Eqs. (5)–(6)](https://github.com/VanGogh7777/c126-lean/blob/9d9bed22a5c1632f279ea778eccb8a291abe9560/catalysis/paper/c126_manuscript_v0_6_finaldraft.pdf)
+    · [Lean formulation of Theorem 1](https://github.com/VanGogh7777/c126-lean/blob/9d9bed22a5c1632f279ea778eccb8a291abe9560/catalysis/SolutionCatalysis.lean)'
+- declaration: C126Qualitative.positiveDefinite_exact_reachable_iff
+  informal: Under the same group, action, dimension, and density assumptions, a positive-definite target
+    is exactly reachable with whole-catalyst return precisely when the identity-component stabilizer criterion
+    holds.
+  source_ref: '[C126 v0.6 Theorem 1, §2, Eqs. (5)–(6)](https://github.com/VanGogh7777/c126-lean/blob/9d9bed22a5c1632f279ea778eccb8a291abe9560/catalysis/paper/c126_manuscript_v0_6_finaldraft.pdf)
+    · [Lean formulation of Theorem 1](https://github.com/VanGogh7777/c126-lean/blob/9d9bed22a5c1632f279ea778eccb8a291abe9560/catalysis/SolutionCatalysis.lean)'
+- declaration: C126Qualitative.approximate_separable_small_correlation
+  informal: Under the same group, action, dimension, and density assumptions and the identity-component
+    stabilizer criterion, independent positive target-error and correlation tolerances are met by a separable
+    protocol with exact whole-catalyst return. The correlation is measured against the product of the
+    actual target marginal and the returned whole-catalyst state.
+  source_ref: '[C126 v0.6 Theorem 1, §2, Eqs. (5)–(6)](https://github.com/VanGogh7777/c126-lean/blob/9d9bed22a5c1632f279ea778eccb8a291abe9560/catalysis/paper/c126_manuscript_v0_6_finaldraft.pdf)
+    · [Lean formulation of Theorem 1](https://github.com/VanGogh7777/c126-lean/blob/9d9bed22a5c1632f279ea778eccb8a291abe9560/catalysis/SolutionCatalysis.lean)'
+- declaration: C126Qualitative.positiveDefinite_exact_separable_small_information
+  informal: For a positive-definite target satisfying the identity-component stabilizer criterion in the
+    same group model, a single separable protocol returns the whole catalyst and prepares the exact target.
+    It meets independent positive correlation and mutual-information tolerances, with nonnegative mutual
+    information.
+  source_ref: '[C126 v0.6 Theorem 1, §2, Eqs. (5)–(6)](https://github.com/VanGogh7777/c126-lean/blob/9d9bed22a5c1632f279ea778eccb8a291abe9560/catalysis/paper/c126_manuscript_v0_6_finaldraft.pdf)
+    · [Lean formulation of Theorem 1](https://github.com/VanGogh7777/c126-lean/blob/9d9bed22a5c1632f279ea778eccb8a291abe9560/catalysis/SolutionCatalysis.lean)'
