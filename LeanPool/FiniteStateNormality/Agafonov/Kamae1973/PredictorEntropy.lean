@@ -4,14 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.CorrelatedJoiningDefs
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.EntropyIncrements
 public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
-public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.Ring
 
 /-!
 # Entropy carried by finite binary predictors

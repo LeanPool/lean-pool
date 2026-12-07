@@ -4,11 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Holzer.CollapseStatement
-public import LeanPool.FiniteStateNormality.Agafonov.Holzer.BranchingProgram
-public import LeanPool.FiniteStateNormality.Agafonov.Holzer.Trajectory
 public import Mathlib.Logic.Relation
 public import Mathlib.Data.Nat.Log
 

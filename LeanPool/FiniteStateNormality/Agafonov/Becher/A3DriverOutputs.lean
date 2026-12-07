@@ -4,12 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.A3Balance
 public import LeanPool.FiniteStateNormality.Agafonov.AgafonovTheorem
 public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.SelectorNormalRuns
-public import Mathlib.Data.Fintype.EquivFin
 
 /-!
 # Complete copying schedules and ordinary selections

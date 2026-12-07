@@ -4,15 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.CompactRandomFillDefs
-public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.RandomFill
-public import LeanPool.FiniteStateNormality.Agafonov.StreamBlockCounts
-public import Mathlib.Probability.ProductMeasure
 public import Mathlib.MeasureTheory.MeasurableSpace.MeasurablyGenerated
 public import Mathlib.MeasureTheory.Group.Arithmetic
-public import Mathlib.Data.List.OfFn
 
 /-!
 # Measure bridge for compact-alphabet random filling

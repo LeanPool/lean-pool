@@ -4,13 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.SectionFivePairEmpiricalLaw
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.SectionFiveEmpiricalMultiples
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.CompleteDeterminism
-public import Mathlib.Topology.Algebra.Order.LiminfLimsup
-public import Mathlib.Tactic.Linarith
 
 /-!
 # Closure of complete determinism under coordinatewise conjunction

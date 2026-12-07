@@ -4,18 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.SelectorWindowLimit
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.SelectedPrefixCounts
-public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.LimitProfiles
 public import Mathlib.Algebra.Order.Archimedean.Basic
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Data.List.OfFn
-public import Mathlib.Topology.Order.OrderClosed
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Ring
 
 /-!
 # Selector frequencies from product limit profiles

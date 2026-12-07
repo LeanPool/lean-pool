@@ -4,16 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.AffineNormality
 public import Mathlib.Topology.Algebra.Order.Field
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Order.Filter.AtTopBot.Field
-public import Mathlib.Data.List.OfFn
 public import Mathlib.Data.Finset.Sort
 public import Mathlib.Data.Finset.Max
-public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Order.Filter.AtTopBot.Finite
 
 /-!

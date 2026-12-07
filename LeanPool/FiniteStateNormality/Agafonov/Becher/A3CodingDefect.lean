@@ -4,16 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.A3TheoremOne
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.A2PrefixCodes
-public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.AffineProbeScores
-public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.SelectionRanks
-public import LeanPool.FiniteStateNormality.Agafonov.NormalGambler
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Ring
 
 /-!
 # A positive coding score from a locally defective row

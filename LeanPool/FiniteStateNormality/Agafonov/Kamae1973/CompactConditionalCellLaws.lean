@@ -4,10 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.CompactNormalityReconstruction
-public import Mathlib.Probability.ProductMeasure
 
 /-!
 # Conditional laws on finite quantization cells

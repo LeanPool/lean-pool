@@ -4,10 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.WeightedWordExpectation
-public import LeanPool.FiniteStateNormality.Agafonov.Selector
 
 /-! Explicit finite-word second moments for zero-mean transition rewards. -/
 

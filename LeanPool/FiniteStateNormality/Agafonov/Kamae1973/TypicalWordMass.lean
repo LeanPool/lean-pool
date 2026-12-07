@@ -4,11 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.TypicalWordVariance
 public import Mathlib.Algebra.Order.Archimedean.Basic
-public import Mathlib.Tactic.Linarith
 
 /-!
 # Simultaneous mass of typical Bernoulli words
@@ -80,18 +81,20 @@ private theorem exists_typical_length_bounds
             (2 * ((R - 1 : ℕ) : ℝ) / β)
             (typicalVarianceConstant b R / β ^ 3))))
   obtain ⟨L, hLtarget⟩ := exists_nat_gt target
-  have hLminTarget : (Lmin : ℝ) ≤ target := by
-    simp [target]
-  have hRTarget : (R : ℝ) ≤ target := by
-    simp [target]
-  have hOneTarget : (1 : ℝ) ≤ target := by
-    simp [target]
+  have hLminTarget : (Lmin : ℝ) ≤ target :=
+    le_max_left _ _
+  have hRTarget : (R : ℝ) ≤ target :=
+    (le_max_left _ _).trans (le_max_right _ _)
+  have hOneTarget : (1 : ℝ) ≤ target :=
+    (le_max_left _ _).trans ((le_max_right _ _).trans (le_max_right _ _))
   have hBiasTarget :
-      2 * ((R - 1 : ℕ) : ℝ) / β ≤ target := by
-    simp [target]
+      2 * ((R - 1 : ℕ) : ℝ) / β ≤ target :=
+    (le_max_left _ _).trans ((le_max_right _ _).trans
+      ((le_max_right _ _).trans (le_max_right _ _)))
   have hVarianceTarget :
-      typicalVarianceConstant b R / β ^ 3 ≤ target := by
-    simp [target]
+      typicalVarianceConstant b R / β ^ 3 ≤ target :=
+    (le_max_right _ _).trans ((le_max_right _ _).trans
+      ((le_max_right _ _).trans (le_max_right _ _)))
   have hLminReal : (Lmin : ℝ) < (L : ℝ) :=
     hLminTarget.trans_lt hLtarget
   have hRReal : (R : ℝ) < (L : ℝ) :=
@@ -114,7 +117,7 @@ private theorem exists_typical_length_bounds
     apply (div_le_iff₀ hLreal).2
     calc
       ((R - 1 : ℕ) : ℝ) ≤ ((L : ℝ) * β) / 2 := by
-        linarith
+        linarith only [hBiasMul]
       _ = (β / 2) * (L : ℝ) := by
         ring
   have hVarianceStrict :

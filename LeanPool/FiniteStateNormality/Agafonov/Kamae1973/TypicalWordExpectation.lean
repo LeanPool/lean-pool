@@ -4,13 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.FiniteLawCalculus
 public import LeanPool.FiniteStateNormality.Agafonov.WeightedNormality
-public import Mathlib.Data.List.OfFn
 public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Linarith
 
 /-!
 # Typical Bernoulli words and their first moments

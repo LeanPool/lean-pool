@@ -4,17 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
-public import LeanPool.FiniteStateNormality.Agafonov.Becher.Transducer
-public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch22Ratios
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch41JoinNormal
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch31Measurability
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch53OracleRate
-public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch53OracleUse
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch54RecordInjection
 public import LeanPool.FiniteStateNormality.Agafonov.WeightedNormalAlmostSure
-public import Mathlib.MeasureTheory.Measure.Prod
 
 /-!
 # Almost-sure finite-state independence

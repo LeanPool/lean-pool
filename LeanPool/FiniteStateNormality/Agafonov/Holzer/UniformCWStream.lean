@@ -4,13 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Holzer.UniformIndexEncoding
 public import LeanPool.FiniteStateNormality.Agafonov.Holzer.BranchingProgram
 public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Data.Fintype.BigOperators
-public import Mathlib.Data.List.OfFn
 
 /-!
 # Uniform fixed-width instruction streams

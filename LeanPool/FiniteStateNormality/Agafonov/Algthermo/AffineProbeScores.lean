@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 -- Agafonov/Algthermo/AffineProbeScores.lean
 -- Agafonov/Algthermo/AffineProbeScores.lean
 module
@@ -11,7 +13,6 @@ module
 public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.AffineProbeWagers
 public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.PairProfileObservations
 public import LeanPool.FiniteStateNormality.Agafonov.MultiheadGamblerReindex
-public import Mathlib.Tactic.Ring
 
 /-!
 # Empirical scores of conditional probe wagers

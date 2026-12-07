@@ -4,13 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Holzer.BarringtonForward
 public import LeanPool.FiniteStateNormality.Agafonov.Holzer.UniformFormulaLabels
-public import Mathlib.Tactic.FinCases
-public import Mathlib.Tactic.Group
-public import Mathlib.Tactic.Ring
 
 /-!
 # Explicit padded Barrington words

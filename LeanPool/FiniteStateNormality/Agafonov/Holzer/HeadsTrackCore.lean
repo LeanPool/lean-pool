@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Holzer.TrackMachine
@@ -13,7 +15,6 @@ public import Mathlib.Data.Nat.Find
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Fintype.Sigma
-public import Mathlib.Data.Fintype.Sum
 
 /-!
 # Heads to logspace: the numeric track machine of a head machine

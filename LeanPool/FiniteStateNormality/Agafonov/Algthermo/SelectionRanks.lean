@@ -4,11 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.ObservationSelection
 public import Mathlib.Data.Nat.Nth
-public import Mathlib.Topology.Order.LiminfLimsup
 
 /-!
 # Physical ranks and positive selection density

@@ -4,10 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.PositiveGambler
-public import LeanPool.FiniteStateNormality.Agafonov.Stream
 public import LeanPool.FiniteStateNormality.Agafonov.WindowAverages
 public import Mathlib.Analysis.SpecificLimits.Basic
 

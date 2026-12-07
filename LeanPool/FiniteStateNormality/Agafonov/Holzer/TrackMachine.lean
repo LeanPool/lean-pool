@@ -4,11 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
-public import Mathlib.Data.Finset.Basic
-public import Mathlib.Data.Fintype.Basic
-public import Mathlib.Tactic.DeriveFintype
 public import LeanPool.FiniteStateNormality.Agafonov.Holzer.LogSpaceDefinitions
 
 /-!

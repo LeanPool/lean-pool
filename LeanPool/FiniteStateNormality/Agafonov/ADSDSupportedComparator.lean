@@ -4,13 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.ADSDRelativeNormality
 public import LeanPool.FiniteStateNormality.Agafonov.ADSDKLFaceContinuity
 public import LeanPool.FiniteStateNormality.Agafonov.WeightedNormalAlmostSure
-public import LeanPool.FiniteStateNormality.Agafonov.NivenEquivalence
-public import Mathlib.Topology.Order.LiminfLimsup
 
 /-!
 # Supported comparison streams and relative normality

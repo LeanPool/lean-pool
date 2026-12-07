@@ -4,12 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 -- Agafonov/Algthermo/FiniteAutomatonRecurrence.lean
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.AdaptiveRecurrence
-public import LeanPool.FiniteStateNormality.Agafonov.Normality
-public import Mathlib.Algebra.BigOperators.Fin
 
 /-!
 # Recurrence of finite automata on normal streams

@@ -4,10 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.NivenSliding
-public import LeanPool.FiniteStateNormality.Agafonov.WeightedProduct
 
 /-! Finite Bernoulli concentration supplies the lower observable in Niven's argument. -/
 

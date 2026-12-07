@@ -4,14 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
-public import LeanPool.FiniteStateNormality.Agafonov.NivenEquivalence
-public import LeanPool.FiniteStateNormality.Agafonov.RealNormality
 public import Mathlib.Algebra.BigOperators.Field
-public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Mathlib.Tactic.Ring
 public import LeanPool.FiniteStateNormality.Agafonov.AdaptiveEmbedding
 public import LeanPool.FiniteStateNormality.Agafonov.FiniteKLSeparation
 public import LeanPool.FiniteStateNormality.Agafonov.RationalLogScore

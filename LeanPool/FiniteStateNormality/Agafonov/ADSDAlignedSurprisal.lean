@@ -4,13 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.BlockCapitalScore
 public import LeanPool.FiniteStateNormality.Agafonov.BlockEntropy
-public import LeanPool.FiniteStateNormality.Agafonov.WeightedTransition
-public import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
 

@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 -- Agafonov/Algthermo/AffineProbeWagers.lean
 -- Agafonov/Algthermo/AffineProbeWagers.lean
 module
@@ -12,7 +14,6 @@ public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.AffineProbeClock
 public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.AffinePhaseExtraction
 public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.PhaseMass
 public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.ResetCode
-public import Mathlib.Tactic.Ring
 
 /-!
 # Conditional wagers on affine probe cycles

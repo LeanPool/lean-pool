@@ -4,15 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.BlockEntropy
 public import LeanPool.FiniteStateNormality.Agafonov.OrdinaryDimensionBound
-public import LeanPool.FiniteStateNormality.Agafonov.RationalGridLaw
-public import LeanPool.FiniteStateNormality.Agafonov.RationalLogScore
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-public import Mathlib.Topology.Order.LiminfLimsup
-public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import Mathlib.Order.Filter.Finite
 public import Mathlib.Tactic.Linarith
 

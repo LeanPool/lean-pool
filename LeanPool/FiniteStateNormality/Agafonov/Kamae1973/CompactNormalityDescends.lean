@@ -4,11 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.CompactContinuityCylinders
-public import Mathlib.MeasureTheory.Measure.Portmanteau
-public import LeanPool.FiniteStateNormality.Agafonov.WeightedNormality
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.CompactEmpiricalFrequency
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Order.Interval.Finset.Nat

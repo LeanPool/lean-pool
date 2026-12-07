@@ -4,17 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.A3RowBlocks
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.A3SerialRatio
 public import Mathlib.Data.Fintype.OfMap
-public import Mathlib.Topology.Instances.ENNReal.Lemmas
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Ring
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.NormNum
 
 /-!
 # Row gain and serial clock

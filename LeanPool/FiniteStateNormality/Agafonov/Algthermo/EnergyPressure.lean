@@ -4,12 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.ProfileLikelihood
 public import LeanPool.FiniteStateNormality.Agafonov.FiniteStateDimension
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.BlockFamilyDefs
-public import LeanPool.FiniteStateNormality.Agafonov.Target
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 

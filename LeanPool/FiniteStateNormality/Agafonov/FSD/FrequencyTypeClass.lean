@@ -4,12 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.FSD.StatementsDLLM
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Data.Nat.Choose.Sum
-public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-!
 # Counting words of an exact binary frequency

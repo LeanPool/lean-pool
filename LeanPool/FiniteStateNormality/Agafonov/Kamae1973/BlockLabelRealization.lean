@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import Mathlib.Data.Fintype.Card
@@ -63,7 +65,7 @@ private theorem assignedLabel_on_fiber
   rfl
 
 private noncomputable def labelObservedFiberEquiv
-    {I U V : Type*} [Fintype I] [Fintype U] [Fintype V]
+    {I U V : Type*} [Fintype I] [Fintype U]
     [DecidableEq V]
     (observed : I → V) (count : U → V → ℕ)
     (hcount : ∀ v,
@@ -83,7 +85,7 @@ private noncomputable def labelObservedFiberEquiv
     rfl
 
 private noncomputable def labelFiberPredicateEquiv
-    {I U V : Type*} [Fintype I] [Fintype U] [Fintype V]
+    {I U V : Type*} [Fintype I] [Fintype U]
     [DecidableEq V]
     (observed : I → V) (count : U → V → ℕ)
     (hcount : ∀ v,
@@ -113,7 +115,7 @@ private noncomputable def slotFiberCountEquiv
     (Equiv.sigmaSubtype u)
 
 private noncomputable def labeledCountEquiv
-    {I U V : Type*} [Fintype I] [Fintype U] [Fintype V]
+    {I U V : Type*} [Fintype I] [Fintype U]
     [DecidableEq V]
     (observed : I → V) (count : U → V → ℕ)
     (hcount : ∀ v,
@@ -129,7 +131,7 @@ private noncomputable def labeledCountEquiv
 there is a labeling realizing all counts exactly. This is the finite assignment
 in Kamae (1973), Theorem 3, finite painting lemma 12. -/
 theorem exists_labeling_with_counts
-    {I U V : Type*} [Fintype I] [Fintype U] [Finite V]
+    {I U V : Type*} [Fintype I] [Fintype U]
     [DecidableEq U] [DecidableEq V]
     (observed : I → V) (count : U → V → ℕ)
     (hcount : ∀ v,
@@ -138,7 +140,6 @@ theorem exists_labeling_with_counts
       ∀ u v,
         Fintype.card {i : I // label i = u ∧ observed i = v} =
           count u v := by
-  let := Fintype.ofFinite V
   refine ⟨assignedLabel observed count hcount, ?_⟩
   intro u v
   simpa using Fintype.card_congr

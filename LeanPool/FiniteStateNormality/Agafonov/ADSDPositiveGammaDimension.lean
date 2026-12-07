@@ -4,22 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.ADSDEq35Fraction
 public import LeanPool.FiniteStateNormality.Agafonov.ADSDFixedBlockGale
 public import LeanPool.FiniteStateNormality.Agafonov.ADSDNonposGamma
 public import LeanPool.FiniteStateNormality.Agafonov.BlockEntropy
-public import LeanPool.FiniteStateNormality.Agafonov.BlockDivergence
 public import LeanPool.FiniteStateNormality.Agafonov.LowerDivergenceScoreCover
-public import LeanPool.FiniteStateNormality.Agafonov.OrdinaryDimensionBound
 public import LeanPool.FiniteStateNormality.Agafonov.DimensionBaseline
-public import Mathlib.Topology.Instances.ENNReal.Lemmas
-public import Mathlib.Topology.Order.LiminfLimsup
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Ring
 
 /-!
 # Positive-parameter case of the entropy-dimension theorem

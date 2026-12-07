@@ -4,22 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.ADSDAlignedSurprisal
 public import LeanPool.FiniteStateNormality.Agafonov.ADSDSameIndexBlockLaw
-public import LeanPool.FiniteStateNormality.Agafonov.BlockCapitalScore
-public import LeanPool.FiniteStateNormality.Agafonov.RationalLogScore
 public import LeanPool.FiniteStateNormality.Agafonov.BlockLawGambler
-public import LeanPool.FiniteStateNormality.Agafonov.BlockPrefixState
-public import LeanPool.FiniteStateNormality.Agafonov.FiniteStateDimension
-public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Order.Filter.Finite
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Ring
 
 /-!
 # Fixed-block gale for the entropy-dimension theorem

@@ -4,11 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Holzer.UniformRegBasics
 public import Mathlib.Tactic.FinCases
-public import Mathlib.Tactic.Ring
 
 /-! # Guarded product, division, powers and logarithm
 Holzer (2002), Lemma 7. All arithmetic uses fixed register embeddings

@@ -4,17 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.Transducer
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch22Ratios
-public import LeanPool.FiniteStateNormality.Agafonov.BernoulliFiniteLaw
-public import LeanPool.FiniteStateNormality.Agafonov.WeightedOccupationAlmostSure
-public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Basic.ENNReal.Real
-public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 
 /-!
 # Finite records and null limsup sets

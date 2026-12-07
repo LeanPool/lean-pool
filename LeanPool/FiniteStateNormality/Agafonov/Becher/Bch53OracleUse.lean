@@ -4,16 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.Transducer
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch22Ratios
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch41Join
-public import LeanPool.FiniteStateNormality.Agafonov.NivenEquivalence
-public import LeanPool.FiniteStateNormality.Agafonov.NivenCounts
 public import Mathlib.Data.Finset.Max
-public import Mathlib.Tactic.Ring
-public import Mathlib.Tactic.FieldSimp
 
 /-!
 # Uniform oracle use on accepting transducer runs

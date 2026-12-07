@@ -4,20 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 -- Agafonov/Becher/Bch22PlainCompression.lean
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.Transducer
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch22Ratios
-public import LeanPool.FiniteStateNormality.Agafonov.UniformFrequency
-public import LeanPool.FiniteStateNormality.Agafonov.RealNormality
-public import LeanPool.FiniteStateNormality.Agafonov.NivenEquivalence
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Fintype.Sigma
-public import Mathlib.Data.List.OfFn
-public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Basic.ENNReal.Inv
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.FieldSimp
 

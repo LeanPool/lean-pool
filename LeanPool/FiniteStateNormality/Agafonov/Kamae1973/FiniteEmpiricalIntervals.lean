@@ -4,13 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.EmpiricalLaw
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.FiniteLawCalculus
 public import Mathlib.Data.List.Range
 public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Linarith
 
 /-!
 # Empirical laws on intervals and restricted start sets

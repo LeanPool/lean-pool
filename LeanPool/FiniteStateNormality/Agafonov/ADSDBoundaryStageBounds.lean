@@ -4,17 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.ADSDBoundarySchedule
 public import LeanPool.FiniteStateNormality.Agafonov.ADSDBoundaryGamblerCode
 public import LeanPool.FiniteStateNormality.Agafonov.ADSDNonneutralUniformLoss
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import Mathlib.Analysis.SpecificLimits.Normed
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.Ring
 
 /-!
 # Stage bounds for the boundary counterexample

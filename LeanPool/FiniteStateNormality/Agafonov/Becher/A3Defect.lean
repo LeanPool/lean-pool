@@ -4,13 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.A3TheoremOne
-public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Data.Fintype.Prod
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Ring
 
 /-!
 # State selection defects and transport of selections

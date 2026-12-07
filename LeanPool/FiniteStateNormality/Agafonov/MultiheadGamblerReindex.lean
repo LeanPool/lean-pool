@@ -4,11 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.MultiheadUnionMachine
 public import LeanPool.FiniteStateNormality.Agafonov.MultiheadPredimension
-public import Mathlib.Data.Fintype.EquivFin
 
 /-!
 # Finite-state reindexing for Theorem 7.1

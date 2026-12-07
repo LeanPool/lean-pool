@@ -4,13 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.Algebra.Order.Field
 public import Mathlib.Data.Nat.Factorial.Basic
 public import Mathlib.Order.Filter.Cofinite
-public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
 public import Mathlib.Basic.Real.Basic
 public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.EnvelopeOrder
 

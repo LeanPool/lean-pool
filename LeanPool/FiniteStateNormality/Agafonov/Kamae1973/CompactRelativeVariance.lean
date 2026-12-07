@@ -4,11 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.CompactRelativeExpectedLaw
-public import Mathlib.Probability.ProductMeasure
-public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Probability.Independence.InfinitePi
 public import Mathlib.Probability.Independence.Integration
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
@@ -37,7 +37,7 @@ open scoped BigOperators Topology ProbabilityTheory
 Bernoulli product. Kamae (1973), Section 1, pp. 123–124. -/
 noncomputable def centeredRelativeWindow
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
-    (P : Measure X) [IsProbabilityMeasure P]
+    (P : Measure X)
     (q : CompactQuantization X P)
     (y : ℕ → Fin q.size) (r : ℕ)
     (F : (Fin r → X) → ℝ)

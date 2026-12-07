@@ -4,12 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.A3DriverOutputs
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch22PlainCompression
-public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch22Ratios
-public import Mathlib.Tactic.Positivity
 public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 
 /-!

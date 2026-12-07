@@ -4,12 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.AdaptiveRecurrence
 public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.AdaptiveTrailerSpeed
 public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.FiniteAutomatonRecurrence
-public import Mathlib.Order.Monotone.Basic
 
 /-!
 # Structural recurrence lemmas for an adaptive two-head controller

@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.ADSDBoundaryGamblerCode
@@ -11,9 +13,6 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Basic.Countable.Basic
 public import Mathlib.Data.Rat.Encodable
 public import Mathlib.Data.Sigma.Basic
-public import Mathlib.Tactic.FinCases
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.NormNum
 
 /-!
 # Countable bounded codes for the ADSD boundary counterexample

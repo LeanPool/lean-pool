@@ -4,10 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.CompactCountableWindowTests
-public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.CompactNormalityReconstruction
 
 /-!
 # Relative Bernoulli lifting to compact normality
@@ -36,7 +37,7 @@ private noncomputable def compactWindowAverage
 
 private noncomputable def relativeExpectedWindowAverage
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
-    (P : Measure X) [IsProbabilityMeasure P]
+    (P : Measure X)
     (q : CompactQuantization X P)
     (y : ℕ → Fin q.size) (r : ℕ)
     (F : (Fin r → X) → ℝ) (N : ℕ) : ℝ :=
@@ -46,7 +47,7 @@ private noncomputable def relativeExpectedWindowAverage
 
 private noncomputable def relativeCenteredWindowAverage
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
-    (P : Measure X) [IsProbabilityMeasure P]
+    (P : Measure X)
     (q : CompactQuantization X P)
     (y : ℕ → Fin q.size) (r : ℕ)
     (F : (Fin r → X) → ℝ) (ω : ℕ → X) (N : ℕ) : ℝ :=
@@ -55,7 +56,7 @@ private noncomputable def relativeCenteredWindowAverage
 
 private theorem compactWindowAverage_decomposition
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
-    (P : Measure X) [IsProbabilityMeasure P]
+    (P : Measure X)
     (q : CompactQuantization X P)
     (y : ℕ → Fin q.size) (r : ℕ)
     (F : (Fin r → X) → ℝ) (ω : ℕ → X) (N : ℕ) :

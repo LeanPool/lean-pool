@@ -4,12 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.SectionFiveFactorLanguage
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.FiniteEntropy
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.EmpiricalLaw
-public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
 # Entropy bounds from factor complexity

@@ -4,22 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Algebra.Order.BigOperators.Group.Finset
-public import Mathlib.Basic.Real.Basic
 public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.SlidingSum
 public import LeanPool.FiniteStateNormality.Agafonov.FiniteStateDimension
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.BlockFamilyDefs
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
-public import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Fin.Tuple.Basic
-public import Mathlib.Data.List.OfFn
 public import Mathlib.Order.Interval.Finset.Nat
-public import Mathlib.Tactic.Ring
-public import Mathlib.Tactic.FieldSimp
 
 /-!
 ## Finite-state likelihood of the sliding block sample

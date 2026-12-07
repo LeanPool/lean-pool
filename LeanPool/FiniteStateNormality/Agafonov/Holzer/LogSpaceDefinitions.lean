@@ -4,10 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 /-
 Definitions of this file are adapted from the repository
 https://github.com/EdouardBonnet/classical-complexity (Apache License 2.0,
-authors as listed in the manifest of that repository), module
+credited to Édouard Bonnet and GPT-6 Astra in its manifest), from the modules
 `SpaceMachines`, `SpaceBounds`, `LogarithmicSpace` and
 `NondeterministicLogarithmicSpace`.  Names are changed to this project's
 conventions; the mathematics is unchanged.  Licensed under the Apache

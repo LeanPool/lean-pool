@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.CompactSurjectivityTransfer
@@ -36,9 +38,9 @@ open scoped Topology
 /-- If selection maps the compact-normal sequences onto themselves, it
 preserves compact normality. Kamae (1973), Theorem 4, (iii) ⇒ (ii). -/
 theorem compactConditionThree_implies_conditionTwo
-    {X : Type*} [MetricSpace X] [CompactSpace X]
-    [MeasurableSpace X] [BorelSpace X]
-    (P : Measure X) [IsProbabilityMeasure P]
+    {X : Type*} [MetricSpace X]
+    [MeasurableSpace X]
+    (P : Measure X)
     (τ : ℕ → ℕ)
     (hthree : ConditionThreeCompact P τ) :
     ConditionTwoCompact P τ := by
@@ -54,9 +56,9 @@ sequence is collective along the selection: a continuous letter test is a
 continuous test on windows of length one. Kamae (1973), Theorem 4,
 (ii) ⇒ (i). -/
 theorem compactConditionTwo_implies_conditionOne
-    {X : Type*} [MetricSpace X] [CompactSpace X]
-    [MeasurableSpace X] [BorelSpace X]
-    (P : Measure X) [IsProbabilityMeasure P]
+    {X : Type*} [MetricSpace X]
+    [MeasurableSpace X]
+    (P : Measure X)
     (τ : ℕ → ℕ)
     (htwo : ConditionTwoCompact P τ) :
     ConditionOneCompact P τ := by

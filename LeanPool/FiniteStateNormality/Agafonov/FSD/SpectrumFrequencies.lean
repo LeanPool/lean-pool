@@ -4,12 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.FSD.SpectrumAverages
 public import LeanPool.FiniteStateNormality.Agafonov.FSD.SpectrumCycleCounts
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.EmpiricalLaw
-public import LeanPool.FiniteStateNormality.Agafonov.RealNormality
 
 /-!
 # Sliding frequencies of the rational spectrum sequence

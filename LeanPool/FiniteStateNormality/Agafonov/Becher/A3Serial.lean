@@ -4,14 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.Transducer
-public import LeanPool.FiniteStateNormality.Agafonov.NivenBlocking
-public import LeanPool.FiniteStateNormality.Agafonov.FiniteStationary
 public import Mathlib.Data.Fintype.Sum
-public import Mathlib.Data.Fintype.Pi
-public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
 # Aligned occurrences and typed serial machines

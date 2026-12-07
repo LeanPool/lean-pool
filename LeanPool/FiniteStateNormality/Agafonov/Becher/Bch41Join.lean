@@ -4,14 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.Transducer
-public import LeanPool.FiniteStateNormality.Agafonov.NivenEquivalence
-public import LeanPool.FiniteStateNormality.Agafonov.UniformFrequency
-public import LeanPool.FiniteStateNormality.Agafonov.RealNormality
-public import LeanPool.FiniteStateNormality.Agafonov.WeightedNormality
-public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.FieldSimp

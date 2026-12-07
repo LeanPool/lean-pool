@@ -4,11 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Holzer.HeadDigitPrograms
 public import LeanPool.FiniteStateNormality.Agafonov.Holzer.HeadRegisterTransfer
-public import Mathlib.Tactic.DeriveFintype
 
 /-! # Guarded bounded-register arithmetic
 Holzer (2002), Lemma 7 and Theorem 8, numerical-program infrastructure.

@@ -4,11 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.ADSDRelativeBlockKL
 public import LeanPool.FiniteStateNormality.Agafonov.ADSDRelativePinsker
-public import LeanPool.FiniteStateNormality.Agafonov.NivenEquivalence
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Topology.Order.LiminfLimsup

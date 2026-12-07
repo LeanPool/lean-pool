@@ -4,10 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.FiniteKLRisk
-public import LeanPool.FiniteStateNormality.Agafonov.NivenBoundary
 
 /-! Exact support-boundary example for ADSD E01. The law is Dirac at zero,
 while the stream has one initial unsupported letter. The empirical law below

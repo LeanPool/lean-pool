@@ -4,10 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.AdaptiveRecurrence
-public import Mathlib.Algebra.BigOperators.Fin
 
 /-! A finite leader word forces an unbounded trailer to advance.
 Counting its occurrences on a normal tape gives a positive lower speed. -/

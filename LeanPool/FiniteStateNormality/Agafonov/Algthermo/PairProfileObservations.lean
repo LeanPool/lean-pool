@@ -4,15 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.BlockFamilyDefs
 public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.AffineNormality
 public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.ProfileMarginal
-public import Mathlib.Order.Filter.Cofinite
 public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.SortedSlopeGroups
-public import Mathlib.Data.Fintype.BigOperators
-public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Data.List.Nodup
 
 /-!

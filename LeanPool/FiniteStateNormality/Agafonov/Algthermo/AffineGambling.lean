@@ -4,12 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.AffineNormality
 public import LeanPool.FiniteStateNormality.Agafonov.MultiheadPositionalSpeed
-public import LeanPool.FiniteStateNormality.Agafonov.MultiheadFiniteWord
-public import Mathlib.Tactic.Ring
 
 /-!
 # Finite cycle wagers for joint affine normality

@@ -4,12 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.ExpectedFillDecomposition
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.EmpiricalObservables
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.SelectedPairProduct
-public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.LocalCorrectionMean
 
 /-!
 # Expected frequencies for independent filling

@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.Transducer
@@ -11,7 +13,6 @@ public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch22Ratios
 public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Data.Fintype.Option
 public import Mathlib.Data.Finset.Lattice.Fold
-public import Mathlib.Basic.ENNReal.Inv
 public import Mathlib.Tactic.FinCases
 
 /-!

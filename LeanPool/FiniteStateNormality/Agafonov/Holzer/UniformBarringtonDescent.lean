@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Holzer.UniformBarringtonWords
@@ -96,10 +98,34 @@ private theorem barrington_digit_cases {L j : ℕ} (hL : 0 < L) (hj : j < 8 * L)
     omega
   exact digit (j/L) hb
 
+/-- Index concatenated equal-length words by block and position within the block. -/
+private theorem getElem?_flatten_of_equal_lengths {α : Type*}
+    (blocks : List (List α)) {L : ℕ} (hL : 0 < L)
+    (hlen : ∀ block ∈ blocks, (block : List α).length = L) (index : ℕ) :
+    blocks.flatten[index]? = blocks[index / L]?.bind (fun block => block[index % L]?) := by
+  induction blocks generalizing index with
+  | nil => simp
+  | cons block blocks ih =>
+      have hblock : block.length = L := hlen block List.mem_cons_self
+      have htail : ∀ word ∈ blocks, (word : List α).length = L :=
+        fun word hword => hlen word (List.mem_cons_of_mem block hword)
+      rw [List.flatten_cons]
+      by_cases hindex : index < L
+      · have hleft : index < block.length := hblock ▸ hindex
+        rw [List.getElem?_append_left hleft, Nat.div_eq_of_lt hindex, Nat.mod_eq_of_lt hindex]
+        rfl
+      · have hle : L ≤ index := Nat.le_of_not_gt hindex
+        have hright : block.length ≤ index := hblock ▸ hle
+        have hdiv := Nat.add_div_right (index - L) hL
+        have hmod := Nat.add_mod_right (index - L) L
+        rw [Nat.sub_add_cancel hle] at hdiv hmod
+        rw [List.getElem?_append_right hright, hblock, ih htail, hdiv,
+          List.getElem?_cons_succ, hmod]
+
 private theorem barrington_eight_get {n : ℕ}
     (A B C D E F G H : List (BarringtonInstruction n)) {L j : ℕ}
     (hA : A.length = L) (hB : B.length = L) (hC : C.length = L) (hD : D.length = L)
-    (hE : E.length = L) (hF : F.length = L) (hG : G.length = L) (_hH : H.length = L)
+    (hE : E.length = L) (hF : F.length = L) (hG : G.length = L) (hH : H.length = L)
     (hL : 0 < L) (hj : j < 8 * L) :
     (uniformBarringtonEight A B C D E F G H)[j]? =
       match j/L with
@@ -112,124 +138,14 @@ private theorem barrington_eight_get {n : ℕ}
       | 6 => G[j%L]?
       | 7 => H[j%L]?
       | _ => none := by
-  have hr := Nat.mod_lt j hL
-  have hs := Nat.div_add_mod j L
-  have hlenTwo : (A ++ B).length = 2*L := by
-    simp only [List.length_append, hA, hB]; omega
-  have hlenThree : ((A ++ B) ++ C).length = 3*L := by
-    simp only [List.length_append, hA, hB, hC]; omega
-  have hlenFour : (((A ++ B) ++ C) ++ D).length = 4*L := by
-    simp only [List.length_append, hA, hB, hC, hD]; omega
-  have hlenFive : ((((A ++ B) ++ C) ++ D) ++ E).length = 5*L := by
-    simp only [List.length_append, hA, hB, hC, hD, hE]; omega
-  have hlenSix : (((((A ++ B) ++ C) ++ D) ++ E) ++ F).length = 6*L := by
-    simp only [List.length_append, hA, hB, hC, hD, hE, hF]; omega
-  have hlenSeven : ((((((A ++ B) ++ C) ++ D) ++ E) ++ F) ++ G).length = 7*L := by
-    simp only [List.length_append, hA, hB, hC, hD, hE, hF, hG]; omega
-  have hassoc : uniformBarringtonEight A B C D E F G H =
-    (((((((A ++ B) ++ C) ++ D) ++ E) ++ F) ++ G) ++ H) := by
-    simp only [uniformBarringtonEight, List.append_assoc]
-  rw [hassoc]
-  rcases barrington_digit_cases hL hj with hd|hd|hd|hd|hd|hd|hd|hd
-  · rw [hd] at hs ⊢
-    rw [List.getElem?_append_left (show j<((((((A ++ B) ++ C) ++ D) ++ E) ++ F) ++ G).length by
-      rw [hlenSeven]; omega)]
-    rw [List.getElem?_append_left (show j<(((((A ++ B) ++ C) ++ D) ++ E) ++ F).length by
-      rw [hlenSix]; omega)]
-    rw [List.getElem?_append_left (show j<((((A ++ B) ++ C) ++ D) ++ E).length by
-      rw [hlenFive]; omega)]
-    rw [List.getElem?_append_left (show j<(((A ++ B) ++ C) ++ D).length by
-      rw [hlenFour]; omega)]
-    rw [List.getElem?_append_left (show j<((A ++ B) ++ C).length by
-      rw [hlenThree]; omega)]
-    rw [List.getElem?_append_left (show j<(A ++ B).length by
-      rw [hlenTwo]; omega)]
-    rw [List.getElem?_append_left (show j<(A).length by rw [hA]; omega)]
-    have hi : j=j%L := by omega
-    change A[j]? = A[j%L]?
-    exact congrArg (fun t => A[t]?) hi
-  · rw [hd] at hs ⊢
-    rw [List.getElem?_append_left (show j<((((((A ++ B) ++ C) ++ D) ++ E) ++ F) ++ G).length by
-      rw [hlenSeven]; omega)]
-    rw [List.getElem?_append_left (show j<(((((A ++ B) ++ C) ++ D) ++ E) ++ F).length by
-      rw [hlenSix]; omega)]
-    rw [List.getElem?_append_left (show j<((((A ++ B) ++ C) ++ D) ++ E).length by
-      rw [hlenFive]; omega)]
-    rw [List.getElem?_append_left (show j<(((A ++ B) ++ C) ++ D).length by
-      rw [hlenFour]; omega)]
-    rw [List.getElem?_append_left (show j<((A ++ B) ++ C).length by
-      rw [hlenThree]; omega)]
-    rw [List.getElem?_append_left (show j<(A ++ B).length by
-      rw [hlenTwo]; omega)]
-    rw [List.getElem?_append_right (show (A).length≤j by rw [hA]; omega), hA]
-    have hi : j-L=j%L := by omega
-    change B[j-L]? = B[j%L]?
-    exact congrArg (fun t => B[t]?) hi
-  · rw [hd] at hs ⊢
-    rw [List.getElem?_append_left (show j<((((((A ++ B) ++ C) ++ D) ++ E) ++ F) ++ G).length by
-      rw [hlenSeven]; omega)]
-    rw [List.getElem?_append_left (show j<(((((A ++ B) ++ C) ++ D) ++ E) ++ F).length by
-      rw [hlenSix]; omega)]
-    rw [List.getElem?_append_left (show j<((((A ++ B) ++ C) ++ D) ++ E).length by
-      rw [hlenFive]; omega)]
-    rw [List.getElem?_append_left (show j<(((A ++ B) ++ C) ++ D).length by
-      rw [hlenFour]; omega)]
-    rw [List.getElem?_append_left (show j<((A ++ B) ++ C).length by
-      rw [hlenThree]; omega)]
-    rw [List.getElem?_append_right (show (A ++ B).length≤j by rw [hlenTwo]; omega), hlenTwo]
-    have hi : j-2*L=j%L := by omega
-    change C[j-2*L]? = C[j%L]?
-    exact congrArg (fun t => C[t]?) hi
-  · rw [hd] at hs ⊢
-    rw [List.getElem?_append_left (show j<((((((A ++ B) ++ C) ++ D) ++ E) ++ F) ++ G).length by
-      rw [hlenSeven]; omega)]
-    rw [List.getElem?_append_left (show j<(((((A ++ B) ++ C) ++ D) ++ E) ++ F).length by
-      rw [hlenSix]; omega)]
-    rw [List.getElem?_append_left (show j<((((A ++ B) ++ C) ++ D) ++ E).length by
-      rw [hlenFive]; omega)]
-    rw [List.getElem?_append_left (show j<(((A ++ B) ++ C) ++ D).length by
-      rw [hlenFour]; omega)]
-    rw [List.getElem?_append_right (show ((A ++ B) ++ C).length≤j by rw [hlenThree]; omega),
-      hlenThree]
-    have hi : j-3*L=j%L := by omega
-    change D[j-3*L]? = D[j%L]?
-    exact congrArg (fun t => D[t]?) hi
-  · rw [hd] at hs ⊢
-    rw [List.getElem?_append_left (show j<((((((A ++ B) ++ C) ++ D) ++ E) ++ F) ++ G).length by
-      rw [hlenSeven]; omega)]
-    rw [List.getElem?_append_left (show j<(((((A ++ B) ++ C) ++ D) ++ E) ++ F).length by
-      rw [hlenSix]; omega)]
-    rw [List.getElem?_append_left (show j<((((A ++ B) ++ C) ++ D) ++ E).length by
-      rw [hlenFive]; omega)]
-    rw [List.getElem?_append_right (show (((A ++ B) ++ C) ++ D).length≤j by rw [hlenFour]; omega),
-      hlenFour]
-    have hi : j-4*L=j%L := by omega
-    change E[j-4*L]? = E[j%L]?
-    exact congrArg (fun t => E[t]?) hi
-  · rw [hd] at hs ⊢
-    rw [List.getElem?_append_left (show j<((((((A ++ B) ++ C) ++ D) ++ E) ++ F) ++ G).length by
-      rw [hlenSeven]; omega)]
-    rw [List.getElem?_append_left (show j<(((((A ++ B) ++ C) ++ D) ++ E) ++ F).length by
-      rw [hlenSix]; omega)]
-    rw [List.getElem?_append_right (show ((((A ++ B) ++ C) ++ D) ++ E).length≤j by
-      rw [hlenFive]; omega), hlenFive]
-    have hi : j-5*L=j%L := by omega
-    change F[j-5*L]? = F[j%L]?
-    exact congrArg (fun t => F[t]?) hi
-  · rw [hd] at hs ⊢
-    rw [List.getElem?_append_left (show j<((((((A ++ B) ++ C) ++ D) ++ E) ++ F) ++ G).length by
-      rw [hlenSeven]; omega)]
-    rw [List.getElem?_append_right (show (((((A ++ B) ++ C) ++ D) ++ E) ++ F).length≤j by
-      rw [hlenSix]; omega), hlenSix]
-    have hi : j-6*L=j%L := by omega
-    change G[j-6*L]? = G[j%L]?
-    exact congrArg (fun t => G[t]?) hi
-  · rw [hd] at hs ⊢
-    rw [List.getElem?_append_right (show ((((((A ++ B) ++ C) ++ D) ++ E) ++ F) ++ G).length≤j by
-      rw [hlenSeven]; omega), hlenSeven]
-    have hi : j-7*L=j%L := by omega
-    change H[j-7*L]? = H[j%L]?
-    exact congrArg (fun t => H[t]?) hi
+  have hflatten : [A, B, C, D, E, F, G, H].flatten = uniformBarringtonEight A B C D E F G H := by
+    simp [uniformBarringtonEight, List.append_assoc]
+  have hlengths : ∀ block ∈ [A, B, C, D, E, F, G, H], block.length = L := by
+    intro block hblock
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hblock
+    rcases hblock with h | h | h | h | h | h | h | h <;> subst block <;> assumption
+  rw [← hflatten, getElem?_flatten_of_equal_lengths _ hL hlengths]
+  rcases barrington_digit_cases hL hj with h | h | h | h | h | h | h | h <;> rw [h] <;> rfl
 
 private theorem barrington_padding_get {n : ℕ} (i : BarringtonInstruction n)
     {L j : ℕ} (hj : j < L) :

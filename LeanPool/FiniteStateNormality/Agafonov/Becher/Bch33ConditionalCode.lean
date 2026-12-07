@@ -4,20 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
-public import LeanPool.FiniteStateNormality.Agafonov.Becher.Transducer
-public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch22Ratios
-public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch33PrefixCodes
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch33BlockMachine
-public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Mathlib.Data.Fintype.BigOperators
-public import Mathlib.Basic.ENNReal.Inv
 public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Ring
 
 /-!
 # Conditional coding from a joint-frequency defect

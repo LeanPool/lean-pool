@@ -4,11 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.CompactRelativeVariance
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.SquareTimeStrongLaw
-public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 
 /-!
 # Almost-sure square-time cancellation of centered relative windows
@@ -33,7 +34,7 @@ the number of summands times a common bound for one window. -/
 private theorem relativeCenteredFiniteSum_abs_le
     {X : Type*} [MetricSpace X]
     [MeasurableSpace X]
-    (P : Measure X) [IsProbabilityMeasure P]
+    (P : Measure X)
     (q : CompactQuantization X P)
     (y : ℕ → Fin q.size) (r : ℕ)
     (F : (Fin r → X) → ℝ)

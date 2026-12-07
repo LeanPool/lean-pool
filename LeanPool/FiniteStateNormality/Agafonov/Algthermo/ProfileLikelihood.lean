@@ -4,15 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.UniformEntropy
 public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.GapSuccess
 public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.EmpiricalPhase
-public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.GamblerLikelihood
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.CompleteDeterminism
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Order.Filter.Cofinite
 
 /-!
 ## Lower bounds from stationary empirical laws

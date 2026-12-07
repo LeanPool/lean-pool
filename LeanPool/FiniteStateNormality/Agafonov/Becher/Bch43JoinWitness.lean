@@ -4,11 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 -- Agafonov/Becher/Bch43JoinWitness.lean
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.Transducer
-public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch22Ratios
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch22PlainCompression
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch32OracleCode
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch41Join

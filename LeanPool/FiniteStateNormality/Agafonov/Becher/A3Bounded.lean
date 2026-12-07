@@ -4,16 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.A3Thresholds
-public import LeanPool.FiniteStateNormality.Agafonov.UniformFrequency
-public import LeanPool.FiniteStateNormality.Agafonov.NivenWindowCounting
-public import LeanPool.FiniteStateNormality.Agafonov.NivenBoundary
-public import LeanPool.FiniteStateNormality.Agafonov.WeightedProduct
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Ring
 
 /-!
 # Bounded domination and normality

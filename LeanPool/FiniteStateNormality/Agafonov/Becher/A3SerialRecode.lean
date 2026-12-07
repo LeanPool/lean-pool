@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.A3SerialCompilers
@@ -12,8 +14,6 @@ public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch54RecordInjection
 public import Mathlib.Data.Fintype.OfMap
 public import Mathlib.Data.Fintype.Sigma
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Ring
 
 /-!
 # Serial output alphabet recoding

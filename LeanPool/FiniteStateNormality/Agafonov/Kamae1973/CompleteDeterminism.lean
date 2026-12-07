@@ -4,25 +4,20 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
-public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.FiniteEntropy
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.ZeroEntropyDisjoint
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.LimitProfiles
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.Statements
-public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Data.Nat.Factorial.Basic
-public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.Order.Filter.AtTopBot.Finite
 public import Mathlib.Order.Filter.Cofinite
 public import Mathlib.Order.Filter.Finite
 public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Order.LiminfLimsup
-public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.FunProp
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Ring
 
 /-!
 # Complete determinism and finite block entropy

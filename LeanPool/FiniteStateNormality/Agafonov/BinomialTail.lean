@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.WeightedNormality
@@ -114,8 +116,7 @@ theorem lt_floor_add_one_mul (ha0 : 0 < a) (n : ℕ) :
 theorem le_floor_div (ha0 : 0 < a) (ha1 : a ≤ 1) (n : ℕ) : n ≤ ⌊(n : ℝ) / a⌋₊ := by
   apply Nat.le_floor
   rw [le_div_iff₀ ha0]
-  have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-  nlinarith
+  simpa only [mul_one] using mul_le_mul_of_nonneg_left ha1 (Nat.cast_nonneg n)
 
 end Window
 
@@ -143,13 +144,11 @@ theorem pmass_upper_step (i : ℕ) :
     have htD : t * ((n : ℝ) * (1 - a)) = n * (1 - a) - i * a := by
       rw [ht]; field_simp
     have hNk : ((N : ℝ) - (n + i)) * a ≤ t * ((n : ℝ) * (1 - a)) := by
-      rw [htD]; nlinarith
+      rw [htD]
+      linarith only [hNa]
     have hkR : ((n : ℝ) + i) < N := by exact_mod_cast hk
     have hpos : 0 < ((N : ℝ) - (n + i)) * a := mul_pos (by linarith) ha0
-    have htpos : 0 ≤ t := by
-      by_contra hneg
-      have hneg := not_le.mp hneg
-      nlinarith
+    have htpos : 0 ≤ t := nonneg_of_mul_nonneg_left (hpos.le.trans hNk) hD
     have hte : t ≤ exp (-((i : ℝ) * a) / (n * (1 - a))) := by
       have : t = 1 - (i : ℝ) * a / (n * (1 - a)) := by
         rw [ht]; field_simp
@@ -205,10 +204,15 @@ theorem pmass_upper_lt {j : ℕ} (hj : 2 ≤ j) :
   refine lt_of_le_of_lt (mul_le_of_le_one_left (exp_pos _).le hp) ?_
   rw [exp_lt_exp, neg_div, neg_div, neg_lt_neg_iff,
     div_lt_div_iff₀ (by positivity) (mul_pos (mul_pos (by norm_num) (by linarith)) (by linarith))]
-  have key : (j : ℝ) * (1 - a) < 2 * ((j : ℝ) - 1) := by nlinarith
+  have hjpos : (0 : ℝ) < j := by linarith only [hjR]
+  have key : (j : ℝ) * (1 - a) < 2 * ((j : ℝ) - 1) := by
+    calc
+      (j : ℝ) * (1 - a) < j := by
+        simpa only [mul_one] using mul_lt_mul_of_pos_left (sub_lt_self 1 ha0) hjpos
+      _ ≤ 2 * ((j : ℝ) - 1) := by linarith only [hjR]
   have hpos : 0 < 2 * (j : ℝ) * a * n := by positivity
-  have := mul_lt_mul_of_pos_left key hpos
-  nlinarith
+  have hscaled := mul_lt_mul_of_pos_left key hpos
+  linarith only [hscaled]
 
 end Upper
 
@@ -244,10 +248,10 @@ theorem pmass_lower_step (i : ℕ) (hi : i + 1 ≤ n) :
     rw [this]
     exact one_sub_le_exp_neg _
   have hkey : (n : ℝ) * (1 - a) ≤ ((N : ℝ) - k) * a := by
-    have : (k : ℝ) + 1 ≤ n := by
-      have : (0 : ℝ) ≤ i := Nat.cast_nonneg i
-      linarith
-    nlinarith
+    have hi0 : (0 : ℝ) ≤ i := Nat.cast_nonneg i
+    have hk_le : (k : ℝ) + 1 ≤ n := by linarith only [hkiR, hi0]
+    have hscaled := mul_le_mul_of_nonneg_right hk_le ha0.le
+    linarith only [hN1, hscaled]
   have hmain : pmass a N k ≤ pmass a N (k + 1) * t := by
     refine le_of_mul_le_mul_right ?_ hpos
     rw [← hid, mul_assoc]
@@ -291,10 +295,15 @@ theorem pmass_lower_lt {j : ℕ} (hj : 2 ≤ j) (hjn : j ≤ n) :
   refine lt_of_le_of_lt (mul_le_of_le_one_left (exp_pos _).le hp) ?_
   rw [exp_lt_exp, neg_div, neg_div, neg_lt_neg_iff,
     div_lt_div_iff₀ (by positivity) (by positivity)]
-  have key : (j : ℝ) * a < 2 * ((j : ℝ) - 1) := by nlinarith
+  have hjpos : (0 : ℝ) < j := by linarith only [hjR]
+  have key : (j : ℝ) * a < 2 * ((j : ℝ) - 1) := by
+    calc
+      (j : ℝ) * a < j := by
+        simpa only [mul_one] using mul_lt_mul_of_pos_left ha1 hjpos
+      _ ≤ 2 * ((j : ℝ) - 1) := by linarith only [hjR]
   have hpos : 0 < 2 * (j : ℝ) * n := by positivity
-  have := mul_lt_mul_of_pos_left key hpos
-  nlinarith
+  have hscaled := mul_lt_mul_of_pos_left key hpos
+  linarith only [hscaled]
 
 end Lower
 
@@ -538,7 +547,7 @@ theorem deviation_subset {b : ℕ} (c : Fin b) {a : ℝ} (ha0 : 0 < a) (ha1 : a 
     have : (N : ℝ) * a ≤ m * a := hNa.trans hn_le
     exact le_of_mul_le_mul_right this ha0
   have hNmN : N ≤ m := by exact_mod_cast hNm
-  have hd : ((m : ℝ) - N) * a < 1 + a := by nlinarith
+  have hd : ((m : ℝ) - N) * a < 1 + a := by linarith only [hn_gt, hN1]
   have hd' : (m : ℝ) - N < 1 / a + 1 := by
     have : (m : ℝ) - N < (1 + a) / a := by rw [lt_div_iff₀ ha0]; linarith
     rwa [add_div, div_self ha0.ne'] at this
@@ -551,8 +560,10 @@ theorem deviation_subset {b : ℕ} (c : Fin b) {a : ℝ} (ha0 : 0 < a) (ha1 : a 
     push_cast [Nat.cast_sub hNmN] at this
     linarith
   have hnm : (n : ℝ) * (ε / 2) ≤ m * ε / 2 := by
-    have : (n : ℝ) ≤ m := hn_le.trans (by nlinarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)])
-    nlinarith
+    have hma : (m : ℝ) * a ≤ m := by
+      simpa only [mul_one] using mul_le_mul_of_nonneg_left ha1.le (Nat.cast_nonneg m)
+    rw [mul_div_assoc]
+    exact mul_le_mul_of_nonneg_right (hn_le.trans hma) (by positivity)
   have hinv : 0 < 1 / a := by positivity
   rcases lt_abs.mp hx with h | h
   · exact lt_abs.mpr (Or.inl (by linarith))
@@ -606,7 +617,8 @@ theorem measure_deviation_le_exp {b : ℕ} (α : LetterDistribution b)
     rw [exp_le_exp]
     have : (n : ℝ) * (ε / 2) ^ 2 * a / 4 = n * κ := by rw [hκ]; ring
     rw [this]
-    nlinarith
+    have hscaled := mul_lt_mul_of_pos_right hn_gt hκ0
+    linarith only [hscaled]
   have hexp2 : 2 * exp (κ - κ * a * m) ≤ exp (-(κ * a / 2 * m)) := by
     have h2 : (2 : ℝ) ≤ exp 1 := by
       have := Real.add_one_le_exp (1 : ℝ); linarith

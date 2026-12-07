@@ -4,14 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 -- Agafonov/Becher/Bch33BlockMachine.lean
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.Transducer
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch22Ratios
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch33PrefixCodes
-public import LeanPool.FiniteStateNormality.Agafonov.Stream
-public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Tactic.FinCases
 
 /-!

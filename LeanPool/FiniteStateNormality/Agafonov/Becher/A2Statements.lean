@@ -4,14 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.A2Compression
-public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch33PrefixCodes
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch33BlockMachine
 public import LeanPool.FiniteStateNormality.Agafonov.BlockEntropy
-public import LeanPool.FiniteStateNormality.Agafonov.NivenEquivalence
-public import Mathlib.Data.Fintype.EquivFin
 
 /-!
 # Grouping, coding and the compression characterization

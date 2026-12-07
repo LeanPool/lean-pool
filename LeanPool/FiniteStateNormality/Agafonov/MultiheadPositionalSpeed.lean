@@ -4,12 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.MultiheadGambler
 public import Mathlib.Data.Fintype.Pigeonhole
 public import Mathlib.Data.Rat.Cast.CharZero
-public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring

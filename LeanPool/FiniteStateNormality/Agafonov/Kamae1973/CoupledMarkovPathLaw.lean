@@ -4,13 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.ApproximantKernel
-public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Mathlib.Data.Fin.Tuple.Basic
-public import Mathlib.Data.Fintype.Pi
 
 /-!
 # Finite path weights for the coupled Markov chain

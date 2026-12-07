@@ -4,16 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
-public import LeanPool.FiniteStateNormality.Agafonov.Becher.A3TheoremOne
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.A3SerialRecode
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.A3RowClock
-public import LeanPool.FiniteStateNormality.Agafonov.Becher.A3Records
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.A3RecordsBound
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.A3Defect
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.A3PathLaw
-public import LeanPool.FiniteStateNormality.Agafonov.Becher.A3LineFair
 
 /-!
 # Theorem 1 of Alvarez, Becher and Carton, unconditionally

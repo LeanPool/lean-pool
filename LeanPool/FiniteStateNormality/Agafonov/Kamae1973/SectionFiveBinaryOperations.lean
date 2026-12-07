@@ -4,12 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.Statements
 public import Mathlib.Data.Finset.Interval
 public import Mathlib.Data.Nat.Nth
-public import Mathlib.Order.LiminfLimsup
 
 /-!
 # Binary operations for Kamae's Section 5

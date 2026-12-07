@@ -4,13 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.CompactContinuityBalls
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import Mathlib.MeasureTheory.OuterMeasure.Basic
 public import Mathlib.Analysis.Real.Cardinality

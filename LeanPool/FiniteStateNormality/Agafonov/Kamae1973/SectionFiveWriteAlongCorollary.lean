@@ -4,11 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.SectionFiveComposition
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.SectionFiveDensityGrowth
-public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.SectionFiveIndicatorAlgebra
 
 /-!
 # The write-along form of Corollary 5

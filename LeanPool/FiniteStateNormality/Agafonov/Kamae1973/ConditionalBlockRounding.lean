@@ -4,10 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.SupportPreservingRounding
-public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.FiniteEntropy
 public import Mathlib.Tactic.FieldSimp
 
 /-!
@@ -52,7 +53,7 @@ noncomputable def conditionalRoundedCount {U V : Type*}
 /-- The joint law obtained by normalizing the conditional rounded table by its
 total number of observed blocks. -/
 noncomputable def conditionalRoundedLaw {U V : Type*}
-    [Fintype U] [Fintype V] [DecidableEq U]
+    [Fintype U] [DecidableEq U]
     (π : U × V → ℝ) (second : V → ℝ) (uZero : U)
     (observedCount : V → ℕ) (total : ℕ) : U × V → ℝ :=
   fun z => (conditionalRoundedCount π second uZero observedCount z.1 z.2 : ℝ) /

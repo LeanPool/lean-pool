@@ -4,13 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.ResetCode
 public import LeanPool.FiniteStateNormality.Agafonov.Algthermo.GamblerLikelihood
-public import Mathlib.Data.Rat.Cast.Order
-public import Mathlib.Analysis.SpecialFunctions.Log.Base
-public import Mathlib.Tactic.Ring
 
 /-!
 ## Exact realization of a reset code

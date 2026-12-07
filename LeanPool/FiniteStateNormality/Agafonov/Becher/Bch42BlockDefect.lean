@@ -4,25 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 -- Agafonov/Becher/Bch42BlockDefect.lean
 module
 
-public import LeanPool.FiniteStateNormality.Agafonov.Becher.Transducer
-public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch22Ratios
-public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch33PrefixCodes
-public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch33BlockMachine
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch33ConditionalCode
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch41Join
-public import Mathlib.Topology.Sequences
-public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Mathlib.Data.Fintype.BigOperators
-public import Mathlib.Basic.ENNReal.Inv
 public import Mathlib.Logic.Equiv.Fin.Basic
-public import Mathlib.Tactic.FinCases
-public import Mathlib.Tactic.Ring
-public import Mathlib.Tactic.FieldSimp
 
 /-!
 # Conditional coding for aligned blocks

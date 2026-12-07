@@ -4,13 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 public import LeanPool.FiniteStateNormality.Agafonov.ADSDSupportedComparator
 public import LeanPool.FiniteStateNormality.Agafonov.DivergenceCharacterization
-public import Mathlib.Analysis.Real.Sqrt
-public import Mathlib.Topology.Instances.ENNReal.Lemmas
-public import Mathlib.Topology.Order.LiminfLimsup
 
 /-!
 # Support-aware zero upper divergence characterization

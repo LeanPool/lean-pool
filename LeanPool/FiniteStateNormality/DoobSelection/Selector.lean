@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
 /-
@@ -11,7 +13,6 @@ Finite-word semantics of oblivious selection.
 Selection is decided from the state BEFORE the current symbol is read.
 The state type remains generic here; the public target uses `Fin q`.
 -/
-public import Std
 
 /-!
 # Selector

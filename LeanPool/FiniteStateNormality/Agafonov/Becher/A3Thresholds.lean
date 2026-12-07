@@ -4,23 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
-public import LeanPool.FiniteStateNormality.Agafonov.Becher.A3Concentration
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.A3Emission
-public import LeanPool.FiniteStateNormality.Agafonov.NivenSourceConventions
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.A3Enumeration
-public import LeanPool.FiniteStateNormality.Agafonov.NivenWindowCounting
 public import Mathlib.Data.Nat.Find
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Data.Fintype.Sigma
-public import Mathlib.MeasureTheory.Measure.Real
-public import Mathlib.Algebra.Order.Floor.Semiring
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Ring
-public import Mathlib.Tactic.NormNum
 
 /-!
 # Finite good mass and explicit thresholds
@@ -255,8 +245,8 @@ private theorem large_power_square (m : ℕ) (hm : 32 ≤ m) :
       have he : 32+(k+1)-1 = (32+k-1)+1 := by omega
       change 36*(32+(k+1)+1)^2 ≤ 2^(32+(k+1)-1)
       rw [he, pow_succ' (2 : ℕ) (32+k-1)]
-      have hquad : 36*(32+(k+1)+1)^2 ≤ 2*(36*(32+k+1)^2) := by
-        nlinarith [Nat.zero_le k]
+      have hquad : 36 * (32 + (k + 1) + 1) ^ 2 ≤ 2 * (36 * (32 + k + 1) ^ 2) := by
+        nlinarith only [Nat.zero_le k]
       exact hquad.trans (Nat.mul_le_mul_left 2 (ih (by omega)))
 
 private theorem large_alphabet_power (a m : ℕ) (ha : 2 ≤ a) (hm : 32 ≤ m) :
@@ -399,8 +389,11 @@ theorem rational_schedule_estimates (a s : ℕ) (ha : 2 ≤ a) (hs : 96 ≤ s) :
     apply le_trans _ hlarge
     have hAs : 2*(s : ℝ) ≤ A*(s : ℝ) :=
       mul_le_mul_of_nonneg_right haR (Nat.cast_nonneg _)
-    nlinarith [mul_nonneg (show 0 ≤ A*(s : ℝ) by positivity)
-      (show 0 ≤ (s : ℝ)-1 by linarith)]
+    have hs1 : (1 : ℝ) ≤ s := by linarith only [hsR]
+    have hAsq : A * (s : ℝ) ≤ A * (s : ℝ) ^ 2 := by
+      simpa only [mul_one, mul_assoc, ← pow_two] using
+        mul_le_mul_of_nonneg_left hs1 (mul_nonneg hA.le (Nat.cast_nonneg s))
+    linarith only [hAs, hAsq, hl_s, hlR]
   have hεfloor := mul_le_mul_of_nonneg_left hfloor hε.le
   have hlower : 6 ≤ ε*((H/l : ℕ) : ℝ) := by
     by_contra hc
@@ -544,16 +537,14 @@ theorem analytic_schedule_estimates (a n : ℕ) (ha : 2 ≤ a) (hn : a ^ 96 ≤ 
         congr 1
         omega
       rw [← hεsq,hA3] at hmul
-      have h := hmul.trans hpow
-      by_contra hc
-      have hlt : (1 : ℝ) < ε^2*(A^l)^2 := lt_of_not_ge hc
-      have hlt' := mul_lt_mul_of_pos_right hlt hN
-      nlinarith only [h,hlt']
-    have hprod : ε*A^l ≤ 1 := by
-      by_contra hc
-      have hgt : 1 < ε*A^l := lt_of_not_ge hc
-      have hmul := mul_lt_mul_of_pos_right hgt (show 0 < ε*A^l by linarith)
-      nlinarith only [hh,hmul,hgt]
+      apply le_of_mul_le_mul_right _ hN
+      calc
+        ε ^ 2 * (A ^ l) ^ 2 * N = ε ^ 2 * N * (A ^ l) ^ 2 := mul_right_comm _ _ _
+        _ ≤ N := hmul.trans hpow
+        _ = 1 * N := (one_mul N).symm
+    have hprod : ε * A ^ l ≤ 1 := by
+      apply (sq_le_sq₀ (mul_nonneg hε0 hAp.le) zero_le_one).mp
+      simpa only [mul_pow, one_pow] using hh
     rw [← one_div]
     exact (le_div_iff₀ hAp).mpr hprod
   have hlN : l ≤ n := by

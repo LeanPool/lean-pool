@@ -4,14 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xiang Huang
 -/
 
+-- Modified for Lean Pool's toolchain and module layout.
+
 module
 
-public import LeanPool.FiniteStateNormality.Agafonov.Becher.Transducer
-public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch54AcceptedRecords
 public import LeanPool.FiniteStateNormality.Agafonov.Becher.Bch54RecordInjection
 public import Mathlib.Analysis.SpecificLimits.Normed
-public import Mathlib.Basic.ENNReal.Inv
-public import Mathlib.Basic.ENNReal.Real
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
