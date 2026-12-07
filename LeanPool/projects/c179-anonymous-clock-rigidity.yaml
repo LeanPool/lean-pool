@@ -1,0 +1,36 @@
+slug: c179-anonymous-clock-rigidity
+title: Clock rigidity from finite unmarked arrivals on hyperbolic surfaces
+entry_module: LeanPool.C179Clock
+authors:
+- Mark Gladden
+source:
+  title: Clock rigidity from finite unmarked arrivals on hyperbolic surfaces
+  url: https://github.com/VanGogh7777/c179-lean/tree/a75456f144592903e5ee441219ce81a6a8262122
+  github_repo: VanGogh7777/c179-lean
+  commit: a75456f144592903e5ee441219ce81a6a8262122
+  paper: https://github.com/VanGogh7777/c179-lean/blob/a75456f144592903e5ee441219ce81a6a8262122/paper/c179_clock_rigidity_pass_b2.pdf
+status: verified
+provenance: AI
+branch: Spectral geometry
+main_declarations:
+- C179Clock.manuscript_headline
+tags:
+- hyperbolic-geometry
+- inverse-problems
+- rigidity
+summary: Almost every port pair in the fixed compact host has anonymous-window clock rigidity against every
+  eligible compact competitor, for the full 26D orientation-preserving or 50D general window.
+main_results:
+- declaration: C179Clock.manuscript_headline
+  informal: For a fixed compact hyperbolic host with a torsion-free properly discontinuous deck action, almost
+    every port pair under the two restricted quotient-area laws works for every representative and eligible
+    compact competitor. Given a nonnegative start and a nonnegative diameter bound D, containment of the complete
+    anonymous competitor window forces the two degree-at-most-two clocks, both with strictly positive derivative
+    on the nonnegative half-line, to agree there. The window is 26D for an orientation-preserving competitor
+    and 50D in general.
+  source_ref: '[C179 Pass B2, Theorem 1](https://github.com/VanGogh7777/c179-lean/blob/a75456f144592903e5ee441219ce81a6a8262122/paper/c179_clock_rigidity_pass_b2.pdf)
+    · [Pinned Lean scope](https://github.com/VanGogh7777/c179-lean/blob/a75456f144592903e5ee441219ce81a6a8262122/src/Solution.lean)'
+msc:
+- 53C22
+- 57M50
+license: Apache-2.0
