@@ -8,7 +8,7 @@ Authors: The-Anh Vu-Le
 
 module
 
-public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.CentralFace.Ratio.Defs
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.CentralFace.Ratio.NumeratorOne
 
 /-!
 # Smaller-short window, upper ratio: the central x comparison, the seven polynomial signs
@@ -23,12 +23,11 @@ resulting quadratic has the required sign on the rectangle by `A² ≤ A/3`, `XA
 nonnegativity of `X, A, X², XA, A²`.
 
 The exact cleared numerators `N₀ = aB²K⁴R₀` (134 monomials, degree 17), `N₁ = aB²K³R₁`
-(99 monomials, degree 14) and the cleared coefficients `M_v, M_u` are bounded directly by this
-termwise rule; no coefficient table is printed, the polynomials are the products of the
-primitives of `Ratio/Defs` and are expanded by `linarith` itself. The resulting quadratic
+(99 monomials, degree 14) and the cleared coefficients `M_v, M_u` use this termwise rule.
+For `N₀`, the proof groups higher-degree terms by their exponent of `X`. The module
+`Ratio/NumeratorOne` applies the same bounds to the second numerator. The resulting quadratic
 bounds are `N₀ ≤ -1501.7 + 3100.7A + 2203.5A² - 17392X - 37078XA - 67329X²` and
-`N₁ ≤ -274.4 + 281.6A + 967.6A² - 2068X - 315XA - 4942X²` (coefficients rounded). The two
-numerator signs raise `maxRecDepth` to 2000 for the normalization inside `linarith`.
+`N₁ ≤ -274.4 + 281.6A + 967.6A² - 2068X - 315XA - 4942X²` (coefficients rounded).
 
 ## Main API
 
@@ -305,11 +304,12 @@ theorem urcx_N0_neg {x a : ℝ} (hx : 13 / 6 ≤ x) (hx2 : x ≤ 12 / 5) (ha : 1
           (urcxDx (13 / 6 + X) (4 / 3 - A)) (urcxU (13 / 6 + X) (4 / 3 - A))
           (urcxV (4 / 3 - A)) =
         upperRatioNumeratorBase X A + ∑ j : Fin 12, upperRatioNumeratorGroup X A j := by
-    norm_num [Fin.sum_univ_succ, upperRatioNumeratorGroup,
-      upperRatioNumeratorRow0, upperRatioNumeratorRow1, upperRatioNumeratorRow2,
-      upperRatioNumeratorRow3, upperRatioNumeratorRow4, upperRatioNumeratorRow5,
-      upperRatioNumeratorRow6, upperRatioNumeratorRow7, upperRatioNumeratorRow8,
-      upperRatioNumeratorRow9, upperRatioNumeratorRow10, upperRatioNumeratorRow11]
+    simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, upperRatioNumeratorGroup, Fin.val_succ,
+      Fin.val_zero, Nat.reduceAdd, add_zero]
+    unfold upperRatioNumeratorRow0 upperRatioNumeratorRow1 upperRatioNumeratorRow2
+      upperRatioNumeratorRow3 upperRatioNumeratorRow4 upperRatioNumeratorRow5
+      upperRatioNumeratorRow6 upperRatioNumeratorRow7 upperRatioNumeratorRow8
+      upperRatioNumeratorRow9 upperRatioNumeratorRow10 upperRatioNumeratorRow11
     unfold urcxN0 urcxPa urcxP1 urcxP2 urcxG0 urcxC0 urcxH0 urcxH1 urcxE0 urcxE1
       urcxDx urcxU urcxV urcxl urcK urcbp ssDg upperRatioNumeratorBase
     ring
@@ -318,46 +318,11 @@ theorem urcx_N0_neg {x a : ℝ} (hx : 13 / 6 ≤ x) (hx2 : x ≤ 12 / 5) (ha : 1
     _ ≤ upperRatioNumeratorBase X A + ∑ j : Fin 12, upperRatioNumeratorGroupBound X A j :=
       add_le_add le_rfl (Finset.sum_le_sum fun j _ ↦ upperRatioNumeratorGroup_le hX hX' hA hA' j)
     _ < 0 := by
-      norm_num [Fin.sum_univ_succ, upperRatioNumeratorGroupBound, upperRatioNumeratorBase]
+      simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, upperRatioNumeratorGroupBound,
+        upperRatioNumeratorBase, Fin.val_succ, Fin.val_zero, Nat.reduceAdd, add_zero]
       linarith only [hX, hA, hX', hA', mul_nonneg hX hA, mul_nonneg hX hX, mul_nonneg hA hA,
         mul_nonneg hX (sub_nonneg.2 hA'), mul_nonneg hA (sub_nonneg.2 hA'),
         mul_nonneg hX (sub_nonneg.2 hX'), mul_nonneg (sub_nonneg.2 hX') (sub_nonneg.2 hA')]
-
-/-- **`N₁ < 0`** (cleared form): `aB²K³R₁(U, V) < 0`. -/
-theorem urcx_N1_neg {x a : ℝ} (hx : 13 / 6 ≤ x) (hx2 : x ≤ 12 / 5) (ha : 1 ≤ a)
-    (ha2 : a ≤ 4 / 3) :
-    urcxN1 a (urcxl a) (1 + x) (urcK x a) (a + urcbp x a) (ssDg x (urcbp x a) a)
-      (urcxDx x a) (urcxU x a) (urcxV a) < 0 := by
-  obtain ⟨X, rfl⟩ : ∃ X, x = 13 / 6 + X := ⟨x - 13 / 6, by ring⟩
-  obtain ⟨A, rfl⟩ : ∃ A, a = 4 / 3 - A := ⟨4 / 3 - a, by ring⟩
-  have hX : 0 ≤ X := by linarith
-  have hX' : X ≤ 7 / 30 := by linarith
-  have hA : 0 ≤ A := by linarith
-  have hA' : A ≤ 1 / 3 := by linarith
-  obtain ⟨hm, hAA, hXX⟩ := urcx_box hX hX' hA hA'
-  clear hx hx2 ha ha2
-  unfold urcxN1 urcxPa urcxP1 urcxP2 urcxG1 urcxC1 urcxH0 urcxH1 urcxE0 urcxE1
-    urcxDx urcxU urcxV urcxl urcK urcbp ssDg
-  linarith only [hAA 10 3 (by norm_num), hAA 10 2 (by norm_num), hm 10 1, hXX 10 0 (by norm_num),
-    hAA 9 5 (by norm_num), hm 9 4, hAA 9 3 (by norm_num), hm 9 2, hm 9 1, hXX 9 0 (by norm_num),
-    hAA 8 6 (by norm_num), hAA 8 5 (by norm_num), hm 8 4, hAA 8 3 (by norm_num), hm 8 2,
-    hXX 8 1 (by norm_num), hXX 8 0 (by norm_num), hAA 7 7 (by norm_num), hAA 7 6 (by norm_num),
-    hAA 7 5 (by norm_num), hm 7 4, hAA 7 3 (by norm_num), hm 7 2, hXX 7 1 (by norm_num), hm 7 0,
-    hAA 6 8 (by norm_num), hAA 6 7 (by norm_num), hAA 6 6 (by norm_num), hAA 6 5 (by norm_num),
-    hm 6 4, hAA 6 3 (by norm_num), hm 6 2, hXX 6 1 (by norm_num), hm 6 0, hm 5 9,
-    hAA 5 8 (by norm_num), hAA 5 7 (by norm_num), hm 5 6, hm 5 5, hAA 5 4 (by norm_num),
-    hAA 5 3 (by norm_num), hm 5 2, hXX 5 1 (by norm_num), hm 5 0, hm 4 10, hm 4 9,
-    hAA 4 8 (by norm_num), hAA 4 7 (by norm_num), hm 4 6, hm 4 5, hAA 4 4 (by norm_num), hm 4 3,
-    hm 4 2, hXX 4 1 (by norm_num), hm 4 0, hm 3 10, hm 3 9, hm 3 8, hAA 3 7 (by norm_num), hm 3 6,
-    hAA 3 5 (by norm_num), hAA 3 4 (by norm_num), hm 3 3, hAA 3 2 (by norm_num),
-    hXX 3 1 (by norm_num), hm 3 0, hm 2 10, hm 2 9, hm 2 8, hAA 2 7 (by norm_num), hm 2 6,
-    hAA 2 5 (by norm_num), hm 2 4, hm 2 3, hAA 2 2 (by norm_num), hXX 2 1 (by norm_num), hm 1 10,
-    hm 1 9, hm 1 8, hAA 1 7 (by norm_num), hm 1 6, hAA 1 5 (by norm_num), hm 1 4,
-    hAA 1 3 (by norm_num), hAA 1 2 (by norm_num), hm 0 10, hm 0 9, hAA 0 8 (by norm_num),
-    hAA 0 7 (by norm_num), hm 0 6, hAA 0 5 (by norm_num), hm 0 4, hAA 0 3 (by norm_num), hX, hA,
-    hX', hA', mul_nonneg hX hA, mul_nonneg hX hX, mul_nonneg hA hA,
-    mul_nonneg hX (sub_nonneg.2 hA'), mul_nonneg hA (sub_nonneg.2 hA'),
-    mul_nonneg hX (sub_nonneg.2 hX'), mul_nonneg (sub_nonneg.2 hX') (sub_nonneg.2 hA')]
 
 /-- `C > 0` for the first test (cleared form). -/
 theorem urcx_Mv0_pos {x a : ℝ} (hx : 13 / 6 ≤ x) (hx2 : x ≤ 12 / 5) (ha : 1 ≤ a)
