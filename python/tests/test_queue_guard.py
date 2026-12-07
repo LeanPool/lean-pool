@@ -36,6 +36,21 @@ def test_separate_content_and_infrastructure_prs_can_share_batch(
     assert separation_errors([path for paths in changes for path in paths])
 
 
+def test_challenge_migration_exception_expires_and_has_exact_scope() -> None:
+    """Only the introduction of the reserved pairs can mix with their tooling."""
+    paths = [
+        "LeanPool/A/Challenge.lean",
+        "LeanPool/A/Submission.lean",
+        "scripts/ci/LeanPoolLinters/Challenge.lean",
+        "python/lean_pool/quality.py",
+    ]
+    assert not separation_errors(paths, base_has_marker=False)
+    assert separation_errors(paths)
+    assert separation_errors(paths[1:], base_has_marker=False)
+    assert separation_errors(paths + ["python/other.py"], base_has_marker=False)
+    assert separation_errors(paths + ["LeanPool.lean"], base_has_marker=False)
+
+
 @pytest.mark.parametrize(
     "paths",
     [
@@ -59,18 +74,3 @@ def test_lossless_layout_migration_retains_separation() -> None:
     files = ["LeanPool.lean", "LeanPool/projects.yml", "LeanPool/projects/a.yaml"]
     assert not separation_errors(files, legacy=True)
     assert separation_errors(files + ["python/lean_pool/quality.py"], legacy=True)
-
-
-def test_challenge_migration_exception_expires_and_has_exact_scope() -> None:
-    """Only the introduction of the reserved pairs can mix with their tooling."""
-    paths = [
-        "LeanPool/A/Challenge.lean",
-        "LeanPool/A/Submission.lean",
-        "scripts/ci/LeanPoolLinters/Challenge.lean",
-        "python/lean_pool/quality.py",
-    ]
-    assert not separation_errors(paths, base_has_marker=False)
-    assert separation_errors(paths)
-    assert separation_errors(paths[1:], base_has_marker=False)
-    assert separation_errors(paths + ["python/other.py"], base_has_marker=False)
-    assert separation_errors(paths + ["LeanPool.lean"], base_has_marker=False)

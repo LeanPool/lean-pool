@@ -8,3 +8,4 @@ module  -- shake: keep-all --deprecated_module: ignore
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.LatticeTriangle
 public import LeanPool.LatticeTriangle.Solution
+public import LeanPool.LatticeTriangle.Submission

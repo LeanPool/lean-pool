@@ -17,6 +17,7 @@ public import LeanPool.GranvilleMoore.ExplicitForm
 public import LeanPool.GranvilleMoore.Ladder
 public import LeanPool.GranvilleMoore.MasterExpansion
 public import LeanPool.GranvilleMoore.MooreDeterminant
+public import LeanPool.GranvilleMoore.Submission
 public import LeanPool.GranvilleMoore.TheFermatQuotient
 public import LeanPool.GranvilleMoore.UnitQuotient
 public import LeanPool.GranvilleMoore.VandermondeReduction

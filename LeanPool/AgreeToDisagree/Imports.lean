@@ -9,3 +9,4 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.AgreeToDisagree
 public import LeanPool.AgreeToDisagree.AgreeToDisagree
 public import LeanPool.AgreeToDisagree.AgreeToDisagreeBeliefs
+public import LeanPool.AgreeToDisagree.Submission
