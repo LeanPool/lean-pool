@@ -13,11 +13,8 @@ public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.CompactStepApprox
 /-!
 # Reconstruction of compact normality from finite quantizations
 
-A continuous observable on a compact finite power is uniformly approximated
-by a finite quantized observable. Weighted normality gives convergence for
-the latter, and the uniform error transfers the limit to the original
-observable. This is the compact-metric reconstruction in Kamae (1973),
-Section 1, pp. 121–124.
+The formalization reconstructs compact normality from normality at every
+finite quantization stage by uniformly approximating continuous observables.
 -/
 
 @[expose] public section
@@ -152,7 +149,7 @@ private theorem integral_abs_sub_le_of_probability
 
 /-- Every continuous window observable has the required Cesàro limit if
 the sequence is weighted-normal after every stage of the refining
-quantization family. Kamae (1973), Section 1, pp. 121–124. -/
+quantization family. -/
 theorem compactNormal_of_all_quantized
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]
@@ -307,8 +304,7 @@ theorem compactNormal_of_all_quantized
   simpa [Real.dist_eq] using hfinal
 
 /-- Compact normality is equivalent to weighted normality after every stage
-of a refining compact quantization family. Kamae (1973), Section 1,
-pp. 121–124. -/
+of a refining compact quantization family. -/
 theorem compactNormal_iff_all_quantized
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]

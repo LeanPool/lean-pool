@@ -21,8 +21,8 @@ namespace Agafonov.Kamae1973
 open MeasureTheory
 
 /-- A nested family of finite continuity quantizations with nondegenerate
-letter laws and an explicit vanishing mesh schedule, as in the compact-metric
-partition construction in the proof of Kamae (1973), Theorem 4. -/
+letter laws and an explicit vanishing mesh schedule for the formal proof of
+Kamae's Theorem 4. -/
 structure CompactPartitionFamily
     (X : Type*) [MetricSpace X] [MeasurableSpace X]
     (P : Measure X) where
@@ -37,8 +37,7 @@ structure CompactPartitionFamily
 
 /-- One refinement step of the nested continuity partitions: a fresh
 nontrivial quantization of mesh below `1/(m+2)` is refined jointly with the
-current stage, keeping the fresh mesh bound and nontriviality. Proof of
-Kamae (1973), Theorem 4, compact-metric construction. -/
+current stage, keeping the fresh mesh bound and nontriviality. -/
 private theorem exists_next_compact_quantization
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]
@@ -60,8 +59,7 @@ private theorem exists_next_compact_quantization
 
 /-- Every non-Dirac Borel probability on a compact metric alphabet admits
 nested finite continuity partitions of arbitrarily small mesh, each retaining
-two positive-mass cells. This is the continuity-partition construction used
-in the proof of Kamae (1973), Theorem 4. -/
+two positive-mass cells. -/
 theorem exists_compactPartitionFamily
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]

@@ -38,7 +38,7 @@ open scoped BigOperators
 noncomputable section
 
 /-- A finite Borel quantization with nonempty fibers and continuity cells,
-as used in the compact-alphabet reduction of Kamae (1973), Theorem 4. -/
+used in the formal proof of Kamae's Theorem 4. -/
 structure CompactQuantization
     (X : Type*) [MetricSpace X] [MeasurableSpace X]
     (P : Measure X) where
@@ -75,8 +75,7 @@ def NontrivialQuantization
     0 < P (quantizationCell q b)
 
 /-- Every short interval contains a radius whose centered ball has
-probability-null frontier. This is the exceptional-spheres step of
-Kamae (1973), compact-metric reduction, Section 3.1. -/
+probability-null frontier. -/
 private theorem exists_small_continuity_radius
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]

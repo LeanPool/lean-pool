@@ -17,10 +17,8 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 /-!
 # Bernoulli normality for compact metric alphabets
 
-The compact-metric formulation of normality and the four conditions in
-Kamae (1973), Section 1 and Theorem 4 (pp. 121–124, 147).
-Normality is expressed by continuous finite-window averages and, equivalently,
-by continuous observables on the countable sequence space.
+The formalization of Kamae's Theorem 4 uses Bernoulli normality on compact
+metric alphabets, together with the four conditions on a selector.
 -/
 
 @[expose] public section
@@ -32,13 +30,11 @@ namespace Agafonov.Kamae1973
 open Filter Topology MeasureTheory
 open scoped BigOperators ENNReal
 
-/-- Shift a sequence to the window starting at `i`.
-This is the shift used in Kamae (1973), Section 1. -/
+/-- Shift a sequence to the window starting at `i`. -/
 def compactShift {X : Type*} (ξ : ℕ → X) (i : ℕ) : ℕ → X :=
   fun j => ξ (i + j)
 
-/-- The length-`r` word starting at `i` in a sequence.
-This is the finite block observable of Kamae (1973), Section 1. -/
+/-- The length-`r` word starting at `i` in a sequence. -/
 def compactWindow {X : Type*} (ξ : ℕ → X)
     (i r : ℕ) : Fin r → X :=
   fun j => ξ (i + j.val)
@@ -50,8 +46,7 @@ def IsDiracMeasure {X : Type*} [MeasurableSpace X]
   ∃ x : X, P = Measure.dirac x
 
 /-- Bernoulli normality tested on every continuous finite-window observable.
-The target law is the finite marginal of the Bernoulli product measure
-from Kamae (1973), Section 1 (pp. 121–124). -/
+The target law is the finite marginal of the Bernoulli product measure. -/
 noncomputable def IsCompactNormal
     {X : Type*} [MetricSpace X]
     [MeasurableSpace X]
@@ -65,8 +60,7 @@ noncomputable def IsCompactNormal
       (𝓝 (∫ w : Fin r → X, F w ∂(Measure.pi (fun _ : Fin r => P))))
 
 /-- Weak Bernoulli normality tested on continuous observables of the full
-sequence space, corresponding to the empirical orbit measures in
-Kamae (1973), Section 1 (pp. 121–124). -/
+sequence space. -/
 noncomputable def IsCompactWeakNormal
     {X : Type*} [MetricSpace X]
     [MeasurableSpace X]

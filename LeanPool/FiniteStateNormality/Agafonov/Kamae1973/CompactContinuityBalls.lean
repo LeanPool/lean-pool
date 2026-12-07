@@ -17,8 +17,8 @@ public import Mathlib.MeasureTheory.Measure.Support
 The support of a non-Dirac probability on a compact metric space contains
 two distinct points. Choosing a sufficiently small ball about one support
 point, with a null frontier, gives a Borel set with probability strictly
-between zero and one. This is the initial continuity-partition construction
-in Kamae (1973), Theorem 4, as detailed in the compact-metric reduction.
+between zero and one. These balls supply the formal proof's initial nontrivial
+continuity partition.
 -/
 
 @[expose] public section
@@ -30,8 +30,7 @@ namespace Agafonov.Kamae1973
 open MeasureTheory Set Metric
 open scoped ENNReal
 
-/-- A probability supported by one point is the Dirac probability there.
-This is the support nondegeneracy step for Kamae (1973), Theorem 4. -/
+/-- A probability supported by one point is the Dirac probability there. -/
 private theorem eq_dirac_of_support_subset_singleton
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]
@@ -72,8 +71,7 @@ private theorem eq_dirac_of_support_subset_singleton
     simp [Measure.dirac_apply, hxs]
 
 /-- A non-Dirac compact Borel probability has two distinct support
-points. This is the starting geometric fact in Kamae (1973),
-Theorem 4's compact-metric reduction. -/
+points. -/
 private theorem exists_distinct_support_points
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]
@@ -98,8 +96,7 @@ private theorem exists_distinct_support_points
 
 /-- A non-Dirac probability admits a ball whose boundary has zero
 measure, whose interior has positive probability, and whose complement
-also has positive probability. Kamae (1973), Theorem 4, compact-metric
-continuity-partition step. -/
+also has positive probability. -/
 theorem exists_nontrivial_continuity_ball
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]

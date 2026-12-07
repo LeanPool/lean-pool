@@ -15,12 +15,8 @@ public import Mathlib.MeasureTheory.Group.Arithmetic
 /-!
 # Measure bridge for compact-alphabet random filling
 
-The quantization map pushes the compact-alphabet law to its finite letter
-law, and its coordinatewise extension pushes the product law to the
-corresponding Bernoulli product. The finite normality event is measurable
-because each word frequency is a measurable function of finitely many
-coordinates and convergence is a Borel condition. These are the measure
-identities used in Kamae (1973), statement (4.9), pp. 142–147.
+The formalization identifies the pushforward of the Bernoulli product under
+finite quantization and proves measurability of the finite normality events.
 -/
 
 @[expose] public section
@@ -33,7 +29,7 @@ open MeasureTheory Filter
 open scoped BigOperators ENNReal Topology
 
 /-- The finite letter law is the pushforward of the compact-alphabet law
-under its quantization map. Kamae (1973), statement (4.9), pp. 142–147. -/
+under its quantization map. -/
 theorem quantizationLetterMeasure_eq_map
     {X : Type*} [MetricSpace X]
     [MeasurableSpace X]
@@ -178,8 +174,7 @@ private theorem measurable_wordFrequency
     measurable_of_countable (fun k : ℕ => (k : ℝ))
   exact (hcast.comp (measurable_blockCount w n)).div_const (n : ℝ)
 
-/-- The set of weighted-normal finite-alphabet sequences is measurable.
-Kamae (1973), statement (4.9), pp. 142–147. -/
+/-- The set of weighted-normal finite-alphabet sequences is measurable. -/
 theorem weightedNormal_event_measurable
     {b : ℕ} (p : LetterDistribution b) :
     MeasurableSet {z : ℕ → Fin b | IsWeightedNormal p z} := by
@@ -207,8 +202,7 @@ theorem weightedNormal_event_measurable
         (fun n => measurable_wordFrequency (List.ofFn w) n)
 
 /-- The coordinatewise quantization of an independent compact-alphabet
-sequence has the Bernoulli product law of the quantized letter distribution.
-Kamae (1973), statement (4.9), pp. 142–147. -/
+sequence has the Bernoulli product law of the quantized letter distribution. -/
 theorem quantizedNoiseMeasure_eq_map
     {X : Type*} [MetricSpace X]
     [MeasurableSpace X]

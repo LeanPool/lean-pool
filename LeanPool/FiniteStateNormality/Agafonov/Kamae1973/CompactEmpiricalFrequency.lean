@@ -17,11 +17,8 @@ public import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
 /-!
 # Empirical measures and continuity sets
 
-Convergence of averages of continuous observables gives weak convergence of
-the empirical probability measures. The portmanteau theorem then gives
-convergence of frequencies for sets whose frontier has zero limiting mass.
-
-Kamae (1973), Section 1, pp. 121–124.
+The formalization uses weak convergence of empirical measures to obtain
+frequency limits on sets whose frontiers have zero limiting mass.
 -/
 
 @[expose] public section
@@ -34,14 +31,12 @@ open MeasureTheory Filter
 open scoped BigOperators ENNReal Topology
 
 /-- The normalized empirical distribution of the first N points of a
-sequence. This is the empirical orbit measure used in the portmanteau
-argument of Kamae (1973), Section 1, pp. 121–124. -/
+sequence. -/
 noncomputable def empiricalPointMeasure
     {Y : Type*} [MeasurableSpace Y] (y : ℕ → Y) (N : ℕ) : Measure Y :=
   ((N : ℝ≥0∞)⁻¹) • ∑ i ∈ Finset.range N, Measure.dirac (y i)
 
-/-- Every empirical measure of positive length is a probability measure.
-Kamae (1973), Section 1, pp. 121–124. -/
+/-- Every empirical measure of positive length is a probability measure. -/
 theorem empiricalPointMeasure_isProbabilityMeasure
     {Y : Type*} [MeasurableSpace Y] (y : ℕ → Y) {N : ℕ} (hN : N ≠ 0) :
     IsProbabilityMeasure (empiricalPointMeasure y N) := by
@@ -148,7 +143,7 @@ open Classical in
 /-- If the averages of every continuous observable converge to its integral,
 then the empirical frequencies converge on every set with null frontier.
 This is the continuity-set implication of the portmanteau theorem, applied
-to empirical measures. Kamae (1973), Section 1, pp. 121–124. -/
+to empirical measures. -/
 theorem empiricalFrequency_tendsto_of_null_frontier
     {Y : Type*} [MetricSpace Y] [CompactSpace Y]
     [MeasurableSpace Y] [BorelSpace Y]
@@ -191,8 +186,7 @@ theorem empiricalFrequency_tendsto_of_null_frontier
 
 open Classical in
 /-- A compact-normal sequence has the expected limiting frequencies for
-every finite-window set with null frontier under its Bernoulli marginal.
-Kamae (1973), Section 1, pp. 121–124. -/
+every finite-window set with null frontier under its Bernoulli marginal. -/
 theorem compactNormal_windowFrequency_tendsto
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]
@@ -214,8 +208,7 @@ theorem compactNormal_windowFrequency_tendsto
 
 open Classical in
 /-- A compact-collective sequence has the expected limiting frequencies
-for every continuity set of the letter law.
-Kamae (1973), Section 1, pp. 121–124. -/
+for every continuity set of the letter law. -/
 theorem compactCollective_frequency_tendsto
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]

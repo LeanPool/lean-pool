@@ -15,11 +15,8 @@ public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.CollectiveImplies
 /-!
 # Transfer from compact collectivity to finite collectivity
 
-A compact-normal lift of each finite normal code transfers compact
-collectivity to the induced finite letter law. A nontrivial continuity
-quantization then permits application of the finite theorem that
-collectivity implies complete determinism. This is the compact-alphabet
-reduction in Kamae (1973), Theorem 3, pp. 139–140.
+Finite quantizations transfer the compact collectivity condition to finite
+alphabets. The formal proof uses this transfer for complete determinism.
 -/
 
 @[expose] public section
@@ -33,8 +30,7 @@ open MeasureTheory Filter Topology
 /-- Compact Condition One implies finite Condition One for every
 continuity quantization. The proof lifts a finite normal sequence to a
 compact-normal sequence, applies compact collectivity, and descends the
-selected frequencies through the quantization. Kamae (1973), Theorem 3,
-pp. 139–140. -/
+selected frequencies through the quantization. -/
 theorem compactConditionOne_implies_finiteConditionOne
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]
@@ -56,8 +52,7 @@ theorem compactConditionOne_implies_finiteConditionOne
 /-- Compact Condition One implies complete determinism of the selector's
 range indicator when the compact probability is non-Dirac. The proof
 chooses a nontrivial finite continuity quantization and invokes Kamae's
-finite-alphabet Condition One theorem. Kamae (1973), Theorem 3,
-pp. 139–140. -/
+finite-alphabet Condition One theorem. -/
 theorem compactConditionOne_implies_conditionFour
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]

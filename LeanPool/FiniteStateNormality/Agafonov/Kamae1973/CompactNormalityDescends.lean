@@ -16,10 +16,8 @@ public import Mathlib.Order.Interval.Finset.Nat
 /-!
 # Normality descends through finite continuity quantizations
 
-The null-frontier portmanteau theorem transfers compact-window frequencies
-to finite quantization cylinders, and the one-coordinate version transfers
-selected letter frequencies. This is the quantization descent step in
-Kamae (1973), Section 1, pp. 121–124.
+The formalization transfers compact normality and collectivity through
+finite continuity quantizations using frequency estimates for continuity sets.
 -/
 
 @[expose] public section
@@ -70,8 +68,7 @@ private theorem wordCount_eq_filter_card
       (fun i => decide (prefixList (fun j => x (i + j)) w.length = w)) N)
 
 /-- A compact-normal sequence has the expected limiting frequencies for every
-finite quantization word. This is the continuity-set transfer in Kamae
-(1973), Section 1, pp. 121–124. -/
+finite quantization word. -/
 theorem compactNormal_quantize
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]
@@ -146,9 +143,7 @@ theorem compactNormal_quantize
   simpa [z, hmass] using hfreq'
 
 /-- A compact-collective sequence has the expected selected frequencies
-for every letter of a finite continuity quantization. This is the
-one-coordinate continuity-set transfer in Kamae (1973), Section 1,
-pp. 121–124. -/
+for every letter of a finite continuity quantization. -/
 theorem compactCollective_quantize
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]

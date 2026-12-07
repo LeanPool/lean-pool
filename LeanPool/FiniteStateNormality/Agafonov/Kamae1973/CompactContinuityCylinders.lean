@@ -24,8 +24,7 @@ open MeasureTheory Topology
 open scoped BigOperators ENNReal
 
 /-- The length-r cylinder of words whose coordinates have the prescribed
-quantization labels. This is the finite-coordinate cylinder used in the
-compact-alphabet reduction of Kamae (1973), Section 1, pp. 121–124. -/
+quantization labels. -/
 def quantizationCylinder
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     {P : Measure X} (q : CompactQuantization X P)
@@ -34,8 +33,7 @@ def quantizationCylinder
   {w | quantizeWindow q w = u}
 
 /-- Express a quantization cylinder as the rectangle of its coordinate
-fibers. This is the finite-window coding identity in Kamae (1973),
-Section 1, pp. 121–124. -/
+fibers. -/
 private theorem quantizationCylinder_eq_pi
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     {P : Measure X} (q : CompactQuantization X P)
@@ -47,8 +45,7 @@ private theorem quantizationCylinder_eq_pi
   exact funext_iff
 
 /-- Express a quantization cylinder as a finite intersection of coordinate
-preimages. This is the coordinate description of the same finite cylinder
-in Kamae (1973), Section 1, pp. 121–124. -/
+preimages. -/
 private theorem quantizationCylinder_eq_biInter
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     {P : Measure X} (q : CompactQuantization X P)
@@ -61,8 +58,7 @@ private theorem quantizationCylinder_eq_biInter
   exact funext_iff
 
 /-- A finite intersection of sets with null frontiers again has null
-frontier. This is the finite-boundary step for cylinders in Kamae (1973),
-Section 1, pp. 121–124. -/
+frontier. -/
 private theorem null_frontier_finiteInter
     {X I : Type*} [TopologicalSpace X] [MeasurableSpace X]
     (P : Measure X) (A : I → Set X)
@@ -79,7 +75,7 @@ private theorem null_frontier_finiteInter
 
 /-- The boundary of a coordinate fiber in the product is null. The
 coordinate projection is continuous, and its marginal under the finite
-product law is the original law. Kamae (1973), Section 1, pp. 121–124. -/
+product law is the original law. -/
 private theorem quantizationCylinderCoordinate_frontier_null
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]
@@ -103,7 +99,7 @@ private theorem quantizationCylinderCoordinate_frontier_null
   exact measure_mono_null hsub hpreimage
 
 /-- The product of the cell masses is the Bernoulli mass of the
-corresponding finite label word. Kamae (1973), Section 1, pp. 121–124. -/
+corresponding finite label word. -/
 private theorem quantizationCylinder_product_eq_wordMass
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     (P : Measure X) [IsProbabilityMeasure P]
@@ -130,9 +126,7 @@ private theorem quantizationCylinder_product_eq_wordMass
       congr 1
       simp [quantizationLetterLaw]
 
-/-- Every finite quantization cylinder is measurable. This is the finite
-product measurability of the continuity cells in Kamae (1973), Section 1,
-pp. 121–124. -/
+/-- Every finite quantization cylinder is measurable. -/
 theorem quantizationCylinder_measurable
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     {P : Measure X} (q : CompactQuantization X P)
@@ -143,8 +137,7 @@ theorem quantizationCylinder_measurable
     (fun i hi => q.measurable_code (measurableSet_singleton (u i)))
 
 /-- Every finite quantization cylinder has null frontier under the finite
-product probability. This is the continuity-cylinder boundary estimate in
-Kamae (1973), Section 1, pp. 121–124. -/
+product probability. -/
 theorem quantizationCylinder_null_frontier
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]
@@ -161,8 +154,7 @@ theorem quantizationCylinder_null_frontier
     Finset.univ
 
 /-- The product measure of a quantization cylinder is the Bernoulli
-probability of its finite label word. This is the cylinder-mass identity
-in Kamae (1973), Section 1, pp. 121–124. -/
+probability of its finite label word. -/
 theorem quantizationCylinder_measure
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]

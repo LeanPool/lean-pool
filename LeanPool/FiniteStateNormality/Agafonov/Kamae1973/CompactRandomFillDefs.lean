@@ -14,11 +14,8 @@ public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.RandomFillStateme
 /-!
 # Coordinatewise random filling on a compact alphabet
 
-A sequence is filled by retaining the prescribed values on the range of a
-selector and using an auxiliary sequence at the other coordinates. The
-construction commutes with finite quantization and is measurable as a map
-of the auxiliary sequence. This is the shared compact-alphabet fill used
-in Kamae (1973), statement (4.9), pp. 142–147.
+The formalization fills the positions outside the range of a selector with
+an auxiliary sequence while preserving the prescribed selected word.
 -/
 
 @[expose] public section
@@ -30,9 +27,7 @@ namespace Agafonov.Kamae1973
 open MeasureTheory
 
 /-- Retain the prescribed sequence on the range of the selector and use
-the auxiliary sequence off that range. This is the compact-alphabet
-version of the random fill in Kamae (1973), statement (4.9),
-pp. 142–147. -/
+the auxiliary sequence off that range. -/
 noncomputable def compactRandomFill
     {X : Type*} (τ : ℕ → ℕ)
     (y z : ℕ → X) (k : ℕ) : X :=
@@ -41,7 +36,7 @@ noncomputable def compactRandomFill
 
 /-- At every selected coordinate, the compact random fill agrees with
 the prescribed sequence. Strict monotonicity makes the witness in the
-selector's range unique. Kamae (1973), statement (4.9), pp. 142–147. -/
+selector's range unique. -/
 theorem compactRandomFill_selected
     {X : Type*} (τ : ℕ → ℕ) (hτ : StrictMono τ)
     (y z : ℕ → X) :
@@ -57,8 +52,7 @@ theorem compactRandomFill_selected
 
 /-- Coordinatewise quantization commutes with compact random filling.
 The same range test chooses either the prescribed or auxiliary sequence
-before and after applying the finite code. Kamae (1973), statement (4.9),
-pp. 142–147. -/
+before and after applying the finite code. -/
 theorem compactRandomFill_quantize
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     {P : Measure X} (q : CompactQuantization X P)
@@ -73,9 +67,7 @@ theorem compactRandomFill_quantize
 
 /-- The compact random fill depends measurably on the auxiliary sequence:
 each output coordinate is either constant or the corresponding input
-coordinate. This is the measurability fact used to push the product noise
-measure through the fill map in Kamae (1973), statement (4.9),
-pp. 142–147. -/
+coordinate. -/
 theorem compactRandomFill_measurable
     {X : Type*} [MeasurableSpace X]
     (τ : ℕ → ℕ) (y : ℕ → X) :

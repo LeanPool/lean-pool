@@ -14,11 +14,8 @@ public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.CompactNormalityD
 /-!
 # Almost-sure normality at one compact quantization level
 
-For a fixed finite continuity quantization, the compact random fill becomes
-the finite-alphabet random fill after quantization. The finite-alphabet
-almost-sure theorem therefore transfers through the pushforward product
-measure. This is the one-level step in Kamae (1973), statement (4.9),
-pp. 142–147.
+The formalization transfers the finite normality result for random fills
+through each finite quantization.
 -/
 
 @[expose] public section
@@ -30,8 +27,7 @@ namespace Agafonov.Kamae1973
 open MeasureTheory Filter
 
 /-- The finite-alphabet random fill is measurable as a function of its
-independent noise sequence. This is the finite-coordinate measurability
-used in Kamae (1973), statement (4.9), pp. 142–147. -/
+independent noise sequence. -/
 private theorem measurable_randomFill_sequence
     {b : ℕ} (τ : ℕ → ℕ) (y : ℕ → Fin b) :
     Measurable (fun z : ℕ → Fin b => randomFill τ y z) := by
@@ -57,7 +53,7 @@ private theorem measurable_randomFill_sequence
 /-- At each fixed continuity-quantization level, almost every compact
 independent noise sequence gives a weighted-normal quantized random fill.
 The proof transfers the finite-alphabet random-fill theorem through the
-quantization map, as in Kamae (1973), statement (4.9), pp. 142–147. -/
+quantization map. -/
 theorem compactRandomFill_quantized_ae_normal
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]

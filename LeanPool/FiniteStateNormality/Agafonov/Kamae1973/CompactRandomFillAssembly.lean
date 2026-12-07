@@ -14,12 +14,8 @@ public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.CompactNormalityR
 /-!
 # Almost-sure compact normality of the random fill
 
-One compact noise sequence serves every quantization level at once: the
-one-level almost-sure statements are intersected over the countably many
-levels of a partition family, and compact normality is reconstructed from
-normality at all levels. An almost-sure event of a probability measure is
-nonempty, which gives a compact-normal random fill. This is the assembly
-step of Kamae (1973), statement (4.9), pp. 142–147.
+The formalization assembles almost-sure normality at all quantization levels
+to obtain a compact-normal fill with the prescribed selected word.
 -/
 
 @[expose] public section
@@ -32,7 +28,7 @@ open MeasureTheory Filter
 
 /-- For almost every compact independent noise sequence, the compact random
 fill along a selection satisfying the compact condition (iv) is compact
-normal. Kamae (1973), statement (4.9), pp. 142–147. -/
+normal. -/
 theorem compactRandomFill_ae_normal
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]
@@ -54,8 +50,7 @@ theorem compactRandomFill_ae_normal
   exact compactNormal_of_all_quantized P Q (compactRandomFill τ η z) hz
 
 /-- Some compact random fill along a selection satisfying the compact
-condition (iv) is compact normal. Kamae (1973), statement (4.9),
-pp. 142–147. -/
+condition (iv) is compact normal. -/
 theorem exists_compactNormal_randomFill
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]

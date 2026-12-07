@@ -15,11 +15,8 @@ public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.Theorem4
 /-!
 # Preservation of compact normality under selection
 
-Compact Condition Two descends to every finite continuity quantization.
-Conversely, under complete determinism and linear growth, finite-alphabet
-preservation at every stage of a nested nontrivial quantization family
-reconstructs compact normality. This is the compact-metric transfer of
-Kamae (1973), Lemma 4.1, p. 141.
+Finite quantizations transfer normality preservation between the compact
+alphabet and its finite approximations in the formal proof of Theorem 4.
 -/
 
 @[expose] public section
@@ -32,8 +29,7 @@ open MeasureTheory Filter Topology
 
 /-- Compact Condition Two implies finite Condition Two for every
 continuity quantization. Lift a finite-normal sequence to a compact-normal
-sequence, apply compact preservation, and quantize the selected sequence.
-Kamae (1973), Lemma 4.1, p. 141, compact-metric reduction. -/
+sequence, apply compact preservation, and quantize the selected sequence. -/
 theorem compactConditionTwo_implies_finiteConditionTwo
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]
@@ -55,8 +51,7 @@ theorem compactConditionTwo_implies_finiteConditionTwo
 /-- Complete determinism and linear growth imply compact Condition Two
 for a non-Dirac compact Borel probability. Apply the finite preservation
 theorem to every stage of a nested nontrivial continuity quantization
-family, then reconstruct compact normality from all finite stages.
-Kamae (1973), Lemma 4.1, p. 141, compact-metric reduction. -/
+family, then reconstruct compact normality from all finite stages. -/
 theorem compactConditionFour_implies_conditionTwo
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]

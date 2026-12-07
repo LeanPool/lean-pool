@@ -33,7 +33,7 @@ open MeasureTheory
 open scoped BigOperators ENNReal
 
 /-- The probability mass assigned to one fiber of a finite continuity
-quantization. Kamae (1973), pp. 121–124, compact-alphabet reduction. -/
+quantization. -/
 noncomputable def quantizationMass
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     {P : Measure X} (q : CompactQuantization X P)
@@ -78,7 +78,7 @@ private theorem quantizationCell_iUnion_eq_univ
     exact Set.mem_iUnion.mpr ⟨q.code x, rfl⟩
 
 /-- Every quantization fiber has a nonnegative real mass, including fibers
-of measure zero. Kamae (1973), pp. 121–124. -/
+of measure zero. -/
 theorem quantizationMass_nonneg
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     {P : Measure X} (q : CompactQuantization X P)
@@ -87,8 +87,7 @@ theorem quantizationMass_nonneg
   exact ENNReal.toReal_nonneg
 
 /-- The masses of all fibers of a finite quantization sum to one.
-The proof uses the measurable disjoint fiber partition of the alphabet.
-Kamae (1973), pp. 121–124. -/
+The proof uses the measurable disjoint fiber partition of the alphabet. -/
 theorem quantizationMass_sum
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     (P : Measure X) [IsProbabilityMeasure P]
@@ -133,7 +132,7 @@ theorem quantizationMass_sum
     _ = 1 := by simp [hsumMeasure]
 
 /-- The finite probability vector induced by the cells of a compact
-quantization. Zero-mass cells are retained. Kamae (1973), pp. 121–124. -/
+quantization. Zero-mass cells are retained. -/
 noncomputable def quantizationLetterLaw
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     (P : Measure X) [IsProbabilityMeasure P]
@@ -143,7 +142,7 @@ noncomputable def quantizationLetterLaw
   sum_eq_one := quantizationMass_sum P q
 
 /-- A quantization with two positive-mass fibers induces a non-point-mass
-finite letter law. Kamae (1973), pp. 121–124. -/
+finite letter law. -/
 theorem quantizationLetterLaw_nonpoint
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     (P : Measure X) [IsProbabilityMeasure P]
