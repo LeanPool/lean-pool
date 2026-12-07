@@ -40,6 +40,7 @@ PROVENANCE = {
 }
 MANUSCRIPT_SUFFIXES = {".pdf", ".tex"}
 DOI_IN_CITATION = re.compile(r"\bdoi:\s*(10\.\d{4,9}/[^\s,;]+)", re.IGNORECASE)
+URL_IN_NOTE = re.compile(r"https?://[^\s<>()\[\]\"']+")
 
 
 class _MetadataLoader(_UniqueLoader):
@@ -165,6 +166,27 @@ def _sources(card: dict[str, Any], upstream: str) -> list[dict[str, Any]]:
     return sources
 
 
+def _earlier_formalizations(
+    source: dict[str, Any],
+) -> Iterator[tuple[str | None, str | None]]:
+    for field in ("earlier_formalization", "shorter_earlier_formalization"):
+        yield source.get(f"{field}_url"), source.get(f"{field}_note")
+    prior = source.get("prior_formalization")
+    if isinstance(prior, str):
+        links = {link.rstrip(".,;:") for link in URL_IN_NOTE.findall(prior)}
+        location = next(iter(links)) if len(links) == 1 else None
+        yield location, prior
+    if isinstance(prior, dict):
+        notes = []
+        if prior.get("authors"):
+            notes.append("Credits: " + ", ".join(prior["authors"]) + ".")
+        if prior.get("commit"):
+            notes.append(f"Prior revision: {prior['commit']}.")
+        if prior.get("note"):
+            notes.append(prior["note"])
+        yield prior.get("url"), " ".join(notes)
+
+
 def _related_formalizations(
     source: dict[str, Any], upstream: str
 ) -> list[dict[str, Any]]:
@@ -178,25 +200,14 @@ def _related_formalizations(
         if source.get("upstream_commit"):
             entry["note"] = f"Upstream revision: {source['upstream_commit']}."
         related.append(entry)
-    for field in ("earlier_formalization", "shorter_earlier_formalization"):
-        if source.get(f"{field}_url"):
-            entry = {"id": source[f"{field}_url"], "relationship": "other"}
-            if source.get(f"{field}_note"):
-                entry["note"] = source[f"{field}_note"]
+    for location, note in _earlier_formalizations(source):
+        if location:
+            entry = {"id": location, "relationship": "other"}
+            if note:
+                entry["note"] = note
             related.append(entry)
-    prior = source.get("prior_formalization")
-    if isinstance(prior, dict) and prior.get("url"):
-        entry = {"id": prior["url"], "relationship": "other"}
-        notes = []
-        if prior.get("authors"):
-            notes.append("Credits: " + ", ".join(prior["authors"]) + ".")
-        if prior.get("commit"):
-            notes.append(f"Prior revision: {prior['commit']}.")
-        if prior.get("note"):
-            notes.append(prior["note"])
-        if notes:
-            entry["note"] = " ".join(notes)
-        related.append(entry)
+        elif note:
+            imported["note"] = " ".join(filter(None, (imported.get("note"), note)))
     return related
 
 

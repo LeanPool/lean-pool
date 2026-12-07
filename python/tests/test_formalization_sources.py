@@ -112,3 +112,32 @@ def test_structured_prior_formalization_retains_authors_and_revision() -> None:
             "Earlier development of the ring construction."
         ),
     }
+
+
+def test_textual_prior_formalization_retains_link_and_credit() -> None:
+    """Use an explicit single link without dropping the attribution prose."""
+    location = "https://example.org/prior-proof/"
+    note = f"The earlier proof by A. Author ({location}) has priority."
+    source = {"github_repo": "example/repo", "prior_formalization": note}
+
+    _, prior = _related_formalizations(source, "https://github.com/example/repo")
+
+    assert prior == {"id": location, "relationship": "other", "note": note}
+
+
+def test_unlinked_earlier_credits_remain_in_import_note() -> None:
+    """Attach prose to the imported development when a citation ID is unavailable."""
+    source = {
+        "github_repo": "example/repo",
+        "commit": "1234567",
+        "earlier_formalization_note": "A. Author proved the key lemma earlier.",
+        "prior_formalization": "B. Author formalized the preceding special case.",
+    }
+
+    [imported] = _related_formalizations(source, "https://github.com/example/repo")
+
+    assert imported["note"] == (
+        "Source revision recorded on import: 1234567. "
+        "A. Author proved the key lemma earlier. "
+        "B. Author formalized the preceding special case."
+    )
