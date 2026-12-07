@@ -537,6 +537,8 @@ public import LeanPool.SandierSerfaty.CertData.Box.QPage03
 public import LeanPool.SandierSerfaty.CertData.Box.Split
 public import LeanPool.SandierSerfaty.CertData.CertificateGoal
 public import LeanPool.SandierSerfaty.CertData.Coeff.B1
+public import LeanPool.SandierSerfaty.CertData.Coeff.B1.Rows0To255
+public import LeanPool.SandierSerfaty.CertData.Coeff.B1.Rows256To512
 public import LeanPool.SandierSerfaty.CertData.Coeff.B2
 public import LeanPool.SandierSerfaty.CertData.Coeff.B3
 public import LeanPool.SandierSerfaty.CertData.Coeff.B4
