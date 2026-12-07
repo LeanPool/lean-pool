@@ -15,23 +15,24 @@ import Mathlib.Tactic.NormNum
 
 This module formalizes the three classical meta-barriers in computational complexity theory:
 
-1. **Razborov–Rudich Natural Proofs Barrier:**
-   - Proves `pnp_16a_natural_proofs_prf_barrier`: no combinatorial property `P` can
-     simultaneously be `(num/den)`-Large, `UsefulAgainst C`, and fooled within
-     `errNum/errDen < num/den` by a non-empty pseudorandom family `F ⊆ C`.
-2. **Baker–Gill–Solovay Oracle Relativization Barrier:**
+1. **Finite Acceptance-Rate Natural Proofs Barrier:**
+   - Proves `pnp_16a_natural_proofs_prf_barrier`: on `m`-bit truth tables, no Boolean
+     property `P` can simultaneously be `(num/den)`-Large, `UsefulAgainst C`, and have
+     acceptance-rate gap at most `errNum/errDen < num/den` on a non-empty family `F ⊆ C`.
+2. **Oracle Relativization Barrier (Adaptive Boolean Decision Trees):**
    - Models query-bounded oracle machines via causal `OracleTree`s (`ans b` / `ask q tF tT`).
-   - Proves `pnp_17a_bgs_stratified_collapse` (a universal stratified oracle collapses
-     bounded existential witness search into a single oracle query) and
-     `pnp_17b_bgs_oracle_separation` (for every countable enumeration of polynomial-depth
-     oracle machines, there exists an oracle `B` separating the unary `NP^B` language from
-     every machine in the enumeration).
-3. **Aaronson–Wigderson Algebrization Barrier:**
-   - Defines the multilinear extension `mle n f : (Nat → ℝ) → ℝ` of any `n`-bit Boolean
-     table `f` and proves `mle_eq_on_cube`.
-   - Proves `pnp_18a_algebrization_low_degree_obstruction`: if an algebrizing machine makes
-     `q` queries to a finite-alphabet oracle extension of size `p` with `p ^ q < 2 ^ (2 ^ n)`,
-     then at least two distinct `n`-bit Boolean oracles produce identical transcripts and outputs.
+   - Proves `pnp_17a_bgs_stratified_collapse` (for any fixed base verifier `V` and injective
+     pairing `encode`, a single-query oracle answers bounded existential search over
+     `allStrings n`) and `pnp_17b_bgs_oracle_separation` (for every countable enumeration of
+     polynomial-depth oracle trees, there exists an oracle `B` separating the unary `NP^B`
+     language from every machine in the enumeration).
+3. **Multilinear Interpolation & Finite-Alphabet Transcript Counting Collision:**
+   - Defines the multilinear extension `mle n f : (Nat → ℝ) → ℝ` of an `n`-bit Boolean table
+     and proves the separate interpolation lemma `mle_eq_on_cube_prefix`.
+   - Proves `pnp_18a_algebrization_low_degree_obstruction`: a finite counting collision
+     showing that any length-`q` transcript map over a finite alphabet of size `p` with
+     `p ^ q < 2 ^ (2 ^ n)` maps two distinct `n`-bit Boolean tables to identical transcripts
+     and outputs.
 -/
 
 @[expose] public section

@@ -12,7 +12,7 @@ public import LeanPool.ComplexityBarriers.MetaBarriers
 /-!
 # Proof Complexity, Polynomial Orthogonality, and Complexity Meta-Barriers
 
-Source: doi:10.1145/382780.382782
+Source: doi:10.1145/375827.375835
 Authors: Chaos EMB
 Status: verified
 Main declarations: `ComplexityBarriers.ProofComplexity.pnp_10d_er_proof_soundness`,
@@ -31,18 +31,22 @@ MSC: 68Q15, 03F20, 68Q06
 /-!
 ## Mathematical overview
 
-This project formalizes three self-contained tracks of classical unconditional results in
-proof complexity, Boolean polynomial lower bounds, and complexity-theoretic meta-barriers:
+This project formalizes three self-contained tracks from
+`chainsyncstore/lean4-complexity-adjudicator` (`ProofComplexity`, `CircuitLowerBounds`,
+and `MetaBarriers`):
 
 - `ProofComplexity`: Soundness of Resolution, Reverse Unit Propagation (RUP), and
   Extended Resolution (OR/XOR extension rules); unsatisfiability of the Pigeonhole Principle
-  $\mathrm{PHP}_n^{n+1}$ and its $\Omega(n)$ Resolution width lower bound; and the
-  Ben-Sasson–Wigderson tree-like Resolution size–width tradeoff.
-- `CircuitLowerBounds`: Exact 50%-error orthogonality of degree-$< n$ real polynomials
-  against $n$-bit Parity over $\{0,1\}^n$, together with Shannon counting and $2^{n-1}$
-  Parity DNF lower bounds.
-- `MetaBarriers`: The Razborov–Rudich Natural Proofs pseudorandom-function barrier,
-  the Baker–Gill–Solovay oracle relativization barrier (stratified collapse and
-  diagonalization separation against countable polynomial-depth oracle trees), and the
-  Aaronson–Wigderson multilinear extension and finite-alphabet algebrization obstruction.
+  $\mathrm{PHP}_n^{n+1}$ and a derived-clause (non-axiom) $\Omega(n)$ Resolution width
+  lower bound; and the Ben-Sasson–Wigderson tree-like Resolution size–width tradeoff.
+- `CircuitLowerBounds`: Exact 50%-error orthogonality against $n$-bit Parity for
+  $\pm 1$-valued real sums whose terms each omit at least one coordinate $< n$, together
+  with self-contained companion Shannon counting and $2^{n-1}$ Parity DNF bounds (note that
+  Lean Pool already contains a Parity DNF lower bound in `LeanPool.CircuitComplexity`).
+- `MetaBarriers`: Finite acceptance-rate Natural Proofs impossibility (`LargeProperty`,
+  `UsefulAgainst`, `IsPRFAgainst`), Baker–Gill–Solovay oracle relativization over adaptive
+  `OracleTree`s (single-query collapse for a fixed verifier and injective encoding, plus
+  diagonalization separation against countable polynomial-depth trees), the separate
+  multilinear interpolation lemma `mle_eq_on_cube_prefix`, and a finite-alphabet transcript
+  counting collision (`p ^ q < 2 ^ (2 ^ n)`).
 -/

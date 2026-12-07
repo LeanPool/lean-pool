@@ -21,12 +21,15 @@ low-degree real polynomials, and DNF formulas:
      `(s + 1) * (2 + n + s + s * s) ^ s < 2 ^ (2 ^ n)`, there exists an $n$-bit Boolean
      function not computed by any valid circuit of size `≤ s`.
 2. **Subdegree Polynomial 50%-Error Orthogonality against Parity:**
-   - Proves `pnp_14a_subdegree_boolean_disagreement_half`: any `±1`-valued real polynomial of
-     degree `< n` agrees with `paritySignRealN n` on `2^(n - 1)` inputs and disagrees
-     on `2^(n - 1)` inputs (exact 50% error lower bound for all `n ≥ 1`).
-3. **Exponential $2^{n-1}$ DNF Size Lower Bound for `PARITY_n`:**
-   - Proves `pnp_15a_parity_dnf_width_ge_n` and `pnp_15b_parity_dnf_size_ge_two_pow`:
-     every DNF computing `parityBool n` (`n ≥ 1`) requires at least `2 ^ (n - 1)` terms.
+   - Proves `pnp_14a_subdegree_boolean_disagreement_half`: any `±1`-valued real function
+     `sumRealPolyTerms terms` in which each term omits at least one coordinate `k < n`
+     agrees with `paritySignRealN n` on `2^(n - 1)` inputs and disagrees on `2^(n - 1)`
+     inputs (exact 50% error lower bound for all `n ≥ 1`).
+3. **Companion Circuit & DNF Bounds:**
+   - Includes self-contained `Nat → Bool` formulations of Shannon's counting bound
+     (`pnp_13a_shannon_counting_lower_bound`) and the `2^(n - 1)` DNF size lower bound for
+     `PARITY_n` (`pnp_15a_parity_dnf_width_ge_n`, `pnp_15b_parity_dnf_size_ge_two_pow`;
+     note that Lean Pool already formalizes a DNF parity bound in `LeanPool.CircuitComplexity`).
 -/
 
 @[expose] public section

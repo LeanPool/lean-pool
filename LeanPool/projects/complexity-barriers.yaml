@@ -1,18 +1,21 @@
 slug: complexity-barriers
 title: Proof Complexity, Polynomial Orthogonality, and Complexity Meta-Barriers
-summary: Formalizes classical unconditional results in propositional proof complexity
-  (Extended Resolution and RUP soundness, Pigeonhole Principle Resolution width lower
-  bound, Ben-Sasson-Wigderson tree-like size-width tradeoff), subdegree real polynomial
-  orthogonality against parity, and the three complexity meta-barriers (Razborov-Rudich
-  Natural Proofs, Baker-Gill-Solovay oracle relativization, and Aaronson-Wigderson
-  algebrization obstruction).
+summary: Formalizes three self-contained tracks from chainsyncstore/lean4-complexity-adjudicator
+  (ProofComplexity, CircuitLowerBounds, MetaBarriers): Extended Resolution and RUP soundness,
+  a derived-clause (non-axiom) Omega(n) Resolution width lower bound for PHP_n^(n+1), the
+  Ben-Sasson-Wigderson tree-like size-width tradeoff, exact 50%-error parity orthogonality
+  for +/-1-valued real sums whose terms each omit a coordinate < n, finite acceptance-rate
+  Natural Proofs impossibility, adaptive OracleTree relativization (fixed-verifier collapse
+  and countable polynomial-depth diagonalization), multilinear interpolation
+  (mle_eq_on_cube_prefix), and a finite-alphabet transcript counting collision.
 branch: computational complexity theory
 entry_module: LeanPool.ComplexityBarriers
 authors:
 - Chaos EMB
 source:
-  doi: 10.1145/382780.382782
+  doi: 10.1145/375827.375835
   github_repo: chainsyncstore/lean4-complexity-adjudicator
+  commit: 1d02fefc2868cc2a673107cfefd7d1a15411ebca
 license: Apache-2.0
 status: verified
 provenance: AI
@@ -30,26 +33,27 @@ main_results:
     Resolution steps) of the empty clause proves the input CNF is unsatisfiable.
 - declaration: ComplexityBarriers.ProofComplexity.pnp_11b_php_resolution_width_lower_bound
   informal: For every n at least 3, any Resolution refutation of the Pigeonhole Principle
-    PHP_n^(n+1) must contain a clause of width at least n / 3 + 1.
+    PHP_n^(n+1) contains a derived (non-axiom) clause of width at least n / 3 + 1.
 - declaration: ComplexityBarriers.ProofComplexity.pnp_12a_bsw_treelike_size_width
   informal: If a CNF of max clause width at most w0 admits a tree-like Resolution refutation
     of size strictly less than 2^d, then it admits a tree-like Resolution refutation of
     width at most w0 + d.
 - declaration: ComplexityBarriers.CircuitLowerBounds.pnp_14a_subdegree_boolean_disagreement_half
-  informal: Any +/-1-valued real polynomial of degree strictly less than n agrees with
-    n-bit Parity on exactly 2^(n-1) inputs and disagrees on 2^(n-1) inputs.
+  informal: Any +/-1-valued real sum whose terms each omit at least one coordinate below n
+    agrees with n-bit Parity on 2^(n-1) inputs and disagrees on 2^(n-1) inputs (n >= 1).
 - declaration: ComplexityBarriers.MetaBarriers.pnp_16a_natural_proofs_prf_barrier
-  informal: No combinatorial property can simultaneously be (num/den)-large, useful against
-    a function class C, and fooled within error strictly less than num/den by a nonempty
-    pseudorandom family in C.
+  informal: On m-bit truth tables, no Boolean property can simultaneously be (num/den)-large,
+    useful against a class C, and have acceptance-rate gap at most errNum/errDen < num/den
+    on a nonempty family F subseteq C.
 - declaration: ComplexityBarriers.MetaBarriers.pnp_17b_bgs_oracle_separation
-  informal: For every countable enumeration of polynomial-depth oracle decision trees,
-    there exists a Boolean oracle B whose unary NP^B language is not decided by any
-    machine in the enumeration.
+  informal: For every countable enumeration of polynomial-depth adaptive oracle decision
+    trees, there exists a Boolean oracle B whose unary NP^B language is not decided by any
+    machine in the enumeration (alongside fixed-verifier single-query collapse and
+    multilinear interpolation mle_eq_on_cube_prefix).
 - declaration: ComplexityBarriers.MetaBarriers.pnp_18a_algebrization_low_degree_obstruction
-  informal: If an algebrizing machine makes q queries to a finite-alphabet oracle extension
-    of size p with p^q < 2^(2^n), then two distinct n-bit Boolean oracles yield identical
-    transcripts and outputs.
+  informal: Finite counting collision: any length-q transcript map from 2^(2^n) n-bit
+    Boolean tables into a finite alphabet of size p with p^q < 2^(2^n) maps two distinct
+    Boolean tables to identical transcripts and outputs.
 tags:
 - proof-complexity
 - complexity-theory

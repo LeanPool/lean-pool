@@ -26,7 +26,7 @@ This module formalizes core results in propositional proof complexity:
    - Defines `phpFormula (n : Nat) : CNF` (`n + 1` pigeons, `n` holes).
    - Proves `pnp_11a_php_unsat` for all `n : Nat`.
    - Proves `pnp_11b_php_resolution_width_lower_bound`: for every `n ≥ 3`, every Resolution
-     refutation of `phpFormula n` must contain a clause of width `≥ n / 3 + 1`.
+     refutation of `phpFormula n` contains a derived (non-axiom) clause of width `≥ n / 3 + 1`.
 3. **Ben-Sasson–Wigderson Tree-Like Resolution Size–Width Tradeoff:**
    - Defines `TreeResWProof` (tree-like Resolution with weakening), `treeWSize`,
      and `treeWMaxWidth`.
@@ -685,11 +685,18 @@ private lemma not_impliedByPigeons_nil (n : Nat) {S : List Nat} (hlen : S.length
   have hnil := himp a ha_holes ha_pigs
   simp [evalClause] at hnil
 
+/-- A clause `c'` is a derived (non-axiom) clause of a Resolution proof `π` if it occurs
+    as the resolvent of some `resolve` step in `π` (excluding input axiom leaves). -/
+def DerivedInResProof {F : CNF} : {c : Clause} → ResProof F c → Clause → Prop
+  | _, .axiomClause _, _ => False
+  | _, .resolve c1 c2 v π1 π2, c' =>
+      c' = resolveOn v c1 c2 ∨ DerivedInResProof π1 c' ∨ DerivedInResProof π2 c'
+
 private lemma exists_clause_in_resProof_mid_pigeons {n : Nat} (hn : 3 ≤ n)
     {c : Clause} (π : ResProof (phpFormula n) c)
     (hnot : ¬ ∃ S : List Nat, S.length ≤ n / 3 ∧ impliedByPigeons n S c) :
     ∃ (c' : Clause) (S : List Nat),
-      c'.length ≤ resMaxWidth π ∧
+      DerivedInResProof π c' ∧
       n / 3 < S.length ∧
       S.length ≤ 2 * (n / 3) ∧
       impliedByPigeons n S c' ∧
@@ -727,20 +734,17 @@ private lemma exists_clause_in_resProof_mid_pigeons {n : Nat} (hn : 3 ≤ n)
           by_contra hle
           apply hnot
           exact ⟨Smin, by omega, hSmin_imp⟩
-        refine ⟨resolveOn v c1 c2, Smin, ?_, hkMin_gt, by omega, hSmin_imp, ?_⟩
-        · simp [resMaxWidth]
-        · intro S' hS'
-          by_contra hlt
-          have hlt' : S'.length < kMin := by omega
-          have hfalse := Nat.find_min hex hlt'
-          apply hfalse
-          exact ⟨by omega, S', rfl, hS'⟩
-      · rcases ih2 h2 with ⟨c', S, hlen, hgt, hle, himp, hmin⟩
-        refine ⟨c', S, le_trans hlen ?_, hgt, hle, himp, hmin⟩
-        simp [resMaxWidth]
-    · rcases ih1 h1 with ⟨c', S, hlen, hgt, hle, himp, hmin⟩
-      refine ⟨c', S, le_trans hlen ?_, hgt, hle, himp, hmin⟩
-      simp [resMaxWidth]
+        refine ⟨resolveOn v c1 c2, Smin, Or.inl rfl, hkMin_gt, by omega, hSmin_imp, ?_⟩
+        intro S' hS'
+        by_contra hlt
+        have hlt' : S'.length < kMin := by omega
+        have hfalse := Nat.find_min hex hlt'
+        apply hfalse
+        exact ⟨by omega, S', rfl, hS'⟩
+      · rcases ih2 h2 with ⟨c', S, hder, hgt, hle, himp, hmin⟩
+        exact ⟨c', S, Or.inr (Or.inr hder), hgt, hle, himp, hmin⟩
+    · rcases ih1 h1 with ⟨c', S, hder, hgt, hle, himp, hmin⟩
+      exact ⟨c', S, Or.inr (Or.inl hder), hgt, hle, himp, hmin⟩
 
 private lemma nodup_length_le_of_subset {α : Type*} :
     ∀ (A B : List α), A.Nodup → (∀ x ∈ A, x ∈ B) → A.length ≤ B.length
@@ -1027,18 +1031,20 @@ private lemma clause_width_ge_of_mid_pigeons (n : Nat) (_hn : 3 ≤ n) (c : Clau
   simp only [List.length_cons, Nat.add_sub_cancel]
   omega
 
-/-- Theorem PNP-11b (Unconditional $\Omega(n)$ Resolution Width Lower Bound for `PHP_n^{n+1}`):
+/-- Theorem PNP-11b (Derived-Clause $\Omega(n)$ Resolution Width Lower Bound for `PHP_n^{n+1}`):
     For every `n ≥ 3`, any Resolution refutation `π : ResProof (phpFormula n) []`
-    must contain a clause of width `≥ n / 3 + 1` (`n / 3 + 1 ≤ resMaxWidth π`). -/
+    contains a derived (non-axiom) clause `c'` of width `≥ n / 3 + 1`. -/
 theorem pnp_11b_php_resolution_width_lower_bound (n : Nat) (hn : 3 ≤ n)
     (π : ResProof (phpFormula n) []) :
-    n / 3 + 1 ≤ resMaxWidth π := by
+    ∃ c', DerivedInResProof π c' ∧ n / 3 + 1 ≤ c'.length := by
   have hnot : ¬ ∃ S : List Nat, S.length ≤ n / 3 ∧ impliedByPigeons n S [] := by
     rintro ⟨S, hlen, himp⟩
     exact not_impliedByPigeons_nil n (by omega) himp
-  rcases exists_clause_in_resProof_mid_pigeons hn π hnot with ⟨c', S, hwidth, hgt, hle, himp, hmin⟩
-  have hc_bound := clause_width_ge_of_mid_pigeons n hn c' S (by omega) (by omega) himp hmin
-  omega
+  rcases exists_clause_in_resProof_mid_pigeons hn π hnot with
+    ⟨c', S, hder, hgt, hle, himp, hmin⟩
+  have hc_bound :=
+    clause_width_ge_of_mid_pigeons n hn c' S (by omega) (by omega) himp hmin
+  exact ⟨c', hder, by omega⟩
 
 /- ============================================================================
    SECTION 3 (`PNP-12`): BEN-SASSON–WIGDERSON TREE-LIKE RESOLUTION SIZE–WIDTH
