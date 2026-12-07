@@ -22,6 +22,11 @@ public import LeanPool.PersistentSOS.MomentBlock6
 public import LeanPool.PersistentSOS.MomentBlock7
 public import LeanPool.PersistentSOS.MomentBlockFull0
 public import LeanPool.PersistentSOS.MomentBlockFull0Data
+public import LeanPool.PersistentSOS.MomentBlockFull0SchurChecks0To1
+public import LeanPool.PersistentSOS.MomentBlockFull0SchurChecks10To15
+public import LeanPool.PersistentSOS.MomentBlockFull0SchurChecks2To3
+public import LeanPool.PersistentSOS.MomentBlockFull0SchurChecks4To6
+public import LeanPool.PersistentSOS.MomentBlockFull0SchurChecks7To9
 public import LeanPool.PersistentSOS.MomentBlockFull0UpdatesEarly
 public import LeanPool.PersistentSOS.MomentBlockFull0UpdatesLater
 public import LeanPool.PersistentSOS.MomentBridge
@@ -34,6 +39,7 @@ public import LeanPool.PersistentSOS.Polynomial
 public import LeanPool.PersistentSOS.QuadraticMonomials
 public import LeanPool.PersistentSOS.Radial
 public import LeanPool.PersistentSOS.SOSDegree
+public import LeanPool.PersistentSOS.SchurUpdateCheck
 public import LeanPool.PersistentSOS.Sphere
 public import LeanPool.PersistentSOS.Submission
 public import LeanPool.PersistentSOS.Transfer
