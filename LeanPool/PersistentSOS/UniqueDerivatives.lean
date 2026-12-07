@@ -120,14 +120,53 @@ theorem unique_hessian_origin (σ a b : ℝ) (i j : Fin 14) :
   simp [uniqueQuarticPoly, q_first, hc, Pi.single_apply, constantCoeff_two]
   split_ifs <;> simp_all [constantCoeff_two]
 
+private theorem axialCube_second (r : ℝ) (i j : Fin 14) :
+    eval (axis r) (pderiv j (pderiv i (X (0 : Fin 14) ^ 3 : Poly))) =
+      if i = j then (if i = 0 then 6 * r else 0) else 0 := by
+  by_cases hi : i = 0
+  · subst i
+    by_cases hj : j = 0
+    · subst j
+      norm_num [pderiv_mul, pderiv_pow, axis]
+      ring
+    · simp [Ne.symm hj]
+  · simp [Ne.symm hi, hi]
+
+private theorem axialMixed_second (r c : ℝ) (i j k : Fin 14) (hk : k ≠ 0) :
+    eval (axis r) (pderiv j (pderiv i (MvPolynomial.C c * X 0 * X k ^ 2 : Poly))) =
+      if i = j then (if i = k then 2 * c * r else 0) else 0 := by
+  by_cases hi : i = k
+  · subst i
+    by_cases hj : j = k
+    · subst j
+      simp [axis, Ne.symm hk]
+      ring
+    · simp [Pi.single_apply, axis, hk, Ne.symm hj]
+  · simp [Pi.single_apply, axis, hk, hi]
+
+-- At least one transverse coordinate factor survives two differentiations.
+private theorem transverse_second (r c : ℝ) (i j a b d : Fin 14)
+    (ha : a ≠ 0) (hb : b ≠ 0) (hd : d ≠ 0) :
+    eval (axis r) (pderiv j (pderiv i (MvPolynomial.C c * X a * X b * X d : Poly))) = 0 := by
+  simp [Pi.single_apply, axis, ha, hb, hd]
+
+private theorem transverseSquare_second (r c : ℝ) (i j a b : Fin 14)
+    (ha : a ≠ 0) (hb : b ≠ 0) :
+    eval (axis r) (pderiv j (pderiv i (MvPolynomial.C c * X a * X b ^ 2 : Poly))) = 0 := by
+  simpa only [pow_two, ← mul_assoc] using transverse_second r c i j a b b ha hb hb
+
 /-- The second derivatives of the original cubic at an arbitrary axis point. -/
 theorem cubic_second_axis (r : ℝ) (i j : Fin 14) :
     eval (axis r) (pderiv j (pderiv i cubicPoly)) =
       if i = j then (if i = 0 then 6 * r else if i.val ≤ 4 then 3 * r else -6 * r)
       else 0 := by
-  fin_cases i <;>
-    norm_num [cubicPoly, axis, Pi.single_apply] <;> split_ifs <;> try simp_all
-  all_goals ring
+  simp (disch := norm_num) only [cubicPoly, ← map_ofNat (MvPolynomial.C : ℝ →+* Poly) 3,
+    map_add, map_sub, axialCube_second, axialMixed_second, transverse_second,
+    transverseSquare_second]
+  by_cases hij : i = j
+  · subst j
+    fin_cases i <;> norm_num
+  · simp [hij]
 
 /-- The selected cubic's Hessian on the distinguished axis. -/
 theorem unique_cubic_second_axis (r : ℝ) (i j : Fin 14) :
@@ -192,7 +231,10 @@ theorem unique_hessian_posDef {σ a b : ℝ} (hσ : 0 < σ) (ha : 0 < a) (hb : 0
 /-- First derivatives of the original cubic on its distinguished axis. -/
 theorem cubic_first_axis (r : ℝ) (i : Fin 14) :
     eval (axis r) (pderiv i cubicPoly) = if i = 0 then 3 * r ^ 2 else 0 := by
-  fin_cases i <;> norm_num [cubicPoly, axis, Pi.single_apply]
+  by_cases hi : i = 0
+  · subst i
+    norm_num [cubicPoly, pderiv_mul, pderiv_pow, Pi.single_apply, axis]
+  · norm_num [cubicPoly, pderiv_mul, pderiv_pow, Pi.single_apply, axis, hi]
 
 /-- The selected cubic has the same axial gradient as the original cubic. -/
 theorem unique_cubic_first_axis (r : ℝ) (i : Fin 14) :

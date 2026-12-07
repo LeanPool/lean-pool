@@ -46,6 +46,8 @@ public import LeanPool.PersistentSOS.MomentBlock6
 public import LeanPool.PersistentSOS.MomentBlock7
 public import Mathlib.Tactic.FinCases
 
+import LeanPool.PersistentSOS.MomentNormalization
+
 /-!
 # Explicit rational moment data
 
@@ -190,17 +192,39 @@ theorem moment_block : ∀ c (i j : Fin (blockSize c)),
   · exact moment_block_6
   · exact moment_block_7
 
--- Check pairs in increasing block order. Commutativity of addition gives the
--- reverse product the same moment key.
-private theorem moment_cross_ordered : ∀ c d : Fin 8, c < d →
-    ∀ (i : Fin (blockSize c)) (j : Fin (blockSize d)),
+private def checkCrossBlock (c d : Fin 8) : Bool :=
+  let columnKeys := List.ofFn (basisKey d)
+  (List.ofFn (basisKey c)).all fun rowKey =>
+    columnKeys.all fun columnKey => momentNumerator (rowKey + columnKey) == 0
+
+private theorem moment_cross_of_check {c d : Fin 8} (checked : checkCrossBlock c d = true)
+    (i : Fin (blockSize c)) (j : Fin (blockSize d)) :
     momentNumerator (basisKey c i + basisKey d j) = 0 := by
+  have rowChecked := List.all_eq_true.mp checked (basisKey c i) (List.mem_ofFn.mpr ⟨i, rfl⟩)
+  exact beq_iff_eq.mp (List.all_eq_true.mp rowChecked (basisKey d j) (List.mem_ofFn.mpr ⟨j, rfl⟩))
+
+private theorem checkCrossBlock_ordered : ∀ c d : Fin 8, c < d → checkCrossBlock c d = true := by
   intro c
   fin_cases c
   · -- Block 0 is the largest. Check its partners separately.
     intro d
     fin_cases d <;> decide +kernel
   all_goals decide +kernel
+
+-- Check pairs in increasing block order. Commutativity of addition gives the
+-- reverse product the same moment key. Keep the generated auxiliary lemmas
+-- when replacing the original per-pair decisions.
+private theorem moment_cross_ordered : ∀ c d : Fin 8, c < d →
+    ∀ (i : Fin (blockSize c)) (j : Fin (blockSize d)),
+    momentNumerator (basisKey c i + basisKey d j) = 0 := by
+  intro c
+  fin_cases c
+  · intro d
+    fin_cases d <;> as_aux_lemma =>
+      exact fun h => moment_cross_of_check (checkCrossBlock_ordered _ _ h)
+  all_goals
+    as_aux_lemma =>
+      exact fun d h => moment_cross_of_check (checkCrossBlock_ordered _ d h)
 
 private theorem moment_cross_of_ne (c d : Fin 8) (h : c ≠ d)
     (i : Fin (blockSize c)) (j : Fin (blockSize d)) :
@@ -245,13 +269,14 @@ theorem moment_cross_7 : ∀ d : Fin 8, 7 ≠ d → ∀ (i : Fin (blockSize 7)) 
 theorem moment_cross : ∀ c d : Fin 8, c ≠ d → ∀ (i : Fin (blockSize c)) (j : Fin (blockSize d)),
     momentNumerator (basisKey c i + basisKey d j) = 0 := moment_cross_of_ne
 
+-- Reuse the independent checks while keeping the original auxiliary lemmas.
 theorem moment_quadratic_numerator_sum :
     (∑ i : Fin 14, momentNumerator (2 * 5 ^ i.val)) = 1000000000 := by
-  decide +kernel
+  as_aux_lemma => exact momentNumerator_sum_squares
 
 theorem moment_quartic_numerator_sum :
     (∑ i : Fin 14, ∑ j : Fin 14, momentNumerator (2 * 5 ^ i.val + 2 * 5 ^ j.val)) =
       1000000000 := by
-  decide +kernel
+  as_aux_lemma => exact momentNumerator_sum_square_products
 
 end PersistentSOS
