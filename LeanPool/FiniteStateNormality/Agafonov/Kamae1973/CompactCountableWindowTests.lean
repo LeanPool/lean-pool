@@ -16,9 +16,8 @@ public import Mathlib.Topology.Bases
 /-!
 # Countable dense families of compact window tests
 
-Every compact metric finite-window space has a countable uniformly dense
-family of continuous real-valued observables. This is the countability
-step in Kamae (1973), Section 1, pp. 123–124.
+The compact-alphabet formalization reduces the test for normality to a
+countable uniformly dense family of continuous finite-window observables.
 -/
 
 @[expose] public section
@@ -30,7 +29,7 @@ namespace Agafonov.Kamae1973
 open scoped Topology
 
 /-- A countable uniformly dense family of continuous observables on a
-finite-window space. Kamae (1973), Section 1, pp. 123–124. -/
+finite-window space. -/
 theorem exists_countable_window_test_family
     {X : Type*} [MetricSpace X] [CompactSpace X]
     (r : ℕ) :

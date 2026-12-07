@@ -21,11 +21,8 @@ public import Mathlib.Algebra.Order.Archimedean.Basic
 /-!
 # Uniform finite-step approximation of compact windows
 
-A continuous observable on a finite power of a compact metric alphabet is
-uniformly approximated by an observable of a sufficiently fine finite
-continuity quantization. The corresponding finite-step integral is exactly
-the finite Bernoulli average. This is the approximation step in Kamae's
-compact-metric reduction, Section 2.3 (1973), pp. 123–124.
+The compact lifting proof uniformly approximates continuous finite-window
+observables by functions on sufficiently fine quantized words.
 -/
 
 @[expose] public section
@@ -40,16 +37,14 @@ open scoped BigOperators
 noncomputable section
 
 /-- Choose one point in each nonempty fiber of a finite quantization.
-The surjectivity field makes this choice available even for zero-mass cells.
-Kamae (1973), compact-metric reduction, Section 2.3. -/
+The surjectivity field makes this choice available even for zero-mass cells. -/
 private noncomputable def compactStepRepresentative
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     {P : Measure X} (q : CompactQuantization X P)
     (a : Fin q.size) : X :=
   Classical.choose (q.onto a)
 
-/-- The chosen representative has the requested quantization label.
-Kamae (1973), compact-metric reduction, Section 2.3. -/
+/-- The chosen representative has the requested quantization label. -/
 private theorem compactStepRepresentative_code
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     {P : Measure X} (q : CompactQuantization X P)
@@ -57,16 +52,14 @@ private theorem compactStepRepresentative_code
     q.code (compactStepRepresentative q a) = a := by
   exact Classical.choose_spec (q.onto a)
 
-/-- The set of windows carrying one prescribed finite quantization word.
-Kamae (1973), compact-metric reduction, Section 2.3. -/
+/-- The set of windows carrying one prescribed finite quantization word. -/
 private def compactStepCell
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     {P : Measure X} (q : CompactQuantization X P)
     (r : ℕ) (u : Fin r → Fin q.size) : Set (Fin r → X) :=
   {w | quantizeWindow q w = u}
 
-/-- A quantization cylinder is a finite product of its one-coordinate cells.
-Kamae (1973), compact-metric reduction, Section 2.3. -/
+/-- A quantization cylinder is a finite product of its one-coordinate cells. -/
 private theorem compactStepCell_eq_pi
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     {P : Measure X} (q : CompactQuantization X P)
@@ -77,8 +70,7 @@ private theorem compactStepCell_eq_pi
   simp only [Set.mem_pi, Set.mem_univ, forall_const]
   exact funext_iff
 
-/-- Finite quantization cylinders are measurable.
-Kamae (1973), compact-metric reduction, Section 2.3. -/
+/-- Finite quantization cylinders are measurable. -/
 private theorem compactStepCell_measurable
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     {P : Measure X} (q : CompactQuantization X P)
@@ -91,7 +83,7 @@ private theorem compactStepCell_measurable
   exact q.measurable_code (MeasurableSet.singleton (u j))
 
 /-- The product probability of a quantization cylinder is its finite
-Bernoulli word mass. Kamae (1973), compact-metric reduction, Section 2.3. -/
+Bernoulli word mass. -/
 private theorem compactStepCell_measure_real
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     {P : Measure X} [IsProbabilityMeasure P]
@@ -104,8 +96,7 @@ private theorem compactStepCell_measure_real
     LetterDistribution.wordMass_ofFn, ENNReal.toReal_prod]
 
 /-- Approximate a continuous window observable uniformly by a finite-step
-function on a sufficiently fine member of the nested quantization family.
-Kamae (1973), compact-metric reduction, Section 2.3, pp. 123–124. -/
+function on a sufficiently fine member of the nested quantization family. -/
 theorem compactWindow_approx_step
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X]
@@ -155,8 +146,7 @@ theorem compactWindow_approx_step
   simpa [G, quantizeWindow, Real.dist_eq] using hvalue
 
 /-- Integrating a finite-step window observable against the product law is
-the finite sum of its values weighted by the quantized Bernoulli word mass.
-Kamae (1973), compact-metric reduction, Section 2.3, pp. 123–124. -/
+the finite sum of its values weighted by the quantized Bernoulli word mass. -/
 theorem compactQuantizedStep_integral
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     (P : Measure X) [IsProbabilityMeasure P]

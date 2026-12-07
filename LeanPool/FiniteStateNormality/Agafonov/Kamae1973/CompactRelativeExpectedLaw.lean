@@ -13,13 +13,8 @@ public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.CompactRelativePr
 /-!
 # Expected window averages for relative Bernoulli products
 
-For a fixed finite quantization word, the conditional laws on its cells
-define a product law on each finite window. Averaging these conditional
-expectations along a weighted-normal label sequence converges to the
-unconditional product integral. The proof expands the product measure using
-the finite mixture of conditional cell laws, and then applies the
-finite-alphabet window-average theorem. Kamae (1973), Section 1,
-pp. 123–124.
+These expectation identities express the law of a finite window as a mixture
+of conditional laws. The compact lifting proof uses the finite window-average theorem.
 -/
 
 @[expose] public section
@@ -32,8 +27,7 @@ open MeasureTheory Filter
 open scoped BigOperators Topology BoundedContinuousFunction ENNReal
 
 /-- The product law on a finite window is the mixture of the conditional
-product laws, with weights given by the probabilities of the label words.
-Kamae (1973), Section 1, pp. 123–124. -/
+product laws, with weights given by the probabilities of the label words. -/
 private theorem relativeConditionalProduct_measure_decomposition
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     (P : Measure X) [IsProbabilityMeasure P]
@@ -95,7 +89,7 @@ private theorem relativeConditionalProduct_measure_decomposition
   exact hprod.symm
 
 /-- The finite weighted sum of conditional window expectations is the
-unconditional product integral. Kamae (1973), Section 1, pp. 123–124. -/
+unconditional product integral. -/
 private theorem relativeExpectedWordSum_eq_integral
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]
@@ -162,8 +156,7 @@ private theorem relativeExpectedWordSum_eq_integral
           simp_rw [integral_smul_measure, smul_eq_mul]
 
 /-- Weighted normality of the quantized sequence forces convergence of the
-mean conditional window expectations to the product integral. Kamae (1973),
-Section 1, pp. 123–124. -/
+mean conditional window expectations to the product integral. -/
 theorem relativeExpectedMeans_tendsto
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]

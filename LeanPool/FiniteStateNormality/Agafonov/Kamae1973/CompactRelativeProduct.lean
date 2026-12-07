@@ -14,10 +14,8 @@ public import Mathlib.MeasureTheory.Measure.Map
 /-!
 # Relative Bernoulli products on quantization fibers
 
-The conditional cell laws define a nonstationary product measure realizing
-a prescribed quantized sequence. Its finite-coordinate marginals are the
-corresponding products of conditional cell laws. Kamae (1973), Section 2.3,
-pp. 123–124.
+The compact lifting proof uses the product of the conditional cell laws for
+a prescribed quantized sequence and identifies its finite-window marginals.
 -/
 
 @[expose] public section
@@ -30,7 +28,7 @@ open MeasureTheory
 open scoped BigOperators ENNReal
 
 /-- The nonstationary product of the conditional laws on the prescribed
-quantization cells. Kamae (1973), Section 2.3, pp. 123–124. -/
+quantization cells. -/
 noncomputable def relativeBernoulliMeasure
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     (P : Measure X)
@@ -39,8 +37,7 @@ noncomputable def relativeBernoulliMeasure
   Measure.infinitePi (fun i : ℕ => conditionalCellMeasure P q (y i))
 
 /-- The expected value of a finite-window observable under the product of
-the conditional laws specified by a finite label word. Kamae (1973),
-Section 2.3, pp. 123–124. -/
+the conditional laws specified by a finite label word. -/
 noncomputable def relativeWindowExpectation
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     (P : Measure X)
@@ -107,8 +104,7 @@ private theorem relativeWindowIndexEquiv_val
       rw [hval]
     _ = k.val := hjk
 
-/-- The relative Bernoulli product is a probability measure. Kamae (1973),
-Section 2.3, pp. 123–124. -/
+/-- The relative Bernoulli product is a probability measure. -/
 theorem relativeBernoulli_probability
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     (P : Measure X) [IsProbabilityMeasure P]
@@ -124,8 +120,7 @@ theorem relativeBernoulli_probability
   infer_instance
 
 /-- Almost every sequence under the relative Bernoulli product has exactly
-the prescribed quantization code. Kamae (1973), Section 2.3,
-pp. 123–124. -/
+the prescribed quantization code. -/
 theorem relativeBernoulli_exact_code_ae
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     (P : Measure X) [IsProbabilityMeasure P]
@@ -168,8 +163,7 @@ theorem relativeBernoulli_exact_code_ae
   exact hω i
 
 /-- The finite-window marginal of the relative Bernoulli product is the
-product of the corresponding conditional cell laws. Kamae (1973),
-Section 2.3, pp. 123–124. -/
+product of the corresponding conditional cell laws. -/
 theorem relativeWindow_integral
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]

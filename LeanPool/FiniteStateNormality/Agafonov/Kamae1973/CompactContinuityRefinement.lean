@@ -15,12 +15,8 @@ public import Mathlib.MeasureTheory.MeasurableSpace.Instances
 /-!
 # Common refinements of continuity quantizations
 
-The common refinement of two finite continuity quantizations is obtained by
-intersecting their fibers and retaining exactly the nonempty intersections.
-The resulting finite code is surjective, its fibers still have null
-frontiers, and it inherits the mesh and nontriviality properties of the
-appropriate input partition. This is the refinement step in Kamae (1973),
-compact-metric reduction, Section 3.2, pp. 123–124.
+The compact-alphabet formalization constructs common refinements that preserve
+continuity and positive cell masses when refining the input partition.
 -/
 
 @[expose] public section
@@ -35,7 +31,7 @@ open scoped BigOperators
 noncomputable section
 
 /-- A quantization refines another when its labels determine the coarser
-labels. Kamae (1973), compact-metric reduction, Section 3.2. -/
+labels. -/
 def QuantizationRefines
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     {P : Measure X}
@@ -82,8 +78,7 @@ private theorem exists_positive_common_cell
 
 /-- Any two finite continuity quantizations admit a common finite continuity
 refinement. The refinement inherits the mesh estimate from its first input
-and preserves two positive cells whenever that input has them. Kamae (1973),
-compact-metric reduction, Section 3.2, pp. 123–124. -/
+and preserves two positive cells whenever that input has them. -/
 theorem exists_common_continuity_refinement
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     {P : Measure X}

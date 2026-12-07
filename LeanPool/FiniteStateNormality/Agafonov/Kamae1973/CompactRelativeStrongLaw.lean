@@ -14,11 +14,8 @@ public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.SquareTimeInterpo
 /-!
 # Strong law for centered relative windows
 
-Under the relative Bernoulli measure, the Cesàro averages of centered
-relative windows tend to zero almost surely along all times. The square-time
-law and the uniform bound on centered windows give this through the
-deterministic interpolation from square times to all times.
-Kamae (1973), Section 1, pp. 123–124.
+The compact lifting proof extends convergence of centered relative averages
+from square times to all times.
 -/
 
 @[expose] public section
@@ -31,8 +28,7 @@ open MeasureTheory Filter
 open scoped Topology
 
 /-- Almost surely under the relative Bernoulli measure, the averages of the
-centered relative windows tend to zero. Kamae (1973), Section 1,
-pp. 123–124. -/
+centered relative windows tend to zero. -/
 theorem relativeCenteredAverage_ae
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]

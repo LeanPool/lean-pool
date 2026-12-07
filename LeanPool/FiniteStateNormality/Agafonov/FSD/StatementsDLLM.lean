@@ -811,8 +811,10 @@ def compressorGamblerAlignedStatement : Prop :=
         (w.length : ℝ) / (k : ℝ) * C.blockPenalty k) ≤ (G.capital w : ℝ)
 
 open Classical in
-/-- The capital lower bound for every word with the stated logarithmic penalty
-(Dai et al., 2004, Lemma 7.7). -/
+/-- The corrected capital lower bound in Dai et al. (2004), Lemma 7.7.
+The proof derives the lower bound, with the logarithmic penalty and its additive constant.
+The upstream erratum records the reversal in the printed statement.
+<https://github.com/xiangyazi24/finite-state-randomness-public/blob/2613439/docs/ERRATA.md> -/
 def compressorGamblerBoundStatement : Prop :=
   ∀ (C : Compressor) (k : ℕ) (hk : 0 < k) (G : Gambler),
     CompressorGamblerSpec C k hk G → C.IL → ∀ w : Word,

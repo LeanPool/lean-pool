@@ -17,10 +17,8 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 /-!
 # A square-time strong law from a second-moment estimate
 
-A linear second-moment bound implies almost-sure convergence of the averages
-along square times. The proof uses Chebyshev's inequality, the first
-Borel–Cantelli lemma, and the density of square times (Kamae (1973),
-Section 1, pp. 123–124).
+The formalization combines a second-moment bound with Chebyshev's inequality
+and Borel–Cantelli to obtain convergence along square times.
 -/
 
 @[expose] public section
@@ -200,7 +198,7 @@ private theorem tendsto_zero_of_reciprocal_bounds
 
 /-- A linear second-moment bound gives almost-sure convergence of the
 averages along square times. The proof is Chebyshev's inequality followed
-by the first Borel–Cantelli lemma (Kamae (1973), Section 1, pp. 123–124). -/
+by the first Borel–Cantelli lemma. -/
 theorem ae_tendsto_div_sq_of_secondMoment_le
     {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω)

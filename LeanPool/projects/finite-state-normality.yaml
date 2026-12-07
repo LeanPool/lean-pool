@@ -22,8 +22,8 @@ status: verified
 provenance: AI
 provenance_evidence: >-
   Xiang Huang describes his proof production as AI-driven at
-  https://xianghuang.org/ai-math/. The upstream release and its paper catalogue
-  identify Huang as the formalization author and attribute the original mathematics.
+  https://xianghuang.org/ai-math/. The pinned upstream release identifies
+  Huang as the author of the Lean formalization.
 main_declarations:
 - Agafonov.weighted_agafonov
 - Agafonov.kamae_weiss_uniform
@@ -54,9 +54,11 @@ main_results:
     preserves normality over a finite uniform alphabet of size at least two
     when the positions it selects from the input have positive lower density.
   source_ref: >-
-    Kamae and Weiss, Normal numbers and selection rules (1975), pp. 101–102,
-    https://link.springer.com/article/10.1007/BF02760789. See also Huang and
-    Mayordomo, Selection and Agafonov's theorem (December 2026), Theorem 6.3.
+    Huang and Mayordomo, Selection and Agafonov's theorem (December 2026),
+    Theorem 6.3, https://xianghuang.org/mypages/notes/files/afgonov.pdf#page=16,
+    states the finite uniform alphabet version proved here. Kamae and Weiss,
+    Normal numbers and selection rules (1975), pp. 101–102, gives the binary
+    statement, https://link.springer.com/article/10.1007/BF02760789.
 - declaration: Agafonov.Kamae1973.theorem4
   informal: >-
     Under a non-point-mass law on a finite alphabet and the linear growth bound

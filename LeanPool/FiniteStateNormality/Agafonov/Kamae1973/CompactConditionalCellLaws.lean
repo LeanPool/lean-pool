@@ -13,12 +13,8 @@ public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.CompactNormalityR
 /-!
 # Conditional laws on finite quantization cells
 
-Each cell of a finite quantization carries its normalized restriction of the
-ambient probability measure when that cell has positive mass. A zero-mass
-cell is assigned a Dirac probability at a chosen point of that nonempty
-fiber. These conditional laws are supported on their cells and reconstruct
-the original measure as a finite mixture. This is the conditional-cell step
-in Kamae (1973), compact-metric reduction, Section 2.3, pp. 123–124.
+The compact-alphabet formalization uses these conditional laws on quantization
+cells to decompose the original law into a finite mixture.
 -/
 
 @[expose] public section
@@ -32,16 +28,14 @@ open scoped ENNReal
 open scoped BigOperators
 
 /-- Choose a point in each fiber of a finite quantization.
-Surjectivity guarantees a representative even for a zero-mass cell.
-Kamae (1973), compact-metric reduction, Section 2.3, pp. 123–124. -/
+Surjectivity guarantees a representative even for a zero-mass cell. -/
 noncomputable def quantizationFiberPoint
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     {P : Measure X} (q : CompactQuantization X P)
     (a : Fin q.size) : X :=
   Classical.choose (q.onto a)
 
-/-- The chosen representative has the prescribed quantization label.
-Kamae (1973), compact-metric reduction, Section 2.3, pp. 123–124. -/
+/-- The chosen representative has the prescribed quantization label. -/
 theorem quantizationFiberPoint_code
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     {P : Measure X} (q : CompactQuantization X P)
@@ -52,8 +46,7 @@ theorem quantizationFiberPoint_code
 /-- The conditional probability carried by one quantization cell.
 Positive-mass cells receive the normalized restriction of the original
 measure; zero-mass cells receive a Dirac probability at their chosen
-representative. Kamae (1973), compact-metric reduction, Section 2.3,
-pp. 123–124. -/
+representative. -/
 noncomputable def conditionalCellMeasure
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     (P : Measure X)
@@ -102,8 +95,7 @@ private theorem conditionalCell_iUnion_eq_univ
 
 /-- Every conditional cell law is a probability measure. In the zero-mass
 case this is the probability property of a Dirac measure; otherwise it is
-the normalization identity for the restricted measure. Kamae (1973),
-compact-metric reduction, Section 2.3, pp. 123–124. -/
+the normalization identity for the restricted measure. -/
 theorem conditionalCellMeasure_probability
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     (P : Measure X) [IsProbabilityMeasure P]
@@ -123,8 +115,7 @@ theorem conditionalCellMeasure_probability
 
 /-- A conditional cell law gives zero mass to the complement of its cell.
 For zero-mass cells this follows from the chosen representative; for
-positive-mass cells it follows from restriction. Kamae (1973),
-compact-metric reduction, Section 2.3, pp. 123–124. -/
+positive-mass cells it follows from restriction. -/
 theorem conditionalCellMeasure_support
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     (P : Measure X)
@@ -149,8 +140,7 @@ theorem conditionalCellMeasure_support
 
 /-- Weighting a conditional cell law by the mass of its cell recovers the
 restriction of the original measure to that cell. This identity includes
-zero-mass cells. Kamae (1973), compact-metric reduction, Section 2.3,
-pp. 123–124. -/
+zero-mass cells. -/
 private theorem conditionalCellMeasure_weighted_eq_restrict
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     (P : Measure X) [IsProbabilityMeasure P]
@@ -181,8 +171,7 @@ private theorem conditionalCellMeasure_weighted_eq_restrict
 
 /-- The original probability measure is the finite mixture of its
 conditional cell laws, weighted by the masses of the quantization cells.
-The proof uses the measurable disjoint partition into fibers. Kamae (1973),
-compact-metric reduction, Section 2.3, pp. 123–124. -/
+The proof uses the measurable disjoint partition into fibers. -/
 theorem conditionalCellMeasure_mixture
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     (P : Measure X) [IsProbabilityMeasure P]

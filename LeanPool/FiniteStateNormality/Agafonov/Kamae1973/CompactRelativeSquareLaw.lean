@@ -14,10 +14,8 @@ public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.SquareTimeStrongL
 /-!
 # Almost-sure square-time cancellation of centered relative windows
 
-The linear second-moment estimate for centered finite windows implies that
-their partial sums, divided by square time, converge to zero almost surely.
-The probabilistic step is the square-time strong law of Kamae (1973),
-Section 1, pp. 123–124.
+The compact lifting proof controls centered relative window sums along square
+times using the linear second-moment bound.
 -/
 
 @[expose] public section
@@ -101,8 +99,7 @@ private theorem relativeCenteredFiniteSum_square_integrable
   simpa [S, μ, pow_two] using hmul
 
 /-- Almost surely, centered relative-window sums divided by square time
-converge to zero. This is the square-time consequence of the linear
-second-moment bound in Kamae (1973), Section 1, pp. 123–124. -/
+converge to zero. -/
 theorem relativeCenteredSquareAverage_ae
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]

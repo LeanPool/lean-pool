@@ -16,12 +16,8 @@ public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 /-!
 # Variance bounds for centered conditional windows
 
-For the nonstationary relative Bernoulli product, centered observables of
-disjoint windows are independent and have mean zero. Only overlapping
-windows can contribute to the second moment of a finite sum. Since each
-continuous observable is bounded on the compact finite-window space, the
-number of overlapping pairs gives a linear second-moment bound. This is
-Kamae (1973), Section 1, pp. 123–124.
+The compact lifting proof derives a linear second-moment bound for centered
+relative windows by counting overlapping pairs.
 -/
 
 @[expose] public section
@@ -34,7 +30,7 @@ open MeasureTheory ProbabilityTheory
 open scoped BigOperators Topology ProbabilityTheory
 
 /-- The centered value of a finite-window observable under the relative
-Bernoulli product. Kamae (1973), Section 1, pp. 123–124. -/
+Bernoulli product. -/
 noncomputable def centeredRelativeWindow
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     (P : Measure X)
@@ -204,8 +200,7 @@ theorem centeredRelativeWindow_uniformBound
   ⟨2 * ‖relativeWindowBoundedFunction r F hF‖, by positivity,
     fun i ω => centeredRelativeWindow_abs_le P q y r F hF i ω⟩
 
-/-- Centering subtracts exactly the expectation of a finite window.
-Kamae (1973), Section 1, pp. 123–124. -/
+/-- Centering subtracts exactly the expectation of a finite window. -/
 theorem centeredRelativeWindow_mean_zero
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]
@@ -365,8 +360,7 @@ private theorem centeredRelativeWindow_indepFun
     indep_of_indep_of_le hBlock hleftLe hrightLe
   exact (IndepFun_iff_Indep _ _ μ).2 hIndepScalars
 
-/-- Centered observables of disjoint windows have zero covariance. Kamae
-(1973), Section 1, pp. 123–124. -/
+/-- Centered observables of disjoint windows have zero covariance. -/
 theorem centeredRelativeWindow_covariance_zero
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]
@@ -531,8 +525,7 @@ private theorem centeredRelativeWindow_pair_integral_le
       exact hcov.le
 
 /-- The sum of the centered windows has a second moment bounded linearly
-in the number of starting positions. Kamae (1973), Section 1,
-pp. 123–124. -/
+in the number of starting positions. -/
 theorem relativeCenteredSum_secondMoment_le
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]

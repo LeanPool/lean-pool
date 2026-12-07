@@ -13,12 +13,8 @@ public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.CompactCountableW
 /-!
 # Relative Bernoulli lifting to compact normality
 
-A weighted-normal finite code determines the expected averages of every
-continuous finite-window observable under the relative Bernoulli product.
-The centered-window strong law then gives almost-sure convergence, first
-on a countable dense family and then on all continuous observables by
-uniform approximation. This is the relative lifting argument in
-Kamae (1973), Section 1, pp. 123–124.
+The compact-alphabet formalization lifts a weighted-normal quantized sequence
+using the relative Bernoulli product and finite-window approximation.
 -/
 
 @[expose] public section
@@ -189,7 +185,7 @@ private theorem relativeLift_integral_abs_sub_le
 
 /-- Every continuous finite-window observable converges almost surely under
 the relative Bernoulli product when the prescribed finite code is weighted
-normal. Kamae (1973), Section 1, pp. 123–124. -/
+normal. -/
 theorem relativeBernoulli_ae_compactNormal
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]
@@ -372,8 +368,7 @@ theorem relativeBernoulli_ae_compactNormal
   simpa [Real.dist_eq] using hfinal
 
 /-- A weighted-normal finite quantization has a compact-normal lift whose
-quantization is exactly the prescribed sequence. Kamae (1973), Section 2.3,
-pp. 123–124. -/
+quantization is exactly the prescribed sequence. -/
 theorem exists_compactNormal_lift_of_quantization
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]

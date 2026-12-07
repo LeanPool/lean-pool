@@ -14,7 +14,7 @@ public import LeanPool.FiniteStateNormality.Agafonov.Becher.A3TheoremTwoHolds
 # Independence across alphabets and partial transition tables
 
 Álvarez, Becher and Carton, *Finite-state independence and normal
-sequences*, Theorems 1–2, Lemmas 7, 9, 10 and 13, and Proposition 14.
+sequences*, Theorems 1–2, Lemmas 7, 9, and 13, and Proposition 14.
 -/
 
 @[expose] public section
@@ -41,13 +41,6 @@ def mixedAlphabetSelectionStatement : Prop :=
       ∀ q : ℕ, ∀ S : Agafonov.Selector (Fin b) (Fin q),
         ∀ z : ℕ → Fin b, S.InfiniteOutput y → S.Produces y z →
           TypedIndependent ha hb x z
-
-/-- The wording of Theorem 2 with every nonempty finite alphabet.
-The one-letter case is obstructed by the nonzero plain ratio in Definition 5. -/
-def nonemptyAlphabetIndependentPairStatement : Prop :=
-  ∀ a : ℕ, 0 < a → ∃ x y : ℕ → Fin a,
-    Computable (fun i => (x i).val) ∧ Computable (fun i => (y i).val) ∧
-      IsNormal x ∧ IsNormal y ∧ FSIndependent x y
 
 /-- The algorithm-existence conclusion of Theorem 2 for alphabets with at least two letters. -/
 def computableIndependentPairStatement : Prop :=
@@ -148,17 +141,6 @@ theorem not_unrestrictedLookaheadConnectivity :
       u u (0, u, u) (0, u, v)
   have huv := congrFun (hstay hr) (0 : Fin 1)
   exact (by decide : (0 : Fin 2) ≠ 1) huv
-
-/-- Lemma 10 under the componentwise stationary-weight convention of Section 3.1. -/
-def unrestrictedLookaheadWeightStatement : Prop :=
-  ∀ a b : ℕ, 0 < a → 0 < b → ∀ q k l : ℕ,
-    ∀ (hk : 0 < k) (hl : 0 < l) (M : CompleteDriver a b (Fin q)),
-      M.StronglyConnected →
-      ∀ (u : Fin k → Fin a) (v : Fin l → Fin b)
-        (π : Fin q → ℝ) (ls : BufferedState a b k l (Fin q) → ℝ),
-        M.ComponentLaw Set.univ π →
-        (fullBuffer M hk hl u v).ComponentWeight ls →
-        ∀ s, ls s = π s.1 / ((a : ℝ)^k * (b : ℝ)^l)
 
 /-- Lemma 13's existence and uniqueness claim for partial shufflers. -/
 def partialShufflerInverseTraceStatement : Prop :=

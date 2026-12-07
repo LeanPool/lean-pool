@@ -16,9 +16,8 @@ public import Mathlib.Topology.Algebra.Order.Field
 /-!
 # Interpolation from square-time averages
 
-A uniform bound on the terms lets convergence of Cesàro averages along square
-times extend to all times. This is the interpolation step in Kamae (1973),
-Section 1, pp. 123–124.
+The formalization uses deterministic interpolation to extend convergence
+from square times to all times.
 -/
 
 @[expose] public section
@@ -47,8 +46,7 @@ private theorem sqrt_tail_length (N : ℕ) :
   sqrt_remainder_le N
 
 /-- The average up to N is bounded by the average up to the preceding
-square plus the contribution of the short remaining interval. Kamae (1973),
-Section 1, pp. 123–124. -/
+square plus the contribution of the short remaining interval. -/
 theorem abs_avg_le_sqrtAvg_add
     {u : ℕ → ℝ} {B : ℝ} (hB : ∀ n, |u n| ≤ B)
     (N : ℕ) (hk : 0 < Nat.sqrt N) :
@@ -144,8 +142,7 @@ theorem abs_avg_le_sqrtAvg_add
           simp [k, m]
 
 /-- If the Cesàro averages converge to zero along square times, then a
-uniform bound on the terms implies convergence along all times. Kamae
-(1973), Section 1, pp. 123–124. -/
+uniform bound on the terms implies convergence along all times. -/
 theorem tendsto_avg_of_tendsto_avg_sq
     {u : ℕ → ℝ} {B : ℝ}
     (hB : ∀ n, |u n| ≤ B)

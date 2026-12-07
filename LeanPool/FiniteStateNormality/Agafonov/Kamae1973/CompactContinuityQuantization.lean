@@ -22,12 +22,8 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 /-!
 # Finite continuity quantizations of compact metric probability spaces
 
-A non-Dirac probability measure on a compact metric space admits arbitrarily
-fine finite Borel partitions whose fibers are nonempty and have null
-topological frontiers. The construction keeps a positive-mass split and
-reindexes the finitely many realized membership signatures.
-This is the continuity-partition construction in the compact-metric reduction
-of Kamae (1973), Theorem 4, Section 3.2.
+The compact-alphabet formalization uses finite partitions with null frontiers
+and small cells to approximate continuous observables.
 -/
 
 @[expose] public section
@@ -341,8 +337,7 @@ private theorem exists_quantization_of_finite_continuity_cover
 
 /-- Every non-Dirac compact metric probability law has a fine finite
 continuity quantization with at least two positive-mass cells, including
-nonempty zero-mass fibers. Kamae (1973), compact-metric reduction,
-Section 3.2. -/
+nonempty zero-mass fibers. -/
 theorem exists_fine_continuity_quantization
     {X : Type*} [MetricSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X]

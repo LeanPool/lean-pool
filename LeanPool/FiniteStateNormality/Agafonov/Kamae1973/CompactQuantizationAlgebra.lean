@@ -13,10 +13,8 @@ public import LeanPool.FiniteStateNormality.Agafonov.Kamae1973.CompactQuantizati
 /-!
 # Algebra of finite quantizations
 
-A finite quantization acts coordinatewise on sequences and finite windows.
-It commutes definitionally with taking selected subsequences and with
-extracting finite windows. These identities are the algebraic bridge used
-in the compact-metric reduction of Kamae (1973), Section 3.2.
+These identities commute coordinatewise quantization with selection and finite
+windows. They connect the finite and compact formulations of Kamae's Theorem 4.
 -/
 
 @[expose] public section
@@ -27,26 +25,22 @@ namespace Agafonov.Kamae1973
 
 open MeasureTheory
 
-/-- Apply a finite continuity quantization to every coordinate of a sequence.
-This is the symbolic coding used in the compact-metric reduction of
-Kamae (1973), Section 3.2. -/
+/-- Apply a finite continuity quantization to every coordinate of a sequence. -/
 def quantizeSequence
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     {P : Measure X} (q : CompactQuantization X P)
     (ξ : ℕ → X) : ℕ → Fin q.size :=
   fun i => q.code (ξ i)
 
-/-- Apply a finite continuity quantization to a finite word, coordinatewise.
-This is the finite-window coding in Kamae (1973), Section 3.2. -/
+/-- Apply a finite continuity quantization to a finite word, coordinatewise. -/
 def quantizeWindow
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     {P : Measure X} (q : CompactQuantization X P)
     {r : ℕ} (w : Fin r → X) : Fin r → Fin q.size :=
   fun i => q.code (w i)
 
-/-- The coordinatewise code of a sequence is measurable. This is needed to
-push product measures through finite quantizations in Kamae (1973),
-Section 3.2. -/
+/-- The coordinatewise code of a sequence is measurable, so product measures
+can be pushed through finite quantizations. -/
 theorem quantizeSequence_measurable
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     {P : Measure X} (q : CompactQuantization X P) :
@@ -55,9 +49,7 @@ theorem quantizeSequence_measurable
   intro i
   exact q.measurable_code.comp (measurable_pi_apply i)
 
-/-- Coordinatewise quantization commutes with selecting a subsequence.
-This is the algebraic identity used in the compact-metric reduction of
-Kamae (1973), Section 3.2. -/
+/-- Coordinatewise quantization commutes with selecting a subsequence. -/
 theorem quantizeSequence_selection
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     {P : Measure X} (q : CompactQuantization X P)
@@ -67,8 +59,7 @@ theorem quantizeSequence_selection
   rfl
 
 /-- Quantizing a compact window is the same as taking the corresponding
-window of the quantized sequence. This is the finite-coordinate identity
-used in Kamae (1973), Section 3.2. -/
+window of the quantized sequence. -/
 theorem quantizeWindow_compactWindow
     {X : Type*} [MetricSpace X] [MeasurableSpace X]
     {P : Measure X} (q : CompactQuantization X P)
