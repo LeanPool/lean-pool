@@ -168,10 +168,11 @@ theorem latticeTimeConstant_toVertex (z : ℤ × ℤ) :
   push_cast
   rfl
 
-/-- **The shape norm and the radial limits.** Under A1 there is a norm `μ` on the plane such that
-for every `z ∈ ℤ²`, almost surely `T(0, n z) / n → μ(z)`. -/
-theorem exists_planeNorm_ae_tendsto [IsProbabilityMeasure P] [IsProbabilityMeasure F]
-    (hP : IsIIDWeights P F) (hF : ∀ x, F {x} = 0)
+/-- A deterministic norm with almost sure radial limits for
+i.i.d. weights with a subcritical zero atom. -/
+theorem exists_planeNorm_ae_tendsto_of_subcritical [IsProbabilityMeasure P] [IsProbabilityMeasure F]
+    (hP : IsIIDWeights P F)
+    (h0 : F {0} < ENNReal.ofReal (CurvatureVariance.bondCriticalProb 1))
     (hA : ∫⁻ ω, (minEdge ω : ℝ≥0∞) ^ 2 ∂P < ∞) :
     ∃ μ : PlaneNorm, ∀ z : ℤ × ℤ, ∀ᵐ ω ∂P,
       Tendsto (fun n : ℕ ↦ (passageTime ω 0 (n • z) : ℝ) / n) atTop (𝓝 (μ.1 (toPlane z))) := by
@@ -185,7 +186,6 @@ theorem exists_planeNorm_ae_tendsto [IsProbabilityMeasure P] [IsProbabilityMeasu
   have hI : ∀ u v : CurvatureVariance.Vertex 1,
       Integrable (fun ω ↦ (CurvatureVariance.passageTime ω u v : ℝ)) P' :=
     integrable_map_passageTime hP hA
-  have h0 := Bridge.singleton_lt_bondCriticalProb_of_forall_eq_zero F hF
   have hK : CurvatureVariance.Infra.FPP.KestenEstimate 1 F :=
     CurvatureVariance.measure_exists_isPath_walkCost_lt_le le_rfl F h0
   obtain ⟨a, c, ha, hc, hcheap⟩ := CurvatureVariance.Infra.FPP.KestenEstimate.exists_cheapPaths hK
@@ -214,5 +214,14 @@ theorem exists_planeNorm_ae_tendsto [IsProbabilityMeasure P] [IsProbabilityMeasu
   · simp only
     rw [hval]
     exact ae_tendsto_passageTime_div hP hz (integrable_passageTime hP hA 0 z)
+
+/-- Almost sure radial limits for i.i.d. atomless weights. -/
+theorem exists_planeNorm_ae_tendsto [IsProbabilityMeasure P] [IsProbabilityMeasure F]
+    (hP : IsIIDWeights P F) (hF : ∀ x, F {x} = 0)
+    (hA : ∫⁻ ω, (minEdge ω : ℝ≥0∞) ^ 2 ∂P < ∞) :
+    ∃ μ : PlaneNorm, ∀ z : ℤ × ℤ, ∀ᵐ ω ∂P,
+      Tendsto (fun n : ℕ ↦ (passageTime ω 0 (n • z) : ℝ) / n) atTop (𝓝 (μ.1 (toPlane z))) :=
+  exists_planeNorm_ae_tendsto_of_subcritical hP
+    (Bridge.singleton_lt_bondCriticalProb_of_forall_eq_zero F hF) hA
 
 end AhlbergHoffman.Shape

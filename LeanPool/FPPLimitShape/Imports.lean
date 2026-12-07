@@ -90,7 +90,6 @@ public import LeanPool.FPPLimitShape.CurvatureVariance.Infra.FPP.Hypotheses
 public import LeanPool.FPPLimitShape.CurvatureVariance.Infra.FPP.Lattice
 public import LeanPool.FPPLimitShape.CurvatureVariance.Infra.FPP.MeanBasic
 public import LeanPool.FPPLimitShape.CurvatureVariance.Infra.FPP.MeanDefs
-public import LeanPool.FPPLimitShape.CurvatureVariance.Infra.FPP.MeanSkeleton
 public import LeanPool.FPPLimitShape.CurvatureVariance.Infra.FPP.Model
 public import LeanPool.FPPLimitShape.CurvatureVariance.Infra.FPP.TimeConstantLimit
 public import LeanPool.FPPLimitShape.CurvatureVariance.Infra.FPP.TimeConstantNorm

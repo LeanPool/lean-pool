@@ -18,7 +18,6 @@ Throughout, `μ : Seminorm ℝ (EuclideanSpace ℝ (Fin 2))` is a seminorm on th
 
 * `IsSupporting μ ρ`: the continuous linear functional `ρ` is at most `1` on `B` and equal to `1`
   at a point of `∂B`.
-* `IsTangent μ ρ`: moreover `ρ` is the only such functional at that point.
 * `contactArc μ ρ = {x | ‖x‖ = 1 ∧ μ x = ρ x}`: the radial image of the contact face.
 * `IsSupportAt μ ρ x`: `ρ ≤ 1` on `B` and `ρ x = μ x`.
 
@@ -38,14 +37,6 @@ def IsSupporting (μ : Seminorm ℝ (EuclideanSpace ℝ (Fin 2)))
     (ρ : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ) : Prop :=
   ∃ p : EuclideanSpace ℝ (Fin 2), μ p = 1 ∧ ρ p = 1 ∧
     ∀ q : EuclideanSpace ℝ (Fin 2), μ q ≤ 1 → ρ q ≤ 1
-
-/-- `ρ` is the unique supporting functional of the unit ball of `μ` at some boundary point. -/
-def IsTangent (μ : Seminorm ℝ (EuclideanSpace ℝ (Fin 2)))
-    (ρ : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ) : Prop :=
-  ∃ p : EuclideanSpace ℝ (Fin 2), μ p = 1 ∧ ρ p = 1 ∧
-    (∀ q : EuclideanSpace ℝ (Fin 2), μ q ≤ 1 → ρ q ≤ 1) ∧
-    ∀ σ : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ,
-      (σ p = 1 ∧ ∀ q : EuclideanSpace ℝ (Fin 2), μ q ≤ 1 → σ q ≤ 1) → σ = ρ
 
 /-- The contact arc `{x ∈ S¹ : μ x = ρ x}`. -/
 def contactArc (μ : Seminorm ℝ (EuclideanSpace ℝ (Fin 2)))

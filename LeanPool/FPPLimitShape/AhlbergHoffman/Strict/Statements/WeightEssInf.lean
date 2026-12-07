@@ -13,8 +13,8 @@ public import LeanPool.FPPLimitShape.AhlbergHoffman.Statements.IsIIDWeights
 /-!
 # `weightEssInf`
 
-Author-approved statement surface (S2); theorem goals remain unproved.
-Source: proof.md:13-19 (essential infimum).
+For a probability law on finite nonnegative weights, the essential infimum is
+the supremum of the lower interval endpoints with zero mass.
 -/
 
 @[expose] public section

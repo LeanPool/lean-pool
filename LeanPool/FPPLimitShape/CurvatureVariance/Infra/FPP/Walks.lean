@@ -52,6 +52,13 @@ variable {m : ℕ} (ω : Config m) {u v w : Vertex m}
     walkCost ω (p.append q) = walkCost ω p + walkCost ω q := by
   simp only [walkCost, SimpleGraph.Walk.darts_append, List.map_append, List.sum_append]
 
+/-- Cost splits along `take`/`drop`. -/
+theorem walkCost_take_add_drop (p : (latticeGraph m).Walk u v)
+    (n : ℕ) : walkCost ω (p.take n) + walkCost ω (p.drop n) = walkCost ω p := by
+  unfold walkCost
+  rw [SimpleGraph.Walk.darts_take, SimpleGraph.Walk.darts_drop, ← List.sum_append,
+    ← List.map_append, List.take_append_drop]
+
 /-- Reversal preserves cost because edge weights are unoriented. -/
 @[simp] theorem walkCost_reverse (p : (latticeGraph m).Walk u v) :
     walkCost ω p.reverse = walkCost ω p := by

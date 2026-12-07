@@ -385,12 +385,13 @@ theorem ae_tendsto_density_colGood [IsProbabilityMeasure P] [IsProbabilityMeasur
   refine hω.congr fun n ↦ ?_
   simp only [birkhoffAverage, birkhoffSum, smul_eq_mul, iterate_shift_eq]
 
-/-- **The shape theorem** for i.i.d. weights with a continuous law and `E Y² < ∞`. -/
-theorem exists_isShapeNorm_of_iid [IsProbabilityMeasure P] [IsProbabilityMeasure F]
-    (hP : IsIIDWeights P F) (hF : ∀ x, F {x} = 0)
+/-- The uniform shape theorem for i.i.d. weights whose mass at zero is subcritical. -/
+theorem exists_isShapeNorm_of_subcritical [IsProbabilityMeasure P] [IsProbabilityMeasure F]
+    (hP : IsIIDWeights P F)
+    (h0 : F {0} < ENNReal.ofReal (CurvatureVariance.bondCriticalProb 1))
     (hA : ∫⁻ ω, (minEdge ω : ℝ≥0∞) ^ 2 ∂P < ∞) :
     ∃ μ : PlaneNorm, IsShapeNorm P μ := by
-  obtain ⟨μ, hμ⟩ := exists_planeNorm_ae_tendsto hP hF hA
+  obtain ⟨μ, hμ⟩ := exists_planeNorm_ae_tendsto_of_subcritical hP h0 hA
   obtain ⟨κ, hκ1, hθ, hcol⟩ := exists_rate hP hA
   have hκ : (0 : ℝ≥0) < κ := by exact_mod_cast hκ1
   obtain ⟨A, hA0, hAμ⟩ := Convex.exists_le_mul_norm μ.1
@@ -416,6 +417,14 @@ theorem exists_isShapeNorm_of_iid [IsProbabilityMeasure P] [IsProbabilityMeasure
   by_contra hk'
   rw [Set.indicator_of_notMem hk'] at hk
   exact lt_irrefl _ hk
+
+/-- The uniform shape theorem for i.i.d. atomless weights. -/
+theorem exists_isShapeNorm_of_iid [IsProbabilityMeasure P] [IsProbabilityMeasure F]
+    (hP : IsIIDWeights P F) (hF : ∀ x, F {x} = 0)
+    (hA : ∫⁻ ω, (minEdge ω : ℝ≥0∞) ^ 2 ∂P < ∞) :
+    ∃ μ : PlaneNorm, IsShapeNorm P μ :=
+  exists_isShapeNorm_of_subcritical hP
+    (Bridge.singleton_lt_bondCriticalProb_of_forall_eq_zero F hF) hA
 
 /-- **The shape theorem under A1.** -/
 theorem exists_isShapeNorm (P : Measure Config) [IsProbabilityMeasure P]

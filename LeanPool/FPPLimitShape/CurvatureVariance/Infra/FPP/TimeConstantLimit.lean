@@ -7,7 +7,7 @@ module
 
 public import LeanPool.FPPLimitShape.CurvatureVariance.Infra.FPP.MeanBasic
 public import Mathlib.Analysis.Subadditive
-import LeanPool.FPPLimitShape.CurvatureVariance.Infra.FPP.MeanSkeleton
+import LeanPool.FPPLimitShape.CurvatureVariance.Infra.FPP.Walks
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecificLimits.Basic

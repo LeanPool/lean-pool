@@ -31,17 +31,25 @@ main_declarations:
 main_results:
   - declaration: AhlbergHoffman.exists_isShapeNorm_of_atom_lt_half
     informal: >-
-      If the weight law assigns less than half its mass to its essential infimum
-      and the minimum of the four incident weights has finite second moment,
-      there is a norm giving the almost sure uniform passage-time asymptotics.
+      For independent, identically distributed nonnegative edge weights on the square
+      lattice, assume that their common law assigns less than half its mass to its
+      essential infimum and the minimum of the four weights incident to the origin
+      has finite second moment. Then there is a deterministic norm on the plane such
+      that, almost surely, the absolute difference between passage time from the
+      origin and the norm at a lattice point, divided by its Euclidean distance
+      from the origin, tends to zero uniformly as that distance tends to infinity.
     source_ref: "Armstrong–Bou-Rabee, Part I, Sections 1–2, (1.2)."
   - declaration: AhlbergHoffman.Strict.Shape.exists_isShapeNorm_of_iid
     informal: >-
-      The same shape conclusion holds if the mass at zero instead lies below
-      the bond percolation critical probability.
+      For independent, identically distributed nonnegative edge weights on the square
+      lattice with a finite second moment for the minimum of the four weights
+      incident to the origin, the same uniform shape limit holds if the common
+      law's mass at zero is below the lattice's bond percolation critical probability.
     source_ref: "Auffinger–Damron–Hanson, arXiv:1511.03262v2, Theorem 2.16, as cited in the source paper."
   - declaration: AhlbergHoffman.isShapeNorm_unique
-    informal: Any two norms satisfying the shape theorem for the same measure are equal.
+    informal: >-
+      Any two norms satisfying the almost sure passage-time asymptotic for the same
+      probability measure on configurations are equal.
     source_ref: "Armstrong–Bou-Rabee, Part I, Section 2, paragraph following (1.2)."
 msc:
   - '60K35'

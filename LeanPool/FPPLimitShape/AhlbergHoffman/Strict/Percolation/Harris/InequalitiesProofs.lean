@@ -15,9 +15,6 @@ module
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Data.ZMod.Basic
-public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-public import Mathlib.LinearAlgebra.Matrix.Rank
-public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 public import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 public import LeanPool.FPPLimitShape.AhlbergHoffman.Strict.Percolation.Harris.HarrisInequality
@@ -86,91 +83,5 @@ theorem harris_fkg_lower (G : SimpleGraph V) (p : unitInterval) {A B : Set (Bond
     probReal_compl_eq_one_sub (hAm.union hBm)] at h
   have hu := measureReal_union_add_inter hBm (μ := bondPercolation G p) (s := A)
   nlinarith [hu, h]
-
-open Finset Function
-
-/-! ### The BK inequality on the weighted discrete cube -/
-
-section Cube
-
-variable {α : Type*} [Fintype α] [DecidableEq α]
-
-section Coupling
-
-/-! The coupled events `E_S` of the BK coupling proof on two copies `(x, y)` of the cube `α → Bool`
- (Grimmett, *Probability on Graphs* (2018), proof of Thm. 4.17, events `Â_j ∘ B̂`; Grimmett,
- *Percolation* (1999), proof of Thm. (2.12), events `A' ∘ B'_k`): `A` is witnessed by `K` inside
- `x`, `B` is witnessed by `L`, read in `y` on the coordinates of `S` and in `x` off `S`, and the two
- witnesses are disjoint off `S`.
--/
-
-variable {A B : Set (α → Bool)} {E : Finset α → Set ((α → Bool) × (α → Bool))}
-  (hE : ∀ (S : Finset α) (xy : (α → Bool) × (α → Bool)), xy ∈ E S ↔
-    ∃ K L : α → Bool, K ≤ xy.1 ∧ (∀ i ∈ S, L i ≤ xy.2 i) ∧ (∀ i ∉ S, L i ≤ xy.1 i) ∧
-      (∀ i, K i = true → L i = true → i ∈ S) ∧ K ∈ A ∧ L ∈ B)
-  {S : Finset α} {k : α}
-
-include hE
-
-end Coupling
-
-end Cube
-
-/-! ### The BK inequality for Bernoulli bond percolation -/
-
-/-! ### Reimer's inequality — butterfly lemma, flip lemma, folding, proof
-
-This section is definition-free: the auxiliary vectors of the linear-algebra proof of Reimer's
-butterfly lemma and the maps of the folding argument are section variables constrained by
-defining equations (hypotheses `hfV`, `hgV`, …), instantiated by `rfl` in the final theorems, in
-the manner of the coupled events `E S` of the BK proof above. -/
-
-section ReimerButterflyLA
-
-variable {α : Type*} [Fintype α] [DecidableEq α]
-
-/-! #### The linear algebra of butterflies
-
-For a butterfly `(x, S)` on the cube `α → Bool` (Reimer 2000; Borgs–Chayes–Randall 1999, §4):
-red wing `[x]_S = {z | z = x on S}`, flipped yellow wing `{z | z = flip x off S}`. Vectors over `ℤ`:
-`f_{x,S}(z) = [z ∈ [x]_S] 2^{d(z,x)}` (`fV S x z`),
-`g_{x,S}(z) = [z = flip x off S] 2^{#{i∈S | zᵢ=xᵢ}}
-(-1)^{#{i∈S | zᵢ≠xᵢ}}` (`gV S x z`), the kernel `K = [[2,-1],[-1,2]]^{⊗α}` (`kK`), the constant
-`c_S = 3^{|α|-|S|}` (`cC S`) and the Walsh characters `χ_C` (`ch C`), all given by one-coordinate
-product formulas. -/
-
-variable {fV gV : Finset α → (α → Bool) → (α → Bool) → ℤ} {kK : (α → Bool) → (α → Bool) → ℤ}
-  {cC : Finset α → ℤ} {ch : Finset α → (α → Bool) → ℤ}
-  (hfV : ∀ S x z, fV S x z = ∏ i, (if z i = x i then (1 : ℤ) else if i ∈ S then 0 else 2))
-  (hgV : ∀ S x z, gV S x z =
-    ∏ i, (if i ∈ S then (if z i = x i then (2 : ℤ) else -1) else (if z i = x i then 0 else 1)))
-  (hkK : ∀ z w, kK z w = ∏ i, (if z i = w i then (2 : ℤ) else -1))
-  (hcC : ∀ S, cC S = ∏ i, (if i ∈ S then (1 : ℤ) else 3))
-  (hch : ∀ C z, ch C z = ∏ i ∈ C, (if z i then (-1 : ℤ) else 1))
-
-end ReimerButterflyLA
-
-section ReimerFolding
-
-variable {α : Type*} [Fintype α] [DecidableEq α]
-
-/-! #### Folding: from the flip lemma to the weighted cube
-
-`flp Δ y = y^Δ` is `y` flipped on `Δ`; `rp Δ y` resets the coordinates in `Δ` to `false` (a fibre
-representative); for fixed `Δ, u`, `ext v` extends a pattern `v : Δ → Bool` by `u` off `Δ`. -/
-
-variable {flp : Finset α → (α → Bool) → α → Bool}
-  (hflp : ∀ Δ y i, flp Δ y i = if i ∈ Δ then !y i else y i)
-  {rp : Finset α → (α → Bool) → α → Bool}
-  (hrp : ∀ Δ y i, rp Δ y i = if i ∈ Δ then false else y i)
-
-section Fibre
-
-variable (Δ : Finset α) (u : α → Bool) {ext : (Δ → Bool) → α → Bool}
-  (hext : ∀ v i, ext v i = if h : i ∈ Δ then v ⟨i, h⟩ else u i)
-
-end Fibre
-
-end ReimerFolding
 
 end AhlbergHoffman.Strict.Percolation
